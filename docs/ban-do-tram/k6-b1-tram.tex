@@ -1,0 +1,123 @@
+% =====================================================================
+% Toán 6 · Bài 1 (KNTT): Tập hợp. Bài mẫu bản đồ trạm kỹ năng (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
+% Câu chấm sao lấy lại từ bài cũ (slug lop6-b1-tap-hop-mau) + 1 câu mới (trạm 4).
+% Khối lythuyet giữ nguyên bản cũ: mục Lý thuyết vẫn có tóm tắt.
+% Mã bài: k6-b1 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp}
+
+\begin{lythuyet}
+\dinhnghia{Tập hợp và phần tử}{Tập hợp là một nhóm các đối tượng được xác định rõ. Mỗi đối tượng trong nhóm là một phần tử. Kí hiệu $a\in A$ nghĩa là $a$ thuộc $A$, còn $b\notin A$ nghĩa là $b$ không thuộc $A$.}
+\quytac{Hai cách mô tả tập hợp}{Liệt kê các phần tử, chẳng hạn $A=\{0;1;2;3\}$, hoặc nêu tính chất đặc trưng, chẳng hạn $A=\{x\in\mathbb{N}\mid x<4\}$.}
+\luuy{Viết mỗi phần tử một lần. Thứ tự liệt kê không làm thay đổi tập hợp. Số $0$ là số tự nhiên.}
+\vidu{Viết tập hợp $B$ gồm các số tự nhiên lớn hơn $2$ và nhỏ hơn $7$ bằng hai cách.}{$B=\{3;4;5;6\}$ hoặc $B=\{x\in\mathbb{N}\mid 2<x<7\}$.}
+\end{lythuyet}
+
+\begin{tram}{Nhận ra phần tử của tập hợp}
+\muctieu{Chỉ ra phần tử thuộc, không thuộc tập hợp; viết đúng ∈, ∉.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp.}
+\cherry{Chào \ten! Giỏ $A$ chỉ đựng quả đỏ.}
+\hinhrieng{\begin{tikzpicture}[font=\sffamily]
+\draw[thick,fill=red!8] (0,0) ellipse (2 and 1.1);
+\node[font=\bfseries\large] at (-1.75,1.05) {$A$};
+\node at (-0.8,0.25) {táo};
+\node at (0.8,-0.25) {dâu};
+\node at (3.3,0) {chuối};
+\end{tikzpicture}}
+\dinhnghia{Thuộc, không thuộc}{táo $\in A$ \\ chuối $\notin A$}
+\begin{thu}{Dâu thì sao?}
+\dung{dâu $\in A$}{Dâu đỏ, ở trong giỏ.}
+\sai{dâu $\notin A$}{Dâu đỏ mà!}
+\end{thu}
+\begin{extf}
+Cho $M=\{1;3;5\}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $1\in M$}{$2\in M$}{\True $5\in M$}{$0\in M$}
+\loigiai{Các phần tử được liệt kê trong $M$ là $1$, $3$ và $5$.}
+\end{extf}
+\begin{extf}
+Cho $P=\{0;2;4;6\}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $0\in P$}{$1\in P$}{\True $4\in P$}{$8\in P$}
+\loigiai{$0$ và $4$ có trong danh sách phần tử của $P$.}
+\end{extf}
+\end{tram}
+
+\begin{tram}{Viết tập hợp bằng cách liệt kê}
+\muctieu{Liệt kê đủ, không lặp các phần tử trong dấu ngoặc nhọn.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp.}
+\cherry{Mỗi phần tử viết một lần thôi!}
+\quytac{Liệt kê}{\[A=\{0;1;2;3\}\] Ngoặc nhọn, dấu chấm phẩy.}
+\begin{thu}{Các chữ cái của từ MAM?}
+\dung{$\{M;A\}$}{M chỉ viết một lần.}
+\sai{$\{M;A;M\}$}{M viết hai lần rồi!}
+\sai{$(M;A)$}{Dùng ngoặc nhọn nhé!}
+\end{thu}
+\begin{extf}
+Cho $H$ là tập hợp các chữ cái có trong từ MAM. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Chữ M thuộc $H$}{Chữ N thuộc $H$}{\True Chữ A thuộc $H$}{$H$ có ba phần tử}
+\loigiai{Chữ M xuất hiện hai lần nhưng chỉ được liệt kê một lần.}
+\end{extf}
+\begin{extf}
+Cho $U=\{2;7;9\}$. Các tập hợp sau có bằng $U$ không?
+\choiceTF{\True $\{9;7;2\}$}{$\{2;7\}$}{\True $\{7;2;9\}$}{$\{2;7;9;10\}$}
+\loigiai{Hai tập hợp bằng nhau khi có cùng các phần tử, dù thứ tự liệt kê khác nhau.}
+\end{extf}
+\end{tram}
+
+\begin{tram}{Viết tập hợp bằng tính chất đặc trưng}
+\muctieu{Chuyển được giữa cách liệt kê và cách nêu tính chất.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp.}
+\cherry{Viết gọn hơn: nêu điều kiện!}
+\quytac{Nêu tính chất}{\[B=\{x\in\mathbb{N}\mid x<4\}\] \[B=\{0;1;2;3\}\]}
+\hinhrieng{\begin{tikzpicture}
+\draw[->,thick] (-0.3,0)--(6.4,0);
+\foreach \x in {0,...,6}{\draw (\x,0.1)--(\x,-0.1) node[below]{$\x$};}
+\foreach \x in {2,3,4}{\fill[red] (\x,0) circle (3.5pt);}
+\draw[blue,thick,fill=white] (1,0) circle (3.5pt);
+\draw[blue,thick,fill=white] (5,0) circle (3.5pt);
+\end{tikzpicture}}
+\begin{thu}{\[\{x\in\mathbb{N}\mid 1<x<5\}\] gồm số nào?}
+\dung{$\{2;3;4\}$}{Bỏ $1$ và $5$.}
+\sai{$\{1;2;3;4;5\}$}{Không lấy $1$ và $5$!}
+\sai{$\{2;3;4;5\}$}{Không lấy $5$!}
+\end{thu}
+\begin{extf}
+Cho $F=\{x\in\mathbb{N}\mid 3<x\le 6\}$. Mỗi ý sau đúng hay sai?
+\choiceTF{$3\in F$}{\True $4\in F$}{\True $6\in F$}{$7\in F$}
+\loigiai{Cận $3$ không được lấy, cận $6$ được lấy. Vậy $F=\{4;5;6\}$.}
+\end{extf}
+\begin{exfb}
+Tập hợp $C=\{x\in\mathbb{N}\mid 1<x<5\}$ có bao nhiêu phần tử?
+\shortans{3}
+\saithuong{5}{Không lấy $1$ và $5$.}
+\loigiai{$C$ gồm $2$, $3$ và $4$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Dùng tập hợp ℕ và ℕ*}
+\muctieu{Phân biệt ℕ và ℕ*; nhớ số 0.}
+\yccd{Nhận biết được tập hợp các số tự nhiên.}
+\cherry{Hai tập hợp hay gặp nhất!}
+\hinhrieng{\begin{tikzpicture}
+\draw[->,thick] (-0.3,0)--(5.6,0);
+\foreach \x in {0,...,5}{\draw (\x,0.1)--(\x,-0.1) node[below]{$\x$};}
+\fill[orange] (0,0) circle (4pt);
+\node[orange,above] at (0,0.15) {chỉ có ở $\mathbb{N}$};
+\end{tikzpicture}}
+\dinhnghia{$\mathbb{N}$ và $\mathbb{N}^*$}{\[\mathbb{N}=\{0;1;2;3;\ldots\}\] \[\mathbb{N}^*=\{1;2;3;\ldots\}\]}
+\begin{thu}{Số $0$ thuộc tập nào?}
+\dung{$\mathbb{N}$}{$\mathbb{N}$ có số $0$.}
+\sai{$\mathbb{N}^*$}{$\mathbb{N}^*$ bỏ số $0$!}
+\end{thu}
+\begin{ex}
+Câu nào đúng?
+\choice{\True $0\in\mathbb{N}$}{$0\in\mathbb{N}^*$ \sai{$\mathbb{N}^*$ không có số $0$.}}{$5\notin\mathbb{N}^*$ \sai{$5$ là số tự nhiên khác $0$ nên $5\in\mathbb{N}^*$.}}{$\dfrac{1}{2}\in\mathbb{N}$ \sai{$\dfrac{1}{2}$ không phải số tự nhiên.}}
+\loigiai{$\mathbb{N}=\{0;1;2;\ldots\}$ có số $0$; $\mathbb{N}^*$ thì không.}
+\end{ex}
+\begin{exfb}
+Tập hợp các số tự nhiên nhỏ hơn $3$ có bao nhiêu phần tử?
+\shortans{3}
+\saithuong{2}{Quên số $0$ rồi! Số $0$ cũng là số tự nhiên.}
+\loigiai{Cần tính cả $0$. Các phần tử là $0$, $1$ và $2$.}
+\end{exfb}
+\end{tram}

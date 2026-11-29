@@ -27,12 +27,16 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — `tests/seed.json`; kiểm thử — `tests/tram.test.mjs`
 - [x] Khung trạm lớp 6–9: 151 bài, 558 trạm, mỗi trạm có tên kỹ năng, mục tiêu, mã yêu cầu cần đạt — `docs/ban-do-tram/khung-tram/` (README, k6–k9). Yêu cầu cần đạt trích nguyên văn Thông tư 32/2018, đã đối chiếu hai chiều với văn bản gốc (29/11)
 - [x] Bản đồ hiện khung trạm cho mọi bài lớp 6–9: bài chưa có nội dung trạm hiện biển "Bài N · k trạm · đang soạn" và các trạm nét đứt (chạm: báo đang soạn; chạm biển: danh sách trạm sắp có). Bài có câu hỏi kiểu cũ thêm nút "Luyện tập bài" ở cuối chuỗi, vẫn là chặng cũ (`P.best[mã|0]`) — `client/tram.js` (`planRows`, `planGoal`), dữ liệu `client/khung-tram.js` sinh bằng `node scripts/khung-tram.mjs` (thầy chốt 29/11: "sửa luôn bản đồ trạm mới, nội dung thêm sau")
+- [x] Bài mẫu Toán 6 Bài 1 Tập hợp (4 trạm theo khung, lời Cherry ít chữ, câu chấm sao lấy lại từ bài cũ + 1 câu mới, giữ khối `lythuyet` cũ cho mục Lý thuyết) — `docs/ban-do-tram/k6-b1-tram.tex`; dữ liệu giả thay nội dung bài `lop6-b1-tap-hop-mau` (giữ slug). 6 câu cũ chưa dùng (đếm phần tử V, số lớn nhất K, chữ số của 2026, 3 câu mức 3) để dành cho Luyện tập chung `k6-c1-lt1`
+- [x] Trạm ít chữ hơn: ẩn dòng tên phần + mục tiêu trong chat của trạm; bỏ bong bóng tên trạm trên bản đồ — `client/tram.css`, `client/tram.js` (thầy chốt 29–30/11: "dùng ít từ nhất có thể")
 
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
 - Thầy xem bước 1 trên dữ liệu giả, góp ý giao diện.
+- **Chưa ghi Bài 1 lên Supabase thật**: app trên `main` chưa đọc `\begin{tram}` (sẽ báo lỗi bài). Sau khi thầy gộp PR: `update ltt_topics set source = <k6-b1-tram.tex bỏ dòng %> where slug = <slug bài Tập hợp lớp 6 thật>` (đọc `source` mới nhất trước; tiến độ cũ `P.best[slug|0]` thành sao trạm 1).
+- Đưa giao diện chat mới (bản thử artifact "Cherry – khung chat mới") và hình mẫu tam giác JSXGraph vào app; MathJax 4 phông Fira, biến nghiêng (thầy chốt 29/11).
 - Thao tác của bản thử chưa có trong bộ chat: kéo thả xếp thẻ lời giải, điền ô kí hiệu, chạm đỉnh/cạnh trên hình tam giác. Bài mẫu tạm dùng `\thu`. Cần thêm lệnh chat mới (ví dụ `\xepthe`, `\dienoo`) nếu thầy muốn giữ.
 - Sao ★★★ "vài ngày sau vẫn tự làm được" của bản thử chưa làm: hiện dùng luật sao cũ.
 - Gemini soạn nội dung trạm theo khung `docs/ban-do-tram/khung-tram/k*.md` và cú pháp `docs/ban-do-tram/cu-phap.md`, bắt đầu Toán 7 Chương IV (cần thêm mục vào skill soạn bài).

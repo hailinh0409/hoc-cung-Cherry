@@ -22,7 +22,7 @@ function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(
   html+=`<button type="button" class="tmchest" data-tc="${esc(t.id)}" style="top:${cy}px">${chestSVG(done,56)}<small>${done?'Đã mở':`${topicPassed(t)}/${n} trạm`}</small></button>`;
   y-=TR_CHEST;
   html=`<div class="tisland" style="top:${y+6}px;height:${bot-y-12}px"></div>`+html;
-  if(cur)html+=`<div class="tbub" style="left:calc(${cur.x}% + ${cur.x<W/2?66:-66}px);top:${cur.y-64}px">${esc(curName)}</div>`;
+  // Không ghi tên trạm trên bản đồ (ít chữ): Cherry đứng cạnh trạm đang học là đủ; tên trạm hiện ở thanh trên khi vào trạm.
   return {html,pts,cur,ni,h:bot-y}}
 /* ---------- Bài chưa có nội dung trạm: hiện khung trạm đã thiết kế (client/khung-tram.js) ----------
    Biển "Bài N" + các trạm nét đứt "đang soạn"; nếu bài có câu hỏi kiểu cũ thì thêm nút "Luyện tập bài"
