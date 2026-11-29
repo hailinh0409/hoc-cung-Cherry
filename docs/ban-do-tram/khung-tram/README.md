@@ -6,15 +6,15 @@ Thầy giao ngày 29/11/2026: thiết kế trước các trạm cho mọi bài l
 |---|---|---|---|
 | 6 | [k6.md](k6.md) | 43 | 154 |
 | 7 | [k7.md](k7.md) | 37 | 138 |
-| 8 | [k8.md](k8.md) | 39 | 139 |
-| 9 | [k9.md](k9.md) | 32 | 122 |
-| **Cộng** | | **151** | **553** |
+| 8 | [k8.md](k8.md) | 39 | 142 |
+| 9 | [k9.md](k9.md) | 32 | 124 |
+| **Cộng** | | **151** | **558** |
 
 ## Cách đọc
 
 Mỗi file có hai phần:
 
-1. **Yêu cầu cần đạt**: các yêu cầu của CT GDPT 2018 cho lớp đó, diễn đạt ngắn lại, mỗi yêu cầu có một mã (ví dụ `6.N1`). Mã chỉ dùng trong app để nối trạm với yêu cầu.
+1. **Yêu cầu cần đạt**: các yêu cầu của CT GDPT 2018 cho lớp đó, **trích nguyên văn**; mỗi mã (ví dụ `6.N1`) gom một hoặc vài dòng yêu cầu liền nhau. Mã chỉ dùng trong app để nối trạm với yêu cầu.
 2. **Các trạm theo bài**: số bài và tên bài theo SGK Kết nối tri thức, đúng thứ tự trên bản đồ (khớp `CURR` trong `client/app.js`). Mỗi dòng là một trạm:
 
    `số. **Tên kỹ năng** — em làm được gì sau trạm · mã yêu cầu cần đạt`
@@ -24,7 +24,7 @@ Khi soạn, mỗi dòng thành một khối:
 ```latex
 \begin{tram}{Tên kỹ năng}
 \muctieu{Em làm được gì sau trạm}
-\yccd{Nội dung yêu cầu cần đạt ứng với mã}
+\yccd{Câu yêu cầu cần đạt mà trạm phục vụ, chép từ mục của mã}
 …
 \end{tram}
 ```
@@ -40,5 +40,8 @@ Khi soạn, mỗi dòng thành một khối:
 
 ## Ghi chú
 
-- Yêu cầu cần đạt được diễn đạt lại cho ngắn, không chép nguyên văn văn bản chương trình. Khi soạn nội dung, đối chiếu lại với văn bản CT GDPT 2018 môn Toán (Thông tư 32/2018/TT-BGDĐT).
+- **Nguồn:** Chương trình giáo dục phổ thông môn Toán ban hành kèm Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018, mục V. Nội dung giáo dục, các phần Lớp 6–Lớp 9 (file Word đăng trên thuviennhadat.vn, đối chiếu ngày 29/11/2026). Đã kiểm tra bằng máy hai chiều: mọi câu trong mục yêu cầu của khung đều có trong văn bản gốc, và mọi dòng yêu cầu của lớp 6–9 đều đã có mã. Không đưa vào: thực hành trong phòng máy tính, hoạt động thực hành và trải nghiệm.
+- Một số trạm dạy nội dung có trong SGK Kết nối tri thức nhưng chương trình không ghi thành câu riêng (ví dụ: biểu diễn số tự nhiên trên tia số, vị trí của điểm với đường tròn, bất phương trình trong bài toán thực tiễn). Các trạm này gắn với mã gần nhất.
+- Sau khi đối chiếu đã sửa: lớp 6 thêm phép chia có dư (`6.C5`), bài toán thực tiễn số học (`6.C6`), cộng trừ phân số nhờ BCNN; lớp 7 chuyển quan hệ góc – cạnh đối diện sang `7.T7`; lớp 8 thêm trạm đồng nhất thức và hằng đẳng thức, lập bảng giá trị hàm số bậc nhất, đường cao ứng với cạnh huyền; lớp 9 bỏ trạm "khử mẫu" và "đường kính vuông góc với dây" (chương trình không có), thêm so sánh đường kính và dây, góc nội tiếp với góc ở tâm, phép quay, phần chung của mặt phẳng và hình cầu.
+- Thông tư 17/2025/TT-BGDĐT có sửa đổi chương trình 2018 cho một số môn; chưa kiểm tra môn Toán có bị sửa hay không.
 - Toán 7 Bài 13 đã có nội dung mẫu: [../k7-b13-tram.tex](../k7-b13-tram.tex). Khung dưới đây giữ đúng 6 trạm của bài mẫu.

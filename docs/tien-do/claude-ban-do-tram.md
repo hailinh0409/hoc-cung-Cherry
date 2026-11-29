@@ -24,7 +24,8 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - [x] Tiến độ theo trạm: `nMan(t)` = số trạm, sao ở `P.best[mã bài|i]`; `tramOpen`; bài kế mở khi qua mọi trạm (`topicDone`) — `client/app.js`
 - [x] Vẽ bản đồ: mọi bài có trạm luôn xòe thành biển "Bài N" + chấm tiến độ, các trạm, rương bài (đã bỏ nút ⌃ thu gọn) — `client/tram.js`, `client/tram.css`
 - [x] Vào trạm: chat của trạm (bỏ màn Mục lục, Tóm tắt phần) rồi làm câu chấm sao; kết quả có nút "Trạm i ›"; rương bài +50 XP lần đầu (`P.tch`) — `client/tram.js`, `client/chat.js`, `client/app.js`
-- [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — 	ests/seed.json; kiểm thử — 	ests/tram.test.mjs`n- [x] Khung trạm lớp 6–9: 151 bài, 553 trạm, mỗi trạm có tên kỹ năng, mục tiêu, mã yêu cầu cần đạt — docs/ban-do-tram/khung-tram/ (README, k6–k9)
+- [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — `tests/seed.json`; kiểm thử — `tests/tram.test.mjs`
+- [x] Khung trạm lớp 6–9: 151 bài, 558 trạm, mỗi trạm có tên kỹ năng, mục tiêu, mã yêu cầu cần đạt — `docs/ban-do-tram/khung-tram/` (README, k6–k9). Yêu cầu cần đạt trích nguyên văn Thông tư 32/2018, đã đối chiếu hai chiều với văn bản gốc (29/11)
 
 ## Đang làm dở
 - Không có.
@@ -33,7 +34,8 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - Thầy xem bước 1 trên dữ liệu giả, góp ý giao diện.
 - Thao tác của bản thử chưa có trong bộ chat: kéo thả xếp thẻ lời giải, điền ô kí hiệu, chạm đỉnh/cạnh trên hình tam giác. Bài mẫu tạm dùng `\thu`. Cần thêm lệnh chat mới (ví dụ `\xepthe`, `\dienoo`) nếu thầy muốn giữ.
 - Sao ★★★ "vài ngày sau vẫn tự làm được" của bản thử chưa làm: hiện dùng luật sao cũ.
-- Gemini soạn nội dung trạm theo khung `docs/ban-do-tram/khung-tram/k*.md` và cú pháp `docs/ban-do-tram/cu-phap.md`, bắt đầu Toán 7 Chương IV (cần thêm mục vào skill soạn bài).`n- Thầy rà khung trạm: tên trạm, số trạm mỗi bài, mã yêu cầu cần đạt (đối chiếu văn bản CT GDPT 2018).
+- Gemini soạn nội dung trạm theo khung `docs/ban-do-tram/khung-tram/k*.md` và cú pháp `docs/ban-do-tram/cu-phap.md`, bắt đầu Toán 7 Chương IV (cần thêm mục vào skill soạn bài).
+- Thầy rà khung trạm: tên trạm, số trạm mỗi bài. Kiểm tra Thông tư 17/2025 có sửa chương trình môn Toán không.
 
 ## Còn lại
 - [ ] Bỏ nhãn "Thầy giao" trên nút bản đồ (thuộc đợt 1)
