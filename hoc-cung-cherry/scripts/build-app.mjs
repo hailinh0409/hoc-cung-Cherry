@@ -1,8 +1,21 @@
 // Ghép giao diện (thư mục client/) thành public/app.html, và sinh lib/items.js cho máy chủ.
 //   node scripts/build-app.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { transformSync } from 'esbuild';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const strip = s => s.replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '');
+// Máy cũ / máy yếu (Chrome < 85, Safari < 14): chỉ một cú pháp mới (?. ?? ||= …) là cả app không chạy.
+// Hạ cấp toàn bộ mã và CSS trong trang về mức Chrome 64 / Safari 12; các hàm thiếu được bù ở client/head.html.
+const TARGET = ['chrome64', 'safari12'];
+const SIDES = (v) => { const p = v.trim().split(/\s+/); const [t, r = t, b = t, l = r] = p; return `top:${t};right:${r};bottom:${b};left:${l}`; };
+function oldPhones(html) {
+  html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => {
+    let out = transformSync(c, { loader: 'css', target: TARGET, minifyWhitespace: true }).code;
+    out = out.replace(/(^|[;{\s])inset\s*:\s*([^;}!]+)(!important)?/g, (_, pre, v, imp) => pre + SIDES(v).split(';').map(x => x + (imp || '')).join(';'));
+    return `<style>${out}</style>`;
+  });
+  return html.replace(/<script>([\s\S]*?)<\/script>/g, (_, c) => `<script>${transformSync(c, { loader: 'js', target: TARGET, minifyWhitespace: true }).code}</script>`);
+}
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('Không tìm thấy đoạn cần thay: ' + a.slice(0, 60)); return s.replace(a, () => b); };
 
 const lib = ['lib/params.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/srs.js', 'lib/rank.js'].map(f => strip(R(f))).join('\n');
@@ -38,6 +51,6 @@ const b = js.lastIndexOf('})();', js.lastIndexOf('</script>'));
 if (a < 0 || b < a) throw new Error('Không tìm thấy khối khởi động artifact');
 js = js.slice(0, a) + js.slice(b + 5);
 
-writeFileSync(new URL('../public/app.html', import.meta.url), head + css + mj + R('client/body.html') + js);
+writeFileSync(new URL('../public/app.html', import.meta.url), oldPhones(head + css + mj + R('client/body.html') + js));
 writeFileSync(new URL('../lib/items.js', import.meta.url), '// SINH TỰ ĐỘNG từ client/items.js bởi scripts/build-app.mjs. Không sửa trực tiếp.\n' + R('client/items.js') + '\nexport { ITEMS, ITEM, SPECIAL, SLOTS, RAR };\n');
 console.log('Đã tạo public/app.html và lib/items.js');
