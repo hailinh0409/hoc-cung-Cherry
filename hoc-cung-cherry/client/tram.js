@@ -24,6 +24,37 @@ function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(
   html=`<div class="tisland" style="top:${y+6}px;height:${bot-y-12}px"></div>`+html;
   if(cur)html+=`<div class="tbub" style="left:calc(${cur.x}% + ${cur.x<W/2?66:-66}px);top:${cur.y-64}px">${esc(curName)}</div>`;
   return {html,pts,cur,ni,h:bot-y}}
+/* ---------- Bài chưa có nội dung trạm: hiện khung trạm đã thiết kế (client/khung-tram.js) ----------
+   Biển "Bài N" + các trạm nét đứt "đang soạn"; nếu bài có câu hỏi kiểu cũ thì thêm nút "Luyện tập bài"
+   ở cuối chuỗi (vẫn là chặng cũ: P.best[mã|0], mở bài kế như trước). */
+const khungOf=L=>L&&L.id&&typeof KHUNG_TRAM==='object'&&KHUNG_TRAM[L.id]||null;
+const hasPlan=x=>!!(x.L&&khungOf(x.L)&&!(x.t&&hasTram(x.t)));
+const PL_PRAC=TR_STEP+28;
+const planH=x=>TR_SIGN+khungOf(x.L).length*TR_STEP+(x.t&&hasQ(x.t)?PL_PRAC:0);
+function planRows(x,ts,y,W,ni){const L=x.L,t=x.t,K=khungOf(L);let html='',pts=[],cur=null;
+  const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
+  html+=`<div class="tsign plan" style="top:${sy}px"><button type="button" class="tsgo" data-pg="${esc(L.id)}" aria-label="Các trạm của Bài ${L.num}"><span class="stag">Bài ${L.num}</span><span class="tsoon">${K.length} trạm · đang soạn</span></button></div>`;
+  y-=TR_SIGN;
+  K.forEach((k,i)=>{const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-TR_STEP/2;pts.push([xx,ny]);
+    html+=`<button type="button" class="tnode tram plan" data-pl="${esc(L.id)}:${i}" style="left:${xx}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(k[0])} (đang soạn)"><span class="coin">${i+1}</span></button>`;
+    y-=TR_STEP});
+  if(t&&hasQ(t)){const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-PL_PRAC/2,j=ts.indexOf(t),lo=topicOpen(ts,j),b=bestOf(t,0),st=!lo?'lock':b?'done':'open';pts.push([xx,ny]);
+    if(st==='open')cur={x:xx,y:ny};
+    html+=`<button class="tnode ${st}${xx<W/2?' l':' r'}" data-t="${j}" style="left:${xx}%;top:${ny}px"><span class="coin">${st==='lock'?lockSVG:pencilSVG}</span><span class="tlab"><b>Luyện tập bài</b><i>Bài ${L.num}</i></span>${stars(b)}</button>`;
+    y-=PL_PRAC}
+  html=`<div class="tisland plan" style="top:${y+6}px;height:${bot-y-12}px"></div>`+html;
+  return {html,pts,cur,ni,h:bot-y}}
+function planGoal(id){const L=currOf(curK).find(x=>x.id===id),K=khungOf(L);if(!K)return;
+  overlay(`<p class="tkick">BÀI ${L.num} · CÁC TRẠM SẮP CÓ</p><h2 style="font-size:24px">${esc(L.title)}</h2>
+    <ol class="tgoal">${K.map(k=>`<li><b>${esc(k[0])}</b><span>${esc(k[1])}</span></li>`).join('')}</ol>
+    <p class="tnote">Thầy đang soạn nội dung các trạm này. Trong lúc chờ, em làm <b>Luyện tập bài</b> ở cuối chặng nhé.</p>
+    ${GV()?`<p class="tnote">Mã yêu cầu cần đạt: ${[...new Set(K.flatMap(k=>k[2].split(',')))].join(', ')} (docs/ban-do-tram/khung-tram).</p>`:''}
+    <button class="btn alt" id="pgX">Đóng</button>`);
+  $('#pgX').onclick=closeOvl}
+function bindPlanMap(){
+  $$('#tmap [data-pl]').forEach(b=>b.onclick=()=>{sfx.tap();const [id,i]=b.dataset.pl.split(':'),L=currOf(curK).find(x=>x.id===id),k=khungOf(L)[+i];
+    toast(`Trạm ${+i+1} · ${k[0]}: đang soạn, sắp có nhé!`)});
+  $$('#tmap [data-pg]').forEach(b=>b.onclick=()=>{sfx.tap();planGoal(b.dataset.pg)})}
 function tramGoal(t){const L=lessonOf(t);
   overlay(`<p class="tkick">${L&&L.num?'BÀI '+L.num+' · ':''}MỤC TIÊU</p><h2 style="font-size:24px">${esc(L?L.title:t.title)}</h2>
     <ol class="tgoal">${t.trams.map((tr,i)=>`<li class="${bestOf(t,i)>0?'on':''}"><b>${esc(tr.name)}</b><span>${tex(tr.goal)}</span>${bestOf(t,i)>0?stars(bestOf(t,i)):''}</li>`).join('')}</ol>

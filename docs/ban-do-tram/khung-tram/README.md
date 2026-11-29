@@ -10,6 +10,10 @@ Thầy giao ngày 29/11/2026: thiết kế trước các trạm cho mọi bài l
 | 9 | [k9.md](k9.md) | 32 | 124 |
 | **Cộng** | | **151** | **558** |
 
+## Trên bản đồ
+
+App đọc khung này qua `hoc-cung-cherry/client/khung-tram.js`. Bài chưa có khối `\begin{tram}` hiện các trạm nét đứt "đang soạn"; bài có câu hỏi kiểu cũ giữ nút **Luyện tập bài** ở cuối chặng. **Sửa khung xong phải chạy** `node scripts/khung-tram.mjs` (trong thư mục `hoc-cung-cherry`) rồi `node scripts/build-app.mjs`, commit cả file sinh ra.
+
 ## Cách đọc
 
 Mỗi file có hai phần:

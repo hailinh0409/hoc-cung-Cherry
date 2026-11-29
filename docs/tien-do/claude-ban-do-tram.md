@@ -26,6 +26,7 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - [x] Vào trạm: chat của trạm (bỏ màn Mục lục, Tóm tắt phần) rồi làm câu chấm sao; kết quả có nút "Trạm i ›"; rương bài +50 XP lần đầu (`P.tch`) — `client/tram.js`, `client/chat.js`, `client/app.js`
 - [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — `tests/seed.json`; kiểm thử — `tests/tram.test.mjs`
 - [x] Khung trạm lớp 6–9: 151 bài, 558 trạm, mỗi trạm có tên kỹ năng, mục tiêu, mã yêu cầu cần đạt — `docs/ban-do-tram/khung-tram/` (README, k6–k9). Yêu cầu cần đạt trích nguyên văn Thông tư 32/2018, đã đối chiếu hai chiều với văn bản gốc (29/11)
+- [x] Bản đồ hiện khung trạm cho mọi bài lớp 6–9: bài chưa có nội dung trạm hiện biển "Bài N · k trạm · đang soạn" và các trạm nét đứt (chạm: báo đang soạn; chạm biển: danh sách trạm sắp có). Bài có câu hỏi kiểu cũ thêm nút "Luyện tập bài" ở cuối chuỗi, vẫn là chặng cũ (`P.best[mã|0]`) — `client/tram.js` (`planRows`, `planGoal`), dữ liệu `client/khung-tram.js` sinh bằng `node scripts/khung-tram.mjs` (thầy chốt 29/11: "sửa luôn bản đồ trạm mới, nội dung thêm sau")
 
 ## Đang làm dở
 - Không có.
