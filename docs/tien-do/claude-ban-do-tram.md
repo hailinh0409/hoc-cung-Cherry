@@ -1,7 +1,7 @@
 # Tiến độ: Bản đồ trạm kỹ năng (đợt 4, bước 1)
 
 - Nhánh: `claude/ban-do-tram` · PR: (mở sau lần đẩy đầu)
-- Người đang làm: Claude · Cập nhật lần cuối: 29/11/2026 21:30
+- Người đang làm: Claude · Cập nhật lần cuối: 29/11/2026 22:40
 - Trạng thái: đang làm (bước 1 chạy được trên dữ liệu giả, chờ thầy xem)
 
 ## Bắt đầu từ đâu
@@ -15,14 +15,16 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - Bấm trạm vào thẳng học cùng Cherry, không qua bảng 3 lựa chọn (29/11).
 - Bài chưa có trạm vẫn hiện như cũ trong lúc Gemini soạn lại (kế hoạch, Phần 1 mục 5).
 - Lần này Claude viết mã (thầy chọn 29/11), không giao Codex như kế hoạch ghi.
+- Mọi bài có trạm luôn xòe ra, không có nút thu gọn (thầy chốt 29/11).
+- Thiết kế trước khung trạm cho mọi bài lớp 6–9 theo yêu cầu cần đạt CT GDPT 2018; nội dung soạn sau (thầy giao 29/11).
 
 ## Đã xong (đã commit)
 - [x] Cú pháp `\begin{tram}{tên}\muctieu{…}\yccd{…} … \end{tram}` — `lib/latex.js` (`parseTram`, `readQuestions` tách từ `parseBank`); câu của trạm gộp vào `levels[0]`
 - [x] Tài liệu cú pháp cho Gemini — `docs/ban-do-tram/cu-phap.md`; bài mẫu Toán 7 Bài 13 (6 trạm) — `docs/ban-do-tram/k7-b13-tram.tex`
 - [x] Tiến độ theo trạm: `nMan(t)` = số trạm, sao ở `P.best[mã bài|i]`; `tramOpen`; bài kế mở khi qua mọi trạm (`topicDone`) — `client/app.js`
-- [x] Vẽ bản đồ: bài đang học tự xòe thành biển "Bài N" + chấm tiến độ, các trạm, rương bài; bài khác thu gọn thành một nút có chấm; nút ⌃ thu gọn — `client/tram.js`, `client/tram.css`
+- [x] Vẽ bản đồ: mọi bài có trạm luôn xòe thành biển "Bài N" + chấm tiến độ, các trạm, rương bài (đã bỏ nút ⌃ thu gọn) — `client/tram.js`, `client/tram.css`
 - [x] Vào trạm: chat của trạm (bỏ màn Mục lục, Tóm tắt phần) rồi làm câu chấm sao; kết quả có nút "Trạm i ›"; rương bài +50 XP lần đầu (`P.tch`) — `client/tram.js`, `client/chat.js`, `client/app.js`
-- [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — `tests/seed.json`; kiểm thử — `tests/tram.test.mjs`
+- [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — 	ests/seed.json; kiểm thử — 	ests/tram.test.mjs`n- [x] Khung trạm lớp 6–9: 151 bài, 553 trạm, mỗi trạm có tên kỹ năng, mục tiêu, mã yêu cầu cần đạt — docs/ban-do-tram/khung-tram/ (README, k6–k9)
 
 ## Đang làm dở
 - Không có.
@@ -31,7 +33,7 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - Thầy xem bước 1 trên dữ liệu giả, góp ý giao diện.
 - Thao tác của bản thử chưa có trong bộ chat: kéo thả xếp thẻ lời giải, điền ô kí hiệu, chạm đỉnh/cạnh trên hình tam giác. Bài mẫu tạm dùng `\thu`. Cần thêm lệnh chat mới (ví dụ `\xepthe`, `\dienoo`) nếu thầy muốn giữ.
 - Sao ★★★ "vài ngày sau vẫn tự làm được" của bản thử chưa làm: hiện dùng luật sao cũ.
-- Gemini soạn trạm cho Toán 7 Chương IV theo `docs/ban-do-tram/cu-phap.md` (cần thêm mục vào skill soạn bài).
+- Gemini soạn nội dung trạm theo khung `docs/ban-do-tram/khung-tram/k*.md` và cú pháp `docs/ban-do-tram/cu-phap.md`, bắt đầu Toán 7 Chương IV (cần thêm mục vào skill soạn bài).`n- Thầy rà khung trạm: tên trạm, số trạm mỗi bài, mã yêu cầu cần đạt (đối chiếu văn bản CT GDPT 2018).
 
 ## Còn lại
 - [ ] Bỏ nhãn "Thầy giao" trên nút bản đồ (thuộc đợt 1)
