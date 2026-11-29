@@ -138,7 +138,7 @@ function chatPlan(chat) {
   const parts = [{ title: 'Mở đầu' }, ...chat.parts, { title: 'Kết bài' }];
   const screens = [];
   if (chat.modau) screens.push({ ...chat.modau, p: 0, type: 'opening', figure: chat.modau.fig });
-  screens.push({ p: 0, type: 'contents' });
+  if (!chat.tram) screens.push({ p: 0, type: 'contents' });
   for (const [index, part] of chat.parts.entries()) {
     part.screens.forEach((screen, i) => {
       const { type, fig, state, after, toggle, stepStates, calc } = screen;
@@ -150,13 +150,14 @@ function chatPlan(chat) {
         frames: chatHinhBuoc(figure),
       });
     });
-    screens.push({ p: index + 1, type: 'recap' });
+    if (!chat.tram) screens.push({ p: index + 1, type: 'recap' });
   }
   if (chat.ketbai) {
     const { fig, ...closing } = chat.ketbai;
     screens.push({ ...closing, p: lastPart, type: 'closing', figure: fig });
   } else {
-    screens.push({ p: lastPart, type: 'closing' });
+    screens.push({ p: lastPart, type: 'closing',
+      cherry: chat.tram ? 'Cậu học xong trạm này rồi, \\ten! Giờ tự làm vài câu để lấy sao nhé.' : undefined });
   }
   for (const sc of screens) {
     if (sc.type === 'opening') sc.frames = chatHinhBuoc(sc.figure);
@@ -243,7 +244,8 @@ export function renderChatLesson(root, topic, options = {}) {
   const anchors = new Map(), rows = [];
   const title = options.title || topic.title || 'Chat với Cherry';
   const praise = ['Giỏi quá, \\ten!', 'Chuẩn luôn!', 'Cậu nhanh thật!', 'Chính xác!'];
-  const partLabel = p => p === 0 || p === lastPart ? parts[p].title :
+  // Trạm kỹ năng: một phần duy nhất, thanh trên ghi "Bài N · Trạm i/n" (options.title)
+  const partLabel = p => topic.chat.tram ? (options.title || parts[1]?.title || '') : p === 0 || p === lastPart ? parts[p].title :
     'Phần ' + p + '/' + (lastPart - 1) + ' · ' + parts[p].title;
   const typeset = node => {
     if (options.typeset) return Promise.resolve(options.typeset(node)).catch(() => {});
@@ -431,7 +433,7 @@ export function renderChatLesson(root, topic, options = {}) {
     return {};
   }
   const turn = html => `<div class="chat-turn">${CHAT_AVATAR}<div class="chat-col">${html}</div></div>`;
-  root.innerHTML = `<div class="cherry-chat" role="region" aria-label="${chatEscape(title)}">
+  root.innerHTML = `<div class="cherry-chat${topic.chat.tram ? ' is-tram' : ''}" role="region" aria-label="${chatEscape(title)}">
     <div class="chat-top">
       ${options.onClose ? '<button class="chat-close" type="button" data-close aria-label="Đóng lý thuyết">×</button>' : ''}
       <div class="chat-progress" role="progressbar" aria-label="Tiến độ bài học" aria-valuemin="0" aria-valuemax="100"><b></b></div>

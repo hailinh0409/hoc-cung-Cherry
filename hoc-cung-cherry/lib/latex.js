@@ -330,6 +330,10 @@ export function parseBank(raw) {
     const endIndex = end[1] === 'end' ? end.index + end[0].length : raw.length;
     raw = raw.slice(0, open.index) + raw.slice(open.index, endIndex).replace(/[^\n]/g, ' ') + raw.slice(endIndex);
   }
+  const trams = [];
+  for (const m of raw.matchAll(TRAM)) trams.push(parseTram(m[1], trams.length + 1, raw.slice(0, m.index).split('\n').length, errors, warnings));
+  if (trams.length) raw = raw.replace(TRAM, s => s.replace(/[^\n]/g, ' '));
+  if (/\\(begin|end)\{tram\}/.test(raw)) errors.push({ msg: 'Khối trạm chưa đóng: mỗi \\begin{tram} cần một \\end{tram}' });
   const lt = raw.match(/\\begin\{lythuyet\}([\s\S]*?)\\end\{lythuyet\}/);
   if (lt) {
     ({ theory, lesson } = parseLesson(lt[1], errors, warnings));
@@ -343,7 +347,8 @@ export function parseBank(raw) {
   const marks = []; const re = /\\man\s*\{/g; let m;
   while ((m = re.exec(raw))) marks.push(m.index);
   // Bài mẫu (phan bai-mau) chỉ có khối giaimau, không có màn câu hỏi
-  if (!marks.length && !theory && !chat && !/\\begin\{giaimau\}/.test(raw)) errors.push({ msg: 'Chưa có màn nào. Mỗi màn bắt đầu bằng \\man{số}{tên mức}' });
+  if (!marks.length && !theory && !chat && !trams.length && !/\\begin\{giaimau\}/.test(raw)) errors.push({ msg: 'Chưa có màn nào. Mỗi màn bắt đầu bằng \\man{số}{tên mức}' });
+  if (marks.length && trams.length) errors.push({ msg: 'Bài có trạm thì đặt mọi câu hỏi vào các trạm, không dùng \\man' });
 
   const levels = [];
   marks.forEach((at, x) => {
@@ -351,8 +356,59 @@ export function parseBank(raw) {
     if (!g1 || !g2) { errors.push({ msg: `\\man thứ ${x + 1} phải có dạng \\man{số}{tên mức}` }); return; }
     const n = Number(g1[0]) || x + 1;
     const body = raw.slice(g2[1], x + 1 < marks.length ? marks[x + 1] : raw.length);
+    const qs = readQuestions(body, { level: n }, errors);
+    if (!qs.length && !errors.some(er => er.level === n)) errors.push({ level: n, msg: 'Màn này chưa có câu hỏi nào' });
+    levels.push({ n, title: g2[0].trim(), qs });
+  });
+  // Bài có trạm: mọi câu của các trạm gộp vào mức 1 (Thi đấu, Câu sai vẫn tìm thấy câu theo mức)
+  if (trams.length) levels.push({ n: 1, title: 'Trạm kỹ năng', qs: trams.flatMap(tr => tr.qs) });
+  const all = levels.flatMap(l => l.qs);
+  if (all.some(q => q.type === 'extl') && all.some(q => q.type !== 'extl'))
+    errors.push({ msg: 'Đề tự luận (\\begin{extl}) không trộn chung với câu trắc nghiệm, đúng/sai, điền số, nối ý. Thầy tách thành hai đề.' });
+  return { topic, levels, errors, warnings, theory, lesson, chat, trams };
+}
+
+// Trạm kỹ năng trên bản đồ (thầy duyệt 29/11/2026):
+//   \begin{tram}{Tên kỹ năng}
+//   \muctieu{Em làm được gì sau trạm (một câu ngắn)}
+//   \yccd{Yêu cầu cần đạt CT GDPT 2018 mà trạm phục vụ}     (tuỳ chọn, chỉ thầy cô thấy)
+//   các lượt chat như khối baichat (\cherry, \thu, \tinhchat, \hinhrieng, …; không cần \phan)
+//   2–3 câu chấm sao \begin{ex} / \begin{exfb} / \begin{extf} …
+//   \end{tram}
+const TRAM = /\\begin\{tram\}([\s\S]*?)\\end\{tram\}/g;
+const TRAM_QTYPES = new Set(['ex', 'exfb', 'extf']);
+function parseTram(body, n, line, errors, warnings) {
+  const err = msg => errors.push({ line, msg: `Trạm ${n}: ${msg}` });
+  const g = group(body, 0);
+  const name = g ? g[0].trim() : '';
+  if (!name) err('cần tên kỹ năng ngay sau \\begin{tram}{…}');
+  let rest = g ? body.slice(g[1]) : body, goal, yc;
+  [rest, goal] = takeCmd(rest, 'muctieu');
+  [rest, yc] = takeCmd(rest, 'yccd');
+  if (!goal) err('thiếu \\muctieu{em làm được gì sau trạm}');
+  const qbody = [];
+  rest = rest.replace(ENV, m => { qbody.push(m); return ''; });
+  const before = errors.length;
+  const qs = readQuestions(qbody.join('\n'), { tram: n }, errors);
+  for (const er of errors.slice(before)) er.msg = `Trạm ${n}: ${er.msg}`;
+  if (qs.some(q => !TRAM_QTYPES.has(q.type))) err('câu chấm sao chỉ dùng ex, exfb hoặc extf');
+  if (qs.length < 1 || qs.length > 4) err(`cần 1–4 câu chấm sao (đang có ${qs.length})`);
+  // Phần chat: đọc bằng bộ đọc bài chat, coi cả trạm là một \phan
+  const chatErrors = [], chatWarnings = [];
+  const parsed = parseLesson(`\\phan{${name || 'Trạm'}}{${goal || ''}}\n` + rest, chatErrors, chatWarnings, line);
+  const chat = parsed.lesson;
+  chat.tram = true; // bộ chat bỏ màn mục lục và màn tóm tắt phần: trạm chỉ dạy một ý nhỏ
+  const screens = chat.parts[0]?.screens || [];
+  if (!screens.length) err('chưa có lượt chat nào (\\cherry, \\thu, \\tinhchat, …)');
+  for (const e of chatErrors) errors.push({ line: e.line, msg: `Trạm ${n}: ${e.msg.replace(/^Bài chat: /, '')}` });
+  // Trạm không có modau/ketbai riêng; lời nhắc về hai khối đó không áp dụng
+  for (const w of chatWarnings) if (!/Thiếu khối|chưa dùng \\ten/.test(w.msg)) warnings.push({ line: w.line, msg: `Trạm ${n}: ${w.msg.replace(/^Bài chat: /, '')}` });
+  return { n, name, goal: goal || '', yc: yc || '', chat, qs };
+}
+
+function readQuestions(body, where, errors) {
     const qs = [];
-    const err = (msg) => errors.push({ level: n, q: qs.length + 1, msg });
+    const err = (msg) => errors.push({ ...where, q: qs.length + 1, msg });
     let e; ENV.lastIndex = 0;
     while ((e = ENV.exec(body))) {
       let [b, sol] = takeCmd(e[2], 'loigiai');
@@ -442,14 +498,8 @@ export function parseBank(raw) {
     }
     const opened = (body.match(new RegExp('\\\\begin\\{(' + QTYPES + ')\\}', 'g')) || []).length;
     const closed = (body.match(new RegExp('\\\\begin\\{(' + QTYPES + ')\\}[\\s\\S]*?\\\\end\\{(' + QTYPES + ')\\}', 'g')) || []).length;
-    if (opened > closed) errors.push({ level: n, msg: 'Có câu chưa đóng \\end{...} hoặc \\begin và \\end không cùng loại' });
-    if (!qs.length && !errors.some(er => er.level === n)) errors.push({ level: n, msg: 'Màn này chưa có câu hỏi nào' });
-    levels.push({ n, title: g2[0].trim(), qs });
-  });
-  const all = levels.flatMap(l => l.qs);
-  if (all.some(q => q.type === 'extl') && all.some(q => q.type !== 'extl'))
-    errors.push({ msg: 'Đề tự luận (\\begin{extl}) không trộn chung với câu trắc nghiệm, đúng/sai, điền số, nối ý. Thầy tách thành hai đề.' });
-  return { topic, levels, errors, warnings, theory, lesson, chat };
+    if (opened > closed) errors.push({ ...where, msg: 'Có câu chưa đóng \\end{...} hoặc \\begin và \\end không cùng loại' });
+    return qs;
 }
 // Đề tự luận: mọi câu là extl
 export const isTLBank = levels => levels.some(l => l.qs.some(q => q.type === 'extl'));

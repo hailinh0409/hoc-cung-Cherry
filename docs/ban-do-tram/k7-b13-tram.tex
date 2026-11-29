@@ -1,0 +1,144 @@
+% =====================================================================
+% Toán 7 · Bài 13 (KNTT): Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất
+% Bài mẫu cho bản đồ trạm kỹ năng (docs/ban-do-tram/cu-phap.md), chuyển từ bản thử
+% artifact "Cherry – bản đồ trạm kỹ năng" thầy xem 29/11/2026.
+% Mỗi trạm: vài lượt chat dạy một ý nhỏ, rồi 2 câu chấm sao.
+% Bản thử có thao tác kéo thả (xếp thẻ, điền ô); bộ chat hiện chưa có hai thao tác này,
+% nên ở đây dùng \thu (chọn phương án). Hình TikZ để trống cho Gemini vẽ khi soạn thật.
+% =====================================================================
+\chude{Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất}
+
+\begin{tram}{Tìm phần tương ứng}
+\muctieu{Chỉ ra cặp đỉnh, cạnh, góc tương ứng của hai tam giác chồng khít.}
+\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\cherry{Chào \ten! Hai miếng ghép ΔABC và ΔMNP chồng khít lên nhau: A nằm đúng lên M, B lên N, C lên P.}
+\dinhnghia{Các phần tương ứng}{Hai tam giác chồng khít: các đỉnh trùng nhau là \textbf{đỉnh tương ứng}. Cạnh, góc tạo bởi các đỉnh tương ứng là \textbf{cạnh tương ứng}, \textbf{góc tương ứng}.}
+\cherry{A đi với M, B đi với N. Vậy cạnh AB đi với cạnh nào?}
+\begin{thu}{Cạnh AB tương ứng với cạnh nào?}
+\dung{MN}{A ↔ M, B ↔ N nên AB ↔ MN.}
+\sai{NP}{NP nối N với P. Bạn của A là M, nên cạnh cần tìm phải có M.}
+\sai{MP}{MP có M nhưng thiếu N, bạn của B.}
+\end{thu}
+\begin{ex}
+Hai tam giác DEF và HIK chồng khít: D trùng H, E trùng I, F trùng K. Cạnh EF tương ứng với cạnh nào?
+\choice{HI \sai{HI nối H và I, tức là ứng với DE.}}{\True IK}{HK \sai{HK ứng với DF.}}
+\loigiai{E ↔ I, F ↔ K nên EF tương ứng với IK.}
+\end{ex}
+\begin{ex}
+ΔABC và ΔMNP chồng khít, A trùng M, B trùng N, C trùng P. Góc C tương ứng với góc nào?
+\choice{Góc M \sai{M là bạn của A.}}{Góc N \sai{N là bạn của B.}}{\True Góc P}
+\loigiai{C ↔ P nên góc C tương ứng với góc P.}
+\end{ex}
+\end{tram}
+
+\begin{tram}{Viết kí hiệu đúng thứ tự}
+\muctieu{Viết ΔABC = ΔMNP với các đỉnh tương ứng đứng cùng vị trí.}
+\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\cherry{Khi viết hai tam giác bằng nhau, đỉnh tương ứng phải đứng \textbf{cùng chỗ}.}
+\quytac{Viết kí hiệu}{ΔABC = ΔMNP: A đứng đầu thì M đứng đầu, B thứ hai thì N thứ hai, C cuối thì P cuối.}
+\begin{thu}[Bắt lỗi]{Bạn Nam viết ΔABC = ΔNMP. Nam viết đúng hay sai?}
+\dung{Sai}{A phải đứng cùng chỗ với M, nhưng Nam để N ở chỗ đó.}
+\sai{Đúng}{Xem chữ đứng đầu: A đứng cùng chỗ với N, mà A tương ứng với M.}
+\end{thu}
+\begin{ex}
+Hai tam giác chồng khít: D trùng S, E trùng Q, F trùng R. Cách viết nào đúng?
+\choice{ΔDEF = ΔQRS \sai{D phải đứng cùng chỗ với S.}}{\True ΔDEF = ΔSQR}{ΔDEF = ΔSRQ \sai{E phải đứng cùng chỗ với Q.}}
+\loigiai{D → S, E → Q, F → R nên ΔDEF = ΔSQR.}
+\end{ex}
+\begin{ex}
+Trong ΔABC = ΔMNP, đỉnh B đứng cùng chỗ với đỉnh nào?
+\choice{M \sai{M đứng đầu, cùng chỗ với A.}}{\True N}{P \sai{P đứng cuối, cùng chỗ với C.}}
+\loigiai{B đứng thứ hai, cùng chỗ với N.}
+\end{ex}
+\end{tram}
+
+\begin{tram}{Suy ra cạnh, góc từ kí hiệu}
+\muctieu{Từ ΔABC = ΔDEF suy ra được cạnh, góc bằng nhau mà không cần hình.}
+\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\cherry{Chồng khít thì mọi phần tương ứng đều trùng nhau: cả cạnh lẫn góc.}
+\dinhnghia{Hai tam giác bằng nhau}{Hai tam giác bằng nhau khi có \textbf{3 cặp cạnh} và \textbf{3 cặp góc} tương ứng bằng nhau.}
+\begin{thu}{Cho ΔDEF = ΔHIK và EF = 5 cm. IK dài bao nhiêu?}
+\dung{IK = 5 cm}{E ↔ I, F ↔ K nên EF và IK là hai cạnh tương ứng, IK = EF = 5 cm.}
+\sai{IK = 4 cm}{Hai cạnh tương ứng thì bằng nhau, mà EF = 5 cm.}
+\sai{Chưa đủ dữ kiện}{Kí hiệu đã cho biết E ↔ I, F ↔ K. Vậy EF ứng với cạnh nào?}
+\end{thu}
+\begin{ex}
+Cho ΔABC = ΔDEF và góc B bằng 70°. Góc nào của ΔDEF bằng 70°?
+\choice{Góc D \sai{D đứng đầu, ứng với A.}}{\True Góc E}{Góc F \sai{F đứng cuối, ứng với C.}}
+\loigiai{B ↔ E nên góc E bằng góc B, bằng 70°.}
+\end{ex}
+\begin{exfb}
+Cho ΔPQR = ΔXYZ, biết PQ = 4 cm, QR = 6 cm, PR = 5 cm. Chu vi ΔXYZ bằng bao nhiêu xăng-ti-mét?
+\shortans{15}
+\saithuong{10}{Em mới cộng hai cạnh. Chu vi là tổng cả ba cạnh.}
+\loigiai{XY = PQ, YZ = QR, XZ = PR nên chu vi bằng 4 + 6 + 5 = 15 (cm).}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Nhận đủ 3 cặp cạnh bằng nhau}
+\muctieu{Tìm đủ 3 cặp cạnh bằng nhau, kể cả cạnh chung, để dùng c.c.c.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Ba que 3 cm, 4 cm, 5 cm ghép thành tam giác, ghép kiểu gì cũng ra cùng một hình. Ba cạnh cố định thì tam giác cố định.}
+\tinhchat{Trường hợp cạnh – cạnh – cạnh}{Nếu ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau (c.c.c). Không cần góc.}
+\luuy{Cạnh nằm trong \textbf{cả hai} tam giác là \textbf{cạnh chung}: nó tự bằng chính nó, ghi "AC là cạnh chung".}
+\begin{thu}{Tứ giác ABCD có AB = AD, CB = CD. Cặp cạnh thứ ba của ΔABC và ΔADC là gì?}
+\dung{AC là cạnh chung}{AC nằm trong cả hai tam giác nên tự bằng chính nó.}
+\sai{BD}{BD không phải cạnh của ΔABC.}
+\sai{AB và CD}{AB và CD không phải hai cạnh tương ứng.}
+\end{thu}
+\begin{ex}
+Biết AB = DE, AC = DF. Cần thêm điều kiện nào để ΔABC = ΔDEF (c.c.c)?
+\choice{\True BC = EF}{Góc A bằng góc D \sai{c.c.c chỉ cần cạnh, không cần góc.}}{AB = EF \sai{AB đã ghép với DE rồi. Còn thiếu cặp cạnh nào?}}
+\loigiai{Đã có hai cặp cạnh, còn thiếu cặp cạnh thứ ba BC = EF.}
+\end{ex}
+\begin{ex}
+ΔMNP và ΔHIK có MN = HI, NP = IK, MP = HK. Kết luận nào đúng?
+\choice{\True ΔMNP = ΔHIK (c.c.c)}{ΔMNP = ΔIHK (c.c.c) \sai{M ứng với H, nên H phải đứng đầu.}}{Chưa đủ để kết luận \sai{Đã đủ 3 cặp cạnh bằng nhau.}}
+\loigiai{Đủ 3 cặp cạnh, M ↔ H, N ↔ I, P ↔ K nên ΔMNP = ΔHIK (c.c.c).}
+\end{ex}
+\end{tram}
+
+\begin{tram}{Trình bày chứng minh c.c.c}
+\muctieu{Viết lời giải "Xét… có… Do đó… (c.c.c)" đúng thứ tự.}
+\yccd{Diễn đạt được lập luận và chứng minh hình học trong trường hợp đơn giản.}
+\cherry{Lời chứng minh c.c.c luôn có bốn dòng: Xét hai tam giác, ba cặp cạnh có lí do, rồi kết luận.}
+\vidu{Cho AB = AD, CB = CD. Chứng minh ΔABC = ΔADC.}{Xét ΔABC và ΔADC có: \\ AB = AD (giả thiết) \\ CB = CD (giả thiết) \\ AC là cạnh chung \\ Do đó ΔABC = ΔADC (c.c.c).}
+\begin{thu}{Dòng nào \textbf{không} được viết trước chữ "Do đó"?}
+\dung{Góc BAC bằng góc DAC}{Hai góc này là điều ta suy ra \textbf{sau khi} có hai tam giác bằng nhau.}
+\sai{AC là cạnh chung}{Dòng này cần có: đó là cặp cạnh thứ ba.}
+\sai{AB = AD (giả thiết)}{Dòng này cần có: đó là cặp cạnh thứ nhất.}
+\end{thu}
+\begin{ex}
+Cho MA = NA, MB = NB. Để chứng minh ΔAMB = ΔANB (c.c.c), cặp cạnh thứ ba là gì?
+\choice{MA = MB \sai{MA và MB cùng thuộc một tam giác, không phải cặp tương ứng.}}{\True AB là cạnh chung}{MN là cạnh chung \sai{MN không phải cạnh của hai tam giác này.}}
+\loigiai{AB nằm trong cả ΔAMB và ΔANB nên là cạnh chung.}
+\end{ex}
+\begin{ex}
+Trong lời chứng minh c.c.c, câu "Do đó ΔABC = ΔADC (c.c.c)" đứng ở đâu?
+\choice{Ở đầu \sai{Đầu tiên phải "Xét" hai tam giác.}}{\True Ở cuối, sau ba cặp cạnh}{Ở giữa hai cặp cạnh \sai{Chỉ kết luận khi đã đủ ba cặp cạnh.}}
+\loigiai{Kết luận đứng cuối, sau khi đã nêu đủ ba cặp cạnh bằng nhau.}
+\end{ex}
+\end{tram}
+
+\begin{tram}{Suy ra hai góc bằng nhau}
+\muctieu{Từ hai tam giác bằng nhau suy ra hai góc tương ứng bằng nhau.}
+\yccd{Diễn đạt được lập luận và chứng minh hình học trong trường hợp đơn giản.}
+\cherry{Trạm này không có gì mới: hai tam giác bằng nhau thì các góc tương ứng bằng nhau.}
+\begin{thu}{Đã có ΔABC = ΔADC. Góc BAC bằng góc nào?}
+\dung{Góc DAC}{B ↔ D nên trong góc BAC đổi B thành D: góc BAC bằng góc DAC.}
+\sai{Góc ACD}{Đỉnh của góc BAC là A, góc tương ứng cũng có đỉnh A.}
+\sai{Góc ADC}{Đỉnh của góc ADC là D, không phải A.}
+\end{thu}
+\begin{ex}
+Đã có ΔAMB = ΔANB. Góc MAB bằng góc nào?
+\choice{\True Góc NAB}{Góc NBA \sai{Đỉnh góc phải là A.}}{Góc ANB \sai{Đỉnh góc phải là A.}}
+\loigiai{M ↔ N nên trong góc MAB đổi M thành N: góc MAB bằng góc NAB.}
+\end{ex}
+\begin{exfb}
+Cho ΔABC = ΔDEF, góc A bằng 50°, góc B bằng 60°. Góc F bằng bao nhiêu độ?
+\shortans{70}
+\saithuong{50}{50° là góc A, ứng với góc D.}
+\saithuong{60}{60° là góc B, ứng với góc E.}
+\loigiai{Góc C bằng 180° − 50° − 60° = 70°, và C ↔ F nên góc F bằng 70°.}
+\end{exfb}
+\end{tram}

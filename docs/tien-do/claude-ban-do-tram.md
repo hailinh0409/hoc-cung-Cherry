@@ -1,0 +1,59 @@
+# Tiến độ: Bản đồ trạm kỹ năng (đợt 4, bước 1)
+
+- Nhánh: `claude/ban-do-tram` · PR: (mở sau lần đẩy đầu)
+- Người đang làm: Claude · Cập nhật lần cuối: 29/11/2026 21:30
+- Trạng thái: đang làm (bước 1 chạy được trên dữ liệu giả, chờ thầy xem)
+
+## Bắt đầu từ đâu
+Bộ đọc `\begin{tram}` đã có trong `lib/latex.js` (`parseTram`), bản đồ vẽ trạm trong `client/tram.js` (`tramRows`, gọi từ `journey()` ở `client/app.js`). Chạy thử: `node scripts/build-app.mjs && FAKE_DB=1 SESSION_SECRET=… npx next build && npx next start`, đăng nhập học sinh mẫu **Học sinh lớp bảy / 1234** (khối 7), vào Toán → Khối 7, kéo lên Chương 4.
+
+## Mục tiêu
+Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dựng bản đồ kiểu mới này." Bước đầu (thầy chọn): cú pháp `\tram` + vẽ bản đồ + một bài mẫu chạy được trên dữ liệu giả. Kế hoạch chung: doc "Kế hoạch nâng cấp app Học cùng Cherry: 4 phần", Phần 1 và đợt 4.
+
+## Quyết định đã chốt với thầy
+- Bản đồ dựng lại theo trạm kỹ năng: Chương → chặng nhỏ (một bài SGK) → các trạm. Trạm lấy từ yêu cầu cần đạt CT GDPT 2018 (29/11).
+- Bấm trạm vào thẳng học cùng Cherry, không qua bảng 3 lựa chọn (29/11).
+- Bài chưa có trạm vẫn hiện như cũ trong lúc Gemini soạn lại (kế hoạch, Phần 1 mục 5).
+- Lần này Claude viết mã (thầy chọn 29/11), không giao Codex như kế hoạch ghi.
+
+## Đã xong (đã commit)
+- [x] Cú pháp `\begin{tram}{tên}\muctieu{…}\yccd{…} … \end{tram}` — `lib/latex.js` (`parseTram`, `readQuestions` tách từ `parseBank`); câu của trạm gộp vào `levels[0]`
+- [x] Tài liệu cú pháp cho Gemini — `docs/ban-do-tram/cu-phap.md`; bài mẫu Toán 7 Bài 13 (6 trạm) — `docs/ban-do-tram/k7-b13-tram.tex`
+- [x] Tiến độ theo trạm: `nMan(t)` = số trạm, sao ở `P.best[mã bài|i]`; `tramOpen`; bài kế mở khi qua mọi trạm (`topicDone`) — `client/app.js`
+- [x] Vẽ bản đồ: bài đang học tự xòe thành biển "Bài N" + chấm tiến độ, các trạm, rương bài; bài khác thu gọn thành một nút có chấm; nút ⌃ thu gọn — `client/tram.js`, `client/tram.css`
+- [x] Vào trạm: chat của trạm (bỏ màn Mục lục, Tóm tắt phần) rồi làm câu chấm sao; kết quả có nút "Trạm i ›"; rương bài +50 XP lần đầu (`P.tch`) — `client/tram.js`, `client/chat.js`, `client/app.js`
+- [x] Dữ liệu giả: bài mẫu + học sinh khối 7 — `tests/seed.json`; kiểm thử — `tests/tram.test.mjs`
+
+## Đang làm dở
+- Không có.
+
+## Việc tiếp theo
+- Thầy xem bước 1 trên dữ liệu giả, góp ý giao diện.
+- Thao tác của bản thử chưa có trong bộ chat: kéo thả xếp thẻ lời giải, điền ô kí hiệu, chạm đỉnh/cạnh trên hình tam giác. Bài mẫu tạm dùng `\thu`. Cần thêm lệnh chat mới (ví dụ `\xepthe`, `\dienoo`) nếu thầy muốn giữ.
+- Sao ★★★ "vài ngày sau vẫn tự làm được" của bản thử chưa làm: hiện dùng luật sao cũ.
+- Gemini soạn trạm cho Toán 7 Chương IV theo `docs/ban-do-tram/cu-phap.md` (cần thêm mục vào skill soạn bài).
+
+## Còn lại
+- [ ] Bỏ nhãn "Thầy giao" trên nút bản đồ (thuộc đợt 1)
+- [ ] Luật khóa Thi đấu không tính câu sai trạm (đợt 5, chờ thầy chốt câu 5)
+- [x] Chạy kiểm tra (AGENTS.md mục 3): `npm test` 65/65, `next build` qua
+
+## File liên quan
+- `AGENTS.md`
+- `docs/ban-do-tram/cu-phap.md`, `docs/ban-do-tram/k7-b13-tram.tex`
+- `hoc-cung-cherry/lib/latex.js` (`parseTram`, `readQuestions`)
+- `hoc-cung-cherry/client/tram.js`, `hoc-cung-cherry/client/tram.css`
+- `hoc-cung-cherry/client/app.js` (`nMan`, `topicOpen`, `tramOpen`, `topicDone`, `journey`, `startLevel`, `finish`)
+- `hoc-cung-cherry/client/chat.js` (`chatPlan`, `partLabel` khi `chat.tram`)
+- `hoc-cung-cherry/scripts/build-app.mjs`
+- `hoc-cung-cherry/tests/tram.test.mjs`, `hoc-cung-cherry/tests/seed.json`
+
+## Cách kiểm tra
+- `npm test`; `FAKE_DB=1 SESSION_SECRET=<≥32 kí tự> npx next build`.
+- Điện thoại 390×844, học sinh **Học sinh lớp bảy / 1234**: bài Bài 13 khóa cho tới khi qua bài Số hữu tỉ (chặng cũ). Qua rồi: Bài 13 tự xòe, trạm 1 đỏ, chạm vào chat → "Làm 2 câu lấy sao" → kết quả "Trạm 2 ›"; về bản đồ trạm 1 vàng, trạm 2 mở.
+- Giáo viên `thaylinh` / `matkhau123`: mọi trạm mở; chạm biển "Bài 13" xem mục tiêu, yêu cầu cần đạt, nút sửa câu hỏi.
+
+## Lưu ý cho người tiếp quản
+- Không ghi gì lên Supabase thật. Bài mẫu chỉ nằm trong `tests/seed.json` (slug `lop7-b13-hai-tam-giac-bang-nhau`).
+- Tiến độ trạm dùng chung khóa `P.best[mã|i]` với chặng cũ, nên máy chủ (`lib/validate.js`) không phải sửa. Đổi thứ tự trạm sẽ lệch sao đã có.
+- Bài có trạm thì `levels` chỉ có một mức (mức 1) chứa mọi câu trạm.
