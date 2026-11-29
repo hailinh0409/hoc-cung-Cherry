@@ -34,6 +34,25 @@ Mỗi bài SGK là một chặng nhỏ, chia thành **4–6 trạm**. Mỗi tr�
 \end{tram}
 ```
 
+## Hình mẫu tập hợp (vẽ trong app, không cần TikZ)
+
+Thầy duyệt 30/11/2026. Hình hiện ngay, nhẹ, học sinh kéo hoặc chạm thẻ. Bài mẫu: [k6-b1-tram.tex](k6-b1-tram.tex).
+
+```latex
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi,dau,nho,cherry,cam; dung=tao,dau,cherry}}
+\lamhinh{Thả quả đỏ vào giỏ A!}{Chuẩn! Giỏ A có 3 quả.}{Quả đỏ thôi nhé!}
+\nhac{chuoi}{Chuối vàng mà!}
+```
+
+- `\lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}` là một lượt: lệnh đứng trên hình, học sinh làm xong mới đi tiếp. Đặt ngay sau `\hinhrieng{\hinhmau{tap-hop}{…}}`.
+- `\nhac{thẻ}{lời}` (tuỳ chọn, nhiều lần): lời nhắc riêng khi học sinh đặt sai thẻ đó; không có thì dùng gợi ý chung.
+- Tham số: `ten=` tên tập hợp; `the=` 1–8 thẻ (biểu tượng `tao, dau, cherry, chuoi, cam, nho, le, dua` hoặc chữ, số ngắn); `thao=`:
+  - `xep`: thả các thẻ thuộc tập vào vòng; `dung=` các thẻ thuộc tập.
+  - `liet-ke`: chạm chữ để ghi tập, chữ trùng bị báo "… có rồi!"; dòng `H = { … }` tự ghi. Ví dụ `the=M,A,M`.
+  - `chon-so`: chọn số thỏa điều kiện; `dung=` các số đúng; dòng `B = { … }` tự ghi.
+  - `hai-vung`: hai vòng lồng nhau `vong=ℕ,ℕ*`; `trong=` các thẻ thuộc vòng trong, thẻ còn lại thuộc vòng ngoài.
+- Biểu tượng trong lời Cherry và thẻ kiến thức: `\bt{tao}` (cùng tên như trên).
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

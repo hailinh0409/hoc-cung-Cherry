@@ -52,6 +52,43 @@ test('trạm: không trộn với \\man, khối phải đóng', () => {
   assert.ok(Q.errors.some(e => /chưa đóng/.test(e.msg)));
 });
 
+test('hình mẫu tập hợp: \\hinhmau{tap-hop} + \\lamhinh + \\nhac', () => {
+  const fig = '\\hinhrieng{\\hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi,dau; dung=tao,dau}}\n\\lamhinh{Thả quả đỏ!}{Chuẩn!}{Quả đỏ thôi!}\n\\nhac{chuoi}{Chuối vàng mà!}';
+  const P = bank(tram(fig + '\n' + exQ(1)));
+  assert.deepEqual(P.errors, []);
+  const [sc] = P.trams[0].chat.parts[0].screens;
+  assert.equal(sc.type, 'mau');
+  assert.deepEqual(sc.fig.mau, { name: 'tap-hop', params: { ten: 'A', thao: 'xep', the: ['tao', 'chuoi', 'dau'], dung: ['tao', 'dau'] } });
+  assert.deepEqual(sc.mau, { prompt: 'Thả quả đỏ!', ok: 'Chuẩn!', hint: 'Quả đỏ thôi!', nhac: { chuoi: 'Chuối vàng mà!' } });
+  const msgs = src => bank(tram(src + '\n' + exQ(1))).errors.map(e => e.msg).join(' | ');
+  assert.match(msgs('\\hinhrieng{\\hinhmau{tap-hop}{ten=A; thao=bay; the=a}}\n\\lamhinh{x}{y}{z}'), /thao=xep/);
+  assert.match(msgs('\\hinhrieng{\\hinhmau{tap-hop}{ten=A; thao=xep; the=a,b; dung=c}}\n\\lamhinh{x}{y}{z}'), /Thẻ c chưa có/);
+  assert.match(msgs('\\lamhinh{x}{y}{z}'), /cần hình \\hinhmau\{tap-hop\}/);
+  assert.match(msgs(fig + '\n\\nhac{dua}{?}'), /thẻ dua không có/);
+});
+
+test('hình mẫu tập hợp: luật xếp thẻ', async () => {
+  const { tapHopPick, tapHopFinish, tapHop } = await import('../client/taphop.js');
+  const p = { ten: 'H', thao: 'liet-ke', the: ['M', 'A', 'M'] }, st = {};
+  assert.equal(tapHopPick(p, st, 0, 0, true), '');
+  assert.equal(tapHopPick(p, st, 2, 0, true), 'trung:M');
+  assert.equal(st.correct, undefined);
+  assert.equal(tapHopPick(p, st, 1, 0, true), '');
+  assert.equal(st.correct, true);
+  const q = { ten: 'B', thao: 'chon-so', the: ['1', '2', '3'], dung: ['2', '3'] }, s2 = {};
+  assert.equal(tapHopPick(q, s2, 0, 0, true), 'sai:1');
+  assert.equal(tapHopPick(q, s2, 1, -1, false), ''); // thả ra ngoài: không tính
+  const r = { thao: 'hai-vung', vong: ['ℕ', 'ℕ*'], the: ['0', '1'], trong: ['1'] }, s3 = {};
+  assert.equal(tapHopPick(r, s3, 0, 1, false), 'sai:0');
+  assert.equal(tapHopPick(r, s3, 0, 0, false), '');
+  assert.equal(tapHopPick(r, s3, 1, 1, false), '');
+  assert.equal(s3.correct, true);
+  const s4 = {};
+  tapHopFinish(q, s4);
+  assert.equal(s4.correct, true);
+  assert.match(tapHop(q, s4), /B = \{ <b>2<\/b> ; <b>3<\/b> \}/);
+});
+
 test('bài không có trạm: giữ nguyên như cũ', () => {
   const P = parseBank('\\chude{Cũ}\n\\man{1}{Nhận biết}\n' + exQ(1));
   assert.deepEqual(P.errors, []);

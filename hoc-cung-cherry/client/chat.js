@@ -1,5 +1,6 @@
 import { parseHinhBuoc } from '../lib/latex.js';
 import { can, catTuyen, dangThuc } from './hinhmau.js';
+import { tapHop, tapHopPick, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
 
 const CHAT_AVATAR=`<svg class="chat-avatar" viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="66" rx="16" ry="3" fill="#0001"/><path d="M14 64c0-12 7-18 16-18s16 6 16 18z" fill="#e8455a"/><circle cx="24" cy="54" r="1.6" fill="#fff"/><circle cx="35" cy="58" r="1.6" fill="#fff"/><circle cx="30" cy="34" r="15" fill="#ffe1cc"/><path d="M15 36c0-10 6-17 15-17s15 7 15 17c-3-5-8-7-15-7s-12 2-15 7z" fill="#7a3b1f"/><path d="M12 27c2-11 9-17 18-17s16 6 18 17c-5-4-11-5-18-5s-13 1-18 5z" fill="#e8455a"/><circle cx="22" cy="18" r="1.6" fill="#fff"/><circle cx="36" cy="16" r="1.6" fill="#fff"/><path d="M30 10c2-4 6-6 10-6" stroke="#2f8a3c" stroke-width="2" fill="none"/><path d="M38 4c3 0 5 2 6 4-3 1-5 0-6-4z" fill="#3fae4f"/><circle cx="46" cy="28" r="4" fill="#c81f3a"/><circle cx="25" cy="36" r="2.2" fill="#2a1a12"/><circle cx="35" cy="36" r="2.2" fill="#2a1a12"/><circle cx="21" cy="41" r="2.4" fill="#ffb3b8"/><circle cx="39" cy="41" r="2.4" fill="#ffb3b8"/><path d="M27 42q3 3 6 0" stroke="#a33" stroke-width="1.5" fill="none"/></svg>`;
 
@@ -259,7 +260,7 @@ export function renderChatLesson(root, topic, options = {}) {
 
   function text(value) {
     const source = String(value ?? '').replace(/\\ten\b/g, () => name || 'cậu');
-    const tokens = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\\\([\s\S]*?\\\)|\$(?:\\.|[^$\\])*\$|\\textbf\s*\{([^{}]*)\}|\\\\/g;
+    const tokens = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\\\([\s\S]*?\\\)|\$(?:\\.|[^$\\])*\$|\\textbf\s*\{([^{}]*)\}|\\bt\s*\{([a-z]+)\}|\\\\/g;
     let result = '', from = 0;
     for (const match of source.matchAll(tokens)) {
       const token = match[0];
@@ -267,6 +268,7 @@ export function renderChatLesson(root, topic, options = {}) {
       if (token.startsWith('\\begin{tikzpicture}')) result += '<div class="chat-figure">' + staticFigure(token) + '</div>';
       else if (token.startsWith('\\[') || token.startsWith('$$')) result += '<div class="chat-math">' + chatEscape(token) + '</div>';
       else if (match[1] !== undefined) result += '<strong>' + text(match[1]) + '</strong>';
+      else if (match[2] !== undefined) result += thIcon(match[2]) || chatEscape(token); // \bt{tao}: biểu tượng
       else if (token === '\\\\') result += '<br>';
       else result += chatEscape(token);
       from = match.index + token.length;
@@ -297,7 +299,9 @@ export function renderChatLesson(root, topic, options = {}) {
     const view = chatFigureState(sc, state);
     const renderer = CHAT_FIGURES[figure.mau?.name];
     let html;
-    if (renderer) {
+    if (figure.mau?.name === 'tap-hop') {
+      html = tapHop(figure.mau.params, sc.type === 'mau' ? state : {}, { live: live && sc.type === 'mau' && !state.correct });
+    } else if (renderer) {
       html = renderer(figure.mau.params, view, {
         tap: live && sc.type === 'tap' && !state.correct,
         region: live && sc.type === 'region' && !state.correct,
@@ -345,6 +349,7 @@ export function renderChatLesson(root, topic, options = {}) {
 
   function blockHTML(sc, state, live) {
     let html = sc.cherry ? bubble(sc.cherry) : '';
+    if (sc.type === 'mau') html += bubble(sc.mau.prompt, true); // hình mẫu tập hợp: lệnh đứng trên hình
     html += figureHTML(sc, state, live);
     if (sc.type === 'opening') {
       html += bubble(sc.cauhoi, true) + bubble('Học xong bài này, cậu sẽ tự trả lời được.');
@@ -361,6 +366,11 @@ export function renderChatLesson(root, topic, options = {}) {
       const count = state.steps || 1;
       html += knowledgeHTML(sc, count);
       if (live && count < (sc.steps?.length || 0)) html += stepRow('', action('step', 'Bước tiếp ›'));
+    }
+    if (sc.type === 'mau') {
+      // hình mẫu tập hợp: lệnh ngắn, khen khi xong, nhắc ngắn khi sai (một dòng, thay chỗ dòng cũ)
+      if (state.correct) html += feedback(sc.mau.ok);
+      else if (state.msg) html += feedback(state.msg, 'wrong');
     }
     if (sc.type === 'tap' || sc.type === 'region') {
       const prompt = sc.tap || sc.region;
@@ -460,7 +470,7 @@ export function renderChatLesson(root, topic, options = {}) {
   let pipFigure = null, pipInner = null, scrollAfterMath = false;
 
   function ready(sc, state) {
-    if (sc.quiz || ['tap', 'region', 'slide'].includes(sc.type)) return !!state.correct;
+    if (sc.quiz || ['tap', 'region', 'slide', 'mau'].includes(sc.type)) return !!state.correct;
     if (sc.type === 'calc') return state.steps === sc.calc.items.length;
     if (sc.type === 'act') return state.steps === sc.acts.length;
     if (sc.type === 'vidu') return (state.steps || 1) >= sc.steps.length;
@@ -480,7 +490,7 @@ export function renderChatLesson(root, topic, options = {}) {
       quiz: 'Chọn một đáp án', closing: 'Chọn một đáp án', tap: 'Chạm vào hình',
       region: 'Chạm vào hình', calc: 'Trả lời để tiếp tục', steps: 'Xem hết các bước',
       vidu: 'Xem hết lời giải', act: 'Làm từng thao tác', slide: 'Thử di chuyển hình',
-      opening: 'Khám phá hình',
+      opening: 'Khám phá hình', mau: 'Kéo hoặc chạm trên hình',
     };
     const endsPart = screens[visits.length]?.type === 'recap';
     next.textContent = busy ? 'Cherry đang soạn…' : !enabled ? (hints[sc.type] || 'Khám phá hình') :
@@ -597,11 +607,74 @@ export function renderChatLesson(root, topic, options = {}) {
     toastTimer = setTimeout(() => { toast.hidden = true; }, 1800);
   }
 
+  // Hình mẫu tập hợp: chạm (click/phím) hoặc kéo thả một thẻ. where: 0/1 = vùng, -1 = ngoài tập; tap = chạm.
+  let lastDrag = 0;
+  function pickToken(index, where, tap) {
+    const sc = activeScreen(), state = visits.at(-1);
+    if (sc.type !== 'mau' || state.final) return;
+    const p = sc.figure.mau.params;
+    const before = state.th?.placed.length || 0;
+    const said = tapHopPick(p, state, index, where, tap);
+    if ((state.th?.placed.length || 0) > before) delete state.msg; // đặt đúng thì bỏ lời nhắc cũ
+    const [kind, key] = said.split(':');
+    const label = key && (TH_NAME[key] ? TH_NAME[key][0].toUpperCase() + TH_NAME[key].slice(1) : key);
+    state.msg = kind === 'keo' ? 'Kéo vào đúng vòng nhé!' : kind === 'trung' ? label + ' có rồi!' :
+      kind === 'sai' ? (sc.mau.nhac[key] || sc.mau.hint) : state.msg;
+    if (state.correct) delete state.msg;
+    refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : '.th-tok.live' });
+    if (kind === 'sai' || kind === 'trung') {
+      const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${index}"]`);
+      if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
+    }
+  }
+  let drag = null;
+  stream.addEventListener('pointerdown', event => {
+    const g = event.target.closest('.th-tok.live');
+    if (!g || busy || !rows.at(-1)?.contains(g)) return;
+    const svg = g.ownerSVGElement, [, x0, y0] = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(g.style.transform) || [];
+    if (x0 === undefined) return;
+    event.preventDefault();
+    svg.setPointerCapture?.(event.pointerId);
+    const at = svgPoint(svg, event);
+    drag = { g, svg, x0: +x0, y0: +y0, sx: at.x, sy: at.y, moved: false, origin: g.style.transform };
+  });
+  stream.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const at = svgPoint(drag.svg, event), dx = at.x - drag.sx, dy = at.y - drag.sy;
+    if (Math.hypot(dx, dy) > 8) drag.moved = true;
+    if (drag.moved) { drag.g.classList.add('drag'); drag.g.style.transform = `translate(${drag.x0 + dx}px,${drag.y0 + dy}px)`; drag.x = drag.x0 + dx; drag.y = drag.y0 + dy; }
+  });
+  const drop = () => {
+    if (!drag) return;
+    const { g, svg, moved, x, y, origin } = drag;
+    drag = null;
+    g.classList.remove('drag');
+    lastDrag = Date.now(); // click đi kèm (rơi vào hình do pointer capture) sẽ bị bỏ qua
+    if (!moved) return pickToken(Number(g.dataset.tok), 0, true); // chạm nhẹ = cho vào tập
+    const sets = JSON.parse(svg.dataset.sets || '[]');
+    const inside = ([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
+    let where = -1;
+    sets.forEach((s, i) => { if (inside(s)) where = i; });
+    g.style.transform = origin; // về chỗ cũ; vẽ lại theo trạng thái sẽ đưa vào tập nếu đúng
+    pickToken(Number(g.dataset.tok), where, false);
+  };
+  stream.addEventListener('pointerup', drop);
+  stream.addEventListener('pointercancel', drop);
+  function svgPoint(svg, event) {
+    const point = svg.createSVGPoint();
+    point.x = event.clientX; point.y = event.clientY;
+    return point.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
   function change(event, keyboard = false) {
-    const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],.cat-hit');
+    const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],.cat-hit,.th-tok.live');
     if (!target || busy || !rows.at(-1)?.contains(target) || target.disabled || visits.at(-1).final) return;
     if (keyboard) event.preventDefault();
     const sc = activeScreen(), state = visits.at(-1);
+    if (target.matches('.th-tok')) {
+      if (Date.now() - lastDrag > 400) pickToken(Number(target.dataset.tok), 0, true);
+      return;
+    }
     if (target.dataset.option !== undefined) {
       const [index, choice] = target.dataset.option.split(',').map(Number);
       const quiz = sc.calc?.items[index] || sc.quiz;
@@ -670,6 +743,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (sc.type === 'act') state.steps = sc.acts.length;
     if (sc.frames) state.steps = sc.frames.caps.length;
     if (sc.type === 'slide') state.correct = true;
+    if (sc.type === 'mau') { tapHopFinish(sc.figure.mau.params, state); delete state.msg; }
     state.final = true;
   }
 
@@ -756,7 +830,7 @@ export function renderChatLesson(root, topic, options = {}) {
   });
   stream.addEventListener('click', change);
   stream.addEventListener('keydown', event => {
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('.cat-hit')) change(event, true);
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('.cat-hit,.th-tok.live')) change(event, true);
   });
   next.onclick = () => {
     if (busy) return;
@@ -770,7 +844,7 @@ export function renderChatLesson(root, topic, options = {}) {
       return;
     }
     if (sc.type === 'recap' && !state.recap) state.echo = 'Tớ hiểu rồi';
-    else if (!sc.quiz && !['act', 'calc', 'tap', 'region', 'recap'].includes(sc.type)) state.echo = CHAT_ECHO[(visits.length - 1) % CHAT_ECHO.length];
+    else if (!sc.quiz && !['act', 'calc', 'tap', 'region', 'recap', 'mau'].includes(sc.type)) state.echo = CHAT_ECHO[(visits.length - 1) % CHAT_ECHO.length];
     state.final = true;
     refresh();
     addNext();

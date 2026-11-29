@@ -4,7 +4,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const bundle = paths => paths.map(path => read(path).replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '')).join('\n');
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const parser = bundle(['lib/params.js', 'lib/latex.js', 'lib/chat-source.js']);
-const renderer = bundle(['lib/params.js', 'lib/latex.js', 'client/hinhmau.js', 'client/chat.js']);
+const renderer = bundle(['lib/params.js', 'lib/latex.js', 'client/hinhmau.js', 'client/taphop.js', 'client/chat.js']);
 const chatCss = read('client/chat.css');
 
 const frameHead = `<!doctype html><html lang="vi"><meta charset="utf-8">

@@ -104,3 +104,22 @@
 .chat-step-row {display:flex;gap:8px;align-items:stretch}
 .chat-step-row .chat-action {flex:1}
 .chat-step-row .chat-back {flex:0 0 auto;padding-inline:14px;border-color:var(--chat-line);color:var(--chat-muted)!important;font-weight:600!important}
+
+/* Hình mẫu tập hợp (client/taphop.js) */
+.th-wrap{display:flex;flex-direction:column;gap:6px}
+.chat-figure svg.th{touch-action:none;user-select:none;-webkit-user-select:none;max-height:none}
+.th-tok{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.th-tok.live{cursor:grab}
+.th-tok.drag{transition:none;cursor:grabbing}
+.th-tok .th-pad{fill:#fff;stroke:#ece3d1;stroke-width:2}
+.th-tok.live .th-pad{stroke:#9ad8d6}
+.th-tok.glow .th-pad{stroke:#f08a24;stroke-width:4}
+.th-tok:focus-visible .th-pad{stroke:#ffd23f;stroke-width:4}
+.th-tok:focus{outline:none}
+.th-tok.shake{animation:th-shake .4s}
+@keyframes th-shake{20%{translate:-7px 0}40%{translate:7px 0}60%{translate:-5px 0}80%{translate:5px 0}}
+.th-lbl{font:800 22px "Baloo 2",system-ui,sans-serif;fill:#14323a}
+.th-line{text-align:center;font:800 22px/1.4 "Baloo 2",system-ui,sans-serif;background:#f4f8f8;border-radius:12px;padding:3px 10px}
+.th-line b{color:#e5484d}
+.th-ic{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em}
+@media (prefers-reduced-motion:reduce){.th-tok{transition:none}.th-tok.shake{animation:none}}

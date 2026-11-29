@@ -579,7 +579,34 @@ const LESSON_ARGS = {
   luuy: 1, vidu: 2, thungay: 5, chamhinh: 4, nhac: 2, chamvung: 3,
   truot: 2, emtinh: 6, ketluan: 1, xemtungbuoc: 0, minhhoa: 2, hinhmau: 2,
 };
-const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3 };
+const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3, lamhinh: 3 };
+// Hình mẫu tập hợp (client/taphop.js): \hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi; dung=tao}
+const TAPHOP_THAO = new Set(['xep', 'liet-ke', 'chon-so', 'hai-vung']);
+function tapHopFields(source, error) {
+  const p = {};
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*(.*)$/.exec(field) || [];
+    if (!key) { error('Tham số hình tap-hop không hợp lệ: ' + field); continue; }
+    const list = value.split(',').map(s => s.trim()).filter(Boolean);
+    if (key === 'ten' || key === 'thao') p[key] = value.trim();
+    else if (['the', 'dung', 'trong', 'vong'].includes(key)) p[key] = list;
+    else error('Hình tap-hop không có tham số ' + key);
+  }
+  if (!TAPHOP_THAO.has(p.thao)) error('Hình tap-hop cần thao=xep, liet-ke, chon-so hoặc hai-vung');
+  if (!p.the?.length || p.the.length > 8) error('Hình tap-hop cần the= 1–8 thẻ (biểu tượng như tao, chuoi hoặc chữ, số ngắn)');
+  if (p.the?.some(k => [...k].length > 6)) error('Thẻ của hình tap-hop phải ngắn (tối đa 6 kí tự)');
+  if (p.thao === 'hai-vung') {
+    p.vong = p.vong?.length === 2 ? p.vong : ['ℕ', 'ℕ*'];
+    if (!p.trong?.length) error('Hình tap-hop thao=hai-vung cần trong= các thẻ thuộc vòng trong');
+    p.trong = p.trong || [];
+  } else {
+    if (!p.ten) error('Hình tap-hop cần ten= tên tập hợp');
+    if (p.thao !== 'liet-ke' && !p.dung?.length) error('Hình tap-hop cần dung= các thẻ thuộc tập hợp');
+    p.dung = p.dung || [];
+  }
+  for (const k of [...(p.dung || []), ...(p.trong || [])]) if (!p.the?.includes(k)) error('Thẻ ' + k + ' chưa có trong the=');
+  return p;
+}
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -750,6 +777,7 @@ function lessonFigureToken(token, error, chat) {
       }
       return { kind: 'mau', src: token.raw, mau: { name, params } };
     }
+    if (chat && name === 'tap-hop') return { kind: 'mau', src: token.raw, mau: { name, params: tapHopFields(source, error) } };
     if (name !== 'cat-tuyen') {
       error('Chưa có hình mẫu ' + name);
       return null;
@@ -944,7 +972,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
   const theory = !chat && oldCommands.length ? parseTheory(oldCommands.map(t => t.raw).join('\n'), errors) : [];
   let part, pending = {}, previous, lastName;
   let stepStates, calcCommand;
-  const hasQuestion = screen => ['quiz', 'tap', 'region', 'calc'].includes(screen?.type);
+  const hasQuestion = screen => ['quiz', 'tap', 'region', 'calc', 'mau'].includes(screen?.type);
   const figureFor = (screen = pending) => screen?.fig || part?.fig;
   const stateFor = (source, screen = pending) => lessonState(source, error, chat ? figureFor(screen) : undefined);
   const setAfter = (target, source, screen) => {
@@ -1011,8 +1039,14 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       pending.toggle = [{ label: a, state: stateFor(b) }, { label: c, state: stateFor(d) }];
       continue;
     }
+    if (name === 'nhac' && previous?.type === 'mau' && ['lamhinh', 'nhac'].includes(preceding)) {
+      // lời nhắc riêng cho một thẻ sai của hình tap-hop
+      if (!figureFor(previous)?.mau?.params?.the?.includes(a)) error('\\nhac: thẻ ' + a + ' không có trong hình');
+      else previous.mau.nhac[a] = b;
+      continue;
+    }
     if (name === 'nhac') {
-      if (previous?.type !== 'tap' || !['chamhinh', 'nhac'].includes(preceding)) error('\\nhac cần theo sau \\chamhinh');
+      if (previous?.type !== 'tap' || !['chamhinh', 'nhac'].includes(preceding)) error('\\nhac cần theo sau \\chamhinh hoặc \\lamhinh');
       else if (!(chat && figureFor(previous)?.mau?.name === 'dang-thuc') && !LESSON_ANGLE.test(a)) error('Khóa góc không hợp lệ: ' + a);
       else previous.tap.nhac[a] = b;
       continue;
@@ -1051,6 +1085,10 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
     else if (name === 'chamhinh') {
       if (!(chat && figureFor()?.mau?.name === 'dang-thuc') && !LESSON_ANGLE.test(b)) error('Khóa góc không hợp lệ: ' + b);
       screen = { type: 'tap', tap: { prompt: a, ans: b, ok: c, hint: d, nhac: {} } };
+    } else if (name === 'lamhinh' && chat) {
+      // thao tác trên hình mẫu tap-hop: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
+      if (figureFor()?.mau?.name !== 'tap-hop') error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
+      screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);
       screen = { type: 'region', region: { prompt: a, key: b, ok: c } };
@@ -1112,7 +1150,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
         }
         chatApplyState(current, screen.after, error);
       }
-      if (['tap', 'region', 'slide'].includes(screen.type) && figure?.kind !== 'mau') {
+      if (['tap', 'region', 'slide', 'mau'].includes(screen.type) && figure?.kind !== 'mau') {
         error('Phần "' + title + '", màn ' + (index + 1) + ' cần hình mẫu');
       }
       if (screen.type === 'read' && !figure && !lessonTokens(screen.body).some(token =>
