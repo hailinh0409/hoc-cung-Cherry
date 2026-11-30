@@ -1,7 +1,8 @@
 % =====================================================================
 % Toán 8 · Bài 19 (KNTT): Biểu diễn dữ liệu bằng bảng, biểu đồ.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: hình mẫu biểu đồ (cột, cột kép, quạt tròn, đoạn thẳng) CHƯA có; chat tạm bằng chữ, xem các dòng "% HÌNH:".
+% Hình: bieu-do trong chat (cột kép, quạt tròn, cột thao=ve, cột không ghi số), số liệu cố định.
+%   Chưa đặt được nhiều biểu đồ cạnh nhau để chạm chọn loại biểu đồ: trạm 1 dùng hai biểu đồ liên tiếp.
 % Câu lấy sao không phụ thuộc hình: số liệu và biểu đồ được tả bằng lời (không dùng bảng tabular, app chưa nhận).
 % Chưa có câu cũ trên Supabase (chuong k8-b19): soạn mới.
 % Mã bài: k8-b19 · phan: thong-ke
@@ -14,8 +15,11 @@
 \yccd{Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). So sánh được các dạng biểu diễn khác nhau cho một tập dữ liệu.}
 \cherry{Chào \ten!}
 \cherry{Muốn thấy gì thì chọn biểu đồ đó!}
-% HÌNH: bốn biểu đồ nhỏ cạnh nhau (cột, cột kép, đoạn thẳng, quạt tròn); học sinh chạm biểu đồ hợp với từng mục đích ("so sánh các lớp", "thay đổi theo tháng", "tỉ lệ phần trăm").
 \quytac{Chọn biểu đồ}{Biểu đồ cột: so sánh số liệu của các đối tượng. \\ Biểu đồ cột kép: so sánh hai bộ số liệu cùng loại của các đối tượng. \\ Biểu đồ đoạn thẳng: biểu diễn sự thay đổi của một đại lượng theo thời gian. \\ Biểu đồ hình quạt tròn: biểu diễn tỉ lệ phần trăm của từng phần so với toàn thể.}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot-kep; ten=Cột kép: số học sinh nam, nữ từng lớp; truc=Lớp; trucso=Số HS; nhan=8A,8B,8C,8D; so=18,15,20,16|17,19,14,18; chuthich=Nam,Nữ; thao=chon; dung=8B,8D}}
+\lamhinh{Lớp nào nữ nhiều hơn nam?}{Chuẩn! Cột kép đặt hai cột cạnh nhau để so sánh.}{So cột sọc với cột trơn cạnh nó.}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Quạt tròn: tỉ lệ các loại quả được chọn; nhan=Cam,Xoài,Ổi,Chuối; so=50,25,15,10; donvi=\%; thao=chon; dung=Cam}}
+\lamhinh{Loại quả nào chiếm nửa hình tròn?}{Đúng! Quạt tròn cho thấy tỉ lệ từng phần.}{Nửa hình tròn là bao nhiêu phần trăm?}
 \begin{thu}{Nhiệt độ lúc 7 giờ sáng trong 7 ngày liên tiếp. Nên dùng biểu đồ nào?}
 \dung{Biểu đồ đoạn thẳng}{Thấy rõ nhiệt độ tăng, giảm theo thời gian.}
 \sai{Biểu đồ hình quạt tròn}{Nhiệt độ các ngày có phải là các phần của một toàn thể không?}
@@ -68,9 +72,11 @@ Trong ${{n}}$ bạn được hỏi, có ${{a}}$ bạn chọn bóng đá là môn
 \muctieu{Từ bảng số liệu, tính được chiều cao cột, tỉ lệ phần trăm để hoàn thiện biểu đồ.}
 \yccd{Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Mô tả được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.}
 \cherry{Từ bảng số, vẽ biểu đồ nào?}
-% HÌNH: biểu đồ cột còn thiếu một cột; học sinh kéo cột lên đúng vạch theo bảng số liệu (mỗi vạch 5 bạn).
-% HÌNH: biểu đồ hình quạt tròn cho sẵn các phần, học sinh ghi tỉ lệ phần trăm vào từng phần.
 \quytac{Từ bảng sang biểu đồ}{Biểu đồ cột: mỗi đối tượng một cột, chiều cao cột ứng với số liệu của đối tượng đó trên trục đứng. \\ Biểu đồ đoạn thẳng: mỗi mốc thời gian một điểm, nối các điểm liên tiếp bằng đoạn thẳng. \\ Biểu đồ hình quạt tròn: tính tỉ lệ phần trăm của mỗi phần \[\dfrac{\text{số liệu của phần đó}}{\text{tổng số liệu}}\cdot 100\%\]}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; ten=Môn thể thao yêu thích; truc=Môn; trucso=Số bạn; nhan=Bóng đá,Cầu lông,Bơi,Cờ vua; so=20,15,25,10; buoc=5; thao=ve; an=Cầu lông}}
+\lamhinh{Cầu lông có $15$ bạn. Vẽ cột!}{Đúng! Cột cao đến vạch $15$.}{Mỗi vạch là $5$ bạn.}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Cách đến trường của 40 bạn; nhan=Đi bộ,Xe đạp,Xe buýt; so=20,45,35; donvi=\%; thao=chon; dung=Đi bộ}}
+\lamhinh{Phần nào ứng với $8$ bạn?}{Chuẩn! $\dfrac{8}{40}\cdot 100\%=20\%$.}{$8$ bạn trong $40$ bạn là bao nhiêu phần trăm?}
 \begin{thu}{Lớp có $40$ bạn, $10$ bạn chọn bơi. Phần bơi trên biểu đồ hình quạt tròn chiếm bao nhiêu phần trăm?}
 \dung{$25\%$}{$\dfrac{10}{40}\cdot 100\%=25\%$.}
 \sai{$10\%$}{$10$ là số bạn, chưa phải tỉ lệ phần trăm.}
@@ -130,10 +136,12 @@ Một vườn có ${{n}}$ cây ăn quả: ${{a}}$ cây cam, ${{b}}$ cây bưởi
 \muctieu{Đọc số liệu trên biểu đồ cột, cột kép, đoạn thẳng, hình quạt tròn rồi lập lại bảng thống kê.}
 \yccd{Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Mô tả được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.}
 \cherry{Đọc biểu đồ, ghi lại thành bảng!}
-% HÌNH: biểu đồ cột (mỗi vạch 5 bạn) và một bảng trống; học sinh chạm từng cột rồi điền số vào bảng.
-% HÌNH: biểu đồ hình quạt tròn (tổng 200 bạn, các phần 40%, 25%, 35%) để đổi ra số bạn.
 \quytac{Từ biểu đồ sang bảng}{Biểu đồ cột, đoạn thẳng: đọc tên đối tượng (hoặc mốc thời gian) trên trục ngang, đọc số liệu ở đỉnh cột (hoặc tại điểm) trên trục đứng, ghi thành bảng. \\ Biểu đồ hình quạt tròn: số liệu của mỗi phần bằng tổng số liệu nhân với tỉ lệ phần trăm của phần đó.}
-\begin{thu}{Biểu đồ quạt tròn của $200$ bạn: phần "đi bộ" chiếm $25\%$. Có bao nhiêu bạn đi bộ?}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; ten=Sĩ số các lớp; truc=Lớp; trucso=Số HS; nhan=8A,8B,8C,8D; so=40,35,30,45; buoc=5; ghiso=khong; thao=chon; dung=8B}}
+\lamhinh{Lớp nào có $35$ học sinh?}{Chuẩn!}{Dóng ngang từ vạch $35$.}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Cách đến trường của 200 bạn; nhan=Xe đạp,Đi bộ,Xe buýt; so=40,25,35; donvi=\%; thao=chon; dung=Xe buýt}}
+\lamhinh{Phần nào có $70$ bạn?}{Đúng! $200\cdot 35\%=70$.}{Lấy $200$ nhân tỉ lệ từng phần.}
+\begin{thu}{Theo biểu đồ trên, có bao nhiêu bạn đi bộ?}
 \dung{$50$ bạn}{$200\cdot 25\%=50$.}
 \sai{$25$ bạn}{$25$ là tỉ lệ phần trăm, chưa phải số bạn.}
 \sai{$8$ bạn}{Lấy tổng nhân với tỉ lệ, đừng chia.}

@@ -2,8 +2,8 @@
 % Toán 7 · Bài 19 (KNTT): Biểu đồ đoạn thẳng.
 % Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 3 trạm theo khung khung-tram/k7.md.
 % Chưa có câu cũ trên Supabase (chuong k7-b19): soạn mới.
-% CHƯA CÓ hình mẫu biểu đồ đoạn thẳng (đang làm): lúc này số liệu cho bằng bảng (array trong \[…\]),
-%   câu hỏi không phụ thuộc hình. Dòng "% HÌNH: …" ghi biểu đồ cần thêm khi có hình mẫu.
+% Hình: bieu-do loai=doan-thang trong chat (chon: chạm điểm; ve: đặt điểm), số liệu cố định. Câu lấy sao
+%   cho số liệu bằng bảng (array trong \[…\]), không phụ thuộc hình.
 % Số liệu tham số được dựng theo chiều tăng/giảm cố định (dieukien) để đáp án không đổi.
 % Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
 % Mã bài: k7-b19 · phan: thong-ke
@@ -15,16 +15,18 @@
 \muctieu{Đọc được giá trị của số liệu ở từng mốc thời gian trên biểu đồ đoạn thẳng.}
 \yccd{Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph). Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được những dạng biểu diễn khác nhau cho một tập dữ liệu.}
 \cherry{Chào \ten!}
-% HÌNH: biểu đồ đoạn thẳng "Nhiệt độ trong ngày": 6 giờ 22, 9 giờ 26, 12 giờ 31, 15 giờ 29, 18 giờ 24 (°C);
-%       chạm điểm lúc 12 giờ (lamhinh: Chạm điểm cao nhất!).
 \dinhnghia{Biểu đồ đoạn thẳng}{Biểu đồ đoạn thẳng biểu diễn sự thay đổi của một đại lượng theo thời gian: trục ngang ghi các mốc thời gian, trục đứng ghi số liệu; mỗi điểm biểu diễn số liệu tại một mốc thời gian; hai điểm liên tiếp được nối bằng một đoạn thẳng.}
-\begin{thu}{Biểu đồ đoạn thẳng về nhiệt độ: 6 giờ: $22^\circ$C; 9 giờ: $26^\circ$C; 12 giờ: $31^\circ$C; 15 giờ: $29^\circ$C; 18 giờ: $24^\circ$C. Nhiệt độ lúc 15 giờ?}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Nhiệt độ trong ngày; truc=Giờ; trucso=°C; nhan=6 giờ,9 giờ,12 giờ,15 giờ,18 giờ; so=22,26,31,29,24; tu=20; thao=chon; dung=12 giờ}}
+\lamhinh{Chạm điểm cao nhất!}{Chuẩn! $31^\circ$C lúc 12 giờ.}{Điểm nào nằm cao nhất?}
+\nhac{15 giờ}{Còn điểm cao hơn nữa.}
+\begin{thu}{Theo biểu đồ trên, nhiệt độ lúc 15 giờ?}
 \dung{$29^\circ$C}{Điểm ứng với mốc 15 giờ.}
 \sai{$31^\circ$C}{Đó là lúc 12 giờ.}
 \sai{$24^\circ$C}{Đó là lúc 18 giờ.}
 \end{thu}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Số sách thư viện cho mượn; truc=Ngày; trucso=Cuốn; nhan=Thứ Hai,Thứ Ba,Thứ Tư,Thứ Năm,Thứ Sáu; so=18,25,20,30,22; thao=chon; dung=Thứ Tư}}
+\lamhinh{Ngày nào cho mượn $20$ cuốn?}{Đúng!}{Đọc số ghi ở từng điểm.}
 
-% HÌNH: biểu đồ đoạn thẳng nhiệt độ 6h–18h với v1..v5 (tham số); chạm điểm mốc 9 giờ.
 \begin{ex}
 \vuasuc
 %@ v1 = ngaunhien(18, 23)
@@ -40,7 +42,6 @@ Nhiệt độ lúc 9 giờ là
 \loigiai{Điểm ở mốc 9 giờ ứng với ${{v2}}^\circ$C.}
 \end{ex}
 
-% HÌNH: biểu đồ đoạn thẳng nhiệt độ 6h–18h với v1..v5; chạm điểm có giá trị v4.
 \begin{ex}
 \vuasuc
 %@ v1 = ngaunhien(18, 23)
@@ -56,7 +57,6 @@ Lúc mấy giờ nhiệt độ là ${{v4}}^\circ$C?
 \loigiai{Giá trị ${{v4}}^\circ$C nằm ở mốc 15 giờ.}
 \end{ex}
 
-% HÌNH: biểu đồ đoạn thẳng nhiệt độ 6h–18h với v1..v5; chạm hai điểm 6 giờ và 15 giờ.
 \begin{exfb}
 %@ v1 = ngaunhien(18, 23)
 %@ v2 = v1 + ngaunhien(2, 4)
@@ -73,7 +73,6 @@ Nhiệt độ lúc 15 giờ cao hơn lúc 6 giờ bao nhiêu độ C?
 \loigiai{Lúc 15 giờ: ${{v4}}^\circ$C; lúc 6 giờ: ${{v1}}^\circ$C. Cao hơn ${{v4}}-{{v1}}={{v4 - v1}}$ độ C.}
 \end{exfb}
 
-% HÌNH: biểu đồ đoạn thẳng nhiệt độ 6h–18h với v1..v5.
 \begin{extf}
 %@ v1 = ngaunhien(18, 23)
 %@ v2 = v1 + ngaunhien(2, 4)
@@ -88,7 +87,6 @@ Mỗi ý sau đúng hay sai?
 \loigiai{Trục ngang ghi mốc thời gian, trục đứng ghi nhiệt độ. Lúc 18 giờ: ${{v5}}^\circ$C. Năm mốc cho $5$ điểm, nối liên tiếp được $4$ đoạn thẳng.}
 \end{extf}
 
-% HÌNH: biểu đồ đoạn thẳng "Số sách thư viện cho mượn" Thứ Hai–Thứ Sáu, s1..s5.
 \begin{exfb}
 %@ s1 = ngaunhien(12, 30)
 %@ s2 = ngaunhien(12, 30)
@@ -109,9 +107,10 @@ Cả tuần thư viện cho mượn bao nhiêu cuốn sách?
 \muctieu{Sắp đúng các bước vẽ biểu đồ đoạn thẳng từ bảng số liệu.}
 \yccd{Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph). Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được những dạng biểu diễn khác nhau cho một tập dữ liệu.}
 \cherry{Bốn bước: trục, điểm, nối, ghi tên.}
-% HÌNH: biểu đồ đoạn thẳng dựng dần theo 4 bước (trục → điểm → nối → tên), từ bảng 2019–2023;
-%       khi có hình mẫu: học sinh chạm vị trí đặt điểm của một mốc.
 \quytac{Các bước vẽ biểu đồ đoạn thẳng}{Bước 1: Vẽ trục ngang ghi các mốc thời gian, trục đứng ghi số liệu (chọn khoảng chia thích hợp). \\ Bước 2: Ứng với mỗi mốc thời gian, xác định điểm biểu diễn số liệu tại mốc đó. \\ Bước 3: Nối mỗi điểm với điểm kế tiếp bằng một đoạn thẳng. \\ Bước 4: Ghi tên biểu đồ, tên các trục, số liệu tại các điểm.}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Số cây lớp 7A trồng được; truc=Năm; trucso=Số cây; nhan=2019,2020,2021,2022,2023; so=25,30,40,35,45; thao=ve; an=2021,2023}}
+\lamhinh{Đặt điểm năm 2021 ($40$ cây) và 2023 ($45$ cây)!}{Đúng! Điểm thẳng trên mốc năm, ngang mức số cây.}{Dóng thẳng lên từ mốc năm.}
+\nhac{2023}{Năm 2023 có $45$ cây.}
 \begin{thu}{Xác định xong các điểm, bước tiếp theo là}
 \dung{Nối các điểm liên tiếp bằng đoạn thẳng}{Đó là Bước 3.}
 \sai{Vẽ hai trục}{Hai trục vẽ đầu tiên rồi.}
@@ -126,7 +125,6 @@ Từ bảng số liệu có ${{n}}$ mốc thời gian, khi vẽ biểu đồ đo
 \loigiai{Bước 1 là vẽ hai trục: trục ngang ghi mốc thời gian, trục đứng ghi số liệu.}
 \end{ex}
 
-% HÌNH: biểu đồ đoạn thẳng "Số cây trồng được" 2019–2023, w1..w5; chạm vị trí điểm năm 2021.
 \begin{ex}
 \vuasuc
 %@ w1 = ngaunhien(20, 35)
@@ -172,15 +170,19 @@ Vẽ biểu đồ đoạn thẳng từ bảng có ${{n}}$ mốc thời gian. M�
 \muctieu{Mô tả số liệu tăng, giảm theo thời gian trên biểu đồ đoạn thẳng.}
 \yccd{Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được mối liên hệ giữa thống kê với những kiến thức trong các môn học khác trong Chương trình lớp 7 (ví dụ: Lịch sử và Địa lí lớp 7, Khoa học tự nhiên lớp 7,...) và trong thực tiễn (ví dụ: môi trường, y học, tài chính,...).}
 \cherry{Đi lên là tăng, đi xuống là giảm.}
-% HÌNH: biểu đồ đoạn thẳng "Lượng mưa" tháng 5–9: 120, 180, 250, 210, 160 (mm); chạm đoạn đi xuống.
 \luuy{Đọc từ trái sang phải: đoạn thẳng đi lên thì số liệu tăng; đi xuống thì số liệu giảm; nằm ngang thì số liệu không đổi. Đoạn càng dốc thì số liệu thay đổi càng nhiều.}
-\begin{thu}{Lượng mưa tháng 5: $120$ mm, tháng 6: $180$ mm. Đoạn thẳng nối hai điểm này}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Lượng mưa các tháng; truc=Tháng; trucso=mm; nhan=5,6,7,8,9; so=120,180,250,210,160; thao=chon; dung=8,9}}
+\lamhinh{Chạm các tháng mưa ít hơn tháng trước!}{Chuẩn! Đoạn đi xuống.}{Đoạn nối tới điểm đó đi lên hay đi xuống?}
+\nhac{7}{Đoạn tới tháng 7 đi lên.}
+\begin{thu}{Theo biểu đồ trên, đoạn thẳng từ tháng 5 đến tháng 6}
 \dung{đi lên}{Số liệu tăng.}
 \sai{đi xuống}{$180$ lớn hơn hay nhỏ hơn $120$?}
 \sai{nằm ngang}{Hai số liệu có bằng nhau không?}
 \end{thu}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Số cây trường trồng được; truc=Năm; trucso=Số cây; nhan=2019,2020,2021,2022,2023; so=25,30,42,36,40; thao=chon; dung=2021}}
+\lamhinh{Năm nào tăng nhiều nhất so với năm trước?}{Đúng! Đoạn 2020–2021 dốc lên nhất.}{Tìm đoạn đi lên dốc nhất.}
+\nhac{2023}{Từ 2022 đến 2023 chỉ tăng $4$ cây.}
 
-% HÌNH: biểu đồ đoạn thẳng "Số cây trồng được" 2019–2023, w1..w5; chạm đoạn 2021–2022.
 \begin{ex}
 \vuasuc
 %@ w1 = ngaunhien(20, 35)
@@ -196,7 +198,6 @@ Trên biểu đồ đoạn thẳng, đoạn từ năm 2021 đến năm 2022
 \loigiai{${{w4}}<{{w3}}$ nên đoạn đi xuống, số cây giảm.}
 \end{ex}
 
-% HÌNH: như câu trên; chạm đoạn 2019–2020.
 \begin{ex}
 \vuasuc
 %@ w1 = ngaunhien(20, 35)
@@ -212,7 +213,6 @@ Trên biểu đồ đoạn thẳng, đoạn từ năm 2019 đến năm 2020
 \loigiai{${{w2}}>{{w1}}$ nên đoạn đi lên, số cây tăng.}
 \end{ex}
 
-% HÌNH: như câu trên; chạm hai điểm 2021, 2022.
 \begin{exfb}
 %@ w1 = ngaunhien(20, 35)
 %@ w2 = w1 + ngaunhien(3, 6)
@@ -229,7 +229,6 @@ Từ năm 2021 đến năm 2022, số cây giảm bao nhiêu?
 \loigiai{${{w3}}-{{w4}}={{w3 - w4}}$ (cây).}
 \end{exfb}
 
-% HÌNH: như câu trên; chạm đoạn dốc lên nhiều nhất.
 \begin{ex}
 %@ w1 = ngaunhien(20, 35)
 %@ w2 = w1 + ngaunhien(3, 6)
@@ -244,7 +243,6 @@ Số cây tăng nhiều nhất trong khoảng nào?
 \loigiai{Mức tăng: 2019–2020: ${{w2 - w1}}$; 2020–2021: ${{w3 - w2}}$; 2022–2023: ${{w5 - w4}}$ (2021–2022 giảm). Lớn nhất là ${{w3 - w2}}$, từ 2020 đến 2021: đoạn dốc lên nhiều nhất.}
 \end{ex}
 
-% HÌNH: như câu trên.
 \begin{extf}
 %@ w1 = ngaunhien(20, 35)
 %@ w2 = w1 + ngaunhien(3, 6)

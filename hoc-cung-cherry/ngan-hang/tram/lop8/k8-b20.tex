@@ -1,7 +1,8 @@
 % =====================================================================
 % Toán 8 · Bài 20 (KNTT): Phân tích số liệu thống kê dựa vào biểu đồ.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: hình mẫu biểu đồ (cột, cột kép, quạt tròn, đoạn thẳng) CHƯA có; chat tạm bằng chữ, xem các dòng "% HÌNH:".
+% Hình: bieu-do trong chat, số liệu cố định. Biểu đồ cột chưa có trục đứng không bắt đầu từ 0 (tu= chỉ
+%   dùng cho đoạn thẳng): trạm 3 minh họa bằng hai biểu đồ đoạn thẳng liên tiếp (trục từ 0, trục từ 100).
 % Câu lấy sao không phụ thuộc hình: số liệu đọc từ biểu đồ được ghi bằng lời.
 % Chưa có câu cũ trên Supabase (chuong k8-b20): soạn mới.
 % Mã bài: k8-b20 · phan: thong-ke
@@ -14,9 +15,10 @@
 \yccd{Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph).}
 \cherry{Chào \ten!}
 \cherry{Cột cao nhất là số liệu lớn nhất!}
-% HÌNH: biểu đồ cột số cây trồng được của bốn lớp 8A–8D; học sinh chạm cột cao nhất, cột thấp nhất.
 \quytac{Đọc và so sánh}{Cột cao nhất (điểm cao nhất) ứng với số liệu lớn nhất, cột thấp nhất ứng với số liệu nhỏ nhất. \\ Số lớn hơn số nhỏ bao nhiêu: lấy hiệu. Số lớn gấp mấy lần số nhỏ: lấy thương.}
-\begin{thu}{Lớp 8A trồng $30$ cây, lớp 8B trồng $10$ cây. Lớp 8A trồng gấp mấy lần lớp 8B?}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; ten=Số cây các lớp trồng được; truc=Lớp; trucso=Số cây; nhan=8A,8B,8C,8D; so=30,10,45,25; thao=chon; dung=8B,8C}}
+\lamhinh{Chạm cột cao nhất và cột thấp nhất!}{Chuẩn! 8C nhiều nhất, 8B ít nhất.}{So chiều cao các cột.}
+\begin{thu}{Theo biểu đồ trên, lớp 8A trồng gấp mấy lần lớp 8B?}
 \dung{$3$ lần}{$30:10=3$.}
 \sai{$20$ lần}{$20$ là hiệu. "Gấp mấy lần" thì tính gì?}
 \sai{$40$ lần}{"Gấp mấy lần" thì chia số lớn cho số nhỏ.}
@@ -82,8 +84,10 @@ Biểu đồ cột kép cho biết số học sinh nam, nữ của hai lớp: l�
 \muctieu{Từ biểu đồ đoạn thẳng, mô tả số liệu tăng, giảm hay không đổi theo thời gian.}
 \yccd{Phát hiện được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph).}
 \cherry{Đường đi lên hay đi xuống?}
-% HÌNH: biểu đồ đoạn thẳng có ba đoạn; học sinh chạm đoạn đi lên, đoạn đi xuống.
 \quytac{Nhận ra xu hướng}{Trên biểu đồ đoạn thẳng, đoạn đi lên: số liệu tăng; đoạn đi xuống: số liệu giảm; đoạn nằm ngang: số liệu không đổi. \\ Mốc sau luôn lớn hơn mốc trước: tăng liên tục; mốc sau luôn nhỏ hơn mốc trước: giảm liên tục.}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Số học sinh câu lạc bộ cờ vua; truc=Năm; trucso=Số HS; nhan=2020,2021,2022,2023; so=30,36,32,40; thao=chon; dung=2021,2023}}
+\lamhinh{Chạm các năm tăng so với năm trước!}{Đúng! Đoạn tới các năm đó đi lên.}{Đoạn nối tới điểm đó đi lên hay đi xuống?}
+\nhac{2022}{Đoạn tới năm 2022 đi xuống.}
 \begin{thu}{Số học sinh giỏi của trường qua bốn năm: $12$, $15$, $19$, $24$. Xu hướng?}
 \dung{Tăng liên tục}{Năm sau luôn nhiều hơn năm trước.}
 \sai{Giảm liên tục}{So sánh $15$ với $12$.}
@@ -148,8 +152,10 @@ Biểu đồ đoạn thẳng cho biết nhiệt độ trung bình ($^\circ$C) b�
 \muctieu{Chỉ ra biểu đồ gây hiểu lầm: trục đứng không bắt đầu từ 0, vạch chia không đều, tỉ lệ phần trăm sai.}
 \yccd{Nhận biết được mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn. Từ đó, nhận biết được số liệu không chính xác trong những ví dụ đơn giản.}
 \cherry{Nhìn kĩ trục đứng bắt đầu từ đâu!}
-% HÌNH: hai biểu đồ cột cùng số liệu (100 và 110): một biểu đồ trục đứng bắt đầu từ 0, một biểu đồ trục bắt đầu từ 90 (cột B trông gấp đôi cột A).
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Số khách (trục đứng từ 0); truc=Năm; trucso=Khách; nhan=2020,2021,2022,2023; so=100,102,105,110}}
 \luuy{Biểu đồ dễ gây hiểu lầm khi: trục đứng không bắt đầu từ $0$ (chênh lệch trông lớn hơn thật); khoảng chia trên trục không đều; tổng các tỉ lệ trên biểu đồ hình quạt tròn khác $100\%$.}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Cùng số liệu (trục đứng từ 100); truc=Năm; trucso=Khách; nhan=2020,2021,2022,2023; so=100,102,105,110; tu=100}}
+\vidu{Hai biểu đồ trên cùng số liệu. Biểu đồ thứ hai cho cảm giác gì?}{Số khách trông như tăng vọt, thật ra chỉ tăng từ $100$ lên $110$ vì trục đứng bắt đầu từ $100$.}
 \begin{thu}{Trục đứng bắt đầu từ $90$; cột A ứng với $100$, cột B ứng với $110$. Trên hình, cột B cao gấp mấy lần cột A?}
 \dung{$2$ lần}{Trên hình, hai cột cao $110-90=20$ và $100-90=10$ đơn vị.}
 \sai{$\dfrac{11}{10}$ lần}{Đó là tỉ số thật. Trên hình, cột tính từ vạch nào?}

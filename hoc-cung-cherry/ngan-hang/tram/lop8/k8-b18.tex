@@ -1,7 +1,8 @@
 % =====================================================================
 % Toán 8 · Bài 18 (KNTT): Thu thập và phân loại dữ liệu.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: chưa có hình mẫu hợp (thẻ phân loại chỉ nhận công thức, chưa nhận chữ); chat tạm bằng chữ, xem các dòng "% HÌNH:".
+% Hình: chon-chu (thẻ phân loại chỉ nhận công thức nên dùng chạm cụm chữ): trạm 1 tô rời rạc/liên tục,
+%   trạm 2 chạm cách gián tiếp, trạm 3 chạm số liệu vô lí.
 % Câu lấy sao không phụ thuộc hình: dữ liệu ghi bằng lời, không bảng (app chưa nhận tabular).
 % Chưa có câu cũ trên Supabase (chuong k8-b18): soạn mới.
 % Mã bài: k8-b18 · phan: thong-ke
@@ -14,14 +15,12 @@
 \yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ nhiều nguồn khác nhau: văn bản; bảng biểu; kiến thức trong các lĩnh vực giáo dục khác (Địa lí, Lịch sử, Giáo dục môi trường, Giáo dục tài chính,...); phỏng vấn, truyền thông, Internet; thực tiễn (môi trường, tài chính, y tế, giá cả thị trường,...).}
 \cherry{Chào \ten!}
 \cherry{Dữ liệu là số hay là chữ?}
-% HÌNH: thẻ phân loại có chữ (kéo thẻ "Màu áo", "Số anh chị em", "Chiều cao (cm)", "Môn học yêu thích", "Thời gian chạy 100 m" vào ba ô Định tính / Định lượng rời rạc / Định lượng liên tục).
 \dinhnghia{Dữ liệu định tính, định lượng}{Dữ liệu định lượng là dữ liệu biểu diễn bằng số. Dữ liệu định tính là dữ liệu không phải là số, biểu diễn bằng từ, chữ cái, kí hiệu, …}
 \dinhnghia{Rời rạc, liên tục}{Dữ liệu định lượng rời rạc: số liệu đếm được (số học sinh, số bàn thắng, …). Dữ liệu định lượng liên tục: số liệu đo được, có thể nhận mọi giá trị trong một khoảng (chiều cao, cân nặng, thời gian, …).}
-\begin{thu}{Màu áo yêu thích của các bạn trong lớp là dữ liệu gì?}
-\dung{Định tính}{Màu áo (đỏ, xanh, …) không phải là số.}
-\sai{Định lượng rời rạc}{"Đỏ", "xanh" có phải là số không?}
-\sai{Định lượng liên tục}{Dữ liệu này có đo được bằng số không?}
-\end{thu}
+\hinhrieng{\hinhmau{chon-chu}{cau=Phiếu hỏi ghi:|màu áo,|số anh chị em,|chiều cao (cm),|môn học yêu thích,|thời gian chạy $100$ m (giây).; nhom=Rời rạc:3; nhom=Liên tục:4,6}}
+\lamhinh{Tô rời rạc, liên tục. Định tính để trống!}{Chuẩn! Màu áo, môn học là định tính.}{Đếm được hay đo được?}
+\nhac{2}{Màu áo có phải là số không?}
+\nhac{5}{Môn học có phải là số không?}
 \begin{thu}{Cân nặng (kg) của các bạn là dữ liệu gì?}
 \dung{Định lượng liên tục}{Cân nặng là số đo, nhận mọi giá trị trong một khoảng.}
 \sai{Định lượng rời rạc}{Cân nặng là đếm hay đo?}
@@ -73,7 +72,6 @@ Lớp 8B có ${{n}}$ học sinh, trong đó ${{a}}$ bạn đi xe đạp đến t
 \muctieu{Chọn cách thu thập phù hợp: trực tiếp (quan sát, làm thí nghiệm, lập phiếu hỏi, phỏng vấn) hay gián tiếp (nguồn có sẵn).}
 \yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ nhiều nguồn khác nhau: văn bản; bảng biểu; kiến thức trong các lĩnh vực giáo dục khác (Địa lí, Lịch sử, Giáo dục môi trường, Giáo dục tài chính,...); phỏng vấn, truyền thông, Internet; thực tiễn (môi trường, tài chính, y tế, giá cả thị trường,...).}
 \cherry{Tự đo, tự hỏi hay tra sẵn?}
-% HÌNH: hai ô "Trực tiếp" / "Gián tiếp" với các thẻ chữ (đếm xe qua cổng, phiếu hỏi, đo nhiệt độ, tra Internet, sách Địa lí).
 \dinhnghia{Thu thập dữ liệu}{Thu thập trực tiếp: quan sát, làm thí nghiệm, lập phiếu hỏi, phỏng vấn. \\ Thu thập gián tiếp: lấy dữ liệu có sẵn từ sách, báo, Internet, cơ quan thống kê, …}
 \luuy{Dữ liệu khó tự đo (dân số, diện tích các tỉnh, …) thì thu thập gián tiếp. Ý kiến, sở thích của các bạn thì lập phiếu hỏi hoặc phỏng vấn.}
 \begin{thu}{Muốn biết món ăn sáng yêu thích của các bạn trong lớp, nên làm gì?}
@@ -81,6 +79,10 @@ Lớp 8B có ${{n}}$ học sinh, trong đó ${{a}}$ bạn đi xe đạp đến t
 \sai{Tra trên Internet}{Internet có biết sở thích của lớp mình không?}
 \sai{Làm thí nghiệm}{Sở thích có đo bằng thí nghiệm được không?}
 \end{thu}
+\hinhrieng{\hinhmau{chon-chu}{cau=Đếm xe qua cổng,|phát phiếu hỏi,|đo nhiệt độ,|tra Internet,|đọc sách Địa lí.; dung=4,5}}
+\lamhinh{Chạm các cách thu thập gián tiếp!}{Chuẩn! Lấy dữ liệu có sẵn.}{Cách nào dùng dữ liệu người khác đã ghi sẵn?}
+\nhac{2}{Phiếu do em tự phát, tự hỏi.}
+\nhac{3}{Em tự đo đấy!}
 
 \begin{ex}
 \vuasuc
@@ -127,7 +129,8 @@ Lớp 8C có ${{n}}$ học sinh. Cô phát phiếu hỏi cho cả lớp, thu v�
 \muctieu{Phát hiện dữ liệu không hợp lí (vô lí, mâu thuẫn) và mẫu khảo sát không đại diện.}
 \yccd{Chứng tỏ được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản (ví dụ: tính hợp lí trong các số liệu điều tra; tính hợp lí của các quảng cáo,...).}
 \cherry{Số liệu này có thật không?}
-% HÌNH: bảng số liệu chiều cao có một ô vô lí (15 cm) tô đỏ khi học sinh chạm đúng.
+\hinhrieng{\hinhmau{chon-chu}{cau=Chiều cao (cm) của năm bạn lớp 8:|$152$,|$148$,|$15$,|$160$,|$157$.; dung=4}}
+\lamhinh{Chạm số liệu vô lí!}{Đúng! Không bạn lớp 8 nào cao $15$ cm.}{Học sinh lớp 8 cao khoảng bao nhiêu?}
 \luuy{Dữ liệu không hợp lí khi: có giá trị vô lí (học sinh lớp 8 cao $15$ cm); tổng các phần lớn hơn toàn thể; tổng các tỉ lệ phần trăm của các phần khác $100\%$.}
 \tinhchat{Tính đại diện}{Muốn kết luận cho cả một nhóm thì dữ liệu phải thu thập từ các thành phần đại diện cho cả nhóm đó (ví dụ: hỏi các bạn ở mọi khối lớp, cả nam và nữ), không chỉ một phần nhỏ.}
 \begin{thu}{Muốn biết môn thể thao yêu thích của học sinh cả trường, An chỉ hỏi các bạn trong đội bóng đá. Kết quả có đại diện không?}
