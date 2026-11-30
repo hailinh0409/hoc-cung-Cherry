@@ -86,7 +86,8 @@ for (const f of files) {
   const txt = textOnly(src);
   const uni = txt.match(/[≤≥∈∉≠×÷⊂∅]/g);
   if (uni) W.push(`Kí hiệu toán ngoài $…$: ${[...new Set(uni)].join(' ')} (đặt vào công thức)`);
-  const big = mathOnly(src).match(/(?<![\d.,])\d{4,}(?![\d])/g);
+  // chỉ phần nguyên: chữ số sau dấu phẩy thập phân ({,} hoặc ,) không cần tách nhóm
+  const big = mathOnly(src).match(/(?<![\d.,]|\{,\}|\\,)\d{4,}(?![\d])/g);
   if (big) W.push(`Số từ 4 chữ số chưa tách nhóm bằng \\,: ${[...new Set(big)].slice(0, 6).join(', ')}`);
   P.warnings.forEach(w => W.push(errorText(w)));
   nErr += E.length; nWarn += W.length;
