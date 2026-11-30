@@ -1,0 +1,191 @@
+% =====================================================================
+% Toán 7 · Bài 9 (KNTT): Hai đường thẳng song song và dấu hiệu nhận biết.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k7.md.
+% Hình: app chưa có hình mẫu hình học. Tạm soạn bằng chữ + công thức; mỗi trạm có dòng "% HÌNH: …".
+% Câu lấy sao không dùng cách đánh số góc A1…A4 (phụ thuộc hình), mà gọi góc bằng ba điểm và nói rõ vị trí:
+%   "c cắt a tại A, cắt b tại B; M thuộc a, N thuộc b nằm cùng phía / khác phía đối với c;
+%    trên c bốn điểm theo thứ tự E, A, B, F".
+%   Quy ước dạy trong chat: góc "trong" là góc nằm giữa a và b.
+%   So le trong: cả hai góc trong, ở hai phía của c. Đồng vị: cùng phía của c, một góc trong, một góc ngoài.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b9), bỏ "quan sát hình vẽ", thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b9 · phan: hinh-hoc
+% =====================================================================
+\chude{Hai đường thẳng song song và dấu hiệu nhận biết}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Gọi tên các cặp góc}
+\muctieu{Chỉ ra cặp góc so le trong, cặp góc đồng vị.}
+\yccd{Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.}
+\cherry{Chào \ten!}
+% HÌNH: hai đường thẳng a, b (gần nằm ngang, chưa cần song song) bị đường thẳng c cắt tại A (trên) và B (dưới).
+% Vùng giữa a và b tô nền nhạt ("trong"). Bốn góc ở A, bốn góc ở B. Chạm một góc ở A thì góc so le trong
+% với nó ở B sáng lam, góc đồng vị sáng cam. Ghi nhãn các điểm M, N, E, F như trong câu hỏi.
+\cherry{Góc \textbf{trong}: nằm giữa $a$ và $b$.}
+\dinhnghia{So le trong}{Cả hai góc nằm \textbf{trong}, ở \textbf{hai phía} của $c$.}
+\dinhnghia{Đồng vị}{Hai góc \textbf{cùng phía} của $c$: một góc trong, một góc ngoài.}
+\tomtat{Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ tại $A$, $B$ tạo thành bốn góc ở đỉnh $A$ và bốn góc ở đỉnh $B$. Hai góc so le trong là hai góc nằm giữa $a$ và $b$, ở hai phía của $c$ (có hai cặp). Hai góc đồng vị là hai góc ở cùng phía của $c$ và ở cùng vị trí đối với $a$ và $b$: một góc nằm giữa $a$, $b$ thì góc kia nằm ngoài (có bốn cặp). Nếu trong các góc tạo thành có một cặp góc so le trong bằng nhau thì cặp góc so le trong còn lại bằng nhau và các cặp góc đồng vị bằng nhau.}
+\begin{thu}{$M\in a$, $N\in b$ khác phía đối với $c$. $\widehat{MAB}$ và $\widehat{ABN}$ là cặp góc gì?}
+\dung{So le trong}{Cả hai góc trong, ở hai phía của $c$.}
+\sai{Đồng vị}{Đồng vị thì cùng phía hay khác phía của $c$?}
+\sai{Đối đỉnh}{Hai góc đối đỉnh phải chung đỉnh.}
+\end{thu}
+\begin{thu}{Hai góc ở $A$ và $B$, cùng phía của $c$, một góc trong, một góc ngoài. Đó là cặp góc gì?}
+\dung{Đồng vị}{Cùng phía, một trong, một ngoài.}
+\sai{So le trong}{So le trong thì cả hai góc đều nằm trong.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Đường thẳng $c$ cắt hai đường thẳng $m$, $n$ lần lượt tại $P$, $Q$. Lấy $H\in m$, $K\in n$ nằm khác phía đối với $c$. Hai góc $\widehat{HPQ}$ và $\widehat{PQK}$ là
+\choice{\True hai góc so le trong}{hai góc đồng vị \sai{Hai góc này cùng phía hay khác phía của $c$?}}{hai góc kề bù \sai{Hai góc kề bù phải chung đỉnh.}}{hai góc đối đỉnh \sai{Hai góc đối đỉnh phải chung đỉnh.}}
+\loigiai{Hai góc $\widehat{HPQ}$, $\widehat{PQK}$ đều nằm giữa $m$ và $n$, ở hai phía của $c$ nên là hai góc so le trong.}
+\end{ex}
+
+\begin{ex}
+Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ lần lượt tại $A$, $B$. Trên $c$ lấy $E$, $F$ sao cho bốn điểm theo thứ tự $E$, $A$, $B$, $F$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $c$. Góc đồng vị với $\widehat{NBA}$ là
+\choice{\True $\widehat{MAE}$}{$\widehat{MAB}$ \sai{$\widehat{MAB}$ và $\widehat{NBA}$ đều nằm trong. Hai góc đồng vị có như thế không?}}{$\widehat{NBF}$ \sai{Hai góc đồng vị nằm ở hai đỉnh khác nhau.}}
+\loigiai{$\widehat{NBA}$ nằm trong (giữa $a$, $b$). Góc đồng vị với nó ở đỉnh $A$, cùng phía với $N$ đối với $c$, và nằm ngoài: đó là $\widehat{MAE}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(30, 80)
+%@ dieukien: a != 45
+Đường thẳng $c$ cắt $a$, $b$ lần lượt tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, biết cặp góc so le trong $\widehat{MAB}=\widehat{ABN}={{a}}^\circ$. Cặp góc so le trong còn lại có số đo
+\choice{\True cùng bằng ${{180 - a}}^\circ$}{cùng bằng ${{a}}^\circ$ \sai{Mỗi góc còn lại kề bù với góc nào?}}{${{a}}^\circ$ và ${{180 - a}}^\circ$ \sai{Một cặp so le trong bằng nhau thì cặp còn lại thế nào?}}{cùng bằng ${{90 - a}}^\circ$ \sai{Tổng hai góc kề bù là bao nhiêu độ?}}
+\loigiai{Mỗi góc của cặp so le trong còn lại kề bù với một góc ${{a}}^\circ$ nên cùng bằng $180^\circ-{{a}}^\circ={{180 - a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(30, 80)
+Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ tại $A$, $B$ tạo thành 8 góc (không kể góc bẹt). Biết có một cặp góc so le trong cùng bằng ${{a}}^\circ$. Trong 8 góc đó, có bao nhiêu góc bằng ${{a}}^\circ$?
+\shortans{4}
+\saithuong{2}{Góc đối đỉnh với mỗi góc ${{a}}^\circ$ thì sao?}
+\saithuong{8}{Góc kề bù với góc ${{a}}^\circ$ có bằng nó không?}
+\loigiai{Ở mỗi đỉnh $A$, $B$ có một góc ${{a}}^\circ$ và góc đối đỉnh với nó cũng bằng ${{a}}^\circ$; hai góc còn lại kề bù nên bằng ${{180 - a}}^\circ$. Vậy có $4$ góc bằng ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(35, 80)
+Đường thẳng $c$ cắt $a$, $b$ lần lượt tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}=\widehat{ABN}={{a}}^\circ$. Lấy $E$ trên tia đối của tia $AB$, $M'$ trên tia đối của tia $AM$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{MAB}$ và $\widehat{ABN}$ là hai góc so le trong}{\True $\widehat{M'AB}={{180 - a}}^\circ$}{$\widehat{MAE}={{a}}^\circ$}{$\widehat{MAB}$ và $\widehat{ABN}$ là hai góc đồng vị}
+\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ đều nằm trong, ở hai phía của $c$: so le trong, không phải đồng vị. $\widehat{M'AB}$ và $\widehat{MAE}$ đều kề bù với $\widehat{MAB}$ nên cùng bằng ${{180 - a}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng dấu hiệu so le trong, đồng vị}
+\muctieu{Kết luận hai đường thẳng song song từ một cặp góc so le trong hoặc đồng vị bằng nhau.}
+\yccd{Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.}
+% HÌNH: c cắt a, b tại A, B; hai góc so le trong đánh dấu cùng số đo (ví dụ 50° và 50°).
+% Khi học sinh chọn đúng, a và b hiện dấu mũi tên song song; đổi một góc thành 55° thì a, b cắt nhau ở xa.
+\cherry{Chỉ cần \textbf{một} cặp góc bằng nhau.}
+\tinhchat{Dấu hiệu nhận biết}{$c$ cắt $a$, $b$ tạo một cặp góc \textbf{so le trong} bằng nhau, hoặc một cặp góc \textbf{đồng vị} bằng nhau thì $a\parallel b$.}
+\tomtat{Hai đường thẳng song song là hai đường thẳng không có điểm chung, kí hiệu $a\parallel b$. Dấu hiệu nhận biết: nếu đường thẳng $c$ cắt hai đường thẳng $a$, $b$ và trong các góc tạo thành có một cặp góc so le trong bằng nhau (hoặc một cặp góc đồng vị bằng nhau) thì $a$ và $b$ song song với nhau.}
+\begin{thu}{$c$ cắt $a$, $b$; một cặp góc đồng vị cùng bằng $65^\circ$. Kết luận gì?}
+\dung{$a\parallel b$}{Dấu hiệu đồng vị.}
+\sai{$a$ cắt $b$}{Cặp góc đồng vị bằng nhau cho ta điều gì?}
+\sai{Chưa kết luận được}{Dấu hiệu cần mấy cặp góc bằng nhau?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(35, 145)
+%@ dieukien: a != 90
+Đường thẳng $c$ cắt hai đường thẳng phân biệt $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}={{a}}^\circ$. Để $a\parallel b$ thì $\widehat{ABN}$ phải bằng bao nhiêu độ?
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{Dấu hiệu cần hai góc so le trong thế nào với nhau?}
+\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ là hai góc so le trong. Để $a\parallel b$ thì $\widehat{ABN}=\widehat{MAB}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(40, 140)
+%@ dieukien: a != 90
+Đường thẳng $c$ cắt hai đường thẳng phân biệt $m$, $n$ tạo thành một cặp góc đồng vị cùng bằng ${{a}}^\circ$. Kết luận nào đúng?
+\choice{\True $m\parallel n$}{$m$ cắt $n$ \sai{Cặp góc đồng vị bằng nhau cho ta điều gì?}}{$m\perp n$ \sai{Hai góc bằng nhau ở vị trí đồng vị nói gì về $m$ và $n$?}}{Chưa đủ dữ kiện \sai{Dấu hiệu cần mấy cặp góc bằng nhau?}}
+\loigiai{Cặp góc đồng vị bằng nhau (cùng bằng ${{a}}^\circ$) nên $m\parallel n$ theo dấu hiệu nhận biết.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(100, 150)
+Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ lần lượt tại $A$, $B$. Trên $c$ lấy $E$, $F$ sao cho bốn điểm theo thứ tự $E$, $A$, $B$, $F$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $c$. Biết $\widehat{MAE}={{p}}^\circ$, $\widehat{NBF}={{180 - p}}^\circ$. Khẳng định nào đúng?
+\choice{\True $a\parallel b$ vì $\widehat{MAB}=\widehat{NBF}$ (đồng vị)}{$a$ không song song với $b$ vì ${{p}}^\circ\ne{{180 - p}}^\circ$ \sai{Hai góc đã cho có ở vị trí so le trong hay đồng vị không?}}{$a\parallel b$ vì $\widehat{MAE}$ và $\widehat{NBF}$ là hai góc so le trong \sai{Hai góc này nằm trong hay nằm ngoài?}}{Chưa đủ dữ kiện \sai{Thử tính góc kề bù với $\widehat{MAE}$ xem.}}
+\loigiai{$\widehat{MAB}=180^\circ-{{p}}^\circ={{180 - p}}^\circ$ (kề bù với $\widehat{MAE}$). $\widehat{MAB}$ (trong) và $\widehat{NBF}$ (ngoài) cùng phía của $c$ nên là hai góc đồng vị, và chúng bằng nhau. Vậy $a\parallel b$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = chon(2, 3)
+%@ s = ngaunhien(12, 30)
+%@ q = ngaunhien(10, 30)
+%@ dieukien: k*s + q > 40 && k*s + q < 150 && k*s + q != 90
+Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}=({{k}}x+{{q}})^\circ$ và $\widehat{ABN}={{k*s + q}}^\circ$. Tìm $x$ để $a\parallel b$.
+\shortans{{{s}}}
+\saithuong{{{k*s}}}{Đã chia cho ${{k}}$ chưa?}
+\saithuong{{{k*s + q}}}{Đó là số đo góc. Còn $x$ thì sao?}
+\loigiai{Hai góc so le trong cần bằng nhau: ${{k}}x+{{q}}={{k*s + q}}$, suy ra ${{k}}x={{k*s}}$, $x={{s}}$.}
+\end{exfb}
+
+\begin{extf}
+Đường thẳng $c$ cắt hai đường thẳng phân biệt $a$, $b$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nếu có một cặp góc so le trong bằng nhau thì $a\parallel b$}{\True Nếu $a\perp c$ và $b\perp c$ thì $a\parallel b$}{Nếu có hai góc ở hai đỉnh khác nhau bằng nhau thì $a\parallel b$}{Nếu có một cặp góc so le trong có tổng bằng $180^\circ$ thì $a\parallel b$}
+\loigiai{Dấu hiệu cần cặp góc so le trong (hoặc đồng vị) \textbf{bằng nhau}, không phải hai góc bất kì. $a\perp c$, $b\perp c$ cho cặp góc đồng vị cùng bằng $90^\circ$ nên $a\parallel b$. Cặp so le trong $70^\circ$ và $110^\circ$ có tổng $180^\circ$ nhưng không bằng nhau.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Vẽ đường thẳng song song}
+\muctieu{Sắp đúng các bước vẽ đường thẳng song song bằng ê ke.}
+\yccd{Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.}
+% HÌNH: đường thẳng a nằm ngang, điểm A phía trên a. Đường thẳng c qua A cắt a tại B, góc tại B là 60°.
+% Ê ke (góc 60°) đặt tại A để vẽ đường thẳng b qua A; hai góc đồng vị 60° ở B và ở A được tô cùng màu.
+% Hình phụ: ê ke vẽ c vuông góc với a qua A, rồi vẽ b vuông góc với c tại A.
+\cherry{Vẽ $b$ qua $A$, song song với $a$.}
+\quytac{Dùng góc của ê ke}{1) Qua $A$ vẽ đường thẳng $c$ cắt $a$ tại $B$. \\ 2) Đo góc tạo bởi $c$ và $a$ tại $B$ (ví dụ $60^\circ$). \\ 3) Tại $A$ vẽ $b$ tạo với $c$ góc bằng thế, ở vị trí đồng vị.}
+\luuy{Cách khác: vẽ $c$ qua $A$, $c\perp a$; rồi vẽ $b$ qua $A$, $b\perp c$.}
+\tomtat{Muốn vẽ đường thẳng $b$ đi qua điểm $A$ và song song với đường thẳng $a$: vẽ đường thẳng $c$ đi qua $A$ cắt $a$ tại $B$; dùng ê ke (hoặc thước đo góc) vẽ đường thẳng $b$ đi qua $A$ tạo với $c$ một góc bằng góc tạo bởi $c$ và $a$ tại $B$, ở vị trí đồng vị (hoặc so le trong). Khi đó $b\parallel a$ theo dấu hiệu nhận biết. Cũng có thể vẽ $c\perp a$ qua $A$ rồi vẽ $b\perp c$ tại $A$.}
+\begin{thu}{Góc giữa $c$ và $a$ tại $B$ là $60^\circ$. Tại $A$ vẽ góc đồng vị bằng bao nhiêu?}
+\dung{$60^\circ$}{Đồng vị bằng nhau thì $b\parallel a$.}
+\sai{$120^\circ$}{Dấu hiệu cần hai góc đồng vị thế nào?}
+\sai{$30^\circ$}{Góc ở $A$ phải bằng góc nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(30, 80)
+%@ dieukien: a != 45
+Vẽ đường thẳng $b$ qua $A$, song song với $a$: đường thẳng $c$ qua $A$ cắt $a$ tại $B$, tạo góc ${{a}}^\circ$. Tại $A$, ta vẽ $b$ tạo với $c$ một góc ở vị trí đồng vị bằng
+\choice{\True ${{a}}^\circ$}{${{180 - a}}^\circ$ \sai{Dấu hiệu cần hai góc đồng vị thế nào?}}{${{90 - a}}^\circ$ \sai{Góc ở $A$ phải bằng góc nào?}}
+\loigiai{Hai góc đồng vị bằng nhau (cùng ${{a}}^\circ$) thì $b\parallel a$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(35, 145)
+%@ dieukien: a != 90
+Để vẽ đường thẳng $b$ qua $A$ song song với $a$, bạn Hà vẽ đường thẳng $c$ qua $A$ cắt $a$ tại $B$; một góc so le trong tại $B$ đo được ${{a}}^\circ$. Tại $A$, Hà phải vẽ góc so le trong với nó bằng bao nhiêu độ?
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{Dấu hiệu cần hai góc so le trong thế nào?}
+\loigiai{Hai góc so le trong bằng nhau thì $b\parallel a$, nên góc tại $A$ bằng ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(30, 80)
+Vẽ đường thẳng $b$ qua $A$, song song với $a$. Các bước (chưa theo thứ tự): \\ (1) Tại $A$, vẽ đường thẳng $b$ tạo với $c$ góc ${{a}}^\circ$ ở vị trí đồng vị. \\ (2) Qua $A$ vẽ đường thẳng $c$ cắt $a$ tại $B$. \\ (3) Đo góc tạo bởi $c$ và $a$ tại $B$, được ${{a}}^\circ$. \\ Thứ tự đúng là
+\choice{\True (2), (3), (1)}{(1), (2), (3) \sai{Chưa có $c$ thì góc ở bước (1) tạo với đường nào?}}{(3), (2), (1) \sai{Chưa vẽ $c$ thì đo góc giữa $c$ và $a$ thế nào?}}{(2), (1), (3) \sai{Chưa đo thì sao biết vẽ góc bao nhiêu độ?}}
+\loigiai{Vẽ $c$ (2), đo góc tại $B$ (3), rồi vẽ $b$ tạo góc đồng vị bằng ${{a}}^\circ$ (1).}
+\end{ex}
+
+\begin{ex}
+Vẽ đường thẳng $b$ qua $A$, song song với $a$ chỉ bằng góc vuông của ê ke. Các bước: \\ (1) Vẽ đường thẳng $b$ đi qua $A$ và vuông góc với $c$. \\ (2) Vẽ đường thẳng $c$ đi qua $A$ và vuông góc với $a$. \\ Cách làm đúng là
+\choice{\True (2) rồi (1)}{(1) rồi (2) \sai{Chưa có $c$ thì vẽ $b$ vuông góc với đường nào?}}{Chỉ cần (2) \sai{Vẽ xong $c$ thì đã có $b$ chưa?}}{Chỉ cần (1) \sai{Bước (1) cần đường thẳng $c$. Có chưa?}}
+\loigiai{Vẽ $c\perp a$ qua $A$ (2), rồi vẽ $b\perp c$ tại $A$ (1). Hai đường thẳng phân biệt $a$, $b$ cùng vuông góc với $c$ nên $b\parallel a$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(40, 80)
+Bạn Nam vẽ đường thẳng $c$ qua $A$ cắt $a$ tại $B$, đo được một góc so le trong tại $B$ bằng ${{a}}^\circ$, rồi vẽ đường thẳng $b$ qua $A$ tạo với $c$ góc so le trong bằng ${{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $b\parallel a$ theo dấu hiệu so le trong}{\True Nếu Nam vẽ góc đồng vị bằng ${{a}}^\circ$ thay cho góc so le trong thì vẫn có $b\parallel a$}{Nếu Nam vẽ góc so le trong tại $A$ bằng ${{180 - a}}^\circ$ thì vẫn có $b\parallel a$}{Đường thẳng $c$ phải vuông góc với $a$ thì mới vẽ được $b$}
+\loigiai{Cặp so le trong (hoặc đồng vị) bằng nhau thì $b\parallel a$. Hai góc so le trong ${{a}}^\circ$ và ${{180 - a}}^\circ$ không bằng nhau. Đường thẳng $c$ chỉ cần cắt $a$, không cần vuông góc.}
+\end{extf}
+\end{tram}

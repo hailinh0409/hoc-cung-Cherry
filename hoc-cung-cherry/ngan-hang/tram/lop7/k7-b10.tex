@@ -1,0 +1,249 @@
+% =====================================================================
+% Toán 7 · Bài 10 (KNTT): Tiên đề Euclid. Tính chất của hai đường thẳng song song.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md.
+% Hình: app chưa có hình mẫu hình học. Tạm soạn bằng chữ + công thức; mỗi trạm có dòng "% HÌNH: …".
+% Câu lấy sao gọi góc bằng ba điểm và nói rõ vị trí như Bài 9 (k7-b9.tex):
+%   "c cắt a tại A, cắt b tại B; M thuộc a, N thuộc b cùng phía / khác phía đối với c;
+%    trên c bốn điểm theo thứ tự E, A, B, F".
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b10), bỏ "quan sát hình vẽ", thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b10 · phan: hinh-hoc
+% =====================================================================
+\chude{Tiên đề Euclid. Tính chất của hai đường thẳng song song}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Hiểu tiên đề Euclid}
+\muctieu{Biết qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với nó.}
+\yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
+\cherry{Chào \ten!}
+% HÌNH: đường thẳng a nằm ngang, điểm M ở phía trên. Một đường thẳng qua M xoay được quanh M (học sinh kéo):
+% khi còn nghiêng thì hiện giao điểm với a; chỉ đúng một vị trí (đường b, tô xanh) là không cắt a.
+\cherry{Qua $M$ có bao nhiêu đường song song với $a$?}
+\dinhnghia{Tiên đề Euclid}{Qua một điểm ở ngoài một đường thẳng, chỉ có \textbf{một} đường thẳng song song với đường thẳng đó.}
+\tomtat{Tiên đề Euclid: qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó. Hệ quả: nếu $b\parallel a$ và $b$ đi qua $M$ thì mọi đường thẳng khác đi qua $M$ đều cắt $a$.}
+\begin{thu}{Điểm $M$ ở ngoài đường thẳng $a$. Có mấy đường thẳng qua $M$ song song với $a$?}
+\dung{Đúng một}{Tiên đề Euclid.}
+\sai{Vô số}{Đó là số đường thẳng qua $M$. Còn song song với $a$?}
+\sai{Không có}{Thử hình dung đường đi qua $M$, không cắt $a$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Cho đường thẳng $d$ và điểm $P$ không thuộc $d$. Số đường thẳng đi qua $P$ và song song với $d$ là
+\choice{\True đúng một}{vô số \sai{Đó là số đường thẳng qua $P$. Còn song song với $d$?}}{không có \sai{Qua $P$ có vẽ được đường thẳng không cắt $d$ không?}}{đúng hai \sai{Tiên đề Euclid nói gì?}}
+\loigiai{Theo tiên đề Euclid, qua điểm $P$ ở ngoài $d$ chỉ có một đường thẳng song song với $d$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ n = ngaunhien(3, 8)
+Qua điểm $M$ ở ngoài đường thẳng $a$, vẽ ${{n}}$ đường thẳng phân biệt. Nhiều nhất có bao nhiêu đường trong số đó song song với $a$?
+\shortans{1}
+\saithuong{{{n}}}{Tiên đề Euclid nói gì?}
+\saithuong{0}{Có thể vẽ được đường song song với $a$ qua $M$ không?}
+\loigiai{Qua $M$ chỉ có một đường thẳng song song với $a$, nên nhiều nhất $1$ đường song song với $a$.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 9)
+Qua điểm $M$ ở ngoài đường thẳng $a$, vẽ ${{n}}$ đường thẳng phân biệt, trong đó có đường thẳng $b\parallel a$. Có bao nhiêu đường trong số đó cắt $a$?
+\shortans{{{n - 1}}}
+\saithuong{{{n}}}{Có đường nào không cắt $a$ không?}
+\saithuong{1}{Qua $M$ có mấy đường song song với $a$? Các đường khác thì sao?}
+\loigiai{Chỉ có $b$ song song với $a$ (tiên đề Euclid). ${{n - 1}}$ đường còn lại đều cắt $a$.}
+\end{exfb}
+
+\begin{ex}
+Điểm $M$ ở ngoài đường thẳng $a$. Hai đường thẳng $b$, $c$ cùng đi qua $M$ và cùng song song với $a$. Kết luận nào đúng?
+\choice{\True $b$ và $c$ trùng nhau}{$b\parallel c$ \sai{$b$ và $c$ có điểm chung nào không?}}{$b\perp c$ \sai{Qua $M$ có mấy đường song song với $a$?}}{$b$ cắt $c$ tại $M$ \sai{Tiên đề Euclid cho biết qua $M$ có mấy đường song song với $a$?}}
+\loigiai{Qua $M$ chỉ có một đường thẳng song song với $a$ nên $b$ và $c$ trùng nhau.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(2, 5)
+Điểm $M$ ở ngoài đường thẳng $a$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Qua $M$ chỉ có một đường thẳng song song với $a$}{Qua $M$ không vẽ được đường thẳng nào cắt $a$}{\True Nếu $b$ qua $M$, $b\parallel a$, và $c$ qua $M$, $c$ khác $b$, thì $c$ cắt $a$}{Qua $M$ có ${{n}}$ đường thẳng song song với $a$}
+\loigiai{Qua $M$ có vô số đường thẳng; chỉ một đường song song với $a$, mọi đường khác đều cắt $a$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất góc khi có song song}
+\muctieu{Từ hai đường thẳng song song suy ra góc so le trong, góc đồng vị bằng nhau.}
+\yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
+% HÌNH: a ∥ b (có dấu mũi tên), c cắt a, b tại A, B. Một góc ở A ghi 48°. Chạm góc đó thì góc so le trong
+% (lam) và góc đồng vị (cam) ở B sáng lên, hiện cùng 48°.
+\cherry{Bài 9 ngược lại: song song thì góc bằng nhau.}
+\tinhchat{Hai đường thẳng song song}{$a\parallel b$, $c$ cắt $a$, $b$ thì: \\ hai góc so le trong bằng nhau; \\ hai góc đồng vị bằng nhau.}
+\tomtat{Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau và hai góc đồng vị bằng nhau. Đây là chiều ngược của dấu hiệu nhận biết ở Bài 9: dấu hiệu đi từ góc bằng nhau đến song song, còn tính chất đi từ song song đến góc bằng nhau.}
+\begin{thu}{$a\parallel b$, $c$ cắt $a$, $b$. Một góc so le trong bằng $48^\circ$. Góc so le trong còn lại của cặp đó?}
+\dung{$48^\circ$}{So le trong bằng nhau.}
+\sai{$132^\circ$}{Hai góc so le trong bằng nhau hay bù nhau?}
+\sai{$42^\circ$}{Tính chất nói gì về hai góc so le trong?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(35, 145)
+%@ dieukien: a != 90
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}={{a}}^\circ$. Tính số đo $\widehat{ABN}$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{Hai góc so le trong bằng nhau hay bù nhau?}
+\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ là hai góc so le trong, $a\parallel b$ nên $\widehat{ABN}=\widehat{MAB}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(30, 80)
+%@ dieukien: a != 45
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Trên $c$ lấy $E$, $F$ sao cho bốn điểm theo thứ tự $E$, $A$, $B$, $F$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $c$, $\widehat{MAE}={{a}}^\circ$. Số đo $\widehat{NBA}$ là
+\choice{\True ${{a}}^\circ$}{${{180 - a}}^\circ$ \sai{$\widehat{MAE}$ và $\widehat{NBA}$ ở vị trí gì? Cặp đó bằng nhau hay bù nhau?}}{${{90 - a}}^\circ$ \sai{Tính chất nói gì về hai góc đồng vị?}}
+\loigiai{$\widehat{MAE}$ (ngoài) và $\widehat{NBA}$ (trong) cùng phía của $c$ nên là hai góc đồng vị. $a\parallel b$ nên $\widehat{NBA}=\widehat{MAE}={{a}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+Cho $a\parallel b$, đường thẳng $c$ cắt cả $a$ và $b$. Khẳng định nào đúng?
+\choice{\True Hai góc đồng vị bằng nhau}{Hai góc so le trong bù nhau \sai{Tính chất nói gì về hai góc so le trong?}}{Hai góc đồng vị bù nhau \sai{Tính chất nói gì về hai góc đồng vị?}}{Mọi góc tạo thành đều bằng nhau \sai{Hai góc kề bù có luôn bằng nhau không?}}
+\loigiai{Đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau, hai góc đồng vị bằng nhau.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(35, 80)
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}={{a}}^\circ$. Lấy $E$ trên tia đối của tia $AB$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{ABN}={{a}}^\circ$}{\True $\widehat{MAE}={{180 - a}}^\circ$}{$\widehat{ABN}={{180 - a}}^\circ$}{$\widehat{MAB}$ và $\widehat{ABN}$ là hai góc đồng vị}
+\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ là hai góc so le trong (không phải đồng vị), $a\parallel b$ nên $\widehat{ABN}={{a}}^\circ$. $\widehat{MAE}$ kề bù với $\widehat{MAB}$ nên bằng ${{180 - a}}^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ h = ngaunhien(20, 70)
+%@ dieukien: h != 45 && h != 60
+Hai tia $Ax$, $By$ song song, nằm khác phía đối với đường thẳng $AB$, $\widehat{xAB}={{2*h}}^\circ$. Tia $Bt$ là tia phân giác của $\widehat{ABy}$. Tính số đo $\widehat{ABt}$ (đơn vị: độ).
+\shortans{{{h}}}
+\saithuong{{{2*h}}}{Đó là $\widehat{ABy}$. Còn tia phân giác thì sao?}
+\saithuong{{{90 - h}}}{$\widehat{xAB}$ và $\widehat{ABy}$ là cặp góc gì? Bằng nhau hay bù nhau?}
+\loigiai{$\widehat{xAB}$, $\widehat{ABy}$ là hai góc so le trong, $Ax\parallel By$ nên $\widehat{ABy}={{2*h}}^\circ$. $Bt$ là tia phân giác nên $\widehat{ABt}={{2*h}}^\circ:2={{h}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính góc khi có hai đường song song}
+\muctieu{Tính góc khi có hai đường thẳng song song, kết hợp kề bù, đối đỉnh.}
+\yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song. Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh).}
+% HÌNH: a ∥ b, c cắt a, b tại A, B. Một góc ở A cho sẵn 70°. Học sinh chạm lần lượt bảy góc còn lại,
+% mỗi lần chọn 70° hoặc 110°; góc đúng tô lam (70°) hoặc cam (110°).
+\cherry{Tám góc, chỉ có hai số đo!}
+\vidu{$a\parallel b$, $c$ cắt $a$, $b$; một góc ở $A$ bằng $70^\circ$. Tính các góc ở $B$.}{Góc so le trong, đồng vị với nó: $70^\circ$. \\ Góc đối đỉnh với các góc ấy: $70^\circ$. \\ Các góc còn lại kề bù: $180^\circ-70^\circ=110^\circ$.}
+\luuy{Hai góc \textbf{trong cùng phía} (đều nằm trong, cùng phía $c$) có tổng $180^\circ$.}
+\tomtat{Khi đường thẳng $c$ cắt hai đường thẳng song song $a$, $b$: các góc so le trong bằng nhau, các góc đồng vị bằng nhau; kết hợp với hai góc đối đỉnh bằng nhau và hai góc kề bù có tổng $180^\circ$ để tính các góc còn lại. Tám góc tạo thành chỉ có hai số đo, hai số đo đó bù nhau. Hai góc trong cùng phía (cùng nằm giữa $a$, $b$ và cùng phía đối với $c$) có tổng bằng $180^\circ$.}
+\begin{thu}{$a\parallel b$; $M\in a$, $N\in b$ cùng phía đối với $c$; $\widehat{MAB}=70^\circ$. Tính $\widehat{ABN}$.}
+\dung{$110^\circ$}{Hai góc trong cùng phía bù nhau.}
+\sai{$70^\circ$}{Hai góc này cùng phía $c$, đều nằm trong. Có phải so le trong không?}
+\sai{$20^\circ$}{Hai góc trong cùng phía có tổng bao nhiêu độ?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(35, 80)
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $c$, $\widehat{MAB}={{a}}^\circ$. Tính số đo $\widehat{ABN}$ (đơn vị: độ).
+\shortans{{{180 - a}}}
+\saithuong{{{a}}}{Hai góc này có phải so le trong không?}
+\saithuong{{{90 - a}}}{Hai góc trong cùng phía có tổng bao nhiêu độ?}
+\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ là hai góc trong cùng phía, $a\parallel b$ nên $\widehat{ABN}=180^\circ-{{a}}^\circ={{180 - a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(100, 145)
+%@ dieukien: a != 120 && a != 135
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $c$, $\widehat{MAB}={{a}}^\circ$. Số đo $\widehat{ABN}$ là
+\choice{\True ${{180 - a}}^\circ$}{${{a}}^\circ$ \sai{Hai góc này có phải so le trong không?}}{${{a - 90}}^\circ$ \sai{Hai góc trong cùng phía có tổng bao nhiêu độ?}}{${{360 - 2*a}}^\circ$ \sai{Hai góc trong cùng phía có tổng bao nhiêu độ?}}
+\loigiai{Hai góc trong cùng phía bù nhau nên $\widehat{ABN}=180^\circ-{{a}}^\circ={{180 - a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(30, 150)
+%@ dieukien: a != 90
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$. Trên $c$ lấy $E$, $F$ sao cho bốn điểm theo thứ tự $E$, $A$, $B$, $F$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $c$ và $N'$ trên tia đối của tia $BN$. Biết $\widehat{MAE}={{a}}^\circ$. Tính số đo $\widehat{N'BF}$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{$\widehat{N'BF}$ đối đỉnh với góc nào? Góc đó đồng vị với góc nào?}
+\loigiai{$\widehat{NBA}=\widehat{MAE}={{a}}^\circ$ (đồng vị, $a\parallel b$). $\widehat{N'BF}$ đối đỉnh với $\widehat{NBA}$ nên $\widehat{N'BF}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(40, 80)
+%@ dieukien: a != 45
+Cho $a\parallel b$, đường thẳng $c$ cắt $a$, $b$ tại $A$, $B$ tạo thành 8 góc (không kể góc bẹt). Một góc ở $A$ bằng ${{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Có đúng 4 góc bằng ${{a}}^\circ$}{\True Mỗi góc không bằng ${{a}}^\circ$ đều bằng ${{180 - a}}^\circ$}{Có một góc ở $B$ bằng ${{90 - a}}^\circ$}{Hai góc trong cùng phía có tổng bằng ${{2*a}}^\circ$}
+\loigiai{Ở mỗi đỉnh có hai góc ${{a}}^\circ$ (đối đỉnh) và hai góc ${{180 - a}}^\circ$ (kề bù); ở $B$ cũng vậy nhờ so le trong, đồng vị bằng nhau. Hai góc trong cùng phía là một góc ${{a}}^\circ$ và một góc ${{180 - a}}^\circ$, tổng $180^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 70)
+%@ dieukien: a != 60
+Hai tia $Ax$, $By$ song song, nằm cùng phía đối với đường thẳng $AB$, $\widehat{xAB}={{2*a}}^\circ$. Tia phân giác của $\widehat{xAB}$ cắt tia $By$ tại $C$. Tính số đo $\widehat{ACB}$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Tia $AC$ chia đôi góc nào?}
+\saithuong{{{180 - a}}}{Góc so le trong với $\widehat{xAC}$ là góc nào: $\widehat{ACB}$ hay $\widehat{ACy}$?}
+\loigiai{$AC$ là tia phân giác nên $\widehat{xAC}={{a}}^\circ$. Hai tia $Ax$, $CB$ nằm khác phía đối với $AC$, nên $\widehat{xAC}$ và $\widehat{ACB}$ là hai góc so le trong; $Ax\parallel By$ nên $\widehat{ACB}=\widehat{xAC}={{a}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra song song, vuông góc bắc cầu}
+\muctieu{Suy ra quan hệ song song, vuông góc qua một đường thẳng thứ ba.}
+\yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
+% HÌNH: ba đường thẳng nằm ngang a, c, b với a ∥ c, b ∥ c (mũi tên) thì a ∥ b sáng lên; đường thẳng d dọc,
+% d ⊥ a tại một điểm: chạm vào giao điểm của d với b để hiện dấu vuông góc ở đó.
+\cherry{Đi qua đường thứ ba để suy ra.}
+\tinhchat{Bắc cầu}{$a\parallel c$, $b\parallel c$ $\Rightarrow$ $a\parallel b$. \\ $a\perp c$, $b\perp c$ $\Rightarrow$ $a\parallel b$. \\ $a\parallel b$, $c\perp a$ $\Rightarrow$ $c\perp b$. \\ ($a$, $b$ phân biệt)}
+\tomtat{Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau. Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau. Một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng kia.}
+\begin{thu}{$a\parallel b$ và $c\perp a$. Vậy $c$ và $b$?}
+\dung{$c\perp b$}{Vuông góc với một đường thì vuông góc với đường kia.}
+\sai{$c\parallel b$}{$c$ cắt $a$; vậy $c$ có cắt $b$ không?}
+\sai{Chưa biết}{Góc đồng vị với góc vuông tại $a$ bằng bao nhiêu?}
+\end{thu}
+\begin{thu}{$m\perp d$, $n\perp d$ ($m$, $n$ phân biệt). Vậy?}
+\dung{$m\parallel n$}{Cùng vuông góc với $d$.}
+\sai{$m\perp n$}{Cặp góc đồng vị ở $m$ và $n$ bằng bao nhiêu?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Ba đường thẳng phân biệt $p$, $q$, $r$ có $p\perp r$ và $q\perp r$. Kết luận nào đúng?
+\choice{\True $p\parallel q$}{$p\perp q$ \sai{Hai đường cùng vuông góc với $r$ thì có cắt nhau không?}}{$p\parallel r$ \sai{$p$ vuông góc với $r$ rồi mà!}}{Chưa kết luận được \sai{Hai đường cùng vuông góc với một đường thứ ba thì sao?}}
+\loigiai{$p$, $q$ phân biệt, cùng vuông góc với $r$ nên $p\parallel q$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Ba đường thẳng phân biệt $a$, $b$, $c$ có $a\parallel c$ và $b\parallel c$. Đường thẳng $d\perp a$. Kết luận nào đúng?
+\choice{\True $a\parallel b$ và $d\perp b$}{$a$ cắt $b$ \sai{Hai đường cùng song song với $c$ thì sao?}}{$a\parallel b$ và $d\parallel b$ \sai{$d$ vuông góc với $a$, mà $a\parallel b$. Vậy $d$ với $b$?}}{$d\parallel c$ \sai{$d\perp a$ và $a\parallel c$. Vậy $d$ với $c$?}}
+\loigiai{$a$, $b$ cùng song song với $c$ nên $a\parallel b$. $d\perp a$ mà $a\parallel b$ nên $d\perp b$ (và cũng $d\perp c$).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(25, 70)
+%@ dieukien: a != 45
+Cho $m\parallel n$, đường thẳng $c\perp m$ tại $A$, $c$ cắt $n$ tại $B$. Lấy điểm $P\in n$, $P\ne B$; vẽ tia $Bt$ nằm giữa hai tia $BA$, $BP$ sao cho $\widehat{ABt}={{a}}^\circ$. Tính số đo $\widehat{tBP}$ (đơn vị: độ).
+\shortans{{{90 - a}}}
+\saithuong{{{180 - a}}}{$\widehat{ABP}$ bằng bao nhiêu độ?}
+\saithuong{{{a}}}{Tia $Bt$ có phải tia phân giác không?}
+\loigiai{$m\parallel n$, $c\perp m$ nên $c\perp n$, do đó $\widehat{ABP}=90^\circ$. Tia $Bt$ nằm giữa $BA$, $BP$ nên $\widehat{tBP}=90^\circ-{{a}}^\circ={{90 - a}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(35, 145)
+%@ dieukien: a != 90
+Ba đường thẳng phân biệt $a$, $b$, $c$ có $a\parallel c$, $b\parallel c$. Đường thẳng $d$ cắt $a$, $b$ tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $d$, $\widehat{MAB}={{a}}^\circ$. Tính số đo $\widehat{ABN}$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{$a$ và $b$ có quan hệ gì? Hai góc so le trong khi đó thế nào?}
+\loigiai{$a\parallel c$, $b\parallel c$ nên $a\parallel b$. $\widehat{MAB}$, $\widehat{ABN}$ là hai góc so le trong nên $\widehat{ABN}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(100, 150)
+Cho $a\perp c$ tại $A$, $b\perp c$ tại $B$ ($a$, $b$ phân biệt). Đường thẳng $d$ cắt $a$, $b$ tại $C$, $D$. Lấy $M\in a$, $N\in b$ nằm cùng phía đối với $d$, $\widehat{MCD}={{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $a\parallel b$}{\True $\widehat{CDN}={{180 - a}}^\circ$}{$\widehat{CDN}={{a}}^\circ$}{$d\perp b$}
+\loigiai{$a$, $b$ cùng vuông góc với $c$ nên $a\parallel b$. $\widehat{MCD}$, $\widehat{CDN}$ là hai góc trong cùng phía nên bù nhau: $\widehat{CDN}={{180 - a}}^\circ$. Góc giữa $d$ và $b$ không bằng $90^\circ$ nên $d$ không vuông góc với $b$.}
+\end{extf}
+\end{tram}
