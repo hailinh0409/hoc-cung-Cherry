@@ -1,0 +1,81 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng A – Nhân vật của em</title><link rel="stylesheet" href="mau.css">
+<style>
+.hero{position:relative;border-radius:26px;padding:16px 12px 14px;text-align:center;background:radial-gradient(circle at 50% 30%,#3f78d6 0,#173f6e 70%);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff0 0 18px,#ffffff08 18px 36px)}
+.hero>*{position:relative}
+.pet{position:absolute;left:250px;top:120px;animation:bob 2.4s ease-in-out infinite}
+.pet .bub{position:absolute;top:-24px;left:30px;background:#fff;color:#1d2b36;font:800 11px system-ui;border-radius:10px;padding:3px 7px;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.nm{font:800 22px "Baloo 2",system-ui;margin-top:2px}
+.ttl{background:linear-gradient(90deg,#a55cff,#ff7eb6);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs button{flex:none;border:0;border-radius:12px;padding:7px 11px;font:800 12px system-ui;background:#0004;color:#a9d3d6;cursor:pointer}
+.tabs button.on{background:#ffd23f;color:#1d2b36}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.opt{position:relative;border:0;background:#fffaf2;border-radius:16px;padding:4px 2px 4px;cursor:pointer;color:#1d2b36;font:700 10px system-ui}
+.opt.on{outline:3px solid #ffd23f}
+.opt .lk{position:absolute;inset:0;border-radius:16px;background:#0f3b44cc;color:#ffd23f;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 11px system-ui;gap:2px}
+.sw{width:100%;aspect-ratio:1;border-radius:50%;margin:auto}
+.bdg{display:flex;gap:6px;justify-content:space-between}
+.bdg div{text-align:center;font:700 10px system-ui;color:#a9d3d6;width:62px}
+</style></head><body><div class="wrap">
+<div class="lbl">Hướng A · Nhân vật của em<small>Tự ghép bạn nhỏ của mình. Con vật cũ thành thú cưng đi theo.</small></div>
+<div class="phone">
+ <div class="top"><span class="bk">‹</span><span class="sp">Trang cá nhân</span><span class="chip" style="background:#0004"></span></div>
+ <div class="scr">
+  <div class="hero">
+   <div id="ring" style="display:flex;justify-content:center"></div>
+   <div class="pet" id="petBox"><span class="bub">Cố lên!</span></div>
+   <div class="nm" id="nick">Minh Anh 7A</div>
+   <span class="chip ttl">Phù thủy phương trình</span>
+   <div class="mute" style="font-size:12px;margin-top:6px">Khối 7 · Cấp 12</div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+   <div class="stat" id="s1"></div><div class="stat" id="s2"></div><div class="stat" id="s3"></div>
+  </div>
+
+  <div class="sect">Phòng thay đồ <small id="wallet"></small></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="opts" id="opts"></div>
+
+  <div class="sect">Huy hiệu <small>6/24</small></div>
+  <div class="dk bdg" id="bdg"></div>
+ </div>
+ <div class="nav"><i>🗺️<span>Bản đồ</span></i><i>⚔️<span>Thi đấu</span></i><i>👥<span>Bạn bè</span></i><i class="on">🙂<span>Em</span></i></div>
+</div>
+<div class="note"><b>Thử:</b> bấm các ô ở "Phòng thay đồ". Ô có khóa là món mua bằng XP hoặc mở bằng thành tích.</div>
+</div>
+<script src="../../hoc-cung-cherry/client/art.js"></script>
+<script src="../../hoc-cung-cherry/client/items.js"></script>
+<script src="chibi.js"></script>
+<script>
+const S={skin:0,hair:4,hc:1,eyes:4,mouth:0,outfit:1,oc:3,pet:5};let EQ={glass:'glass-tron-7'};let tab='hair';
+/* khóa mẫu: [mục, chỉ số] -> nhãn */
+const LOCK={'hc:5':'300 XP','hc:6':'Chuỗi 30 ngày','hair:7':'500 XP','outfit:4':'400 XP','eyes:3':'Hạng Vàng','pet:11':'Hạng Bạch Kim'};
+const TABS=[['hair','Tóc',HAIR],['hc','Màu tóc',HAIRC],['eyes','Mắt',EYES],['mouth','Miệng',MOUTH],['skin','Da',SKIN],['outfit','Áo',OUTFIT],['oc','Màu áo',OUTC],['pet','Thú cưng',ANIMALS],['glass','Kính',null],['hat','Mũ',null]];
+const SHOP={glass:['glass-tron-7','glass-ram-7','glass-tim-6','glass-sao-5','glass-3d'],hat:['hat-len-4','hat-luoitrai-0','hat-tainghe-7','hat-totnghiep-7','hat-cherry','hat-vuongmien-9']};
+function draw(){
+ document.querySelector('.top .chip').innerHTML=xpIco(16)+' 2 450';
+ ring.innerHTML=tierRing(4,190,chibi(S,96,EQ,{bgc:'#cfe3ff'}));
+ petBox.innerHTML='<span class="bub">Cố lên!</span>'+window.pet_(S.pet);
+ s1.innerHTML=flame(26)+'<b>23</b><small>ngày liên tiếp</small>';
+ s2.innerHTML=xpIco(26)+'<b>4 820</b><small>XP tổng</small>';
+ s3.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#6aa8ff"/></svg><b>Kim Cương</b><small>mùa Đông</small>';
+ s3.querySelector('b').style.fontSize='17px';
+ wallet.innerHTML='Ví: 2 450 XP';
+ tabs.innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');
+ const T=TABS.find(x=>x[0]===tab);let cells;
+ if(T[2]){cells=T[2].map((x,i)=>{const o={...S,[tab]:i},lk=LOCK[tab+':'+i],on=S[tab]===i;
+   const pic=tab==='hc'?`<div class="sw" style="background:${x[1]};width:54px;height:54px;margin:6px auto"></div>`:tab==='skin'?`<div class="sw" style="background:${x[0]};width:54px;height:54px;margin:6px auto"></div>`:tab==='oc'?`<div class="sw" style="background:${x[0]};width:54px;height:54px;margin:6px auto"></div>`:tab==='pet'?window.pet_(i,66):chibi(o,66,{},{bare:1});
+   return `<button class="opt${on?' on':''}" data-i="${i}" ${lk?'data-lk="1"':''}>${pic}<div>${x.n||(typeof x[0]==='string'&&!x[0].startsWith('#')?x[0]:'')}</div>${lk?`<span class="lk">🔒<span>${lk}</span></span>`:''}</button>`}).join('')}
+ else cells=['',...SHOP[tab]].map(id=>`<button class="opt${(EQ[tab]||'')===id?' on':''}" data-id="${id}">${id?chibi(S,66,{[tab]:id},{bare:1}):'<div style="height:66px;display:grid;place-items:center;font-size:22px">∅</div>'}<div>${id?ITEM[id].name:'Không'}</div></button>`).join('');
+ opts.innerHTML=cells;
+ bdg.innerHTML=[['streak',3,'Chuỗi ngày'],['aim',2,'Chính xác'],['sword',3,'Thi đấu'],['book',1,'Chăm học'],['chest',0,'Rương']].map(([s,l,n])=>`<div>${badge(s,l,50)}<br>${n}</div>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+ opts.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(b.dataset.lk)return;S[tab]=+b.dataset.i;draw()});
+ opts.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(id)EQ[tab]=id;else delete EQ[tab];draw()});
+}
+window.pet_=(i,sz=58)=>pet(i,sz);
+draw();
+</script></body></html>

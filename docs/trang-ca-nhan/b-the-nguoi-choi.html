@@ -1,0 +1,72 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng B – Thẻ người chơi</title><link rel="stylesheet" href="mau.css">
+<style>
+.pc{position:relative;border-radius:26px;padding:14px;overflow:hidden;color:#fff;background:linear-gradient(150deg,#b36bff,#5a2aa8 60%,#2a1356);box-shadow:inset 0 0 0 3px #ffffff30}
+.pc:after{content:"";position:absolute;top:-60%;left:-30%;width:60%;height:220%;background:linear-gradient(90deg,#fff0,#ffffff22,#fff0);transform:rotate(20deg);animation:shine 4s infinite}
+@keyframes shine{to{left:130%}}
+.pc .hd{display:flex;gap:12px;align-items:center}
+.pc .nm{font:800 21px "Baloo 2",system-ui;line-height:1.1}
+.ttl{background:#ffd23f;color:#5a2aa8}
+.shelf{display:flex;justify-content:space-around;background:#0003;border-radius:16px;padding:8px 4px 4px;margin-top:12px}
+.shelf div{text-align:center;font:700 10px system-ui;color:#e8dcff;width:80px}
+.pc .nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;text-align:center}
+.pc .nums b{display:block;font:800 20px "Baloo 2",system-ui}.pc .nums small{font-size:10px;color:#e8dcff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal i{height:20px;border-radius:6px;background:#ffffff14}
+.cal i.l1{background:#ff7a1a66}.cal i.l2{background:#ff7a1aaa}.cal i.l3{background:#ff7a1a}.cal i.today{outline:2px solid #ffd23f}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;padding-top:6px}
+.bars div{flex:1;text-align:center;font:700 10px system-ui;color:#a9d3d6}
+.bars i{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(#2fd18b,#1a9b66);margin-bottom:4px}
+.bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font:700 10px system-ui;color:#a9d3d6}
+.cheer{display:flex;gap:6px}
+.cheer span{flex:1;background:#0004;border-radius:14px;padding:6px 2px;text-align:center;font:800 13px system-ui}
+.cheer small{display:block;font-size:10px;color:#a9d3d6;font-weight:600}
+.ovl{position:absolute;inset:0;background:#000b;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:5}
+.ovl.on{display:flex}
+</style></head><body><div class="wrap">
+<div class="lbl">Hướng B · Thẻ người chơi<small>Giữ avatar con vật. Làm mới trang: thẻ khoe, kệ huy hiệu, khung theo hạng.</small></div>
+<div class="phone">
+ <div class="top"><span class="bk">‹</span><span class="sp">Trang cá nhân</span><span class="chip" style="background:#0004" id="w"></span></div>
+ <div class="scr">
+  <div class="pc" id="card"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" style="flex:1" id="share">Khoe thẻ</button><button class="btn alt" style="flex:1">Đổi trang phục</button></div>
+
+  <div class="sect">Chuỗi ngày học <small id="stk"></small></div>
+  <div class="dk"><div class="cal" id="cal"></div></div>
+
+  <div class="sect">Tiến bộ tuần này <small>+38% so với tuần trước</small></div>
+  <div class="dk"><div class="bars" id="bars"></div></div>
+
+  <div class="sect">Bộ sưu tập huy hiệu <small>11/32</small></div>
+  <div class="dk bgs" id="bgs"></div>
+
+  <div class="sect">Bạn bè cổ vũ</div>
+  <div class="cheer" id="cheer"></div>
+ </div>
+ <div class="nav"><i>🗺️<span>Bản đồ</span></i><i>⚔️<span>Thi đấu</span></i><i>👥<span>Bạn bè</span></i><i class="on">🙂<span>Em</span></i></div>
+ <div class="ovl" id="ovl"><div id="big" style="width:330px"></div><div class="mute" style="font-size:12px">Ảnh thẻ lưu vào máy · không có ảnh thật</div><button class="btn" id="cls">Xong</button></div>
+</div>
+<div class="note"><b>Thử:</b> bấm "Khoe thẻ". Thẻ đổi màu theo hạng (đang là Cao Thủ).</div>
+</div>
+<script src="../../hoc-cung-cherry/client/art.js"></script>
+<script src="../../hoc-cung-cherry/client/items.js"></script>
+<script src="chibi.js"></script>
+<script>
+const EQ={hat:'hat-tainghe-5',bg:'bg-g6',acc:'acc-khan-0'};
+const cardHTML=()=>`<div class="hd"><div>${tierRing(5,118,avatar(5,96,EQ))}</div>
+  <div style="flex:1;text-align:left"><div class="nm">Gia Huy</div><span class="chip ttl">Thuyền trưởng đồ thị</span>
+  <div style="font-size:12px;color:#e8dcff;margin-top:6px">Khối 8 · Cấp 15</div>
+  <div class="row" style="margin-top:6px;gap:4px">${flame(18)}<b>41</b><span style="opacity:.6;margin:0 4px">|</span>${xpIco(18)}<b>9 300</b></div></div></div>
+  <div class="shelf">${[['sword',4,'Cao Thủ mùa Thu'],['streak',3,'30 ngày liền'],['pi',2,'100 câu đúng']].map(([s,l,n])=>`<div>${badge(s,l,48)}<br>${n}</div>`).join('')}</div>
+  <div class="nums"><div><b>212</b><small>bài đã qua</small></div><div><b>94%</b><small>đúng tuần này</small></div><div><b>58</b><small>trận thắng</small></div></div>`;
+card.innerHTML=cardHTML();
+w.innerHTML=xpIco(16)+' 3 120';
+stk.innerHTML='kỷ lục 41';
+const lv=[0,1,2,3,2,0,1, 2,3,3,1,0,2,3, 3,2,3,3,2,1,3, 3,3,2,3,3,3,2, 3,3,3,2,3];
+cal.innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<span style="font:700 10px system-ui;color:#a9d3d6;text-align:center">${d}</span>`).join('')+lv.map((x,i)=>`<i class="l${x}${i===lv.length-1?' today':''}"></i>`).join('');
+bars.innerHTML=[['T2',30],['T3',55],['T4',40],['T5',80],['T6',65],['T7',95],['CN',20]].map(([d,h])=>`<div><i style="height:${h*.7}px;${d==='CN'?'background:#ffffff22':''}"></i>${d}</div>`).join('');
+bgs.innerHTML=[['streak',3,'Chuỗi ngày'],['aim',2,'Chính xác'],['sword',4,'Thi đấu'],['book',3,'Chăm học'],['pi',2,'Câu đúng'],['chest',1,'Rương'],['friend',1,'Bạn bè'],['bolt',0,'Tốc độ']].map(([s,l,n])=>`<div>${badge(s,l,52)}<br>${n}</div>`).join('');
+cheer.innerHTML=[['🔥','Đỉnh quá!',12],['💪','Cố lên!',8],['🧠','Thông minh',5],['👏','Hay lắm',9]].map(([e,t,n])=>`<span>${e} ${n}<small>${t}</small></span>`).join('');
+share.onclick=()=>{big.innerHTML=`<div class="pc">${cardHTML()}<div style="text-align:center;font:800 11px system-ui;margin-top:8px;opacity:.8">Học cùng Cherry · CLB Toán – Anh Ngọc Linh</div></div>`;ovl.classList.add('on')};
+cls.onclick=()=>ovl.classList.remove('on');
+</script></body></html>

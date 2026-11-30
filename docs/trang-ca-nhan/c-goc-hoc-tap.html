@@ -1,0 +1,85 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng C – Góc học tập</title><link rel="stylesheet" href="mau.css">
+<style>
+.room{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 0 0 3px #ffffff22}
+.room .tag{position:absolute;left:10px;bottom:10px;background:#0008;border-radius:12px;padding:4px 10px;font:800 13px system-ui}
+.room .vis{position:absolute;right:10px;top:10px;background:#ffd23f;color:#1d2b36;border-radius:12px;padding:4px 10px;font:800 12px system-ui}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:12px;padding:7px 11px;font:800 12px system-ui;background:#0004;color:#a9d3d6;cursor:pointer}
+.tabs button.on{background:#ffd23f;color:#1d2b36}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.opt{border:0;background:#fffaf2;border-radius:16px;padding:6px 2px;cursor:pointer;color:#1d2b36;font:700 10px system-ui;position:relative}
+.opt.on{outline:3px solid #ffd23f}
+.opt em{display:block;font-style:normal;color:#c9502f;font-weight:800}
+.opt .lk{position:absolute;inset:0;border-radius:16px;background:#0f3b44cc;color:#ffd23f;display:flex;align-items:center;justify-content:center;font:800 11px system-ui}
+.vis-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.vis-row div{flex:none;text-align:center;font:700 10px system-ui;color:#a9d3d6;width:64px}
+.vis-row .stk{display:block;background:#fffaf2;color:#1d2b36;border-radius:8px;font:800 10px system-ui;margin-top:2px;padding:1px}
+</style></head><body><div class="wrap">
+<div class="lbl">Hướng C · Góc học tập<small>Mỗi em có một căn phòng. Thành tích bày lên kệ, XP mua đồ trang trí, bạn bè ghé thăm.</small></div>
+<div class="phone">
+ <div class="top"><span class="bk">‹</span><span class="sp">Góc của Bảo Ngọc</span><span class="chip" style="background:#0004" id="w"></span></div>
+ <div class="scr">
+  <div class="room" id="room"></div>
+  <div class="grid3" style="margin-top:10px"><div class="stat" id="s1"></div><div class="stat" id="s2"></div><div class="stat" id="s3"></div></div>
+  <div class="sect">Trang trí phòng <small>Ví: 1 780 XP</small></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="opts" id="opts"></div>
+  <div class="sect">Bạn vừa ghé thăm <small>hôm nay 4</small></div>
+  <div class="vis-row" id="vis"></div>
+ </div>
+ <div class="nav"><i>🗺️<span>Bản đồ</span></i><i>⚔️<span>Thi đấu</span></i><i>👥<span>Bạn bè</span></i><i class="on">🙂<span>Em</span></i></div>
+</div>
+<div class="note"><b>Thử:</b> đổi tường, cửa sổ, đèn, thảm. Kệ tự bày huy hiệu và cúp mùa thi đấu em đã đạt.</div>
+</div>
+<script src="../../hoc-cung-cherry/client/art.js"></script>
+<script src="../../hoc-cung-cherry/client/items.js"></script>
+<script src="chibi.js"></script>
+<script>
+const R={wall:1,win:0,lamp:0,rug:0,poster:0};
+const WALL=[['Kem','#fff1d6','#f3dcb4'],['Xanh bạc hà','#d6f3ea','#b5e3d4'],['Tím đêm','#3b3266','#2c2650'],['Hồng','#ffe0ea','#f9c6d6'],['Gỗ','#e2b98a','#c99a6a']];
+const WIN=[['Trời xanh',`<rect x="0" y="0" width="80" height="62" fill="#9fd8ff"/><circle cx="62" cy="16" r="8" fill="#ffe27a"/><path d="M0 50q20-14 40 0t40-4v16H0z" fill="#6cc04a"/>`],
+ ['Đêm sao',`<rect x="0" y="0" width="80" height="62" fill="#1b1f4a"/><circle cx="60" cy="16" r="7" fill="#fff6c9"/><circle cx="64" cy="13" r="6" fill="#1b1f4a"/>${[[12,10],[30,20],[46,8],[20,36],[70,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}`],
+ ['Hoa đào',`<rect x="0" y="0" width="80" height="62" fill="#ffe3ec"/><path d="M0 40q30-20 80-10v32H0z" fill="#a6d98a"/><g fill="#ff8fb3">${[[14,14],[26,22],[40,12],[58,20],[70,10],[34,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`],
+ ['Biển',`<rect x="0" y="0" width="80" height="62" fill="#bfe8ff"/><rect y="34" width="80" height="28" fill="#3aa8e0"/><path d="M0 40q10-4 20 0t20 0 20 0 20 0" stroke="#fff" fill="none"/><path d="M50 34l8-14 8 14z" fill="#fff"/>`]];
+const LAMP=[['Đèn bàn',c=>`<path d="M290 168l-6-26" stroke="#555" stroke-width="3"/><path d="M270 130l24-8 6 16-26 4z" fill="#ff7a59"/><ellipse cx="290" cy="170" rx="10" ry="3" fill="#555"/>`],
+ ['Đèn nấm',c=>`<path d="M290 170v-18" stroke="#fff" stroke-width="5"/><path d="M272 154q18-28 36 0z" fill="#ef3b55"/><circle cx="282" cy="146" r="3" fill="#fff"/><circle cx="296" cy="142" r="2.5" fill="#fff"/>`],
+ ['Đèn Pi',c=>`<text x="290" y="170" text-anchor="middle" font-size="40" font-family="Georgia" font-weight="900" fill="#ffd23f" style="filter:drop-shadow(0 0 6px #ffd23f)">π</text>`]];
+const RUG=[['Thảm tròn','#ef3b55'],['Thảm sọc','#3aa8e0'],['Thảm ô ly','#4fbf6a'],['Không','']];
+const POSTER=[['Bảng hạng',()=>`<rect x="176" y="40" width="46" height="58" rx="4" fill="#fff"/><g transform="translate(199 66) scale(.5)"><path d="M0-34l29 16v34L0 34-29 16v-34z" fill="#8442d6"/><path d="M0-28l23 13v27L0 28-23 12v-27z" fill="#b36bff"/></g><text x="199" y="94" text-anchor="middle" font-size="7" font-weight="800" fill="#8442d6">CAO THỦ</text>`],
+ ['Công thức',()=>`<rect x="172" y="44" width="54" height="40" rx="4" fill="#1f4a3d"/><text x="199" y="62" text-anchor="middle" font-size="9" fill="#fff" font-family="Georgia">a²+b²=c²</text><text x="199" y="76" text-anchor="middle" font-size="8" fill="#ffd23f" font-family="Georgia">e^iπ+1=0</text>`],
+ ['Cherry',()=>`<rect x="176" y="38" width="46" height="60" rx="4" fill="#fff"/><g transform="translate(178 40) scale(.42)"><svg viewBox="0 0 100 100" width="100" height="100">${GIRL_BODY}</svg></g>`]];
+const CH={hair:5,hc:0,eyes:1,mouth:1,outfit:1,oc:0};
+function scene(){const [,wc,wd]=WALL[R.wall];const rug=RUG[R.rug];
+ const shelf=`<rect x="22" y="70" width="110" height="6" rx="2" fill="#a0673e"/><rect x="22" y="122" width="110" height="6" rx="2" fill="#a0673e"/>
+  <g transform="translate(26 24) scale(.82)">${badge('sword',4,52)}</g><g transform="translate(70 30) scale(.7)">${badge('streak',3,52)}</g>
+  <path d="M104 44h20l-3 16q-7 6-14 0z" fill="#ffd23f" stroke="#c99a08"/><rect x="108" y="60" width="12" height="4" fill="#c99a08"/><rect x="104" y="64" width="20" height="6" rx="1" fill="#8a5a33"/>
+  ${[['#ef3b55',8],['#3aa8e0',7],['#4fbf6a',9],['#ffd23f',6],['#8d7bff',8]].map(([c,w],i)=>`<rect x="${30+i*11}" y="${94}" width="${w}" height="28" rx="1.5" fill="${c}"/>`).join('')}
+  <g transform="translate(96 82) scale(.4)">${pet(7,100).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`;
+ return `<svg viewBox="0 0 362 300" width="100%">
+ <rect width="362" height="210" fill="${wc}"/>${R.wall===2?[[60,20],[240,30],[330,60],[150,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#fff8"/>`).join(''):''}
+ <rect y="200" width="362" height="100" fill="#d9a66f"/><g stroke="#c48f58" stroke-width="1.5">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*52-20} 300L${i*46+10} 200"/>`).join('')}</g>
+ <rect y="196" width="362" height="8" fill="${wd}"/>
+ <g transform="translate(250 34)"><rect x="-6" y="-6" width="92" height="74" rx="6" fill="#fff"/><svg width="80" height="62">${WIN[R.win][1]}</svg><path d="M40 0v62M0 31h80" stroke="#fff" stroke-width="4"/></g>
+ ${shelf}${POSTER[R.poster][1]()}
+ ${rug[1]?`<ellipse cx="190" cy="262" rx="120" ry="26" fill="${rug[1]}" opacity=".85"/>${R.rug===1?`<g stroke="#fff" stroke-width="4" opacity=".6"><path d="M100 254h180M90 266h200"/></g>`:R.rug===2?`<g stroke="#fff" stroke-width="1.5" opacity=".5">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${100+i*20} 240v44"/>`).join('')}</g>`:`<ellipse cx="190" cy="262" rx="100" ry="19" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>`}`:''}
+ <g transform="translate(160 62) scale(1.08)">${chibi(CH,100,{glass:'glass-vuong-7'},{bare:1}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+ <rect x="110" y="168" width="230" height="12" rx="3" fill="#8a5a33"/><rect x="120" y="180" width="10" height="64" fill="#6e4528"/><rect x="320" y="180" width="10" height="64" fill="#6e4528"/>
+ <rect x="150" y="158" width="44" height="10" rx="1" fill="#fff"/><path d="M152 160h40M152 164h30" stroke="#3aa8e0" stroke-width="1.2"/><rect x="200" y="160" width="26" height="8" rx="1" fill="#ef3b55"/>
+ <text x="214" y="157" font-size="10" fill="#555" font-family="Georgia">√x</text>
+ ${LAMP[R.lamp][1]()}
+ <g transform="translate(30 210) scale(.8)">${pet(5,100).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+ </svg><span class="tag">Phòng cấp 4</span><span class="vis">👀 128 lượt ghé</span>`}
+const TABS=[['wall','Tường',WALL],['win','Cửa sổ',WIN],['lamp','Đèn',LAMP],['rug','Thảm',RUG],['poster','Áp phích',POSTER]];let tab='win';
+const PRICE={'win:1':'350 XP','win:3':'600 XP','lamp:2':'Chuỗi 30 ngày','wall:4':'500 XP','poster:2':'250 XP'};
+function draw(){room.innerHTML=scene();w.innerHTML=xpIco(16)+' 1 780';
+ s1.innerHTML=flame(24)+'<b>17</b><small>ngày liên tiếp</small>';s2.innerHTML=badge('pi',3,26)+'<b>14</b><small>huy hiệu</small>';s3.innerHTML='🏆<b>3</b><small>cúp mùa</small>';
+ tabs.innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');
+ const T=TABS.find(x=>x[0]===tab);
+ opts.innerHTML=T[2].map((x,i)=>{const lk=PRICE[tab+':'+i];const pic=tab==='wall'?`<div style="height:40px;border-radius:10px;margin:2px 6px;background:${x[1]}"></div>`:tab==='win'?`<svg viewBox="0 0 80 62" width="60" height="46">${x[1]}</svg>`:tab==='rug'?`<div style="height:40px;border-radius:50%;margin:2px 6px;background:${x[1]||'#ddd'}"></div>`:tab==='lamp'?`<svg viewBox="260 115 60 60" width="46" height="46">${x[1]()}</svg>`:`<svg viewBox="168 34 62 68" width="42" height="46">${x[1]()}</svg>`;
+  return `<button class="opt${R[tab]===i?' on':''}" data-i="${i}" ${lk?'data-lk=1':''}>${pic}<div>${x[0]}</div>${lk?`<span class="lk">🔒 ${lk}</span>`:''}</button>`}).join('');
+ vis.innerHTML=[[{hair:0,hc:1,outfit:2,oc:1},'Gia Huy','🔥 Đỉnh!'],[{hair:3,hc:3,eyes:4,outfit:3,oc:6},'Thu Trang','💪 Cố lên'],[{hair:1,hc:0,eyes:3,outfit:0},'Minh Khôi','🧠 Giỏi'],[{hair:6,hc:2,outfit:4,oc:3},'An Nhiên','👏 Hay']].map(([o,n,s])=>`<div>${chibi(o,52,{},{bgc:'#fff1d6'})}<br>${n}<span class="stk">${s}</span></div>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+ opts.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(b.dataset.lk)return;R[tab]=+b.dataset.i;draw()})}
+draw();
+</script></body></html>
