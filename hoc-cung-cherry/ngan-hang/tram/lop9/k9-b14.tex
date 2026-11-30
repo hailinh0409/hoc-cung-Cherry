@@ -4,7 +4,8 @@
 % Hình: \hinhmau{hinh-hoc} đường tròn tron=O,3 (O gốc tọa độ), điểm trên đường tròn: (±3,0), (±1.8,±2.4),
 %       (1.5,2.5981) (góc AOB = 60° với A(3,0)). Trạm 1: chạm đường kính; trạm 2: chạm dây dài nhất;
 %       trạm 3: chạm góc ở tâm; trạm 4: hình xem góc ở tâm 60°.
-% HÌNH: cần tô/đánh dấu cung (cung nhỏ AB tô màu, cung lớn nét khác) cho trạm 1 và trạm 4; hình mẫu chưa có cung rời.
+% Cung rời (01/12/2026): không vẽ tron=, cung nhỏ nét liền cung=O,A,B, cung lớn nét đứt cung=O,A,B,lon,dut; điểm M, N trên
+%       hai cung để chạm (hình chưa cho chạm cung). Trạm 1: chạm hai mút; trạm 4: chạm điểm trên cung lớn.
 % Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời.
 % Bài mới, chưa có câu cũ trên Supabase: soạn mới.
 % Mã bài: k9-b14 · phan: hinh-hoc
@@ -21,6 +22,11 @@
 \lamhinh{Chạm đường kính!}{Chuẩn! $AB$ là dây đi qua tâm.}{Dây đi qua tâm $O$.}
 \nhac{CD}{$CD$ là dây, nhưng không đi qua tâm!}
 \nhac{OC}{$OC$ là bán kính!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-2.5981,1.5),B(2.5981,1.5),M(0,3),N(0,-3); cung=O,A,B; cung=O,A,B,lon,dut; doan=AB; thao=chon; dung=A,B; chon=diem}}
+\lamhinh{Chạm hai mút của cung!}{Chuẩn! $A$, $B$ chia đường tròn thành hai cung.}{Mút là hai đầu của cung.}
+\nhac{M}{$M$ nằm giữa cung, chưa phải đầu mút!}
+\nhac{N}{$N$ nằm giữa cung kia!}
+\nhac{O}{$O$ là tâm!}
 \begin{thu}{Đường kính có phải là một dây không?}
 \dung{Có}{Nó nối hai điểm của đường tròn.}
 \sai{Không}{Hai đầu đường kính nằm ở đâu?}
@@ -172,7 +178,9 @@ Cho đường tròn $(O)$, hai điểm $A$, $B$ trên đường tròn với $\wi
 \begin{tram}{Tính số đo cung}
 \muctieu{Tính số đo cung nhỏ, cung lớn từ góc ở tâm.}
 \yccd{So sánh được độ dài của đường kính và dây. Nhận biết được góc ở tâm, góc nội tiếp. Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(1.5,2.5981); tron=O,3; doan=OA,OB; goc=AOB:1:60}}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(1.5,2.5981),M(2.5981,1.5),N(-2.5981,-1.5); cung=O,A,B; cung=O,A,B,lon,dut; doan=OA,OB; goc=AOB:1:60; thao=chon; dung=N; chon=diem}}
+\lamhinh{Chạm điểm trên cung lớn $AB$!}{Chuẩn! Cung lớn nằm ngoài góc $AOB$.}{Cung nhỏ nằm trong góc ở tâm.}
+\nhac{M}{$M$ nằm trong góc $AOB$: cung nhỏ!}
 \cherry{Cung nhỏ $AB$ bằng góc ở tâm!}
 \dinhnghia{Số đo cung}{Số đo của cung nhỏ bằng số đo của góc ở tâm chắn cung đó. \\ Số đo của cung lớn bằng $360^\circ$ trừ số đo của cung nhỏ có chung hai mút. \\ Số đo của nửa đường tròn bằng $180^\circ$. \\ Kí hiệu số đo cung $AB$: $\text{sđ}\,\overset{\frown}{AB}$.}
 \begin{thu}{$\widehat{AOB}=60^\circ$. Cung nhỏ $AB$?}
