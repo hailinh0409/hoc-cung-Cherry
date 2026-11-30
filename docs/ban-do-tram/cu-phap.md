@@ -51,7 +51,66 @@ Thầy duyệt 30/11/2026. Hình hiện ngay, nhẹ, học sinh kéo hoặc ch�
   - `liet-ke`: chạm chữ để ghi tập, chữ trùng bị báo "… có rồi!"; dòng `H = { … }` tự ghi. Ví dụ `the=M,A,M`.
   - `chon-so`: chọn số thỏa điều kiện; `dung=` các số đúng; dòng `B = { … }` tự ghi.
   - `hai-vung`: hai vòng lồng nhau `vong=ℕ,ℕ*`; `trong=` các thẻ thuộc vòng trong, thẻ còn lại thuộc vòng ngoài.
+  - `giao` (thêm 01/12/2026): hai vòng cắt nhau, xem mục dưới.
 - Biểu tượng trong lời Cherry và thẻ kiến thức: `\bt{tao}` (cùng tên như trên).
+- Thẻ có số mũ (01/12/2026): viết `2^2`, `3^{10}`; app vẽ số mũ nhỏ nâng lên (không cần chữ ² Unicode). Thẻ tối đa 6 kí tự hiện ra (`2^{10}` là 3).
+- Tên tập hợp dài được (tối đa 10 kí tự): `ten=BC(4,6)`, `vong=Ư(12),Ư(18)`; ô tên tự nới. Danh sách chỉ tách ở dấu phẩy ngoài ngoặc, nên `BC(4,6)` là một tên.
+
+### Hai vòng giao nhau (`thao=giao`) — ƯC, BC lớp 6
+
+```latex
+\hinhrieng{\hinhmau{tap-hop}{thao=giao; vong=Ư(12),Ư(18); ten=ƯC(12,18); the=1,2,3,4,6,9,12,18; a=1,2,3,4,6,12; b=1,2,3,6,9,18}}
+\lamhinh{Thả mỗi số vào đúng vùng!}{Chuẩn! Phần chung là ƯC.}{Số nào là ước của cả hai?}
+\nhac{6}{$6$ là ước của cả $12$ và $18$!}
+```
+
+- `vong=` tên hai tập (trái đỏ, phải xanh). `a=` các thẻ thuộc tập thứ nhất, `b=` các thẻ thuộc tập thứ hai: thẻ thuộc cả hai nằm ở phần chung, thẻ không thuộc tập nào để lại hàng chờ (đặt vào vòng là sai).
+- Ba vùng: chỉ tập thứ nhất (tối đa 4 thẻ), phần chung (tối đa 6), chỉ tập thứ hai (tối đa 4). Hơn 6 thẻ thì hàng chờ thành hai dòng.
+- `ten=` (tuỳ chọn) tên phần chung: dưới hình có dòng `ƯC(12,18) = { … }` tự ghi các số trong phần chung.
+- Kéo thẻ vào vùng (chạm không đủ vì có ba vùng); bấm **Kiểm tra** mới chấm: thẻ sai về hàng chờ, thẻ đúng giữ.
+
+## Hình mẫu phân loại thẻ (`phan-loai`, vẽ trong app)
+
+Thêm 01/12/2026: 2–7 ô có nhãn, học sinh kéo các thẻ biểu thức vào đúng ô (hoặc chạm thẻ rồi chạm ô), bấm **Kiểm tra** mới chấm. Dùng cho nhận dạng hằng đẳng thức (lớp 8), phân loại số (hữu tỉ/vô tỉ), dạng phương trình.
+
+```latex
+\hinhrieng{\hinhmau{phan-loai}{o=$(A+B)^2$: x^2+6x+9, 4+4y+y^2; o=$A^2-B^2$: x^2-9; o=$(A-B)^2$: 1-2a+a^2}}
+\lamhinh{Kéo mỗi thẻ vào đúng dạng!}{Chuẩn!}{Nhìn dấu và số hạng.}
+\nhac{x^2-9}{Hiệu hai bình phương!}
+
+\hinhrieng{\hinhmau{phan-loai}{o=Hữu tỉ: 0,5|-3/4|0; o=Vô tỉ: √2|\pi}}
+\lamhinh{Phân loại số!}{Đúng!}{Viết được dạng phân số không?}
+```
+
+- Mỗi ô một tham số `o=nhãn: thẻ, thẻ, …` (2–7 ô, tất cả 1–8 thẻ). Ô không có thẻ đúng nào (ô "bẫy") viết `o=$A^3-B^3$:`.
+- Nhãn: phần trong `$…$` là công thức, ngoài `$` là chữ (`o=Vô tỉ: …`). Nhãn tối đa 16 kí tự.
+- Thẻ luôn là công thức (không cần `$`), tối đa 12 kí tự hiện ra: `x^2+6x+9`, `(x-1)^3`, `√2` hoặc `\sqrt{2}`, `\pi`, `-3/4`. Thẻ có dấu phẩy thập phân thì ngăn các thẻ bằng `|`. Hai thẻ không được giống nhau.
+- Hàng chờ xen kẽ thẻ của các ô (không đứng theo ô). Sai từ 2 lần, cầm thẻ lên thì ô đúng có viền cam.
+- `\nhac{thẻ}{lời}`: viết thẻ đúng như trong `o=` (vd `\nhac{x^2-9}{…}`).
+
+## Hình mẫu diện tích chia ô (`dien-tich`, vẽ trong app)
+
+Thêm 01/12/2026, cho hằng đẳng thức và nhân đa thức (Toán 8). Cạnh `a`, `b` (hoặc `doc`, `ngang`) là số hay đơn thức đơn giản: `3`, `x`, `2x`, `xy`. App tự tính nhãn các ô ($x^2$, $3x$, $9$…) và đẳng thức hiện khi xong.
+
+```latex
+\hinhrieng{\hinhmau{dien-tich}{kieu=binh-phuong; a=x; b=3; thao=chon; dung=ab}}
+\lamhinh{Chạm các ô tạo nên $2ab$!}{Chuẩn! $2\cdot 3x=6x$.}{Ô chữ nhật nhé!}
+\nhac{9}{Đó là $b^2$!}
+
+\hinhrieng{\hinhmau{dien-tich}{kieu=hieu-binh-phuong; a=x; b=2}}
+\lamhinh{Xem từng bước!}{Thấy chưa: $x^2-4=(x+2)(x-2)$.}{Bấm Tiếp.}
+
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x,2; ngang=x,3; thao=chon; dung=x^2,3x}}
+\lamhinh{Chạm các ô hàng trên!}{Đúng: $x^2+3x=x(x+3)$.}{Hàng có cạnh $x$.}
+```
+
+- `kieu=binh-phuong`: hình vuông cạnh $a+b$ chia 4 ô $a^2$, $ab$, $ab$, $b^2$; khi xong hiện $(a+b)^2=a^2+2ab+b^2$ với số đã thay.
+- `kieu=hieu-binh-phuong`: chỉ xem (nút **Tiếp ›**, **‹**): hình vuông $a^2$ → cắt ô $b^2$ → tách phần còn lại thành hai hình chữ nhật → ghép thành hình chữ nhật $(a+b)(a-b)$. Tới bước cuối là xong lượt. Cần $a>b$ khi cả hai là số.
+- `kieu=chu-nhat`: `doc=` 1–2 đoạn cạnh đứng, `ngang=` 1–3 đoạn cạnh ngang (ít nhất 2 ô): `doc=x; ngang=y,2` cho $x(y+2)=xy+2x$; `doc=x,2; ngang=x,3` cho $(x+2)(x+3)$ và nhóm hạng tử.
+- `thao=chon` (mặc định, trừ `hieu-binh-phuong`): chạm các ô `dung=` (chỉ để chọn), bấm **Kiểm tra**. `dung=` viết theo nhãn ô (`dung=3x` chọn mọi ô $3x$, `dung=x^2,3x`); hình vuông viết được `a^2`, `ab`, `b^2` (`dung=ab` là hai ô $ab$). Sai từ 2 lần, ô đúng có viền cam.
+- `thao=xem`: xem từng bước (khung → các ô → đẳng thức), không chấm.
+- `\nhac{nhãn ô}{lời}` khi chạm nhầm ô đó (vd `\nhac{9}{…}`).
+- Hình ở trang Tóm tắt là trạng thái làm xong: các ô đúng tô đỏ (hoặc bước cuối) kèm đẳng thức.
 
 ## Hình mẫu tia số (vẽ trong app)
 

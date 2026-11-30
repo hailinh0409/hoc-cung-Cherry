@@ -7,6 +7,8 @@ import { luyThua, luyThuaPick, luyThuaCan, luyThuaCheck, luyThuaFinish } from '.
 import { trucSo, trucSoPick, trucSoReady, trucSoCheck, trucSoFinish } from './trucso.js';
 import { hangLop, hangLopPick, hangLopReady, hangLopCheck, hangLopFinish } from './hanglop.js';
 import { toaDo, toaDoPick, toaDoReady, toaDoCheck, toaDoFinish, toaDoAt, toaDoKey } from './toado.js';
+import { phanLoai, phanLoaiPick, phanLoaiReady, phanLoaiCheck, phanLoaiFinish } from './phanloai.js';
+import { dienTich, dienTichPick, dienTichReady, dienTichCheck, dienTichFinish } from './dientich.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
 // Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
@@ -18,6 +20,9 @@ const KEO_THA = {
   // có check: chạm/kéo chỉ để chọn, nút Kiểm tra ở dock mới chấm (client/chonkiem.js)
   'truc-so': { draw: trucSo, pick: trucSoPick, ready: trucSoReady, check: trucSoCheck, finish: trucSoFinish, keo: 'Kéo thẻ đến đúng vạch nhé!' },
   'hang-lop': { draw: hangLop, pick: hangLopPick, ready: hangLopReady, check: hangLopCheck, finish: hangLopFinish, keo: 'Kéo chữ số vào đúng ô nhé!' },
+  // nhóm E (01/12/2026): phân loại thẻ (kéo hoặc chạm thẻ rồi chạm ô), diện tích chia ô (chạm ô, hoặc xem từng bước)
+  'phan-loai': { draw: phanLoai, pick: phanLoaiPick, ready: phanLoaiReady, check: phanLoaiCheck, finish: phanLoaiFinish, keo: 'Kéo thẻ vào đúng ô nhé!' },
+  'dien-tich': { draw: dienTich, pick: dienTichPick, ready: dienTichReady, check: dienTichCheck, finish: dienTichFinish, keo: '', hint: 'Chạm trên hình' },
   'toa-do': { draw: toaDo, pick: toaDoPick, ready: toaDoReady, check: toaDoCheck, finish: toaDoFinish, at: toaDoAt, key: toaDoKey, keo: '' },
 };
 
@@ -839,6 +844,7 @@ export function renderChatLesson(root, topic, options = {}) {
       const sets = JSON.parse(svg.dataset.sets || '[]');
       const inside = ([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
       sets.forEach((s, i) => { if (inside(s)) where = i; });
+      if (svg.dataset.giao && sets.length === 2 && sets.every(inside)) where = 2; // hai vòng giao nhau: phần chung là vùng 2
     }
     // bảng hàng – lớp: ô (cột) chứa điểm thả
     if (svg.dataset.slots) JSON.parse(svg.dataset.slots).forEach(([sx, sy, w, h], i) => { if (x >= sx && x <= sx + w && y >= sy && y <= sy + h) where = i; });
