@@ -32,6 +32,7 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - [x] Hình mẫu tập hợp vẽ bằng SVG trong app (thầy duyệt 30/11): `\hinhmau{tap-hop}{…}` + lượt `\lamhinh{lệnh}{khen}{gợi ý}` + `\nhac{thẻ}{lời}` + `\bt{biểu tượng}`; 4 thao tác xep, liet-ke, chon-so, hai-vung; bộ 8 biểu tượng trái cây — `client/taphop.js`, `lib/latex.js` (`tapHopFields`), `client/chat.js` (`pickToken`, kéo thả), `client/chat.css`. Bài 1 lớp 6 viết lại dùng hình mẫu thay 3 hình TikZ. Đã thử bằng chuột thật trên app: trạm 1 (chạm, kéo, sai, xong), trạm 2 (chữ trùng), trạm 4 (thả sai vùng rồi đúng)
 
 - [x] Giao diện chat mới trong app (theo bản thử "Cherry – khung chat mới", thầy chọn 30/11): phông Nunito tròn đậm, thanh trên màu đêm + thanh tiến độ vàng, avatar Cherry bạn gái 44 px, bong bóng có bóng đổ, thẻ kiến thức và hình không viền, ô chọn chữ to đậm, báo sai màu vàng ấm, nút dưới màu đỏ; ẩn thanh cuộn xám của công thức trong dòng — `client/chat.css` (khối "Giao diện chat mới"), `client/chat.js` (`CHAT_AVATAR`), `client/head.html`. Đã xem trên app 390×844: Bài 1 lớp 6 trạm 1, Bài 13 lớp 7 trạm 1
+- [x] MathJax 4.1.3 phông Fira (thầy chốt 29–30/11): biến nghiêng, cỡ 110% cho cân chữ Nunito; tắt đọc to, chữ nổi, menu, tự xuống dòng trong dòng (app đã tự cắt bằng `mathBreak`, `mathFit`). Tải khoảng 320 KB (mã 204 KB + phông 110 KB). Máy không chạy được cú pháp ES2020 hoặc không tải được jsDelivr thì dùng lại MathJax 3.2.2 — `client/head.html`; trang xem thử dùng v4 CHTML — `scripts/build-xem-thu.mjs`
 
 ## Đang làm dở
 - Không có.
@@ -39,7 +40,7 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 ## Việc tiếp theo
 - Thầy xem bước 1 trên dữ liệu giả, góp ý giao diện.
 - **Chưa ghi Bài 1 lên Supabase thật**: app trên `main` chưa đọc `\begin{tram}` (sẽ báo lỗi bài). Sau khi thầy gộp PR: `update ltt_topics set source = <k6-b1-tram.tex bỏ dòng %> where slug = <slug bài Tập hợp lớp 6 thật>` (đọc `source` mới nhất trước; tiến độ cũ `P.best[slug|0]` thành sao trạm 1).
-- Đưa hình mẫu tam giác JSXGraph và hình mẫu tia số vào app; MathJax 4 phông Fira, biến nghiêng (thầy chốt 29/11).
+- Đưa hình mẫu tam giác JSXGraph và hình mẫu tia số vào app.
 - Thao tác của bản thử chưa có trong bộ chat: kéo thả xếp thẻ lời giải, điền ô kí hiệu, chạm đỉnh/cạnh trên hình tam giác. Bài mẫu tạm dùng `\thu`. Cần thêm lệnh chat mới (ví dụ `\xepthe`, `\dienoo`) nếu thầy muốn giữ.
 - Sao ★★★ "vài ngày sau vẫn tự làm được" của bản thử chưa làm: hiện dùng luật sao cũ.
 - Gemini soạn nội dung trạm theo khung `docs/ban-do-tram/khung-tram/k*.md` và cú pháp `docs/ban-do-tram/cu-phap.md`, bắt đầu Toán 7 Chương IV (cần thêm mục vào skill soạn bài).

@@ -12,8 +12,8 @@ const frameHead = `<!doctype html><html lang="vi"><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>html,body,#stage{width:100%;height:100%;margin:0}${chatCss}</style>
 <div id="stage"></div>
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']]},startup:{typeset:false},options:{enableMenu:false}};</script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>`;
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']]},output:{font:'mathjax-fira',scale:1.1,linebreaks:{inline:false}},startup:{typeset:false},options:{enableMenu:false,enableEnrichment:false,enableSpeech:false,enableBraille:false,enableExplorer:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js"></script>`;
 
 function preview() {
   const source = document.querySelector('#source');
