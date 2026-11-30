@@ -102,7 +102,10 @@ textarea.ta{min-height:110px;padding:10px 12px;font:15px/1.4 "Be Vietnam Pro";re
 .chkl{display:flex!important;align-items:center;gap:10px}.chkl input{width:22px;height:22px}
 .form{display:flex;flex-direction:column;gap:10px;text-align:left}.form label{font-weight:700;font-size:14px}
 .tinfo select{font:600 14px "Be Vietnam Pro";border-radius:8px;padding:2px 6px}
-mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+/* Công thức trong dòng đứng đúng dòng chữ (lỗi 30/11/2026 khi lên MathJax 4: hộp inline-block căn giữa làm mảnh có ngoặc nhọn tụt xuống).
+   Chỉ công thức đã thu nhỏ mà vẫn quá rộng (mathFit gắn data-mscroll) mới thành hộp cuộn ngang. */
+mjx-container:not([display="true"]){display:inline}
+mjx-container[data-mscroll]{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 textarea.ta{width:100%;background:#fff;color:var(--cink);border:2px solid #cfe2e2;border-radius:14px;box-sizing:border-box}
 input[type=checkbox]{accent-color:var(--coral)}
 .panel .row .btn{width:auto;flex:none;margin-top:0}

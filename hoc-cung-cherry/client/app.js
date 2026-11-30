@@ -70,7 +70,7 @@ function mathFit(el){
   if(!el||!el.querySelectorAll)return;
   el.querySelectorAll('.mhint,br.mbr').forEach(x=>x.remove());
   el.querySelectorAll('mjx-container.mrow').forEach(x=>{x.classList.remove('mrow');x.style.paddingLeft=''});
-  el.querySelectorAll('mjx-container[data-mfit]').forEach(x=>{x.style.fontSize='';x.removeAttribute('data-mfit')});
+  el.querySelectorAll('mjx-container[data-mfit]').forEach(x=>{x.style.fontSize='';x.removeAttribute('data-mfit');x.removeAttribute('data-mscroll')});
   // (b) dàn bước: chuỗi bằng nhau ≥ 3 vế đã phải xuống dòng → mỗi "= …" một dòng, thẳng dưới dấu "=" đầu tiên.
   // Dùng <br> (không dùng display:block) để dấu chấm cuối câu vẫn đứng ngay sau vế cuối.
   el.querySelectorAll('.mchain[data-eq]').forEach(c=>{
@@ -92,10 +92,12 @@ function mathFit(el){
   el.querySelectorAll('mjx-container').forEach(x=>{
     let host=x.parentElement;while(host&&host!==el&&getComputedStyle(host).display.startsWith('inline'))host=host.parentElement;
     if(!host)return;const cs=getComputedStyle(host);
-    const room=host.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=x.scrollWidth;
-    if(!x.offsetWidth||room<=0||w<=room+1)return;
+    // Công thức trong dòng là phần tử inline (scrollWidth = 0), nên đo bằng khung của hình vẽ bên trong.
+    const wOf=()=>x.getAttribute('display')==='true'?x.scrollWidth:(x.querySelector('svg')||x).getBoundingClientRect().width;
+    const room=host.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=wOf();
+    if(!w||room<=0||w<=room+1)return;
     const r=room/w;x.setAttribute('data-mfit','1');x.style.fontSize=Math.max(75,Math.floor(r*100))+'%';
-    if(r<0.75&&x.scrollWidth>room+1)x.insertAdjacentHTML('afterend','<span class="mhint">↔ vuốt ngang để xem hết</span>');
+    if(r<0.75&&wOf()>room+1){x.setAttribute('data-mscroll','1');x.insertAdjacentHTML('afterend','<span class="mhint">↔ vuốt ngang để xem hết</span>')}
   });
 }
 const tex=s=>brOut(esc(s)).replace(/\\textbf\{([^}]*)\}/g,'<b>$1</b>').replace(/&quot;/g,'"');
