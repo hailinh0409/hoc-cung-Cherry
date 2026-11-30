@@ -127,7 +127,7 @@ $('#sky').innerHTML=Array.from({length:34},()=>`<i style="left:${Math.random()*1
 /* ---------- chương trình cả năm: mỗi chặng là một bài trong SGK Kết nối tri thức ---------- */
 /* mỗi chương: [tên, phần, [các bài]]; 'LT' = Luyện tập chung (THCS); 'CC' = Bài tập cuối chương (THPT không có Luyện tập chung); số bài đánh liên tục cả năm như SGK */
 const CURR={
- '6':[['Tập hợp các số tự nhiên','dai-so',['Tập hợp','Cách ghi số tự nhiên','Thứ tự trong tập hợp các số tự nhiên','Phép cộng và phép trừ số tự nhiên','Phép nhân và phép chia số tự nhiên','LT','Luỹ thừa với số mũ tự nhiên','Thứ tự thực hiện các phép tính','LT']],
+ '6':[['Tập hợp các số tự nhiên','dai-so',['Tập hợp','Cách ghi số tự nhiên','Thứ tự trong tập hợp các số tự nhiên','Phép cộng và phép trừ số tự nhiên','Phép nhân và phép chia số tự nhiên','LT','Lũy thừa với số mũ tự nhiên','Thứ tự thực hiện các phép tính','LT']],
   ['Tính chia hết trong tập hợp các số tự nhiên','dai-so',['Quan hệ chia hết và tính chất','Dấu hiệu chia hết','Số nguyên tố','LT','Ước chung. Ước chung lớn nhất','Bội chung. Bội chung nhỏ nhất','LT']],
   ['Số nguyên','dai-so',['Tập hợp các số nguyên','Phép cộng và phép trừ số nguyên','Quy tắc dấu ngoặc','LT','Phép nhân số nguyên','Ước và bội của một số nguyên','LT']],
   ['Một số hình phẳng trong thực tiễn','hinh-hoc',['Hình tam giác đều. Hình vuông. Hình lục giác đều','Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân','Chu vi và diện tích của một số tứ giác đã học','LT']],
@@ -136,7 +136,7 @@ const CURR={
   ['Số thập phân','dai-so',['Số thập phân','Tính toán với số thập phân','Làm tròn và ước lượng','Một số bài toán về tỉ số và tỉ số phần trăm','LT']],
   ['Những hình hình học cơ bản','hinh-hoc',['Điểm và đường thẳng','Điểm nằm giữa hai điểm. Tia','Đoạn thẳng. Độ dài đoạn thẳng','Trung điểm của đoạn thẳng','LT','Góc','Số đo góc','LT']],
   ['Dữ liệu và xác suất thực nghiệm','thong-ke',['Dữ liệu và thu thập dữ liệu','Bảng thống kê và biểu đồ tranh','Biểu đồ cột','Biểu đồ cột kép','LT','Kết quả có thể và sự kiện trong trò chơi, thí nghiệm','Xác suất thực nghiệm','LT']]],
- '7':[['Số hữu tỉ','dai-so',['Tập hợp các số hữu tỉ','Cộng, trừ, nhân, chia số hữu tỉ','LT','Luỹ thừa với số mũ tự nhiên của một số hữu tỉ','Thứ tự thực hiện các phép tính. Quy tắc chuyển vế','LT']],
+ '7':[['Số hữu tỉ','dai-so',['Tập hợp các số hữu tỉ','Cộng, trừ, nhân, chia số hữu tỉ','LT','Lũy thừa với số mũ tự nhiên của một số hữu tỉ','Thứ tự thực hiện các phép tính. Quy tắc chuyển vế','LT']],
   ['Số thực','dai-so',['Làm quen với số thập phân vô hạn tuần hoàn','Số vô tỉ. Căn bậc hai số học','Tập hợp các số thực','LT']],
   ['Góc và đường thẳng song song','hinh-hoc',['Góc ở vị trí đặc biệt. Tia phân giác của một góc','Hai đường thẳng song song và dấu hiệu nhận biết','Tiên đề Euclid. Tính chất của hai đường thẳng song song','Định lí và chứng minh định lí','LT']],
   ['Tam giác bằng nhau','hinh-hoc',['Tổng các góc trong một tam giác','Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác','LT','Trường hợp bằng nhau thứ hai và thứ ba của tam giác','LT','Các trường hợp bằng nhau của tam giác vuông','Tam giác cân. Đường trung trực của đoạn thẳng','LT']],
@@ -180,7 +180,7 @@ const CURR={
   ['Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm','thong-ke',['Mẫu số liệu ghép nhóm','Các số đặc trưng đo xu thế trung tâm','CC']],
   ['Quan hệ song song trong không gian','hinh-hoc',['Đường thẳng và mặt phẳng trong không gian','Hai đường thẳng song song','Đường thẳng và mặt phẳng song song','Hai mặt phẳng song song','Phép chiếu song song','CC']],
   ['Giới hạn. Hàm số liên tục','dai-so',['Giới hạn của dãy số','Giới hạn của hàm số','Hàm số liên tục','CC']],'HK1',
-  ['Hàm số mũ và hàm số lôgarit','dai-so',['Luỹ thừa với số mũ thực','Lôgarit','Hàm số mũ và hàm số lôgarit','Phương trình, bất phương trình mũ và lôgarit','CC']],
+  ['Hàm số mũ và hàm số lôgarit','dai-so',['Lũy thừa với số mũ thực','Lôgarit','Hàm số mũ và hàm số lôgarit','Phương trình, bất phương trình mũ và lôgarit','CC']],
   ['Quan hệ vuông góc trong không gian','hinh-hoc',['Hai đường thẳng vuông góc','Đường thẳng vuông góc với mặt phẳng','Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng','Hai mặt phẳng vuông góc','Khoảng cách','Thể tích','CC']],
   ['Các quy tắc tính xác suất','thong-ke',['Biến cố hợp, biến cố giao, biến cố độc lập','Công thức cộng xác suất','Công thức nhân xác suất cho hai biến cố độc lập','CC']],
   ['Đạo hàm','dai-so',['Định nghĩa và ý nghĩa của đạo hàm','Các quy tắc tính đạo hàm','Đạo hàm cấp hai','CC']]],

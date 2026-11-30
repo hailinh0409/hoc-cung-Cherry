@@ -66,7 +66,7 @@ const thDone=t=>!!(t&&P&&P.thd&&P.thd[t.id]);
 function markThDone(t){if(!t||!P||GV())return;P.thd=P.thd||{};if(P.thd[t.id])return;P.thd[t.id]=vnDay();save();syncMine()}
 // Biểu tượng riêng cho từng bài: kí hiệu Toán theo nội dung bài, màu theo phân môn
 const LGLYPH=[[/số hữu tỉ/,'ℚ'],[/số thực/,'ℝ'],[/số nguyên/,'ℤ'],[/chuyển vế/,'⇄'],[/thập phân vô hạn/,'0,(3)'],[/vô tỉ/,'√2'],[/căn bậc ba/,'∛'],[/căn/,'√'],
-  [/lôgarit/,'log'],[/hàm số mũ|số mũ thực/,'aˣ'],[/luỹ thừa|lũy thừa/,'xⁿ'],[/thứ tự thực hiện/,'( )'],[/thứ tự/,'<'],[/tập hợp/,'{ }'],[/cách ghi số/,'123'],
+  [/lôgarit/,'log'],[/hàm số mũ|số mũ thực/,'aˣ'],[/lũy thừa|lũy thừa/,'xⁿ'],[/thứ tự thực hiện/,'( )'],[/thứ tự/,'<'],[/tập hợp/,'{ }'],[/cách ghi số/,'123'],
   [/làm tròn|ước lượng|số gần đúng/,'≈'],[/số thập phân/,'0,5'],[/phân số/,'a/b'],[/tỉ lệ thức/,'a:b'],[/dãy tỉ số/,'=…='],[/tỉ lệ thuận/,'↗'],[/tỉ lệ nghịch/,'↘'],
   [/tỉ số|phần trăm/,'%'],[/hằng đẳng thức/,'(a+b)²'],[/phân tích đa thức/,'A·B'],[/phân thức/,'A/B'],[/chia đa thức/,'P:Q'],[/nhân đa thức/,'P·Q'],
   [/cộng và (phép )?trừ đa thức/,'P±Q'],[/đa thức|đơn thức/,'P(x)'],[/biểu thức/,'2x+1'],[/hệ (bất )?phương trình|hệ hai phương trình/,'{x,y}'],
