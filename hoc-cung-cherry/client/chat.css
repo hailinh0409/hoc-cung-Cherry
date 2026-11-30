@@ -123,3 +123,43 @@
 .th-line b{color:#e5484d}
 .th-ic{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em}
 @media (prefers-reduced-motion:reduce){.th-tok{transition:none}.th-tok.shake{animation:none}}
+
+/* ---- Giao diện chat mới (thầy duyệt bản thử "Cherry – khung chat mới", 29–30/11/2026) ----
+   Phông tròn đậm Nunito; thanh trên xanh đêm; Cherry bạn gái to rõ; bong bóng, thẻ, hình không viền, đổ bóng nhẹ;
+   đáp án ô to bấm được; sai thì nhắc màu vàng ấm; nút dưới đỏ Cherry. */
+.cherry-chat{font-family:"Nunito","Baloo 2",system-ui,sans-serif;font-weight:600;background:#fbf6ec}
+.cherry-chat strong,.cherry-chat b{font-weight:900}
+.chat-top{background:#0b4654;color:#fff;padding:10px 14px 8px}
+.chat-top button{background:#ffffff1c;color:#fff;font-weight:800}
+.chat-top .chat-close{color:#fff}
+.chat-progress{background:#ffffff26;height:9px}
+.chat-progress b{background:#ffd23f}
+.chat-current{background:#0b4654;color:#a9d3d6;padding:0 16px 12px;font-size:12.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.chat-turn{grid-template-columns:44px minmax(0,1fr);gap:8px}
+.chat-avatar{display:block;width:44px;height:44px;border-radius:50%;background:#ffe2cc;border:3px solid #fff;box-shadow:0 3px 8px #12313a22;overflow:hidden}
+.chat-avatar svg{display:block;width:100%;height:100%}
+.chat-bubble{border:0;border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:17.5px;font-weight:700;line-height:1.5;box-shadow:0 1px 0 #ece3d1,0 4px 14px #12313a0d}
+.chat-bubble strong{background:linear-gradient(transparent 55%,#ffe58a 55%);padding:0 2px}
+.chat-question{font-weight:800}
+.chat-knowledge{border:0;border-radius:22px;padding:12px 15px;box-shadow:0 1px 0 #ece3d1,0 6px 18px #12313a14}
+.chat-label{font-weight:900;letter-spacing:.03em}
+.chat-figure{border:0;border-radius:22px;padding:8px;box-shadow:0 1px 0 #ece3d1,0 4px 14px #12313a0d}
+.chat-answer{background:#0b4654;border-radius:20px 20px 6px 20px;padding:8px 15px;font-size:16.5px;font-weight:800}
+.chat-choice{border:0;border-radius:18px;min-height:56px;font-size:18px;font-weight:800;box-shadow:inset 0 0 0 2.5px #ece3d1,0 4px 0 #ece3d1}
+.chat-choice:active{transform:translateY(2px)}
+.chat-choice[data-wrong]{background:#fdeef0;color:#b42318;box-shadow:inset 0 0 0 2.5px #f3b5b9;opacity:.6;text-decoration:line-through}
+.chat-action{border:0;border-radius:18px;min-height:52px;box-shadow:inset 0 0 0 2.5px #14a3a0,0 4px 0 #9ad8d6}
+.chat-feedback{border-radius:20px;font-size:16.5px;font-weight:700;background:#e7f7ef;color:#11613c;box-shadow:inset 0 0 0 2px #a9e2c7}
+.chat-feedback[data-wrong]{background:#fff4dc;color:#7a4b00;box-shadow:inset 0 0 0 2px #ffd88c}
+.chat-dock{border-top:0;background:linear-gradient(#fbf6ec00,#fbf6ec 30%)}
+.chat-dock button{background:#ef3b55;box-shadow:inset 0 -5px 0 #b81a37;border-radius:18px;min-height:56px;font:800 19px "Baloo 2",system-ui,sans-serif}
+.chat-dock button:disabled{background:#e9e1d0;color:#8a7b5c;box-shadow:inset 0 -4px 0 #d8ccb2}
+.chat-dock .chat-recap-button{background:#fff;color:#0b4654;box-shadow:inset 0 0 0 2.5px #0b4654}
+@media (prefers-reduced-motion:reduce){.chat-choice:active{transform:none}}
+/* công thức nhỏ trong dòng (∈ A…) hay rộng hơn khung 1–2 px: không hiện thanh cuộn xám; công thức dài vẫn vuốt ngang được */
+.cherry-chat mjx-container:not([display="true"]){padding:0 2px;scrollbar-width:none}
+.cherry-chat mjx-container::-webkit-scrollbar{display:none}
+/* nút trong chat: thắng quy tắc chung ".cherry-chat button {font:inherit}" */
+.cherry-chat .chat-choice{font-size:18px;font-weight:800}
+.cherry-chat .chat-action{font-weight:800}
+.cherry-chat .chat-dock button{font:800 19px "Baloo 2",system-ui,sans-serif}
