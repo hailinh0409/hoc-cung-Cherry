@@ -156,7 +156,7 @@ export function termSpans(b,{sup=18,rise=11}={}){
   return s;
 }
 export const termSpeak=t=>String(t)
-  .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 phần $2 ').replace(/\\sqrt\{([^{}]*)\}/g,' căn $1 ')
+  .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 phần $2 ').replace(/\\sqrt\[\s*3\s*\]\{([^{}]*)\}/g,' căn bậc ba của $1 ').replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,' căn bậc $1 của $2 ').replace(/\\sqrt\{([^{}]*)\}/g,' căn $1 ')
   .replace(/\^\{([^}]*)\}|\^(\d+|.)/g,(_,a,b)=>' mũ '+(a??b)+' ').replace(/\s+/g,' ').trim();
 /* Phân thức chứa ẩn và căn (30/11/2026): \frac{x+1}{x-2}, (x+1)/(x-2), x/2, \sqrt{x+1}, \sqrt{\frac{1}{x}}.
    Dàn chữ kiểu MathJax bằng "hộp" {w, up, dn, draw(x, y, màu)}: y là đường chân chữ, up/dn là phần trên/dưới đường chân. */
@@ -184,7 +184,12 @@ function mbParse(src){
     if(c==='\\'){
       const name=(/^\\([a-zA-Z]+)/.exec(src.slice(i))||[,''])[1];i+=1+name.length;
       if(name==='frac'||name==='dfrac'||name==='tfrac'){const a=arg(),b=arg();out.push({k:'frac',a:mbParse(a),b:mbParse(b)})}
-      else if(name==='sqrt')out.push({k:'sqrt',a:mbParse(arg())});
+      else if(name==='sqrt'){
+        // căn bậc n: \sqrt[3]{x} (chỉ số nhỏ phía trên bên trái dấu căn)
+        let n='';while(src[i]===' ')i++;
+        if(src[i]==='['){const j=src.indexOf(']',i);n=src.slice(i+1,j<0?src.length:j);i=j<0?src.length:j+1}
+        out.push({k:'sqrt',a:mbParse(arg()),n:n.trim()?mbParse(n.trim()):null});
+      }
       else if(MB_SYM[name])out.push({k:'ch',t:MB_SYM[name]});
       else if(!name&&src[i]!==undefined)out.push({k:'ch',t:src[i++]});
       continue;
@@ -214,7 +219,9 @@ function mbBox(nodes,s){
         `<path d="M${mbR(x+2)} ${mbR(y-ax)}H${mbR(x+2+W)}" stroke="${col}" stroke-width="${mbR(Math.max(1.4,s*.06))}"/>`+c.draw(x+2+(W-c.w)/2,y-ax+3+c.up,col)};
     }else if(n.k==='sqrt'){
       const a=mbBox(n.a,s),sw=s*.6,top=a.up+4,bot=Math.max(a.dn,s*.2)+1;
-      b={w:sw+a.w+4,up:top+1.5,dn:bot,draw:(x,y,col)=>`<path d="M${mbR(x+1)} ${mbR(y-s*.28)}L${mbR(x+sw*.3)} ${mbR(y-s*.36)}L${mbR(x+sw*.62)} ${mbR(y+bot)}L${mbR(x+sw)} ${mbR(y-top)}H${mbR(x+sw+a.w+3)}" stroke="${col}" stroke-width="${mbR(Math.max(1.4,s*.06))}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`+a.draw(x+sw+1.5,y,col)};
+      // chỉ số căn (bậc 3…): cỡ nhỏ, chân chữ cao hơn móc căn, mép phải chạm nét lên của dấu căn
+      const ix=n.n?mbBox(n.n,Math.max(10,s*.5)):null,L=ix?Math.max(0,ix.w-sw*.5):0,iy=s*.42;
+      b={w:L+sw+a.w+4,up:Math.max(top+1.5,ix?iy+ix.up:0),dn:bot,draw:(x0,y,col)=>{const x=x0+L;return(ix?ix.draw(x+sw*.55-ix.w,y-iy,col):'')+`<path d="M${mbR(x+1)} ${mbR(y-s*.28)}L${mbR(x+sw*.3)} ${mbR(y-s*.36)}L${mbR(x+sw*.62)} ${mbR(y+bot)}L${mbR(x+sw)} ${mbR(y-top)}H${mbR(x+sw+a.w+3)}" stroke="${col}" stroke-width="${mbR(Math.max(1.4,s*.06))}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`+a.draw(x+sw+1.5,y,col)}};
     }
     if(!b)continue;
     parts.push([w,b]);w+=b.w;up=Math.max(up,b.up);dn=Math.max(dn,b.dn);

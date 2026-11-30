@@ -6,7 +6,7 @@
    Mọi tên hàm/biến ở đây có tiền tố hh (các file được ghép chung một khối mã khi build). */
 
 export const HH_LOAI = ['diem', 'doan', 'tia', 'duong', 'goc'];
-const HH_KEYS = ['diem', 'doan', 'tia', 'duong', 'goc', 'canh', 'songsong', 'to', 'tron', 'an', 'thao', 'dung', 'chon'];
+const HH_KEYS = ['diem', 'doan', 'tia', 'duong', 'goc', 'canh', 'songsong', 'to', 'tron', 'an', 'thao', 'dung', 'chon', 'net', 'cung'];
 const HH_TEN1 = /^[A-Za-z]\d?'{0,2}$/;
 const HH_GOC_TEN = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', phi: 'φ' };
 
@@ -17,6 +17,30 @@ export function hhTach(s) {
   return out.join('') === s && out.length ? out : null;
 }
 const hhNum = v => Number(String(v).replace(/−/g, '-'));
+// Điểm tính sẵn: trung điểm, giao điểm hai đường thẳng, chân đường vuông góc
+function hhTinhDiem(kieu, arg, at, E) {
+  const r9 = v => Math.round(v * 1e9) / 1e9;
+  const pts = s => { const t = hhTach(s); if (!t) return null; const miss = t.find(n => !at[n]); if (miss) { E('chưa có điểm ' + miss + ' (khai báo trước)'); return null; } return t.map(n => at[n]); };
+  if (kieu === 'trung') {
+    const q = pts(arg);
+    if (!q || q.length !== 2) { if (q) E('trung: cần hai điểm, vd M(trung:AB)'); return null; }
+    return [r9((q[0][0] + q[1][0]) / 2), r9((q[0][1] + q[1][1]) / 2)];
+  }
+  const parts = String(arg).split(',').map(s => s.trim());
+  const [u, v] = parts.map(pts);
+  if (kieu === 'giao') {
+    if (parts.length !== 2 || !u || !v || u.length !== 2 || v.length !== 2) { E('giao: viết I(giao:AB,CD) (giao điểm đường thẳng AB và CD)'); return null; }
+    const d1 = [u[1][0] - u[0][0], u[1][1] - u[0][1]], d2 = [v[1][0] - v[0][0], v[1][1] - v[0][1]], den = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(den) < 1e-9) { E('hai đường thẳng song song hoặc trùng nhau, không có giao điểm'); return null; }
+    const t = ((v[0][0] - u[0][0]) * d2[1] - (v[0][1] - u[0][1]) * d2[0]) / den;
+    return [r9(u[0][0] + t * d1[0]), r9(u[0][1] + t * d1[1])];
+  }
+  if (parts.length !== 2 || !u || !v || u.length !== 1 || v.length !== 2) { E('chan: viết H(chan:A,BC) (chân đường vuông góc kẻ từ A tới BC)'); return null; }
+  const d = [v[1][0] - v[0][0], v[1][1] - v[0][1]], l2 = d[0] * d[0] + d[1] * d[1];
+  if (!l2) { E('hai điểm B, C trùng nhau'); return null; }
+  const t = ((u[0][0] - v[0][0]) * d[0] + (u[0][1] - v[0][1]) * d[1]) / l2;
+  return [r9(v[0][0] + t * d[0]), r9(v[0][1] + t * d[1])];
+}
 
 // Khóa chuẩn của một đối tượng chạm được: 'goc.ABC', 'doan.AB', 'diem.A', 'tia.Ox', 'duong.AB' (dấu chấm, vì chat.js tách
 // lời chấm 'sai:khóa' theo dấu hai chấm). Người soạn viết dung=, \nhac kiểu goc:ABC (hoặc goc.ABC); viết ngược (goc:CBA, doan:BA),
@@ -49,16 +73,18 @@ export function hinhHocFields(source, error) {
     (f[key] ||= []).push(value.trim());
   }
   const list = k => (f[k] || []).flatMap(v => v.split(',')).map(s => s.trim()).filter(Boolean);
-  const p = { diem: [], doan: [], tia: [], duong: [], goc: [], canh: [], songsong: [], to: [], tron: [], the: [], dung: [] };
+  const p = { diem: [], doan: [], tia: [], duong: [], goc: [], canh: [], songsong: [], to: [], tron: [], cung: [], dut: [], the: [], dung: [] };
 
   // điểm: A(0,0),B(4,0),x(-3,1.5)
   const at = {};
   for (const v of f.diem || []) {
-    const re = /([A-Za-z]\d?['’′]{0,2})\s*\(\s*([-−]?\d+(?:\.\d+)?)\s*,\s*([-−]?\d+(?:\.\d+)?)\s*\)/g;
-    const rest = v.replace(re, (_, ten, x, y) => {
+    // A(1,2) hoặc điểm tính sẵn (01/12/2026): M(trung:AB), I(giao:AB,CD), H(chan:A,BC) (chân đường vuông góc từ A tới BC)
+    const re = /([A-Za-z]\d?['’′]{0,2})\s*\(\s*(?:([-−]?\d+(?:\.\d+)?)\s*,\s*([-−]?\d+(?:\.\d+)?)|(trung|giao|chan)\s*:\s*([^)]*))\s*\)/g;
+    const rest = v.replace(re, (_, ten, x, y, kieu, arg) => {
       ten = ten.replace(/[’′]/g, "'");
+      const q = kieu ? hhTinhDiem(kieu, arg, at, m => E('điểm ' + ten + ': ' + m)) : [hhNum(x), hhNum(y)];
       if (at[ten]) E('điểm ' + ten + ' khai báo hai lần');
-      else { at[ten] = [hhNum(x), hhNum(y)]; p.diem.push({ ten, x: hhNum(x), y: hhNum(y) }); }
+      else if (q) { at[ten] = q; p.diem.push({ ten, x: q[0], y: q[1] }); }
       return '';
     });
     if (rest.replace(/[\s,]/g, '')) E('không đọc được điểm "' + rest.replace(/^[\s,]+|[\s,]+$/g, '') + '" (viết kiểu diem=A(0,0),B(4,0); số thập phân dùng dấu chấm: 1.5)');
@@ -84,11 +110,20 @@ export function hinhHocFields(source, error) {
     if (r && same(r[0][0], r[0][1])) { E(what + ' ' + r[0].join('') + ': hai điểm trùng nhau'); return null; }
     return r;
   };
-  for (const raw of list('doan')) { const r = two(raw, 'doan=', 'doan=AB'); if (r) { if (r[1].length) E('doan=' + raw + ': không có hậu tố ":"'); p.doan.push(r[0]); } }
-  for (const raw of list('tia')) { const r = two(raw, 'tia=', 'tia=Ox (gốc O, đi qua x)'); if (r) p.tia.push(r[0]); }
+  // hậu tố :dut = nét đứt (01/12/2026): doan=AB:dut, tia=Ox:dut, duong=AB:a:dut
+  const dut = (key, tail, raw) => { if (tail.at(-1)?.trim() === 'dut') { p.dut.push(key); tail.pop(); } };
+  for (const raw of list('doan')) {
+    const r = two(raw, 'doan=', 'doan=AB');
+    if (!r) continue;
+    dut('doan.' + r[0].join(''), r[1], raw);
+    if (r[1].length) E('doan=' + raw + ': hậu tố chỉ có :dut (nét đứt)');
+    p.doan.push(r[0]);
+  }
+  for (const raw of list('tia')) { const r = two(raw, 'tia=', 'tia=Ox (gốc O, đi qua x)'); if (r) { dut('tia.' + r[0].join(''), r[1], raw); p.tia.push(r[0]); } }
   for (const raw of list('duong')) {
     const r = two(raw, 'duong=', 'duong=AB hoặc duong=AB:a');
     if (!r) continue;
+    dut('duong.' + r[0].join(''), r[1], raw);
     const ten = (r[1][0] || '').trim();
     if (ten && !/^[a-z]\d?'?$/.test(ten)) E('duong=' + raw + ': tên đường thẳng là một chữ thường, vd duong=AB:a');
     p.duong.push({ a: r[0][0], b: r[0][1], ten });
@@ -131,7 +166,15 @@ export function hinhHocFields(source, error) {
     p.tron.push({ o, r: R });
   }
   if (p.tron.length > 3) E('tron= tối đa 3 đường tròn');
-  if (!p.doan.length && !p.tia.length && !p.duong.length && !p.tron.length && p.diem.length) E('chưa có nét nào (doan=, tia=, duong=, tron=)');
+  // cung tròn rời (01/12/2026): cung=O,A,B cung nhỏ tâm O từ A tới tia OB (bán kính OA); thêm ,lon cho cung lớn, ,dut cho nét đứt
+  for (const raw of f.cung || []) {
+    const [o, a, b, ...more] = raw.split(',').map(s => s.trim());
+    if (!at[o] || !at[a] || !at[b] || more.some(m => !['lon', 'dut'].includes(m))) { E('cung=' + raw + ' cần tâm, điểm đầu, điểm chỉ hướng cuối (đã có trong diem=), vd cung=O,A,B (thêm ,lon hoặc ,dut nếu cần)'); continue; }
+    if (same(o, a) || same(o, b)) { E('cung=' + raw + ': điểm trùng tâm'); continue; }
+    p.cung.push({ o, a, b, lon: more.includes('lon'), dut: more.includes('dut') });
+  }
+  if (p.cung.length > 4) E('cung= tối đa 4 cung');
+  if (!p.doan.length && !p.tia.length && !p.duong.length && !p.tron.length && !p.cung.length && p.diem.length) E('chưa có nét nào (doan=, tia=, duong=, tron=, cung=)');
 
   // các đối tượng chạm được, theo thứ tự: điểm, đoạn, tia, đường thẳng, góc
   const all = {
@@ -144,6 +187,17 @@ export function hinhHocFields(source, error) {
   p.thao = (f.thao || []).at(-1) || 'xem';
   if (!['xem', 'chon'].includes(p.thao)) E('thao= là xem (chỉ hiện) hoặc chon (chạm chọn)');
   p.tat = HH_LOAI.flatMap(l => all[l]); // mọi đối tượng (để đọc dung=, báo lỗi rõ)
+  // net=dut:AB,Ox: các nét đứt (cách viết khác của hậu tố :dut)
+  const lines = { the: [...all.doan, ...all.tia, ...all.duong] };
+  for (const raw of f.net || []) {
+    const m = /^dut\s*:\s*(.+)$/.exec(raw);
+    if (!m) { E('net=' + raw + ' viết kiểu net=dut:AB,CD (các nét vẽ đứt)'); continue; }
+    for (const t of m[1].split(',').map(s => s.trim()).filter(Boolean)) {
+      const k = hhKhoa(lines, t);
+      if (!k) E('net=dut:' + t + ': chưa vẽ đoạn, tia hay đường ' + t);
+      else if (!p.dut.includes(k)) p.dut.push(k);
+    }
+  }
   if (p.thao === 'chon') {
     const raw = list('dung');
     if (!raw.length) E('thao=chon cần dung= các đối tượng đúng, vd dung=goc:ABC hoặc dung=doan:AB,diem:C');

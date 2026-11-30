@@ -12,6 +12,9 @@ import { tapNghiem, tapNghiemPick, tapNghiemCan, tapNghiemCheck, tapNghiemFinish
 import { cotDoc, cotDocPick, cotDocCan, cotDocCheck, cotDocFinish } from './cotdoc.js';
 import { phanLoai, phanLoaiPick, phanLoaiReady, phanLoaiCheck, phanLoaiFinish } from './phanloai.js';
 import { dienTich, dienTichPick, dienTichReady, dienTichCheck, dienTichFinish } from './dientich.js';
+import { luoi, luoiPick, luoiReady, luoiCheck, luoiFinish } from './luoi.js';
+import { doiXung, doiXungPick, doiXungReady, doiXungCheck, doiXungFinish } from './doixung.js';
+import { chonChu, chonChuPick, chonChuReady, chonChuCheck, chonChuFinish } from './chonchu.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
 // Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
@@ -28,6 +31,10 @@ const KEO_THA = {
   'dien-tich': { draw: dienTich, pick: dienTichPick, ready: dienTichReady, check: dienTichCheck, finish: dienTichFinish, keo: '', hint: 'Chạm trên hình' },
   'toa-do': { draw: toaDo, pick: toaDoPick, ready: toaDoReady, check: toaDoCheck, finish: toaDoFinish, at: toaDoAt, key: toaDoKey, keo: '' },
   'hinh-hoc': { draw: hinhHoc, pick: hinhHocPick, ready: hinhHocReady, check: hinhHocCheck, finish: hinhHocFinish, keo: '', hint: 'Chạm chọn trên hình' },
+  // nhóm G (01/12/2026): lưới ô vuông (tô ô, cạnh/đỉnh, trục/tâm đối xứng), thẻ hình đối xứng, chọn cụm chữ
+  luoi: { draw: luoi, pick: luoiPick, ready: luoiReady, check: luoiCheck, finish: luoiFinish, keo: '', hint: 'Chạm trên hình' },
+  'doi-xung': { draw: doiXung, pick: doiXungPick, ready: doiXungReady, check: doiXungCheck, finish: doiXungFinish, keo: '', hint: 'Chạm chọn hình' },
+  'chon-chu': { draw: chonChu, pick: chonChuPick, ready: chonChuReady, check: chonChuCheck, finish: chonChuFinish, keo: '', hint: 'Chạm chọn cụm chữ' },
   // nhóm D (30/11/2026): chọn rồi Kiểm tra như tinh-buoc (kiểu can)
   'tap-nghiem': { draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish, hint: 'Chọn trên hình' },
   'cot-doc': { draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish, hint: 'Chọn số để chia' },

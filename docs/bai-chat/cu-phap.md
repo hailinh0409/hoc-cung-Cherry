@@ -140,10 +140,11 @@ Vẽ theo hàm `figScale` trong `ban-thu-dai-so.html`.
 ```
 \hinhmau{dang-thuc}{dong1=2x - 4 < 0 \Leftrightarrow x < 2; dong2=-1 < x \le 3; muiten=khong}
 \hinhmau{dang-thuc}{dong1=\frac{x + 1}{x - 2} = 3; dong2=(x + 1)/(x - 2) \ne 0; dong3=\sqrt{x + 1} \ge 2}
+\hinhmau{dang-thuc}{dong1=\sqrt[3]{x - 1} = 2; dong2=x - 1 = 8}
 ```
 
 - Giữa các vế, ngoài `=` còn dùng được `<`, `>`, `\le` (hoặc `≤`, `<=`), `\ge` (`≥`, `>=`), `\ne` (`≠`, `!=`), `\Leftrightarrow` (`⇔`, `<=>`). Một dòng có tối đa bốn vế (ba dấu), ví dụ `-1 < x \le 3` hay `x^2 = 4 \Leftrightarrow x = 2`.
-- Phân thức chứa ẩn: `\frac{x + 1}{x - 2}` hoặc `(x + 1)/(x - 2)` (tử/mẫu là `(…)` thì bỏ ngoặc ngoài), `x/2`, `1/x`. Căn: `\sqrt{x + 1}`, lồng được `\sqrt{\frac{1}{x}}`. Tử, mẫu, căn vẽ chồng như MathJax; `2/3` (hai số) vẫn vẽ như trước.
+- Phân thức chứa ẩn: `\frac{x + 1}{x - 2}` hoặc `(x + 1)/(x - 2)` (tử/mẫu là `(…)` thì bỏ ngoặc ngoài), `x/2`, `1/x`. Căn: `\sqrt{x + 1}`, lồng được `\sqrt{\frac{1}{x}}`; căn bậc ba `\sqrt[3]{x - 1}` (chỉ số nhỏ phía trên bên trái dấu căn, thêm 01/12/2026). Tử, mẫu, căn vẽ chồng như MathJax; `2/3` (hai số) vẫn vẽ như trước.
 - Trong `{…}` và `(…)` dấu cách **không** tách số hạng, nên `\frac{x + 1}{x - 2}` là một số hạng. Ngoặc phải đủ cặp, `\frac` cần hai nhóm `{tử}{mẫu}`, `\sqrt` cần `{…}`; viết sai thì app báo lỗi tiếng Việt theo dòng.
 
 Trạng thái:
