@@ -586,20 +586,53 @@ const LESSON_ARGS = {
 };
 const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3, lamhinh: 3, tomtat: 1 };
 // Hình mẫu tập hợp (client/taphop.js): \hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi; dung=tao}
-const TAPHOP_THAO = new Set(['xep', 'liet-ke', 'chon-so', 'hai-vung']);
+const TAPHOP_THAO = new Set(['xep', 'liet-ke', 'chon-so', 'hai-vung', 'giao']);
+// Tách danh sách theo dấu phẩy ngoài ngoặc: "Ư(12),BC(4,6)" → ["Ư(12)", "BC(4,6)"]; có | thì tách theo | (viết được 0,5)
+export function tachDanhSach(value) {
+  const v = String(value ?? '');
+  if (v.includes('|')) return v.split('|').map(s => s.trim()).filter(Boolean);
+  const out = [];
+  let d = 0, cur = '';
+  for (const c of v) {
+    if ('([{'.includes(c)) d++;
+    else if (')]}'.includes(c)) d = Math.max(0, d - 1);
+    if (c === ',' && !d) { out.push(cur); cur = ''; } else cur += c;
+  }
+  out.push(cur);
+  return out.map(s => s.trim()).filter(Boolean);
+}
+// Số kí tự hiện ra (2^{10} là 3 kí tự)
+const tapHopDai = k => [...String(k).replace(/[\^{}]/g, '')].length;
 function tapHopFields(source, error) {
   const p = {};
   for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
     const [, key, value] = /^([a-z-]+)\s*=\s*(.*)$/.exec(field) || [];
     if (!key) { error('Tham số hình tap-hop không hợp lệ: ' + field); continue; }
-    const list = value.split(',').map(s => s.trim()).filter(Boolean);
+    const list = tachDanhSach(value);
     if (key === 'ten' || key === 'thao') p[key] = value.trim();
-    else if (['the', 'dung', 'trong', 'vong'].includes(key)) p[key] = list;
+    else if (['the', 'dung', 'trong', 'vong', 'a', 'b'].includes(key)) p[key] = list;
     else error('Hình tap-hop không có tham số ' + key);
   }
-  if (!TAPHOP_THAO.has(p.thao)) error('Hình tap-hop cần thao=xep, liet-ke, chon-so hoặc hai-vung');
+  if (!TAPHOP_THAO.has(p.thao)) error('Hình tap-hop cần thao=xep, liet-ke, chon-so, hai-vung hoặc giao');
   if (!p.the?.length || p.the.length > 8) error('Hình tap-hop cần the= 1–8 thẻ (biểu tượng như tao, chuoi hoặc chữ, số ngắn)');
-  if (p.the?.some(k => [...k].length > 6)) error('Thẻ của hình tap-hop phải ngắn (tối đa 6 kí tự)');
+  if (p.the?.some(k => tapHopDai(k) > 6)) error('Thẻ của hình tap-hop phải ngắn (tối đa 6 kí tự)');
+  if (p.the?.some(k => /\^\s*(\{\s*\}|$)/.test(k))) error('Thẻ của hình tap-hop: sau ^ cần số mũ, vd 2^3 hoặc 2^{10}');
+  for (const t of [p.ten, ...(p.vong || [])]) if (t && tapHopDai(t) > 10) error('Tên tập hợp ' + t + ' dài quá (tối đa 10 kí tự, vd Ư(12), BC(4,6))');
+  if ((p.a || p.b) && p.thao !== 'giao') error('Hình tap-hop: a=, b= chỉ dùng với thao=giao');
+  if (p.thao === 'giao') {
+    // hai vòng cắt nhau: a=, b= các thẻ thuộc từng tập; thẻ thuộc cả hai nằm ở phần chung, không thuộc tập nào thì để ngoài
+    if (p.vong && p.vong.length !== 2) error('Hình tap-hop thao=giao cần vong= đúng hai tên, vd vong=Ư(12),Ư(18)');
+    p.vong = p.vong?.length === 2 ? p.vong : ['A', 'B'];
+    if (!p.a?.length || !p.b?.length) error('Hình tap-hop thao=giao cần a= các thẻ thuộc tập thứ nhất và b= các thẻ thuộc tập thứ hai');
+    p.a = p.a || []; p.b = p.b || [];
+    if (p.dung || p.trong) error('Hình tap-hop thao=giao không dùng dung=, trong= (dùng a=, b=)');
+    for (const k of [...p.a, ...p.b]) if (!p.the?.includes(k)) error('Thẻ ' + k + ' chưa có trong the=');
+    const vung = [0, 0, 0];
+    for (const k of p.the || []) { const A = p.a.includes(k), B = p.b.includes(k); if (A || B) vung[A && B ? 2 : A ? 0 : 1]++; }
+    if (vung[0] > 4 || vung[1] > 4 || vung[2] > 6) error('Hình tap-hop thao=giao: mỗi phần riêng tối đa 4 thẻ, phần chung tối đa 6 thẻ');
+    if (!p.ten) delete p.ten;
+    return p;
+  }
   if (p.thao === 'hai-vung') {
     p.vong = p.vong?.length === 2 ? p.vong : ['ℕ', 'ℕ*'];
     if (!p.trong?.length) error('Hình tap-hop thao=hai-vung cần trong= các thẻ thuộc vòng trong');
@@ -936,6 +969,130 @@ function toaDoFields(source, error) {
   if (p.dung.length > 4) error('Hình toa-do: tối đa 4 điểm cần chạm');
   return p;
 }
+// ---- Hình mẫu nhóm E (01/12/2026): phân loại thẻ, diện tích hình vuông/chữ nhật chia ô. Cùng luồng chọn → Kiểm tra (client/chonkiem.js).
+// Phân loại thẻ (client/phanloai.js): mỗi ô một tham số o=nhãn: các thẻ thuộc ô đó
+//   \hinhmau{phan-loai}{o=$(A+B)^2$: x^2+6x+9, 4+4y+y^2; o=$A^2-B^2$: x^2-9; o=$(A-B)^2$: 1-2a+a^2}
+//   nhãn có $…$ là công thức (ngoài $ là chữ, vd o=Số vô tỉ: √2, π); thẻ luôn là công thức; thẻ có dấu phẩy thập phân thì ngăn bằng |
+// Bản gọn của client/ctsvg.js ctTex, chỉ để đếm kí tự hiện ra
+const plTexLite = s => String(s ?? '').replace(/\\(left|right)/g, '').replace(/\\(cdot|times|pi|le|ge|ne|sqrt|in|notin|cap|cup|pm)\b/g, '·').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\[,;!]/g, '');
+const plDai = s => [...plTexLite(s).replace(/[\^{}$]/g, '')].length;
+function phanLoaiFields(source, error) {
+  const p = { o: [], the: [], vao: [] }, boxes = [];
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*([\s\S]*)$/.exec(field) || [];
+    if (!key) { error('Tham số hình phan-loai không hợp lệ: ' + field); continue; }
+    if (key !== 'o') { error('Hình phan-loai không có tham số ' + key + ' (mỗi ô viết o=nhãn: thẻ, thẻ)'); continue; }
+    // dấu : đầu tiên nằm ngoài $…$ ngăn nhãn với các thẻ
+    let cut = -1, math = false;
+    for (let i = 0; i < value.length; i++) { if (value[i] === '$') math = !math; else if (value[i] === ':' && !math) { cut = i; break; } }
+    const label = (cut < 0 ? value : value.slice(0, cut)).trim();
+    const cards = cut < 0 ? [] : tachDanhSach(value.slice(cut + 1)).map(c => c.replace(/^\$(.*)\$$/, '$1').trim());
+    if (cut < 0) error('Hình phan-loai: ô ' + label + ' cần dấu : rồi các thẻ (ô không có thẻ nào thì viết o=' + label + ':)');
+    if (!label) error('Hình phan-loai: có ô chưa có nhãn (viết o=nhãn: thẻ, thẻ)');
+    if ((label.match(/\$/g) || []).length % 2) error('Hình phan-loai: nhãn ' + label + ' thiếu dấu $ đóng');
+    if (plDai(label) > 16) error('Hình phan-loai: nhãn ' + label + ' dài quá (tối đa 16 kí tự)');
+    boxes.push({ label, cards });
+  }
+  if (boxes.length < 2 || boxes.length > 7) error('Hình phan-loai cần 2–7 ô (mỗi ô một o=)');
+  p.o = boxes.map(b => b.label);
+  // hàng chờ: lấy lần lượt từng ô một thẻ, để thẻ cùng ô không đứng liền nhau
+  for (let r = 0; boxes.some(b => b.cards.length > r); r++) boxes.forEach((b, k) => { if (b.cards[r] !== undefined) { p.the.push(b.cards[r]); p.vao.push(k); } });
+  if (!p.the.length || p.the.length > 8) error('Hình phan-loai cần 1–8 thẻ tất cả');
+  for (const c of p.the) {
+    if (plDai(c) > 12) error('Hình phan-loai: thẻ ' + c + ' dài quá (tối đa 12 kí tự)');
+    if (/\^\s*(\{\s*\}|$)/.test(c)) error('Hình phan-loai: thẻ ' + c + ' thiếu số mũ sau ^');
+  }
+  if (new Set(p.the).size < p.the.length) error('Hình phan-loai: có hai thẻ giống nhau');
+  return p;
+}
+
+// Đơn thức dương đơn giản cho hình dien-tich: "3", "x", "2x", "xy", "x^2" → {c: hệ số, v: {chữ: số mũ}}; viết sai thì null
+export function donThuc(s) {
+  const t = String(s ?? '').replace(/\s+/g, '');
+  const m = /^(\d+)?((?:[a-zA-Z](?:\^\d+)?)*)$/.exec(t);
+  if (!t || !m || (m[1] && +m[1] === 0)) return null;
+  const v = {};
+  for (const [, ch, e] of m[2].matchAll(/([a-zA-Z])(?:\^(\d+))?/g)) v[ch] = (v[ch] || 0) + (e ? +e : 1);
+  return { c: m[1] ? +m[1] : 1, v };
+}
+const dtNhan = (a, b) => { const v = { ...a.v }; for (const k in b.v) v[k] = (v[k] || 0) + b.v[k]; return { c: a.c * b.c, v }; };
+export function dtViet(d) {
+  const keys = Object.keys(d.v).filter(k => d.v[k]).sort();
+  return (d.c !== 1 || !keys.length ? String(d.c) : '') + keys.map(k => k + (d.v[k] > 1 ? '^' + d.v[k] : '')).join('');
+}
+const dtSo = d => !Object.keys(d.v).length;
+// Bề rộng tương đối của các đoạn trên một cạnh: toàn số thì theo giá trị; có chữ thì chữ 3 phần, số 2 phần
+const dtCanh = ds => ds.every(dtSo) ? ds.map(d => d.c) : ds.map(d => dtSo(d) ? 2 : 3);
+const DT_KIEU = { 'binh-phuong': ['chon', 'xem'], 'hieu-binh-phuong': ['xem'], 'chu-nhat': ['chon', 'xem'] };
+// Diện tích (client/dientich.js):
+//   \hinhmau{dien-tich}{kieu=binh-phuong; a=x; b=3; thao=chon; dung=ab}     hình vuông cạnh a+b, 4 ô; chạm các ô của một hạng tử (ab: hai ô)
+//   \hinhmau{dien-tich}{kieu=hieu-binh-phuong; a=x; b=2}                    xem từng bước: cắt b², ghép thành (a+b)(a−b)
+//   \hinhmau{dien-tich}{kieu=chu-nhat; doc=x; ngang=y,2; thao=chon; dung=2x} chữ nhật chia ô: a(b+c), (a+b)(c+d)
+function dienTichFields(source, error) {
+  const f = hinhFieldList('dien-tich', source, error, ['kieu', 'a', 'b', 'doc', 'ngang', 'thao', 'dung']);
+  const p = { kieu: f.kieu, thao: f.thao || (f.kieu === 'hieu-binh-phuong' ? 'xem' : 'chon'), the: [], dung: [] };
+  if (!DT_KIEU[p.kieu]) { error('Hình dien-tich cần kieu=binh-phuong, hieu-binh-phuong hoặc chu-nhat'); p.kieu = 'binh-phuong'; }
+  if (!DT_KIEU[p.kieu].includes(p.thao)) { error('Hình dien-tich kieu=' + p.kieu + ' chỉ có thao=' + DT_KIEU[p.kieu].join(' hoặc ')); p.thao = DT_KIEU[p.kieu][0]; }
+  const mono = (s, name) => {
+    const d = donThuc(s);
+    if (!d) error('Hình dien-tich: ' + name + '= cần một số hoặc đơn thức đơn giản (3, x, 2x, xy), không đọc được ' + (s || '(trống)'));
+    return d || donThuc(name === 'b' ? '1' : 'x');
+  };
+  let doc, ngang;
+  if (p.kieu === 'chu-nhat') {
+    if (f.a || f.b) error('Hình dien-tich kieu=chu-nhat dùng doc=, ngang= (không dùng a=, b=)');
+    const dl = hinhList(f.doc), nl = hinhList(f.ngang);
+    if (dl.length < 1 || dl.length > 2) error('Hình dien-tich kieu=chu-nhat cần doc= 1–2 đoạn (cạnh đứng), vd doc=x hoặc doc=x,2');
+    if (nl.length < 1 || nl.length > 3) error('Hình dien-tich kieu=chu-nhat cần ngang= 1–3 đoạn (cạnh ngang), vd ngang=y,2');
+    doc = (dl.length ? dl : ['x']).slice(0, 2).map(s => mono(s, 'doc'));
+    ngang = (nl.length ? nl : ['x']).slice(0, 3).map(s => mono(s, 'ngang'));
+    if (doc.length * ngang.length < 2) error('Hình dien-tich kieu=chu-nhat cần ít nhất 2 ô (doc= hoặc ngang= có 2 đoạn)');
+  } else {
+    if (f.doc || f.ngang) error('Hình dien-tich kieu=' + p.kieu + ' dùng a=, b= (không dùng doc=, ngang=)');
+    const a = mono(f.a, 'a'), b = mono(f.b, 'b');
+    doc = [a, b]; ngang = [a, b];
+    if (p.kieu === 'hieu-binh-phuong' && dtSo(a) && dtSo(b) && a.c <= b.c) error('Hình dien-tich kieu=hieu-binh-phuong cần a lớn hơn b');
+    if (dtViet(a) === dtViet(b)) error('Hình dien-tich: a= và b= phải khác nhau');
+  }
+  p.doc = doc.map(dtViet); p.ngang = ngang.map(dtViet);
+  p.wd = dtCanh(doc); p.wn = dtCanh(ngang);
+  const sum = xs => xs.join('+');
+  if (p.kieu === 'hieu-binh-phuong') {
+    const [a, b] = doc, A = p.doc[0], B = p.doc[1];
+    p.a2 = dtViet(dtNhan(a, a)); p.b2 = dtViet(dtNhan(b, b));
+    p.tong = A + '+' + B; p.hieu = A + '-' + B;
+    p.trai = p.a2 + '-' + p.b2; p.phai = '(' + p.tong + ')(' + p.hieu + ')';
+    if (f.dung) error('Hình dien-tich kieu=hieu-binh-phuong là hình xem từng bước, không có dung=');
+    return p;
+  }
+  // các ô theo hàng: ô (hàng r, cột c) = doc[r]·ngang[c]
+  const cells = [];
+  doc.forEach(d => ngang.forEach(n => cells.push(dtNhan(d, n))));
+  p.the = cells.map(dtViet);
+  if (p.kieu === 'binh-phuong') {
+    const [a, b] = doc, ab = dtNhan(a, b);
+    p.trai = '(' + sum(p.doc) + ')^2';
+    p.phai = [dtNhan(a, a), { ...ab, c: ab.c * 2 }, dtNhan(b, b)].map(dtViet).join('+');
+  } else {
+    const side = xs => xs.length > 1 ? '(' + sum(xs) + ')' : xs[0];
+    p.trai = side(p.doc) + (p.ngang.length > 1 ? side(p.ngang) : '·' + p.ngang[0]);
+    p.phai = sum(p.the);
+  }
+  if (p.thao === 'xem') { if (f.dung) error('Hình dien-tich thao=xem không có dung= (chỉ xem từng bước)'); return p; }
+  const alias = p.kieu === 'binh-phuong' ? { 'a^2': [0], ab: [1, 2], ba: [1, 2], 'b^2': [3] } : {};
+  const want = hinhList(f.dung);
+  if (!want.length) error('Hình dien-tich thao=chon cần dung= hạng tử cần chạm (vd dung=ab hoặc dung=' + p.the[1] + ')');
+  for (const w0 of want) {
+    const w = w0.replace(/\s+/g, ''), d = donThuc(w), key = d ? dtViet(d) : w;
+    let at = p.the.reduce((xs, t, i) => t === key ? [...xs, i] : xs, []);
+    if (!at.length && alias[w]) at = alias[w];
+    if (!at.length) error('Hình dien-tich: không có ô ' + w0 + ' (các ô: ' + [...new Set(p.the)].join(', ') + (alias.ab ? '; hoặc viết a^2, ab, b^2' : '') + ')');
+    for (const i of at) if (!p.dung.includes(i)) p.dung.push(i);
+  }
+  p.dung.sort((x, y) => x - y);
+  if (p.dung.length && p.dung.length === p.the.length) error('Hình dien-tich: dung= gồm mọi ô, như thế không còn gì để chọn');
+  return p;
+}
 const HINH_B = new Map([['truc-so', trucSoFields], ['hang-lop', hangLopFields], ['toa-do', toaDoFields]]);
 HINH_B.set('hinh-hoc', hinhHocFields); // hình học phẳng (lib/hinhhoc.js, client/hinhhoc.js)
 
@@ -1043,6 +1200,7 @@ function cotDocFields(source, error) {
   return p;
 }
 HINH_B.set('tap-nghiem', tapNghiemFields).set('cot-doc', cotDocFields);
+HINH_B.set('phan-loai', phanLoaiFields).set('dien-tich', dienTichFields); // nhóm E: \lamhinh + chọn → Kiểm tra như nhóm B
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
