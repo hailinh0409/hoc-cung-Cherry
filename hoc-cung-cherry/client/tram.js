@@ -63,7 +63,7 @@ function tramGoal(t){const L=lessonOf(t);
   $('#tgX').onclick=closeOvl;$('#tgE')&&($('#tgE').onclick=()=>{closeOvl();tOpts(t)})}
 function bindTramMap(ts){
   $$('#tmap [data-tr]').forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.tr.split(':').map(Number),t=ts[j];sfx.tap();
-    if(!tramOpen(ts,j,i)){sfx.no();b.animate([{transform:'translate(-50%,-50%) translateX(-6px)'},{transform:'translate(-50%,-50%) translateX(6px)'},{transform:'translate(-50%,-50%)'}],{duration:300});
+    if(!tramOpen(ts,j,i)){sfx.no();nudge(b);
       return toast(topicOpen(ts,j)?'Qua trạm trước để mở trạm này nhé.':'Qua bài trước để mở bài này nhé.')}
     startTram(t,i)});
   $$('#tmap [data-tg]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tg);if(t)tramGoal(t)});
