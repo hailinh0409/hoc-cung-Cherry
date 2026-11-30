@@ -639,6 +639,217 @@ function tiaSoFields(source, error) {
   } else error('Hình tia-so cần thao=dat hoặc chon');
   return p;
 }
+// ---- Hình mẫu nhóm B (30/11/2026): trục số chia phần, bảng hàng – lớp, mặt phẳng tọa độ.
+// Cả ba đều theo luồng "chạm/kéo chỉ để chọn, bấm Kiểm tra mới chấm" (client/chonkiem.js).
+function hinhFieldList(name, source, error, keys) {
+  const p = {};
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*(.*)$/.exec(field) || [];
+    if (!key) { error('Tham số hình ' + name + ' không hợp lệ: ' + field); continue; }
+    if (!keys.includes(key)) { error('Hình ' + name + ' không có tham số ' + key + ' (chỉ có ' + keys.join(', ') + ')'); continue; }
+    if (key === 'duong') (p.duong ||= []).push(value.trim());
+    else p[key] = value.trim();
+  }
+  return p;
+}
+const hinhList = v => String(v || '').split(',').map(s => s.trim()).filter(Boolean);
+const hinhGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+// "-3/2", "0,5" (hoặc "0.5"), "2" → [tử, mẫu] tối giản, mẫu > 0; viết sai thì null
+export function soHuuTi(s) {
+  const m = /^([-−]?)(\d+)(?:\/(\d+)|[.,](\d+))?$/.exec(String(s ?? '').trim());
+  if (!m) return null;
+  let n = +m[2], d = 1;
+  if (m[3] !== undefined) { d = +m[3]; if (!d) return null; }
+  if (m[4] !== undefined) { d = 10 ** m[4].length; n = n * d + +m[4]; }
+  if (m[1]) n = -n;
+  const g = hinhGcd(n, d);
+  return [n / g, d / g];
+}
+// Bề rộng ước lượng của một số khi vẽ (chữ serif cỡ size; phân số chồng tử/mẫu cỡ nhỏ hơn), dùng chung với client/trucso.js
+export function soRong(s, size = 17) {
+  s = String(s);
+  const neg = /^[-−]/.test(s), body = neg ? s.slice(1) : s, [a, b] = body.split('/');
+  const run = t => [...t].reduce((w, c) => w + (/[.,]/.test(c) ? 0.28 : 0.5), 0) * size;
+  return (neg ? 0.62 * size : 0) + (b === undefined ? run(a) : Math.max(run(a), run(b)) * 0.78 + 5);
+}
+// Tên một vạch: phân số tối giản "-3/2", số nguyên "2", hoặc số thập phân "-0,25" khi thapPhan
+function soTen([n, d], thapPhan) {
+  if (d === 1) return String(n);
+  if (!thapPhan) return n + '/' + d;
+  let k = 0, p10 = 1;
+  while (p10 % d && k < 6) { p10 *= 10; k++; } // d | 10^k
+  const s = String(Math.round(Math.abs(n) * p10 / d)).padStart(k + 1, '0');
+  return (n < 0 ? '-' : '') + s.slice(0, -k) + ',' + s.slice(-k);
+}
+
+// Trục số chia phần (client/trucso.js): \hinhmau{truc-so}{tu=-2; den=2; chia=2; thao=dat; the=-3/2,1/2}
+//   chia= số phần bằng nhau của mỗi đoạn đơn vị (1, 2, 3, 4, 5, 10); thao=dat (kéo thẻ the=) hoặc chon (chạm vạch dung=)
+//   nhan= các số ghi thêm dưới vạch (ngoài các số nguyên)
+const TRUCSO_CHIA = [1, 2, 3, 4, 5, 10];
+export const TRUCSO_DAI = 284; // chiều dài từ vạch đầu đến vạch cuối (đơn vị SVG, client/trucso.js)
+function trucSoFields(source, error) {
+  const f = hinhFieldList('truc-so', source, error, ['tu', 'den', 'chia', 'thao', 'the', 'dung', 'nhan']);
+  const p = { tu: Number(f.tu), den: Number(f.den), chia: f.chia === undefined ? 1 : Number(f.chia), thao: f.thao };
+  if (!Number.isInteger(p.tu) || !Number.isInteger(p.den) || p.den <= p.tu || p.den - p.tu > 12) {
+    error('Hình truc-so cần tu=, den= là số nguyên, den lớn hơn tu, cách nhau không quá 12');
+    p.tu = -2; p.den = 2;
+  }
+  if (!TRUCSO_CHIA.includes(p.chia)) { error('Hình truc-so cần chia=1, 2, 3, 4, 5 hoặc 10 (số phần của mỗi đoạn đơn vị)'); p.chia = 1; }
+  const n = (p.den - p.tu) * p.chia;
+  if (n > 20) error(`Hình truc-so có ${n} vạch chia, tối đa 20: thu hẹp tu–den hoặc giảm chia`);
+  // danh sách số: cách nhau bằng dấu phẩy (số thập phân viết 0.5), hoặc bằng | (khi đó viết được 0,5)
+  const list = v => String(v || '').includes('|') ? String(v).split('|').map(s => s.trim()).filter(Boolean) : hinhList(v);
+  const raw = [...list(f.the), ...list(f.dung), ...list(f.nhan)];
+  p.thapPhan = raw.some(s => /[.,]/.test(s));
+  if (p.thapPhan && p.chia === 3) error('Hình truc-so: số thập phân không dùng với chia=3');
+  // chỉ số vạch (0..n) của một số, hoặc -1 kèm báo lỗi
+  const vach = s => {
+    const r = soHuuTi(s);
+    if (!r) { error('Hình truc-so: không đọc được số ' + s + ' (viết kiểu -3/2, 0.5 hoặc 2)'); return -1; }
+    if (r[0] < p.tu * r[1] || r[0] > p.den * r[1]) { error('Số ' + s + ' không nằm trên trục (từ ' + p.tu + ' đến ' + p.den + ')' + (/[.,]/.test(source) && !source.includes('|') ? '; số thập phân viết 0.5, hoặc ngăn các số bằng |' : '')); return -1; }
+    const k = (r[0] - p.tu * r[1]) * p.chia;
+    if (k % r[1]) { error('Số ' + s + ' không rơi đúng vạch: mỗi đơn vị chỉ chia ' + p.chia + ' phần'); return -1; }
+    return k / r[1];
+  };
+  p.ten = Array.from({ length: n + 1 }, (_, k) => { const t = p.tu * p.chia + k, g = hinhGcd(t, p.chia); return soTen([t / g, p.chia / g], p.thapPhan); });
+  p.nhan = list(f.nhan).map(s => s.replace('.', ','));
+  p.nhanVach = p.nhan.map(vach);
+  if (p.thao === 'dat') {
+    p.the = list(f.the).map(s => s.replace('.', ','));
+    if (!p.the.length || p.the.length > 5) error('Hình truc-so thao=dat cần the= 1–5 số để kéo lên trục');
+    p.vach = p.the.map(vach);
+    if (new Set(p.vach).size < p.vach.length) error('Hình truc-so: the= có hai số cùng một vạch');
+    if (f.dung) error('Hình truc-so thao=dat không dùng dung= (vạch đúng là chính số trên thẻ)');
+  } else if (p.thao === 'chon') {
+    p.the = p.ten.slice();
+    p.dung = list(f.dung).map(s => p.ten[vach(s)]).filter(Boolean);
+    if (!list(f.dung).length) error('Hình truc-so thao=chon cần dung= các số cần chạm');
+    if (f.the) error('Hình truc-so thao=chon không dùng the= (mọi vạch đều chạm được)');
+  } else { error('Hình truc-so cần thao=dat hoặc chon'); p.the = []; }
+  // nhãn dưới trục (số nguyên + nhan=) không được sát nhau
+  const step = TRUCSO_DAI / Math.max(n, 1), at = new Map();
+  for (let k = 0; k <= n; k += p.chia) at.set(k, p.ten[k]);
+  p.nhan.forEach((s, i) => { if (p.nhanVach[i] >= 0) at.set(p.nhanVach[i], s); });
+  const ks = [...at.keys()].sort((a, b) => a - b);
+  for (let i = 1; i < ks.length; i++) {
+    if ((ks[i] - ks[i - 1]) * step < (soRong(at.get(ks[i])) + soRong(at.get(ks[i - 1]))) / 2 + 8) { error('Hình truc-so: nhãn ' + at.get(ks[i - 1]) + ' và ' + at.get(ks[i]) + ' sát nhau quá; bớt nhan= hoặc thu hẹp tu–den'); break; }
+  }
+  return p;
+}
+
+// Bảng hàng – lớp (client/hanglop.js): \hinhmau{hang-lop}{so=12045300; thao=xep} hoặc {so=7305; thao=chon; hoi=tram}
+//   xep: kéo các chữ số vào đúng ô hàng; chon: chạm ô của hàng hoi= (hoặc ô chứa chữ số chu=)
+//   cot= số cột (mặc định đủ các lớp của số), hang=an để giấu tên hàng
+export const HANG_TEN = ['don-vi', 'chuc', 'tram', 'nghin', 'chuc-nghin', 'tram-nghin', 'trieu', 'chuc-trieu', 'tram-trieu', 'ti'];
+function hangLopFields(source, error) {
+  const f = hinhFieldList('hang-lop', source, error, ['so', 'thao', 'hoi', 'chu', 'cot', 'hang']);
+  const so = String(f.so || '').replace(/[\s.]/g, '');
+  const p = { so, thao: f.thao };
+  if (!/^\d{1,10}$/.test(so) || (so.length > 1 && so[0] === '0')) {
+    error('Hình hang-lop cần so= số tự nhiên 1–10 chữ số (tới hàng tỉ), không bắt đầu bằng 0');
+    p.so = '0';
+  }
+  const L = p.so.length;
+  p.cot = f.cot === undefined ? Math.min(10, Math.ceil(L / 3) * 3) : Number(f.cot);
+  if (!Number.isInteger(p.cot) || p.cot < L || p.cot > 10) { error('Hình hang-lop: cot= phải từ ' + L + ' đến 10'); p.cot = Math.min(10, Math.ceil(L / 3) * 3); }
+  if (f.hang !== undefined && f.hang !== 'an') error('Hình hang-lop: hang= chỉ nhận hang=an (giấu tên hàng)');
+  if (f.hang === 'an') p.an = true;
+  if (p.thao === 'xep') {
+    p.the = [...p.so];
+    if (f.hoi || f.chu) error('Hình hang-lop thao=xep không dùng hoi=, chu=');
+  } else if (p.thao === 'chon') {
+    p.the = Array.from({ length: p.cot }, (_, c) => HANG_TEN[p.cot - 1 - c]);
+    if (!!f.hoi === !!f.chu) error('Hình hang-lop thao=chon cần đúng một trong hai: hoi= tên hàng (vd hoi=tram) hoặc chu= một chữ số');
+    if (f.hoi) {
+      const r = HANG_TEN.indexOf(f.hoi);
+      if (r < 0) error('Hình hang-lop: không có hàng ' + f.hoi + ' (dùng ' + HANG_TEN.join(', ') + ')');
+      else if (r >= L) error('Số ' + p.so + ' không có hàng ' + f.hoi);
+      else p.dung = HANG_TEN[r];
+    }
+    if (f.chu) {
+      const at = [...p.so].reduce((a, c, i) => c === f.chu ? [...a, i] : a, []);
+      if (!/^\d$/.test(f.chu) || at.length !== 1) error('Hình hang-lop: chu= phải là một chữ số có đúng một lần trong ' + p.so);
+      else p.dung = HANG_TEN[L - 1 - at[0]];
+    }
+    p.dung = p.dung || '';
+  } else { error('Hình hang-lop cần thao=xep hoặc chon'); p.the = []; }
+  return p;
+}
+
+// Mặt phẳng tọa độ (client/toado.js): \hinhmau{toa-do}{x=-4,4; y=-4,4; duong=x+y=3; dung=truc}
+//   dung= điểm cần chạm: "2,-1" (nhiều điểm cách nhau |), hoặc giao (giao hai đường), ox, oy, truc (giao với trục)
+//   duong= phương trình ax+by=c, viết tối đa 2 lần
+const TOADO_MAX = 10;
+// "2x-y=3", "y=-x+1" → [a, b, c] với ax + by = c; viết sai thì null
+export function ptBacNhat(s) {
+  const sides = String(s || '').replace(/\s+/g, '').replace(/−/g, '-').replace(/(\d),(\d)/g, '$1.$2').split('=');
+  if (sides.length !== 2 || sides.some(x => !x)) return null;
+  const v = [0, 0, 0]; // hệ số x, y, hằng số (vế trái - vế phải)
+  for (let side = 0; side < 2; side++) {
+    const re = /([+-]?)(\d+(?:\.\d+)?(?:\/\d+)?)?([xy])?(?:\/(\d+))?/g, src = sides[side];
+    let i = 0, m;
+    while (i < src.length) {
+      re.lastIndex = i;
+      m = re.exec(src);
+      if (!m || m.index !== i || !m[0] || (!m[2] && !m[3]) || (i > 0 && !m[1])) return null;
+      const [num, den = '1'] = (m[2] || '1').split('/');
+      if (!+den || (m[4] && !m[3]) || m[4] === '0') return null;
+      const val = (m[1] === '-' ? -1 : 1) * (side ? -1 : 1) * Number(num) / Number(den) / Number(m[4] || 1);
+      v[m[3] === 'x' ? 0 : m[3] === 'y' ? 1 : 2] += val;
+      i = re.lastIndex;
+    }
+  }
+  if (!v[0] && !v[1]) return null;
+  return [v[0], v[1], -v[2]].map(x => x + 0); // bỏ -0
+}
+const TD_NEAR = v => Math.abs(v - Math.round(v)) < 1e-9;
+function toaDoFields(source, error) {
+  const f = hinhFieldList('toa-do', source, error, ['x', 'y', 'thao', 'duong', 'dung']);
+  const p = { thao: f.thao || 'chon' };
+  for (const k of ['x', 'y']) {
+    const r = f[k] === undefined ? [-4, 4] : hinhList(f[k]).map(Number);
+    if (r.length !== 2 || !r.every(Number.isInteger) || r[0] > 0 || r[1] <= 0 || r[1] - r[0] > TOADO_MAX) {
+      error(`Hình toa-do: ${k}= cần hai số nguyên nhỏ, lớn (vd ${k}=-4,4), chứa 0, cách nhau không quá ${TOADO_MAX}`);
+      p[k] = [-4, 4];
+    } else p[k] = r;
+  }
+  if (p.thao !== 'chon') error('Hình toa-do chỉ có thao=chon (chạm điểm trên lưới)');
+  p.pt = f.duong || [];
+  if (p.pt.length > 2) error('Hình toa-do vẽ tối đa 2 đường (duong= viết tối đa 2 lần)');
+  p.duong = p.pt.slice(0, 2).map(s => { const d = ptBacNhat(s); if (!d) error('Hình toa-do: không đọc được phương trình ' + s + ' (viết kiểu 2x-y=3)'); return d; }).filter(Boolean);
+  p.the = [];
+  for (let y = p.y[0]; y <= p.y[1]; y++) for (let x = p.x[0]; x <= p.x[1]; x++) p.the.push(x + ',' + y);
+  const pts = [], want = String(f.dung || '').trim(), [d1, d2] = p.duong;
+  const need = (ok, msg) => { if (!ok) error('Hình toa-do: ' + msg); return ok; };
+  if (!want) error('Hình toa-do cần dung= điểm cần chạm (vd dung=2,-1 hoặc dung=giao)');
+  else if (want === 'giao') {
+    if (need(p.duong.length === 2, 'dung=giao cần hai đường duong=')) {
+      const det = d1[0] * d2[1] - d1[1] * d2[0];
+      if (need(Math.abs(det) > 1e-12, 'hai đường song song hoặc trùng nhau, không có một giao điểm')) pts.push([(d1[2] * d2[1] - d1[1] * d2[2]) / det, (d1[0] * d2[2] - d1[2] * d2[0]) / det]);
+    }
+  } else if (['ox', 'oy', 'truc'].includes(want)) {
+    if (need(p.duong.length >= 1, 'dung=' + want + ' cần duong=')) {
+      if (want !== 'oy' && need(Math.abs(d1[0]) > 1e-12, 'đường ' + p.pt[0] + ' không cắt trục Ox tại một điểm')) pts.push([d1[2] / d1[0], 0]);
+      if (want !== 'ox' && need(Math.abs(d1[1]) > 1e-12, 'đường ' + p.pt[0] + ' không cắt trục Oy tại một điểm')) pts.push([0, d1[2] / d1[1]]);
+    }
+  } else {
+    for (const s of want.split('|').map(t => t.trim())) {
+      const xy = hinhList(s).map(Number);
+      if (need(xy.length === 2 && xy.every(Number.isFinite), 'điểm ' + s + ' cần viết kiểu 2,-1')) pts.push(xy);
+    }
+  }
+  p.dung = [];
+  for (const [x, y] of pts) {
+    const show = '(' + +x.toFixed(3) + '; ' + +y.toFixed(3) + ')';
+    if (!need(TD_NEAR(x) && TD_NEAR(y), 'điểm ' + show + ' không phải điểm lưới (tọa độ nguyên)')) continue;
+    const X = Math.round(x), Y = Math.round(y);
+    if (!need(X >= p.x[0] && X <= p.x[1] && Y >= p.y[0] && Y <= p.y[1], 'điểm ' + show + ' nằm ngoài lưới; nới x=, y=')) continue;
+    if (!p.dung.includes(X + ',' + Y)) p.dung.push(X + ',' + Y);
+  }
+  if (p.dung.length > 4) error('Hình toa-do: tối đa 4 điểm cần chạm');
+  return p;
+}
+const HINH_B = new Map([['truc-so', trucSoFields], ['hang-lop', hangLopFields], ['toa-do', toaDoFields]]);
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -811,6 +1022,7 @@ function lessonFigureToken(token, error, chat) {
     }
     if (chat && name === 'tap-hop') return { kind: 'mau', src: token.raw, mau: { name, params: tapHopFields(source, error) } };
     if (chat && name === 'tia-so') return { kind: 'mau', src: token.raw, mau: { name, params: tiaSoFields(source, error) } };
+    if (chat && HINH_B.has(name)) return { kind: 'mau', src: token.raw, mau: { name, params: HINH_B.get(name)(source, error) } };
     if (name !== 'cat-tuyen') {
       error('Chưa có hình mẫu ' + name);
       return null;
@@ -1120,7 +1332,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       screen = { type: 'tap', tap: { prompt: a, ans: b, ok: c, hint: d, nhac: {} } };
     } else if (name === 'lamhinh' && chat) {
       // thao tác trên hình mẫu tap-hop, tia-so: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
-      if (!['tap-hop', 'tia-so'].includes(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} hoặc \\hinhmau{tia-so}{…} ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
+      if (!['tap-hop', 'tia-so'].includes(figureFor()?.mau?.name) && !HINH_B.has(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} hoặc \\hinhmau{tia-so}{…} ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
       screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);

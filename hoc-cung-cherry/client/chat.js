@@ -2,11 +2,18 @@ import { parseHinhBuoc } from '../lib/latex.js';
 import { can, catTuyen, dangThuc } from './hinhmau.js';
 import { tapHop, tapHopPick, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
 import { tiaSo, tiaSoPick, tiaSoFinish } from './tiaso.js';
+import { trucSo, trucSoPick, trucSoReady, trucSoCheck, trucSoFinish } from './trucso.js';
+import { hangLop, hangLopPick, hangLopReady, hangLopCheck, hangLopFinish } from './hanglop.js';
+import { toaDo, toaDoPick, toaDoReady, toaDoCheck, toaDoFinish, toaDoAt, toaDoKey } from './toado.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua
 const KEO_THA = {
   'tap-hop': { draw: tapHop, pick: tapHopPick, finish: tapHopFinish, keo: 'Kéo vào đúng vòng nhé!' },
   'tia-so': { draw: tiaSo, pick: tiaSoPick, finish: tiaSoFinish, keo: 'Kéo số đến đúng vạch nhé!' },
+  // có check: chạm/kéo chỉ để chọn, nút Kiểm tra ở dock mới chấm (client/chonkiem.js)
+  'truc-so': { draw: trucSo, pick: trucSoPick, ready: trucSoReady, check: trucSoCheck, finish: trucSoFinish, keo: 'Kéo thẻ đến đúng vạch nhé!' },
+  'hang-lop': { draw: hangLop, pick: hangLopPick, ready: hangLopReady, check: hangLopCheck, finish: hangLopFinish, keo: 'Kéo chữ số vào đúng ô nhé!' },
+  'toa-do': { draw: toaDo, pick: toaDoPick, ready: toaDoReady, check: toaDoCheck, finish: toaDoFinish, at: toaDoAt, key: toaDoKey, keo: '' },
 };
 
 // Cherry là bạn gái (thầy nhắc 29/11): khung tròn lùi ra để thấy tóc dài hai bên
@@ -766,7 +773,7 @@ export function renderChatLesson(root, topic, options = {}) {
     state.msg = kind === 'keo' ? kind0.keo : kind === 'trung' ? label + ' có rồi!' :
       kind === 'sai' ? (sc.mau.nhac[key] || sc.mau.hint) : state.msg;
     if (state.correct) delete state.msg;
-    refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : '.th-tok.live' });
+    refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : kind0.check ? `.th-tok.live[data-tok="${index}"]|.hs-grid.live|.th-tok.live` : '.th-tok.live' });
     if (kind === 'sai' || kind === 'trung') {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${index}"]`);
       if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
@@ -806,6 +813,8 @@ export function renderChatLesson(root, topic, options = {}) {
       const inside = ([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
       sets.forEach((s, i) => { if (inside(s)) where = i; });
     }
+    // bảng hàng – lớp: ô (cột) chứa điểm thả
+    if (svg.dataset.slots) JSON.parse(svg.dataset.slots).forEach(([sx, sy, w, h], i) => { if (x >= sx && x <= sx + w && y >= sy && y <= sy + h) where = i; });
     g.style.transform = origin; // về chỗ cũ; vẽ lại theo trạng thái sẽ đưa vào tập nếu đúng
     pickToken(Number(g.dataset.tok), where, false);
   };
@@ -830,10 +839,21 @@ export function renderChatLesson(root, topic, options = {}) {
         q.type === 'extf' ? q.items.every((_, i) => tf[i] !== undefined) : !!st.typed;
       return ok ? () => saoAct(sc, state, q.type === 'exfb' ? [p + 'key', 'OK'] : [p + 'check']) : null;
     }
+    if (sc.type === 'mau') {
+      const kind0 = KEO_THA[sc.figure?.mau?.name];
+      return kind0?.check && !state.correct && kind0.ready(sc.figure.mau.params, state) ? () => mauCheck(sc, state) : null;
+    }
     const index = sc.calc ? state.steps || 0 : 0;
     const quiz = sc.calc ? sc.calc.items[index] : sc.quiz;
     if (!quiz || state.waiting || (!sc.calc && state.correct) || state['sel' + index] === undefined) return null;
     return () => quizCheck(sc, state, index);
+  }
+  // Hình mẫu có check (trục số chia phần, hàng – lớp, tọa độ): chấm những gì học sinh đã chọn/đặt
+  function mauCheck(sc, state) {
+    const said = KEO_THA[sc.figure.mau.name].check(sc.figure.mau.params, state), [kind, key] = said.split(':');
+    if (state.correct) delete state.msg;
+    else state.msg = (kind === 'sai' && sc.mau.nhac[key]) || sc.mau.hint;
+    refresh({ scrollToEnd: true, focus: state.correct ? '[data-none]' : '.th-tok.live|.hs-grid.live' });
   }
   function quizCheck(sc, state, index) {
     const choice = state['sel' + index];
@@ -856,7 +876,23 @@ export function renderChatLesson(root, topic, options = {}) {
     refresh({ scrollToEnd: true, focus: '[data-none]' }); // không đặt con trỏ vào đáp án còn lại (trông như gợi ý)
   }
 
+  // Hình mẫu chạm điểm lưới (toa-do): chạm đâu thì chọn điểm lưới gần nhất; bàn phím: mũi tên dời con trỏ, Enter/Space chọn
+  function gridPick(event, grid, keyboard) {
+    const sc = activeScreen(), state = visits.at(-1), kind0 = KEO_THA[sc?.figure?.mau?.name];
+    if (busy || sc.type !== 'mau' || state.final || !kind0?.at || !rows.at(-1)?.contains(grid)) return;
+    const p = sc.figure.mau.params;
+    if (keyboard) {
+      const i = kind0.key(p, state, event.key);
+      if (i === null) return;
+      event.preventDefault();
+      return i >= 0 ? pickToken(i, i, true) : refresh({ focus: '.hs-grid.live' });
+    }
+    const at = svgPoint(grid.ownerSVGElement, event), i = kind0.at(p, at.x, at.y, state);
+    if (i >= 0) pickToken(i, i, true);
+  }
   function change(event, keyboard = false) {
+    const grid = event.target.closest && event.target.closest('.hs-grid.live');
+    if (grid) return gridPick(event, grid, keyboard);
     const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],[data-sao],.cat-hit,.th-tok.live');
     if (!target || busy || !rows.at(-1)?.contains(target) || target.disabled || visits.at(-1).final) return;
     if (keyboard) event.preventDefault();
@@ -1067,6 +1103,7 @@ export function renderChatLesson(root, topic, options = {}) {
   stream.addEventListener('click', change);
   stream.addEventListener('keydown', event => {
     if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('.cat-hit,.th-tok.live')) change(event, true);
+    if (/^(Enter| |Arrow(Up|Down|Left|Right))$/.test(event.key) && event.target.closest('.hs-grid.live')) change(event, true);
   });
   next.onclick = () => {
     if (busy) return;
