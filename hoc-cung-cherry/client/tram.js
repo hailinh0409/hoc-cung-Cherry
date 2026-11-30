@@ -2,7 +2,7 @@
    Bài có khối \begin{tram} (lib/latex.js → t.trams) hiện trên bản đồ thành một "vùng đất":
    biển "Bài N" + chấm tiến độ, chuỗi trạm (đồng xu nhỏ), rương bài ở đỉnh.
    - Mọi bài có trạm luôn xòe ra, không thu gọn (thầy chốt 29/11): em thấy ngay cả đường đi; app tự cuộn tới trạm đang học.
-   - Chạm trạm: vào thẳng chat với Cherry của trạm, học xong làm 2–3 câu chấm sao (startLevel(i)).
+   - Chạm trạm: vào thẳng chat với Cherry của trạm; 2–3 câu lấy sao nằm ngay cuối đoạn chat (startTram, 30/11).
    - Tiến độ: P.best[mã bài|i] như các chặng cũ; trạm kế mở khi qua trạm trước; bài kế mở khi qua trạm cuối.
    - Rương bài: qua hết các trạm lần đầu được TRAM_CHEST_XP (P.tch[mã bài] = ngày mở). */
 const TRAM_CHEST_XP=50;
@@ -69,11 +69,28 @@ function bindTramMap(ts){
   $$('#tmap [data-tg]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tg);if(t)tramGoal(t)});
   $$('#tmap [data-tc]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tc);if(!t)return;
     toast(topicDone(t)?'Em đã mở rương bài này rồi!':`Qua cả ${nMan(t)} trạm để mở rương nhé.`)})}
-// Vào trạm: chat với Cherry của trạm, xong thì làm câu chấm sao
-function startTram(t,i){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody');
+// Vào trạm: chat với Cherry của trạm; câu lấy sao nằm ngay cuối đoạn chat (thầy chốt 30/11/2026), không qua màn câu hỏi riêng.
+// Mỗi câu chỉ trả lời một lần, không có tim; sao: đúng hết 3, sai 1 câu 2, còn lại 1. Ghi kết quả bằng passLevel như chặng cũ.
+function startTram(t,i,atSao=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
   body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');
-  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${nMan(t)}`,
-    onClose:()=>{sfx.tap();journey()},finish:()=>{sfx.tap();curT=t;startLevel(i)},finishLabel:`Làm ${tr.qs.length} câu lấy sao`})}
+  let qs=[];try{qs=tr.qs.map(q=>inst(q,{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
+  G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
+  let go=null;
+  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:atSao,
+    onClose:()=>{sfx.tap();journey()},
+    onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
+    saoDone:oks=>{const nOk=oks.filter(Boolean).length,miss=oks.length-nOk,st=miss===0?3:miss===1?2:1;
+      passLevel(t,i,true,st,100*nOk,Math.round((Date.now()-t0)/1000),true);
+      const chest=tramChest(t);if(chest){sfx.win();confetti(160,.3)}
+      const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=i+1>=n&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null;
+      go=i+1<n?()=>startTram(t,i+1):nt?()=>{hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())}:()=>journey();
+      return {say:(st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':'Qua trạm rồi, \\ten!')+` Đúng ${nOk}/${oks.length} câu.`,
+        html:`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`+
+          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP</p></div>`:''),
+        label:i+1<n?`Trạm ${i+2} ›`:nt?'Bài tiếp theo ›':'Về bản đồ',
+        retry:st<3?'Làm lại lấy 3 sao':''}},
+    retry:()=>{sfx.tap();startTram(t,i,true)},
+    finish:()=>{sfx.tap();(go||journey)()}})}
 // Rương bài: lần đầu qua hết các trạm thì mở, cộng XP. Trả về số XP vừa nhận (0 nếu chưa mở hoặc đã mở trước đó).
 function tramChest(t){if(GV()||!topicDone(t))return 0;P.tch=P.tch||{};if(P.tch[t.id])return 0;
   P.tch[t.id]=vnDay();addXP(TRAM_CHEST_XP);save();syncMine();return TRAM_CHEST_XP}

@@ -142,7 +142,34 @@ function chatExampleSteps(value) {
   return lines.map(line => line.trim()).filter(Boolean);
 }
 
-function chatPlan(chat) {
+// Câu lấy sao trong chat của trạm (thầy chốt 30/11/2026): chấm đáp số như màn câu hỏi (client/app.js same()).
+const saoNorm = s => String(s).replace(/\s/g, '').replace(/−/g, '-').replace(/,/g, '.');
+function saoVal(s) {
+  s = saoNorm(s);
+  if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split('/').map(Number); return b ? a / b : NaN; }
+  return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
+}
+export function saoSame(a, b) {
+  const x = saoVal(a), y = saoVal(b);
+  return !isNaN(x) && !isNaN(y) ? Math.abs(x - y) < 1e-9 : saoNorm(a) === saoNorm(b);
+}
+// Chấm một câu lấy sao. state: pick (ex) · tf[] (extf) · typed (exfb). Trả về {ok, ans, why}.
+export function saoGrade(q, state) {
+  if (q.type === 'ex') {
+    const o = q.opts[state.pick];
+    return { ok: !!o.ok, ans: o.t, why: o.ok ? '' : o.why || '' };
+  }
+  if (q.type === 'extf') {
+    const bad = q.items.findIndex((it, i) => state.tf[i] !== it.ok);
+    return { ok: bad < 0, ans: q.items.map((it, i) => 'abcdef'[i] + ') ' + (state.tf[i] ? 'Đúng' : 'Sai')).join('; '),
+      why: bad < 0 ? '' : q.items[bad].why || '' };
+  }
+  const ok = q.ans.some(a => saoSame(state.typed, a));
+  const trap = !ok && (q.traps || []).find(x => saoSame(state.typed, x.a));
+  return { ok, ans: state.typed, why: trap ? trap.why : '' };
+}
+
+function chatPlan(chat, sao) {
   const lastPart = chat.parts.length + 1;
   const parts = [{ title: 'Mở đầu' }, ...chat.parts, { title: 'Kết bài' }];
   const screens = [];
@@ -161,7 +188,12 @@ function chatPlan(chat) {
     });
     if (!chat.tram) screens.push({ p: index + 1, type: 'recap' });
   }
-  if (chat.ketbai) {
+  if (chat.tram && sao?.length) {
+    // Trạm: câu lấy sao ngay trong chat, rồi lượt cuối hiện sao (app chấm, options.saoDone)
+    sao.forEach((q, k) => screens.push({ p: chat.parts.length, type: 'sao', q, k, n: sao.length,
+      cherry: k ? undefined : sao.length + ' câu lấy sao nhé!' }));
+    screens.push({ p: lastPart, type: 'closing', sao: true });
+  } else if (chat.ketbai) {
     const { fig, ...closing } = chat.ketbai;
     screens.push({ ...closing, p: lastPart, type: 'closing', figure: fig });
   } else {
@@ -241,13 +273,16 @@ function chatStorage(topic, options) {
 
 export function renderChatLesson(root, topic, options = {}) {
   if (!topic.chat) return;
-  const { parts, screens } = chatPlan(topic.chat);
+  const { parts, screens } = chatPlan(topic.chat, options.sao);
   const lastPart = parts.length - 1;
   const name = String(options.studentName || '').trim().split(/\s+/).at(-1);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const storage = chatStorage(topic, options);
   const saved = storage.read();
   let visits = saved?.visits.slice(0, screens.length) || [];
+  // Câu lấy sao không lưu lại: mở lại trạm thì làm lại từ câu đầu (phần học vẫn giữ)
+  const firstSao = screens.findIndex(sc => sc.type === 'sao');
+  if (firstSao >= 0 && visits.length > firstSao) visits = visits.slice(0, firstSao);
   let complete = Boolean(saved?.complete && visits.length === screens.length);
   let busy = false, focusedPart = 0, seenOptions = 0, toastTimer;
   const anchors = new Map(), rows = [];
@@ -355,6 +390,41 @@ export function renderChatLesson(root, topic, options = {}) {
     return `<div class="chat-knowledge">${label}${title}<div>${text(body)}</div>${steps}</div>`;
   }
 
+  // Câu lấy sao trong chat: chỉ một lần trả lời; sai thì Cherry nhắc một câu, hiện đáp án và lời giải rồi đi tiếp.
+  const SAO_KEYS = ['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', '/', '0', ',', 'OK'];
+  function saoHTML(sc, state, live) {
+    const q = sc.q, done = !!state.done, open = live && !done;
+    let h = tag('Câu ' + (sc.k + 1) + '/' + sc.n + ' · lấy sao', 'sao') + bubble(q.stem, true);
+    if (q.type === 'ex') {
+      const order = state.order || (state.order = chatOrder(q.opts.length));
+      if (done) h += answer(q.opts[state.pick].t);
+      else if (open) for (const i of order) h += `<button class="chat-choice" type="button" data-sao="pick:${i}">${text(q.opts[i].t)}</button>`;
+    }
+    if (q.type === 'extf') {
+      const tf = state.tf || [];
+      h += '<div class="sao-tf">' + q.items.map((it, i) => {
+        const mark = done ? (tf[i] === it.ok ? ' ok' : ' no') : '';
+        const btn = (v, label) => `<button type="button" data-sao="tf:${i}:${v}" aria-pressed="${tf[i] === !!v}"${open ? '' : ' disabled'}>${label}</button>`;
+        return `<div class="sao-row${mark}"><span>${'abcdef'[i]}) ${text(it.t)}</span><span class="sao-tfb">${btn(1, 'Đ')}${btn(0, 'S')}</span></div>`;
+      }).join('') + '</div>';
+      if (open) h += action('sao="check"', 'Kiểm tra', tf.length < q.items.length || tf.some(x => x === undefined));
+    }
+    if (q.type === 'exfb') {
+      h += `<div class="sao-box${done ? (state.ok ? ' ok' : ' no') : ''}" aria-live="polite">${state.typed ? chatEscape(state.typed) : '<i>Nhập đáp số</i>'}</div>`;
+      if (open) h += '<div class="sao-pad">' + SAO_KEYS.map(k => `<button type="button" data-sao="key:${k}"${k === 'OK' ? ' class="go"' : ''}${k === 'OK' && !state.typed ? ' disabled' : ''}>${k === 'OK' ? 'Kiểm tra' : k}</button>`).join('') + '</div>';
+    }
+    if (done) {
+      if (state.ok) h += feedback(state.praise || 'Chính xác!');
+      else {
+        const right = q.type === 'ex' ? q.opts.find(o => o.ok).t :
+          q.type === 'extf' ? q.items.map((it, i) => 'abcdef'[i] + ') ' + (it.ok ? 'Đ' : 'S')).join(' · ') : q.ans[0];
+        h += feedback((state.why ? state.why + ' ' : '') + 'Đáp án: ' + right, 'wrong');
+        if (q.sol) h += `<div class="chat-knowledge">${tag('Lời giải', 'vidu')}<div>${text(q.sol)}</div></div>`;
+      }
+    }
+    return h;
+  }
+
   function blockHTML(sc, state, live) {
     let html = sc.cherry ? bubble(sc.cherry) : '';
     if (sc.type === 'mau') html += bubble(sc.mau.prompt, true); // hình mẫu tập hợp: lệnh đứng trên hình
@@ -425,6 +495,11 @@ export function renderChatLesson(root, topic, options = {}) {
       html += bubble('Xong phần ' + sc.p + ' rồi, ' + (name || 'cậu') + '! Cậu thấy phần này thế nào?', true);
       if (state.recap) html += answer('Hơi rối, nhắc lại giúp tớ') + bubble(parts[sc.p].recap || 'Mở Tóm tắt để xem các ý chính nhé.');
     }
+    if (sc.type === 'sao') html += saoHTML(sc, state, live);
+    if (sc.type === 'closing' && sc.sao && state.result) {
+      html += bubble(state.result.say) + `<div class="chat-stars">${state.result.html}</div>`;
+      if (live && state.result.retry) html += action('sao="retry"', state.result.retry);
+    }
     if (sc.type === 'lab') html += options.renderLab?.(sc) || '';
     if (sc.type === 'giaimau') {
       const clean = sc.body.replace(/\\(?:begin|end)\{giaimau\}/g, '').replace(CHAT_TIKZ, '');
@@ -478,6 +553,7 @@ export function renderChatLesson(root, topic, options = {}) {
   let pipFigure = null, pipInner = null, scrollAfterMath = false;
 
   function ready(sc, state) {
+    if (sc.type === 'sao') return !!state.done;
     if (sc.quiz || ['tap', 'region', 'slide', 'mau'].includes(sc.type)) return !!state.correct;
     if (sc.type === 'calc') return state.steps === sc.calc.items.length;
     if (sc.type === 'act') return state.steps === sc.acts.length;
@@ -498,11 +574,11 @@ export function renderChatLesson(root, topic, options = {}) {
       quiz: 'Chọn một đáp án', closing: 'Chọn một đáp án', tap: 'Chạm vào hình',
       region: 'Chạm vào hình', calc: 'Trả lời để tiếp tục', steps: 'Xem hết các bước',
       vidu: 'Xem hết lời giải', act: 'Làm từng thao tác', slide: 'Thử di chuyển hình',
-      opening: 'Khám phá hình', mau: 'Kéo hoặc chạm trên hình',
+      opening: 'Khám phá hình', mau: 'Kéo hoặc chạm trên hình', sao: 'Trả lời để lấy sao',
     };
     const endsPart = screens[visits.length]?.type === 'recap';
     next.textContent = busy ? 'Cherry đang soạn…' : !enabled ? (hints[sc.type] || 'Khám phá hình') :
-      sc.type === 'closing' ? (options.finishLabel || (options.finish ? 'Vào làm bài' : 'Xong bài')) :
+      sc.type === 'closing' ? (state.result?.label || options.finishLabel || (options.finish ? 'Vào làm bài' : 'Xong bài')) :
       sc.type === 'recap' && !state.recap ? 'Tớ hiểu rồi' : endsPart ? 'Xong phần ' + sc.p : 'Tiếp tục';
     const completion = complete ? 100 : Math.round((visits.length - 1 + Number(enabled)) / screens.length * 100);
     progress.setAttribute('aria-valuenow', String(completion));
@@ -572,6 +648,11 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     stream.insertAdjacentHTML('beforeend', turn(''));
     rows.push(stream.lastElementChild);
+    // Hết câu lấy sao: app chấm sao, lưu tiến độ, trả về lời Cherry + hình sao + nhãn nút đi tiếp
+    if (sc.type === 'closing' && sc.sao && !visits[index].result) {
+      const oks = screens.map((s, i) => s.type === 'sao' ? !!visits[i]?.ok : null).filter(x => x !== null);
+      visits[index].result = options.saoDone?.(oks) || { say: 'Xong trạm!', html: '' };
+    }
     render(index);
     setTitle(sc.p);
     dock();
@@ -585,6 +666,7 @@ export function renderChatLesson(root, topic, options = {}) {
       busy = false;
       visits.push({});
       append(index);
+      if (screens[index].sao) return feed.scrollTo({ top: feed.scrollHeight, behavior: reduced ? 'instant' : 'smooth' }); // hiện hết sao và nút
       scroll(anchors.get(screens[index].p) === rows[index].previousElementSibling
         ? rows[index].previousElementSibling : rows[index]);
     };
@@ -681,10 +763,11 @@ export function renderChatLesson(root, topic, options = {}) {
   }
 
   function change(event, keyboard = false) {
-    const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],.cat-hit,.th-tok.live');
+    const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],[data-sao],.cat-hit,.th-tok.live');
     if (!target || busy || !rows.at(-1)?.contains(target) || target.disabled || visits.at(-1).final) return;
     if (keyboard) event.preventDefault();
     const sc = activeScreen(), state = visits.at(-1);
+    if (target.dataset.sao !== undefined) return saoAct(sc, state, target.dataset.sao.split(':'));
     if (target.matches('.th-tok')) {
       if (Date.now() - lastDrag > 400) pickToken(Number(target.dataset.tok), 0, true);
       return;
@@ -735,6 +818,28 @@ export function renderChatLesson(root, topic, options = {}) {
     }
   }
 
+  // data-sao="loại:a:b" (không dùng "|": render() tách các lựa chọn focus bằng "|")
+  function saoAct(sc, state, [kind, a, b]) {
+    if (kind === 'retry') return options.retry?.();
+    if (sc.type !== 'sao' || state.done) return;
+    const q = sc.q;
+    if (kind === 'tf') {
+      (state.tf ||= [])[+a] = b === '1';
+      return refresh({ focus: `[data-sao="tf:${a}:${b}"]` });
+    }
+    if (kind === 'key' && a !== 'OK') {
+      const typed = state.typed || '';
+      state.typed = a === '⌫' ? typed.slice(0, -1) : typed.length < 12 ? typed + a : typed;
+      return refresh({ focus: `[data-sao="key:${a}"]` });
+    }
+    if (kind === 'pick') state.pick = +a;
+    const graded = saoGrade(q, state);
+    Object.assign(state, { done: true, ok: graded.ok, why: graded.why });
+    if (graded.ok) state.praise = praise[seenOptions++ % praise.length];
+    options.onSaoAnswer?.(q, graded.ok, graded.ans);
+    refresh({ scrollToEnd: true, focus: '[data-none]' });
+  }
+
   function finishState(sc, state) {
     const completeQuiz = (quiz, index) => {
       const correct = quiz.opts.findIndex(option => option.ok);
@@ -758,6 +863,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (sc.frames) state.steps = sc.frames.caps.length;
     if (sc.type === 'slide') state.correct = true;
     if (sc.type === 'mau') { KEO_THA[sc.figure.mau.name].finish(sc.figure.mau.params, state); delete state.msg; }
+    if (sc.type === 'sao' && !state.done) Object.assign(state, { done: true, ok: true, skipped: true }); // giáo viên nhảy phần
     state.final = true;
   }
 
@@ -858,7 +964,7 @@ export function renderChatLesson(root, topic, options = {}) {
       return;
     }
     if (sc.type === 'recap' && !state.recap) state.echo = 'Tớ hiểu rồi';
-    else if (!sc.quiz && !['act', 'calc', 'tap', 'region', 'recap', 'mau'].includes(sc.type)) state.echo = CHAT_ECHO[(visits.length - 1) % CHAT_ECHO.length];
+    else if (!sc.quiz && !['act', 'calc', 'tap', 'region', 'recap', 'mau', 'sao'].includes(sc.type)) state.echo = CHAT_ECHO[(visits.length - 1) % CHAT_ECHO.length];
     state.final = true;
     refresh();
     addNext();
@@ -889,6 +995,17 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     scroll(rows.at(-1), false);
     updatePip();
+  }
+  // "Làm lại lấy 3 sao": phần học coi như đã xong, vào thẳng câu lấy sao đầu tiên
+  if (options.startAtSao && firstSao > 0 && visits.length - 1 < firstSao) {
+    while (visits.length - 1 < firstSao) {
+      finishState(activeScreen(), visits.at(-1));
+      render(visits.length - 1);
+      visits.push({});
+      append(visits.length - 1);
+    }
+    scroll(rows.at(-1), false);
+    setTimeout(() => shell.isConnected && scroll(rows.at(-1), false), 600); // sau khi công thức vẽ xong
   }
   if (options.openSummary) showSummary();
   return { restart, showSummary };

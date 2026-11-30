@@ -1574,6 +1574,14 @@ const rankLogOf=(q,ok,ans)=>{const {raw,...x}=q;return {q:x,ok:!!ok,part:!ok&&an
 function revive(){overlay(`<div style="width:96px;margin:0 auto">${owlSVG}</div><h2>Hết tim rồi!</h2><p>Không sao, Cherry hồi lại 3 tim để em làm tiếp từ câu sau. Qua màn kiểu này được tối đa 1 sao.</p><button class="btn" id="rv1">Hồi 3 tim, làm tiếp</button><button class="btn alt" id="rv2">Chơi lại từ đầu</button><button class="btn alt" id="rv3">Về bản đồ</button>`);
   $('#rv1').onclick=()=>{closeOvl();G.hearts=3;G.revived=true;G.needRevive=false;hud();G.over?finish():renderQ()};$('#rv2').onclick=()=>{closeOvl();startLevel(G.i)};$('#rv3').onclick=()=>{closeOvl();journey()}}
 
+// Ghi kết quả một chặng/trạm (dùng chung cho màn câu hỏi và câu lấy sao trong chat của trạm). Trả về chuỗi ngày học (hoặc null).
+function passLevel(t,i,pass,st,score,sec,noHint){const k=key(t,i);let s=null;
+  const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
+  if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
+  if(pass){const first=!(P.best[k]>0);if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
+    if(first){P.stats.levels++;addXP(20*st)}if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
+    save();sfx.win();confetti(140,.3);s=bumpStreak();syncMine();checkAch()}else save();
+  return s}
 function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
 function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000),tm=`<div><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>thời gian</div>`,nOk=G.qs.length-G.miss;
   if(G.mode==='rank'&&G.promo){pauseTimer();return promoFinish(nOk,tm)}
@@ -1602,12 +1610,8 @@ function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000)
   if(G.mode!=='man'){const s=G.mode==='so'&&G.qs.length>=3?bumpStreak():null;if(s)sfx.win();
     overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p><div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
      <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
-  const {t,i}=G,pass=G.hearts>0;const st=pass?(G.revived?1:G.miss===0?3:G.miss===1?2:1):0;const k=key(t,i);let s=null;
-  const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
-  if(pass){qev('man');if(st===3)qev('sao3');if(!G.htot)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
-  if(pass){const first=!(P.best[k]>0);if(st>(P.best[k]||0))P.best[k]=st;if(G.score>(P.score[k]||0))P.score[k]=G.score;P.pt[k]=P.pt[k]||new Date().toISOString();
-    if(first){P.stats.levels++;addXP(20*st)}if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
-    save();sfx.win();confetti(140,.3);s=bumpStreak();syncMine();checkAch()}
+  const {t,i}=G,pass=G.hearts>0;const st=pass?(G.revived?1:G.miss===0?3:G.miss===1?2:1):0;
+  const s=passLevel(t,i,pass,st,G.score,sec,!G.htot);
   const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=pass&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null,L0=lessonOf(t);
   const TR=hasTram(t),ntr=TR&&pass&&i+1<nMan(t)?i+1:-1,chest=TR&&pass?tramChest(t):0;
   overlay(`<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>

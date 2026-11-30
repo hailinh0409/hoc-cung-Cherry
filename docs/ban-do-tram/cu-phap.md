@@ -4,7 +4,7 @@ Thầy duyệt bản thử ngày 29/11/2026 (artifact "Cherry – bản đồ tr
 
 ## Ý tưởng
 
-Mỗi bài SGK là một chặng nhỏ, chia thành **4–6 trạm**. Mỗi trạm dạy **một kỹ năng nhỏ**, lấy từ yêu cầu cần đạt của CT GDPT 2018. Học sinh chạm trạm trên bản đồ là vào thẳng chat với Cherry. Học xong phần chat, em làm 1–4 câu chấm sao (nên dùng 2–3 câu). Qua trạm này thì trạm sau mới mở; qua trạm cuối thì mở rương bài và mở bài kế.
+Mỗi bài SGK là một chặng nhỏ, chia thành **4–6 trạm**. Mỗi trạm dạy **một kỹ năng nhỏ**, lấy từ yêu cầu cần đạt của CT GDPT 2018. Học sinh chạm trạm trên bản đồ là vào thẳng chat với Cherry. Học xong phần chat, 1–4 câu chấm sao (nên dùng 2–3 câu) hiện tiếp ngay trong đoạn chat (thầy chốt 30/11/2026): mỗi câu trả lời một lần, sai thì Cherry nhắc bằng `\sai`/`\saithuong`, hiện đáp án và `\loigiai` rồi đi tiếp; cuối chat hiện sao. Qua trạm này thì trạm sau mới mở; qua trạm cuối thì mở rương bài và mở bài kế.
 
 ## Khung một bài
 
