@@ -115,7 +115,7 @@ Vùng: `giua` (giữa hai đường bị cắt), `tren` (trên đường thứ n
 
 ### 4.2. Hình vẽ cụ thể
 
-Toạ độ, độ dày nét và cỡ chữ lấy theo bản thử `ban-thu-bai9.html` (hàm `figCut`, `figSign`, `figMN`, `figVD`):
+Tọa độ, độ dày nét và cỡ chữ lấy theo bản thử `ban-thu-bai9.html` (hàm `figCut`, `figSign`, `figMN`, `figVD`):
 
 - `song-song=0`: hai đường bị cắt từ (−2,8; 2,3)–(3,3; 2,75) và (−2,8; 0,3)–(3,3; −0,12).
 - `song-song=1`: hai đường bị cắt là y = 2 và y = 0.

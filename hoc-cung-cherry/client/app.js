@@ -169,10 +169,10 @@ const CURR={
  '10':[['Mệnh đề và tập hợp','dai-so',['Mệnh đề','Tập hợp và các phép toán trên tập hợp','CC']],
   ['Bất phương trình và hệ bất phương trình bậc nhất hai ẩn','dai-so',['Bất phương trình bậc nhất hai ẩn','Hệ bất phương trình bậc nhất hai ẩn','CC']],
   ['Hệ thức lượng trong tam giác','hinh-hoc',['Giá trị lượng giác của một góc từ 0° đến 180°','Hệ thức lượng trong tam giác','CC']],
-  ['Vectơ','hinh-hoc',['Các khái niệm mở đầu','Tổng và hiệu của hai vectơ','Tích của một vectơ với một số','Vectơ trong mặt phẳng toạ độ','Tích vô hướng của hai vectơ','CC']],
+  ['Vectơ','hinh-hoc',['Các khái niệm mở đầu','Tổng và hiệu của hai vectơ','Tích của một vectơ với một số','Vectơ trong mặt phẳng tọa độ','Tích vô hướng của hai vectơ','CC']],
   ['Các số đặc trưng của mẫu số liệu không ghép nhóm','thong-ke',['Số gần đúng và sai số','Các số đặc trưng đo xu thế trung tâm','Các số đặc trưng đo độ phân tán','CC']],'HK1',
   ['Hàm số, đồ thị và ứng dụng','dai-so',['Hàm số','Hàm số bậc hai','Dấu của tam thức bậc hai','Phương trình quy về phương trình bậc hai','CC']],
-  ['Phương pháp toạ độ trong mặt phẳng','hinh-hoc',['Phương trình đường thẳng','Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách','Đường tròn trong mặt phẳng toạ độ','Ba đường conic','CC']],
+  ['Phương pháp tọa độ trong mặt phẳng','hinh-hoc',['Phương trình đường thẳng','Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách','Đường tròn trong mặt phẳng tọa độ','Ba đường conic','CC']],
   ['Đại số tổ hợp','thong-ke',['Quy tắc đếm','Hoán vị, chỉnh hợp và tổ hợp','Nhị thức Newton','CC']],
   ['Tính xác suất theo định nghĩa cổ điển','thong-ke',['Biến cố và định nghĩa cổ điển của xác suất','Thực hành tính xác suất theo định nghĩa cổ điển','CC']]],
  '11':[['Hàm số lượng giác và phương trình lượng giác','dai-so',['Giá trị lượng giác của góc lượng giác','Công thức lượng giác','Hàm số lượng giác','Phương trình lượng giác cơ bản','CC']],
@@ -185,10 +185,10 @@ const CURR={
   ['Các quy tắc tính xác suất','thong-ke',['Biến cố hợp, biến cố giao, biến cố độc lập','Công thức cộng xác suất','Công thức nhân xác suất cho hai biến cố độc lập','CC']],
   ['Đạo hàm','dai-so',['Định nghĩa và ý nghĩa của đạo hàm','Các quy tắc tính đạo hàm','Đạo hàm cấp hai','CC']]],
  '12':[['Ứng dụng đạo hàm để khảo sát và vẽ đồ thị của hàm số','dai-so',['Tính đơn điệu và cực trị của hàm số','Giá trị lớn nhất và giá trị nhỏ nhất của hàm số','Đường tiệm cận của đồ thị hàm số','Khảo sát sự biến thiên và vẽ đồ thị của hàm số','Ứng dụng đạo hàm và khảo sát hàm số để giải quyết một số vấn đề liên quan đến thực tiễn','CC']],
-  ['Vectơ và hệ trục toạ độ trong không gian','hinh-hoc',['Vectơ trong không gian','Hệ trục toạ độ trong không gian','Biểu thức toạ độ của các phép toán vectơ','CC']],
+  ['Vectơ và hệ trục tọa độ trong không gian','hinh-hoc',['Vectơ trong không gian','Hệ trục tọa độ trong không gian','Biểu thức tọa độ của các phép toán vectơ','CC']],
   ['Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm','thong-ke',['Khoảng biến thiên và khoảng tứ phân vị','Phương sai và độ lệch chuẩn','CC']],'HK1',
   ['Nguyên hàm và tích phân','dai-so',['Nguyên hàm','Tích phân','Ứng dụng hình học của tích phân','CC']],
-  ['Phương pháp toạ độ trong không gian','hinh-hoc',['Phương trình mặt phẳng','Phương trình đường thẳng trong không gian','Công thức tính góc trong không gian','Phương trình mặt cầu','CC']],
+  ['Phương pháp tọa độ trong không gian','hinh-hoc',['Phương trình mặt phẳng','Phương trình đường thẳng trong không gian','Công thức tính góc trong không gian','Phương trình mặt cầu','CC']],
   ['Xác suất có điều kiện','thong-ke',['Xác suất có điều kiện','Công thức xác suất toàn phần và công thức Bayes','CC']]]};
 /* chủ đề mẫu có sẵn được gắn vào bài tương ứng */
 const ALIAS={'lop6-uoc-va-boi':'k6-b11','lop7-so-huu-ti':'k7-b1','lop8-hang-dang-thuc':'k8-b6','lop9-can-bac-hai':'k9-b7'};

@@ -152,7 +152,7 @@ Mỗi việc là một issue trên GitHub, một nhánh, một PR. Các mũi tê
 
 ### C. Hình mẫu và màn tương tác
 
-- `client/hinhmau.js`: hàm `catTuyen` (mục 4 của cu-phap.md), dùng toạ độ của bản thử. Khóa góc theo đánh số Hình 3.16.
+- `client/hinhmau.js`: hàm `catTuyen` (mục 4 của cu-phap.md), dùng tọa độ của bản thử. Khóa góc theo đánh số Hình 3.16.
 - Các loại màn `tap`, `region`, `slide`, `calc`, `toggle`: hành vi theo mục 3.3.
 - Kiểm tra: so ảnh chụp màn hình với bản thử ở các màn P1-2, P1-4, P1-5, P1-7, P2-1, P3-2. Hình phải gần giống; số góc phải đúng vị trí theo SGK.
 

@@ -73,7 +73,7 @@ const LGLYPH=[[/số hữu tỉ/,'ℚ'],[/số thực/,'ℝ'],[/số nguyên/,'�
   [/bất phương trình|bất đẳng thức|tam thức/,'<'],[/phương trình lượng giác/,'sin x='],[/phương trình/,'x=?'],[/lượng giác/,'sin'],[/đạo hàm/,'f′'],
   [/nguyên hàm|tích phân/,'∫'],[/giới hạn/,'lim'],[/liên tục/,'⌒'],[/tiệm cận/,'↦'],[/đơn điệu|cực trị|lớn nhất và giá trị nhỏ nhất/,'↗↘'],
   [/cấp số cộng/,'+d'],[/cấp số nhân/,'×q'],[/dãy số/,'uₙ'],[/hàm số bậc hai/,'∪'],[/hàm số|đồ thị/,'f(x)'],[/quy tắc dấu ngoặc/,'−( )'],
-  [/chia hết|ước|bội/,'÷'],[/nguyên tố/,'2,3,5'],[/cộng|trừ/,'±'],[/nhân|chia/,'×÷'],[/vectơ/,'→'],[/toạ độ|tọa độ/,'Oxy'],[/mặt cầu|hình cầu/,'◯'],
+  [/chia hết|ước|bội/,'÷'],[/nguyên tố/,'2,3,5'],[/cộng|trừ/,'±'],[/nhân|chia/,'×÷'],[/vectơ/,'→'],[/tọa độ|tọa độ/,'Oxy'],[/mặt cầu|hình cầu/,'◯'],
   [/đường tròn|hình tròn|cung|tiếp tuyến/,'◯'],[/conic/,'⬭'],[/tam giác vuông/,'◺'],[/tam giác cân|trung trực/,'△'],[/thứ nhất/,'c.c.c'],[/thứ hai và thứ ba/,'c.g.c'],
   [/bằng nhau/,'≅'],[/đồng dạng|ta-lét|talet/,'∼'],[/hệ thức lượng/,'a,b,c'],[/trung tuyến|phân giác trong một|đường cao/,'G'],[/ba cạnh/,'a+b>c'],
   [/góc và cạnh/,'A↔a'],[/tổng các góc/,'180°'],[/tam giác/,'△'],[/tiên đề/,'a∥b'],[/song song/,'∥'],[/vuông góc|đường xiên/,'⊥'],[/góc/,'∠'],
