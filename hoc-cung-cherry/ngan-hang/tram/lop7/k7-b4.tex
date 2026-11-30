@@ -10,7 +10,7 @@
 \chude{Thứ tự thực hiện các phép tính. Quy tắc chuyển vế}
 
 \begin{lythuyet}
-\quytac{Thứ tự thực hiện các phép tính}{Biểu thức không có ngoặc: luỹ thừa, rồi nhân và chia, rồi cộng và trừ. Biểu thức có ngoặc: làm trong ngoặc tròn $(\ )$, rồi ngoặc vuông $[\ ]$, rồi ngoặc nhọn $\{\ \}$.}
+\quytac{Thứ tự thực hiện các phép tính}{Biểu thức không có ngoặc: lũy thừa, rồi nhân và chia, rồi cộng và trừ. Biểu thức có ngoặc: làm trong ngoặc tròn $(\ )$, rồi ngoặc vuông $[\ ]$, rồi ngoặc nhọn $\{\ \}$.}
 \quytac{Quy tắc dấu ngoặc}{Bỏ ngoặc có dấu "$+$" đằng trước: giữ nguyên dấu các số hạng trong ngoặc. Bỏ ngoặc có dấu "$-$" đằng trước: đổi dấu tất cả các số hạng trong ngoặc.}
 \tinhchat{Tính chất của đẳng thức}{Nếu $a=b$ thì $a+c=b+c$ và $a-c=b-c$. Ngược lại, nếu $a+c=b+c$ thì $a=b$.}
 \quytac{Quy tắc chuyển vế}{Khi chuyển một số hạng từ vế này sang vế kia của một đẳng thức, ta phải đổi dấu số hạng đó: $a+b=c$ thì $a=c-b$; $a-b=c$ thì $a=c+b$.}
@@ -18,18 +18,18 @@
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tính đúng thứ tự trong ℚ}
-\muctieu{Làm đúng thứ tự: luỹ thừa, nhân chia, cộng trừ; trong ngoặc trước.}
+\muctieu{Làm đúng thứ tự: lũy thừa, nhân chia, cộng trừ; trong ngoặc trước.}
 \yccd{Mô tả được thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ.}
 \cherry{Chào \ten!}
-\quytac{Thứ tự}{Luỹ thừa $\to$ nhân, chia $\to$ cộng, trừ. \\ Ngoặc: $(\ )\to[\ ]\to\{\ \}$}
+\quytac{Thứ tự}{Lũy thừa $\to$ nhân, chia $\to$ cộng, trừ. \\ Ngoặc: $(\ )\to[\ ]\to\{\ \}$}
 \begin{thu}{$\dfrac{1}{2}+\dfrac{1}{2}\cdot 4=\;?$}
 \dung{$\dfrac{5}{2}$}{Nhân trước: $\dfrac{1}{2}+2$.}
 \sai{$4$}{Nhân trước, cộng sau!}
 \end{thu}
 \begin{thu}{$2-\left(\dfrac{1}{2}\right)^2\cdot 4=\;?$}
-\dung{$1$}{Luỹ thừa, rồi nhân, rồi trừ.}
-\sai{$0$}{Luỹ thừa trước, nhân sau!}
-\sai{$\dfrac{9}{4}$}{Nhân trước, trừ sau!}
+\dung{$1$}{Lũy thừa, rồi nhân, rồi trừ.}
+\sai{$0$}{$\left(\dfrac{1}{2}\right)^2$ tính chưa?}
+\sai{$7$}{Nhân trước, trừ sau!}
 \end{thu}
 
 \begin{exfb}
@@ -38,6 +38,7 @@
 %@ a = ngaunhien(1, b - 1)
 %@ c = ngaunhien(1, b - 1)
 %@ k = ngaunhien(2, 4)
+%@ dieukien: (a + c*k) % b != 0 && ((a + c)*k) % b != 0
 Tính ${{ps(a, b)}}+{{ps(c, b)}}\cdot {{k}}$ (viết dạng a/b).
 \shortans{{{ps(a+c*k, b)}}}
 \saithuong{{{ps((a+c)*k, b)}}}{Nhân trước, cộng sau!}
@@ -51,8 +52,8 @@ Tính ${{ps(a, b)}}+{{ps(c, b)}}\cdot {{k}}$ (viết dạng a/b).
 %@ c = chon(2, 3)
 %@ dieukien: (a - b)*c^2 != a + b*c^2 && (a - b)*c^2 != a - b*c
 Giá trị của $M={{a}}-{{b}}\cdot(-{{c}})^2$ là
-\choice{\True ${{a-b*c^2}}$}{${{(a-b)*c^2}}$ \sai{Phép trừ hay phép nhân làm trước?}}{${{a+b*c^2}}$ \sai{Dấu trừ trước ${{b}}$ còn đó không?}}{${{a-b*c}}$ \sai{Còn luỹ thừa $(-{{c}})^2$ chưa tính.}}
-\loigiai{Luỹ thừa, rồi nhân, rồi trừ: $M={{a}}-{{b}}\cdot{{c^2}}={{a}}-{{b*c^2}}={{a-b*c^2}}$.}
+\choice{\True ${{a-b*c^2}}$}{${{(a-b)*c^2}}$ \sai{Phép trừ hay phép nhân làm trước?}}{${{a+b*c^2}}$ \sai{Dấu trừ trước ${{b}}$ còn đó không?}}{${{a-b*c}}$ \sai{Còn lũy thừa $(-{{c}})^2$ chưa tính.}}
+\loigiai{Lũy thừa, rồi nhân, rồi trừ: $M={{a}}-{{b}}\cdot{{c^2}}={{a}}-{{b*c^2}}={{a-b*c^2}}$.}
 \end{ex}
 
 \begin{ex}
@@ -65,7 +66,8 @@ Giá trị của $B=\dfrac{5}{6}-\left[\dfrac{1}{3}+\left(\dfrac{1}{2}\right)^2\
 Tính $C=\dfrac{3}{2}-\left[\left(-\dfrac{1}{2}\right)^2+0{,}75\right]:\dfrac{2}{5}$.
 \shortans{-1}
 \saithuong{5/4}{Chia trước, trừ sau!}
-\saithuong{1}{Phép chia cho $\dfrac{2}{5}$ làm chưa?}
+\saithuong{1/2}{Phép chia cho $\dfrac{2}{5}$ làm chưa?}
+\saithuong{11/10}{Chia cho $\dfrac{2}{5}$ là nhân với số nào?}
 \loigiai{Trong ngoặc: $\dfrac{1}{4}+\dfrac{3}{4}=1$. Rồi $C=\dfrac{3}{2}-1:\dfrac{2}{5}=\dfrac{3}{2}-\dfrac{5}{2}=-1$.}
 \end{exfb}
 
@@ -314,7 +316,7 @@ Tìm $x$, biết ${{ps(a, d)}}-x={{ps(b, d)}}$ (viết dạng a/b).
 Tìm $x$, biết ${{a}}x+{{b}}={{c}}$.
 \shortans{{{x0}}}
 \saithuong{{{c-b}}}{Vế trái vẫn còn hệ số ${{a}}$ của $x$.}
-\saithuong{{{(c+b)/a}}}{Chuyển ${{b}}$ sang vế phải phải đổi dấu.}
+\saithuong{{{ps(c+b, a)}}}{Chuyển ${{b}}$ sang vế phải phải đổi dấu.}
 \loigiai{${{a}}x={{c}}-{{b}}={{c-b}}$, nên $x={{c-b}}:{{a}}={{x0}}$.}
 \end{exfb}
 
@@ -327,8 +329,8 @@ Tìm $x$, biết $x+{{a}}{,}5=-{{b}}$.
 \end{ex}
 
 \begin{extf}
-Xét đẳng thức $\left(x-\dfrac{1}{2}\right)^2+\dfrac{3}{4}=1$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Chuyển vế được $\left(x-\dfrac{1}{2}\right)^2=\dfrac{1}{4}$}{Chỉ có một giá trị $x=1$ thỏa mãn}{\True $x=0$ thỏa mãn đẳng thức}{Tổng các giá trị của $x$ thỏa mãn bằng $2$}
-\loigiai{$\left(x-\dfrac{1}{2}\right)^2=1-\dfrac{3}{4}=\dfrac{1}{4}$, nên $x-\dfrac{1}{2}=\dfrac{1}{2}$ hoặc $x-\dfrac{1}{2}=-\dfrac{1}{2}$. Vậy $x=1$ hoặc $x=0$; tổng bằng $1$.}
+Xét $x+\dfrac{3}{4}=0{,}5$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chuyển vế được $x=0{,}5-\dfrac{3}{4}$}{$x=\dfrac{5}{4}$}{\True $x=-0{,}25$}{$x$ là số dương}
+\loigiai{$x=0{,}5-\dfrac{3}{4}=0{,}5-0{,}75=-0{,}25$, là số âm.}
 \end{extf}
 \end{tram}

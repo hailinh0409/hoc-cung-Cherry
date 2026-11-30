@@ -37,9 +37,9 @@
 %@ m = chon(5, 7, 11)
 %@ a = ngaunhien(1, 5)
 %@ b = ngaunhien(2, 8)
-%@ dieukien: a < b && (b - a) % m != 0 && (a + b) % m != 0
+%@ dieukien: a < b && b % m != 0 && (b - a) % m != 0 && (a + b) % m != 0
 Kết quả của $\dfrac{-{{a}}}{{{m}}}+\dfrac{{{b}}}{{{m}}}$ là
-\choice{\True ${{ps(b-a, m)}}$}{${{ps(a-b, m)}}$ \sai{Tử $-{{a}}+{{b}}$ âm hay dương?}}{${{ps(a+b, m)}}$ \sai{Tử của số hạng đầu là $-{{a}}$ đấy.}}{$\dfrac{{{b-a}}}{{{2*m}}}$ \sai{Cùng mẫu thì giữ nguyên mẫu.}}
+\choice{\True ${{ps(b-a, m)}}$}{${{ps(a-b, m)}}$ \sai{Tử $-{{a}}+{{b}}$ âm hay dương?}}{${{ps(a+b, m)}}$ \sai{Tử của số hạng đầu là $-{{a}}$ đấy.}}{${{ps(b-a, 2*m)}}$ \sai{Cùng mẫu thì giữ nguyên mẫu.}}
 \loigiai{$\dfrac{-{{a}}}{{{m}}}+\dfrac{{{b}}}{{{m}}}=\dfrac{-{{a}}+{{b}}}{{{m}}}={{ps(b-a, m)}}$.}
 \end{ex}
 
@@ -61,7 +61,7 @@ Tính $\dfrac{{{a}}}{{{m}}}-\dfrac{{{b}}}{{{m}}}$ (viết dạng a/b).
 %@ b = ngaunhien(1, 5)
 %@ dieukien: (2*a - 3*b) % 2 != 0 && (2*a - 3*b) % 3 != 0 && a != b && a != 2*b && 3*a != 4*b
 Kết quả của $\dfrac{{{a}}}{3}-\dfrac{{{b}}}{2}$ là
-\choice{\True ${{ps(2*a-3*b, 6)}}$}{${{ps(3*b-2*a, 6)}}$ \sai{Lấy số bị trừ trừ số trừ: đúng thứ tự chưa?}}{${{ps(2*a+3*b, 6)}}$ \sai{Phép trừ hay phép cộng?}}{$\dfrac{{{a-b}}}{6}$ \sai{Quy đồng: mỗi tử phải nhân thêm bao nhiêu?}}
+\choice{\True ${{ps(2*a-3*b, 6)}}$}{${{ps(3*b-2*a, 6)}}$ \sai{Lấy số bị trừ trừ số trừ: đúng thứ tự chưa?}}{${{ps(2*a+3*b, 6)}}$ \sai{Phép trừ hay phép cộng?}}{${{ps(a-b, 6)}}$ \sai{Quy đồng: mỗi tử phải nhân thêm bao nhiêu?}}
 \loigiai{$\dfrac{{{a}}}{3}-\dfrac{{{b}}}{2}=\dfrac{{{2*a}}}{6}-\dfrac{{{3*b}}}{6}={{ps(2*a-3*b, 6)}}$.}
 \end{ex}
 
@@ -194,13 +194,13 @@ Giá trị của $-\dfrac{{{a}}}{{{b}}}\cdot\dfrac{{{c}}}{7}-\dfrac{{{a}}}{{{b}}
 Tính hợp lí: ${{ps(a, b)}}\cdot\left({{ps(-c, 7)}}\right)+{{ps(a, b)}}\cdot\left({{ps(c-7, 7)}}\right)$ (viết dạng a/b).
 \shortans{{{ps(-a, b)}}}
 \saithuong{{{ps(a, b)}}}{Tổng trong ngoặc âm hay dương?}
-\loigiai{${{ps(a, b)}}\cdot\left({{ps(-c, 7)}}+{{ps(c-7, 7)}}\right)={{ps(a, b)}}\cdot(-1)={{ps(-a, b)}}$.}
+\loigiai{${{ps(a, b)}}\cdot\left({{ps(-c, 7)}}{{+ps(c-7, 7)}}\right)={{ps(a, b)}}\cdot(-1)={{ps(-a, b)}}$.}
 \end{exfb}
 
 \begin{extf}
-Cho $M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}\right)+\dfrac{3}{5}\cdot\left(-\dfrac{3}{7}\right)$ và $N=\left(\dfrac{1}{3}-\dfrac{5}{6}\right):\dfrac{5}{4}$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $M=-\dfrac{3}{5}$}{$N=-\dfrac{5}{8}$}{\True $M+N=-1$}{$M>N$}
-\loigiai{$M=\dfrac{3}{5}\cdot(-1)=-\dfrac{3}{5}$; $N=\left(-\dfrac{1}{2}\right)\cdot\dfrac{4}{5}=-\dfrac{2}{5}$. Do đó $M+N=-1$ và $M<N$.}
+Cho $M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}\right)+\dfrac{3}{5}\cdot\left(-\dfrac{3}{7}\right)$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}-\dfrac{3}{7}\right)$}{$M=\dfrac{3}{5}\cdot\left(\dfrac{4}{7}+\dfrac{3}{7}\right)$}{\True $M=-\dfrac{3}{5}$}{$M>0$}
+\loigiai{$M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}-\dfrac{3}{7}\right)=\dfrac{3}{5}\cdot(-1)=-\dfrac{3}{5}<0$.}
 \end{extf}
 
 \begin{ex}
@@ -229,13 +229,13 @@ Giá trị của $\dfrac{4}{9}\cdot\dfrac{1}{3}-\dfrac{4}{9}\cdot\dfrac{7}{3}$ l
 %@ k = ngaunhien(2, 6)
 %@ a = k*n
 Một bình có ${{a}}$ lít nước. Đã dùng $\dfrac{{{m}}}{{{n}}}$ lượng nước trong bình. Đã dùng bao nhiêu lít?
-\choice{\True ${{k*m}}$ lít}{${{a-k*m}}$ lít \sai{Đề hỏi phần đã dùng hay phần còn lại?}}{${{k}}$ lít \sai{Đó mới là $\dfrac{1}{{{n}}}$ lượng nước.}}{${{a*m}}$ lít \sai{Nhân ${{a}}$ với cả phân số, cả tử lẫn mẫu nhé.}}
+\choice{\True ${{k*m}}$ lít}{${{a-k*m}}$ lít \sai{Đề hỏi phần đã dùng hay phần còn lại?}}{${{k}}$ lít \sai{Đó mới là $\dfrac{1}{{{n}}}$ lượng nước.}}{${{a*m}}$ lít \sai{Đã nhân với tử ${{m}}$. Còn chia cho mẫu chưa?}}
 \loigiai{${{a}}\cdot\dfrac{{{m}}}{{{n}}}={{k*m}}$ (lít).}
 \end{ex}
 
 \begin{ex}
 %@ a = chon(8, 12, 16, 20)
-Mảnh vườn hình chữ nhật dài ${{a}}$ m, rộng bằng $\dfrac{3}{4}$ chiều dài. $\dfrac{1}{3}$ diện tích trồng rau, phần còn lại trồng hoa. Diện tích trồng hoa là
+Vườn hình chữ nhật dài ${{a}}$ m, rộng bằng $\dfrac{3}{4}$ chiều dài. $\dfrac{1}{3}$ vườn trồng rau, còn lại trồng hoa. Diện tích trồng hoa là
 \choice{\True ${{a*a/2}}\ \mathrm{m}^2$}{${{a*a/4}}\ \mathrm{m}^2$ \sai{Đó là phần trồng rau. Phần trồng hoa chiếm mấy phần?}}{${{3*a*a/4}}\ \mathrm{m}^2$ \sai{Đó là cả mảnh vườn.}}{${{a*a}}\ \mathrm{m}^2$ \sai{Chiều rộng có bằng chiều dài không?}}
 \loigiai{Rộng ${{a}}\cdot\dfrac{3}{4}={{3*a/4}}$ (m). Diện tích vườn ${{a}}\cdot{{3*a/4}}={{3*a*a/4}}\ (\mathrm{m}^2)$. Trồng hoa: ${{3*a*a/4}}\cdot\dfrac{2}{3}={{a*a/2}}\ (\mathrm{m}^2)$.}
 \end{ex}

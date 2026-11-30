@@ -46,7 +46,7 @@
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(2, 9)
 %@ c = ngaunhien(1, 5)
-%@ dieukien: a != b
+%@ dieukien: a != b && ucln(a, b) == 1
 Cách viết nào sau đây \textbf{không} biểu diễn một số hữu tỉ?
 \choice{$-\dfrac{{{a}}}{{{b}}}$ \sai{Tử, mẫu đều nguyên và mẫu khác $0$ chưa?}}{\True $\dfrac{{{a}}}{0}$}{$0$ \sai{Viết $0$ thành phân số mẫu $1$ được không?}}{$-{{c}}\dfrac{1}{{{b}}}$ \sai{Hỗn số đổi được ra phân số không?}}
 \loigiai{Số hữu tỉ viết được dạng $\dfrac{a}{b}$ với $b\ne 0$. Cách viết $\dfrac{{{a}}}{0}$ có mẫu bằng $0$ nên không là số hữu tỉ.}
@@ -133,7 +133,7 @@ Trên trục số, đoạn từ $0$ đến $1$ chia thành ${{b}}$ phần bằng
 \begin{ex}
 %@ b = ngaunhien(3, 9)
 %@ a = ngaunhien(2, 9)
-%@ dieukien: a != b && a + b != 10
+%@ dieukien: a != b && a + b != 10 && ucln(a, b) == 1
 Để biểu diễn số $\dfrac{{{a}}}{{{b}}}$ trên trục số, ta chia đoạn từ $0$ đến $1$ thành mấy phần bằng nhau?
 \choice{\True ${{b}}$ phần}{${{a}}$ phần \sai{Tử hay mẫu cho biết số phần chia đơn vị?}}{${{a+b}}$ phần \sai{Chỉ cần một số của phân số thôi.}}{$10$ phần \sai{Mẫu của phân số là mấy?}}
 \loigiai{Mẫu là ${{b}}$ nên chia đơn vị thành ${{b}}$ phần bằng nhau, mỗi phần là $\dfrac{1}{{{b}}}$.}
@@ -246,7 +246,7 @@ Trong các số sau, số nào lớn nhất?
 \begin{exfb}
 %@ a = ngaunhien(5, 11)
 %@ b = ngaunhien(5, 11)
-%@ dieukien: a % 3 != 0 && b % 4 != 0
+%@ dieukien: a % 3 != 0 && b % 2 != 0
 %@ p = (a - a % 3)/3
 %@ q = (b - b % 4)/4
 Có bao nhiêu số nguyên $x$ thỏa mãn $-\dfrac{{{a}}}{3}<x<\dfrac{{{b}}}{4}$?
