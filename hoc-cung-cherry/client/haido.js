@@ -38,15 +38,17 @@ const TOOL={
  pen:'<path d="M-9 9l3-9 12-12 6 6-12 12z" fill="#ffd23f" stroke="#a8641f" stroke-width="1.6" stroke-linejoin="round"/><path d="M-9 9l3-9 6 6z" fill="#f3e2b6"/><path d="M6 -12l6 6" stroke="#ef3b55" stroke-width="3"/>',
  book:'<path d="M0 -8q-6-4-12-2v18q6-2 12 2q6-4 12-2v-18q-6-2-12 2z" fill="#fff6df" stroke="#2f80ed" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -8v18" stroke="#2f80ed" stroke-width="1.6"/>',
 };
+const LOCK='<path d="M-5 -2v-4a5 5 0 0 1 10 0v4" stroke="#a8946c" stroke-width="2.6" fill="none"/><rect x="-8" y="-3" width="16" height="12" rx="3" fill="#a8946c"/><circle cy="2" r="1.8" fill="#efe6cf"/>';
 const toolsFor=n=>[...['spy','map','rope','lamp','key','spy'].slice(0,Math.max(0,n-1)),'shovel'];
 // s: 1–3 sao · 0 = qua 0 sao · 'open' kế tiếp · 'lock' chưa tới · 'draft' đang soạn · 'free' luôn mở (lý thuyết, tự luận), không nhấp nháy
 function stopSVG(x,y,tool,s,attrs){const lock=s==='lock',draft=s==='draft',open=s==='open',weak=s===0,done=typeof s==='number'&&s>0;
   const stroke=done?'#ffd23f':weak?'#e3b52c':open?'#ef3b55':draft?'#d9c79c':s==='free'?'#2fb787':'#6f8f86';
   let g=`<g transform="translate(${f1(x)},${f1(y)}) scale(${STOP_K})" ${attrs}><g class="hd-in">`;
   if(open)g+=`<circle class="hd-pulse" r="18" fill="none" stroke="#ef3b55" stroke-width="3"/>`;
-  g+=`<circle r="24" fill="#000" fill-opacity="0"/><ellipse cx="3" cy="17" rx="14" ry="4" fill="#0003"/><circle r="17" fill="${lock?'#2b4a43':draft?'#fff6df99':'url(#hdStop)'}" stroke="${stroke}" stroke-width="${open||done?3:2.4}"${weak||draft?' stroke-dasharray="4 3"':''}/>`;
+  g+=`<circle r="24" fill="#000" fill-opacity="0"/><ellipse cx="2" cy="16" rx="14" ry="4" fill="#0002"/><circle r="17" fill="${lock?'#efe6cf':draft?'#fff6df99':'url(#hdStop)'}" stroke="${lock?'#c9b78f':stroke}" stroke-width="${open||done?3:2.4}"${weak||draft?' stroke-dasharray="4 3"':''}/>`;
   if(!lock&&!draft)g+=`<path d="M-11 -8a13 13 0 0 1 12-7" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-  g+=`<g opacity="${lock?.25:draft?.4:1}">${TOOL[tool]}</g>`;
+  // trạm chưa tới: ổ khoá rõ nét thay cho đồ nghề mờ (thầy chê icon mờ khó nhìn, 30/11)
+  g+=lock?LOCK:`<g opacity="${draft?.4:1}">${TOOL[tool]}</g>`;
   if(done)g+=[0,1,2].map(i=>`<circle cx="${-6+i*6}" cy="23" r="2.4" fill="${i<s?'#ffd23f':'#ffffff55'}" stroke="#a8743a" stroke-width=".6"/>`).join('');
   return g+'</g></g>'}
 function X(open,x,y){return `<g transform="translate(${f1(x)},${f1(y)})">${open
@@ -66,7 +68,7 @@ function deco(kind,x,y){const T=`translate(${f1(x)},${f1(y)})`;
   if(kind==='sakura')return `<g transform="${T}"><ellipse cx="5" cy="15" rx="22" ry="5.5" fill="#0003"/><path d="M0 15q-2-10 1-18M1 -2q6-4 9-10M0 0q-6-3-9-8" stroke="#6b4a2a" stroke-width="3.2" fill="none" stroke-linecap="round"/>${[[-10,-10,10],[3,-16,11],[13,-6,9],[-2,-4,9],[-14,-1,7],[9,4,6]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="${c}" fill="url(#hdSak)"/>`).join('')}${[[-6,-14],[6,-20],[14,-9],[-12,-4],[2,-8]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="#fff1f5"/>`).join('')}</g>`;
   if(kind==='tuft')return `<g transform="${T}" stroke="#4f9e55" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M-4 3l-2-6M0 3v-7M4 3l2-6"/></g>`;
   return `<g transform="${T}"><ellipse cx="4" cy="11" rx="17" ry="4.5" fill="#0003"/><rect x="-1.5" y="3" width="3" height="8" fill="#6b4a2a"/><circle cx="-7" cy="0" r="8" fill="url(#hdLeaf)"/><circle cx="6" cy="-3" r="10" fill="url(#hdLeaf)"/><circle cx="0" cy="4" r="6.5" fill="url(#hdLeaf)"/></g>`}
-const DECO_UV=[[.7,-.55,'cliff'],[-.7,-.62,'pine'],[.78,.72,'trees'],[-.3,.88,'rock'],[.12,-.36,'trees'],[-.78,.2,'pine'],[.76,-.02,'rock'],[-.22,-.92,'trees'],[.45,.92,'pine'],[-.55,-.2,'rock'],[.3,.5,'tuft'],[-.4,.35,'tuft'],[.6,.15,'tuft'],[-.15,-.6,'tuft'],[.2,-.85,'tuft']];
+const DECO_UV=[[.7,-.55,'rock'],[-.7,-.62,'pine'],[.78,.72,'trees'],[-.3,.88,'rock'],[.12,-.36,'trees'],[-.78,.2,'pine'],[.76,-.02,'rock'],[-.22,-.92,'trees'],[.45,.92,'pine'],[-.55,-.2,'rock'],[.3,.5,'tuft'],[-.4,.35,'tuft'],[.6,.15,'tuft'],[-.15,-.6,'tuft'],[.2,-.85,'tuft']];
 function ribbon(y,text,gem){return `<g transform="translate(${W/2},${f1(y)})"><path d="M-96 -6l-22 4 10 12-10 12 26-4z" fill="#b8892f"/><path d="M96 -6l22 4-10 12 10 12-26-4z" fill="#b8892f"/>
   <path d="M-90 -18q90-10 180 0v32q-90-10-180 0z" fill="#f3d47a"/><path d="M-90 8q90-10 180 0v6q-90-10-180 0z" fill="#d8b453"/><text y="6" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="21" fill="#5a4300">${esc(text)}</text>
   ${gem?`<g class="hd-gem" data-chn="${gem}" transform="translate(-140,0)" role="button" tabindex="0" aria-label="Soạn chương bằng Gemini"><circle r="17" fill="#8d7bff" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" fill="#fff">✦</text></g>`:''}</g>`}
@@ -119,7 +121,7 @@ function layout(M){const key=curK+'|'+W+'|'+M.map(o=>o.rb||o.id+':'+o.stops.leng
   const start={x:W/2,y:0};lastTop=-60;floor=-70;
   M.forEach((o,idx)=>{
     if(o.rb){const y=lastTop-46;rbs.push({y,text:o.rb,gem:o.gem});lastTop=y-26;floor=y-56;return} // chừa chỗ cho bến gỗ và thuyền phía dưới đảo
-    const col=zig(side++),cx=colX(col),left=cx<W/2||(C>2&&col===0),n=o.stops.length,g={idx,seed:7+idx*13,left,k:o.ghost?.55:kOf(n),sx:1.12+LAY()*.12,sy:1.42+LAY()*.18,rot:(left?-.3:.3)+(LAY()-.5)*.14,x:cx+(LAY()-.5)*20};
+    const col=zig(side++),cx=colX(col),left=cx<W/2||(C>2&&col===0),n=o.stops.length,g={idx,seed:7+idx*13,left,k:o.ghost?.42:kOf(n),sx:1.12+LAY()*.12,sy:1.42+LAY()*.18,rot:(left?-.3:.3)+(LAY()-.5)*.14,x:cx+(LAY()-.5)*20};
     const p0=pts({...g,y:0}),mn=Math.min(...p0.map(q=>q[0])),mx=Math.max(...p0.map(q=>q[0]));if(mn<6)g.x+=6-mn;if(mx>W-6)g.x-=mx-(W-6);
     // hình đảo tính một lần (y = 0); khi dò chỗ chỉ cộng thêm y. Hình hai đảo trước cũng tính một lần.
     // điện thoại: dò từ trên đảo trước; màn rộng: dò từ ngang đảo trước (đảo kế có thể nằm cùng hàng ở cột bên)
@@ -142,13 +144,13 @@ function plan(g,n){const d=g.left?1:-1,a=R*g.sx*g.k*.8,b=R*g.sy*g.k*.78,P=([u,v]
 function render(el,items,ts){
   // bề ngang biển theo màn hình: điện thoại 400; màn rộng giữ đảo ~1,2 lần cỡ thật, biển rộng thêm (bậc 50 để ít phải xếp lại)
   const cw=el.clientWidth||400,sc0=cw<520?cw/400:1.2;W=Math.max(400,Math.min(1400,Math.round(cw/sc0/50)*50));el.dataset.hdw=W;
-  const M=model(items,ts),Lay=layout(M),H=Lay.H,isl=Lay.isl,ML=M.filter(o=>!o.rb),dockZ=W*100/cw; // cột nút bên phải (~100 px)
+  const M=model(items,ts),Lay=layout(M),H=Lay.H,isl=Lay.isl,ML=M.filter(o=>!o.rb),dockZ=0; // nút Nhiệm vụ, Lý thuyết… đã xuống thanh dưới, không che mép phải nữa
   let s=`<svg class="hd-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Bản đồ học tập lớp ${esc(String(curK))}">${DEFS}<rect width="${W}" height="${H}" fill="url(#hdSea)"/>`;
   const q=rnd(31);for(let k=0;k<Math.round(H/260);k++)s+=`<ellipse cx="${f1(q()*W)}" cy="${f1(q()*H)}" rx="${f1(90+q()*80)}" ry="${f1(40+q()*30)}" fill="url(#hdGlint)"/>`;
   s+=`<rect class="hd-wave" width="${W+160}" height="${H}" fill="url(#hdWave)"/>`;
   for(let k=0;k<Math.round(H/50);k++){const x=q()*W,y=q()*H;s+=`<path class="hd-spark" style="animation-delay:${f1(q()*3)}s" d="M${f1(x)} ${f1(y-3)}l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#fff" opacity=".5"/>`}
   const plans=isl.map((g,i)=>plan(g,ML[i].stops.length)),all=[...isl,Lay.fin];
-  for(const o of all)s+=`<path d="${path(ptsM(o,1.02,o.seed,1,8,16))}" fill="#05303b" fill-opacity=".4"/>`;
+  all.forEach((o,i)=>{if(i<isl.length&&ML[i].ghost)return;s+=`<path d="${path(ptsM(o,1.02,o.seed,1,8,16))}" fill="#05303b" fill-opacity=".4"/>`}); // bãi chưa có bài: không đổ bóng
   // mỏm đá giữa biển
   for(let k=0;k<Math.round(H/170);k++){const p=[14+q()*(W-28),40+q()*(H-80)];if(all.every(o=>!inside(ptsM(o,1.25),p))&&Lay.rbs.every(r=>Math.abs(r.y-p[1])>40)&&Math.hypot(p[0]-Lay.start.x,p[1]-Lay.start.y)>90)s+=`<g transform="translate(${f1(p[0])},${f1(p[1])}) scale(${f1(.55+q()*.45)})"><ellipse rx="18" ry="5" cy="7" fill="#ffffff26"/>${deco('rock',0,0)}</g>`}
   // thuyền đậu ở đảo có chặng kế tiếp đầu tiên
@@ -160,33 +162,33 @@ function render(el,items,ts){
     s+=`<path d="M${f1(from[0])} ${f1(from[1])}Q${f1(mx)} ${f1((from[1]+to[1])/2)} ${f1(to[0])} ${f1(to[1])}" fill="none" stroke="${done?'#ffd23f':'#e3f6f2'}" stroke-opacity="${done?.95:.5}" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>`}
   s+=lighthouse(Lay.start.x,Lay.start.y-10,curK);
   Lay.rbs.forEach(r=>s+=ribbon(r.y,r.text,r.gem));
-  isl.forEach((g,i)=>{const o=ML[i],p=plans[i],dashed=o.ghost||o.draft;
-    s+=`<g><path d="${path(ptsM(g,1.16,g.seed,.6))}" fill="#7ad9cd" fill-opacity="${dashed?.12:.28}"/>`;
-    if(dashed)s+=`<path d="${path(ptsM(g))}" fill="#f3d9a118" stroke="#f3d9a1" stroke-width="2.5" stroke-dasharray="8 7"/>`;
-    else{s+=`<path d="${path(ptsM(g,1.07,g.seed,.8))}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="14 8"/><path d="${path(ptsM(g,1.025))}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4"/>`+
-      `<path d="${path(ptsM(g,1,g.seed,1,0,11))}" fill="url(#hdCliff)"/><path d="${path(ptsM(g))}" fill="url(#hdSand)" stroke="#d9b170" stroke-width="5" stroke-opacity=".7"/>`+
-      `<path d="${path(ptsM(g,.85,g.seed+1,1.3,0,-6))}" fill="url(#hdGrass)"/><path d="${path(ptsM(g,.5,g.seed+2,1.7,-8,-18))}" fill="url(#hdHill)"/>`;
-      if(o.stops.length){s+=`<path d="${p.trail}" fill="none" stroke="#a87a45" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${p.trail}" fill="none" stroke="#ecd09a" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-        p.samples.forEach((c,k)=>{if(k%3===1)s+=`<circle cx="${f1(c[0]+((k*7)%5-2))}" cy="${f1(c[1]+((k*3)%5-2))}" r="1.1" fill="#b98a52"/>`})}
-      const busy=[...p.stops,p.xm],inner=ptsM(g,.86,g.seed+1,1.3,0,-6);let put=0,tufts=0;
-      for(const [u,v,k] of [[p.d>0?-.05:.05,.05,i%3===0?'sakura':'trees'],...DECO_UV]){const isT=k==='tuft';if(isT?tufts>=4:put>=(g.k<.8?2:6))continue;const [x0,y0]=rot(p.d*u*p.a/.8,v*p.b/.78,g.rot),pt=[g.x+x0,g.y+y0];
-        if(busy.every(c=>Math.hypot(c[0]-pt[0],c[1]-pt[1])>(isT?34:50))&&p.samples.every(c=>Math.hypot(c[0]-pt[0],c[1]-pt[1])>(isT?14:24))&&inside(inner,pt)){s+=deco(k,pt[0],pt[1]);isT?tufts++:put++}}}
+  isl.forEach((g,i)=>{const o=ML[i],p=plans[i],dashed=o.ghost||o.draft,lk=!!o.locked;
+    // đảo chưa mở: màu nhạt (cát xám, cỏ xám xanh), không phủ sương; trạm hiện ổ khoá rõ nét (thầy chê đảo sương che kín, 30/11)
+    s+=`<g><path d="${path(ptsM(g,1.14,g.seed,.6))}" fill="#7ad9cd" fill-opacity="${dashed||lk?.12:.26}"/>`;
+    if(dashed)s+=`<path d="${path(ptsM(g))}" fill="#f3d9a12e" stroke="#f3d9a1" stroke-opacity=".8" stroke-width="2.5" stroke-dasharray="8 7"/>`;
+    else{s+=`<path d="${path(ptsM(g,1.025))}" fill="none" stroke="#fff" stroke-opacity="${lk?.3:.6}" stroke-width="2.4"/>`+
+      `<path d="${path(ptsM(g,1,g.seed,1,0,10))}" fill="${lk?'#9c8f74':'url(#hdCliff)'}"/><path d="${path(ptsM(g))}" fill="${lk?'#e3dac4':'url(#hdSand)'}"/>`+
+      `<path d="${path(ptsM(g,.84,g.seed+1,1.2,0,-5))}" fill="${lk?'#b9c7b0':'url(#hdGrass)'}"/>`;
+      if(o.stops.length){s+=`<path d="${p.trail}" fill="none" stroke="${lk?'#c9bc9c':'#a87a45'}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="${p.trail}" fill="none" stroke="${lk?'#ece4d0':'#f0d8a6'}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`}
+      if(!lk){const busy=[...p.stops,p.xm],inner=ptsM(g,.84,g.seed+1,1.2,0,-5);let put=0,tufts=0;
+      for(const [u,v,k] of [[p.d>0?-.05:.05,.05,i%3===0?'sakura':'trees'],...DECO_UV]){const isT=k==='tuft';if(isT?tufts>=3:put>=(g.k<.8?1:3))continue;const [x0,y0]=rot(p.d*u*p.a/.8,v*p.b/.78,g.rot),pt=[g.x+x0,g.y+y0];
+        if(busy.every(c=>Math.hypot(c[0]-pt[0],c[1]-pt[1])>(isT?34:50))&&p.samples.every(c=>Math.hypot(c[0]-pt[0],c[1]-pt[1])>(isT?14:24))&&inside(inner,pt)){s+=deco(k,pt[0],pt[1]);isT?tufts++:put++}}}}
     if(o.draft&&o.stops.length)s+=`<path d="${p.trail}" fill="none" stroke="#f3d9a1" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 10"/>`;
     if(o.stops.length)s+=dock(p.sp,p.u);
     if(o.stops.length&&!o.draft)s+=X(!!o.done,p.xm[0],p.xm[1]);
     const tools=toolsFor(o.stops.length);
     o.stops.forEach((c,k)=>{const [px,py]=p.stops[k];s+=stopSVG(px,py,c.tool||tools[k],c.s,`class="hd-stop" role="button" tabindex="0" ${c.a.replace(/\s*role="button"\s*tabindex="0"/,'')}`)});
-    if(o.locked)s+=`<g pointer-events="none">${ptsM(g,.5).filter((_,k)=>k%4===0).concat([[g.x,g.y]]).map(c=>`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R*g.k*.75)}" fill="url(#hdFog)"/>`).join('')}</g>`;
     // số bài: ở dải biển bên trái (bên phải là cột nút Lý thuyết, Ôn tập…), chỗ trống gần đảo nhất
     const shapes=all.map(o2=>ptsM(o2,1.12)),free=(x,y)=>shapes.every(P=>[[0,0],[22,0],[-22,0],[0,22],[0,-22]].every(([a,b])=>!inside(P,[x+a,y+b])))&&Lay.rbs.every(r=>Math.abs(r.y-y)>40)&&Math.hypot(x-Lay.start.x,y-Lay.start.y)>80;
     // điện thoại: mép trái biển; màn rộng: sát bờ trái hoặc phải của chính đảo (tránh cột nút bên phải)
     const gx=ptsM(g).map(v=>v[0]),gmn=Math.min(...gx),gmx=Math.max(...gx),xs=W>500?[gmn-28,gmn-58,gmx+28,gmx+58].filter(x=>x>24&&x<W-24-dockZ):[34,64,94];
-    let tx=xs[0]||34,ty=g.y;
-    if(W>500){ // màn rộng: số đặt trên mép bờ phía trên của chính đảo (trên trái, không được thì trên phải), lùi vào trong một chút
-      const sh=ptsM(g),busy=[...p.stops,p.xm];
-      for(const f of [q=>q[0]*.8+q[1],q=>-q[0]*.8+q[1]]){const e=sh.reduce((m,v)=>f(v)<f(m)?v:m),c=[e[0]+(g.x-e[0])*.12,e[1]+(g.y-e[1])*.12];
-        if(busy.every(b=>Math.hypot(b[0]-c[0],b[1]-c[1])>44)&&c[0]<W-24-dockZ){tx=c[0];ty=c[1];break}}}
-    else found:for(let off=0;off<=260;off+=20)for(const sg of off?[-1,1]:[1])for(const x of xs){if(free(x,g.y+sg*off)){tx=x;ty=g.y+sg*off;break found}}
+    let tx=xs[0]||34,ty=g.y,put=false;
+    // số bài cắm như lá cờ trên mép bờ phía trên của chính đảo (trên trái, không được thì trên phải), không trôi ngoài biển (thầy chê 30/11)
+    {const sh=ptsM(g),busy=[...p.stops,p.xm];
+      for(const f of [q=>q[0]*.8+q[1],q=>-q[0]*.8+q[1],q=>q[0],q=>-q[0]]){const e=sh.reduce((m,v)=>f(v)<f(m)?v:m),c=[e[0]+(g.x-e[0])*.1,e[1]+(g.y-e[1])*.1];
+        if(busy.every(b=>Math.hypot(b[0]-c[0],b[1]-c[1])>46)&&c[0]>24&&c[0]<W-24){tx=c[0];ty=c[1];put=true;break}}}
+    if(o.ghost){tx=g.x;ty=g.y;put=true} // bãi cát chưa có bài: số nằm giữa bãi
+    if(!put)found:for(let off=0;off<=260;off+=20)for(const sg of off?[-1,1]:[1])for(const x of xs){if(free(x,g.y+sg*off)){tx=x;ty=g.y+sg*off;break found}}
     s+=`<g class="hd-tag" ${o.tagA} transform="translate(${tx},${f1(ty)})" role="button" tabindex="0"><circle r="26" fill="#000" fill-opacity="0"/><circle cx="2" cy="3" r="19" fill="#0003"/><circle r="19" fill="${dashed?'#0b4152':'#a8743a'}" stroke="${dashed?'#f3d9a1':'#fff6df'}" stroke-width="3"${dashed?' stroke-dasharray="4 3"':''}/><text y="7" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${String(o.tag).length>2?15:21}" fill="${dashed?'#f3d9a1':'#fff6df'}">${esc(String(o.tag))}</text>${o.warn?`<circle cx="15" cy="-15" r="7" fill="${o.warn==='late'?'#ef3b55':'#ff9f1a'}" stroke="#fff" stroke-width="2"/><text x="15" y="-11" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">!</text>`:''}</g></g>`;
   });
   // đảo kho báu cuối năm

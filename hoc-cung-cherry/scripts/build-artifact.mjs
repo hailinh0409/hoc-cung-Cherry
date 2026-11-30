@@ -21,6 +21,7 @@ const topics = {};
 for (const t of seed.ltt_topics) topics[t.slug] = { title: t.title, khoi: t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', text: t.source, trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '' };
 // Bài đang soạn: node scripts/build-artifact.mjs <thư mục | file.tex> ...
 // Mỗi file cần dòng "% Mã bài: k6-b3 · phan: dai-so" (hoặc tên file chứa k6-b3); bài cùng mã trong seed bị thay.
+const ALIAS = JSON.parse(R('client/app.js').match(/const ALIAS=(\{[^}]*\})/)[1].replace(/'/g, '"'));
 const tex = [];
 const walk = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(f => walk(join(p, f))) : /\.tex$/.test(p) && tex.push(p);
 process.argv.slice(2).forEach(walk);
@@ -31,7 +32,8 @@ for (const f of tex) {
   if (tl) { topics['tl-' + basename(f)] = { title: (s.match(/\\chude\{([^}]*)\}/) || [])[1] || tl[1], khoi: tl[2], phan: 'bai-mau', chuong: tl[1], text: s, trangthai: 'giao', thutu: 10, nguon: 'Đang soạn' }; continue; }
   const ma = (s.match(/Mã bài:\s*(k(\d+)-b(\d+))/) || basename(f).match(/(k(\d+)-b(\d+))/));
   if (!ma) { console.warn('Bỏ qua (không thấy mã bài): ' + f); continue; }
-  for (const [k, t] of Object.entries(topics)) if (t.chuong === ma[1]) delete topics[k];
+  // bài cũ cùng mã: theo chuong, hoặc theo ALIAS của app (bài cũ chưa có chuong) — kẻo bản đồ hiện hai đảo cho một bài
+  for (const [k, t] of Object.entries(topics)) if (t.chuong === ma[1] || (!t.chuong && ALIAS[k] === ma[1])) delete topics[k];
   topics['soan-' + ma[1]] = { title: (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1], khoi: ma[2], phan: (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so', chuong: ma[1], text: s, trangthai: 'giao', thutu: +ma[3] * 10, nguon: 'Đang soạn' };
 }
 if (tex.length) console.log(`Thêm ${tex.length} bài đang soạn`);
