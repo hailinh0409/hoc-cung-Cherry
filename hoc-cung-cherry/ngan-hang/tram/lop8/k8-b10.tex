@@ -52,6 +52,7 @@ Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CD={{c}}$ cm, $DA={{d}}$ cm
 %@ c = ngaunhien(3, 9)
 %@ d = ngaunhien(3, 9)
 %@ e = ngaunhien(8, 12)
+%@ dieukien: e < a + b && e < c + d && e*e + a*a > b*b && e*e + b*b > a*a && e*e + c*c > d*d && e*e + d*d > c*c
 Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CD={{c}}$ cm, $DA={{d}}$ cm và $AC={{e}}$ cm. Chu vi tứ giác $ABCD$ bằng bao nhiêu xăng-ti-mét?
 \shortans{{{a+b+c+d}}}
 \saithuong{{{a+b+c+d+e}}}{$AC$ là cạnh hay đường chéo?}
@@ -64,7 +65,7 @@ Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CD={{c}}$ cm, $DA={{d}}$ cm
 %@ b = ngaunhien(3, 9)
 %@ p = ngaunhien(10, 15)
 %@ q = ngaunhien(10, 15)
-%@ dieukien: a + p != b + q && a != b
+%@ dieukien: a + p != b + q && a != b && p < a + b
 Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $AC={{p}}$ cm, $BD={{q}}$ cm. Tổng độ dài hai đường chéo bằng
 \choice{\True ${{p+q}}$ cm}{${{a+b}}$ cm \sai{$AB$, $BC$ là cạnh hay đường chéo?}}{${{a+p}}$ cm \sai{$AB$ nối hai đỉnh kề hay hai đỉnh đối?}}{${{b+q}}$ cm \sai{$BC$ nối hai đỉnh kề hay hai đỉnh đối?}}
 \loigiai{Hai đường chéo là $AC$ và $BD$: $AC+BD={{p}}+{{q}}={{p+q}}$ (cm).}
@@ -163,11 +164,11 @@ Tứ giác $ABCD$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$ và $
 %@ p = ngaunhien(2, 5)
 %@ q = ngaunhien(2, 5)
 %@ r = ngaunhien(2, 5)
-%@ dieukien: 360 % (1 + p + q + r) == 0
+%@ dieukien: 360 % (1 + p + q + r) == 0 && max(p, q, r) * 360 < 180 * (1 + p + q + r)
 Tứ giác $ABCD$ có $\widehat{A}=x$, $\widehat{B}={{p}}x$, $\widehat{C}={{q}}x$, $\widehat{D}={{r}}x$. Tìm $x$ (đơn vị độ).
 \shortans{{{360/(1+p+q+r)}}}
 \saithuong{{{180/(1+p+q+r)}}}{Tổng bốn góc là $180^\circ$ hay $360^\circ$?}
-\saithuong{{{360/(p+q+r)}}}{Góc $A$ là $x$: hệ số của nó là mấy?}
+\saithuong{{{360*r/(1+p+q+r)}}}{Đó là góc $D$. Đề hỏi gì?}
 \loigiai{$x+{{p}}x+{{q}}x+{{r}}x=360^\circ$, tức ${{1+p+q+r}}x=360^\circ$, nên $x={{360/(1+p+q+r)}}^\circ$.}
 \end{exfb}
 
