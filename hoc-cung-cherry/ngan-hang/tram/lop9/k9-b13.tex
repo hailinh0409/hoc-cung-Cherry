@@ -1,0 +1,178 @@
+% =====================================================================
+% Toán 9 · Bài 13 (KNTT): Mở đầu về đường tròn.
+% 3 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{hinh-hoc} đường tròn tron=O,3 (O gốc tọa độ). Các điểm trên đường tròn có tọa độ đúng:
+%       (3,0), (±1.8,±2.4) (vì 1,8² + 2,4² = 9). Trạm 1: chạm bán kính; trạm 2: chạm điểm nằm ngoài
+%       (M(1,1.2): OM ≈ 1,56 < 3; N(3.2,2): ON ≈ 3,77 > 3); trạm 3: chạm điểm đối xứng với A qua O.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời.
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới.
+% Mã bài: k9-b13 · phan: hinh-hoc
+% =====================================================================
+\chude{Mở đầu về đường tròn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra đường tròn, tâm, bán kính}
+\muctieu{Nhận ra tâm, bán kính; đọc kí hiệu $(O;R)$.}
+\yccd{Nhận biết được tâm đối xứng, trục đối xứng của đường tròn.}
+\cherry{Chào \ten!}
+\dinhnghia{Đường tròn}{Đường tròn tâm $O$ bán kính $R$ ($R>0$) là hình gồm tất cả các điểm cách điểm $O$ một khoảng bằng $R$, kí hiệu $(O;R)$, hoặc $(O)$ khi không cần nói rõ bán kính. \\ Đoạn thẳng nối tâm với một điểm của đường tròn cũng gọi là bán kính.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(-1.8,2.4),M(1,1.2); tron=O,3; doan=OA,OM,AB; thao=chon; dung=OA; chon=doan}}
+\lamhinh{Chạm một bán kính!}{Chuẩn! $OA=R$.}{Nối tâm với một điểm trên đường tròn.}
+\nhac{OM}{$M$ có nằm trên đường tròn không?}
+\nhac{AB}{Đoạn này có đi qua tâm $O$ không?}
+\begin{thu}{Đường tròn $(I;\,4\text{ cm})$ có bán kính?}
+\dung{$4$ cm}{Số đứng sau tâm là bán kính.}
+\sai{$8$ cm}{Đó là đường kính!}
+\sai{$I$}{$I$ là tâm!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ r = ngaunhien(2, 12)
+Điểm $M$ nằm trên đường tròn $(O;\,{{r}}\text{ cm})$. Độ dài đoạn $OM$ là
+\choice{\True ${{r}}$ cm}{${{2*r}}$ cm \sai{$OM$ nối tâm với một điểm của đường tròn. Đó là bán kính hay đường kính?}}{lớn hơn ${{r}}$ cm \sai{Mọi điểm của đường tròn cách tâm bao nhiêu?}}
+\loigiai{$M$ thuộc $(O;\,{{r}}\text{ cm})$ nên $OM={{r}}$ cm.}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 15)
+Đường tròn $(O;\,{{r}}\text{ cm})$ có đường kính dài bao nhiêu xăng-ti-mét?
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Đường kính gồm mấy bán kính?}
+\loigiai{Đường kính dài gấp đôi bán kính: $2\cdot{{r}}={{2*r}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ r = ngaunhien(2, 9)
+Đường tròn có tâm $O$ và đi qua điểm $A$ với $OA={{r}}$ cm được kí hiệu là
+\choice{\True $(O;\,{{r}}\text{ cm})$}{$(A;\,{{r}}\text{ cm})$ \sai{Điểm nào là tâm?}}{$(O;\,{{2*r}}\text{ cm})$ \sai{Số thứ hai trong kí hiệu là bán kính hay đường kính?}}
+\loigiai{Tâm $O$, bán kính $OA={{r}}$ cm: kí hiệu $(O;\,{{r}}\text{ cm})$.}
+\end{ex}
+
+\begin{ex}
+Hình gồm tất cả các điểm cách điểm $O$ một khoảng bằng $3$ cm là
+\choice{\True đường tròn $(O;\,3\text{ cm})$}{hình tròn tâm $O$ bán kính $3$ cm \sai{Hình tròn có cả các điểm bên trong. Các điểm đó cách $O$ đúng $3$ cm không?}}{đường tròn $(O;\,6\text{ cm})$ \sai{Khoảng cách từ tâm đến mỗi điểm là bán kính hay đường kính?}}{một đoạn thẳng dài $3$ cm \sai{Có bao nhiêu điểm cách $O$ đúng $3$ cm?}}
+\loigiai{Theo định nghĩa, đó là đường tròn tâm $O$ bán kính $3$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ r = ngaunhien(2, 9)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và hai điểm $A$, $B$ nằm trên đường tròn. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $OA=OB={{r}}$ cm}{$OA={{2*r}}$ cm}{\True Nếu đoạn $AB$ đi qua $O$ thì $AB={{2*r}}$ cm}{Đường tròn này chỉ có hai bán kính là $OA$ và $OB$}
+\loigiai{Mọi điểm của đường tròn cách $O$ đúng ${{r}}$ cm. $AB$ đi qua $O$ thì $AB=OA+OB={{2*r}}$ cm. Nối $O$ với bất kì điểm nào của đường tròn đều được một bán kính, nên có vô số bán kính.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xét vị trí điểm và đường tròn}
+\muctieu{So sánh $OM$ với $R$ để biết $M$ nằm trong, trên hay ngoài đường tròn.}
+\yccd{Nhận biết được tâm đối xứng, trục đối xứng của đường tròn.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1.8,2.4),M(1,1.2),N(3.2,2); tron=O,3; doan=OA,OM,ON; thao=chon; dung=N; chon=diem}}
+\lamhinh{Chạm điểm nằm ngoài $(O)$!}{Chuẩn! $ON>R$.}{Điểm cách $O$ xa hơn bán kính.}
+\nhac{M}{$OM<R$: $M$ nằm trong!}
+\nhac{A}{$A$ nằm ngay trên đường tròn!}
+\nhac{O}{Đó là tâm!}
+\tinhchat{Vị trí của điểm và đường tròn}{Cho đường tròn $(O;R)$ và điểm $M$: \\ $M$ nằm trên đường tròn khi và chỉ khi $OM=R$; \\ $M$ nằm trong đường tròn khi và chỉ khi $OM<R$; \\ $M$ nằm ngoài đường tròn khi và chỉ khi $OM>R$.}
+\begin{thu}{$(O;5)$, $OM=4$. $M$ ở đâu?}
+\dung{Nằm trong}{$4<5$.}
+\sai{Nằm ngoài}{So sánh $4$ với $5$ xem!}
+\sai{Nằm trên}{$OM$ có bằng bán kính không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ r = ngaunhien(4, 12)
+%@ d = ngaunhien(1, 11)
+%@ dieukien: d < r
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và điểm $M$ với $OM={{d}}$ cm. Điểm $M$
+\choice{\True nằm trong đường tròn}{nằm trên đường tròn \sai{$OM$ có bằng bán kính không?}}{nằm ngoài đường tròn \sai{So sánh $OM$ với bán kính.}}
+\loigiai{${{d}}<{{r}}$, tức $OM<R$, nên $M$ nằm trong đường tròn.}
+\end{ex}
+
+\begin{ex}
+%@ r = ngaunhien(3, 10)
+%@ d = ngaunhien(4, 15)
+%@ dieukien: d > r
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và điểm $A$ với $OA={{d}}$ cm. Điểm $A$
+\choice{\True nằm ngoài đường tròn}{nằm trong đường tròn \sai{So sánh $OA$ với bán kính.}}{nằm trên đường tròn \sai{$OA$ có bằng bán kính không?}}
+\loigiai{${{d}}>{{r}}$, tức $OA>R$, nên $A$ nằm ngoài đường tròn.}
+\end{ex}
+
+\begin{ex}
+%@ r = ngaunhien(4, 9)
+%@ a = ngaunhien(1, 12)
+%@ c = ngaunhien(1, 12)
+%@ dieukien: a < r && c > r
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và ba điểm $A$, $B$, $C$ với $OA={{a}}$ cm, $OB={{r}}$ cm, $OC={{c}}$ cm. Điểm nào nằm trên đường tròn?
+\choice{\True Điểm $B$}{Điểm $A$ \sai{$OA$ có bằng bán kính không?}}{Điểm $C$ \sai{$OC$ có bằng bán kính không?}}{Không có điểm nào \sai{Có điểm nào cách $O$ đúng bằng bán kính không?}}
+\loigiai{$OB={{r}}$ cm $=R$ nên $B$ nằm trên đường tròn; $OA<R$ nên $A$ nằm trong; $OC>R$ nên $C$ nằm ngoài.}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(3, 10)
+%@ x = ngaunhien(1, 6)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và điểm $M$ nằm trên đường tròn. Trên tia $OM$ lấy điểm $N$ sao cho $M$ nằm giữa $O$ và $N$, $MN={{x}}$ cm. Tính $ON$ (đơn vị cm).
+\shortans{{{r+x}}}
+\saithuong{{{r-x}}}{$M$ nằm giữa $O$ và $N$: $ON$ bằng tổng hay hiệu?}
+\loigiai{$OM={{r}}$ cm và $M$ nằm giữa $O$, $N$ nên $ON=OM+MN={{r}}+{{x}}={{r+x}}$ (cm). Vì ${{r+x}}>{{r}}$ nên $N$ nằm ngoài đường tròn.}
+\end{exfb}
+
+\begin{extf}
+%@ r = ngaunhien(4, 10)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Điểm $E$ với $OE={{r-1}}$ cm nằm trong đường tròn.}{Điểm $F$ với $OF={{r+2}}$ cm nằm trên đường tròn.}{Điểm $O$ nằm trên đường tròn.}{\True Điểm $K$ với $OK={{r}}$ cm nằm trên đường tròn.}
+\loigiai{$OE<R$: $E$ nằm trong. $OF>R$: $F$ nằm ngoài. $OO=0<R$: tâm nằm trong đường tròn. $OK=R$: $K$ nằm trên.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chỉ ra tâm, trục đối xứng}
+\muctieu{Biết tâm là tâm đối xứng, mỗi đường thẳng qua tâm là trục đối xứng.}
+\yccd{Nhận biết được tâm đối xứng, trục đối xứng của đường tròn.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(1.8,2.4),B(-1.8,-2.4),C(1.8,-2.4),D(-1.8,2.4); tron=O,3; thao=chon; dung=B; chon=diem}}
+\lamhinh{Chạm điểm đối xứng với $A$ qua tâm $O$!}{Chuẩn! $O$ là trung điểm $AB$.}{$O$ phải là trung điểm.}
+\nhac{C}{$C$ đối xứng với $A$ qua một đường thẳng, không phải qua $O$!}
+\nhac{D}{$D$ đối xứng với $A$ qua một đường thẳng, không phải qua $O$!}
+\tinhchat{Tính đối xứng của đường tròn}{Đường tròn là hình có tâm đối xứng; tâm đối xứng là tâm của đường tròn. \\ Đường tròn là hình có trục đối xứng; mỗi đường thẳng đi qua tâm là một trục đối xứng của đường tròn (đường tròn có vô số trục đối xứng).}
+\begin{thu}{Đường tròn có bao nhiêu trục đối xứng?}
+\dung{Vô số}{Mỗi đường thẳng qua tâm là một trục.}
+\sai{Một}{Xoay đường thẳng quanh tâm thử xem!}
+\sai{Hai}{Chỉ hai đường thẳng qua tâm thôi sao?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ r = ngaunhien(2, 12)
+Điểm $A$ nằm trên đường tròn $(O;\,{{r}}\text{ cm})$, $A'$ là điểm đối xứng với $A$ qua $O$. Độ dài $AA'$ là
+\choice{\True ${{2*r}}$ cm}{${{r}}$ cm \sai{$O$ là gì của đoạn $AA'$?}}{${{4*r}}$ cm \sai{$OA'$ bằng bao nhiêu?}}
+\loigiai{$O$ là trung điểm $AA'$ nên $AA'=2\cdot OA={{2*r}}$ cm ($AA'$ là một đường kính).}
+\end{ex}
+
+\begin{ex}
+Đường thẳng nào là trục đối xứng của đường tròn $(O)$?
+\choice{\True Mọi đường thẳng đi qua $O$}{Chỉ đường thẳng nằm ngang đi qua $O$ \sai{Đường thẳng qua $O$ theo hướng khác thì sao?}}{Mọi đường thẳng cắt đường tròn \sai{Đường thẳng cắt đường tròn mà không qua tâm có chia nó thành hai nửa bằng nhau không?}}{Không có đường thẳng nào \sai{Gấp hình tròn theo một đường kính thử xem.}}
+\loigiai{Mỗi đường thẳng đi qua tâm $O$ là một trục đối xứng của đường tròn.}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 12)
+Điểm $A$ nằm trên đường tròn $(O)$, $A'$ là điểm đối xứng với $A$ qua $O$ và $AA'={{2*r}}$ cm. Tính bán kính của đường tròn (đơn vị cm).
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{$AA'$ là bán kính hay đường kính?}
+\saithuong{{{4*r}}}{$O$ là trung điểm của $AA'$.}
+\loigiai{$O$ là trung điểm $AA'$ nên $R=OA=\dfrac{AA'}{2}={{r}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ r = ngaunhien(2, 12)
+Điểm $A$ nằm trên đường tròn $(O;\,{{r}}\text{ cm})$, đường thẳng $d$ đi qua $O$, $B$ là điểm đối xứng với $A$ qua $d$ ($B$ khác $A$). Khẳng định nào đúng?
+\choice{\True $B$ nằm trên đường tròn, $OB={{r}}$ cm}{$B$ nằm ngoài đường tròn, $OB={{2*r}}$ cm \sai{Phép đối xứng qua $d$ giữ nguyên khoảng cách đến điểm nào của $d$?}}{$B$ nằm trong đường tròn \sai{$d$ có phải trục đối xứng của đường tròn không?}}
+\loigiai{$O$ nằm trên $d$ nên $OB=OA={{r}}$ cm; $B$ nằm trên đường tròn. ($d$ đi qua tâm là trục đối xứng của đường tròn.)}
+\end{ex}
+
+\begin{extf}
+Cho đường tròn $(O)$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Tâm $O$ là tâm đối xứng của đường tròn.}{\True Đường thẳng chứa một đường kính bất kì là trục đối xứng của đường tròn.}{Đường tròn chỉ có hai trục đối xứng.}{Điểm đối xứng với một điểm của đường tròn qua $O$ nằm trong đường tròn.}
+\loigiai{Tâm là tâm đối xứng; mỗi đường thẳng qua tâm (chứa một đường kính) là trục đối xứng, nên có vô số trục. Điểm đối xứng với một điểm của đường tròn qua $O$ cũng cách $O$ đúng bằng bán kính, nên nằm trên đường tròn.}
+\end{extf}
+\end{tram}

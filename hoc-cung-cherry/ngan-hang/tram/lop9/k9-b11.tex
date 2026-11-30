@@ -1,0 +1,354 @@
+% =====================================================================
+% Toán 9 · Bài 11 (KNTT): Tỉ số lượng giác của góc nhọn.
+% 5 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{hinh-hoc} tam giác vuông ABC (A(0,0), B(4,0), C(0,3)): chạm cạnh đối/kề (trạm 1, 2, 4);
+%       tam giác nửa đều (B(3.4641,0), C(0,2): góc B = 30°) ở trạm 3. Trạm 5 (máy tính) chỉ có chữ.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời.
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới. Bộ ba Pythagore sinh từ m, n: (m²−n², 2mn, m²+n²).
+% Câu "dùng máy tính cầm tay" cho sẵn giá trị (thầy chốt 30/11/2026); sin, cos tính bằng chuỗi Taylor trong %@.
+% Mã bài: k9-b11 · phan: hinh-hoc
+% =====================================================================
+\chude{Tỉ số lượng giác của góc nhọn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Gọi tên cạnh đối, cạnh kề, cạnh huyền}
+\muctieu{Chỉ ra cạnh đối, cạnh kề, cạnh huyền theo một góc nhọn cho trước.}
+\yccd{Nhận biết được các giá trị sin (sine), côsin (cosine), tang (tangent), côtang (cotangent) của góc nhọn. Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30°, 45°, 60°) và của hai góc phụ nhau. Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay.}
+\cherry{Chào \ten!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(0,3); doan=AB,BC,CA; goc=BAC:v,ABC:1; thao=chon; dung=AC; chon=doan}}
+\lamhinh{Chạm cạnh đối của góc $B$!}{Chuẩn! $AC$ nằm đối diện góc $B$.}{Cạnh góc vuông không chứa đỉnh $B$.}
+\nhac{AB}{Cạnh này tạo nên góc $B$!}
+\nhac{BC}{Cạnh đối diện góc vuông là cạnh huyền!}
+\dinhnghia{Cạnh đối, cạnh kề, cạnh huyền}{Xét góc nhọn $\alpha$ của một tam giác vuông: \\ cạnh huyền là cạnh đối diện góc vuông; \\ cạnh đối của góc $\alpha$ là cạnh góc vuông đối diện góc $\alpha$; \\ cạnh kề của góc $\alpha$ là cạnh góc vuông tạo nên góc $\alpha$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(0,3); doan=AB,BC,CA; goc=BAC:v,ACB:1; thao=chon; dung=AC; chon=doan}}
+\lamhinh{Giờ là góc $C$: chạm cạnh kề!}{Đúng! $AC$ kề góc $C$.}{Cạnh góc vuông đi qua đỉnh $C$.}
+\nhac{AB}{Đó là cạnh đối của góc $C$!}
+\nhac{BC}{Cạnh huyền không gọi là cạnh kề!}
+\begin{thu}{Tam giác $MNP$ vuông tại $M$. Cạnh đối của góc $N$?}
+\dung{$MP$}{$MP$ đối diện đỉnh $N$.}
+\sai{$MN$}{Cạnh này tạo nên góc $N$: cạnh kề!}
+\sai{$NP$}{Đối diện góc vuông $M$: cạnh huyền!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 2)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $ABC$ vuông tại $A$ có $AB={{p}}$ cm, $AC={{q}}$ cm, $BC={{h}}$ cm. Cạnh đối của góc $B$ dài
+\choice{\True ${{q}}$ cm}{${{p}}$ cm \sai{Cạnh $AB$ có chứa đỉnh $B$ không?}}{${{h}}$ cm \sai{$BC$ đối diện góc nào?}}
+\loigiai{Cạnh đối của góc $B$ là cạnh góc vuông $AC={{q}}$ cm.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $DEF$ vuông tại $D$ có $DE={{p}}$ cm, $DF={{q}}$ cm, $EF={{h}}$ cm. Cạnh kề của góc $F$ dài
+\choice{\True ${{q}}$ cm}{${{p}}$ cm \sai{Cạnh $DE$ có đi qua đỉnh $F$ không?}}{${{h}}$ cm \sai{Cạnh đối diện góc vuông gọi là gì?}}
+\loigiai{Cạnh kề của góc $F$ là cạnh góc vuông đi qua $F$: $DF={{q}}$ cm.}
+\end{ex}
+
+\begin{ex}
+Tam giác $ABC$ vuông tại $A$. Xét góc $C$, khẳng định nào đúng?
+\choice{\True $AB$ là cạnh đối, $AC$ là cạnh kề}{$AC$ là cạnh đối, $AB$ là cạnh kề \sai{Cạnh nào đi qua đỉnh $C$?}}{$AB$ là cạnh đối, $BC$ là cạnh kề \sai{$BC$ đối diện góc vuông thì gọi là gì?}}{$BC$ là cạnh đối, $AC$ là cạnh kề \sai{Cạnh đối phải là một cạnh góc vuông.}}
+\loigiai{Với góc $C$: $AB$ đối diện đỉnh $C$ là cạnh đối; $AC$ là cạnh góc vuông đi qua $C$ là cạnh kề; $BC$ là cạnh huyền.}
+\end{ex}
+
+\begin{extf}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $PQR$ vuông tại $P$ có $PQ={{p}}$ cm, $PR={{q}}$ cm. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Cạnh đối của góc $Q$ dài ${{q}}$ cm.}{Cạnh kề của góc $R$ dài ${{p}}$ cm.}{\True Cạnh huyền là $QR$.}{Cạnh kề của góc $Q$ dài ${{q}}$ cm.}
+\loigiai{Với góc $Q$: cạnh đối $PR={{q}}$ cm, cạnh kề $PQ={{p}}$ cm. Với góc $R$: cạnh kề là $PR={{q}}$ cm. Cạnh huyền $QR$ đối diện góc vuông $P$.}
+\end{extf}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 2)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 32
+Tam giác $ABC$ vuông tại $A$ có cạnh kề của góc $B$ dài ${{p}}$ cm, cạnh đối của góc $B$ dài ${{q}}$ cm. Tính độ dài cạnh huyền (đơn vị cm).
+\shortans{{{h}}}
+\saithuong{{{p+q}}}{Cạnh huyền tính bằng định lí nào? Không cộng độ dài hai cạnh.}
+\loigiai{Cạnh kề $AB={{p}}$, cạnh đối $AC={{q}}$. Theo định lí Pythagore: $BC^2={{p}}^2+{{q}}^2={{h*h}}$, nên $BC={{h}}$ cm.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Lập các tỉ số lượng giác}
+\muctieu{Viết $\sin$, $\cos$, $\tan$, $\cot$ của góc nhọn theo các cạnh.}
+\yccd{Nhận biết được các giá trị sin (sine), côsin (cosine), tang (tangent), côtang (cotangent) của góc nhọn. Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30°, 45°, 60°) và của hai góc phụ nhau. Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay.}
+\dinhnghia{Tỉ số lượng giác của góc nhọn}{Cho góc nhọn $\alpha$ của một tam giác vuông. \\ $\sin\alpha$ là tỉ số giữa cạnh đối và cạnh huyền; \\ $\cos\alpha$ là tỉ số giữa cạnh kề và cạnh huyền; \\ $\tan\alpha$ là tỉ số giữa cạnh đối và cạnh kề; \\ $\cot\alpha$ là tỉ số giữa cạnh kề và cạnh đối.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(0,3); doan=AB,BC,CA; goc=BAC:v,ABC:1; thao=chon; dung=AC,BC; chon=doan}}
+\lamhinh{Chạm hai cạnh lập nên $\sin B$!}{Chuẩn! $\sin B=\dfrac{AC}{BC}$.}{Cạnh đối và cạnh huyền.}
+\nhac{AB}{$AB$ kề góc $B$, dùng cho $\cos B$!}
+\begin{thu}{$AB=4$, $AC=3$, $BC=5$. $\cos B=\;?$}
+\dung{$\dfrac{4}{5}$}{Kề chia huyền: $\dfrac{AB}{BC}$.}
+\sai{$\dfrac{3}{5}$}{Đó là đối chia huyền!}
+\sai{$\dfrac{3}{4}$}{Côsin có dùng cạnh huyền không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $ABC$ vuông tại $A$ có $AB={{p}}$, $AC={{q}}$, $BC={{h}}$. Khi đó $\sin B$ bằng
+\choice{\True ${{ps(q, h)}}$}{${{ps(p, h)}}$ \sai{Cạnh nào đối diện góc $B$?}}{${{ps(q, p)}}$ \sai{Sin chia cho cạnh nào?}}{${{ps(h, q)}}$ \sai{Cạnh huyền ở tử hay ở mẫu?}}
+\loigiai{$\sin B=\dfrac{AC}{BC}={{ps(q, h)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $ABC$ vuông tại $A$ có $AB={{p}}$, $AC={{q}}$, $BC={{h}}$. Khi đó $\tan C$ bằng
+\choice{\True ${{ps(p, q)}}$}{${{ps(q, p)}}$ \sai{Với góc $C$, cạnh nào là cạnh đối?}}{${{ps(p, h)}}$ \sai{Tang có dùng cạnh huyền không?}}{${{ps(q, h)}}$ \sai{Tang là tỉ số của hai cạnh nào?}}
+\loigiai{Với góc $C$: cạnh đối $AB={{p}}$, cạnh kề $AC={{q}}$. Vậy $\tan C=\dfrac{AB}{AC}={{ps(p, q)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 2)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $ABC$ vuông tại $A$ có $AB={{p}}$ cm, $BC={{h}}$ cm. Tính $\cos B$ (viết dạng phân số tối giản, ví dụ $3/5$).
+\shortans{{{ps(p, h)}}}
+\saithuong{{{ps(h, p)}}}{Cạnh huyền nằm ở tử hay ở mẫu?}
+\loigiai{$AB$ là cạnh kề góc $B$, $BC$ là cạnh huyền: $\cos B=\dfrac{AB}{BC}=\dfrac{{{p}}}{{{h}}}={{ps(p, h)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Tam giác $MNP$ vuông tại $M$ có $MN={{p}}$, $MP={{q}}$. Khi đó $\cot N$ bằng
+\choice{\True ${{ps(p, q)}}$}{${{ps(q, p)}}$ \sai{Côtang: cạnh kề chia cạnh đối hay ngược lại?}}{${{ps(p, h)}}$ \sai{Côtang có dùng cạnh huyền không?}}
+\loigiai{Với góc $N$: cạnh kề $MN={{p}}$, cạnh đối $MP={{q}}$. Vậy $\cot N=\dfrac{MN}{MP}={{ps(p, q)}}$.}
+\end{ex}
+
+\begin{extf}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 32
+Tam giác $ABC$ vuông tại $A$ có $AB={{p}}$, $AC={{q}}$, $BC={{h}}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\sin B={{ps(q, h)}}$}{\True $\cos C={{ps(q, h)}}$}{$\tan B={{ps(p, q)}}$}{$\tan C={{ps(q, p)}}$}
+\loigiai{$\sin B=\dfrac{AC}{BC}={{ps(q, h)}}$; $\cos C=\dfrac{AC}{BC}={{ps(q, h)}}$; $\tan B=\dfrac{AC}{AB}={{ps(q, p)}}$; $\tan C=\dfrac{AB}{AC}={{ps(p, q)}}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng giá trị của 30°, 45°, 60°}
+\muctieu{Nhớ và dùng tỉ số lượng giác của các góc $30^\circ$, $45^\circ$, $60^\circ$.}
+\yccd{Nhận biết được các giá trị sin (sine), côsin (cosine), tang (tangent), côtang (cotangent) của góc nhọn. Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30°, 45°, 60°) và của hai góc phụ nhau. Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay.}
+\cherry{Góc $30^\circ$: cạnh đối bằng nửa cạnh huyền!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3.4641,0),C(0,2); doan=AB,BC,CA; goc=BAC:v,ABC:1:30,ACB:2:60; thao=chon; dung=AC; chon=doan}}
+\lamhinh{$BC=4$. Chạm cạnh dài $2$!}{Chuẩn! $\sin 30^\circ=\dfrac{AC}{BC}=\dfrac12$.}{Cạnh đối diện góc $30^\circ$.}
+\nhac{AB}{Cạnh này đối diện góc $60^\circ$!}
+\nhac{BC}{Đó là cạnh huyền, dài $4$!}
+\tinhchat{Tỉ số lượng giác của góc đặc biệt}{\[\sin 30^\circ=\cos 60^\circ=\tfrac12,\quad \sin 60^\circ=\cos 30^\circ=\tfrac{\sqrt3}{2}\] \[\sin 45^\circ=\cos 45^\circ=\tfrac{\sqrt2}{2},\quad \tan 45^\circ=\cot 45^\circ=1\] \[\tan 30^\circ=\cot 60^\circ=\tfrac{\sqrt3}{3},\quad \tan 60^\circ=\cot 30^\circ=\sqrt3\]}
+\begin{thu}{$\tan 45^\circ=\;?$}
+\dung{$1$}{Tam giác vuông cân: cạnh đối bằng cạnh kề.}
+\sai{$\dfrac{\sqrt2}{2}$}{Đó là $\sin 45^\circ$!}
+\sai{$\sqrt3$}{Đó là $\tan 60^\circ$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Giá trị $\cos 60^\circ$ bằng
+\choice{\True $\dfrac12$}{$\dfrac{\sqrt3}{2}$ \sai{Xem lại: đó là côsin của góc nào?}}{$\sqrt3$ \sai{Côsin của góc nhọn luôn nhỏ hơn $1$.}}{$\dfrac{\sqrt2}{2}$ \sai{Giá trị này ứng với góc $45^\circ$.}}
+\loigiai{$\cos 60^\circ=\sin 30^\circ=\dfrac12$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ k = ngaunhien(2, 9)
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}=30^\circ$, $BC={{2*k}}$ cm. Độ dài cạnh $AC$ là
+\choice{\True ${{k}}$ cm}{${{k}}\sqrt3$ cm \sai{$AC$ là cạnh đối hay cạnh kề của góc $B$?}}{${{2*k}}$ cm \sai{$AC$ có phải cạnh huyền không?}}{${{4*k}}$ cm \sai{Cạnh góc vuông có dài hơn cạnh huyền được không?}}
+\loigiai{$AC$ là cạnh đối của góc $B$: $AC=BC\cdot\sin 30^\circ={{2*k}}\cdot\dfrac12={{k}}$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ u = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 9)
+Tính giá trị biểu thức $P={{2*u}}\sin 30^\circ+{{b}}\tan 45^\circ$.
+\shortans{{{u+b}}}
+\saithuong{{{2*u+b}}}{$\sin 30^\circ$ bằng bao nhiêu?}
+\saithuong{{{u}}}{$\tan 45^\circ$ bằng bao nhiêu?}
+\loigiai{$P={{2*u}}\cdot\dfrac12+{{b}}\cdot 1={{u}}+{{b}}={{u+b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(2, 8)
+%@ dieukien: k % 3 != 0
+Tam giác $ABC$ vuông tại $A$ có $\widehat{C}=60^\circ$, $AC={{k}}$ cm. Độ dài cạnh $AB$ là
+\choice{\True ${{k}}\sqrt3$ cm}{$\dfrac{{{k}}\sqrt3}{3}$ cm \sai{Với góc $C$, $AB$ là cạnh đối hay cạnh kề? Dùng tỉ số nào?}}{${{2*k}}$ cm \sai{Đó là độ dài cạnh nào? $AB$ là cạnh góc vuông.}}{$\dfrac{{{k}}}{2}$ cm \sai{Thử lập $\tan C$ theo $AB$ và $AC$.}}
+\loigiai{$\tan C=\dfrac{AB}{AC}$ nên $AB=AC\cdot\tan 60^\circ={{k}}\sqrt3$ (cm).}
+\end{ex}
+
+\begin{extf}
+Mỗi đẳng thức sau đúng hay sai?
+\choiceTF{\True $\sin 30^\circ=\cos 60^\circ$}{$\tan 30^\circ=\sqrt3$}{\True $\sin 45^\circ=\cos 45^\circ$}{$\sin 60^\circ=\dfrac12$}
+\loigiai{$\sin 30^\circ=\cos 60^\circ=\dfrac12$; $\tan 30^\circ=\dfrac{\sqrt3}{3}$; $\sin 45^\circ=\cos 45^\circ=\dfrac{\sqrt2}{2}$; $\sin 60^\circ=\dfrac{\sqrt3}{2}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tỉ số của hai góc phụ nhau}
+\muctieu{Đổi sin thành côsin, tang thành côtang của góc phụ với nó.}
+\yccd{Nhận biết được các giá trị sin (sine), côsin (cosine), tang (tangent), côtang (cotangent) của góc nhọn. Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30°, 45°, 60°) và của hai góc phụ nhau. Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay.}
+\cherry{Góc $B$ và góc $C$ phụ nhau!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(0,3); doan=AB,BC,CA; goc=BAC:v,ABC:1,ACB:2; thao=chon; dung=AC; chon=doan}}
+\lamhinh{Chạm cạnh vừa đối góc $B$, vừa kề góc $C$!}{Chuẩn! Vậy $\sin B=\cos C=\dfrac{AC}{BC}$.}{Cạnh góc vuông đi qua $C$.}
+\nhac{AB}{$AB$ kề góc $B$, đối góc $C$!}
+\nhac{BC}{Đó là cạnh huyền!}
+\dinhly{Tỉ số lượng giác của hai góc phụ nhau}{Nếu hai góc nhọn $\alpha$ và $\beta$ phụ nhau ($\alpha+\beta=90^\circ$) thì sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia: \[\sin\alpha=\cos\beta,\quad \cos\alpha=\sin\beta\] \[\tan\alpha=\cot\beta,\quad \cot\alpha=\tan\beta\]}
+\begin{thu}{$\sin 50^\circ=\cos\,?$}
+\dung{$40^\circ$}{$50^\circ+40^\circ=90^\circ$.}
+\sai{$50^\circ$}{Đổi sang côsin thì phải dùng góc phụ!}
+\sai{$130^\circ$}{Hai góc phụ nhau có tổng bao nhiêu độ?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ g = ngaunhien(10, 80)
+%@ dieukien: g != 45
+Giá trị $\sin {{g}}^\circ$ bằng
+\choice{\True $\cos {{90-g}}^\circ$}{$\cos {{g}}^\circ$ \sai{Sin và côsin của cùng một góc có luôn bằng nhau không?}}{$\sin {{90-g}}^\circ$ \sai{Đổi sang góc phụ thì sin đổi thành gì?}}{$\cos {{180-g}}^\circ$ \sai{Hai góc phụ nhau có tổng bao nhiêu độ?}}
+\loigiai{${{g}}^\circ+{{90-g}}^\circ=90^\circ$ nên $\sin {{g}}^\circ=\cos {{90-g}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ g = ngaunhien(10, 80)
+%@ dieukien: g != 45
+Tìm góc nhọn $x$ (đơn vị độ) biết $\tan {{g}}^\circ=\cot x$.
+\shortans{{{90-g}}}
+\saithuong{{{g}}}{Tang và côtang của cùng một góc có luôn bằng nhau không?}
+\saithuong{{{180-g}}}{Góc $x$ phải là góc nhọn. Hai góc phụ nhau có tổng bao nhiêu?}
+\loigiai{Tang góc này bằng côtang góc phụ với nó: $x=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ g = ngaunhien(50, 80)
+Viết $\cos {{g}}^\circ$ thành tỉ số lượng giác của một góc nhỏ hơn $45^\circ$.
+\choice{\True $\sin {{90-g}}^\circ$}{$\cos {{90-g}}^\circ$ \sai{Đổi sang góc phụ thì côsin đổi thành gì?}}{$\tan {{90-g}}^\circ$ \sai{Côsin đổi thành tang được không?}}{$\sin {{g-45}}^\circ$ \sai{Góc mới phải phụ với ${{g}}^\circ$.}}
+\loigiai{${{g}}^\circ$ và ${{90-g}}^\circ$ phụ nhau nên $\cos {{g}}^\circ=\sin {{90-g}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ g = ngaunhien(10, 80)
+%@ dieukien: g != 45
+Tính $Q=\dfrac{\sin {{g}}^\circ}{\cos {{90-g}}^\circ}$.
+\shortans{1}
+\saithuong{0}{So sánh tử và mẫu: hai góc này có quan hệ gì?}
+\loigiai{${{g}}^\circ+{{90-g}}^\circ=90^\circ$ nên $\cos {{90-g}}^\circ=\sin {{g}}^\circ$. Vậy $Q=1$.}
+\end{exfb}
+
+\begin{extf}
+%@ g = ngaunhien(10, 80)
+%@ dieukien: g != 45
+Mỗi đẳng thức sau đúng hay sai?
+\choiceTF{\True $\sin {{g}}^\circ=\cos {{90-g}}^\circ$}{\True $\cot {{g}}^\circ=\tan {{90-g}}^\circ$}{$\cos {{g}}^\circ=\cos {{90-g}}^\circ$}{$\tan {{g}}^\circ=\cot {{g}}^\circ$}
+\loigiai{${{g}}^\circ$ và ${{90-g}}^\circ$ phụ nhau nên sin góc này bằng côsin góc kia, côtang góc này bằng tang góc kia. Hai góc khác nhau (vì ${{g}}^\circ\ne 45^\circ$) nên $\cos {{g}}^\circ\ne\cos {{90-g}}^\circ$ và $\tan {{g}}^\circ\ne\cot {{g}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính tỉ số lượng giác bằng máy tính}
+\muctieu{Đọc kết quả máy tính, làm tròn; tìm góc khi biết tỉ số.}
+\yccd{Nhận biết được các giá trị sin (sine), côsin (cosine), tang (tangent), côtang (cotangent) của góc nhọn. Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30°, 45°, 60°) và của hai góc phụ nhau. Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay.}
+\cherry{Máy để chế độ độ (D) nhé!}
+\quytac{Dùng máy tính cầm tay}{Tính $\sin 35^\circ$: bấm \textbf{sin} $35$ \textbf{=}, được $0{,}57357\ldots$ \\ Tìm góc nhọn $\alpha$ biết $\sin\alpha=0{,}5$: bấm \textbf{SHIFT} \textbf{sin} $0{,}5$ \textbf{=}, được $\alpha=30^\circ$. \\ Với $\cos$, $\tan$ làm tương tự; $\cot\alpha=\dfrac{1}{\tan\alpha}$.}
+\begin{thu}{$\sin 35^\circ=0{,}57357\ldots$ Làm tròn đến hàng phần trăm?}
+\dung{$0{,}57$}{Chữ số hàng phần nghìn là $3<5$.}
+\sai{$0{,}58$}{Chữ số bỏ đi đầu tiên là $3$: làm tròn lên hay giữ?}
+\sai{$0{,}6$}{Hàng phần trăm: giữ hai chữ số sau dấu phẩy.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ g = ngaunhien(20, 70)
+%@ x = g*3.14159265358979/180
+%@ s = x - x^3/6 + x^5/120 - x^7/5040 + x^9/362880 - x^11/39916800 + x^13/6227020800
+%@ dieukien: tron(s, 1) != tron(s, 2)
+%@ dieukien: tron(s - 0.000005, 5) != tron(s - 0.000005, 4)
+Dùng máy tính cầm tay, ta được $\sin {{g}}^\circ={{tron(s - 0.000005, 5)}}\ldots$ Làm tròn $\sin {{g}}^\circ$ đến hàng phần trăm.
+\shortans{{{tron(s, 2)}}}
+\saithuong{{{tron(s, 1)}}}{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}
+\loigiai{Xét chữ số hàng phần nghìn: $\sin {{g}}^\circ\approx{{tron(s, 2)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ g = ngaunhien(20, 70)
+%@ x = g*3.14159265358979/180
+%@ c = 1 - x^2/2 + x^4/24 - x^6/720 + x^8/40320 - x^10/3628800 + x^12/479001600 - x^14/87178291200
+%@ dieukien: tron(c, 3) != tron(c - 0.0005, 3) && tron(c, 2) != tron(c, 3) && tron(c, 2) != tron(c - 0.0005, 3) && tron(c, 4) != tron(c, 3) && tron(c, 4) != tron(c, 2) && tron(c, 4) != tron(c - 0.0005, 3)
+%@ dieukien: tron(c - 0.000005, 5) != tron(c - 0.000005, 4)
+Dùng máy tính cầm tay, ta được $\cos {{g}}^\circ={{tron(c - 0.000005, 5)}}\ldots$ Làm tròn $\cos {{g}}^\circ$ đến hàng phần nghìn, ta được
+\choice{\True ${{tron(c, 3)}}$}{${{tron(c - 0.0005, 3)}}$ \sai{Chữ số đầu tiên bị bỏ đi là mấy? Có phải làm tròn lên không?}}{${{tron(c, 2)}}$ \sai{Hàng phần nghìn: giữ mấy chữ số sau dấu phẩy?}}{${{tron(c, 4)}}$ \sai{Hàng phần nghìn là chữ số thứ mấy sau dấu phẩy?}}
+\loigiai{Chữ số hàng phần vạn lớn hơn hoặc bằng $5$ nên làm tròn lên: $\cos {{g}}^\circ\approx{{tron(c, 3)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ g = ngaunhien(20, 65)
+%@ d = ngaunhien(1, 8)
+%@ x = (g + d/10 + 0.05)*3.14159265358979/180
+%@ s = x - x^3/6 + x^5/120 - x^7/5040 + x^9/362880 - x^11/39916800 + x^13/6227020800
+%@ v = tron(s, 4)
+Góc nhọn $\alpha$ có $\sin\alpha={{v}}$. Dùng máy tính cầm tay, ta được $\alpha={{g}}{,}{{d}}\ldots^\circ$. Làm tròn $\alpha$ đến độ (chỉ ghi số).
+\shortans{{{g + (d >= 5)}}}
+\saithuong{{{g + (d < 5)}}}{Xem chữ số hàng phần mười của số đo góc: làm tròn lên hay giữ?}
+\loigiai{Chữ số hàng phần mười là ${{d}}$ nên $\alpha\approx{{g + (d >= 5)}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Để tìm góc nhọn $\alpha$ biết $\tan\alpha=1{,}5$, ta bấm máy tính cầm tay (chế độ độ) theo thứ tự
+\choice{\True \textbf{SHIFT} \textbf{tan} $1{,}5$ \textbf{=}}{\textbf{tan} $1{,}5$ \textbf{=} \sai{Phím này tính tang của góc $1{,}5^\circ$. Muốn tìm góc thì cần phím nào trước?}}{\textbf{SHIFT} \textbf{sin} $1{,}5$ \textbf{=} \sai{Đề cho tỉ số nào của góc $\alpha$?}}{\textbf{SHIFT} \textbf{cos} $1{,}5$ \textbf{=} \sai{Đề cho tỉ số nào của góc $\alpha$?}}
+\loigiai{Biết $\tan\alpha$, tìm $\alpha$: bấm \textbf{SHIFT} \textbf{tan} $1{,}5$ \textbf{=}, được $\alpha\approx 56^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ g = ngaunhien(20, 70)
+%@ x = g*3.14159265358979/180
+%@ s = x - x^3/6 + x^5/120 - x^7/5040 + x^9/362880 - x^11/39916800 + x^13/6227020800
+%@ c = 1 - x^2/2 + x^4/24 - x^6/720 + x^8/40320 - x^10/3628800 + x^12/479001600 - x^14/87178291200
+%@ dieukien: tron(s, 2) != tron(c, 2) && g != 45
+%@ dieukien: tron(s - 0.000005, 5) != tron(s - 0.000005, 4) && tron(c - 0.000005, 5) != tron(c - 0.000005, 4)
+Dùng máy tính cầm tay, ta được $\sin {{g}}^\circ={{tron(s - 0.000005, 5)}}\ldots$ và $\cos {{g}}^\circ={{tron(c - 0.000005, 5)}}\ldots$ Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\sin {{g}}^\circ\approx{{tron(s, 2)}}$ (làm tròn đến hàng phần trăm)}{$\cos {{90-g}}^\circ\approx{{tron(c, 2)}}$ (làm tròn đến hàng phần trăm)}{\True $\tan {{g}}^\circ=\dfrac{\sin {{g}}^\circ}{\cos {{g}}^\circ}\approx{{tron(s/c, 2)}}$ (làm tròn đến hàng phần trăm)}{$\sin {{g}}^\circ>1$}
+\loigiai{$\sin {{g}}^\circ\approx{{tron(s, 2)}}$. $\cos {{90-g}}^\circ=\sin {{g}}^\circ\approx{{tron(s, 2)}}$, khác ${{tron(c, 2)}}$. $\tan {{g}}^\circ={{tron(s - 0.000005, 5)}}\ldots:{{tron(c - 0.000005, 5)}}\ldots\approx{{tron(s/c, 2)}}$. Sin của góc nhọn luôn nhỏ hơn $1$.}
+\end{extf}
+\end{tram}

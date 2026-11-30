@@ -1,0 +1,284 @@
+% =====================================================================
+% Toán 9 · Bài 16 (KNTT): Vị trí tương đối của đường thẳng và đường tròn.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{hinh-hoc}, tọa độ tính đúng:
+%   trạm 1: (O;2), a: y = 1 (d = 1 < 2, cắt), b: y = −2 (d = 2, tiếp xúc), c: x = 3 (d = 3 > 2, không giao); chạm tiếp tuyến b.
+%   trạm 2: (O;2,5), A(1.5,−2) trên đường tròn, d qua P(−0.5,−3.5), Q(3.5,−0.5) có vectơ chỉ phương (4;3) ⊥ OA(1,5;−2);
+%           m qua A và B(−2.5,0) (cát tuyến). Chạm tiếp tuyến tại A.
+%   trạm 3, 4: (O;3), M(5,0), tiếp điểm A(1.8,2.4), B(1.8,−2.4) (OA ⊥ MA vì 1,8·(−3,2) + 2,4·2,4 = 0; MA = MB = 4).
+% \hinhmau{dang-thuc} MA² = MO² − R² (trạm 4).
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời.
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới.
+% Mã bài: k9-b16 · phan: hinh-hoc
+% =====================================================================
+\chude{Vị trí tương đối của đường thẳng và đường tròn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xét vị trí đường thẳng và đường tròn}
+\muctieu{So sánh khoảng cách $d$ từ tâm đến đường thẳng với bán kính $R$.}
+\yccd{Mô tả được ba vị trí tương đối của đường thẳng và đường tròn (đường thẳng và đường tròn cắt nhau, đường thẳng và đường tròn tiếp xúc nhau, đường thẳng và đường tròn không giao nhau). Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau.}
+\cherry{Chào \ten!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),P(-3.5,1),Q(3.5,1),E(-3.5,-2),F(3.5,-2),G(3,-3),K(3,3); an=P,Q,E,F,G,K; tron=O,2; duong=PQ:a,EF:b,GK:c; thao=chon; dung=duong:EF; chon=duong}}
+\lamhinh{Chạm đường thẳng chỉ có một điểm chung với $(O)$!}{Chuẩn! $b$ tiếp xúc với $(O)$.}{Đường thẳng chỉ chạm sát đường tròn.}
+\nhac{duong:PQ}{Đường $a$ có hai điểm chung với $(O)$!}
+\nhac{duong:GK}{Đường $c$ không có điểm chung nào!}
+\tinhchat{Vị trí tương đối của đường thẳng và đường tròn}{Cho đường tròn $(O;R)$ và đường thẳng $a$; gọi $d$ là khoảng cách từ $O$ đến $a$. \\ $a$ và $(O)$ cắt nhau (có hai điểm chung) khi và chỉ khi $d<R$; \\ $a$ và $(O)$ tiếp xúc nhau (có một điểm chung) khi và chỉ khi $d=R$; \\ $a$ và $(O)$ không giao nhau (không có điểm chung) khi và chỉ khi $d>R$. \\ Đường thẳng tiếp xúc với đường tròn gọi là tiếp tuyến, điểm chung là tiếp điểm.}
+\begin{thu}{$R=5$ cm, $d=3$ cm. $a$ và $(O)$?}
+\dung{Cắt nhau}{$3<5$.}
+\sai{Tiếp xúc}{$d$ có bằng $R$ không?}
+\sai{Không giao nhau}{So sánh $3$ với $5$ xem!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ r = ngaunhien(3, 10)
+%@ d = ngaunhien(4, 15)
+%@ dieukien: d > r
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và đường thẳng $a$ cách $O$ một khoảng ${{d}}$ cm. Đường thẳng $a$ và đường tròn $(O)$
+\choice{\True không giao nhau}{cắt nhau \sai{So sánh khoảng cách $d$ với bán kính.}}{tiếp xúc nhau \sai{$d$ có bằng $R$ không?}}
+\loigiai{$d={{d}}>{{r}}=R$ nên $a$ và $(O)$ không giao nhau.}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 12)
+Đường thẳng $a$ cách tâm $O$ của đường tròn $(O;\,{{r}}\text{ cm})$ một khoảng ${{r}}$ cm. Đường thẳng $a$ và đường tròn $(O)$ có bao nhiêu điểm chung?
+\shortans{1}
+\saithuong{2}{So sánh $d$ với $R$: bằng nhau thì là vị trí nào?}
+\saithuong{0}{So sánh $d$ với $R$: bằng nhau thì là vị trí nào?}
+\loigiai{$d=R={{r}}$ cm nên $a$ tiếp xúc với $(O)$: có đúng $1$ điểm chung.}
+\end{exfb}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 12)
+Đường thẳng $a$ là tiếp tuyến của đường tròn $(O;\,{{r}}\text{ cm})$. Tính khoảng cách từ $O$ đến $a$ (đơn vị cm).
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Tiếp xúc nhau thì $d$ quan hệ thế nào với $R$?}
+\saithuong{0}{$a$ có đi qua tâm không?}
+\loigiai{$a$ tiếp xúc với $(O)$ nên $d=R={{r}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ d = ngaunhien(3, 12)
+Đường thẳng $a$ cách tâm $O$ một khoảng ${{d}}$ cm và cắt đường tròn $(O;R)$ tại hai điểm. Bán kính $R$ có thể bằng
+\choice{\True ${{d+1}}$ cm}{${{d}}$ cm \sai{$d=R$ thì có mấy điểm chung?}}{${{d-1}}$ cm \sai{Cắt nhau thì $R$ lớn hơn hay nhỏ hơn $d$?}}{${{d-2}}$ cm \sai{Cắt nhau thì $R$ lớn hơn hay nhỏ hơn $d$?}}
+\loigiai{Cắt nhau khi và chỉ khi $d<R$. Chỉ có ${{d+1}}>{{d}}$.}
+\end{ex}
+
+\begin{extf}
+%@ r = ngaunhien(3, 10)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và đường thẳng $a$, $d$ là khoảng cách từ $O$ đến $a$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nếu $d={{r-1}}$ cm thì $a$ và $(O)$ cắt nhau.}{Nếu $d={{r}}$ cm thì $a$ và $(O)$ có hai điểm chung.}{Nếu $d={{r+2}}$ cm thì $a$ là tiếp tuyến của $(O)$.}{\True Nếu $a$ đi qua $O$ thì $a$ cắt $(O)$ tại hai điểm.}
+\loigiai{$d<R$: cắt nhau (hai điểm chung). $d=R$: tiếp xúc (một điểm chung). $d>R$: không giao nhau. $a$ đi qua $O$ thì $d=0<R$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận biết tiếp tuyến}
+\muctieu{Đường thẳng qua một điểm của đường tròn, vuông góc với bán kính tại đó là tiếp tuyến.}
+\yccd{Mô tả được ba vị trí tương đối của đường thẳng và đường tròn (đường thẳng và đường tròn cắt nhau, đường thẳng và đường tròn tiếp xúc nhau, đường thẳng và đường tròn không giao nhau). Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(1.5,-2),B(-2.5,0),P(-0.5,-3.5),Q(3.5,-0.5); an=P,Q; tron=O,A; doan=OA; duong=PQ:d,AB:m; goc=OAQ:v; thao=chon; dung=duong:PQ; chon=duong}}
+\lamhinh{Chạm tiếp tuyến của $(O)$ tại $A$!}{Chuẩn! $d\perp OA$ tại $A$.}{Đường thẳng vuông góc với $OA$ tại $A$.}
+\nhac{duong:AB}{Đường $m$ còn cắt $(O)$ tại $B$!}
+\dinhly{Dấu hiệu nhận biết tiếp tuyến}{Nếu một đường thẳng đi qua một điểm của đường tròn và vuông góc với bán kính đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn.}
+\tinhchat{Tính chất của tiếp tuyến}{Nếu một đường thẳng là tiếp tuyến của một đường tròn thì nó vuông góc với bán kính đi qua tiếp điểm.}
+\begin{thu}{$A\in(O)$, đường thẳng $d$ qua $A$ và $d\perp OA$. Vậy $d$?}
+\dung{Là tiếp tuyến tại $A$}{Đúng dấu hiệu nhận biết.}
+\sai{Cắt $(O)$ tại hai điểm}{Khoảng cách từ $O$ đến $d$ bằng $OA=R$ mà!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Đường thẳng $a$ đi qua điểm $A$ nằm trên đường tròn $(O)$. Đường thẳng $a$ là tiếp tuyến của $(O)$ khi
+\choice{\True $a\perp OA$ tại $A$}{$a\parallel OA$ \sai{Đường thẳng qua $A$ song song với $OA$ thì trùng $OA$. Nó có qua tâm không?}}{$a$ đi qua $O$ \sai{Đường thẳng qua tâm cắt đường tròn tại mấy điểm?}}{$a$ cắt $(O)$ tại $A$ và một điểm $B$ khác $A$ \sai{Tiếp tuyến có mấy điểm chung với đường tròn?}}
+\loigiai{Theo dấu hiệu nhận biết: $a$ đi qua $A\in(O)$ và $a\perp OA$ tại $A$ thì $a$ là tiếp tuyến.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(20, 70)
+%@ dieukien: x != 45
+Cho đường tròn $(O)$, tiếp tuyến tại $A$ cắt một đường thẳng đi qua $O$ tại $M$. Biết $\widehat{AOM}={{x}}^\circ$. Tính $\widehat{AMO}$ (đơn vị độ).
+\shortans{{{90-x}}}
+\saithuong{{{180-x}}}{Tam giác $OAM$ có góc nào vuông?}
+\loigiai{Tiếp tuyến vuông góc với bán kính tại tiếp điểm nên $\widehat{OAM}=90^\circ$. Vậy $\widehat{AMO}=90^\circ-{{x}}^\circ={{90-x}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 2)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 32
+Điểm $A$ nằm trên đường tròn $(O;\,{{p}}\text{ cm})$, điểm $M$ thỏa mãn $AM={{q}}$ cm, $OM={{h}}$ cm. Đường thẳng $MA$ có là tiếp tuyến của $(O)$ không?
+\choice{\True Có, vì $OA^2+AM^2=OM^2$ nên $MA\perp OA$ tại $A$}{Không, vì $AM\ne OA$ \sai{Dấu hiệu tiếp tuyến cần $AM=OA$ hay cần góc vuông?}}{Có, vì $M$ nằm ngoài $(O)$ \sai{Mọi đường thẳng qua một điểm ngoài đường tròn đều là tiếp tuyến sao?}}{Không đủ dữ kiện để kết luận \sai{Thử kiểm tra định lí Pythagore đảo cho tam giác $OAM$.}}
+\loigiai{${{p}}^2+{{q}}^2={{p*p+q*q}}={{h}}^2$ nên tam giác $OAM$ vuông tại $A$ (định lí Pythagore đảo). $MA$ đi qua $A\in(O)$ và vuông góc với $OA$ nên là tiếp tuyến.}
+\end{ex}
+
+\begin{ex}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 31
+Điểm $A$ nằm trên đường tròn $(O;\,{{p}}\text{ cm})$, điểm $M$ thỏa mãn $AM={{q}}$ cm, $OM={{h+1}}$ cm. Đường thẳng $MA$ có là tiếp tuyến của $(O)$ không?
+\choice{\True Không, vì $OA^2+AM^2\ne OM^2$ nên góc $OAM$ không vuông}{Có, vì $A$ nằm trên $(O)$ \sai{Đường thẳng qua một điểm của đường tròn đã chắc là tiếp tuyến chưa?}}{Có, vì $M$ nằm ngoài $(O)$ \sai{Cần góc nào bằng $90^\circ$?}}
+\loigiai{${{p}}^2+{{q}}^2={{p*p+q*q}}\ne{{(h+1)*(h+1)}}={{h+1}}^2$ nên góc $OAM$ không vuông. Tiếp tuyến tại $A$ phải vuông góc với $OA$, nên $MA$ không phải tiếp tuyến.}
+\end{ex}
+
+\begin{extf}
+%@ r = ngaunhien(2, 9)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$, điểm $A$ trên đường tròn và đường thẳng $d$ là tiếp tuyến tại $A$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $d\perp OA$.}{$d$ có hai điểm chung với $(O)$.}{\True Khoảng cách từ $O$ đến $d$ bằng ${{r}}$ cm.}{Mọi đường thẳng đi qua $A$ đều là tiếp tuyến của $(O)$.}
+\loigiai{Tiếp tuyến vuông góc với bán kính tại tiếp điểm, nên khoảng cách từ $O$ đến $d$ là $OA={{r}}$ cm và $d$ chỉ có một điểm chung với $(O)$. Qua $A$ chỉ có một tiếp tuyến; các đường thẳng khác qua $A$ cắt $(O)$ tại hai điểm.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất hai tiếp tuyến cắt nhau}
+\muctieu{Từ hai tiếp tuyến cắt nhau tại $M$: $MA=MB$, $MO$ là tia phân giác.}
+\yccd{Mô tả được ba vị trí tương đối của đường thẳng và đường tròn (đường thẳng và đường tròn cắt nhau, đường thẳng và đường tròn tiếp xúc nhau, đường thẳng và đường tròn không giao nhau). Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau.}
+\cherry{$MA$, $MB$ là hai tiếp tuyến của $(O)$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(1.8,2.4),B(1.8,-2.4),M(5,0); tron=O,A; doan=OA,OB,MA,MB,OM; goc=OAM:v,OBM:v,AMO:1,BMO:0,AOM:0; thao=chon; dung=goc:BMO; chon=goc}}
+\lamhinh{Chạm góc bằng $\widehat{AMO}$!}{Chuẩn! $MO$ là tia phân giác của góc $AMB$.}{Cùng đỉnh $M$, phía bên kia $MO$.}
+\nhac{goc:AOM}{Đỉnh $O$ rồi! Góc cần tìm có đỉnh $M$.}
+\nhac{goc:OAM}{Đó là góc vuông tại tiếp điểm!}
+\nhac{goc:OBM}{Đó là góc vuông tại tiếp điểm!}
+\dinhly{Hai tiếp tuyến cắt nhau}{Nếu hai tiếp tuyến của một đường tròn cắt nhau tại một điểm thì: \\ điểm đó cách đều hai tiếp điểm; \\ tia kẻ từ điểm đó đi qua tâm là tia phân giác của góc tạo bởi hai tiếp tuyến; \\ tia kẻ từ tâm đi qua điểm đó là tia phân giác của góc tạo bởi hai bán kính đi qua các tiếp điểm. \\ Với hình trên: $MA=MB$, $\widehat{AMO}=\widehat{BMO}$, $\widehat{AOM}=\widehat{BOM}$.}
+\begin{thu}{$MA=7$ cm. $MB=\;?$}
+\dung{$7$ cm}{Hai đoạn tiếp tuyến bằng nhau.}
+\sai{$14$ cm}{$M$ cách đều hai tiếp điểm mà!}
+\sai{Chưa đủ dữ kiện}{Nhớ lại tính chất hai tiếp tuyến cắt nhau!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 20)
+Hai tiếp tuyến tại $A$ và $B$ của đường tròn $(O)$ cắt nhau tại $M$, $MA={{a}}$ cm. Tính $MB$ (đơn vị cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Điểm $M$ cách hai tiếp điểm thế nào?}
+\loigiai{Theo tính chất hai tiếp tuyến cắt nhau: $MB=MA={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ x = ngaunhien(15, 40)
+%@ dieukien: x != 30
+Hai tiếp tuyến tại $A$ và $B$ của đường tròn $(O)$ cắt nhau tại $M$, $\widehat{AMB}={{2*x}}^\circ$. Số đo góc $AMO$ là
+\choice{\True ${{x}}^\circ$}{${{2*x}}^\circ$ \sai{Tia $MO$ chia góc $AMB$ thế nào?}}{${{90-x}}^\circ$ \sai{Đó là góc nào trong tam giác vuông $OAM$?}}{${{90-2*x}}^\circ$ \sai{$MO$ là gì của góc $AMB$?}}
+\loigiai{$MO$ là tia phân giác của góc $AMB$ nên $\widehat{AMO}=\dfrac{{{2*x}}^\circ}{2}={{x}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(30, 100)
+%@ dieukien: m != 90 && m % 2 == 0
+Hai tiếp tuyến tại $A$ và $B$ của đường tròn $(O)$ cắt nhau tại $M$, $\widehat{AMB}={{m}}^\circ$. Tính $\widehat{AOB}$ (đơn vị độ).
+\shortans{{{180-m}}}
+\saithuong{{{m}}}{Tứ giác $OAMB$ có hai góc vuông nào? Tổng bốn góc bằng bao nhiêu?}
+\saithuong{{{360-m}}}{Đã trừ hai góc vuông ở $A$ và $B$ chưa?}
+\loigiai{$\widehat{OAM}=\widehat{OBM}=90^\circ$. Tổng bốn góc của tứ giác $OAMB$ là $360^\circ$, nên $\widehat{AOB}=360^\circ-90^\circ-90^\circ-{{m}}^\circ={{180-m}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ y = ngaunhien(40, 75)
+%@ dieukien: y != 45 && y != 60
+Hai tiếp tuyến tại $A$ và $B$ của đường tròn $(O)$ cắt nhau tại $M$, $\widehat{AOM}={{y}}^\circ$. Tính $\widehat{AMB}$ (đơn vị độ).
+\shortans{{{180-2*y}}}
+\saithuong{{{90-y}}}{Đó mới là góc $AMO$. Góc $AMB$ gấp mấy lần?}
+\loigiai{Tam giác $OAM$ vuông tại $A$: $\widehat{AMO}=90^\circ-{{y}}^\circ={{90-y}}^\circ$. $MO$ là tia phân giác nên $\widehat{AMB}=2\cdot{{90-y}}^\circ={{180-2*y}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 15)
+Hai tiếp tuyến tại $A$ và $B$ của đường tròn $(O)$ cắt nhau tại $M$, $MA={{a}}$ cm. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $MB={{a}}$ cm.}{\True $OM$ là tia phân giác của góc $AOB$.}{$MO={{a}}$ cm.}{$MO\perp OA$.}
+\loigiai{$MA=MB={{a}}$ cm; tia $OM$ là tia phân giác của góc $AOB$. Tam giác $OAM$ vuông tại $A$ nên $MO$ là cạnh huyền: $MO>MA={{a}}$ cm; tam giác đó đã có góc vuông tại $A$ nên góc $AOM$ không vuông, tức $MO$ không vuông góc với $OA$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính độ dài đoạn tiếp tuyến}
+\muctieu{Tính $MA$ bằng định lí Pythagore trong tam giác $OAM$ vuông tại $A$.}
+\yccd{Mô tả được ba vị trí tương đối của đường thẳng và đường tròn (đường thẳng và đường tròn cắt nhau, đường thẳng và đường tròn tiếp xúc nhau, đường thẳng và đường tròn không giao nhau). Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(1.8,2.4),M(5,0); tron=O,A; doan=OA,MA,OM; goc=OAM:v; thao=chon; dung=OM; chon=doan}}
+\lamhinh{Chạm cạnh huyền của tam giác $OAM$!}{Chuẩn! $OM$ đối diện góc vuông $A$.}{Cạnh đối diện góc vuông.}
+\nhac{MA}{$MA$ là cạnh góc vuông!}
+\nhac{OA}{$OA$ là bán kính, một cạnh góc vuông!}
+\congthuc{Độ dài đoạn tiếp tuyến}{Nếu $MA$ là tiếp tuyến của đường tròn $(O;R)$ tại $A$ thì tam giác $OAM$ vuông tại $A$, nên \[MA^2=MO^2-R^2.\]}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=MA^2 = MO^2 - R^2; dong2=MA^2 = 5^2 - 3^2 = 16; dong3=MA = 4; mui1=MO = 5, R = 3}}
+\begin{thu}{$R=6$ cm, $MO=10$ cm. $MA=\;?$}
+\dung{$8$ cm}{$10^2-6^2=64$.}
+\sai{$4$ cm}{Trừ bình phương, không trừ độ dài!}
+\sai{$2\sqrt{34}$ cm}{$MO$ là cạnh huyền: trừ, không cộng!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 3)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 32
+Từ điểm $M$ cách tâm $O$ của đường tròn $(O;\,{{p}}\text{ cm})$ một khoảng ${{h}}$ cm, kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Tính $MA$ (đơn vị cm).
+\shortans{{{q}}}
+\saithuong{{{h-p}}}{Định lí Pythagore: trừ các bình phương, không trừ độ dài.}
+\loigiai{Tam giác $OAM$ vuông tại $A$: $MA^2=MO^2-OA^2={{h*h}}-{{p*p}}={{q*q}}$, nên $MA={{q}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 3)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 32
+$MA$ là tiếp tuyến của đường tròn $(O;\,{{p}}\text{ cm})$ tại $A$, $MA={{q}}$ cm. Tính $MO$ (đơn vị cm).
+\shortans{{{h}}}
+\saithuong{{{p+q}}}{$MO$ là cạnh huyền của tam giác vuông nào? Dùng định lí Pythagore.}
+\loigiai{Tam giác $OAM$ vuông tại $A$: $MO^2=OA^2+MA^2={{p*p}}+{{q*q}}={{h*h}}$, nên $MO={{h}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ k = ngaunhien(1, 3)
+%@ p = k*(m*m - n*n)
+%@ q = k*2*m*n
+%@ h = k*(m*m + n*n)
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+%@ dieukien: h < 32
+Từ điểm $M$ nằm ngoài đường tròn $(O)$ kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm) với $MA={{q}}$ cm, $MO={{h}}$ cm. Tính bán kính của đường tròn (đơn vị cm).
+\shortans{{{p}}}
+\saithuong{{{h-q}}}{Định lí Pythagore: trừ các bình phương, không trừ độ dài.}
+\loigiai{$R^2=OA^2=MO^2-MA^2={{h*h}}-{{q*q}}={{p*p}}$, nên $R={{p}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ r = ngaunhien(2, 9)
+%@ d = ngaunhien(4, 12)
+%@ n = d*d - r*r
+%@ dieukien: d > r + 1 && n % 4 != 0 && n % 9 != 0 && n % 25 != 0 && n % 49 != 0 && n % 121 != 0
+Từ điểm $M$ cách tâm $O$ của đường tròn $(O;\,{{r}}\text{ cm})$ một khoảng ${{d}}$ cm, kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Độ dài $MA$ là
+\choice{\True $\sqrt{ {{n}} }$ cm}{$\sqrt{ {{d*d+r*r}} }$ cm \sai{$MO$ là cạnh huyền: cộng hay trừ các bình phương?}}{${{d-r}}$ cm \sai{Định lí Pythagore dùng bình phương độ dài.}}{${{d+r}}$ cm \sai{Cạnh góc vuông có dài hơn cạnh huyền $MO$ được không?}}
+\loigiai{$MA^2=MO^2-R^2={{d*d}}-{{r*r}}={{n}}$, nên $MA=\sqrt{ {{n}} }$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ p = m*m - n*n
+%@ q = 2*m*n
+%@ h = m*m + n*n
+%@ dieukien: m > n && ucln(m, n) == 1 && (m - n) % 2 == 1
+Từ điểm $M$ kẻ hai tiếp tuyến $MA$, $MB$ tới đường tròn $(O;\,{{p}}\text{ cm})$ ($A$, $B$ là tiếp điểm), $MO={{h}}$ cm. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $MA={{q}}$ cm.}{\True $MA+MB={{2*q}}$ cm.}{$MA={{h-p}}$ cm.}{Tam giác $OAM$ vuông tại $O$.}
+\loigiai{Tam giác $OAM$ vuông tại $A$ (không phải tại $O$): $MA^2={{h*h}}-{{p*p}}={{q*q}}$, $MA={{q}}$ cm; $MB=MA$ nên $MA+MB={{2*q}}$ cm.}
+\end{extf}
+\end{tram}

@@ -1,0 +1,215 @@
+% =====================================================================
+% Toán 9 · Bài 17 (KNTT): Vị trí tương đối của hai đường tròn.
+% 3 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{hinh-hoc}, tọa độ tính đúng:
+%   trạm 1: (O;2,5) và (O';2√2) với O'(3.5,0), hai giao điểm A(1.5,2), B(1.5,−2) (OA = 2,5; O'A = √8);
+%           C(−2.5,0) chỉ thuộc (O), D(6.3284,0) chỉ thuộc (O'). Chạm các điểm chung.
+%   trạm 3: tiếp xúc ngoài (O;2), (O';1,5), O'(3.5,0), tiếp điểm T(2,0): chạm tiếp điểm;
+%           tiếp xúc trong (O;3), (O';1,5), O'(1.5,0), tiếp điểm T(3,0): hình xem.
+%   trạm 2: \hinhmau{phan-loai} xếp hệ thức giữa d, R, r vào ô số điểm chung.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời. Quy ước như SGK: R > r.
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới.
+% Mã bài: k9-b17 · phan: hinh-hoc
+% =====================================================================
+\chude{Vị trí tương đối của hai đường tròn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xét vị trí hai đường tròn}
+\muctieu{So sánh đoạn nối tâm $d$ với $R+r$ và $R-r$ để biết vị trí hai đường tròn.}
+\yccd{Mô tả được ba vị trí tương đối của hai đường tròn (hai đường tròn cắt nhau, hai đường tròn tiếp xúc nhau, hai đường tròn không giao nhau).}
+\cherry{Chào \ten!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(3.5,0),A(1.5,2),B(1.5,-2),C(-2.5,0),D(6.3284,0); tron=O,C; tron=O',A; doan=OO'; thao=chon; dung=A,B; chon=diem}}
+\lamhinh{Chạm các điểm chung của hai đường tròn!}{Chuẩn! Hai đường tròn cắt nhau tại $A$, $B$.}{Điểm nằm trên cả hai đường tròn.}
+\nhac{C}{$C$ chỉ nằm trên $(O)$!}
+\nhac{D}{$D$ chỉ nằm trên $(O')$!}
+\nhac{O}{Đó là tâm $O$!}
+\nhac{O'}{Đó là tâm $O'$!}
+\tinhchat{Vị trí tương đối của hai đường tròn}{Cho hai đường tròn $(O;R)$ và $(O';r)$ với $R>r$, $d=OO'$. \\ Cắt nhau (hai điểm chung) khi và chỉ khi $R-r<d<R+r$. \\ Tiếp xúc ngoài (một điểm chung) khi và chỉ khi $d=R+r$; tiếp xúc trong (một điểm chung) khi và chỉ khi $d=R-r$. \\ Ở ngoài nhau (không có điểm chung) khi và chỉ khi $d>R+r$; $(O)$ đựng $(O')$ (không có điểm chung) khi và chỉ khi $d<R-r$.}
+\begin{thu}{$R=5$, $r=3$, $d=6$. Hai đường tròn?}
+\dung{Cắt nhau}{$5-3<6<5+3$.}
+\sai{Ở ngoài nhau}{So sánh $d$ với $R+r=8$!}
+\sai{Tiếp xúc ngoài}{$d$ có bằng $R+r$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ R = ngaunhien(4, 10)
+%@ r = ngaunhien(2, 8)
+%@ d = ngaunhien(2, 17)
+%@ dieukien: R > r && d > R - r && d < R + r
+Cho hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ với $OO'={{d}}$ cm. Hai đường tròn
+\choice{\True cắt nhau}{tiếp xúc ngoài \sai{$d$ có bằng $R+r$ không?}}{tiếp xúc trong \sai{$d$ có bằng $R-r$ không?}}{ở ngoài nhau \sai{So sánh $d$ với $R+r$.}}
+\loigiai{$R-r={{R-r}}<{{d}}<{{R+r}}=R+r$ nên hai đường tròn cắt nhau.}
+\end{ex}
+
+\begin{ex}
+%@ R = ngaunhien(3, 10)
+%@ r = ngaunhien(1, 8)
+%@ dieukien: R > r
+Cho hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ với $OO'={{R+r}}$ cm. Hai đường tròn
+\choice{\True tiếp xúc ngoài}{cắt nhau \sai{$d$ nằm giữa $R-r$ và $R+r$, hay bằng một trong hai số đó?}}{tiếp xúc trong \sai{So sánh $d$ với $R-r$ và $R+r$.}}{ở ngoài nhau \sai{$d$ lớn hơn hay bằng $R+r$?}}
+\loigiai{$d={{R+r}}={{R}}+{{r}}=R+r$ nên hai đường tròn tiếp xúc ngoài.}
+\end{ex}
+
+\begin{ex}
+%@ R = ngaunhien(4, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R - r >= 2
+Cho hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ với $OO'={{R-r}}$ cm. Hai đường tròn
+\choice{\True tiếp xúc trong}{tiếp xúc ngoài \sai{$d$ bằng $R+r$ hay bằng $R-r$?}}{cắt nhau \sai{$d$ có nằm giữa hai số $R-r$ và $R+r$ không?}}{đựng nhau \sai{$d$ nhỏ hơn hay bằng $R-r$?}}
+\loigiai{$d={{R-r}}={{R}}-{{r}}=R-r$ nên hai đường tròn tiếp xúc trong.}
+\end{ex}
+
+\begin{ex}
+%@ R = ngaunhien(5, 12)
+%@ r = ngaunhien(1, 6)
+%@ d = ngaunhien(1, 6)
+%@ dieukien: d < R - r
+Cho hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ với $OO'={{d}}$ cm. Khẳng định nào đúng?
+\choice{\True $(O)$ đựng $(O')$, không có điểm chung}{Hai đường tròn cắt nhau \sai{So sánh $d$ với $R-r$.}}{Hai đường tròn tiếp xúc trong \sai{$d$ có bằng $R-r$ không?}}{Hai đường tròn ở ngoài nhau \sai{$d$ có lớn hơn $R+r$ không?}}
+\loigiai{$d={{d}}<{{R-r}}=R-r$ nên $(O)$ đựng $(O')$: hai đường tròn không có điểm chung.}
+\end{ex}
+
+\begin{extf}
+%@ R = ngaunhien(5, 10)
+%@ r = ngaunhien(2, 4)
+Cho hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$, $d=OO'$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nếu $d={{R+r+1}}$ cm thì hai đường tròn ở ngoài nhau.}{Nếu $d={{R}}$ cm thì hai đường tròn tiếp xúc trong.}{\True Nếu $d={{R+r}}$ cm thì hai đường tròn tiếp xúc ngoài.}{Nếu $d={{R-r}}$ cm thì hai đường tròn cắt nhau.}
+\loigiai{$R+r={{R+r}}$, $R-r={{R-r}}$. $d={{R+r+1}}>R+r$: ở ngoài nhau. $d={{R}}$ nằm giữa ${{R-r}}$ và ${{R+r}}$: cắt nhau. $d=R+r$: tiếp xúc ngoài. $d=R-r$: tiếp xúc trong.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đếm điểm chung}
+\muctieu{Biết số điểm chung: cắt nhau $2$, tiếp xúc $1$, không giao nhau $0$.}
+\yccd{Mô tả được ba vị trí tương đối của hai đường tròn (hai đường tròn cắt nhau, hai đường tròn tiếp xúc nhau, hai đường tròn không giao nhau).}
+\cherry{Xếp mỗi hệ thức vào đúng số điểm chung!}
+\hinhrieng{\hinhmau{phan-loai}{o=2 điểm chung: R-r<d<R+r; o=1 điểm chung: d=R+r, d=R-r; o=0 điểm chung: d>R+r, d<R-r}}
+\lamhinh{Kéo mỗi thẻ vào đúng ô!}{Chuẩn!}{So sánh $d$ với $R+r$ và $R-r$.}
+\nhac{d=R-r}{Tiếp xúc trong: vẫn có một điểm chung!}
+\nhac{d<R-r}{Đường tròn nhỏ nằm hẳn bên trong!}
+\nhac{d>R+r}{Hai đường tròn ở xa nhau!}
+\tinhchat{Số điểm chung của hai đường tròn}{Hai đường tròn phân biệt có nhiều nhất hai điểm chung. \\ Cắt nhau: có đúng hai điểm chung. \\ Tiếp xúc (ngoài hoặc trong): có đúng một điểm chung. \\ Không giao nhau (ở ngoài nhau hoặc đựng nhau): không có điểm chung.}
+\begin{thu}{Hai đường tròn tiếp xúc trong có mấy điểm chung?}
+\dung{$1$}{Tiếp xúc: đúng một điểm chung.}
+\sai{$0$}{Hai đường tròn chạm nhau tại tiếp điểm mà!}
+\sai{$2$}{Đó là cắt nhau!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ R = ngaunhien(4, 10)
+%@ r = ngaunhien(2, 8)
+%@ d = ngaunhien(2, 17)
+%@ dieukien: R > r && d > R - r && d < R + r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ có $OO'={{d}}$ cm. Hai đường tròn có bao nhiêu điểm chung?
+\shortans{2}
+\saithuong{1}{So sánh $d$ với $R+r$ và $R-r$: $d$ có bằng số nào không?}
+\saithuong{0}{So sánh $d$ với $R+r$ và $R-r$.}
+\loigiai{${{R-r}}<{{d}}<{{R+r}}$ nên hai đường tròn cắt nhau: có $2$ điểm chung.}
+\end{exfb}
+
+\begin{exfb}
+%@ R = ngaunhien(3, 10)
+%@ r = ngaunhien(1, 8)
+%@ dieukien: R > r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ có $OO'={{R+r}}$ cm. Hai đường tròn có bao nhiêu điểm chung?
+\shortans{1}
+\saithuong{2}{$d$ có nhỏ hơn $R+r$ không?}
+\saithuong{0}{$d$ có lớn hơn $R+r$ không?}
+\loigiai{$d=R+r$ nên hai đường tròn tiếp xúc ngoài: có $1$ điểm chung.}
+\end{exfb}
+
+\begin{exfb}
+%@ R = ngaunhien(2, 8)
+%@ r = ngaunhien(1, 6)
+%@ d = ngaunhien(4, 20)
+%@ dieukien: R > r && d > R + r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ có $OO'={{d}}$ cm. Hai đường tròn có bao nhiêu điểm chung?
+\shortans{0}
+\saithuong{2}{So sánh $d$ với $R+r$.}
+\saithuong{1}{$d$ có bằng $R+r$ không?}
+\loigiai{$d={{d}}>{{R+r}}=R+r$ nên hai đường tròn ở ngoài nhau: không có điểm chung.}
+\end{exfb}
+
+\begin{ex}
+Hai đường tròn phân biệt có thể có nhiều nhất bao nhiêu điểm chung?
+\choice{\True $2$}{$3$ \sai{Qua ba điểm không thẳng hàng có mấy đường tròn?}}{$1$ \sai{Hai đường tròn cắt nhau có mấy điểm chung?}}{Vô số \sai{Hai đường tròn có vô số điểm chung thì có còn phân biệt không?}}
+\loigiai{Hai đường tròn phân biệt có nhiều nhất $2$ điểm chung (khi cắt nhau).}
+\end{ex}
+
+\begin{extf}
+%@ R = ngaunhien(5, 10)
+%@ r = ngaunhien(2, 4)
+Cho hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nếu $OO'={{R-r}}$ cm thì hai đường tròn có đúng một điểm chung.}{Nếu $OO'={{R+r+2}}$ cm thì hai đường tròn có hai điểm chung.}{\True Nếu $OO'={{R}}$ cm thì hai đường tròn có hai điểm chung.}{Nếu hai đường tròn không có điểm chung thì chúng ở ngoài nhau.}
+\loigiai{$OO'=R-r$: tiếp xúc trong, một điểm chung. $OO'>R+r$: ở ngoài nhau, không có điểm chung. $R-r<{{R}}<R+r$: cắt nhau, hai điểm chung. Không có điểm chung còn có thể là đựng nhau.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm đoạn nối tâm}
+\muctieu{Tính $OO'$ khi hai đường tròn tiếp xúc: $R+r$ hoặc $R-r$.}
+\yccd{Mô tả được ba vị trí tương đối của hai đường tròn (hai đường tròn cắt nhau, hai đường tròn tiếp xúc nhau, hai đường tròn không giao nhau).}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(3.5,0),T(2,0); tron=O,T; tron=O',T; doan=OO'; thao=chon; dung=T; chon=diem}}
+\lamhinh{Chạm tiếp điểm!}{Chuẩn! $T$ nằm trên đoạn nối tâm.}{Điểm chung duy nhất của hai đường tròn.}
+\nhac{O}{Đó là tâm $O$!}
+\nhac{O'}{Đó là tâm $O'$!}
+\cherry{Còn đây là tiếp xúc trong:}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(1.5,0),T(3,0); tron=O,T; tron=O',T; doan=OT}}
+\tinhchat{Đoạn nối tâm của hai đường tròn tiếp xúc}{Nếu hai đường tròn tiếp xúc thì tiếp điểm nằm trên đường nối tâm. \\ Hai đường tròn $(O;R)$ và $(O';r)$ tiếp xúc ngoài thì $OO'=R+r$; \\ tiếp xúc trong ($R>r$) thì $OO'=R-r$.}
+\begin{thu}{$R=5$, $r=2$, tiếp xúc ngoài. $OO'=\;?$}
+\dung{$7$}{$OO'=R+r$.}
+\sai{$3$}{Đó là khi tiếp xúc trong!}
+\sai{$10$}{$OO'=OT+TO'$, mỗi đoạn là một bán kính.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ R = ngaunhien(3, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R > r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ tiếp xúc ngoài. Tính $OO'$ (đơn vị cm).
+\shortans{{{R+r}}}
+\saithuong{{{R-r}}}{Tiếp xúc ngoài: tiếp điểm nằm giữa $O$ và $O'$.}
+\loigiai{Tiếp xúc ngoài: $OO'=R+r={{R}}+{{r}}={{R+r}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ R = ngaunhien(4, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R > r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ tiếp xúc trong. Tính $OO'$ (đơn vị cm).
+\shortans{{{R-r}}}
+\saithuong{{{R+r}}}{Tiếp xúc trong: tâm $O'$ nằm giữa $O$ và tiếp điểm.}
+\loigiai{Tiếp xúc trong: $OO'=R-r={{R}}-{{r}}={{R-r}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ R = ngaunhien(3, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R > r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';r)$ tiếp xúc ngoài, $OO'={{R+r}}$ cm. Tính bán kính $r$ (đơn vị cm).
+\shortans{{{r}}}
+\saithuong{{{2*R+r}}}{Tiếp xúc ngoài: $OO'=R+r$. Từ đó $r$ bằng gì?}
+\loigiai{$OO'=R+r$ nên $r=OO'-R={{R+r}}-{{R}}={{r}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ R = ngaunhien(4, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R - r >= 2
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ tiếp xúc nhau, $OO'={{R-r}}$ cm. Khẳng định nào đúng?
+\choice{\True Hai đường tròn tiếp xúc trong}{Hai đường tròn tiếp xúc ngoài \sai{Tiếp xúc ngoài thì $OO'$ bằng gì? So sánh với ${{R-r}}$.}}{Không có hai đường tròn như vậy \sai{Thử so sánh $OO'$ với $R-r$.}}
+\loigiai{$OO'={{R-r}}=R-r$ nên hai đường tròn tiếp xúc trong.}
+\end{ex}
+
+\begin{extf}
+%@ R = ngaunhien(3, 10)
+%@ r = ngaunhien(1, 8)
+%@ dieukien: R > r
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ tiếp xúc ngoài tại $T$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $OO'={{R+r}}$ cm.}{\True Tiếp điểm $T$ nằm trên đoạn $OO'$.}{$OT={{r}}$ cm.}{\True $O'T={{r}}$ cm.}
+\loigiai{$T$ nằm trên cả hai đường tròn: $OT=R={{R}}$ cm, $O'T=r={{r}}$ cm. Tiếp xúc ngoài: $T$ nằm giữa $O$, $O'$ và $OO'={{R}}+{{r}}={{R+r}}$ cm.}
+\end{extf}
+\end{tram}

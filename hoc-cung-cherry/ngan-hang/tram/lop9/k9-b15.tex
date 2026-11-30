@@ -1,0 +1,253 @@
+% =====================================================================
+% Toán 9 · Bài 15 (KNTT): Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{hinh-hoc} đường tròn tron=O,3 với A(3,0), B(1.5,2.5981) (góc ở tâm 60°) ở trạm 1, 2;
+%       hai đường tròn đồng tâm tron=O,3 và tron=O,1.8 (chạm bán kính đường tròn nhỏ) ở trạm 3;
+%       bánh xe tron=O,2.5 có đường kính AB ở trạm 4. \hinhmau{dang-thuc} cho công thức l, S (trạm 1, 2).
+% HÌNH: cần tô hình quạt tròn OAB (trạm 2) và tô hình vành khuyên (trạm 3); to= hiện chỉ tô đa giác.
+% HÌNH: cần tô đậm cung nhỏ AB (trạm 1).
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời. Câu "lấy π ≈ 3,14" chọn số để kết quả là số thập phân hữu hạn.
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới.
+% Mã bài: k9-b15 · phan: hinh-hoc
+% =====================================================================
+\chude{Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính độ dài cung tròn}
+\muctieu{Tính độ dài cung $n^\circ$ bằng công thức $l=\dfrac{\pi Rn}{180}$.}
+\yccd{Tính được độ dài cung tròn, diện tích hình quạt tròn, diện tích hình vành khuyên (hình giới hạn bởi hai đường tròn đồng tâm). Giải quyết được một số vấn đề thực tiễn gắn với đường tròn (ví dụ: một số bài toán liên quan đến chuyển động tròn trong Vật lí; tính được diện tích một số hình phẳng có thể đưa về những hình phẳng gắn với hình tròn, chẳng hạn hình viên phân,...).}
+\cherry{Chào \ten! Cung $60^\circ$ là $\dfrac{60}{360}$ đường tròn.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(1.5,2.5981); tron=O,3; doan=OA,OB; goc=AOB:1:60}}
+\congthuc{Độ dài cung tròn}{Trên đường tròn bán kính $R$, độ dài $l$ của một cung có số đo $n^\circ$ là \[l=\frac{\pi Rn}{180}.\] Độ dài cả đường tròn (chu vi) là $C=2\pi R$.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=l = \frac{\pi Rn}{180}; dong2=l = \frac{\pi \cdot 3 \cdot 60}{180}; mui1=R = 3, n = 60}}
+\begin{thu}{$R=3$ cm, cung $60^\circ$. $l=\;?$}
+\dung{$\pi$ cm}{$\dfrac{\pi\cdot 3\cdot 60}{180}=\pi$.}
+\sai{$3\pi$ cm}{Đó là nửa đường tròn!}
+\sai{$\dfrac{3\pi}{2}$ cm}{Chia cho $180$, không chia cho $120$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ R = chon(3, 5, 6, 8, 9, 10, 12)
+%@ n = chon(30, 45, 60, 90, 120)
+%@ dieukien: R*n != 180 && R*n != 360 && R*n != 90 && R*R*n != 360
+Độ dài cung ${{n}}^\circ$ của đường tròn bán kính ${{R}}$ cm là
+\choice{\True ${{ps(R*n, 180)}}\pi$ cm}{${{ps(R*n, 360)}}\pi$ cm \sai{Công thức chia cho $180$ hay $360$?}}{${{ps(R*R*n, 360)}}\pi$ cm \sai{Đó là công thức tính gì? Độ dài cung dùng $R$ hay $R^2$?}}{${{ps(R*n, 90)}}\pi$ cm \sai{Công thức chia cho $180$ hay $90$?}}
+\loigiai{$l=\dfrac{\pi\cdot{{R}}\cdot{{n}}}{180}={{ps(R*n, 180)}}\pi$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ R = ngaunhien(2, 15)
+%@ n = chon(30, 60, 90, 120, 150)
+%@ dieukien: (R*n) % 180 == 0 && R*n != 180
+Tính độ dài cung ${{n}}^\circ$ của đường tròn bán kính ${{R}}$ cm, lấy $\pi\approx 3{,}14$ (đơn vị cm).
+\shortans{{{3.14*R*n/180}}}
+\saithuong{{{3.14*R*n/360}}}{Công thức chia cho $180$ hay $360$?}
+\loigiai{$l=\dfrac{\pi\cdot{{R}}\cdot{{n}}}{180}={{R*n/180}}\pi\approx{{R*n/180}}\cdot 3{,}14={{3.14*R*n/180}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 12)
+%@ n = chon(30, 45, 60, 90, 120, 150)
+%@ dieukien: r*n != 180
+Trên đường tròn bán kính ${{r}}$ cm, một cung có độ dài ${{ps(r*n, 180)}}\pi$ cm. Tính số đo của cung đó (đơn vị độ).
+\shortans{{{n}}}
+\saithuong{{{n/2}}}{Từ $l=\dfrac{\pi Rn}{180}$, suy ra $n$ bằng biểu thức nào?}
+\loigiai{$n=\dfrac{180\,l}{\pi R}=\dfrac{180\cdot {{ps(r*n, 180)}}}{{{r}}}={{n}}$. Cung có số đo ${{n}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ R = ngaunhien(3, 12)
+%@ dieukien: R != 4 && R != 3
+Trên đường tròn bán kính ${{R}}$ cm, mỗi ý sau đúng hay sai?
+\choiceTF{\True Cung $180^\circ$ dài ${{R}}\pi$ cm.}{\True Cung $120^\circ$ dài ${{ps(2*R, 3)}}\pi$ cm.}{Cung $60^\circ$ dài ${{60*R}}\pi$ cm.}{Cung $90^\circ$ dài ${{ps(R, 4)}}\pi$ cm.}
+\loigiai{$l=\dfrac{\pi Rn}{180}$: cung $180^\circ$ dài ${{R}}\pi$; cung $120^\circ$ dài ${{ps(2*R, 3)}}\pi$; cung $60^\circ$ dài ${{ps(R, 3)}}\pi$; cung $90^\circ$ dài ${{ps(R, 2)}}\pi$ (cm).}
+\end{extf}
+
+\begin{ex}
+Hai cung cùng có số đo $60^\circ$, cung thứ nhất trên đường tròn bán kính $2$ cm, cung thứ hai trên đường tròn bán kính $5$ cm. Khẳng định nào đúng?
+\choice{\True Cung thứ hai dài hơn}{Hai cung dài bằng nhau \sai{Độ dài cung còn phụ thuộc vào đại lượng nào ngoài số đo?}}{Cung thứ nhất dài hơn \sai{Với cùng $n$, $R$ lớn thì $l$ thế nào?}}
+\loigiai{Cung thứ nhất dài $\dfrac{2\pi}{3}$ cm, cung thứ hai dài $\dfrac{5\pi}{3}$ cm. Cùng số đo thì cung trên đường tròn lớn hơn dài hơn.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính diện tích hình quạt tròn}
+\muctieu{Tính diện tích hình quạt bằng $S=\dfrac{\pi R^2n}{360}$ hoặc $S=\dfrac{lR}{2}$.}
+\yccd{Tính được độ dài cung tròn, diện tích hình quạt tròn, diện tích hình vành khuyên (hình giới hạn bởi hai đường tròn đồng tâm). Giải quyết được một số vấn đề thực tiễn gắn với đường tròn (ví dụ: một số bài toán liên quan đến chuyển động tròn trong Vật lí; tính được diện tích một số hình phẳng có thể đưa về những hình phẳng gắn với hình tròn, chẳng hạn hình viên phân,...).}
+\cherry{Hình quạt: phần hình tròn giữa hai bán kính.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(1.5,2.5981); tron=O,3; doan=OA,OB; goc=AOB:1:60}}
+\congthuc{Diện tích hình quạt tròn}{Hình quạt tròn bán kính $R$, ứng với cung $n^\circ$ có diện tích \[S=\frac{\pi R^2n}{360},\] hay $S=\dfrac{lR}{2}$ với $l$ là độ dài cung $n^\circ$ đó.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=S = \frac{\pi R^2 n}{360}; dong2=S = \frac{lR}{2}; muiten=khong}}
+\begin{thu}{$R=6$ cm, cung $60^\circ$. $S=\;?$}
+\dung{$6\pi$ cm$^2$}{$\dfrac{\pi\cdot 36\cdot 60}{360}=6\pi$.}
+\sai{$2\pi$ cm$^2$}{Đó là độ dài cung!}
+\sai{$36\pi$ cm$^2$}{Đó là cả hình tròn!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ R = ngaunhien(3, 12)
+%@ n = chon(30, 45, 60, 90, 120)
+%@ dieukien: R*R*n != 360 && R*n != 180 && R*R*n != 180
+Diện tích hình quạt tròn bán kính ${{R}}$ cm, ứng với cung ${{n}}^\circ$ là
+\choice{\True ${{ps(R*R*n, 360)}}\pi$ cm$^2$}{${{ps(R*n, 180)}}\pi$ cm$^2$ \sai{Diện tích dùng $R$ hay $R^2$?}}{${{R*R}}\pi$ cm$^2$ \sai{Đó là diện tích cả hình tròn. Hình quạt chiếm mấy phần?}}{${{ps(R*R*n, 180)}}\pi$ cm$^2$ \sai{Công thức chia cho $180$ hay $360$?}}
+\loigiai{$S=\dfrac{\pi\cdot{{R}}^2\cdot{{n}}}{360}={{ps(R*R*n, 360)}}\pi$ (cm$^2$).}
+\end{ex}
+
+\begin{exfb}
+%@ R = ngaunhien(2, 12)
+%@ n = chon(30, 60, 90, 120, 180)
+%@ dieukien: (R*R*n) % 360 == 0 && R >= 3
+Tính diện tích hình quạt tròn bán kính ${{R}}$ cm, ứng với cung ${{n}}^\circ$, lấy $\pi\approx 3{,}14$ (đơn vị cm$^2$).
+\shortans{{{3.14*R*R*n/360}}}
+\saithuong{{{3.14*R*n/180}}}{Đó là độ dài cung. Diện tích dùng $R$ hay $R^2$?}
+\saithuong{{{3.14*R*R*n/180}}}{Công thức chia cho $180$ hay $360$?}
+\loigiai{$S=\dfrac{\pi\cdot{{R*R}}\cdot{{n}}}{360}={{R*R*n/360}}\pi\approx{{3.14*R*R*n/360}}$ (cm$^2$).}
+\end{exfb}
+
+\begin{exfb}
+%@ l = ngaunhien(3, 15)
+%@ R = ngaunhien(2, 12)
+%@ dieukien: l != R
+Một hình quạt tròn bán kính ${{R}}$ cm có cung dài ${{l}}$ cm. Tính diện tích hình quạt (đơn vị cm$^2$).
+\shortans{{{l*R/2}}}
+\saithuong{{{l*R}}}{Công thức $S=\dfrac{lR}{2}$: đã chia cho $2$ chưa?}
+\loigiai{$S=\dfrac{lR}{2}=\dfrac{{{l}}\cdot{{R}}}{2}={{l*R/2}}$ (cm$^2$).}
+\end{exfb}
+
+\begin{exfb}
+%@ R = ngaunhien(2, 12)
+%@ n = chon(30, 45, 60, 90, 120, 150)
+%@ dieukien: R*R*n != 360
+Một hình quạt tròn bán kính ${{R}}$ cm có diện tích ${{ps(R*R*n, 360)}}\pi$ cm$^2$. Cung của hình quạt có số đo bao nhiêu độ?
+\shortans{{{n}}}
+\saithuong{{{n/2}}}{Từ $S=\dfrac{\pi R^2n}{360}$, suy ra $n=\dfrac{360\,S}{\pi R^2}$.}
+\loigiai{$n=\dfrac{360\cdot{{ps(R*R*n, 360)}}}{{{R*R}}}={{n}}$. Cung có số đo ${{n}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ R = ngaunhien(3, 12)
+Hình quạt tròn bán kính ${{R}}$ cm, ứng với cung $90^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Diện tích hình quạt là ${{ps(R*R, 4)}}\pi$ cm$^2$.}{\True Diện tích hình quạt bằng $\dfrac14$ diện tích hình tròn bán kính ${{R}}$ cm.}{Diện tích hình quạt là ${{ps(R*R, 2)}}\pi$ cm$^2$.}{Diện tích hình quạt là ${{ps(R, 2)}}\pi$ cm$^2$.}
+\loigiai{$S=\dfrac{\pi R^2\cdot 90}{360}=\dfrac{\pi R^2}{4}={{ps(R*R, 4)}}\pi$ (cm$^2$), bằng $\dfrac14$ hình tròn. ${{ps(R, 2)}}\pi$ cm là độ dài cung $90^\circ$, không phải diện tích.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính diện tích hình vành khuyên}
+\muctieu{Tính diện tích hình vành khuyên: $S=\pi(R^2-r^2)$.}
+\yccd{Tính được độ dài cung tròn, diện tích hình quạt tròn, diện tích hình vành khuyên (hình giới hạn bởi hai đường tròn đồng tâm). Giải quyết được một số vấn đề thực tiễn gắn với đường tròn (ví dụ: một số bài toán liên quan đến chuyển động tròn trong Vật lí; tính được diện tích một số hình phẳng có thể đưa về những hình phẳng gắn với hình tròn, chẳng hạn hình viên phân,...).}
+\cherry{Hai đường tròn cùng tâm $O$!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(0,1.8); tron=O,3; tron=O,1.8; doan=OA,OB; thao=chon; dung=OB; chon=doan}}
+\lamhinh{Chạm bán kính $r$ của đường tròn nhỏ!}{Chuẩn! $OB=r$, $OA=R$.}{Điểm cuối nằm trên đường tròn nhỏ.}
+\nhac{OA}{$OA$ là bán kính đường tròn lớn!}
+\dinhnghia{Hình vành khuyên}{Hình giới hạn bởi hai đường tròn cùng tâm $(O;R)$ và $(O;r)$ với $r<R$ gọi là hình vành khuyên. Diện tích của nó bằng diện tích hình tròn lớn trừ diện tích hình tròn nhỏ: \[S=\pi R^2-\pi r^2=\pi(R^2-r^2).\]}
+\begin{thu}{$R=3$ cm, $r=2$ cm. $S=\;?$}
+\dung{$5\pi$ cm$^2$}{$\pi(9-4)=5\pi$.}
+\sai{$\pi$ cm$^2$}{Bình phương từng bán kính rồi mới trừ!}
+\sai{$13\pi$ cm$^2$}{Lấy hình tròn lớn trừ hay cộng hình tròn nhỏ?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ R = ngaunhien(4, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R - r >= 2
+Diện tích hình vành khuyên giới hạn bởi hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O;\,{{r}}\text{ cm})$ là
+\choice{\True ${{R*R-r*r}}\pi$ cm$^2$}{${{(R-r)*(R-r)}}\pi$ cm$^2$ \sai{Lấy hình tròn lớn trừ hình tròn nhỏ: bình phương trước hay trừ trước?}}{${{R*R+r*r}}\pi$ cm$^2$ \sai{Phần vành khuyên là phần còn lại sau khi bỏ đi hình nào?}}{${{R*R}}\pi$ cm$^2$ \sai{Đã bỏ phần hình tròn nhỏ ở giữa chưa?}}
+\loigiai{$S=\pi({{R}}^2-{{r}}^2)=\pi({{R*R}}-{{r*r}})={{R*R-r*r}}\pi$ (cm$^2$).}
+\end{ex}
+
+\begin{exfb}
+%@ R = ngaunhien(3, 12)
+%@ r = ngaunhien(1, 10)
+%@ dieukien: R - r >= 1
+Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O;\,{{r}}\text{ cm})$, lấy $\pi\approx 3{,}14$ (đơn vị cm$^2$).
+\shortans{{{3.14*(R*R-r*r)}}}
+\saithuong{{{3.14*(R-r)*(R-r)}}}{Bình phương từng bán kính rồi mới trừ.}
+\loigiai{$S=\pi({{R*R}}-{{r*r}})={{R*R-r*r}}\pi\approx{{3.14*(R*R-r*r)}}$ (cm$^2$).}
+\end{exfb}
+
+\begin{exfb}
+%@ R = ngaunhien(3, 10)
+%@ r = ngaunhien(1, 9)
+%@ dieukien: R > r
+Hình vành khuyên giới hạn bởi hai đường tròn đồng tâm có đường kính ${{2*R}}$ cm và ${{2*r}}$ cm. Diện tích hình vành khuyên là $k\pi$ cm$^2$. Tìm $k$.
+\shortans{{{R*R-r*r}}}
+\saithuong{{{4*(R*R-r*r)}}}{Công thức dùng bán kính hay đường kính?}
+\loigiai{Hai bán kính là ${{R}}$ cm và ${{r}}$ cm: $S=\pi({{R*R}}-{{r*r}})={{R*R-r*r}}\pi$. Vậy $k={{R*R-r*r}}$.}
+\end{exfb}
+
+\begin{ex}
+Diện tích hình vành khuyên giới hạn bởi hai đường tròn $(O;R)$ và $(O;r)$ với $R>r$ là
+\choice{\True $\pi(R^2-r^2)$}{$\pi(R-r)^2$ \sai{Diện tích hình tròn lớn trừ diện tích hình tròn nhỏ ra biểu thức nào?}}{$\pi(R^2+r^2)$ \sai{Phần vành khuyên lớn hơn hay nhỏ hơn hình tròn lớn?}}{$2\pi(R-r)$ \sai{Đó là hiệu hai chu vi, không phải diện tích.}}
+\loigiai{$S=\pi R^2-\pi r^2=\pi(R^2-r^2)$.}
+\end{ex}
+
+\begin{extf}
+%@ R = ngaunhien(3, 10)
+%@ r = ngaunhien(1, 9)
+%@ dieukien: R - r >= 2 && r >= 2
+Cho hai đường tròn đồng tâm $(O;\,{{R}}\text{ cm})$ và $(O;\,{{r}}\text{ cm})$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Hình tròn lớn có diện tích ${{R*R}}\pi$ cm$^2$.}{Hình vành khuyên có diện tích ${{(R-r)*(R-r)}}\pi$ cm$^2$.}{\True Hình vành khuyên có diện tích ${{R*R-r*r}}\pi$ cm$^2$.}{Hình vành khuyên có diện tích ${{R*R+r*r}}\pi$ cm$^2$.}
+\loigiai{Hình tròn lớn: ${{R*R}}\pi$; hình tròn nhỏ: ${{r*r}}\pi$. Hình vành khuyên: ${{R*R}}\pi-{{r*r}}\pi={{R*R-r*r}}\pi$ (cm$^2$).}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán thực tiễn}
+\muctieu{Dùng chu vi, độ dài cung, diện tích hình quạt, vành khuyên cho bài toán thực tế.}
+\yccd{Tính được độ dài cung tròn, diện tích hình quạt tròn, diện tích hình vành khuyên (hình giới hạn bởi hai đường tròn đồng tâm). Giải quyết được một số vấn đề thực tiễn gắn với đường tròn (ví dụ: một số bài toán liên quan đến chuyển động tròn trong Vật lí; tính được diện tích một số hình phẳng có thể đưa về những hình phẳng gắn với hình tròn, chẳng hạn hình viên phân,...).}
+\cherry{Bánh xe lăn một vòng đi được bao xa?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-2.5,0),B(2.5,0); tron=O,2.5; doan=AB}}
+\luuy{Bánh xe hình tròn đường kính $d$ lăn (không trượt) được một vòng thì đi được quãng đường bằng chu vi bánh xe: \[C=\pi d.\] Lăn $k$ vòng thì đi được $k\pi d$.}
+\begin{thu}{Bánh xe đường kính $0{,}7$ m lăn $1$ vòng ($\pi\approx 3{,}14$)?}
+\dung{$2{,}198$ m}{$3{,}14\cdot 0{,}7=2{,}198$.}
+\sai{$1{,}099$ m}{Đó là nửa vòng!}
+\sai{$4{,}396$ m}{Chu vi là $\pi d$, đâu phải $2\pi d$!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ d = chon(0.5, 0.6, 0.8)
+%@ k = ngaunhien(10, 40)
+Bánh xe đạp có đường kính ${{d}}$ m. Bánh xe lăn (không trượt) ${{k}}$ vòng thì xe đi được bao nhiêu mét? Lấy $\pi\approx 3{,}14$.
+\shortans{{{3.14*d*k}}}
+\saithuong{{{2*3.14*d*k}}}{Chu vi bánh xe là $\pi d$ hay $2\pi d$?}
+\saithuong{{{3.14*d*k/2}}}{Lăn một vòng là đi được chu vi hay nửa chu vi?}
+\loigiai{Mỗi vòng xe đi được $\pi d\approx 3{,}14\cdot{{d}}={{3.14*d}}$ (m). Sau ${{k}}$ vòng: ${{3.14*d}}\cdot{{k}}={{3.14*d*k}}$ (m).}
+\end{exfb}
+
+\begin{ex}
+%@ R = chon(15, 18, 21, 24, 27, 30)
+Một chiếc quạt giấy khi xòe ra là một hình quạt tròn bán kính ${{R}}$ cm, ứng với cung $120^\circ$. Diện tích giấy của quạt là
+\choice{\True ${{R*R/3}}\pi$ cm$^2$}{${{2*R/3}}\pi$ cm$^2$ \sai{Đó là độ dài cung. Diện tích dùng $R$ hay $R^2$?}}{${{R*R}}\pi$ cm$^2$ \sai{Quạt xòe $120^\circ$ chiếm cả hình tròn sao?}}{${{2*R*R/3}}\pi$ cm$^2$ \sai{Công thức chia cho $360$ hay $180$?}}
+\loigiai{$S=\dfrac{\pi\cdot{{R*R}}\cdot 120}{360}={{R*R/3}}\pi$ (cm$^2$).}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(10, 15)
+%@ w = ngaunhien(1, 5)
+Một đường chạy có dạng hình vành khuyên giới hạn bởi hai đường tròn cùng tâm, bán kính ${{r}}$ m và ${{r+w}}$ m. Tính diện tích đường chạy, lấy $\pi\approx 3{,}14$ (đơn vị m$^2$).
+\shortans{{{3.14*((r+w)*(r+w)-r*r)}}}
+\saithuong{{{3.14*w*w}}}{Bình phương từng bán kính rồi mới trừ.}
+\loigiai{$S=\pi\big({{r+w}}^2-{{r}}^2\big)={{(r+w)*(r+w)-r*r}}\pi\approx{{3.14*((r+w)*(r+w)-r*r)}}$ (m$^2$).}
+\end{exfb}
+
+\begin{ex}
+%@ L = chon(5, 6, 8, 9, 10, 12)
+%@ m = chon(5, 10, 15, 20, 25, 40, 45)
+%@ dieukien: L*m != 30 && L*m != 60 && L*m != 15 && L*L*m != 60
+Kim phút của một đồng hồ dài ${{L}}$ cm. Trong ${{m}}$ phút, đầu kim phút vạch nên một cung tròn dài
+\choice{\True ${{ps(L*m, 30)}}\pi$ cm}{${{ps(L*m, 60)}}\pi$ cm \sai{Mỗi phút kim phút quay bao nhiêu độ? Công thức chia cho $180$ hay $360$?}}{${{ps(L*L*m, 60)}}\pi$ cm \sai{Đó là công thức tính gì? Độ dài cung dùng $R$ hay $R^2$?}}{${{ps(L*m, 15)}}\pi$ cm \sai{Kiểm tra lại số đo cung: mỗi phút bao nhiêu độ?}}
+\loigiai{Mỗi phút kim phút quay $6^\circ$, nên cung có số đo ${{6*m}}^\circ$. $l=\dfrac{\pi\cdot{{L}}\cdot{{6*m}}}{180}={{ps(L*m, 30)}}\pi$ (cm).}
+\end{ex}
+
+\begin{extf}
+%@ k = ngaunhien(5, 30)
+Bánh xe hình tròn đường kính $0{,}5$ m lăn không trượt trên mặt đường. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Lăn $1$ vòng, bánh xe đi được $0{,}5\pi$ m.}{Lăn $1$ vòng, bánh xe đi được $0{,}25\pi$ m.}{\True Lăn ${{2*k}}$ vòng, bánh xe đi được ${{k}}\pi$ m.}{Muốn đi được ${{k}}\pi$ m, bánh xe phải lăn ${{k}}$ vòng.}
+\loigiai{Mỗi vòng đi được chu vi $\pi d=0{,}5\pi$ m. ${{2*k}}$ vòng: ${{2*k}}\cdot 0{,}5\pi={{k}}\pi$ m; nên đi ${{k}}\pi$ m cần ${{2*k}}$ vòng.}
+\end{extf}
+\end{tram}
