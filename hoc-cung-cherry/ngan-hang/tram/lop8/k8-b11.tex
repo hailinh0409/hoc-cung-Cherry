@@ -1,7 +1,7 @@
 % =====================================================================
 % Toán 8 · Bài 11 (KNTT): Hình thang cân.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: app CHƯA có hình mẫu hình học; mỗi trạm có dòng "% HÌNH: …" ghi hình cần gắn ở lượt sau.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (vẽ trong app, không TikZ), thao tác \lamhinh.
 % Câu lấy sao không phụ thuộc hình: mọi dữ kiện (đáy, cạnh bên, góc, đường chéo) đều nói bằng lời.
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b11) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
@@ -14,15 +14,16 @@
 \muctieu{Chỉ ra đáy, cạnh bên của hình thang; nhận ra hình thang cân.}
 \yccd{Nhận biết được dấu hiệu để một hình thang là hình thang cân (ví dụ: hình thang có hai đường chéo bằng nhau là hình thang cân).}
 \cherry{Chào \ten!}
-% HÌNH: hình thang ABCD, AB // CD (AB đáy nhỏ ở trên, CD đáy lớn ở dưới), hai cạnh bên AD, BC; mũi tên song song trên AB và CD. Chạm cạnh để gọi tên: hai đáy tô xanh, hai cạnh bên tô cam; sau đó hiện hình thang cân có cung đánh dấu góc C = góc D.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.3,3),B(3,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; thao=chon; dung=AD,BC; chon=doan}}
+\lamhinh{Chạm hai cạnh bên!}{Chuẩn! $AD$, $BC$ không song song.}{Mũi tên chỉ hai đáy.}
+\nhac{AB}{Có mũi tên: đó là đáy!}
+\nhac{CD}{Có mũi tên: đó là đáy!}
+\nhac{AC}{Đó là đường chéo!}
+\nhac{BD}{Đó là đường chéo!}
 \dinhnghia{Hình thang}{Tứ giác có hai cạnh đối song song. Hai cạnh song song là hai \textbf{đáy}, hai cạnh còn lại là hai \textbf{cạnh bên}.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA; songsong=AB:1,DC:1; goc=ADC:1,BCD:1}}
 \dinhnghia{Hình thang cân}{Hình thang có hai góc kề một đáy bằng nhau.}
 \luuy{Hình thang có một góc vuông là \textbf{hình thang vuông}. Hình thang $ABCD$ ($AB\parallel CD$) luôn có $\widehat{A}+\widehat{D}=180^\circ$, $\widehat{B}+\widehat{C}=180^\circ$.}
-\begin{thu}{Hình thang $ABCD$ có $AB\parallel CD$. Hai cạnh bên là?}
-\dung{$AD$ và $BC$}{Hai cạnh không song song.}
-\sai{$AB$ và $CD$}{Hai cạnh song song gọi là gì?}
-\sai{$AC$ và $BD$}{Hai đoạn này là cạnh hay đường chéo?}
-\end{thu}
 \begin{thu}{Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{C}=\widehat{D}$. Đó là hình gì?}
 \dung{Hình thang cân}{Hai góc kề đáy $CD$ bằng nhau.}
 \sai{Hình thang vuông}{Đề có nói góc nào bằng $90^\circ$ không?}
@@ -72,8 +73,11 @@ Mỗi khẳng định sau đúng hay sai?
 \muctieu{Dùng: hai góc kề một đáy, hai cạnh bên, hai đường chéo bằng nhau.}
 \yccd{Giải thích được tính chất về góc kề một đáy, cạnh bên, đường chéo của hình thang cân.}
 \cherry{Hình thang cân có những gì bằng nhau?}
-% HÌNH: hình thang cân ABCD (AB // CD, AB ngắn ở trên), trục đối xứng dọc nét đứt; đánh dấu AD = BC (một gạch), AC = BD (hai gạch), cung góc C = góc D, góc A = góc B. Chạm cạnh bên/đường chéo/góc thì cặp bằng nhau sáng cùng màu.
-\tinhchat{Hình thang cân $ABCD$ ($AB\parallel CD$)}{Hai cạnh bên bằng nhau: $AD=BC$. Hai đường chéo bằng nhau: $AC=BD$. Hai góc kề một đáy bằng nhau: $\widehat{A}=\widehat{B}$, $\widehat{C}=\widehat{D}$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; canh=AD:1,BC:1; goc=DAB:2,ABC:2,BCD:1,CDA:1; thao=chon; dung=BD; chon=doan}}
+\lamhinh{Chạm đoạn bằng $AC$!}{Chuẩn! Hai đường chéo bằng nhau.}{$AC$ là đường chéo.}
+\nhac{AD}{Đó là cạnh bên!}
+\nhac{BC}{Đó là cạnh bên!}
+\tinhchat{Hình thang cân $ABCD$ ($AB\parallel CD$)}{Cạnh bên: $AD=BC$. Đường chéo: $AC=BD$. Góc kề một đáy: $\widehat{A}=\widehat{B}$, $\widehat{C}=\widehat{D}$.}
 \begin{thu}{Hình thang cân $ABCD$ ($AB\parallel CD$), $AC=7$ cm. $BD=?$}
 \dung{$7$ cm}{Hai đường chéo bằng nhau.}
 \sai{$3{,}5$ cm}{$BD$ là cả đường chéo hay một nửa?}
@@ -127,9 +131,16 @@ Hình thang cân $ABCD$ ($AB\parallel CD$, $AB<CD$) có hai đường chéo cắ
 \muctieu{Dùng dấu hiệu góc kề đáy hoặc hai đường chéo để kết luận hình thang cân.}
 \yccd{Nhận biết được dấu hiệu để một hình thang là hình thang cân (ví dụ: hình thang có hai đường chéo bằng nhau là hình thang cân).}
 \cherry{Hình thang có cân không? Nhìn đường chéo!}
-% HÌNH: (1) hình thang ABCD (AB // CD) với hai đường chéo AC, BD đánh dấu bằng nhau; (2) tam giác ABC cân tại A, điểm D trên AB, E trên AC với AD = AE, đoạn DE // BC, tô tứ giác BDEC.
 \quytac{Dấu hiệu nhận biết}{Hình thang có hai góc kề một đáy bằng nhau là hình thang cân. Hình thang có hai đường chéo bằng nhau là hình thang cân.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; thao=chon; dung=AC,BD; chon=doan}}
+\lamhinh{Hai đoạn nào bằng nhau thì hình thang cân?}{Chuẩn! Hai đường chéo bằng nhau.}{Dấu hiệu thứ hai nói về đoạn nào?}
+\nhac{AD}{Cạnh bên bằng nhau chưa chắc cân!}
+\nhac{BC}{Cạnh bên bằng nhau chưa chắc cân!}
+\nhac{AB}{Đó là đáy!}
+\nhac{CD}{Đó là đáy!}
 \luuy{Hình thang có hai cạnh bên bằng nhau \textbf{chưa chắc} là hình thang cân: hình bình hành cũng có hai cạnh bên bằng nhau.}
+\cherry{Hai góc kề đáy $BC$ bằng nhau: $BDEC$ cân!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2.5,4),B(0,0),C(5,0),D(1.5,2.4),E(3.5,2.4); doan=AB,AC,BC,DE; canh=AD:1,AE:1; songsong=DE:1,BC:1; goc=DBC:1,ECB:1; to=DBCE}}
 \begin{thu}{Hình thang $ABCD$ ($AB\parallel CD$) có $AC=BD$. Kết luận?}
 \dung{Hình thang cân}{Dấu hiệu hai đường chéo bằng nhau.}
 \sai{Chưa kết luận được}{Hình thang có hai đường chéo bằng nhau là hình gì?}

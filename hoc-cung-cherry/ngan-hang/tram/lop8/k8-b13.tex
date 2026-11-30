@@ -1,7 +1,7 @@
 % =====================================================================
 % Toán 8 · Bài 13 (KNTT): Hình chữ nhật.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: app CHƯA có hình mẫu hình học; mỗi trạm có dòng "% HÌNH: …" ghi hình cần gắn ở lượt sau.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (vẽ trong app, không TikZ), thao tác \lamhinh.
 % Câu lấy sao không phụ thuộc hình: mọi dữ kiện (cạnh, góc, đường chéo, trung điểm) đều nói bằng lời.
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b13) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
@@ -14,7 +14,12 @@
 \muctieu{Dùng: hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường.}
 \yccd{Giải thích được tính chất về hai đường chéo của hình chữ nhật.}
 \cherry{Chào \ten!}
-% HÌNH: hình chữ nhật ABCD (A trên trái, B trên phải, C dưới phải, D dưới trái), kí hiệu góc vuông ở bốn đỉnh; hai đường chéo AC, BD cắt nhau tại O; cùng một gạch trên OA, OB, OC, OD. Chạm O thì bốn đoạn OA, OB, OC, OD sáng cùng màu.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(5,3),C(5,0),D(0,0),O(2.5,1.5); doan=AB,BC,CD,DA,OA,OB,OC,OD; goc=DAB:v,ABC:v,BCD:v,CDA:v; thao=chon; dung=OB,OC,OD; chon=doan}}
+\lamhinh{Chạm các đoạn bằng $OA$!}{Chuẩn! $OA=OB=OC=OD$.}{Nửa đường chéo nhé.}
+\nhac{AB}{Đó là cạnh!}
+\nhac{BC}{Đó là cạnh!}
+\nhac{CD}{Đó là cạnh!}
+\nhac{DA}{Đó là cạnh!}
 \dinhnghia{Hình chữ nhật}{Tứ giác có bốn góc vuông. Hình chữ nhật cũng là hình bình hành, hình thang cân.}
 \tinhchat{Đường chéo}{Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường: \[OA=OB=OC=OD\]}
 \begin{thu}{Hình chữ nhật $ABCD$, $AC=12$ cm, $O$ là giao điểm hai đường chéo. $OB=?$}
@@ -68,7 +73,14 @@ Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$. Khẳng 
 \muctieu{Chọn dấu hiệu: ba góc vuông; hình bình hành có góc vuông hoặc hai đường chéo bằng nhau.}
 \yccd{Nhận biết được dấu hiệu để một hình bình hành là hình chữ nhật (ví dụ: hình bình hành có hai đường chéo bằng nhau là hình chữ nhật).}
 \cherry{Hình bình hành thêm gì thì thành hình chữ nhật?}
-% HÌNH: hình bình hành ABCD có thể "dựng đứng": học sinh kéo đỉnh D cho góc A thành 90°, lúc đó hai đường chéo AC, BD dài bằng nhau và hình hiện "hình chữ nhật". Bên cạnh: hình thang cân có một góc vuông.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(5.4,2.5),D(1.4,2.5); doan=AB,BC,CD,DA,AC,BD}}
+\cherry{Dựng đứng cho $\widehat{A}=90^\circ$:}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(4,2.5),D(0,2.5); doan=AB,BC,CD,DA,AC,BD; goc=DAB:v; thao=chon; dung=BD; chon=doan}}
+\lamhinh{Giờ đoạn nào bằng $AC$?}{Chuẩn! Hai đường chéo bằng nhau.}{Đoạn đó cũng nối hai đỉnh đối nhau.}
+\nhac{AB}{Đó là cạnh!}
+\nhac{BC}{Đó là cạnh!}
+\nhac{CD}{Đó là cạnh!}
+\nhac{DA}{Đó là cạnh!}
 \quytac{Dấu hiệu nhận biết}{Hình bình hành có một góc vuông là hình chữ nhật. Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.}
 \luuy{Tứ giác có ba góc vuông thì góc thứ tư bằng $360^\circ-270^\circ=90^\circ$: đó là hình chữ nhật.}
 \begin{thu}{Hình bình hành $ABCD$ có $AC=BD$. Đó là hình gì?}
@@ -116,7 +128,12 @@ Mỗi khẳng định sau đúng hay sai?
 \muctieu{Dùng: trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền.}
 \yccd{Giải thích được tính chất về hai đường chéo của hình chữ nhật.}
 \cherry{Tam giác vuông là nửa hình chữ nhật đấy!}
-% HÌNH: tam giác ABC vuông tại A, M là trung điểm cạnh huyền BC, đoạn AM; nét đứt kéo dài AM đến D với MD = MA thành hình chữ nhật ABDC. Cùng một gạch trên MA, MB, MC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),D(4,3),C(0,3),M(2,1.5); doan=AB,BD,DC,CA,MA,MB,MC,MD; to=ABC; goc=BAC:v; thao=chon; dung=MB,MC,MD; chon=doan}}
+\lamhinh{Chạm các đoạn bằng $MA$!}{Chuẩn! $MA=MB=MC=\dfrac{BC}{2}$.}{$ABDC$ là hình chữ nhật: nhìn hai đường chéo.}
+\nhac{AB}{Đó là cạnh góc vuông!}
+\nhac{CA}{Đó là cạnh góc vuông!}
+\nhac{BD}{Đó là cạnh hình chữ nhật!}
+\nhac{DC}{Đó là cạnh hình chữ nhật!}
 \tinhchat{Trung tuyến ứng với cạnh huyền}{Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền: \[AM=MB=MC=\dfrac{BC}{2}\]}
 \luuy{Ngược lại, nếu trung tuyến $AM=\dfrac{BC}{2}$ thì $MA=MB=MC$: hai tam giác $MAB$, $MAC$ cân tại $M$, nên $\widehat{BAC}=\widehat{B}+\widehat{C}$. Do đó $\widehat{BAC}=90^\circ$.}
 \tomtat{Tam giác $ABC$ vuông tại $A$, $M$ là trung điểm của $BC$. Lấy $D$ sao cho $M$ là trung điểm của $AD$ thì $ABDC$ là hình chữ nhật, hai đường chéo $AD=BC$, nên $AM=\dfrac{BC}{2}$.}

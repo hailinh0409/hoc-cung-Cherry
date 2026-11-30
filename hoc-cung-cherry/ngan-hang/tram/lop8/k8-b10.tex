@@ -1,7 +1,7 @@
 % =====================================================================
 % Toán 8 · Bài 10 (KNTT): Tứ giác.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: app CHƯA có hình mẫu hình học; mỗi trạm có dòng "% HÌNH: …" ghi hình cần gắn ở lượt sau.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (vẽ trong app, không TikZ), thao tác \lamhinh.
 % Câu lấy sao không phụ thuộc hình: mọi dữ kiện (đỉnh, cạnh, góc) đều nói bằng lời.
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b10) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
@@ -14,15 +14,20 @@
 \muctieu{Đọc đúng tên tứ giác; chỉ ra cạnh kề, cạnh đối, đường chéo.}
 \yccd{Mô tả được tứ giác, tứ giác lồi.}
 \cherry{Chào \ten!}
-% HÌNH: tứ giác lồi ABCD (A trên trái, B trên phải, C dưới phải, D dưới trái); bốn cạnh AB, BC, CD, DA nét liền; hai đường chéo AC, BD nét đứt. Học sinh chạm một cạnh thì tô cạnh đó, cạnh đối tô màu khác; chạm "đường chéo" thì hiện AC, BD.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.6,3.2),B(4.4,3.6),C(5.2,0.2),D(0,0); doan=AB,BC,CD,DA,AC,BD; thao=chon; dung=AC,BD; chon=doan}}
+\lamhinh{Chạm hai đường chéo!}{Chuẩn! $AC$ và $BD$.}{Nối hai đỉnh không kề nhau.}
+\nhac{AB}{Đó là cạnh!}
+\nhac{BC}{Đó là cạnh!}
+\nhac{CD}{Đó là cạnh!}
+\nhac{DA}{Đó là cạnh!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.6,3.2),B(4.4,3.6),C(5.2,0.2),D(0,0); doan=AB,BC,CD,DA; thao=chon; dung=CD; chon=doan}}
+\lamhinh{Chạm cạnh đối của $AB$!}{Chuẩn! $CD$ không chung đỉnh với $AB$.}{Cạnh đối không chung đỉnh nào.}
+\nhac{BC}{Chung đỉnh $B$: cạnh kề rồi!}
+\nhac{DA}{Chung đỉnh $A$: cạnh kề rồi!}
+\nhac{AB}{Đó là chính cạnh $AB$!}
 \dinhnghia{Tứ giác $ABCD$}{Hình gồm bốn đoạn thẳng $AB$, $BC$, $CD$, $DA$, không có hai đoạn nào cùng nằm trên một đường thẳng. Tên đọc theo thứ tự các đỉnh liền nhau.}
 \dinhnghia{Tứ giác lồi}{Tứ giác luôn nằm về một phía của đường thẳng chứa bất kì cạnh nào của nó.}
-\luuy{Hai cạnh chung một đỉnh là hai cạnh kề; không chung đỉnh là hai cạnh đối. Đoạn nối hai đỉnh đối nhau là \textbf{đường chéo}: $AC$, $BD$.}
-\begin{thu}{Tứ giác $ABCD$ có hai đường chéo là?}
-\dung{$AC$ và $BD$}{Nối hai đỉnh đối nhau.}
-\sai{$AB$ và $CD$}{Đó là hai cạnh. Đường chéo nối hai đỉnh nào?}
-\sai{$AD$ và $BC$}{Hai đoạn này có phải cạnh không?}
-\end{thu}
+\luuy{Cạnh kề: chung một đỉnh. Cạnh đối: không chung đỉnh. \textbf{Đường chéo}: nối hai đỉnh đối nhau ($AC$, $BD$).}
 \begin{thu}{Tên nào cũng chỉ tứ giác $ABCD$?}
 \dung{$BCDA$}{Vẫn đi lần lượt qua các đỉnh liền nhau.}
 \sai{$ACBD$}{Từ $A$ sang $C$ là đi theo cạnh hay đường chéo?}
@@ -83,14 +88,13 @@ Mỗi khẳng định sau đúng hay sai?
 \muctieu{Tính góc còn lại của tứ giác từ tổng bốn góc bằng $360^\circ$.}
 \yccd{Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng 360°.}
 \cherry{Kẻ một đường chéo, đếm số tam giác!}
-% HÌNH: tứ giác lồi ABCD, kẻ đường chéo AC chia thành tam giác ABC và tam giác ACD (tô hai màu); cung góc ở bốn đỉnh A, B, C, D. Chạm đường chéo thì hai tam giác sáng lên, hiện "180° + 180° = 360°".
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.4,3.4),B(4.6,3.8),C(5.4,0),D(0,0.6); doan=AB,BC,CD,DA,AC; to=ABC; to=ACD; goc=BAC:0,ABC:0,BCA:0,CAD:0,ACD:0,CDA:0; thao=chon; dung=BAC,ABC,BCA; chon=goc}}
+\lamhinh{Chạm ba góc của tam giác $ABC$!}{Chuẩn! Ba góc này cộng lại $180^\circ$.}{Góc nằm trong vùng xanh.}
+\nhac{goc:CAD}{Góc này của tam giác $ACD$!}
+\nhac{goc:ACD}{Góc này của tam giác $ACD$!}
+\nhac{goc:CDA}{Góc này của tam giác $ACD$!}
 \tinhchat{Tổng các góc của tứ giác}{\[\widehat{A}+\widehat{B}+\widehat{C}+\widehat{D}=360^\circ\]}
 \tomtat{Đường chéo $AC$ chia tứ giác $ABCD$ thành hai tam giác $ABC$ và $ACD$; mỗi tam giác có tổng ba góc bằng $180^\circ$ nên tổng bốn góc của tứ giác bằng $2\cdot 180^\circ=360^\circ$.}
-\begin{thu}{Đường chéo $AC$ chia tứ giác $ABCD$ thành mấy tam giác?}
-\dung{$2$ tam giác}{Nên tổng bốn góc là $2\cdot 180^\circ$.}
-\sai{$4$ tam giác}{Một đường chéo cắt tứ giác thành mấy phần?}
-\sai{$3$ tam giác}{Đếm lại: một bên đường chéo là tam giác nào, bên kia là tam giác nào?}
-\end{thu}
 \begin{thu}{$\widehat{A}=80^\circ$, $\widehat{B}=100^\circ$, $\widehat{C}=70^\circ$. $\widehat{D}=?$}
 \dung{$110^\circ$}{$360^\circ-250^\circ$.}
 \sai{$250^\circ$}{Đó là tổng ba góc đã cho. Còn bước nào?}
@@ -151,7 +155,7 @@ Tứ giác $ABCD$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$ và $
 \muctieu{Đặt góc theo $x$, lập phương trình tổng $360^\circ$ rồi tìm các góc.}
 \yccd{Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng 360°.}
 \cherry{Góc cho theo $x$? Cộng lại bằng $360^\circ$!}
-% HÌNH: tứ giác ABCD, nhãn góc x tại A, 2x tại B, 3x tại C, 4x tại D (cung góc to dần theo số đo). Chạm từng góc để cộng dồn hệ số 1 + 2 + 3 + 4.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(6,0),C(5.09,2.8),D(3.85,2.8); doan=AB,BC,CD,DA; goc=DAB:0:x,ABC:0:2x,BCD:0:3x,CDA:0:4x}}
 \vidu{Tứ giác $ABCD$ có $\widehat{A}=x$, $\widehat{B}=2x$, $\widehat{C}=3x$, $\widehat{D}=4x$. Tìm $x$.}{$x+2x+3x+4x=360^\circ$ \\ $10x=360^\circ$ \\ $x=36^\circ$}
 \begin{thu}{$\widehat{A}=\widehat{B}=x$, $\widehat{C}=\widehat{D}=2x$. Tìm $x$.}
 \dung{$60^\circ$}{$6x=360^\circ$.}

@@ -1,7 +1,7 @@
 % =====================================================================
 % Toán 8 · Bài 14 (KNTT): Hình thoi và hình vuông.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: app CHƯA có hình mẫu hình học; mỗi trạm có dòng "% HÌNH: …" ghi hình cần gắn ở lượt sau.
+% Hình: hình mẫu \hinhmau{hinh-hoc}, \hinhmau{phan-loai} (vẽ trong app, không TikZ), thao tác \lamhinh.
 % Câu lấy sao không phụ thuộc hình: mọi dữ kiện (cạnh, góc, đường chéo, điểm) đều nói bằng lời.
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b14) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
@@ -14,7 +14,11 @@
 \muctieu{Dùng: hai đường chéo vuông góc, là phân giác các góc của hình thoi.}
 \yccd{Giải thích được tính chất về đường chéo của hình thoi.}
 \cherry{Chào \ten!}
-% HÌNH: hình thoi ABCD (A trái, B trên, C phải, D dưới), cùng một gạch trên bốn cạnh; hai đường chéo AC, BD cắt nhau tại O, kí hiệu góc vuông tại O; hai cung bằng nhau đánh dấu AC chia đôi góc BAD. Chạm một góc của hình thoi thì đường chéo qua đỉnh đó sáng lên, hai nửa góc tô cùng màu.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-3,0),B(0,2),C(3,0),D(0,-2),O(0,0); doan=AB,BC,CD,DA,AC,BD; canh=AB:1,BC:1,CD:1,DA:1; goc=AOB:v,BAC:1,CAD:0,ABD:0; thao=chon; dung=CAD; chon=goc}}
+\lamhinh{Chạm góc bằng $\widehat{BAC}$!}{Chuẩn! $AC$ chia đôi góc $BAD$.}{Cùng đỉnh $A$.}
+\nhac{goc:ABD}{Đỉnh $B$ rồi! Góc cần tìm cùng đỉnh $A$.}
+\nhac{goc:AOB}{Đó là góc vuông tại $O$!}
+\nhac{goc:BAC}{Đó là chính $\widehat{BAC}$!}
 \dinhnghia{Hình thoi}{Tứ giác có bốn cạnh bằng nhau. Hình thoi cũng là hình bình hành.}
 \tinhchat{Đường chéo hình thoi}{Hai đường chéo vuông góc với nhau, cắt nhau tại trung điểm mỗi đường, và là đường phân giác các góc của hình thoi.}
 \begin{thu}{Hình thoi $ABCD$ có $\widehat{BAD}=80^\circ$. $\widehat{BAC}=?$}
@@ -68,7 +72,9 @@ Hình thoi $ABCD$ có hai đường chéo $AC$, $BD$ cắt nhau tại $O$. Mỗi
 \muctieu{Chọn dấu hiệu: bốn cạnh bằng nhau; hình bình hành có thêm một điều kiện.}
 \yccd{Nhận biết được dấu hiệu để một hình bình hành là hình thoi (ví dụ: hình bình hành có hai đường chéo vuông góc với nhau là hình thoi).}
 \cherry{Hình bình hành thêm gì thì thành hình thoi?}
-% HÌNH: hình bình hành ABCD có thể co giãn: học sinh kéo đỉnh cho AB = AD, lúc đó hai đường chéo vuông góc (hiện kí hiệu góc vuông tại O) và AC chia đôi góc A; hình hiện "hình thoi".
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(5.6,2.2),D(1.6,2.2); doan=AB,BC,CD,DA,AC,BD}}
+\cherry{Kéo cho $AB=AD$:}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(6.4,3.2),D(2.4,3.2),O(3.2,1.6); doan=AB,BC,CD,DA,AC,BD; canh=AB:1,AD:1; goc=AOB:v}}
 \quytac{Dấu hiệu nhận biết}{Tứ giác có bốn cạnh bằng nhau là hình thoi. Hình bình hành có hai đường chéo vuông góc là hình thoi. Hình bình hành có hai cạnh kề bằng nhau là hình thoi (vì cạnh đối bằng nhau nên bốn cạnh bằng nhau).}
 \begin{thu}{Hình bình hành $ABCD$ có $AC\perp BD$. Đó là hình gì?}
 \dung{Hình thoi}{Hình bình hành có hai đường chéo vuông góc.}
@@ -115,7 +121,7 @@ Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Mỗi kh�
 \muctieu{Hình vuông có mọi tính chất của hình chữ nhật và hình thoi.}
 \yccd{Giải thích được tính chất về hai đường chéo của hình vuông.}
 \cherry{Hình vuông vừa là hình chữ nhật, vừa là hình thoi!}
-% HÌNH: hình vuông ABCD, hai đường chéo AC, BD cắt nhau tại O; đánh dấu AC = BD, kí hiệu góc vuông tại O, cùng một gạch trên OA, OB, OC, OD; cung 45° tại A giữa AB và AC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(3,3),D(0,3),O(1.5,1.5); doan=AB,BC,CD,DA,OA,OB,OC,OD; canh=OA:1,OB:1,OC:1,OD:1; goc=DAB:v,AOB:v,BAC:1,CAD:1}}
 \dinhnghia{Hình vuông}{Tứ giác có bốn góc vuông và bốn cạnh bằng nhau.}
 \tinhchat{Đường chéo hình vuông}{Hai đường chéo bằng nhau, vuông góc với nhau, cắt nhau tại trung điểm mỗi đường và là phân giác các góc của hình vuông.}
 \begin{thu}{Hình vuông $ABCD$. $\widehat{BAC}=?$}
@@ -167,7 +173,12 @@ Hình vuông có mọi tính chất của
 \muctieu{Thêm đúng một điều kiện vào hình chữ nhật hoặc hình thoi để có hình vuông.}
 \yccd{Nhận biết được dấu hiệu để một hình chữ nhật là hình vuông (ví dụ: hình chữ nhật có hai đường chéo vuông góc với nhau là hình vuông).}
 \cherry{Hình chữ nhật hay hình thoi, thêm một điều!}
-% HÌNH: sơ đồ hai nhánh dẫn vào "hình vuông": nhánh trái hình chữ nhật + (hai cạnh kề bằng nhau | hai đường chéo vuông góc | một đường chéo là phân giác của một góc); nhánh phải hình thoi + (một góc vuông | hai đường chéo bằng nhau). Chạm điều kiện để hình biến thành hình vuông.
+\hinhrieng{\hinhmau{phan-loai}{o=Hình chữ nhật: AB=BC, AC⊥BD; o=Hình thoi: Â=90°, AC=BD}}
+\lamhinh{Thêm vào hình nào thì thành hình vuông?}{Chuẩn!}{Hình đó còn thiếu điều này.}
+\nhac{AB=BC}{Hình thoi vốn có cạnh bằng nhau!}
+\nhac{AC⊥BD}{Hình thoi vốn có đường chéo vuông góc!}
+\nhac{Â=90°}{Hình chữ nhật vốn có góc vuông!}
+\nhac{AC=BD}{Hình chữ nhật vốn có đường chéo bằng nhau!}
 \quytac{Dấu hiệu nhận biết}{Hình chữ nhật có hai cạnh kề bằng nhau, hoặc hai đường chéo vuông góc, là hình vuông. Hình thoi có một góc vuông, hoặc hai đường chéo bằng nhau, là hình vuông.}
 \begin{thu}{Hình chữ nhật $ABCD$ có $AC\perp BD$. Đó là hình gì?}
 \dung{Hình vuông}{Hình chữ nhật có hai đường chéo vuông góc.}
