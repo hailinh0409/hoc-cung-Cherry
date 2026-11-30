@@ -214,7 +214,7 @@ Tính giá trị biểu thức $P={{2*u}}\sin 30^\circ+{{b}}\tan 45^\circ$.
 %@ k = ngaunhien(2, 8)
 %@ dieukien: k % 3 != 0
 Tam giác $ABC$ vuông tại $A$ có $\widehat{C}=60^\circ$, $AC={{k}}$ cm. Độ dài cạnh $AB$ là
-\choice{\True ${{k}}\sqrt3$ cm}{$\dfrac{{{k}}\sqrt3}{3}$ cm \sai{Với góc $C$, $AB$ là cạnh đối hay cạnh kề? Dùng tỉ số nào?}}{${{2*k}}$ cm \sai{Đó là độ dài cạnh nào? $AB$ là cạnh góc vuông.}}{$\dfrac{{{k}}}{2}$ cm \sai{Thử lập $\tan C$ theo $AB$ và $AC$.}}
+\choice{\True ${{k}}\sqrt3$ cm}{$\dfrac{{{k}}\sqrt3}{3}$ cm \sai{Với góc $C$, $AB$ là cạnh đối hay cạnh kề? Dùng tỉ số nào?}}{${{2*k}}$ cm \sai{Đó là độ dài cạnh nào? $AB$ là cạnh góc vuông.}}{${{ps(k, 2)}}$ cm \sai{Thử lập $\tan C$ theo $AB$ và $AC$.}}
 \loigiai{$\tan C=\dfrac{AB}{AC}$ nên $AB=AC\cdot\tan 60^\circ={{k}}\sqrt3$ (cm).}
 \end{ex}
 
@@ -246,7 +246,7 @@ Mỗi đẳng thức sau đúng hay sai?
 %@ g = ngaunhien(10, 80)
 %@ dieukien: g != 45
 Giá trị $\sin {{g}}^\circ$ bằng
-\choice{\True $\cos {{90-g}}^\circ$}{$\cos {{g}}^\circ$ \sai{Sin và côsin của cùng một góc có luôn bằng nhau không?}}{$\sin {{90-g}}^\circ$ \sai{Đổi sang góc phụ thì sin đổi thành gì?}}{$\cos {{180-g}}^\circ$ \sai{Hai góc phụ nhau có tổng bao nhiêu độ?}}
+\choice{\True $\cos {{90-g}}^\circ$}{$\cos {{g}}^\circ$ \sai{Sin và côsin của cùng một góc có luôn bằng nhau không?}}{$\sin {{90-g}}^\circ$ \sai{Đổi sang góc phụ thì sin đổi thành gì?}}{$\tan {{90-g}}^\circ$ \sai{Đổi sang góc phụ thì sin đổi thành tỉ số nào?}}
 \loigiai{${{g}}^\circ+{{90-g}}^\circ=90^\circ$ nên $\sin {{g}}^\circ=\cos {{90-g}}^\circ$.}
 \end{ex}
 
@@ -317,6 +317,7 @@ Dùng máy tính cầm tay, ta được $\sin {{g}}^\circ={{tron(s - 0.000005, 5
 %@ c = 1 - x^2/2 + x^4/24 - x^6/720 + x^8/40320 - x^10/3628800 + x^12/479001600 - x^14/87178291200
 %@ dieukien: tron(c, 3) != tron(c - 0.0005, 3) && tron(c, 2) != tron(c, 3) && tron(c, 2) != tron(c - 0.0005, 3) && tron(c, 4) != tron(c, 3) && tron(c, 4) != tron(c, 2) && tron(c, 4) != tron(c - 0.0005, 3)
 %@ dieukien: tron(c - 0.000005, 5) != tron(c - 0.000005, 4)
+%@ dieukien: tron(c, 2) != tron(c, 1) && tron(c - 0.0005, 3) != tron(c - 0.0005, 2)
 Dùng máy tính cầm tay, ta được $\cos {{g}}^\circ={{tron(c - 0.000005, 5)}}\ldots$ Làm tròn $\cos {{g}}^\circ$ đến hàng phần nghìn, ta được
 \choice{\True ${{tron(c, 3)}}$}{${{tron(c - 0.0005, 3)}}$ \sai{Chữ số đầu tiên bị bỏ đi là mấy? Có phải làm tròn lên không?}}{${{tron(c, 2)}}$ \sai{Hàng phần nghìn: giữ mấy chữ số sau dấu phẩy?}}{${{tron(c, 4)}}$ \sai{Hàng phần nghìn là chữ số thứ mấy sau dấu phẩy?}}
 \loigiai{Chữ số hàng phần vạn lớn hơn hoặc bằng $5$ nên làm tròn lên: $\cos {{g}}^\circ\approx{{tron(c, 3)}}$.}
@@ -345,7 +346,8 @@ Góc nhọn $\alpha$ có $\sin\alpha={{v}}$. Dùng máy tính cầm tay, ta đư
 %@ x = g*3.14159265358979/180
 %@ s = x - x^3/6 + x^5/120 - x^7/5040 + x^9/362880 - x^11/39916800 + x^13/6227020800
 %@ c = 1 - x^2/2 + x^4/24 - x^6/720 + x^8/40320 - x^10/3628800 + x^12/479001600 - x^14/87178291200
-%@ dieukien: tron(s, 2) != tron(c, 2) && g != 45
+%@ dieukien: tron(s, 2) != tron(c, 2) && g != 45 && g != 30 && g != 60
+%@ dieukien: tron(s, 2) != tron(s, 1) && tron(c, 2) != tron(c, 1) && tron(s/c, 2) != tron(s/c, 1)
 %@ dieukien: tron(s - 0.000005, 5) != tron(s - 0.000005, 4) && tron(c - 0.000005, 5) != tron(c - 0.000005, 4)
 Dùng máy tính cầm tay, ta được $\sin {{g}}^\circ={{tron(s - 0.000005, 5)}}\ldots$ và $\cos {{g}}^\circ={{tron(c - 0.000005, 5)}}\ldots$ Mỗi ý sau đúng hay sai?
 \choiceTF{\True $\sin {{g}}^\circ\approx{{tron(s, 2)}}$ (làm tròn đến hàng phần trăm)}{$\cos {{90-g}}^\circ\approx{{tron(c, 2)}}$ (làm tròn đến hàng phần trăm)}{\True $\tan {{g}}^\circ=\dfrac{\sin {{g}}^\circ}{\cos {{g}}^\circ}\approx{{tron(s/c, 2)}}$ (làm tròn đến hàng phần trăm)}{$\sin {{g}}^\circ>1$}

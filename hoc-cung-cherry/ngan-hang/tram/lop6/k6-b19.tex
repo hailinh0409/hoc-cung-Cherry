@@ -59,8 +59,8 @@ Hình chữ nhật $ABCD$ có $AB={{4*k}}$ cm, $BC={{3*k}}$ cm, $AC={{5*k}}$ cm.
 %@ k = ngaunhien(1, 5)
 Hình chữ nhật $ABCD$ có $AB={{4*k}}$ cm, $BC={{3*k}}$ cm và đường chéo $BD={{5*k}}$ cm. Tính tổng $AC+CD$ (đơn vị: cm).
 \shortans{{{9*k}}}
-\saithuong{{{8*k}}}{$AC$ là cạnh hay đường chéo?}
-\saithuong{{{7*k}}}{$CD$ đối diện cạnh nào?}
+\saithuong{{{8*k}}}{$AC$ bằng đoạn nào? $CD$ đối diện cạnh nào?}
+\saithuong{{{7*k}}}{$AC$ là cạnh hay đường chéo?}
 \loigiai{$AC=BD={{5*k}}$ cm (hai đường chéo bằng nhau), $CD=AB={{4*k}}$ cm. Tổng: ${{5*k}}+{{4*k}}={{9*k}}$ (cm).}
 \end{exfb}
 
@@ -169,7 +169,7 @@ Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Độ dài cạnh $CD
 %@ a = ngaunhien(5, 12)
 %@ b = ngaunhien(2, 9)
 %@ c = ngaunhien(2, 6)
-%@ dieukien: a != b
+%@ dieukien: a != b && 2*c > a - b && 2*c > b - a && 2*c < a + b
 Hình bình hành $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm; hai đường chéo cắt nhau tại $O$, $OB={{c}}$ cm. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $CD={{a}}$ cm.}{\True $OD={{c}}$ cm.}{$BD={{c}}$ cm.}{\True Góc ở đỉnh $A$ bằng góc ở đỉnh $C$.}
 \loigiai{$CD=AB={{a}}$ cm (cạnh đối). $O$ là trung điểm của $BD$ nên $OD=OB={{c}}$ cm và $BD={{2*c}}$ cm. Các góc đối bằng nhau.}
@@ -234,13 +234,14 @@ Hình thang cân $ABCD$ có hai đáy $AB$, $CD$; cạnh bên $AD={{a}}$ cm, đ�
 %@ a = ngaunhien(3, 7)
 %@ b = ngaunhien(8, 14)
 %@ c = ngaunhien(3, 6)
+%@ dieukien: 2*c > b - a
 Hình thang cân $ABCD$ có hai đáy $AB={{a}}$ cm, $CD={{b}}$ cm và cạnh bên $AD={{c}}$ cm. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $BC={{c}}$ cm.}{$AB=CD$.}{\True $AC=BD$.}{\True Góc ở đỉnh $D$ bằng góc ở đỉnh $C$.}
 \loigiai{Hai cạnh bên bằng nhau: $BC=AD={{c}}$ cm. Hai đáy song song nhưng không bằng nhau (${{a}}\ne{{b}}$). Hai đường chéo bằng nhau; hai góc kề đáy $CD$ bằng nhau.}
 \end{extf}
 
 \begin{ex}
-Hình thang cân $ABCD$ có hai đáy $AB$, $CD$. Khẳng định nào đúng?
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$. Khẳng định nào luôn đúng?
 \choice{\True $AD=BC$}{$AB=CD$ \sai{Hai đáy có dài bằng nhau không?}}{$AD$ song song với $BC$ \sai{Cặp cạnh nào song song?}}{$AC$ vuông góc với $BD$ \sai{Hai đường chéo hình thang cân có tính chất gì?}}
 \loigiai{Hai cạnh bên bằng nhau: $AD=BC$. Hai đáy song song nhưng không bằng nhau; hai cạnh bên không song song.}
 \end{ex}
