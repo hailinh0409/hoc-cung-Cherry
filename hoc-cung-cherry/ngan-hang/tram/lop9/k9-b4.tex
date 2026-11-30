@@ -1,0 +1,249 @@
+% =====================================================================
+% Toán 9 · Bài 4 (KNTT): Phương trình quy về phương trình bậc nhất một ẩn.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: dòng đẳng thức \hinhmau{dang-thuc} ở trạm 1 (chạm thừa số bằng 0), trạm 2 (đặt nhân tử chung),
+%       trạm 4 (các bước sau khi khử mẫu); trục số \hinhmau{truc-so} ở trạm 3 (giá trị làm mẫu bằng 0).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b4) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k9-b4 · phan: dai-so
+% =====================================================================
+\chude{Phương trình quy về phương trình bậc nhất một ẩn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải phương trình tích}
+\muctieu{Giải $(ax+b)(cx+d)=0$ bằng cách cho từng thừa số bằng $0$.}
+\yccd{Giải được phương trình tích có dạng (a₁x + b₁).(a₂x + b₂) = 0. Giải được phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.}
+\cherry{Chào \ten!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x-2) (x+3) = 0}}
+\chamhinh{Thay $x=2$: thừa số nào bằng $0$?}{1t1}{Chuẩn! Một thừa số bằng $0$ thì tích bằng $0$.}{Thay $x=2$ vào từng ngoặc.}
+\nhac{1t2}{$2+3=5$, khác $0$!}
+\quytac{Phương trình tích}{\[A\cdot B=0\] khi $A=0$ hoặc $B=0$.}
+\tomtat{Để giải phương trình tích $(ax+b)(cx+d)=0$, ta giải hai phương trình $ax+b=0$ và $cx+d=0$ rồi lấy tất cả các nghiệm của chúng.}
+\begin{thu}{Nghiệm của $(x-2)(x+3)=0$?}
+\dung{$x=2$; $x=-3$}{Cho từng thừa số bằng $0$.}
+\sai{$x=-2$; $x=3$}{$x-2=0$ thì $x$ bằng mấy?}
+\sai{$x=2$}{Còn thừa số $x+3$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 7)
+%@ b = ngaunhien(1, 7)
+%@ dieukien: a != b
+Các nghiệm của phương trình $(x-{{a}})(x+{{b}})=0$ là
+\choice{\True $x={{a}}$ và $x={{-b}}$}{$x={{-a}}$ và $x={{b}}$ \sai{Giải từng phương trình $x-{{a}}=0$, $x+{{b}}=0$: chuyển vế thì dấu thế nào?}}{$x={{a}}$ và $x={{b}}$ \sai{$x+{{b}}=0$ thì $x$ dương hay âm?}}{$x={{-a}}$ và $x={{-b}}$ \sai{$x-{{a}}=0$ thì $x$ dương hay âm?}}
+\loigiai{$x-{{a}}=0$ cho $x={{a}}$; $x+{{b}}=0$ cho $x={{-b}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(2, 3, 4, 5)
+%@ c = ngaunhien(1, 9)
+%@ d = ngaunhien(1, 6)
+%@ dieukien: ucln(a, c) == 1
+Các nghiệm của phương trình $({{a}}x-{{c}})(x+{{d}})=0$ là
+\choice{\True $x={{ps(c, a)}}$ và $x={{-d}}$}{$x={{ps(-c, a)}}$ và $x={{-d}}$ \sai{Giải ${{a}}x-{{c}}=0$: chuyển $-{{c}}$ sang vế phải thì dấu thế nào?}}{$x={{c}}$ và $x={{-d}}$ \sai{Từ ${{a}}x={{c}}$, đã chia cho ${{a}}$ chưa?}}{$x={{ps(c, a)}}$ và $x={{d}}$ \sai{$x+{{d}}=0$ thì $x$ dương hay âm?}}
+\loigiai{${{a}}x-{{c}}=0$ cho $x={{ps(c, a)}}$; $x+{{d}}=0$ cho $x={{-d}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(2, 8)
+%@ dieukien: a != b
+Tính tổng các nghiệm của phương trình $(x-{{a}})(x+{{b}})=0$.
+\shortans{{{a - b}}}
+\saithuong{{{a + b}}}{Nghiệm của $x+{{b}}=0$ dương hay âm?}
+\saithuong{{{b - a}}}{Xem lại dấu của cả hai nghiệm.}
+\loigiai{Hai nghiệm là $x={{a}}$ và $x={{-b}}$. Tổng: ${{a}}+({{-b}})={{a-b}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ k = chon(2, 3)
+%@ dieukien: a != b
+Cho phương trình $(x-{{a}})({{k}}x+{{k*b}})=0$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $x={{a}}$ là một nghiệm}{$x={{-a}}$ là một nghiệm}{\True $x={{-b}}$ là một nghiệm}{Phương trình chỉ có một nghiệm}
+\loigiai{$x-{{a}}=0$ cho $x={{a}}$; ${{k}}x+{{k*b}}=0$ cho $x={{-b}}$. Phương trình có hai nghiệm $x={{a}}$ và $x={{-b}}$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Các nghiệm của phương trình $x(x+{{a}})=0$ là
+\choice{\True $x=0$ và $x={{-a}}$}{$x={{-a}}$ \sai{Thừa số $x$ đứng riêng bằng $0$ khi nào?}}{$x=0$ và $x={{a}}$ \sai{$x+{{a}}=0$ thì $x$ dương hay âm?}}{$x={{a}}$ \sai{Có mấy thừa số? Cho từng thừa số bằng $0$.}}
+\loigiai{$x=0$ hoặc $x+{{a}}=0$, tức $x=0$ hoặc $x={{-a}}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đưa về phương trình tích}
+\muctieu{Chuyển hết về một vế, phân tích thành nhân tử rồi giải.}
+\yccd{Giải được phương trình tích có dạng (a₁x + b₁).(a₂x + b₂) = 0. Giải được phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x^2 - 3x = 0; dong2=x (x-3) = 0; mui1=đặt nhân tử chung}}
+\trangthai{dong=1}
+\thaotac{Đặt nhân tử chung}{dong=2; to=2t1:cam,2t2:lam}{Thành tích hai thừa số!}
+\quytac{Đưa về phương trình tích}{Chuyển hết sang một vế, vế kia bằng $0$. \\ Phân tích vế đó thành nhân tử.}
+\luuy{Không chia hai vế cho biểu thức chứa ẩn: dễ mất nghiệm.}
+\begin{thu}{$x^2=5x$. Bước đầu tiên?}
+\dung{Chuyển vế: $x^2-5x=0$}{Rồi đặt $x$ làm nhân tử chung.}
+\sai{Chia hai vế cho $x$}{Chia cho $x$ thì mất nghiệm $x=0$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Các nghiệm của phương trình $x^2-{{a}}x=0$ là
+\choice{\True $x=0$ và $x={{a}}$}{$x={{a}}$ \sai{Đặt nhân tử chung xong có mấy thừa số?}}{$x=0$ và $x={{-a}}$ \sai{$x-{{a}}=0$ thì $x$ dương hay âm?}}{$x={{-a}}$ \sai{Đặt $x$ ra ngoài rồi cho từng thừa số bằng $0$.}}
+\loigiai{$x(x-{{a}})=0$ nên $x=0$ hoặc $x={{a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Các nghiệm của phương trình $x^2-{{a*a}}=0$ là
+\choice{\True $x={{a}}$ và $x={{-a}}$}{$x={{a}}$ \sai{Bình phương số âm có ra ${{a*a}}$ không?}}{$x={{a*a}}$ \sai{Dùng hằng đẳng thức hiệu hai bình phương.}}{$x={{-a}}$ \sai{Phân tích $x^2-{{a*a}}$ thành tích hai thừa số.}}
+\loigiai{$x^2-{{a*a}}=(x-{{a}})(x+{{a}})=0$ nên $x={{a}}$ hoặc $x={{-a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 7)
+%@ b = ngaunhien(1, 7)
+%@ dieukien: a != b
+Tính tổng các nghiệm của phương trình $x(x-{{a}})={{b}}(x-{{a}})$.
+\shortans{{{a + b}}}
+\saithuong{{{b}}}{Chia hai vế cho $x-{{a}}$ là mất nghiệm đấy!}
+\saithuong{{{a - b}}}{Chuyển vế, đặt $x-{{a}}$ làm nhân tử chung, để ý dấu.}
+\loigiai{$x(x-{{a}})-{{b}}(x-{{a}})=0$, tức $(x-{{a}})(x-{{b}})=0$. Hai nghiệm $x={{a}}$, $x={{b}}$; tổng bằng ${{a+b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(2, 5)
+%@ a = ngaunhien(1, 7)
+Phương trình ${{k}}x^2+{{k*a}}x=0$ đưa được về phương trình tích nào?
+\choice{\True ${{k}}x(x+{{a}})=0$}{${{k}}x(x-{{a}})=0$ \sai{Nhân lại xem có ra $+{{k*a}}x$ không.}}{$x({{k}}x+{{a}})=0$ \sai{Nhân lại xem có ra ${{k*a}}x$ không.}}{${{k}}(x+{{a}})=0$ \sai{Nhân lại xem có ra $x^2$ không.}}
+\loigiai{Đặt ${{k}}x$ làm nhân tử chung: ${{k}}x^2+{{k*a}}x={{k}}x(x+{{a}})$.}
+\end{ex}
+
+\begin{extf}
+Cho phương trình $(2x-3)^2-(x+1)^2=0$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Phương trình đưa được về $(3x-2)(x-4)=0$}{Phương trình có một nghiệm là $x=-4$}{\True Phương trình có một nghiệm là $x=\dfrac{2}{3}$}{Phương trình chỉ có một nghiệm}
+\loigiai{Hiệu hai bình phương: $[(2x-3)+(x+1)][(2x-3)-(x+1)]=(3x-2)(x-4)=0$. Hai nghiệm: $x=\dfrac{2}{3}$ và $x=4$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm điều kiện xác định}
+\muctieu{Cho mọi mẫu chứa ẩn khác $0$ để tìm điều kiện xác định.}
+\yccd{Giải được phương trình tích có dạng (a₁x + b₁).(a₂x + b₂) = 0. Giải được phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.}
+\hinhrieng{\hinhmau{truc-so}{tu=-4; den=4; thao=chon; dung=-2}}
+\lamhinh{Chạm giá trị $x$ làm mẫu $x+2$ bằng $0$!}{Chuẩn! $x=-2$ bị loại.}{Mẫu $x+2$ bằng $0$ khi nào?}
+\nhac{2}{$2+2=4$, khác $0$!}
+\nhac{0}{$0+2=2$, khác $0$!}
+\dinhnghia{Điều kiện xác định (ĐKXĐ)}{Mọi mẫu chứa ẩn khác $0$. \\ $\dfrac{1}{x+2}=3$ có ĐKXĐ: $x\ne -2$.}
+\begin{thu}{ĐKXĐ của $\dfrac{1}{x-5}=\dfrac{2}{x}$?}
+\dung{$x\ne 5$ và $x\ne 0$}{Hai mẫu: $x-5$ và $x$.}
+\sai{$x\ne -5$ và $x\ne 0$}{$x-5=0$ khi $x$ bằng mấy?}
+\sai{$x\ne 5$}{Còn mẫu $x$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ dieukien: a != b
+Điều kiện xác định của phương trình $\dfrac{1}{x-{{a}}}+\dfrac{2}{x+{{b}}}=3$ là
+\choice{\True $x\ne {{a}}$ và $x\ne {{-b}}$}{$x\ne {{-a}}$ và $x\ne {{b}}$ \sai{Mỗi mẫu bằng $0$ khi nào? Để ý dấu.}}{$x\ne {{a}}$ và $x\ne {{b}}$ \sai{$x+{{b}}=0$ khi $x$ dương hay âm?}}{$x\ne {{-a}}$ và $x\ne {{-b}}$ \sai{$x-{{a}}=0$ khi $x$ dương hay âm?}}
+\loigiai{Cần $x-{{a}}\ne 0$ và $x+{{b}}\ne 0$, tức $x\ne {{a}}$ và $x\ne {{-b}}$.}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(2, 5)
+%@ a = ngaunhien(1, 6)
+Điều kiện xác định của phương trình $\dfrac{x}{{{k}}x-{{k*a}}}=1$ là
+\choice{\True $x\ne {{a}}$}{$x\ne {{k*a}}$ \sai{Từ ${{k}}x={{k*a}}$, đã chia cho ${{k}}$ chưa?}}{$x\ne {{-a}}$ \sai{Chuyển $-{{k*a}}$ sang vế phải thì dấu thế nào?}}{$x\ne 0$ \sai{Thay $x=0$ vào mẫu: có bằng $0$ không?}}
+\loigiai{${{k}}x-{{k*a}}\ne 0$ khi ${{k}}x\ne {{k*a}}$, tức $x\ne {{a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 7)
+%@ b = ngaunhien(1, 7)
+%@ dieukien: a != b
+Phương trình $\dfrac{3}{x+{{a}}}=\dfrac{1}{x-{{b}}}$ có điều kiện xác định $x\ne p$ và $x\ne q$. Tính $p+q$.
+\shortans{{{b - a}}}
+\saithuong{{{a - b}}}{Mỗi mẫu bằng $0$ khi nào? Để ý dấu.}
+\saithuong{{{a + b}}}{Mẫu $x+{{a}}$ bằng $0$ khi $x$ dương hay âm?}
+\loigiai{ĐKXĐ: $x\ne {{-a}}$ và $x\ne {{b}}$. Vậy $p+q={{-a}}+{{b}}={{b-a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+Điều kiện xác định của phương trình $\dfrac{5}{x^2-{{a*a}}}=1$ là
+\choice{\True $x\ne {{a}}$ và $x\ne {{-a}}$}{$x\ne {{a}}$ \sai{Phân tích mẫu thành nhân tử: có mấy nhân tử?}}{$x\ne {{a*a}}$ \sai{Mẫu là $x^2-{{a*a}}$, thay thử $x={{a*a}}$ xem.}}{Không cần điều kiện \sai{Mẫu chứa ẩn có thể bằng $0$ không?}}
+\loigiai{$x^2-{{a*a}}=(x-{{a}})(x+{{a}})\ne 0$ nên $x\ne {{a}}$ và $x\ne {{-a}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+Cho phương trình $\dfrac{x+{{a}}}{x-{{b}}}=\dfrac{2}{x}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Điều kiện xác định có $x\ne {{b}}$}{Điều kiện xác định có $x\ne {{-a}}$}{\True $x=0$ không thể là nghiệm}{$x={{b}}$ có thể là nghiệm}
+\loigiai{Chỉ cần các mẫu khác $0$: $x\ne {{b}}$ và $x\ne 0$. Tử $x+{{a}}$ được phép bằng $0$. Giá trị $0$ và ${{b}}$ bị loại nên không thể là nghiệm.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải phương trình chứa ẩn ở mẫu}
+\muctieu{Tìm ĐKXĐ, quy đồng, khử mẫu, giải rồi đối chiếu điều kiện.}
+\yccd{Giải được phương trình tích có dạng (a₁x + b₁).(a₂x + b₂) = 0. Giải được phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.}
+\quytac{Bốn bước}{1. Tìm ĐKXĐ. \\ 2. Quy đồng, khử mẫu. \\ 3. Giải phương trình. \\ 4. Đối chiếu ĐKXĐ, kết luận.}
+\cherry{Giải $\dfrac{x+2}{x-1}=2$ với $x\ne 1$ nhé!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x + 2 = 2(x-1); dong2=x + 2 = 2x - 2; dong3=x = 4; mui1=phá ngoặc; mui2=chuyển vế, thu gọn}}
+\trangthai{dong=1}
+\thaotac{Phá ngoặc}{dong=2}{Nhân $2$ với cả $x$ và $-1$.}
+\thaotac{Chuyển vế}{dong=3}{$x=4\ne 1$: nhận!}
+\luuy{Giá trị tìm được trùng giá trị bị loại thì phải loại.}
+\begin{thu}{ĐKXĐ $x\ne 1$, giải ra $x=1$. Kết luận?}
+\dung{Vô nghiệm}{$x=1$ trái ĐKXĐ nên loại.}
+\sai{Nghiệm $x=1$}{Đối chiếu ĐKXĐ chưa?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(-4, -3, -2, -1, 1, 2, 3, 4)
+%@ b = chon(-5, -3, -1, 1, 3, 5)
+%@ dieukien: a != b
+Giải một phương trình có ĐKXĐ $x\ne {{a}}$, sau khi khử mẫu tìm được $x={{a}}$ hoặc $x={{b}}$. Nghiệm của phương trình là
+\choice{\True $x={{b}}$}{$x={{a}}$ và $x={{b}}$ \sai{Đối chiếu ĐKXĐ chưa?}}{$x={{a}}$ \sai{Giá trị nào trái ĐKXĐ?}}{Vô nghiệm \sai{Còn giá trị nào thỏa ĐKXĐ không?}}
+\loigiai{$x={{a}}$ trái ĐKXĐ nên loại; $x={{b}}$ thỏa ĐKXĐ. Nghiệm: $x={{b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 7)
+%@ b = ngaunhien(1, 5)
+Giải phương trình $\dfrac{x+{{a}}}{x-{{b}}}=2$. Nghiệm là bao nhiêu?
+\shortans{{{a + 2*b}}}
+\saithuong{{{a + b}}}{Đã nhân $2$ với cả hai số hạng của $x-{{b}}$ chưa?}
+\saithuong{{{2*b - a}}}{Chuyển ${{a}}$ sang vế kia thì dấu thế nào?}
+\loigiai{ĐKXĐ: $x\ne {{b}}$. Khử mẫu: $x+{{a}}=2(x-{{b}})=2x-{{2*b}}$, suy ra $x={{a+2*b}}$ (thỏa ĐKXĐ).}
+\end{exfb}
+
+\begin{ex}
+Phương trình $\dfrac{x}{x-2}+1=\dfrac{2}{x-2}$ có bao nhiêu nghiệm?
+\choice{\True Vô nghiệm}{Một nghiệm \sai{Giá trị tìm được có thỏa ĐKXĐ $x\ne 2$ không?}}{Hai nghiệm \sai{Khử mẫu xong được phương trình bậc mấy?}}{Vô số nghiệm \sai{Khử mẫu rồi giải thử xem.}}
+\loigiai{ĐKXĐ: $x\ne 2$. Khử mẫu: $x+(x-2)=2$, suy ra $2x=4$, $x=2$. Giá trị này trái ĐKXĐ nên phương trình vô nghiệm.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 4, 6, 8)
+%@ ans = 3*a/2 + 1
+Giải phương trình $\dfrac{x-{{a}}}{x+2}=\dfrac{1}{3}$. Nghiệm là bao nhiêu?
+\shortans{{{ans}}}
+\saithuong{{{(a + 2)/2}}}{Đã nhân $3$ với cả hai số hạng của $x-{{a}}$ chưa?}
+\saithuong{{{3*a + 2}}}{Từ $2x={{3*a+2}}$, đã chia cho $2$ chưa?}
+\loigiai{ĐKXĐ: $x\ne -2$. Khử mẫu: $3(x-{{a}})=x+2$, suy ra $2x={{3*a+2}}$, $x={{ans}}$ (thỏa ĐKXĐ).}
+\end{exfb}
+
+\begin{extf}
+Cho phương trình $\dfrac{x+2}{x-3}=2$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Điều kiện xác định là $x\ne 3$}{Khử mẫu được $x+2=2x-3$}{\True Phương trình có nghiệm duy nhất $x=8$}{$x=-2$ là một nghiệm}
+\loigiai{Khử mẫu: $x+2=2(x-3)=2x-6$, nên $x=8$ (thỏa $x\ne 3$). Thay $x=-2$: vế trái bằng $0\ne 2$.}
+\end{extf}
+\end{tram}

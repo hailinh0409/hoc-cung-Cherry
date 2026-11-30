@@ -1,0 +1,205 @@
+% =====================================================================
+% Toán 6 · Bài 10 (KNTT): Số nguyên tố. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{tap-hop} thao=chon-so (chọn số nguyên tố, trạm 1); trạm 2 dùng chuỗi \begin{tinh} (Cậu tính)
+%       thay cho sơ đồ cột dọc; trạm 3: \hinhmau{luy-thua} thao=gop (viết gọn) và \hinhmau{tinh-buoc} (nhân lại để kiểm tra).
+% Còn chờ: hình mẫu "phân tích theo cột dọc" (học sinh chọn số chia nguyên tố, app ghi thương) cho trạm 2.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b10) khi hợp kỹ năng của trạm.
+% Mã bài: k6-b10 · phan: dai-so
+% =====================================================================
+\chude{Số nguyên tố}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân biệt số nguyên tố và hợp số}
+\muctieu{Nhận ra số nguyên tố, hợp số; biết $0$ và $1$ không là số nguyên tố, cũng không là hợp số.}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản.}
+\cherry{Chào \ten!}
+\dinhnghia{Số nguyên tố}{Lớn hơn $1$, chỉ có hai ước: $1$ và chính nó. \\ Hợp số: lớn hơn $1$, có nhiều hơn hai ước.}
+\hinhrieng{\hinhmau{tap-hop}{ten=P; thao=chon-so; the=2,9,11,15,17,21,23,27; dung=2,11,17,23}}
+\lamhinh{Chọn các số nguyên tố!}{Chuẩn! Chỉ có ước 1 và chính nó.}{Thử chia cho 2, 3, 5 xem!}
+\nhac{9}{$9$ chia hết cho $3$!}
+\nhac{15}{$15$ chia hết cho $3$!}
+\nhac{21}{$21$ chia hết cho $3$!}
+\nhac{27}{$27$ chia hết cho $3$!}
+\luuy{$0$ và $1$: không là số nguyên tố, \\ cũng không là hợp số.}
+\begin{thu}{$1$ là số nguyên tố?}
+\dung{Không}{$1$ chỉ có một ước.}
+\sai{Có}{Số nguyên tố có đúng hai ước. $1$ có mấy ước?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ p = chon(29, 31, 37, 41, 43, 47, 53, 59, 61)
+%@ c = chon(21, 33, 39, 51)
+%@ d = chon(35, 49, 55, 65)
+%@ e = chon(27, 45, 57, 63)
+Số nào sau đây là số nguyên tố?
+\choice{${{c}}$ \sai{${{c}}$ có chia hết cho $3$ không?}}{\True ${{p}}$}{${{d}}$ \sai{Thử chia ${{d}}$ cho $5$, cho $7$.}}{${{e}}$ \sai{Tổng các chữ số của ${{e}}$ có chia hết cho $3$ không?}}
+\loigiai{${{p}}$ chỉ có hai ước là $1$ và ${{p}}$. Các số còn lại đều có thêm ước khác.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ p = chon(13, 19, 23)
+%@ q = chon(29, 31, 37)
+%@ r = chon(41, 43, 47)
+%@ c = chon(51, 57, 87, 91)
+Số nào sau đây là hợp số?
+\choice{${{p}}$ \sai{${{p}}$ có ước nào khác $1$ và chính nó không?}}{${{q}}$ \sai{${{q}}$ có ước nào khác $1$ và chính nó không?}}{${{r}}$ \sai{${{r}}$ có ước nào khác $1$ và chính nó không?}}{\True ${{c}}$}
+\loigiai{${{c}}$ có thêm ước khác $1$ và chính nó (thử chia cho $3$, cho $7$) nên là hợp số.}
+\end{ex}
+
+\begin{ex}
+%@ p = chon(3, 7)
+%@ q = chon(11, 13, 17, 19)
+Vì sao ${{p*q}}$ là hợp số?
+\choice{\True Vì ${{p*q}}\,\vdots\,{{p}}$}{Vì ${{p*q}}$ là số lẻ \sai{Số lẻ có luôn là hợp số không? Thử với $7$.}}{Vì ${{p*q}}$ lớn hơn $10$ \sai{$11$ lớn hơn $10$, có là hợp số không?}}{Vì ${{p*q}}$ có hai ước \sai{Số có đúng hai ước gọi là gì?}}
+\loigiai{${{p*q}}={{p}}\cdot{{q}}$ có các ước $1;\,{{p}};\,{{q}};\,{{p*q}}$, nhiều hơn hai ước.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{Mọi số nguyên tố đều là số lẻ}{\True $2$ là số nguyên tố nhỏ nhất}{\True Tích của hai số nguyên tố là một hợp số}{$1$ là số nguyên tố}
+\loigiai{$2$ là số nguyên tố chẵn. Tích $p\cdot q$ có ít nhất các ước $1;\,p;\,q;\,p\cdot q$ nên là hợp số. $1$ chỉ có một ước.}
+\end{extf}
+
+\begin{exfb}
+Có bao nhiêu số nguyên tố nhỏ hơn $20$?
+\shortans{8}
+\saithuong{9}{$1$ có phải số nguyên tố không?}
+\saithuong{7}{Có quên số nguyên tố chẵn không?}
+\loigiai{$2;\,3;\,5;\,7;\,11;\,13;\,17;\,19$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân tích ra thừa số nguyên tố theo cột dọc}
+\muctieu{Chia lần lượt cho số nguyên tố nhỏ nhất.}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản.}
+\quytac{Cột dọc}{Chia cho số nguyên tố nhỏ nhất có thể. \\ Làm tiếp với thương, đến khi được $1$.}
+\vidu{Phân tích $60$ theo cột dọc.}{$60:2=30$ \\ $30:2=15$ \\ $15:3=5$ \\ $5:5=1$ \\ Vậy $60=2\cdot 2\cdot 3\cdot 5$.}
+\begin{tinh}{Phân tích $84$: chia cho số nào trước?}
+\dung{$2$}{$84$ chẵn: $84:2=42$.}
+\sai{$3$}{Số nguyên tố nhỏ nhất là $2$. $84$ chẵn mà!}
+\sai{$4$}{$4$ có phải số nguyên tố không?}
+\end{tinh}
+\begin{tinh}{$42:2=21$. Chia $21$ cho số nào?}
+\dung{$3$}{$21:3=7$.}
+\sai{$2$}{$21$ là số lẻ rồi!}
+\sai{$7$}{Có số nguyên tố nào nhỏ hơn $7$ chia hết $21$ không?}
+\end{tinh}
+\begin{tinh}{$7:7=1$. Vậy $84$ bằng?}
+\dung{$2\cdot 2\cdot 3\cdot 7$}{Các số chia ở cột phải.}
+\sai{$2\cdot 3\cdot 7$}{Đã chia cho $2$ mấy lần?}
+\end{tinh}
+\ketluan{Chuẩn! Các thừa số đều là số nguyên tố.}
+\begin{thu}{$30$ phân tích ra thừa số nguyên tố là?}
+\dung{$2\cdot 3\cdot 5$}{$30:2=15$, $15:3=5$, $5:5=1$.}
+\sai{$5\cdot 6$}{$6$ có phải số nguyên tố không?}
+\sai{$2\cdot 15$}{$15$ có phải số nguyên tố không?}
+\end{thu}
+\tomtat{Phân tích theo cột dọc: chia số đó cho số nguyên tố nhỏ nhất mà nó chia hết, ghi thương bên dưới; làm tiếp với thương cho đến khi được $1$. Tích các số chia (đều là số nguyên tố) là kết quả phân tích.}
+
+\begin{ex}
+\vuasuc
+%@ k = chon(7, 11, 13, 17, 19, 23, 29, 31)
+%@ n = 3*k
+Phân tích ${{n}}$ theo cột dọc, ta chia cho số nào đầu tiên?
+\choice{$2$ \sai{${{n}}$ là số chẵn hay lẻ?}}{\True $3$}{$5$ \sai{Còn số nguyên tố nào nhỏ hơn $5$ chia hết ${{n}}$ không?}}{$9$ \sai{$9$ có phải số nguyên tố không?}}
+\loigiai{${{n}}$ lẻ nên không chia hết cho $2$; tổng các chữ số chia hết cho $3$ nên chia cho $3$ trước: ${{n}}:3={{k}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ p = chon(3, 5)
+%@ q = chon(7, 11, 13)
+Kết quả phân tích ${{2*p*q}}$ ra thừa số nguyên tố là
+\choice{\True $2\cdot{{p}}\cdot{{q}}$}{$2\cdot{{p*q}}$ \sai{${{p*q}}$ có phải số nguyên tố không?}}{${{2*p}}\cdot{{q}}$ \sai{${{2*p}}$ có phải số nguyên tố không?}}{$1\cdot 2\cdot{{p}}\cdot{{q}}$ \sai{$1$ có phải số nguyên tố không?}}
+\loigiai{${{2*p*q}}:2={{p*q}}$, ${{p*q}}:{{p}}={{q}}$, ${{q}}:{{q}}=1$. Vậy ${{2*p*q}}=2\cdot{{p}}\cdot{{q}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(1, 3)
+%@ q = chon(7, 11, 13, 17, 19)
+%@ n = 2^x*3*q
+Phân tích ${{n}}$ ra thừa số nguyên tố. Thừa số nguyên tố lớn nhất là bao nhiêu?
+\shortans{{{q}}}
+\saithuong{3}{Đã chia đến khi được $1$ chưa?}
+\saithuong{{{3*q}}}{${{3*q}}$ có phải số nguyên tố không?}
+\loigiai{Chia lần lượt cho $2$ (${{x}}$ lần), cho $3$, rồi cho ${{q}}$ thì được $1$. Thừa số nguyên tố lớn nhất là ${{q}}$.}
+\end{exfb}
+
+\begin{extf}
+Bạn An phân tích $120=2\cdot 3\cdot 4\cdot 5$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{An phân tích đúng}{\True $4$ không phải là số nguyên tố}{\True $120=2\cdot 2\cdot 2\cdot 3\cdot 5$}{$120$ có bốn ước nguyên tố}
+\loigiai{$4=2\cdot 2$ nên $120=2\cdot 2\cdot 2\cdot 3\cdot 5$. Các ước nguyên tố của $120$ là $2;\,3;\,5$ (ba ước).}
+\end{extf}
+
+\begin{exfb}
+Phân tích $126=2\cdot 3\cdot 3\cdot x$, với $x$ là số nguyên tố. Tìm $x$.
+\shortans{7}
+\saithuong{9}{Tích $2\cdot 3\cdot 3\cdot 9$ có bằng $126$ không?}
+\saithuong{21}{$21$ có phải số nguyên tố không?}
+\loigiai{$126:2=63$, $63:3=21$, $21:3=7$, $7:7=1$. Vậy $x=7$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết kết quả phân tích bằng lũy thừa}
+\muctieu{Viết gọn và kiểm tra lại bằng phép nhân.}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản. Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
+\vidu{$72=2\cdot 2\cdot 2\cdot 3\cdot 3$}{Ba thừa số $2$, hai thừa số $3$.}
+\hinhrieng{\hinhmau{luy-thua}{co=2; mu=3; thao=gop}}
+\lamhinh{Viết gọn ba thừa số 2!}{Chuẩn! $2^3$.}{Đếm số thừa số $2$.}
+\quytac{Viết gọn}{\[72=2^3\cdot 3^2\]}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=2^3*3^2}}
+\lamhinh{Nhân lại để kiểm tra!}{Đúng 72 rồi!}{Lũy thừa trước, nhân sau.}
+\nhac{nhan}{Tính lũy thừa trước!}
+\begin{thu}{$60=2\cdot 2\cdot 3\cdot 5$ viết gọn là?}
+\dung{$2^2\cdot 3\cdot 5$}{Hai thừa số $2$.}
+\sai{$4\cdot 3\cdot 5$}{$4$ không phải số nguyên tố!}
+\sai{$2^2\cdot 15$}{$15$ có phải số nguyên tố không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ x = chon(3, 4)
+%@ n = 2^x*15
+Kết quả phân tích ${{n}}$ ra thừa số nguyên tố là
+\choice{\True $2^{{{x}}}\cdot 3\cdot 5$}{${{2^x}}\cdot 3\cdot 5$ \sai{${{2^x}}$ có phải số nguyên tố không?}}{$2^{{{x}}}\cdot 15$ \sai{$15$ có phải số nguyên tố không?}}{$2\cdot{{x}}\cdot 3\cdot 5$ \sai{$2^{{{x}}}$ là $2\cdot{{x}}$ hay ${{x}}$ thừa số $2$?}}
+\loigiai{${{n}}={{2^x}}\cdot 15$, mà ${{2^x}}$ là tích của ${{x}}$ thừa số $2$ và $15=3\cdot 5$. Vậy ${{n}}=2^{{{x}}}\cdot 3\cdot 5$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ x = ngaunhien(2, 5)
+%@ y = ngaunhien(2, 3)
+%@ dieukien: x != y
+Phân tích số ${{2^x*3^y}}$ ra thừa số nguyên tố được $2^m\cdot 3^n$. Tìm $m$.
+\shortans{{{x}}}
+\saithuong{{{y}}}{Đó là số mũ của $3$. Số mũ của $2$ là mấy?}
+\loigiai{${{2^x*3^y}}$ chia hết cho $2$ đúng ${{x}}$ lần liên tiếp, nên ${{2^x*3^y}}=2^{{{x}}}\cdot 3^{{{y}}}$ và $m={{x}}$.}
+\end{exfb}
+
+\begin{ex}
+Tập hợp các ước nguyên tố của $90$ là
+\choice{\True $\{2;\,3;\,5\}$}{$\{2;\,3;\,5;\,9\}$ \sai{$9$ có phải số nguyên tố không?}}{$\{1;\,2;\,3;\,5\}$ \sai{$1$ có phải số nguyên tố không?}}{$\{2;\,5;\,9\}$ \sai{$9$ có phải số nguyên tố không?}}
+\loigiai{$90=2\cdot 3^2\cdot 5$ nên các ước nguyên tố là $2;\,3;\,5$.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(2, 4)
+%@ y = ngaunhien(2, 3)
+Số nào có kết quả phân tích ra thừa số nguyên tố là $2^{{{x}}}\cdot 3^{{{y}}}$?
+\shortans{{{2^x*3^y}}}
+\saithuong{{{6*x*y}}}{$2^{{{x}}}$ là ${{x}}$ thừa số $2$ nhân với nhau, đâu phải $2\cdot{{x}}$.}
+\loigiai{$2^{{{x}}}={{2^x}}$, $3^{{{y}}}={{3^y}}$, nên $2^{{{x}}}\cdot 3^{{{y}}}={{2^x}}\cdot{{3^y}}={{2^x*3^y}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $72=2^3\cdot 3^2$ là kết quả phân tích $72$ ra thừa số nguyên tố}{$72=8\cdot 9$ là kết quả phân tích $72$ ra thừa số nguyên tố}{\True $48=2^4\cdot 3$}{$100=10^2$ là kết quả phân tích $100$ ra thừa số nguyên tố}
+\loigiai{$8$, $9$, $10$ không phải số nguyên tố. Đúng là $72=2^3\cdot 3^2$ và $100=2^2\cdot 5^2$.}
+\end{extf}
+\end{tram}

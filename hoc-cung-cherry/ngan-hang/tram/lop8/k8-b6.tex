@@ -1,0 +1,308 @@
+% =====================================================================
+% Toán 8 · Bài 6 (KNTT): Hiệu hai bình phương. Bình phương của một tổng hay một hiệu.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 5 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 1 (thay số kiểm tra hai vế), trạm 2 (A^2 − B^2),
+% trạm 3 (chạm hạng tử 2AB), trạm 4 (nhận ra 2AB), trạm 5 (tính nhanh 21·19).
+% Còn chờ: hình mẫu "hình vuông ghép" (minh họa (a+b)^2 bằng diện tích) cho trạm 3.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (bản published "Hiệu hai bình phương…") khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b6 · phan: dai-so
+% =====================================================================
+\chude{Hiệu hai bình phương. Bình phương của một tổng hay một hiệu}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân biệt đẳng thức và hằng đẳng thức}
+\muctieu{Nhận ra đẳng thức đúng với mọi giá trị của biến.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\cherry{Chào \ten!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x(x+2) = x^2 + 2x; dong2=1·3 = 1 + 2; dong3=2·4 = 4 + 4; mui1=thay x = 1; mui2=thay x = 2}}
+\trangthai{dong=1}
+\thaotac{Thử x = 1}{dong=2; to=2t1:lam,2p1:lam,2p2:lam}{Hai vế đều bằng $3$.}
+\thaotac{Thử x = 2}{dong=3; to=3t1:luc,3p1:luc,3p2:luc}{Đều bằng $8$. Số nào cũng đúng!}
+\dinhnghia{Hằng đẳng thức}{Đẳng thức đúng với mọi giá trị của biến. \\ \[x(x+2)=x^2+2x\]}
+\tomtat{Hằng đẳng thức (đồng nhất thức) là đẳng thức mà hai vế luôn nhận giá trị bằng nhau tại mọi giá trị của biến.}
+\begin{thu}{$x+3=5$ có phải hằng đẳng thức?}
+\dung{Không}{Chỉ đúng khi $x$ bằng $2$.}
+\sai{Có}{Thử $x$ bằng $0$ xem!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Đẳng thức nào sau đây là một hằng đẳng thức?
+\choice{\True $x(x+{{a}})=x^2+{{a}}x$}{$x+{{a}}={{a+2}}$ \sai{Thử $x=0$: hai vế có bằng nhau không?}}{$x^2={{a}}x$ \sai{Thử $x=1$: hai vế có bằng nhau không?}}{$(x+1)^2=x^2+1$ \sai{Thử $x=1$: hai vế có bằng nhau không?}}
+\loigiai{Bỏ ngoặc: $x(x+{{a}})=x^2+{{a}}x$ đúng với mọi $x$. Các đẳng thức còn lại sai khi thay $x=1$ hoặc $x=0$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 15)
+%@ dieukien: b != a
+Đẳng thức $x+{{a}}={{b}}$ đúng khi nào?
+\choice{\True Chỉ khi $x={{b-a}}$}{Với mọi giá trị của $x$ \sai{Thử $x=0$: vế trái có bằng ${{b}}$ không?}}{Không có giá trị nào của $x$ \sai{Tìm một số cộng ${{a}}$ được ${{b}}$ xem!}}{Chỉ khi $x={{a+b}}$ \sai{Thay vào: ${{a+b}}+{{a}}$ có bằng ${{b}}$ không?}}
+\loigiai{$x+{{a}}={{b}}$ khi $x={{b}}-{{a}}={{b-a}}$. Đẳng thức này không phải hằng đẳng thức.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Mỗi đẳng thức sau có phải là hằng đẳng thức không?
+\choiceTF{\True $x({{a}}-x)={{a}}x-x^2$}{$x+{{a}}={{2*a}}$}{\True $(x+1)^2=x^2+2x+1$}{$(x+y)^2=x^2+y^2$}
+\loigiai{$x({{a}}-x)={{a}}x-x^2$ và $(x+1)^2=x^2+2x+1$ đúng với mọi $x$. $x+{{a}}={{2*a}}$ chỉ đúng khi $x={{a}}$. Với $x=y=1$: $(1+1)^2=4$ còn $1^2+1^2=2$.}
+\end{extf}
+
+\begin{exfb}
+%@ x0 = ngaunhien(2, 6)
+Thay $x={{x0}}$ vào hai vế của $(x+1)^2=x^2+1$. Vế trái lớn hơn vế phải bao nhiêu?
+\shortans{{{2*x0}}}
+\saithuong{0}{Tính lại $({{x0}}+1)^2$ và ${{x0}}^2+1$ nhé.}
+\saithuong{1}{Bình phương cả tổng ${{x0}}+1$ trước, rồi so sánh.}
+\loigiai{Vế trái: $({{x0}}+1)^2={{(x0+1)*(x0+1)}}$. Vế phải: ${{x0}}^2+1={{x0*x0+1}}$. Chênh lệch ${{2*x0}}$, nên $(x+1)^2=x^2+1$ không phải hằng đẳng thức.}
+\end{exfb}
+
+\begin{ex}
+Đẳng thức $A=B$ là một hằng đẳng thức khi
+\choice{\True hai vế bằng nhau tại mọi giá trị của biến}{hai vế bằng nhau tại một giá trị của biến \sai{$x+3=5$ đúng khi $x=2$. Nó có là hằng đẳng thức không?}}{hai vế có cùng số hạng tử \sai{Số hạng tử có quyết định hai vế bằng nhau không?}}{vế trái là một tích \sai{$x(x+1)=5$ có vế trái là tích. Nó đúng với mọi $x$ không?}}
+\loigiai{Hằng đẳng thức là đẳng thức đúng với mọi giá trị của biến.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai triển hiệu hai bình phương}
+\muctieu{Dùng $a^2-b^2=(a-b)(a+b)$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=9x^2 - 4 = (3x)^2 - 2^2; dong2=9x^2 - 4 = (3x−2)(3x+2); mui1=A = 3x, B = 2}}
+\trangthai{dong=1}
+\chamhinh{Chạm $A^2$!}{1p1}{Chuẩn! $A$ là $3x$.}{Bình phương của biểu thức có $x$!}
+\nhac{1p2}{Đó là $B^2$!}
+\nhac{1t1}{Nhìn vế phải nhé!}
+\saukhitra{dong=2; to=1p1:cam,1p2:lam,2p1:luc}
+\congthuc{Hiệu hai bình phương}{\[A^2-B^2=(A-B)(A+B)\]}
+\begin{thu}{$x^2-25=\ldots$}
+\dung{$(x-5)(x+5)$}{$25$ là $5^2$.}
+\sai{$(x-25)(x+25)$}{$25$ là bình phương của số nào?}
+\sai{$(x-5)^2$}{Đó là bình phương của một hiệu!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Viết $x^2-{{a*a}}$ dưới dạng tích, ta được
+\choice{\True $(x-{{a}})(x+{{a}})$}{$(x-{{a*a}})(x+{{a*a}})$ \sai{${{a*a}}$ là bình phương của số nào?}}{$(x-{{a}})^2$ \sai{Khai triển thử: có ra hiệu hai bình phương không?}}{$x(x-{{a*a}})$ \sai{Hạng tử ${{a*a}}$ có chứa $x$ không?}}
+\loigiai{$x^2-{{a*a}}=x^2-{{a}}^2=(x-{{a}})(x+{{a}})$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Tính $(x+{{a}})(x-{{a}})$.
+\choice{\True $x^2-{{a*a}}$}{$x^2+{{a*a}}$ \sai{$(A+B)(A-B)$ là hiệu hay tổng?}}{$x^2-{{a}}$ \sai{Bình phương $B$ chưa?}}{$x^2-{{2*a}}x+{{a*a}}$ \sai{Đó là khai triển của bình phương nào?}}
+\loigiai{$(x+{{a}})(x-{{a}})=x^2-{{a}}^2=x^2-{{a*a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ dieukien: a != b
+Viết ${{a*a}}x^2-{{b*b}}y^2$ dưới dạng tích, ta được
+\choice{\True $({{a}}x-{{b}}y)({{a}}x+{{b}}y)$}{$({{a*a}}x-{{b*b}}y)({{a*a}}x+{{b*b}}y)$ \sai{${{a*a}}x^2$ là bình phương của biểu thức nào?}}{$({{a}}x-{{b}}y)^2$ \sai{Hiệu hai bình phương là một tích hay một bình phương?}}{$({{a}}x+{{b}}y)^2$ \sai{Hiệu hai bình phương là một tích hay một bình phương?}}
+\loigiai{${{a*a}}x^2-{{b*b}}y^2=({{a}}x)^2-({{b}}y)^2=({{a}}x-{{b}}y)({{a}}x+{{b}}y)$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+Biết $(x-{{a}})(x+{{a}})=x^2-m$ với mọi $x$. Tìm $m$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Hằng đẳng thức có $B^2$ chứ!}
+\saithuong{{{2*a}}}{$B^2$ là $B\cdot B$, không phải $2B$.}
+\loigiai{$(x-{{a}})(x+{{a}})=x^2-{{a}}^2=x^2-{{a*a}}$. Vậy $m={{a*a}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Cho $A=x^2-{{a*a}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A=(x-{{a}})(x+{{a}})$}{$A=(x-{{a}})^2$}{\True Tại $x={{a}}$ thì $A=0$}{$A=(x-{{a*a}})(x+{{a*a}})$}
+\loigiai{$A=x^2-{{a}}^2=(x-{{a}})(x+{{a}})$; tại $x={{a}}$ thì $A=0$. Còn $(x-{{a}})^2=x^2-{{2*a}}x+{{a*a}}\ne A$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai triển bình phương của một tổng, một hiệu}
+\muctieu{Khai triển $(a\pm b)^2$, nhớ hạng tử $2ab$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x+3)^2 = x^2 + 2·x·3 + 3^2; dong2=(x+3)^2 = x^2 + 6x + 9; mui1=tính 2·x·3 và 3^2}}
+\trangthai{dong=1}
+\chamhinh{Chạm hạng tử $2AB$!}{1p2}{Chuẩn! $2\cdot x\cdot 3$ là $6x$.}{Hạng tử có cả $x$ và $3$!}
+\nhac{1p1}{Đó là $A^2$!}
+\nhac{1p3}{Đó là $B^2$!}
+\saukhitra{dong=2; to=1p2:cam,2p2:cam}
+\congthuc{Bình phương của tổng, hiệu}{\[(A+B)^2=A^2+2AB+B^2\] \[(A-B)^2=A^2-2AB+B^2\]}
+\luuy{Đừng quên $2AB$: \[(A+B)^2\ne A^2+B^2\]}
+\begin{thu}{$(x-4)^2=\ldots$}
+\dung{$x^2-8x+16$}{$2\cdot x\cdot 4$ là $8x$, mang dấu trừ.}
+\sai{$x^2-16$}{Còn hạng tử $2AB$!}
+\sai{$x^2-4x+16$}{Hệ số $2$ của $2AB$ đâu?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 8)
+Khai triển $(x+{{a}})^2$, ta được
+\choice{\True $x^2+{{2*a}}x+{{a*a}}$}{$x^2+{{a*a}}$ \sai{Hạng tử $2AB$ đâu rồi?}}{$x^2+{{a}}x+{{a*a}}$ \sai{Hạng tử giữa là $2AB$: nhân đủ chưa?}}{$x^2+{{2*a}}x+{{2*a}}$ \sai{$B^2$ là $B\cdot B$ hay $2B$?}}
+\loigiai{$(x+{{a}})^2=x^2+2\cdot x\cdot{{a}}+{{a}}^2=x^2+{{2*a}}x+{{a*a}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Khai triển $(x-{{a}})^2$, ta được
+\choice{\True $x^2-{{2*a}}x+{{a*a}}$}{$x^2-{{a*a}}$ \sai{Hạng tử $2AB$ đâu rồi?}}{$x^2-{{2*a}}x-{{a*a}}$ \sai{$B^2$ mang dấu gì?}}{$x^2+{{2*a}}x+{{a*a}}$ \sai{Bình phương của hiệu: hạng tử giữa mang dấu gì?}}
+\loigiai{$(x-{{a}})^2=x^2-2\cdot x\cdot{{a}}+{{a}}^2=x^2-{{2*a}}x+{{a*a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 5)
+%@ dieukien: a != b
+Khai triển $({{a}}x-{{b}})^2$, ta được
+\choice{\True ${{a*a}}x^2-{{2*a*b}}x+{{b*b}}$}{${{a}}x^2-{{2*a*b}}x+{{b*b}}$ \sai{$A$ là ${{a}}x$. $A^2$ bằng gì?}}{${{a*a}}x^2-{{a*b}}x+{{b*b}}$ \sai{Hạng tử giữa là $2AB$: nhân đủ chưa?}}{${{a*a}}x^2-{{2*a*b}}x-{{b*b}}$ \sai{$B^2$ mang dấu gì?}}
+\loigiai{$({{a}}x-{{b}})^2=({{a}}x)^2-2\cdot{{a}}x\cdot{{b}}+{{b}}^2={{a*a}}x^2-{{2*a*b}}x+{{b*b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ dieukien: a != b
+Tìm hệ số của $xy$ trong khai triển của $({{a}}x+{{b}}y)^2$.
+\shortans{{{2*a*b}}}
+\saithuong{{{a*b}}}{Hạng tử giữa là $2AB$: nhân đủ chưa?}
+\saithuong{{{a*a+b*b}}}{Hạng tử chứa $xy$ là $2AB$ thôi.}
+\loigiai{$({{a}}x+{{b}}y)^2={{a*a}}x^2+2\cdot{{a}}x\cdot{{b}}y+{{b*b}}y^2={{a*a}}x^2+{{2*a*b}}xy+{{b*b}}y^2$. Hệ số của $xy$ là ${{2*a*b}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Với mọi $x$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{$(x+{{a}})^2=x^2+{{a*a}}$}{\True $(x-{{a}})^2=({{a}}-x)^2$}{\True $(x+{{a}})^2=x^2+{{2*a}}x+{{a*a}}$}{$(x-{{a}})^2=x^2-{{a*a}}$}
+\loigiai{$(x+{{a}})^2=x^2+{{2*a}}x+{{a*a}}$; $(x-{{a}})^2=x^2-{{2*a}}x+{{a*a}}$. Hai số đối nhau có bình phương bằng nhau nên $(x-{{a}})^2=({{a}}-x)^2$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết biểu thức thành bình phương}
+\muctieu{Nhận ra dạng $a^2\pm 2ab+b^2$ để viết thành bình phương.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x^2 + 6x + 9 = x^2 + 2·x·3 + 3^2; dong2=x^2 + 6x + 9 = (x+3)^2; mui1=A = x, B = 3}}
+\trangthai{dong=1}
+\chamhinh{Chạm hạng tử $2AB$!}{1p2}{Chuẩn! $6x$ là $2\cdot x\cdot 3$.}{Hạng tử có cả $x$ và số!}
+\nhac{1p3}{Đó là $B^2$!}
+\nhac{1p1}{Đó là $A^2$!}
+\saukhitra{dong=2; to=1p2:cam,1t2:cam,2p1:luc}
+\quytac{Nhận ra bình phương}{\[A^2+2AB+B^2=(A+B)^2\] \[A^2-2AB+B^2=(A-B)^2\]}
+\begin{thu}{$x^2-10x+25=\ldots$}
+\dung{$(x-5)^2$}{$10x$ là $2\cdot x\cdot 5$, mang dấu trừ.}
+\sai{$(x+5)^2$}{Hạng tử giữa mang dấu gì?}
+\sai{$(x-25)^2$}{$25$ là bình phương của số nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Viết $x^2+{{2*a}}x+{{a*a}}$ dưới dạng bình phương, ta được
+\choice{\True $(x+{{a}})^2$}{$(x-{{a}})^2$ \sai{Hạng tử giữa mang dấu gì?}}{$(x+{{a*a}})^2$ \sai{${{a*a}}$ là bình phương của số nào?}}{$(x+{{2*a}})^2$ \sai{Khai triển thử: hạng tử cuối có bằng ${{a*a}}$ không?}}
+\loigiai{$x^2+{{2*a}}x+{{a*a}}=x^2+2\cdot x\cdot{{a}}+{{a}}^2=(x+{{a}})^2$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Viết $x^2-{{2*a}}x+{{a*a}}$ dưới dạng bình phương, ta được
+\choice{\True $(x-{{a}})^2$}{$(x+{{a}})^2$ \sai{Hạng tử giữa mang dấu gì?}}{$(x-{{a*a}})^2$ \sai{${{a*a}}$ là bình phương của số nào?}}{$(x-{{a}})(x+{{a}})$ \sai{Tích này khai triển ra mấy hạng tử?}}
+\loigiai{$x^2-{{2*a}}x+{{a*a}}=x^2-2\cdot x\cdot{{a}}+{{a}}^2=(x-{{a}})^2$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Biết $x^2-{{2*a}}x+m=(x-{{a}})^2$ với mọi $x$. Tìm $m$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Hạng tử cuối là $B^2$ chứ!}
+\saithuong{{{-a*a}}}{$B^2$ mang dấu gì?}
+\loigiai{$(x-{{a}})^2=x^2-{{2*a}}x+{{a*a}}$, nên $m={{a*a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ dieukien: a != b
+Viết ${{a*a}}x^2+{{2*a*b}}xy+{{b*b}}y^2$ dưới dạng bình phương, ta được
+\choice{\True $({{a}}x+{{b}}y)^2$}{$({{a*a}}x+{{b*b}}y)^2$ \sai{${{a*a}}x^2$ là bình phương của biểu thức nào?}}{$({{a}}x-{{b}}y)^2$ \sai{Hạng tử giữa mang dấu gì?}}{$({{a}}x-{{b}}y)({{a}}x+{{b}}y)$ \sai{Tích này có hạng tử chứa $xy$ không?}}
+\loigiai{${{a*a}}x^2+{{2*a*b}}xy+{{b*b}}y^2=({{a}}x)^2+2\cdot{{a}}x\cdot{{b}}y+({{b}}y)^2=({{a}}x+{{b}}y)^2$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ k = chon(10, 20, 30)
+Tính giá trị của $P=x^2+{{2*a}}x+{{a*a}}$ tại $x={{k-a}}$.
+\shortans{{{k*k}}}
+\saithuong{{{k}}}{Viết $P$ thành bình phương rồi mới thay số.}
+\saithuong{{{(k-2*a)*(k-2*a)}}}{Hạng tử giữa mang dấu gì?}
+\loigiai{$P=(x+{{a}})^2$. Tại $x={{k-a}}$: $P=({{k-a}}+{{a}})^2={{k}}^2={{k*k}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính nhanh nhờ hằng đẳng thức}
+\muctieu{Tính nhanh các phép tính như $99^2$, $101\cdot 99$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=21·19 = (20+1)(20−1); dong2=21·19 = 20^2 - 1^2; dong3=21·19 = 399; mui1=hiệu hai bình phương; mui2=400 − 1}}
+\trangthai{dong=1}
+\thaotac{Dùng hiệu hai bình phương}{dong=2; to=2p1:cam,2p2:cam}{Tính $20^2$ dễ quá!}
+\thaotac{Tính}{dong=3; to=3p1:luc}{Xong, không cần nhân dọc!}
+\quytac{Tính nhanh}{Viết qua số tròn chục, tròn trăm: \[99^2=(100-1)^2\] \[101\cdot 99=(100+1)(100-1)\]}
+\begin{thu}{$31\cdot 29=\ldots$}
+\dung{$899$}{$30^2-1^2$.}
+\sai{$900$}{Còn trừ $1^2$ nữa!}
+\sai{$901$}{Hiệu hai bình phương: trừ hay cộng?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ k = chon(20, 30)
+%@ d = ngaunhien(2, 4)
+Tính nhanh ${{k+d}}\cdot{{k-d}}$.
+\choice{\True ${{k*k-d*d}}$}{${{k*k}}$ \sai{Còn trừ $B^2$ nữa!}}{${{k*k+d*d}}$ \sai{$(A+B)(A-B)$: trừ hay cộng $B^2$?}}{${{k*k-d}}$ \sai{Bình phương ${{d}}$ chưa?}}
+\loigiai{${{k+d}}\cdot{{k-d}}=({{k}}+{{d}})({{k}}-{{d}})={{k}}^2-{{d}}^2={{k*k}}-{{d*d}}={{k*k-d*d}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(21, 31, 41, 51)
+%@ b = a - 2
+Dùng hằng đẳng thức, tính ${{a}}^2-{{b}}^2$.
+\shortans{{{a*a-b*b}}}
+\saithuong{2}{Hiệu hai bình phương là tích của hai thừa số nào?}
+\saithuong{4}{$A^2-B^2$ khác $(A-B)^2$ nhé!}
+\loigiai{${{a}}^2-{{b}}^2=({{a}}-{{b}})({{a}}+{{b}})=2\cdot{{a+b}}={{a*a-b*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ t = chon(2, 3)
+%@ s = chon(-1, 1)
+%@ n = 10*t + s
+Tính nhanh ${{n}}^2$.
+\shortans{{{n*n}}}
+\saithuong{{{100*t*t+1}}}{Đừng quên hạng tử $2AB$!}
+\saithuong{{{100*t*t-1}}}{Đó là kiểu $A^2-B^2$. Bình phương của tổng, hiệu có mấy hạng tử?}
+\loigiai{${{n}}^2=({{10*t}}{{+s}})^2={{100*t*t}}{{+20*t*s}}+1={{n*n}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ t = chon(2, 3)
+Cách viết nào giúp tính nhanh ${{10*t-1}}^2$?
+\choice{\True $({{10*t}}-1)^2$}{$({{10*t}}+1)^2$ \sai{${{10*t}}+1$ có bằng ${{10*t-1}}$ không?}}{${{10*t}}^2-1^2$ \sai{Đó là tích của hai số nào?}}
+\loigiai{${{10*t-1}}={{10*t}}-1$ nên ${{10*t-1}}^2=({{10*t}}-1)^2={{100*t*t}}-{{20*t}}+1={{(10*t-1)*(10*t-1)}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $101\cdot 99=100^2-1$}{$51^2=2\,501$}{\True $99^2=100^2-200+1$}{$49\cdot 51=2\,500+1$}
+\loigiai{$51^2=50^2+2\cdot 50+1=2\,601$. $49\cdot 51=50^2-1^2=2\,499$.}
+\end{extf}
+\end{tram}

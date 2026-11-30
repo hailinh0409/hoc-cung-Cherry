@@ -1,0 +1,279 @@
+% =====================================================================
+% Toán 9 · Bài 6 (KNTT): Bất phương trình bậc nhất một ẩn.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: trục số \hinhmau{truc-so} (thao=chon, bấm Kiểm tra) ở cả 4 trạm: chạm các số nguyên là nghiệm
+%       (trạm 1 kiểm tra nghiệm, trạm 2 chuyển vế, trạm 3 chia cho số âm, trạm 4 số vở nhiều nhất).
+% Còn chờ: hình mẫu "tập nghiệm trên trục số" (tô nửa đường, ngoặc tròn/vuông ở đầu mút) để biểu diễn x < a, x ≥ a.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b6, k9-b5) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k9-b6 · phan: dai-so
+% =====================================================================
+\chude{Bất phương trình bậc nhất một ẩn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra bất phương trình bậc nhất một ẩn}
+\muctieu{Nhận ra dạng $ax+b<0$ ($a\ne 0$), chỉ ra $a$, $b$; thay số để kiểm tra nghiệm.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\cherry{Chào \ten!}
+\dinhnghia{Bất phương trình bậc nhất một ẩn}{Dạng $ax+b<0$ (hoặc $>$, $\le$, $\ge$), $a\ne 0$. \\ $2x-6<0$: $a=2$, $b=-6$.}
+\hinhrieng{\hinhmau{truc-so}{tu=-1; den=5; thao=chon; dung=-1,0,1,2}}
+\lamhinh{Chạm mọi số là nghiệm của $2x-6<0$!}{Chuẩn! Thay vào, vế trái âm.}{Thay từng số vào $2x-6$.}
+\nhac{3}{$2\cdot 3-6=0$, chưa nhỏ hơn $0$!}
+\nhac{4}{$2\cdot 4-6=2$, không âm!}
+\begin{thu}{$x=1$ có là nghiệm của $3x-5>0$?}
+\dung{Không}{$3\cdot 1-5=-2$, không lớn hơn $0$.}
+\sai{Có}{Thay $x=1$: $3\cdot 1-5$ bằng mấy?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 6)
+%@ c = a*4 - b
+Giá trị nào sau đây là một nghiệm của bất phương trình ${{a}}x-{{b}}>{{c}}$?
+\choice{\True $x=5$}{$x=2$ \sai{Thay $x=2$: vế trái có lớn hơn ${{c}}$ không?}}{$x=3$ \sai{Thay $x=3$: vế trái có lớn hơn ${{c}}$ không?}}{$x=4$ \sai{Thay $x=4$: vế trái bằng vế phải thì dấu $>$ có đúng không?}}
+\loigiai{Thay $x=5$: ${{a}}\cdot 5-{{b}}={{a*5-b}}>{{c}}$, đúng. Các giá trị $2$, $3$, $4$ cho vế trái không lớn hơn ${{c}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(-5, -4, -3, -2, 2, 3, 4, 5)
+%@ b = chon(-7, -5, -3, -1, 1, 3, 5, 7)
+%@ dieukien: a != b
+Bất phương trình ${{a}}x{{+b}}<0$ có
+\choice{\True $a={{a}}$, $b={{b}}$}{$a={{b}}$, $b={{a}}$ \sai{$a$ là hệ số của $x$ hay số hạng tự do?}}{$a={{a}}$, $b={{-b}}$ \sai{Lấy cả dấu đứng trước số hạng tự do.}}{$a={{-a}}$, $b={{b}}$ \sai{Lấy cả dấu đứng trước hệ số của $x$.}}
+\loigiai{So với dạng $ax+b<0$: $a={{a}}$, $b={{b}}$.}
+\end{ex}
+
+\begin{ex}
+Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?
+\choice{\True $-2x+3\ge 0$}{$0x+5>0$ \sai{Hệ số của $x$ được bằng $0$ không?}}{$x^2-4\le 0$ \sai{Xem số mũ của $x$.}}{$3x-y<1$ \sai{Có mấy ẩn?}}
+\loigiai{$-2x+3\ge 0$ có dạng $ax+b\ge 0$ với $a=-2\ne 0$, $b=3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ c = chon(-9, -7, -4, -2, 1, 3, 5, 8)
+Viết bất phương trình ${{a}}x\ge {{c}}$ về dạng $ax+b\ge 0$. Hệ số $b$ bằng bao nhiêu?
+\shortans{{{-c}}}
+\saithuong{{{c}}}{Chuyển ${{c}}$ sang vế trái thì dấu thế nào?}
+\loigiai{Chuyển ${{c}}$ sang vế trái: ${{a}}x{{+-c}}\ge 0$, nên $b={{-c}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ b = ngaunhien(1, 9)
+Cho bất phương trình $2x-{{b}}<0$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Đây là bất phương trình bậc nhất một ẩn}{Hệ số $b$ bằng ${{b}}$}{\True $x=0$ là một nghiệm}{$x={{b}}$ là một nghiệm}
+\loigiai{Dạng $ax+b<0$ với $a=2$, $b={{-b}}$. Thay $x=0$: $-{{b}}<0$, đúng. Thay $x={{b}}$: $2\cdot{{b}}-{{b}}={{b}}$, không nhỏ hơn $0$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bất phương trình bằng chuyển vế}
+\muctieu{Chuyển vế đổi dấu, chia hai vế cho số dương, giữ chiều.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\quytac{Chuyển vế}{Chuyển một hạng tử sang vế kia, đổi dấu hạng tử đó. \[x+3<5\Rightarrow x<5-3\]}
+\hinhrieng{\hinhmau{truc-so}{tu=-2; den=6; thao=chon; dung=-2,-1,0,1}}
+\lamhinh{Giải $x+3<5$, chạm các số nguyên là nghiệm!}{Chuẩn! $x<2$, không lấy $2$.}{Chuyển $3$ sang vế phải trước.}
+\nhac{2}{$2+3=5$, không nhỏ hơn $5$!}
+\nhac{3}{$3+3=6$, lớn hơn $5$ rồi!}
+\luuy{Chia hai vế cho số dương: giữ chiều. \[2x<6\Rightarrow x<3\]}
+\begin{thu}{$x-4\ge 1$. Nghiệm?}
+\dung{$x\ge 5$}{Chuyển $-4$ sang phải thành $+4$.}
+\sai{$x\ge -3$}{Chuyển vế phải đổi dấu!}
+\sai{$x>5$}{Dấu $\ge$ vẫn giữ nguyên chứ!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ b = chon(-8, -5, -3, -2, 2, 4, 6, 9)
+%@ c = ngaunhien(-5, 9)
+Nghiệm của bất phương trình $x{{+b}}<{{c}}$ là
+\choice{\True $x<{{c-b}}$}{$x<{{c+b}}$ \sai{Chuyển ${{b}}$ sang vế phải thì dấu thế nào?}}{$x>{{c-b}}$ \sai{Chuyển vế có đổi chiều không?}}{$x\le {{c-b}}$ \sai{Dấu ban đầu có dấu bằng không?}}
+\loigiai{Chuyển ${{b}}$ sang vế phải, đổi dấu: $x<{{c}}{{+-b}}$, tức $x<{{c-b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 7)
+%@ k = ngaunhien(2, 9)
+%@ b = a*k
+Nghiệm của bất phương trình ${{a}}x-{{b}}\ge 0$ có dạng $x\ge c$. Tìm $c$.
+\shortans{{{k}}}
+\saithuong{{{-k}}}{Chuyển $-{{b}}$ sang vế phải thì dấu thế nào?}
+\saithuong{{{b}}}{Đã chia hai vế cho ${{a}}$ chưa?}
+\loigiai{${{a}}x-{{b}}\ge 0$ nên ${{a}}x\ge {{b}}$, chia cho ${{a}}>0$: $x\ge {{k}}$. Vậy $c={{k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 4)
+%@ x0 = ngaunhien(2, 6)
+%@ rhs = a*(x0-b) + 2*x0
+Nghiệm của bất phương trình ${{a}}(x-{{b}})+2x\ge {{rhs}}$ là
+\choice{\True $x\ge {{x0}}$}{$x\le {{x0}}$ \sai{Chia hai vế cho số dương có đổi chiều không?}}{$x>{{x0}}$ \sai{Dấu ban đầu có dấu bằng không?}}{$x\ge {{-x0}}$ \sai{Phá ngoặc rồi chuyển $-{{a*b}}$ sang vế phải, để ý dấu.}}
+\loigiai{${{a}}x-{{a*b}}+2x\ge {{rhs}}$ nên ${{a+2}}x\ge {{rhs+a*b}}$, chia cho ${{a+2}}>0$: $x\ge {{x0}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 8)
+%@ b = chon(-6, -4, -3, -1, 1, 2, 5, 7)
+%@ c = m + b
+Có bao nhiêu số tự nhiên là nghiệm của bất phương trình $x{{+b}}<{{c}}$?
+\shortans{{{m}}}
+\saithuong{{{m - 1}}}{Có tính số $0$ không?}
+\saithuong{{{m + 1}}}{Dấu $<$ có lấy chính số ở vế phải không?}
+\loigiai{$x<{{c}}{{+-b}}={{m}}$. Các số tự nhiên $0$, $1$, …, ${{m-1}}$: có ${{m}}$ số.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 5)
+%@ m = ngaunhien(1, 5)
+Cho bất phương trình ${{a}}x-{{a*m}}<0$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Bất phương trình tương đương với ${{a}}x<{{a*m}}$}{Nghiệm của bất phương trình là $x>{{m}}$}{\True $x={{m-1}}$ là một nghiệm}{$x={{m}}$ là một nghiệm}
+\loigiai{${{a}}x<{{a*m}}$, chia cho ${{a}}>0$: $x<{{m}}$. Nên ${{m-1}}$ là nghiệm, còn ${{m}}$ thì không.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chia hai vế cho số âm}
+\muctieu{Chia (hoặc nhân) hai vế cho số âm thì đổi chiều bất phương trình.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\hinhrieng{\hinhmau{truc-so}{tu=-6; den=2; thao=chon; dung=-6,-5,-4,-3}}
+\lamhinh{Giải $-2x>4$, chạm các số nguyên là nghiệm!}{Chuẩn! $x<-2$.}{Chia hai vế cho $-2$: chiều thế nào?}
+\nhac{-2}{$-2\cdot(-2)=4$, chưa lớn hơn $4$!}
+\nhac{0}{$-2\cdot 0=0$, không lớn hơn $4$!}
+\nhac{1}{$-2\cdot 1=-2$, không lớn hơn $4$!}
+\quytac{Chia cho số âm}{Đổi chiều bất phương trình. \[-2x>4\Rightarrow x<-2\]}
+\begin{thu}{$-3x\le 6$. Nghiệm?}
+\dung{$x\ge -2$}{Chia cho $-3$, đổi $\le$ thành $\ge$.}
+\sai{$x\le -2$}{Chia cho số âm thì chiều thế nào?}
+\sai{$x\ge 2$}{$6:(-3)$ bằng mấy?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ k = ngaunhien(2, 6)
+%@ m = ngaunhien(2, 5)
+Nghiệm của bất phương trình $-{{k}}x\ge {{k*m}}$ là
+\choice{\True $x\le {{-m}}$}{$x\ge {{-m}}$ \sai{Chia cho số âm thì chiều thế nào?}}{$x\le {{m}}$ \sai{${{k*m}}:(-{{k}})$ dương hay âm?}}{$x\ge {{m}}$ \sai{Xem lại cả chiều và dấu của kết quả.}}
+\loigiai{Chia hai vế cho $-{{k}}<0$, đổi chiều: $x\le {{-m}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(3, 4, 5)
+%@ k = ngaunhien(2, 7)
+%@ r = ngaunhien(1, 2)
+%@ b = a*k + r
+Tìm số nguyên $x$ lớn nhất thỏa mãn $-{{a}}x+{{b}}>0$.
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Thay $x={{k+1}}$ vào: vế trái có dương không?}
+\saithuong{{{-k}}}{Chia hai số âm cho nhau: kết quả dương hay âm?}
+\loigiai{$-{{a}}x>-{{b}}$, chia cho $-{{a}}<0$: $x<{{ps(b, a)}}$. Mà ${{k}}<{{ps(b, a)}}<{{k+1}}$ nên số nguyên lớn nhất là ${{k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: ucln(a, b) == 1
+Nghiệm của bất phương trình $-{{a}}x+{{b}}\ge 0$ là
+\choice{\True $x\le {{ps(b, a)}}$}{$x\ge {{ps(b, a)}}$ \sai{Chia cho số âm thì chiều thế nào?}}{$x\le {{ps(-b, a)}}$ \sai{Chuyển ${{b}}$ sang vế phải rồi chia cho $-{{a}}$: dấu kết quả thế nào?}}{$x\ge {{ps(-b, a)}}$ \sai{Xem lại cả chiều và dấu của kết quả.}}
+\loigiai{$-{{a}}x\ge -{{b}}$, chia cho $-{{a}}<0$, đổi chiều: $x\le {{ps(b, a)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 4)
+%@ d = ngaunhien(2, 4)
+%@ c = a + d
+%@ x0 = ngaunhien(1, 5)
+%@ b = ngaunhien(1, 6)
+%@ e = b - d*x0
+%@ dieukien: e != 0
+Nghiệm của bất phương trình ${{a}}x+{{b}}<{{c}}x{{+e}}$ là
+\choice{\True $x>{{x0}}$}{$x<{{x0}}$ \sai{Thu gọn xong, hệ số của $x$ âm hay dương?}}{$x>{{-x0}}$ \sai{Chia hai số âm cho nhau: kết quả dương hay âm?}}{$x<{{-x0}}$ \sai{Xem lại cả chiều và dấu của kết quả.}}
+\loigiai{${{a}}x-{{c}}x<{{e}}-{{b}}$, tức $-{{d}}x<{{-d*x0}}$. Chia cho $-{{d}}<0$, đổi chiều: $x>{{x0}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+%@ k = ngaunhien(1, 5)
+Cho bất phương trình $-{{a}}x>{{a*k}}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Chia hai vế cho $-{{a}}$ phải đổi chiều}{Nghiệm là $x>{{-k}}$}{\True $x={{-k-1}}$ là một nghiệm}{$x=0$ là một nghiệm}
+\loigiai{Chia cho $-{{a}}<0$, đổi chiều: $x<{{-k}}$. Có ${{-k-1}}<{{-k}}$; còn $0>{{-k}}$ nên $0$ không là nghiệm.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán thực tiễn bằng bất phương trình}
+\muctieu{Đặt ẩn, lập bất phương trình từ "tối đa", "ít nhất", giải rồi chọn số phù hợp.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\cherry{$100$ nghìn, vở $8$ nghìn một quyển. Mua tối đa mấy quyển?}
+\vidu{Gọi $x$ là số quyển vở ($x$ tự nhiên).}{\[8x\le 100\] \\ $x\le 12{,}5$ \\ Mua tối đa $12$ quyển.}
+\hinhrieng{\hinhmau{truc-so}{tu=8; den=14; thao=chon; dung=12}}
+\lamhinh{Chạm số vở nhiều nhất mua được!}{Chuẩn! $8\cdot 12=96$, chưa quá $100$.}{$8x$ không được quá $100$.}
+\nhac{13}{$8\cdot 13=104$, quá $100$ rồi!}
+\nhac{11}{Mua thêm được nữa đấy!}
+\luuy{Không quá, tối đa: dấu $\le$. \\ Ít nhất, tối thiểu: dấu $\ge$.}
+\begin{thu}{Cần ít nhất $50$ điểm, mỗi câu $5$ điểm. Ít nhất mấy câu?}
+\dung{$10$}{$5x\ge 50$ nên $x\ge 10$.}
+\sai{$11$}{$\ge$ có lấy dấu bằng không?}
+\sai{$9$}{$5\cdot 9$ đã đủ $50$ chưa?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ d = chon(2, 3, 4, 5)
+%@ k = ngaunhien(5, 15)
+%@ r = ngaunhien(0, d - 1)
+%@ S = d*k - r
+Để đạt giải, cần ít nhất ${{S}}$ điểm. Mỗi câu đúng được ${{d}}$ điểm. Cần đúng ít nhất bao nhiêu câu?
+\shortans{{{k}}}
+\saithuong{{{k-1}}}{Nhân lại: đã đủ ${{S}}$ điểm chưa?}
+\saithuong{{{k+1}}}{Bớt một câu thì có còn đủ ${{S}}$ điểm không?}
+\loigiai{Gọi $x$ là số câu đúng: ${{d}}x\ge {{S}}$, nên $x\ge {{ps(S, d)}}$. Số tự nhiên nhỏ nhất thỏa mãn là ${{k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = chon(8, 10, 12, 15)
+%@ q = chon(25, 30, 35)
+%@ m = chon(150, 180, 200)
+An có ${{m}}$ nghìn đồng, mua một hộp bút giá ${{q}}$ nghìn đồng và $x$ quyển vở giá ${{p}}$ nghìn đồng một quyển. Bất phương trình nào biểu thị số tiền không vượt quá số tiền An có?
+\choice{\True ${{p}}x+{{q}}\le {{m}}$}{${{p}}x+{{q}}<{{m}}$ \sai{Tiêu vừa đúng ${{m}}$ nghìn đồng có được không?}}{${{p}}x+{{q}}\ge {{m}}$ \sai{"Không vượt quá" ứng với dấu nào?}}{${{q}}x+{{p}}\le {{m}}$ \sai{Giá nào nhân với số quyển vở?}}
+\loigiai{Tiền mua: ${{p}}x+{{q}}$ (nghìn đồng), không vượt quá ${{m}}$: ${{p}}x+{{q}}\le {{m}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(8, 10, 12)
+%@ q = chon(15, 20, 25)
+%@ n = ngaunhien(6, 12)
+%@ r = ngaunhien(1, 7)
+%@ m = p*n + q + r
+Minh có ${{m}}$ nghìn đồng, mua một hộp màu giá ${{q}}$ nghìn đồng và một số quyển vở giá ${{p}}$ nghìn đồng một quyển. Minh mua được nhiều nhất bao nhiêu quyển vở?
+\shortans{{{n}}}
+\saithuong{{{n+1}}}{Nhân lại cả tiền hộp màu: có vượt quá ${{m}}$ nghìn không?}
+\saithuong{{{n-1}}}{Mua thêm một quyển nữa có còn đủ tiền không?}
+\loigiai{${{p}}x+{{q}}\le {{m}}$ nên ${{p}}x\le {{m-q}}$, $x\le {{ps(m-q, p)}}$. Mà ${{n}}<{{ps(m-q, p)}}<{{n+1}}$ nên mua nhiều nhất ${{n}}$ quyển.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(10, 12, 15)
+%@ b = chon(12, 14, 15, 16)
+%@ M = chon(150, 200, 250)
+%@ k = (M - a - (M - a) % b) / b
+%@ t = (M - M % b) / b
+%@ dieukien: t != k
+Taxi tính ${{a}}$ nghìn đồng mở cửa, thêm ${{b}}$ nghìn đồng mỗi km. Có ${{M}}$ nghìn đồng thì đi được nhiều nhất bao nhiêu km (số nguyên)?
+\shortans{{{k}}}
+\saithuong{{{t}}}{Đã tính tiền mở cửa chưa?}
+\saithuong{{{k+1}}}{Nhân lại: có vượt quá ${{M}}$ nghìn không?}
+\loigiai{Gọi $x$ là số km: ${{a}}+{{b}}x\le {{M}}$, nên ${{b}}x\le {{M-a}}$, $x\le {{ps(M-a, b)}}$. Số nguyên lớn nhất là ${{k}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ T = chon(500, 600, 700)
+%@ w = chon(60, 65, 70, 75)
+%@ p = chon(20, 25, 30, 40)
+%@ k = (T - w - (T - w) % p) / p
+Thang máy chở tối đa ${{T}}$ kg. Một người nặng ${{w}}$ kg chở $x$ thùng hàng, mỗi thùng ${{p}}$ kg. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Ta có ${{p}}x+{{w}}\le {{T}}$}{Ta có ${{p}}x+{{w}}\ge {{T}}$}{\True Người đó chở được ${{k}}$ thùng}{Người đó chở được ${{k+1}}$ thùng}
+\loigiai{Tối đa: dấu $\le$. ${{p}}x\le {{T-w}}$ nên $x\le {{ps(T-w, p)}}$; chở nhiều nhất ${{k}}$ thùng (${{p*k+w}}\le {{T}}$, còn ${{p*(k+1)+w}}>{{T}}$).}
+\end{extf}
+\end{tram}
