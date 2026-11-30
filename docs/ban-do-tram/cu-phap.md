@@ -77,5 +77,6 @@ Thêm 30/11/2026. Bài mẫu: [k6-b3-tram.tex](k6-b3-tram.tex). Dùng cùng `\la
 - Thứ tự trạm là thứ tự học. **Không đổi thứ tự các trạm sau khi học sinh đã học**: tiến độ lưu theo số thứ tự trạm (trạm 1, 2, …).
 - Phần chat dùng mọi lệnh của bài chat ([docs/bai-chat/cu-phap.md](../bai-chat/cu-phap.md)), trừ `\phan`, `modau`, `ketbai`. Mỗi lượt chat vừa một màn hình, dạy một ý nhỏ.
 - Câu chấm sao: dạng `ex` cần `\sai{…}` ở mọi phương án sai; `exfb` nên có `\saithuong`.
+- Tham số (`%@`, xem `hoc-cung-cherry/lib/params.js`): `{{a}}` in giá trị, `{{+b}}` luôn có dấu, `{{~x}}` khi thay số vào biểu thức (âm thì có ngoặc, dương để trần: `3\cdot{{~x}}^2` ra $3\cdot(-2)^2$ hoặc $3\cdot 2^2$), `{{ps(p, q)}}` phân số tối giản. Đáp số `exfb` dạng phân số có thể ra số nguyên với vài bộ số; học sinh gõ số nguyên vẫn được chấm đúng (thầy chấp nhận 30/11).
 - Sao của trạm: đúng hết được 3 sao, sai 1 câu được 2 sao, còn lại 1 sao (như chặng cũ).
 - Bài chưa có trạm vẫn hiện như cũ (một nút, 8 câu theo mức), nên soạn dần từng bài được.
