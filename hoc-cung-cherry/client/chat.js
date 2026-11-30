@@ -7,6 +7,8 @@ import { luyThua, luyThuaPick, luyThuaCan, luyThuaCheck, luyThuaFinish } from '.
 import { trucSo, trucSoPick, trucSoReady, trucSoCheck, trucSoFinish } from './trucso.js';
 import { hangLop, hangLopPick, hangLopReady, hangLopCheck, hangLopFinish } from './hanglop.js';
 import { toaDo, toaDoPick, toaDoReady, toaDoCheck, toaDoFinish, toaDoAt, toaDoKey } from './toado.js';
+import { tapNghiem, tapNghiemPick, tapNghiemCan, tapNghiemCheck, tapNghiemFinish } from './tapnghiem.js';
+import { cotDoc, cotDocPick, cotDocCan, cotDocCheck, cotDocFinish } from './cotdoc.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
 // Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
@@ -19,6 +21,9 @@ const KEO_THA = {
   'truc-so': { draw: trucSo, pick: trucSoPick, ready: trucSoReady, check: trucSoCheck, finish: trucSoFinish, keo: 'Kéo thẻ đến đúng vạch nhé!' },
   'hang-lop': { draw: hangLop, pick: hangLopPick, ready: hangLopReady, check: hangLopCheck, finish: hangLopFinish, keo: 'Kéo chữ số vào đúng ô nhé!' },
   'toa-do': { draw: toaDo, pick: toaDoPick, ready: toaDoReady, check: toaDoCheck, finish: toaDoFinish, at: toaDoAt, key: toaDoKey, keo: '' },
+  // nhóm D (30/11/2026): chọn rồi Kiểm tra như tinh-buoc (kiểu can)
+  'tap-nghiem': { draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish, hint: 'Chọn trên hình' },
+  'cot-doc': { draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish, hint: 'Chọn số để chia' },
 };
 
 // Cherry là bạn gái (thầy nhắc 29/11): khung tròn lùi ra để thấy tóc dài hai bên

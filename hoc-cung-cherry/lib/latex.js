@@ -936,6 +936,111 @@ function toaDoFields(source, error) {
   return p;
 }
 const HINH_B = new Map([['truc-so', trucSoFields], ['hang-lop', hangLopFields], ['toa-do', toaDoFields]]);
+
+// ---- Hình mẫu nhóm D (30/11/2026): tập nghiệm trên trục số (client/tapnghiem.js), phân tích ra thừa số theo cột dọc (client/cotdoc.js).
+// Cùng luồng chọn rồi bấm Kiểm tra (chat.js KEO_THA, kiểu "can"). Lời nhắc \nhac dùng khóa trong p.the.
+// "x<2", "x>=-1", "3/2 >= x", "-1<x\le 3" → { bien, mut: [[tử, mẫu]…] (trái → phải), ngoac: ['tron'|'vuong'…], huong: 'trai'|'phai'|'giua' }; sai thì null
+export function batPhuongTrinh(s) {
+  const t = String(s || '').replace(/\s+/g, '').replace(/−/g, '-').replace(/\\leq?(?![a-zA-Z])|≤|<=|=</g, '≤').replace(/\\geq?(?![a-zA-Z])|≥|>=|=>/g, '≥');
+  const parts = t.split(/([<>≤≥])/), isVar = v => /^[a-zA-Z]$/.test(v), lt = op => op === '<' || op === '≤';
+  const flip = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' }, kind = op => op === '<' || op === '>' ? 'tron' : 'vuong';
+  if (parts.length === 3) {
+    let [a, op, b] = parts;
+    if (isVar(b) && !isVar(a)) [a, op, b] = [b, flip[op], a];
+    const c = soHuuTi(b);
+    if (!isVar(a) || !c) return null;
+    return { bien: a, mut: [c], ngoac: [kind(op)], huong: lt(op) ? 'trai' : 'phai' };
+  }
+  if (parts.length === 5) {
+    let [a, o1, x, o2, b] = parts;
+    if (!isVar(x) || lt(o1) !== lt(o2)) return null;
+    if (!lt(o1)) [a, o1, o2, b] = [b, flip[o2], flip[o1], a];
+    const A = soHuuTi(a), B = soHuuTi(b);
+    if (!A || !B || A[0] * B[1] >= B[0] * A[1]) return null;
+    return { bien: x, mut: [A, B], ngoac: [kind(o1), kind(o2)], huong: 'giua' };
+  }
+  return null;
+}
+// \hinhmau{tap-nghiem}{tu=-3; den=5; dung=x<2}: trục số, học sinh chọn đầu mút, hướng tô, kiểu đầu mút rồi Kiểm tra
+//   chia= như truc-so (đầu mút 3/2 cần chia=2); hoi= những gì học sinh chọn (mặc định mut,huong,ngoac; phần không hỏi app vẽ sẵn)
+//   ve=to (tô phần là tập nghiệm, mặc định) | gach (gạch bỏ phần không thuộc tập nghiệm); dau=ngoac (mặc định ( [ ) | cham (○ ●)
+export const TAPNGHIEM_HOI = ['mut', 'huong', 'ngoac'];
+function tapNghiemFields(source, error) {
+  const f = hinhFieldList('tap-nghiem', source, error, ['tu', 'den', 'chia', 'dung', 'hoi', 've', 'dau']);
+  const bpt = batPhuongTrinh(f.dung);
+  const p = { dung: f.dung || '', ve: f.ve || 'to', dau: f.dau || 'ngoac', chia: f.chia === undefined ? 1 : Number(f.chia) };
+  if (!bpt) {
+    error('Hình tap-nghiem cần dung= một bất đẳng thức như x<2, x>=-1, x\\le 3/2 hoặc -1<x<=3 (hai đầu: số nhỏ bên trái)');
+    Object.assign(p, { bien: 'x', mut: [[0, 1]], ngoac: ['tron'], huong: 'phai' });
+  } else Object.assign(p, bpt);
+  if (!['to', 'gach'].includes(p.ve)) { error('Hình tap-nghiem: ve= chỉ nhận to (tô tập nghiệm) hoặc gach (gạch bỏ phần không thuộc tập nghiệm)'); p.ve = 'to'; }
+  if (!['ngoac', 'cham'].includes(p.dau)) { error('Hình tap-nghiem: dau= chỉ nhận ngoac (ngoặc tròn/vuông) hoặc cham (chấm rỗng/đặc)'); p.dau = 'ngoac'; }
+  if (!TRUCSO_CHIA.includes(p.chia)) { error('Hình tap-nghiem cần chia=1, 2, 3, 4, 5 hoặc 10'); p.chia = 1; }
+  const val = ([n, d]) => n / d;
+  const lo = Math.floor(val(p.mut[0])), hi = Math.ceil(val(p.mut.at(-1)));
+  p.tu = f.tu === undefined ? lo - 3 : Number(f.tu);
+  p.den = f.den === undefined ? hi + 3 : Number(f.den);
+  if (!Number.isInteger(p.tu) || !Number.isInteger(p.den) || p.den <= p.tu || p.den - p.tu > 12) {
+    error('Hình tap-nghiem cần tu=, den= là số nguyên, den lớn hơn tu, cách nhau không quá 12');
+    p.tu = lo - 1; p.den = Math.max(hi + 1, p.tu + 2);
+  }
+  p.n = (p.den - p.tu) * p.chia;
+  if (p.n > 20) error(`Hình tap-nghiem có ${p.n} vạch chia, tối đa 20: thu hẹp tu–den hoặc giảm chia`);
+  p.thapPhan = /\d[.,]\d/.test(p.dung);
+  p.ten = Array.from({ length: p.n + 1 }, (_, k) => { const t = p.tu * p.chia + k, g = hinhGcd(t, p.chia); return soTen([t / g, p.chia / g], p.thapPhan); });
+  p.vach = p.mut.map(([n, d]) => {
+    const s = soTen([n, d], p.thapPhan);
+    if (n <= p.tu * d || n >= p.den * d) { error('Hình tap-nghiem: đầu mút ' + s + ' phải nằm trong trục (giữa tu=' + p.tu + ' và den=' + p.den + ')'); return 0; }
+    const k = (n - p.tu * d) * p.chia;
+    if (k % d) { error('Hình tap-nghiem: đầu mút ' + s + ' không rơi đúng vạch; thêm chia=' + d); return 0; }
+    return k / d;
+  });
+  p.hoi = f.hoi === undefined ? TAPNGHIEM_HOI.slice() : hinhList(f.hoi);
+  if (!p.hoi.length || p.hoi.some(h => !TAPNGHIEM_HOI.includes(h))) { error('Hình tap-nghiem: hoi= gồm một vài trong mut, huong, ngoac'); p.hoi = TAPNGHIEM_HOI.slice(); }
+  if (p.huong === 'giua') p.hoi = p.hoi.filter(h => h !== 'huong'); // hai đầu mút: phần tô là đoạn ở giữa, không hỏi hướng
+  if (!p.hoi.length) error('Hình tap-nghiem: hai đầu mút thì hoi= cần mut hoặc ngoac');
+  p.the = p.hoi.slice(); // khóa của \nhac: mut (chọn nhầm đầu mút), huong (tô nhầm phía), ngoac (nhầm ngoặc tròn/vuông)
+  // nhãn số nguyên dưới trục không được sát nhau
+  const step = TRUCSO_DAI / Math.max(p.n, 1);
+  for (let k = p.chia; k <= p.n; k += p.chia) {
+    if (p.chia * step < (soRong(p.ten[k], 15) + soRong(p.ten[k - p.chia], 15)) / 2 + 4) { error('Hình tap-nghiem: nhãn số sát nhau quá; thu hẹp tu–den'); break; }
+  }
+  return p;
+}
+
+// Phân tích ra thừa số nguyên tố, tăng dần: 84 → [2, 2, 3, 7]
+export function thuaSoNguyenTo(n) {
+  const out = [];
+  for (let d = 2; d * d <= n; d++) while (n % d === 0) { out.push(d); n /= d; }
+  if (n > 1) out.push(n);
+  return out;
+}
+const laNguyenTo = n => n >= 2 && thuaSoNguyenTo(n).length === 1;
+// \hinhmau{cot-doc}{so=84}: sơ đồ cột dọc; mỗi dòng học sinh chọn số nguyên tố để chia, bấm Kiểm tra, app ghi thương
+//   chon= các số để chọn (2–6 số, phải có mọi thừa số nguyên tố); chia=tuy (mặc định: số nguyên tố nào chia hết cũng được) | nho (phải chia số nhỏ nhất)
+export const COTDOC_NHAC = ['khong-chia', 'hop-so', 'nho'];
+function cotDocFields(source, error) {
+  const f = hinhFieldList('cot-doc', source, error, ['so', 'chon', 'chia']);
+  const p = { so: Number(f.so), chia: f.chia || 'tuy' };
+  if (!/^\d+$/.test(f.so || '') || p.so < 4 || p.so > 100000) { error('Hình cot-doc cần so= số tự nhiên từ 4 đến 100000'); p.so = 12; }
+  if (!['tuy', 'nho'].includes(p.chia)) { error('Hình cot-doc: chia= chỉ nhận tuy hoặc nho (phải chia cho số nguyên tố nhỏ nhất trước)'); p.chia = 'tuy'; }
+  p.thua = thuaSoNguyenTo(p.so);
+  if (p.thua.length === 1) error('Hình cot-doc: ' + p.so + ' là số nguyên tố, không có gì để phân tích');
+  if (p.thua.length > 8) error('Hình cot-doc: ' + p.so + ' có ' + p.thua.length + ' thừa số nguyên tố, tối đa 8 dòng');
+  const ps = [...new Set(p.thua)];
+  if (f.chon === undefined) p.chon = [...new Set([2, 3, 5, 7, ...ps])].sort((a, b) => a - b);
+  else {
+    p.chon = hinhList(f.chon).map(Number);
+    if (p.chon.some(v => !Number.isInteger(v) || v < 2) || new Set(p.chon).size < p.chon.length) error('Hình cot-doc: chon= là các số tự nhiên lớn hơn 1, không lặp');
+    const thieu = ps.filter(v => !p.chon.includes(v));
+    if (thieu.length) error('Hình cot-doc: chon= thiếu thừa số nguyên tố ' + thieu.join(', '));
+  }
+  if (p.chon.length < 2 || p.chon.length > 6) { error('Hình cot-doc: cần 2–6 số để chọn (chon=); ' + p.so + ' có thừa số ' + ps.join(', ')); p.chon = p.chon.slice(0, 6); }
+  p.the = COTDOC_NHAC.filter(k => k !== 'nho' || p.chia === 'nho'); // khóa \nhac: khong-chia, hop-so, nho
+  if (!p.chon.some(v => !laNguyenTo(v))) p.the = p.the.filter(k => k !== 'hop-so');
+  return p;
+}
+HINH_B.set('tap-nghiem', tapNghiemFields).set('cot-doc', cotDocFields);
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -1060,16 +1165,21 @@ function chatFigureFields(name, source, error, state = false) {
       if (key === 'ghichu') { result[key] = value; continue; }
     } else {
       if (/^dong[1-4]$/.test(key || '')) {
-        const sides = value.split('=').map(side => side.trim()
-          .replace(/(^|\s)([+-])\s+(?=\S)/g, '$1$2').split(/\s+/).filter(Boolean));
-        if (sides.length === 2 && sides.every(side => side.length)) { result[key] = sides; continue; }
+        const row = dangThucDong(value), n = key.slice(4);
+        if (row.err) { error('Hình dang-thuc, ' + key + ': ' + row.err); continue; }
+        result[key] = row.sides;
+        // dấu quan hệ khác "=" (hoặc ba vế): qhN; trạng thái viết lại dòng thì xoá qhN cũ
+        if (row.rels.length > 1 || row.rels[0] !== '=') result['qh' + n] = row.rels;
+        else if (state) result['qh' + n] = null;
+        continue;
       }
       if (/^mui[1-3]$/.test(key || '')) { result[key] = value; continue; }
+      if (key === 'muiten' && /^(co|khong)$/.test(value)) { result[key] = value; continue; }
       if (state && key === 'dong' && /^[1-4]$/.test(value)) { result.dong = Number(value); continue; }
       if (state && key === 'to') {
         result.to = {};
         for (const pair of value.split(',').filter(Boolean)) {
-          const [, term, color] = /^\s*([1-4][tp][1-9]\d*)\s*:\s*([a-z]+)\s*$/.exec(pair) || [];
+          const [, term, color] = /^\s*([1-4][tghp][1-9]\d*)\s*:\s*([a-z]+)\s*$/.exec(pair) || [];
           if (!term || !LESSON_COLORS.has(color)) error('Số hạng hoặc màu không hợp lệ: ' + pair);
           else result.to[term] = color;
         }
@@ -1082,8 +1192,53 @@ function chatFigureFields(name, source, error, state = false) {
 }
 
 function chatTermExists(params, key) {
-  const [, row, side, term] = /^([1-4])([tp])([1-9]\d*)$/.exec(key) || [];
-  return Boolean(params['dong' + row]?.[side === 't' ? 0 : 1]?.[Number(term) - 1]);
+  const [, row, side, term] = /^([1-4])([tghp])([1-9]\d*)$/.exec(key) || [];
+  const sides = params['dong' + row] || [];
+  // t: vế đầu, p: vế cuối; dòng ba vế (vd -1 < x ≤ 3) có thêm g (vế giữa), bốn vế (A = B ⇔ C = D) có g, h (vế 2, vế 3)
+  const at = side === 't' ? 0 : side === 'p' ? sides.length - 1 : side === 'g' && sides.length > 2 ? 1 : side === 'h' && sides.length > 3 ? 2 : -1;
+  return Boolean(sides[at]?.[Number(term) - 1]);
+}
+
+/* Một dòng của hình dang-thuc (30/11/2026): các vế nối bằng =, <, >, ≤ (\le, <=), ≥ (\ge, >=), ≠ (\ne, !=), ⇔ (\Leftrightarrow, <=>);
+   tối đa bốn vế. Số hạng cách nhau bằng dấu cách; trong {…} và (…) dấu cách không tách, nên viết được
+   \frac{x + 1}{x - 2}, (x + 1)/(x - 2), \sqrt{x + 1}. Trả về { sides, rels } hoặc { err }. */
+const DT_REL = [[/^(?:\\Leftrightarrow(?![a-zA-Z])|\\iff(?![a-zA-Z])|⇔|<=>)/, '⇔'], [/^(?:\\leq?(?![a-zA-Z])|≤|<=)/, '≤'],
+  [/^(?:\\geq?(?![a-zA-Z])|≥|>=)/, '≥'], [/^(?:\\neq?(?![a-zA-Z])|≠|!=)/, '≠'], [/^</, '<'], [/^>/, '>'], [/^=/, '=']];
+export function dangThucDong(value) {
+  const segs = [''], rels = [];
+  let depth = 0;
+  for (let i = 0; i < value.length;) {
+    const c = value[i];
+    if (!depth) {
+      const rest = value.slice(i), hit = DT_REL.find(([re]) => re.test(rest));
+      if (hit) { rels.push(hit[1]); segs.push(''); i += hit[0].exec(rest)[0].length; continue; }
+    }
+    if (c === '{' || c === '(') depth++;
+    else if (c === '}' || c === ')') depth--;
+    if (depth < 0) return { err: 'thừa dấu đóng ngoặc ' + c };
+    segs[segs.length - 1] += c; i++;
+  }
+  if (depth) return { err: 'thiếu dấu đóng ngoặc } hoặc )' };
+  if (!rels.length) return { err: 'cần dấu =, <, >, ≤, ≥, ≠ hoặc ⇔ giữa hai vế' };
+  if (rels.length > 3) return { err: 'tối đa bốn vế (ba dấu quan hệ) trên một dòng' };
+  const sides = segs.map(side => {
+    const terms = [];
+    let cur = '', d = 0;
+    for (const c of side.trim().replace(/(^|\s)([+\-−])\s+(?=\S)/g, '$1$2')) {
+      if (c === '{' || c === '(') d++;
+      else if (c === '}' || c === ')') d--;
+      if (/\s/.test(c) && !d) { if (cur) terms.push(cur); cur = ''; }
+      else if (!/\s/.test(c)) cur += c;
+    }
+    if (cur) terms.push(cur);
+    return terms;
+  });
+  if (sides.some(side => !side.length)) return { err: 'có vế trống' };
+  for (const t of sides.flat()) {
+    if (/\\d?frac(?!\s*\{[^]*\}\s*\{)/.test(t)) return { err: '\\frac cần hai nhóm {tử}{mẫu}: ' + t };
+    if (/\\sqrt(?!\s*\{)/.test(t)) return { err: '\\sqrt cần nhóm {…}: ' + t };
+  }
+  return { sides, rels };
 }
 
 function chatApplyState(figure, state, error) {
