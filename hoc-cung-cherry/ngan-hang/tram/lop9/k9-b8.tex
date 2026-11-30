@@ -28,7 +28,7 @@
 \vuasuc
 %@ a = ngaunhien(2, 6)
 %@ b = ngaunhien(3, 8)
-%@ dieukien: a != b && a*b < 32
+%@ dieukien: a != b && a*b < 32 && !(a == 3 && b == 7)
 Giá trị của $\sqrt{{{a*a}}\cdot{{b*b}}}$ bằng
 \choice{\True ${{a*b}}$}{${{a+b}}$ \sai{Căn của một tích: nhân hay cộng các kết quả?}}{${{a*a*b*b}}$ \sai{Đã khai căn chưa?}}{${{2*a*b}}$ \sai{Khai căn từng thừa số rồi nhân lại thử.}}
 \loigiai{$\sqrt{{{a*a}}\cdot{{b*b}}}=\sqrt{{{a*a}}}\cdot\sqrt{{{b*b}}}={{a}}\cdot{{b}}={{a*b}}$.}
@@ -85,7 +85,7 @@ Mỗi khẳng định sau đúng hay sai?
 \vuasuc
 %@ k = chon(2, 3, 5, 7)
 %@ m = ngaunhien(2, 5)
-%@ dieukien: k*m < 32
+%@ dieukien: k*m < 32 && !(k == 3 && m == 2)
 Tính $\sqrt{{{k}}}\cdot\sqrt{{{k*m*m}}}$.
 \shortans{{{k*m}}}
 \saithuong{{{k*k*m*m}}}{Đã khai căn chưa?}
@@ -147,6 +147,7 @@ Mỗi khẳng định sau đúng hay sai?
 \vuasuc
 %@ a = chon(3, 5, 7)
 %@ b = chon(2, 4, 8)
+%@ dieukien: a != 7 || b != 8
 Giá trị của $\sqrt{\dfrac{{{a*a}}}{{{b*b}}}}$ bằng
 \choice{\True ${{ps(a, b)}}$}{${{ps(a*a, b)}}$ \sai{Tử đã khai căn chưa?}}{${{ps(a, b*b)}}$ \sai{Mẫu đã khai căn chưa?}}{${{ps(b, a)}}$ \sai{Tử là số nào, mẫu là số nào?}}
 \loigiai{$\sqrt{\dfrac{{{a*a}}}{{{b*b}}}}=\dfrac{\sqrt{{{a*a}}}}{\sqrt{{{b*b}}}}={{ps(a, b)}}$.}
@@ -203,7 +204,7 @@ Mỗi khẳng định sau đúng hay sai?
 \vuasuc
 %@ k = chon(2, 3, 5, 7)
 %@ m = ngaunhien(3, 9)
-%@ dieukien: k != m
+%@ dieukien: k != m && !(k == 2 && m == 6)
 Tính $\dfrac{\sqrt{{{k*m*m}}}}{\sqrt{{{k}}}}$.
 \shortans{{{m}}}
 \saithuong{{{m*m}}}{Đã khai căn chưa?}
@@ -215,7 +216,7 @@ Tính $\dfrac{\sqrt{{{k*m*m}}}}{\sqrt{{{k}}}}$.
 \vuasuc
 %@ b = chon(2, 3, 5, 6, 7)
 %@ n = ngaunhien(2, 6)
-%@ dieukien: n != b
+%@ dieukien: n != b && !(b == 2 && n == 6)
 Giá trị của $\dfrac{\sqrt{{{b*n*n}}}}{\sqrt{{{b}}}}$ bằng
 \choice{\True ${{n}}$}{$\sqrt{{{b*n*n - b}}}$ \sai{Chia hai căn: chia hay trừ số dưới căn?}}{${{n*n}}$ \sai{Đã khai căn chưa?}}{${{b*n}}$ \sai{Chia ${{b*n*n}}$ cho ${{b}}$ được bao nhiêu?}}
 \loigiai{$\dfrac{\sqrt{{{b*n*n}}}}{\sqrt{{{b}}}}=\sqrt{\dfrac{{{b*n*n}}}{{{b}}}}=\sqrt{{{n*n}}}={{n}}$.}

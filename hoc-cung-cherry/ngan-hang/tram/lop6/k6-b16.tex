@@ -75,9 +75,10 @@ Mỗi khẳng định sau đúng hay sai?
 \begin{tram}{Nhân hai số nguyên cùng dấu}
 \muctieu{Nhân hai phần số, kết quả mang dấu cộng.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\quytac{Quan sát}{$(-2)\cdot 2=-4$ \\ $(-2)\cdot 1=-2$ \\ $(-2)\cdot 0=0$ \\ $(-2)\cdot(-1)=\ ?$}
+\vidu{Quan sát dãy tích.}{$(-2)\cdot 2=-4$ \\ $(-2)\cdot 1=-2$ \\ $(-2)\cdot 0=0$ \\ $(-2)\cdot(-1)=\ ?$}
+\cherry{Thừa số sau giảm $1$, tích tăng $2$.}
 \hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=2}}
-\lamhinh{Mỗi dòng tích tăng $2$. Chạm giá trị của $(-2)\cdot(-1)$!}{Chuẩn! $(-2)\cdot(-1)=2$.}{$-4$, $-2$, $0$, rồi đến số nào?}
+\lamhinh{Vậy $(-2)\cdot(-1)$ bằng mấy? Chạm nó!}{Chuẩn! $(-2)\cdot(-1)=2$.}{$-4$, $-2$, $0$, rồi đến số nào?}
 \nhac{-2}{Tích đang tăng dần mà!}
 \nhac{1}{Mỗi dòng tăng $2$ nhé!}
 \nhac{4}{Mỗi dòng tăng $2$ nhé!}
@@ -93,7 +94,7 @@ Mỗi khẳng định sau đúng hay sai?
 \vuasuc
 %@ a = ngaunhien(2, 15)
 %@ b = ngaunhien(2, 15)
-%@ dieukien: a*b != a + b
+%@ dieukien: a*b != a + b && !(a == 5 && b == 7)
 Kết quả của phép tính $(-{{a}})\cdot(-{{b}})$ là
 \choice{\True ${{a*b}}$}{$-{{a*b}}$ \sai{Hai thừa số cùng dấu: tích mang dấu gì?}}{$-{{a+b}}$ \sai{Nhân hay cộng?}}
 \loigiai{$(-{{a}})\cdot(-{{b}})={{a}}\cdot{{b}}={{a*b}}$.}
@@ -208,6 +209,16 @@ Tính tích $(-1)\cdot(-2)\cdot(-3)\cdot(-4)\cdot(-5)\cdot(-6)$.
 
 \begin{ex}
 \vuasuc
+%@ p = chon(2, 4, 5)
+%@ q = 100/p
+%@ b = ngaunhien(13, 49)
+%@ dieukien: b % 10 != 0 && !(p == 4 && b == 17)
+Tính nhanh $(-{{p}})\cdot{{b}}\cdot(-{{q}})$: nên nhóm
+\choice{\True $[(-{{p}})\cdot(-{{q}})]\cdot{{b}}$}{$[(-{{p}})\cdot{{b}}]\cdot(-{{q}})$ \sai{Cặp nào nhân ra số tròn trăm?}}{$(-{{p}})\cdot[{{b}}\cdot(-{{q}})]$ \sai{Cặp nào nhân ra số tròn trăm?}}
+\loigiai{$(-{{p}})\cdot(-{{q}})=100$, tròn trăm: $[(-{{p}})\cdot(-{{q}})]\cdot{{b}}=100\cdot{{b}}$.}
+\end{ex}
+
+\begin{ex}
 %@ a = ngaunhien(12, 49)
 %@ b = ngaunhien(21, 79)
 Để tính nhanh $(-{{a}})\cdot{{b}}+(-{{a}})\cdot{{100-b}}$, ta viết

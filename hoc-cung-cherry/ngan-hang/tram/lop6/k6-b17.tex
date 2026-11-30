@@ -2,7 +2,7 @@
 % Toán 6 · Bài 17 (KNTT): Phép chia hết. Ước và bội của một số nguyên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
 % 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
 % Hình: \hinhmau{tinh-buoc} (chia từ trái sang phải, dấu của thương, trạm 1),
-%       \hinhmau{tap-hop} thao=chon-so (chọn các ước của 6, có ước âm, trạm 2),
+%       \hinhmau{tap-hop} thao=chon-so (chọn đủ các ước của 4, có ước âm, trạm 2),
 %       \hinhmau{truc-so} chia=1, tu âm, thao=chon (chạm các bội của 3, trạm 3). Bấm Kiểm tra mới chấm.
 % Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b17) khi hợp kỹ năng của trạm.
@@ -30,7 +30,7 @@
 \vuasuc
 %@ a = ngaunhien(2, 12)
 %@ b = ngaunhien(2, 12)
-%@ dieukien: a*b - a != b
+%@ dieukien: a*b - a != b && !(a == 5 && b == 9)
 Kết quả của phép tính $(-{{a*b}}):{{a}}$ là
 \choice{\True $-{{b}}$}{${{b}}$ \sai{Khác dấu: thương mang dấu gì?}}{$-{{a*b-a}}$ \sai{Chia hay trừ?}}
 \loigiai{${{a*b}}:{{a}}={{b}}$; hai số khác dấu nên $(-{{a*b}}):{{a}}=-{{b}}$.}
@@ -73,11 +73,10 @@ Mỗi khẳng định sau đúng hay sai?
 \begin{tram}{Tìm ước của một số nguyên}
 \muctieu{Liệt kê cả ước dương và ước âm.}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội trong tập hợp các số nguyên.}
-\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=-6,-4,-3,-1,0,2,5,6; dung=-6,-3,-1,2,6}}
-\lamhinh{Chọn các ước của $6$!}{Chuẩn! Có cả ước âm.}{$6$ có chia hết cho số đó không?}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=-4,-3,-2,-1,0,1,2,4; dung=-4,-2,-1,1,2,4}}
+\lamhinh{$A$ gồm mọi ước của $4$. Chọn đủ nhé!}{Chuẩn! Có cả ước âm.}{$4$ có chia hết cho số đó không?}
 \nhac{0}{Không chia cho $0$ được!}
-\nhac{-4}{$6:(-4)$ có hết không?}
-\nhac{5}{$6:5$ có hết không?}
+\nhac{-3}{$4:(-3)$ có hết không?}
 \quytac{Ước của số nguyên}{Gồm các ước dương và số đối của chúng. \[\text{Ư}(6)=\{\pm 1;\,\pm 2;\,\pm 3;\,\pm 6\}\]}
 \luuy{Số $0$ không là ước của số nào.}
 \tomtat{Nếu $a$ chia hết cho $b$ thì $b$ là ước của $a$ và $a$ là bội của $b$. Các ước của một số nguyên gồm các ước dương (ước tự nhiên) và số đối của chúng. Số $0$ không là ước của số nào; $1$ và $-1$ là ước của mọi số nguyên.}
@@ -96,9 +95,10 @@ Tập hợp các ước của $-{{p*q}}$ là
 \end{ex}
 
 \begin{ex}
+\vuasuc
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(2, 9)
-%@ dieukien: a != b
+%@ dieukien: a != b && !(a == 4 && b == 3)
 Khẳng định nào sau đây đúng?
 \choice{\True $-{{a}}$ là ước của ${{a*b}}$}{$0$ là ước của $-{{a}}$ \sai{Có chia được cho $0$ không?}}{${{a*b}}$ là ước của $-{{a}}$ \sai{$-{{a}}$ có chia hết cho ${{a*b}}$ không?}}{${{a*b+1}}$ là ước của ${{a*b}}$ \sai{Ước dương của một số có lớn hơn số đó được không?}}
 \loigiai{${{a*b}}=(-{{a}})\cdot(-{{b}})$ nên $-{{a}}$ là ước của ${{a*b}}$.}
@@ -152,6 +152,7 @@ Tìm số nguyên $x$ lớn nhất sao cho $x-{{k}}$ là ước của ${{n}}$.
 \vuasuc
 %@ b = chon(3, 4, 5, 6)
 %@ m = 2*b + ngaunhien(1, b - 1)
+%@ dieukien: b != 4 || m != 10
 Tập hợp các bội của ${{b}}$ lớn hơn $-{{m}}$ và nhỏ hơn ${{m}}$ là
 \choice{\True $\{-{{2*b}};\,-{{b}};\,0;\,{{b}};\,{{2*b}}\}$}{$\{-{{2*b}};\,-{{b}};\,{{b}};\,{{2*b}}\}$ \sai{Số $0$ có là bội của ${{b}}$ không?}}{$\{0;\,{{b}};\,{{2*b}}\}$ \sai{Bội của ${{b}}$ có số âm không?}}{$\{-{{b}};\,0;\,{{b}}\}$ \sai{Còn bội nào khác nằm trong khoảng không?}}
 \loigiai{Các bội của ${{b}}$ là ${{b}}\cdot k$; trong khoảng từ $-{{m}}$ đến ${{m}}$ có $-{{2*b}};\,-{{b}};\,0;\,{{b}};\,{{2*b}}$.}

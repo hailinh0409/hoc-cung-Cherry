@@ -33,7 +33,7 @@
 %@ a = ngaunhien(10, 40)
 %@ b = ngaunhien(2, 9)
 %@ c = ngaunhien(2, 9)
-%@ dieukien: b != c
+%@ dieukien: b != c && !(a == 12 && b == 3 && c == 8)
 Bỏ ngoặc: ${{a}}+(-{{b}}+{{c}})$
 \choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}+{{b}}-{{c}}$ \sai{Dấu $+$ đằng trước ngoặc: dấu trong ngoặc đổi hay giữ?}}{${{a}}-{{b}}-{{c}}$ \sai{Số ${{c}}$ trong ngoặc mang dấu gì?}}{${{a}}+{{b}}+{{c}}$ \sai{Số ${{b}}$ trong ngoặc mang dấu gì?}}
 \loigiai{Dấu $+$ đằng trước ngoặc nên giữ nguyên dấu: ${{a}}+(-{{b}}+{{c}})={{a}}-{{b}}+{{c}}$.}
@@ -159,7 +159,7 @@ Mỗi đẳng thức sau đúng hay sai?
 \vuasuc
 %@ a = ngaunhien(21, 99)
 %@ b = ngaunhien(21, 99)
-%@ dieukien: a != b
+%@ dieukien: a != b && !(a == 36 && b == 59)
 Tính nhanh $(-{{a}})+{{b}}+{{a}}$: nên nhóm
 \choice{\True $[(-{{a}})+{{a}}]+{{b}}$}{$[(-{{a}})+{{b}}]+{{a}}$ \sai{Cặp nào có tổng bằng $0$?}}{$(-{{a}})+[{{b}}+{{a}}]$ \sai{Cặp nào có tổng bằng $0$?}}
 \loigiai{$-{{a}}$ và ${{a}}$ đối nhau: $[(-{{a}})+{{a}}]+{{b}}=0+{{b}}={{b}}$.}
