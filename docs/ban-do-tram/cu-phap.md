@@ -53,6 +53,24 @@ Thầy duyệt 30/11/2026. Hình hiện ngay, nhẹ, học sinh kéo hoặc ch�
   - `hai-vung`: hai vòng lồng nhau `vong=ℕ,ℕ*`; `trong=` các thẻ thuộc vòng trong, thẻ còn lại thuộc vòng ngoài.
 - Biểu tượng trong lời Cherry và thẻ kiến thức: `\bt{tao}` (cùng tên như trên).
 
+## Hình mẫu tia số (vẽ trong app)
+
+Thêm 30/11/2026. Bài mẫu: [k6-b3-tram.tex](k6-b3-tram.tex). Dùng cùng `\lamhinh`, `\nhac` như hình tập hợp.
+
+```latex
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=8; thao=dat; the=3,6}}
+\lamhinh{Kéo 3 và 6 lên tia!}{Chuẩn!}{Đếm vạch từ 0 nhé!}
+
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=8; thao=chon; dung=3,4,5}}
+\lamhinh{Chạm số $x$ mà $3\le x\le 5$!}{Chuẩn! Lấy cả 3 và 5.}{$\le$: lấy cả số đó nhé!}
+\nhac{6}{$6>5$ rồi!}
+```
+
+- `tu=`, `den=`: số nguyên ở hai đầu, cách nhau không quá 12. `tu` âm thì thành trục số (dùng cho số nguyên lớp 6).
+- `thao=dat`: học sinh kéo các thẻ `the=` (1–6 số) đến đúng vạch; nhãn của các số đó để trống.
+- `thao=chon`: học sinh chạm các số `dung=` trên tia; mọi số từ `tu` đến `den` đều chạm được.
+- `\nhac{số}{lời}`: lời nhắc khi đặt sai thẻ đó (`dat`) hoặc chạm nhầm số đó (`chon`).
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

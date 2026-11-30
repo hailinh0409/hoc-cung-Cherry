@@ -89,6 +89,42 @@ test('hình mẫu tập hợp: luật xếp thẻ', async () => {
   assert.match(tapHop(q, s4), /B = \{ <b>2<\/b> ; <b>3<\/b> \}/);
 });
 
+test('hình mẫu tia số: đọc tham số, báo lỗi', () => {
+  const fig = '\\hinhrieng{\\hinhmau{tia-so}{tu=0; den=8; thao=dat; the=3,6}}\n\\lamhinh{Kéo số lên tia!}{Đúng chỗ!}{Đếm vạch từ 0 nhé!}\n\\nhac{6}{Đếm lại từ 0!}';
+  const P = bank(tram(fig + '\n' + exQ(1)));
+  assert.deepEqual(P.errors, []);
+  const [sc] = P.trams[0].chat.parts[0].screens;
+  assert.deepEqual(sc.fig.mau, { name: 'tia-so', params: { tu: 0, den: 8, thao: 'dat', the: ['3', '6'] } });
+  assert.deepEqual(sc.mau.nhac, { 6: 'Đếm lại từ 0!' });
+  const C = bank(tram('\\hinhrieng{\\hinhmau{tia-so}{tu=-3; den=3; thao=chon; dung=-2,-1}}\n\\lamhinh{Chạm số âm lớn hơn -3!}{Chuẩn!}{Số âm ở bên trái 0.}\n' + exQ(1)));
+  assert.deepEqual(C.errors, []);
+  assert.deepEqual(C.trams[0].chat.parts[0].screens[0].fig.mau.params.the, ['-3', '-2', '-1', '0', '1', '2', '3']);
+  const msgs = src => bank(tram(src + '\n\\lamhinh{x}{y}{z}\n' + exQ(1))).errors.map(e => e.msg).join(' | ');
+  assert.match(msgs('\\hinhrieng{\\hinhmau{tia-so}{tu=0; den=30; thao=dat; the=3}}'), /không quá 12/);
+  assert.match(msgs('\\hinhrieng{\\hinhmau{tia-so}{tu=0; den=10; thao=dat; the=11}}'), /không nằm trên tia/);
+  assert.match(msgs('\\hinhrieng{\\hinhmau{tia-so}{tu=0; den=10; thao=keo; the=1}}'), /thao=dat hoặc chon/);
+});
+
+test('hình mẫu tia số: luật đặt và chọn', async () => {
+  const { tiaSoPick, tiaSoFinish, tiaSo } = await import('../client/tiaso.js');
+  const p = { tu: 0, den: 8, thao: 'dat', the: ['3', '6'] }, st = {};
+  assert.equal(tiaSoPick(p, st, 0, 0, true), 'keo'); // chạm: phải kéo
+  assert.equal(tiaSoPick(p, st, 0, 4, false), 'sai:3');
+  assert.equal(tiaSoPick(p, st, 0, -1, false), ''); // thả ra ngoài: không tính
+  assert.equal(tiaSoPick(p, st, 0, 3, false), '');
+  assert.equal(tiaSoPick(p, st, 1, 6, false), '');
+  assert.equal(st.correct, true);
+  const q = { tu: -2, den: 2, thao: 'chon', the: ['-2', '-1', '0', '1', '2'], dung: ['-2', '-1'] }, s2 = {};
+  assert.equal(tiaSoPick(q, s2, 2, 0, true), 'sai:0');
+  assert.equal(tiaSoPick(q, s2, 0, 0, true), '');
+  assert.equal(tiaSoPick(q, s2, 1, -1, false), ''); // chọn: thả đâu cũng là chọn
+  assert.equal(s2.correct, true);
+  const s3 = {};
+  tiaSoFinish(p, s3);
+  assert.deepEqual(s3.th.placed, [[0, 3], [1, 6]]);
+  assert.match(tiaSo(p, s3), /data-ticks/);
+});
+
 test('bài không có trạm: giữ nguyên như cũ', () => {
   const P = parseBank('\\chude{Cũ}\n\\man{1}{Nhận biết}\n' + exQ(1));
   assert.deepEqual(P.errors, []);

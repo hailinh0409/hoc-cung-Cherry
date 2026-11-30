@@ -35,7 +35,7 @@ js = must(js, '/*@@LIB@@*/', lib);
 js = must(js, '@@FX@@', R('client/fx.js'));
 js = must(js, '@@SVG@@', R('client/svg.js'));
 js = must(js, '@@Q2@@', R('client/q2.js'));
-js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 js = must(js, "function login(view='in',msg=''){", "function login_artifact(view='in',msg=''){");
 js = must(js, 'function start(){', 'function start_artifact(){');

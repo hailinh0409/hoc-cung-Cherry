@@ -607,6 +607,35 @@ function tapHopFields(source, error) {
   for (const k of [...(p.dung || []), ...(p.trong || [])]) if (!p.the?.includes(k)) error('Thẻ ' + k + ' chưa có trong the=');
   return p;
 }
+// Hình mẫu tia số (client/tiaso.js): \hinhmau{tia-so}{tu=0; den=10; thao=dat; the=3,7} hoặc {tu=0; den=10; thao=chon; dung=4,5,6}
+function tiaSoFields(source, error) {
+  const p = {};
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*(.*)$/.exec(field) || [];
+    if (!key) { error('Tham số hình tia-so không hợp lệ: ' + field); continue; }
+    if (key === 'thao') p.thao = value.trim();
+    else if (key === 'tu' || key === 'den') p[key] = Number(value.trim());
+    else if (key === 'the' || key === 'dung') p[key] = value.split(',').map(s => s.trim()).filter(Boolean);
+    else error('Hình tia-so không có tham số ' + key);
+  }
+  if (!Number.isInteger(p.tu) || !Number.isInteger(p.den) || p.den <= p.tu || p.den - p.tu > 12) {
+    error('Hình tia-so cần tu=, den= là số nguyên, den lớn hơn tu, cách nhau không quá 12');
+    p.tu = 0; p.den = 10;
+  }
+  const inRange = k => /^-?\d+$/.test(k) && +k >= p.tu && +k <= p.den;
+  if (p.thao === 'dat') {
+    if (!p.the?.length || p.the.length > 6) error('Hình tia-so thao=dat cần the= 1–6 số để kéo lên tia');
+    p.the = p.the || [];
+    for (const k of p.the) if (!inRange(k)) error('Số ' + k + ' không nằm trên tia (từ ' + p.tu + ' đến ' + p.den + ')');
+    if (new Set(p.the).size < p.the.length) error('Hình tia-so: the= có số trùng');
+  } else if (p.thao === 'chon') {
+    p.the = Array.from({ length: p.den - p.tu + 1 }, (_, i) => String(p.tu + i));
+    if (!p.dung?.length) error('Hình tia-so thao=chon cần dung= các số cần chạm');
+    p.dung = p.dung || [];
+    for (const k of p.dung) if (!inRange(k)) error('Số ' + k + ' không nằm trên tia (từ ' + p.tu + ' đến ' + p.den + ')');
+  } else error('Hình tia-so cần thao=dat hoặc chon');
+  return p;
+}
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -778,6 +807,7 @@ function lessonFigureToken(token, error, chat) {
       return { kind: 'mau', src: token.raw, mau: { name, params } };
     }
     if (chat && name === 'tap-hop') return { kind: 'mau', src: token.raw, mau: { name, params: tapHopFields(source, error) } };
+    if (chat && name === 'tia-so') return { kind: 'mau', src: token.raw, mau: { name, params: tiaSoFields(source, error) } };
     if (name !== 'cat-tuyen') {
       error('Chưa có hình mẫu ' + name);
       return null;
@@ -1086,8 +1116,8 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       if (!(chat && figureFor()?.mau?.name === 'dang-thuc') && !LESSON_ANGLE.test(b)) error('Khóa góc không hợp lệ: ' + b);
       screen = { type: 'tap', tap: { prompt: a, ans: b, ok: c, hint: d, nhac: {} } };
     } else if (name === 'lamhinh' && chat) {
-      // thao tác trên hình mẫu tap-hop: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
-      if (figureFor()?.mau?.name !== 'tap-hop') error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
+      // thao tác trên hình mẫu tap-hop, tia-so: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
+      if (!['tap-hop', 'tia-so'].includes(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} hoặc \\hinhmau{tia-so}{…} ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
       screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);

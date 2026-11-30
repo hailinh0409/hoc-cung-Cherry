@@ -1,6 +1,13 @@
 import { parseHinhBuoc } from '../lib/latex.js';
 import { can, catTuyen, dangThuc } from './hinhmau.js';
 import { tapHop, tapHopPick, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
+import { tiaSo, tiaSoPick, tiaSoFinish } from './tiaso.js';
+
+// Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua
+const KEO_THA = {
+  'tap-hop': { draw: tapHop, pick: tapHopPick, finish: tapHopFinish, keo: 'Kéo vào đúng vòng nhé!' },
+  'tia-so': { draw: tiaSo, pick: tiaSoPick, finish: tiaSoFinish, keo: 'Kéo số đến đúng vạch nhé!' },
+};
 
 // Cherry là bạn gái (thầy nhắc 29/11): khung tròn lùi ra để thấy tóc dài hai bên
 const CHAT_AVATAR=`<span class="chat-avatar" aria-hidden="true"><svg viewBox="20 4 60 70"><path d="M30 46c-6 14-4 30 4 38h32c8-8 10-24 4-38z" fill="#7a4330"/><path d="M37 72h26l7 22H30z" fill="#ef3b55"/><path d="M41 72h18l-9 8z" fill="#fff"/><circle cx="50" cy="52" r="20" fill="#ffe2cc"/><path d="M30 50c0-12 9-20 20-20s20 8 20 20c-5-5-9-6-13-6-2 3-6 5-11 5 1-2 1-4 0-5-6 1-11 3-16 6z" fill="#8a4b34"/><path d="M26 41c0-15 11-26 24-26s24 11 24 26z" fill="#ef3b55"/><path d="M30 37c1-10 8-18 17-20-7 5-11 12-12 21z" fill="#fff" opacity=".45"/><ellipse cx="50" cy="41" rx="26" ry="4.5" fill="#c81f3d"/><circle cx="40" cy="27" r="1.6" fill="#fff9"/><circle cx="60" cy="25" r="1.4" fill="#fff9"/><path d="M50 16c1-6 5-10 10-12" stroke="#3b8a35" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M59 5c5-5 14-4 17 0-6 5-13 5-17 0z" fill="#5cc35a"/><path d="M31.5 47c-3.5 8-3.8 17-.8 25l5.6-.8c-2.6-7.4-2.4-15 .3-22.6z" fill="#8a4b34"/><path d="M68.5 47c3.5 8 3.8 17 .8 25l-5.6-.8c2.6-7.4 2.4-15-.3-22.6z" fill="#8a4b34"/><path d="M39.6 51.6l-2.4-1.9M41.4 50.6l-1.2-2.4M60.4 51.6l2.4-1.9M58.6 50.6l1.2-2.4" stroke="#2a1410" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="43" cy="55" rx="3.4" ry="4.4" fill="#2a1410"/><ellipse cx="57" cy="55" rx="3.4" ry="4.4" fill="#2a1410"/><circle cx="44.2" cy="53.4" r="1.4" fill="#fff"/><circle cx="58.2" cy="53.4" r="1.4" fill="#fff"/><ellipse cx="37.5" cy="61" rx="3.6" ry="2.2" fill="#ff9fb0"/><ellipse cx="62.5" cy="61" rx="3.6" ry="2.2" fill="#ff9fb0"/><path d="M46.5 62q3.5 3.6 7 0" stroke="#b5303f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="70" cy="49" r="3.6" fill="#ef3b55"/><circle cx="74.5" cy="51" r="3.2" fill="#c81f3d"/></svg></span>`;
@@ -300,8 +307,8 @@ export function renderChatLesson(root, topic, options = {}) {
     const view = chatFigureState(sc, state);
     const renderer = CHAT_FIGURES[figure.mau?.name];
     let html;
-    if (figure.mau?.name === 'tap-hop') {
-      html = tapHop(figure.mau.params, sc.type === 'mau' ? state : {}, { live: live && sc.type === 'mau' && !state.correct });
+    if (KEO_THA[figure.mau?.name]) {
+      html = KEO_THA[figure.mau.name].draw(figure.mau.params, sc.type === 'mau' ? state : {}, { live: live && sc.type === 'mau' && !state.correct });
     } else if (renderer) {
       html = renderer(figure.mau.params, view, {
         tap: live && sc.type === 'tap' && !state.correct,
@@ -613,13 +620,13 @@ export function renderChatLesson(root, topic, options = {}) {
   function pickToken(index, where, tap) {
     const sc = activeScreen(), state = visits.at(-1);
     if (sc.type !== 'mau' || state.final) return;
-    const p = sc.figure.mau.params;
+    const p = sc.figure.mau.params, kind0 = KEO_THA[sc.figure.mau.name];
     const before = state.th?.placed.length || 0;
-    const said = tapHopPick(p, state, index, where, tap);
+    const said = kind0.pick(p, state, index, where, tap);
     if ((state.th?.placed.length || 0) > before) delete state.msg; // đặt đúng thì bỏ lời nhắc cũ
     const [kind, key] = said.split(':');
     const label = key && (TH_NAME[key] ? TH_NAME[key][0].toUpperCase() + TH_NAME[key].slice(1) : key);
-    state.msg = kind === 'keo' ? 'Kéo vào đúng vòng nhé!' : kind === 'trung' ? label + ' có rồi!' :
+    state.msg = kind === 'keo' ? kind0.keo : kind === 'trung' ? label + ' có rồi!' :
       kind === 'sai' ? (sc.mau.nhac[key] || sc.mau.hint) : state.msg;
     if (state.correct) delete state.msg;
     refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : '.th-tok.live' });
@@ -652,10 +659,16 @@ export function renderChatLesson(root, topic, options = {}) {
     g.classList.remove('drag');
     lastDrag = Date.now(); // click đi kèm (rơi vào hình do pointer capture) sẽ bị bỏ qua
     if (!moved) return pickToken(Number(g.dataset.tok), 0, true); // chạm nhẹ = cho vào tập
-    const sets = JSON.parse(svg.dataset.sets || '[]');
-    const inside = ([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
     let where = -1;
-    sets.forEach((s, i) => { if (inside(s)) where = i; });
+    if (svg.dataset.ticks) {
+      // tia số: vạch gần nhất, nếu thả trong dải quanh tia
+      const t = JSON.parse(svg.dataset.ticks), k = Math.round((x - t.x0) / t.step);
+      if (y >= t.y[0] && y <= t.y[1] && k >= 0 && k <= t.n && Math.abs(x - t.x0 - k * t.step) <= Math.max(14, t.step / 2)) where = k;
+    } else {
+      const sets = JSON.parse(svg.dataset.sets || '[]');
+      const inside = ([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
+      sets.forEach((s, i) => { if (inside(s)) where = i; });
+    }
     g.style.transform = origin; // về chỗ cũ; vẽ lại theo trạng thái sẽ đưa vào tập nếu đúng
     pickToken(Number(g.dataset.tok), where, false);
   };
@@ -744,7 +757,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (sc.type === 'act') state.steps = sc.acts.length;
     if (sc.frames) state.steps = sc.frames.caps.length;
     if (sc.type === 'slide') state.correct = true;
-    if (sc.type === 'mau') { tapHopFinish(sc.figure.mau.params, state); delete state.msg; }
+    if (sc.type === 'mau') { KEO_THA[sc.figure.mau.name].finish(sc.figure.mau.params, state); delete state.msg; }
     state.final = true;
   }
 
