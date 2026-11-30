@@ -2,6 +2,23 @@
 
 Lập ngày 30/11/2026. Đơn vị sản xuất là **một chương**: soạn, kiểm, thử và đưa lên app cùng lúc cả chương.
 
+## 0. Đợt gấp: ôn học kì I (thầy chốt 30/11/2026)
+
+Cả 4 khối đã học hết học kì I (Chương I–V mỗi khối). Theo số liệu đọc từ Supabase ngày 30/11, bài kiểu cũ (3 mức, khoảng 20 câu mỗi bài) đã có sẵn:
+
+| Khối | Đã có | Còn thiếu trong HK I |
+|---|---|---|
+| 6 | Bài 1–22 và luyện tập chung Chương I–V (đủ) | Không thiếu |
+| 7 | Bài 1–16, luyện tập chung Chương I–IV | Chương V: Bài 17–19 |
+| 8 | Bài 1–14, luyện tập chung Chương I–III | Chương IV: Bài 15–17; Chương V: Bài 18–20. Bài 6 đang có 2 bản (1 nháp rỗng) |
+| 9 | Bài 1–6, 8, 9, "Căn bậc hai và căn thức bậc hai" (chưa gắn mã bài), luyện tập chung Chương I–III | Bài 10 (căn bậc ba); Chương IV: Bài 11–12; Chương V: Bài 13–17 |
+
+Thứ tự:
+1. **Thầy gộp `claude/giam-truy-cap` và mở lại Vercel.** Làm xong là học sinh ôn được ngay khoảng 1 650 câu đang có.
+2. **Lấp 17 bài còn thiếu theo kiểu cũ** (skill `nap-bai-leo-thap`, mỗi bài khoảng 20 câu, hình TikZ). Soạn song song theo khối, bài mới vào ở trạng thái nháp, thầy duyệt rồi giao.
+3. **Đề ôn tập cuối HK I mỗi khối** (trắc nghiệm và tự luận), nếu thầy cần.
+4. Sau đó mới chuyển dần các bài HK I sang trạm (mục 3 trở đi). Câu kiểu cũ có sẵn được dùng lại làm câu lấy sao, nên nhanh hơn soạn từ đầu.
+
 ## 1. Quy mô
 
 | Lớp | Chương | Bài | Trạm | Câu lấy sao (5 câu/trạm) |
