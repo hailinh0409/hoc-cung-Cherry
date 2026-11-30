@@ -2,8 +2,10 @@
 % Toán 6 · Bài 18 (KNTT): Hình tam giác đều. Hình vuông. Hình lục giác đều.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
 % Hình: \hinhmau{hinh-hoc} (tọa độ đúng: tam giác đều cạnh 3, hình vuông cạnh 3, lục giác đều cạnh 2 tâm O),
-%       chạm chọn đoạn (đường chéo, đường chéo chính, hai nửa của đường chéo chính). Câu lấy sao tự nói rõ bằng lời,
-%       không phụ thuộc hình.
+%       chạm chọn đoạn (đường chéo, đường chéo chính, hai nửa của đường chéo chính); compa vẽ bằng cung nét đứt.
+%       Lưới \hinhmau{luoi} (01/12/2026): trạm 1 chạm 4 cạnh hình vuông (phân biệt với hình chữ nhật bằng đếm ô).
+%       Trạm 3 có hai cách vẽ tam giác đều như SGK: thước và compa; thước và thước đo góc ($60^\circ$).
+%       Câu lấy sao tự nói rõ bằng lời, không phụ thuộc hình.
 % Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b18) khi hợp kỹ năng của trạm.
 % Mã bài: k6-b18 · phan: hinh-hoc
@@ -19,7 +21,13 @@
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,2.598),B(0,0),C(3,0); doan=AB,BC,CA; canh=AB:1,BC:1,CA:1; goc=BAC:1,ABC:1,BCA:1}}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(3,3),C(3,0),D(0,0); doan=AB,BC,CD,DA; canh=AB:1,BC:1,CD:1,DA:1; goc=DAB:v,ABC:v,BCD:v,CDA:v}}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA; canh=AB:1,BC:1,CD:1,DE:1,EF:1,FA:1; goc=FAB:1,ABC:1,BCD:1,CDE:1,DEF:1,EFA:1}}
-% HÌNH: (chưa có) ba hình vật thật — biển báo tam giác, viên gạch vuông, ô tổ ong — học sinh chạm hình đúng tên.
+% Ảnh vật thật (biển báo, viên gạch, tổ ong) chưa vẽ được: thay bằng lưới — phân biệt hình vuông với hình chữ nhật bằng cách đếm ô.
+\hinhrieng{\hinhmau{luoi}{rong=8; cao=5; hinh=1,1 4,1 4,4 1,4; hinh=5,1 7,1 7,4 5,4; nhan=A,B,C,D,M,N,P,Q; thao=chon; dung=AB,BC,CD,DA}}
+\lamhinh{Chạm $4$ cạnh của hình vuông!}{Chuẩn! Bốn cạnh đều $3$ ô.}{Đếm ô: cạnh nào cũng dài bằng nhau?}
+\nhac{MN}{$MN$ và $NP$ có dài bằng nhau không?}
+\nhac{NP}{$MN$ và $NP$ có dài bằng nhau không?}
+\nhac{PQ}{Đếm ô: $PQ$ và $QM$ bằng nhau không?}
+\nhac{QM}{Đếm ô: $PQ$ và $QM$ bằng nhau không?}
 \dinhnghia{Ba hình đều}{Tam giác đều: ba cạnh bằng nhau, ba góc bằng nhau. \\ Hình vuông: bốn cạnh bằng nhau, bốn góc vuông. \\ Lục giác đều: sáu cạnh bằng nhau, sáu góc bằng nhau.}
 \tomtat{Tam giác đều là tam giác có ba cạnh bằng nhau và ba góc bằng nhau. Hình vuông có bốn cạnh bằng nhau và bốn góc bằng nhau, đều là góc vuông. Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng nhau. Trong thực tế: biển báo nguy hiểm có dạng tam giác đều, viên gạch lát nền thường có dạng hình vuông, mỗi ô tổ ong có dạng lục giác đều.}
 \begin{thu}{Hình có $4$ cạnh bằng nhau, $4$ góc vuông là?}
@@ -131,14 +139,17 @@ Hình nào sau đây có ba đường chéo chính bằng nhau?
 
 % ---------------------------------------------------------------------
 \begin{tram}{Vẽ tam giác đều, hình vuông}
-\muctieu{Sắp đúng thứ tự các bước vẽ tam giác đều (thước, compa) và hình vuông (thước, ê ke).}
+\muctieu{Sắp đúng thứ tự các bước vẽ tam giác đều (thước và compa, hoặc thước và thước đo góc) và hình vuông (thước, ê ke).}
 \yccd{Vẽ được tam giác đều, hình vuông bằng dụng cụ học tập.}
 \cherry{Compa giữ đúng độ dài!}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(1.5,2.598); doan=AB,AC,BC; tron=A,3; tron=B,3; canh=AB:1,AC:1,BC:1}}
-\quytac{Vẽ tam giác đều cạnh $a$}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ một phần đường tròn tâm $A$ bán kính $a$ và một phần đường tròn tâm $B$ bán kính $a$; chúng cắt nhau tại $C$. \\ 3) Vẽ các đoạn thẳng $AC$, $BC$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(1.5,2.598),P(2.819,-1.026),Q(0.181,-1.026); an=P,Q; doan=AB,AC,BC; cung=A,P,C,dut; cung=B,Q,C,dut; canh=AB:1,AC:1,BC:1}}
+\quytac{Vẽ tam giác đều cạnh $a$ (thước, compa)}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ một phần đường tròn tâm $A$ bán kính $a$ và một phần đường tròn tâm $B$ bán kính $a$; chúng cắt nhau tại $C$. \\ 3) Vẽ các đoạn thẳng $AC$, $BC$.}
+\cherry{Hoặc dùng thước đo góc!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(1.5,2.598),x(2,3.464); doan=AB,BC; tia=Ax; goc=BAC:1:60; canh=AB:1,AC:1}}
+\quytac{Vẽ tam giác đều cạnh $a$ (thước, thước đo góc)}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Dùng thước đo góc vẽ tia $Ax$ sao cho góc $BAx$ bằng $60^\circ$; trên tia $Ax$ lấy điểm $C$ sao cho $AC=a$. \\ 3) Vẽ đoạn thẳng $BC$.}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(3,3),D(0,3); doan=AB,BC,CD,DA; goc=BAD:v,ABC:v; canh=AB:1,BC:1,AD:1}}
 \quytac{Vẽ hình vuông cạnh $a$}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Dùng ê ke vẽ đường thẳng vuông góc với $AB$ tại $A$; lấy $D$ trên đó sao cho $AD=a$. \\ 3) Dùng ê ke vẽ đường thẳng vuông góc với $AB$ tại $B$; lấy $C$ (cùng phía với $D$ đối với $AB$) sao cho $BC=a$. \\ 4) Vẽ đoạn thẳng $CD$.}
-\tomtat{Vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và compa: vẽ đoạn thẳng $AB=a$; vẽ một phần đường tròn tâm $A$ bán kính $a$ và một phần đường tròn tâm $B$ bán kính $a$, chúng cắt nhau tại $C$; vẽ các đoạn thẳng $AC$, $BC$. Vẽ hình vuông $ABCD$ cạnh $a$ bằng thước và ê ke: vẽ đoạn thẳng $AB=a$; vẽ đường thẳng vuông góc với $AB$ tại $A$, lấy $D$ trên đó sao cho $AD=a$; vẽ đường thẳng vuông góc với $AB$ tại $B$, lấy $C$ cùng phía với $D$ đối với $AB$ sao cho $BC=a$; vẽ đoạn thẳng $CD$.}
+\tomtat{Vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và compa: vẽ đoạn thẳng $AB=a$; vẽ một phần đường tròn tâm $A$ bán kính $a$ và một phần đường tròn tâm $B$ bán kính $a$, chúng cắt nhau tại $C$; vẽ các đoạn thẳng $AC$, $BC$. Cũng có thể vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và thước đo góc: vẽ đoạn thẳng $AB=a$; vẽ tia $Ax$ sao cho góc $BAx$ bằng $60^\circ$, trên tia $Ax$ lấy điểm $C$ sao cho $AC=a$; vẽ đoạn thẳng $BC$. Vẽ hình vuông $ABCD$ cạnh $a$ bằng thước và ê ke: vẽ đoạn thẳng $AB=a$; vẽ đường thẳng vuông góc với $AB$ tại $A$, lấy $D$ trên đó sao cho $AD=a$; vẽ đường thẳng vuông góc với $AB$ tại $B$, lấy $C$ cùng phía với $D$ đối với $AB$ sao cho $BC=a$; vẽ đoạn thẳng $CD$.}
 \begin{thu}{Vẽ tam giác đều cạnh $4$ cm: đã có $AB=4$ cm. Hai cung tâm $A$, $B$ bán kính bao nhiêu?}
 \dung{$4$ cm}{Để $CA=CB=AB$.}
 \sai{$2$ cm}{$CA$ phải dài bằng cạnh nào?}
@@ -151,6 +162,13 @@ Hình nào sau đây có ba đường chéo chính bằng nhau?
 Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm bằng thước và compa. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm, ta vẽ hai phần đường tròn tâm $A$ và tâm $B$ có bán kính
 \choice{\True ${{a}}$ cm}{${{a/2}}$ cm \sai{Cạnh $CA$ phải dài bằng cạnh nào?}}{${{2*a}}$ cm \sai{Ba cạnh tam giác đều dài như thế nào?}}
 \loigiai{$C$ cách $A$ và cách $B$ đều ${{a}}$ cm thì $CA=CB=AB={{a}}$ cm, nên bán kính là ${{a}}$ cm.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(3, 4, 5, 6, 7)
+Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm bằng thước và thước đo góc. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm, ta vẽ tia $Ax$ sao cho góc $BAx$ bằng
+\choice{\True $60^\circ$}{$90^\circ$ \sai{Góc vuông thì $ABC$ có còn là tam giác đều?}}{$45^\circ$ \sai{Nhớ lại cách vẽ: đặt thước đo góc ở vạch bao nhiêu?}}{$30^\circ$ \sai{Nhớ lại cách vẽ: đặt thước đo góc ở vạch bao nhiêu?}}
+\loigiai{Theo cách vẽ bằng thước đo góc: vẽ góc $BAx$ bằng $60^\circ$, rồi lấy $C$ trên tia $Ax$ sao cho $AC={{a}}$ cm.}
 \end{ex}
 
 \begin{exfb}
@@ -188,7 +206,8 @@ Mỗi khẳng định sau đúng hay sai?
 \muctieu{Ghép 6 tam giác đều bằng nhau thành lục giác đều; tính cạnh, đường chéo chính.}
 \yccd{Tạo lập được lục giác đều thông qua việc lắp ghép các tam giác đều.}
 \cherry{Sáu tam giác đều quanh $O$!}
-% HÌNH: (chưa có) kéo ghép lần lượt 6 tam giác đều quanh điểm O thành lục giác đều.
+% Kéo ghép chưa làm được: thay bằng hai hình tĩnh "đang ghép" (3 tam giác) rồi "ghép xong" (6 tam giác, chạm đường chéo chính).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); an=E,F; doan=OA,AB,OB,BC,OC,CD,OD; to=OAB; to=OBC; to=OCD; canh=OA:1,AB:1,OB:1,BC:1,OC:1,CD:1,OD:1}}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA,OA,OB,OC,OD,OE,OF; to=OAB; to=OCD; to=OEF; thao=chon; dung=OA,OD; chon=doan}}
 \lamhinh{Đường chéo chính $AD$ gồm hai đoạn nào?}{Chuẩn! $AD=OA+OD$.}{Đi từ $A$ qua $O$ tới $D$.}
 \nhac{AB}{Đó là cạnh lục giác!}
