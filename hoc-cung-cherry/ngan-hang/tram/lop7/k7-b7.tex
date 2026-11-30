@@ -35,7 +35,7 @@
 \vuasuc
 %@ a = chon(2, 3, 5, 6, 7, 8, 10, 11, 13)
 Điền kí hiệu: $\;\sqrt{{{a}}}\;\square\;\mathbb{Q}$
-\choice{\True $\notin$}{$\in$ \sai{${{a}}$ có là bình phương của số nào dễ tìm không? $\sqrt{{{a}}}$ có chu kì không?}}
+\choice{\True $\notin$}{$\in$ \sai{${{a}}$ có là bình phương của số tự nhiên nào không? $\sqrt{{{a}}}$ là số hữu tỉ hay vô tỉ?}}{$\subset$ \sai{$\subset$ dùng giữa hai tập hợp. Giữa một số và một tập hợp thì dùng kí hiệu nào?}}
 \loigiai{$\sqrt{{{a}}}$ là số thập phân vô hạn không tuần hoàn, là số vô tỉ, nên $\sqrt{{{a}}}\notin\mathbb{Q}$.}
 \end{ex}
 
@@ -61,6 +61,7 @@ Mỗi khẳng định sau đúng hay sai?
 %@ a = ngaunhien(1, 9)
 %@ b = ngaunhien(1, 6)
 %@ c = chon(5, 7)
+%@ dieukien: b != c
 %@ d = chon(2, 3, 5, 7)
 %@ e = ngaunhien(2, 9)
 %@ f = ngaunhien(1, 9)
@@ -84,7 +85,7 @@ Số nào thuộc $\mathbb{Z}$ nhưng không thuộc $\mathbb{N}$?
 \yccd{Nhận biết được trục số thực và biểu diễn được số thực trên trục số trong trường hợp thuận lợi. Nhận biết được số đối của một số thực. Nhận biết được thứ tự trong tập hợp các số thực. Nhận biết được giá trị tuyệt đối của một số thực.}
 \hinhrieng{\hinhmau{truc-so}{tu=-2; den=0; chia=10; thao=chon; dung=-1.4; nhan=-1.5}}
 \lamhinh{$\sqrt{2}=1{,}414\ldots$ Chạm vạch gần $-\sqrt{2}$ nhất!}{Chuẩn! $-\sqrt{2}$ ở bên phải $-1{,}5$.}{Số âm: bên trái $0$.}
-\nhac{-1,5}{$1{,}414\ldots$ gần $1{,}4$ hơn!}
+\nhac{-1,5}{$1{,}414\ldots$ gần $1{,}4$ hay $1{,}5$ hơn?}
 \nhac{-1,3}{Đếm lại vạch nhỏ từ $0$!}
 \quytac{So sánh số thực}{Viết dạng thập phân rồi so sánh. \\ Trên trục: bên trái nhỏ hơn. \[0\le a<b\Rightarrow\sqrt{a}<\sqrt{b}\]}
 \tomtat{Hai số thực bất kì luôn so sánh được: viết chúng dưới dạng số thập phân rồi so sánh như số hữu tỉ. Trên trục số nằm ngang, điểm biểu diễn số nhỏ hơn nằm bên trái. Với hai số không âm $a$, $b$: nếu $a<b$ thì $\sqrt{a}<\sqrt{b}$.}
@@ -101,19 +102,19 @@ Số nào thuộc $\mathbb{Z}$ nhưng không thuộc $\mathbb{N}$?
 \vuasuc
 %@ a = ngaunhien(2, 30)
 %@ b = ngaunhien(2, 30)
-%@ dieukien: a < b
-Điền dấu: $\;\sqrt{{{a}}}\;\square\;\sqrt{{{b}}}$
-\choice{\True $<$}{$>$ \sai{So hai số dưới dấu căn xem!}}{$=$ \sai{Hai số dưới dấu căn có bằng nhau không?}}
-\loigiai{$0\le{{a}}<{{b}}$ nên $\sqrt{{{a}}}<\sqrt{{{b}}}$.}
+%@ dieukien: a != b && a*b != 35
+So sánh $\sqrt{{{a}}}$ và $\sqrt{{{b}}}$.
+\choice{\True $\sqrt{{{min(a, b)}}}<\sqrt{{{max(a, b)}}}$}{$\sqrt{{{min(a, b)}}}>\sqrt{{{max(a, b)}}}$ \sai{So hai số dưới dấu căn xem!}}{$\sqrt{{{a}}}=\sqrt{{{b}}}$ \sai{Hai số dưới dấu căn có bằng nhau không?}}
+\loigiai{$0\le{{min(a, b)}}<{{max(a, b)}}$ nên $\sqrt{{{min(a, b)}}}<\sqrt{{{max(a, b)}}}$.}
 \end{ex}
 
 \begin{ex}
 \vuasuc
 %@ m = ngaunhien(2, 9)
-%@ a = m*m + ngaunhien(1, 2*m)
+%@ a = m*m - ngaunhien(1, m)
 Điền dấu: $\;{{m}}\;\square\;\sqrt{{{a}}}$
-\choice{\True $<$}{$>$ \sai{Viết ${{m}}$ thành căn: ${{m}}=\sqrt{?}$}}{$=$ \sai{${{m}}^2$ có bằng ${{a}}$ không?}}
-\loigiai{${{m}}=\sqrt{{{m*m}}}$ và ${{m*m}}<{{a}}$ nên ${{m}}<\sqrt{{{a}}}$.}
+\choice{\True $>$}{$<$ \sai{Viết ${{m}}$ thành căn: ${{m}}=\sqrt{?}$}}{$=$ \sai{${{m}}^2$ có bằng ${{a}}$ không?}}
+\loigiai{${{m}}=\sqrt{{{m*m}}}$ và ${{m*m}}>{{a}}$ nên ${{m}}>\sqrt{{{a}}}$.}
 \end{ex}
 
 \begin{ex}
@@ -221,7 +222,7 @@ Tính tổng các số $x$ thỏa mãn $|x-{{a}}|={{b}}$.
 \lamhinh{$\sqrt{3}=1{,}732\ldots$ Làm tròn với độ chính xác $0{,}05$!}{Chuẩn! $\sqrt{3}\approx 1{,}7$.}{$0{,}05$: làm tròn đến hàng phần mười.}
 \nhac{1,8}{Chữ số hàng phần trăm là $3$: lớn hay nhỏ hơn $5$?}
 \nhac{1,5}{Đếm lại vạch nhỏ!}
-\tomtat{Làm tròn một số với độ chính xác $d$ (như $50$; $5$; $0{,}5$; $0{,}05$; $0{,}005$) là làm tròn đến hàng đứng ngay trước hàng của chữ số $5$ trong $d$. Ví dụ $d=0{,}05$ thì làm tròn đến hàng phần mười: $\sqrt{3}=1{,}732\ldots\approx 1{,}7$.}
+\tomtat{Làm tròn một số với độ chính xác $d$ (như $50$; $5$; $0{,}5$; $0{,}05$; $0{,}005$) là làm tròn đến hàng đứng ngay trước hàng của chữ số $5$ trong $d$ (làm tròn đến một hàng thì độ chính xác bằng một nửa đơn vị của hàng đó). Ví dụ $d=0{,}05$ thì làm tròn đến hàng phần mười: $\sqrt{3}=1{,}732\ldots\approx 1{,}7$.}
 \begin{thu}{Độ chính xác $0{,}005$: làm tròn đến hàng nào?}
 \dung{Phần trăm}{Chữ số $5$ ở hàng phần nghìn, lấy hàng ngay trước.}
 \sai{Phần nghìn}{Chữ số $5$ ở hàng phần nghìn. Lấy hàng ngay trước nó!}
@@ -276,6 +277,6 @@ Số $x$ làm tròn với độ chính xác $0{,}05$ được $4{,}6$. Khẳng �
 \begin{extf}
 Cho $x=12{,}3(45)$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Chữ số hàng phần nghìn của $x$ là $5$}{Làm tròn $x$ với độ chính xác $0{,}05$ được $12{,}4$}{\True Làm tròn $x$ với độ chính xác $0{,}005$ được $12{,}35$}{$x<12{,}345$}
-\loigiai{$x=12{,}3\,45\,45\ldots$: hàng phần nghìn là $5$, và $x>12{,}345$. Độ chính xác $0{,}05$ (hàng phần mười) được $12{,}3$. Độ chính xác $0{,}005$ (hàng phần trăm) được $12{,}35$.}
+\loigiai{$x=12{,}34545\ldots$: hàng phần nghìn là $5$, và $x>12{,}345$. Độ chính xác $0{,}05$ (hàng phần mười) được $12{,}3$. Độ chính xác $0{,}005$ (hàng phần trăm) được $12{,}35$.}
 \end{extf}
 \end{tram}
