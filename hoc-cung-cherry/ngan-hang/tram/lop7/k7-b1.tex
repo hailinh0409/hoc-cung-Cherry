@@ -1,0 +1,270 @@
+% =====================================================================
+% Toán 7 · Bài 1 (KNTT): Tập hợp các số hữu tỉ. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
+% Hình: hình mẫu trục số \hinhmau{tia-so} (tu âm, chỉ vạch số nguyên), thao tác \lamhinh.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b1), thêm lời nhắc không lộ đáp án.
+% Còn chờ: hình mẫu "trục số chia phần" (bước 1/b) cho trạm 2.
+% Mã bài: k7-b1 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp các số hữu tỉ}
+
+\begin{lythuyet}
+\dinhnghia{Số hữu tỉ}{Số hữu tỉ là số viết được dưới dạng phân số $\dfrac{a}{b}$ với $a,b\in\mathbb{Z}$, $b\ne 0$. Tập hợp các số hữu tỉ kí hiệu là $\mathbb{Q}$.}
+\quytac{Biểu diễn trên trục số}{Muốn biểu diễn $\dfrac{a}{b}$ ($b>0$), chia đoạn đơn vị thành $b$ phần bằng nhau, rồi lấy $a$ phần về bên phải điểm $0$ nếu $a>0$, về bên trái điểm $0$ nếu $a<0$.}
+\dinhnghia{Số đối}{Số đối của $x$ là $-x$. Hai số đối nhau nằm về hai phía điểm $0$ và cách đều điểm $0$. Ta có $-(-x)=x$; số đối của $0$ là $0$.}
+\quytac{So sánh hai số hữu tỉ}{Viết hai số về cùng dạng (phân số cùng mẫu dương hoặc số thập phân) rồi so sánh. Trên trục số nằm ngang, số nhỏ hơn nằm bên trái số lớn hơn.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra số hữu tỉ}
+\muctieu{Nhận ra số viết được dạng $\dfrac{a}{b}$; dùng đúng kí hiệu $\mathbb{Q}$.}
+\yccd{Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ. Nhận biết được tập hợp các số hữu tỉ. Biểu diễn được số hữu tỉ trên trục số. Nhận biết được số đối của một số hữu tỉ. Nhận biết được thứ tự trong tập hợp các số hữu tỉ. So sánh được hai số hữu tỉ.}
+\cherry{Chào \ten!}
+\dinhnghia{Số hữu tỉ}{Viết được dạng $\dfrac{a}{b}$, với $a,b\in\mathbb{Z}$, $b\ne 0$. \\ Tập hợp số hữu tỉ: $\mathbb{Q}$.}
+\vidu{$-0{,}5$ có là số hữu tỉ không?}{$-0{,}5=\dfrac{-1}{2}$ nên $-0{,}5\in\mathbb{Q}$.}
+\begin{thu}{$-3$ … $\mathbb{Q}$?}
+\dung{$\in$}{$-3=\dfrac{-3}{1}$.}
+\sai{$\notin$}{Viết $-3$ thành phân số mẫu $1$ xem!}
+\end{thu}
+\begin{thu}{$\dfrac{2}{0}$ có là số hữu tỉ không?}
+\dung{Không}{Mẫu phải khác $0$.}
+\sai{Có}{Mẫu bằng $0$ được không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ k = ngaunhien(1, 9)
+Điền kí hiệu: $\;-{{a}}{,}{{k}}\;\square\;\mathbb{Q}$
+\choice{\True $\in$}{$\notin$ \sai{Số thập phân này viết được thành phân số không?}}
+\loigiai{$-{{a}}{,}{{k}}=\dfrac{{{-(10*a+k)}}}{10}$ nên $-{{a}}{,}{{k}}\in\mathbb{Q}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(1, 5)
+%@ dieukien: a != b
+Cách viết nào sau đây \textbf{không} biểu diễn một số hữu tỉ?
+\choice{$-\dfrac{{{a}}}{{{b}}}$ \sai{Tử, mẫu đều nguyên và mẫu khác $0$ chưa?}}{\True $\dfrac{{{a}}}{0}$}{$0$ \sai{Viết $0$ thành phân số mẫu $1$ được không?}}{$-{{c}}\dfrac{1}{{{b}}}$ \sai{Hỗn số đổi được ra phân số không?}}
+\loigiai{Số hữu tỉ viết được dạng $\dfrac{a}{b}$ với $b\ne 0$. Cách viết $\dfrac{{{a}}}{0}$ có mẫu bằng $0$ nên không là số hữu tỉ.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 5)
+%@ r = ngaunhien(1, 4)
+%@ b = ngaunhien(3, 7)
+%@ dieukien: r < b && ucln(r, b) == 1
+Viết hỗn số $-{{k}}\dfrac{{{r}}}{{{b}}}$ dưới dạng phân số tối giản (viết dạng a/b).
+\shortans{{{ps(-(k*b+r), b)}}}
+\saithuong{{{ps(r-k*b, b)}}}{Dấu trừ đứng trước cả hỗn số đấy!}
+\saithuong{{{ps(k*b+r, b)}}}{Hỗn số này âm hay dương?}
+\loigiai{$-{{k}}\dfrac{{{r}}}{{{b}}}=-\dfrac{{{k}}\cdot {{b}}+{{r}}}{{{b}}}={{ps(-(k*b+r), b)}}$.}
+\end{exfb}
+
+\begin{extf}
+Cho các số $-3$; $\dfrac{2}{5}$; $0$; $1{,}25$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $-3\in\mathbb{Q}$}{$\dfrac{2}{5}\in\mathbb{Z}$}{\True $0\in\mathbb{Q}$}{$1{,}25\notin\mathbb{Q}$}
+\loigiai{Số nguyên và số thập phân hữu hạn đều là số hữu tỉ: $-3\in\mathbb{Q}$, $0\in\mathbb{Q}$, $1{,}25=\dfrac{5}{4}\in\mathbb{Q}$. Còn $\dfrac{2}{5}$ không là số nguyên.}
+\end{extf}
+
+\begin{ex}
+Khẳng định nào sau đây đúng?
+\choice{Số $0$ là số hữu tỉ dương. \sai{$0$ có lớn hơn $0$ không?}}{Số $0$ là số hữu tỉ âm. \sai{$0$ có nhỏ hơn $0$ không?}}{\True Số $0$ không là số hữu tỉ dương, cũng không là số hữu tỉ âm.}{Số $0$ không là số hữu tỉ. \sai{Viết $0$ thành phân số mẫu $1$ được không?}}
+\loigiai{$0=\dfrac{0}{1}$ là số hữu tỉ, nhưng $0$ không lớn hơn $0$, cũng không nhỏ hơn $0$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Biểu diễn số hữu tỉ trên trục số}
+\muctieu{Chia đơn vị đúng số phần, đặt điểm đúng phía của $0$.}
+\yccd{Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ. Nhận biết được tập hợp các số hữu tỉ. Biểu diễn được số hữu tỉ trên trục số. Nhận biết được số đối của một số hữu tỉ. Nhận biết được thứ tự trong tập hợp các số hữu tỉ. So sánh được hai số hữu tỉ.}
+\hinhrieng{\hinhmau{tia-so}{tu=-3; den=3; thao=chon; dung=-2,-1}}
+\lamhinh{Chạm hai số nguyên kẹp $-\dfrac{3}{2}$!}{Chuẩn! $-\dfrac{3}{2}=-1{,}5$.}{Đổi ra số thập phân xem!}
+\nhac{1}{Số âm nằm bên trái 0!}
+\nhac{2}{Số âm nằm bên trái 0!}
+\nhac{0}{$-1{,}5$ chưa tới 0!}
+\nhac{-3}{Xa quá rồi!}
+\quytac{Đặt $\dfrac{a}{b}$ lên trục ($b>0$)}{Chia đơn vị thành $b$ phần. \\ $a>0$: đếm $a$ phần sang phải $0$. \\ $a<0$: đếm sang trái $0$.}
+\begin{thu}{Điểm $-\dfrac{2}{3}$ nằm ở đâu?}
+\dung{Giữa $-1$ và $0$}{$-1<-\dfrac{2}{3}<0$.}
+\sai{Giữa $0$ và $1$}{Số âm nằm bên trái $0$!}
+\sai{Giữa $-2$ và $-1$}{$2$ phần chưa đủ $3$ phần, chưa tới $-1$!}
+\end{thu}
+\begin{thu}{Chia đơn vị thành $4$ phần. Từ $0$ sang trái $3$ phần là số nào?}
+\dung{$-\dfrac{3}{4}$}{Bên trái: âm; $3$ phần, mỗi phần $\dfrac{1}{4}$.}
+\sai{$\dfrac{3}{4}$}{Sang trái là số âm!}
+\sai{$-\dfrac{4}{3}$}{Mẫu là số phần chia đơn vị.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ b = ngaunhien(3, 7)
+%@ a = ngaunhien(1, b - 1)
+%@ dieukien: ucln(a, b) == 1
+Trên trục số, điểm ${{ps(-a, b)}}$ nằm giữa hai điểm nào?
+\choice{\True $-1$ và $0$}{$0$ và $1$ \sai{Số âm nằm bên nào của $0$?}}{$-2$ và $-1$ \sai{${{a}}$ phần, mỗi phần $\dfrac{1}{{{b}}}$: đã đủ $1$ đơn vị chưa?}}{$1$ và $2$ \sai{Số âm nằm bên nào của $0$?}}
+\loigiai{$0<{{ps(a, b)}}<1$ nên $-1<{{ps(-a, b)}}<0$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ b = chon(4, 5, 8)
+%@ a = ngaunhien(1, 9)
+%@ dieukien: ucln(a, b) == 1 && a != b
+Trên trục số, đoạn từ $0$ đến $1$ chia thành ${{b}}$ phần bằng nhau. Điểm $M$ ở bên trái $0$, cách $0$ đúng ${{a}}$ phần. $M$ biểu diễn số nào? (viết dạng a/b)
+\shortans{{{ps(-a, b)}}}
+\saithuong{{{ps(a, b)}}}{Bên trái $0$ là số âm hay dương?}
+\saithuong{{{ps(-b, a)}}}{Mẫu là số phần chia đơn vị.}
+\loigiai{Mỗi phần ứng với $\dfrac{1}{{{b}}}$. $M$ ở bên trái $0$, cách $0$ đúng ${{a}}$ phần nên $M$ biểu diễn ${{ps(-a, b)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = ngaunhien(3, 6)
+%@ a = ngaunhien(b + 1, 2*b - 1)
+%@ dieukien: ucln(a, b) == 1
+Điểm biểu diễn số nào nằm giữa điểm $1$ và điểm $2$?
+\choice{\True ${{ps(a, b)}}$}{${{ps(-a, b)}}$ \sai{Số âm nằm bên nào của $0$?}}{${{ps(a-b, b)}}$ \sai{Số này đã vượt quá $1$ chưa?}}{${{ps(a+b, b)}}$ \sai{Số này có vượt quá $2$ không?}}
+\loigiai{${{ps(a, b)}}=1+{{ps(a-b, b)}}$, mà $0<{{ps(a-b, b)}}<1$, nên điểm ${{ps(a, b)}}$ nằm giữa $1$ và $2$.}
+\end{ex}
+
+\begin{ex}
+%@ b = ngaunhien(3, 9)
+%@ a = ngaunhien(2, 9)
+%@ dieukien: a != b && a + b != 10
+Để biểu diễn số $\dfrac{{{a}}}{{{b}}}$ trên trục số, ta chia đoạn từ $0$ đến $1$ thành mấy phần bằng nhau?
+\choice{\True ${{b}}$ phần}{${{a}}$ phần \sai{Tử hay mẫu cho biết số phần chia đơn vị?}}{${{a+b}}$ phần \sai{Chỉ cần một số của phân số thôi.}}{$10$ phần \sai{Mẫu của phân số là mấy?}}
+\loigiai{Mẫu là ${{b}}$ nên chia đơn vị thành ${{b}}$ phần bằng nhau, mỗi phần là $\dfrac{1}{{{b}}}$.}
+\end{ex}
+
+\begin{extf}
+Trên trục số nằm ngang, mỗi ý sau đúng hay sai?
+\choiceTF{\True Điểm $-\dfrac{1}{2}$ nằm bên trái điểm $0$}{Điểm $\dfrac{7}{3}$ nằm giữa điểm $1$ và điểm $2$}{\True Điểm $-\dfrac{3}{2}$ và điểm $\dfrac{3}{2}$ cách đều điểm $0$}{Điểm $-1{,}5$ nằm giữa điểm $-1$ và điểm $0$}
+\loigiai{$\dfrac{7}{3}=2\dfrac{1}{3}$ nằm giữa $2$ và $3$. $-1{,}5$ nằm giữa $-2$ và $-1$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm số đối của số hữu tỉ}
+\muctieu{Viết số đối, kể cả số thập phân và phân số âm.}
+\yccd{Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ. Nhận biết được tập hợp các số hữu tỉ. Biểu diễn được số hữu tỉ trên trục số. Nhận biết được số đối của một số hữu tỉ. Nhận biết được thứ tự trong tập hợp các số hữu tỉ. So sánh được hai số hữu tỉ.}
+\hinhrieng{\hinhmau{tia-so}{tu=-4; den=4; thao=chon; dung=-3}}
+\lamhinh{Chạm số đối của 3!}{Chuẩn! Cách đều 0, khác phía.}{Cách 0 ba vạch, phía bên kia!}
+\nhac{3}{Đó là chính nó!}
+\dinhnghia{Số đối}{Số đối của $x$ là $-x$. \\ $-(-x)=x$}
+\luuy{Số đối của $-\dfrac{2}{5}$ là $\dfrac{2}{5}$. \\ Số đối của $0$ là $0$.}
+\begin{thu}{Số đối của $-0{,}7$?}
+\dung{$0{,}7$}{$-(-0{,}7)=0{,}7$.}
+\sai{$-0{,}7$}{Đó là chính nó!}
+\sai{$\dfrac{10}{7}$}{Số đối chỉ đổi dấu, không lật phân số!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ k = ngaunhien(1, 9)
+%@ d = ngaunhien(1, 9)
+%@ dieukien: k != d
+Số đối của $-{{k}}{,}{{d}}$ là
+\choice{\True ${{k}}{,}{{d}}$}{$-{{k}}{,}{{d}}$ \sai{Đó là chính số đã cho.}}{${{d}}{,}{{k}}$ \sai{Số đối chỉ đổi dấu, giữ nguyên các chữ số.}}{$0$ \sai{Số đối cộng với số đã cho mới bằng $0$.}}
+\loigiai{$-(-{{k}}{,}{{d}})={{k}}{,}{{d}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(3, 11)
+%@ dieukien: ucln(a, b) == 1
+Số đối của số hữu tỉ $-\dfrac{{{a}}}{{{b}}}$ là
+\choice{\True $\dfrac{{{a}}}{{{b}}}$}{$-\dfrac{{{b}}}{{{a}}}$ \sai{Số đối có lật tử và mẫu không?}}{$\dfrac{{{b}}}{{{a}}}$ \sai{Số đối chỉ đổi dấu, không lật phân số.}}{$-\dfrac{{{a}}}{{{b}}}$ \sai{Đó là chính số đã cho.}}
+\loigiai{$-\left(-\dfrac{{{a}}}{{{b}}}\right)=\dfrac{{{a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: ucln(a, b) == 1
+Số đối của $\dfrac{{{a}}}{{{-b}}}$ là số nào? (viết dạng a/b)
+\shortans{{{ps(a, b)}}}
+\saithuong{{{ps(-a, b)}}}{$\dfrac{{{a}}}{{{-b}}}$ là số âm hay dương?}
+\saithuong{{{ps(b, a)}}}{Số đối chỉ đổi dấu, không lật phân số.}
+\loigiai{$\dfrac{{{a}}}{{{-b}}}={{ps(-a, b)}}$, nên số đối của nó là ${{ps(a, b)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 7)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: ucln(a, b) == 1 && a != b
+Cặp số nào là hai số đối nhau?
+\choice{\True $-\dfrac{{{a}}}{{{b}}}$ và $\dfrac{{{a}}}{{{b}}}$}{$-\dfrac{{{a}}}{{{b}}}$ và $-\dfrac{{{b}}}{{{a}}}$ \sai{Hai số đối có cùng dấu không?}}{$\dfrac{{{a}}}{{{b}}}$ và $\dfrac{{{b}}}{{{a}}}$ \sai{Số đối có lật phân số không?}}{$-{{a}}$ và $\dfrac{1}{{{a}}}$ \sai{Hai số đối phải cách đều $0$. Hai số này có thế không?}}
+\loigiai{$-\dfrac{{{a}}}{{{b}}}$ và $\dfrac{{{a}}}{{{b}}}$ khác dấu và cách đều $0$ nên là hai số đối nhau.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Số đối của $0$ là $0$}{Số đối của $\dfrac{-3}{4}$ là $\dfrac{4}{3}$}{\True $-(-1{,}2)=1{,}2$}{Mọi số hữu tỉ đều nhỏ hơn số đối của nó}
+\loigiai{Số đối của $\dfrac{-3}{4}$ là $\dfrac{3}{4}$. Số dương thì lớn hơn số đối của nó, chẳng hạn $2>-2$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{So sánh hai số hữu tỉ}
+\muctieu{Đưa hai số về cùng dạng rồi so sánh.}
+\yccd{Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ. Nhận biết được tập hợp các số hữu tỉ. Biểu diễn được số hữu tỉ trên trục số. Nhận biết được số đối của một số hữu tỉ. Nhận biết được thứ tự trong tập hợp các số hữu tỉ. So sánh được hai số hữu tỉ.}
+\quytac{So sánh}{Đưa về cùng dạng: \\ phân số cùng mẫu dương, hoặc số thập phân.}
+\luuy{Số âm $<0<$ số dương.}
+\vidu{So sánh $-0{,}4$ và $-\dfrac{1}{2}$.}{$-\dfrac{1}{2}=-0{,}5$ \\ $-0{,}5<-0{,}4$ nên $-\dfrac{1}{2}<-0{,}4$.}
+\begin{thu}{$-\dfrac{2}{5}$ … $-\dfrac{3}{5}$}
+\dung{$>$}{Cùng mẫu dương: $-2>-3$.}
+\sai{$<$}{Cùng mẫu dương: so hai tử $-2$ và $-3$.}
+\end{thu}
+\begin{thu}{$-0{,}5$ … $\dfrac{1}{3}$}
+\dung{$<$}{Số âm nhỏ hơn số dương.}
+\sai{$>$}{Số nào âm, số nào dương?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = chon(7, 9, 11)
+%@ a = ngaunhien(1, 5)
+%@ c = a + ngaunhien(1, 4)
+%@ dieukien: ucln(a, m) == 1 && ucln(c, m) == 1
+Điền dấu: $\;{{ps(-a, m)}}\;\square\;{{ps(-c, m)}}$
+\choice{\True $>$}{$<$ \sai{Cùng mẫu dương: so hai tử. Tử nào lớn hơn?}}{$=$ \sai{Hai tử có bằng nhau không?}}
+\loigiai{Cùng mẫu dương ${{m}}$, mà ${{-a}}>{{-c}}$ nên ${{ps(-a, m)}}>{{ps(-c, m)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 7)
+%@ dieukien: a < b && ucln(a, b) == 1
+Trong các số sau, số nào lớn nhất?
+\choice{\True $-\dfrac{{{a}}}{{{b}}}$}{$-1$ \sai{Phân số âm có tử nhỏ hơn mẫu: lớn hơn hay nhỏ hơn $-1$?}}{$-\dfrac{{{b}}}{{{a}}}$ \sai{$\dfrac{{{b}}}{{{a}}}>1$. Vậy số đối của nó so với $-1$ thế nào?}}{$-2$ \sai{$-2$ còn nhỏ hơn $-1$ đấy.}}
+\loigiai{$0<\dfrac{{{a}}}{{{b}}}<1$ nên $-1<-\dfrac{{{a}}}{{{b}}}<0$. Còn $-\dfrac{{{b}}}{{{a}}}<-1$ và $-2<-1$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 11)
+%@ b = ngaunhien(5, 11)
+%@ dieukien: a % 3 != 0 && b % 4 != 0
+%@ p = (a - a % 3)/3
+%@ q = (b - b % 4)/4
+Có bao nhiêu số nguyên $x$ thỏa mãn $-\dfrac{{{a}}}{3}<x<\dfrac{{{b}}}{4}$?
+\shortans{{{p+q+1}}}
+\saithuong{{{p+q}}}{Đừng quên số $0$!}
+\saithuong{{{p+q+3}}}{Hai đầu mút không phải số nguyên, đếm lại nhé.}
+\loigiai{Số nguyên nhỏ nhất lớn hơn $-\dfrac{{{a}}}{3}$ là ${{-p}}$; số nguyên lớn nhất nhỏ hơn $\dfrac{{{b}}}{4}$ là ${{q}}$. Từ ${{-p}}$ đến ${{q}}$ có ${{p+q+1}}$ số nguyên.}
+\end{exfb}
+
+\begin{extf}
+Cho $x=-\dfrac{5}{4}$ và $y=-1{,}2$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $x<y$}{Trên trục số, điểm $x$ nằm bên phải điểm $y$}{\True Số đối của $x$ lớn hơn số đối của $y$}{Điểm $x$ nằm giữa điểm $-1$ và điểm $0$}
+\loigiai{$x=-1{,}25<-1{,}2=y$ nên điểm $x$ ở bên trái điểm $y$, và ở bên trái điểm $-1$. Số đối của $x$ là $1{,}25>1{,}2$.}
+\end{extf}
+
+\begin{ex}
+Sắp xếp $-0{,}6$; $\dfrac{1}{3}$; $-\dfrac{3}{4}$; $0$ theo thứ tự tăng dần.
+\choice{$-0{,}6$; $-\dfrac{3}{4}$; $0$; $\dfrac{1}{3}$ \sai{Đổi $-\dfrac{3}{4}$ ra số thập phân rồi so với $-0{,}6$.}}{\True $-\dfrac{3}{4}$; $-0{,}6$; $0$; $\dfrac{1}{3}$}{$\dfrac{1}{3}$; $0$; $-0{,}6$; $-\dfrac{3}{4}$ \sai{Tăng dần: số nhỏ đứng trước.}}{$0$; $-0{,}6$; $-\dfrac{3}{4}$; $\dfrac{1}{3}$ \sai{Số âm nhỏ hơn $0$ hay lớn hơn?}}
+\loigiai{$-\dfrac{3}{4}=-0{,}75$. Vì $-0{,}75<-0{,}6<0<\dfrac{1}{3}$ nên thứ tự tăng dần là $-\dfrac{3}{4}$; $-0{,}6$; $0$; $\dfrac{1}{3}$.}
+\end{ex}
+\end{tram}

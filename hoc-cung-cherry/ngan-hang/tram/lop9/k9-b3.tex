@@ -1,0 +1,262 @@
+% =====================================================================
+% Toán 9 · Bài 3 (KNTT): Giải bài toán bằng cách lập hệ phương trình.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: không cần hình; bài toán lời văn viết bằng chữ và công thức (không TikZ).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b3) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k9-b3 · phan: dai-so
+% =====================================================================
+\chude{Giải bài toán bằng cách lập hệ phương trình}
+
+\begin{lythuyet}
+\quytac{Ba bước giải}{Bước 1: Chọn hai ẩn, ghi đơn vị và điều kiện; biểu diễn các đại lượng chưa biết theo ẩn, lập hệ hai phương trình. Bước 2: Giải hệ. Bước 3: Đối chiếu điều kiện rồi trả lời.}
+\luuy{Số người, số xe, số sản phẩm là số nguyên dương. Độ dài, vận tốc, thời gian là số dương.}
+\quytac{Năng suất, chuyển động}{Làm một mình xong việc trong $x$ ngày thì mỗi ngày làm được $\dfrac{1}{x}$ công việc. Quãng đường bằng vận tốc nhân thời gian; ca nô xuôi dòng có vận tốc $x+y$, ngược dòng $x-y$.}
+\vidu{Tổng hai số là $50$, hiệu là $12$. Tìm hai số.}{Gọi số lớn là $x$, số bé là $y$: $x+y=50$, $x-y=12$. Cộng từng vế: $2x=62$, $x=31$, $y=19$.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn hai ẩn và điều kiện}
+\muctieu{Đặt hai ẩn, ghi rõ đơn vị và điều kiện.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn (ví dụ: các bài toán liên quan đến cân bằng phản ứng trong Hoá học,...).}
+\cherry{Chào \ten!}
+\quytac{Đặt ẩn}{Gọi hai đại lượng cần tìm là $x$, $y$. \\ Ghi đơn vị và điều kiện: số người, số xe nguyên dương; độ dài, vận tốc dương.}
+\begin{thu}{Gọi $x$ là số học sinh nam. Điều kiện của $x$?}
+\dung{$x\in\mathbb{N}^*$}{Số người là số nguyên dương.}
+\sai{$x>0$}{Có $2{,}5$ bạn nam được không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Để tìm một số tự nhiên có hai chữ số, gọi chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$. Điều kiện thích hợp là
+\choice{\True $x,y\in\mathbb{N}$; $1\le x\le 9$; $0\le y\le 9$}{$x,y\in\mathbb{N}$; $0\le x\le 9$; $0\le y\le 9$ \sai{Chữ số hàng chục có thể bằng $0$ không?}}{$x,y\in\mathbb{N}$; $1\le x\le 9$; $1\le y\le 9$ \sai{Số $20$ có chữ số hàng đơn vị là bao nhiêu?}}{$x>0$ và $y>0$ \sai{Chữ số có thể là $2{,}5$ hay $15$ không?}}
+\loigiai{Chữ số hàng chục từ $1$ đến $9$, chữ số hàng đơn vị từ $0$ đến $9$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ s = chon(120, 150, 180, 240)
+Một ô tô đi quãng đường ${{s}}$ km. Gọi $x$ (km/h) là vận tốc, $y$ (giờ) là thời gian đi. Điều kiện của ẩn là
+\choice{\True $x>0$, $y>0$}{$x,y\in\mathbb{N}^*$ \sai{Vận tốc, thời gian có buộc là số nguyên không?}}{$x>0$, $y<0$ \sai{Thời gian âm có nghĩa không?}}{$x\ge 0$, $y\ge 0$ \sai{Bằng $0$ thì ô tô có đi được không?}}
+\loigiai{Vận tốc và thời gian là các số dương, không cần nguyên.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(10, 30)
+Một hình chữ nhật có chu vi ${{2*p}}$ cm. Gọi chiều dài là $x$ (cm), chiều rộng là $y$ (cm). Điều kiện của ẩn là
+\choice{\True $0<y<x<{{p}}$}{$0<y<x<{{2*p}}$ \sai{Nửa chu vi là $x+y$. Mỗi cạnh nhỏ hơn số nào?}}{$x,y\in\mathbb{N}^*$ \sai{Độ dài có buộc là số nguyên không?}}{$0<x<y<{{p}}$ \sai{Chiều dài lớn hơn hay nhỏ hơn chiều rộng?}}
+\loigiai{Nửa chu vi $x+y={{p}}$ nên mỗi cạnh nhỏ hơn ${{p}}$; chiều dài lớn hơn chiều rộng.}
+\end{ex}
+
+\begin{extf}
+Một ca nô có vận tốc riêng (khi nước yên lặng) là $x$ (km/h), vận tốc dòng nước là $y$ (km/h). Mỗi ý sau đúng hay sai?
+\choiceTF{\True Vận tốc xuôi dòng là $x+y$ (km/h)}{\True Vận tốc ngược dòng là $x-y$ (km/h)}{\True Cần điều kiện $x>y>0$}{Vận tốc xuôi dòng hơn vận tốc ngược dòng $y$ (km/h)}
+\loigiai{$(x+y)-(x-y)=2y$. Ca nô đi được ngược dòng khi $x>y$.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(8, 20)
+Một đoàn có ${{n}}$ xe gồm ô tô và xe máy, mỗi loại ít nhất $1$ chiếc. Gọi $x$ là số ô tô. $x$ có thể nhận bao nhiêu giá trị?
+\shortans{{{n-1}}}
+\saithuong{{{n+1}}}{Mỗi loại ít nhất $1$ chiếc: $x$ có thể bằng $0$ không?}
+\saithuong{{{n}}}{$x$ lớn nhất bằng bao nhiêu khi vẫn còn xe máy?}
+\loigiai{$x\in\mathbb{N}^*$ và $x<{{n}}$, nên $x\in\{1;\,2;\,\ldots;\,{{n-1}}\}$: có ${{n-1}}$ giá trị.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Lập hai phương trình}
+\muctieu{Tìm hai quan hệ trong đề, viết thành hai phương trình.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn (ví dụ: các bài toán liên quan đến cân bằng phản ứng trong Hoá học,...).}
+\vidu{Tổng hai số là $50$, số này hơn số kia $12$.}{\[x+y=50\] \[x-y=12\]}
+\begin{thu}{$3$ vở và $2$ bút hết $40$ nghìn đồng. Vở $x$, bút $y$ nghìn đồng một chiếc. Phương trình?}
+\dung{$3x+2y=40$}{Tiền vở cộng tiền bút.}
+\sai{$2x+3y=40$}{Số $3$ đi với giá vở $x$!}
+\sai{$x+y=40$}{Mua $3$ quyển cơ mà!}
+\end{thu}
+\begin{thu}{$x$ áo nam, $y$ áo nữ. Số áo nam gấp đôi số áo nữ?}
+\dung{$x=2y$}{Số áo nữ nhân $2$ mới bằng số áo nam.}
+\sai{$2x=y$}{Thử $x=10$, $y=5$ xem!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(2, 5)
+%@ x0 = ngaunhien(6, 12)
+%@ y0 = ngaunhien(3, 8)
+%@ t = m*x0 + n*y0
+%@ dieukien: m != n
+Mua ${{m}}$ quyển vở và ${{n}}$ chiếc bút hết ${{t}}$ nghìn đồng. Gọi giá một quyển vở là $x$, một chiếc bút là $y$ (nghìn đồng). Phương trình đúng là
+\choice{\True ${{m}}x+{{n}}y={{t}}$}{${{n}}x+{{m}}y={{t}}$ \sai{Số quyển vở đi với giá của vở hay của bút?}}{$x+y={{t}}$ \sai{Mua nhiều quyển thì tiền vở tính thế nào?}}{${{m}}x\cdot{{n}}y={{t}}$ \sai{Tiền vở và tiền bút cộng hay nhân?}}
+\loigiai{Tiền vở ${{m}}x$, tiền bút ${{n}}y$, tổng ${{m}}x+{{n}}y={{t}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ p = ngaunhien(12, 24)
+%@ d = ngaunhien(2, 8)
+%@ dieukien: (p + d) % 2 == 0
+Hình chữ nhật có chiều dài $x$ (cm), chiều rộng $y$ (cm), chu vi ${{2*p}}$ cm, chiều dài hơn chiều rộng ${{d}}$ cm. Hệ phương trình là
+\choice{\True $\begin{cases}x+y={{p}}\\x-y={{d}}\end{cases}$}{$\begin{cases}x+y={{2*p}}\\x-y={{d}}\end{cases}$ \sai{Chu vi bằng $2(x+y)$. Vậy $x+y$ bằng bao nhiêu?}}{$\begin{cases}x+y={{p}}\\x-y={{2*p}}\end{cases}$ \sai{Chiều dài hơn chiều rộng bao nhiêu?}}{$\begin{cases}2x+y={{2*p}}\\x-y={{d}}\end{cases}$ \sai{Chu vi hình chữ nhật tính thế nào?}}
+\loigiai{Nửa chu vi: $x+y={{p}}$. Chiều dài hơn chiều rộng ${{d}}$ cm: $x-y={{d}}$.}
+\end{ex}
+
+\begin{ex}
+%@ n = ngaunhien(8, 12)
+%@ g1 = chon(50, 60)
+%@ g2 = chon(30, 40)
+%@ x0 = ngaunhien(2, 6)
+%@ T = g1*x0 + g2*(n - x0)
+Một nhóm ${{n}}$ người đi xem phim. Vé người lớn ${{g1}}$ nghìn đồng, vé trẻ em ${{g2}}$ nghìn đồng, cả nhóm trả ${{T}}$ nghìn đồng. Gọi $x$ là số người lớn, $y$ là số trẻ em. Hệ phương trình là
+\choice{\True $\begin{cases}x+y={{n}}\\{{g1}}x+{{g2}}y={{T}}\end{cases}$}{$\begin{cases}x+y={{T}}\\{{g1}}x+{{g2}}y={{n}}\end{cases}$ \sai{Số người và số tiền, cái nào là ${{n}}$?}}{$\begin{cases}x+y={{n}}\\{{g2}}x+{{g1}}y={{T}}\end{cases}$ \sai{Giá vé người lớn đi với $x$ hay $y$?}}{$\begin{cases}x-y={{n}}\\{{g1}}x+{{g2}}y={{T}}\end{cases}$ \sai{Cả nhóm là tổng hay hiệu hai loại người?}}
+\loigiai{Tổng số người: $x+y={{n}}$. Tổng tiền vé: ${{g1}}x+{{g2}}y={{T}}$.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(8, 14)
+%@ x0 = ngaunhien(2, 6)
+%@ P = 4*x0 + 2*(n - x0)
+%@ dieukien: 2*x0 != n
+Một đoàn đi dã ngoại bằng ${{n}}$ xe gồm ô tô và xe máy. Mỗi ô tô chở $4$ người, mỗi xe máy chở $2$ người, đoàn có vừa đủ ${{P}}$ người. Gọi $x$ là số ô tô, $y$ là số xe máy. Mỗi phương trình sau có đúng với bài toán không?
+\choiceTF{\True $x+y={{n}}$}{$4x+2y={{n}}$}{\True $4x+2y={{P}}$}{$2x+4y={{P}}$}
+\loigiai{Tổng số xe: $x+y={{n}}$. Ô tô chở $4x$ người, xe máy chở $2y$ người: $4x+2y={{P}}$.}
+\end{extf}
+
+\begin{ex}
+Theo kế hoạch, hai xí nghiệp phải làm $350$ dụng cụ. Xí nghiệp I vượt mức $20\%$, xí nghiệp II vượt mức $10\%$ nên làm thêm được $50$ dụng cụ. Gọi $x$, $y$ là số dụng cụ hai xí nghiệp phải làm theo kế hoạch. Hệ phương trình là
+\choice{\True $\begin{cases}x+y=350\\0{,}2x+0{,}1y=50\end{cases}$}{$\begin{cases}x+y=350\\1{,}2x+1{,}1y=50\end{cases}$ \sai{$50$ là số làm thêm hay tổng số làm được?}}{$\begin{cases}x+y=350\\20x+10y=50\end{cases}$ \sai{$20\%$ viết thành số thập phân là bao nhiêu?}}{$\begin{cases}x+y=50\\0{,}2x+0{,}1y=350\end{cases}$ \sai{Số theo kế hoạch và số làm thêm, cái nào là $350$?}}
+\loigiai{Kế hoạch: $x+y=350$. Phần làm thêm: $20\%x+10\%y=50$, tức $0{,}2x+0{,}1y=50$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải và trả lời}
+\muctieu{Giải hệ, đối chiếu điều kiện rồi trả lời đúng câu hỏi.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn (ví dụ: các bài toán liên quan đến cân bằng phản ứng trong Hoá học,...).}
+\quytac{Giải và trả lời}{Giải hệ. \\ Đối chiếu điều kiện của ẩn. \\ Trả lời đúng điều đề hỏi, kèm đơn vị.}
+\begin{thu}{Giải ra $x=20$, $y=25$ ($x$ nam, $y$ nữ). Đề hỏi số bạn nữ?}
+\dung{$25$ bạn}{Đề hỏi nữ, là $y$.}
+\sai{$20$ bạn}{$20$ là số bạn nam!}
+\end{thu}
+\begin{thu}{Giải ra $x=-3$, điều kiện $x>0$. Nhận hay loại?}
+\dung{Loại}{Không thỏa điều kiện $x>0$.}
+\sai{Nhận}{Đối chiếu điều kiện đã!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ x0 = ngaunhien(16, 24)
+%@ y0 = ngaunhien(12, 19)
+%@ s = x0 + y0
+%@ d = x0 - y0
+%@ dieukien: x0 > y0
+Lớp 9A có ${{s}}$ học sinh, số bạn nam nhiều hơn số bạn nữ ${{d}}$ bạn. Lớp 9A có bao nhiêu bạn nữ?
+\shortans{{{y0}}}
+\saithuong{{{x0}}}{Đề hỏi bạn nam hay bạn nữ?}
+\loigiai{Gọi số bạn nam là $x$, số bạn nữ là $y$ ($x,y\in\mathbb{N}^*$): $x+y={{s}}$, $x-y={{d}}$. Trừ từng vế: $2y={{s-d}}$, nên $y={{y0}}$ (thỏa mãn).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(12, 25)
+%@ b = ngaunhien(3, 11)
+%@ s = a + b
+%@ d = a - b
+Tổng hai số bằng ${{s}}$, hiệu của số lớn và số bé bằng ${{d}}$. Tìm số lớn.
+\shortans{{{a}}}
+\saithuong{{{b}}}{Đề hỏi số lớn hay số bé?}
+\saithuong{{{s + d}}}{Cộng hai phương trình xong, đã chia cho $2$ chưa?}
+\loigiai{Gọi số lớn là $x$, số bé là $y$: $x+y={{s}}$, $x-y={{d}}$. Cộng từng vế: $2x={{s+d}}$, nên $x={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ x0 = ngaunhien(8, 15)
+%@ y0 = ngaunhien(3, 7)
+%@ t1 = 3*x0 + 2*y0
+%@ t2 = 2*x0 + 5*y0
+Minh mua $3$ quyển vở và $2$ chiếc bút hết ${{t1}}$ nghìn đồng. Lan mua $2$ quyển vở và $5$ chiếc bút cùng loại hết ${{t2}}$ nghìn đồng. Giá một quyển vở là bao nhiêu nghìn đồng?
+\shortans{{{x0}}}
+\saithuong{{{y0}}}{Đề hỏi giá vở hay giá bút?}
+\loigiai{Gọi giá vở $x$, giá bút $y$ (nghìn đồng, $x,y>0$): $3x+2y={{t1}}$, $2x+5y={{t2}}$. Nhân phương trình đầu với $5$, phương trình sau với $2$ rồi trừ: $11x={{5*t1 - 2*t2}}$, nên $x={{x0}}$.}
+\end{exfb}
+
+\begin{ex}
+Tìm số tự nhiên có hai chữ số, biết tổng hai chữ số bằng $11$ và đổi chỗ hai chữ số thì được số mới lớn hơn số ban đầu $27$ đơn vị.
+\choice{\True $47$}{$74$ \sai{Đổi chỗ hai chữ số, số mới lớn hơn hay nhỏ hơn số ban đầu?}}{$38$ \sai{Đổi chỗ được $83$. Số mới lớn hơn bao nhiêu đơn vị?}}{$56$ \sai{Đổi chỗ được $65$. Số mới lớn hơn bao nhiêu đơn vị?}}
+\loigiai{Gọi số là $\overline{xy}$: $x+y=11$ và $(10y+x)-(10x+y)=27$, tức $y-x=3$. Giải ra $x=4$, $y=7$. Số cần tìm là $47$.}
+\end{ex}
+
+\begin{extf}
+%@ y0 = ngaunhien(5, 12)
+%@ d = ngaunhien(2, 6)
+%@ x0 = y0 + d
+%@ p = x0 + y0
+%@ dieukien: x0*y0 != 2*p
+Mảnh vườn hình chữ nhật có nửa chu vi ${{p}}$ m, chiều dài hơn chiều rộng ${{d}}$ m. Gọi chiều dài là $x$ (m), chiều rộng là $y$ (m). Mỗi ý sau đúng hay sai?
+\choiceTF{\True Ta có hệ $\begin{cases}x+y={{p}}\\x-y={{d}}\end{cases}$}{\True Chiều dài là ${{x0}}$ m}{Chiều rộng là ${{y0+1}}$ m}{Diện tích mảnh vườn là ${{2*p}}$ $\text{m}^2$}
+\loigiai{Cộng từng vế: $2x={{p+d}}$, $x={{x0}}$, $y={{y0}}$. Diện tích ${{x0}}\cdot{{y0}}={{x0*y0}}$ $\text{m}^2$; ${{2*p}}$ là chu vi.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán năng suất, chuyển động}
+\muctieu{Lập hệ cho bài làm chung một việc và bài vận tốc.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn (ví dụ: các bài toán liên quan đến cân bằng phản ứng trong Hoá học,...).}
+\quytac{Năng suất, chuyển động}{Xong việc trong $x$ ngày: mỗi ngày làm $\dfrac{1}{x}$ công việc. \\ Quãng đường $=$ vận tốc $\times$ thời gian.}
+\begin{thu}{Đội làm một mình xong việc trong $12$ ngày. Mỗi ngày làm được?}
+\dung{$\dfrac{1}{12}$ công việc}{Chia công việc cho $12$ ngày.}
+\sai{$12$ công việc}{$12$ là số ngày mà!}
+\end{thu}
+\begin{thu}{Hai xe đi ngược chiều, vận tốc $x$, $y$ (km/h), gặp nhau sau $2$ giờ trên quãng $180$ km. Phương trình?}
+\dung{$2x+2y=180$}{Hai xe cùng đi hết quãng đường.}
+\sai{$2x-2y=180$}{Ngược chiều: quãng hai xe cộng lại!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ t = chon(2, 3)
+%@ x0 = ngaunhien(40, 60)
+%@ y0 = ngaunhien(30, 50)
+%@ S = t*(x0 + y0)
+Hai xe khởi hành cùng lúc từ $A$ và $B$ cách nhau ${{S}}$ km, đi ngược chiều, gặp nhau sau ${{t}}$ giờ. Gọi vận tốc hai xe là $x$, $y$ (km/h). Phương trình đúng là
+\choice{\True ${{t}}x+{{t}}y={{S}}$}{${{t}}x-{{t}}y={{S}}$ \sai{Đi ngược chiều: quãng đường hai xe cộng hay trừ?}}{$x+y={{S}}$ \sai{Mỗi xe đi bao lâu mới gặp nhau?}}{$\dfrac{x}{{{t}}}+\dfrac{y}{{{t}}}={{S}}$ \sai{Quãng đường bằng vận tốc nhân hay chia thời gian?}}
+\loigiai{Sau ${{t}}$ giờ hai xe đi được ${{t}}x$ và ${{t}}y$ km, cộng lại bằng ${{S}}$ km.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ n = chon(6, 8, 10, 12)
+Đội I làm một mình xong việc trong $x$ ngày, đội II trong $y$ ngày, hai đội cùng làm thì xong trong ${{n}}$ ngày. Phương trình đúng là
+\choice{\True $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{{{n}}}$}{$x+y={{n}}$ \sai{Mỗi ngày mỗi đội làm được bao nhiêu phần việc?}}{$\dfrac{1}{x}+\dfrac{1}{y}={{n}}$ \sai{Cả hai đội mỗi ngày làm được bao nhiêu phần việc?}}{$\dfrac{1}{x}-\dfrac{1}{y}=\dfrac{1}{{{n}}}$ \sai{Cùng làm thì phần việc cộng hay trừ?}}
+\loigiai{Mỗi ngày đội I làm $\dfrac{1}{x}$, đội II làm $\dfrac{1}{y}$, cả hai làm $\dfrac{1}{{{n}}}$ công việc.}
+\end{ex}
+
+\begin{exfb}
+%@ t = chon(2, 3)
+%@ x0 = ngaunhien(15, 30)
+%@ y0 = ngaunhien(2, 5)
+Một ca nô xuôi dòng ${{t}}$ giờ được ${{t*(x0+y0)}}$ km, ngược dòng ${{t}}$ giờ được ${{t*(x0-y0)}}$ km. Vận tốc riêng của ca nô là bao nhiêu km/h?
+\shortans{{{x0}}}
+\saithuong{{{x0+y0}}}{Đó là vận tốc lúc xuôi dòng.}
+\saithuong{{{y0}}}{Đó là vận tốc dòng nước.}
+\loigiai{Gọi vận tốc riêng $x$, vận tốc dòng nước $y$: ${{t}}(x+y)={{t*(x0+y0)}}$, ${{t}}(x-y)={{t*(x0-y0)}}$. Tức $x+y={{x0+y0}}$, $x-y={{x0-y0}}$, nên $x={{x0}}$ km/h.}
+\end{exfb}
+
+\begin{exfb}
+Hai đội cùng làm một đoạn đường thì $12$ ngày xong. Đội I làm $4$ ngày, rồi đội II làm tiếp $6$ ngày thì được $\dfrac{2}{5}$ đoạn đường. Đội I làm một mình thì bao nhiêu ngày xong?
+\shortans{20}
+\saithuong{30}{Đó là thời gian của đội nào?}
+\saithuong{24}{Năng suất hai đội có bằng nhau không?}
+\loigiai{Gọi $x$, $y$ là số ngày làm một mình xong việc của đội I, đội II: $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{12}$, $\dfrac{4}{x}+\dfrac{6}{y}=\dfrac{2}{5}$. Giải ra $\dfrac{1}{y}=\dfrac{1}{30}$, $\dfrac{1}{x}=\dfrac{1}{20}$. Đội I làm một mình $20$ ngày.}
+\end{exfb}
+
+\begin{extf}
+%@ n = ngaunhien(4, 12)
+%@ d = ngaunhien(2, 12)
+%@ p = n + d
+%@ dieukien: (n*p) % d == 0 && d*d != n*p
+Hai đội cùng làm một công việc thì ${{n}}$ ngày xong; đội I làm một mình thì ${{p}}$ ngày xong. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Mỗi ngày hai đội làm được $\dfrac{1}{{{n}}}$ công việc}{Mỗi ngày đội I làm được ${{p}}$ công việc}{\True Mỗi ngày đội II làm được $\dfrac{1}{{{n}}}-\dfrac{1}{{{p}}}$ công việc}{Đội II làm một mình thì ${{p-n}}$ ngày xong}
+\loigiai{Đội I mỗi ngày làm $\dfrac{1}{{{p}}}$ công việc. Đội II mỗi ngày làm $\dfrac{1}{{{n}}}-\dfrac{1}{{{p}}}={{ps(d, n*p)}}$ công việc, nên làm một mình ${{n*p/d}}$ ngày xong.}
+\end{extf}
+\end{tram}

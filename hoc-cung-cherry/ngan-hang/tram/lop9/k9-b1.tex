@@ -1,0 +1,282 @@
+% =====================================================================
+% Toán 9 · Bài 1 (KNTT): Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: chưa có hình mẫu mặt phẳng tọa độ; trạm 3 tạm dùng chữ và công thức (không TikZ).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b1) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Còn chờ: hình mẫu "mặt phẳng tọa độ" (đường thẳng ax + by = c, chạm điểm) cho trạm 3.
+% Mã bài: k9-b1 · phan: dai-so
+% =====================================================================
+\chude{Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn}
+
+\begin{lythuyet}
+\dinhnghia{Phương trình bậc nhất hai ẩn}{Phương trình bậc nhất hai ẩn $x$, $y$ là hệ thức dạng $ax+by=c$, trong đó $a$, $b$, $c$ là các số đã biết, $a\ne 0$ hoặc $b\ne 0$.}
+\dinhnghia{Nghiệm của phương trình}{Cặp số $(x_0;y_0)$ là một nghiệm nếu $ax_0+by_0=c$. Phương trình bậc nhất hai ẩn có vô số nghiệm; các nghiệm biểu diễn bởi một đường thẳng trên mặt phẳng tọa độ.}
+\dinhnghia{Hệ hai phương trình bậc nhất hai ẩn}{Hệ gồm hai phương trình bậc nhất hai ẩn. Cặp số thỏa mãn cả hai phương trình là một nghiệm của hệ.}
+\vidu{Cặp số $(2;1)$ có là nghiệm của hệ $\begin{cases}x+y=3\\x-y=1\end{cases}$ không?}{$2+1=3$ và $2-1=1$ đều đúng nên $(2;1)$ là nghiệm của hệ.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra phương trình bậc nhất hai ẩn}
+\muctieu{Nhận ra phương trình dạng $ax+by=c$; chỉ ra $a$, $b$, $c$.}
+\yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
+\cherry{Chào \ten!}
+\dinhnghia{Phương trình bậc nhất hai ẩn}{\[ax+by=c\] $a$, $b$ không cùng bằng $0$. \\ $2x-y=5$: $a=2$, $b=-1$, $c=5$.}
+\begin{thu}{$x^2+y=3$ có phải phương trình bậc nhất hai ẩn?}
+\dung{Không}{Có $x^2$ nên không phải bậc nhất.}
+\sai{Có}{Để ý số mũ của $x$!}
+\end{thu}
+\begin{thu}{$3x-4y=7$. Hệ số $b$?}
+\dung{$-4$}{Lấy cả dấu trừ.}
+\sai{$4$}{Dấu trừ đi cùng hệ số!}
+\sai{$7$}{$7$ là $c$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 7)
+%@ b = chon(-5, -4, -3, -2)
+%@ c = ngaunhien(1, 9)
+%@ dieukien: a != -b && c != -b && a != c
+Phương trình ${{a}}x {{+b}}y = {{c}}$ có hệ số $b$ bằng
+\choice{\True ${{b}}$}{${{-b}}$ \sai{Hệ số đi cùng dấu đứng trước nó.}}{${{a}}$ \sai{$b$ là hệ số của $x$ hay của $y$?}}{${{c}}$ \sai{Số ở vế phải là hệ số nào?}}
+\loigiai{So với dạng $ax+by=c$: $a={{a}}$, $b={{b}}$, $c={{c}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
+\choice{\True $0x+3y=-5$}{$2x^2-y=1$ \sai{Xem lại số mũ của $x$.}}{$0x+0y=4$ \sai{Hệ số $a$, $b$ có được cùng bằng $0$ không?}}{$xy+x=3$ \sai{Hạng tử $xy$ có dạng $ax$ hay $by$ không?}}
+\loigiai{$0x+3y=-5$ có dạng $ax+by=c$ với $a=0$, $b=3\ne 0$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: a != b && a != c && b != c
+Viết phương trình ${{a}}x+{{b}}y-{{c}}=0$ về dạng $ax+by=c$. Hệ số $c$ là
+\choice{\True ${{c}}$}{${{-c}}$ \sai{Chuyển số hạng sang vế phải thì dấu thế nào?}}{${{a}}$ \sai{Đó là hệ số của $x$.}}{${{b}}$ \sai{Đó là hệ số của $y$.}}
+\loigiai{Chuyển $-{{c}}$ sang vế phải: ${{a}}x+{{b}}y={{c}}$, nên $c={{c}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(1, 9)
+Mỗi phương trình sau có phải là phương trình bậc nhất hai ẩn không?
+\choiceTF{\True ${{a}}x-{{b}}y={{c}}$}{${{a}}x^2+y={{c}}$}{\True $0x+{{b}}y={{c}}$}{$0x+0y={{c}}$}
+\loigiai{Cần dạng $ax+by=c$ với $a$, $b$ không cùng bằng $0$. Phương trình có $x^2$ không phải bậc nhất; $0x+0y={{c}}$ có $a=b=0$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 7)
+%@ c = chon(-7, -5, -3, 3, 5, 7)
+%@ dieukien: a != b
+Viết phương trình ${{a}}x = {{b}}y {{+c}}$ về dạng $ax+by=c$. Hệ số $b$ bằng bao nhiêu?
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Chuyển ${{b}}y$ sang vế trái thì dấu thế nào?}
+\loigiai{Chuyển ${{b}}y$ sang vế trái: ${{a}}x-{{b}}y={{c}}$. Vậy $b={{-b}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Kiểm tra cặp số là nghiệm}
+\muctieu{Thay $x$, $y$ vào để biết cặp số có là nghiệm không.}
+\yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
+\quytac{Kiểm tra nghiệm}{Thay vào vế trái của $2x+y=5$ với $(1;3)$: \[2\cdot 1+3=5\] Bằng vế phải nên $(1;3)$ là nghiệm.}
+\begin{thu}{$(2;1)$ có là nghiệm của $x+3y=5$?}
+\dung{Có}{$2+3\cdot 1=5$.}
+\sai{Không}{Thay thử: $2+3\cdot 1$ bằng mấy?}
+\end{thu}
+\begin{thu}{Cặp nào là nghiệm của $x-y=1$?}
+\dung{$(2;1)$}{$2-1=1$.}
+\sai{$(1;2)$}{$x$ viết trước, $y$ viết sau!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ b = ngaunhien(2, 4)
+%@ y0 = ngaunhien(1, 3)
+%@ x0 = ngaunhien(-2, 4)
+%@ c = x0 - b*y0
+%@ dieukien: x0 != y0 && x0 != -y0
+Cặp số nào sau đây là một nghiệm của phương trình $x-{{b}}y={{c}}$?
+\choice{\True $({{x0}};\,{{y0}})$}{$({{y0}};\,{{x0}})$ \sai{Trong cặp $(x;y)$, số nào viết trước? Thay lại thử.}}{$({{x0}};\,{{-y0}})$ \sai{Thay $y={{-y0}}$ vào vế trái được bao nhiêu?}}{$({{x0+1}};\,{{y0}})$ \sai{Thay vào vế trái rồi so với vế phải.}}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$: ${{x0}}-{{b}}\cdot{{y0}}={{c}}$, đúng bằng vế phải.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ x0 = ngaunhien(1, 4)
+%@ y0 = ngaunhien(1, 4)
+%@ c = a*x0 + b*y0 + 1
+Cặp số $({{x0}};\,{{y0}})$ có là nghiệm của phương trình ${{a}}x+{{b}}y={{c}}$ không?
+\choice{\True Không}{Có \sai{Tính vế trái rồi so với ${{c}}$ xem.}}
+\loigiai{${{a}}\cdot{{x0}}+{{b}}\cdot{{y0}}={{c-1}}\ne{{c}}$ nên cặp số này không là nghiệm.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ x0 = ngaunhien(1, 4)
+%@ y0 = ngaunhien(-4, 5)
+%@ c = a*x0 + y0
+%@ dieukien: y0 != 0 && c != 0
+Biết cặp số $({{x0}};\,y_0)$ là một nghiệm của phương trình ${{a}}x+y={{c}}$. Tìm $y_0$.
+\shortans{{{y0}}}
+\saithuong{{{c + a*x0}}}{Chuyển ${{a*x0}}$ sang vế phải thì dấu thế nào?}
+\loigiai{Thay $x={{x0}}$: ${{a*x0}}+y_0={{c}}$, suy ra $y_0={{c}}-{{a*x0}}={{y0}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ x0 = chon(-3, -2, 2, 3)
+%@ y0 = ngaunhien(-4, 4)
+%@ m = ngaunhien(-5, 5)
+%@ c = m*x0 + 2*y0
+%@ dieukien: m != 0 && y0 != 0 && c != 0
+Tìm $m$ để cặp số $({{x0}};\,{{y0}})$ là nghiệm của phương trình $mx+2y={{c}}$.
+\shortans{{{m}}}
+\saithuong{{{-m}}}{Khi chuyển vế và chia cho ${{x0}}$, để ý dấu nhé.}
+\loigiai{Thay vào: $m\cdot({{x0}})+2\cdot({{y0}})={{c}}$, suy ra ${{x0}}m={{c-2*y0}}$, nên $m={{m}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 5)
+%@ c = chon(-5, -4, -3, -2, 2, 3, 4, 5)
+Cho phương trình ${{a}}x-y={{c}}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $(0;\,{{-c}})$ là một nghiệm}{$({{-c}};\,0)$ là một nghiệm}{\True $(1;\,{{a-c}})$ là một nghiệm}{Phương trình chỉ có một nghiệm}
+\loigiai{${{a}}\cdot 0-({{-c}})={{c}}$ và ${{a}}\cdot 1-({{a-c}})={{c}}$ đúng; ${{a}}\cdot({{-c}})-0={{-a*c}}\ne{{c}}$. Phương trình bậc nhất hai ẩn có vô số nghiệm.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Biểu diễn nghiệm trên mặt phẳng toạ độ}
+\muctieu{Biết tập nghiệm là một đường thẳng; đọc được đường thẳng đó.}
+\yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
+\dinhnghia{Tập nghiệm là đường thẳng}{Nghiệm của $ax+by=c$ là các điểm trên một đường thẳng. \\ $x+y=2$: đường $y=-x+2$. \\ $0x+y=2$: đường $y=2$, song song $Ox$.}
+\begin{thu}{$2x+0y=4$ là đường thẳng nào?}
+\dung{$x=2$}{Chia hai vế cho $2$.}
+\sai{$y=2$}{Hệ số của $y$ là $0$ mà!}
+\end{thu}
+\begin{thu}{Đường $x+y=3$ cắt trục $Ox$ tại?}
+\dung{$(3;0)$}{Trên $Ox$ thì $y=0$.}
+\sai{$(0;3)$}{Điểm đó nằm trên $Oy$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+%@ k = chon(-4, -3, -2, -1, 1, 2, 3, 4)
+Tập nghiệm của phương trình ${{a}}x+0y={{a*k}}$ được biểu diễn bởi đường thẳng
+\choice{\True $x={{k}}$}{$y={{k}}$ \sai{Hệ số của $y$ bằng $0$, vậy ẩn nào còn lại?}}{$x={{a*k}}$ \sai{Đã chia hai vế cho hệ số của $x$ chưa?}}{$y={{a*k}}$ \sai{Ẩn nào có hệ số khác $0$?}}
+\loigiai{${{a}}x={{a*k}}$ nên $x={{k}}$: đường thẳng song song với trục $Oy$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ k = ngaunhien(1, 3)
+%@ dieukien: a != b
+Đường thẳng biểu diễn tập nghiệm của ${{a}}x+{{b}}y={{a*b*k}}$ cắt trục $Ox$ tại điểm
+\choice{\True $({{b*k}};\,0)$}{$(0;\,{{b*k}})$ \sai{Trên trục $Ox$, tọa độ nào bằng $0$?}}{$({{a*k}};\,0)$ \sai{Thay $y=0$ rồi chia cho hệ số của $x$.}}{$(0;\,{{a*k}})$ \sai{Trên trục $Ox$, tọa độ nào bằng $0$?}}
+\loigiai{Trên $Ox$ có $y=0$: ${{a}}x={{a*b*k}}$, suy ra $x={{b*k}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ k = chon(-3, -2, -1, 1, 2, 3)
+%@ dieukien: a != b
+Đường thẳng biểu diễn tập nghiệm của ${{a}}x+{{b}}y={{a*b*k}}$ cắt trục tung $Oy$ tại điểm có tung độ bằng bao nhiêu?
+\shortans{{{a*k}}}
+\saithuong{{{b*k}}}{Trên trục $Oy$, $x$ bằng bao nhiêu?}
+\saithuong{{{a*b*k}}}{Đã chia cho hệ số của $y$ chưa?}
+\loigiai{Trên $Oy$ có $x=0$: ${{b}}y={{a*b*k}}$, suy ra $y={{a*k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ dieukien: ucln(a, b) == 1
+Tập nghiệm của phương trình ${{a}}x-{{b}}y={{a*b}}$ được biểu diễn bởi đường thẳng
+\choice{\True $y={{ps(a,b)}}x-{{a}}$}{$y={{ps(a,b)}}x+{{a}}$ \sai{Từ ${{b}}y={{a}}x-{{a*b}}$, chia từng số hạng cho ${{b}}$, để ý dấu.}}{$y=-{{ps(a,b)}}x-{{a}}$ \sai{Chuyển ${{a}}x$ sang vế phải, dấu của nó thế nào?}}{$y={{a}}x-{{a*b}}$ \sai{Đã chia cho hệ số của $y$ chưa?}}
+\loigiai{${{b}}y={{a}}x-{{a*b}}$, chia hai vế cho ${{b}}$: $y={{ps(a,b)}}x-{{a}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ k = chon(-3, -2, -1, 1, 2, 3)
+%@ p = ngaunhien(1, 4)
+Trên mặt phẳng tọa độ $Oxy$, mỗi ý sau đúng hay sai?
+\choiceTF{\True Đường thẳng $0x+{{b}}y={{b*k}}$ song song với trục $Ox$}{Đường thẳng ${{a}}x+0y={{a*k}}$ song song với trục $Ox$}{\True Điểm $({{p}};\,{{2*p-1}})$ nằm trên đường thẳng $2x-y=1$}{Phương trình $x+y=0$ chỉ có một nghiệm là $(0;0)$}
+\loigiai{$0x+{{b}}y={{b*k}}$ là $y={{k}}$, song song $Ox$; ${{a}}x+0y={{a*k}}$ là $x={{k}}$, song song $Oy$. $2\cdot{{p}}-{{2*p-1}}=1$. Phương trình $x+y=0$ có vô số nghiệm, chẳng hạn $(1;-1)$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra hệ và nghiệm của hệ}
+\muctieu{Kiểm tra cặp số thỏa mãn cả hai phương trình của hệ.}
+\yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
+\dinhnghia{Nghiệm của hệ}{\[\begin{cases}x+y=3\\x-y=1\end{cases}\] $(2;1)$ thỏa cả hai phương trình nên là nghiệm của hệ.}
+\begin{thu}{$(3;0)$ thỏa $x+y=3$. Có là nghiệm của hệ trên?}
+\dung{Không}{$3-0=3\ne 1$.}
+\sai{Có}{Thử cả phương trình thứ hai!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ x0 = ngaunhien(3, 8)
+%@ y0 = ngaunhien(1, 5)
+%@ s = x0 + y0
+%@ d = x0 - y0
+%@ dieukien: x0 > y0
+Cặp số nào sau đây là nghiệm của hệ $\begin{cases}x+y={{s}}\\x-y={{d}}\end{cases}$?
+\choice{\True $({{x0}};\,{{y0}})$}{$({{y0}};\,{{x0}})$ \sai{Thử phương trình thứ hai: $x-y$ bằng bao nhiêu?}}{$({{s}};\,0)$ \sai{Cặp này thỏa phương trình thứ nhất. Còn phương trình thứ hai?}}{$({{d}};\,0)$ \sai{Thử cả phương trình thứ nhất nhé.}}
+\loigiai{${{x0}}+{{y0}}={{s}}$ và ${{x0}}-{{y0}}={{d}}$ đều đúng.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ x0 = ngaunhien(1, 4)
+%@ y0 = ngaunhien(1, 4)
+Cặp số $({{x0}};\,{{y0}})$ có là nghiệm của hệ $\begin{cases}x+{{b}}y={{x0+b*y0}}\\{{a}}x-y={{a*x0-y0+1}}\end{cases}$ không?
+\choice{\True Không}{Có \sai{Đã thử phương trình thứ hai chưa?}}
+\loigiai{Phương trình thứ nhất đúng, nhưng ${{a}}\cdot{{x0}}-{{y0}}={{a*x0-y0}}\ne{{a*x0-y0+1}}$. Cặp số không thỏa cả hai nên không là nghiệm của hệ.}
+\end{ex}
+
+\begin{exfb}
+%@ x0 = chon(-2, -1, 1, 2)
+%@ y0 = chon(-3, -2, 2, 3)
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(-4, 4)
+%@ c1 = a*x0 + y0
+%@ c2 = 2*x0 + b*y0
+%@ dieukien: b != 0 && a != b && c1 != 0 && c2 != 0
+Biết $({{x0}};\,{{y0}})$ là nghiệm của hệ $\begin{cases}ax+y={{c1}}\\2x+by={{c2}}\end{cases}$. Tính $a+b$.
+\shortans{{{a+b}}}
+\saithuong{{{a-b}}}{Xem lại dấu của $b$ khi cộng nhé.}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$: $a\cdot({{x0}})+({{y0}})={{c1}}$ nên $a={{a}}$; $2\cdot({{x0}})+b\cdot({{y0}})={{c2}}$ nên $b={{b}}$. Vậy $a+b={{a+b}}$.}
+\end{exfb}
+
+\begin{extf}
+Cho hệ $\begin{cases}x+3y=1\\3x-y=3\end{cases}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Đây là hệ hai phương trình bậc nhất hai ẩn}{\True $(1;0)$ là nghiệm của hệ}{$(0;1)$ là nghiệm của hệ}{$(-2;1)$ là nghiệm của hệ}
+\loigiai{$(1;0)$: $1+0=1$, $3-0=3$. $(0;1)$: $0+3=3\ne 1$. $(-2;1)$ thỏa phương trình thứ nhất nhưng $3\cdot(-2)-1=-7\ne 3$.}
+\end{extf}
+
+\begin{ex}
+%@ x0 = ngaunhien(1, 5)
+%@ y0 = ngaunhien(1, 5)
+%@ dieukien: x0 != y0
+Hệ nào sau đây nhận $({{x0}};\,{{y0}})$ làm nghiệm?
+\choice{\True $\begin{cases}x+y={{x0+y0}}\\x-y={{x0-y0}}\end{cases}$}{$\begin{cases}x+y={{x0+y0}}\\x-y={{y0-x0}}\end{cases}$ \sai{Thử phương trình thứ hai.}}{$\begin{cases}x+y={{x0-y0}}\\x-y={{x0+y0}}\end{cases}$ \sai{Thử phương trình thứ nhất.}}{$\begin{cases}x+2y={{x0+y0}}\\x-y={{x0-y0}}\end{cases}$ \sai{Thử phương trình thứ nhất.}}
+\loigiai{${{x0}}+{{y0}}={{x0+y0}}$ và ${{x0}}-{{y0}}={{x0-y0}}$ đều đúng.}
+\end{ex}
+\end{tram}

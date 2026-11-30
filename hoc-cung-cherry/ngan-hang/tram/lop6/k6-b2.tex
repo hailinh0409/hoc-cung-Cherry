@@ -1,0 +1,231 @@
+% =====================================================================
+% Toán 6 · Bài 2 (KNTT): Cách ghi số tự nhiên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b2) khi hợp kỹ năng của trạm.
+% Trạm 4 (số La Mã) không đặt tham số được: tham số chỉ là số, không sinh được chữ La Mã.
+% Mã bài: k6-b2 · phan: dai-so
+% =====================================================================
+\chude{Cách ghi số tự nhiên}
+
+\begin{lythuyet}
+\dinhnghia{Hệ thập phân}{Dùng mười chữ số $0;\,1;\,2;\,\ldots;\,9$ để ghi số tự nhiên. Cứ $10$ đơn vị ở một hàng thì bằng $1$ đơn vị ở hàng liền trước nó.}
+\quytac{Đọc số có nhiều chữ số}{Tách số thành từng lớp ba chữ số, từ phải sang trái: lớp đơn vị, lớp nghìn, lớp triệu, lớp tỉ. Đọc từ lớp cao nhất.}
+\quytac{Giá trị của chữ số}{Giá trị của mỗi chữ số phụ thuộc vào hàng của nó. Chẳng hạn $\overline{abc}=a\cdot 100+b\cdot 10+c$ với $a\ne 0$.}
+\luuy{Số La Mã dùng $\mathrm{I}=1$, $\mathrm{V}=5$, $\mathrm{X}=10$; $\mathrm{IV}=4$, $\mathrm{IX}=9$. Chữ $\mathrm{I}$, $\mathrm{X}$ không viết liền nhau quá ba lần.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đọc và viết số tự nhiên}
+\muctieu{Đọc, viết số có nhiều chữ số, tách lớp đúng.}
+\yccd{Biểu diễn được số tự nhiên trong hệ thập phân. Biểu diễn được các số tự nhiên từ 1 đến 30 bằng cách sử dụng các chữ số La Mã.}
+\cherry{Chào \ten!}
+\quytac{Tách lớp}{Ba chữ số một lớp, tách từ phải sang. \\ $12\,045\,300$: lớp triệu $12$, lớp nghìn $045$, lớp đơn vị $300$.}
+\begin{thu}{"Hai triệu không trăm năm mươi nghìn" viết là?}
+\dung{$2\,050\,000$}{Lớp nghìn là $050$.}
+\sai{$2\,500\,000$}{"Không trăm năm mươi" nghìn: lớp nghìn là $050$.}
+\sai{$2\,050$}{Có "triệu" thì số có ít nhất $7$ chữ số.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Số "Ba trăm linh năm nghìn không trăm hai mươi" được viết là
+\choice{$350\,020$ \sai{"Ba trăm linh năm" nghìn: hàng chục nghìn là chữ số nào?}}{\True $305\,020$}{$305\,200$ \sai{"Không trăm hai mươi": lớp đơn vị có mấy trăm?}}{$30\,520$ \sai{Mỗi lớp phải đủ ba chữ số.}}
+\loigiai{Lớp nghìn là $305$, lớp đơn vị là $020$: $305\,020$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(11, 99)
+%@ c = ngaunhien(1, 9)
+%@ dieukien: b % 10 != 0
+Số gồm ${{a}}$ triệu, ${{b}}$ nghìn và ${{c}}$ đơn vị được viết là
+\choice{\True ${{a}}\,0{{b}}\,00{{c}}$}{${{a}}\,{{b}}0\,00{{c}}$ \sai{Lớp nghìn chỉ có ${{b}}$ nghìn. Thêm chữ số $0$ vào bên nào?}}{${{a}}\,0{{b}}\,{{c}}00$ \sai{${{c}}$ đơn vị thì chữ số ${{c}}$ đứng ở hàng nào?}}{${{a}}{{b}}\,00{{c}}$ \sai{Số có hàng triệu thì có ít nhất mấy chữ số?}}
+\loigiai{Lớp triệu ${{a}}$, lớp nghìn $0{{b}}$, lớp đơn vị $00{{c}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(11, 99)
+%@ b = ngaunhien(1, 9)
+Số gồm ${{a}}$ nghìn và ${{b}}$ đơn vị được viết là
+\choice{\True ${{a}}\,00{{b}}$}{${{a}}{{b}}$ \sai{Số có hàng nghìn thì có ít nhất mấy chữ số?}}{${{a}}\,{{b}}00$ \sai{${{b}}$ đơn vị thì chữ số ${{b}}$ đứng ở hàng nào?}}{${{a}}0\,00{{b}}$ \sai{Có ${{a}}$ nghìn hay ${{a}}0$ nghìn?}}
+\loigiai{Lớp nghìn là ${{a}}$, lớp đơn vị là $00{{b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(11, 99)
+%@ dieukien: b % 10 != 0
+Viết số gồm ${{a}}$ chục triệu và ${{b}}$ nghìn. Số đó có bao nhiêu chữ số $0$?
+\shortans{5}
+\saithuong{4}{Lớp nghìn đã đủ ba chữ số chưa?}
+\saithuong{3}{Lớp đơn vị có mấy chữ số?}
+\loigiai{Số đó là ${{a}}0\,0{{b}}\,000$: có $5$ chữ số $0$.}
+\end{exfb}
+
+\begin{extf}
+Xét số $12\,045\,300$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Số có $8$ chữ số}{\True Lớp nghìn gồm ba chữ số $0;\,4;\,5$}{Số đọc là "Mười hai triệu bốn trăm năm mươi nghìn ba trăm"}{Số có $2$ lớp}
+\loigiai{Số có ba lớp: triệu $12$, nghìn $045$, đơn vị $300$. Đọc là "Mười hai triệu không trăm bốn mươi lăm nghìn ba trăm".}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm giá trị chữ số theo hàng}
+\muctieu{Chỉ ra giá trị của một chữ số theo vị trí của nó.}
+\yccd{Biểu diễn được số tự nhiên trong hệ thập phân. Biểu diễn được các số tự nhiên từ 1 đến 30 bằng cách sử dụng các chữ số La Mã.}
+\quytac{Giá trị theo hàng}{Trong $3\,527$: chữ số $5$ ở hàng trăm, \\ có giá trị $500$.}
+\begin{thu}{Chữ số $4$ trong $2\,481$ có giá trị?}
+\dung{$400$}{$4$ ở hàng trăm.}
+\sai{$40$}{Đếm từ phải: đơn vị, chục, trăm.}
+\sai{$4$}{Chữ số $4$ đâu ở hàng đơn vị!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ d = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = ngaunhien(0, 9)
+%@ dieukien: a != d && b != d && c != d
+Chữ số ${{d}}$ trong số ${{a}}\,{{d}}{{b}}{{c}}$ có giá trị là
+\choice{\True ${{d*100}}$}{${{d}}$ \sai{Chữ số ${{d}}$ có ở hàng đơn vị không?}}{${{d*10}}$ \sai{Đếm hàng từ phải sang: đơn vị, chục, rồi đến hàng nào?}}{${{d}}\,000$ \sai{Hàng nghìn là chữ số ${{a}}$ mà.}}
+\loigiai{Chữ số ${{d}}$ ở hàng trăm nên có giá trị ${{d*100}}$.}
+\end{ex}
+
+\begin{ex}
+Chữ số $2$ trong số $24\,836$ có giá trị là
+\choice{$2$ \sai{Chữ số $2$ đứng ở hàng nào? Đếm từ phải sang.}}{$20$ \sai{Chữ số $2$ đứng ở hàng nào? Đếm từ phải sang.}}{$200$ \sai{Số có mấy chữ số? Chữ số đầu ở hàng nào?}}{\True $20\,000$}
+\loigiai{Chữ số $2$ ở hàng chục nghìn nên có giá trị $20\,000$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = ngaunhien(0, 9)
+%@ d = ngaunhien(0, 9)
+%@ dieukien: a != b && c != b && d != b
+Chữ số hàng trăm của số ${{a}}\,{{b}}{{c}}{{d}}$ là bao nhiêu?
+\shortans{{{b}}}
+\saithuong{{{a}}}{Đó là chữ số hàng nghìn.}
+\saithuong{{{c}}}{Đó là chữ số hàng chục.}
+\loigiai{Từ phải sang: ${{d}}$ hàng đơn vị, ${{c}}$ hàng chục, ${{b}}$ hàng trăm.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = ngaunhien(1, 9)
+%@ d = ngaunhien(0, 9)
+Số ${{a}}\,{{b}}{{c}}{{d}}$ có bao nhiêu chục? (Tìm \textbf{số chục}, không phải chữ số hàng chục.)
+\shortans{{{a*100+b*10+c}}}
+\saithuong{{{c}}}{Đó là chữ số hàng chục. Số chục thì bỏ chữ số nào đi?}
+\loigiai{Bỏ chữ số hàng đơn vị: số chục là ${{a*100+b*10+c}}$.}
+\end{exfb}
+
+\begin{extf}
+Xét số $7\,305$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chữ số hàng trăm là $3$}{\True Số trăm là $73$}{Số chục là $0$}{\True Chữ số $7$ có giá trị $7\,000$}
+\loigiai{Chữ số hàng chục là $0$, nhưng số chục là $730$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết số thành tổng theo hàng}
+\muctieu{Viết số dưới dạng tổng giá trị các chữ số.}
+\yccd{Biểu diễn được số tự nhiên trong hệ thập phân. Biểu diễn được các số tự nhiên từ 1 đến 30 bằng cách sử dụng các chữ số La Mã.}
+\quytac{Tổng theo hàng}{\[4\,206=4\cdot 1\,000+2\cdot 100+6\]}
+\luuy{\[\overline{abc}=a\cdot 100+b\cdot 10+c\]}
+\begin{thu}{$3\,051=\ldots$?}
+\dung{$3\cdot 1\,000+5\cdot 10+1$}{$5$ ở hàng chục.}
+\sai{$3\cdot 1\,000+5\cdot 100+1$}{Hàng trăm là $0$, $5$ ở hàng chục!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+Số ${{a}}\,{{b}}0{{c}}$ được viết thành tổng là
+\choice{\True ${{a}}\cdot 1\,000+{{b}}\cdot 100+{{c}}$}{${{a}}\cdot 1\,000+{{b}}\cdot 10+{{c}}$ \sai{Chữ số ${{b}}$ đứng ở hàng nào?}}{${{a}}+{{b}}+{{c}}$ \sai{Mỗi chữ số cần nhân với giá trị hàng của nó.}}{${{a}}\cdot 100+{{b}}\cdot 10+{{c}}$ \sai{Số có mấy chữ số? Chữ số đầu ở hàng nào?}}
+\loigiai{${{a}}$ ở hàng nghìn, ${{b}}$ ở hàng trăm, hàng chục là $0$, ${{c}}$ ở hàng đơn vị.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+Viết số tự nhiên gồm ${{a}}$ nghìn, ${{b}}$ trăm và ${{c}}$ đơn vị.
+\shortans{{{a}}{{b}}0{{c}}}
+\saithuong{{{a}}{{b}}{{c}}}{Số có hàng nghìn thì có mấy chữ số? Hàng chục là chữ số nào?}
+\loigiai{${{a}}\cdot 1\,000+{{b}}\cdot 100+{{c}}={{a}}\,{{b}}0{{c}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(0, 9)
+Tính ${{a}}\cdot 1\,000+{{b}}\cdot 10+{{c}}$.
+\shortans{{{a}}0{{b}}{{c}}}
+\saithuong{{{a}}{{b}}{{c}}}{Hàng trăm có chữ số nào?}
+\loigiai{Hàng nghìn ${{a}}$, hàng trăm $0$, hàng chục ${{b}}$, hàng đơn vị ${{c}}$: ${{a}}\,0{{b}}{{c}}$.}
+\end{exfb}
+
+\begin{ex}
+Với $a,\,b,\,c$ là các chữ số, $a\ne 0$, số $\overline{abc}$ được viết thành tổng là
+\choice{$a+b+c$ \sai{Mỗi chữ số cần nhân với giá trị hàng của nó.}}{\True $a\cdot 100+b\cdot 10+c$}{$a\cdot b\cdot c$ \sai{Tổng theo hàng dùng phép cộng hay phép nhân giữa các chữ số?}}{$a\cdot 100+b+c$ \sai{Chữ số $b$ đứng ở hàng nào?}}
+\loigiai{$a$ ở hàng trăm, $b$ ở hàng chục, $c$ ở hàng đơn vị.}
+\end{ex}
+
+\begin{extf}
+Cho $a,\,b$ là các chữ số, $a\ne 0$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\overline{ab}=10\cdot a+b$}{\True $\overline{ab0}=10\cdot\overline{ab}$}{\True $\overline{a0b}=100\cdot a+b$}{$\overline{aa}=2\cdot a$}
+\loigiai{$\overline{aa}=10\cdot a+a=11\cdot a$, không phải $2\cdot a$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đọc, viết số La Mã}
+\muctieu{Đọc, viết số La Mã từ 1 đến 30.}
+\yccd{Biểu diễn được số tự nhiên trong hệ thập phân. Biểu diễn được các số tự nhiên từ 1 đến 30 bằng cách sử dụng các chữ số La Mã.}
+\dinhnghia{Chữ số La Mã}{$\mathrm{I}=1$, $\mathrm{V}=5$, $\mathrm{X}=10$ \\ $\mathrm{IV}=4$, $\mathrm{IX}=9$}
+\luuy{$\mathrm{I}$, $\mathrm{X}$ viết liền nhau tối đa ba lần.}
+\begin{thu}{$\mathrm{XIV}$ là số nào?}
+\dung{$14$}{$\mathrm{X}$ và $\mathrm{IV}$: $10+4$.}
+\sai{$16$}{$\mathrm{I}$ đứng trước $\mathrm{V}$: trừ chứ!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Số La Mã $\mathrm{XVI}$ biểu diễn số tự nhiên nào?
+\choice{$14$ \sai{$\mathrm{I}$ đứng sau $\mathrm{V}$: cộng hay trừ?}}{\True $16$}{$15$ \sai{Còn chữ $\mathrm{I}$ ở cuối nữa.}}{$11$ \sai{Đọc lại từng chữ: $\mathrm{X}$, $\mathrm{V}$, $\mathrm{I}$.}}
+\loigiai{$\mathrm{XVI}=10+5+1=16$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Số $19$ được viết bằng số La Mã là
+\choice{\True $\mathrm{XIX}$}{$\mathrm{IXX}$ \sai{Viết phần chục trước, rồi đến phần còn lại.}}{$\mathrm{XVIIII}$ \sai{Chữ $\mathrm{I}$ được viết liền nhau tối đa mấy lần?}}{$\mathrm{XXI}$ \sai{Đọc lại: $\mathrm{XX}$ là bao nhiêu?}}
+\loigiai{$19=10+9$, viết $\mathrm{X}$ rồi $\mathrm{IX}$.}
+\end{ex}
+
+\begin{ex}
+Số La Mã $\mathrm{XXIX}$ có giá trị là
+\choice{$31$ \sai{$\mathrm{I}$ đứng trước $\mathrm{X}$: cộng hay trừ?}}{\True $29$}{$21$ \sai{Tách thành $\mathrm{XX}$ và $\mathrm{IX}$ rồi đọc từng phần.}}{$19$ \sai{Đầu số có mấy chữ $\mathrm{X}$?}}
+\loigiai{$\mathrm{XXIX}=\mathrm{XX}+\mathrm{IX}=20+9=29$.}
+\end{ex}
+
+\begin{exfb}
+Số La Mã $\mathrm{XXIV}$ biểu diễn số tự nhiên nào?
+\shortans{24}
+\saithuong{26}{$\mathrm{I}$ đứng trước $\mathrm{V}$: cộng hay trừ?}
+\saithuong{25}{Còn chữ $\mathrm{I}$ thì sao?}
+\loigiai{$\mathrm{XXIV}=\mathrm{XX}+\mathrm{IV}=20+4=24$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau về số La Mã đúng hay sai?
+\choiceTF{$\mathrm{IIII}$ là cách viết đúng của số $4$}{\True Số $30$ được viết là $\mathrm{XXX}$}{$\mathrm{VX}$ biểu diễn số $5$}{\True Trong $\mathrm{XIV}$, chữ $\mathrm{I}$ đứng trước $\mathrm{V}$ nên được trừ đi}
+\loigiai{Số $4$ viết là $\mathrm{IV}$; chữ $\mathrm{I}$ không viết liền quá ba lần. Không có cách viết $\mathrm{VX}$.}
+\end{extf}
+\end{tram}
