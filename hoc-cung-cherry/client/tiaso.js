@@ -14,30 +14,41 @@ const tsHeight = p => p.thao === 'dat' ? 148 : 96;
 // Vạch đúng của thẻ i (chỉ số 0..n)
 const tsTarget = (p, i) => +p.the[i] - p.tu;
 
-// where: chỉ số vạch nơi thả thẻ (-1 = ngoài tia). Trả về lời nhắc khi sai như tapHopPick.
+// Chọn rồi mới chấm (thầy chốt 30/11/2026). where: chỉ số vạch nơi thả thẻ (-1 = ngoài tia).
+// chon: chạm số để chọn / bỏ chọn. dat: kéo thẻ đến vạch bất kỳ (sai chỗ vẫn đặt được), chạm thẻ đã đặt để lấy ra.
 export function tiaSoPick(p, state, i, where, tap) {
   const th = state.th ||= { placed: [], wrongs: 0 };
   th.bad = -1;
-  if (th.placed.some(([j]) => j === i) || state.correct) return '';
-  const k = p.the[i];
+  if (state.correct) return '';
+  const at = th.placed.findIndex(([j]) => j === i);
   if (p.thao === 'chon') {
-    if (p.dung.includes(k)) {
-      th.placed.push([i, i]);
-      if (th.placed.length >= p.dung.length) state.correct = true;
-      return '';
-    }
-    th.bad = i; th.wrongs++;
-    return 'sai:' + k;
-  }
-  if (tap) return 'keo';
-  if (where === -1) return '';
-  if (where === tsTarget(p, i)) {
-    th.placed.push([i, where]);
-    if (th.placed.length >= p.the.length) state.correct = true;
+    if (at >= 0) th.placed.splice(at, 1); else th.placed.push([i, i]);
     return '';
   }
-  th.bad = i; th.wrongs++;
-  return 'sai:' + k;
+  if (tap) { if (at >= 0) { th.placed.splice(at, 1); return ''; } return 'keo'; }
+  if (at >= 0) th.placed.splice(at, 1);
+  if (where !== -1) th.placed.push([i, where]);
+  return '';
+}
+// Đủ để bấm Kiểm tra: chon có ít nhất một số; dat mọi thẻ đã lên tia
+export function tiaSoReady(p, state) {
+  const n = state.th?.placed.length || 0;
+  return p.thao === 'chon' ? n > 0 : n >= p.the.length;
+}
+// Chấm: số chọn sai / thẻ đặt sai vạch trả lại, phần đúng giữ nguyên. Trả về 'sai:số', 'thieu' hoặc '' (đúng hết).
+export function tiaSoCheck(p, state) {
+  const th = state.th ||= { placed: [], wrongs: 0 };
+  th.bad = -1;
+  let said = '';
+  th.placed = th.placed.filter(([i, w]) => {
+    const ok = p.thao === 'chon' ? p.dung.includes(p.the[i]) : w === tsTarget(p, i);
+    if (!ok && !said) { said = 'sai:' + p.the[i]; th.bad = i; }
+    return ok;
+  });
+  const need = p.thao === 'chon' ? p.dung.length : p.the.length;
+  if (!said && th.placed.length >= need) { state.correct = true; return ''; }
+  th.wrongs++;
+  return said || 'thieu';
 }
 export function tiaSoFinish(p, state) {
   const th = state.th = { placed: [], wrongs: 0 };
@@ -77,11 +88,12 @@ export function tiaSo(p, state = {}, { live = false } = {}) {
     else if (done) { x = g.x(p.tu + placed.get(i)); y = TS_LBL - 7; }
     else { x = TS_W / 2 + (i - (m - 1) / 2) * gap; y = H - 30; }
     const glow = live && !done && th.wrongs >= 2 && p.thao === 'chon' && p.dung.includes(k);
-    const cls = 'th-tok ts-tok' + (done ? ' done' : '') + (glow ? ' glow' : '') + (th.bad === i ? ' shake' : '') + (live && !done ? ' live' : '');
+    // đã chọn/đã đặt vẫn chạm được để bỏ, cho tới khi chấm đúng hết
+    const cls = 'th-tok ts-tok' + (done ? ' done' : '') + (glow ? ' glow' : '') + (th.bad === i ? ' shake' : '') + (live ? ' live' : '');
     // ô số để chạm: rộng gần hết khoảng giữa hai vạch, cao 34 cho dễ bấm trên điện thoại
     const small = p.thao === 'chon', w = small ? Math.max(Math.min(g.step - 3, 40), 12 + 10 * k.length) : Math.max(36, 16 + 13 * k.length);
     const h = small ? 34 : 36;
-    svg += `<g class="${cls}" data-tok="${i}" style="transform:translate(${x}px,${y}px)"${live && !done ? ` tabindex="0" role="button" aria-label="Số ${tsEsc(k)}"` : ''}>` +
+    svg += `<g class="${cls}" data-tok="${i}" style="transform:translate(${x}px,${y}px)"${live ? ` tabindex="0" role="button" aria-label="Số ${tsEsc(k)}${done ? ' (chạm để bỏ)' : ''}"` : ''}>` +
       `<rect class="th-pad" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${small ? 8 : 11}"/>` +
       `<text class="th-lbl${small ? ' ts-sm' : ''}" y="${small ? 6 : 8}" text-anchor="middle">${tsEsc(k)}</text></g>`;
   });

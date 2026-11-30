@@ -68,20 +68,32 @@ test('hình mẫu tập hợp: \\hinhmau{tap-hop} + \\lamhinh + \\nhac', () => {
 });
 
 test('hình mẫu tập hợp: luật xếp thẻ', async () => {
-  const { tapHopPick, tapHopFinish, tapHop } = await import('../client/taphop.js');
+  // chạm/kéo chỉ để chọn; Kiểm tra mới chấm (thẻ sai trả lại, thẻ đúng giữ)
+  const { tapHopPick, tapHopReady, tapHopCheck, tapHopFinish, tapHop } = await import('../client/taphop.js');
   const p = { ten: 'H', thao: 'liet-ke', the: ['M', 'A', 'M'] }, st = {};
-  assert.equal(tapHopPick(p, st, 0, 0, true), '');
-  assert.equal(tapHopPick(p, st, 2, 0, true), 'trung:M');
-  assert.equal(st.correct, undefined);
-  assert.equal(tapHopPick(p, st, 1, 0, true), '');
+  assert.equal(tapHopReady(p, st), false);
+  tapHopPick(p, st, 0, 0, true); tapHopPick(p, st, 2, 0, true);
+  assert.equal(st.correct, undefined); // chưa chấm
+  assert.equal(tapHopCheck(p, st), 'trung:M');
+  assert.deepEqual(st.th.placed, [[0, 0]]);
+  tapHopPick(p, st, 1, 0, true);
+  assert.equal(tapHopCheck(p, st), '');
   assert.equal(st.correct, true);
   const q = { ten: 'B', thao: 'chon-so', the: ['1', '2', '3'], dung: ['2', '3'] }, s2 = {};
-  assert.equal(tapHopPick(q, s2, 0, 0, true), 'sai:1');
-  assert.equal(tapHopPick(q, s2, 1, -1, false), ''); // thả ra ngoài: không tính
+  tapHopPick(q, s2, 0, 0, true); tapHopPick(q, s2, 1, 0, true);
+  assert.equal(tapHopCheck(q, s2), 'sai:1');
+  assert.deepEqual(s2.th.placed, [[1, 0]]);
+  assert.equal(tapHopCheck(q, s2), 'thieu');
+  tapHopPick(q, s2, 1, 0, true); // chạm thẻ đã đặt: lấy ra
+  assert.equal(tapHopReady(q, s2), false);
   const r = { thao: 'hai-vung', vong: ['ℕ', 'ℕ*'], the: ['0', '1'], trong: ['1'] }, s3 = {};
-  assert.equal(tapHopPick(r, s3, 0, 1, false), 'sai:0');
-  assert.equal(tapHopPick(r, s3, 0, 0, false), '');
-  assert.equal(tapHopPick(r, s3, 1, 1, false), '');
+  assert.equal(tapHopPick(r, s3, 0, 0, true), 'keo');
+  tapHopPick(r, s3, 0, 1, false);
+  assert.equal(tapHopReady(r, s3), false);
+  tapHopPick(r, s3, 1, 1, false);
+  assert.equal(tapHopCheck(r, s3), 'sai:0');
+  tapHopPick(r, s3, 0, 0, false);
+  assert.equal(tapHopCheck(r, s3), '');
   assert.equal(s3.correct, true);
   const s4 = {};
   tapHopFinish(q, s4);
@@ -114,18 +126,25 @@ test('hình mẫu tia số: đọc tham số, báo lỗi', () => {
 });
 
 test('hình mẫu tia số: luật đặt và chọn', async () => {
-  const { tiaSoPick, tiaSoFinish, tiaSo } = await import('../client/tiaso.js');
+  const { tiaSoPick, tiaSoReady, tiaSoCheck, tiaSoFinish, tiaSo } = await import('../client/tiaso.js');
   const p = { tu: 0, den: 8, thao: 'dat', the: ['3', '6'] }, st = {};
-  assert.equal(tiaSoPick(p, st, 0, 0, true), 'keo'); // chạm: phải kéo
-  assert.equal(tiaSoPick(p, st, 0, 4, false), 'sai:3');
-  assert.equal(tiaSoPick(p, st, 0, -1, false), ''); // thả ra ngoài: không tính
-  assert.equal(tiaSoPick(p, st, 0, 3, false), '');
-  assert.equal(tiaSoPick(p, st, 1, 6, false), '');
+  assert.equal(tiaSoPick(p, st, 0, 0, true), 'keo'); // chạm thẻ chưa đặt: phải kéo
+  tiaSoPick(p, st, 0, 4, false); // đặt sai vạch vẫn được, chưa chấm
+  assert.equal(tiaSoReady(p, st), false);
+  tiaSoPick(p, st, 1, 6, false);
+  assert.equal(tiaSoReady(p, st), true);
+  assert.equal(tiaSoCheck(p, st), 'sai:3');
+  assert.deepEqual(st.th.placed, [[1, 6]]); // thẻ sai trả lại, thẻ đúng giữ
+  tiaSoPick(p, st, 0, 3, false);
+  assert.equal(tiaSoCheck(p, st), '');
   assert.equal(st.correct, true);
   const q = { tu: -2, den: 2, thao: 'chon', the: ['-2', '-1', '0', '1', '2'], dung: ['-2', '-1'] }, s2 = {};
-  assert.equal(tiaSoPick(q, s2, 2, 0, true), 'sai:0');
-  assert.equal(tiaSoPick(q, s2, 0, 0, true), '');
-  assert.equal(tiaSoPick(q, s2, 1, -1, false), ''); // chọn: thả đâu cũng là chọn
+  tiaSoPick(q, s2, 2, 0, true); tiaSoPick(q, s2, 0, 0, true);
+  assert.equal(s2.correct, undefined);
+  assert.equal(tiaSoCheck(q, s2), 'sai:0');
+  tiaSoPick(q, s2, 1, -1, false); // chọn: thả đâu cũng là chọn
+  tiaSoPick(q, s2, 1, 0, true); tiaSoPick(q, s2, 1, 0, true); // chạm hai lần: bỏ rồi chọn lại
+  assert.equal(tiaSoCheck(q, s2), '');
   assert.equal(s2.correct, true);
   const s3 = {};
   tiaSoFinish(p, s3);

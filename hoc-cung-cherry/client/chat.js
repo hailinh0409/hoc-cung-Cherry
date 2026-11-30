@@ -1,7 +1,7 @@
 import { parseHinhBuoc } from '../lib/latex.js';
 import { can, catTuyen, dangThuc } from './hinhmau.js';
-import { tapHop, tapHopPick, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
-import { tiaSo, tiaSoPick, tiaSoFinish } from './tiaso.js';
+import { tapHop, tapHopPick, tapHopReady, tapHopCheck, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
+import { tiaSo, tiaSoPick, tiaSoReady, tiaSoCheck, tiaSoFinish } from './tiaso.js';
 import { tinhBuoc, tinhBuocPick, tinhBuocCan, tinhBuocCheck, tinhBuocFinish } from './tinhbuoc.js';
 import { luyThua, luyThuaPick, luyThuaCan, luyThuaCheck, luyThuaFinish } from './luythua.js';
 import { trucSo, trucSoPick, trucSoReady, trucSoCheck, trucSoFinish } from './trucso.js';
@@ -9,10 +9,10 @@ import { hangLop, hangLopPick, hangLopReady, hangLopCheck, hangLopFinish } from 
 import { toaDo, toaDoPick, toaDoReady, toaDoCheck, toaDoFinish, toaDoAt, toaDoKey } from './toado.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
-// Hình có check: chạm chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi can() đúng, bấm mới chấm (check).
+// Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
 const KEO_THA = {
-  'tap-hop': { draw: tapHop, pick: tapHopPick, finish: tapHopFinish, keo: 'Kéo vào đúng vòng nhé!' },
-  'tia-so': { draw: tiaSo, pick: tiaSoPick, finish: tiaSoFinish, keo: 'Kéo số đến đúng vạch nhé!' },
+  'tap-hop': { draw: tapHop, pick: tapHopPick, ready: tapHopReady, check: tapHopCheck, finish: tapHopFinish, keo: 'Kéo vào đúng vòng nhé!' },
+  'tia-so': { draw: tiaSo, pick: tiaSoPick, ready: tiaSoReady, check: tiaSoCheck, finish: tiaSoFinish, keo: 'Kéo số đến đúng vạch nhé!' },
   'tinh-buoc': { draw: tinhBuoc, pick: tinhBuocPick, can: tinhBuocCan, check: tinhBuocCheck, finish: tinhBuocFinish, hint: 'Chạm phép làm trước' },
   'luy-thua': { draw: luyThua, pick: luyThuaPick, can: luyThuaCan, check: luyThuaCheck, finish: luyThuaFinish, hint: 'Chạm trên hình' },
   // có check: chạm/kéo chỉ để chọn, nút Kiểm tra ở dock mới chấm (client/chonkiem.js)
@@ -797,9 +797,10 @@ export function renderChatLesson(root, topic, options = {}) {
     const p = sc.figure.mau.params, kind0 = KEO_THA[sc.figure.mau.name];
     const said = kind0.check(p, state), [kind, key] = said.split(':');
     if (state.correct || (kind0.can && kind !== 'sai')) delete state.msg;
+    else if (kind === 'trung') state.msg = (TH_NAME[key] ? TH_NAME[key][0].toUpperCase() + TH_NAME[key].slice(1) : key) + ' có rồi!'; // liệt kê: chữ ghi hai lần
     else state.msg = (kind === 'sai' && sc.mau.nhac[key]) || sc.mau.hint;
     refresh({ scrollToEnd: true, focus: state.correct || kind === 'sai' ? '[data-none]' : '.th-tok.live|.hs-grid.live' });
-    if (kind === 'sai') {
+    if (kind === 'sai' || kind === 'trung') {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${state.th?.bad}"]`);
       if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
     }

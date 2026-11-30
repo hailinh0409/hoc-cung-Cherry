@@ -38,24 +38,45 @@ function thTarget(p, k) {
   return p.dung.includes(k) ? 0 : -1;
 }
 
-// Thả hoặc chạm thẻ i vào vùng where (tap = chạm, coi như "cho vào tập"). Trả về lời nhắc khi sai ('' nếu không có gì để nói).
+// Chọn rồi mới chấm (thầy chốt 30/11/2026: chạm chỉ để chọn, bấm Kiểm tra mới chấm).
+// Thả/chạm thẻ i vào vùng where (tap = chạm: thẻ chưa đặt thì cho vào tập, thẻ đã đặt thì lấy ra). Đặt sai chỗ vẫn được, đến Kiểm tra mới biết.
 export function tapHopPick(p, state, i, where, tap) {
   const th = state.th ||= { placed: [], wrongs: 0 };
   th.bad = -1;
-  if (th.placed.some(([j]) => j === i) || state.correct) return '';
-  const k = p.the[i];
-  if (tap && p.thao === 'hai-vung') return 'keo';
-  if (tap) where = 0;
-  if (where === -1) return '';
-  if (p.thao === 'liet-ke' && th.placed.some(([j]) => p.the[j] === k)) { th.bad = i; return 'trung:' + k; }
-  if (where === thTarget(p, k)) {
-    th.placed.push([i, where]);
-    const need = p.thao === 'liet-ke' ? new Set(p.the).size : p.the.filter(x => thTarget(p, x) !== -1).length;
-    if (th.placed.length >= need) state.correct = true;
-    return '';
+  if (state.correct) return '';
+  const at = th.placed.findIndex(([j]) => j === i);
+  if (tap) {
+    if (at >= 0) { th.placed.splice(at, 1); return ''; }
+    if (p.thao === 'hai-vung') return 'keo';
+    where = 0;
   }
-  th.bad = i; th.wrongs++;
-  return 'sai:' + k;
+  if (at >= 0) th.placed.splice(at, 1);
+  if (where !== -1) th.placed.push([i, where]);
+  return '';
+}
+// Đủ để bấm Kiểm tra: hai vùng thì mọi thẻ đã vào vòng; còn lại có ít nhất một thẻ
+export function tapHopReady(p, state) {
+  const n = state.th?.placed.length || 0;
+  return p.thao === 'hai-vung' ? n >= p.the.length : n > 0;
+}
+// Chấm: thẻ sai chỗ (và chữ ghi trùng) trả về hàng chờ, thẻ đúng giữ nguyên. Trả về 'sai:thẻ', 'trung:chữ', 'thieu' hoặc '' (đúng hết).
+export function tapHopCheck(p, state) {
+  const th = state.th ||= { placed: [], wrongs: 0 };
+  th.bad = -1;
+  const seen = new Set();
+  let said = '';
+  th.placed = th.placed.filter(([i, w]) => {
+    const k = p.the[i];
+    if (p.thao === 'liet-ke' && seen.has(k)) { if (!said) { said = 'trung:' + k; th.bad = i; } return false; }
+    seen.add(k);
+    if (w === thTarget(p, k)) return true;
+    if (!said || said.startsWith('trung')) { said = 'sai:' + k; th.bad = i; }
+    return false;
+  });
+  const need = p.thao === 'liet-ke' ? new Set(p.the).size : p.the.filter(x => thTarget(p, x) !== -1).length;
+  if (!said && th.placed.length >= need) { state.correct = true; return ''; }
+  th.wrongs++;
+  return said || 'thieu';
 }
 // Hoàn thành hộ (khi học sinh bỏ qua hoặc giáo viên nhảy phần)
 export function tapHopFinish(p, state) {
@@ -91,11 +112,12 @@ export function tapHop(p, state = {}, { live = false } = {}) {
     const placed = !!pos[i];
     const glow = live && !placed && th.wrongs >= 2 && thTarget(p, k) !== -1 &&
       !(p.thao === 'liet-ke' && th.placed.some(([j]) => p.the[j] === k));
-    const cls = 'th-tok' + (placed ? ' done' : '') + (glow ? ' glow' : '') + (th.bad === i ? ' shake' : '') + (live && !placed ? ' live' : '');
+    // thẻ đã đặt vẫn chạm được (lấy ra) cho tới khi chấm đúng hết
+    const cls = 'th-tok' + (placed ? ' done' : '') + (glow ? ' glow' : '') + (th.bad === i ? ' shake' : '') + (live ? ' live' : '');
     const body = TH_ICON[k]
       ? `<circle class="th-pad" r="23"/><g transform="translate(-20,-20)">${TH_ICON[k]}</g>`
       : `<rect class="th-pad" x="-21" y="-21" width="42" height="42" rx="12"/><text class="th-lbl" y="8" text-anchor="middle">${thEsc(k)}</text>`;
-    svg += `<g class="${cls}" data-tok="${i}" style="transform:translate(${x}px,${y}px)"${live && !placed ? ` tabindex="0" role="button" aria-label="${thEsc(TH_NAME[k] || k)}"` : ''}>${body}</g>`;
+    svg += `<g class="${cls}" data-tok="${i}" style="transform:translate(${x}px,${y}px)"${live ? ` tabindex="0" role="button" aria-label="${thEsc(TH_NAME[k] || k)}${placed ? ' (chạm để lấy ra)' : ''}"` : ''}>${body}</g>`;
   });
   svg += '</svg>';
   const line = p.thao === 'liet-ke' || p.thao === 'chon-so' ? `<div class="th-line">${tapHopLine(p, state)}</div>` : '';
