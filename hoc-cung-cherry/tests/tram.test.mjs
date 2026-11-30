@@ -89,6 +89,14 @@ test('hình mẫu tập hợp: luật xếp thẻ', async () => {
   assert.match(tapHop(q, s4), /B = \{ <b>2<\/b> ; <b>3<\/b> \}/);
 });
 
+test('trạm: \\vuasuc đánh dấu câu vừa sức, không còn trong đề', () => {
+  const P = bank(tram(chatTurn + '\n\\begin{ex}\n\\vuasuc\nCâu dễ?\n\\choice{\\True A}{B \\sai{x}}\n\\end{ex}\n' + exQ(2)));
+  assert.deepEqual(P.errors, []);
+  assert.equal(P.trams[0].qs[0].vuasuc, true);
+  assert.equal(P.trams[0].qs[0].stem, 'Câu dễ?');
+  assert.equal(P.trams[0].qs[1].vuasuc, undefined);
+});
+
 test('hình mẫu tia số: đọc tham số, báo lỗi', () => {
   const fig = '\\hinhrieng{\\hinhmau{tia-so}{tu=0; den=8; thao=dat; the=3,6}}\n\\lamhinh{Kéo số lên tia!}{Đúng chỗ!}{Đếm vạch từ 0 nhé!}\n\\nhac{6}{Đếm lại từ 0!}';
   const P = bank(tram(fig + '\n' + exQ(1)));

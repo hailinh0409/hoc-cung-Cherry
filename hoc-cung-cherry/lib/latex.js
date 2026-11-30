@@ -418,6 +418,8 @@ function readQuestions(body, where, errors) {
       [b, params] = takeAll(b, 'lttp');
       [b, hints] = takeAll(b, 'goiy');
       const q = { type: e[1], sol: sol || null };
+      // \vuasuc: câu chấm sao vừa sức (cùng dạng "Thử ngay"); trạm luôn lấy một câu như vậy làm câu 1 (client/tram.js saoPick)
+      if (/\\vuasuc(?![a-zA-Z])/.test(b)) { q.vuasuc = true; b = b.replace(/\\vuasuc(?![a-zA-Z])\s*/g, ''); }
       if (params.length) q.params = params.map(x => x.replace(/\u0001/g, '%'));
       if (hints.length) q.hints = hints;
       if (guide != null) q.guide = guide;

@@ -78,9 +78,17 @@ const TRAM_SAO_N=2;
 const saoSeenKey=(t,i)=>'ltt-sao:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;
 function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];try{seen=JSON.parse(localStorage.getItem(saoSeenKey(t,i))||'[]')}catch(e){}
   const fresh=shuffle(all.filter(k=>!seen.includes(k))),old=shuffle(all.filter(k=>seen.includes(k)));
-  // câu 1 không là câu Đúng/Sai (phải đúng ≥ 3/4 ý, dễ trượt nhất): Đ/S xếp sau, còn lại giữ thứ tự trong bài
-  const tfLast=k=>tr.qs[k].type==='extf'?1:0;
-  const pick=[...fresh,...old].slice(0,Math.min(TRAM_SAO_N,all.length)).sort((a,b)=>tfLast(a)-tfLast(b)||a-b),seen2=[...new Set([...seen,...pick])];
+  const pref=ks=>[...shuffle(ks.filter(k=>!seen.includes(k))),...shuffle(ks.filter(k=>seen.includes(k)))]; // ưu tiên câu chưa gặp
+  const easy=all.filter(k=>tr.qs[k].vuasuc),N=Math.min(TRAM_SAO_N,all.length);let pick;
+  if(easy.length){
+    // câu 1 là câu \vuasuc (cùng dạng Thử ngay), các câu sau ưu tiên câu thường (khó hơn)
+    const first=pref(easy)[0];pick=[first,...pref(all.filter(k=>!tr.qs[k].vuasuc)),...pref(easy.filter(k=>k!==first))].slice(0,N);
+  }else{
+    // chưa đánh dấu: câu 1 không là câu Đúng/Sai (phải đúng ≥ 3/4 ý, dễ trượt nhất), còn lại giữ thứ tự trong bài
+    const tfLast=k=>tr.qs[k].type==='extf'?1:0;
+    pick=[...fresh,...old].slice(0,N).sort((a,b)=>tfLast(a)-tfLast(b)||a-b);
+  }
+  const seen2=[...new Set([...seen,...pick])];
   try{localStorage.setItem(saoSeenKey(t,i),JSON.stringify(seen2))}catch(e){}
   return {pick,canFresh:tr.qs.some(q=>q.params&&Object.keys(q.params).length)||all.some(k=>!seen2.includes(k))}}
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
