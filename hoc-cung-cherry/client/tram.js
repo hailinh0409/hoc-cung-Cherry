@@ -6,13 +6,13 @@
    - Tiến độ: P.best[mã bài|i] như các chặng cũ; trạm kế mở khi qua trạm trước; bài kế mở khi qua trạm cuối.
    - Rương bài: qua hết các trạm lần đầu được TRAM_CHEST_XP (P.tch[mã bài] = ngày mở). */
 const TRAM_CHEST_XP=50;
-const TR_SIGN=84,TR_STEP=84,TR_CHEST=84;
+const TR_SIGN=104,TR_STEP=84,TR_CHEST=84;
 const tramH=t=>TR_SIGN+nMan(t)*TR_STEP+TR_CHEST;
 function tramDots(t){return `<span class="tdots" aria-hidden="true">${t.trams.map((_,i)=>`<i class="${bestOf(t,i)>0?'on':quaOf(t,i)?'weak':''}"></i>`).join('')}</span>`}
 // Vẽ một bài đã xòe ra. y: mép dưới của khối (bản đồ vẽ từ dưới lên). Trả về html, các điểm của đường đi, trạm hiện tại.
 function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(t);let html='',pts=[],cur=null,curName='';
   const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
-  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${L&&L.num?'Bài '+L.num:esc(t.title)}"><span class="stag">${L&&L.num?'Bài '+L.num:'Bài'}</span>${tramDots(t)}</button></div>`;
+  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${L&&L.num?'Bài '+L.num:esc(t.title)}"><span class="stag">${L&&L.num?'Bài '+L.num:'Bài'}</span>${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
   y-=TR_SIGN;
   t.trams.forEach((tr,i)=>{const side=[.3,.7,.62,.38][ni++%4],x=side*W,ny=y-TR_STEP/2,b=bestOf(t,i),open=tramOpen(ts,j,i),st=b>0?'done':quaOf(t,i)?'weak':open?'open':'lock';pts.push([x,ny]); // weak: đã đi qua, 0 sao
     if(st==='open'&&!cur){cur={x,y:ny};curName=tr.name}
@@ -33,7 +33,7 @@ const PL_PRAC=TR_STEP+28;
 const planH=x=>TR_SIGN+khungOf(x.L).length*TR_STEP+(x.t&&hasQ(x.t)?PL_PRAC:0);
 function planRows(x,ts,y,W,ni){const L=x.L,t=x.t,K=khungOf(L);let html='',pts=[],cur=null;
   const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
-  html+=`<div class="tsign plan" style="top:${sy}px"><button type="button" class="tsgo" data-pg="${esc(L.id)}" aria-label="Các trạm của Bài ${L.num}"><span class="stag">Bài ${L.num}</span><span class="tsoon">${K.length} trạm · đang soạn</span></button></div>`;
+  html+=`<div class="tsign plan" style="top:${sy}px"><button type="button" class="tsgo" data-pg="${esc(L.id)}" aria-label="Các trạm của Bài ${L.num}"><span class="stag">Bài ${L.num}</span><span class="tsoon">${K.length} trạm · đang soạn</span><b class="sname">${esc(L.title)}</b></button></div>`;
   y-=TR_SIGN;
   K.forEach((k,i)=>{const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-TR_STEP/2;pts.push([xx,ny]);
     html+=`<button type="button" class="tnode tram plan" data-pl="${esc(L.id)}:${i}" style="left:${xx}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(k[0])} (đang soạn)"><span class="coin">${i+1}</span></button>`;
@@ -63,7 +63,7 @@ function tramGoal(t){const L=lessonOf(t);
   $('#tgX').onclick=closeOvl;$('#tgE')&&($('#tgE').onclick=()=>{closeOvl();tOpts(t)})}
 function bindTramMap(ts){
   $$('#tmap [data-tr]').forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.tr.split(':').map(Number),t=ts[j];sfx.tap();
-    if(!tramOpen(ts,j,i)){sfx.no();nudge(b);
+    if(!tramOpen(ts,j,i)){sfx.no();b.animate([{transform:'translate(-50%,-50%) translateX(-6px)'},{transform:'translate(-50%,-50%) translateX(6px)'},{transform:'translate(-50%,-50%)'}],{duration:300});
       return toast(topicOpen(ts,j)?'Qua trạm trước để mở trạm này nhé.':'Qua bài trước để mở bài này nhé.')}
     startTram(t,i)});
   $$('#tmap [data-tg]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tg);if(t)tramGoal(t)});
