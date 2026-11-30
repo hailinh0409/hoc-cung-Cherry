@@ -160,6 +160,41 @@ Khác tia số ở một điểm: **chạm/kéo chỉ để chọn, học sinh b
 - Chạm vào đâu cũng chọn điểm lưới gần nhất; bàn phím: mũi tên rồi Enter. Chấm đúng thì điểm hiện tọa độ.
 - `\nhac{x,y}{lời}` khi chạm nhầm điểm đó.
 
+## Hình mẫu hình học phẳng (`hinh-hoc`, vẽ trong app, không TikZ)
+
+Thêm 30/11/2026, cho Toán 7 Chương III–IV (góc kề bù, đối đỉnh, tia phân giác, so le trong, đồng vị, tam giác bằng nhau), Toán 8 Chương III–IV (tứ giác, hình thang, hình bình hành, Thalès), Toán 9 (hệ thức lượng, đường tròn). Hình mô tả bằng **tọa độ**; app tự co hình vừa khung điện thoại và tự đặt tên điểm ra phía ít nét nhất. Cùng luật chọn rồi mới chấm như mặt phẳng tọa độ: chạm chỉ để chọn (chạm lại để bỏ), bấm **Kiểm tra** mới chấm; cái sai trả lại, cái đúng giữ (tô đỏ); sai từ 2 lần thì cái đúng có viền cam.
+
+```latex
+% Góc đối đỉnh: chạm một góc
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),x(-3,-1),x'(3,1),y(-2,2),y'(2,-2); duong=xx',yy'; goc=xOy:1,x'Oy':0,xOy':0,yOx':0; thao=chon; dung=goc:x'Oy'}}
+\lamhinh{Chạm góc đối đỉnh với $\widehat{xOy}$!}{Chuẩn!}{Cạnh này là tia đối của cạnh kia.}
+\nhac{goc:xOy'}{Kề bù rồi!}
+
+% Hai đường song song, cát tuyến c: P, Q, R, S là điểm phụ (an=) để vẽ đường a, b
+\hinhrieng{\hinhmau{hinh-hoc}{diem=P(-3,2.5),Q(3,2.5),R(-3,0),S(3,0),A(-0.6,2.5),B(0.6,0); an=P,Q,R,S; duong=PQ:a,RS:b,AB:c; songsong=PQ:1,RS:1; goc=PAB:1:50,BAQ:0,ABS:0,ABR:0; thao=chon; dung=goc:ABS}}
+\lamhinh{Chạm góc so le trong với góc $50^\circ$!}{Chuẩn!}{Nằm giữa $a$, $b$, khác phía $c$.}
+\nhac{goc:ABR}{Cùng phía rồi!}
+
+% Hình bình hành có đường chéo: chạm hai đoạn
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(5,2.5),D(1,2.5),O(2.5,1.25); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1,AD:2,BC:2; canh=OA:1,OC:1,OB:2,OD:2; thao=chon; dung=AC,BD; chon=doan}}
+\lamhinh{Chạm hai đường chéo!}{Chuẩn!}{Nối hai đỉnh đối nhau.}
+\nhac{AB}{Đó là cạnh!}
+
+% Chỉ để xem (hình tĩnh, không chấm, không có \lamhinh): tam giác cân có đường cao
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,3.2),B(0,0),C(4,0),H(2,0); doan=AB,AC,BC,AH; canh=AB:1,AC:1,BH:2,HC:2; goc=AHB:v,ABC:1,ACB:1}}
+```
+
+- `diem=` các điểm có tọa độ: `A(0,0),B(4,0),C(1.5,3)` (số thập phân dùng **dấu chấm**). Tên điểm: một chữ, có thể thêm một chữ số hoặc phẩy (`A1`, `A'`). Tên **chữ thường** (`x, y, t, x'`) là tên tia/đường thẳng: không vẽ chấm, chỉ ghi chữ. `an=P,Q`: điểm phụ, không chấm, không tên (dùng để vẽ đường thẳng $a$, $b$). Tối đa 20 điểm.
+- `doan=AB,BC` đoạn thẳng. `tia=Ox,Oy` tia gốc O đi qua x, kéo tới mép hình. `duong=AB` đường thẳng qua A, B, kéo tới mép; `duong=PQ:a` có tên đường thẳng $a$.
+- `goc=ABC:1` góc đỉnh **B** (chữ giữa), cạnh BA, BC (luôn là góc nhỏ hơn 180°). Sau `:` là số cung **0–3** (góc bằng nhau cùng số cung; `0` = không vẽ cung, chỉ để chạm chọn, khi đang chọn hiện cung mờ) hoặc `v` (ô vuông; góc đúng 90° theo tọa độ tự vẽ ô vuông). Thêm `:60` để ghi số đo $60^\circ$ (hoặc `:alpha`, `:beta`…). Góc lớn chứa góc nhỏ cùng đỉnh (vd $\widehat{xOy}$ chứa $\widehat{xOt}$) thì cung vẽ xa hơn.
+- `canh=AB:1,DE:1,BC:2` gạch cạnh bằng nhau (1–3 gạch). `songsong=AB:1,DC:1` mũi tên song song (1–3, chiều A→B). AB phải nằm trên một nét đã vẽ (đoạn, tia, đường); kí hiệu ở giữa AB, vướng giao điểm thì tự dời dọc AB.
+- `to=ABC` tô nhạt đa giác (tối đa 3 vùng, màu khác nhau). `tron=O,3` đường tròn tâm O bán kính 3, hoặc `tron=O,A` đi qua A (viết `tron=` mỗi lần một đường, tối đa 3).
+- `thao=xem` (mặc định): chỉ hiện. `thao=chon`: `dung=` các đối tượng đúng, viết `goc:ABC`, `doan:AB` (hoặc `canh:AB`), `diem:A`, `tia:Ox`, `duong:AB`; viết tắt `ABC`, `AB`, `A` cũng được, viết ngược (`goc:CBA`, `BA`) vẫn nhận. Số đối tượng chọn cùng lúc tối đa bằng số đối tượng đúng.
+- `chon=` loại chạm được (`diem, doan, tia, duong, goc`); mặc định là các loại có trong `dung=`. Vd `dung=AC,BD; chon=doan` thì mọi đoạn đều chạm được, điểm và góc thì không.
+- `\nhac{goc:ABC}{lời}` khi chạm nhầm đối tượng đó (viết như `dung=`).
+- Vùng chạm: điểm là vòng tròn quanh điểm, đoạn/đường là dải dọc nét (bỏ hai đầu), góc là hình quạt quanh đỉnh (góc nhỏ nằm trên góc lớn). Hình càng thoáng càng dễ chạm: hai đường song song nên cách nhau ít nhất 2.5 khi hình rộng 6; góc dưới 20° khó chạm.
+- Trang Tóm tắt vẽ hình ở trạng thái làm xong (đối tượng đúng tô đỏ).
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.
