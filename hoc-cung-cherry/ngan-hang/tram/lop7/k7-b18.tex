@@ -1,0 +1,337 @@
+% =====================================================================
+% Toán 7 · Bài 18 (KNTT): Biểu đồ hình quạt tròn.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 4 trạm theo khung khung-tram/k7.md.
+% Chưa có câu cũ trên Supabase (chuong k7-b18): soạn mới.
+% CHƯA CÓ hình mẫu biểu đồ hình quạt tròn (đang làm): lúc này mọi câu cho số liệu bằng chữ
+%   hoặc bảng (array trong \[…\]), không phụ thuộc hình. Dòng "% HÌNH: …" ghi biểu đồ cần thêm
+%   khi có hình mẫu (loại, số liệu, chạm gì).
+% Số liệu tham số: tỉ lệ là bội của 5, tổng bốn phần đúng 100%; tổng số học sinh là bội của 20
+%   nên số học sinh của mỗi phần là số nguyên.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Mã bài: k7-b18 · phan: thong-ke
+% =====================================================================
+\chude{Biểu đồ hình quạt tròn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đọc biểu đồ hình quạt tròn}
+\muctieu{Đọc được tỉ lệ phần trăm của từng phần trên biểu đồ hình quạt tròn.}
+\yccd{Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph). Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được những dạng biểu diễn khác nhau cho một tập dữ liệu.}
+\cherry{Chào \ten!}
+% HÌNH: quạt tròn 4 phần "Phương tiện đến trường lớp 7A": Xe đạp 40%, Đi bộ 25%, Xe buýt 15%, Bố mẹ đưa 20%;
+%       chạm hình quạt "Đi bộ" (lamhinh: Chạm phần 25%!).
+\dinhnghia{Biểu đồ hình quạt tròn}{Biểu đồ hình quạt tròn biểu diễn các phần của một tổng thể: cả hình tròn biểu diễn $100\%$; mỗi hình quạt biểu diễn tỉ lệ phần trăm của một phần so với tổng thể. Tổng các tỉ lệ phần trăm của các phần bằng $100\%$.}
+\begin{thu}{Biểu đồ quạt tròn về phương tiện đến trường của lớp 7A: Xe đạp $40\%$, Đi bộ $25\%$, Xe buýt $15\%$, Bố mẹ đưa $20\%$. Tỉ lệ đi bộ?}
+\dung{$25\%$}{Đọc đúng hình quạt Đi bộ.}
+\sai{$40\%$}{Đó là phần Xe đạp.}
+\sai{$20\%$}{Đó là phần Bố mẹ đưa.}
+\end{thu}
+
+% HÌNH: quạt tròn 4 phần "Môn thể thao yêu thích": Bóng đá p1, Cầu lông p2, Bơi p3, Cờ vua p4 (%); chạm phần Cầu lông.
+\begin{ex}
+\vuasuc
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Biểu đồ hình quạt tròn biểu diễn môn thể thao yêu thích của học sinh lớp 7B: Bóng đá ${{p1}}\%$, Cầu lông ${{p2}}\%$, Bơi ${{p3}}\%$, Cờ vua ${{p4}}\%$. Tỉ lệ học sinh chọn Cầu lông là
+\choice{\True ${{p2}}\%$}{${{p1}}\%$ \sai{Đó là phần của môn nào?}}{${{p3}}\%$ \sai{Đó là phần của môn nào?}}{${{p4}}\%$ \sai{Đó là phần của môn nào?}}
+\loigiai{Hình quạt Cầu lông ghi ${{p2}}\%$.}
+\end{ex}
+
+% HÌNH: quạt tròn "Phương tiện đến trường": Xe đạp p1, Đi bộ p2, Xe buýt p3, Được đưa đón p4 (%); chạm phần Được đưa đón.
+\begin{ex}
+\vuasuc
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Biểu đồ hình quạt tròn biểu diễn phương tiện đến trường của học sinh khối 7: Xe đạp ${{p1}}\%$, Đi bộ ${{p2}}\%$, Xe buýt ${{p3}}\%$, Được đưa đón ${{p4}}\%$. Tỉ lệ học sinh được đưa đón là
+\choice{\True ${{p4}}\%$}{${{p2}}\%$ \sai{Đó là phần của phương tiện nào?}}{${{p3}}\%$ \sai{Đó là phần của phương tiện nào?}}{${{100 - p4}}\%$ \sai{Đó là tổng các phần còn lại.}}
+\loigiai{Hình quạt Được đưa đón ghi ${{p4}}\%$.}
+\end{ex}
+
+% HÌNH: quạt tròn như câu trên (thể thao lớp 7B); chạm hai phần Bóng đá và Bơi.
+\begin{exfb}
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Biểu đồ hình quạt tròn về môn thể thao yêu thích của lớp 7B: Bóng đá ${{p1}}\%$, Cầu lông ${{p2}}\%$, Bơi ${{p3}}\%$, Cờ vua ${{p4}}\%$. Hai môn Bóng đá và Bơi chiếm tất cả bao nhiêu phần trăm? (chỉ ghi số)
+\shortans{{{p1 + p3}}}
+\saithuong{{{p1}}}{Đó mới là một môn. Còn Bơi?}
+\saithuong{{{p1 + p2}}}{Cầu lông hay Bơi?}
+\loigiai{${{p1}}\%+{{p3}}\%={{p1 + p3}}\%$.}
+\end{exfb}
+
+% HÌNH: quạt tròn "Loại sách yêu thích": Truyện p1, Khoa học p2, Lịch sử p3, Thơ p4 (%).
+\begin{extf}
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Biểu đồ hình quạt tròn về loại sách yêu thích của lớp 7C: Truyện ${{p1}}\%$, Khoa học ${{p2}}\%$, Lịch sử ${{p3}}\%$, Thơ ${{p4}}\%$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Cả hình tròn biểu diễn $100\%$ số học sinh lớp 7C}{\True Phần Thơ chiếm ${{p4}}\%$}{Phần Lịch sử chiếm ${{p3 + 5}}\%$}{Tổng tỉ lệ của bốn phần là ${{p1 + p2 + p3}}\%$}
+\loigiai{Cả hình tròn là $100\%$, nên tổng bốn phần là $100\%$. Phần Lịch sử ghi ${{p3}}\%$, phần Thơ ghi ${{p4}}\%$.}
+\end{extf}
+
+% HÌNH: quạt tròn như câu Cầu lông (thể thao lớp 7B); chạm phần Bóng đá rồi Cầu lông.
+\begin{exfb}
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Biểu đồ hình quạt tròn về môn thể thao yêu thích của lớp 7B: Bóng đá ${{p1}}\%$, Cầu lông ${{p2}}\%$, Bơi ${{p3}}\%$, Cờ vua ${{p4}}\%$. Tỉ lệ chọn Bóng đá nhiều hơn tỉ lệ chọn Cầu lông bao nhiêu phần trăm? (chỉ ghi số)
+\shortans{{{p1 - p2}}}
+\saithuong{{{p1 + p2}}}{Đề hỏi nhiều hơn bao nhiêu: cộng hay trừ?}
+\loigiai{${{p1}}\%-{{p2}}\%={{p1 - p2}}\%$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính số lượng từ tỉ lệ phần trăm}
+\muctieu{Đổi tỉ lệ phần trăm của một phần thành số lượng.}
+\yccd{Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph). Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được những dạng biểu diễn khác nhau cho một tập dữ liệu.}
+\cherry{Lấy tổng nhân tỉ lệ.}
+% HÌNH: quạt tròn "Phương tiện đến trường lớp 7A, 40 học sinh": Xe đạp 40%, Đi bộ 25%, Xe buýt 15%, Bố mẹ đưa 20%.
+\quytac{Tính số lượng từ tỉ lệ phần trăm}{Số lượng của một phần $=$ tổng số $\times$ tỉ lệ phần trăm của phần đó.}
+\vidu{Lớp có $40$ học sinh, $25\%$ đi bộ. Có bao nhiêu bạn đi bộ?}{$40\cdot 25\%=40\cdot\dfrac{25}{100}=10$ (bạn).}
+\begin{thu}{Lớp 7A có $40$ học sinh, $40\%$ đi xe đạp. Số bạn đi xe đạp là}
+\dung{$16$}{$40\cdot\dfrac{40}{100}=16$.}
+\sai{$40$}{Đó là tỉ lệ, chưa phải số bạn.}
+\sai{$24$}{Đó là số bạn không đi xe đạp.}
+\end{thu}
+
+% HÌNH: quạt tròn "Món ăn sáng" N học sinh: Bánh mì p1, Xôi p2, Phở p3, Khác p4 (%).
+\begin{ex}
+\vuasuc
+%@ N = 20*ngaunhien(2, 6)
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: N != 100 && p4 != p1 && p4 != p2 && p4 != p3 && p1 != N - N*p1/100
+Khảo sát ${{N}}$ học sinh về món ăn sáng, biểu đồ hình quạt tròn cho: Bánh mì ${{p1}}\%$, Xôi ${{p2}}\%$, Phở ${{p3}}\%$, Món khác ${{p4}}\%$. Số học sinh chọn Bánh mì là
+\choice{\True ${{N*p1/100}}$}{${{p1}}$ \sai{Đó là tỉ lệ phần trăm, chưa phải số học sinh.}}{${{N - N*p1/100}}$ \sai{Đó là số học sinh không chọn Bánh mì.}}
+\loigiai{${{N}}\cdot\dfrac{{{p1}}}{100}={{N*p1/100}}$ (học sinh).}
+\end{ex}
+
+% HÌNH: quạt tròn như câu trên; chạm phần Phở.
+\begin{ex}
+\vuasuc
+%@ N = 20*ngaunhien(2, 6)
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: N != 100 && p4 != p1 && p4 != p2 && p4 != p3 && p3 != N - N*p3/100 && N*p3/100 != N*p2/100 && p3 != N*p2/100 && N*p2/100 != N - N*p3/100 && p3 != N*p3/100
+Khảo sát ${{N}}$ học sinh về món ăn sáng, biểu đồ hình quạt tròn cho: Bánh mì ${{p1}}\%$, Xôi ${{p2}}\%$, Phở ${{p3}}\%$, Món khác ${{p4}}\%$. Số học sinh chọn Phở là
+\choice{\True ${{N*p3/100}}$}{${{p3}}$ \sai{Đó là tỉ lệ phần trăm, chưa phải số học sinh.}}{${{N*p2/100}}$ \sai{Đó là số học sinh chọn món nào?}}{${{N - N*p3/100}}$ \sai{Đó là số học sinh không chọn Phở.}}
+\loigiai{${{N}}\cdot\dfrac{{{p3}}}{100}={{N*p3/100}}$ (học sinh).}
+\end{ex}
+
+% HÌNH: quạt tròn như câu Bánh mì; chạm hai phần Xôi, Phở.
+\begin{exfb}
+%@ N = 20*ngaunhien(2, 6)
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: N != 100 && p4 != p1 && p4 != p2 && p4 != p3
+Khảo sát ${{N}}$ học sinh về món ăn sáng: Bánh mì ${{p1}}\%$, Xôi ${{p2}}\%$, Phở ${{p3}}\%$, Món khác ${{p4}}\%$. Có tất cả bao nhiêu học sinh chọn Xôi hoặc Phở?
+\shortans{{{N*(p2 + p3)/100}}}
+\saithuong{{{p2 + p3}}}{Đó là tỉ lệ phần trăm, chưa phải số học sinh.}
+\loigiai{Xôi và Phở chiếm ${{p2}}\%+{{p3}}\%={{p2 + p3}}\%$. Số học sinh: ${{N}}\cdot\dfrac{{{p2 + p3}}}{100}={{N*(p2 + p3)/100}}$.}
+\end{exfb}
+
+% HÌNH: quạt tròn "Câu lạc bộ" N học sinh: Bóng đá p1, Cầu lông p2, Bơi p3, Cờ vua p4 (%).
+\begin{exfb}
+%@ N = 20*ngaunhien(2, 6)
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: N != 100 && p4 != p1 && p4 != p2 && p4 != p3
+Trường có ${{N}}$ học sinh tham gia câu lạc bộ thể thao. Biểu đồ hình quạt tròn cho: Bóng đá ${{p1}}\%$, Cầu lông ${{p2}}\%$, Bơi ${{p3}}\%$, Cờ vua ${{p4}}\%$. Câu lạc bộ Bóng đá nhiều hơn câu lạc bộ Cầu lông bao nhiêu học sinh?
+\shortans{{{N*(p1 - p2)/100}}}
+\saithuong{{{p1 - p2}}}{Đó là hiệu hai tỉ lệ phần trăm, chưa phải số học sinh.}
+\loigiai{Bóng đá: ${{N}}\cdot\dfrac{{{p1}}}{100}={{N*p1/100}}$; Cầu lông: ${{N}}\cdot\dfrac{{{p2}}}{100}={{N*p2/100}}$. Nhiều hơn ${{N*p1/100}}-{{N*p2/100}}={{N*(p1 - p2)/100}}$ học sinh.}
+\end{exfb}
+
+% HÌNH: quạt tròn như câu Bánh mì.
+\begin{extf}
+%@ N = 20*ngaunhien(2, 6)
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: N != 100 && p4 != p1 && p4 != p2 && p4 != p3
+Khảo sát ${{N}}$ học sinh về món ăn sáng: Bánh mì ${{p1}}\%$, Xôi ${{p2}}\%$, Phở ${{p3}}\%$, Món khác ${{p4}}\%$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Có ${{N*p2/100}}$ học sinh chọn Xôi}{Có ${{p3}}$ học sinh chọn Phở}{\True Tổng số học sinh của bốn phần là ${{N}}$}{Có ${{N*p1/100 + 2}}$ học sinh chọn Bánh mì}
+\loigiai{Xôi: ${{N}}\cdot\dfrac{{{p2}}}{100}={{N*p2/100}}$; Phở: ${{N*p3/100}}$; Bánh mì: ${{N*p1/100}}$; Món khác: ${{N*p4/100}}$. Tổng: ${{N}}$ học sinh.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Hoàn thiện biểu đồ hình quạt}
+\muctieu{Điền tỉ lệ phần trăm còn thiếu cho biểu đồ hình quạt tròn.}
+\yccd{Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ thống kê: biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph). Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được những dạng biểu diễn khác nhau cho một tập dữ liệu.}
+\cherry{Cả hình tròn là $100\%$.}
+% HÌNH: quạt tròn 4 phần cho sẵn, ghi 35%, 25%, 15%, phần thứ tư để trống "?"; học sinh chọn số điền vào.
+\quytac{Điền số liệu còn thiếu}{Tỉ lệ của phần còn thiếu $=100\%-$ tổng tỉ lệ các phần đã biết. \\ Tỉ lệ phần trăm của một phần $=\dfrac{\text{số lượng của phần đó}}{\text{tổng số}}\cdot 100\%$.}
+\begin{thu}{Biểu đồ có bốn phần: $35\%$, $25\%$, $15\%$ và một phần chưa ghi. Phần đó là}
+\dung{$25\%$}{$100\%-75\%$.}
+\sai{$75\%$}{Đó là tổng ba phần đã biết.}
+\sai{$15\%$}{Cộng ba phần đã biết rồi lấy $100\%$ trừ đi.}
+\end{thu}
+
+% HÌNH: quạt tròn "Môn học yêu thích": Toán p1, Ngữ văn p2, Tiếng Anh p3, Khoa học "?" ; điền phần còn thiếu.
+\begin{ex}
+\vuasuc
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Biểu đồ hình quạt tròn về môn học yêu thích có bốn phần: Toán ${{p1}}\%$, Ngữ văn ${{p2}}\%$, Tiếng Anh ${{p3}}\%$, Khoa học chưa ghi. Tỉ lệ của phần Khoa học là
+\choice{\True ${{p4}}\%$}{${{p1 + p2 + p3}}\%$ \sai{Đó là tổng ba phần đã biết.}}{${{p4 + 10}}\%$ \sai{Cộng lại bốn phần xem có bằng $100\%$ không.}}
+\loigiai{$100\%-({{p1}}\%+{{p2}}\%+{{p3}}\%)=100\%-{{p1 + p2 + p3}}\%={{p4}}\%$.}
+\end{ex}
+
+% HÌNH: quạt tròn 3 phần (Chó, Mèo, Cá) để trống, kèm bảng số liệu; điền tỉ lệ phần Mèo.
+\begin{exfb}
+%@ N = chon(20, 25, 50)
+%@ a = ngaunhien(2, 12)
+%@ b = ngaunhien(2, 12)
+%@ c = N - a - b
+%@ dieukien: c >= 2 && a != b && b != c && a != c
+Kết quả hỏi ${{N}}$ bạn về con vật nuôi yêu thích:
+\[\begin{array}{|l|c|c|c|}\hline \text{Con vật} & \text{Chó} & \text{Mèo} & \text{Cá}\\ \hline \text{Số bạn} & {{a}} & {{b}} & {{c}}\\ \hline \end{array}\]
+Phần Mèo trên biểu đồ hình quạt tròn chiếm bao nhiêu phần trăm? (chỉ ghi số)
+\shortans{{{100*b/N}}}
+\saithuong{{{b}}}{Đó là số bạn. Tỉ lệ so với ${{N}}$ bạn là bao nhiêu phần trăm?}
+\loigiai{$\dfrac{{{b}}}{{{N}}}\cdot 100\%={{100*b/N}}\%$.}
+\end{exfb}
+
+% HÌNH: quạt tròn "Phương tiện" N học sinh: Xe đạp p1, Đi bộ p2, Xe buýt p3, Được đưa đón để trống.
+\begin{exfb}
+%@ N = 20*ngaunhien(2, 6)
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: N != 100 && p4 != p1 && p4 != p2 && p4 != p3
+Khối 7 có ${{N}}$ học sinh. Biểu đồ hình quạt tròn về phương tiện đến trường ghi: Xe đạp ${{p1}}\%$, Đi bộ ${{p2}}\%$, Xe buýt ${{p3}}\%$; phần Được đưa đón chưa ghi. Có bao nhiêu học sinh được đưa đón?
+\shortans{{{N*p4/100}}}
+\saithuong{{{p4}}}{Đó là tỉ lệ phần trăm, chưa phải số học sinh.}
+\saithuong{{{N*(p1 + p2 + p3)/100}}}{Đó là số học sinh của ba phần đã biết.}
+\loigiai{Phần Được đưa đón: $100\%-{{p1 + p2 + p3}}\%={{p4}}\%$. Số học sinh: ${{N}}\cdot\dfrac{{{p4}}}{100}={{N*p4/100}}$.}
+\end{exfb}
+
+% HÌNH: quạt tròn 3 phần (Đỏ, Xanh, Vàng) để trống, kèm bảng số liệu.
+\begin{extf}
+%@ N = chon(20, 25, 50)
+%@ a = ngaunhien(2, 12)
+%@ b = ngaunhien(2, 12)
+%@ c = N - a - b
+%@ dieukien: c >= 2 && a != b && b != c && a != c
+Kết quả hỏi ${{N}}$ bạn về màu yêu thích:
+\[\begin{array}{|l|c|c|c|}\hline \text{Màu} & \text{Đỏ} & \text{Xanh} & \text{Vàng}\\ \hline \text{Số bạn} & {{a}} & {{b}} & {{c}}\\ \hline \end{array}\]
+Biểu diễn bằng biểu đồ hình quạt tròn. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Phần Đỏ chiếm ${{100*a/N}}\%$}{Phần Xanh chiếm ${{b}}\%$}{\True Tổng tỉ lệ ba phần là $100\%$}{Phần Vàng chiếm ${{100*c/N + 5}}\%$}
+\loigiai{Đỏ: ${{100*a/N}}\%$; Xanh: $\dfrac{{{b}}}{{{N}}}\cdot 100\%={{100*b/N}}\%$; Vàng: ${{100*c/N}}\%$. Tổng $100\%$.}
+\end{extf}
+
+% HÌNH: quạt tròn 4 phần để trống; chọn bộ số điền đúng.
+\begin{ex}
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3
+Bộ tỉ lệ nào ghi được lên một biểu đồ hình quạt tròn có bốn phần (của cùng một tổng thể)?
+\choice{\True ${{p1}}\%$; ${{p2}}\%$; ${{p3}}\%$; ${{p4}}\%$}{${{p1}}\%$; ${{p2}}\%$; ${{p3}}\%$; ${{p4 + 5}}\%$ \sai{Cộng bốn tỉ lệ lại xem.}}{${{p1}}\%$; ${{p2}}\%$; ${{p3}}\%$; ${{p4 - 5}}\%$ \sai{Cộng bốn tỉ lệ lại xem.}}
+\loigiai{Tổng các phần phải bằng $100\%$: ${{p1}}+{{p2}}+{{p3}}+{{p4}}=100$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rút ra nhận xét từ biểu đồ}
+\muctieu{So sánh các phần trên biểu đồ hình quạt tròn, tìm phần lớn nhất, nhỏ nhất.}
+\yccd{Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được ở dạng: biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Nhận biết được mối liên hệ giữa thống kê với những kiến thức trong các môn học khác trong Chương trình lớp 7 (ví dụ: Lịch sử và Địa lí lớp 7, Khoa học tự nhiên lớp 7,...) và trong thực tiễn (ví dụ: môi trường, y học, tài chính,...).}
+\cherry{Quạt to nhất là phần nhiều nhất.}
+% HÌNH: quạt tròn "Hoạt động cuối tuần": Đọc sách 45%, Thể thao 30%, Xem phim 15%, Khác 10%; chạm hình quạt lớn nhất.
+\luuy{Hình quạt càng lớn thì tỉ lệ phần trăm càng lớn. So sánh các phần bằng cách so sánh tỉ lệ phần trăm. Phần chiếm hơn $50\%$ là nhiều hơn tất cả các phần còn lại cộng lại.}
+\begin{thu}{Hoạt động cuối tuần: Đọc sách $45\%$, Thể thao $30\%$, Xem phim $15\%$, Khác $10\%$. Hoạt động được chọn nhiều nhất?}
+\dung{Đọc sách}{$45\%$ là lớn nhất.}
+\sai{Thể thao}{So $30\%$ với các phần khác xem.}
+\sai{Xem phim}{So $15\%$ với các phần khác xem.}
+\end{thu}
+
+% HÌNH: quạt tròn "Hoạt động cuối tuần": Thể thao q, Đọc sách p1 (lớn nhất), Xem phim p3, Khác p4; chạm quạt lớn nhất.
+\begin{ex}
+\vuasuc
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3 && p4 < p1
+Biểu đồ hình quạt tròn về hoạt động cuối tuần của lớp 7D: Thể thao ${{p2}}\%$, Đọc sách ${{p1}}\%$, Xem phim ${{p3}}\%$, Khác ${{p4}}\%$. Hoạt động được chọn nhiều nhất là
+\choice{\True Đọc sách}{Thể thao \sai{So ${{p2}}\%$ với các phần khác xem.}}{Xem phim \sai{So ${{p3}}\%$ với các phần khác xem.}}{Khác \sai{So ${{p4}}\%$ với các phần khác xem.}}
+\loigiai{${{p1}}\%$ là tỉ lệ lớn nhất nên Đọc sách được chọn nhiều nhất.}
+\end{ex}
+
+% HÌNH: quạt tròn "Đồ uống yêu thích": Trà sữa p1, Nước cam p2, Sữa p4, Nước lọc p3 (nhỏ nhất); chạm quạt nhỏ nhất.
+\begin{ex}
+\vuasuc
+%@ p1 = 5*ngaunhien(7, 9)
+%@ p2 = 5*ngaunhien(4, 6)
+%@ p3 = 5*ngaunhien(2, 3)
+%@ p4 = 100 - p1 - p2 - p3
+%@ dieukien: p4 != p1 && p4 != p2 && p4 != p3 && p4 > p3
+Biểu đồ hình quạt tròn về đồ uống yêu thích: Trà sữa ${{p1}}\%$, Nước lọc ${{p3}}\%$, Nước cam ${{p2}}\%$, Sữa ${{p4}}\%$. Đồ uống được chọn ít nhất là
+\choice{\True Nước lọc}{Sữa \sai{So ${{p4}}\%$ với các phần khác xem.}}{Nước cam \sai{So ${{p2}}\%$ với các phần khác xem.}}{Trà sữa \sai{Đó là phần lớn hay nhỏ?}}
+\loigiai{${{p3}}\%$ là tỉ lệ nhỏ nhất nên Nước lọc được chọn ít nhất.}
+\end{ex}
+
+% HÌNH: quạt tròn 4 phần: Bóng đá M, Cầu lông q1, Bơi q2, Cờ vua m (nhỏ nhất); chạm quạt lớn nhất rồi nhỏ nhất.
+\begin{exfb}
+%@ m = ngaunhien(2, 4)
+%@ k = ngaunhien(2, 4)
+%@ q1 = 5*ngaunhien(3, 11)
+%@ mn = 5*m
+%@ mx = 5*m*k
+%@ q2 = 100 - mn - mx - q1
+%@ dieukien: q1 > mn && q1 < mx && q2 > mn && q2 < mx && q1 != q2
+Biểu đồ hình quạt tròn về môn thể thao yêu thích: Bóng đá ${{mx}}\%$, Cầu lông ${{q1}}\%$, Bơi ${{q2}}\%$, Cờ vua ${{mn}}\%$. Phần lớn nhất gấp mấy lần phần nhỏ nhất?
+\shortans{{{k}}}
+\saithuong{{{mx - mn}}}{Đề hỏi gấp mấy lần: chia hay trừ?}
+\loigiai{Phần lớn nhất ${{mx}}\%$ (Bóng đá), nhỏ nhất ${{mn}}\%$ (Cờ vua): ${{mx}}:{{mn}}={{k}}$ (lần).}
+\end{exfb}
+
+% HÌNH: quạt tròn 3 phần: Đi bộ p1 (hơn nửa hình tròn), Xe đạp p2, Xe buýt p3.
+\begin{extf}
+%@ p1 = 5*ngaunhien(11, 13)
+%@ p2 = 5*ngaunhien(3, 5)
+%@ p3 = 100 - p1 - p2
+%@ dieukien: p2 != p3
+Biểu đồ hình quạt tròn về cách đến trường của một lớp: Đi bộ ${{p1}}\%$, Xe đạp ${{p2}}\%$, Xe buýt ${{p3}}\%$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Hơn một nửa số bạn đi bộ}{\True Số bạn đi bộ nhiều hơn số bạn đi xe đạp và xe buýt cộng lại}{Hơn một nửa số bạn đi xe đạp}{Số bạn đi xe đạp bằng số bạn đi xe buýt}
+\loigiai{Đi bộ ${{p1}}\%>50\%$ nên nhiều hơn hai phần còn lại cộng lại (${{p2 + p3}}\%$). Xe đạp ${{p2}}\%$ khác Xe buýt ${{p3}}\%$.}
+\end{extf}
+
+% HÌNH: quạt tròn 4 phần, một phần đúng một phần tư hình tròn (vuông góc ở tâm).
+\begin{ex}
+%@ b = 5*ngaunhien(7, 9)
+%@ c = 5*ngaunhien(2, 4)
+%@ d = 75 - b - c
+%@ dieukien: d != 25 && d != c && d > 0
+Biểu đồ hình quạt tròn về loại quả yêu thích: Xoài ${{b}}\%$, Cam ${{c}}\%$, Chuối $25\%$, Ổi ${{d}}\%$. Loại quả nào được đúng một phần tư số bạn chọn?
+\choice{\True Chuối}{Xoài \sai{Một phần tư là bao nhiêu phần trăm?}}{Cam \sai{Một phần tư là bao nhiêu phần trăm?}}{Ổi \sai{Một phần tư là bao nhiêu phần trăm?}}
+\loigiai{Một phần tư là $\dfrac{1}{4}=25\%$: đó là phần Chuối.}
+\end{ex}
+\end{tram}

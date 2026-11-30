@@ -1,0 +1,331 @@
+% =====================================================================
+% Toán 7 · Bài 14 (KNTT): Trường hợp bằng nhau thứ hai và thứ ba của tam giác.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 5 trạm theo khung khung-tram/k7.md.
+% Hình: \hinhmau{hinh-hoc}. Hai tam giác ABC: B(0,0), C(4,0), A(1,2.5) và DEF là ảnh tịnh tiến
+%   (E(0,-4), F(4,-4), D(1,-1.5)) nên bằng nhau thật. Trạm 5: A(0,0), C(5,0), B(1.5,2), D(1.5,-2)
+%   có AB = AD và góc BAC = góc DAC thật.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy ý từ bài cũ trên Supabase (chuong k7-b14), bỏ "quan sát hình vẽ".
+% Mã bài: k7-b14 · phan: hinh-hoc
+% =====================================================================
+\chude{Trường hợp bằng nhau thứ hai và thứ ba của tam giác}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra góc xen giữa hai cạnh}
+\muctieu{Chỉ ra góc tạo bởi hai cạnh đã cho của tam giác.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Chào \ten!}
+% Hình: tam giác ABC. Chạm góc xen giữa BA và BC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(5,0),A(1.5,3); doan=AB,BC,CA; goc=BAC:0,ABC:0,ACB:0; thao=chon; dung=goc:ABC; chon=goc}}
+\lamhinh{Chạm góc xen giữa $BA$ và $BC$!}{Chuẩn! Hai cạnh cùng đi ra từ $B$.}{Hai cạnh gặp nhau ở đỉnh nào?}
+\nhac{goc:BAC}{Góc này tạo bởi $AB$ và $AC$!}
+\nhac{goc:ACB}{Góc này tạo bởi $CA$ và $CB$!}
+\dinhnghia{Góc xen giữa hai cạnh}{Trong tam giác $ABC$, $\widehat{B}$ là góc xen giữa hai cạnh $BA$ và $BC$: đỉnh của góc là đỉnh chung của hai cạnh đó.}
+\begin{thu}{Trong $\triangle ABC$, góc xen giữa $AB$ và $AC$ là}
+\dung{$\widehat{A}$}{$A$ là đỉnh chung của $AB$, $AC$.}
+\sai{$\widehat{B}$}{$AC$ có đi qua $B$ không?}
+\sai{$\widehat{C}$}{$AB$ có đi qua $C$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Tam giác $MNP$ có $NM={{a}}$ cm, $NP={{b}}$ cm. Góc xen giữa hai cạnh $NM$ và $NP$ là
+\choice{\True $\widehat{N}$}{$\widehat{M}$ \sai{$NP$ có đi qua $M$ không?}}{$\widehat{P}$ \sai{$NM$ có đi qua $P$ không?}}
+\loigiai{$N$ là đỉnh chung của $NM$ và $NP$ nên góc xen giữa là $\widehat{N}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Tam giác $DEF$ có $DE={{a}}$ cm, $EF={{b}}$ cm. Góc xen giữa hai cạnh này là
+\choice{\True $\widehat{E}$}{$\widehat{D}$ \sai{$EF$ có đi qua $D$ không?}}{$\widehat{F}$ \sai{$DE$ có đi qua $F$ không?}}
+\loigiai{$E$ là đỉnh chung của $DE$ và $EF$ nên góc xen giữa là $\widehat{E}$.}
+\end{ex}
+
+\begin{ex}
+%@ x = ngaunhien(35, 80)
+Tam giác $ABC$ có $\widehat{C}={{x}}^\circ$. $\widehat{C}$ là góc xen giữa hai cạnh nào?
+\choice{\True $CA$ và $CB$}{$AB$ và $AC$ \sai{Hai cạnh này gặp nhau ở đỉnh nào?}}{$AB$ và $BC$ \sai{Hai cạnh này gặp nhau ở đỉnh nào?}}
+\loigiai{Hai cạnh đi ra từ đỉnh $C$ là $CA$ và $CB$; góc xen giữa chúng là $\widehat{C}$.}
+\end{ex}
+
+\begin{extf}
+Cho tam giác $PQR$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{Q}$ là góc xen giữa $QP$ và $QR$}{$\widehat{P}$ là góc xen giữa $PQ$ và $QR$}{\True $\widehat{R}$ là góc xen giữa $RP$ và $RQ$}{Góc xen giữa $PQ$ và $PR$ là $\widehat{R}$}
+\loigiai{Góc xen giữa hai cạnh có đỉnh là đỉnh chung của hai cạnh: $QP$, $QR$ chung $Q$; $RP$, $RQ$ chung $R$; $PQ$, $PR$ chung $P$. $PQ$ và $QR$ chung $Q$, không phải $P$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Tam giác $ABC$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CA={{c}}$ cm. Góc xen giữa hai cạnh dài ${{a}}$ cm và ${{c}}$ cm là
+\choice{\True $\widehat{A}$}{$\widehat{B}$ \sai{Cạnh dài ${{c}}$ cm là cạnh nào? Nó có đi qua $B$ không?}}{$\widehat{C}$ \sai{Cạnh dài ${{a}}$ cm là cạnh nào? Nó có đi qua $C$ không?}}
+\loigiai{Cạnh dài ${{a}}$ cm là $AB$, cạnh dài ${{c}}$ cm là $CA$; đỉnh chung là $A$ nên góc xen giữa là $\widehat{A}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng trường hợp c.g.c}
+\muctieu{Kiểm tra đủ hai cạnh và góc xen giữa để kết luận hai tam giác bằng nhau.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Hai cặp cạnh đã có. Còn góc nào?}
+% Hình: AB = DE (1 gạch), AC = DF (2 gạch). Chạm cặp góc xen giữa: góc A và góc D.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(4,0),A(1,2.5),E(0,-4),F(4,-4),D(1,-1.5); doan=AB,BC,CA,DE,EF,FD; canh=AB:1,DE:1,AC:2,DF:2; goc=BAC:0,ABC:0,ACB:0,EDF:0,DEF:0,DFE:0; thao=chon; dung=goc:BAC,goc:EDF; chon=goc}}
+\lamhinh{Chạm cặp góc cần bằng nhau để dùng c.g.c!}{Chuẩn! Góc xen giữa hai cạnh có gạch.}{Góc nào nằm giữa cạnh 1 gạch và 2 gạch?}
+\nhac{goc:ABC}{Góc $B$ không nằm giữa hai cạnh có gạch!}
+\nhac{goc:ACB}{Góc $C$ không nằm giữa hai cạnh có gạch!}
+\nhac{goc:DEF}{Góc $E$ không nằm giữa hai cạnh có gạch!}
+\nhac{goc:DFE}{Góc $F$ không nằm giữa hai cạnh có gạch!}
+\tinhchat{Trường hợp cạnh – góc – cạnh (c.g.c)}{Nếu hai cạnh và góc xen giữa của tam giác này lần lượt bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác đó bằng nhau.}
+\begin{thu}{$AB=DE$, $AC=DF$. Thêm điều kiện nào để có c.g.c?}
+\dung{$\widehat{A}=\widehat{D}$}{Góc xen giữa $AB$, $AC$ là $\widehat{A}$.}
+\sai{$\widehat{B}=\widehat{E}$}{$\widehat{B}$ có xen giữa $AB$ và $AC$ không?}
+\sai{$\widehat{C}=\widehat{F}$}{$\widehat{C}$ có xen giữa $AB$ và $AC$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hai tam giác $MNP$, $HIK$ có $MN=HI={{a}}$ cm, $MP=HK={{b}}$ cm. Thêm điều kiện nào để $\triangle MNP=\triangle HIK$ (c.g.c)?
+\choice{\True $\widehat{M}=\widehat{H}$}{$\widehat{N}=\widehat{I}$ \sai{$\widehat{N}$ có xen giữa $MN$ và $MP$ không?}}{$\widehat{P}=\widehat{K}$ \sai{$\widehat{P}$ có xen giữa $MN$ và $MP$ không?}}
+\loigiai{Góc xen giữa $MN$, $MP$ là $\widehat{M}$; giữa $HI$, $HK$ là $\widehat{H}$. Cần $\widehat{M}=\widehat{H}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hai tam giác $ABC$, $DEF$ có $BA=ED={{a}}$ cm, $BC=EF={{b}}$ cm. Thêm điều kiện nào để $\triangle ABC=\triangle DEF$ (c.g.c)?
+\choice{\True $\widehat{B}=\widehat{E}$}{$\widehat{A}=\widehat{D}$ \sai{$\widehat{A}$ có xen giữa $BA$ và $BC$ không?}}{$\widehat{C}=\widehat{F}$ \sai{$\widehat{C}$ có xen giữa $BA$ và $BC$ không?}}{$AC=DF$ \sai{Thêm một cặp cạnh thì là trường hợp nào?}}
+\loigiai{Góc xen giữa $BA$, $BC$ là $\widehat{B}$; giữa $ED$, $EF$ là $\widehat{E}$. Cần $\widehat{B}=\widehat{E}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(3, 8)
+%@ x = ngaunhien(30, 75)
+%@ dieukien: a != b
+Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $BC=EF={{b}}$ cm, $\widehat{A}=\widehat{D}={{x}}^\circ$. Bạn Phong nói: "$\triangle ABC=\triangle DEF$ (c.g.c)". Nhận xét nào đúng?
+\choice{\True Chưa kết luận được theo c.g.c vì $\widehat{A}$ không xen giữa $AB$ và $BC$}{Phong đúng \sai{Góc xen giữa $AB$ và $BC$ là góc nào?}}{Hai tam giác bằng nhau theo c.c.c \sai{Đã có mấy cặp cạnh bằng nhau?}}
+\loigiai{Góc xen giữa $AB$ và $BC$ là $\widehat{B}$, không phải $\widehat{A}$. Dữ kiện chưa đúng dạng c.g.c.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 11)
+%@ b = ngaunhien(5, 12)
+%@ dieukien: a != b
+Hai đoạn thẳng $AB$ và $CD$ cắt nhau tại $O$ là trung điểm của mỗi đoạn. Biết $AC={{a}}$ cm, $AD={{b}}$ cm. Tính độ dài $BD$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{b}}}{$\triangle OAC$ bằng tam giác nào? $BD$ tương ứng với cạnh nào?}
+\loigiai{Xét $\triangle OAC$ và $\triangle OBD$: $OA=OB$, $\widehat{AOC}=\widehat{BOD}$ (đối đỉnh), $OC=OD$. Do đó $\triangle OAC=\triangle OBD$ (c.g.c), suy ra $BD=AC={{a}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(100, 150)
+Tia $Oz$ là tia phân giác của $\widehat{xOy}$. Lấy $A\in Ox$, $B\in Oy$ với $OA=OB$, lấy $M\in Oz$ ($M\ne O$). Biết $MA={{a}}$ cm, $\widehat{OAM}={{x}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle OAM=\triangle OBM$ (c.g.c)}{\True $MB={{a}}$ cm}{$\widehat{OBM}={{180 - x}}^\circ$}{$\triangle OAM=\triangle OBM$ (c.c.c)}
+\loigiai{$OA=OB$, $\widehat{AOM}=\widehat{BOM}$ ($Oz$ là tia phân giác), $OM$ là cạnh chung nên $\triangle OAM=\triangle OBM$ (c.g.c). Suy ra $MB=MA={{a}}$ cm, $\widehat{OBM}=\widehat{OAM}={{x}}^\circ$. Chưa biết $MA=MB$ từ trước nên không dùng c.c.c được.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra cạnh và hai góc kề}
+\muctieu{Chỉ ra hai góc kề với một cạnh của tam giác.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Hai góc ở hai đầu cạnh.}
+% Hình: tam giác ABC. Chạm hai góc kề cạnh BC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(5,0),A(1.5,3); doan=AB,BC,CA; goc=BAC:0,ABC:0,ACB:0; thao=chon; dung=goc:ABC,goc:ACB; chon=goc}}
+\lamhinh{Chạm hai góc kề cạnh $BC$!}{Chuẩn! $\widehat{B}$ và $\widehat{C}$.}{Hai đầu của cạnh $BC$ là đỉnh nào?}
+\nhac{goc:BAC}{$A$ không phải đầu mút của $BC$!}
+\dinhnghia{Hai góc kề một cạnh}{Trong tam giác $ABC$, hai góc kề cạnh $BC$ là $\widehat{B}$ và $\widehat{C}$: đỉnh của hai góc là hai đầu mút của cạnh $BC$.}
+\begin{thu}{Trong $\triangle ABC$, hai góc kề cạnh $AB$ là}
+\dung{$\widehat{A}$ và $\widehat{B}$}{$A$, $B$ là hai đầu mút của $AB$.}
+\sai{$\widehat{A}$ và $\widehat{C}$}{$C$ có phải đầu mút của $AB$ không?}
+\sai{$\widehat{B}$ và $\widehat{C}$}{$C$ có phải đầu mút của $AB$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $MNP$ có $NP={{a}}$ cm. Hai góc kề cạnh $NP$ là
+\choice{\True $\widehat{N}$ và $\widehat{P}$}{$\widehat{M}$ và $\widehat{N}$ \sai{$M$ có phải đầu mút của $NP$ không?}}{$\widehat{M}$ và $\widehat{P}$ \sai{$M$ có phải đầu mút của $NP$ không?}}
+\loigiai{Hai đầu mút của $NP$ là $N$, $P$ nên hai góc kề cạnh $NP$ là $\widehat{N}$, $\widehat{P}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ x = ngaunhien(35, 75)
+%@ y = ngaunhien(30, 70)
+%@ dieukien: x != y
+Tam giác $DEF$ có $\widehat{D}={{x}}^\circ$, $\widehat{F}={{y}}^\circ$. Hai góc này cùng kề cạnh nào?
+\choice{\True $DF$}{$DE$ \sai{$DE$ có đầu mút $F$ không?}}{$EF$ \sai{$EF$ có đầu mút $D$ không?}}
+\loigiai{Cạnh có hai đầu mút $D$ và $F$ là $DF$.}
+\end{ex}
+
+\begin{ex}
+%@ x = ngaunhien(35, 75)
+%@ y = ngaunhien(30, 70)
+%@ dieukien: x != y
+Tam giác $ABC$ có $\widehat{B}={{x}}^\circ$, $\widehat{C}={{y}}^\circ$. Cạnh kề với cả hai góc này là
+\choice{\True $BC$}{$AB$ \sai{$AB$ có đầu mút $C$ không?}}{$AC$ \sai{$AC$ có đầu mút $B$ không?}}
+\loigiai{Cạnh có hai đầu mút $B$ và $C$ là $BC$.}
+\end{ex}
+
+\begin{extf}
+Cho tam giác $ABC$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{A}$ và $\widehat{B}$ là hai góc kề cạnh $AB$}{$\widehat{A}$ là góc kề cạnh $BC$}{\True $\widehat{C}$ là góc kề cạnh $AC$}{Hai góc kề cạnh $BC$ là $\widehat{A}$ và $\widehat{C}$}
+\loigiai{Góc kề một cạnh có đỉnh là đầu mút của cạnh đó. $A$ không là đầu mút của $BC$; hai góc kề $BC$ là $\widehat{B}$, $\widehat{C}$.}
+\end{extf}
+
+\begin{exfb}
+%@ x = ngaunhien(35, 75)
+%@ y = ngaunhien(30, 70)
+%@ dieukien: x != y && x + y != 90
+Hai góc kề cạnh $BC$ của tam giác $ABC$ có số đo ${{x}}^\circ$ và ${{y}}^\circ$. Tính số đo $\widehat{A}$ (đơn vị: độ).
+\shortans{{{180 - x - y}}}
+\saithuong{{{x + y}}}{Đó là tổng hai góc kề $BC$. Tổng ba góc là bao nhiêu?}
+\loigiai{Hai góc kề $BC$ là $\widehat{B}$, $\widehat{C}$. $\widehat{A}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng trường hợp g.c.g}
+\muctieu{Kiểm tra đủ một cạnh và hai góc kề để kết luận hai tam giác bằng nhau.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Một cạnh, một góc kề rồi. Góc kề nữa?}
+% Hình: BC = EF (1 gạch), góc B = góc E (1 cung). Chạm cặp góc C, F.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(4,0),A(1,2.5),E(0,-4),F(4,-4),D(1,-1.5); doan=AB,BC,CA,DE,EF,FD; canh=BC:1,EF:1; goc=ABC:1,DEF:1,BAC:0,ACB:0,EDF:0,DFE:0; thao=chon; dung=goc:ACB,goc:DFE; chon=goc}}
+\lamhinh{Chạm cặp góc cần bằng nhau để dùng g.c.g!}{Chuẩn! Hai góc kề cạnh có gạch.}{Góc kề cạnh có gạch, ở đầu kia.}
+\nhac{goc:BAC}{$A$ không là đầu mút của $BC$!}
+\nhac{goc:EDF}{$D$ không là đầu mút của $EF$!}
+\tinhchat{Trường hợp góc – cạnh – góc (g.c.g)}{Nếu một cạnh và hai góc kề của tam giác này lần lượt bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác đó bằng nhau.}
+\begin{thu}{$BC=EF$, $\widehat{B}=\widehat{E}$. Thêm điều kiện nào để có g.c.g?}
+\dung{$\widehat{C}=\widehat{F}$}{Góc kề $BC$ còn lại là $\widehat{C}$.}
+\sai{$\widehat{A}=\widehat{D}$}{$\widehat{A}$ có kề cạnh $BC$ không?}
+\sai{$AB=DE$}{Thêm một cạnh thì là trường hợp nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(35, 75)
+Hai tam giác $MNP$, $HIK$ có $NP=IK={{a}}$ cm, $\widehat{N}=\widehat{I}={{x}}^\circ$. Thêm điều kiện nào để $\triangle MNP=\triangle HIK$ (g.c.g)?
+\choice{\True $\widehat{P}=\widehat{K}$}{$\widehat{M}=\widehat{H}$ \sai{$\widehat{M}$ có kề cạnh $NP$ không?}}{$MN=HI$ \sai{Thêm một cạnh thì là trường hợp nào?}}
+\loigiai{Hai góc kề $NP$ là $\widehat{N}$, $\widehat{P}$; kề $IK$ là $\widehat{I}$, $\widehat{K}$. Đã có $\widehat{N}=\widehat{I}$, cần thêm $\widehat{P}=\widehat{K}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(35, 75)
+Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $\widehat{A}=\widehat{D}={{x}}^\circ$. Thêm điều kiện nào để $\triangle ABC=\triangle DEF$ (g.c.g)?
+\choice{\True $\widehat{B}=\widehat{E}$}{$\widehat{C}=\widehat{F}$ \sai{$\widehat{C}$ có kề cạnh $AB$ không?}}{$AC=DF$ \sai{Thêm một cạnh thì là trường hợp nào?}}
+\loigiai{Hai góc kề $AB$ là $\widehat{A}$, $\widehat{B}$. Đã có $\widehat{A}=\widehat{D}$, cần thêm $\widehat{B}=\widehat{E}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(40, 70)
+%@ y = ngaunhien(45, 75)
+%@ dieukien: x != y && x + y != 90 && 180 - x - y != x && 180 - x - y != y
+Hai tam giác $ABC$, $DEF$ có $BC=EF={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $\widehat{A}=\widehat{D}={{y}}^\circ$. Khẳng định nào đúng?
+\choice{\True $\triangle ABC=\triangle DEF$ (g.c.g) vì $\widehat{C}=\widehat{F}={{180 - x - y}}^\circ$}{Không kết luận được vì $\widehat{A}$ không kề $BC$ \sai{Biết hai góc thì tính được góc thứ ba không?}}{$\triangle ABC=\triangle DEF$ (c.g.c) \sai{Có mấy cặp cạnh bằng nhau?}}
+\loigiai{$\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ=\widehat{F}$. Có $BC=EF$ và hai góc kề $\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$ nên $\triangle ABC=\triangle DEF$ (g.c.g).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 10)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: b < a
+Tia $Oz$ là tia phân giác của góc nhọn $xOy$. Đường thẳng vuông góc với $Oz$ tại $M$ ($M\in Oz$, $M\ne O$) cắt $Ox$ tại $A$, cắt $Oy$ tại $B$. Biết $OA={{a}}$ cm, $MA={{b}}$ cm. Tính độ dài $OB$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{b}}}{$OB$ tương ứng với cạnh nào của $\triangle OMA$?}
+\loigiai{Xét $\triangle OMA$ và $\triangle OMB$: $\widehat{AOM}=\widehat{BOM}$, $OM$ là cạnh chung, $\widehat{OMA}=\widehat{OMB}=90^\circ$. Do đó $\triangle OMA=\triangle OMB$ (g.c.g), suy ra $OB=OA={{a}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(40, 70)
+%@ y = ngaunhien(35, 65)
+%@ dieukien: x != y
+Hai tam giác $ABC$, $DEF$ có $BC=EF={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $\widehat{C}=\widehat{F}={{y}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle ABC=\triangle DEF$ (g.c.g)}{\True $AB=DE$}{\True $\widehat{D}={{180 - x - y}}^\circ$}{$\triangle ABC=\triangle DEF$ (c.g.c)}
+\loigiai{$BC=EF$ và hai góc kề bằng nhau nên $\triangle ABC=\triangle DEF$ (g.c.g). Suy ra $AB=DE$, $\widehat{D}=\widehat{A}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$. Chỉ có một cặp cạnh nên không phải c.g.c.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn đúng trường hợp bằng nhau}
+\muctieu{Chọn c.c.c, c.g.c hay g.c.g theo dữ kiện và trình bày lời giải.}
+\yccd{Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\cherry{Đếm cạnh, đếm góc, rồi chọn.}
+% Hình: AB = AD (1 gạch), góc BAC = góc DAC (1 cung). Chạm cạnh còn thiếu cho c.g.c: AC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),C(5,0),B(1.5,2),D(1.5,-2); doan=AB,BC,AD,DC,AC; canh=AB:1,AD:1; goc=BAC:1,DAC:1; thao=chon; dung=AC; chon=doan}}
+\lamhinh{Chạm cạnh để có c.g.c!}{Chuẩn! $AC$ là cạnh chung.}{Góc $A$ xen giữa $AB$ và cạnh nào?}
+\nhac{BC}{Chưa biết $BC=DC$ mà!}
+\nhac{DC}{Chưa biết $BC=DC$ mà!}
+\quytac{Chọn trường hợp bằng nhau}{Ba cặp cạnh bằng nhau: c.c.c. \\ Hai cặp cạnh và cặp góc xen giữa bằng nhau: c.g.c. \\ Một cặp cạnh và hai cặp góc kề cạnh ấy bằng nhau: g.c.g.}
+\vidu{$AB=AD$, $\widehat{BAC}=\widehat{DAC}$. Chứng minh $\triangle ABC=\triangle ADC$.}{Xét $\triangle ABC$ và $\triangle ADC$ có: \\ $AB=AD$ (giả thiết); \\ $\widehat{BAC}=\widehat{DAC}$ (giả thiết); \\ $AC$ là cạnh chung. \\ Do đó $\triangle ABC=\triangle ADC$ (c.g.c).}
+\begin{thu}{$AB=AD$, $\widehat{BAC}=\widehat{DAC}$, $AC$ chung. Trường hợp nào?}
+\dung{c.g.c}{Hai cạnh và góc xen giữa.}
+\sai{c.c.c}{Có mấy cặp cạnh?}
+\sai{g.c.g}{Có mấy cặp góc?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ x = ngaunhien(35, 80)
+%@ dieukien: a != b
+Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $BC=EF={{b}}$ cm. Hai tam giác bằng nhau theo trường hợp
+\choice{\True c.g.c}{c.c.c \sai{Có mấy cặp cạnh bằng nhau?}}{g.c.g \sai{Có mấy cặp góc bằng nhau?}}
+\loigiai{Hai cặp cạnh $AB=DE$, $BC=EF$ và góc xen giữa $\widehat{B}=\widehat{E}$: trường hợp c.g.c.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(35, 75)
+%@ y = ngaunhien(30, 70)
+%@ dieukien: x != y
+Hai tam giác $ABC$, $DEF$ có $BC=EF={{a}}$ cm, $\widehat{B}=\widehat{E}={{x}}^\circ$, $\widehat{C}=\widehat{F}={{y}}^\circ$. Hai tam giác bằng nhau theo trường hợp
+\choice{\True g.c.g}{c.g.c \sai{Có mấy cặp cạnh bằng nhau?}}{c.c.c \sai{Có mấy cặp cạnh bằng nhau?}}
+\loigiai{Một cặp cạnh $BC=EF$ và hai cặp góc kề: trường hợp g.c.g.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 10)
+Tứ giác $ABCD$ có $AB\parallel CD$ và $AB=CD={{a}}$ cm. Cách chứng minh $\triangle ABD=\triangle CDB$ nào đúng?
+\choice{\True $AB=CD$, $\widehat{ABD}=\widehat{CDB}$ (so le trong), $BD$ chung: c.g.c}{$AB=CD$, $AD=CB$, $BD$ chung: c.c.c \sai{Đề có cho $AD=CB$ không?}}{$\widehat{ABD}=\widehat{CDB}$, $BD$ chung, $\widehat{ADB}=\widehat{CBD}$: g.c.g \sai{Đề có cho $AD\parallel BC$ không?}}
+\loigiai{$AB\parallel CD$ nên $\widehat{ABD}=\widehat{CDB}$ (so le trong). Xét $\triangle ABD$ và $\triangle CDB$: $AB=CD$, $\widehat{ABD}=\widehat{CDB}$, $BD$ là cạnh chung. Do đó $\triangle ABD=\triangle CDB$ (c.g.c).}
+\end{ex}
+
+\begin{extf}
+Cho hai tam giác $ABC$ và $DEF$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nếu $AB=DE$, $BC=EF$, $CA=FD$ thì $\triangle ABC=\triangle DEF$ (c.c.c)}{Nếu $AB=DE$, $AC=DF$, $\widehat{B}=\widehat{E}$ thì $\triangle ABC=\triangle DEF$ (c.g.c)}{\True Nếu $\widehat{A}=\widehat{D}$, $AB=DE$, $\widehat{B}=\widehat{E}$ thì $\triangle ABC=\triangle DEF$ (g.c.g)}{Nếu $\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$ thì $\triangle ABC=\triangle DEF$}
+\loigiai{Ý 2: $\widehat{B}$ không xen giữa $AB$, $AC$. Ý 4: ba cặp góc bằng nhau chưa đủ, hai tam giác có thể to nhỏ khác nhau.}
+\end{extf}
+
+\begin{exfb}
+%@ c = ngaunhien(15, 60)
+%@ b = ngaunhien(10, 40)
+%@ dieukien: b != c && 2*b != c
+Để đo khoảng cách hai điểm $A$, $B$ ở hai bên một hồ nước, người ta chọn điểm $O$, lấy $C$ trên tia đối của tia $OA$ với $OC=OA$, lấy $D$ trên tia đối của tia $OB$ với $OD=OB$. Đo được $CD={{c}}$ m, $OB={{b}}$ m. Tính khoảng cách $AB$ (đơn vị: m).
+\shortans{{{c}}}
+\saithuong{{{2*b}}}{$AB$ có đi qua $O$ không? $AB$ tương ứng với cạnh nào?}
+\saithuong{{{b}}}{$AB$ tương ứng với cạnh nào của $\triangle OCD$?}
+\loigiai{Xét $\triangle OAB$ và $\triangle OCD$: $OA=OC$, $\widehat{AOB}=\widehat{COD}$ (đối đỉnh), $OB=OD$. Do đó $\triangle OAB=\triangle OCD$ (c.g.c), suy ra $AB=CD={{c}}$ m.}
+\end{exfb}
+\end{tram}

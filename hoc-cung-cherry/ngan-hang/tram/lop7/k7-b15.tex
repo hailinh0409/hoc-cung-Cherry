@@ -1,0 +1,316 @@
+% =====================================================================
+% Toán 7 · Bài 15 (KNTT): Các trường hợp bằng nhau của tam giác vuông.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 5 trạm theo khung khung-tram/k7.md.
+% Hình: \hinhmau{hinh-hoc}. Hai tam giác vuông ABC (A(0,0), B(3,0), C(0,2.5)) và DEF là ảnh
+%   đối xứng (D(7.5,0), E(4.5,0), F(7.5,2.5)) nên bằng nhau thật; góc vuông tự vẽ ô vuông.
+%   Trạm 5: tam giác cân ABC (A(2,3), B(0,0), C(4,0)), H(2,0) chân đường vuông góc.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy ý từ bài cũ trên Supabase (chuong k7-b15), bỏ "quan sát hình vẽ".
+% Mã bài: k7-b15 · phan: hinh-hoc
+% =====================================================================
+\chude{Các trường hợp bằng nhau của tam giác vuông}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Gọi tên cạnh huyền, cạnh góc vuông}
+\muctieu{Chỉ đúng cạnh huyền và hai cạnh góc vuông của tam giác vuông.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Chào \ten!}
+% Hình: tam giác ABC vuông tại A. Chạm cạnh huyền BC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(0,3); doan=AB,BC,CA; goc=BAC:v; thao=chon; dung=BC; chon=doan}}
+\lamhinh{Chạm cạnh huyền!}{Chuẩn! $BC$ đối diện góc vuông.}{Cạnh nào không đi qua đỉnh góc vuông?}
+\nhac{AB}{$AB$ đi qua đỉnh góc vuông!}
+\nhac{CA}{$CA$ đi qua đỉnh góc vuông!}
+\dinhnghia{Cạnh huyền, cạnh góc vuông}{Trong tam giác vuông, cạnh đối diện với góc vuông là cạnh huyền; hai cạnh kề góc vuông là hai cạnh góc vuông.}
+\begin{thu}{$\triangle MNP$ vuông tại $N$. Cạnh huyền là}
+\dung{$MP$}{$MP$ đối diện góc vuông $N$.}
+\sai{$MN$}{$MN$ có đi qua đỉnh góc vuông không?}
+\sai{$NP$}{$NP$ có đi qua đỉnh góc vuông không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $DEF$ vuông tại $E$, $DE={{a}}$ cm. Cạnh huyền của tam giác là
+\choice{\True $DF$}{$DE$ \sai{$DE$ có đi qua đỉnh góc vuông không?}}{$EF$ \sai{$EF$ có đi qua đỉnh góc vuông không?}}
+\loigiai{Góc vuông ở $E$; cạnh đối diện là $DF$, đó là cạnh huyền.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $PQR$ vuông tại $R$, $PQ={{a + 2}}$ cm. Hai cạnh góc vuông là
+\choice{\True $RP$ và $RQ$}{$PQ$ và $PR$ \sai{$PQ$ có đi qua đỉnh góc vuông không?}}{$PQ$ và $QR$ \sai{$PQ$ có đi qua đỉnh góc vuông không?}}
+\loigiai{Hai cạnh kề góc vuông $R$ là $RP$ và $RQ$.}
+\end{ex}
+
+\begin{ex}
+%@ x = ngaunhien(25, 65)
+%@ dieukien: x != 45
+Tam giác $ABC$ có $\widehat{B}={{x}}^\circ$, $\widehat{C}={{90 - x}}^\circ$. Cạnh huyền của tam giác là
+\choice{\True $BC$}{$AB$ \sai{Tính $\widehat{A}$ trước. Góc vuông ở đâu?}}{$AC$ \sai{Tính $\widehat{A}$ trước. Góc vuông ở đâu?}}
+\loigiai{$\widehat{A}=180^\circ-{{x}}^\circ-{{90 - x}}^\circ=90^\circ$. Cạnh đối diện góc vuông $A$ là $BC$.}
+\end{ex}
+
+\begin{extf}
+Tam giác $HIK$ vuông tại $I$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $HK$ là cạnh huyền}{$IK$ là cạnh huyền}{\True $IH$, $IK$ là hai cạnh góc vuông}{$\widehat{H}+\widehat{K}=180^\circ$}
+\loigiai{Góc vuông ở $I$: cạnh huyền $HK$, hai cạnh góc vuông $IH$, $IK$. Hai góc nhọn có tổng $90^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 4)
+Tam giác $ABC$ vuông tại $A$ có $AB={{3*k}}$ cm, $AC={{4*k}}$ cm, $BC={{5*k}}$ cm. Tính tổng độ dài hai cạnh góc vuông (đơn vị: cm).
+\shortans{{{7*k}}}
+\saithuong{{{8*k}}}{$BC$ có phải cạnh góc vuông không?}
+\saithuong{{{9*k}}}{$BC$ có phải cạnh góc vuông không?}
+\loigiai{Hai cạnh góc vuông là $AB$, $AC$: ${{3*k}}+{{4*k}}={{7*k}}$ (cm).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng hai cạnh góc vuông}
+\muctieu{Chứng minh hai tam giác vuông bằng nhau từ hai cạnh góc vuông.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Góc vuông xen giữa hai cạnh góc vuông.}
+% Hình: hai tam giác vuông tại A, D; AB = DE (1 gạch). Chạm cặp cạnh góc vuông còn lại: AC, DF.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(0,2.5),D(7.5,0),E(4.5,0),F(7.5,2.5); doan=AB,BC,CA,DE,EF,FD; canh=AB:1,DE:1; goc=BAC:v,EDF:v; thao=chon; dung=AC,DF; chon=doan}}
+\lamhinh{Chạm cặp cạnh góc vuông còn lại!}{Chuẩn! Thêm $AC=DF$ là đủ.}{Cạnh nào cũng đi qua đỉnh góc vuông?}
+\nhac{BC}{$BC$ là cạnh huyền!}
+\nhac{EF}{$EF$ là cạnh huyền!}
+\tinhchat{Hai cạnh góc vuông}{Nếu hai cạnh góc vuông của tam giác vuông này lần lượt bằng hai cạnh góc vuông của tam giác vuông kia thì hai tam giác vuông đó bằng nhau.}
+\luuy{Đây là trường hợp c.g.c, góc xen giữa là góc vuông.}
+\begin{thu}{$\triangle ABC$ vuông tại $A$, $\triangle DEF$ vuông tại $D$, $AB=DE$. Thêm điều kiện nào để dùng hai cạnh góc vuông?}
+\dung{$AC=DF$}{Cặp cạnh góc vuông thứ hai.}
+\sai{$BC=EF$}{$BC$ có phải cạnh góc vuông không?}
+\sai{$AC=DE$}{$DE$ đã ghép với $AB$ rồi.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $MNP$ vuông tại $M$, tam giác $HIK$ vuông tại $H$, $MN=HI={{a}}$ cm. Thêm điều kiện nào để hai tam giác bằng nhau theo trường hợp hai cạnh góc vuông?
+\choice{\True $MP=HK$}{$NP=IK$ \sai{$NP$ có phải cạnh góc vuông không?}}{$MP=HI$ \sai{$HI$ đã ghép với $MN$ rồi.}}
+\loigiai{Hai cạnh góc vuông của $\triangle MNP$ là $MN$, $MP$; của $\triangle HIK$ là $HI$, $HK$. Đã có $MN=HI$, cần thêm $MP=HK$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Tam giác $ABC$ vuông tại $B$, tam giác $DEF$ vuông tại $E$ có $BA=ED={{a}}$ cm, $BC=EF={{b}}$ cm. Kết luận nào đúng?
+\choice{\True $\triangle ABC=\triangle DEF$ (hai cạnh góc vuông)}{$\triangle ABC=\triangle EDF$ \sai{Đỉnh góc vuông $B$ ứng với đỉnh nào?}}{Chưa đủ để kết luận \sai{Đã có mấy cặp cạnh góc vuông bằng nhau?}}
+\loigiai{Hai cặp cạnh góc vuông bằng nhau, $A\leftrightarrow D$, $B\leftrightarrow E$, $C\leftrightarrow F$ nên $\triangle ABC=\triangle DEF$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(22, 68)
+%@ dieukien: a != 45
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $AB=DE$, $AC=DF$. Biết $\widehat{B}={{a}}^\circ$. Tính số đo $\widehat{F}$ (đơn vị: độ).
+\shortans{{{90 - a}}}
+\saithuong{{{a}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
+\saithuong{{{180 - a}}}{Hai góc nhọn của tam giác vuông có tổng bao nhiêu?}
+\loigiai{$\triangle ABC=\triangle DEF$ (hai cạnh góc vuông) nên $\widehat{F}=\widehat{C}=90^\circ-{{a}}^\circ={{90 - a}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 6)
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $AB=DE={{3*k}}$ cm, $AC=DF={{4*k}}$ cm, $BC={{5*k}}$ cm. Tính chu vi $\triangle DEF$ (đơn vị: cm).
+\shortans{{{12*k}}}
+\saithuong{{{7*k}}}{Còn cạnh huyền $EF$ nữa. $EF$ bằng cạnh nào?}
+\loigiai{$\triangle ABC=\triangle DEF$ (hai cạnh góc vuông) nên $EF=BC={{5*k}}$ cm. Chu vi $\triangle DEF$: ${{3*k}}+{{4*k}}+{{5*k}}={{12*k}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+Đường thẳng $d$ vuông góc với đoạn thẳng $AB$ tại trung điểm $M$ của $AB$. Lấy $C\in d$, $C\ne M$, biết $CA={{a}}$ cm. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle CMA=\triangle CMB$ (hai cạnh góc vuông)}{\True $CB={{a}}$ cm}{$CM$ là cạnh huyền của $\triangle CMA$}{$\widehat{CMA}$ là góc nhọn}
+\loigiai{$\triangle CMA$, $\triangle CMB$ vuông tại $M$, có $MA=MB$, $CM$ là cạnh chung (hai cạnh góc vuông) nên bằng nhau; suy ra $CB=CA={{a}}$ cm. Cạnh huyền của $\triangle CMA$ là $CA$; $\widehat{CMA}=90^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng cạnh góc vuông và góc nhọn kề}
+\muctieu{Chứng minh hai tam giác vuông bằng nhau từ một cạnh góc vuông và góc nhọn kề cạnh ấy.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Góc nhọn kề: nằm ở đầu kia cạnh góc vuông.}
+% Hình: hai tam giác vuông tại A, D; AB = DE (1 gạch). Chạm cặp góc nhọn kề AB, DE: góc B, góc E.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(0,2.5),D(7.5,0),E(4.5,0),F(7.5,2.5); doan=AB,BC,CA,DE,EF,FD; canh=AB:1,DE:1; goc=BAC:v,EDF:v,ABC:0,ACB:0,DEF:0,DFE:0; thao=chon; dung=goc:ABC,goc:DEF; chon=goc}}
+\lamhinh{Chạm cặp góc nhọn kề cạnh có gạch!}{Chuẩn! $\widehat{B}$ và $\widehat{E}$.}{Đầu kia của cạnh có gạch là đỉnh nào?}
+\nhac{goc:ACB}{$C$ không là đầu mút của $AB$!}
+\nhac{goc:DFE}{$F$ không là đầu mút của $DE$!}
+\tinhchat{Cạnh góc vuông và góc nhọn kề}{Nếu một cạnh góc vuông và một góc nhọn kề cạnh ấy của tam giác vuông này bằng một cạnh góc vuông và một góc nhọn kề cạnh ấy của tam giác vuông kia thì hai tam giác vuông đó bằng nhau.}
+\luuy{Đây là trường hợp g.c.g: cạnh góc vuông kẹp giữa góc vuông và góc nhọn kề.}
+\begin{thu}{$\triangle ABC$ vuông tại $A$. Góc nhọn kề cạnh $AB$ là}
+\dung{$\widehat{B}$}{$B$ là đầu mút còn lại của $AB$.}
+\sai{$\widehat{C}$}{$C$ có là đầu mút của $AB$ không?}
+\sai{$\widehat{A}$}{$\widehat{A}$ là góc vuông, không phải góc nhọn.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $DEF$ vuông tại $D$, $DF={{a}}$ cm. Góc nhọn kề cạnh $DF$ là
+\choice{\True $\widehat{F}$}{$\widehat{E}$ \sai{$E$ có là đầu mút của $DF$ không?}}{$\widehat{D}$ \sai{$\widehat{D}$ là góc vuông.}}
+\loigiai{$DF$ có hai đầu mút $D$ (góc vuông) và $F$; góc nhọn kề $DF$ là $\widehat{F}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $MNP$ vuông tại $P$, $PN={{a}}$ cm. Góc nhọn kề cạnh $PN$ là
+\choice{\True $\widehat{N}$}{$\widehat{M}$ \sai{$M$ có là đầu mút của $PN$ không?}}{$\widehat{P}$ \sai{$\widehat{P}$ là góc vuông.}}
+\loigiai{$PN$ có hai đầu mút $P$ (góc vuông) và $N$; góc nhọn kề $PN$ là $\widehat{N}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(25, 65)
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $AC=DF={{a}}$ cm, $\widehat{C}=\widehat{F}={{x}}^\circ$. Kết luận nào đúng?
+\choice{\True $\triangle ABC=\triangle DEF$ (cạnh góc vuông – góc nhọn kề)}{$\triangle ABC=\triangle DFE$ \sai{$C$ ứng với đỉnh nào? Đặt cùng vị trí chưa?}}{Chưa đủ để kết luận \sai{$\widehat{C}$ có kề cạnh $AC$ không?}}
+\loigiai{$AC=DF$ là cặp cạnh góc vuông, $\widehat{C}=\widehat{F}$ là cặp góc nhọn kề cạnh ấy nên $\triangle ABC=\triangle DEF$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $AB=DE={{a}}$ cm, $\widehat{B}=\widehat{E}$. Biết $AC={{b}}$ cm. Tính độ dài $DF$ (đơn vị: cm).
+\shortans{{{b}}}
+\saithuong{{{a}}}{$DF$ tương ứng với cạnh nào của $\triangle ABC$?}
+\loigiai{$AB=DE$ và góc nhọn kề $\widehat{B}=\widehat{E}$ nên $\triangle ABC=\triangle DEF$, suy ra $DF=AC={{b}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+%@ x = ngaunhien(25, 65)
+%@ dieukien: x != 45
+Tam giác $ABC$ vuông tại $A$, tam giác $MNP$ vuông tại $M$ có $AB=MN$, $\widehat{B}=\widehat{N}={{x}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle ABC=\triangle MNP$}{\True $\widehat{P}={{90 - x}}^\circ$}{$\widehat{P}={{x}}^\circ$}{$\widehat{C}=\widehat{N}$}
+\loigiai{$AB=MN$ và góc nhọn kề $\widehat{B}=\widehat{N}$ nên $\triangle ABC=\triangle MNP$. Suy ra $\widehat{P}=\widehat{C}=90^\circ-{{x}}^\circ={{90 - x}}^\circ$, khác $\widehat{N}={{x}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng cạnh huyền – góc nhọn}
+\muctieu{Chứng minh hai tam giác vuông bằng nhau từ cạnh huyền và một góc nhọn.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{Cạnh huyền bằng nhau rồi. Thêm góc nào?}
+% Hình: hai tam giác vuông tại A, D; BC = EF (1 gạch), góc B có 1 cung. Chạm góc của ΔDEF cần bằng góc B: góc E.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(0,2.5),D(7.5,0),E(4.5,0),F(7.5,2.5); doan=AB,BC,CA,DE,EF,FD; canh=BC:1,EF:1; goc=BAC:v,EDF:v,ABC:1,DEF:0,DFE:0; thao=chon; dung=goc:DEF; chon=goc}}
+\lamhinh{Chạm góc của $\triangle DEF$ cần bằng $\widehat{B}$!}{Chuẩn! $\widehat{E}$ ứng với $\widehat{B}$.}{Hai tam giác đối xứng nhau. $B$ ở đâu?}
+\nhac{goc:DFE}{$\widehat{F}$ ứng với $\widehat{C}$!}
+\nhac{goc:EDF}{Góc vuông thì luôn bằng nhau rồi!}
+\tinhchat{Cạnh huyền – góc nhọn}{Nếu cạnh huyền và một góc nhọn của tam giác vuông này bằng cạnh huyền và một góc nhọn của tam giác vuông kia thì hai tam giác vuông đó bằng nhau.}
+\begin{thu}{$\triangle ABC$ vuông tại $A$, $\triangle DEF$ vuông tại $D$, $BC=EF$. Thêm điều kiện nào?}
+\dung{$\widehat{B}=\widehat{E}$}{Cạnh huyền và một góc nhọn.}
+\sai{$\widehat{A}=\widehat{D}$}{Hai góc vuông luôn bằng nhau. Cần góc nhọn.}
+\sai{$\widehat{B}=\widehat{F}$}{$B$ ứng với $E$ hay $F$?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 10)
+Tam giác $MNP$ vuông tại $M$, tam giác $HIK$ vuông tại $H$ có $NP=IK={{a}}$ cm. Thêm điều kiện nào để hai tam giác bằng nhau theo trường hợp cạnh huyền – góc nhọn?
+\choice{\True $\widehat{N}=\widehat{I}$}{$\widehat{M}=\widehat{H}$ \sai{Hai góc vuông luôn bằng nhau. Cần góc nào?}}{$\widehat{N}=\widehat{K}$ \sai{$N$ ứng với $I$ hay $K$?}}
+\loigiai{Cạnh huyền $NP=IK$; thêm cặp góc nhọn tương ứng $\widehat{N}=\widehat{I}$ (hoặc $\widehat{P}=\widehat{K}$).}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(25, 65)
+%@ dieukien: x != 45
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $BC=EF$, $\widehat{C}=\widehat{F}={{x}}^\circ$. Tính số đo $\widehat{E}$ (đơn vị: độ).
+\shortans{{{90 - x}}}
+\saithuong{{{x}}}{$\widehat{E}$ có phải góc ${{x}}^\circ$ đã cho không?}
+\saithuong{{{180 - x}}}{Hai góc nhọn của tam giác vuông có tổng bao nhiêu?}
+\loigiai{$\triangle ABC=\triangle DEF$ (cạnh huyền – góc nhọn) nên $\widehat{E}=\widehat{B}=90^\circ-{{x}}^\circ={{90 - x}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Tam giác $ABC$ có $\widehat{B}=\widehat{C}$. Kẻ $BD\perp AC$ tại $D$, $CE\perp AB$ tại $E$. Hai tam giác vuông $BDC$ và $CEB$ bằng nhau theo trường hợp nào?
+\choice{\True Cạnh huyền – góc nhọn}{Hai cạnh góc vuông \sai{Đã biết cặp cạnh góc vuông nào bằng nhau chưa?}}{Cạnh huyền – cạnh góc vuông \sai{Đã biết cặp cạnh góc vuông nào bằng nhau chưa?}}
+\loigiai{Hai tam giác vuông tại $D$, $E$ có cạnh huyền $BC$ chung và góc nhọn $\widehat{DCB}=\widehat{EBC}$ nên bằng nhau (cạnh huyền – góc nhọn).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 8)
+%@ b = ngaunhien(5, 12)
+%@ dieukien: b > a
+Tia $Oz$ là tia phân giác của góc nhọn $xOy$. Lấy $M\in Oz$, kẻ $MA\perp Ox$ tại $A$, $MB\perp Oy$ tại $B$. Biết $MA={{a}}$ cm, $OM={{b}}$ cm. Tính độ dài $MB$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{b}}}{$OM$ là cạnh gì của hai tam giác vuông? $MB$ ứng với cạnh nào?}
+\loigiai{$\triangle OAM$, $\triangle OBM$ vuông tại $A$, $B$ có cạnh huyền $OM$ chung, $\widehat{AOM}=\widehat{BOM}$. Do đó hai tam giác bằng nhau (cạnh huyền – góc nhọn), suy ra $MB=MA={{a}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+%@ k = ngaunhien(15, 40)
+Tia $Oz$ là tia phân giác của $\widehat{xOy}={{2*k}}^\circ$. Lấy $M\in Oz$, kẻ $MA\perp Ox$ tại $A$, $MB\perp Oy$ tại $B$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle OAM=\triangle OBM$ (cạnh huyền – góc nhọn)}{\True $\widehat{OMB}={{90 - k}}^\circ$}{$OM$ là cạnh góc vuông của $\triangle OAM$}{$\widehat{AOM}={{2*k}}^\circ$}
+\loigiai{$\widehat{AOM}=\widehat{BOM}={{k}}^\circ$, $OM$ là cạnh huyền chung nên $\triangle OAM=\triangle OBM$. Trong $\triangle OBM$ vuông tại $B$: $\widehat{OMB}=90^\circ-{{k}}^\circ={{90 - k}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng cạnh huyền – cạnh góc vuông}
+\muctieu{Chứng minh hai tam giác vuông bằng nhau từ cạnh huyền và một cạnh góc vuông.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông. Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\cherry{Hai cạnh huyền $AB=AC$ rồi.}
+% Hình: AB = AC (1 gạch), AH ⊥ BC tại H. Chạm cạnh góc vuông chung AH.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,3),B(0,0),C(4,0),H(2,0); doan=AB,AC,BC,AH; canh=AB:1,AC:1; goc=AHB:v,AHC:v; thao=chon; dung=AH; chon=doan}}
+\lamhinh{Chạm cạnh góc vuông chung!}{Chuẩn! $AH$ là cạnh chung.}{Cạnh nào thuộc cả $\triangle AHB$ và $\triangle AHC$?}
+\nhac{AB}{$AB$ là cạnh huyền!}
+\nhac{AC}{$AC$ là cạnh huyền!}
+\nhac{BC}{$BH=HC$ chưa biết mà!}
+\tinhchat{Cạnh huyền – cạnh góc vuông}{Nếu cạnh huyền và một cạnh góc vuông của tam giác vuông này bằng cạnh huyền và một cạnh góc vuông của tam giác vuông kia thì hai tam giác vuông đó bằng nhau.}
+\vidu{$AB=AC$, $AH\perp BC$ tại $H$. Chứng minh $\triangle AHB=\triangle AHC$.}{Xét $\triangle AHB$ vuông tại $H$ và $\triangle AHC$ vuông tại $H$ có: \\ $AB=AC$ (giả thiết); \\ $AH$ là cạnh chung. \\ Do đó $\triangle AHB=\triangle AHC$ (cạnh huyền – cạnh góc vuông).}
+\begin{thu}{$AB=AC$, $AH\perp BC$ tại $H$. $\triangle AHB=\triangle AHC$ theo trường hợp nào?}
+\dung{Cạnh huyền – cạnh góc vuông}{$AB=AC$ (huyền), $AH$ chung.}
+\sai{Hai cạnh góc vuông}{Đã biết $HB=HC$ chưa?}
+\sai{Cạnh huyền – góc nhọn}{Đã biết cặp góc nhọn nào bằng nhau chưa?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 8)
+%@ b = ngaunhien(6, 13)
+%@ dieukien: b > a
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $BC=EF={{b}}$ cm, $AB=DE={{a}}$ cm. Hai tam giác bằng nhau theo trường hợp
+\choice{\True cạnh huyền – cạnh góc vuông}{hai cạnh góc vuông \sai{$BC$ có phải cạnh góc vuông không?}}{cạnh huyền – góc nhọn \sai{Đã biết cặp góc nhọn nào bằng nhau chưa?}}
+\loigiai{$BC=EF$ là cặp cạnh huyền, $AB=DE$ là cặp cạnh góc vuông: trường hợp cạnh huyền – cạnh góc vuông.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ h = ngaunhien(5, 11)
+%@ d = ngaunhien(7, 15)
+%@ dieukien: d > h
+Cột cờ $AH$ dựng vuông góc với mặt đất phẳng tại $H$. Hai dây cáp $AB$, $AC$ dài bằng nhau, mỗi dây ${{d}}$ m, $B$, $C$ trên mặt đất; cột cao ${{h}}$ m. $\triangle AHB$ và $\triangle AHC$ bằng nhau theo trường hợp
+\choice{\True cạnh huyền – cạnh góc vuông}{hai cạnh góc vuông \sai{Đã biết $HB=HC$ chưa?}}{cạnh huyền – góc nhọn \sai{Đã biết cặp góc nhọn nào bằng nhau chưa?}}
+\loigiai{Hai tam giác vuông tại $H$ có cạnh huyền $AB=AC$ và cạnh góc vuông $AH$ chung: trường hợp cạnh huyền – cạnh góc vuông.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ d = ngaunhien(8, 15)
+%@ dieukien: d > a + 1
+Tam giác $ABC$ có $AB=AC={{d}}$ cm. Kẻ $AH\perp BC$ tại $H$, biết $BH={{a}}$ cm. Tính độ dài $BC$ (đơn vị: cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là $BH$. Còn $HC$ thì sao?}
+\saithuong{{{2*d}}}{$BC$ gồm hai đoạn nào?}
+\loigiai{$\triangle AHB=\triangle AHC$ (cạnh huyền $AB=AC$, cạnh góc vuông $AH$ chung) nên $HC=HB={{a}}$ cm. Vậy $BC={{a}}+{{a}}={{2*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ x = ngaunhien(22, 68)
+%@ dieukien: x != 45
+Tam giác $ABC$ vuông tại $A$, tam giác $DEF$ vuông tại $D$ có $BC=EF$, $AB=DE$. Biết $\widehat{B}={{x}}^\circ$. Tính số đo $\widehat{F}$ (đơn vị: độ).
+\shortans{{{90 - x}}}
+\saithuong{{{x}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
+\loigiai{$\triangle ABC=\triangle DEF$ (cạnh huyền – cạnh góc vuông) nên $\widehat{F}=\widehat{C}=90^\circ-{{x}}^\circ={{90 - x}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ k = ngaunhien(15, 40)
+Điểm $M$ nằm trong $\widehat{xOy}={{2*k}}^\circ$. Kẻ $MA\perp Ox$ tại $A$, $MB\perp Oy$ tại $B$, biết $MA=MB$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle OAM=\triangle OBM$ (cạnh huyền – cạnh góc vuông)}{\True $\widehat{AOM}={{k}}^\circ$}{$\widehat{AOM}={{2*k}}^\circ$}{$OM$ là cạnh góc vuông của $\triangle OAM$}
+\loigiai{$\triangle OAM$, $\triangle OBM$ vuông tại $A$, $B$ có cạnh huyền $OM$ chung, $MA=MB$ nên bằng nhau. Suy ra $\widehat{AOM}=\widehat{BOM}$: $OM$ là tia phân giác, $\widehat{AOM}={{2*k}}^\circ:2={{k}}^\circ$.}
+\end{extf}
+\end{tram}

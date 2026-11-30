@@ -1,0 +1,314 @@
+% =====================================================================
+% Toán 7 · Bài 16 (KNTT): Tam giác cân. Đường trung trực của đoạn thẳng.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 5 trạm theo khung khung-tram/k7.md.
+% Hình: \hinhmau{hinh-hoc}. Tam giác cân thật (A nằm trên trung trực của BC); trạm 2 góc ở đỉnh
+%   đúng 50° (A(2,4.289)); trung trực đúng là đường vuông góc tại trung điểm.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy ý từ bài cũ trên Supabase (chuong k7-b16), bỏ "quan sát hình vẽ".
+% Mã bài: k7-b16 · phan: hinh-hoc
+% =====================================================================
+\chude{Tam giác cân. Đường trung trực của đoạn thẳng}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận biết tam giác cân}
+\muctieu{Chỉ ra cạnh bên, cạnh đáy, góc ở đỉnh, góc ở đáy của tam giác cân.}
+\yccd{Mô tả được tam giác cân và giải thích được tính chất của tam giác cân (ví dụ: hai cạnh bên bằng nhau; hai góc đáy bằng nhau).}
+\cherry{Chào \ten!}
+% Hình: tam giác ABC cân tại A (AB = AC). Chạm hai góc ở đáy.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,3.2),B(0,0),C(4,0); doan=AB,AC,BC; canh=AB:1,AC:1; goc=BAC:0,ABC:0,ACB:0; thao=chon; dung=goc:ABC,goc:ACB; chon=goc}}
+\lamhinh{Chạm hai góc ở đáy!}{Chuẩn! Hai góc kề cạnh đáy $BC$.}{Cạnh đáy là cạnh không có gạch.}
+\nhac{goc:BAC}{Đó là góc ở đỉnh!}
+\dinhnghia{Tam giác cân}{Tam giác cân là tam giác có hai cạnh bằng nhau. \\ $\triangle ABC$ cân tại $A$ ($AB=AC$): $AB$, $AC$ là hai cạnh bên; $BC$ là cạnh đáy; $\widehat{A}$ là góc ở đỉnh; $\widehat{B}$, $\widehat{C}$ là hai góc ở đáy.}
+\begin{thu}{$\triangle MNP$ cân tại $N$. Cạnh đáy là}
+\dung{$MP$}{Hai cạnh bên $NM$, $NP$ đi qua đỉnh $N$.}
+\sai{$MN$}{Cạnh bên đi qua đỉnh $N$. Cạnh đáy thì sao?}
+\sai{$NP$}{Cạnh bên đi qua đỉnh $N$. Cạnh đáy thì sao?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $DEF$ cân tại $E$, $ED=EF={{a}}$ cm. Cạnh đáy là
+\choice{\True $DF$}{$DE$ \sai{$DE$ đi qua đỉnh $E$: cạnh bên hay cạnh đáy?}}{$EF$ \sai{$EF$ đi qua đỉnh $E$: cạnh bên hay cạnh đáy?}}
+\loigiai{Cân tại $E$: hai cạnh bên $ED$, $EF$; cạnh đáy $DF$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Tam giác $PQR$ có $RP=RQ={{a}}$ cm. Góc ở đỉnh là
+\choice{\True $\widehat{R}$}{$\widehat{P}$ \sai{Hai cạnh bằng nhau chung đỉnh nào?}}{$\widehat{Q}$ \sai{Hai cạnh bằng nhau chung đỉnh nào?}}
+\loigiai{$RP=RQ$ nên tam giác cân tại $R$; góc ở đỉnh là $\widehat{R}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 10)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: b != a && b < 2*a
+Tam giác $ABC$ có $AB=BC={{a}}$ cm, $AC={{b}}$ cm. Tam giác $ABC$ cân tại
+\choice{\True $B$}{$A$ \sai{Hai cạnh bằng nhau chung đỉnh nào?}}{$C$ \sai{Hai cạnh bằng nhau chung đỉnh nào?}}
+\loigiai{$AB=BC$, hai cạnh này chung đỉnh $B$ nên tam giác cân tại $B$.}
+\end{ex}
+
+\begin{extf}
+Tam giác $HIK$ cân tại $I$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $IH=IK$}{$HK$ là cạnh bên}{\True $\widehat{H}$, $\widehat{K}$ là hai góc ở đáy}{Góc ở đỉnh là $\widehat{H}$}
+\loigiai{Cân tại $I$: cạnh bên $IH=IK$, cạnh đáy $HK$, góc ở đỉnh $\widehat{I}$, góc ở đáy $\widehat{H}$, $\widehat{K}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 10)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: b != a && b < 2*a
+Tam giác $ABC$ cân tại $A$ có cạnh bên ${{a}}$ cm, cạnh đáy ${{b}}$ cm. Tính chu vi tam giác (đơn vị: cm).
+\shortans{{{2*a + b}}}
+\saithuong{{{a + b}}}{Tam giác cân có mấy cạnh bên?}
+\saithuong{{{a + 2*b}}}{Cạnh nào có hai cạnh bằng nhau: cạnh bên hay cạnh đáy?}
+\loigiai{Chu vi: ${{a}}+{{a}}+{{b}}={{2*a + b}}$ (cm).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính góc trong tam giác cân}
+\muctieu{Dùng hai góc ở đáy bằng nhau để tính góc của tam giác cân.}
+\yccd{Mô tả được tam giác cân và giải thích được tính chất của tam giác cân (ví dụ: hai cạnh bên bằng nhau; hai góc đáy bằng nhau).}
+\cherry{Hai góc ở đáy luôn bằng nhau.}
+% Hình: tam giác ABC cân tại A, góc A = 50° (tọa độ đúng), B = C = 65°. Chạm góc bằng góc B.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,4.289),B(0,0),C(4,0); doan=AB,AC,BC; canh=AB:1,AC:1; goc=BAC:1:50,ABC:2,ACB:0; thao=chon; dung=goc:ACB; chon=goc}}
+\lamhinh{Chạm góc bằng $\widehat{B}$!}{Chuẩn! Cùng bằng $65^\circ$.}{Góc ở đáy còn lại.}
+\nhac{goc:BAC}{Đó là góc ở đỉnh, $50^\circ$!}
+\tinhchat{Tính chất tam giác cân}{Trong một tam giác cân, hai góc ở đáy bằng nhau.}
+\vidu{$\triangle ABC$ cân tại $A$, $\widehat{A}=50^\circ$. Tính $\widehat{B}$, $\widehat{C}$.}{$\widehat{B}+\widehat{C}=180^\circ-50^\circ=130^\circ$. \\ $\widehat{B}=\widehat{C}=130^\circ:2=65^\circ$.}
+\tomtat{Trong một tam giác cân, hai góc ở đáy bằng nhau. Nếu $\triangle ABC$ cân tại $A$ thì $\widehat{B}=\widehat{C}=(180^\circ-\widehat{A}):2$ và $\widehat{A}=180^\circ-2\widehat{B}$.}
+\begin{thu}{$\triangle ABC$ cân tại $A$, $\widehat{A}=40^\circ$. Tính $\widehat{B}$.}
+\dung{$70^\circ$}{$(180^\circ-40^\circ):2$.}
+\sai{$140^\circ$}{Đó là $\widehat{B}+\widehat{C}$. Mỗi góc bao nhiêu?}
+\sai{$40^\circ$}{$\widehat{B}$ bằng góc ở đỉnh hay góc ở đáy kia?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ k = ngaunhien(15, 70)
+%@ dieukien: k != 30 && k != 45
+Tam giác $ABC$ cân tại $A$ có $\widehat{A}={{2*k}}^\circ$. Tính số đo $\widehat{B}$ (đơn vị: độ).
+\shortans{{{90 - k}}}
+\saithuong{{{180 - 2*k}}}{Đó là $\widehat{B}+\widehat{C}$. Mỗi góc bao nhiêu?}
+\saithuong{{{2*k}}}{$\widehat{B}$ bằng góc ở đỉnh hay góc ở đáy kia?}
+\loigiai{$\widehat{B}=\widehat{C}=(180^\circ-{{2*k}}^\circ):2={{90 - k}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(25, 80)
+%@ dieukien: a != 60 && a != 45
+Tam giác $ABC$ cân tại $A$ có $\widehat{B}={{a}}^\circ$. Số đo $\widehat{A}$ là
+\choice{\True ${{180 - 2*a}}^\circ$}{${{180 - a}}^\circ$ \sai{Có mấy góc ở đáy bằng ${{a}}^\circ$?}}{${{a}}^\circ$ \sai{Góc nào bằng $\widehat{B}$: $\widehat{A}$ hay $\widehat{C}$?}}
+\loigiai{$\widehat{C}=\widehat{B}={{a}}^\circ$ nên $\widehat{A}=180^\circ-2\cdot{{a}}^\circ={{180 - 2*a}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+%@ h = ngaunhien(26, 42)
+%@ x = 2*h
+%@ dieukien: x != 60
+Một tam giác cân có một góc bằng ${{x}}^\circ$. Góc ở đỉnh của tam giác đó có thể bằng
+\choice{\True ${{x}}^\circ$ hoặc ${{180 - 2*x}}^\circ$}{chỉ ${{180 - 2*x}}^\circ$ \sai{Góc ${{x}}^\circ$ có thể chính là góc ở đỉnh không?}}{chỉ ${{x}}^\circ$ \sai{Góc ${{x}}^\circ$ có thể là góc ở đáy không?}}{${{x}}^\circ$ hoặc ${{90 - h}}^\circ$ \sai{Nếu ${{x}}^\circ$ là góc ở đỉnh thì ${{90 - h}}^\circ$ là góc gì?}}
+\loigiai{Nếu góc ${{x}}^\circ$ là góc ở đỉnh: góc ở đỉnh ${{x}}^\circ$. Nếu là góc ở đáy: góc ở đỉnh $180^\circ-2\cdot{{x}}^\circ={{180 - 2*x}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(25, 80)
+%@ dieukien: a != 60
+Tam giác $ABC$ cân tại $A$ có $\widehat{B}={{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{C}={{a}}^\circ$}{\True $\widehat{A}={{180 - 2*a}}^\circ$}{$\widehat{A}={{a}}^\circ$}{$\widehat{C}={{180 - 2*a}}^\circ$}
+\loigiai{Hai góc ở đáy bằng nhau: $\widehat{C}=\widehat{B}={{a}}^\circ$; $\widehat{A}=180^\circ-2\cdot{{a}}^\circ={{180 - 2*a}}^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(40, 80)
+%@ dieukien: a != 60 && a != 45
+Tam giác $ABC$ cân tại $A$ có $\widehat{B}={{a}}^\circ$. Tia phân giác của $\widehat{BAC}$ cắt $BC$ tại $D$. Tính số đo $\widehat{BAD}$ (đơn vị: độ).
+\shortans{{{90 - a}}}
+\saithuong{{{180 - 2*a}}}{Đó là cả $\widehat{BAC}$. Tia phân giác chia nó thế nào?}
+\saithuong{{{a}}}{$\widehat{BAD}$ có phải góc ở đáy không?}
+\loigiai{$\widehat{BAC}=180^\circ-2\cdot{{a}}^\circ={{180 - 2*a}}^\circ$, nên $\widehat{BAD}={{180 - 2*a}}^\circ:2={{90 - a}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chứng minh tam giác cân}
+\muctieu{Chứng minh tam giác cân bằng cách chỉ ra hai cạnh hoặc hai góc bằng nhau.}
+\yccd{Mô tả được tam giác cân và giải thích được tính chất của tam giác cân (ví dụ: hai cạnh bên bằng nhau; hai góc đáy bằng nhau). Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\cherry{Hai góc bằng nhau thì sao?}
+% Hình: tam giác ABC có góc B = góc C (cùng 1 cung). Chạm hai cạnh bằng nhau AB, AC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,3),B(0,0),C(4,0); doan=AB,AC,BC; goc=ABC:1,ACB:1; thao=chon; dung=AB,AC; chon=doan}}
+\lamhinh{Chạm hai cạnh bằng nhau!}{Chuẩn! Tam giác cân tại $A$.}{Hai cạnh đi qua đỉnh của góc còn lại.}
+\nhac{BC}{$BC$ nằm giữa hai góc bằng nhau!}
+\tinhchat{Dấu hiệu nhận biết tam giác cân}{Nếu một tam giác có hai góc bằng nhau thì tam giác đó là tam giác cân.}
+\dinhnghia{Tam giác đều}{Tam giác đều là tam giác có ba cạnh bằng nhau. Trong tam giác đều, mỗi góc bằng $60^\circ$.}
+\tomtat{Muốn chứng minh một tam giác là tam giác cân, chỉ ra hai cạnh bằng nhau (định nghĩa) hoặc hai góc bằng nhau (dấu hiệu nhận biết). Tam giác có $\widehat{B}=\widehat{C}$ thì cân tại $A$, tức là $AB=AC$. Tam giác đều là tam giác có ba cạnh bằng nhau; mỗi góc của tam giác đều bằng $60^\circ$.}
+\begin{thu}{$\triangle MNP$ có $\widehat{M}=\widehat{P}$. Tam giác cân tại}
+\dung{$N$}{Đỉnh của góc còn lại.}
+\sai{$M$}{Góc ở đỉnh là góc nào trong ba góc?}
+\sai{$P$}{Góc ở đỉnh là góc nào trong ba góc?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ x = ngaunhien(35, 80)
+%@ dieukien: x != 60
+Tam giác $DEF$ có $\widehat{D}=\widehat{E}={{x}}^\circ$. Tam giác $DEF$ cân tại
+\choice{\True $F$}{$D$ \sai{Hai góc bằng nhau là góc ở đáy. Còn góc ở đỉnh?}}{$E$ \sai{Hai góc bằng nhau là góc ở đáy. Còn góc ở đỉnh?}}
+\loigiai{$\widehat{D}=\widehat{E}$ là hai góc ở đáy nên tam giác cân tại $F$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(32, 74)
+%@ dieukien: a != 60 && a != 45
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{180 - 2*a}}^\circ$. Khẳng định nào đúng?
+\choice{\True Tam giác $ABC$ cân tại $B$}{Tam giác $ABC$ cân tại $A$ \sai{Tính $\widehat{C}$. Hai góc nào bằng nhau?}}{Tam giác $ABC$ cân tại $C$ \sai{Tính $\widehat{C}$. Hai góc nào bằng nhau?}}{Tam giác $ABC$ đều \sai{Ba góc có cùng bằng $60^\circ$ không?}}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{180 - 2*a}}^\circ={{a}}^\circ=\widehat{A}$. Hai góc $\widehat{A}$, $\widehat{C}$ bằng nhau nên tam giác cân tại $B$.}
+\end{ex}
+
+\begin{ex}
+Tam giác $ABC$ cân tại $A$. Trên tia đối của tia $BC$ lấy $D$, trên tia đối của tia $CB$ lấy $E$ sao cho $BD=CE$. Tam giác $ADE$ là
+\choice{\True tam giác cân tại $A$}{tam giác cân tại $D$ \sai{$\triangle ABD$ và $\triangle ACE$ có bằng nhau không? Suy ra gì?}}{tam giác vuông tại $A$ \sai{Đề có cho góc vuông nào không?}}
+\loigiai{$\widehat{ABD}=\widehat{ACE}$ (kề bù với hai góc ở đáy bằng nhau). $\triangle ABD=\triangle ACE$ (c.g.c: $AB=AC$, $\widehat{ABD}=\widehat{ACE}$, $BD=CE$) nên $AD=AE$: tam giác $ADE$ cân tại $A$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 10)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: b != a && b < 2*a
+Tam giác $ABC$ có $\widehat{B}=\widehat{C}$, $AB={{a}}$ cm, $BC={{b}}$ cm. Tính chu vi tam giác (đơn vị: cm).
+\shortans{{{2*a + b}}}
+\saithuong{{{a + 2*b}}}{Hai góc bằng nhau thì cạnh nào bằng cạnh nào?}
+\saithuong{{{a + b}}}{Chu vi là tổng ba cạnh. $AC$ bằng bao nhiêu?}
+\loigiai{$\widehat{B}=\widehat{C}$ nên tam giác cân tại $A$: $AC=AB={{a}}$ cm. Chu vi: ${{a}}+{{a}}+{{b}}={{2*a + b}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ x = ngaunhien(35, 80)
+%@ dieukien: x != 60
+Tam giác $ABC$ có $\widehat{B}={{x}}^\circ$, $\widehat{A}={{180 - 2*x}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{C}={{x}}^\circ$}{\True $AB=AC$}{Tam giác $ABC$ cân tại $B$}{$AB=BC$}
+\loigiai{$\widehat{C}=180^\circ-{{180 - 2*x}}^\circ-{{x}}^\circ={{x}}^\circ=\widehat{B}$ nên tam giác cân tại $A$, $AB=AC$. Ba góc không bằng nhau nên không cân tại $B$: $AB\ne BC$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra đường trung trực}
+\muctieu{Kiểm tra một đường thẳng có vuông góc với đoạn thẳng tại trung điểm của nó không.}
+\yccd{Nhận biết được đường trung trực của một đoạn thẳng và tính chất cơ bản của đường trung trực.}
+\cherry{Cần đủ hai điều: vuông góc, qua trung điểm.}
+% Hình: đoạn AB, M trung điểm (gạch AM = MB). a ⊥ AB tại M; b ⊥ AB tại K ≠ M; c qua M không vuông góc.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-2.5,0),B(2.5,0),M(0,0),K(1.2,0),P(0,2.5),Q(0,-2.5),S(1.2,2.5),T(1.2,-2.5),U(1.5,2.5),V(-1.5,-2.5); an=P,Q,S,T,U,V; doan=AB; duong=PQ:a,ST:b,UV:c; canh=AM:1,MB:1; goc=BMP:v,BKS:v; thao=chon; dung=duong:PQ; chon=duong}}
+\lamhinh{Chạm đường trung trực của $AB$!}{Chuẩn! Vuông góc tại trung điểm $M$.}{Đường nào vừa vuông góc, vừa qua $M$?}
+\nhac{duong:ST}{Vuông góc, nhưng có qua trung điểm không?}
+\nhac{duong:UV}{Qua trung điểm, nhưng có vuông góc không?}
+\dinhnghia{Đường trung trực}{Đường thẳng vuông góc với một đoạn thẳng tại trung điểm của nó được gọi là đường trung trực của đoạn thẳng đó.}
+\begin{thu}{Đường thẳng $d$ đi qua trung điểm của $AB$ nhưng không vuông góc với $AB$. $d$ có là đường trung trực của $AB$?}
+\dung{Không}{Thiếu điều kiện vuông góc.}
+\sai{Có}{Đường trung trực cần đủ mấy điều kiện?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 8)
+%@ dieukien: a != b
+Đường thẳng $d$ vuông góc với đoạn thẳng $AB$ tại $H$, $HA={{a}}$ cm, $HB={{b}}$ cm. Khẳng định nào đúng?
+\choice{\True $d$ không là đường trung trực của $AB$ vì $H$ không là trung điểm của $AB$}{$d$ là đường trung trực của $AB$ vì $d\perp AB$ \sai{Đường trung trực cần đủ mấy điều kiện?}}{$d$ là đường trung trực của $AB$ vì $d$ đi qua $H$ \sai{$H$ có là trung điểm của $AB$ không?}}
+\loigiai{$HA\ne HB$ nên $H$ không là trung điểm của $AB$; $d$ vuông góc với $AB$ nhưng không tại trung điểm.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 7)
+Đoạn thẳng $AB={{2*a}}$ cm. Điểm $I\in AB$, $IA={{a}}$ cm. Đường thẳng $d$ vuông góc với $AB$ tại $I$. Khẳng định nào đúng?
+\choice{\True $d$ là đường trung trực của $AB$}{$d$ không là đường trung trực vì chưa biết $IB$ \sai{$IB=AB-IA$ bằng bao nhiêu?}}{$d$ song song với $AB$ \sai{$d$ cắt $AB$ tại $I$ mà!}}
+\loigiai{$IB={{2*a}}-{{a}}={{a}}$ (cm) $=IA$ nên $I$ là trung điểm của $AB$. $d\perp AB$ tại $I$ nên $d$ là đường trung trực của $AB$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Đường trung trực của đoạn thẳng $AB$ cắt $AB$ tại $I$. Biết $AB={{2*a}}$ cm. Tính độ dài $IB$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là $AB$. $I$ là điểm gì của $AB$?}
+\saithuong{{{4*a}}}{$I$ là điểm gì của $AB$?}
+\loigiai{Đường trung trực đi qua trung điểm của $AB$ nên $I$ là trung điểm: $IB={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+Cho đoạn thẳng $AB$ có trung điểm $M$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Đường thẳng qua $M$ vuông góc với $AB$ là đường trung trực của $AB$}{Mọi đường thẳng qua $M$ đều là đường trung trực của $AB$}{Đoạn thẳng $AB$ có hai đường trung trực}{\True Đường trung trực của $AB$ vuông góc với $AB$}
+\loigiai{Qua $M$ chỉ có một đường thẳng vuông góc với $AB$, đó là đường trung trực duy nhất của $AB$. Đường qua $M$ không vuông góc với $AB$ thì không phải đường trung trực.}
+\end{extf}
+
+\begin{ex}
+Tam giác $ABC$ cân tại $A$, $M$ là trung điểm của $BC$, $AM\perp BC$. Đường thẳng $AM$ là
+\choice{\True đường trung trực của $BC$}{đường trung trực của $AB$ \sai{$AM$ có đi qua trung điểm của $AB$ không?}}{đường trung trực của $AC$ \sai{$AM$ có đi qua trung điểm của $AC$ không?}}
+\loigiai{$AM$ vuông góc với $BC$ tại trung điểm $M$ của $BC$ nên $AM$ là đường trung trực của $BC$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất đường trung trực}
+\muctieu{Dùng tính chất: điểm trên đường trung trực cách đều hai đầu mút.}
+\yccd{Nhận biết được đường trung trực của một đoạn thẳng và tính chất cơ bản của đường trung trực.}
+\cherry{$M$ nằm trên trung trực $d$ của $AB$.}
+% Hình: d là trung trực của AB (vuông góc tại trung điểm I), M ∈ d. Chạm đoạn bằng MA: MB.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-2.5,0),B(2.5,0),I(0,0),M(0,3),P(0,4.2),Q(0,-1.5); an=P,Q; duong=PQ:d; doan=AB,MA,MB; canh=AI:1,IB:1; goc=BIM:v; thao=chon; dung=MB; chon=doan}}
+\lamhinh{Chạm đoạn bằng $MA$!}{Chuẩn! $MA=MB$.}{Cách đều hai đầu mút.}
+\nhac{AB}{$AB$ không đi qua $M$!}
+\tinhchat{Tính chất đường trung trực}{Điểm nằm trên đường trung trực của một đoạn thẳng thì cách đều hai mút của đoạn thẳng đó. \\ Ngược lại, điểm cách đều hai mút của một đoạn thẳng thì nằm trên đường trung trực của đoạn thẳng đó.}
+\begin{thu}{$M$ thuộc đường trung trực của $AB$, $MA=5$ cm. Tính $MB$.}
+\dung{$5$ cm}{Cách đều hai mút.}
+\sai{$10$ cm}{$M$ cách $A$ và $B$ thế nào?}
+\sai{Chưa đủ dữ kiện}{Tính chất đường trung trực nói gì?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 12)
+Điểm $N$ thuộc đường trung trực của đoạn thẳng $CD$, $NC={{a}}$ cm. Độ dài $ND$ là
+\choice{\True ${{a}}$ cm}{${{2*a}}$ cm \sai{$N$ cách $C$ và $D$ thế nào?}}{Chưa đủ dữ kiện \sai{Tính chất đường trung trực nói gì?}}
+\loigiai{$N$ nằm trên đường trung trực của $CD$ nên $ND=NC={{a}}$ cm.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(4, 12)
+%@ dieukien: b > a + 1
+Đường trung trực $d$ của đoạn thẳng $AB$ cắt $AB$ tại $I$, $IA={{a}}$ cm. Điểm $M\in d$ có $MA={{b}}$ cm. Tính chu vi tam giác $MAB$ (đơn vị: cm).
+\shortans{{{2*a + 2*b}}}
+\saithuong{{{a + 2*b}}}{$AB$ bằng mấy lần $IA$?}
+\saithuong{{{2*a + b}}}{$MB$ bằng bao nhiêu?}
+\loigiai{$MB=MA={{b}}$ cm (tính chất đường trung trực), $AB=2\cdot{{a}}={{2*a}}$ cm. Chu vi: ${{b}}+{{b}}+{{2*a}}={{2*a + 2*b}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+Điểm $K$ có $KA=KB={{a}}$ cm ($K$ không thuộc đoạn $AB$). Khẳng định nào đúng?
+\choice{\True $K$ thuộc đường trung trực của $AB$}{$K$ là trung điểm của $AB$ \sai{$K$ có nằm trên đoạn $AB$ không?}}{$K$ thuộc đường thẳng $AB$ \sai{Điểm cách đều hai mút nằm trên đường nào?}}
+\loigiai{Điểm cách đều hai mút của đoạn thẳng $AB$ thì nằm trên đường trung trực của $AB$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 10)
+%@ b = ngaunhien(7, 16)
+%@ dieukien: b > a + 1
+Tam giác $ABC$ có $AB={{a}}$ cm, $AC={{b}}$ cm. Đường trung trực của $BC$ cắt cạnh $AC$ tại $D$. Tính chu vi tam giác $ABD$ (đơn vị: cm).
+\shortans{{{a + b}}}
+\saithuong{{{2*a + b}}}{$BD$ bằng đoạn nào? $BD+DA$ bằng bao nhiêu?}
+\saithuong{{{a + 2*b}}}{$BD$ bằng đoạn nào? $BD+DA$ bằng bao nhiêu?}
+\loigiai{$D$ thuộc đường trung trực của $BC$ nên $DB=DC$. Chu vi $\triangle ABD$: $AB+BD+DA=AB+DC+DA=AB+AC={{a}}+{{b}}={{a + b}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+Đường thẳng $d$ là đường trung trực của đoạn thẳng $AB$. Hai điểm $M$, $N$ thuộc $d$, nằm khác phía đối với $AB$, $MA={{a}}$ cm. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $MB={{a}}$ cm}{\True $NA=NB$}{$M$ là trung điểm của $AB$}{$MN\parallel AB$}
+\loigiai{$M$, $N$ thuộc đường trung trực nên $MB=MA={{a}}$ cm, $NA=NB$. $M$ không thuộc $AB$ nên không là trung điểm. $MN$ chính là $d$, vuông góc với $AB$.}
+\end{extf}
+\end{tram}

@@ -1,0 +1,215 @@
+% =====================================================================
+% Toán 7 · Bài 12 (KNTT): Tổng các góc trong một tam giác.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 3 trạm theo khung khung-tram/k7.md.
+% Hình: \hinhmau{hinh-hoc}, tọa độ tính đúng số đo góc ghi trên hình.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy ý từ bài cũ trên Supabase (chuong k7-b12), bỏ "quan sát hình vẽ", thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b12 · phan: hinh-hoc
+% =====================================================================
+\chude{Tổng các góc trong một tam giác}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính góc thứ ba khi biết hai góc}
+\muctieu{Biết hai góc của tam giác, tính được góc thứ ba.}
+\yccd{Giải thích được định lí về tổng các góc trong một tam giác bằng 180°.}
+\cherry{Chào \ten!}
+% Hình: tam giác ABC có A = 50°, B = 60°, C = 70° (tọa độ đúng số đo). Chạm góc 70°.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(5,0),A(3.067,5.311); doan=AB,BC,CA; goc=BAC:1:50,ABC:2:60,ACB:0; thao=chon; dung=goc:ACB; chon=goc}}
+\lamhinh{Chạm góc bằng $70^\circ$!}{Chuẩn! $180^\circ-50^\circ-60^\circ=70^\circ$.}{Ba góc cộng lại bằng $180^\circ$.}
+\nhac{goc:BAC}{Góc này ghi $50^\circ$ rồi!}
+\nhac{goc:ABC}{Góc này ghi $60^\circ$ rồi!}
+\tinhchat{Tổng ba góc của một tam giác}{Tổng ba góc của một tam giác bằng $180^\circ$: \[\widehat{A}+\widehat{B}+\widehat{C}=180^\circ.\]}
+\tomtat{Định lí: tổng ba góc của một tam giác bằng $180^\circ$. Biết hai góc của tam giác thì góc thứ ba bằng $180^\circ$ trừ tổng hai góc đã biết.}
+\begin{thu}{Tam giác $ABC$ có $\widehat{A}=45^\circ$, $\widehat{B}=75^\circ$. Tính $\widehat{C}$.}
+\dung{$60^\circ$}{$180^\circ-45^\circ-75^\circ=60^\circ$.}
+\sai{$120^\circ$}{Đó là tổng hai góc đã cho. Tổng ba góc bằng bao nhiêu?}
+\sai{$240^\circ$}{Tổng ba góc là $180^\circ$ hay $360^\circ$?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(35, 80)
+%@ b = ngaunhien(30, 75)
+%@ dieukien: a != b && a + b <= 150 && a + b != 90 && 180 - a - b != a && 180 - a - b != b
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Tính số đo $\widehat{C}$ (đơn vị: độ).
+\shortans{{{180 - a - b}}}
+\saithuong{{{a + b}}}{Đó là tổng hai góc đã cho. Còn góc thứ ba?}
+\saithuong{{{360 - a - b}}}{Tổng ba góc của tam giác là bao nhiêu độ?}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(30, 85)
+%@ b = ngaunhien(25, 70)
+%@ dieukien: a != b && a + b <= 150 && a + b != 90 && 2*a + b != 180
+Tam giác $MNP$ có $\widehat{M}={{a}}^\circ$, $\widehat{P}={{b}}^\circ$. Số đo $\widehat{N}$ là
+\choice{\True ${{180 - a - b}}^\circ$}{${{a + b}}^\circ$ \sai{Đó là tổng hai góc đã cho. Tổng ba góc bằng bao nhiêu?}}{${{180 - a}}^\circ$ \sai{Đã trừ đủ hai góc đã biết chưa?}}
+\loigiai{$\widehat{N}=180^\circ-\widehat{M}-\widehat{P}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(15, 65)
+%@ dieukien: k != 30 && k != 45
+Tam giác $ABC$ có $\widehat{B}=\widehat{C}$ và $\widehat{A}={{2*k}}^\circ$. Tính số đo $\widehat{B}$ (đơn vị: độ).
+\shortans{{{90 - k}}}
+\saithuong{{{180 - 2*k}}}{Đó là tổng $\widehat{B}+\widehat{C}$. Mỗi góc bằng bao nhiêu?}
+\saithuong{{{2*k}}}{$\widehat{B}$ bằng $\widehat{C}$, không phải bằng $\widehat{A}$.}
+\loigiai{$\widehat{B}+\widehat{C}=180^\circ-{{2*k}}^\circ={{180 - 2*k}}^\circ$. Hai góc bằng nhau nên $\widehat{B}={{180 - 2*k}}^\circ:2={{90 - k}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(35, 80)
+%@ b = ngaunhien(30, 70)
+%@ dieukien: a != b && a + b <= 150 && a + b != 90
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Lấy $D$ trên tia đối của tia $CB$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{C}={{180 - a - b}}^\circ$}{$\widehat{C}={{a + b}}^\circ$}{\True $\widehat{ACD}={{a + b}}^\circ$}{$\widehat{A}+\widehat{B}+\widehat{C}=360^\circ$}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ$. $\widehat{ACD}$ kề bù với $\widehat{ACB}$ nên $\widehat{ACD}=180^\circ-{{180 - a - b}}^\circ={{a + b}}^\circ$. Tổng ba góc của tam giác bằng $180^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(40, 80)
+%@ d = ngaunhien(10, 40)
+%@ dieukien: (a + d) % 2 == 0 && a + d <= 140
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$ và $\widehat{B}-\widehat{C}={{d}}^\circ$. Tính số đo $\widehat{B}$ (đơn vị: độ).
+\shortans{{{(180 - a + d)/2}}}
+\saithuong{{{(180 - a - d)/2}}}{Đó là góc nhỏ hơn. $\widehat{B}$ lớn hơn hay nhỏ hơn $\widehat{C}$?}
+\saithuong{{{180 - a}}}{Đó là $\widehat{B}+\widehat{C}$. Biết tổng và hiệu, tính góc lớn thế nào?}
+\loigiai{$\widehat{B}+\widehat{C}=180^\circ-{{a}}^\circ={{180 - a}}^\circ$, $\widehat{B}-\widehat{C}={{d}}^\circ$. Vậy $\widehat{B}=({{180 - a}}^\circ+{{d}}^\circ):2={{(180 - a + d)/2}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính góc nhọn trong tam giác vuông}
+\muctieu{Trong tam giác vuông, biết một góc nhọn thì tính được góc nhọn kia.}
+\yccd{Giải thích được định lí về tổng các góc trong một tam giác bằng 180°.}
+\cherry{Góc vuông đã chiếm $90^\circ$.}
+% Hình: tam giác ABC vuông tại A, B = 35° (tọa độ đúng), C = 55°. Chạm góc 55°.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(5,0),C(0,3.501); doan=AB,BC,CA; goc=BAC:v,ABC:1:35,ACB:0; thao=chon; dung=goc:ACB; chon=goc}}
+\lamhinh{Chạm góc bằng $55^\circ$!}{Chuẩn! $90^\circ-35^\circ=55^\circ$.}{Hai góc nhọn cộng lại $90^\circ$.}
+\nhac{goc:BAC}{Góc vuông, $90^\circ$ mà!}
+\nhac{goc:ABC}{Góc này ghi $35^\circ$ rồi!}
+\tinhchat{Tam giác vuông}{Trong một tam giác vuông, tổng hai góc nhọn bằng $90^\circ$.}
+\dinhnghia{Hai góc phụ nhau}{Hai góc có tổng số đo bằng $90^\circ$ là hai góc phụ nhau.}
+\tomtat{Tam giác vuông là tam giác có một góc vuông. Trong một tam giác vuông, hai góc nhọn phụ nhau (tổng bằng $90^\circ$): nếu $\triangle ABC$ vuông tại $A$ thì $\widehat{B}+\widehat{C}=90^\circ$.}
+\begin{thu}{$\triangle ABC$ vuông tại $A$, $\widehat{B}=35^\circ$. Tính $\widehat{C}$.}
+\dung{$55^\circ$}{$90^\circ-35^\circ=55^\circ$.}
+\sai{$145^\circ$}{Còn góc vuông $90^\circ$ nữa. Hai góc nhọn có tổng bao nhiêu?}
+\sai{$35^\circ$}{Hai góc nhọn của tam giác vuông có luôn bằng nhau không?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(20, 70)
+%@ dieukien: a != 45
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}={{a}}^\circ$. Tính số đo $\widehat{C}$ (đơn vị: độ).
+\shortans{{{90 - a}}}
+\saithuong{{{180 - a}}}{Còn góc vuông nữa. Hai góc nhọn có tổng bao nhiêu độ?}
+\saithuong{{{a}}}{Hai góc nhọn của tam giác vuông có luôn bằng nhau không?}
+\loigiai{$\widehat{B}+\widehat{C}=90^\circ$ nên $\widehat{C}=90^\circ-{{a}}^\circ={{90 - a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 70)
+%@ dieukien: a != 45
+Tam giác $DEF$ vuông tại $E$ có $\widehat{D}={{a}}^\circ$. Số đo $\widehat{F}$ là
+\choice{\True ${{90 - a}}^\circ$}{${{180 - a}}^\circ$ \sai{Còn góc vuông nữa. Hai góc nhọn có tổng bao nhiêu?}}{${{a}}^\circ$ \sai{Hai góc nhọn của tam giác vuông có luôn bằng nhau không?}}{${{90 + a}}^\circ$ \sai{Góc nhọn có lớn hơn $90^\circ$ được không?}}
+\loigiai{$\widehat{D}+\widehat{F}=90^\circ$ nên $\widehat{F}=90^\circ-{{a}}^\circ={{90 - a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(5, 30)
+%@ dieukien: k != 15
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}-\widehat{C}={{2*k}}^\circ$. Tính số đo $\widehat{C}$ (đơn vị: độ).
+\shortans{{{45 - k}}}
+\saithuong{{{45 + k}}}{Đó là góc lớn hơn. $\widehat{C}$ lớn hơn hay nhỏ hơn $\widehat{B}$?}
+\saithuong{{{90 - 2*k}}}{$\widehat{B}+\widehat{C}=90^\circ$. Đã chia đôi chưa?}
+\loigiai{$\widehat{B}+\widehat{C}=90^\circ$ và $\widehat{B}-\widehat{C}={{2*k}}^\circ$ nên $\widehat{C}=(90^\circ-{{2*k}}^\circ):2={{45 - k}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(25, 65)
+%@ dieukien: a != 45
+Tam giác $ABC$ vuông tại $A$, $\widehat{B}={{a}}^\circ$. Kẻ $AH$ vuông góc với $BC$ tại $H$. Số đo $\widehat{HAC}$ là
+\choice{\True ${{a}}^\circ$}{${{90 - a}}^\circ$ \sai{Đó là $\widehat{C}$. Xét tam giác vuông $AHC$: góc nào phụ với $\widehat{C}$?}}{${{180 - a}}^\circ$ \sai{$\widehat{HAC}$ là góc nhọn của tam giác vuông $AHC$.}}
+\loigiai{$\widehat{C}=90^\circ-{{a}}^\circ={{90 - a}}^\circ$. Tam giác $AHC$ vuông tại $H$ nên $\widehat{HAC}=90^\circ-\widehat{C}=90^\circ-{{90 - a}}^\circ={{a}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(20, 70)
+%@ dieukien: a != 45
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}={{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{B}+\widehat{C}=90^\circ$}{\True $\widehat{C}={{90 - a}}^\circ$}{$\widehat{C}={{180 - a}}^\circ$}{$\widehat{B}$ và $\widehat{C}$ là hai góc bù nhau}
+\loigiai{Tam giác vuông tại $A$ nên $\widehat{B}+\widehat{C}=90^\circ$: hai góc phụ nhau (không phải bù nhau). $\widehat{C}=90^\circ-{{a}}^\circ={{90 - a}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân loại tam giác theo góc}
+\muctieu{Nhận ra tam giác nhọn, vuông, tù từ số đo các góc.}
+\yccd{Giải thích được định lí về tổng các góc trong một tam giác bằng 180°.}
+\cherry{Tìm góc lớn nhất là biết!}
+% Hình: tam giác ABC có A = 25°, B = 125°, C = 30° (tọa độ đúng). Chạm góc tù.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(4,0),A(-2.714,3.876); doan=AB,BC,CA; goc=BAC:0,ABC:0,ACB:0; thao=chon; dung=goc:ABC; chon=goc}}
+\lamhinh{Chạm góc tù!}{Chuẩn! Đây là tam giác tù.}{Góc tù lớn hơn góc vuông.}
+\nhac{goc:BAC}{Góc này nhỏ, là góc nhọn!}
+\nhac{goc:ACB}{Góc này nhỏ, là góc nhọn!}
+\dinhnghia{Phân loại tam giác theo góc}{Tam giác nhọn: tam giác có ba góc đều nhọn. \\ Tam giác vuông: tam giác có một góc vuông. \\ Tam giác tù: tam giác có một góc tù.}
+\luuy{Mỗi tam giác có ít nhất hai góc nhọn, nên có nhiều nhất một góc vuông hoặc một góc tù.}
+\tomtat{Tam giác nhọn là tam giác có ba góc đều nhọn; tam giác vuông là tam giác có một góc vuông; tam giác tù là tam giác có một góc tù. Vì tổng ba góc bằng $180^\circ$ nên mỗi tam giác có ít nhất hai góc nhọn. Biết hai góc thì tính góc thứ ba rồi xét góc lớn nhất.}
+\begin{thu}{Tam giác có hai góc $30^\circ$ và $45^\circ$ là tam giác gì?}
+\dung{Tam giác tù}{Góc thứ ba: $180^\circ-30^\circ-45^\circ=105^\circ$, là góc tù.}
+\sai{Tam giác nhọn}{Hai góc đã cho nhọn. Góc thứ ba bằng bao nhiêu?}
+\sai{Tam giác vuông}{Góc thứ ba có bằng $90^\circ$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 50)
+%@ b = ngaunhien(15, 40)
+%@ dieukien: a != b && a + b <= 80
+Tam giác có hai góc ${{a}}^\circ$ và ${{b}}^\circ$ là
+\choice{\True tam giác tù}{tam giác nhọn \sai{Hai góc đã cho nhọn. Góc thứ ba bằng bao nhiêu?}}{tam giác vuông \sai{Góc thứ ba có bằng $90^\circ$ không?}}
+\loigiai{Góc thứ ba bằng $180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ>90^\circ$ nên tam giác đó là tam giác tù.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(50, 80)
+%@ b = ngaunhien(45, 80)
+%@ dieukien: a != b && a + b >= 100 && a + b <= 150
+Tam giác có hai góc ${{a}}^\circ$ và ${{b}}^\circ$ là
+\choice{\True tam giác nhọn}{tam giác tù \sai{Góc thứ ba bằng bao nhiêu? Có lớn hơn $90^\circ$ không?}}{tam giác vuông \sai{Góc thứ ba có bằng $90^\circ$ không?}}
+\loigiai{Góc thứ ba bằng $180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ<90^\circ$. Cả ba góc đều nhọn nên đó là tam giác nhọn.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(20, 70)
+%@ dieukien: a != 45
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{90 - a}}^\circ$. Khẳng định nào đúng?
+\choice{\True Tam giác $ABC$ vuông tại $C$}{Tam giác $ABC$ vuông tại $A$ \sai{$\widehat{A}$ có bằng $90^\circ$ không?}}{Tam giác $ABC$ là tam giác nhọn \sai{Tính $\widehat{C}$ trước đã.}}{Tam giác $ABC$ là tam giác tù \sai{Tính $\widehat{C}$ trước đã.}}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{90 - a}}^\circ=90^\circ$ nên tam giác $ABC$ vuông tại $C$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(20, 45)
+%@ b = ngaunhien(15, 40)
+%@ dieukien: a != b && a + b <= 80
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True Một tam giác có nhiều nhất một góc tù}{Có tam giác có hai góc vuông}{\True Tam giác có hai góc ${{a}}^\circ$ và ${{b}}^\circ$ là tam giác tù}{Tam giác có một góc nhọn thì là tam giác nhọn}
+\loigiai{Tổng ba góc bằng $180^\circ$ nên không thể có hai góc vuông hay hai góc tù. Góc thứ ba của tam giác có hai góc ${{a}}^\circ$, ${{b}}^\circ$ là ${{180 - a - b}}^\circ>90^\circ$: tam giác tù. Tam giác nhọn cần cả ba góc nhọn.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 80)
+%@ b = ngaunhien(20, 80)
+%@ dieukien: a != b && a + b != 90 && a + b <= 160
+%@ t = 2 + (180 - a - b < 90)
+%@ u = 5 - t
+Tam giác $MNP$ có $\widehat{M}={{a}}^\circ$, $\widehat{N}={{b}}^\circ$. Tam giác $MNP$ có bao nhiêu góc nhọn?
+\shortans{{{t}}}
+\saithuong{{{u}}}{Tính $\widehat{P}$ rồi so với $90^\circ$.}
+\loigiai{$\widehat{P}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ$. Đếm các góc nhỏ hơn $90^\circ$: có ${{t}}$ góc nhọn.}
+\end{exfb}
+\end{tram}
