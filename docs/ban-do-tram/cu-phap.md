@@ -253,6 +253,15 @@ Thêm 30/11/2026, cho Toán 7 Chương III–IV (góc kề bù, đối đỉnh, 
 - `\nhac{goc:ABC}{lời}` khi chạm nhầm đối tượng đó (viết như `dung=`).
 - Vùng chạm: điểm là vòng tròn quanh điểm, đoạn/đường là dải dọc nét (bỏ hai đầu), góc là hình quạt quanh đỉnh (góc nhỏ nằm trên góc lớn). Hình càng thoáng càng dễ chạm: hai đường song song nên cách nhau ít nhất 2.5 khi hình rộng 6; góc dưới 20° khó chạm.
 - Trang Tóm tắt vẽ hình ở trạng thái làm xong (đối tượng đúng tô đỏ).
+- **Thêm 01/12/2026:** nét đứt, cung tròn rời, điểm tính sẵn:
+  - Nét đứt: thêm `:dut` sau đoạn, tia, đường (`doan=AB,CA:dut`, `tia=Ox:dut`, `duong=AH:a:dut`), hoặc liệt kê `net=dut:AB,CD`.
+  - `cung=O,A,B`: cung tròn tâm O, bán kính OA, từ A tới tia OB (cung nhỏ); thêm `,lon` cho cung lớn, `,dut` cho nét đứt (`cung=O,A,B,lon,dut`). Viết `cung=` mỗi lần một cung, tối đa 4.
+  - Điểm tính sẵn trong `diem=` (khai báo sau các điểm nó dùng): `M(trung:BC)` trung điểm BC, `I(giao:AB,CD)` giao điểm hai đường thẳng AB, CD, `H(chan:A,BC)` chân đường vuông góc kẻ từ A tới BC.
+
+```latex
+% Tam giác có trung tuyến, đường cao (nét đứt) và cung tròn tâm B
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1,3),B(0,0),C(4,0),M(trung:BC),H(chan:A,BC); doan=AB,BC,CA,AM,AH:dut; goc=AHC:v; canh=BM:1,MC:1; cung=B,M,A}}
+```
 
 ## Hình mẫu tập nghiệm trên trục số, phân tích ra thừa số theo cột dọc (vẽ trong app)
 
@@ -352,6 +361,108 @@ Thêm 01/12/2026, cho Toán 6 Chương IX (biểu đồ tranh, cột, cột kép
 - Giới hạn nhãn: xem tối đa 10 (cot), 12 (doan-thang), 8 (tranh, quat), 6 (cot-kep); chon/ve tối đa 7 (cot, doan-thang), 6 (cot-kep), 8 (tranh, quat) để mỗi vùng chạm rộng ≥ 40.
 - `\nhac{nhãn}{lời}` khi chọn nhầm (hoặc đặt sai cột) đó; `cot-kep` từng cột viết `\nhac{Văn/Nam}{…}`.
 - Trang Tóm tắt vẽ hình ở trạng thái làm xong (cái đúng tô đỏ, cột trống đã điền).
+
+Căn bậc ba (thêm 01/12/2026): `\sqrt[3]{x}` vẽ chỉ số $3$ nhỏ phía trên bên trái dấu căn, vd `dong1=\sqrt[3]{27} = 3`.
+
+## Hình mẫu lưới ô vuông (`luoi`, vẽ trong app) — Toán 6 Bài 18–22
+
+Thêm 01/12/2026, cho chu vi, diện tích hình chữ nhật, hình vuông, hình bình hành, hình thoi, hình thang trên lưới (Bài 18–20) và hình có trục, tâm đối xứng (Bài 21–22). Cùng luật: **chạm chỉ để chọn** (chạm lại để bỏ), bấm **Kiểm tra** mới chấm; cái sai trả lại, cái đúng giữ (tô đỏ); sai từ 2 lần thì cái đúng có viền cam. Trang Tóm tắt vẽ hình ở trạng thái làm xong.
+
+```latex
+% Đếm diện tích: tô các ô trong hình chữ nhật
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=5; hinh=1,1 5,1 5,4 1,4; thao=to; dung=trong}}
+\lamhinh{Tô các ô trong hình!}{Chuẩn! $4\cdot 3=12$ ô.}{Tô hết các ô bên trong.}
+
+% Tạo hình theo yêu cầu: tô một hình chữ nhật 6 ô
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=4; thao=to; dung=6; dang=chu-nhat}}
+\lamhinh{Tô một hình chữ nhật $6$ ô!}{Đúng rồi!}{Các ô xếp thành hàng đều nhau.}
+\nhac{thieu}{Chưa đủ $6$ ô!}
+\nhac{dang}{Chưa thành hình chữ nhật.}
+
+% Chạm cạnh: hai cạnh song song của hình bình hành trên lưới
+\hinhrieng{\hinhmau{luoi}{rong=7; cao=4; hinh=1,1 5,1 6,3 2,3; nhan=A,B,C,D; thao=chon; dung=AB,DC}}
+\lamhinh{Chạm hai cạnh song song!}{Chuẩn!}{Hai cạnh nằm ngang.}
+\nhac{BC}{$BC$ song song với cạnh nào?}
+
+% Chỉ để xem: hình thoi trên lưới
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=6; hinh=3,1 5,3 3,5 1,3; nhan=A,B,C,D}}
+```
+
+- Tọa độ: `x` sang phải, `y` lên trên, gốc ở góc dưới trái lưới. **Điểm lưới** viết `x,y`; **ô** `x,y` là ô có góc dưới trái ở $(x;y)$.
+- `rong=`, `cao=` số ô theo chiều ngang, dọc (1–12). Bỏ trống thì app lấy lề phải/trên bằng lề trái/dưới (hình bắt đầu ở `1,1` thì chừa 1 ô mỗi bên). Học sinh chạm ô hay điểm lưới (`thao=to`, `thao=anh`) thì lưới tối đa **8 × 8** để ô đủ to.
+- `hinh=0,0 4,0 4,3 0,3` đa giác theo đỉnh lưới (số nguyên), các đỉnh **cách nhau dấu cách**; viết `hinh=` nhiều lần cho nhiều hình (tối đa 3). `nhan=A,B,C,D` tên các đỉnh, theo thứ tự đỉnh trong `hinh=` (hình thứ nhất rồi hình thứ hai).
+- `to=0,0 1,0 2-3,1` các ô tô sẵn (màu xanh); `2-3,1` là khoảng (ô 2,1 và 3,1), `0-3,0-2` là cả khối 4 × 3.
+- `thao=xem` (mặc định): chỉ hiện. `truc=` vẽ thêm trục (xem dưới).
+- `thao=to`: học sinh chạm ô để tô, dưới lưới hiện số ô đã tô. `dung=12`: đúng khi tô đủ 12 ô (thêm `dang=chu-nhat` hoặc `dang=vuong`: các ô phải thành hình chữ nhật/vuông); sai thì giữ nguyên để học sinh sửa, `\nhac{thua|thieu|dang}{…}` cho thừa ô, thiếu ô, sai dạng. `dung=trong`: đúng là các ô trong hình thứ nhất (hình có cạnh theo đường lưới). `dung=0-3,0-2 5,0`: các ô cụ thể.
+- `thao=chon`: chạm đỉnh/cạnh của hình (cần `nhan=`). `dung=AB,DC` (cạnh, viết ngược vẫn nhận) hoặc `dung=A` (đỉnh). `chon=dinh,canh` để cả đỉnh lẫn cạnh đều chạm được (mặc định là loại có trong `dung=`). `\nhac{BC}{…}`.
+
+### Đối xứng trên lưới (`thao=truc`, `anh`, `tam`) — Toán 6 Bài 21–22
+
+```latex
+% Chạm các trục đối xứng (có cả đường chéo); app tự tính đường nào là trục
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=6; hinh=1,1 5,1 5,5 1,5; thao=truc; truc=x=3|y=2|1,1 5,5|1,5 5,1}}
+\lamhinh{Chạm mọi trục đối xứng!}{Hình vuông có $4$ trục!}{Gập hình theo đường đó, hai nửa có trùng nhau không?}
+\nhac{b}{Gập theo $b$, hai phần không trùng nhau.}
+
+% Hoàn thiện hình đối xứng qua trục: tô ô
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=4; to=0-1,0 2,0-2; truc=x=3; thao=anh}}
+\lamhinh{Tô thêm để được hình đối xứng qua trục!}{Chuẩn!}{Mỗi ô có một ô "soi gương" bên kia trục.}
+
+% Hoàn thiện hình đối xứng qua trục: chạm đỉnh ảnh
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=4; hinh=0,0 3,0 3,3; nhan=A,B,C; truc=x=3; thao=anh}}
+\lamhinh{Chạm điểm đối xứng với $A$ qua trục!}{Đúng rồi!}{Cách trục bao nhiêu ô?}
+
+% Chạm tâm đối xứng của hình bình hành
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=4; hinh=1,1 4,1 5,3 2,3; thao=tam}}
+\lamhinh{Chạm tâm đối xứng!}{Chuẩn! Đó là giao điểm hai đường chéo.}{Xoay nửa vòng quanh điểm đó.}
+```
+
+- `truc=` các đường, **ngăn bằng dấu `|`**: `x=3` (đứng), `y=2.5` (ngang) hoặc hai điểm `1,1 5,5` (chéo). Đường kéo dài hết lưới.
+- `thao=truc`: 2–5 đường ứng viên, tên tự đặt `a, b, c, d, e` theo thứ tự. App **tự tính** đường nào là trục đối xứng của hình (đa giác và ô tô sẵn); viết `dung=a,c` thì app đối chiếu và báo lỗi nếu ghi sai. Chọn cùng lúc tối đa bằng số trục đúng.
+- `thao=anh`: một trục `truc=` (đứng, ngang, hoặc chéo 45°). Có `to=` thì học sinh tô các ô ảnh (`chon=o`); chỉ có `hinh=` thì học sinh chạm điểm lưới là ảnh của các đỉnh (`chon=dinh`; đỉnh nằm trên trục không phải chạm). App tự tính đáp án; xong thì hiện hình ảnh (đỏ) và tên $A'$, $B'$… nếu có `nhan=`.
+- `thao=tam`: chạm điểm là tâm đối xứng. Các điểm để chọn: `ung=3,2 1,1 4,1` (cách nhau dấu cách, được `.5`), bỏ trống thì app lấy tâm và các đỉnh của hình. Hình không có tâm đối xứng thì app báo lỗi.
+- `\nhac{khóa}{lời}`: khóa là tên đường (`b`), tên đỉnh/cạnh, ô hoặc điểm `x,y`, hoặc `thieu` (chọn đúng nhưng chưa đủ).
+
+## Hình mẫu nhận biết hình có trục, tâm đối xứng (`doi-xung`, vẽ trong app)
+
+Thêm 01/12/2026, cho Toán 6 Bài 21–22. Một hàng thẻ hình quen; học sinh chạm các hình có trục (hoặc tâm) đối xứng rồi bấm **Kiểm tra**. Làm xong (và ở trang Tóm tắt) hình đúng có viền đỏ kèm các trục (nét đứt đỏ) hoặc tâm.
+
+```latex
+\hinhrieng{\hinhmau{doi-xung}{hinh=A,N,H,S,la,tim; hoi=truc}}
+\lamhinh{Chạm các hình có trục đối xứng!}{Chuẩn!}{Gập đôi hình, hai nửa có trùng nhau không?}
+\nhac{N}{Gập chữ N thế nào cũng không trùng.}
+
+\hinhrieng{\hinhmau{doi-xung}{hinh=H,N,T,Z,sao,binh-hanh,chong-chong,tam-giac-deu; hoi=tam}}
+\lamhinh{Chạm các hình có tâm đối xứng!}{Đúng rồi!}{Quay nửa vòng, hình có trùng chính nó không?}
+```
+
+- `hinh=` 2–8 hình: chữ in hoa `A C D E F H I K L M N O P R S T U V W X Y Z`; `la` (chiếc lá), `tim`, `bong-tuyet`, `sao` (5 cánh), `hinh-vuong`, `chu-nhat`, `hinh-thoi`, `binh-hanh`, `thang-can`, `tam-giac-deu`, `tam-giac-can`, `luc-giac` (lục giác đều), `tron`, `chong-chong`, `mui-ten`.
+- `hoi=truc` (mặc định) hoặc `hoi=tam`. App **biết sẵn** hình nào có trục/tâm; viết `dung=A,H` thì app đối chiếu và báo lỗi nếu ghi sai. Nên có cả hình có và hình không có.
+- `\nhac{N}{…}` khi chạm nhầm hình đó.
+
+## Hình mẫu chọn cụm chữ (`chon-chu`, vẽ trong app) — giả thiết, kết luận
+
+Thêm 01/12/2026, cho Toán 7 Bài 11 (định lí: chỉ ra giả thiết, kết luận). Câu chia thành cụm; học sinh chạm cụm để chọn rồi bấm **Kiểm tra**.
+
+```latex
+% Một nhóm: chạm phần giả thiết
+\hinhrieng{\hinhmau{chon-chu}{cau=Nếu|hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba|thì|chúng song song với nhau; nhan=GT; dung=2}}
+\lamhinh{Chạm phần giả thiết!}{Chuẩn! Giả thiết nằm sau "Nếu".}{Phần đứng sau chữ "Nếu".}
+\nhac{4}{Đó là điều suy ra: kết luận.}
+
+% Hai nhóm: chọn bút GT hoặc KL ở trên, rồi chạm cụm
+\hinhrieng{\hinhmau{chon-chu}{cau=Nếu|$a\parallel b$ và $c\perp a$|thì|$c\perp b$; nhom=GT:2; nhom=KL:4}}
+\lamhinh{Tô giả thiết và kết luận!}{Đúng rồi!}{GT sau "Nếu", KL sau "thì".}
+
+\hinhrieng{\hinhmau{chon-chu}{cau=Hai góc|đối đỉnh|thì|bằng nhau; nhom=GT:2; nhom=KL:4}}
+\lamhinh{Tô giả thiết và kết luận!}{Chuẩn!}{Định lí viết lại: Nếu hai góc đối đỉnh thì…}
+```
+
+- `cau=` các cụm **ngăn bằng dấu `|`** (2–10 cụm; trong câu không dùng dấu `;`). Cụm có `$…$` vẽ công thức ($a\parallel b$, $c\perp a$, $\widehat{xOy}$ vẽ thành ∠xOy).
+- Một nhóm: `nhan=GT; dung=2` (số thứ tự cụm, từ 1; nhiều cụm `dung=2,3`). Không cần tên nhóm thì bỏ `nhan=`.
+- Nhiều nhóm (tối đa 3): `nhom=GT:2; nhom=KL:4`. Trên câu có hàng nút **GT**, **KL** (bút); học sinh chọn bút rồi chạm cụm, chạm lại để bỏ. Cụm không thuộc nhóm nào (như "Nếu", "thì") phải để trống.
+- Câu dài tự xuống dòng; cụm dài thì vỡ thành vài mảnh cùng màu.
+- `\nhac{4}{…}` khi tô nhầm cụm thứ 4.
 
 ## Quy tắc
 

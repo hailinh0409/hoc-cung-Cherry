@@ -20,6 +20,14 @@ const hhAdd = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
 const hhLen = a => Math.hypot(a[0], a[1]);
 const hhUnit = a => { const l = hhLen(a) || 1; return [a[0] / l, a[1] / l]; };
 const hhP = a => ckR(a[0]) + ' ' + ckR(a[1]);
+// Các điểm trên cung tâm O, từ A tới tia OB (cung nhỏ; lon: cung lớn), bán kính OA
+function hhCungPts(O, A, B, lon, n = 24) {
+  const u = hhSub(A, O), r = hhLen(u), w = hhSub(B, O), a0 = Math.atan2(u[1], u[0]);
+  let d = Math.atan2(w[1], w[0]) - a0;
+  d = Math.atan2(Math.sin(d), Math.cos(d));
+  if (lon) d = d > 0 ? d - 2 * Math.PI : d + 2 * Math.PI;
+  return Array.from({ length: n + 1 }, (_, k) => [O[0] + r * Math.cos(a0 + d * k / n), O[1] + r * Math.sin(a0 + d * k / n)]);
+}
 // Đoạn thẳng P + t·d (t trong [t0, t1]) cắt trong hình chữ nhật [x0, y0, x1, y1]: [ta, tb] hoặc null (Liang–Barsky)
 function hhClipT(P, d, [x0, y0, x1, y1], t0 = -Infinity, t1 = Infinity) {
   for (const [q, r] of [[-d[0], P[0] - x0], [d[0], x1 - P[0]], [-d[1], P[1] - y0], [d[1], y1 - P[1]]]) {
@@ -53,6 +61,7 @@ function hhGeo(p) {
   for (const c of p.tron) { const [x, y] = at[c.o]; grow(x - c.r, y - c.r); grow(x + c.r, y + c.r); }
   // đường thẳng vượt qua hai điểm của nó một chút (chừa chỗ cho tên đường, tên điểm ở hai đầu)
   for (const l of p.duong) { const [ax, ay] = at[l.a], [bx, by] = at[l.b], k = l.ten ? 0.3 : 0.15; grow(ax - (bx - ax) * k, ay - (by - ay) * k); grow(bx + (bx - ax) * k, by + (by - ay) * k); }
+  for (const c of p.cung || []) for (const q of hhCungPts(at[c.o], at[c.a], at[c.b], c.lon)) grow(q[0], q[1]);
   if (!(x1 >= x0)) { x0 = y0 = 0; x1 = y1 = 1; }
   const w = Math.max(x1 - x0, 1e-6), h = Math.max(y1 - y0, 1e-6);
   const s = Math.min((HH_W - 2 * HH_M) / w, (HH_HMAX - 2 * HH_M) / h, 90);
@@ -67,7 +76,7 @@ function hhGeo(p) {
 // Mọi nét của hình (trên tọa độ SVG): shape[khóa] để tô khi chọn, obs = các đoạn nhỏ để nhãn né
 function hhShapes(p, g) {
   const { P } = g, shape = {}, obs = [], marks = [];
-  const seg = (k, a, b) => { shape[k] = { seg: [a, b] }; obs.push([a, b]); };
+  const seg = (k, a, b) => { shape[k] = { seg: [a, b], dut: (p.dut || []).includes(k) }; obs.push([a, b]); };
   for (const [a, b] of p.doan) seg('doan.' + a + b, P[a], P[b]);
   for (const [o, x] of p.tia) {
     const d = hhSub(P[x], P[o]), t = hhClipT(P[o], d, g.clip, 0);
@@ -143,8 +152,17 @@ function hhShapes(p, g) {
     for (let j = 0; j < 36; j++) obs.push([hhAdd(O, [Math.cos(j * Math.PI / 18), Math.sin(j * Math.PI / 18)], R), hhAdd(O, [Math.cos((j + 1) * Math.PI / 18), Math.sin((j + 1) * Math.PI / 18)], R)]);
     return [O, R];
   });
+  // cung tròn rời: đường gấp khúc ngắn làm chỗ né cho nhãn; vẽ bằng lệnh A
+  const cungs = (p.cung || []).map(c => {
+    const pts = hhCungPts(P[c.o], P[c.a], P[c.b], c.lon), r = hhLen(hhSub(P[c.a], P[c.o]));
+    for (let j = 0; j < pts.length - 1; j++) obs.push([pts[j], pts[j + 1]]);
+    const u = hhSub(pts[0], P[c.o]), w = hhSub(pts.at(-1), P[c.o]), a0 = Math.atan2(u[1], u[0]);
+    let d = Math.atan2(pts[1][1] - P[c.o][1], pts[1][0] - P[c.o][0]) - a0;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    return { d: `M${hhP(pts[0])}A${ckR(r)} ${ckR(r)} 0 ${c.lon ? 1 : 0} ${d > 0 ? 1 : 0} ${hhP(pts.at(-1))}`, dut: c.dut, w };
+  });
   for (const d of p.diem) if (!d.an) shape['diem.' + d.ten] = { pt: P[d.ten] };
-  return { shape, obs, marks, gocs, trons };
+  return { shape, obs, marks, gocs, trons, cungs };
 }
 
 // Đặt nhãn: thử các hướng quanh điểm neo, chọn hướng ít đè nét/nhãn khác, không ra ngoài khung, ưu tiên hướng ra ngoài hình
@@ -183,7 +201,7 @@ const HH_DIRS = Array.from({ length: 16 }, (_, k) => [Math.cos(k * Math.PI / 8),
 
 export function hinhHoc(p, state = {}, { live = false } = {}) {
   const th = state.th || ckTh({}), g = hhGeo(p), R = ckR, { P } = g;
-  const { shape, obs, marks, gocs, trons } = hhShapes(p, g);
+  const { shape, obs, marks, gocs, trons, cungs } = hhShapes(p, g);
   const chon = p.thao === 'chon', dung = chon ? hhDung(p) : [];
   const vis = p.diem.filter(d => !d.an);
   const ctx = { fans: gocs, obs, dots: vis.filter(d => !d.nho).map(d => [P[d.ten], 4]), boxes: [], H: g.H };
@@ -207,8 +225,11 @@ export function hinhHoc(p, state = {}, { live = false } = {}) {
   }
   // đường tròn, nét, gạch/mũi tên, cung góc
   for (const [O, r] of trons) svg += `<circle cx="${R(O[0])}" cy="${R(O[1])}" r="${R(r)}" class="hh-net" fill="none"/>`;
-  const lineD = Object.values(shape).filter(s => s.seg).map(s => `M${hhP(s.seg[0])}L${hhP(s.seg[1])}`).join('');
+  const lineD = Object.values(shape).filter(s => s.seg && !s.dut).map(s => `M${hhP(s.seg[0])}L${hhP(s.seg[1])}`).join('');
   if (lineD) svg += `<path class="hh-net" d="${lineD}" fill="none" stroke-linecap="round"/>`;
+  const dutD = Object.values(shape).filter(s => s.seg && s.dut).map(s => `M${hhP(s.seg[0])}L${hhP(s.seg[1])}`).join('');
+  if (dutD) svg += `<path class="hh-net hh-dut" d="${dutD}" fill="none" stroke-dasharray="7 5"/>`;
+  for (const c of cungs) svg += `<path class="hh-net${c.dut ? ' hh-dut' : ''}" d="${c.d}" fill="none" stroke-linecap="round"${c.dut ? ' stroke-dasharray="7 5"' : ''}/>`;
   if (marks.length) svg += `<path class="hh-mark" d="${marks.join('')}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (const G of gocs) {
     if (G.q.n || G.q.v) svg += `<path class="hh-cung" d="${G.d}" fill="none"/>`;

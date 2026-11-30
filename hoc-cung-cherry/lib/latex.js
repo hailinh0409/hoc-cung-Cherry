@@ -23,6 +23,7 @@ import { instantiate } from './params.js';
 import { btCheck } from './bieu-thuc.js';
 import { hinhHocFields, hhKhoa } from './hinhhoc.js';
 import { bieuDoFields } from './bieudo.js';
+import { luoiFields, doiXungFields, chonChuFields } from './luoi.js';
 
 export const QTYPES = 'ex|extf|exfb|exmatch|extl|exsx|exsd';
 const ENV = new RegExp('\\\\begin\\{(' + QTYPES + ')\\}([\\s\\S]*?)\\\\end\\{\\1\\}', 'g');
@@ -757,6 +758,7 @@ function luyThuaFields(source, error) {
 function mauNhacKeys(mau) {
   if (mau?.name === 'tinh-buoc') return TINHBUOC_NHAC;
   if (mau?.name === 'luy-thua') return mau.params.chon || [];
+  if (mau?.params?.nhacKhoa) return [...mau.params.the, ...mau.params.nhacKhoa]; // luoi: \nhac{thua|thieu|dang}
   return mau?.params?.the || [];
 }
 const MAU_LAMHINH = ['tap-hop', 'tia-so', 'tinh-buoc', 'luy-thua'];
@@ -1203,6 +1205,7 @@ function cotDocFields(source, error) {
 }
 HINH_B.set('tap-nghiem', tapNghiemFields).set('cot-doc', cotDocFields);
 HINH_B.set('phan-loai', phanLoaiFields).set('dien-tich', dienTichFields); // nhóm E: \lamhinh + chọn → Kiểm tra như nhóm B
+HINH_B.set('luoi', luoiFields).set('doi-xung', doiXungFields).set('chon-chu', chonChuFields); // nhóm G: lưới ô vuông, đối xứng, chọn cụm chữ (lib/luoi.js)
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -1398,7 +1401,7 @@ export function dangThucDong(value) {
   if (sides.some(side => !side.length)) return { err: 'có vế trống' };
   for (const t of sides.flat()) {
     if (/\\d?frac(?!\s*\{[^]*\}\s*\{)/.test(t)) return { err: '\\frac cần hai nhóm {tử}{mẫu}: ' + t };
-    if (/\\sqrt(?!\s*\{)/.test(t)) return { err: '\\sqrt cần nhóm {…}: ' + t };
+    if (/\\sqrt(?!\s*(?:\[[^\]{}]*\]\s*)?\{)/.test(t)) return { err: '\\sqrt cần nhóm {…} (căn bậc ba: \\sqrt[3]{…}): ' + t };
   }
   return { sides, rels };
 }
@@ -1746,6 +1749,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       if (!MAU_LAMHINH.includes(figureFor()?.mau?.name) && !HINH_B.has(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} (hoặc tia-so, tinh-buoc, luy-thua, truc-so, hang-lop, toa-do) ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
       if (figureFor()?.mau?.name === 'hinh-hoc' && figureFor().mau.params.thao !== 'chon') error('\\lamhinh cần hình hinh-hoc có thao=chon (thao=xem chỉ để xem)');
       if (figureFor()?.mau?.name === 'bieu-do' && figureFor().mau.params.thao === 'xem') error('\\lamhinh cần hình bieu-do có thao=chon hoặc thao=ve (thao=xem chỉ để xem)');
+      if (figureFor()?.mau?.name === 'luoi' && figureFor().mau.params.thao === 'xem') error('\\lamhinh cần hình luoi có thao=to, chon, truc, anh hoặc tam (thao=xem chỉ để xem)');
       screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);

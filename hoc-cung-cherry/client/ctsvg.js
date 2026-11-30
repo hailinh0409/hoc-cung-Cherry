@@ -4,11 +4,11 @@
    Chuỗi có $…$ thì phần ngoài $ là chữ thường (vd "Số $\ne 0$"); không có $ thì cả chuỗi là công thức.
    Máy cũ (Safari 12) không có baseline-shift: số mũ nâng bằng dy rồi hạ lại. */
 
-const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot|\\times/g, '·'], [/\\sqrt\s*\{([^{}]*)\}/g, '√$1'], [/\\sqrt\s*(\w)/g, '√$1'],
+const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot|\\times/g, '·'], [/\\sqrt\s*\[\s*3\s*\]\s*\{([^{}]*)\}/g, '∛$1'], [/\\sqrt\s*\{([^{}]*)\}/g, '√$1'], [/\\sqrt\s*(\w)/g, '√$1'],
   [/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '$1/$2'], [/\\pi\b/g, 'π'], [/\\le(q)?\b/g, '≤'], [/\\ge(q)?\b/g, '≥'], [/\\ne(q)?\b/g, '≠'],
-  [/\\in\b/g, '∈'], [/\\notin\b/g, '∉'], [/\\cap\b/g, '∩'], [/\\cup\b/g, '∪'], [/\\pm\b/g, '±'], [/\\mathbb\s*\{?([NZQR])\}?/g, (_, c) => ({ N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ' })[c]],
+  [/\\parallel\b/g, '∥'], [/\\perp\b/g, '⊥'], [/\\widehat\s*\{([^{}]*)\}/g, '∠$1'], [/\\circ\b/g, '°'], [/\\in\b/g, '∈'], [/\\notin\b/g, '∉'], [/\\cap\b/g, '∩'], [/\\cup\b/g, '∪'], [/\\pm\b/g, '±'], [/\\mathbb\s*\{?([NZQR])\}?/g, (_, c) => ({ N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ' })[c]],
   [/\\[{}]/g, m => m[1]], [/\\%/g, '%'], [/\*/g, '·']];
-const CT_OP = new Set(['+', '−', '=', '·', ':', '<', '>', '≤', '≥', '≠', '±', '∈', '∉', '∩', '∪', '×']);
+const CT_OP = new Set(['+', '−', '=', '·', ':', '<', '>', '≤', '≥', '≠', '±', '∈', '∉', '∩', '∪', '×', '∥', '⊥']);
 const ctEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ctTex = s => CT_TEX.reduce((t, [a, b]) => t.replace(a, b), String(s ?? '').trim()).replace(/-/g, '−');
 
