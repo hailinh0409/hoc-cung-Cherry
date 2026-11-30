@@ -1,10 +1,9 @@
 % =====================================================================
 % Toán 9 · Bài 1 (KNTT): Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn.
 % 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
-% Hình: chưa có hình mẫu mặt phẳng tọa độ; trạm 3 tạm dùng chữ và công thức (không TikZ).
+% Hình: mặt phẳng tọa độ \hinhmau{toa-do} ở trạm 3 (điểm thuộc đường, giao với Ox) và trạm 4 (giao điểm hai đường).
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b1) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
-% Còn chờ: hình mẫu "mặt phẳng tọa độ" (đường thẳng ax + by = c, chạm điểm) cho trạm 3.
 % Mã bài: k9-b1 · phan: dai-so
 % =====================================================================
 \chude{Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn}
@@ -155,15 +154,19 @@ Cho phương trình ${{a}}x-y={{c}}$. Mỗi ý sau đúng hay sai?
 \begin{tram}{Biểu diễn nghiệm trên mặt phẳng tọa độ}
 \muctieu{Biết tập nghiệm là một đường thẳng; đọc được đường thẳng đó.}
 \yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
-\dinhnghia{Tập nghiệm là đường thẳng}{Nghiệm của $ax+by=c$ là các điểm trên một đường thẳng. \\ $x+y=2$: đường $y=-x+2$. \\ $0x+y=2$: đường $y=2$, song song $Ox$.}
+\hinhrieng{\hinhmau{toa-do}{duong=x+y=2; dung=3,-1}}
+\lamhinh{Đường $x+y=2$: chạm điểm có hoành độ $3$!}{Chuẩn! $(3;-1)$ là một nghiệm.}{Thay hoành độ $3$ vào phương trình.}
+\nhac{3,1}{$3+1$ đâu bằng $2$!}
+\nhac{-1,3}{Đổi chỗ $x$, $y$ rồi!}
+\dinhnghia{Tập nghiệm là đường thẳng}{Mỗi nghiệm của $ax+by=c$ là một điểm trên đường thẳng. \\ $a=0$: song song $Ox$; $b=0$: song song $Oy$.}
 \begin{thu}{$2x+0y=4$ là đường thẳng nào?}
 \dung{$x=2$}{Chia hai vế cho $2$.}
 \sai{$y=2$}{Hệ số của $y$ là $0$ mà!}
 \end{thu}
-\begin{thu}{Đường $x+y=3$ cắt trục $Ox$ tại?}
-\dung{$(3;0)$}{Trên $Ox$ thì $y=0$.}
-\sai{$(0;3)$}{Điểm đó nằm trên $Oy$!}
-\end{thu}
+\hinhrieng{\hinhmau{toa-do}{duong=x+y=3; dung=ox}}
+\lamhinh{Đường $x+y=3$ cắt $Ox$ ở đâu?}{Chuẩn! Trên $Ox$, tung độ bằng $0$.}{Điểm nằm trên $Ox$ và trên đường.}
+\nhac{0,3}{Điểm đó nằm trên $Oy$!}
+\nhac{-3,0}{Thử thay vào $x+y=3$ xem!}
 
 \begin{ex}
 \vuasuc
@@ -221,7 +224,12 @@ Trên mặt phẳng tọa độ $Oxy$, mỗi ý sau đúng hay sai?
 \begin{tram}{Nhận ra hệ và nghiệm của hệ}
 \muctieu{Kiểm tra cặp số thỏa mãn cả hai phương trình của hệ.}
 \yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
-\dinhnghia{Nghiệm của hệ}{\[\begin{cases}x+y=3\\x-y=1\end{cases}\] $(2;1)$ thỏa cả hai phương trình nên là nghiệm của hệ.}
+\dinhnghia{Nghiệm của hệ}{\[\begin{cases}x+y=3\\x-y=1\end{cases}\] Thỏa cả hai phương trình.}
+\hinhrieng{\hinhmau{toa-do}{duong=x+y=3; duong=x-y=1; dung=giao}}
+\lamhinh{Chạm giao điểm hai đường!}{$(2;1)$ là nghiệm của hệ!}{Điểm nằm trên cả hai đường.}
+\nhac{3,0}{Chỉ nằm trên $d_1$ thôi!}
+\nhac{1,0}{Chỉ nằm trên $d_2$ thôi!}
+\nhac{1,2}{Hoành độ trước, tung độ sau!}
 \begin{thu}{$(3;0)$ thỏa $x+y=3$. Có là nghiệm của hệ trên?}
 \dung{Không}{$3-0=3\ne 1$.}
 \sai{Có}{Thử cả phương trình thứ hai!}
