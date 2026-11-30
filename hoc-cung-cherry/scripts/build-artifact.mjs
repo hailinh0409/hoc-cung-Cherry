@@ -2,7 +2,8 @@
 //   node scripts/build-artifact.mjs  ->  xem-thu/artifact.html
 // Dữ liệu là bài trong tests/seed.json; tài khoản thử "Học sinh 6/7/8/9", mật khẩu 1234.
 // Tiến độ lưu trong trình duyệt của từng máy (localStorage). Không gọi máy chủ nào.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { transformSync } from 'esbuild';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
@@ -18,6 +19,19 @@ const seed = JSON.parse(R('tests/seed.json'));
 const ST = { draft: 'nhap', published: 'giao', hidden: 'an' };
 const topics = {};
 for (const t of seed.ltt_topics) topics[t.slug] = { title: t.title, khoi: t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', text: t.source, trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '' };
+// Bài đang soạn: node scripts/build-artifact.mjs <thư mục | file.tex> ...
+// Mỗi file cần dòng "% Mã bài: k6-b3 · phan: dai-so" (hoặc tên file chứa k6-b3); bài cùng mã trong seed bị thay.
+const tex = [];
+const walk = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(f => walk(join(p, f))) : /\.tex$/.test(p) && tex.push(p);
+process.argv.slice(2).forEach(walk);
+for (const f of tex) {
+  const s = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  const ma = (s.match(/Mã bài:\s*(k(\d+)-b(\d+))/) || basename(f).match(/(k(\d+)-b(\d+))/));
+  if (!ma) { console.warn('Bỏ qua (không thấy mã bài): ' + f); continue; }
+  for (const [k, t] of Object.entries(topics)) if (t.chuong === ma[1]) delete topics[k];
+  topics['soan-' + ma[1]] = { title: (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1], khoi: ma[2], phan: (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so', chuong: ma[1], text: s, trangthai: 'giao', thutu: +ma[3] * 10, nguon: 'Đang soạn' };
+}
+if (tex.length) console.log(`Thêm ${tex.length} bài đang soạn`);
 const salt = 'demo';
 const ph = createHash('sha256').update(salt + ':1234').digest('hex');
 const accounts = {};

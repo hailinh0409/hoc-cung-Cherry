@@ -13,11 +13,16 @@ Cả 4 khối đã học hết học kì I (Chương I–V mỗi khối). Theo s
 | 8 | Bài 1–14, luyện tập chung Chương I–III | Chương IV: Bài 15–17; Chương V: Bài 18–20. Bài 6 đang có 2 bản (1 nháp rỗng) |
 | 9 | Bài 1–6, 8, 9, "Căn bậc hai và căn thức bậc hai" (chưa gắn mã bài), luyện tập chung Chương I–III | Bài 10 (căn bậc ba); Chương IV: Bài 11–12; Chương V: Bài 13–17 |
 
-Thứ tự:
-1. **Thầy gộp `claude/giam-truy-cap` và mở lại Vercel.** Làm xong là học sinh ôn được ngay khoảng 1 650 câu đang có.
-2. **Lấp 17 bài còn thiếu theo kiểu cũ** (skill `nap-bai-leo-thap`, mỗi bài khoảng 20 câu, hình TikZ). Soạn song song theo khối, bài mới vào ở trạng thái nháp, thầy duyệt rồi giao.
-3. **Đề ôn tập cuối HK I mỗi khối** (trắc nghiệm và tự luận), nếu thầy cần.
-4. Sau đó mới chuyển dần các bài HK I sang trạm (mục 3 trở đi). Câu kiểu cũ có sẵn được dùng lại làm câu lấy sao, nên nhanh hơn soạn từ đầu.
+**Thầy chốt:** Vercel chỉ mở lại khi app hoàn chỉnh. Mục tiêu của đợt này là mở app với **toàn bộ HK I của 4 khối ở dạng trạm**: 76 bài, 296 trạm, khoảng 1 500 câu lấy sao (khối 6: 22 bài/83 trạm · khối 7: 19/76 · khối 8: 20/71 · khối 9: 15/66).
+
+Cách làm cho nhanh:
+- **Không ghi Supabase trong lúc soạn.** Bài nằm trong repo, ở `ngan-hang/tram/lopN/kN-bM.tex`. Thầy thử qua link artifact (`node scripts/build-artifact.mjs ngan-hang/tram`). Đến ngày mở app thì đẩy một lần.
+- **Dùng lại câu kiểu cũ.** Mỗi bài đã có khoảng 20 câu trên Supabase, được chia vào các trạm làm câu lấy sao (thêm `\vuasuc`, tham số, lời nhắc không lộ đáp án). Chỉ phải soạn mới phần chat và các câu còn thiếu.
+- **17 bài chưa có câu nào** thì soạn mới hoàn toàn: khối 7 Chương V, khối 8 Chương IV–V, khối 9 Bài 10 và Chương IV–V.
+- **Soạn song song theo khối**, mỗi bài qua bộ kiểm tự động (`scripts/kiem-tram.mjs`) và một lượt giải lại độc lập trước khi đến tay thầy.
+- **Thầy không thử hết 296 trạm.** Mỗi chương thầy thử kỹ 1 bài, các bài còn lại xem lướt; máy kiểm và agent kiểm toán lo phần còn lại.
+
+Thứ tự: bài chuẩn (Bài 1, Bài 3 lớp 6) → Chương I của cả 4 khối → Chương II → … → Chương V. Như vậy khối nào cũng có dần nội dung, và lỗi quy trình lộ ra sớm.
 
 ## 1. Quy mô
 
