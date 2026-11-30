@@ -1,38 +1,20 @@
-# Bộ ảnh Cherry 7 biểu cảm (thầy vẽ bằng Codex, gửi 30/11–01/12/2026), nằm ở assets/cherry/<tên>.webp
-# Nhúng vào app dạng PNG base64:
-#   python scripts/cherry-anh.py
-# Ghi hai hằng số, mỗi hằng số nằm giữa một cặp dòng đánh dấu:
-#   client/art.js  : CHERRY_IMG  = {tên: ảnh toàn thân 300 px}  -> cherrySVG(tên), owlSVG
-#   client/chat.js : CHERRY_FACE = {tên: khuôn mặt 128 px}      -> ô tròn cạnh lời Cherry (đổi theo tình huống)
-# Dùng PNG (không dùng WebP) để iPhone cũ vẫn hiện được; giảm màu để file nhẹ.
-# Vai của từng biểu cảm (xem chatMood trong client/chat.js):
+# Bộ ảnh Cherry 7 biểu cảm (thầy vẽ bằng Codex, gửi 30/11–01/12/2026). Ảnh gốc 1254 px: assets/cherry/<tên>.webp
+#   python scripts/cherry-anh.py   -> public/cherry/<tên>.webp (300 px, ~16 KB mỗi ảnh)
+# App KHÔNG nhúng ảnh vào trang (thầy dặn 01/12: app phải nhẹ). Máy tải ảnh riêng khi cần, rồi nhớ đệm (public/sw.js).
+# Bản xem thử artifact (scripts/build-artifact.mjs) tự nhúng các file này dạng data URI vì artifact chỉ có một trang.
+# Đổi ảnh: thay file gốc, chạy lại lệnh này, tăng CHERRY_V trong client/art.js để máy học sinh tải ảnh mới.
+# Vai của từng biểu cảm (chatMood trong client/chat.js):
 #   chao: vẫy tay · khen: giơ ngón cái · y-tuong: bóng đèn · suy-nghi: tay chống cằm
 #   dong-vien: mỉm cười chắp tay · vui: hai tay giơ cao · ngac-nhien: hai tay ôm má
-import base64, io, re, json, pathlib
+import pathlib
 from PIL import Image
 
 root = pathlib.Path(__file__).resolve().parent.parent
 NAMES = ['chao', 'khen', 'y-tuong', 'suy-nghi', 'dong-vien', 'vui', 'ngac-nhien']
-
-def b64(img, size):
-    img = img.resize((size, size), Image.LANCZOS)
-    q = img.quantize(colors=128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-    buf = io.BytesIO(); q.save(buf, 'PNG', optimize=True)
-    return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
-
-full, face = {}, {}
+out = root / 'public' / 'cherry'; out.mkdir(parents=True, exist_ok=True)
+total = 0
 for n in NAMES:
-    im = Image.open(root / 'assets' / 'cherry' / f'{n}.webp').convert('RGBA')
-    full[n] = b64(im, 300)
-    face[n] = b64(im.crop((120, 230, 1010, 1120)), 128)
-
-def put(path, name, val):
-    p = root / path; s = p.read_text(encoding='utf-8')
-    a, b = f'/*@@{name}@@*/', f'/*@@/{name}@@*/'
-    line = f"{a}const {name}={json.dumps(val)};{b}"
-    s = re.sub(re.escape(a) + '.*?' + re.escape(b), lambda m: line, s, flags=re.S) if a in s else line + '\n' + s
-    p.write_text(s, encoding='utf-8')
-    print(path, name, len(line) // 1024, 'KB')
-
-put('client/art.js', 'CHERRY_IMG', full)
-put('client/chat.js', 'CHERRY_FACE', face)
+    im = Image.open(root / 'assets' / 'cherry' / f'{n}.webp').convert('RGBA').resize((300, 300), Image.LANCZOS)
+    im.save(out / f'{n}.webp', 'WEBP', quality=78, method=6)
+    total += (out / f'{n}.webp').stat().st_size
+print('public/cherry:', len(NAMES), 'ảnh,', total // 1024, 'KB')

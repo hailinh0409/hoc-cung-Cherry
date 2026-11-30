@@ -1,0 +1,20 @@
+// Ngân sách dung lượng app (thầy dặn 01/12/2026: không để mỗi tính năng lại nặng thêm nhiều).
+// public/app.html là thứ máy học sinh tải mỗi lần app cập nhật. Đo cỡ đã nén gzip (gần với cỡ tải thật qua mạng).
+// Vượt ngân sách: tìm chỗ phình (ảnh nhúng, mã không dùng…) trước khi nâng số này.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+
+const NGAN_SACH_KB = 330; // 01/12/2026: 298 KB
+const html = readFileSync(new URL('../public/app.html', import.meta.url));
+
+test('app.html nằm trong ngân sách dung lượng (gzip)', () => {
+  const kb = gzipSync(html, { level: 9 }).length / 1024;
+  assert.ok(kb <= NGAN_SACH_KB, `public/app.html nén còn ${kb.toFixed(0)} KB, vượt ngân sách ${NGAN_SACH_KB} KB`);
+});
+
+test('không nhúng ảnh lớn vào trang (ảnh để ở public/, máy tải riêng và nhớ đệm)', () => {
+  const big = [...html.toString('utf8').matchAll(/data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+/g)].filter(m => m[0].length > 8 * 1024);
+  assert.equal(big.length, 0, `có ${big.length} ảnh nhúng lớn hơn 8 KB trong public/app.html`);
+});

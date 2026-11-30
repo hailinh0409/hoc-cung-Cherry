@@ -5,7 +5,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (u.pathname.startsWith('/hinh/') || u.pathname.startsWith('/_next/static/')) {
+  if (u.pathname.startsWith('/hinh/') || u.pathname.startsWith('/cherry/') || u.pathname.startsWith('/_next/static/')) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

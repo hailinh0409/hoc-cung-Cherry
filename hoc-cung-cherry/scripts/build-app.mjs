@@ -6,11 +6,12 @@ const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace
 const strip = s => s.replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '');
 // Máy cũ / máy yếu (Chrome < 85, Safari < 14): chỉ một cú pháp mới (?. ?? ||= …) là cả app không chạy.
 // Hạ cấp toàn bộ mã và CSS trong trang về mức Chrome 64 / Safari 12; các hàm thiếu được bù ở client/head.html.
+// JS chỉ bỏ khoảng trắng: nén cú pháp đổi "function f" trong khối thành "let f=function" (mất tên toàn cục) nên không dùng. CSS nén đầy đủ.
 const TARGET = ['chrome64', 'safari12'];
 const SIDES = (v) => { const p = v.trim().split(/\s+/); const [t, r = t, b = t, l = r] = p; return `top:${t};right:${r};bottom:${b};left:${l}`; };
 function oldPhones(html) {
   html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => {
-    let out = transformSync(c, { loader: 'css', target: TARGET, minifyWhitespace: true }).code;
+    let out = transformSync(c, { loader: 'css', target: TARGET, minify: true }).code;
     out = out.replace(/(^|[;{\s])inset\s*:\s*([^;}!]+)(!important)?/g, (_, pre, v, imp) => pre + SIDES(v).split(';').map(x => x + (imp || '')).join(';'));
     return `<style>${out}</style>`;
   });
@@ -25,7 +26,7 @@ const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
 head = head.replace(/<title>[^<]*<\/title>/, '<title>Học cùng Cherry</title>')
   .replace('<head>', '<head>\n<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b4654"><link rel="apple-touch-icon" href="/apple-icon.png"><link rel="icon" href="/icon.svg" type="image/svg+xml">');
 head += R('client/hinh-so.css') + R('client/hinh-hoc.css') + R('client/luoi.css') + R('client/bieu-do.css'); // CSS hình mẫu nhóm B (head kết thúc ngay trước </style>, css nối tiếp)
-const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/haido.css') + `
+const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/jbar.css') + `
 .gvlink{margin-top:4px;font-size:13px;color:#7a9399;text-decoration:underline;align-self:center}
 .figmiss{display:inline-block;padding:6px 10px;border-radius:8px;background:#fff3c4;color:#7a5a00;font-size:13px}
 img.fig{display:block;max-width:100%;height:auto;margin:8px auto;background:#fff;border-radius:8px}
@@ -46,7 +47,7 @@ js = must(js, '/*@@LESSON@@*/', ['client/ctsvg.js', 'client/phanloai.js', 'clien
 js = must(js, '/*@@LESSON@@*/', strip(R('client/bieudo.js')) + '\n/*@@LESSON@@*/');
 // Hình mẫu nhóm G (lưới ô vuông, thẻ hình đối xứng, chọn cụm chữ)
 js = must(js, '/*@@LESSON@@*/', ['client/luoi.js', 'client/doixung.js', 'client/chonchu.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js') + '\n' + R('client/haido.js'));
+js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 js = must(js, "function login(view='in',msg=''){", "function login_artifact(view='in',msg=''){");
 js = must(js, 'function start(){', 'function start_artifact(){');
