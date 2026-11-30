@@ -192,15 +192,13 @@ Cho $\triangle PQR=\triangle XYZ$, $PQ={{a}}$ cm, $QR={{b}}$ cm, $PR={{c}}$ cm. 
 \end{exfb}
 
 \begin{extf}
-%@ a = ngaunhien(3, 8)
-%@ b = ngaunhien(4, 9)
-%@ c = ngaunhien(5, 10)
+%@ a = ngaunhien(3, 9)
 %@ x = ngaunhien(40, 75)
 %@ y = ngaunhien(35, 70)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b && x != y && x + y <= 150
-Cho $\triangle ABC=\triangle DEF$, $AB={{a}}$ cm, $BC={{b}}$ cm, $CA={{c}}$ cm, $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True $DE={{a}}$ cm}{$DF={{b}}$ cm}{\True $\widehat{F}={{180 - x - y}}^\circ$}{$\widehat{E}={{x}}^\circ$}
-\loigiai{$DE=AB={{a}}$ cm; $DF=AC={{c}}$ cm. $\widehat{E}=\widehat{B}={{y}}^\circ$; $\widehat{F}=\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
+%@ dieukien: x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
+Cho $\triangle ABC=\triangle DEF$, $AB={{a}}$ cm, $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $DE={{a}}$ cm}{$\widehat{D}={{y}}^\circ$}{\True $\widehat{F}={{180 - x - y}}^\circ$}{$\widehat{E}={{x}}^\circ$}
+\loigiai{$DE=AB={{a}}$ cm. $\widehat{D}=\widehat{A}={{x}}^\circ$; $\widehat{E}=\widehat{B}={{y}}^\circ$; $\widehat{F}=\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
 \end{extf}
 \end{tram}
 
@@ -261,13 +259,10 @@ Cho đoạn thẳng $AB$. Hai điểm $C$, $D$ nằm khác phía đối với $A
 \end{extf}
 
 \begin{exfb}
-%@ a = ngaunhien(4, 9)
-%@ b = ngaunhien(5, 10)
-%@ c = ngaunhien(6, 11)
 %@ x = ngaunhien(40, 75)
 %@ y = ngaunhien(35, 70)
-%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b && x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
-Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $BC=EF={{b}}$ cm, $CA=FD={{c}}$ cm. Biết $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Tính số đo $\widehat{F}$ (đơn vị: độ).
+%@ dieukien: x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
+Hai tam giác $ABC$, $DEF$ có $AB=DE$, $BC=EF$, $CA=FD$. Biết $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Tính số đo $\widehat{F}$ (đơn vị: độ).
 \shortans{{{180 - x - y}}}
 \saithuong{{{y}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
 \saithuong{{{x}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}

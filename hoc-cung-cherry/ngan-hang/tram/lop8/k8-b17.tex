@@ -82,10 +82,10 @@ Tam giác $ABC$ có $AD$ là đường phân giác ($D$ thuộc cạnh $BC$), $D
 \lamhinh{Chạm đoạn ngắn hơn trên $BC$!}{Chuẩn! $\dfrac{DB}{DC}=\dfrac{3}{5}$ nên $DB<DC$.}{Đoạn kề cạnh ngắn hơn thì ngắn hơn.}
 \nhac{DC}{$DC$ kề cạnh $AC=5$, cạnh dài hơn!}
 \vidu{Tam giác $ABC$ có $AB=6$ cm, $AC=9$ cm, $BC=10$ cm, $AD$ là đường phân giác. Tính $DB$, $DC$.}{$\dfrac{DB}{DC}=\dfrac{AB}{AC}$ nên $\dfrac{DB}{6}=\dfrac{DC}{9}$. \\ Theo tính chất dãy tỉ số bằng nhau: \[\dfrac{DB}{6}=\dfrac{DC}{9}=\dfrac{DB+DC}{6+9}=\dfrac{10}{15}=\dfrac{2}{3}\] \\ Do đó $DB=6\cdot\dfrac{2}{3}=4$ (cm), $DC=9\cdot\dfrac{2}{3}=6$ (cm).}
-\luuy{Biết đủ ba cạnh: dùng dãy tỉ số bằng nhau \[\dfrac{DB}{AB}=\dfrac{DC}{AC}=\dfrac{BC}{AB+AC}\]}
-\begin{thu}{$AD$ là phân giác, $AB=3$, $AC=5$, $DC=10$ (cm). $DB=?$}
-\dung{$6$ cm}{$\dfrac{DB}{10}=\dfrac{3}{5}$.}
-\sai{$8$ cm}{Tỉ lệ thức so tỉ số, không so hiệu.}
+\luuy{$AD$ là đường phân giác của tam giác $ABC$ ($D$ thuộc cạnh $BC$) và biết đủ ba cạnh: dùng dãy tỉ số bằng nhau \[\dfrac{DB}{AB}=\dfrac{DC}{AC}=\dfrac{BC}{AB+AC}\]}
+\begin{thu}{$AD$ là phân giác, $AB=9$, $AC=15$, $DC=10$ (cm). $DB=?$}
+\dung{$6$ cm}{$\dfrac{DB}{10}=\dfrac{9}{15}=\dfrac{3}{5}$.}
+\sai{$4$ cm}{Tỉ lệ thức so tỉ số, không so hiệu.}
 \sai{$\dfrac{50}{3}$ cm}{$DB$ kề cạnh nào? Cạnh đó ngắn hay dài?}
 \end{thu}
 
@@ -157,8 +157,7 @@ Tam giác $ABC$ có $AB={{k*p}}$ cm, $AC={{k*q}}$ cm, $BC={{l*(p+q)}}$ cm, $AD$ 
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.6667,2.4944),B(0,0),C(6,0),D(2.25,0),H(1.6667,0); doan=AB,AC,BH,HD,DC,AD,AH; goc=AHB:v,BAD:1,DAC:1; to=ABD,ADC; thao=chon; dung=AH; chon=doan}}
 \lamhinh{Chạm đường cao chung của hai tam giác tô màu!}{Chuẩn! Chung đường cao $AH$.}{Đoạn kẻ từ $A$ vuông góc với $BC$.}
 \nhac{AD}{$AD$ là phân giác, không vuông góc với $BC$!}
-\tinhchat{Tỉ số diện tích}{Hai tam giác có chung đường cao thì tỉ số diện tích bằng tỉ số hai cạnh đáy tương ứng. \\ $AD$ là đường phân giác của tam giác $ABC$ ($D$ thuộc cạnh $BC$) thì \[\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}\]}
-\luuy{$S_{ABD}$ là diện tích tam giác $ABD$. Hai tam giác chung đường cao $AH$: \[S_{ABD}=\dfrac{1}{2}AH\cdot DB,\quad S_{ACD}=\dfrac{1}{2}AH\cdot DC\]}
+\luuy{$S_{ABD}$ là diện tích tam giác $ABD$. $D$ thuộc cạnh $BC$, $AH$ vuông góc với $BC$ tại $H$ thì hai tam giác $ABD$, $ACD$ có chung đường cao $AH$: \[S_{ABD}=\dfrac{1}{2}AH\cdot DB,\quad S_{ACD}=\dfrac{1}{2}AH\cdot DC\] nên $\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}$. \\ Nếu thêm $AD$ là đường phân giác của tam giác $ABC$ thì \[\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}\]}
 \begin{thu}{$AD$ là phân giác, $AB=4$, $AC=7$. $\dfrac{S_{ABD}}{S_{ACD}}=?$}
 \dung{$\dfrac{4}{7}$}{$\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}$.}
 \sai{$\dfrac{16}{49}$}{Hai tam giác chung đường cao: tỉ số diện tích bằng tỉ số hai đáy.}
@@ -179,8 +178,8 @@ Tam giác $ABC$ có $AB={{a}}$ cm, $AC={{b}}$ cm, $AD$ là đường phân giác
 %@ p = ngaunhien(2, 5)
 %@ q = ngaunhien(2, 7)
 %@ m = ngaunhien(2, 9)
-%@ c = ngaunhien(1, 3)
-%@ dieukien: p != q && ucln(p, q) == 1
+%@ c = ngaunhien(3, 6)
+%@ dieukien: p != q && ucln(p, q) == 1 && 2*m*(p+q) <= c*c*p*q
 Tam giác $ABC$ có diện tích ${{m*(p+q)}}$ cm$^2$, $AB={{c*p}}$ cm, $AC={{c*q}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Tính diện tích tam giác $ABD$ (đơn vị cm$^2$).
 \shortans{{{m*p}}}
 \saithuong{{{m*q}}}{Đáy $DB$ kề cạnh $AB$ hay $AC$?}
@@ -203,10 +202,11 @@ Tam giác $ABC$ có $AB={{k*p}}$ cm, $AC={{k*q}}$ cm, $BC={{t*(p+q)}}$ cm, $AD$ 
 %@ p = ngaunhien(2, 5)
 %@ q = ngaunhien(2, 7)
 %@ m = ngaunhien(2, 9)
-%@ dieukien: p != q && ucln(p, q) == 1
-Tam giác $ABC$ có $AB={{p}}$ dm, $AC={{q}}$ dm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Biết $S_{ABD}={{m*p}}$ dm$^2$. Diện tích tam giác $ACD$ bằng
-\choice{\True ${{m*q}}$ dm$^2$}{${{m*(p+q)}}$ dm$^2$ \sai{Đó là diện tích tam giác nào?}}{${{m*p}}$ dm$^2$ \sai{Hai tam giác có cùng diện tích không? $DB$ và $DC$ thế nào?}}
-\loigiai{$\dfrac{S_{ACD}}{S_{ABD}}=\dfrac{DC}{DB}=\dfrac{AC}{AB}={{ps(q, p)}}$ nên $S_{ACD}={{m*p}}\cdot{{ps(q, p)}}={{m*q}}$ (dm$^2$).}
+%@ s = ngaunhien(3, 6)
+%@ dieukien: p != q && ucln(p, q) == 1 && 2*m*(p+q) <= s*s*p*q
+Tam giác $ABC$ có $AB={{s*p}}$ cm, $AC={{s*q}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Biết $S_{ABD}={{m*p}}$ cm$^2$. Diện tích tam giác $ACD$ bằng
+\choice{\True ${{m*q}}$ cm$^2$}{${{m*(p+q)}}$ cm$^2$ \sai{Đó là diện tích tam giác nào?}}{${{m*p}}$ cm$^2$ \sai{Hai tam giác có cùng diện tích không? $DB$ và $DC$ thế nào?}}
+\loigiai{$\dfrac{S_{ACD}}{S_{ABD}}=\dfrac{DC}{DB}=\dfrac{AC}{AB}={{ps(q, p)}}$ nên $S_{ACD}={{m*p}}\cdot{{ps(q, p)}}={{m*q}}$ (cm$^2$).}
 \end{ex}
 
 \begin{extf}
