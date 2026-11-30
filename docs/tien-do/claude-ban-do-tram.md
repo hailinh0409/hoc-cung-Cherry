@@ -1,8 +1,19 @@
 # Tiến độ: Bản đồ trạm kỹ năng (đợt 4, bước 1)
 
 - Nhánh: `claude/ban-do-tram` · PR: (mở sau lần đẩy đầu)
-- Người đang làm: Claude · Cập nhật lần cuối: 30/11/2026
-- Trạng thái: đang làm (bước 1 chạy được trên dữ liệu giả, chờ thầy xem)
+- Người đang làm: Claude · Cập nhật lần cuối: 30/11/2026 (tối)
+- Trạng thái: đang sản xuất nội dung HK I dạng trạm. Vercel đóng tới khi app hoàn chỉnh (thầy chốt).
+
+## Sản xuất nội dung HK I (cập nhật 30/11 tối)
+Kế hoạch: `docs/ban-do-tram/ke-hoach-san-xuat.md`; luật soạn dùng chung: `docs/ban-do-tram/huong-dan-soan-chuong.md`.
+- **Xong (soạn + kiểm toán độc lập + gắn hình):** Chương I–III của cả 4 khối = 52 bài, 196 trạm, 982 câu lấy sao (`hoc-cung-cherry/ngan-hang/tram/lop6..9/`, hai bài chuẩn ở `docs/ban-do-tram/k6-b1-tram.tex`, `k6-b3-tram.tex`). Bộ kiểm `scripts/kiem-tram.mjs` 0 lỗi; `npm test` 115/115.
+- **Còn lại HK I:** Chương IV–V mỗi khối = 26 bài, 100 trạm (6: Bài 18–22; 7: Bài 12–19, Bài 13 có bản mẫu cũ `docs/ban-do-tram/k7-b13-tram.tex` cần đưa về chuẩn mới; 8: Bài 15–20; 9: Bài 11–17).
+- **Hình mẫu SVG có sẵn:** tap-hop (+ hai vòng giao, thẻ số mũ), tia-so, truc-so (chia phần), tap-nghiem, hang-lop, toa-do, tinh-buoc, luy-thua, cot-doc, phan-loai, dien-tich, hinh-hoc (điểm, đoạn, góc, đường tròn), dang-thuc (số mũ, bất đẳng thức, phân thức, căn). Mọi hình chạm để chọn → Kiểm tra.
+- **Hình còn thiếu:** biểu đồ (tranh, cột, quạt tròn, đoạn thẳng) cho 7.V, 8.V; lưới ô vuông/đối xứng (gập hình, trục, tâm) cho 6.IV–V; căn bậc ba có gạch ngang; thẻ chữ chạm được (GT/KL); đường nét đứt trong hinh-hoc; kéo xoay/co giãn hình.
+- **Đã thêm:** tóm tắt lý thuyết gom từ trạm + `\tomtat`; Tự luận mức Xếp dòng; tham số `{{~x}}`; bộ kiểm trạm; bản thử artifact `scripts/build-artifact.mjs` (link https://claude.ai/artifact/NiugBr3c2BacU3mFwEfsw8).
+- **Phiên phụ:** trợ lý nội dung (sửa Chương I–II theo góp ý, ghi `docs/tien-do/gop-y-noi-dung.md`); luật Thi đấu đã chốt `docs/thi-dau/luat.md` (làm mã sau HK I).
+- **Chờ thầy tra SGK:** dấu hiệu "hình thang cân có một góc vuông", "đường chéo là phân giác" (lớp 8); định nghĩa "hai góc bù nhau" (lớp 7); tập nghiệm vẽ tô hay gạch (lớp 9); "phần số" hay "phần số tự nhiên" (lớp 6).
+- **Chương III chưa theo luật "mệnh đề đủ ý"** (soạn trước khi có luật).
 
 ## Bắt đầu từ đâu
 Bộ đọc `\begin{tram}` đã có trong `lib/latex.js` (`parseTram`), bản đồ vẽ trạm trong `client/tram.js` (`tramRows`, gọi từ `journey()` ở `client/app.js`). Chạy thử: `node scripts/build-app.mjs && FAKE_DB=1 SESSION_SECRET=… npx next build && npx next start`, đăng nhập học sinh mẫu **Học sinh lớp bảy / 1234** (khối 7), vào Toán → Khối 7, kéo lên Chương 4.
