@@ -6,7 +6,8 @@
    data-gl, data-tg, data-pg, .pgem) nên journey()/bindTramMap()/bindPlanMap() gắn sự kiện như trước.
    Bố cục (vị trí đảo) tính một lần cho mỗi danh sách bài rồi nhớ lại (HD_CACHE): đảo không nhảy chỗ giữa các lần mở. */
 var HAIDO=(()=>{
-const W=400,R=112,STOP_K=1.4,TAU=Math.PI*2,f1=v=>v.toFixed(1);
+// W: bề ngang hải đồ (đơn vị vẽ). Điện thoại 400; màn rộng thì biển rộng ra theo màn hình (đảo giữ cỡ ~1,2 lần), hải trình uốn qua nhiều cột.
+let W=400;const R=112,STOP_K=1.4,TAU=Math.PI*2,f1=v=>v.toFixed(1);
 function rnd(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
 function isleM(seed,rough=1){const q=rnd(seed),F=[[1,.09],[2,.065],[3,.045],[5,.026],[8,.013]].map(([f,a])=>[f,a*rough*(.6+q()*.8),q()*TAU]);
   return Array.from({length:36},(_,i)=>{const t=i/36*TAU;let m=1;for(const [f,a,ph] of F)m+=a*Math.sin(f*t+ph);return m})}
@@ -66,7 +67,7 @@ function deco(kind,x,y){const T=`translate(${f1(x)},${f1(y)})`;
   if(kind==='tuft')return `<g transform="${T}" stroke="#4f9e55" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M-4 3l-2-6M0 3v-7M4 3l2-6"/></g>`;
   return `<g transform="${T}"><ellipse cx="4" cy="11" rx="17" ry="4.5" fill="#0003"/><rect x="-1.5" y="3" width="3" height="8" fill="#6b4a2a"/><circle cx="-7" cy="0" r="8" fill="url(#hdLeaf)"/><circle cx="6" cy="-3" r="10" fill="url(#hdLeaf)"/><circle cx="0" cy="4" r="6.5" fill="url(#hdLeaf)"/></g>`}
 const DECO_UV=[[.7,-.55,'cliff'],[-.7,-.62,'pine'],[.78,.72,'trees'],[-.3,.88,'rock'],[.12,-.36,'trees'],[-.78,.2,'pine'],[.76,-.02,'rock'],[-.22,-.92,'trees'],[.45,.92,'pine'],[-.55,-.2,'rock'],[.3,.5,'tuft'],[-.4,.35,'tuft'],[.6,.15,'tuft'],[-.15,-.6,'tuft'],[.2,-.85,'tuft']];
-function ribbon(y,text,gem){return `<g transform="translate(200,${f1(y)})"><path d="M-96 -6l-22 4 10 12-10 12 26-4z" fill="#b8892f"/><path d="M96 -6l22 4-10 12 10 12-26-4z" fill="#b8892f"/>
+function ribbon(y,text,gem){return `<g transform="translate(${W/2},${f1(y)})"><path d="M-96 -6l-22 4 10 12-10 12 26-4z" fill="#b8892f"/><path d="M96 -6l22 4-10 12 10 12-26-4z" fill="#b8892f"/>
   <path d="M-90 -18q90-10 180 0v32q-90-10-180 0z" fill="#f3d47a"/><path d="M-90 8q90-10 180 0v6q-90-10-180 0z" fill="#d8b453"/><text y="6" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="21" fill="#5a4300">${esc(text)}</text>
   ${gem?`<g class="hd-gem" data-chn="${gem}" transform="translate(-140,0)" role="button" tabindex="0" aria-label="Soạn chương bằng Gemini"><circle r="17" fill="#8d7bff" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" font-size="17" fill="#fff">✦</text></g>`:''}</g>`}
 function lighthouse(x,y,k){return `<g transform="translate(${f1(x)},${f1(y)})"><ellipse cx="4" cy="20" rx="56" ry="13" fill="#05303b" fill-opacity=".45"/><ellipse cy="14" rx="54" ry="16" fill="#7ad9cd" fill-opacity=".3"/>
@@ -109,21 +110,25 @@ function model(items,ts){const out=[];
   return out}
 /* ---- bố cục: đảo xen kẽ trái–phải, nghiêng chéo, lồng nhau; eo nước ngẫu nhiên 16–56; dải tên chương; nhớ lại theo danh sách bài ---- */
 const HD_CACHE={};
-function layout(M){const key=curK+'|'+M.map(o=>o.rb||o.id+':'+o.stops.length).join(','),c=HD_CACHE[key];if(c)return c;
+function layout(M){const key=curK+'|'+W+'|'+M.map(o=>o.rb||o.id+':'+o.stops.length).join(','),c=HD_CACHE[key];if(c)return c;
   const LAY=rnd(4242),isl=[],rbs=[];let side=0,floor=Infinity,lastTop=0;
   const top=o=>Math.min(...pts(o).map(q=>q[1])),bot=o=>Math.max(...pts(o).map(q=>q[1]));
+  // Màn rộng: C cột, hải trình đi chữ chi qua các cột (0,1,…,C-1,C-2,…,1,0,…); đảo kế có thể đứng ngang hàng đảo trước.
+  const C=W>500?Math.max(2,Math.floor((W-40)/260)):2,colX=c=>W>500?20+(W-40)*(c+.5)/C:(c?W*.625:W*.375),zig=p=>{const L2=2*(C-1),m=p%L2;return m<C?m:L2-m};
   // hải đăng khởi hành ở chân bản đồ (y = 0), các đảo đi dần lên (y âm)
-  const start={x:200,y:0};lastTop=-60;floor=-70;
+  const start={x:W/2,y:0};lastTop=-60;floor=-70;
   M.forEach((o,idx)=>{
-    if(o.rb){const y=lastTop-46;rbs.push({y,text:o.rb,gem:o.gem});lastTop=y-26;floor=y-28;return}
-    const left=side++%2===0,n=o.stops.length,g={idx,seed:7+idx*13,left,k:o.ghost?.55:kOf(n),sx:1.12+LAY()*.12,sy:1.42+LAY()*.18,rot:(left?-.3:.3)+(LAY()-.5)*.14,x:(left?150:250)+(LAY()-.5)*20};
+    if(o.rb){const y=lastTop-46;rbs.push({y,text:o.rb,gem:o.gem});lastTop=y-26;floor=y-56;return} // chừa chỗ cho bến gỗ và thuyền phía dưới đảo
+    const col=zig(side++),cx=colX(col),left=cx<W/2||(C>2&&col===0),n=o.stops.length,g={idx,seed:7+idx*13,left,k:o.ghost?.55:kOf(n),sx:1.12+LAY()*.12,sy:1.42+LAY()*.18,rot:(left?-.3:.3)+(LAY()-.5)*.14,x:cx+(LAY()-.5)*20};
     const p0=pts({...g,y:0}),mn=Math.min(...p0.map(q=>q[0])),mx=Math.max(...p0.map(q=>q[0]));if(mn<6)g.x+=6-mn;if(mx>W-6)g.x-=mx-(W-6);
     // hình đảo tính một lần (y = 0); khi dò chỗ chỉ cộng thêm y. Hình hai đảo trước cũng tính một lần.
-    const gap=16+LAY()*40,prev=isl.slice(-2).map(o2=>o2.shape),base=pts({...g,y:0}),bMax=Math.max(...base.map(q=>q[1]));g.y=Math.min(floor,isl.length?isl.at(-1).y:0)-60;
+    // điện thoại: dò từ trên đảo trước; màn rộng: dò từ ngang đảo trước (đảo kế có thể nằm cùng hàng ở cột bên)
+    const gap=16+LAY()*40,prev=isl.slice(-(C+1)).map(o2=>o2.shape),base=pts({...g,y:0}),bMax=Math.max(...base.map(q=>q[1]));g.y=Math.min(floor,isl.length?isl.at(-1).y+(W>500?90:0):0)-60;
     const P=()=>base.map(q=>[q[0],q[1]+g.y]),hit=()=>{const S=P();return prev.some(A=>{const d=apart(A,S);return d<0||d<gap})||bMax+g.y>floor-(isl.length?0:gap)};
     while(hit())g.y-=12;for(let s=0;s<3&&!hit();s++)g.y+=4;while(hit())g.y-=4;
-    g.shape=P();isl.push(g);lastTop=Math.min(lastTop,Math.min(...g.shape.map(q=>q[1])));floor=Infinity});
-  const fin={x:200,seed:999,k:.62,sx:1.05,sy:.92,rot:0,left:false};fin.y=lastTop-70;while(isl.slice(-2).some(o=>{const d=apart(o.shape,pts(fin));return d<0||d<30}))fin.y-=6;
+    // floor giữ nguyên tới dải chương kế: mọi đảo của chương nằm trên dải tên chương (màn rộng có đảo đứng ngang hàng)
+    g.shape=P();isl.push(g);lastTop=Math.min(lastTop,Math.min(...g.shape.map(q=>q[1])))});
+  const fin={x:W/2,seed:999,k:.62,sx:1.05,sy:.92,rot:0,left:false};fin.y=lastTop-70;while(isl.slice(-(C+1)).some(o=>{const d=apart(o.shape,pts(fin));return d<0||d<30}))fin.y-=6;
   const minY=Math.min(top(fin),...rbs.map(r=>r.y-30))-110,shift=-minY;
   [start,fin,...isl].forEach(o=>{o.y+=shift;delete o.shape});rbs.forEach(r=>r.y+=shift);
   return HD_CACHE[key]={isl,rbs,fin,start,H:Math.round(start.y+70)}}
@@ -134,7 +139,10 @@ function plan(g,n){const d=g.left?1:-1,a=R*g.sx*g.k*.8,b=R*g.sy*g.k*.78,P=([u,v]
   const line=[sp,...stops,xm],samples=[];for(let i=0;i<line.length-1;i++)for(let t=0;t<1;t+=.1)samples.push([line[i][0]+(line[i+1][0]-line[i][0])*t,line[i][1]+(line[i+1][1]-line[i][1])*t]);
   return {stops,xm,sp,u,dockEnd,trail:path(line,false),samples,a,b,d}}
 /* ---- vẽ ---- */
-function render(el,items,ts){const M=model(items,ts),Lay=layout(M),H=Lay.H,isl=Lay.isl,ML=M.filter(o=>!o.rb);
+function render(el,items,ts){
+  // bề ngang biển theo màn hình: điện thoại 400; màn rộng giữ đảo ~1,2 lần cỡ thật, biển rộng thêm (bậc 50 để ít phải xếp lại)
+  const cw=el.clientWidth||400,sc0=cw<520?cw/400:1.2;W=Math.max(400,Math.min(1400,Math.round(cw/sc0/50)*50));el.dataset.hdw=W;
+  const M=model(items,ts),Lay=layout(M),H=Lay.H,isl=Lay.isl,ML=M.filter(o=>!o.rb),dockZ=W*100/cw; // cột nút bên phải (~100 px)
   let s=`<svg class="hd-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Bản đồ học tập lớp ${esc(String(curK))}">${DEFS}<rect width="${W}" height="${H}" fill="url(#hdSea)"/>`;
   const q=rnd(31);for(let k=0;k<Math.round(H/260);k++)s+=`<ellipse cx="${f1(q()*W)}" cy="${f1(q()*H)}" rx="${f1(90+q()*80)}" ry="${f1(40+q()*30)}" fill="url(#hdGlint)"/>`;
   s+=`<rect class="hd-wave" width="${W+160}" height="${H}" fill="url(#hdWave)"/>`;
@@ -171,7 +179,14 @@ function render(el,items,ts){const M=model(items,ts),Lay=layout(M),H=Lay.H,isl=L
     if(o.locked)s+=`<g pointer-events="none">${ptsM(g,.5).filter((_,k)=>k%4===0).concat([[g.x,g.y]]).map(c=>`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(R*g.k*.75)}" fill="url(#hdFog)"/>`).join('')}</g>`;
     // số bài: ở dải biển bên trái (bên phải là cột nút Lý thuyết, Ôn tập…), chỗ trống gần đảo nhất
     const shapes=all.map(o2=>ptsM(o2,1.12)),free=(x,y)=>shapes.every(P=>[[0,0],[22,0],[-22,0],[0,22],[0,-22]].every(([a,b])=>!inside(P,[x+a,y+b])))&&Lay.rbs.every(r=>Math.abs(r.y-y)>40)&&Math.hypot(x-Lay.start.x,y-Lay.start.y)>80;
-    let tx=34,ty=g.y;found:for(let off=0;off<=260;off+=20)for(const sg of off?[-1,1]:[1])for(const x of [34,64,94]){if(free(x,g.y+sg*off)){tx=x;ty=g.y+sg*off;break found}}
+    // điện thoại: mép trái biển; màn rộng: sát bờ trái hoặc phải của chính đảo (tránh cột nút bên phải)
+    const gx=ptsM(g).map(v=>v[0]),gmn=Math.min(...gx),gmx=Math.max(...gx),xs=W>500?[gmn-28,gmn-58,gmx+28,gmx+58].filter(x=>x>24&&x<W-24-dockZ):[34,64,94];
+    let tx=xs[0]||34,ty=g.y;
+    if(W>500){ // màn rộng: số đặt trên mép bờ phía trên của chính đảo (trên trái, không được thì trên phải), lùi vào trong một chút
+      const sh=ptsM(g),busy=[...p.stops,p.xm];
+      for(const f of [q=>q[0]*.8+q[1],q=>-q[0]*.8+q[1]]){const e=sh.reduce((m,v)=>f(v)<f(m)?v:m),c=[e[0]+(g.x-e[0])*.12,e[1]+(g.y-e[1])*.12];
+        if(busy.every(b=>Math.hypot(b[0]-c[0],b[1]-c[1])>44)&&c[0]<W-24-dockZ){tx=c[0];ty=c[1];break}}}
+    else found:for(let off=0;off<=260;off+=20)for(const sg of off?[-1,1]:[1])for(const x of xs){if(free(x,g.y+sg*off)){tx=x;ty=g.y+sg*off;break found}}
     s+=`<g class="hd-tag" ${o.tagA} transform="translate(${tx},${f1(ty)})" role="button" tabindex="0"><circle r="26" fill="#000" fill-opacity="0"/><circle cx="2" cy="3" r="19" fill="#0003"/><circle r="19" fill="${dashed?'#0b4152':'#a8743a'}" stroke="${dashed?'#f3d9a1':'#fff6df'}" stroke-width="3"${dashed?' stroke-dasharray="4 3"':''}/><text y="7" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${String(o.tag).length>2?15:21}" fill="${dashed?'#f3d9a1':'#fff6df'}">${esc(String(o.tag))}</text>${o.warn?`<circle cx="15" cy="-15" r="7" fill="${o.warn==='late'?'#ef3b55':'#ff9f1a'}" stroke="#fff" stroke-width="2"/><text x="15" y="-11" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">!</text>`:''}</g></g>`;
   });
   // đảo kho báu cuối năm
@@ -190,6 +205,10 @@ function render(el,items,ts){const M=model(items,ts),Lay=layout(M),H=Lay.H,isl=L
   // mở ở chỗ thuyền đang đậu
   requestAnimationFrame(()=>{const sv=el.querySelector('.hd-svg');if(!sv||!ph)return;const sc=sv.getBoundingClientRect().width/W;el.scrollTop=Math.max(0,ph.sp[1]*sc-el.clientHeight*.55)});
 }
+// Đổi cỡ cửa sổ / xoay máy: bề ngang biển đổi bậc thì vẽ lại bản đồ đang mở
+let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const el=document.getElementById('tmap'),scr=document.getElementById('journey');
+  if(!el||!scr||!scr.classList.contains('on')||!el.dataset.hdw)return;const cw=el.clientWidth||400,sc0=cw<520?cw/400:1.2,w2=Math.max(400,Math.min(1400,Math.round(cw/sc0/50)*50));
+  if(String(w2)!==el.dataset.hdw&&typeof journey==='function')journey()},250)});
 return {render};
 })();
 // Lắc nhẹ điểm chạm bị khoá (dùng được cho cả nút HTML và điểm dừng SVG của hải đồ)
