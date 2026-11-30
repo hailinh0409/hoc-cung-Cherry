@@ -1,0 +1,251 @@
+% =====================================================================
+% Toán 6 · Bài 16 (KNTT): Phép nhân số nguyên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{truc-so} chia=1 (nhân là cộng lặp: nhảy trên trục, trạm 1; dãy tích tăng dần, trạm 2),
+%       \hinhmau{tinh-buoc} (nhân từ trái sang phải để thấy dấu của tích, trạm 3; tính sau khi gom thừa số chung, trạm 4).
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b16) khi hợp kỹ năng của trạm.
+% Mã bài: k6-b16 · phan: dai-so
+% =====================================================================
+\chude{Phép nhân số nguyên}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhân hai số nguyên khác dấu}
+\muctieu{Nhân hai phần số, kết quả mang dấu trừ.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\cherry{Chào \ten!}
+\cherry{$(-2)\cdot 4$ là tổng của $4$ số $-2$.}
+\hinhrieng{\hinhmau{truc-so}{tu=-9; den=1; thao=chon; dung=-8}}
+\lamhinh{Từ $0$, nhảy $4$ lần sang trái, mỗi lần $2$ bước!}{Chuẩn! $(-2)\cdot 4=-8$.}{Cộng $4$ số $-2$.}
+\nhac{-6}{Đếm đủ $4$ lần nhảy nhé!}
+\nhac{-4}{Đếm đủ $4$ lần nhảy nhé!}
+\nhac{-2}{Đếm đủ $4$ lần nhảy nhé!}
+\quytac{Nhân hai số khác dấu}{Nhân hai phần số, đặt dấu $-$. \[(-2)\cdot 4=-(2\cdot 4)=-8\]}
+\luuy{Mọi số nhân với $0$ đều bằng $0$. \[a\cdot 0=0\]}
+\tomtat{Muốn nhân hai số nguyên khác dấu, ta nhân hai phần số tự nhiên của chúng rồi đặt dấu $-$ trước kết quả. Tích của một số nguyên với $0$ bằng $0$.}
+\begin{thu}{$5\cdot(-6)=?$}
+\dung{$-30$}{$-(5\cdot 6)=-30$.}
+\sai{$30$}{Khác dấu: tích mang dấu gì?}
+\sai{$-1$}{Nhân, không phải cộng!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 15)
+%@ b = ngaunhien(2, 15)
+%@ dieukien: a*b != a + b
+Kết quả của phép tính $(-{{a}})\cdot{{b}}$ là
+\choice{\True $-{{a*b}}$}{${{a*b}}$ \sai{Hai thừa số khác dấu: tích mang dấu gì?}}{$-{{a+b}}$ \sai{Nhân hay cộng?}}
+\loigiai{$(-{{a}})\cdot{{b}}=-({{a}}\cdot{{b}})=-{{a*b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 15)
+%@ b = ngaunhien(2, 15)
+Tính ${{a}}\cdot(-{{b}})$.
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Tích hai số khác dấu mang dấu gì?}
+\loigiai{${{a}}\cdot(-{{b}})=-({{a}}\cdot{{b}})={{-a*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(5, 15)
+Một mũi khoan cứ mỗi phút khoan sâu thêm ${{a}}$ m (độ cao thay đổi $-{{a}}$ m mỗi phút). Sau ${{b}}$ phút, độ cao của mũi khoan thay đổi bao nhiêu mét?
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Khoan sâu xuống: độ cao tăng hay giảm?}
+\saithuong{{{-a-b}}}{Mỗi phút thay đổi $-{{a}}$ m, ${{b}}$ phút thì nhân hay cộng?}
+\loigiai{$(-{{a}})\cdot{{b}}={{-a*b}}$ (m).}
+\end{exfb}
+
+\begin{ex}
+Tích của hai số nguyên khác dấu là
+\choice{\True một số nguyên âm}{một số nguyên dương \sai{Thử tính $(-2)\cdot 3$ xem.}}{số $0$ \sai{Khi nào tích bằng $0$?}}{có thể âm hoặc dương \sai{Thử vài ví dụ: dấu có đổi không?}}
+\loigiai{Nhân hai phần số rồi đặt dấu $-$: tích luôn âm.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $(-3)\cdot 4=-12$}{$7\cdot(-5)=35$}{\True $(-9)\cdot 0=0$}{$(-1)\cdot 8=-7$}
+\loigiai{$7\cdot(-5)=-35$; $(-1)\cdot 8=-8$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhân hai số nguyên cùng dấu}
+\muctieu{Nhân hai phần số, kết quả mang dấu cộng.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\quytac{Quan sát}{$(-2)\cdot 2=-4$ \\ $(-2)\cdot 1=-2$ \\ $(-2)\cdot 0=0$ \\ $(-2)\cdot(-1)=\ ?$}
+\hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=2}}
+\lamhinh{Mỗi dòng tích tăng $2$. Chạm giá trị của $(-2)\cdot(-1)$!}{Chuẩn! $(-2)\cdot(-1)=2$.}{$-4$, $-2$, $0$, rồi đến số nào?}
+\nhac{-2}{Tích đang tăng dần mà!}
+\nhac{1}{Mỗi dòng tăng $2$ nhé!}
+\nhac{4}{Mỗi dòng tăng $2$ nhé!}
+\quytac{Nhân hai số cùng dấu}{Nhân hai phần số, đặt dấu $+$. \[(-3)\cdot(-4)=3\cdot 4=12\]}
+\tomtat{Muốn nhân hai số nguyên âm, ta nhân hai phần số tự nhiên của chúng. Tích của hai số nguyên cùng dấu là một số nguyên dương.}
+\begin{thu}{$(-5)\cdot(-7)=?$}
+\dung{$35$}{$5\cdot 7=35$, tích dương.}
+\sai{$-35$}{Hai số âm nhân nhau: tích mang dấu gì?}
+\sai{$-12$}{Nhân, không phải cộng!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 15)
+%@ b = ngaunhien(2, 15)
+%@ dieukien: a*b != a + b
+Kết quả của phép tính $(-{{a}})\cdot(-{{b}})$ là
+\choice{\True ${{a*b}}$}{$-{{a*b}}$ \sai{Hai thừa số cùng dấu: tích mang dấu gì?}}{$-{{a+b}}$ \sai{Nhân hay cộng?}}
+\loigiai{$(-{{a}})\cdot(-{{b}})={{a}}\cdot{{b}}={{a*b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 12)
+Tính $(-{{a}})^2$.
+\shortans{{{a*a}}}
+\saithuong{{{-a*a}}}{$(-{{a}})^2$ là tích của hai số nào? Hai số đó cùng dấu không?}
+\saithuong{{{-2*a}}}{Lũy thừa bậc $2$: nhân hai thừa số, hay nhân với $2$?}
+\loigiai{$(-{{a}})^2=(-{{a}})\cdot(-{{a}})={{a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính $(-{{10*a}})\cdot(-{{b}})$.
+\shortans{{{10*a*b}}}
+\saithuong{{{-10*a*b}}}{Hai thừa số cùng dấu: tích mang dấu gì?}
+\loigiai{$(-{{10*a}})\cdot(-{{b}})={{10*a}}\cdot{{b}}={{10*a*b}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $(-5)^2=25$}{$(-6)\cdot(-3)=-18$}{\True $(-3)\cdot(-4)=3\cdot 4$}{$(-1)\cdot(-1)=-1$}
+\loigiai{Tích hai số cùng dấu là số dương: $(-6)\cdot(-3)=18$; $(-1)\cdot(-1)=1$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 12)
+%@ b = ngaunhien(2, 12)
+Điền dấu: $(-{{a}})\cdot(-{{b}})\;\square\;{{a}}\cdot{{b}}$
+\choice{\True $=$}{$<$ \sai{Hai số âm nhân nhau ra số âm hay dương?}}{$>$ \sai{Tính cả hai vế rồi so sánh.}}
+\loigiai{$(-{{a}})\cdot(-{{b}})={{a*b}}$ và ${{a}}\cdot{{b}}={{a*b}}$, hai vế bằng nhau.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xác định dấu của một tích}
+\muctieu{Đếm số thừa số âm để biết dấu của tích.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(-1)*(-2)*(-3)}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Ba thừa số âm: tích âm.}{Chỉ có phép nhân: làm từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\quytac{Dấu của tích}{Số thừa số âm chẵn: tích dương. \\ Số thừa số âm lẻ: tích âm. \\ Có thừa số $0$: tích bằng $0$.}
+\tomtat{Trong một tích các số nguyên khác $0$: nếu có một số chẵn thừa số nguyên âm thì tích mang dấu $+$; nếu có một số lẻ thừa số nguyên âm thì tích mang dấu $-$. Tích có một thừa số bằng $0$ thì bằng $0$.}
+\begin{thu}{Dấu của $(-2)\cdot 5\cdot(-3)\cdot(-1)$?}
+\dung{Âm}{Có $3$ thừa số âm: lẻ.}
+\sai{Dương}{Đếm lại số thừa số âm!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ c = ngaunhien(2, 20)
+Không tính, cho biết tích $(-{{a}})\cdot{{b}}\cdot(-{{c}})$ là
+\choice{\True một số nguyên dương}{một số nguyên âm \sai{Có mấy thừa số âm: chẵn hay lẻ?}}{số $0$ \sai{Có thừa số nào bằng $0$ không?}}{không xác định được dấu \sai{Đếm số thừa số âm thì biết được dấu không?}}
+\loigiai{Có $2$ thừa số âm (số chẵn) nên tích dương.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ c = ngaunhien(2, 20)
+Không tính, cho biết tích $(-{{a}})\cdot(-{{b}})\cdot(-{{c}})$ là
+\choice{\True một số nguyên âm}{một số nguyên dương \sai{Có mấy thừa số âm: chẵn hay lẻ?}}{số $0$ \sai{Có thừa số nào bằng $0$ không?}}{không xác định được dấu \sai{Đếm số thừa số âm thì biết được dấu không?}}
+\loigiai{Có $3$ thừa số âm (số lẻ) nên tích âm.}
+\end{ex}
+
+\begin{ex}
+Tích của $5$ số nguyên âm và $2$ số nguyên dương là
+\choice{\True một số nguyên âm}{một số nguyên dương \sai{$5$ là số chẵn hay số lẻ?}}{số $0$ \sai{Có thừa số nào bằng $0$ không?}}{không xác định được dấu \sai{Đếm số thừa số âm thì biết được dấu không?}}
+\loigiai{Có $5$ thừa số âm (số lẻ) nên tích mang dấu $-$.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 12)
+Tính $(-1)^{{{n}}}$.
+\shortans{{{(-1)^n}}}
+\saithuong{{{-((-1)^n)}}}{Có mấy thừa số $-1$: chẵn hay lẻ?}
+\saithuong{{{-n}}}{Lũy thừa là nhân, không phải nhân với số mũ.}
+\loigiai{$(-1)^{{{n}}}$ là tích của ${{n}}$ thừa số $-1$; mỗi thừa số có phần số là $1$, dấu theo số thừa số âm, nên $(-1)^{{{n}}}={{(-1)^n}}$.}
+\end{exfb}
+
+\begin{exfb}
+Tính tích $(-1)\cdot(-2)\cdot(-3)\cdot(-4)\cdot(-5)\cdot(-6)$.
+\shortans{720}
+\saithuong{-720}{Có mấy thừa số âm: chẵn hay lẻ?}
+\loigiai{Có $6$ thừa số âm (số chẵn) nên tích dương: $1\cdot 2\cdot 3\cdot 4\cdot 5\cdot 6=720$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính nhanh nhờ tính chất phép nhân}
+\muctieu{Dùng tính chất phân phối, kết hợp để tính nhanh với số nguyên.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí). Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính về số nguyên (ví dụ: tính lỗ lãi khi buôn bán,...).}
+\tinhchat{Phân phối}{\[a\cdot b+a\cdot c=a\cdot(b+c)\]}
+\cherry{$(-7)\cdot 37+(-7)\cdot 63$: gom $-7$ ra!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(-7)*(37+63)}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $-700$.}{Trong ngoặc trước nhé.}
+\nhac{ngoac}{Trong ngoặc trước: được tròn trăm!}
+\tinhchat{Giao hoán, kết hợp}{Đổi chỗ, nhóm các thừa số để được số tròn chục, tròn trăm. \[(-4)\cdot 17\cdot(-25)=[(-4)\cdot(-25)]\cdot 17\]}
+\tomtat{Phép nhân số nguyên có tính chất giao hoán, kết hợp, nhân với $1$ và phân phối đối với phép cộng: $a\cdot(b+c)=a\cdot b+a\cdot c$. Dùng các tính chất này để nhóm thừa số, gom thừa số chung, đưa về số tròn chục, tròn trăm.}
+\begin{thu}{Tính nhanh $(-4)\cdot 17\cdot(-25)$: nên nhóm}
+\dung{$[(-4)\cdot(-25)]\cdot 17$}{$(-4)\cdot(-25)=100$, tròn trăm.}
+\sai{$[(-4)\cdot 17]\cdot(-25)$}{Cặp nào nhân ra số tròn trăm?}
+\sai{$(-4)\cdot[17\cdot(-25)]$}{Cặp nào nhân ra số tròn trăm?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(12, 49)
+%@ b = ngaunhien(21, 79)
+Để tính nhanh $(-{{a}})\cdot{{b}}+(-{{a}})\cdot{{100-b}}$, ta viết
+\choice{\True $(-{{a}})\cdot({{b}}+{{100-b}})$}{$(-{{a}})\cdot{{b}}\cdot{{100-b}}$ \sai{Gom thừa số chung xong, hai phần còn lại cộng hay nhân?}}{$(-{{a}})+({{b}}+{{100-b}})$ \sai{Thừa số chung nhân hay cộng với tổng?}}
+\loigiai{$(-{{a}})$ là thừa số chung: $(-{{a}})\cdot{{b}}+(-{{a}})\cdot{{100-b}}=(-{{a}})\cdot({{b}}+{{100-b}})=(-{{a}})\cdot 100$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(21, 79)
+Tính hợp lí: $(-{{a}})\cdot{{b}}+(-{{a}})\cdot{{100-b}}$.
+\shortans{{{-100*a}}}
+\saithuong{{{100*a}}}{Tích của một số âm với một số dương mang dấu gì?}
+\loigiai{$=(-{{a}})\cdot({{b}}+{{100-b}})=(-{{a}})\cdot 100={{-100*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ d = ngaunhien(8, 15)
+%@ s = ngaunhien(2, 8)
+Trong một cuộc thi, mỗi câu đúng được $5$ điểm, mỗi câu sai bị trừ $2$ điểm, câu bỏ qua được $0$ điểm. Bạn An trả lời đúng ${{d}}$ câu, sai ${{s}}$ câu và bỏ qua $3$ câu. An được bao nhiêu điểm?
+\shortans{{{5*d-2*s}}}
+\saithuong{{{5*d+2*s}}}{Mỗi câu sai ứng với số điểm âm hay dương?}
+\loigiai{${{d}}\cdot 5+{{s}}\cdot(-2)+3\cdot 0={{5*d}}+(-{{2*s}})={{5*d-2*s}}$ (điểm).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 50)
+%@ c = ngaunhien(2, 9)
+Tính $(-{{a}})\cdot({{b}}-{{c}})-{{b}}\cdot(-{{a}})$.
+\shortans{{{a*c}}}
+\saithuong{{{-a*c}}}{Bỏ ngoặc: $(-{{a}})\cdot(-{{c}})$ mang dấu gì?}
+\loigiai{$=(-{{a}})\cdot{{b}}-(-{{a}})\cdot{{c}}+{{a}}\cdot{{b}}=-{{a*b}}+{{a*c}}+{{a*b}}={{a*c}}$.}
+\end{exfb}
+
+\begin{extf}
+Với mọi số nguyên $a,\ b,\ c$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $a\cdot b=b\cdot a$}{\True $a\cdot(b-c)=a\cdot b-a\cdot c$}{$(-a)\cdot b=a\cdot b$}{$a\cdot 1=1$}
+\loigiai{$(-a)\cdot b=-(a\cdot b)$, chỉ bằng $a\cdot b$ khi tích bằng $0$. $a\cdot 1=a$.}
+\end{extf}
+\end{tram}
