@@ -1,0 +1,196 @@
+% =====================================================================
+% Toán 6 · Bài 21 (KNTT): Hình có trục đối xứng.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Hình: \hinhmau{hinh-hoc} (tam giác cân có hai đường thẳng để chạm chọn trục; hình chữ nhật có bốn đường thẳng
+%       để chạm hai trục; hình vuông với bốn trục; mặt tiền ngôi nhà có trục). Hình gấp/hoàn thiện đối xứng
+%       chưa có: ghi % HÌNH. Câu lấy sao nói rõ bằng lời, không phụ thuộc hình.
+% Mỗi trạm: chat ngắn + 5–6 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b21) khi hợp kỹ năng của trạm.
+% Chữ cái in hoa: chỉ dùng chữ rõ ràng ở kiểu chữ in thông thường (có trục: A, H, M, O, T, U, V, X, Y;
+% không có trục: F, G, L, N, P, R, S, Z).
+% Mã bài: k6-b21 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình có trục đối xứng}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra hình có trục đối xứng}
+\muctieu{Gấp hình theo một đường thẳng để kiểm tra hai phần có chồng khít lên nhau không.}
+\yccd{Nhận biết được trục đối xứng của một hình phẳng.}
+\cherry{Chào \ten!}
+\cherry{Gấp đôi: hai phần khít nhau?}
+% HÌNH: (chưa có) gấp tam giác cân theo đường thẳng AH: nửa trái lật sang phải, chồng khít lên nửa phải.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,3.2),B(0,0),C(4,0),H(2,0),K(3,1.6); doan=AB,AC,BC; canh=AB:1,AC:1; duong=AH,BK; thao=chon; dung=duong:AH; chon=duong}}
+\lamhinh{Gấp theo đường nào thì hai phần khít nhau?}{Chuẩn! $AH$ là trục đối xứng.}{Đường chia hình thành hai nửa giống hệt.}
+\nhac{duong:BK}{Gấp theo $BK$, hai phần có bằng nhau không?}
+\dinhnghia{Trục đối xứng}{Hình có trục đối xứng: có một đường thẳng $d$ chia hình thành hai phần, gấp hình theo $d$ thì hai phần chồng khít lên nhau. \\ Đường thẳng $d$ là trục đối xứng của hình.}
+\tomtat{Hình có trục đối xứng là hình mà có một đường thẳng chia hình thành hai phần, nếu gấp hình theo đường thẳng đó thì hai phần chồng khít lên nhau. Đường thẳng đó được gọi là trục đối xứng của hình. Hai phần ở hai bên trục đối xứng có hình dạng và kích thước như nhau.}
+\begin{thu}{Gấp tờ giấy hình chữ nhật theo đường nối trung điểm hai cạnh dài: hai nửa khít nhau. Đường đó là?}
+\dung{Trục đối xứng}{Gấp theo nó, hai phần chồng khít.}
+\sai{Đường chéo}{Đường chéo nối hai đỉnh mà!}
+\sai{Cạnh của hình}{Đường này nằm bên trong hình mà!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Gấp một tờ giấy hình vuông $ABCD$ theo đường thẳng $AC$ thì hai phần chồng khít lên nhau. Đường thẳng $AC$ là
+\choice{\True một trục đối xứng của hình vuông}{một cạnh của hình vuông \sai{$A$, $C$ có phải hai đỉnh kề nhau không?}}{đường thẳng không chia hình thành hai phần \sai{Gấp theo $AC$ thì hình bị chia thành mấy phần?}}
+\loigiai{Gấp theo $AC$, hai phần chồng khít lên nhau nên đường thẳng $AC$ là một trục đối xứng của hình vuông.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Hình nào sau đây có trục đối xứng?
+\choice{\True Tam giác đều}{Hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông \sai{Gấp thử theo nhiều đường: có lần nào hai phần khít nhau?}}{Chữ cái in hoa N \sai{Gấp đôi chữ N theo chiều dọc, chiều ngang: hai nửa có khít?}}{Chữ cái in hoa S \sai{Gấp đôi chữ S theo chiều dọc, chiều ngang: hai nửa có khít?}}
+\loigiai{Gấp tam giác đều theo đường thẳng đi qua một đỉnh và trung điểm cạnh đối diện thì hai phần chồng khít. Ba hình còn lại không có đường gấp nào như vậy.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 12)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tờ giấy hình chữ nhật dài ${{2*a}}$ cm, rộng ${{b}}$ cm. Gấp theo trục đối xứng là đường thẳng đi qua trung điểm của hai cạnh dài, hai phần chồng khít lên nhau. Mỗi phần có diện tích bao nhiêu xăng-ti-mét vuông?
+\shortans{{{a*b}}}
+\saithuong{{{2*a*b}}}{Đó là cả tờ giấy. Mỗi phần chiếm mấy phần tờ giấy?}
+\loigiai{Hai phần chồng khít nên bằng nhau, mỗi phần là nửa tờ giấy: hình chữ nhật ${{a}}$ cm $\times$ ${{b}}$ cm. Diện tích: ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{cm}^2)$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 12)
+Gấp một đoạn thẳng $AB$ dài ${{2*a}}$ cm sao cho điểm $A$ trùng điểm $B$. Nếp gấp cắt $AB$ tại $M$. Tính độ dài $AM$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là cả đoạn $AB$. $AM$ là phần nào?}
+\loigiai{Gấp cho $A$ trùng $B$ thì $MA$ chồng khít lên $MB$, nên $AM=MB={{2*a}}:2={{a}}$ (cm). Nếp gấp là một trục đối xứng của đoạn thẳng $AB$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 4, 6, 8, 10)
+Gấp một tờ giấy hình vuông cạnh ${{a}}$ cm theo một đường chéo, hai phần chồng khít lên nhau. Mỗi phần có diện tích bao nhiêu xăng-ti-mét vuông?
+\shortans{{{a*a/2}}}
+\saithuong{{{a*a}}}{Đó là cả tờ giấy. Hai phần khít nhau thì mỗi phần bằng bao nhiêu?}
+\loigiai{Đường chéo là trục đối xứng, hai phần chồng khít nên bằng nhau. Mỗi phần: ${{a*a}}:2={{a*a/2}}\ (\mathrm{cm}^2)$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chỉ ra trục đối xứng}
+\muctieu{Chỉ ra trục đối xứng và đếm số trục đối xứng của các hình đã học.}
+\yccd{Nhận biết được trục đối xứng của một hình phẳng.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(5,0),C(5,3),D(0,3),M(2.5,0),N(2.5,3),P(0,1.5),Q(5,1.5); doan=AB,BC,CD,DA; duong=MN,PQ,AC,BD; thao=chon; dung=duong:MN,duong:PQ; chon=duong}}
+\lamhinh{Chạm các trục đối xứng của hình chữ nhật!}{Chuẩn! Hình chữ nhật có $2$ trục.}{Gấp theo đường nào thì hai nửa khít nhau?}
+\nhac{duong:AC}{Gấp theo đường chéo, hai nửa có khít không?}
+\nhac{duong:BD}{Gấp theo đường chéo, hai nửa có khít không?}
+% HÌNH: (chưa có) chạm/vẽ trục đối xứng trên tam giác đều (3 trục), lục giác đều (6 trục), hình thang cân (1 trục).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(3,3),D(0,3),M(1.5,0),N(1.5,3),P(0,1.5),Q(3,1.5); doan=AB,BC,CD,DA; duong=MN,PQ,AC,BD}}
+\tinhchat{Số trục đối xứng}{Tam giác đều: $3$. Hình vuông: $4$. Lục giác đều: $6$. \\ Hình chữ nhật không là hình vuông: $2$ (hai đường thẳng nối trung điểm hai cạnh đối). \\ Hình thoi không là hình vuông: $2$ (hai đường chéo). \\ Hình thang cân: $1$ (đường thẳng nối trung điểm hai đáy). \\ Hình tròn: mọi đường thẳng đi qua tâm.}
+\tomtat{Tam giác đều có $3$ trục đối xứng; hình vuông có $4$ trục đối xứng (hai đường chéo và hai đường thẳng nối trung điểm hai cạnh đối); lục giác đều có $6$ trục đối xứng. Hình chữ nhật không là hình vuông có $2$ trục đối xứng là hai đường thẳng nối trung điểm các cạnh đối. Hình thoi không là hình vuông có $2$ trục đối xứng là hai đường chéo. Hình thang cân có $1$ trục đối xứng là đường thẳng đi qua trung điểm hai đáy. Hình tròn có vô số trục đối xứng: mọi đường thẳng đi qua tâm. Hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông thì không có trục đối xứng.}
+\begin{thu}{Tam giác đều có mấy trục đối xứng?}
+\dung{$3$}{Mỗi trục qua một đỉnh và trung điểm cạnh đối diện.}
+\sai{$1$}{Gấp theo đường qua đỉnh khác thử xem!}
+\sai{$6$}{Tam giác đều có mấy đỉnh?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hình vuông có bao nhiêu trục đối xứng?
+\choice{\True $4$}{$2$ \sai{Hai đường chéo có phải trục đối xứng không?}}{$1$ \sai{Gấp theo đường khác thử xem!}}{$8$ \sai{Đếm lại: mỗi trục qua tâm hình vuông.}}
+\loigiai{Hai đường chéo và hai đường thẳng nối trung điểm hai cạnh đối: $4$ trục.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Lục giác đều có bao nhiêu trục đối xứng?
+\choice{\True $6$}{$3$ \sai{Ba đường chéo chính là trục. Còn đường nào khác không?}}{$2$ \sai{Gấp theo đường qua hai đỉnh đối diện, qua trung điểm hai cạnh đối diện: có mấy đường?}}{$12$ \sai{Mỗi trục đi qua hai đỉnh hoặc hai trung điểm cạnh. Đếm lại nhé!}}
+\loigiai{$3$ đường thẳng chứa ba đường chéo chính và $3$ đường thẳng đi qua trung điểm hai cạnh đối diện: $6$ trục.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(3, 12)
+Hình vuông $ABCD$ có cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Đường thẳng $AC$ là một trục đối xứng của hình vuông.}{\True Đường thẳng đi qua trung điểm của $AB$ và trung điểm của $CD$ là một trục đối xứng.}{Hình vuông $ABCD$ có đúng $2$ trục đối xứng.}{\True Gấp hình theo đường thẳng $AC$ thì điểm $B$ trùng điểm $D$.}
+\loigiai{Hình vuông có $4$ trục: hai đường chéo và hai đường thẳng nối trung điểm hai cạnh đối. Gấp theo $AC$: $AB$ chồng lên $AD$ (cùng dài ${{a}}$ cm), nên $B$ trùng $D$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 15)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a > b
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Trục đối xứng $d$ đi qua trung điểm $M$ của $AB$ và trung điểm $N$ của $CD$. Tính độ dài đoạn $MN$ (đơn vị: cm).
+\shortans{{{b}}}
+\saithuong{{{a}}}{$MN$ nối hai cạnh $AB$, $CD$: nó dài bằng cạnh nào?}
+\loigiai{$MN$ chia hình chữ nhật thành hai hình chữ nhật bằng nhau $AMND$ và $MBCN$; $MN$ dài bằng $BC={{b}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 12)
+Lục giác đều $ABCDEF$ có cạnh ${{a}}$ cm. Đường thẳng $AD$ là một trục đối xứng. Tính độ dài đường chéo chính $AD$ (đơn vị: cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$AD$ là cạnh hay đường chéo chính?}
+\loigiai{Lục giác đều ghép từ $6$ tam giác đều cạnh ${{a}}$ cm chung đỉnh $O$, nên $AD=OA+OD={{2*a}}$ (cm).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm trục đối xứng trong tự nhiên, kiến trúc}
+\muctieu{Nhận ra trục đối xứng ở lá cây, con vật, chữ cái, công trình.}
+\yccd{Nhận biết được những hình phẳng trong tự nhiên có trục đối xứng (khi quan sát trên hình ảnh 2 chiều). Nhận biết được tính đối xứng trong Toán học, tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo,... Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đối xứng (ví dụ: nhận biết vẻ đẹp của một số loài thực vật, động vật trong tự nhiên có tâm đối xứng hoặc có trục đối xứng).}
+\cherry{Đối xứng có ở khắp nơi!}
+% HÌNH: (chưa có) ảnh 2 chiều: chiếc lá (trục là gân giữa), con bướm, mặt tiền Văn Miếu; học sinh chạm vẽ trục.
+% HÌNH: (chưa có) các chữ cái in hoa A, H, M, N, S, T, Z vẽ bằng nét (không nghiêng); học sinh chạm chữ có trục, chạm vẽ trục.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(4,3),D(2,4.5),E(0,3),M(2,0); doan=AB,BC,CD,DE,EA; duong=DM:d}}
+\vidu{Mặt tiền ngôi nhà}{Đường thẳng $d$ đi qua nóc nhà và trung điểm chân tường là trục đối xứng.}
+\luuy{Chữ cái in hoa có trục đối xứng: A, H, M, O, T, U, V, X, Y. \\ Không có trục đối xứng: F, G, L, N, P, R, S, Z.}
+\tomtat{Nhiều hình trong tự nhiên có trục đối xứng: chiếc lá (trục là gân giữa), con bướm, bông hoa; nhiều công trình kiến trúc (mặt tiền đình, chùa, nhà), hoa văn, logo cũng có trục đối xứng. Các chữ cái in hoa A, H, M, O, T, U, V, X, Y có trục đối xứng; các chữ F, G, L, N, P, R, S, Z không có trục đối xứng.}
+\begin{thu}{Chữ cái in hoa nào có trục đối xứng?}
+\dung{T}{Trục là đường thẳng đứng ở giữa.}
+\sai{F}{Gấp đôi chữ F: hai nửa có khít?}
+\sai{L}{Gấp đôi chữ L: hai nửa có khít?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Chữ cái in hoa nào sau đây có trục đối xứng?
+\choice{\True A}{N \sai{Gấp đôi chữ này theo chiều dọc, chiều ngang: hai nửa có khít?}}{S \sai{Gấp đôi chữ này theo chiều dọc, chiều ngang: hai nửa có khít?}}{Z \sai{Gấp đôi chữ này theo chiều dọc, chiều ngang: hai nửa có khít?}}
+\loigiai{Chữ A có trục đối xứng là đường thẳng đứng đi qua đỉnh chữ. Các chữ N, S, Z không có trục đối xứng.}
+\end{ex}
+
+\begin{exfb}
+%@ s = ngaunhien(6, 25)
+Một chiếc lá có trục đối xứng là gân giữa. Phần lá bên trái gân giữa có diện tích ${{s}}\ \mathrm{cm}^2$. Cả chiếc lá có diện tích bao nhiêu xăng-ti-mét vuông?
+\shortans{{{2*s}}}
+\saithuong{{{s}}}{Phần bên phải gân giữa thì sao?}
+\loigiai{Gấp theo gân giữa, hai nửa chồng khít nên bằng nhau. Cả lá: $2\cdot{{s}}={{2*s}}\ (\mathrm{cm}^2)$.}
+\end{exfb}
+
+\begin{exfb}
+Trong các chữ cái in hoa M, F, G, X, Y, L, P, U, R có bao nhiêu chữ cái có trục đối xứng?
+\shortans{4}
+\saithuong{9}{Gấp thử từng chữ: chữ nào gấp không khít?}
+\saithuong{3}{Xem lại chữ U và chữ Y nhé!}
+\loigiai{Các chữ có trục đối xứng: M, X, Y, U.}
+\end{exfb}
+
+\begin{exfb}
+%@ c = ngaunhien(2, 6)
+%@ w = ngaunhien(14, 20)
+%@ dieukien: 2*c + 2 < w
+Mặt tiền một ngôi nhà rộng ${{w}}$ m có trục đối xứng là đường thẳng đứng đi qua giữa cửa chính. Một cửa sổ bên trái cách trục ${{c}}$ m; khi gấp theo trục, nó chồng khít lên cửa sổ bên phải. Cửa sổ bên phải cách trục bao nhiêu mét?
+\shortans{{{c}}}
+\saithuong{{{2*c}}}{Đó là khoảng cách giữa hai cửa sổ. Hỏi cách trục.}
+\saithuong{{{w - c}}}{Gấp theo trục, khoảng cách đến trục có đổi không?}
+\loigiai{Gấp theo trục, cửa sổ trái chồng khít lên cửa sổ phải nên hai cửa sổ cách trục bằng nhau: ${{c}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 7)
+Một con bướm có trục đối xứng là đường thẳng dọc theo thân. Cánh bên trái có ${{k}}$ chấm tròn. Cả hai cánh có bao nhiêu chấm tròn?
+\shortans{{{2*k}}}
+\saithuong{{{k}}}{Cánh bên phải có bao nhiêu chấm?}
+\loigiai{Gấp theo trục, cánh trái chồng khít lên cánh phải nên cánh phải cũng có ${{k}}$ chấm. Cả hai cánh: ${{2*k}}$ chấm.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hình con bướm (nhìn từ trên xuống, cánh xòe) có trục đối xứng.}{Chữ cái in hoa N có trục đối xứng.}{\True Mặt tiền của nhiều ngôi đình, ngôi chùa có trục đối xứng.}{Bông hoa có $5$ cánh giống hệt nhau, xếp đều quanh nhụy, có đúng $1$ trục đối xứng.}
+\loigiai{Chữ N không có trục đối xứng. Bông hoa $5$ cánh đều có $5$ trục đối xứng: mỗi trục đi qua nhụy và giữa một cánh.}
+\end{extf}
+\end{tram}

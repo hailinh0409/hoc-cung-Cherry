@@ -1,0 +1,310 @@
+% =====================================================================
+% Toán 6 · Bài 19 (KNTT): Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 5 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Hình: \hinhmau{hinh-hoc} (tọa độ đúng: hình chữ nhật 5×2,5; hình thoi đường chéo 6 và 4; hình bình hành
+%       A(1;2,5) B(5;2,5) C(4;0) D(0;0); hình thang cân đáy 2,6 và 5), chạm chọn cạnh/góc/đoạn.
+%       Câu lấy sao tự nói rõ bằng lời, không phụ thuộc hình.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b19) khi hợp kỹ năng của trạm.
+% Mã bài: k6-b19 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Mô tả hình chữ nhật}
+\muctieu{Nêu các cạnh đối, góc, đường chéo của hình chữ nhật.}
+\yccd{Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân.}
+\cherry{Chào \ten!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,2.5),B(5,2.5),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; goc=DAB:v,ABC:v,BCD:v,CDA:v; thao=chon; dung=CD; chon=doan}}
+\lamhinh{Chạm cạnh bằng cạnh $AB$!}{Chuẩn! $AB=CD$.}{Cạnh đối diện với $AB$.}
+\nhac{AC}{Đó là đường chéo!}
+\nhac{BD}{Đó là đường chéo!}
+\nhac{AD}{$AD$ có đối diện $AB$ không?}
+\tinhchat{Hình chữ nhật $ABCD$}{Bốn góc ở các đỉnh bằng nhau và đều là góc vuông. \\ Các cạnh đối bằng nhau: $AB=CD$, $AD=BC$. \\ Các cạnh đối song song: $AB$ song song với $CD$, $AD$ song song với $BC$. \\ Hai đường chéo bằng nhau: $AC=BD$.}
+\tomtat{Hình chữ nhật $ABCD$ có: bốn góc ở các đỉnh $A$, $B$, $C$, $D$ bằng nhau và đều là góc vuông; hai cặp cạnh đối bằng nhau ($AB=CD$, $AD=BC$); hai cặp cạnh đối song song ($AB$ song song với $CD$, $AD$ song song với $BC$); hai đường chéo bằng nhau ($AC=BD$).}
+\begin{thu}{Hình chữ nhật $ABCD$ có $AB=7$ cm, $BC=4$ cm. $CD=\;?$}
+\dung{$7$ cm}{$CD$ đối diện $AB$.}
+\sai{$4$ cm}{$CD$ đối diện cạnh nào?}
+\sai{$11$ cm}{Một cạnh thôi, không cộng!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(5, 15)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Tính độ dài cạnh $AD$ (đơn vị: cm).
+\shortans{{{b}}}
+\saithuong{{{a}}}{$AD$ đối diện cạnh nào?}
+\saithuong{{{a + b}}}{Đề hỏi một cạnh thôi.}
+\loigiai{$AD$ và $BC$ là hai cạnh đối nên $AD=BC={{b}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ d = ngaunhien(5, 20)
+Hình chữ nhật $ABCD$ có đường chéo $AC={{d}}$ cm. Độ dài đường chéo $BD$ là
+\choice{\True ${{d}}$ cm}{${{2*d}}$ cm \sai{Hai đường chéo hình chữ nhật dài như thế nào so với nhau?}}{Chưa tính được \sai{Hình chữ nhật có tính chất gì về hai đường chéo?}}
+\loigiai{Hai đường chéo của hình chữ nhật bằng nhau nên $BD=AC={{d}}$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ k = ngaunhien(1, 4)
+Hình chữ nhật $ABCD$ có $AB={{4*k}}$ cm, $BC={{3*k}}$ cm, $AC={{5*k}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $CD={{4*k}}$ cm.}{\True $BD={{5*k}}$ cm.}{$AD={{4*k}}$ cm.}{\True Góc ở đỉnh $B$ là góc vuông.}
+\loigiai{Cạnh đối bằng nhau: $CD=AB={{4*k}}$ cm, $AD=BC={{3*k}}$ cm. Hai đường chéo bằng nhau: $BD=AC={{5*k}}$ cm. Bốn góc đều vuông.}
+\end{extf}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 5)
+Hình chữ nhật $ABCD$ có $AB={{4*k}}$ cm, $BC={{3*k}}$ cm và đường chéo $BD={{5*k}}$ cm. Tính tổng $AC+CD$ (đơn vị: cm).
+\shortans{{{9*k}}}
+\saithuong{{{8*k}}}{$AC$ là cạnh hay đường chéo?}
+\saithuong{{{7*k}}}{$CD$ đối diện cạnh nào?}
+\loigiai{$AC=BD={{5*k}}$ cm (hai đường chéo bằng nhau), $CD=AB={{4*k}}$ cm. Tổng: ${{5*k}}+{{4*k}}={{9*k}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Hình chữ nhật luôn có tính chất nào sau đây?
+\choice{\True Hai đường chéo bằng nhau}{Bốn cạnh bằng nhau \sai{Cạnh dài và cạnh ngắn có bằng nhau không?}}{Chỉ có một cặp cạnh đối song song \sai{Cặp cạnh $AD$, $BC$ có song song không?}}
+\loigiai{Hình chữ nhật có hai đường chéo bằng nhau. Các cạnh đối bằng nhau nhưng hai cạnh kề nói chung không bằng nhau; cả hai cặp cạnh đối đều song song.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Mô tả hình thoi}
+\muctieu{Nêu bốn cạnh bằng nhau, hai đường chéo vuông góc của hình thoi.}
+\yccd{Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,2),B(3,0),C(0,-2),D(-3,0),O(0,0); doan=AB,BC,CD,DA,AC,BD; goc=AOB:v; thao=chon; dung=BC,CD,DA; chon=doan}}
+\lamhinh{Chạm các cạnh bằng cạnh $AB$!}{Chuẩn! Bốn cạnh bằng nhau.}{Hình thoi có mấy cạnh bằng nhau?}
+\nhac{AC}{Đó là đường chéo!}
+\nhac{BD}{Đó là đường chéo!}
+\tinhchat{Hình thoi $ABCD$}{Bốn cạnh bằng nhau: $AB=BC=CD=DA$. \\ Hai đường chéo $AC$ và $BD$ vuông góc với nhau. \\ Các cạnh đối song song: $AB$ song song với $CD$, $AD$ song song với $BC$. \\ Các góc đối bằng nhau: góc $A$ bằng góc $C$, góc $B$ bằng góc $D$.}
+\luuy{Hai đường chéo của hình thoi vuông góc, nhưng nói chung không bằng nhau.}
+\tomtat{Hình thoi $ABCD$ có: bốn cạnh bằng nhau ($AB=BC=CD=DA$); hai đường chéo $AC$ và $BD$ vuông góc với nhau; các cạnh đối song song ($AB$ song song với $CD$, $AD$ song song với $BC$); các góc đối bằng nhau (góc ở đỉnh $A$ bằng góc ở đỉnh $C$, góc ở đỉnh $B$ bằng góc ở đỉnh $D$). Hai đường chéo của hình thoi nói chung không bằng nhau.}
+\begin{thu}{Hình thoi $ABCD$ có $AB=5$ cm. $CD=\;?$}
+\dung{$5$ cm}{Bốn cạnh hình thoi bằng nhau.}
+\sai{$10$ cm}{Bốn cạnh hình thoi thế nào?}
+\sai{Chưa tính được}{Hình thoi có tính chất gì về cạnh?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 15)
+Hình thoi $ABCD$ có cạnh $AB={{a}}$ cm. Tính độ dài cạnh $CD$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Bốn cạnh hình thoi dài như thế nào?}
+\saithuong{{{4*a}}}{Đề hỏi một cạnh hay tổng bốn cạnh?}
+\loigiai{Bốn cạnh của hình thoi bằng nhau nên $CD=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+Hai đường chéo của mọi hình thoi
+\choice{\True vuông góc với nhau}{luôn bằng nhau \sai{Hình thoi "dẹt" có hai đường chéo dài bằng nhau không?}}{song song với nhau \sai{Hai đường chéo có cắt nhau không?}}
+\loigiai{Hai đường chéo của hình thoi vuông góc với nhau; nói chung chúng không bằng nhau.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(3, 12)
+Cho hình thoi $ABCD$ có cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $DA={{a}}$ cm.}{\True $AC$ vuông góc với $BD$.}{$AC=BD$ với mọi hình thoi.}{\True $AD$ song song với $BC$.}
+\loigiai{Bốn cạnh bằng nhau nên $DA={{a}}$ cm. Hai đường chéo vuông góc. Hai đường chéo nói chung không bằng nhau (chỉ bằng nhau khi hình thoi là hình vuông). Các cạnh đối song song.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 12)
+Tứ giác $MNPQ$ có $MN=NP=PQ=QM={{a}}$ cm (không cho biết góc). Chắc chắn $MNPQ$ là
+\choice{\True hình thoi}{hình vuông \sai{Đề có cho bốn góc vuông không?}}{hình chữ nhật \sai{Đề có cho bốn góc vuông không?}}{hình thang cân \sai{Hình thang cân có bốn cạnh bằng nhau không?}}
+\loigiai{Tứ giác có bốn cạnh bằng nhau là hình thoi. Muốn là hình vuông còn cần bốn góc vuông.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 15)
+Hình thoi $ABCD$ có cạnh $AB={{a}}$ cm. Tính tổng $BC+CD+DA$ (đơn vị: cm).
+\shortans{{{3*a}}}
+\saithuong{{{4*a}}}{Tổng này có mấy cạnh?}
+\saithuong{{{2*a}}}{Tổng này có mấy cạnh?}
+\loigiai{Bốn cạnh bằng nhau nên $BC+CD+DA=3\cdot{{a}}={{3*a}}$ (cm).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Mô tả hình bình hành}
+\muctieu{Nêu các cạnh đối, góc đối, đường chéo của hình bình hành.}
+\yccd{Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1,2.5),B(5,2.5),C(4,0),D(0,0); doan=AB,BC,CD,DA; songsong=AB:1,DC:1,DA:2,CB:2; goc=DAB:1,ABC:0,BCD:0,CDA:0; thao=chon; dung=goc:BCD; chon=goc}}
+\lamhinh{Chạm góc bằng góc $A$!}{Chuẩn! Góc đối bằng nhau.}{Góc ở đỉnh đối diện với $A$.}
+\nhac{goc:ABC}{$B$ có đối diện $A$ không?}
+\nhac{goc:CDA}{$D$ có đối diện $A$ không?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1,2.5),B(5,2.5),C(4,0),D(0,0),O(2.5,1.25); doan=AB,BC,CD,DA,AC,BD; canh=OA:1,OC:1,OB:2,OD:2}}
+\tinhchat{Hình bình hành $ABCD$}{Các cạnh đối bằng nhau: $AB=CD$, $AD=BC$. \\ Các cạnh đối song song: $AB$ song song với $CD$, $AD$ song song với $BC$. \\ Các góc đối bằng nhau: góc $A$ bằng góc $C$, góc $B$ bằng góc $D$. \\ Hai đường chéo cắt nhau tại trung điểm $O$ của mỗi đường: $OA=OC$, $OB=OD$.}
+\tomtat{Hình bình hành $ABCD$ có: các cạnh đối bằng nhau ($AB=CD$, $AD=BC$); các cạnh đối song song ($AB$ song song với $CD$, $AD$ song song với $BC$); các góc đối bằng nhau (góc ở đỉnh $A$ bằng góc ở đỉnh $C$, góc ở đỉnh $B$ bằng góc ở đỉnh $D$); hai đường chéo cắt nhau tại trung điểm $O$ của mỗi đường ($OA=OC$, $OB=OD$).}
+\begin{thu}{Hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$, $OA=4$ cm. $OC=\;?$}
+\dung{$4$ cm}{$O$ là trung điểm của $AC$.}
+\sai{$8$ cm}{$OC$ là cả đường chéo hay một nửa?}
+\sai{$2$ cm}{$O$ nằm ở đâu trên $AC$?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 12)
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$ và $OB={{a}}$ cm. Tính độ dài $OD$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$OD$ là cả đường chéo hay một nửa?}
+\loigiai{$O$ là trung điểm của $BD$ nên $OD=OB={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(5, 15)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Độ dài cạnh $CD$ là
+\choice{\True ${{a}}$ cm}{${{b}}$ cm \sai{$CD$ đối diện cạnh nào?}}{${{a + b}}$ cm \sai{Đề hỏi một cạnh thôi.}}
+\loigiai{$CD$ và $AB$ là hai cạnh đối nên $CD=AB={{a}}$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(5, 12)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 6)
+%@ dieukien: a != b
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm; hai đường chéo cắt nhau tại $O$, $OB={{c}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $CD={{a}}$ cm.}{\True $OD={{c}}$ cm.}{$BD={{c}}$ cm.}{\True Góc ở đỉnh $A$ bằng góc ở đỉnh $C$.}
+\loigiai{$CD=AB={{a}}$ cm (cạnh đối). $O$ là trung điểm của $BD$ nên $OD=OB={{c}}$ cm và $BD={{2*c}}$ cm. Các góc đối bằng nhau.}
+\end{extf}
+
+\begin{ex}
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Khẳng định nào luôn đúng?
+\choice{\True $OA=OC$}{$OA=OB$ \sai{$OA$, $OB$ có nằm trên cùng một đường chéo không?}}{$AC=BD$ \sai{Hai đường chéo hình bình hành có luôn dài bằng nhau?}}{$AC$ vuông góc với $BD$ \sai{Tính chất này của hình nào?}}
+\loigiai{Hai đường chéo cắt nhau tại trung điểm của mỗi đường nên $OA=OC$, $OB=OD$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 15)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: a != b
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Tính tổng $CD+AD$ (đơn vị: cm).
+\shortans{{{a + b}}}
+\saithuong{{{2*a}}}{$AD$ đối diện cạnh nào?}
+\saithuong{{{2*b}}}{$CD$ đối diện cạnh nào?}
+\loigiai{Cạnh đối bằng nhau: $CD=AB={{a}}$ cm, $AD=BC={{b}}$ cm. Tổng: ${{a + b}}$ cm.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Mô tả hình thang cân}
+\muctieu{Nêu hai đáy song song, hai cạnh bên bằng nhau, hai đường chéo bằng nhau.}
+\yccd{Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; thao=chon; dung=AD,BC; chon=doan}}
+\lamhinh{Chạm hai cạnh bên!}{Chuẩn! $AD=BC$.}{Hai cạnh không song song.}
+\nhac{AB}{Đó là đáy!}
+\nhac{CD}{Đó là đáy!}
+\nhac{AC}{Đó là đường chéo!}
+\nhac{BD}{Đó là đường chéo!}
+\tinhchat{Hình thang cân $ABCD$ (đáy $AB$, $CD$)}{Hai đáy song song: $AB$ song song với $CD$. \\ Hai cạnh bên bằng nhau: $AD=BC$. \\ Hai đường chéo bằng nhau: $AC=BD$. \\ Hai góc kề một đáy bằng nhau: góc $A$ bằng góc $B$, góc $C$ bằng góc $D$.}
+\tomtat{Hình thang cân $ABCD$ với hai đáy $AB$, $CD$ có: hai cạnh đáy song song ($AB$ song song với $CD$); hai cạnh bên bằng nhau ($AD=BC$); hai đường chéo bằng nhau ($AC=BD$); hai góc kề một đáy bằng nhau (góc ở đỉnh $A$ bằng góc ở đỉnh $B$, góc ở đỉnh $C$ bằng góc ở đỉnh $D$).}
+\begin{thu}{Hình thang cân $ABCD$ (đáy $AB$, $CD$), $AD=5$ cm, $AC=8$ cm. $BD=\;?$}
+\dung{$8$ cm}{Hai đường chéo bằng nhau.}
+\sai{$5$ cm}{$BD$ là cạnh bên hay đường chéo?}
+\sai{Chưa tính được}{Hình thang cân có tính chất gì về đường chéo?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ c = ngaunhien(10, 16)
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$; cạnh bên $AD={{a}}$ cm, đường chéo $AC={{c}}$ cm. Tính độ dài $BD$ (đơn vị: cm).
+\shortans{{{c}}}
+\saithuong{{{a}}}{$BD$ là cạnh bên hay đường chéo?}
+\loigiai{Hai đường chéo của hình thang cân bằng nhau nên $BD=AC={{c}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ c = ngaunhien(10, 16)
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$; cạnh bên $AD={{a}}$ cm, đường chéo $AC={{c}}$ cm. Độ dài cạnh $BC$ là
+\choice{\True ${{a}}$ cm}{${{c}}$ cm \sai{$BC$ là cạnh bên hay đường chéo?}}{Chưa tính được \sai{Hai cạnh bên của hình thang cân thế nào?}}
+\loigiai{Hai cạnh bên của hình thang cân bằng nhau nên $BC=AD={{a}}$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(3, 7)
+%@ b = ngaunhien(8, 14)
+%@ c = ngaunhien(3, 6)
+Hình thang cân $ABCD$ có hai đáy $AB={{a}}$ cm, $CD={{b}}$ cm và cạnh bên $AD={{c}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $BC={{c}}$ cm.}{$AB=CD$.}{\True $AC=BD$.}{\True Góc ở đỉnh $D$ bằng góc ở đỉnh $C$.}
+\loigiai{Hai cạnh bên bằng nhau: $BC=AD={{c}}$ cm. Hai đáy song song nhưng không bằng nhau (${{a}}\ne{{b}}$). Hai đường chéo bằng nhau; hai góc kề đáy $CD$ bằng nhau.}
+\end{extf}
+
+\begin{ex}
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$. Khẳng định nào đúng?
+\choice{\True $AD=BC$}{$AB=CD$ \sai{Hai đáy có dài bằng nhau không?}}{$AD$ song song với $BC$ \sai{Cặp cạnh nào song song?}}{$AC$ vuông góc với $BD$ \sai{Hai đường chéo hình thang cân có tính chất gì?}}
+\loigiai{Hai cạnh bên bằng nhau: $AD=BC$. Hai đáy song song nhưng không bằng nhau; hai cạnh bên không song song.}
+\end{ex}
+
+\begin{ex}
+Hình nào sau đây luôn có hai đường chéo bằng nhau?
+\choice{\True Hình thang cân}{Hình thoi \sai{Hình thoi "dẹt" có hai đường chéo bằng nhau không?}}{Hình bình hành \sai{Hai đường chéo hình bình hành có tính chất gì?}}
+\loigiai{Hình thang cân có hai đường chéo bằng nhau. Hình thoi, hình bình hành nói chung có hai đường chéo không bằng nhau.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Vẽ hình chữ nhật, hình thoi, hình bình hành}
+\muctieu{Sắp đúng thứ tự các bước vẽ hình chữ nhật, hình thoi, hình bình hành.}
+\yccd{Vẽ được hình chữ nhật, hình thoi, hình bình hành bằng các dụng cụ học tập.}
+\cherry{Ê ke vẽ góc vuông, vẽ song song!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(5,0),C(5,2.5),D(0,2.5); doan=AB,BC,CD,DA; goc=BAD:v,ABC:v}}
+\quytac{Vẽ hình chữ nhật $ABCD$, $AB=a$, $AD=b$}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ đường thẳng vuông góc với $AB$ tại $A$; lấy $D$ trên đó sao cho $AD=b$. \\ 3) Vẽ đường thẳng vuông góc với $AB$ tại $B$; lấy $C$ (cùng phía với $D$ đối với $AB$) sao cho $BC=b$. \\ 4) Vẽ đoạn thẳng $CD$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(5,2.5),D(1,2.5); doan=AB,AD; duong=DC,BC; songsong=AB:1,DC:1,AD:2,BC:2}}
+\quytac{Vẽ hình bình hành $ABCD$, $AB=a$, $AD=b$}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ đoạn thẳng $AD=b$ ($D$ không nằm trên đường thẳng $AB$). \\ 3) Qua $D$ vẽ đường thẳng song song với $AB$; qua $B$ vẽ đường thẳng song song với $AD$; hai đường thẳng cắt nhau tại $C$. \\ Hình thoi: vẽ như vậy với $AD=AB=a$.}
+\tomtat{Vẽ hình chữ nhật $ABCD$ có $AB=a$, $AD=b$ (thước, ê ke): vẽ đoạn thẳng $AB=a$; vẽ đường thẳng vuông góc với $AB$ tại $A$, lấy $D$ sao cho $AD=b$; vẽ đường thẳng vuông góc với $AB$ tại $B$, lấy $C$ cùng phía với $D$ đối với $AB$ sao cho $BC=b$; vẽ đoạn thẳng $CD$. Vẽ hình bình hành $ABCD$ có $AB=a$, $AD=b$: vẽ đoạn thẳng $AB=a$; vẽ đoạn thẳng $AD=b$ ($D$ không thuộc đường thẳng $AB$); qua $D$ vẽ đường thẳng song song với $AB$, qua $B$ vẽ đường thẳng song song với $AD$, hai đường thẳng cắt nhau tại $C$. Vẽ hình thoi cạnh $a$: làm như hình bình hành với $AD=AB=a$.}
+\begin{thu}{Vẽ hình thoi $ABCD$ cạnh $3$ cm: đã có $AB=3$ cm. Vẽ $AD$ dài bao nhiêu?}
+\dung{$3$ cm}{Bốn cạnh hình thoi bằng nhau.}
+\sai{$6$ cm}{Bốn cạnh hình thoi thế nào?}
+\sai{Tùy ý}{Hình thoi có bốn cạnh ra sao?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Vẽ hình thoi $ABCD$ cạnh ${{a}}$ cm. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm, ta vẽ đoạn thẳng $AD$ dài bao nhiêu xăng-ti-mét?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Bốn cạnh hình thoi dài như thế nào?}
+\loigiai{Hình thoi có bốn cạnh bằng nhau nên $AD=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(2, 4)
+Vẽ hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Sau khi vẽ đoạn thẳng $AB$ và đường thẳng vuông góc với $AB$ tại $B$, ta lấy điểm $C$ trên đường thẳng đó sao cho $BC$ bằng
+\choice{\True ${{b}}$ cm}{${{a}}$ cm \sai{Đề cho $BC$ dài bao nhiêu?}}{${{a + b}}$ cm \sai{$BC$ là một cạnh thôi.}}
+\loigiai{Đề cho $BC={{b}}$ cm nên lấy $C$ sao cho $BC={{b}}$ cm.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 8)
+%@ b = ngaunhien(2, 3)
+Vẽ hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm. Các bước (chưa theo thứ tự): \\ (1) Vẽ đoạn thẳng $CD$. \\ (2) Vẽ đường thẳng vuông góc với $AB$ tại $A$, lấy $D$ sao cho $AD={{b}}$ cm. \\ (3) Vẽ đoạn thẳng $AB={{a}}$ cm. \\ (4) Vẽ đường thẳng vuông góc với $AB$ tại $B$, lấy $C$ (cùng phía với $D$) sao cho $BC={{b}}$ cm. \\ Thứ tự đúng là
+\choice{\True (3), (2), (4), (1)}{(2), (3), (4), (1) \sai{Chưa có $AB$ thì vuông góc với đường nào?}}{(3), (1), (2), (4) \sai{Chưa có $C$, $D$ thì vẽ $CD$ thế nào?}}{(3), (2), (1), (4) \sai{Đã có điểm $C$ chưa mà vẽ $CD$?}}
+\loigiai{Vẽ $AB$ (3), dựng $D$ (2), dựng $C$ (4), nối $CD$ (1).}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 8)
+%@ b = ngaunhien(2, 3)
+Vẽ hình bình hành $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm. Các bước (chưa theo thứ tự): \\ (1) Qua $D$ vẽ đường thẳng song song với $AB$, qua $B$ vẽ đường thẳng song song với $AD$; hai đường thẳng cắt nhau tại $C$. \\ (2) Vẽ đoạn thẳng $AD={{b}}$ cm ($D$ không nằm trên đường thẳng $AB$). \\ (3) Vẽ đoạn thẳng $AB={{a}}$ cm. \\ Thứ tự đúng là
+\choice{\True (3), (2), (1)}{(1), (3), (2) \sai{Chưa có $B$, $D$ thì vẽ qua điểm nào?}}{(3), (1), (2) \sai{Chưa có $D$ thì vẽ đường thẳng qua $D$ thế nào?}}
+\loigiai{Vẽ $AB$ (3), vẽ $AD$ (2), rồi vẽ hai đường thẳng song song để có $C$ (1).}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Dùng ê ke để vẽ các góc vuông của hình chữ nhật.}{\True Vẽ hình thoi $ABCD$ cạnh $a$ như vẽ hình bình hành, với $AB=AD=a$.}{Vẽ hình bình hành $ABCD$: qua $D$ vẽ đường thẳng vuông góc với $AB$.}{Vẽ bốn đoạn thẳng bằng nhau nối tiếp nhau (khép kín) thì luôn được hình chữ nhật.}
+\loigiai{Qua $D$ phải vẽ đường thẳng song song (không phải vuông góc) với $AB$. Bốn đoạn bằng nhau nối tiếp nhau cho hình thoi, chưa chắc có góc vuông.}
+\end{extf}
+\end{tram}
