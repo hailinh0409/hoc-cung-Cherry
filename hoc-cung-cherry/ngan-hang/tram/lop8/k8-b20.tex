@@ -1,0 +1,202 @@
+% =====================================================================
+% Toán 8 · Bài 20 (KNTT): Phân tích số liệu thống kê dựa vào biểu đồ.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu biểu đồ (cột, cột kép, quạt tròn, đoạn thẳng) CHƯA có; chat tạm bằng chữ, xem các dòng "% HÌNH:".
+% Câu lấy sao không phụ thuộc hình: số liệu đọc từ biểu đồ được ghi bằng lời.
+% Chưa có câu cũ trên Supabase (chuong k8-b20): soạn mới.
+% Mã bài: k8-b20 · phan: thong-ke
+% =====================================================================
+\chude{Phân tích số liệu thống kê dựa vào biểu đồ}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đọc và so sánh số liệu trên biểu đồ}
+\muctieu{Tìm số liệu lớn nhất, nhỏ nhất; tính chênh lệch, tổng, gấp mấy lần từ biểu đồ.}
+\yccd{Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph).}
+\cherry{Chào \ten!}
+\cherry{Cột cao nhất là số liệu lớn nhất!}
+% HÌNH: biểu đồ cột số cây trồng được của bốn lớp 8A–8D; học sinh chạm cột cao nhất, cột thấp nhất.
+\quytac{Đọc và so sánh}{Cột cao nhất (điểm cao nhất) ứng với số liệu lớn nhất, cột thấp nhất ứng với số liệu nhỏ nhất. \\ Số lớn hơn số nhỏ bao nhiêu: lấy hiệu. Số lớn gấp mấy lần số nhỏ: lấy thương.}
+\begin{thu}{Lớp 8A trồng $30$ cây, lớp 8B trồng $10$ cây. Lớp 8A trồng gấp mấy lần lớp 8B?}
+\dung{$3$ lần}{$30:10=3$.}
+\sai{$20$ lần}{$20$ là hiệu. "Gấp mấy lần" thì tính gì?}
+\sai{$40$ lần}{"Gấp mấy lần" thì chia số lớn cho số nhỏ.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(150, 250)
+%@ b = ngaunhien(150, 250)
+%@ c = ngaunhien(150, 250)
+%@ d = ngaunhien(150, 250)
+%@ dieukien: c > a && c > b && c > d && a != b && b != d && a != d
+Biểu đồ cột cho biết lượng mưa (mm) ở một địa phương: tháng 6 là ${{a}}$, tháng 7 là ${{b}}$, tháng 8 là ${{c}}$, tháng 9 là ${{d}}$. Tháng nào mưa nhiều nhất?
+\choice{Tháng 6 \sai{So sánh lại bốn số liệu.}}{\True Tháng 8}{Tháng 9 \sai{So sánh lại bốn số liệu.}}
+\loigiai{${{c}}$ là số lớn nhất trong bốn số liệu (cột tháng 8 cao nhất).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 60)
+%@ b = ngaunhien(20, 60)
+%@ c = ngaunhien(20, 60)
+%@ d = ngaunhien(20, 60)
+%@ dieukien: a != b && a != c && a != d && b != c && b != d && c != d
+Biểu đồ cột cho biết số cây trồng được của các lớp: 8A trồng ${{a}}$ cây, 8B trồng ${{b}}$ cây, 8C trồng ${{c}}$ cây, 8D trồng ${{d}}$ cây. Lớp trồng nhiều nhất hơn lớp trồng ít nhất bao nhiêu cây?
+\shortans{{{max(max(a, b), max(c, d)) - min(min(a, b), min(c, d))}}}
+\saithuong{{{max(max(a, b), max(c, d))}}}{Đó là số cây của lớp trồng nhiều nhất. Đề hỏi hơn bao nhiêu.}
+\loigiai{Nhiều nhất là ${{max(max(a, b), max(c, d))}}$ cây, ít nhất là ${{min(min(a, b), min(c, d))}}$ cây; chênh lệch ${{max(max(a, b), max(c, d)) - min(min(a, b), min(c, d))}}$ cây.}
+\end{exfb}
+
+\begin{ex}
+%@ b = ngaunhien(8, 25)
+%@ k = ngaunhien(2, 4)
+Biểu đồ cột cho biết số sách quyên góp: lớp 8A được ${{k*b}}$ cuốn, lớp 8B được ${{b}}$ cuốn. Số sách lớp 8A gấp mấy lần lớp 8B?
+\choice{\True ${{k}}$ lần}{${{(k-1)*b}}$ lần \sai{Đó là hiệu. "Gấp mấy lần" thì tính gì?}}{${{k+1}}$ lần \sai{Chia lại: ${{k*b}}:{{b}}$.}}
+\loigiai{${{k*b}}:{{b}}={{k}}$ nên lớp 8A quyên góp gấp ${{k}}$ lần lớp 8B.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(25, 45)
+%@ b = ngaunhien(25, 45)
+%@ c = ngaunhien(25, 45)
+%@ d = ngaunhien(25, 45)
+Biểu đồ đoạn thẳng cho biết số khách đến thư viện trong bốn ngày: thứ Hai ${{a}}$, thứ Ba ${{b}}$, thứ Tư ${{c}}$, thứ Năm ${{d}}$ người. Tổng số khách trong bốn ngày là bao nhiêu người?
+\shortans{{{a+b+c+d}}}
+\saithuong{{{a+d}}}{Đã cộng đủ bốn ngày chưa?}
+\loigiai{${{a}}+{{b}}+{{c}}+{{d}}={{a+b+c+d}}$ (người).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(15, 22)
+%@ b = ngaunhien(15, 22)
+%@ c = ngaunhien(15, 22)
+%@ d = ngaunhien(15, 22)
+%@ dieukien: a > b && c < d && a + b < c + d
+Biểu đồ cột kép cho biết số học sinh nam, nữ của hai lớp: lớp 8A có ${{a}}$ nam, ${{b}}$ nữ; lớp 8B có ${{c}}$ nam, ${{d}}$ nữ. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Lớp 8A có số nam nhiều hơn số nữ.}{Lớp 8B có số nam nhiều hơn số nữ.}{\True Tổng số học sinh nữ của hai lớp là ${{b+d}}$.}{Lớp 8A đông hơn lớp 8B.}
+\loigiai{8A: ${{a}}>{{b}}$. 8B: ${{c}}<{{d}}$. Số nữ: ${{b}}+{{d}}={{b+d}}$. Sĩ số 8A là ${{a+b}}$, 8B là ${{c+d}}$: lớp 8B đông hơn.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra xu hướng}
+\muctieu{Từ biểu đồ đoạn thẳng, mô tả số liệu tăng, giảm hay không đổi theo thời gian.}
+\yccd{Phát hiện được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (pie chart); biểu đồ đoạn thẳng (line graph).}
+\cherry{Đường đi lên hay đi xuống?}
+% HÌNH: biểu đồ đoạn thẳng có ba đoạn; học sinh chạm đoạn đi lên, đoạn đi xuống.
+\quytac{Nhận ra xu hướng}{Trên biểu đồ đoạn thẳng, đoạn đi lên: số liệu tăng; đoạn đi xuống: số liệu giảm; đoạn nằm ngang: số liệu không đổi. \\ Mốc sau luôn lớn hơn mốc trước: tăng liên tục; mốc sau luôn nhỏ hơn mốc trước: giảm liên tục.}
+\begin{thu}{Số học sinh giỏi của trường qua bốn năm: $12$, $15$, $19$, $24$. Xu hướng?}
+\dung{Tăng liên tục}{Năm sau luôn nhiều hơn năm trước.}
+\sai{Giảm liên tục}{So sánh $15$ với $12$.}
+\sai{Lúc tăng lúc giảm}{Có năm nào ít hơn năm trước không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 40)
+%@ d1 = ngaunhien(2, 9)
+%@ d2 = ngaunhien(2, 9)
+%@ d3 = ngaunhien(2, 9)
+Biểu đồ đoạn thẳng cho biết số cây xanh trồng mới của một phường các năm 2020, 2021, 2022, 2023 lần lượt là ${{a}}$, ${{a+d1}}$, ${{a+d1+d2}}$, ${{a+d1+d2+d3}}$ cây. Từ năm 2020 đến năm 2023, số cây trồng mới
+\choice{\True tăng liên tục}{giảm liên tục \sai{So sánh số liệu năm 2021 với năm 2020.}}{lúc tăng lúc giảm \sai{Có năm nào ít hơn năm trước không?}}
+\loigiai{Mỗi năm đều nhiều hơn năm trước nên số cây trồng mới tăng liên tục.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(60, 90)
+%@ d1 = ngaunhien(3, 9)
+%@ d2 = ngaunhien(3, 9)
+%@ d3 = ngaunhien(3, 9)
+Biểu đồ đoạn thẳng cho biết số vụ vi phạm giao thông trước cổng trường trong các tháng 9, 10, 11, 12 lần lượt là ${{a}}$, ${{a-d1}}$, ${{a-d1-d2}}$, ${{a-d1-d2-d3}}$ vụ. Nhận xét nào đúng?
+\choice{Số vụ tăng liên tục \sai{So sánh số liệu tháng 10 với tháng 9.}}{\True Số vụ giảm liên tục}{Số vụ lúc tăng lúc giảm \sai{Có tháng nào nhiều hơn tháng trước không?}}
+\loigiai{Tháng sau luôn ít hơn tháng trước nên số vụ giảm liên tục.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 40)
+%@ d1 = ngaunhien(2, 9)
+%@ d2 = ngaunhien(2, 9)
+%@ d3 = ngaunhien(2, 9)
+Số cây xanh trồng mới của một phường các năm 2020, 2021, 2022, 2023 lần lượt là ${{a}}$, ${{a+d1}}$, ${{a+d1+d2}}$, ${{a+d1+d2+d3}}$ cây. Từ năm 2020 đến năm 2023, số cây trồng mới mỗi năm đã tăng thêm bao nhiêu cây?
+\shortans{{{d1+d2+d3}}}
+\saithuong{{{a+d1+d2+d3}}}{Đó là số cây năm 2023. Tăng thêm là hiệu của hai năm nào?}
+\loigiai{${{a+d1+d2+d3}}-{{a}}={{d1+d2+d3}}$ (cây).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(30, 50)
+%@ d1 = ngaunhien(2, 6)
+%@ d2 = ngaunhien(7, 12)
+%@ d3 = ngaunhien(2, 6)
+Biểu đồ đoạn thẳng cho biết số học sinh tham gia câu lạc bộ cờ vua các năm 2020, 2021, 2022, 2023 lần lượt là ${{a}}$, ${{a+d1}}$, ${{a+d1+d2}}$, ${{a+d1+d2+d3}}$. Số học sinh tăng nhiều nhất trong giai đoạn nào?
+\choice{Từ năm 2020 đến năm 2021 \sai{Tính số tăng của từng giai đoạn rồi so sánh.}}{\True Từ năm 2021 đến năm 2022}{Từ năm 2022 đến năm 2023 \sai{Tính số tăng của từng giai đoạn rồi so sánh.}}
+\loigiai{Số tăng: ${{d1}}$; ${{d2}}$; ${{d3}}$. Lớn nhất là ${{d2}}$, giai đoạn 2021--2022 (đoạn thẳng dốc nhất).}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(30, 35)
+%@ u = ngaunhien(3, 8)
+%@ v = ngaunhien(10, 15)
+%@ w = ngaunhien(4, 9)
+Biểu đồ đoạn thẳng cho biết nhiệt độ trung bình ($^\circ$C) bốn tháng: tháng 1 là ${{a-15}}$, tháng 2 là ${{a-15+u}}$, tháng 3 là ${{a-15+u-v}}$, tháng 4 là ${{a-15+u-v+w}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Từ tháng 1 đến tháng 2, nhiệt độ tăng.}{\True Từ tháng 2 đến tháng 3, nhiệt độ giảm ${{v}}^\circ$C.}{Nhiệt độ tăng liên tục.}{Tháng 3 có nhiệt độ trung bình cao nhất.}
+\loigiai{Tăng ${{u}}^\circ$C, rồi giảm ${{v}}^\circ$C, rồi tăng ${{w}}^\circ$C: lúc tăng lúc giảm. Tháng 3 có nhiệt độ ${{a-15+u-v}}^\circ$C, thấp nhất trong bốn tháng.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phát hiện biểu đồ gây hiểu lầm}
+\muctieu{Chỉ ra biểu đồ gây hiểu lầm: trục đứng không bắt đầu từ 0, vạch chia không đều, tỉ lệ phần trăm sai.}
+\yccd{Nhận biết được mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn. Từ đó, nhận biết được số liệu không chính xác trong những ví dụ đơn giản.}
+\cherry{Nhìn kĩ trục đứng bắt đầu từ đâu!}
+% HÌNH: hai biểu đồ cột cùng số liệu (100 và 110): một biểu đồ trục đứng bắt đầu từ 0, một biểu đồ trục bắt đầu từ 90 (cột B trông gấp đôi cột A).
+\luuy{Biểu đồ dễ gây hiểu lầm khi: trục đứng không bắt đầu từ $0$ (chênh lệch trông lớn hơn thật); khoảng chia trên trục không đều; tổng các tỉ lệ trên biểu đồ hình quạt tròn khác $100\%$.}
+\begin{thu}{Trục đứng bắt đầu từ $90$; cột A ứng với $100$, cột B ứng với $110$. Trên hình, cột B cao gấp mấy lần cột A?}
+\dung{$2$ lần}{Trên hình, hai cột cao $110-90=20$ và $100-90=10$ đơn vị.}
+\sai{$\dfrac{11}{10}$ lần}{Đó là tỉ số thật. Trên hình, cột tính từ vạch nào?}
+\sai{$10$ lần}{$10$ là hiệu hai số liệu.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ s = chon(50, 100, 200, 300)
+%@ u = ngaunhien(5, 20)
+%@ k = ngaunhien(2, 4)
+Biểu đồ cột có trục đứng bắt đầu từ ${{s}}$ (không bắt đầu từ $0$). Cột A ứng với ${{s+u}}$, cột B ứng với ${{s+k*u}}$. Trên hình, cột B cao gấp mấy lần cột A?
+\choice{\True ${{k}}$ lần}{${{ps(s+k*u, s+u)}}$ lần \sai{Đó là tỉ số thật. Trên hình, chiều cao cột tính từ vạch nào?}}{${{(k-1)*u}}$ lần \sai{Đó là hiệu hai số liệu.}}
+\loigiai{Trên hình, cột A cao ${{s+u}}-{{s}}={{u}}$ đơn vị, cột B cao ${{s+k*u}}-{{s}}={{k*u}}$ đơn vị: cột B trông gấp ${{k}}$ lần cột A.}
+\end{ex}
+
+\begin{exfb}
+%@ s = chon(50, 100, 200, 300)
+%@ u = ngaunhien(5, 20)
+%@ k = ngaunhien(2, 4)
+Một quảng cáo vẽ biểu đồ cột với trục đứng bắt đầu từ ${{s}}$: sản phẩm X bán được ${{s+k*u}}$ chiếc, sản phẩm Y bán được ${{s+u}}$ chiếc, cột X trông cao gấp ${{k}}$ lần cột Y. Thực tế, số chiếc X bán được gấp mấy lần số chiếc Y? (viết dạng a/b tối giản)
+\shortans{{{ps(s+k*u, s+u)}}}
+\saithuong{{{k}}}{Đó là tỉ số chiều cao trên hình, khi trục bắt đầu từ ${{s}}$. Tỉ số thật thì chia hai số liệu nào?}
+\loigiai{$\dfrac{{{s+k*u}}}{{{s+u}}}={{ps(s+k*u, s+u)}}$: chỉ hơn một chút, không phải gấp ${{k}}$ lần như hình vẽ.}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(30, 45)
+%@ q = ngaunhien(20, 35)
+%@ e = ngaunhien(5, 15)
+Một biểu đồ hình quạt tròn ghi: phần A chiếm ${{p}}\%$, phần B chiếm ${{q}}\%$, phần C chiếm ${{100-p-q+e}}\%$. Nhận xét nào đúng?
+\choice{\True Biểu đồ có số liệu sai, vì tổng các tỉ lệ là ${{100+e}}\%$}{Biểu đồ đúng \sai{Cộng ba tỉ lệ phần trăm xem.}}{Biểu đồ có số liệu sai, vì phần A lớn nhất \sai{Phần nào lớn nhất cũng được. Thử cộng các tỉ lệ.}}
+\loigiai{${{p}}+{{q}}+{{100-p-q+e}}={{100+e}}\ne 100$ (\%): số liệu không chính xác.}
+\end{ex}
+
+\begin{ex}
+Một biểu đồ đoạn thẳng có trục ngang ghi các năm 2000, 2010, 2015, 2020, 2021, 2022, các mốc đặt cách đều nhau. Biểu đồ này gây hiểu lầm gì?
+\choice{\True Khoảng thời gian giữa các mốc không đều nên tốc độ thay đổi trông sai}{Không gây hiểu lầm gì \sai{Từ 2000 đến 2010 và từ 2021 đến 2022 dài bằng nhau không?}}{Trục ngang phải bắt đầu từ năm $0$ \sai{Trục thời gian có cần bắt đầu từ năm $0$ không? Lỗi ở khoảng chia nào?}}
+\loigiai{Mười năm (2000--2010) và một năm (2021--2022) lại vẽ dài bằng nhau: thay đổi trong 10 năm trông như thay đổi trong 1 năm.}
+\end{ex}
+
+\begin{extf}
+%@ s = chon(100, 200, 300)
+%@ u = ngaunhien(5, 20)
+%@ k = ngaunhien(2, 4)
+Quảng cáo vẽ biểu đồ cột với trục đứng bắt đầu từ ${{s}}$: sản phẩm X bán được ${{s+k*u}}$ chiếc, sản phẩm Y bán được ${{s+u}}$ chiếc. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Trục đứng không bắt đầu từ $0$ nên chênh lệch trông lớn hơn thật.}{\True Thực tế X bán nhiều hơn Y là ${{(k-1)*u}}$ chiếc.}{Thực tế X bán được gấp ${{k}}$ lần Y.}{Muốn so sánh đúng bằng chiều cao cột, trục đứng nên bắt đầu từ ${{s}}$.}
+\loigiai{Hiệu thật: ${{s+k*u}}-{{s+u}}={{(k-1)*u}}$ (chiếc). Tỉ số thật: ${{ps(s+k*u, s+u)}}$, không phải ${{k}}$. Trục đứng nên bắt đầu từ $0$ thì tỉ số chiều cao hai cột mới bằng tỉ số hai số liệu.}
+\end{extf}
+\end{tram}
