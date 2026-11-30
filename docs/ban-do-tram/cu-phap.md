@@ -105,6 +105,61 @@ Thêm 30/11/2026, cho Toán 6 Bài 6 và Toán 7 Bài 3. Cơ số `co=`: số (`
 - Ô số mũ để chọn: app tự tạo 3 ô (vd nhân $3,2$: `1, 5, 6`); muốn tự đặt thì `chon=4,5,6` (2–4 số, phải có số đúng).
 - `\nhac{số mũ}{lời}`: lời nhắc khi chọn nhầm ô đó (không dùng với `bung`).
 
+## Hình mẫu trục số chia phần, bảng hàng – lớp, mặt phẳng tọa độ (vẽ trong app)
+
+Thêm 30/11/2026. Dùng cùng `\hinhrieng{…}` + `\lamhinh{lệnh}{khen}{gợi ý}` + `\nhac{…}{…}` như trên.
+Khác tia số ở một điểm: **chạm/kéo chỉ để chọn, học sinh bấm "Kiểm tra" mới chấm**. Chấm sai thì thẻ/ô sai trả lại, phần đúng giữ nguyên; sai từ 2 lần, chỗ đúng được viền cam gợi ý.
+
+### Trục số chia phần (`truc-so`) — Toán 7 số hữu tỉ, Toán 6 số thập phân
+
+```latex
+\hinhrieng{\hinhmau{truc-so}{tu=-2; den=2; chia=2; thao=dat; the=-3/2,1/2}}
+\lamhinh{Kéo thẻ lên trục!}{Chuẩn!}{Mỗi đơn vị chia 2 phần.}
+\nhac{-3/2}{Bên trái $-1$ nhé!}
+
+\hinhrieng{\hinhmau{truc-so}{tu=0; den=1; chia=10; thao=chon; dung=0.7; nhan=0.5}}
+\lamhinh{Chạm điểm $0{,}7$!}{Đúng rồi!}{Mỗi vạch nhỏ là $0{,}1$.}
+```
+
+- `tu=`, `den=`: số nguyên hai đầu (cách nhau ≤ 12). `chia=` 1, 2, 3, 4, 5 hoặc 10 phần cho mỗi đơn vị (mặc định 1); tổng số vạch chia ≤ 20.
+- Số viết `-3/2` (hiện tử/mẫu chồng), `2`, hoặc thập phân `0.5` (hiện `0,5`). Muốn gõ dấu phẩy thì ngăn các số bằng `|`: `the=0,5|1,3`.
+- `thao=dat`: kéo 1–5 thẻ `the=` đến đúng vạch. `thao=chon`: chạm (các) vạch `dung=`.
+- `nhan=` số ghi thêm dưới vạch (các số nguyên luôn có nhãn). Nhãn sát nhau quá thì báo lỗi.
+- `\nhac{số}{lời}`: `dat` dùng số như viết trên thẻ; `chon` dùng tên vạch dạng tối giản (`-1/2`, hoặc `0,5` khi bài dùng số thập phân).
+
+### Bảng hàng – lớp (`hang-lop`) — Toán 6 Bài 2
+
+```latex
+\hinhrieng{\hinhmau{hang-lop}{so=12045300; thao=xep}}
+\lamhinh{Xếp chữ số vào bảng!}{Chuẩn!}{Chữ số cuối ở hàng đơn vị.}
+\nhac{0}{Chữ số 0 vẫn giữ một hàng!}
+
+\hinhrieng{\hinhmau{hang-lop}{so=7305; thao=chon; hoi=tram}}
+\lamhinh{Chạm chữ số hàng trăm!}{Đúng: 3!}{Đếm từ phải: đơn vị, chục, trăm.}
+```
+
+- `so=` số tự nhiên 1–10 chữ số (tới hàng tỉ). Bảng có đủ các lớp của số (`cot=` để thêm cột trống bên trái, tối đa 10).
+- `thao=xep`: kéo từng chữ số vào ô hàng; `\nhac{chữ số}{lời}`.
+- `thao=chon`: chữ số đã nằm trong bảng, chạm một ô. Hỏi bằng `hoi=` tên hàng (`don-vi, chuc, tram, nghin, chuc-nghin, tram-nghin, trieu, chuc-trieu, tram-trieu, ti`) hoặc `chu=` một chữ số (có đúng một lần trong số). `\nhac{tên hàng}{lời}` khi chạm nhầm ô hàng đó.
+- `hang=an`: giấu tên hàng (chỉ còn tên lớp), để học sinh tự nhớ thứ tự hàng.
+
+### Mặt phẳng tọa độ (`toa-do`) — Toán 8 hàm số, Toán 9 phương trình/hệ bậc nhất hai ẩn
+
+```latex
+\hinhrieng{\hinhmau{toa-do}{dung=2,-3}}
+\lamhinh{Chạm điểm $(2;-3)$!}{Chuẩn!}{Hoành độ trước, tung độ sau.}
+\nhac{-3,2}{Đổi chỗ $x$, $y$ rồi!}
+
+\hinhrieng{\hinhmau{toa-do}{duong=x+y=3; duong=2x-y=0; dung=giao}}
+\lamhinh{Chạm giao điểm hai đường!}{$(1;2)$ là nghiệm của hệ!}{Điểm nằm trên cả hai đường.}
+```
+
+- `x=`, `y=` khoảng của lưới (mặc định `-4,4`), phải chứa 0, rộng ≤ 10 ô.
+- `duong=` phương trình `ax+by=c` (viết được `y=2x-1`, `y=x/2+1`), tối đa 2 lần; đường 1 xanh, đường 2 cam, có tên $d_1$, $d_2$.
+- `dung=` điểm cần chạm: `2,-1` (nhiều điểm: `2,-1|0,3`), hoặc `giao` (giao hai đường), `ox`, `oy`, `truc` (giao của đường thứ nhất với trục). Điểm phải là điểm lưới, nằm trong lưới.
+- Chạm vào đâu cũng chọn điểm lưới gần nhất; bàn phím: mũi tên rồi Enter. Chấm đúng thì điểm hiện tọa độ.
+- `\nhac{x,y}{lời}` khi chạm nhầm điểm đó.
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

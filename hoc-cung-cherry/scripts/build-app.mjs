@@ -24,6 +24,7 @@ let head = head0.slice(0, head0.indexOf('</style>'));
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
 head = head.replace(/<title>[^<]*<\/title>/, '<title>Học cùng Cherry</title>')
   .replace('<head>', '<head>\n<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b4654"><link rel="apple-touch-icon" href="/apple-icon.png"><link rel="icon" href="/icon.svg" type="image/svg+xml">');
+head += R('client/hinh-so.css'); // CSS hình mẫu nhóm B (head kết thúc ngay trước </style>, css nối tiếp)
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/haido.css') + `
 .gvlink{margin-top:4px;font-size:13px;color:#7a9399;text-decoration:underline;align-self:center}
 .figmiss{display:inline-block;padding:6px 10px;border-radius:8px;background:#fff3c4;color:#7a5a00;font-size:13px}
@@ -35,6 +36,8 @@ js = must(js, '/*@@LIB@@*/', lib);
 js = must(js, '@@FX@@', R('client/fx.js'));
 js = must(js, '@@SVG@@', R('client/svg.js'));
 js = must(js, '@@Q2@@', R('client/q2.js'));
+// Hình mẫu nhóm B (trục số chia phần, hàng – lớp, tọa độ): chèn trước phần bài học, cùng một khối mã
+js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
 js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js') + '\n' + R('client/haido.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 js = must(js, "function login(view='in',msg=''){", "function login_artifact(view='in',msg=''){");

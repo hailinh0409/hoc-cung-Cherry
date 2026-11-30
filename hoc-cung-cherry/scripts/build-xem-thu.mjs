@@ -4,8 +4,8 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const bundle = paths => paths.map(path => read(path).replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '')).join('\n');
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const parser = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/latex.js', 'lib/chat-source.js']);
-const renderer = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/latex.js', 'client/hinhmau.js', 'client/taphop.js', 'client/tiaso.js', 'client/tinhbuoc.js', 'client/luythua.js', 'client/chat.js']);
-const chatCss = read('client/chat.css');
+const renderer = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/latex.js', 'client/hinhmau.js', 'client/taphop.js', 'client/tiaso.js', 'client/tinhbuoc.js', 'client/luythua.js', 'client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/chat.js']);
+const chatCss = read('client/chat.css') + read('client/hinh-so.css');
 
 const frameHead = `<!doctype html><html lang="vi"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
