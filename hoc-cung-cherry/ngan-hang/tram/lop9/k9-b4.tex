@@ -29,7 +29,7 @@
 \vuasuc
 %@ a = ngaunhien(1, 7)
 %@ b = ngaunhien(1, 7)
-%@ dieukien: a != b
+%@ dieukien: a != b && !(a == 2 && b == 3)
 Các nghiệm của phương trình $(x-{{a}})(x+{{b}})=0$ là
 \choice{\True $x={{a}}$ và $x={{-b}}$}{$x={{-a}}$ và $x={{b}}$ \sai{Giải từng phương trình $x-{{a}}=0$, $x+{{b}}=0$: chuyển vế thì dấu thế nào?}}{$x={{a}}$ và $x={{b}}$ \sai{$x+{{b}}=0$ thì $x$ dương hay âm?}}{$x={{-a}}$ và $x={{-b}}$ \sai{$x-{{a}}=0$ thì $x$ dương hay âm?}}
 \loigiai{$x-{{a}}=0$ cho $x={{a}}$; $x+{{b}}=0$ cho $x={{-b}}$.}
@@ -90,7 +90,7 @@ Các nghiệm của phương trình $x(x+{{a}})=0$ là
 
 \begin{ex}
 \vuasuc
-%@ a = ngaunhien(2, 9)
+%@ a = chon(2, 4, 6, 7, 8, 9)
 Các nghiệm của phương trình $x^2-{{a}}x=0$ là
 \choice{\True $x=0$ và $x={{a}}$}{$x={{a}}$ \sai{Đặt nhân tử chung xong có mấy thừa số?}}{$x=0$ và $x={{-a}}$ \sai{$x-{{a}}=0$ thì $x$ dương hay âm?}}{$x={{-a}}$ \sai{Đặt $x$ ra ngoài rồi cho từng thừa số bằng $0$.}}
 \loigiai{$x(x-{{a}})=0$ nên $x=0$ hoặc $x={{a}}$.}
@@ -106,7 +106,7 @@ Các nghiệm của phương trình $x^2-{{a*a}}=0$ là
 \begin{exfb}
 %@ a = ngaunhien(1, 7)
 %@ b = ngaunhien(1, 7)
-%@ dieukien: a != b
+%@ dieukien: a != b && a != 2*b
 Tính tổng các nghiệm của phương trình $x(x-{{a}})={{b}}(x-{{a}})$.
 \shortans{{{a + b}}}
 \saithuong{{{b}}}{Chia hai vế cho $x-{{a}}$ là mất nghiệm đấy!}
@@ -209,15 +209,16 @@ Cho phương trình $\dfrac{x+{{a}}}{x-{{b}}}=\dfrac{2}{x}$. Mỗi ý sau đúng
 \vuasuc
 %@ a = chon(-4, -3, -2, -1, 1, 2, 3, 4)
 %@ b = chon(-5, -3, -1, 1, 3, 5)
-%@ dieukien: a != b
-Giải một phương trình có ĐKXĐ $x\ne {{a}}$, sau khi khử mẫu tìm được $x={{a}}$ hoặc $x={{b}}$. Nghiệm của phương trình là
-\choice{\True $x={{b}}$}{$x={{a}}$ và $x={{b}}$ \sai{Đối chiếu ĐKXĐ chưa?}}{$x={{a}}$ \sai{Giá trị nào trái ĐKXĐ?}}{Vô nghiệm \sai{Còn giá trị nào thỏa ĐKXĐ không?}}
-\loigiai{$x={{a}}$ trái ĐKXĐ nên loại; $x={{b}}$ thỏa ĐKXĐ. Nghiệm: $x={{b}}$.}
+%@ dieukien: a != b && a != -b
+Một phương trình có ĐKXĐ $x\ne {{a}}$. Khử mẫu được $(x{{+-a}})(x{{+-b}})=0$. Nghiệm của phương trình là
+\choice{\True $x={{b}}$}{$x={{a}}$ và $x={{b}}$ \sai{Đối chiếu ĐKXĐ chưa?}}{$x={{-b}}$ \sai{$x{{+-b}}=0$ thì $x$ bằng mấy?}}{$x={{a}}$ \sai{Giá trị nào trái ĐKXĐ?}}
+\loigiai{$(x{{+-a}})(x{{+-b}})=0$ cho $x={{a}}$ hoặc $x={{b}}$. Giá trị $x={{a}}$ trái ĐKXĐ nên loại. Nghiệm: $x={{b}}$.}
 \end{ex}
 
 \begin{exfb}
 %@ a = ngaunhien(1, 7)
 %@ b = ngaunhien(1, 5)
+%@ dieukien: b != 2*a
 Giải phương trình $\dfrac{x+{{a}}}{x-{{b}}}=2$. Nghiệm là bao nhiêu?
 \shortans{{{a + 2*b}}}
 \saithuong{{{a + b}}}{Đã nhân $2$ với cả hai số hạng của $x-{{b}}$ chưa?}

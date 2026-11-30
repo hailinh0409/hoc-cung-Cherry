@@ -207,7 +207,7 @@ export function dangThuc(params = {}, state = {}, { tap = false } = {}) {
   for (let i = 1; i <= (values.dong || 4); i++) {
     const row = values['dong' + i];
     if (!row) break;
-    const [l, r] = row.map(side => side.map(term => term.replace(/^-/, '−')));
+    const [l, r] = row.map(side => side.map(term => term.replace(/-/g, '−')));
     rows.push({ l, r });
   }
   if (!rows.length) return '';

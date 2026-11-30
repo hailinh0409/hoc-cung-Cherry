@@ -128,7 +128,7 @@ Có bao nhiêu số tự nhiên là nghiệm của bất phương trình $x{{+b}
 %@ a = ngaunhien(2, 5)
 %@ m = ngaunhien(1, 5)
 Cho bất phương trình ${{a}}x-{{a*m}}<0$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Bất phương trình tương đương với ${{a}}x<{{a*m}}$}{Nghiệm của bất phương trình là $x>{{m}}$}{\True $x={{m-1}}$ là một nghiệm}{$x={{m}}$ là một nghiệm}
+\choiceTF{\True Chuyển vế, ta được ${{a}}x<{{a*m}}$}{Nghiệm của bất phương trình là $x>{{m}}$}{\True $x={{m-1}}$ là một nghiệm}{$x={{m}}$ là một nghiệm}
 \loigiai{${{a}}x<{{a*m}}$, chia cho ${{a}}>0$: $x<{{m}}$. Nên ${{m-1}}$ là nghiệm, còn ${{m}}$ thì không.}
 \end{extf}
 \end{tram}
@@ -224,6 +224,7 @@ Cho bất phương trình $-{{a}}x>{{a*k}}$. Mỗi ý sau đúng hay sai?
 %@ k = ngaunhien(5, 15)
 %@ r = ngaunhien(0, d - 1)
 %@ S = d*k - r
+%@ dieukien: S != 50
 Để đạt giải, cần ít nhất ${{S}}$ điểm. Mỗi câu đúng được ${{d}}$ điểm. Cần đúng ít nhất bao nhiêu câu?
 \shortans{{{k}}}
 \saithuong{{{k-1}}}{Nhân lại: đã đủ ${{S}}$ điểm chưa?}
@@ -263,7 +264,7 @@ Minh có ${{m}}$ nghìn đồng, mua một hộp màu giá ${{q}}$ nghìn đồn
 Taxi tính ${{a}}$ nghìn đồng mở cửa, thêm ${{b}}$ nghìn đồng mỗi km. Có ${{M}}$ nghìn đồng thì đi được nhiều nhất bao nhiêu km (số nguyên)?
 \shortans{{{k}}}
 \saithuong{{{t}}}{Đã tính tiền mở cửa chưa?}
-\saithuong{{{k+1}}}{Nhân lại: có vượt quá ${{M}}$ nghìn không?}
+\saithuong{{{k-1}}}{Đi thêm $1$ km nữa có còn đủ tiền không?}
 \loigiai{Gọi $x$ là số km: ${{a}}+{{b}}x\le {{M}}$, nên ${{b}}x\le {{M-a}}$, $x\le {{ps(M-a, b)}}$. Số nguyên lớn nhất là ${{k}}$.}
 \end{exfb}
 
@@ -273,7 +274,7 @@ Taxi tính ${{a}}$ nghìn đồng mở cửa, thêm ${{b}}$ nghìn đồng mỗi
 %@ p = chon(20, 25, 30, 40)
 %@ k = (T - w - (T - w) % p) / p
 Thang máy chở tối đa ${{T}}$ kg. Một người nặng ${{w}}$ kg chở $x$ thùng hàng, mỗi thùng ${{p}}$ kg. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Ta có ${{p}}x+{{w}}\le {{T}}$}{Ta có ${{p}}x+{{w}}\ge {{T}}$}{\True Người đó chở được ${{k}}$ thùng}{Người đó chở được ${{k+1}}$ thùng}
+\choiceTF{\True Ta có ${{p}}x+{{w}}\le {{T}}$}{Ta có ${{p}}x+{{w}}\ge {{T}}$}{\True Người đó chở được nhiều nhất ${{k}}$ thùng}{Người đó chở được ${{k+1}}$ thùng}
 \loigiai{Tối đa: dấu $\le$. ${{p}}x\le {{T-w}}$ nên $x\le {{ps(T-w, p)}}$; chở nhiều nhất ${{k}}$ thùng (${{p*k+w}}\le {{T}}$, còn ${{p*(k+1)+w}}>{{T}}$).}
 \end{extf}
 \end{tram}
