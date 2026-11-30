@@ -6,7 +6,8 @@
 
 ## Sản xuất nội dung HK I (cập nhật 30/11 tối)
 Kế hoạch: `docs/ban-do-tram/ke-hoach-san-xuat.md`; luật soạn dùng chung: `docs/ban-do-tram/huong-dan-soan-chuong.md`.
-- **Xong (soạn + kiểm toán độc lập + gắn hình):** Chương I–III của cả 4 khối = 52 bài, 196 trạm, 982 câu lấy sao (`hoc-cung-cherry/ngan-hang/tram/lop6..9/`, hai bài chuẩn ở `docs/ban-do-tram/k6-b1-tram.tex`, `k6-b3-tram.tex`). Bộ kiểm `scripts/kiem-tram.mjs` 0 lỗi; `npm test` 115/115.
+- **CẬP NHẬT 30/11 khuya: TOÀN BỘ HK I XONG** (Chương I–V, 4 khối) = 78 bài, 296 trạm, 1 486 câu lấy sao; mọi bài đã soạn, kiểm toán độc lập, gắn hình; trợ lý nội dung đã rà "mệnh đề đủ ý" Chương I–III. Bộ kiểm 0 lỗi, `npm test` 140/140. Hình mẫu thêm đợt 3: bieu-do, luoi, doi-xung, chon-chu, nét đứt/cung trong hinh-hoc, căn bậc ba.
+- (cũ) **Xong (soạn + kiểm toán độc lập + gắn hình):** Chương I–III của cả 4 khối = 52 bài, 196 trạm, 982 câu lấy sao (`hoc-cung-cherry/ngan-hang/tram/lop6..9/`, hai bài chuẩn ở `docs/ban-do-tram/k6-b1-tram.tex`, `k6-b3-tram.tex`). Bộ kiểm `scripts/kiem-tram.mjs` 0 lỗi; `npm test` 115/115.
 - **Còn lại HK I:** Chương IV–V mỗi khối = 26 bài, 100 trạm (6: Bài 18–22; 7: Bài 12–19, Bài 13 có bản mẫu cũ `docs/ban-do-tram/k7-b13-tram.tex` cần đưa về chuẩn mới; 8: Bài 15–20; 9: Bài 11–17).
 - **Hình mẫu SVG có sẵn:** tap-hop (+ hai vòng giao, thẻ số mũ), tia-so, truc-so (chia phần), tap-nghiem, hang-lop, toa-do, tinh-buoc, luy-thua, cot-doc, phan-loai, dien-tich, hinh-hoc (điểm, đoạn, góc, đường tròn), dang-thuc (số mũ, bất đẳng thức, phân thức, căn). Mọi hình chạm để chọn → Kiểm tra.
 - **Hình còn thiếu:** biểu đồ (tranh, cột, quạt tròn, đoạn thẳng) cho 7.V, 8.V; lưới ô vuông/đối xứng (gập hình, trục, tâm) cho 6.IV–V; căn bậc ba có gạch ngang; thẻ chữ chạm được (GT/KL); đường nét đứt trong hinh-hoc; kéo xoay/co giãn hình.
