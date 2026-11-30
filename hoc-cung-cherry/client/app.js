@@ -1908,13 +1908,30 @@ function bindDe(){const des=bankDes(BK.k);$('#bkNew').onclick=()=>{sfx.tap();ban
   $$('#trk [data-ds]').forEach(b=>b.onclick=()=>{sfx.tap();tOpts(des[+b.dataset.ds])})}
 
 /* ---------- đồng bộ dữ liệu cá nhân ---------- */
-let syncT=null,wq=Promise.resolve();
-function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;clearTimeout(syncT);syncT=setTimeout(()=>{syncT=null;pushMine()},1200)}
-function pushMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;wq=wq.then(async()=>{const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
-  const doc={name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],capnhat:new Date().toISOString()};
-  await DB.doc('players/'+ACC.id).set(doc)}).catch(()=>{})}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&syncT){clearTimeout(syncT);syncT=null;pushMine()}});
+/* Giảm truy cập máy chủ (30/11/2026: Vercel tạm dừng app, Supabase cảnh báo vì gọi liên tục):
+   - Gom thay đổi: chờ SYNC_QUIET yên lặng rồi mới gửi; đang làm liên tục thì tối đa SYNC_MAX gửi một lần
+     (trước đây gửi sau mỗi câu trả lời 1,2 giây).
+   - Chỉ gửi các phần đã đổi so với lần gửi thành công trước (máy chủ gộp với bản cũ: lib/validate.js sanitize).
+   - App bị ẩn, đóng hay đăng xuất thì gửi ngay phần còn chờ (keepalive để vẫn đi khi trang đóng). */
+const SYNC_QUIET=20000,SYNC_MAX=120000;
+let syncT=null,syncFirst=0,wq=Promise.resolve(),lastSent={};
+function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=Date.now();if(!syncT)syncFirst=now;clearTimeout(syncT);
+  syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
+function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
+  return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],capnhat:new Date().toISOString()}}
+// Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
+// lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
+function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)return;const id=ACC.id;
+  if(lastSent.__id!==id)lastSent={__id:id};
+  const full=myDoc(),part={name:full.name,khoi:full.khoi,capnhat:full.capnhat},sig={};
+  for(const [k,v] of Object.entries(full)){if(k==='name'||k==='khoi'||k==='capnhat')continue;const s=JSON.stringify(v===undefined?null:v);if(lastSent[k]!==s){part[k]=v;sig[k]=s}}
+  if(!Object.keys(sig).length)return;
+  Object.assign(lastSent,sig);
+  wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive})).catch(()=>{if(lastSent.__id===id)for(const k of Object.keys(sig))if(lastSent[k]===sig[k])delete lastSent[k]})}
+function flushMine(keepalive){if(syncT){clearTimeout(syncT);syncT=null;pushMine(keepalive)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushMine(true)});
+window.addEventListener('pagehide',()=>flushMine(true));
 function mergeP(d){const m0=P.matches||0;
   if(d.thd)P.thd={...d.thd,...(P.thd||{})}; // bài đã học lý thuyết cùng Cherry (gộp hai máy)
   // Tự luận (gộp hai máy): mỗi bài lấy bản tiến xa hơn (đã làm trọn > nhiều câu hơn); rương đã mở giữ lại
