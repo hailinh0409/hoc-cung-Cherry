@@ -21,6 +21,7 @@
 
 import { instantiate } from './params.js';
 import { btCheck } from './bieu-thuc.js';
+import { hinhHocFields, hhKhoa } from './hinhhoc.js';
 
 export const QTYPES = 'ex|extf|exfb|exmatch|extl|exsx|exsd';
 const ENV = new RegExp('\\\\begin\\{(' + QTYPES + ')\\}([\\s\\S]*?)\\\\end\\{\\1\\}', 'g');
@@ -936,6 +937,7 @@ function toaDoFields(source, error) {
   return p;
 }
 const HINH_B = new Map([['truc-so', trucSoFields], ['hang-lop', hangLopFields], ['toa-do', toaDoFields]]);
+HINH_B.set('hinh-hoc', hinhHocFields); // hình học phẳng (lib/hinhhoc.js, client/hinhhoc.js)
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -1375,6 +1377,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
     if (name === 'nhac' && previous?.type === 'mau' && ['lamhinh', 'nhac'].includes(preceding)) {
       // lời nhắc riêng cho một thẻ sai (tap-hop, tia-so), một lí do sai (tinh-buoc), một số mũ chọn sai (luy-thua)
       const mau = figureFor(previous)?.mau, keys = mauNhacKeys(mau);
+      if (mau?.name === 'hinh-hoc' && keys.includes(hhKhoa(mau.params, a))) { previous.mau.nhac[hhKhoa(mau.params, a)] = b; continue; } // goc:CBA = goc:ABC, B = diem:B
       if (keys.includes(a)) previous.mau.nhac[a] = b;
       else if (mau?.name === 'tinh-buoc') error('\\nhac của hình tinh-buoc nhận lí do ngoac, mu, nhan, trai (không có ' + a + ')');
       else if (mau?.name === 'luy-thua') error(keys.length ? '\\nhac của hình luy-thua nhận số mũ để chọn ' + keys.join(', ') + ' (không có ' + a + ')' : '\\nhac: hình luy-thua thao=bung không có chạm sai');
@@ -1426,6 +1429,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
     } else if (name === 'lamhinh' && chat) {
       // thao tác trên hình mẫu tap-hop, tia-so, tinh-buoc, luy-thua, truc-so, hang-lop, toa-do: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
       if (!MAU_LAMHINH.includes(figureFor()?.mau?.name) && !HINH_B.has(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} (hoặc tia-so, tinh-buoc, luy-thua, truc-so, hang-lop, toa-do) ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
+      if (figureFor()?.mau?.name === 'hinh-hoc' && figureFor().mau.params.thao !== 'chon') error('\\lamhinh cần hình hinh-hoc có thao=chon (thao=xem chỉ để xem)');
       screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);

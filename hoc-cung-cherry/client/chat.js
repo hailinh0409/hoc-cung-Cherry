@@ -7,6 +7,7 @@ import { luyThua, luyThuaPick, luyThuaCan, luyThuaCheck, luyThuaFinish } from '.
 import { trucSo, trucSoPick, trucSoReady, trucSoCheck, trucSoFinish } from './trucso.js';
 import { hangLop, hangLopPick, hangLopReady, hangLopCheck, hangLopFinish } from './hanglop.js';
 import { toaDo, toaDoPick, toaDoReady, toaDoCheck, toaDoFinish, toaDoAt, toaDoKey } from './toado.js';
+import { hinhHoc, hinhHocPick, hinhHocReady, hinhHocCheck, hinhHocFinish } from './hinhhoc.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
 // Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
@@ -19,6 +20,7 @@ const KEO_THA = {
   'truc-so': { draw: trucSo, pick: trucSoPick, ready: trucSoReady, check: trucSoCheck, finish: trucSoFinish, keo: 'Kéo thẻ đến đúng vạch nhé!' },
   'hang-lop': { draw: hangLop, pick: hangLopPick, ready: hangLopReady, check: hangLopCheck, finish: hangLopFinish, keo: 'Kéo chữ số vào đúng ô nhé!' },
   'toa-do': { draw: toaDo, pick: toaDoPick, ready: toaDoReady, check: toaDoCheck, finish: toaDoFinish, at: toaDoAt, key: toaDoKey, keo: '' },
+  'hinh-hoc': { draw: hinhHoc, pick: hinhHocPick, ready: hinhHocReady, check: hinhHocCheck, finish: hinhHocFinish, keo: '', hint: 'Chạm chọn trên hình' },
 };
 
 // Cherry là bạn gái (thầy nhắc 29/11): khung tròn lùi ra để thấy tóc dài hai bên
