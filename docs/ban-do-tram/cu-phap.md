@@ -165,7 +165,8 @@ Khác tia số ở một điểm: **chạm/kéo chỉ để chọn, học sinh b
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.
 - Thứ tự trạm là thứ tự học. **Không đổi thứ tự các trạm sau khi học sinh đã học**: tiến độ lưu theo số thứ tự trạm (trạm 1, 2, …).
 - Phần chat dùng mọi lệnh của bài chat ([docs/bai-chat/cu-phap.md](../bai-chat/cu-phap.md)), trừ `\phan`, `modau`, `ketbai`. Mỗi lượt chat vừa một màn hình, dạy một ý nhỏ.
+- **Tóm tắt lý thuyết của bài lấy từ các trạm** (thầy chốt 30/11/2026): mỗi trạm một mục gồm tên trạm, `\muctieu`, các thẻ kiến thức (`\dinhnghia`, `\quytac`, `\luuy`, `\vidu`…) và hình mẫu ở trạng thái đã làm xong (hình tĩnh). Bài có trạm thì khối `\begin{lythuyet}` không còn dùng. Thẻ trong chat cố ý ngắn; trạm nào cần câu đầy đủ hơn để ôn thì thêm `\tomtat{…}` (chỉ hiện ở trang Tóm tắt, không hiện trong chat).
 - Câu chấm sao: dạng `ex` cần `\sai{…}` ở mọi phương án sai; `exfb` nên có `\saithuong`.
 - Tham số (`%@`, xem `hoc-cung-cherry/lib/params.js`): `{{a}}` in giá trị, `{{+b}}` luôn có dấu, `{{~x}}` khi thay số vào biểu thức (âm thì có ngoặc, dương để trần: `3\cdot{{~x}}^2` ra $3\cdot(-2)^2$ hoặc $3\cdot 2^2$), `{{ps(p, q)}}` phân số tối giản. Đáp số `exfb` dạng phân số có thể ra số nguyên với vài bộ số; học sinh gõ số nguyên vẫn được chấm đúng (thầy chấp nhận 30/11).
-- Sao của trạm: đúng hết được 3 sao, sai 1 câu được 2 sao, còn lại 1 sao (như chặng cũ).
+- Sao của trạm (thầy chốt 30/11/2026): đúng hết ngay lần đầu được 3 sao; có câu đúng ngay lần đầu được 2 sao; sửa đúng sau lời nhắc được 1 sao; 0 sao vẫn qua trạm (không bắt học lại).
 - Bài chưa có trạm vẫn hiện như cũ (một nút, 8 câu theo mức), nên soạn dần từng bài được.

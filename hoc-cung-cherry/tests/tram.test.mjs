@@ -178,8 +178,8 @@ test('bài không có trạm: giữ nguyên như cũ', () => {
   assert.equal(P.levels[0].qs.length, 1);
 });
 
-test('trạm: \tomtat chỉ hiện ở trang Tóm tắt', () => {
-  const P = bank(tram(chatTurn + '\n\tomtat{Câu tóm tắt đầy đủ.}\n' + exQ(1)));
+test('trạm: \\tomtat chỉ hiện ở trang Tóm tắt', () => {
+  const P = bank(tram(chatTurn + '\n\\tomtat{Câu tóm tắt đầy đủ.}\n' + exQ(1)));
   assert.deepEqual(P.errors, []);
   const sc = P.trams[0].chat.parts[0].screens.find(x => x.kind === 'tomtat');
   assert.equal(sc.sum, true);
