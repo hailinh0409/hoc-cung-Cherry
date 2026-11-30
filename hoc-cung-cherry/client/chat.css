@@ -127,6 +127,21 @@
 .th-line b{color:#e5484d}
 .th-ic{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em}
 @media (prefers-reduced-motion:reduce){.th-tok{transition:none}.th-tok.shake{animation:none}}
+/* Hình mẫu tính từng bước, lũy thừa (client/tinhbuoc.js, client/luythua.js): chạm chỉ để chọn, Kiểm tra mới chấm */
+.tb,.lt{font-family:"Times New Roman",Times,serif;font-weight:400}
+.lt .th-lbl{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
+.lt .lt-cap{font:700 14px "Be Vietnam Pro",system-ui,sans-serif}
+.th-tok.tb-tok.live,.th-tok.lt-tok.live{cursor:pointer}
+.tb-tok .th-pad{fill:#f1faf9;stroke:#9ad8d6;stroke-width:1.6}
+.th-tok.sel .th-pad{fill:#ffd23f;stroke:#e0a800;stroke-width:2.5}
+.th-tok.bad .th-pad{stroke:#e5484d;stroke-width:3}
+.lt-tok.ok .th-pad{fill:#e3f6ec;stroke:#1f8a57;stroke-width:3}
+.lt-tok:not(.live):not(.ok){opacity:.5}
+.lt-hint .th-pad{fill:#fff8e6;stroke:#f0c36b;stroke-dasharray:5 4;animation:lt-pulse 1.6s ease-in-out infinite}
+@keyframes lt-pulse{50%{stroke:#f08a24}}
+.lt-in{animation:lt-in .35s both}
+@keyframes lt-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lt-hint .th-pad,.lt-in{animation:none}}
 
 /* ---- Giao diện chat mới (thầy duyệt bản thử "Cherry – khung chat mới", 29–30/11/2026) ----
    Phông tròn đậm Nunito; thanh trên xanh đêm; Cherry bạn gái to rõ; bong bóng, thẻ, hình không viền, đổ bóng nhẹ;

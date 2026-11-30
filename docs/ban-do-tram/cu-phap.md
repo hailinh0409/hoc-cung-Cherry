@@ -71,6 +71,40 @@ Thêm 30/11/2026. Bài mẫu: [k6-b3-tram.tex](k6-b3-tram.tex). Dùng cùng `\la
 - `thao=chon`: học sinh chạm các số `dung=` trên tia; mọi số từ `tu` đến `den` đều chạm được.
 - `\nhac{số}{lời}`: lời nhắc khi đặt sai thẻ đó (`dat`) hoặc chạm nhầm số đó (`chon`).
 
+## Hình mẫu tính từng bước (vẽ trong app)
+
+Thêm 30/11/2026, cho Toán 6 Bài 7 và Toán 7 Bài 4. Học sinh **chạm phép tính được làm trước** (chỉ để chọn, đổi được), bấm **Kiểm tra**: đúng thì hiện dòng mới `= …` với phép đó đã thay bằng kết quả; sai thì Cherry nhắc. Hết phép tính là xong lượt. App tự tính các bước theo đúng thứ tự: ngoặc tròn → vuông → nhọn (trong cùng trước), lũy thừa, nhân chia trái sang phải, cộng trừ trái sang phải. Hai phép độc lập (hai ngoặc riêng, hai cụm nhân chia cách nhau bởi + −) làm cái nào trước cũng được.
+
+```latex
+\hinhrieng{\hinhmau{tinh-buoc}{bt=12+3*(8-2)^2}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng 120.}{Ngoặc → lũy thừa → nhân chia → cộng trừ.}
+\nhac{ngoac}{Trong ngoặc trước!}
+\nhac{mu}{Lũy thừa trước nhé!}
+```
+
+- `bt=` biểu thức số, 1–8 phép tính. Nhân viết `*` (hoặc `\cdot`), chia viết `:`; ngoặc `( ) [ ] { }`; số mũ `^2`, `^{10}`; thập phân `1,5`; phân số `3/4` hoặc `\frac{3}{4}`; số âm chỉ đứng đầu hoặc ngay sau dấu mở ngoặc, vd `(-2)^3`.
+- Có phân số trong đề thì kết quả không nguyên hiện dạng phân số; không có thì hiện số thập phân (chia ra số thập phân vô hạn là lỗi).
+- `\nhac{lí do}{lời}` theo lí do sai: `ngoac` (còn ngoặc chưa tính), `mu` (còn lũy thừa), `nhan` (nhân chia trước cộng trừ), `trai` (từ trái sang phải). Không có `\nhac` thì dùng gợi ý chung của `\lamhinh`.
+
+## Hình mẫu lũy thừa (vẽ trong app)
+
+Thêm 30/11/2026, cho Toán 6 Bài 6 và Toán 7 Bài 3. Cơ số `co=`: số (`2`, `-3`, `0,5`), chữ (`a`, `x`) hoặc phân số (`1/2`, `\frac{1}{2}`).
+
+```latex
+\hinhrieng{\hinhmau{luy-thua}{co=2; mu=5}}
+\lamhinh{Chạm để bung!}{5 thừa số 2.}{Chạm vào lũy thừa.}
+
+\hinhrieng{\hinhmau{luy-thua}{co=3; mu=3,2; thao=nhan}}
+\lamhinh{Gộp lại!}{Giữ cơ số, cộng số mũ!}{Đếm hết thừa số.}
+\nhac{6}{Đếm thừa số, đừng nhân!}
+```
+
+- `thao=bung` (mặc định, một số mũ ≤ 10): chạm $a^n$ là bung thành $a\cdot a\cdots a$ kèm "n thừa số"; không có chấm.
+- `thao=gop` (một số mũ 2–10): hiện tích $a\cdot a\cdots a = a^{\square}$, học sinh chọn số mũ rồi bấm Kiểm tra.
+- `thao=nhan`, `thao=chia` (`mu=m,n`): hiện $a^m\cdot a^n$ (hoặc $a^m : a^n$, cần $m\ge n$, cơ số khác 0). Chạm từng lũy thừa để bung ra (chia thì các cặp thừa số giống nhau bị gạch), chọn số mũ kết quả rồi bấm Kiểm tra.
+- Ô số mũ để chọn: app tự tạo 3 ô (vd nhân $3,2$: `1, 5, 6`); muốn tự đặt thì `chon=4,5,6` (2–4 số, phải có số đúng).
+- `\nhac{số mũ}{lời}`: lời nhắc khi chọn nhầm ô đó (không dùng với `bung`).
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

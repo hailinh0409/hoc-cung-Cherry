@@ -132,19 +132,43 @@ function drawScale(o={}){
   if(o.note)s+=`<text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${(o.tilt||'bal')==='bal'?'#1f8a57':'#c2410c'}" font-family="Be Vietnam Pro">${catEsc(o.note)}</text>`;
   return `<svg viewBox="0 0 420 250" role="img" aria-label="${catEsc(o.label||'Cân đĩa')}">${s}</svg>`;
 }
+/* Hạng tử có số mũ (30/11/2026): 3x^2y, -x^3, x^{10}. Sau ^ lấy {…}, hoặc cả dãy chữ số, hoặc một kí tự.
+   Chữ cái Latin in nghiêng như MathJax; số mũ là chữ nhỏ nâng lên bằng dy (máy cũ không hỗ trợ baseline-shift). */
+export function termPieces(b){
+  const out=[];let i=0;
+  while(i<b.length){
+    if(b[i]!=='^'){out.push({t:b[i]});i++;continue}
+    let e;
+    if(b[i+1]==='{'){const j=b.indexOf('}',i+2);e=b.slice(i+2,j<0?b.length:j);i=j<0?b.length:j+1}
+    else if(/\d/.test(b[i+1]||'')){e=/^\d+/.exec(b.slice(i+1))[0];i+=1+e.length}
+    else{e=b[i+1]||'';i+=2}
+    for(const ch of e.replace(/-/g,'−'))out.push({t:ch,sup:true});
+  }
+  return out;
+}
+export function termSpans(b,{sup=18,rise=11}={}){
+  let s='',up=false;
+  for(const q of termPieces(b)){
+    const it=/[A-Za-z]/.test(q.t)?' font-style="italic"':'';
+    const dy=!!q.sup!==up?` dy="${q.sup?-rise:rise}"`:'';
+    s+=`<tspan${dy}${it}${q.sup?` font-size="${sup}"`:''}>${catEsc(q.t)}</tspan>`;up=!!q.sup;
+  }
+  return s;
+}
+export const termSpeak=t=>String(t).replace(/\^\{([^}]*)\}|\^(\d+|.)/g,(_,a,b)=>' mũ '+(a??b)+' ').replace(/\s+/g,' ').trim();
 function drawEquation(o={}){
   const rows=o.rows||[],cx=210,RH=58,AG=32,y0=14;
   const H=y0+rows.length*(RH+AG)-AG+14;
   const parse=t=>{const m=t.match(/^([+−])?(.+)$/);return{sg:m[1]||'',b:m[2]}};
   const isFr=b=>/^\d+\/\d+$/.test(b);
-  const bodyW=b=>isFr(b)?Math.max(...b.split('/').map(z=>z.length))*15+8:b.length*16+2;
+  const bodyW=b=>isFr(b)?Math.max(...b.split('/').map(z=>z.length))*15+8:termPieces(b).reduce((w,q)=>w+(q.sup?10:16),2);
   const tw=t=>{const p=parse(t);return(p.sg?30:0)+bodyW(p.b)+12};
   const draw=(t,x,y,c,key)=>{const p=parse(t),w=tw(t),col=c||CHAT_FIG_INK;let g='',xx=x;
     if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="26" font-weight="600" fill="${col}" font-family="Be Vietnam Pro">${p.sg}</text>`;xx+=30}
     const bw=bodyW(p.b);
     if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${d}</text>`}
-    else g+=`<text x="${xx+bw/2}" y="${y}" dy=".35em" text-anchor="middle" font-size="28" ${/^[a-z]$/.test(p.b)?'font-style="italic"':''} font-family="Times New Roman" fill="${col}" font-weight="${c?700:400}">${catEsc(p.b)}</text>`;
-    if(o.tap&&key)g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(t)}" x="${x-4}" y="${y-28}" width="${w}" height="56" rx="10" fill="transparent"><title>${catEsc(t)}</title></rect>`;
+    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="Times New Roman" fill="${col}" font-weight="${c?700:400}">${termSpans(p.b)}</text>`;
+    if(o.tap&&key)g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(termSpeak(t))}" x="${x-4}" y="${y-28}" width="${w}" height="56" rx="10" fill="transparent"><title>${catEsc(termSpeak(t))}</title></rect>`;
     return g};
   let s='';
   rows.forEach((r,i)=>{const yc=y0+i*(RH+AG)+RH/2;
@@ -189,6 +213,6 @@ export function dangThuc(params = {}, state = {}, { tap = false } = {}) {
   if (!rows.length) return '';
   return drawEquation({
     rows, colors: values.to, tap, arrows: [values.mui1, values.mui2, values.mui3],
-    label: rows.map(({ l, r }) => l.join(' ') + ' = ' + r.join(' ')).join('. '),
+    label: rows.map(({ l, r }) => l.map(termSpeak).join(' ') + ' = ' + r.map(termSpeak).join(' ')).join('. '),
   });
 }
