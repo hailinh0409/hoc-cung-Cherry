@@ -1,0 +1,237 @@
+% =====================================================================
+% Toán 8 · Bài 12 (KNTT): Hình bình hành.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: app CHƯA có hình mẫu hình học; mỗi trạm có dòng "% HÌNH: …" ghi hình cần gắn ở lượt sau.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (cạnh, góc, đường chéo, điểm) đều nói bằng lời.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b12) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b12 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình bình hành}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất cạnh và góc}
+\muctieu{Dùng: cạnh đối bằng nhau, góc đối bằng nhau, hai góc kề một cạnh bù nhau.}
+\yccd{Giải thích được tính chất về cạnh đối, góc đối, đường chéo của hình bình hành.}
+\cherry{Chào \ten!}
+% HÌNH: hình bình hành ABCD nghiêng phải (A dưới trái, B dưới phải, C trên phải, D trên trái); mũi tên song song trên AB, CD và trên AD, BC; gạch đánh dấu AB = CD, AD = BC; cung góc A = góc C, góc B = góc D. Chạm một cạnh (một góc) thì cạnh đối (góc đối) sáng cùng màu.
+\dinhnghia{Hình bình hành}{Tứ giác có các cạnh đối song song.}
+\tinhchat{Cạnh và góc}{Các cạnh đối bằng nhau: $AB=CD$, $AD=BC$. Các góc đối bằng nhau: $\widehat{A}=\widehat{C}$, $\widehat{B}=\widehat{D}$.}
+\luuy{Hai góc kề một cạnh bù nhau, ví dụ \[\widehat{A}+\widehat{B}=180^\circ\]}
+\begin{thu}{Hình bình hành $ABCD$ có $\widehat{A}=70^\circ$. $\widehat{C}=?$}
+\dung{$70^\circ$}{Hai góc đối bằng nhau.}
+\sai{$110^\circ$}{$A$ và $C$ là hai góc kề hay hai góc đối?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(50, 80)
+Hình bình hành $ABCD$ có $\widehat{B}={{a}}^\circ$. Số đo góc $D$ bằng
+\choice{\True ${{a}}^\circ$}{${{180-a}}^\circ$ \sai{$B$ và $D$ là hai góc kề hay hai góc đối?}}{${{360-2*a}}^\circ$ \sai{Đó là tổng hai góc nào?}}
+\loigiai{Hai góc đối của hình bình hành bằng nhau: $\widehat{D}=\widehat{B}={{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(50, 80)
+Hình bình hành $ABCD$ có $\widehat{B}={{a}}^\circ$. Tính số đo góc $A$ (đơn vị độ).
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{$A$ và $B$ là hai góc đối hay hai góc kề một cạnh?}
+\saithuong{{{90-a}}}{Hai góc kề một cạnh có tổng bằng bao nhiêu?}
+\loigiai{$AD\parallel BC$ nên $\widehat{A}+\widehat{B}=180^\circ$, suy ra $\widehat{A}={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 12)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $AD={{b}}$ cm. Tính chu vi hình bình hành (đơn vị cm).
+\shortans{{{2*(a+b)}}}
+\saithuong{{{a+b}}}{Đã cộng đủ bốn cạnh chưa?}
+\saithuong{{{a*b}}}{Chu vi là tổng hay tích các cạnh?}
+\loigiai{$CD=AB={{a}}$ cm, $BC=AD={{b}}$ cm nên chu vi bằng $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(4, 10)
+%@ d = ngaunhien(2, 6)
+Hình bình hành $ABCD$ có chu vi ${{2*(2*m+d)}}$ cm và $AB-AD={{d}}$ cm. Độ dài cạnh $CD$ bằng
+\choice{\True ${{m+d}}$ cm}{${{m}}$ cm \sai{Đó là cạnh nào? $CD$ bằng cạnh nào?}}{${{2*m+d}}$ cm \sai{Đó là nửa chu vi $AB+AD$. Còn bước nào?}}
+\loigiai{$AB+AD={{2*(2*m+d)}}:2={{2*m+d}}$ (cm) và $AB-AD={{d}}$ cm nên $AB=({{2*m+d}}+{{d}}):2={{m+d}}$ (cm). Vậy $CD=AB={{m+d}}$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(6, 12)
+%@ b = ngaunhien(3, 5)
+%@ g = ngaunhien(100, 130)
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $\widehat{A}={{g}}^\circ$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $CD={{a}}$ cm và $AD={{b}}$ cm.}{\True $\widehat{C}={{g}}^\circ$.}{$\widehat{B}={{g}}^\circ$.}{Chu vi hình bình hành bằng ${{a+b}}$ cm.}
+\loigiai{Cạnh đối bằng nhau: $CD=AB$, $AD=BC$. Góc đối bằng nhau: $\widehat{C}=\widehat{A}$. Hai góc kề một cạnh bù nhau: $\widehat{B}={{180-g}}^\circ$. Chu vi bằng $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (cm).}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất đường chéo}
+\muctieu{Dùng: hai đường chéo cắt nhau tại trung điểm của mỗi đường.}
+\yccd{Giải thích được tính chất về cạnh đối, góc đối, đường chéo của hình bình hành.}
+\cherry{Hai đường chéo cắt nhau tại đâu?}
+% HÌNH: hình bình hành ABCD, hai đường chéo AC, BD cắt nhau tại O; một gạch trên OA và OC, hai gạch trên OB và OD. Chạm O thì hiện "O là trung điểm của AC và BD".
+\tinhchat{Đường chéo}{Hai đường chéo cắt nhau tại trung điểm của mỗi đường: \[OA=OC,\quad OB=OD\]}
+\luuy{Hai đường chéo của hình bình hành \textbf{không nhất thiết} bằng nhau.}
+\begin{thu}{Hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$, $AC=10$ cm. $OA=?$}
+\dung{$5$ cm}{$O$ là trung điểm của $AC$.}
+\sai{$10$ cm}{$OA$ là cả $AC$ hay một nửa?}
+\sai{$20$ cm}{$OA$ dài hơn hay ngắn hơn $AC$?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ d = chon(6, 8, 10, 12, 14, 16, 18)
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$, $BD={{d}}$ cm. Tính $OB$ (đơn vị cm).
+\shortans{{{d/2}}}
+\saithuong{{{d}}}{$OB$ là cả $BD$ hay một nửa?}
+\saithuong{{{2*d}}}{$OB$ dài hơn hay ngắn hơn $BD$?}
+\loigiai{$O$ là trung điểm của $BD$ nên $OB={{d}}:2={{d/2}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a != b && b != 2*a
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$, $OA={{a}}$ cm, $OD={{b}}$ cm. Khẳng định nào đúng?
+\choice{\True $OC={{a}}$ cm, $BD={{2*b}}$ cm}{$OC={{b}}$ cm, $BD={{2*b}}$ cm \sai{$O$ là trung điểm của $AC$: $OC$ bằng đoạn nào?}}{$OC={{a}}$ cm, $BD={{b}}$ cm \sai{$OD$ là cả $BD$ hay một nửa?}}{$OC={{2*a}}$ cm, $BD={{2*b}}$ cm \sai{$OC$ là một nửa của đường chéo nào?}}
+\loigiai{$O$ là trung điểm $AC$ nên $OC=OA={{a}}$ cm; $O$ là trung điểm $BD$ nên $BD=2\cdot OD={{2*b}}$ cm.}
+\end{ex}
+
+\begin{ex}
+%@ p = chon(8, 10, 12, 14, 16)
+%@ q = chon(8, 10, 12, 14, 16)
+%@ c = ngaunhien(5, 9)
+%@ dieukien: 2*c < p + q
+Hình bình hành $ABCD$ có $AC={{p}}$ cm, $BD={{q}}$ cm, $AB={{c}}$ cm, hai đường chéo cắt nhau tại $O$. Chu vi tam giác $OAB$ bằng
+\choice{\True ${{p/2+q/2+c}}$ cm}{${{p+q+c}}$ cm \sai{$OA$ là cả $AC$ hay một nửa?}}{${{p/2+q/2}}$ cm \sai{Đã cộng đủ ba cạnh của tam giác chưa?}}
+\loigiai{$OA={{p}}:2={{p/2}}$ (cm), $OB={{q}}:2={{q/2}}$ (cm). Chu vi tam giác $OAB$ bằng ${{p/2}}+{{q/2}}+{{c}}={{p/2+q/2+c}}$ (cm).}
+\end{ex}
+
+\begin{extf}
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $CD$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $AM=CN$ và $AM\parallel CN$.}{\True Tứ giác $AMCN$ là hình bình hành.}{\True Ba điểm $M$, $O$, $N$ thẳng hàng.}{Với mọi hình bình hành $ABCD$, ta có $AN=AC$.}
+\loigiai{$AM=\dfrac{1}{2}AB=\dfrac{1}{2}CD=CN$ và $AM\parallel CN$ nên $AMCN$ là hình bình hành. $O$ là trung điểm đường chéo $AC$ của nó nên cũng là trung điểm của $MN$: $M$, $O$, $N$ thẳng hàng. $AN$ là cạnh, $AC$ là đường chéo của $AMCN$, không nhất thiết bằng nhau.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: b > a
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$, $OB=2x-{{a}}$ (cm), $OD=x+{{b}}$ (cm). Tìm $x$.
+\shortans{{{a+b}}}
+\saithuong{{{b-a}}}{Chuyển ${{a}}$ sang vế kia thì đổi dấu thế nào?}
+\loigiai{$O$ là trung điểm $BD$ nên $OB=OD$: $2x-{{a}}=x+{{b}}$, suy ra $x={{b}}+{{a}}={{a+b}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn dấu hiệu nhận biết hình bình hành}
+\muctieu{Chọn đúng dấu hiệu hình bình hành phù hợp với dữ kiện.}
+\yccd{Nhận biết được dấu hiệu để một tứ giác là hình bình hành (ví dụ: tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường là hình bình hành).}
+\cherry{Dữ kiện nói gì: cạnh, góc hay đường chéo?}
+% HÌNH: bốn tứ giác nhỏ xếp cạnh nhau, mỗi hình một dấu hiệu: (1) gạch đánh dấu hai cặp cạnh đối bằng nhau; (2) một cặp cạnh đối vừa có mũi tên song song vừa có gạch bằng nhau; (3) cung đánh dấu hai cặp góc đối bằng nhau; (4) hai đường chéo cắt nhau tại O với OA = OC, OB = OD. Chạm hình hợp dữ kiện để chọn.
+\quytac{Dấu hiệu nhận biết}{Tứ giác là hình bình hành nếu có một trong các điều: các cạnh đối song song; các cạnh đối bằng nhau; một cặp cạnh đối song song và bằng nhau; các góc đối bằng nhau; hai đường chéo cắt nhau tại trung điểm mỗi đường.}
+\luuy{Một cặp cạnh đối song song, cặp kia bằng nhau: \textbf{chưa chắc} là hình bình hành (có thể là hình thang cân).}
+\begin{thu}{Tứ giác $ABCD$ có $AB\parallel CD$ và $AB=CD$. Đó là hình gì?}
+\dung{Hình bình hành}{Một cặp cạnh đối song song và bằng nhau.}
+\sai{Hình thang cân}{Cặp cạnh song song lại bằng nhau thì là dấu hiệu nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(4, 9)
+%@ dieukien: a != b
+Tứ giác $MNPQ$ có $MN=PQ={{a}}$ cm và $NP=QM={{b}}$ cm. Tứ giác $MNPQ$ là
+\choice{\True hình bình hành}{hình thang cân \sai{Đề có cho cặp cạnh nào song song không? Các cạnh đối bằng nhau là dấu hiệu nào?}}{chưa đủ để kết luận \sai{Hai cặp cạnh đối đều bằng nhau thì sao?}}
+\loigiai{Tứ giác có các cạnh đối bằng nhau là hình bình hành.}
+\end{ex}
+
+\begin{ex}
+Tứ giác $ABCD$ có $AB\parallel CD$. Cần thêm điều kiện nào để $ABCD$ là hình bình hành?
+\choice{$AD=BC$ \sai{Hình thang cân cũng có điều này. Đủ chưa?}}{$AC=BD$ \sai{Hình thang có hai đường chéo bằng nhau là hình gì?}}{\True $AB=CD$}{$\widehat{A}+\widehat{D}=180^\circ$ \sai{Hình thang nào có $AB\parallel CD$ cũng có điều này?}}
+\loigiai{Thêm $AB=CD$: tứ giác có một cặp cạnh đối song song và bằng nhau là hình bình hành.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(55, 125)
+%@ dieukien: a != 90
+Tứ giác $ABCD$ có $\widehat{A}=\widehat{C}={{a}}^\circ$ và $\widehat{B}=\widehat{D}$. Khẳng định nào đúng?
+\choice{\True $ABCD$ là hình bình hành, $\widehat{B}={{180-a}}^\circ$}{$ABCD$ là hình bình hành, $\widehat{B}={{a}}^\circ$ \sai{$A$ và $B$ kề một cạnh: tổng của chúng bằng bao nhiêu?}}{$ABCD$ là hình thang cân, $\widehat{B}={{180-a}}^\circ$ \sai{Các góc đối bằng nhau là dấu hiệu của hình nào?}}{Chưa đủ để kết luận \sai{Hai cặp góc đối bằng nhau là dấu hiệu nào?}}
+\loigiai{Các góc đối bằng nhau nên $ABCD$ là hình bình hành. $2\widehat{A}+2\widehat{B}=360^\circ$ nên $\widehat{B}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 8)
+%@ b = ngaunhien(3, 8)
+%@ dieukien: a != b
+Tứ giác $ABCD$ có hai đường chéo cắt nhau tại $O$. Trường hợp nào $ABCD$ là hình bình hành?
+\choice{\True $OA=OC={{a}}$ cm, $OB=OD={{b}}$ cm}{$OA=OB={{a}}$ cm, $OC=OD={{b}}$ cm \sai{$A$ và $B$ có cùng nằm trên một đường chéo không?}}{$OA=OD={{a}}$ cm, $OB=OC={{b}}$ cm \sai{$O$ có là trung điểm của $AC$ không?}}{$AC=BD={{2*a}}$ cm \sai{Hai đường chéo bằng nhau đã cho biết chúng cắt nhau tại trung điểm chưa?}}
+\loigiai{$OA=OC$, $OB=OD$: hai đường chéo cắt nhau tại trung điểm $O$ của mỗi đường, nên $ABCD$ là hình bình hành.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Tứ giác có các góc đối bằng nhau là hình bình hành.}{Tứ giác có hai đường chéo bằng nhau là hình bình hành.}{\True Tứ giác có một cặp cạnh đối song song và bằng nhau là hình bình hành.}{Tứ giác có một cặp cạnh đối song song, cặp cạnh đối kia bằng nhau là hình bình hành.}
+\loigiai{Hai đường chéo bằng nhau không phải dấu hiệu hình bình hành. Một cặp cạnh song song, cặp kia bằng nhau có thể là hình thang cân.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chứng minh tứ giác là hình bình hành}
+\muctieu{Nêu đủ dữ kiện, có lí do, rồi kết luận bằng một dấu hiệu.}
+\yccd{Nhận biết được dấu hiệu để một tứ giác là hình bình hành (ví dụ: tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường là hình bình hành).}
+\cherry{Mỗi dòng một dữ kiện, có lí do!}
+% HÌNH: hình bình hành ABCD, điểm E trên cạnh AB, F trên cạnh CD với AE = CF (gạch đánh dấu); tô tứ giác EBFD. Theo bước lời giải: bước 1 tô EB // DF, bước 2 tô EB = DF, bước 3 tô cả tứ giác EBFD.
+\vidu{Hình bình hành $ABCD$ có $E$ thuộc cạnh $AB$, $F$ thuộc cạnh $CD$, $AE=CF$. Chứng minh $EBFD$ là hình bình hành.}{$AB\parallel CD$ nên $EB\parallel DF$. \\ $AB=CD$ và $AE=CF$ nên $EB=DF$. \\ Tứ giác $EBFD$ có $EB\parallel DF$, $EB=DF$ \\ nên $EBFD$ là hình bình hành.}
+\begin{thu}{Ví dụ trên dùng dấu hiệu nào?}
+\dung{Một cặp cạnh đối song song và bằng nhau}{$EB\parallel DF$ và $EB=DF$.}
+\sai{Hai đường chéo cắt nhau tại trung điểm}{Lời giải nói về cạnh hay về đường chéo?}
+\sai{Các góc đối bằng nhau}{Lời giải có nói tới góc nào không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hình bình hành $ABCD$ có $M$, $N$ lần lượt là trung điểm của $AB$, $CD$. Để chứng minh $AMCN$ là hình bình hành, nên dùng dấu hiệu nào?
+\choice{\True Một cặp cạnh đối song song và bằng nhau}{Hai đường chéo bằng nhau \sai{Đó có phải dấu hiệu hình bình hành không?}}{Các góc đối bằng nhau \sai{Đề cho dữ kiện về cạnh hay về góc?}}
+\loigiai{$AM\parallel CN$ (vì $AB\parallel CD$) và $AM=\dfrac{1}{2}AB=\dfrac{1}{2}CD=CN$, nên $AMCN$ là hình bình hành.}
+\end{ex}
+
+\begin{ex}
+%@ c = ngaunhien(4, 12)
+Tam giác $ABC$ có $AB={{c}}$ cm, $M$ là trung điểm của $BC$. Trên tia đối của tia $MA$ lấy $D$ sao cho $MD=MA$. Khẳng định nào đúng về độ dài $CD$?
+\choice{\True ${{c}}$ cm, vì $ABDC$ là hình bình hành}{${{2*c}}$ cm, vì $ABDC$ là hình bình hành \sai{$CD$ và $AB$ là hai cạnh đối. Cạnh đối của hình bình hành thế nào?}}{${{c}}$ cm, vì tam giác $ABC$ cân \sai{Đề có cho tam giác cân không?}}{Chưa tính được \sai{Hai đường chéo $AD$, $BC$ của $ABDC$ cắt nhau tại đâu?}}
+\loigiai{Tứ giác $ABDC$ có hai đường chéo $AD$, $BC$ cắt nhau tại trung điểm $M$ của mỗi đường nên là hình bình hành. Do đó $CD=AB={{c}}$ cm.}
+\end{ex}
+
+\begin{ex}
+Hình bình hành $ABCD$ có $E$ thuộc cạnh $AD$, $F$ thuộc cạnh $BC$, $AE=CF$. Để chứng minh $BFDE$ là hình bình hành, vì sao $ED=BF$?
+\choice{\True Vì $AD=BC$ và $AE=CF$}{Vì $BFDE$ là hình bình hành \sai{Đó là điều cần chứng minh. Dùng nó làm lí do được không?}}{Vì $AD\parallel BC$ \sai{Song song cho biết vị trí hay độ dài?}}
+\loigiai{$ED=AD-AE$, $BF=BC-CF$, mà $AD=BC$ (cạnh đối hình bình hành), $AE=CF$ (giả thiết) nên $ED=BF$. Thêm $ED\parallel BF$ thì $BFDE$ là hình bình hành.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(8, 15)
+%@ e = ngaunhien(2, 6)
+%@ dieukien: a != 2*e
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $E$ thuộc cạnh $AB$, $F$ thuộc cạnh $CD$, $AE=CF={{e}}$ cm. Tứ giác $EBFD$ là hình bình hành. Tính $DF$ (đơn vị cm).
+\shortans{{{a-e}}}
+\saithuong{{{a+e}}}{$F$ nằm trên đoạn $CD$: $DF$ ngắn hơn hay dài hơn $CD$?}
+\saithuong{{{e}}}{Đó là $CF$. $DF$ là phần còn lại của đoạn nào?}
+\loigiai{$CD=AB={{a}}$ cm nên $DF=CD-CF={{a}}-{{e}}={{a-e}}$ (cm). Cũng có $DF=EB$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(5, 12)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a != b
+Tứ giác $ABCD$ có $AB=CD={{a}}$ cm và $AD=BC={{b}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $ABCD$ là hình bình hành.}{\True $AB\parallel CD$.}{Luôn có $AC=BD$.}{\True Chu vi $ABCD$ bằng ${{2*(a+b)}}$ cm.}
+\loigiai{Các cạnh đối bằng nhau nên $ABCD$ là hình bình hành, do đó $AB\parallel CD$. Hai đường chéo hình bình hành không nhất thiết bằng nhau. Chu vi bằng $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (cm).}
+\end{extf}
+\end{tram}
