@@ -195,6 +195,57 @@ Thêm 30/11/2026, cho Toán 7 Chương III–IV (góc kề bù, đối đỉnh, 
 - Vùng chạm: điểm là vòng tròn quanh điểm, đoạn/đường là dải dọc nét (bỏ hai đầu), góc là hình quạt quanh đỉnh (góc nhỏ nằm trên góc lớn). Hình càng thoáng càng dễ chạm: hai đường song song nên cách nhau ít nhất 2.5 khi hình rộng 6; góc dưới 20° khó chạm.
 - Trang Tóm tắt vẽ hình ở trạng thái làm xong (đối tượng đúng tô đỏ).
 
+## Hình mẫu tập nghiệm trên trục số, phân tích ra thừa số theo cột dọc (vẽ trong app)
+
+Thêm 30/11/2026. Dùng `\hinhrieng{…}` + `\lamhinh{lệnh}{khen}{gợi ý}` + `\nhac{…}{…}` như trên. **Chạm chỉ để chọn, bấm "Kiểm tra" mới chấm.** Ở màn đọc và trang Tóm tắt, hình tự vẽ ở trạng thái đã làm xong.
+
+### Tập nghiệm trên trục số (`tap-nghiem`) — Toán 9 bất phương trình bậc nhất một ẩn
+
+```latex
+\hinhrieng{\hinhmau{tap-nghiem}{tu=-3; den=5; dung=x<2}}
+\lamhinh{Biểu diễn tập nghiệm $x<2$!}{Chuẩn!}{Đầu mút $2$, lấy các số nhỏ hơn.}
+\nhac{ngoac}{Dấu $<$ không lấy số $2$: ngoặc tròn.}
+\nhac{huong}{Nhỏ hơn $2$ là phía bên trái.}
+
+\hinhrieng{\hinhmau{tap-nghiem}{dung=-1<x<=3/2; chia=2}}
+\lamhinh{Biểu diễn $-1<x\le\frac32$!}{Đúng rồi!}{Hai đầu mút, lấy đoạn ở giữa.}
+```
+
+- `dung=` bất đẳng thức cần biểu diễn: `x<2`, `x>=-1` (hoặc `x\ge -1`, `x≥-1`), `x\le 3/2`, `2>x`, hai đầu `-1<x<=3`. Đầu mút viết `-3/2`, `2`, `0.5`.
+- `tu=`, `den=` hai đầu trục (số nguyên, cách nhau ≤ 12); bỏ trống thì app lấy rộng ra 3 đơn vị mỗi bên đầu mút. `chia=` như `truc-so` (đầu mút $\frac32$ cần `chia=2`); tổng số vạch ≤ 20.
+- Học sinh chọn: **đầu mút** (chạm vạch), **hướng tô** (← →; hai đầu mút thì không hỏi), **kiểu đầu mút** rồi bấm Kiểm tra. Hình vẽ ngay theo lựa chọn; phần đúng khóa lại (đỏ), phần sai bỏ chọn; sai từ 2 lần thì viền cam gợi ý.
+- Quy ước: `<`, `>` dùng ngoặc tròn (không lấy đầu mút), `\le`, `\ge` dùng ngoặc vuông (lấy đầu mút); ngoặc quay về phía tập nghiệm. `dau=cham` đổi thành chấm rỗng / chấm đặc.
+- `ve=to` (mặc định) tô phần là tập nghiệm; `ve=gach` gạch bỏ phần không thuộc tập nghiệm.
+- `hoi=` chỉ hỏi vài phần (mặc định `mut,huong,ngoac`); phần không hỏi app vẽ sẵn. Ví dụ `hoi=ngoac` chỉ hỏi ngoặc tròn hay vuông.
+- `\nhac{mut|huong|ngoac}{lời}`: lời nhắc khi chọn sai đầu mút, hướng tô, kiểu đầu mút.
+
+### Phân tích ra thừa số nguyên tố theo cột dọc (`cot-doc`) — Toán 6 Bài 10
+
+```latex
+\hinhrieng{\hinhmau{cot-doc}{so=84}}
+\lamhinh{Chia dần cho số nguyên tố!}{$84=2^2\cdot3\cdot7$!}{Thử chia cho $2$, $3$, $5$, $7$.}
+\nhac{khong-chia}{Số đó không chia hết số đang xét.}
+
+\hinhrieng{\hinhmau{cot-doc}{so=60; chon=2,3,4,5; chia=nho}}
+\lamhinh{Chia cho số nguyên tố nhỏ nhất!}{Chuẩn!}{Bắt đầu từ $2$.}
+\nhac{hop-so}{$4$ không phải số nguyên tố.}
+```
+
+- `so=` số tự nhiên 4–100000, có tối đa 8 thừa số nguyên tố (8 dòng).
+- Mỗi dòng học sinh chạm một số ở hàng nút rồi bấm Kiểm tra: chia hết thì app ghi số đó vào cột phải và ghi thương xuống dòng dưới; tới 1 thì hiện kết quả ($84 = 2^2\cdot3\cdot7$).
+- `chon=` các số trên hàng nút (2–6 số, phải có mọi thừa số nguyên tố; được thêm hợp số như 4, 6 để luyện). Mặc định $2, 3, 5, 7$ và các thừa số nguyên tố lớn hơn của `so`.
+- `chia=tuy` (mặc định): số nguyên tố nào chia hết cũng nhận. `chia=nho`: phải chia cho số nguyên tố nhỏ nhất trước.
+- `\nhac{khong-chia|hop-so|nho}{lời}`: không chia hết; chọn hợp số (chỉ khi `chon=` có hợp số); chưa phải số nhỏ nhất (chỉ khi `chia=nho`).
+
+### Đẳng thức, bất đẳng thức (`dang-thuc`)
+
+Hình `dang-thuc` (cú pháp đầy đủ: [docs/bai-chat/cu-phap.md](../bai-chat/cu-phap.md) mục 5.2) nay có dấu `<`, `>`, `\le`, `\ge`, `\ne`, `\Leftrightarrow` giữa các vế, phân thức `\frac{x + 1}{x - 2}` hoặc `(x + 1)/(x - 2)`, căn `\sqrt{x + 1}`, và `muiten=khong` để các dòng chỉ đặt cạnh nhau:
+
+```latex
+\hinhrieng{\hinhmau{dang-thuc}{dong1=2x - 4 < 0; dong2=2x < 4; dong3=x < 2; mui1=chuyển -4, đổi dấu; mui2=chia hai vế cho 2}}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=-2x < 4; dong2=x > -2; muiten=khong}}
+```
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

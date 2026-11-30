@@ -77,6 +77,8 @@ js = must(js, '@@SVG@@', R('client/svg.js'));
 js = must(js, '@@Q2@@', R('client/q2.js'));
 // Hình mẫu nhóm B (trục số chia phần, hàng – lớp, tọa độ): chèn trước phần bài học, cùng một khối mã
 js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/hinhhoc.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
+// Hình mẫu nhóm D (tập nghiệm trên trục số, phân tích ra thừa số theo cột dọc): sau nhóm B (dùng client/chonkiem.js)
+js = must(js, '/*@@LESSON@@*/', ['client/tapnghiem.js', 'client/cotdoc.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
 js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js') + '\n' + R('client/haido.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 js = must(js, 'if(!window.claude||!claude.use)', 'if(!window.DEMO)');
