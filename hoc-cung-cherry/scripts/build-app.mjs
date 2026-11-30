@@ -41,9 +41,10 @@ js = must(js, "function login(view='in',msg=''){", "function login_artifact(view
 js = must(js, 'function start(){', 'function start_artifact(){');
 js = must(js, 'async function changePin(o,n){', 'async function changePin_artifact(o,n){');
 js = must(js, "const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);", "const doc=SERVERP||PLAYERS.find(x=>x.id===ACC.id);SERVERP=null;if(doc)mergeP(doc);");
-js = must(js, 'function logout(view){ACC=null;', "function logout(view){pushForget().finally(()=>api('/api/auth/logout',{}).catch(()=>{}));TEACHER=false;ACC=null;");
+// Đăng xuất: gửi nốt tiến độ còn chờ (gom 20 giây – 2 phút) rồi mới huỷ phiên trên máy chủ
+js = must(js, 'function logout(view){ACC=null;', "function logout(view){flushMine();const w=wq;pushForget().finally(()=>w.finally(()=>api('/api/auth/logout',{}).catch(()=>{})));TEACHER=false;ACC=null;");
 js = must(js, 'const tex=s=>brOut(esc(s))', 'const tex=s=>brOut(figImg(esc(figSwap(s))))');
-js = must(js, "await DB.doc('players/'+ACC.id).set(doc)}", "const r=await DB.doc('players/'+ACC.id).set(doc);reconcile(doc,r)}");
+js = must(js, "wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive}))", "wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive}).then(r=>{if(ACC&&ACC.id===id)reconcile(part,r)}))");
 // Bản thật: không còn bước "Chạm để bắt đầu"; mở link là vào thẳng (màn chờ chỉ hiện logo, tên app, tên CLB)
 js = must(js, "$('#intro').onclick=()=>{sfx.win();start()};", R('client/real.js'));
 const a = js.indexOf("(async()=>{if(!window.claude");
