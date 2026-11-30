@@ -1,18 +1,23 @@
 window.__cherryUp=1;
 /* ===================== BẢN APP THẬT: dữ liệu qua máy chủ ===================== */
 let SERVERP=null,SESS=null,FIGS={};
-const api=async(path,body,method)=>{const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+// keepalive: gửi được cả khi trang đang đóng (trình duyệt giới hạn khoảng 64 KB, gói lớn hơn thì gửi thường)
+const api=async(path,body,method,keepalive)=>{const data=body?JSON.stringify(body):undefined;const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:body?{'content-type':'application/json'}:{},body:data,credentials:'same-origin',keepalive:!!keepalive&&!!data&&data.length<60000});
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error((j&&j.error)||('Lỗi kết nối ('+r.status+')')),{status:r.status,data:j});return j};
 const wrapDoc=x=>({id:x.id,exists:true,data:()=>x});
 let topicVersion = '', lastCatalog = 0, lastSync = 0, lastPlayers = 0, syncSequence = 0;
-// Danh sách người chơi (bảng xếp hạng, bạn bè, theo dõi) chỉ tải lại sau mỗi 10 phút để giảm lưu lượng Supabase.
-const PLAYERS_EVERY = 10 * 60000;
+// Danh sách người chơi (bảng xếp hạng, bạn bè, theo dõi) là phần nặng nhất: học sinh 30 phút tải lại một lần,
+// giáo viên 10 phút (trang Theo dõi). Thao tác của giáo viên (giao bài, sửa bài…) vẫn tải lại ngay (after()).
+const PLAYERS_EVERY = () => (TEACHER ? 10 : 30) * 60000;
+// Làm mới dữ liệu chung (bài, bài giao, mốc) khi app đang mở: học sinh 5 phút, giáo viên 1 phút
+// (trước 30/11/2026 là 1 phút cho mọi máy: Vercel tạm dừng app, Supabase cảnh báo).
+const REFRESH_EVERY = () => (TEACHER ? 1 : 5) * 60000;
 async function loadAll(force = false) {
   const sequence = ++syncSequence;
   // Phiên bản bài đã gồm cả hình đã dịch, nên chỉ tải lại kho bài khi bài hoặc hình thật sự đổi.
   // Dự phòng: 3 giờ tải lại hẳn một lần, phòng khi bài bị sửa thẳng trên Supabase mà không đổi updated_at.
   const version = !force && Date.now() - lastCatalog < 3 * 3600000 ? topicVersion : '';
-  const withPlayers = force || Date.now() - lastPlayers >= PLAYERS_EVERY;
+  const withPlayers = force || Date.now() - lastPlayers >= PLAYERS_EVERY();
   const q = [version ? 'topics=' + encodeURIComponent(version) : '', withPlayers ? '' : 'players=0'].filter(Boolean).join('&');
   const j = await api('/api/sync' + (q ? '?' + q : ''));
   if (sequence !== syncSequence) return;
@@ -34,13 +39,14 @@ function softRefresh(){const on=$$('.scr.on')[0]?.id;if($('#ovl').classList.cont
 const after=p=>p.then(r=>{lastPlayers=0;loadAll().then(softRefresh).catch(()=>{});return r});
 DB={doc:path=>{const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1);return {
     update:v=>c==='settings'?after(api('/api/admin/settings',{action:id==='chat'?CHAT_SETTING_KEY:'moc',...v})):c==='reports'?after(api('/api/admin/report',v)):c==='topics'?after(api('/api/admin/topic',{id,...v})):c==='accounts'?after(v.restore?api('/api/admin/accounts',{action:'restore',id}):v.mon?api('/api/admin/accounts',{action:'mon',id,mon:v.mon}):('ph' in v)&&v.isDefault?api('/api/admin/accounts',{action:'reset',id}):Promise.resolve()):Promise.resolve(),
-    set:v=>c==='players'?api('/api/me/save',{doc:v}):Promise.resolve(),
+    set:(v,o)=>c==='players'?api('/api/me/save',{doc:v},undefined,o&&o.keepalive):Promise.resolve(),
     delete:()=>c==='assignments'?after(api('/api/admin/assign?id='+encodeURIComponent(id),null,'DELETE')):c==='players'?after(api('/api/admin/samples',{id})):c==='accounts'?after(api('/api/admin/accounts',{action:'remove',id})):Promise.resolve()}},
   collection:c=>({doc:()=>({set:v=>c==='reports'?api('/api/report',v):c==='topics'?api('/api/admin/topic',{action:'create',...v}).then(async r=>{await loadAll();return r}):c==='assignments'?after(api('/api/admin/assign',v)):c==='accounts'?after(api('/api/admin/accounts',{action:'create',name:v.name,khoi:v.khoi,mon:v.mon})):Promise.resolve()})})};
 /* đối chiếu với máy chủ sau khi lưu: phần máy chủ không chấp nhận thì bỏ */
 function reconcile(sent,r){if(!r||!P)return;if(r.xp<sent.xp)P.xp-=sent.xp-r.xp;if(r.lp<sent.lp)P.lp=Math.max(0,P.lp-(sent.lp-r.lp));
   for(const id of Object.keys(sent.own||{}))if(!r.own[id]){delete P.own[id];for(const [k,v] of Object.entries(P.eq))if(v===id)delete P.eq[k]}
-  P.spent=r.spent+Math.max(0,(P.spent||0)-(sent.spent||0));save()}
+  // gói tin chỉ gồm phần đã đổi (client/app.js pushMine): không gửi spent thì không chỉnh
+  if('spent' in sent)P.spent=r.spent+Math.max(0,(P.spent||0)-(sent.spent||0));save()}
 /* hình TikZ đã dịch */
 const TIKZ_RE=/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 // Hình từng bước (\begin{hinhbuoc}): mỗi bước là một khung đã dịch, khóa trong FIGS là hbFrame(tikz,k) (lib/latex.js).
@@ -106,7 +112,7 @@ function start(){started=true;if(SESS){const s=SESS;SESS=null;onLogin(s)}else lo
 (async()=>{try{const me=await api('/api/me');if(me&&me.acc)SESS=me}catch(e){}DBSTATE='ok';if(!started)start();else if(!ACC&&SESS){const s=SESS;SESS=null;onLogin(s)}})();
 let refreshing = false;
 async function refreshVisible() {
-  if (!ACC || document.hidden || refreshing || Date.now() - lastSync < 45000) return;
+  if (!ACC || document.hidden || refreshing || Date.now() - lastSync < REFRESH_EVERY() - 15000) return;
   refreshing = true;
   const account = ACC;
   try { await loadAll(); if (ACC === account) softRefresh(); }
