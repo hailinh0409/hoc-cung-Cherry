@@ -305,6 +305,54 @@ Hình `dang-thuc` (cú pháp đầy đủ: [docs/bai-chat/cu-phap.md](../bai-cha
 \hinhrieng{\hinhmau{dang-thuc}{dong1=-2x < 4; dong2=x > -2; muiten=khong}}
 ```
 
+## Hình mẫu biểu đồ thống kê (`bieu-do`, vẽ trong app, không TikZ)
+
+Thêm 01/12/2026, cho Toán 6 Chương IX (biểu đồ tranh, cột, cột kép) và Toán 7 Chương V (hình quạt tròn, đoạn thẳng), theo SGK Kết nối tri thức. Trục có vạch chia tự tính (bước 1, 2, 5, 10, 20, 50…); nhãn dài tự xuống dòng hoặc xoay chéo; dãy thứ hai của cột kép kẻ sọc, các phần quạt có hoa văn riêng (không chỉ dựa vào màu). Cùng luật chọn rồi mới chấm: chạm chỉ để chọn, bấm **Kiểm tra** mới chấm; cái sai trả lại, cái đúng giữ (tô đỏ); sai từ 2 lần thì cái đúng có viền cam (`thao=chon`).
+
+```latex
+% Biểu đồ cột: chạm cột thỏa câu hỏi
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; ten=Số học sinh thích môn; truc=Môn; trucso=Số HS; nhan=Toán,Văn,Anh,KHTN; so=12,8,10,6; thao=chon; dung=Toán}}
+\lamhinh{Môn nào được thích nhất?}{Chuẩn! Cột cao nhất.}{Tìm cột cao nhất.}
+\nhac{Anh}{Thấp hơn cột Toán!}
+
+% Hoàn thiện biểu đồ cột: chạm vào cột trống ở đúng chiều cao
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; truc=Môn; trucso=Số HS; nhan=Toán,Văn,Anh,KHTN; so=12,8,10,6; thao=ve; an=Văn,KHTN}}
+\lamhinh{Vẽ nốt cột Văn (8) và KHTN (6)!}{Đúng rồi!}{Dóng theo vạch chia.}
+\nhac{Văn}{Văn có 8 bạn.}
+
+% Cột kép: chạm cả nhóm (dung=Văn) hoặc từng cột (dung=Văn/Nữ)
+\hinhrieng{\hinhmau{bieu-do}{loai=cot-kep; ten=Môn học yêu thích; nhan=Toán,Văn,Anh,KHTN; so=12,8,10,6|9,11,7,8; chuthich=Nam,Nữ; truc=Môn; trucso=Số HS; thao=chon; dung=Văn,KHTN}}
+\lamhinh{Môn nào nữ thích hơn nam?}{Chuẩn!}{So cột sọc với cột trơn.}
+
+% Biểu đồ tranh: mỗi biểu tượng 10 quyển, có nửa biểu tượng
+\hinhrieng{\hinhmau{bieu-do}{loai=tranh; ten=Sách mỗi tổ quyên góp; nhan=Tổ 1,Tổ 2,Tổ 3,Tổ 4; so=50,35,40,25; k=10; donvi=quyển; bieutuong=sach; thao=chon; dung=Tổ 2}}
+\lamhinh{Tổ nào góp 35 quyển?}{Chuẩn!}{Nửa biểu tượng là 5 quyển.}
+\hinhrieng{\hinhmau{bieu-do}{loai=tranh; nhan=Thứ Hai,Thứ Ba,Thứ Tư; so=6,3,5; k=2; donvi=bạn; bieutuong=nguoi; thao=ve; an=Thứ Ba}}
+\lamhinh{Thứ Ba có 3 bạn. Vẽ nhé!}{Đúng!}{Mỗi hình là 2 bạn.}
+
+% Đoạn thẳng: trục đứng bắt đầu từ 100 (có dấu gãy)
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Nhiệt độ trong ngày; nhan=6 giờ,9 giờ,12 giờ,15 giờ,18 giờ,21 giờ; so=24,27,32,31,28,25; trucso=°C; truc=Giờ; thao=chon; dung=12 giờ}}
+\lamhinh{Lúc nào nóng nhất?}{Chuẩn!}{Tìm điểm cao nhất.}
+\hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; nhan=2019,2020,2021,2022,2023; so=120,135,150,140,165; tu=100; trucso=Tấn; thao=ve; an=2021,2023}}
+\lamhinh{Năm 2021: 150 tấn; 2023: 165 tấn.}{Đúng!}{Dóng theo vạch.}
+
+% Hình quạt tròn (% viết \%); chỉ xem thì không có \lamhinh
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Phương tiện đến trường; nhan=Đi bộ,Xe đạp,Xe buýt; so=25,45,30; donvi=\%; thao=chon; dung=Xe đạp}}
+\lamhinh{Phương tiện nào nhiều nhất?}{Chuẩn! $45\%$.}{Phần to nhất.}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; nhan=Chó,Mèo,Cá; so=12,6,2; donvi=bạn}}
+```
+
+- `loai=` **tranh** (bảng: nhãn | biểu tượng), **cot**, **cot-kep**, **doan-thang**, **quat**. `ten=` tên biểu đồ (trên cùng, tự xuống dòng). `nhan=` các nhãn, ngăn bằng dấu phẩy (tối đa 24 kí tự, không chứa `/ | :`). `so=` các giá trị ≥ 0, cùng số lượng với `nhan=` (thập phân dùng **dấu chấm**: `8.5`, hiện ra `8,5`); `cot-kep` viết hai dãy ngăn bằng `|`: `so=12,8,10|9,11,7`.
+- Trục (cot, cot-kep, doan-thang): `truc=` tên trục ngang (cuối trục), `trucso=` tên trục đứng (đầu trục). Bước chia tự tính, hoặc `buoc=5`. `doan-thang` có `tu=100` để trục đứng bắt đầu từ 100 (vẽ dấu gãy, `tu=` là bội của bước chia và không lớn hơn giá trị nhỏ nhất). `ghiso=khong`: không ghi số trên đỉnh cột/điểm.
+- `cot-kep`: `chuthich=Nam,Nữ` (đúng hai dãy; dãy 1 xanh trơn, dãy 2 tím kẻ sọc, chú thích ở trên).
+- `tranh`: `k=10` mỗi biểu tượng ứng với 10 (mặc định 1), giá trị phải là bội của `k/2` (nửa biểu tượng), tối đa 9 biểu tượng một hàng. `bieutuong=` tron (mặc định), nguoi, sach, sao, tao, xe. `donvi=quyển` ghi ở chú thích "= 10 quyển".
+- `quat`: bắt đầu từ trên cùng, theo chiều kim đồng hồ; % ghi trên từng phần nếu đủ chỗ, phần nhỏ ghi ra ngoài có đường dẫn; chú thích (ô màu cùng hoa văn + tên) ở dưới. `donvi=\%` (trong LaTeX `%` là chú thích, phải viết `\%`): `so=` là phần trăm, tổng phải đúng 100. Không có `donvi=\%` (vd `donvi=bạn`) thì `so=` là số lượng, app tự tính %. Mọi phần phải > 0, 2–8 phần.
+- `thao=xem` (mặc định): chỉ hiện. `thao=chon`: `dung=` các nhãn đúng (chọn cùng lúc tối đa bằng số nhãn đúng); chạm cột (cả ô dọc của cột, kể cả nhãn), điểm (ô dọc), hàng (tranh), phần quạt hoặc dòng chú thích của nó. `cot-kep`: `dung=Văn` chạm cả nhóm, `dung=Văn/Nữ` chạm từng cột (khi đó tối đa 4 nhóm).
+- `thao=ve` (không có ở `quat`): `an=` 1–4 cột (điểm, hàng) để trống, đáp án là `so=`; `cot-kep` viết `an=Anh/Nữ` (một cột) hoặc `an=Anh` (cả hai cột). Học sinh chạm vào cột trống ở độ cao muốn đặt (giá trị làm tròn theo nấc: bước chia, hoặc nửa/phần tư/phần năm/phần mười bước chia sao cho khớp đáp án), đổi được; tranh: chạm biểu tượng thứ mấy (nửa trái = nửa biểu tượng), chạm ô nhãn là 0. Bàn phím: ←/→ chọn cột, ↑/↓ đổi giá trị (tranh: ↑/↓ chọn hàng, ←/→ đổi số biểu tượng). Đặt đủ các cột trống thì nút thành **Kiểm tra**; cột sai về trống, cột đúng tô đỏ.
+- Giới hạn nhãn: xem tối đa 10 (cot), 12 (doan-thang), 8 (tranh, quat), 6 (cot-kep); chon/ve tối đa 7 (cot, doan-thang), 6 (cot-kep), 8 (tranh, quat) để mỗi vùng chạm rộng ≥ 40.
+- `\nhac{nhãn}{lời}` khi chọn nhầm (hoặc đặt sai cột) đó; `cot-kep` từng cột viết `\nhac{Văn/Nam}{…}`.
+- Trang Tóm tắt vẽ hình ở trạng thái làm xong (cái đúng tô đỏ, cột trống đã điền).
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

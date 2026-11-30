@@ -22,6 +22,7 @@
 import { instantiate } from './params.js';
 import { btCheck } from './bieu-thuc.js';
 import { hinhHocFields, hhKhoa } from './hinhhoc.js';
+import { bieuDoFields } from './bieudo.js';
 
 export const QTYPES = 'ex|extf|exfb|exmatch|extl|exsx|exsd';
 const ENV = new RegExp('\\\\begin\\{(' + QTYPES + ')\\}([\\s\\S]*?)\\\\end\\{\\1\\}', 'g');
@@ -1095,6 +1096,7 @@ function dienTichFields(source, error) {
 }
 const HINH_B = new Map([['truc-so', trucSoFields], ['hang-lop', hangLopFields], ['toa-do', toaDoFields]]);
 HINH_B.set('hinh-hoc', hinhHocFields); // hình học phẳng (lib/hinhhoc.js, client/hinhhoc.js)
+HINH_B.set('bieu-do', bieuDoFields); // biểu đồ thống kê (lib/bieudo.js, client/bieudo.js)
 
 // ---- Hình mẫu nhóm D (30/11/2026): tập nghiệm trên trục số (client/tapnghiem.js), phân tích ra thừa số theo cột dọc (client/cotdoc.js).
 // Cùng luồng chọn rồi bấm Kiểm tra (chat.js KEO_THA, kiểu "can"). Lời nhắc \nhac dùng khóa trong p.the.
@@ -1743,6 +1745,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       // thao tác trên hình mẫu tap-hop, tia-so, tinh-buoc, luy-thua, truc-so, hang-lop, toa-do: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
       if (!MAU_LAMHINH.includes(figureFor()?.mau?.name) && !HINH_B.has(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} (hoặc tia-so, tinh-buoc, luy-thua, truc-so, hang-lop, toa-do) ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
       if (figureFor()?.mau?.name === 'hinh-hoc' && figureFor().mau.params.thao !== 'chon') error('\\lamhinh cần hình hinh-hoc có thao=chon (thao=xem chỉ để xem)');
+      if (figureFor()?.mau?.name === 'bieu-do' && figureFor().mau.params.thao === 'xem') error('\\lamhinh cần hình bieu-do có thao=chon hoặc thao=ve (thao=xem chỉ để xem)');
       screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);
