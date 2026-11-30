@@ -69,7 +69,14 @@ const head0 = R('client/head.html');
 const head = head0.slice(0, head0.indexOf('</style>'));
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/haido.css') + `
-.btn[disabled]{opacity:.6}`;
+.btn[disabled]{opacity:.6}
+/* Khung artifact đã chừa tai thỏ, thanh dưới (padding của :root). App không cộng thêm lần nữa,
+   và cao theo khung (100%) thay vì 100dvh, để nút dưới cùng không bị đẩy ra ngoài màn hình (thầy chụp 30/11). */
+html{box-sizing:border-box}
+.app{height:100%!important}
+.scr{padding-top:0!important;padding-bottom:0!important}
+.ls-top{padding-top:12px!important}.ls-zx{top:10px!important}.tl-top{padding-top:10px!important}
+.chat-dock{padding-bottom:14px!important}.ls-foot,.tl-foot{padding-bottom:14px!important}.ls-sheet-content{padding-bottom:20px!important}`;
 let js = R('client/app.js');
 js = must(js, '/*@@LIB@@*/', lib);
 js = must(js, '@@FX@@', R('client/fx.js'));
