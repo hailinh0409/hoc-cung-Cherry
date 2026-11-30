@@ -19,7 +19,10 @@ Mỗi bài một file `hoc-cung-cherry/ngan-hang/tram/lopN/kN-bM.tex`, đầu fi
 - **5 câu lấy sao mỗi trạm** (`ex`, `exfb`, `extf`): ưu tiên dùng lại câu cũ hợp kỹ năng; 1–2 câu `\vuasuc` (cùng dạng Thử ngay, không phải Đ/S); ≥ 3/5 câu có tham số `%@`; Đ/S đúng 4 ý.
 - Mọi phương án sai có `\sai{…}`; `exfb` có 1–2 `\saithuong`. **Lời nhắc chỉ gợi hướng bằng câu hỏi, không nói ra đáp án.** Có `\loigiai` ngắn.
 - Tham số: `{{~x}}` khi thay số vào biểu thức (âm có ngoặc, dương để trần), `{{+b}}` có dấu, `{{ps(p,q)}}` phân số tối giản. Chặn bằng `dieukien` mọi bộ số làm phương án trùng nhau, phân số chưa tối giản, `1x`, `+-`, `0x`, số mũ 1.
-- Kí hiệu toán trong `$…$`; số từ 4 chữ số tách nhóm `\,`. Viết "lũy thừa", "tọa độ" (dấu kiểu mới).
+- Kí hiệu toán trong `$…$`; số từ 4 chữ số tách nhóm `\,` (chỉ phần nguyên; phần sau dấu phẩy viết liền: $0{,}272727\ldots$). Viết "lũy thừa", "tọa độ" (dấu kiểu mới).
+- Thầy chốt 30/11/2026: câu "dùng máy tính cầm tay" cho sẵn giá trị (vd. "Dùng máy tính cầm tay, ta được $\sqrt{10}=3{,}16227\ldots$"); viết tắt "ĐKXĐ" được (định nghĩa ở lần đầu); không dùng từ "bình phương thiếu" (SGK không có); kí hiệu không chia hết viết `a\,\not\vdots\,b`.
+- Câu vừa sức không được đoán mò: ít nhất 3 phương án; đáp án không lặp một kiểu cho cả trạm (vd. trạm so sánh không để mọi câu đều ra "$<$").
+- Hình chỉ dùng khi đúng nghĩa (không dùng giỏ tập hợp để chọn thứ không phải phần tử của một tập hợp).
 
 ## Kiểm
 - `node scripts/kiem-tram.mjs ngan-hang/tram/lopN` (trong `hoc-cung-cherry`): 0 lỗi; cảnh báo "màn … chỉ có chữ", "dòng riêng \[…\]" chấp nhận.
