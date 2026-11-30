@@ -392,7 +392,8 @@ function parseTram(body, n, line, errors, warnings) {
   const qs = readQuestions(qbody.join('\n'), { tram: n }, errors);
   for (const er of errors.slice(before)) er.msg = `Trạm ${n}: ${er.msg}`;
   if (qs.some(q => !TRAM_QTYPES.has(q.type))) err('câu chấm sao chỉ dùng ex, exfb hoặc extf');
-  if (qs.length < 1 || qs.length > 4) err(`cần 1–4 câu chấm sao (đang có ${qs.length})`);
+  // Kho câu: mỗi lượt app lấy 2 câu, ưu tiên câu chưa gặp (client/tram.js saoPick), nên soạn 4–6 câu
+  if (qs.length < 1 || qs.length > 8) err(`cần 1–8 câu chấm sao (đang có ${qs.length})`);
   // Phần chat: đọc bằng bộ đọc bài chat, coi cả trạm là một \phan
   const chatErrors = [], chatWarnings = [];
   const parsed = parseLesson(`\\phan{${name || 'Trạm'}}{${goal || ''}}\n` + rest, chatErrors, chatWarnings, line);

@@ -40,7 +40,7 @@ test('trạm: báo lỗi thiếu tên, thiếu mục tiêu, thiếu câu chấm 
   const msgs = src => parseBank('\\chude{Thử}\n' + src).errors.map(e => e.msg).join(' | ');
   assert.match(msgs('\\begin{tram}{}\n\\muctieu{x}\n' + chatTurn + exQ(1) + '\\end{tram}'), /cần tên kỹ năng/);
   assert.match(msgs('\\begin{tram}{A}\n' + chatTurn + exQ(1) + '\\end{tram}'), /thiếu \\muctieu/);
-  assert.match(msgs(tram(chatTurn)), /cần 1–4 câu chấm sao/);
+  assert.match(msgs(tram(chatTurn)), /cần 1–8 câu chấm sao/);
   assert.match(msgs(tram(exQ(1))), /chưa có lượt chat/);
   assert.match(msgs(tram(chatTurn + '\\begin{exmatch}\nNối\n\\pair{a}{b}\\pair{c}{d}\n\\end{exmatch}')), /chỉ dùng ex, exfb hoặc extf/);
 });

@@ -283,6 +283,7 @@ export function renderChatLesson(root, topic, options = {}) {
   // Câu lấy sao không lưu lại: mở lại trạm thì làm lại từ câu đầu (phần học vẫn giữ)
   const firstSao = screens.findIndex(sc => sc.type === 'sao');
   if (firstSao >= 0 && visits.length > firstSao) visits = visits.slice(0, firstSao);
+  if (options.fresh) { visits = []; storage.write(null); } // học lại từ đầu (sai hết câu lấy sao)
   let complete = Boolean(saved?.complete && visits.length === screens.length);
   let busy = false, focusedPart = 0, seenOptions = 0, toastTimer;
   const anchors = new Map(), rows = [];
@@ -396,33 +397,42 @@ export function renderChatLesson(root, topic, options = {}) {
     return `<div class="chat-knowledge">${label}${title}<div>${text(body)}</div>${steps}</div>`;
   }
 
-  // Câu lấy sao trong chat: chỉ một lần trả lời; sai thì Cherry nhắc một câu, hiện đáp án và lời giải rồi đi tiếp.
+  /* Câu lấy sao trong chat (thầy chốt 30/11/2026): sao chỉ tính lần trả lời đầu.
+     Sai lần đầu: Cherry chỉ nhắc (KHÔNG lộ đáp án), học sinh tự làm lại một lần: cùng câu (đáp án đã chọn sai bị gạch)
+     hoặc câu tương tự nếu câu có tham số. Làm xong lần hai mới hiện đáp án và lời giải. */
   const SAO_KEYS = ['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', '/', '0', ','];
-  // Một câu (dùng cho câu lấy sao và câu làm lại không tính sao). p: tiền tố data-sao ('' hoặc 'p.').
-  function saoQuestionHTML(q, st, open, p) {
-    const done = !!st.done;
+  // st: trạng thái một câu {sel, pick, bad[], tf[], tfOrder, typed, done, last, why}. open: đang làm. reveal: hiện đáp án.
+  // p: tiền tố data-sao ('' cho câu chính, 'p.' cho câu tương tự).
+  function saoQuestionHTML(q, st, open, reveal, p) {
+    const bad = st.bad || [];
     let h = bubble(q.stem, true);
     if (q.type === 'ex') {
       const order = st.order || (st.order = chatOrder(q.opts.length));
       for (const i of order) {
-        if (done) h += `<div class="chat-choice" data-mark="${q.opts[i].ok ? 'right' : i === st.pick ? 'wrong' : 'dim'}">${text(q.opts[i].t)}</div>`;
-        else if (open) h += `<button class="chat-choice" type="button" data-sao="${p}sel:${i}" aria-pressed="${st.sel === i}">${text(q.opts[i].t)}</button>`;
+        if (open) {
+          const crossed = bad.includes(i);
+          h += `<button class="chat-choice" type="button" data-sao="${p}sel:${i}" aria-pressed="${st.sel === i}"${crossed ? ' data-wrong disabled' : ''}>${text(q.opts[i].t)}</button>`;
+        } else {
+          const mark = reveal && q.opts[i].ok ? 'right' : bad.includes(i) ? 'wrong' : 'dim';
+          h += `<div class="chat-choice" data-mark="${mark}">${text(q.opts[i].t)}</div>`;
+        }
       }
     }
     if (q.type === 'extf') {
-      // thứ tự các ý xáo mỗi lần làm; a), b)… theo vị trí hiện ra
+      // thứ tự các ý xáo mỗi lần làm; a), b)… theo vị trí hiện ra; chỉ tô đúng/sai từng ý khi đã hiện đáp án
       const tf = st.tf || [], order = st.tfOrder || (st.tfOrder = chatOrder(q.items.length));
       h += '<div class="sao-tf">' + order.map((i, k) => {
-        const it = q.items[i], mark = done ? (tf[i] === it.ok ? ' ok' : ' no') : '';
+        const it = q.items[i], mark = reveal ? (tf[i] === it.ok ? ' ok' : ' no') : '';
         const btn = (v, label) => `<button type="button" data-sao="${p}tf:${i}:${v}" aria-pressed="${tf[i] === !!v}"${open ? '' : ' disabled'}>${label}</button>`;
         return `<div class="sao-row${mark}"><span>${'abcdef'[k]}) ${text(it.t)}</span><span class="sao-tfb">${btn(1, 'Đ')}${btn(0, 'S')}</span></div>`;
       }).join('') + '</div>';
     }
     if (q.type === 'exfb') {
-      h += `<div class="sao-box${done ? (st.ok ? ' ok' : ' no') : ''}" aria-live="polite">${st.typed ? chatEscape(st.typed) : '<i>Nhập đáp số</i>'}</div>`;
+      const shown = open ? st.typed : st.typed || st.prevTyped;
+      h += `<div class="sao-box${reveal ? (st.last ? ' ok' : ' no') : ''}" aria-live="polite">${shown ? chatEscape(shown) : '<i>Nhập đáp số</i>'}</div>`;
       if (open) h += '<div class="sao-pad">' + SAO_KEYS.map(k => `<button type="button" data-sao="${p}key:${k}">${k}</button>`).join('') + '</div>';
     }
-    if (done && !st.ok) {
+    if (reveal && !st.last) {
       // câu chọn đáp án: đáp án đúng đã tô xanh ngay trên, không nhắc lại bằng chữ
       const right = q.type === 'ex' ? '' : 'Đáp án: ' + (q.type === 'extf'
         ? st.tfOrder.map((i, k) => 'abcdef'[k] + ') ' + (q.items[i].ok ? 'Đ' : 'S')).join(' · ') : q.ans[0]);
@@ -430,19 +440,33 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     return h;
   }
+  // Lời nhắc sau lần sai đầu: không chứa đáp án
+  function saoHint(q, state) {
+    if (q.type === 'extf') {
+      const n = q.items.filter((it, i) => state.firstTf?.[i] !== it.ok).length;
+      return 'Còn ' + n + ' ý chưa đúng. Cậu xem lại từng ý nhé!';
+    }
+    return (state.firstWhy ? state.firstWhy + ' ' : 'Chưa đúng. ') + 'Cậu thử lại nhé!';
+  }
   function saoHTML(sc, state, live) {
-    const q = sc.q, done = !!state.done;
-    let h = tag('Câu ' + (sc.k + 1) + '/' + sc.n + ' · lấy sao', 'sao') + saoQuestionHTML(q, state, live && !done, '');
-    if (done && state.ok) h += feedback(state.praise || 'Chính xác!');
-    if (done && !state.ok) {
-      if (q.sol) h += `<div class="chat-knowledge">${tag('Lời giải', 'vidu')}<div>${text(q.sol)}</div></div>`;
-      // Sai thì được tự làm lại một lần, không tính sao (câu tương tự nếu câu có tham số)
-      const pr = state.practice;
-      if (!pr && live && !state.skipped) h += action('sao="again"', state.variant ? 'Làm câu tương tự' : 'Làm lại câu này');
-      if (pr) {
-        h += tag('Làm lại · không tính sao', 'again') + saoQuestionHTML(pr.q, pr, live && !pr.done, 'p.');
-        if (pr.done && pr.ok) h += feedback('Đúng rồi! Lần này cậu tự làm được.');
-      }
+    const q = sc.q, done = !!state.done, alt = state.alt;
+    let h = tag('Câu ' + (sc.k + 1) + '/' + sc.n + ' · lấy sao', 'sao');
+    if (!alt) {
+      // cùng một câu: lần 1, (nhắc), lần 2 trên chính câu đó
+      h += saoQuestionHTML(q, state, live && !done, done, '');
+      if (state.tries === 1 && !done) h += feedback(saoHint(q, state), 'wrong');
+    } else {
+      // có câu tương tự: câu gốc giữ dấu đã chọn (chưa lộ đáp án cho tới khi xong), rồi câu tương tự
+      h += saoQuestionHTML(q, state, false, false, ''); // câu gốc không lộ đáp án; lời giải là của câu tương tự
+      h += feedback(saoHint(q, state), 'wrong');
+      h += tag('Câu tương tự', 'again') + saoQuestionHTML(alt.q, alt, live && !alt.done, alt.done, 'p.');
+    }
+    if (done) {
+      const last = alt || state;
+      if (state.ok) h += feedback(state.praise || 'Chính xác!');
+      else if (last.last) h += feedback('Đúng rồi! Lần này cậu tự làm được.');
+      const solQ = alt ? alt.q : q;
+      if (!state.ok && solQ.sol) h += `<div class="chat-knowledge">${tag('Lời giải', 'vidu')}<div>${text(solQ.sol)}</div></div>`;
     }
     return h;
   }
@@ -792,10 +816,10 @@ export function renderChatLesson(root, topic, options = {}) {
   function pendingCheck(sc, state) {
     if (busy || state.final || !sc) return null;
     if (sc.type === 'sao') {
-      // câu lấy sao chưa chấm, hoặc câu làm lại (không tính sao) đang làm
-      const practice = state.done && state.practice && !state.practice.done;
-      if (state.done && !practice) return null;
-      const st = practice ? state.practice : state, q = practice ? st.q : sc.q, tf = st.tf || [], p = practice ? 'p.' : '';
+      // câu lấy sao đang làm (lần 1 hoặc lần 2), hoặc câu tương tự (lần 2)
+      if (state.done) return null;
+      const practice = !!state.alt;
+      const st = practice ? state.alt : state, q = practice ? st.q : sc.q, tf = st.tf || [], p = practice ? 'p.' : '';
       const ok = q.type === 'ex' ? st.sel !== undefined :
         q.type === 'extf' ? q.items.every((_, i) => tf[i] !== undefined) : !!st.typed;
       return ok ? () => saoAct(sc, state, q.type === 'exfb' ? [p + 'key', 'OK'] : [p + 'check']) : null;
@@ -820,10 +844,10 @@ export function renderChatLesson(root, topic, options = {}) {
       state.waiting = true;
       setTimeout(() => {
         delete state.waiting;
-        if (shell.isConnected && state === visits.at(-1)) refresh({ focus: '[data-option]:not(:disabled)' });
+        if (shell.isConnected && state === visits.at(-1)) refresh({ focus: '[data-none]' });
       }, 1800);
     }
-    refresh({ scrollToEnd: true, focus: '[data-option]:not(:disabled)' });
+    refresh({ scrollToEnd: true, focus: '[data-none]' }); // không đặt con trỏ vào đáp án còn lại (trông như gợi ý)
   }
 
   function change(event, keyboard = false) {
@@ -872,18 +896,13 @@ export function renderChatLesson(root, topic, options = {}) {
   // data-sao="loại:a:b" (không dùng "|": render() tách các lựa chọn focus bằng "|")
   function saoAct(sc, state, [kind, a, b]) {
     if (kind === 'retry') return options.retry?.();
-    if (sc.type !== 'sao') return;
-    if (kind === 'again') { // câu làm lại không tính sao
-      if (!state.done || state.ok || state.practice) return;
-      state.practice = { q: options.variant?.(sc.q) || sc.q };
-      return refresh({ scrollToEnd: true, focus: '[data-sao^="p."]' });
-    }
-    // 'p.…' là thao tác trên câu làm lại; còn lại là câu lấy sao
-    const practice = kind.startsWith('p.');
-    const st = practice ? state.practice : state, p = practice ? 'p.' : '';
-    if (practice) kind = kind.slice(2);
-    if (!st || st.done) return;
-    const q = practice ? st.q : sc.q;
+    if (sc.type !== 'sao' || state.done) return;
+    // 'p.…' là thao tác trên câu tương tự (lần hai); còn lại là câu chính
+    const onAlt = kind.startsWith('p.');
+    const st = onAlt ? state.alt : state, p = onAlt ? 'p.' : '';
+    if (onAlt) kind = kind.slice(2);
+    if (!st || st.done || (!onAlt && state.alt)) return;
+    const q = onAlt ? st.q : sc.q;
     if (kind === 'tf') {
       (st.tf ||= [])[+a] = b === '1';
       return refresh({ focus: `[data-sao="${p}tf:${a}:${b}"]` });
@@ -902,12 +921,31 @@ export function renderChatLesson(root, topic, options = {}) {
       st.pick = st.sel;
     }
     const graded = saoGrade(q, st);
-    Object.assign(st, { done: true, ok: graded.ok, why: graded.why });
-    if (!practice) {
-      if (graded.ok) state.praise = praise[seenOptions++ % praise.length];
-      else state.variant = !!options.variant && options.variant(sc.q)?.stem !== sc.q.stem;
+    if (!onAlt && !state.tries) {
+      // Lần đầu: tính sao
+      state.ok = graded.ok;
       options.onSaoAnswer?.(q, graded.ok, graded.ans);
+      if (graded.ok) {
+        Object.assign(state, { done: true, last: true, praise: praise[seenOptions++ % praise.length] });
+        return refresh({ scrollToEnd: true, focus: '[data-none]' });
+      }
+      // Sai: chỉ nhắc, chưa lộ đáp án; làm lại một lần (câu tương tự nếu câu có tham số)
+      Object.assign(state, { tries: 1, firstWhy: graded.why, firstTf: state.tf && [...state.tf] });
+      if (q.type === 'ex') state.bad = [state.pick];
+      const twin = options.variant?.(sc.q);
+      if (twin && twin.stem !== sc.q.stem) state.alt = { q: twin };
+      else {
+        delete state.sel;
+        if (q.type === 'extf') state.tf = [];
+        if (q.type === 'exfb') { state.prevTyped = state.typed; state.typed = ''; }
+      }
+      // không đặt con trỏ vào một đáp án: viền con trỏ trông như gợi ý đáp án đúng
+      return refresh({ scrollToEnd: true, focus: '[data-none]' });
     }
+    // Lần hai (không tính sao): xong câu, hiện đáp án và lời giải
+    if (q.type === 'ex' && !graded.ok) (st.bad ||= []).push(st.pick);
+    Object.assign(st, { done: true, last: graded.ok, why: graded.why });
+    if (onAlt) Object.assign(state, { done: true, last: graded.ok });
     refresh({ scrollToEnd: true, focus: '[data-none]' });
   }
 
@@ -934,7 +972,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (sc.frames) state.steps = sc.frames.caps.length;
     if (sc.type === 'slide') state.correct = true;
     if (sc.type === 'mau') { KEO_THA[sc.figure.mau.name].finish(sc.figure.mau.params, state); delete state.msg; }
-    if (sc.type === 'sao' && !state.done) Object.assign(state, { done: true, ok: true, skipped: true }); // giáo viên nhảy phần
+    if (sc.type === 'sao' && !state.done) Object.assign(state, { done: true, ok: true, last: true, skipped: true }); // giáo viên nhảy phần
     state.final = true;
   }
 
