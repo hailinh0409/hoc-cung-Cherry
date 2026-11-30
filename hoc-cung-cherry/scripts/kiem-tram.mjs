@@ -17,7 +17,7 @@ if (!files.length) { console.log('Cách dùng: node scripts/kiem-tram.mjs <file.
 const norm = s => String(s || '').replace(/\\,|\s+/g, '').replace(/\$/g, '');
 const words = s => String(s).replace(/\$[^$]*\$/g, 'X').replace(/\\[a-zA-Z]+/g, ' ').split(/\s+/).filter(Boolean).length;
 // phần văn bản ngoài công thức, bỏ dòng chú thích và dòng tham số
-const textOnly = s => s.replace(/^\s*%.*$/gm, '').replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, ' ');
+const textOnly = s => s.replace(/^\s*%.*$/gm, '').replace(/\\begin\{tram\}\{[^}\n]*\}/g, ' ').replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, ' ');
 const mathOnly = s => (s.replace(/^\s*%.*$/gm, '').match(/\$[^$]*\$/g) || []).join(' ');
 function argOf(src, cmd) { const out = []; const re = new RegExp('\\\\' + cmd + '\\{', 'g'); let m;
   while ((m = re.exec(src))) { let d = 1, i = re.lastIndex; for (; i < src.length && d; i++) { if (src[i] === '{') d++; else if (src[i] === '}') d--; } out.push(src.slice(re.lastIndex, i - 1)); }
@@ -54,7 +54,7 @@ for (const f of files) {
     if (qs.length >= 4 && qs.filter(q => q.params).length * 2 < qs.length) W.push(`${at}: ${qs.filter(q => q.params).length}/${qs.length} câu có tham số (nên ≥ một nửa)`);
     const screens = (t.chat?.parts || []).flatMap(p => p.screens || []);
     const thu = screens.filter(s => s.type === 'quiz');
-    if (!thu.length && !/\lamhinh{/.test(raw)) W.push(`${at}: chưa có Thử ngay`);
+    if (!thu.length && !/\\lamhinh\{/.test(raw)) W.push(`${at}: chưa có Thử ngay`);
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });
     qs.forEach((q, j) => {
@@ -76,7 +76,9 @@ for (const f of files) {
         if (x.type === 'exfb') {
           if (!(x.ans || []).length) { E.push(`${cq}: thiếu \\shortans`); break; }
           const a = (x.ans || []).map(norm);
-          if ((x.traps || []).some(tr => a.some(v => v.length && norm(tr.why).includes(v)))) { W.push(`${cq}: lời nhắc \\saithuong có chứa đáp số`); break; }
+          // chỉ bắt câu nói thẳng đáp số: "= 5", "là 5", "có 5 phần tử"… (số trùng ngẫu nhiên với tham số thì bỏ qua)
+          const esc = v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if ((x.traps || []).some(tr => a.some(v => v.length && new RegExp('(=|là|bằng|có|được)' + esc(v) + '(?![\\d,])').test(norm(tr.why))))) { W.push(`${cq}: lời nhắc \\saithuong có chứa đáp số`); break; }
         }
       }
     });
