@@ -44,7 +44,6 @@ Phương trình ${{a}}x {{+b}}y = {{c}}$ có hệ số $b$ bằng
 \end{ex}
 
 \begin{ex}
-\vuasuc
 Phương trình nào sau đây là phương trình bậc nhất hai ẩn?
 \choice{\True $0x+3y=-5$}{$2x^2-y=1$ \sai{Xem lại số mũ của $x$.}}{$0x+0y=4$ \sai{Hệ số $a$, $b$ có được cùng bằng $0$ không?}}{$xy+x=3$ \sai{Hạng tử $xy$ có dạng $ax$ hay $by$ không?}}
 \loigiai{$0x+3y=-5$ có dạng $ax+by=c$ với $a=0$, $b=3\ne 0$.}
@@ -108,15 +107,15 @@ Cặp số nào sau đây là một nghiệm của phương trình $x-{{b}}y={{c
 \end{ex}
 
 \begin{ex}
-\vuasuc
 %@ a = ngaunhien(2, 5)
 %@ b = ngaunhien(2, 5)
 %@ x0 = ngaunhien(1, 4)
 %@ y0 = ngaunhien(1, 4)
-%@ c = a*x0 + b*y0 + 1
-Cặp số $({{x0}};\,{{y0}})$ có là nghiệm của phương trình ${{a}}x+{{b}}y={{c}}$ không?
-\choice{\True Không}{Có \sai{Tính vế trái rồi so với ${{c}}$ xem.}}
-\loigiai{${{a}}\cdot{{x0}}+{{b}}\cdot{{y0}}={{c-1}}\ne{{c}}$ nên cặp số này không là nghiệm.}
+%@ c = a*x0 + b*y0
+%@ dieukien: a != b && x0 != y0
+Phương trình nào sau đây nhận cặp số $({{x0}};\,{{y0}})$ làm nghiệm?
+\choice{\True ${{a}}x+{{b}}y={{c}}$}{${{b}}x+{{a}}y={{c}}$ \sai{Thay $x={{x0}}$, $y={{y0}}$ vào vế trái rồi so với vế phải.}}{${{a}}x-{{b}}y={{c}}$ \sai{Thay vào, để ý dấu trước hạng tử chứa $y$.}}{${{a}}x+{{b}}y={{c+1}}$ \sai{Tính vế trái rồi so với vế phải.}}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$: ${{a}}\cdot{{x0}}+{{b}}\cdot{{y0}}={{c}}$, đúng bằng vế phải.}
 \end{ex}
 
 \begin{exfb}
@@ -140,7 +139,7 @@ Biết cặp số $({{x0}};\,y_0)$ là một nghiệm của phương trình ${{a
 Tìm $m$ để cặp số $({{x0}};\,{{y0}})$ là nghiệm của phương trình $mx+2y={{c}}$.
 \shortans{{{m}}}
 \saithuong{{{-m}}}{Khi chuyển vế và chia cho ${{x0}}$, để ý dấu nhé.}
-\loigiai{Thay vào: $m\cdot({{x0}})+2\cdot({{y0}})={{c}}$, suy ra ${{x0}}m={{c-2*y0}}$, nên $m={{m}}$.}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$: ${{x0}}m{{+2*y0}}={{c}}$, suy ra ${{x0}}m={{c-2*y0}}$, nên $m={{m}}$.}
 \end{exfb}
 
 \begin{extf}
@@ -148,7 +147,7 @@ Tìm $m$ để cặp số $({{x0}};\,{{y0}})$ là nghiệm của phương trình
 %@ c = chon(-5, -4, -3, -2, 2, 3, 4, 5)
 Cho phương trình ${{a}}x-y={{c}}$. Mỗi ý sau đúng hay sai?
 \choiceTF{\True $(0;\,{{-c}})$ là một nghiệm}{$({{-c}};\,0)$ là một nghiệm}{\True $(1;\,{{a-c}})$ là một nghiệm}{Phương trình chỉ có một nghiệm}
-\loigiai{${{a}}\cdot 0-({{-c}})={{c}}$ và ${{a}}\cdot 1-({{a-c}})={{c}}$ đúng; ${{a}}\cdot({{-c}})-0={{-a*c}}\ne{{c}}$. Phương trình bậc nhất hai ẩn có vô số nghiệm.}
+\loigiai{Thay vào vế trái ${{a}}x-y$: cặp $(0;\,{{-c}})$ và $(1;\,{{a-c}})$ đều cho ${{c}}$; cặp $({{-c}};\,0)$ cho ${{-a*c}}\ne{{c}}$. Phương trình bậc nhất hai ẩn có vô số nghiệm.}
 \end{extf}
 \end{tram}
 
@@ -241,14 +240,14 @@ Cặp số nào sau đây là nghiệm của hệ $\begin{cases}x+y={{s}}\\x-y={
 \end{ex}
 
 \begin{ex}
-\vuasuc
 %@ a = ngaunhien(2, 4)
 %@ b = ngaunhien(2, 4)
 %@ x0 = ngaunhien(1, 4)
 %@ y0 = ngaunhien(1, 4)
-Cặp số $({{x0}};\,{{y0}})$ có là nghiệm của hệ $\begin{cases}x+{{b}}y={{x0+b*y0}}\\{{a}}x-y={{a*x0-y0+1}}\end{cases}$ không?
-\choice{\True Không}{Có \sai{Đã thử phương trình thứ hai chưa?}}
-\loigiai{Phương trình thứ nhất đúng, nhưng ${{a}}\cdot{{x0}}-{{y0}}={{a*x0-y0}}\ne{{a*x0-y0+1}}$. Cặp số không thỏa cả hai nên không là nghiệm của hệ.}
+%@ dieukien: x0 != y0
+Cặp số nào sau đây là nghiệm của hệ $\begin{cases}x+{{b}}y={{x0+b*y0}}\\{{a}}x-y={{a*x0-y0}}\end{cases}$?
+\choice{\True $({{x0}};\,{{y0}})$}{$({{x0+b}};\,{{y0-1}})$ \sai{Cặp này thỏa phương trình thứ nhất. Còn phương trình thứ hai?}}{$({{x0+1}};\,{{y0+a}})$ \sai{Cặp này thỏa phương trình thứ hai. Còn phương trình thứ nhất?}}{$({{y0}};\,{{x0}})$ \sai{Thay vào cả hai phương trình xem có đúng không.}}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$: ${{x0}}+{{b}}\cdot{{y0}}={{x0+b*y0}}$ và ${{a}}\cdot{{x0}}-{{y0}}={{a*x0-y0}}$ đều đúng.}
 \end{ex}
 
 \begin{exfb}
@@ -262,7 +261,7 @@ Cặp số $({{x0}};\,{{y0}})$ có là nghiệm của hệ $\begin{cases}x+{{b}}
 Biết $({{x0}};\,{{y0}})$ là nghiệm của hệ $\begin{cases}ax+y={{c1}}\\2x+by={{c2}}\end{cases}$. Tính $a+b$.
 \shortans{{{a+b}}}
 \saithuong{{{a-b}}}{Xem lại dấu của $b$ khi cộng nhé.}
-\loigiai{Thay $x={{x0}}$, $y={{y0}}$: $a\cdot({{x0}})+({{y0}})={{c1}}$ nên $a={{a}}$; $2\cdot({{x0}})+b\cdot({{y0}})={{c2}}$ nên $b={{b}}$. Vậy $a+b={{a+b}}$.}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$: phương trình thứ nhất cho $a={{a}}$, phương trình thứ hai thành ${{2*x0}}{{+y0}}b={{c2}}$ nên $b={{b}}$. Vậy $a+b={{a+b}}$.}
 \end{exfb}
 
 \begin{extf}

@@ -30,6 +30,7 @@
 \dung{$1$}{$7y+3=10$ nên $y=1$.}
 \sai{$\dfrac{9}{7}$}{Nhân $3$ với cả số $1$ nhé!}
 \end{thu}
+\luuy{Thế xong mà ra \[0x=0\] thì hệ có vô số nghiệm. Ra \[0x=5\] thì hệ vô nghiệm.}
 
 \begin{ex}
 \vuasuc
@@ -112,7 +113,7 @@ Cho hệ $\begin{cases}2x-y=1\\4x-2y=2\end{cases}$. Mỗi ý sau đúng hay sai?
 %@ dieukien: c2 != 0
 Cộng từng vế hai phương trình của hệ $\begin{cases}{{a}}x+{{b}}y={{c1}}\\{{d}}x-{{b}}y={{c2}}\end{cases}$, ta được
 \choice{\True ${{a+d}}x={{c1+c2}}$}{${{a+d}}x={{c1-c2}}$ \sai{Vế phải cũng cộng từng vế nhé.}}{${{2*b}}y={{c1+c2}}$ \sai{${{b}}y$ và $-{{b}}y$ cộng lại bằng bao nhiêu?}}{${{a-d}}x={{c1+c2}}$ \sai{Hệ số của $x$ cũng cộng nhé.}}
-\loigiai{$({{a}}x+{{d}}x)+({{b}}y-{{b}}y)={{c1}}+({{c2}})$, tức ${{a+d}}x={{c1+c2}}$.}
+\loigiai{$({{a}}x+{{d}}x)+({{b}}y-{{b}}y)={{c1}}{{+c2}}$, tức ${{a+d}}x={{c1+c2}}$.}
 \end{ex}
 
 \begin{exfb}
@@ -156,9 +157,14 @@ Gọi $(x_0;y_0)$ là nghiệm của hệ $\begin{cases}3x+2y={{c1}}\\2x-3y={{c2
 \end{ex}
 
 \begin{extf}
-Cho hệ $\begin{cases}0{,}5x+0{,}2y=1{,}6\\0{,}3x-0{,}4y=-0{,}6\end{cases}$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Nhân mỗi phương trình với $10$ được $\begin{cases}5x+2y=16\\3x-4y=-6\end{cases}$}{Nhân $5x+2y=16$ với $2$ rồi trừ từng vế cho $3x-4y=-6$ thì khử được $y$}{\True Nghiệm của hệ là $(2;3)$}{Tổng $x+y$ của nghiệm là số chẵn}
-\loigiai{Sau khi nhân, hệ số của $y$ là $4$ và $-4$, đối nhau nên phải cộng từng vế: $13x=26$, $x=2$, $y=3$. Tổng $x+y=5$ là số lẻ.}
+%@ x0 = ngaunhien(1, 4)
+%@ y0 = ngaunhien(1, 5)
+%@ c1 = 5*x0 + 2*y0
+%@ c2 = 3*x0 - 4*y0
+%@ dieukien: (x0 + y0) % 2 == 1 && c1 % 10 != 0 && c2 % 10 != 0
+Cho hệ $\begin{cases}0{,}5x+0{,}2y={{c1/10}}\\0{,}3x-0{,}4y={{c2/10}}\end{cases}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nhân mỗi phương trình với $10$ được $\begin{cases}5x+2y={{c1}}\\3x-4y={{c2}}\end{cases}$}{Nhân $5x+2y={{c1}}$ với $2$ rồi trừ từng vế cho $3x-4y={{c2}}$ thì khử được $y$}{\True Nghiệm của hệ là $({{x0}};\,{{y0}})$}{Tổng $x+y$ của nghiệm là số chẵn}
+\loigiai{Sau khi nhân với $2$, hệ số của $y$ là $4$ và $-4$, đối nhau nên phải cộng từng vế: $13x={{13*x0}}$, $x={{x0}}$, $y={{y0}}$. Tổng $x+y={{x0+y0}}$ là số lẻ.}
 \end{extf}
 \end{tram}
 
@@ -234,9 +240,14 @@ Giải hệ $\begin{cases}y={{a}}x{{+b}}\\{{p}}x+{{q}}y={{c}}\end{cases}$. Tìm 
 \end{exfb}
 
 \begin{extf}
+%@ x0 = ngaunhien(3, 7)
+%@ y0 = ngaunhien(1, 2)
+%@ k = chon(2, 3, 4)
+%@ m = ngaunhien(1, 4)
+%@ b = ngaunhien(2, 5)
 Mỗi ý sau đúng hay sai?
-\choiceTF{\True Hệ $\begin{cases}x+y=5\\x-y=1\end{cases}$: cộng từng vế được ngay $2x=6$}{Hệ $\begin{cases}2x+3y=8\\5x+3y=11\end{cases}$: cộng từng vế để khử $y$}{\True Hệ $\begin{cases}x=3y\\2x+y=14\end{cases}$: thế $x=3y$ vào phương trình thứ hai được $7y=14$}{Hệ $\begin{cases}x-2y=0\\3x+y=7\end{cases}$ có nghiệm $(1;2)$}
-\loigiai{Hệ thứ hai có hệ số của $y$ bằng nhau nên phải trừ từng vế. Hệ cuối: $x=2y$, thế vào được $7y=7$, nghiệm là $(2;1)$.}
+\choiceTF{\True Hệ $\begin{cases}x+y={{x0+y0}}\\x-y={{x0-y0}}\end{cases}$: cộng từng vế được ngay $2x={{2*x0}}$}{Hệ $\begin{cases}2x+{{b}}y={{2+b}}\\5x+{{b}}y={{5+b}}\end{cases}$: cộng từng vế để khử $y$}{\True Hệ $\begin{cases}x={{k}}y\\2x+y={{(2*k+1)*m}}\end{cases}$: thế $x={{k}}y$ vào phương trình thứ hai được ${{2*k+1}}y={{(2*k+1)*m}}$}{Hệ $\begin{cases}x-2y=0\\3x+y=7\end{cases}$ có nghiệm $(1;2)$}
+\loigiai{Hệ thứ hai có hệ số của $y$ bằng nhau nên phải trừ từng vế. Hệ thứ ba: $2\cdot {{k}}y+y={{2*k+1}}y$. Hệ cuối: $x=2y$, thế vào được $7y=7$, nghiệm là $(2;1)$.}
 \end{extf}
 \end{tram}
 
