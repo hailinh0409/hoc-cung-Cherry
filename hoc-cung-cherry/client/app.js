@@ -228,7 +228,11 @@ const MAN_NAME=['Nhận biết','Thông hiểu','Vận dụng'];
 const LESSON_PLAN=[3,3,2]; // số câu mức 1, 2, 3 trong một bài (khoảng 10 phút)
 const topicStars=t=>{let s=0;for(let i=0;i<nMan(t);i++)s+=bestOf(t,i);return s};
 const topicPassed=t=>{let s=0;for(let i=0;i<nMan(t);i++)if(bestOf(t,i)>0)s++;return s};
-const topicDone=t=>topicPassed(t)>=nMan(t); // qua hết các chặng (bài có trạm: mọi trạm)
+const topicDone=t=>topicPassed(t)>=nMan(t); // mọi chặng có sao (bài có trạm: mọi trạm ≥ 1 sao, mới mở rương bài)
+// Trạm "đã đi qua": có sao, hoặc qua với 0 sao (làm cả lần sửa vẫn chưa đúng câu nào: P.tq, thầy chốt 30/11/2026).
+// Đi qua là đủ để mở trạm sau, bài sau; rương bài vẫn cần mọi trạm có sao (topicDone).
+const quaOf=(t,i)=>bestOf(t,i)>0||!!(P&&P.tq&&P.tq[key(t,i)]);
+const topicQua=t=>{let s=0;for(let i=0;i<nMan(t);i++)if(quaOf(t,i))s++;return s};
 const visible=t=>GV()?true:(t.status==='giao'&&!t.errors.length);
 const gradeTopics=k=>TOPICS.filter(t=>t.khoi===k&&visible(t)).sort((a,b)=>(a.status==='an')-(b.status==='an')||a.order-b.order||a.title.localeCompare(b.title,'vi'));
 const hasQ=t=>t.levels.some(l=>l.qs.length); // bài chỉ có lý thuyết thì không tính vào đường đi
@@ -236,9 +240,9 @@ const routeTopics=k=>mapItems(k).filter(x=>x.t&&hasQ(x.t)).map(x=>x.t);
 const deTopics=k=>gradeTopics(k).filter(isDe);
 const deDone=t=>!!(P.pt&&P.pt[key(t,0)]);
 // Bài kế mở khi qua bài trước; bài trước có trạm thì phải qua trạm cuối (mọi trạm)
-function topicOpen(ts,j){const t=ts[j];return j===0||GV()||!!asgFor(t)||topicPassed(t)>0||topicPassed(ts[j-1])>=nMan(ts[j-1])}
-// Trạm thứ i mở khi bài đã mở và đã qua trạm trước
-const tramOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||bestOf(ts[j],i-1)>0);
+function topicOpen(ts,j){const t=ts[j];return j===0||GV()||!!asgFor(t)||topicQua(t)>0||topicQua(ts[j-1])>=nMan(ts[j-1])}
+// Trạm thứ i mở khi bài đã mở và đã đi qua trạm trước (kể cả 0 sao)
+const tramOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||quaOf(ts[j],i-1));
 const lvlOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||bestOf(ts[j],i-1)>0);
 const G0=k=>k===CHUYEN_TOAN?SPECIAL_GRADE:GRADES.find(g=>g.k===k)||GRADES[0];
 const level=xp=>Math.floor(Math.sqrt((xp||0)/60))+1;
@@ -1943,11 +1947,13 @@ let syncT=null,wq=Promise.resolve();
 function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;clearTimeout(syncT);syncT=setTimeout(()=>{syncT=null;pushMine()},1200)}
 function pushMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;wq=wq.then(async()=>{const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
   const doc={name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],capnhat:new Date().toISOString()};
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},tch:P.tch||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],capnhat:new Date().toISOString()};
   await DB.doc('players/'+ACC.id).set(doc)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&syncT){clearTimeout(syncT);syncT=null;pushMine()}});
 function mergeP(d){const m0=P.matches||0;
   if(d.thd)P.thd={...d.thd,...(P.thd||{})}; // bài đã học lý thuyết cùng Cherry (gộp hai máy)
+  if(d.tq)P.tq={...d.tq,...(P.tq||{})}; // trạm đã đi qua với 0 sao
+  if(d.tch)P.tch={...d.tch,...(P.tch||{})}; // rương bài đã mở (không cộng XP rương hai lần trên hai máy)
   // Tự luận (gộp hai máy): mỗi bài lấy bản tiến xa hơn (đã làm trọn > nhiều câu hơn); rương đã mở giữ lại
   if(d.bm){P.bm=P.bm||{};const lv=e=>e?(tlDone(e)?1e3:0)+(Number(e.c)||0):-1;for(const [k,v] of Object.entries(d.bm))if(lv(v)>lv(P.bm[k]))P.bm[k]=v}
   if(d.tlr)P.tlr={...d.tlr,...(P.tlr||{})};

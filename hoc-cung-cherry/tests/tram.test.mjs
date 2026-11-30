@@ -132,7 +132,12 @@ test('câu lấy sao trong chat: chấm ex, extf, exfb (cả đáp số phân s�
   assert.equal(saoGrade(ex, { pick: 1 }).ok, true);
   const tf = { type: 'extf', items: [{ t: 'x', ok: true }, { t: 'y', ok: false, why: 'y sai' }] };
   assert.equal(saoGrade(tf, { tf: [true, false] }).ok, true);
-  assert.deepEqual(saoGrade(tf, { tf: [true, true] }), { ok: false, ans: 'a) Đúng; b) Đúng', why: 'y sai' });
+  assert.deepEqual(saoGrade(tf, { tf: [true, true] }), { ok: false, right: 1, n: 2, ans: 'a) Đúng; b) Đúng', why: 'y sai' }); // 2 ý: phải đúng hết
+  // câu 4 ý: đúng 3/4 tính đúng, 2/4 tính sai
+  const tf4 = { type: 'extf', items: [true, false, true, true].map(ok => ({ t: '.', ok, why: 'w' })) };
+  assert.equal(saoGrade(tf4, { tf: [true, false, true, false] }).ok, true);
+  assert.equal(saoGrade(tf4, { tf: [true, false, true, false] }).right, 3);
+  assert.equal(saoGrade(tf4, { tf: [true, true, true, false] }).ok, false);
   const fb = { type: 'exfb', ans: ['0,5'], traps: [{ a: '5', why: 'quên dấu phẩy' }] };
   assert.equal(saoGrade(fb, { typed: '1/2' }).ok, true);
   assert.equal(saoGrade(fb, { typed: '5' }).why, 'quên dấu phẩy');

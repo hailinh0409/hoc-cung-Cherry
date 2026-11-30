@@ -160,8 +160,11 @@ export function saoGrade(q, state) {
     return { ok: !!o.ok, ans: o.t, why: o.ok ? '' : o.why || '' };
   }
   if (q.type === 'extf') {
-    const bad = q.items.findIndex((it, i) => state.tf[i] !== it.ok);
-    return { ok: bad < 0, ans: q.items.map((it, i) => 'abcdef'[i] + ') ' + (state.tf[i] ? 'Đúng' : 'Sai')).join('; '),
+    // Câu 4 ý trở lên: sai 1 ý vẫn tính đúng (đoán bừa được ≥ 3/4 chỉ khoảng 31%); ít ý hơn thì phải đúng hết (thầy chốt 30/11/2026)
+    const n = q.items.length, bad = q.items.findIndex((it, i) => state.tf[i] !== it.ok);
+    const right = q.items.filter((it, i) => state.tf[i] === it.ok).length;
+    return { ok: n - right <= (n >= 4 ? 1 : 0), right, n,
+      ans: q.items.map((it, i) => 'abcdef'[i] + ') ' + (state.tf[i] ? 'Đúng' : 'Sai')).join('; '),
       why: bad < 0 ? '' : q.items[bad].why || '' };
   }
   const ok = q.ans.some(a => saoSame(state.typed, a));
@@ -443,8 +446,8 @@ export function renderChatLesson(root, topic, options = {}) {
   // Lời nhắc sau lần sai đầu: không chứa đáp án
   function saoHint(q, state) {
     if (q.type === 'extf') {
-      const n = q.items.filter((it, i) => state.firstTf?.[i] !== it.ok).length;
-      return 'Còn ' + n + ' ý chưa đúng. Cậu xem lại từng ý nhé!';
+      const right = q.items.filter((it, i) => state.firstTf?.[i] === it.ok).length;
+      return 'Đúng ' + right + '/' + q.items.length + ' ý. Cậu xem lại từng ý nhé!';
     }
     return (state.firstWhy ? state.firstWhy + ' ' : 'Chưa đúng. ') + 'Cậu thử lại nhé!';
   }
@@ -463,7 +466,8 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     if (done) {
       const last = alt || state;
-      if (state.ok) h += feedback(state.praise || 'Chính xác!');
+      if (state.ok && state.partial) h += feedback('Đúng ' + state.partial + ' ý! ' + (state.why || '')); // câu Đ/S đúng 3/4 ý
+      else if (state.ok) h += feedback(state.praise || 'Chính xác!');
       else if (last.last) h += feedback('Đúng rồi! Lần này cậu tự làm được.');
       const solQ = alt ? alt.q : q;
       if (!state.ok && solQ.sol) h += `<div class="chat-knowledge">${tag('Lời giải', 'vidu')}<div>${text(solQ.sol)}</div></div>`;
@@ -543,7 +547,7 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     if (sc.type === 'sao') html += saoHTML(sc, state, live);
     if (sc.type === 'closing' && sc.sao && state.result) {
-      html += bubble(state.result.say) + `<div class="chat-stars">${state.result.html}</div>`;
+      html += bubble(state.result.say) + (state.result.html ? `<div class="chat-stars">${state.result.html}</div>` : '') + (state.result.after || '');
       if (live && state.result.retry) html += action('sao="retry"', state.result.retry);
     }
     if (sc.type === 'lab') html += options.renderLab?.(sc) || '';
@@ -699,8 +703,10 @@ export function renderChatLesson(root, topic, options = {}) {
     rows.push(stream.lastElementChild);
     // Hết câu lấy sao: app chấm sao, lưu tiến độ, trả về lời Cherry + hình sao + nhãn nút đi tiếp
     if (sc.type === 'closing' && sc.sao && !visits[index].result) {
-      const oks = screens.map((s, i) => s.type === 'sao' ? !!visits[i]?.ok : null).filter(x => x !== null);
-      visits[index].result = options.saoDone?.(oks) || { say: 'Xong trạm!', html: '' };
+      // mỗi câu: ok = đúng ngay lần đầu (tính sao); fixed = sai lần đầu nhưng tự sửa đúng sau lời nhắc
+      const results = screens.map((s, i) => s.type === 'sao'
+        ? { ok: !!visits[i]?.ok, fixed: !visits[i]?.ok && !!visits[i]?.last } : null).filter(Boolean);
+      visits[index].result = options.saoDone?.(results) || { say: 'Xong trạm!', html: '' };
     }
     render(index);
     setTitle(sc.p);
@@ -927,6 +933,7 @@ export function renderChatLesson(root, topic, options = {}) {
       options.onSaoAnswer?.(q, graded.ok, graded.ans);
       if (graded.ok) {
         Object.assign(state, { done: true, last: true, praise: praise[seenOptions++ % praise.length] });
+        if (graded.right < graded.n) Object.assign(state, { partial: graded.right + '/' + graded.n, why: graded.why });
         return refresh({ scrollToEnd: true, focus: '[data-none]' });
       }
       // Sai: chỉ nhắc, chưa lộ đáp án; làm lại một lần (câu tương tự nếu câu có tham số)
