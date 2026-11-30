@@ -44,7 +44,9 @@ function builtInLesson(t){
 function showsChat(t,version){
   return Boolean(t?.chatValid&&t.chat&&(GV()?version!=='old':BAI_CHAT_KHOI.includes(Number(t.khoi))));
 }
-function hasTheory(t){return showsChat(t)||Boolean(t?.lesson?.parts.length||t?.theory?.length||builtInLesson(t))}
+// Bài có trạm: tóm tắt gom từ các trạm (thầy chốt 30/11/2026), không dùng khối lythuyet riêng
+function tramSummary(t){if(!t?.trams?.length)return null;return {modau:null,ketbai:null,summary:true,parts:t.trams.map(tr=>({title:tr.name,goal:tr.goal,fig:tr.chat?.parts?.[0]?.fig||null,screens:(tr.chat?.parts||[]).flatMap(p=>p.screens)}))}}
+function hasTheory(t){return showsChat(t)||Boolean(t?.trams?.length)||Boolean(t?.lesson?.parts.length||t?.theory?.length||builtInLesson(t))}
 function renderChatInApp(root,t,options={}){
   const renderTikz=code=>{
     const hash=typeof FIGS==='object'&&FIGS[code];
@@ -108,6 +110,7 @@ function thSummary(t,from='th'){const body=$('#thBody'),L=lessonOfT(t),name=L.nu
   const acts=from==='th'?[{label:'Mở trên bản đồ',onClick:()=>{sfx.tap();curK=t.khoi;journey();lessonPick(t)}},{label:'Về danh sách',alt:true,onClick:back}]
     :[...(can?[{label:'Làm bài luôn',onClick:practice}]:[]),{label:'Học cùng Cherry',alt:can,onClick:learn}];
   if(showsChat(t)){body.classList.add('chat-host');renderChatInApp(body,t,{summaryOnly:true,title:name,onClose:back,summaryActions:acts});return}
+  const ts=tramSummary(t);if(ts){body.classList.add('chat-host');renderChatInApp(body,{...t,chat:ts},{summaryOnly:true,title:name,onClose:back,summaryActions:acts});return}
   body.innerHTML=`<div class="thsum"><div class="thsum-top"><button type="button" class="ico" id="tsB" aria-label="Quay lại">${backIco}</button><div><small>Tóm tắt lý thuyết</small><b>${esc(name)}</b></div></div>
     <div id="tsBody"></div><div class="thsum-btns">${acts.map((a,k)=>`<button type="button" class="btn${a.alt?' alt':''}" data-a="${k}">${esc(a.label)}</button>`).join('')}</div></div>`;
   renderLessonSummary($('#tsBody'),t);typeset(body);$('#tsB').onclick=back;

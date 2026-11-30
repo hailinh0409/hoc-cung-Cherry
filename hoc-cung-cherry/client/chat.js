@@ -26,7 +26,7 @@ const CHAT_AVATAR=`<span class="chat-avatar" aria-hidden="true"><svg viewBox="20
 
 const CHAT_LABELS = {
   dinhnghia: 'Định nghĩa', quytac: 'Quy tắc', congthuc: 'Công thức', dinhly: 'Định lý',
-  tinhchat: 'Tính chất', nhanxet: 'Nhận xét', luuy: 'Lưu ý', vidu: 'Ví dụ',
+  tinhchat: 'Tính chất', nhanxet: 'Nhận xét', luuy: 'Lưu ý', vidu: 'Ví dụ', tomtat: 'Tóm tắt',
 };
 const CHAT_ECHO = ['Tớ hiểu rồi', 'Tiếp đi Cherry', 'Tớ sẵn sàng rồi', 'Được, tiếp nào'];
 const CHAT_FIGURES = { can, 'dang-thuc': dangThuc, 'cat-tuyen': catTuyen };
@@ -193,6 +193,7 @@ function chatPlan(chat, sao) {
   for (const [index, part] of chat.parts.entries()) {
     part.screens.forEach((screen, i) => {
       const { type, fig, state, after, toggle, stepStates, calc } = screen;
+      if (screen.sum && !chat.summary) return; // \tomtat: chỉ hiện ở trang Tóm tắt
       const useShared = !i || state || after || toggle || stepStates ||
         ['tap', 'region', 'act', 'slide', 'steps'].includes(type) || calc?.items.some(item => item.state || item.after);
       const figure = fig || (useShared ? part.fig : null);
@@ -306,7 +307,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const praise = ['Giỏi quá, \\ten!', 'Chuẩn luôn!', 'Cậu nhanh thật!', 'Chính xác!'];
   // Trạm kỹ năng: một phần duy nhất, thanh trên ghi "Bài N · Trạm i/n" (options.title)
   const partLabel = p => topic.chat.tram ? (options.title || parts[1]?.title || '') : p === 0 || p === lastPart ? parts[p].title :
-    'Phần ' + p + '/' + (lastPart - 1) + ' · ' + parts[p].title;
+    topic.chat.summary ? 'Trạm ' + p + '. ' + parts[p].title : 'Phần ' + p + '/' + (lastPart - 1) + ' · ' + parts[p].title;
   const typeset = node => {
     if (options.typeset) return Promise.resolve(options.typeset(node)).catch(() => {});
     const math = globalThis.MathJax;
@@ -1055,14 +1056,18 @@ export function renderChatLesson(root, topic, options = {}) {
     const opening = screens.find(sc => sc.type === 'opening');
     const start = opening ? figureHTML(opening, {}) + bubble(opening.cauhoi, true) +
       (correct ? feedback(correct.text + ' ' + correct.why) : '') : '';
+    // Tóm tắt từ bản đồ trạm (chat.summary): mỗi trạm một mục; thêm mục tiêu, hình mẫu ở trạng thái đã làm xong (hình tĩnh), \tomtat
+    const sum = !!topic.chat.summary;
     const content = parts.slice(1, -1).map((part, i) => {
       const p = i + 1;
-      const included = screens.filter(sc => sc.p === p && ['read', 'vidu'].includes(sc.type));
+      const included = screens.filter(sc => sc.p === p && (['read', 'vidu'].includes(sc.type) || (sum && sc.type === 'mau' && KEO_THA[sc.figure?.mau?.name])));
       const material = included.map(sc => {
+        if (sc.type === 'mau') { const st = {}; KEO_THA[sc.figure.mau.name].finish(sc.figure.mau.params, st); delete st.msg; return figureHTML(sc, st); }
         const state = { steps: sc.steps?.length || 0 };
         return figureHTML(sc, state) + knowledgeHTML(sc, state.steps);
       }).join('');
-      return section(p, material || (part.recap ? bubble(part.recap) : ''));
+      const goal = sum && part.goal ? `<p class="chat-sumgoal">${text(part.goal)}</p>` : '';
+      return section(p, goal + (material || (part.recap ? bubble(part.recap) : '')));
     }).join('');
     const closing = topic.chat.ketbai?.emdahoc;
     const end = closing?.length ? section(lastPart, '<ul>' + closing.map(item => '<li>' + text(item) + '</li>').join('') + '</ul>') : '';

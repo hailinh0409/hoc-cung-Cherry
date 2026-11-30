@@ -583,7 +583,7 @@ const LESSON_ARGS = {
   luuy: 1, vidu: 2, thungay: 5, chamhinh: 4, nhac: 2, chamvung: 3,
   truot: 2, emtinh: 6, ketluan: 1, xemtungbuoc: 0, minhhoa: 2, hinhmau: 2,
 };
-const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3, lamhinh: 3 };
+const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3, lamhinh: 3, tomtat: 1 };
 // Hình mẫu tập hợp (client/taphop.js): \hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi; dung=tao}
 const TAPHOP_THAO = new Set(['xep', 'liet-ke', 'chon-so', 'hai-vung']);
 function tapHopFields(source, error) {
@@ -1396,6 +1396,8 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
     let screen;
     if (LESSON_RECAP.has(name) || name === 'nhanxet') screen = { type: 'read', kind: name, title: a, body: b };
     else if (name === 'luuy') screen = { type: 'read', kind: name, title: 'Cần nhớ', body: a };
+    // \tomtat{…}: câu tóm tắt đầy đủ, chỉ hiện ở trang Tóm tắt lý thuyết (không hiện trong chat)
+    else if (name === 'tomtat' && chat) screen = { type: 'read', kind: name, title: '', body: a, sum: true };
     else if (name === 'vidu') {
       screen = { type: 'vidu', body: a, sol: b };
       if (stepStates) {
