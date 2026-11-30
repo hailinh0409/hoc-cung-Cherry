@@ -171,6 +171,12 @@
    công thức được viền nét mỏng (app2.css) cho dày gần bằng chữ 600. */
 .chat-bubble,.chat-feedback{font-weight:600}
 .chat-question,.chat-answer{font-weight:700}
+/* Chọn rồi bấm Kiểm tra (thầy chốt 30/11/2026): đáp án đang chọn viền đậm; xong thì đúng xanh, chọn sai đỏ, còn lại mờ */
+.cherry-chat .chat-choice[aria-pressed="true"]{background:#e3f1f3;color:#0b4654;box-shadow:inset 0 0 0 3.5px #0b4654,0 4px 0 #0b4654}
+.chat-choice[data-mark]{display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:800;background:#fff}
+.chat-choice[data-mark="right"]{background:#e7f7ef;color:#11613c;box-shadow:inset 0 0 0 3px #3fae5a,0 4px 0 #a9e2c7}
+.chat-choice[data-mark="wrong"]{background:#fdeef0;color:#b42318;box-shadow:inset 0 0 0 3px #f3b5b9,0 4px 0 #f3b5b9}
+.chat-choice[data-mark="dim"]{opacity:.45}
 /* Câu lấy sao trong chat của trạm (30/11/2026) */
 .chat-label[data-kind="sao"]{background:#ffd23f;color:#5a4300}
 .sao-tf{display:flex;flex-direction:column;gap:8px}

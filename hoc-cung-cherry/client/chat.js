@@ -364,19 +364,25 @@ export function renderChatLesson(root, topic, options = {}) {
     const order = state['order' + index] || (state['order' + index] = chatOrder(quiz.opts.length));
     const last = quiz.opts[attempts.at(-1)];
     const locked = attempts.includes(order.find(i => quiz.opts[i]?.ok));
+    const sel = state['sel' + index];
     let content = bubble(quiz.q, true);
+    // Chạm chỉ để chọn (đổi được), bấm Kiểm tra mới chấm (thầy chốt 30/11/2026). Đáp án luôn hiện đủ:
+    // đang làm thì nút chọn; xong thì đúng xanh, đã chọn sai đỏ, còn lại mờ.
+    for (const i of order) {
+      const wrong = attempts.includes(i) && !quiz.opts[i].ok;
+      if (live && !locked) {
+        const disabled = state.waiting || (wrong && !isCalc);
+        content += `<button class="chat-choice" type="button" data-option="${index},${i}" aria-pressed="${sel === i}"${wrong ? ' data-wrong' : ''}${disabled ? ' disabled' : ''}>${text(quiz.opts[i].text)}</button>`;
+      } else if (attempts.length) {
+        content += `<div class="chat-choice" data-mark="${quiz.opts[i].ok ? 'right' : wrong ? 'wrong' : 'dim'}">${text(quiz.opts[i].text)}</div>`;
+      }
+    }
     if (last) {
       const intro = last.ok && state['praise' + index] ? state['praise' + index] + ' ' : '';
       const why = last.why.replace(/^(Đúng rồi|Đúng hướng|Chính xác|Chuẩn|Đúng)[!.:]?\s+/u, '');
-      content += answer(last.text) + feedback(last.ok ? intro + why : last.why + ' Cậu thử lại nhé.', last.ok ? '' : 'wrong');
+      content += feedback(last.ok ? intro + why : last.why + ' Cậu thử lại nhé.', last.ok ? '' : 'wrong');
     }
-    if (live && !locked) {
-      for (const i of order) {
-        const wrong = attempts.includes(i);
-        const disabled = state.waiting || (wrong && !isCalc);
-        content += `<button class="chat-choice" type="button" data-option="${index},${i}"${wrong ? ' data-wrong' : ''}${disabled ? ' disabled' : ''}>${text(quiz.opts[i].text)}</button>`;
-      }
-    }
+    if (live && !locked) content += `<button type="button" class="chat-action chat-check" data-qcheck="${index}"${sel === undefined || state.waiting ? ' disabled' : ''}>Kiểm tra</button>`;
     return content;
   }
 
@@ -397,8 +403,11 @@ export function renderChatLesson(root, topic, options = {}) {
     let h = tag('Câu ' + (sc.k + 1) + '/' + sc.n + ' · lấy sao', 'sao') + bubble(q.stem, true);
     if (q.type === 'ex') {
       const order = state.order || (state.order = chatOrder(q.opts.length));
-      if (done) h += answer(q.opts[state.pick].t);
-      else if (open) for (const i of order) h += `<button class="chat-choice" type="button" data-sao="pick:${i}">${text(q.opts[i].t)}</button>`;
+      for (const i of order) {
+        if (done) h += `<div class="chat-choice" data-mark="${q.opts[i].ok ? 'right' : i === state.pick ? 'wrong' : 'dim'}">${text(q.opts[i].t)}</div>`;
+        else if (open) h += `<button class="chat-choice" type="button" data-sao="sel:${i}" aria-pressed="${state.sel === i}">${text(q.opts[i].t)}</button>`;
+      }
+      if (open) h += action('sao="check"', 'Kiểm tra', state.sel === undefined);
     }
     if (q.type === 'extf') {
       const tf = state.tf || [];
@@ -416,9 +425,10 @@ export function renderChatLesson(root, topic, options = {}) {
     if (done) {
       if (state.ok) h += feedback(state.praise || 'Chính xác!');
       else {
-        const right = q.type === 'ex' ? q.opts.find(o => o.ok).t :
-          q.type === 'extf' ? q.items.map((it, i) => 'abcdef'[i] + ') ' + (it.ok ? 'Đ' : 'S')).join(' · ') : q.ans[0];
-        h += feedback((state.why ? state.why + ' ' : '') + 'Đáp án: ' + right, 'wrong');
+        // câu chọn đáp án: đáp án đúng đã tô xanh ngay trên, không nhắc lại bằng chữ
+        const right = q.type === 'ex' ? '' : 'Đáp án: ' +
+          (q.type === 'extf' ? q.items.map((it, i) => 'abcdef'[i] + ') ' + (it.ok ? 'Đ' : 'S')).join(' · ') : q.ans[0]);
+        h += feedback([state.why, right].filter(Boolean).join(' ') || 'Chưa đúng.', 'wrong');
         if (q.sol) h += `<div class="chat-knowledge">${tag('Lời giải', 'vidu')}<div>${text(q.sol)}</div></div>`;
       }
     }
@@ -763,7 +773,7 @@ export function renderChatLesson(root, topic, options = {}) {
   }
 
   function change(event, keyboard = false) {
-    const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],[data-sao],.cat-hit,.th-tok.live');
+    const target = event.target.closest('[data-option],[data-qcheck],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],[data-sao],.cat-hit,.th-tok.live');
     if (!target || busy || !rows.at(-1)?.contains(target) || target.disabled || visits.at(-1).final) return;
     if (keyboard) event.preventDefault();
     const sc = activeScreen(), state = visits.at(-1);
@@ -773,7 +783,14 @@ export function renderChatLesson(root, topic, options = {}) {
       return;
     }
     if (target.dataset.option !== undefined) {
+      // chỉ chọn (đổi ý được), chưa chấm
       const [index, choice] = target.dataset.option.split(',').map(Number);
+      state['sel' + index] = choice;
+      refresh({ focus: `[data-option="${index},${choice}"]` });
+    } else if (target.dataset.qcheck !== undefined) {
+      const index = Number(target.dataset.qcheck), choice = state['sel' + index];
+      if (choice === undefined) return;
+      delete state['sel' + index];
       const quiz = sc.calc?.items[index] || sc.quiz;
       const picked = quiz.opts[choice];
       (state['q' + index] ||= []).push(choice);
@@ -832,7 +849,14 @@ export function renderChatLesson(root, topic, options = {}) {
       state.typed = a === '⌫' ? typed.slice(0, -1) : typed.length < 12 ? typed + a : typed;
       return refresh({ focus: `[data-sao="key:${a}"]` });
     }
-    if (kind === 'pick') state.pick = +a;
+    if (kind === 'sel') { // chạm đáp án: chỉ chọn, đổi ý được
+      state.sel = +a;
+      return refresh({ focus: `[data-sao="sel:${a}"]` });
+    }
+    if (q.type === 'ex') {
+      if (state.sel === undefined) return;
+      state.pick = state.sel;
+    }
     const graded = saoGrade(q, state);
     Object.assign(state, { done: true, ok: graded.ok, why: graded.why });
     if (graded.ok) state.praise = praise[seenOptions++ % praise.length];

@@ -1460,7 +1460,11 @@ function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML
   if(nh)$('#hintB').onclick=()=>{if(G.done)return;sfx.tap();G.hu=Math.min(G.hu+1,nh);G.htot=(G.htot||0)+1;const box=$('#hintsBox');box.style.display='';
     box.innerHTML=q.hints.slice(0,G.hu).map((x,i)=>`<div><b>Gợi ý ${i+1}.</b> ${tex(x)}</div>`).join('');typeset(box);
     const left=nh-G.hu;if(left)$('#hintB').textContent=`Gợi ý (${left})${G.mode==='man'?' · −30 điểm':''}`;else $('#hintB').remove()};
-  if(q.type==='ex')$$('#stage .opt').forEach(b=>b.onclick=()=>answerMC(b));
+  // Chạm đáp án chỉ để chọn (đổi được), bấm Kiểm tra mới chấm (thầy chốt 30/11/2026: tránh bấm nhầm), cả Thi đấu
+  if(q.type==='ex'){G.sel=null;$$('#stage .opt').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();G.sel=+b.dataset.i;
+      $$('#stage .opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b))});$('#ochk').disabled=false});
+    $('#dock').innerHTML=`<div class="chk"><button class="btn" id="ochk" disabled>Kiểm tra</button></div>`;
+    $('#ochk').onclick=()=>{if(G.done||G.sel==null)return;answerMC($$('#stage .opt')[G.sel])}}
   if(q.type==='extf'){$$('#stage .tfb button').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const i=+b.dataset.i;G.tf[i]=b.dataset.v==='1';
       b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#tchk').disabled=G.tf.some(x=>x===null)});
     $('#dock').innerHTML=`<div class="chk"><button class="btn" id="tchk" disabled>Kiểm tra</button></div>`;$('#tchk').onclick=checkTF}
@@ -1480,8 +1484,8 @@ function startTimer(q){clearInterval(TM);G.qt0=Date.now();
       result(false,null,'',true)}};tick();TM=setInterval(tick,200)}
 const whyBox=xs=>xs.length?`<div class="loi"><b>Vì sao chưa đúng?</b>${xs.map(x=>`<div>${x}</div>`).join('')}</div>`:'';
 function answerMC(b){if(G.done)return;G.done=true;const o=G.opts[+b.dataset.i];G.ansTxt=o.t;$('#qc').classList.add('lock');
-  const okI=G.opts.findIndex(x=>x.ok);if(G.mode==='rank')b.classList.add('pick');else{$$('#qc .opt')[okI].classList.add('ok');
-  if(!o.ok)b.classList.add('no')}result(o.ok,b,o.ok?'':whyBox(o.why?[tex(o.why)]:[])+`Đáp án đúng: <b>${'ABCDEF'[okI]}</b>. ${tex(G.opts[okI].t)}`)}
+  const okI=G.opts.findIndex(x=>x.ok),all=$$('#qc .opt');all.forEach(x=>x.classList.remove('sel'));if(G.mode==='rank')b.classList.add('pick');else{all[okI].classList.add('ok');
+  if(!o.ok)b.classList.add('no');all.forEach((x,i)=>{if(i!==okI&&x!==b)x.classList.add('dim')})}result(o.ok,b,o.ok?'':whyBox(o.why?[tex(o.why)]:[])+`Đáp án đúng: <b>${'ABCDEF'[okI]}</b>. ${tex(G.opts[okI].t)}`)}
 function checkTF(){G.done=true;const q=cur();$('#qc').classList.add('lock');const rows=$$('#qc .tfrow');let all=true;
   q.items.forEach((it,i)=>{const ok=G.tf[i]===it.ok;all=all&&ok;if(G.mode!=='rank')rows[i].classList.add(ok?'ok':'no')});G.ansTxt=q.items.map((it,i)=>`${'abcdef'[i]}) ${G.tf[i]?'Đúng':'Sai'}`).join('; ');
   const ws=q.items.map((it,i)=>G.tf[i]!==it.ok&&it.why?`<b>${'abcdef'[i]})</b> ${tex(it.why)}`:'').filter(Boolean);
