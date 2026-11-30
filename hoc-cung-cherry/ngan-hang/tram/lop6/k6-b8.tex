@@ -10,7 +10,7 @@
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhận ra quan hệ chia hết}
-\muctieu{Viết $a\,\vdots\,b$, $a\not\vdots\,b$ đúng chỗ.}
+\muctieu{Viết $a\,\vdots\,b$, $a\,\not\vdots\,b$ đúng chỗ.}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
 \cherry{Chào \ten!}
 \hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=12,14,15,16,18,20,21,25; dung=12,15,18,21}}
@@ -19,8 +19,8 @@
 \nhac{16}{$16:3$ còn dư!}
 \nhac{20}{$20:3$ còn dư!}
 \nhac{25}{$25:3$ còn dư!}
-\dinhnghia{Chia hết}{$15:3$ không dư: $15\,\vdots\,3$. \\ $14:3$ dư $2$: $14\not\vdots\,3$.}
-\tomtat{Số tự nhiên $a$ chia hết cho số tự nhiên $b$ khác $0$ nếu có số tự nhiên $k$ sao cho \[a=b\cdot k\] Kí hiệu $a\,\vdots\,b$. Ngược lại, kí hiệu $a\not\vdots\,b$.}
+\dinhnghia{Chia hết}{$15:3$ không dư: $15\,\vdots\,3$. \\ $14:3$ dư $2$: $14\,\not\vdots\,3$.}
+\tomtat{Số tự nhiên $a$ chia hết cho số tự nhiên $b$ khác $0$ nếu có số tự nhiên $k$ sao cho \[a=b\cdot k\] Kí hiệu $a\,\vdots\,b$. Ngược lại, kí hiệu $a\,\not\vdots\,b$.}
 \begin{thu}{$20$ … $6$?}
 \dung{$\not\vdots$}{$20:6$ dư $2$.}
 \sai{$\vdots$}{Chia thử: $20:6$ có dư không?}
@@ -31,9 +31,9 @@
 %@ b = ngaunhien(3, 9)
 %@ k = ngaunhien(3, 12)
 %@ r = ngaunhien(1, b - 1)
-Điền kí hiệu: $\;{{b*k+r}}\;\square\;{{b}}$
-\choice{\True $\not\vdots$}{$\vdots$ \sai{Chia thử ${{b*k+r}}$ cho ${{b}}$: có dư không?}}
-\loigiai{${{b*k+r}}={{b}}\cdot{{k}}+{{r}}$, chia cho ${{b}}$ dư ${{r}}$ nên ${{b*k+r}}\not\vdots\,{{b}}$.}
+Khẳng định nào sau đây đúng?
+\choice{\True ${{b*k+r}}\,\not\vdots\,{{b}}$}{${{b*k+r}}\,\vdots\,{{b}}$ \sai{Chia thử ${{b*k+r}}$ cho ${{b}}$: có dư không?}}{${{b*k}}\,\not\vdots\,{{b}}$ \sai{Chia thử ${{b*k}}$ cho ${{b}}$: có dư không?}}
+\loigiai{${{b*k+r}}={{b}}\cdot{{k}}+{{r}}$, chia cho ${{b}}$ dư ${{r}}$ nên ${{b*k+r}}\,\not\vdots\,{{b}}$.}
 \end{ex}
 
 \begin{ex}
@@ -41,7 +41,7 @@
 %@ b = ngaunhien(3, 9)
 %@ k = ngaunhien(3, 9)
 Cách viết nào đúng?
-\choice{\True ${{b*k}}\,\vdots\,{{b}}$}{${{b*k+1}}\,\vdots\,{{b}}$ \sai{Chia thử ${{b*k+1}}$ cho ${{b}}$: có dư không?}}{${{b}}\,\vdots\,{{b*k}}$ \sai{Số bị chia đứng trước dấu $\vdots$. ${{b}}:{{b*k}}$ có ra số tự nhiên không?}}{${{b*k}}\not\vdots\,{{b}}$ \sai{Chia thử ${{b*k}}$ cho ${{b}}$: có dư không?}}
+\choice{\True ${{b*k}}\,\vdots\,{{b}}$}{${{b*k+1}}\,\vdots\,{{b}}$ \sai{Chia thử ${{b*k+1}}$ cho ${{b}}$: có dư không?}}{${{b}}\,\vdots\,{{b*k}}$ \sai{Số bị chia đứng trước dấu $\vdots$. ${{b}}:{{b*k}}$ có ra số tự nhiên không?}}{${{b*k}}\,\not\vdots\,{{b}}$ \sai{Chia thử ${{b*k}}$ cho ${{b}}$: có dư không?}}
 \loigiai{${{b*k}}={{b}}\cdot{{k}}$ nên ${{b*k}}\,\vdots\,{{b}}$.}
 \end{ex}
 
@@ -79,7 +79,7 @@ Kí hiệu $a\,\vdots\,b$ đọc là
 \nhac{6}{$8:6$ còn dư!}
 \nhac{7}{$8:7$ còn dư!}
 \hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=0,4,8,12}}
-\lamhinh{Chạm các bội của 4!}{Chuẩn! Có cả số 0.}{Lấy 4 nhân 0, 1, 2, 3.}
+\lamhinh{Chạm các bội của 4!}{Chuẩn! Có cả số 0.}{Lấy 4 nhân 0, 1, 2, … nhé!}
 \nhac{2}{$2:4$ không ra số tự nhiên!}
 \nhac{6}{$6:4$ còn dư!}
 \nhac{10}{$10:4$ còn dư!}
@@ -114,6 +114,7 @@ Tập hợp các ước của ${{p*q}}$ là
 %@ n = ngaunhien(20, 60)
 %@ r = (n-1) % a
 %@ k = (n-1-r)/a
+%@ dieukien: k >= 3
 Có bao nhiêu bội của ${{a}}$ nhỏ hơn ${{n}}$?
 \shortans{{{k+1}}}
 \saithuong{{{k}}}{Có tính số $0$ không?}
@@ -144,11 +145,11 @@ Số $12$ có bao nhiêu ước?
 \nhac{25+13}{$13$ có chia hết cho $5$ không?}
 \nhac{10+7}{$7$ có chia hết cho $5$ không?}
 \nhac{50+12}{$12$ có chia hết cho $5$ không?}
-\tinhchat{Chia hết của tổng}{\[a\,\vdots\,m,\ b\,\vdots\,m\ \Rightarrow\ (a+b)\,\vdots\,m\] \[a\not\vdots\,m,\ b\,\vdots\,m\ \Rightarrow\ (a+b)\not\vdots\,m\]}
+\tinhchat{Chia hết của tổng}{\[a\,\vdots\,m,\ b\,\vdots\,m\ \Rightarrow\ (a+b)\,\vdots\,m\] \[a\,\not\vdots\,m,\ b\,\vdots\,m\ \Rightarrow\ (a+b)\,\not\vdots\,m\]}
 \luuy{Hiệu cũng thế. \\ Cả hai không chia hết: chưa biết! $2+3$ vẫn chia hết cho $5$.}
 \tomtat{Nếu mọi số hạng đều chia hết cho $m$ thì tổng chia hết cho $m$. Nếu chỉ một số hạng không chia hết cho $m$, các số hạng còn lại chia hết cho $m$, thì tổng không chia hết cho $m$. Tính chất đúng với hiệu ($a\ge b$) và tổng nhiều số hạng.}
 \begin{thu}{$35+12$ … $7$?}
-\dung{$\not\vdots$}{$35\,\vdots\,7$ nhưng $12\not\vdots\,7$.}
+\dung{$\not\vdots$}{$35\,\vdots\,7$ nhưng $12\,\not\vdots\,7$.}
 \sai{$\vdots$}{$12$ có chia hết cho $7$ không?}
 \end{thu}
 
@@ -157,9 +158,9 @@ Số $12$ có bao nhiêu ước?
 %@ m = ngaunhien(3, 9)
 %@ x = ngaunhien(3, 15)
 %@ y = ngaunhien(3, 15)
-Không tính tổng, điền kí hiệu: $\;{{m*x}}+{{m*y+1}}\;\square\;{{m}}$
-\choice{\True $\not\vdots$}{$\vdots$ \sai{${{m*y+1}}$ có chia hết cho ${{m}}$ không?}}
-\loigiai{${{m*x}}\,\vdots\,{{m}}$ nhưng ${{m*y+1}}\not\vdots\,{{m}}$ nên tổng không chia hết cho ${{m}}$.}
+Không tính tổng, khẳng định nào sau đây đúng?
+\choice{\True $({{m*x}}+{{m*y+1}})\,\not\vdots\,{{m}}$}{$({{m*x}}+{{m*y+1}})\,\vdots\,{{m}}$ \sai{${{m*y+1}}$ có chia hết cho ${{m}}$ không?}}{$({{m*x}}+{{m*y}})\,\not\vdots\,{{m}}$ \sai{${{m*x}}$ và ${{m*y}}$ có cùng chia hết cho ${{m}}$ không?}}
+\loigiai{${{m*x}}\,\vdots\,{{m}}$ nhưng ${{m*y+1}}\,\not\vdots\,{{m}}$ nên tổng không chia hết cho ${{m}}$.}
 \end{ex}
 
 \begin{ex}
@@ -174,8 +175,8 @@ Không tính tổng, tổng nào chia hết cho ${{m}}$?
 
 \begin{extf}
 Không tính, mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $(12+18)\,\vdots\,6$}{$(15+7)\,\vdots\,3$}{\True $(35-14)\,\vdots\,7$}{Nếu $a\,\vdots\,3$ và $b\not\vdots\,3$ thì $(a+b)\,\vdots\,3$}
-\loigiai{$15\,\vdots\,3$ nhưng $7\not\vdots\,3$ nên $(15+7)\not\vdots\,3$. Tương tự, khẳng định cuối sai.}
+\choiceTF{\True $(12+18)\,\vdots\,6$}{$(15+7)\,\vdots\,3$}{\True $(35-14)\,\vdots\,7$}{Nếu $a\,\vdots\,3$ và $b\,\not\vdots\,3$ thì $(a+b)\,\vdots\,3$}
+\loigiai{$15\,\vdots\,3$ nhưng $7\,\not\vdots\,3$ nên $(15+7)\,\not\vdots\,3$. Tương tự, khẳng định cuối sai.}
 \end{extf}
 
 \begin{exfb}
