@@ -108,7 +108,7 @@ function model(items,ts){const out=[];
     out.push({id:t.id,tag,warn,tagA:`data-hn="${nm}${warn?` · Thầy giao · ${esc(dueLabel(a,as))}`:''}"`,done:b>0,locked:!lo&&!GV(),
       stops:[{tool:'pen',s:!lo?'lock':b?b:'open',a:`data-t="${j}" aria-label="${nm}"`}]})});
   return out}
-/* ---- bố cục: đảo xen kẽ trái–phải, nghiêng chéo, lồng nhau; eo nước ngẫu nhiên 16–56; dải tên chương; nhớ lại theo danh sách bài ---- */
+/* ---- bố cục: đảo xen kẽ trái–phải, nghiêng chéo, lồng nhau; eo nước ngẫu nhiên 40–90 (thầy chỉnh 30/11: trước 16–56 thấy sát); dải tên chương; nhớ lại theo danh sách bài ---- */
 const HD_CACHE={};
 function layout(M){const key=curK+'|'+W+'|'+M.map(o=>o.rb||o.id+':'+o.stops.length).join(','),c=HD_CACHE[key];if(c)return c;
   const LAY=rnd(4242),isl=[],rbs=[];let side=0,floor=Infinity,lastTop=0;
@@ -123,7 +123,7 @@ function layout(M){const key=curK+'|'+W+'|'+M.map(o=>o.rb||o.id+':'+o.stops.leng
     const p0=pts({...g,y:0}),mn=Math.min(...p0.map(q=>q[0])),mx=Math.max(...p0.map(q=>q[0]));if(mn<6)g.x+=6-mn;if(mx>W-6)g.x-=mx-(W-6);
     // hình đảo tính một lần (y = 0); khi dò chỗ chỉ cộng thêm y. Hình hai đảo trước cũng tính một lần.
     // điện thoại: dò từ trên đảo trước; màn rộng: dò từ ngang đảo trước (đảo kế có thể nằm cùng hàng ở cột bên)
-    const gap=16+LAY()*40,prev=isl.slice(-(C+1)).map(o2=>o2.shape),base=pts({...g,y:0}),bMax=Math.max(...base.map(q=>q[1]));g.y=Math.min(floor,isl.length?isl.at(-1).y+(W>500?90:0):0)-60;
+    const gap=40+LAY()*50,prev=isl.slice(-(C+1)).map(o2=>o2.shape),base=pts({...g,y:0}),bMax=Math.max(...base.map(q=>q[1]));g.y=Math.min(floor,isl.length?isl.at(-1).y+(W>500?90:0):0)-60;
     const P=()=>base.map(q=>[q[0],q[1]+g.y]),hit=()=>{const S=P();return prev.some(A=>{const d=apart(A,S);return d<0||d<gap})||bMax+g.y>floor-(isl.length?0:gap)};
     while(hit())g.y-=12;for(let s=0;s<3&&!hit();s++)g.y+=4;while(hit())g.y-=4;
     // floor giữ nguyên tới dải chương kế: mọi đảo của chương nằm trên dải tên chương (màn rộng có đảo đứng ngang hàng)
