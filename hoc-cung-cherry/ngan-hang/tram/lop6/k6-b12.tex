@@ -1,9 +1,11 @@
 % =====================================================================
 % Toán 6 · Bài 12 (KNTT): Bội chung. Bội chung nhỏ nhất. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
 % 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tia-so} thao=chon (bội chung trên tia, trạm 1; ngày gặp lại, trạm 4),
-%       \hinhmau{tap-hop} thao=chon-so (chọn mẫu chung) và \hinhmau{tinh-buoc} (nhân ra BCNN, cộng phân số).
-% Trạm 2 không dùng tap-hop để chọn thừa số (dòng "C = {2²; 3; 5}" tự ghi không phải tập hợp); bước chọn viết trong idu.
+% Hình: trạm 1 \hinhmau{tap-hop} thao=giao (hai vòng B(2), B(3) với các bội đến 12, phần chung là bội chung;
+%       không ghi ten= vì BC(2,3) vô hạn, dòng "= { … }" tự ghi sẽ thiếu "…"); \hinhmau{tia-so} thao=chon (ngày gặp lại, trạm 4);
+%       \hinhmau{tap-hop} thao=chon-so (chọn mẫu chung); trạm 2: \hinhmau{phan-loai} (lũy thừa nào lấy/không lấy để lập BCNN,
+%       thẻ số mũ thật 2^2) rồi \hinhmau{tinh-buoc} (nhân ra BCNN, cộng phân số).
+% Trạm 2 không dùng tap-hop để chọn thừa số (dòng "C = {2²; 3; 5}" tự ghi không phải tập hợp); bước chọn dùng phan-loai (Lấy / Không lấy).
 % Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b12) khi hợp kỹ năng của trạm.
 % Mã bài: k6-b12 · phan: dai-so
@@ -15,14 +17,16 @@
 \muctieu{Liệt kê bội của từng số rồi lấy phần chung.}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
 \cherry{Chào \ten!}
-\hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=0,6,12}}
-\lamhinh{Chạm bội chung của 2 và 3!}{Chuẩn! Có cả số 0.}{Chia hết cả 2 và 3 nhé!}
-\nhac{2}{$2$ không chia hết cho $3$!}
-\nhac{3}{$3$ là số lẻ!}
-\nhac{4}{$4$ không chia hết cho $3$!}
-\nhac{8}{$8$ không chia hết cho $3$!}
-\nhac{9}{$9$ là số lẻ!}
-\nhac{10}{$10$ không chia hết cho $3$!}
+\hinhrieng{\hinhmau{tap-hop}{thao=giao; vong=B(2),B(3); the=0,2,3,4,6,8,9,12; a=0,2,4,6,8,12; b=0,3,6,9,12}}
+\lamhinh{Thả mỗi số vào đúng vùng!}{Chuẩn! Phần chung là bội chung, có cả số 0.}{Số nào chia hết cho cả 2 và 3?}
+\nhac{0}{$0$ chia cho $2$, cho $3$ thế nào?}
+\nhac{2}{$2$ có chia hết cho $3$ không?}
+\nhac{3}{$3$ có chia hết cho $2$ không?}
+\nhac{4}{$4$ có chia hết cho $3$ không?}
+\nhac{6}{$6$ chia hết cho $2$, cho $3$ không?}
+\nhac{8}{$8$ có chia hết cho $3$ không?}
+\nhac{9}{$9$ có chia hết cho $2$ không?}
+\nhac{12}{$12$ chia hết cho $2$, cho $3$ không?}
 \dinhnghia{Bội chung}{Bội chung của hai hay nhiều số là bội của tất cả các số đó. \\ \[\text{BC}(2,\,3)=\{0;\,6;\,12;\,\ldots\}\]}
 \tomtat{Bội chung của hai hay nhiều số là bội của tất cả các số đó. Tìm bội chung: liệt kê các bội của từng số rồi lấy các số có mặt trong mọi danh sách. Kí hiệu $\text{BC}(a,\,b)$. Số $0$ là bội chung của mọi số khác $0$.}
 \begin{thu}{$12$ có thuộc $\text{BC}(4,\,6)$ không?}
@@ -82,7 +86,13 @@ Khẳng định nào sau đây đúng?
 \begin{tram}{Tìm BCNN bằng phân tích ra thừa số nguyên tố}
 \muctieu{Chọn mọi thừa số với số mũ lớn nhất.}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\vidu{$\text{BCNN}(12,\,30)$}{\[12=2^2\cdot 3\] \[30=2\cdot 3\cdot 5\] Thừa số chung và riêng: $2$, $3$, $5$. Số mũ lớn nhất: $2^2$, $3$, $5$.}
+\vidu{$\text{BCNN}(12,\,30)$}{\[12=2^2\cdot 3\] \[30=2\cdot 3\cdot 5\]}
+\hinhrieng{\hinhmau{phan-loai}{o=Lấy: 2^2, 3, 5; o=Không lấy: 2}}
+\lamhinh{$\text{BCNN}(12,\,30)$: lấy lũy thừa nào?}{Chuẩn! Chung và riêng, số mũ lớn nhất.}{So số mũ của cùng một thừa số.}
+\nhac{2}{$2^2$ và $2$: số mũ nào lớn hơn?}
+\nhac{2^2}{$2^2$ và $2$: số mũ nào lớn hơn?}
+\nhac{5}{Thừa số riêng có lấy không?}
+\nhac{3}{$3$ có mặt ở cả hai số!}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=2^2*3*5}}
 \lamhinh{Nhân lại!}{$\text{BCNN}(12,\,30)=60$.}{Lũy thừa trước.}
 \nhac{mu}{Tính lũy thừa trước!}

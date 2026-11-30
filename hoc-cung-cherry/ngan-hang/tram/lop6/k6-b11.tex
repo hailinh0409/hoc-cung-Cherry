@@ -1,9 +1,10 @@
 % =====================================================================
 % Toán 6 · Bài 11 (KNTT): Ước chung. Ước chung lớn nhất. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
 % 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tap-hop} thao=chon-so (chọn ước chung, phân số tối giản, số phần quà),
-%       \hinhmau{tinh-buoc} (nhân các thừa số đã chọn ra ƯCLN, trạm 2).
-% Trạm 2 không dùng tap-hop để chọn thừa số (dòng "C = {2²; 3}" tự ghi không phải tập hợp); bước chọn viết trong idu.
+% Hình: trạm 1 \hinhmau{tap-hop} thao=giao (hai vòng Ư(12), Ư(18), phần chung là ƯC(12,18));
+%       \hinhmau{tap-hop} thao=chon-so (phân số tối giản, số phần quà);
+%       trạm 2: \hinhmau{phan-loai} (lũy thừa nào lấy/không lấy để lập ƯCLN, thẻ số mũ thật 2^2) rồi \hinhmau{tinh-buoc} (nhân ra ƯCLN).
+% Trạm 2 không dùng tap-hop để chọn thừa số (dòng "C = {2²; 3}" tự ghi không phải tập hợp); bước chọn dùng phan-loai (Lấy / Không lấy).
 % Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b11) khi hợp kỹ năng của trạm.
 % Mã bài: k6-b11 · phan: dai-so
@@ -15,13 +16,14 @@
 \muctieu{Liệt kê ước của từng số rồi lấy phần chung.}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
 \cherry{Chào \ten!}
-\hinhrieng{\hinhmau{tap-hop}{ten=C; thao=chon-so; the=1,2,3,4,6,9,12,18; dung=1,2,3,6}}
-\lamhinh{Chọn ước chung của 12 và 18!}{Chuẩn! Ước của cả hai số.}{Chia hết cả 12 và 18 nhé!}
-\nhac{4}{$18:4$ còn dư!}
-\nhac{9}{$12:9$ còn dư!}
-\nhac{12}{$18:12$ còn dư!}
-\nhac{18}{$12:18$ không ra số tự nhiên!}
-\dinhnghia{Ước chung}{Ước chung của hai hay nhiều số là ước của tất cả các số đó. \\ \[\text{ƯC}(12,\,18)=\{1;\,2;\,3;\,6\}\]}
+\hinhrieng{\hinhmau{tap-hop}{thao=giao; vong=Ư(12),Ư(18); ten=ƯC(12,18); the=1,2,3,4,6,9,12,18; a=1,2,3,4,6,12; b=1,2,3,6,9,18}}
+\lamhinh{Thả mỗi số vào đúng vùng!}{Chuẩn! Phần chung là ƯC.}{Số nào là ước của cả hai?}
+\nhac{4}{$18:4$ thì sao?}
+\nhac{6}{Thử chia $12$ và $18$ cho $6$!}
+\nhac{9}{$12:9$ thì sao?}
+\nhac{12}{$18:12$ thì sao?}
+\nhac{18}{$12:18$ thì sao?}
+\dinhnghia{Ước chung}{Ước chung của hai hay nhiều số là ước của tất cả các số đó.}
 \tomtat{Ước chung của hai hay nhiều số là ước của tất cả các số đó. Tìm ước chung: liệt kê các ước của từng số rồi lấy các số có mặt trong mọi danh sách. Kí hiệu $\text{ƯC}(a,\,b)$.}
 \begin{thu}{$4$ có thuộc $\text{ƯC}(8,\,12)$ không?}
 \dung{Có}{$8\,\vdots\,4$ và $12\,\vdots\,4$.}
@@ -78,7 +80,13 @@ Tìm $x$ biết $x\in\text{ƯC}(16,\,24)$ và $x>4$.
 \begin{tram}{Tìm ƯCLN bằng phân tích ra thừa số nguyên tố}
 \muctieu{Chọn thừa số chung với số mũ nhỏ nhất.}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\vidu{$\text{ƯCLN}(24,\,36)$}{\[24=2^3\cdot 3\] \[36=2^2\cdot 3^2\] Thừa số chung: $2$, $3$. Số mũ nhỏ nhất: $2^2$, $3$.}
+\vidu{$\text{ƯCLN}(24,\,36)$}{\[24=2^3\cdot 3\] \[36=2^2\cdot 3^2\]}
+\hinhrieng{\hinhmau{phan-loai}{o=Lấy: 2^2, 3; o=Không lấy: 2^3, 3^2}}
+\lamhinh{$\text{ƯCLN}(24,\,36)$: lấy lũy thừa nào?}{Chuẩn! Chung, số mũ nhỏ nhất.}{So số mũ của cùng một thừa số.}
+\nhac{2^3}{$2^3$ và $2^2$: số mũ nào nhỏ hơn?}
+\nhac{2^2}{$2^3$ và $2^2$: số mũ nào nhỏ hơn?}
+\nhac{3^2}{$3$ và $3^2$: số mũ nào nhỏ hơn?}
+\nhac{3}{$3$ và $3^2$: số mũ nào nhỏ hơn?}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=2^2*3}}
 \lamhinh{Nhân lại!}{$\text{ƯCLN}(24,\,36)=12$.}{Lũy thừa trước.}
 \nhac{mu}{Tính lũy thừa trước!}

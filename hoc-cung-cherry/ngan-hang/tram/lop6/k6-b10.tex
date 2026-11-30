@@ -1,9 +1,8 @@
 % =====================================================================
 % Toán 6 · Bài 10 (KNTT): Số nguyên tố. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
 % 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tap-hop} thao=chon-so (chọn số nguyên tố, trạm 1); trạm 2 dùng chuỗi \begin{tinh} (Cậu tính)
-%       thay cho sơ đồ cột dọc; trạm 3: \hinhmau{luy-thua} thao=gop (viết gọn) và \hinhmau{tinh-buoc} (nhân lại để kiểm tra).
-% Còn chờ: hình mẫu "phân tích theo cột dọc" (học sinh chọn số chia nguyên tố, app ghi thương) cho trạm 2.
+% Hình: \hinhmau{tap-hop} thao=chon-so (chọn số nguyên tố, trạm 1); trạm 2: \hinhmau{cot-doc} (phân tích 84 theo cột dọc,
+%       chia=nho, hàng nút có hợp số 4); trạm 3: \hinhmau{luy-thua} thao=gop (viết gọn) và \hinhmau{tinh-buoc} (nhân lại để kiểm tra).
 % Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b10) khi hợp kỹ năng của trạm.
 % Mã bài: k6-b10 · phan: dai-so
@@ -78,22 +77,11 @@ Có bao nhiêu số nguyên tố nhỏ hơn $20$?
 \muctieu{Chia lần lượt cho số nguyên tố nhỏ nhất.}
 \yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản.}
 \quytac{Cột dọc}{Chia số đó cho số nguyên tố nhỏ nhất mà nó chia hết; làm tiếp với thương, đến khi thương bằng $1$. \\ Kết quả: tích các số chia (đều là số nguyên tố).}
-\vidu{Phân tích $60$ theo cột dọc.}{$60:2=30$ \\ $30:2=15$ \\ $15:3=5$ \\ $5:5=1$ \\ Vậy $60=2\cdot 2\cdot 3\cdot 5$.}
-\begin{tinh}{Phân tích $84$: chia cho số nào trước?}
-\dung{$2$}{$84$ chẵn: $84:2=42$.}
-\sai{$3$}{Số nguyên tố nhỏ nhất là $2$. $84$ chẵn mà!}
-\sai{$4$}{$4$ có phải số nguyên tố không?}
-\end{tinh}
-\begin{tinh}{$42:2=21$. Chia $21$ cho số nào?}
-\dung{$3$}{$21:3=7$.}
-\sai{$2$}{$21$ là số lẻ rồi!}
-\sai{$7$}{$21$ có chia hết cho số nguyên tố nào nhỏ hơn $7$ không?}
-\end{tinh}
-\begin{tinh}{$7:7=1$. Vậy $84$ bằng?}
-\dung{$2\cdot 2\cdot 3\cdot 7$}{Các số chia ở cột phải.}
-\sai{$2\cdot 3\cdot 7$}{Đã chia cho $2$ mấy lần?}
-\end{tinh}
-\ketluan{Chuẩn! Các thừa số đều là số nguyên tố.}
+\hinhrieng{\hinhmau{cot-doc}{so=84; chon=2,3,4,5,7; chia=nho}}
+\lamhinh{Phân tích $84$: chia cho số nguyên tố nhỏ nhất!}{Chuẩn! Các thừa số đều là số nguyên tố.}{Thử chia cho $2$, $3$, $5$, $7$.}
+\nhac{khong-chia}{Số đang xét có chia hết cho số đó không?}
+\nhac{hop-so}{$4$ có phải số nguyên tố không?}
+\nhac{nho}{Còn số nguyên tố nhỏ hơn chia hết đấy!}
 \begin{thu}{$30$ phân tích ra thừa số nguyên tố là?}
 \dung{$2\cdot 3\cdot 5$}{$30:2=15$, $15:3=5$, $5:5=1$.}
 \sai{$5\cdot 6$}{$6$ có phải số nguyên tố không?}

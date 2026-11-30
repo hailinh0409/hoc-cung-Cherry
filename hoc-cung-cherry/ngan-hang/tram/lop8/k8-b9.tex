@@ -1,9 +1,11 @@
 % =====================================================================
 % Toán 8 · Bài 9 (KNTT): Phân tích đa thức thành nhân tử.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 5 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 1 (đặt 3x ra ngoài), trạm 2 (chạm A^2 của hiệu hai bình phương),
+% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 2 (chạm A^2 của hiệu hai bình phương),
 % trạm 3 (tô hai nhóm, đặt x + 2 ra ngoài), trạm 4 (phân tích tiếp đến hết), trạm 5 (đưa về tích bằng 0).
-% Còn chờ: hình mẫu "hình chữ nhật chia ô" (diện tích ab + ac = a(b + c)) cho trạm 1.
+% Hình diện tích \hinhmau{dien-tich} kieu=chu-nhat: trạm 1 (cạnh 3x và 2x + 3: 6x^2 + 9x = 3x(2x+3), xem từng bước,
+% thay dang-thuc đặt 3x ra ngoài); trạm 3 (cạnh x + y và x + 2: chạm nhóm có nhân tử chung y, rồi dang-thuc tô hai nhóm).
+% Trạm 2: \hinhmau{phan-loai} nhận dạng hằng đẳng thức trước khi dùng.
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b9) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
 % Mã bài: k8-b9 · phan: dai-so
@@ -15,9 +17,8 @@
 \muctieu{Tìm nhân tử chung lớn nhất của các hạng tử rồi đặt ra ngoài.}
 \yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
 \cherry{Chào \ten!}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=6x^2 + 9x = 3x·2x + 3x·3; dong2=6x^2 + 9x = 3x(2x+3); mui1=nhân tử chung 3x}}
-\trangthai{dong=1; to=1p1:cam,1p2:cam}
-\thaotac{Đặt 3x ra ngoài}{dong=2; to=2p1:luc}{Tổng thành tích rồi!}
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=3x; ngang=2x,3; thao=xem}}
+\lamhinh{Xem hai ô chung cạnh $3x$!}{Tổng thành tích rồi!}{Bấm Tiếp.}
 \quytac{Đặt nhân tử chung}{\[AB+AC=A(B+C)\] Nhân tử chung lớn nhất: hệ số là ƯCLN của các hệ số (nguyên); phần biến gồm các biến chung của mọi hạng tử, mỗi biến lấy số mũ nhỏ nhất.}
 \luuy{Hạng tử trùng nhân tử chung thì còn $1$: \[x^2+x=x(x+1)\]}
 \begin{thu}{Đặt nhân tử chung lớn nhất: $4x^2-8x$}
@@ -74,6 +75,13 @@ Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
 \begin{tram}{Dùng hằng đẳng thức}
 \muctieu{Nhận ra dạng hằng đẳng thức để viết đa thức thành tích.}
 \yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\hinhrieng{\hinhmau{phan-loai}{o=$A^2-B^2$: x^2-9, 4y^2-1; o=$(A+B)^2$: x^2+6x+9; o=$(A-B)^2$: 1-2a+a^2; o=$A^3+B^3$: y^3+8}}
+\lamhinh{Kéo mỗi thẻ vào đúng dạng!}{Chuẩn!}{Đếm số hạng, nhìn dấu.}
+\nhac{4y^2-1}{Hai số hạng, dấu trừ: dạng nào?}
+\nhac{x^2-9}{Hai số hạng, dấu trừ: dạng nào?}
+\nhac{1-2a+a^2}{Hạng tử giữa mang dấu gì?}
+\nhac{x^2+6x+9}{Hạng tử giữa mang dấu gì?}
+\nhac{y^3+8}{$8$ là lập phương của số nào?}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=25x^2 - 1 = (5x)^2 - 1^2; dong2=25x^2 - 1 = (5x−1)(5x+1); mui1=A = 5x, B = 1}}
 \trangthai{dong=1}
 \chamhinh{Chạm $A^2$!}{1p1}{Chuẩn! $A$ là $5x$.}{Bình phương của biểu thức có $x$!}
@@ -139,6 +147,10 @@ Với mọi $x$, mỗi khẳng định sau đúng hay sai?
 \begin{tram}{Nhóm hạng tử}
 \muctieu{Nhóm hợp lí để xuất hiện nhân tử chung.}
 \yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x,y; ngang=x,2; thao=chon; dung=xy,2y}}
+\lamhinh{Chạm nhóm có nhân tử chung $y$!}{Chuẩn! $xy+2y=y(x+2)$.}{Ô nào có cạnh $y$?}
+\nhac{x^2}{Ô này có $y$ không?}
+\nhac{2x}{Ô này có $y$ không?}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=x^2 + 2x + xy + 2y = x(x+2) + y(x+2); dong2=x^2 + 2x + xy + 2y = (x+2)(x+y); mui1=nhân tử chung x + 2}}
 \trangthai{dong=1; to=1t1:cam,1t2:cam,1t3:lam,1t4:lam,1p1:cam,1p2:lam}
 \thaotac{Đặt x + 2 ra ngoài}{dong=2; to=2p1:luc}{Thành tích rồi!}

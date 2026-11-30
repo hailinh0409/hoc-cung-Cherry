@@ -2,8 +2,9 @@
 % Toán 8 · Bài 6 (KNTT): Hiệu hai bình phương. Bình phương của một tổng hay một hiệu.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 5 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
 % Hình: đẳng thức \hinhmau{dang-thuc}: trạm 1 (thay số kiểm tra hai vế), trạm 2 (A^2 − B^2),
-% trạm 3 (chạm hạng tử 2AB), trạm 4 (nhận ra 2AB), trạm 5 (tính nhanh 21·19).
-% Còn chờ: hình mẫu "hình vuông ghép" (minh họa (a+b)^2 bằng diện tích) cho trạm 3.
+% trạm 4 (nhận ra 2AB), trạm 5 (tính nhanh 21·19).
+% Hình diện tích \hinhmau{dien-tich}: trạm 2 kieu=hieu-binh-phuong (x^2 − 4 = (x+2)(x−2), xem từng bước);
+% trạm 3 kieu=binh-phuong (cạnh x + 3, chạm hai ô 3x tạo nên 2ab) thay cho dang-thuc chạm 2AB.
 % Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (bản published "Hiệu hai bình phương…") khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
 % Mã bài: k8-b6 · phan: dai-so
@@ -69,6 +70,8 @@ Thay $x={{x0}}$ vào hai vế của $(x+1)^2=x^2+1$. Vế trái lớn hơn vế 
 \begin{tram}{Khai triển hiệu hai bình phương}
 \muctieu{Dùng $a^2-b^2=(a-b)(a+b)$.}
 \yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dien-tich}{kieu=hieu-binh-phuong; a=x; b=2}}
+\lamhinh{Cắt rồi ghép lại!}{Thấy chưa: $x^2-4=(x+2)(x-2)$.}{Bấm Tiếp.}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=9x^2 - 4 = (3x)^2 - 2^2; dong2=9x^2 - 4 = (3x−2)(3x+2); mui1=A = 3x, B = 2}}
 \trangthai{dong=1}
 \chamhinh{Chạm $A^2$!}{1p1}{Chuẩn! $A$ là $3x$.}{Bình phương của biểu thức có $x$!}
@@ -127,12 +130,10 @@ Cho $A=x^2-{{a*a}}$. Mỗi khẳng định sau đúng hay sai?
 \begin{tram}{Khai triển bình phương của một tổng, một hiệu}
 \muctieu{Khai triển $(a\pm b)^2$, nhớ hạng tử $2ab$.}
 \yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=(x+3)^2 = x^2 + 2·x·3 + 3^2; dong2=(x+3)^2 = x^2 + 6x + 9; mui1=tính 2·x·3 và 3^2}}
-\trangthai{dong=1}
-\chamhinh{Chạm hạng tử $2AB$!}{1p2}{Chuẩn! $2\cdot x\cdot 3$ là $6x$.}{Hạng tử có cả $x$ và $3$!}
-\nhac{1p1}{Đó là $A^2$!}
-\nhac{1p3}{Đó là $B^2$!}
-\saukhitra{dong=2; to=1p2:cam,2p2:cam}
+\hinhrieng{\hinhmau{dien-tich}{kieu=binh-phuong; a=x; b=3; thao=chon; dung=ab}}
+\lamhinh{Chạm các ô tạo nên $2ab$!}{Chuẩn! $2\cdot 3x=6x$.}{Ô nào có một cạnh $x$, một cạnh $3$?}
+\nhac{x^2}{Đó là $a^2$!}
+\nhac{9}{Đó là $b^2$!}
 \congthuc{Bình phương của tổng, hiệu}{\[(A+B)^2=A^2+2AB+B^2\] \[(A-B)^2=A^2-2AB+B^2\]}
 \luuy{Đừng quên $2AB$: \[(A+B)^2\ne A^2+B^2\]}
 \begin{thu}{$(x-4)^2=\ldots$}
