@@ -1518,12 +1518,14 @@ function lessonBoundary(token, error, warn, chat = false, locate = () => {}) {
     const [a] = cmd.args;
     const { name } = cmd;
     if (['tikzpicture', 'hinhbuoc', 'hinhmau'].includes(name)) {
+      if (boundary.fig) error('Khối ' + token.name + ' chỉ giữ một hình, hình trước bị mất');
       boundary.fig = lessonFigureToken(cmd, error, chat);
       continue;
     }
     if (!lessonArgs(cmd, error)) continue;
     if (chat && !cmd.env) chatLessonMath(cmd, warn);
     if (name === 'cherry' || name === 'loidan') {
+      if (boundary.cherry) error('Khối ' + token.name + ' chỉ giữ một \\cherry, lời trước bị mất ("' + boundary.cherry.slice(0, 40) + '")');
       boundary.cherry = a;
       if ([...a].length > 120) warn('\\cherry dài hơn 120 kí tự');
     } else if (opening && (name === 'cauhoi' || name === 'nutbuoc')) boundary[name] = a;
@@ -1596,6 +1598,12 @@ function chatLessonMath(cmd, warn) {
   } else args.forEach(text => chatMath(text, warn));
 }
 
+// \cherry / \hinhrieng chỉ gắn vào lệnh màn kế tiếp; đứng cuối phần (trước \phan hoặc cuối bài) thì bị bỏ.
+function lessonDangling(pending, error) {
+  if (pending.cherry !== undefined) error('\\cherry cuối phần không gắn vào màn nào, sẽ không hiện ("' + pending.cherry.slice(0, 40) + '")');
+  if (pending.fig) error('\\hinhrieng cuối phần không gắn vào màn nào, sẽ không hiện');
+}
+
 function parseLesson(body, errors, warnings, chatLine = 0) {
   const chat = Boolean(chatLine);
   const tokens = lessonTokens(body, chat);
@@ -1647,6 +1655,7 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       continue;
     }
     if (name === 'phan') {
+      lessonDangling(pending, error);
       if (!lessonArgs(cmd, error)) continue;
       part = lessonPart(a, b);
       lesson.parts.push(part);
@@ -1662,13 +1671,19 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
     if (!lessonArgs(cmd, error)) continue;
     if (chat && !cmd.env) chatLessonMath(cmd, warn);
     if (name === 'cherry' || name === 'loidan') {
+      // mỗi màn giữ một lời Cherry: lời thứ hai trước cùng một lệnh màn sẽ đè mất lời trước
+      if (pending.cherry !== undefined) error('Hai \\cherry liền nhau, lời trước bị mất ("' + pending.cherry.slice(0, 40) + '"): gộp lại hoặc đặt một lệnh màn ở giữa');
       pending.cherry = a;
       if ([...a].length > 120) warn('\\cherry dài hơn 120 kí tự');
       continue;
     }
     if (name === 'nhaclai') { part.recap = a; continue; }
     if (name === 'hinhchung') { part.fig = lessonFigure(a, error, chat); continue; }
-    if (name === 'hinhrieng') { pending.fig = lessonFigure(a, error, chat); continue; }
+    if (name === 'hinhrieng') {
+      if (pending.fig) error('Hai \\hinhrieng liền nhau, hình trước bị mất: đặt một lệnh màn ở giữa');
+      pending.fig = lessonFigure(a, error, chat);
+      continue;
+    }
     if (name === 'trangthai') { pending.state = stateFor(a); continue; }
     if (name === 'theobuoc') { stepStates = cmd.args; continue; }
     if (name === 'saukhitra' && chat) {
@@ -1775,12 +1790,16 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       error('\\' + name + ' không phải lệnh màn hoặc lệnh gắn');
       continue;
     }
+    if (screen.sum && (pending.cherry !== undefined || pending.fig)) {
+      error((pending.cherry !== undefined ? '\\cherry' : '\\hinhrieng') + ' đứng ngay trước \\tomtat sẽ không hiện trong chat: chuyển xuống sau \\tomtat');
+    }
     previous = { ...pending, ...screen };
     part.screens.push(previous);
     screenLocations.set(previous, cmd.start);
     pending = {};
   }
   if (stepStates) error('\\theobuoc phải đứng ngay trước \\vidu');
+  lessonDangling(pending, error);
   locate(0);
   if (chat && !lesson.parts.length) error('Cần ít nhất một \\phan');
   if (chat && !/\\ten\b/.test(body)) warn('Bài chưa dùng \\ten để gọi tên học sinh');

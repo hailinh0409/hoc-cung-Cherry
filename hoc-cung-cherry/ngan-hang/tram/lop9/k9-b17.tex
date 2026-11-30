@@ -4,6 +4,9 @@
 % Hình: \hinhmau{hinh-hoc}, tọa độ tính đúng:
 %   trạm 1: (O;2,5) và (O';2√2) với O'(3.5,0), hai giao điểm A(1.5,2), B(1.5,−2) (OA = 2,5; O'A = √8);
 %           C(−2.5,0) chỉ thuộc (O), D(6.3284,0) chỉ thuộc (O'). Chạm các điểm chung.
+%           Hình xem (thêm 30/11/2026): tiếp xúc ngoài (O;2),(O';1,5), O'(3.5,0), T(2,0): d = 3,5 = R + r;
+%           tiếp xúc trong (O;3),(O';1,5), O'(1.5,0), T(3,0): d = 1,5 = R − r;
+%           ở ngoài nhau (O;2),(O';1,5), O'(5,0): d = 5 > 3,5; đựng nhau (O;3),(O';1), O'(1.2,0): d = 1,2 < 2.
 %   trạm 3: tiếp xúc ngoài (O;2), (O';1,5), O'(3.5,0), tiếp điểm T(2,0): chạm tiếp điểm;
 %           tiếp xúc trong (O;3), (O';1,5), O'(1.5,0), tiếp điểm T(3,0): hình xem.
 %   trạm 2: \hinhmau{phan-loai} xếp hệ thức giữa d, R, r vào ô số điểm chung.
@@ -24,7 +27,27 @@
 \nhac{D}{$D$ chỉ nằm trên $(O')$!}
 \nhac{O}{Đó là tâm $O$!}
 \nhac{O'}{Đó là tâm $O'$!}
+\cherry{Vì sao cắt nhau thì $R-r<d<R+r$?}
+\luuy{Hai đường tròn cắt nhau tại $A$ thì $O$, $A$, $O'$ không thẳng hàng: tam giác $OAO'$ có $OO'=d$, hai cạnh kia là hai bán kính. Theo bất đẳng thức tam giác, $d$ nhỏ hơn tổng và lớn hơn hiệu hai bán kính: với $R>r$ thì $R-r<d<R+r$.}
+\cherry{Tiếp xúc ngoài: $d=R+r$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(3.5,0),T(2,0); tron=O,2; tron=O',1.5; doan=OO'}}
+\begin{thu}{$R=5$, $r=2$, $d=7$. Hai đường tròn?}
+\dung{Tiếp xúc ngoài}{$7=5+2$.}
+\sai{Cắt nhau}{$d$ có nhỏ hơn $R+r$ không?}
+\sai{Ở ngoài nhau}{$d$ có lớn hơn $R+r$ không?}
+\end{thu}
+\cherry{Tiếp xúc trong: $d=R-r$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(1.5,0),T(3,0); tron=O,3; tron=O',1.5; doan=OO'}}
 \tinhchat{Hai đường tròn cắt nhau, tiếp xúc nhau}{Cho $(O;R)$, $(O';r)$ với $R>r$, $d=OO'$. \\ Cắt nhau (hai điểm chung) $\Leftrightarrow R-r<d<R+r$. \\ Tiếp xúc ngoài (một điểm chung) $\Leftrightarrow d=R+r$. \\ Tiếp xúc trong (một điểm chung) $\Leftrightarrow d=R-r$.}
+\cherry{Ở ngoài nhau: $d>R+r$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(5,0); tron=O,2; tron=O',1.5; doan=OO'}}
+\begin{thu}{$R=3$, $r=1$, $d=6$. Hai đường tròn?}
+\dung{Ở ngoài nhau}{$6>3+1$.}
+\sai{Tiếp xúc ngoài}{$d$ có bằng $R+r$ không?}
+\sai{Cắt nhau}{So sánh $d$ với $R+r$.}
+\end{thu}
+\cherry{Đựng nhau: $d<R-r$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),O'(1.2,0); tron=O,3; tron=O',1; doan=OO'}}
 \tinhchat{Hai đường tròn không giao nhau}{Cho $(O;R)$, $(O';r)$ với $R>r$, $d=OO'$. \\ Ở ngoài nhau (không có điểm chung) $\Leftrightarrow d>R+r$. \\ $(O)$ đựng $(O')$ (không có điểm chung) $\Leftrightarrow d<R-r$.}
 \tomtat{Cho hai đường tròn $(O;R)$ và $(O';r)$ với $R>r$, $d=OO'$. Hai đường tròn cắt nhau (có hai điểm chung) khi và chỉ khi $R-r<d<R+r$. Hai đường tròn tiếp xúc ngoài (có một điểm chung) khi và chỉ khi $d=R+r$; tiếp xúc trong (có một điểm chung) khi và chỉ khi $d=R-r$. Hai đường tròn ở ngoài nhau (không có điểm chung) khi và chỉ khi $d>R+r$; đường tròn $(O)$ đựng đường tròn $(O')$ (không có điểm chung) khi và chỉ khi $d<R-r$.}
 \begin{thu}{$R=5$, $r=3$, $d=6$. Hai đường tròn?}

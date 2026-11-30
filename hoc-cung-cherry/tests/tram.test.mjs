@@ -185,3 +185,20 @@ test('trạm: \\tomtat chỉ hiện ở trang Tóm tắt', () => {
   assert.equal(sc.sum, true);
   assert.equal(sc.body, 'Câu tóm tắt đầy đủ.');
 });
+
+test('trạm: báo lỗi khi lời Cherry hoặc hình bị mất âm thầm', () => {
+  const thu = '\\begin{thu}{Hỏi?}\n\\dung{A}{Vì A}\n\\sai{B}{Không phải B}\n\\end{thu}';
+  const hinh = '\\hinhrieng{\\hinhmau{tia-so}{}}\n';
+  const msgs = body => bank(tram(body + '\n' + exQ(1) + '\n' + exQ(2))).errors.map(e => e.msg).join(' | ');
+  // hai \cherry liền nhau: câu đầu bị đè
+  assert.match(msgs('\\cherry{Chào \\ten!}\n\\cherry{Thử nhé.}\n' + thu), /Hai \\cherry liền nhau.*Chào/);
+  // hai \hinhrieng liền nhau: hình đầu bị đè
+  assert.match(msgs(hinh + hinh + '\\cherry{Chào \\ten!}\n' + thu), /Hai \\hinhrieng liền nhau/);
+  // \cherry hoặc \hinhrieng trước \tomtat: gắn vào màn không hiện trong chat
+  assert.match(msgs('\\cherry{Chào \\ten!}\n' + thu + '\n\\cherry{Nhớ nhé.}\n\\tomtat{Tóm tắt.}'), /\\cherry đứng ngay trước \\tomtat/);
+  assert.match(msgs('\\cherry{Chào \\ten!}\n' + thu + '\n' + hinh + '\\tomtat{Tóm tắt.}'), /\\hinhrieng đứng ngay trước \\tomtat/);
+  // \cherry cuối phần không có màn nào để gắn
+  assert.match(msgs('\\cherry{Chào \\ten!}\n' + thu + '\n\\cherry{Hết rồi.}'), /\\cherry cuối phần/);
+  // mỗi màn một lời, \cherry đặt sau \tomtat: không báo
+  assert.doesNotMatch(msgs('\\cherry{Chào \\ten!}\n' + thu + '\n\\tomtat{Tóm tắt.}\n\\cherry{Thêm câu.}\n' + thu), /liền nhau|tomtat|cuối phần/);
+});
