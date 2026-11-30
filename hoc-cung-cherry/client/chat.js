@@ -2,11 +2,16 @@ import { parseHinhBuoc } from '../lib/latex.js';
 import { can, catTuyen, dangThuc } from './hinhmau.js';
 import { tapHop, tapHopPick, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
 import { tiaSo, tiaSoPick, tiaSoFinish } from './tiaso.js';
+import { tinhBuoc, tinhBuocPick, tinhBuocCan, tinhBuocCheck, tinhBuocFinish } from './tinhbuoc.js';
+import { luyThua, luyThuaPick, luyThuaCan, luyThuaCheck, luyThuaFinish } from './luythua.js';
 
-// Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua
+// Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
+// Hình có check: chạm chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi can() đúng, bấm mới chấm (check).
 const KEO_THA = {
   'tap-hop': { draw: tapHop, pick: tapHopPick, finish: tapHopFinish, keo: 'Kéo vào đúng vòng nhé!' },
   'tia-so': { draw: tiaSo, pick: tiaSoPick, finish: tiaSoFinish, keo: 'Kéo số đến đúng vạch nhé!' },
+  'tinh-buoc': { draw: tinhBuoc, pick: tinhBuocPick, can: tinhBuocCan, check: tinhBuocCheck, finish: tinhBuocFinish, hint: 'Chạm phép làm trước' },
+  'luy-thua': { draw: luyThua, pick: luyThuaPick, can: luyThuaCan, check: luyThuaCheck, finish: luyThuaFinish, hint: 'Chạm trên hình' },
 };
 
 // Cherry là bạn gái (thầy nhắc 29/11): khung tròn lùi ra để thấy tóc dài hai bên
@@ -630,7 +635,7 @@ export function renderChatLesson(root, topic, options = {}) {
     const endsPart = screens[visits.length]?.type === 'recap';
     const saoHint = { ex: 'Chọn một đáp án', extf: 'Chọn Đ hoặc S mỗi ý', exfb: 'Nhập đáp số' };
     next.textContent = busy ? 'Cherry đang soạn…' : check ? 'Kiểm tra' :
-      !enabled ? (sc.type === 'sao' ? saoHint[sc.q.type] : hints[sc.type] || 'Khám phá hình') :
+      !enabled ? (sc.type === 'sao' ? saoHint[sc.q.type] : (sc.type === 'mau' && KEO_THA[sc.figure?.mau?.name]?.hint) || hints[sc.type] || 'Khám phá hình') :
       sc.type === 'closing' ? (state.result?.label || options.finishLabel || (options.finish ? 'Vào làm bài' : 'Xong bài')) :
       sc.type === 'recap' && !state.recap ? 'Tớ hiểu rồi' : endsPart ? 'Xong phần ' + sc.p : 'Tiếp tục';
     const completion = complete ? 100 : Math.round((visits.length - 1 + Number(enabled)) / screens.length * 100);
@@ -758,6 +763,12 @@ export function renderChatLesson(root, topic, options = {}) {
     const sc = activeScreen(), state = visits.at(-1);
     if (sc.type !== 'mau' || state.final) return;
     const p = sc.figure.mau.params, kind0 = KEO_THA[sc.figure.mau.name];
+    if (kind0.check) {
+      // chỉ chọn (đổi được); nút dưới thành "Kiểm tra" (mauCheck). Bung lũy thừa thì xong luôn, không chấm.
+      kind0.pick(p, state, index);
+      if (state.correct) delete state.msg;
+      return refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : `.th-tok[data-tok="${index}"]|.th-tok.live` });
+    }
     const before = state.th?.placed.length || 0;
     const said = kind0.pick(p, state, index, where, tap);
     if ((state.th?.placed.length || 0) > before) delete state.msg; // đặt đúng thì bỏ lời nhắc cũ
@@ -769,6 +780,18 @@ export function renderChatLesson(root, topic, options = {}) {
     refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : '.th-tok.live' });
     if (kind === 'sai' || kind === 'trung') {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${index}"]`);
+      if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
+    }
+  }
+  // Bấm Kiểm tra trên hình mẫu có check (tinh-buoc, luy-thua): chấm thẻ đã chọn, sai thì nhắc theo \nhac hoặc gợi ý chung
+  function mauCheck(sc, state) {
+    const p = sc.figure.mau.params, kind0 = KEO_THA[sc.figure.mau.name];
+    const said = kind0.check(p, state), [kind, key] = said.split(':');
+    state.msg = kind === 'sai' ? (sc.mau.nhac[key] || sc.mau.hint) : undefined;
+    if (!state.msg) delete state.msg;
+    refresh({ scrollToEnd: true, focus: state.correct || kind === 'sai' ? '[data-none]' : '.th-tok.live' });
+    if (kind === 'sai') {
+      const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${state.th?.bad}"]`);
       if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
     }
   }
@@ -829,6 +852,10 @@ export function renderChatLesson(root, topic, options = {}) {
       const ok = q.type === 'ex' ? st.sel !== undefined :
         q.type === 'extf' ? q.items.every((_, i) => tf[i] !== undefined) : !!st.typed;
       return ok ? () => saoAct(sc, state, q.type === 'exfb' ? [p + 'key', 'OK'] : [p + 'check']) : null;
+    }
+    if (sc.type === 'mau') {
+      const kind0 = KEO_THA[sc.figure?.mau?.name];
+      return kind0?.check && kind0.can(sc.figure.mau.params, state) ? () => mauCheck(sc, state) : null;
     }
     const index = sc.calc ? state.steps || 0 : 0;
     const quiz = sc.calc ? sc.calc.items[index] : sc.quiz;

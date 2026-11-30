@@ -131,7 +131,7 @@ Vẽ theo hàm `figScale` trong `ban-thu-dai-so.html`.
 
 | Tham số | Ý nghĩa |
 |---|---|
-| `dong1` … `dong4` | Một đẳng thức. Số hạng cách nhau bằng dấu cách; dấu `+`, `-` dính vào số hạng sau. App hiện `-` thành `−`, `2/3` thành phân số, chữ cái một kí tự in nghiêng. |
+| `dong1` … `dong4` | Một đẳng thức. Số hạng cách nhau bằng dấu cách; dấu `+`, `-` dính vào số hạng sau. App hiện `-` thành `−`, `2/3` thành phân số, chữ cái Latin in nghiêng. Số mũ viết `^`: `3x^2y`, `-x^3`, `x^{10}` (sau `^` lấy `{…}`, cả dãy chữ số, hoặc một chữ cái), hiện thành chữ nhỏ nâng lên. |
 | `mui1` … `mui3` | Chữ cạnh mũi tên từ dòng k xuống dòng k+1. |
 
 Trạng thái:

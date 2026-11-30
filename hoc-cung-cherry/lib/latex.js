@@ -20,6 +20,7 @@
 //     \an{2,3} ẩn mệnh đề, \anly{3} ẩn căn cứ, \nhieu{mệnh đề sai}{vì sao}, \nhieuly{căn cứ sai}{vì sao} \end{exsd}
 
 import { instantiate } from './params.js';
+import { btCheck } from './bieu-thuc.js';
 
 export const QTYPES = 'ex|extf|exfb|exmatch|extl|exsx|exsd';
 const ENV = new RegExp('\\\\begin\\{(' + QTYPES + ')\\}([\\s\\S]*?)\\\\end\\{\\1\\}', 'g');
@@ -639,6 +640,91 @@ function tiaSoFields(source, error) {
   } else error('Hình tia-so cần thao=dat hoặc chon');
   return p;
 }
+// Hình mẫu tính từng bước (client/tinhbuoc.js): \hinhmau{tinh-buoc}{bt=12+3*(8-2)^2}
+const TINHBUOC_NHAC = ['ngoac', 'mu', 'nhan', 'trai'];
+function tinhBuocFields(source, error) {
+  const p = {};
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*(.*)$/.exec(field) || [];
+    if (key === 'bt') p.bt = value.trim();
+    else error(key ? 'Hình tinh-buoc không có tham số ' + key + ' (chỉ có bt=)' : 'Tham số hình tinh-buoc không hợp lệ: ' + field);
+  }
+  if (!p.bt) { error('Hình tinh-buoc cần bt= biểu thức số, vd bt=12+3*(8-2)^2'); p.bt = '1+1'; return p; }
+  try { btCheck(p.bt); } catch (e) { error('Hình tinh-buoc: ' + e.message); p.bt = '1+1'; }
+  return p;
+}
+// Hình mẫu lũy thừa (client/luythua.js): \hinhmau{luy-thua}{co=2; mu=5} · {co=a; mu=4; thao=gop} · {co=3; mu=3,2; thao=nhan} · {co=x; mu=5,2; thao=chia}
+const LUYTHUA_THAO = new Set(['bung', 'gop', 'nhan', 'chia']);
+const LUYTHUA_CO = /^(?:[a-zA-Z]|-?\d+(?:[.,]\d+)?|-?\d+\/\d+|-?\\[dt]?frac\{\d+\}\{\d+\})$/;
+function luyThuaFields(source, error) {
+  const p = {};
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*(.*)$/.exec(field) || [];
+    if (!key) { error('Tham số hình luy-thua không hợp lệ: ' + field); continue; }
+    const v = value.trim();
+    if (key === 'co') p.co = v.replace(/−/g, '-').replace(/^\((.*)\)$/, '$1');
+    else if (key === 'thao') p.thao = v;
+    else if (key === 'mu' || key === 'chon') p[key] = v.split(',').map(x => x.trim()).filter(Boolean);
+    else error('Hình luy-thua không có tham số ' + key + ' (có co=, mu=, thao=, chon=)');
+  }
+  if (!p.co || !LUYTHUA_CO.test(p.co)) {
+    error('Hình luy-thua cần co= cơ số: số (2, -3, 0,5), chữ (a, x) hoặc phân số (1/2)');
+    p.co = 'a';
+  }
+  let mu = (p.mu || []).map(x => /^\d+$/.test(x) ? +x : NaN);
+  if (!mu.length || mu.length > 2 || mu.some(x => !(x >= 1))) {
+    error('Hình luy-thua cần mu= một số mũ (mu=5) hoặc hai số mũ (mu=3,2), là số tự nhiên khác 0');
+    mu = [2];
+  }
+  if (!p.thao) p.thao = mu.length === 2 ? '' : 'bung';
+  if (!LUYTHUA_THAO.has(p.thao)) {
+    error('Hình luy-thua cần thao=bung, gop (một số mũ) hoặc nhan, chia (hai số mũ)');
+    p.thao = mu.length === 2 ? 'nhan' : 'bung';
+  }
+  const two = p.thao === 'nhan' || p.thao === 'chia';
+  if (two !== (mu.length === 2)) {
+    error(two ? 'Hình luy-thua thao=' + p.thao + ' cần hai số mũ, vd mu=3,2' : 'Hình luy-thua thao=' + p.thao + ' cần một số mũ, vd mu=5');
+    mu = two ? [Math.max(mu[0], 2), 1] : mu.slice(0, 1);
+  }
+  const [m, n] = mu;
+  if (p.thao === 'bung' && m > 10) error('Hình luy-thua thao=bung: số mũ tối đa 10');
+  if (p.thao === 'gop' && (m < 2 || m > 10)) error('Hình luy-thua thao=gop: số thừa số từ 2 đến 10');
+  if (p.thao === 'nhan' && m + n > 12) error('Hình luy-thua thao=nhan: tổng hai số mũ tối đa 12');
+  if (p.thao === 'chia') {
+    if (m > 12) error('Hình luy-thua thao=chia: số mũ tối đa 12');
+    if (n > m) error('Hình luy-thua thao=chia cần số mũ thứ nhất không nhỏ hơn số mũ thứ hai');
+    if (/^-?0+(?:[.,]0+)?$|^-?0+\//.test(p.co)) error('Hình luy-thua thao=chia: cơ số phải khác 0');
+  }
+  p.mu = mu;
+  if (p.thao === 'bung') {
+    if (p.chon) error('Hình luy-thua thao=bung không có chon= (chỉ chạm để bung)');
+    delete p.chon;
+    return p;
+  }
+  const dap = p.thao === 'gop' ? m : p.thao === 'nhan' ? m + n : m - n;
+  p.dap = String(dap);
+  if (p.chon) {
+    if (p.chon.length < 2 || p.chon.length > 4 || p.chon.some(x => !/^\d+$/.test(x)) || new Set(p.chon).size < p.chon.length) {
+      error('Hình luy-thua: chon= cần 2–4 số mũ tự nhiên khác nhau');
+    } else if (!p.chon.includes(p.dap)) error('Hình luy-thua: chon= phải có số mũ đúng ' + p.dap);
+  } else {
+    const set = new Set([dap]);
+    const add = x => { if (Number.isInteger(x) && x >= 0 && set.size < 3) set.add(x); };
+    if (p.thao === 'gop') { add(m - 1); add(m + 1); }
+    if (p.thao === 'nhan') { add(m * n); add(Math.abs(m - n)); }
+    if (p.thao === 'chia') { add(m + n); add(m % n === 0 ? m / n : m * n); }
+    for (let d = 1; set.size < 3; d++) { add(dap + d); add(dap - d); }
+    p.chon = [...set].sort((a, b) => a - b).map(String);
+  }
+  return p;
+}
+// Khóa của \nhac theo hình: thẻ (tap-hop, tia-so), lí do (tinh-buoc), số mũ để chọn (luy-thua)
+function mauNhacKeys(mau) {
+  if (mau?.name === 'tinh-buoc') return TINHBUOC_NHAC;
+  if (mau?.name === 'luy-thua') return mau.params.chon || [];
+  return mau?.params?.the || [];
+}
+const MAU_LAMHINH = ['tap-hop', 'tia-so', 'tinh-buoc', 'luy-thua'];
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
 const LESSON_RECAP = new Set(['dinhnghia', 'quytac', 'congthuc', 'dinhly', 'tinhchat']);
@@ -811,6 +897,8 @@ function lessonFigureToken(token, error, chat) {
     }
     if (chat && name === 'tap-hop') return { kind: 'mau', src: token.raw, mau: { name, params: tapHopFields(source, error) } };
     if (chat && name === 'tia-so') return { kind: 'mau', src: token.raw, mau: { name, params: tiaSoFields(source, error) } };
+    if (chat && name === 'tinh-buoc') return { kind: 'mau', src: token.raw, mau: { name, params: tinhBuocFields(source, error) } };
+    if (chat && name === 'luy-thua') return { kind: 'mau', src: token.raw, mau: { name, params: luyThuaFields(source, error) } };
     if (name !== 'cat-tuyen') {
       error('Chưa có hình mẫu ' + name);
       return null;
@@ -1073,9 +1161,12 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       continue;
     }
     if (name === 'nhac' && previous?.type === 'mau' && ['lamhinh', 'nhac'].includes(preceding)) {
-      // lời nhắc riêng cho một thẻ sai của hình tap-hop
-      if (!figureFor(previous)?.mau?.params?.the?.includes(a)) error('\\nhac: thẻ ' + a + ' không có trong hình');
-      else previous.mau.nhac[a] = b;
+      // lời nhắc riêng cho một thẻ sai (tap-hop, tia-so), một lí do sai (tinh-buoc), một số mũ chọn sai (luy-thua)
+      const mau = figureFor(previous)?.mau, keys = mauNhacKeys(mau);
+      if (keys.includes(a)) previous.mau.nhac[a] = b;
+      else if (mau?.name === 'tinh-buoc') error('\\nhac của hình tinh-buoc nhận lí do ngoac, mu, nhan, trai (không có ' + a + ')');
+      else if (mau?.name === 'luy-thua') error(keys.length ? '\\nhac của hình luy-thua nhận số mũ để chọn ' + keys.join(', ') + ' (không có ' + a + ')' : '\\nhac: hình luy-thua thao=bung không có chạm sai');
+      else error('\\nhac: thẻ ' + a + ' không có trong hình');
       continue;
     }
     if (name === 'nhac') {
@@ -1119,8 +1210,8 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       if (!(chat && figureFor()?.mau?.name === 'dang-thuc') && !LESSON_ANGLE.test(b)) error('Khóa góc không hợp lệ: ' + b);
       screen = { type: 'tap', tap: { prompt: a, ans: b, ok: c, hint: d, nhac: {} } };
     } else if (name === 'lamhinh' && chat) {
-      // thao tác trên hình mẫu tap-hop, tia-so: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
-      if (!['tap-hop', 'tia-so'].includes(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} hoặc \\hinhmau{tia-so}{…} ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
+      // thao tác trên hình mẫu tap-hop, tia-so, tinh-buoc, luy-thua: \lamhinh{lệnh ngắn}{lời khen}{gợi ý chung}
+      if (!MAU_LAMHINH.includes(figureFor()?.mau?.name)) error('\\lamhinh cần hình \\hinhmau{tap-hop}{…} (hoặc tia-so, tinh-buoc, luy-thua) ngay trước (trong \\hinhrieng hoặc \\hinhchung)');
       screen = { type: 'mau', mau: { prompt: a, ok: b, hint: c, nhac: {} } };
     } else if (name === 'chamvung') {
       if (!LESSON_REGIONS.has(b)) error('Khóa vùng không hợp lệ: ' + b);
