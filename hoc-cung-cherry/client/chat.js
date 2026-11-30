@@ -8,6 +8,7 @@ import { trucSo, trucSoPick, trucSoReady, trucSoCheck, trucSoFinish } from './tr
 import { hangLop, hangLopPick, hangLopReady, hangLopCheck, hangLopFinish } from './hanglop.js';
 import { toaDo, toaDoPick, toaDoReady, toaDoCheck, toaDoFinish, toaDoAt, toaDoKey } from './toado.js';
 import { hinhHoc, hinhHocPick, hinhHocReady, hinhHocCheck, hinhHocFinish } from './hinhhoc.js';
+import { bieuDo, bieuDoPick, bieuDoReady, bieuDoCheck, bieuDoFinish, bieuDoAt, bieuDoKey } from './bieudo.js';
 import { tapNghiem, tapNghiemPick, tapNghiemCan, tapNghiemCheck, tapNghiemFinish } from './tapnghiem.js';
 import { cotDoc, cotDocPick, cotDocCan, cotDocCheck, cotDocFinish } from './cotdoc.js';
 import { phanLoai, phanLoaiPick, phanLoaiReady, phanLoaiCheck, phanLoaiFinish } from './phanloai.js';
@@ -28,6 +29,7 @@ const KEO_THA = {
   'dien-tich': { draw: dienTich, pick: dienTichPick, ready: dienTichReady, check: dienTichCheck, finish: dienTichFinish, keo: '', hint: 'Chạm trên hình' },
   'toa-do': { draw: toaDo, pick: toaDoPick, ready: toaDoReady, check: toaDoCheck, finish: toaDoFinish, at: toaDoAt, key: toaDoKey, keo: '' },
   'hinh-hoc': { draw: hinhHoc, pick: hinhHocPick, ready: hinhHocReady, check: hinhHocCheck, finish: hinhHocFinish, keo: '', hint: 'Chạm chọn trên hình' },
+  'bieu-do': { draw: bieuDo, pick: bieuDoPick, ready: bieuDoReady, check: bieuDoCheck, finish: bieuDoFinish, at: bieuDoAt, key: bieuDoKey, keo: '', hint: 'Chạm trên biểu đồ' },
   // nhóm D (30/11/2026): chọn rồi Kiểm tra như tinh-buoc (kiểu can)
   'tap-nghiem': { draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish, hint: 'Chọn trên hình' },
   'cot-doc': { draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish, hint: 'Chọn số để chia' },

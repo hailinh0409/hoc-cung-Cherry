@@ -3,9 +3,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const bundle = paths => paths.map(path => read(path).replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '')).join('\n');
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
-const parser = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/latex.js', 'lib/chat-source.js']);
-const renderer = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/latex.js', 'client/hinhmau.js', 'client/taphop.js', 'client/tiaso.js', 'client/tinhbuoc.js', 'client/luythua.js', 'client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/hinhhoc.js', 'client/tapnghiem.js', 'client/cotdoc.js', 'client/ctsvg.js', 'client/phanloai.js', 'client/dientich.js', 'client/chat.js']);
-const chatCss = read('client/chat.css') + read('client/hinh-so.css') + read('client/hinh-hoc.css');
+const parser = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js']);
+const renderer = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/bieudo.js', 'lib/latex.js', 'client/hinhmau.js', 'client/taphop.js', 'client/tiaso.js', 'client/tinhbuoc.js', 'client/luythua.js', 'client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/hinhhoc.js', 'client/tapnghiem.js', 'client/cotdoc.js', 'client/ctsvg.js', 'client/phanloai.js', 'client/dientich.js', 'client/bieudo.js', 'client/chat.js']);
+const chatCss = read('client/chat.css') + read('client/hinh-so.css') + read('client/hinh-hoc.css') + read('client/bieu-do.css');
 
 const frameHead = `<!doctype html><html lang="vi"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
