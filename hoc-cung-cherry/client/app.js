@@ -973,7 +973,7 @@ function redo(){show('redo');const ix=qIndex(),wr=nbList(ix),sv=Object.entries(P
   $('#redoBody').innerHTML=`<div class="phead" style="--c:#ff7a59;--d:#e85a3a"><b>Làm lại câu sai</b><span>Mỗi câu sai được thay bằng một câu khác cùng bài để em luyện cách làm, không phải nhớ đáp án. Làm đúng 1 lần là câu được gạch khỏi danh sách.${ACC&&!ACC.teacher&&P.rlock?` Thi đấu đang khóa đến khi còn không quá ${NB_UNLOCK} câu.`:''}</span></div>
    <div class="seg"><button data-tab="sai" class="${redoTab==='sai'?'on':''}">Câu sai (${wr.length})</button><button data-tab="luu" class="${redoTab==='luu'?'on':''}">Đã lưu (${sv.length})</button></div>
    ${redoTab==='sai'?(wr.length?`${ready?`<button class="btn big" id="rGo">Làm lại ${Math.min(10,ready)} câu</button>`:''}${wait?`<p class="tnote2">${wait} câu (bài đã hết câu mới) mở lại vào ngày mai.</p>`:''}<div class="tbox">${Object.entries(byT).map(([t,n])=>`<div class="row2"><span>${esc(t)}</span><b>${n} câu</b></div>`).join('')}</div>`
-      :`<div class="empty"><div style="width:90px;margin:0 auto">${owlSVG}</div><p>Chưa có câu sai nào cần làm lại. Giỏi lắm!</p></div>`)
+      :`<div class="empty"><div style="width:90px;margin:0 auto">${cherrySVG('khen')}</div><p>Chưa có câu sai nào cần làm lại. Giỏi lắm!</p></div>`)
     :(sv.length?sv.map(([id,s])=>`<button class="svcard" data-sv="${id}"><span class="tag tt">${s.td?'Thi đấu · ':''}${esc(s.title)}</span>${s.td?` ${s.ok?'✅':'❌'}${s.asked?' · đã hỏi thầy':''}`:''}<div class="stem clamp">${tex(s.q.stem)}</div><small>Lưu ${new Date(s.at).toLocaleDateString('vi-VN')}</small></button>`).join('')
       :`<div class="empty"><p>Chưa lưu câu nào. Khi làm bài, bấm nút ${bookmark(false)} để lưu câu cùng lời giải.</p></div>`)}`;
   typeset($('#redoBody'));
@@ -1267,7 +1267,7 @@ function tutorial(){const S=[['Chào em, mình là Cherry!','Mình sẽ đồng 
   ['Nhiệm vụ hôm nay','Mỗi ngày có 3 nhiệm vụ nhỏ. Xong cả 3 được mở rương, có khi còn được tặng đồ!'],
   ['Cửa hàng Cherry','Mọi XP em kiếm được dùng để mua mũ, kính, khung, nền và danh hiệu cho avatar. Có hàng trăm món để sưu tầm!'],
   ['Thi đấu và bảng tiến bộ','Thi đấu để leo bậc từ Đồng lên Thách Đấu. Bảng Tiến bộ tuần làm mới mỗi thứ Hai, ai chăm cũng có thể đứng đầu.']];let i=0;
-  const go=()=>{overlay(`<div style="width:110px;margin:0 auto">${owlSVG}</div><h2 style="font-size:28px">${S[i][0]}</h2><p>${S[i][1]}</p><div class="tdots">${S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="btn" id="tn">${i<S.length-1?'Tiếp':'Bắt đầu thôi!'}</button>${i<S.length-1?'<button class="btn alt" id="ts">Bỏ qua</button>':''}`);
+  const go=()=>{overlay(`<div style="width:110px;margin:0 auto">${cherrySVG('y-tuong')}</div><h2 style="font-size:28px">${S[i][0]}</h2><p>${S[i][1]}</p><div class="tdots">${S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="btn" id="tn">${i<S.length-1?'Tiếp':'Bắt đầu thôi!'}</button>${i<S.length-1?'<button class="btn alt" id="ts">Bỏ qua</button>':''}`);
     $('#tn').onclick=()=>{sfx.tap();if(++i<S.length)go();else end()};$('#ts')&&($('#ts').onclick=end)};
   const end=()=>{P.tut=1;save();syncMine();closeOvl()};go()}
 
@@ -1581,7 +1581,7 @@ function rankAnswered(q,ok,timeout){const lv=Math.min(3,q.level||0);let pts=0;
   $('#dock').innerHTML='';hud();checkAch();G.over=G.k>=G.qs.length;if(!G.timeUp)sfx.tap();
   setTimeout(()=>{if(G.mode!=='rank')return;G.over?finish():renderQ()},G.timeUp?0:300)}
 const rankLogOf=(q,ok,ans)=>{const {raw,...x}=q;return {q:x,ok:!!ok,part:!ok&&ans!=null&&G.frac>0&&G.frac<1,ans}};
-function revive(){overlay(`<div style="width:96px;margin:0 auto">${owlSVG}</div><h2>Hết tim rồi!</h2><p>Không sao, Cherry hồi lại 3 tim để em làm tiếp từ câu sau. Qua màn kiểu này được tối đa 1 sao.</p><button class="btn" id="rv1">Hồi 3 tim, làm tiếp</button><button class="btn alt" id="rv2">Chơi lại từ đầu</button><button class="btn alt" id="rv3">Về bản đồ</button>`);
+function revive(){overlay(`<div style="width:96px;margin:0 auto">${cherrySVG('dong-vien')}</div><h2>Hết tim rồi!</h2><p>Không sao, Cherry hồi lại 3 tim để em làm tiếp từ câu sau. Qua màn kiểu này được tối đa 1 sao.</p><button class="btn" id="rv1">Hồi 3 tim, làm tiếp</button><button class="btn alt" id="rv2">Chơi lại từ đầu</button><button class="btn alt" id="rv3">Về bản đồ</button>`);
   $('#rv1').onclick=()=>{closeOvl();G.hearts=3;G.revived=true;G.needRevive=false;hud();G.over?finish():renderQ()};$('#rv2').onclick=()=>{closeOvl();startLevel(G.i)};$('#rv3').onclick=()=>{closeOvl();journey()}}
 
 // Ghi kết quả một chặng/trạm (dùng chung cho màn câu hỏi và câu lấy sao trong chat của trạm). Trả về chuỗi ngày học (hoặc null).
