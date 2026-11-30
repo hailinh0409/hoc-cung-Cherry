@@ -26,6 +26,9 @@ const walk = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(f =>
 process.argv.slice(2).forEach(walk);
 for (const f of tex) {
   const s = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  // Bài tự luận của chặng cuối chương: dòng "% Mã tự luận: k9-c6"
+  const tl = s.match(/Mã tự luận:\s*(k(\d+)-c(\d+))/);
+  if (tl) { topics['tl-' + basename(f)] = { title: (s.match(/\\chude\{([^}]*)\}/) || [])[1] || tl[1], khoi: tl[2], phan: 'bai-mau', chuong: tl[1], text: s, trangthai: 'giao', thutu: 10, nguon: 'Đang soạn' }; continue; }
   const ma = (s.match(/Mã bài:\s*(k(\d+)-b(\d+))/) || basename(f).match(/(k(\d+)-b(\d+))/));
   if (!ma) { console.warn('Bỏ qua (không thấy mã bài): ' + f); continue; }
   for (const [k, t] of Object.entries(topics)) if (t.chuong === ma[1]) delete topics[k];

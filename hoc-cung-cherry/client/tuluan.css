@@ -88,3 +88,13 @@
 .tlbox .chest{flex:none}
 .tl-preview{height:min(660px,72vh);margin:8px 0;border:1px solid #ece3d1;border-radius:14px;overflow:hidden}
 .tl-nb{white-space:nowrap}
+/* Mức Xếp dòng: phần đã xếp (đánh số) ở trên, các dòng chưa xếp ở dưới */
+.tl-xep{display:grid;gap:10px}
+.tl-xep-ans{list-style:none;margin:0;padding:8px;border:2px dashed #d6c9ab;border-radius:16px;background:#fffdf7;display:grid;gap:8px;counter-reset:xep;min-height:64px}
+.tl-xep-ans li{display:flex;gap:8px;align-items:flex-start;counter-increment:xep}
+.tl-xep-ans li::before{content:counter(xep);flex:none;width:24px;height:24px;margin-top:14px;border-radius:50%;background:var(--tl-teal);color:#fff;font:800 13px/24px "Baloo 2",sans-serif;text-align:center}
+.tl-xep-ans li .tl-opt{flex:1}
+.tl-xep-ans li.tl-xep-empty{color:var(--tl-mute);font-size:14px;padding:12px 4px;counter-increment:none}.tl-xep-ans li.tl-xep-empty::before{display:none}
+.tl-xep-pool{display:grid;gap:9px}
+.tl-xep-line p{margin:0}
+.tl-opt.dim{opacity:.55}

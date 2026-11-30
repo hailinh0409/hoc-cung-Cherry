@@ -159,11 +159,95 @@ export function renderTuLuan(root, topic, options = {}) {
   $q('[data-big]').onclick = () => { const d = document.createElement('div'); d.className = 'tl-big'; d.innerHTML = `<button type="button" class="tl-close" aria-label="Đóng">×</button>${figOf(curFig)}`;
     d.querySelector('.tl-close').onclick = () => d.remove(); root.querySelector('.tl').appendChild(d); };
 
+  // ---- Mức 2 · Xếp dòng (docs/tu-luan/huong-dan-trinh-bay.md): các dòng trình bày của một câu bị xáo, học sinh chạm từng dòng
+  // theo thứ tự (chạm dòng đã xếp để trả lại), bấm Kiểm tra mới chấm. Các dòng liền nhau cùng kết thúc bằng lý do "(…)" trong
+  // một bước (vd. ba cặp cạnh bằng nhau sau "Xét …") đổi chỗ cho nhau vẫn đúng.
+  function askOrder(items, seed) {
+    return new Promise(res => {
+      const col = turn('c'), w = document.createElement('div'); w.className = 'tl-xep';
+      w.innerHTML = '<ol class="tl-xep-ans" aria-label="Lời giải cậu xếp"><li class="tl-xep-empty">Chạm dòng bên dưới theo đúng thứ tự</li></ol><div class="tl-xep-pool"></div>';
+      const ans = w.querySelector('.tl-xep-ans'), pool = w.querySelector('.tl-xep-pool');
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tl-go'; btn.textContent = 'Kiểm tra'; btn.disabled = true;
+      const placed = [];
+      const refresh = () => { ans.querySelector('.tl-xep-empty').hidden = placed.length > 0; btn.disabled = pool.querySelectorAll('.tl-opt').length > 0; };
+      tlShuffle(items, seed + Math.random()).forEach(({ x }) => {
+        const e = document.createElement('button'); e.type = 'button'; e.className = 'tl-opt tl-xep-line'; e.dataset.id = x.id; e.innerHTML = tlPara(x.text);
+        e.onclick = () => {
+          if (w.dataset.done) return; sfx.tap?.();
+          if (e.parentElement === pool) { const li = document.createElement('li'); li.appendChild(e); ans.appendChild(li); placed.push(x.id); }
+          else { const li = e.parentElement; pool.appendChild(e); li.remove(); placed.splice(placed.indexOf(x.id), 1); }
+          refresh(); scroll();
+        };
+        pool.appendChild(e);
+      });
+      col.appendChild(w); typeset(w); scroll(); foot.innerHTML = '';
+      btn.onclick = () => { if (root._tlRun !== run || btn.disabled) return; w.dataset.done = 1; foot.innerHTML = ''; res({ order: placed.slice(), w }); };
+      foot.appendChild(btn);
+    });
+  }
+  async function xepCau(cauTitle, steps) {
+    const items = []; let id = 0;
+    steps.forEach((s, k) => tlLines(s.body).forEach((text, j, all) => {
+      const why = /\([^()]*\)\s*[;.,]?\s*$/.test(text) && j > 0 && !/^(Do đó|Suy ra|Vậy|Nên|Khi đó|\$\\Rightarrow)/.test(text);
+      items.push({ id: id++, text, key: k + ':' + j, step: k, why });
+    }));
+    // các dòng "lý do (…)" liền nhau trong cùng bước dùng chung một khóa: đổi chỗ trong nhóm vẫn đúng
+    for (let i = 1; i < items.length; i++) if (items[i].why && items[i - 1].why && items[i].step === items[i - 1].step) items[i].key = items[i - 1].key;
+    if (items.length < 3) return null;
+    const keyOf = Object.fromEntries(items.map(x => [x.id, x.key]));
+    for (let a = 0; a < 2; a++) {
+      const r = await askOrder(items, cauTitle);
+      const bad = r.order.findIndex((idv, i) => keyOf[idv] !== items[i].key);
+      const lis = [...r.w.querySelectorAll('.tl-xep-ans li:not(.tl-xep-empty)')];
+      lis.forEach((li, i) => li.querySelector('.tl-opt')?.classList.add(bad < 0 || i < bad ? 'ok' : i === bad ? 'no' : 'dim'));
+      if (bad < 0) { sfx.ok?.(); setXP(a ? 2 : 5); await cherry(`✔ ${TL_PRAISE[(xp >> 1) % 4]} Lập luận đi đúng thứ tự.`, 'ok'); return a === 0; }
+      sfx.no?.();
+      await cherry(bad === 0 ? '✘ Dòng đầu chưa đúng. Lời giải mở đầu bằng gì: “Xét…”, “Gọi…” hay một điều đã biết?' : `✘ ${bad} dòng đầu đúng rồi. Dòng ${bad + 1} chưa đúng chỗ: dòng này cần những gì đã có ở trên?`, 'no');
+      if (a === 0) await cherry('Cậu xếp lại một lần nữa nhé.');
+    }
+    await cherry('Thứ tự đúng là thế này, cậu đọc lại xem mỗi dòng dựa vào dòng nào ở trên nhé:');
+    block(`<div class="tl-sol"><span class="tl-lb">✍️ ${tlText(cauTitle) || 'Lời giải'}</span>${steps.map(s => tlPara(s.body)).join('')}</div>`);
+    await buttons([{ t: 'Tớ hiểu rồi' }]); me('Tớ hiểu rồi!');
+    return false;
+  }
+  async function playXep() {
+    const bar = $q('.tl-prog b');
+    await cherry(`<b>Xếp lời giải.</b> Tớ xáo các dòng trình bày của từng câu. Cậu chạm từng dòng theo đúng thứ tự lập luận, rồi bấm <b>Kiểm tra</b>.`);
+    const groups = []; let cur = { title: '', body: '', steps: [] };
+    for (const it of g.items) {
+      if (it.k === 'cau') { if (cur.steps.length) groups.push(cur); cur = { title: it.title, body: it.body, steps: [], frame: it.frame }; }
+      else if (it.k === 'buocgiai') cur.steps.push(it);
+    }
+    if (cur.steps.length) groups.push(cur);
+    let ok = 0, n = 0;
+    for (let i = 0; i < groups.length; i++) {
+      const G = groups[i]; bar.style.width = (i / groups.length * 100) + '%';
+      if (G.title) { divider(tlText(G.title)); $q('.tl-part').innerHTML = tlEsc(topic.title || '') + ' · ' + tlText(G.title); typeset($q('.tl-part')); await cherry(`<b>${tlText(G.title)}.</b> ${tlText(G.body)}`); }
+      if (g.tikz) { setFig(G.steps.at(-1).frame || G.frame); if (pin.hidden) pin.hidden = false; }
+      const r = await xepCau(G.title, G.steps);
+      if (r === null) continue;
+      n++; if (r) ok++;
+    }
+    bar.style.width = '100%'; divider('Hoàn thành');
+    options.onXep?.({ xp, ok, n });
+    await cherry(n ? `Xong rồi! Cậu xếp đúng ngay lần đầu <b>${ok}/${n}</b> câu, được <b>⭐ ${xp}</b>.` : 'Bài này các câu ngắn quá, chưa có gì để xếp.');
+    const k = await buttons([{ t: options.doneLabel || 'Về chặng Tự luận' }, { t: 'Giải lại từng bước', alt: 1 }]);
+    if (k === 0) { root._tlRun++; options.onClose?.(); } else renderTuLuan(root, topic, { ...options, start: 0, firstTime: false, mode: 'buoc' });
+  }
+
   async function play(start) {
     const bar = $q('.tl-prog b');
     await cherry(`Chào ${tlEsc(name)}! Hôm nay tụi mình giải bài này cùng nhau nhé. Cậu đọc kỹ đề trước đã.`);
     block(`<div class="tl-card"><span class="tl-kind">Đề bài</span><div>${tlText(g.de)}</div></div>`);
     if (g.full) block(`<div class="tl-figcard">${figOf(g.full)}</div>`);
+    // Đã làm trọn bài (làm lại): mời lên mức Xếp dòng; nút "Luyện xếp lời giải" cuối bài vào thẳng mức này
+    if (options.mode === 'xep') return playXep();
+    if ((options.firstTime === false || options.teacher) && !start && options.mode !== 'buoc') {
+      await cherry(options.teacher ? 'Thầy cô muốn xem mức nào?' : 'Cậu đã giải bài này rồi. Lần này thử <b>xếp lời giải</b> cho đúng thứ tự nhé?');
+      const k = await buttons([{ t: 'Xếp lời giải' }, { t: 'Giải lại từng bước', alt: 1 }]);
+      me(k ? 'Giải lại từng bước!' : 'Xếp lời giải!');
+      if (k === 0) return playXep();
+    }
     if (start > 0 && start < nCau) {
       await cherry(`Lần trước cậu đã làm xong ${start}/${nCau} câu. Mình làm tiếp nhé?`);
       if (await buttons([{ t: `Làm tiếp ${tlEsc(cauItems[start]?.title || '')}` }, { t: 'Làm lại từ đầu', alt: 1 }])) start = 0;
@@ -224,8 +308,8 @@ export function renderTuLuan(root, topic, options = {}) {
     block(`<div class="tl-card"><span class="tl-kind">Lời giải</span>${sheetSol()}</div>`);
     await cherry('Trước khi gấp vở, cậu tự kiểm lại theo danh sách này:');
     block(`<div class="tl-card"><span class="tl-kind">Tự kiểm vở</span><ul class="tl-ticks">${TL_CHECKS.map(x => `<li><label><input type="checkbox">${tlEsc(x)}</label></li>`).join('')}</ul></div>`);
-    const k = await buttons([{ t: options.doneLabel || 'Về chặng Tự luận' }, { t: 'Làm lại từ đầu', alt: 1 }]);
-    if (k === 0) { root._tlRun++; options.onClose?.(); } else renderTuLuan(root, topic, { ...options, start: 0, firstTime: false });
+    const k = await buttons([{ t: 'Luyện xếp lời giải' }, { t: options.doneLabel || 'Về chặng Tự luận', alt: 1 }]);
+    if (k === 1) { root._tlRun++; options.onClose?.(); } else renderTuLuan(root, topic, { ...options, start: 0, firstTime: false, mode: 'xep' });
   }
   play(Math.max(0, Math.min(Number(options.start) || 0, nCau))).catch(e => { if (e !== 'tl-abort') console.error(e); });
   return { dispose() { root._tlRun++; } };
