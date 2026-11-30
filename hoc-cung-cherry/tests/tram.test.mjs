@@ -125,6 +125,20 @@ test('hình mẫu tia số: luật đặt và chọn', async () => {
   assert.match(tiaSo(p, s3), /data-ticks/);
 });
 
+test('câu lấy sao trong chat: chấm ex, extf, exfb (cả đáp số phân số, bẫy \\saithuong)', async () => {
+  const { saoGrade, saoSame } = await import('../client/chat.js');
+  const ex = { type: 'ex', opts: [{ t: 'A', ok: false, why: 'vì A sai' }, { t: 'B', ok: true }] };
+  assert.deepEqual(saoGrade(ex, { pick: 0 }), { ok: false, ans: 'A', why: 'vì A sai' });
+  assert.equal(saoGrade(ex, { pick: 1 }).ok, true);
+  const tf = { type: 'extf', items: [{ t: 'x', ok: true }, { t: 'y', ok: false, why: 'y sai' }] };
+  assert.equal(saoGrade(tf, { tf: [true, false] }).ok, true);
+  assert.deepEqual(saoGrade(tf, { tf: [true, true] }), { ok: false, ans: 'a) Đúng; b) Đúng', why: 'y sai' });
+  const fb = { type: 'exfb', ans: ['0,5'], traps: [{ a: '5', why: 'quên dấu phẩy' }] };
+  assert.equal(saoGrade(fb, { typed: '1/2' }).ok, true);
+  assert.equal(saoGrade(fb, { typed: '5' }).why, 'quên dấu phẩy');
+  assert.ok(saoSame('−3', '-3'));
+});
+
 test('bài không có trạm: giữ nguyên như cũ', () => {
   const P = parseBank('\\chude{Cũ}\n\\man{1}{Nhận biết}\n' + exQ(1));
   assert.deepEqual(P.errors, []);

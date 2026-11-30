@@ -70,7 +70,8 @@ function bindTramMap(ts){
   $$('#tmap [data-tc]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tc);if(!t)return;
     toast(topicDone(t)?'Em đã mở rương bài này rồi!':`Qua cả ${nMan(t)} trạm để mở rương nhé.`)})}
 // Vào trạm: chat với Cherry của trạm; câu lấy sao nằm ngay cuối đoạn chat (thầy chốt 30/11/2026), không qua màn câu hỏi riêng.
-// Mỗi câu chỉ trả lời một lần, không có tim; sao: đúng hết 3, sai 1 câu 2, còn lại 1. Ghi kết quả bằng passLevel như chặng cũ.
+// Mỗi câu chỉ trả lời một lần, không có tim; sao: đúng hết 3, sai 1 câu 2, còn lại 1; sai hết thì chưa qua. Ghi kết quả bằng passLevel như chặng cũ.
+// Sai câu nào thì được làm lại câu đó (hoặc câu tương tự) một lần, không tính sao.
 function startTram(t,i,atSao=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
   body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');
   let qs=[];try{qs=tr.qs.map(q=>inst(q,{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
@@ -79,8 +80,13 @@ function startTram(t,i,atSao=false){const tr=t.trams[i],L=lessonOf(t),body=$('#t
   renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:atSao,
     onClose:()=>{sfx.tap();journey()},
     onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
-    saoDone:oks=>{const nOk=oks.filter(Boolean).length,miss=oks.length-nOk,st=miss===0?3:miss===1?2:1;
-      passLevel(t,i,true,st,100*nOk,Math.round((Date.now()-t0)/1000),true);
+    // câu tương tự cho lượt "làm lại không tính sao" (câu không có tham số thì ra lại đúng câu đó)
+    variant:q=>{try{return q.raw?inst(q.raw,{tid:t.id,level:0,title:t.title}):q}catch(e){return q}},
+    saoDone:oks=>{const nOk=oks.filter(Boolean).length,miss=oks.length-nOk,st=miss===0?3:miss===1?2:1,sec=Math.round((Date.now()-t0)/1000);
+      // Sai hết thì chưa qua trạm (đánh giá 30/11/2026): không mở trạm sau, làm lại ngay
+      if(!nOk){passLevel(t,i,false,0,0,sec,true);go=()=>startTram(t,i,true);
+        return {say:'Chưa qua trạm, \\ten ơi! Xem lại lời giải rồi thử lại nhé.',html:`<div class="bigstars">${[1,2,3].map(()=>star(false)).join('')}</div>`,label:'Thử lại'}}
+      passLevel(t,i,true,st,100*nOk,sec,true);
       const chest=tramChest(t);if(chest){sfx.win();confetti(160,.3)}
       const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=i+1>=n&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null;
       go=i+1<n?()=>startTram(t,i+1):nt?()=>{hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())}:()=>journey();
