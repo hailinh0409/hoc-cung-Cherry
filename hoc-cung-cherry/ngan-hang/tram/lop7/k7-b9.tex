@@ -1,7 +1,7 @@
 % =====================================================================
 % Toán 7 · Bài 9 (KNTT): Hai đường thẳng song song và dấu hiệu nhận biết.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k7.md.
-% Hình: app chưa có hình mẫu hình học. Tạm soạn bằng chữ + công thức; mỗi trạm có dòng "% HÌNH: …".
+% Hình: hình mẫu hình học phẳng \hinhmau{hinh-hoc} (01/12/2026).
 % Câu lấy sao không dùng cách đánh số góc A1…A4 (phụ thuộc hình), mà gọi góc bằng ba điểm và nói rõ vị trí:
 %   "c cắt a tại A, cắt b tại B; M thuộc a, N thuộc b nằm cùng phía / khác phía đối với c;
 %    trên c bốn điểm theo thứ tự E, A, B, F".
@@ -18,21 +18,20 @@
 \muctieu{Chỉ ra cặp góc so le trong, cặp góc đồng vị.}
 \yccd{Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.}
 \cherry{Chào \ten!}
-% HÌNH: hai đường thẳng a, b (gần nằm ngang, chưa cần song song) bị đường thẳng c cắt tại A (trên) và B (dưới).
-% Vùng giữa a và b tô nền nhạt ("trong"). Bốn góc ở A, bốn góc ở B. Chạm một góc ở A thì góc so le trong
-% với nó ở B sáng lam, góc đồng vị sáng cam. Ghi nhãn các điểm M, N, E, F như trong câu hỏi.
 \cherry{Góc \textbf{trong}: nằm giữa $a$ và $b$.}
 \dinhnghia{So le trong}{Cả hai góc nằm \textbf{trong}, ở \textbf{hai phía} của $c$.}
 \dinhnghia{Đồng vị}{Hai góc \textbf{cùng phía} của $c$: một góc trong, một góc ngoài.}
+% Hình: a, b không song song; vùng "trong" tô nhạt; P, Q, R, S là điểm phụ ở hai đầu a, b.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=P(-3,2.3),Q(3,2.7),R(-3,0.2),S(3,-0.2),A(-0.6,2.46),B(0.6,-0.04),E(-1.14,3.585),F(1.14,-1.165),M(-2.2,2.353),N(2.2,-0.147); an=P,Q,R,S,E,F; duong=PQ:a,RS:b,EF:c; to=PQSR; goc=MAB:1,MAE:0,EAQ:0,QAB:0,ABN:0,NBF:0,FBR:0,RBA:0; thao=chon; dung=goc:RBF}}
+\lamhinh{Chạm góc đồng vị với $\widehat{MAB}$!}{Chuẩn!}{Cùng phía $c$, một trong, một ngoài.}
+\nhac{goc:ABN}{So le trong rồi!}
+\nhac{goc:ABR}{Hai góc đều nằm trong rồi!}
+\nhac{goc:NBF}{Cùng phía $c$ với $\widehat{MAB}$ không?}
 \tomtat{Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ tại $A$, $B$ tạo thành bốn góc ở đỉnh $A$ và bốn góc ở đỉnh $B$. Hai góc so le trong là hai góc nằm giữa $a$ và $b$, ở hai phía của $c$ (có hai cặp). Hai góc đồng vị là hai góc ở cùng phía của $c$ và ở cùng vị trí đối với $a$ và $b$: một góc nằm giữa $a$, $b$ thì góc kia nằm ngoài (có bốn cặp). Nếu trong các góc tạo thành có một cặp góc so le trong bằng nhau thì cặp góc so le trong còn lại bằng nhau và các cặp góc đồng vị bằng nhau.}
 \begin{thu}{$M\in a$, $N\in b$ khác phía đối với $c$. $\widehat{MAB}$ và $\widehat{ABN}$ là cặp góc gì?}
 \dung{So le trong}{Cả hai góc trong, ở hai phía của $c$.}
 \sai{Đồng vị}{Đồng vị thì cùng phía hay khác phía của $c$?}
 \sai{Đối đỉnh}{Hai góc đối đỉnh phải chung đỉnh.}
-\end{thu}
-\begin{thu}{Hai góc ở $A$ và $B$, cùng phía của $c$, một góc trong, một góc ngoài. Đó là cặp góc gì?}
-\dung{Đồng vị}{Cùng phía, một trong, một ngoài.}
-\sai{So le trong}{So le trong thì cả hai góc đều nằm trong.}
 \end{thu}
 
 \begin{ex}
@@ -77,9 +76,12 @@
 \begin{tram}{Dùng dấu hiệu so le trong, đồng vị}
 \muctieu{Kết luận hai đường thẳng song song từ một cặp góc so le trong hoặc đồng vị bằng nhau.}
 \yccd{Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.}
-% HÌNH: c cắt a, b tại A, B; hai góc so le trong đánh dấu cùng số đo (ví dụ 50° và 50°).
-% Khi học sinh chọn đúng, a và b hiện dấu mũi tên song song; đổi một góc thành 55° thì a, b cắt nhau ở xa.
 \cherry{Chỉ cần \textbf{một} cặp góc bằng nhau.}
+% Hình: c hợp với a, b góc 50° (so le trong); d hợp với c góc 55° nên d không song song a, b (cắt ở xa).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=P(-3.5,2.5),Q(3.5,2.5),R(-3.5,0),S(3.5,0),U(-3.5,-2.377),T(3.5,-2.99),A(2.098,2.5),B(0,0),D(-2.098,-2.5); an=P,Q,R,S,U,T; duong=PQ:a,RS:b,UT:d,DA:c; goc=PAB:1:50,ABS:1:50,ADT:2:55; thao=chon; dung=duong:PQ,duong:RS}}
+\lamhinh{Chạm hai đường thẳng song song!}{Chuẩn! $a\parallel b$.}{Tìm cặp góc so le trong bằng nhau.}
+\nhac{duong:UT}{$55^\circ$ và $50^\circ$ có bằng nhau không?}
+\nhac{duong:DA}{$c$ cắt cả ba đường mà!}
 \tinhchat{Dấu hiệu nhận biết}{$c$ cắt $a$, $b$ tạo một cặp góc \textbf{so le trong} bằng nhau, hoặc một cặp góc \textbf{đồng vị} bằng nhau thì $a\parallel b$.}
 \tomtat{Hai đường thẳng song song là hai đường thẳng không có điểm chung, kí hiệu $a\parallel b$. Dấu hiệu nhận biết: nếu đường thẳng $c$ cắt hai đường thẳng $a$, $b$ và trong các góc tạo thành có một cặp góc so le trong bằng nhau (hoặc một cặp góc đồng vị bằng nhau) thì $a$ và $b$ song song với nhau.}
 \begin{thu}{$c$ cắt $a$, $b$; một cặp góc đồng vị cùng bằng $65^\circ$. Kết luận gì?}
@@ -137,12 +139,16 @@
 \begin{tram}{Vẽ đường thẳng song song}
 \muctieu{Sắp đúng các bước vẽ đường thẳng song song bằng ê ke.}
 \yccd{Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.}
-% HÌNH: đường thẳng a nằm ngang, điểm A phía trên a. Đường thẳng c qua A cắt a tại B, góc tại B là 60°.
-% Ê ke (góc 60°) đặt tại A để vẽ đường thẳng b qua A; hai góc đồng vị 60° ở B và ở A được tô cùng màu.
-% Hình phụ: ê ke vẽ c vuông góc với a qua A, rồi vẽ b vuông góc với c tại A.
 \cherry{Vẽ $b$ qua $A$, song song với $a$.}
+% Hình: chạm góc ở A đồng vị với góc 60° ở B (chưa có ê ke kéo được). Hình tĩnh thứ hai: cách vẽ bằng hai góc vuông.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=R(-3,0),S(3,0),P(-3,2.598),Q(3,2.598),B(0,0),A(1.5,2.598),E(2.1,3.637); an=R,S,P,Q,E; duong=RS:a,PQ:b,BE:c; songsong=RS:1,PQ:1; goc=ABS:1:60,EAQ:0,QAB:0,BAP:0,PAE:0; thao=chon; dung=goc:EAQ}}
+\lamhinh{Chạm góc ở $A$ đồng vị với góc $60^\circ$!}{Chuẩn! Vẽ góc này $60^\circ$.}{Đồng vị: cùng phía $c$, một trong, một ngoài.}
+\nhac{goc:BAP}{So le trong rồi! Tìm góc đồng vị.}
+\nhac{goc:QAB}{Đồng vị thì một trong, một ngoài.}
+\nhac{goc:PAE}{Khác phía $c$ rồi!}
 \quytac{Vẽ hai góc bằng nhau}{1) Qua $A$ vẽ đường thẳng $c$ cắt $a$ tại $B$. \\ 2) Xác định góc tạo bởi $c$ và $a$ tại $B$ (ví dụ góc $60^\circ$ của ê ke). \\ 3) Tại $A$ vẽ $b$ tạo với $c$ góc bằng thế, ở vị trí đồng vị.}
-\luuy{Cách khác: vẽ $c$ qua $A$, $c\perp a$; rồi vẽ $b$ qua $A$, $b\perp c$ (cặp góc đồng vị cùng bằng $90^\circ$).}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=R(-3,0),S(3,0),P(-3,2.5),Q(3,2.5),B(0,0),A(0,2.5),E(0,3.6); an=R,S,P,Q,E; duong=RS:a,PQ:b,BE:c; songsong=RS:1,PQ:1; goc=ABS:v,EAQ:v}}
+\luuy{Cách khác: $c\perp a$ qua $A$, rồi $b\perp c$ tại $A$.}
 \tomtat{Muốn vẽ đường thẳng $b$ đi qua điểm $A$ và song song với đường thẳng $a$: vẽ đường thẳng $c$ đi qua $A$ cắt $a$ tại $B$; dùng ê ke (hoặc thước đo góc) vẽ đường thẳng $b$ đi qua $A$ tạo với $c$ một góc bằng góc tạo bởi $c$ và $a$ tại $B$, ở vị trí đồng vị (hoặc so le trong). Khi đó $b\parallel a$ theo dấu hiệu nhận biết. Cũng có thể vẽ $c\perp a$ qua $A$ rồi vẽ $b\perp c$ tại $A$.}
 \begin{thu}{Góc giữa $c$ và $a$ tại $B$ là $60^\circ$. Tại $A$ vẽ góc đồng vị bằng bao nhiêu?}
 \dung{$60^\circ$}{Đồng vị bằng nhau thì $b\parallel a$.}

@@ -71,7 +71,9 @@ for (const f of files) {
           bad.forEach(o => { if (!o.why) { E.push(`${cq}: phương án "${o.t}" thiếu \\sai{…}`); } });
           if (bad.some(o => norm(o.t) === norm(ok[0].t)) || new Set(x.opts.map(o => norm(o.t))).size < x.opts.length) { E.push(`${cq}: ${q.params ? 'với một bộ tham số, ' : ''}có hai phương án trùng nhau`); break; }
           const ans = norm(ok[0].t);
-          if (ans.length >= 2 && bad.some(o => norm(o.why).includes(ans))) { W.push(`${cq}: lời nhắc \\sai có chứa đáp án đúng "${ok[0].t}"`); break; }
+          // đáp án đứng riêng trong lời nhắc (không tính khi chỉ là một phần của số khác: "80°" trong "180°")
+          const hit = w => { const s = norm(w); let i = s.indexOf(ans); while (i >= 0) { if (!/\d/.test(s[i - 1] || '') && !/\d/.test(s[i + ans.length] || '')) return true; i = s.indexOf(ans, i + 1); } return false; };
+          if (ans.length >= 2 && bad.some(o => hit(o.why))) { W.push(`${cq}: lời nhắc \\sai có chứa đáp án đúng "${ok[0].t}"`); break; }
         }
         if (x.type === 'exfb') {
           if (!(x.ans || []).length) { E.push(`${cq}: thiếu \\shortans`); break; }

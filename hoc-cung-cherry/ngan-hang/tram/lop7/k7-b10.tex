@@ -1,7 +1,7 @@
 % =====================================================================
 % Toán 7 · Bài 10 (KNTT): Tiên đề Euclid. Tính chất của hai đường thẳng song song.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md.
-% Hình: app chưa có hình mẫu hình học. Tạm soạn bằng chữ + công thức; mỗi trạm có dòng "% HÌNH: …".
+% Hình: hình mẫu hình học phẳng \hinhmau{hinh-hoc} (01/12/2026).
 % Câu lấy sao gọi góc bằng ba điểm và nói rõ vị trí như Bài 9 (k7-b9.tex):
 %   "c cắt a tại A, cắt b tại B; M thuộc a, N thuộc b cùng phía / khác phía đối với c;
 %    trên c bốn điểm theo thứ tự E, A, B, F".
@@ -16,9 +16,12 @@
 \muctieu{Biết qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với nó.}
 \yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
 \cherry{Chào \ten!}
-% HÌNH: đường thẳng a nằm ngang, điểm M ở phía trên. Một đường thẳng qua M xoay được quanh M (học sinh kéo):
-% khi còn nghiêng thì hiện giao điểm với a; chỉ đúng một vị trí (đường b, tô xanh) là không cắt a.
-\cherry{Qua $M$ có bao nhiêu đường song song với $a$?}
+% Hình: ba đường thẳng qua M, chạm đường không cắt a (chưa có kéo xoay đường thẳng quanh M).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=R(-3,0),S(3,0),P(-3,2.5),Q(3,2.5),M(0,2.5),H(-2,0),K(1.6,0); an=R,S,P,Q; duong=RS:a,PQ,MH,MK; thao=chon; dung=duong:PQ}}
+\lamhinh{Chạm đường thẳng qua $M$ không cắt $a$!}{Chuẩn! Chỉ có một đường như thế.}{Đường nào không gặp $a$?}
+\nhac{duong:MH}{Cắt $a$ tại $H$ rồi!}
+\nhac{duong:MK}{Cắt $a$ tại $K$ rồi!}
+\nhac{duong:RS}{Đó là $a$ mà!}
 \dinhnghia{Tiên đề Euclid}{Qua một điểm ở ngoài một đường thẳng, chỉ có \textbf{một} đường thẳng song song với đường thẳng đó.}
 \tomtat{Tiên đề Euclid: qua một điểm ở ngoài một đường thẳng, chỉ có một đường thẳng song song với đường thẳng đó. Hệ quả: nếu $b\parallel a$ và $b$ đi qua $M$ thì mọi đường thẳng khác đi qua $M$ đều cắt $a$.}
 \begin{thu}{Điểm $M$ ở ngoài đường thẳng $a$. Có mấy đường thẳng qua $M$ song song với $a$?}
@@ -71,9 +74,13 @@ Qua điểm $M$ ở ngoài đường thẳng $a$, vẽ ${{n}}$ đường thẳng
 \begin{tram}{Dùng tính chất góc khi có song song}
 \muctieu{Từ hai đường thẳng song song suy ra góc so le trong, góc đồng vị bằng nhau.}
 \yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
-% HÌNH: a ∥ b (có dấu mũi tên), c cắt a, b tại A, B. Một góc ở A ghi 48°. Chạm góc đó thì góc so le trong
-% (lam) và góc đồng vị (cam) ở B sáng lên, hiện cùng 48°.
 \cherry{Bài 9 ngược lại: song song thì góc bằng nhau.}
+% Hình: a ∥ b, c hợp với a góc 48°; chạm hai góc ở B bằng góc 48° (so le trong, đồng vị).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=P(-3,2.5),Q(3,2.5),R(-3,0),S(3,0),A(1.151,2.5),B(-1.1,0),F(-1.903,-0.892); an=P,Q,R,S,F; duong=PQ:a,RS:b,BA:c; songsong=PQ:1,RS:1; goc=PAB:1:48,ABS:0,RBF:0,ABR:0,SBF:0; thao=chon; dung=goc:ABS,goc:RBF}}
+\lamhinh{Chạm hai góc ở $B$ bằng góc $48^\circ$!}{Chuẩn! So le trong và đồng vị.}{Tìm góc so le trong, góc đồng vị.}
+\nhac{goc:ABR}{Đều nằm trong, cùng phía $c$!}
+\nhac{goc:SBF}{Khác phía $c$, lại nằm ngoài!}
+\nhac{goc:PAB}{Đây là góc $48^\circ$ đã cho!}
 \tinhchat{Hai đường thẳng song song}{$a\parallel b$, $c$ cắt $a$, $b$ thì: \\ hai góc so le trong bằng nhau; \\ hai góc đồng vị bằng nhau.}
 \tomtat{Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau và hai góc đồng vị bằng nhau. Đây là chiều ngược của dấu hiệu nhận biết ở Bài 9: dấu hiệu đi từ góc bằng nhau đến song song, còn tính chất đi từ song song đến góc bằng nhau.}
 \begin{thu}{$a\parallel b$, $c$ cắt $a$, $b$. Một góc so le trong bằng $48^\circ$. Góc so le trong còn lại của cặp đó?}
@@ -129,9 +136,14 @@ Hai tia $Ax$, $By$ song song, nằm khác phía đối với đường thẳng $
 \begin{tram}{Tính góc khi có hai đường song song}
 \muctieu{Tính góc khi có hai đường thẳng song song, kết hợp kề bù, đối đỉnh.}
 \yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song. Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh).}
-% HÌNH: a ∥ b, c cắt a, b tại A, B. Một góc ở A cho sẵn 70°. Học sinh chạm lần lượt bảy góc còn lại,
-% mỗi lần chọn 70° hoặc 110°; góc đúng tô lam (70°) hoặc cam (110°).
 \cherry{Tám góc, chỉ có hai số đo!}
+% Hình: a ∥ b, MAB = 70°; chạm cả bốn góc 110° (chưa có chọn số đo cho từng góc).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=M(-2.2,2.5),Q(3,2.5),N(-2.2,0),S(3,0),A(0.46,2.5),B(-0.45,0),E(0.87,3.628),F(-0.86,-1.128); an=Q,S,E,F; duong=MQ:a,NS:b,BA:c; songsong=MQ:1,NS:1; goc=MAB:1:70,MAE:0,EAQ:0,QAB:0,ABN:0,ABS:0,SBF:0,NBF:0; thao=chon; dung=goc:MAE,goc:QAB,goc:ABN,goc:SBF}}
+\lamhinh{Chạm mọi góc bằng $110^\circ$!}{Chuẩn! Bốn góc kia $70^\circ$.}{Góc nào kề bù với một góc $70^\circ$?}
+\nhac{goc:EAQ}{Đối đỉnh với góc $70^\circ$ mà!}
+\nhac{goc:ABS}{So le trong với góc $70^\circ$ mà!}
+\nhac{goc:NBF}{Đồng vị với góc $70^\circ$ mà!}
+\nhac{goc:MAB}{Đây là góc $70^\circ$ đã cho!}
 \vidu{$a\parallel b$, $c$ cắt $a$, $b$; một góc ở $A$ bằng $70^\circ$. Tính các góc ở $B$.}{Góc so le trong, đồng vị với nó: $70^\circ$. \\ Góc đối đỉnh với các góc ấy: $70^\circ$. \\ Các góc còn lại kề bù: $180^\circ-70^\circ=110^\circ$.}
 \luuy{Hai góc \textbf{trong cùng phía} (đều nằm trong, cùng phía $c$): một góc kề bù với góc so le trong của góc kia, nên tổng bằng $180^\circ$.}
 \tomtat{Khi đường thẳng $c$ cắt hai đường thẳng song song $a$, $b$: các góc so le trong bằng nhau, các góc đồng vị bằng nhau; kết hợp với hai góc đối đỉnh bằng nhau và hai góc kề bù có tổng $180^\circ$ để tính các góc còn lại. Tám góc tạo thành chỉ có hai số đo, tổng hai số đo đó bằng $180^\circ$. Hai góc trong cùng phía (cùng nằm giữa $a$, $b$ và cùng phía đối với $c$) có tổng bằng $180^\circ$, vì một góc kề bù với góc so le trong của góc kia.}
@@ -193,9 +205,15 @@ Hai tia $Ax$, $By$ song song, nằm cùng phía đối với đường thẳng $
 \begin{tram}{Nhận ra song song, vuông góc bắc cầu}
 \muctieu{Suy ra quan hệ song song, vuông góc qua một đường thẳng thứ ba.}
 \yccd{Mô tả được một số tính chất của hai đường thẳng song song. Nhận biết được tiên đề Euclid về đường thẳng song song.}
-% HÌNH: ba đường thẳng nằm ngang a, c, b với a ∥ c, b ∥ c (mũi tên) thì a ∥ b sáng lên; đường thẳng d dọc,
-% d ⊥ a tại một điểm: chạm vào giao điểm của d với b để hiện dấu vuông góc ở đó.
 \cherry{Đi qua đường thứ ba để suy ra.}
+% Hình: a ∥ b, c ⊥ a tại A; chạm góc ở B đồng vị với góc vuông (khớp câu Thử ngay c ⊥ b).
+% Chưa làm hình ba đường a ∥ c, b ∥ c (bắc cầu song song).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=P(-3,2.5),Q(3,2.5),R(-3,0),S(3,0),A(0,2.5),B(0,0),E(0,3.7),F(0,-1.2); an=P,Q,R,S,E,F; duong=PQ:a,RS:b,FE:c; songsong=PQ:1,RS:1; goc=EAQ:v,ABS:0,ABR:0,RBF:0,SBF:0; thao=chon; dung=goc:ABS}}
+\lamhinh{Chạm góc ở $B$ đồng vị với góc vuông!}{Chuẩn! Cũng là góc vuông.}{Cùng phía $c$, một trong, một ngoài.}
+\nhac{goc:ABR}{Khác phía $c$ rồi!}
+\nhac{goc:RBF}{Khác phía $c$ rồi!}
+\nhac{goc:SBF}{Cùng phía, nhưng vị trí khác!}
+\nhac{goc:EAQ}{Đây là góc vuông đã cho!}
 \tinhchat{Bắc cầu}{$a\parallel c$, $b\parallel c$ $\Rightarrow$ $a\parallel b$. \\ $a\perp c$, $b\perp c$ $\Rightarrow$ $a\parallel b$. \\ $a\parallel b$, $c\perp a$ $\Rightarrow$ $c\perp b$. \\ ($a$, $b$ phân biệt)}
 \tomtat{Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau. Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau. Một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng kia.}
 \begin{thu}{$a\parallel b$ và $c\perp a$. Vậy $c$ và $b$?}
