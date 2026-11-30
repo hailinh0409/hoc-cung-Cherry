@@ -79,6 +79,7 @@ Thầy: "Đọc artifact bản đồ trạm kỹ năng. Chúng ta sẽ xây dự
 - `npm test`; `FAKE_DB=1 SESSION_SECRET=<≥32 kí tự> npx next build`.
 - Điện thoại 390×844, học sinh **Học sinh lớp bảy / 1234**: bài Bài 13 khóa cho tới khi qua bài Số hữu tỉ (chặng cũ). Qua rồi: Bài 13 tự xòe, trạm 1 đỏ, chạm vào chat → "Làm 2 câu lấy sao" → kết quả "Trạm 2 ›"; về bản đồ trạm 1 vàng, trạm 2 mở.
 - Giáo viên `thaylinh` / `matkhau123`: mọi trạm mở; chạm biển "Bài 13" xem mục tiêu, yêu cầu cần đạt, nút sửa câu hỏi.
+- Thử trên điện thoại khi Vercel dừng: `node scripts/build-artifact.mjs` → `xem-thu/artifact.html` (không commit), đăng lên artifact của Claude (https://claude.ai/artifact/NiugBr3c2BacU3mFwEfsw8). Bài lấy từ `tests/seed.json`; tài khoản "Học sinh 6/7/8/9", mật khẩu 1234, hoặc nút "Vào chế độ giáo viên". Tiến độ lưu trong trình duyệt từng máy; hình TikZ (`/hinh/…`) không hiện. Xem trên máy: `node xem-thu/serve.mjs` (cổng 3002).
 
 ## Lưu ý cho người tiếp quản
 - Không ghi gì lên Supabase thật. Bài mẫu chỉ nằm trong `tests/seed.json` (slug `lop7-b13-hai-tam-giac-bang-nhau`).

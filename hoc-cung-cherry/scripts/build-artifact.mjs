@@ -1,0 +1,73 @@
+// Bản chạy thử trong artifact của Claude (không cần Vercel/Supabase):
+//   node scripts/build-artifact.mjs  ->  xem-thu/artifact.html
+// Dữ liệu là bài trong tests/seed.json; tài khoản thử "Học sinh 6/7/8/9", mật khẩu 1234.
+// Tiến độ lưu trong trình duyệt của từng máy (localStorage). Không gọi máy chủ nào.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { transformSync } from 'esbuild';
+const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const strip = s => s.replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '');
+const TARGET = ['chrome64', 'safari12'];
+const must = (s, a, b) => { if (!s.includes(a)) throw new Error('Không tìm thấy đoạn cần thay: ' + a.slice(0, 60)); return s.split(a).join(b); };
+const low = html => html
+  .replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => `<style>${transformSync(c, { loader: 'css', target: TARGET, minifyWhitespace: true }).code}</style>`)
+  .replace(/<script>([\s\S]*?)<\/script>/g, (_, c) => `<script>${transformSync(c, { loader: 'js', target: TARGET, minifyWhitespace: true }).code}</script>`);
+
+// ---- dữ liệu mẫu
+const seed = JSON.parse(R('tests/seed.json'));
+const ST = { draft: 'nhap', published: 'giao', hidden: 'an' };
+const topics = {};
+for (const t of seed.ltt_topics) topics[t.slug] = { title: t.title, khoi: t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', text: t.source, trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '' };
+const salt = 'demo';
+const ph = createHash('sha256').update(salt + ':1234').digest('hex');
+const accounts = {};
+for (const k of ['6', '7', '8', '9']) accounts['hs' + k] = { name: 'Học sinh ' + k, khoi: k, salt, ph, isDefault: false, mon: ['toan'] };
+const tv = createHash('sha256').update(JSON.stringify(topics)).digest('hex').slice(0, 12);
+const SEED = { tv, c: { topics, accounts, players: {}, assignments: {}, reports: {}, settings: {} } };
+
+const shim = `<script>
+window.DEMO=(function(){var K='cherry-demo-db',SEED=${JSON.stringify(SEED)},D=null;
+try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+var cp=function(x){return JSON.parse(JSON.stringify(x))};
+if(!D||!D.c)D=cp(SEED);else if(D.tv!==SEED.tv){D.c.topics=cp(SEED.c.topics);D.tv=SEED.tv}
+for(var c in SEED.c)if(!D.c[c])D.c[c]={};
+var subs={};
+function persist(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function snap(c){var m=D.c[c]||{};return{docs:Object.keys(m).map(function(id){return{id:id,exists:true,data:function(){return m[id]}}})}}
+function emit(c){persist();(subs[c]||[]).forEach(function(f){setTimeout(function(){f(snap(c))},0)})}
+function put(c,id,v){D.c[c]=D.c[c]||{};D.c[c][id]=Object.assign({},D.c[c][id],v);emit(c);return Promise.resolve({updated_at:new Date().toISOString()})}
+function doc(path){var p=path.split('/'),c=p[0],id=p[1];return{id:id,
+  set:function(v){return put(c,id,v)},update:function(v){return put(c,id,v)},
+  delete:function(){if(D.c[c])delete D.c[c][id];emit(c);return Promise.resolve({})}}}
+var db={doc:doc,collection:function(c){return{
+  doc:function(id){return doc(c+'/'+(id||('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))))},
+  onSnapshot:function(f){(subs[c]=subs[c]||[]).push(f);setTimeout(function(){f(snap(c))},0);return function(){}}}}};
+return{use:function(n){return Promise.resolve(n==='user'?{canEdit:function(){return Promise.resolve(true)}}:n==='db'?db:null)},
+  reset:function(){try{localStorage.clear()}catch(e){}location.reload()}}})();
+</script>`;
+
+// ---- ghép trang như scripts/build-app.mjs, nhưng giữ đường khởi động kiểu artifact
+const lib = ['lib/params.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/srs.js', 'lib/rank.js'].map(f => strip(R(f))).join('\n');
+const head0 = R('client/head.html');
+const head = head0.slice(0, head0.indexOf('</style>'));
+const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
+const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/haido.css') + `
+.btn[disabled]{opacity:.6}`;
+let js = R('client/app.js');
+js = must(js, '/*@@LIB@@*/', lib);
+js = must(js, '@@FX@@', R('client/fx.js'));
+js = must(js, '@@SVG@@', R('client/svg.js'));
+js = must(js, '@@Q2@@', R('client/q2.js'));
+js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js') + '\n' + R('client/haido.js'));
+js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
+js = must(js, 'if(!window.claude||!claude.use)', 'if(!window.DEMO)');
+js = must(js, 'claude.use(', 'DEMO.use(');
+js = must(js, "$('#intro').onclick=()=>{sfx.win();start()};", "$('#intro').onclick=()=>{sfx.win();start()};window.__cherryUp=1;");
+
+let html = head + css + mj + R('client/body.html') + shim + js;
+html = html.replace(/<!DOCTYPE[^>]*>\s*/i, '').replace(/<\/?html[^>]*>\s*/g, '').replace(/<\/?head>\s*/g, '').replace(/<\/?body[^>]*>\s*/g, '')
+  .replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '');
+html = low(html);
+mkdirSync(new URL('../xem-thu/', import.meta.url), { recursive: true });
+writeFileSync(new URL('../xem-thu/artifact.html', import.meta.url), html);
+console.log('Đã tạo xem-thu/artifact.html', (html.length / 1024).toFixed(0) + ' KB');
