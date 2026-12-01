@@ -61,7 +61,10 @@ const TT_DA = new Set(); // đã tải / đã làm ấm trong phiên này
 export function taiTruoc(nguon, o = {}) {
   const g = gomNguon(nguon, o.figs || (typeof FIGS === 'object' && FIGS) || {});
   const url = o.url || ttUrl, tai = o.tai || ttTaiAnh, lamAm = o.lamAm || ttLamAm, phong = o.phong || ttPhong;
-  const urls = [...g.hinh.map(h => url('hinh', h)), ...g.anh.map(s => url('anh', s))].filter(u => u && !u.startsWith('data:') && !TT_DA.has(u));
+  // 7 nét mặt Cherry (client/art.js CHERRY_IMG, ảnh sẵn có): tải trước để màn theo bước đổi nét mặt không nháy (01/12/2026)
+  const cherry = typeof CHERRY_IMG === 'object' && CHERRY_IMG ? Object.values(CHERRY_IMG) : [];
+  const urls = [...g.hinh.map(h => url('hinh', h)), ...g.anh.map(s => url('anh', s)), ...cherry]
+    .filter(u => u && !u.startsWith('data:') && !TT_DA.has(u));
   // o.chiHinh: chỉ tải hình, ảnh (trạm kế tải ngầm; thầy chốt 01/12/2026: bỏ làm ấm MathJax cho máy yếu đỡ nặng)
   const ct = o.chiHinh ? [] : g.ct.filter(c => !TT_DA.has('ct:' + c));
   const viec = [...urls.map(u => () => tai(u).then(() => TT_DA.add(u))), ...(ct.length ? [() => lamAm(ct).then(() => ct.forEach(c => TT_DA.add('ct:' + c)))] : []),

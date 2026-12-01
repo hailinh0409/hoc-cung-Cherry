@@ -53,12 +53,57 @@ const CHAT_AVATAR=chatFace('dong-vien');
 // Biểu cảm của Cherry theo tình huống (bộ 7 ảnh thầy gửi 01/12): câu hỏi → chống cằm; đúng → giơ ngón cái; sai → mỉm cười động viên;
 // thẻ kiến thức → bóng đèn; Lưu ý → ngạc nhiên; xong trạm → hai tay giơ cao; mở bài → vẫy tay; còn lại → mỉm cười.
 const CHAT_ASK=['sao','quiz','tap','region','slide','mau','calc','act'];
-function chatMood(sc,st,first){st=st||{};
+/* Nét mặt Cherry ở màn theo bước (thầy chốt 01/12/2026): đưa câu hỏi → suy-nghi; ra thẻ kiến thức → y-tuong (Lưu ý → ngac-nhien);
+   trả lời đúng → khen, đúng ngay lần đầu liền ≥ 3 câu → ngac-nhien (câu thứ 3, 5…) / vui (câu thứ 4, 6…); sai → dong-vien;
+   màn giới thiệu, màn đầu chỉ có lời → chao. chuoi: số câu đúng ngay liền nhau tính tới màn này (chatChuoiDung).
+   Chỉ dùng 7 ảnh sẵn có (client/art.js CHERRY_IMG), không thêm ảnh. */
+export function chatMood(sc,st,first,chuoi=0){st=st||{};
   if(sc.type==='closing')return 'vui';
-  if(CHAT_ASK.includes(sc.type)||sc.quiz){if(st.correct||st.ok||st.done)return 'khen';return (st.tries||st.bad||st.msg)?'dong-vien':'suy-nghi'}
+  if(CHAT_ASK.includes(sc.type)||sc.quiz){
+    const xong=sc.type==='sao'?st.done&&st.last:sc.type==='calc'?st.steps===sc.calc?.items.length:st.correct||st.ok||st.done;
+    if(xong)return chuoi>=3?(chuoi%2?'ngac-nhien':'vui'):'khen';
+    return (st.tries||st.bad||st.msg||st.sai||st.waiting)?'dong-vien':'suy-nghi'}
   if(sc.kind==='luuy')return 'ngac-nhien';
   if(sc.kind||sc.type==='vidu'||sc.type==='recap')return 'y-tuong';
   return first||sc.type==='opening'?'chao':'dong-vien'}
+// Một câu đã làm xong: true = đúng ngay lần đầu, false = có lần sai; null = chưa xong hoặc không phải câu hỏi.
+// state.sai: số lần chọn/chạm/đặt sai ở câu không tính điểm (đếm khi chấm); câu lấy sao: state.tries.
+export function chatDungNgay(sc,st){st=st||{};
+  if(sc.type==='sao')return st.done?!st.tries:st.tries?false:null;
+  if(sc.type==='calc'){const n=sc.calc?.items.length||0,lan=Array.from({length:n},(_,i)=>(st['q'+i]||[]).length);
+    return st.steps===n?lan.every(k=>k<=1):lan.some(k=>k>1)||st.waiting?false:null}
+  if(!(sc.quiz||['tap','region','mau'].includes(sc.type)))return null;
+  return st.correct?!st.sai:st.sai?false:null}
+// Số câu đúng ngay lần đầu liền nhau, từ đầu trạm tới màn upto (gồm cả câu lấy sao); câu có lần sai thì đếm lại từ 0.
+export function chatChuoiDung(screens,visits,upto){let n=0;
+  for(let i=0;i<=upto&&i<visits.length;i++){const r=chatDungNgay(screens[i],visits[i]);if(r===true)n++;else if(r===false)n=0}
+  return n}
+/* Lời dự phòng (thầy chốt 01/12/2026: màn nào cũng có một câu ngắn của Cherry). Bài nên tự viết \cherry riêng cho từng màn
+   (scripts/kiem-tram.mjs cảnh báo màn thiếu); màn nào vẫn thiếu thì app thêm một câu ngắn theo loại màn, xoay vòng cho đỡ lặp.
+   Màn có lời riêng: có \cherry, hoặc lệnh \lamhinh/\chamhinh/\chamvung (lên bong bóng); câu lấy sao, kết trạm có lời riêng. */
+const CHAT_DU_PHONG = {
+  dinhnghia: ['Thẻ mới đây, đọc kĩ nhé!', 'Nhớ thẻ này nhé, \\ten!', 'Đọc chậm từng ý nhé!'],
+  quytac: ['Quy tắc nè, nhớ kĩ nhé!', 'Ghi nhớ cách làm nhé, \\ten!', 'Làm theo quy tắc này nhé!'],
+  luuy: ['Chỗ này hay nhầm lắm!', 'Để ý điều này nhé, \\ten!', 'Cẩn thận chỗ này nha!'],
+  vidu: ['Xem tớ làm mẫu nhé!', 'Theo dõi từng bước nhé!', 'Ví dụ đây, \\ten!'],
+  quiz: ['Cậu thử xem!', 'Đến lượt cậu, \\ten!', 'Chọn thử nhé!'],
+  keo: ['Kéo thử xem nào!', 'Đến lượt cậu, \\ten!', 'Làm trên hình nhé!'],
+  khac: ['Cùng xem tiếp nhé!', 'Tiếp nào, \\ten!'],
+};
+const CHAT_DP_LOAI = { dinhnghia: 'dinhnghia', quytac: 'quytac', tinhchat: 'quytac', dinhly: 'quytac', congthuc: 'quytac', nhanxet: 'quytac', luuy: 'luuy' };
+export function chatThieuLoi(screens, ids) {
+  const g = ids.map(i => screens[i]);
+  if (!g.length || g.some(sc => ['sao', 'closing', 'opening', 'contents', 'recap'].includes(sc.type))) return false;
+  return !g.some(sc => String(sc.cherry || '').trim() || (sc.type === 'mau' && sc.mau?.prompt) || (sc.tap || sc.region)?.prompt);
+}
+// loại màn theo lượt đầu (thứ học sinh thấy trước); k: số thứ tự màn trong trạm, để xoay vòng
+export function chatLoiDuPhong(screens, ids, k = 0) {
+  const sc = screens[ids[0]] || {};
+  const loai = sc.type === 'read' ? CHAT_DP_LOAI[sc.kind] || 'khac' : sc.type === 'vidu' ? 'vidu' :
+    sc.quiz || ['calc', 'act'].includes(sc.type) ? 'quiz' : ['mau', 'tap', 'region', 'slide'].includes(sc.type) ? 'keo' : 'khac';
+  const list = CHAT_DU_PHONG[loai];
+  return list[k % list.length];
+}
 
 /* ---------- Màn theo bước (thầy duyệt 01/12/2026, docs/man-hoc-mau/khuon.html) ----------
    Mỗi màn: Cherry + bong bóng ở trên, hình trọn bề ngang, thẻ kiến thức nền vàng, nút ở đáy.
@@ -945,6 +990,23 @@ export function renderChatLesson(root, topic, options = {}) {
       if (chinh * rong / vb.width > dich * 1.08) svg.style.maxWidth = Math.round(vb.width * dich / chinh) + 'px';
     }
   }
+  /* Đổi nét mặt Cherry mượt (crossfade ~220 ms): ảnh cũ phủ lên trên rồi mờ dần, ảnh mới hiện dần bên dưới.
+     7 ảnh đã tải trước ở màn giới thiệu (client/tai-truoc.js) nên đổi src là có ngay, không nháy trắng. */
+  function doiMat(img, src) {
+    const cu = img.getAttribute('src');
+    shell.querySelectorAll('.mb-face-cu').forEach(n => n.remove());
+    if (!cu || reduced || !img.offsetWidth || typeof img.animate !== 'function') { img.setAttribute('src', src); return; }
+    const ghost = img.cloneNode();
+    ghost.className = 'mb-face mb-face-cu';
+    ghost.alt = '';
+    ghost.setAttribute('aria-hidden', 'true');
+    Object.assign(ghost.style, { left: img.offsetLeft + 'px', top: img.offsetTop + 'px' });
+    img.after(ghost);
+    img.setAttribute('src', src);
+    const t = { duration: 220, easing: 'ease-out' };
+    ghost.animate([{ opacity: 1 }, { opacity: 0 }], t).onfinish = () => ghost.remove();
+    img.animate([{ opacity: 0 }, { opacity: 1 }], t);
+  }
   function buocShow(focus) {
     fillGroup();
     const g = view ?? curGroup(), last = visits.length - 1, ids = groups[g];
@@ -964,7 +1026,9 @@ export function renderChatLesson(root, topic, options = {}) {
       }
     }
     const sc = screens[ids.at(-1)], state = visits[ids.at(-1)];
-    // chưa có lời Cherry: câu hỏi Thử ngay lên bong bóng (có thẻ/ví dụ đứng trước thì câu hỏi ở lại dưới thẻ)
+    // màn nào cũng có một câu ngắn của Cherry (thầy chốt 01/12/2026): bài chưa viết \cherry cho màn này thì thêm lời dự phòng
+    if (!say.length && chatThieuLoi(screens, ids)) say.push(text(chatLoiDuPhong(screens, ids, g)));
+    // vẫn chưa có lời Cherry: câu hỏi Thử ngay lên bong bóng (có thẻ/ví dụ đứng trước thì câu hỏi ở lại dưới thẻ)
     const stem = sc.type === 'quiz' && !say.length && !cards.length ? body.findIndex(el => el.matches('.chat-question')) : -1;
     if (stem >= 0) say.push(body.splice(stem, 1)[0].innerHTML);
     // lời phản hồi cuối (không còn gì để chạm phía sau) xuống dải đáy
@@ -980,15 +1044,15 @@ export function renderChatLesson(root, topic, options = {}) {
     };
     const added = [put(sayIn, say.map(s => `<p>${s}</p>`).join('')), put(stage, fig), put(cardsBox, cards.join('')),
       put(bodyBox, body.map(el => el.outerHTML).join('')), put(fbBox, fb ? fb.outerHTML : '')].flat();
-    sayIn.parentNode.hidden = !say.length;
+    sayIn.parentNode.toggleAttribute('data-trong', !say.length); // không lời: giữ chỗ bong bóng để Cherry không xê dịch
     chuHinh(stage);
     // có câu hỏi dưới hình: thu nhỏ hình để thấy đáp án; thêm thẻ nữa thì thu nhỏ cả khung thẻ
     stream.classList.toggle('mb-ask', !!body.length);
     stream.classList.toggle('mb-tight', !!(cards.length && body.length));
     foot.classList.toggle('ok', !!fb && !fb.matches('[data-wrong],[data-warn]'));
     foot.classList.toggle('bad', !!fb && fb.matches('[data-wrong],[data-warn]'));
-    const mood = chatImg(chatMood(sc, state, !g));
-    if (mood && face.getAttribute('src') !== mood) face.setAttribute('src', mood);
+    const mood = chatImg(chatMood(sc, state, !g, chatChuoiDung(screens, visits, ids.at(-1))));
+    if (mood && face.getAttribute('src') !== mood) doiMat(face, mood);
     // công thức mới: ẩn tới khi MathJax vẽ xong (không nháy chữ thô)
     const waiting = added.filter(node => /\$|\\\(|\\\[/.test(node.chatInner || ''));
     for (const node of waiting) node.style.visibility = 'hidden';
@@ -1192,6 +1256,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (state.correct || (kind0.can && kind !== 'sai')) delete state.msg;
     else if (kind === 'trung') state.msg = (TH_NAME[key] ? TH_NAME[key][0].toUpperCase() + TH_NAME[key].slice(1) : key) + ' có rồi!'; // liệt kê: chữ ghi hai lần
     else state.msg = (kind === 'sai' && sc.mau.nhac[key]) || sc.mau.hint;
+    if (!state.correct && state.msg) state.sai = (state.sai || 0) + 1;
     am(state.correct ? 'dung' : state.msg ? 'sai' : 'chon'); // can: đúng một bước mà chưa xong thì chỉ kêu khẽ
     refresh({ scrollToEnd: true, focus: state.correct || kind === 'sai' ? '[data-none]' : '.th-tok.live|.hs-grid.live' });
     if (kind === 'sai' || kind === 'trung') {
@@ -1277,6 +1342,7 @@ export function renderChatLesson(root, topic, options = {}) {
     const picked = quiz.opts[choice];
     (state['q' + index] ||= []).push(choice);
     am(picked.ok ? 'dung' : 'sai'); // Thử ngay, Cậu tính
+    if (!picked.ok) state.sai = (state.sai || 0) + 1; // nét mặt: sai thì động viên, chuỗi đúng ngay đếm lại
     if (picked.ok) {
       state['praise' + index] = praise[seenOptions++ % praise.length];
       if (sc.calc) state.steps = index + 1;
@@ -1327,6 +1393,7 @@ export function renderChatLesson(root, topic, options = {}) {
       const key = target.dataset.angle || target.dataset.region;
       state.hit = key;
       state.correct = key === (sc.tap?.ans || sc.region?.key);
+      if (!state.correct) state.sai = (state.sai || 0) + 1;
       am(state.correct ? 'dung' : 'sai'); // chạm hình
       refresh({ scrollToEnd: state.correct, focus: state.correct ? '[data-none]' : '.cat-hit[data-' +
         (sc.tap ? 'angle' : 'region') + '="' + CSS.escape(key) + '"]' });

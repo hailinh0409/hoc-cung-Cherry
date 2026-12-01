@@ -32,8 +32,10 @@ test('bài mẫu k8-b8 trạm 1: thẻ dài không gộp được với câu h�
   // Phông nội dung LM Sans 20px (01/12/2026): Quy tắc + Lưu ý + câu hỏi không vừa một màn. Sau khi chỉnh ước lượng theo số đo
   // thật (học thử k8-b1 01/12/2026: phân số trong dòng, không nhãn "Thử ngay", bong bóng ẩn) thì "Lưu ý" đi cùng câu hỏi áp dụng nó,
   // Quy tắc thành màn đọc riêng (đã thử ở 390×844: không cuộn)
+  // Sau đó bong bóng Cherry cao tối thiểu 3 dòng (thầy góp 01/12/2026: Cherry cùng cỡ, cùng chỗ mọi màn): vùng giữa thấp đi
+  // 17 px, "Lưu ý" không còn vừa cùng câu hỏi nên đi cùng thẻ Quy tắc thành màn đọc
   assert.deepEqual(groups.map(g => loai(screens, g)), [
-    ['calc'], ['tap'], ['read:quytac'], ['read:luuy', 'quiz'], ['vidu'], ['quiz'], ['quiz'], ['sao'], ['sao'], ['closing'],
+    ['calc'], ['tap'], ['read:quytac', 'read:luuy'], ['quiz'], ['vidu'], ['quiz'], ['quiz'], ['sao'], ['sao'], ['closing'],
   ]);
   // bỏ ngưỡng thì gộp như cũ
   assert.deepEqual(chatGroups(screens, () => true).map(g => loai(screens, g)).slice(2, 4),
@@ -206,5 +208,73 @@ test('kho hình dịch trên máy (ngan-hang/hinh): sha1 khớp mã TikZ, hình 
   for (const [h, x] of Object.entries(dm)) {
     assert.equal(sha1(x.tikz), h);
     if (!x.loi) assert.ok(svgzMay(h), h + ' thiếu file .svgz');
+  }
+});
+
+/* Thầy chốt 01/12/2026 (bài mẫu k8-b1): màn nào cũng có lời Cherry; Cherry đổi nét mặt theo tình huống; nhịp tương tác
+   không quá 2 câu chọn phương án liền nhau. */
+test('k8-b1: mọi màn có lời Cherry riêng; màn thiếu thì app thêm câu dự phòng ngắn theo loại màn, xoay vòng', async () => {
+  const { chatThieuLoi, chatLoiDuPhong } = await import('../client/chat.js');
+  for (const t of bai('k8-b1').trams) {
+    const { screens } = chatPlan(t.chat, [{ type: 'ex' }]);
+    for (const g of chatGroups(screens)) assert.ok(!chatThieuLoi(screens, g), t.name + ': ' + loai(screens, g));
+  }
+  const s = [{ type: 'read', kind: 'luuy', body: 'x' }, { type: 'quiz', quiz: { q: 'Câu?', opts: [] } },
+    { type: 'vidu', body: 'a', sol: 'b' }, { type: 'mau', mau: { prompt: 'Kéo!' } }, { type: 'read', kind: 'dinhnghia', cherry: 'Đây!' },
+    { type: 'sao' }, { type: 'closing' }];
+  assert.ok(chatThieuLoi(s, [0, 1]));
+  assert.ok(!chatThieuLoi(s, [3])); // lệnh \lamhinh lên bong bóng là lời riêng
+  assert.ok(!chatThieuLoi(s, [4]) && !chatThieuLoi(s, [5]) && !chatThieuLoi(s, [6]));
+  const loi = [0, 1, 2].map(k => chatLoiDuPhong(s, [0, 1], k));
+  assert.equal(new Set(loi).size, 3); // xoay vòng
+  assert.ok(loi.every(x => [...x.replace('\ten', 'Minh')].length <= 26)); // một dòng bong bóng
+  assert.notEqual(chatLoiDuPhong(s, [1]), chatLoiDuPhong(s, [2])); // câu thử khác ví dụ
+  // bong bóng luôn có ít nhất một dòng: ước chiều cao không còn cộng thêm chỗ cho màn "Cherry im lặng"
+  assert.equal(uocMan([the('Ngắn.')]).vung, VUA_MAN.vung);
+});
+
+test('nét mặt Cherry: hỏi suy-nghi, thẻ y-tuong, đúng khen, đúng ngay liền ≥ 3 câu ngac-nhien/vui, sai dong-vien', async () => {
+  const { chatMood, chatChuoiDung, chatDungNgay } = await import('../client/chat.js');
+  const q = { type: 'quiz', quiz: { q: 'Câu?', opts: [] } }, m = { type: 'mau', mau: {} }, sao = { type: 'sao', q: {} };
+  assert.equal(chatMood(q, {}), 'suy-nghi');
+  assert.equal(chatMood(q, { sai: 1 }), 'dong-vien'); // chọn sai, chưa chọn lại
+  assert.equal(chatMood(q, { correct: true, sai: 1 }), 'khen');
+  assert.equal(chatMood(q, { correct: true }, false, 3), 'ngac-nhien');
+  assert.equal(chatMood(q, { correct: true }, false, 4), 'vui');
+  assert.equal(chatMood(m, { msg: 'Biến ở mẫu!' }), 'dong-vien');
+  assert.equal(chatMood(sao, { tries: 1 }), 'dong-vien');
+  assert.equal(chatMood(sao, { done: true, last: true }), 'khen');
+  assert.equal(chatMood({ type: 'read', kind: 'dinhnghia' }, {}), 'y-tuong');
+  assert.equal(chatMood({ type: 'vidu' }, {}), 'y-tuong');
+  assert.equal(chatMood({ type: 'read', kind: 'luuy' }, {}), 'ngac-nhien');
+  // chuỗi đúng ngay: thẻ không ngắt chuỗi; câu có lần sai đếm lại
+  const sc = [q, { type: 'read', kind: 'quytac' }, m, q, sao, q];
+  const v = [{ correct: true }, {}, { correct: true }, { correct: true, sai: 1 }, { done: true, last: true }, { correct: true }];
+  assert.deepEqual([0, 2, 3, 4, 5].map(i => chatChuoiDung(sc, v, i)), [1, 2, 0, 1, 2]);
+  assert.equal(chatChuoiDung([q, m, q], [{ correct: true }, { correct: true }, { correct: true }], 2), 3);
+  assert.equal(chatDungNgay(sao, { done: true, tries: 1 }), false);
+  assert.equal(chatDungNgay({ type: 'read' }, {}), null);
+  // đổi nét mặt mượt, ảnh tải trước
+  const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
+  assert.match(chat, /function doiMat\(img, src\)/);
+  assert.match(chat, /chatMood\(sc, state, !g, chatChuoiDung\(screens, visits, ids\.at\(-1\)\)\)/);
+  const tt = readFileSync(new URL('../client/tai-truoc.js', import.meta.url), 'utf8');
+  assert.match(tt, /Object\.values\(CHERRY_IMG\)/);
+  // Cherry cùng cỡ, cùng chỗ mọi màn: bong bóng cao tối thiểu 3 dòng, màn không lời vẫn giữ chỗ; ước màn tính cỡ này
+  const css = readFileSync(new URL('../client/chat.css', import.meta.url), 'utf8');
+  assert.match(css, /\.mb-say\{[^}]*min-height:calc\(3em \* var\(--mb-dong\) \+ 24px\)/);
+  assert.match(css, /\.mb-talk\{[^}]*align-items:flex-start/);
+  assert.match(chat, /toggleAttribute\('data-trong', !say\.length\)/);
+  assert.equal(VUA_MAN.bongToiThieu, 3);
+});
+
+test('k8-b1: nhịp tương tác, không trạm nào quá 2 câu chọn phương án liền nhau; trạm nào cũng có tương tác khác', () => {
+  const LAM = ['quiz', 'tap', 'region', 'slide', 'mau', 'calc', 'act'];
+  for (const t of bai('k8-b1').trams) {
+    const lam = t.chat.parts[0].screens.filter(s => LAM.includes(s.type)).map(s => s.type);
+    let lien = 0, max = 0;
+    for (const x of lam) { lien = x === 'quiz' ? lien + 1 : 0; max = Math.max(max, lien); }
+    assert.ok(max <= 2, t.name + ': ' + lam.join(' '));
+    assert.ok(lam.some(x => x !== 'quiz'), t.name);
   }
 });

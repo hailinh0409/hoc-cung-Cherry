@@ -62,6 +62,8 @@ câu lấy sao …
 - Ví dụ tách khỏi thẻ.
 - `\luuy` nhiều ý thì tách ra, mỗi ý kèm một câu thử minh họa. Ý phụ chuyển sang `\tomtat`.
 
+**Mỗi màn có một câu `\cherry` riêng, ngắn; không quá 2 câu chọn phương án liền nhau** (thầy chốt 01/12/2026, cách làm ở [bai-mau-k8-b1.md](bai-mau-k8-b1.md) mục 3): xen kéo thả, chạm hình… bằng các hình mẫu app đã có.
+
 **Trạm không có thẻ trong SGK** (ví dụ trạm giải bài toán thực tế): tự lập thẻ ghi cách làm, phát biểu đủ ý (thầy chốt 01/12/2026).
 
 ## 4. Tự kiểm trước khi giao
@@ -72,4 +74,5 @@ câu lấy sao …
 4. Có thuật ngữ, kí hiệu nào dùng trước chỗ nó được dạy không, kể cả trong lệnh `\lamhinh`, phương án, lời nhắc?
 5. Tình huống mở bài đã được giải lại chưa?
 6. `node scripts/kiem-tram.mjs <file>` có ra 0 lỗi không? Không có dấu ":" đứng sát số hoặc công thức.
-7. Câu lấy sao giữ nguyên, trừ khi chúng hỏi thứ chat chưa dạy.
+7. Màn nào cũng có lời Cherry riêng chưa? Có trạm nào quá 2 câu chọn phương án liền nhau không? (`kiem-tram.mjs` cảnh báo cả hai.)
+8. Câu lấy sao giữ nguyên, trừ khi chúng hỏi thứ chat chưa dạy.

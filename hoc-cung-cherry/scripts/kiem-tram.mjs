@@ -6,6 +6,7 @@ import { join, basename } from 'node:path';
 import { parseBank, errorText } from '../lib/latex.js';
 import { instantiate } from '../lib/params.js';
 import { uocMan } from '../lib/vua-man.js';
+import { chatPlan, chatGroups, chatThieuLoi } from '../client/chat.js';
 
 const khungSrc = readFileSync(new URL('../client/khung-tram.js', import.meta.url), 'utf8');
 const KHUNG = JSON.parse(khungSrc.slice(khungSrc.indexOf('{'), khungSrc.indexOf('};') + 1));
@@ -97,6 +98,18 @@ for (const f of files) {
       const u = uocMan([s]);
       if (!u.vua) W.push(`${at}: ${s.type === 'vidu' ? 'ví dụ' : `thẻ "${s.kind === 'luuy' ? 'Lưu ý' : s.title || s.kind}"`} dài quá một màn điện thoại (ước ${u.cao}/${u.vung} px): "${String(s.body).slice(0, 40)}…" (mỗi thẻ một ý, ví dụ tách khỏi thẻ)`);
     });
+    // Màn nào cũng có một câu ngắn của Cherry (thầy chốt 01/12/2026): chia màn như màn theo bước (client/chat.js chatGroups),
+    // màn không có \cherry riêng (cũng không có lệnh \lamhinh, \chamhinh lên bong bóng) thì app phải dùng lời dự phòng: báo để viết câu riêng
+    const plan = chatPlan(t.chat, []).screens;
+    chatGroups(plan).filter(g => chatThieuLoi(plan, g)).forEach(g => {
+      const s = plan[g[0]], ten = s.type === 'read' ? (s.kind === 'luuy' ? 'thẻ Lưu ý' : `thẻ "${s.title || s.kind}"`) : s.type === 'vidu' ? 'ví dụ' : s.quiz ? `câu "${String(s.quiz.q).slice(0, 30)}…"` : s.type;
+      W.push(`${at}: màn bắt đầu bằng ${ten} chưa có lời Cherry riêng (app sẽ thêm câu dự phòng): viết \\cherry{…} ngắn trước lệnh đó`);
+    });
+    // Nhịp tương tác (thầy chốt 01/12/2026, bài mẫu k8-b1): không quá 2 câu chọn phương án liền nhau; xen kéo thả, chạm hình…
+    // (thẻ, ví dụ đứng giữa không ngắt chuỗi)
+    let lien = 0, maxLien = 0;
+    screens.filter(s => LAM.includes(s.type)).forEach(s => { lien = s.type === 'quiz' ? lien + 1 : 0; maxLien = Math.max(maxLien, lien); });
+    if (maxLien > 2) W.push(`${at}: có ${maxLien} câu chọn phương án liền nhau (nên ≤ 2): thay một câu bằng kéo thả, chạm hình… (\\lamhinh)`);
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });
     qs.forEach((q, j) => {

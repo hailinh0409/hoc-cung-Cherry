@@ -6,7 +6,11 @@
    thầy chốt LM Sans 01/12/2026, trước là Be Vietnam Pro 18px/1,5).
    Ước rộng tay: chữ thường ~9,4 px (đo trong trình duyệt 8,7 px, cộng dư 8% như khi đo Be Vietnam Pro 8,9 → 9,6); công thức theo số kí tự hiện ra (phân số lấy vế dài hơn, số mũ nhỏ hơn). */
 export const VUA_MAN = {
-  vung: 530,    // chiều cao vùng giữa (giữa bong bóng Cherry và nút đáy) khi bong bóng ≤ 2 dòng, trừ lề dưới
+  // chiều cao vùng giữa (giữa bong bóng Cherry và nút đáy), trừ lề dưới. Bong bóng cao tối thiểu 3 dòng (thầy góp 01/12/2026:
+  // Cherry cùng cỡ, cùng chỗ ở mọi màn): 3 × 29 + 20 lề + 4 viền = 111 px, không lề dưới; trước là 2 dòng + lề 12 = 94 px,
+  // vùng giữa 530 px. Nay hàng Cherry cao thêm 17 px nên vùng giữa 513 px khi thoại ≤ 3 dòng; thoại dài hơn mới thấp đi.
+  vung: 513,
+  bongToiThieu: 3,
   dong: 29,     // một dòng chữ đọc 20px × 1,45
   phanSo: 20,   // công thức hiển thị (dòng riêng) có \dfrac cao thêm (công thức theo cỡ chữ 20px)
   phanSoDong: 12, // \dfrac trong dòng chữ (thẻ, phương án) chỉ làm dòng đó cao thêm ~10–12 px (đo thật học thử k8-b1 01/12/2026:
@@ -15,7 +19,9 @@ export const VUA_MAN = {
   kiTu: 9.4,    // bề rộng trung bình một kí tự (LM Sans 20px)
   toan: 1.13,   // công thức: một đơn vị của rongCongThuc rộng gấp ngần này một chữ thường (MathJax theo cỡ 20px; hệ số đo khi 18px/9,6)
   rongThe: 330, rongHoi: 330, rongNoi: 242, rongPhanHoi: 360,
-  hinh: 352, hinhHoi: 209, hinhChat: 201, // sân khấu hình: một mình 38vh, có câu hỏi 21vh, có cả thẻ 20vh (+ viền, lề ~32)
+  // sân khấu hình: một mình 38vh, có câu hỏi 19vh, có cả thẻ 18vh (+ viền, lề ~32). Trước là 21vh, 20vh; bớt 2vh (17 px)
+  // khi bong bóng Cherry cao tối thiểu 3 dòng, để màn câu hỏi có hình TikZ vẫn không cuộn (đo học thử k8-b1 vòng 3).
+  hinh: 352, hinhHoi: 192, hinhChat: 184,
   khongNoi: 10,
   hongThe: 26, nhan: 20, tieuDe: 34, congThucRieng: 68, ganh: 12,
 };
@@ -65,7 +71,7 @@ export function caoThe(sc) {
   if (sc.type === 'vidu') return V.nhan + caoChu(sc.body) + caoChu(sc.sol) + String(sc.sol || '').split(/\\\\/).length * 8 + 10;
   return V.nhan + (sc.title && sc.kind !== 'luuy' ? V.tieuDe : 0) + caoChu(sc.body);
 }
-// lời Cherry của cả màn (bong bóng): quá 2 dòng thì vùng giữa thấp đi
+// lời Cherry của cả màn (bong bóng): quá 3 dòng (cỡ tối thiểu) thì vùng giữa thấp đi
 function dongNoi(screens) {
   const t = screens.map(sc => [sc.cherry, sc.type === 'mau' ? sc.mau?.prompt : '', (sc.tap || sc.region)?.prompt].filter(Boolean).join(' ')).join(' ');
   return t.trim() ? Math.ceil(rongChu(t) * V.kiTu * 1.06 / V.rongNoi) : 0;
@@ -96,8 +102,10 @@ export function uocMan(screens) {
   const hinh = !coHinh ? 0 : coHoi ? (the ? V.hinhChat : V.hinhHoi) : V.hinh;
   const phan = [hinh, the, ...lam.map(caoLam)].filter(Boolean);
   const cao = phan.reduce((a, b) => a + b, 0) + (phan.length - 1) * V.ganh;
-  const noi = dongNoi(screens);
-  // Cherry không nói gì (thẻ Lưu ý + câu hỏi): bong bóng ẩn, vùng giữa cao hơn ~10 px (đo k8-b1: 564 so với 554)
-  const vung = V.vung - Math.max(0, noi - 2) * V.dong + (noi ? 0 : V.khongNoi);
+  // Màn nào cũng có lời Cherry (thầy chốt 01/12/2026): bài không viết \cherry thì app thêm một câu dự phòng ngắn
+  // (client/chat.js chatLoiDuPhong), nên bong bóng luôn hiện, ít nhất một dòng. Trước đó màn không lời ẩn bong bóng,
+  // vùng giữa cao hơn ~10 px (V.khongNoi, đo k8-b1: 564 so với 554); nay không còn trường hợp ấy.
+  const noi = Math.max(1, dongNoi(screens));
+  const vung = V.vung - Math.max(0, noi - V.bongToiThieu) * V.dong;
   return { cao: Math.round(cao), the: Math.round(the), vung, vua: cao <= vung };
 }

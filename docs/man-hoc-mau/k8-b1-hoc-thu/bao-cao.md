@@ -242,3 +242,23 @@ V7 (màn Cherry không nói) chưa sửa, chờ thầy.
 
 Ảnh hưởng bài khác: k8-b8 trạm 1 đổi cách gộp ("Quy tắc" thành màn đọc riêng, "Lưu ý" đi cùng câu hỏi). Đã mở thử màn đó ở 390×844:
 nội dung 448 px, chỗ sau khi chọn sai 496 px, không cuộn (`sau-sua/k8-b8-t1-luuy-cau-hoi-sai.png`).
+
+## Vòng 3 (01/12/2026): lời Cherry mọi màn, nét mặt, xen kẽ tương tác, bong bóng 3 dòng (cổng 3042)
+
+Ảnh trong `vong3/` (125 màn, kịch bản như trên: Thử ngay chọn sai rồi đúng, mỗi kéo thả trạm 3–4 cố ý kéo sai một thẻ, hình lũy thừa chọn sai rồi đúng)
+và `vong3/dung-ngay/` (100 màn, làm đúng ngay mọi câu để xem nét mặt khi đúng liền nhiều câu).
+Kịch bản `hoc3.js` (bản mở rộng của `hoc2.js`: hình lũy thừa, kéo thả mới, đo nét mặt, vị trí Cherry, chiều cao bong bóng; `DUNG=1` là làm đúng ngay).
+
+| Kiểm | Kết quả |
+|---|---|
+| Màn phải cuộn | **0/125**, **0/100** |
+| Màn không có lời Cherry | **0** (trừ bản đồ) |
+| Vị trí, cỡ Cherry | cùng một chỗ ở mọi màn (14,113, 84×84 px) |
+| Bong bóng | 111 px (3 dòng) ở 100/116 màn; thoại dài hơn: 117 px (công thức cao), 146 px (4 dòng) |
+| Tràn ngang, chữ thô, `\ten`, công thức gãy, lỗi console | 0 |
+
+Nét mặt (đếm ở `vong3/`): suy-nghi 48 (đang hỏi), dong-vien 27 (chọn, kéo sai), khen 33, y-tuong 7 (thẻ), ngac-nhien 4 (Lưu ý), chao 4 (giới thiệu), vui 1 (kết trạm 4, 3 sao).
+Ở `dung-ngay/`: câu đúng thứ 1–2 liền nhau `khen`, thứ 3, 5… `ngac-nhien`, thứ 4, 6… `vui` (vd 010 ngac-nhien, 014 vui, 087 vui).
+
+Lần đầu chạy vòng 3 (bong bóng tối thiểu 3 dòng, hình chưa thu) có 6 màn câu hỏi kèm hình TikZ cuộn 17 px (004, 005, 036, 037, 117, 118):
+đã bớt sân khấu hình khi có câu hỏi 21vh → 19vh (có thẻ: 20vh → 18vh) và sửa ước lượng `lib/vua-man.js`; chạy lại thì 0 màn cuộn.

@@ -250,11 +250,15 @@
 .mb-star{font:800 15px system-ui,sans-serif;color:#f4a100;white-space:nowrap}
 .is-buoc .chat-current{background:none;color:#37464d;padding:2px 16px 6px;font:800 19px/1.25 "Baloo 2",system-ui,sans-serif;text-transform:none;letter-spacing:0}
 .is-buoc .chat-current small{display:block;font:800 12px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.03em;text-transform:uppercase}
-.mb-talk{display:flex;align-items:flex-end;gap:6px;padding:0 14px 10px;flex:none}
-.mb-face{width:84px;height:84px;flex:none;object-fit:contain}
-.mb-say{position:relative;flex:1;border:2px solid #e3e8ea;border-radius:18px;background:#fff;margin-bottom:12px}
-.mb-say::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
-.mb-sayin{position:relative;padding:10px 13px;max-height:26vh;overflow:auto;overflow-wrap:anywhere}
+/* Cherry cùng cỡ, cùng chỗ ở mọi màn (thầy góp 01/12/2026): bong bóng cao tối thiểu 3 dòng, thoại dài hơn mới cao thêm;
+   Cherry và đuôi bong bóng ngang giữa bong bóng 3 dòng; thoại dài hơn thì bong bóng dài xuống dưới, Cherry đứng yên. lib/vua-man.js tính chiều cao này khi ước màn có vừa không. */
+.mb-talk{position:relative;display:flex;align-items:flex-start;gap:6px;padding:0 14px 10px;flex:none}
+.mb-face{width:84px;height:84px;flex:none;object-fit:contain;margin-top:calc((3 * var(--mb-chu) * var(--mb-dong) + 24px - 84px) / 2)}
+.mb-face-cu{position:absolute;pointer-events:none}
+.mb-say{position:relative;flex:1;box-sizing:border-box;min-height:calc(3em * var(--mb-dong) + 24px);font-size:var(--mb-chu);display:flex;align-items:center;border:2px solid #e3e8ea;border-radius:18px;background:#fff}
+.mb-say[data-trong]{visibility:hidden}
+.mb-say::before{content:"";position:absolute;left:-11px;top:calc(1.5 * var(--mb-chu) * var(--mb-dong) + 1px);width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
+.mb-sayin{position:relative;flex:1;min-width:0;padding:10px 13px;max-height:26vh;overflow:auto;overflow-wrap:anywhere}
 .mb-sayin p{margin:0}.mb-sayin p+p{margin-top:6px}
 .mb-sayin strong{background:linear-gradient(transparent 55%,#ffe58a 55%)}
 .is-buoc .chat-feed{background:#fff}
@@ -291,8 +295,8 @@
 .mb-sheet .mb-cards{max-height:none;margin:12px 14px 18px}
 @keyframes mb-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.mb-sheet{animation:none}}
-.mb-ask .mb-stage .chat-figure svg,.mb-ask .mb-stage .chat-figure img{max-height:21vh}
-.mb-tight .mb-stage .chat-figure svg,.mb-tight .mb-stage .chat-figure img{max-height:20vh}
+.mb-ask .mb-stage .chat-figure svg,.mb-ask .mb-stage .chat-figure img{max-height:19vh}
+.mb-tight .mb-stage .chat-figure svg,.mb-tight .mb-stage .chat-figure img{max-height:18vh}
 
 /* Màn giới thiệu bài / trạm (thầy chốt 01/12/2026): Cherry to ở giữa màn, bong bóng ngay dưới, chữ nhỏ, nút Bắt đầu ở đáy.
    Cherry hiện ra: phóng nhẹ rồi nhún (0,45 giây), tắt khi máy đặt giảm chuyển động. */

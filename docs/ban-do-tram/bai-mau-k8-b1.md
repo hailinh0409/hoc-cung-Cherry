@@ -30,15 +30,41 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
 
 - **Khám phá → gọi tên → thẻ.** Ví dụ trạm 3: hỏi "số đứng trước các biến là?" → Cherry: "Số ấy gọi là hệ số" → thẻ.
 - **Thẻ đủ ý như SGK.** Định nghĩa đơn thức có đủ "một số, hoặc một biến, hoặc một tích…". Câu đọc hiểu ngay sau thẻ kiểm đúng phần dễ bị bỏ ($5$ và $x$ đứng riêng cũng là đơn thức).
-- **Mỗi `\luuy` một ý, kèm ngay một câu thử.** Trạm 1 có số thực bất kì, rồi chia cho số. Trạm 3 có số mũ 1, rồi số $0$ không có bậc.
-- **Câu thử là câu chọn 3–4 phương án, không dùng Có/Không.** Mỗi phương án sai là một lỗi hay gặp (xem mục 5).
+- **Mỗi `\luuy` một ý, kèm ngay một câu thử hoặc một lượt kéo thả.** Trạm 1 có số thực bất kì (kéo thả), rồi chia cho số. Trạm 3 có số mũ 1, rồi số $0$ không có bậc (kéo thả theo bậc).
+- **Câu chọn là câu 3–4 phương án, không dùng Có/Không.** Mỗi phương án sai là một lỗi hay gặp (xem mục 5).
 - **Lời `\sai` có hai vế:** chỉ chỗ nhầm, rồi nhắc ý trong thẻ. Vế nhắc lặp lại nhiều lần trong file không sao, vì học sinh chỉ thấy khi chọn sai.
 - **Kéo thả (`\hinhmau{phan-loai}`) để phân loại**, kèm `\nhac` riêng cho thẻ dễ nhầm. Ví dụ: $-2xy^2$ có dấu trừ là dấu của số, không phải phép trừ.
 - **`\vidu` tách khỏi thẻ.** Các bước thẳng hàng, sau đó là một câu tự làm chỉ thêm một yếu tố mới.
+- **Nhịp tương tác: không quá 2 câu chọn phương án liền nhau** trong một trạm (thẻ, ví dụ đứng giữa không ngắt chuỗi). Thầy chốt 01/12/2026. Xen bằng kiểu app đã có:
+  - kéo thả `\hinhmau{phan-loai}` để phân loại, xếp vào nhóm, hoặc **ghép phép tính với kết quả** (nhãn ô là kết quả, thêm một ô bẫy không có thẻ cho lỗi hay gặp);
+  - `\hinhmau{luy-thua}{… thao=nhan}` để chạm bung lũy thừa rồi chọn số mũ.
+  - Ở k8-b1: trạm 1 câu số thực → kéo thả "Đơn thức / Không phải"; trạm 2 câu $x^2y\cdot 4x$ → hình $x^2\cdot x^1=x^{\square}$; trạm 3 câu "bậc của $-7$" → kéo thả theo bậc (Bậc 0, Bậc 1, Không có bậc); trạm 4 câu "đồng dạng với $2x^2y$" → kéo vào nhóm đồng dạng $x^2y$ / $xy^2$, câu $5xy-8xy$ → kéo phép tính đến kết quả (ô bẫy $-3x^2y^2$).
+  - *Vì sao:* toàn câu chọn thì học sinh dễ đoán, đọc lướt; kéo, chạm buộc nhìn từng đối tượng. Lỗi hay gặp vẫn giữ, nằm trong `\nhac` của từng thẻ.
+  - `kiem-tram.mjs` cảnh báo trạm có quá 2 câu chọn liền nhau. Kiểu app chưa có (gõ số mũ, điền đáp số ngay trong chat) thì không tự chế, ghi đề xuất cho thầy.
+- **Màn nào cũng có một câu ngắn của Cherry.** Thầy chốt 01/12/2026.
+  - Viết `\cherry{…}` riêng, ngắn, hợp nội dung trước **mỗi** lệnh sẽ thành một màn: trước `\luuy` (vd "Biến không ghi số mũ thì sao?"), trước câu thử đứng một mình (vd "Chia cho số hay chia cho biến đây?"). Lệnh `\lamhinh` lên bong bóng cũng tính là lời.
+  - `\luuy` và câu thử có thể bị tách thành hai màn khi không vừa; khi ấy cả hai cần lời riêng. Cứ viết `\cherry` trước cả hai; nếu vừa một màn thì hai câu hiện chung bong bóng.
+  - `kiem-tram.mjs` cảnh báo màn chưa có lời riêng. Màn nào vẫn thiếu thì app thêm một câu dự phòng ngắn theo loại màn (thẻ, lưu ý, ví dụ, câu thử, kéo thả), nhưng câu riêng bao giờ cũng tốt hơn.
+- **Nét mặt Cherry đổi theo tình huống** (app tự làm, bài không viết gì; chỉ dùng 7 ảnh sẵn có, đổi mờ dần 0,2 giây, ảnh tải trước ở màn giới thiệu):
+
+  | Tình huống | Nét mặt |
+  |---|---|
+  | Màn giới thiệu bài, trạm | `chao` |
+  | Đưa câu hỏi, chờ trả lời | `suy-nghi` |
+  | Ra thẻ kiến thức, ví dụ | `y-tuong` |
+  | Ra thẻ Lưu ý | `ngac-nhien` |
+  | Trả lời đúng | `khen` |
+  | Đúng ngay lần đầu liền 3, 5… câu | `ngac-nhien`; liền 4, 6… câu: `vui` |
+  | Chọn, kéo, chạm sai | `dong-vien` |
+  | Tổng kết trạm | 3 sao `vui`, 1–2 sao `khen`, 0 sao `dong-vien` |
 
 ## 4. Trình bày trên điện thoại
 
 - **Mỗi màn đọc hết không cuộn.** Thẻ dài thì tách. Lời Cherry ngắn nhất có thể, hình nói thay chữ.
+- **Cherry cùng cỡ, cùng chỗ ở mọi màn** (thầy góp 01/12/2026: ảnh Cherry và bong bóng hay đổi cỡ theo độ dài thoại).
+  - Bong bóng cao tối thiểu 3 dòng (111 px với chữ 20px/1,45); thoại dài hơn 3 dòng mới cao thêm.
+  - Cherry và đuôi bong bóng ở giữa theo chiều dọc. Màn không có lời vẫn giữ chỗ bong bóng.
+  - Ước chiều cao màn (`lib/vua-man.js`) đã tính cỡ tối thiểu này, nên lời tới 3 dòng không làm màn cuộn.
 - **Hình cho mọi đồ vật có nhắc tới.** Bài nói "hộp", "thùng" thì phải có hình TikZ. Cách làm:
   - Đặt `font=\large` để nhãn khoảng 13 px trên điện thoại.
   - Dịch hình vào kho máy (`ngan-hang/hinh/`). Chỉ đẩy lên khi thầy nói phát hành.
