@@ -1,6 +1,6 @@
 # Tiền tệ mua sắm: Quả Cherry vàng (Golden Cherry)
 
-> 01/12/2026 · **Thầy đã chốt toàn bộ. Đã làm mã** (chưa commit, chờ thầy xem). Xem mục "Trạng thái mã" ở cuối.
+> 01/12/2026 · **Thầy đã chốt toàn bộ. Đã làm mã**, đã commit (db7b47e, nhánh `claude/ban-do-tram`), chưa đẩy lên GitHub. Xem mục "Trạng thái mã" ở cuối.
 
 **Thầy chốt:** XP chỉ là đơn vị tính để lên cấp, không còn tác dụng nào khác. Tiền tệ là **Quả Cherry vàng** (gọi tắt Golden Cherry; trong bảng dưới viết "quả"). Nhận quả từ chuỗi ngày học, bài thầy giao (đúng hạn), bản đồ, Thi đấu, nhiệm vụ ngày và thử thách cả khối.
 
@@ -256,7 +256,7 @@ Không còn. Bước tiếp theo: thầy cho bắt đầu làm mã theo mục 6 
 
 ---
 
-## Trạng thái mã (01/12/2026, chưa commit)
+## Trạng thái mã (01/12/2026, commit db7b47e)
 
 **Đã làm**
 - `lib/cherry-vang.js` (mới): bảng thưởng, trần ngày, thưởng ra mắt, thưởng cuối mùa. Ghép vào app qua `scripts/build-app.mjs`.
