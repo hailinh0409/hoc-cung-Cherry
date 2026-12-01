@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Màn học mẫu · Cherry</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#e9eef0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#1e2b31;display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:400px;min-height:100vh;background:#fff;display:flex;flex-direction:column;position:relative}
+/* Thanh trên: đóng, tiến độ, sao */
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px 8px}
+.x{width:32px;height:32px;border:0;background:none;color:#9aa6ab;font-size:28px;line-height:1;cursor:pointer}
+.bar{flex:1;height:14px;border-radius:99px;background:#e6ebed;overflow:hidden}
+.bar i{display:block;height:100%;width:40%;background:#ff8a3d;border-radius:99px;transition:width .4s}
+.star{font:800 15px system-ui;color:#f4a100}
+.tag{padding:2px 16px 8px;font:800 20px "Baloo 2",system-ui;color:#37464d}
+/* Cherry + bong bóng thoại */
+.talk{display:flex;align-items:flex-end;gap:8px;padding:0 16px 12px}
+.talk img{width:92px;height:92px;flex:none;object-fit:contain}
+.bubble{position:relative;flex:1;border:2px solid #e3e8ea;border-radius:18px;padding:12px 14px;font-size:17px;line-height:1.45;margin-bottom:14px;background:#fff}
+.bubble::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
+.bubble b{color:#d9480f}
+/* Sân khấu: hình học, công thức chiếm trọn bề ngang */
+.stage{border-top:2px solid #eef2f3;border-bottom:2px solid #eef2f3;background:#fafbfc;padding:8px 0}
+.stage svg{display:block;width:100%;height:auto}
+.ang{fill:none;stroke:transparent;stroke-width:26;cursor:pointer}
+.arc{fill:none;stroke:#8a979c;stroke-width:3;pointer-events:none;transition:stroke .2s}
+.g.on .arc{stroke:#1c7ed6;stroke-width:5}
+.g.ok .arc{stroke:#2b8a3e;stroke-width:5}
+.g.bad .arc{stroke:#e03131;stroke-width:5}
+.g.hint .arc{stroke:#f08c00;stroke-width:4;stroke-dasharray:6 4}
+.lbl{font:italic 600 20px "Times New Roman",serif;fill:#1e2b31}
+.num{font:700 15px system-ui;fill:#7b878c}
+/* Thẻ kiến thức + công thức */
+.card{margin:14px 16px 4px;border:2px solid #f5c84c;background:#fff8e1;border-radius:16px;padding:12px 14px}
+.card h4{font:800 13px system-ui;letter-spacing:.06em;color:#b7791f;text-transform:uppercase;margin-bottom:6px}
+.card p{font-size:16px;line-height:1.5}
+.f{display:block;text-align:center;font-size:26px;margin:10px 0 4px;font-family:"Times New Roman",serif}
+math{font-size:1.2em}
+.gtkl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin-top:8px;border-top:1px dashed #e7c66b;padding-top:8px}
+.gtkl b{color:#b7791f}
+.hide{display:none!important}
+/* Đáy: nút Kiểm tra, dải phản hồi */
+.foot{margin-top:auto;padding:14px 16px 22px;border-top:2px solid #eef2f3;background:#fff}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;font:800 17px system-ui;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f}
+.btn:disabled{background:#e6ebed;color:#a8b3b7;box-shadow:0 4px 0 #d3dadd;cursor:default}
+.fb{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:16px;line-height:1.4}
+.fb strong{display:block;font-size:19px}
+.foot.ok{background:#e6f6e6}.foot.ok .fb{color:#2b8a3e}.foot.ok .btn{background:#2f9e44;box-shadow:0 4px 0 #237032}
+.foot.bad{background:#ffe9e9}.foot.bad .fb{color:#c92a2a}.foot.bad .btn{background:#e03131;box-shadow:0 4px 0 #a51d1d}
+.note{font-size:12px;color:#8a979c;text-align:center;padding:10px 16px 0}
+</style></head>
+<body><div class="phone">
+  <div class="top"><button class="x" aria-label="Đóng">×</button><div class="bar"><i id="pg"></i></div><span class="star">★ 0</span></div>
+  <div class="tag">Tổng ba góc trong tam giác</div>
+
+  <div class="talk">
+    <img id="face" src="__SUY__" alt="Cherry">
+    <div class="bubble" id="say">Qua <b>A</b> kẻ $xy$ song song $BC$. Chạm góc ở đỉnh A <b>bằng góc B</b>!</div>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 390 290" role="img" aria-label="Tam giác ABC, đường xy qua A song song BC">
+      <line x1="18" y1="60" x2="372" y2="60" stroke="#1c7ed6" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <text class="lbl" x="18" y="50">x</text><text class="lbl" x="360" y="50">y</text>
+      <polygon points="195,60 60,250 330,250" fill="#fff" stroke="#1e2b31" stroke-width="3" stroke-linejoin="round"/>
+      <!-- góc B, góc C (cho sẵn) -->
+      <path class="arc" d="M92,250 A32,32 0 0 0 78.5,223.9" style="stroke:#e8590c;stroke-width:4"/>
+      <path class="arc" d="M298,250 A32,32 0 0 1 311.5,223.9" style="stroke:#7048e8;stroke-width:4"/>
+      <text class="num" x="96" y="240">B̂</text><text class="num" x="282" y="240">Ĉ</text>
+      <!-- ba góc chạm được ở A -->
+      <g class="g" data-k="xab"><path class="ang" d="M165,60 A30,30 0 0 0 177.6,84.5"/><path class="arc" d="M165,60 A30,30 0 0 0 177.6,84.5"/></g>
+      <g class="g" data-k="bac"><path class="ang" d="M182.3,77.9 A22,22 0 0 0 207.7,77.9"/><path class="arc" d="M182.3,77.9 A22,22 0 0 0 207.7,77.9"/></g>
+      <g class="g" data-k="yac"><path class="ang" d="M225,60 A30,30 0 0 1 212.4,84.5"/><path class="arc" d="M225,60 A30,30 0 0 1 212.4,84.5"/></g>
+      <text class="lbl" x="187" y="45">A</text><text class="lbl" x="38" y="272">B</text><text class="lbl" x="336" y="272">C</text>
+    </svg>
+  </div>
+
+  <div class="card hide" id="card">
+    <h4>Định lí</h4>
+    <p>Tổng ba góc của một tam giác bằng $180^\circ$.</p>
+    <span class="f"><math><mover><mi>A</mi><mo>^</mo></mover><mo>+</mo><mover><mi>B</mi><mo>^</mo></mover><mo>+</mo><mover><mi>C</mi><mo>^</mo></mover><mo>=</mo><msup><mn>180</mn><mo>∘</mo></msup></math></span>
+    <div class="gtkl"><b>GT</b><span>△ABC</span><b>KL</b><span><math><mover><mi>A</mi><mo>^</mo></mover><mo>+</mo><mover><mi>B</mi><mo>^</mo></mover><mo>+</mo><mover><mi>C</mi><mo>^</mo></mover><mo>=</mo><msup><mn>180</mn><mo>∘</mo></msup></math></span></div>
+  </div>
+
+  <div class="foot" id="foot">
+    <div class="fb hide" id="fb"></div>
+    <button class="btn" id="go" disabled>Kiểm tra</button>
+  </div>
+  <p class="note">Màn mẫu bố cục (01/12/2026): Cherry và bong bóng thoại ở trên, sân khấu hình, công thức trọn bề ngang ở giữa, nút ở đáy.</p>
+</div>
+<script>
+const IMG={suy:'__SUY__',khen:'__KHEN__',dv:'__DV__'};
+const $=id=>document.getElementById(id);
+const say=$('say'),face=$('face'),foot=$('foot'),fb=$('fb'),go=$('go');
+// Đổi $…$ đơn giản thành chữ nghiêng (bản mẫu)
+const tex=s=>s.replace(/\$\\?([^$]*)\$/g,(m,x)=>'<i style="font-family:Times New Roman,serif;font-size:1.1em">'+x.replace('^\\circ','°')+'</i>');
+say.innerHTML=tex(say.innerHTML);document.querySelector('.card p').innerHTML=tex(document.querySelector('.card p').innerHTML);
+let pick=null,step=0,tries=0;
+document.querySelectorAll('.g').forEach(g=>g.onclick=()=>{ if(step!==0||foot.classList.contains('ok'))return;
+  document.querySelectorAll('.g').forEach(x=>x.classList.remove('on','bad'));g.classList.add('on');pick=g.dataset.k;go.disabled=false;
+  foot.className='foot';fb.classList.add('hide');go.textContent='Kiểm tra';});
+go.onclick=()=>{
+  if(step===0&&!foot.classList.contains('ok')&&!foot.classList.contains('bad')){
+    const g=document.querySelector('.g.on');
+    if(pick==='xab'){g.classList.replace('on','ok');foot.className='foot ok';face.src=IMG.khen;
+      fb.innerHTML='<div><strong>Chuẩn!</strong>Góc xAB và góc B là hai góc so le trong.</div>';go.textContent='Tiếp tục';$('pg').style.width='60%';}
+    else{g.classList.replace('on','bad');foot.className='foot bad';face.src=IMG.dv;tries++;
+      fb.innerHTML='<div><strong>Chưa đúng</strong>'+(pick==='bac'?'Đó là góc của tam giác. Tìm góc nằm giữa <i>Ax</i> và cạnh <i>AB</i>.':'Góc này cùng phía với C. Nhìn sang phía B.')+'</div>';go.textContent='Thử lại';}
+    fb.classList.remove('hide');return;}
+  if(foot.classList.contains('bad')){foot.className='foot';fb.classList.add('hide');document.querySelectorAll('.g').forEach(x=>x.classList.remove('bad','on'));go.disabled=true;go.textContent='Kiểm tra';return;}
+  if(step===0){step=1;document.querySelector('[data-k="yac"]').classList.add('ok');document.querySelector('[data-k="bac"]').classList.add('hint');
+    say.innerHTML=tex('Ba góc ở A ghép lại thành <b>góc bẹt</b> $xAy$. Vậy ba góc của tam giác…');face.src=IMG.suy;
+    foot.className='foot';fb.classList.add('hide');go.textContent='Tiếp tục';$('pg').style.width='80%';return;}
+  if(step===1){step=2;$('card').classList.remove('hide');say.innerHTML='Đúng với <b>mọi</b> tam giác đấy!';face.src=IMG.khen;$('pg').style.width='100%';go.textContent='Xong';return;}
+};
+</script></body></html>
