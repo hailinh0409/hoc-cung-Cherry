@@ -306,6 +306,12 @@
 .mb-imeta li::before{content:counter(mb);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#ffd23f;color:#5a4300;font:800 13px Nunito,system-ui,sans-serif}
 .mb-intro .mb-row{padding:12px 14px max(16px,env(safe-area-inset-bottom));border-top:2px solid #eef2f3}
 .cherry-chat .mb-row button[data-start]{flex:1;min-height:56px;border:0;font:800 19px "Baloo 2",system-ui,sans-serif;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;border-radius:16px;letter-spacing:.03em;text-transform:uppercase}
+/* Tải trước (client/tai-truoc.js): nút Bắt đầu chờ, chữ "Đang chuẩn bị…" + thanh nhỏ; mạng chậm thì ghi nhỏ phía trên nút */
+.cherry-chat .mb-row button[data-start]:disabled{background:#e6ebed;color:#6f7f85;box-shadow:0 4px 0 #d3dadd;text-transform:none}
+button .tt-cho{display:block}
+button .tt-bar{display:block;height:5px;margin:4px auto 0;width:60%;max-width:180px;border-radius:3px;background:rgba(0,0,0,.1);overflow:hidden}
+button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-radius:3px;transition:width .2s}
+.tt-cham{margin:0;padding:6px 14px 0;font:600 13px Nunito,system-ui,sans-serif;color:#8a979c;text-align:center}
 @keyframes mb-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}80%{transform:scale(.97)}100%{transform:none}}
 @keyframes mb-in{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.mb-iface,.mb-ibub{animation:none}}

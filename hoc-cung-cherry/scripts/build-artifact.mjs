@@ -96,7 +96,7 @@ js = must(js, '/*@@LESSON@@*/', ['client/ctsvg.js', 'client/phanloai.js', 'clien
 js = must(js, '/*@@LESSON@@*/', strip(R('client/bieudo.js')) + '\n/*@@LESSON@@*/');
 // Hình mẫu nhóm G (lưới ô vuông, thẻ hình đối xứng, chọn cụm chữ)
 js = must(js, '/*@@LESSON@@*/', ['client/luoi.js', 'client/doixung.js', 'client/chonchu.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 // Artifact chỉ có một trang: nhúng ảnh Cherry (public/cherry/*.webp) thay cho đường dẫn tải riêng của bản thật
 js = must(js, "CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V", "CHERRY_IMG[n]=CHERRY_DATA[n]");

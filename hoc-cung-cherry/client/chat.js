@@ -838,6 +838,9 @@ export function renderChatLesson(root, topic, options = {}) {
   const foot = $('.mb-foot'), sheet = $('.mb-sheet'), face = $('.mb-face'), starBox = $('.mb-star');
   const backBtn = $('[data-back]'), cardsBtn = $('[data-cards]');
   if (intro) { typeset($('.mb-intro')); setTimeout(() => shell.isConnected && am('hien'), 250); } // Cherry xuất hiện (sau tiếng chạm trạm): âm thật nhẹ
+  // Tải trước phần sắp học (client/tai-truoc.js qua client/tram.js): có màn giới thiệu thì nút Bắt đầu chờ tải xong
+  // (có hạn giờ, không khóa học sinh); không có thì tải ngầm.
+  Promise.resolve(options.chuanBi?.(intro ? $('[data-start]') : null)).catch(() => {});
   if (buoc) rows.push(stream); // thao tác chạm/kéo chỉ nhận trong màn đang hiện
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
     if (!follow) return;

@@ -47,7 +47,7 @@ js = must(js, '/*@@LESSON@@*/', ['client/ctsvg.js', 'client/phanloai.js', 'clien
 js = must(js, '/*@@LESSON@@*/', strip(R('client/bieudo.js')) + '\n/*@@LESSON@@*/');
 // Hình mẫu nhóm G (lưới ô vuông, thẻ hình đối xứng, chọn cụm chữ)
 js = must(js, '/*@@LESSON@@*/', ['client/luoi.js', 'client/doixung.js', 'client/chonchu.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js') + R('client/avatar-du-lieu.js') + R('client/avatar-anh.js')); // avatar ảnh: P.avatar 12..19
 js = must(js, "function login(view='in',msg=''){", "function login_artifact(view='in',msg=''){");
 js = must(js, 'function start(){', 'function start_artifact(){');

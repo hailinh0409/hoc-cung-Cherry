@@ -101,8 +101,13 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
   const S=saoPick(t,i);let qs=[];try{qs=S.pick.map(k=>inst(tr.qs[k],{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
   G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
   let go=null;
+  // Tải trước (client/tai-truoc.js): màn giới thiệu chờ tải xong trạm này (mọi màn, câu lấy sao đã sinh số) mới cho Bắt đầu;
+  // không có màn giới thiệu (chat kiểu cũ, đang học dở, "Làm lại lấy 3 sao") thì tải ngầm, không chặn. Trạm kế tải ngầm sau đó.
+  const TN=nguonTram(t,i,qs.map(({raw,...q})=>q));
+  const chuanBi=btn=>choNut(btn,TN.chinh,btn?{}:{han:0}).then(()=>{if(TN.ke.length)taiNgam(TN.ke,1500)});
   renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
     intro:manBuoc(t)?chatIntro(t.trams,i,L,mode):null, // màn giới thiệu bài (trạm 1) / trạm (trạm 2+), không có khi "Làm lại lấy 3 sao"
+    chuanBi,
     onClose:()=>{sfx.tap();journey()},
     onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
     // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)
