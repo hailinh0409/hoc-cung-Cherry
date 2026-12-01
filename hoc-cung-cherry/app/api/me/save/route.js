@@ -12,5 +12,5 @@ export async function POST(req) {
   try { clean = sanitize(row?.data, doc, a); } catch (e) { return fail(e.message); }
   const { error } = await db.from('ltt_players').upsert({ account_id: a.id, data: clean, saved_at: new Date().toISOString() });
   if (error) return fail('Chưa lưu được', 500);
-  return json({ ok: true, xp: clean.xp, lp: clean.lp, spent: clean.spent, own: clean.own, eq: clean.eq });
+  return json({ ok: true, xp: clean.xp, lp: clean.lp, spent: clean.spent, own: clean.own, eq: clean.eq, gc: clean.gc, gc0: clean.gc0, gcm: clean.gcm, gcL: clean.gcL, gcH: clean.gcH, gs: clean.gs });
 }

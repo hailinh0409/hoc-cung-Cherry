@@ -115,7 +115,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       // 0 sao: nhắc lại ý chính của trạm ngay trong chat (chỉ xem), không bắt làm lại
       const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read').map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
       return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // 0 sao: không hiện ba sao trống
-          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP</p></div>`:''),
+          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
         label:i+1<n?`Trạm ${i+2} ›`:nt?'Bài tiếp theo ›':'Về bản đồ',
         retry:st<3&&S.canFresh?'Làm lại lấy 3 sao':''}},
@@ -123,4 +123,4 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
     finish:()=>{sfx.tap();(go||journey)()}})}
 // Rương bài: lần đầu qua hết các trạm thì mở, cộng XP. Trả về số XP vừa nhận (0 nếu chưa mở hoặc đã mở trước đó).
 function tramChest(t){if(GV()||!topicDone(t))return 0;P.tch=P.tch||{};if(P.tch[t.id])return 0;
-  P.tch[t.id]=vnDay();addXP(TRAM_CHEST_XP);save();syncMine();return TRAM_CHEST_XP}
+  P.tch[t.id]=vnDay();addXP(TRAM_CHEST_XP);addCV(CV.ruong);save();syncMine();return TRAM_CHEST_XP}

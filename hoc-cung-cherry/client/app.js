@@ -28,7 +28,6 @@ const tierP=p=>{let t=tierOfP(p);if(p&&p.season&&p.season!==seasonName())t=seaso
 const tierMe=()=>Number.isInteger(P&&P.tier)?P.tier:tierOfP(P);
 const progTxt=(t,p)=>t>=TOP?`Phong độ ${pdOf(p.tdh)}`:barFull(t,p.lp)?'Chờ thi thăng hạng':barPct(t,p.lp)+'%';
 const TYPE={ex:'Trắc nghiệm',extf:'Đúng / Sai',exfb:'Điền đáp số',exmatch:'Nối ý',exsx:'Sắp xếp lời giải',exsd:'Sơ đồ đi lên',extl:'Tự luận'};
-const HINT_XP=10; // mỗi gợi ý tự luận mở lần đầu trừ 10 XP trong Ví XP (khớp HINT_XP ở lib/validate.js)
 const MODE={so:'Làm lại câu sai',one:'Câu đã lưu',rank:'Thi đấu',de:'Ôn tập'};
 const RANK_TIME=[30,45,60,90],RANK_PTS=[10,15,20,30],RANK_PICK=[3,3,2,2],RANK_BY_TIER=[[8,2,0,0],[6,4,0,0],[5,5,0,0],[5,3,2,0],[3,3,4,0],[0,5,5,0],[0,3,5,2],[0,0,6,4]];
 const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#d6f7e6','#1fa86b'],['#fff1c2','#e0a100'],['#ffe0ec','#e84a8a']];
@@ -260,12 +259,14 @@ function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   const today=vnDay(),S=P.st||{},sk=liveStreak(S,today),learned=S.last_day===today,lv=level(P.xp),[a,b]=lvBounds(lv),id=$$('.scr.on')[0]?.id;
   const back=['grades','anh','area','journey','ontap','redo','ranked','theory','tlde','thidx'].includes(id);
   const markup=`${back?`<button class="ico" data-back aria-label="Quay lại">${backIco}</button>`:''}
-   <button class="me" data-me>${avatarOf(P,40)}<span><b>${esc(P.nick||ACC.name)}</b><small>Cấp ${lv} · ${P.xp} XP</small><i class="xpb"><i style="width:${Math.min(100,(P.xp-a)/(b-a)*100)}%"></i></i></span></button>
+   <button class="me" data-me>${avatarOf(P,40)}<span><b>${esc(P.nick||ACC.name)}</b><small>Cấp ${lv}</small><i class="xpb"><i style="width:${Math.min(100,(P.xp-a)/(b-a)*100)}%"></i></i></span></button>
+   ${ACC.teacher?'':`<button class="cvc" data-cv aria-label="Quả Cherry vàng">${cvIco(20)}<b>${fmtXP(bal())}</b></button>`}
    <div class="stk${learned?'':' off'}" title="Chuỗi ngày học">${flame(!learned,26)}<b>${sk}</b><span class="shl">${shieldSVG.repeat(S.shields??1)}</span></div>`;
   if (id === 'grades' && el.dataset.lastMarkup === markup) return;
   el.dataset.lastMarkup = markup;
   el.innerHTML = markup;
   el.querySelector('[data-me]').onclick=()=>{sfx.tap();profFrom=id;profile(ACC.id)};
+  const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shopFrom='subj';shop()};
   const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?onTap():journey()}}
 
 /* ---------- đăng nhập ---------- */
@@ -323,8 +324,9 @@ function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.tea
   P=Object.assign(newP(),store.get('ltt:p:'+ACC.id,{}));const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);if(!Number.isInteger(P.tier))P.tier=tierOf(P.lp);
   if(!P.nick)P.nick='';curK=ACC.khoi;if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
   if(!ACC.teacher&&isDefault){subjects();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
-    $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=closeOvl}
-  else subjects()}
+    $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=()=>{closeOvl();if(!P.cvh)setTimeout(cvHello,300)}}
+  else{subjects();if(!ACC.teacher&&!P.cvh)setTimeout(cvHello,400)}
+  if(!ACC.teacher){cvInit();hwReward()}}
 function logout(view){ACC=null;P=null;store.del('ltt:acc');login(view||'in')}
 
 /* ---------- chọn khối ---------- */
@@ -386,8 +388,16 @@ function grades(){show('grades');
 const fmtDue=d=>new Date(d).toLocaleString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 function asgStatus(a,ptOf){const t=TOPICS.find(x=>x.id===a.topicId);const need=Math.max(1,Math.min(a.levels,t?nMan(t):a.levels));let passed=0,last=null;
   for(let l=0;l<need;l++){const p=ptOf(a.topicId+'|'+l);if(!p)continue;passed++;if(!last||p>last)last=p}
-  const complete=passed>=need;return {need,passed,complete,late:!!a.due&&complete&&last>a.due,overdue:!!a.due&&!complete&&Date.now()>Date.parse(a.due)}}
+  const complete=passed>=need;return {need,passed,complete,last,late:!!a.due&&complete&&last>a.due,overdue:!!a.due&&!complete&&Date.now()>Date.parse(a.due)}}
 function dueLabel(a,s){if(s.complete)return s.late?'Xong (muộn)':'Đã xong';if(!a.due)return 'Không hạn';if(s.overdue)return 'Quá hạn';const h=(Date.parse(a.due)-Date.now())/36e5;return h<24?`Còn ${Math.max(1,Math.round(h))} giờ`:`Còn ${Math.ceil(h/24)} ngày`}
+// Quả Cherry vàng cho bài thầy giao xong đúng hạn (thầy chốt 01/12/2026). Xong trước lúc giao cũng là đúng hạn;
+// bài không hạn: xong trong CV_GIAO_NGAY ngày kể từ lúc giao. Xong sau hạn: chỉ XP như thường. Bài hết hạn trước ngày đổi tiền: không tính.
+function hwReward(){if(!P||!ACC||ACC.teacher||!P.cvt)return;P.hwg=P.hwg||{};let got=0;
+  for(const a of ASG){if(a.khoi!==ACC.khoi||!a.id||a.id in P.hwg||!TOPICS.some(t=>t.id===a.topicId))continue;const s=asgStatus(a,myPt);if(!s.complete)continue;
+    const due=a.due?Date.parse(a.due):Date.parse(a.created||0)+CV_GIAO_NGAY*864e5;if(due<Date.parse(P.cvt)){P.hwg[a.id]=0;continue}
+    const ok=a.due?!s.late:!s.last||Date.parse(s.last)<=due;P.hwg[a.id]=ok?1:0;
+    if(ok)got+=CV.giao+(Array.from({length:s.need},(_,l)=>P.best[a.topicId+'|'+l]>=3).every(Boolean)?CV.giao3:0)}
+  if(got){addCV(got);save();syncMine()}}
 const myPt=k=>(P.pt&&P.pt[k])||(P.best[k]>0?'1970':null);
 const asgFor=t=>ASG.filter(a=>a.topicId===t.id&&a.khoi===t.khoi).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'))[0];
 function counts(){return {nb:nbList().length,saved:Object.keys(P.saved||{}).length}}
@@ -576,8 +586,8 @@ function tlStat(k,n,p=P){const all=bmOf(k,n),live=tlLive(k,n),bm=(p&&p.bm)||{},d
 // Chèn chặng Tự luận sau bài cuối của mỗi chương (trước cờ hết học kì hoặc chương sau); học sinh chỉ thấy khi chương có bài đã duyệt
 function withTL(k,items){const out=[];let ch=null;const flush=()=>{if(ch&&ch.n&&(GV()||tlLive(k,ch.n).length))out.push({tl:ch});ch=null};
   for(const x of items){if(x.hk||(x.ch&&!x.L)){flush();if(x.ch&&!x.L)ch=x.ch}out.push(x)}flush();return out}
-function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);save();syncMine();sfx.win();
-  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của Chương ${n}. Em nhận được <b>+${TL_CHEST_XP} XP</b>!</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
+function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);addCV(CV.ruong);save();syncMine();sfx.win();
+  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của Chương ${n}. Em nhận được <b>+${TL_CHEST_XP} XP</b> và <b>+${CV.ruong}</b> ${cvIco(20)}</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
   $('#tlOk').onclick=()=>{closeOvl();journey();setTimeout(()=>bmList(n),50)}}
 function bmList(n){const k=curK,ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch,list=bmOf(k,n),S=tlStat(k,n);P.bm=P.bm||{};
   const row=(t,i)=>{const open=bmOpen(t),e=P.bm[t.id],ok=tlDone(e),c=tuLuanInfo(t.raw).cau,part=e&&!ok&&e.c?`Đang làm · xong ${e.c}/${c} câu`:'';
@@ -877,7 +887,7 @@ function onTap(){
     sect('Đề tự luận','',tl,'TL','#4679c1'):
     `<div class="phead" style="--c:#8d7bff;--d:#6a57e0"><b>Ôn tập</b><span>Đề tổng hợp để ôn thi. Phần 1 làm ngay trên app, Phần 2 làm vào vở.</span></div>`+
     sect('Phần 1 · Trắc nghiệm','Trắc nghiệm, đúng/sai, trả lời ngắn, nối ý. Làm xong biết điểm ngay.',tn,'TN','#8d7bff')+
-    sect('Phần 2 · Tự luận',`Làm bài vào vở bài tập. Mỗi gợi ý mở lần đầu trừ ${HINT_XP} XP.`,tl,'TL','#f08a24'))+
+    sect('Phần 2 · Tự luận',`Làm bài vào vở bài tập. Mỗi gợi ý mở lần đầu dùng ${CV_HINT} quả Cherry vàng.`,tl,'TL','#f08a24'))+
     (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ ${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</button>`:'');
   const byId=id=>de.find(t=>t.id===id);
   $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),lab=(isTL(t)?'TL':'TN')+((isTL(t)?tl:tn).indexOf(t)+1);
@@ -907,11 +917,11 @@ function tlDe(t,lab){
   body.innerHTML=`<header class="tl-exam-head">
     <div class="tl-exam-meta"><span>${esc(tlLab||'Đề tự luận')}</span><span>${qs.length} câu tự luận</span>${done&&!gv?'<span class="tl-completed">✓ Đã hoàn thành</span>':''}</div>
     <h1>${esc(t.title)}</h1>
-    ${gv||!hasHints?'':`<div class="tl-wallet"><b>Ví XP · <span id="tlBal">${fmtXP(bal())}</span> XP</b><span>Mỗi gợi ý mở lần đầu dùng ${HINT_XP} XP.</span></div>`}
+    ${gv||!hasHints?'':`<div class="tl-wallet"><b>${cvIco(18)} <span id="tlBal">${fmtXP(bal())}</span></b><span>Mỗi gợi ý mở lần đầu: ${CV_HINT} ${cvIco(14)}</span></div>`}
    </header>
    ${a?`<aside class="tl-assignment"><b>Thầy giao · ${dueLabel(a,as)}</b>${a.note?`<span>${esc(a.note)}</span>`:''}</aside>`:''}
    <div class="tl-exam-paper">${qs.map((q,i)=>{
-     const hints=steps(q),opened=gv?hints.length:Math.min(hints.length,P.tlh[q.key]||0),locked=!gv&&bal()<HINT_XP;
+     const hints=steps(q),opened=gv?hints.length:Math.min(hints.length,P.tlh[q.key]||0),locked=!gv&&bal()<CV_HINT;
      const report=canReport({...q,tid:t.id});
      return `<section class="tl-question" aria-labelledby="tl-question-${i}">
        <h2 id="tl-question-${i}">Câu ${i+1}</h2>
@@ -919,7 +929,7 @@ function tlDe(t,lab){
        ${hints.slice(0,opened).map((x,n)=>stepHTML(x,n,hints.length)).join('')}
        ${gv&&q.sol?`<div class="tl-annotation tl-solution"><b>Lời giải giáo viên</b><div>${tex(q.sol)}</div></div>`:''}
        ${opened<hints.length||report?`<div class="tl-question-actions">
-         ${opened<hints.length?`<button class="btn sm tlh" data-h="${i}" ${locked?'disabled':''}>Mở gợi ý ${opened+1}/${hints.length} · ${HINT_XP} XP</button>${locked?'<small>Ví chưa đủ XP.</small>':''}`:''}
+         ${opened<hints.length?`<button class="btn sm tlh" data-h="${i}" ${locked?'disabled':''}>Mở gợi ý ${opened+1}/${hints.length} · ${CV_HINT} ${cvIco(14)}</button>${locked?'<small>Ví chưa đủ XP.</small>':''}`:''}
          ${report?`<div class="tlrp">${repBtn(q,'rpT'+i)}</div>`:''}
        </div>`:''}
      </section>`;
@@ -928,9 +938,9 @@ function tlDe(t,lab){
   body.scrollTop=scrollTop;
   typeset($('#tlBody'));
   $$('#tlBody .gm-node.can').forEach(nd=>nd.onclick=()=>{sfx.tap();nd.parentElement.querySelectorAll(':scope>ul>li').forEach(li=>li.classList.remove('hide'));nd.classList.remove('can')});
-  $$('#tlBody [data-h]').forEach(b=>b.onclick=()=>{sfx.tap();const q=qs[+b.dataset.h],u=P.tlh[q.key]||0;if(bal()<HINT_XP)return;
-    overlay(`<h2>Mở gợi ý ${u+1}?</h2><p>Gợi ý này trừ <b>${HINT_XP} XP</b> trong Ví XP (còn ${fmtXP(bal())} XP). Em đã thử tự làm chưa?</p><button class="btn" id="hY">Mở gợi ý</button><button class="btn alt" id="hN">Để em thử thêm</button>`);
-    $('#hN').onclick=closeOvl;$('#hY').onclick=()=>{closeOvl();if(bal()<HINT_XP)return;P.tlh[q.key]=u+1;P.spent=(P.spent||0)+HINT_XP;save();syncMine();toast(`Đã mở gợi ý · <b>−${HINT_XP} XP</b>`);tlDe(t)}});
+  $$('#tlBody [data-h]').forEach(b=>b.onclick=()=>{sfx.tap();const q=qs[+b.dataset.h],u=P.tlh[q.key]||0;if(bal()<CV_HINT)return;
+    overlay(`<h2>Mở gợi ý ${u+1}?</h2><p>Gợi ý này dùng <b>${CV_HINT} ${cvIco(18)}</b> (em còn ${fmtXP(bal())}). Em đã thử tự làm chưa?</p><button class="btn" id="hY">Mở gợi ý</button><button class="btn alt" id="hN">Để em thử thêm</button>`);
+    $('#hN').onclick=closeOvl;$('#hY').onclick=()=>{closeOvl();if(bal()<CV_HINT)return;P.tlh[q.key]=u+1;save();syncMine();toast(`Đã mở gợi ý · <b>−${CV_HINT}</b> ${cvIco(18)}`);tlDe(t)}});
   $$('#tlBody .rpb').forEach((b,i)=>{const q=qs.find(x=>x.key===b.dataset.k);if(q)b.onclick=e=>reportQ({...q,tid:t.id,title:t.title},e.currentTarget)});
   $('#tlEd')&&($('#tlEd').onclick=()=>{sfx.tap();qedit(t)});
   $('#tlOk')&&($('#tlOk').onclick=()=>{sfx.ok();P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;save();syncMine();toast('Giỏi lắm! Nhớ mang vở cho thầy xem nhé.');tlDe(t)})}
@@ -1130,7 +1140,8 @@ function promoFinish(nOk,tm){const {from,to}=G.promo,mx=G.qs.reduce((s,q)=>s+RAN
   const r=promoResult({score:G.score,max:mx,ok3:G.ok3||0,n3,to}),today=vnDay(),T=TIERS[to];
   P.matches=(P.matches||0)+1;P.pr={d:today,n:(P.pr&&P.pr.d===today?P.pr.n||0:0)+1};
   P.prh=[...(P.prh||[]),{at:new Date().toISOString(),from,to,pc:r.pc,ok:r.pass,c:nOk,n:G.qs.length,ok3:G.ok3||0,n3}].slice(-20);
-  if(r.pass){P.tier=to;P.lp=Math.max(P.lp||0,TIER_LP[to]);P.shield=SHIELD;P.prw=[];if(to===TOP)P.tdh=[]}
+  if(r.pass){P.gct=P.gct||{};const ses=P.season||'';if(to>(P.gct[ses]||0)){P.gct[ses]=to;addCV(cvBac(to))} // lên bậc mới lần đầu trong mùa
+    P.tier=to;P.lp=Math.max(P.lp||0,TIER_LP[to]);P.shield=SHIELD;P.prw=[];if(to===TOP)P.tdh=[]}
   else P.lp=Math.max(TIER_LP[from],(P.lp||0)-PROMO_FAIL);
   const s=bumpStreak();save();syncMine();checkAch();if(r.pass){sfx.win();confetti(200,.3)}
   overlay(`${emblem(r.pass?to:from,90)}<h2>${r.pass?'Lên '+T.n+'!':'Chưa đạt'}</h2>
@@ -1208,7 +1219,7 @@ function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{..
   $('#pFol')&&($('#pFol').onclick=()=>{toggleFollow(id);profile(id)});
   if(!own)return;
   $('#pPin')&&($('#pPin').onclick=()=>{sfx.tap();pinForm()});
-  $('#pAva').onclick=()=>{overlay(`<h2>Chọn avatar</h2><div class="avas">${ANIMALS.map((a,i)=>`<button data-a="${i}" class="${i===P.avatar?'on':''}">${avatar(i,64,P.eq)}<small>${a.n}</small></button>`).join('')}</div><button class="btn alt" id="ac">Đóng</button>`);
+  $('#pAva').onclick=()=>{overlay(`<h2>Chọn avatar</h2><div class="avas">${Object.keys(AVA_NEO).map((k,j)=>[AVA_MOI+j,AVA_TEN[k]]).concat(ANIMALS.map((a,i)=>[i,a.n])).map(([i,n])=>`<button data-a="${i}" class="${i===P.avatar?'on':''}">${avatar(i,64,P.eq)}<small>${n}</small></button>`).join('')}</div><button class="btn alt" id="ac">Đóng</button>`);
     $$('#panel [data-a]').forEach(b=>b.onclick=()=>{P.avatar=+b.dataset.a;save();syncMine();closeOvl();profile(id)});$('#ac').onclick=closeOvl};
   $('#pNick').onclick=()=>{overlay(`<h2>Nickname</h2><p>Bạn bè thấy nickname cùng họ tên thật của em.</p><form id="nf"><input class="name" id="nm" maxlength="20" value="${esc(P.nick)}" placeholder="Ví dụ: Cherry 8A"><button class="btn" type="submit">Lưu</button></form><button class="btn alt" id="nc">Hủy</button>`);
     $('#nc').onclick=closeOvl;$('#nf').onsubmit=e=>{e.preventDefault();P.nick=$('#nm').value.trim().slice(0,20);save();syncMine();closeOvl();profile(id)}};
@@ -1219,7 +1230,22 @@ function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{..
 function weekId(){const t=vnDay(),d=new Date(t+'T00:00:00Z');return addDays(t,-((d.getUTCDay()+6)%7))}
 function wkE(){const w=weekId();if(!P.wk||P.wk.w!==w)P.wk={w,xp:0,c:0,lv:0};return P.wk}
 function addXP(n){P.xp=(P.xp||0)+n;wkE().xp+=n}
-const bal=()=>Math.max(0,(P.xp||0)-(P.spent||0));
+/* ---------- Quả Cherry vàng (lib/cherry-vang.js, thầy chốt 01/12/2026): tiền mua đồ; XP chỉ để lên cấp ---------- */
+const cvIco=(s=18)=>`<svg class="cvi" viewBox="0 0 20 20" width="${s}" height="${s}" aria-hidden="true"><path d="M5.6 11C6.6 6.6 9 3.4 12.6 1.6M14.4 12C14.2 7.6 13.6 4.4 12.6 1.6" stroke="#7a4b0c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="5.4" cy="14" r="4.6" fill="#ffc928" stroke="#9a5d00" stroke-width="1.1"/><circle cx="14.4" cy="14.6" r="4.6" fill="#ffc928" stroke="#9a5d00" stroke-width="1.1"/><ellipse cx="4" cy="12.4" rx="1.2" ry=".8" fill="#fff" opacity=".85"/><ellipse cx="13" cy="13" rx="1.2" ry=".8" fill="#fff" opacity=".85"/></svg>`;
+const cvGia=own=>Object.keys(own||{}).reduce((s,id)=>{const it=ITEM[id];return s+(it&&!it.special?it.price:0)},0);
+// Ví = thưởng ra mắt + thưởng cuối mùa + quả kiếm được − (giá đồ mua sau ngày đổi tiền + gợi ý mở sau ngày đổi tiền). Máy chủ tính y hệt (lib/validate.js cvSpent).
+const bal=()=>Math.max(0,(P.gc0||0)+(P.gcm||0)+(P.gc||0)-(cvGia(P.own)-(P.gcL||0)+Math.max(0,cvSoGoiY(P.tlh)-(P.gcH||0))*CV_HINT));
+// Lần đầu mở app sau khi đổi tiền: ghi mốc giống máy chủ (máy chủ trả số chính thức khi đồng bộ)
+function cvInit(){if(!P||ACC.teacher)return;if(!P.cvt)P.cvt=new Date().toISOString();if(P.gcL==null){P.gcL=cvGia(P.own);P.gcH=cvSoGoiY(P.tlh);P.gc0=cvRaMat((P.st||{}).best_streak);P.gc=P.gc||0}save()}
+function cvHello(){if(!P||$('#ovl').classList.contains('on'))return;P.cvh=1;save();syncMine();const b=(P.st||{}).best_streak||0;
+  overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('y-tuong')}</div><h2>${cvIco(34)} Quả Cherry vàng</h2><p>XP để lên cấp.<br>Quả Cherry vàng để mua đồ.</p>${P.gc0?`<div class="cvbig">+${P.gc0} ${cvIco(30)}</div><p>Thưởng chuỗi ${b} ngày học.</p>`:''}<button class="btn" id="cvOk">Tuyệt!</button>`);
+  $('#cvOk').onclick=()=>{closeOvl();refresh()}}
+// Nhận quả. lap: nguồn lặp lại mỗi ngày (trận, câu sai, rương nhiệm vụ) chung trần CV_NGAY. Trả về số quả thật nhận.
+function addCV(n,lap,el){if(!P||!ACC||ACC.teacher||!(n>0))return 0;if(lap){const d=vnDay();if(!P.gcd||P.gcd.d!==d)P.gcd={d,n:0};n=Math.min(n,CV_NGAY-P.gcd.n);if(n<=0)return 0;P.gcd.n+=n}
+  P.gc=(P.gc||0)+n;cvFly(n,el);return n}
+function cvFly(n,el){const a=$('#app');if(!a)return;const f=document.createElement('div');f.className='cvfly';f.innerHTML=`+${n} ${cvIco(22)}`;
+  if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect(),b=a.getBoundingClientRect();f.style.left=(r.left-b.left+r.width/2-24)+'px';f.style.top=(r.top-b.top)+'px'}else{f.style.right='16px';f.style.top='58px'}
+  a.appendChild(f);setTimeout(()=>f.remove(),1500);const c=$('.cvc');if(c){c.querySelector('b').textContent=fmtXP(bal());c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 const titleOf=p=>{const id=p&&p.eq&&p.eq.title;return id&&ITEM[id]?ITEM[id].name:''};
 function checkSeason(){const s=seasonName();if(!P.season){P.season=s;return}if(P.season===s)return;
   const old=tierMe();P.seasons=[...(P.seasons||[]),{s:P.season,lp:P.lp||0,t:old}].slice(-12);const S=seasonStart(old);P.tier=S.tier;P.lp=S.lp;P.shield=0;P.tdh=[];P.prw=[];P.season=s;
@@ -1247,19 +1273,17 @@ function questCard(){const q=dq(),all=q.ids.every(id=>q.c[id]);
    ${q.ids.map(id=>{const Q=QUESTS.find(x=>x.id===id),p=q.p[id]||0,done=p>=Q.t;return `<div class="qrow2${q.c[id]?' got':''}"><div class="qtx"><span>${Q.n}</span><i class="qbar"><i style="width:${p/Q.t*100}%"></i></i></div>${q.c[id]?'<span class="qok">✓</span>':done?`<button class="btn sm" data-claim="${id}">+30 XP</button>`:`<small>${p}/${Q.t}</small>`}</div>`}).join('')}
    <button class="qchest${all&&!q.chest?' ready':''}" id="qChest" ${all&&!q.chest?'':'disabled'}>${chestSVG(q.chest,46)}<span>${q.chest?'Đã mở rương hôm nay. Mai quay lại nhé!':all?'Mở rương thưởng!':'Nhận đủ 3 nhiệm vụ để mở rương'}</span></button></div>`}
 function bindQuest(){$$('#jdock [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id])return;q.c[id]=1;addXP(30);sfx.ok();floatText('+30 XP',b);save();syncMine();setTimeout(area,500)});
-  $('#qChest')&&($('#qChest').onclick=()=>{const q=dq();if(q.chest||!q.ids.every(id=>q.c[id]))return;q.chest=true;P.stats.chests=(P.stats.chests||0)+1;addXP(80);
-    const pool=ITEMS.filter(x=>!x.special&&x.price<900&&!P.own[x.id]);let gift=null;if(pool.length&&Math.random()<.35){gift=pool[Math.random()*pool.length|0];P.own[gift.id]=new Date().toISOString()}
+  $('#qChest')&&($('#qChest').onclick=()=>{const q=dq();if(q.chest||!q.ids.every(id=>q.c[id]))return;q.chest=true;P.stats.chests=(P.stats.chests||0)+1;addXP(80);const cv=addCV(CV.nv,1); // thầy chốt 01/12/2026: rương không tặng đồ ngẫu nhiên nữa
     save();syncMine();checkAch();sfx.win();confetti(140,.35);
-    overlay(`${chestSVG(true,110)}<h2>Rương nhiệm vụ!</h2><p>Em nhận được <b>+80 XP</b>${gift?` và vật phẩm <b>${esc(gift.name)}</b>!`:'.'}</p>${gift&&gift.slot!=='title'?`<div style="display:flex;justify-content:center;margin:6px 0">${avatar(P.avatar,96,{...P.eq,[gift.slot]:gift.id})}</div>`:''}
-      ${gift?'<button class="btn" id="cW">Mặc thử ngay</button>':''}<button class="btn alt" id="cC">Tuyệt!</button>`);
-    $('#cC').onclick=()=>{closeOvl();area()};$('#cW')&&($('#cW').onclick=()=>{P.eq[gift.slot]=gift.id;save();syncMine();closeOvl();area()})})}
+    overlay(`${chestSVG(true,110)}<h2>Rương nhiệm vụ!</h2><p>Em nhận được <b>+80 XP</b>${cv?` và <b>+${cv}</b> ${cvIco(20)}`:''}</p><button class="btn" id="cC">Tuyệt!</button>`);
+    $('#cC').onclick=()=>{closeOvl();area()}})}
 
 /* ---------- thử thách cả lớp (theo tuần) ---------- */
 function classCard(){const w=weekId(),k=ACC.khoi,mates=PLAYERS.filter(p=>p.khoi===k&&!p.mau&&p.id!==ACC.id);
-  const sum=mates.reduce((s,p)=>s+(p.wk&&p.wk.w===w?p.wk.c||0:0),0)+(wkE().c||0),goal=Math.max(100,25*(mates.length+1)),done=sum>=goal,got=P.ccl[w];
-  setTimeout(()=>{$('#ccB')&&($('#ccB').onclick=()=>{if(P.ccl[w])return;P.ccl[w]=1;addXP(150);save();syncMine();sfx.win();confetti(120,.4);toast('Cả khối giỏi quá! Em nhận <b>+150 XP</b>.');setTimeout(area,600)})},0);
-  return `<div class="ccard"><div class="qhd"><b>Thử thách cả khối ${esc(k)}</b><small>Tuần này</small></div><p>Cả khối cùng làm đúng <b>${goal}</b> câu để mỗi bạn nhận <b>150 XP</b>.</p>
-    <div class="ccbar"><i style="width:${Math.min(100,sum/goal*100)}%"></i><span>${sum}/${goal} câu</span></div>${done?(got?'<div class="qok2">Đã nhận thưởng tuần này ✓</div>':'<button class="btn sm" id="ccB">Nhận 150 XP</button>'):`<small>Em đã góp ${wkE().c||0} câu.</small>`}</div>`}
+  const sum=mates.reduce((s,p)=>s+(p.wk&&p.wk.w===w?p.wk.c||0:0),0)+(wkE().c||0),goal=cvKhoiMuc(mates.length+1),done=sum>=goal,got=P.ccl[w],mine=wkE().c||0; // thầy chốt 01/12/2026: chỉ tặng quả, em góp từ CV_KHOI_GOP câu
+  setTimeout(()=>{$('#ccB')&&($('#ccB').onclick=()=>{if(P.ccl[w]||(wkE().c||0)<CV_KHOI_GOP)return;P.ccl[w]=1;addCV(CV.khoi);save();syncMine();sfx.win();confetti(120,.4);toast(`Cả khối giỏi quá! <b>+${CV.khoi}</b> ${cvIco(20)}`);setTimeout(area,600)})},0);
+  return `<div class="ccard"><div class="qhd"><b>Thử thách cả khối ${esc(k)}</b><small>Tuần này</small></div><p>Cả khối làm đúng <b>${goal}</b> câu mới. Em góp từ ${CV_KHOI_GOP} câu: <b>+${CV.khoi}</b> ${cvIco(18)}</p>
+    <div class="ccbar"><i style="width:${Math.min(100,sum/goal*100)}%"></i><span>${sum}/${goal} câu</span></div>${done&&got?'<div class="qok2">Đã nhận thưởng tuần này ✓</div>':done&&mine>=CV_KHOI_GOP?`<button class="btn sm" id="ccB">Nhận +${CV.khoi} ${cvIco(16)}</button>`:`<small>Em đã góp ${mine}/${CV_KHOI_GOP} câu.</small>`}</div>`}
 
 /* ---------- hướng dẫn lần đầu ---------- */
 function tutorial(){const S=[['Chào em, mình là Cherry!','Mình sẽ đồng hành cùng em cả năm học. Mỗi ngày học một chút là đủ để giỏi lên nhiều đó!'],
@@ -1278,21 +1302,21 @@ function shop(){show('shop');if(!tryEq)tryEq={...(P.eq||{})};const own=P.own||{}
   const list=ITEMS.filter(x=>shopTab==='special'?x.special:x.slot===shopTab&&!x.special).filter(x=>shopF==='all'||(shopF==='own')===!!own[x.id]);
   const sel=shopSel&&ITEM[shopSel];
   $('#shopBody').innerHTML=`<div class="shhead"><div class="shprev">${avatar(P.avatar,112,tryEq)}</div><div class="shinfo"><b>${esc(P.nick||ACC.name)}</b>${tryEq.title&&ITEM[tryEq.title]?`<em class="ttl">${esc(ITEM[tryEq.title].name)}</em>`:''}
-      <div class="wallet"><span>Ví XP</span><b>${fmtXP(bal())}</b></div><small>Đã sưu tầm ${nOwn}/${ITEMS.length} · đã tiêu ${fmtXP(P.spent||0)} XP</small><i class="hbar"><i style="width:${nOwn/ITEMS.length*100}%"></i></i></div></div>
+      <div class="wallet"><span>Ví</span><b>${cvIco(22)} ${fmtXP(bal())}</b></div><small>Đã sưu tầm ${nOwn}/${ITEMS.length}</small><i class="hbar"><i style="width:${nOwn/ITEMS.length*100}%"></i></i></div></div>
    <div class="shtabs">${SLOTS.map(([k,n])=>`<button data-st="${k}" class="${k===shopTab?'on':''}">${n}</button>`).join('')}</div>
    <div class="seg sm">${[['all','Tất cả'],['no','Chưa có'],['own','Đã có']].map(([k,n])=>`<button data-sf="${k}" class="${k===shopF?'on':''}">${n}</button>`).join('')}</div>
    <div class="shgrid">${list.map(x=>{const o=!!own[x.id],on=P.eq&&P.eq[x.slot]===x.id,R=RAR[x.rar||0],ok=x.special&&x.cond&&x.cond(P);
      return `<button class="shit${x.id===shopSel?' sel':''}${o?' own':''}" data-it="${x.id}" style="--r:${R.c}">${x.slot==='title'?`<span class="shtt">${esc(x.name)}</span>`:avatar(P.avatar,62,{[x.slot]:x.id})}
-       <span class="shn">${esc(x.name)}</span><span class="shp">${on?'Đang dùng':o?'Đã có':x.special?(ok?'Nhận được!':'🔒 '+esc(x.txt)):fmtXP(x.price)+' XP'}</span><i class="rdot">${R.n}</i></button>`}).join('')||'<div class="tempty">Chưa có món nào ở mục này.</div>'}</div>
+       <span class="shn">${esc(x.name)}</span><span class="shp">${on?'Đang dùng':o?'Đã có':x.special?(ok?'Nhận được!':'🔒 '+esc(x.txt)):fmtXP(x.price)+' '+cvIco(14)}</span><i class="rdot">${R.n}</i></button>`}).join('')||'<div class="tempty">Chưa có món nào ở mục này.</div>'}</div>
    <div style="height:120px"></div>`;
   const bar=$('#shopBar');
   if(sel){const o=!!own[sel.id],on=P.eq&&P.eq[sel.slot]===sel.id,R=RAR[sel.rar||0],ok=sel.special&&sel.cond&&sel.cond(P),need=sel.price-bal();
     bar.innerHTML=`<div class="sbinfo"><b>${esc(sel.name)}</b><small style="color:${R.c}">${R.n}${sel.special?' · '+esc(sel.txt):''}</small></div>
-      ${on?'<button class="btn alt" id="sbA">Bỏ ra</button>':o?'<button class="btn" id="sbA">Dùng</button>':sel.special?(ok?'<button class="btn" id="sbA">Nhận miễn phí</button>':'<button class="btn" disabled>Chưa mở khóa</button>'):need>0?`<button class="btn" disabled>Thiếu ${fmtXP(need)} XP</button>`:`<button class="btn" id="sbA">Mua · ${fmtXP(sel.price)} XP</button>`}`;bar.classList.add('on');
+      ${on?'<button class="btn alt" id="sbA">Bỏ ra</button>':o?'<button class="btn" id="sbA">Dùng</button>':sel.special?(ok?'<button class="btn" id="sbA">Nhận miễn phí</button>':'<button class="btn" disabled>Chưa mở khóa</button>'):need>0?`<button class="btn" disabled>Thiếu ${fmtXP(need)} ${cvIco(16)}</button>`:`<button class="btn" id="sbA">Mua · ${fmtXP(sel.price)} ${cvIco(16)}</button>`}`;bar.classList.add('on');
     $('#sbA')&&($('#sbA').onclick=()=>{if(on){delete P.eq[sel.slot];tryEq={...P.eq}}
       else if(o){P.eq[sel.slot]=sel.id;tryEq={...P.eq}}
       else if(sel.special){P.own[sel.id]=new Date().toISOString();P.eq[sel.slot]=sel.id;tryEq={...P.eq};sfx.win();confetti(100,.3)}
-      else{if(bal()<sel.price)return;P.spent=(P.spent||0)+sel.price;P.own[sel.id]=new Date().toISOString();P.eq[sel.slot]=sel.id;tryEq={...P.eq};sfx.win();confetti(80,.3);toast(`Đã mua <b>${esc(sel.name)}</b>!`)}
+      else{if(bal()<sel.price)return;P.own[sel.id]=new Date().toISOString();P.eq[sel.slot]=sel.id;tryEq={...P.eq};sfx.win();confetti(80,.3);toast(`Đã mua <b>${esc(sel.name)}</b>!`)}
       save();syncMine();checkAch();shop()})}else bar.classList.remove('on');
   $$('#shopBody [data-st]').forEach(b=>b.onclick=()=>{sfx.tap();shopTab=b.dataset.st;shopSel=null;tryEq={...P.eq};shop()});
   $$('#shopBody [data-sf]').forEach(b=>b.onclick=()=>{sfx.tap();shopF=b.dataset.sf;shop()});
@@ -1521,11 +1545,11 @@ function checkMatch(){G.done=true;G.ansTxt=G.L.map((x,l)=>x.t+' ⟶ '+(G.link[l]
 // Thi đấu: không ghi vào lịch ôn / Câu sai (câu sai Thi đấu không vào Làm lại câu sai).
 // Làm lại câu sai: q._of là câu sai gốc, q là câu thay thế; kết quả ghi cho câu gốc (đúng 1 lần là ra khỏi Câu sai).
 function recordQ(q,ok){if(!q.key)return;const today=vnDay();
-  if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook)P.stats.cleared++;P.rev[q._of]=r}}
+  if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua,1)}P.rev[q._of]=r}}
   else if(G.mode!=='rank'){const prev=P.rev[q.key],nx=nextReview(prev||null,ok,today);if(nx)P.rev[q.key]={...nx,tid:q.tid,level:q.level}}
   const w=P.wst[q.key]||{n:0,w:0,tid:q.tid};w.n++;if(!ok)w.w++;w.d=today;P.wst[q.key]=w;
-  if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);wkE().c++;qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
-function bumpStreak(){const nx=nextStreak(P.st||{},vnDay());if(!nx)return null;const {shieldUsed,...p}=nx;P.st=p;save();syncMine();return nx}
+  if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
+function bumpStreak(){const nx=nextStreak(P.st||{},vnDay());if(!nx)return null;const {shieldUsed,...p}=nx;P.st=p;nx.cv=addCV(cvChuoi(nx.streak));save();syncMine();return nx}
 function sheetOpen(ok,title,why,q,btns){const sh=$('#sheet');sh.className='sheet '+(ok?'ok':'no');
   sh.innerHTML=`<div class="sbody"><h2>${title}</h2>${why?`<div class="why">${why}</div>`:''}${q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(q.sol)}</div>`:''}</div>
     <div class="sbtns"><div class="srow"><button class="btn alt sv" id="svB" data-lbl="1">${bookmark(isSaved(q))} ${isSaved(q)?'Đã lưu':'Lưu câu này'}</button>${canReport(q)?repBtn(q):''}</div>${btns}</div>`;
@@ -1588,18 +1612,18 @@ function revive(){overlay(`<div style="width:96px;margin:0 auto">${cherrySVG('do
 function passLevel(t,i,pass,st,score,sec,noHint){const k=key(t,i);let s=null;
   const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
   if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
-  if(pass){const first=!(P.best[k]>0);if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
-    if(first){P.stats.levels++;addXP(20*st)}if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
+  if(pass){const first=!(P.best[k]>0),ob=P.best[k]||0;if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
+    if(first){P.stats.levels++;addXP(20*st)}addCV(cvSao(ob,st));hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
     save();sfx.win();confetti(140,.3);s=bumpStreak();syncMine();checkAch()}else save();
   return s}
-function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
+function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.cv?` <b class="cvp">+${s.cv}${cvIco(18)}</b>`:''}${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
 function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000),tm=`<div><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>thời gian</div>`,nOk=G.qs.length-G.miss;
   if(G.mode==='rank'&&G.promo){pauseTimer();return promoFinish(nOk,tm)}
   if(G.mode==='rank'){qev('rank');pauseTimer();G.score=Math.max(0,G.score);const lf=G.timeUp?0:timeLeft()/G.tot,sb=speedBonus(G.score,lf);G.score+=sb;
     const t0=tierMe(),mx=G.qs.reduce((s,q)=>s+RANK_PTS[Math.min(3,q.level||0)]*(1+RANK_SPEED),0),RD=rankDelta({score:G.score,max:mx,correct:nOk,n:G.qs.length,tier:t0});
     const before=P.lp||0,A=applyMatch({tier:t0,lp:before,shield:P.shield||0},RD.d);P.tier=A.tier;P.lp=A.lp;P.shield=A.shield;const d=P.lp-before;
     if(t0>=TOP&&!A.down)P.tdh=[...(P.tdh||[]),Math.round(1000*Math.min(1,G.score/mx))/1000].slice(-PD_N);
-    P.matches=(P.matches||0)+1;P.hist=[...(P.hist||[]),{at:new Date().toISOString(),s:G.score,c:nOk,n:G.qs.length,d}].slice(-20);
+    P.matches=(P.matches||0)+1;P.hist=[...(P.hist||[]),{at:new Date().toISOString(),s:G.score,c:nOk,n:G.qs.length,d}].slice(-20);addCV(cvTran(nOk,G.qs.length),1);
     const s=bumpStreak();save();syncMine();checkAch();const t1=P.tier,full=barFull(t1,P.lp);if(full&&!barFull(t0,before)){sfx.win();confetti(120,.3)}
     overlay(`${emblem(t1,90)}<h2>${t1<t0?'Xuống '+TIERS[t1].n:full?'Đầy thanh!':d>0?'Thắng điểm!':'Cố lên!'}</h2>
       <div class="lpd ${d>=0?'up':'down'}">${d>=0?'+':''}${d} điểm</div><p>${TIERS[t1].n} · ${t1>=TOP?'Phong độ '+pdOf(P.tdh):'thanh tiến trình '+barPct(t1,P.lp)+'%'}</p>
@@ -1611,7 +1635,7 @@ function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000)
     $('#r1')&&($('#r1').onclick=()=>{closeOvl();startRank()});$('#r3b')&&($('#r3b').onclick=()=>{closeOvl();ranked()});$('#r4')&&($('#r4').onclick=()=>{closeOvl();redoTab='sai';redo()});$('#r2').onclick=()=>{closeOvl();boardT=null;board()};$('#r3').onclick=()=>{closeOvl();ranked()};return}
   if(G.mode==='de'){qev('de');const t=G.t,k=key(t,0),pc=Math.round(nOk/G.qs.length*100),st=pc>=90?3:pc>=70?2:pc>=50?1:0;
     if(st>(P.best[k]||0)||P.best[k]==null)P.best[k]=Math.max(st,P.best[k]||0);if(pc>(P.score[k]??-1))P.score[k]=pc;P.pt[k]=P.pt[k]||new Date().toISOString();
-    P.deh=P.deh||{};P.deh[k]=[...(P.deh[k]||[]),{at:new Date().toISOString(),pc,c:nOk,n:G.qs.length,sec}].slice(-10); // lịch sử làm đề: giáo viên xem ở Theo dõi khối
+    P.deh=P.deh||{};if(!(P.deh[k]||[]).length)addCV(cvDe(pc));P.deh[k]=[...(P.deh[k]||[]),{at:new Date().toISOString(),pc,c:nOk,n:G.qs.length,sec}].slice(-10); // lịch sử làm đề: giáo viên xem ở Theo dõi khối
     const s=bumpStreak();save();syncMine();checkAch();if(st>=2){sfx.win();confetti(120,.3)}
     overlay(`<h2>${pc>=90?'Xuất sắc!':pc>=70?'Làm tốt lắm!':pc>=50?'Đạt rồi!':'Cố gắng thêm nhé!'}</h2><p>${esc(t.title)}</p><div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
      <div class="stat"><div><b>${pc}%</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
@@ -1967,7 +1991,7 @@ function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=D
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
   return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],capnhat:new Date().toISOString()}}
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
 // Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
 // lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
 function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)return;const id=ACC.id;
@@ -1990,7 +2014,11 @@ function mergeP(d){const m0=P.matches||0;
   if(d.rev&&Object.keys(d.rev).length>Object.keys(P.rev||{}).length)P.rev=d.rev;
   if(d.saved&&Object.keys(d.saved).length>Object.keys(P.saved||{}).length)P.saved=d.saved;
   if(d.st&&(d.st.last_day||'')>(P.st.last_day||''))P.st=d.st;
-  for(const f of ['xp','matches'])if((d[f]||0)>(P[f]||0))P[f]=d[f];
+  for(const f of ['xp','matches','gc'])if((d[f]||0)>(P[f]||0))P[f]=d[f];
+  for(const f of ['gc0','gcm','gcL','gcH'])if(d[f]!=null)P[f]=d[f]; // Quả Cherry vàng: phần máy chủ tính, lấy của máy chủ
+  if(d.gcd&&d.gcd.d===vnDay()&&(!P.gcd||P.gcd.d!==d.gcd.d||d.gcd.n>P.gcd.n))P.gcd=d.gcd;
+  if(d.hwg)P.hwg={...d.hwg,...(P.hwg||{})};if(d.gct){P.gct=P.gct||{};for(const [k,v] of Object.entries(d.gct))if(v>(P.gct[k]||0))P.gct[k]=v}
+  if(d.cvh)P.cvh=1;if(d.cvt&&(!P.cvt||d.cvt<P.cvt))P.cvt=d.cvt;
   // bậc + thanh tiến trình đi cùng nhau: lấy bản ghi của máy có nhiều trận hơn (cùng mùa)
   if(!(d.season&&P.season&&d.season!==P.season)&&((d.matches||0)>m0||!Number.isInteger(P.tier))&&(Number.isInteger(d.tier)||d.lp!=null)){P.tier=tierOfP(d);P.lp=d.lp||0;if(d.shield!=null)P.shield=d.shield}
   for(const f of ['tdh','prh','prw'])if(Array.isArray(d[f])&&d[f].length>(P[f]||[]).length)P[f]=d[f];

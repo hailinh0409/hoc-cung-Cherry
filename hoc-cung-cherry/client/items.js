@@ -1,7 +1,7 @@
-/* ---------- kho vật phẩm: mua bằng XP ---------- */
+/* ---------- kho vật phẩm: mua bằng Quả Cherry vàng (lib/cherry-vang.js). Giá trong các bảng dưới ghi theo thang cũ (XP); addI chia 10 (thầy chốt 01/12/2026) ---------- */
 const COL=[['Đỏ','#ef3b55','#b81a37'],['Cam','#ff8a3d','#d9631c'],['Vàng','#ffd23f','#c99a08'],['Lá','#4fbf6a','#2f8a47'],['Biển','#3aa8e0','#2276a8'],['Tím','#8d7bff','#6151d6'],['Hồng','#ff7eb6','#d9548d'],['Đen','#3a3f4b','#1f232b'],['Trắng','#f4f4f6','#c9cdd4'],['Kim','#f5c542','#b8860b']];
 const RAR=[{n:'Thường',c:'#9fb3b8'},{n:'Hiếm',c:'#3aa8e0'},{n:'Sử thi',c:'#a55cff'},{n:'Huyền thoại',c:'#ffb800'}];
-const rarOf=p=>p<300?0:p<900?1:p<2500?2:3;
+const rarOf=p=>p<30?0:p<90?1:p<250?2:3;
 const starP=(cx,cy,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return d+'Z'};
 const heartP=(cx,cy,s)=>`M${cx} ${cy+s*.9}C${cx-s*1.6} ${cy-s*.2} ${cx-s*.7} ${cy-s*1.3} ${cx} ${cy-s*.35}C${cx+s*.7} ${cy-s*1.3} ${cx+s*1.6} ${cy-s*.2} ${cx} ${cy+s*.9}Z`;
 const flower=(x,y,c,r=4.5)=>[0,72,144,216,288].map(a=>`<circle cx="${(x+r*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(y+r*Math.sin(a*Math.PI/180)).toFixed(1)}" r="${r*.75}" fill="${c}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="${r*.6}" fill="#ffd23f"/>`;
@@ -64,9 +64,9 @@ const BG_PAT=[['cham','Chấm bi',260,(c)=>Array.from({length:25},(_,i)=>`<circl
 const BG_PAT_COL=[['#ffe1e8','#ff9fb5'],['#dff2ff','#8fcdf3'],['#e3f8ea','#8edcae'],['#fff4d1','#f5c542']];
 const TITLES=[['Học trò chăm chỉ',100],['Mầm non toán học',100],['Bạn của Cherry',150],['Người leo núi',200],['Thợ săn kho báu',300],['Chiến binh phân số',300],['Kẻ diệt câu sai',350],['Thánh nhẩm',400],['Vua tính nhanh',450],['Phù thủy phương trình',500],['Nhà thám hiểm hình học',500],['Bậc thầy hằng đẳng thức',600],['Chuyên gia căn thức',600],['Kiến trúc sư tam giác',700],['Thuyền trưởng đồ thị',700],['Người giải mã',800],['Hiệp sĩ chứng minh',900],['Nhà vô địch lớp',1000],['Cú đêm chăm học',1000],['Tia chớp',1200],['Bộ óc thiên tài',1500],['Huyền thoại Ngọc Linh',3000],['Đại sư toán học',4000],['Siêu sao Cherry',5000]];
 const ITEMS=[],ITEM={};
-const addI=x=>{x.rar=x.rar??rarOf(x.price);ITEMS.push(x);ITEM[x.id]=x};
+const addI=x=>{x.price=x.price>0?Math.max(1,Math.round(x.price/10)):0;x.rar=x.rar??rarOf(x.price);ITEMS.push(x);ITEM[x.id]=x};
 const COLS_BY={hat:[0,1,2,3,4,5,6,7,9],glass:[0,4,5,6,7,9],acc:[0,2,3,4,5,6,9],frame:[0,2,3,4,5,6,9]};
-const mul=k=>k===9?3:k===7?1.25:1;
+const mul=k=>k===9?2:k===7?1.25:1; // Kim ×2 (trước 01/12/2026 là ×3)
 const r10=x=>Math.round(x/10)*10;
 HATS.forEach(([k,n,p,f])=>COLS_BY.hat.forEach(ci=>{const [cn,c,d]=COL[ci];addI({id:`hat-${k}-${ci}`,slot:'hat',name:`${n} ${cn.toLowerCase()}`,price:r10(p*mul(ci)),svg:()=>f(c,d)})}));
 GLASS.forEach(([k,n,p,f])=>COLS_BY.glass.forEach(ci=>{const [cn,c,d]=COL[ci];addI({id:`glass-${k}-${ci}`,slot:'glass',name:`${n} ${cn.toLowerCase()}`,price:r10(p*mul(ci)),svg:y=>f(c,d,y)})}));
@@ -90,6 +90,19 @@ const SPECIAL=[
  {id:'title-sua100',slot:'title',name:'Kẻ diệt câu sai huyền thoại',rar:3,txt:'Gạch 100 câu khỏi danh sách câu sai',cond:p=>(p.stats.cleared||0)>=100},
  {id:'frame-tuan',slot:'frame',name:'Khung quán quân tuần',rar:3,txt:'Đứng đầu bảng tiến bộ tuần của khối',cond:p=>!!p.stats.weekTop,svg:()=>ITEM['frame-nguyetque'].svg()+`<path d="${starP(50,6,6)}" fill="#ff4d6d"/>`}];
 SPECIAL.forEach(x=>{const base=ITEM[x.id];if(base){Object.assign(base,x,{special:true,price:0})}else addI({...x,price:0,special:true})});
+/* đồ mới 12/2026: chỉ có ảnh (client/avatar-anh.js), chỉ hiện trên nhân vật mới; con vật cũ không vẽ (svg rỗng). Giá ghi theo thang cũ, addI chia 10 ra quả. */
+const SVG0=()=>'';
+[['hat','taimeo','Mũ tai mèo',350],['acc','huyhieu','Huy hiệu ngôi sao',240]].forEach(([s,k,n,p])=>COLS_BY[s].forEach(ci=>addI({id:`${s}-${k}-${ci}`,slot:s,name:`${n} ${COL[ci][0].toLowerCase()}`,price:r10(p*mul(ci)),svg:SVG0})));
+[['hat','ech','Mũ ếch',450],['hat','kepdau','Kẹp tóc dâu tây',280],['acc','bangdan','Băng dán má',150],['acc','meocon','Mèo con trên vai',900],['bg','anhdao','Nền hoa anh đào',900],
+ ['hat','phale','Vương miện pha lê',3200],['hat','haoquang','Hào quang thiên thần',2800],['glass','hacker','Kính tương lai',1600],['bg','thienha','Nền thiên hà',2400]]
+ .forEach(([s,k,n,p])=>addI({id:`${s}-${k}`,slot:s,name:n,price:p,svg:SVG0}));
+[{id:'hat-mupi',slot:'hat',name:'Mũ số π',txt:'500 câu đúng',cond:p=>(p.stats.correct||0)>=500},
+ {id:'glass-kinhlua',slot:'glass',name:'Kính lửa',txt:'Đúng 20 câu liên tiếp',cond:p=>(p.stats.maxCombo||0)>=20},
+ {id:'hat-nguyetquevang',slot:'hat',name:'Vòng nguyệt quế vàng',txt:'Chuỗi 30 ngày học',cond:p=>(p.st.best_streak||0)>=30},
+ {id:'acc-huyhieusua',slot:'acc',name:'Huy hiệu Thợ sửa sai',txt:'Gạch 50 câu khỏi danh sách câu sai',cond:p=>(p.stats.cleared||0)>=50},
+ {id:'frame-thap',slot:'frame',name:'Khung đỉnh tháp',txt:'Qua đỉnh 5 chủ đề',cond:p=>(p.stats.top||0)>=5},
+ {id:'bg-bangden',slot:'bg',name:'Nền bảng đen',txt:'30 màn không sai câu nào',cond:p=>(p.stats.perfect||0)>=30}]
+ .forEach(x=>addI({...x,rar:3,price:0,special:true,svg:SVG0}));
 const SLOTS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['frame','Khung'],['bg','Nền'],['title','Danh hiệu'],['special','Đặc biệt']];
 /* vị trí mắt / đỉnh đầu theo từng con vật */
 const POSE=[{ey:56},{ey:56},{ey:57},{ey:55},{ey:56.5},{ey:54},{ey:38,gs:1.45,hy:-9},{ey:57,hy:-3},{ey:55},{ey:54},{ey:54},{ey:55}];
