@@ -65,9 +65,9 @@ test('hình mẫu chạm nhiều mục: chọn đúng mà chưa đủ thì chờ
   assert.equal(chatMauAuto({ can: () => true }, p, {}), true); // chọn một phép tính (tinh-buoc…): chọn là chấm
 });
 
-test('bật màn theo bước đúng 5 bài mẫu, theo mã bài', () => {
+test('bật màn theo bước đúng các bài đã duyệt, theo mã bài', () => {
   const src = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
   const set = src.match(/MAN_BUOC=new Set\(\[([^\]]*)\]\)/)[1].match(/k\d+-b\d+/g);
-  assert.deepEqual(set.sort(), ['k6-b12', 'k6-b4', 'k7-b12', 'k7-b18', 'k8-b8']);
+  assert.deepEqual(set.sort(), ['k6-b12', 'k6-b4', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b8']);
   assert.match(src, /buoc:manBuoc\(t\)/);
 });
