@@ -2,10 +2,10 @@
 % Toán 8 · Bài 1 (KNTT): Đơn thức. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
 % 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md. Lời Cherry ít chữ nhất có thể.
 % Hình: trạm 4 dùng hình mẫu đẳng thức \hinhmau{dang-thuc} (SVG trong app, không TikZ; số mũ viết x^2y).
-% Hình hộp 3x, x, y (TikZ, 01/12/2026): mở bài trạm 1 và khép vòng trạm 2 (viết gọn thể tích), hai chỗ cùng một mã.
-% Trạm 4 (tổng hai hộp) dùng hình hai hộp 3x và 5x cạnh nhau, cùng rộng x, cao y (một khối TikZ riêng).
+% Mở bài (thầy chốt 01/12/2026): hai thùng quà. Thùng của An 3 hộp, của Bình 5 hộp, mỗi hộp x quả → 3x, 5x.
+% Hình hai thùng (TikZ, font=\large, nhãn khoảng 13px trên điện thoại): mở bài trạm 1 và khép vòng cuối trạm 4 (3x+5x=8x), hai chỗ cùng một mã.
+% Hình hộp 3x, x, y (TikZ): mở trạm 2 (viết gọn thể tích 3x·x·y thành 3x^2y).
 % Chat viết lại 01/12/2026 theo docs/ban-do-tram/chuan-su-pham.md: trạm 1–3 nguyên mẫu D, trạm 4 nguyên mẫu B (thẻ đồng dạng là D).
-% Mở bài: thể tích hộp 3x, x, y. Trạm 1 viết 3x·x·y; trạm 2 thu gọn thành 3x^2y (khép vòng); trạm 4 cộng với hộp thứ hai 5x^2y.
 % Hình: trạm 1, 2, 3 \hinhmau{phan-loai}; trạm 4 \hinhmau{dang-thuc} (3a+5a=8a rồi 3x^2y+5x^2y=8x^2y). Câu lấy sao giữ nguyên.
 % Sửa 01/12/2026 sau khi thầy học thử trên điện thoại (mỗi màn đọc hết không cuộn): mỗi thẻ một ý, ví dụ tách khỏi thẻ,
 % \luuy nhiều ý tách ra, mỗi ý kèm một câu thử; thẻ hệ số, phần biến tách khỏi thẻ đơn thức thu gọn.
@@ -28,25 +28,28 @@
 \begin{tram}{Nhận ra đơn thức}
 \muctieu{Phân biệt đơn thức với biểu thức không phải đơn thức.}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\cherry{Hộp dài $3x$, rộng $x$, cao $y$.}
+\cherry{Mỗi hộp có $x$ quả.}
 \hinhrieng{\begin{tikzpicture}[line join=round,font=\large]
-\coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (4.4,1.8); \coordinate (D) at (0,1.8);
-\coordinate (A1) at (1.3,0.9); \coordinate (B1) at (5.7,0.9); \coordinate (C1) at (5.7,2.7); \coordinate (D1) at (1.3,2.7);
+\foreach \o/\n/\ten in {0/3/An, 5.2/5/Bình} {
+\begin{scope}[xshift=\o cm]
+\pgfmathsetmacro\d{1.1*\n}
+\coordinate (A) at (0,0); \coordinate (B) at (\d,0); \coordinate (C) at (\d,1.2); \coordinate (D) at (0,1.2);
+\coordinate (C1) at (\d+0.7,1.7); \coordinate (D1) at (0.7,1.7); \coordinate (B1) at (\d+0.7,0.5);
 \fill[orange!12] (A)--(B)--(C)--(D)--cycle;
 \fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;
 \fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;
-\draw[dashed,gray] (A)--(A1) (A1)--(B1) (A1)--(D1);
+\foreach \k in {1,...,\n} {\node at ({1.1*\k-0.55},0.6) {$x$};}
+\foreach \k in {1,...,\numexpr\n-1\relax} {\draw ({1.1*\k},0)--({1.1*\k},1.2)--({1.1*\k+0.7},1.7);}
 \draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);
-\path (A)--(B) node[midway,below] {$3x$};
-\path (B)--(B1) node[midway,below right] {$x$};
-\path (A)--(D) node[midway,left] {$y$};
+\node[below] at ({\d/2},0) {\ten};
+\end{scope}}
 \end{tikzpicture}}
-\begin{thu}{Thể tích của hộp là?}
-\dung{$3x\cdot x\cdot y$}{Dài nhân rộng nhân cao.}
-\sai{$3x+x+y$}{Đó là cộng ba kích thước. Thể tích thì nhân dài, rộng, cao.}
-\sai{$3x\cdot x$}{Còn chiều cao $y$ nữa!}
+\begin{thu}{An và Bình có bao nhiêu quả?}
+\dung{$3x$ và $5x$}{$3$ hộp, mỗi hộp $x$ quả là $3\cdot x=3x$. Tương tự Bình có $5x$.}
+\sai{$3+x$ và $5+x$}{Các hộp đều có $x$ quả. $3$ hộp như vậy là $3$ lần $x$.}
+\sai{$x$ và $x$}{Đó là số quả một hộp. An có $3$ hộp, Bình có $5$ hộp.}
 \end{thu}
-\cherry{$3x\cdot x\cdot y$ chỉ có phép nhân. Xếp thêm vài biểu thức nhé!}
+\cherry{$3x$, $5x$ chỉ có phép nhân. Xếp thêm vài biểu thức nhé!}
 \hinhrieng{\hinhmau{phan-loai}{o=Chỉ có phép nhân: 3x\cdot x\cdot y, -2xy^2; o=Có cộng hoặc trừ: x+y, x-1; o=Chia cho biến: 1/x, 2/y}}
 \lamhinh{Kéo mỗi biểu thức vào đúng ô!}{Chuẩn!}{Có dấu cộng, trừ, hay biến nằm ở mẫu không?}
 \nhac{-2xy^2}{Dấu trừ ở đây là dấu của số $-2$, không phải phép trừ.}
@@ -116,9 +119,9 @@ Cho $A=-x^2y^3$, $B=\sqrt{2}\,xy$, $C=x^2+1$. Biểu thức nào là đơn thứ
 
 % ---------------------------------------------------------------------
 \begin{tram}{Thu gọn đơn thức}
-\muctieu{Nhân các hệ số, gộp lũy thừa cùng biến.}
+\muctieu{Nhân các số, gộp lũy thừa cùng biến.}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\cherry{Thể tích hộp này viết gọn được không?}
+\cherry{Hộp này có thể tích $3x\cdot x\cdot y$.}
 \hinhrieng{\begin{tikzpicture}[line join=round,font=\large]
 \coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (4.4,1.8); \coordinate (D) at (0,1.8);
 \coordinate (A1) at (1.3,0.9); \coordinate (B1) at (5.7,0.9); \coordinate (C1) at (5.7,2.7); \coordinate (D1) at (1.3,2.7);
@@ -340,26 +343,26 @@ Cho đơn thức $M=-{{a}}x^{{{m}}}y^2$. Mỗi khẳng định sau đúng hay sa
 \sai{$-3x^2y^2$}{Phần biến giữ nguyên, không nhân $xy$ với $xy$.}
 \sai{$3xy$}{$5-8$ là số âm hay dương?}
 \end{thu}
-\cherry{Thêm một hộp dài $5x$, rộng $x$, cao $y$.}
-\hinhrieng{\begin{tikzpicture}[line join=round,font=\huge]
-\foreach \o/\d/\lab in {0/4.4/3x, 6.9/6/5x} {
+\cherry{Quay lại hai thùng quà nhé!}
+\hinhrieng{\begin{tikzpicture}[line join=round,font=\large]
+\foreach \o/\n/\ten in {0/3/An, 5.2/5/Bình} {
 \begin{scope}[xshift=\o cm]
-\coordinate (A) at (0,0); \coordinate (B) at (\d,0); \coordinate (C) at (\d,1.8); \coordinate (D) at (0,1.8);
-\coordinate (A1) at (1.3,0.9); \coordinate (B1) at (\d+1.3,0.9); \coordinate (C1) at (\d+1.3,2.7); \coordinate (D1) at (1.3,2.7);
+\pgfmathsetmacro\d{1.1*\n}
+\coordinate (A) at (0,0); \coordinate (B) at (\d,0); \coordinate (C) at (\d,1.2); \coordinate (D) at (0,1.2);
+\coordinate (C1) at (\d+0.7,1.7); \coordinate (D1) at (0.7,1.7); \coordinate (B1) at (\d+0.7,0.5);
 \fill[orange!12] (A)--(B)--(C)--(D)--cycle;
 \fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;
 \fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;
-\draw[dashed,gray] (A)--(A1) (A1)--(B1) (A1)--(D1);
+\foreach \k in {1,...,\n} {\node at ({1.1*\k-0.55},0.6) {$x$};}
+\foreach \k in {1,...,\numexpr\n-1\relax} {\draw ({1.1*\k},0)--({1.1*\k},1.2)--({1.1*\k+0.7},1.7);}
 \draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);
-\path (A)--(B) node[midway,below] {$\lab$};
-\path (B)--(B1) node[midway,below right] {$x$};
-\path (A)--(D) node[midway,left] {$y$};
+\node[below] at ({\d/2},0) {\ten};
 \end{scope}}
 \end{tikzpicture}}
-\begin{thu}{Tổng thể tích hai hộp?}
-\dung{$8x^2y$}{Thu gọn rồi cộng, $3x^2y+5x^2y=8x^2y$.}
-\sai{$8x^4y^2$}{Cộng đơn thức đồng dạng thì phần biến giữ nguyên.}
-\sai{Không gộp được}{Thu gọn từng thể tích. Phần biến có giống nhau không?}
+\begin{thu}{An và Bình có tất cả bao nhiêu quả?}
+\dung{$8x$}{$3x$ và $5x$ đồng dạng. $3x+5x=(3+5)x=8x$.}
+\sai{$8x^2$}{Cộng đơn thức đồng dạng thì giữ nguyên phần biến $x$.}
+\sai{$15x$}{Cộng hai hệ số $3+5$, không nhân.}
 \end{thu}
 
 \begin{ex}

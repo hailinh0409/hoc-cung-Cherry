@@ -17,13 +17,13 @@ function figsOf(t) {
   return figs;
 }
 
-test('trạm 1 bài k8-b1: đủ hình hộp, đủ công thức của các màn và câu lấy sao; trạm kế riêng', () => {
+test('trạm 1 bài k8-b1: đủ hình hai thùng quà, đủ công thức của các màn và câu lấy sao; trạm kế riêng', () => {
   const t = bai('k8-b1'), figs = figsOf(t), tr = t.trams[0];
   const N = nguonTram(t, 0), g = gomNguon(N.chinh, figs);
   const hop = tr.chat.parts[0].screens[0].fig.src;
-  assert.ok(figs[hop], 'có hình hộp trong bảng hình');
+  assert.ok(figs[hop], 'có hình hai thùng trong bảng hình');
   assert.deepEqual(g.hinh, [figs[hop]]);
-  for (const c of ['$3x\\cdot x\\cdot y$', '$3x+x+y$']) assert.ok(g.ct.includes(c), 'thiếu công thức ' + c);
+  for (const c of ['$3x\\cdot x\\cdot y$', '$3+x$']) assert.ok(g.ct.includes(c), 'thiếu công thức ' + c);
   // câu lấy sao có tham số: công thức khuôn được thay số mẫu, không còn {{a}}
   assert.ok(tr.qs.some(q => q.params), 'trạm có câu đổi số');
   assert.ok(g.ct.includes('$2x^{2}y$'), 'khuôn ${{a}}x^{{{m}}}y$ thành công thức số mẫu');

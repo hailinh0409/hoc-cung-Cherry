@@ -186,14 +186,17 @@ test('màn giới thiệu: trạm 1 giới thiệu bài, trạm 2 trở đi gi�
   assert.match(chat, /const intro = buoc && options\.intro && !options\.startAtSao && !visits\.length/);
 });
 
-test('k8-b1: hình hộp TikZ ở mở bài trạm 1 và khép vòng trạm 2 cùng một khối; trạm 4 hai hộp 3x và 5x', () => {
+test('k8-b1: hình hai thùng quà TikZ ở mở bài trạm 1 và khép vòng trạm 4 cùng một khối; trạm 2 hộp 3x, x, y', () => {
   const t = bai('k8-b1'), src = tr => chatPlan(tr.chat, []).screens.map(s => s.figure?.src).filter(s => /tikzpicture/.test(s || ''));
   const [a, b, c, d] = t.trams.map(src);
   assert.equal(a.length, 1); assert.equal(b.length, 1); assert.equal(c.length, 0); assert.equal(d.length, 1);
-  assert.equal(new Set([...a, ...b]).size, 1);
-  assert.match(a[0], /\{\$3x\$\}[\s\S]*\{\$x\$\}[\s\S]*\{\$y\$\}/);
-  assert.notEqual(d[0], a[0]);
-  assert.match(d[0], /3x[\s\S]*5x/);
+  assert.equal(new Set([...a, ...d]).size, 1);
+  assert.match(a[0], /An[\s\S]*Bình/);
+  assert.notEqual(b[0], a[0]);
+  assert.match(b[0], /\{\$3x\$\}[\s\S]*\{\$x\$\}[\s\S]*\{\$y\$\}/);
+  // mở bài không dùng thuật ngữ mới
+  const mo = t.trams[0].chat.parts[0].screens[0];
+  assert.ok(!/đơn thức|hệ số/i.test(JSON.stringify(mo)));
 });
 
 test('kho hình dịch trên máy (ngan-hang/hinh): sha1 khớp mã TikZ, hình không lỗi thì có file .svgz', async () => {
