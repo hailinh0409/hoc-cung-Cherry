@@ -927,7 +927,7 @@ function onTap(){
     sect('Đề tự luận','',tl,'TL','#4679c1'):
     `<div class="phead" style="--c:#8d7bff;--d:#6a57e0"><b>Ôn tập</b><span>Đề tổng hợp để ôn thi. Phần 1 làm ngay trên app, Phần 2 làm vào vở.</span></div>`+
     sect('Phần 1 · Trắc nghiệm','Trắc nghiệm, đúng/sai, trả lời ngắn, nối ý. Làm xong biết điểm ngay.',tn,'TN','#8d7bff')+
-    sect('Phần 2 · Tự luận',`Làm bài vào vở bài tập. Mỗi gợi ý mở lần đầu dùng ${CV_HINT} quả Cherry vàng.`,tl,'TL','#f08a24'))+
+    sect('Phần 2 · Tự luận','Làm bài vào vở bài tập. Bí thì mở gợi ý, từng bước một.',tl,'TL','#f08a24'))+
     (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ ${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</button>`:'');
   const byId=id=>de.find(t=>t.id===id);
   $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),lab=(isTL(t)?'TL':'TN')+((isTL(t)?tl:tn).indexOf(t)+1);
@@ -959,11 +959,10 @@ function tlDe(t,lab){
   body.innerHTML=`<header class="tl-exam-head">
     <div class="tl-exam-meta"><span>${esc(tlLab||'Đề tự luận')}</span><span>${qs.length} câu tự luận</span>${done&&!gv?'<span class="tl-completed">✓ Đã hoàn thành</span>':''}</div>
     <h1>${esc(t.title)}</h1>
-    ${gv||!hasHints?'':`<div class="tl-wallet"><b>${cvIco(18)} <span id="tlBal">${fmtXP(bal())}</span></b><span>Mỗi gợi ý mở lần đầu: ${CV_HINT} ${cvIco(14)}</span></div>`}
-   </header>
+       </header>
    ${a?`<aside class="tl-assignment"><b>Thầy giao · ${dueLabel(a,as)}</b>${a.note?`<span>${esc(a.note)}</span>`:''}</aside>`:''}
    <div class="tl-exam-paper">${qs.map((q,i)=>{
-     const hints=steps(q),opened=gv?hints.length:Math.min(hints.length,P.tlh[q.key]||0),locked=!gv&&bal()<CV_HINT;
+     const hints=steps(q),opened=gv?hints.length:Math.min(hints.length,P.tlh[q.key]||0);
      const report=canReport({...q,tid:t.id});
      return `<section class="tl-question" aria-labelledby="tl-question-${i}">
        <h2 id="tl-question-${i}">Câu ${i+1}</h2>
@@ -971,7 +970,7 @@ function tlDe(t,lab){
        ${hints.slice(0,opened).map((x,n)=>stepHTML(x,n,hints.length)).join('')}
        ${gv&&q.sol?`<div class="tl-annotation tl-solution"><b>Lời giải giáo viên</b><div>${tex(q.sol)}</div></div>`:''}
        ${opened<hints.length||report?`<div class="tl-question-actions">
-         ${opened<hints.length?`<button class="btn sm tlh" data-h="${i}" ${locked?'disabled':''}>Mở gợi ý ${opened+1}/${hints.length} · ${CV_HINT} ${cvIco(14)}</button>${locked?'<small>Ví chưa đủ XP.</small>':''}`:''}
+         ${opened<hints.length?`<button class="btn sm tlh" data-h="${i}">Mở gợi ý ${opened+1}/${hints.length}</button>`:''}
          ${report?`<div class="tlrp">${repBtn(q,'rpT'+i)}</div>`:''}
        </div>`:''}
      </section>`;
@@ -980,9 +979,9 @@ function tlDe(t,lab){
   body.scrollTop=scrollTop;
   typeset($('#tlBody'));
   $$('#tlBody .gm-node.can').forEach(nd=>nd.onclick=()=>{sfx.tap();nd.parentElement.querySelectorAll(':scope>ul>li').forEach(li=>li.classList.remove('hide'));nd.classList.remove('can')});
-  $$('#tlBody [data-h]').forEach(b=>b.onclick=()=>{sfx.tap();const q=qs[+b.dataset.h],u=P.tlh[q.key]||0;if(bal()<CV_HINT)return;
-    overlay(`<h2>Mở gợi ý ${u+1}?</h2><p>Gợi ý này dùng <b>${CV_HINT} ${cvIco(18)}</b> (em còn ${fmtXP(bal())}). Em đã thử tự làm chưa?</p><button class="btn" id="hY">Mở gợi ý</button><button class="btn alt" id="hN">Để em thử thêm</button>`);
-    $('#hN').onclick=closeOvl;$('#hY').onclick=()=>{closeOvl();if(bal()<CV_HINT)return;P.tlh[q.key]=u+1;save();syncMine();toast(`Đã mở gợi ý · <b>−${CV_HINT}</b> ${cvIco(18)}`);tlDe(t)}});
+  $$('#tlBody [data-h]').forEach(b=>b.onclick=()=>{sfx.tap();const q=qs[+b.dataset.h],u=P.tlh[q.key]||0;
+    overlay(`<h2>Mở gợi ý ${u+1}?</h2><p>Em đã thử tự làm chưa? Gợi ý chỉ mở từng bước một.</p><button class="btn" id="hY">Mở gợi ý</button><button class="btn alt" id="hN">Để em thử thêm</button>`);
+    $('#hN').onclick=closeOvl;$('#hY').onclick=()=>{closeOvl();P.tlh[q.key]=u+1;save();syncMine();tlDe(t)}});
   $$('#tlBody .rpb').forEach((b,i)=>{const q=qs.find(x=>x.key===b.dataset.k);if(q)b.onclick=e=>reportQ({...q,tid:t.id,title:t.title},e.currentTarget)});
   $('#tlEd')&&($('#tlEd').onclick=()=>{sfx.tap();qedit(t)});
   $('#tlOk')&&($('#tlOk').onclick=()=>{sfx.ok();P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;save();syncMine();toast('Giỏi lắm! Nhớ mang vở cho thầy xem nhé.');tlDe(t)})}
