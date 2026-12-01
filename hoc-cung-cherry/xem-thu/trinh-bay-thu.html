@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trình bày chứng minh · Cherry (thử)</title>
+<link rel="icon" href="data:,">
+<!-- Trang thử độc lập, không thuộc app (docs/tien-do/tu-luan-day-trinh-bay.md, mục 8).
+     Trạm "Trình bày chứng minh" cuối k8-b12: hoạt động 1–5 và màn tự đối chiếu của hoạt động 7.
+     Chép kiểu dáng màn theo bước của app (client/chat.css), không dùng mã app. Không gửi dữ liệu đi đâu. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"LM Sans";src:url(../public/phong/lmsans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LM Sans";src:url(../public/phong/lmsans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--chu:20px;--nho:13px;--phong:"LM Sans",system-ui,sans-serif;--ink:#1e2b31;--line:#e3e8ea;--cam:#ff8a3d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9eef0;color:var(--ink);font:400 var(--chu)/1.45 var(--phong);display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;height:100dvh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+mjx-container:not([display="true"]){font-size:100%!important}
+/* Thanh trên */
+.top{display:flex;align-items:center;gap:12px;padding:12px 14px 4px;flex:none}
+.x{border:0;background:none;color:#9aa6ab;font-size:30px;line-height:1;width:36px;height:36px;padding:0}
+.bar{flex:1;height:14px;border-radius:99px;background:#e6ebed;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--cam);border-radius:99px;transition:width .4s}
+.star{font:800 15px system-ui,sans-serif;color:#f4a100;white-space:nowrap}
+.cur{padding:2px 16px 6px;font:800 19px/1.25 "Baloo 2",system-ui,sans-serif;color:#37464d;flex:none}
+.cur small{display:block;font:800 12px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.03em;text-transform:uppercase}
+/* Cherry + bong bóng */
+.talk{display:flex;align-items:flex-end;gap:6px;padding:0 14px 8px;flex:none}
+.face{width:78px;height:78px;flex:none;object-fit:contain}
+.say{position:relative;flex:1;border:2px solid var(--line);border-radius:18px;background:#fff;margin-bottom:10px;padding:9px 13px}
+.say::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.say strong{background:linear-gradient(transparent 55%,#ffe58a 55%)}
+/* Thân màn: không cuộn */
+.main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.stage{border-block:2px solid #eef2f3;background:#fafbfc;padding:4px 0;flex:none}
+.stage svg{display:block;width:100%;height:auto;max-height:150px}
+.stage.small svg{max-height:112px}
+.body{display:grid;gap:9px;padding:0 14px;align-content:start}
+.ask{font-size:var(--chu)}
+/* Tờ lời giải (như trang vở) */
+.sheet{border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.4;background:#fff}
+.sheet .ln{padding:3px 6px;border-radius:8px;position:relative}
+.sheet .ln.ind{padding-left:22px}
+.sheet .ln.new{background:#fff3e6;box-shadow:inset 3px 0 0 var(--cam)}
+.sheet .ln.dim{opacity:.38}
+.sheet .ln.hl{background:#fff3e6}
+.sheet .ln.tap{cursor:pointer;border:2px solid #efe6d6;margin:3px 0;background:#fff}
+.sheet .ln.tap.sel{border-color:#1c7ed6;background:#e7f1fb}
+.sheet .ln.tap.ok{border-color:#2f9e44;background:#e6f6e6}
+.sheet .ln.tap.no{border-color:#e03131;background:#ffe9e9}
+.sheet .ln.tap.off{opacity:.45;pointer-events:none}
+.lab{display:block;font:800 11.5px Nunito,system-ui,sans-serif;color:#b7791f;letter-spacing:.05em;text-transform:uppercase}
+.q{display:inline-block;min-width:44px;padding:0 8px;border-radius:8px;background:#ffe58a;font-weight:700;text-align:center}
+.blank{display:inline-block;min-width:52px;padding:0 8px;border-radius:8px;border:2px dashed #f08c00;background:#fff8e1;cursor:pointer;color:#b7791f}
+.blank.act{border-style:solid;background:#ffe58a}
+.blank.fill{border-style:solid;border-color:#1c7ed6;background:#e7f1fb;color:var(--ink)}
+.blank.ok{border-color:#2f9e44;background:#e6f6e6}.blank.no{border-color:#e03131;background:#ffe9e9}
+.mini{font-size:15px;color:#5f6d72}
+/* Phương án */
+.opts{display:grid;gap:8px}
+.opt{border:2px solid #efe6d6;border-radius:16px;background:#fff;box-shadow:0 4px 0 #ebe2cf;padding:9px 12px;font:400 18px/1.35 var(--phong);color:var(--ink);text-align:center;cursor:pointer}
+.opt.sel{border-color:#1c7ed6;background:#e7f1fb;box-shadow:0 4px 0 #a9c9ec}
+.opt.ok{border-color:#2f9e44;background:#e6f6e6;box-shadow:0 4px 0 #a7d8b0;color:#1b5e20}
+.opt.no{border-color:#f1a5a5;background:#ffe9e9;box-shadow:0 4px 0 #f1b8b8;color:#c92a2a}
+.opt.off{opacity:.45;pointer-events:none}
+.opts.cot3{grid-template-columns:repeat(3,1fr)}.opts.cot3 .opt{padding:8px 4px;font-size:16px}
+/* Xếp dòng: một danh sách, chạm để đánh số */
+.xep{display:grid;gap:6px}
+.xl{display:flex;gap:8px;align-items:center;border:2px solid #efe6d6;border-radius:12px;background:#fff;box-shadow:0 3px 0 #ebe2cf;padding:3px 10px;font:400 16.5px var(--phong);color:var(--ink);line-height:1.35;cursor:pointer;text-align:left}
+.xl i{flex:none;width:26px;height:26px;border-radius:50%;border:2px dashed #c9cfd2;font:800 14px/22px Nunito,system-ui,sans-serif;text-align:center;font-style:normal;color:#fff}
+.xl.on i{border:0;background:#1c7ed6;line-height:26px}
+.xl.ok{border-color:#2f9e44;background:#e6f6e6}.xl.ok i{background:#2f9e44}
+.xl.no{border-color:#e03131;background:#ffe9e9}.xl.no i{background:#e03131}
+.xl.out{opacity:.5;text-decoration:line-through}
+/* Hai bài so sánh */
+.two{display:grid;gap:8px}
+.bai{border:2px solid #efe6d6;border-radius:14px;box-shadow:0 4px 0 #ebe2cf;padding:7px 12px;font-size:16px;line-height:1.38;cursor:pointer;background:#fff}
+.bai h5{font:800 12.5px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.bai.ok{border-color:#2f9e44;background:#e6f6e6}.bai.no{border-color:#e03131;background:#ffe9e9}.bai.off{pointer-events:none}
+/* Thẻ kiến thức */
+.card{border:2px solid #f5c84c;background:#fff8e1;border-radius:16px;padding:10px 14px}
+.card .k{display:block;font:800 var(--nho) Nunito,system-ui,sans-serif;color:#b7791f;letter-spacing:.06em;text-transform:uppercase}
+.card h2{font:800 21px/1.2 "Baloo 2",system-ui,sans-serif;margin:2px 0 6px}
+.card ol{padding-left:22px;font-size:18px;line-height:1.4}.card li+li{margin-top:4px}
+.chot{display:grid;gap:6px;font-size:17px}
+.chot div{display:flex;gap:8px;align-items:baseline}.chot b{flex:none;width:22px;text-align:center}
+.chot .y{color:#2b8a3e}.chot .m{color:#e8590c}.chot .n{color:#c92a2a}
+/* Đáy */
+.foot{flex:none;display:flex;flex-direction:column;gap:10px;background:#fff;border-top:2px solid #eef2f3;padding:12px 14px 16px}
+.foot.ok{background:#e6f6e6}.foot.bad{background:#ffe9e9}
+.fb{font-size:18px;line-height:1.4}.fb:empty{display:none}
+.foot.ok .fb{color:#2b8a3e}.foot.bad .fb{color:#c92a2a}
+.row{display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:16px;padding:13px 10px;background:var(--cam);color:#fff;box-shadow:0 4px 0 #d9480f;font:800 18px "Baloo 2",system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}
+.btn:disabled{background:#e6ebed;color:#8a979c;box-shadow:0 4px 0 #d3dadd;text-transform:none;cursor:default}
+.foot.ok .btn{background:#2f9e44;box-shadow:0 4px 0 #237032}
+.foot.bad .btn{background:#e03131;box-shadow:0 4px 0 #a51d1d}
+.side{flex:none;min-width:52px;border:0;border-radius:16px;background:#fff;color:#37464d;box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line);font:800 26px Nunito,system-ui,sans-serif;cursor:pointer}
+.side:disabled{opacity:.35}
+.skip{border:0;background:none;color:#1c7ed6;font:700 15px Nunito,system-ui,sans-serif;text-decoration:underline;padding:2px;cursor:pointer}
+.end{text-align:center}.end .big{font:800 40px "Baloo 2",system-ui,sans-serif;color:#f4a100}
+/* Hình */
+.fig .tri1{fill:#ffd8a8;opacity:0;transition:opacity .3s}.fig .tri2{fill:#a5d8ff;opacity:0;transition:opacity .3s}
+.fig .on{opacity:.75}
+.fig .seg{stroke:#37464d;stroke-width:2;fill:none}.fig .dash{stroke-dasharray:5 4;stroke:#8a979c}
+.fig .hs{stroke:#e8590c;stroke-width:4.5;fill:none;stroke-linecap:round}
+.fig .arc{fill:none;stroke:#e8590c;stroke-width:3}
+.fig .arc2{fill:none;stroke:#1c7ed6;stroke-width:3}
+.fig .tick{stroke:#e8590c;stroke-width:2.5}
+.fig text{font:italic 19px "Times New Roman",serif;fill:var(--ink)}
+.fig circle{fill:var(--ink)}
+</style>
+<script>
+/* MathJax 4, phông mathjax-newcm như client/head.html (bản thử: không có MathJax 3 dự phòng) */
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},
+  output:{font:'mathjax-newcm',scale:1.15,displayOverflow:'linebreak',linebreaks:{inline:false}},svg:{fontCache:'global'},
+  options:{enableMenu:false,enableEnrichment:false,enableSpeech:false,enableBraille:false,enableExplorer:false,
+    menuOptions:{settings:{enrich:false,speech:false,braille:false,collapsible:false,assistiveMml:false}}},
+  startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.__mj=true;tset(document.body)})}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-svg-nofont.js"></script>
+</head><body>
+<div class="phone">
+  <div class="top"><button class="x" aria-label="Thoát" onclick="go(0,true)">×</button><div class="bar"><b id="bar"></b></div><span class="star" id="star">★ 0</span></div>
+  <div class="cur" id="cur"></div>
+  <div class="talk"><img class="face" id="face" alt="Cherry"><div class="say" id="say"></div></div>
+  <div class="main" id="main"></div>
+  <div class="foot" id="foot"><div class="fb" id="fb"></div><div class="row"><button class="side" id="back" aria-label="Quay lại">‹</button><button class="btn" id="btn"></button></div></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const IMG=n=>'../public/cherry/'+n+'.webp';
+function tset(el){if(window.__mj&&MathJax.typesetPromise)return MathJax.typesetPromise([el]).catch(()=>{})}
+let stars=0,scored=new Set(),hist=[],cur=0,tuCham={},sua='',tuongHop='';
+
+/* ---------- Hình bình hành (SVG tự vẽ) ---------- */
+const P0={A:[40,150],B:[250,150],C:[320,30],D:[110,30],O:[180,90]};
+function arcPath(V,P1,P2,r){const a1=Math.atan2(P1[1]-V[1],P1[0]-V[0]),a2=Math.atan2(P2[1]-V[1],P2[0]-V[0]);
+  let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  const s=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)],e=[V[0]+r*Math.cos(a2),V[1]+r*Math.sin(a2)];
+  return `M${s[0].toFixed(1)},${s[1].toFixed(1)} A${r},${r} 0 0 ${d>0?1:0} ${e[0].toFixed(1)},${e[1].toFixed(1)}`}
+function tick(a,b){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=-dy/L*7,ny=dx/L*7;
+  return `<line class="tick" x1="${m[0]-nx}" y1="${m[1]-ny}" x2="${m[0]+nx}" y2="${m[1]+ny}"/>`}
+/* cfg: pts {tên:[x,y]}, nhan {tên:[dx,dy]}, seg [[a,b,dash?]], tri [[a,b,c],[a,b,c]], hl {tri:bool, segs:[[a,b]], arcs:[[V,P1,P2,lớp]], ticks:[[a,b]]} */
+function fig(cfg,hl={}){const p=cfg.pts,S=n=>p[n];
+  let h=`<svg class="fig" viewBox="0 0 360 172" role="img" aria-label="Hình bình hành">`;
+  (cfg.tri||[]).forEach((t,i)=>h+=`<polygon class="tri${i+1} ${hl.tri?'on':''}" points="${t.map(n=>S(n).join(',')).join(' ')}"/>`);
+  cfg.seg.forEach(([a,b,d])=>h+=`<line class="seg ${d?'dash':''}" x1="${S(a)[0]}" y1="${S(a)[1]}" x2="${S(b)[0]}" y2="${S(b)[1]}"/>`);
+  (hl.segs||[]).forEach(([a,b])=>h+=`<line class="hs" x1="${S(a)[0]}" y1="${S(a)[1]}" x2="${S(b)[0]}" y2="${S(b)[1]}"/>`);
+  (hl.arcs||[]).forEach(([v,a,b,c])=>h+=`<path class="${c||'arc'}" d="${arcPath(S(v),S(a),S(b),18)}"/>`);
+  (hl.ticks||[]).forEach(([a,b])=>h+=tick(S(a),S(b)));
+  for(const n in cfg.nhan){const q=S(n),o=cfg.nhan[n];h+=`<circle cx="${q[0]}" cy="${q[1]}" r="2.6"/><text x="${q[0]+o[0]}" y="${q[1]+o[1]}" text-anchor="middle">${n}</text>`}
+  return h+'</svg>'}
+const SEG_HBH=(A,B,C,D)=>[[A,B],[B,C],[C,D],[D,A]];
+/* Bài gốc: OE = OF */
+const G1={pts:{...P0,E:[125,150],F:[235,30]},nhan:{A:[-10,16],B:[8,16],C:[10,-6],D:[-8,-6],O:[0,24],E:[0,18],F:[0,-8]},
+  seg:[...SEG_HBH('A','B','C','D'),['A','C'],['B','D',1],['E','F']],tri:[['O','A','E'],['O','C','F']]};
+/* Bài đôi xếp: MNPQ, I, H, K */
+const G2={pts:{M:P0.A,N:P0.B,P:P0.C,Q:P0.D,I:P0.O,H:[125,150],K:[235,30]},nhan:{M:[-12,16],N:[8,16],P:[10,-6],Q:[-8,-6],I:[0,24],H:[0,18],K:[0,-8]},
+  seg:[...SEG_HBH('M','N','P','Q'),['M','P'],['N','Q',1],['H','K']],tri:[]};
+/* Bài đôi điền: OM = ON, M trên AD, N trên BC */
+const G3={pts:{...P0,M:[68,102],N:[292,78]},nhan:{A:[-10,16],B:[8,16],C:[10,-6],D:[-8,-6],O:[3,20],M:[-14,4],N:[14,8]},
+  seg:[...SEG_HBH('A','B','C','D'),['A','C'],['B','D',1],['M','N']],tri:[['O','A','M'],['O','C','N']]};
+/* Bài tự viết: E trên OA, F trên OC, OE = OF, chứng minh BE = DF */
+const G4={pts:{...P0,E:[110,120],F:[250,60]},nhan:{A:[-10,16],B:[8,16],C:[10,-6],D:[-8,-6],O:[-20,6],E:[-4,20],F:[4,-10]},
+  seg:[...SEG_HBH('A','B','C','D'),['A','C'],['B','D'],['B','E'],['D','F']],tri:[['O','B','E'],['O','D','F']]};
+
+/* ---------- Lời giải mẫu ---------- */
+const DE1='Cho hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$. Một đường thẳng qua $O$ cắt $AB$ tại $E$, cắt $CD$ tại $F$. Chứng minh $OE=OF$.';
+const L1=[
+ {lab:'Bước 1 · Chọn hai tam giác',t:'Xét $\\triangle OAE$ và $\\triangle OCF$ có:',say:'Muốn có $OE=OF$, tớ tìm <strong>hai tam giác</strong> chứa $OE$ và $OF$.',hl:{tri:true}},
+ {lab:'Bước 2 · Ba cặp bằng nhau (1/3)',t:'$\\widehat{OAE}=\\widehat{OCF}$ (so le trong, $AB\\parallel CD$);',ind:1,say:'$AB\\parallel CD$ nên hai góc <strong>so le trong</strong> bằng nhau.',hl:{tri:true,arcs:[['A','B','C'],['C','D','A']]}},
+ {lab:'Bước 2 · Ba cặp bằng nhau (2/3)',t:'$OA=OC$ (tính chất đường chéo hình bình hành);',ind:1,say:'Hai đường chéo cắt nhau tại <strong>trung điểm</strong> mỗi đường.',hl:{tri:true,segs:[['O','A'],['O','C']],ticks:[['O','A'],['O','C']]}},
+ {lab:'Bước 2 · Ba cặp bằng nhau (3/3)',t:'$\\widehat{AOE}=\\widehat{COF}$ (đối đỉnh).',ind:1,say:'Hai góc <strong>đối đỉnh</strong> thì bằng nhau.',hl:{tri:true,arcs:[['O','A','E','arc2'],['O','C','F','arc2']]}},
+ {lab:'Bước 3 · Hai tam giác bằng nhau',t:'Do đó $\\triangle OAE=\\triangle OCF$ (g.c.g).',say:'Góc, cạnh xen giữa, góc: <strong>g.c.g</strong>. Viết đỉnh theo cặp: $O$ với $O$, $A$ với $C$, $E$ với $F$.',hl:{tri:true,segs:[['O','A'],['O','C']],arcs:[['A','B','C'],['C','D','A'],['O','A','E','arc2'],['O','C','F','arc2']]}},
+ {lab:'Bước 4 · Kết luận',t:'Suy ra $OE=OF$ (hai cạnh tương ứng).',say:'Hai tam giác bằng nhau thì <strong>cạnh tương ứng</strong> bằng nhau. Xong!',hl:{segs:[['O','E'],['O','F']],ticks:[['O','E'],['O','F']]}}];
+const sheet=(L,opt={})=>`<div class="sheet">${L.map((l,i)=>`<div class="ln ${l.ind?'ind':''} ${opt.cls?opt.cls(i)||'':''}" data-i="${i}">${opt.lab&&opt.lab(i)?`<span class="lab">${opt.lab(i)}</span>`:''}${opt.txt?opt.txt(i,l):l.t}</div>`).join('')}</div>`;
+
+/* ---------- Khung màn ---------- */
+function shell({tag,title,face,say,stage,small,body,btn,back=true,onBtn}){
+  $('cur').innerHTML=`<small>${tag||'Bài 12 · Trạm 5/5'}</small>${title||'Trình bày chứng minh'}`;
+  $('face').src=IMG(face||'chao');$('say').innerHTML=say||'';
+  $('main').innerHTML=(stage?`<div class="stage ${small?'small':''}">${stage}</div>`:'')+`<div class="body">${body||''}</div>`;
+  const f=$('foot');f.className='foot';$('fb').innerHTML='';
+  const b=$('btn');b.textContent=btn||'Tiếp tục';b.disabled=false;b.onclick=onBtn||(()=>go(cur+1));
+  $('back').disabled=!back||!hist.length;$('back').onclick=()=>{if(hist.length){cur=hist.pop();SCREENS[cur]()}};
+  $('bar').style.width=Math.round(cur/(SCREENS.length-1)*100)+'%';
+  tset(document.querySelector('.phone'));
+}
+function go(i,reset){if(reset){hist=[];stars=0;scored.clear();$('star').textContent='★ 0';i=0}else hist.push(cur);cur=i;SCREENS[i]()}
+function feedback(ok,html,label,onBtn,face){const f=$('foot');f.className='foot '+(ok?'ok':'bad');$('fb').innerHTML=html;tset($('fb'));
+  const b=$('btn');b.textContent=label;b.disabled=false;b.onclick=onBtn;if(face)$('face').src=IMG(face)}
+function addStar(key){if(!scored.has(key)){scored.add(key);stars++;$('star').textContent='★ '+stars}}
+/* Câu tính điểm: chạm chọn, bấm Kiểm tra; sai lần 1 nhắc (không lộ đáp án), sai lần 2 hiện đáp án */
+function scoredMC(key,box,items,{ok,next,again}){let pick=null,tries=0;const b=$('btn');
+  b.textContent='Chọn một đáp án';b.disabled=true;
+  items.forEach((el,i)=>el.onclick=()=>{if(el.classList.contains('off'))return;items.forEach(x=>x.classList.remove('sel'));el.classList.add('sel');pick=i;b.textContent='Kiểm tra';b.disabled=false;
+    b.onclick=check});
+  function check(){const r=ok(pick,tries);items[pick].classList.remove('sel');
+    if(r.ok){items[pick].classList.add('ok');items.forEach(x=>x.classList.add('off'));items[pick].classList.remove('off');if(tries===0)addStar(key);
+      feedback(true,r.msg,'Tiếp tục',next,'khen');return}
+    items[pick].classList.add('no','off');tries++;
+    if(tries<2){feedback(false,r.msg,'Thử lại',()=>{items[pick].classList.remove('no');$('foot').className='foot';$('fb').innerHTML='';$('face').src=IMG('suy-nghi');b.textContent='Chọn một đáp án';b.disabled=true;pick=null},'dong-vien');}
+    else{const k=again();items.forEach(x=>x.classList.add('off'));items[k].classList.remove('off');items[k].classList.add('ok');feedback(false,r.msg+' '+r.show,'Tiếp tục',next,'dong-vien')}}
+}
+function optsHtml(arr,cls=''){return `<div class="opts ${cls}">${arr.map((o,i)=>`<button class="opt" data-k="${i}">${o}</button>`).join('')}</div>`}
+const q=s=>[...document.querySelectorAll(s)];
+
+/* ---------- Các màn ---------- */
+const SCREENS=[];
+/* 0 · Giới thiệu */
+SCREENS.push(()=>{shell({face:'chao',say:'Hôm nay tụi mình học cách <strong>viết</strong> một bài chứng minh cho thầy cô đọc hiểu.',
+  stage:fig(G1),body:`<div class="sheet" style="font-size:18px">${DE1}</div><div style="text-align:center"><button class="skip" id="skip">Tớ làm được rồi, tự viết luôn ›</button></div>`,btn:'Bắt đầu',back:false});
+  $('skip').onclick=()=>go(SCREENS.findIndex(f=>f.hd7));});
+/* 1 · Khám phá: hai bài, chạm bài được điểm đủ (không tính điểm) */
+SCREENS.push(()=>{shell({face:'suy-nghi',say:'An và Bình đều ra $OE=OF$. Chạm vào bài <strong>được điểm đủ</strong>.',
+  body:`<div class="two"><div class="bai" data-k="0"><h5>Bài của An</h5>$OA=OC$, $\\widehat{OAE}=\\widehat{OCF}$, $\\widehat{AOE}=\\widehat{COF}$.<br>Nên $OE=OF$.</div>
+  <div class="bai" data-k="1"><h5>Bài của Bình</h5>${L1.map(l=>`<div style="${l.ind?'padding-left:14px':''}">${l.t}</div>`).join('')}</div></div>`});
+  const b=$('btn');b.disabled=true;b.textContent='Chạm vào một bài';
+  q('.bai').forEach(el=>el.onclick=()=>{const k=+el.dataset.k;q('.bai').forEach(x=>x.classList.add('off'));
+    if(k===1){el.classList.add('ok');feedback(true,'Đúng! Bình ghi rõ <strong>xét hai tam giác nào</strong>, mỗi điều có <strong>lí do</strong>, rồi mới kết luận.','Tiếp tục',()=>go(cur+1),'khen')}
+    else{el.classList.add('no');q('.bai')[1].classList.add('ok');feedback(false,'An chưa nói vì sao $OA=OC$, cũng chưa nói hai tam giác nào bằng nhau. Bài của Bình mới đủ.','Tiếp tục',()=>go(cur+1),'dong-vien')}})});
+/* 2 · Thẻ cách trình bày (lối c: thẻ sớm) */
+SCREENS.push(()=>shell({face:'y-tuong',say:'Đây là khung tớ dùng mỗi lần chứng minh hai đoạn thẳng bằng nhau.',
+  body:`<div class="card"><span class="k">Cách trình bày</span><h2>Chứng minh hai đoạn thẳng bằng nhau</h2><ol>
+  <li><b>Xét</b> hai tam giác chứa hai đoạn thẳng ấy.</li><li>Kể ba cặp cạnh, góc bằng nhau. Mỗi cặp ghi <b>lí do trong ngoặc</b>.</li>
+  <li><b>Do đó</b> hai tam giác bằng nhau (ghi trường hợp). Viết đỉnh tương ứng theo cùng thứ tự.</li><li><b>Suy ra</b> hai đoạn thẳng bằng nhau (hai cạnh tương ứng).</li></ol></div>`}));
+/* 3–8 · Hoạt động 1: xem mẫu, mỗi màn thêm một dòng */
+L1.forEach((l,k)=>SCREENS.push(()=>shell({tag:'Xem lời giải mẫu · '+(k+1)+'/6',title:l.lab,face:k===5?'vui':'chao',say:l.say,stage:fig(G1,l.hl),small:k>=3,
+  body:sheet(L1.slice(0,k+1),{cls:i=>i===k?'new':''})})));
+/* 9–10 · Hoạt động 2: chọn vì sao (tính điểm) */
+function viSao(key,line,stem,opts,cmt){return ()=>{const L=L1.map((l,i)=>i===line?{...l,t:stem}:l);
+  shell({tag:'Vì sao?',title:'Dòng này dựa vào đâu?',face:'suy-nghi',say:cmt,body:sheet(L,{cls:i=>i===line?'hl':'dim'})+optsHtml(opts.map(o=>o[0]))});
+  const items=q('.opt');scoredMC(key,null,items,{ok:(p,t)=>({ok:opts[p][1],msg:opts[p][2],show:'Đáp án là “'+opts.find(o=>o[1])[0]+'”.'}),again:()=>opts.findIndex(o=>o[1]),next:()=>go(cur+1)})}}
+SCREENS.push(viSao('vs1',2,'$OA=OC$ <span class="q">(…?)</span>',[
+  ['tính chất đường chéo hình bình hành',true,'Đúng! Hai đường chéo cắt nhau tại trung điểm mỗi đường, nên $OA=OC$.'],
+  ['giả thiết',false,'Đề có cho $OA=OC$ không? Đọc lại đề, rồi nhớ tính chất của hình bình hành.'],
+  ['cạnh chung',false,'Cạnh chung là một đoạn nằm trong cả hai tam giác. $OA$ và $OC$ là hai đoạn khác nhau.']],
+  'Vì sao viết được $OA=OC$?'));
+SCREENS.push(viSao('vs2',4,'Do đó $\\triangle OAE=\\triangle OCF$ <span class="q">(…?)</span>',[
+  ['g.c.g',true,'Đúng! Góc ở $A$, cạnh $OA$, góc ở $O$: cạnh nằm giữa hai góc.'],
+  ['c.g.c',false,'c.g.c cần hai cặp cạnh. Ở đây có mấy cặp cạnh, mấy cặp góc?'],
+  ['c.c.c',false,'c.c.c cần ba cặp cạnh. Ở đây mới có một cặp cạnh.']],
+  'Hai tam giác bằng nhau theo trường hợp nào?'));
+/* 11 · Hoạt động 3: xếp dòng, có một dòng thừa (tính điểm, chấm theo phụ thuộc) */
+const X=[ // nhóm: 0 mở, 1 ba cặp (đổi chỗ được), 2 do đó, 3 suy ra, -1 thừa
+ {t:'Do đó $\\triangle IMH=\\triangle IPK$ (g.c.g).',g:2},
+ {t:'$IM=IP$ (tính chất đường chéo hình bình hành);',g:1},
+ {t:'$IH=IK$ (gt).',g:-1},
+ {t:'Xét $\\triangle IMH$ và $\\triangle IPK$ có:',g:0},
+ {t:'$\\widehat{MIH}=\\widehat{PIK}$ (đối đỉnh).',g:1},
+ {t:'Suy ra $IH=IK$ (hai cạnh tương ứng).',g:3},
+ {t:'$\\widehat{IMH}=\\widehat{IPK}$ (so le trong, $MN\\parallel PQ$);',g:1}];
+SCREENS.push(()=>{shell({tag:'Xếp lời giải',title:'Chứng minh $IH=IK$',face:'suy-nghi',
+  say:'Chạm các dòng theo <strong>đúng thứ tự</strong>. Bỏ lại <strong>một dòng thừa</strong>.',stage:fig(G2),small:true,
+  body:`<div class="xep">${X.map((x,i)=>`<button class="xl" data-i="${i}"><i></i><span>${x.t}</span></button>`).join('')}</div>`});
+  let ord=[],tries=0;const b=$('btn'),els=q('.xl');
+  const draw=()=>{els.forEach((el,i)=>{const n=ord.indexOf(i);el.classList.toggle('on',n>=0);el.querySelector('i').textContent=n>=0?n+1:''});
+    b.disabled=ord.length!==6;b.textContent=ord.length===6?'Kiểm tra':'Chạm đủ 6 dòng ('+ord.length+'/6)'};
+  els.forEach((el,i)=>el.onclick=()=>{if(el.dataset.done)return;const n=ord.indexOf(i);if(n>=0)ord.splice(n,1);else if(ord.length<6)ord.push(i);draw()});
+  draw();
+  b.onclick=()=>{if(ord.length!==6)return;
+    const need=[0,1,1,1,2,3];let bad=ord.findIndex((i,k)=>X[i].g!==need[k]);
+    const thua=ord.find(i=>X[i].g===-1);
+    els.forEach(el=>el.dataset.done=1);
+    ord.forEach((i,k)=>els[i].classList.add(bad<0||k<bad?'ok':k===bad?'no':'on'));
+    if(bad<0){addStar('xep');els[2].classList.add('out');feedback(true,'Đúng mạch! Dòng “$IH=IK$ (gt)” thừa: đề không cho điều đó.','Tiếp tục',()=>go(cur+1),'khen');return}
+    tries++;
+    const msg=thua!==undefined?'Dòng “$IH=IK$ (gt)” lấy điều phải chứng minh làm lí do. Đề đâu có cho!':bad===0?'Dòng đầu chưa đúng. Bài mở đầu bằng “Xét…”.':'Dòng '+(bad+1)+' chưa đúng chỗ. Dòng này cần những gì ở trên?';
+    if(tries<2)feedback(false,msg,'Thử lại',()=>{ord=[];els.forEach(el=>{delete el.dataset.done;el.className='xl'});$('foot').className='foot';$('fb').innerHTML='';$('face').src=IMG('suy-nghi');draw()},'dong-vien');
+    else feedback(false,msg+' Thứ tự đúng: Xét → ba cặp bằng nhau → Do đó → Suy ra.','Tiếp tục',()=>go(cur+1),'dong-vien')}});
+/* 12–13 · Hoạt động 4: điền chỗ trống, rút dần từ cuối (tính điểm) */
+const L3=['Xét $\\triangle OAM$ và $\\triangle OCN$ có:','$\\widehat{OAM}=\\widehat{OCN}$ ({1}, $AD\\parallel BC$);','$OA=OC$ (tính chất đường chéo hình bình hành);','$\\widehat{AOM}=\\widehat{CON}$ (đối đỉnh).','Do đó $\\triangle OAM=\\triangle OCN$ ({2}).','Suy ra $OM=ON$ ({3}).'];
+const ANS={1:'so le trong',2:'g.c.g',3:'hai cạnh tương ứng'};
+const CH={1:['so le trong','đồng vị','đối đỉnh'],2:['g.c.g','c.g.c','c.c.c'],3:['hai cạnh tương ứng','giả thiết','tính chất đường chéo']};
+const HINT={1:{'đồng vị':'Hai góc đồng vị nằm cùng một bên cát tuyến. Hai góc này nằm hai bên $AC$.','đối đỉnh':'Hai góc đối đỉnh phải chung đỉnh. Hai góc này ở $A$ và $C$.'},
+  2:{'c.g.c':'c.g.c cần hai cặp cạnh. Ở đây mới có một cặp cạnh.','c.c.c':'c.c.c cần ba cặp cạnh. Ở đây mới có một cặp cạnh.'},
+  3:{'giả thiết':'Đề có cho $OM=ON$ không? Đó là điều phải chứng minh.','tính chất đường chéo':'$M$, $N$ không nằm trên đường chéo. $OM=ON$ suy ra từ hai tam giác vừa bằng nhau.'}};
+function dien(key,blanks,lan){return ()=>{const st={};
+  const txt=L3.map(s=>s.replace(/\{(\d)\}/g,(m,k)=>blanks.includes(+k)?`<span class="blank" data-b="${k}">…</span>`:ANS[k]));
+  shell({tag:'Điền chỗ trống · lần '+lan,title:'Chứng minh $OM=ON$',face:'suy-nghi',
+    say:lan===1?'Bài mới, cùng cách làm. Điền <strong>ô trống</strong>.':'Lần này <strong>nhiều ô hơn</strong>. Chạm ô, rồi chọn.',
+    stage:fig(G3,{tri:true}),small:true,body:sheet(txt.map((t,i)=>({t,ind:i>=1&&i<=3})))+`<div id="ch"></div>`});
+  let act=blanks[0],tries=0;const b=$('btn');
+  const show=()=>{q('.blank').forEach(e=>{e.classList.toggle('act',+e.dataset.b===act);e.onclick=()=>{if(!e.dataset.done){act=+e.dataset.b;show()}}});
+    $('ch').innerHTML=act?optsHtml(CH[act],'cot3'):'';
+    q('#ch .opt').forEach(o=>o.onclick=()=>{st[act]=o.textContent;const e=document.querySelector(`.blank[data-b="${act}"]`);e.textContent=st[act];e.classList.add('fill');
+      act=blanks.find(k=>!st[k])||0;show()});
+    const full=blanks.every(k=>st[k]);b.disabled=!full;b.textContent=full?'Kiểm tra':'Điền đủ '+blanks.length+' ô';b.onclick=check;tset($('main'))};
+  function check(){const wrong=blanks.filter(k=>st[k]!==ANS[k]);
+    blanks.forEach(k=>{const e=document.querySelector(`.blank[data-b="${k}"]`);e.classList.remove('fill');e.classList.add(wrong.includes(k)?'no':'ok');e.dataset.done=wrong.includes(k)?'':'1'});
+    if(!wrong.length){if(!tries)addStar(key);feedback(true,'Đúng hết! Mỗi điều đều có lí do.','Tiếp tục',()=>go(cur+1),'khen');return}
+    tries++;const k=wrong[0],msg=HINT[k][st[k]]||'Xem lại ô tô đỏ.';
+    if(tries<2)feedback(false,msg,'Thử lại',()=>{wrong.forEach(k=>{delete st[k];const e=document.querySelector(`.blank[data-b="${k}"]`);e.className='blank';e.textContent='…';delete e.dataset.done});act=wrong[0];$('foot').className='foot';$('fb').innerHTML='';$('face').src=IMG('suy-nghi');show()},'dong-vien');
+    else{wrong.forEach(k=>{const e=document.querySelector(`.blank[data-b="${k}"]`);e.textContent=ANS[k];e.className='blank ok'});feedback(false,msg+' Tớ điền đáp án đúng vào rồi.','Tiếp tục',()=>go(cur+1),'dong-vien')}}
+  show()}}
+SCREENS.push(dien('d1',[3],1));
+SCREENS.push(dien('d2',[1,2],2));
+/* 14–15 · Hoạt động 5: tìm bước sai của bạn Minh (tính điểm, hai tầng) */
+const LM=L1.map((l,i)=>i===4?{...l,t:'Do đó $\\triangle OAE=\\triangle OFC$ (g.c.g).'}:l);
+SCREENS.push(()=>{shell({tag:'Bài của bạn Minh',title:'Tìm dòng sai',face:'ngac-nhien',say:'Minh làm bài $OE=OF$. Có <strong>một dòng sai</strong>. Chạm vào dòng đó.',
+  stage:fig(G1),small:true,body:sheet(LM,{cls:()=>'tap'})});
+  const items=q('.sheet .ln');scoredMC('m1',null,items,{ok:p=>({ok:p===4,msg:p===4?'Đúng dòng này! Sai ở đâu, xem tiếp nhé.':'Dòng này đúng rồi. Soát kĩ từng chữ cái của các dòng còn lại.',show:'Dòng sai là dòng “Do đó…”.'}),again:()=>4,next:()=>go(cur+1)})});
+SCREENS.push(()=>{shell({tag:'Bài của bạn Minh',title:'Minh sai ở đâu?',face:'suy-nghi',say:'Minh viết $\\triangle OAE=\\triangle OFC$. Lỗi gì?',
+  stage:fig(G1,{tri:true}),small:true,body:sheet([LM[4]],{cls:()=>'hl'})+optsHtml(['Viết sai thứ tự đỉnh tương ứng','Sai trường hợp bằng nhau','Thiếu lí do'])});
+  const R=[[true,'Đúng! $A$ ứng với $C$, $E$ ứng với $F$. Phải viết $\\triangle OAE=\\triangle OCF$.'],[false,'g.c.g đúng rồi: góc, cạnh xen giữa, góc. Nhìn thứ tự các chữ cái.'],[false,'Dòng này có lí do (g.c.g) rồi. Nhìn thứ tự các chữ cái.']];
+  scoredMC('m2',null,q('.opt'),{ok:p=>({ok:R[p][0],msg:R[p][1],show:'Lỗi là viết sai thứ tự đỉnh: $A$ ứng với $C$, $E$ ứng với $F$.'}),again:()=>0,next:()=>go(cur+1)})});
+/* 16 · Hoạt động 7: tự viết vào vở */
+const DE4='Cho hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$. Lấy $E$ trên $OA$, $F$ trên $OC$ sao cho $OE=OF$. Chứng minh $BE=DF$.';
+const f7=()=>{shell({tag:'Tự viết',title:'Bài của cậu',face:'chao',say:'Giờ cậu <strong>tự viết</strong> vào vở nhé. Dùng khung lúc nãy.',
+  stage:fig(G4),body:`<div class="sheet" style="font-size:18px">${DE4}</div><p class="mini">Viết xong, tụi mình đối chiếu từng chốt.</p>`,btn:'Tớ viết xong ✍️'})};
+f7.hd7=true;SCREENS.push(f7);
+/* 17 · câu chạm (không điểm): cậu dùng trường hợp nào? để kiểm chéo ở chốt 4 */
+SCREENS.push(()=>{shell({tag:'Tự đối chiếu',title:'Nhìn vở của cậu',face:'suy-nghi',say:'Trong vở, cậu dùng trường hợp nào?',stage:fig(G4,{tri:true}),small:true,body:optsHtml(['c.g.c','g.c.g','c.c.c','Tớ chưa viết tới'])});
+  $('btn').disabled=true;$('btn').textContent='Chạm một ý';
+  q('.opt').forEach((o,i)=>o.onclick=()=>{tuongHop=o.textContent;q('.opt').forEach(x=>x.classList.add('off'));o.classList.remove('off');
+    if(i===0){o.classList.add('ok');feedback(true,'Đúng: $OB=OD$, góc đối đỉnh, $OE=OF$. Hai cạnh và góc xen giữa.','Tiếp tục',()=>go(cur+1),'khen')}
+    else{o.classList.add('no');feedback(false,'Bài này có hai cặp cạnh ($OB=OD$, $OE=OF$) và góc xen giữa: <strong>c.g.c</strong>. Nhớ sửa trong vở nhé.','Tiếp tục',()=>go(cur+1),'dong-vien')}})});
+/* 18–22 · đối chiếu từng chốt (không điểm, chạm là phản hồi) */
+const CHOT=[
+ {ten:'Hình và GT, KL',mau:'Vẽ hình bình hành, hai đường chéo, điểm $E$, $F$.<br>GT: $ABCD$ là hình bình hành, $OE=OF$. KL: $BE=DF$.',fig:{}},
+ {ten:'Xét hai tam giác',mau:'Xét $\\triangle OBE$ và $\\triangle ODF$ có:',fig:{tri:true}},
+ {ten:'Ba cặp bằng nhau, có lí do',mau:'$OB=OD$ (tính chất đường chéo hình bình hành);<br>$\\widehat{BOE}=\\widehat{DOF}$ (đối đỉnh);<br>$OE=OF$ (gt).',fig:{tri:true,segs:[['O','B'],['O','D']],arcs:[['O','B','E','arc2'],['O','D','F','arc2']]}},
+ {ten:'Hai tam giác bằng nhau',mau:'Do đó $\\triangle OBE=\\triangle ODF$ (c.g.c).',fig:{tri:true}},
+ {ten:'Kết luận',mau:'Suy ra $BE=DF$ (hai cạnh tương ứng).',fig:{segs:[['B','E'],['D','F']],ticks:[['B','E'],['D','F']]}}];
+CHOT.forEach((c,k)=>SCREENS.push(()=>{shell({tag:'Tự đối chiếu · chốt '+(k+1)+'/5',title:c.ten,face:'suy-nghi',say:'Vở cậu có ý này chưa?',stage:fig(G4,c.fig),small:true,
+  body:`<div class="sheet">${c.mau}</div>`+optsHtml(['Có','Có, nhưng thiếu','Chưa có'],'cot3')});
+  $('btn').disabled=true;$('btn').textContent='Chạm một ý';
+  q('.opt').forEach((o,i)=>o.onclick=()=>{tuCham[k]=i;q('.opt').forEach(x=>x.classList.add('off'));o.classList.remove('off');o.classList.add(i?'no':'ok');
+    let msg=i===0?'Tốt! Chốt này cậu đủ.':i===1?'Cậu bổ sung phần thiếu vào vở ngay nhé.':'Cậu chép dòng mẫu vào vở nhé.';
+    if(k===3&&i===0&&tuongHop&&tuongHop!=='c.g.c')msg='Lúc nãy cậu chọn '+tuongHop+'. Cậu so lại trường hợp trong vở nhé.';
+    if(k===2&&i===0)msg='Tốt! Cậu soát lại: đủ cả ba lí do trong ngoặc chưa?';
+    feedback(i===0&&msg.startsWith('Tốt'),msg,'Tiếp tục',()=>go(cur+1),i===0?'khen':'dong-vien')})}));
+/* 23 · bảng tự chấm, chọn một chốt sẽ sửa */
+SCREENS.push(()=>{const n=Object.values(tuCham).filter(v=>v===0).length;
+  shell({tag:'Tự chấm',title:'Bảng kiểm của cậu',face:n>=4?'vui':'dong-vien',say:`Cậu tự chấm <strong>${n}/5 chốt</strong>. Chạm một chốt cậu sẽ cố làm tốt hơn ở bài sau.`,
+    body:`<div class="sheet chot">${CHOT.map((c,k)=>{const v=tuCham[k];const s=v===0?['y','✓']:v===1?['m','½']:['n','✗'];return `<div class="opt" data-k="${k}" style="text-align:left;display:flex;gap:8px;font-size:17px"><b class="${s[0]}">${s[1]}</b><span>${c.ten}</span></div>`}).join('')}</div>`});
+  $('btn').disabled=true;$('btn').textContent='Chọn một chốt';
+  q('.opt').forEach(o=>o.onclick=()=>{q('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');sua=CHOT[+o.dataset.k].ten;$('btn').disabled=false;$('btn').textContent='Xong';$('btn').onclick=()=>go(cur+1)})});
+/* 24 · kết */
+SCREENS.push(()=>{shell({tag:'Xong trạm',title:'Giỏi lắm!',face:'vui',say:'Cậu đã biết viết một bài chứng minh đủ ý.',
+  body:`<div class="end"><div class="big">★ ${stars}/7</div><p>Câu đúng ngay lần đầu</p><div class="card" style="margin-top:12px;text-align:left"><span class="k">Bài sau cậu chú ý</span><p style="font-size:18px">${sua||'Ghi lí do trong ngoặc cho mỗi điều.'}</p></div></div>`,btn:'Làm lại từ đầu',onBtn:()=>go(0,true)})});
+
+go(0,true);
+</script>
+</body></html>

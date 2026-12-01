@@ -276,6 +276,137 @@ Con số là ước lượng; phải chạy `tests/kich-thuoc.test.mjs` và báo
 5. **Ảnh vở:** thầy muốn chấm ảnh qua kênh đang dùng với lớp (app chỉ tạo phiếu nộp), chỉ xem vở trên lớp, hay chưa cần?
 6. **Ngân sách:** tách `trinhbay.js` thành file tải khi cần (gần như không tốn 330 KB), hay gộp vào app (+6 KB, sát trần)?
 
+## 8. Trang thử "Trình bày chứng minh" và bản nháp `.tex` (01/12/2026)
+
+Thầy chốt cả 6 câu ở mục 7 theo khuyến nghị:
+1. Thử bài hình k8-b12 "OE = OF" trước.
+2. Đặt trạm "Trình bày" cuối bài trên bản đồ trước.
+3. "Chọn vì sao" đứng ngay sau xem mẫu; học sinh khá nhảy thẳng hoạt động 7.
+4. Điểm tự chấm gửi về tiến độ, chỉ khi phát hành.
+5. Ảnh vở: chỉ xem trên lớp.
+6. Tách `trinhbay.js`, tải khi vào trạm.
+
+**Trang thử:** `hoc-cung-cherry/xem-thu/trinh-bay-thu.html`.
+- Một file độc lập, không dùng mã app, không gửi dữ liệu đi đâu.
+- Ảnh Cherry lấy từ `public/cherry/`, phông LM Sans từ `public/phong/`, MathJax 4 `mathjax-newcm` như `client/head.html`. Hình bình hành vẽ SVG ngay trong trang.
+- Xem trên máy: chạy một máy chủ tĩnh ở thư mục `hoc-cung-cherry/`, mở `/xem-thu/trinh-bay-thu.html` (trang cần đường dẫn `../public/`).
+
+**25 màn.** Ảnh chụp 390×844 ở `docs/man-hoc-mau/trinh-bay-thu/` (39 ảnh, gồm cả màn phản hồi đúng và sai).
+
+| Màn | Nội dung | Kiểu |
+|---|---|---|
+| 1 | Giới thiệu, đề, hình; nút "Tớ làm được rồi, tự viết luôn" nhảy tới hoạt động 7 | |
+| 2 | Khám phá: bài An (chỉ có đẳng thức) và bài Bình (đủ khung). Chạm vào bài được điểm đủ | Chạm là phản hồi |
+| 3 | Thẻ "Cách trình bày": Xét → ba cặp có lí do → Do đó (trường hợp, đỉnh tương ứng) → Suy ra | |
+| 4–9 | Hoạt động 1: mỗi màn thêm một dòng, có nhãn bước, hình tô phần đang dùng | |
+| 10–11 | Hoạt động 2: vì sao OA = OC; trường hợp bằng nhau nào | Tính điểm, Kiểm tra, 2 lần thử |
+| 12 | Hoạt động 3: xếp 6 dòng của bài đôi MNPQ, bỏ dòng thừa "IH = IK (gt)". Chạm để đánh số trên một danh sách; ba cặp đổi chỗ được | Tính điểm |
+| 13–14 | Hoạt động 4: bài đôi OM = ON. Lần 1 trống 1 ô (kết luận), lần 2 trống 2 ô (trường hợp, so le trong) | Tính điểm |
+| 15–16 | Hoạt động 5: bạn Minh viết △OAE = △OFC. Chạm dòng sai, rồi chọn lỗi | Tính điểm, hai tầng |
+| 17 | Hoạt động 7: tự viết vở bài BE = DF (c.g.c) | |
+| 18 | "Trong vở cậu dùng trường hợp nào?", dùng để kiểm chéo ở chốt 4 | Chạm là phản hồi |
+| 19–23 | Đối chiếu 5 chốt: Có / Có, nhưng thiếu / Chưa có | Chạm là phản hồi |
+| 24 | Bảng tự chấm, chọn một chốt sẽ sửa ở bài sau | |
+| 25 | Kết: số câu đúng ngay lần đầu (7 câu tính điểm), chốt cần chú ý | |
+
+Kiểm bằng Playwright (Chrome, 390×844), 39 ảnh:
+- Không màn nào phải cuộn, không tràn ngang.
+- Không sót mã TeX chưa dựng.
+- 0 lỗi console.
+
+**Trang thử chưa làm:**
+- Hoạt động 6 (viết theo khung) chưa có màn riêng.
+- Chưa có tham số đổi số; các bài đôi viết sẵn.
+- Điểm tự chấm chưa lưu đi đâu.
+- Chưa có âm thanh, chưa thử MathJax 3 trên máy cũ.
+
+### 8.1 Bản nháp `.tex` cho trạm này
+
+Bản nháp để thầy duyệt cú pháp, **chưa có bộ đọc**; không đặt vào `ngan-hang/`. Hình dùng `\hinhmau{hinh-hoc}` sẵn có.
+
+```latex
+\begin{tram}{Trình bày chứng minh}
+\muctieu{Viết một bài chứng minh hai đoạn thẳng bằng nhau đủ ý, có lí do.}
+\yccd{Thực hiện được việc trình bày chứng minh hình học đơn giản.}
+
+% --- Khám phá: hai bài, chạm bài được điểm đủ (không tính điểm)
+\cherry{An và Bình đều ra $OE=OF$. Chạm vào bài \textbf{được điểm đủ}.}
+\begin{haibai}
+\bai{Bài của An}{$OA=OC$, $\widehat{OAE}=\widehat{OCF}$, $\widehat{AOE}=\widehat{COF}$. Nên $OE=OF$.}{An chưa nói vì sao $OA=OC$, cũng chưa nói hai tam giác nào bằng nhau.}
+\baidung{Bài của Bình}{oe-of}{Bình ghi rõ xét hai tam giác nào, mỗi điều có lí do, rồi mới kết luận.}
+\end{haibai}
+
+% --- Thẻ (lối c: quy ước trình bày)
+\quytac{Chứng minh hai đoạn thẳng bằng nhau}{1. \textbf{Xét} hai tam giác chứa hai đoạn thẳng ấy.\\
+2. Kể ba cặp cạnh, góc bằng nhau; mỗi cặp ghi \textbf{lí do trong ngoặc}.\\
+3. \textbf{Do đó} hai tam giác bằng nhau (ghi trường hợp); viết đỉnh tương ứng cùng thứ tự.\\
+4. \textbf{Suy ra} hai đoạn thẳng bằng nhau (hai cạnh tương ứng).}
+
+% --- Lời giải mẫu: soạn một lần
+\begin{trinhbay}{oe-of}
+\de{Cho hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$. Một đường thẳng qua $O$ cắt $AB$ tại $E$, cắt $CD$ tại $F$. Chứng minh $OE=OF$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4.2,0),C(5.6,2.4),D(1.4,2.4),O(2.8,1.2),E(1.7,0),F(3.9,2.4); doan=AB,BC,CD,DA,AC,BD:dut,EF}}
+\dong[Chọn hai tam giác]{Xét $\triangle OAE$ và $\triangle OCF$ có:}{Muốn có $OE=OF$, tìm hai tam giác chứa $OE$ và $OF$.}
+\dong[Ba cặp bằng nhau][1]{$\widehat{OAE}=\widehat{OCF}$ (\o{so le trong|đồng vị|gt}, $AB\parallel CD$);}{$AB\parallel CD$ nên hai góc so le trong bằng nhau.}
+\dong[1]{$OA=OC$ (\o{tính chất đường chéo hình bình hành|giả thiết|cạnh chung});}{Hai đường chéo cắt nhau tại trung điểm mỗi đường.}
+\dong[1]{$\widehat{AOE}=\widehat{COF}$ (\o{đối đỉnh|so le trong});}{Hai góc đối đỉnh thì bằng nhau.}
+\dong[Hai tam giác bằng nhau]{Do đó $\triangle OAE=\triangle OCF$ (\o{g.c.g|c.g.c|c.c.c}).}{Góc, cạnh xen giữa, góc. Đỉnh theo cặp: $O$ với $O$, $A$ với $C$, $E$ với $F$.}
+\dong[Kết luận]{Suy ra $OE=OF$ (\o{hai cạnh tương ứng|giả thiết}).}{Hai tam giác bằng nhau thì cạnh tương ứng bằng nhau.}
+\minh{5}{Do đó $\triangle OAE=\triangle OFC$ (g.c.g).}{Viết sai thứ tự đỉnh tương ứng}{Sai trường hợp bằng nhau}{Thiếu lí do}
+\end{trinhbay}
+
+\xemmau{oe-of}              % hoạt động 1: mỗi màn một dòng, lời Cherry lấy từ {vì sao}
+\visao{oe-of}{3,5}          % hoạt động 2: hỏi ô \o của dòng 3 và 5
+
+% --- Bài đôi cho xếp dòng: đổi tên điểm, có dòng thừa
+\begin{trinhbay}{ih-ik}
+\de{Hình bình hành $MNPQ$, hai đường chéo cắt nhau tại $I$. Đường thẳng qua $I$ cắt $MN$ tại $H$, cắt $PQ$ tại $K$. Chứng minh $IH=IK$.}
+\dong{Xét $\triangle IMH$ và $\triangle IPK$ có:}{}
+\dong[1]{$\widehat{IMH}=\widehat{IPK}$ (so le trong, $MN\parallel PQ$);}{}
+\dong[1]{$IM=IP$ (tính chất đường chéo hình bình hành);}{}
+\dong[1]{$\widehat{MIH}=\widehat{PIK}$ (đối đỉnh).}{}
+\dong{Do đó $\triangle IMH=\triangle IPK$ (g.c.g).}{}
+\dong{Suy ra $IH=IK$ (hai cạnh tương ứng).}{}
+\nhieu{$IH=IK$ (gt).}{Lấy điều phải chứng minh làm lí do.}
+\end{trinhbay}
+\xepdong{ih-ik}             % hoạt động 3
+
+% --- Bài đôi cho điền chỗ trống (rút dần từ cuối)
+\begin{trinhbay}{om-on}
+\de{Hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$. Đường thẳng qua $O$ cắt $AD$ tại $M$, cắt $BC$ tại $N$. Chứng minh $OM=ON$.}
+\dong{Xét $\triangle OAM$ và $\triangle OCN$ có:}{}
+\dong[1]{$\widehat{OAM}=\widehat{OCN}$ (\o{so le trong|đồng vị|đối đỉnh}, $AD\parallel BC$);}{}
+\dong[1]{$OA=OC$ (tính chất đường chéo hình bình hành);}{}
+\dong[1]{$\widehat{AOM}=\widehat{CON}$ (đối đỉnh).}{}
+\dong{Do đó $\triangle OAM=\triangle OCN$ (\o{g.c.g|c.g.c|c.c.c}).}{}
+\dong{Suy ra $OM=ON$ (\o{hai cạnh tương ứng|giả thiết|tính chất đường chéo}).}{}
+\end{trinhbay}
+\dientrong{om-on}{6}        % lần 1: ô ở dòng 6
+\dientrong{om-on}{2,5}      % lần 2: ô ở dòng 2 và 5 (tối đa 2 ô mỗi màn)
+
+\timsai{oe-of}              % hoạt động 5: dùng \minh
+
+% --- Hoạt động 7: tự viết vở, đối chiếu theo chốt
+\begin{tuviet}{be-df}
+\de{Cho hình bình hành $ABCD$, hai đường chéo cắt nhau tại $O$. Lấy $E$ trên $OA$, $F$ trên $OC$ sao cho $OE=OF$. Chứng minh $BE=DF$.}
+\hoivo{Trong vở, cậu dùng trường hợp nào?}{c.g.c}{g.c.g}{c.c.c}
+\chot{Hình và GT, KL}{GT: $ABCD$ là hình bình hành, $OE=OF$. KL: $BE=DF$.}
+\chot{Xét hai tam giác}{Xét $\triangle OBE$ và $\triangle ODF$ có:}
+\chot{Ba cặp bằng nhau, có lí do}{$OB=OD$ (tính chất đường chéo hình bình hành); $\widehat{BOE}=\widehat{DOF}$ (đối đỉnh); $OE=OF$ (gt).}
+\chot[kiemcheo]{Hai tam giác bằng nhau}{Do đó $\triangle OBE=\triangle ODF$ (c.g.c).}
+\chot{Kết luận}{Suy ra $BE=DF$ (hai cạnh tương ứng).}
+\end{tuviet}
+
+% --- Câu lấy sao: bài đôi đổi tên điểm, dạng exsx (xếp) và ex (tìm lỗi)
+\end{tram}
+```
+
+Ghi chú cú pháp so với mục 5.2:
+- `\dong[nhãn bước][nhóm]{dòng}{vì sao}`: nhãn bước hiện ở hoạt động 1; các dòng cùng `[nhóm]` đổi chỗ được.
+- `\begin{haibai}` (khám phá, so sánh hai bài) và `\begin{tuviet}` với `\hoivo`, `\chot` là **lệnh mới**, sinh ra khi làm trang thử.
+- `\chot[kiemcheo]`: câu `\hoivo` chọn khác đáp án mà học sinh vẫn tự tick "Có" ở chốt này thì Cherry nhắc so lại.
+- `\dientrong{mã}{số dòng}` thay cho "mức 1, 2, 3" ở mục 5.2: ghi rõ dòng nào có ô trống.
+
 ## Nguồn
 
 Đã mở trang trong lần này:
