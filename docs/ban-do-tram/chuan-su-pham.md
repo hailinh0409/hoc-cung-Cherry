@@ -1,6 +1,6 @@
 # Chuẩn sư phạm phần chat của trạm
 
-Thầy chốt ngày 01/12/2026. Chuẩn này dựa trên bản Gemini, đã sửa để hợp với định dạng trạm; phản biện ở `docs/tien-do/phan-bien-chuan-gemini.md`. Áp dụng cho **phần chat** (trước câu lấy sao). Cú pháp xem [cu-phap.md](cu-phap.md).
+Thầy chốt ngày 01/12/2026. Chuẩn này dựa trên bản Gemini, đã sửa để hợp với định dạng trạm; phản biện ở `docs/tien-do/phan-bien-chuan-gemini.md`. Áp dụng cho **phần chat** (trước câu lấy sao). Cú pháp xem [cu-phap.md](cu-phap.md). **Bài mẫu để soạn theo: [bai-mau-k8-b1.md](bai-mau-k8-b1.md)** (k8-b1 Đơn thức).
 
 **Giữ định dạng trạm.** Mỗi trạm luyện một kĩ năng, đúng cho học sinh yếu. Chia việc như sau:
 - Chat để **hiểu**.
