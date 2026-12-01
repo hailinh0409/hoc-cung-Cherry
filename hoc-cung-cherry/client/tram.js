@@ -77,7 +77,7 @@ function bindTramMap(ts){
 const TRAM_SAO_N=2;
 // Màn theo bước (thầy duyệt 01/12/2026): trạm hiện từng màn thay cho chat cuộn. Tạm bật cho 5 bài mẫu;
 // mở cho mọi bài thì đổi manBuoc thành t=>true.
-const MAN_BUOC=new Set(['k6-b4','k6-b12','k7-b12','k7-b18','k8-b8']);
+const MAN_BUOC=new Set(['k6-b4','k6-b12','k7-b12','k7-b18','k8-b8','k8-b1']);
 const manBuoc=t=>MAN_BUOC.has(t.chuong||ALIAS[t.id]); // mã bài (k7-b12…), như ô chọn bài khi sửa câu hỏi
 const saoSeenKey=(t,i)=>'ltt-sao:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;
 function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];try{seen=JSON.parse(localStorage.getItem(saoSeenKey(t,i))||'[]')}catch(e){}
