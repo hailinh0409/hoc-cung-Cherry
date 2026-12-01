@@ -25,10 +25,11 @@ mjx-container:not([display="true"]){font-size:100%!important}
 .cur{padding:2px 16px 6px;font:800 19px/1.25 "Baloo 2",system-ui,sans-serif;color:#37464d;flex:none}
 .cur small{display:block;font:800 12px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.03em;text-transform:uppercase}
 /* Cherry + bong bóng */
-.talk{display:flex;align-items:flex-end;gap:6px;padding:0 14px 8px;flex:none}
+/* Khung thoại cao cố định (đủ 3 dòng) để Cherry đứng yên, không nhảy theo độ dài lời thoại (thầy góp ý 01/12/2026) */
+.talk{display:flex;align-items:center;gap:6px;padding:0 14px 8px;flex:none}
 .face{width:78px;height:78px;flex:none;object-fit:contain}
-.say{position:relative;flex:1;border:2px solid var(--line);border-radius:18px;background:#fff;margin-bottom:10px;padding:9px 13px}
-.say::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.say{position:relative;flex:1;border:2px solid var(--line);border-radius:18px;background:#fff;padding:9px 13px;box-sizing:border-box;min-height:109px}
+.say::before{content:"";position:absolute;left:-11px;top:calc(50% - 9px);width:18px;height:18px;background:#fff;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
 .say strong{background:linear-gradient(transparent 55%,#ffe58a 55%)}
 /* Thân màn: không cuộn */
 .main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px}
