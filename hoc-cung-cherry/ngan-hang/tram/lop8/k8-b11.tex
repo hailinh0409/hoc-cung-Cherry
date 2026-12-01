@@ -1,0 +1,187 @@
+% =====================================================================
+% Toán 8 · Bài 11 (KNTT): Hình thang cân.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (vẽ trong app, không TikZ), thao tác \lamhinh.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (đáy, cạnh bên, góc, đường chéo) đều nói bằng lời.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b11) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b11 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình thang cân}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra hình thang, hình thang cân}
+\muctieu{Chỉ ra đáy, cạnh bên của hình thang; nhận ra hình thang cân.}
+\yccd{Nhận biết được dấu hiệu để một hình thang là hình thang cân (ví dụ: hình thang có hai đường chéo bằng nhau là hình thang cân).}
+\cherry{Chào \ten! Khung hình thang có hai đường chéo bằng nhau. Có cân không?}
+\dinhnghia{Hình thang}{Tứ giác có hai cạnh đối song song. Hai cạnh song song là hai \textbf{đáy}, hai cạnh còn lại là hai \textbf{cạnh bên}.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.3,3),B(3,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; thao=chon; dung=AD,BC; chon=doan}}
+\lamhinh{Chạm hai cạnh bên!}{Chuẩn! $AD$, $BC$ không song song.}{Mũi tên chỉ hai đáy.}
+\nhac{AB}{Có mũi tên: đó là đáy!}
+\nhac{CD}{Có mũi tên: đó là đáy!}
+\nhac{AC}{Đó là đường chéo!}
+\nhac{BD}{Đó là đường chéo!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA; songsong=AB:1,DC:1; goc=ADC:1,BCD:1}}
+\dinhnghia{Hình thang cân}{Hình thang có hai góc kề một đáy bằng nhau.}
+\luuy{Hình thang có một góc vuông là \textbf{hình thang vuông}. Hình thang $ABCD$ ($AB\parallel CD$) luôn có $\widehat{A}+\widehat{D}=180^\circ$, $\widehat{B}+\widehat{C}=180^\circ$.}
+\cherry{$AB\parallel CD$ nên $\widehat A$, $\widehat D$ là hai góc trong cùng phía!}
+\luuy{Hình thang có hai cạnh bên bằng nhau \textbf{chưa chắc} là hình thang cân: hình bình hành cũng có hai cạnh bên bằng nhau.}
+\begin{thu}{Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{C}=\widehat{D}$. Đó là hình gì?}
+\dung{Hình thang cân}{Hai góc kề đáy $CD$ bằng nhau.}
+\sai{Hình thang vuông}{Đề có nói góc nào bằng $90^\circ$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hình thang $MNPQ$ có $MN\parallel PQ$. Hai đáy của hình thang là
+\choice{\True $MN$ và $PQ$}{$MQ$ và $NP$ \sai{Hai cạnh này có được cho là song song không?}}{$MP$ và $NQ$ \sai{Hai đoạn này là cạnh hay đường chéo?}}
+\loigiai{Hai cạnh song song $MN$, $PQ$ là hai đáy; $MQ$, $NP$ là hai cạnh bên.}
+\end{ex}
+
+\begin{ex}
+Hình thang $ABCD$ ($AB\parallel CD$) là hình thang cân nếu
+\choice{\True $\widehat{A}=\widehat{B}$}{$\widehat{A}=\widehat{C}$ \sai{Hai góc này có kề cùng một đáy không?}}{$\widehat{A}+\widehat{D}=180^\circ$ \sai{Hình thang nào có $AB\parallel CD$ cũng có điều này?}}{$\widehat{A}=\widehat{D}$ \sai{$A$ và $D$ kề cùng một đáy hay cùng một cạnh bên?}}
+\loigiai{$\widehat{A}$, $\widehat{B}$ là hai góc kề đáy $AB$. Hai góc kề một đáy bằng nhau thì hình thang là hình thang cân.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(46, 80)
+Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{D}={{a}}^\circ$. Tính số đo góc $A$ (đơn vị độ).
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{$A$ và $D$ kề cùng một đáy hay cùng một cạnh bên?}
+\saithuong{{{90-a}}}{Hai góc trong cùng phía có tổng bằng bao nhiêu?}
+\loigiai{$AB\parallel CD$ nên $\widehat{A}+\widehat{D}=180^\circ$, suy ra $\widehat{A}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(100, 130)
+%@ dieukien: a != 120
+Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{A}=\widehat{B}={{a}}^\circ$. Số đo góc $C$ bằng
+\choice{\True ${{180-a}}^\circ$}{${{a}}^\circ$ \sai{Góc $C$ kề cạnh bên $BC$ với góc nào? Hai góc đó quan hệ gì?}}{${{360-2*a}}^\circ$ \sai{Đó là tổng hai góc nào? Mỗi góc thì sao?}}
+\loigiai{$AB\parallel CD$ nên $\widehat{B}+\widehat{C}=180^\circ$, suy ra $\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(50, 80)
+%@ c = ngaunhien(55, 85)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hình thang có một góc vuông gọi là hình thang vuông.}{Hình thang có hai cạnh bên bằng nhau luôn là hình thang cân.}{\True Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{D}={{a}}^\circ$ thì $\widehat{A}={{180-a}}^\circ$.}{Hình thang cân $ABCD$ ($AB\parallel CD$) có $\widehat{C}={{c}}^\circ$ thì $\widehat{A}={{c}}^\circ$.}
+\loigiai{Hình bình hành có hai cạnh bên bằng nhau nhưng không phải hình thang cân. $\widehat{A}+\widehat{D}=180^\circ$ nên $\widehat{A}={{180-a}}^\circ$. Hình thang cân có $\widehat{A}=\widehat{B}=180^\circ-\widehat{C}={{180-c}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất hình thang cân}
+\muctieu{Dùng: hai góc kề một đáy, hai cạnh bên, hai đường chéo bằng nhau.}
+\yccd{Giải thích được tính chất về góc kề một đáy, cạnh bên, đường chéo của hình thang cân.}
+\cherry{Hình thang cân có những gì bằng nhau?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; canh=AD:1,BC:1; goc=DAB:2,ABC:2,BCD:1,CDA:1; thao=chon; dung=BD; chon=doan}}
+\lamhinh{Chạm đoạn bằng $AC$!}{Chuẩn! Hai đường chéo bằng nhau.}{$AC$ là đường chéo.}
+\nhac{AD}{Đó là cạnh bên!}
+\nhac{BC}{Đó là cạnh bên!}
+\tinhchat{Hình thang cân $ABCD$ ($AB\parallel CD$)}{Hai cạnh bên bằng nhau, $AD=BC$. \\ Hai đường chéo bằng nhau, $AC=BD$. \\ Hai góc kề một đáy bằng nhau, $\widehat{A}=\widehat{B}$, $\widehat{C}=\widehat{D}$.}
+\begin{thu}{Hình thang cân $ABCD$ ($AB\parallel CD$), $AC=7$ cm. $BD=?$}
+\dung{$7$ cm}{Hai đường chéo bằng nhau.}
+\sai{$3{,}5$ cm}{$BD$ là cả đường chéo hay một nửa?}
+\sai{Chưa đủ dữ kiện}{Hai đường chéo của hình thang cân thế nào?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(6, 15)
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $BD={{a}}$ cm. Tính độ dài đường chéo $AC$ (đơn vị cm).
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{$AC$ là cả đường chéo hay một nửa?}
+\saithuong{{{2*a}}}{Hai đường chéo của hình thang cân so với nhau thế nào?}
+\loigiai{Hình thang cân có hai đường chéo bằng nhau nên $AC=BD={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(45, 80)
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $\widehat{D}={{a}}^\circ$. Số đo góc $B$ bằng
+\choice{\True ${{180-a}}^\circ$}{${{a}}^\circ$ \sai{Góc $B$ kề đáy nào? Nó bằng góc nào?}}{${{360-2*a}}^\circ$ \sai{Đó là tổng hai góc nào?}}
+\loigiai{$\widehat{C}=\widehat{D}={{a}}^\circ$ và $\widehat{B}+\widehat{C}=180^\circ$ nên $\widehat{B}={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(10, 16)
+%@ c = ngaunhien(5, 9)
+%@ dieukien: b - a < 2*c
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $AB={{a}}$ cm, $CD={{b}}$ cm, $AD={{c}}$ cm. Tính chu vi hình thang (đơn vị cm).
+\shortans{{{a+b+2*c}}}
+\saithuong{{{a+b+c}}}{Cạnh bên $BC$ dài bao nhiêu? Đã cộng chưa?}
+\loigiai{$BC=AD={{c}}$ cm nên chu vi bằng ${{a}}+{{b}}+{{c}}+{{c}}={{a+b+2*c}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ k = chon(3, 4, 5)
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $\widehat{A}={{k}}\widehat{D}$. Số đo góc $B$ bằng
+\choice{\True ${{180*k/(k+1)}}^\circ$}{${{180/(k+1)}}^\circ$ \sai{Đó là góc $D$. Góc $B$ bằng góc nào?}}{$90^\circ$ \sai{$\widehat{A}$ và $\widehat{D}$ có bằng nhau không?}}{${{180/k}}^\circ$ \sai{$\widehat{A}+\widehat{D}$ bằng mấy lần $\widehat{D}$?}}
+\loigiai{$\widehat{A}+\widehat{D}=180^\circ$ nên ${{k+1}}\widehat{D}=180^\circ$, $\widehat{D}={{180/(k+1)}}^\circ$. Do đó $\widehat{B}=\widehat{A}={{k}}\cdot{{180/(k+1)}}^\circ={{180*k/(k+1)}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+Hình thang cân $ABCD$ ($AB\parallel CD$, $AB<CD$) có hai đường chéo cắt nhau tại $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\triangle ADC=\triangle BCD$.}{$OA=OC$.}{\True $\triangle ODC$ cân tại $O$.}{\True $OA=OB$.}
+\loigiai{$AD=BC$, $\widehat{ADC}=\widehat{BCD}$, $DC$ chung nên $\triangle ADC=\triangle BCD$ (c.g.c). Suy ra $\widehat{OCD}=\widehat{ODC}$, tam giác $ODC$ cân tại $O$, $OC=OD$. Từ $AC=BD$ suy ra $OA=OB$. Vì $AB<CD$ nên $OA<OC$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chứng minh hình thang cân}
+\muctieu{Dùng dấu hiệu góc kề đáy hoặc hai đường chéo để kết luận hình thang cân.}
+\yccd{Nhận biết được dấu hiệu để một hình thang là hình thang cân (ví dụ: hình thang có hai đường chéo bằng nhau là hình thang cân).}
+\cherry{Tính chất: biết là hình, suy ra điều. Dấu hiệu: ngược lại!}
+\quytac{Dấu hiệu nhận biết}{Hình thang có hai góc kề một đáy bằng nhau là hình thang cân. Hình thang có hai đường chéo bằng nhau là hình thang cân.}
+\cherry{Hình thang có cân không? Nhìn đường chéo!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.2,3),B(3.8,3),C(5,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; songsong=AB:1,DC:1; thao=chon; dung=AC,BD; chon=doan}}
+\lamhinh{Hai đoạn nào bằng nhau thì hình thang cân?}{Chuẩn! Hai đường chéo bằng nhau.}{Dấu hiệu thứ hai nói về đoạn nào?}
+\nhac{AD}{Cạnh bên bằng nhau chưa chắc cân!}
+\nhac{BC}{Cạnh bên bằng nhau chưa chắc cân!}
+\nhac{AB}{Đó là đáy!}
+\nhac{CD}{Đó là đáy!}
+\luuy{Hình thang có hai cạnh bên bằng nhau \textbf{chưa chắc} là hình thang cân: hình bình hành cũng có hai cạnh bên bằng nhau.}
+\cherry{Dấu hiệu chỉ dùng được khi đã là hình thang!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2.5,4),B(0,0),C(5,0),D(1.5,2.4),E(3.5,2.4); doan=AB,AC,BC,DE; canh=AD:1,AE:1; songsong=DE:1,BC:1; goc=DBC:1,ECB:1; to=DBCE}}
+\vidu{Tam giác $ABC$ cân tại $A$, $D$ thuộc cạnh $AB$, $E$ thuộc cạnh $AC$, $AD=AE$. Chứng minh $BDEC$ là hình thang cân.}{Tam giác $ADE$ cân tại $A$ nên $\widehat{ADE}=\dfrac{180^\circ-\widehat{A}}{2}=\widehat{B}$. \\ Hai góc này ở vị trí đồng vị nên $DE\parallel BC$, do đó $BDEC$ là hình thang. \\ Hai góc kề đáy $BC$ bằng nhau ($\widehat{B}=\widehat{C}$) nên $BDEC$ là hình thang cân.}
+\begin{thu}{Khung hình thang $ABCD$ ($AB\parallel CD$), thợ đo được $AC=BD$. Kết luận?}
+\dung{Hình thang cân}{Dấu hiệu hai đường chéo bằng nhau.}
+\sai{Chưa kết luận được}{Hình thang có hai đường chéo bằng nhau là hình gì?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hình thang $MNPQ$ ($MN\parallel PQ$) có $MP=NQ$. Kết luận nào đúng?
+\choice{\True $MNPQ$ là hình thang cân}{Chưa đủ để kết luận \sai{$MP$, $NQ$ là cạnh hay đường chéo? Dấu hiệu nào nói về chúng?}}{$MNPQ$ là hình bình hành \sai{Đề cho dữ kiện về cạnh đối hay về đường chéo?}}
+\loigiai{$MP$, $NQ$ là hai đường chéo. Hình thang có hai đường chéo bằng nhau là hình thang cân.}
+\end{ex}
+
+\begin{ex}
+Điều kiện nào giúp khẳng định hình thang $ABCD$ ($AB\parallel CD$) là hình thang cân?
+\choice{$AD=BC$ \sai{Hình bình hành cũng có hai cạnh bên bằng nhau. Đủ chưa?}}{$\widehat{A}+\widehat{D}=180^\circ$ \sai{Hình thang nào có $AB\parallel CD$ cũng có điều này?}}{\True $AC=BD$}{$AB=AD$ \sai{Đáy bằng cạnh bên có là dấu hiệu nào không?}}
+\loigiai{Hình thang có hai đường chéo bằng nhau là hình thang cân.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(40, 50, 70, 80, 100)
+Tam giác $ABC$ cân tại $A$ có $\widehat{A}={{a}}^\circ$. Lấy $D$ trên cạnh $AB$, $E$ trên cạnh $AC$ sao cho $AD=AE$. Tứ giác $BDEC$ là hình thang cân. Số đo góc $BDE$ bằng
+\choice{\True ${{90+a/2}}^\circ$}{${{90-a/2}}^\circ$ \sai{Đó là góc $ADE$. Góc $BDE$ và góc $ADE$ quan hệ gì?}}{${{180-a}}^\circ$ \sai{Đó là $\widehat{B}+\widehat{C}$. Đã tìm riêng $\widehat{B}$ chưa?}}{${{a}}^\circ$ \sai{Góc $BDE$ có bằng góc $A$ không? Tính $\widehat{B}$ trước.}}
+\loigiai{$\widehat{B}=(180^\circ-{{a}}^\circ):2={{90-a/2}}^\circ$. Hình thang $BDEC$ có $DE\parallel BC$ nên $\widehat{BDE}=180^\circ-\widehat{B}={{90+a/2}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(50, 80)
+Hình thang $ABCD$ ($AB\parallel CD$) có $AC=BD$ và $\widehat{D}={{a}}^\circ$. Tính số đo góc $C$ (đơn vị độ).
+\shortans{{{a}}}
+\saithuong{{{180-a}}}{$C$ và $D$ kề cùng một đáy hay cùng một cạnh bên? Hình thang này là hình gì?}
+\loigiai{Hình thang có hai đường chéo bằng nhau là hình thang cân, nên $\widehat{C}=\widehat{D}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(55, 85)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hình thang có hai góc kề một đáy bằng nhau là hình thang cân.}{Tứ giác có hai đường chéo bằng nhau là hình thang cân.}{Hình thang có hai cạnh bên bằng nhau là hình thang cân.}{\True Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{C}=\widehat{D}={{a}}^\circ$ thì $AC=BD$.}
+\loigiai{Tứ giác chưa chắc có cạnh song song nên chưa là hình thang. Hình bình hành có hai cạnh bên bằng nhau nhưng không phải hình thang cân. Hình thang có $\widehat{C}=\widehat{D}$ là hình thang cân nên hai đường chéo bằng nhau.}
+\end{extf}
+\end{tram}

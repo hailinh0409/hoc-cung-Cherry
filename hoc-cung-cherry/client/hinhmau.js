@@ -132,31 +132,153 @@ function drawScale(o={}){
   if(o.note)s+=`<text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${(o.tilt||'bal')==='bal'?'#1f8a57':'#c2410c'}" font-family="Be Vietnam Pro">${catEsc(o.note)}</text>`;
   return `<svg viewBox="0 0 420 250" role="img" aria-label="${catEsc(o.label||'Cân đĩa')}">${s}</svg>`;
 }
+/* Hạng tử có số mũ (30/11/2026): 3x^2y, -x^3, x^{10}. Sau ^ lấy {…}, hoặc cả dãy chữ số, hoặc một kí tự.
+   Chữ cái Latin in nghiêng như MathJax; số mũ là chữ nhỏ nâng lên bằng dy (máy cũ không hỗ trợ baseline-shift). */
+export function termPieces(b){
+  const out=[];let i=0;
+  while(i<b.length){
+    if(b[i]!=='^'){out.push({t:b[i]});i++;continue}
+    let e;
+    if(b[i+1]==='{'){const j=b.indexOf('}',i+2);e=b.slice(i+2,j<0?b.length:j);i=j<0?b.length:j+1}
+    else if(/\d/.test(b[i+1]||'')){e=/^\d+/.exec(b.slice(i+1))[0];i+=1+e.length}
+    else{e=b[i+1]||'';i+=2}
+    for(const ch of e.replace(/-/g,'−'))out.push({t:ch,sup:true});
+  }
+  return out;
+}
+export function termSpans(b,{sup=18,rise=11}={}){
+  let s='',up=false;
+  for(const q of termPieces(b)){
+    const it=/[A-Za-z]/.test(q.t)?' font-style="italic"':'';
+    const dy=!!q.sup!==up?` dy="${q.sup?-rise:rise}"`:'';
+    s+=`<tspan${dy}${it}${q.sup?` font-size="${sup}"`:''}>${catEsc(q.t)}</tspan>`;up=!!q.sup;
+  }
+  return s;
+}
+export const termSpeak=t=>String(t)
+  .replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 phần $2 ').replace(/\\sqrt\[\s*3\s*\]\{([^{}]*)\}/g,' căn bậc ba của $1 ').replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g,' căn bậc $1 của $2 ').replace(/\\sqrt\{([^{}]*)\}/g,' căn $1 ')
+  .replace(/\^\{([^}]*)\}|\^(\d+|.)/g,(_,a,b)=>' mũ '+(a??b)+' ').replace(/\s+/g,' ').trim();
+/* Phân thức chứa ẩn và căn (30/11/2026): \frac{x+1}{x-2}, (x+1)/(x-2), x/2, \sqrt{x+1}, \sqrt{\frac{1}{x}}.
+   Dàn chữ kiểu MathJax bằng "hộp" {w, up, dn, draw(x, y, màu)}: y là đường chân chữ, up/dn là phần trên/dưới đường chân. */
+const MB_SYM={cdot:'·',times:'×',pi:'π',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',pm:'±',alpha:'α',beta:'β',Delta:'Δ'};
+// a/b viết tắt thành \frac{a}{b}: một vế là (…) thì bỏ ngoặc ngoài, không thì lấy dãy chữ/số liền kề
+function mbSlash(s){
+  let i;
+  while((i=s.indexOf('/'))>=0){
+    let a=i,b=i+1;
+    if(s[i-1]===')'){let d=0;for(a=i-1;a>=0;a--){if(s[a]===')')d++;else if(s[a]==='('&&!--d)break}a=Math.max(a,0)}
+    else while(a>0&&/[A-Za-z0-9.,^]/.test(s[a-1]))a--;
+    if(s[b]==='('){let d=0;for(;b<s.length;b++){if(s[b]==='(')d++;else if(s[b]===')'&&!--d)break}b++}
+    else while(b<s.length&&/[A-Za-z0-9.,^]/.test(s[b]))b++;
+    const strip=t=>/^\(.*\)$/.test(t)?t.slice(1,-1):t;
+    s=s.slice(0,a)+'\\frac{'+strip(s.slice(a,i))+'}{'+strip(s.slice(i+1,b))+'}'+s.slice(b);
+  }
+  return s;
+}
+function mbParse(src){
+  const out=[];let i=0;
+  const group=()=>{let d=1,j=i+1;for(;j<src.length&&d;j++){if(src[j]==='{')d++;else if(src[j]==='}')d--}const g=src.slice(i+1,d?j:j-1);i=j;return g};
+  const arg=()=>{while(src[i]===' ')i++;return src[i]==='{'?group():src[i]!==undefined?src[i++]:''};
+  while(i<src.length){
+    const c=src[i];
+    if(c==='\\'){
+      const name=(/^\\([a-zA-Z]+)/.exec(src.slice(i))||[,''])[1];i+=1+name.length;
+      if(name==='frac'||name==='dfrac'||name==='tfrac'){const a=arg(),b=arg();out.push({k:'frac',a:mbParse(a),b:mbParse(b)})}
+      else if(name==='sqrt'){
+        // căn bậc n: \sqrt[3]{x} (chỉ số nhỏ phía trên bên trái dấu căn)
+        let n='';while(src[i]===' ')i++;
+        if(src[i]==='['){const j=src.indexOf(']',i);n=src.slice(i+1,j<0?src.length:j);i=j<0?src.length:j+1}
+        out.push({k:'sqrt',a:mbParse(arg()),n:n.trim()?mbParse(n.trim()):null});
+      }
+      else if(MB_SYM[name])out.push({k:'ch',t:MB_SYM[name]});
+      else if(!name&&src[i]!==undefined)out.push({k:'ch',t:src[i++]});
+      continue;
+    }
+    if(c==='^'){i++;let e;if(src[i]==='{')e=group();else{e=/\d/.test(src[i]||'')?/^\d+/.exec(src.slice(i))[0]:src[i]||'';i+=e.length}out.push({k:'sup',a:mbParse(e)});continue}
+    if(c==='{'){out.push({k:'grp',a:mbParse(group())});continue}
+    if(c!==' ')out.push({k:'ch',t:c==='-'?'−':c==='*'?'·':c});
+    i++;
+  }
+  return out;
+}
+const mbR=v=>Math.round(v*10)/10;
+function mbBox(nodes,s){
+  const parts=[];let w=0,up=s*.7,dn=s*.2;
+  for(const n of nodes){
+    let b;
+    if(n.k==='ch'){
+      const t=n.t,op=/[+−=<>≤≥≠×±]/.test(t)&&parts.length>0,cw=op?.8:t==='·'?.42:/[()[\]|]/.test(t)?.36:/[,.:]/.test(t)?.28:/[A-Za-z]/.test(t)?.5:.52;
+      b={w:s*cw,up:s*.7,dn:s*.2,draw:(x,y,col)=>`<text x="${mbR(x+s*cw/2)}" y="${mbR(y)}" text-anchor="middle" font-size="${mbR(s)}" fill="${col}"${/[A-Za-z]/.test(t)?' font-style="italic"':''}>${catEsc(t)}</text>`};
+    }else if(n.k==='sup'){
+      const e=mbBox(n.a,Math.max(11,s*.62)),r=s*.42;
+      b={w:e.w+1,up:r+e.up,dn:0,draw:(x,y,col)=>e.draw(x+1,y-r,col)};
+    }else if(n.k==='grp')b=mbBox(n.a,s);
+    else if(n.k==='frac'){
+      const fs=Math.max(13,s*.76),a=mbBox(n.a,fs),c=mbBox(n.b,fs),W=Math.max(a.w,c.w)+8,ax=s*.3;
+      b={w:W+4,up:ax+3+a.dn+a.up,dn:3+c.up+c.dn-ax,draw:(x,y,col)=>a.draw(x+2+(W-a.w)/2,y-ax-3-a.dn,col)+
+        `<path d="M${mbR(x+2)} ${mbR(y-ax)}H${mbR(x+2+W)}" stroke="${col}" stroke-width="${mbR(Math.max(1.4,s*.06))}"/>`+c.draw(x+2+(W-c.w)/2,y-ax+3+c.up,col)};
+    }else if(n.k==='sqrt'){
+      const a=mbBox(n.a,s),sw=s*.6,top=a.up+4,bot=Math.max(a.dn,s*.2)+1;
+      // chỉ số căn (bậc 3…): cỡ nhỏ, chân chữ cao hơn móc căn, mép phải chạm nét lên của dấu căn
+      const ix=n.n?mbBox(n.n,Math.max(10,s*.5)):null,L=ix?Math.max(0,ix.w-sw*.5):0,iy=s*.42;
+      b={w:L+sw+a.w+4,up:Math.max(top+1.5,ix?iy+ix.up:0),dn:bot,draw:(x0,y,col)=>{const x=x0+L;return(ix?ix.draw(x+sw*.55-ix.w,y-iy,col):'')+`<path d="M${mbR(x+1)} ${mbR(y-s*.28)}L${mbR(x+sw*.3)} ${mbR(y-s*.36)}L${mbR(x+sw*.62)} ${mbR(y+bot)}L${mbR(x+sw)} ${mbR(y-top)}H${mbR(x+sw+a.w+3)}" stroke="${col}" stroke-width="${mbR(Math.max(1.4,s*.06))}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`+a.draw(x+sw+1.5,y,col)}};
+    }
+    if(!b)continue;
+    parts.push([w,b]);w+=b.w;up=Math.max(up,b.up);dn=Math.max(dn,b.dn);
+  }
+  return {w,up,dn,draw:(x,y,col)=>parts.map(([dx,b])=>b.draw(x+dx,y,col)).join('')};
+}
+export const mathBox=(src,s=28)=>mbBox(mbParse(mbSlash(String(src))),s);
+// Dấu quan hệ giữa các vế (lib/latex.js đọc \le, <=, ≤… thành kí hiệu Unicode)
+const EQ_REL_SAY={'=':' = ','<':' nhỏ hơn ','>':' lớn hơn ','≤':' nhỏ hơn hoặc bằng ','≥':' lớn hơn hoặc bằng ','≠':' khác ','⇔':' tương đương '};
 function drawEquation(o={}){
-  const rows=o.rows||[],cx=210,RH=58,AG=32,y0=14;
-  const H=y0+rows.length*(RH+AG)-AG+14;
+  const rows=o.rows||[],cx=210,AG=o.noArrows?10:32,y0=14;
   const parse=t=>{const m=t.match(/^([+−])?(.+)$/);return{sg:m[1]||'',b:m[2]}};
   const isFr=b=>/^\d+\/\d+$/.test(b);
-  const bodyW=b=>isFr(b)?Math.max(...b.split('/').map(z=>z.length))*15+8:b.length*16+2;
+  const isMB=b=>!isFr(b)&&/\\d?frac|\\sqrt|\//.test(b);
+  const boxes=new Map(),box=b=>{if(!boxes.has(b))boxes.set(b,mathBox(b,28));return boxes.get(b)};
+  const bodyW=b=>isFr(b)?Math.max(...b.split('/').map(z=>z.length))*15+8:isMB(b)?box(b).w+4:termPieces(b).reduce((w,q)=>w+(q.sup?10:16),2);
   const tw=t=>{const p=parse(t);return(p.sg?30:0)+bodyW(p.b)+12};
+  // phần trên/dưới tâm dòng của một số hạng (chân chữ ở tâm + 10)
+  const ext=t=>{const b=parse(t).b;if(!isMB(b))return[26,22];const q=box(b);return[q.up-10,q.dn+10]};
+  const relW=r=>r==='⇔'?40:30;
   const draw=(t,x,y,c,key)=>{const p=parse(t),w=tw(t),col=c||CHAT_FIG_INK;let g='',xx=x;
     if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="26" font-weight="600" fill="${col}" font-family="Be Vietnam Pro">${p.sg}</text>`;xx+=30}
     const bw=bodyW(p.b);
     if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${d}</text>`}
-    else g+=`<text x="${xx+bw/2}" y="${y}" dy=".35em" text-anchor="middle" font-size="28" ${/^[a-z]$/.test(p.b)?'font-style="italic"':''} font-family="Times New Roman" fill="${col}" font-weight="${c?700:400}">${catEsc(p.b)}</text>`;
-    if(o.tap&&key)g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(t)}" x="${x-4}" y="${y-28}" width="${w}" height="56" rx="10" fill="transparent"><title>${catEsc(t)}</title></rect>`;
+    else if(isMB(p.b))g+=`<g font-family="Times New Roman"${c?' font-weight="700"':''}>${box(p.b).draw(xx+2,y+10,col)}</g>`;
+    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="Times New Roman" fill="${col}" font-weight="${c?700:400}">${termSpans(p.b)}</text>`;
+    if(o.tap&&key){const[u,d]=ext(t),hh=Math.max(56,u+d+6);g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(termSpeak(t))}" x="${x-4}" y="${y-Math.max(28,u+3)}" width="${w}" height="${hh}" rx="10" fill="transparent"><title>${catEsc(termSpeak(t))}</title></rect>`}
     return g};
-  let s='';
-  rows.forEach((r,i)=>{const yc=y0+i*(RH+AG)+RH/2;
+  const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Be Vietnam Pro">=</text>`:
+    `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Times New Roman">${catEsc(r)}</text>`;
+  // dàn từng dòng: tỉ lệ thu nhỏ k, chiều cao thẻ RH
+  const lay=rows.map(r=>{
+    const segs=r.segs,rels=r.rels,tot=segs.map(s=>s.reduce((t,z)=>t+tw(z),0));
+    const k=segs.length===2?Math.min(1,186/(relW(rels[0])+Math.max(...tot))):Math.min(1,372/(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0)));
+    const e=segs.flat().map(ext),up=Math.max(...e.map(q=>q[0])),dn=Math.max(...e.map(q=>q[1]));
+    return{k,tot,up,dn,RH:Math.max(58,Math.ceil(2*Math.max(up,dn)*k+12))};
+  });
+  const H=y0+lay.reduce((t,q)=>t+q.RH,0)+(rows.length-1)*AG+14;
+  let s='',y=y0;
+  rows.forEach((r,i)=>{const{k,tot,RH}=lay[i],yc=y+RH/2,segs=r.segs,rels=r.rels;
     s+=`<rect x="12" y="${yc-RH/2}" width="396" height="${RH}" rx="14" fill="#fffaf2" stroke="#ece3d1" stroke-width="2"/>`;
-    const L=r.l||[],Rr=r.r||[],totL=L.reduce((t,z)=>t+tw(z),0),totR=Rr.reduce((t,z)=>t+tw(z),0),kk=Math.min(1,186/(30+Math.max(totL,totR)));
-    s+=`<g transform="translate(${cx} ${yc}) scale(${kk.toFixed(3)}) translate(${-cx} ${-yc})">`;let x=cx-30-totL;
-    L.forEach((t,j)=>{s+=draw(t,x,yc,CAT_COLORS[o.colors?.[`${i+1}t${j+1}`]],`${i+1}t${j+1}`);x+=tw(t)});
-    s+=`<text x="${cx}" y="${yc}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Be Vietnam Pro">=</text>`;
-    x=cx+30;Rr.forEach((t,j)=>{s+=draw(t,x,yc,CAT_COLORS[o.colors?.[`${i+1}p${j+1}`]],`${i+1}p${j+1}`);x+=tw(t)});s+='</g>';
-    if(i<rows.length-1){const ya=yc+RH/2+3,yb=ya+AG-6;
-      s+=`<path d="M${cx} ${ya}V${yb}" stroke="#149c8c" stroke-width="2.5" fill="none"/><path d="M${cx-6} ${yb-6}L${cx} ${yb}L${cx+6} ${yb-6}" stroke="#149c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-      if((o.arrows||[])[i])s+=`<text x="${cx+14}" y="${ya+AG/2-1}" dy=".35em" font-size="13" font-weight="600" fill="#0f7a6e" font-family="Be Vietnam Pro">${catEsc(o.arrows[i])}</text>`}
+    s+=`<g transform="translate(${cx} ${yc}) scale(${k.toFixed(3)}) translate(${-cx} ${-yc})">`;
+    const letters=[['t','p'],['t','g','p'],['t','g','h','p']][segs.length-2];
+    const terms=(L,x,li)=>{L.forEach((t,j)=>{const key=`${i+1}${li}${j+1}`;s+=draw(t,x,yc,CAT_COLORS[o.colors?.[key]],key);x+=tw(t)});return x};
+    if(segs.length===2){
+      const g=relW(rels[0]);terms(segs[0],cx-g-tot[0],'t');s+=relText(rels[0],cx,yc);terms(segs[1],cx+g,'p');
+    }else{
+      let x=cx-(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0))/2;
+      segs.forEach((L,j)=>{x=terms(L,x,letters[j]);if(j<rels.length){s+=relText(rels[j],x+relW(rels[j]),yc);x+=2*relW(rels[j])}});
+    }
+    s+='</g>';
+    y+=RH;
+    if(i<rows.length-1){const ya=y+3,yb=ya+AG-6;
+      if(!o.noArrows){
+        s+=`<path d="M${cx} ${ya}V${yb}" stroke="#149c8c" stroke-width="2.5" fill="none"/><path d="M${cx-6} ${yb-6}L${cx} ${yb}L${cx+6} ${yb-6}" stroke="#149c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+        if((o.arrows||[])[i])s+=`<text x="${cx+14}" y="${ya+AG/2-1}" dy=".35em" font-size="13" font-weight="600" fill="#0f7a6e" font-family="Be Vietnam Pro">${catEsc(o.arrows[i])}</text>`}
+      y+=AG}
   });
   return `<svg viewBox="0 0 420 ${H}" role="${o.tap?'group':'img'}" aria-label="${catEsc(o.label||'Đẳng thức')}">${s}</svg>`;
 }
@@ -183,12 +305,14 @@ export function dangThuc(params = {}, state = {}, { tap = false } = {}) {
   for (let i = 1; i <= (values.dong || 4); i++) {
     const row = values['dong' + i];
     if (!row) break;
-    const [l, r] = row.map(side => side.map(term => term.replace(/^-/, '−')));
-    rows.push({ l, r });
+    // dongN = [vế trái, vế phải] (hoặc ba vế, vd -1 < x ≤ 3); qhN = các dấu quan hệ khi khác "=" (lib/latex.js)
+    const segs = row.map(side => side.map(term => term.replace(/-/g, '−')));
+    const rels = values['qh' + i] || segs.slice(1).map(() => '=');
+    rows.push({ segs, rels });
   }
   if (!rows.length) return '';
   return drawEquation({
-    rows, colors: values.to, tap, arrows: [values.mui1, values.mui2, values.mui3],
-    label: rows.map(({ l, r }) => l.join(' ') + ' = ' + r.join(' ')).join('. '),
+    rows, colors: values.to, tap, arrows: [values.mui1, values.mui2, values.mui3], noArrows: values.muiten === 'khong',
+    label: rows.map(({ segs, rels }) => segs.map(side => side.map(termSpeak).join(' ')).reduce((a, b, j) => a + EQ_REL_SAY[rels[j - 1]] + b)).join('. '),
   });
 }

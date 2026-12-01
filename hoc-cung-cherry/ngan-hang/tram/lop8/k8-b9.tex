@@ -1,0 +1,325 @@
+% =====================================================================
+% Toán 8 · Bài 9 (KNTT): Phân tích đa thức thành nhân tử.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 5 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 2 (chạm A^2 của hiệu hai bình phương),
+% trạm 3 (tô hai nhóm, đặt x + 2 ra ngoài), trạm 4 (phân tích tiếp đến hết), trạm 5 (đưa về tích bằng 0).
+% Hình diện tích \hinhmau{dien-tich} kieu=chu-nhat: trạm 1 (cạnh 3x và 2x + 3: 6x^2 + 9x = 3x(2x+3), xem từng bước,
+% thay dang-thuc đặt 3x ra ngoài); trạm 3 (cạnh x + y và x + 2: chạm nhóm có nhân tử chung y, rồi dang-thuc tô hai nhóm).
+% Trạm 2: \hinhmau{phan-loai} nhận dạng hằng đẳng thức trước khi dùng.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b9) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b9 · phan: dai-so
+% =====================================================================
+\chude{Phân tích đa thức thành nhân tử}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đặt nhân tử chung}
+\muctieu{Tìm nhân tử chung lớn nhất của các hạng tử rồi đặt ra ngoài.}
+\yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\cherry{Chào \ten! Số nào có bình phương bằng ba lần nó? Tìm hết!}
+\dinhnghia{Phân tích đa thức thành nhân tử}{Phân tích đa thức thành nhân tử là biến đổi đa thức đó thành một tích của những đa thức. \\ $3x^2+6x=3x(x+2)$.}
+\cherry{Ngược với nhân đơn thức với đa thức đấy!}
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=3x; ngang=2x,3; thao=xem}}
+\lamhinh{Xem hai ô chung cạnh $3x$!}{Tổng thành tích rồi!}{Bấm Tiếp.}
+\quytac{Đặt nhân tử chung}{\[AB+AC=A(B+C)\] Nhân tử chung lớn nhất: hệ số là ƯCLN của các hệ số (nguyên); phần biến gồm các biến chung của mọi hạng tử, mỗi biến lấy số mũ nhỏ nhất.}
+\luuy{Hạng tử trùng nhân tử chung thì còn $1$, ví dụ \[x^2+x=x(x+1)\]}
+\cherry{Đổi dấu để có nhân tử chung, như $a-x=-(x-a)$.}
+\begin{thu}{Đặt nhân tử chung lớn nhất trong $4x^2-8x$}
+\dung{$4x(x-2)$}{$4x\cdot x-4x\cdot 2$.}
+\sai{$4(x^2-2x)$}{Hai hạng tử còn chung biến $x$!}
+\sai{$4x(x-8)$}{Chia $8x$ cho $4x$ chưa?}
+\end{thu}
+\begin{thu}{$x(x-2)+(2-x)=\ldots$}
+\dung{$(x-2)(x-1)$}{$2-x=-(x-2)$.}
+\sai{$(x-2)(x+1)$}{$2-x$ bằng $x-2$ hay đối của nó?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ k = ngaunhien(2, 5)
+%@ p = chon(2, 3, 5)
+%@ q = chon(3, 4, 7)
+%@ dieukien: ucln(p, q) == 1
+Đặt nhân tử chung lớn nhất để phân tích ${{k*p}}x^2+{{k*q}}x$ thành nhân tử, ta được
+\choice{\True ${{k}}x({{p}}x+{{q}})$}{${{k}}x({{p}}x+{{k*q}})$ \sai{Chia ${{k*q}}x$ cho ${{k}}x$ chưa?}}{${{k}}({{p}}x^2+{{q}}x)$ \sai{Hai hạng tử còn chung biến nào?}}{${{k}}x({{p}}x^2+{{q}})$ \sai{Chia $x^2$ cho $x$ được gì?}}
+\loigiai{Nhân tử chung là ${{k}}x$ nên ${{k*p}}x^2+{{k*q}}x={{k}}x\cdot{{p}}x+{{k}}x\cdot{{q}}={{k}}x({{p}}x+{{q}})$.}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(2, 5)
+Đặt nhân tử chung lớn nhất để phân tích ${{2*k}}x^3y+{{3*k}}x^2y^2$ thành nhân tử, ta được
+\choice{\True ${{k}}x^2y(2x+3y)$}{${{k}}xy(2x^2+3xy)$ \sai{Hai hạng tử trong ngoặc còn chung biến nào?}}{${{k}}x^2y(2x+3y^2)$ \sai{Chia $y^2$ cho $y$ được gì?}}{${{k}}x^3y(2+3y)$ \sai{Hạng tử ${{3*k}}x^2y^2$ có chia hết cho $x^3$ không?}}
+\loigiai{Nhân tử chung là ${{k}}x^2y$ nên ${{2*k}}x^3y+{{3*k}}x^2y^2={{k}}x^2y(2x+3y)$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(17, 23, 34, 46, 58)
+%@ b = chon(3, 4, 6, 7)
+%@ c = 10 - b
+Đặt nhân tử chung để tính nhanh $A={{a}}\cdot{{b}}+{{a}}\cdot{{c}}$.
+\shortans{{{10*a}}}
+\saithuong{{{a+10}}}{Đặt ${{a}}$ ra ngoài rồi nhân hay cộng?}
+\saithuong{{{a*b+c}}}{Nhân ${{a}}$ với cả ${{c}}$ nữa!}
+\loigiai{$A={{a}}\cdot({{b}}+{{c}})={{a}}\cdot 10={{10*a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+Phân tích $x(x-{{a}})+{{a}}-x$ thành nhân tử, ta được
+\choice{\True $(x-{{a}})(x-1)$}{$(x-{{a}})(x+1)$ \sai{${{a}}-x$ bằng $(x-{{a}})$ hay đối của nó?}}{$x(x-{{a}})$ \sai{Còn hạng tử ${{a}}-x$ nữa!}}{$(x+{{a}})(x-1)$ \sai{Nhân tử chung là biểu thức nào?}}
+\loigiai{${{a}}-x=-(x-{{a}})$ nên $x(x-{{a}})-(x-{{a}})=(x-{{a}})(x-1)$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True ${{a}}x+{{a}}y={{a}}(x+y)$}{$x^2+x=x\cdot x$}{\True $x(x-1)+2(x-1)=(x-1)(x+2)$}{$x(x-1)+2(1-x)=(x-1)(x+2)$}
+\loigiai{$x^2+x=x(x+1)$. $2(1-x)=-2(x-1)$ nên $x(x-1)+2(1-x)=(x-1)(x-2)$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng hằng đẳng thức}
+\muctieu{Nhận ra dạng hằng đẳng thức để viết đa thức thành tích.}
+\yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\hinhrieng{\hinhmau{phan-loai}{o=$A^2-B^2$: x^2-9, 4y^2-1; o=$(A+B)^2$: x^2+6x+9; o=$(A-B)^2$: 1-2a+a^2; o=$A^3+B^3$: y^3+8}}
+\lamhinh{Kéo mỗi thẻ vào đúng dạng!}{Chuẩn!}{Đếm số hạng, nhìn dấu.}
+\nhac{4y^2-1}{Hai số hạng, dấu trừ: dạng nào?}
+\nhac{x^2-9}{Hai số hạng, dấu trừ: dạng nào?}
+\nhac{1-2a+a^2}{Hạng tử giữa mang dấu gì?}
+\nhac{x^2+6x+9}{Hạng tử giữa mang dấu gì?}
+\nhac{y^3+8}{$8$ là lập phương của số nào?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=25x^2 - 1 = (5x)^2 - 1^2; dong2=25x^2 - 1 = (5x−1)(5x+1); mui1=A = 5x, B = 1}}
+\trangthai{dong=1}
+\chamhinh{Chạm $A^2$!}{1p1}{Chuẩn! $A$ là $5x$.}{Bình phương của biểu thức có $x$!}
+\nhac{1p2}{Đó là $B^2$!}
+\nhac{1t1}{Nhìn vế phải nhé!}
+\saukhitra{dong=2; to=1p1:cam,1p2:lam,2p1:luc}
+\quytac{Dùng hằng đẳng thức}{Dùng hằng đẳng thức để viết đa thức thành tích: \[A^2-B^2=(A-B)(A+B)\] \[A^2\pm 2AB+B^2=(A\pm B)^2\] \[A^3\pm B^3=(A\pm B)(A^2\mp AB+B^2)\]}
+\begin{thu}{$x^2-4x+4=\ldots$}
+\dung{$(x-2)^2$}{$4x$ là $2\cdot x\cdot 2$.}
+\sai{$(x+2)^2$}{Hạng tử giữa mang dấu gì?}
+\sai{$(x-2)(x+2)$}{Tích này khai triển ra mấy hạng tử?}
+\end{thu}
+\begin{thu}{$x^3+1=\ldots$}
+\dung{$(x+1)(x^2-x+1)$}{Tổng hai lập phương.}
+\sai{$(x+1)(x^2+x+1)$}{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Phân tích $x^2-{{a*a}}$ thành nhân tử, ta được
+\choice{\True $(x-{{a}})(x+{{a}})$}{$(x-{{a}})^2$ \sai{Khai triển thử: có ra $x^2-{{a*a}}$ không?}}{$(x-{{a*a}})(x+{{a*a}})$ \sai{${{a*a}}$ là bình phương của số nào?}}{$x(x-{{a*a}})$ \sai{Hạng tử ${{a*a}}$ có chứa $x$ không?}}
+\loigiai{$x^2-{{a*a}}=x^2-{{a}}^2=(x-{{a}})(x+{{a}})$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Phân tích $x^2+{{2*a}}x+{{a*a}}$ thành nhân tử, ta được
+\choice{\True $(x+{{a}})^2$}{$(x-{{a}})^2$ \sai{Hạng tử giữa mang dấu gì?}}{$(x+{{a}})(x-{{a}})$ \sai{Tích này khai triển ra mấy hạng tử?}}{$(x+{{2*a}})^2$ \sai{Khai triển thử: hạng tử cuối có bằng ${{a*a}}$ không?}}
+\loigiai{$x^2+{{2*a}}x+{{a*a}}=x^2+2\cdot x\cdot{{a}}+{{a}}^2=(x+{{a}})^2$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 7)
+%@ dieukien: a != b
+Phân tích ${{a*a}}x^2-{{b*b}}$ thành nhân tử, ta được
+\choice{\True $({{a}}x-{{b}})({{a}}x+{{b}})$}{$({{a*a}}x-{{b*b}})({{a*a}}x+{{b*b}})$ \sai{${{a*a}}x^2$ là bình phương của biểu thức nào?}}{$({{a}}x-{{b}})^2$ \sai{Khai triển thử: có ra ${{a*a}}x^2-{{b*b}}$ không?}}{$({{a}}x-{{b*b}})({{a}}x+{{b*b}})$ \sai{${{b*b}}$ là bình phương của số nào?}}
+\loigiai{${{a*a}}x^2-{{b*b}}=({{a}}x)^2-{{b}}^2=({{a}}x-{{b}})({{a}}x+{{b}})$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ xv = chon(12, 15, 22, 25)
+%@ yv = xv - a
+Tính giá trị của $P=x^2-2xy+y^2$ tại $x={{xv}}$, $y={{yv}}$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Viết $P$ thành bình phương, rồi đã bình phương chưa?}
+\saithuong{{{(xv+yv)*(xv+yv)}}}{Hạng tử giữa mang dấu gì?}
+\loigiai{$P=(x-y)^2=({{xv}}-{{yv}})^2={{a}}^2={{a*a}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+Với mọi $x$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $x^3-8=(x-2)(x^2+2x+4)$}{$4x^2-1=(4x-1)(4x+1)$}{\True $x^2+{{2*a}}x+{{a*a}}=(x+{{a}})^2$}{$x^2+{{a*a}}=(x+{{a}})^2$}
+\loigiai{$4x^2=(2x)^2$ nên $4x^2-1=(2x-1)(2x+1)$. $(x+{{a}})^2=x^2+{{2*a}}x+{{a*a}}$, có hạng tử ${{2*a}}x$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhóm hạng tử}
+\muctieu{Nhóm hợp lí để xuất hiện nhân tử chung.}
+\yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x,y; ngang=x,2; thao=chon; dung=xy,2y}}
+\lamhinh{Chạm nhóm có nhân tử chung $y$!}{Chuẩn! $xy+2y=y(x+2)$.}{Ô nào có cạnh $y$?}
+\nhac{x^2}{Ô này có $y$ không?}
+\nhac{2x}{Ô này có $y$ không?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x^2 + 2x + xy + 2y = x(x+2) + y(x+2); dong2=x^2 + 2x + xy + 2y = (x+2)(x+y); mui1=nhân tử chung x + 2}}
+\trangthai{dong=1; to=1t1:cam,1t2:cam,1t3:lam,1t4:lam,1p1:cam,1p2:lam}
+\thaotac{Đặt x + 2 ra ngoài}{dong=2; to=2p1:luc}{Thành tích rồi!}
+\quytac{Nhóm hạng tử}{Nhóm để mỗi nhóm có nhân tử chung, rồi đặt nhân tử chung mới: \[x^2-xy+3x-3y\] \[=x(x-y)+3(x-y)\] \[=(x-y)(x+3)\]}
+\begin{thu}{Phân tích $ax+ay+2x+2y$ thành nhân tử}
+\dung{$(x+y)(a+2)$}{$a(x+y)+2(x+y)$.}
+\sai{$(x+y)(a+2y)$}{$2x+2y$ đặt $x+y$ ra ngoài còn gì?}
+\sai{$a(x+y)+2(x+y)$}{Đây vẫn là tổng!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Phân tích $x^2+{{a}}x+xy+{{a}}y$ thành nhân tử, ta được
+\choice{\True $(x+{{a}})(x+y)$}{$(x+{{a}})(x-y)$ \sai{Nhóm sau $xy+{{a}}y$ mang dấu gì?}}{$x(x+{{a}})+y(x+{{a}})$ \sai{Đây vẫn là tổng, đặt tiếp nhân tử chung!}}{$(x+{{a}})(x+{{a}}y)$ \sai{Nhân lại thử: có ra đúng đa thức không?}}
+\loigiai{$(x^2+{{a}}x)+(xy+{{a}}y)=x(x+{{a}})+y(x+{{a}})=(x+{{a}})(x+y)$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Phân tích $x^2-xy+{{a}}x-{{a}}y$ thành nhân tử, ta được
+\choice{\True $(x-y)(x+{{a}})$}{$(x+y)(x+{{a}})$ \sai{$x^2-xy$ đặt $x$ ra ngoài còn gì?}}{$(x-y)(x-{{a}})$ \sai{Nhóm ${{a}}x-{{a}}y$ đặt ${{a}}$ hay $-{{a}}$ ra ngoài?}}{$(x+y)(x-{{a}})$ \sai{Nhân lại thử: có ra đúng đa thức không?}}
+\loigiai{$(x^2-xy)+({{a}}x-{{a}}y)=x(x-y)+{{a}}(x-y)=(x-y)(x+{{a}})$.}
+\end{ex}
+
+\begin{exfb}
+%@ u = ngaunhien(2, 5)
+%@ xv = u + 2
+%@ yv = ngaunhien(3, 7)
+Tính giá trị của $M=x^2+xy-2x-2y$ tại $x={{xv}}$, $y={{yv}}$.
+\shortans{{{(xv+yv)*u}}}
+\saithuong{{{(xv+yv)*(xv+2)}}}{Nhóm $-2x-2y$ thì đặt $2$ hay $-2$ ra ngoài?}
+\saithuong{{{(xv-yv)*u}}}{$x^2+xy$ đặt $x$ ra ngoài còn gì?}
+\loigiai{$M=x(x+y)-2(x+y)=(x+y)(x-2)$. Tại $x={{xv}}$, $y={{yv}}$ ta có $M={{xv+yv}}\cdot{{u}}={{(xv+yv)*u}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Phân tích $x^2-y^2+{{a}}x-{{a}}y$ thành nhân tử, ta được
+\choice{\True $(x-y)(x+y+{{a}})$}{$(x-y)(x+y)+{{a}}(x-y)$ \sai{Đây vẫn là tổng, đặt tiếp nhân tử chung!}}{$(x+y)(x-y+{{a}})$ \sai{Nhân tử chung của hai nhóm là gì?}}{$(x-y)(x+y-{{a}})$ \sai{Nhóm ${{a}}x-{{a}}y$ đặt ${{a}}$ hay $-{{a}}$ ra ngoài?}}
+\loigiai{$(x^2-y^2)+({{a}}x-{{a}}y)=(x-y)(x+y)+{{a}}(x-y)=(x-y)(x+y+{{a}})$.}
+\end{ex}
+
+\begin{extf}
+Với mọi $x$, $y$, $a$, $b$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $xy+x+y+1=(x+1)(y+1)$}{$x^2-3x+xy-3y=(x-3)(x-y)$}{\True $ax-bx+ay-by=(a-b)(x+y)$}{$x^3+x^2+x+1=(x+1)(x^2-1)$}
+\loigiai{$x^2-3x+xy-3y=x(x-3)+y(x-3)=(x-3)(x+y)$. $x^3+x^2+x+1=x^2(x+1)+(x+1)=(x+1)(x^2+1)$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phối hợp nhiều cách}
+\muctieu{Phân tích triệt để bằng nhiều bước.}
+\yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=2x^2 - 8 = 2(x^2−4); dong2=2x^2 - 8 = 2(x−2)(x+2); mui1=hiệu hai bình phương}}
+\trangthai{dong=1; to=1p1:cam}
+\thaotac{Phân tích tiếp}{dong=2; to=2p1:luc}{Hết phân tích được!}
+\luuy{Đặt nhân tử chung trước, rồi phân tích đến khi không làm tiếp được.}
+\begin{thu}{Phân tích triệt để $x^3-x$}
+\dung{$x(x-1)(x+1)$}{$x(x^2-1)$, rồi hiệu hai bình phương.}
+\sai{$x(x^2-1)$}{Còn phân tích tiếp được!}
+\sai{$(x-1)(x+1)$}{Nhân tử $x$ đâu rồi?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: a != b
+Phân tích triệt để ${{a}}x^2-{{a*b*b}}$ thành nhân tử, ta được
+\choice{\True ${{a}}(x-{{b}})(x+{{b}})$}{${{a}}(x^2-{{b*b}})$ \sai{Còn phân tích tiếp được!}}{$({{a}}x-{{b}})({{a}}x+{{b}})$ \sai{Nhân lại thử: có ra đúng đa thức không?}}{${{a}}(x-{{b}})^2$ \sai{Khai triển thử: có ra đúng đa thức không?}}
+\loigiai{${{a}}x^2-{{a*b*b}}={{a}}(x^2-{{b*b}})={{a}}(x-{{b}})(x+{{b}})$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+Phân tích triệt để $x^3+{{2*a}}x^2+{{a*a}}x$ thành nhân tử, ta được
+\choice{\True $x(x+{{a}})^2$}{$x(x^2+{{2*a}}x+{{a*a}})$ \sai{Còn phân tích tiếp được!}}{$x(x+{{a}})(x-{{a}})$ \sai{Ngoặc có hạng tử ${{2*a}}x$ là dạng nào?}}{$(x+{{a}})^2$ \sai{Nhân tử $x$ đâu rồi?}}
+\loigiai{$x^3+{{2*a}}x^2+{{a*a}}x=x(x^2+{{2*a}}x+{{a*a}})=x(x+{{a}})^2$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+Phân tích $x^2-2xy+y^2-{{a*a}}$ thành nhân tử, ta được
+\choice{\True $(x-y-{{a}})(x-y+{{a}})$}{$(x-y-{{a*a}})(x-y+{{a*a}})$ \sai{${{a*a}}$ là bình phương của số nào?}}{$(x+y-{{a}})(x+y+{{a}})$ \sai{Ba hạng tử đầu là bình phương của tổng hay hiệu?}}{$(x-y-{{a}})^2$ \sai{$A^2-B^2$ là tích hay bình phương?}}
+\loigiai{$(x^2-2xy+y^2)-{{a*a}}=(x-y)^2-{{a}}^2=(x-y-{{a}})(x-y+{{a}})$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Phân tích $x^3-{{a*a}}x$ thành $x(x-m)(x+m)$ với $m>0$. Tìm $m$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{${{a*a}}$ là bình phương của số nào?}
+\loigiai{$x^3-{{a*a}}x=x(x^2-{{a*a}})=x(x-{{a}})(x+{{a}})$. Vậy $m={{a}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $2x^2-{{2*a*a}}=2(x-{{a}})(x+{{a}})$}{Viết $x^3-4x=x(x^2-4)$ là đã phân tích triệt để}{\True $x^2-y^2+5x-5y=(x-y)(x+y+5)$}{$3x^2-12=3(x-4)(x+4)$}
+\loigiai{$x^2-4=(x-2)(x+2)$ nên $x^3-4x=x(x-2)(x+2)$. $3x^2-12=3(x^2-4)=3(x-2)(x+2)$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm x nhờ phân tích nhân tử}
+\muctieu{Phân tích vế trái thành tích, đưa về $A\cdot B=0$ để tìm $x$.}
+\yccd{Vận dụng được các hằng đẳng thức để phân tích đa thức thành nhân tử ở dạng: vận dụng trực tiếp hằng đẳng thức; vận dụng hằng đẳng thức thông qua nhóm hạng tử và đặt nhân tử chung.}
+\cherry{Bình phương bằng ba lần nó là $x^2=3x$, tức $x^2-3x=0$.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x^2 - 3x = 0; dong2=x(x−3) = 0; mui1=đặt nhân tử chung x}}
+\trangthai{dong=1}
+\thaotac{Phân tích vế trái}{dong=2; to=2t1:luc}{Tích bằng $0$!}
+\quytac{Tích bằng 0}{Tích bằng $0$ khi và chỉ khi có ít nhất một thừa số bằng $0$, tức là \[A\cdot B=0\] khi và chỉ khi $A=0$ hoặc $B=0$.}
+\begin{thu}{$x(x-3)=0$ thì?}
+\dung{$x=0$ hoặc $x=3$}{Mỗi thừa số cho một giá trị.}
+\sai{$x=3$}{Thừa số $x$ cũng có thể bằng $0$!}
+\sai{$x=0$ hoặc $x=-3$}{$x-3=0$ thì $x$ bằng mấy?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: a != b
+Tìm $x$, biết $(x-{{a}})(x+{{b}})=0$.
+\choice{\True $x={{a}}$ hoặc $x={{-b}}$}{$x={{-a}}$ hoặc $x={{b}}$ \sai{Thừa số $x-{{a}}$ bằng $0$ khi nào?}}{$x={{a}}$ hoặc $x={{b}}$ \sai{Thừa số $x+{{b}}$ bằng $0$ khi nào?}}{$x={{a}}$ \sai{Thừa số kia cũng có thể bằng $0$!}}
+\loigiai{$x-{{a}}=0$ hoặc $x+{{b}}=0$, nên $x={{a}}$ hoặc $x={{-b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Tìm số dương $x$ thỏa mãn $x^2-{{a}}x=0$.
+\shortans{{{a}}}
+\saithuong{0}{Số $0$ có phải số dương không?}
+\saithuong{{{-a}}}{$x-{{a}}=0$ thì $x$ bằng mấy?}
+\loigiai{$x(x-{{a}})=0$ nên $x=0$ hoặc $x={{a}}$. Số dương là $x={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 8)
+Tìm giá trị lớn nhất của $x$ thỏa mãn $(x-{{a}})^2-9=0$.
+\shortans{{{a+3}}}
+\saithuong{{{a-3}}}{Đó là giá trị nhỏ hơn rồi!}
+\saithuong{{{a+9}}}{$9$ là bình phương của số nào?}
+\loigiai{$(x-{{a}})^2-3^2=(x-{{a}}-3)(x-{{a}}+3)=0$, nên $x={{a+3}}$ hoặc $x={{a-3}}$. Giá trị lớn nhất là ${{a+3}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 4)
+%@ dieukien: a != b
+Tính tổng các giá trị của $x$ thỏa mãn $x(x-{{a}})+{{b}}(x-{{a}})=0$.
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{$x+{{b}}=0$ thì $x$ bằng mấy?}
+\saithuong{{{b-a}}}{$x-{{a}}=0$ thì $x$ bằng mấy?}
+\loigiai{$(x-{{a}})(x+{{b}})=0$ nên $x={{a}}$ hoặc $x={{-b}}$. Tổng là ${{a}}+({{-b}})={{a-b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Tìm $x$, biết $x^3-{{a*a}}x=0$.
+\choice{\True $x=0$ hoặc $x={{a}}$ hoặc $x={{-a}}$}{$x={{a}}$ hoặc $x={{-a}}$ \sai{Thừa số $x$ cũng có thể bằng $0$!}}{$x=0$ hoặc $x={{a}}$ \sai{$x+{{a}}=0$ thì sao?}}{$x=0$ hoặc $x={{a*a}}$ \sai{Phân tích tiếp $x^2-{{a*a}}$ nhé!}}
+\loigiai{$x(x^2-{{a*a}})=x(x-{{a}})(x+{{a}})=0$ nên $x=0$ hoặc $x={{a}}$ hoặc $x={{-a}}$.}
+\end{ex}
+\end{tram}

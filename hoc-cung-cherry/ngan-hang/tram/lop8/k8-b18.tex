@@ -1,0 +1,188 @@
+% =====================================================================
+% Toán 8 · Bài 18 (KNTT): Thu thập và phân loại dữ liệu.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: chon-chu (thẻ phân loại chỉ nhận công thức nên dùng chạm cụm chữ): trạm 1 tô rời rạc/liên tục,
+%   trạm 2 chạm cách gián tiếp, trạm 3 chạm số liệu vô lí.
+% Câu lấy sao không phụ thuộc hình: dữ liệu ghi bằng lời, không bảng (app chưa nhận tabular).
+% Chưa có câu cũ trên Supabase (chuong k8-b18): soạn mới.
+% Mã bài: k8-b18 · phan: thong-ke
+% =====================================================================
+\chude{Thu thập và phân loại dữ liệu}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân loại dữ liệu}
+\muctieu{Phân biệt dữ liệu là số (số liệu) và dữ liệu không là số; phân biệt số liệu rời rạc và số liệu liên tục.}
+\yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ nhiều nguồn khác nhau: văn bản; bảng biểu; kiến thức trong các lĩnh vực giáo dục khác (Địa lí, Lịch sử, Giáo dục môi trường, Giáo dục tài chính,...); phỏng vấn, truyền thông, Internet; thực tiễn (môi trường, tài chính, y tế, giá cả thị trường,...).}
+\cherry{Chào \ten! Phiếu lớp trưởng thu về, số liệu tin được không?}
+\dinhnghia{Số liệu, dữ liệu không là số}{Dữ liệu là số gọi là số liệu (dữ liệu định lượng). Dữ liệu không là số (dữ liệu định tính) biểu diễn bằng từ, chữ cái, kí hiệu, …; có loại sắp xếp được thứ tự (mức độ: dễ, trung bình, khó), có loại không sắp xếp được thứ tự (tên môn thể thao).}
+\dinhnghia{Số liệu rời rạc, số liệu liên tục}{Số liệu có thể nhận giá trị tùy ý trong một khoảng nào đó gọi là số liệu liên tục (chiều cao, cân nặng, thời gian, …). Số liệu không phải là số liệu liên tục gọi là số liệu rời rạc (số học sinh, số bàn thắng, …).}
+\hinhrieng{\hinhmau{chon-chu}{cau=Phiếu hỏi ghi:|màu áo,|số anh chị em,|chiều cao (cm),|môn học yêu thích,|thời gian chạy $100$ m (giây).; nhom=Rời rạc:3; nhom=Liên tục:4,6}}
+\lamhinh{Tô rời rạc, liên tục. Dữ liệu không là số để trống!}{Chuẩn! Màu áo, môn học không là số.}{Có nhận giá trị tùy ý trong một khoảng không?}
+\nhac{2}{Màu áo có phải là số không?}
+\nhac{5}{Môn học có phải là số không?}
+\begin{thu}{Cân nặng (kg) của các bạn là dữ liệu gì?}
+\dung{Số liệu liên tục}{Cân nặng nhận giá trị tùy ý trong một khoảng.}
+\sai{Số liệu rời rạc}{Cân nặng có thể là $45{,}3$ kg không?}
+\sai{Dữ liệu không là số}{Cân nặng có phải là số không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Số anh chị em ruột của mỗi bạn trong lớp là dữ liệu
+\choice{\True số liệu rời rạc}{số liệu liên tục \sai{Số anh chị em có thể là $1{,}5$ không?}}{dữ liệu không là số \sai{Dữ liệu này có phải là số không?}}
+\loigiai{Số anh chị em là số đếm được ($0$, $1$, $2$, …) nên là số liệu rời rạc.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(10, 25)
+%@ b = ngaunhien(1, 9)
+Bạn Hà ghi lại các thông tin về đường đến trường của ${{a}}$ bạn trong lớp. Dữ liệu nào là số liệu liên tục?
+\choice{\True Thời gian đi từ nhà đến trường (phút), ví dụ ${{a}}{,}{{b}}$ phút}{Số bạn đi xe đạp đến trường \sai{Số bạn có thể là $7{,}5$ không?}}{Phương tiện đến trường (đi bộ, xe đạp, xe buýt) \sai{Dữ liệu này có phải là số không?}}
+\loigiai{Thời gian có thể nhận giá trị tùy ý trong một khoảng: số liệu liên tục. Số bạn chỉ là $0$, $1$, $2$, …: số liệu rời rạc. Phương tiện là dữ liệu không là số.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(38, 55)
+%@ b = ngaunhien(38, 55)
+%@ c = ngaunhien(38, 55)
+%@ d = ngaunhien(1, 9)
+Cân nặng của ba bạn là ${{a}}{,}{{d}}$ kg; ${{b}}$ kg; ${{c}}{,}5$ kg. Dữ liệu này thuộc loại nào?
+\choice{Số liệu rời rạc \sai{Cân nặng có nhận giá trị tùy ý trong một khoảng không?}}{\True Số liệu liên tục}{Dữ liệu không là số \sai{Dữ liệu này có phải là số không?}}
+\loigiai{Cân nặng có thể nhận giá trị tùy ý trong một khoảng: số liệu liên tục.}
+\end{ex}
+
+\begin{ex}
+Dữ liệu nào là dữ liệu không là số?
+\choice{\True Môn thể thao yêu thích của mỗi bạn}{Số bàn thắng của mỗi đội trong giải \sai{Số bàn thắng có phải là số không?}}{Chiều cao của mỗi bạn (cm) \sai{Chiều cao có phải là số không?}}
+\loigiai{Môn thể thao (bóng đá, cầu lông, …) không phải là số.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(30, 45)
+%@ a = ngaunhien(8, 20)
+Lớp 8B có ${{n}}$ học sinh, trong đó ${{a}}$ bạn đi xe đạp đến trường, các bạn còn lại đi bộ hoặc đi xe buýt. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Phương tiện đến trường (đi bộ, xe đạp, xe buýt) là dữ liệu không là số.}{\True Số bạn đi xe đạp là số liệu rời rạc; số bạn không đi xe đạp là ${{n-a}}$.}{Quãng đường từ nhà đến trường (km) là số liệu rời rạc.}{"Đi bộ", "xe đạp" là số liệu.}
+\loigiai{Phương tiện không phải là số. Số bạn là số liệu rời rạc; ${{n}}-{{a}}={{n-a}}$. Quãng đường nhận giá trị tùy ý trong một khoảng: số liệu liên tục.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn cách thu thập dữ liệu}
+\muctieu{Chọn cách thu thập phù hợp: trực tiếp (quan sát, làm thí nghiệm, lập phiếu hỏi, phỏng vấn) hay gián tiếp (nguồn có sẵn).}
+\yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ nhiều nguồn khác nhau: văn bản; bảng biểu; kiến thức trong các lĩnh vực giáo dục khác (Địa lí, Lịch sử, Giáo dục môi trường, Giáo dục tài chính,...); phỏng vấn, truyền thông, Internet; thực tiễn (môi trường, tài chính, y tế, giá cả thị trường,...).}
+\cherry{Tự đo, tự hỏi hay tra sẵn?}
+\dinhnghia{Thu thập dữ liệu}{Thu thập trực tiếp: quan sát, làm thí nghiệm, lập phiếu hỏi, phỏng vấn. \\ Thu thập gián tiếp: lấy dữ liệu có sẵn từ sách, báo, Internet, cơ quan thống kê, …}
+\luuy{Dữ liệu khó tự đo (dân số, diện tích các tỉnh, …) thì thu thập gián tiếp. Ý kiến, sở thích của các bạn thì lập phiếu hỏi hoặc phỏng vấn.}
+\begin{thu}{Muốn biết món ăn sáng yêu thích của các bạn trong lớp, nên làm gì?}
+\dung{Lập phiếu hỏi}{Sở thích của từng bạn: hỏi trực tiếp.}
+\sai{Tra trên Internet}{Internet có biết sở thích của lớp mình không?}
+\sai{Làm thí nghiệm}{Sở thích có đo bằng thí nghiệm được không?}
+\end{thu}
+\hinhrieng{\hinhmau{chon-chu}{cau=Đếm xe qua cổng,|phát phiếu hỏi,|đo nhiệt độ,|tra Internet,|đọc sách Địa lí.; dung=4,5}}
+\lamhinh{Chạm các cách thu thập gián tiếp!}{Chuẩn! Lấy dữ liệu có sẵn.}{Cách nào dùng dữ liệu người khác đã ghi sẵn?}
+\nhac{2}{Phiếu do em tự phát, tự hỏi.}
+\nhac{3}{Em tự đo đấy!}
+
+\begin{ex}
+\vuasuc
+%@ y = chon(2019, 2020, 2021, 2022, 2023)
+Muốn biết dân số của các tỉnh, thành phố Việt Nam năm ${{y}}$, cách thu thập phù hợp nhất là
+\choice{\True lấy số liệu có sẵn của cơ quan thống kê (gián tiếp)}{phỏng vấn từng người dân \sai{Có tự hỏi được hết mọi người trong cả nước không?}}{làm thí nghiệm \sai{Dân số có đo bằng thí nghiệm được không?}}
+\loigiai{Dân số cả nước không tự đếm được; dùng số liệu có sẵn (Tổng cục Thống kê, sách, Internet): thu thập gián tiếp.}
+\end{ex}
+
+\begin{ex}
+Muốn biết thời gian để $1$ lít nước sôi khi đun bằng các loại bếp khác nhau, nên thu thập dữ liệu bằng cách nào?
+\choice{Lập phiếu hỏi \sai{Thời gian nước sôi là ý kiến hay số đo?}}{\True Làm thí nghiệm}{Tra từ điển \sai{Từ điển có ghi thời gian đun của bếp nhà em không?}}
+\loigiai{Đun thử và bấm giờ: làm thí nghiệm (thu thập trực tiếp).}
+\end{ex}
+
+\begin{ex}
+Muốn biết các bạn lớp 8A thích tham gia câu lạc bộ nào nhất, cách thu thập phù hợp là
+\choice{Đo chiều cao các bạn \sai{Chiều cao có cho biết câu lạc bộ yêu thích không?}}{Tra trên báo \sai{Báo có biết ý thích của lớp mình không?}}{\True Lập phiếu hỏi các bạn}
+\loigiai{Ý thích của từng bạn: hỏi trực tiếp bằng phiếu hỏi hoặc phỏng vấn.}
+\end{ex}
+
+\begin{extf}
+%@ t = chon(10, 15, 20, 30)
+Để biết số xe máy đi qua cổng trường trong ${{t}}$ phút giờ tan học, bạn An đứng ở cổng và đếm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True An thu thập dữ liệu trực tiếp bằng quan sát.}{An thu thập dữ liệu gián tiếp.}{\True Số xe máy đếm được là số liệu rời rạc.}{Dữ liệu An thu được là dữ liệu không là số.}
+\loigiai{An tự quan sát và đếm: thu thập trực tiếp. Số xe là số liệu rời rạc.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(32, 45)
+%@ m = ngaunhien(25, 31)
+%@ k = ngaunhien(2, 6)
+%@ dieukien: n - m != m - k
+Lớp 8C có ${{n}}$ học sinh. Cô phát phiếu hỏi cho cả lớp, thu về ${{m}}$ phiếu, trong đó ${{k}}$ phiếu để trống không ghi gì. Có bao nhiêu phiếu dùng được?
+\shortans{{{m-k}}}
+\saithuong{{{n-k}}}{Lớp có ${{n}}$ bạn, nhưng thu về bao nhiêu phiếu?}
+\saithuong{{{n-m}}}{Đó là số phiếu chưa thu về.}
+\loigiai{Chỉ những phiếu thu về và có ghi mới dùng được, gồm ${{m}}-{{k}}={{m-k}}$ (phiếu).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đánh giá tính hợp lí của dữ liệu}
+\muctieu{Phát hiện dữ liệu không hợp lí (vô lí, mâu thuẫn) và mẫu khảo sát không đại diện.}
+\yccd{Chứng tỏ được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản (ví dụ: tính hợp lí trong các số liệu điều tra; tính hợp lí của các quảng cáo,...).}
+\cherry{Phiếu lớp trưởng đây. Số nào vô lí?}
+\hinhrieng{\hinhmau{chon-chu}{cau=Chiều cao (cm) của năm bạn lớp 8:|$152$,|$148$,|$15$,|$160$,|$157$.; dung=4}}
+\lamhinh{Chạm số liệu vô lí!}{Đúng! Không bạn lớp 8 nào cao $15$ cm.}{Học sinh lớp 8 cao khoảng bao nhiêu?}
+\luuy{Dữ liệu không hợp lí khi: có giá trị vô lí (học sinh lớp 8 cao $15$ cm); các phần không chồng lên nhau (mỗi đối tượng thuộc đúng một phần) mà tổng các phần khác toàn thể, hoặc tổng các tỉ lệ phần trăm của các phần khác $100\%$.}
+\tinhchat{Tính đại diện}{Muốn kết luận cho cả một nhóm thì dữ liệu phải thu thập từ các thành phần đại diện cho cả nhóm đó (ví dụ: hỏi các bạn ở mọi khối lớp, cả nam và nữ), không chỉ một phần nhỏ.}
+\begin{thu}{Muốn biết môn thể thao yêu thích của học sinh cả trường, An chỉ hỏi các bạn trong đội bóng đá. Kết quả có đại diện không?}
+\dung{Không}{Đội bóng đá chỉ là một nhóm nhỏ, lại thích bóng đá.}
+\sai{Có}{Các bạn đội bóng đá có thích môn khác như mọi bạn không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ n = ngaunhien(30, 40)
+%@ a = ngaunhien(12, 18)
+%@ b = ngaunhien(10, 14)
+%@ c = ngaunhien(8, 12)
+%@ dieukien: a + b + c > n
+Lớp 8D có ${{n}}$ học sinh, mỗi bạn chọn đúng một môn học yêu thích. Lớp trưởng báo cáo có ${{a}}$ bạn thích Toán, ${{b}}$ bạn thích Ngữ văn, ${{c}}$ bạn thích Tiếng Anh. Báo cáo này
+\choice{\True không hợp lí, vì tổng số bạn lớn hơn sĩ số lớp}{hợp lí \sai{Cộng ba số liệu rồi so với sĩ số lớp xem.}}{không hợp lí, vì số bạn thích Toán nhiều nhất \sai{Môn nào được thích nhiều nhất cũng được. Thử cộng các số liệu.}}
+\loigiai{${{a}}+{{b}}+{{c}}={{a+b+c}}>{{n}}$, mà mỗi bạn chỉ chọn một môn: báo cáo không hợp lí.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 35)
+%@ b = ngaunhien(15, 30)
+%@ c = ngaunhien(10, 20)
+%@ dieukien: a + b + c < 95 && a + b + c != 50
+Kết quả khảo sát loại quả yêu thích (mỗi bạn chọn một loại) ghi: cam ${{a}}\%$, xoài ${{b}}\%$, ổi ${{c}}\%$, còn lại là chuối. Để số liệu hợp lí, chuối phải chiếm bao nhiêu phần trăm?
+\shortans{{{100-a-b-c}}}
+\saithuong{{{a+b+c}}}{Đó là tổng ba loại đầu. Cả bốn loại cộng lại bằng bao nhiêu phần trăm?}
+\loigiai{Tổng các tỉ lệ phải bằng $100\%$ nên chuối chiếm $100-{{a}}-{{b}}-{{c}}={{100-a-b-c}}$ (\%).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(145, 165)
+%@ b = ngaunhien(145, 165)
+%@ w = ngaunhien(14, 17)
+%@ dieukien: a != b
+Chiều cao (cm) của bốn bạn lớp 8 được ghi là ${{a}}$; ${{b}}$; ${{w}}$; $158$. Giá trị nào không hợp lí?
+\choice{\True ${{w}}$}{${{a}}$ \sai{Học sinh lớp 8 cao khoảng bao nhiêu xăng-ti-mét?}}{${{b}}$ \sai{Học sinh lớp 8 cao khoảng bao nhiêu xăng-ti-mét?}}
+\loigiai{Học sinh lớp 8 không thể cao ${{w}}$ cm; có thể ghi nhầm đơn vị hoặc thiếu chữ số.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Để tìm hiểu thời gian dùng điện thoại mỗi ngày của học sinh toàn trường (khối 6 đến khối 9), cách chọn mẫu nào đại diện hơn?
+\choice{Chỉ hỏi các bạn lớp 9A \sai{Lớp 9A có đại diện cho các khối 6, 7, 8 không?}}{\True Mỗi lớp chọn ngẫu nhiên vài bạn để hỏi}{Chỉ hỏi các bạn nam \sai{Các bạn nữ có trong toàn trường không?}}
+\loigiai{Hỏi ngẫu nhiên vài bạn ở mọi lớp thì mẫu có đủ các khối, cả nam và nữ: đại diện hơn.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(32, 44)
+%@ g = ngaunhien(14, 20)
+%@ k = ngaunhien(2, 5)
+Lớp 8E có ${{n}}$ học sinh, trong đó có ${{g}}$ bạn nữ. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Lớp có ${{n-g}}$ bạn nam.}{Báo cáo "lớp có ${{n-g+k}}$ bạn nam" là hợp lí.}{\True Nếu chỉ hỏi các bạn nữ thì kết quả khảo sát món ăn yêu thích không đại diện cho cả lớp.}{Ghi "một bạn lớp 8E cao $2{,}9$ m" là dữ liệu hợp lí.}
+\loigiai{Số bạn nam là ${{n}}-{{g}}={{n-g}}$, nên ${{n-g+k}}$ là sai. Chỉ hỏi bạn nữ thì thiếu các bạn nam: không đại diện. Chiều cao $2{,}9$ m là vô lí.}
+\end{extf}
+\end{tram}

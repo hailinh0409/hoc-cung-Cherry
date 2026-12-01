@@ -1,0 +1,45 @@
+/* Bản đồ trạm kỹ năng (client/tram.js) */
+.tisland{position:absolute;left:3%;width:94%;border-radius:28px;background:#2fb78722;border:2.5px dashed #2fb78799;z-index:1;pointer-events:none}
+.tsign{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:#fffaf2;color:#12313a;border-radius:99px;border:3px solid #2fb787;box-shadow:0 5px 0 #1f8a63,0 10px 18px #0003;padding:5px 6px 5px 8px;z-index:2}
+.tsign .tsgo{display:flex;align-items:center;gap:10px;min-height:40px;border:0;background:none;padding:0 4px;cursor:pointer;color:inherit;font:inherit}
+.tsign .stag{display:inline-block;background:#2fb787;color:#fff;font:800 15px "Baloo 2",sans-serif;border-radius:99px;padding:3px 12px}
+.tdots{display:flex;gap:5px;margin-top:2px}
+.tdots i{width:11px;height:11px;border-radius:50%;background:#dde9e3;border:2px solid #b7d6c6}
+.tdots i.on{background:#ffd23f;border-color:#d6a90b}
+.tnode.tram .coin{width:52px;height:52px;font-size:22px;background:#2fb787;box-shadow:inset 0 -6px 0 #1f8a63,0 6px 0 #0002}
+.tnode.tram.open .coin{background:#ef3b55;box-shadow:inset 0 -6px 0 #b81a37,0 6px 0 #0002}
+/* đã đi qua nhưng 0 sao: đồng xu nhạt viền nét đứt vàng, nhắc quay lại lấy sao (rương cần mọi trạm có sao) */
+.tnode.tram.weak .coin{background:#fff6d6;color:#9a7a1c;border:3px dashed #e3b52c;box-shadow:0 6px 0 #0002}
+.tdots i.weak{background:#fff6d6;border-color:#e3b52c}
+.tnode.tram.done .coin{background:radial-gradient(circle at 35% 30%,#ffe98a,#f2b705);color:#7a5200;box-shadow:inset 0 -6px 0 #c99a08,0 6px 0 #0002}
+.tnode.tram.lock .coin{background:#e4d3ac;box-shadow:inset 0 -6px 0 #cdb582}
+.tnode .tdots{background:#fff8e6cc;border-radius:99px;padding:3px 6px}
+.tmchest{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:2;border:0;background:none;padding:0;cursor:pointer}
+.tmchest small{font-size:11px;font-weight:800;color:#5a3a12;background:#fff8e6dd;border-radius:99px;padding:0 8px}
+.tbub{position:absolute;transform:translateY(-50%);max-width:120px!important;font-size:12px!important;background:#fff;color:#12313a;font-size:13px;font-weight:700;padding:5px 10px;border-radius:12px;z-index:4;max-width:170px;text-align:center;line-height:1.25;box-shadow:0 3px 8px #0003;pointer-events:none}
+.tkick{margin:0;font-size:12px;font-weight:800;color:#1f8a63;letter-spacing:.02em}
+.tgoal{margin:6px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.tgoal li b{display:block;font-size:15px}.tgoal li span{font-size:13.5px;color:#4a6670}
+.tgoal li.on b{color:#1f8a63}.tgoal .stars svg{width:15px;height:15px}
+.tyc{text-align:left;font-size:13.5px;margin-bottom:10px}.tyc summary{cursor:pointer;font-weight:700;color:#4a6670;min-height:32px}
+.tramchest{display:flex;align-items:center;gap:10px;background:#fff1c2;border-radius:16px;padding:8px 12px;margin:8px 0;text-align:left}
+.tramchest p{margin:0;font-size:14px}
+.tsign .stag{white-space:nowrap}
+/* Khung trạm đang soạn (bài chưa có nội dung trạm) */
+.tisland.plan{background:#b39a6c14;border-color:#b39a6c88}
+.tsign.plan{border-color:#c9b48a;box-shadow:0 5px 0 #a88b5a,0 10px 18px #0002}
+.tsign.plan .stag{background:#a88b5a}
+.tsoon{font-size:12px;font-weight:700;color:#8a6d3b;white-space:nowrap}
+.tnode.tram.plan .coin{background:#fff8e6aa;border:3px dashed #b39a6c;color:#a88b5a;box-shadow:none;animation:none}
+/* Chat của trạm: một ý nhỏ, không cần Tóm tắt / Mục lục */
+.cherry-chat.is-tram [data-summary],.cherry-chat.is-tram [data-toc]{display:none}
+/* trạm: thanh trên đã ghi "Bài N · Trạm i/n", bỏ dòng tên phần + mục tiêu cho ít chữ */
+.cherry-chat.is-tram .chat-separator{display:none}
+@media (prefers-reduced-motion:reduce){.tnode.tram.open .coin{animation:none}}
+/* Tên bài trên biển "Bài N" (thầy muốn trả lại tên bài trên bản đồ giấy, 30/11) */
+.tsign .sname{font:700 13px/1.25 "Be Vietnam Pro",sans-serif;color:#12313a;max-width:min(190px,46vw);text-align:left;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tsign .stag{flex:none}.tsign .tdots{flex:none}
+/* biển bài hai dòng: "Bài N" + chấm tiến độ ở trên, tên bài ở dưới */
+.tsign .tsgo{flex-wrap:wrap;justify-content:center;row-gap:2px;max-width:min(300px,78vw);padding:2px 6px}
+.tsign .sname{flex-basis:100%;max-width:none;text-align:center;font-size:13.5px}
+.tsign{border-radius:22px}

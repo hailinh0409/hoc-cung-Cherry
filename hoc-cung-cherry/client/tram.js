@@ -1,0 +1,126 @@
+/* ---------- Bản đồ trạm kỹ năng (thầy duyệt bản thử 29/11/2026) ----------
+   Bài có khối \begin{tram} (lib/latex.js → t.trams) hiện trên bản đồ thành một "vùng đất":
+   biển "Bài N" + chấm tiến độ, chuỗi trạm (đồng xu nhỏ), rương bài ở đỉnh.
+   - Mọi bài có trạm luôn xòe ra, không thu gọn (thầy chốt 29/11): em thấy ngay cả đường đi; app tự cuộn tới trạm đang học.
+   - Chạm trạm: vào thẳng chat với Cherry của trạm; 2–3 câu lấy sao nằm ngay cuối đoạn chat (startTram, 30/11).
+   - Tiến độ: P.best[mã bài|i] như các chặng cũ; trạm kế mở khi qua trạm trước; bài kế mở khi qua trạm cuối.
+   - Rương bài: qua hết các trạm lần đầu được TRAM_CHEST_XP (P.tch[mã bài] = ngày mở). */
+const TRAM_CHEST_XP=50;
+const TR_SIGN=104,TR_STEP=84,TR_CHEST=84;
+const tramH=t=>TR_SIGN+nMan(t)*TR_STEP+TR_CHEST;
+function tramDots(t){return `<span class="tdots" aria-hidden="true">${t.trams.map((_,i)=>`<i class="${bestOf(t,i)>0?'on':quaOf(t,i)?'weak':''}"></i>`).join('')}</span>`}
+// Vẽ một bài đã xòe ra. y: mép dưới của khối (bản đồ vẽ từ dưới lên). Trả về html, các điểm của đường đi, trạm hiện tại.
+function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(t);let html='',pts=[],cur=null,curName='';
+  const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
+  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${L&&L.num?'Bài '+L.num:esc(t.title)}"><span class="stag">${L&&L.num?'Bài '+L.num:'Bài'}</span>${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
+  y-=TR_SIGN;
+  t.trams.forEach((tr,i)=>{const side=[.3,.7,.62,.38][ni++%4],x=side*W,ny=y-TR_STEP/2,b=bestOf(t,i),open=tramOpen(ts,j,i),st=b>0?'done':quaOf(t,i)?'weak':open?'open':'lock';pts.push([x,ny]); // weak: đã đi qua, 0 sao
+    if(st==='open'&&!cur){cur={x,y:ny};curName=tr.name}
+    html+=`<button type="button" class="tnode tram ${st}" data-tr="${j}:${i}" style="left:${x}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(tr.name)}"><span class="coin">${st==='lock'?lockSVG:i+1}</span>${b>0?stars(b):''}</button>`;
+    y-=TR_STEP});
+  const cy=y-TR_CHEST/2;pts.push([W/2,cy]);
+  html+=`<button type="button" class="tmchest" data-tc="${esc(t.id)}" style="top:${cy}px">${chestSVG(done,56)}<small>${done?'Đã mở':`${topicPassed(t)}/${n} trạm`}</small></button>`;
+  y-=TR_CHEST;
+  html=`<div class="tisland" style="top:${y+6}px;height:${bot-y-12}px"></div>`+html;
+  // Không ghi tên trạm trên bản đồ (ít chữ): Cherry đứng cạnh trạm đang học là đủ; tên trạm hiện ở thanh trên khi vào trạm.
+  return {html,pts,cur,ni,h:bot-y}}
+/* ---------- Bài chưa có nội dung trạm: hiện khung trạm đã thiết kế (client/khung-tram.js) ----------
+   Biển "Bài N" + các trạm nét đứt "đang soạn"; nếu bài có câu hỏi kiểu cũ thì thêm nút "Luyện tập bài"
+   ở cuối chuỗi (vẫn là chặng cũ: P.best[mã|0], mở bài kế như trước). */
+const khungOf=L=>L&&L.id&&typeof KHUNG_TRAM==='object'&&KHUNG_TRAM[L.id]||null;
+const hasPlan=x=>!!(x.L&&khungOf(x.L)&&!(x.t&&hasTram(x.t)));
+const PL_PRAC=TR_STEP+28;
+const planH=x=>TR_SIGN+khungOf(x.L).length*TR_STEP+(x.t&&hasQ(x.t)?PL_PRAC:0);
+function planRows(x,ts,y,W,ni){const L=x.L,t=x.t,K=khungOf(L);let html='',pts=[],cur=null;
+  const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
+  html+=`<div class="tsign plan" style="top:${sy}px"><button type="button" class="tsgo" data-pg="${esc(L.id)}" aria-label="Các trạm của Bài ${L.num}"><span class="stag">Bài ${L.num}</span><span class="tsoon">${K.length} trạm · đang soạn</span><b class="sname">${esc(L.title)}</b></button></div>`;
+  y-=TR_SIGN;
+  K.forEach((k,i)=>{const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-TR_STEP/2;pts.push([xx,ny]);
+    html+=`<button type="button" class="tnode tram plan" data-pl="${esc(L.id)}:${i}" style="left:${xx}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(k[0])} (đang soạn)"><span class="coin">${i+1}</span></button>`;
+    y-=TR_STEP});
+  if(t&&hasQ(t)){const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-PL_PRAC/2,j=ts.indexOf(t),lo=topicOpen(ts,j),b=bestOf(t,0),st=!lo?'lock':b?'done':'open';pts.push([xx,ny]);
+    if(st==='open')cur={x:xx,y:ny};
+    html+=`<button class="tnode ${st}${xx<W/2?' l':' r'}" data-t="${j}" style="left:${xx}%;top:${ny}px"><span class="coin">${st==='lock'?lockSVG:pencilSVG}</span><span class="tlab"><b>Luyện tập bài</b><i>Bài ${L.num}</i></span>${stars(b)}</button>`;
+    y-=PL_PRAC}
+  html=`<div class="tisland plan" style="top:${y+6}px;height:${bot-y-12}px"></div>`+html;
+  return {html,pts,cur,ni,h:bot-y}}
+function planGoal(id){const L=currOf(curK).find(x=>x.id===id),K=khungOf(L);if(!K)return;
+  overlay(`<p class="tkick">BÀI ${L.num} · CÁC TRẠM SẮP CÓ</p><h2 style="font-size:24px">${esc(L.title)}</h2>
+    <ol class="tgoal">${K.map(k=>`<li><b>${esc(k[0])}</b><span>${esc(k[1])}</span></li>`).join('')}</ol>
+    <p class="tnote">Thầy đang soạn nội dung các trạm này. Trong lúc chờ, em làm <b>Luyện tập bài</b> ở cuối chặng nhé.</p>
+    ${GV()?`<p class="tnote">Mã yêu cầu cần đạt: ${[...new Set(K.flatMap(k=>k[2].split(',')))].join(', ')} (docs/ban-do-tram/khung-tram).</p>`:''}
+    <button class="btn alt" id="pgX">Đóng</button>`);
+  $('#pgX').onclick=closeOvl}
+function bindPlanMap(){
+  $$('#tmap [data-pl]').forEach(b=>b.onclick=()=>{sfx.tap();const [id,i]=b.dataset.pl.split(':'),L=currOf(curK).find(x=>x.id===id),k=khungOf(L)[+i];
+    toast(`Trạm ${+i+1} · ${k[0]}: đang soạn, sắp có nhé!`)});
+  $$('#tmap [data-pg]').forEach(b=>b.onclick=()=>{sfx.tap();planGoal(b.dataset.pg)})}
+function tramGoal(t){const L=lessonOf(t);
+  overlay(`<p class="tkick">${L&&L.num?'BÀI '+L.num+' · ':''}MỤC TIÊU</p><h2 style="font-size:24px">${esc(L?L.title:t.title)}</h2>
+    <ol class="tgoal">${t.trams.map((tr,i)=>`<li class="${bestOf(t,i)>0?'on':''}"><b>${esc(tr.name)}</b><span>${tex(tr.goal)}</span>${bestOf(t,i)>0?stars(bestOf(t,i)):''}</li>`).join('')}</ol>
+    ${GV()&&t.trams.some(tr=>tr.yc)?`<details class="tyc"><summary>Yêu cầu cần đạt (CT GDPT 2018)</summary><ul>${[...new Set(t.trams.map(tr=>tr.yc).filter(Boolean))].map(y=>`<li>${tex(y)}</li>`).join('')}</ul></details>`:''}
+    ${GV()?'<button class="btn alt" id="tgE">Cài đặt & sửa câu hỏi</button>':''}<button class="btn alt" id="tgX">Đóng</button>`);
+  $('#tgX').onclick=closeOvl;$('#tgE')&&($('#tgE').onclick=()=>{closeOvl();tOpts(t)})}
+function bindTramMap(ts){
+  $$('#tmap [data-tr]').forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.tr.split(':').map(Number),t=ts[j];sfx.tap();
+    if(!tramOpen(ts,j,i)){sfx.no();b.animate([{transform:'translate(-50%,-50%) translateX(-6px)'},{transform:'translate(-50%,-50%) translateX(6px)'},{transform:'translate(-50%,-50%)'}],{duration:300});
+      return toast(topicOpen(ts,j)?'Qua trạm trước để mở trạm này nhé.':'Qua bài trước để mở bài này nhé.')}
+    startTram(t,i)});
+  $$('#tmap [data-tg]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tg);if(t)tramGoal(t)});
+  $$('#tmap [data-tc]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tc);if(!t)return;
+    toast(topicDone(t)?'Em đã mở rương bài này rồi!':`Mỗi trạm có ít nhất 1 sao là mở được rương nhé.`)})}
+// Vào trạm: chat với Cherry của trạm; câu lấy sao nằm ngay cuối đoạn chat (thầy chốt 30/11/2026), không qua màn câu hỏi riêng.
+// Thang sao xem saoDone; 0 sao vẫn đi qua (P.tq). Ghi kết quả bằng passLevel như chặng cũ.
+// Sai lần đầu: chỉ nhắc, tự làm lại một lần (cùng câu hoặc câu tương tự), xong mới hiện đáp án (client/chat.js).
+// Làm lại trạm thì ưu tiên câu chưa gặp. Không còn câu mới (kể cả câu đổi số) thì không cho "Làm lại lấy 3 sao":
+// làm lại câu đã xem đáp án không đo được gì (thầy chỉ ra 30/11/2026).
+const TRAM_SAO_N=2;
+const saoSeenKey=(t,i)=>'ltt-sao:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;
+function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];try{seen=JSON.parse(localStorage.getItem(saoSeenKey(t,i))||'[]')}catch(e){}
+  const fresh=shuffle(all.filter(k=>!seen.includes(k))),old=shuffle(all.filter(k=>seen.includes(k)));
+  const pref=ks=>[...shuffle(ks.filter(k=>!seen.includes(k))),...shuffle(ks.filter(k=>seen.includes(k)))]; // ưu tiên câu chưa gặp
+  const easy=all.filter(k=>tr.qs[k].vuasuc),N=Math.min(TRAM_SAO_N,all.length);let pick;
+  if(easy.length){
+    // câu 1 là câu \vuasuc (cùng dạng Thử ngay), các câu sau ưu tiên câu thường (khó hơn)
+    const first=pref(easy)[0];pick=[first,...pref(all.filter(k=>!tr.qs[k].vuasuc)),...pref(easy.filter(k=>k!==first))].slice(0,N);
+  }else{
+    // chưa đánh dấu: câu 1 không là câu Đúng/Sai (phải đúng ≥ 3/4 ý, dễ trượt nhất), còn lại giữ thứ tự trong bài
+    const tfLast=k=>tr.qs[k].type==='extf'?1:0;
+    pick=[...fresh,...old].slice(0,N).sort((a,b)=>tfLast(a)-tfLast(b)||a-b);
+  }
+  const seen2=[...new Set([...seen,...pick])];
+  try{localStorage.setItem(saoSeenKey(t,i),JSON.stringify(seen2))}catch(e){}
+  return {pick,canFresh:tr.qs.some(q=>q.params&&Object.keys(q.params).length)||all.some(k=>!seen2.includes(k))}}
+function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
+  body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');
+  const S=saoPick(t,i);let qs=[];try{qs=S.pick.map(k=>inst(tr.qs[k],{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
+  G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
+  let go=null;
+  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',
+    onClose:()=>{sfx.tap();journey()},
+    onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
+    // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)
+    variant:q=>{try{return q.raw?inst(q.raw,{tid:t.id,level:0,title:t.title}):q}catch(e){return q}},
+    /* Thang sao (thầy chốt 30/11/2026): ★★★ mọi câu đúng ngay lần đầu · ★★ có câu đúng ngay lần đầu ·
+       ★ chưa đúng ngay câu nào nhưng có câu tự sửa đúng sau lời nhắc · 0 sao vẫn đi qua (mở trạm sau), câu sai đã vào
+       Làm lại câu sai; rương bài cần mọi trạm ≥ 1 sao. res: [{ok, fixed}] từng câu. */
+    saoDone:res=>{const nOk=res.filter(r=>r.ok).length,nFix=res.filter(r=>r.fixed).length,sec=Math.round((Date.now()-t0)/1000);
+      const st=nOk===res.length?3:nOk?2:nFix?1:0;
+      if(st)passLevel(t,i,true,st,100*nOk,sec,true);
+      else{passLevel(t,i,false,0,0,sec,true);if(!GV()){P.tq=P.tq||{};P.tq[key(t,i)]=vnDay();save();syncMine()}}
+      const chest=tramChest(t);if(chest){sfx.win();confetti(160,.3)}
+      const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=i+1>=n&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null;
+      go=i+1<n?()=>startTram(t,i+1):nt?()=>{hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())}:()=>journey();
+      const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Cậu đã tự sửa được, \\ten!':'Trạm này khó đấy, \\ten! Mấy câu này sẽ quay lại sau nhé.';
+      // 0 sao: nhắc lại ý chính của trạm ngay trong chat (chỉ xem), không bắt làm lại
+      const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read').map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
+      return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // 0 sao: không hiện ba sao trống
+          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
+        after:recap,
+        label:i+1<n?`Trạm ${i+2} ›`:nt?'Bài tiếp theo ›':'Về bản đồ',
+        retry:st<3&&S.canFresh?'Làm lại lấy 3 sao':''}},
+    retry:()=>{sfx.tap();startTram(t,i,'sao')},
+    finish:()=>{sfx.tap();(go||journey)()}})}
+// Rương bài: lần đầu qua hết các trạm thì mở, cộng XP. Trả về số XP vừa nhận (0 nếu chưa mở hoặc đã mở trước đó).
+function tramChest(t){if(GV()||!topicDone(t))return 0;P.tch=P.tch||{};if(P.tch[t.id])return 0;
+  P.tch[t.id]=vnDay();addXP(TRAM_CHEST_XP);addCV(CV.ruong);save();syncMine();return TRAM_CHEST_XP}

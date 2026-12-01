@@ -131,13 +131,26 @@ Vẽ theo hàm `figScale` trong `ban-thu-dai-so.html`.
 
 | Tham số | Ý nghĩa |
 |---|---|
-| `dong1` … `dong4` | Một đẳng thức. Số hạng cách nhau bằng dấu cách; dấu `+`, `-` dính vào số hạng sau. App hiện `-` thành `−`, `2/3` thành phân số, chữ cái một kí tự in nghiêng. |
+| `dong1` … `dong4` | Một đẳng thức. Số hạng cách nhau bằng dấu cách; dấu `+`, `-` dính vào số hạng sau. App hiện `-` thành `−`, `2/3` thành phân số, chữ cái Latin in nghiêng. Số mũ viết `^`: `3x^2y`, `-x^3`, `x^{10}` (sau `^` lấy `{…}`, cả dãy chữ số, hoặc một chữ cái), hiện thành chữ nhỏ nâng lên. |
 | `mui1` … `mui3` | Chữ cạnh mũi tên từ dòng k xuống dòng k+1. |
+| `muiten=khong` | Không vẽ mũi tên giữa các dòng (các dòng chỉ đặt cạnh nhau để so sánh); `mui1…` bị bỏ qua. |
+
+**Dấu quan hệ, phân thức, căn (thêm 30/11/2026).**
+
+```
+\hinhmau{dang-thuc}{dong1=2x - 4 < 0 \Leftrightarrow x < 2; dong2=-1 < x \le 3; muiten=khong}
+\hinhmau{dang-thuc}{dong1=\frac{x + 1}{x - 2} = 3; dong2=(x + 1)/(x - 2) \ne 0; dong3=\sqrt{x + 1} \ge 2}
+\hinhmau{dang-thuc}{dong1=\sqrt[3]{x - 1} = 2; dong2=x - 1 = 8}
+```
+
+- Giữa các vế, ngoài `=` còn dùng được `<`, `>`, `\le` (hoặc `≤`, `<=`), `\ge` (`≥`, `>=`), `\ne` (`≠`, `!=`), `\Leftrightarrow` (`⇔`, `<=>`). Một dòng có tối đa bốn vế (ba dấu), ví dụ `-1 < x \le 3` hay `x^2 = 4 \Leftrightarrow x = 2`.
+- Phân thức chứa ẩn: `\frac{x + 1}{x - 2}` hoặc `(x + 1)/(x - 2)` (tử/mẫu là `(…)` thì bỏ ngoặc ngoài), `x/2`, `1/x`. Căn: `\sqrt{x + 1}`, lồng được `\sqrt{\frac{1}{x}}`; căn bậc ba `\sqrt[3]{x - 1}` (chỉ số nhỏ phía trên bên trái dấu căn, thêm 01/12/2026). Tử, mẫu, căn vẽ chồng như MathJax; `2/3` (hai số) vẫn vẽ như trước.
+- Trong `{…}` và `(…)` dấu cách **không** tách số hạng, nên `\frac{x + 1}{x - 2}` là một số hạng. Ngoặc phải đủ cặp, `\frac` cần hai nhóm `{tử}{mẫu}`, `\sqrt` cần `{…}`; viết sai thì app báo lỗi tiếng Việt theo dòng.
 
 Trạng thái:
 
 - `dong=k`: chỉ hiện k dòng đầu (mặc định hiện hết).
-- `to=1t2:cam,2p2:cam`: tô số hạng. Khóa = **số dòng + `t` (vế trái) hoặc `p` (vế phải) + thứ tự số hạng trong vế**. `1t2` là số hạng thứ hai ở vế trái của dòng 1. Màu như `cat-tuyen`: `cam`, `lam`, `luc`, `tim`, `do`.
+- `to=1t2:cam,2p2:cam`: tô số hạng. Khóa = **số dòng + `t` (vế trái) hoặc `p` (vế phải) + thứ tự số hạng trong vế**. `1t2` là số hạng thứ hai ở vế trái của dòng 1. Màu như `cat-tuyen`: `cam`, `lam`, `luc`, `tim`, `do`. Dòng ba vế (`-1 < x \le 3`) có thêm `g` (vế giữa): `1g1` là $x$; dòng bốn vế (`A = B \Leftrightarrow C = D`) dùng `t`, `g`, `h`, `p` từ trái sang phải.
 
 Chạm: `\chamhinh{yêu cầu}{1t2}{lời khen}{gợi ý}` với khóa số hạng; `\nhac{1p1}{…}` cho chỗ chạm sai hay gặp.
 

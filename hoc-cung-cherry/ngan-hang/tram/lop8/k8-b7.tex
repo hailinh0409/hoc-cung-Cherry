@@ -1,0 +1,202 @@
+% =====================================================================
+% Toán 8 · Bài 7 (KNTT): Lập phương của một tổng. Lập phương của một hiệu.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 1 (chạm hạng tử 3AB^2), trạm 2 (tô dấu xen kẽ, chạm hạng tử dấu +),
+% trạm 3 (tô A^3, B^3 rồi ghép thành lập phương).
+% Còn chờ: hình mẫu "khối lập phương ghép" (minh họa (a+b)^3 bằng thể tích) cho trạm 1.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b7) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b7 · phan: dai-so
+% =====================================================================
+\chude{Lập phương của một tổng. Lập phương của một hiệu}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai triển lập phương của một tổng}
+\muctieu{Viết đủ bốn hạng tử của $(a+b)^3$ với hệ số $1$, $3$, $3$, $1$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\cherry{Chào \ten! Khối gỗ lập phương cạnh $x$ cm, mỗi cạnh thêm $2$ cm.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(A + B)^3 = (A + B)^2(A + B); dong2=(A + B)^3 = (A^2 + 2AB + B^2)(A + B); dong3=(A + B)^3 = A^3 + 3A^2B + 3AB^2 + B^3; mui1=bình phương của một tổng; mui2=nhân đa thức, thu gọn}}
+\congthuc{Lập phương của một tổng}{\[(A+B)^3=A^3+3A^2B+3AB^2+B^3\]}
+\cherry{Thể tích mới $(x+2)^3$ là đa thức nào?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x+2)^3 = x^3 + 3·x^2·2 + 3·x·2^2 + 2^3; dong2=(x+2)^3 = x^3 + 6x^2 + 12x + 8; mui1=tính từng hạng tử}}
+\trangthai{dong=1}
+\chamhinh{Chạm hạng tử $3AB^2$!}{1p3}{Chuẩn! $3\cdot x\cdot 2^2$ là $12x$.}{$B$ bình phương, $A$ để nguyên!}
+\nhac{1p2}{Đó là $3A^2B$!}
+\nhac{1p4}{Đó là $B^3$!}
+\saukhitra{dong=2; to=1p3:cam,2p3:cam}
+\luuy{Hệ số $1$, $3$, $3$, $1$. Số mũ của $A$ giảm dần, của $B$ tăng dần.}
+\begin{thu}{$(x+1)^3=\ldots$}
+\dung{$x^3+3x^2+3x+1$}{Hệ số $1$, $3$, $3$, $1$.}
+\sai{$x^3+1$}{Còn hai hạng tử ở giữa!}
+\sai{$x^3+x^2+x+1$}{Hệ số $3$ đâu rồi?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+Khai triển $(x+{{a}})^3$, ta được
+\choice{\True $x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$}{$x^3+{{a*a*a}}$ \sai{Còn hai hạng tử $3A^2B$ và $3AB^2$ đâu?}}{$x^3+{{3*a}}x^2+{{3*a}}x+{{a*a*a}}$ \sai{Ở hạng tử $3AB^2$, bình phương $B$ chưa?}}{$x^3+{{a}}x^2+{{a*a}}x+{{a*a*a}}$ \sai{Hai hạng tử giữa có hệ số mấy?}}
+\loigiai{$(x+{{a}})^3=x^3+3\cdot x^2\cdot{{a}}+3\cdot x\cdot{{a}}^2+{{a}}^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 4)
+%@ b = ngaunhien(1, 3)
+Tìm hệ số của $x^2$ trong khai triển của $({{a}}x+{{b}})^3$.
+\shortans{{{3*a*a*b}}}
+\saithuong{{{3*a*b}}}{$A$ là ${{a}}x$. $A^2$ bằng gì?}
+\saithuong{{{a*a*b}}}{Hạng tử $3A^2B$ có hệ số $3$ đấy!}
+\loigiai{Hạng tử chứa $x^2$ là $3({{a}}x)^2\cdot{{b}}={{3*a*a*b}}x^2$. Hệ số của $x^2$ là ${{3*a*a*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 4, 5)
+Biết $(x+{{a}})^3=x^3+{{3*a}}x^2+mx+{{a*a*a}}$ với mọi $x$. Tìm $m$.
+\shortans{{{3*a*a}}}
+\saithuong{{{a*a}}}{Hạng tử $3AB^2$ có hệ số $3$ đấy!}
+\saithuong{{{3*a}}}{Ở hạng tử $3AB^2$, bình phương $B$ chưa?}
+\loigiai{$(x+{{a}})^3=x^3+{{3*a}}x^2+3\cdot x\cdot{{a}}^2+{{a*a*a}}=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$. Vậy $m={{3*a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 4)
+%@ k = ngaunhien(5, 9)
+Tính giá trị của $A=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$ tại $x={{k-a}}$.
+\shortans{{{k*k*k}}}
+\saithuong{{{k*k}}}{$A$ là lập phương hay bình phương?}
+\saithuong{{{k}}}{Viết $A$ thành lập phương rồi thay số nhé.}
+\loigiai{$A=(x+{{a}})^3$. Tại $x={{k-a}}$ ta có $A=({{k-a}}+{{a}})^3={{k}}^3={{k*k*k}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 4)
+Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{$(x+{{a}})^3=x^3+{{a*a*a}}$}{\True $(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$}{\True $(2x+1)^3=8x^3+12x^2+6x+1$}{$(x+y)^3=x^3+3xy+y^3$}
+\loigiai{$(A+B)^3$ có đủ bốn hạng tử $A^3+3A^2B+3AB^2+B^3$. Với $A=2x$, $B=1$ ta được $8x^3+12x^2+6x+1$. Còn $(x+y)^3=x^3+3x^2y+3xy^2+y^3$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai triển lập phương của một hiệu}
+\muctieu{Đặt đúng dấu xen kẽ $+$, $-$, $+$, $-$ khi khai triển $(a-b)^3$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x−1)^3 = x^3 - 3x^2 + 3x - 1}}
+\trangthai{to=1p2:do,1p4:do}
+\chamhinh{Chạm hạng tử ở giữa mang dấu $+$!}{1p3}{Chuẩn! $+3AB^2$.}{Dấu xen kẽ nhé!}
+\nhac{1p2}{Hạng tử này mang dấu trừ!}
+\nhac{1p1}{Chọn hạng tử ở giữa nhé!}
+\saukhitra{to=1p1:luc,1p3:luc}
+\congthuc{Lập phương của một hiệu}{\[(A-B)^3=A^3-3A^2B+3AB^2-B^3\]}
+\cherry{Để có $(A-B)^3$, thay $B$ bởi $-B$ trong $(A+B)^3$.}
+\luuy{Dấu xen kẽ $+$, $-$, $+$, $-$.}
+\cherry{$y-x=-(x-y)$ nên $(y-x)^3=-(x-y)^3$.}
+\begin{thu}{$(x-2)^3=\ldots$}
+\dung{$x^3-6x^2+12x-8$}{Dấu xen kẽ $+$, $-$, $+$, $-$.}
+\sai{$x^3-6x^2-12x-8$}{Hạng tử thứ ba mang dấu gì?}
+\sai{$x^3-8$}{Còn hai hạng tử ở giữa!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+Khai triển $(x-{{a}})^3$, ta được
+\choice{\True $x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$}{$x^3-{{3*a}}x^2-{{3*a*a}}x-{{a*a*a}}$ \sai{Dấu có xen kẽ không?}}{$x^3-{{a*a*a}}$ \sai{Còn hai hạng tử ở giữa đâu?}}{$x^3-{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$ \sai{$B^3$ mang dấu gì?}}
+\loigiai{$(x-{{a}})^3=x^3-3\cdot x^2\cdot{{a}}+3\cdot x\cdot{{a}}^2-{{a}}^3=x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 3)
+%@ b = ngaunhien(1, 3)
+%@ dieukien: a != b
+Khai triển $({{a}}x-{{b}})^3$, ta được
+\choice{\True ${{a*a*a}}x^3-{{3*a*a*b}}x^2+{{3*a*b*b}}x-{{b*b*b}}$}{${{a}}x^3-{{3*a*a*b}}x^2+{{3*a*b*b}}x-{{b*b*b}}$ \sai{$A$ là ${{a}}x$. $A^3$ bằng gì?}}{${{a*a*a}}x^3-{{3*a*b}}x^2+{{3*a*b*b}}x-{{b*b*b}}$ \sai{Ở hạng tử $3A^2B$, bình phương $A$ chưa?}}{${{a*a*a}}x^3-{{3*a*a*b}}x^2-{{3*a*b*b}}x-{{b*b*b}}$ \sai{Dấu có xen kẽ không?}}
+\loigiai{$({{a}}x-{{b}})^3=({{a}}x)^3-3({{a}}x)^2\cdot{{b}}+3\cdot{{a}}x\cdot{{b}}^2-{{b}}^3={{a*a*a}}x^3-{{3*a*a*b}}x^2+{{3*a*b*b}}x-{{b*b*b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+Biết $(x-{{a}})^3=x^3-{{3*a}}x^2+mx-{{a*a*a}}$ với mọi $x$. Tìm $m$.
+\shortans{{{3*a*a}}}
+\saithuong{{{-3*a*a}}}{Hạng tử $3AB^2$ mang dấu gì?}
+\saithuong{{{a*a}}}{Hạng tử $3AB^2$ có hệ số $3$ đấy!}
+\loigiai{$(x-{{a}})^3=x^3-{{3*a}}x^2+3\cdot x\cdot{{a}}^2-{{a*a*a}}$, nên $m={{3*a*a}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 4)
+Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{$(x-y)^3=(y-x)^3$}{\True $(x-y)^3=-(y-x)^3$}{$(1-2x)^3=1-6x+12x^2+8x^3$}{\True $(x-{{a}})^3=x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$}
+\loigiai{Hai biểu thức đối nhau có lập phương đối nhau nên $(x-y)^3=-(y-x)^3$. $(1-2x)^3=1-6x+12x^2-8x^3$ (hạng tử cuối mang dấu trừ).}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 5)
+%@ k = ngaunhien(3, 9)
+Tính giá trị của $B=x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$ tại $x={{k+a}}$.
+\shortans{{{k*k*k}}}
+\saithuong{{{-k*k*k}}}{$x-{{a}}$ âm hay dương?}
+\saithuong{{{k*k}}}{$B$ là lập phương hay bình phương?}
+\loigiai{$B=(x-{{a}})^3$. Tại $x={{k+a}}$ ta có $B=({{k+a}}-{{a}})^3={{k}}^3={{k*k*k}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết biểu thức thành lập phương}
+\muctieu{Nhận ra dạng lập phương của một tổng, một hiệu.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x^3 + 6x^2 + 12x + 8 = x^3 + 3·x^2·2 + 3·x·2^2 + 2^3; dong2=x^3 + 6x^2 + 12x + 8 = (x+2)^3; mui1=A = x, B = 2}}
+\trangthai{dong=1; to=1p1:lam,1p4:lam}
+\thaotac{Kiểm tra hai hạng tử giữa}{to=1p2:cam,1p3:cam}{Khớp $3A^2B$ và $3AB^2$!}
+\thaotac{Ghép thành lập phương}{dong=2; to=2p1:luc}{Lập phương của một tổng!}
+\quytac{Nhận ra lập phương}{Tìm $A$, $B$ từ hai hạng tử $A^3$, $B^3$; kiểm tra hai hạng tử giữa đúng là $3A^2B$, $3AB^2$. \\ Nếu dấu xen kẽ $+$, $-$, $+$, $-$ thì đó là lập phương của một hiệu.}
+\begin{thu}{$x^3-3x^2+3x-1=\ldots$}
+\dung{$(x-1)^3$}{Dấu xen kẽ, $B=1$.}
+\sai{$(x+1)^3$}{Dấu xen kẽ là tổng hay hiệu?}
+\sai{$(x-3)^3$}{$B^3$ bằng $1$ thì $B$ bằng mấy?}
+\end{thu}
+\begin{thu}{Khối gỗ cạnh $x$ thành cạnh $x+2$. Thể tích tăng thêm?}
+\dung{$6x^2+12x+8$}{$(x+2)^3-x^3=6x^2+12x+8$.}
+\sai{$8$}{$(x+2)^3$ khác $x^3+2^3$!}
+\sai{$6x^2+12x$}{Còn $2^3$ nữa!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 4)
+Viết $x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$ dưới dạng lập phương, ta được
+\choice{\True $(x+{{a}})^3$}{$(x-{{a}})^3$ \sai{Các hạng tử đều mang dấu gì?}}{$(x+{{3*a}})^3$ \sai{${{a*a*a}}$ là lập phương của số nào?}}{$(3x+{{a}})^3$ \sai{$x^3$ là lập phương của biểu thức nào?}}
+\loigiai{$x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}=x^3+3\cdot x^2\cdot{{a}}+3\cdot x\cdot{{a}}^2+{{a}}^3=(x+{{a}})^3$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 4)
+Viết $x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$ dưới dạng lập phương, ta được
+\choice{\True $(x-{{a}})^3$}{$({{a}}-x)^3$ \sai{Khai triển thử: hạng tử $x^3$ mang dấu gì?}}{$(x+{{a}})^3$ \sai{Dấu xen kẽ là tổng hay hiệu?}}{$(x-{{3*a}})^3$ \sai{${{a*a*a}}$ là lập phương của số nào?}}
+\loigiai{$x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}=x^3-3\cdot x^2\cdot{{a}}+3\cdot x\cdot{{a}}^2-{{a}}^3=(x-{{a}})^3$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(2, 3)
+%@ b = ngaunhien(1, 4)
+%@ dieukien: ucln(a, b) == 1
+Viết ${{a*a*a}}x^3-{{3*a*a*b}}x^2+{{3*a*b*b}}x-{{b*b*b}}$ dưới dạng lập phương, ta được
+\choice{\True $({{a}}x-{{b}})^3$}{$({{a*a*a}}x-{{b*b*b}})^3$ \sai{${{a*a*a}}x^3$ là lập phương của biểu thức nào?}}{$({{b}}-{{a}}x)^3$ \sai{Khai triển thử: hạng tử chứa $x^3$ mang dấu gì?}}{$({{a}}x+{{b}})^3$ \sai{Dấu xen kẽ là tổng hay hiệu?}}
+\loigiai{${{a*a*a}}x^3=({{a}}x)^3$, ${{b*b*b}}={{b}}^3$, hai hạng tử giữa là $3A^2B$, $3AB^2$, dấu xen kẽ nên biểu thức bằng $({{a}}x-{{b}})^3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+Tìm $m$ để $x^3+mx^2+{{3*a*a}}x+{{a*a*a}}$ là lập phương của một tổng.
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Hạng tử $3A^2B$ có hệ số $3$ đấy!}
+\saithuong{{{3*a*a}}}{Hạng tử chứa $x^2$ là $3A^2B$ hay $3AB^2$?}
+\loigiai{${{a*a*a}}={{a}}^3$ nên biểu thức là $(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$. Vậy $m={{3*a}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $x^3+3x^2+3x+1=(x+1)^3$}{$x^3-6x^2+12x-8=(x+2)^3$}{\True $8x^3+12x^2+6x+1=(2x+1)^3$}{$x^3-3x^2+3x-1=(1-x)^3$}
+\loigiai{$x^3-6x^2+12x-8=(x-2)^3$ (dấu xen kẽ). $(1-x)^3=1-3x+3x^2-x^3$, đối với $(x-1)^3$.}
+\end{extf}
+\end{tram}

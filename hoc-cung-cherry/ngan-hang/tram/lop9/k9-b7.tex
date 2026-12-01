@@ -1,0 +1,285 @@
+% =====================================================================
+% Toán 9 · Bài 7 (KNTT): Căn bậc hai và căn thức bậc hai.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: lũy thừa \hinhmau{luy-thua} (trạm 1: (-6)^2 = 36 nên 36 có hai căn bậc hai; trạm 4: (-5)^2 = 25, căn ra 5),
+%       trục số chia phần \hinhmau{truc-so} (trạm 2: vạch gần √7 nhất; trạm 3: các số nguyên x để √(x-2) xác định).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase ("Căn bậc hai và căn thức bậc hai", chưa gắn mã), sửa lời nhắc không lộ đáp án.
+% Câu "bấm máy" cho sẵn giá trị (thầy chốt 30/11/2026).
+% Mã bài: k9-b7 · phan: dai-so
+% =====================================================================
+\chude{Căn bậc hai và căn thức bậc hai}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm căn bậc hai của một số}
+\muctieu{Tìm hai căn bậc hai đối nhau của một số dương; phân biệt với $\sqrt{a}$.}
+\yccd{Nhận biết được khái niệm về căn bậc hai của số thực không âm, căn bậc ba của một số thực. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai, căn bậc ba của một số hữu tỉ bằng máy tính cầm tay.}
+\cherry{Chào \ten! Sân hình vuông có diện tích $50\text{ m}^2$.}
+\hinhrieng{\hinhmau{luy-thua}{co=-6; mu=2}}
+\lamhinh{Chạm để bung!}{$(-6)^2=36$, mà $6^2$ cũng bằng $36$!}{Chạm vào lũy thừa.}
+\cherry{Cạnh sân dài bao nhiêu mét?}
+\dinhnghia{Căn bậc hai}{Căn bậc hai của số thực không âm $a$ là số $x$ sao cho $x^2=a$. \\ Số dương $a$ có đúng hai căn bậc hai đối nhau là $\sqrt{a}$ (căn bậc hai số học) và $-\sqrt{a}$. \\ Ví dụ, $36$ có hai căn bậc hai là $6$ và $-6$; $\sqrt{36}=6$.}
+\luuy{Số $0$ có một căn bậc hai là $0$. Số âm không có căn bậc hai.}
+\tomtat{Căn bậc hai của số thực không âm $a$ là số $x$ sao cho $x^2=a$. Số dương $a$ có đúng hai căn bậc hai đối nhau là $\sqrt{a}$ (căn bậc hai số học) và $-\sqrt{a}$. Số $0$ có một căn bậc hai là $0$. Số âm không có căn bậc hai. Ví dụ, $36$ có hai căn bậc hai là $6$ và $-6$, còn $\sqrt{36}=6$.}
+\begin{thu}{Các căn bậc hai của $25$ là}
+\dung{$5$ và $-5$}{$5^2=(-5)^2=25$.}
+\sai{$5$}{Còn số âm nào bình phương bằng $25$?}
+\sai{$12{,}5$}{Căn bậc hai không phải chia đôi!}
+\end{thu}
+\begin{thu}{$\sqrt{16}=\;?$}
+\dung{$4$}{$\sqrt{a}$ luôn không âm.}
+\sai{$\pm 4$}{$\sqrt{16}$ chỉ là căn bậc hai số học!}
+\sai{$8$}{Bình phương lại xem có ra $16$ không!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 15)
+Các căn bậc hai của ${{a*a}}$ là
+\choice{\True ${{a}}$ và ${{-a}}$}{${{a}}$ \sai{Còn số âm nào có bình phương bằng ${{a*a}}$?}}{${{-a}}$ \sai{Còn số dương nào có bình phương bằng ${{a*a}}$?}}{${{a*a}}$ và ${{-a*a}}$ \sai{Bình phương ${{a*a}}$ lên có ra ${{a*a}}$ không?}}
+\loigiai{${{a}}^2={{a*a}}$ và $({{-a}})^2={{a*a}}$ nên các căn bậc hai của ${{a*a}}$ là ${{a}}$ và ${{-a}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 13)
+%@ dieukien: a != 4
+$\sqrt{{{a*a}}}$ bằng
+\choice{\True ${{a}}$}{${{-a}}$ \sai{Kí hiệu $\sqrt{\;}$ cho số âm được không?}}{$\pm{{a}}$ \sai{Kí hiệu $\sqrt{\;}$ cho một số hay hai số?}}{${{2*a}}$ \sai{Bình phương số này lên thử xem!}}
+\loigiai{${{a}}\ge 0$ và ${{a}}^2={{a*a}}$ nên $\sqrt{{{a*a}}}={{a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(2, 7)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: ucln(p, q) == 1
+Các căn bậc hai của $\dfrac{{{p*p}}}{{{q*q}}}$ là
+\choice{\True ${{ps(p, q)}}$ và $-{{ps(p, q)}}$}{${{ps(p, q)}}$ \sai{Số dương có mấy căn bậc hai?}}{${{ps(p*p, q)}}$ và $-{{ps(p*p, q)}}$ \sai{Tử số đã khai căn chưa?}}{${{ps(p, q*q)}}$ và $-{{ps(p, q*q)}}$ \sai{Mẫu số đã khai căn chưa?}}
+\loigiai{$\left({{ps(p, q)}}\right)^2=\left(-{{ps(p, q)}}\right)^2=\dfrac{{{p*p}}}{{{q*q}}}$ nên các căn bậc hai là ${{ps(p, q)}}$ và $-{{ps(p, q)}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Số $-9$ không có căn bậc hai}{Số $0$ có hai căn bậc hai đối nhau}{\True $\sqrt{0{,}49}=0{,}7$}{Căn bậc hai của $25$ chỉ có một số là $5$}
+\loigiai{$x^2\ge 0$ với mọi $x$ nên số âm không có căn bậc hai. Số $0$ chỉ có một căn bậc hai là $0$. $0{,}7^2=0{,}49$. Số $25$ có hai căn bậc hai là $5$ và $-5$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 15)
+Biết $x^2={{a*a}}$ và $x<0$. Tìm $x$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Đề cho $x$ âm hay dương?}
+\saithuong{{{-a*a}}}{Bình phương số này lên có ra ${{a*a}}$ không?}
+\loigiai{$x$ là một căn bậc hai của ${{a*a}}$, gồm ${{a}}$ và ${{-a}}$. Vì $x<0$ nên $x={{-a}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính căn bậc hai bằng máy tính}
+\muctieu{Đọc kết quả máy tính, làm tròn căn bậc hai theo yêu cầu.}
+\yccd{Nhận biết được khái niệm về căn bậc hai của số thực không âm, căn bậc ba của một số thực. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai, căn bậc ba của một số hữu tỉ bằng máy tính cầm tay.}
+\quytac{Bấm máy}{Phím $\sqrt{\square}$, nhập số, bấm $=$. \\ Rồi làm tròn theo yêu cầu.}
+\hinhrieng{\hinhmau{truc-so}{tu=2; den=3; chia=10; thao=chon; dung=2.6; nhan=2.5}}
+\lamhinh{Biết $\sqrt{7}=2{,}64575\ldots$, chạm vạch gần nhất!}{Chuẩn! $\sqrt{7}\approx 2{,}6$.}{Mỗi vạch nhỏ là $0{,}1$.}
+\nhac{2,7}{Xem chữ số hàng phần trăm!}
+\nhac{2,5}{$2{,}64\ldots$ lớn hơn $2{,}6$ rồi!}
+\tomtat{Dùng máy tính cầm tay: bấm phím căn bậc hai, nhập số rồi bấm dấu bằng. Kết quả thường là số thập phân vô hạn, ta làm tròn đến hàng cho trước. Ví dụ $\sqrt{7}=2{,}64575\ldots\approx 2{,}65$ (làm tròn đến hàng phần trăm).}
+\luuy{Kết quả còn dùng để tính tiếp thì chưa làm tròn; tính xong mới làm tròn.}
+\begin{thu}{Máy tính cho $\sqrt{11}=3{,}31662\ldots$ Làm tròn đến hàng phần trăm.}
+\dung{$3{,}32$}{Chữ số bỏ đi là $6\ge 5$.}
+\sai{$3{,}31$}{Chữ số bỏ đi là mấy?}
+\sai{$3{,}3$}{Hàng phần trăm: giữ hai chữ số sau dấu phẩy.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(2, 3, 5, 6, 7, 8, 10, 12, 13, 14, 15, 17, 19, 21, 22)
+%@ s = sqrt(a)
+%@ dieukien: tron(s*100000 - 0.5, 0) % 10 != 0 && abs(tron(s, 2) - tron(s, 1)) > 0.001
+Dùng máy tính cầm tay, ta được $\sqrt{{{a}}}={{tron(s - 0.000005, 5)}}\ldots$ Làm tròn $\sqrt{{{a}}}$ đến hàng phần trăm.
+\shortans{{{tron(s, 2)}}}
+\saithuong{{{tron(s, 1)}}}{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}
+\loigiai{Xét chữ số hàng phần nghìn, ta được $\sqrt{{{a}}}\approx{{tron(s, 2)}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 30)
+%@ b = ngaunhien(1, 9)
+%@ s = sqrt(a + b/10)
+%@ dieukien: abs(tron(s, 1) - tron(s, 0)) > 0.01 && abs(tron(s, 2) - tron(s, 1)) > 0.001 && tron(s*100000 - 0.5, 0) % 10 != 0
+Dùng máy tính cầm tay, ta được $\sqrt{{{a}}{,}{{b}}}={{tron(s - 0.000005, 5)}}\ldots$ Làm tròn $\sqrt{{{a}}{,}{{b}}}$ đến hàng phần mười.
+\choice{\True ${{tron(s, 1)}}$}{${{tron(s, 2)}}$ \sai{Đề yêu cầu làm tròn đến hàng nào?}}{${{tron(s, 0)}}$ \sai{Còn giữ chữ số hàng phần mười chứ!}}
+\loigiai{Xét chữ số hàng phần trăm, ta được $\sqrt{{{a}}{,}{{b}}}\approx{{tron(s, 1)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ S = chon(12, 18, 20, 27, 28, 32, 40, 45, 50, 60)
+%@ s = sqrt(S)
+%@ dieukien: abs(tron(s, 2) - tron(s, 1)) > 0.001 && tron(s*100000 - 0.5, 0) % 10 != 0
+Một mảnh vườn hình vuông có diện tích ${{S}}\text{ m}^2$. Dùng máy tính cầm tay, ta được $\sqrt{{{S}}}={{tron(s - 0.000005, 5)}}\ldots$ Độ dài cạnh mảnh vườn, làm tròn đến hàng phần mười, là
+\choice{\True ${{tron(s, 1)}}$ m}{${{tron(S/4, 1)}}$ m \sai{Diện tích là cạnh nhân cạnh. Phép nào ngược với bình phương?}}{${{tron(4*s, 1)}}$ m \sai{Đề hỏi cạnh hay chu vi?}}{${{tron(s, 2)}}$ m \sai{Đề yêu cầu làm tròn đến hàng nào?}}
+\loigiai{Cạnh mảnh vườn là $\sqrt{{{S}}}\approx{{tron(s, 1)}}$ (m).}
+\end{ex}
+
+\begin{extf}
+Dùng máy tính cầm tay, ta được $\sqrt{0{,}5}=0{,}70710\ldots$; $\sqrt{1{,}5}=1{,}22474\ldots$; $\sqrt{2{,}5}=1{,}58113\ldots$; $\sqrt{40}=6{,}32455\ldots$ Mỗi ý sau đúng hay sai?
+\choiceTF{\True Làm tròn $\sqrt{0{,}5}$ đến hàng phần trăm được $0{,}71$}{Làm tròn $\sqrt{1{,}5}$ đến hàng phần trăm được $1{,}23$}{\True Làm tròn $\sqrt{2{,}5}$ đến hàng phần mười được $1{,}6$}{Làm tròn $\sqrt{40}$ đến hàng phần trăm được $6{,}33$}
+\loigiai{$\sqrt{0{,}5}\approx 0{,}71$ (bỏ $7\ge 5$); $\sqrt{1{,}5}\approx 1{,}22$ (bỏ $4<5$); $\sqrt{2{,}5}\approx 1{,}6$ (bỏ $8\ge 5$); $\sqrt{40}\approx 6{,}32$ (bỏ $4<5$).}
+\end{extf}
+
+\begin{exfb}
+%@ a = chon(2, 3, 5, 6, 7, 8, 10, 11, 13, 14, 15)
+%@ k = ngaunhien(2, 9)
+%@ s = sqrt(a)
+%@ dieukien: abs(k*tron(s, 2) - tron(k*s, 2)) > 0.001 && abs(tron(k*s, 2) - tron(k*s, 1)) > 0.001 && tron(s*100000 - 0.5, 0) % 10 != 0
+Dùng máy tính cầm tay, ta được $\sqrt{{{a}}}={{tron(s - 0.000005, 5)}}\ldots$ Tính ${{k}}\sqrt{{{a}}}$ rồi làm tròn đến hàng phần trăm.
+\shortans{{{tron(k*s, 2)}}}
+\saithuong{{{tron(k*tron(s, 2), 2)}}}{Làm tròn sớm quá! Nhân trước, làm tròn ở bước cuối.}
+\loigiai{Nhân trước được ${{k}}\cdot{{tron(s - 0.000005, 5)}}\ldots$, rồi mới làm tròn được ${{k}}\sqrt{{{a}}}\approx{{tron(k*s, 2)}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm điều kiện xác định của căn thức}
+\muctieu{Viết điều kiện biểu thức dưới căn không âm rồi giải ra $x$.}
+\yccd{Nhận biết được khái niệm về căn thức bậc hai và căn thức bậc ba của một biểu thức đại số.}
+\dinhnghia{Căn thức bậc hai}{Với $A$ là biểu thức đại số, $\sqrt{A}$ là căn thức bậc hai của $A$; $A$ là biểu thức dưới dấu căn. \\ $\sqrt{A}$ xác định khi $A\ge 0$ (điều kiện xác định, ĐKXĐ).}
+\cherry{Số âm không có căn bậc hai, nên cần $A\ge 0$.}
+\hinhrieng{\hinhmau{truc-so}{tu=-1; den=5; thao=chon; dung=2,3,4,5}}
+\lamhinh{Chạm mọi $x$ để $\sqrt{x-2}$ xác định!}{Chuẩn! Cần $x-2\ge 0$.}{Thay $x$ vào $x-2$, nếu âm thì không được.}
+\nhac{1}{$1-2$ âm rồi!}
+\nhac{0}{$0-2$ âm rồi!}
+\tomtat{Với $A$ là một biểu thức đại số, $\sqrt{A}$ là căn thức bậc hai của $A$; $A$ là biểu thức dưới dấu căn. Điều kiện xác định (ĐKXĐ) của $\sqrt{A}$ là $A\ge 0$. Ví dụ $\sqrt{x-2}$ xác định khi $x\ge 2$; $\sqrt{6-3x}$ xác định khi $x\le 2$ (chia cho số âm thì đổi chiều).}
+\begin{thu}{ĐKXĐ của $\sqrt{x+3}$ là}
+\dung{$x\ge -3$}{$x+3\ge 0$.}
+\sai{$x\ge 3$}{Chuyển $+3$ sang vế phải, dấu thế nào?}
+\sai{$x>-3$}{$\sqrt{0}$ có xác định không?}
+\end{thu}
+\begin{thu}{ĐKXĐ của $\sqrt{6-3x}$ là}
+\dung{$x\le 2$}{Chia cho $-3$, đổi chiều.}
+\sai{$x\ge 2$}{Chia hai vế cho số âm thì chiều thế nào?}
+\sai{$x\le -2$}{$-6:(-3)$ bằng mấy?}
+\end{thu}
+\luuy{Biểu thức $\dfrac{1}{\sqrt{A}}$ xác định khi $A>0$, do cần $A\ge 0$ để $\sqrt{A}$ xác định và $\sqrt{A}\ne 0$ vì mẫu phải khác $0$.}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 12)
+Điều kiện xác định của căn thức $\sqrt{x-{{a}}}$ là
+\choice{\True $x\ge {{a}}$}{$x>{{a}}$ \sai{Biểu thức dưới căn bằng $0$ có được không?}}{$x\ge -{{a}}$ \sai{Chuyển $-{{a}}$ sang vế phải thì dấu thế nào?}}{$x\le {{a}}$ \sai{Chuyển vế có làm đổi chiều bất đẳng thức không?}}
+\loigiai{$\sqrt{x-{{a}}}$ xác định khi $x-{{a}}\ge 0$, tức là $x\ge {{a}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3, 4, 5)
+%@ k = ngaunhien(1, 6)
+%@ b = a*k
+%@ dieukien: a != 3 || k != 2
+Điều kiện xác định của căn thức $\sqrt{{{b}}-{{a}}x}$ là
+\choice{\True $x\le {{k}}$}{$x\ge {{k}}$ \sai{Chia hai vế cho số âm thì chiều bất đẳng thức thế nào?}}{$x\le -{{k}}$ \sai{Số âm chia số âm được số âm hay dương?}}{$x<{{k}}$ \sai{Biểu thức dưới căn bằng $0$ có được không?}}
+\loigiai{${{b}}-{{a}}x\ge 0$, suy ra $-{{a}}x\ge -{{b}}$, chia hai vế cho $-{{a}}<0$ và đổi chiều ta được $x\le {{k}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 5)
+%@ x0 = ngaunhien(1, 6)
+%@ b = m*m - k*x0
+%@ dieukien: b != 0
+Tính giá trị của căn thức $\sqrt{{{k}}x{{+b}}}$ tại $x={{x0}}$.
+\shortans{{{m}}}
+\saithuong{{{m*m}}}{Đó là giá trị biểu thức dưới căn. Đã khai căn chưa?}
+\saithuong{{{-m}}}{Kí hiệu $\sqrt{\;}$ cho số âm được không?}
+\loigiai{Thay $x={{x0}}$ ta được $\sqrt{{{k}}\cdot{{x0}}{{+b}}}=\sqrt{{{m*m}}}={{m}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 9)
+Điều kiện xác định của biểu thức $\dfrac{1}{\sqrt{x-{{a}}}}$ là
+\choice{\True $x>{{a}}$}{$x\ge {{a}}$ \sai{Với $x={{a}}$, mẫu bằng bao nhiêu?}}{$x\ne {{a}}$ \sai{Với $x<{{a}}$, $\sqrt{x-{{a}}}$ có xác định không?}}{$x<{{a}}$ \sai{Biểu thức dưới căn phải âm hay không âm?}}
+\loigiai{Cần $x-{{a}}\ge 0$ và mẫu $\sqrt{x-{{a}}}\ne 0$, tức là $x-{{a}}>0$, hay $x>{{a}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 9)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\sqrt{x-{{a}}}$ xác định khi $x\ge {{a}}$}{$\sqrt{{{a}}-x}$ xác định khi $x\ge {{a}}$}{\True $\sqrt{x^2+{{b}}}$ xác định với mọi số thực $x$}{$x={{a-1}}$ thỏa mãn ĐKXĐ của $\sqrt{x-{{a}}}$}
+\loigiai{$\sqrt{{{a}}-x}$ xác định khi ${{a}}-x\ge 0$, tức $x\le {{a}}$. $x^2+{{b}}>0$ với mọi $x$. Với $x={{a-1}}$ thì $x-{{a}}=-1<0$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng hằng đẳng thức √(A²) = |A|}
+\muctieu{Bỏ căn $\sqrt{A^2}=|A|$ rồi xét dấu của $A$.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\hinhrieng{\hinhmau{luy-thua}{co=-5; mu=2}}
+\lamhinh{Chạm để bung!}{$(-5)^2=25$, mà $\sqrt{25}=5$!}{Chạm vào lũy thừa.}
+\tinhchat{Căn của một bình phương}{Với mọi biểu thức $A$, ta có \[\sqrt{A^2}=|A|\] tức là $\sqrt{A^2}=A$ nếu $A\ge 0$; $\sqrt{A^2}=-A$ nếu $A<0$.}
+\tomtat{Với mọi biểu thức $A$, ta có $\sqrt{A^2}=|A|$. Nếu $A\ge 0$ thì $\sqrt{A^2}=A$; nếu $A<0$ thì $\sqrt{A^2}=-A$. Ví dụ $\sqrt{(-5)^2}=5$; với $x<3$ thì $\sqrt{(x-3)^2}=3-x$.}
+\begin{thu}{$\sqrt{(-7)^2}=\;?$}
+\dung{$7$}{$|-7|=7$.}
+\sai{$-7$}{Kí hiệu $\sqrt{\;}$ cho số âm được không?}
+\sai{$49$}{Đã khai căn chưa?}
+\end{thu}
+\begin{thu}{Với $x<3$ thì $\sqrt{(x-3)^2}=\;?$}
+\dung{$3-x$}{$x-3<0$ nên đổi dấu.}
+\sai{$x-3$}{$x-3$ âm hay dương?}
+\sai{$x+3$}{Số đối của $x-3$ là gì?}
+\end{thu}
+\tinhchat{So sánh căn bậc hai}{Với $a$, $b$ không âm: nếu $a<b$ thì $\sqrt{a}<\sqrt{b}$. \\ $3=\sqrt{9}>\sqrt{7}$ nên $3-\sqrt{7}>0$.}
+\cherry{Nhớ sân vuông $50\text{ m}^2$ không? Tính cạnh nhé!}
+\begin{thu}{Sân vuông $50\text{ m}^2$. Cạnh (làm tròn đến hàng phần trăm)?}
+\dung{$\sqrt{50}\approx 7{,}07$ m}{Cạnh là căn bậc hai số học của $50$.}
+\sai{$\pm 7{,}07$ m}{Độ dài âm được không?}
+\sai{$25$ m}{Căn bậc hai không phải chia đôi!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ k = ngaunhien(3, 19)
+%@ dieukien: k != 7
+Tính $\sqrt{(-{{k}})^2}$.
+\shortans{{{k}}}
+\saithuong{{{-k}}}{Kí hiệu $\sqrt{\;}$ cho số âm được không?}
+\saithuong{{{k*k}}}{Đã khai căn chưa?}
+\loigiai{$\sqrt{(-{{k}})^2}=|-{{k}}|={{k}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ c = ngaunhien(1, 9)
+%@ dieukien: c != 3
+Với $x<{{c}}$, biểu thức $\sqrt{(x-{{c}})^2}$ bằng
+\choice{\True ${{c}}-x$}{$x-{{c}}$ \sai{Với $x<{{c}}$, $x-{{c}}$ âm hay dương?}}{$x+{{c}}$ \sai{Số đối của $x-{{c}}$ là gì?}}{$-x-{{c}}$ \sai{Đổi dấu cả hai hạng tử của $x-{{c}}$ chưa?}}
+\loigiai{$\sqrt{(x-{{c}})^2}=|x-{{c}}|$. Vì $x<{{c}}$ nên $x-{{c}}<0$, do đó $|x-{{c}}|={{c}}-x$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(2, 24)
+%@ dieukien: a*a < b && abs(sqrt(b) - tron(sqrt(b), 0)) > 0.001
+Rút gọn $\sqrt{({{a}}-\sqrt{{{b}}})^2}$ ta được
+\choice{\True $\sqrt{{{b}}}-{{a}}$}{${{a}}-\sqrt{{{b}}}$ \sai{So sánh ${{a}}$ và $\sqrt{{{b}}}$, hiệu ${{a}}-\sqrt{{{b}}}$ âm hay dương?}}{$\sqrt{{{b}}}+{{a}}$ \sai{Số đối của ${{a}}-\sqrt{{{b}}}$ là gì?}}{$-{{a}}-\sqrt{{{b}}}$ \sai{Kết quả của $\sqrt{\;}$ âm được không?}}
+\loigiai{$\sqrt{({{a}}-\sqrt{{{b}}})^2}=|{{a}}-\sqrt{{{b}}}|$. Vì ${{a*a}}<{{b}}$ nên ${{a}}<\sqrt{{{b}}}$, tức là ${{a}}-\sqrt{{{b}}}<0$, do đó kết quả là $\sqrt{{{b}}}-{{a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tính $P=\sqrt{(-{{a}})^2}-(\sqrt{{{b}}})^2$.
+\shortans{{{a-b}}}
+\saithuong{{{-a-b}}}{$\sqrt{(-{{a}})^2}$ âm hay không âm?}
+\saithuong{{{a+b}}}{Dấu ở giữa hai số hạng là dấu gì?}
+\loigiai{$P=|-{{a}}|-{{b}}={{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Với $x\ge 3$ thì $\sqrt{(x-3)^2}=x-3$}{Với $x<0$ thì $\sqrt{x^2}=x$}{\True $\sqrt{(3-\sqrt{7})^2}=3-\sqrt{7}$}{Với $x<2$ thì $\sqrt{(x-2)^2}=x-2$}
+\loigiai{$x\ge 3$ thì $x-3\ge 0$. $x<0$ thì $\sqrt{x^2}=|x|=-x$. $3=\sqrt{9}>\sqrt{7}$ nên $3-\sqrt{7}>0$. $x<2$ thì $\sqrt{(x-2)^2}=2-x$.}
+\end{extf}
+\end{tram}

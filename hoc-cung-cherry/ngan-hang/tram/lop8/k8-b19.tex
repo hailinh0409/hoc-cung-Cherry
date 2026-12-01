@@ -1,0 +1,191 @@
+% =====================================================================
+% Toán 8 · Bài 19 (KNTT): Biểu diễn dữ liệu bằng bảng, biểu đồ.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: bieu-do trong chat (cột kép, quạt tròn, cột thao=ve, cột không ghi số), số liệu cố định.
+%   Chưa đặt được nhiều biểu đồ cạnh nhau để chạm chọn loại biểu đồ: trạm 1 dùng hai biểu đồ liên tiếp.
+% Câu lấy sao không phụ thuộc hình: số liệu và biểu đồ được tả bằng lời (không dùng bảng tabular, app chưa nhận).
+% Chưa có câu cũ trên Supabase (chuong k8-b19): soạn mới.
+% Mã bài: k8-b19 · phan: thong-ke
+% =====================================================================
+\chude{Biểu diễn dữ liệu bằng bảng, biểu đồ}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn biểu đồ phù hợp}
+\muctieu{Chọn biểu đồ cột, cột kép, đoạn thẳng hay hình quạt tròn theo mục đích biểu diễn.}
+\yccd{Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). So sánh được các dạng biểu diễn khác nhau cho một tập dữ liệu.}
+\cherry{Chào \ten! Muốn thấy tỉ lệ cách đến trường, vẽ biểu đồ nào?}
+\quytac{Chọn biểu đồ}{Biểu đồ cột: so sánh số liệu của các đối tượng. \\ Biểu đồ cột kép: so sánh hai bộ số liệu cùng loại của các đối tượng. \\ Biểu đồ đoạn thẳng: biểu diễn sự thay đổi của một đại lượng theo thời gian. \\ Biểu đồ hình quạt tròn: biểu diễn tỉ lệ phần trăm của từng phần so với toàn thể.}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot-kep; ten=Cột kép: số học sinh nam, nữ từng lớp; truc=Lớp; trucso=Số HS; nhan=8A,8B,8C,8D; so=18,15,20,16|17,19,14,18; chuthich=Nam,Nữ; thao=chon; dung=8B,8D}}
+\lamhinh{Lớp nào nữ nhiều hơn nam?}{Chuẩn! Cột kép đặt hai cột cạnh nhau để so sánh.}{So cột sọc với cột trơn cạnh nó.}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Quạt tròn: tỉ lệ các loại quả được chọn; nhan=Cam,Xoài,Ổi,Chuối; so=50,25,15,10; donvi=\%; thao=chon; dung=Cam}}
+\lamhinh{Loại quả nào chiếm nửa hình tròn?}{Đúng! Quạt tròn cho thấy tỉ lệ từng phần.}{Nửa hình tròn là bao nhiêu phần trăm?}
+\begin{thu}{Nhiệt độ lúc 7 giờ sáng trong 7 ngày liên tiếp. Nên dùng biểu đồ nào?}
+\dung{Biểu đồ đoạn thẳng}{Thấy rõ nhiệt độ tăng, giảm theo thời gian.}
+\sai{Biểu đồ hình quạt tròn}{Nhiệt độ các ngày có phải là các phần của một toàn thể không?}
+\sai{Biểu đồ cột kép}{Ở đây có mấy bộ số liệu?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Muốn biểu diễn tỉ lệ phần trăm các loại cây (cam, bưởi, nhãn, xoài) trong một vườn, nên dùng biểu đồ nào?
+\choice{\True Biểu đồ hình quạt tròn}{Biểu đồ đoạn thẳng \sai{Dữ liệu có thay đổi theo thời gian không?}}{Biểu đồ cột kép \sai{Ở đây có mấy bộ số liệu?}}
+\loigiai{Các loại cây là các phần của cả vườn, cần tỉ lệ phần trăm: biểu đồ hình quạt tròn.}
+\end{ex}
+
+\begin{ex}
+Muốn so sánh số học sinh nam và số học sinh nữ của từng lớp 8A, 8B, 8C, 8D, biểu đồ thích hợp nhất là
+\choice{Biểu đồ hình quạt tròn \sai{Một biểu đồ quạt tròn biểu diễn tỉ lệ các phần của một toàn thể. Ở đây có mấy lớp, mỗi lớp mấy số liệu?}}{\True Biểu đồ cột kép}{Biểu đồ đoạn thẳng \sai{Các lớp có phải là các mốc thời gian không?}}
+\loigiai{Mỗi lớp có hai số liệu cùng loại (nam, nữ): biểu đồ cột kép đặt hai cột cạnh nhau cho dễ so sánh.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(120, 180)
+%@ b = ngaunhien(120, 180)
+%@ c = ngaunhien(120, 180)
+%@ d = ngaunhien(120, 180)
+Số sách thư viện cho mượn trong các tháng 9, 10, 11, 12 lần lượt là ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$ cuốn. Muốn thấy số sách cho mượn thay đổi thế nào qua các tháng, nên dùng
+\choice{Biểu đồ hình quạt tròn \sai{Biểu đồ quạt tròn cho thấy tỉ lệ hay sự thay đổi theo thời gian?}}{Biểu đồ cột kép \sai{Ở đây có mấy bộ số liệu?}}{\True Biểu đồ đoạn thẳng}
+\loigiai{Dữ liệu theo thời gian (các tháng), cần thấy tăng giảm: biểu đồ đoạn thẳng.}
+\end{ex}
+
+\begin{extf}
+%@ n = chon(30, 36, 40)
+Kết quả khảo sát loại quả yêu thích của ${{n}}$ bạn (mỗi bạn chọn một loại) gồm cam, xoài, ổi, chuối. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Có thể dùng biểu đồ cột để so sánh số bạn chọn mỗi loại quả.}{\True Có thể dùng biểu đồ hình quạt tròn để biểu diễn tỉ lệ phần trăm số bạn chọn mỗi loại quả.}{Biểu đồ đoạn thẳng thích hợp nhất cho dữ liệu này.}{Tổng các tỉ lệ phần trăm trên biểu đồ hình quạt tròn có thể lớn hơn $100\%$.}
+\loigiai{Dữ liệu không theo thời gian nên không dùng biểu đồ đoạn thẳng. Bốn loại quả là các phần của cả ${{n}}$ bạn nên tổng các tỉ lệ bằng $100\%$.}
+\end{extf}
+
+\begin{ex}
+%@ k = ngaunhien(4, 7)
+Một kì SEA Games, người ta ghi lại số huy chương vàng của ${{k}}$ đoàn thể thao. Muốn so sánh số huy chương vàng của các đoàn, biểu đồ thích hợp nhất là
+\choice{\True Biểu đồ cột}{Biểu đồ đoạn thẳng \sai{Các đoàn có phải là các mốc thời gian không?}}{Biểu đồ cột kép \sai{Mỗi đoàn có mấy số liệu?}}
+\loigiai{Mỗi đoàn một số liệu, cần so sánh các đoàn với nhau: biểu đồ cột.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chuyển bảng thành biểu đồ}
+\muctieu{Từ bảng số liệu, tính được chiều cao cột, tỉ lệ phần trăm để hoàn thiện biểu đồ.}
+\yccd{Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Mô tả được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.}
+\cherry{Từ bảng số, vẽ biểu đồ nào?}
+\quytac{Từ bảng sang biểu đồ}{Biểu đồ cột: mỗi đối tượng một cột, chiều cao cột ứng với số liệu của đối tượng đó trên trục đứng. \\ Biểu đồ đoạn thẳng: mỗi mốc thời gian một điểm, nối các điểm liên tiếp bằng đoạn thẳng. \\ Biểu đồ hình quạt tròn: tính tỉ lệ phần trăm của mỗi phần \[\dfrac{\text{số liệu của phần đó}}{\text{tổng số liệu}}\cdot 100\%\]}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; ten=Môn thể thao yêu thích; truc=Môn; trucso=Số bạn; nhan=Bóng đá,Cầu lông,Bơi,Cờ vua; so=20,15,25,10; buoc=5; thao=ve; an=Cầu lông}}
+\lamhinh{Cầu lông có $15$ bạn. Vẽ cột!}{Đúng! Cột cao đến vạch $15$.}{Mỗi vạch là $5$ bạn.}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Cách đến trường của 40 bạn; nhan=Đi bộ,Xe đạp,Xe buýt; so=20,45,35; donvi=\%; thao=chon; dung=Đi bộ}}
+\lamhinh{Phần nào ứng với $8$ bạn?}{Chuẩn! $\dfrac{8}{40}\cdot 100\%=20\%$.}{$8$ bạn trong $40$ bạn là bao nhiêu phần trăm?}
+\begin{thu}{Lớp có $40$ bạn, $10$ bạn chọn bơi. Phần bơi trên biểu đồ hình quạt tròn chiếm bao nhiêu phần trăm?}
+\dung{$25\%$}{$\dfrac{10}{40}\cdot 100\%=25\%$.}
+\sai{$10\%$}{$10$ là số bạn, chưa phải tỉ lệ phần trăm.}
+\sai{$40\%$}{Chia số bạn chọn bơi cho tổng số bạn.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ n = chon(20, 25, 40, 50)
+%@ a = ngaunhien(3, 18)
+%@ dieukien: (100*a) % n == 0 && a < n
+Một lớp có ${{n}}$ học sinh, trong đó ${{a}}$ bạn đi xe buýt đến trường. Trên biểu đồ hình quạt tròn, phần "xe buýt" chiếm bao nhiêu phần trăm?
+\shortans{{{100*a/n}}}
+\saithuong{{{a}}}{${{a}}$ là số bạn. Tỉ lệ phần trăm tính thế nào?}
+\loigiai{$\dfrac{{{a}}}{{{n}}}\cdot 100\%={{100*a/n}}\%$.}
+\end{exfb}
+
+\begin{ex}
+%@ u = chon(2, 5, 10)
+%@ k = ngaunhien(3, 9)
+Vẽ biểu đồ cột số học sinh các lớp, trục đứng mỗi vạch chia ứng với ${{u}}$ học sinh. Lớp 8A có ${{k*u}}$ học sinh thì cột của lớp 8A cao đến vạch thứ mấy (tính từ vạch $0$)?
+\choice{\True Vạch thứ ${{k}}$}{Vạch thứ ${{k*u}}$ \sai{Mỗi vạch ứng với mấy học sinh?}}{Vạch thứ ${{k+u}}$ \sai{Số vạch bằng số học sinh chia hay trừ cho số ứng với mỗi vạch?}}
+\loigiai{Mỗi vạch ứng với ${{u}}$ học sinh nên ${{k*u}}$ học sinh ứng với ${{k*u}}:{{u}}={{k}}$ vạch.}
+\end{ex}
+
+\begin{extf}
+%@ n = chon(20, 25, 50)
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a + b < n && (100*a) % n == 0 && (100*b) % n == 0 && a != b
+Khảo sát ${{n}}$ bạn về đồ uống yêu thích, có ${{a}}$ bạn chọn sữa, ${{b}}$ bạn chọn nước cam, ${{n-a-b}}$ bạn chọn trà chanh. Lập biểu đồ hình quạt tròn. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Phần sữa chiếm ${{100*a/n}}\%$.}{\True Hai phần nước cam và trà chanh chiếm tất cả ${{100-100*a/n}}\%$.}{Phần sữa chiếm ${{a}}\%$.}{Tổng ba tỉ lệ phần trăm bằng ${{n}}\%$.}
+\loigiai{Sữa chiếm $\dfrac{{{a}}}{{{n}}}\cdot 100\%={{100*a/n}}\%$; hai phần còn lại chiếm $100\%-{{100*a/n}}\%={{100-100*a/n}}\%$. Tổng ba tỉ lệ luôn bằng $100\%$.}
+\end{extf}
+
+\begin{ex}
+%@ k = ngaunhien(3, 6)
+Lập biểu đồ cột kép biểu diễn điểm trung bình môn Toán của học sinh nam và học sinh nữ ở ${{k}}$ lớp. Biểu đồ có tất cả bao nhiêu cột?
+\choice{\True ${{2*k}}$ cột}{${{k}}$ cột \sai{Mỗi lớp có mấy cột?}}{${{k+2}}$ cột \sai{Mỗi lớp có hai cột: nhân hay cộng?}}
+\loigiai{Mỗi lớp hai cột (nam, nữ) nên có $2\cdot{{k}}={{2*k}}$ cột.}
+\end{ex}
+
+\begin{exfb}
+%@ n = chon(20, 25, 50)
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a + b < n && (100*a) % n == 0 && (100*b) % n == 0
+Một vườn có ${{n}}$ cây ăn quả, gồm ${{a}}$ cây cam, ${{b}}$ cây bưởi, còn lại là cây xoài. Trên biểu đồ hình quạt tròn, phần cây xoài chiếm bao nhiêu phần trăm?
+\shortans{{{100*(n-a-b)/n}}}
+\saithuong{{{n-a-b}}}{Đó là số cây xoài. Tỉ lệ phần trăm tính thế nào?}
+\loigiai{Số cây xoài là ${{n}}-{{a}}-{{b}}={{n-a-b}}$ (cây), chiếm $\dfrac{{{n-a-b}}}{{{n}}}\cdot 100\%={{100*(n-a-b)/n}}\%$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chuyển biểu đồ thành bảng}
+\muctieu{Đọc số liệu trên biểu đồ cột, cột kép, đoạn thẳng, hình quạt tròn rồi lập lại bảng thống kê.}
+\yccd{Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ tranh; biểu đồ dạng cột/cột kép (column chart), biểu đồ hình quạt tròn (cho sẵn) (pie chart); biểu đồ đoạn thẳng (line graph). Mô tả được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.}
+\cherry{Đọc biểu đồ, ghi lại thành bảng!}
+\quytac{Từ biểu đồ sang bảng}{Biểu đồ cột, đoạn thẳng: đọc tên đối tượng (hoặc mốc thời gian) trên trục ngang, đọc số liệu ở đỉnh cột (hoặc tại điểm) trên trục đứng, ghi thành bảng. \\ Biểu đồ hình quạt tròn: số liệu của mỗi phần bằng tổng số liệu nhân với tỉ lệ phần trăm của phần đó.}
+\hinhrieng{\hinhmau{bieu-do}{loai=cot; ten=Sĩ số các lớp; truc=Lớp; trucso=Số HS; nhan=8A,8B,8C,8D; so=40,35,30,45; buoc=5; ghiso=khong; thao=chon; dung=8B}}
+\lamhinh{Lớp nào có $35$ học sinh?}{Chuẩn!}{Dóng ngang từ vạch $35$.}
+\cherry{Đây, cách đến trường của $200$ bạn!}
+\hinhrieng{\hinhmau{bieu-do}{loai=quat; ten=Cách đến trường của 200 bạn; nhan=Xe đạp,Đi bộ,Xe buýt; so=40,25,35; donvi=\%; thao=chon; dung=Xe buýt}}
+\lamhinh{Phần nào có $70$ bạn?}{Đúng! $200\cdot 35\%=70$.}{Lấy $200$ nhân tỉ lệ từng phần.}
+\begin{thu}{Theo biểu đồ trên, có bao nhiêu bạn đi bộ?}
+\dung{$50$ bạn}{$200\cdot 25\%=50$.}
+\sai{$25$ bạn}{$25$ là tỉ lệ phần trăm, chưa phải số bạn.}
+\sai{$8$ bạn}{Lấy tổng nhân với tỉ lệ, đừng chia.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ u = chon(2, 5, 10)
+%@ k = ngaunhien(3, 9)
+Trên biểu đồ cột, trục đứng mỗi vạch chia ứng với ${{u}}$ học sinh; cột của lớp 8B cao đúng ${{k}}$ vạch (tính từ vạch $0$). Trong bảng thống kê, lớp 8B có bao nhiêu học sinh?
+\shortans{{{k*u}}}
+\saithuong{{{k}}}{Đó là số vạch. Mỗi vạch ứng với mấy học sinh?}
+\loigiai{${{k}}$ vạch, mỗi vạch ${{u}}$ học sinh nên có ${{k}}\cdot{{u}}={{k*u}}$ (học sinh).}
+\end{exfb}
+
+\begin{exfb}
+\vuasuc
+%@ n = chon(200, 400, 500, 800)
+%@ p = chon(10, 15, 20, 25, 30, 35, 40)
+Biểu đồ hình quạt tròn biểu diễn kết quả khảo sát ${{n}}$ người; phần "đồng ý" chiếm ${{p}}\%$. Có bao nhiêu người đồng ý?
+\shortans{{{n*p/100}}}
+\saithuong{{{p}}}{${{p}}$ là tỉ lệ phần trăm. Đã nhân với tổng số người chưa?}
+\loigiai{${{n}}\cdot{{p}}\%={{n}}\cdot\dfrac{{{p}}}{100}={{n*p/100}}$ (người).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(14, 22)
+%@ b = ngaunhien(14, 22)
+%@ dieukien: a != b && a - b != b && b - a != b
+Biểu đồ cột kép biểu diễn số học sinh nam (cột xanh) và nữ (cột cam) của các lớp. Ở lớp 8A, cột xanh cao đến số ${{a}}$, cột cam cao đến số ${{b}}$. Trong bảng thống kê, sĩ số lớp 8A là
+\choice{\True ${{a+b}}$}{${{abs(a-b)}}$ \sai{Sĩ số gồm cả nam và nữ: cộng hay trừ?}}{${{a}}$ \sai{Đó là số bạn nam. Còn bạn nữ?}}
+\loigiai{Sĩ số $=$ số nam $+$ số nữ $={{a}}+{{b}}={{a+b}}$.}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(6, 14)
+Biểu đồ đoạn thẳng biểu diễn nhiệt độ trung bình các tháng; trục đứng mỗi vạch chia ứng với $2^\circ$C, vạch $0$ ứng với $0^\circ$C. Điểm của tháng 4 nằm chính giữa vạch thứ ${{k}}$ và vạch thứ ${{k+1}}$. Trong bảng, nhiệt độ trung bình tháng 4 là
+\choice{\True ${{2*k+1}}^\circ$C}{${{2*k}}^\circ$C \sai{Điểm nằm ngay trên vạch thứ ${{k}}$ hay ở giữa hai vạch?}}{${{k}}{,}5^\circ$C \sai{Mỗi vạch ứng với mấy độ?}}
+\loigiai{Vạch thứ ${{k}}$ ứng với ${{2*k}}^\circ$C, vạch thứ ${{k+1}}$ ứng với ${{2*k+2}}^\circ$C; chính giữa là ${{2*k+1}}^\circ$C.}
+\end{ex}
+
+\begin{extf}
+%@ n = chon(200, 300, 400, 500)
+%@ p = chon(20, 30, 40)
+%@ q = chon(15, 25, 35)
+Biểu đồ hình quạt tròn biểu diễn môn thể thao yêu thích của ${{n}}$ học sinh: bóng đá ${{p}}\%$, cầu lông ${{q}}\%$, còn lại là bơi. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Có ${{n*p/100}}$ học sinh thích bóng đá.}{Có ${{q}}$ học sinh thích cầu lông.}{\True Phần bơi chiếm ${{100-p-q}}\%$.}{Tổng số học sinh được khảo sát là $100$.}
+\loigiai{Bóng đá có ${{n}}\cdot{{p}}\%={{n*p/100}}$ (học sinh); cầu lông có ${{n}}\cdot{{q}}\%={{n*q/100}}$ (học sinh). Bơi chiếm $100\%-{{p}}\%-{{q}}\%={{100-p-q}}\%$. Tổng số học sinh là ${{n}}$; $100\%$ là tổng các tỉ lệ, không phải số học sinh.}
+\end{extf}
+\end{tram}

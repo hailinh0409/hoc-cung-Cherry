@@ -1,0 +1,371 @@
+% =====================================================================
+% Toán 8 · Bài 15 (KNTT): Định lí Thalès trong tam giác.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 5 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (tọa độ tính đúng: MN song song BC thật, tỉ số đúng), \hinhmau{dang-thuc}; thao tác \lamhinh.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (điểm thuộc cạnh, song song, độ dài) đều nói bằng lời.
+% Không dùng tỉ số MN/BC (hệ quả, SGK KNTT để sang bài tam giác đồng dạng).
+% Chưa có câu cũ trên Supabase (chuong k8-b15): soạn mới.
+% Mã bài: k8-b15 · phan: hinh-hoc
+% =====================================================================
+\chude{Định lí Thalès trong tam giác}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Lập tỉ số đoạn thẳng}
+\muctieu{Viết tỉ số hai đoạn thẳng theo cùng đơn vị; nhận ra hai đoạn thẳng tỉ lệ với hai đoạn thẳng khác.}
+\yccd{Giải thích được định lí Thalès trong tam giác (định lí thuận và đảo).}
+\cherry{Chào \ten! $B$ ở bờ bên kia. Không qua sông, tính $AB$ thế nào?}
+% Tình huống mở bài: con sông (A bờ này, B bờ bên kia), chỉ để xem; giải ở trạm 5
+\hinhrieng{\hinhmau{hinh-hoc}{diem=C(0,0),A(0.8,1.8),B(2,4.5),F(2.2,0.6),E(5.5,1.5); doan=CA,AB,CF,FE,AF,BE; songsong=AF:1,BE:1}}
+\dinhnghia{Tỉ số của hai đoạn thẳng}{Tỉ số của hai đoạn thẳng là tỉ số độ dài của chúng theo cùng một đơn vị đo. Tỉ số của hai đoạn thẳng $AB$ và $CD$ kí hiệu là $\dfrac{AB}{CD}$.}
+% A, P, Q, R, S, B chia AB thành 5 phần bằng nhau
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),P(1,0),Q(2,0),R(3,0),S(4,0),B(5,0); doan=AP,PQ,QR,RS,SB; canh=AP:1,PQ:1,QR:1,RS:1,SB:1; thao=chon; dung=R; chon=diem}}
+\lamhinh{Chạm điểm $X$ để $\dfrac{AX}{AB}=\dfrac{3}{5}$!}{Chuẩn! $AX$ gồm 3 phần, $AB$ gồm 5 phần.}{$AB$ chia mấy phần bằng nhau?}
+\nhac{S}{$AS$ gồm mấy phần?}
+\nhac{Q}{$AQ$ gồm mấy phần?}
+\dinhnghia{Đoạn thẳng tỉ lệ}{Hai đoạn thẳng $AB$ và $CD$ gọi là tỉ lệ với hai đoạn thẳng $A'B'$ và $C'D'$ nếu \[\dfrac{AB}{CD}=\dfrac{A'B'}{C'D'}\]}
+\luuy{Tỉ số của hai đoạn thẳng không phụ thuộc vào cách chọn đơn vị đo, nhưng hai độ dài phải đổi về cùng một đơn vị.}
+\begin{thu}{$AB=40$ cm, $CD=1$ m. Tỉ số $\dfrac{AB}{CD}$ bằng bao nhiêu?}
+\dung{$\dfrac{2}{5}$}{$1$ m $=100$ cm, $\dfrac{40}{100}=\dfrac{2}{5}$.}
+\sai{$40$}{Đã đổi hai độ dài về cùng đơn vị chưa?}
+\sai{$\dfrac{5}{2}$}{Đoạn nào viết ở tử?}
+\end{thu}
+\begin{thu}{$AB=2$, $CD=3$, $EF=4$, $GH=6$ (cm). $AB$, $CD$ có tỉ lệ với $EF$, $GH$ không?}
+\dung{Có}{$\dfrac{2}{3}=\dfrac{4}{6}$.}
+\sai{Không}{Rút gọn $\dfrac{4}{6}$ rồi so với $\dfrac{2}{3}$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 12)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: a != b && a % b != 0 && b % a != 0
+Cho $AB={{a}}$ cm và $CD={{b}}$ cm. Tỉ số $\dfrac{AB}{CD}$ bằng
+\choice{\True ${{ps(a, b)}}$}{${{ps(b, a)}}$ \sai{Đoạn nào viết ở tử?}}{${{ps(a, a+b)}}$ \sai{Mẫu là độ dài $CD$ hay tổng hai đoạn?}}
+\loigiai{$\dfrac{AB}{CD}=\dfrac{{{a}}}{{{b}}}={{ps(a, b)}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(12, 45)
+%@ dieukien: (10*a) % b != 0 && b != 10*a && b % 10 != 0
+Cho $AB={{a}}$ dm và $CD={{b}}$ cm. Tính tỉ số $\dfrac{AB}{CD}$ (viết dạng a/b tối giản).
+\shortans{{{ps(10*a, b)}}}
+\saithuong{{{ps(a, b)}}}{Hai độ dài đã cùng đơn vị chưa?}
+\saithuong{{{ps(b, 10*a)}}}{Đoạn nào viết ở tử?}
+\loigiai{$AB={{a}}$ dm $={{10*a}}$ cm nên $\dfrac{AB}{CD}=\dfrac{{{10*a}}}{{{b}}}={{ps(10*a, b)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(2, 9)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p != q
+Điểm $M$ thuộc đoạn thẳng $AB$, $AM={{p}}$ cm, $MB={{q}}$ cm. Tỉ số $\dfrac{AM}{AB}$ bằng
+\choice{\True ${{ps(p, p+q)}}$}{${{ps(p, q)}}$ \sai{$AB$ gồm những đoạn nào?}}{${{ps(q, p+q)}}$ \sai{Ở tử là đoạn $AM$ hay $MB$?}}
+\loigiai{$AB=AM+MB={{p}}+{{q}}={{p+q}}$ (cm) nên $\dfrac{AM}{AB}={{ps(p, p+q)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(3, 7)
+%@ k = ngaunhien(2, 4)
+%@ l = ngaunhien(2, 5)
+%@ dieukien: m < n && ucln(m, n) == 1 && k != l
+Cho $AB={{k*m}}$ cm, $CD={{k*n}}$ cm, $EF={{l*m}}$ cm. Tìm độ dài $GH$ (đơn vị cm) để hai đoạn thẳng $AB$, $CD$ tỉ lệ với hai đoạn thẳng $EF$, $GH$.
+\shortans{{{l*n}}}
+\saithuong{{{l*m+k*n-k*m}}}{Đoạn thẳng tỉ lệ là bằng nhau về tỉ số hay về hiệu?}
+\loigiai{Cần $\dfrac{AB}{CD}=\dfrac{EF}{GH}$, tức $\dfrac{{{k*m}}}{{{k*n}}}=\dfrac{{{l*m}}}{GH}$, hay ${{ps(m, n)}}=\dfrac{{{l*m}}}{GH}$. Suy ra $GH={{l*m}}\cdot{{ps(n, m)}}={{l*n}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ t = ngaunhien(2, 6)
+Cho $AB={{2*t}}$ cm, $CD={{3*t}}$ cm, $EF=4$ cm, $GH=6$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{AB}{CD}=\dfrac{2}{3}$.}{\True Hai đoạn thẳng $AB$, $CD$ tỉ lệ với hai đoạn thẳng $EF$, $GH$.}{$\dfrac{CD}{AB}=\dfrac{2}{3}$.}{Đổi $AB$, $CD$ sang mi-li-mét thì tỉ số $\dfrac{AB}{CD}$ thay đổi.}
+\loigiai{$\dfrac{AB}{CD}=\dfrac{{{2*t}}}{{{3*t}}}=\dfrac{2}{3}=\dfrac{4}{6}=\dfrac{EF}{GH}$ nên $AB$, $CD$ tỉ lệ với $EF$, $GH$. $\dfrac{CD}{AB}=\dfrac{3}{2}$. Tỉ số hai đoạn thẳng không phụ thuộc đơn vị đo (miễn là cùng đơn vị).}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng định lí Thalès thuận}
+\muctieu{Có đường thẳng song song với một cạnh của tam giác thì lập được các tỉ lệ thức đúng.}
+\yccd{Giải thích được định lí Thalès trong tam giác (định lí thuận và đảo).}
+% P, Q chia AB thành 3 phần bằng nhau; PR // QS // BC cắt AC tại R, S
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,4.5),B(0,0),C(6,0),P(1,3),Q(0.5,1.5),R(3,3),S(4.5,1.5); doan=AP,PQ,QB,AR,RS,SC,PR,QS,BC; canh=AP:1,PQ:1,QB:1,AR:2,RS:2,SC:2; songsong=PR:1,QS:1,BC:1}}
+\cherry{Kẻ song song, $AB$ ba phần đều thì $AC$ cũng vậy!}
+\luuy{Chia cạnh $AB$ của tam giác $ABC$ thành ba đoạn bằng nhau; qua các điểm chia kẻ các đường thẳng song song với $BC$ thì cạnh $AC$ cũng bị chia thành ba đoạn bằng nhau.}
+\cherry{$MN\parallel BC$. Đoạn nào tương ứng với đoạn nào?}
+% A(1.5,4), M = A + 0,4(B - A), N = A + 0,4(C - A): MN // BC, AM/AB = AN/AC = 2/5
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,4),B(0,0),C(6,0),M(0.9,2.4),N(3.3,2.4); doan=AM,MB,AN,NC,MN,BC; songsong=MN:1,BC:1; thao=chon; dung=AN; chon=doan}}
+\lamhinh{$\dfrac{AM}{MB}=\dfrac{?}{NC}$. Chạm đoạn còn thiếu!}{Chuẩn! $AM$ ứng với $AN$, $MB$ ứng với $NC$.}{Đoạn nào trên cạnh $AC$ cùng đầu $A$?}
+\nhac{NC}{$NC$ đã nằm ở mẫu rồi!}
+\nhac{MN}{$MN$ không nằm trên cạnh $AC$!}
+\nhac{MB}{Tìm trên cạnh $AC$ nhé!}
+\tinhchat{Định lí Thalès}{Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ. \\ Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$ ($M$, $N$ khác $A$, $B$, $C$) và $MN\parallel BC$ thì \[\dfrac{AM}{AB}=\dfrac{AN}{AC};\quad \dfrac{AM}{MB}=\dfrac{AN}{NC};\quad \dfrac{MB}{AB}=\dfrac{NC}{AC}\]}
+\luuy{Hai tỉ số phải viết cùng thứ tự: đoạn trên cạnh $AB$ ở vế này thì đoạn tương ứng trên cạnh $AC$ ở vế kia, cùng vị trí.}
+\luuy{Các cặp đoạn tương ứng là $AM$ với $AN$, $MB$ với $NC$, $AB$ với $AC$.}
+\begin{thu}{Tam giác $ABC$ có $M\in AB$, $N\in AC$, $MN\parallel BC$. $\dfrac{AM}{AB}$ bằng tỉ số nào?}
+\dung{$\dfrac{AN}{AC}$}{Đoạn từ $A$ chia cho cả cạnh, trên hai cạnh.}
+\sai{$\dfrac{AN}{NC}$}{Mẫu $AB$ là cả cạnh hay một phần cạnh?}
+\sai{$\dfrac{NC}{AC}$}{Đoạn tương ứng với $AM$ có chung đầu $A$ không?}
+\end{thu}
+\begin{thu}{$MN\parallel BC$, $AM=2$, $MB=4$, $AN=3$. $\dfrac{AN}{NC}=?$}
+\dung{$\dfrac12$}{Bằng $\dfrac{AM}{MB}=\dfrac24$.}
+\sai{$\dfrac32$}{$AN$ ứng với $AM$ hay $MB$?}
+\sai{$2$}{Ứng với $\dfrac{AN}{NC}$ là $\dfrac{AM}{MB}$ hay $\dfrac{MB}{AM}$?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Tam giác $DEF$ có $P$ thuộc cạnh $DE$, $Q$ thuộc cạnh $DF$ và $PQ\parallel EF$. Tỉ lệ thức nào đúng?
+\choice{\True $\dfrac{DP}{PE}=\dfrac{DQ}{QF}$}{$\dfrac{DP}{PE}=\dfrac{QF}{DQ}$ \sai{Hai tỉ số có viết cùng thứ tự không?}}{$\dfrac{DP}{DE}=\dfrac{DQ}{QF}$ \sai{Mẫu của hai tỉ số có tương ứng không: cả cạnh hay một phần cạnh?}}
+\loigiai{$PQ\parallel EF$, theo định lí Thalès ta có $\dfrac{DP}{PE}=\dfrac{DQ}{QF}$.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(2, 9)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p != q
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM={{p}}$ cm, $MB={{q}}$ cm. Tỉ số $\dfrac{AN}{NC}$ bằng
+\choice{\True ${{ps(p, q)}}$}{${{ps(p, p+q)}}$ \sai{$\dfrac{AN}{NC}$ so đoạn trên với đoạn dưới hay với cả cạnh?}}{${{ps(q, p)}}$ \sai{Đoạn nào kề đỉnh $A$?}}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AN}{NC}=\dfrac{AM}{MB}={{ps(p, q)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(2, 9)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p != q
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM={{p}}$ cm, $MB={{q}}$ cm. Tỉ số $\dfrac{NC}{AC}$ bằng
+\choice{\True ${{ps(q, p+q)}}$}{${{ps(q, p)}}$ \sai{Mẫu là cả cạnh $AC$ hay đoạn $AN$?}}{${{ps(p, p+q)}}$ \sai{$NC$ ứng với đoạn nào trên cạnh $AB$?}}
+\loigiai{$MN\parallel BC$ nên $\dfrac{NC}{AC}=\dfrac{MB}{AB}=\dfrac{{{q}}}{{{p}}+{{q}}}={{ps(q, p+q)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 9)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p != q
+Tam giác $ABC$ có $AB={{p+q}}$ cm, $M$ thuộc cạnh $AB$ với $AM={{p}}$ cm, $N$ thuộc cạnh $AC$ và $MN\parallel BC$. Tính tỉ số $\dfrac{AN}{NC}$ (viết dạng a/b tối giản).
+\shortans{{{ps(p, q)}}}
+\saithuong{{{ps(p, p+q)}}}{Đó là tỉ số $\dfrac{AN}{AC}$. Đề hỏi tỉ số nào?}
+\saithuong{{{ps(q, p)}}}{Đoạn nào kề đỉnh $A$?}
+\loigiai{$MB=AB-AM={{p+q}}-{{p}}={{q}}$ (cm). $MN\parallel BC$ nên $\dfrac{AN}{NC}=\dfrac{AM}{MB}={{ps(p, q)}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ p = ngaunhien(2, 7)
+%@ q = ngaunhien(2, 7)
+%@ dieukien: p != q
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM={{p}}$ cm, $MB={{q}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{AM}{AB}=\dfrac{AN}{AC}$.}{\True $\dfrac{AN}{NC}={{ps(p, q)}}$.}{$\dfrac{AN}{AC}={{ps(p, q)}}$.}{$\dfrac{AM}{MB}=\dfrac{NC}{AN}$.}
+\loigiai{Theo định lí Thalès ta có $\dfrac{AM}{AB}=\dfrac{AN}{AC}={{ps(p, p+q)}}$ và $\dfrac{AN}{NC}=\dfrac{AM}{MB}={{ps(p, q)}}$. Tỉ số $\dfrac{NC}{AN}={{ps(q, p)}}$, không bằng $\dfrac{AM}{MB}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính độ dài bằng định lí Thalès}
+\muctieu{Lập tỉ lệ thức từ định lí Thalès, thay số rồi tìm đoạn thẳng chưa biết.}
+\yccd{Tính được độ dài đoạn thẳng bằng cách sử dụng định lí Thalès.}
+\cherry{Biết ba đoạn, tìm đoạn thứ tư!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=2/3 = 4/x; dong2=2x = 12; dong3=x = 6; mui1=tính chất tỉ lệ thức; mui2=chia hai vế cho 2}}
+\vidu{Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM=2$ cm, $MB=3$ cm, $AN=4$ cm. Tính $NC$.}{$MN\parallel BC$ nên theo định lí Thalès \[\dfrac{AM}{MB}=\dfrac{AN}{NC}\] \\ Đặt $NC=x$, thay số ta được \[\dfrac{2}{3}=\dfrac{4}{x}\] \\ Suy ra $2x=3\cdot 4=12$, $x=6$. Vậy $NC=6$ cm.}
+\luuy{Ba bước: chọn tỉ lệ thức có đoạn cần tìm; thay số; dùng tính chất tỉ lệ thức $\dfrac{a}{b}=\dfrac{c}{d}$ thì $ad=bc$.}
+\begin{thu}{$MN\parallel BC$, $AM=3$, $MB=6$, $AN=2$ (cm). $NC=?$}
+\dung{$4$ cm}{$\dfrac{3}{6}=\dfrac{2}{NC}$ nên $3\cdot NC=12$.}
+\sai{$1$ cm}{Viết lại $\dfrac{AM}{MB}=\dfrac{AN}{NC}$ rồi thay số.}
+\sai{$5$ cm}{Tỉ lệ thức so tỉ số, không so hiệu.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM={{k*p}}$ cm, $MB={{k*q}}$ cm, $AN={{l*p}}$ cm. Tính $NC$ (đơn vị cm).
+\shortans{{{l*q}}}
+\saithuong{{{l*p+k*q-k*p}}}{Tỉ lệ thức so tỉ số hay so hiệu?}
+\saithuong{{{l*(p+q)}}}{Đó là cả cạnh $AC$. $NC$ là phần nào?}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AM}{MB}=\dfrac{AN}{NC}$, tức $\dfrac{{{k*p}}}{{{k*q}}}=\dfrac{{{l*p}}}{NC}$. Suy ra $NC=\dfrac{{{k*q}}\cdot{{l*p}}}{{{k*p}}}={{l*q}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l && k*q + l*p != l*q
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM={{k*p}}$ cm, $AB={{k*(p+q)}}$ cm, $AN={{l*p}}$ cm. Độ dài $AC$ bằng
+\choice{\True ${{l*(p+q)}}$ cm}{${{l*q}}$ cm \sai{Đó là đoạn nào trên $AC$? Đề hỏi cả cạnh.}}{${{k*q+l*p}}$ cm \sai{Tỉ lệ thức so tỉ số, không cộng trừ độ dài.}}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AM}{AB}=\dfrac{AN}{AC}$, tức $\dfrac{{{k*p}}}{{{k*(p+q)}}}=\dfrac{{{l*p}}}{AC}$. Suy ra $AC=\dfrac{{{k*(p+q)}}\cdot{{l*p}}}{{{k*p}}}={{l*(p+q)}}$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Tam giác $ABC$ có $AB={{k*(p+q)}}$ cm, $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AN={{l*p}}$ cm, $NC={{l*q}}$ cm. Tính $AM$ (đơn vị cm).
+\shortans{{{k*p}}}
+\saithuong{{{k*q}}}{$AM$ ứng với $AN$ hay $NC$?}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{{{l*p}}}{{{l*p}}+{{l*q}}}={{ps(p, p+q)}}$. Suy ra $AM={{k*(p+q)}}\cdot{{ps(p, p+q)}}={{k*p}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(1, 5)
+%@ s = ngaunhien(2, 5)
+%@ dieukien: p != q && ucln(p, q) == 1
+Tam giác $ABC$ có $AB={{s*(p+q)}}$ cm, $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$ và $\dfrac{AN}{NC}={{ps(p, q)}}$. Độ dài $AM$ bằng
+\choice{\True ${{s*p}}$ cm}{${{s*q}}$ cm \sai{Đó là đoạn ứng với $NC$. $AM$ ứng với đoạn nào?}}{${{s*(p+q)}}$ cm \sai{Đó là cả cạnh $AB$.}}
+\loigiai{$\dfrac{AM}{MB}=\dfrac{AN}{NC}={{ps(p, q)}}$ nên $AB$ gồm ${{p+q}}$ phần bằng nhau, mỗi phần ${{s}}$ cm; $AM$ gồm ${{p}}$ phần nên $AM={{s*p}}$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM={{k*p}}$ cm, $MB={{k*q}}$ cm, $AC={{l*(p+q)}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{AN}{AC}={{ps(p, p+q)}}$.}{\True $AN={{l*p}}$ cm.}{$NC={{l*p}}$ cm.}{$\dfrac{AM}{AN}=\dfrac{MB}{AC}$.}
+\loigiai{$\dfrac{AN}{AC}=\dfrac{AM}{AB}=\dfrac{{{k*p}}}{{{k*(p+q)}}}={{ps(p, p+q)}}$ nên $AN={{l*(p+q)}}\cdot{{ps(p, p+q)}}={{l*p}}$ (cm), $NC={{l*(p+q)}}-{{l*p}}={{l*q}}$ (cm). $\dfrac{AM}{AN}={{ps(k, l)}}$ còn $\dfrac{MB}{AC}={{ps(k*q, l*(p+q))}}$, hai tỉ số không bằng nhau.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng định lí Thalès đảo}
+\muctieu{Từ hai đoạn thẳng tương ứng tỉ lệ trên hai cạnh, kết luận đường thẳng song song với cạnh còn lại.}
+\yccd{Giải thích được định lí Thalès trong tam giác (định lí thuận và đảo).}
+\cherry{$AM=\dfrac{1}{3}AB$, $AN=\dfrac{1}{3}AC$, $AP=\dfrac{1}{2}AC$.}
+% A(1.5,4.5); M = A + (B - A)/3, N = A + (C - A)/3, P = A + (C - A)/2
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,4.5),B(0,0),C(6,0),M(1,3),N(3,3),P(3.75,2.25); doan=AM,MB,AN,NP,PC,BC,MN,MP; thao=chon; dung=MN; chon=doan}}
+\lamhinh{Chạm đoạn song song với $BC$!}{Chuẩn! $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{1}{3}$.}{So sánh $\dfrac{AM}{AB}$ với tỉ số trên cạnh $AC$.}
+\nhac{MP}{$\dfrac{AP}{AC}$ có bằng $\dfrac{AM}{AB}$ không?}
+\tinhchat{Định lí Thalès đảo}{Nếu một đường thẳng cắt hai cạnh của một tam giác và định ra trên hai cạnh này những đoạn thẳng tương ứng tỉ lệ thì đường thẳng đó song song với cạnh còn lại của tam giác. \\ Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$ ($M$, $N$ khác $A$, $B$, $C$) và $\dfrac{AM}{MB}=\dfrac{AN}{NC}$ (hoặc $\dfrac{AM}{AB}=\dfrac{AN}{AC}$) thì $MN\parallel BC$.}
+\luuy{Muốn biết $MN$ có song song với $BC$ không: tính hai tỉ số rồi so sánh. Hai tỉ số khác nhau thì $MN$ không song song với $BC$.}
+\begin{thu}{$AM=2$, $MB=4$, $AN=3$, $NC=6$ (cm). $MN$ có song song với $BC$ không?}
+\dung{Có}{Có $\dfrac{2}{4}=\dfrac{3}{6}=\dfrac{1}{2}$, áp dụng định lí Thalès đảo.}
+\sai{Không}{Rút gọn $\dfrac{2}{4}$ và $\dfrac{3}{6}$ rồi so sánh.}
+\sai{Chưa đủ dữ kiện}{Đã có đủ bốn đoạn trên hai cạnh. Thử so sánh hai tỉ số.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $AM={{k*p}}$ cm, $MB={{k*q}}$ cm, $AN={{l*p}}$ cm, $NC={{l*q}}$ cm. Khẳng định nào đúng?
+\choice{\True $MN\parallel BC$}{$MN$ không song song với $BC$ \sai{So sánh $\dfrac{AM}{MB}$ và $\dfrac{AN}{NC}$ sau khi rút gọn.}}{Chưa đủ dữ kiện để kết luận \sai{Đã có đủ bốn đoạn trên hai cạnh. Định lí đảo cần gì?}}
+\loigiai{$\dfrac{AM}{MB}=\dfrac{{{k*p}}}{{{k*q}}}={{ps(p, q)}}$ và $\dfrac{AN}{NC}=\dfrac{{{l*p}}}{{{l*q}}}={{ps(p, q)}}$. Theo định lí Thalès đảo, $MN\parallel BC$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 6)
+%@ d = ngaunhien(2, 6)
+%@ dieukien: a*d != b*c && a != b
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $AM={{a}}$ cm, $MB={{b}}$ cm, $AN={{c}}$ cm, $NC={{d}}$ cm. Khẳng định nào đúng?
+\choice{$MN\parallel BC$ \sai{Tính và so sánh $\dfrac{AM}{MB}$ với $\dfrac{AN}{NC}$.}}{\True $MN$ không song song với $BC$}{Chưa đủ dữ kiện để kết luận \sai{Có đủ bốn đoạn trên hai cạnh rồi. Hai tỉ số có bằng nhau không?}}
+\loigiai{$\dfrac{AM}{MB}={{ps(a, b)}}$, $\dfrac{AN}{NC}={{ps(c, d)}}$, hai tỉ số khác nhau. Nếu $MN\parallel BC$ thì theo định lí Thalès hai tỉ số phải bằng nhau. Vậy $MN$ không song song với $BC$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Tam giác $ABC$ có $AB={{k*(p+q)}}$ cm, $AC={{l*(p+q)}}$ cm, $M$ thuộc cạnh $AB$ với $AM={{k*p}}$ cm. Điểm $N$ thuộc cạnh $AC$. Tính $AN$ (đơn vị cm) để $MN\parallel BC$.
+\shortans{{{l*p}}}
+\saithuong{{{l*q}}}{Đoạn nào trên $AC$ ứng với $AM$?}
+\loigiai{Cần $\dfrac{AN}{AC}=\dfrac{AM}{AB}=\dfrac{{{k*p}}}{{{k*(p+q)}}}={{ps(p, p+q)}}$ (định lí Thalès đảo), nên $AN={{l*(p+q)}}\cdot{{ps(p, p+q)}}={{l*p}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Tam giác $DEF$ có $P$ thuộc cạnh $DE$, $Q$ thuộc cạnh $DF$. Điều nào cho biết chắc chắn $PQ\parallel EF$?
+\choice{\True $\dfrac{DP}{PE}=\dfrac{DQ}{QF}$}{$\dfrac{DP}{PE}=\dfrac{QF}{DQ}$ \sai{Hai tỉ số có cùng thứ tự không?}}{$PE=QF$ \sai{Bằng nhau về độ dài có phải là tỉ lệ không?}}
+\loigiai{Theo định lí Thalès đảo, $\dfrac{DP}{PE}=\dfrac{DQ}{QF}$ thì $PQ\parallel EF$.}
+\end{ex}
+
+\begin{extf}
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: k != l
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $AM={{2*k}}$ cm, $MB={{3*k}}$ cm, $AN={{2*l}}$ cm, $NC={{3*l}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{AM}{MB}=\dfrac{AN}{NC}$.}{\True $MN\parallel BC$.}{$\dfrac{AM}{AB}=\dfrac{2}{3}$.}{Nếu $NC={{3*l+1}}$ cm thì vẫn có $MN\parallel BC$.}
+\loigiai{$\dfrac{AM}{MB}=\dfrac{AN}{NC}=\dfrac{2}{3}$ nên $MN\parallel BC$ (định lí Thalès đảo). $\dfrac{AM}{AB}=\dfrac{{{2*k}}}{{{5*k}}}=\dfrac{2}{5}$. Nếu $NC={{3*l+1}}$ cm thì $\dfrac{AN}{NC}={{ps(2*l, 3*l+1)}}\ne\dfrac{2}{3}$, khi đó $MN$ không song song với $BC$ (nếu song song thì theo định lí Thalès hai tỉ số phải bằng nhau).}
+\end{extf}
+\end{tram}
+
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đo khoảng cách không tới được}
+\muctieu{Tạo hai đoạn song song, đo các đoạn tới được rồi dùng định lí Thalès tính khoảng cách không đo trực tiếp được.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với việc vận dụng định lí Thalès (ví dụ: tính khoảng cách giữa hai vị trí).}
+\cherry{Đo bề rộng sông mà không qua sông!}
+% B ở bờ bên kia; C, A, F, E ở bờ bên này. A = 0,4·B, F = 0,4·E (C là gốc): AF // BE, CA/AB = CF/FE = 2/3
+\hinhrieng{\hinhmau{hinh-hoc}{diem=C(0,0),A(0.8,1.8),B(2,4.5),F(2.2,0.6),E(5.5,1.5); doan=CA,AB,CF,FE,AF,BE; songsong=AF:1,BE:1; thao=chon; dung=CA,CF,FE; chon=doan}}
+\lamhinh{$B$ ở bờ bên kia. Chạm ba đoạn cần đo để tính $AB$!}{Chuẩn! $\dfrac{CA}{AB}=\dfrac{CF}{FE}$.}{Tỉ lệ thức nào chứa $AB$?}
+\nhac{BE}{$B$ ở bờ bên kia, không đo được $BE$!}
+\nhac{AB}{Đó là đoạn cần tính!}
+\nhac{AF}{Tỉ lệ thức của định lí Thalès có $AF$ không?}
+\vidu{$C$, $A$, $B$ thẳng hàng; $C$, $F$, $E$ thẳng hàng; $AF\parallel BE$. Đo được $CA=20$ m, $CF=16$ m, $FE=24$ m. Tính bề rộng $AB$.}{Tam giác $CBE$ có $AF\parallel BE$, theo định lí Thalès \[\dfrac{CA}{AB}=\dfrac{CF}{FE}\] \\ Thay số: \[\dfrac{20}{AB}=\dfrac{16}{24}\] \\ Suy ra $AB=\dfrac{20\cdot 24}{16}=30$ (m).}
+\luuy{Cách làm: tạo một tam giác có đoạn cần đo nằm trên một cạnh, dựng đường thẳng song song với cạnh thứ ba, đo các đoạn tới được trên hai cạnh rồi dùng định lí Thalès.}
+\begin{thu}{Con sông đầu bài: hình trên với $CA=15$ m, $CF=10$ m, $FE=12$ m. $AB=?$}
+\dung{$18$ m}{$\dfrac{15}{AB}=\dfrac{10}{12}$ nên $AB=\dfrac{15\cdot 12}{10}=18$ (m).}
+\sai{$8$ m}{Viết lại $\dfrac{CA}{AB}=\dfrac{CF}{FE}$ rồi thay số.}
+\sai{$17$ m}{Tỉ lệ thức so tỉ số, không cộng thêm hiệu.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(3, 8)
+%@ l = ngaunhien(3, 8)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Để đo bề rộng $AB$ của một khúc sông ($B$ ở bờ bên kia), người ta chọn các điểm $C$, $F$, $E$ ở bờ bên này sao cho $C$, $A$, $B$ thẳng hàng ($A$ nằm giữa $C$ và $B$), $C$, $F$, $E$ thẳng hàng ($F$ nằm giữa $C$ và $E$) và $AF\parallel BE$. Đo được $CA={{k*p}}$ m, $CF={{l*p}}$ m, $FE={{l*q}}$ m. Tính $AB$ (đơn vị m).
+\shortans{{{k*q}}}
+\saithuong{{{k*p+l*q-l*p}}}{Tỉ lệ thức so tỉ số hay so hiệu?}
+\loigiai{Tam giác $CBE$ có $AF\parallel BE$ nên $\dfrac{CA}{AB}=\dfrac{CF}{FE}$, tức $\dfrac{{{k*p}}}{AB}=\dfrac{{{l*p}}}{{{l*q}}}={{ps(p, q)}}$. Suy ra $AB={{k*p}}\cdot{{ps(q, p)}}={{k*q}}$ (m).}
+\end{exfb}
+
+\begin{ex}
+Các điểm $C$, $A$, $B$ thẳng hàng ($A$ nằm giữa $C$ và $B$); $C$, $F$, $E$ thẳng hàng ($F$ nằm giữa $C$ và $E$); $AF\parallel BE$. Đo được $CA$, $CF$, $FE$. Để tính $AB$, dùng tỉ lệ thức nào?
+\choice{\True $\dfrac{CA}{AB}=\dfrac{CF}{FE}$}{$\dfrac{AB}{CA}=\dfrac{CF}{FE}$ \sai{Hai tỉ số có cùng thứ tự không?}}{$\dfrac{CA}{AB}=\dfrac{FE}{CF}$ \sai{Đoạn kề $C$ ở tử thì ở vế kia đoạn nào ở tử?}}
+\loigiai{Tam giác $CBE$ có $A\in CB$, $F\in CE$, $AF\parallel BE$; theo định lí Thalès $\dfrac{CA}{AB}=\dfrac{CF}{FE}$, chứa ba đoạn đo được và đoạn $AB$ cần tìm.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(3, 8)
+%@ l = ngaunhien(3, 8)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l
+Một con đường thẳng đi từ $C$ qua $A$ tới $B$ (bên kia hồ, không đo trực tiếp được $AB$). Một con đường thẳng khác đi từ $C$ qua $F$ tới $E$. Đường $AF$ song song với đường $BE$. Đo được $CA={{k*p}}$ m, $CF={{l*p}}$ m, $CE={{l*(p+q)}}$ m. Tính quãng đường $CB$ (đơn vị m).
+\shortans{{{k*(p+q)}}}
+\saithuong{{{k*q}}}{Đó là đoạn $AB$. Đề hỏi cả $CB$.}
+\loigiai{Tam giác $CBE$ có $AF\parallel BE$ nên $\dfrac{CA}{CB}=\dfrac{CF}{CE}=\dfrac{{{l*p}}}{{{l*(p+q)}}}={{ps(p, p+q)}}$. Suy ra $CB={{k*p}}\cdot{{ps(p+q, p)}}={{k*(p+q)}}$ (m).}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(1, 4)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(3, 8)
+%@ l = ngaunhien(3, 8)
+%@ dieukien: p < q && ucln(p, q) == 1 && k != l && k*q - l*q + l*p > 0 && k*q - l*q + l*p != k*p
+Các điểm $C$, $A$, $B$ thẳng hàng ($A$ nằm giữa $C$ và $B$); $C$, $F$, $E$ thẳng hàng ($F$ nằm giữa $C$ và $E$); $AF\parallel BE$. Biết $AB={{k*q}}$ m, $CF={{l*p}}$ m, $FE={{l*q}}$ m. Độ dài $CA$ bằng
+\choice{\True ${{k*p}}$ m}{${{k*q}}$ m \sai{Đó là $AB$. $CA$ và $AB$ có bằng nhau không?}}{${{k*q-l*q+l*p}}$ m \sai{Tỉ lệ thức so tỉ số, không trừ hiệu.}}
+\loigiai{$\dfrac{CA}{AB}=\dfrac{CF}{FE}=\dfrac{{{l*p}}}{{{l*q}}}={{ps(p, q)}}$ (định lí Thalès) nên $CA={{k*q}}\cdot{{ps(p, q)}}={{k*p}}$ (m).}
+\end{ex}
+
+\begin{extf}
+Để đo bề rộng $AB$ của con sông ($B$ ở bờ bên kia), người ta chọn $C$, $F$, $E$ ở bờ bên này sao cho $C$, $A$, $B$ thẳng hàng, $C$, $F$, $E$ thẳng hàng ($A$ nằm giữa $C$ và $B$, $F$ nằm giữa $C$ và $E$) và $AF\parallel BE$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{CA}{CB}=\dfrac{CF}{CE}$.}{\True Biết $CA$, $CF$, $FE$ thì tính được $AB$.}{$\dfrac{CA}{AB}=\dfrac{FE}{CF}$.}{Vẫn tính được $AB$ như vậy khi $AF$ không song song với $BE$.}
+\loigiai{Tam giác $CBE$ có $AF\parallel BE$ nên theo định lí Thalès $\dfrac{CA}{CB}=\dfrac{CF}{CE}$ và $\dfrac{CA}{AB}=\dfrac{CF}{FE}$; từ đó tính được $AB=\dfrac{CA\cdot FE}{CF}$. Tỉ số $\dfrac{FE}{CF}$ viết ngược thứ tự. Định lí Thalès cần $AF\parallel BE$.}
+\end{extf}
+\end{tram}

@@ -1,0 +1,279 @@
+% =====================================================================
+% Toán 7 · Bài 6 (KNTT): Số vô tỉ. Căn bậc hai số học. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
+% Hình: tập hợp \hinhmau{tap-hop} (trạm 1: chọn số vô tỉ vào vòng I), lũy thừa \hinhmau{luy-thua} (trạm 2: 7^2 = 49),
+% trục số chia phần \hinhmau{truc-so} (trạm 3: vạch gần √2 nhất; trạm 4: hai số nguyên kẹp √10).
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b6), thêm lời nhắc không lộ đáp án.
+% Câu "bấm máy" cho sẵn giá trị căn (học sinh làm trên app có thể không có máy tính).
+% Mã bài: k7-b6 · phan: dai-so
+% =====================================================================
+\chude{Số vô tỉ. Căn bậc hai số học}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra số vô tỉ}
+\muctieu{Phân biệt số thập phân vô hạn tuần hoàn (hữu tỉ) và vô hạn không tuần hoàn (vô tỉ).}
+\yccd{Nhận biết được khái niệm căn bậc hai số học của một số không âm. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay. Nhận biết được số vô tỉ, số thực, tập hợp các số thực.}
+\cherry{Chào \ten! Vườn vuông diện tích $10\,\text{m}^2$. Cạnh dài bao nhiêu mét?}
+\luuy{Mỗi số hữu tỉ viết được dưới dạng số thập phân hữu hạn hoặc số thập phân vô hạn tuần hoàn.}
+\cherry{Còn số thập phân vô hạn không tuần hoàn?}
+\dinhnghia{Số vô tỉ}{Số vô tỉ là số viết được dưới dạng số thập phân vô hạn \textbf{không} tuần hoàn. \\ Tập hợp các số vô tỉ kí hiệu là $\mathbb{I}$. \[\pi=3{,}14159\ldots\]}
+\hinhrieng{\hinhmau{tap-hop}{ten=I; thao=xep; the=π,1/3,-5,0,7/4; dung=π}}
+\lamhinh{Thả số vô tỉ vào vòng I!}{Chuẩn! $\pi$ là số vô tỉ.}{Viết được dạng $\dfrac{a}{b}$ thì là số hữu tỉ.}
+\nhac{1/3}{Phân số là số hữu tỉ mà!}
+\nhac{-5}{Số nguyên viết được thành phân số không?}
+\nhac{0}{Số nguyên viết được thành phân số không?}
+\nhac{7/4}{Phân số là số hữu tỉ mà!}
+\tomtat{Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn, ví dụ $\pi=3{,}14159\ldots$, $\sqrt{2}=1{,}41421\ldots$ Tập hợp các số vô tỉ kí hiệu là $\mathbb{I}$. Số thập phân hữu hạn và số thập phân vô hạn tuần hoàn đều là số hữu tỉ.}
+\begin{thu}{$0{,}(12)$ là số vô tỉ?}
+\dung{Không}{Vô hạn tuần hoàn: số hữu tỉ.}
+\sai{Có}{Nó có chu kì $12$ đấy!}
+\end{thu}
+\begin{thu}{$1{,}010010001\ldots$ (mỗi lần thêm một chữ số $0$) là số…}
+\dung{vô tỉ}{Không có nhóm nào lặp lại mãi.}
+\sai{hữu tỉ}{Có nhóm chữ số nào lặp lại mãi không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ d = ngaunhien(2, 9)
+%@ e = ngaunhien(1, 9)
+%@ f = ngaunhien(1, 9)
+%@ dieukien: ucln(c, d) == 1 && c != d
+Số nào là số vô tỉ?
+\choice{\True $\pi$}{$0{,}({{b}})$ \sai{Vô hạn tuần hoàn thì là số hữu tỉ hay vô tỉ?}}{${{ps(-c, d)}}$ \sai{Phân số thì là số hữu tỉ hay vô tỉ?}}{${{e}}{,}{{f}}$ \sai{Số thập phân hữu hạn viết được thành phân số không?}}
+\loigiai{$\pi=3{,}14159\ldots$ là số thập phân vô hạn không tuần hoàn. Các số còn lại đều là số hữu tỉ.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ dieukien: a != b
+Khẳng định nào đúng về số $0{,}({{a}}{{b}})$?
+\choice{\True Là số hữu tỉ, vì là số thập phân vô hạn tuần hoàn.}{Là số vô tỉ, vì là số thập phân vô hạn. \sai{Số thập phân vô hạn nào cũng là số vô tỉ sao? Số này có chu kì không?}}{Là số vô tỉ, vì có dấu ngoặc. \sai{Dấu ngoặc trong $0{,}({{a}}{{b}})$ dùng để ghi gì?}}{Không là số hữu tỉ, cũng không là số vô tỉ. \sai{Số thập phân vô hạn tuần hoàn biểu diễn số hữu tỉ hay số vô tỉ?}}
+\loigiai{$0{,}({{a}}{{b}})$ là số thập phân vô hạn tuần hoàn (chu kì ${{a}}{{b}}$) nên là số hữu tỉ.}
+\end{ex}
+
+\begin{ex}
+Khẳng định nào sau đây đúng?
+\choice{\True Số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn.}{Số vô tỉ là số viết được dưới dạng số thập phân vô hạn tuần hoàn. \sai{Số thập phân vô hạn tuần hoàn viết được thành phân số không?}}{Tập hợp các số vô tỉ kí hiệu là $\mathbb{Q}$. \sai{$\mathbb{Q}$ là tập hợp số nào?}}{Mọi số thập phân đều là số vô tỉ. \sai{$0{,}5$ có là số vô tỉ không?}}
+\loigiai{Số vô tỉ là số thập phân vô hạn không tuần hoàn; tập hợp các số vô tỉ kí hiệu là $\mathbb{I}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\pi\in\mathbb{I}$}{$0{,}(3)\in\mathbb{I}$}{\True $-\dfrac{2}{7}\in\mathbb{Q}$}{Số thập phân vô hạn nào cũng là số vô tỉ}
+\loigiai{$0{,}(3)=\dfrac{1}{3}$ là số hữu tỉ. Số thập phân vô hạn tuần hoàn là số hữu tỉ, chỉ số thập phân vô hạn không tuần hoàn mới là số vô tỉ.}
+\end{extf}
+
+\begin{exfb}
+%@ f = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ d = ngaunhien(1, 6)
+Cho các số $\pi$; $\;0{,}({{f}})$; $\;-{{b}}{,}{{c}}$; $\;\dfrac{{{d}}}{7}$; $\;1{,}010010001\ldots$ (mỗi lần thêm một chữ số $0$). Có bao nhiêu số vô tỉ?
+\shortans{2}
+\saithuong{1}{Dãy $1{,}010010001\ldots$ có nhóm nào lặp lại mãi không?}
+\saithuong{3}{Phân số và số có chu kì là số hữu tỉ hay vô tỉ?}
+\loigiai{$\pi$ và $1{,}010010001\ldots$ là số thập phân vô hạn không tuần hoàn nên là số vô tỉ. $0{,}({{f}})$, $-{{b}}{,}{{c}}$, $\dfrac{{{d}}}{7}$ là số hữu tỉ.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm căn bậc hai số học}
+\muctieu{Tìm $\sqrt{a}$ của số chính phương; nhớ $\sqrt{a}\ge 0$.}
+\yccd{Nhận biết được khái niệm căn bậc hai số học của một số không âm. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay. Nhận biết được số vô tỉ, số thực, tập hợp các số thực.}
+\hinhrieng{\hinhmau{luy-thua}{co=7; mu=2}}
+\lamhinh{Chạm để bung!}{$7\cdot 7=49$.}{Chạm vào lũy thừa.}
+\cherry{Ngược lại thì sao?}
+\begin{thu}{Số nào bình phương bằng $49$?}
+\dung{$7$ và $-7$}{$7^2=49$, $(-7)^2=49$ cũng được!}
+\sai{Chỉ $7$}{Thử bình phương $-7$ xem!}
+\sai{$24{,}5$}{Bình phương không phải chia đôi! $24{,}5\cdot 24{,}5$ bằng mấy?}
+\end{thu}
+\cherry{Số không âm $7$ là căn bậc hai số học của $49$.}
+\dinhnghia{Căn bậc hai số học}{Căn bậc hai số học của số $a\ge 0$, kí hiệu $\sqrt{a}$, là số $x\ge 0$ sao cho $x^2=a$. \[\sqrt{49}=7\]}
+\luuy{Với $a\ge 0$ thì $\sqrt{a}\ge 0$. \\ Số âm không có căn bậc hai số học.}
+\luuy{$\sqrt{2}=1{,}41421\ldots$ là số thập phân vô hạn không tuần hoàn, nên $\sqrt{2}$ là số vô tỉ.}
+\begin{thu}{$\sqrt{81}=\;?$}
+\dung{$9$}{$9\ge 0$ và $9^2=81$.}
+\sai{$-9$}{Căn bậc hai số học có âm không?}
+\sai{$40{,}5$}{Căn không phải chia đôi! Số nào bình phương lên được $81$?}
+\end{thu}
+\begin{thu}{$\sqrt{0{,}25}=\;?$}
+\dung{$0{,}5$}{$0{,}5^2=0{,}25$.}
+\sai{$0{,}05$}{$0{,}05^2=0{,}0025$ thôi!}
+\end{thu}
+\tomtat{Căn bậc hai số học của số $a$ không âm, kí hiệu $\sqrt{a}$, là số $x$ không âm sao cho $x^2=a$. Ví dụ $\sqrt{49}=7$ vì $7\ge 0$ và $7^2=49$; $\sqrt{0}=0$. Số âm không có căn bậc hai số học.}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 15)
+Tính $\sqrt{{{a*a}}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Căn bậc hai số học âm hay không âm?}
+\loigiai{${{a}}\ge 0$ và ${{a}}^2={{a*a}}$ nên $\sqrt{{{a*a}}}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(5, 6, 7, 8, 9, 11, 12)
+Căn bậc hai số học của ${{a*a}}$ là
+\choice{\True ${{a}}$}{${{-a}}$ \sai{Căn bậc hai số học có âm không?}}{${{a*a/2}}$ \sai{Căn không phải chia đôi! Số nào bình phương lên được ${{a*a}}$?}}{${{2*a}}$ \sai{Thử bình phương số này xem có ra ${{a*a}}$ không.}}
+\loigiai{${{a}}\ge 0$ và ${{a}}^2={{a*a}}$ nên căn bậc hai số học của ${{a*a}}$ là ${{a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 11)
+Tìm số không âm $x$, biết $\sqrt{x}={{a}}$.
+\shortans{{{a*a}}}
+\saithuong{{{2*a}}}{Bình phương là nhân số đó với chính nó, không phải nhân $2$.}
+\saithuong{{{a}}}{$\sqrt{x}$ mới bằng ${{a}}$, còn $x$ thì sao?}
+\loigiai{$\sqrt{x}={{a}}$ nên $x={{a}}^2={{a*a}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\sqrt{0}=0$}{$\sqrt{16}=-4$}{\True Số âm không có căn bậc hai số học}{$\sqrt{16+9}=\sqrt{16}+\sqrt{9}$}
+\loigiai{$\sqrt{16}=4$ vì căn bậc hai số học không âm. $\sqrt{16+9}=\sqrt{25}=5$, còn $\sqrt{16}+\sqrt{9}=4+3=7$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 25)
+Một mảnh đất hình vuông có diện tích ${{a*a}}\text{ m}^2$. Tính chu vi mảnh đất (đơn vị: m).
+\shortans{{{4*a}}}
+\saithuong{{{a}}}{Đó mới là cạnh. Đề hỏi gì?}
+\loigiai{Cạnh mảnh đất là $\sqrt{{{a*a}}}={{a}}$ (m). Chu vi là $4\cdot{{a}}={{4*a}}$ (m).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính căn bậc hai bằng máy tính}
+\muctieu{Bấm máy tính căn bậc hai rồi làm tròn kết quả.}
+\yccd{Nhận biết được khái niệm căn bậc hai số học của một số không âm. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay. Nhận biết được số vô tỉ, số thực, tập hợp các số thực. Thực hiện được ước lượng và làm tròn số căn cứ vào độ chính xác cho trước.}
+\quytac{Bấm máy}{Phím $\sqrt{\square}$, nhập số, bấm $=$. \\ Rồi làm tròn theo yêu cầu.}
+\vidu{Tính $\sqrt{5}$, làm tròn đến hàng phần trăm.}{$\sqrt{5}=2{,}236\ldots\approx 2{,}24$}
+\hinhrieng{\hinhmau{truc-so}{tu=1; den=2; chia=10; thao=chon; dung=1.4; nhan=1.5}}
+\lamhinh{$\sqrt{2}=1{,}414\ldots$, chạm vạch gần nhất!}{Chuẩn! $\sqrt{2}\approx 1{,}4$.}{Mỗi vạch nhỏ là $0{,}1$.}
+\nhac{1,5}{Xem chữ số hàng phần trăm!}
+\nhac{1,3}{$1{,}414\ldots$ lớn hơn $1{,}4$ rồi!}
+\tomtat{Dùng máy tính cầm tay: bấm phím căn bậc hai, nhập số rồi bấm dấu bằng. Kết quả thường là số thập phân vô hạn, ta làm tròn đến hàng (hoặc độ chính xác) cho trước. Ví dụ $\sqrt{5}=2{,}2360679\ldots\approx 2{,}24$.}
+\begin{thu}{Máy tính cho $\sqrt{3}=1{,}7320\ldots$ Làm tròn đến hàng phần trăm.}
+\dung{$1{,}73$}{Chữ số bỏ đi là $2<5$.}
+\sai{$1{,}74$}{Chữ số bỏ đi là mấy?}
+\sai{$1{,}7$}{Hàng phần trăm: giữ hai chữ số sau dấu phẩy.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(2, 6, 7, 8, 10, 11, 13, 14, 15, 17)
+%@ s = sqrt(a)
+Dùng máy tính cầm tay, ta được $\sqrt{{{a}}}={{tron(s - 0.000005, 5)}}\ldots$ Làm tròn $\sqrt{{{a}}}$ đến hàng phần trăm.
+\shortans{{{tron(s, 2)}}}
+\saithuong{{{tron(s, 1)}}}{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}
+\loigiai{Dựa vào chữ số hàng phần nghìn, ta được $\sqrt{{{a}}}\approx{{tron(s, 2)}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20)
+%@ s = sqrt(a)
+Dùng máy tính cầm tay, ta được $\sqrt{{{a}}}={{tron(s - 0.000005, 5)}}\ldots$ Làm tròn $\sqrt{{{a}}}$ đến hàng phần mười.
+\choice{\True ${{tron(s, 1)}}$}{${{tron(s, 2)}}$ \sai{Đề yêu cầu làm tròn đến hàng nào?}}{${{tron(s, 0)}}$ \sai{Còn giữ chữ số hàng phần mười chứ!}}
+\loigiai{Xét chữ số hàng phần trăm, ta được $\sqrt{{{a}}}\approx{{tron(s, 1)}}$.}
+\end{ex}
+
+\begin{exfb}
+Biết $\sqrt{2}=1{,}41421\ldots$ và $\sqrt{3}=1{,}73205\ldots$ Tính $\sqrt{2}+\sqrt{3}$ rồi làm tròn đến hàng phần trăm.
+\shortans{3,15}
+\saithuong{3,14}{Cộng đến hàng phần nghìn chưa? Chữ số đó là mấy?}
+\saithuong{3,1}{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}
+\loigiai{$\sqrt{2}+\sqrt{3}=3{,}14626\ldots$ Chữ số hàng phần nghìn là $6\ge 5$ nên được $3{,}15$.}
+\end{exfb}
+
+\begin{ex}
+%@ S = chon(10, 12, 15, 17, 18, 20, 22)
+%@ s = sqrt(S)
+Một hình vuông có diện tích ${{S}}\text{ cm}^2$. Biết $\sqrt{{{S}}}={{tron(s - 0.000005, 5)}}\ldots$ Cạnh hình vuông làm tròn đến hàng phần trăm là
+\choice{\True ${{tron(s, 2)}}$ cm}{${{S/4}}$ cm \sai{Diện tích hình vuông là cạnh nhân cạnh. Phép nào ngược với bình phương?}}{${{tron(4*s, 2)}}$ cm \sai{Đó là chu vi rồi!}}{${{tron(s, 1)}}$ cm \sai{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}}
+\loigiai{Cạnh hình vuông là $\sqrt{{{S}}}\approx{{tron(s, 2)}}$ (cm).}
+\end{ex}
+
+\begin{extf}
+Biết $\sqrt{2}=1{,}4142\ldots$; $\sqrt{3}=1{,}7320\ldots$; $\sqrt{5}=2{,}2360\ldots$; $\sqrt{10}=3{,}1622\ldots$ Mỗi ý sau đúng hay sai?
+\choiceTF{\True Làm tròn $\sqrt{2}$ đến hàng phần trăm được $1{,}41$}{Làm tròn $\sqrt{5}$ đến hàng phần trăm được $2{,}23$}{\True Làm tròn $\sqrt{10}$ đến hàng phần mười được $3{,}2$}{Làm tròn $\sqrt{3}$ đến hàng phần mười được $1{,}8$}
+\loigiai{$\sqrt{5}=2{,}236\ldots\approx 2{,}24$ (bỏ $6\ge 5$). $\sqrt{3}=1{,}73\ldots\approx 1{,}7$ (bỏ $3<5$). $\sqrt{10}=3{,}16\ldots\approx 3{,}2$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Ước lượng căn bậc hai}
+\muctieu{Kẹp $\sqrt{a}$ giữa hai số nguyên liên tiếp.}
+\yccd{Thực hiện được ước lượng và làm tròn số căn cứ vào độ chính xác cho trước.}
+\cherry{Nhớ vườn $10\,\text{m}^2$ không? Cạnh là $\sqrt{10}$ m.}
+\hinhrieng{\hinhmau{truc-so}{tu=0; den=6; thao=chon; dung=3,4}}
+\lamhinh{Chạm hai số nguyên kẹp $\sqrt{10}$!}{Chuẩn! $9<10<16$.}{Bình phương nào gần $10$ nhất?}
+\nhac{2}{$2^2=4$, còn xa $10$!}
+\nhac{5}{$5^2=25$, lớn quá!}
+\quytac{Kẹp căn}{Với số tự nhiên $m$, ta có \[m^2<a<(m+1)^2\Rightarrow m<\sqrt{a}<m+1\]}
+\tomtat{Để ước lượng $\sqrt{a}$, tìm hai số chính phương liên tiếp kẹp $a$. Nếu $m^2<a<(m+1)^2$ thì $m<\sqrt{a}<m+1$. Ví dụ $9<10<16$ nên $3<\sqrt{10}<4$.}
+\begin{thu}{$\sqrt{20}$ nằm giữa}
+\dung{$4$ và $5$}{$16<20<25$.}
+\sai{$2$ và $3$}{$3^2=9$, còn nhỏ hơn $20$ nhiều!}
+\sai{$10$ và $11$}{Căn không phải chia đôi!}
+\end{thu}
+\begin{thu}{Vườn hình vuông $10\,\text{m}^2$. Cạnh dài khoảng?}
+\dung{Giữa $3$ m và $4$ m}{$9<10<16$ nên $3<\sqrt{10}<4$.}
+\sai{$5$ m}{$5\cdot 5=25$, lớn quá!}
+\sai{Giữa $2$ m và $3$ m}{$3^2=9<10$ rồi!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 9)
+%@ a = m*m + ngaunhien(1, 2*m)
+%@ dieukien: a != 10 && a != 20 && a != 40
+$\sqrt{{{a}}}$ nằm giữa hai số nào?
+\choice{\True ${{m}}$ và ${{m+1}}$}{${{m-1}}$ và ${{m}}$ \sai{Bình phương của số lớn hơn có vượt ${{a}}$ không?}}{${{m+1}}$ và ${{m+2}}$ \sai{Bình phương của số nhỏ hơn đã vượt ${{a}}$ chưa?}}{${{m*m}}$ và ${{(m+1)*(m+1)}}$ \sai{Hai số này kẹp ${{a}}$. Còn kẹp $\sqrt{{{a}}}$ thì sao?}}
+\loigiai{${{m*m}}<{{a}}<{{(m+1)*(m+1)}}$ nên ${{m}}<\sqrt{{{a}}}<{{m+1}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ m = ngaunhien(2, 9)
+%@ a = m*m + ngaunhien(1, 2*m)
+%@ dieukien: a != 10 && a != 20 && a != 40
+Tìm số nguyên $n$ sao cho $n<\sqrt{{{a}}}<n+1$.
+\shortans{{{m}}}
+\saithuong{{{m+1}}}{Bình phương số đó có nhỏ hơn ${{a}}$ không?}
+\saithuong{{{m-1}}}{Còn số nguyên lớn hơn mà bình phương vẫn nhỏ hơn ${{a}}$ không?}
+\loigiai{${{m*m}}<{{a}}<{{(m+1)*(m+1)}}$ nên ${{m}}<\sqrt{{{a}}}<{{m+1}}$, vậy $n={{m}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 5)
+%@ q = p + ngaunhien(2, 5)
+%@ a = p*p + ngaunhien(1, 2*p)
+%@ b = q*q + ngaunhien(1, 2*q)
+Có bao nhiêu số nguyên $x$ thỏa mãn $\sqrt{{{a}}}<x<\sqrt{{{b}}}$?
+\shortans{{{q-p}}}
+\saithuong{{{q-p+1}}}{$\sqrt{{{a}}}$, $\sqrt{{{b}}}$ có phải số nguyên không? Kẹp từng số trước.}
+\saithuong{{{q-p-1}}}{Kẹp lại $\sqrt{{{b}}}$ thì số nguyên lớn nhất nhỏ hơn nó là mấy?}
+\loigiai{${{p}}<\sqrt{{{a}}}<{{p+1}}$ và ${{q}}<\sqrt{{{b}}}<{{q+1}}$. Các số nguyên $x$ là các số từ ${{p+1}}$ đến ${{q}}$ nên có ${{q-p}}$ số.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $3<\sqrt{10}<4$}{\True $\sqrt{50}$ nằm giữa $7$ và $8$}{$\sqrt{30}$ nằm giữa $4$ và $5$}{$\sqrt{99}>10$}
+\loigiai{$49<50<64$ nên $7<\sqrt{50}<8$. $25<30<36$ nên $5<\sqrt{30}<6$. $99<100$ nên $\sqrt{99}<10$.}
+\end{extf}
+
+\begin{ex}
+Một hình vuông có diện tích $40\text{ m}^2$. Độ dài cạnh của nó
+\choice{\True nằm giữa $6$ m và $7$ m}{nằm giữa $20$ m và $21$ m \sai{Cạnh nhân cạnh mới ra diện tích, không phải cạnh nhân $2$.}}{nằm giữa $10$ m và $11$ m \sai{$40$ là diện tích, không phải chu vi.}}{nằm giữa $5$ m và $6$ m \sai{$6^2$ bằng mấy, so với $40$?}}
+\loigiai{Cạnh là $\sqrt{40}$; $36<40<49$ nên $6<\sqrt{40}<7$.}
+\end{ex}
+\end{tram}

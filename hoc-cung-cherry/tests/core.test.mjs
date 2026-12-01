@@ -84,3 +84,10 @@ test('đề tự luận extl: đọc đề và gợi ý, không cho trộn với
   const M = parseBank('\\chude{Trộn}\n\\man{1}{Đề}\n\\begin{extl}\nTính $1+2$.\n\\end{extl}\n\\begin{exfb}\nTính $2+2$. \\shortans{4}\n\\end{exfb}');
   assert.ok(M.errors.some(e => /không trộn/.test(e.msg)));
 });
+
+test('tham số {{~e}}: số âm có ngoặc, số dương để trần', async () => {
+  const { fill } = await import('../lib/params.js');
+  assert.equal(fill('3\\cdot{{~x}}^2', { x: -2 }), '3\\cdot(-2)^2');
+  assert.equal(fill('3\\cdot{{~x}}^2', { x: 2 }), '3\\cdot2^2');
+  assert.equal(fill('{{+x}} và {{x}}', { x: 4 }), '+4 và 4');
+});

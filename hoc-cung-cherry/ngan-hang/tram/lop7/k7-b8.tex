@@ -1,0 +1,262 @@
+% =====================================================================
+% Toán 7 · Bài 8 (KNTT): Góc ở vị trí đặc biệt. Tia phân giác của một góc.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md.
+% Hình: hình mẫu hình học phẳng \hinhmau{hinh-hoc} (01/12/2026). Câu lấy sao tự nói rõ vị trí bằng lời,
+% không phụ thuộc hình.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b8), bỏ "quan sát hình vẽ", thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b8 · phan: hinh-hoc
+% =====================================================================
+\chude{Góc ở vị trí đặc biệt. Tia phân giác của một góc}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra hai góc kề bù}
+\muctieu{Nhận ra hai góc kề bù, dùng tổng $180^\circ$ để tính góc còn lại.}
+\yccd{Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh). Nhận biết được tia phân giác của một góc. Nhận biết được cách vẽ tia phân giác của một góc bằng dụng cụ học tập.}
+\cherry{Chào \ten! Mép giấy thẳng $xy$, kẻ tia $Oz$ với $\widehat{xOz}=60^\circ$.}
+% Hình: xOz = 60°, zOy = 120°, thêm tia Ot (yOt = 50°) làm góc nhiễu. Chưa có kéo xoay tia Oz.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),x(-3,0),y(3,0),z(-1.5,2.598),t(1.928,-2.298); duong=xy; tia=Oz,Ot; goc=xOz:1:60,zOy:0:?,yOt:0,tOx:0; thao=chon; dung=goc:zOy}}
+\lamhinh{Chạm góc có cạnh $Oz$, cạnh kia là tia đối của $Ox$!}{Chuẩn! Đó là góc kề bù với $\widehat{xOz}$.}{Tia đối của $Ox$ là tia nào?}
+\nhac{goc:tOx}{$Oz$, $Ot$ có đối nhau không?}
+\nhac{goc:yOt}{Hai góc này có chung cạnh không?}
+\cherry{Gấp $Oz$ trùng $Oy$ thì nếp gấp tạo với $Oz$ góc mấy độ?}
+\dinhnghia{Hai góc kề bù}{Hai góc có một cạnh chung, hai cạnh còn lại là hai tia đối nhau gọi là hai góc kề bù. \\ Hai góc kề bù có tổng số đo bằng $180^\circ$. Với hai góc kề bù $\widehat{xOz}$, $\widehat{zOy}$ ta có \[\widehat{xOz}+\widehat{zOy}=180^\circ\] Hai góc có tổng số đo bằng $180^\circ$ gọi là hai góc bù nhau.}
+\tomtat{Hai góc có một cạnh chung, hai cạnh còn lại là hai tia đối nhau gọi là hai góc kề bù. Hai góc kề bù có tổng số đo bằng $180^\circ$. Hai góc có tổng số đo bằng $180^\circ$ gọi là hai góc bù nhau; như vậy hai góc kề bù thì bù nhau.}
+\begin{thu}{Hai tia $Ox$, $Oy$ đối nhau, $\widehat{xOz}=60^\circ$. Tính $\widehat{zOy}$.}
+\dung{$120^\circ$}{$\widehat{xOy}$ là góc bẹt nên $\widehat{zOy}=180^\circ-60^\circ=120^\circ$.}
+\sai{$60^\circ$}{Hai góc kề bù có bằng nhau không?}
+\sai{$30^\circ$}{Tổng hai góc kề bù là bao nhiêu độ?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(25, 85)
+%@ dieukien: a != 45
+Hai tia $Ox$, $Oy$ đối nhau, tia $Oz$ không nằm trên đường thẳng $xy$, $\widehat{xOz}={{a}}^\circ$. Tính số đo $\widehat{zOy}$ (đơn vị: độ).
+\shortans{{{180 - a}}}
+\saithuong{{{a}}}{Hai góc kề bù có bằng nhau không?}
+\saithuong{{{90 - a}}}{Tổng hai góc kề bù là $90^\circ$ hay $180^\circ$?}
+\loigiai{$\widehat{xOz}$ và $\widehat{zOy}$ kề bù nên $\widehat{zOy}=180^\circ-{{a}}^\circ={{180 - a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(100, 160)
+%@ dieukien: a != 135
+Hai góc $\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy}={{a}}^\circ$. Số đo $\widehat{yOz}$ là
+\choice{\True ${{180 - a}}^\circ$}{${{a}}^\circ$ \sai{Hai góc kề bù có bằng nhau không?}}{${{a - 90}}^\circ$ \sai{Tổng hai góc kề bù là bao nhiêu độ?}}{${{360 - a}}^\circ$ \sai{Một góc có lớn hơn góc bẹt được không?}}
+\loigiai{$\widehat{xOy}+\widehat{yOz}=180^\circ$ nên $\widehat{yOz}=180^\circ-{{a}}^\circ={{180 - a}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(30, 80)
+Trên đường thẳng $xy$ lấy điểm $O$. Vẽ hai tia $Oz$, $Ot$ cùng nằm ở một phía của $xy$, tia $Ot$ nằm giữa hai tia $Oz$, $Oy$ và $\widehat{xOz}={{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{zOy}={{180 - a}}^\circ$}{\True $\widehat{xOt}$ và $\widehat{tOy}$ là hai góc kề bù}{$\widehat{zOt}$ và $\widehat{tOy}$ là hai góc kề bù}{$\widehat{xOz}$ và $\widehat{tOy}$ là hai góc kề bù}
+\loigiai{$Ox$, $Oy$ đối nhau nên $\widehat{xOz}$, $\widehat{zOy}$ kề bù, suy ra $\widehat{zOy}={{180 - a}}^\circ$; tương tự $\widehat{xOt}$, $\widehat{tOy}$ kề bù. Hai cạnh không chung $Oz$, $Oy$ của $\widehat{zOt}$ và $\widehat{tOy}$ không đối nhau (tổng hai góc bằng $\widehat{zOy}<180^\circ$). $\widehat{xOz}$ và $\widehat{tOy}$ không có cạnh chung.}
+\end{extf}
+
+\begin{exfb}
+%@ h = ngaunhien(10, 40)
+%@ dieukien: h != 30
+Hai góc $\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy}-\widehat{yOz}={{2*h}}^\circ$. Tính số đo $\widehat{xOy}$ (đơn vị: độ).
+\shortans{{{90 + h}}}
+\saithuong{{{90 - h}}}{Góc nào lớn hơn, $\widehat{xOy}$ hay $\widehat{yOz}$?}
+\saithuong{{{180 - 2*h}}}{Tổng hai góc là bao nhiêu? Hiệu là bao nhiêu? Góc lớn bằng $(\text{tổng}+\text{hiệu}):2$.}
+\loigiai{$\widehat{xOy}+\widehat{yOz}=180^\circ$ và $\widehat{xOy}-\widehat{yOz}={{2*h}}^\circ$ nên $\widehat{xOy}=(180^\circ+{{2*h}}^\circ):2={{90 + h}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = chon(2, 3, 4, 5, 9)
+Hai góc $\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy}={{k}}\widehat{yOz}$. Số đo $\widehat{yOz}$ là
+\choice{\True ${{180/(k+1)}}^\circ$}{${{180/k}}^\circ$ \sai{Tổng $180^\circ$ gồm mấy phần bằng $\widehat{yOz}$?}}{${{180*k/(k+1)}}^\circ$ \sai{Đó là góc lớn hay góc nhỏ?}}
+\loigiai{$\widehat{xOy}+\widehat{yOz}={{k}}\widehat{yOz}+\widehat{yOz}={{k+1}}\widehat{yOz}=180^\circ$ nên $\widehat{yOz}=180^\circ:{{k+1}}={{180/(k+1)}}^\circ$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra hai góc đối đỉnh}
+\muctieu{Nhận ra hai góc đối đỉnh, dùng tính chất hai góc đối đỉnh bằng nhau.}
+\yccd{Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh). Nhận biết được tia phân giác của một góc. Nhận biết được cách vẽ tia phân giác của một góc bằng dụng cụ học tập.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),x(-3,0),x'(3,0),y(-1.928,2.298),y'(1.928,-2.298); duong=xx',yy'; goc=xOy:1:50,x'Oy':0,xOy':0,yOx':0; thao=chon; dung=goc:x'Oy'}}
+\lamhinh{Chạm góc có hai cạnh là tia đối của $Ox$, $Oy$!}{Chuẩn! Đó là góc đối đỉnh với $\widehat{xOy}$.}{Tìm tia đối của $Ox$, của $Oy$.}
+\nhac{goc:xOy'}{Kề bù rồi!}
+\nhac{goc:yOx'}{Kề bù rồi!}
+\dinhnghia{Hai góc đối đỉnh}{Hai góc đối đỉnh là hai góc mà mỗi cạnh của góc này là tia đối của một cạnh của góc kia.}
+\tinhchat{Hai góc đối đỉnh}{Hai góc đối đỉnh thì bằng nhau. \[\widehat{xOy}=\widehat{x'Oy'}\]}
+\luuy{Vì sao? $\widehat{xOy}$ và $\widehat{x'Oy'}$ cùng kề bù với $\widehat{yOx'}$ nên $\widehat{xOy}=180^\circ-\widehat{yOx'}=\widehat{x'Oy'}$.}
+\tomtat{Hai góc đối đỉnh là hai góc mà mỗi cạnh của góc này là tia đối của một cạnh của góc kia. Hai đường thẳng cắt nhau tạo thành hai cặp góc đối đỉnh. Hai góc đối đỉnh thì bằng nhau.}
+\begin{thu}{$xx'$ cắt $yy'$ tại $O$. Góc đối đỉnh với $\widehat{xOy'}$?}
+\dung{$\widehat{x'Oy}$}{$Ox'$ đối $Ox$, $Oy$ đối $Oy'$.}
+\sai{$\widehat{x'Oy'}$}{Tia đối của $Oy'$ là tia nào?}
+\sai{$\widehat{xOy}$}{Hai góc này chung cạnh $Ox$ rồi!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hai đường thẳng $mm'$ và $nn'$ cắt nhau tại $O$. Góc đối đỉnh với $\widehat{mOn}$ là
+\choice{\True $\widehat{m'On'}$}{$\widehat{mOn'}$ \sai{Hai góc này có chung cạnh nào không?}}{$\widehat{m'On}$ \sai{Hai góc này có chung cạnh nào không?}}{$\widehat{mOm'}$ \sai{Đây là góc bẹt. Cạnh của nó là tia đối của cạnh nào?}}
+\loigiai{$Om'$ là tia đối của $Om$, $On'$ là tia đối của $On$ nên $\widehat{m'On'}$ đối đỉnh với $\widehat{mOn}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(25, 155)
+%@ dieukien: a != 90
+Hai đường thẳng $ab$ và $cd$ cắt nhau tại $O$, $\widehat{aOc}={{a}}^\circ$. Tính số đo $\widehat{bOd}$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{$\widehat{bOd}$ kề bù hay đối đỉnh với $\widehat{aOc}$?}
+\loigiai{$Ob$ đối $Oa$, $Od$ đối $Oc$ nên $\widehat{bOd}$ và $\widehat{aOc}$ đối đỉnh, do đó $\widehat{bOd}=\widehat{aOc}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(30, 80)
+Hai đường thẳng $mn$ và $pq$ cắt nhau tại $O$, $\widehat{mOp}={{a}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{nOq}={{a}}^\circ$}{\True $\widehat{mOq}={{180 - a}}^\circ$}{$\widehat{nOp}={{a}}^\circ$}{$\widehat{mOp}+\widehat{nOq}=180^\circ$}
+\loigiai{$\widehat{nOq}=\widehat{mOp}={{a}}^\circ$ (đối đỉnh). $\widehat{mOq}$ và $\widehat{nOp}$ đều kề bù với $\widehat{mOp}$ nên cùng bằng ${{180 - a}}^\circ$. $\widehat{mOp}+\widehat{nOq}={{2*a}}^\circ\ne 180^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ h = ngaunhien(25, 80)
+%@ dieukien: h != 60
+Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$, $\widehat{xOy}+\widehat{x'Oy'}={{2*h}}^\circ$. Tính số đo $\widehat{xOy'}$ (đơn vị: độ).
+\shortans{{{180 - h}}}
+\saithuong{{{h}}}{Đó là $\widehat{xOy}$. Góc cần tìm kề bù hay đối đỉnh với nó?}
+\saithuong{{{180 - 2*h}}}{Mỗi góc $\widehat{xOy}$, $\widehat{x'Oy'}$ bằng bao nhiêu?}
+\loigiai{$\widehat{xOy}=\widehat{x'Oy'}$ (đối đỉnh) nên $\widehat{xOy}={{2*h}}^\circ:2={{h}}^\circ$. $\widehat{xOy'}$ kề bù với $\widehat{xOy}$ nên $\widehat{xOy'}=180^\circ-{{h}}^\circ={{180 - h}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(30, 80)
+%@ dieukien: a != 45
+Hai đường thẳng cắt nhau tạo thành bốn góc (không kể góc bẹt). Một góc bằng ${{a}}^\circ$. Ba góc còn lại là
+\choice{\True ${{a}}^\circ$; ${{180 - a}}^\circ$; ${{180 - a}}^\circ$}{${{a}}^\circ$; ${{a}}^\circ$; ${{a}}^\circ$ \sai{Góc kề bù với góc đã cho có bằng nó không?}}{${{180 - a}}^\circ$; ${{180 - a}}^\circ$; ${{180 - a}}^\circ$ \sai{Góc đối đỉnh với góc đã cho bằng bao nhiêu?}}{${{a}}^\circ$; ${{90 - a}}^\circ$; ${{90 - a}}^\circ$ \sai{Tổng hai góc kề bù là bao nhiêu độ?}}
+\loigiai{Góc đối đỉnh với góc đã cho bằng ${{a}}^\circ$. Hai góc còn lại kề bù với nó nên cùng bằng $180^\circ-{{a}}^\circ={{180 - a}}^\circ$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra tia phân giác}
+\muctieu{Kiểm tra tia nằm giữa hai cạnh và chia góc thành hai góc bằng nhau.}
+\yccd{Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh). Nhận biết được tia phân giác của một góc. Nhận biết được cách vẽ tia phân giác của một góc bằng dụng cụ học tập.}
+% Hình: xOy = 80°, Oz phân giác (40°, 40°); tia nhiễu Ot ngoài góc, xOt = 40°. Chưa có kéo lệch tia Oz.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),x(2,0),y(0.347,1.97),z(1.532,1.286),t(1.532,-1.286); tia=Ox,Oy,Oz,Ot; goc=xOz:1:40,zOy:1:40,tOx:1:40; thao=chon; dung=tia:Oz; chon=tia}}
+\lamhinh{Chạm tia phân giác của $\widehat{xOy}$!}{Chuẩn!}{Nằm giữa hai cạnh, chia đôi góc.}
+\nhac{tia:Ot}{$Ot$ có nằm giữa $Ox$, $Oy$ không?}
+\nhac{tia:Ox}{Đó là cạnh của góc!}
+\nhac{tia:Oy}{Đó là cạnh của góc!}
+\dinhnghia{Tia phân giác}{Tia $Oz$ là tia phân giác của $\widehat{xOy}$ nếu $Oz$ nằm giữa $Ox$, $Oy$ và $\widehat{xOz}=\widehat{zOy}$. Khi đó: \[\widehat{xOz}=\widehat{zOy}=\dfrac{1}{2}\widehat{xOy}\]}
+\tomtat{Tia nằm giữa hai cạnh của một góc và tạo với hai cạnh ấy hai góc bằng nhau gọi là tia phân giác của góc đó. Nếu $Oz$ là tia phân giác của $\widehat{xOy}$ thì $\widehat{xOz}=\widehat{zOy}=\dfrac{1}{2}\widehat{xOy}$. Đường thẳng chứa tia phân giác của một góc là đường phân giác của góc đó.}
+\begin{thu}{$Oz$ là tia phân giác của $\widehat{xOy}=70^\circ$. Tính $\widehat{xOz}$.}
+\dung{$35^\circ$}{$70^\circ:2=35^\circ$.}
+\sai{$70^\circ$}{Tia phân giác chia góc thành mấy phần bằng nhau?}
+\sai{$140^\circ$}{$\widehat{xOz}$ lớn hơn hay nhỏ hơn $\widehat{xOy}$?}
+\end{thu}
+\begin{thu}{$Oz$ nằm giữa $Ox$, $Oy$; $\widehat{xOz}=30^\circ$, $\widehat{zOy}=40^\circ$. $Oz$ là tia phân giác?}
+\dung{Không}{$30^\circ\ne 40^\circ$.}
+\sai{Có}{Hai góc có bằng nhau không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 70)
+%@ dieukien: a != 30 && a != 45 && a != 60
+Tia $Oz$ là tia phân giác của $\widehat{xOy}$, $\widehat{xOy}={{2*a}}^\circ$. Số đo $\widehat{xOz}$ là
+\choice{\True ${{a}}^\circ$}{${{2*a}}^\circ$ \sai{Tia phân giác chia góc thành mấy phần bằng nhau?}}{${{180 - 2*a}}^\circ$ \sai{Đó là góc kề bù với $\widehat{xOy}$. Đề hỏi góc nào?}}{${{90 - a}}^\circ$ \sai{Tia phân giác chia đôi góc nào?}}
+\loigiai{$\widehat{xOz}=\dfrac{1}{2}\widehat{xOy}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(15, 85)
+Tia $Oz$ nằm giữa hai tia $Ox$, $Oy$ và $\widehat{xOz}={{a}}^\circ$. Để $Oz$ là tia phân giác của $\widehat{xOy}$ thì $\widehat{xOy}$ bằng bao nhiêu độ?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$\widehat{xOy}$ gồm mấy góc bằng $\widehat{xOz}$?}
+\loigiai{Khi đó $\widehat{zOy}=\widehat{xOz}={{a}}^\circ$, nên $\widehat{xOy}=\widehat{xOz}+\widehat{zOy}={{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Tia $Oz$ là tia phân giác của $\widehat{xOy}$ khi
+\choice{\True $Oz$ nằm giữa $Ox$, $Oy$ và $\widehat{xOz}=\widehat{zOy}$}{$\widehat{xOz}=\widehat{zOy}$ \sai{Tia $Oz$ còn phải nằm ở đâu?}}{$Oz$ nằm giữa $Ox$, $Oy$ \sai{Hai góc tạo thành có cần bằng nhau không?}}{$\widehat{xOz}+\widehat{zOy}=180^\circ$ \sai{Đó là dấu hiệu của hai góc gì?}}
+\loigiai{Tia phân giác phải thỏa cả hai điều: nằm giữa hai cạnh và tạo với hai cạnh hai góc bằng nhau. Chỉ có $\widehat{xOz}=\widehat{zOy}$ thì chưa đủ: tia đối của tia phân giác cũng tạo với $Ox$, $Oy$ hai góc bằng nhau.}
+\end{ex}
+
+\begin{extf}
+%@ b = ngaunhien(20, 50)
+%@ t = ngaunhien(20, 45)
+%@ dieukien: b != t
+Tia $Oz$ nằm giữa hai tia $Ox$, $Oy$; $\widehat{xOy}={{b + 2*t}}^\circ$, $\widehat{xOz}={{b}}^\circ$. Tia $Ot$ là tia phân giác của $\widehat{zOy}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\widehat{zOy}={{2*t}}^\circ$}{\True $\widehat{zOt}={{t}}^\circ$}{$\widehat{xOt}={{b + 2*t}}^\circ$}{Tia $Oz$ là tia phân giác của $\widehat{xOt}$}
+\loigiai{$\widehat{zOy}={{b + 2*t}}^\circ-{{b}}^\circ={{2*t}}^\circ$, nên $\widehat{zOt}=\widehat{tOy}={{t}}^\circ$. $\widehat{xOt}=\widehat{xOz}+\widehat{zOt}={{b}}^\circ+{{t}}^\circ={{b + t}}^\circ$. Vì $\widehat{xOz}={{b}}^\circ\ne{{t}}^\circ=\widehat{zOt}$ nên $Oz$ không là tia phân giác của $\widehat{xOt}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(15, 70)
+%@ dieukien: a != 45 && a != 60
+Hai góc $\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy}={{2*a}}^\circ$. Tia $Ot$ là tia phân giác của $\widehat{yOz}$. Tính số đo $\widehat{yOt}$ (đơn vị: độ).
+\shortans{{{90 - a}}}
+\saithuong{{{180 - 2*a}}}{Đó là $\widehat{yOz}$. Còn bước nào nữa?}
+\saithuong{{{a}}}{Tia $Ot$ chia đôi góc nào?}
+\loigiai{$\widehat{yOz}=180^\circ-{{2*a}}^\circ={{180 - 2*a}}^\circ$ (kề bù). $Ot$ là tia phân giác của $\widehat{yOz}$ nên $\widehat{yOt}={{180 - 2*a}}^\circ:2={{90 - a}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Vẽ tia phân giác}
+\muctieu{Sắp đúng các bước vẽ tia phân giác bằng thước đo góc hoặc gấp giấy.}
+\yccd{Nhận biết được các góc ở vị trí đặc biệt (hai góc kề bù, hai góc đối đỉnh). Nhận biết được tia phân giác của một góc. Nhận biết được cách vẽ tia phân giác của một góc bằng dụng cụ học tập.}
+% Hình tĩnh: xOy = 64°, vẽ Oz với xOz = 32°. Chưa có thước đo góc, chưa có gấp giấy.
+\cherry{Đo, chia đôi, rồi vẽ.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),x(2,0),y(0.877,1.798),z(1.696,1.06); tia=Ox,Oy,Oz; goc=xOz:1:32,zOy:1:32}}
+\quytac{Dùng thước đo góc}{1) Đo $\widehat{xOy}$. \\ 2) Chia đôi số đo. \\ 3) Vẽ tia $Oz$ nằm giữa $Ox$, $Oy$ sao cho $\widehat{xOz}$ bằng nửa số đo đó.}
+\quytac{Gấp giấy}{Gấp sao cho cạnh $Ox$ trùng cạnh $Oy$. \\ Nếp gấp là tia phân giác của $\widehat{xOy}$.}
+\tomtat{Vẽ tia phân giác của $\widehat{xOy}$ bằng thước đo góc: đo $\widehat{xOy}$, tính nửa số đo, rồi vẽ tia $Oz$ nằm giữa $Ox$, $Oy$ sao cho $\widehat{xOz}$ bằng nửa số đo đó. Bằng cách gấp giấy: vẽ $\widehat{xOy}$ trên giấy, gấp sao cho cạnh $Ox$ trùng cạnh $Oy$; nếp gấp là tia phân giác của $\widehat{xOy}$.}
+\begin{thu}{$\widehat{xOy}=110^\circ$. Vẽ tia $Oz$ với $\widehat{xOz}$ bằng bao nhiêu?}
+\dung{$55^\circ$}{$110^\circ:2=55^\circ$.}
+\sai{$110^\circ$}{Tia phân giác chia đôi góc!}
+\sai{$70^\circ$}{Lấy nửa số đo $\widehat{xOy}$ nhé!}
+\end{thu}
+\cherry{Nhớ tờ giấy gấp không? Giải nào!}
+\begin{thu}{Mép thẳng $xy$, $\widehat{xOz}=60^\circ$. Gấp cho $Oz$ trùng $Oy$, nếp gấp $Om$. $\widehat{zOm}=\;?$}
+\dung{$60^\circ$}{$\widehat{zOy}=180^\circ-60^\circ=120^\circ$; nếp gấp $Om$ là tia phân giác của $\widehat{zOy}$ nên $\widehat{zOm}=120^\circ:2=60^\circ$.}
+\sai{$30^\circ$}{Đó là nửa $\widehat{xOz}$. Nếp gấp chia đôi góc nào?}
+\sai{$120^\circ$}{Đó là cả $\widehat{zOy}$. Gấp đôi thì sao?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 80)
+%@ dieukien: a != 45 && a != 60
+Vẽ tia phân giác $Oz$ của $\widehat{xOy}={{2*a}}^\circ$ bằng thước đo góc. Ta vẽ tia $Oz$ nằm giữa $Ox$, $Oy$ sao cho
+\choice{\True $\widehat{xOz}={{a}}^\circ$}{$\widehat{xOz}={{2*a}}^\circ$ \sai{Khi đó $Oz$ trùng tia nào?}}{$\widehat{xOz}={{180 - 2*a}}^\circ$ \sai{Tia phân giác chia đôi góc nào?}}
+\loigiai{Nửa số đo của $\widehat{xOy}$ là ${{2*a}}^\circ:2={{a}}^\circ$, nên vẽ $Oz$ với $\widehat{xOz}={{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(15, 85)
+Để vẽ tia phân giác của $\widehat{mOn}={{2*a}}^\circ$, ta vẽ tia $Ot$ nằm giữa $Om$, $On$ sao cho $\widehat{mOt}$ bằng bao nhiêu độ?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Tia phân giác chia góc thành mấy phần bằng nhau?}
+\loigiai{$\widehat{mOt}=\dfrac{1}{2}\widehat{mOn}={{2*a}}^\circ:2={{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(20, 80)
+Bạn Mai vẽ tia phân giác của $\widehat{xOy}$ bằng thước đo góc. Các bước (chưa theo thứ tự): \\ (1) Vẽ tia $Oz$ nằm giữa $Ox$, $Oy$ sao cho $\widehat{xOz}={{a}}^\circ$. \\ (2) Đo được $\widehat{xOy}={{2*a}}^\circ$. \\ (3) Tính ${{2*a}}^\circ:2={{a}}^\circ$. \\ Thứ tự đúng là
+\choice{\True (2), (3), (1)}{(1), (2), (3) \sai{Chưa đo thì sao biết vẽ góc bao nhiêu độ?}}{(3), (2), (1) \sai{Chưa đo thì lấy số nào để chia đôi?}}{(2), (1), (3) \sai{Chưa chia đôi thì sao biết vạch ở đâu?}}
+\loigiai{Đo góc (2), chia đôi số đo (3), rồi vẽ tia $Oz$ với $\widehat{xOz}={{a}}^\circ$ (1).}
+\end{ex}
+
+\begin{ex}
+Vẽ tia phân giác của $\widehat{xOy}$ bằng cách gấp giấy. Các bước (chưa theo thứ tự): \\ (1) Vẽ $\widehat{xOy}$ trên một tờ giấy. \\ (2) Mở tờ giấy ra, vẽ tia $Oz$ theo nếp gấp. \\ (3) Gấp tờ giấy sao cho cạnh $Ox$ trùng cạnh $Oy$. \\ Thứ tự đúng là
+\choice{\True (1), (3), (2)}{(1), (2), (3) \sai{Chưa gấp thì đã có nếp gấp chưa?}}{(3), (1), (2) \sai{Chưa vẽ góc thì gấp theo cạnh nào?}}
+\loigiai{Vẽ góc (1), gấp cho $Ox$ trùng $Oy$ (3), rồi vẽ tia theo nếp gấp (2).}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(20, 80)
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True Một góc (khác góc bẹt) chỉ có một tia phân giác}{Tia phân giác của $\widehat{xOy}$ có thể nằm ngoài góc $\widehat{xOy}$}{\True Tia phân giác $Oz$ của $\widehat{xOy}={{2*a}}^\circ$ cho $\widehat{zOy}={{a}}^\circ$}{Muốn vẽ tia phân giác của $\widehat{xOy}={{2*a}}^\circ$, ta vẽ tia $Oz$ với $\widehat{xOz}={{2*a}}^\circ$}
+\loigiai{Tia phân giác luôn nằm giữa hai cạnh, và chỉ có một tia như thế. Với $\widehat{xOy}={{2*a}}^\circ$ thì $\widehat{xOz}=\widehat{zOy}={{a}}^\circ$; vẽ $\widehat{xOz}={{2*a}}^\circ$ thì $Oz$ trùng $Oy$.}
+\end{extf}
+\end{tram}

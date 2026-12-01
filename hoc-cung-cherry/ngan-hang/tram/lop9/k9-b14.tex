@@ -1,0 +1,251 @@
+% =====================================================================
+% Toán 9 · Bài 14 (KNTT): Cung và dây của một đường tròn.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{hinh-hoc} đường tròn tron=O,3 (O gốc tọa độ), điểm trên đường tròn: (±3,0), (±1.8,±2.4),
+%       (1.5,2.5981) (góc AOB = 60° với A(3,0)). Trạm 1: chạm đường kính; trạm 2: chạm dây dài nhất;
+%       trạm 3: chạm góc ở tâm; trạm 4: hình xem góc ở tâm 60°.
+% Cung rời (01/12/2026): không vẽ tron=, cung nhỏ nét liền cung=O,A,B, cung lớn nét đứt cung=O,A,B,lon,dut; điểm M, N trên
+%       hai cung để chạm (hình chưa cho chạm cung). Trạm 1: chạm hai mút; trạm 4: chạm điểm trên cung lớn.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện nói bằng lời.
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới.
+% Mã bài: k9-b14 · phan: hinh-hoc
+% =====================================================================
+\chude{Cung và dây của một đường tròn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra cung, dây, đường kính}
+\muctieu{Chỉ ra dây, đường kính và cung trên hình.}
+\yccd{So sánh được độ dài của đường kính và dây. Nhận biết được góc ở tâm, góc nội tiếp. Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.}
+\cherry{Chào \ten! Kim phút chạy từ số $12$ đến số $2$.}
+% Hình chỉ xem: mặt đồng hồ tâm O, A ở số 12, B ở số 2 (quay 60° theo chiều kim đồng hồ: B = (3 sin 60°; 3 cos 60°)).
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(0,3),B(2.5981,1.5); tron=O,3; doan=OA,OB; goc=AOB:1}}
+\begin{thu}{Đầu kim phút đi trên đường nào?}
+\dung{Đường tròn tâm $O$}{Đầu kim luôn cách $O$ một khoảng bằng độ dài kim.}
+\sai{Đoạn thẳng $AB$}{Đầu kim có đi thẳng không?}
+\end{thu}
+\cherry{Đầu kim vạch nên cung bao nhiêu độ?}
+\dinhnghia{Dây, đường kính, cung}{Đoạn thẳng nối hai điểm phân biệt của đường tròn gọi là một dây (dây cung). Dây đi qua tâm gọi là đường kính. \\ Hai điểm phân biệt $A$, $B$ của đường tròn chia đường tròn thành hai phần, mỗi phần gọi là một cung, kí hiệu $\overset{\frown}{AB}$; $A$, $B$ là hai mút của cung.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-3,0),B(3,0),C(1.8,2.4),D(-1.8,2.4); tron=O,3; doan=AB,CD,OC; thao=chon; dung=AB; chon=doan}}
+\lamhinh{Chạm đường kính!}{Chuẩn! $AB$ là dây đi qua tâm.}{Dây đi qua tâm $O$.}
+\nhac{CD}{$CD$ là dây, nhưng không đi qua tâm!}
+\nhac{OC}{$OC$ là bán kính!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-2.5981,1.5),B(2.5981,1.5),M(0,3),N(0,-3); cung=O,A,B; cung=O,A,B,lon,dut; doan=AB; thao=chon; dung=A,B; chon=diem}}
+\lamhinh{Chạm hai mút của cung!}{Chuẩn! $A$, $B$ chia đường tròn thành hai cung.}{Mút là hai đầu của cung.}
+\nhac{M}{$M$ nằm giữa cung, chưa phải đầu mút!}
+\nhac{N}{$N$ nằm giữa cung kia!}
+\nhac{O}{$O$ là tâm!}
+\begin{thu}{Đường kính có phải là một dây không?}
+\dung{Có}{Nó nối hai điểm của đường tròn.}
+\sai{Không}{Hai đầu đường kính nằm ở đâu?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Cho đường tròn $(O)$ và ba điểm $A$, $B$, $C$ nằm trên đường tròn, đoạn $AB$ đi qua $O$, đoạn $AC$ không đi qua $O$. Đoạn thẳng nào là đường kính?
+\choice{\True $AB$}{$AC$ \sai{$AC$ có đi qua tâm không?}}{$OA$ \sai{$OA$ nối tâm với một điểm của đường tròn. Đó là gì?}}
+\loigiai{$AB$ là dây đi qua tâm $O$ nên $AB$ là đường kính.}
+\end{ex}
+
+\begin{ex}
+%@ r = ngaunhien(2, 12)
+Đường tròn $(O;\,{{r}}\text{ cm})$ có dây $AB$ đi qua tâm $O$. Độ dài $AB$ là
+\choice{\True ${{2*r}}$ cm}{${{r}}$ cm \sai{$AB$ gồm mấy bán kính?}}{${{4*r}}$ cm \sai{$OA$, $OB$ mỗi đoạn dài bao nhiêu?}}
+\loigiai{$AB$ là đường kính nên $AB=OA+OB=2\cdot{{r}}={{2*r}}$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 15)
+Một đường tròn có đường kính dài ${{2*r}}$ cm. Bán kính của đường tròn dài bao nhiêu xăng-ti-mét?
+\shortans{{{r}}}
+\saithuong{{{4*r}}}{Bán kính dài hơn hay ngắn hơn đường kính?}
+\loigiai{Bán kính bằng nửa đường kính, tức ${{2*r}}:2={{r}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ r = ngaunhien(2, 12)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$ và dây $AB$ dài ${{r}}$ cm. Tam giác $OAB$ là
+\choice{\True tam giác đều}{tam giác vuông cân tại $O$ \sai{Ba cạnh $OA$, $OB$, $AB$ dài bao nhiêu?}}{tam giác có một góc tù \sai{Ba cạnh $OA$, $OB$, $AB$ dài bao nhiêu?}}
+\loigiai{$OA=OB={{r}}$ cm (bán kính) và $AB={{r}}$ cm nên tam giác $OAB$ có ba cạnh bằng nhau: tam giác đều.}
+\end{ex}
+
+\begin{extf}
+Cho đường tròn $(O)$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Mỗi đường kính là một dây.}{Mỗi dây là một đường kính.}{\True Hai điểm phân biệt của đường tròn chia nó thành hai cung.}{Bán kính $OA$ là một dây.}
+\loigiai{Đường kính là dây đi qua tâm; dây không đi qua tâm thì không phải đường kính. Hai điểm phân biệt chia đường tròn thành hai cung. $OA$ có một đầu là tâm $O$, không nằm trên đường tròn, nên không phải dây.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{So sánh đường kính và dây}
+\muctieu{Biết đường kính là dây lớn nhất: mọi dây đều không dài hơn $2R$.}
+\yccd{So sánh được độ dài của đường kính và dây. Nhận biết được góc ở tâm, góc nội tiếp. Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-3,0),B(3,0),C(1.8,2.4),D(-1.8,2.4),E(-1.8,-2.4); tron=O,3; doan=AB,CD,CB,DE; thao=chon; dung=AB; chon=doan}}
+\lamhinh{Chạm dây dài nhất!}{Chuẩn! Đường kính là dây lớn nhất.}{Dây đi qua tâm.}
+\nhac{CD}{$CD$ không qua tâm: ngắn hơn đường kính!}
+\nhac{CB}{$CB$ không qua tâm: ngắn hơn đường kính!}
+\nhac{DE}{$DE$ không qua tâm: ngắn hơn đường kính!}
+\dinhly{So sánh đường kính và dây}{Trong một đường tròn, đường kính là dây lớn nhất. Nghĩa là mọi dây $AB$ của đường tròn $(O;R)$ đều có \[AB\le 2R,\] dấu bằng xảy ra khi và chỉ khi $AB$ là đường kính.}
+\cherry{Vì sao? $AB$ không qua tâm: tam giác $OAB$ có $AB<OA+OB=2R$.}
+\begin{thu}{$(O;5\text{ cm})$. Có dây dài $11$ cm không?}
+\dung{Không}{Dây dài nhất là đường kính $10$ cm.}
+\sai{Có}{Đường kính dài bao nhiêu?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ r = ngaunhien(4, 9)
+Đường tròn $(O;\,{{r}}\text{ cm})$ có thể có dây dài
+\choice{\True ${{2*r-1}}$ cm}{${{2*r+1}}$ cm \sai{Dây dài nhất của đường tròn dài bao nhiêu?}}{${{2*r+3}}$ cm \sai{So sánh với đường kính.}}{${{3*r}}$ cm \sai{So sánh với đường kính.}}
+\loigiai{Mọi dây dài không quá đường kính ${{2*r}}$ cm. Chỉ ${{2*r-1}}\le{{2*r}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 15)
+Dây dài nhất của đường tròn $(O;\,{{r}}\text{ cm})$ dài bao nhiêu xăng-ti-mét?
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Dây dài nhất là đoạn nào? Nó gồm mấy bán kính?}
+\loigiai{Dây dài nhất là đường kính, dài $2\cdot{{r}}={{2*r}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Cho dây $AB$ không đi qua tâm của đường tròn $(O;R)$. Vì sao $AB<2R$?
+\choice{\True Trong tam giác $OAB$ có $AB<OA+OB=2R$}{Vì $AB$ là đường kính \sai{Đề cho $AB$ có đi qua tâm không?}}{Vì $OA=OB$ \sai{Từ $OA=OB$ đã suy ra được $AB<2R$ chưa? Cần bất đẳng thức nào?}}{Vì $AB<R$ \sai{Dây có luôn ngắn hơn bán kính không?}}
+\loigiai{$O$, $A$, $B$ không thẳng hàng nên theo bất đẳng thức tam giác thì $AB<OA+OB=R+R=2R$.}
+\end{ex}
+
+\begin{extf}
+%@ r = ngaunhien(3, 10)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Có dây dài ${{2*r}}$ cm.}{Có dây dài ${{2*r+1}}$ cm.}{\True Dây dài ${{2*r}}$ cm đi qua tâm $O$.}{Mọi dây đều dài ${{r}}$ cm.}
+\loigiai{Đường kính dài ${{2*r}}$ cm là dây lớn nhất, và chỉ đường kính mới dài đúng ${{2*r}}$ cm. Không có dây dài hơn ${{2*r}}$ cm. Các dây có thể dài ngắn khác nhau.}
+\end{extf}
+
+\begin{ex}
+%@ r = ngaunhien(3, 12)
+Cho đường tròn $(O;\,{{r}}\text{ cm})$, dây $AB$ đi qua $O$, dây $CD$ không đi qua $O$. Khẳng định nào đúng?
+\choice{\True $CD<AB$}{$CD=AB$ \sai{Chỉ dây nào mới dài bằng đường kính?}}{$CD>AB$ \sai{$AB$ là dây gì? Có dây nào dài hơn nó không?}}{Không so sánh được \sai{$AB$ là dây đặc biệt nào?}}
+\loigiai{$AB$ là đường kính, dài ${{2*r}}$ cm; $CD$ không đi qua tâm nên $CD<{{2*r}}$ cm $=AB$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra góc ở tâm}
+\muctieu{Chỉ ra góc ở tâm và cung bị chắn.}
+\yccd{So sánh được độ dài của đường kính và dây. Nhận biết được góc ở tâm, góc nội tiếp. Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.}
+\dinhnghia{Góc ở tâm}{Góc có đỉnh trùng với tâm đường tròn gọi là góc ở tâm. \\ Nếu $0^\circ<\widehat{AOB}<180^\circ$ thì cung nằm bên trong góc là cung nhỏ, cung còn lại là cung lớn; góc $AOB$ chắn cung nhỏ $AB$. Nếu $\widehat{AOB}=180^\circ$ thì mỗi cung là một nửa đường tròn.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(-1.8,2.4),C(-1.8,-2.4); tron=O,3; doan=OA,OB,CA,CB; goc=AOB:0,ACB:0,OBC:0; thao=chon; dung=goc:AOB; chon=goc}}
+\lamhinh{Chạm góc ở tâm!}{Chuẩn! Đỉnh $O$ là tâm.}{Đỉnh trùng với tâm $O$.}
+\nhac{goc:ACB}{Đỉnh $C$ nằm trên đường tròn, không phải tâm!}
+\nhac{goc:OBC}{Đỉnh $B$ không phải tâm!}
+\cherry{Cung nằm bên trong góc $AOB$ là cung bị chắn.}
+\begin{thu}{Hai cạnh của góc ở tâm $AOB$ chứa gì?}
+\dung{Hai bán kính $OA$, $OB$}{Đỉnh $O$ là tâm, $A$, $B$ trên đường tròn.}
+\sai{Hai dây}{Dây nối hai điểm của đường tròn; $O$ có nằm trên đường tròn không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Cho ba điểm $A$, $B$, $C$ nằm trên đường tròn $(O)$. Góc nào là góc ở tâm?
+\choice{\True $\widehat{AOC}$}{$\widehat{ABC}$ \sai{Đỉnh $B$ có phải là tâm không?}}{$\widehat{OAB}$ \sai{Đỉnh của góc này là điểm nào?}}{$\widehat{OCB}$ \sai{Đỉnh của góc này là điểm nào?}}
+\loigiai{Góc ở tâm có đỉnh là tâm $O$, đó là $\widehat{AOC}$.}
+\end{ex}
+
+\begin{ex}
+%@ g = ngaunhien(20, 170)
+Cho đường tròn $(O)$ và góc ở tâm $\widehat{AOB}={{g}}^\circ$. Góc $AOB$ chắn
+\choice{\True cung nhỏ $AB$}{cung lớn $AB$ \sai{Cung nào nằm bên trong góc $AOB$?}}{nửa đường tròn \sai{Góc ở tâm bằng bao nhiêu thì chắn nửa đường tròn?}}
+\loigiai{$0^\circ<{{g}}^\circ<180^\circ$ nên cung nằm bên trong góc là cung nhỏ $AB$, tức góc $AOB$ chắn cung nhỏ $AB$.}
+\end{ex}
+
+\begin{exfb}
+%@ r = ngaunhien(2, 15)
+Hai điểm $A$, $B$ nằm trên đường tròn $(O;\,{{r}}\text{ cm})$ sao cho góc ở tâm $\widehat{AOB}=60^\circ$. Tính độ dài dây $AB$ (đơn vị cm).
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{$AB$ có đi qua tâm không? Xét tam giác $OAB$.}
+\loigiai{Tam giác $OAB$ cân tại $O$ ($OA=OB={{r}}$ cm) có $\widehat{AOB}=60^\circ$ nên là tam giác đều, do đó $AB={{r}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ x = ngaunhien(15, 80)
+%@ dieukien: x != 45 && x != 60
+Hai điểm $A$, $B$ nằm trên đường tròn $(O)$ sao cho $\widehat{OAB}={{x}}^\circ$. Tính góc ở tâm $\widehat{AOB}$ (đơn vị độ).
+\shortans{{{180-2*x}}}
+\saithuong{{{180-x}}}{Tam giác $OAB$ có hai cạnh nào bằng nhau? Vậy có hai góc nào bằng nhau?}
+\saithuong{{{2*x}}}{Tổng ba góc của tam giác $OAB$ là bao nhiêu?}
+\loigiai{$OA=OB$ nên tam giác $OAB$ cân tại $O$, do đó $\widehat{OBA}=\widehat{OAB}={{x}}^\circ$. Vậy $\widehat{AOB}=180^\circ-2\cdot{{x}}^\circ={{180-2*x}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ g = ngaunhien(20, 170)
+Cho đường tròn $(O)$, hai điểm $A$, $B$ trên đường tròn với $\widehat{AOB}={{g}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Góc $AOB$ là góc ở tâm.}{Góc ở tâm có đỉnh nằm trên đường tròn.}{\True Hai cạnh của góc $AOB$ chứa hai bán kính $OA$, $OB$.}{Góc $AOB$ chắn cung lớn $AB$.}
+\loigiai{Góc ở tâm có đỉnh là tâm $O$, hai cạnh chứa hai bán kính. Vì $0^\circ<{{g}}^\circ<180^\circ$ nên góc $AOB$ chắn cung nhỏ $AB$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính số đo cung}
+\muctieu{Tính số đo cung nhỏ, cung lớn từ góc ở tâm.}
+\yccd{So sánh được độ dài của đường kính và dây. Nhận biết được góc ở tâm, góc nội tiếp. Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(3,0),B(1.5,2.5981),M(2.5981,1.5),N(-2.5981,-1.5); cung=O,A,B; cung=O,A,B,lon,dut; doan=OA,OB; goc=AOB:1:60; thao=chon; dung=N; chon=diem}}
+\lamhinh{Chạm điểm trên cung lớn $AB$!}{Chuẩn! Cung lớn nằm ngoài góc $AOB$.}{Cung nhỏ nằm trong góc ở tâm.}
+\nhac{M}{$M$ nằm trong góc $AOB$ nên thuộc cung nhỏ!}
+\cherry{Cung nhỏ $AB$ bằng góc ở tâm!}
+\dinhnghia{Số đo cung}{Số đo của cung nhỏ bằng số đo của góc ở tâm chắn cung đó. \\ Số đo của cung lớn bằng $360^\circ$ trừ số đo của cung nhỏ có chung hai mút. \\ Số đo của nửa đường tròn bằng $180^\circ$. \\ Số đo cung $AB$ kí hiệu là $\text{sđ}\,\overset{\frown}{AB}$.}
+\begin{thu}{$\widehat{AOB}=60^\circ$. Cung nhỏ $AB$?}
+\dung{$60^\circ$}{Bằng góc ở tâm chắn nó.}
+\sai{$120^\circ$}{Cung nhỏ bằng góc ở tâm, không nhân đôi!}
+\sai{$300^\circ$}{Đó là cung lớn!}
+\end{thu}
+\begin{thu}{Còn cung lớn $AB$?}
+\dung{$300^\circ$}{$360^\circ-60^\circ$.}
+\sai{$120^\circ$}{Cả đường tròn là $360^\circ$!}
+\sai{$180^\circ$}{Đó là nửa đường tròn!}
+\end{thu}
+\cherry{Nhớ kim phút ở trạm đầu không?}
+\begin{thu}{Kim phút chạy từ số $12$ đến số $2$. Cung nhỏ đầu kim vạch nên?}
+\dung{$60^\circ$}{Mỗi khoảng số là $360^\circ:12=30^\circ$; hai khoảng là $60^\circ$.}
+\sai{$2^\circ$}{Mỗi khoảng số là $360^\circ:12$!}
+\sai{$300^\circ$}{Đó là cung lớn!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ g = ngaunhien(20, 170)
+%@ dieukien: g != 90
+Góc ở tâm $\widehat{AOB}={{g}}^\circ$. Tính số đo cung lớn $AB$ (đơn vị độ).
+\shortans{{{360-g}}}
+\saithuong{{{g}}}{Đó là cung nhỏ. Cả đường tròn bao nhiêu độ?}
+\saithuong{{{180-g}}}{Cả đường tròn là $180^\circ$ hay $360^\circ$?}
+\loigiai{Cung nhỏ $AB$ có số đo ${{g}}^\circ$, nên cung lớn $AB$ có số đo $360^\circ-{{g}}^\circ={{360-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ g = ngaunhien(20, 170)
+%@ dieukien: g != 90 && g != 120 && g != 60
+Cung nhỏ $AB$ của đường tròn $(O)$ có số đo ${{g}}^\circ$. Góc ở tâm $AOB$ bằng
+\choice{\True ${{g}}^\circ$}{${{360-g}}^\circ$ \sai{Góc ở tâm $AOB$ chắn cung nhỏ hay cung lớn?}}{${{2*g}}^\circ$ \sai{Góc ở tâm có bằng hai lần cung bị chắn không?}}{${{180-g}}^\circ$ \sai{Góc ở tâm và cung nhỏ nó chắn có quan hệ thế nào?}}
+\loigiai{Số đo cung nhỏ bằng góc ở tâm chắn cung đó, bằng $\widehat{AOB}={{g}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = chon(5, 10, 15, 20, 25, 35, 40, 45, 50)
+Mặt đồng hồ là một đường tròn tâm $O$ (trục kim). Trong ${{m}}$ phút, đầu kim phút vạch nên một cung có số đo bao nhiêu độ?
+\shortans{{{6*m}}}
+\saithuong{{{m}}}{Kim phút quay một vòng ($360^\circ$) hết bao nhiêu phút?}\loigiai{Kim phút quay $360^\circ$ trong $60$ phút, mỗi phút $6^\circ$. Trong ${{m}}$ phút quay được $6\cdot{{m}}={{6*m}}$ (độ).}
+\end{exfb}
+
+\begin{ex}
+Hai bán kính $OA$, $OB$ của đường tròn $(O)$ vuông góc với nhau. Số đo cung lớn $AB$ là
+\choice{\True $270^\circ$}{$90^\circ$ \sai{Đó là cung nhỏ hay cung lớn?}}{$180^\circ$ \sai{Nửa đường tròn ứng với góc ở tâm bao nhiêu độ?}}{$360^\circ$ \sai{Đó là cả đường tròn.}}
+\loigiai{Cung nhỏ $AB$ bằng $\widehat{AOB}=90^\circ$, cung lớn bằng $360^\circ-90^\circ=270^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ g = ngaunhien(20, 170)
+%@ dieukien: g != 90
+Cho đường tròn $(O)$ với góc ở tâm $\widehat{AOB}={{g}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\text{sđ}$ cung nhỏ $AB={{g}}^\circ$}{$\text{sđ}$ cung lớn $AB={{180+g}}^\circ$}{\True $\text{sđ}$ cung lớn $AB={{360-g}}^\circ$}{Tổng số đo cung nhỏ và cung lớn $AB$ là $180^\circ$}
+\loigiai{Cung nhỏ bằng góc ở tâm, là ${{g}}^\circ$. Cung lớn là $360^\circ-{{g}}^\circ={{360-g}}^\circ$. Hai cung có chung hai mút ghép thành cả đường tròn: tổng $360^\circ$.}
+\end{extf}
+\end{tram}

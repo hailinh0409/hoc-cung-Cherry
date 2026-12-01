@@ -44,7 +44,9 @@ function builtInLesson(t){
 function showsChat(t,version){
   return Boolean(t?.chatValid&&t.chat&&(GV()?version!=='old':BAI_CHAT_KHOI.includes(Number(t.khoi))));
 }
-function hasTheory(t){return showsChat(t)||Boolean(t?.lesson?.parts.length||t?.theory?.length||builtInLesson(t))}
+// Bài có trạm: tóm tắt gom từ các trạm (thầy chốt 30/11/2026), không dùng khối lythuyet riêng
+function tramSummary(t){if(!t?.trams?.length)return null;return {modau:null,ketbai:null,summary:true,parts:t.trams.map(tr=>({title:tr.name,goal:tr.goal,fig:tr.chat?.parts?.[0]?.fig||null,screens:(tr.chat?.parts||[]).flatMap(p=>p.screens)}))}}
+function hasTheory(t){return showsChat(t)||Boolean(t?.trams?.length)||Boolean(t?.lesson?.parts.length||t?.theory?.length||builtInLesson(t))}
 function renderChatInApp(root,t,options={}){
   const renderTikz=code=>{
     const hash=typeof FIGS==='object'&&FIGS[code];
@@ -66,14 +68,14 @@ const thDone=t=>!!(t&&P&&P.thd&&P.thd[t.id]);
 function markThDone(t){if(!t||!P||GV())return;P.thd=P.thd||{};if(P.thd[t.id])return;P.thd[t.id]=vnDay();save();syncMine()}
 // Biểu tượng riêng cho từng bài: kí hiệu Toán theo nội dung bài, màu theo phân môn
 const LGLYPH=[[/số hữu tỉ/,'ℚ'],[/số thực/,'ℝ'],[/số nguyên/,'ℤ'],[/chuyển vế/,'⇄'],[/thập phân vô hạn/,'0,(3)'],[/vô tỉ/,'√2'],[/căn bậc ba/,'∛'],[/căn/,'√'],
-  [/lôgarit/,'log'],[/hàm số mũ|số mũ thực/,'aˣ'],[/luỹ thừa|lũy thừa/,'xⁿ'],[/thứ tự thực hiện/,'( )'],[/thứ tự/,'<'],[/tập hợp/,'{ }'],[/cách ghi số/,'123'],
+  [/lôgarit/,'log'],[/hàm số mũ|số mũ thực/,'aˣ'],[/lũy thừa|lũy thừa/,'xⁿ'],[/thứ tự thực hiện/,'( )'],[/thứ tự/,'<'],[/tập hợp/,'{ }'],[/cách ghi số/,'123'],
   [/làm tròn|ước lượng|số gần đúng/,'≈'],[/số thập phân/,'0,5'],[/phân số/,'a/b'],[/tỉ lệ thức/,'a:b'],[/dãy tỉ số/,'=…='],[/tỉ lệ thuận/,'↗'],[/tỉ lệ nghịch/,'↘'],
   [/tỉ số|phần trăm/,'%'],[/hằng đẳng thức/,'(a+b)²'],[/phân tích đa thức/,'A·B'],[/phân thức/,'A/B'],[/chia đa thức/,'P:Q'],[/nhân đa thức/,'P·Q'],
   [/cộng và (phép )?trừ đa thức/,'P±Q'],[/đa thức|đơn thức/,'P(x)'],[/biểu thức/,'2x+1'],[/hệ (bất )?phương trình|hệ hai phương trình/,'{x,y}'],
   [/bất phương trình|bất đẳng thức|tam thức/,'<'],[/phương trình lượng giác/,'sin x='],[/phương trình/,'x=?'],[/lượng giác/,'sin'],[/đạo hàm/,'f′'],
   [/nguyên hàm|tích phân/,'∫'],[/giới hạn/,'lim'],[/liên tục/,'⌒'],[/tiệm cận/,'↦'],[/đơn điệu|cực trị|lớn nhất và giá trị nhỏ nhất/,'↗↘'],
   [/cấp số cộng/,'+d'],[/cấp số nhân/,'×q'],[/dãy số/,'uₙ'],[/hàm số bậc hai/,'∪'],[/hàm số|đồ thị/,'f(x)'],[/quy tắc dấu ngoặc/,'−( )'],
-  [/chia hết|ước|bội/,'÷'],[/nguyên tố/,'2,3,5'],[/cộng|trừ/,'±'],[/nhân|chia/,'×÷'],[/vectơ/,'→'],[/toạ độ|tọa độ/,'Oxy'],[/mặt cầu|hình cầu/,'◯'],
+  [/chia hết|ước|bội/,'÷'],[/nguyên tố/,'2,3,5'],[/cộng|trừ/,'±'],[/nhân|chia/,'×÷'],[/vectơ/,'→'],[/tọa độ|tọa độ/,'Oxy'],[/mặt cầu|hình cầu/,'◯'],
   [/đường tròn|hình tròn|cung|tiếp tuyến/,'◯'],[/conic/,'⬭'],[/tam giác vuông/,'◺'],[/tam giác cân|trung trực/,'△'],[/thứ nhất/,'c.c.c'],[/thứ hai và thứ ba/,'c.g.c'],
   [/bằng nhau/,'≅'],[/đồng dạng|ta-lét|talet/,'∼'],[/hệ thức lượng/,'a,b,c'],[/trung tuyến|phân giác trong một|đường cao/,'G'],[/ba cạnh/,'a+b>c'],
   [/góc và cạnh/,'A↔a'],[/tổng các góc/,'180°'],[/tam giác/,'△'],[/tiên đề/,'a∥b'],[/song song/,'∥'],[/vuông góc|đường xiên/,'⊥'],[/góc/,'∠'],
@@ -108,6 +110,7 @@ function thSummary(t,from='th'){const body=$('#thBody'),L=lessonOfT(t),name=L.nu
   const acts=from==='th'?[{label:'Mở trên bản đồ',onClick:()=>{sfx.tap();curK=t.khoi;journey();lessonPick(t)}},{label:'Về danh sách',alt:true,onClick:back}]
     :[...(can?[{label:'Làm bài luôn',onClick:practice}]:[]),{label:'Học cùng Cherry',alt:can,onClick:learn}];
   if(showsChat(t)){body.classList.add('chat-host');renderChatInApp(body,t,{summaryOnly:true,title:name,onClose:back,summaryActions:acts});return}
+  const ts=tramSummary(t);if(ts){body.classList.add('chat-host');renderChatInApp(body,{...t,chat:ts},{summaryOnly:true,title:name,onClose:back,summaryActions:acts});return}
   body.innerHTML=`<div class="thsum"><div class="thsum-top"><button type="button" class="ico" id="tsB" aria-label="Quay lại">${backIco}</button><div><small>Tóm tắt lý thuyết</small><b>${esc(name)}</b></div></div>
     <div id="tsBody"></div><div class="thsum-btns">${acts.map((a,k)=>`<button type="button" class="btn${a.alt?' alt':''}" data-a="${k}">${esc(a.label)}</button>`).join('')}</div></div>`;
   renderLessonSummary($('#tsBody'),t);typeset(body);$('#tsB').onclick=back;
@@ -446,7 +449,7 @@ function renderLegacyLessonMaterial(root,t,o={}){
     box.querySelector('.ls-part').textContent='Hoàn thành';bar.style.width='100%';go.disabled=false;
     const stats={quiz:quizN,first:quizN-missed.size};
     const api={again:()=>{sfx.tap();i=0;missed.clear();go.onclick=next;show()},go};
-    stage.innerHTML=`<div class="ls-screen ls-done"><div class="ls-girl big" aria-hidden="true">${owlSVG}</div><h2>${o.doneTitle||'Xong lý thuyết!'}</h2>${quizN?`<div class="ls-stat"><b>${stats.first}/${quizN}</b><span>câu trả lời đúng ngay lần đầu</span></div>`:''}<div class="ls-end"></div></div>`;
+    stage.innerHTML=`<div class="ls-screen ls-done"><div class="ls-girl big" aria-hidden="true">${cherrySVG('vui')}</div><h2>${o.doneTitle||'Xong lý thuyết!'}</h2>${quizN?`<div class="ls-stat"><b>${stats.first}/${quizN}</b><span>câu trả lời đúng ngay lần đầu</span></div>`:''}<div class="ls-end"></div></div>`;
     go.textContent='Xem lại từ đầu';go.onclick=api.again;
     if(o.finish)o.finish(stage.querySelector('.ls-end'),stats,api);
     typeset(stage);sfx.win();

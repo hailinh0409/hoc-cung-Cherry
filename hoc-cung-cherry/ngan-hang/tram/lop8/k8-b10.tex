@@ -1,0 +1,220 @@
+% =====================================================================
+% Toán 8 · Bài 10 (KNTT): Tứ giác.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (vẽ trong app, không TikZ), thao tác \lamhinh.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (đỉnh, cạnh, góc) đều nói bằng lời.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b10) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b10 · phan: hinh-hoc
+% =====================================================================
+\chude{Tứ giác}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra tứ giác lồi}
+\muctieu{Đọc đúng tên tứ giác; chỉ ra cạnh kề, cạnh đối, đường chéo.}
+\yccd{Mô tả được tứ giác, tứ giác lồi.}
+\cherry{Chào \ten! Vườn có ba góc $105^\circ$, $100^\circ$, $80^\circ$. Góc thứ tư?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.91,3.4),B(4.8,3.4),C(5.4,0),D(0,0); doan=AB,BC,CD,DA; goc=DAB:0:105,ABC:0:100,BCD:0:80,CDA:1}}
+\dinhnghia{Tứ giác $ABCD$}{Hình gồm bốn đoạn thẳng $AB$, $BC$, $CD$, $DA$, không có hai đoạn nào cùng nằm trên một đường thẳng. Tên đọc theo thứ tự các đỉnh liền nhau.}
+\luuy{Hai cạnh kề: có chung một đỉnh. Hai cạnh đối: không có đỉnh chung. \textbf{Đường chéo}: đoạn thẳng nối hai đỉnh đối nhau ($AC$, $BD$).}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.6,3.2),B(4.4,3.6),C(5.2,0.2),D(0,0); doan=AB,BC,CD,DA,AC,BD; thao=chon; dung=AC,BD; chon=doan}}
+\lamhinh{Chạm hai đường chéo!}{Chuẩn! $AC$ và $BD$.}{Nối hai đỉnh không kề nhau.}
+\nhac{AB}{Đó là cạnh!}
+\nhac{BC}{Đó là cạnh!}
+\nhac{CD}{Đó là cạnh!}
+\nhac{DA}{Đó là cạnh!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.6,3.2),B(4.4,3.6),C(5.2,0.2),D(0,0); doan=AB,BC,CD,DA; thao=chon; dung=CD; chon=doan}}
+\lamhinh{Chạm cạnh đối của $AB$!}{Chuẩn! $CD$ không chung đỉnh với $AB$.}{Cạnh đối không chung đỉnh nào.}
+\nhac{BC}{Chung đỉnh $B$ nên là cạnh kề rồi!}
+\nhac{DA}{Chung đỉnh $A$ nên là cạnh kề rồi!}
+\nhac{AB}{Đó là chính cạnh $AB$!}
+\dinhnghia{Tứ giác lồi}{Tứ giác luôn nằm về một phía của đường thẳng chứa bất kì cạnh nào của nó.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(4,3),C(1.5,1.8),D(0,0); doan=AB,BC,CD,DA}}
+\cherry{Tứ giác này không lồi vì $A$, $D$ khác phía với $BC$!}
+\begin{thu}{Tên nào cũng chỉ tứ giác $ABCD$?}
+\dung{$BCDA$}{Vẫn đi lần lượt qua các đỉnh liền nhau.}
+\sai{$ACBD$}{Từ $A$ sang $C$ là đi theo cạnh hay đường chéo?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Tứ giác $MNPQ$ có hai đường chéo là
+\choice{\True $MP$ và $NQ$}{$MN$ và $PQ$ \sai{Hai đoạn này là cạnh hay đường chéo?}}{$MQ$ và $NP$ \sai{Đó là hai cạnh đối. Đường chéo nối hai đỉnh nào?}}{$MN$ và $NP$ \sai{Hai đoạn chung đỉnh $N$ là gì của nhau?}}
+\loigiai{Các cặp đỉnh đối nhau là $M$, $P$ và $N$, $Q$ nên hai đường chéo là $MP$ và $NQ$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+%@ c = ngaunhien(3, 9)
+%@ d = ngaunhien(3, 9)
+%@ dieukien: a != b && a != c && a != d && b != c && b != d && c != d
+Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CD={{c}}$ cm, $DA={{d}}$ cm. Cạnh đối của cạnh $AB$ dài
+\choice{\True ${{c}}$ cm}{${{b}}$ cm \sai{$BC$ và $AB$ chung đỉnh nào? Vậy chúng là kề hay đối?}}{${{d}}$ cm \sai{$DA$ và $AB$ có chung đỉnh không?}}{${{a}}$ cm \sai{Đó là chính cạnh $AB$. Cạnh nào không chung đỉnh với nó?}}
+\loigiai{Cạnh không chung đỉnh với $AB$ là $CD$, nên cạnh đối của $AB$ dài ${{c}}$ cm.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+%@ c = ngaunhien(3, 9)
+%@ d = ngaunhien(3, 9)
+%@ e = ngaunhien(8, 12)
+%@ dieukien: e < a + b && e < c + d && e*e + a*a > b*b && e*e + b*b > a*a && e*e + c*c > d*d && e*e + d*d > c*c
+Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CD={{c}}$ cm, $DA={{d}}$ cm và $AC={{e}}$ cm. Chu vi tứ giác $ABCD$ bằng bao nhiêu xăng-ti-mét?
+\shortans{{{a+b+c+d}}}
+\saithuong{{{a+b+c+d+e}}}{$AC$ là cạnh hay đường chéo?}
+\saithuong{{{a+b+c}}}{Đã cộng đủ bốn cạnh chưa?}
+\loigiai{$AC$ là đường chéo, không tính vào chu vi. Chu vi bằng ${{a}}+{{b}}+{{c}}+{{d}}={{a+b+c+d}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+%@ p = ngaunhien(10, 15)
+%@ q = ngaunhien(10, 15)
+%@ dieukien: a + p != b + q && a != b && p < a + b
+Tứ giác $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $AC={{p}}$ cm, $BD={{q}}$ cm. Tổng độ dài hai đường chéo bằng
+\choice{\True ${{p+q}}$ cm}{${{a+b}}$ cm \sai{$AB$, $BC$ là cạnh hay đường chéo?}}{${{a+p}}$ cm \sai{$AB$ nối hai đỉnh kề hay hai đỉnh đối?}}{${{b+q}}$ cm \sai{$BC$ nối hai đỉnh kề hay hai đỉnh đối?}}
+\loigiai{Hai đường chéo là $AC$ và $BD$, tổng $AC+BD={{p}}+{{q}}={{p+q}}$ (cm).}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Tên $MNPQ$ và $NPQM$ chỉ cùng một tứ giác.}{Tên $MPNQ$ cũng chỉ tứ giác $MNPQ$.}{\True Nếu hai đỉnh $M$, $Q$ nằm khác phía đối với đường thẳng $NP$ thì $MNPQ$ không phải tứ giác lồi.}{Mọi tứ giác đều là tứ giác lồi.}
+\loigiai{$NPQM$ vẫn đi lần lượt qua các đỉnh liền nhau; $MPNQ$ đi từ $M$ sang $P$ theo đường chéo nên không phải tên của tứ giác $MNPQ$. Tứ giác lồi phải nằm về một phía của đường thẳng chứa mỗi cạnh, nên $M$, $Q$ khác phía với $NP$ thì không lồi; có những tứ giác không lồi.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tổng các góc bằng 360°}
+\muctieu{Tính góc còn lại của tứ giác từ tổng bốn góc bằng $360^\circ$.}
+\yccd{Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng 360°.}
+\cherry{Kẻ một đường chéo, đếm số tam giác!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0.4,3.4),B(4.6,3.8),C(5.4,0),D(0,0.6); doan=AB,BC,CD,DA,AC; to=ABC; to=ACD; goc=BAC:0,ABC:0,BCA:0,CAD:0,ACD:0,CDA:0; thao=chon; dung=BAC,ABC,BCA; chon=goc}}
+\lamhinh{Chạm ba góc của tam giác $ABC$!}{Chuẩn! Ba góc này cộng lại $180^\circ$.}{Góc nằm trong vùng xanh.}
+\nhac{goc:CAD}{Góc này của tam giác $ACD$!}
+\nhac{goc:ACD}{Góc này của tam giác $ACD$!}
+\nhac{goc:CDA}{Góc này của tam giác $ACD$!}
+\cherry{Hai tam giác, mỗi tam giác $180^\circ$, nên tổng là $360^\circ$!}
+\tinhchat{Tổng các góc của tứ giác}{Tổng các góc của một tứ giác bằng $360^\circ$. Với tứ giác $ABCD$ ta có \[\widehat{A}+\widehat{B}+\widehat{C}+\widehat{D}=360^\circ\]}
+\tomtat{Đường chéo $AC$ chia tứ giác $ABCD$ thành hai tam giác $ABC$ và $ACD$; mỗi tam giác có tổng ba góc bằng $180^\circ$ nên tổng bốn góc của tứ giác bằng $2\cdot 180^\circ=360^\circ$.}
+\begin{thu}{$\widehat{A}=80^\circ$, $\widehat{B}=100^\circ$, $\widehat{C}=70^\circ$. $\widehat{D}=?$}
+\dung{$110^\circ$}{$360^\circ-250^\circ$.}
+\sai{$250^\circ$}{Đó là tổng ba góc đã cho. Còn bước nào?}
+\sai{$70^\circ$}{Tổng bốn góc tứ giác là $180^\circ$ hay $360^\circ$?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(65, 110)
+%@ b = ngaunhien(70, 115)
+%@ c = ngaunhien(60, 105)
+%@ dieukien: a + b + c <= 310 && a + b + c >= 220 && a + b + c != 270
+Tứ giác $ABCD$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$, $\widehat{C}={{c}}^\circ$. Tính số đo góc $D$ (đơn vị độ).
+\shortans{{{360-a-b-c}}}
+\saithuong{{{a+b+c}}}{Đó là tổng ba góc đã cho. Còn bước nào?}
+\saithuong{{{a+b+c-180}}}{Tổng bốn góc của tứ giác là $180^\circ$ hay $360^\circ$?}
+\loigiai{$\widehat{D}=360^\circ-({{a}}^\circ+{{b}}^\circ+{{c}}^\circ)=360^\circ-{{a+b+c}}^\circ={{360-a-b-c}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(55, 115)
+%@ dieukien: a != 90
+Tứ giác $ABCD$ có $\widehat{A}=\widehat{D}=90^\circ$ và $\widehat{B}={{a}}^\circ$. Số đo góc $C$ bằng
+\choice{\True ${{180-a}}^\circ$}{${{270-a}}^\circ$ \sai{Đã trừ đủ cả hai góc vuông chưa?}}{${{360-a}}^\circ$ \sai{Còn hai góc vuông $A$, $D$ thì sao?}}{${{a}}^\circ$ \sai{Bốn góc cộng lại phải bằng bao nhiêu?}}
+\loigiai{$\widehat{C}=360^\circ-(90^\circ+90^\circ+{{a}}^\circ)={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(80, 110)
+%@ b = ngaunhien(85, 115)
+%@ d = ngaunhien(70, 100)
+%@ dieukien: a + b + d >= 250 && a + b + d <= 300 && a + b + d != 270
+Tứ giác $ABCD$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$, $\widehat{D}={{d}}^\circ$. Tia $Cx$ là tia đối của tia $CD$. Số đo góc $BCx$ bằng
+\choice{\True ${{a+b+d-180}}^\circ$}{${{360-a-b-d}}^\circ$ \sai{Đó là góc trong $BCD$. Góc $BCx$ và góc $BCD$ quan hệ gì?}}{${{a+b+d}}^\circ$ \sai{Đó là tổng ba góc đã cho. Tính góc $BCD$ trước chưa?}}
+\loigiai{$\widehat{BCD}=360^\circ-{{a+b+d}}^\circ={{360-a-b-d}}^\circ$. Góc $BCx$ kề bù với góc $BCD$ nên $\widehat{BCx}=180^\circ-{{360-a-b-d}}^\circ={{a+b+d-180}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+Xét một tứ giác lồi $ABCD$ bất kì. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu bốn góc bằng nhau thì mỗi góc bằng $90^\circ$.}{Tứ giác có thể có cả bốn góc nhọn.}{\True Tứ giác có thể có ba góc tù.}{Nếu $\widehat{A}+\widehat{B}=180^\circ$ thì $\widehat{C}=\widehat{D}=90^\circ$.}
+\loigiai{Bốn góc bằng nhau: mỗi góc $360^\circ:4=90^\circ$. Bốn góc nhọn thì tổng nhỏ hơn $360^\circ$, vô lí. Ba góc tù, ví dụ $100^\circ$, $100^\circ$, $100^\circ$, $60^\circ$, vẫn có tổng $360^\circ$. Từ $\widehat{A}+\widehat{B}=180^\circ$ chỉ suy ra $\widehat{C}+\widehat{D}=180^\circ$, chẳng hạn $\widehat{C}=100^\circ$, $\widehat{D}=80^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(50, 80)
+%@ b = ngaunhien(70, 100)
+%@ dieukien: (360 - a - b) % 2 == 0 && a + b != 180
+Tứ giác $ABCD$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$ và $\widehat{C}=\widehat{D}$. Tính số đo góc $C$ (đơn vị độ).
+\shortans{{{(360-a-b)/2}}}
+\saithuong{{{360-a-b}}}{Đó là tổng của hai góc nào? Mỗi góc thì sao?}
+\saithuong{{{(a+b)/2}}}{Đã lấy $360^\circ$ trừ hai góc đã biết chưa?}
+\loigiai{$\widehat{C}+\widehat{D}=360^\circ-({{a}}^\circ+{{b}}^\circ)={{360-a-b}}^\circ$. Vì $\widehat{C}=\widehat{D}$ nên $\widehat{C}={{360-a-b}}^\circ:2={{(360-a-b)/2}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính góc theo tỉ lệ}
+\muctieu{Đặt góc theo $x$, lập phương trình tổng $360^\circ$ rồi tìm các góc.}
+\yccd{Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng 360°.}
+\cherry{Góc cho theo $x$? Cộng lại bằng $360^\circ$!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(6,0),C(5.09,2.8),D(3.85,2.8); doan=AB,BC,CD,DA; goc=DAB:0:x,ABC:0:2x,BCD:0:3x,CDA:0:4x}}
+\vidu{Tứ giác $ABCD$ có $\widehat{A}=x$, $\widehat{B}=2x$, $\widehat{C}=3x$, $\widehat{D}=4x$. Tìm $x$.}{$x+2x+3x+4x=360^\circ$ \\ $10x=360^\circ$ \\ $x=36^\circ$}
+\begin{thu}{$\widehat{A}=\widehat{B}=x$, $\widehat{C}=\widehat{D}=2x$. Tìm $x$.}
+\dung{$60^\circ$}{$6x=360^\circ$.}
+\sai{$90^\circ$}{Cộng đủ các hệ số của $x$ chưa?}
+\sai{$30^\circ$}{Tổng bốn góc là $180^\circ$ hay $360^\circ$?}
+\end{thu}
+\begin{thu}{Vườn tứ giác có ba góc $105^\circ$, $100^\circ$, $80^\circ$. Góc còn lại?}
+\dung{$75^\circ$}{$360^\circ-(105^\circ+100^\circ+80^\circ)=75^\circ$.}
+\sai{$95^\circ$}{Cộng lại, $105+100+80$ bằng mấy?}
+\sai{$105^\circ$}{Tổng bốn góc là $360^\circ$!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 5)
+%@ r = ngaunhien(2, 5)
+%@ dieukien: 360 % (1 + p + q + r) == 0 && max(p, q, r) * 360 < 180 * (1 + p + q + r)
+Tứ giác $ABCD$ có $\widehat{A}=x$, $\widehat{B}={{p}}x$, $\widehat{C}={{q}}x$, $\widehat{D}={{r}}x$. Tìm $x$ (đơn vị độ).
+\shortans{{{360/(1+p+q+r)}}}
+\saithuong{{{180/(1+p+q+r)}}}{Tổng bốn góc là $180^\circ$ hay $360^\circ$?}
+\saithuong{{{360*r/(1+p+q+r)}}}{Đó là góc $D$. Đề hỏi gì?}
+\loigiai{$x+{{p}}x+{{q}}x+{{r}}x=360^\circ$, tức ${{1+p+q+r}}x=360^\circ$, nên $x={{360/(1+p+q+r)}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(35, 50)
+%@ dieukien: k != 40
+Tứ giác $ABCD$ có $\widehat{A}={{k}}^\circ$, $\widehat{B}=2\widehat{A}$, $\widehat{C}=3\widehat{A}$. Số đo góc $D$ bằng
+\choice{${{360-5*k}}^\circ$ \sai{$\widehat{A}+\widehat{B}+\widehat{C}$ bằng mấy lần $\widehat{A}$?}}{${{6*k}}^\circ$ \sai{Đó là tổng ba góc nào? Còn bước nào?}}{\True ${{360-6*k}}^\circ$}{${{360-3*k}}^\circ$ \sai{Đã trừ cả góc $A$ và góc $B$ chưa?}}
+\loigiai{$\widehat{A}+\widehat{B}+\widehat{C}=6\widehat{A}={{6*k}}^\circ$, nên $\widehat{D}=360^\circ-{{6*k}}^\circ={{360-6*k}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ c = ngaunhien(60, 100)
+%@ d = chon(10, 20, 30, 40)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}={{c}}^\circ$ và $\widehat{A}-\widehat{B}={{d}}^\circ$. Tính số đo góc $A$ (đơn vị độ).
+\shortans{{{(360-2*c+d)/2}}}
+\saithuong{{{360-2*c}}}{Đó là tổng hai góc nào? Góc $A$ lớn hơn góc $B$ bao nhiêu?}
+\saithuong{{{(360-2*c-d)/2}}}{Góc $A$ là góc lớn hơn hay nhỏ hơn?}
+\loigiai{$\widehat{A}+\widehat{B}=360^\circ-2\cdot{{c}}^\circ={{360-2*c}}^\circ$ và $\widehat{A}-\widehat{B}={{d}}^\circ$, nên $\widehat{A}=({{360-2*c}}^\circ+{{d}}^\circ):2={{(360-2*c+d)/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(56, 84)
+%@ b = ngaunhien(76, 114)
+%@ dieukien: (a + b) % 2 == 0 && a + b != 180 && a + b != 240
+Tứ giác $ABCD$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Hai tia phân giác của góc $C$ và góc $D$ cắt nhau tại $I$. Số đo góc $CID$ bằng
+\choice{\True ${{(a+b)/2}}^\circ$}{${{180-(a+b)/2}}^\circ$ \sai{Đó là tổng hai góc nào của tam giác $ICD$? Còn bước nào?}}{${{360-a-b}}^\circ$ \sai{Đó là $\widehat{C}+\widehat{D}$. Tia phân giác lấy bao nhiêu phần của mỗi góc?}}{${{a+b}}^\circ$ \sai{Tổng ba góc của tam giác $ICD$ là bao nhiêu?}}
+\loigiai{$\widehat{C}+\widehat{D}=360^\circ-{{a+b}}^\circ={{360-a-b}}^\circ$, nên $\widehat{ICD}+\widehat{IDC}={{180-(a+b)/2}}^\circ$. Trong tam giác $ICD$ có $\widehat{CID}=180^\circ-{{180-(a+b)/2}}^\circ={{(a+b)/2}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+Tứ giác $ABCD$ có $\widehat{A}=x$, $\widehat{B}=2x$, $\widehat{C}=3x$, $\widehat{D}=4x$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\widehat{A}=36^\circ$.}{$\widehat{D}=120^\circ$.}{\True $\widehat{B}+\widehat{D}=216^\circ$.}{Tứ giác này có một góc vuông.}
+\loigiai{$10x=360^\circ$ nên $x=36^\circ$. Bốn góc là $36^\circ$, $72^\circ$, $108^\circ$, $144^\circ$ nên $\widehat{D}=144^\circ$, $\widehat{B}+\widehat{D}=216^\circ$, không có góc nào bằng $90^\circ$.}
+\end{extf}
+\end{tram}

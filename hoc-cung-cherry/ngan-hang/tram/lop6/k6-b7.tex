@@ -1,0 +1,272 @@
+% =====================================================================
+% Toán 6 · Bài 7 (KNTT): Thứ tự thực hiện các phép tính. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{tinh-buoc} ở cả 4 trạm (chạm phép làm trước, bấm Kiểm tra).
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b7) khi hợp kỹ năng của trạm.
+% Mã bài: k6-b7 · phan: dai-so
+% =====================================================================
+\chude{Thứ tự thực hiện các phép tính}
+
+\begin{lythuyet}
+\quytac{Biểu thức không có dấu ngoặc}{Lũy thừa $\to$ nhân và chia $\to$ cộng và trừ. Nếu chỉ có cộng, trừ (hoặc chỉ có nhân, chia) thì làm từ trái sang phải.}
+\quytac{Biểu thức có dấu ngoặc}{Làm trong ngoặc trước, theo thứ tự $(\ )\to[\ ]\to\{\ \}$.}
+\vidu{Tính $5+2\cdot 3^2$.}{$5+2\cdot 3^2=5+2\cdot 9=5+18=23$.}
+\luuy{Lập biểu thức từ bài toán: phần nào cần tính trước thì đặt trong ngoặc.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính biểu thức không có ngoặc}
+\muctieu{Lũy thừa trước, rồi nhân chia, rồi cộng trừ.}
+\yccd{Nhận biết được thứ tự thực hiện các phép tính. Vận dụng được các tính chất của phép tính (kể cả phép tính lũy thừa với số mũ tự nhiên) để tính nhẩm, tính nhanh một cách hợp lí.}
+\cherry{Chào \ten! Bình tính tiền $3$ bút, $2$ vở là $3\cdot 5+2\cdot 8=136$ nghìn. Đúng không?}
+\quytac{Thứ tự}{Biểu thức không có dấu ngoặc: lũy thừa $\to$ nhân, chia $\to$ cộng, trừ. \\ Chỉ có cộng, trừ hoặc chỉ có nhân, chia: làm từ trái sang phải.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=5+2*3^2}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng 23.}{Lũy thừa → nhân chia → cộng trừ.}
+\nhac{mu}{Lũy thừa trước nhé!}
+\nhac{nhan}{Nhân trước, cộng sau!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=24:4*2}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng 12.}{Chỉ nhân, chia: trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\begin{thu}{$10+2\cdot 4=?$}
+\dung{$18$}{Nhân trước được $2\cdot 4=8$.}
+\sai{$48$}{Nhân trước, cộng sau!}
+\end{thu}
+\begin{thu}{$20:2\cdot 5=?$}
+\dung{$50$}{Chỉ có nhân, chia: trái sang phải.}
+\sai{$2$}{Nhân, chia ngang nhau: làm từ trái sang phải.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(10, 99)
+%@ b = ngaunhien(3, 12)
+%@ c = ngaunhien(3, 12)
+Tính ${{a}}+{{b}}\cdot{{c}}$.
+\shortans{{{a+b*c}}}
+\saithuong{{{(a+b)*c}}}{Nhân trước hay cộng trước?}
+\loigiai{${{a}}+{{b}}\cdot{{c}}={{a}}+{{b*c}}={{a+b*c}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ c = ngaunhien(3, 9)
+%@ k = ngaunhien(4, 12)
+%@ s = ngaunhien(2, 10)
+%@ a = c*k + c*s
+Tính ${{a}}-{{c*k}}:{{c}}$.
+\shortans{{{a-k}}}
+\saithuong{{{s}}}{Chia trước, trừ sau nhé.}
+\loigiai{${{c*k}}:{{c}}={{k}}$, rồi ${{a}}-{{k}}={{a-k}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 50)
+%@ b = ngaunhien(3, 9)
+Tính ${{a}}+{{b}}^2$.
+\shortans{{{a+b^2}}}
+\saithuong{{{(a+b)*(a+b)}}}{Lũy thừa làm trước hay cộng trước?}
+\saithuong{{{a+2*b}}}{${{b}}^2$ là ${{b}}\cdot{{b}}$ hay ${{b}}\cdot 2$?}
+\loigiai{${{b}}^2={{b^2}}$, rồi ${{a}}+{{b^2}}={{a+b^2}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ c = ngaunhien(2, 5)
+%@ t = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ a = c * t
+Giá trị của biểu thức ${{a*b}}:{{b}}\cdot{{c}}$ là
+\choice{\True ${{a*c}}$}{${{t}}$ \sai{Chỉ có nhân, chia thì làm theo chiều nào?}}{${{a}}$ \sai{Còn phép nhân với ${{c}}$ nữa.}}{${{a*b*c}}$ \sai{Phép tính đầu tiên là chia hay nhân?}}
+\loigiai{Làm từ trái sang phải, tính ${{a*b}}:{{b}}={{a}}$, rồi ${{a}}\cdot{{c}}={{a*c}}$.}
+\end{ex}
+
+\begin{extf}
+Xét biểu thức $100-50:2+10^0$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{Giá trị của biểu thức là $26$}{\True Phép tính $10^0$ được thực hiện đầu tiên}{\True Giá trị của biểu thức là $76$}{\True Phép chia $50:2$ được thực hiện trước phép trừ}
+\loigiai{$10^0=1$; $50:2=25$; $100-25+1=76$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính biểu thức có ngoặc}
+\muctieu{Làm trong $(\ )$ rồi $[\ ]$ rồi $\{\ \}$.}
+\yccd{Nhận biết được thứ tự thực hiện các phép tính. Vận dụng được các tính chất của phép tính (kể cả phép tính lũy thừa với số mũ tự nhiên) để tính nhẩm, tính nhanh một cách hợp lí.}
+\quytac{Dấu ngoặc}{Biểu thức có dấu ngoặc: làm trong ngoặc trước, theo thứ tự $(\ )\to[\ ]\to\{\ \}$.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=2*[13-(4+5)]}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng 8.}{$(\ )\to[\ ]\to\{\ \}$}
+\nhac{ngoac}{Trong ngoặc trước!}
+\begin{thu}{$(3+5)\cdot 2=?$}
+\dung{$16$}{Tính trong ngoặc $8\cdot 2$ trước.}
+\sai{$13$}{Trong ngoặc làm trước!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(5, 30)
+%@ b = ngaunhien(5, 30)
+%@ c = ngaunhien(2, 9)
+%@ d = ngaunhien(5, 40)
+%@ dieukien: a + b*c > d
+Tính $({{a}}+{{b}})\cdot{{c}}-{{d}}$.
+\shortans{{{(a+b)*c-d}}}
+\saithuong{{{a+b*c-d}}}{Trong ngoặc làm trước nhé.}
+\loigiai{$({{a}}+{{b}})\cdot{{c}}-{{d}}={{a+b}}\cdot{{c}}-{{d}}={{(a+b)*c}}-{{d}}={{(a+b)*c-d}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: a*b+c != a+b*c && a*b*c != a*(b+c) && a*(b+c) != a+b*c && a*b*c != a+b*c && a*b*c != a*b+c && a*(b+c) != a*b+c
+Giá trị của biểu thức ${{a}}\cdot({{b}}+{{c}})$ là
+\choice{\True ${{a*(b+c)}}$}{${{a*b+c}}$ \sai{Phép tính trong ngoặc làm trước hay sau?}}{${{a+b*c}}$ \sai{Biểu thức bắt đầu bằng ${{a}}\cdot$ mà.}}{${{a*b*c}}$ \sai{Trong ngoặc là phép cộng hay phép nhân?}}
+\loigiai{${{b}}+{{c}}={{b+c}}$, rồi ${{a}}\cdot{{b+c}}={{a*(b+c)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 40)
+%@ c = ngaunhien(2, 9)
+%@ b = c + ngaunhien(2, 20)
+%@ d = ngaunhien(2, 6)
+Tính $[{{a}}+({{b}}-{{c}})]\cdot{{d}}$.
+\shortans{{{(a+b-c)*d}}}
+\saithuong{{{a+(b-c)*d}}}{Làm xong cả ngoặc vuông rồi mới nhân.}
+\loigiai{${{b}}-{{c}}={{b-c}}$; ${{a}}+{{b-c}}={{a+b-c}}$; ${{a+b-c}}\cdot{{d}}={{(a+b-c)*d}}$.}
+\end{exfb}
+
+\begin{ex}
+Biểu thức nào sau đây dùng dấu ngoặc đúng quy ước?
+\choice{\True $200:\{2\cdot[20-(10+5)]\}$}{$200:[2\cdot\{20-(10+5)\}]$ \sai{Ngoặc nào nằm ngoài cùng?}}{$200:(2\cdot[20-\{10+5\}])$ \sai{Ngoặc nào nằm trong cùng?}}{$200:\{2\cdot(20-[10+5])\}$ \sai{Ngoặc nào nằm trong cùng?}}
+\loigiai{Trong cùng là $(\ )$, rồi đến $[\ ]$, ngoài cùng là $\{\ \}$.}
+\end{ex}
+
+\begin{exfb}
+Tính giá trị biểu thức $64-[(12-4)^2:8+5\cdot 2]$.
+\shortans{46}
+\saithuong{38}{Làm trong ngoặc tròn $12-4$ trước rồi mới bình phương.}
+\loigiai{$(12-4)^2=8^2=64$; $64:8+5\cdot 2=8+10=18$; $64-18=46$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm lỗi sai về thứ tự}
+\muctieu{Chỉ ra bước làm sai thứ tự và sửa lại.}
+\yccd{Nhận biết được thứ tự thực hiện các phép tính. Vận dụng được các tính chất của phép tính (kể cả phép tính lũy thừa với số mũ tự nhiên) để tính nhẩm, tính nhanh một cách hợp lí.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=4*3^2}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng 36.}{Lũy thừa trước nhân.}
+\nhac{mu}{Đừng nhân $4\cdot 3$ trước!}
+\luuy{Lũy thừa trước, nhân sau nên $2\cdot 5^2=2\cdot 25=50$. \\ Viết $2\cdot 5^2=10^2$ là sai.}
+\begin{thu}{Bình tính $12-4+2=12-6=6$. Đúng chưa?}
+\dung{Sai, phải là $10$}{Làm từ trái sang phải được $12-4=8$, $8+2=10$.}
+\sai{Đúng}{Chỉ có cộng, trừ thì làm theo chiều nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 3)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: b != 2*a
+Bạn An tính ${{a}}\cdot{{b}}^2={{a*b}}^2={{(a*b)^2}}$. Kết quả đúng của ${{a}}\cdot{{b}}^2$ là
+\choice{${{(a*b)^2}}$ \sai{Lũy thừa làm trước hay nhân trước?}}{\True ${{a*b^2}}$}{${{2*a*b}}$ \sai{${{b}}^2$ là ${{b}}\cdot{{b}}$ hay ${{b}}\cdot 2$?}}{${{b^2}}$ \sai{Còn nhân với ${{a}}$ nữa.}}
+\loigiai{Tính lũy thừa trước, được ${{b}}^2={{b^2}}$, rồi ${{a}}\cdot{{b^2}}={{a*b^2}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Bạn Minh tính ${{a}}+{{b}}\cdot{{c}}={{a+b}}\cdot{{c}}={{(a+b)*c}}$. Minh sai ở đâu?
+\choice{\True Làm phép cộng trước phép nhân}{Tính sai phép nhân ${{a+b}}\cdot{{c}}$ \sai{Thử nhân lại ${{a+b}}\cdot{{c}}$ xem có sai không?}}{Không sai chỗ nào \sai{Tự tính lại theo đúng thứ tự: có ra ${{(a+b)*c}}$ không?}}{Tính sai phép cộng ${{a}}+{{b}}$ \sai{Thử cộng lại ${{a}}+{{b}}$ xem có sai không?}}
+\loigiai{Phải nhân trước nên ${{a}}+{{b}}\cdot{{c}}={{a}}+{{b*c}}={{a+b*c}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(50, 99)
+%@ b = ngaunhien(10, 30)
+%@ c = ngaunhien(5, 20)
+Bạn Hà tính ${{a}}-{{b}}+{{c}}={{a}}-{{b+c}}={{a-b-c}}$. Kết quả đúng là bao nhiêu?
+\shortans{{{a-b+c}}}
+\saithuong{{{a-b-c}}}{Đó là kết quả của Hà. Chỉ có cộng, trừ thì làm theo chiều nào?}
+\loigiai{Làm từ trái sang phải, tính ${{a}}-{{b}}={{a-b}}$, rồi ${{a-b}}+{{c}}={{a-b+c}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: a != b
+Bạn Tú tính $({{a}}+{{b}})^2={{a}}^2+{{b}}^2$. Kết quả đúng của $({{a}}+{{b}})^2$ là
+\choice{\True ${{(a+b)^2}}$}{${{a^2+b^2}}$ \sai{Đó là cách Tú làm. Trong ngoặc làm trước hay sau?}}{${{a+b^2}}$ \sai{Ngoặc làm trước, rồi mới bình phương.}}{${{2*(a+b)}}$ \sai{Bình phương là nhân số đó với chính nó hay với $2$?}}
+\loigiai{Tính trong ngoặc trước, được ${{a}}+{{b}}={{a+b}}$, rồi ${{a+b}}^2={{(a+b)^2}}$.}
+\end{ex}
+
+\begin{extf}
+Bạn Lan tính $36:4\cdot 3=36:12=3$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{Lan tính đúng}{\True Lan đã làm phép nhân trước phép chia}{\True Kết quả đúng là $27$}{\True Chỉ có nhân, chia thì làm từ trái sang phải}
+\loigiai{$36:4=9$, rồi $9\cdot 3=27$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Lập biểu thức từ bài toán}
+\muctieu{Viết một biểu thức cho tình huống rồi tính.}
+\yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính (ví dụ: tính tiền mua sắm, tính lượng hàng mua được từ số tiền đã có,...).}
+\cherry{Nhớ tiền bút, vở của Bình? Tính lại nhé!}
+\vidu{Mua $3$ bút giá $5$ nghìn đồng và $2$ vở giá $8$ nghìn đồng.}{Tổng tiền là $3\cdot 5+2\cdot 8$ (nghìn đồng).}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=3*5+2*8}}
+\lamhinh{Tính tổng tiền!}{Chuẩn! 31 nghìn đồng.}{Nhân trước, cộng sau.}
+\nhac{nhan}{Tính tiền bút, tiền vở trước!}
+\begin{thu}{Có $50$ nghìn, mua $4$ bút giá $6$ nghìn. Biểu thức tiền còn lại?}
+\dung{$50-4\cdot 6$}{Tiền bút là $4\cdot 6$.}
+\sai{$(50-4)\cdot 6$}{Lấy $50$ trừ đi cả tiền bút cơ!}
+\end{thu}
+\luuy{Trừ cả một tổng tiền thì đặt tổng đó trong ngoặc. \\ Viết $50-(4\cdot 6+2\cdot 8)$ là trừ cả tiền bút lẫn tiền vở.}
+
+\begin{ex}
+\vuasuc
+%@ m = chon(100, 200)
+%@ n = ngaunhien(2, 9)
+%@ p = ngaunhien(5, 15)
+%@ dieukien: n * p <= m - 10
+Có ${{m}}$ nghìn đồng, mua ${{n}}$ quyển vở giá ${{p}}$ nghìn đồng một quyển. Biểu thức tính số tiền còn lại là
+\choice{\True ${{m}}-{{n}}\cdot{{p}}$}{$({{m}}-{{n}})\cdot{{p}}$ \sai{Phần nào bị trừ khỏi ${{m}}$ nghìn đồng?}}{${{m}}-{{n}}+{{p}}$ \sai{Tiền vở tính bằng phép gì?}}{${{n}}\cdot{{p}}-{{m}}$ \sai{Số tiền nào lớn hơn thì đứng trước dấu trừ?}}
+\loigiai{Tiền vở là ${{n}}\cdot{{p}}$; còn lại ${{m}}-{{n}}\cdot{{p}}={{m-n*p}}$ (nghìn đồng).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ x = ngaunhien(20, 60)
+%@ b = ngaunhien(2, 5)
+%@ y = ngaunhien(15, 40)
+Mẹ mua ${{a}}$ kg táo giá ${{x}}$ nghìn đồng một kg và ${{b}}$ kg cam giá ${{y}}$ nghìn đồng một kg. Mẹ phải trả bao nhiêu nghìn đồng?
+\shortans{{{a*x+b*y}}}
+\saithuong{{{(a*x+b)*y}}}{Tính tiền từng loại quả trước, rồi cộng lại.}
+\saithuong{{{(a+b)*(x+y)}}}{Mỗi loại quả có giá riêng mà.}
+\loigiai{${{a}}\cdot{{x}}+{{b}}\cdot{{y}}={{a*x}}+{{b*y}}={{a*x+b*y}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{extf}
+Mẹ mua $3$ kg táo giá $40$ nghìn đồng một kg và $2$ kg cam giá $25$ nghìn đồng một kg, đưa người bán $200$ nghìn đồng. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Tiền trả lại là $200-(3\cdot 40+2\cdot 25)$ nghìn đồng}{Tiền trả lại là $200-3\cdot 40+2\cdot 25$ nghìn đồng}{\True Mẹ được trả lại $30$ nghìn đồng}{\True Tiền trả lại là $200-3\cdot 40-2\cdot 25$ nghìn đồng}
+\loigiai{Tiền quả là $3\cdot 40+2\cdot 25=120+50=170$; trả lại $200-170=30$ (nghìn đồng).}
+\end{extf}
+
+\begin{exfb}
+%@ r = ngaunhien(5, 12)
+%@ c = ngaunhien(8, 20)
+%@ k = ngaunhien(10, 60)
+%@ dieukien: k < r * c
+Một hội trường có ${{r}}$ dãy ghế, mỗi dãy ${{c}}$ ghế. Đã có ${{k}}$ người ngồi, mỗi người một ghế. Còn bao nhiêu ghế trống?
+\shortans{{{r*c-k}}}
+\saithuong{{{r*c+k}}}{Có người ngồi thì ghế trống nhiều lên hay ít đi?}
+\saithuong{{{r*c}}}{Đó là tổng số ghế. Còn ghế đã có người ngồi thì sao?}
+\loigiai{Số ghế là ${{r}}\cdot{{c}}={{r*c}}$; ghế trống là ${{r*c}}-{{k}}={{r*c-k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(5, 20)
+%@ k = ngaunhien(2, 5)
+An có ${{a}}$ viên bi, Bình có số bi gấp ${{k}}$ lần An. Biểu thức tính số bi của cả hai bạn là
+\choice{\True ${{a}}+{{k}}\cdot{{a}}$}{$({{a}}+{{k}})\cdot{{a}}$ \sai{Số bi của Bình tính thế nào? Phần đó có cần ngoặc không?}}{${{a}}+{{k}}$ \sai{"Gấp ${{k}}$ lần" là phép tính gì?}}{${{k}}\cdot{{a}}$ \sai{Đó mới là số bi của một bạn.}}
+\loigiai{Bình có ${{k}}\cdot{{a}}={{k*a}}$ viên; cả hai có ${{a}}+{{k*a}}={{a+k*a}}$ viên.}
+\end{ex}
+\end{tram}

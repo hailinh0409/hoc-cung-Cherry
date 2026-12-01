@@ -1,0 +1,196 @@
+% =====================================================================
+% Toán 8 · Bài 13 (KNTT): Hình chữ nhật.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu \hinhmau{hinh-hoc} (vẽ trong app, không TikZ), thao tác \lamhinh.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (cạnh, góc, đường chéo, trung điểm) đều nói bằng lời.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b13) khi hợp kỹ năng, bỏ hình TikZ, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b13 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình chữ nhật}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất hình chữ nhật}
+\muctieu{Dùng: hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường.}
+\yccd{Giải thích được tính chất về hai đường chéo của hình chữ nhật.}
+\cherry{Chào \ten! Cột cờ giữa sân chữ nhật. Góc sân nào gần nhất?}
+\dinhnghia{Hình chữ nhật}{Tứ giác có bốn góc vuông. Hình chữ nhật cũng là hình bình hành, hình thang cân.}
+\tinhchat{Đường chéo}{Trong hình chữ nhật, hai đường chéo bằng nhau và cắt nhau tại trung điểm của mỗi đường. Hình chữ nhật $ABCD$ có $AC$ cắt $BD$ tại $O$ thì \[OA=OB=OC=OD\]}
+\cherry{Hình bình hành: cắt tại trung điểm. Hình thang cân: bằng nhau!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(5,3),C(5,0),D(0,0),O(2.5,1.5); doan=AB,BC,CD,DA,OA,OB,OC,OD; goc=DAB:v,ABC:v,BCD:v,CDA:v; thao=chon; dung=OB,OC,OD; chon=doan}}
+\lamhinh{Chạm các đoạn bằng $OA$!}{Chuẩn! $OA=OB=OC=OD$.}{Nửa đường chéo nhé.}
+\nhac{AB}{Đó là cạnh!}
+\nhac{BC}{Đó là cạnh!}
+\nhac{CD}{Đó là cạnh!}
+\nhac{DA}{Đó là cạnh!}
+\begin{thu}{Hình chữ nhật $ABCD$, $AC=12$ cm, $O$ là giao điểm hai đường chéo. $OB=?$}
+\dung{$6$ cm}{$OB=\dfrac{BD}{2}=\dfrac{AC}{2}$.}
+\sai{$12$ cm}{$OB$ là cả $BD$ hay một nửa?}
+\sai{Chưa đủ dữ kiện}{Hai đường chéo hình chữ nhật so với nhau thế nào?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ d = chon(8, 10, 14, 16, 18, 20)
+Hình chữ nhật $ABCD$ có $AC={{d}}$ cm, $O$ là giao điểm hai đường chéo. Tính $OD$ (đơn vị cm).
+\shortans{{{d/2}}}
+\saithuong{{{d}}}{$OD$ là cả $BD$ hay một nửa?}
+\saithuong{{{2*d}}}{$OD$ dài hơn hay ngắn hơn đường chéo?}
+\loigiai{$BD=AC={{d}}$ cm và $O$ là trung điểm $BD$ nên $OD={{d/2}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 14)
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$, $OA={{a}}$ cm. Tính độ dài đường chéo $BD$ (đơn vị cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là $OB$. $BD$ gấp mấy lần $OB$?}
+\loigiai{$OA=OB=OC=OD={{a}}$ cm nên $BD=2\cdot{{a}}={{2*a}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(25, 42)
+%@ dieukien: a != 30
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$, $\widehat{OAB}={{a}}^\circ$. Số đo góc $AOD$ bằng
+\choice{\True ${{2*a}}^\circ$}{${{180-2*a}}^\circ$ \sai{Đó là góc $AOB$. Góc $AOD$ quan hệ gì với góc $AOB$?}}{${{90-a}}^\circ$ \sai{Tam giác $OAB$ cân tại đâu? Tính góc $AOB$ trước.}}{${{a}}^\circ$ \sai{Góc $AOD$ có đỉnh $O$. Tam giác $OAB$ có gì đặc biệt?}}
+\loigiai{$OA=OB$ nên tam giác $OAB$ cân tại $O$ nên $\widehat{AOB}=180^\circ-2\cdot{{a}}^\circ={{180-2*a}}^\circ$. Góc $AOD$ kề bù với góc $AOB$ nên $\widehat{AOD}={{2*a}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ k = chon(2, 4, 6)
+Hình chữ nhật $ABCD$ có $O$ là giao điểm hai đường chéo, $AB={{4*k}}$ cm, $BC={{3*k}}$ cm, $AC={{5*k}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $CD={{4*k}}$ cm và $AD={{3*k}}$ cm.}{\True $BD={{5*k}}$ cm và $OA={{5*k/2}}$ cm.}{$AC\perp BD$.}{\True Tam giác $OAB$ cân tại $O$.}
+\loigiai{Hình chữ nhật là hình bình hành nên cạnh đối bằng nhau. Hai đường chéo bằng nhau, cắt nhau tại trung điểm, tức là $BD=AC$, $OA=OB=\dfrac{AC}{2}$, nên tam giác $OAB$ cân tại $O$. Hai đường chéo không nhất thiết vuông góc.}
+\end{extf}
+
+\begin{ex}
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$. Khẳng định nào luôn đúng?
+\choice{\True $OA=OB=OC=OD$}{$AC\perp BD$ \sai{Hai đường chéo hình chữ nhật có luôn vuông góc không?}}{$AB=BC$ \sai{Hai cạnh kề của hình chữ nhật có luôn bằng nhau không?}}{$AC$ là tia phân giác của góc $BAD$ \sai{Đó có phải tính chất của mọi hình chữ nhật không?}}
+\loigiai{Hai đường chéo bằng nhau và cắt nhau tại trung điểm $O$ của mỗi đường nên $OA=OB=OC=OD$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận biết hình chữ nhật}
+\muctieu{Chọn dấu hiệu: ba góc vuông; hình bình hành có góc vuông hoặc hai đường chéo bằng nhau.}
+\yccd{Nhận biết được dấu hiệu để một hình bình hành là hình chữ nhật (ví dụ: hình bình hành có hai đường chéo bằng nhau là hình chữ nhật).}
+\cherry{Hình bình hành thêm gì thì thành hình chữ nhật?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(5.4,2.5),D(1.4,2.5); doan=AB,BC,CD,DA,AC,BD}}
+\luuy{Hai đường chéo của hình bình hành \textbf{chưa chắc} bằng nhau.}
+\cherry{Dựng đứng cho $\widehat{A}=90^\circ$ nào!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(4,2.5),D(0,2.5); doan=AB,BC,CD,DA,AC,BD; goc=DAB:v; thao=chon; dung=BD; chon=doan}}
+\lamhinh{Giờ đoạn nào bằng $AC$?}{Chuẩn! Hai đường chéo bằng nhau.}{Đoạn đó cũng nối hai đỉnh đối nhau.}
+\nhac{AB}{Đó là cạnh!}
+\nhac{BC}{Đó là cạnh!}
+\nhac{CD}{Đó là cạnh!}
+\nhac{DA}{Đó là cạnh!}
+\quytac{Dấu hiệu nhận biết}{Hình bình hành có một góc vuông là hình chữ nhật. Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.}
+\cherry{Đường chéo bằng nhau: phải là hình bình hành trước đã!}
+\luuy{Tứ giác có ba góc vuông thì góc thứ tư bằng $360^\circ-270^\circ=90^\circ$ nên đó là hình chữ nhật.}
+\begin{thu}{Hình bình hành $ABCD$ có $AC=BD$. Đó là hình gì?}
+\dung{Hình chữ nhật}{Hình bình hành có hai đường chéo bằng nhau.}
+\sai{Hình thoi}{Hình thoi có hai đường chéo bằng nhau hay vuông góc?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(6, 15)
+Hình bình hành $MNPQ$ có $MP=NQ={{a}}$ cm. Tứ giác $MNPQ$ là
+\choice{\True hình chữ nhật}{hình thoi \sai{Hai đường chéo bằng nhau hay vuông góc thì là hình thoi?}}{chưa đủ để kết luận \sai{Hình bình hành có hai đường chéo bằng nhau là hình gì?}}
+\loigiai{$MP$, $NQ$ là hai đường chéo. Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.}
+\end{ex}
+
+\begin{ex}
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Cần thêm điều kiện nào để $ABCD$ là hình chữ nhật?
+\choice{$OA=OC$ \sai{Hình bình hành nào cũng có điều này?}}{$AB=BC$ \sai{Hai cạnh kề bằng nhau cho ta hình gì?}}{\True $AC=BD$}{$AC\perp BD$ \sai{Hai đường chéo vuông góc cho ta hình gì?}}
+\loigiai{Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.}
+\end{ex}
+
+\begin{ex}
+%@ d = ngaunhien(6, 15)
+Tứ giác $ABCD$ có $\widehat{A}=\widehat{B}=\widehat{C}=90^\circ$ và $AC={{d}}$ cm. Độ dài $BD$ bằng
+\choice{\True ${{d}}$ cm}{${{d/2}}$ cm \sai{$BD$ là cả đường chéo hay một nửa?}}{${{2*d}}$ cm \sai{Tứ giác có ba góc vuông là hình gì? Đường chéo của nó thế nào?}}{Chưa đủ dữ kiện \sai{Tứ giác có ba góc vuông là hình gì?}}
+\loigiai{Tứ giác có ba góc vuông là hình chữ nhật nên hai đường chéo bằng nhau, do đó $BD=AC={{d}}$ cm.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 12)
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $\widehat{A}=90^\circ$ và $AB={{a}}$ cm. Độ dài $CD$ bằng
+\choice{\True ${{a}}$ cm}{${{2*a}}$ cm \sai{Tính thử các góc $B$, $D$, $C$. Tứ giác này là hình gì?}}{Chưa đủ dữ kiện \sai{Hai góc kề đáy $AB$ bằng nhau. Các góc còn lại thì sao?}}
+\loigiai{$\widehat{B}=\widehat{A}=90^\circ$ (hai góc kề đáy $AB$), $\widehat{D}=180^\circ-\widehat{A}=90^\circ$ (vì $AB\parallel CD$). Tứ giác có ba góc vuông là hình chữ nhật, nên $CD=AB={{a}}$ cm.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.}{Tứ giác có hai đường chéo bằng nhau là hình chữ nhật.}{\True Tứ giác có ba góc vuông là hình chữ nhật.}{Tứ giác có hai góc vuông là hình chữ nhật.}
+\loigiai{Tứ giác có hai đường chéo bằng nhau có thể là hình thang cân. Hình thang vuông có hai góc vuông nhưng không phải hình chữ nhật. Ba góc vuông thì góc thứ tư bằng $360^\circ-270^\circ=90^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng trung tuyến của tam giác vuông}
+\muctieu{Dùng: trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền.}
+\yccd{Giải thích được tính chất về hai đường chéo của hình chữ nhật.}
+\cherry{Tam giác vuông là nửa hình chữ nhật đấy!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),D(4,3),C(0,3),M(2,1.5); doan=AB,BD,DC,CA,MA,MB,MC,MD; to=ABC; goc=BAC:v; thao=chon; dung=MB,MC,MD; chon=doan}}
+\lamhinh{Chạm các đoạn bằng $MA$!}{Chuẩn! $MA=MB=MC=\dfrac{BC}{2}$.}{$ABDC$ là hình chữ nhật: nhìn hai đường chéo.}
+\nhac{AB}{Đó là cạnh góc vuông!}
+\nhac{CA}{Đó là cạnh góc vuông!}
+\nhac{BD}{Đó là cạnh hình chữ nhật!}
+\nhac{DC}{Đó là cạnh hình chữ nhật!}
+\tinhchat{Trung tuyến ứng với cạnh huyền}{Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền. Tam giác $ABC$ vuông tại $A$, $M$ là trung điểm của $BC$ thì \[AM=MB=MC=\dfrac{BC}{2}\]}
+\luuy{Ngược lại, nếu tam giác $ABC$ có đường trung tuyến $AM=\dfrac{BC}{2}$ thì $MA=MB=MC$, do đó hai tam giác $MAB$, $MAC$ cân tại $M$, nên $\widehat{BAC}=\widehat{B}+\widehat{C}$. Do đó $\widehat{BAC}=90^\circ$.}
+\tomtat{Tam giác $ABC$ vuông tại $A$, $M$ là trung điểm của $BC$. Lấy $D$ sao cho $M$ là trung điểm của $AD$ thì $ABDC$ là hình chữ nhật, hai đường chéo $AD=BC$, nên $AM=\dfrac{BC}{2}$.}
+\begin{thu}{Tam giác $ABC$ vuông tại $A$, $BC=10$ cm, $M$ là trung điểm $BC$. $AM=?$}
+\dung{$5$ cm}{Bằng nửa cạnh huyền.}
+\sai{$10$ cm}{$AM$ bằng cả cạnh huyền hay một nửa?}
+\sai{Chưa đủ dữ kiện}{Trung tuyến ứng với cạnh huyền có gì đặc biệt?}
+\end{thu}
+\begin{thu}{Nửa sân là tam giác $ABC$ vuông tại $A$, $BC=30$ m, cột cờ ở trung điểm $BC$. $A$ cách cột cờ?}
+\dung{$15$ m}{Trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền, tức là $30:2=15$.}
+\sai{$30$ m}{Bằng cả cạnh huyền hay một nửa?}
+\sai{Chưa đủ dữ kiện}{Trung tuyến ứng với cạnh huyền có gì đặc biệt?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ d = chon(8, 12, 14, 16, 18, 22)
+Tam giác $DEF$ vuông tại $D$ có $EF={{d}}$ cm, $K$ là trung điểm của $EF$. Tính $DK$ (đơn vị cm).
+\shortans{{{d/2}}}
+\saithuong{{{d}}}{$DK$ bằng cả cạnh huyền hay một nửa?}
+\saithuong{{{2*d}}}{$DK$ dài hơn hay ngắn hơn cạnh huyền?}
+\loigiai{$DK$ là trung tuyến ứng với cạnh huyền nên $DK=\dfrac{EF}{2}={{d/2}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 12)
+Tam giác $ABC$ vuông tại $A$, $M$ là trung điểm của $BC$, $AM={{a}}$ cm. Tính độ dài cạnh huyền $BC$ (đơn vị cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Trung tuyến $AM$ bằng cả cạnh huyền hay một nửa?}
+\loigiai{$AM=\dfrac{BC}{2}$ nên $BC=2\cdot{{a}}={{2*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(22, 42)
+%@ dieukien: a != 30
+Tam giác $ABC$ vuông tại $A$ có $\widehat{C}={{a}}^\circ$, $M$ là trung điểm của $BC$. Tính số đo góc $AMB$ (đơn vị độ).
+\shortans{{{2*a}}}
+\saithuong{{{180-2*a}}}{Đó là góc $AMC$. Góc $AMB$ quan hệ gì với nó?}
+\saithuong{{{90-a}}}{Đó là góc $B$. Góc cần tìm có đỉnh nào?}
+\loigiai{$MA=MC$ nên tam giác $MAC$ cân tại $M$ nên $\widehat{MAC}=\widehat{C}={{a}}^\circ$, $\widehat{AMC}=180^\circ-2\cdot{{a}}^\circ={{180-2*a}}^\circ$. Góc $AMB$ kề bù với góc $AMC$ nên $\widehat{AMB}={{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = ngaunhien(25, 40)
+%@ dieukien: b != 30
+Tam giác $ABC$ có đường trung tuyến $AM$ với $AM=\dfrac{1}{2}BC$ và $\widehat{B}={{b}}^\circ$. Số đo góc $C$ bằng
+\choice{${{b}}^\circ$ \sai{Tam giác này có cân tại $A$ không? Nó có gì đặc biệt?}}{\True ${{90-b}}^\circ$}{${{2*b}}^\circ$ \sai{Trung tuyến bằng nửa cạnh tương ứng thì tam giác có góc nào đặc biệt?}}{${{180-2*b}}^\circ$ \sai{Góc $A$ của tam giác này bằng bao nhiêu?}}
+\loigiai{$MA=MB=MC$ nên tam giác $MAB$ cân tại $M$ ($\widehat{MAB}=\widehat{B}$) và tam giác $MAC$ cân tại $M$ ($\widehat{MAC}=\widehat{C}$). Suy ra $\widehat{BAC}=\widehat{B}+\widehat{C}$, mà $\widehat{BAC}+\widehat{B}+\widehat{C}=180^\circ$ nên $\widehat{BAC}=90^\circ$. Do đó $\widehat{C}=90^\circ-{{b}}^\circ={{90-b}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(3, 12)
+Tam giác $ABC$ vuông tại $A$ có $BC={{2*a}}$ cm, $M$ là trung điểm của $BC$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $MA=MB=MC={{a}}$ cm.}{\True Tam giác $MAB$ cân tại $M$.}{$AM=BC$.}{$MB+MC={{a}}$ cm.}
+\loigiai{$AM$ là trung tuyến ứng với cạnh huyền nên $AM=\dfrac{BC}{2}={{a}}$ cm $=MB=MC$. Do đó tam giác $MAB$ cân tại $M$, và $MB+MC=BC={{2*a}}$ cm.}
+\end{extf}
+\end{tram}

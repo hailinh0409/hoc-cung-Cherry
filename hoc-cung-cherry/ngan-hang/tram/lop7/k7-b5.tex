@@ -1,0 +1,203 @@
+% =====================================================================
+% Toán 7 · Bài 5 (KNTT): Làm quen với số thập phân vô hạn tuần hoàn. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 3 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
+% Hình: trục số chia phần \hinhmau{truc-so} (trạm 1: đặt phân số lên vạch phần mười; trạm 3: làm tròn = vạch gần nhất).
+% Trạm 2 (chu kì) chưa có hình mẫu hợp: cần hình "phép chia dài, số dư lặp lại".
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b5), thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b5 · phan: dai-so
+% =====================================================================
+\chude{Làm quen với số thập phân vô hạn tuần hoàn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết phân số thành số thập phân}
+\muctieu{Chia tử cho mẫu; nhận ra số thập phân hữu hạn hay vô hạn tuần hoàn.}
+\yccd{Nhận biết được số thập phân hữu hạn và số thập phân vô hạn tuần hoàn.}
+\cherry{Chào \ten! Chia đều $2$ lít nước cam vào $5$ cốc.}
+\hinhrieng{\hinhmau{truc-so}{tu=0; den=1; chia=10; thao=dat; the=2/5,4/5; nhan=0.5}}
+\lamhinh{Kéo thẻ lên trục!}{Chuẩn! $\dfrac{2}{5}=0{,}4$.}{Mỗi vạch nhỏ là $0{,}1$.}
+\nhac{2/5}{$\dfrac{2}{5}=\dfrac{?}{10}$}
+\nhac{4/5}{$\dfrac{4}{5}=\dfrac{?}{10}$}
+\cherry{Còn chia $3$ cốc thì mỗi cốc mấy lít?}
+\dinhnghia{Hữu hạn, vô hạn tuần hoàn}{Chia tử cho mẫu. \\ Phép chia dừng: số thập phân hữu hạn. \[\dfrac{3}{4}=0{,}75\] Phép chia không dừng, có chữ số (nhóm chữ số) lặp lại mãi: số thập phân vô hạn tuần hoàn. \[\dfrac{1}{3}=0{,}333\ldots\]}
+\luuy{Mọi số hữu tỉ đều viết được dưới dạng số thập phân hữu hạn hoặc số thập phân vô hạn tuần hoàn.}
+\tomtat{Viết phân số thành số thập phân bằng cách chia tử cho mẫu. Phép chia dừng thì được số thập phân hữu hạn; phép chia không dừng, có chữ số (nhóm chữ số) lặp lại mãi thì được số thập phân vô hạn tuần hoàn. Mọi số hữu tỉ đều viết được dưới một trong hai dạng đó.}
+\begin{thu}{$\dfrac{3}{4}=\;?$}
+\dung{$0{,}75$}{$3:4=0{,}75$.}
+\sai{$0{,}34$}{Phân số là phép chia $3:4$!}
+\sai{$1{,}33$}{Tử chia cho mẫu, không phải mẫu chia tử!}
+\end{thu}
+\begin{thu}{$\dfrac{7}{20}$ là số thập phân…}
+\dung{hữu hạn}{$7:20=0{,}35$, phép chia dừng.}
+\sai{vô hạn tuần hoàn}{Chia thử $7:20$, có dừng không?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ b = chon(4, 5, 8, 20, 25)
+%@ a = ngaunhien(1, b - 1)
+%@ dieukien: ucln(a, b) == 1
+Viết $\dfrac{{{a}}}{{{b}}}$ dưới dạng số thập phân.
+\shortans{{{a/b}}}
+\saithuong{{{a}},{{b}}}{Dấu gạch phân số là phép chia ${{a}}:{{b}}$ đấy!}
+\loigiai{${{a}}:{{b}}={{a/b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(1, 3, 5, 7)
+%@ c = chon(1, 2)
+%@ d = ngaunhien(1, 6)
+%@ e = chon(1, 2, 4, 5, 7, 8)
+Phân số nào viết được dưới dạng số thập phân hữu hạn?
+\choice{\True $\dfrac{{{a}}}{8}$}{$\dfrac{{{c}}}{3}$ \sai{Chia ${{c}}:3$ thử: phép chia có dừng không?}}{$\dfrac{{{d}}}{7}$ \sai{Chia ${{d}}:7$ thử: phép chia có dừng không?}}{$\dfrac{{{e}}}{9}$ \sai{Chia ${{e}}:9$ thử: có chữ số lặp lại mãi không?}}
+\loigiai{${{a}}:8={{a/8}}$, phép chia dừng nên được số thập phân hữu hạn. Các phép chia ${{c}}:3$, ${{d}}:7$, ${{e}}:9$ không dừng, có chữ số (nhóm chữ số) lặp lại mãi.}
+\end{ex}
+
+\begin{ex}
+Phân số nào viết được dưới dạng số thập phân vô hạn tuần hoàn?
+\choice{\True $-\dfrac{5}{14}$}{$\dfrac{6}{15}$ \sai{Rút gọn rồi chia thử: phép chia có dừng không?}}{$\dfrac{9}{36}$ \sai{Rút gọn rồi chia thử: phép chia có dừng không?}}{$\dfrac{7}{20}$ \sai{Chia $7:20$ thử: phép chia có dừng không?}}
+\loigiai{$\dfrac{6}{15}=\dfrac{2}{5}=0{,}4$; $\dfrac{9}{36}=\dfrac{1}{4}=0{,}25$; $\dfrac{7}{20}=0{,}35$; cả ba đều là số thập phân hữu hạn. Còn $-\dfrac{5}{14}=-0{,}3571428571\ldots=-0{,}3(571428)$ là số thập phân vô hạn tuần hoàn.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{3}{15}$ viết được dưới dạng số thập phân hữu hạn}{$\dfrac{2}{3}=0{,}6$}{$\dfrac{5}{12}$ viết được dưới dạng số thập phân hữu hạn}{\True Mọi số hữu tỉ đều viết được dưới dạng số thập phân hữu hạn hoặc vô hạn tuần hoàn}
+\loigiai{$\dfrac{3}{15}=\dfrac{1}{5}=0{,}2$. $\dfrac{2}{3}=0{,}666\ldots$, không phải $0{,}6$. $\dfrac{5}{12}=0{,}41666\ldots=0{,}41(6)$ là số thập phân vô hạn tuần hoàn.}
+\end{extf}
+
+\begin{exfb}
+%@ b = chon(8, 16, 40, 50, 125)
+%@ a = ngaunhien(1, b - 1)
+%@ dieukien: ucln(a, b) == 1 && a > 2
+Viết $-\dfrac{{{a}}}{{{b}}}$ dưới dạng số thập phân.
+\shortans{{{-a/b}}}
+\saithuong{{{a/b}}}{Phân số âm thì số thập phân mang dấu gì?}
+\loigiai{${{a}}:{{b}}={{a/b}}$ nên $-\dfrac{{{a}}}{{{b}}}={{-a/b}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra chu kì}
+\muctieu{Tìm chu kì và viết gọn số thập phân vô hạn tuần hoàn bằng dấu ngoặc.}
+\yccd{Nhận biết được số thập phân hữu hạn và số thập phân vô hạn tuần hoàn.}
+\dinhnghia{Chu kì}{Trong số thập phân vô hạn tuần hoàn, chữ số (nhóm chữ số) lặp lại mãi gọi là chu kì, viết gọn trong dấu ngoặc: \[0{,}272727\ldots=0{,}(27)\] \[\dfrac{1}{6}=0{,}1666\ldots=0{,}1(6)\]}
+\tomtat{Trong số thập phân vô hạn tuần hoàn, chữ số hoặc nhóm chữ số lặp lại mãi gọi là chu kì, viết gọn trong dấu ngoặc. Ví dụ $0{,}272727\ldots=0{,}(27)$ có chu kì $27$; $0{,}1666\ldots=0{,}1(6)$ có chu kì $6$.}
+\begin{thu}{Viết gọn $0{,}545454\ldots$}
+\dung{$0{,}(54)$}{Nhóm $54$ lặp lại mãi.}
+\sai{$0{,}(5)$}{Chữ số $5$ có đứng liền nhau mãi không?}
+\sai{$0{,}5(4)$}{$5$ có lặp lại không, hay chỉ có $4$?}
+\end{thu}
+\begin{thu}{Chu kì của $2{,}1(36)$?}
+\dung{$36$}{Trong ngoặc là chu kì.}
+\sai{$136$}{Chữ số $1$ có lặp lại không?}
+\sai{$2$}{Chu kì nằm sau dấu phẩy, trong ngoặc.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: a != b
+Viết gọn $0{,}{{a}}{{b}}{{a}}{{b}}{{a}}{{b}}\ldots$
+\choice{\True $0{,}({{a}}{{b}})$}{$0{,}({{a}})$ \sai{Chỉ một chữ số lặp lại sao? Nhìn kĩ nhóm lặp.}}{$0{,}{{a}}({{b}})$ \sai{Chữ số ${{a}}$ có lặp lại không?}}{$0{,}({{b}}{{a}})$ \sai{Nhóm lặp bắt đầu từ chữ số nào sau dấu phẩy?}}
+\loigiai{Nhóm ${{a}}{{b}}$ lặp lại ngay sau dấu phẩy nên viết $0{,}({{a}}{{b}})$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 8)
+Viết $\dfrac{{{a}}}{9}$ dưới dạng số thập phân. Chu kì là số nào?
+\shortans{{{a}}}
+\saithuong{9}{Chia thử ${{a}}:9$, chữ số nào lặp lại trong thương?}
+\loigiai{${{a}}:9=0{,}{{a}}{{a}}{{a}}\ldots=0{,}({{a}})$, chu kì là ${{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 10)
+Viết $\dfrac{{{a}}}{11}$ dưới dạng số thập phân. Chu kì là số nào?
+\shortans{{{9*a}}}
+\saithuong{{{a}}}{Chia thật ${{a}}:11$ ra vài chữ số chưa?}
+\loigiai{${{a}}:11=0{,}{{9*a}}{{9*a}}\ldots=0{,}({{9*a}})$, chu kì là ${{9*a}}$.}
+\end{exfb}
+
+\begin{ex}
+Viết $\dfrac{7}{12}$ dưới dạng số thập phân, ta được
+\choice{\True $0{,}58(3)$}{$0{,}(583)$ \sai{Chia tiếp vài chữ số: cả nhóm $583$ có lặp lại không?}}{$0{,}5(83)$ \sai{Chia tiếp: nhóm $83$ có lặp lại không?}}{$0{,}583$ \sai{Phép chia $7:12$ có dừng không?}}
+\loigiai{$7:12=0{,}58333\ldots=0{,}58(3)$.}
+\end{ex}
+
+\begin{extf}
+Cho $x=12{,}3(45)$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chu kì của $x$ là $45$}{Chữ số thứ ba sau dấu phẩy của $x$ là $4$}{\True $\dfrac{1}{6}=0{,}1(6)$}{$0{,}(3)=0{,}3$}
+\loigiai{$x=12{,}3454545\ldots$ có chu kì $45$, chữ số thứ ba sau dấu phẩy là $5$. $1:6=0{,}1666\ldots=0{,}1(6)$. $0{,}(3)=0{,}333\ldots$ khác $0{,}3$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Làm tròn số thập phân vô hạn}
+\muctieu{Làm tròn số thập phân vô hạn tuần hoàn đến hàng cho trước.}
+\yccd{Thực hiện được ước lượng và làm tròn số căn cứ vào độ chính xác cho trước.}
+\hinhrieng{\hinhmau{truc-so}{tu=0; den=1; chia=10; thao=chon; dung=0.7; nhan=0.5}}
+\lamhinh{$0{,}666\ldots$ gần vạch nào nhất?}{Chuẩn! $0{,}666\ldots\approx 0{,}7$.}{Nó nằm giữa hai vạch nào?}
+\nhac{0,6}{Chữ số bỏ đi là $6$, lớn hay nhỏ hơn $5$?}
+\nhac{0,5}{$0{,}666\ldots$ lớn hơn $0{,}6$ rồi!}
+\quytac{Làm tròn}{Bỏ các chữ số sau hàng làm tròn (ở phần nguyên thì thay bằng $0$). \\ Nếu chữ số đầu tiên bị bỏ đi lớn hơn hoặc bằng $5$ thì cộng $1$ vào chữ số hàng làm tròn; \\ nếu nhỏ hơn $5$ thì giữ nguyên chữ số hàng làm tròn.}
+\cherry{Viết thêm vài chữ số của chu kì, rồi mới làm tròn.}
+\vidu{Làm tròn $0{,}(3)$ đến hàng phần trăm.}{$0{,}333\ldots\approx 0{,}33$}
+\tomtat{Muốn làm tròn số thập phân vô hạn tuần hoàn, viết thêm vài chữ số của chu kì rồi làm tròn như số thập phân thường: chữ số đầu tiên bị bỏ đi lớn hơn hoặc bằng $5$ thì cộng $1$ vào chữ số hàng làm tròn; nhỏ hơn $5$ thì giữ nguyên.}
+\begin{thu}{Làm tròn $1{,}(27)$ đến hàng phần trăm.}
+\dung{$1{,}27$}{$1{,}2727\ldots$ có chữ số bỏ đi là $2<5$.}
+\sai{$1{,}28$}{Chữ số bỏ đi là mấy?}
+\sai{$1{,}3$}{Hàng phần trăm: giữ hai chữ số sau dấu phẩy.}
+\end{thu}
+\luuy{Muốn làm tròn một số âm, ta làm tròn số đối của nó rồi thêm dấu trừ vào trước kết quả.}
+\cherry{Nhớ $2$ lít nước cam không?}
+\begin{thu}{$2$ lít chia đều $3$ cốc. Mỗi cốc khoảng mấy lít (làm tròn đến hàng phần mười)?}
+\dung{$0{,}7$ lít}{$2:3=0{,}(6)=0{,}666\ldots\approx 0{,}7$.}
+\sai{$0{,}6$ lít}{Chữ số bỏ đi là $6$, lớn hay nhỏ hơn $5$?}
+\sai{$0{,}67$ lít}{Hàng phần mười: giữ một chữ số sau dấu phẩy.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(5, 8)
+Làm tròn ${{a}}{,}({{b}})$ đến hàng phần mười.
+\choice{\True ${{a+(b+1)/10}}$}{${{a+b/10}}$ \sai{Chữ số bỏ đi là mấy? Có $\ge 5$ không?}}{${{a+b/10+b/100}}$ \sai{Hàng phần mười: giữ mấy chữ số sau dấu phẩy?}}{${{a}}$ \sai{Còn giữ chữ số hàng phần mười chứ!}}
+\loigiai{${{a}}{,}({{b}})={{a}}{,}{{b}}{{b}}{{b}}\ldots$; chữ số bỏ đi là ${{b}}\ge 5$ nên ta được ${{a+(b+1)/10}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(5, 9)
+%@ c = ngaunhien(0, 8)
+%@ dieukien: b != c
+Làm tròn ${{a}}{,}({{b}}{{c}})$ đến hàng phần trăm.
+\shortans{{{a+b/10+(c+1)/100}}}
+\saithuong{{{a+b/10+c/100}}}{Viết thêm một chữ số của chu kì: chữ số bỏ đi là mấy?}
+\loigiai{${{a}}{,}({{b}}{{c}})={{a}}{,}{{b}}{{c}}{{b}}{{c}}\ldots$; chữ số bỏ đi là ${{b}}\ge 5$ nên ta được ${{a+b/10+(c+1)/100}}$.}
+\end{exfb}
+
+\begin{exfb}
+Tính $17:11$ rồi làm tròn kết quả đến hàng phần trăm.
+\shortans{1,55}
+\saithuong{1,54}{Chữ số hàng phần nghìn là mấy?}
+\saithuong{1,5}{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}
+\loigiai{$17:11=1{,}545454\ldots=1{,}(54)$. Chữ số hàng phần nghìn là $5$ nên làm tròn được $1{,}55$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(5, 8)
+Làm tròn $-{{a}}{,}({{b}})$ đến hàng phần mười.
+\choice{\True ${{-(a+(b+1)/10)}}$}{${{-(a+b/10)}}$ \sai{Làm như số dương rồi thêm dấu trừ. Chữ số bỏ đi là mấy?}}{${{a+(b+1)/10}}$ \sai{Dấu trừ đâu rồi?}}{${{-a}}$ \sai{Còn giữ chữ số hàng phần mười chứ!}}
+\loigiai{${{a}}{,}({{b}})\approx{{a+(b+1)/10}}$ (chữ số bỏ đi là ${{b}}\ge 5$), nên $-{{a}}{,}({{b}})\approx{{-(a+(b+1)/10)}}$.}
+\end{ex}
+
+\begin{extf}
+Cho $x=2{,}(36)$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Làm tròn $x$ đến hàng phần mười được $2{,}4$}{\True Làm tròn $x$ đến hàng phần trăm được $2{,}36$}{Làm tròn $x$ đến hàng đơn vị được $3$}{Làm tròn $x$ đến hàng phần nghìn được $2{,}363$}
+\loigiai{$x=2{,}363636\ldots$. Hàng phần mười: bỏ $6\ge 5$, được $2{,}4$. Hàng phần trăm: bỏ $3<5$, được $2{,}36$. Hàng đơn vị: bỏ $3<5$, được $2$. Hàng phần nghìn: bỏ $6\ge 5$, được $2{,}364$.}
+\end{extf}
+\end{tram}

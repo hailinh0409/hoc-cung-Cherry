@@ -51,9 +51,14 @@
 .chat-feedback[data-warn] {background:#fff0d7;color:#823e0c}
 .chat-hint {font-size:14px;color:var(--chat-muted)}
 .chat-math {display:block;text-align:center;overflow-x:auto;margin:7px 0}
+/* ảnh đời sống \anh: giữ sẵn khung 3:2 trước khi ảnh tải xong để chat không giật */
+.chat-photo img {display:block;width:100%;max-width:420px;height:auto;aspect-ratio:3/2;border-radius:16px;background:#efe6d6}
 .chat-math mjx-container[display="true"] {margin:.3em 0!important}
-.chat-steps {margin:6px 0;padding-left:24px}
-.chat-steps li + li {margin-top:8px}
+/* lời giải ví dụ: lưới hai cột, vế trái căn phải để các dấu "=" thẳng hàng (thầy chốt 01/12/2026) */
+.chat-steps {display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:8px;margin:8px 0 2px}
+.chat-steps>.chat-line {grid-column:1/-1}
+.chat-eq {grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline}
+.chat-eq>span:first-child {text-align:right;white-space:nowrap;padding-right:.28em}
 .chat-pip {position:absolute;right:12px;top:92px;z-index:2;width:118px;background:white;border:2px solid var(--chat-teal);border-radius:12px;box-shadow:0 3px 10px #0002;padding:3px;color:var(--chat-teal)!important;font-size:12px!important}
 .chat-pip svg,.chat-pip img {max-height:66px;pointer-events:none}
 .chat-pane {position:absolute;z-index:3;inset:0;margin:0;border:0;padding:0;background:var(--chat-app);color:var(--chat-ink);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
@@ -104,3 +109,116 @@
 .chat-step-row {display:flex;gap:8px;align-items:stretch}
 .chat-step-row .chat-action {flex:1}
 .chat-step-row .chat-back {flex:0 0 auto;padding-inline:14px;border-color:var(--chat-line);color:var(--chat-muted)!important;font-weight:600!important}
+
+/* Hình mẫu tập hợp (client/taphop.js) */
+.th-wrap{display:flex;flex-direction:column;gap:6px}
+.chat-figure svg.th{touch-action:none;user-select:none;-webkit-user-select:none;max-height:none}
+.th-tok{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.th-tok.live{cursor:grab}
+.th-tok.drag{transition:none;cursor:grabbing}
+.th-tok .th-pad{fill:#fff;stroke:#ece3d1;stroke-width:2}
+.th-tok.live .th-pad{stroke:#9ad8d6}
+.th-tok.glow .th-pad{stroke:#f08a24;stroke-width:4}
+.th-tok:focus-visible .th-pad{stroke:#ffd23f;stroke-width:4}
+.th-tok:focus{outline:none}
+.th-tok.shake{animation:th-shake .4s}
+@keyframes th-shake{20%{translate:-7px 0}40%{translate:7px 0}60%{translate:-5px 0}80%{translate:5px 0}}
+.th-lbl{font:800 22px "Baloo 2",system-ui,sans-serif;fill:#14323a}
+.ts-num{font:800 18px "Baloo 2",system-ui,sans-serif;fill:#14323a}
+.th-lbl.ts-sm{font-size:17px}
+.ts-tok.done .th-pad{fill:#e5484d;stroke:#e5484d}
+.ts-tok.done .th-lbl{fill:#fff}
+.th-line{text-align:center;font:800 22px/1.4 "Baloo 2",system-ui,sans-serif;background:#f4f8f8;border-radius:12px;padding:3px 10px}
+.th-line b{color:#e5484d}
+.th-ic{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em}
+@media (prefers-reduced-motion:reduce){.th-tok{transition:none}.th-tok.shake{animation:none}}
+/* Hình mẫu tính từng bước, lũy thừa (client/tinhbuoc.js, client/luythua.js): chạm chỉ để chọn, Kiểm tra mới chấm */
+.tb,.lt{font-family:"Times New Roman",Times,serif;font-weight:400}
+.lt .th-lbl{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
+.lt .lt-cap{font:700 14px "Be Vietnam Pro",system-ui,sans-serif}
+.th-tok.tb-tok.live,.th-tok.lt-tok.live{cursor:pointer}
+.tb-tok .th-pad{fill:#f1faf9;stroke:#9ad8d6;stroke-width:1.6}
+.th-tok.sel .th-pad{fill:#ffd23f;stroke:#e0a800;stroke-width:2.5}
+.th-tok.bad .th-pad{stroke:#e5484d;stroke-width:3}
+.lt-tok.ok .th-pad{fill:#e3f6ec;stroke:#1f8a57;stroke-width:3}
+.lt-tok:not(.live):not(.ok){opacity:.5}
+.lt-hint .th-pad{fill:#fff8e6;stroke:#f0c36b;stroke-dasharray:5 4;animation:lt-pulse 1.6s ease-in-out infinite}
+@keyframes lt-pulse{50%{stroke:#f08a24}}
+.lt-in{animation:lt-in .35s both}
+@keyframes lt-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lt-hint .th-pad,.lt-in{animation:none}}
+
+/* ---- Giao diện chat mới (thầy duyệt bản thử "Cherry – khung chat mới", 29–30/11/2026) ----
+   Phông tròn đậm Nunito; thanh trên xanh đêm; Cherry bạn gái to rõ; bong bóng, thẻ, hình không viền, đổ bóng nhẹ;
+   đáp án ô to bấm được; sai thì nhắc màu vàng ấm; nút dưới đỏ Cherry. */
+.cherry-chat{font-family:"Nunito","Baloo 2",system-ui,sans-serif;font-weight:600;background:#fbf6ec}
+.cherry-chat strong,.cherry-chat b{font-weight:900}
+.chat-top{background:#0b4654;color:#fff;padding:10px 14px 8px}
+.chat-top button{background:#ffffff1c;color:#fff;font-weight:800}
+.chat-top .chat-close{color:#fff}
+.chat-progress{background:#ffffff26;height:9px}
+.chat-progress b{background:#ffd23f}
+.chat-current{background:#0b4654;color:#a9d3d6;padding:0 16px 12px;font-size:12.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.chat-turn{grid-template-columns:44px minmax(0,1fr);gap:8px}
+.chat-avatar{display:block;width:44px;height:44px;border-radius:50%;background:#fff3e8;border:3px solid #fff;box-shadow:0 3px 8px #12313a22;overflow:hidden}
+.chat-avatar svg{display:block;width:100%;height:100%}
+.chat-bubble{border:0;border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:17.5px;font-weight:700;line-height:1.5;box-shadow:0 1px 0 #ece3d1,0 4px 14px #12313a0d}
+.chat-bubble strong{background:linear-gradient(transparent 55%,#ffe58a 55%);padding:0 2px}
+.chat-question{font-weight:800}
+.chat-knowledge{border:0;border-radius:22px;padding:12px 15px;box-shadow:0 1px 0 #ece3d1,0 6px 18px #12313a14}
+.chat-label{font-weight:900;letter-spacing:.03em}
+.chat-figure{border:0;border-radius:22px;padding:8px;box-shadow:0 1px 0 #ece3d1,0 4px 14px #12313a0d}
+.chat-answer{background:#0b4654;border-radius:20px 20px 6px 20px;padding:8px 15px;font-size:16.5px;font-weight:800}
+.chat-choice{border:0;border-radius:18px;min-height:56px;font-size:18px;font-weight:800;box-shadow:inset 0 0 0 2.5px #ece3d1,0 4px 0 #ece3d1}
+.chat-choice:active{transform:translateY(2px)}
+.chat-choice[data-wrong]{background:#fdeef0;color:#b42318;box-shadow:inset 0 0 0 2.5px #f3b5b9;opacity:.6;text-decoration:line-through}
+.chat-action{border:0;border-radius:18px;min-height:52px;box-shadow:inset 0 0 0 2.5px #14a3a0,0 4px 0 #9ad8d6}
+.chat-feedback{border-radius:20px;font-size:16.5px;font-weight:700;background:#e7f7ef;color:#11613c;box-shadow:inset 0 0 0 2px #a9e2c7}
+.chat-feedback[data-wrong]{background:#fff4dc;color:#7a4b00;box-shadow:inset 0 0 0 2px #ffd88c}
+.chat-dock{border-top:0;background:linear-gradient(#fbf6ec00,#fbf6ec 30%)}
+.chat-dock button{background:#ef3b55;box-shadow:inset 0 -5px 0 #b81a37;border-radius:18px;min-height:56px;font:800 19px "Baloo 2",system-ui,sans-serif}
+.chat-dock button:disabled{background:#e9e1d0;color:#8a7b5c;box-shadow:inset 0 -4px 0 #d8ccb2}
+.chat-dock .chat-recap-button{background:#fff;color:#0b4654;box-shadow:inset 0 0 0 2.5px #0b4654}
+@media (prefers-reduced-motion:reduce){.chat-choice:active{transform:none}}
+/* công thức nhỏ trong dòng (∈ A…) hay rộng hơn khung 1–2 px: không hiện thanh cuộn xám; công thức dài vẫn vuốt ngang được */
+.cherry-chat mjx-container:not([display="true"]){padding:0 2px;scrollbar-width:none}
+.cherry-chat mjx-container::-webkit-scrollbar{display:none}
+/* nút trong chat: thắng quy tắc chung ".cherry-chat button {font:inherit}" */
+.cherry-chat .chat-choice{font-size:18px;font-weight:800}
+.cherry-chat .chat-action{font-weight:800}
+.cherry-chat .chat-dock button{font:800 19px "Baloo 2",system-ui,sans-serif}
+/* Cân độ đậm chữ và công thức (thầy chốt 30/11/2026): chữ đọc trong bong bóng nửa đậm (600), chỉ \textbf, nút, nhãn, tiêu đề đậm;
+   công thức được viền nét mỏng (app2.css) cho dày gần bằng chữ 600. */
+.chat-bubble,.chat-feedback{font-weight:600}
+.chat-question,.chat-answer{font-weight:700}
+/* Chọn rồi bấm Kiểm tra (thầy chốt 30/11/2026): đáp án đang chọn viền đậm; xong thì đúng xanh, chọn sai đỏ, còn lại mờ */
+.cherry-chat .chat-choice[aria-pressed="true"]{background:#e3f1f3;color:#0b4654;box-shadow:inset 0 0 0 3.5px #0b4654,0 4px 0 #0b4654}
+.chat-choice[data-mark]{display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:800;background:#fff}
+.chat-choice[data-mark="right"]{background:#e7f7ef;color:#11613c;box-shadow:inset 0 0 0 3px #3fae5a,0 4px 0 #a9e2c7}
+.chat-choice[data-mark="wrong"]{background:#fdeef0;color:#b42318;box-shadow:inset 0 0 0 3px #f3b5b9,0 4px 0 #f3b5b9}
+.chat-choice[data-mark="dim"]{opacity:.45}
+/* Câu lấy sao trong chat của trạm (30/11/2026) */
+.chat-label[data-kind="sao"]{background:#ffd23f;color:#5a4300}
+.chat-label[data-kind="again"]{background:#e3f1f3;color:#0b4654}
+.sao-tf{display:flex;flex-direction:column;gap:8px}
+.sao-row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:8px 8px 8px 12px;box-shadow:inset 0 0 0 2px #ece3d1;font-weight:600}
+.sao-row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.sao-row.ok{box-shadow:inset 0 0 0 2.5px #3fae5a;background:#ecf8ee}
+.sao-row.no{box-shadow:inset 0 0 0 2.5px #f3b5b9;background:#fdeef0}
+.sao-tfb{display:flex;gap:6px;flex:none}
+.cherry-chat .sao-tfb button{width:44px;height:44px;border:0;border-radius:12px;background:#f4f8f8;color:#14323a;font:800 18px "Baloo 2",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #d5e6e6}
+.cherry-chat .sao-tfb button[aria-pressed="true"]{background:#0b4654;color:#fff;box-shadow:none}
+.cherry-chat .sao-tfb button:disabled{opacity:.75}
+.sao-box{min-height:54px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2.5px #9ad8d6;display:flex;align-items:center;justify-content:center;font:800 26px "Baloo 2",system-ui,sans-serif;color:#14323a}
+.sao-box i{font:700 16px Nunito,system-ui,sans-serif;color:#9a8f78;font-style:normal}
+.sao-box.ok{box-shadow:inset 0 0 0 2.5px #3fae5a;background:#ecf8ee}
+.sao-box.no{box-shadow:inset 0 0 0 2.5px #f3b5b9;background:#fdeef0}
+.sao-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cherry-chat .sao-pad button{min-height:46px;border:0;border-radius:12px;background:#0b4654;color:#fff;font:800 20px "Baloo 2",system-ui,sans-serif;box-shadow:inset 0 -3px 0 #06303a}
+.cherry-chat .sao-pad button:nth-last-child(-n+2){grid-column:span 2}
+/* nút dưới cùng khi đang là "Kiểm tra": vàng như nút Kiểm tra ở màn câu hỏi riêng; chấm xong đổi về đỏ "Tiếp tục" */
+.cherry-chat .chat-dock button.is-check{background:#ffd23f;color:#5a4300;box-shadow:inset 0 -5px 0 #d6a90b}
+.cherry-chat .sao-pad button:disabled{opacity:.5}
+.chat-stars{background:#fff;border-radius:18px;padding:10px;box-shadow:0 2px 10px #0b465414;text-align:center}
+.chat-stars .bigstars{margin:0}
+.chat-stars .tramchest{margin-top:6px}

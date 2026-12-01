@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bộ phận nhân vật – xem thử</title>
+<style>body{font-family:system-ui,sans-serif;background:#f3f6fb;margin:16px;color:#1d2b36}h2{font-size:16px;margin:18px 0 6px}.row{display:flex;flex-wrap:wrap;gap:10px}.c{background:#fff;border-radius:12px;padding:6px;text-align:center;font-size:11px;box-shadow:0 1px 3px #0001}</style></head><body>
+<h1 style="font-size:20px">Bộ phận nhân vật (bản mẫu hướng A, C)</h1>
+<div id="out"></div>
+<script src="../../hoc-cung-cherry/client/art.js"></script>
+<script src="../../hoc-cung-cherry/client/items.js"></script>
+<script src="chibi.js"></script>
+<script>
+const row=(t,arr,f)=>`<h2>${t}</h2><div class="row">${arr.map((x,i)=>`<div class="c">${f(i)}<br>${x[0]}</div>`).join('')}</div>`;
+out.innerHTML=row('Kiểu tóc',HAIR,i=>chibi({hair:i,hc:i%4},90))+row('Màu tóc',HAIRC,i=>chibi({hair:3,hc:i},90))+row('Mắt',EYES,i=>chibi({eyes:i,hair:0},90))+row('Miệng',MOUTH,i=>chibi({mouth:i,hair:4,hc:1},90))+row('Áo',OUTFIT,i=>chibi({outfit:i,oc:i,hair:i},90))+row('Màu da',SKIN.map(()=>['']),i=>chibi({skin:i,hair:i},90))
++row('Đồ cũ của cửa hàng mặc lên nhân vật',[['Mũ len'],['Kính tròn'],['Nơ'],['Khung lửa'],['Mũ Cherry'],['Kính râm + nền']],i=>chibi({hair:[0,3,5,1,4,2][i],hc:i},90,[{hat:'hat-len-4'},{glass:'glass-tron-7'},{acc:'acc-nobuom-0'},{frame:'frame-lua'},{hat:'hat-cherry'},{glass:'glass-ram-7',bg:'bg-g1'}][i]))
++row('Hạng Thi đấu → khung',TIERC,i=>tierRing(i,110,chibi({hair:i%8,hc:i%5},96)))
++row('Con vật cũ → thú cưng',ANIMALS.map(a=>[a.n]),i=>pet(i,60));
+</script></body></html>

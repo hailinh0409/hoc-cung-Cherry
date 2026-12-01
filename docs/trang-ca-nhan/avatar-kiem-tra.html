@@ -1,0 +1,31 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra đồ trên 8 bạn</title>
+<style>
+body{margin:0;background:#0f3b44;color:#fffaf2;font:14px system-ui}
+h1{font:800 18px system-ui;margin:14px}
+.bar{display:flex;gap:8px;align-items:center;margin:0 14px 10px;flex-wrap:wrap}
+.bar button{border:0;border-radius:10px;padding:6px 10px;font:700 12px system-ui;cursor:pointer;background:#0004;color:#a9d3d6}
+.bar button.on{background:#ffd23f;color:#1d2b36}
+table{border-collapse:collapse;margin:0 8px}
+td{padding:3px;text-align:center;vertical-align:middle}
+td.n{text-align:left;font:700 12px system-ui;min-width:120px;color:#ffd23f}
+td.n small{display:block;color:#a9d3d6;font-weight:500}
+tr:nth-child(even){background:#ffffff08}
+</style></head><body>
+<h1>Mọi món đồ × 8 bạn</h1>
+<div class="bar" id="bar"></div>
+<table id="t"></table>
+<script src="avatar-do.js"></script>
+<script src="avatar-ve.js"></script>
+<script>
+let SZ=96,MAUI=0;
+function draw(){
+ bar.innerHTML='Cỡ: '+[44,96,160].map(s=>`<button data-s="${s}" class="${s===SZ?'on':''}">${s} px</button>`).join('')+
+  ' · Màu món đổi màu: '+[0,2,4,7,9].map(i=>`<button data-m="${i}" class="${i===MAUI?'on':''}">${MAU[i]}</button>`).join('');
+ const ids=Object.keys(AV);
+ t.innerHTML=DO.map(d=>{const eq={};eq[d.slot]=d.slot==='bg'?{k:KEY(d)}:{k:KEY(d),c:MAUI};
+  return `<tr><td class="n">${d.ten}<small>${d.slot} · ${d.loai}${d.dk?' · 🔒':''}</small></td>`+ids.map(k=>`<td>${ava(k,SZ,eq)}</td>`).join('')+'</tr>'}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)SZ=+b.dataset.s;if(b.dataset.m)MAUI=+b.dataset.m;draw()});
+draw();
+</script></body></html>

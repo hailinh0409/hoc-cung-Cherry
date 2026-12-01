@@ -1,0 +1,258 @@
+% =====================================================================
+% Toán 9 · Bài 8 (KNTT): Khai căn bậc hai với phép nhân và phép chia.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: dòng đẳng thức \hinhmau{dang-thuc} có dấu căn thật \sqrt{…} (trạm 1: \sqrt{16·25} = 4·5; trạm 2: \sqrt{2}·\sqrt{8} = \sqrt{16};
+%       trạm 4: \frac{\sqrt{50}}{\sqrt{2}} = \sqrt{25}), trục số chia phần \hinhmau{truc-so} (trạm 3: chạm điểm √(9/25) = 3/5).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b8) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k9-b8 · phan: dai-so
+% =====================================================================
+\chude{Khai căn bậc hai với phép nhân và phép chia}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai căn của một tích}
+\muctieu{Tính $\sqrt{ab}=\sqrt{a}\cdot\sqrt{b}$ bằng cách khai căn từng thừa số.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\cherry{Chào \ten! Vườn hình chữ nhật dài $25$ m, rộng $16$ m.}
+\begin{thu}{Diện tích vườn?}
+\dung{$400\text{ m}^2$}{$25\cdot 16=400$.}
+\sai{$41\text{ m}^2$}{Diện tích: nhân hay cộng?}
+\sai{$82\text{ m}^2$}{Đó là chu vi!}
+\end{thu}
+\cherry{Đổi thành vườn vuông cùng diện tích: cạnh bao nhiêu?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\sqrt{16\cdot 25} = \sqrt{16}\cdot\sqrt{25}; dong2=\sqrt{16\cdot 25} = 4·5; dong3=\sqrt{16\cdot 25} = 20; mui1=khai từng căn; mui2=nhân}}
+\quytac{Căn của một tích}{\[\sqrt{ab}=\sqrt{a}\cdot\sqrt{b}\] với $a\ge 0$, $b\ge 0$.}
+\luuy{Không tách căn của một tổng, chẳng hạn $\sqrt{16+9}=5$, còn $\sqrt{16}+\sqrt{9}=7$.}
+\tomtat{Với $a\ge 0$, $b\ge 0$, ta có $\sqrt{ab}=\sqrt{a}\cdot\sqrt{b}$. Muốn khai căn một tích, ta khai căn từng thừa số rồi nhân các kết quả. Ví dụ $\sqrt{16\cdot 25}=4\cdot 5=20$. Chú ý: không tách căn của một tổng, $\sqrt{16+9}\ne\sqrt{16}+\sqrt{9}$.}
+\begin{thu}{$\sqrt{9\cdot 49}=\;?$}
+\dung{$21$}{$3\cdot 7=21$.}
+\sai{$10$}{Căn của tích: nhân hay cộng?}
+\sai{$441$}{Đã khai căn chưa?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 8)
+%@ dieukien: a != b && a*b < 32 && !(a == 3 && b == 7)
+Giá trị của $\sqrt{{{a*a}}\cdot{{b*b}}}$ bằng
+\choice{\True ${{a*b}}$}{${{a+b}}$ \sai{Căn của một tích: nhân hay cộng các kết quả?}}{${{a*a*b*b}}$ \sai{Đã khai căn chưa?}}{${{2*a*b}}$ \sai{Khai căn từng thừa số rồi nhân lại thử.}}
+\loigiai{$\sqrt{{{a*a}}\cdot{{b*b}}}=\sqrt{{{a*a}}}\cdot\sqrt{{{b*b}}}={{a}}\cdot{{b}}={{a*b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 7)
+%@ dieukien: a != b
+Tính $\sqrt{{{a*a*10}}\cdot{{b*b*10}}}$.
+\shortans{{{10*a*b}}}
+\saithuong{{{a*b}}}{Còn thừa số $10\cdot 10$ thì sao?}
+\saithuong{{{100*a*b}}}{$\sqrt{100}$ bằng mấy?}
+\loigiai{$\sqrt{{{a*a*10}}\cdot{{b*b*10}}}=\sqrt{{{a*a}}\cdot{{b*b}}\cdot 100}={{a}}\cdot{{b}}\cdot 10={{10*a*b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(4, 9)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p != q
+Giá trị của $\sqrt{0{,}{{p*p}}\cdot{{q*q}}}$ bằng
+\choice{\True ${{p*q/10}}$}{${{p*q}}$ \sai{$\sqrt{0{,}{{p*p}}}$ bằng mấy? Bình phương lại kiểm tra.}}{${{p*q/100}}$ \sai{Bình phương số này lên có ra $0{,}{{p*p}}\cdot{{q*q}}$ không?}}{${{(p+q)/10}}$ \sai{Căn của một tích: nhân hay cộng?}}
+\loigiai{$\sqrt{0{,}{{p*p}}\cdot{{q*q}}}=\sqrt{0{,}{{p*p}}}\cdot\sqrt{{{q*q}}}={{p/10}}\cdot{{q}}={{p*q/10}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Với $x<0$, biểu thức $\sqrt{{{a*a}}x^2}$ bằng
+\choice{\True $-{{a}}x$}{${{a}}x$ \sai{Với $x<0$, $\sqrt{x^2}=|x|$ bằng gì?}}{$-{{a*a}}x$ \sai{Đã khai căn hệ số ${{a*a}}$ chưa?}}{${{a*a}}x$ \sai{Khai căn hệ số và xét dấu của $x$ chưa?}}
+\loigiai{$\sqrt{{{a*a}}x^2}=\sqrt{{{a*a}}}\cdot\sqrt{x^2}={{a}}|x|$. Vì $x<0$ nên $|x|=-x$, kết quả là $-{{a}}x$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Với $a\ge 0$, $b\ge 0$ thì $\sqrt{ab}=\sqrt{a}\cdot\sqrt{b}$}{Với mọi số thực $a$, $b$ thì $\sqrt{ab}=\sqrt{a}\cdot\sqrt{b}$}{\True $\sqrt{2{,}5\cdot 3{,}6}=3$}{$\sqrt{16+9}=\sqrt{16}+\sqrt{9}$}
+\loigiai{Nếu $a<0$, $b<0$ thì $\sqrt{ab}$ xác định nhưng $\sqrt{a}$, $\sqrt{b}$ không xác định. $2{,}5\cdot 3{,}6=9$. $\sqrt{16+9}=5$, còn $\sqrt{16}+\sqrt{9}=7$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhân các căn bậc hai}
+\muctieu{Gộp $\sqrt{a}\cdot\sqrt{b}=\sqrt{ab}$ rồi khai căn.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\sqrt{2}\cdot\sqrt{8} = \sqrt{2\cdot 8}; dong2=\sqrt{2}\cdot\sqrt{8} = \sqrt{16}; dong3=\sqrt{2}\cdot\sqrt{8} = 4; mui1=gộp một căn; mui2=khai căn}}
+\quytac{Nhân các căn}{\[\sqrt{a}\cdot\sqrt{b}=\sqrt{ab}\] với $a\ge 0$, $b\ge 0$. Gộp lại để được số chính phương.}
+\tomtat{Với $a\ge 0$, $b\ge 0$, ta có $\sqrt{a}\cdot\sqrt{b}=\sqrt{ab}$. Muốn nhân các căn bậc hai, ta nhân các số dưới dấu căn với nhau rồi khai căn kết quả. Ví dụ $\sqrt{2}\cdot\sqrt{8}=\sqrt{16}=4$.}
+\begin{thu}{$\sqrt{3}\cdot\sqrt{12}=\;?$}
+\dung{$6$}{$\sqrt{36}=6$.}
+\sai{$\sqrt{15}$}{Nhân hai căn: nhân hay cộng số dưới căn?}
+\sai{$36$}{Đã khai căn chưa?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ k = chon(2, 3, 5, 7)
+%@ m = ngaunhien(2, 5)
+%@ dieukien: k*m < 32 && !(k == 3 && m == 2)
+Tính $\sqrt{{{k}}}\cdot\sqrt{{{k*m*m}}}$.
+\shortans{{{k*m}}}
+\saithuong{{{k*k*m*m}}}{Đã khai căn chưa?}
+\saithuong{{{m}}}{Gộp lại là $\sqrt{{{k}}\cdot{{k*m*m}}}$. Thừa số ${{k}}$ đâu rồi?}
+\loigiai{$\sqrt{{{k}}}\cdot\sqrt{{{k*m*m}}}=\sqrt{{{k}}\cdot{{k*m*m}}}=\sqrt{{{k*k*m*m}}}={{k*m}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ k = chon(2, 3, 5)
+%@ m = ngaunhien(1, 3)
+%@ n = ngaunhien(2, 4)
+%@ dieukien: m != n
+Giá trị của $\sqrt{{{k*m*m}}}\cdot\sqrt{{{k*n*n}}}$ bằng
+\choice{\True ${{k*m*n}}$}{$\sqrt{{{k*m*m + k*n*n}}}$ \sai{Nhân hai căn: nhân hay cộng số dưới căn?}}{${{m*n}}$ \sai{Gộp lại rồi khai căn cả thừa số ${{k}}\cdot{{k}}$ chưa?}}{${{k*k*m*n}}$ \sai{$\sqrt{{{k}}\cdot{{k}}}$ bằng mấy?}}
+\loigiai{$\sqrt{{{k*m*m}}}\cdot\sqrt{{{k*n*n}}}=\sqrt{{{k*k}}\cdot{{m*m*n*n}}}={{k}}\cdot{{m*n}}={{k*m*n}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(2, 3, 5)
+%@ m = ngaunhien(2, 4)
+Với $x\ge 0$, $\sqrt{{{a}}x}\cdot\sqrt{{{a*m*m}}x}$ bằng
+\choice{\True ${{a*m}}x$}{${{a*m}}x^2$ \sai{Với $x\ge 0$, $\sqrt{x^2}$ bằng gì?}}{${{a*a*m*m}}x$ \sai{Đã khai căn hệ số chưa?}}{${{a*m}}\sqrt{x}$ \sai{$x\cdot x$ dưới căn thành gì?}}
+\loigiai{$\sqrt{{{a}}x\cdot{{a*m*m}}x}=\sqrt{{{a*a*m*m}}x^2}={{a*m}}|x|={{a*m}}x$ (vì $x\ge 0$).}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 5)
+%@ m = ngaunhien(2, 3)
+%@ t = ngaunhien(2, 6)
+Tìm $x\ge 0$, biết $\sqrt{{{a}}x}\cdot\sqrt{{{a*m*m}}x}={{a*m*t}}$.
+\shortans{{{t}}}
+\saithuong{{{t*t}}}{Gộp lại rồi khai căn, $\sqrt{x^2}$ bằng gì khi $x\ge 0$?}
+\loigiai{$\sqrt{{{a}}x\cdot{{a*m*m}}x}=\sqrt{{{a*a*m*m}}x^2}={{a*m}}x$. Từ ${{a*m}}x={{a*m*t}}$ suy ra $x={{t}}$ (thỏa mãn $x\ge 0$).}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\sqrt{5}\cdot\sqrt{20}=10$}{$\sqrt{2}\cdot\sqrt{3}=\sqrt{5}$}{\True $\sqrt{0{,}4}\cdot\sqrt{10}=2$}{$\sqrt{-4}\cdot\sqrt{-9}=6$}
+\loigiai{$\sqrt{5\cdot 20}=\sqrt{100}=10$. $\sqrt{2}\cdot\sqrt{3}=\sqrt{6}$. $\sqrt{0{,}4\cdot 10}=\sqrt{4}=2$. $\sqrt{-4}$, $\sqrt{-9}$ không xác định.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai căn của một thương}
+\muctieu{Tính $\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$ bằng cách khai căn tử và mẫu.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\quytac{Căn của một thương}{\[\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}\] với $a\ge 0$, $b>0$.}
+\hinhrieng{\hinhmau{truc-so}{tu=0; den=1; chia=5; thao=chon; dung=3/5}}
+\lamhinh{Chạm điểm $\sqrt{\dfrac{9}{25}}$!}{Chuẩn! Bằng $\dfrac{3}{5}$.}{Khai căn tử, khai căn mẫu.}
+\tomtat{Với $a\ge 0$, $b>0$, ta có $\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$. Muốn khai căn một thương, ta khai căn tử và mẫu rồi chia. Ví dụ $\sqrt{\dfrac{9}{25}}=\dfrac{3}{5}$. Phân số chưa tối giản thì rút gọn trước.}
+\begin{thu}{$\sqrt{\dfrac{49}{64}}=\;?$}
+\dung{$\dfrac{7}{8}$}{$\dfrac{\sqrt{49}}{\sqrt{64}}$.}
+\sai{$\dfrac{49}{8}$}{Tử đã khai căn chưa?}
+\sai{$\dfrac{7}{64}$}{Mẫu đã khai căn chưa?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(3, 5, 7)
+%@ b = chon(2, 4, 8)
+%@ dieukien: a != 7 || b != 8
+Giá trị của $\sqrt{\dfrac{{{a*a}}}{{{b*b}}}}$ bằng
+\choice{\True ${{ps(a, b)}}$}{${{ps(a*a, b)}}$ \sai{Tử đã khai căn chưa?}}{${{ps(a, b*b)}}$ \sai{Mẫu đã khai căn chưa?}}{${{ps(b, a)}}$ \sai{Tử là số nào, mẫu là số nào?}}
+\loigiai{$\sqrt{\dfrac{{{a*a}}}{{{b*b}}}}=\dfrac{\sqrt{{{a*a}}}}{\sqrt{{{b*b}}}}={{ps(a, b)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = chon(2, 3, 5)
+%@ p = ngaunhien(1, 5)
+%@ q = ngaunhien(2, 7)
+%@ dieukien: ucln(p, q) == 1
+Tính $\sqrt{\dfrac{{{k*p*p}}}{{{k*q*q}}}}$ (viết dạng phân số tối giản $a/b$).
+\shortans{{{ps(p, q)}}}
+\saithuong{{{ps(p*p, q*q)}}}{Rút gọn rồi, nhưng đã khai căn chưa?}
+\loigiai{$\sqrt{\dfrac{{{k*p*p}}}{{{k*q*q}}}}=\sqrt{\dfrac{{{p*p}}}{{{q*q}}}}={{ps(p, q)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Với $x>0$, $\sqrt{\dfrac{{{a*a}}}{x^2}}$ bằng
+\choice{\True $\dfrac{{{a}}}{x}$}{$\dfrac{{{a*a}}}{x}$ \sai{Tử đã khai căn chưa?}}{$\dfrac{{{a}}}{x^2}$ \sai{Mẫu đã khai căn chưa?}}{$-\dfrac{{{a}}}{x}$ \sai{Với $x>0$, $\sqrt{x^2}$ bằng gì?}}
+\loigiai{$\sqrt{\dfrac{{{a*a}}}{x^2}}=\dfrac{\sqrt{{{a*a}}}}{\sqrt{x^2}}=\dfrac{{{a}}}{|x|}=\dfrac{{{a}}}{x}$ (vì $x>0$).}
+\end{ex}
+
+\begin{exfb}
+%@ h = chon(5, 10, 20)
+%@ k = ngaunhien(2, 4)
+Một vật rơi tự do từ độ cao $h$ (m) chạm đất sau $t=\sqrt{\dfrac{2h}{g}}$ (giây). Thời gian rơi từ độ cao ${{h*k*k}}$ m gấp mấy lần thời gian rơi từ độ cao ${{h}}$ m?
+\shortans{{{k}}}
+\saithuong{{{k*k}}}{Đó là tỉ số hai độ cao. Còn thời gian thì sao?}
+\loigiai{$\dfrac{t_1}{t_2}=\sqrt{\dfrac{2\cdot{{h*k*k}}}{g}}:\sqrt{\dfrac{2\cdot{{h}}}{g}}=\sqrt{\dfrac{{{h*k*k}}}{{{h}}}}=\sqrt{{{k*k}}}={{k}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Với $a\ge 0$, $b>0$ thì $\sqrt{\dfrac{a}{b}}=\dfrac{\sqrt{a}}{\sqrt{b}}$}{Với $b\ge 0$ thì $\sqrt{\dfrac{9}{b^2}}=\dfrac{3}{b}$}{\True $\sqrt{\dfrac{16}{81}}=\dfrac{4}{9}$}{$\sqrt{\dfrac{25}{36}}=\dfrac{5}{36}$}
+\loigiai{Khi $b=0$ thì mẫu bằng $0$, biểu thức không xác định. $\sqrt{\dfrac{16}{81}}=\dfrac{4}{9}$. $\sqrt{\dfrac{25}{36}}=\dfrac{5}{6}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chia các căn bậc hai}
+\muctieu{Gộp $\dfrac{\sqrt{a}}{\sqrt{b}}=\sqrt{\dfrac{a}{b}}$ rồi khai căn.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\frac{\sqrt{50}}{\sqrt{2}} = \sqrt{\frac{50}{2}}; dong2=\frac{\sqrt{50}}{\sqrt{2}} = \sqrt{25}; dong3=\frac{\sqrt{50}}{\sqrt{2}} = 5; mui1=gộp một căn; mui2=khai căn}}
+\quytac{Chia các căn}{\[\dfrac{\sqrt{a}}{\sqrt{b}}=\sqrt{\dfrac{a}{b}}\] với $a\ge 0$, $b>0$.}
+\tomtat{Với $a\ge 0$, $b>0$, ta có $\dfrac{\sqrt{a}}{\sqrt{b}}=\sqrt{\dfrac{a}{b}}$. Muốn chia hai căn bậc hai, ta chia các số dưới dấu căn rồi khai căn kết quả. Ví dụ $\dfrac{\sqrt{50}}{\sqrt{2}}=\sqrt{25}=5$.}
+\begin{thu}{$\dfrac{\sqrt{72}}{\sqrt{2}}=\;?$}
+\dung{$6$}{$\sqrt{36}=6$.}
+\sai{$\sqrt{70}$}{Chia hai căn: chia hay trừ số dưới căn?}
+\sai{$36$}{Đã khai căn chưa?}
+\end{thu}
+\cherry{Nhớ vườn $25$ m, $16$ m không? Giải trọn nhé!}
+\begin{thu}{Vườn chữ nhật $25$ m, $16$ m đổi thành vườn vuông cùng diện tích. Cạnh?}
+\dung{$20$ m}{$\sqrt{25\cdot 16}=5\cdot 4=20$.}
+\sai{$400$ m}{Đã khai căn chưa?}
+\sai{$9$ m}{Căn của tích: nhân hay cộng?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ k = chon(2, 3, 5, 7)
+%@ m = ngaunhien(3, 9)
+%@ dieukien: k != m && !(k == 2 && m == 6)
+Tính $\dfrac{\sqrt{{{k*m*m}}}}{\sqrt{{{k}}}}$.
+\shortans{{{m}}}
+\saithuong{{{m*m}}}{Đã khai căn chưa?}
+\saithuong{{{k*m}}}{Chia ${{k*m*m}}$ cho ${{k}}$ được bao nhiêu?}
+\loigiai{$\dfrac{\sqrt{{{k*m*m}}}}{\sqrt{{{k}}}}=\sqrt{\dfrac{{{k*m*m}}}{{{k}}}}=\sqrt{{{m*m}}}={{m}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ b = chon(2, 3, 5, 6, 7)
+%@ n = ngaunhien(2, 6)
+%@ dieukien: n != b && !(b == 2 && n == 6)
+Giá trị của $\dfrac{\sqrt{{{b*n*n}}}}{\sqrt{{{b}}}}$ bằng
+\choice{\True ${{n}}$}{$\sqrt{{{b*n*n - b}}}$ \sai{Chia hai căn: chia hay trừ số dưới căn?}}{${{n*n}}$ \sai{Đã khai căn chưa?}}{${{b*n}}$ \sai{Chia ${{b*n*n}}$ cho ${{b}}$ được bao nhiêu?}}
+\loigiai{$\dfrac{\sqrt{{{b*n*n}}}}{\sqrt{{{b}}}}=\sqrt{\dfrac{{{b*n*n}}}{{{b}}}}=\sqrt{{{n*n}}}={{n}}$.}
+\end{ex}
+
+\begin{ex}
+%@ k = chon(2, 3, 5)
+%@ m = ngaunhien(2, 5)
+Với $x>0$, rút gọn $\dfrac{\sqrt{{{k*m*m}}x^3}}{\sqrt{{{k}}x}}$ ta được
+\choice{\True ${{m}}x$}{${{m*m}}x$ \sai{Đã khai căn hệ số chưa?}}{${{m}}x^2$ \sai{$\dfrac{x^3}{x}=x^2$, khai căn được gì?}}{$-{{m}}x$ \sai{Với $x>0$, $\sqrt{x^2}$ bằng gì?}}
+\loigiai{$\dfrac{\sqrt{{{k*m*m}}x^3}}{\sqrt{{{k}}x}}=\sqrt{\dfrac{{{k*m*m}}x^3}{{{k}}x}}=\sqrt{{{m*m}}x^2}={{m}}|x|={{m}}x$.}
+\end{ex}
+
+\begin{exfb}
+Tính $\dfrac{\sqrt{2{,}7}}{\sqrt{0{,}3}}+\sqrt{0{,}16\cdot 25}$.
+\shortans{5}
+\saithuong{11}{Đã khai căn $\dfrac{2{,}7}{0{,}3}$ chưa?}
+\saithuong{23}{$\sqrt{0{,}16}$ bằng mấy? Bình phương lại kiểm tra.}
+\loigiai{$\sqrt{\dfrac{2{,}7}{0{,}3}}+\sqrt{0{,}16}\cdot\sqrt{25}=\sqrt{9}+0{,}4\cdot 5=3+2=5$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{\sqrt{75}}{\sqrt{3}}=5$}{$\dfrac{\sqrt{20}}{\sqrt{5}}=\sqrt{15}$}{\True $\dfrac{\sqrt{12}\cdot\sqrt{3}}{\sqrt{4}}=3$}{$\dfrac{\sqrt{8}}{\sqrt{2}}=4$}
+\loigiai{$\sqrt{75:3}=\sqrt{25}=5$. $\sqrt{20:5}=\sqrt{4}=2$. $\dfrac{\sqrt{36}}{2}=3$. $\sqrt{8:2}=\sqrt{4}=2$.}
+\end{extf}
+\end{tram}

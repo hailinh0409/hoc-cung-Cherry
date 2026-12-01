@@ -28,7 +28,7 @@ async function loadAll(force = false) {
     topicVersion = j.topicVersion || '';
     lastCatalog = Date.now();
   }
-  ASG=j.assignments||[]; MOC=j.moc||{}; BAI_CHAT_KHOI=chatGrades(j.chatGrades);
+  ASG=j.assignments||[];if(typeof hwReward==='function')setTimeout(hwReward,0); MOC=j.moc||{}; BAI_CHAT_KHOI=chatGrades(j.chatGrades);
   if (Array.isArray(j.players)) { PLAYERS=j.players; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
   lastSync = Date.now();
 }
@@ -46,7 +46,9 @@ DB={doc:path=>{const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1);re
 function reconcile(sent,r){if(!r||!P)return;if(r.xp<sent.xp)P.xp-=sent.xp-r.xp;if(r.lp<sent.lp)P.lp=Math.max(0,P.lp-(sent.lp-r.lp));
   for(const id of Object.keys(sent.own||{}))if(!r.own[id]){delete P.own[id];for(const [k,v] of Object.entries(P.eq))if(v===id)delete P.eq[k]}
   // gói tin chỉ gồm phần đã đổi (client/app.js pushMine): không gửi spent thì không chỉnh
-  if('spent' in sent)P.spent=r.spent+Math.max(0,(P.spent||0)-(sent.spent||0));save()}
+  if('spent' in sent)P.spent=r.spent+Math.max(0,(P.spent||0)-(sent.spent||0));
+  // Quả Cherry vàng: phần máy chủ chưa nhận (xô quả) thì trừ lại; số thưởng do máy chủ tính thì lấy của máy chủ
+  if('gc' in sent&&r.gc!=null&&r.gc<sent.gc)P.gc=Math.max(0,(P.gc||0)-(sent.gc-r.gc));for(const f of ['gc0','gcm','gcL','gcH'])if(r[f]!=null)P[f]=r[f];save()}
 /* hình TikZ đã dịch */
 const TIKZ_RE=/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 // Hình từng bước (\begin{hinhbuoc}): mỗi bước là một khung đã dịch, khóa trong FIGS là hbFrame(tikz,k) (lib/latex.js).

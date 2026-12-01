@@ -1,0 +1,207 @@
+% =====================================================================
+% Toán 9 · Bài 10 (KNTT): Căn bậc ba và căn thức bậc ba.
+% 3 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: lũy thừa \hinhmau{luy-thua} (trạm 1: (-2)^3 = -8 nên ∛(-8) = -2),
+%       trục số chia phần \hinhmau{truc-so} (trạm 2: vạch gần ∛10 nhất),
+%       dòng đẳng thức \hinhmau{dang-thuc} (trạm 3: \sqrt[3]{-27} + \sqrt[3]{8} = -1, viết \sqrt[3]{…} từ 01/12/2026).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Bài mới, chưa có câu cũ trên Supabase: soạn mới hoàn toàn. Câu "bấm máy" cho sẵn giá trị (thầy chốt 30/11/2026).
+% Mã bài: k9-b10 · phan: dai-so
+% =====================================================================
+\chude{Căn bậc ba và căn thức bậc ba}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm căn bậc ba của một số}
+\muctieu{Tìm số $x$ mà $x^3=a$; số âm cũng có căn bậc ba.}
+\yccd{Nhận biết được khái niệm về căn bậc hai của số thực không âm, căn bậc ba của một số thực. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai, căn bậc ba của một số hữu tỉ bằng máy tính cầm tay.}
+\cherry{Chào \ten! Bể nước lập phương chứa đầy $216$ lít.}
+\hinhrieng{\hinhmau{luy-thua}{co=-2; mu=3}}
+\lamhinh{Chạm để bung!}{$(-2)^3=-8$, nên $\sqrt[3]{-8}=-2$.}{Chạm vào lũy thừa.}
+\cherry{Cạnh bể dài bao nhiêu đề-xi-mét?}
+\dinhnghia{Căn bậc ba}{Căn bậc ba của số thực $a$ là số $x$ sao cho $x^3=a$. \\ Mỗi số thực $a$ có đúng một căn bậc ba, kí hiệu $\sqrt[3]{a}$. \[\sqrt[3]{-8}=-2\]}
+\tomtat{Căn bậc ba của số thực $a$ là số $x$ sao cho $x^3=a$, kí hiệu $\sqrt[3]{a}$. Mỗi số thực có đúng một căn bậc ba: số dương có căn bậc ba dương, số âm có căn bậc ba âm, $\sqrt[3]{0}=0$. Ví dụ $\sqrt[3]{27}=3$, $\sqrt[3]{-8}=-2$.}
+\begin{thu}{$\sqrt[3]{27}=\;?$}
+\dung{$3$}{$3^3=27$.}
+\sai{$9$}{Căn bậc ba không phải chia ba!}
+\sai{$\pm 3$}{$(-3)^3$ âm hay dương?}
+\end{thu}
+\begin{thu}{Số $-125$ có căn bậc ba không?}
+\dung{Có, đó là $-5$}{$(-5)^3=-125$.}
+\sai{Không}{Lập phương của số âm là số âm hay dương?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(-9, -8, -7, -6, -5, -4, -3, -2, 2, 4, 5, 6, 7, 8, 9)
+Tính $\sqrt[3]{{{a*a*a}}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Lập phương số này lên: dấu thế nào?}
+\loigiai{${{~a}}^3={{a*a*a}}$ nên $\sqrt[3]{{{a*a*a}}}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ dieukien: a != 5
+Căn bậc ba của ${{-a*a*a}}$ là
+\choice{\True ${{-a}}$}{${{a}}$ \sai{Lập phương số này lên: dấu thế nào?}}{${{a}}$ và ${{-a}}$ \sai{Mỗi số có mấy căn bậc ba?}}{Không có \sai{Số âm có căn bậc ba không?}}
+\loigiai{$({{-a}})^3={{-a*a*a}}$ nên căn bậc ba của ${{-a*a*a}}$ là ${{-a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(2, 9)
+%@ d = k/10
+Giá trị của $\sqrt[3]{{{-d*d*d}}}$ là
+\choice{\True ${{-d}}$}{${{d}}$ \sai{Số âm có căn bậc ba âm hay dương?}}{${{-d/10}}$ \sai{Lập phương số này lên thử xem!}}{${{-d*d}}$ \sai{Lập phương số này lên thử xem!}}
+\loigiai{$({{-d}})^3={{-d*d*d}}$ nên $\sqrt[3]{{{-d*d*d}}}={{-d}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\sqrt[3]{{{-a*a*a}}}={{-a}}$}{Số âm không có căn bậc ba}{\True $\sqrt[3]{0}=0$}{Số ${{a*a*a}}$ có hai căn bậc ba là ${{a}}$ và ${{-a}}$}
+\loigiai{$({{-a}})^3={{-a*a*a}}$. Mỗi số thực, kể cả số âm, có đúng một căn bậc ba; $({{-a}})^3={{-a*a*a}}\ne{{a*a*a}}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Một khối lập phương có thể tích ${{a*a*a}}\text{ cm}^3$. Tính diện tích một mặt của khối lập phương (đơn vị $\text{cm}^2$).
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Đó là độ dài cạnh. Đề hỏi gì?}
+\loigiai{Cạnh khối lập phương là $\sqrt[3]{{{a*a*a}}}={{a}}$ (cm). Diện tích một mặt là ${{a}}^2={{a*a}}\ (\text{cm}^2)$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính căn bậc ba bằng máy tính}
+\muctieu{Đọc kết quả máy tính, làm tròn căn bậc ba theo yêu cầu.}
+\yccd{Nhận biết được khái niệm về căn bậc hai của số thực không âm, căn bậc ba của một số thực. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai, căn bậc ba của một số hữu tỉ bằng máy tính cầm tay.}
+\quytac{Bấm máy}{Phím $\sqrt[3]{\square}$, nhập số, bấm $=$. \\ Rồi làm tròn theo yêu cầu.}
+\cherry{Số lớn hơn thì căn bậc ba lớn hơn, mà $8<10<27$ nên $2<\sqrt[3]{10}<3$.}
+\hinhrieng{\hinhmau{truc-so}{tu=2; den=3; chia=10; thao=chon; dung=2.2; nhan=2.5}}
+\lamhinh{Biết $\sqrt[3]{10}=2{,}15443\ldots$, chạm vạch gần nhất!}{Chuẩn! $\sqrt[3]{10}\approx 2{,}2$.}{Mỗi vạch nhỏ là $0{,}1$.}
+\nhac{2,1}{Xem chữ số hàng phần trăm!}
+\nhac{2,3}{$2{,}15\ldots$ nhỏ hơn $2{,}2$ mà!}
+\tomtat{Dùng máy tính cầm tay: bấm phím căn bậc ba, nhập số (có thể là số âm) rồi bấm dấu bằng, sau đó làm tròn theo yêu cầu. Ví dụ $\sqrt[3]{10}=2{,}15443\ldots\approx 2{,}15$ (làm tròn đến hàng phần trăm).}
+\begin{thu}{Máy tính cho $\sqrt[3]{5}=1{,}70997\ldots$ Làm tròn đến hàng phần trăm.}
+\dung{$1{,}71$}{Chữ số bỏ đi là $9\ge 5$.}
+\sai{$1{,}70$}{Chữ số bỏ đi là mấy?}
+\sai{$1{,}7$}{Hàng phần trăm: giữ hai chữ số sau dấu phẩy.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(2, 3, 4, 6, 7, 9, 11, 12, 15, 20, 25, 30, 40, 50)
+%@ g = chon(1, -1)
+%@ r = a^(1/3)
+%@ dieukien: abs(tron(r, 2) - tron(r, 1)) > 0.001 && tron(r*100000 - 0.5, 0) % 10 != 0
+Dùng máy tính cầm tay, ta được $\sqrt[3]{{{g*a}}}={{g*tron(r - 0.000005, 5)}}\ldots$ Làm tròn $\sqrt[3]{{{g*a}}}$ đến hàng phần trăm.
+\shortans{{{g*tron(r, 2)}}}
+\saithuong{{{g*tron(r, 1)}}}{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}
+\loigiai{Xét chữ số hàng phần nghìn, ta được $\sqrt[3]{{{g*a}}}\approx{{g*tron(r, 2)}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(3, 5, 6, 7, 9, 11, 13, 14, 17, 19, 22, 23, 29, 31, 37, 41, 45, 70, 90)
+%@ r = a^(1/3)
+%@ dieukien: abs(tron(r, 1) - tron(r, 0)) > 0.01 && abs(tron(r, 2) - tron(r, 1)) > 0.001 && tron(r*100000 - 0.5, 0) % 10 != 0
+Dùng máy tính cầm tay, ta được $\sqrt[3]{{{a}}}={{tron(r - 0.000005, 5)}}\ldots$ Làm tròn $\sqrt[3]{{{a}}}$ đến hàng phần mười.
+\choice{\True ${{tron(r, 1)}}$}{${{tron(r, 2)}}$ \sai{Đề yêu cầu làm tròn đến hàng nào?}}{${{tron(r, 0)}}$ \sai{Còn giữ chữ số hàng phần mười chứ!}}
+\loigiai{Xét chữ số hàng phần trăm, ta được $\sqrt[3]{{{a}}}\approx{{tron(r, 1)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ V = chon(20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 500)
+%@ r = V^(1/3)
+%@ dieukien: abs(tron(r, 2) - tron(r, 1)) > 0.001 && tron(r*100000 - 0.5, 0) % 10 != 0
+Một thùng hình lập phương có thể tích ${{V}}\text{ dm}^3$. Dùng máy tính cầm tay, ta được $\sqrt[3]{{{V}}}={{tron(r - 0.000005, 5)}}\ldots$ Độ dài cạnh thùng, làm tròn đến hàng phần trăm, là
+\choice{\True ${{tron(r, 2)}}$ dm}{${{tron(V/3, 2)}}$ dm \sai{Căn bậc ba không phải chia ba!}}{${{tron(sqrt(V), 2)}}$ dm \sai{Thể tích là cạnh mũ mấy?}}{${{tron(r, 1)}}$ dm \sai{Hàng phần trăm: giữ mấy chữ số sau dấu phẩy?}}
+\loigiai{Cạnh thùng là $\sqrt[3]{{{V}}}\approx{{tron(r, 2)}}$ (dm).}
+\end{ex}
+
+\begin{extf}
+Dùng máy tính cầm tay, ta được $\sqrt[3]{2}=1{,}25992\ldots$; $\sqrt[3]{3}=1{,}44224\ldots$; $\sqrt[3]{-9}=-2{,}08008\ldots$; $\sqrt[3]{100}=4{,}64158\ldots$ Mỗi ý sau đúng hay sai?
+\choiceTF{\True Làm tròn $\sqrt[3]{2}$ đến hàng phần trăm được $1{,}26$}{Làm tròn $\sqrt[3]{3}$ đến hàng phần trăm được $1{,}45$}{\True Làm tròn $\sqrt[3]{-9}$ đến hàng phần mười được $-2{,}1$}{Làm tròn $\sqrt[3]{100}$ đến hàng phần mười được $4{,}7$}
+\loigiai{$\sqrt[3]{2}\approx 1{,}26$ (bỏ $9\ge 5$); $\sqrt[3]{3}\approx 1{,}44$ (bỏ $2<5$); $\sqrt[3]{-9}\approx -2{,}1$ (bỏ $8\ge 5$); $\sqrt[3]{100}\approx 4{,}6$ (bỏ $4<5$).}
+\end{extf}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 6)
+%@ a = m*m*m + ngaunhien(1, 3*m*m + 3*m)
+Không dùng máy tính, $\sqrt[3]{{{a}}}$ nằm giữa hai số nguyên liên tiếp nào? Nhập số nhỏ hơn.
+\shortans{{{m}}}
+\saithuong{{{m+1}}}{Lập phương số này có vượt ${{a}}$ không?}
+\loigiai{${{m}}^3={{m*m*m}}<{{a}}<{{(m+1)*(m+1)*(m+1)}}={{m+1}}^3$ nên ${{m}}<\sqrt[3]{{{a}}}<{{m+1}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính với căn thức bậc ba}
+\muctieu{Dùng $\sqrt[3]{A^3}=A$ để tính, rút gọn; $\sqrt[3]{A}$ xác định với mọi $A$.}
+\yccd{Nhận biết được khái niệm về căn thức bậc hai và căn thức bậc ba của một biểu thức đại số.}
+\tinhchat{Căn thức bậc ba}{Với $A$ là biểu thức đại số, căn thức bậc ba $\sqrt[3]{A}$ xác định tại mọi giá trị làm $A$ xác định, và \[\sqrt[3]{A^3}=A,\quad(\sqrt[3]{A})^3=A\]}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\sqrt[3]{-27} + \sqrt[3]{8} = -3 + 2; dong2=\sqrt[3]{-27} + \sqrt[3]{8} = -1; mui1=cộng}}
+\vidu{Tính $\sqrt[3]{-27}+\sqrt[3]{8}$.}{$\sqrt[3]{-27}=-3$, $\sqrt[3]{8}=2$ \\ Tổng bằng $-3+2=-1$.}
+\tomtat{Với $A$ là biểu thức đại số, $\sqrt[3]{A}$ là căn thức bậc ba của $A$; nó xác định với mọi giá trị của $A$ (không cần điều kiện như căn bậc hai). Ta có $\sqrt[3]{A^3}=A$ và $(\sqrt[3]{A})^3=A$, không có dấu giá trị tuyệt đối. Ví dụ $\sqrt[3]{(-6)^3}=-6$, $\sqrt[3]{8x^3}=2x$.}
+\begin{thu}{$\sqrt[3]{(-6)^3}=\;?$}
+\dung{$-6$}{$\sqrt[3]{A^3}=A$, giữ nguyên dấu.}
+\sai{$6$}{Căn bậc ba có đổi dấu như căn bậc hai không?}
+\sai{$-216$}{Đã khai căn bậc ba chưa?}
+\end{thu}
+\begin{thu}{Rút gọn $\sqrt[3]{8x^3}$.}
+\dung{$2x$}{$(2x)^3=8x^3$.}
+\sai{$8x$}{Đã khai căn bậc ba của $8$ chưa?}
+\sai{$2|x|$}{Căn bậc ba có cần giá trị tuyệt đối không?}
+\end{thu}
+\cherry{Nhớ bể nước $216$ lít không? Tính cạnh nhé!}
+\begin{thu}{Bể lập phương chứa $216$ lít ($216\text{ dm}^3$). Cạnh bể?}
+\dung{$6$ dm}{$\sqrt[3]{216}=6$ vì $6^3=216$.}
+\sai{$72$ dm}{Căn bậc ba không phải chia ba!}
+\sai{$\sqrt{216}$ dm}{Thể tích: căn bậc hai hay bậc ba?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(-9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 7, 9)
+Tính $\sqrt[3]{{{~a}}^3}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Căn bậc ba có đổi dấu như căn bậc hai không?}
+\loigiai{$\sqrt[3]{A^3}=A$ nên $\sqrt[3]{{{~a}}^3}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ k = ngaunhien(3, 6)
+Rút gọn $\sqrt[3]{{{k*k*k}}x^3}$ ta được
+\choice{\True ${{k}}x$}{${{k*k*k}}x$ \sai{Đã khai căn bậc ba của hệ số chưa?}}{${{k}}|x|$ \sai{Căn bậc ba có cần giá trị tuyệt đối không?}}{${{k}}x^3$ \sai{$\sqrt[3]{x^3}$ bằng gì?}}
+\loigiai{$\sqrt[3]{{{k*k*k}}x^3}=\sqrt[3]{({{k}}x)^3}={{k}}x$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: a != b
+Tính $\sqrt[3]{{{a*a*a}}}+\sqrt[3]{{{-b*b*b}}}$.
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Căn bậc ba của số âm mang dấu gì?}
+\loigiai{$\sqrt[3]{{{a*a*a}}}={{a}}$, $\sqrt[3]{{{-b*b*b}}}={{-b}}$. Tổng bằng ${{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 9)
+Căn thức $\sqrt[3]{{{a}}-x}$ xác định khi
+\choice{\True với mọi số thực $x$}{$x\le {{a}}$ \sai{Số âm có căn bậc ba không?}}{$x\ge {{a}}$ \sai{Số âm có căn bậc ba không?}}{$x\ne {{a}}$ \sai{$\sqrt[3]{0}$ có xác định không?}}
+\loigiai{Mọi số thực đều có căn bậc ba nên $\sqrt[3]{{{a}}-x}$ xác định với mọi $x$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)
+%@ b = chon(-3, -2, 2, 3)
+Tìm $x$, biết $\sqrt[3]{x{{+a}}}={{b}}$.
+\shortans{{{b*b*b - a}}}
+\saithuong{{{b - a}}}{Lập phương hai vế: vế phải thành gì?}
+\saithuong{{{b*b*b + a}}}{Chuyển ${{a}}$ sang vế phải thì dấu thế nào?}
+\loigiai{Lập phương hai vế ta được $x{{+a}}={{~b}}^3={{b*b*b}}$, suy ra $x={{b*b*b - a}}$.}
+\end{exfb}
+\end{tram}

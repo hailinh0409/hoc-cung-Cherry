@@ -1,0 +1,192 @@
+% =====================================================================
+% Toán 7 · Bài 17 (KNTT): Thu thập và phân loại dữ liệu.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 3 trạm theo khung khung-tram/k7.md.
+% Chưa có câu cũ trên Supabase (chuong k7-b17): soạn mới.
+% Bảng số liệu viết bằng array trong \[…\]. Hình: chon-chu (trạm 1, chạm mục là dữ liệu định lượng).
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Mã bài: k7-b17 · phan: thong-ke
+% =====================================================================
+\chude{Thu thập và phân loại dữ liệu}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân loại dữ liệu}
+\muctieu{Phân biệt dữ liệu định lượng (là số) và dữ liệu định tính (không phải là số).}
+\yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ những nguồn: văn bản, bảng biểu, kiến thức trong các môn học khác và trong thực tiễn. Giải thích được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản (ví dụ: tính hợp lí, tính đại diện của một kết luận trong phỏng vấn; tính hợp lí của các quảng cáo;...).}
+\cherry{Chào \ten! Căng tin tìm món sáng cả trường thích. Nên hỏi ai?}
+\dinhnghia{Dữ liệu định lượng, dữ liệu định tính}{Dữ liệu định lượng là dữ liệu biểu diễn bằng số (số liệu), ví dụ chiều cao (cm), số anh chị em. \\ Dữ liệu định tính là dữ liệu không phải là số, ví dụ màu sắc, tên môn học, nơi sinh.}
+\luuy{Dữ liệu định tính có loại sắp xếp được thứ tự (ví dụ mức độ: tốt, khá, đạt, chưa đạt) và loại không sắp xếp được thứ tự (ví dụ màu sắc yêu thích).}
+\cherry{Dữ liệu là số hay là chữ?}
+\hinhrieng{\hinhmau{chon-chu}{cau=Phiếu của Bình:|cân nặng $42$ kg,|môn thích nhất: Toán,|số anh chị em: $1$,|nơi sinh: Huế,|cỡ giày $37$.; dung=2,4,6}}
+\lamhinh{Chạm dữ liệu định lượng!}{Chuẩn! Đó là các số.}{Mục nào ghi bằng số?}
+\nhac{3}{Toán là số hay là chữ?}
+\nhac{5}{Huế là số hay là chữ?}
+\begin{thu}{Chiều cao (cm) của các bạn trong lớp là dữ liệu}
+\dung{định lượng}{Chiều cao là số.}
+\sai{định tính}{Chiều cao là số hay là chữ?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(0, 3)
+%@ b = ngaunhien(1, 4)
+%@ c = ngaunhien(0, 2)
+Số anh chị em ruột của ba bạn lần lượt là ${{a}}$; ${{b}}$; ${{c}}$. Đây là dữ liệu
+\choice{\True định lượng}{định tính \sai{Các giá trị này là số hay là chữ?}}{không phải dữ liệu \sai{Các con số thu được khi hỏi bạn có phải dữ liệu không?}}
+\loigiai{Số anh chị em là số nên đây là dữ liệu định lượng.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Môn thể thao yêu thích của các bạn: bóng đá, cầu lông, bơi, cờ vua. Đây là dữ liệu
+\choice{\True định tính}{định lượng \sai{Các giá trị này là số hay là chữ?}}{không phải dữ liệu \sai{Câu trả lời của các bạn có phải dữ liệu không?}}
+\loigiai{Tên môn thể thao không phải là số nên đây là dữ liệu định tính.}
+\end{ex}
+
+\begin{ex}
+Dữ liệu nào là dữ liệu định lượng?
+\choice{\True Thời gian chạy $100$ m (giây) của các bạn}{Nơi sinh của các bạn \sai{Nơi sinh là số hay là chữ?}}{Màu áo yêu thích của các bạn \sai{Màu áo là số hay là chữ?}}{Kết quả rèn luyện (tốt, khá, đạt) \sai{Các mức tốt, khá, đạt là số hay là chữ?}}
+\loigiai{Thời gian chạy đo bằng giây, là số: dữ liệu định lượng. Các dữ liệu còn lại không phải là số.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(5, 10)
+%@ b = ngaunhien(5, 10)
+%@ c = ngaunhien(5, 10)
+%@ t = ngaunhien(28, 36)
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True Điểm kiểm tra Toán của ba bạn (${{a}}$; ${{b}}$; ${{c}}$) là dữ liệu định lượng}{Mức độ yêu thích (rất thích, thích, không thích) là dữ liệu định lượng}{\True Mức độ yêu thích (rất thích, thích, không thích) sắp xếp được theo thứ tự}{Nhiệt độ cao nhất trong ngày (${{t}}^\circ$C, …) là dữ liệu định tính}
+\loigiai{Điểm số và nhiệt độ là số: dữ liệu định lượng. Mức độ yêu thích không phải là số: dữ liệu định tính, nhưng sắp xếp được từ "không thích" đến "rất thích".}
+\end{extf}
+
+\begin{exfb}
+%@ t = ngaunhien(12, 13)
+%@ h = ngaunhien(140, 165)
+%@ g = ngaunhien(7, 10)
+Phiếu khảo sát của bạn An ghi:
+\[\begin{array}{|l|l|}\hline \text{Họ và tên} & \text{Nguyễn Văn An}\\ \hline \text{Tuổi} & {{t}}\\ \hline \text{Chiều cao (cm)} & {{h}}\\ \hline \text{Màu yêu thích} & \text{Xanh lá}\\ \hline \text{Số giờ ngủ mỗi đêm} & {{g}}\\ \hline \end{array}\]
+Phiếu có bao nhiêu mục là dữ liệu định lượng?
+\shortans{3}
+\saithuong{2}{Kiểm tra lại từng mục: mục nào có giá trị là số?}
+\saithuong{5}{Họ tên, màu yêu thích có phải là số không?}
+\loigiai{Các mục có giá trị là số: tuổi, chiều cao, số giờ ngủ. Vậy có $3$ mục là dữ liệu định lượng.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn cách thu thập dữ liệu}
+\muctieu{Chọn nguồn và cách thu thập dữ liệu phù hợp với điều cần tìm hiểu.}
+\yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ những nguồn: văn bản, bảng biểu, kiến thức trong các môn học khác và trong thực tiễn. Giải thích được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản (ví dụ: tính hợp lí, tính đại diện của một kết luận trong phỏng vấn; tính hợp lí của các quảng cáo;...).}
+\cherry{Muốn biết gì thì chọn cách đó.}
+\quytac{Cách thu thập dữ liệu}{Có thể thu thập dữ liệu bằng cách: quan sát; làm thí nghiệm; lập phiếu hỏi hoặc phỏng vấn; lấy từ nguồn có sẵn (sách, báo, trang web của cơ quan thống kê…).}
+\begin{thu}{Muốn biết dân số Việt Nam năm 2023, cách nào phù hợp?}
+\dung{Tra cứu số liệu của cơ quan thống kê}{Nguồn có sẵn, đáng tin cậy.}
+\sai{Tự đi đếm từng người}{Có làm được không?}
+\sai{Hỏi $10$ bạn trong lớp}{Các bạn có biết chính xác không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ n = ngaunhien(32, 45)
+Lớp 7A có ${{n}}$ bạn. Muốn biết môn thể thao yêu thích của cả lớp, cách nào phù hợp?
+\choice{\True Phát phiếu hỏi cho ${{n}}$ bạn trong lớp}{Tra cứu trên Internet \sai{Internet có ghi sở thích của lớp 7A không?}}{Làm thí nghiệm \sai{Sở thích có đo bằng thí nghiệm được không?}}
+\loigiai{Sở thích của các bạn chỉ biết được khi hỏi các bạn: lập phiếu hỏi.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ v = ngaunhien(2, 6)
+Muốn biết thời gian để đun sôi ${{v*100}}$ ml nước bằng ấm điện của lớp, cách nào phù hợp?
+\choice{\True Làm thí nghiệm, bấm giờ}{Phát phiếu hỏi các bạn \sai{Các bạn có biết chính xác thời gian không?}}{Quan sát số xe qua cổng trường \sai{Việc này có liên quan đến đun nước không?}}
+\loigiai{Thời gian đun sôi nước đo được bằng cách làm thí nghiệm và bấm giờ.}
+\end{ex}
+
+\begin{ex}
+Muốn biết số huy chương vàng của đoàn thể thao Việt Nam tại một kì SEA Games, cách nào phù hợp?
+\choice{\True Tra cứu báo chí, trang web chính thức}{Làm thí nghiệm \sai{Số huy chương có đo bằng thí nghiệm được không?}}{Phỏng vấn $5$ bạn cùng lớp \sai{Các bạn có chắc nhớ chính xác không?}}
+\loigiai{Số huy chương đã được ghi lại: lấy từ nguồn có sẵn đáng tin cậy.}
+\end{ex}
+
+\begin{extf}
+%@ m = ngaunhien(15, 40)
+Mỗi cách thu thập sau phù hợp (Đúng) hay không (Sai)?
+\choiceTF{\True Đếm số xe đạp qua cổng trường trong ${{m}}$ phút: quan sát và ghi lại}{Biết diện tích các tỉnh: tự đo bằng thước dây}{\True Biết ý kiến phụ huynh về giờ vào học: lập phiếu hỏi}{Biết chiều cao các bạn trong lớp: tra cứu trên Internet}
+\loigiai{Số xe đếm bằng quan sát; ý kiến hỏi bằng phiếu. Diện tích các tỉnh lấy từ nguồn có sẵn; chiều cao các bạn phải đo trực tiếp.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(30, 45)
+%@ k = ngaunhien(2, 6)
+%@ j = ngaunhien(1, 4)
+%@ dieukien: k != j
+Bạn Mai phát ${{n}}$ phiếu hỏi, thu về ${{n - k}}$ phiếu, trong đó có ${{j}}$ phiếu bỏ trống. Mai dùng được bao nhiêu phiếu?
+\shortans{{{n - k - j}}}
+\saithuong{{{n - k}}}{Phiếu bỏ trống có dùng được không?}
+\saithuong{{{n - j}}}{Mai có nhận lại đủ ${{n}}$ phiếu không?}
+\loigiai{Số phiếu dùng được là ${{n - k}}-{{j}}={{n - k - j}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đánh giá tính đại diện}
+\muctieu{Nhận ra mẫu khảo sát có đại diện cho cả nhóm cần tìm hiểu không; nhận ra dữ liệu không hợp lí.}
+\yccd{Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ những nguồn: văn bản, bảng biểu, kiến thức trong các môn học khác và trong thực tiễn. Giải thích được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản (ví dụ: tính hợp lí, tính đại diện của một kết luận trong phỏng vấn; tính hợp lí của các quảng cáo;...).}
+\cherry{Hỏi ai thì biết về người đó.}
+\dinhnghia{Tính đại diện}{Muốn kết luận cho cả một nhóm, dữ liệu phải thu thập từ những đối tượng đại diện cho nhóm đó: có đủ các bộ phận của nhóm, không chỉ lấy một phần đặc biệt.}
+\luuy{Dữ liệu còn phải hợp lí: ví dụ tổng các tỉ lệ phần trăm của các phần trong một tổng thể bằng $100\%$; tổng số người được hỏi không vượt quá số người thật có.}
+\cherry{Nhớ căng tin không?}
+\begin{thu}{Muốn biết món ăn sáng yêu thích của học sinh cả trường, chỉ hỏi lớp 7A. Mẫu có đại diện không?}
+\dung{Không}{Chỉ là một lớp, chưa đủ các khối.}
+\sai{Có}{Lớp 7A có đại diện cho khối 6, 8, 9 không?}
+\end{thu}
+\begin{thu}{Mỗi lớp trong trường chọn ngẫu nhiên $5$ bạn để hỏi. Mẫu có đại diện không?}
+\dung{Có}{Có đủ mọi lớp, mọi khối của trường.}
+\sai{Không}{Mẫu có thiếu khối nào không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(3, 6)
+Muốn biết thời gian tự học mỗi ngày của học sinh khối 7, cách chọn nào đại diện nhất?
+\choice{\True Chọn ngẫu nhiên ${{m}}$ bạn ở mỗi lớp khối 7}{Hỏi ${{m}}$ bạn trong đội tuyển Toán \sai{Đội tuyển có giống mọi bạn khối 7 không?}}{Hỏi các bạn lớp 7A \sai{Một lớp có đại diện cho cả khối không?}}{Hỏi ${{m}}$ bạn khối 6 \sai{Khối 6 có phải nhóm cần tìm hiểu không?}}
+\loigiai{Lấy ngẫu nhiên ở mọi lớp của khối 7 thì có đủ các bộ phận của khối.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Muốn biết chiều cao của học sinh lớp 7 trong trường, bạn Nam chỉ đo các bạn trong đội bóng rổ. Mẫu đó có đại diện không?
+\choice{\True Không, vì các bạn bóng rổ thường cao hơn}{Có, vì đo đúng chiều cao \sai{Đo đúng nhưng đo những ai?}}{Có, vì đều là học sinh \sai{Đội bóng rổ có giống mọi bạn lớp 7 không?}}
+\loigiai{Đội bóng rổ là một nhóm đặc biệt, không đại diện cho mọi học sinh lớp 7.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(35, 50)
+%@ b = ngaunhien(30, 45)
+%@ c = ngaunhien(25, 40)
+%@ dieukien: a + b + c >= 105 && a != b && b != c && a != c
+Mỗi bạn lớp 7B chọn đúng một môn yêu thích. Bạn Hà báo cáo: Toán ${{a}}\%$, Ngữ văn ${{b}}\%$, Tiếng Anh ${{c}}\%$. Nhận xét nào đúng?
+\choice{\True Không hợp lí vì tổng các tỉ lệ lớn hơn $100\%$}{Hợp lí \sai{Cộng ba tỉ lệ lại xem.}}{Không hợp lí vì Toán ít hơn $50\%$ \sai{Môn nào cũng có thể ít hơn $50\%$. Kiểm tra tổng xem.}}
+\loigiai{${{a}}\%+{{b}}\%+{{c}}\%={{a + b + c}}\%>100\%$. Mỗi bạn chỉ chọn một môn nên tổng không thể vượt $100\%$.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(60, 120)
+%@ N = ngaunhien(8, 15)
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True Hỏi ${{n}}$ bạn chọn ngẫu nhiên ở mọi khối thì đại diện cho cả trường hơn hỏi một lớp}{Hỏi càng ít người thì kết luận càng đáng tin}{\True Hỏi độc giả của một trang web bóng đá không đại diện cho sở thích của mọi người}{Hỏi $5$ bạn là đủ kết luận cho cả trường ${{N*100}}$ học sinh}
+\loigiai{Mẫu cần đủ nhiều và có đủ các bộ phận của nhóm. Độc giả trang bóng đá là nhóm đặc biệt. $5$ bạn quá ít so với ${{N*100}}$ học sinh.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(32, 42)
+%@ a = ngaunhien(10, 18)
+%@ b = ngaunhien(8, 14)
+%@ c = ngaunhien(8, 16)
+%@ dieukien: a + b + c > n && a + b + c - n <= 8
+Lớp 7C có ${{n}}$ học sinh, mỗi bạn đến trường bằng đúng một cách. Bảng tổng hợp:
+\[\begin{array}{|l|c|c|c|}\hline \text{Cách đến trường} & \text{Xe đạp} & \text{Đi bộ} & \text{Được đưa đón}\\ \hline \text{Số học sinh} & {{a}} & {{b}} & {{c}}\\ \hline \end{array}\]
+Tổng trong bảng nhiều hơn sĩ số bao nhiêu học sinh?
+\shortans{{{a + b + c - n}}}
+\saithuong{{{a + b + c}}}{Đó là tổng trong bảng. Đề hỏi nhiều hơn sĩ số bao nhiêu?}
+\loigiai{Tổng trong bảng là ${{a}}+{{b}}+{{c}}={{a + b + c}}$, nhiều hơn sĩ số ${{n}}$ là ${{a + b + c - n}}$ học sinh. Bảng này không hợp lí.}
+\end{exfb}
+\end{tram}

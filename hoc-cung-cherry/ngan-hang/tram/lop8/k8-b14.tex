@@ -1,0 +1,227 @@
+% =====================================================================
+% Toán 8 · Bài 14 (KNTT): Hình thoi và hình vuông.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu \hinhmau{hinh-hoc}, \hinhmau{phan-loai} (vẽ trong app, không TikZ), thao tác \lamhinh.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (cạnh, góc, đường chéo, điểm) đều nói bằng lời.
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b14) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b14 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình thoi và hình vuông}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất hình thoi}
+\muctieu{Dùng: hai đường chéo vuông góc, là phân giác các góc của hình thoi.}
+\yccd{Giải thích được tính chất về đường chéo của hình thoi.}
+\cherry{Chào \ten! Diều hình thoi, hai thanh chéo bằng nhau. Là hình gì?}
+\dinhnghia{Hình thoi}{Tứ giác có bốn cạnh bằng nhau. Hình thoi cũng là hình bình hành.}
+\tinhchat{Đường chéo hình thoi}{Trong hình thoi, hai đường chéo vuông góc với nhau, cắt nhau tại trung điểm của mỗi đường, và là các đường phân giác của các góc của hình thoi.}
+\cherry{Tam giác $ABD$ cân tại $A$ nên trung tuyến $AO$ cũng là phân giác!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-3,0),B(0,2),C(3,0),D(0,-2),O(0,0); doan=AB,BC,CD,DA,AC,BD; canh=AB:1,BC:1,CD:1,DA:1; goc=AOB:v,BAC:1,CAD:0,ABD:0; thao=chon; dung=CAD; chon=goc}}
+\lamhinh{Chạm góc bằng $\widehat{BAC}$!}{Chuẩn! $AC$ chia đôi góc $BAD$.}{Cùng đỉnh $A$.}
+\nhac{goc:ABD}{Đỉnh $B$ rồi! Góc cần tìm cùng đỉnh $A$.}
+\nhac{goc:AOB}{Đó là góc vuông tại $O$!}
+\nhac{goc:BAC}{Đó là chính $\widehat{BAC}$!}
+\begin{thu}{Hình thoi $ABCD$ có $\widehat{BAD}=80^\circ$. $\widehat{BAC}=?$}
+\dung{$40^\circ$}{$AC$ là phân giác góc $BAD$.}
+\sai{$80^\circ$}{$AC$ chia góc $BAD$ thành mấy phần bằng nhau?}
+\sai{$90^\circ$}{Góc vuông ở đâu: tại $A$ hay tại giao điểm $O$?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ g = chon(25, 35, 40, 50, 55, 65)
+Hình thoi $MNPQ$ có $\widehat{NMQ}={{2*g}}^\circ$. Số đo góc $NMP$ bằng
+\choice{\True ${{g}}^\circ$}{${{2*g}}^\circ$ \sai{$MP$ chia góc $NMQ$ thành mấy phần bằng nhau?}}{${{90-g}}^\circ$ \sai{Góc $NMP$ là một phần của góc nào?}}{${{180-2*g}}^\circ$ \sai{Đó là góc kề với góc $M$. Hỏi góc nào?}}
+\loigiai{Đường chéo $MP$ là phân giác góc $NMQ$ nên $\widehat{NMP}={{2*g}}^\circ:2={{g}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+%@ g = chon(25, 35, 40, 50, 55, 65)
+Hình thoi $ABCD$ có $\widehat{BAC}={{g}}^\circ$. Số đo góc $ABC$ bằng
+\choice{\True ${{180-2*g}}^\circ$}{${{180-g}}^\circ$ \sai{Góc $BAD$ bằng mấy lần góc $BAC$?}}{${{90-g}}^\circ$ \sai{Đó mới là góc $ABO$. Góc $ABC$ gồm mấy góc như thế?}}{${{2*g}}^\circ$ \sai{Đó là góc $BAD$. Góc $ABC$ kề với nó thì sao?}}
+\loigiai{$AC$ là phân giác nên $\widehat{BAD}=2\cdot{{g}}^\circ={{2*g}}^\circ$. Hai góc kề một cạnh bù nhau nên $\widehat{ABC}=180^\circ-{{2*g}}^\circ={{180-2*g}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 15)
+Một khung tranh hình thoi có cạnh ${{a}}$ cm. Tính chu vi khung tranh (đơn vị cm).
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Hình thoi có mấy cạnh bằng nhau?}
+\saithuong{{{a*a}}}{Chu vi là tổng hay tích các cạnh?}
+\loigiai{Bốn cạnh hình thoi bằng nhau nên chu vi bằng $4\cdot{{a}}={{4*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ d = chon(6, 8, 10, 12, 14, 16, 18)
+Hình thoi $MNPQ$ có hai đường chéo $MP$, $NQ$ cắt nhau tại $O$, $MP={{d}}$ cm. Tính $OM$ (đơn vị cm).
+\shortans{{{d/2}}}
+\saithuong{{{d}}}{$OM$ là cả $MP$ hay một nửa?}
+\saithuong{{{2*d}}}{$OM$ dài hơn hay ngắn hơn $MP$?}
+\loigiai{Hình thoi là hình bình hành nên $O$ là trung điểm $MP$, suy ra $OM={{d/2}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+Hình thoi $ABCD$ có hai đường chéo $AC$, $BD$ cắt nhau tại $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $AC\perp BD$ và $OA=OC$.}{Luôn có $AC=BD$.}{\True $BD$ là tia phân giác của góc $ABC$.}{Luôn có $\widehat{DAB}=90^\circ$.}
+\loigiai{Hai đường chéo hình thoi vuông góc, cắt nhau tại trung điểm mỗi đường và là phân giác các góc. Hai đường chéo không nhất thiết bằng nhau, góc của hình thoi không nhất thiết vuông.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận biết hình thoi}
+\muctieu{Chọn dấu hiệu: bốn cạnh bằng nhau; hình bình hành có thêm một điều kiện.}
+\yccd{Nhận biết được dấu hiệu để một hình bình hành là hình thoi (ví dụ: hình bình hành có hai đường chéo vuông góc với nhau là hình thoi).}
+\cherry{Hình bình hành thêm gì thì thành hình thoi?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(5.6,2.2),D(1.6,2.2); doan=AB,BC,CD,DA,AC,BD}}
+\luuy{Hai đường chéo của hình bình hành \textbf{chưa chắc} vuông góc với nhau.}
+\cherry{Kéo cho $AB=AD$ nào!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(6.4,3.2),D(2.4,3.2),O(3.2,1.6); doan=AB,BC,CD,DA,AC,BD; canh=AB:1,AD:1; goc=AOB:v}}
+\quytac{Dấu hiệu nhận biết}{Tứ giác có bốn cạnh bằng nhau là hình thoi. Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi. Hình bình hành có hai cạnh kề bằng nhau là hình thoi (vì cạnh đối bằng nhau nên bốn cạnh bằng nhau).}
+\begin{thu}{Hình bình hành $ABCD$ có $AC\perp BD$. Đó là hình gì?}
+\dung{Hình thoi}{Hình bình hành có hai đường chéo vuông góc.}
+\sai{Hình chữ nhật}{Hình chữ nhật có hai đường chéo bằng nhau hay vuông góc?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 12)
+Hình bình hành $MNPQ$ có $MN=NP={{a}}$ cm. Tứ giác $MNPQ$ là
+\choice{\True hình thoi}{hình chữ nhật \sai{Hai cạnh kề bằng nhau là dấu hiệu của hình nào?}}{hình vuông \sai{Đề đã cho biết có góc vuông chưa?}}
+\loigiai{$MN$, $NP$ là hai cạnh kề. Hình bình hành có hai cạnh kề bằng nhau là hình thoi.}
+\end{ex}
+
+\begin{ex}
+Cần thêm điều kiện nào để hình bình hành $ABCD$ là hình thoi?
+\choice{\True $AC\perp BD$}{$AC=BD$ \sai{Hai đường chéo bằng nhau cho ta hình gì?}}{$\widehat{A}=90^\circ$ \sai{Một góc vuông cho ta hình gì?}}{$AB=CD$ \sai{Hình bình hành nào cũng có điều này?}}
+\loigiai{Hình bình hành có hai đường chéo vuông góc là hình thoi.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 12)
+Tứ giác $ABCD$ có $AB=BC=CD=DA={{a}}$ cm. Khẳng định nào đúng?
+\choice{\True $ABCD$ là hình thoi, chu vi ${{4*a}}$ cm}{$ABCD$ là hình vuông, chu vi ${{4*a}}$ cm \sai{Đề đã cho biết có góc vuông chưa?}}{$ABCD$ là hình thoi, chu vi ${{2*a}}$ cm \sai{Chu vi gồm mấy cạnh?}}
+\loigiai{Tứ giác có bốn cạnh bằng nhau là hình thoi; chu vi bằng $4\cdot{{a}}={{4*a}}$ (cm).}
+\end{ex}
+
+\begin{ex}
+%@ c = ngaunhien(4, 12)
+Tam giác $ABC$ cân tại $A$ có $AB={{c}}$ cm, $M$ là trung điểm $BC$. Trên tia đối của tia $MA$ lấy $N$ sao cho $MN=MA$. Khẳng định nào đúng?
+\choice{\True $ABNC$ là hình thoi, $BN={{c}}$ cm}{$ABNC$ là hình chữ nhật, $BN={{c}}$ cm \sai{Đề có cho góc vuông nào không?}}{$ABNC$ là hình thoi, $BN={{2*c}}$ cm \sai{Bốn cạnh của hình thoi thế nào?}}{$ABNC$ là hình thang cân, $BN={{c}}$ cm \sai{Hai đường chéo $AN$, $BC$ cắt nhau tại đâu?}}
+\loigiai{Hai đường chéo $AN$, $BC$ cắt nhau tại trung điểm $M$ của mỗi đường nên $ABNC$ là hình bình hành; thêm $AB=AC$ (hai cạnh kề bằng nhau) nên là hình thoi. Do đó $BN=AB={{c}}$ cm.}
+\end{ex}
+
+\begin{extf}
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $AB=AD$ thì $ABCD$ là hình thoi.}{Nếu $AC=BD$ thì $ABCD$ là hình thoi.}{\True Nếu $AC\perp BD$ thì $ABCD$ là hình thoi.}{Nếu $\widehat{A}=90^\circ$ thì $ABCD$ là hình thoi.}
+\loigiai{Hai cạnh kề bằng nhau, hoặc hai đường chéo vuông góc: hình bình hành là hình thoi. Hai đường chéo bằng nhau, hoặc có một góc vuông: hình bình hành là hình chữ nhật (chưa chắc là hình thoi).}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất hình vuông}
+\muctieu{Hình vuông có mọi tính chất của hình chữ nhật và hình thoi.}
+\yccd{Giải thích được tính chất về hai đường chéo của hình vuông.}
+\cherry{Hình vuông vừa là hình chữ nhật, vừa là hình thoi!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(3,3),D(0,3),O(1.5,1.5); doan=AB,BC,CD,DA,OA,OB,OC,OD; canh=OA:1,OB:1,OC:1,OD:1; goc=DAB:v,AOB:v,BAC:1,CAD:1}}
+\dinhnghia{Hình vuông}{Tứ giác có bốn góc vuông và bốn cạnh bằng nhau.}
+\tinhchat{Đường chéo hình vuông}{Trong hình vuông, hai đường chéo bằng nhau, vuông góc với nhau, cắt nhau tại trung điểm của mỗi đường và là các đường phân giác của các góc của hình vuông.}
+\begin{thu}{Hình vuông $ABCD$. $\widehat{BAC}=?$}
+\dung{$45^\circ$}{$AC$ chia đôi góc vuông $A$.}
+\sai{$90^\circ$}{$AC$ chia góc vuông $A$ thế nào?}
+\sai{$60^\circ$}{Tam giác $ABC$ có phải tam giác đều không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hình vuông $MNPQ$. Số đo góc $MPN$ bằng
+\choice{\True $45^\circ$}{$90^\circ$ \sai{$PM$ chia góc vuông $P$ thế nào?}}{$60^\circ$ \sai{Tam giác $MNP$ có phải tam giác đều không?}}{$30^\circ$ \sai{Đường chéo $PM$ chia góc $P$ thành hai phần bằng nhau hay không bằng nhau?}}
+\loigiai{Đường chéo $PM$ là phân giác góc vuông $NPQ$ nên $\widehat{MPN}=90^\circ:2=45^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ d = chon(8, 10, 12, 14, 16, 18, 20)
+Hình vuông $ABCD$ có $AC={{d}}$ cm, hai đường chéo cắt nhau tại $O$. Tính $OB$ (đơn vị cm).
+\shortans{{{d/2}}}
+\saithuong{{{d}}}{$OB$ là cả $BD$ hay một nửa?}
+\loigiai{$BD=AC={{d}}$ cm và $O$ là trung điểm $BD$ nên $OB={{d/2}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 40)
+Hình vuông $ABCD$ có điểm $E$ thuộc cạnh $AB$ sao cho $\widehat{ADE}={{a}}^\circ$. Tính số đo góc $BDE$ (đơn vị độ).
+\shortans{{{45-a}}}
+\saithuong{{{90-a}}}{Góc $ADB$ có phải cả góc vuông $D$ không?}
+\saithuong{{{45+a}}}{Tia $DE$ nằm giữa hai tia nào?}
+\loigiai{Đường chéo $BD$ là phân giác góc $D$ nên $\widehat{ADB}=45^\circ$. Tia $DE$ nằm giữa $DA$ và $DB$ nên $\widehat{BDE}=45^\circ-{{a}}^\circ={{45-a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 10)
+Hình vuông $ABCD$ có $AC={{2*a}}$ cm, hai đường chéo cắt nhau tại $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $BD={{2*a}}$ cm.}{\True $OA=OB={{a}}$ cm.}{$AB={{2*a}}$ cm.}{\True Tam giác $OAB$ vuông cân tại $O$.}
+\loigiai{Hai đường chéo hình vuông bằng nhau, cắt nhau tại trung điểm nên $OA=OB={{a}}$ cm; chúng vuông góc nên tam giác $OAB$ vuông cân tại $O$. $AB$ là cạnh, ngắn hơn đường chéo $AC$.}
+\end{extf}
+
+\begin{ex}
+Hình vuông có mọi tính chất của
+\choice{\True cả hình chữ nhật và hình thoi}{chỉ hình chữ nhật \sai{Bốn cạnh bằng nhau là tính chất của hình nào?}}{chỉ hình thoi \sai{Bốn góc vuông là tính chất của hình nào?}}
+\loigiai{Hình vuông có bốn góc vuông (là hình chữ nhật) và bốn cạnh bằng nhau (là hình thoi).}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận biết hình vuông}
+\muctieu{Thêm đúng một điều kiện vào hình chữ nhật hoặc hình thoi để có hình vuông.}
+\yccd{Nhận biết được dấu hiệu để một hình chữ nhật là hình vuông (ví dụ: hình chữ nhật có hai đường chéo vuông góc với nhau là hình vuông).}
+\cherry{Hình chữ nhật hay hình thoi, thêm một điều!}
+\hinhrieng{\hinhmau{phan-loai}{o=Hình chữ nhật: AB=BC, AC⊥BD; o=Hình thoi: Â=90°, AC=BD}}
+\lamhinh{Thêm vào hình nào thì thành hình vuông?}{Chuẩn!}{Hình đó còn thiếu điều này.}
+\nhac{AB=BC}{Hình thoi vốn có cạnh bằng nhau!}
+\nhac{AC⊥BD}{Hình thoi vốn có đường chéo vuông góc!}
+\nhac{Â=90°}{Hình chữ nhật vốn có góc vuông!}
+\nhac{AC=BD}{Hình chữ nhật vốn có đường chéo bằng nhau!}
+\quytac{Dấu hiệu nhận biết}{Hình chữ nhật có hai cạnh kề bằng nhau, hoặc hai đường chéo vuông góc với nhau, là hình vuông. Hình thoi có một góc vuông, hoặc hai đường chéo bằng nhau, là hình vuông.}
+\begin{thu}{Hình chữ nhật $ABCD$ có $AC\perp BD$. Đó là hình gì?}
+\dung{Hình vuông}{Hình chữ nhật có hai đường chéo vuông góc.}
+\sai{Hình thoi}{Bốn góc vuông của hình chữ nhật còn không?}
+\end{thu}
+\begin{thu}{Khung diều hình thoi có hai thanh chéo bằng nhau. Khung là hình gì?}
+\dung{Hình vuông}{Hình thoi có hai đường chéo bằng nhau là hình vuông.}
+\sai{Hình thoi không có góc vuông}{Hình thoi có hai đường chéo bằng nhau là hình gì?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 12)
+Hình thoi $MNPQ$ có $MP=NQ={{a}}$ cm. Tứ giác $MNPQ$ là
+\choice{\True hình vuông}{hình chữ nhật \sai{Bốn cạnh của hình thoi còn bằng nhau không?}}{chưa đủ để kết luận \sai{Hình thoi có hai đường chéo bằng nhau thì sao?}}
+\loigiai{$MP$, $NQ$ là hai đường chéo. Hình thoi có hai đường chéo bằng nhau là hình vuông.}
+\end{ex}
+
+\begin{ex}
+Khẳng định nào đúng?
+\choice{Hình chữ nhật có hai đường chéo bằng nhau là hình vuông \sai{Hình chữ nhật nào cũng có hai đường chéo bằng nhau?}}{Hình thoi có hai đường chéo vuông góc là hình vuông \sai{Hình thoi nào cũng có hai đường chéo vuông góc?}}{\True Hình thoi có một góc vuông là hình vuông}{Hình bình hành có một góc vuông là hình vuông \sai{Hình bình hành có một góc vuông là hình gì?}}
+\loigiai{Hình thoi có một góc vuông thì có bốn cạnh bằng nhau và bốn góc vuông: là hình vuông.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(4, 12)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm và chu vi ${{4*a}}$ cm. Tứ giác $ABCD$ là
+\choice{\True hình vuông}{hình chữ nhật có hai cạnh kề khác nhau \sai{Tính thử $BC$ xem?}}{hình thoi không có góc vuông \sai{Hình chữ nhật có mấy góc vuông?}}
+\loigiai{$AB+BC={{4*a}}:2={{2*a}}$ (cm) nên $BC={{a}}$ cm $=AB$. Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông.}
+\end{ex}
+
+\begin{ex}
+Tam giác $ABC$ vuông cân tại $A$, $M$ là trung điểm $BC$. Kẻ $MD\perp AB$ ($D$ thuộc $AB$), $ME\perp AC$ ($E$ thuộc $AC$). Vì sao tứ giác $ADME$ là hình vuông?
+\choice{\True $ADME$ là hình chữ nhật có hai cạnh kề $MD=ME$}{$ADME$ có ba góc vuông \sai{Ba góc vuông mới cho ta hình gì? Cần thêm điều gì?}}{$ADME$ có hai đường chéo $AM$, $DE$ bằng nhau \sai{Hình chữ nhật nào cũng có điều này. Đủ chưa?}}
+\loigiai{$\widehat{A}=\widehat{D}=\widehat{E}=90^\circ$ nên $ADME$ là hình chữ nhật. Hai tam giác vuông $MDB$, $MEC$ có $MB=MC$, $\widehat{B}=\widehat{C}=45^\circ$ nên bằng nhau (cạnh huyền – góc nhọn), suy ra $MD=ME$. Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(4, 12)
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $AB=BC$ thì $ABCD$ là hình vuông.}{Nếu $AC=BD$ thì $ABCD$ là hình vuông.}{\True Nếu $AC\perp BD$ thì $ABCD$ là hình vuông.}{Nếu $AB={{a}}$ cm và $CD={{a}}$ cm thì $ABCD$ là hình vuông.}
+\loigiai{Hai cạnh kề bằng nhau hoặc hai đường chéo vuông góc: hình chữ nhật là hình vuông. Hình chữ nhật nào cũng có $AC=BD$ và $AB=CD$ (hai cạnh đối), nên hai điều này chưa đủ.}
+\end{extf}
+\end{tram}

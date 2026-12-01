@@ -11,7 +11,12 @@ const GIRL_BODY=`<path d="M30 46c-6 14-4 30 4 38h32c8-8 10-24 4-38z" fill="#7a43
 <g class="face"><ellipse cx="43" cy="55" rx="3.4" ry="4.4" fill="#2a1410"/><ellipse cx="57" cy="55" rx="3.4" ry="4.4" fill="#2a1410"/><circle cx="44.2" cy="53.4" r="1.4" fill="#fff"/><circle cx="58.2" cy="53.4" r="1.4" fill="#fff"/>
 <ellipse cx="37.5" cy="61" rx="3.6" ry="2.2" fill="#ff9fb0"/><ellipse cx="62.5" cy="61" rx="3.6" ry="2.2" fill="#ff9fb0"/><path d="M46.5 62q3.5 3.6 7 0" stroke="#b5303f" stroke-width="2" fill="none" stroke-linecap="round"/></g>
 <g class="clip"><circle cx="70" cy="49" r="3.6" fill="#ef3b55"/><circle cx="74.5" cy="51" r="3.2" fill="#c81f3d"/><path d="M70 45.5q2-4 5-4M74.5 48q0-4 0.5-6.5" stroke="#3b8a35" stroke-width="1.2" fill="none"/></g>`;
-const owlSVG=`<svg viewBox="0 0 100 100" class="cherry"><ellipse cx="50" cy="95" rx="24" ry="4" fill="#0005"/>${GIRL_BODY}</svg>`;
+// Ảnh Cherry thầy gửi 30/11 (scripts/cherry-anh.py) thay hình vẽ cũ GIRL_BODY
+// Cherry 7 biểu cảm (scripts/cherry-anh.py): ảnh riêng public/cherry/<tên>.webp, không nhúng vào trang cho app nhẹ.
+// Bản artifact thay dòng CHERRY_IMG bằng ảnh nhúng (scripts/build-artifact.mjs). cherrySVG(tên); owlSVG = vẫy tay chào.
+const CHERRY_V=1,CHERRY_IMG={};['chao','khen','y-tuong','suy-nghi','dong-vien','vui','ngac-nhien'].forEach(n=>CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V);
+const cherrySVG=(m='chao')=>`<svg viewBox="0 0 100 100" class="cherry"><ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#0004"/><image href="${CHERRY_IMG[m]||CHERRY_IMG.chao}" x="2" y="0" width="96" height="96"/></svg>`;
+const owlSVG=cherrySVG();
 
 /* ---------- avatar con vật ---------- */
 const eyes=(y=56,c='#2a1a14')=>`<circle cx="41" cy="${y}" r="4.3" fill="${c}"/><circle cx="59" cy="${y}" r="4.3" fill="${c}"/><circle cx="42.4" cy="${y-1.6}" r="1.5" fill="#fff"/><circle cx="60.4" cy="${y-1.6}" r="1.5" fill="#fff"/>`;

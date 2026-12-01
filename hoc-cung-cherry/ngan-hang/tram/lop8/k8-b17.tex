@@ -1,0 +1,227 @@
+% =====================================================================
+% Toán 8 · Bài 17 (KNTT): Tính chất đường phân giác của tam giác.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: hình mẫu \hinhmau{hinh-hoc}, thao tác \lamhinh. Tọa độ tính đúng: B(0,0), C(6,0), A(5/3; √56/3) nên AB = 3, AC = 5;
+% D(2,25; 0) chia BC theo DB/DC = 3/5 (đúng chân phân giác góc A); H là chân đường cao từ A.
+% Câu lấy sao không phụ thuộc hình: mọi dữ kiện (phân giác, độ dài) đều nói bằng lời.
+% Chưa có câu cũ trên Supabase (chuong k8-b17): soạn mới.
+% Mã bài: k8-b17 · phan: hinh-hoc
+% =====================================================================
+\chude{Tính chất đường phân giác của tam giác}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Lập tỉ số từ đường phân giác}
+\muctieu{Viết đúng tỉ lệ thức: đường phân giác chia cạnh đối diện theo tỉ số hai cạnh kề.}
+\yccd{Giải thích được tính chất đường phân giác trong của tam giác.}
+\cherry{Chào \ten! Rào vườn tam giác theo phân giác góc $A$, hai phần bằng nhau?}
+\tinhchat{Tính chất đường phân giác}{Trong tam giác, đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng tỉ lệ với hai cạnh kề hai đoạn ấy. \\ Tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D$ thuộc cạnh $BC$) thì \[\dfrac{DB}{DC}=\dfrac{AB}{AC}\]}
+\luuy{Viết cùng thứ tự, $DB$ kề cạnh $AB$, $DC$ kề cạnh $AC$.}
+\cherry{Phân giác không chia đôi $BC$, trừ khi $AB=AC$!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.6667,2.4944),B(0,0),C(6,0),D(2.25,0); doan=AB,AC,BD,DC,AD; goc=BAD:1,DAC:1; thao=chon; dung=AC; chon=doan}}
+\lamhinh{$AD$ là phân giác. $\dfrac{DB}{DC}=\dfrac{AB}{?}$. Chạm đoạn còn thiếu!}{Chuẩn! $DC$ kề cạnh $AC$.}{Cạnh nào của tam giác kề với đoạn $DC$?}
+\nhac{DC}{$DC$ đã ở vế trái rồi!}
+\nhac{AD}{$AD$ là đường phân giác, không có trong tỉ số!}
+\nhac{BD}{$BD$ đã ở vế trái rồi!}
+\begin{thu}{$AD$ là phân giác của tam giác $ABC$, $AB=4$, $AC=6$. $\dfrac{DB}{DC}=?$}
+\dung{$\dfrac{2}{3}$}{$\dfrac{DB}{DC}=\dfrac{AB}{AC}=\dfrac{4}{6}$.}
+\sai{$\dfrac{3}{2}$}{$DB$ kề cạnh nào?}
+\sai{$\dfrac{2}{5}$}{Mẫu là $DC$ hay cả $BC$?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 12)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: a != b && a % b != 0 && b % a != 0
+Tam giác $ABC$ có $AB={{a}}$ cm, $AC={{b}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Tỉ số $\dfrac{DB}{DC}$ bằng
+\choice{\True ${{ps(a, b)}}$}{${{ps(b, a)}}$ \sai{$DB$ kề cạnh $AB$ hay $AC$?}}{${{ps(a, a+b)}}$ \sai{Mẫu là $DC$ hay cả $BC$?}}
+\loigiai{$AD$ là đường phân giác nên $\dfrac{DB}{DC}=\dfrac{AB}{AC}=\dfrac{{{a}}}{{{b}}}={{ps(a, b)}}$.}
+\end{ex}
+
+\begin{ex}
+Tam giác $MNP$ có $MQ$ là đường phân giác của góc $M$ ($Q$ thuộc cạnh $NP$). Tỉ lệ thức nào đúng?
+\choice{\True $\dfrac{QN}{QP}=\dfrac{MN}{MP}$}{$\dfrac{QN}{QP}=\dfrac{MP}{MN}$ \sai{$QN$ kề cạnh nào?}}{$\dfrac{QN}{NP}=\dfrac{MN}{MP}$ \sai{Mẫu là $QP$ hay cả cạnh $NP$?}}
+\loigiai{$MQ$ là phân giác góc $M$ nên $\dfrac{QN}{QP}=\dfrac{MN}{MP}$ ($QN$ kề $MN$, $QP$ kề $MP$).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 12)
+%@ b = ngaunhien(3, 12)
+%@ dieukien: a != b
+Tam giác $ABC$ có $AB={{a}}$ cm, $AC={{b}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Tính tỉ số $\dfrac{DB}{BC}$ (viết dạng a/b tối giản).
+\shortans{{{ps(a, a+b)}}}
+\saithuong{{{ps(a, b)}}}{Đó là $\dfrac{DB}{DC}$. $BC$ gồm những đoạn nào?}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{{{a}}}{{{b}}}$ nên $BC$ gồm ${{a+b}}$ phần bằng nhau, $DB$ chiếm ${{a}}$ phần nên $\dfrac{DB}{BC}={{ps(a, a+b)}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(4, 9)
+%@ c = ngaunhien(4, 9)
+%@ dieukien: a != b && b != c && a != c && a + b > c && a + c > b && b + c > a && c*b != a*a
+Tam giác $ABC$ có $AB={{a}}$ cm, $AC={{b}}$ cm, $BC={{c}}$ cm. $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$), $BE$ là đường phân giác của góc $B$ ($E$ thuộc $AC$). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{DB}{DC}={{ps(a, b)}}$.}{\True $\dfrac{EA}{EC}={{ps(a, c)}}$.}{$\dfrac{EA}{EC}={{ps(a, b)}}$.}{$\dfrac{EA}{EC}={{ps(c, a)}}$.}
+\loigiai{$AD$ là phân giác góc $A$ nên $\dfrac{DB}{DC}=\dfrac{AB}{AC}={{ps(a, b)}}$. $BE$ phân giác góc $B$, hai cạnh kề góc $B$ là $BA$, $BC$ nên $\dfrac{EA}{EC}=\dfrac{BA}{BC}={{ps(a, c)}}$.}
+\end{extf}
+
+\begin{ex}
+%@ x = ngaunhien(2, 9)
+%@ y = ngaunhien(2, 9)
+%@ dieukien: x != y
+Tam giác $ABC$ có $AD$ là đường phân giác ($D$ thuộc cạnh $BC$), $DB={{x}}$ cm, $DC={{y}}$ cm. Tỉ số $\dfrac{AB}{AC}$ bằng
+\choice{\True ${{ps(x, y)}}$}{${{ps(y, x)}}$ \sai{$AB$ kề đoạn $DB$ hay $DC$?}}{${{ps(x, x+y)}}$ \sai{Đó là $\dfrac{DB}{BC}$.}}
+\loigiai{$\dfrac{AB}{AC}=\dfrac{DB}{DC}=\dfrac{{{x}}}{{{y}}}={{ps(x, y)}}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính độ dài đoạn thẳng}
+\muctieu{Lập tỉ lệ thức từ tính chất đường phân giác rồi tìm đoạn chưa biết.}
+\yccd{Giải thích được tính chất đường phân giác trong của tam giác.}
+\cherry{$AB=3$, $AC=5$. Đoạn nào ngắn hơn?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.6667,2.4944),B(0,0),C(6,0),D(2.25,0); doan=AB,AC,BD,DC,AD; goc=BAD:1,DAC:1; thao=chon; dung=BD; chon=doan}}
+\lamhinh{Chạm đoạn ngắn hơn trên $BC$!}{Chuẩn! $\dfrac{DB}{DC}=\dfrac{3}{5}$ nên $DB<DC$.}{Đoạn kề cạnh ngắn hơn thì ngắn hơn.}
+\nhac{DC}{$DC$ kề cạnh $AC=5$, cạnh dài hơn!}
+\vidu{Tam giác $ABC$ có $AB=6$ cm, $AC=9$ cm, $BC=10$ cm, $AD$ là đường phân giác. Tính $DB$, $DC$.}{$\dfrac{DB}{DC}=\dfrac{AB}{AC}$ nên $\dfrac{DB}{6}=\dfrac{DC}{9}$. \\ Theo tính chất dãy tỉ số bằng nhau: \[\dfrac{DB}{6}=\dfrac{DC}{9}=\dfrac{DB+DC}{6+9}=\dfrac{10}{15}=\dfrac{2}{3}\] \\ Do đó $DB=6\cdot\dfrac{2}{3}=4$ (cm), $DC=9\cdot\dfrac{2}{3}=6$ (cm).}
+\luuy{$AD$ là đường phân giác của tam giác $ABC$ ($D$ thuộc cạnh $BC$) và biết đủ ba cạnh: dùng dãy tỉ số bằng nhau \[\dfrac{DB}{AB}=\dfrac{DC}{AC}=\dfrac{BC}{AB+AC}\]}
+\begin{thu}{$AD$ là phân giác, $AB=9$, $AC=15$, $DC=10$ (cm). $DB=?$}
+\dung{$6$ cm}{$\dfrac{DB}{10}=\dfrac{9}{15}=\dfrac{3}{5}$.}
+\sai{$4$ cm}{Tỉ lệ thức so tỉ số, không so hiệu.}
+\sai{$\dfrac{50}{3}$ cm}{$DB$ kề cạnh nào? Cạnh đó ngắn hay dài?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ k = ngaunhien(2, 6)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p != q && ucln(p, q) == 1 && l < k && l*q + k*p - k*q > 0 && k*p + l*(p+q) > k*q && k*q + l*(p+q) > k*p
+Tam giác $ABC$ có $AD$ là đường phân giác ($D$ thuộc cạnh $BC$), $AB={{k*p}}$ cm, $AC={{k*q}}$ cm, $DC={{l*q}}$ cm. Tính $DB$ (đơn vị cm).
+\shortans{{{l*p}}}
+\saithuong{{{l*q+k*p-k*q}}}{Tỉ lệ thức so tỉ số hay so hiệu?}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}=\dfrac{{{k*p}}}{{{k*q}}}={{ps(p, q)}}$ nên $DB={{l*q}}\cdot{{ps(p, q)}}={{l*p}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ s = ngaunhien(3, 6)
+%@ t = ngaunhien(2, 6)
+%@ dieukien: p != q && ucln(p, q) == 1 && t < s && (t*(p+q)) % 2 == 0 && s*p + t*(p+q) > s*q && s*q + t*(p+q) > s*p
+Tam giác $ABC$ có $AB={{s*p}}$ cm, $AC={{s*q}}$ cm, $BC={{t*(p+q)}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Độ dài $DB$ bằng
+\choice{\True ${{t*p}}$ cm}{${{t*q}}$ cm \sai{$DB$ kề cạnh $AB$ hay $AC$?}}{${{t*(p+q)/2}}$ cm \sai{Đường phân giác có chia đôi cạnh $BC$ không?}}
+\loigiai{$\dfrac{DB}{AB}=\dfrac{DC}{AC}=\dfrac{BC}{AB+AC}=\dfrac{{{t*(p+q)}}}{{{s*(p+q)}}}={{ps(t, s)}}$ nên $DB={{s*p}}\cdot{{ps(t, s)}}={{t*p}}$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ k = ngaunhien(2, 5)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p != q && ucln(p, q) == 1 && l < k && k*p + l*q - l*p > 0 && k*p + l*(p+q) > k*q && k*q + l*(p+q) > k*p
+Tam giác $ABC$ có $AD$ là đường phân giác ($D$ thuộc cạnh $BC$), $AB={{k*p}}$ cm, $DB={{l*p}}$ cm, $DC={{l*q}}$ cm. Tính $AC$ (đơn vị cm).
+\shortans{{{k*q}}}
+\saithuong{{{k*p+l*q-l*p}}}{Tỉ lệ thức so tỉ số hay so hiệu?}
+\loigiai{$\dfrac{AB}{AC}=\dfrac{DB}{DC}=\dfrac{{{l*p}}}{{{l*q}}}={{ps(p, q)}}$ nên $AC={{k*p}}\cdot{{ps(q, p)}}={{k*q}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ k = ngaunhien(3, 6)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p != q && ucln(p, q) == 1 && l < k && k*p + l*(p+q) > k*q && k*q + l*(p+q) > k*p
+Tam giác $ABC$ có $AD$ là đường phân giác ($D$ thuộc cạnh $BC$), $AB={{k*p}}$ cm, $AC={{k*q}}$ cm, $DB={{l*p}}$ cm. Chu vi tam giác $ABC$ bằng
+\choice{\True ${{(k+l)*(p+q)}}$ cm}{${{k*(p+q)+l*p}}$ cm \sai{Đã cộng đoạn $DC$ chưa?}}{${{k*(p+q)+2*l*p}}$ cm \sai{$DC$ có bằng $DB$ không?}}
+\loigiai{$\dfrac{DC}{DB}=\dfrac{AC}{AB}={{ps(q, p)}}$ nên $DC={{l*q}}$ cm, $BC={{l*p}}+{{l*q}}={{l*(p+q)}}$ (cm). Chu vi bằng ${{k*p}}+{{k*q}}+{{l*(p+q)}}={{(k+l)*(p+q)}}$ (cm).}
+\end{ex}
+
+\begin{extf}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ k = ngaunhien(3, 6)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p != q && ucln(p, q) == 1 && l < k && k*p + l*(p+q) > k*q && k*q + l*(p+q) > k*p
+Tam giác $ABC$ có $AB={{k*p}}$ cm, $AC={{k*q}}$ cm, $BC={{l*(p+q)}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $DB={{l*p}}$ cm.}{\True $DC={{l*q}}$ cm.}{$D$ là trung điểm của $BC$.}{$\dfrac{DB}{BC}={{ps(p, q)}}$.}
+\loigiai{$\dfrac{DB}{AB}=\dfrac{DC}{AC}=\dfrac{BC}{AB+AC}={{ps(l, k)}}$ nên $DB={{l*p}}$ cm, $DC={{l*q}}$ cm; $DB\ne DC$ nên $D$ không là trung điểm. $\dfrac{DB}{BC}={{ps(p, p+q)}}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính tỉ số diện tích, chu vi}
+\muctieu{Dùng tính chất đường phân giác để tính tỉ số diện tích, hiệu chu vi của hai tam giác.}
+\yccd{Giải thích được tính chất đường phân giác trong của tam giác.}
+\cherry{Hai tam giác $ABD$, $ACD$ chung đường cao nào?}
+% H là chân đường cao từ A (A, H cùng hoành độ 5/3), nằm giữa B và D
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.6667,2.4944),B(0,0),C(6,0),D(2.25,0),H(1.6667,0); doan=AB,AC,BH,HD,DC,AD,AH; goc=AHB:v,BAD:1,DAC:1; to=ABD,ADC; thao=chon; dung=AH; chon=doan}}
+\lamhinh{Chạm đường cao chung của hai tam giác tô màu!}{Chuẩn! Chung đường cao $AH$.}{Đoạn kẻ từ $A$ vuông góc với $BC$.}
+\nhac{AD}{$AD$ là phân giác, không vuông góc với $BC$!}
+\luuy{$S_{ABD}$ là diện tích tam giác $ABD$. $D$ thuộc cạnh $BC$, $AH$ vuông góc với $BC$ tại $H$ thì hai tam giác $ABD$, $ACD$ có chung đường cao $AH$. Ta có \[S_{ABD}=\dfrac{1}{2}AH\cdot DB,\quad S_{ACD}=\dfrac{1}{2}AH\cdot DC\] nên $\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}$. \\ Nếu thêm $AD$ là đường phân giác của tam giác $ABC$ thì \[\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}\]}
+\begin{thu}{$AD$ là phân giác, $AB=4$, $AC=7$. $\dfrac{S_{ABD}}{S_{ACD}}=?$}
+\dung{$\dfrac{4}{7}$}{$\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}$.}
+\sai{$\dfrac{16}{49}$}{Hai tam giác chung đường cao: tỉ số diện tích bằng tỉ số hai đáy.}
+\sai{$\dfrac{7}{4}$}{Tam giác $ABD$ có đáy $DB$ kề cạnh nào?}
+\end{thu}
+\begin{thu}{Vườn tam giác $ABC$, $AB=30$ m, $AC=50$ m, rào theo phân giác $AD$. $\dfrac{S_{ABD}}{S_{ACD}}=?$}
+\dung{$\dfrac{3}{5}$}{$\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{30}{50}$ nên hai phần không bằng nhau.}
+\sai{$\dfrac{9}{25}$}{Chung đường cao: tỉ số hai đáy!}
+\sai{$1$}{Phân giác không chia đôi $BC$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a != b && a % b != 0 && b % a != 0
+Tam giác $ABC$ có $AB={{a}}$ cm, $AC={{b}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Tỉ số diện tích $\dfrac{S_{ABD}}{S_{ACD}}$ bằng
+\choice{\True ${{ps(a, b)}}$}{${{ps(a*a, b*b)}}$ \sai{Hai tam giác chung đường cao: tỉ số diện tích bằng tỉ số gì?}}{${{ps(b, a)}}$ \sai{Đáy $DB$ kề cạnh $AB$ hay $AC$?}}
+\loigiai{Hai tam giác chung đường cao kẻ từ $A$ nên $\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}={{ps(a, b)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ m = ngaunhien(2, 9)
+%@ c = ngaunhien(3, 6)
+%@ dieukien: p != q && ucln(p, q) == 1 && 2*m*(p+q) <= c*c*p*q
+Tam giác $ABC$ có diện tích ${{m*(p+q)}}$ cm$^2$, $AB={{c*p}}$ cm, $AC={{c*q}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Tính diện tích tam giác $ABD$ (đơn vị cm$^2$).
+\shortans{{{m*p}}}
+\saithuong{{{m*q}}}{Đáy $DB$ kề cạnh $AB$ hay $AC$?}
+\loigiai{$\dfrac{DB}{BC}=\dfrac{AB}{AB+AC}={{ps(p, p+q)}}$. Tam giác $ABD$ và $ABC$ chung đường cao từ $A$ nên $S_{ABD}={{m*(p+q)}}\cdot{{ps(p, p+q)}}={{m*p}}$ (cm$^2$).}
+\end{exfb}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(3, 8)
+%@ k = ngaunhien(3, 6)
+%@ t = ngaunhien(1, 4)
+%@ dieukien: p < q && ucln(p, q) == 1 && t < k && k*p + t*(p+q) > k*q
+Tam giác $ABC$ có $AB={{k*p}}$ cm, $AC={{k*q}}$ cm, $BC={{t*(p+q)}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Chu vi tam giác $ACD$ lớn hơn chu vi tam giác $ABD$ bao nhiêu xăng-ti-mét?
+\shortans{{{(k+t)*(q-p)}}}
+\saithuong{{{k*(q-p)}}}{Đã tính hiệu $DC-DB$ chưa?}
+\loigiai{Hai tam giác chung cạnh $AD$. $DB={{t*p}}$ cm, $DC={{t*q}}$ cm (vì $\dfrac{DB}{AB}=\dfrac{DC}{AC}=\dfrac{BC}{AB+AC}={{ps(t, k)}}$). Hiệu chu vi bằng $(AC-AB)+(DC-DB)={{k*(q-p)}}+{{t*(q-p)}}={{(k+t)*(q-p)}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ m = ngaunhien(2, 9)
+%@ s = ngaunhien(3, 6)
+%@ dieukien: p != q && ucln(p, q) == 1 && 2*m*(p+q) <= s*s*p*q
+Tam giác $ABC$ có $AB={{s*p}}$ cm, $AC={{s*q}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Biết $S_{ABD}={{m*p}}$ cm$^2$. Diện tích tam giác $ACD$ bằng
+\choice{\True ${{m*q}}$ cm$^2$}{${{m*(p+q)}}$ cm$^2$ \sai{Đó là diện tích tam giác nào?}}{${{m*p}}$ cm$^2$ \sai{Hai tam giác có cùng diện tích không? $DB$ và $DC$ thế nào?}}
+\loigiai{$\dfrac{S_{ACD}}{S_{ABD}}=\dfrac{DC}{DB}=\dfrac{AC}{AB}={{ps(q, p)}}$ nên $S_{ACD}={{m*p}}\cdot{{ps(q, p)}}={{m*q}}$ (cm$^2$).}
+\end{ex}
+
+\begin{extf}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 7)
+%@ c = ngaunhien(1, 3)
+%@ dieukien: p != q && ucln(p, q) == 1
+Tam giác $ABC$ có $AB={{c*p}}$ cm, $AC={{c*q}}$ cm, $AD$ là đường phân giác ($D$ thuộc cạnh $BC$). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{S_{ABD}}{S_{ACD}}={{ps(p, q)}}$.}{\True $\dfrac{S_{ABD}}{S_{ABC}}={{ps(p, p+q)}}$.}{$S_{ABD}=S_{ACD}$.}{$\dfrac{DB}{BC}={{ps(p, q)}}$.}
+\loigiai{Chung đường cao từ $A$ nên $\dfrac{S_{ABD}}{S_{ACD}}=\dfrac{DB}{DC}=\dfrac{AB}{AC}={{ps(p, q)}}$, nên $S_{ABD}\ne S_{ACD}$. $\dfrac{S_{ABD}}{S_{ABC}}=\dfrac{DB}{BC}={{ps(p, p+q)}}$.}
+\end{extf}
+\end{tram}

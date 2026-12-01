@@ -1,0 +1,406 @@
+% =====================================================================
+% Toán 7 · Bài 13 (KNTT): Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác.
+% Soạn theo docs/ban-do-tram/huong-dan-soan-chuong.md (30/11/2026). 6 trạm theo khung khung-tram/k7.md.
+% Viết lại từ bản mẫu cũ docs/ban-do-tram/k7-b13-tram.tex (mỗi trạm 2 câu, không hình):
+% nay mỗi trạm 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số), có hình \hinhmau{hinh-hoc}.
+% Hình: tam giác ABC: B(0,0), C(5,0), A(1,2.5); tam giác thứ hai là ảnh qua phép đối xứng
+%   (trạm 1) hoặc quay 180° (trạm 2, 3) nên bằng nhau thật. Tứ giác ABCD: A(0,2.5), B(-2,0),
+%   C(0,-1.5), D(2,0) có AB = AD, CB = CD thật.
+% Câu lấy sao lấy ý từ bài cũ trên Supabase (chuong k7-b13) và bản mẫu cũ.
+% Mã bài: k7-b13 · phan: hinh-hoc
+% =====================================================================
+\chude{Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm phần tương ứng}
+\muctieu{Chỉ ra cặp đỉnh, cạnh, góc tương ứng của hai tam giác chồng khít.}
+\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\cherry{Chào \ten! Khung diều có $AB=AD$, $CB=CD$. Thanh $AC$ chia đôi góc $A$ không?}
+% Hình: ΔMNP là ảnh của ΔABC qua đối xứng trục (chồng khít được). Chạm cạnh ứng với AB.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(5,0),A(1,2.5),N(0,-1.5),P(5,-1.5),M(1,-4); doan=AB,BC,CA,MN,NP,PM; thao=chon; dung=MN; chon=doan}}
+\lamhinh{Lật $\triangle MNP$ lên thì $A$ trùng $M$, $B$ trùng $N$, $C$ trùng $P$. Chạm cạnh tương ứng với $AB$!}{Chuẩn! $AB$ ứng với $MN$.}{$A$ ứng $M$, $B$ ứng $N$.}
+\nhac{NP}{$NP$ ứng với $BC$ đấy!}
+\nhac{PM}{$PM$ có $M$ nhưng thiếu $N$!}
+\nhac{AB}{Tìm cạnh của $\triangle MNP$ nhé!}
+\dinhnghia{Đỉnh, cạnh, góc tương ứng}{Hai tam giác $ABC$ và $MNP$ chồng khít với $A$, $B$, $C$ lần lượt trùng $M$, $N$, $P$ thì: \\ $A$ và $M$, $B$ và $N$, $C$ và $P$ là các đỉnh tương ứng; \\ $AB$ và $MN$, $BC$ và $NP$, $CA$ và $PM$ là các cạnh tương ứng; \\ $\widehat{A}$ và $\widehat{M}$, $\widehat{B}$ và $\widehat{N}$, $\widehat{C}$ và $\widehat{P}$ là các góc tương ứng.}
+\begin{thu}{Góc $C$ tương ứng với góc nào?}
+\dung{$\widehat{P}$}{$C$ trùng $P$.}
+\sai{$\widehat{M}$}{$M$ là đỉnh tương ứng của $A$.}
+\sai{$\widehat{N}$}{$N$ là đỉnh tương ứng của $B$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+Hai tam giác $DEF$ và $HIK$ chồng khít, $D$ trùng $H$, $E$ trùng $I$, $F$ trùng $K$. Biết $EF={{a}}$ cm. Cạnh nào của $\triangle HIK$ tương ứng với $EF$?
+\choice{\True $IK$}{$HI$ \sai{$H$, $I$ là đỉnh tương ứng của những đỉnh nào?}}{$HK$ \sai{$H$ là đỉnh tương ứng của $D$. $EF$ có chứa $D$ không?}}
+\loigiai{$E$ ứng với $I$, $F$ ứng với $K$ nên cạnh $EF$ tương ứng với cạnh $IK$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(35, 80)
+Hai tam giác $RST$ và $UVW$ chồng khít, $R$ trùng $U$, $S$ trùng $V$, $T$ trùng $W$. Biết $\widehat{S}={{a}}^\circ$. Góc tương ứng với $\widehat{S}$ là
+\choice{\True $\widehat{V}$}{$\widehat{U}$ \sai{$U$ là đỉnh tương ứng của đỉnh nào?}}{$\widehat{W}$ \sai{$W$ là đỉnh tương ứng của đỉnh nào?}}
+\loigiai{$S$ trùng $V$ nên góc tương ứng với $\widehat{S}$ là $\widehat{V}$.}
+\end{ex}
+
+\begin{ex}
+Hai tam giác $ABC$ và $DEF$ chồng khít, $A$ trùng $E$, $B$ trùng $F$, $C$ trùng $D$. Cạnh tương ứng với $AC$ là
+\choice{\True $ED$}{$EF$ \sai{$EF$ nối đỉnh tương ứng của $A$ với đỉnh tương ứng của đỉnh nào?}}{$FD$ \sai{$FD$ có chứa đỉnh tương ứng của $A$ không?}}
+\loigiai{$A$ ứng với $E$, $C$ ứng với $D$ nên cạnh $AC$ tương ứng với cạnh $ED$.}
+\end{ex}
+
+\begin{extf}
+Hai tam giác $PQR$ và $XYZ$ chồng khít, $P$ trùng $Y$, $Q$ trùng $Z$, $R$ trùng $X$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Cạnh $PQ$ tương ứng với cạnh $YZ$}{Cạnh $QR$ tương ứng với cạnh $XY$}{\True $\widehat{R}$ tương ứng với $\widehat{X}$}{$\widehat{Q}$ tương ứng với $\widehat{Y}$}
+\loigiai{$P\leftrightarrow Y$, $Q\leftrightarrow Z$, $R\leftrightarrow X$. Vậy $PQ\leftrightarrow YZ$, $QR\leftrightarrow ZX$, $\widehat{R}\leftrightarrow\widehat{X}$, $\widehat{Q}\leftrightarrow\widehat{Z}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Hai tam giác $ABC$ và $MNP$ chồng khít, $A$ trùng $M$, $B$ trùng $N$, $C$ trùng $P$. Biết $AB={{a}}$ cm, $BC={{b}}$ cm, $CA={{c}}$ cm. Tính $MN+NP$ (đơn vị: cm).
+\shortans{{{a + b}}}
+\saithuong{{{a + b + c}}}{Đề chỉ hỏi tổng hai cạnh $MN$ và $NP$.}
+\saithuong{{{a + c}}}{$NP$ tương ứng với cạnh nào của $\triangle ABC$?}
+\loigiai{$MN$ tương ứng với $AB$, $NP$ tương ứng với $BC$ (chồng khít nên dài bằng nhau). $MN+NP={{a}}+{{b}}={{a + b}}$ (cm).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết kí hiệu đúng thứ tự}
+\muctieu{Viết $\triangle ABC=\triangle MNP$ với các đỉnh tương ứng đứng cùng vị trí.}
+\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\dinhnghia{Hai tam giác bằng nhau}{Hai tam giác bằng nhau là hai tam giác có các cạnh tương ứng bằng nhau và các góc tương ứng bằng nhau.}
+\cherry{Cạnh cùng số gạch thì bằng nhau. Đỉnh tương ứng là đỉnh chung của hai cạnh tương ứng.}
+% Hình: ΔNPM là ảnh của ΔABC qua phép quay 180°; gạch: AB = NP (1), BC = PM (2), CA = MN (3). Chạm đỉnh ứng với A.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(5,0),A(1,2.5),P(6,-1.5),M(1,-1.5),N(5,-4); doan=AB,BC,CA,NP,PM,MN; canh=AB:1,NP:1,BC:2,PM:2,CA:3,MN:3; thao=chon; dung=diem:N; chon=diem}}
+\lamhinh{Chạm đỉnh tương ứng với $A$!}{Chuẩn! $A$ ứng với $N$.}{$A$ nằm giữa cạnh 1 gạch và cạnh 3 gạch.}
+\nhac{diem:M}{$M$ nằm giữa cạnh 2 gạch và 3 gạch!}
+\nhac{diem:P}{$P$ nằm giữa cạnh 1 gạch và 2 gạch!}
+\quytac{Kí hiệu hai tam giác bằng nhau}{Hai tam giác $ABC$ và $MNP$ bằng nhau, với $A$, $B$, $C$ lần lượt tương ứng với $M$, $N$, $P$, được viết là $\triangle ABC=\triangle MNP$. Các đỉnh tương ứng viết theo cùng thứ tự.}
+\begin{thu}{$A$ ứng $N$, $B$ ứng $P$, $C$ ứng $M$. Viết đúng là}
+\dung{$\triangle ABC=\triangle NPM$}{Đỉnh tương ứng đứng cùng vị trí.}
+\sai{$\triangle ABC=\triangle MNP$}{Đứng đầu cùng với $A$ phải là đỉnh nào?}
+\sai{$\triangle ABC=\triangle PNM$}{$A$ ứng với $P$ à? Xem lại.}
+\end{thu}
+\cherry{Đổi thứ tự đỉnh vế trái thì đổi y hệt vế phải.}
+\begin{thu}{$\triangle ABC=\triangle MNP$. Cách viết nào đúng?}
+\dung{$\triangle BCA=\triangle NPM$}{Đổi thứ tự hai vế y như nhau.}
+\sai{$\triangle BCA=\triangle MNP$}{Đỉnh đứng đầu, cùng vị trí với $B$, phải ứng với $B$ chứ?}
+\sai{$\triangle BCA=\triangle NMP$}{Đỉnh đứng thứ hai, cùng vị trí với $C$, ứng với $C$ chưa?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+Hai tam giác $DEF$ và $QRS$ bằng nhau, $D$ ứng với $S$, $E$ ứng với $Q$, $F$ ứng với $R$. Cách viết đúng là
+\choice{\True $\triangle DEF=\triangle SQR$}{$\triangle DEF=\triangle QRS$ \sai{Đỉnh đứng đầu, cùng vị trí với $D$, phải là đỉnh nào?}}{$\triangle DEF=\triangle SRQ$ \sai{Đỉnh đứng thứ hai, cùng vị trí với $E$, phải là đỉnh nào?}}
+\loigiai{$D\to S$, $E\to Q$, $F\to R$ nên $\triangle DEF=\triangle SQR$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Hai tam giác $ABC$ và $DEF$ bằng nhau, có $AB=EF={{a}}$ cm, $BC=FD={{b}}$ cm, $CA=DE={{c}}$ cm. Cách viết đúng là
+\choice{\True $\triangle ABC=\triangle EFD$}{$\triangle ABC=\triangle DEF$ \sai{$AB$ bằng $EF$, vậy $A$, $B$ ứng với hai đỉnh nào?}}{$\triangle ABC=\triangle FED$ \sai{$A$ thuộc hai cạnh $AB$, $CA$. Đỉnh nào thuộc cả $EF$ và $DE$?}}
+\loigiai{$A$ là đỉnh chung của $AB$, $CA$; đỉnh chung của $EF$, $DE$ là $E$, nên $A\leftrightarrow E$. Tương tự $B\leftrightarrow F$, $C\leftrightarrow D$. Vậy $\triangle ABC=\triangle EFD$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Hai tam giác $ABC$ và $DEF$ có $AB={{a}}$ cm, $BC={{b}}$ cm, $CA={{c}}$ cm, $DE={{b}}$ cm, $EF={{c}}$ cm, $FD={{a}}$ cm, và hai tam giác bằng nhau. Cách viết đúng là
+\choice{\True $\triangle ABC=\triangle FDE$}{$\triangle ABC=\triangle DEF$ \sai{$AB={{a}}$ cm. Cạnh nào của $\triangle DEF$ dài ${{a}}$ cm?}}{$\triangle ABC=\triangle EDF$ \sai{$A$ thuộc hai cạnh dài ${{a}}$ cm và ${{c}}$ cm. Đỉnh nào của $\triangle DEF$ như vậy?}}{$\triangle ABC=\triangle DFE$ \sai{$B$ thuộc hai cạnh dài ${{a}}$ cm và ${{b}}$ cm. Đỉnh nào của $\triangle DEF$ như vậy?}}
+\loigiai{$A$ thuộc hai cạnh dài ${{a}}$ cm, ${{c}}$ cm, đó là $FD$, $EF$ nên $A\leftrightarrow F$. $B$ thuộc hai cạnh dài ${{a}}$ cm, ${{b}}$ cm, đó là $FD$, $DE$ nên $B\leftrightarrow D$. Còn $C\leftrightarrow E$. Vậy $\triangle ABC=\triangle FDE$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Hai tam giác $PQR$ và $XYZ$ bằng nhau, có $PQ=YZ={{a}}$ cm, $QR=ZX={{b}}$ cm, $RP=XY={{c}}$ cm. Mỗi cách viết sau đúng hay sai?
+\choiceTF{\True $\triangle PQR=\triangle YZX$}{$\triangle PQR=\triangle XYZ$}{\True $\triangle QRP=\triangle ZXY$}{$\triangle RPQ=\triangle XZY$}
+\loigiai{$Q$ là đỉnh chung của $PQ$, $QR$; đỉnh chung của $YZ$, $ZX$ là $Z$ nên $Q\leftrightarrow Z$. Tương tự $P\leftrightarrow Y$, $R\leftrightarrow X$. Viết theo bất kì thứ tự nào cũng được, miễn đỉnh tương ứng đứng cùng vị trí, chẳng hạn $\triangle PQR=\triangle YZX$, $\triangle QRP=\triangle ZXY$, $\triangle RPQ=\triangle XYZ$.}
+\end{extf}
+
+\begin{extf}
+Cho $\triangle ABC=\triangle HIK$. Mỗi cách viết sau đúng hay sai?
+\choiceTF{\True $\triangle BCA=\triangle IKH$}{$\triangle BAC=\triangle HIK$}{\True $\triangle CAB=\triangle KHI$}{$\triangle ACB=\triangle HIK$}
+\loigiai{$A\leftrightarrow H$, $B\leftrightarrow I$, $C\leftrightarrow K$. Đổi thứ tự đỉnh ở vế trái thì đổi y hệt ở vế phải, chẳng hạn $\triangle BCA=\triangle IKH$, $\triangle CAB=\triangle KHI$, $\triangle BAC=\triangle IHK$, $\triangle ACB=\triangle HKI$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Suy ra cạnh, góc từ kí hiệu}
+\muctieu{Từ $\triangle ABC=\triangle DEF$ suy ra các cạnh, góc bằng nhau mà không cần hình.}
+\yccd{Nhận biết được khái niệm hai tam giác bằng nhau.}
+\cherry{Kí hiệu đã nói hết!}
+% Hình: ΔDEF là ảnh của ΔABC qua phép quay 180° (A→D, B→E, C→F). Chạm góc bằng góc B.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=B(0,0),C(5,0),A(1,2.5),E(6,-1.5),F(1,-1.5),D(5,-4); doan=AB,BC,CA,DE,EF,FD; goc=ABC:1,EDF:0,DEF:0,DFE:0; thao=chon; dung=goc:DEF; chon=goc}}
+\lamhinh{$\triangle ABC=\triangle DEF$. Chạm góc bằng $\widehat{B}$!}{Chuẩn! $\widehat{E}=\widehat{B}$.}{$B$ đứng thứ hai. Còn bên phải?}
+\nhac{goc:EDF}{$D$ đứng đầu, ứng với $A$!}
+\nhac{goc:DFE}{$F$ đứng cuối, ứng với $C$!}
+\luuy{$\triangle ABC=\triangle DEF$ thì $AB=DE$, $BC=EF$, $CA=FD$ và $\widehat{A}=\widehat{D}$, $\widehat{B}=\widehat{E}$, $\widehat{C}=\widehat{F}$.}
+\begin{thu}{$\triangle DEF=\triangle HIK$, $EF=5$ cm. Tính $IK$.}
+\dung{$5$ cm}{$EF$ và $IK$ là hai cạnh tương ứng.}
+\sai{Chưa đủ dữ kiện}{Kí hiệu cho biết $E$, $F$ ứng với đỉnh nào?}
+\sai{$10$ cm}{Hai cạnh tương ứng thì bằng nhau.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Cho $\triangle ABC=\triangle MNP$, $AB={{a}}$ cm, $BC={{b}}$ cm. Độ dài $NP$ là
+\choice{\True ${{b}}$ cm}{${{a}}$ cm \sai{$NP$ tương ứng với cạnh nào của $\triangle ABC$?}}{Chưa đủ dữ kiện \sai{Kí hiệu cho biết $N$, $P$ ứng với đỉnh nào?}}
+\loigiai{$N\leftrightarrow B$, $P\leftrightarrow C$ nên $NP=BC={{b}}$ cm.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(35, 80)
+Cho $\triangle ABC=\triangle DEF$ và $\widehat{B}={{a}}^\circ$. Góc nào của $\triangle DEF$ chắc chắn bằng ${{a}}^\circ$?
+\choice{\True $\widehat{E}$}{$\widehat{D}$ \sai{$D$ đứng đầu, ứng với đỉnh nào?}}{$\widehat{F}$ \sai{$F$ đứng cuối, ứng với đỉnh nào?}}
+\loigiai{$B$ đứng thứ hai, cùng vị trí với $E$, nên $\widehat{E}=\widehat{B}={{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(40, 75)
+%@ b = ngaunhien(35, 65)
+%@ dieukien: a != b && a + b <= 150 && a + b != 90 && 180 - a - b != a && 180 - a - b != b
+Cho $\triangle ABC=\triangle MNP$, $\widehat{A}={{a}}^\circ$, $\widehat{N}={{b}}^\circ$. Tính số đo $\widehat{C}$ (đơn vị: độ).
+\shortans{{{180 - a - b}}}
+\saithuong{{{b}}}{$\widehat{N}$ tương ứng với góc nào của $\triangle ABC$?}
+\saithuong{{{a + b}}}{Đó là $\widehat{A}+\widehat{B}$. Còn $\widehat{C}$?}
+\loigiai{$\widehat{B}=\widehat{N}={{b}}^\circ$. Vậy $\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180 - a - b}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(5, 10)
+%@ c = ngaunhien(6, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Cho $\triangle PQR=\triangle XYZ$, $PQ={{a}}$ cm, $QR={{b}}$ cm, $PR={{c}}$ cm. Tính chu vi $\triangle XYZ$ (đơn vị: cm).
+\shortans{{{a + b + c}}}
+\saithuong{{{a + b}}}{Chu vi là tổng mấy cạnh?}
+\loigiai{$XY=PQ$, $YZ=QR$, $XZ=PR$ nên chu vi $\triangle XYZ$ bằng ${{a}}+{{b}}+{{c}}={{a + b + c}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+%@ x = ngaunhien(40, 75)
+%@ y = ngaunhien(35, 70)
+%@ dieukien: x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
+Cho $\triangle ABC=\triangle DEF$, $AB={{a}}$ cm, $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $DE={{a}}$ cm}{$\widehat{D}={{y}}^\circ$}{\True $\widehat{F}={{180 - x - y}}^\circ$}{$\widehat{E}={{x}}^\circ$}
+\loigiai{$DE=AB={{a}}$ cm. $\widehat{D}=\widehat{A}={{x}}^\circ$; $\widehat{E}=\widehat{B}={{y}}^\circ$; $\widehat{F}=\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận đủ 3 cặp cạnh bằng nhau}
+\muctieu{Tìm đủ 3 cặp cạnh bằng nhau, kể cả cạnh chung, để dùng c.c.c.}
+\yccd{Giải thích được các trường hợp bằng nhau của hai tam giác, của hai tam giác vuông.}
+\cherry{$\triangle ABC$, $\triangle ADC$ mới có 2 cặp cạnh.}
+% Hình: tứ giác ABCD có AB = AD (1 gạch), CB = CD (2 gạch), đường chéo AC. Chạm cạnh chung AC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,2.5),B(-2,0),C(0,-1.5),D(2,0); doan=AB,AD,CB,CD,AC; canh=AB:1,AD:1,CB:2,CD:2; thao=chon; dung=AC; chon=doan}}
+\lamhinh{Chạm cạnh thứ ba còn thiếu!}{Chuẩn! $AC$ là cạnh chung.}{Cạnh nào nằm trong cả hai tam giác?}
+\nhac{AB}{$AB=AD$ có rồi!}
+\nhac{AD}{$AB=AD$ có rồi!}
+\nhac{CB}{$CB=CD$ có rồi!}
+\nhac{CD}{$CB=CD$ có rồi!}
+\tinhchat{Trường hợp cạnh – cạnh – cạnh (c.c.c)}{Nếu ba cạnh của tam giác này lần lượt bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau.}
+\luuy{Cạnh thuộc cả hai tam giác là \textbf{cạnh chung}; nó là một cặp cạnh bằng nhau.}
+\begin{thu}{Tứ giác $ABCD$ có $AB=AD$, $CB=CD$. Cặp cạnh thứ ba của $\triangle ABC$ và $\triangle ADC$ là}
+\dung{$AC$ là cạnh chung}{$AC$ thuộc cả hai tam giác.}
+\sai{$BD$}{$BD$ có là cạnh của $\triangle ABC$ không?}
+\sai{$AB$ và $CD$}{$AB$ và $CD$ có phải hai cạnh tương ứng không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hai điểm $M$, $N$ nằm khác phía đối với đường thẳng $AB$, $MA=NA={{a}}$ cm, $MB=NB={{b}}$ cm. Cặp cạnh thứ ba để có $\triangle AMB=\triangle ANB$ (c.c.c) là
+\choice{\True $AB$ là cạnh chung}{$MN$ là cạnh chung \sai{$MN$ có là cạnh của $\triangle AMB$ không?}}{$MA=MB$ \sai{$MA$ và $MB$ cùng thuộc một tam giác.}}
+\loigiai{$AB$ thuộc cả $\triangle AMB$ và $\triangle ANB$ nên là cạnh chung, cặp cạnh thứ ba.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $AC=DF={{b}}$ cm. Cần thêm điều kiện nào để $\triangle ABC=\triangle DEF$ theo trường hợp c.c.c?
+\choice{\True $BC=EF$}{$\widehat{A}=\widehat{D}$ \sai{Trường hợp c.c.c cần những gì?}}{$AB=EF$ \sai{$AB$ đã ghép với $DE$. Còn thiếu cặp cạnh nào?}}{$BC=DF$ \sai{$BC$ tương ứng với cạnh nào của $\triangle DEF$?}}
+\loigiai{Đã có hai cặp cạnh $AB=DE$, $AC=DF$; cần thêm cặp cạnh thứ ba $BC=EF$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Hai tam giác $MNP$, $HIK$ có $MN=HI={{a}}$ cm, $NP=IK={{b}}$ cm, $MP=HK={{c}}$ cm. Kết luận nào đúng?
+\choice{\True $\triangle MNP=\triangle HIK$ (c.c.c)}{$\triangle MNP=\triangle IHK$ (c.c.c) \sai{$M$ ứng với đỉnh nào? Đỉnh đó phải đứng đầu.}}{Chưa đủ để kết luận \sai{Đã có mấy cặp cạnh bằng nhau?}}
+\loigiai{Có đủ ba cặp cạnh bằng nhau, $M\leftrightarrow H$, $N\leftrightarrow I$, $P\leftrightarrow K$ nên $\triangle MNP=\triangle HIK$ (c.c.c).}
+\end{ex}
+
+\begin{extf}
+Cho đoạn thẳng $AB$. Hai điểm $C$, $D$ nằm khác phía đối với $AB$, $CA=DA$, $CB=DB$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $AB$ là cạnh chung của $\triangle ACB$ và $\triangle ADB$}{$CD$ là cạnh chung của $\triangle ACB$ và $\triangle ADB$}{\True $\triangle ACB=\triangle ADB$ (c.c.c)}{$\triangle ACB$ và $\triangle ADB$ chỉ có hai cặp cạnh bằng nhau}
+\loigiai{$CA=DA$, $CB=DB$ và $AB$ là cạnh chung: đủ ba cặp cạnh nên $\triangle ACB=\triangle ADB$ (c.c.c). $CD$ không phải cạnh của hai tam giác này.}
+\end{extf}
+
+\begin{exfb}
+%@ x = ngaunhien(40, 75)
+%@ y = ngaunhien(35, 70)
+%@ dieukien: x != y && x + y <= 150 && 180 - x - y != x && 180 - x - y != y
+Hai tam giác $ABC$, $DEF$ có $AB=DE$, $BC=EF$, $CA=FD$. Biết $\widehat{A}={{x}}^\circ$, $\widehat{B}={{y}}^\circ$. Tính số đo $\widehat{F}$ (đơn vị: độ).
+\shortans{{{180 - x - y}}}
+\saithuong{{{y}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
+\saithuong{{{x}}}{$\widehat{F}$ tương ứng với góc nào của $\triangle ABC$?}
+\loigiai{Ba cặp cạnh bằng nhau nên $\triangle ABC=\triangle DEF$ (c.c.c), suy ra $\widehat{F}=\widehat{C}=180^\circ-{{x}}^\circ-{{y}}^\circ={{180 - x - y}}^\circ$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Trình bày chứng minh c.c.c}
+\muctieu{Viết lời giải "Xét… có… Do đó… (c.c.c)" đúng thứ tự.}
+\yccd{Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\cherry{Xét, ba cặp cạnh, rồi Do đó.}
+% Hình (chỉ xem): tứ giác ABCD có AB = AD, CB = CD, đường chéo AC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,2.5),B(-2,0),C(0,-1.5),D(2,0); doan=AB,AD,CB,CD,AC; canh=AB:1,AD:1,CB:2,CD:2}}
+\vidu{Cho $AB=AD$, $CB=CD$. Chứng minh $\triangle ABC=\triangle ADC$.}{Xét $\triangle ABC$ và $\triangle ADC$ có: \\ $AB=AD$ (giả thiết); \\ $CB=CD$ (giả thiết); \\ $AC$ là cạnh chung. \\ Do đó $\triangle ABC=\triangle ADC$ (c.c.c).}
+\tomtat{Lời chứng minh hai tam giác bằng nhau theo trường hợp c.c.c gồm: "Xét $\triangle\ldots$ và $\triangle\ldots$ có:", ba cặp cạnh bằng nhau, mỗi cặp kèm lí do (giả thiết, cạnh chung, …), rồi kết luận "Do đó $\triangle\ldots=\triangle\ldots$ (c.c.c)" với các đỉnh tương ứng viết cùng thứ tự.}
+\begin{thu}{Dòng nào \textbf{không} được viết trước "Do đó"?}
+\dung{$\widehat{BAC}=\widehat{DAC}$}{Điều này suy ra \textbf{sau} khi có hai tam giác bằng nhau.}
+\sai{$AC$ là cạnh chung}{Đây là cặp cạnh thứ ba, cần có.}
+\sai{$AB=AD$ (giả thiết)}{Đây là cặp cạnh thứ nhất, cần có.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hai điểm $M$, $N$ khác phía đối với $AB$, $MA=NA={{a}}$ cm, $MB=NB={{b}}$ cm. Lời chứng minh $\triangle AMB=\triangle ANB$ như sau: \\ Xét $\triangle AMB$ và $\triangle ANB$ có: \\ $MA=NA$ (giả thiết); $MB=NB$ (giả thiết); \\ … \\ Do đó $\triangle AMB=\triangle ANB$ (c.c.c). \\ Dòng còn thiếu là
+\choice{\True $AB$ là cạnh chung}{$MN$ là cạnh chung \sai{$MN$ có là cạnh của $\triangle AMB$ không?}}{$MA=MB$ \sai{Hai cạnh này cùng thuộc một tam giác.}}
+\loigiai{Cặp cạnh thứ ba là $AB$, cạnh chung của hai tam giác.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(3, 8)
+%@ dieukien: a != b
+Tứ giác $ABCD$ có $AB=CD={{a}}$ cm, $AD=CB={{b}}$ cm. Lời chứng minh $\triangle ABD=\triangle CDB$ như sau: \\ Xét $\triangle ABD$ và $\triangle CDB$ có: \\ $AB=CD$ (giả thiết); $AD=CB$ (giả thiết); \\ … \\ Do đó $\triangle ABD=\triangle CDB$ (c.c.c). \\ Dòng còn thiếu là
+\choice{\True $BD$ là cạnh chung}{$AC$ là cạnh chung \sai{$AC$ có là cạnh của $\triangle ABD$ không?}}{$AB=CB$ \sai{$AB$ và $CB$ có phải hai cạnh tương ứng không?}}
+\loigiai{$BD$ thuộc cả $\triangle ABD$ và $\triangle CDB$ nên đó là cặp cạnh thứ ba.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && b + c > a && a + c > b
+Hai tam giác $ABC$, $DEF$ có $AB=DE={{a}}$ cm, $BC=EF={{b}}$ cm, $CA=FD={{c}}$ cm. Dòng kết luận đúng của lời chứng minh là
+\choice{\True Do đó $\triangle ABC=\triangle DEF$ (c.c.c).}{Do đó $\triangle ABC=\triangle EDF$ (c.c.c). \sai{$A$ ứng với đỉnh nào? Đỉnh đó phải đứng đầu.}}{Do đó $\widehat{A}=\widehat{D}$ (c.c.c). \sai{Trường hợp c.c.c cho ta kết luận điều gì trước?}}
+\loigiai{Ba cặp cạnh cho $A\leftrightarrow D$, $B\leftrightarrow E$, $C\leftrightarrow F$; vậy $\triangle ABC=\triangle DEF$ (c.c.c).}
+\end{ex}
+
+\begin{extf}
+Khi viết lời chứng minh hai tam giác bằng nhau theo trường hợp c.c.c. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Mỗi cặp cạnh bằng nhau cần ghi kèm lí do}{Có thể viết kết luận trước rồi mới nêu các cặp cạnh}{\True Cạnh thuộc cả hai tam giác được ghi là cạnh chung}{Nêu hai cặp cạnh bằng nhau là đủ để kết luận}
+\loigiai{Thứ tự: Xét hai tam giác, nêu đủ ba cặp cạnh bằng nhau (mỗi cặp có lí do, cạnh chung cũng là một cặp), cuối cùng mới kết luận.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 10)
+%@ dieukien: a != b
+Hai điểm $C$, $D$ khác phía đối với $AB$, $CA=DA={{a}}$ cm, $CB=DB={{b}}$ cm. Lời chứng minh $\triangle ACB=\triangle ADB$ (c.c.c) cần nêu bao nhiêu cặp cạnh bằng nhau?
+\shortans{3}
+\saithuong{2}{Cạnh chung $AB$ có phải một cặp không?}
+\saithuong{4}{Trường hợp c.c.c gồm mấy cặp cạnh?}
+\loigiai{Ba cặp đó là $CA=DA$, $CB=DB$ (giả thiết) và $AB$ là cạnh chung.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Suy ra hai góc bằng nhau}
+\muctieu{Từ hai tam giác bằng nhau suy ra hai góc tương ứng bằng nhau.}
+\yccd{Diễn đạt được lập luận và chứng minh hình học trong những trường hợp đơn giản (ví dụ: lập luận và chứng minh được các đoạn thẳng bằng nhau, các góc bằng nhau từ các điều kiện ban đầu liên quan đến tam giác,...). Giải quyết được một số vấn đề thực tiễn liên quan đến ứng dụng của hình học như: đo, vẽ, tạo dựng các hình đã học.}
+\cherry{Bằng nhau rồi thì góc tương ứng bằng nhau.}
+% Hình: tứ giác ABCD có AB = AD, CB = CD; ΔABC = ΔADC. Chạm góc bằng góc BAC.
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,2.5),B(-2,0),C(0,-1.5),D(2,0); doan=AB,AD,CB,CD,AC; canh=AB:1,AD:1,CB:2,CD:2; goc=BAC:1,DAC:0,ACB:0,ACD:0; thao=chon; dung=goc:DAC; chon=goc}}
+\lamhinh{$\triangle ABC=\triangle ADC$. Chạm góc bằng $\widehat{BAC}$!}{Chuẩn! $AC$ chia đôi $\widehat{BAD}$.}{Đổi $B$ thành đỉnh tương ứng.}
+\nhac{goc:ACD}{Góc này có đỉnh $C$ rồi!}
+\nhac{goc:ACB}{Góc này có đỉnh $C$ rồi!}
+\tinhchat{Hai tam giác bằng nhau}{Nếu hai tam giác bằng nhau thì các góc tương ứng bằng nhau (và các cạnh tương ứng bằng nhau).}
+\vidu{$\triangle ABC=\triangle ADC$. Suy ra $\widehat{BAC}=\widehat{DAC}$.}{$A\leftrightarrow A$, $B\leftrightarrow D$, $C\leftrightarrow C$. \\ Trong $\widehat{BAC}$ đổi $B$ thành $D$ ta được $\widehat{BAC}=\widehat{DAC}$.}
+\begin{thu}{$\triangle ABC=\triangle ADC$. $\widehat{BAC}$ bằng góc nào?}
+\dung{$\widehat{DAC}$}{$B$ ứng với $D$.}
+\sai{$\widehat{ACD}$}{Đỉnh của góc tương ứng với $\widehat{BAC}$ phải là đỉnh nào?}
+\sai{$\widehat{ADC}$}{Góc $\widehat{ADC}$ có đỉnh $D$. Còn $\widehat{BAC}$?}
+\end{thu}
+\cherry{Nhớ khung diều không? Giải nào!}
+\begin{thu}{Khung diều $AB=AD$, $CB=CD$. Vì sao $AC$ chia đôi $\widehat{BAD}$?}
+\dung{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{BAC}=\widehat{DAC}$}{Ba cặp cạnh bằng nhau ($AC$ chung); hai góc tương ứng bằng nhau.}
+\sai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{BAC}=\widehat{ACD}$}{Đỉnh của góc tương ứng phải là $A$!}
+\sai{Vì $AB=CB$}{Đề cho $AB=AD$, không cho $AB=CB$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(25, 70)
+Cho $\triangle AMB=\triangle ANB$ và $\widehat{MAB}={{a}}^\circ$. Góc nào bằng ${{a}}^\circ$?
+\choice{\True $\widehat{NAB}$}{$\widehat{NBA}$ \sai{Đỉnh của $\widehat{MAB}$ là $A$. Góc tương ứng có đỉnh nào?}}{$\widehat{ANB}$ \sai{Đỉnh của $\widehat{MAB}$ là $A$. Góc tương ứng có đỉnh nào?}}
+\loigiai{$M\leftrightarrow N$ nên trong $\widehat{MAB}$ đổi $M$ thành $N$ ta được $\widehat{NAB}=\widehat{MAB}={{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 80)
+Tứ giác $ABCD$ có $AB=AD$, $CB=CD$ và $\widehat{BAC}={{a}}^\circ$. Tính số đo $\widehat{BAD}$ (đơn vị: độ).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$\widehat{BAD}$ gồm những góc nào?}
+\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{DAC}=\widehat{BAC}={{a}}^\circ$. Vậy $\widehat{BAD}={{a}}^\circ+{{a}}^\circ={{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(55, 115)
+%@ dieukien: a != 90
+Tứ giác $ABCD$ có $AB=AD$, $CB=CD$ và $\widehat{ABC}={{a}}^\circ$. Tính số đo $\widehat{ADC}$ (đơn vị: độ).
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{$\triangle ABC=\triangle ADC$. $\widehat{ADC}$ tương ứng với góc nào?}
+\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c), $B\leftrightarrow D$ nên $\widehat{ADC}=\widehat{ABC}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(25, 50)
+%@ b = ngaunhien(30, 55)
+%@ dieukien: a != b
+Tứ giác $ABCD$ có $AB=AD$, $CB=CD$, $\widehat{BAC}={{a}}^\circ$, $\widehat{BCA}={{b}}^\circ$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $\triangle ABC=\triangle ADC$}{\True $\widehat{DAC}={{a}}^\circ$}{$\widehat{DCA}={{a}}^\circ$}{$\widehat{BAD}={{a}}^\circ$}
+\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{DAC}=\widehat{BAC}={{a}}^\circ$, $\widehat{DCA}=\widehat{BCA}={{b}}^\circ$, và $\widehat{BAD}={{2*a}}^\circ$.}
+\end{extf}
+
+\begin{exfb}
+%@ k = ngaunhien(20, 70)
+Cho $\widehat{xOy}={{2*k}}^\circ$. Lấy $A\in Ox$, $B\in Oy$ với $OA=OB$; lấy điểm $M$ nằm trong góc $xOy$ với $MA=MB$. Tính số đo $\widehat{AOM}$ (đơn vị: độ).
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{Đó là cả $\widehat{xOy}$. $OM$ chia góc này thế nào?}
+\loigiai{$\triangle OAM=\triangle OBM$ (c.c.c, vì $OA=OB$, $MA=MB$, $OM$ là cạnh chung) nên $\widehat{AOM}=\widehat{BOM}$. Vậy $\widehat{AOM}={{2*k}}^\circ:2={{k}}^\circ$.}
+\end{exfb}
+\end{tram}

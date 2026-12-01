@@ -1,0 +1,202 @@
+% =====================================================================
+% Toán 8 · Bài 8 (KNTT): Tổng và hiệu hai lập phương.
+% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 1 (chạm B^3 rồi viết thành tích), trạm 2 (chạm cặp hạng tử đối nhau triệt tiêu).
+% Trạm 3 chưa có hình: còn chờ hình mẫu "phân loại thẻ" (kéo biểu thức vào đúng ô hằng đẳng thức).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b8) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k8-b8 · phan: dai-so
+% =====================================================================
+\chude{Tổng và hiệu hai lập phương}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai triển tổng hai lập phương}
+\muctieu{Dùng $a^3+b^3=(a+b)(a^2-ab+b^2)$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\cherry{Chào \ten! Bình viết $x^3+8=(x+2)^3$. Đúng không?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x^3 + 8 = x^3 + 2^3; dong2=x^3 + 8 = (x+2)(x^2−2x+4); mui1=A = x, B = 2}}
+\trangthai{dong=1}
+\chamhinh{Chạm $B^3$!}{1p2}{Chuẩn! $8$ là $2^3$.}{Số nào là lập phương?}
+\nhac{1p1}{Đó là $A^3$!}
+\nhac{1t2}{Nhìn vế phải nhé!}
+\saukhitra{dong=2; to=1p2:cam,2p1:luc}
+\congthuc{Tổng hai lập phương}{\[A^3+B^3=(A+B)(A^2-AB+B^2)\]}
+\cherry{Nhân thử $(x+2)(x^2-2x+4)$ thì các hạng tử giữa triệt tiêu.}
+\luuy{Trong ngoặc $A^2-AB+B^2$, hạng tử giữa là $AB$, không phải $2AB$.}
+\cherry{Chú ý, $A^3+B^3$ khác $(A+B)^3$!}
+\begin{thu}{$x^3+27=\ldots$}
+\dung{$(x+3)(x^2-3x+9)$}{$27$ là $3^3$.}
+\sai{$(x+3)(x^2+3x+9)$}{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}
+\sai{$(x+3)(x^2-6x+9)$}{Ngoặc sau có số $2$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+Viết $x^3+{{a*a*a}}$ dưới dạng tích, ta được
+\choice{\True $(x+{{a}})(x^2-{{a}}x+{{a*a}})$}{$(x+{{a}})(x^2+{{a}}x+{{a*a}})$ \sai{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}}{$(x+{{a}})(x^2-{{2*a}}x+{{a*a}})$ \sai{Ngoặc sau có số $2$ không?}}{$(x-{{a}})(x^2+{{a}}x+{{a*a}})$ \sai{Tổng hai lập phương: ngoặc đầu là tổng hay hiệu?}}
+\loigiai{$x^3+{{a*a*a}}=x^3+{{a}}^3=(x+{{a}})(x^2-{{a}}x+{{a*a}})$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 3)
+%@ b = ngaunhien(1, 3)
+%@ dieukien: a != b
+Rút gọn $({{a}}x+{{b}})({{a*a}}x^2-{{a*b}}x+{{b*b}})$, ta được
+\choice{\True ${{a*a*a}}x^3+{{b*b*b}}$}{${{a}}x^3+{{b*b*b}}$ \sai{$A$ là ${{a}}x$. $A^3$ bằng gì?}}{${{a*a*a}}x^3-{{b*b*b}}$ \sai{Ngoặc đầu là tổng hay hiệu?}}{$({{a}}x+{{b}})^3$ \sai{Ngoặc sau có phải bình phương của một tổng không?}}
+\loigiai{$({{a}}x+{{b}})\left[({{a}}x)^2-{{a}}x\cdot{{b}}+{{b}}^2\right]=({{a}}x)^3+{{b}}^3={{a*a*a}}x^3+{{b*b*b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 4)
+%@ x0 = ngaunhien(2, 4)
+%@ dieukien: a != x0
+Tính giá trị của $P=(x+{{a}})(x^2-{{a}}x+{{a*a}})$ tại $x={{x0}}$.
+\shortans{{{x0*x0*x0+a*a*a}}}
+\saithuong{{{x0*x0*x0-a*a*a}}}{Ngoặc đầu là tổng hay hiệu?}
+\saithuong{{{(x0+a)*(x0+a)*(x0+a)}}}{$A^3+B^3$ khác $(A+B)^3$ nhé!}
+\loigiai{$P=x^3+{{a}}^3$. Tại $x={{x0}}$ ta có $P={{x0}}^3+{{a}}^3={{x0*x0*x0}}+{{a*a*a}}={{x0*x0*x0+a*a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+Biết $x^3+{{a*a*a}}=(x+{{a}})(x^2+mx+{{a*a}})$ với mọi $x$. Tìm $m$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}
+\saithuong{{{-2*a}}}{Ngoặc sau có số $2$ không?}
+\loigiai{$x^3+{{a*a*a}}=(x+{{a}})(x^2-{{a}}x+{{a*a}})$, nên $m={{-a}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 5)
+Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $27x^3+1=(3x+1)(9x^2-3x+1)$}{$(x+2y)(x^2-4xy+4y^2)=x^3+8y^3$}{\True $(x+1)(x^2-x+1)=x^3+1$}{$x^3+{{a*a*a}}=(x+{{a}})(x^2+{{a}}x+{{a*a}})$}
+\loigiai{$A^3+B^3=(A+B)(A^2-AB+B^2)$. Với $A=x$, $B=2y$, ngoặc sau là $x^2-2xy+4y^2$. Với $A=x$, $B={{a}}$, ngoặc sau là $x^2-{{a}}x+{{a*a}}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai triển hiệu hai lập phương}
+\muctieu{Dùng $a^3-b^3=(a-b)(a^2+ab+b^2)$.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x−3)(x^2+3x+9) = x^3 + 3x^2 + 9x - 3x^2 - 9x - 27; dong2=(x−3)(x^2+3x+9) = x^3 - 27; mui1=hạng tử đối nhau triệt tiêu}}
+\trangthai{dong=1; to=1p2:cam}
+\chamhinh{Chạm hạng tử đối của $3x^2$!}{1p4}{Chuẩn! Hai hạng tử triệt tiêu.}{Tìm $-3x^2$ nhé!}
+\nhac{1p3}{Đó là $9x$!}
+\nhac{1p5}{Đó là đối của $9x$!}
+\saukhitra{dong=2; to=1p2:cam,1p4:cam,1p3:lam,1p5:lam,2p1:luc,2p2:luc}
+\congthuc{Hiệu hai lập phương}{\[A^3-B^3=(A-B)(A^2+AB+B^2)\]}
+\begin{thu}{$(x-2)(x^2+2x+4)=\ldots$}
+\dung{$x^3-8$}{$A=x$, $B=2$.}
+\sai{$x^3+8$}{Ngoặc đầu là tổng hay hiệu?}
+\sai{$(x-2)^3$}{Khai triển $(x-2)^3$ có ra $x^3-8$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+Viết $x^3-{{a*a*a}}$ dưới dạng tích, ta được
+\choice{\True $(x-{{a}})(x^2+{{a}}x+{{a*a}})$}{$(x-{{a}})(x^2-{{a}}x+{{a*a}})$ \sai{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}}{$(x-{{a}})(x^2+{{2*a}}x+{{a*a}})$ \sai{Ngoặc sau có số $2$ không?}}{$(x+{{a}})(x^2-{{a}}x+{{a*a}})$ \sai{Hiệu hai lập phương: ngoặc đầu là tổng hay hiệu?}}
+\loigiai{$x^3-{{a*a*a}}=x^3-{{a}}^3=(x-{{a}})(x^2+{{a}}x+{{a*a}})$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+Rút gọn $(x-{{a}})(x^2+{{a}}x+{{a*a}})$, ta được
+\choice{\True $x^3-{{a*a*a}}$}{$x^3+{{a*a*a}}$ \sai{Ngoặc đầu là tổng hay hiệu?}}{$(x-{{a}})^3$ \sai{Ngoặc sau có phải bình phương của một tổng không?}}
+\loigiai{$(x-{{a}})(x^2+{{a}}x+{{a*a}})=x^3-{{a}}^3=x^3-{{a*a*a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 3)
+%@ dieukien: a != b
+Viết ${{a*a*a}}x^3-{{b*b*b}}y^3$ dưới dạng tích, ta được
+\choice{\True $({{a}}x-{{b}}y)({{a*a}}x^2+{{a*b}}xy+{{b*b}}y^2)$}{$({{a}}x-{{b}}y)({{a}}x^2+{{a*b}}xy+{{b}}y^2)$ \sai{$A$ là ${{a}}x$. $A^2$ bằng gì?}}{$({{a}}x-{{b}}y)({{a*a}}x^2+{{2*a*b}}xy+{{b*b}}y^2)$ \sai{Ngoặc sau có số $2$ không?}}{$({{a}}x-{{b}}y)({{a*a}}x^2-{{a*b}}xy+{{b*b}}y^2)$ \sai{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}}
+\loigiai{${{a*a*a}}x^3-{{b*b*b}}y^3=({{a}}x)^3-({{b}}y)^3=({{a}}x-{{b}}y)({{a*a}}x^2+{{a*b}}xy+{{b*b}}y^2)$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+Biết $x^3-{{a*a*a}}=(x-{{a}})(x^2+mx+{{a*a}})$ với mọi $x$. Tìm $m$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Ngoặc sau có số $2$ không?}
+\saithuong{{{-a}}}{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}
+\loigiai{$x^3-{{a*a*a}}=(x-{{a}})(x^2+{{a}}x+{{a*a}})$, nên $m={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(1, 2)
+Dùng hằng đẳng thức, tính $A=({{a}}-{{b}})({{a}}^2+{{a}}\cdot{{b}}+{{b}}^2)$.
+\shortans{{{a*a*a-b*b*b}}}
+\saithuong{{{(a-b)*(a-b)*(a-b)}}}{$A^3-B^3$ khác $(A-B)^3$ nhé!}
+\saithuong{{{a*a*a+b*b*b}}}{Ngoặc đầu là tổng hay hiệu?}
+\loigiai{$A={{a}}^3-{{b}}^3={{a*a*a}}-{{b*b*b}}={{a*a*a-b*b*b}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân biệt bảy hằng đẳng thức}
+\muctieu{Chọn đúng hằng đẳng thức cho từng biểu thức.}
+\yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
+\quytac{Bảy hằng đẳng thức}{\[(A\pm B)^2=A^2\pm 2AB+B^2\] \[A^2-B^2=(A-B)(A+B)\] \[(A\pm B)^3=A^3\pm 3A^2B+3AB^2\pm B^3\] \[A^3\pm B^3=(A\pm B)(A^2\mp AB+B^2)\]}
+\dinhnghia{Tên bảy hằng đẳng thức}{$(A+B)^2$ là bình phương của một tổng. \\ $(A-B)^2$ là bình phương của một hiệu. \\ $A^2-B^2$ là hiệu hai bình phương. \\ $(A+B)^3$ là lập phương của một tổng. \\ $(A-B)^3$ là lập phương của một hiệu. \\ $A^3+B^3$ là tổng hai lập phương. \\ $A^3-B^3$ là hiệu hai lập phương.}
+\hinhrieng{\hinhmau{phan-loai}{o=$(A+B)^2$: x^2+6x+9; o=$(A-B)^2$: 1-2a+a^2; o=$A^2-B^2$: x^2-9; o=$(A+B)^3$: (y+1)^3; o=$A^3+B^3$: y^3+1; o=$A^3-B^3$: 27-a^3}}
+\lamhinh{Kéo mỗi thẻ vào đúng dạng!}{Chuẩn!}{Đếm số hạng tử, nhìn số mũ và dấu.}
+\nhac{y^3+1}{Chỉ hai hạng tử, mũ $3$ đấy!}
+\nhac{(y+1)^3}{Lập phương của cả một tổng!}
+\luuy{Khai triển $(A-B)^3$ có bốn hạng tử; $A^3-B^3$ chỉ có hai hạng tử.}
+\tomtat{Bảy hằng đẳng thức đáng nhớ: bình phương của một tổng, bình phương của một hiệu, hiệu hai bình phương, lập phương của một tổng, lập phương của một hiệu, tổng hai lập phương, hiệu hai lập phương. Đếm số hạng tử, số mũ và dấu để chọn đúng hằng đẳng thức.}
+\begin{thu}{$x^3-8$ là dạng nào?}
+\dung{Hiệu hai lập phương}{$x^3-2^3$.}
+\sai{Lập phương của một hiệu}{$(x-2)^3$ có bốn hạng tử!}
+\sai{Hiệu hai bình phương}{Số mũ là $3$ chứ!}
+\end{thu}
+\begin{thu}{$x^2+4x+4$ là dạng nào?}
+\dung{Bình phương của một tổng}{$(x+2)^2$.}
+\sai{Tổng hai lập phương}{Số mũ cao nhất là mấy?}
+\end{thu}
+\begin{thu}{$x^3+8$ và $(x+2)^3$ lần lượt là dạng nào?}
+\dung{Tổng hai lập phương; lập phương của một tổng}{Bình viết sai: tại $x=1$, $x^3+8=9$ còn $(x+2)^3=27$.}
+\sai{Lập phương của một tổng; tổng hai lập phương}{Đếm số hạng tử, $(x+2)^3$ khai triển ra mấy hạng tử?}
+\sai{Hai dạng giống nhau}{Thử $x=1$ thì được $9$ và $27$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+Biểu thức $x^2-{{a*a}}$ có dạng hằng đẳng thức nào?
+\choice{\True Hiệu hai bình phương}{Bình phương của một hiệu \sai{$(A-B)^2$ có mấy hạng tử?}}{Hiệu hai lập phương \sai{Số mũ là mấy?}}{Lập phương của một hiệu \sai{Số mũ là mấy?}}
+\loigiai{$x^2-{{a*a}}=x^2-{{a}}^2$ là hiệu hai bình phương, bằng $(x-{{a}})(x+{{a}})$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 4)
+Biểu thức $x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$ có dạng hằng đẳng thức nào?
+\choice{\True Lập phương của một tổng}{Tổng hai lập phương \sai{$A^3+B^3$ có mấy hạng tử?}}{Bình phương của một tổng \sai{Số mũ cao nhất là mấy?}}{Lập phương của một hiệu \sai{Các hạng tử mang dấu gì?}}
+\loigiai{$x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}=(x+{{a}})^3$ là lập phương của một tổng.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+Biểu thức nào bằng $x^3-{{a*a*a}}$?
+\choice{\True $(x-{{a}})(x^2+{{a}}x+{{a*a}})$}{$(x-{{a}})^3$ \sai{Khai triển thử: có mấy hạng tử?}}{$(x-{{a}})(x^2-{{a}}x+{{a*a}})$ \sai{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}}{$(x-{{a}})(x+{{a}})^2$ \sai{Ngoặc sau có phải bình phương của một tổng không?}}
+\loigiai{$x^3-{{a*a*a}}=x^3-{{a}}^3=(x-{{a}})(x^2+{{a}}x+{{a*a}})$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 5)
+Với mọi $x$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $(x+{{a}})^2=x^2+{{2*a}}x+{{a*a}}$}{$x^3-{{a*a*a}}=(x-{{a}})^3$}{\True $x^2-{{a*a}}=(x-{{a}})(x+{{a}})$}{$(x+{{a}})^3=x^3+{{a*a*a}}$}
+\loigiai{$x^3-{{a*a*a}}=(x-{{a}})(x^2+{{a}}x+{{a*a}})$; $(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$.}
+\end{extf}
+
+\begin{ex}
+Viết $8x^3-1$ dưới dạng tích, ta được
+\choice{\True $(2x-1)(4x^2+2x+1)$}{$(2x-1)^3$ \sai{Khai triển thử: có mấy hạng tử?}}{$(2x-1)(4x^2-2x+1)$ \sai{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}}{$(8x-1)(64x^2+8x+1)$ \sai{$8x^3$ là lập phương của biểu thức nào?}}
+\loigiai{$8x^3-1=(2x)^3-1^3=(2x-1)(4x^2+2x+1)$.}
+\end{ex}
+\end{tram}

@@ -3,17 +3,17 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const bundle = paths => paths.map(path => read(path).replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '')).join('\n');
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
-const parser = bundle(['lib/params.js', 'lib/latex.js', 'lib/chat-source.js']);
-const renderer = bundle(['lib/params.js', 'lib/latex.js', 'client/hinhmau.js', 'client/chat.js']);
-const chatCss = read('client/chat.css');
+const parser = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js']);
+const renderer = bundle(['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'client/hinhmau.js', 'client/taphop.js', 'client/tiaso.js', 'client/tinhbuoc.js', 'client/luythua.js', 'client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/hinhhoc.js', 'client/tapnghiem.js', 'client/cotdoc.js', 'client/ctsvg.js', 'client/phanloai.js', 'client/dientich.js', 'client/luoi.js', 'client/doixung.js', 'client/chonchu.js', 'client/bieudo.js', 'client/chat.js']);
+const chatCss = read('client/chat.css') + read('client/hinh-so.css') + read('client/hinh-hoc.css') + read('client/luoi.css') + read('client/bieu-do.css');
 
 const frameHead = `<!doctype html><html lang="vi"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>html,body,#stage{width:100%;height:100%;margin:0}${chatCss}</style>
 <div id="stage"></div>
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']]},startup:{typeset:false},options:{enableMenu:false}};</script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>`;
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']]},output:{font:'mathjax-fira',scale:1.1,linebreaks:{inline:false}},startup:{typeset:false},options:{enableMenu:false,enableEnrichment:false,enableSpeech:false,enableBraille:false,enableExplorer:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml-nofont.js"></script>`;
 
 function preview() {
   const source = document.querySelector('#source');

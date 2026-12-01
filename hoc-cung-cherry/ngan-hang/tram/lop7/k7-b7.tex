@@ -1,0 +1,295 @@
+% =====================================================================
+% Toán 7 · Bài 7 (KNTT): Tập hợp các số thực. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
+% Hình: tập hợp \hinhmau{tap-hop} thao=hai-vung ℝ ⊃ ℚ (trạm 1); trục số chia phần \hinhmau{truc-so}
+% (trạm 2: vạch gần −√2; trạm 3: hai điểm cách 0 đúng 2,5; trạm 4: làm tròn √3 với độ chính xác 0,05).
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3/5 có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b7), thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b7 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp các số thực}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân loại số thực}
+\muctieu{Xếp số vào $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, số vô tỉ, $\mathbb{R}$.}
+\yccd{Nhận biết được khái niệm căn bậc hai số học của một số không âm. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay. Nhận biết được số vô tỉ, số thực, tập hợp các số thực.}
+\cherry{Chào \ten! Gạch vuông cạnh $1$ dm, đường chéo $\sqrt{2}$ dm. Khoảng mấy dm?}
+\hinhrieng{\hinhmau{tap-hop}{thao=hai-vung; vong=ℝ,ℚ; the=√2,1/2,-3,π,√9,-√5; trong=1/2,-3,√9}}
+\lamhinh{Thả số vào đúng vùng!}{Chuẩn! Ngoài $\mathbb{Q}$ là số vô tỉ.}{Viết được dạng $\dfrac{a}{b}$ thì vào $\mathbb{Q}$.}
+\nhac{√9}{$\sqrt{9}$ bằng mấy?}
+\nhac{√2}{$\sqrt{2}$ có chu kì không?}
+\nhac{-√5}{$\sqrt{5}$ có chu kì không?}
+\nhac{π}{$\pi$ có chu kì không?}
+\dinhnghia{Số thực}{Số hữu tỉ và số vô tỉ gọi chung là số thực, kí hiệu $\mathbb{R}$. \[\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\]}
+\tomtat{Số hữu tỉ và số vô tỉ được gọi chung là số thực; tập hợp các số thực kí hiệu là $\mathbb{R}$. Mỗi số tự nhiên là số nguyên, mỗi số nguyên là số hữu tỉ, mỗi số hữu tỉ là số thực, tức là $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$. Số thực không phải số hữu tỉ là số vô tỉ.}
+\begin{thu}{$\sqrt{2}\;\square\;\mathbb{R}$}
+\dung{$\in$}{Số vô tỉ cũng là số thực.}
+\sai{$\notin$}{Số vô tỉ có là số thực không?}
+\end{thu}
+\begin{thu}{$-\sqrt{9}\in\mathbb{Z}$?}
+\dung{Đúng}{$-\sqrt{9}=-3$.}
+\sai{Sai}{$\sqrt{9}$ bằng mấy?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3, 5, 6, 7, 8, 10, 11, 13)
+Điền kí hiệu vào ô vuông trong $\;\sqrt{{{a}}}\;\square\;\mathbb{Q}$
+\choice{\True $\notin$}{$\in$ \sai{${{a}}$ có là bình phương của số tự nhiên nào không? $\sqrt{{{a}}}$ là số hữu tỉ hay vô tỉ?}}{$\subset$ \sai{$\subset$ dùng giữa hai tập hợp. Giữa một số và một tập hợp thì dùng kí hiệu nào?}}
+\loigiai{$\sqrt{{{a}}}$ là số thập phân vô hạn không tuần hoàn, là số vô tỉ, nên $\sqrt{{{a}}}\notin\mathbb{Q}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = chon(2, 3, 5, 6, 7)
+%@ c = ngaunhien(1, 9)
+%@ d = chon(2, 3, 4, 5)
+%@ dieukien: ucln(c, d) == 1
+Khẳng định nào đúng?
+\choice{\True $-\sqrt{{{a*a}}}\in\mathbb{Z}$}{$-\sqrt{{{a*a}}}\in\mathbb{N}$ \sai{$-\sqrt{{{a*a}}}$ bằng mấy? Âm hay dương?}}{$\sqrt{{{b}}}\in\mathbb{Q}$ \sai{$\sqrt{{{b}}}$ có chu kì không?}}{${{ps(c, d)}}\in\mathbb{Z}$ \sai{Phân số này có bằng số nguyên nào không?}}
+\loigiai{$-\sqrt{{{a*a}}}={{-a}}\in\mathbb{Z}$ (nhưng $\notin\mathbb{N}$). $\sqrt{{{b}}}$ là số vô tỉ; ${{ps(c, d)}}$ không phải số nguyên.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Mọi số hữu tỉ và mọi số vô tỉ đều là số thực}{Số vô tỉ không phải là số thực}{\True $\mathbb{N}\subset\mathbb{R}$}{$\sqrt{16}$ là số vô tỉ}
+\loigiai{Số thực gồm số hữu tỉ và số vô tỉ. $\sqrt{16}=4$ là số tự nhiên, không phải số vô tỉ.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 6)
+%@ c = chon(5, 7)
+%@ dieukien: b != c
+%@ d = chon(2, 3, 5, 7)
+%@ e = ngaunhien(2, 9)
+%@ f = ngaunhien(1, 9)
+Cho các số $-{{a}}$; $\;{{ps(b, c)}}$; $\;\sqrt{{{d}}}$; $\;\sqrt{{{e*e}}}$; $\;\pi$; $\;0{,}({{f}})$. Có bao nhiêu số hữu tỉ?
+\shortans{4}
+\saithuong{3}{$\sqrt{{{e*e}}}$ bằng mấy? Số có chu kì thì sao?}
+\saithuong{5}{$\sqrt{{{d}}}$ có chu kì không?}
+\loigiai{Các số hữu tỉ là $-{{a}}$, ${{ps(b, c)}}$, $\sqrt{{{e*e}}}={{e}}$, $0{,}({{f}})$. Các số vô tỉ là $\sqrt{{{d}}}$, $\pi$. Có $4$ số hữu tỉ.}
+\end{exfb}
+
+\begin{ex}
+Số nào thuộc $\mathbb{Z}$ nhưng không thuộc $\mathbb{N}$?
+\choice{\True $-\sqrt{16}$}{$\sqrt{16}$ \sai{$\sqrt{16}$ bằng mấy? Có là số tự nhiên không?}}{$-\dfrac{1}{2}$ \sai{$-\dfrac{1}{2}$ có là số nguyên không?}}{$-\sqrt{3}$ \sai{$\sqrt{3}$ có chu kì không?}}
+\loigiai{$-\sqrt{16}=-4$ là số nguyên âm nên thuộc $\mathbb{Z}$, không thuộc $\mathbb{N}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{So sánh và sắp xếp số thực}
+\muctieu{So sánh số hữu tỉ với số vô tỉ; sắp xếp các số thực.}
+\yccd{Nhận biết được trục số thực và biểu diễn được số thực trên trục số trong trường hợp thuận lợi. Nhận biết được số đối của một số thực. Nhận biết được thứ tự trong tập hợp các số thực. Nhận biết được giá trị tuyệt đối của một số thực.}
+\hinhrieng{\hinhmau{truc-so}{tu=-2; den=0; chia=10; thao=chon; dung=-1.4; nhan=-1.5}}
+\lamhinh{$\sqrt{2}=1{,}414\ldots$ Chạm vạch gần $-\sqrt{2}$ nhất!}{Chuẩn! $-\sqrt{2}$ ở bên phải $-1{,}5$.}{Số âm: bên trái $0$.}
+\nhac{-1,5}{$1{,}414\ldots$ gần $1{,}4$ hay $1{,}5$ hơn?}
+\nhac{-1,3}{Đếm lại vạch nhỏ từ $0$!}
+\quytac{So sánh số thực}{Viết hai số thực dưới dạng số thập phân rồi so sánh. \\ Trên trục số nằm ngang, nếu $a<b$ thì điểm $a$ nằm bên trái điểm $b$. \\ Với hai số không âm $a$, $b$ ta có \[0\le a<b\Rightarrow\sqrt{a}<\sqrt{b}\]}
+\luuy{Với hai số thực âm, số nào có giá trị tuyệt đối lớn hơn (điểm biểu diễn xa $0$ hơn) thì số đó nhỏ hơn.}
+\tomtat{Hai số thực bất kì luôn so sánh được: viết chúng dưới dạng số thập phân rồi so sánh như số hữu tỉ. Trên trục số nằm ngang, điểm biểu diễn số nhỏ hơn nằm bên trái. Với hai số không âm $a$, $b$, nếu $a<b$ thì $\sqrt{a}<\sqrt{b}$.}
+\begin{thu}{$\sqrt{2}$ … $1{,}5$}
+\dung{$<$}{$1{,}414\ldots<1{,}5$.}
+\sai{$>$}{Viết $\sqrt{2}$ ra số thập phân rồi so!}
+\end{thu}
+\begin{thu}{$\sqrt{5}$ … $\sqrt{7}$}
+\dung{$<$}{$5<7$.}
+\sai{$>$}{So hai số dưới dấu căn!}
+\end{thu}
+\begin{thu}{$3$ … $\sqrt{8}$}
+\dung{$>$}{$3=\sqrt{9}$ mà $9>8$.}
+\sai{$<$}{Viết $3=\sqrt{?}$ thử xem.}
+\sai{$=$}{$3^2$ có bằng $8$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 30)
+%@ b = ngaunhien(2, 30)
+%@ dieukien: a != b && a*b != 35
+So sánh $\sqrt{{{a}}}$ và $\sqrt{{{b}}}$.
+\choice{\True $\sqrt{{{min(a, b)}}}<\sqrt{{{max(a, b)}}}$}{$\sqrt{{{min(a, b)}}}>\sqrt{{{max(a, b)}}}$ \sai{So hai số dưới dấu căn xem!}}{$\sqrt{{{a}}}=\sqrt{{{b}}}$ \sai{Hai số dưới dấu căn có bằng nhau không?}}
+\loigiai{$0\le{{min(a, b)}}<{{max(a, b)}}$ nên $\sqrt{{{min(a, b)}}}<\sqrt{{{max(a, b)}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 9)
+%@ a = m*m - ngaunhien(1, m)
+Điền dấu vào ô vuông trong $\;{{m}}\;\square\;\sqrt{{{a}}}$
+\choice{\True $>$}{$<$ \sai{Viết ${{m}}=\sqrt{?}$ thử xem.}}{$=$ \sai{${{m}}^2$ có bằng ${{a}}$ không?}}
+\loigiai{${{m}}=\sqrt{{{m*m}}}$ và ${{m*m}}>{{a}}$ nên ${{m}}>\sqrt{{{a}}}$.}
+\end{ex}
+
+\begin{ex}
+Sắp xếp $-\sqrt{2}$; $\;1{,}5$; $\;-1{,}5$; $\;0$ theo thứ tự tăng dần.
+\choice{\True $-1{,}5$; $-\sqrt{2}$; $0$; $1{,}5$}{$-\sqrt{2}$; $-1{,}5$; $0$; $1{,}5$ \sai{$\sqrt{2}=1{,}414\ldots$ So $-1{,}414\ldots$ với $-1{,}5$ lại.}}{$0$; $1{,}5$; $-\sqrt{2}$; $-1{,}5$ \sai{Số âm nhỏ hơn $0$ hay lớn hơn?}}{$1{,}5$; $0$; $-\sqrt{2}$; $-1{,}5$ \sai{Tăng dần: số nhỏ đứng trước.}}
+\loigiai{$\sqrt{2}=1{,}414\ldots<1{,}5$ nên $-1{,}5<-\sqrt{2}<0<1{,}5$.}
+\end{ex}
+
+\begin{extf}
+Cho $a=-2{,}(3)$, $b=-2{,}34$, $c=\sqrt{5}=2{,}236\ldots$ Mỗi khẳng định sau đúng hay sai?
+\choiceTF{$a<b$}{\True $c>2$}{\True Trên trục số, điểm $b$ nằm bên trái điểm $a$}{$c>2{,}24$}
+\loigiai{$a=-2{,}333\ldots$; vì $2{,}333\ldots<2{,}34$ nên $a>b$, điểm $b$ ở bên trái điểm $a$. $c=2{,}236\ldots$ lớn hơn $2$ nhưng nhỏ hơn $2{,}24$.}
+\end{extf}
+
+\begin{exfb}
+%@ m = ngaunhien(1, 5)
+%@ n = ngaunhien(1, 5)
+%@ a = m*m + ngaunhien(1, 2*m)
+%@ b = n*n + ngaunhien(1, 2*n)
+Có bao nhiêu số nguyên $x$ thỏa mãn $-\sqrt{{{a}}}<x<\sqrt{{{b}}}$?
+\shortans{{{m+n+1}}}
+\saithuong{{{m+n}}}{Đừng quên số $0$!}
+\saithuong{{{m+n+3}}}{Hai đầu mút có là số nguyên không? Kẹp từng căn trước.}
+\loigiai{${{m}}<\sqrt{{{a}}}<{{m+1}}$ nên ${{-m-1}}<-\sqrt{{{a}}}<{{-m}}$; ${{n}}<\sqrt{{{b}}}<{{n+1}}$. Các số nguyên $x$ là các số từ ${{-m}}$ đến ${{n}}$ nên có ${{m+n+1}}$ số.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm giá trị tuyệt đối}
+\muctieu{Tính $|x|$ và tìm $x$ khi biết $|x|$.}
+\yccd{Nhận biết được trục số thực và biểu diễn được số thực trên trục số trong trường hợp thuận lợi. Nhận biết được số đối của một số thực. Nhận biết được thứ tự trong tập hợp các số thực. Nhận biết được giá trị tuyệt đối của một số thực.}
+\hinhrieng{\hinhmau{truc-so}{tu=-3; den=3; chia=2; thao=chon; dung=-2.5|2.5}}
+\lamhinh{Chạm hai điểm cách $0$ đúng $2{,}5$!}{Chuẩn! Hai số đối nhau.}{Mỗi vạch nhỏ là $0{,}5$.}
+\nhac{-2}{Đếm đủ $5$ vạch nhỏ từ $0$ nhé!}
+\nhac{2}{Đếm đủ $5$ vạch nhỏ từ $0$ nhé!}
+\nhac{-3}{Quá rồi, lùi lại!}
+\nhac{3}{Quá rồi, lùi lại!}
+\dinhnghia{Giá trị tuyệt đối}{Khoảng cách từ điểm $a$ đến điểm $0$ trên trục số là giá trị tuyệt đối của $a$, kí hiệu $|a|$. \\ $a\ge 0$ thì $|a|=a$; $a<0$ thì $|a|=-a$.}
+\tomtat{Khoảng cách từ điểm $a$ đến gốc $O$ trên trục số là giá trị tuyệt đối của $a$, kí hiệu $|a|$. Ta có $|a|=a$ nếu $a\ge 0$, $|a|=-a$ nếu $a<0$; luôn có $|a|\ge 0$ và $|-a|=|a|$. Với $k>0$, $|x|=k$ khi $x=k$ hoặc $x=-k$.}
+\begin{thu}{$|-\sqrt{3}|=\;?$}
+\dung{$\sqrt{3}$}{Khoảng cách luôn không âm.}
+\sai{$-\sqrt{3}$}{Khoảng cách có âm được không?}
+\end{thu}
+\begin{thu}{$|x|=4$ thì $x=\;?$}
+\dung{$4$ hoặc $-4$}{Hai điểm cách $0$ đúng $4$.}
+\sai{$4$}{Bên trái $0$ có điểm nào cách $0$ đúng $4$ không?}
+\sai{$-4$}{Bên phải $0$ có điểm nào cách $0$ đúng $4$ không?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 15)
+%@ b = ngaunhien(1, 9)
+Tính $|-{{a}}{,}{{b}}|$.
+\shortans{{{a+b/10}}}
+\saithuong{{{-(a+b/10)}}}{Giá trị tuyệt đối có âm được không?}
+\loigiai{$-{{a}}{,}{{b}}<0$ nên $|-{{a}}{,}{{b}}|={{a}}{,}{{b}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3, 5, 7)
+%@ b = chon(4, 9)
+%@ dieukien: ucln(a, b) == 1
+Tất cả các số thực $x$ thỏa mãn $|x|={{ps(a, b)}}$ là
+\choice{\True $x={{ps(a, b)}}$ hoặc $x={{ps(-a, b)}}$}{$x={{ps(a, b)}}$ \sai{Bên trái $0$ có điểm nào cách $0$ đúng ${{ps(a, b)}}$ không?}}{$x={{ps(-a, b)}}$ \sai{Bên phải $0$ có điểm nào cách $0$ đúng ${{ps(a, b)}}$ không?}}{Không có số $x$ nào \sai{${{ps(a, b)}}$ âm hay dương?}}
+\loigiai{${{ps(a, b)}}>0$ nên $x={{ps(a, b)}}$ hoặc $x={{ps(-a, b)}}$ (hai số đối nhau).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 8)
+%@ c = ngaunhien(2, 5)
+Tính $A=|-{{a}}|\cdot|{{c}}|-|-{{b}}|$.
+\shortans{{{a*c-b}}}
+\saithuong{{{a*c+b}}}{Dấu trừ đứng trước $|-{{b}}|$ còn nguyên đấy!}
+\saithuong{{{-a*c-b}}}{$|-{{a}}|$ âm hay dương?}
+\loigiai{$A={{a}}\cdot{{c}}-{{b}}={{a*c}}-{{b}}={{a*c-b}}$.}
+\end{exfb}
+
+\begin{ex}
+Lan nói: "Với mọi số thực $a$, $|-a|=a$". Hùng nói: "Với $x=2-\sqrt{5}$ thì $|x|=2-\sqrt{5}$". Khẳng định nào đúng?
+\choice{\True Cả hai bạn đều sai.}{Lan đúng, Hùng sai. \sai{Thử $a=-3$ vào lời Lan xem.}}{Lan sai, Hùng đúng. \sai{$2$ và $\sqrt{5}$, số nào lớn hơn? $x$ âm hay dương?}}{Cả hai bạn đều đúng. \sai{Thử $a=-3$ vào lời Lan xem.}}
+\loigiai{Với $a=-3$ thì $|-a|=3\ne a$, nên Lan sai. $2=\sqrt{4}<\sqrt{5}$ nên $x<0$, do đó $|x|=\sqrt{5}-2$, Hùng sai.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: a != b
+Tính tổng các số $x$ thỏa mãn $|x-{{a}}|={{b}}$.
+\shortans{{{2*a}}}
+\saithuong{{{a+b}}}{Chỉ một số thôi sao? $x-{{a}}$ còn bằng số nào nữa?}
+\saithuong{{{a-b}}}{Chỉ một số thôi sao? $x-{{a}}$ còn bằng số nào nữa?}
+\loigiai{$x-{{a}}={{b}}$ hoặc $x-{{a}}={{-b}}$, nên $x={{a+b}}$ hoặc $x={{a-b}}$. Tổng là ${{2*a}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Làm tròn theo độ chính xác}
+\muctieu{Làm tròn số thực với độ chính xác cho trước.}
+\yccd{Thực hiện được ước lượng và làm tròn số căn cứ vào độ chính xác cho trước.}
+\cherry{Làm tròn đến hàng phần mười thì sai lệch không quá $0{,}05$.}
+\quytac{Độ chính xác $d$}{Làm tròn với độ chính xác $d$ ($50$; $5$; $0{,}5$; $0{,}05$…) là làm tròn đến hàng đứng ngay trước hàng của chữ số $5$ trong $d$. \\ Nếu $d=0{,}05$ thì làm tròn đến hàng phần mười. \\ Nếu $d=0{,}005$ thì làm tròn đến hàng phần trăm. \\ Nếu $d=50$ thì làm tròn đến hàng trăm.}
+\hinhrieng{\hinhmau{truc-so}{tu=1; den=2; chia=10; thao=chon; dung=1.7; nhan=1.5}}
+\lamhinh{$\sqrt{3}=1{,}732\ldots$ Làm tròn với độ chính xác $0{,}05$!}{Chuẩn! $\sqrt{3}\approx 1{,}7$.}{Độ chính xác $0{,}05$ thì làm tròn đến hàng phần mười.}
+\nhac{1,8}{Chữ số hàng phần trăm là $3$, lớn hay nhỏ hơn $5$?}
+\nhac{1,5}{Đếm lại vạch nhỏ!}
+\tomtat{Làm tròn một số với độ chính xác $d$ (như $50$; $5$; $0{,}5$; $0{,}05$; $0{,}005$) là làm tròn đến hàng đứng ngay trước hàng của chữ số $5$ trong $d$ (làm tròn đến một hàng thì độ chính xác bằng một nửa đơn vị của hàng đó). Ví dụ $d=0{,}05$ thì làm tròn đến hàng phần mười, được $\sqrt{3}=1{,}732\ldots\approx 1{,}7$.}
+\begin{thu}{Độ chính xác $0{,}005$ thì làm tròn đến hàng nào?}
+\dung{Phần trăm}{Chữ số $5$ ở hàng phần nghìn, lấy hàng ngay trước.}
+\sai{Phần nghìn}{Chữ số $5$ ở hàng phần nghìn. Lấy hàng ngay trước nó!}
+\sai{Phần mười}{Đếm lại: chữ số $5$ ở hàng nào?}
+\end{thu}
+\cherry{Nhớ đường chéo ô gạch không?}
+\begin{thu}{Đường chéo ô gạch dài $\sqrt{2}=1{,}414\ldots$ dm. Làm tròn với độ chính xác $0{,}05$?}
+\dung{$1{,}4$ dm}{Độ chính xác $0{,}05$ thì làm tròn đến hàng phần mười; chữ số bỏ đi là $1<5$.}
+\sai{$1{,}41$ dm}{Độ chính xác $0{,}05$ thì làm tròn đến hàng phần mười.}
+\sai{$1{,}5$ dm}{Chữ số hàng phần trăm là $1<5$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 8)
+%@ c = ngaunhien(5, 8)
+%@ d = ngaunhien(1, 9)
+%@ h = tron(a + b/10 + c/100 + d/1000, 2)
+Làm tròn ${{a}}{,}{{b}}{{c}}{{d}}$ với độ chính xác $0{,}05$.
+\choice{\True ${{a+(b+1)/10}}$}{${{a+b/10}}$ \sai{Chữ số hàng phần trăm là mấy? Có $\ge 5$ không?}}{${{h}}$ \sai{Độ chính xác $0{,}05$ ứng với hàng nào?}}{${{a+1}}$ \sai{Độ chính xác $0{,}05$ ứng với hàng nào?}}
+\loigiai{Độ chính xác $0{,}05$ thì làm tròn đến hàng phần mười. Chữ số hàng phần trăm là ${{c}}\ge 5$ nên được ${{a+(b+1)/10}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 8)
+%@ c = ngaunhien(1, 8)
+%@ d = ngaunhien(1, 4)
+Làm tròn $-{{a}}{,}{{b}}{{c}}{{d}}7$ với độ chính xác $0{,}005$.
+\shortans{{{-(a+b/10+c/100)}}}
+\saithuong{{{-(a+b/10+(c+1)/100)}}}{Chữ số hàng phần nghìn là mấy?}
+\saithuong{{{-(a+b/10)}}}{Độ chính xác $0{,}005$ ứng với hàng nào?}
+\loigiai{Độ chính xác $0{,}005$ thì làm tròn đến hàng phần trăm. Chữ số hàng phần nghìn là ${{d}}<5$ nên giữ nguyên, được ${{-(a+b/10+c/100)}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(1, 8)
+%@ c = ngaunhien(5, 9)
+%@ d = ngaunhien(0, 9)
+%@ r = a*1000 + (b+1)*100
+%@ t = a*1000 + b*100
+Làm tròn số ${{a}}\,{{b}}{{c}}{{d}}$ với độ chính xác $50$.
+\shortans{{{r}}}
+\saithuong{{{t}}}{Chữ số hàng chục là mấy?}
+\saithuong{{{t+c*10}}}{Độ chính xác $50$ ứng với hàng nào?}
+\loigiai{Độ chính xác $50$ thì làm tròn đến hàng trăm. Chữ số hàng chục là ${{c}}\ge 5$ nên được ${{a}}\,{{b+1}}00$.}
+\end{exfb}
+
+\begin{ex}
+Số $x$ làm tròn với độ chính xác $0{,}05$ được $4{,}6$. Khẳng định nào đúng?
+\choice{\True $4{,}55\le x<4{,}65$}{$4{,}55\le x\le 4{,}65$ \sai{$4{,}65$ làm tròn đến hàng phần mười được mấy?}}{$4{,}55\le x\le 4{,}64$ \sai{Số $4{,}645$ làm tròn được mấy? Nó có thỏa không?}}{$4{,}56\le x<4{,}65$ \sai{$4{,}55$ làm tròn đến hàng phần mười được mấy?}}
+\loigiai{Độ chính xác $0{,}05$ thì làm tròn đến hàng phần mười. $4{,}55$ làm tròn được $4{,}6$; mọi số nhỏ hơn $4{,}65$ (như $4{,}645$) cũng vậy; còn $4{,}65$ làm tròn được $4{,}7$. Vậy $4{,}55\le x<4{,}65$.}
+\end{ex}
+
+\begin{extf}
+Cho $x=12{,}3(45)$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chữ số hàng phần nghìn của $x$ là $5$}{Làm tròn $x$ với độ chính xác $0{,}05$ được $12{,}4$}{\True Làm tròn $x$ với độ chính xác $0{,}005$ được $12{,}35$}{$x<12{,}345$}
+\loigiai{$x=12{,}34545\ldots$ có chữ số hàng phần nghìn là $5$, và $x>12{,}345$. Độ chính xác $0{,}05$ (hàng phần mười) được $12{,}3$. Độ chính xác $0{,}005$ (hàng phần trăm) được $12{,}35$.}
+\end{extf}
+\end{tram}

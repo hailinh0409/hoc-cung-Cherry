@@ -1,0 +1,273 @@
+% =====================================================================
+% Toán 9 · Bài 9 (KNTT): Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai.
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k9.md. Lời Cherry ít chữ nhất có thể.
+% Hình: dòng đẳng thức \hinhmau{dang-thuc} có dấu căn thật \sqrt{…} ở cả 4 trạm (trạm 1: \sqrt{12} = 2\sqrt{3};
+%       trạm 2: 3\sqrt{2} = \sqrt{18}; trạm 3: \frac{6}{\sqrt{3}} = 2\sqrt{3} và tích liên hợp (\sqrt{5}-2)(\sqrt{5}+2) = 1;
+%       trạm 4: \sqrt{18} + \sqrt{8} = 5\sqrt{2}).
+% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k9-b9) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
+% Mã bài: k9-b9 · phan: dai-so
+% =====================================================================
+\chude{Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đưa thừa số ra ngoài dấu căn}
+\muctieu{Tách số dưới căn thành tích có số chính phương rồi đưa ra ngoài.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\cherry{Chào \ten! $\sqrt{18}+\sqrt{8}$ có bằng $\sqrt{26}$ không?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\sqrt{12} = \sqrt{4\cdot 3}; dong2=\sqrt{12} = \sqrt{4}\cdot\sqrt{3}; dong3=\sqrt{12} = 2\sqrt{3}; mui1=tách số chính phương; mui2=khai căn 4 ra 2, đưa ra ngoài}}
+\quytac{Đưa thừa số ra ngoài dấu căn}{Với $b\ge 0$, ta có \[\sqrt{a^2b}=|a|\sqrt{b}\] tức là $\sqrt{a^2b}=a\sqrt{b}$ nếu $a\ge 0$; $\sqrt{a^2b}=-a\sqrt{b}$ nếu $a<0$.}
+\tomtat{Với $b\ge 0$, ta có $\sqrt{a^2b}=|a|\sqrt{b}$; nếu $a\ge 0$ thì $\sqrt{a^2b}=a\sqrt{b}$, nếu $a<0$ thì $\sqrt{a^2b}=-a\sqrt{b}$. Cách làm: tách số dưới dấu căn thành tích của một số chính phương (lớn nhất có thể) với một số khác, rồi khai căn số chính phương. Ví dụ $\sqrt{12}=\sqrt{4\cdot 3}=2\sqrt{3}$.}
+\cherry{Chọn số chính phương lớn nhất, như $\sqrt{72}=\sqrt{36\cdot 2}=6\sqrt{2}$.}
+\begin{thu}{$\sqrt{50}=\;?$}
+\dung{$5\sqrt{2}$}{$50=25\cdot 2$.}
+\sai{$2\sqrt{5}$}{Số chính phương nào là ước của $50$?}
+\sai{$25\sqrt{2}$}{$\sqrt{25}$ bằng mấy?}
+\end{thu}
+\luuy{Không cộng các số dưới dấu căn, chẳng hạn $\sqrt{12}+\sqrt{3}\ne\sqrt{15}$. Đưa thừa số ra ngoài rồi cộng được $\sqrt{12}+\sqrt{3}=2\sqrt{3}+\sqrt{3}=3\sqrt{3}$.}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = chon(2, 3, 5)
+%@ dieukien: a != b && !(a == 5 && b == 2)
+Đưa thừa số ra ngoài dấu căn thì $\sqrt{{{a*a*b}}}$ bằng
+\choice{\True ${{a}}\sqrt{{{b}}}$}{${{b}}\sqrt{{{a}}}$ \sai{Thừa số nào là số chính phương?}}{${{a*a}}\sqrt{{{b}}}$ \sai{Đưa ra ngoài thì phải khai căn. Đã khai chưa?}}{${{a*b}}$ \sai{Thừa số không chính phương còn căn không?}}
+\loigiai{$\sqrt{{{a*a*b}}}=\sqrt{{{a*a}}\cdot{{b}}}={{a}}\sqrt{{{b}}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 7)
+%@ b = chon(2, 3, 5, 6, 7)
+%@ dieukien: a != b && !(a == 5 && b == 2)
+Biết $\sqrt{{{a*a*b}}}=m\sqrt{{{b}}}$. Tìm $m$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Đưa ra ngoài thì phải khai căn. Đã khai chưa?}
+\loigiai{$\sqrt{{{a*a*b}}}=\sqrt{{{a*a}}\cdot{{b}}}={{a}}\sqrt{{{b}}}$, nên $m={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(4, 6)
+%@ b = chon(2, 3, 5)
+Đưa thừa số ra ngoài dấu căn để số dưới căn nhỏ nhất thì $\sqrt{{{a*a*b}}}$ bằng
+\choice{\True ${{a}}\sqrt{{{b}}}$}{${{a/2}}\sqrt{{{4*b}}}$ \sai{Số dưới căn còn chứa số chính phương nào không?}}{${{b}}\sqrt{{{a*a}}}$ \sai{Thừa số nào là số chính phương?}}{${{a*a}}\sqrt{{{b}}}$ \sai{Đưa ra ngoài thì phải khai căn. Đã khai chưa?}}
+\loigiai{${{a*a*b}}={{a*a}}\cdot{{b}}$ nên $\sqrt{{{a*a*b}}}={{a}}\sqrt{{{b}}}$; ${{b}}$ không còn ước chính phương nào khác $1$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(2, 3, 5)
+Với $x<0$ và $y\ge 0$, đưa thừa số ra ngoài dấu căn thì $\sqrt{{{a*a}}x^2y}$ bằng
+\choice{\True $-{{a}}x\sqrt{y}$}{${{a}}x\sqrt{y}$ \sai{Với $x<0$, $\sqrt{x^2}=|x|$ bằng gì?}}{$-{{a*a}}x\sqrt{y}$ \sai{Đã khai căn hệ số ${{a*a}}$ chưa?}}{${{a}}x^2\sqrt{y}$ \sai{$x^2$ ra ngoài căn thành gì?}}
+\loigiai{$\sqrt{{{a*a}}x^2y}={{a}}|x|\sqrt{y}$. Vì $x<0$ nên $|x|=-x$, kết quả là $-{{a}}x\sqrt{y}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\sqrt{27}=3\sqrt{3}$}{$\sqrt{8}+\sqrt{2}=\sqrt{10}$}{\True Với $a\ge 0$ thì $\sqrt{9a}=3\sqrt{a}$}{Với $x<0$ thì $\sqrt{5x^2}=x\sqrt{5}$}
+\loigiai{$\sqrt{27}=\sqrt{9\cdot 3}=3\sqrt{3}$. $\sqrt{8}+\sqrt{2}=2\sqrt{2}+\sqrt{2}=3\sqrt{2}$. $\sqrt{9a}=3\sqrt{a}$. Với $x<0$ thì $\sqrt{5x^2}=|x|\sqrt{5}=-x\sqrt{5}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đưa thừa số vào trong dấu căn}
+\muctieu{Viết $a\sqrt{b}$ thành một căn; thừa số âm thì giữ dấu trừ ở ngoài.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=3\sqrt{2} = \sqrt{3^2\cdot 2}; dong2=3\sqrt{2} = \sqrt{18}; mui1=bình phương 3 rồi đưa vào}}
+\quytac{Đưa thừa số vào trong dấu căn}{Với $b\ge 0$, ta có: \\ nếu $a\ge 0$ thì \[a\sqrt{b}=\sqrt{a^2b}\] nếu $a<0$ thì \[a\sqrt{b}=-\sqrt{a^2b}\]}
+\tomtat{Với $b\ge 0$, nếu $a\ge 0$ thì $a\sqrt{b}=\sqrt{a^2b}$; nếu $a<0$ thì $a\sqrt{b}=-\sqrt{a^2b}$ (dấu trừ giữ ở ngoài). Ví dụ $3\sqrt{2}=\sqrt{18}$, $-2\sqrt{3}=-\sqrt{12}$. Đưa thừa số vào trong dấu căn giúp so sánh hai căn, chẳng hạn $3\sqrt{5}=\sqrt{45}>\sqrt{44}=2\sqrt{11}$.}
+\begin{thu}{$4\sqrt{2}=\;?$}
+\dung{$\sqrt{32}$}{$4^2\cdot 2=32$.}
+\sai{$\sqrt{8}$}{Đưa vào trong thì $4$ thành gì?}
+\sai{$\sqrt{6}$}{Nhân hay cộng?}
+\end{thu}
+\begin{thu}{$-2\sqrt{3}=\;?$}
+\dung{$-\sqrt{12}$}{Giữ dấu trừ ở ngoài.}
+\sai{$\sqrt{12}$}{$-2\sqrt{3}$ âm hay dương?}
+\sai{$\sqrt{-12}$}{Số âm có căn bậc hai không?}
+\end{thu}
+\cherry{Muốn so sánh, đưa thừa số vào trong căn: số dưới căn lớn hơn thì căn lớn hơn.}
+\begin{thu}{So sánh $2\sqrt{3}$ và $3\sqrt{2}$?}
+\dung{$2\sqrt{3}<3\sqrt{2}$}{$\sqrt{12}<\sqrt{18}$.}
+\sai{$2\sqrt{3}>3\sqrt{2}$}{Đưa thừa số vào trong căn rồi so sánh!}
+\end{thu}
+\luuy{Có dấu trừ thì chiều so sánh ngược lại, chẳng hạn $\sqrt{18}<\sqrt{20}$ nên $-\sqrt{20}<-\sqrt{18}$.}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+%@ b = chon(2, 3, 5, 7)
+%@ dieukien: a != b && !(a == 2 && b == 3)
+Đưa thừa số vào trong dấu căn thì $-{{a}}\sqrt{{{b}}}$ bằng
+\choice{\True $-\sqrt{{{a*a*b}}}$}{$\sqrt{{{a*a*b}}}$ \sai{$-{{a}}\sqrt{{{b}}}$ âm hay dương?}}{$-\sqrt{{{a*b}}}$ \sai{Đưa vào trong thì ${{a}}$ thành gì?}}{$\sqrt{-{{a*a*b}}}$ \sai{Số âm có căn bậc hai không?}}
+\loigiai{Vì $-{{a}}<0$ nên $-{{a}}\sqrt{{{b}}}=-\sqrt{{{a}}^2\cdot{{b}}}=-\sqrt{{{a*a*b}}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = chon(2, 3, 5, 6, 7)
+%@ dieukien: a != b && !(a == 4 && b == 2)
+Biết ${{a}}\sqrt{{{b}}}=\sqrt{n}$. Tìm $n$.
+\shortans{{{a*a*b}}}
+\saithuong{{{a*b}}}{Đưa vào trong thì ${{a}}$ phải thành gì?}
+\loigiai{${{a}}\sqrt{{{b}}}=\sqrt{{{a}}^2\cdot{{b}}}=\sqrt{{{a*a*b}}}$, nên $n={{a*a*b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = chon(2, 3, 5, 7)
+Với $x<0$, đưa thừa số vào trong dấu căn thì $x\sqrt{{{b}}}$ bằng
+\choice{\True $-\sqrt{{{b}}x^2}$}{$\sqrt{{{b}}x^2}$ \sai{$x\sqrt{{{b}}}$ âm hay dương?}}{$-\sqrt{{{b}}x}$ \sai{Đưa vào trong thì $x$ thành gì?}}{$\sqrt{-{{b}}x^2}$ \sai{Biểu thức dưới căn có âm không?}}
+\loigiai{Vì $x<0$ nên $x\sqrt{{{b}}}=-\sqrt{x^2\cdot{{b}}}=-\sqrt{{{b}}x^2}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 5)
+%@ b = chon(2, 3)
+%@ dieukien: b < a
+Số nào lớn nhất?
+\choice{\True ${{a}}\sqrt{{{b}}}$}{${{b}}\sqrt{{{a}}}$ \sai{Đưa thừa số vào trong căn rồi so sánh.}}{$\sqrt{{{a*a*b - 1}}}$ \sai{Đưa thừa số vào trong căn rồi so sánh.}}{$\sqrt{{{a*a*b - a}}}$ \sai{Đưa thừa số vào trong căn rồi so sánh.}}
+\loigiai{${{a}}\sqrt{{{b}}}=\sqrt{{{a*a*b}}}$; ${{b}}\sqrt{{{a}}}=\sqrt{{{b*b*a}}}$; số dưới căn lớn nhất là ${{a*a*b}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $3\sqrt{5}>2\sqrt{11}$}{$2\sqrt{6}>3\sqrt{3}$}{\True $-3\sqrt{2}=-\sqrt{18}$}{$-2\sqrt{5}>-3\sqrt{2}$}
+\loigiai{$3\sqrt{5}=\sqrt{45}>\sqrt{44}=2\sqrt{11}$. $2\sqrt{6}=\sqrt{24}<\sqrt{27}=3\sqrt{3}$. $-2\sqrt{5}=-\sqrt{20}<-\sqrt{18}=-3\sqrt{2}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Trục căn thức ở mẫu}
+\muctieu{Nhân tử và mẫu với $\sqrt{b}$ hoặc biểu thức liên hợp để mẫu hết căn.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(\sqrt{5} - 2)(\sqrt{5} + 2) = 5 - 4; dong2=(\sqrt{5} - 2)(\sqrt{5} + 2) = 1; mui1=hiệu hai bình phương}}
+\dinhnghia{Biểu thức liên hợp}{Với $a\ge 0$, $\sqrt{a}-b$ và $\sqrt{a}+b$ là hai biểu thức liên hợp của nhau. \\ Tích của chúng bằng $a-b^2$, không còn căn.}
+\cherry{Trục căn: làm mẫu hết căn, vì $\sqrt{3}\cdot\sqrt{3}=3$.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{\sqrt{3}\cdot\sqrt{3}}; dong2=\frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{3}; dong3=\frac{6}{\sqrt{3}} = 2\sqrt{3}; mui1=nhân tử và mẫu với √3; mui2=rút gọn}}
+\quytac{Trục căn thức ở mẫu}{Với $b>0$, ta có \[\dfrac{a}{\sqrt{b}}=\dfrac{a\sqrt{b}}{b}\] Với $a\ge 0$, $a\ne b^2$, ta có \[\dfrac{c}{\sqrt{a}-b}=\dfrac{c(\sqrt{a}+b)}{a-b^2};\quad \dfrac{c}{\sqrt{a}+b}=\dfrac{c(\sqrt{a}-b)}{a-b^2}\]}
+\tomtat{Trục căn thức ở mẫu thì $\dfrac{a}{\sqrt{b}}=\dfrac{a\sqrt{b}}{b}$ ($b>0$). Với mẫu $\sqrt{a}\pm b$, nhân cả tử và mẫu với biểu thức liên hợp $\sqrt{a}\mp b$, được $\dfrac{c}{\sqrt{a}\pm b}=\dfrac{c(\sqrt{a}\mp b)}{a-b^2}$ ($a\ge 0$, $a\ne b^2$). Ví dụ $(\sqrt{5}-2)(\sqrt{5}+2)=5-4=1$.}
+\begin{thu}{$\dfrac{12}{\sqrt{6}}=\;?$}
+\dung{$2\sqrt{6}$}{$\dfrac{12\sqrt{6}}{6}=2\sqrt{6}$.}
+\sai{$12\sqrt{6}$}{Nhân tử với $\sqrt{6}$ rồi, mẫu thành gì?}
+\sai{$\dfrac{\sqrt{12}}{6}$}{Nhân cả tử và mẫu với gì?}
+\end{thu}
+\begin{thu}{Biểu thức liên hợp của $\sqrt{3}-1$ là}
+\dung{$\sqrt{3}+1$}{Tích bằng $3-1=2$, hết căn.}
+\sai{$\sqrt{3}-1$}{Nhân thử: tích còn căn không?}
+\sai{$1-\sqrt{3}$}{Nhân thử: tích còn căn không?}
+\end{thu}
+\begin{thu}{$\dfrac{2}{\sqrt{3}-1}=\;?$}
+\dung{$\sqrt{3}+1$}{Nhân tử và mẫu với $\sqrt{3}+1$; mẫu bằng $3-1=2$.}
+\sai{$\sqrt{3}-1$}{Nhân với biểu thức liên hợp nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ b = chon(2, 3, 5, 7)
+%@ k = ngaunhien(2, 5)
+%@ dieukien: k != b && !(k == 2 && b == 3)
+Trục căn thức ở mẫu thì $\dfrac{{{k*b}}}{\sqrt{{{b}}}}$ bằng
+\choice{\True ${{k}}\sqrt{{{b}}}$}{${{k*b}}\sqrt{{{b}}}$ \sai{Nhân tử với $\sqrt{{{b}}}$ rồi, mẫu thành gì?}}{${{k}}$ \sai{Tử sau khi nhân còn thừa số căn nào?}}{${{b}}\sqrt{{{k}}}$ \sai{Số nào nằm trong căn ở mẫu?}}
+\loigiai{$\dfrac{{{k*b}}}{\sqrt{{{b}}}}=\dfrac{{{k*b}}\sqrt{{{b}}}}{{{b}}}={{k}}\sqrt{{{b}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3, 5, 6, 7, 10)
+%@ b = ngaunhien(2, 4)
+%@ dieukien: a != b*b
+Biểu thức liên hợp của $\sqrt{{{a}}}-{{b}}$ là
+\choice{\True $\sqrt{{{a}}}+{{b}}$}{$\sqrt{{{a}}}-{{b}}$ \sai{Nhân thử: tích còn căn không?}}{${{b}}-\sqrt{{{a}}}$ \sai{Nhân thử: tích còn căn không?}}{${{b}}\sqrt{{{a}}}$ \sai{Nhân thử: tích còn căn không?}}
+\loigiai{$(\sqrt{{{a}}}-{{b}})(\sqrt{{{a}}}+{{b}})={{a}}-{{b*b}}$, không còn căn.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(3, 5, 7)
+Trục căn thức ở mẫu thì $\dfrac{{{a-1}}}{\sqrt{{{a}}}-1}$ bằng
+\choice{\True $\sqrt{{{a}}}+1$}{$\sqrt{{{a}}}-1$ \sai{Biểu thức liên hợp của $\sqrt{{{a}}}-1$ là gì?}}{${{a-1}}(\sqrt{{{a}}}+1)$ \sai{Nhân xong, mẫu thành gì? Đã chia chưa?}}{$\dfrac{\sqrt{{{a}}}+1}{{{a+1}}}$ \sai{Nhân $\sqrt{{{a}}}-1$ với biểu thức liên hợp được bao nhiêu?}}
+\loigiai{$\dfrac{{{a-1}}}{\sqrt{{{a}}}-1}=\dfrac{{{a-1}}(\sqrt{{{a}}}+1)}{{{a}}-1}=\sqrt{{{a}}}+1$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = chon(1, 2, 3, 4)
+%@ a = b*b + 1
+%@ c = ngaunhien(2, 5)
+Tính $A=\dfrac{{{c}}}{\sqrt{{{a}}}-{{b}}}-\dfrac{{{c}}}{\sqrt{{{a}}}+{{b}}}$.
+\shortans{{{2*b*c}}}
+\saithuong{0}{Phá ngoặc có dấu trừ phía trước: dấu thế nào?}
+\loigiai{$(\sqrt{{{a}}}-{{b}})(\sqrt{{{a}}}+{{b}})={{a}}-{{b*b}}=1$ nên $A={{c}}(\sqrt{{{a}}}+{{b}})-{{c}}(\sqrt{{{a}}}-{{b}})={{2*b*c}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{10}{\sqrt{5}}=2\sqrt{5}$}{Với $x\ge 0$, $x\ne 1$ thì $\dfrac{1}{\sqrt{x}-1}=\dfrac{\sqrt{x}+1}{x+1}$}{\True Với $x\ge 0$ thì $\dfrac{x-4}{\sqrt{x}+2}=\sqrt{x}-2$}{$\dfrac{1}{\sqrt{2}+1}=\sqrt{2}+1$}
+\loigiai{$\dfrac{10\sqrt{5}}{5}=2\sqrt{5}$. $(\sqrt{x}-1)(\sqrt{x}+1)=x-1$. $x-4=(\sqrt{x}-2)(\sqrt{x}+2)$. $\dfrac{1}{\sqrt{2}+1}=\dfrac{\sqrt{2}-1}{2-1}=\sqrt{2}-1$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rút gọn biểu thức chứa căn}
+\muctieu{Đưa về cùng một căn rồi cộng, trừ hệ số; phối hợp các phép biến đổi.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\cherry{Nhớ câu hỏi đầu bài? Tính $\sqrt{18}+\sqrt{8}$ nhé!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=\sqrt{18} + \sqrt{8} = 3\sqrt{2} + 2\sqrt{2}; dong2=\sqrt{18} + \sqrt{8} = 5\sqrt{2}; mui1=cộng hệ số của √2}}
+\trangthai{to=1p1:cam,1p2:cam,2p1:cam}
+\quytac{Rút gọn}{Đưa thừa số ra ngoài dấu căn (hoặc trục căn thức ở mẫu) để các số hạng có cùng một căn, rồi cộng, trừ các hệ số: \[3\sqrt{2}+2\sqrt{2}=5\sqrt{2}\]}
+\tomtat{Rút gọn biểu thức chứa căn: đưa thừa số ra ngoài dấu căn, trục căn thức ở mẫu… để các số hạng có cùng một căn, rồi cộng, trừ các hệ số. Ví dụ $\sqrt{18}+\sqrt{8}=3\sqrt{2}+2\sqrt{2}=5\sqrt{2}$. Không cộng các số dưới dấu căn, chẳng hạn $\sqrt{18}+\sqrt{8}\ne\sqrt{26}$.}
+\begin{thu}{$\sqrt{12}+\sqrt{27}=\;?$}
+\dung{$5\sqrt{3}$}{$2\sqrt{3}+3\sqrt{3}$.}
+\sai{$\sqrt{39}$}{Cộng hai căn có được cộng số dưới căn không?}
+\sai{$5\sqrt{6}$}{Cộng hệ số, giữ nguyên căn!}
+\end{thu}
+\begin{thu}{Vậy $\sqrt{18}+\sqrt{8}$ có bằng $\sqrt{26}$ không?}
+\dung{Không}{$\sqrt{18}+\sqrt{8}=5\sqrt{2}\approx 7{,}07$, còn $\sqrt{26}\approx 5{,}10$.}
+\sai{Có}{Cộng hai căn có được cộng số dưới căn không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ c = chon(2, 3, 5)
+%@ dieukien: a != b && !(c == 3 && a*b == 6)
+Rút gọn $\sqrt{{{a*a*c}}}+\sqrt{{{b*b*c}}}$ ta được
+\choice{\True ${{a+b}}\sqrt{{{c}}}$}{$\sqrt{{{a*a*c + b*b*c}}}$ \sai{Cộng hai căn có được cộng số dưới căn không?}}{${{a+b}}\sqrt{{{2*c}}}$ \sai{Cộng hệ số, còn căn thì sao?}}{${{a*b}}\sqrt{{{c}}}$ \sai{Cộng hay nhân hệ số?}}
+\loigiai{$\sqrt{{{a*a*c}}}+\sqrt{{{b*b*c}}}={{a}}\sqrt{{{c}}}+{{b}}\sqrt{{{c}}}={{a+b}}\sqrt{{{c}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(3, 6)
+%@ dieukien: 2*a > b && 2*a - b != 1
+Biết $\sqrt{{{4*a*a*3}}}-\sqrt{{{b*b*3}}}=m\sqrt{3}$. Tìm $m$.
+\shortans{{{2*a - b}}}
+\saithuong{{{2*a + b}}}{Dấu giữa hai số hạng là dấu gì?}
+\saithuong{{{a - b}}}{${{4*a*a*3}}={{4*a*a}}\cdot 3$. $\sqrt{{{4*a*a}}}$ bằng mấy?}
+\loigiai{$\sqrt{{{4*a*a*3}}}-\sqrt{{{b*b*3}}}={{2*a}}\sqrt{3}-{{b}}\sqrt{3}={{2*a - b}}\sqrt{3}$, nên $m={{2*a - b}}$.}
+\end{exfb}
+
+\begin{exfb}
+Rút gọn $P=\sqrt{45}-2\sqrt{20}+\dfrac{10}{\sqrt{5}}$ được $P=k\sqrt{5}$. Tìm $k$.
+\shortans{1}
+\saithuong{3}{Với $2\sqrt{20}$, đã nhân hệ số $2$ với thừa số đưa ra chưa?}
+\saithuong{9}{Trục căn $\dfrac{10}{\sqrt{5}}$ xong, đã chia cho mẫu chưa?}
+\loigiai{$P=3\sqrt{5}-2\cdot 2\sqrt{5}+\dfrac{10\sqrt{5}}{5}=3\sqrt{5}-4\sqrt{5}+2\sqrt{5}=\sqrt{5}$. Vậy $k=1$.}
+\end{exfb}
+
+\begin{exfb}
+%@ k = ngaunhien(3, 6)
+Tìm $x\ge 0$, biết $\sqrt{9x}-\sqrt{4x}+\sqrt{25x}={{6*k}}$.
+\shortans{{{k*k}}}
+\saithuong{{{k}}}{Đó là $\sqrt{x}$. Còn $x$?}
+\saithuong{{{2*k}}}{Từ $\sqrt{x}$ tìm $x$ thì nhân đôi hay bình phương?}
+\loigiai{$3\sqrt{x}-2\sqrt{x}+5\sqrt{x}=6\sqrt{x}={{6*k}}$, nên $\sqrt{x}={{k}}$, $x={{k*k}}$ (thỏa mãn).}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 3, 4)
+Với $x\ge 0$, $x\ne {{a*a}}$, rút gọn $Q=\left(\dfrac{1}{\sqrt{x}-{{a}}}-\dfrac{1}{\sqrt{x}+{{a}}}\right)\cdot\dfrac{x-{{a*a}}}{2}$ ta được
+\choice{\True ${{a}}$}{$-{{a}}$ \sai{Phá ngoặc $(\sqrt{x}+{{a}})-(\sqrt{x}-{{a}})$, dấu thế nào?}}{${{2*a}}$ \sai{Còn mẫu $2$ ở thừa số thứ hai thì sao?}}{$\sqrt{x}$ \sai{Quy đồng xong, tử trong ngoặc còn $\sqrt{x}$ không?}}
+\loigiai{$Q=\dfrac{(\sqrt{x}+{{a}})-(\sqrt{x}-{{a}})}{x-{{a*a}}}\cdot\dfrac{x-{{a*a}}}{2}=\dfrac{{{2*a}}}{x-{{a*a}}}\cdot\dfrac{x-{{a*a}}}{2}={{a}}$.}
+\end{ex}
+\end{tram}

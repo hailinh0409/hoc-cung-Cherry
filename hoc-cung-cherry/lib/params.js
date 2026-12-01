@@ -3,7 +3,7 @@
 //   %@ b = chon(2, 3, 5)          chọn ngẫu nhiên một giá trị
 //   %@ c = a*b + 1                biểu thức từ các tham số trước
 //   %@ dieukien: a != b           điều kiện phải thỏa (thử lại tối đa 300 lần)
-// Trong đề viết {{a}}, {{2*a+b}}, {{+b}} (luôn có dấu), {{ps(p, q)}} (phân số tối giản).
+// Trong đề viết {{a}}, {{2*a+b}}, {{+b}} (luôn có dấu), {{~b}} (thay số: âm thì có ngoặc, dương để trần), {{ps(p, q)}} (phân số tối giản).
 // Không dùng tham số bên trong hình TikZ.
 
 const FUNCS = new Set(['ngaunhien', 'chon', 'ps', 'abs', 'min', 'max', 'ucln', 'bcnn', 'sqrt', 'tron']);
@@ -153,10 +153,12 @@ function fmt(v, mode) {
 }
 export function fill(str, env, mode = 'text') {
   if (typeof str !== 'string') return str;
-  return str.replace(/\{\{(\+?)([^{}]+)\}\}/g, (_, plus, e) => {
+  // {{+e}}: luôn có dấu; {{~e}}: số âm thì đặt trong ngoặc, số dương để trần (thay số vào biểu thức: 3\cdot{{~b}})
+  return str.replace(/\{\{([+~]?)([^{}]+)\}\}/g, (_, sign, e) => {
     const v = evaluate(e, env);
     const s = fmt(v, mode);
-    return plus && num(v) >= 0 ? '+' + s : s;
+    if (sign === '~') return num(v) < 0 ? '(' + s + ')' : s;
+    return sign === '+' && num(v) >= 0 ? '+' + s : s;
   });
 }
 export function fillQ(q, env) {

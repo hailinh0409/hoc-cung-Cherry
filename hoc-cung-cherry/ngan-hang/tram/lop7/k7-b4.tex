@@ -1,0 +1,350 @@
+% =====================================================================
+% Toán 7 · Bài 4 (KNTT): Thứ tự thực hiện các phép tính. Quy tắc chuyển vế. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 5 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
+% Hình: tính từng bước \hinhmau{tinh-buoc} (trạm 1), cân đĩa \hinhmau{can} (trạm 3) và dòng đẳng thức \hinhmau{dang-thuc} (trạm 4, 5),
+% vẽ trong app như bài chat k7-chuyen-ve; không TikZ.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b4), thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b4 · phan: dai-so
+% =====================================================================
+\chude{Thứ tự thực hiện các phép tính. Quy tắc chuyển vế}
+
+\begin{lythuyet}
+\quytac{Thứ tự thực hiện các phép tính}{Biểu thức không có ngoặc: lũy thừa, rồi nhân và chia, rồi cộng và trừ. Biểu thức có ngoặc: làm trong ngoặc tròn $(\ )$, rồi ngoặc vuông $[\ ]$, rồi ngoặc nhọn $\{\ \}$.}
+\quytac{Quy tắc dấu ngoặc}{Bỏ ngoặc có dấu "$+$" đằng trước: giữ nguyên dấu các số hạng trong ngoặc. Bỏ ngoặc có dấu "$-$" đằng trước: đổi dấu tất cả các số hạng trong ngoặc.}
+\tinhchat{Tính chất của đẳng thức}{Nếu $a=b$ thì $a+c=b+c$ và $a-c=b-c$. Ngược lại, nếu $a+c=b+c$ thì $a=b$.}
+\quytac{Quy tắc chuyển vế}{Khi chuyển một số hạng từ vế này sang vế kia của một đẳng thức, ta phải đổi dấu số hạng đó. Chẳng hạn, nếu $a+b=c$ thì $a=c-b$; nếu $a-b=c$ thì $a=c+b$.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính đúng thứ tự trong ℚ}
+\muctieu{Làm đúng thứ tự: lũy thừa, nhân chia, cộng trừ; trong ngoặc trước.}
+\yccd{Mô tả được thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ.}
+\cherry{Chào \ten! Hai bút cùng giá, tẩy $5$ nghìn: hết $23$ nghìn. Mỗi bút?}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=2-(1/2)^2*4}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $1$.}{Lũy thừa → nhân chia → cộng trừ.}
+\nhac{mu}{Lũy thừa trước nhé!}
+\nhac{nhan}{Nhân trước, trừ sau!}
+\quytac{Thứ tự}{Không có ngoặc: lũy thừa $\to$ nhân, chia $\to$ cộng, trừ; chỉ có cộng, trừ (hoặc chỉ có nhân, chia) thì làm từ trái sang phải. \\ Có ngoặc: làm trong ngoặc trước, theo thứ tự $(\ )\to[\ ]\to\{\ \}$.}
+\luuy{Lũy thừa làm trước dấu trừ đứng đầu: \\ $-3^2=-(3\cdot 3)=-9$, còn $(-3)^2=(-3)\cdot(-3)=9$.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=1/2+(3/4-1/4)*2}}
+\lamhinh{Có ngoặc thì sao?}{Chuẩn! Bằng $\dfrac{3}{2}$.}{Trong ngoặc trước.}
+\nhac{ngoac}{Trong ngoặc trước!}
+\nhac{nhan}{Nhân trước, cộng sau!}
+\begin{thu}{$\dfrac{1}{2}+\dfrac{1}{2}\cdot 4=\;?$}
+\dung{$\dfrac{5}{2}$}{Nhân trước, được $\dfrac{1}{2}+2$.}
+\sai{$4$}{Nhân trước, cộng sau!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ b = chon(3, 5, 7)
+%@ a = ngaunhien(1, b - 1)
+%@ c = ngaunhien(1, b - 1)
+%@ k = ngaunhien(2, 4)
+%@ dieukien: (a + c*k) % b != 0 && ((a + c)*k) % b != 0
+Tính ${{ps(a, b)}}+{{ps(c, b)}}\cdot {{k}}$ (viết dạng a/b).
+\shortans{{{ps(a+c*k, b)}}}
+\saithuong{{{ps((a+c)*k, b)}}}{Nhân trước, cộng sau!}
+\loigiai{Nhân trước ta được ${{ps(a, b)}}+{{ps(c*k, b)}}={{ps(a+c*k, b)}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(2, 4)
+%@ c = chon(2, 3)
+%@ dieukien: (a - b)*c^2 != a + b*c^2 && (a - b)*c^2 != a - b*c
+Giá trị của $M={{a}}-{{b}}\cdot(-{{c}})^2$ là
+\choice{\True ${{a-b*c^2}}$}{${{(a-b)*c^2}}$ \sai{Phép trừ hay phép nhân làm trước?}}{${{a+b*c^2}}$ \sai{Dấu trừ trước ${{b}}$ còn đó không?}}{${{a-b*c}}$ \sai{Còn lũy thừa $(-{{c}})^2$ chưa tính.}}
+\loigiai{Tính lũy thừa, rồi nhân, rồi trừ ta có $M={{a}}-{{b}}\cdot{{c^2}}={{a}}-{{b*c^2}}={{a-b*c^2}}$.}
+\end{ex}
+
+\begin{ex}
+Giá trị của $B=\dfrac{5}{6}-\left[\dfrac{1}{3}+\left(\dfrac{1}{2}\right)^2\right]$ là
+\choice{\True $\dfrac{1}{4}$}{$\dfrac{3}{4}$ \sai{Dấu "$-$" đứng trước cả ngoặc vuông đấy.}}{$0$ \sai{$\left(\dfrac{1}{2}\right)^2$ bằng mấy?}}{$-\dfrac{1}{4}$ \sai{Xem lại phép trừ cuối: số nào lớn hơn?}}
+\loigiai{$B=\dfrac{5}{6}-\left[\dfrac{1}{3}+\dfrac{1}{4}\right]=\dfrac{10}{12}-\dfrac{7}{12}=\dfrac{1}{4}$.}
+\end{ex}
+
+\begin{exfb}
+Tính $C=\dfrac{3}{2}-\left[\left(-\dfrac{1}{2}\right)^2+0{,}75\right]:\dfrac{2}{5}$.
+\shortans{-1}
+\saithuong{5/4}{Chia trước, trừ sau!}
+\saithuong{1/2}{Phép chia cho $\dfrac{2}{5}$ làm chưa?}
+\saithuong{11/10}{Chia cho $\dfrac{2}{5}$ là nhân với số nào?}
+\loigiai{Trong ngoặc ta có $\dfrac{1}{4}+\dfrac{3}{4}=1$. Rồi $C=\dfrac{3}{2}-1:\dfrac{2}{5}=\dfrac{3}{2}-\dfrac{5}{2}=-1$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 4)
+Mỗi đẳng thức sau đúng hay sai?
+\choiceTF{${{a}}+{{b}}^2={{(a+b)^2}}$}{\True $({{a}}+{{b}})^2={{(a+b)^2}}$}{${{a}}-{{b}}\cdot 2={{2*(a-b)}}$}{\True $-{{b}}^2={{-b*b}}$}
+\loigiai{${{a}}+{{b}}^2={{a}}+{{b*b}}={{a+b*b}}$; ${{a}}-{{b}}\cdot 2={{a}}-{{2*b}}={{a-2*b}}$; $-{{b}}^2=-({{b}}\cdot{{b}})={{-b*b}}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Bỏ dấu ngoặc với số hữu tỉ}
+\muctieu{Bỏ ngoặc đúng dấu, nhất là khi trước ngoặc có dấu trừ.}
+\yccd{Mô tả được thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ.}
+\quytac{Bỏ ngoặc}{Bỏ ngoặc có dấu $+$ đằng trước: giữ nguyên dấu các số hạng trong ngoặc. \\ Bỏ ngoặc có dấu $-$ đằng trước: đổi dấu tất cả các số hạng trong ngoặc.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=A = 1/2 - (1/3 - 1/4); dong2=A = 1/2 - 1/3 + 1/4; mui1=bỏ ngoặc, đổi dấu}}
+\vidu{Bỏ ngoặc trong $\dfrac{1}{2}-\left(\dfrac{1}{3}-\dfrac{1}{4}\right)$.}{$\dfrac{1}{2}-\dfrac{1}{3}+\dfrac{1}{4}$}
+\begin{thu}{$a-(b-c)=\;?$}
+\dung{$a-b+c$}{Đổi dấu cả $b$ và $-c$.}
+\sai{$a-b-c$}{$-c$ trong ngoặc cũng phải đổi dấu!}
+\sai{$a+b-c$}{Phải đổi dấu cả hai số hạng!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(1, 3, 5)
+%@ c = chon(1, 2, 4, 5)
+%@ e = chon(1, 3, 5, 7)
+Bỏ ngoặc trong ${{ps(a, 2)}}-\left({{ps(c, 3)}}-{{ps(e, 4)}}\right)$
+\choice{\True ${{ps(a, 2)}}-{{ps(c, 3)}}+{{ps(e, 4)}}$}{${{ps(a, 2)}}-{{ps(c, 3)}}-{{ps(e, 4)}}$ \sai{Số hạng thứ hai trong ngoặc đã đổi dấu chưa?}}{${{ps(a, 2)}}+{{ps(c, 3)}}-{{ps(e, 4)}}$ \sai{Trước ngoặc là dấu trừ: phải đổi dấu cả hai số hạng.}}{${{ps(a, 2)}}+{{ps(c, 3)}}+{{ps(e, 4)}}$ \sai{Số hạng đầu trong ngoặc mang dấu $+$, đổi thành gì?}}
+\loigiai{Trước ngoặc là dấu "$-$" nên ${{ps(c, 3)}}$ thành $-{{ps(c, 3)}}$, $-{{ps(e, 4)}}$ thành $+{{ps(e, 4)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ d = ngaunhien(2, 9)
+%@ dieukien: ucln(a, b) == 1
+Tính $\left({{ps(a, b)}}+{{c}}\right)-\left({{ps(a, b)}}-{{d}}\right)$.
+\shortans{{{c+d}}}
+\saithuong{{{c-d}}}{Trước ngoặc thứ hai là dấu trừ, vậy $-{{d}}$ đổi thành gì?}
+\loigiai{Bỏ ngoặc ta được ${{ps(a, b)}}+{{c}}-{{ps(a, b)}}+{{d}}={{c}}+{{d}}={{c+d}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: ucln(a, b) == 1
+Bỏ ngoặc trong $-\left({{ps(-a, b)}}+{{c}}\right)$
+\choice{\True ${{ps(a, b)}}-{{c}}$}{${{ps(-a, b)}}+{{c}}$ \sai{Đã đổi dấu các số hạng trong ngoặc chưa?}}{${{ps(a, b)}}+{{c}}$ \sai{Số hạng thứ hai trong ngoặc đã đổi dấu chưa?}}{${{ps(-a, b)}}-{{c}}$ \sai{Số hạng đầu là số âm; đổi dấu thì thành gì?}}
+\loigiai{Trước ngoặc là dấu "$-$" nên ${{ps(-a, b)}}$ thành ${{ps(a, b)}}$, $+{{c}}$ thành $-{{c}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = chon(3, 5, 7)
+%@ k = chon(1, 3, 5, 7)
+%@ dieukien: a < b
+Tính $\left({{ps(a, b)}}-\dfrac{1}{4}\right)-\left({{ps(a, b)}}+\dfrac{{{k}}}{4}\right)$ (viết dạng a/b).
+\shortans{{{ps(-(1+k), 4)}}}
+\saithuong{{{ps(k-1, 4)}}}{Trước ngoặc thứ hai là dấu trừ, vậy $+\dfrac{{{k}}}{4}$ đổi thành gì?}
+\loigiai{Bỏ ngoặc ta được ${{ps(a, b)}}-\dfrac{1}{4}-{{ps(a, b)}}-\dfrac{{{k}}}{4}=-\dfrac{1}{4}-\dfrac{{{k}}}{4}={{ps(-(1+k), 4)}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $-(x+y)=-x-y$}{$-(x-y)=-x-y$}{\True $a+(b-c)=a+b-c$}{$a-(-b+c)=a-b-c$}
+\loigiai{$-(x-y)=-x+y$; $a-(-b+c)=a+b-c$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Hiểu tính chất của đẳng thức}
+\muctieu{Thêm, bớt cùng một số ở hai vế, đẳng thức vẫn đúng.}
+\yccd{Mô tả được thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ.}
+\hinhrieng{\hinhmau{can}{trai=t:x + q*3; phai=q*7; ghichu=Cân thăng bằng}}
+\thaotac[lech]{Bớt 3 quả ở đĩa trái}{trai=t:x; nghieng=phai; ghichu=Cân lệch!}{Lệch rồi! Làm sao đây?}
+\thaotac{Bớt 3 quả ở đĩa phải}{phai=q*4; nghieng=khong; ghichu=Cân thăng bằng}{Thăng bằng! Túi nặng bằng 4 quả.}
+\tinhchat{Tính chất của đẳng thức}{Thêm (bớt) cùng một số ở hai vế, đẳng thức vẫn đúng: nếu $a=b$ thì \[a+c=b+c\] \[a-c=b-c\] Ngược lại, nếu $a+c=b+c$ thì $a=b$.}
+\begin{thu}{$x+3=7$. Bớt $3$ ở hai vế được gì?}
+\dung{$x=7-3$}{Hai vế cùng bớt $3$.}
+\sai{$x=7+3$}{Vế trái bớt $3$ thì vế phải cũng bớt $3$!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ m = chon(3, 4, 5, 7)
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: ucln(a, m) == 1 && ucln(b, m) == 1 && a != b
+Bớt ${{ps(a, m)}}$ ở hai vế của $x+{{ps(a, m)}}={{ps(b, m)}}$, ta được
+\choice{\True $x={{ps(b, m)}}-{{ps(a, m)}}$}{$x={{ps(b, m)}}+{{ps(a, m)}}$ \sai{Hai vế cùng bớt, hay một vế thêm?}}{$x+{{ps(a, m)}}={{ps(b, m)}}-{{ps(a, m)}}$ \sai{Bớt ở cả hai vế nhé.}}{$x={{ps(a, m)}}-{{ps(b, m)}}$ \sai{Thứ tự phép trừ ở vế phải đã đúng chưa?}}
+\loigiai{Bớt ${{ps(a, m)}}$ ở cả hai vế ta được $x+{{ps(a, m)}}-{{ps(a, m)}}={{ps(b, m)}}-{{ps(a, m)}}$, tức $x={{ps(b, m)}}-{{ps(a, m)}}$.}
+\end{ex}
+
+\begin{ex}
+%@ m = chon(3, 4, 5, 7)
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: ucln(a, m) == 1 && ucln(b, m) == 1 && a != b
+Thêm ${{ps(a, m)}}$ vào hai vế của $x-{{ps(a, m)}}={{ps(b, m)}}$, ta được
+\choice{\True $x={{ps(b, m)}}+{{ps(a, m)}}$}{$x={{ps(b, m)}}-{{ps(a, m)}}$ \sai{Vế phải được thêm hay bớt?}}{$x={{ps(b, m)}}$ \sai{Vế phải cũng phải thêm nhé.}}
+\loigiai{Thêm ${{ps(a, m)}}$ vào hai vế ta được $x-{{ps(a, m)}}+{{ps(a, m)}}={{ps(b, m)}}+{{ps(a, m)}}$, tức $x={{ps(b, m)}}+{{ps(a, m)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = chon(3, 4, 5, 7)
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: ucln(a, m) == 1 && ucln(b, m) == 1 && a != b
+Bớt ${{ps(a, m)}}$ ở hai vế của $x+{{ps(a, m)}}={{ps(b, m)}}$ rồi tính $x$ (viết dạng a/b).
+\shortans{{{ps(b-a, m)}}}
+\saithuong{{{ps(a+b, m)}}}{Hai vế cùng bớt, không thêm.}
+\saithuong{{{ps(a-b, m)}}}{Thứ tự phép trừ ở vế phải đã đúng chưa?}
+\loigiai{$x={{ps(b, m)}}-{{ps(a, m)}}={{ps(b-a, m)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(a + 2, 12)
+Cân thăng bằng: đĩa trái có túi bột $x$ kg và quả cân ${{a}}{,}5$ kg; đĩa phải có quả cân ${{b}}$ kg. Túi bột nặng bao nhiêu?
+\choice{\True ${{b-a-1}}{,}5$ kg}{${{a+b}}{,}5$ kg \sai{Bớt ở hai đĩa, hay thêm?}}{${{b-a}}{,}5$ kg \sai{Tính lại hiệu ${{b}}-{{a}}{,}5$ nhé.}}{${{b-a}}$ kg \sai{Còn phần $0{,}5$ kg chưa bớt đấy.}}
+\loigiai{Bớt ${{a}}{,}5$ kg ở hai đĩa ta có $x={{b}}-{{a}}{,}5={{b-a-1}}{,}5$ (kg).}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $a=b$ thì $a+5=b+5$}{Nếu $a=b$ thì $a-2=b+2$}{\True Nếu $a+c=b+c$ thì $a=b$}{Nếu $x+\dfrac{1}{2}=3$ thì $x=3+\dfrac{1}{2}$}
+\loigiai{Phải thêm, bớt \textbf{cùng một số} ở hai vế. Từ $x+\dfrac{1}{2}=3$, bớt $\dfrac{1}{2}$ ở hai vế được $x=3-\dfrac{1}{2}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chuyển vế, đổi dấu}
+\muctieu{Chuyển một số hạng sang vế kia và đổi dấu nó.}
+\yccd{Mô tả được thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ.}
+\cherry{Chuyển vế chính là thêm, bớt cùng một số ở hai vế.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x - 1/2 = 1/3; dong2=x = 1/3 + 1/2; mui1=chuyển -1/2, đổi dấu}}
+\trangthai{dong=1}
+\chamhinh{Chạm số hạng cần chuyển!}{1t2}{Chuẩn! Sang vế phải thành $+\dfrac{1}{2}$.}{Số hạng đứng cùng $x$ ấy!}
+\nhac{1t1}{Giữ $x$ lại!}
+\nhac{1p1}{Số này đã ở vế phải rồi!}
+\saukhitra{dong=2; to=1t2:cam,2p2:cam}
+\quytac{Chuyển vế}{Chuyển một số hạng từ vế này sang vế kia của một đẳng thức thì phải đổi dấu số hạng đó: \[x+a=b\Rightarrow x=b-a\] \[x-a=b\Rightarrow x=b+a\]}
+\begin{thu}{$x+\dfrac{2}{5}=1$ thì?}
+\dung{$x=1-\dfrac{2}{5}$}{$+\dfrac{2}{5}$ sang vế phải thành $-\dfrac{2}{5}$.}
+\sai{$x=1+\dfrac{2}{5}$}{Chuyển vế phải đổi dấu!}
+\end{thu}
+\begin{thu}{$\dfrac{2}{5}-x=1$ thì?}
+\dung{$\dfrac{2}{5}-1=x$}{$-x$ sang phải thành $x$; $1$ sang trái thành $-1$.}
+\sai{$x=1-\dfrac{2}{5}$}{Số hạng $-x$ mang dấu trừ đấy!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ b = chon(2, 3, 5, 7)
+%@ a = ngaunhien(1, 5)
+%@ c = ngaunhien(1, 5)
+%@ dieukien: ucln(a, b) == 1 && ucln(c, b) == 1 && a != c
+Theo quy tắc chuyển vế, từ $x-{{ps(a, b)}}={{ps(c, b)}}$ ta suy ra
+\choice{\True $x={{ps(c, b)}}+{{ps(a, b)}}$}{$x={{ps(c, b)}}-{{ps(a, b)}}$ \sai{Chuyển vế thì dấu của số hạng thế nào?}}{$x=-{{ps(c, b)}}+{{ps(a, b)}}$ \sai{Số hạng ở vế phải không chuyển, giữ nguyên dấu.}}{$x=-{{ps(c, b)}}-{{ps(a, b)}}$ \sai{Chỉ đổi dấu số hạng được chuyển.}}
+\loigiai{Chuyển $-{{ps(a, b)}}$ sang vế phải, đổi dấu thành $+{{ps(a, b)}}$, ta được $x={{ps(c, b)}}+{{ps(a, b)}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ d = chon(3, 5, 7)
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ dieukien: ucln(a, d) == 1 && ucln(b, d) == 1 && a != b
+Từ ${{ps(a, d)}}-x={{ps(b, d)}}$, chuyển vế ta được
+\choice{\True $x={{ps(a, d)}}-{{ps(b, d)}}$}{$x={{ps(b, d)}}-{{ps(a, d)}}$ \sai{Số hạng $-x$ mang dấu trừ: chuyển sang vế kia thì sao?}}{$x={{ps(a, d)}}+{{ps(b, d)}}$ \sai{Chuyển ${{ps(b, d)}}$ sang vế kia phải đổi dấu.}}{$x={{ps(-a, d)}}-{{ps(b, d)}}$ \sai{${{ps(a, d)}}$ có bị chuyển vế không?}}
+\loigiai{Chuyển $-x$ sang vế phải và ${{ps(b, d)}}$ sang vế trái, ta được ${{ps(a, d)}}-{{ps(b, d)}}=x$.}
+\end{ex}
+
+\begin{ex}
+%@ m = chon(3, 4, 5, 7)
+%@ a = ngaunhien(1, 6)
+%@ c = ngaunhien(1, 6)
+%@ dieukien: ucln(a, m) == 1 && ucln(c, m) == 1
+Từ ${{ps(a, m)}}+x={{ps(-c, m)}}$, chuyển vế ta được $x={{ps(-c, m)}}\;\square\;{{ps(a, m)}}$. Điền dấu:
+\choice{\True $-$}{$+$ \sai{Chuyển vế thì số hạng ${{ps(a, m)}}$ đổi dấu thế nào?}}
+\loigiai{Chuyển ${{ps(a, m)}}$ sang vế phải, đổi dấu, ta được $x={{ps(-c, m)}}-{{ps(a, m)}}$.}
+\end{ex}
+
+\begin{ex}
+Bước chuyển vế nào sau đây đúng?
+\choice{\True $x-\dfrac{1}{3}=\dfrac{1}{2}$ nên $x=\dfrac{1}{2}+\dfrac{1}{3}$}{$x+2=-5$ nên $x=-5+2$ \sai{Chuyển $+2$ sang vế kia thì thành gì?}}{$3-x=1$ nên $x=1-3$ \sai{Chuyển $-x$ và $1$ thì mỗi số đổi dấu thế nào?}}{$x-0{,}5=2$ nên $x=2-0{,}5$ \sai{Chuyển $-0{,}5$ thì đổi thành gì?}}
+\loigiai{Chuyển $-\dfrac{1}{3}$ sang vế phải thành $+\dfrac{1}{3}$. Các bước kia quên đổi dấu: đúng ra $x=-5-2$; $3-1=x$; $x=2+0{,}5$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $a+b=c$ thì $a=c-b$}{Nếu $a-b=c$ thì $a=c-b$}{\True Nếu $x+\dfrac{1}{4}=-\dfrac{1}{2}$ thì $x=-\dfrac{1}{2}-\dfrac{1}{4}$}{Nếu $-x+3=5$ thì $x=5-3$}
+\loigiai{Từ $a-b=c$ được $a=c+b$. Từ $-x+3=5$ được $3-5=x$, tức $x=-2$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm x bằng quy tắc chuyển vế}
+\muctieu{Tìm $x$ với số thập phân, phân số, số âm.}
+\yccd{Mô tả được thứ tự thực hiện các phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ. Giải quyết được một số vấn đề thực tiễn gắn với các phép tính về số hữu tỉ (ví dụ: các bài toán liên quan đến chuyển động trong Vật lí, trong đo đạc,...).}
+\cherry{Chuyển vế, rồi tính!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=x + 0,25 = -1/2; dong2=x = -1/2 - 0,25; dong3=x = -0,75; mui1=chuyển +0,25, đổi dấu; mui2=tính}}
+\luuy{Tìm xong, thay lại để thử.}
+\begin{thu}{$x-\dfrac{1}{4}=\dfrac{1}{2}$. $x=\;?$}
+\dung{$\dfrac{3}{4}$}{$x=\dfrac{1}{2}+\dfrac{1}{4}$.}
+\sai{$\dfrac{1}{4}$}{Chuyển $-\dfrac{1}{4}$ phải đổi dấu!}
+\end{thu}
+\cherry{Có hệ số trước $x$ thì chuyển vế xong rồi chia.}
+\begin{thu}{$2x+1=-3$. $x=\;?$}
+\dung{$-2$}{$2x=-3-1=-4$, nên $x=-4:2=-2$.}
+\sai{$-1$}{Chuyển $1$ sang vế phải phải đổi dấu!}
+\sai{$-4$}{Đó mới là $2x$. Còn bước chia!}
+\end{thu}
+\cherry{Nhớ hai cây bút không?}
+\begin{thu}{$2$ bút cùng giá và tẩy $5$ nghìn, hết $23$ nghìn. Mỗi bút?}
+\dung{$9$ nghìn}{$2x+5=23$; $2x=23-5=18$; $x=18:2=9$.}
+\sai{$14$ nghìn}{Chuyển $5$ sang vế phải phải đổi dấu!}
+\sai{$18$ nghìn}{Đó là giá $2$ bút. Còn bước chia!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ m = chon(3, 4, 5, 6, 7)
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(1, 5)
+%@ dieukien: ucln(a, m) == 1 && ucln(b, m) == 1 && a != b
+Tìm $x$, biết $x-{{ps(a, m)}}={{ps(b, m)}}$ (viết dạng a/b).
+\shortans{{{ps(a+b, m)}}}
+\saithuong{{{ps(b-a, m)}}}{Chuyển vế thì số hạng đổi dấu thế nào?}
+\loigiai{$x={{ps(b, m)}}+{{ps(a, m)}}={{ps(a+b, m)}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 7)
+%@ b = ngaunhien(1, 7)
+%@ d = chon(3, 5, 7)
+%@ dieukien: ucln(a, d) == 1 && ucln(b, d) == 1 && a != b
+Tìm $x$, biết ${{ps(a, d)}}-x={{ps(b, d)}}$ (viết dạng a/b).
+\shortans{{{ps(a-b, d)}}}
+\saithuong{{{ps(b-a, d)}}}{Số hạng $-x$ mang dấu trừ đấy.}
+\saithuong{{{ps(a+b, d)}}}{Chuyển ${{ps(b, d)}}$ sang vế kia phải đổi dấu.}
+\loigiai{Chuyển $-x$ sang vế phải, ${{ps(b, d)}}$ sang vế trái, ta được $x={{ps(a, d)}}-{{ps(b, d)}}={{ps(a-b, d)}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4, 5)
+%@ x0 = chon(-4, -3, -2, 2, 3, 4)
+%@ b = ngaunhien(1, 9)
+%@ c = a * x0 + b
+Tìm $x$, biết ${{a}}x+{{b}}={{c}}$.
+\shortans{{{x0}}}
+\saithuong{{{c-b}}}{Vế trái vẫn còn hệ số ${{a}}$ của $x$.}
+\saithuong{{{ps(c+b, a)}}}{Chuyển ${{b}}$ sang vế phải phải đổi dấu.}
+\loigiai{${{a}}x={{c}}-{{b}}={{c-b}}$, nên $x={{c-b}}:{{a}}={{x0}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(a + 2, 9)
+Tìm $x$, biết $x+{{a}}{,}5=-{{b}}$.
+\choice{\True $x=-{{a+b}}{,}5$}{$x=-{{b-a-1}}{,}5$ \sai{Chuyển ${{a}}{,}5$ sang vế phải thì dấu thế nào?}}{$x={{a+b}}{,}5$ \sai{Vế phải là số âm; kết quả âm hay dương?}}{$x=-{{a+b}}$ \sai{Còn phần $0{,}5$ nữa đấy.}}
+\loigiai{$x=-{{b}}-{{a}}{,}5=-{{a+b}}{,}5$.}
+\end{ex}
+
+\begin{extf}
+Xét $x+\dfrac{3}{4}=0{,}5$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chuyển vế được $x=0{,}5-\dfrac{3}{4}$}{$x=\dfrac{5}{4}$}{\True $x=-0{,}25$}{$x$ là số dương}
+\loigiai{$x=0{,}5-\dfrac{3}{4}=0{,}5-0{,}75=-0{,}25$, là số âm.}
+\end{extf}
+\end{tram}

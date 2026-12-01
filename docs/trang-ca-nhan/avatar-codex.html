@@ -1,0 +1,97 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cửa hàng avatar mới</title><link rel="stylesheet" href="mau.css">
+<style>
+.hero{border-radius:26px;padding:14px 12px;background:radial-gradient(circle at 35% 35%,#3f78d6 0,#173f6e 75%);display:flex;align-items:center;gap:14px}
+.sizes{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sizes small{font:700 10px system-ui;color:#a9d3d6}
+.pick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.pick button{border:0;padding:2px;border-radius:50%;background:none;cursor:pointer}
+.pick button.on{outline:3px solid #ffd23f}
+.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:12px;padding:8px 11px;font:800 13px system-ui;background:#0004;color:#a9d3d6;cursor:pointer}
+.tabs button.on{background:#ffd23f;color:#1d2b36}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.grp{grid-column:1/-1;font:800 13px system-ui;color:#ffd23f;margin-top:6px}
+.opt{position:relative;border:0;background:#fffaf2;border-radius:16px;padding:6px 3px 5px;cursor:pointer;color:#1d2b36;font:700 11px system-ui;display:flex;flex-direction:column;align-items:center;gap:3px;border-top:4px solid var(--r)}
+.opt.on{outline:3px solid #ffd23f}
+.opt .ic{width:84px;height:62px;display:grid;place-items:center}
+.opt .ic img{max-width:80px;max-height:58px}
+.opt .ic img.sq{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.opt .gia{font:800 10px system-ui;color:var(--r)}
+.opt .dk{font:700 9.5px system-ui;color:#7a5b00;background:#fff1c2;border-radius:8px;padding:1px 5px;line-height:1.25}
+.sw{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid #fff3;cursor:pointer}
+.sw button.on{border-color:#ffd23f;transform:scale(1.12)}
+.lop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;justify-items:center}
+.lop2{display:grid;grid-template-columns:repeat(8,1fr);justify-items:center}
+.wear{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wear span{background:#0004;border-radius:99px;padding:3px 9px;font:700 11px system-ui;color:#fffaf2}
+</style></head><body><div class="wrap">
+<div class="lbl">Cửa hàng avatar mới (ảnh Codex)<small>Chọn bạn · bấm đồ để mặc/cởi · đổi màu ở hàng tròn</small></div>
+<div class="phone">
+ <div class="top"><span class="bk">‹</span><span class="sp">Cửa hàng</span><span class="chip" style="background:#0004">⭐ 2 450</span></div>
+ <div class="scr">
+  <div class="hero">
+   <div id="big"></div>
+   <div class="sizes"><div id="mid"></div><small>96 px</small><div id="sm"></div><small>44 px</small></div>
+  </div>
+  <div class="wear" id="wear"></div>
+
+  <div class="sect">Chọn bạn</div>
+  <div class="pick" id="pick"></div>
+
+  <div class="sect">Đồ <small id="dem"></small></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="opts" id="opts"></div>
+  <div class="sw" id="sw"></div>
+
+  <div class="sect">Cả lớp mặc cùng bộ <small>72 px</small></div>
+  <div class="dk lop" id="lop"></div>
+  <div class="sect">Bảng xếp hạng <small>44 px</small></div>
+  <div class="dk lop2" id="lop2"></div>
+ </div>
+ <div class="nav"><i>🗺️<span>Bản đồ</span></i><i>⚔️<span>Thi đấu</span></i><i>👥<span>Bạn bè</span></i><i class="on">🙂<span>Em</span></i></div>
+</div>
+<div class="note">Mọi món là ảnh Codex vẽ trên cùng một "ma-nơ-canh", tự dời theo mắt/đầu của từng bạn. Món đổi màu: 1 ảnh đỏ → 10 màu bằng bộ lọc. Ô có viền vàng nhạt là món mở bằng <b>thử thách</b> (vẫn bấm thử được). Xem tất cả đồ trên 8 bạn: <a href="avatar-kiem-tra.html">avatar-kiem-tra.html</a>.</div>
+</div>
+<script src="avatar-do.js"></script>
+<script src="avatar-ve.js"></script>
+<script>
+const BG_CSS=[['#cfe3ff','Xanh trời'],['#ffd6de','Hồng phấn'],['#d6f7e6','Bạc hà'],['#fff1c2','Kem bơ'],['linear-gradient(135deg,#ff9a9e,#fecfef)','Bình minh'],['linear-gradient(135deg,#a1c4fd,#c2e9fb)','Bầu trời']];
+const S={av:'a4',tab:'hat',eq:{hat:{k:'hat-len',c:4},glass:{k:'glass-tron',c:0},frame:{k:'frame-tron',c:9}},mau:{hat:4,glass:0,acc:0,frame:9}};
+const TABS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['frame','Khung'],['bg','Nền'],['moi','✨ Mới']];
+const NHOM={'de-thuong':'Dễ thương','dang-gia':'Đáng giá','thu-thach':'Thử thách (không bán, phải đạt)'};
+function tile(d){
+ const k=KEY(d),sl=d.slot,c=doiMau(d)?S.mau[sl]:0,f=loc(d,c),on=S.eq[sl]&&S.eq[sl].k===k;
+ const r=d.gia?RAR[rarOf(d.gia*(c===9?3:c===7?1.25:1))]:RAR[3];
+ const gia=d.dk?`<span class="dk">🔒 ${d.dk}</span>`:`<span class="gia">⭐ ${Math.round(d.gia*(c===9?3:c===7?1.25:1)/10)*10} · ${r.n}</span>`;
+ const img=`<img class="${d.loai==='nen'||d.loai==='khung'?'sq':''}" src="${src(d)}" style="${f?'filter:'+f:''}" alt="">`;
+ return `<button class="opt ${on?'on':''}" style="--r:${r.c}" data-k="${k}"><span class="ic">${img}</span>${d.ten}${gia}</button>`}
+function draw(){
+ big.innerHTML=ava(S.av,160,S.eq);mid.innerHTML=ava(S.av,96,S.eq);sm.innerHTML=ava(S.av,44,S.eq);
+ wear.innerHTML=Object.entries(S.eq).filter(([,e])=>e).map(([s,e])=>{const d=DOK[e.k];return d?`<span>${d.ten}${doiMau(d)?' '+MAU[e.c].toLowerCase():''}</span>`:e.css?'<span>Nền màu</span>':''}).join('');
+ pick.innerHTML=Object.keys(AV).map(k=>`<button data-a="${k}" class="${k===S.av?'on':''}">${ava(k,48)}</button>`).join('');
+ tabs.innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${k===S.tab?'on':''}">${n}</button>`).join('');
+ let h='',list;
+ if(S.tab==='moi'){Object.entries(NHOM).forEach(([g,n])=>{const it=DO.filter(d=>d.nhom===g&&(g!=='thu-thach'||d.moi));h+=`<div class="grp">${n}</div>`+it.map(tile).join('')})}
+ else{list=DO.filter(d=>d.slot===S.tab&&d.nhom!=='de-thuong'&&d.nhom!=='dang-gia'&&!(d.nhom==='thu-thach'&&d.moi));
+  h=`<button class="opt" style="--r:#9fb3b8" data-k=""><span class="ic" style="font-size:26px">✕</span>Không</button>`;
+  if(S.tab==='bg')h+=BG_CSS.map(([c,n])=>`<button class="opt" style="--r:#9fb3b8" data-css="${c}"><span class="ic"><span style="width:58px;height:58px;border-radius:50%;background:${c}"></span></span>${n}<span class="gia">⭐ 100 (SVG cũ)</span></button>`).join('');
+  h+=list.map(tile).join('')+DO.filter(d=>d.slot===S.tab&&d.moi).map(tile).join('')}
+ opts.innerHTML=h;
+ dem.textContent=S.tab==='moi'?DO.filter(d=>d.moi).length+' món mới':DO.filter(d=>d.slot===S.tab).length+' kiểu';
+ const sl=S.tab,cs=COLS_BY[sl]||[];
+ sw.innerHTML=cs.length?'<small class="mute" style="font:700 12px system-ui">Màu</small>'+cs.map(i=>`<button data-c="${i}" title="${MAU[i]}" class="${S.mau[sl]===i?'on':''}" style="background:${MAU_HEX[i]}"></button>`).join(''):'';
+ lop.innerHTML=Object.keys(AV).map(k=>ava(k,72,S.eq)).join('');
+ lop2.innerHTML=Object.keys(AV).map(k=>ava(k,44,S.eq)).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a)S.av=b.dataset.a;
+ else if(b.dataset.t)S.tab=b.dataset.t;
+ else if(b.dataset.css){S.eq.bg={css:b.dataset.css}}
+ else if('k' in b.dataset){const k=b.dataset.k;if(!k){S.eq[S.tab]=null}else{const d=DOK[k],sl=d.slot;
+   S.eq[sl]=S.eq[sl]&&S.eq[sl].k===k?null:{k,c:doiMau(d)?S.mau[sl]:0}}}
+ else if(b.dataset.c){const sl=S.tab;S.mau[sl]=+b.dataset.c;const e=S.eq[sl];if(e&&doiMau(DOK[e.k]))e.c=S.mau[sl]}
+ else return;draw()});
+draw();
+</script></body></html>

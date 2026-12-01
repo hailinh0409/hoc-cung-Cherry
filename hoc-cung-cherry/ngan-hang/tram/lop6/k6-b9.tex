@@ -1,0 +1,275 @@
+% =====================================================================
+% Toán 6 · Bài 9 (KNTT): Dấu hiệu chia hết. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
+% Hình: \hinhmau{tap-hop} thao=chon-so (chọn số chia hết, trạm 1, 2, 4), \hinhmau{tinh-buoc} (cộng các chữ số, trạm 2),
+%       \hinhmau{tia-so} thao=chon từ 0 đến 9 dùng làm bảng chữ số để chọn chữ số còn thiếu (trạm 3).
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b9) khi hợp kỹ năng của trạm.
+% Mã bài: k6-b9 · phan: dai-so
+% =====================================================================
+\chude{Dấu hiệu chia hết}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng dấu hiệu chia hết cho 2 và 5}
+\muctieu{Nhìn chữ số tận cùng để kết luận.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\cherry{Chào \ten! $245$ bạn xếp hàng $2$, nhìn qua, biết vừa đủ không?}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=130,245,318,402,527,739; dung=130,318,402}}
+\lamhinh{Chọn số chia hết cho 2!}{Chuẩn! Tận cùng chẵn.}{Nhìn chữ số tận cùng!}
+\nhac{245}{Tận cùng $5$ là lẻ mà!}
+\nhac{527}{Tận cùng $7$ là lẻ mà!}
+\nhac{739}{Tận cùng $9$ là lẻ mà!}
+\hinhrieng{\hinhmau{tap-hop}{ten=B; thao=chon-so; the=120,235,342,505,618,750; dung=120,235,505,750}}
+\lamhinh{Chọn số chia hết cho 5!}{Chuẩn! Tận cùng 0 hoặc 5.}{Nhìn chữ số tận cùng!}
+\nhac{342}{Tận cùng $2$ đấy!}
+\nhac{618}{Tận cùng $8$ đấy!}
+\quytac{Dấu hiệu}{Các số có chữ số tận cùng là $0;\,2;\,4;\,6;\,8$ thì chia hết cho $2$ và chỉ những số đó mới chia hết cho $2$. \\ Các số có chữ số tận cùng là $0$ hoặc $5$ thì chia hết cho $5$ và chỉ những số đó mới chia hết cho $5$.}
+\begin{thu}{$1\,350$ chia hết cho số nào?}
+\dung{Cả $2$ và $5$}{Tận cùng $0$.}
+\sai{Chỉ $5$}{Tận cùng $0$ cũng là số chẵn mà!}
+\sai{Chỉ $2$}{Tận cùng $0$ thì có chia hết cho $5$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(10, 99)
+%@ b = ngaunhien(10, 99)
+%@ c = ngaunhien(10, 99)
+%@ d = ngaunhien(10, 99)
+%@ e = chon(0, 2, 4, 6, 8)
+%@ u = chon(1, 3)
+%@ v = chon(5, 7)
+Số nào sau đây chia hết cho $2$?
+\choice{\True ${{10*a+e}}$}{${{10*b+u}}$ \sai{Chữ số tận cùng của ${{10*b+u}}$ chẵn hay lẻ?}}{${{10*c+v}}$ \sai{Chữ số tận cùng của ${{10*c+v}}$ chẵn hay lẻ?}}{${{10*d+9}}$ \sai{Chữ số tận cùng của ${{10*d+9}}$ chẵn hay lẻ?}}
+\loigiai{${{10*a+e}}$ có chữ số tận cùng ${{e}}$ là chữ số chẵn nên chia hết cho $2$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(10, 99)
+%@ b = ngaunhien(10, 99)
+%@ c = ngaunhien(10, 99)
+%@ d = ngaunhien(10, 99)
+%@ e = chon(0, 5)
+%@ u = chon(1, 2)
+%@ v = chon(3, 4)
+%@ w = chon(6, 8)
+Số nào sau đây chia hết cho $5$?
+\choice{${{10*b+u}}$ \sai{Chữ số tận cùng của ${{10*b+u}}$ là mấy?}}{\True ${{10*a+e}}$}{${{10*c+v}}$ \sai{Chữ số tận cùng của ${{10*c+v}}$ là mấy?}}{${{10*d+w}}$ \sai{Chữ số tận cùng của ${{10*d+w}}$ là mấy?}}
+\loigiai{${{10*a+e}}$ có chữ số tận cùng là ${{e}}$ nên chia hết cho $5$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(10, 99)
+%@ b = ngaunhien(10, 99)
+%@ c = ngaunhien(10, 99)
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True ${{10*a}}\,\vdots\,2$}{\True ${{10*a}}\,\vdots\,5$}{${{10*b+5}}\,\vdots\,2$}{${{10*c+4}}\,\vdots\,5$}
+\loigiai{${{10*a}}$ tận cùng $0$ nên chia hết cho cả $2$ và $5$. ${{10*b+5}}$ tận cùng $5$ là số lẻ. ${{10*c+4}}$ tận cùng $4$, không phải $0$ hay $5$.}
+\end{extf}
+
+\begin{ex}
+Dùng cả ba chữ số $0;\,4;\,5$, viết số lớn nhất có ba chữ số khác nhau chia hết cho $5$.
+\choice{$450$ \sai{Còn số nào lớn hơn mà tận cùng $0$ hoặc $5$ không?}}{$405$ \sai{Còn số nào lớn hơn mà tận cùng $0$ hoặc $5$ không?}}{\True $540$}{$504$ \sai{$504$ tận cùng là mấy?}}
+\loigiai{Tận cùng là $0$ hoặc $5$ thì có $540;\,450;\,405$. Lớn nhất là $540$.}
+\end{ex}
+
+\begin{ex}
+Số chia hết cho cả $2$ và $5$ có chữ số tận cùng là
+\choice{\True $0$}{$5$ \sai{Số tận cùng $5$ là số chẵn hay lẻ?}}{$0$ hoặc $5$ \sai{Tận cùng $5$ thì có chia hết cho $2$ không?}}{$2$ \sai{Tận cùng $2$ thì có chia hết cho $5$ không?}}
+\loigiai{Chia hết cho $5$ thì tận cùng $0$ hoặc $5$; chia hết cho $2$ thì tận cùng chẵn. Cả hai thì tận cùng $0$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng dấu hiệu chia hết cho 9 và 3}
+\muctieu{Tính tổng các chữ số để kết luận.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=1+7+2+8}}
+\lamhinh{Cộng các chữ số của $1\,728$!}{Chuẩn! Tổng 18 chia hết cho 9.}{Cộng từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\quytac{Dấu hiệu}{Các số có tổng các chữ số chia hết cho $9$ thì chia hết cho $9$ và chỉ những số đó mới chia hết cho $9$. \\ Các số có tổng các chữ số chia hết cho $3$ thì chia hết cho $3$ và chỉ những số đó mới chia hết cho $3$.}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=111,124,201,315,412,522; dung=111,201,315,522}}
+\lamhinh{Chọn số chia hết cho 3!}{Chuẩn!}{Cộng các chữ số xem!}
+\nhac{124}{$1+2+4$ là mấy?}
+\nhac{412}{$4+1+2$ là mấy?}
+\luuy{Số chia hết cho $9$ thì chia hết cho $3$. \\ Ngược lại chưa chắc, chẳng hạn $12$ chia hết cho $3$ nhưng không chia hết cho $9$.}
+\begin{thu}{$2\,034$ chia hết cho $9$?}
+\dung{Có}{$2+0+3+4=9$.}
+\sai{Không}{Cộng các chữ số xem!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = (9 - (a+b) % 9) % 9
+%@ n = 100*a + 10*b + c
+Số nào sau đây chia hết cho $9$?
+\choice{${{n+3}}$ \sai{Tổng các chữ số của ${{n+3}}$ có chia hết cho $9$ không?}}{\True ${{n}}$}{${{n+6}}$ \sai{Tổng các chữ số của ${{n+6}}$ có chia hết cho $9$ không?}}{${{n+1}}$ \sai{Tổng các chữ số của ${{n+1}}$ có chia hết cho $9$ không?}}
+\loigiai{${{n}}$ có tổng các chữ số ${{a}}+{{b}}+{{c}}={{a+b+c}}$ chia hết cho $9$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ n = 3*ngaunhien(34, 330)
+Số nào sau đây chia hết cho $3$?
+\choice{${{n+1}}$ \sai{Tổng các chữ số của ${{n+1}}$ có chia hết cho $3$ không?}}{${{n+2}}$ \sai{Tổng các chữ số của ${{n+2}}$ có chia hết cho $3$ không?}}{${{n+4}}$ \sai{Tổng các chữ số của ${{n+4}}$ có chia hết cho $3$ không?}}{\True ${{n}}$}
+\loigiai{Tổng các chữ số của ${{n}}$ chia hết cho $3$ nên ${{n}}\,\vdots\,3$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = (9 - (a+b) % 9) % 9
+%@ n = 100*a + 10*b + c
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True ${{n}}\,\vdots\,9$}{\True ${{n}}\,\vdots\,3$}{${{n+3}}\,\vdots\,9$}{\True ${{n+3}}\,\vdots\,3$}
+\loigiai{${{n}}$ có tổng các chữ số chia hết cho $9$ nên chia hết cho cả $9$ và $3$. ${{n+3}}$ là tổng ${{n}}+3$, trong đó $3\,\not\vdots\,9$ nên ${{n+3}}\,\not\vdots\,9$; còn $3\,\vdots\,3$ nên ${{n+3}}\,\vdots\,3$.}
+\end{extf}
+
+\begin{ex}
+Số nào sau đây chia hết cho $3$ nhưng không chia hết cho $9$?
+\choice{\True $123$}{$108$ \sai{Tổng các chữ số của $108$ là bao nhiêu?}}{$125$ \sai{Tổng các chữ số của $125$ có chia hết cho $3$ không?}}{$207$ \sai{Tổng các chữ số của $207$ là bao nhiêu?}}
+\loigiai{$1+2+3=6$ chia hết cho $3$, không chia hết cho $9$. $108$ và $207$ có tổng các chữ số là $9$.}
+\end{ex}
+
+\begin{extf}
+Bạn An nói: "Số chia hết cho $3$ thì chia hết cho $9$." Mỗi khẳng định sau đúng hay sai?
+\choiceTF{An nói đúng}{\True $12$ chia hết cho $3$ nhưng không chia hết cho $9$}{\True Số chia hết cho $9$ thì chia hết cho $3$}{Số có chữ số tận cùng là $3$ thì chia hết cho $3$}
+\loigiai{$12$ là phản ví dụ. Dấu hiệu chia hết cho $3$ dựa vào tổng các chữ số, không dựa vào chữ số tận cùng, chẳng hạn $13\,\not\vdots\,3$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Điền chữ số để chia hết}
+\muctieu{Tìm chữ số còn thiếu để số chia hết cho $2$, $3$, $5$, $9$.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=9; thao=chon; dung=2,5,8}}
+\lamhinh{Chạm mọi chữ số $*$ để $\overline{2{*}5}\,\vdots\,3$!}{Chuẩn! $*$ là 2, 5 hoặc 8.}{Tổng $7+*$ chia hết cho 3.}
+\nhac{1}{$2+1+5=8$ đấy!}
+\nhac{3}{$2+3+5=10$ đấy!}
+\nhac{4}{$2+4+5=11$ đấy!}
+\nhac{6}{$2+6+5=13$ đấy!}
+\nhac{7}{$2+7+5=14$ đấy!}
+\quytac{Cách tìm}{Để $\overline{2{*}5}\,\vdots\,3$ thì tổng $7+*$ phải chia hết cho $3$. \\ Thử $*$ từ $0$ đến $9$.}
+\luuy{Số chia hết cho cả $2$ và $5$ thì có chữ số tận cùng là $0$.}
+\cherry{Nhiều dấu hiệu: chọn chữ số tận cùng trước, rồi xét tổng.}
+\begin{thu}{$\overline{6{*}5}\,\vdots\,9$. Chữ số $*$ là?}
+\dung{$7$}{$6+7+5=18$.}
+\sai{$1$}{$6+1+5=12$ có chia hết cho $9$ không?}
+\sai{$4$}{$6+4+5=15$ có chia hết cho $9$ không?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ dieukien: (a+b) % 9 != 0 && (a+b) % 9 <= 6
+%@ s = 9 - (a+b) % 9
+%@ t = (3 - (a+b) % 3) % 3
+Tìm chữ số $*$ để số $\overline{{{a}}{*}{{b}}}$ chia hết cho $9$.
+\shortans{{{s}}}
+\saithuong{{{t}}}{Số này chia hết cho $3$, còn cho $9$ thì sao?}
+\loigiai{Tổng các chữ số ${{a+b}}+*$ phải chia hết cho $9$, nên $*={{s}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+Số $\overline{{{a}}{{b}}{*}}$ chia hết cho cả $2$ và $5$. Chữ số $*$ là
+\choice{\True $*=0$}{$*=5$ \sai{Số tận cùng $5$ có chia hết cho $2$ không?}}{$*=2$ \sai{Số tận cùng $2$ có chia hết cho $5$ không?}}{$*\in\{0;\,5\}$ \sai{Cần chia hết cho cả $2$ nữa.}}
+\loigiai{Chia hết cho $2$ và $5$ thì tận cùng là $0$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ s = (3 - (a+b) % 3) % 3
+Tìm chữ số $*$ nhỏ nhất để số $\overline{{{a}}{*}{{b}}}$ chia hết cho $3$.
+\shortans{{{s}}}
+\saithuong{{{s+3}}}{Còn chữ số nào nhỏ hơn mà vẫn được không?}
+\loigiai{Tổng các chữ số ${{a+b}}+*$ phải chia hết cho $3$. Chữ số nhỏ nhất thỏa mãn là ${{s}}$.}
+\end{exfb}
+
+\begin{exfb}
+Có bao nhiêu số dạng $\overline{4a5b}$ chia hết cho cả $2;\,3;\,5$ và $9$?
+\shortans{2}
+\saithuong{1}{Thử hết các chữ số $a$ từ $0$ đến $9$ chưa?}
+\saithuong{10}{Chia hết cho $9$ thì chữ số $a$ còn tự do không?}
+\loigiai{Chia hết cho $2$ và $5$ nên $b=0$. Tổng $4+a+5=9+a$ chia hết cho $9$ nên $a\in\{0;\,9\}$, ta được các số $4\,050$ và $4\,950$ (chia hết cho $9$ thì cũng chia hết cho $3$).}
+\end{exfb}
+
+\begin{exfb}
+Tìm số $\overline{2a3b}$ chia hết cho cả $2;\,5$ và $9$.
+\shortans{2430}
+\saithuong{2435}{Số tận cùng $5$ có chia hết cho $2$ không?}
+\loigiai{Chia hết cho $2$ và $5$ nên $b=0$. Tổng $2+a+3=5+a$ chia hết cho $9$ nên $a=4$. Số cần tìm là $2\,430$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán chia đều}
+\muctieu{Dùng dấu hiệu chia hết để kiểm tra chia đều trong thực tiễn.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
+\cherry{Chia đều cho $9$ bạn, không thừa!}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=104,108,113,117,126,131,135; dung=108,117,126,135}}
+\lamhinh{Chọn số kẹo chia đều được!}{Chuẩn! Tổng chữ số chia hết cho 9.}{Cộng các chữ số xem!}
+\nhac{104}{$1+0+4$ là mấy?}
+\nhac{113}{$1+1+3$ là mấy?}
+\nhac{131}{$1+3+1$ là mấy?}
+\vidu{$108$ quyển vở chia đều cho $9$ lớp được không?}{$1+0+8=9$ nên $108\,\vdots\,9$, vậy chia đều được.}
+\luuy{Chia đều cho $n$ người, không thừa: số đồ vật chia hết cho $n$.}
+\begin{thu}{$75$ bạn xếp thành các hàng $2$ người, có vừa đủ không?}
+\dung{Không}{$75$ là số lẻ.}
+\sai{Vừa đủ}{Tận cùng $5$ thì có chia hết cho $2$ không?}
+\end{thu}
+\cherry{Nhớ $245$ bạn xếp hàng không?}
+\begin{thu}{$245$ bạn xếp hàng $5$, hoặc hàng $9$. Cách nào vừa đủ?}
+\dung{Chỉ hàng $5$}{Tận cùng $5$ nên $245\,\vdots\,5$; $2+4+5=11$ nên $245\,\not\vdots\,9$.}
+\sai{Cả hai}{$2+4+5$ có chia hết cho $9$ không?}
+\sai{Chỉ hàng $9$}{Tổng các chữ số là $2+4+5=11$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(10, 30)
+Một hộp có số bút lớn hơn ${{10*a}}$ và nhỏ hơn ${{10*a+10}}$. Chia đều số bút cho $5$ bạn thì vừa hết. Hộp có bao nhiêu chiếc bút?
+\choice{${{10*a+2}}$ \sai{${{10*a+2}}$ tận cùng là mấy?}}{${{10*a+4}}$ \sai{${{10*a+4}}$ tận cùng là mấy?}}{\True ${{10*a+5}}$}{${{10*a+8}}$ \sai{${{10*a+8}}$ tận cùng là mấy?}}
+\loigiai{Số bút chia hết cho $5$ nên tận cùng là $0$ hoặc $5$. Trong khoảng đã cho chỉ có ${{10*a+5}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ k = ngaunhien(12, 40)
+%@ m = 9*k
+Cô chia đều một hộp bút cho $9$ bạn thì vừa hết. Biết số bút lớn hơn ${{m-5}}$ và nhỏ hơn ${{m+5}}$. Hộp có bao nhiêu chiếc bút?
+\choice{${{m-3}}$ \sai{Tổng các chữ số của ${{m-3}}$ có chia hết cho $9$ không?}}{${{m+1}}$ \sai{Tổng các chữ số của ${{m+1}}$ có chia hết cho $9$ không?}}{\True ${{m}}$}{${{m+3}}$ \sai{Tổng các chữ số của ${{m+3}}$ có chia hết cho $9$ không?}}
+\loigiai{Số bút chia hết cho $9$. Trong khoảng đã cho chỉ có ${{m}}$ có tổng các chữ số chia hết cho $9$.}
+\end{ex}
+
+\begin{extf}
+%@ k = ngaunhien(10, 60)
+%@ dieukien: k % 3 != 0 && k % 5 != 0
+Có ${{6*k}}$ quả cam. Chia đều số cam vào các túi, không thừa quả nào. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Chia được vào $2$ túi}{\True Chia được vào $3$ túi}{Chia được vào $5$ túi}{Chia được vào $9$ túi}
+\loigiai{${{6*k}}$ là số chẵn, có tổng các chữ số chia hết cho $3$ nhưng không chia hết cho $9$, và không tận cùng bằng $0$ hay $5$.}
+\end{extf}
+
+\begin{ex}
+Có $234$ quyển sách xếp đều vào các ngăn, không thừa quyển nào. Số ngăn nào sau đây không thể?
+\choice{$2$ ngăn \sai{$234$ là số chẵn hay lẻ?}}{$3$ ngăn \sai{Tổng các chữ số của $234$ là bao nhiêu?}}{$9$ ngăn \sai{Tổng các chữ số của $234$ có chia hết cho $9$ không?}}{\True $5$ ngăn}
+\loigiai{$234$ chẵn, tổng các chữ số là $9$ nên chia hết cho $2;\,3;\,9$. Tận cùng $4$ nên không chia hết cho $5$.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(100, 999)
+%@ dieukien: n % 9 != 0
+%@ r = n % 9
+Có ${{n}}$ cái kẹo. Cần thêm ít nhất bao nhiêu cái kẹo để chia đều cho $9$ bạn, không thừa?
+\shortans{{{9-r}}}
+\saithuong{{{r}}}{Đó là số kẹo bị thừa. Cần thêm bao nhiêu nữa?}
+\loigiai{${{n}}$ chia $9$ dư ${{r}}$ (xem tổng các chữ số). Cần thêm $9-{{r}}={{9-r}}$ cái để được ${{n+9-r}}$ chia hết cho $9$.}
+\end{exfb}
+\end{tram}

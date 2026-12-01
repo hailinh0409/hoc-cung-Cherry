@@ -1,0 +1,265 @@
+% =====================================================================
+% Toán 7 · Bài 3 (KNTT): Lũy thừa với số mũ tự nhiên của một số hữu tỉ. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
+% Hình: hình mẫu lũy thừa \hinhmau{luy-thua} (bung, nhan, chia, gop), thao tác \lamhinh.
+% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
+% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b3), thêm lời nhắc không lộ đáp án.
+% Mã bài: k7-b3 · phan: dai-so
+% =====================================================================
+\chude{Lũy thừa với số mũ tự nhiên của một số hữu tỉ}
+
+\begin{lythuyet}
+\dinhnghia{Lũy thừa}{Lũy thừa bậc $n$ của $x$ là tích của $n$ thừa số $x$, tức là $x^n=x\cdot x\cdots x$ ($n\in\mathbb{N}$, $n>1$). Quy ước $x^1=x$; $x^0=1$ với $x\ne 0$.}
+\quytac{Lũy thừa của một thương}{$\left(\dfrac{a}{b}\right)^n=\dfrac{a^n}{b^n}$ (với $b\ne 0$). Cơ số âm: số mũ chẵn cho kết quả dương, số mũ lẻ cho kết quả âm.}
+\quytac{Tích và thương của hai lũy thừa cùng cơ số}{$x^m\cdot x^n=x^{m+n}$; $x^m:x^n=x^{m-n}$ (với $x\ne 0$, $m\ge n$).}
+\quytac{Lũy thừa của lũy thừa}{$\left(x^m\right)^n=x^{m\cdot n}$.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính lũy thừa của số hữu tỉ}
+\muctieu{Tính lũy thừa, chú ý dấu khi cơ số âm.}
+\yccd{Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ và một số tính chất của phép tính đó (tích và thương của hai lũy thừa cùng cơ số, lũy thừa của lũy thừa).}
+\cherry{Chào \ten! Bóng thả từ $1$ m; mỗi lần nảy cao $\dfrac{1}{2}$ lần trước.}
+\hinhrieng{\hinhmau{luy-thua}{co=1/2; mu=3}}
+\lamhinh{Lần nảy thứ $3$ cao mấy mét? Chạm để bung!}{Cao $\left(\dfrac{1}{2}\right)^3=\dfrac{1}{8}$ m.}{Chạm vào lũy thừa.}
+\dinhnghia{Lũy thừa}{Lũy thừa bậc $n$ của $x$ ($n\in\mathbb{N}$, $n>1$) là tích của $n$ thừa số $x$, tức là $x^n=x\cdot x\cdots x$ ($n$ thừa số). \\ Quy ước $x^1=x$; $x^0=1$ ($x\ne 0$). \\ Lũy thừa của một thương ($b\ne 0$): \[\left(\dfrac{a}{b}\right)^n=\dfrac{a^n}{b^n}\]}
+\vidu{Tính $\left(-\dfrac{2}{3}\right)^3$.}{$\dfrac{(-2)^3}{3^3}$ \\ $-\dfrac{8}{27}$}
+\luuy{Lũy thừa của một số âm: \\ số mũ chẵn thì dương; số mũ lẻ thì âm.}
+\begin{thu}{$\left(-\dfrac{1}{2}\right)^2=\;?$}
+\dung{$\dfrac{1}{4}$}{Mũ chẵn: kết quả dương.}
+\sai{$-\dfrac{1}{4}$}{Mũ chẵn thì kết quả dương!}
+\sai{$-1$}{Lũy thừa là nhân lặp, không nhân với số mũ!}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(2, 3, 5)
+%@ b = chon(2, 3, 4, 5, 7)
+%@ dieukien: ucln(a, b) == 1
+Tính $\left(-\dfrac{{{a}}}{{{b}}}\right)^2$ (viết dạng a/b).
+\shortans{{{ps(a*a, b*b)}}}
+\saithuong{{{ps(-a*a, b*b)}}}{Mũ chẵn: kết quả âm hay dương?}
+\saithuong{{{ps(-2*a, b)}}}{Lũy thừa là nhân lặp, không nhân với số mũ.}
+\loigiai{$\left(-\dfrac{{{a}}}{{{b}}}\right)^2=\dfrac{(-{{a}})^2}{{{b}}^2}={{ps(a*a, b*b)}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(1, 2, 3)
+%@ b = chon(2, 4, 5, 7)
+%@ dieukien: ucln(a, b) == 1
+Tính $\left(-\dfrac{{{a}}}{{{b}}}\right)^3$.
+\choice{\True $-\dfrac{{{a^3}}}{{{b^3}}}$}{$\dfrac{{{a^3}}}{{{b^3}}}$ \sai{Mũ lẻ: kết quả âm hay dương?}}{$-\dfrac{{{3*a}}}{{{b}}}$ \sai{Lũy thừa là nhân lặp, không nhân với số mũ.}}{$-\dfrac{{{a^3}}}{{{b}}}$ \sai{Mẫu cũng phải lũy thừa.}}
+\loigiai{$\left(-\dfrac{{{a}}}{{{b}}}\right)^3=\dfrac{(-{{a}})^3}{{{b}}^3}=-\dfrac{{{a^3}}}{{{b^3}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ d = ngaunhien(2, 9)
+Tính $(-0{,}{{d}})^2$.
+\shortans{{{(d/10)^2}}}
+\saithuong{{{-(d/10)^2}}}{Mũ chẵn: kết quả âm hay dương?}
+\saithuong{{{d*d/10}}}{Đếm lại: tích có mấy chữ số sau dấu phẩy?}
+\loigiai{$(-0{,}{{d}})^2=0{,}{{d}}\cdot 0{,}{{d}}={{(d/10)^2}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = chon(2, 4, 6)
+%@ n = chon(3, 5, 7)
+Số nào sau đây là số âm?
+\choice{\True $\left(-\dfrac{2}{3}\right)^{{{n}}}$}{$\left(-\dfrac{1}{2}\right)^{{{m}}}$ \sai{Số mũ chẵn hay lẻ?}}{$\left(-\dfrac{3}{4}\right)^0$ \sai{Số khác $0$ mũ $0$ bằng mấy?}}{$\left(\dfrac{1}{5}\right)^{{{n}}}$ \sai{Cơ số dương thì lũy thừa có âm được không?}}
+\loigiai{Cơ số âm, số mũ ${{n}}$ lẻ nên $\left(-\dfrac{2}{3}\right)^{{{n}}}<0$.}
+\end{ex}
+
+\begin{extf}
+Với số hữu tỉ $x\ne 0$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $x^0=1$}{$x^1=0$}{\True $\left(-\dfrac{1}{3}\right)^2=\dfrac{1}{9}$}{$\left(-\dfrac{1}{2}\right)^3=\dfrac{1}{8}$}
+\loigiai{Quy ước $x^0=1$, $x^1=x$. Mũ chẵn cho số dương, ra $\dfrac{1}{9}$; mũ lẻ cho số âm, ra $\left(-\dfrac{1}{2}\right)^3=-\dfrac{1}{8}$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhân, chia hai lũy thừa cùng cơ số}
+\muctieu{Giữ cơ số; nhân thì cộng, chia thì trừ số mũ.}
+\yccd{Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ và một số tính chất của phép tính đó (tích và thương của hai lũy thừa cùng cơ số, lũy thừa của lũy thừa).}
+\hinhrieng{\hinhmau{luy-thua}{co=2/5; mu=3,4; thao=nhan}}
+\lamhinh{Gộp lại!}{Giữ cơ số, cộng số mũ!}{Đếm hết thừa số.}
+\nhac{12}{Đếm thừa số, đừng nhân!}
+\nhac{1}{Nhân thì cộng số mũ!}
+\hinhrieng{\hinhmau{luy-thua}{co=-0,5; mu=6,2; thao=chia}}
+\lamhinh{Chia đi!}{Giữ cơ số, trừ số mũ!}{Gạch từng cặp giống nhau.}
+\nhac{3}{Trừ số mũ, đừng chia!}
+\nhac{8}{Chia thì trừ số mũ!}
+\quytac{Cùng cơ số}{Với $m,n\in\mathbb{N}$, giữ nguyên cơ số; nhân thì cộng số mũ, chia thì trừ số mũ: \[x^m\cdot x^n=x^{m+n}\] \[x^m:x^n=x^{m-n}\;(x\ne 0,\ m\ge n)\]}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 6)
+%@ n = ngaunhien(2, 6)
+%@ dieukien: m != n
+Viết $\left(-\dfrac{2}{3}\right)^{{{m}}}\cdot\left(-\dfrac{2}{3}\right)^{{{n}}}$ dưới dạng một lũy thừa.
+\choice{\True $\left(-\dfrac{2}{3}\right)^{{{m+n}}}$}{$\left(-\dfrac{2}{3}\right)^{{{m*n}}}$ \sai{Nhân cùng cơ số: cộng hay nhân số mũ?}}{$\left(\dfrac{4}{9}\right)^{{{m+n}}}$ \sai{Giữ nguyên cơ số nhé.}}{$\left(\dfrac{4}{9}\right)^{{{m*n}}}$ \sai{Giữ nguyên cơ số, rồi xem lại số mũ.}}
+\loigiai{Giữ cơ số, cộng số mũ thì được $\left(-\dfrac{2}{3}\right)^{{{m}}+{{n}}}=\left(-\dfrac{2}{3}\right)^{{{m+n}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(6, 9)
+%@ n = ngaunhien(2, 4)
+Viết $(-0{,}5)^{{{m}}}:(-0{,}5)^{{{n}}}$ dưới dạng một lũy thừa.
+\choice{\True $(-0{,}5)^{{{m-n}}}$}{$(-0{,}5)^{{{m+n}}}$ \sai{Chia cùng cơ số: cộng hay trừ số mũ?}}{$(-0{,}5)^{{{m*n}}}$ \sai{Chia cùng cơ số: số mũ thay đổi thế nào?}}{$1^{{{m-n}}}$ \sai{Chia hai lũy thừa thì giữ nguyên cơ số.}}
+\loigiai{Giữ cơ số, trừ số mũ thì được $(-0{,}5)^{{{m}}-{{n}}}=(-0{,}5)^{{{m-n}}}$.}
+\end{ex}
+
+\begin{ex}
+%@ m = ngaunhien(4, 8)
+%@ n = ngaunhien(2, 5)
+%@ k = ngaunhien(2, 4)
+%@ dieukien: m + n > k && k != n && m + n + k != m*n - k && m - n + k != m*n - k
+Viết $\left(\dfrac{3}{5}\right)^{{{m}}}\cdot\left(\dfrac{3}{5}\right)^{{{n}}}:\left(\dfrac{3}{5}\right)^{{{k}}}$ dưới dạng một lũy thừa của $\dfrac{3}{5}$.
+\choice{\True $\left(\dfrac{3}{5}\right)^{{{m+n-k}}}$}{$\left(\dfrac{3}{5}\right)^{{{m+n+k}}}$ \sai{Phép chia ở cuối: cộng hay trừ số mũ?}}{$\left(\dfrac{3}{5}\right)^{{{m-n+k}}}$ \sai{Làm từ trái sang phải: nhân trước, chia sau.}}{$\left(\dfrac{3}{5}\right)^{{{m*n-k}}}$ \sai{Nhân cùng cơ số: cộng hay nhân số mũ?}}
+\loigiai{Tính từ trái sang phải ta được $\left(\dfrac{3}{5}\right)^{{{m+n}}}:\left(\dfrac{3}{5}\right)^{{{k}}}=\left(\dfrac{3}{5}\right)^{{{m+n-k}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 5)
+%@ m = ngaunhien(2, 4)
+%@ dieukien: k != m && m*k != m + k
+Tìm số tự nhiên $n$, biết $\left(\dfrac{2}{3}\right)^n:\left(\dfrac{2}{3}\right)^{{{m}}}=\left(\dfrac{2}{3}\right)^{{{k}}}$.
+\shortans{{{m+k}}}
+\saithuong{{{abs(k-m)}}}{Số bị chia bằng thương nhân với số chia.}
+\saithuong{{{m*k}}}{Nhân cùng cơ số: cộng hay nhân số mũ?}
+\loigiai{$\left(\dfrac{2}{3}\right)^n=\left(\dfrac{2}{3}\right)^{{{k}}}\cdot\left(\dfrac{2}{3}\right)^{{{m}}}=\left(\dfrac{2}{3}\right)^{{{m+k}}}$, nên $n={{m+k}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $x^5\cdot x^3=x^8$}{$\left(\dfrac{1}{3}\right)^6:\left(\dfrac{1}{3}\right)^2=\left(\dfrac{1}{3}\right)^3$}{\True $\left(\dfrac{3}{2}\right)^5:\left(\dfrac{3}{2}\right)^5=1$}{$2^3\cdot 3^2=6^5$}
+\loigiai{$\left(\dfrac{1}{3}\right)^{6-2}=\left(\dfrac{1}{3}\right)^4$. $\left(\dfrac{3}{2}\right)^0=1$. $2^3\cdot 3^2=72$, khác cơ số nên không cộng số mũ được.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính lũy thừa của lũy thừa}
+\muctieu{Viết $\left(x^m\right)^n$ thành $x^{m\cdot n}$.}
+\yccd{Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ và một số tính chất của phép tính đó (tích và thương của hai lũy thừa cùng cơ số, lũy thừa của lũy thừa).}
+\hinhrieng{\hinhmau{luy-thua}{co=x; mu=6; thao=gop; chon=5,6,8}}
+\lamhinh{Gộp $\left(x^2\right)^3$ thành một lũy thừa!}{$2\cdot 3=6$ thừa số $x$.}{Mỗi $x^2$ có 2 thừa số.}
+\nhac{5}{Đếm lại thừa số!}
+\nhac{8}{Đếm lại thừa số!}
+\quytac{Lũy thừa của lũy thừa}{Với $m,n\in\mathbb{N}$, giữ nguyên cơ số và nhân hai số mũ: \[\left(x^m\right)^n=x^{m\cdot n}\]}
+\vidu{Viết $\left[\left(-\dfrac{1}{2}\right)^2\right]^3$ thành một lũy thừa.}{$\left(-\dfrac{1}{2}\right)^{2\cdot 3}$ \\ $\left(-\dfrac{1}{2}\right)^6$}
+\begin{thu}{$\left[(0{,}3)^2\right]^4=\;?$}
+\dung{$(0{,}3)^8$}{Nhân hai số mũ $2\cdot 4$.}
+\sai{$(0{,}3)^6$}{Lũy thừa của lũy thừa: nhân số mũ!}
+\end{thu}
+\cherry{$\dfrac14=\left(\dfrac12\right)^2$ nên $\left(\dfrac14\right)^k=\left(\dfrac12\right)^{2k}$.}
+\luuy{Với $0<a<b$ và số tự nhiên $n\ge 1$ thì $a^n<b^n$. \\ Chẳng hạn $2<3$ nên $2^5<3^5$.}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(2, 4)
+%@ dieukien: m != n
+Viết $\left[\left(\dfrac{1}{2}\right)^{{{m}}}\right]^{{{n}}}$ dưới dạng một lũy thừa của $\dfrac{1}{2}$.
+\choice{\True $\left(\dfrac{1}{2}\right)^{{{m*n}}}$}{$\left(\dfrac{1}{2}\right)^{{{m+n}}}$ \sai{Lũy thừa của lũy thừa: cộng hay nhân số mũ?}}{$\left(\dfrac{1}{2}\right)^{{{m^n}}}$ \sai{Số mũ mới là tích hay lũy thừa?}}{$\left(\dfrac{1}{2}\right)^{{{abs(m-n)}}}$ \sai{Có phép chia nào đâu mà trừ số mũ?}}
+\loigiai{Giữ cơ số, nhân số mũ thì được $\left(\dfrac{1}{2}\right)^{{{m}}\cdot{{n}}}=\left(\dfrac{1}{2}\right)^{{{m*n}}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ d = ngaunhien(1, 9)
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(2, 5)
+%@ dieukien: m*n != m + n
+Điền số thích hợp vào ô vuông trong $\left[(-0{,}{{d}})^{{{m}}}\right]^{{{n}}}=(-0{,}{{d}})^{\square}$
+\shortans{{{m*n}}}
+\saithuong{{{m+n}}}{Lũy thừa của lũy thừa: cộng hay nhân số mũ?}
+\loigiai{$\left[(-0{,}{{d}})^{{{m}}}\right]^{{{n}}}=(-0{,}{{d}})^{{{m}}\cdot{{n}}}=(-0{,}{{d}})^{{{m*n}}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(3, 6)
+Viết $\left(\dfrac{1}{4}\right)^{{{k}}}$ dưới dạng lũy thừa của $\dfrac{1}{2}$.
+\choice{\True $\left(\dfrac{1}{2}\right)^{{{2*k}}}$}{$\left(\dfrac{1}{2}\right)^{{{k+2}}}$ \sai{$\dfrac{1}{4}$ là lũy thừa bậc mấy của $\dfrac{1}{2}$? Rồi cộng hay nhân số mũ?}}{$\left(\dfrac{1}{2}\right)^{{{k}}}$ \sai{Cơ số đổi từ $\dfrac{1}{4}$ sang $\dfrac{1}{2}$, số mũ giữ nguyên được không?}}{$\left(\dfrac{1}{2}\right)^{{{k*k}}}$ \sai{Viết $\dfrac{1}{4}$ thành lũy thừa của $\dfrac{1}{2}$ trước.}}
+\loigiai{$\left(\dfrac{1}{4}\right)^{{{k}}}=\left[\left(\dfrac{1}{2}\right)^2\right]^{{{k}}}=\left(\dfrac{1}{2}\right)^{{{2*k}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 4)
+%@ m = ngaunhien(1, 3)
+Tìm số tự nhiên $n$, biết $\left(\dfrac{1}{2}\right)^n=\left(\dfrac{1}{4}\right)^{{{k}}}\cdot\left(\dfrac{1}{8}\right)^{{{m}}}$.
+\shortans{{{2*k+3*m}}}
+\saithuong{{{k+m}}}{Viết $\dfrac{1}{4}$ và $\dfrac{1}{8}$ thành lũy thừa của $\dfrac{1}{2}$ trước.}
+\saithuong{{{6*k*m}}}{Nhân hai lũy thừa cùng cơ số: cộng hay nhân số mũ?}
+\loigiai{$\left(\dfrac{1}{4}\right)^{{{k}}}=\left(\dfrac{1}{2}\right)^{{{2*k}}}$, $\left(\dfrac{1}{8}\right)^{{{m}}}=\left(\dfrac{1}{2}\right)^{{{3*m}}}$. Tích bằng $\left(\dfrac{1}{2}\right)^{{{2*k+3*m}}}$, nên $n={{2*k+3*m}}$.}
+\end{exfb}
+
+\begin{extf}
+Cho $A=2^{30}$ và $B=3^{20}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A=8^{10}$}{$B=6^{10}$}{\True $A<B$}{$A^2>B^2$}
+\loigiai{$A=\left(2^3\right)^{10}=8^{10}$; $B=\left(3^2\right)^{10}=9^{10}$. Vì $8<9$ nên $A<B$, do đó $A^2<B^2$.}
+\end{extf}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rút gọn biểu thức có lũy thừa}
+\muctieu{Đưa về cùng cơ số rồi dùng các quy tắc lũy thừa.}
+\yccd{Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ và một số tính chất của phép tính đó (tích và thương của hai lũy thừa cùng cơ số, lũy thừa của lũy thừa).}
+\quytac{Đưa về cùng cơ số}{Viết các lũy thừa về cùng cơ số ($4=2^2$, $8=2^3$, $9=3^2$…), \\ rồi dùng quy tắc nhân, chia hai lũy thừa cùng cơ số và lũy thừa của lũy thừa.}
+\vidu{Đưa $4^3$ về cơ số $2$.}{$\left(2^2\right)^3$ \\ $2^6$}
+\hinhrieng{\hinhmau{luy-thua}{co=2; mu=6,5; thao=chia; chon=1,2,11}}
+\lamhinh{Còn $2^6:2^5$. Gộp lại!}{Chuẩn! Bằng $2$.}{Gạch từng cặp giống nhau.}
+\nhac{11}{Chia thì trừ số mũ!}
+\nhac{2}{Đếm lại thừa số còn lại!}
+\begin{thu}{$8^2:2^4=\;?$}
+\dung{$2^2$}{$8^2=2^6$; $2^6:2^4=2^2$.}
+\sai{$4^2$}{Không chia cơ số! Đưa $8$ về cơ số $2$.}
+\end{thu}
+\cherry{Nhớ quả bóng nảy không?}
+\begin{thu}{Bóng nảy lần $1$ cao $\dfrac{1}{2}$ m, lần $3$ cao $\left(\dfrac{1}{2}\right)^3$ m. Lần $3$ bằng mấy phần lần $1$?}
+\dung{$\dfrac{1}{4}$}{$\left(\dfrac{1}{2}\right)^3:\dfrac{1}{2}=\left(\dfrac{1}{2}\right)^2=\dfrac{1}{4}$.}
+\sai{$\dfrac{1}{8}$}{Đó là độ cao lần $3$. Chia cho lần $1$!}
+\sai{$\dfrac{1}{16}$}{Chia thì trừ số mũ, không cộng!}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3)
+%@ m = ngaunhien(3, 5)
+%@ n = ngaunhien(1, m - 1)
+Viết ${{a*a}}^{{{m}}}:{{a}}^{{{n}}}$ dưới dạng lũy thừa cơ số ${{a}}$.
+\choice{\True ${{a}}^{{{2*m-n}}}$}{${{a}}^{{{m-n}}}$ \sai{Đã đổi ${{a*a}}$ thành lũy thừa của ${{a}}$ chưa?}}{${{a}}^{{{2*m+n}}}$ \sai{Chia cùng cơ số: cộng hay trừ số mũ?}}
+\loigiai{${{a*a}}^{{{m}}}=\left({{a}}^2\right)^{{{m}}}={{a}}^{{{2*m}}}$, nên ${{a}}^{{{2*m}}}:{{a}}^{{{n}}}={{a}}^{{{2*m-n}}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(2, 3, 5)
+%@ k = ngaunhien(2, 5)
+Giá trị của $B=\dfrac{\left({{a}}^2\right)^{{{k}}}\cdot {{a}}^3}{{{a}}^{{{2*k+1}}}}$ là
+\choice{\True ${{a*a}}$}{${{a}}$ \sai{Đếm lại số mũ của tử số.}}{${{a*a*a}}$ \sai{Tử là $\left({{a}}^2\right)^{{{k}}}\cdot {{a}}^3$, vậy số mũ là bao nhiêu?}}{$1$ \sai{Tử và mẫu có cùng số mũ đâu. Đếm lại số mũ của tử.}}
+\loigiai{Tử bằng ${{a}}^{{{2*k}}}\cdot {{a}}^3={{a}}^{{{2*k+3}}}$. Vậy $B={{a}}^{{{2*k+3}}}:{{a}}^{{{2*k+1}}}={{a}}^2={{a*a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 5)
+%@ k = ngaunhien(2, 5)
+Tính $\dfrac{{{a*a}}^{{{k}}}}{{{a}}^{{{2*k-2}}}}$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Đổi ${{a*a}}^{{{k}}}$ về cơ số ${{a}}$ thì số mũ là bao nhiêu?}
+\loigiai{${{a*a}}^{{{k}}}={{a}}^{{{2*k}}}$, nên thương bằng ${{a}}^{{{2*k}}-{{~2*k-2}}}={{a}}^2={{a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+Tính $A=\left(-\dfrac{2}{3}\right)^3\cdot\dfrac{9}{4}+\left(-\dfrac{1}{2}\right)^2$ (viết dạng a/b).
+\shortans{-5/12}
+\saithuong{11/12}{Cơ số âm, mũ lẻ: lũy thừa âm hay dương?}
+\saithuong{-11/12}{Cơ số âm, mũ chẵn: lũy thừa âm hay dương?}
+\loigiai{$\left(-\dfrac{8}{27}\right)\cdot\dfrac{9}{4}+\dfrac{1}{4}=-\dfrac{2}{3}+\dfrac{1}{4}=-\dfrac{5}{12}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\dfrac{9^2}{3^3}=3$}{\True $4^5:2^4=2^6$}{$8^3=2^6$}{$\dfrac{27^2}{9^3}=3$}
+\loigiai{$\dfrac{3^4}{3^3}=3$; $2^{10}:2^4=2^6$; $8^3=\left(2^3\right)^3=2^9$; $\dfrac{27^2}{9^3}=\dfrac{3^6}{3^6}=1$.}
+\end{extf}
+\end{tram}

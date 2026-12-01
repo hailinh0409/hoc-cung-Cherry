@@ -102,7 +102,13 @@ textarea.ta{min-height:110px;padding:10px 12px;font:15px/1.4 "Be Vietnam Pro";re
 .chkl{display:flex!important;align-items:center;gap:10px}.chkl input{width:22px;height:22px}
 .form{display:flex;flex-direction:column;gap:10px;text-align:left}.form label{font-weight:700;font-size:14px}
 .tinfo select{font:600 14px "Be Vietnam Pro";border-radius:8px;padding:2px 6px}
-mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+/* Công thức trong dòng đứng đúng dòng chữ (lỗi 30/11/2026 khi lên MathJax 4: hộp inline-block căn giữa làm mảnh có ngoặc nhọn tụt xuống).
+   Chỉ công thức đã thu nhỏ mà vẫn quá rộng (mathFit gắn data-mscroll) mới thành hộp cuộn ngang. */
+mjx-container:not([display="true"]){display:inline}
+/* Nét công thức (phông Fira, MathJax 4) mảnh hơn chữ app: viền thêm 28/1000 em quanh mỗi nét cho cân với chữ nửa đậm (thầy chốt 30/11/2026).
+   MathJax vẽ trong <g stroke="currentColor" stroke-width="0">; CSS thắng thuộc tính đó. */
+mjx-container[jax="SVG"] svg g[stroke-width="0"]{stroke-width:28px}
+mjx-container[data-mscroll]{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 textarea.ta{width:100%;background:#fff;color:var(--cink);border:2px solid #cfe2e2;border-radius:14px;box-sizing:border-box}
 input[type=checkbox]{accent-color:var(--coral)}
 .panel .row .btn{width:auto;flex:none;margin-top:0}
@@ -433,7 +439,20 @@ textarea.code.light{background:#fff;color:#12313a;font:14px/1.5 "Be Vietnam Pro"
 .mchain>mjx-container{margin:0!important}
 .mhint{display:block;font-size:12px;color:#7a9399;margin-top:2px}
 /* Thi đấu: phương án vừa chọn (không lộ đúng/sai); xem lại bài làm */
+/* chọn rồi bấm Kiểm tra (30/11/2026): đáp án đang chọn; sau khi chấm các đáp án còn lại mờ */
+.opt.sel{background:#e3f1f3;box-shadow:0 4px 0 #0b4654,inset 0 0 0 3px #0b4654}
+.opt.sel .k{background:#0b4654;color:#fff}
+.opt.dim{opacity:.45}
 .opt.pick{box-shadow:0 0 0 4px #7c5cff,0 5px 0 #5a3fd6}
 .va.me{background:#ece7ff;color:#2d1f6b;font-weight:700}
 .rvq .stem{margin-top:6px}.rvq .row2 b.y{color:#0c6b3f}.rvq .row2 b.n{color:#a1202f}.rvq .srow{margin-top:8px}
 #subjBody > .foot .btn{flex:1 1 40%}
+/* Quả Cherry vàng (01/12/2026): chip số dư ở thanh trên, chữ bay khi nhận quả */
+.cvi{display:inline-block;vertical-align:-3px;flex:none}
+.cvc{display:flex;align-items:center;gap:3px;padding:3px 9px 3px 5px;border-radius:99px;background:#fff7d6;border:2px solid #f0c24a;font-weight:800;font-size:15px;color:#7a4b0c;cursor:pointer;flex:none}
+.cvc.pop{animation:cvpop .5s}
+@keyframes cvpop{40%{transform:scale(1.25)}}
+.cvfly{position:absolute;z-index:20;display:flex;align-items:center;gap:4px;font-weight:800;font-size:20px;color:#b07800;text-shadow:0 1px 0 #fff;pointer-events:none;animation:cvup 1.5s ease-out forwards}
+@keyframes cvup{0%{opacity:0;transform:translateY(10px)}15%{opacity:1}100%{opacity:0;transform:translateY(-44px)}}
+.cvp{color:#b07800;margin-left:4px}
+.cvbig{display:flex;align-items:center;justify-content:center;gap:6px;font-size:30px;font-weight:800;color:#b07800;margin:6px 0}
