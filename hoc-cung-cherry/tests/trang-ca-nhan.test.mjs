@@ -1,5 +1,5 @@
 // Trang cá nhân một mục (thầy dặn 01/12/2026): Hồ sơ · Cửa hàng · Bạn bè · Thành tích là các thẻ của cùng một trang,
-// lối vào ở đáy màn (thanh Học | Cá nhân, nút "Cá nhân" trên thanh nút bản đồ), không còn nút vào ở thanh trên cùng.
+// lối vào: thanh Học | Cá nhân chỉ ở trang chủ (thầy chốt 01/12/2026), không còn nút vào ở thanh trên cùng.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,10 +17,17 @@ test('bốn màn cá nhân dùng chung đầu trang có thẻ và có thanh đá
   for (const t of ["['profile','Hồ sơ']", "['shop','Cửa hàng']", "['friends','Bạn bè']", "['achv','Thành tích']"]) assert.ok(app.includes(t), t);
 });
 
-test('thanh đáy chỉ ở trang chủ, chọn khối, Tiếng Anh và trang cá nhân; không ở màn học, câu hỏi, Thi đấu', () => {
-  for (const id of ['subj', 'grades', 'anh']) assert.match(sec(id), /data-bnav/, id);
-  for (const id of ['journey', 'theory', 'play', 'ranked', 'ontap', 'redo', 'tlde']) assert.doesNotMatch(sec(id), /data-bnav/, id);
-  assert.match(app, /\{k:'me',n:'Cá nhân'/, 'bản đồ có nút Cá nhân trong thanh nút đáy');
+test('thanh đáy chỉ ở trang chủ và trang cá nhân', () => {
+  assert.match(sec('subj'), /data-bnav/);
+  for (const id of ['grades', 'anh', 'journey', 'theory', 'play', 'ranked', 'ontap', 'redo', 'tlde']) assert.doesNotMatch(sec(id), /data-bnav/, id);
+  assert.doesNotMatch(app, /\{k:'me',n:'Cá nhân'/, 'bản đồ không còn nút Cá nhân');
+});
+
+test('thanh trên: avatar, cấp, Quả Cherry vàng, chuỗi; Đăng xuất chỉ trong Hồ sơ', () => {
+  assert.doesNotMatch(app, /esc\(P\.nick\|\|ACC\.name\)\}<\/b><small>Cấp/);
+  assert.match(app, /<b>Cấp \$\{lv\}<\/b>/);
+  assert.doesNotMatch(app, /id="sOut"/);
+  assert.match(app, /\$\{own\?'<button class="btn alt" id="pOut"/);
 });
 
 test('thanh trên cùng không còn nút mở trang cá nhân; trang chủ không còn ô Cửa hàng, Bạn bè', () => {
