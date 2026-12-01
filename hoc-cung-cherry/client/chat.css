@@ -224,7 +224,20 @@
 .chat-stars .tramchest{margin-top:6px}
 /* ---- Màn theo bước (thầy duyệt 01/12/2026, docs/man-hoc-mau/khuon.html) ----
    Thanh trên (đóng, tiến độ, sao) · Cherry + bong bóng · sân khấu hình trọn bề ngang · thẻ vàng cuộn trong khung · nút to ở đáy */
-.is-buoc{background:#fff}
+.is-buoc{background:#fff;
+  /* Thang chữ màn theo bước (thầy góp 01/12/2026: chữ hơi nhỏ, cỡ chữ và công thức thiếu nhất quán, chữ hơi đậm).
+     Mọi chữ đọc (bong bóng, thẻ, câu hỏi, phương án, phản hồi, ví dụ) cùng một cỡ, nét thường 400, Be Vietnam Pro
+     (đã tải 400 trong head.html; Nunito chỉ tải 600–900 nên nét 400 sẽ là nét giả). Đậm chỉ ở tiêu đề, tên thẻ, nút, chữ in đậm.
+     Nhãn nhỏ và tiêu đề theo tỉ lệ cố định từ --mb-chu. lib/vua-man.js ước chiều cao theo đúng thang này. */
+  --mb-chu:18px;--mb-dong:1.5;--mb-nho:calc(var(--mb-chu)*.72);--mb-tieude:calc(var(--mb-chu)*1.17);
+  --mb-phong:"Be Vietnam Pro",system-ui,sans-serif}
+.is-buoc .mb-sayin,.is-buoc .mb-cards .chat-knowledge,.is-buoc .mb-body,.is-buoc .mb-body .chat-bubble,.is-buoc .mb-body .chat-choice,
+.is-buoc .mb-body .chat-feedback,.is-buoc .mb-fb .chat-feedback{font:400 var(--mb-chu)/var(--mb-dong) var(--mb-phong);letter-spacing:0}
+.is-buoc strong{font-weight:700}
+/* công thức trong dòng: chiều cao chữ x bằng chữ thường (MathJax SVG khớp ex của chữ quanh nó, scale 1.15 chung thì bỏ ở đây);
+   công thức hiển thị (dòng riêng) to hơn một chút, giống nhau ở mọi vùng */
+.is-buoc mjx-container:not([display="true"]){font-size:100%!important}
+.is-buoc mjx-container[display="true"]{font-size:110%!important}
 .mb-top{display:flex;align-items:center;gap:12px;padding:12px 14px 4px;flex:none}
 .is-buoc .mb-top .chat-close{border:0;background:none;color:#9aa6ab;font-size:30px;line-height:1;width:36px;height:36px;padding:0;flex:none}
 .is-buoc .chat-progress{height:14px;background:#e6ebed}
@@ -236,7 +249,7 @@
 .mb-face{width:84px;height:84px;flex:none;object-fit:contain}
 .mb-say{position:relative;flex:1;border:2px solid #e3e8ea;border-radius:18px;background:#fff;margin-bottom:12px}
 .mb-say::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
-.mb-sayin{position:relative;padding:10px 13px;font-size:17px;line-height:1.45;font-weight:700;max-height:26vh;overflow:auto;overflow-wrap:anywhere}
+.mb-sayin{position:relative;padding:10px 13px;max-height:26vh;overflow:auto;overflow-wrap:anywhere}
 .mb-sayin p{margin:0}.mb-sayin p+p{margin-top:6px}
 .mb-sayin strong{background:linear-gradient(transparent 55%,#ffe58a 55%)}
 .is-buoc .chat-feed{background:#fff}
@@ -245,17 +258,21 @@
 .mb-stage{border-block:2px solid #eef2f3;background:#fafbfc;padding:6px 0}
 .is-buoc .mb-stage .chat-figure{box-shadow:none;background:none;border-radius:0;padding:0 4px}
 .is-buoc .mb-stage .chat-figure svg,.is-buoc .mb-stage .chat-figure img{max-height:min(38vh,360px)}
-.mb-cards{margin:0 14px;border:2px solid #f5c84c;background:#fff8e1;border-radius:16px;padding:10px 14px;display:grid;gap:10px;max-height:44vh;overflow:auto;overscroll-behavior:contain}
+.is-buoc .mb-stage .chat-figure>div>svg,.is-buoc .mb-stage .chat-figure>svg{display:block;margin-inline:auto}
+.mb-cards{margin:0 14px;border:2px solid #f5c84c;background:#fff8e1;border-radius:16px;padding:10px 14px;display:grid;gap:10px;max-height:calc(100dvh - 300px);overflow:auto;overscroll-behavior:contain}
 .mb-cards .chat-knowledge{background:none;box-shadow:none;border-radius:0;padding:0}
 .mb-cards .chat-knowledge+.chat-knowledge{border-top:1px dashed #e7c66b;padding-top:10px}
-.mb-cards .chat-label{display:block;background:none!important;color:#b7791f;padding:0;font:800 13px Nunito,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mb-cards .chat-label{display:block;background:none!important;color:#b7791f;padding:0;font:800 var(--mb-nho) Nunito,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mb-cards .chat-label[data-kind="luuy"]+h2{display:none}
+.is-buoc .mb-body>.chat-label:not([data-kind="again"]){display:none}
+.is-buoc .mb-body>.chat-knowledge{padding:8px 13px}.is-buoc .mb-body>.chat-knowledge h2{font-size:var(--mb-tieude);margin:0 0 4px} /* thẻ nhắc lại ở màn kết trạm 0 sao */ /* nhãn Thử ngay: mặt Cherry và nút đáy đã nói là đến lượt làm */ /* nhãn Lưu ý đủ, bỏ tiêu đề Cần nhớ trùng ý */
 .mb-cards .chat-label[data-kind="luuy"]{color:#c2410c}
-.mb-cards .chat-knowledge h2{font-size:20px;margin:2px 0 6px}
-.mb-cards .chat-math{font-size:1.15em;margin:10px 0 6px}
+.mb-cards .chat-knowledge h2{font-size:var(--mb-tieude);margin:2px 0 6px}
+.mb-cards .chat-math{margin:10px 0 6px}
 .mb-body{display:grid;gap:10px;padding:0 14px}
 .is-buoc .mb-foot{flex-direction:column;align-items:stretch;gap:10px;background:#fff;border-top:2px solid #eef2f3;padding:12px 14px max(16px,env(safe-area-inset-bottom))}
 .mb-foot.ok{background:#e6f6e6}.mb-foot.bad{background:#ffe9e9}
-.is-buoc .mb-fb .chat-feedback{background:none;box-shadow:none;padding:0;font-size:17px;max-height:22vh;overflow:auto}
+.is-buoc .mb-fb .chat-feedback{background:none;box-shadow:none;padding:0} /* không khung cuộn riêng: số mũ trong công thức làm khung 1 dòng cuộn lệch vài px */
 .mb-foot.ok .chat-feedback{color:#2b8a3e}.mb-foot.bad .chat-feedback{color:#c92a2a}
 .mb-row{display:flex;gap:8px}
 .cherry-chat .mb-row button[data-next]{flex:1;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;border-radius:16px;letter-spacing:.03em;text-transform:uppercase}
@@ -269,9 +286,9 @@
 .mb-sheet .mb-cards{max-height:none;margin:12px 14px 18px}
 @keyframes mb-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.mb-sheet{animation:none}}
-.mb-ask .mb-stage .chat-figure svg,.mb-ask .mb-stage .chat-figure img{max-height:28vh}
-.mb-tight .mb-stage .chat-figure svg,.mb-tight .mb-stage .chat-figure img{max-height:22vh}
-.mb-tight .mb-cards{max-height:30vh}
+.mb-ask .mb-stage .chat-figure svg,.mb-ask .mb-stage .chat-figure img{max-height:21vh}
+.mb-tight .mb-stage .chat-figure svg,.mb-tight .mb-stage .chat-figure img{max-height:20vh}
+
 /* Màn giới thiệu bài / trạm (thầy chốt 01/12/2026): Cherry to ở giữa màn, bong bóng ngay dưới, chữ nhỏ, nút Bắt đầu ở đáy.
    Cherry hiện ra: phóng nhẹ rồi nhún (0,45 giây), tắt khi máy đặt giảm chuyển động. */
 .mb-intro-on>.chat-current,.mb-intro-on>.mb-talk,.mb-intro-on>.chat-feed,.mb-intro-on>.mb-foot{display:none}

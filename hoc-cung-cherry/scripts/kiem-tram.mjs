@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parseBank, errorText } from '../lib/latex.js';
 import { instantiate } from '../lib/params.js';
+import { uocMan } from '../lib/vua-man.js';
 
 const khungSrc = readFileSync(new URL('../client/khung-tram.js', import.meta.url), 'utf8');
 const KHUNG = JSON.parse(khungSrc.slice(khungSrc.indexOf('{'), khungSrc.indexOf('};') + 1));
@@ -89,6 +90,13 @@ for (const f of files) {
         W.push(`${at}: thẻ "${the.title || the.kind}" hiện trước mọi bước học sinh tự làm (chuẩn: khám phá trước thẻ)`);
       if (!sau.some(s => LAM.includes(s.type))) W.push(`${at}: sau thẻ "${the.title || the.kind}" chưa có câu đọc hiểu`);
     }
+    // Mỗi màn đọc hết trên điện thoại 390×844 không cuộn (thầy chốt 01/12/2026), cùng ngưỡng với màn theo bước (lib/vua-man.js):
+    // thẻ, \luuy, ví dụ dài hơn một màn khi đứng một mình thì báo để cắt chữ hoặc tách ý
+    screens.forEach(s => {
+      if (!['read', 'vidu'].includes(s.type) || s.sum) return;
+      const u = uocMan([s]);
+      if (!u.vua) W.push(`${at}: ${s.type === 'vidu' ? 'ví dụ' : `thẻ "${s.kind === 'luuy' ? 'Lưu ý' : s.title || s.kind}"`} dài quá một màn điện thoại (ước ${u.cao}/${u.vung} px): "${String(s.body).slice(0, 40)}…" (mỗi thẻ một ý, ví dụ tách khỏi thẻ)`);
+    });
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });
     qs.forEach((q, j) => {

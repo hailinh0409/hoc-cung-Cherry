@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseBank } from '../lib/latex.js';
 import { chatPlan, chatGroups, chatTapNow, chatMauAuto, chatIntro } from '../client/chat.js';
+import { uocMan, caoChu, rongChu, VUA_MAN } from '../lib/vua-man.js';
+const chatGroupsReal = chatGroups;
 import { hinhHocPick, hinhHocCheck, hinhHocReady } from '../client/hinhhoc.js';
 
 const bai = ma => parseBank(readFileSync(new URL(`../ngan-hang/tram/${ma.replace(/-.*/, '').replace('k', 'lop')}/${ma}.tex`, import.meta.url), 'utf8'));
@@ -11,6 +13,7 @@ const loai = (screens, g) => g.map(i => screens[i].type + (screens[i].kind ? ':'
 const fig = src => ({ figure: { kind: 'hinhrieng', src } });
 
 test('gộp lượt đọc vào bước làm kế tiếp; hình khác nhau thì tách; sao và kết trạm là màn riêng', () => {
+  const chatGroups = s => chatGroupsReal(s, () => true); // bỏ ngưỡng chiều cao: chỉ xét luật gộp
   const s = [
     { type: 'read', kind: 'quytac' }, { type: 'read', kind: 'luuy' }, { type: 'quiz' }, // 0-2: một màn
     { type: 'vidu', ...fig('A') }, { type: 'quiz', ...fig('A') }, // 3-4: cùng hình A
@@ -23,13 +26,54 @@ test('gộp lượt đọc vào bước làm kế tiếp; hình khác nhau thì 
   assert.deepEqual(chatGroups([{ type: 'quiz' }, { type: 'read' }, { type: 'sao' }, { type: 'closing' }]), [[0], [1, 2], [3]]);
 });
 
-test('bài mẫu k8-b8 trạm 1: quy tắc + lưu ý + Thử ngay một màn, ví dụ + Thử ngay một màn', () => {
+test('bài mẫu k8-b8 trạm 1: thẻ dài không gộp được với câu hỏi thì thành màn đọc riêng', () => {
   const t = bai('k8-b8').trams[0], sao = [{ type: 'ex' }, { type: 'exfb' }];
   const { screens } = chatPlan(t.chat, sao), groups = chatGroups(screens);
   assert.deepEqual(groups.map(g => loai(screens, g)), [
-    ['calc'], ['tap'], ['read:quytac', 'read:luuy', 'quiz'], ['vidu', 'quiz'], ['quiz'], ['sao'], ['sao'], ['closing'],
+    ['calc'], ['tap'], ['read:quytac'], ['read:luuy', 'quiz'], ['vidu'], ['quiz'], ['quiz'], ['sao'], ['sao'], ['closing'],
   ]);
-  assert.ok(groups.length < screens.length);
+  // bỏ ngưỡng thì gộp như cũ
+  assert.deepEqual(chatGroups(screens, () => true).map(g => loai(screens, g)).slice(2, 4),
+    [['read:quytac', 'read:luuy', 'quiz'], ['vidu', 'quiz']]);
+});
+
+/* Ngưỡng gộp (thầy chốt 01/12/2026): mỗi màn đọc hết trên 390×844 không cuộn. lib/vua-man.js ước chiều cao theo
+   chữ đã bỏ lệnh LaTeX, số dòng \\, công thức hiển thị \[…\], có hình hay không. */
+const the = (body, kind = 'dinhnghia') => ({ type: 'read', kind, title: 'Thẻ', body });
+const hoi = (q, n = 3) => ({ type: 'quiz', quiz: { q, opts: Array.from({ length: n }, (_, i) => ({ text: '$' + i + '$', ok: !i, why: 'Đúng.' })) } });
+test('ngưỡng gộp: ước chiều cao theo chữ, dòng \\\\, công thức hiển thị, hình', () => {
+  assert.equal(rongChu('\\textbf{ab} cd'), rongChu('ab cd')); // lệnh LaTeX bỏ
+  assert.ok(rongChu('$\\dfrac{1}{23}$') < rongChu('$1\\cdot 23$')); // phân số lấy vế dài hơn
+  const motDong = caoChu('Một câu ngắn.');
+  assert.equal(motDong, VUA_MAN.dong);
+  assert.equal(caoChu('Một câu ngắn. \\\\ Câu thứ hai.'), 2 * VUA_MAN.dong); // \\ xuống dòng
+  assert.ok(caoChu('Câu. \\[x^2+1\\]') >= motDong + VUA_MAN.congThucRieng); // công thức hiển thị riêng dòng
+  assert.ok(caoChu('chữ '.repeat(60)) >= 4 * VUA_MAN.dong); // câu dài tự xuống dòng
+  const ngan = the('Đơn thức là biểu thức đại số chỉ gồm một số, hoặc một biến, hoặc một tích giữa các số và các biến.');
+  assert.ok(uocMan([ngan, hoi('$2xy^2$ có phải đơn thức không?', 2)]).vua);
+  // cùng thẻ và câu hỏi, thêm hình thì không còn vừa
+  const hinh = { ...hoi('$2xy^2$ có phải đơn thức không?', 4), figure: { src: 'x' } };
+  assert.ok(uocMan([ngan, hinh]).cao > uocMan([ngan, hoi('$2xy^2$ có phải đơn thức không?', 4)]).cao + 150);
+  const dai = the(Array.from({ length: 6 }, () => 'Một dòng ví dụ dài $3x\\cdot x\\cdot y$ là các đơn thức.').join(' \\\\ ') + ' \\[2x\\cdot 3xy=(2\\cdot 3)(x\\cdot x)y=6x^2y\\]');
+  assert.ok(!uocMan([dai, hoi('Câu hỏi?', 4)]).vua);
+  assert.ok(uocMan([dai]).vua); // một mình thì vừa
+});
+test('ngưỡng gộp: thẻ sát câu hỏi ở lại cùng màn, thẻ trước thành màn đọc riêng; đủ ngắn thì gộp hết', () => {
+  const a = the('Thẻ một. '.repeat(30)), b = the('Thẻ hai ngắn.', 'luuy'), q = hoi('Câu hỏi?', 4);
+  assert.deepEqual(chatGroups([a, b, q, { type: 'closing' }]), [[0], [1, 2], [3]]);
+  assert.deepEqual(chatGroups([the('Ngắn.'), b, hoi('Câu?', 2), { type: 'closing' }]), [[0, 1, 2], [3]]);
+  // màn đọc riêng vẫn không quá một màn: hai thẻ dài không gom chung
+  assert.deepEqual(chatGroups([a, a, a, q]).length, 4);
+});
+test('k8-b1 sau khi tách ý: mọi màn ước vừa 390×844; thẻ chính phát biểu không kèm ví dụ', () => {
+  for (const t of bai('k8-b1').trams) {
+    const { screens } = chatPlan(t.chat, []);
+    for (const g of chatGroups(screens)) {
+      const lam = g.filter(i => !['read', 'vidu'].includes(screens[i].type));
+      if (g.length > 1 || !lam.length) assert.ok(uocMan(g.map(i => screens[i])).vua, t.name + ': ' + loai(screens, g));
+    }
+    for (const s of screens.filter(s => s.type === 'read')) assert.ok(!/\\\\|\\\[/.test(s.body), t.name + ': thẻ còn ví dụ ' + s.title);
+  }
 });
 
 test('mọi trạm của 5 bài mẫu: mỗi lượt vào đúng một màn, theo thứ tự, mỗi màn một hình', () => {

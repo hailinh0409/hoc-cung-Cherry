@@ -78,6 +78,7 @@ const TRAM_SAO_N=2;
 // Màn theo bước (thầy duyệt 01/12/2026): trạm hiện từng màn thay cho chat cuộn. Tạm bật cho 5 bài mẫu;
 // mở cho mọi bài thì đổi manBuoc thành t=>true.
 const MAN_BUOC=new Set(['k6-b4','k6-b12','k7-b12','k7-b18','k8-b8','k8-b1']);
+const THE_CHINH=['dinhnghia','quytac','tinhchat','dinhly','congthuc'];
 const manBuoc=t=>MAN_BUOC.has(t.chuong||ALIAS[t.id]); // mã bài (k7-b12…), như ô chọn bài khi sửa câu hỏi
 const saoSeenKey=(t,i)=>'ltt-sao:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;
 function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];try{seen=JSON.parse(localStorage.getItem(saoSeenKey(t,i))||'[]')}catch(e){}
@@ -116,9 +117,10 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       const chest=tramChest(t);if(chest){sfx.win();confetti(160,.3)}
       const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=i+1>=n&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null;
       go=i+1<n?()=>startTram(t,i+1):nt?()=>{hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())}:()=>journey();
-      const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Cậu đã tự sửa được, \\ten!':'Trạm này khó đấy, \\ten! Mấy câu này sẽ quay lại sau nhé.';
-      // 0 sao: nhắc lại ý chính của trạm ngay trong chat (chỉ xem), không bắt làm lại
-      const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read').map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
+      const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Cậu đã tự sửa được, \\ten!':'Trạm khó đấy, \\ten! Câu sai sẽ quay lại sau.';
+      // 0 sao: nhắc lại ý chính của trạm ngay trong chat (chỉ xem), không bắt làm lại.
+      // Màn theo bước chỉ nhắc thẻ chính (lưu ý xem ở nút Xem thẻ) để màn kết trạm không phải cuộn (01/12/2026)
+      const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read'&&(!manBuoc(t)||THE_CHINH.includes(s.kind))).map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
       return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // 0 sao: không hiện ba sao trống
           (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,

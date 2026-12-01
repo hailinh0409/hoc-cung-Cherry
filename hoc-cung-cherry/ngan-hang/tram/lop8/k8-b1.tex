@@ -6,6 +6,8 @@
 % Chat viết lại 01/12/2026 theo docs/ban-do-tram/chuan-su-pham.md: trạm 1–3 nguyên mẫu D, trạm 4 nguyên mẫu B (thẻ đồng dạng là D).
 % Mở bài: thể tích hộp 3x, x, y. Trạm 1 viết 3x·x·y; trạm 2 thu gọn thành 3x^2y (khép vòng); trạm 4 cộng với hộp thứ hai 5x^2y.
 % Hình: trạm 1, 2, 3 \hinhmau{phan-loai}; trạm 4 \hinhmau{dang-thuc} (3a+5a=8a rồi 3x^2y+5x^2y=8x^2y). Câu lấy sao giữ nguyên.
+% Sửa 01/12/2026 sau khi thầy học thử trên điện thoại (mỗi màn đọc hết không cuộn): mỗi thẻ một ý, ví dụ tách khỏi thẻ,
+% \luuy nhiều ý tách ra, mỗi ý kèm một câu thử; thẻ hệ số, phần biến tách khỏi thẻ đơn thức thu gọn.
 % Mỗi trạm: chat (khám phá → thẻ → đọc hiểu → ví dụ → tự làm) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b1) khi hợp kỹ năng trạm, thêm câu mới.
 % Mã bài: k8-b1 · phan: dai-so
@@ -23,7 +25,7 @@
 \begin{tram}{Nhận ra đơn thức}
 \muctieu{Phân biệt đơn thức với biểu thức không phải đơn thức.}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\cherry{Chào \ten! Hộp dài $3x$, rộng $x$, cao $y$. Thể tích viết thế nào?}
+\cherry{Hộp dài $3x$, rộng $x$, cao $y$.}
 \hinhrieng{\begin{tikzpicture}[line join=round,font=\large]
 \coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (4.4,1.8); \coordinate (D) at (0,1.8);
 \coordinate (A1) at (1.3,0.9); \coordinate (B1) at (5.7,0.9); \coordinate (C1) at (5.7,2.7); \coordinate (D1) at (1.3,2.7);
@@ -48,12 +50,17 @@
 \nhac{x-1}{Có phép trừ giữa $x$ và $1$!}
 \nhac{1/x}{Biến $x$ nằm ở mẫu!}
 \cherry{Biểu thức chỉ có nhân số với biến gọi là đơn thức.}
-\dinhnghia{Đơn thức}{Đơn thức là biểu thức đại số chỉ gồm một số, hoặc một biến, hoặc một tích giữa các số và các biến. \\ $3x\cdot x\cdot y$; $-2xy^2$; $5$; $x$ là các đơn thức. \\ $x+y$; $x-1$; $\dfrac{1}{x}$ không phải đơn thức.}
-\luuy{Số trong đơn thức là số thực bất kì, như $\sqrt{2}xy$ hay $\dfrac{1}{2}x$. \\ Chia cho một số khác $0$ là nhân với nghịch đảo của số đó, nên $\dfrac{x^2y}{3}=\dfrac{1}{3}x^2y$ là đơn thức. \\ Biến nằm ở mẫu thì không phải đơn thức, ví dụ $\dfrac{3}{x}$.}
+\dinhnghia{Đơn thức}{Đơn thức là biểu thức đại số chỉ gồm một số, hoặc một biến, hoặc một tích giữa các số và các biến.}
 \begin{thu}{$2xy^2$ có phải đơn thức không?}
 \dung{Có}{Tích của số $2$ với các biến $x$, $y$.}
 \sai{Không}{$2xy^2$ chỉ có phép nhân. Thẻ ghi tích giữa các số và các biến là đơn thức.}
 \end{thu}
+\luuy{Số trong đơn thức là số thực bất kì, như $\sqrt{2}$ hay $-\dfrac{1}{2}$.}
+\begin{thu}{$\sqrt{2}\,xy$ có phải đơn thức không?}
+\dung{Có}{Tích của số $\sqrt{2}$ với các biến $x$, $y$.}
+\sai{Không}{$\sqrt{2}$ cũng là một số. Số trong đơn thức là số thực bất kì.}
+\end{thu}
+\luuy{Chia cho số khác $0$ là nhân với nghịch đảo của số đó, nên $\dfrac{x^2y}{3}=\dfrac{1}{3}x^2y$ là đơn thức. Biến nằm ở mẫu thì không phải đơn thức.}
 \begin{thu}{Trong bốn biểu thức, biểu thức nào là đơn thức?}
 \dung{$\dfrac{x^2y}{3}$}{Chia cho số $3$ là nhân với $\dfrac{1}{3}$.}
 \sai{$\dfrac{3}{x^2y}$}{Biến nằm ở mẫu. Đơn thức chỉ có nhân số với biến.}
@@ -103,7 +110,7 @@ Cho $A=-x^2y^3$, $B=\sqrt{2}\,xy$, $C=x^2+1$. Biểu thức nào là đơn thứ
 \begin{tram}{Thu gọn đơn thức}
 \muctieu{Nhân các hệ số, gộp lũy thừa cùng biến.}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\cherry{Thể tích hộp ở trạm 1 viết gọn hơn được không, \ten?}
+\cherry{Thể tích hộp này viết gọn được không?}
 \hinhrieng{\begin{tikzpicture}[line join=round,font=\large]
 \coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (4.4,1.8); \coordinate (D) at (0,1.8);
 \coordinate (A1) at (1.3,0.9); \coordinate (B1) at (5.7,0.9); \coordinate (C1) at (5.7,2.7); \coordinate (D1) at (1.3,2.7);
@@ -128,24 +135,25 @@ Cho $A=-x^2y^3$, $B=\sqrt{2}\,xy$, $C=x^2+1$. Biểu thức nào là đơn thứ
 \sai{$6xy$}{$x$ xuất hiện hai lần. $x\cdot x$ bằng mấy?}
 \end{thu}
 \cherry{$3x^2y$, $6x^2y$ gọi là đơn thức thu gọn.}
-\dinhnghia{Đơn thức thu gọn}{Đơn thức thu gọn là đơn thức chỉ gồm một số, hoặc có dạng tích của một số với các biến, mỗi biến chỉ xuất hiện một lần và đã được nâng lên lũy thừa với số mũ nguyên dương. \\ Trong đơn thức thu gọn, số nói trên gọi là hệ số, phần còn lại gọi là phần biến. \\ $6x^2y$ là đơn thức thu gọn, có hệ số $6$, phần biến $x^2y$. \\ $2x\cdot 3xy$; $5xyx$ chưa thu gọn.}
-\begin{thu}{Đơn thức thu gọn $-\dfrac{1}{2}x^3y$ có hệ số là?}
-\dung{$-\dfrac{1}{2}$}{Hệ số là phần số, lấy cả dấu trừ.}
-\sai{$\dfrac{1}{2}$}{Dấu trừ đứng trước thuộc về hệ số. Hệ số lấy cả dấu.}
-\sai{$x^3y$}{Đó là phần biến. Hệ số là số đứng trước các biến.}
-\end{thu}
+\dinhnghia{Đơn thức thu gọn}{Đơn thức thu gọn là đơn thức chỉ gồm một số, hoặc có dạng tích của một số với các biến, mỗi biến chỉ xuất hiện một lần và đã được nâng lên lũy thừa với số mũ nguyên dương.}
 \cherry{Đơn thức nào đã thu gọn? Xếp thử nhé!}
 \hinhrieng{\hinhmau{phan-loai}{o=Đã thu gọn: 6x^2y, -3xy^2; o=Chưa thu gọn: 2x\cdot 3xy, 5xyx, xy\cdot y}}
 \lamhinh{Kéo mỗi thẻ vào đúng ô!}{Chuẩn!}{Có một số đứng trước, mỗi biến chỉ xuất hiện một lần chưa?}
 \nhac{5xyx}{Biến $x$ xuất hiện hai lần!}
 \nhac{xy\cdot y}{Biến $y$ xuất hiện hai lần!}
 \nhac{2x\cdot 3xy}{Còn hai số $2$ và $3$, và $x$ xuất hiện hai lần!}
+\cherry{$6x^2y$ có hệ số $6$, phần biến $x^2y$.}
+\dinhnghia{Hệ số, phần biến}{Trong đơn thức thu gọn, phần số gọi là hệ số, phần còn lại gọi là phần biến.}
+\begin{thu}{Đơn thức thu gọn $-\dfrac{1}{2}x^3y$ có hệ số là?}
+\dung{$-\dfrac{1}{2}$}{Hệ số là phần số, lấy cả dấu trừ.}
+\sai{$\dfrac{1}{2}$}{Dấu trừ đứng trước thuộc về hệ số. Hệ số lấy cả dấu.}
+\sai{$x^3y$}{Đó là phần biến. Hệ số là số đứng trước các biến.}
+\end{thu}
 \cherry{Thu gọn là làm như cậu vừa làm.}
-\quytac{Thu gọn đơn thức}{Để thu gọn một đơn thức, ta nhân các số với nhau và nhân các lũy thừa của cùng một biến với nhau. \[2x\cdot 3xy=(2\cdot 3)(x\cdot x)y=6x^2y\]}
-\luuy{Nhân hai lũy thừa của cùng một biến, ta giữ nguyên biến và cộng các số mũ. \\ $x^2\cdot x^3=x^5$; $x^2\cdot x=x^3$ (vì $x=x^1$).}
-\vidu{Thu gọn $-2x^2y\cdot 3xy^3$.}{Nhóm số với số, biến với biến. \\ $-2x^2y\cdot 3xy^3=\left[(-2)\cdot 3\right](x^2\cdot x)(y\cdot y^3)$ \\ $=-6x^3y^4$}
+\quytac{Thu gọn đơn thức}{Để thu gọn một đơn thức, ta nhân các số với nhau và nhân các lũy thừa của cùng một biến với nhau.}
+\vidu{Thu gọn $-2x^2y\cdot 3xy^3$.}{Nhóm số với số, biến với biến. Nhân lũy thừa của cùng một biến thì cộng các số mũ. \\ $-2x^2y\cdot 3xy^3$ \\ $=(-2\cdot 3)(x^2\cdot x)(y\cdot y^3)$ \\ $=-6x^3y^4$}
 \begin{thu}{Thu gọn $x^2y\cdot 4x$.}
-\dung{$4x^3y$}{Số chỉ có $4$; $x^2\cdot x=x^3$; còn $y$.}
+\dung{$4x^3y$}{Số chỉ có $4$; $x^2\cdot x=x^3$ vì $x=x^1$; còn $y$.}
 \sai{$4x^2y$}{Số mũ của $x$ trong $x^2\cdot x$ là mấy?}
 \sai{$5x^3y$}{Các số thì nhân với nhau, không cộng.}
 \end{thu}
@@ -218,8 +226,8 @@ Thu gọn đơn thức $\dfrac{1}{2}x^2y\cdot(-4xy)$.
 \sai{$6$}{Cộng các số mũ, không nhân.}
 \end{thu}
 \cherry{Tổng ấy gọi là bậc của đơn thức.}
-\dinhnghia{Bậc của đơn thức}{Bậc của một đơn thức thu gọn có hệ số khác $0$ là tổng số mũ của tất cả các biến có trong đơn thức đó. \\ $-5x^3y^2$ có bậc $3+2=5$.}
-\luuy{Biến không ghi số mũ thì có số mũ $1$, vì $x=x^1$. \\ Số thực khác $0$ là đơn thức bậc $0$. Số $0$ là đơn thức không có bậc. \\ Đơn thức chưa thu gọn thì thu gọn trước, rồi mới tìm hệ số, phần biến, bậc.}
+\dinhnghia{Bậc của đơn thức}{Bậc của một đơn thức thu gọn có hệ số khác $0$ là tổng số mũ của tất cả các biến có trong đơn thức đó.}
+\luuy{Biến không ghi số mũ thì có số mũ $1$, vì $x=x^1$.}
 \begin{thu}{Bậc của $4x^2yz$?}
 \dung{$4$}{$2+1+1=4$.}
 \sai{$2$}{$y$, $z$ không ghi số mũ thì số mũ là $1$. Bậc là tổng số mũ của tất cả các biến.}
@@ -230,10 +238,17 @@ Thu gọn đơn thức $\dfrac{1}{2}x^2y\cdot(-4xy)$.
 \lamhinh{Kéo thẻ của $-5x^3y^2$ và $-x^2y$ vào đúng ô!}{Chuẩn!}{Bậc là tổng số mũ các biến.}
 \nhac{-1}{$-x^2y$ có hệ số $-1$ đấy!}
 \nhac{3}{$-x^2y$ có bậc $2+1$ đấy!}
+\luuy{Số thực khác $0$ là đơn thức bậc $0$. Số $0$ là đơn thức không có bậc.}
 \begin{thu}{Đơn thức $-7$ có bậc mấy?}
 \dung{$0$}{Số thực khác $0$ là đơn thức bậc $0$.}
 \sai{$-7$}{Bậc là tổng số mũ các biến, không phải hệ số.}
 \sai{Không có bậc}{Chỉ số $0$ mới không có bậc. Mà $-7$ khác $0$.}
+\end{thu}
+\luuy{Đơn thức chưa thu gọn thì thu gọn trước, rồi mới tìm hệ số, phần biến, bậc.}
+\begin{thu}{Bậc của $2x\cdot x^2y$?}
+\dung{$4$}{Thu gọn được $2x^3y$, bậc $3+1=4$.}
+\sai{$3$}{Còn biến $x$ trong $2x$ nữa. Thu gọn trước rồi cộng số mũ.}
+\sai{$5$}{Hệ số $2$ không tính vào bậc. Thu gọn trước rồi cộng số mũ các biến.}
 \end{thu}
 
 \begin{ex}
@@ -286,7 +301,7 @@ Cho đơn thức $M=-{{a}}x^{{{m}}}y^2$. Mỗi khẳng định sau đúng hay sa
 \begin{tram}{Cộng, trừ đơn thức đồng dạng}
 \muctieu{Nhận ra đơn thức đồng dạng và cộng, trừ các hệ số.}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\cherry{Cậu đã biết $3a+5a=8a$. Thử thay $a$ bằng $x^2y$ nhé!}
+\cherry{Thử thay $a$ bằng $x^2y$ nhé!}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=3a + 5a = 8a; dong2=3x^2y + 5x^2y = 8x^2y; muiten=khong}}
 \trangthai{dong=1}
 \begin{thu}{$3x^2y+5x^2y$ bằng?}
@@ -302,22 +317,26 @@ Cho đơn thức $M=-{{a}}x^{{{m}}}y^2$. Mỗi khẳng định sau đúng hay sa
 \sai{Được, bằng $8x^3y^3$}{Phép cộng không gộp số mũ. Hai phần biến có giống nhau không?}
 \end{thu}
 \cherry{Cùng phần biến thì gọi là đồng dạng.}
-\dinhnghia{Đơn thức đồng dạng}{Hai đơn thức đồng dạng là hai đơn thức có hệ số khác $0$ và có cùng phần biến. \\ $3x^2y$ và $-7x^2y$ là hai đơn thức đồng dạng. \\ $3x^2y$ và $5xy^2$ không đồng dạng vì khác phần biến.}
-\luuy{Các số khác $0$ được coi là những đơn thức đồng dạng với nhau.}
+\dinhnghia{Đơn thức đồng dạng}{Hai đơn thức đồng dạng là hai đơn thức có hệ số khác $0$ và có cùng phần biến.}
 \begin{thu}{Đơn thức nào đồng dạng với $2x^2y$?}
 \dung{$-7x^2y$}{Cùng phần biến $x^2y$, hệ số $-7$ khác $0$.}
 \sai{$2xy^2$}{So số mũ của $x$ và $y$ nhé! Đồng dạng phải cùng phần biến.}
 \sai{$2x^2$}{Biến $y$ đâu rồi? Đồng dạng phải cùng phần biến.}
 \end{thu}
+\luuy{Các số khác $0$ được coi là những đơn thức đồng dạng với nhau.}
+\begin{thu}{$-3$ và $\dfrac{1}{2}$ có đồng dạng không?}
+\dung{Có}{Hai số khác $0$ là hai đơn thức đồng dạng.}
+\sai{Không}{Hai số đều khác $0$. Các số khác $0$ được coi là đồng dạng với nhau.}
+\end{thu}
 \cherry{Cộng, trừ đơn thức đồng dạng cũng như $3a+5a$.}
-\quytac{Cộng, trừ đơn thức đồng dạng}{Để cộng (hay trừ) các đơn thức đồng dạng, ta cộng (hay trừ) các hệ số với nhau và giữ nguyên phần biến. \[3x^2y+5x^2y=(3+5)x^2y=8x^2y\]}
-\vidu{Thu gọn $4xy^2-7xy^2+xy^2$.}{Ba đơn thức cùng phần biến $xy^2$. Đơn thức $xy^2$ có hệ số $1$. \\ $4xy^2-7xy^2+xy^2=(4-7+1)xy^2$ \\ $=-2xy^2$}
+\quytac{Cộng, trừ đơn thức đồng dạng}{Để cộng (hay trừ) các đơn thức đồng dạng, ta cộng (hay trừ) các hệ số với nhau và giữ nguyên phần biến.}
+\vidu{Thu gọn $4xy^2-7xy^2+xy^2$.}{Ba đơn thức cùng phần biến $xy^2$. Đơn thức $xy^2$ có hệ số $1$. \\ $4xy^2-7xy^2+xy^2$ \\ $=(4-7+1)xy^2$ \\ $=-2xy^2$}
 \begin{thu}{$5xy-8xy=\ldots$}
 \dung{$-3xy$}{$5-8=-3$, giữ $xy$.}
 \sai{$-3x^2y^2$}{Phần biến giữ nguyên, không nhân $xy$ với $xy$.}
 \sai{$3xy$}{$5-8$ là số âm hay dương?}
 \end{thu}
-\cherry{Quay lại cái hộp ở trạm 1 nhé, \ten!}
+\cherry{Hộp này có thể tích $3x\cdot x\cdot y$. Thêm hộp $5x^2y$.}
 \hinhrieng{\begin{tikzpicture}[line join=round,font=\large]
 \coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (4.4,1.8); \coordinate (D) at (0,1.8);
 \coordinate (A1) at (1.3,0.9); \coordinate (B1) at (5.7,0.9); \coordinate (C1) at (5.7,2.7); \coordinate (D1) at (1.3,2.7);
@@ -330,10 +349,9 @@ Cho đơn thức $M=-{{a}}x^{{{m}}}y^2$. Mỗi khẳng định sau đúng hay sa
 \path (B)--(B1) node[midway,below right] {$x$};
 \path (A)--(D) node[midway,left] {$y$};
 \end{tikzpicture}}
-\begin{thu}{Hộp ở trạm 1 có thể tích $3x\cdot x\cdot y$. Hộp thứ hai có thể tích $5x^2y$. Tổng thể tích hai hộp?}
-\dung{$8x^2y$}{Thu gọn $3x\cdot x\cdot y=3x^2y$, đồng dạng với $5x^2y$. Cộng hệ số được $8x^2y$.}
+\begin{thu}{Tổng thể tích hai hộp?}
+\dung{$8x^2y$}{Thu gọn rồi cộng, $3x^2y+5x^2y=8x^2y$.}
 \sai{$8x^4y^2$}{Cộng đơn thức đồng dạng thì phần biến giữ nguyên.}
-\sai{$15x^2y$}{Cộng hệ số, không nhân.}
 \sai{Không gộp được}{Thu gọn $3x\cdot x\cdot y$ trước. Phần biến có giống $x^2y$ không?}
 \end{thu}
 

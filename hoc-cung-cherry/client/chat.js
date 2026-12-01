@@ -1,4 +1,5 @@
 import { parseHinhBuoc } from '../lib/latex.js';
+import { uocMan } from '../lib/vua-man.js';
 import { can, catTuyen, dangThuc } from './hinhmau.js';
 import { tapHop, tapHopPick, tapHopReady, tapHopCheck, tapHopFinish, thIcon, TH_NAME } from './taphop.js';
 import { tiaSo, tiaSoPick, tiaSoReady, tiaSoCheck, tiaSoFinish } from './tiaso.js';
@@ -63,22 +64,34 @@ function chatMood(sc,st,first){st=st||{};
    Mỗi màn: Cherry + bong bóng ở trên, hình trọn bề ngang, thẻ kiến thức nền vàng, nút ở đáy.
    - chatGroups: gộp các lượt chỉ để đọc (thẻ, lưu ý, ví dụ) vào cùng màn với bước làm kế tiếp, miễn là
      không phải hai hình khác nhau (một màn chỉ có một sân khấu hình). Câu lấy sao, Kết trạm: màn riêng.
+     Chỉ gộp khi cả màn vừa một màn điện thoại 390×844 không cuộn (thầy chốt 01/12/2026, ước bằng lib/vua-man.js):
+     thẻ sát bước làm được ưu tiên ở lại cùng màn; thẻ không vừa thì thành màn đọc riêng, nút Tiếp tục.
    - chatTapNow: câu không tính điểm (Thử ngay, Cậu tính, chạm hình) chạm là chấm luôn; câu lấy sao vẫn bấm Kiểm tra.
    - chatMauAuto: hình mẫu kéo/chạm chấm ngay khi đã đúng hết hoặc vừa đặt/chọn sai; đúng mà chưa đủ thì chờ chạm tiếp. */
 const CHAT_READ = ['read', 'vidu'];
 const chatFigKey = sc => sc.figure ? sc.figure.src || JSON.stringify(sc.figure) : '';
-export function chatGroups(screens) {
+export const chatFits = (screens, ids) => uocMan(ids.map(i => screens[i])).vua;
+export function chatGroups(screens, fits = chatFits) {
   const groups = [];
-  let cur = [], key = '';
-  const close = () => { if (cur.length) groups.push(cur); cur = []; key = ''; };
+  let run = [], key = ''; // run: các lượt đọc đang chờ bước làm
+  // lượt đọc không đi cùng bước làm: gom liền nhau thành màn đọc riêng, miễn vừa một màn
+  const reads = list => {
+    let g = [];
+    for (const i of list) { if (g.length && !fits(screens, [...g, i])) { groups.push(g); g = []; } g.push(i); }
+    if (g.length) groups.push(g);
+  };
   screens.forEach((sc, i) => {
     const k = chatFigKey(sc), read = CHAT_READ.includes(sc.type) && !sc.toggle;
-    if ((k && key && k !== key) || sc.type === 'closing') close();
-    cur.push(i);
+    if ((k && key && k !== key) || sc.type === 'closing') { reads(run); run = []; key = ''; }
     key ||= k;
-    if (!read) close();
+    if (read) { run.push(i); return; }
+    let j = run.length; // giữ lại cùng màn các thẻ sát bước làm, chừng nào còn vừa
+    while (j > 0 && fits(screens, [...run.slice(j - 1), i])) j--;
+    reads(run.slice(0, j));
+    groups.push([...run.slice(j), i]);
+    run = []; key = '';
   });
-  close();
+  reads(run);
   return groups;
 }
 /* Màn giới thiệu (thầy chốt 01/12/2026), chỉ ở màn theo bước, thêm đúng một lần chạm "Bắt đầu".
@@ -600,6 +613,7 @@ export function renderChatLesson(root, topic, options = {}) {
           h += `<button class="chat-choice" type="button" data-sao="${p}sel:${i}" aria-pressed="${st.sel === i}"${crossed ? ' data-wrong disabled' : ''}>${text(q.opts[i].t)}</button>`;
         } else {
           const mark = reveal && q.opts[i].ok ? 'right' : bad.includes(i) ? 'wrong' : 'dim';
+          if (buoc && reveal && mark === 'dim') continue; // màn theo bước: xong câu chỉ giữ đáp án đúng và đáp án đã chọn sai, đủ chỗ cho lời giải
           h += `<div class="chat-choice" data-mark="${mark}">${text(q.opts[i].t)}</div>`;
         }
       }
@@ -643,8 +657,9 @@ export function renderChatLesson(root, topic, options = {}) {
       if (state.tries === 1 && !done) h += feedback(saoHint(q, state), 'wrong');
     } else {
       // có câu tương tự: câu gốc giữ dấu đã chọn (chưa lộ đáp án cho tới khi xong), rồi câu tương tự
-      h += saoQuestionHTML(q, state, false, false, ''); // câu gốc không lộ đáp án; lời giải là của câu tương tự
-      h += feedback(saoHint(q, state), 'wrong');
+      // màn theo bước: bỏ câu gốc, chỉ còn lời nhắc rồi câu tương tự, để cả màn không phải cuộn (thầy chốt 01/12/2026)
+      if (!buoc) h += saoQuestionHTML(q, state, false, false, ''); // câu gốc không lộ đáp án; lời giải là của câu tương tự
+      if (!buoc || !alt.done) h += feedback(saoHint(q, state), 'wrong');
       h += tag('Câu tương tự', 'again') + saoQuestionHTML(alt.q, alt, live && !alt.done, alt.done, 'p.');
     }
     if (done) {
@@ -885,6 +900,27 @@ export function renderChatLesson(root, topic, options = {}) {
     while (visits.length - 1 < end) { visits.push(buocState(visits.length)); closingResult(visits.length - 1); }
   }
   const INTERACT = 'button,.chat-choice,.cat-hit,.th-tok.live,.hs-grid.live';
+  /* Chữ trong hình mẫu (thầy góp 01/12/2026): hình SVG co theo bề ngang màn nên chữ 28 trong hình có thể thành ~26px,
+     lệch hẳn chữ đọc 18px. Lấy cỡ chữ chính của hình (cỡ có nhiều chữ nhất), quá ~1,15 lần chữ đọc thì thu hẹp hình
+     cho chữ về đúng cỡ đó (1,15: chữ có chân trong hình cần to hơn chút mới cao bằng chữ x của chữ đọc). Hình TikZ dịch sẵn
+     (chữ đã thành nét vẽ) không có <text>, giữ nguyên. */
+  function chuHinh(box) {
+    const doc = parseFloat(getComputedStyle(shell).getPropertyValue('--mb-chu')) || 18, dich = doc * 1.15;
+    for (const svg of box.querySelectorAll('.chat-figure svg[viewBox]')) {
+      if (svg.closest('mjx-container')) continue;
+      const vb = svg.viewBox.baseVal, dem = new Map();
+      for (const t of svg.querySelectorAll('text')) {
+        const c = parseFloat(getComputedStyle(t).fontSize);
+        if (c) dem.set(c, (dem.get(c) || 0) + (t.textContent || '').length);
+      }
+      if (!dem.size || !vb?.width) continue;
+      const chinh = [...dem].sort((a, b) => b[1] - a[1])[0][0];
+      svg.style.maxWidth = '';
+      // màn giới thiệu đang che (chưa có bề ngang): lấy bề ngang màn
+      const rong = svg.getBoundingClientRect().width || Math.min(innerWidth, 620) - 8;
+      if (chinh * rong / vb.width > dich * 1.08) svg.style.maxWidth = Math.round(vb.width * dich / chinh) + 'px';
+    }
+  }
   function buocShow(focus) {
     fillGroup();
     const g = view ?? curGroup(), last = visits.length - 1, ids = groups[g];
@@ -921,6 +957,7 @@ export function renderChatLesson(root, topic, options = {}) {
     const added = [put(sayIn, say.map(s => `<p>${s}</p>`).join('')), put(stage, fig), put(cardsBox, cards.join('')),
       put(bodyBox, body.map(el => el.outerHTML).join('')), put(fbBox, fb ? fb.outerHTML : '')].flat();
     sayIn.parentNode.hidden = !say.length;
+    chuHinh(stage);
     // có câu hỏi dưới hình: thu nhỏ hình để thấy đáp án; thêm thẻ nữa thì thu nhỏ cả khung thẻ
     stream.classList.toggle('mb-ask', !!body.length);
     stream.classList.toggle('mb-tight', !!(cards.length && body.length));

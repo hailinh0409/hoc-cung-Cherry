@@ -57,6 +57,11 @@ câu lấy sao …
 
 **Độ dài:** khoảng 5–9 lượt chat mỗi trạm. Lời Cherry ngắn, không cắt bước suy luận. Một trạm cần gánh cả định nghĩa lẫn quy tắc thì được dài hơn, khoảng 10 lượt. **Không tách trạm** chỉ để rút ngắn (thầy chốt 01/12/2026).
 
+**Mỗi màn đọc hết trên một màn điện thoại, không phải cuộn** (thầy chốt 01/12/2026 sau khi học thử k8-b1). Ít chữ quan trọng hơn ít lần chạm.
+- Mỗi thẻ chỉ một ý.
+- Ví dụ tách khỏi thẻ.
+- `\luuy` nhiều ý thì tách ra, mỗi ý kèm một câu thử minh họa. Ý phụ chuyển sang `\tomtat`.
+
 **Trạm không có thẻ trong SGK** (ví dụ trạm giải bài toán thực tế): tự lập thẻ ghi cách làm, phát biểu đủ ý (thầy chốt 01/12/2026).
 
 ## 4. Tự kiểm trước khi giao
