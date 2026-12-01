@@ -8,6 +8,8 @@ Mỗi bài SGK là một chặng nhỏ, chia thành **4–6 trạm**. Mỗi tr�
 
 ## Khung một bài
 
+> **Trình tự phần chat theo [chuan-su-pham.md](chuan-su-pham.md)** (thầy chốt 01/12/2026): khám phá → thẻ → đọc hiểu → ví dụ → tự làm. Khung dưới đây chỉ minh họa cú pháp, **không phải thứ tự dạy** (thẻ không đặt ngay sau câu hỏi của Cherry).
+
 ```latex
 \chude{Tên bài}
 
