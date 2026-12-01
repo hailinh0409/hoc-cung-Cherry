@@ -893,8 +893,10 @@ function onTap(){
   $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),lab=(isTL(t)?'TL':'TN')+((isTL(t)?tl:tn).indexOf(t)+1);
     if(isTL(t))return tlDe(t,lab);
     const n=t.levels.reduce((s,l)=>s+l.qs.length,0);
+    // sinh số trước (đúng bộ số sẽ hiện) để tải trước hình, công thức của cả đề; nút chờ tải xong (client/tai-truoc.js)
+    let qs=null;try{qs=deQs(t)}catch(e){}
     overlay(`<h2>${lab} · ${esc(t.title)}</h2><p>${n} câu · không có gợi ý, không giới hạn tim. Làm xong mới xem điểm.</p><button class="btn" id="dGo">Bắt đầu làm đề</button><button class="btn alt" id="dNo">Để sau</button>`);
-    $('#dGo').onclick=()=>{closeOvl();startDe(t)};$('#dNo').onclick=closeOvl});
+    $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};$('#dNo').onclick=closeOvl;if(qs)choNut($('#dGo'),qs.map(({raw,...q})=>q))});
   $$('#ontapBody [data-ds]').forEach(b=>b.onclick=()=>{sfx.tap();tOpts(byId(b.dataset.ds))});
   $('#deNew')&&($('#deNew').onclick=()=>{sfx.tap();bankNewDe(curK,d=>{closeOvl();sfx.ok();if(special){BANKON=false;curT=d}qedit(d)})})}
 
@@ -944,7 +946,8 @@ function tlDe(t,lab){
   $$('#tlBody .rpb').forEach((b,i)=>{const q=qs.find(x=>x.key===b.dataset.k);if(q)b.onclick=e=>reportQ({...q,tid:t.id,title:t.title},e.currentTarget)});
   $('#tlEd')&&($('#tlEd').onclick=()=>{sfx.tap();qedit(t)});
   $('#tlOk')&&($('#tlOk').onclick=()=>{sfx.ok();P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;save();syncMine();toast('Giỏi lắm! Nhớ mang vở cho thầy xem nhé.');tlDe(t)})}
-function startDe(t){curT=t;let qs;try{qs=t.levels.flatMap((l,li)=>l.qs.map(q=>inst(q,{tid:t.id,level:li,title:t.title})))}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
+const deQs=t=>t.levels.flatMap((l,li)=>l.qs.map(q=>inst(q,{tid:t.id,level:li,title:t.title})));
+function startDe(t,qs0){curT=t;let qs=qs0;if(!qs)try{qs=deQs(t)}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   if(!qs.length)return msgBox('Đề trống','Đề này chưa có câu hỏi.');
   newG('de',qs,{t});hud();show('play');renderQ()}
 
@@ -1122,7 +1125,8 @@ function startRank(){if(ACC.teacher&&!TEACHER)return;if(rankLock()||(!ACC.teache
   let qs;try{qs=picks.map(x=>rankInst(x))}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   newG('rank',qs,{used:0});G.tot=qs.reduce((a,q)=>a+qLim(q),0);hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
   overlay(`${emblem(tierMe(),80)}<h2>Sẵn sàng?</h2><p>${qs.length} câu · không gợi ý · ${fmtT(G.tot)} cho cả trận, được bỏ qua câu để làm sau. Thoát giữa trận vẫn bị tính kết quả.</p><button class="btn" id="go">Bắt đầu trận</button><button class="btn alt" id="gb">Để sau</button>`);
-  $('#go').onclick=()=>{sfx.tap();closeOvl();G.started=true;rankSeen(qs);save();renderQ()};$('#gb').onclick=()=>{closeOvl();ranked()}}
+  $('#go').onclick=()=>{sfx.tap();closeOvl();G.started=true;rankSeen(qs);save();renderQ()};$('#gb').onclick=()=>{closeOvl();ranked()};
+  choG()} // câu đã rút sẵn ở trên: tải trước đúng các câu đó; đồng hồ chỉ chạy khi bấm Bắt đầu trận (renderQ)
 /* Bài kiểm tra thăng hạng: PROMO_N câu theo cơ cấu mức của bậc sắp lên, ít nhất một nửa không phải trắc nghiệm chọn đáp án. */
 function promoMix(to){const w=[...(RANK_BY_TIER[to]||RANK_PICK)];let add=PROMO_N-w.reduce((a,b)=>a+b,0);const ix=w.map((n,i)=>n?i:-1).filter(i=>i>=0).reverse();for(let k=0;add>0;k++,add--)w[ix[k%ix.length]]++;return w}
 function promoPicks(to){const R=rankPools(ACC.khoi),picks=rankMix(R,promoMix(to)),used=new Set(picks.map(x=>x.q.key)),nonMC=x=>x.q.type!=='ex',need=Math.ceil(picks.length/2);
@@ -1135,7 +1139,7 @@ function startPromo(){const t=tierMe(),to=t+1;if(to>TOP||rankLock()||!barFull(t,
   newG('rank',qs,{used:0,promo:{from:t,to},ok3:0,wk:[]});G.tot=qs.reduce((a,q)=>a+qLim(q),0);hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';$('#modeLbl').textContent='Thăng hạng';
   const T=TIERS[to],n3=qs.filter(q=>(q.level||0)>=2).length,need3=Math.min(promoNeed3(to),n3);
   overlay(`${emblem(to,80)}<h2>Thi lên ${T.n}</h2><p>${qs.length} câu · ${fmtT(G.tot)} cho cả bài · không gợi ý.<br>Cần đạt <b>${Math.round(promoPass(to)*100)}%</b> điểm bài${need3?` và đúng ít nhất <b>${need3} câu mức 3</b>`:''}. Trả lời sai bị trừ điểm; chưa chắc thì bỏ qua làm sau.<br>Thoát giữa chừng tính là chưa đạt.</p><button class="btn" id="go">Bắt đầu thi</button><button class="btn alt" id="gb">Để sau</button>`);
-  $('#go').onclick=()=>{sfx.tap();closeOvl();G.started=true;rankSeen(qs);save();renderQ()};$('#gb').onclick=()=>{closeOvl();ranked()}}
+  $('#go').onclick=()=>{sfx.tap();closeOvl();G.started=true;rankSeen(qs);save();renderQ()};$('#gb').onclick=()=>{closeOvl();ranked()};choG()}
 function promoFinish(nOk,tm){const {from,to}=G.promo,mx=G.qs.reduce((s,q)=>s+RANK_PTS[Math.min(3,q.level||0)],0),n3=G.qs.filter(q=>(q.level||0)>=2).length;
   const r=promoResult({score:G.score,max:mx,ok3:G.ok3||0,n3,to}),today=vnDay(),T=TIERS[to];
   P.matches=(P.matches||0)+1;P.pr={d:today,n:(P.pr&&P.pr.d===today?P.pr.n||0:0)+1};
@@ -1219,7 +1223,7 @@ function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{..
   $('#pFol')&&($('#pFol').onclick=()=>{toggleFollow(id);profile(id)});
   if(!own)return;
   $('#pPin')&&($('#pPin').onclick=()=>{sfx.tap();pinForm()});
-  $('#pAva').onclick=()=>{overlay(`<h2>Chọn avatar</h2><div class="avas">${Object.keys(AVA_NEO).map((k,j)=>[AVA_MOI+j,AVA_TEN[k]]).concat(ANIMALS.map((a,i)=>[i,a.n])).map(([i,n])=>`<button data-a="${i}" class="${i===P.avatar?'on':''}">${avatar(i,64,P.eq)}<small>${n}</small></button>`).join('')}</div><button class="btn alt" id="ac">Đóng</button>`);
+  $('#pAva').onclick=()=>{overlay(`<h2>Chọn avatar</h2><div class="avas">${Object.keys(AVA_NEO).map((k,j)=>[AVA_MOI+j,AVA_TEN[k]]).map(([i,n])=>`<button data-a="${i}" class="${i===P.avatar?'on':''}">${avatar(i,64,P.eq)}<small>${n}</small></button>`).join('')}</div><button class="btn alt" id="ac">Đóng</button>`);
     $$('#panel [data-a]').forEach(b=>b.onclick=()=>{P.avatar=+b.dataset.a;save();syncMine();closeOvl();profile(id)});$('#ac').onclick=closeOvl};
   $('#pNick').onclick=()=>{overlay(`<h2>Nickname</h2><p>Bạn bè thấy nickname cùng họ tên thật của em.</p><form id="nf"><input class="name" id="nm" maxlength="20" value="${esc(P.nick)}" placeholder="Ví dụ: Cherry 8A"><button class="btn" type="submit">Lưu</button></form><button class="btn alt" id="nc">Hủy</button>`);
     $('#nc').onclick=closeOvl;$('#nf').onsubmit=e=>{e.preventDefault();P.nick=$('#nm').value.trim().slice(0,20);save();syncMine();closeOvl();profile(id)}};
@@ -1445,11 +1449,13 @@ function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
   if(tr){overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${t.trams.length}</p><div class="num">${i+1}</div><h2 style="font-size:26px">${esc(tr.name)}</h2>
     <p>${items.length} câu chấm sao. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button><button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button></div>`);
-    $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)};return}
+    $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)};choG();return}
   const cnt=[0,1,2].map(m=>items.filter(x=>x.m===m).length);
   overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.ch?'Chương '+L.ch.n+' · '+esc(L.ch.title):esc(t.title)}</p><div class="num">${L?(L.lt?L.coin:L.num):'★'}</div><h2 style="font-size:26px">${esc(L?(L.title):t.title)}</h2>
     <p>${items.length} câu, khó dần: ${cnt[0]} nhận biết · ${cnt[1]} thông hiểu · ${cnt[2]} vận dụng<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button>${hasTheory(t)?`<button class="btn alt thbtn" id="th">${bookSVG} Xem lý thuyết</button>`:''}</div>`);
-  $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();openTheoryReview(t)})}
+  $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();openTheoryReview(t)});choG()}
+// Tải trước (client/tai-truoc.js) đúng các câu sắp ra (đã sinh số): nút #go chờ tải xong, có hạn giờ, không khóa học sinh.
+const choG=()=>choNut($('#go'),G.qs.map(({raw,...q})=>q));
 function startReview(){const ix=qIndex(),used=new Set(),picks=[];
   for(const [k] of nbList(ix).sort((a,b)=>String(a[1].due).localeCompare(String(b[1].due)))){if(picks.length>=10)break;const x=pickTwin(k,ix,used);if(!x)continue;used.add(x.q.key);picks.push([k,x])}
   if(!picks.length)return msgBox('Làm lại câu sai','Chưa có câu sai nào làm lại được hôm nay.');

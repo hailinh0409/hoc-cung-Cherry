@@ -27,9 +27,10 @@ function avatarAnh(n,sz,eq){eq=eq||{};const it=k=>eq[k]&&ITEM[eq[k]];
  const nenSvg=!mb&&bg?`<svg viewBox="0 0 100 100">${bg.svg()}</svg>`:'';
  const khung=mf?`<img class="k" src="${AVA_DIR}khung/${mf[0][0]}.webp" style="${avaF(avaLoc(mf[0],mf[1])).slice(1)}" alt="">`:fr?`<svg class="k0" viewBox="0 0 100 100">${fr.svg()}</svg>`:'';
  return `<span class="ava avx" style="width:${sz}px;height:${sz}px"><span class="c" style="${nen}">${nenSvg}<span class="i">${h}</span></span>${khung}</span>`}
-/* chặn avatar() cũ: số >= 12 là bạn mới, còn lại vẽ con vật như cũ */
-const avatarConVat=avatar;
-avatar=function(i,sz,eq){i=i|0;sz=sz||44;return i>=AVA_MOI&&AVA_NEO['a'+(i-AVA_MOI+1)]?avatarAnh('a'+(i-AVA_MOI+1),sz,eq):avatarConVat(i,sz,eq)};
+/* chặn avatar() cũ: số >= 12 là bạn mới. Thầy bỏ avatar con vật (01/12/2026, con vật để dành làm pet):
+   em nào còn số 0..11 (con vật cũ, kể cả tài khoản mới mặc định 0) thì hiện một bạn mới tương ứng. avatarConVat giữ cho pet sau này. */
+const avatarConVat=avatar,AVA_SO=Object.keys(AVA_NEO).length||8;
+avatar=function(i,sz,eq){i=i|0;sz=sz||44;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;return AVA_NEO['a'+(i-AVA_MOI+1)]?avatarAnh('a'+(i-AVA_MOI+1),sz,eq):avatarConVat(i,sz,eq)};
 document.head.insertAdjacentHTML('beforeend',`<style>.avx{position:relative;display:block;flex:none}.avx .c{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;overflow:hidden;background:#cfe3ff}
 .avx .c>svg{position:absolute;top:0;left:0;width:100%;height:100%}.avx .i{position:absolute;left:5%;top:10%;width:90%;height:90%}
 .avx img{position:absolute;display:block;pointer-events:none}.avx .b{left:0;top:0;width:100%;height:100%}
