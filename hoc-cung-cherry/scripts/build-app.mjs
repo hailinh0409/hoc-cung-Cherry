@@ -2,6 +2,8 @@
 //   node scripts/build-app.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
+import { createHash } from 'node:crypto';
+import { gvSource } from './gv-nguon.mjs';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const strip = s => s.replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '');
 // Máy cũ / máy yếu (Chrome < 85, Safari < 14): chỉ một cú pháp mới (?. ?? ||= …) là cả app không chạy.
@@ -64,6 +66,11 @@ const b = js.lastIndexOf('})();', js.lastIndexOf('</script>'));
 if (a < 0 || b < a) throw new Error('Không tìm thấy khối khởi động artifact');
 js = js.slice(0, a) + js.slice(b + 5);
 
+// Công cụ giáo viên: file riêng public/gv.js, chỉ tải khi thầy đăng nhập (client/app.js loadGV). Máy học sinh không tải.
+const gv = transformSync(gvSource(), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '/*@@GV@@*/', '');
+js = must(js, '@@GVV@@', createHash('sha1').update(gv).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/gv.js', import.meta.url), gv);
 writeFileSync(new URL('../public/app.html', import.meta.url), oldPhones(head + css + mj + R('client/body.html') + js));
 writeFileSync(new URL('../lib/items.js', import.meta.url), '// SINH TỰ ĐỘNG từ client/items.js bởi scripts/build-app.mjs. Không sửa trực tiếp.\n' + R('client/items.js') + '\nexport { ITEMS, ITEM, SPECIAL, SLOTS, RAR };\n');
-console.log('Đã tạo public/app.html và lib/items.js');
+console.log('Đã tạo public/app.html, public/gv.js và lib/items.js');

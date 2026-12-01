@@ -25,6 +25,7 @@ Chủ dự án: **thầy Phan Hải Linh** (GitHub `hailinh0409`). Thầy là ng
 ## 2. Cấu trúc mã (thư mục `hoc-cung-cherry/`)
 
 - `client/` — giao diện một trang (`app.js`, `real.js`, `body.html`, `head.html`, `app1.css`, `app2.css`, …).
+  **Công cụ chỉ giáo viên dùng** (Ngân hàng câu hỏi, sửa câu, tài khoản, giao bài, Theo dõi…) nằm ở `client/gv.js`, ghép thành `public/gv.js`, chỉ tải khi thầy đăng nhập (thầy chốt 02/12/2026, để máy học sinh nhẹ). Tính năng mới chỉ cho giáo viên thì viết vào đây, không viết vào `app.js`.
   **Không sửa trực tiếp `public/app.html` và `lib/items.js`**: hai file này được sinh bằng `node scripts/build-app.mjs`. Sửa `client/` xong phải chạy lệnh này và commit cả file sinh ra.
 - `app/api/` — máy chủ Next.js (đăng nhập, đồng bộ, lưu tiến độ, chức năng giáo viên).
 - `lib/` — dùng chung: `latex.js` (bộ đọc câu hỏi LaTeX, dùng cả ở máy chủ, giao diện và script), `params.js` (câu có tham số), `srs.js` (lịch ôn), `validate.js` (chống gian lận), `topics.js`, `figcode.js` (hình TikZ).

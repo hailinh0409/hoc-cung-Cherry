@@ -110,7 +110,7 @@ function login(view='in',msg='',pre={}){show('login');const w=$('#lwrap');
     }catch(err){sfx.no();login(view,esc(err.message),{...P0,choose:$('#lK')?[...$('#lK').options].map(o=>o.value):undefined})}}}
 async function onLogin(r){TEACHER=r.acc.role==='teacher';SERVERP=r.data||null;
   topicVersion=''; lastCatalog=0;
-  try{await loadAll(true)}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok';
+  try{await Promise.all([loadAll(true),TEACHER?loadGV():null])}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok'; // thầy: tải thêm công cụ giáo viên (public/gv.js)
   if(TEACHER)enter({id:'gv',name:r.acc.name||'Giáo viên',khoi:'8',teacher:true});else enter(r.acc,r.isDefault)}
 function start(){started=true;if(SESS){const s=SESS;SESS=null;onLogin(s)}else login()}
 (async()=>{try{const me=await api('/api/me');if(me&&me.acc)SESS=me}catch(e){}DBSTATE='ok';if(!started)start();else if(!ACC&&SESS){const s=SESS;SESS=null;onLogin(s)}})();
