@@ -81,6 +81,27 @@ export function chatGroups(screens) {
   close();
   return groups;
 }
+/* Màn giới thiệu (thầy chốt 01/12/2026), chỉ ở màn theo bước, thêm đúng một lần chạm "Bắt đầu".
+   Màn riêng, không gộp vào màn đầu trạm: Cherry to ở giữa màn, bong bóng ngay dưới, chữ nhỏ bên dưới, nút ở đáy;
+   không sân khấu hình, không thẻ.
+   - trạm 1 (mở bài): "Chào \ten! Bài này mình cùng học <tên bài> nhé!" + chương, bài + danh sách tên các trạm;
+   - trạm 2 trở đi: "Chào \ten! Trạm này ta cùng học <tên trạm> nhé!" + "Trạm k/n" + \muctieu.
+   Tên viết thường chữ đầu cho tự nhiên. "Làm lại lấy 3 sao" (mode 'sao') vào thẳng câu lấy sao: không giới thiệu.
+   Không có cú pháp mới trong .tex: lấy từ tên bài, tên trạm, \muctieu. */
+const chatLower = s => String(s || '').charAt(0).toLowerCase() + String(s || '').slice(1);
+export function chatIntro(trams, i, lesson, mode) {
+  if (mode === 'sao' || !trams?.[i]) return null;
+  const L = lesson || {};
+  if (!i) return {
+    face: 'chao', say: `Chào \\ten! Bài này mình cùng học ${chatLower(L.title || trams[0].name)} nhé!`,
+    kick: [L.ch ? `Chương ${L.ch.n}. ${L.ch.title}` : '', L.num ? `Bài ${L.num}` : ''].filter(Boolean).join(' · '),
+    list: trams.map(tr => tr.name),
+  };
+  return {
+    face: 'chao', say: `Chào \\ten! Trạm này ta cùng học ${chatLower(trams[i].name)} nhé!`,
+    kick: `Trạm ${i + 1}/${trams.length}`, goal: trams[i].goal || '',
+  };
+}
 export const chatTapNow = sc => ['quiz', 'calc', 'tap', 'region', 'mau'].includes(sc.type);
 export function chatMauAuto(kind, p, state) {
   if (kind.can) return true;
@@ -431,6 +452,8 @@ export function renderChatLesson(root, topic, options = {}) {
   if (firstSao >= 0 && visits.length > firstSao) visits = visits.slice(0, firstSao);
   if (options.fresh) { visits = []; storage.write(null); } // học lại từ đầu (sai hết câu lấy sao)
   let complete = Boolean(saved?.complete && visits.length === screens.length);
+  // màn giới thiệu: chỉ khi vào trạm từ đầu (đang học dở thì vào thẳng màn đang học)
+  const intro = buoc && options.intro && !options.startAtSao && !visits.length ? options.intro : null;
   let busy = false, focusedPart = 0, seenOptions = 0, toastTimer;
   const anchors = new Map(), rows = [];
   const title = options.title || topic.title || 'Chat với Cherry';
@@ -737,7 +760,7 @@ export function renderChatLesson(root, topic, options = {}) {
     return {};
   }
   const turn = html => `<div class="chat-turn">${CHAT_AVATAR}<div class="chat-col">${html}</div></div>`;
-  if (buoc) root.innerHTML = `<div class="cherry-chat is-tram is-buoc" role="region" aria-label="${chatEscape(title)}">
+  if (buoc) root.innerHTML = `<div class="cherry-chat is-tram is-buoc${intro ? ' mb-intro-on' : ''}" role="region" aria-label="${chatEscape(title)}">
     <div class="mb-top">${options.onClose ? '<button class="chat-close" type="button" data-close aria-label="Đóng">×</button>' : ''}
       <div class="chat-progress" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100"><b></b></div><span class="mb-star"></span></div>
     <div class="chat-current"><small>${chatEscape(options.title || '')}</small>${text(topic.title || '')}</div>
@@ -745,6 +768,10 @@ export function renderChatLesson(root, topic, options = {}) {
     <div class="chat-feed"><div class="chat-stream"><div class="mb-stage"></div><div class="mb-cards"></div><div class="mb-body"></div></div></div>
     <div class="chat-dock mb-foot"><div class="mb-fb" role="status"></div><div class="mb-row">
       <button type="button" class="mb-side" data-back aria-label="Quay lại bước trước">‹</button><button type="button" class="mb-side" data-cards>Xem thẻ</button><button type="button" data-next>Tiếp tục</button></div></div>
+    ${intro ? `<div class="mb-intro"><div class="mb-ihero"><img class="mb-iface" alt="Cherry" width="150" height="150" src="${chatImg(intro.face)}">
+      <div class="mb-ibub">${text(intro.say)}</div>
+      <div class="mb-imeta">${intro.kick ? `<small>${text(intro.kick)}</small>` : ''}${intro.goal ? `<p>${text(intro.goal)}</p>` : ''}${intro.list ? `<ol>${intro.list.map(s => `<li>${text(s)}</li>`).join('')}</ol>` : ''}</div></div>
+      <div class="mb-row"><button type="button" data-start>Bắt đầu</button></div></div>` : ''}
     <dialog class="chat-pane mb-sheet" aria-label="Thẻ kiến thức"></dialog>
     <div class="chat-toast" role="status" hidden></div>
   </div>`;
@@ -776,6 +803,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const [sayIn, stage, cardsBox, bodyBox, fbBox] = ['.mb-sayin', '.mb-stage', '.mb-cards', '.mb-body', '.mb-fb'].map($);
   const foot = $('.mb-foot'), sheet = $('.mb-sheet'), face = $('.mb-face'), starBox = $('.mb-star');
   const backBtn = $('[data-back]'), cardsBtn = $('[data-cards]');
+  if (intro) typeset($('.mb-intro'));
   if (buoc) rows.push(stream); // thao tác chạm/kéo chỉ nhận trong màn đang hiện
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
     if (!follow) return;
@@ -1384,6 +1412,7 @@ export function renderChatLesson(root, topic, options = {}) {
     else if (target === pip) scroll(rows.at(-1)?.querySelector('.chat-figure'));
     else if (target.hasAttribute('data-back')) { view = Math.max(0, (view ?? curGroup()) - 1); buocShow(); dock(); }
     else if (target.hasAttribute('data-cards')) showCards();
+    else if (target.hasAttribute('data-start')) { clearMath(target.closest('.mb-intro')); target.closest('.mb-intro').remove(); shell.classList.remove('mb-intro-on'); next.focus({ preventScroll: true }); }
     else if (target.dataset.part !== undefined) {
       const p = Number(target.dataset.part);
       toc.close();

@@ -272,3 +272,22 @@
 .mb-ask .mb-stage .chat-figure svg,.mb-ask .mb-stage .chat-figure img{max-height:28vh}
 .mb-tight .mb-stage .chat-figure svg,.mb-tight .mb-stage .chat-figure img{max-height:22vh}
 .mb-tight .mb-cards{max-height:30vh}
+/* Màn giới thiệu bài / trạm (thầy chốt 01/12/2026): Cherry to ở giữa màn, bong bóng ngay dưới, chữ nhỏ, nút Bắt đầu ở đáy.
+   Cherry hiện ra: phóng nhẹ rồi nhún (0,45 giây), tắt khi máy đặt giảm chuyển động. */
+.mb-intro-on>.chat-current,.mb-intro-on>.mb-talk,.mb-intro-on>.chat-feed,.mb-intro-on>.mb-foot{display:none}
+.mb-intro{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.mb-ihero{margin:auto 0;padding:8px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.mb-iface{width:min(150px,22vh);height:min(150px,22vh);object-fit:contain;transform-origin:50% 100%;animation:mb-pop .45s ease-out both}
+.mb-ibub{position:relative;margin-top:14px;max-width:420px;border:2px solid #e3e8ea;border-radius:18px;background:#fff;padding:12px 16px;font-size:19px;line-height:1.45;font-weight:800;color:#37464d;animation:mb-in .35s .15s ease-out both}
+.mb-ibub::before{content:"";position:absolute;left:50%;top:-11px;width:18px;height:18px;margin-left:-9px;background:#fff;border-left:2px solid #e3e8ea;border-top:2px solid #e3e8ea;transform:rotate(45deg)}
+.mb-imeta{margin-top:14px;max-width:420px;color:#8a979c;font-size:15px;font-weight:700;line-height:1.4}
+.mb-imeta small{display:block;font:800 13px Nunito,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.mb-imeta p{margin:6px 0 0;color:#526b72}
+.mb-imeta ol{list-style:none;counter-reset:mb;margin:10px 0 0;padding:0;display:grid;gap:6px;text-align:left}
+.mb-imeta li{counter-increment:mb;display:flex;align-items:center;gap:8px;color:#526b72}
+.mb-imeta li::before{content:counter(mb);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#ffd23f;color:#5a4300;font:800 13px Nunito,system-ui,sans-serif}
+.mb-intro .mb-row{padding:12px 14px max(16px,env(safe-area-inset-bottom));border-top:2px solid #eef2f3}
+.cherry-chat .mb-row button[data-start]{flex:1;min-height:56px;border:0;font:800 19px "Baloo 2",system-ui,sans-serif;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;border-radius:16px;letter-spacing:.03em;text-transform:uppercase}
+@keyframes mb-pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.06)}80%{transform:scale(.97)}100%{transform:none}}
+@keyframes mb-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.mb-iface,.mb-ibub{animation:none}}

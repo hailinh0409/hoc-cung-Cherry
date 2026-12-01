@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseBank } from '../lib/latex.js';
-import { chatPlan, chatGroups, chatTapNow, chatMauAuto } from '../client/chat.js';
+import { chatPlan, chatGroups, chatTapNow, chatMauAuto, chatIntro } from '../client/chat.js';
 import { hinhHocPick, hinhHocCheck, hinhHocReady } from '../client/hinhhoc.js';
 
 const bai = ma => parseBank(readFileSync(new URL(`../ngan-hang/tram/${ma.replace(/-.*/, '').replace('k', 'lop')}/${ma}.tex`, import.meta.url), 'utf8'));
@@ -70,4 +70,46 @@ test('bật màn theo bước đúng các bài đã duyệt, theo mã bài', () 
   const set = src.match(/MAN_BUOC=new Set\(\[([^\]]*)\]\)/)[1].match(/k\d+-b\d+/g);
   assert.deepEqual(set.sort(), ['k6-b12', 'k6-b4', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b8']);
   assert.match(src, /buoc:manBuoc\(t\)/);
+});
+
+test('màn giới thiệu: trạm 1 giới thiệu bài, trạm 2 trở đi giới thiệu trạm, làm lại lấy sao thì không', () => {
+  const trams = bai('k8-b1').trams, L = { num: 1, title: 'Đơn thức', ch: { n: 1, title: 'Đa thức' } };
+  const dau = chatIntro(trams, 0, L, false);
+  assert.equal(dau.face, 'chao');
+  assert.equal(dau.say, 'Chào \\ten! Bài này mình cùng học đơn thức nhé!');
+  assert.equal(dau.kick, 'Chương 1. Đa thức · Bài 1');
+  assert.deepEqual(dau.list, ['Nhận ra đơn thức', 'Thu gọn đơn thức', 'Tìm hệ số, phần biến, bậc', 'Cộng, trừ đơn thức đồng dạng']);
+  for (const i of [1, 2, 3]) {
+    const v = chatIntro(trams, i, L, false);
+    assert.equal(v.face, 'chao');
+    assert.equal(v.kick, `Trạm ${i + 1}/4`);
+    assert.equal(v.goal, trams[i].goal);
+    assert.ok(!v.list);
+  }
+  assert.equal(chatIntro(trams, 1, L, false).say, 'Chào \\ten! Trạm này ta cùng học thu gọn đơn thức nhé!');
+  assert.equal(chatIntro(trams, 3, L, false).say, 'Chào \\ten! Trạm này ta cùng học cộng, trừ đơn thức đồng dạng nhé!');
+  assert.ok(chatIntro(trams, 1, L, 'lai')); // học lại từ đầu: vẫn giới thiệu
+  for (const i of [0, 1, 3]) assert.equal(chatIntro(trams, i, L, 'sao'), null); // "Làm lại lấy 3 sao"
+  // chỉ bài màn theo bước mới có; chat.js không hiện khi vào thẳng câu lấy sao hoặc đang học dở
+  const tram = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
+  assert.match(tram, /intro:manBuoc\(t\)\?chatIntro\(t\.trams,i,L,mode\):null/);
+  const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
+  assert.match(chat, /const intro = buoc && options\.intro && !options\.startAtSao && !visits\.length/);
+});
+
+test('k8-b1: hình hộp TikZ ở mở bài trạm 1, khép vòng trạm 2 và trạm 4, cùng một khối', () => {
+  const t = bai('k8-b1'), src = tr => chatPlan(tr.chat, []).screens.map(s => s.figure?.src).filter(s => /tikzpicture/.test(s || ''));
+  const [a, b, c, d] = t.trams.map(src);
+  assert.equal(a.length, 1); assert.equal(b.length, 1); assert.equal(c.length, 0); assert.equal(d.length, 1);
+  assert.equal(new Set([...a, ...b, ...d]).size, 1);
+  assert.match(a[0], /\{\$3x\$\}[\s\S]*\{\$x\$\}[\s\S]*\{\$y\$\}/);
+});
+
+test('kho hình dịch trên máy (ngan-hang/hinh): sha1 khớp mã TikZ, hình không lỗi thì có file .svgz', async () => {
+  const { docDanhMuc, svgzMay, sha1 } = await import('../scripts/dich-tikz.mjs');
+  const dm = docDanhMuc();
+  for (const [h, x] of Object.entries(dm)) {
+    assert.equal(sha1(x.tikz), h);
+    if (!x.loi) assert.ok(svgzMay(h), h + ' thiếu file .svgz');
+  }
 });
