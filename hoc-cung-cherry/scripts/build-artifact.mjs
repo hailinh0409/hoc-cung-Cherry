@@ -99,6 +99,11 @@ js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 // Artifact chỉ có một trang: nhúng ảnh Cherry (public/cherry/*.webp) thay cho đường dẫn tải riêng của bản thật
 js = must(js, "CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V", "CHERRY_IMG[n]=CHERRY_DATA[n]");
 js = must(js, 'const CHERRY_V=1,', 'const CHERRY_DATA=' + JSON.stringify(Object.fromEntries(readdirSync(new URL('../public/cherry/', import.meta.url)).filter(f => f.endsWith('.webp')).map(f => [f.slice(0, -5), 'data:image/webp;base64,' + readFileSync(new URL('../public/cherry/' + f, import.meta.url)).toString('base64')]))) + ';const CHERRY_V=1,');
+// Ảnh đời sống \anh (public/tinh-huong/*.webp): bản thật tải file riêng, artifact một trang thì nhúng
+const ANH_DIR = new URL('../public/tinh-huong/', import.meta.url);
+const anhData = (() => { try { return readdirSync(ANH_DIR).filter(f => f.endsWith('.webp')); } catch { return []; } })()
+  .map(f => ['tinh-huong/' + f, 'data:image/webp;base64,' + readFileSync(new URL(f, ANH_DIR)).toString('base64')]);
+js = must(js, 'const CHAT_ANH_DATA = null;', 'const CHAT_ANH_DATA = ' + JSON.stringify(Object.fromEntries(anhData)) + ';');
 js = must(js, 'if(!window.claude||!claude.use)', 'if(!window.DEMO)');
 js = must(js, 'claude.use(', 'DEMO.use(');
 js = must(js, "$('#intro').onclick=()=>{sfx.win();start()};", "$('#intro').onclick=()=>{sfx.win();start()};window.__cherryUp=1;");

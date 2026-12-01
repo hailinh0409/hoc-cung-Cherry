@@ -65,6 +65,10 @@ const CHAT_LABELS = {
 };
 const CHAT_ECHO = ['Tớ hiểu rồi', 'Tiếp đi Cherry', 'Tớ sẵn sàng rồi', 'Được, tiếp nào'];
 const CHAT_FIGURES = { can, 'dang-thuc': dangThuc, 'cat-tuyen': catTuyen };
+// Ảnh đời sống \anh: file riêng public/<thư mục>/<tên>.webp, tải khi tới lượt (loading=lazy), không nhúng vào app.
+// Bản artifact một trang thay dòng dưới bằng bảng ảnh nhúng (scripts/build-artifact.mjs).
+const CHAT_ANH_DATA = null;
+const chatPhotoSrc = src => CHAT_ANH_DATA?.[src] || '/' + src;
 const CHAT_TIKZ = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 const chatEscape = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -187,6 +191,67 @@ function chatExampleSteps(value) {
     else lines[lines.length - 1] += token;
   }
   return lines.map(line => line.trim()).filter(Boolean);
+}
+
+/* ---------- Lời giải ví dụ viết như giáo viên (thầy chốt 01/12/2026) ----------
+   Không đánh số 1. 2. 3. Mỗi bước (dòng \\ của \vidu) thành một hàng của lưới hai cột, thẳng hàng ở dấu quan hệ:
+   - bước chỉ là một biểu thức ($…$, không có =): nối chuỗi "= …" vào hàng trên; bước đầu thì viết lại
+     biểu thức của đề trước ("Tính $A$." → A = bước 1, rồi = bước 2 …);
+   - bước bắt đầu bằng "=": nối tiếp hàng trên;
+   - bước có vế trái riêng (phương trình, bất phương trình, A = B): hàng mới, thẳng hàng ở dấu quan hệ, không thêm "=";
+     riêng khi đang nối chuỗi tính mà bước chỉ có dấu "=" thì nối tiếp: = A = B;
+   - bước có chữ ("Quy đồng mẫu: …", "Do đó …"): dòng chữ trọn hàng, cắt chuỗi.
+   Hàng chỉ phụ thuộc các bước trước nó, nên bấm "Bước tiếp ›" chỉ thêm hàng, không vẽ lại hàng cũ. */
+const CHAT_REL = /^(?:=|<|>|\\(?:leq?|geq?|neq?|approx|Leftrightarrow|Rightarrow|iff)(?![a-zA-Z]))/;
+function chatRelation(tex) {
+  let depth = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const c = tex[i];
+    if (c === '\\') {
+      if (!depth && CHAT_REL.test(tex.slice(i))) return i;
+      i += /^\\(?:[a-zA-Z]+|[\s\S])/.exec(tex.slice(i))[0].length - 1;
+    } else if ('{(['.includes(c)) depth++;
+    else if ('})]'.includes(c)) depth--;
+    else if (!depth && '=<>'.includes(c)) return i;
+  }
+  return -1;
+}
+function chatOnlyEquals(tex) {
+  for (let s = tex, r; (r = chatRelation(s)) >= 0; s = s.slice(r + 1)) if (s[r] !== '=') return false;
+  return true;
+}
+function chatPureMath(line) {
+  const m = /^\$((?:\\.|[^$\\])*)\$([\s\S]*)$/.exec(line.trim());
+  // sau công thức chỉ được có đơn vị/ghi chú trong ngoặc và dấu câu: "$(-5)-3=-8$ (m)."
+  if (!m || /\\begin/.test(m[1]) || !/^\s*(\((?:[^()$]|\$(?:\\.|[^$\\])*\$)*\))?\s*[.;,]?\s*$/.test(m[2])) return null;
+  return { tex: m[1].trim(), tail: m[2].trim() };
+}
+function chatOrigin(body) {
+  const m = /^(?:Tính|Rút gọn|Thu gọn|Bỏ ngoặc|Viết|Đưa|Khai triển|Biến đổi)(?=[\s:])[^$]*\$((?:\\.|[^$\\])*)\$/u
+    .exec(String(body || '').trim());
+  return m && chatRelation(m[1]) < 0 ? m[1].trim() : '';
+}
+export function chatSolutionRows(body, steps) {
+  const origin = chatOrigin(body), rows = [];
+  let mode = ''; // 'calc': đang nối chuỗi "= …"; 'eq': hàng có vế trái riêng; '': sau dòng chữ
+  for (const line of steps) {
+    const math = chatPureMath(line);
+    if (!math) { rows.push({ line }); mode = ''; continue; }
+    const { tex, tail } = math, at = chatRelation(tex);
+    if (at === 0) { rows.push({ lhs: '', rhs: tex, tail }); mode ||= 'calc'; continue; }
+    if (at < 0) {
+      if (mode) rows.push({ lhs: '', rhs: '= ' + tex, tail });
+      else if (origin && !rows.length) rows.push({ lhs: origin, rhs: '= ' + tex, tail });
+      else rows.push({ lhs: tex, rhs: '', tail });
+      mode = 'calc';
+      continue;
+    }
+    if (mode === 'calc' && chatOnlyEquals(tex)) { rows.push({ lhs: '', rhs: '= ' + tex, tail }); continue; }
+    const lhs = tex.slice(0, at).trim();
+    mode = !rows.length && lhs.replace(/\s+/g, '') === origin.replace(/\s+/g, '') ? 'calc' : 'eq';
+    rows.push({ lhs, rhs: tex.slice(at).trim(), tail });
+  }
+  return rows;
 }
 
 // Câu lấy sao trong chat của trạm (thầy chốt 30/11/2026): chấm đáp số như màn câu hỏi (client/app.js same()).
@@ -382,11 +447,25 @@ export function renderChatLesson(root, topic, options = {}) {
   const activeScreen = () => screens[visits.length - 1];
   const setTitle = p => { focusedPart = p; current.textContent = partLabel(p); };
   const save = () => storage.write({ visits, complete });
-  const scroll = (node, animation = true) => {
+  const scrollNow = (node, animation = true) => {
+    // vạch chia phần bị ẩn trong trạm (display:none, không có vị trí): cuộn tới lượt ngay sau nó
+    while (node && node !== 'end' && !node.getClientRects().length) node = node.nextElementSibling || 'end';
     if (!node) return;
-    const top = node.getBoundingClientRect().top - feed.getBoundingClientRect().top + feed.scrollTop - 9;
+    const top = node === 'end' ? feed.scrollHeight :
+      node.getBoundingClientRect().top - feed.getBoundingClientRect().top + feed.scrollTop - 9;
     feed.scrollTo({ top: Math.max(0, top), behavior: animation && !reduced ? 'smooth' : 'instant' });
   };
+  /* Tự trôi xuống lượt mới (sửa lỗi 01/12/2026): lúc vừa thêm, công thức còn ẩn chờ MathJax và ảnh chưa tải nên
+     lượt mới chưa có chiều cao, cuộn bị chặn ở đáy cũ; vẽ xong thì không ai cuộn lại, học sinh phải tự vuốt.
+     Nay ghi nhớ đích cuộn và cuộn lại mỗi khi luồng chat đổi chiều cao (ResizeObserver) trong 3 giây,
+     trừ khi học sinh tự vuốt/lăn. */
+  let follow = null;
+  const scroll = (node, animation = true) => {
+    if (!node) return;
+    follow = { node, until: Date.now() + 3000 };
+    scrollNow(node, animation);
+  };
+  const unfollow = () => { follow = null; };
 
   function figureHTML(sc, state, live = false) {
     const figure = sc.figure;
@@ -443,8 +522,11 @@ export function renderChatLesson(root, topic, options = {}) {
     let body = sc.body || '';
     if (sc.steps?.length) body = body.replace(CHAT_TIKZ, '');
     const title = sc.title ? '<h2>' + text(sc.title) + '</h2>' : '';
-    const steps = sc.steps?.length ? '<ol class="chat-steps">' +
-      sc.steps.slice(0, count).map(line => '<li>' + text(line) + '</li>').join('') + '</ol>' : '';
+    const math = tex => tex ? text('$' + tex + '$') : '';
+    const steps = sc.steps?.length ? '<div class="chat-steps">' + chatSolutionRows(sc.body, sc.steps.slice(0, count)).map(row =>
+      row.line !== undefined ? '<div class="chat-line">' + text(row.line) + '</div>' :
+        `<div class="chat-eq"><span>${math(row.lhs)}</span><span>${math(row.rhs)}${row.tail ? (/^[.;,]/.test(row.tail) ? '' : ' ') + text(row.tail) : ''}</span></div>`,
+    ).join('') + '</div>' : '';
     return `<div class="chat-knowledge">${label}${title}<div>${text(body)}</div>${steps}</div>`;
   }
 
@@ -525,6 +607,7 @@ export function renderChatLesson(root, topic, options = {}) {
 
   function blockHTML(sc, state, live) {
     let html = sc.cherry ? bubble(sc.cherry) : '';
+    if (sc.anh) html += `<div class="chat-photo"><img src="${chatEscape(chatPhotoSrc(sc.anh.src))}" alt="${chatEscape(sc.anh.alt)}" width="600" height="400" loading="lazy" decoding="async"></div>`;
     if (sc.type === 'mau') html += bubble(sc.mau.prompt, true); // hình mẫu tập hợp: lệnh đứng trên hình
     html += figureHTML(sc, state, live);
     if (sc.type === 'opening') {
@@ -648,7 +731,13 @@ export function renderChatLesson(root, topic, options = {}) {
   const next = $('[data-next]'), recap = $('[data-recap]'), pip = $('.chat-pip');
   const toc = $('.chat-toc-pane'), summary = $('.chat-summary-pane'), toast = $('.chat-toast');
   const finished = $('.chat-finished'), progress = $('.chat-progress');
-  let pipFigure = null, pipInner = null, scrollAfterMath = false;
+  let pipFigure = null, pipInner = null;
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
+    if (!follow) return;
+    if (Date.now() > follow.until || (follow.node !== 'end' && !follow.node.isConnected)) return unfollow();
+    scrollNow(follow.node);
+  }).observe(stream);
+  for (const type of ['wheel', 'touchmove']) feed.addEventListener(type, unfollow, { passive: true });
 
   function ready(sc, state) {
     if (sc.type === 'sao') return !!state.done;
@@ -725,7 +814,6 @@ export function renderChatLesson(root, topic, options = {}) {
       for (const node of waiting) Object.assign(node.style, { position: 'absolute', visibility: 'hidden', width: width + 'px' });
       const show = () => {
         for (const node of waiting) Object.assign(node.style, { position: '', visibility: '', width: '' });
-        if (waiting.length && rows.at(-1) === row && scrollAfterMath) scroll(column.lastElementChild);
       };
       Promise.all(added.map(typeset)).then(show, show);
       if (waiting.length) setTimeout(show, 1200);
@@ -772,7 +860,7 @@ export function renderChatLesson(root, topic, options = {}) {
       busy = false;
       visits.push({});
       append(index);
-      if (screens[index].sao) return feed.scrollTo({ top: feed.scrollHeight, behavior: reduced ? 'instant' : 'smooth' }); // hiện hết sao và nút
+      if (screens[index].sao) return scroll('end'); // hiện hết sao và nút
       scroll(anchors.get(screens[index].p) === rows[index].previousElementSibling
         ? rows[index].previousElementSibling : rows[index]);
     };
@@ -789,7 +877,6 @@ export function renderChatLesson(root, topic, options = {}) {
   }
 
   function refresh({ scrollToEnd = false, focus } = {}) {
-    scrollAfterMath = scrollToEnd;
     render(visits.length - 1, focus);
     dock();
     save();
@@ -1132,6 +1219,7 @@ export function renderChatLesson(root, topic, options = {}) {
     anchors.clear();
     storage.write(null);
     append(0);
+    unfollow();
     feed.scrollTop = 0;
   }
 
@@ -1222,8 +1310,7 @@ export function renderChatLesson(root, topic, options = {}) {
       visits.push({});
       append(visits.length - 1);
     }
-    scroll(rows.at(-1), false);
-    setTimeout(() => shell.isConnected && scroll(rows.at(-1), false), 600); // sau khi công thức vẽ xong
+    scroll(rows.at(-1), false); // công thức vẽ xong thì tự cuộn lại (follow)
   }
   if (options.openSummary) showSummary();
   return { restart, showSummary };

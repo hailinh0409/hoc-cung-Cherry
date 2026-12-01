@@ -42,7 +42,7 @@ Biểu đồ cột cho biết lượng mưa (mm) ở một địa phương: thá
 %@ c = ngaunhien(20, 60)
 %@ d = ngaunhien(20, 60)
 %@ dieukien: a != b && a != c && a != d && b != c && b != d && c != d
-Biểu đồ cột cho biết số cây trồng được của các lớp: 8A trồng ${{a}}$ cây, 8B trồng ${{b}}$ cây, 8C trồng ${{c}}$ cây, 8D trồng ${{d}}$ cây. Lớp trồng nhiều nhất hơn lớp trồng ít nhất bao nhiêu cây?
+Biểu đồ cột cho biết số cây trồng được của các lớp: lớp 8A trồng ${{a}}$ cây, 8B trồng ${{b}}$ cây, 8C trồng ${{c}}$ cây, 8D trồng ${{d}}$ cây. Lớp trồng nhiều nhất hơn lớp trồng ít nhất bao nhiêu cây?
 \shortans{{{max(max(a, b), max(c, d)) - min(min(a, b), min(c, d))}}}
 \saithuong{{{max(max(a, b), max(c, d))}}}{Đó là số cây của lớp trồng nhiều nhất. Đề hỏi hơn bao nhiêu.}
 \loigiai{Nhiều nhất là ${{max(max(a, b), max(c, d))}}$ cây, ít nhất là ${{min(min(a, b), min(c, d))}}$ cây; chênh lệch ${{max(max(a, b), max(c, d)) - min(min(a, b), min(c, d))}}$ cây.}
@@ -53,7 +53,7 @@ Biểu đồ cột cho biết số cây trồng được của các lớp: 8A tr
 %@ b = ngaunhien(8, 25)
 %@ k = ngaunhien(2, 4)
 Biểu đồ cột cho biết số sách quyên góp: lớp 8A được ${{k*b}}$ cuốn, lớp 8B được ${{b}}$ cuốn. Số sách lớp 8A gấp mấy lần lớp 8B?
-\choice{\True ${{k}}$ lần}{${{(k-1)*b}}$ lần \sai{Đó là hiệu. "Gấp mấy lần" thì tính gì?}}{${{k+1}}$ lần \sai{Chia lại: ${{k*b}}:{{b}}$.}}
+\choice{\True ${{k}}$ lần}{${{(k-1)*b}}$ lần \sai{Đó là hiệu. "Gấp mấy lần" thì tính gì?}}{${{k+1}}$ lần \sai{Tính lại ${{k*b}}:{{b}}$.}}
 \loigiai{${{k*b}}:{{b}}={{k}}$ nên lớp 8A quyên góp gấp ${{k}}$ lần lớp 8B.}
 \end{ex}
 
@@ -76,7 +76,7 @@ Biểu đồ đoạn thẳng cho biết số khách đến thư viện trong b�
 %@ dieukien: a > b && c < d && a + b < c + d
 Biểu đồ cột kép cho biết số học sinh nam, nữ của hai lớp: lớp 8A có ${{a}}$ nam, ${{b}}$ nữ; lớp 8B có ${{c}}$ nam, ${{d}}$ nữ. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Lớp 8A có số nam nhiều hơn số nữ.}{Lớp 8B có số nam nhiều hơn số nữ.}{\True Tổng số học sinh nữ của hai lớp là ${{b+d}}$.}{Lớp 8A đông hơn lớp 8B.}
-\loigiai{8A: ${{a}}>{{b}}$. 8B: ${{c}}<{{d}}$. Số nữ: ${{b}}+{{d}}={{b+d}}$. Sĩ số 8A là ${{a+b}}$, 8B là ${{c+d}}$: lớp 8B đông hơn.}
+\loigiai{Ở lớp 8A, ${{a}}>{{b}}$. Ở lớp 8B, ${{c}}<{{d}}$. Số nữ là ${{b}}+{{d}}={{b+d}}$. Sĩ số 8A là ${{a+b}}$, 8B là ${{c+d}}$ nên lớp 8B đông hơn.}
 \end{extf}
 \end{tram}
 
@@ -89,7 +89,7 @@ Biểu đồ cột kép cho biết số học sinh nam, nữ của hai lớp: l�
 \hinhrieng{\hinhmau{bieu-do}{loai=doan-thang; ten=Số học sinh câu lạc bộ cờ vua; truc=Năm; trucso=Số HS; nhan=2020,2021,2022,2023; so=30,36,32,40; thao=chon; dung=2021,2023}}
 \lamhinh{Chạm các năm tăng so với năm trước!}{Đúng! Đoạn tới các năm đó đi lên.}{Đoạn nối tới điểm đó đi lên hay đi xuống?}
 \nhac{2022}{Đoạn tới năm 2022 đi xuống.}
-\begin{thu}{Số học sinh giỏi của trường qua bốn năm: $12$, $15$, $19$, $24$. Xu hướng?}
+\begin{thu}{Số học sinh giỏi của trường qua bốn năm lần lượt là $12$, $15$, $19$, $24$. Xu hướng?}
 \dung{Tăng liên tục}{Năm sau luôn nhiều hơn năm trước.}
 \sai{Giảm liên tục}{So sánh $15$ với $12$.}
 \sai{Lúc tăng lúc giảm}{Có năm nào ít hơn năm trước không?}
@@ -134,7 +134,7 @@ Số cây xanh trồng mới của một phường các năm 2020, 2021, 2022, 2
 %@ d3 = ngaunhien(2, 6)
 Biểu đồ đoạn thẳng cho biết số học sinh tham gia câu lạc bộ cờ vua các năm 2020, 2021, 2022, 2023 lần lượt là ${{a}}$, ${{a+d1}}$, ${{a+d1+d2}}$, ${{a+d1+d2+d3}}$. Số học sinh tăng nhiều nhất trong giai đoạn nào?
 \choice{Từ năm 2020 đến năm 2021 \sai{Tính số tăng của từng giai đoạn rồi so sánh.}}{\True Từ năm 2021 đến năm 2022}{Từ năm 2022 đến năm 2023 \sai{Tính số tăng của từng giai đoạn rồi so sánh.}}
-\loigiai{Số tăng: ${{d1}}$; ${{d2}}$; ${{d3}}$. Lớn nhất là ${{d2}}$, giai đoạn 2021--2022 (đoạn thẳng dốc nhất).}
+\loigiai{Số tăng lần lượt là ${{d1}}$; ${{d2}}$; ${{d3}}$. Lớn nhất là ${{d2}}$, giai đoạn 2021--2022 (đoạn thẳng dốc nhất).}
 \end{ex}
 
 \begin{extf}
@@ -183,10 +183,10 @@ Biểu đồ cột có trục đứng bắt đầu từ ${{s}}$ (không bắt đ
 %@ s = chon(50, 100, 200, 300)
 %@ u = ngaunhien(5, 20)
 %@ k = ngaunhien(2, 4)
-Một quảng cáo vẽ biểu đồ cột với trục đứng bắt đầu từ ${{s}}$: sản phẩm X bán được ${{s+k*u}}$ chiếc, sản phẩm Y bán được ${{s+u}}$ chiếc, cột X trông cao gấp ${{k}}$ lần cột Y. Thực tế, số chiếc X bán được gấp mấy lần số chiếc Y? (viết dạng a/b tối giản)
+Một quảng cáo vẽ biểu đồ cột với trục đứng bắt đầu từ ${{s}}$. Sản phẩm X bán được ${{s+k*u}}$ chiếc, sản phẩm Y bán được ${{s+u}}$ chiếc, cột X trông cao gấp ${{k}}$ lần cột Y. Thực tế, số chiếc X bán được gấp mấy lần số chiếc Y? (viết dạng a/b tối giản)
 \shortans{{{ps(s+k*u, s+u)}}}
 \saithuong{{{k}}}{Đó là tỉ số chiều cao trên hình, khi trục bắt đầu từ ${{s}}$. Tỉ số thật thì chia hai số liệu nào?}
-\loigiai{$\dfrac{{{s+k*u}}}{{{s+u}}}={{ps(s+k*u, s+u)}}$: chỉ hơn một chút, không phải gấp ${{k}}$ lần như hình vẽ.}
+\loigiai{$\dfrac{{{s+k*u}}}{{{s+u}}}={{ps(s+k*u, s+u)}}$, chỉ hơn một chút, không phải gấp ${{k}}$ lần như hình vẽ.}
 \end{exfb}
 
 \begin{ex}
@@ -208,8 +208,8 @@ Một biểu đồ cột có gốc của trục đứng không bắt đầu từ
 %@ s = chon(100, 200, 300)
 %@ u = ngaunhien(5, 20)
 %@ k = ngaunhien(2, 4)
-Quảng cáo vẽ biểu đồ cột với trục đứng bắt đầu từ ${{s}}$: sản phẩm X bán được ${{s+k*u}}$ chiếc, sản phẩm Y bán được ${{s+u}}$ chiếc. Mỗi khẳng định sau đúng hay sai?
+Quảng cáo vẽ biểu đồ cột với trục đứng bắt đầu từ ${{s}}$. Sản phẩm X bán được ${{s+k*u}}$ chiếc, sản phẩm Y bán được ${{s+u}}$ chiếc. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Trục đứng không bắt đầu từ $0$ nên chênh lệch trông lớn hơn thật.}{\True Thực tế X bán nhiều hơn Y là ${{(k-1)*u}}$ chiếc.}{Thực tế X bán được gấp ${{k}}$ lần Y.}{Muốn so sánh đúng bằng chiều cao cột, trục đứng nên bắt đầu từ ${{s}}$.}
-\loigiai{Hiệu thật: ${{s+k*u}}-{{s+u}}={{(k-1)*u}}$ (chiếc). Tỉ số thật: ${{ps(s+k*u, s+u)}}$, không phải ${{k}}$. Trục đứng nên bắt đầu từ $0$ thì tỉ số chiều cao hai cột mới bằng tỉ số hai số liệu.}
+\loigiai{Hiệu thật là ${{s+k*u}}-{{s+u}}={{(k-1)*u}}$ (chiếc). Tỉ số thật là ${{ps(s+k*u, s+u)}}$, không phải ${{k}}$. Trục đứng nên bắt đầu từ $0$ thì tỉ số chiều cao hai cột mới bằng tỉ số hai số liệu.}
 \end{extf}
 \end{tram}

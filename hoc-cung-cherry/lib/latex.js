@@ -586,7 +586,10 @@ const LESSON_ARGS = {
   luuy: 1, vidu: 2, thungay: 5, chamhinh: 4, nhac: 2, chamvung: 3,
   truot: 2, emtinh: 6, ketluan: 1, xemtungbuoc: 0, minhhoa: 2, hinhmau: 2,
 };
-const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3, lamhinh: 3, tomtat: 1 };
+// \anh{tinh-huong/k8-b15.webp}{mô tả}: ảnh đời sống (file riêng trong public/, không nhúng), gắn vào màn kế tiếp
+// như \cherry, hiện ngay dưới lời Cherry (thầy chốt 01/12/2026).
+const CHAT_ARGS = { dung: 2, sai: 2, thaotac: 3, lamhinh: 3, tomtat: 1, anh: 2 };
+export const CHAT_ANH = /^[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 // Hình mẫu tập hợp (client/taphop.js): \hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi; dung=tao}
 const TAPHOP_THAO = new Set(['xep', 'liet-ke', 'chon-so', 'hai-vung', 'giao']);
 // Tách danh sách theo dấu phẩy ngoài ngoặc: "Ư(12),BC(4,6)" → ["Ư(12)", "BC(4,6)"]; có | thì tách theo | (viết được 0,5)
@@ -1590,7 +1593,7 @@ function lessonRecap(part) {
 
 function chatLessonMath(cmd, warn) {
   const { name, args } = cmd;
-  if (['hinhchung', 'hinhrieng', 'hinhmau', 'trangthai', 'saukhitra', 'theobuoc'].includes(name)) return;
+  if (['hinhchung', 'hinhrieng', 'hinhmau', 'trangthai', 'saukhitra', 'theobuoc', 'anh'].includes(name)) return;
   if (name === 'thungay' || name === 'emtinh') {
     for (const i of [0, 3, 4]) chatMath(args[i] || '', warn);
   } else if (name === 'thaotac') {
@@ -1602,6 +1605,7 @@ function chatLessonMath(cmd, warn) {
 function lessonDangling(pending, error) {
   if (pending.cherry !== undefined) error('\\cherry cuối phần không gắn vào màn nào, sẽ không hiện ("' + pending.cherry.slice(0, 40) + '")');
   if (pending.fig) error('\\hinhrieng cuối phần không gắn vào màn nào, sẽ không hiện');
+  if (pending.anh) error('\\anh cuối phần không gắn vào màn nào, sẽ không hiện');
 }
 
 function parseLesson(body, errors, warnings, chatLine = 0) {
@@ -1675,6 +1679,12 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
       if (pending.cherry !== undefined) error('Hai \\cherry liền nhau, lời trước bị mất ("' + pending.cherry.slice(0, 40) + '"): gộp lại hoặc đặt một lệnh màn ở giữa');
       pending.cherry = a;
       if ([...a].length > 120) warn('\\cherry dài hơn 120 kí tự');
+      continue;
+    }
+    if (name === 'anh' && chat) {
+      if (pending.anh) error('Hai \\anh liền nhau, ảnh trước bị mất: đặt một lệnh màn ở giữa');
+      if (!CHAT_ANH.test(a)) error('\\anh cần đường dẫn dạng thu-muc/ten.webp (file trong public/): ' + a);
+      pending.anh = { src: a, alt: b };
       continue;
     }
     if (name === 'nhaclai') { part.recap = a; continue; }

@@ -34,6 +34,19 @@ Mỗi bài SGK là một chặng nhỏ, chia thành **4–6 trạm**. Mỗi tr�
 \end{tram}
 ```
 
+## Ảnh đời sống cho tình huống (`\anh`, thầy chốt 01/12/2026)
+
+```latex
+\anh{tinh-huong/k8-b15.webp}{Bờ sông, cọc A bờ bên này, cây B bờ bên kia}
+\cherry{Chào \ten! $B$ ở bờ bên kia. Không qua sông, tính $AB$ thế nào?}
+\tinhchat{…}{…}       % lệnh màn kế tiếp; có thể đặt \hinhrieng ngay trước nó như thường
+```
+
+- Như `\cherry`: gắn vào lệnh màn kế tiếp, hiện ngay dưới lời Cherry, trên hình toán. Mỗi màn một `\anh`.
+- File `public/<thư mục>/<tên>.webp`, khung 3:2 (600 × 400), **≤ 25 KB** (test `tests/anh-tinh-huong.test.mjs`).
+  Ảnh không nhúng vào app, tải khi tới lượt. Bản artifact thì tự nhúng.
+- Ảnh không có chữ, số hay nhãn; tên điểm A, B, C để hình toán `\hinhmau` lo. Chỉ dùng khi ảnh giúp hiểu tình huống, không dùng để trang trí.
+
 ## Hình mẫu tập hợp (vẽ trong app, không cần TikZ)
 
 Thầy duyệt 30/11/2026. Hình hiện ngay, nhẹ, học sinh kéo hoặc chạm thẻ. Bài mẫu: [k6-b1-tram.tex](k6-b1-tram.tex).
