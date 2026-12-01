@@ -1928,15 +1928,36 @@ function bindTdTop(k){
     try{await DB.doc('settings/moc').update({khoi:k,chuong:n});MOC=Object.assign({},MOC);if(n)MOC[k]=n;else delete MOC[k];sfx.ok();toast(n?`Khối ${k}: Thi đấu dùng ${chRange(n)}.`:`Khối ${k}: Thi đấu mở mọi chương.`);bank(true)}
     catch(e){b.disabled=false;msgBox('Chưa lưu được',esc(e.message))}};
   $('#khoAdd').onclick=()=>{sfx.tap();pasteKho(k)};
-  $$('#trk [data-kg]').forEach(b=>b.onclick=async()=>{const t=TOPICS.find(x=>x.id===b.dataset.kg);if(!t||b.disabled)return;b.disabled=true;
+  $$('#trk [data-kg]').forEach(b=>b.onclick=async()=>{const t=TOPICS.find(x=>x.id===b.dataset.kg);if(!t||b.disabled)return;
+    if(!b.dataset.ok){const dw=dupScan(k,chapOf(t),t.levels.flatMap(l=>l.qs),t.id);if(dw.length){b.dataset.ok=1;b.textContent='Vẫn duyệt';return msgBox('Có câu trùng khuôn',dupHTML(dw)+'<p>Thầy bấm <b>Sửa</b> để bỏ hoặc đổi các câu đó. Muốn giữ nguyên thì bấm <b>Vẫn duyệt</b>.</p>')}}
+    b.disabled=true;
     try{await DB.doc('topics/'+t.id).update({trangthai:'giao',capnhat:new Date().toISOString()});sfx.ok();toast('Đã duyệt, câu đã vào kho Thi đấu.')}catch(e){b.disabled=false;msgBox('Chưa lưu được',esc(e.message))}});
   $$('#trk [data-ke]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.ke);if(t)tOpts(t)})}
+/* Soát câu trùng khi thêm câu Thi đấu (thầy, 01/12/2026): mỗi câu mới so với câu cùng chương (các đợt Kho khác, bài/trạm/Luyện tập chung của chương) và với nhau.
+   Trùng khuôn = chỉ khác số/chữ: lấy đề + phương án/ý/cặp nối/bước, thay số và {{…}} bằng #, tên biến một chữ thành v, các dấu <, ≤, >, ≥ coi như nhau, bỏ hình.
+   Hai câu trùng khi khung công thức (chuỗi trong $…$) trùng hẳn và lời giống nhau (tập cặp từ liền nhau, Jaccard ≥ 0,45); hoặc khung công thức gần giống
+   (tập cặp kí hiệu, Jaccard ≥ 0,8) và lời giống ≥ 0,6; câu không có công thức thì lời phải giống ≥ 0,75. Thử trên 640 câu Kho mới (01/12/2026): không báo nhầm câu chỉ chung lời dẫn. */
+function dupWords(q){const raw=[q.stem,...(q.opts||[]).map(o=>o.t),...(q.items||[]).map(o=>o.t),...(q.pairs||[]).map(p=>[].concat(p).join(' ')),...(q.steps||[]).map(o=>o.t)].join(' ')
+  .replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g,' ').replace(/\{\{[^}]*\}\}|\d+(?:[.,]\d+)*/g,'#'),
+  ms=(raw.match(/\$[^$]*\$/g)||[]).join(' | ').toLowerCase().replace(/\\dfrac/g,'\\frac').replace(/\\(?:leq?|geq?)(?![a-z])|[<>]/g,' < ')
+    .replace(/(^|[^\\a-z])[a-z](?![a-z])/g,'$1v').replace(/\\(?:,|;|!|left|right)|\s|\$/g,''),
+  w=raw.replace(/\$[^$]*\$/g,' # ').toLowerCase().match(/[a-z#À-ỹ]+/g)||[],k=ms.match(/\\[a-z]+|[^\\]/g)||[],t=new Set(),m=new Set();
+  for(let i=1;i<w.length;i++)t.add(w[i-1]+' '+w[i]);for(let i=1;i<k.length;i++)m.add(k[i-1]+k[i]);return {t,m,ms,ok:w.length+k.length>=6}}
+function dupScan(k,n,qs,skip){const jac=(a,b)=>{let c=0;a.forEach(x=>{if(b.has(x))c++});return c/(a.size+b.size-c||1)},
+  same=(a,b)=>{if(!a.ok||!b.ok)return false;const t=jac(a.t,b.t);if(!a.ms&&!b.ms)return t>=.75;return a.ms===b.ms?t>=.45:t>=.6&&jac(a.m,b.m)>=.8},old=[];
+  TOPICS.filter(t=>t.khoi===k&&t.id!==skip&&chapOf(t)===n&&!isDe(t)&&!isBM(t)).forEach(t=>{const lb=isKho(t)?t.title.replace(/^Kho Thi đấu · /,''):'bài '+t.title;
+    t.levels.forEach(l=>l.qs.forEach(q=>old.push(Object.assign({q,lb},dupWords(q)))))});
+  const N=qs.map(dupWords),out=[];
+  N.forEach((a,i)=>{for(let j=0;j<i;j++)if(same(a,N[j]))return out.push(`Câu ${i+1} giống câu ${j+1} trong cùng đợt.`);
+    const h=old.find(b=>same(a,b));if(h)out.push(`Câu ${i+1} giống câu ở ${esc(h.lb)}: <i>${esc(h.q.stem.replace(/\s+/g,' ').slice(0,80))}</i>`)});
+  return out}
+const dupHTML=dw=>`<b>Có ${dw.length} câu trùng khuôn (chỉ đổi số, đổi chữ):</b><br>${dw.join('<br>')}<br>`;
 function pasteKho(k){const m=mocOf(k),chs=chapsOf(k).filter(c=>c.ch);
   overlay(`<h2 style="font-size:24px">Dán câu Thi đấu</h2><p class="tnote">Khối ${k}. Dán các câu (\\man{3}, \\man{4} và \\begin{ex}…). Không có \\man thì app coi tất cả là Mức 4. Đợt mới ở trạng thái <b>Nháp</b>.</p>
     <label>Chương<select class="name" id="kcS">${chs.map(c=>`<option value="${c.ch.n}" ${(m||1)===c.ch.n?'selected':''}>Chương ${c.ch.n}. ${esc(c.ch.title)}</option>`).join('')}</select></label>
     <textarea class="code" id="kcT" spellcheck="false" placeholder="\\man{4}{Vận dụng cao}&#10;\\begin{ex}&#10;...&#10;\\end{ex}"></textarea><div id="kcE"></div>
     <button class="btn" id="kcB">Kiểm tra và tạo đợt nháp</button><button class="btn alt" id="kcC">Hủy</button>`);
-  $('#kcC').onclick=closeOvl;
+  $('#kcC').onclick=closeOvl;$('#kcT').oninput=$('#kcS').onchange=()=>{const b=$('#kcB');if(b.dataset.ok){delete b.dataset.ok;b.textContent='Kiểm tra và tạo đợt nháp'}};
   $('#kcB').onclick=async()=>{const er=x=>{$('#kcE').innerHTML=`<div class="err">${x}</div>`};let body=cleanPaste($('#kcT').value).replace(/^\s*\\chude\s*\{[^}]*\}\s*/,'');
     if(!body)return er('Thầy dán câu hỏi vào ô trên.');
     if(/\\begin\{lythuyet\}/.test(body))return er('Kho Thi đấu không cần phần lý thuyết, thầy bỏ khối lythuyet đi.');
@@ -1945,6 +1966,7 @@ function pasteKho(k){const m=mocOf(k),chs=chapsOf(k).filter(c=>c.ch);
     const n=+$('#kcS').value,d=khoOf(k).filter(t=>chapOf(t)===n).length+1,title=`Kho Thi đấu · Chương ${n}. ${chapTitle(k,n)} · đợt ${d}`.replace(/[{}\\]/g,'');
     const text=`\\chude{${title}}\n\n${body}\n`,P=parseTopic(text);if(P.errors.length)return er(P.errors.map(esc).join('<br>'));
     const nq=P.levels.reduce((a,l)=>a+l.qs.length,0);if(!nq)return er('Chưa thấy câu hỏi nào.');
+    if(!$('#kcB').dataset.ok){const dw=dupScan(k,n,P.levels.flatMap(l=>l.qs));if(dw.length){$('#kcB').dataset.ok=1;$('#kcB').textContent='Vẫn tạo đợt nháp';return er(dupHTML(dw)+'Thầy sửa hoặc bỏ các câu đó rồi bấm lại. Muốn giữ nguyên thì bấm <b>Vẫn tạo đợt nháp</b>.')}}
     $('#kcB').disabled=true;
     try{await DB.collection('topics').doc().set({title,khoi:k,phan:'thi-dau',chuong:`k${k}-c${n}`,text,thutu:n*100+d,nguon:'Dán câu Thi đấu (giáo viên)'});
       closeOvl();sfx.ok();toast(`Đã tạo đợt ${d} chương ${n}: ${nq} câu (nháp).`);bank(true)}

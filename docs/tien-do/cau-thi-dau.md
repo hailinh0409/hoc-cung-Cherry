@@ -7,6 +7,12 @@
 ## Thầy quyết 01/12
 1. Mẫu đạt. 2. 40 câu/chương (2 đợt × 20), tỉ lệ mức như dưới. 3. Câu "chia 12 dư 8" chuyển sang chương 2. 4. Câu "ngày thứ 100" giữ. 5. Claude ghi thẳng bản nháp lên Supabase. 6. Soạn hết các chương HK1 (lớp 6–9, chương 1–5 mỗi lớp). 8. Nhờ Gemini soát trùng Kho cũ. Thầy thêm: chia nhỏ việc, soát kĩ; **không câu trùng**, trùng ý tưởng được nhưng tối đa 2 câu mỗi chương.
 
+## 01/12 (lượt 3) — thầy duyệt bỏ câu trùng + yêu cầu cơ chế soát trùng
+- Đã bỏ 195 câu trùng ở Kho cũ (6-c3 còn 59, 9-c2 còn 51, 9-c3 còn 68, 9-c4 còn 54); bản cũ lưu ở `ban_truoc`. Chi tiết: `docs/thi-dau/soat-trung-kho-cu.md`.
+- App tự soát trùng: `dupScan` trong `hoc-cung-cherry/client/app.js` (cạnh `pasteKho`), chạy khi *Kiểm tra và tạo đợt nháp* và khi *Duyệt* trong tab Thi đấu. Thêm ~1,5 KB gzip (app.html 306,5 KB / ngân sách 330). `npm test` 161/161. Đã thử trên trình duyệt (dữ liệu giả): cảnh báo hiện đúng, sửa nội dung thì nút trở lại. Thử trên 640 câu Kho mới: 0 báo nhầm; bắt được câu chép khuôn đổi số, đổi dấu < / ≤; không bắt câu viết lại lời (để người soát).
+- `docs/soan-bai.md` mục Kho Thi đấu: cập nhật số câu, phân mức, luật không trùng, nói rõ app tự soát.
+- Chưa commit (thầy chưa cho).
+
 ## Trạng thái ghi Supabase (bản nháp)
 - Đã ghi, khớp md5: 6-c1 (2 đợt), 6-c2 (2), 8-c1 (2), 8-c2 đợt 1, 9-c1 (2), 9-c5 (2).
 - Đã soát xong, CHỜ THẦY CHẠY SQL (thầy chọn 01/12): 21 đợt — 6-c4, 6-c5, 7-c1…c5, 8-c2 đợt 2, 8-c3, 8-c4, 8-c5 — gộp trong `docs/thi-dau/kho-thi-dau-cho-ghi.sql`, có bảng đối chiếu md5 ở cuối (mọi dòng phải `true`). Sinh lại bằng `gop-sql.mjs` (thư mục ghi chú chung) nếu sửa file.

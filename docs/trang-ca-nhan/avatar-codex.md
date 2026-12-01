@@ -1,144 +1,128 @@
-# Avatar vẽ bằng Codex + mặc đồ cửa hàng
+# Avatar vẽ bằng Codex + đồ cửa hàng mới
 
-> **Cập nhật 01/12, 07:55 · đang vẽ lại toàn bộ cửa hàng**
-> - Đã xong: **34/34 kiểu mũ, kính, phụ kiện cũ** + 3 món đặc biệt, + khung tròn, khung cầu vồng. Soát trên cả 8 bạn: vừa hết.
-> - Cách mới: đồ vẽ trên "ma-nơ-canh" (bóng xám của bạn a2) nên tự đúng chỗ; 1 ảnh đỏ → **10 màu** bằng bộ lọc (kể cả Đen, Trắng, Kim).
-> - Đang chờ (Codex hết lượt, tự chạy lại lúc 12:06): 9 khung, 13 món mới (dễ thương / đáng giá / thử thách), 3 nền tranh.
-> - Xem: `avatar-codex.html` (cửa hàng), `avatar-kiem-tra.html` (mọi món × 8 bạn).
+> **Cập nhật 01/12, 12:30. Đã vào bản thử, xong hết ảnh.**
+> Xem trên app: `http://localhost:3001`, đăng nhập **Học sinh thử / 0000**. Vào Trang cá nhân, bấm avatar để chọn 1 trong 8 bạn đầu danh sách. Sau đó vào Tủ đồ & cửa hàng.
+> Trang mẫu: `avatar-codex.html` (cửa hàng), `avatar-kiem-tra.html` (mọi món × 8 bạn, 3 cỡ, 10 màu).
 
-> **Thử trực tiếp:** `docs/trang-ca-nhan/avatar-codex.html` (khung điện thoại 390 px).
-> Mở qua máy chủ tĩnh, ví dụ `http://localhost:3011/docs/trang-ca-nhan/avatar-codex.html`.
-> Chọn bạn → bấm đồ để mặc/cởi → đổi màu. Nút **"Đồ SVG cũ"** để so với đồ hiện có.
-
-![trang mẫu](anh/avatar-trang-mau.jpg)
-
-**Tóm tắt:** 8 bạn cùng **một khung chuẩn**. Mỗi món đồ là **một ảnh trong suốt riêng**, đặt theo **điểm neo** của từng bạn. 8 bạn × 7 món đều vừa, không phải chỉnh tay từng tổ hợp.
+![toàn bộ đồ mới](anh/do-tong-quan.jpg)
 
 ---
 
-## 1. Bộ avatar: vẽ lại 8 bạn theo khung chuẩn
+## 1. Thầy đã chốt
+
+| # | Câu hỏi | Thầy chốt |
+|---|---|---|
+| 1 | Bộ 8 bạn | Ổn |
+| 2 | Đồ cũ | Đồ cũ không cần hợp với avatar mới: đồ của bạn mới vẽ bằng ảnh mới |
+| 3 | Khung, nền hoa văn | Giữ SVG |
+| 4 | Món thử thách | OK |
+| 5 | Giá | **Chờ đơn vị tiền mới** (đang để XP tạm) |
+| 6 | Tích hợp | Vào bản thử luôn |
+
+---
+
+## 2. 8 bạn
 
 ![6 cũ (trên) · 8 mới (dưới)](anh/avatar-cu-moi.jpg)
 
-6 ảnh cũ (hàng trên) không dùng được để mặc đồ:
-
-| Ảnh cũ | Vướng |
-|---|---|
-| Bạn tóc ngắn kẹp cherry | Trùng với Cherry |
-| Bạn đeo kính tròn | Đã có kính sẵn → không đeo kính cửa hàng được |
-| 3 bạn nhắm mắt cười, 1 bạn nháy mắt nghiêng đầu | Kính đặt lên mắt nhắm trông lạ; đầu nghiêng làm lệch mũ |
-| Bạn búi tóc xù hai bên | Không đội mũ được |
-| Cả 6 | Mặt bầu, trông như học sinh tiểu học |
-
-**Cách làm:** gửi Codex 1 ảnh mẫu nét vẽ + 1 **ảnh khung chuẩn** (vùng đầu, đường mắt, cằm, vai, dải trống trên đỉnh để đội mũ).
-Codex theo khung rất sát: **8/8 bạn lệch dưới 2%** (đỉnh tóc y≈20%, mắt y≈53–54%). Không phải vẽ lại lần nào.
-
-8 bạn (4 nam, 4 nữ), tuổi 13–15, mắt mở, mặt thẳng, không đồ phụ kiện:
+4 nam, 4 nữ, 13–15 tuổi, đủ màu da. Mắt mở, mặt thẳng, không phụ kiện.
+Codex vẽ theo **ảnh khung chuẩn**: cả 8 bạn lệch dưới 2%.
 
 | | Nữ | Nam |
 |---|---|---|
-| Da sáng | a1 tóc bob đen · a7 tóc dài nâu | a2 tóc rẽ ngôi · a8 tóc mái bồng |
-| Da ngăm, nâu | a4 tóc đuôi ngựa · a5 tóc xoăn dài | a3 tóc xoăn ngắn · a6 đầu húi cua |
+| Da sáng | a1 tóc bob · a7 tóc dài | a2 rẽ ngôi · a8 tóc mái |
+| Da ngăm | a4 đuôi ngựa · a5 xoăn dài | a3 tóc xoăn · a6 đầu đinh |
+
+Trong app: `P.avatar` 0–11 vẫn là con vật cũ, **12–19 là a1…a8**. Không thêm trường mới.
 
 ---
 
-## 2. Cách "mặc đồ"
+## 3. Cách mặc đồ: ma-nơ-canh
 
-![8 bạn × 4 bộ đồ](anh/avatar-bang-thu-do.jpg)
+- Mỗi món vẽ **đặt sẵn trên bóng xám của bạn a2**, nên đúng chỗ ngay từ khi vẽ. Mũ có thêm vạch mép mũ để không bị nổi trên tóc.
+- Mỗi món lưu 1 hộp (x, y, rộng, cao theo % khung a2) và 1 cách đặt. Sang bạn khác thì tự co dãn:
 
-**Mỗi avatar lưu 8 số neo** (đo tự động từ ảnh): tâm 2 mắt, đường mắt, đỉnh tóc, bề ngang đầu ở 2 độ cao.
-**Mỗi món đồ chọn 1 cách đặt:**
-
-| Cách đặt | Món | Neo |
+| Cách đặt | Món | Theo |
 |---|---|---|
-| Mắt | kính | tâm 2 tròng kính trùng tâm 2 mắt |
-| Đầu | mũ len, mũ lưỡi trai | đáy mũ ở đường trán, rộng theo bề ngang đầu |
-| Tai | tai nghe | vòng ở đỉnh tóc, chụp ngang tai |
-| Cổ | khăn quàng | ôm cổ, rộng theo vai |
-| Ngực | huy hiệu | cài ngực trái |
+| Đầu | mũ, vòng, hào quang, kẹp | bề ngang đầu + đỉnh tóc |
+| Mắt | kính, băng dán má | khoảng cách 2 mắt |
+| Thân | khăn, huy hiệu, mèo con | chỉ dời theo tâm đầu |
 
-Thêm bạn mới: chỉ cần chạy lại bộ đo neo. Thêm món mới: chọn 1 trong 5 cách đặt + 2–3 số.
+- **Màu:** mỗi món đổi màu được vẽ **đỏ**. 10 màu cửa hàng là bộ lọc CSS, có cả Đen, Trắng, Kim, Kim Cương. Không cần vẽ thêm ảnh.
 
-**Đổi màu:** 1 ảnh → 5 màu bằng `hue-rotate` (bấm thử ở trang mẫu). Giới hạn: không đổi được sang **đen, trắng, vàng kim**. Mấy màu này cần ảnh riêng.
-
-### Ở 3 cỡ
-
-![160 · 96 · 44 px](anh/avatar-3-co.jpg)
-
-44 px (bảng xếp hạng) vẫn nhận ra mũ, kính, khăn.
+![8 bạn × đồ, 3 cỡ](anh/avatar-3-co.jpg)
 
 ---
 
-## 3. So 3 cách
+## 4. Món có trong cửa hàng
 
-| | **A. Khung chuẩn + đồ ảnh riêng** ✅ | B. Vẽ sẵn từng tổ hợp | C. Giữ đồ SVG cũ |
+| | Ảnh mới | Ghi chú |
+|---|---|---|
+| Mũ | 26 kiểu | gồm 17 kiểu cũ |
+| Kính | 11 kiểu | gồm 9 kiểu cũ |
+| Phụ kiện | 13 kiểu | gồm 8 kiểu cũ |
+| Khung | 12 khung ảnh | khung còn lại giữ SVG |
+| Nền | 3 nền tranh | nền trơn và hoa văn giữ SVG |
+
+→ **339/411 món** hiện bằng ảnh. 72 món còn lại (nền trơn, nền hoa văn, danh hiệu) giữ SVG theo ý số 3.
+Id món giữ nguyên (`hat-len-4` = kiểu `hat-len`, màu 4), nên **không ai mất đồ**.
+
+**Món mới**
+
+| Nhóm | Món |
+|---|---|
+| Dễ thương | Mũ tai mèo (10 màu), Mũ ếch, Kẹp tóc dâu tây, Băng dán má, Mèo con trên vai, Huy hiệu ngôi sao (10 màu), Nền hoa anh đào |
+| Đáng giá (hiếm) | Vương miện pha lê, Hào quang thiên thần, Kính tương lai, Nền thiên hà |
+| Thử thách (không bán, đạt mới mở) | Mũ số π (500 câu đúng) · Kính lửa (đúng 20 câu liên tiếp) · Vòng nguyệt quế vàng (chuỗi 30 ngày học) · Huy hiệu Thợ sửa sai (gạch 50 câu khỏi danh sách câu sai) · Khung đỉnh tháp (qua đỉnh 5 chủ đề) · Nền bảng đen (30 màn không sai câu nào) |
+
+---
+
+## 5. Dung lượng
+
+| | Số file | Tổng | Nặng nhất |
 |---|---|---|---|
-| Đẹp, cùng nét | ✓ cùng nét Codex | ✓✓ | ✗ phẳng, không viền, như dán (bấm "Đồ SVG cũ") |
-| Số ảnh | 8 bạn + ~70 món | 8 × mũ × kính × phụ kiện = **hàng chục nghìn** | 8 bạn |
-| Thêm bạn / món | rẻ | rất đắt | rẻ |
-| Dung lượng | nhẹ (dưới) | rất nặng | nhẹ nhất |
-| Kết luận | **chọn** | loại | chỉ dùng tạm khi món chưa có ảnh |
+| 8 bạn `public/avatar/a*.webp` | 8 | 79 KB | 11 KB |
+| Đồ `public/avatar/do/` | 48 | 211 KB | 10 KB |
+| Khung `public/avatar/khung/` | 12 | 116 KB | 14 KB |
+| Nền `public/avatar/nen/` | 3 | 15 KB | 7 KB |
+
+- Ảnh là file riêng: chỉ tải ảnh đang hiện, `sw.js` nhớ đệm.
+- `app.html`: **305,4 KB gzip** (ngân sách 330). Phần mã avatar thêm khoảng 3 KB.
+- Ảnh gốc to ở `assets/avatar/`, không đưa lên app.
+- ⚠ `sw.js` nhớ đệm `/avatar/` lâu dài. Nếu sau này vẽ lại một món, phải **đổi tên file** (ví dụ `mupi-2.webp`), vì máy học sinh vẫn giữ ảnh cũ.
 
 ---
 
-## 4. Dung lượng (app nhẹ)
+## 6. Mã đã sửa (chưa commit, phiên chính commit)
 
-| | Tổng | Mỗi ảnh |
-|---|---|---|
-| 8 avatar `public/avatar/a1…a8.webp` (300 px) | **79 KB** | 9–11 KB |
-| 7 món `public/avatar/do/*.webp` (220 px) | **66 KB** | 6–13 KB |
-| Ảnh gốc to `assets/avatar/` (không đưa lên app) | 872 KB | |
+| File | Sửa |
+|---|---|
+| `client/avatar-anh.js` (mới) | vẽ avatar ảnh + đồ, 10 bộ lọc màu; bọc hàm `avatar()` cũ |
+| `client/avatar-du-lieu.js` (mới, sinh tự động) | neo 8 bạn, hộp từng món |
+| `client/items.js` | thêm món mới + 6 món thử thách |
+| `client/app.js` | ô Chọn avatar: 8 bạn mới đứng đầu |
+| `scripts/build-app.mjs` | ghép 2 file mới vào app |
+| `lib/validate.js` | `avatar` cho tới 19 |
+| `public/sw.js` | nhớ đệm `/avatar/` |
+| `lib/items.js`, `public/app.html` | sinh lại bằng `node scripts/build-app.mjs` |
 
-- `public/app.html` **không tăng ảnh nào**: ảnh để file riêng, chỉ tải ảnh của bạn đang hiện, sw.js nhớ đệm.
-- Mã thêm vào app ước ~1,5 KB gzip (bảng neo 8 bạn + bảng cách đặt + hàm đặt ~10 dòng).
-- Bảng xếp hạng 30 bạn: tối đa 8 ảnh avatar + vài ảnh đồ, mỗi ảnh tải 1 lần.
-
----
-
-## 5. Chuyển đồ cũ (380 món SVG) sang đồ mới
-
-| Loại | Số món cũ | Làm gì |
-|---|---|---|
-| Khung, nền, danh hiệu | 47 + 45 + 27 | **Giữ nguyên SVG.** Không dính vào mặt, vẫn đẹp. |
-| Mũ | 155 (17 kiểu × màu) | Codex vẽ **17 kiểu**; màu thường dùng `hue-rotate`, Đen/Trắng/Kim vẽ riêng |
-| Kính | 49 (9 kiểu × màu) | như trên, **9 kiểu** |
-| Phụ kiện | 57 (8 kiểu × màu) | như trên, **8 kiểu** |
-
-→ Khoảng **34 kiểu × 1–3 ảnh ≈ 70 ảnh**, ~10 KB/ảnh. Codex vẽ 6 món cùng lúc trong ~2 phút.
-
-**Giữ quyền sở hữu:**
-- **Giữ nguyên id món** (`hat-len-4`, `glass-tron-7`…). Bảng tra: `kiểu → ảnh`, `màu → độ xoay màu` hoặc `ảnh riêng`. `P.own`, `P.eq` không đổi gì. Không ai mất đồ, không trả XP.
-- Món chưa có ảnh mới: vẽ **đồ SVG cũ** lên avatar mới (trang mẫu đã chạy được). Vẽ dần, không phải chờ đủ.
-- Món đặc biệt (thành tích, hạng) giữ điều kiện mở cũ.
-
-**Avatar:**
-- Thêm trường `P.ch` (`'a1'…'a8'`). `P.avatar` (con vật 0–11) giữ, thành **thú cưng** như hướng A.
-- Học sinh chưa chọn `ch`: vẫn vẽ con vật như cũ, có lời mời "Chọn bạn của em".
-- Máy chủ: `lib/validate.js` thêm kiểm tra `ch` thuộc danh sách; `publicOf()`, `myDoc()` cho qua `ch`.
+Kiểm thử: **161/161 đạt**. Đã thử trên app ở cổng 3001: không có ảnh lỗi (63/63 ảnh tải được), không có lỗi trong console.
 
 ---
 
-## 6. Việc của phiên chính (khi thầy duyệt)
+## 7. Thêm món sau này
 
-1. Thêm `client/avatar-anh.js`: bảng `AV` (neo), bảng đặt đồ, hàm `avatarAnh(p, sz)` (lấy từ trang mẫu).
-2. `avatarOf()`: có `p.ch` → avatar ảnh; không có → con vật cũ.
-3. `items.js`: thêm bảng tra id cũ → ảnh/màu; `svg()` giữ làm dự phòng.
-4. Trang cá nhân: mục "Chọn bạn" (8 ô).
-5. `validate.js`, `publicOf()`, `myDoc()`: trường `ch`.
-6. Codex vẽ ~34 kiểu đồ còn lại theo cùng câu lệnh (đã lưu ở phần Phụ lục).
+1. Thêm 1 dòng vào `assets/avatar/viec.txt` theo dạng `ten|mu/mat/than/vien/nen|R hoặc F|mô tả`. Chọn R nếu món đổi được màu.
+2. Chạy `chay.sh` để Codex vẽ trên ma-nơ-canh.
+3. Chạy `xuat2.py` (xuất webp) rồi `sinh-js.py` (sinh `client/avatar-du-lieu.js`).
+4. Chạy `soat.py` để ra bảng món × 8 bạn, xem bằng mắt.
+5. Chạy `node scripts/build-app.mjs` và kiểm thử.
 
----
-
-## Phụ lục: câu lệnh Codex
-
-- **Avatar:** đính kèm ảnh mẫu nét + `khung-chuan.png`; yêu cầu đầu trong vòng xanh, mắt trên vạch đỏ, dải trên để trống, mặt thẳng, mắt mở, không kính/mũ/kẹp, nền trong suốt 1024 px.
-- **Đồ:** đính kèm ảnh mẫu nét; "vẽ riêng món đồ, không có người, nhìn thẳng, đối xứng, rộng 80% ảnh, nền trong suốt". Kính: tròng trong suốt.
-- Lưu ở `hoc-cung-cherry/assets/avatar/`: `khung-chuan.png`, `cau-lenh-codex.txt` (câu lệnh đầy đủ + số neo), `neo.py` (đo neo), `xuat.py` (xuất webp), ảnh gốc to.
+Câu lệnh Codex đầy đủ ở `assets/avatar/cau-lenh-codex.txt`.
 
 ---
 
-## Thầy duyệt
+## Còn chờ
 
-- [ ] Bộ 8 bạn được chưa? (cần thêm bạn nào: đeo khăn trùm, tóc nhuộm, tóc dài nam…)
-- [ ] Đổi màu bằng xoay màu (rẻ, hơi đục ở vài màu) hay vẽ riêng từng màu (đẹp hơn, ~250 ảnh)?
-- [ ] Đồng ý giữ id món cũ, khung/nền/danh hiệu giữ SVG?
+- [ ] Giá theo **đơn vị tiền mới** (phiên tiền tệ).
+- [ ] Thầy xem trên app, góp ý món nào cần vẽ lại.

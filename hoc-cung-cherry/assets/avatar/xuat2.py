@@ -22,7 +22,7 @@ for ten,guide,mau,mota in jobs:
     if al.min()>200: bad.append(ten+' (khong trong suot)')
     if guide=='vien':
         im.save(f'{GOC}/khung/{ten}.webp','WEBP',quality=90)
-        im.resize((300,300),Image.LANCZOS).save(f'{PUB}/khung/{ten}.webp','WEBP',quality=80,method=6)
+        im.resize((300,300),Image.LANCZOS).save(f'{PUB}/khung/{ten}.webp','WEBP',quality=(80 if os.path.getsize(f'{GOC}/khung/{ten}.webp')<60000 else 55),alpha_quality=60,method=6)
         cat[ten]={'loai':'khung','mau':mau}; continue
     ys,xs=np.where(al>40)
     x0,y0,x1,y1=max(0,xs.min()-3),max(0,ys.min()-3),min(1024,xs.max()+4),min(1024,ys.max()+4)

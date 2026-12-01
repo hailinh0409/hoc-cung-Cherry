@@ -18,7 +18,9 @@ Mã câu: "đợt.câu" theo thứ tự trong đợt.
 | Lớp 9 · Chương 4. Hệ thức lượng trong tam giác vuông | 100 | 46 | 54 | mỗi mức còn 13–15 câu |
 | **Cộng** | **427** | **195** | **232** | |
 
-Khi thầy duyệt, Claude sẽ: lưu bản cũ vào cột `ban_truoc`, xóa các câu bị bỏ khỏi `source` của từng đợt (giữ nguyên câu còn lại, không đổi chữ), chạy máy kiểm lại từng đợt. Câu bị bỏ không mất lịch sử điểm của học sinh ở các câu còn lại (mã câu tính theo nội dung từng câu).
+**ĐÃ ÁP DỤNG 01/12/2026** (thầy duyệt): bỏ 195 câu trên Supabase, 9 đợt còn 232 câu; bản cũ lưu ở cột `ban_truoc` của từng đợt (khôi phục được). Đã kiểm: số `\begin{ex` bằng số `\end{ex`, không còn mức rỗng, không sót chữ thừa giữa các câu.
+
+Cách đã làm: lưu bản cũ vào cột `ban_truoc`, xóa các câu bị bỏ khỏi `source` của từng đợt (giữ nguyên câu còn lại, không đổi chữ), chạy máy kiểm lại từng đợt. Câu bị bỏ không mất lịch sử điểm của học sinh ở các câu còn lại (mã câu tính theo nội dung từng câu).
 
 ## Lớp 6 · Chương 3. Số nguyên (5 đợt, 127 câu)
 
