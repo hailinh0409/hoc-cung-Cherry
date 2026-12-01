@@ -340,6 +340,8 @@ function saoVal(s) {
   if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split('/').map(Number); return b ? a / b : NaN; }
   return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
 }
+// dấu vân của một câu lấy sao: đề + phương án / các ý Đ-S (để biết câu tương tự có thật sự khác câu cũ không)
+export const saoKey = q => JSON.stringify([q?.stem, (q?.opts || []).map(o => o.t).sort(), (q?.items || []).map(o => o.t).sort(), q?.ans]);
 export function saoSame(a, b) {
   const x = saoVal(a), y = saoVal(b);
   return !isNaN(x) && !isNaN(y) ? Math.abs(x - y) < 1e-9 : saoNorm(a) === saoNorm(b);
@@ -588,9 +590,9 @@ export function renderChatLesson(root, topic, options = {}) {
       const wrong = attempts.includes(i) && !quiz.opts[i].ok;
       if (live && !locked) {
         const disabled = state.waiting || (wrong && !isCalc);
-        content += `<button class="chat-choice" type="button" data-option="${index},${i}" aria-pressed="${sel === i}"${wrong ? ' data-wrong' : ''}${disabled ? ' disabled' : ''}>${text(quiz.opts[i].text)}</button>`;
+        content += `<button class="chat-choice" type="button" data-option="${index},${i}" aria-pressed="${sel === i}"${wrong ? ' data-wrong' : ''}${disabled ? ' disabled' : ''}><span>${text(quiz.opts[i].text)}</span></button>`;
       } else if (attempts.length) {
-        content += `<div class="chat-choice" data-mark="${quiz.opts[i].ok ? 'right' : wrong ? 'wrong' : 'dim'}">${text(quiz.opts[i].text)}</div>`;
+        content += `<div class="chat-choice" data-mark="${quiz.opts[i].ok ? 'right' : wrong ? 'wrong' : 'dim'}"><span>${text(quiz.opts[i].text)}</span></div>`;
       }
     }
     if (last) {
@@ -629,11 +631,11 @@ export function renderChatLesson(root, topic, options = {}) {
       for (const i of order) {
         if (open) {
           const crossed = bad.includes(i);
-          h += `<button class="chat-choice" type="button" data-sao="${p}sel:${i}" aria-pressed="${st.sel === i}"${crossed ? ' data-wrong disabled' : ''}>${text(q.opts[i].t)}</button>`;
+          h += `<button class="chat-choice" type="button" data-sao="${p}sel:${i}" aria-pressed="${st.sel === i}"${crossed ? ' data-wrong disabled' : ''}><span>${text(q.opts[i].t)}</span></button>`;
         } else {
           const mark = reveal && q.opts[i].ok ? 'right' : bad.includes(i) ? 'wrong' : 'dim';
           if (buoc && reveal && mark === 'dim') continue; // màn theo bước: xong câu chỉ giữ đáp án đúng và đáp án đã chọn sai, đủ chỗ cho lời giải
-          h += `<div class="chat-choice" data-mark="${mark}">${text(q.opts[i].t)}</div>`;
+          h += `<div class="chat-choice" data-mark="${mark}"><span>${text(q.opts[i].t)}</span></div>`;
         }
       }
     }
@@ -1390,8 +1392,14 @@ export function renderChatLesson(root, topic, options = {}) {
       // Sai: chỉ nhắc, chưa lộ đáp án; làm lại một lần (câu tương tự nếu câu có tham số)
       Object.assign(state, { tries: 1, firstWhy: graded.why, firstTf: state.tf && [...state.tf] });
       if (q.type === 'ex') state.bad = [state.pick];
-      const twin = options.variant?.(sc.q);
-      if (twin && twin.stem !== sc.q.stem) state.alt = { q: twin };
+      // câu tương tự phải khác câu cũ ở cả đề lẫn phương án (tham số có thể chỉ nằm ở phương án); thử vài lần
+      let twin = null;
+      for (let k = 0; k < 8 && !twin; k++) {
+        const t = options.variant?.(sc.q);
+        if (!t) break;
+        if (saoKey(t) !== saoKey(sc.q)) twin = t;
+      }
+      if (twin) state.alt = { q: twin };
       else {
         delete state.sel;
         if (q.type === 'extf') state.tf = [];

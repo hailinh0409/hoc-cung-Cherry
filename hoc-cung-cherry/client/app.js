@@ -70,6 +70,7 @@ function mathFit(el){
   el.querySelectorAll('.mhint,br.mbr').forEach(x=>x.remove());
   el.querySelectorAll('mjx-container.mrow').forEach(x=>{x.classList.remove('mrow');x.style.paddingLeft=''});
   el.querySelectorAll('mjx-container[data-mfit]').forEach(x=>{x.style.fontSize=x.getAttribute('data-mfit');x.removeAttribute('data-mfit');x.removeAttribute('data-mscroll')});
+  el.querySelectorAll('mjx-container[data-mwrap]').forEach(x=>x.removeAttribute('data-mwrap'));
   // (b) dàn bước: chuỗi bằng nhau ≥ 3 vế đã phải xuống dòng → mỗi "= …" một dòng, thẳng dưới dấu "=" đầu tiên.
   // Dùng <br> (không dùng display:block) để dấu chấm cuối câu vẫn đứng ngay sau vế cuối.
   el.querySelectorAll('.mchain[data-eq]').forEach(c=>{
@@ -97,7 +98,12 @@ function mathFit(el){
     const k=host.offsetWidth?host.getBoundingClientRect().width/host.offsetWidth||1:1;
     const wOf=()=>{const ss=[...x.querySelectorAll('svg')].filter(s=>!s.parentElement.closest('svg'));
       return ss.length?Math.max(...ss.map(s=>s.getBoundingClientRect().width))/k:x.scrollWidth};
-    const room=host.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=wOf();
+    const room=host.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    // Công thức trong dòng không bẻ giữa chừng (app2.css); cả công thức rộng hơn một dòng thì mới cho MathJax bẻ (data-mwrap).
+    if(x.getAttribute('display')!=='true'&&room>0&&x.querySelector(':scope>mjx-break')){
+      const tong=[...x.querySelectorAll(':scope>svg')].reduce((s,v)=>s+v.getBoundingClientRect().width,0)/k;
+      if(tong>room+1)x.setAttribute('data-mwrap','1')}
+    const w=wOf();
     if(!w||room<=0||w<=room+1)return;
     // data-mfit giữ cỡ gốc MathJax đặt (110% với MathJax 4) để trả lại khi đo lại; thu nhỏ tính theo cỡ gốc.
     const r=room/w,base=x.style.fontSize||'';x.setAttribute('data-mfit',base);x.style.fontSize=Math.floor((parseFloat(base)||100)*Math.max(.75,r))+'%';
@@ -110,6 +116,8 @@ const typeset=el=>{let done;if(window.__mjReady)done=MathJax.typesetPromise([el]
 
 /* ---------- âm thanh & hiệu ứng ---------- */
 @@FX@@
+// Đang học bài/trạm (màn 'theory', có màn tổng kết trạm): giữ thông báo tới khi rời màn, không đè lên đầu màn tổng kết (học thử k8-b1 01/12/2026)
+const TOAST_Q=[];function toastSau(h){if($('#theory')?.classList.contains('on'))TOAST_Q.push(h);else toast(h)}
 function toast(html){const t=$('#toast');t.innerHTML=/^\s*<svg/.test(html)?html:'<span>'+html+'</span>';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
 
 /* ---------- hình vẽ ---------- */
@@ -249,7 +257,7 @@ const lvBounds=l=>[60*(l-1)**2,60*l**2];
 
 function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
-  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450)}
+  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700)}
 function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');typeset($('#panel'))}
 const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}
@@ -1364,7 +1372,7 @@ function dq(){const d=vnDay();if(!P.dq||P.dq.d!==d){let pool=QUESTS.map(q=>q.id)
     let h=7;for(const ch of d+ACC.id)h=(h*31+ch.charCodeAt(0))>>>0;const ids=[];while(ids.length<3&&pool.length){ids.push(pool.splice(h%pool.length,1)[0]);h=(Math.floor(h/7)+101)>>>0}
     P.dq={d,ids,p:{},c:{},chest:false};save()}return P.dq}
 function qev(id,n=1,max=false){if(!P||!ACC||ACC.teacher)return;const q=dq();if(!q.ids.includes(id))return;const Q=QUESTS.find(x=>x.id===id),old=q.p[id]||0;
-  q.p[id]=Math.min(Q.t,max?Math.max(old,n):old+n);if(old<Q.t&&q.p[id]>=Q.t)setTimeout(()=>toast(`${chestSVG(false,30)}<span><b>Xong nhiệm vụ!</b><br>${Q.n}. Về khu vực để nhận thưởng.</span>`),1300)}
+  q.p[id]=Math.min(Q.t,max?Math.max(old,n):old+n);if(old<Q.t&&q.p[id]>=Q.t)setTimeout(()=>toastSau(`${chestSVG(false,30)}<span><b>Xong nhiệm vụ!</b><br>${Q.n}. Về khu vực để nhận thưởng.</span>`),1300)}
 function questCard(){const q=dq(),all=q.ids.every(id=>q.c[id]);
   return `<div class="qcard"><div class="qhd"><b>Nhiệm vụ hôm nay</b><small>Làm mới lúc 0 giờ</small></div>
    ${q.ids.map(id=>{const Q=QUESTS.find(x=>x.id===id),p=q.p[id]||0,done=p>=Q.t;return `<div class="qrow2${q.c[id]?' got':''}"><div class="qtx"><span>${Q.n}</span><i class="qbar"><i style="width:${p/Q.t*100}%"></i></i></div>${q.c[id]?'<span class="qok">✓</span>':done?`<button class="btn sm" data-claim="${id}">+30 XP</button>`:`<small>${p}/${Q.t}</small>`}</div>`}).join('')}

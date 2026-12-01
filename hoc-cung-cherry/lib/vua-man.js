@@ -8,11 +8,15 @@
 export const VUA_MAN = {
   vung: 530,    // chiều cao vùng giữa (giữa bong bóng Cherry và nút đáy) khi bong bóng ≤ 2 dòng, trừ lề dưới
   dong: 29,     // một dòng chữ đọc 20px × 1,45
-  phanSo: 20,   // dòng có \dfrac cao thêm (công thức theo cỡ chữ 20px)
+  phanSo: 20,   // công thức hiển thị (dòng riêng) có \dfrac cao thêm (công thức theo cỡ chữ 20px)
+  phanSoDong: 12, // \dfrac trong dòng chữ (thẻ, phương án) chỉ làm dòng đó cao thêm ~10–12 px (đo thật học thử k8-b1 01/12/2026:
+                  // thẻ Lưu ý 2 dòng có -1/2 cao 112 px, phương án có phân số 57–66 px). Trước tính 20 px × 2 dòng nên ước dư,
+                  // thẻ Lưu ý bị tách thành màn gần trống.
   kiTu: 9.4,    // bề rộng trung bình một kí tự (LM Sans 20px)
   toan: 1.13,   // công thức: một đơn vị của rongCongThuc rộng gấp ngần này một chữ thường (MathJax theo cỡ 20px; hệ số đo khi 18px/9,6)
   rongThe: 330, rongHoi: 330, rongNoi: 242, rongPhanHoi: 360,
   hinh: 352, hinhHoi: 209, hinhChat: 201, // sân khấu hình: một mình 38vh, có câu hỏi 21vh, có cả thẻ 20vh (+ viền, lề ~32)
+  khongNoi: 10,
   hongThe: 26, nhan: 20, tieuDe: 34, congThucRieng: 68, ganh: 12,
 };
 const V = VUA_MAN;
@@ -48,7 +52,9 @@ export function caoChu(tex, rong = V.rongThe) {
     for (const dong of d.split(/\\\\/)) {
       if (!dong.trim()) continue;
       const n = Math.max(1, Math.ceil(rongChu(dong) * V.kiTu * 1.06 / rong));
-      h += n * V.dong + (/\\[dt]?frac/.test(dong) ? V.phanSo * Math.min(n, 2) : 0);
+      // mỗi \dfrac làm cao thêm dòng hiện ra chứa nó; nhiều phân số có thể cùng một dòng nên tính tối đa n dòng, không quá 2
+      const soPS = (dong.match(/\\[dt]?frac/g) || []).length;
+      h += n * V.dong + V.phanSoDong * Math.min(n, soPS, 2);
     }
   }
   return h;
@@ -68,7 +74,8 @@ function dongNoi(screens) {
 function caoLam(sc) {
   if (sc.quiz) {
     const q = sc.quiz, phan = Math.max(0, ...q.opts.map(o => caoChu(o.why + (o.ok ? '' : ' Cậu thử lại nhé.'), V.rongPhanHoi)));
-    return 20 + caoChu(q.q, V.rongHoi) + q.opts.reduce((h, o) => h + 10 + Math.max(56, caoChu(o.text) + 24), 0) + phan;
+    // màn theo bước không hiện nhãn "Thử ngay": phần làm bắt đầu ngay bằng câu hỏi (đo k8-b1: 1 dòng hỏi + 3 phương án = 249 px)
+    return caoChu(q.q, V.rongHoi) + q.opts.reduce((h, o) => h + 10 + Math.max(56, caoChu(o.text) + 24), 0) + phan;
   }
   if (sc.type === 'sao') {
     const q = sc.q || {}, de = V.nhan + 32 + caoChu(q.stem, V.rongHoi);
@@ -90,6 +97,7 @@ export function uocMan(screens) {
   const phan = [hinh, the, ...lam.map(caoLam)].filter(Boolean);
   const cao = phan.reduce((a, b) => a + b, 0) + (phan.length - 1) * V.ganh;
   const noi = dongNoi(screens);
-  const vung = V.vung - Math.max(0, noi - 2) * V.dong;
+  // Cherry không nói gì (thẻ Lưu ý + câu hỏi): bong bóng ẩn, vùng giữa cao hơn ~10 px (đo k8-b1: 564 so với 554)
+  const vung = V.vung - Math.max(0, noi - 2) * V.dong + (noi ? 0 : V.khongNoi);
   return { cao: Math.round(cao), the: Math.round(the), vung, vua: cao <= vung };
 }
