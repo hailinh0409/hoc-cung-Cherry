@@ -75,6 +75,10 @@ function bindTramMap(ts){
 // Làm lại trạm thì ưu tiên câu chưa gặp. Không còn câu mới (kể cả câu đổi số) thì không cho "Làm lại lấy 3 sao":
 // làm lại câu đã xem đáp án không đo được gì (thầy chỉ ra 30/11/2026).
 const TRAM_SAO_N=2;
+// Màn theo bước (thầy duyệt 01/12/2026): trạm hiện từng màn thay cho chat cuộn. Tạm bật cho 5 bài mẫu;
+// mở cho mọi bài thì đổi manBuoc thành t=>true.
+const MAN_BUOC=new Set(['k6-b4','k6-b12','k7-b12','k7-b18','k8-b8']);
+const manBuoc=t=>MAN_BUOC.has(t.chuong||ALIAS[t.id]); // mã bài (k7-b12…), như ô chọn bài khi sửa câu hỏi
 const saoSeenKey=(t,i)=>'ltt-sao:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;
 function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];try{seen=JSON.parse(localStorage.getItem(saoSeenKey(t,i))||'[]')}catch(e){}
   const fresh=shuffle(all.filter(k=>!seen.includes(k))),old=shuffle(all.filter(k=>seen.includes(k)));
@@ -96,7 +100,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
   const S=saoPick(t,i);let qs=[];try{qs=S.pick.map(k=>inst(tr.qs[k],{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
   G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
   let go=null;
-  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',
+  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
     onClose:()=>{sfx.tap();journey()},
     onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
     // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)

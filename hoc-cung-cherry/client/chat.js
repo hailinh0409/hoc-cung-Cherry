@@ -59,6 +59,35 @@ function chatMood(sc,st,first){st=st||{};
   if(sc.kind||sc.type==='vidu'||sc.type==='recap')return 'y-tuong';
   return first||sc.type==='opening'?'chao':'dong-vien'}
 
+/* ---------- Màn theo bước (thầy duyệt 01/12/2026, docs/man-hoc-mau/khuon.html) ----------
+   Mỗi màn: Cherry + bong bóng ở trên, hình trọn bề ngang, thẻ kiến thức nền vàng, nút ở đáy.
+   - chatGroups: gộp các lượt chỉ để đọc (thẻ, lưu ý, ví dụ) vào cùng màn với bước làm kế tiếp, miễn là
+     không phải hai hình khác nhau (một màn chỉ có một sân khấu hình). Câu lấy sao, Kết trạm: màn riêng.
+   - chatTapNow: câu không tính điểm (Thử ngay, Cậu tính, chạm hình) chạm là chấm luôn; câu lấy sao vẫn bấm Kiểm tra.
+   - chatMauAuto: hình mẫu kéo/chạm chấm ngay khi đã đúng hết hoặc vừa đặt/chọn sai; đúng mà chưa đủ thì chờ chạm tiếp. */
+const CHAT_READ = ['read', 'vidu'];
+const chatFigKey = sc => sc.figure ? sc.figure.src || JSON.stringify(sc.figure) : '';
+export function chatGroups(screens) {
+  const groups = [];
+  let cur = [], key = '';
+  const close = () => { if (cur.length) groups.push(cur); cur = []; key = ''; };
+  screens.forEach((sc, i) => {
+    const k = chatFigKey(sc), read = CHAT_READ.includes(sc.type) && !sc.toggle;
+    if ((k && key && k !== key) || sc.type === 'closing') close();
+    cur.push(i);
+    key ||= k;
+    if (!read) close();
+  });
+  close();
+  return groups;
+}
+export const chatTapNow = sc => ['quiz', 'calc', 'tap', 'region', 'mau'].includes(sc.type);
+export function chatMauAuto(kind, p, state) {
+  if (kind.can) return true;
+  const trial = JSON.parse(JSON.stringify(state)), said = kind.check(p, trial) || '';
+  return !!trial.correct || /^(sai|trung)/.test(said);
+}
+
 const CHAT_LABELS = {
   dinhnghia: 'Định nghĩa', quytac: 'Quy tắc', congthuc: 'Công thức', dinhly: 'Định lý',
   tinhchat: 'Tính chất', nhanxet: 'Nhận xét', luuy: 'Lưu ý', vidu: 'Ví dụ', tomtat: 'Tóm tắt',
@@ -284,7 +313,7 @@ export function saoGrade(q, state) {
   return { ok, ans: state.typed, why: trap ? trap.why : '' };
 }
 
-function chatPlan(chat, sao) {
+export function chatPlan(chat, sao) {
   const lastPart = chat.parts.length + 1;
   const parts = [{ title: 'Mở đầu' }, ...chat.parts, { title: 'Kết bài' }];
   const screens = [];
@@ -394,6 +423,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const name = String(options.studentName || '').trim().split(/\s+/).at(-1);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const storage = chatStorage(topic, options);
+  const buoc = !!options.buoc; // màn theo bước thay cho chat cuộn
   const saved = storage.read();
   let visits = saved?.visits.slice(0, screens.length) || [];
   // Câu lấy sao không lưu lại: mở lại trạm thì làm lại từ câu đầu (phần học vẫn giữ)
@@ -445,7 +475,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const stepRow = (back, forward) => back || forward ? `<div class="chat-step-row">${back}${forward}</div>` : '';
   const backAction = (id, label) => `<button type="button" class="chat-action chat-back" data-${id}>‹ ${text(label)}</button>`;
   const activeScreen = () => screens[visits.length - 1];
-  const setTitle = p => { focusedPart = p; current.textContent = partLabel(p); };
+  const setTitle = p => { focusedPart = p; if (!buoc) current.textContent = partLabel(p); };
   const save = () => storage.write({ visits, complete });
   const scrollNow = (node, animation = true) => {
     // vạch chia phần bị ẩn trong trạm (display:none, không có vị trí): cuộn tới lượt ngay sau nó
@@ -707,7 +737,18 @@ export function renderChatLesson(root, topic, options = {}) {
     return {};
   }
   const turn = html => `<div class="chat-turn">${CHAT_AVATAR}<div class="chat-col">${html}</div></div>`;
-  root.innerHTML = `<div class="cherry-chat${topic.chat.tram ? ' is-tram' : ''}" role="region" aria-label="${chatEscape(title)}">
+  if (buoc) root.innerHTML = `<div class="cherry-chat is-tram is-buoc" role="region" aria-label="${chatEscape(title)}">
+    <div class="mb-top">${options.onClose ? '<button class="chat-close" type="button" data-close aria-label="Đóng">×</button>' : ''}
+      <div class="chat-progress" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100"><b></b></div><span class="mb-star"></span></div>
+    <div class="chat-current"><small>${chatEscape(options.title || '')}</small>${text(topic.title || '')}</div>
+    <div class="mb-talk"><img class="mb-face" alt="Cherry" width="84" height="84"><div class="mb-say"><div class="mb-sayin" aria-live="polite"></div></div></div>
+    <div class="chat-feed"><div class="chat-stream"><div class="mb-stage"></div><div class="mb-cards"></div><div class="mb-body"></div></div></div>
+    <div class="chat-dock mb-foot"><div class="mb-fb" role="status"></div><div class="mb-row">
+      <button type="button" class="mb-side" data-back aria-label="Quay lại bước trước">‹</button><button type="button" class="mb-side" data-cards>Xem thẻ</button><button type="button" data-next>Tiếp tục</button></div></div>
+    <dialog class="chat-pane mb-sheet" aria-label="Thẻ kiến thức"></dialog>
+    <div class="chat-toast" role="status" hidden></div>
+  </div>`;
+  else root.innerHTML = `<div class="cherry-chat${topic.chat.tram ? ' is-tram' : ''}" role="region" aria-label="${chatEscape(title)}">
     <div class="chat-top">
       ${options.onClose ? '<button class="chat-close" type="button" data-close aria-label="Đóng lý thuyết">×</button>' : ''}
       <div class="chat-progress" role="progressbar" aria-label="Tiến độ bài học" aria-valuemin="0" aria-valuemax="100"><b></b></div>
@@ -732,6 +773,10 @@ export function renderChatLesson(root, topic, options = {}) {
   const toc = $('.chat-toc-pane'), summary = $('.chat-summary-pane'), toast = $('.chat-toast');
   const finished = $('.chat-finished'), progress = $('.chat-progress');
   let pipFigure = null, pipInner = null;
+  const [sayIn, stage, cardsBox, bodyBox, fbBox] = ['.mb-sayin', '.mb-stage', '.mb-cards', '.mb-body', '.mb-fb'].map($);
+  const foot = $('.mb-foot'), sheet = $('.mb-sheet'), face = $('.mb-face'), starBox = $('.mb-star');
+  const backBtn = $('[data-back]'), cardsBtn = $('[data-cards]');
+  if (buoc) rows.push(stream); // thao tác chạm/kéo chỉ nhận trong màn đang hiện
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
     if (!follow) return;
     if (Date.now() > follow.until || (follow.node !== 'end' && !follow.node.isConnected)) return unfollow();
@@ -757,7 +802,14 @@ export function renderChatLesson(root, topic, options = {}) {
     const enabled = ready(sc, state), check = pendingCheck(sc, state);
     next.disabled = busy || !(enabled || check);
     next.classList.toggle('is-check', !!check);
-    recap.hidden = busy || sc.type !== 'recap' || Boolean(state.recap);
+    if (recap) recap.hidden = busy || sc.type !== 'recap' || Boolean(state.recap);
+    if (buoc) {
+      const at = view ?? curGroup();
+      backBtn.disabled = !at;
+      cardsBtn.hidden = !seenCards().length;
+      starBox.textContent = screens.some(s => s.type === 'sao') ? '★ ' + visits.filter((v, i) => screens[i].type === 'sao' && v.ok).length : '';
+      if (view !== null) { next.disabled = false; next.classList.remove('is-check'); next.textContent = 'Tiếp ›'; return; }
+    }
     const hints = {
       quiz: 'Chọn một đáp án', closing: 'Chọn một đáp án', tap: 'Chạm vào hình',
       region: 'Chạm vào hình', calc: 'Trả lời để tiếp tục', steps: 'Xem hết các bước',
@@ -773,10 +825,11 @@ export function renderChatLesson(root, topic, options = {}) {
     const completion = complete ? 100 : Math.round((visits.length - 1 + Number(enabled)) / screens.length * 100);
     progress.setAttribute('aria-valuenow', String(completion));
     progress.firstElementChild.style.width = completion + '%';
-    finished.hidden = !complete;
+    if (finished) finished.hidden = !complete;
   }
 
   function updatePip() {
+    if (buoc) return;
     const figure = rows.at(-1)?.querySelector('.chat-figure');
     const above = figure && figure.getBoundingClientRect().bottom < feed.getBoundingClientRect().top + 5;
     pip.hidden = !above;
@@ -792,7 +845,80 @@ export function renderChatLesson(root, topic, options = {}) {
     pip.appendChild(graphic);
   }
 
+  // ---------- Màn theo bước: vẽ cả nhóm lượt đang học vào các ô cố định ----------
+  const groups = buoc ? chatGroups(screens) : [], groupOf = [];
+  groups.forEach((g, k) => g.forEach(i => { groupOf[i] = k; }));
+  let view = null, shownGroup = -1; // view: số nhóm đang xem lại (nút quay lại), null = nhóm đang học
+  const curGroup = () => groupOf[visits.length - 1];
+  const buocState = i => screens[i].type === 'vidu' ? { steps: screens[i].steps.length } : {}; // ví dụ hiện đủ các bước
+  const seenCards = () => screens.slice(0, visits.length).filter(sc => CHAT_READ.includes(sc.type));
+  function fillGroup() {
+    const end = groups[curGroup()].at(-1);
+    while (visits.length - 1 < end) { visits.push(buocState(visits.length)); closingResult(visits.length - 1); }
+  }
+  const INTERACT = 'button,.chat-choice,.cat-hit,.th-tok.live,.hs-grid.live';
+  function buocShow(focus) {
+    fillGroup();
+    const g = view ?? curGroup(), last = visits.length - 1, ids = groups[g];
+    const say = [], cards = [], body = [];
+    let fig = '', fb = null;
+    for (const i of ids) {
+      const sc = screens[i], state = visits[i];
+      const t = document.createElement('template');
+      t.innerHTML = blockHTML(sc, state, view === null && i === last && !state.final);
+      const ask = ['tap', 'region', 'mau'].includes(sc.type); // lệnh chạm hình: Cherry nói trong bong bóng
+      for (const el of [...t.content.children]) {
+        if (el.matches('.chat-figure')) fig ||= el.outerHTML;
+        else if (el.matches('.chat-bubble') && (ask || !el.matches('.chat-question'))) say.push(el.innerHTML);
+        else if (el.matches('.chat-label[data-kind="sao"]')) say.push(el.innerHTML);
+        else if (el.matches('.chat-knowledge') && CHAT_READ.includes(sc.type)) cards.push(el.outerHTML);
+        else if (!el.matches('.chat-answer')) body.push(el);
+      }
+    }
+    const sc = screens[ids.at(-1)], state = visits[ids.at(-1)];
+    // chưa có lời Cherry: câu hỏi Thử ngay lên bong bóng (có thẻ/ví dụ đứng trước thì câu hỏi ở lại dưới thẻ)
+    const stem = sc.type === 'quiz' && !say.length && !cards.length ? body.findIndex(el => el.matches('.chat-question')) : -1;
+    if (stem >= 0) say.push(body.splice(stem, 1)[0].innerHTML);
+    // lời phản hồi cuối (không còn gì để chạm phía sau) xuống dải đáy
+    let k = body.length - 1;
+    while (k >= 0 && !body[k].matches('.chat-feedback')) k--;
+    if (k >= 0 && !body.slice(k + 1).some(el => el.matches(INTERACT) || el.querySelector(INTERACT))) fb = body.splice(k, 1)[0];
+    const put = (box, html) => {
+      const t = document.createElement('template');
+      t.innerHTML = html;
+      const { added, removed } = chatMorph(box, t.content);
+      for (const node of removed) clearMath(node);
+      return added;
+    };
+    const added = [put(sayIn, say.map(s => `<p>${s}</p>`).join('')), put(stage, fig), put(cardsBox, cards.join('')),
+      put(bodyBox, body.map(el => el.outerHTML).join('')), put(fbBox, fb ? fb.outerHTML : '')].flat();
+    sayIn.parentNode.hidden = !say.length;
+    // có câu hỏi dưới hình: thu nhỏ hình để thấy đáp án; thêm thẻ nữa thì thu nhỏ cả khung thẻ
+    stream.classList.toggle('mb-ask', !!body.length);
+    stream.classList.toggle('mb-tight', !!(cards.length && body.length));
+    foot.classList.toggle('ok', !!fb && !fb.matches('[data-wrong],[data-warn]'));
+    foot.classList.toggle('bad', !!fb && fb.matches('[data-wrong],[data-warn]'));
+    const mood = chatImg(chatMood(sc, state, !g));
+    if (mood && face.getAttribute('src') !== mood) face.setAttribute('src', mood);
+    // công thức mới: ẩn tới khi MathJax vẽ xong (không nháy chữ thô)
+    const waiting = added.filter(node => /\$|\\\(|\\\[/.test(node.chatInner || ''));
+    for (const node of waiting) node.style.visibility = 'hidden';
+    const reveal = () => { for (const node of waiting) node.style.visibility = ''; };
+    Promise.all(added.map(typeset)).then(reveal, reveal);
+    if (waiting.length) setTimeout(reveal, 1200);
+    if (g !== shownGroup) { shownGroup = g; feed.scrollTop = 0; cardsBox.scrollTop = 0; }
+    if (focus) (focus.split('|').map(s => stream.querySelector(s)).find(Boolean) || next).focus({ preventScroll: true });
+  }
+  function showCards() {
+    clearMath(sheet);
+    sheet.innerHTML = '<header><h2>Thẻ đã học</h2><button type="button" data-dismiss>Đóng</button></header><div class="chat-pane-scroll"><div class="mb-cards">' +
+      seenCards().map(sc => knowledgeHTML(sc, sc.steps?.length || 0)).join('') + '</div></div>';
+    sheet.showModal();
+    typeset(sheet);
+  }
+
   function render(index, focus) {
+    if (buoc) return buocShow(focus);
     const sc = screens[index], state = visits[index], row = rows[index];
     const column = row.querySelector('.chat-col');
     const html = blockHTML(sc, state, index === visits.length - 1 && !state.final);
@@ -828,8 +954,26 @@ export function renderChatLesson(root, topic, options = {}) {
     updatePip();
   }
 
+  // Hết câu lấy sao: app chấm sao, lưu tiến độ, trả về lời Cherry + hình sao + nhãn nút đi tiếp
+  function closingResult(index) {
+    const sc = screens[index];
+    if (sc.type === 'closing' && sc.sao && !visits[index].result) {
+      // mỗi câu: ok = đúng ngay lần đầu (tính sao); fixed = sai lần đầu nhưng tự sửa đúng sau lời nhắc
+      const results = screens.map((s, i) => s.type === 'sao'
+        ? { ok: !!visits[i]?.ok, fixed: !visits[i]?.ok && !!visits[i]?.last } : null).filter(Boolean);
+      visits[index].result = options.saoDone?.(results) || { say: 'Xong trạm!', html: '' };
+    }
+  }
+
   function append(index) {
     const sc = screens[index];
+    if (buoc) {
+      closingResult(index);
+      buocShow();
+      dock();
+      save();
+      return;
+    }
     if (!anchors.has(sc.p)) {
       const separator = document.createElement('div');
       separator.className = 'chat-separator';
@@ -840,13 +984,7 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     stream.insertAdjacentHTML('beforeend', turn(''));
     rows.push(stream.lastElementChild);
-    // Hết câu lấy sao: app chấm sao, lưu tiến độ, trả về lời Cherry + hình sao + nhãn nút đi tiếp
-    if (sc.type === 'closing' && sc.sao && !visits[index].result) {
-      // mỗi câu: ok = đúng ngay lần đầu (tính sao); fixed = sai lần đầu nhưng tự sửa đúng sau lời nhắc
-      const results = screens.map((s, i) => s.type === 'sao'
-        ? { ok: !!visits[i]?.ok, fixed: !visits[i]?.ok && !!visits[i]?.last } : null).filter(Boolean);
-      visits[index].result = options.saoDone?.(results) || { say: 'Xong trạm!', html: '' };
-    }
+    closingResult(index);
     render(index);
     setTitle(sc.p);
     dock();
@@ -880,7 +1018,8 @@ export function renderChatLesson(root, topic, options = {}) {
     render(visits.length - 1, focus);
     dock();
     save();
-    if (scrollToEnd) scroll(rows.at(-1).querySelector('.chat-col').lastElementChild);
+    if (buoc) { if (scrollToEnd) bodyBox.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); }
+    else if (scrollToEnd) scroll(rows.at(-1).querySelector('.chat-col').lastElementChild);
   }
 
   function notify(message) {
@@ -901,7 +1040,8 @@ export function renderChatLesson(root, topic, options = {}) {
       // (truc-so, hang-lop, toa-do có check + ready: đi tiếp nhánh dưới vì cần vị trí thả where)
       kind0.pick(p, state, index);
       if (state.correct) delete state.msg;
-      return refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : `.th-tok[data-tok="${index}"]|.th-tok.live` });
+      refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : `.th-tok[data-tok="${index}"]|.th-tok.live` });
+      return mauAuto(sc, state);
     }
     const before = state.th?.placed.length || 0;
     const said = kind0.pick(p, state, index, where, tap);
@@ -916,6 +1056,12 @@ export function renderChatLesson(root, topic, options = {}) {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${index}"]`);
       if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
     }
+    mauAuto(sc, state);
+  }
+  // Màn theo bước: hình mẫu không có nút Kiểm tra, chạm/đặt xong là chấm (chatMauAuto)
+  function mauAuto(sc, state) {
+    const kind = KEO_THA[sc.figure.mau.name], p = sc.figure.mau.params;
+    if (buoc && kind.check && !state.correct && (kind.ready || kind.can)(p, state) && chatMauAuto(kind, p, state)) mauCheck(sc, state);
   }
   // Bấm Kiểm tra trên hình mẫu có check: chấm những gì đã chọn/đặt, sai thì nhắc theo \nhac hoặc gợi ý chung.
   // tinh-buoc, luy-thua (có can): đúng một bước mà chưa xong thì không nhắc; truc-so, hang-lop, toa-do (có ready): chưa đúng là nhắc.
@@ -994,7 +1140,7 @@ export function renderChatLesson(root, topic, options = {}) {
     }
     if (sc.type === 'mau') {
       const kind0 = KEO_THA[sc.figure?.mau?.name];
-      return kind0?.check && !state.correct && (kind0.ready || kind0.can)(sc.figure.mau.params, state) ? () => mauCheck(sc, state) : null;
+      return !buoc && kind0?.check && !state.correct && (kind0.ready || kind0.can)(sc.figure.mau.params, state) ? () => mauCheck(sc, state) : null;
     }
     const index = sc.calc ? state.steps || 0 : 0;
     const quiz = sc.calc ? sc.calc.items[index] : sc.quiz;
@@ -1040,7 +1186,7 @@ export function renderChatLesson(root, topic, options = {}) {
     const grid = event.target.closest && event.target.closest('.hs-grid.live');
     if (grid) return gridPick(event, grid, keyboard);
     const target = event.target.closest('[data-option],[data-step],[data-toggle],[data-frame],[data-back-frame],[data-slide],[data-sao],.cat-hit,.th-tok.live');
-    if (!target || busy || !rows.at(-1)?.contains(target) || target.disabled || visits.at(-1).final) return;
+    if (!target || busy || view !== null || !rows.at(-1)?.contains(target) || target.disabled || visits.at(-1).final) return;
     if (keyboard) event.preventDefault();
     const sc = activeScreen(), state = visits.at(-1);
     if (target.dataset.sao !== undefined) return saoAct(sc, state, target.dataset.sao.split(':'));
@@ -1052,6 +1198,7 @@ export function renderChatLesson(root, topic, options = {}) {
       // chỉ chọn (đổi ý được), chưa chấm
       const [index, choice] = target.dataset.option.split(',').map(Number);
       state['sel' + index] = choice;
+      if (buoc && chatTapNow(sc)) return quizCheck(sc, state, index); // câu không tính điểm: chạm là chấm
       refresh({ focus: `[data-option="${index},${choice}"]` });
     } else if (target.matches('.cat-hit')) {
       const key = target.dataset.angle || target.dataset.region;
@@ -1210,12 +1357,13 @@ export function renderChatLesson(root, topic, options = {}) {
   }
 
   function restart() {
-    clearMath(stream);
-    stream.replaceChildren();
-    visits = [{}];
+    for (const box of buoc ? [sayIn, stage, cardsBox, bodyBox, fbBox] : [stream]) { clearMath(box); box.replaceChildren(); }
+    visits = [buoc ? buocState(0) : {}];
+    view = null;
     complete = false;
     seenOptions = 0;
     rows.length = 0;
+    if (buoc) rows.push(stream);
     anchors.clear();
     storage.write(null);
     append(0);
@@ -1234,6 +1382,8 @@ export function renderChatLesson(root, topic, options = {}) {
     else if (target.hasAttribute('data-dismiss')) target.closest('dialog').close();
     else if (target.hasAttribute('data-reset')) restart();
     else if (target === pip) scroll(rows.at(-1)?.querySelector('.chat-figure'));
+    else if (target.hasAttribute('data-back')) { view = Math.max(0, (view ?? curGroup()) - 1); buocShow(); dock(); }
+    else if (target.hasAttribute('data-cards')) showCards();
     else if (target.dataset.part !== undefined) {
       const p = Number(target.dataset.part);
       toc.close();
@@ -1258,6 +1408,11 @@ export function renderChatLesson(root, topic, options = {}) {
   });
   next.onclick = () => {
     if (busy) return;
+    if (buoc && view !== null) { // đang xem lại: tiến lên tới màn đang học
+      view = view + 1 < curGroup() ? view + 1 : null;
+      buocShow();
+      return dock();
+    }
     const sc = activeScreen(), state = visits.at(-1);
     const check = pendingCheck(sc, state);
     if (check) return check(); // nút đang là "Kiểm tra"
@@ -1269,18 +1424,24 @@ export function renderChatLesson(root, topic, options = {}) {
       options.finish?.();
       return;
     }
+    if (buoc) { // màn theo bước: sang nhóm lượt kế tiếp, không có lời đáp "Tớ hiểu rồi"
+      for (const i of groups[curGroup()]) visits[i].final = true;
+      visits.push(buocState(visits.length));
+      return append(visits.length - 1);
+    }
     if (sc.type === 'recap' && !state.recap) state.echo = 'Tớ hiểu rồi';
     else if (!sc.quiz && !['act', 'calc', 'tap', 'region', 'recap', 'mau', 'sao'].includes(sc.type)) state.echo = CHAT_ECHO[(visits.length - 1) % CHAT_ECHO.length];
     state.final = true;
     refresh();
     addNext();
   };
-  recap.onclick = () => {
+  if (recap) recap.onclick = () => {
     if (busy || activeScreen().type !== 'recap') return;
     visits.at(-1).recap = true;
     refresh({ scrollToEnd: true });
   };
-  if(options.onSummaryClose)summary.addEventListener('close',options.onSummaryClose);
+  if(options.onSummaryClose&&summary)summary.addEventListener('close',options.onSummaryClose);
+  sheet?.addEventListener('click', event => { if (event.target === sheet) sheet.close(); }); // chạm nền mờ: đóng tấm thẻ
   feed.addEventListener('scroll', () => {
     updatePip();
     const cutoff = feed.getBoundingClientRect().top + feed.clientHeight * .32;
@@ -1293,7 +1454,13 @@ export function renderChatLesson(root, topic, options = {}) {
     setTitle(p);
   }, { passive: true });
   if (!visits.length) restart();
-  else {
+  else if (buoc) {
+    for (const [i, state] of visits.entries()) {
+      delete state.waiting;
+      if (i < visits.length - 1 || complete) state.final = true;
+    }
+    append(visits.length - 1);
+  } else {
     for (const [i, state] of visits.entries()) {
       delete state.waiting;
       if (i < visits.length - 1 || complete) state.final = true;
@@ -1307,7 +1474,7 @@ export function renderChatLesson(root, topic, options = {}) {
     while (visits.length - 1 < firstSao) {
       finishState(activeScreen(), visits.at(-1));
       render(visits.length - 1);
-      visits.push({});
+      visits.push(buoc ? buocState(visits.length) : {});
       append(visits.length - 1);
     }
     scroll(rows.at(-1), false); // công thức vẽ xong thì tự cuộn lại (follow)

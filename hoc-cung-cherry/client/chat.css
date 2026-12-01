@@ -222,3 +222,53 @@
 .chat-stars{background:#fff;border-radius:18px;padding:10px;box-shadow:0 2px 10px #0b465414;text-align:center}
 .chat-stars .bigstars{margin:0}
 .chat-stars .tramchest{margin-top:6px}
+/* ---- Màn theo bước (thầy duyệt 01/12/2026, docs/man-hoc-mau/khuon.html) ----
+   Thanh trên (đóng, tiến độ, sao) · Cherry + bong bóng · sân khấu hình trọn bề ngang · thẻ vàng cuộn trong khung · nút to ở đáy */
+.is-buoc{background:#fff}
+.mb-top{display:flex;align-items:center;gap:12px;padding:12px 14px 4px;flex:none}
+.is-buoc .mb-top .chat-close{border:0;background:none;color:#9aa6ab;font-size:30px;line-height:1;width:36px;height:36px;padding:0;flex:none}
+.is-buoc .chat-progress{height:14px;background:#e6ebed}
+.is-buoc .chat-progress b{background:#ff8a3d}
+.mb-star{font:800 15px system-ui,sans-serif;color:#f4a100;white-space:nowrap}
+.is-buoc .chat-current{background:none;color:#37464d;padding:2px 16px 6px;font:800 19px/1.25 "Baloo 2",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.is-buoc .chat-current small{display:block;font:800 12px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.03em;text-transform:uppercase}
+.mb-talk{display:flex;align-items:flex-end;gap:6px;padding:0 14px 10px;flex:none}
+.mb-face{width:84px;height:84px;flex:none;object-fit:contain}
+.mb-say{position:relative;flex:1;border:2px solid #e3e8ea;border-radius:18px;background:#fff;margin-bottom:12px}
+.mb-say::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
+.mb-sayin{position:relative;padding:10px 13px;font-size:17px;line-height:1.45;font-weight:700;max-height:26vh;overflow:auto;overflow-wrap:anywhere}
+.mb-sayin p{margin:0}.mb-sayin p+p{margin-top:6px}
+.mb-sayin strong{background:linear-gradient(transparent 55%,#ffe58a 55%)}
+.is-buoc .chat-feed{background:#fff}
+.is-buoc .chat-stream{display:flex;flex-direction:column;gap:12px;width:min(100%,620px);margin:0 auto;padding:0 0 16px}
+.mb-stage:empty,.mb-cards:empty,.mb-body:empty,.mb-fb:empty{display:none}
+.mb-stage{border-block:2px solid #eef2f3;background:#fafbfc;padding:6px 0}
+.is-buoc .mb-stage .chat-figure{box-shadow:none;background:none;border-radius:0;padding:0 4px}
+.is-buoc .mb-stage .chat-figure svg,.is-buoc .mb-stage .chat-figure img{max-height:min(38vh,360px)}
+.mb-cards{margin:0 14px;border:2px solid #f5c84c;background:#fff8e1;border-radius:16px;padding:10px 14px;display:grid;gap:10px;max-height:44vh;overflow:auto;overscroll-behavior:contain}
+.mb-cards .chat-knowledge{background:none;box-shadow:none;border-radius:0;padding:0}
+.mb-cards .chat-knowledge+.chat-knowledge{border-top:1px dashed #e7c66b;padding-top:10px}
+.mb-cards .chat-label{display:block;background:none!important;color:#b7791f;padding:0;font:800 13px Nunito,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mb-cards .chat-label[data-kind="luuy"]{color:#c2410c}
+.mb-cards .chat-knowledge h2{font-size:20px;margin:2px 0 6px}
+.mb-cards .chat-math{font-size:1.15em;margin:10px 0 6px}
+.mb-body{display:grid;gap:10px;padding:0 14px}
+.is-buoc .mb-foot{flex-direction:column;align-items:stretch;gap:10px;background:#fff;border-top:2px solid #eef2f3;padding:12px 14px max(16px,env(safe-area-inset-bottom))}
+.mb-foot.ok{background:#e6f6e6}.mb-foot.bad{background:#ffe9e9}
+.is-buoc .mb-fb .chat-feedback{background:none;box-shadow:none;padding:0;font-size:17px;max-height:22vh;overflow:auto}
+.mb-foot.ok .chat-feedback{color:#2b8a3e}.mb-foot.bad .chat-feedback{color:#c92a2a}
+.mb-row{display:flex;gap:8px}
+.cherry-chat .mb-row button[data-next]{flex:1;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;border-radius:16px;letter-spacing:.03em;text-transform:uppercase}
+.cherry-chat .mb-row button[data-next]:disabled{background:#e6ebed;color:#8a979c;box-shadow:0 4px 0 #d3dadd;text-transform:none}
+.cherry-chat .mb-foot.ok button[data-next]:not(.is-check){background:#2f9e44;box-shadow:0 4px 0 #237032}
+.cherry-chat .mb-foot.bad button[data-next]:not(.is-check):not(:disabled){background:#e03131;box-shadow:0 4px 0 #a51d1d}
+.cherry-chat .mb-row .mb-side{flex:none;min-width:52px;padding:0 12px;background:#fff;color:#37464d;box-shadow:inset 0 0 0 2px #e3e8ea,0 4px 0 #e3e8ea;font:800 16px Nunito,system-ui,sans-serif}
+.cherry-chat .mb-row [data-back]{font-size:26px}
+.cherry-chat .mb-row .mb-side:disabled{opacity:.35}
+.mb-sheet{inset:auto 0 0;height:auto;max-height:86%;border-radius:20px 20px 0 0;animation:mb-up .25s ease-out}
+.mb-sheet .mb-cards{max-height:none;margin:12px 14px 18px}
+@keyframes mb-up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.mb-sheet{animation:none}}
+.mb-ask .mb-stage .chat-figure svg,.mb-ask .mb-stage .chat-figure img{max-height:28vh}
+.mb-tight .mb-stage .chat-figure svg,.mb-tight .mb-stage .chat-figure img{max-height:22vh}
+.mb-tight .mb-cards{max-height:30vh}
