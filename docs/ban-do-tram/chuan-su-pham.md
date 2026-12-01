@@ -55,7 +55,9 @@ TỰ LÀM                     (thu tương tự, thêm một yếu tố mới)
 câu lấy sao …
 ```
 
-**Độ dài:** khoảng 5–9 lượt chat mỗi trạm. Lời Cherry ngắn, không cắt bước suy luận.
+**Độ dài:** khoảng 5–9 lượt chat mỗi trạm. Lời Cherry ngắn, không cắt bước suy luận. Một trạm cần gánh cả định nghĩa lẫn quy tắc thì được dài hơn, khoảng 10 lượt. **Không tách trạm** chỉ để rút ngắn (thầy chốt 01/12/2026).
+
+**Trạm không có thẻ trong SGK** (ví dụ trạm giải bài toán thực tế): tự lập thẻ ghi cách làm, phát biểu đủ ý (thầy chốt 01/12/2026).
 
 ## 4. Tự kiểm trước khi giao
 

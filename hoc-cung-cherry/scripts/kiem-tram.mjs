@@ -79,6 +79,16 @@ for (const f of files) {
     const screens = (t.chat?.parts || []).flatMap(p => p.screens || []);
     const thu = screens.filter(s => s.type === 'quiz');
     if (!thu.length && !/\\lamhinh\{/.test(raw)) W.push(`${at}: chưa có Thử ngay`);
+    // Chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md, thầy chốt 01/12/2026): khám phá → thẻ chính → đọc hiểu
+    const LAM = ['quiz', 'tap', 'region', 'slide', 'mau', 'calc', 'act'];
+    const iThe = screens.findIndex(s => s.type === 'read' && ['dinhnghia', 'quytac', 'tinhchat', 'dinhly', 'congthuc'].includes(s.kind));
+    if (iThe >= 0) {
+      const the = screens[iThe], truoc = screens.slice(0, iThe), sau = screens.slice(iThe + 1);
+      // Định nghĩa được đưa sớm (lối c) nhưng phải có ví dụ hoặc bước thử trước; quy tắc, tính chất phải có bước thử trước
+      if (the.kind === 'dinhnghia' ? !truoc.some(s => LAM.includes(s.type) || s.type === 'vidu') : !truoc.some(s => LAM.includes(s.type)))
+        W.push(`${at}: thẻ "${the.title || the.kind}" hiện trước mọi bước học sinh tự làm (chuẩn: khám phá trước thẻ)`);
+      if (!sau.some(s => LAM.includes(s.type))) W.push(`${at}: sau thẻ "${the.title || the.kind}" chưa có câu đọc hiểu`);
+    }
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });
     qs.forEach((q, j) => {
@@ -119,7 +129,8 @@ for (const f of files) {
   if (colon.length) W.push(`Dấu ":" sát số/công thức (học sinh dễ đọc thành phép chia) ${colon.length} chỗ, dòng ` +
     `${colon.slice(0, 8).map(c => c.line).join(', ')}${colon.length > 8 ? '…' : ''}: "${colon[0].ctx}" ` +
     '(thay bằng dấu phẩy, "là", "thì", "bằng" hoặc xuống dòng; xem docs/tien-do/trinh-bay-chat.md)');
-  P.warnings.forEach(w => W.push(errorText(w)));
+  // Bỏ hai cảnh báo của bộ đọc không khớp chuẩn trạm: màn thẻ vốn chỉ có chữ; bước ngắn "46+54=100" được để trong câu
+  P.warnings.map(errorText).filter(w => !/chỉ có chữ|trên dòng riêng/.test(w)).forEach(w => W.push(w));
   nErr += E.length; nWarn += W.length;
   const nq = trams.reduce((s, t) => s + (t.qs || []).length, 0);
   console.log(`\n${E.length ? '✗' : '✓'} ${f}  (${ma || '?'} · ${trams.length} trạm · ${nq} câu lấy sao)`);
