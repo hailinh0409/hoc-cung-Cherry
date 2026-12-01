@@ -98,6 +98,18 @@ js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 // Artifact chỉ có một trang: nhúng ảnh Cherry (public/cherry/*.webp) thay cho đường dẫn tải riêng của bản thật
 js = must(js, "CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V", "CHERRY_IMG[n]=CHERRY_DATA[n]");
+// Hình TikZ đã dịch trên máy (ngan-hang/hinh/<sha1>.svgz, danh-muc.json): nhúng vào bản artifact (không có máy chủ /hinh/)
+{
+  const dir = new URL('../ngan-hang/hinh/', import.meta.url);
+  let dm = {}; try { dm = JSON.parse(readFileSync(new URL('danh-muc.json', dir), 'utf8')); } catch {}
+  const { gunzipSync } = await import('node:zlib');
+  const figs = {}, data = {};
+  for (const [h, v] of Object.entries(dm)) {
+    try { data[h] = 'data:image/svg+xml;base64,' + gunzipSync(readFileSync(new URL(h + '.svgz', dir))).toString('base64'); figs[v.tikz] = h; } catch {}
+  }
+  js = 'var FIGS=' + JSON.stringify(figs) + ',FIGDATA=' + JSON.stringify(data) + ';\n' + js;
+  js = must(js, 'src="/hinh/${hash}"', 'src="${FIGDATA[hash]||\'/hinh/\'+hash}"');
+}
 js = must(js, 'const CHERRY_V=1,', 'const CHERRY_DATA=' + JSON.stringify(Object.fromEntries(readdirSync(new URL('../public/cherry/', import.meta.url)).filter(f => f.endsWith('.webp')).map(f => [f.slice(0, -5), 'data:image/webp;base64,' + readFileSync(new URL('../public/cherry/' + f, import.meta.url)).toString('base64')]))) + ';const CHERRY_V=1,');
 // Ảnh đời sống \anh (public/tinh-huong/*.webp): bản thật tải file riêng, artifact một trang thì nhúng
 const ANH_DIR = new URL('../public/tinh-huong/', import.meta.url);
