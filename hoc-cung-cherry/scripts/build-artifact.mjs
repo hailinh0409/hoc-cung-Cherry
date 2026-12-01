@@ -66,7 +66,7 @@ return{use:function(n){return Promise.resolve(n==='user'?{canEdit:function(){ret
 </script>`;
 
 // ---- ghép trang như scripts/build-app.mjs, nhưng giữ đường khởi động kiểu artifact
-const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/loi-chao.js'].map(f => strip(R(f))).join('\n');
+const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/loi-chao.js', 'lib/online.js'].map(f => strip(R(f))).join('\n');
 const head0 = R('client/head.html');
 let head = head0.slice(0, head0.indexOf('</style>'));
 // Phông nội dung LM Sans: bản thật tải file riêng (public/phong/), artifact không có máy chủ nên nhúng data URI

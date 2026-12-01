@@ -30,6 +30,7 @@ async function loadAll(force = false) {
   }
   ASG=j.assignments||[];if(typeof hwReward==='function')setTimeout(hwReward,0); MOC=j.moc||{}; BAI_CHAT_KHOI=chatGrades(j.chatGrades);
   if (Array.isArray(j.players)) { PLAYERS=j.players; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
+  if (j.seen) { setSeen(j.seen); if (!TEACHER) lastSeenPing = Date.now(); } // đồng bộ cũng là một lần báo "còn đây"
   lastSync = Date.now();
 }
 function softRefresh(){const on=$$('.scr.on')[0]?.id;if($('#ovl').classList.contains('on')||on==='play')return;
@@ -123,6 +124,29 @@ async function refreshVisible() {
 }
 setInterval(refreshVisible, 60000);
 document.addEventListener('visibilitychange', refreshVisible);
+
+/* ---------- ai đang online (lib/online.js, app/api/me/seen) ----------
+   Học sinh đang mở app, tab đang hiện: khoảng 2 phút báo "còn đây" một lần (lần đồng bộ /api/sync cũng tính),
+   nhận lại lần cuối hoạt động của bạn bè hai chiều. Tab ẩn thì không báo. */
+let lastSeenPing = 0, seenBusy = false, seenT = null;
+// Vẽ lại danh sách bạn bè khi nhãn đổi (có bạn vừa online, hay "Đang online" thành "5 phút trước")
+const seenSig = m => JSON.stringify(Object.keys(m).sort().map(k => [k, (onlNhan(m[k]) || {}).txt]));
+function setSeen(m) {
+  const old = seenSig(SEEN); SEEN = m || {};
+  if (old === seenSig(SEEN) || $$('.scr.on')[0]?.id !== 'friends' || frTab === 'search' || $('#ovl').classList.contains('on')) return;
+  const y = $('#frBody').scrollTop; friends(); $('#frBody').scrollTop = y;
+}
+async function pingSeen(force) {
+  if (!ACC || TEACHER || seenBusy || document.visibilityState !== 'visible') return;
+  if (!force && Date.now() - lastSeenPing < ONL_PING - 10000) return;
+  seenBusy = true; const account = ACC;
+  try { const r = await api('/api/me/seen', {}); lastSeenPing = Date.now(); if (ACC === account) setSeen(r.seen); }
+  catch (e) {} finally { seenBusy = false; }
+}
+// Vừa theo dõi / bỏ theo dõi: gửi ngay phần theo dõi đã đổi (không đợi gom 20 giây), lưu xong thì hỏi lại danh sách online
+function seenSoon() { clearTimeout(seenT); seenT = setTimeout(() => { flushMine(); wq.finally(() => pingSeen(true)); }, 1500); }
+setInterval(() => pingSeen(), 30000);
+document.addEventListener('visibilitychange', () => pingSeen());
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 /* đổi mật khẩu trong app: máy chủ kiểm tra mật khẩu cũ */

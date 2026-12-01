@@ -3,6 +3,7 @@ import { getAccount, json, fail } from '@/lib/session';
 import { loadTopics, SPECIAL_TOPIC } from '@/lib/topics';
 import { publicOf } from '@/lib/validate';
 import { CHAT_SETTING_KEY, chatGrades } from '@/lib/chat-source';
+import { touchSeen, seenFor } from '@/lib/online-db';
 
 // Chỉ lấy các trường publicOf dùng cho danh sách bạn bè và bảng xếp hạng.
 const playerFields = ['name','khoi','nick','avatar','eq','xp','lp','tier','tdh','matches','season','seasons','wk','st','stats','ach','own','follow','best','hist'];
@@ -17,13 +18,16 @@ export async function GET(request) {
   // ?players=0: máy đã có danh sách người chơi mới tải gần đây, không gửi lại (giảm lưu lượng Supabase).
   const withPlayers = params.get('players') !== '0';
   const none = Promise.resolve({ data: null });
-  const [catalog, asg, pl, accs, rep, st] = await Promise.all([
+  const [catalog, asg, pl, accs, rep, st, seen] = await Promise.all([
     loadTopics(T, params.get('topics'), specialAccess, T ? '' : a.khoi),
     db.from('ltt_assignments').select('id,class,levels,due_at,note,created_at,topic:ltt_topics(slug)'),
     withPlayers ? db.from('ltt_players').select(T ? 'account_id,data,mau' : publicPlayerColumns) : none,
     withPlayers ? db.from('ltt_accounts').select(T ? 'id,name,khoi,mon,reset_req,is_default,active' : 'id,active').eq('role', 'student') : none,
     T && withPlayers ? db.from('ltt_reports').select('id,account_id,topic_slug,qkey,kind,note,snap,status,created_at,resolved_at') : Promise.resolve({ data: null }),
-    db.from('ltt_settings').select('key,value').in('key', ['moc_thi_dau', CHAT_SETTING_KEY])
+    db.from('ltt_settings').select('key,value').in('key', ['moc_thi_dau', CHAT_SETTING_KEY]),
+    seenFor(db, a),
+    // Đồng bộ cũng là một lần báo "còn đây" (lib/online-db.js); máy chỉ đồng bộ khi tab đang hiện.
+    touchSeen(db, a)
   ]);
   // Tài khoản đã xoá: không hiện trên bảng xếp hạng, danh sách bạn bè
   const off = new Set((accs.data || []).filter(x => !x.active).map(x => x.id));
@@ -44,5 +48,5 @@ export async function GET(request) {
   // Mốc Thi đấu theo khối (bảng chưa có thì coi như chưa đặt mốc)
   const moc = (st?.data || []).find(r => r.key === 'moc_thi_dau')?.value || {};
   const chat = chatGrades((st?.data || []).find(r => r.key === CHAT_SETTING_KEY)?.value);
-  return json({ ...catalog, specialAccess, assignments, players, accounts, removed, reports, moc, chatGrades: chat });
+  return json({ ...catalog, specialAccess, assignments, players, accounts, removed, reports, moc, chatGrades: chat, seen });
 }
