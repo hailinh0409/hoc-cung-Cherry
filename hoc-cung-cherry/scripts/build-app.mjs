@@ -19,7 +19,7 @@ function oldPhones(html) {
 }
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('Không tìm thấy đoạn cần thay: ' + a.slice(0, 60)); return s.replace(a, () => b); };
 
-const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/cherry-vang.js'].map(f => strip(R(f))).join('\n');
+const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/cherry-vang.js', 'lib/loi-chao.js'].map(f => strip(R(f))).join('\n');
 const head0 = R('client/head.html');
 let head = head0.slice(0, head0.indexOf('</style>'));
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));

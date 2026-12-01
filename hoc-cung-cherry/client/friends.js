@@ -13,7 +13,7 @@ function personRow(p,sub){const me=ACC&&p.id===ACC.id,f=isFollow(p.id),back=p.fo
     ${me||!ACC||ACC.teacher?'':`<button class="fbtn${f?' on':''}" data-f="${p.id}">${f?'Đang theo dõi':back?'Theo dõi lại':'Theo dõi'}</button>`}</div>`}
 function feedItems(){const ids=Object.keys(myFollow()),lim=Date.now()-14*864e5,out=[];
   for(const id of ids){const p=PLAYERS.find(x=>x.id===id);if(!p)continue;
-    for(const [k,at] of Object.entries(p.ach||{})){const a=ACH.find(x=>x.id===k);if(a&&Date.parse(at)>lim)out.push({p,at,ico:medal(true,30),txt:`đạt thành tích <b>${esc(a.n)}</b>`})}
+    for(const [k,at] of Object.entries(p.ach||{})){const a=ACH.find(x=>x.id===k);if(a&&Date.parse(at)>lim)out.push({p,at,ico:achMedal(k,true,30),txt:`đạt thành tích <b>${esc(a.n)}</b>`})}
     for(const [k,b] of Object.entries(p.best||{})){if(!b||!b.t||Date.parse(b.t)<lim)continue;const [tid,i]=k.split('|'),t=TOPICS.find(x=>x.id===tid);if(!t)continue;
       out.push({p,at:b.t,ico:`<span class="fic">${star(1)}</span>`,txt:isDe(t)?`làm xong đề <b>${esc(t.title)}</b>`:`qua <b>Màn ${+i+1}</b> · ${esc(t.title)} ${'★'.repeat(b.st||0)}`})}
     for(const h of (p.hist||[]).slice(-5))if(h.d>0&&Date.parse(h.at)>lim)out.push({p,at:h.at,ico:emblem(tierOf(p.lp),28),txt:`thắng trận thi đấu <b>+${h.d}</b> điểm`});

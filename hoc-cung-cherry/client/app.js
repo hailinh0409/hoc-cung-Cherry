@@ -33,7 +33,7 @@ const RANK_TIME=[30,45,60,90],RANK_PTS=[10,15,20,30],RANK_PICK=[3,3,2,2],RANK_BY
 const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#d6f7e6','#1fa86b'],['#fff1c2','#e0a100'],['#ffe0ec','#e84a8a']];
 
 /* ---------- kho dữ liệu ---------- */
-let TOPICS=[],ACCS=[],ACCS_DEL=[],REPS=[],MOC={},BAI_CHAT_KHOI=[],PLAYERS=[],ASG=[],TEACHER=false,DBSTATE='loading',DB=null;
+let ACH_Q=[],TOPICS=[],ACCS=[],ACCS_DEL=[],REPS=[],MOC={},BAI_CHAT_KHOI=[],PLAYERS=[],ASG=[],TEACHER=false,DBSTATE='loading',DB=null;
 let ACC=null,P=null,curK='',curPhan='',curT=null,profFrom='grades';
 const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{},rev:{},saved:{},wst:{},stats:{correct:0,maxCombo:0,levels:0,perfect:0,top:0,cleared:0,chests:0},own:{},eq:{},spent:0,dq:null,wk:{},season:'',seasons:[],fails:{},lvt:{},ccl:{},tut:0,follow:{},fseen:'',rseen:{},ach:{},avatar:0,nick:'',tlh:{},thd:{}});
 function fromDoc(d){const v=d.data()||{};const P=parseTopic(v.text);
@@ -249,9 +249,9 @@ const lvBounds=l=>[60*(l-1)**2,60*l**2];
 
 function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
-  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);window.scrollTo(0,0)}
+  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450)}
 function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');typeset($('#panel'))}
-const closeOvl=()=>$('#ovl').classList.remove('on');
+const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}
 
 /* ---------- thanh trên cùng: avatar, tên, chuỗi, XP ---------- */
@@ -322,7 +322,7 @@ function login(view='in',msg=''){show('login');const w=$('#lwrap');
 
 function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.teacher,mon:a.teacher?['toan','anh']:monOf(a)};store.set('ltt:acc',ACC);
   P=Object.assign(newP(),store.get('ltt:p:'+ACC.id,{}));const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);if(!Number.isInteger(P.tier))P.tier=tierOf(P.lp);
-  if(!P.nick)P.nick='';curK=ACC.khoi;if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
+  if(!P.nick)P.nick='';curK=ACC.khoi;chaoDa=0;ACH_Q=[];if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
   if(!ACC.teacher&&isDefault){subjects();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
     $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=()=>{closeOvl();if(!P.cvh)setTimeout(cvHello,300)}}
   else{subjects();if(!ACC.teacher&&!P.cvh)setTimeout(cvHello,400)}
@@ -335,8 +335,25 @@ const MON={toan:{n:'Toán',c:'#ff7a59',d:'#e85a3a',ico:`<svg viewBox="0 0 64 64"
   anh:{n:'Tiếng Anh',c:'#3aa8e0',d:'#2584b8',ico:`<svg viewBox="0 0 64 64" width="64" height="64"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" opacity=".25"/><path d="M16 46l9-28h4l9 28M19.5 36h15" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 30c3-3 9-3 9 3v13M51 38c-7-1-11 1-11 4.5 0 4 6 5 11 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}};
 const monOf=a=>Array.isArray(a&&a.mon)&&a.mon.length?a.mon:['toan'];
 const hasMon=m=>!!ACC&&(ACC.teacher||(ACC.mon||['toan']).includes(m));
-function subjects(){show('subj');
-  $('#subjBody').innerHTML=`<div class="shead"><div style="width:96px">${owlSVG}</div><div><h1>Chào ${esc((P.nick||ACC.name).split(' ').slice(-1)[0])}!</h1><p>Hôm nay em học môn nào?</p></div></div>
+/* ---------- Lời chào của Cherry ở trang chủ (kiểu màn theo bước, thầy yêu cầu 01/12/2026) ----------
+   Cherry to bên trái nói một câu trong bong bóng; câu và nét mặt do lib/loi-chao.js chọn theo giờ, chuỗi ngày,
+   bài thầy giao gần hạn, trạm đang dở, lần học gần nhất (dữ liệu trên máy, không gọi máy chủ).
+   Có trạm đang dở (bài đã qua ít nhất một trạm, chưa qua hết) thì thêm nút "Học tiếp ›" vào thẳng trạm đó.
+   Cherry phóng ra rồi nhún, âm "hiện" chỉ lần đầu sau khi đăng nhập; vẽ lại trang (dữ liệu về) thì đứng yên. */
+let chaoDa=0;
+const vnGio=()=>new Date(Date.now()+7*36e5).getUTCHours();
+function tramDo(){if(!ACC||ACC.teacher||!hasMon('toan'))return null;
+  try{for(const t of routeTopics(ACC.khoi)){if(!hasTram(t))continue;const q=topicQua(t),n=nMan(t);if(q>0&&q<n)for(let i=0;i<n;i++)if(!quaOf(t,i))return {t,i}}}catch(e){}return null}
+function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').slice(-1)[0],hom=vnDay(),gio=vnGio();let c;
+  if(ACC.teacher)c={gv:true,ten,hom,gio,bao:GV()?repGroups(false).length:0};
+  else{const st=P.st||{},last=st.last_day?String(st.last_day).slice(0,10):'';let han=null;
+    for(const a of hwLeft()){if(!a.due)continue;const h=(Date.parse(a.due)-Date.now())/36e5;if(h>=-CHAO_QUA&&(han==null||h<han))han=h}
+    c={ten,hom,gio,chuoi:liveStreak(st,hom),hocHom:last===hom,vang:last?dayDiff(last,hom):(P.xp>0?0:null),han,doDang:!!td}}
+  const r=chonLoiChao(c),L=td&&lessonOf(td.t);
+  return `<div class="chao${chaoDa?' da':''}"><img class="chao-mat" alt="Cherry" width="118" height="118" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}">
+    <div class="chao-ben"><div class="chao-bub">${esc(r.cau)}</div>${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div></div>`}
+function subjects(){show('subj');const td=tramDo();
+  $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
      ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}
     ${GV()?'':`<button class="mon shopm" id="sShop" style="animation-delay:${Object.keys(MON).length*.1}s"><span class="shav">${avatarOf(P,64)}</span><b>Cửa hàng<small>Ví ${bal()} XP · đã sưu tầm ${Object.keys(P.own||{}).length}/${ITEMS.length}</small></b><span>Mua sắm ›</span></button>`}</div>
@@ -347,6 +364,8 @@ function subjects(){show('subj');
     if(!hasMon(m)){sfx.no();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return toast(`Em chưa đăng kí môn ${MON[m]?MON[m].n:m}. Em hỏi thầy để đăng kí nhé.`)}
     sfx.tap();m==='toan'?grades():anh()});
   if(typeof bindPushCard==='function')bindPushCard();
+  if(!chaoDa){chaoDa=1;setTimeout(()=>sfx.hien&&sfx.hien(),250)}
+  $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;startTram(td.t,td.i)});
   $('#sShop')&&($('#sShop').onclick=()=>{sfx.tap();shopFrom='subj';shop()});
   $('#sFr')&&($('#sFr').onclick=()=>{sfx.tap();frTab=newFollowers()?'followers':'feed';friends()});
   $('#sAcc')&&($('#sAcc').onclick=()=>{sfx.tap();accounts()});$('#sRep')&&($('#sRep').onclick=()=>{sfx.tap();reportsPage()});$('#sHoi')&&($('#sHoi').onclick=()=>{sfx.tap();reportsPage(true)});$('#sBank')&&($('#sBank').onclick=()=>{sfx.tap();bank()});$('#sOut').onclick=()=>{sfx.tap();logout()}}
@@ -1201,8 +1220,62 @@ const ACH=[
   {id:'gold',n:'Lên Vàng',d:'Đạt bậc Vàng trong thi đấu',t:p=>tierOfP(p)>=2},
   {id:'dia',n:'Lên Kim Cương',d:'Đạt bậc Kim Cương',t:p=>tierOfP(p)>=4},
   {id:'chal',n:'Thách Đấu',d:'Đạt bậc Thách Đấu',t:p=>tierOfP(p)>=TOP}];
-const medal=(on,sz=40)=>`<svg viewBox="0 0 40 40" width="${sz}" height="${sz}"><path d="M12 2h6l2 10h-8zM22 2h6l-2 10h-6z" fill="${on?'#ff7a59':'#55707a'}"/><circle cx="20" cy="25" r="12" fill="${on?'#ffd23f':'#3d5a63'}" stroke="${on?'#c99a08':'#2c464e'}" stroke-width="2.5"/><path d="M20 18l2.1 4.3 4.7.6-3.4 3.2.9 4.6L20 28.4l-4.3 2.3.9-4.6-3.4-3.2 4.7-.6z" fill="${on?'#fff':'#55707a'}"/></svg>`;
-function checkAch(){let n=0;for(const a of ACH)if(!P.ach[a.id]&&a.t(P)){P.ach[a.id]=new Date().toISOString();n++;setTimeout(()=>toast(`${medal(true,32)}<span><b>Thành tích mới!</b><br>${a.n}</span>`),900*n)}if(n){save();syncMine()}}
+/* Trình bày thành tích kiểu mới (thầy yêu cầu 01/12/2026). Luật đạt (ACH.t) và dữ liệu P.ach giữ nguyên;
+   ACH_NHOM / ACH_TD chỉ để hiện: nhóm (6 nhóm × 3), biểu tượng trên huy chương, tiến độ [đang có, cần đạt]. */
+const ACH_NHOM=[
+  {g:'hoc',n:'Học bài',c:'Cậu làm được rồi, giỏi quá!',ids:['start','perfect','top']},
+  {g:'cau',n:'Câu đúng',c:'Chăm chỉ quá, tớ phục cậu!',ids:['c100','c500','fix10']},
+  {g:'lien',n:'Liên hoàn',c:'Liên hoàn luôn, đỉnh quá!',ids:['combo5','combo10','combo20']},
+  {g:'chuyen',n:'Chuyên cần',c:'Bền bỉ ghê, giữ lửa nhé!',ids:['s7','s30','chest7']},
+  {g:'dau',n:'Thi đấu',c:'Lên hạng rồi, chúc mừng cậu!',ids:['gold','dia','chal']},
+  {g:'suu',n:'Sưu tầm',c:'Tủ đồ xịn ghê, cậu ơi!',ids:['col10','col50','col150']}];
+const achNhom=id=>ACH_NHOM.find(x=>x.ids.includes(id))||ACH_NHOM[0];
+const achS=p=>p.stats||{},achOwn=p=>Object.keys(p.own||{}).length,achTier=p=>{try{return tierOfP(p)}catch(e){return 0}};
+const ACH_TD={col10:p=>[achOwn(p),10],col50:p=>[achOwn(p),50],col150:p=>[achOwn(p),150],chest7:p=>[achS(p).chests||0,7],
+  start:p=>[achS(p).levels||0,1],combo5:p=>[achS(p).maxCombo||0,5],combo10:p=>[achS(p).maxCombo||0,10],combo20:p=>[achS(p).maxCombo||0,20],
+  perfect:p=>[achS(p).perfect||0,1],top:p=>[achS(p).top||0,1],c100:p=>[achS(p).correct||0,100],c500:p=>[achS(p).correct||0,500],
+  fix10:p=>[achS(p).cleared||0,10],s7:p=>[(p.st||{}).best_streak||0,7],s30:p=>[(p.st||{}).best_streak||0,30],
+  gold:p=>[achTier(p),2],dia:p=>[achTier(p),4],chal:p=>[achTier(p),TOP]};
+// Huy chương: biểu tượng giữa đổi theo nhóm (sao, dấu tích, tia chớp, ngọn lửa, khiên, viên ngọc). SVG, không ảnh.
+const ACH_ICO={hoc:'<path d="M20 18l2.1 4.3 4.7.6-3.4 3.2.9 4.6L20 28.4l-4.3 2.3.9-4.6-3.4-3.2 4.7-.6z" fill="F"/>',
+  cau:'<path d="M14.6 25.4l3.7 3.7 7.3-7.6" stroke="F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  lien:'<path d="M21.8 16.5l-6.6 9.6h4.6l-1.6 7.4 6.6-9.8h-4.6z" fill="F"/>',
+  chuyen:'<path d="M20.5 16c.6 3.6 5.5 5.6 5.5 10.4a6 6 0 01-12 0c0-2.8 1.7-4.2 2.7-5.8.2 1.8.9 2.8 2 3.1.4-2.6-.1-4.7 1.8-7.7z" fill="F"/>',
+  dau:'<path d="M20 16.6l6 2.4v4.6c0 4-2.6 6.9-6 8.1-3.4-1.2-6-4.1-6-8.1V19z" fill="F"/>',
+  suu:'<path d="M15.6 19.5h8.8l3 3.6-7.4 9-7.4-9z" fill="F"/><path d="M12.6 23.1h14.8M17.6 19.5l-1 3.6 3.4 9 3.4-9-1-3.6" stroke="#0003" stroke-width="1" fill="none"/>'};
+const medal=(on,sz=40,g='hoc')=>`<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><path d="M12 2h6l2 10h-8zM22 2h6l-2 10h-6z" fill="${on?'#ff7a59':'#55707a'}"/><circle cx="20" cy="25" r="12" fill="${on?'#ffd23f':'#3d5a63'}" stroke="${on?'#c99a08':'#2c464e'}" stroke-width="2.5"/>${(ACH_ICO[g]||ACH_ICO.hoc).replace(/F/g,on?'#fff':'#55707a')}</svg>`;
+const achMedal=(id,on,sz)=>medal(on,sz,achNhom(id).g);
+/* Đạt thành tích: màn chúc mừng như màn tổng kết trạm (Cherry "vui" ở giữa, huy chương, tên, điều kiện, âm mừng, nút "Tuyệt!").
+   Đang làm bài (màn câu hỏi, trạm) hoặc đang mở bảng kết quả thì chờ: màn chúc mừng hiện khi em rời màn đó (show, closeOvl).
+   Nhiều thành tích cùng lúc: lần lượt từng màn. */
+
+const ACH_CHO=['play','theory','intro','login'];
+function checkAch(){let n=0;for(const a of ACH)if(!P.ach[a.id]&&a.t(P)){P.ach[a.id]=new Date().toISOString();ACH_Q.push(a.id);n++}if(n){save();syncMine();setTimeout(achMung,900)}}
+function achMung(){if(!ACH_Q.length||$('#achC')||!P||!ACC)return;const on=$$('.scr.on')[0];if(!on||ACH_CHO.includes(on.id)||$('#ovl').classList.contains('on'))return;
+  const a=ACH.find(x=>x.id===ACH_Q[0]);ACH_Q.shift();if(!a)return achMung();const N=achNhom(a.id),k=Object.keys(P.ach||{}).length,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#app').insertAdjacentHTML('beforeend',`<div class="achc" id="achC" role="dialog" aria-modal="true" aria-label="Thành tích mới">
+    <div class="achc-in">${calm?'':'<div class="mb-kfx" aria-hidden="true">'+'<i></i>'.repeat(14)+'</div>'}
+      <img class="achc-mat" alt="Cherry" width="130" height="130" src="${CHERRY_IMG.vui}">
+      <div class="achc-bub">${esc(N.c)}</div>
+      <p class="achc-kick">Thành tích mới · ${esc(N.n)}</p>
+      <div class="achc-huy">${medal(true,92,N.g)}</div>
+      <h2 class="achc-ten">${esc(a.n)}</h2>
+      <p class="achc-dk">${esc(a.d)}</p>
+      <p class="achc-dem">Đã có ${k}/${ACH.length} thành tích</p></div>
+    <div class="achc-nut"><button type="button" class="achc-go" id="achGo">${ACH_Q.length?'Tuyệt! ›':'Tuyệt!'}</button></div></div>`);
+  sfx.ket3&&sfx.ket3();const go=$('#achGo');go.focus({preventScroll:true});
+  go.onclick=()=>{sfx.tap();$('#achC').remove();if(ACH_Q.length)setTimeout(achMung,250);else if($$('.scr.on')[0]?.id==='profile'||$$('.scr.on')[0]?.id==='achv')profile(ACC.id)}}
+/* Trang thành tích: 6 nhóm × 3 thẻ gọn. Đạt: huy chương màu + ngày đạt. Chưa đạt: mờ, điều kiện ngắn, thanh tiến độ (7/10). */
+let achOf=null;
+function achList(id){const own=ACC&&id===ACC.id,p=own?P:(PLAYERS.find(x=>x.id===id)||{}),ach=p.ach||{},k=ACH.filter(x=>ach[x.id]).length;achOf=id;show('achv');
+  $('#achTitle').textContent=own?'Thành tích':'Thành tích · '+String(p.nick||p.name||'').slice(0,18);
+  const fd=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
+  const card=x=>{const on=!!ach[x.id],[v,m]=(ACH_TD[x.id]||(()=>[0,1]))(p),pc=Math.max(0,Math.min(100,v/m*100)),tier=['gold','dia','chal'].includes(x.id);
+    return `<div class="ach2${on?' on':''}">${achMedal(x.id,on,38)}<b>${x.n}</b>${on?`<small class="ok">✓ Đạt${fd(ach[x.id])?' '+fd(ach[x.id]):''}</small>`
+      :`<small>${x.d}</small><i class="achpb"><i style="width:${pc}%"></i></i><em>${tier?'Đang: '+(TIERS[Math.min(v,TIERS.length-1)]||TIERS[0]).n:Math.min(v,m)+'/'+m}</em>`}</div>`};
+  $('#achBody').innerHTML=`<div class="achtop"><span>${achMedal('start',true,44)}</span><div><b>${k}<small>/${ACH.length}</small></b><i class="achpb"><i style="width:${k/ACH.length*100}%"></i></i></div></div>
+    ${ACH_NHOM.map(N=>{const xs=N.ids.map(i=>ACH.find(a=>a.id===i)).filter(Boolean);return `<h3 class="achg">${N.n}<small>${xs.filter(x=>ach[x.id]).length}/${xs.length}</small></h3><div class="achs2">${xs.map(card).join('')}</div>`}).join('')}`}
+$('#achBack')&&($('#achBack').onclick=()=>{sfx.tap();profile(achOf||ACC.id)});
 function profile(id){try{profile_(id)}catch(e){console.error(e);show('profile');$('#profBody').innerHTML=`<div class="tbox"><b>Chưa mở được trang cá nhân</b><div style="margin:8px 0;word-break:break-word">Lỗi: ${esc(String(e&&e.message||e))}</div><button class="btn" id="pErr">Quay lại</button></div>`;
   $('#pBack').onclick=$('#pErr').onclick=()=>{sfx.tap();subjects()}}}
 function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{...P,name:ACC.name,khoi:ACC.khoi}:(PLAYERS.find(x=>x.id===id)||{});
@@ -1213,14 +1286,16 @@ function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{..
      <div><span class="lvb">${lv}</span><b>${p.xp||0}</b><small>XP · cấp ${lv}</small><i class="xpb"><i style="width:${Math.min(100,((p.xp||0)-a)/(b-a)*100)}%"></i></i></div>
      <div style="--c:${T.c}">${emblem(t,30)}<b>${t>=TOP?pdOf(p.tdh):barPct(t,p.lp)+'%'}</b><small>${T.n} · ${p.matches||0} trận</small></div></div>
    <div class="tbox"><div class="row2"><span>Câu làm đúng</span><b>${stats.correct||0}</b></div><div class="row2"><span>Chuỗi đúng dài nhất</span><b>${stats.maxCombo||0}</b></div><div class="row2"><span>Bài đã qua</span><b>${stats.levels||0}</b></div></div>
-   <h2 class="sect">Thành tích (${Object.keys(ach).length}/${ACH.length})</h2>
-   <div class="achs">${ACH.map(x=>`<div class="ach${ach[x.id]?' on':''}">${medal(!!ach[x.id])}<b>${x.n}</b><small>${x.d}</small></div>`).join('')}</div>
+   ${(()=>{const got=ACH.filter(x=>ach[x.id]).sort((x,y)=>String(ach[y.id]).localeCompare(String(ach[x.id]))),k=got.length;
+     return `<button type="button" class="achsum" id="pAch"><span class="achsum-h"><b>Thành tích</b><small>${k}/${ACH.length}</small><i class="go">Xem tất cả ›</i></span>
+       <i class="achpb"><i style="width:${k/ACH.length*100}%"></i></i><span class="achsum-m">${k?got.slice(0,6).map(x=>achMedal(x.id,true,34)).join(''):`<small>Chưa có thành tích nào.${own?' Qua trạm đầu tiên là có ngay!':''}</small>`}</span></button>`})()}
    ${(Array.isArray(p.seasons)?p.seasons:[]).length?`<h2 class="sect">Các mùa thi đấu</h2><div class="tbox">${p.seasons.slice().reverse().map(x=>`<div class="row2"><span>${esc(x.s)}</span><b>${TIERS[x.t!=null?x.t:tierOf(x.lp)].n}</b></div>`).join('')}</div>`:''}
    ${own?`<h2 class="sect">Tài khoản của em</h2><div class="tbox"><div class="row2"><span>Họ và tên<br><small>Theo đăng kí với thầy, không đổi được</small></span><b>${esc(ACC.name)}</b></div><div class="row2"><span>Khối · Môn</span><b>${esc(ACC.khoi||'')} · ${(ACC.mon||['toan']).map(m=>m===CHUYEN_TOAN?'Chuyên Toán':MON[m]?MON[m].n:m).join(', ')}</b></div>${ACC.teacher?'':`<div class="row2"><span>Mật khẩu</span><button class="btn sm alt" id="pPin">Đổi mật khẩu</button></div>`}<div class="row2"><span>Âm thanh</span><button class="btn sm alt" id="pSnd">${muted?'Đang tắt · Bật':'Đang bật · Tắt'}</button></div></div>`:''}
    ${own&&!ACC.teacher?'<button class="btn alt" id="pOut" style="margin-top:14px">Đăng xuất</button>':''}`;
   $('#pBack').onclick=()=>{sfx.tap();(({board,area,grades,subj:subjects,anh,journey,ontap:onTap,redo,ranked,shop,friends})[profFrom]||area)()};
   $$('#profBody [data-pf]').forEach(b=>b.onclick=()=>{if(!own||ACC.teacher)return;sfx.tap();frTab=b.dataset.pf;friends()});
   $('#pFol')&&($('#pFol').onclick=()=>{toggleFollow(id);profile(id)});
+  $('#pAch').onclick=()=>{sfx.tap();achList(id)};
   if(!own)return;
   $('#pPin')&&($('#pPin').onclick=()=>{sfx.tap();pinForm()});
   $('#pAva').onclick=()=>{overlay(`<h2>Chọn avatar</h2><div class="avas">${Object.keys(AVA_NEO).map((k,j)=>[AVA_MOI+j,AVA_TEN[k]]).map(([i,n])=>`<button data-a="${i}" class="${i===P.avatar?'on':''}">${avatar(i,64,P.eq)}<small>${n}</small></button>`).join('')}</div><button class="btn alt" id="ac">Đóng</button>`);
@@ -1393,7 +1468,7 @@ function personRow(p,sub){const me=ACC&&p.id===ACC.id,f=isFollow(p.id),back=p.fo
     ${me||!ACC||ACC.teacher?'':`<button class="fbtn${f?' on':''}" data-f="${p.id}">${f?'Đang theo dõi':back?'Theo dõi lại':'Theo dõi'}</button>`}</div>`}
 function feedItems(){const ids=Object.keys(myFollow()),lim=Date.now()-14*864e5,out=[];
   for(const id of ids){const p=PLAYERS.find(x=>x.id===id);if(!p)continue;
-    for(const [k,at] of Object.entries(p.ach||{})){const a=ACH.find(x=>x.id===k);if(a&&Date.parse(at)>lim)out.push({p,at,ico:medal(true,30),txt:`đạt thành tích <b>${esc(a.n)}</b>`})}
+    for(const [k,at] of Object.entries(p.ach||{})){const a=ACH.find(x=>x.id===k);if(a&&Date.parse(at)>lim)out.push({p,at,ico:achMedal(k,true,30),txt:`đạt thành tích <b>${esc(a.n)}</b>`})}
     for(const [k,b] of Object.entries(p.best||{})){if(!b||!b.t||Date.parse(b.t)<lim)continue;const [tid,i]=k.split('|'),t=TOPICS.find(x=>x.id===tid);if(!t)continue;
       out.push({p,at:b.t,ico:`<span class="fic">${star(1)}</span>`,txt:isDe(t)?`làm xong đề <b>${esc(t.title)}</b>`:`qua bài <b>${esc(t.title)}</b> ${'★'.repeat(b.st||0)}`})}
     for(const h of (p.hist||[]).slice(-5))if(h.d>0&&Date.parse(h.at)>lim)out.push({p,at:h.at,ico:emblem(tierP(p),28),txt:`thắng trận thi đấu <b>+${h.d}</b> điểm`});
