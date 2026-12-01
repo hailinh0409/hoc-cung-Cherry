@@ -62,9 +62,10 @@ export function taiTruoc(nguon, o = {}) {
   const g = gomNguon(nguon, o.figs || (typeof FIGS === 'object' && FIGS) || {});
   const url = o.url || ttUrl, tai = o.tai || ttTaiAnh, lamAm = o.lamAm || ttLamAm, phong = o.phong || ttPhong;
   const urls = [...g.hinh.map(h => url('hinh', h)), ...g.anh.map(s => url('anh', s))].filter(u => u && !u.startsWith('data:') && !TT_DA.has(u));
-  const ct = g.ct.filter(c => !TT_DA.has('ct:' + c));
+  // o.chiHinh: chỉ tải hình, ảnh (trạm kế tải ngầm; thầy chốt 01/12/2026: bỏ làm ấm MathJax cho máy yếu đỡ nặng)
+  const ct = o.chiHinh ? [] : g.ct.filter(c => !TT_DA.has('ct:' + c));
   const viec = [...urls.map(u => () => tai(u).then(() => TT_DA.add(u))), ...(ct.length ? [() => lamAm(ct).then(() => ct.forEach(c => TT_DA.add('ct:' + c)))] : []),
-    ...(TT_DA.has('phong') ? [] : [() => phong().then(() => TT_DA.add('phong'))])];
+    ...(o.chiHinh || TT_DA.has('phong') ? [] : [() => phong().then(() => TT_DA.add('phong'))])];
   const tong = viec.length;
   let xong = 0, loi = 0;
   const bao = () => { try { o.tienDo?.(tong ? xong / tong : 1); } catch (e) { /* bỏ qua */ } };
@@ -152,6 +153,6 @@ export function choNut(btn, nguon, o = {}) {
 
 /* Tải ngầm, không chặn (trạm kế tiếp, chat kiểu cũ chưa có màn giới thiệu). cho: ms chờ trước khi bắt đầu,
    để không giành mạng / MathJax với phần đang hiện. */
-export function taiNgam(nguon, cho = 0) {
-  setTimeout(() => { taiTruoc(nguon, { han: 0 }).catch(() => {}); }, cho);
+export function taiNgam(nguon, cho = 0, chiHinh = false) {
+  setTimeout(() => { taiTruoc(nguon, { han: 0, chiHinh }).catch(() => {}); }, cho);
 }
