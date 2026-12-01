@@ -1,0 +1,231 @@
+%%% grade: 9
+%%% phan: thi-dau
+%%% chuong: k9-c5
+%%% sort: 501
+\chude{Kho Thi đấu · Chương 5. Đường tròn · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Cho hai đường tròn $(O;R)$ và $(O;r)$ cùng tâm $O$ với $R>r$. Hai đường tròn này
+\choice{\True không có điểm chung}
+{tiếp xúc trong \sai{Tiếp xúc trong khi $OO'=R-r>0$. Ở đây hai tâm trùng nhau, $OO'=0<R-r$.}}
+{cắt nhau \sai{Mỗi điểm của $(O;r)$ cách $O$ một khoảng $r<R$ nên nằm trong $(O;R)$.}}
+{có vô số điểm chung \sai{Chỉ khi $R=r$ hai đường tròn mới trùng nhau.}}
+\loigiai{Mỗi điểm của đường tròn nhỏ cách $O$ một khoảng $r<R$, nên nằm bên trong đường tròn lớn. Hai đường tròn không có điểm chung (đường tròn lớn đựng đường tròn nhỏ).}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(2, 12)
+Một đường tròn có độ dài ${{2*k}}\pi$ cm. Diện tích hình tròn đó là
+\choice{\True ${{k*k}}\pi$ cm$^2$}
+{${{4*k*k}}\pi$ cm$^2$ \sai{Từ $2\pi R={{2*k}}\pi$ được $R={{k}}$. ${{2*k}}$ là đường kính, không phải bán kính.}}
+{${{2*k*k}}\pi$ cm$^2$ \sai{Diện tích hình tròn là $\pi R^2$, không phải $2\pi R^2$.}}
+{${{k}}\pi$ cm$^2$ \sai{Đó là $\pi R$, nửa độ dài đường tròn, không phải diện tích.}}
+\loigiai{$2\pi R={{2*k}}\pi$ nên $R={{k}}$ cm. Diện tích hình tròn là $\pi R^2={{k*k}}\pi$ cm$^2$.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(20, 100)
+%@ y = ngaunhien(20, 70)
+%@ dieukien: x + y < 180 && x != y
+Trên đường tròn $(O)$ lấy ba điểm $A$, $B$, $C$ sao cho $B$ nằm trên cung nhỏ $AC$. Cung nhỏ $AB$ có số đo ${{x}}^\circ$, cung nhỏ $BC$ có số đo ${{y}}^\circ$. Tính số đo cung nhỏ $AC$ (đơn vị độ).
+\shortans{{{x+y}}}
+\saithuong{{{360-x-y}}}{Đó là số đo cung lớn $AC$.}
+\saithuong{{{abs(x-y)}}}{$B$ nằm trên cung $AC$ nên hai cung $AB$, $BC$ ghép lại thành cung $AC$, phải cộng.}
+\loigiai{$B$ nằm trên cung nhỏ $AC$ nên tia $OB$ nằm giữa hai tia $OA$, $OC$. Do đó $\widehat{AOC}=\widehat{AOB}+\widehat{BOC}={{x}}^\circ+{{y}}^\circ={{x+y}}^\circ$, cũng là số đo cung nhỏ $AC$.}
+\end{exfb}
+
+\begin{ex}
+Cho tam giác $ABC$ vuông tại $C$. Điểm $C$
+\choice{\True nằm trên đường tròn đường kính $AB$}
+{nằm trong đường tròn đường kính $AB$ \sai{Gọi $O$ là trung điểm $AB$; trung tuyến $OC=\dfrac{AB}{2}$, đúng bằng bán kính.}}
+{nằm ngoài đường tròn đường kính $AB$ \sai{$OC=\dfrac{AB}{2}$ bằng bán kính nên $C$ không nằm ngoài.}}
+{trùng với trung điểm của $AB$ \sai{$C$ không nằm trên cạnh huyền $AB$.}}
+\loigiai{Gọi $O$ là trung điểm của $AB$. Trong tam giác vuông, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền, nên $OC=\dfrac{AB}{2}=OA$. Vậy $C$ nằm trên đường tròn đường kính $AB$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hai tiếp tuyến của một đường tròn tại hai đầu của một đường kính thì song song với nhau. \sai{Cả hai cùng vuông góc với đường kính đó.}}
+{Qua một điểm nằm ngoài một đường tròn, kẻ được đúng một tiếp tuyến của đường tròn đó. \sai{Kẻ được hai tiếp tuyến.}}
+{Một đường thẳng và một đường tròn có thể có ba điểm chung. \sai{Đường thẳng và đường tròn có nhiều nhất hai điểm chung.}}
+{Cho đường tròn $(O)$ và điểm $A$ trên đường tròn. Đường thẳng vuông góc với bán kính $OA$ tại một điểm khác $A$ là tiếp tuyến của $(O)$. \sai{Tiếp tuyến phải vuông góc với $OA$ tại chính điểm $A$.}}
+\loigiai{Hai tiếp tuyến tại hai đầu đường kính cùng vuông góc với đường kính nên song song. Từ một điểm ngoài đường tròn kẻ được hai tiếp tuyến. Đường thẳng và đường tròn có nhiều nhất hai điểm chung. Đường thẳng vuông góc với $OA$ tại điểm $H$ nằm giữa $O$ và $A$ cách $O$ một khoảng $OH<OA$ nên cắt đường tròn tại hai điểm.}
+\end{extf}
+
+\begin{exmatch}
+Cho đường tròn bán kính $R$. Nối mỗi đại lượng với công thức tính của nó.
+\pair{Độ dài đường tròn}{$2\pi R$}
+\pair{Độ dài cung $n^\circ$}{$\dfrac{\pi Rn}{180}$}
+\pair{Diện tích hình quạt tròn ứng với cung $n^\circ$}{$\dfrac{\pi R^2n}{360}$}
+\pair{Diện tích hình tròn}{$\pi R^2$}
+\loigiai{Độ dài đường tròn $C=2\pi R$, diện tích hình tròn $S=\pi R^2$. Cung $n^\circ$ ứng với $\dfrac{n}{360}$ đường tròn nên dài $\dfrac{\pi Rn}{180}$, hình quạt ứng với nó có diện tích $\dfrac{\pi R^2n}{360}$.}
+\end{exmatch}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+%@ R = ngaunhien(2, 12)
+$MA$ là tiếp tuyến của đường tròn $(O;\,{{R}}\text{ cm})$ tại $A$, $\widehat{AMO}=30^\circ$. Độ dài $OM$ là
+\choice{\True ${{2*R}}$ cm}
+{${{R}}\sqrt{3}$ cm \sai{Đó là độ dài $MA$. Đề hỏi $OM$.}}
+{${{ps(R,2)}}$ cm \sai{$\sin 30^\circ=\dfrac{OA}{OM}$ nên $OM=\dfrac{OA}{\sin 30^\circ}$, không phải $OA\cdot\sin30^\circ$.}}
+{${{R}}\sqrt{2}$ cm \sai{Góc đã cho là $30^\circ$, không phải $45^\circ$.}}
+\loigiai{$OA\perp MA$ nên tam giác $OAM$ vuông tại $A$. $\sin\widehat{AMO}=\dfrac{OA}{OM}$, nên $OM=\dfrac{{{R}}}{\sin 30^\circ}={{2*R}}$ cm.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 4)
+Dây $AB$ của đường tròn $(O;\,{{5*k}}\text{ cm})$ dài ${{8*k}}$ cm. Tính khoảng cách từ $O$ đến đường thẳng $AB$ (đơn vị cm).
+\shortans{{{3*k}}}
+\saithuong{{{4*k}}}{Đó là $AH$, nửa dây. Cần tính $OH$.}
+\loigiai{Gọi $H$ là trung điểm của $AB$. $OA=OB$ nên tam giác $OAB$ cân tại $O$, trung tuyến $OH$ cũng là đường cao, $OH\perp AB$. $AH={{4*k}}$ cm, $OH=\sqrt{ {{25*k*k}}-{{16*k*k}} }={{3*k}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(1, 3)
+Hình chữ nhật $ABCD$ có $AB={{6*k}}$ cm, $BC={{8*k}}$ cm. Đường tròn $(A;\,{{10*k}}\text{ cm})$ đi qua đỉnh nào của hình chữ nhật?
+\choice{\True Đỉnh $C$}
+{Đỉnh $B$ \sai{$AB={{6*k}}$ cm nhỏ hơn bán kính nên $B$ nằm trong đường tròn.}}
+{Đỉnh $D$ \sai{$AD=BC={{8*k}}$ cm nhỏ hơn bán kính nên $D$ nằm trong đường tròn.}}
+{Không đỉnh nào \sai{Tính đường chéo $AC$ theo định lí Pythagore.}}
+\loigiai{$AC=\sqrt{AB^2+BC^2}=\sqrt{ {{36*k*k}}+{{64*k*k}} }={{10*k}}$ cm, bằng bán kính, nên đường tròn đi qua $C$. $AB$, $AD$ đều nhỏ hơn bán kính.}
+\end{ex}
+
+\begin{exfb}
+%@ n = chon(12, 18, 20, 24, 36)
+%@ k = ngaunhien(2, 6)
+%@ dieukien: 2*k < n
+Một bánh xe có ${{n}}$ nan hoa là các bán kính chia vành bánh thành ${{n}}$ cung bằng nhau. Đánh số các nan liên tiếp từ $1$ đến ${{n}}$. Tính góc tạo bởi nan số $1$ và nan số ${{k+1}}$ (đơn vị độ).
+\shortans{{{360*k/n}}}
+\saithuong{{{360*(k+1)/n}}}{Từ nan $1$ đến nan ${{k+1}}$ có ${{k}}$ cung, không phải ${{k+1}}$ cung.}
+\loigiai{Mỗi cung có số đo $\dfrac{360^\circ}{ {{n}} }={{360/n}}^\circ$. Giữa nan $1$ và nan ${{k+1}}$ có ${{k}}$ cung, nên góc ở tâm là ${{k}}\cdot{{360/n}}^\circ={{360*k/n}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Cho đường tròn $(O;\,5\text{ cm})$ và điểm $A$ với $OA=3$ cm. Đường thẳng $a$ đi qua $A$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Khoảng cách từ $O$ đến $a$ không lớn hơn $3$ cm.}
+{\True Đường thẳng $a$ luôn cắt đường tròn $(O)$ tại hai điểm.}
+{Đường thẳng $a$ có thể là tiếp tuyến của $(O)$. \sai{Khoảng cách từ $O$ đến $a$ không quá $3$ cm, nhỏ hơn bán kính $5$ cm.}}
+{Nếu $a\perp OA$ thì $a$ cắt $(O)$ tại hai điểm cách nhau $6$ cm. \sai{Hai giao điểm cách $A$ là $\sqrt{25-9}=4$ cm, nên cách nhau $8$ cm.}}
+\loigiai{Khoảng cách từ $O$ đến $a$ không lớn hơn $OA=3$ cm (đường vuông góc ngắn hơn đường xiên), nhỏ hơn $5$ cm, nên $a$ luôn cắt $(O)$ tại hai điểm. Khi $a\perp OA$, mỗi giao điểm cách $A$ là $\sqrt{5^2-3^2}=4$ cm.}
+\end{extf}
+
+\begin{ex}
+Dây $AB$ của đường tròn $(O;R)$ có $AB=R\sqrt{2}$. Số đo cung nhỏ $AB$ là
+\choice{\True $90^\circ$}
+{$45^\circ$ \sai{$OA^2+OB^2=2R^2=AB^2$ nên góc $AOB$ vuông, không phải $45^\circ$.}}
+{$60^\circ$ \sai{Cung $60^\circ$ ứng với dây dài $R$ (tam giác $OAB$ đều).}}
+{$120^\circ$ \sai{$OA^2+OB^2=AB^2$ nên $\widehat{AOB}=90^\circ$.}}
+\loigiai{$OA^2+OB^2=R^2+R^2=2R^2=AB^2$, nên tam giác $OAB$ vuông tại $O$ (định lí Pythagore đảo). Góc ở tâm $AOB$ bằng $90^\circ$, nên cung nhỏ $AB$ có số đo $90^\circ$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsd}
+Cho tam giác $ABC$ có ba góc nhọn, hai đường cao $BD$, $CE$, $M$ là trung điểm của $BC$. Chứng minh bốn điểm $B$, $C$, $D$, $E$ cùng nằm trên một đường tròn.
+\begin{tikzpicture}
+\coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (2,4);
+\coordinate (D) at (3,3); \coordinate (E) at (1.2,2.4); \coordinate (M) at (3,0);
+\draw (A)--(B)--(C)--cycle;
+\draw (B)--(D); \draw (C)--(E);
+\draw[dashed] (M)--(D); \draw[dashed] (M)--(E);
+\fill (M) circle (1.5pt);
+\node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+\node[above right] at (D){$D$}; \node[above left] at (E){$E$}; \node[below] at (M){$M$};
+\end{tikzpicture}
+\nut{1}{$B$, $C$, $D$, $E$ cùng nằm trên đường tròn $\left(M;\dfrac{BC}{2}\right)$}{bốn điểm cùng cách $M$ một khoảng $\dfrac{BC}{2}$}
+\nut{2}[1]{$MD=\dfrac{BC}{2}$}{trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền}
+\nut{3}[1]{$ME=\dfrac{BC}{2}$}{trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền}
+\nut{4}[1]{$MB=MC=\dfrac{BC}{2}$}{$M$ là trung điểm của $BC$}
+\nut{5}[2]{$\triangle BDC$ vuông tại $D$}{$BD$ là đường cao}
+\nut{6}[3]{$\triangle BEC$ vuông tại $E$}{$CE$ là đường cao}
+\an{2,6}
+\anly{4,5}
+\nhieu{$MD=MA$}{Không có gì cho biết $M$ cách đều $A$ và $D$. Cần $MD$ bằng nửa $BC$.}
+\nhieu{$\triangle BEC$ vuông tại $B$}{$CE\perp AB$ nên góc vuông ở đỉnh $E$.}
+\nhieuly{tính chất đường trung trực}{$D$ không được biết là nằm trên trung trực của $BC$. Ở đây dùng tính chất trung tuyến của tam giác vuông.}
+\loigiai{Tam giác $BDC$ vuông tại $D$, trung tuyến $DM=\dfrac{BC}{2}$. Tương tự $EM=\dfrac{BC}{2}$. Lại có $MB=MC=\dfrac{BC}{2}$. Vậy bốn điểm $B$, $C$, $D$, $E$ cùng nằm trên đường tròn tâm $M$ bán kính $\dfrac{BC}{2}$.}
+\end{exsd}
+
+\begin{ex}
+%@ m = ngaunhien(1, 4)
+Tam giác $ABC$ vuông tại $A$ có $AB={{15*m}}$ cm, $AC={{20*m}}$ cm. Đường thẳng $BC$ và đường tròn $(A;\,{{12*m}}\text{ cm})$
+\choice{\True tiếp xúc nhau}
+{cắt nhau tại hai điểm \sai{Khoảng cách từ $A$ đến $BC$ đúng bằng bán kính ${{12*m}}$ cm, không nhỏ hơn.}}
+{không giao nhau \sai{Khoảng cách từ $A$ đến $BC$ là đường cao $AH={{12*m}}$ cm, không lớn hơn bán kính.}}
+{chưa đủ dữ kiện để kết luận \sai{Tính được khoảng cách $AH$ từ $AB$, $AC$, $BC$.}}
+\loigiai{$BC=\sqrt{ {{225*m*m}}+{{400*m*m}} }={{25*m}}$ cm. Kẻ đường cao $AH$. Hai lần diện tích tam giác bằng $AH\cdot BC=AB\cdot AC$, nên $AH=\dfrac{ {{15*m}}\cdot{{20*m}} }{ {{25*m}} }={{12*m}}$ cm, bằng bán kính. Vậy $BC$ tiếp xúc với đường tròn.}
+\end{ex}
+
+\begin{exfb}
+%@ R = ngaunhien(5, 12)
+%@ r = ngaunhien(2, 6)
+%@ dieukien: r < R
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ cắt nhau, độ dài $OO'$ (đơn vị cm) là một số nguyên. $OO'$ có thể nhận bao nhiêu giá trị?
+\shortans{{{2*r-1}}}
+\saithuong{{{2*r+1}}}{Khi $OO'={{R-r}}$ hoặc $OO'={{R+r}}$ thì hai đường tròn tiếp xúc, không cắt nhau.}
+\saithuong{{{2*r}}}{Phải bỏ cả hai giá trị ${{R-r}}$ và ${{R+r}}$ (tiếp xúc).}
+\loigiai{Hai đường tròn cắt nhau khi ${{R}}-{{r}}<OO'<{{R}}+{{r}}$, tức ${{R-r}}<OO'<{{R+r}}$. Các số nguyên từ ${{R-r+1}}$ đến ${{R+r-1}}$ có ${{2*r-1}}$ số.}
+\end{exfb}
+
+\begin{ex}
+%@ R = chon(4, 6, 8, 10)
+Cho đường tròn $(O;\,{{R}}\text{ cm})$ và dây $AB$ với $\widehat{AOB}=90^\circ$. Diện tích phần hình tròn giới hạn bởi dây $AB$ và cung nhỏ $AB$ là
+\choice{\True $({{R*R/4}}\pi-{{R*R/2}})$ cm$^2$}
+{${{R*R/4}}\pi$ cm$^2$ \sai{Đó là diện tích hình quạt $OAB$; còn phải trừ diện tích tam giác $OAB$.}}
+{$({{R*R/4}}\pi-{{R*R}})$ cm$^2$ \sai{Tam giác $OAB$ vuông tại $O$ có diện tích $\dfrac12\cdot OA\cdot OB={{R*R/2}}$ cm$^2$.}}
+{$({{R*R/2}}\pi-{{R*R/2}})$ cm$^2$ \sai{Hình quạt ứng với cung $90^\circ$ bằng $\dfrac14$ hình tròn, không phải $\dfrac12$.}}
+\loigiai{Hình quạt $OAB$ có diện tích $\dfrac{\pi\cdot{{R*R}}\cdot 90}{360}={{R*R/4}}\pi$ cm$^2$. Tam giác $OAB$ vuông tại $O$ có diện tích $\dfrac{ {{R}}\cdot{{R}} }{2}={{R*R/2}}$ cm$^2$. Phần cần tìm có diện tích $({{R*R/4}}\pi-{{R*R/2}})$ cm$^2$.}
+\end{ex}
+
+\begin{extf}
+Tam giác $ABC$ vuông tại $A$ có $AB=6$ cm, $AC=8$ cm. Vẽ đường tròn $(B;\,6\text{ cm})$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $AC$ là tiếp tuyến của đường tròn $(B)$. \sai{$A$ nằm trên $(B)$ vì $BA=6$ cm, và $AC\perp BA$ tại $A$.}}
+{\True Điểm $C$ nằm ngoài đường tròn $(B)$. \sai{$BC=10$ cm lớn hơn bán kính $6$ cm.}}
+{Đường tròn $(C;\,3\text{ cm})$ tiếp xúc ngoài với đường tròn $(B)$. \sai{$BC=10$ cm lớn hơn $6+3=9$ cm nên hai đường tròn ở ngoài nhau.}}
+{Đường thẳng $BC$ là tiếp tuyến của $(B)$. \sai{$BC$ đi qua tâm $B$ nên cắt $(B)$ tại hai điểm.}}
+\loigiai{$BA=6$ cm nên $A$ nằm trên $(B)$; $AC\perp BA$ tại $A$ nên $AC$ là tiếp tuyến. $BC=\sqrt{36+64}=10$ cm $>6$ cm nên $C$ nằm ngoài $(B)$. $10>6+3$ nên $(B)$ và $(C;\,3\text{ cm})$ ở ngoài nhau. Đường thẳng đi qua tâm cắt đường tròn tại hai điểm.}
+\end{extf}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 4)
+Từ điểm $M$ nằm ngoài đường tròn $(O;\,{{3*k}}\text{ cm})$ với $MO={{5*k}}$ cm, kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là tiếp điểm). Tiếp tuyến tại điểm $C$ thuộc cung nhỏ $AB$ cắt $MA$, $MB$ lần lượt tại $D$, $E$. Tính chu vi tam giác $MDE$ (đơn vị cm).
+\begin{tikzpicture}
+\coordinate (O) at (0,0); \coordinate (M) at (3.33,0);
+\coordinate (A) at (1.2,1.6); \coordinate (B) at (1.2,-1.6);
+\coordinate (C) at (2,0); \coordinate (D) at (2,1); \coordinate (E) at (2,-1);
+\draw (O) circle (2);
+\draw (A)--(M)--(B); \draw (D)--(E);
+\draw[dashed] (O)--(A); \draw[dashed] (O)--(B);
+\fill (O) circle (1.5pt);
+\node[left] at (O){$O$}; \node[above] at (A){$A$}; \node[below] at (B){$B$};
+\node[right] at (M){$M$}; \node[left] at (C){$C$}; \node[above right] at (D){$D$}; \node[below right] at (E){$E$};
+\end{tikzpicture}
+\goiy{Dùng tính chất hai tiếp tuyến cắt nhau tại $D$ và tại $E$.}
+\shortans{{{8*k}}}
+\saithuong{{{4*k}}}{Đó là $MA$. Chu vi tam giác $MDE$ bằng $MA+MB$.}
+\loigiai{$MA=\sqrt{MO^2-OA^2}=\sqrt{ {{25*k*k}}-{{9*k*k}} }={{4*k}}$ cm, $MB=MA$. Theo tính chất hai tiếp tuyến cắt nhau, $DC=DA$ và $EC=EB$. Chu vi tam giác $MDE$ là $MD+DC+CE+EM=MD+DA+EB+EM=MA+MB={{8*k}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Cho hai đường tròn cùng tâm $O$. Dây $AB$ của đường tròn lớn tiếp xúc với đường tròn nhỏ, $AB={{2*a}}$ cm. Diện tích hình vành khuyên giới hạn bởi hai đường tròn là $k\pi$ cm$^2$. Tìm $k$.
+\goiy{Gọi $H$ là tiếp điểm. Xét tam giác $OHA$.}
+\shortans{{{a*a}}}
+\saithuong{{{4*a*a}}}{Dùng nửa dây $AH={{a}}$ cm, không dùng cả dây $AB$.}
+\loigiai{Gọi $R$, $r$ là bán kính đường tròn lớn, nhỏ và $H$ là tiếp điểm. $OH\perp AB$ tại $H$; tam giác $OAB$ cân tại $O$ nên $H$ là trung điểm $AB$, $AH={{a}}$ cm. Trong tam giác $OHA$ vuông tại $H$, $R^2-r^2=OA^2-OH^2=AH^2={{a*a}}$. Diện tích vành khuyên là $\pi(R^2-r^2)={{a*a}}\pi$ cm$^2$.}
+\end{exfb}
+
+\begin{ex}
+Hình quạt thứ nhất có bán kính $R$, ứng với cung $n^\circ$. Hình quạt thứ hai có bán kính $2R$, ứng với cung có số đo bằng một nửa số đo cung của hình quạt thứ nhất. Khẳng định nào đúng?
+\goiy{Viết công thức độ dài cung và diện tích hình quạt cho từng hình rồi so sánh.}
+\choice{\True Hai cung dài bằng nhau, diện tích hình quạt thứ hai gấp đôi hình quạt thứ nhất.}
+{Hai cung dài bằng nhau, hai hình quạt có diện tích bằng nhau. \sai{Diện tích tỉ lệ với $R^2n$, mà $(2R)^2\cdot\dfrac{n}{2}=2R^2n$.}}
+{Cung thứ hai dài gấp đôi, diện tích hình quạt thứ hai gấp $4$ lần. \sai{Quên rằng số đo cung giảm một nửa.}}
+{Cung thứ hai dài gấp đôi, diện tích hình quạt thứ hai gấp đôi. \sai{Độ dài cung tỉ lệ với $Rn$, mà $2R\cdot\dfrac{n}{2}=Rn$, nên hai cung dài bằng nhau.}}
+\loigiai{Cung thứ hai dài $\dfrac{\pi\cdot 2R\cdot\frac{n}{2}}{180}=\dfrac{\pi Rn}{180}$, bằng cung thứ nhất. Quạt thứ hai có diện tích $\dfrac{\pi(2R)^2\cdot\frac{n}{2}}{360}=2\cdot\dfrac{\pi R^2n}{360}$, gấp đôi quạt thứ nhất.}
+\end{ex}

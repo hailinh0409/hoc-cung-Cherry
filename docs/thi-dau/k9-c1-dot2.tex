@@ -1,0 +1,227 @@
+%%% grade: 9
+%%% phan: thi-dau
+%%% chuong: k9-c1
+%%% sort: 102
+\chude{Kho Thi đấu · Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ k = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 15)
+Phương trình $(m-{{k}})x+3y={{c}}$ (với $m$ là tham số) là phương trình bậc nhất hai ẩn khi
+\choice{\True với mọi giá trị của $m$}
+{$m\ne{{k}}$ \sai{Chỉ cần $a$, $b$ không cùng bằng $0$. Ở đây $b=3\ne 0$ nên $m={{k}}$ vẫn được.}}
+{$m={{k}}$ \sai{Với $m={{k}}$ phương trình là $0x+3y={{c}}$, vẫn là bậc nhất hai ẩn; nhưng các giá trị khác của $m$ cũng được.}}
+{không có giá trị nào của $m$ \sai{Hệ số của $y$ là $3\ne 0$ nên phương trình luôn là bậc nhất hai ẩn.}}
+\loigiai{Phương trình $ax+by=c$ là bậc nhất hai ẩn khi $a\ne 0$ hoặc $b\ne 0$. Ở đây $b=3\ne 0$ với mọi $m$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Đường thẳng biểu diễn tập nghiệm của phương trình nào sau đây đi qua gốc tọa độ $O$?
+\choice{\True ${{a}}x-{{b}}y=0$}
+{${{a}}x-{{b}}y={{a}}$ \sai{Thay $(0;0)$ được $0={{a}}$, sai.}}
+{${{a}}x+{{b}}y={{a+b}}$ \sai{Thay $(0;0)$ được $0={{a+b}}$, sai. Đường này đi qua $(1;1)$.}}
+{$x={{a}}$ \sai{Đường thẳng $x={{a}}$ song song với trục $Oy$, không đi qua $O$.}}
+\loigiai{Đường thẳng đi qua $O$ khi $(0;0)$ là nghiệm, tức là $a\cdot 0+b\cdot 0=c$, hay $c=0$. Chỉ có ${{a}}x-{{b}}y=0$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 6)
+%@ h = ngaunhien(2, 6)
+%@ p = ngaunhien(-5, 7)
+%@ q = ngaunhien(1, 8)
+%@ dieukien: p != 0 && k*q + h*p != p + q && p + q > 0
+Hệ $\begin{cases}0x+{{k}}y={{k*q}}\\{{h}}x+0y={{h*p}}\end{cases}$ có nghiệm $(x_0;y_0)$. Tính $x_0+y_0$.
+\shortans{{{p+q}}}
+\saithuong{{{k*q+h*p}}}{Đó là tổng hai vế phải. Còn phải chia, $y_0={{k*q}}:{{k}}$ và $x_0={{h*p}}:{{h}}$.}
+\loigiai{Phương trình đầu cho $y={{q}}$, phương trình sau cho $x={{p}}$. Vậy $x_0+y_0={{p}}+{{q}}={{p+q}}$.}
+\end{exfb}
+
+\begin{ex}
+Mỗi ô vuông trong hình có cạnh $1$ đơn vị. Hai đường thẳng $d_1$, $d_2$ biểu diễn tập nghiệm của hai phương trình. Cặp số nào thỏa mãn đồng thời cả hai phương trình đó?
+\begin{tikzpicture}
+\draw[gray!35] (-1,-1) grid (4,4);
+\draw[->] (-1,0)--(4.4,0) node[below]{$x$};
+\draw[->] (0,-1)--(0,4.4) node[left]{$y$};
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){\small $1$};
+\node[left] at (0,1){\small $1$};
+\draw[thick] (-0.7,3.7)--(3.8,-0.8) node[right]{$d_1$};
+\draw[thick] (-0.2,-1.2)--(4,3) node[right]{$d_2$};
+\fill (2,1) circle (2pt);
+\end{tikzpicture}
+\choice{\True $(2;1)$}
+{$(1;2)$ \sai{Viết hoành độ trước, tung độ sau. Giao điểm có hoành độ $2$.}}
+{$(3;0)$ \sai{Đó là giao điểm của $d_1$ với trục $Ox$, không thuộc $d_2$.}}
+{$(1;0)$ \sai{Đó là giao điểm của $d_2$ với trục $Ox$, không thuộc $d_1$.}}
+\loigiai{Cặp số thỏa mãn cả hai phương trình ứng với giao điểm của $d_1$ và $d_2$. Giao điểm có hoành độ $2$, tung độ $1$.}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi câu với phương trình tương ứng.
+\pair{$x$ gấp đôi $y$}{$x=2y$}
+\pair{$x$ hơn $y$ hai đơn vị}{$x-y=2$}
+\pair{$x$ kém $y$ hai đơn vị}{$y-x=2$}
+\pair{Tổng của $x$ và hai lần $y$ bằng $2$}{$x+2y=2$}
+\loigiai{$x$ gấp đôi $y$ là $x=2y$. $x$ hơn $y$ hai đơn vị là $x=y+2$, tức $x-y=2$. $x$ kém $y$ hai đơn vị là $x=y-2$, tức $y-x=2$. Hai lần $y$ là $2y$, nên tổng là $x+2y=2$.}
+\end{exmatch}
+
+\begin{ex}
+Cặp số $(x_0;y_0)$ là nghiệm của một hệ hai phương trình bậc nhất hai ẩn khi
+\choice{\True nó là nghiệm của cả hai phương trình của hệ}
+{nó là nghiệm của ít nhất một phương trình của hệ \sai{Thỏa mãn một phương trình chưa đủ; phải thỏa mãn cả hai.}}
+{$x_0$ là nghiệm của phương trình thứ nhất và $y_0$ là nghiệm của phương trình thứ hai \sai{Cả cặp $(x_0;y_0)$ phải thỏa mãn từng phương trình, không tách riêng $x_0$, $y_0$.}}
+{$x_0=y_0$ \sai{Nghiệm của hệ không cần có hai thành phần bằng nhau.}}
+\loigiai{Nghiệm của hệ là cặp số thỏa mãn đồng thời cả hai phương trình của hệ.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ d = ngaunhien(1, 8)
+%@ y0 = ngaunhien(-4, 6)
+%@ dieukien: y0 != 0 && 3*y0 + 2*d > 0 && d + 2*y0 != 0
+Hệ $\begin{cases}x-y={{d}}\\2x+y=c\end{cases}$ có nghiệm $(x_0;y_0)$ với $y_0={{y0}}$. Tìm $c$.
+\shortans{{{2*(d+y0)+y0}}}
+\saithuong{{{d+y0}}}{Đó là $x_0$. Còn phải thay vào $2x+y$.}
+\loigiai{Từ $x-y={{d}}$ có $x_0={{d}}+{{~y0}}={{d+y0}}$. Vậy $c=2\cdot{{~d+y0}}+{{~y0}}={{2*(d+y0)+y0}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ q = ngaunhien(3, 9)
+%@ r = ngaunhien(1, 8)
+%@ n = ngaunhien(10, 30)
+%@ dieukien: r < n && q != r
+Hai số tự nhiên có tổng bằng ${{q*n+r+n}}$. Chia số lớn cho số nhỏ được thương ${{q}}$ và số dư ${{r}}$. Gọi $x$ là số lớn, $y$ là số nhỏ. Hệ phương trình đúng là
+\choice{\True $\begin{cases}x+y={{q*n+r+n}}\\x={{q}}y+{{r}}\end{cases}$}
+{$\begin{cases}x+y={{q*n+r+n}}\\x={{r}}y+{{q}}\end{cases}$ \sai{Thương ${{q}}$ nhân với số chia $y$, số dư ${{r}}$ cộng thêm.}}
+{$\begin{cases}x+y={{q*n+r+n}}\\y={{q}}x+{{r}}\end{cases}$ \sai{Số lớn $x$ là số bị chia, nên $x={{q}}y+{{r}}$.}}
+{$\begin{cases}x+y={{q*n+r+n}}\\x={{q}}(y+{{r}})\end{cases}$ \sai{Số bị chia bằng thương nhân số chia rồi cộng số dư, số dư không nằm trong ngoặc.}}
+\loigiai{Số bị chia bằng số chia nhân thương cộng số dư, nên $x={{q}}y+{{r}}$. Cùng với $x+y={{q*n+r+n}}$ ta có hệ cần tìm.}
+\end{ex}
+
+\begin{exfb}
+%@ y = ngaunhien(25, 55)
+Một tam giác cân có góc ở đỉnh lớn hơn mỗi góc ở đáy ${{180-3*y}}^\circ$. Tính số đo mỗi góc ở đáy (đơn vị độ).
+\shortans{{{y}}}
+\saithuong{{{180-2*y}}}{Đó là góc ở đỉnh.}
+\loigiai{Gọi góc ở đỉnh là $x^\circ$, mỗi góc ở đáy là $y^\circ$. Ta có $\begin{cases}x+2y=180\\x-y={{180-3*y}}\end{cases}$. Trừ từng vế được $3y={{3*y}}$, nên $y={{y}}$.}
+\end{exfb}
+
+\begin{extf}
+Cho hệ $\begin{cases}\dfrac{x}{2}+\dfrac{y}{3}=2\\[2mm]\dfrac{x}{4}-\dfrac{y}{3}=-\dfrac{1}{2}\end{cases}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nhân hai vế phương trình thứ nhất với $6$ được $3x+2y=12$.}
+{\True Nhân hai vế phương trình thứ hai với $12$ được $3x-4y=-6$.}
+{Cộng từng vế hai phương trình đã cho được $\dfrac{x}{3}=\dfrac{3}{2}$. \sai{$\dfrac{x}{2}+\dfrac{x}{4}=\dfrac{3x}{4}$, không cộng tử với tử, mẫu với mẫu.}}
+{Hệ có nghiệm $(2;4)$. \sai{Thay $x=2$ vào phương trình thứ nhất được $1+\dfrac{y}{3}=2$, nên $y=3$.}}
+\loigiai{Cộng từng vế được $\dfrac{3x}{4}=\dfrac32$, nên $x=2$. Thay vào phương trình thứ nhất được $\dfrac{y}{3}=1$, $y=3$. Nghiệm là $(2;3)$.}
+\end{extf}
+
+\begin{ex}
+Đường thẳng biểu diễn tập nghiệm của phương trình $ax+by=5$ đi qua hai điểm $A(2;1)$ và $B(1;-2)$. Khi đó
+\choice{\True $a=3$, $b=-1$}
+{$a=-1$, $b=3$ \sai{Đổi chỗ $a$ và $b$. Thử lại $-1\cdot 2+3\cdot 1=1\ne 5$.}}
+{$a=3$, $b=1$ \sai{Thử với $B$ được $3\cdot 1+1\cdot(-2)=1\ne 5$.}}
+{$a=1$, $b=3$ \sai{Thử với $A$ được $2+3=5$ nhưng với $B$ được $1-6=-5\ne 5$.}}
+\loigiai{Thay tọa độ $A$, $B$ được hệ ẩn $a$, $b$ là $\begin{cases}2a+b=5\\a-2b=5\end{cases}$. Nhân phương trình đầu với $2$ rồi cộng được $5a=15$, $a=3$, rồi $b=-1$.}
+\end{ex}
+
+\begin{ex}
+Bạn Hà đi từ nhà đến trường gồm một đoạn đi bộ với vận tốc $5$ km/h và một đoạn đi xe buýt với vận tốc $30$ km/h. Quãng đường tổng cộng $8$ km, thời gian tổng cộng $36$ phút. Gọi $x$, $y$ (km) lần lượt là độ dài đoạn đi bộ và đoạn đi xe buýt. Hệ phương trình đúng là
+\choice{\True $\begin{cases}x+y=8\\[1mm]\dfrac{x}{5}+\dfrac{y}{30}=\dfrac{3}{5}\end{cases}$}
+{$\begin{cases}x+y=8\\[1mm]\dfrac{x}{5}+\dfrac{y}{30}=36\end{cases}$ \sai{Vận tốc tính theo km/h nên phải đổi $36$ phút $=\dfrac{36}{60}=\dfrac35$ giờ.}}
+{$\begin{cases}x+y=8\\[1mm]5x+30y=\dfrac{3}{5}\end{cases}$ \sai{Thời gian bằng quãng đường chia cho vận tốc, không nhân.}}
+{$\begin{cases}\dfrac{x}{5}+\dfrac{y}{30}=8\\[1mm]x+y=\dfrac{3}{5}\end{cases}$ \sai{Tổng quãng đường là $x+y=8$; tổng thời gian mới bằng $\dfrac35$.}}
+\loigiai{Tổng quãng đường $x+y=8$. Thời gian đi bộ $\dfrac{x}{5}$ giờ, đi xe buýt $\dfrac{y}{30}$ giờ, tổng $36$ phút $=\dfrac35$ giờ.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+%@ x0 = ngaunhien(1, 6)
+%@ y0 = chon(-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)
+Giải hệ $\begin{cases}3(x+1)-2y={{3*x0-2*y0+3}}\\2(x-y)+y={{2*x0-y0}}\end{cases}$. Sắp xếp các bước thành lời giải đúng.
+\buoc[1]{$3x-2y={{3*x0-2*y0}}$}
+\buoc[1]{$2x-y={{2*x0-y0}}$}
+\buoc{$4x-2y={{4*x0-2*y0}}$}
+\buoc{$x={{x0}}$}
+\buoc{$y={{y0}}$}
+\nhieu{$3x-2y={{3*x0-2*y0+6}}$}{$3(x+1)=3x+3$; chuyển $3$ sang vế phải phải trừ $3$, không cộng.}
+\nhieu{$2x+y={{2*x0-y0}}$}{$2(x-y)+y=2x-2y+y=2x-y$.}
+\nhieu{$x={{-x0}}$}{Lấy $(4x-2y)-(3x-2y)=x$, vế phải ${{4*x0-2*y0}}-{{~3*x0-2*y0}}={{x0}}$.}
+\loigiai{Thu gọn được $3x-2y={{3*x0-2*y0}}$ và $2x-y={{2*x0-y0}}$. Nhân phương trình sau với $2$ rồi trừ cho phương trình đầu được $x={{x0}}$. Thay vào $2x-y={{2*x0-y0}}$ được $y={{y0}}$.}
+\end{exsx}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 6)
+Một phòng họp có một số ghế băng. Nếu mỗi ghế ngồi $4$ người thì ${{p}}$ người không có chỗ ngồi. Nếu mỗi ghế ngồi $5$ người thì thừa ra $2$ ghế không có người. Hỏi có bao nhiêu người?
+\shortans{{{5*(p+8)}}}
+\saithuong{{{p+10}}}{Đó là số ghế. Đề hỏi số người.}
+\saithuong{{{5*(p+10)}}}{Thừa $2$ ghế nên chỉ có $y-2$ ghế có người ngồi.}
+\loigiai{Gọi số người là $x$, số ghế là $y$. Ta có $\begin{cases}x=4y+{{p}}\\x=5(y-2)\end{cases}$. Suy ra $4y+{{p}}=5y-10$, nên $y={{p+10}}$ và $x=5\cdot{{p+8}}={{5*(p+8)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(-4, 6)
+%@ b = chon(-4, -3, -2, -1, 1, 2, 3, 4, 5)
+%@ dieukien: a != b && a != 0 && a + 3*b != 0 && a + b > 0
+Tìm $c$ để ba đường thẳng biểu diễn tập nghiệm của các phương trình $x+y={{a+b}}$, $x-y={{a-b}}$ và $x+2y=c$ cùng đi qua một điểm.
+\choice{\True $c={{a+2*b}}$}
+{$c={{a+b}}$ \sai{$x+y={{a+b}}$ chưa phải là $x+2y$. Cần tìm giao điểm của hai đường đầu trước.}}
+{$c={{2*a+b}}$ \sai{Thay nhầm: trong $x+2y$, số $2$ nhân với $y$, không nhân với $x$.}}
+{$c={{a-2*b}}$ \sai{Giao điểm có $y={{b}}$, thay vào được $x+2y={{a}}+2\cdot{{~b}}$.}}
+\loigiai{Giao điểm của hai đường đầu là nghiệm của $\begin{cases}x+y={{a+b}}\\x-y={{a-b}}\end{cases}$, tức là $({{a}};\,{{b}})$. Đường thứ ba đi qua điểm này nên $c={{a}}+2\cdot{{~b}}={{a+2*b}}$.}
+\end{ex}
+
+\begin{exfb}
+Phương trình $3x+2y=20$ có bao nhiêu nghiệm $(x;y)$ với $x$, $y$ là số tự nhiên?
+\shortans{4}
+\saithuong{3}{Số tự nhiên gồm cả $0$; cặp $(0;10)$ cũng là nghiệm.}
+\saithuong{7}{$x$ chỉ nhận được $0, 1, \ldots, 6$ nhưng $20-3x$ phải chia hết cho $2$, nên $x$ phải chẵn.}
+\loigiai{$y=\dfrac{20-3x}{2}$ là số tự nhiên khi $3x\le 20$ và $20-3x$ chẵn, tức $x\in\{0;2;4;6\}$. Các nghiệm là $(0;10)$, $(2;7)$, $(4;4)$, $(6;1)$. Có $4$ nghiệm.}
+\end{exfb}
+
+\begin{extf}
+Hiện nay mẹ hơn con $28$ tuổi. Bốn năm nữa, tuổi mẹ gấp $3$ lần tuổi con. Gọi $x$, $y$ lần lượt là tuổi hiện nay của mẹ và con. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $x-y=28$}
+{$x+4=3y+4$ \sai{Bốn năm nữa con cũng thêm $4$ tuổi nên $x+4=3(y+4)$.}}
+{\True $x+4=3(y+4)$}
+{Hiện nay con $12$ tuổi. \sai{Giải hệ được $y=10$.}}
+\loigiai{Thế $x=y+28$ vào $x+4=3(y+4)$ được $y+32=3y+12$, nên $y=10$, $x=38$. Thử lại $42=3\cdot 14$.}
+\end{extf}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ k = chon(2, 3)
+%@ d = ngaunhien(1, 6)
+Tìm $m$ để hệ $\begin{cases}x+y=2m\\x-y={{2*d}}\end{cases}$ có nghiệm $(x;y)$ thỏa mãn $x={{k}}y$.
+\goiy{Giải hệ để viết $x$, $y$ theo $m$.}
+\shortans{{{d*(k+1)/(k-1)}}}
+\saithuong{{{2*d*(k+1)/(k-1)}}}{Cộng từng vế được $2x=2m+{{2*d}}$, nên $x=m+{{d}}$, không phải $m+{{2*d}}$.}
+\loigiai{Cộng và trừ từng vế được $x=m+{{d}}$, $y=m-{{d}}$. Điều kiện $x={{k}}y$ cho $m+{{d}}={{k}}(m-{{d}})$, tức ${{k-1}}m={{d*(k+1)}}$, nên $m={{d*(k+1)/(k-1)}}$.}
+\end{exfb}
+
+\begin{extf}
+Cho hệ $\begin{cases}x+my=2\\mx+4y=4\end{cases}$ ($m$ là tham số). Mỗi ý sau đúng hay sai?
+\goiy{Thay từng giá trị của $m$ vào hệ rồi so sánh hai phương trình.}
+\choiceTF{\True Với $m=2$, hệ có vô số nghiệm.}
+{\True Với $m=-2$, hệ vô nghiệm.}
+{Với $m=0$, hệ vô nghiệm. \sai{Với $m=0$ hệ là $x=2$, $4y=4$, có nghiệm duy nhất $(2;1)$.}}
+{Hệ có nghiệm duy nhất với mọi $m$ khác $2$. \sai{Với $m=-2$ hệ vô nghiệm.}}
+\loigiai{$m=2$ thì phương trình sau là $2x+4y=4$, gấp đôi phương trình đầu $x+2y=2$, hệ có vô số nghiệm. $m=-2$ thì $x-2y=2$ và $-2x+4y=4$; nhân phương trình đầu với $-2$ được $-2x+4y=-4\ne 4$, hệ vô nghiệm. $m=0$ thì hệ có nghiệm $(2;1)$.}
+\end{extf}
+
+\begin{ex}
+Một tấm bìa hình chữ nhật. Nếu tăng chiều dài $2$ cm và giảm chiều rộng $1$ cm thì diện tích không đổi. Nếu giảm chiều dài $1$ cm và tăng chiều rộng $1$ cm thì diện tích tăng $3$ cm$^2$. Chu vi tấm bìa là
+\goiy{Khai triển hai vế; số hạng $xy$ sẽ triệt tiêu.}
+\choice{\True $32$ cm}
+{$16$ cm \sai{Đó là nửa chu vi, chiều dài cộng chiều rộng.}}
+{$60$ cm \sai{Đó là diện tích tấm bìa (cm$^2$), không phải chu vi.}}
+{$24$ cm \sai{$(x+2)(y-1)=xy-x+2y-2$, đừng bỏ sót số hạng $-2$.}}
+\loigiai{Gọi chiều dài, chiều rộng là $x$, $y$ (cm). $(x+2)(y-1)=xy$ cho $-x+2y=2$. $(x-1)(y+1)=xy+3$ cho $x-y=4$. Cộng từng vế được $y=6$, $x=10$. Chu vi là $2(10+6)=32$ cm.}
+\end{ex}

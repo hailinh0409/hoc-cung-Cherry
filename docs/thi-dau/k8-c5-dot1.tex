@@ -1,0 +1,410 @@
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c5
+%%% sort: 501
+\chude{Kho Thi đấu · Chương 5. Dữ liệu và biểu đồ · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Dãy dữ liệu nào gồm toàn số liệu liên tục?
+\choice{\True Chiều cao (cm), cân nặng (kg), thời gian chạy $100$ m (giây)}
+{Chiều cao (cm), số anh chị em, cân nặng (kg) \sai{Số anh chị em chỉ nhận các giá trị $0; 1; 2; \ldots$ nên là số liệu rời rạc.}}
+{Số bàn thắng, số học sinh vắng, nhiệt độ ($^\circ$C) \sai{Số bàn thắng và số học sinh vắng là số liệu rời rạc.}}
+{Quãng đường (km), màu áo, thời gian ngủ (giờ) \sai{Màu áo là dữ liệu không là số.}}
+\loigiai{Chiều cao, cân nặng, thời gian đều có thể nhận giá trị tùy ý trong một khoảng nên là số liệu liên tục.}
+\end{ex}
+
+\begin{ex}
+Biểu đồ cột dưới đây biểu diễn số cây năm lớp khối 8 trồng được.
+\begin{tikzpicture}
+\draw[->] (0,0) -- (6.05,0);
+\draw[->] (0,0) -- (0,3.7) node[above] {\small Số cây};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.8) {\small $10$};
+\node[left] at (0,1.6) {\small $20$};
+\node[left] at (0,2.4) {\small $30$};
+\node[left] at (0,3.2) {\small $40$};
+\fill[blue!35] (0.82,0) rectangle (1.38,2);
+\draw (0.82,0) rectangle (1.38,2);
+\node[above] at (1.1,2) {\small $25$};
+\node[below, align=center] at (1.1,0) {\small 8A};
+\fill[blue!35] (1.92,0) rectangle (2.48,2.8);
+\draw (1.92,0) rectangle (2.48,2.8);
+\node[above] at (2.2,2.8) {\small $35$};
+\node[below, align=center] at (2.2,0) {\small 8B};
+\fill[blue!35] (3.02,0) rectangle (3.58,2.4);
+\draw (3.02,0) rectangle (3.58,2.4);
+\node[above] at (3.3,2.4) {\small $30$};
+\node[below, align=center] at (3.3,0) {\small 8C};
+\fill[blue!35] (4.12,0) rectangle (4.68,3.2);
+\draw (4.12,0) rectangle (4.68,3.2);
+\node[above] at (4.4,3.2) {\small $40$};
+\node[below, align=center] at (4.4,0) {\small 8D};
+\fill[blue!35] (5.22,0) rectangle (5.78,1.6);
+\draw (5.22,0) rectangle (5.78,1.6);
+\node[above] at (5.5,1.6) {\small $20$};
+\node[below, align=center] at (5.5,0) {\small 8E};
+\end{tikzpicture}
+Có bao nhiêu lớp trồng được nhiều hơn $30$ cây?
+\choice{\True $2$ lớp}
+{$3$ lớp \sai{Lớp 8C trồng đúng $30$ cây, không nhiều hơn $30$ cây.}}
+{$4$ lớp \sai{Lớp 8A ($25$ cây) và lớp 8E ($20$ cây) trồng ít hơn $30$ cây.}}
+{$1$ lớp \sai{Còn lớp 8B ($35$ cây) cũng trồng nhiều hơn $30$ cây.}}
+\loigiai{Chỉ lớp 8B ($35$ cây) và lớp 8D ($40$ cây) trồng nhiều hơn $30$ cây.}
+\end{ex}
+
+\begin{ex}
+Trường thống kê số học sinh tham gia bốn câu lạc bộ Bóng đá, Cờ vua, Âm nhạc, Mĩ thuật, mỗi bạn tham gia đúng một câu lạc bộ. Biểu diễn dữ liệu này bằng dạng nào sau đây là không thích hợp?
+\choice{\True Biểu đồ đoạn thẳng}
+{Biểu đồ cột \sai{Biểu đồ cột so sánh được số học sinh của các câu lạc bộ, thích hợp.}}
+{Biểu đồ hình quạt tròn \sai{Mỗi câu lạc bộ là một phần của tổng số học sinh tham gia nên biểu diễn được tỉ lệ bằng biểu đồ hình quạt tròn.}}
+{Biểu đồ tranh \sai{Biểu đồ tranh biểu diễn được số lượng của từng câu lạc bộ.}}
+\loigiai{Biểu đồ đoạn thẳng dùng cho dữ liệu thay đổi theo thời gian. Các câu lạc bộ không phải là các mốc thời gian nên không thích hợp.}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi dữ liệu với loại của nó.
+\pair{Số bàn thắng của mỗi đội}{Số liệu rời rạc}
+\pair{Thời gian chạy $100$ m}{Số liệu liên tục}
+\pair{Mức độ hài lòng (tốt, khá, kém)}{Không là số, có thứ tự}
+\pair{Môn thể thao yêu thích}{Không là số, không có thứ tự}
+\loigiai{Số bàn thắng chỉ là $0; 1; 2; \ldots$ nên rời rạc. Thời gian nhận giá trị tùy ý trong một khoảng nên liên tục. Mức độ hài lòng không là số nhưng xếp được thứ tự; môn thể thao không là số và không có thứ tự.}
+\end{exmatch}
+
+\begin{ex}
+%@ y = chon(2020, 2021, 2022, 2023)
+Muốn có lượng mưa (mm) của từng tháng ở Hà Nội năm ${{y}}$, cách thu thập và loại dữ liệu thu được là
+\choice{\True gián tiếp; số liệu liên tục}
+{trực tiếp; số liệu liên tục \sai{Không tự đo lại được lượng mưa của năm ${{y}}$; phải lấy số liệu có sẵn của cơ quan khí tượng.}}
+{gián tiếp; số liệu rời rạc \sai{Lượng mưa nhận giá trị tùy ý trong một khoảng nên là số liệu liên tục.}}
+{trực tiếp; số liệu rời rạc \sai{Phải lấy số liệu có sẵn (gián tiếp), và lượng mưa là số liệu liên tục.}}
+\loigiai{Lượng mưa năm ${{y}}$ đã được cơ quan khí tượng ghi lại, ta lấy số liệu có sẵn: thu thập gián tiếp. Lượng mưa là số liệu liên tục.}
+\end{ex}
+
+\begin{extf}
+Để tìm hiểu cân nặng của trẻ sơ sinh ở một bệnh viện năm 2023, Hà lấy số liệu từ sổ ghi chép của bệnh viện. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hà thu thập dữ liệu gián tiếp.}
+{\True Cân nặng của trẻ sơ sinh là số liệu liên tục.}
+{Số trẻ sinh ra mỗi tháng là số liệu liên tục. \sai{Số trẻ chỉ nhận các giá trị $0; 1; 2; \ldots$ nên là số liệu rời rạc.}}
+{Giới tính của trẻ là số liệu rời rạc. \sai{Giới tính (nam, nữ) không phải là số.}}
+\loigiai{Hà dùng số liệu bệnh viện đã ghi sẵn: gián tiếp. Cân nặng là số liệu liên tục, số trẻ là số liệu rời rạc, giới tính là dữ liệu không là số.}
+\end{extf}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ N = chon(200, 300, 400, 500)
+%@ p = ngaunhien(20, 40)
+%@ d = ngaunhien(2, 8)
+Trường có ${{N}}$ học sinh. Trên biểu đồ hình quạt tròn năm học trước, phần học sinh đạt mức Tốt chiếm ${{p}}\%$; năm nay phần đó chiếm ${{p+d}}\%$. Số học sinh của trường không đổi. Số học sinh đạt mức Tốt tăng thêm bao nhiêu em?
+\shortans{{{N*d/100}}}
+\saithuong{{{d}}}{${{d}}\%$ là tỉ lệ tăng thêm, chưa đổi ra số học sinh.}
+\loigiai{Tỉ lệ tăng ${{p+d}}\%-{{p}}\%={{d}}\%$, ứng với ${{N}}\cdot{{d}}\%={{N*d/100}}$ (học sinh).}
+\end{exfb}
+
+\begin{ex}
+Biểu đồ cột kép dưới đây biểu diễn số học sinh nam và số học sinh nữ của bốn lớp khối 8.
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.85,0);
+\draw[->] (0,0) -- (0,3.5) node[above] {\small Số học sinh};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.6) {\small $5$};
+\node[left] at (0,1.2) {\small $10$};
+\node[left] at (0,1.8) {\small $15$};
+\node[left] at (0,2.4) {\small $20$};
+\node[left] at (0,3) {\small $25$};
+\fill[blue!35] (0.8,0) rectangle (1.3,2.4);
+\draw (0.8,0) rectangle (1.3,2.4);
+\node[above] at (1.05,2.4) {\small $20$};
+\fill[orange!50] (1.3,0) rectangle (1.8,1.92);
+\draw (1.3,0) rectangle (1.8,1.92);
+\node[above] at (1.55,1.92) {\small $16$};
+\node[below] at (1.3,0) {\small 8A};
+\fill[blue!35] (2.1,0) rectangle (2.6,1.68);
+\draw (2.1,0) rectangle (2.6,1.68);
+\node[above] at (2.35,1.68) {\small $14$};
+\fill[orange!50] (2.6,0) rectangle (3.1,2.28);
+\draw (2.6,0) rectangle (3.1,2.28);
+\node[above] at (2.85,2.28) {\small $19$};
+\node[below] at (2.6,0) {\small 8B};
+\fill[blue!35] (3.4,0) rectangle (3.9,2.52);
+\draw (3.4,0) rectangle (3.9,2.52);
+\node[above] at (3.65,2.52) {\small $21$};
+\fill[orange!50] (3.9,0) rectangle (4.4,1.68);
+\draw (3.9,0) rectangle (4.4,1.68);
+\node[above] at (4.15,1.68) {\small $14$};
+\node[below] at (3.9,0) {\small 8C};
+\fill[blue!35] (4.7,0) rectangle (5.2,2.04);
+\draw (4.7,0) rectangle (5.2,2.04);
+\node[above] at (4.95,2.04) {\small $17$};
+\fill[orange!50] (5.2,0) rectangle (5.7,2.64);
+\draw (5.2,0) rectangle (5.7,2.64);
+\node[above] at (5.45,2.64) {\small $22$};
+\node[below] at (5.2,0) {\small 8D};
+\fill[blue!35] (1.2,3.9) rectangle (1.5,4.15); \node[right] at (1.5,4.02) {\small Nam};
+\fill[orange!50] (3.0,3.9) rectangle (3.3,4.15); \node[right] at (3.3,4.02) {\small Nữ};
+\end{tikzpicture}
+Lớp nào có số học sinh nam và số học sinh nữ chênh lệch nhiều nhất?
+\choice{\True Lớp 8C}
+{Lớp 8D \sai{Lớp 8D chênh lệch $22-17=5$ học sinh.}}
+{Lớp 8B \sai{Lớp 8B chênh lệch $19-14=5$ học sinh.}}
+{Lớp 8A \sai{Lớp 8A chênh lệch $20-16=4$ học sinh.}}
+\loigiai{Chênh lệch của các lớp 8A, 8B, 8C, 8D lần lượt là $4$; $5$; $7$; $5$. Lớp 8C chênh lệch nhiều nhất ($21-14=7$).}
+\end{ex}
+
+\begin{exfb}
+%@ u = chon(2, 4, 5, 10)
+%@ k = ngaunhien(3, 8)
+%@ j = ngaunhien(2, 9)
+%@ dieukien: j != k
+Một biểu đồ cột bị mất các số ghi trên trục đứng, chỉ còn các vạch chia đều bắt đầu từ vạch $0$. Cột của lớp 8A cao đúng ${{k}}$ vạch chia (tính từ vạch $0$) và biểu diễn ${{k*u}}$ học sinh. Cột của lớp 8B cao đúng ${{j}}$ vạch chia (tính từ vạch $0$). Lớp 8B có bao nhiêu học sinh?
+\shortans{{{j*u}}}
+\saithuong{{{j}}}{Đó là số vạch. Cần biết mỗi vạch ứng với bao nhiêu học sinh.}
+\loigiai{${{k}}$ vạch ứng với ${{k*u}}$ học sinh nên mỗi vạch ứng với ${{k*u}}:{{k}}={{u}}$ học sinh. Lớp 8B có ${{j}}\cdot{{u}}={{j*u}}$ (học sinh).}
+\end{exfb}
+
+\begin{exfb}
+Biểu đồ cột dưới đây biểu diễn môn thể thao yêu thích của các bạn lớp 8B, mỗi bạn chọn một môn.
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.4,0);
+\draw[->] (0,0) -- (0,3.5) node[above] {\small Số bạn};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,1) {\small $5$};
+\node[left] at (0,2) {\small $10$};
+\node[left] at (0,3) {\small $15$};
+\fill[blue!35] (0.92,0) rectangle (1.48,2.4);
+\draw (0.92,0) rectangle (1.48,2.4);
+\node[above] at (1.2,2.4) {\small $12$};
+\node[below, align=center] at (1.2,0) {\small Bóng\\đá};
+\fill[blue!35] (2.12,0) rectangle (2.68,1.6);
+\draw (2.12,0) rectangle (2.68,1.6);
+\node[above] at (2.4,1.6) {\small $8$};
+\node[below, align=center] at (2.4,0) {\small Cầu\\lông};
+\fill[blue!35] (3.32,0) rectangle (3.88,3);
+\draw (3.32,0) rectangle (3.88,3);
+\node[above] at (3.6,3) {\small $15$};
+\node[below, align=center] at (3.6,0) {\small Bơi};
+\fill[blue!35] (4.52,0) rectangle (5.08,1);
+\draw (4.52,0) rectangle (5.08,1);
+\node[above] at (4.8,1) {\small $5$};
+\node[below, align=center] at (4.8,0) {\small Cờ\\vua};
+\end{tikzpicture}
+Nếu biểu diễn dữ liệu này bằng biểu đồ hình quạt tròn thì phần Cầu lông chiếm bao nhiêu phần trăm?
+\shortans{20}
+\saithuong{8}{Đó là số bạn chọn Cầu lông. Phải chia cho tổng số bạn của lớp.}
+\loigiai{Lớp có $12+8+15+5=40$ bạn. Cầu lông chiếm $\dfrac{8}{40}\cdot 100\%=20\%$.}
+\end{exfb}
+
+\begin{ex}
+%@ N = chon(20, 25, 50)
+%@ a = ngaunhien(3, 8)
+%@ b = ngaunhien(2, 7)
+%@ dieukien: a != b && N - a - b > 0 && 100*b/N != b
+Hỏi ${{N}}$ bạn về đồ uống yêu thích, có ${{a}}$ bạn chọn sữa, ${{b}}$ bạn chọn nước cam, các bạn còn lại chọn trà chanh. Bạn An vẽ biểu đồ hình quạt tròn ghi Sữa ${{100*a/N}}\%$, Nước cam ${{b}}\%$, Trà chanh ${{100*(N-a-b)/N}}\%$. Phần nào An ghi sai?
+\choice{\True Nước cam}
+{Sữa \sai{$\dfrac{ {{a}} }{ {{N}} }\cdot 100\%={{100*a/N}}\%$, An ghi đúng.}}
+{Trà chanh \sai{Có ${{N-a-b}}$ bạn chọn trà chanh, $\dfrac{ {{N-a-b}} }{ {{N}} }\cdot 100\%={{100*(N-a-b)/N}}\%$, An ghi đúng.}}
+{Không phần nào sai \sai{Cộng ba tỉ lệ An ghi được ${{100*a/N+b+100*(N-a-b)/N}}\%$, khác $100\%$.}}
+\loigiai{Nước cam có ${{b}}$ bạn nên chiếm $\dfrac{ {{b}} }{ {{N}} }\cdot 100\%={{100*b/N}}\%$. An đã ghi số bạn thay cho tỉ lệ phần trăm.}
+\end{ex}
+
+\begin{ex}
+Biểu đồ đoạn thẳng dưới đây biểu diễn số khách tham quan một bảo tàng (nghìn lượt) từ tháng 1 (Th1) đến tháng 6 (Th6).
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.85,0);
+\draw[->] (0,0) -- (0,3.65) node[above] {\small Số khách};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.45) {\small $10$};
+\node[left] at (0,0.9) {\small $20$};
+\node[left] at (0,1.35) {\small $30$};
+\node[left] at (0,1.8) {\small $40$};
+\node[left] at (0,2.25) {\small $50$};
+\node[left] at (0,2.7) {\small $60$};
+\node[left] at (0,3.15) {\small $70$};
+\draw[thick, blue] (0.9,1.35) -- (1.8,2.02) -- (2.7,2.25) -- (3.6,2.92) -- (4.5,2.48) -- (5.4,1.8);
+\fill[blue] (0.9,1.35) circle (1.6pt);
+\node[below] at (0.9,1.35) {\small $30$};
+\node[below] at (0.9,0) {\small Th1};
+\fill[blue] (1.8,2.02) circle (1.6pt);
+\node[above] at (1.8,2.02) {\small $45$};
+\node[below] at (1.8,0) {\small Th2};
+\fill[blue] (2.7,2.25) circle (1.6pt);
+\node[above] at (2.7,2.25) {\small $50$};
+\node[below] at (2.7,0) {\small Th3};
+\fill[blue] (3.6,2.92) circle (1.6pt);
+\node[above] at (3.6,2.92) {\small $65$};
+\node[below] at (3.6,0) {\small Th4};
+\fill[blue] (4.5,2.48) circle (1.6pt);
+\node[above] at (4.5,2.48) {\small $55$};
+\node[below] at (4.5,0) {\small Th5};
+\fill[blue] (5.4,1.8) circle (1.6pt);
+\node[below] at (5.4,1.8) {\small $40$};
+\node[below] at (5.4,0) {\small Th6};
+\end{tikzpicture}
+Nhận xét nào đúng về xu hướng của số khách?
+\choice{\True Tăng liên tục đến tháng 4 rồi giảm liên tục}
+{Tăng liên tục từ tháng 1 đến tháng 6 \sai{Từ tháng 4 đến tháng 6 các đoạn thẳng đi xuống.}}
+{Giảm liên tục đến tháng 4 rồi tăng liên tục \sai{Các đoạn từ tháng 1 đến tháng 4 đi lên, không đi xuống.}}
+{Tháng tăng, tháng giảm xen kẽ \sai{Bốn tháng đầu tăng liên tiếp, hai tháng cuối giảm liên tiếp.}}
+\loigiai{$30<45<50<65$ nên tăng liên tục đến tháng 4; $65>55>40$ nên giảm liên tục từ tháng 4 đến tháng 6.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+%@ N = chon(200, 400, 500)
+%@ p = chon(10, 20, 30, 40)
+%@ u = chon(10, 20)
+%@ dieukien: (N*p/100) % u == 0
+Kết quả khảo sát ${{N}}$ người được biểu diễn bằng biểu đồ hình quạt tròn, phần "Đồng ý" chiếm ${{p}}\%$. Vẽ lại bằng biểu đồ cột, trục đứng mỗi vạch chia ứng với ${{u}}$ người. Cột "Đồng ý" cao đến vạch thứ mấy (tính từ vạch $0$)?
+\choice{\True Vạch thứ ${{N*p/100/u}}$}
+{Vạch thứ ${{p}}$ \sai{${{p}}$ là tỉ lệ phần trăm, phải đổi ra số người trước.}}
+{Vạch thứ ${{N*p/100}}$ \sai{Đó là số người. Mỗi vạch ứng với ${{u}}$ người.}}
+\loigiai{Số người đồng ý là ${{N}}\cdot{{p}}\%={{N*p/100}}$. Cột cao ${{N*p/100}}:{{u}}={{N*p/100/u}}$ vạch.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 40)
+%@ d = ngaunhien(3, 9)
+Biểu đồ đoạn thẳng cho thấy số học sinh câu lạc bộ Robot tăng đều qua các năm, mỗi năm thêm cùng một số bạn. Năm 2020 có ${{a}}$ bạn, năm 2023 có ${{a+3*d}}$ bạn. Nếu xu hướng này giữ nguyên thì năm 2025 dự đoán có bao nhiêu bạn?
+\shortans{{{a+5*d}}}
+\saithuong{{{a+4*d}}}{Đó là dự đoán cho năm 2024.}
+\saithuong{{{a+6*d}}}{Từ năm 2023 đến năm 2025 chỉ có $2$ lần tăng.}
+\loigiai{Từ năm 2020 đến năm 2023 có $3$ lần tăng, tăng ${{3*d}}$ bạn, mỗi năm tăng ${{d}}$ bạn. Năm 2025 có ${{a+3*d}}+2\cdot{{d}}={{a+5*d}}$ (bạn).}
+\end{exfb}
+
+\begin{extf}
+Biểu đồ đoạn thẳng dưới đây biểu diễn số khách của một nhà hàng từ tháng 1 (Th1) đến tháng 6 (Th6).
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.85,0);
+\draw[->] (0,0) -- (0,3.7) node[above] {\small Số khách};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.8) {\small $20$};
+\node[left] at (0,1.6) {\small $40$};
+\node[left] at (0,2.4) {\small $60$};
+\node[left] at (0,3.2) {\small $80$};
+\draw[thick, blue] (0.9,1.6) -- (1.8,2.2) -- (2.7,2) -- (3.6,2.8) -- (4.5,3.2) -- (5.4,2.4);
+\fill[blue] (0.9,1.6) circle (1.6pt);
+\node[below] at (0.9,1.6) {\small $40$};
+\node[below] at (0.9,0) {\small Th1};
+\fill[blue] (1.8,2.2) circle (1.6pt);
+\node[above] at (1.8,2.2) {\small $55$};
+\node[below] at (1.8,0) {\small Th2};
+\fill[blue] (2.7,2) circle (1.6pt);
+\node[below] at (2.7,2) {\small $50$};
+\node[below] at (2.7,0) {\small Th3};
+\fill[blue] (3.6,2.8) circle (1.6pt);
+\node[above] at (3.6,2.8) {\small $70$};
+\node[below] at (3.6,0) {\small Th4};
+\fill[blue] (4.5,3.2) circle (1.6pt);
+\node[above] at (4.5,3.2) {\small $80$};
+\node[below] at (4.5,0) {\small Th5};
+\fill[blue] (5.4,2.4) circle (1.6pt);
+\node[below] at (5.4,2.4) {\small $60$};
+\node[below] at (5.4,0) {\small Th6};
+\end{tikzpicture}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Số khách tháng 5 gấp đôi tháng 1.}
+{Số khách giảm trong hai tháng liên tiếp. \sai{Số khách chỉ giảm ở tháng 3 và tháng 6, hai tháng không liền nhau.}}
+{\True Từ tháng 1 đến tháng 6, số khách tăng $20$ người.}
+{Tháng 2 là tháng tăng nhiều nhất so với tháng liền trước. \sai{Tháng 2 tăng $15$ người, còn tháng 4 tăng $20$ người.}}
+\loigiai{$80=2\cdot 40$. Các mức thay đổi là $+15$; $-5$; $+20$; $+10$; $-20$. Từ tháng 1 đến tháng 6 tăng $60-40=20$ (người).}
+\end{extf}
+
+\begin{exsx}
+%@ t = ngaunhien(2, 6)
+%@ j = ngaunhien(2, 9)
+%@ dieukien: t != 5
+Biểu đồ cột cho biết câu lạc bộ đọc sách có ${{20*t}}$ bạn năm 2023 và ${{20*t+t*j}}$ bạn năm 2024. Số bạn năm 2024 tăng bao nhiêu phần trăm so với năm 2023? Sắp xếp các bước thành lời giải đúng.
+\buoc{Số bạn tăng thêm là ${{20*t+t*j}}-{{20*t}}={{t*j}}$.}
+\buoc{Tỉ số phần trăm của số bạn tăng thêm so với năm 2023 là $\dfrac{ {{t*j}} }{ {{20*t}} }\cdot 100\%$}
+\buoc{$={{5*j}}\%$.}
+\buoc{Vậy số bạn năm 2024 tăng ${{5*j}}\%$ so với năm 2023.}
+\nhieu{Tỉ số phần trăm của số bạn tăng thêm so với năm 2023 là $\dfrac{ {{t*j}} }{ {{20*t+t*j}} }\cdot 100\%$}{So với năm 2023 thì chia cho số bạn năm 2023, không chia cho số bạn năm 2024.}
+\nhieu{Vậy số bạn năm 2024 tăng ${{t*j}}\%$ so với năm 2023.}{${{t*j}}$ là số bạn tăng thêm, chưa phải tỉ lệ phần trăm.}
+\loigiai{Thử lại, ${{20*t}}\cdot{{5*j}}\%={{t*j}}$ bạn tăng thêm.}
+\end{exsx}
+
+\begin{exfb}
+%@ n = ngaunhien(32, 42)
+%@ e = ngaunhien(4, 8)
+%@ b = ngaunhien(6, 12)
+%@ c = ngaunhien(6, 12)
+%@ dieukien: n - e - b - c >= 5 && b != 2*e && c != 2*e && n - e - b - c != 2*e
+Lớp 8A có ${{n}}$ học sinh, mỗi bạn chọn đúng một trong bốn môn học yêu thích. Biểu đồ cột vẽ được có Toán ${{2*e}}$ bạn, Ngữ văn ${{b}}$ bạn, Tiếng Anh ${{c}}$ bạn, Tin học ${{n-e-b-c}}$ bạn. Biết đúng một cột bị ghi nhầm thành gấp đôi số thật. Số thật của cột đó là bao nhiêu?
+\shortans{{{e}}}
+\saithuong{{{2*e}}}{Đó là số đã ghi nhầm, gấp đôi số thật.}
+\loigiai{Tổng các cột là ${{n+e}}$, nhiều hơn sĩ số ${{e}}$ bạn. Cột ghi gấp đôi thì thừa ra đúng bằng số thật, nên số thật là ${{e}}$. Đó là cột Toán (ghi ${{2*e}}$).}
+\end{exfb}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Biểu đồ đoạn thẳng dưới đây biểu diễn số máy tính của một trường qua các năm.
+\begin{tikzpicture}
+\draw[->] (0,0) -- (6.17,0);
+\draw[->] (0,0) -- (0,3.65) node[above] {\small Số máy tính};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.45) {\small $10$};
+\node[left] at (0,0.9) {\small $20$};
+\node[left] at (0,1.35) {\small $30$};
+\node[left] at (0,1.8) {\small $40$};
+\node[left] at (0,2.25) {\small $50$};
+\node[left] at (0,2.7) {\small $60$};
+\node[left] at (0,3.15) {\small $70$};
+\draw[thick, blue] (0.95,0.9) -- (1.9,1.35) -- (2.85,1.8) -- (3.8,2.25) -- (4.75,2.7) -- (5.7,3.15);
+\fill[blue] (0.95,0.9) circle (1.6pt);
+\node[below] at (0.95,0.9) {\small $20$};
+\node[below] at (0.95,0) {\small 2000};
+\fill[blue] (1.9,1.35) circle (1.6pt);
+\node[above] at (1.9,1.35) {\small $30$};
+\node[below] at (1.9,0) {\small 2010};
+\fill[blue] (2.85,1.8) circle (1.6pt);
+\node[above] at (2.85,1.8) {\small $40$};
+\node[below] at (2.85,0) {\small 2020};
+\fill[blue] (3.8,2.25) circle (1.6pt);
+\node[above] at (3.8,2.25) {\small $50$};
+\node[below] at (3.8,0) {\small 2021};
+\fill[blue] (4.75,2.7) circle (1.6pt);
+\node[above] at (4.75,2.7) {\small $60$};
+\node[below] at (4.75,0) {\small 2022};
+\fill[blue] (5.7,3.15) circle (1.6pt);
+\node[above] at (5.7,3.15) {\small $70$};
+\node[below] at (5.7,0) {\small 2023};
+\end{tikzpicture}
+Nhận xét nào đúng?
+\goiy{Xem khoảng cách giữa các mốc năm trên trục ngang.}
+\choice{\True Các mốc năm không cách đều nên đường trông như tăng đều, thật ra từ năm 2020 số máy tính tăng nhanh hơn nhiều}
+{Số máy tính tăng đều, mỗi năm thêm $10$ chiếc \sai{Từ năm 2000 đến năm 2010 phải $10$ năm mới tăng $10$ chiếc.}}
+{Từ năm 2000 đến năm 2010 tăng nhanh như từ năm 2020 đến năm 2021 \sai{Cùng tăng $10$ chiếc nhưng một bên trong $10$ năm, một bên trong $1$ năm.}}
+{Biểu đồ vẽ đúng, không gây hiểu lầm \sai{Khoảng $10$ năm và khoảng $1$ năm được vẽ dài bằng nhau trên trục ngang nên dễ gây hiểu lầm.}}
+\loigiai{Từ năm 2000 đến năm 2020 mỗi $10$ năm tăng $10$ chiếc; từ năm 2020 mỗi năm tăng $10$ chiếc. Trục ngang vẽ $10$ năm và $1$ năm dài bằng nhau nên đường gấp khúc trông thẳng đều, gây hiểu lầm.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(40, 60)
+%@ d = ngaunhien(5, 9)
+%@ e = ngaunhien(12, 18)
+Biểu đồ đoạn thẳng biểu diễn số khách (nghìn lượt) của một khu du lịch có ba điểm ứng với năm 2021, 2022, 2023 lần lượt là ${{a}}$; ${{a+d}}$; ${{a+d-e}}$. Mỗi khẳng định sau đúng hay sai?
+\goiy{So sánh mức tăng và mức giảm của hai đoạn thẳng.}
+\choiceTF{\True Từ năm 2021 đến năm 2023, số khách giảm tất cả ${{e-d}}$ nghìn lượt.}
+{Hai đoạn thẳng dốc như nhau. \sai{Đoạn đầu tăng ${{d}}$ nghìn lượt, đoạn sau giảm ${{e}}$ nghìn lượt, nên đoạn sau dốc hơn.}}
+{\True Điểm của năm 2023 thấp hơn điểm của năm 2021.}
+{Năm 2022 là năm có số khách ít nhất. \sai{Năm 2022 có nhiều khách nhất (${{a+d}}$ nghìn lượt); ít nhất là năm 2023.}}
+\loigiai{${{a}}<{{a+d}}$ nên đoạn đầu đi lên; ${{a+d-e}}<{{a+d}}$ nên đoạn sau đi xuống. Giảm ${{e}}$ nhiều hơn tăng ${{d}}$ nên đoạn sau dốc hơn và năm 2023 (${{a+d-e}}$) thấp hơn năm 2021 (${{a}}$).}
+\end{extf}
+
+\begin{exfb}
+%@ N = chon(120, 160, 200)
+%@ p = chon(30, 35, 40, 45)
+%@ a = ngaunhien(10, 20)
+%@ b = ngaunhien(10, 20)
+%@ dieukien: N*p/100 - a - b >= 5 && N*p/100 - a - b != a && N*p/100 - a - b != b
+Khối 8 có ${{N}}$ học sinh thuộc ba lớp 8A, 8B, 8C. Biểu đồ hình quạt tròn về phương tiện đến trường của cả khối cho biết phần "Xe đạp" chiếm ${{p}}\%$. Biểu đồ cột về số bạn đi xe đạp của từng lớp có cột 8A ứng với ${{a}}$ bạn, cột 8B ứng với ${{b}}$ bạn, còn cột 8C bị mờ. Cột 8C ứng với bao nhiêu bạn?
+\goiy{Từ biểu đồ hình quạt tròn, tính số bạn đi xe đạp của cả khối.}
+\shortans{{{N*p/100-a-b}}}
+\saithuong{{{N*p/100}}}{Đó là số bạn đi xe đạp của cả khối. Còn phải trừ hai lớp 8A, 8B.}
+\saithuong{{{N*p/100-a}}}{Còn phải trừ cả số bạn lớp 8B.}
+\loigiai{Cả khối có ${{N}}\cdot{{p}}\%={{N*p/100}}$ bạn đi xe đạp. Lớp 8C có ${{N*p/100}}-{{a}}-{{b}}={{N*p/100-a-b}}$ (bạn).}
+\end{exfb}

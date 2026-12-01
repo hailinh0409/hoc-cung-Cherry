@@ -1,0 +1,244 @@
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c4
+%%% sort: 401
+\chude{Kho Thi đấu · Chương 4. Định lí Thalès · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Tam giác $ABC$ có $AB<AC$, $AD$ là đường phân giác của góc $A$ ($D$ thuộc cạnh $BC$). Khẳng định nào đúng?
+\choice{\True $DB<DC$}
+{$DB>DC$ \sai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}<1$ nên $DB$ nhỏ hơn.}}
+{$DB=DC$ \sai{Chỉ khi $AB=AC$ thì $D$ mới là trung điểm của $BC$.}}
+{Chưa so sánh được $DB$ và $DC$. \sai{Tính chất đường phân giác cho $\dfrac{DB}{DC}=\dfrac{AB}{AC}$, so sánh được.}}
+\loigiai{Theo tính chất đường phân giác, $\dfrac{DB}{DC}=\dfrac{AB}{AC}$. Vì $AB<AC$ nên $\dfrac{DB}{DC}<1$, tức là $DB<DC$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 5)
+%@ q = ngaunhien(1, 5)
+%@ k = ngaunhien(2, 5)
+%@ dieukien: p != q && ucln(p, q) == 1
+Điểm $M$ thuộc đoạn thẳng $AB$ sao cho $\dfrac{MA}{MB}={{ps(p, q)}}$. Biết $AB={{k*(p+q)}}$ cm. Tính $MA$ (đơn vị cm).
+\shortans{{{k*p}}}
+\saithuong{{{k*q}}}{Đó là độ dài $MB$.}
+\loigiai{$MA$ ứng với ${{p}}$ phần, $MB$ ứng với ${{q}}$ phần, $AB$ ứng với ${{p+q}}$ phần. Mỗi phần dài ${{k*(p+q)}}:{{p+q}}={{k}}$ (cm), nên $MA={{p}}\cdot{{k}}={{k*p}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$. Điều kiện nào sau đây đủ để suy ra $\dfrac{AM}{MB}=\dfrac{AN}{NC}$ theo định lí Thalès?
+\choice{\True $MN\parallel BC$}
+{$AM=AN$ \sai{Định lí Thalès cần đường thẳng $MN$ song song với cạnh $BC$.}}
+{$M$ là trung điểm của $AB$ \sai{Chưa có thông tin gì về vị trí của $N$.}}
+{$AB=AC$ \sai{Tam giác cân chưa cho biết $MN$ có song song với $BC$ không.}}
+\loigiai{Định lí Thalès: nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ. Vậy cần $MN\parallel BC$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 12)
+Tam giác $ABC$ có $BC={{2*a}}$ cm, $M$ là trung điểm của $AB$. Đường thẳng qua $M$ song song với $BC$ cắt $AC$ tại $N$. Độ dài $MN$ bằng
+\choice{\True ${{a}}$ cm}
+{${{2*a}}$ cm \sai{$MN$ là đường trung bình nên chỉ bằng nửa $BC$.}}
+{${{4*a}}$ cm \sai{Đường trung bình bằng nửa cạnh thứ ba, không gấp đôi.}}
+{Chưa tính được vì chưa biết $N$ là trung điểm của $AC$. \sai{$MN\parallel BC$ và $\dfrac{AM}{MB}=1$ nên theo định lí Thalès $\dfrac{AN}{NC}=1$, $N$ là trung điểm của $AC$.}}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AN}{NC}=\dfrac{AM}{MB}=1$, $N$ là trung điểm của $AC$. Do đó $MN$ là đường trung bình của tam giác $ABC$, $MN=\dfrac{1}{2}BC={{a}}$ cm.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(5, 15)
+%@ dieukien: b > a && b != 2*a
+Tam giác $ABC$ cân tại $A$ có $AB=AC={{b}}$ cm, $BC={{2*a}}$ cm, $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $DB=DC={{a}}$ cm.}
+{\True $AD$ vuông góc với $BC$.}
+{$\dfrac{DB}{DC}={{ps(b, 2*a)}}$.}
+{\True $AD$ cũng là đường trung tuyến của tam giác $ABC$.}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}=1$ nên $DB=DC={{a}}$ cm, $AD$ là đường trung tuyến. Trong tam giác cân, đường phân giác xuất phát từ đỉnh cũng là đường cao nên $AD\perp BC$. Tỉ số ${{ps(b, 2*a)}}$ là $\dfrac{AB}{BC}$, không phải $\dfrac{DB}{DC}$.}
+\end{extf}
+
+\begin{extf}
+Mỗi khẳng định sau về đường trung bình đúng hay sai?
+\choiceTF{\True Đường trung bình của tam giác thì song song với cạnh thứ ba và bằng nửa cạnh đó.}
+{Đoạn thẳng nối hai điểm nằm trên hai cạnh của một tam giác và bằng nửa cạnh thứ ba là đường trung bình của tam giác đó.}
+{\True Đường thẳng đi qua trung điểm một cạnh của tam giác và song song với cạnh thứ hai thì đi qua trung điểm của cạnh thứ ba.}
+{Nếu $MN$ là đường trung bình của tam giác $ABC$ ($M$ thuộc $AB$, $N$ thuộc $AC$) thì $AM=AN$.}
+\loigiai{Đường trung bình nối trung điểm hai cạnh, song song với cạnh thứ ba và bằng nửa cạnh đó. Chỉ biết độ dài bằng nửa cạnh thứ ba thì chưa chắc hai đầu là trung điểm. Đường thẳng qua trung điểm một cạnh, song song với cạnh thứ hai thì đi qua trung điểm cạnh thứ ba (định lí Thalès). $AM=\dfrac{1}{2}AB$, $AN=\dfrac{1}{2}AC$ chỉ bằng nhau khi $AB=AC$.}
+\end{extf}
+
+\man{2}{Thông hiểu}
+
+\begin{exmatch}
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AM=3$ cm, $MB=5$ cm, $AN=6$ cm. Nối mỗi đại lượng với giá trị của nó.
+\pair{$NC$}{$10$ cm}
+\pair{$AC$}{$16$ cm}
+\pair{$\dfrac{AM}{AB}$}{$\dfrac{3}{8}$}
+\pair{$\dfrac{NC}{AN}$}{$\dfrac{5}{3}$}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AN}{NC}=\dfrac{AM}{MB}=\dfrac{3}{5}$, suy ra $NC=6\cdot\dfrac{5}{3}=10$ (cm), $AC=6+10=16$ (cm), $\dfrac{NC}{AN}=\dfrac{10}{6}=\dfrac{5}{3}$. $AB=3+5=8$ (cm) nên $\dfrac{AM}{AB}=\dfrac{3}{8}$.}
+\end{exmatch}
+
+\begin{ex}
+Tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D$ thuộc cạnh $BC$) và $D$ là trung điểm của $BC$. Khẳng định nào đúng?
+\choice{\True Tam giác $ABC$ cân tại $A$.}
+{Tam giác $ABC$ vuông tại $A$. \sai{Từ $DB=DC$ chỉ suy ra được $AB=AC$.}}
+{Tam giác $ABC$ đều. \sai{Chỉ suy ra $AB=AC$, chưa biết $BC$ có bằng $AB$ không.}}
+{$AB=BC$ \sai{Tính chất phân giác liên hệ $AB$ với $AC$ (hai cạnh kề góc $A$), không với $BC$.}}
+\loigiai{$\dfrac{AB}{AC}=\dfrac{DB}{DC}=1$ nên $AB=AC$, tam giác $ABC$ cân tại $A$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 6)
+%@ q = ngaunhien(2, 6)
+%@ r = ngaunhien(2, 6)
+%@ l = ngaunhien(2, 4)
+%@ dieukien: p != q
+Tam giác $ABC$ có $M$, $P$ thuộc cạnh $AB$ ($M$ nằm giữa $A$ và $P$), $N$, $Q$ thuộc cạnh $AC$ sao cho $MN\parallel BC$ và $PQ\parallel BC$. Biết $AM={{p}}$ cm, $MP={{q}}$ cm, $PB={{r}}$ cm và $AC={{(p+q+r)*l}}$ cm. Tính $NQ$ (đơn vị cm).
+\shortans{{{q*l}}}
+\saithuong{{{q}}}{$NQ$ không bằng $MP$. Hai cạnh $AB$, $AC$ có độ dài khác nhau.}
+\saithuong{{{p*l}}}{Đó là độ dài $AN$.}
+\loigiai{$AB={{p+q+r}}$ cm. Theo định lí Thalès, $\dfrac{AN}{AC}=\dfrac{AM}{AB}$ nên $AN={{p*l}}$ cm; $\dfrac{AQ}{AC}=\dfrac{AP}{AB}$ nên $AQ={{(p+q)*l}}$ cm. Vậy $NQ={{(p+q)*l}}-{{p*l}}={{q*l}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Để chia đoạn thẳng $AB$ thành ba phần bằng nhau, bạn Lan vẽ tia $Ax$, đặt liên tiếp trên $Ax$ ba đoạn bằng nhau $AC_1=C_1C_2=C_2C_3$, nối $C_3$ với $B$, rồi qua $C_1$, $C_2$ kẻ các đường thẳng song song với $C_3B$, cắt $AB$ lần lượt tại $D_1$, $D_2$. Vì sao $AD_1=D_1D_2=D_2B$?
+\choice{\True Theo định lí Thalès trong các tam giác $AC_3B$ và $AC_2D_2$.}
+{Theo tính chất đường phân giác của tam giác. \sai{Hình không có đường phân giác nào.}}
+{Theo định lí Thalès đảo. \sai{Định lí đảo dùng để chứng minh hai đường thẳng song song. Ở đây đã kẻ song song, cần suy ra các đoạn tỉ lệ.}}
+{Vì $AB=AC_3$. \sai{Không có lí do để $AB=AC_3$; tia $Ax$ vẽ tùy ý.}}
+\loigiai{Trong tam giác $AC_3B$ có $C_2D_2\parallel C_3B$ nên $\dfrac{AD_2}{D_2B}=\dfrac{AC_2}{C_2C_3}=2$. Trong tam giác $AC_2D_2$ có $C_1D_1\parallel C_2D_2$ nên $\dfrac{AD_1}{D_1D_2}=\dfrac{AC_1}{C_1C_2}=1$. Do đó $AD_1=D_1D_2=D_2B$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 7)
+%@ q = ngaunhien(2, 7)
+%@ u = ngaunhien(1, 3)
+%@ dieukien: p != q && ucln(p, q) == 1 && p < 3*q && q < 3*p
+Tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$), $DB={{p*u}}$ cm, $DC={{q*u}}$ cm và $AB+AC={{2*u*(p+q)}}$ cm. Tính $AB$ (đơn vị cm).
+\shortans{{{2*u*p}}}
+\saithuong{{{2*u*q}}}{Đó là $AC$. Cạnh $AB$ kề với đoạn $DB$.}
+\loigiai{$\dfrac{AB}{AC}=\dfrac{DB}{DC}={{ps(p, q)}}$, nên $AB$ ứng với ${{p}}$ phần, $AC$ ứng với ${{q}}$ phần, tổng ${{p+q}}$ phần dài ${{2*u*(p+q)}}$ cm. Mỗi phần dài ${{2*u}}$ cm, nên $AB={{2*u*p}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+Tam giác $ABC$ cân tại $A$; $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Tứ giác $BMNC$ là
+\choice{\True hình thang cân}
+{hình bình hành \sai{$MN=\dfrac{1}{2}BC$ nên $MN\ne BC$, hai cạnh $MB$, $NC$ không song song.}}
+{hình chữ nhật \sai{Góc $B$ của tam giác cân không phải góc vuông.}}
+{hình thang nhưng không cân \sai{Hai góc kề đáy $BC$ bằng nhau ($\widehat{B}=\widehat{C}$).}}
+\loigiai{$MN$ là đường trung bình nên $MN\parallel BC$, $BMNC$ là hình thang. Hai góc kề đáy $BC$ bằng nhau ($\widehat{B}=\widehat{C}$) nên đó là hình thang cân.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+%@ p = ngaunhien(2, 6)
+%@ q = ngaunhien(1, 5)
+%@ k = ngaunhien(1, 5)
+%@ l = ngaunhien(1, 5)
+%@ dieukien: p > q && ucln(p, q) == 1 && k != l && p*k != (p+q)*l && q*k != (p+q)*l
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $MN\parallel BC$, $AN={{p*l}}$ cm, $NC={{q*l}}$ cm và $AM-MB={{(p-q)*k}}$ cm. Độ dài $AB$ bằng
+\choice{\True ${{(p+q)*k}}$ cm}
+{${{p*k}}$ cm \sai{Đó là độ dài $AM$.}}
+{${{q*k}}$ cm \sai{Đó là độ dài $MB$.}}
+{${{(p+q)*l}}$ cm \sai{Đó là độ dài $AC$.}}
+\loigiai{$\dfrac{AM}{MB}=\dfrac{AN}{NC}={{ps(p, q)}}$. $AM$ ứng với ${{p}}$ phần, $MB$ ứng với ${{q}}$ phần, hiệu ${{p-q}}$ phần dài ${{(p-q)*k}}$ cm, mỗi phần ${{k}}$ cm. Vậy $AB={{p+q}}\cdot{{k}}={{(p+q)*k}}$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 6)
+%@ q = ngaunhien(3, 9)
+%@ s = ngaunhien(2, 4)
+%@ t = ngaunhien(1, 3)
+%@ dieukien: q > p && ucln(p, q) == 1 && 2*t < s && (q-p)*s < 2*(p+q)*t && q != 3*p
+Tam giác $ABC$ có $AB={{p*s}}$ cm, $AC={{q*s}}$ cm, $BC={{2*(p+q)*t}}$ cm. $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$), $M$ là trung điểm của $BC$. Tính $DM$ (đơn vị cm).
+\shortans{{{t*(q-p)}}}
+\saithuong{{{2*p*t}}}{Đó là độ dài $DB$. Còn phải so với $BM$.}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}={{ps(p, q)}}$ nên $DB=\dfrac{ {{p}} }{ {{p+q}} }\cdot{{2*(p+q)*t}}={{2*p*t}}$ (cm). $BM={{2*(p+q)*t}}:2={{(p+q)*t}}$ (cm). Vậy $DM={{(p+q)*t}}-{{2*p*t}}={{t*(q-p)}}$ (cm).}
+\end{exfb}
+
+\begin{exsd}
+Cho tứ giác $ABCD$. Gọi $E$, $F$, $G$, $H$ lần lượt là trung điểm của $AB$, $BC$, $CD$, $DA$. Chứng minh $EFGH$ là hình bình hành.
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (5,0.4); \coordinate (C) at (5.6,3.2); \coordinate (D) at (1,3);
+\coordinate (E) at (2.5,0.2); \coordinate (F) at (5.3,1.8); \coordinate (G) at (3.3,3.1); \coordinate (H) at (0.5,1.5);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw[dashed] (A)--(C);
+\draw (E)--(F)--(G)--(H)--cycle;
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node[below] at (E) {$E$}; \node[right] at (F) {$F$}; \node[above] at (G) {$G$}; \node[left] at (H) {$H$};
+\end{tikzpicture}
+\nut{1}{$EFGH$ là hình bình hành}{tứ giác có hai cạnh đối song song và bằng nhau}
+\nut{2}[1]{$EF\parallel HG$ và $EF=HG$}{cùng song song với $AC$ và cùng bằng $\dfrac{1}{2}AC$}
+\nut{3}[2]{$EF\parallel AC$, $EF=\dfrac{1}{2}AC$}{$EF$ là đường trung bình của $\triangle ABC$}
+\nut{4}[2]{$HG\parallel AC$, $HG=\dfrac{1}{2}AC$}{$HG$ là đường trung bình của $\triangle ADC$}
+\nut{5}[3]{$E$, $F$ là trung điểm của $AB$, $BC$}{giả thiết}
+\nut{6}[4]{$H$, $G$ là trung điểm của $AD$, $DC$}{giả thiết}
+\an{3}
+\anly{1,4}
+\nhieu{$EF\parallel BD$, $EF=\dfrac{1}{2}BD$}{$EF$ nối trung điểm của $AB$ và $BC$ nên là đường trung bình của $\triangle ABC$, song song với $AC$.}
+\nhieu{$HG\parallel AC$, $HG=AC$}{Đường trung bình chỉ bằng nửa cạnh thứ ba.}
+\nhieuly{$HG$ là đường trung bình của $\triangle ABD$}{$H$, $G$ là trung điểm của $AD$, $DC$ nên $HG$ là đường trung bình của $\triangle ADC$.}
+\nhieuly{tứ giác có hai cạnh đối song song}{Tứ giác có hai cạnh đối song song mới là hình thang. Cần thêm hai cạnh đó bằng nhau.}
+\loigiai{$EF$, $HG$ lần lượt là đường trung bình của $\triangle ABC$, $\triangle ADC$ nên cùng song song với $AC$ và cùng bằng $\dfrac{1}{2}AC$. Tứ giác $EFGH$ có hai cạnh đối $EF$, $HG$ song song và bằng nhau nên là hình bình hành.}
+\end{exsd}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(4, 16)
+%@ dieukien: b > a && (a + b) % 2 == 0
+Hình thang $ABCD$ ($AB\parallel CD$) có $AB={{a}}$ cm, $CD={{b}}$ cm. Gọi $E$, $F$, $I$ lần lượt là trung điểm của $AD$, $BC$, $AC$. Tổng $EI+IF$ bằng
+\choice{\True ${{(a+b)/2}}$ cm}
+{${{a+b}}$ cm \sai{$EI$, $IF$ là đường trung bình của hai tam giác nên mỗi đoạn chỉ bằng nửa một đáy.}}
+{${{(b-a)/2}}$ cm \sai{Đó là hiệu $EI-IF$.}}
+{${{b}}$ cm \sai{$EI=\dfrac{1}{2}CD$, không bằng $CD$; còn phải cộng $IF$.}}
+\loigiai{$EI$ là đường trung bình của $\triangle ADC$ nên $EI=\dfrac{1}{2}CD=\dfrac{ {{b}} }{2}$ cm. $IF$ là đường trung bình của $\triangle CAB$ nên $IF=\dfrac{1}{2}AB=\dfrac{ {{a}} }{2}$ cm. Vậy $EI+IF=\dfrac{ {{a+b}} }{2}={{(a+b)/2}}$ (cm).}
+\end{ex}
+
+\begin{extf}
+%@ s = ngaunhien(3, 15)
+Tam giác $ABC$ có diện tích ${{4*s}}$ cm$^2$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AC$, $BC$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Bốn tam giác $AMN$, $MBP$, $NPC$, $MNP$ có diện tích bằng nhau.}
+{\True Diện tích tam giác $MNP$ bằng ${{s}}$ cm$^2$.}
+{Diện tích tam giác $AMN$ bằng ${{2*s}}$ cm$^2$.}
+{\True Diện tích tứ giác $BMNC$ bằng ${{3*s}}$ cm$^2$.}
+\loigiai{Theo tính chất đường trung bình, mỗi tam giác $AMN$, $MBP$, $NPC$, $MNP$ có ba cạnh lần lượt bằng nửa $AB$, nửa $AC$, nửa $BC$, nên bốn tam giác bằng nhau (c.c.c), mỗi tam giác có diện tích ${{4*s}}:4={{s}}$ (cm$^2$). Tứ giác $BMNC$ gồm ba tam giác $MBP$, $NPC$, $MNP$, có diện tích ${{3*s}}$ cm$^2$.}
+\end{extf}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 9)
+Tam giác $ABC$ có $AC={{3*k}}$ cm, $M$ là trung điểm của $BC$, $I$ là trung điểm của $AM$. Đường thẳng $BI$ cắt $AC$ tại $D$. Tính $AD$ (đơn vị cm).
+\goiy{Gọi $E$ là trung điểm của $DC$, xét đường trung bình $ME$ của tam giác $BCD$.}
+\shortans{{{k}}}
+\saithuong{{{3*k/2}}}{$D$ không phải trung điểm của $AC$.}
+\saithuong{{{2*k}}}{Đó là độ dài $DC$.}
+\loigiai{Gọi $E$ là trung điểm của $DC$. $ME$ là đường trung bình của $\triangle BCD$ nên $ME\parallel BD$, tức $ID\parallel ME$. Trong $\triangle AME$, $I$ là trung điểm của $AM$ và $ID\parallel ME$ nên $D$ là trung điểm của $AE$. Vậy $AD=DE=EC={{3*k}}:3={{k}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 5)
+%@ q = ngaunhien(1, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p != q && ucln(p, q) == 1
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $P$ thuộc cạnh $BC$ sao cho $MN\parallel BC$ và $NP\parallel AB$. Biết $AM={{p*k}}$ cm, $MB={{q*k}}$ cm và $BC={{(p+q)*l}}$ cm. Tính $BP$ (đơn vị cm).
+\goiy{Dùng định lí Thalès hai lần.}
+\shortans{{{p*l}}}
+\saithuong{{{q*l}}}{Đó là độ dài $PC$.}
+\loigiai{$MN\parallel BC$ nên $\dfrac{AN}{NC}=\dfrac{AM}{MB}={{ps(p, q)}}$. Trong tam giác $CAB$ có $NP\parallel AB$ nên $\dfrac{BP}{PC}=\dfrac{AN}{NC}={{ps(p, q)}}$. Vậy $BP=\dfrac{ {{p}} }{ {{p+q}} }\cdot{{(p+q)*l}}={{p*l}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(4, 10)
+%@ b = ngaunhien(4, 10)
+%@ c = ngaunhien(3, 10)
+%@ dieukien: a < b + c && b < a + c && c < a + b && a != b && (b+c)*b != a*c && a*b != c*(b+c) && a*a != c*(b+c) && c*a != b*(b+c)
+Tam giác $ABC$ có $AB={{c}}$ cm, $AC={{b}}$ cm, $BC={{a}}$ cm. Đường phân giác $AD$ ($D$ thuộc $BC$) cắt đường phân giác của góc $B$ tại $I$. Tỉ số $\dfrac{AI}{ID}$ bằng
+\goiy{Trong tam giác $ABD$, $BI$ là đường phân giác.}
+\choice{\True ${{ps(b+c, a)}}$}
+{${{ps(a, b+c)}}$ \sai{Viết ngược tỉ số. $\dfrac{AI}{ID}=\dfrac{BA}{BD}$, mà $BD<BC<BA+AC$.}}
+{${{ps(c, b)}}$ \sai{Đó là tỉ số $\dfrac{DB}{DC}$.}}
+{${{ps(c, a)}}$ \sai{$\dfrac{AI}{ID}=\dfrac{BA}{BD}$, phải dùng $BD$ chứ không dùng $BC$.}}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}=\dfrac{ {{c}} }{ {{b}} }$ nên $BD=\dfrac{ {{c}} }{ {{b+c}} }\cdot{{a}}$. Trong tam giác $ABD$, $BI$ là đường phân giác nên $\dfrac{AI}{ID}=\dfrac{BA}{BD}={{c}}:\dfrac{ {{c*a}} }{ {{b+c}} }={{ps(b+c, a)}}$.}
+\end{ex}

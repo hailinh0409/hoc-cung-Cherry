@@ -1,0 +1,223 @@
+%%% slug: lop6-c2-kho-thi-dau-chuong-2-tinh-chia-het-trong-tap-hop-cac-so-tu-nhien-dot-2
+%%% grade: 6
+%%% phan: thi-dau
+%%% chuong: k6-c2
+%%% sort: 202
+\chude{Kho Thi đấu · Chương 2. Tính chia hết trong tập hợp các số tự nhiên · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Số tự nhiên $x$ là ước chung của hai số tự nhiên $a$ và $b$ khi
+\choice{\True $a\,\vdots\,x$ và $b\,\vdots\,x$}
+{$x\,\vdots\,a$ và $x\,\vdots\,b$ \sai{Đó là điều kiện để $x$ là bội chung của $a$ và $b$.}}
+{$a\,\vdots\,x$ hoặc $b\,\vdots\,x$ \sai{Ước chung phải là ước của cả hai số, không chỉ một số.}}
+{$(a+b)\,\vdots\,x$ \sai{Chẳng hạn $(2+4)\,\vdots\,3$ nhưng $3$ không là ước của $2$.}}
+\loigiai{Ước chung của hai số là số vừa là ước của số này, vừa là ước của số kia, tức $a\,\vdots\,x$ và $b\,\vdots\,x$.}
+\end{ex}
+
+\begin{ex}
+Muốn tìm BCNN của hai số lớn hơn $1$ bằng cách phân tích chúng ra thừa số nguyên tố, ta lập tích các thừa số nguyên tố
+\choice{\True chung và riêng, mỗi thừa số lấy với số mũ lớn nhất}
+{chung, mỗi thừa số lấy với số mũ nhỏ nhất \sai{Đó là quy tắc tìm ƯCLN.}}
+{chung và riêng, mỗi thừa số lấy với số mũ nhỏ nhất \sai{BCNN phải chia hết cho cả hai số, nên mỗi thừa số phải lấy số mũ lớn nhất.}}
+{chung, mỗi thừa số lấy với số mũ lớn nhất \sai{Còn thiếu các thừa số riêng, khi đó tích chưa chia hết cho cả hai số.}}
+\loigiai{BCNN là tích các thừa số nguyên tố chung và riêng, mỗi thừa số lấy với số mũ lớn nhất.}
+\end{ex}
+
+\begin{extf}
+Cho $a$ là số tự nhiên lớn hơn $1$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $a$ có vô số bội.}
+{$a$ có vô số ước. \sai{Các ước của $a$ đều không lớn hơn $a$, nên $a$ chỉ có một số hữu hạn ước.}}
+{\True $1$ và $a$ đều là ước của $a$.}
+{$0$ là ước của $a$. \sai{Không có phép chia cho $0$. Ngược lại, $0$ là bội của $a$.}}
+\loigiai{Các bội của $a$ là $0;\,a;\,2\cdot a;\,3\cdot a;\,\ldots$ nên có vô số. Mọi ước của $a$ đều nằm trong khoảng từ $1$ đến $a$, trong đó luôn có $1$ và $a$.}
+\end{extf}
+
+\begin{ex}
+Khẳng định nào sau đây đúng?
+\choice{\True Số nguyên tố là số tự nhiên lớn hơn $1$, chỉ có hai ước là $1$ và chính nó.}
+{Số nguyên tố là số tự nhiên chỉ có một ước. \sai{Chỉ số $1$ có đúng một ước, và $1$ không là số nguyên tố.}}
+{Số nguyên tố là số lẻ lớn hơn $1$. \sai{$2$ là số nguyên tố chẵn; $9$ là số lẻ nhưng là hợp số.}}
+{Hợp số là số tự nhiên có đúng ba ước. \sai{Hợp số có nhiều hơn hai ước, chẳng hạn $6$ có bốn ước.}}
+\loigiai{Số nguyên tố là số tự nhiên lớn hơn $1$, chỉ có hai ước là $1$ và chính nó. Hợp số là số tự nhiên lớn hơn $1$, có nhiều hơn hai ước.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(3, 6)
+Số tự nhiên nhỏ nhất có ${{k}}$ chữ số và chia hết cho $9$ là số nào?
+\shortans{{{10^(k-1)+8}}}
+\saithuong{{{10^(k-1)}}}{Số này có tổng các chữ số bằng $1$, không chia hết cho $9$.}
+\saithuong{{{10^(k-1)+9}}}{Số này có tổng các chữ số bằng $10$, không chia hết cho $9$.}
+\loigiai{Số nhỏ nhất có ${{k}}$ chữ số là ${{10^(k-1)}}$, tổng các chữ số bằng $1$. Cần tổng các chữ số chia hết cho $9$, nên tăng chữ số hàng đơn vị lên $8$. Số cần tìm là ${{10^(k-1)+8}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(50, 499)
+Số ${{2*k}}$ là
+\choice{\True hợp số}
+{số nguyên tố \sai{${{2*k}}$ chia hết cho $2$, nên ngoài $1$ và chính nó còn có ước $2$.}}
+{không là số nguyên tố, cũng không là hợp số \sai{Chỉ có $0$ và $1$ như vậy.}}
+{chưa đủ dữ kiện để kết luận \sai{Chỉ cần thấy một ước khác $1$ và khác chính nó là kết luận được.}}
+\loigiai{${{2*k}}$ là số chẵn lớn hơn $2$, có ước $2$ khác $1$ và khác chính nó, nên là hợp số.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ e = chon(0, 3, 6)
+%@ f = chon(0, 3, 6)
+%@ g = chon(0, 3, 6)
+%@ h = chon(0, 3, 6)
+%@ dieukien: e + f + g + h > 0
+%@ a = 9*ngaunhien(12, 110) + e
+%@ b = 9*ngaunhien(12, 110) + f
+%@ c = 9*ngaunhien(12, 110) + g
+%@ d = 9*ngaunhien(12, 110) + h
+%@ k = (e-3)*(e-6)/18 + (f-3)*(f-6)/18 + (g-3)*(g-6)/18 + (h-3)*(h-6)/18
+Trong bốn số ${{a}}$; ${{b}}$; ${{c}}$ và ${{d}}$, có bao nhiêu số chia hết cho $9$?
+\shortans{{{k}}}
+\saithuong{4}{Cả bốn số đều có tổng các chữ số chia hết cho $3$, nhưng chưa chắc chia hết cho $9$.}
+\loigiai{Tính tổng các chữ số của từng số. Số nào có tổng các chữ số chia hết cho $9$ thì chia hết cho $9$. Có ${{k}}$ số như vậy.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = chon(3, 5, 7)
+%@ q = chon(11, 13, 17, 19, 23)
+Tìm ước lớn nhất khác ${{p*q}}$ của số ${{p*q}}$.
+\shortans{{{q}}}
+\saithuong{{{p}}}{Đó là ước nhỏ nhất khác $1$. Đề hỏi ước lớn nhất khác ${{p*q}}$.}
+\loigiai{${{p*q}}={{p}}\cdot{{q}}$ với ${{p}}$, ${{q}}$ là số nguyên tố. Các ước của ${{p*q}}$ là $1$, ${{p}}$, ${{q}}$, ${{p*q}}$. Ước lớn nhất khác ${{p*q}}$ là ${{q}}$.}
+\end{exfb}
+
+\begin{exmatch}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$\text{ƯCLN}(12,\,18)$}{$6$}
+\pair{$\text{BCNN}(12,\,18)$}{$36$}
+\pair{$\text{ƯCLN}(12,\,25)$}{$1$}
+\pair{$\text{BCNN}(4,\,12)$}{$12$}
+\loigiai{$12=2^2\cdot 3$, $18=2\cdot 3^2$ nên $\text{ƯCLN}(12,\,18)=2\cdot 3=6$ và $\text{BCNN}(12,\,18)=2^2\cdot 3^2=36$. $12$ và $25=5^2$ không có thừa số nguyên tố chung nên ƯCLN bằng $1$. $12\,\vdots\,4$ nên $\text{BCNN}(4,\,12)=12$.}
+\end{exmatch}
+
+\begin{ex}
+%@ g = chon(12, 18, 30)
+Cho $a$, $b$ là các số tự nhiên khác $0$ và $\text{ƯCLN}(a,\,b)={{g}}$. Số nào sau đây chắc chắn là ước chung của $a$ và $b$?
+\choice{\True ${{g/3}}$}
+{${{2*g}}$ \sai{${{2*g}}$ lớn hơn ƯCLN, mà ước chung không lớn hơn ƯCLN.}}
+{${{g+6}}$ \sai{Ước chung của $a$ và $b$ phải là ước của ${{g}}$, mà ${{g}}$ không chia hết cho ${{g+6}}$.}}
+{${{g-1}}$ \sai{Ước chung của $a$ và $b$ phải là ước của ${{g}}$, mà ${{g}}$ không chia hết cho ${{g-1}}$.}}
+\loigiai{Tập hợp các ước chung của $a$ và $b$ bằng tập hợp các ước của $\text{ƯCLN}(a,\,b)={{g}}$. Trong các số đã cho chỉ có ${{g/3}}$ là ước của ${{g}}$.}
+\end{ex}
+
+\begin{extf}
+Cho $a$, $b$ là các số tự nhiên khác $0$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\text{BCNN}(a,\,b)$ chia hết cho cả $a$ và $b$.}
+{\True $\text{ƯCLN}(a,\,b)$ là ước của $\text{BCNN}(a,\,b)$.}
+{Nếu $\text{ƯCLN}(a,\,b)=1$ thì $a$ và $b$ đều là số nguyên tố. \sai{Chẳng hạn $\text{ƯCLN}(8,\,9)=1$ nhưng $8$ và $9$ đều là hợp số.}}
+{$\text{ƯCLN}(a,\,b)$ luôn nhỏ hơn $\text{BCNN}(a,\,b)$. \sai{Khi $a=b$ thì hai số này bằng nhau, chẳng hạn $\text{ƯCLN}(5,\,5)=\text{BCNN}(5,\,5)=5$.}}
+\loigiai{BCNN là một bội chung nên chia hết cho $a$ và $b$. ƯCLN là ước của $a$, mà $a$ là ước của BCNN, nên ƯCLN là ước của BCNN. Hai số nguyên tố cùng nhau chưa chắc là số nguyên tố. ƯCLN có thể bằng BCNN khi $a=b$.}
+\end{extf}
+
+\begin{ex}
+%@ a = chon(4, 6, 8, 9, 10)
+%@ b = chon(6, 9, 10, 12, 14, 15)
+%@ L = bcnn(a, b)
+%@ dieukien: a < b && b % a != 0 && ucln(a, b) > 1 && L % (a + b) != 0 && 2*L != a*b
+Một số tự nhiên chia hết cho cả ${{a}}$ và ${{b}}$ thì chắc chắn chia hết cho số nào sau đây?
+\choice{\True ${{L}}$}
+{${{a*b}}$ \sai{Chưa chắc. Số ${{L}}$ chia hết cho cả ${{a}}$ và ${{b}}$ nhưng không chia hết cho ${{a*b}}$.}}
+{${{a+b}}$ \sai{Chưa chắc. Số ${{L}}$ chia hết cho cả ${{a}}$ và ${{b}}$ nhưng không chia hết cho ${{a+b}}$.}}
+{${{2*L}}$ \sai{Chưa chắc. Số ${{L}}$ chia hết cho cả ${{a}}$ và ${{b}}$ nhưng không chia hết cho ${{2*L}}$.}}
+\loigiai{Số đó là bội chung của ${{a}}$ và ${{b}}$, nên là bội của $\text{BCNN}({{a}},\,{{b}})={{L}}$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ a = chon(12, 16, 18, 20)
+%@ b = chon(24, 30, 36, 45)
+%@ dieukien: b % a != 0 && ucln(a, b) > 1
+%@ L = bcnn(a, b)
+Hai bánh răng ăn khớp với nhau. Bánh thứ nhất có ${{a}}$ răng, bánh thứ hai có ${{b}}$ răng. Lúc đầu có một cặp răng đang khớp nhau. Bánh thứ nhất phải quay ít nhất bao nhiêu vòng thì cặp răng đó lại khớp nhau?
+\shortans{{{L/a}}}
+\saithuong{{{L}}}{Đó là số răng mỗi bánh đã quay qua. Mỗi vòng, bánh thứ nhất quay qua ${{a}}$ răng.}
+\saithuong{{{L/b}}}{Đó là số vòng của bánh thứ hai.}
+\loigiai{Hai bánh quay qua cùng một số răng. Cặp răng ban đầu khớp lại khi số răng đó là bội chung nhỏ nhất khác $0$ của ${{a}}$ và ${{b}}$, tức $\text{BCNN}({{a}},\,{{b}})={{L}}$. Bánh thứ nhất quay ${{L}}:{{a}}={{L/a}}$ vòng.}
+\end{exfb}
+
+\begin{exsx}
+Số học sinh của một trường khi xếp hàng $12$, hàng $15$ hay hàng $18$ đều thừa $5$ em. Biết số học sinh từ $300$ đến $400$. Tìm số học sinh. Sắp xếp các bước thành lời giải đúng.
+\buoc{Gọi số học sinh là $x$ thì $x-5$ chia hết cho cả $12$, $15$ và $18$.}
+\buoc{$\text{BCNN}(12,\,15,\,18)=2^2\cdot 3^2\cdot 5=180$.}
+\buoc{$x-5\in\text{BC}(12,\,15,\,18)=\{0;\,180;\,360;\,540;\,\ldots\}$.}
+\buoc{$295\le x-5\le 395$ nên $x-5=360$.}
+\buoc{Vậy $x=365$.}
+\nhieu{Gọi số học sinh là $x$ thì $x+5$ chia hết cho cả $12$, $15$ và $18$.}{Thừa $5$ em thì bớt $5$ em mới xếp vừa đủ, nên xét $x-5$.}
+\nhieu{$\text{BCNN}(12,\,15,\,18)=12\cdot 15\cdot 18=3\,240$.}{Tích ba số chỉ là một bội chung, chưa phải bội chung nhỏ nhất.}
+\loigiai{$12=2^2\cdot 3$, $15=3\cdot 5$, $18=2\cdot 3^2$ nên BCNN là $180$. Trong các bội chung, chỉ $360$ nằm trong khoảng từ $295$ đến $395$, nên số học sinh là $365$.}
+\end{exsx}
+
+\begin{ex}
+%@ m = chon(3, 5, 7)
+Bạn An nói: "Với các số tự nhiên $a$, $b$, nếu $(a+b)\,\vdots\,{{m}}$ thì cả $a$ và $b$ đều chia hết cho ${{m}}$." Cặp số nào sau đây cho thấy An nói sai?
+\choice{\True $a=1$, $b={{m-1}}$}
+{$a={{m}}$, $b={{2*m}}$ \sai{Cả hai số đều chia hết cho ${{m}}$, đúng như lời An, nên chưa chỉ ra An sai.}}
+{$a=1$, $b=1$ \sai{$1+1=2$ không chia hết cho ${{m}}$, nên cặp này không dùng để kiểm tra lời An.}}
+{$a={{m}}$, $b=1$ \sai{$a+b={{m+1}}$ không chia hết cho ${{m}}$, nên cặp này không dùng để kiểm tra lời An.}}
+\loigiai{Với $a=1$, $b={{m-1}}$ thì $a+b={{m}}$ chia hết cho ${{m}}$, nhưng $1$ không chia hết cho ${{m}}$. Vậy lời An sai.}
+\end{ex}
+
+\begin{extf}
+%@ x = ngaunhien(2, 4)
+Cho $n=2^{ {{x}} }\cdot 3\cdot 5$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $n\,\vdots\,30$}
+{$n\,\vdots\,2^{ {{x+1}} }$ \sai{$n={{2^x*15}}$, chia cho $2^{ {{x+1}} }={{2^(x+1)}}$ không hết vì thừa số $2$ chỉ có số mũ ${{x}}$.}}
+{\True $n$ có đúng ba ước nguyên tố.}
+{$n\,\vdots\,9$ \sai{Thừa số $3$ chỉ có số mũ $1$, nên $n$ không chia hết cho $9=3^2$.}}
+\loigiai{$n=2^{ {{x}} }\cdot 3\cdot 5={{2^x*15}}$. Ta có $n=30\cdot 2^{ {{x-1}} }$ nên chia hết cho $30$. Các ước nguyên tố của $n$ là $2$, $3$, $5$.}
+\end{extf}
+
+\begin{ex}
+%@ p = chon(3, 5, 7, 11, 13)
+Tìm số tự nhiên $n$ để $n\cdot{{p}}$ là số nguyên tố.
+\choice{\True $n=1$}
+{$n=0$ \sai{$0\cdot{{p}}=0$ không là số nguyên tố.}}
+{$n={{p}}$ \sai{${{p}}\cdot{{p}}={{p*p}}$ có ước ${{p}}$ khác $1$ và khác chính nó, nên là hợp số.}}
+{$n=2$ \sai{$2\cdot{{p}}={{2*p}}$ chia hết cho $2$, nên là hợp số.}}
+\loigiai{Nếu $n\ge 2$ thì $n\cdot{{p}}$ có ước ${{p}}$ khác $1$ và khác $n\cdot{{p}}$, nên là hợp số. Nếu $n=0$ thì tích bằng $0$. Chỉ $n=1$ cho $1\cdot{{p}}={{p}}$ là số nguyên tố.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Tìm số tự nhiên $a$ nhỏ nhất sao cho $\text{BCNN}(a,\,12)=36$.
+\goiy{$36=2^2\cdot 3^2$ và $12=2^2\cdot 3$. Thừa số $3^2$ của BCNN phải đến từ đâu?}
+\choice{\True $a=9$}
+{$a=3$ \sai{$\text{BCNN}(3,\,12)=12$, không phải $36$.}}
+{$a=36$ \sai{$\text{BCNN}(36,\,12)=36$ đúng, nhưng còn số nhỏ hơn thỏa mãn.}}
+{$a=18$ \sai{$\text{BCNN}(18,\,12)=36$ đúng, nhưng còn số nhỏ hơn thỏa mãn.}}
+\loigiai{$36$ là bội của $a$ nên $a$ là ước của $36=2^2\cdot 3^2$. Vì $12$ chỉ có thừa số $3$ với số mũ $1$, thừa số $3^2$ phải có trong $a$. Các ước của $36$ chia hết cho $9$ là $9$, $18$, $36$. Nhỏ nhất là $a=9$, thử lại $\text{BCNN}(9,\,12)=36$.}
+\end{ex}
+
+\begin{exfb}
+Tìm số nguyên tố $p$ sao cho $p+2$ và $p+4$ cũng là số nguyên tố.
+\goiy{Xét số dư khi chia $p$ cho $3$.}
+\shortans{3}
+\saithuong{5}{$5+4=9$ là hợp số.}
+\saithuong{2}{$2+2=4$ là hợp số.}
+\loigiai{$p=3$ cho ba số $3$, $5$, $7$ đều là số nguyên tố. Nếu $p\ne 3$ thì $p$ không chia hết cho $3$. Khi $p$ chia $3$ dư $1$ thì $p+2$ chia hết cho $3$ và lớn hơn $3$, là hợp số. Khi $p$ chia $3$ dư $2$ thì $p+4$ chia hết cho $3$ và lớn hơn $3$, là hợp số. Vậy $p=3$.}
+\end{exfb}
+
+\begin{exfb}
+%@ g = ngaunhien(8, 20)
+%@ m = ngaunhien(3, 9)
+%@ n = ngaunhien(3, 9)
+%@ r = ngaunhien(1, 5)
+%@ s = ngaunhien(1, 5)
+%@ dieukien: m < n && ucln(m, n) == 1 && r != s && ucln(g*m + r, g*n + s) != g
+Chia ${{g*m+r}}$ và ${{g*n+s}}$ cho cùng một số tự nhiên $d$ thì được số dư lần lượt là ${{r}}$ và ${{s}}$. Tìm $d$ lớn nhất.
+\goiy{Bớt số dư đi thì được hai số chia hết cho $d$.}
+\shortans{{{g}}}
+\saithuong{{{ucln(g*m + r, g*n + s)}}}{Phải bớt số dư trước, rồi mới tìm ƯCLN.}
+\loigiai{${{g*m+r}}-{{r}}={{g*m}}$ và ${{g*n+s}}-{{s}}={{g*n}}$ đều chia hết cho $d$, nên $d$ là ước chung của ${{g*m}}$ và ${{g*n}}$. Lớn nhất thì $d=\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Kiểm tra lại, ${{g}}$ lớn hơn ${{r}}$ và ${{s}}$ nên số dư đúng là ${{r}}$ và ${{s}}$.}
+\end{exfb}

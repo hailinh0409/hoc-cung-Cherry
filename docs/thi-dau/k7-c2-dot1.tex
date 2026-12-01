@@ -1,0 +1,222 @@
+%%% slug: lop7-c2-kho-thi-dau-chuong-2-so-thuc-dot-1
+%%% grade: 7
+%%% phan: thi-dau
+%%% chuong: k7-c2
+%%% sort: 201
+%%% nguon: Claude – cố vấn Toán (chờ thầy duyệt)
+\chude{Kho Thi đấu · Chương 2. Số thực · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(2, 8)
+%@ dieukien: a != 3
+Biết $0{,}(1)=\dfrac{1}{9}$. Số $0{,}({{a}})$ viết dưới dạng phân số tối giản là
+\choice{\True ${{ps(a, 9)}}$}
+{$\dfrac{ {{a}} }{10}$ \sai{$\dfrac{ {{a}} }{10}=0{,}{{a}}$ là số thập phân hữu hạn, còn $0{,}({{a}})$ có chữ số ${{a}}$ lặp lại mãi.}}
+{$\dfrac{ {{a}} }{99}$ \sai{$\dfrac{ {{a}} }{99}=0{,}(0{{a}})$, chu kì có hai chữ số.}}
+{${{ps(1, a)}}$ \sai{$0{,}({{a}})={{a}}\cdot 0{,}(1)$, tức là nhân với ${{a}}$, không phải lấy $1$ chia cho ${{a}}$.}}
+\loigiai{$0{,}({{a}})={{a}}\cdot 0{,}(1)={{a}}\cdot\dfrac{1}{9}={{ps(a, 9)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b && ucln(a, b) == 1
+Tính $\sqrt{{{ps(a*a, b*b)}}}$ (viết dạng a/b).
+\shortans{{{ps(a, b)}}}
+\saithuong{{{ps(-a, b)}}}{Căn bậc hai số học là số không âm.}
+\saithuong{{{ps(a, b*b)}}}{Phải lấy căn cả tử và mẫu.}
+\loigiai{${{ps(a, b)}}\ge 0$ và $\left({{ps(a, b)}}\right)^2={{ps(a*a, b*b)}}$, nên $\sqrt{{{ps(a*a, b*b)}}}={{ps(a, b)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 3, 5, 6, 7, 8, 10, 11)
+Số đối của $-\sqrt{{{a}}}$ là
+\choice{\True $\sqrt{{{a}}}$}
+{$-\sqrt{{{a}}}$ \sai{Đó là chính số đã cho.}}
+{${{a}}$ \sai{Số đối chỉ đổi dấu, không bỏ dấu căn.}}
+{$\sqrt{-{{a}}}$ \sai{Số âm không có căn bậc hai số học. Số đối của $-x$ là $x$.}}
+\loigiai{Số đối của $-x$ là $x$, nên số đối của $-\sqrt{{{a}}}$ là $\sqrt{{{a}}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(3, 5, 6, 7, 10, 11, 13)
+Giá trị của $\left(\sqrt{{{a}}}\right)^2$ là
+\choice{\True ${{a}}$}
+{${{a*a}}$ \sai{$\sqrt{ {{a}} }$ là số không âm mà bình phương bằng ${{a}}$, không phải ${{a}}^2$.}}
+{${{2*a}}$ \sai{Bình phương là nhân một số với chính nó, không phải nhân với $2$.}}
+{$\sqrt{{{a}}}$ \sai{Bình phương của $\sqrt{ {{a}} }$ là $\sqrt{ {{a}} }\cdot\sqrt{ {{a}} }$, khác $\sqrt{ {{a}} }$.}}
+\loigiai{Theo định nghĩa, $\sqrt{{{a}}}$ là số không âm có bình phương bằng ${{a}}$. Vậy $\left(\sqrt{{{a}}}\right)^2={{a}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau về số thập phân vô hạn tuần hoàn đúng hay sai?
+\choiceTF{\True $0{,}(5)=0{,}555\ldots$}
+{$0{,}(5)=\dfrac{1}{2}$ \sai{$\dfrac{1}{2}=0{,}5$ là số thập phân hữu hạn, còn $0{,}(5)=0{,}555\ldots>0{,}5$.}}
+{$1{,}2(3)$ có chu kì là $23$ \sai{Chỉ chữ số $3$ lặp lại, $1{,}2(3)=1{,}2333\ldots$, chu kì là $3$.}}
+{\True $2{,}(15)=2{,}151515\ldots$}
+\loigiai{Dấu ngoặc bao quanh chu kì, tức là nhóm chữ số lặp lại mãi. $0{,}(5)=0{,}555\ldots\ne 0{,}5$. $1{,}2(3)=1{,}2333\ldots$ có chu kì $3$. $2{,}(15)=2{,}1515\ldots$}
+\end{extf}
+
+\begin{ex}
+Khẳng định nào sau đây đúng?
+\choice{\True $\mathbb{Q}\subset\mathbb{R}$}
+{$\mathbb{R}\subset\mathbb{Q}$ \sai{$\sqrt{2}\in\mathbb{R}$ nhưng $\sqrt{2}\notin\mathbb{Q}$.}}
+{$\mathbb{I}\subset\mathbb{Q}$ \sai{Số vô tỉ không phải là số hữu tỉ.}}
+{$\mathbb{Z}\subset\mathbb{N}$ \sai{$-1\in\mathbb{Z}$ nhưng $-1\notin\mathbb{N}$.}}
+\loigiai{Số thực gồm số hữu tỉ và số vô tỉ, nên mọi số hữu tỉ đều là số thực, $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: b > a + 1
+Tính $|{{a}}{,}5-{{b}}|$.
+\shortans{{{b-a-0.5}}}
+\saithuong{{{a+0.5-b}}}{Giá trị tuyệt đối của một số không bao giờ âm.}
+\saithuong{{{a+0.5+b}}}{Phải tính hiệu trong dấu giá trị tuyệt đối trước, không đổi phép trừ thành phép cộng.}
+\loigiai{${{a}}{,}5-{{b}}={{a+0.5-b}}<0$, nên $|{{a}}{,}5-{{b}}|={{b-a-0.5}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(2, 7)
+%@ n = chon(2, 3, 5, 6, 7)
+%@ dieukien: a < b && ucln(a, b) == 1
+Số nào sau đây là số hữu tỉ?
+\choice{\True $\sqrt{{{ps(a*a, b*b)}}}$}
+{$\sqrt{{{n}}}$ \sai{${{n}}$ không là bình phương của số tự nhiên nào, nên $\sqrt{ {{n}} }$ là số vô tỉ.}}
+{$\pi$ \sai{$\pi=3{,}14159\ldots$ là số thập phân vô hạn không tuần hoàn, là số vô tỉ.}}
+{$1{,}010010001\ldots$ (sau mỗi chữ số $1$ thêm một chữ số $0$) \sai{Không có nhóm chữ số nào lặp lại mãi, nên đây là số vô tỉ.}}
+\loigiai{$\sqrt{{{ps(a*a, b*b)}}}={{ps(a, b)}}$ là số hữu tỉ. Các số còn lại là số thập phân vô hạn không tuần hoàn, là số vô tỉ.}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$\sqrt{0{,}09}$}{$0{,}3$}
+\pair{$\sqrt{3^2+4^2}$}{$5$}
+\pair{$\sqrt{3^2}+\sqrt{4^2}$}{$7$}
+\pair{$\sqrt{100}-\sqrt{36}$}{$4$}
+\loigiai{$0{,}3^2=0{,}09$ nên $\sqrt{0{,}09}=0{,}3$. $\sqrt{3^2+4^2}=\sqrt{25}=5$. $\sqrt{3^2}+\sqrt{4^2}=3+4=7$. $\sqrt{100}-\sqrt{36}=10-6=4$.}
+\end{exmatch}
+
+\begin{extf}
+Mỗi khẳng định sau về giá trị tuyệt đối đúng hay sai?
+\choiceTF{\True Với mọi số thực $x$, $|x|\ge 0$.}
+{Với mọi số thực $x$, $|x|=x$. \sai{Với $x=-3$ thì $|x|=3\ne x$.}}
+{\True Với mọi số thực $x$, $|-x|=|x|$.}
+{Với mọi số thực $x$, $y$, nếu $|x|=|y|$ thì $x=y$. \sai{$|2|=|-2|$ nhưng $2\ne -2$.}}
+\loigiai{$|x|$ là khoảng cách từ điểm $x$ đến điểm $0$ nên không âm. Hai số đối nhau cách đều điểm $0$, nên $|-x|=|x|$. Nhưng $|x|=x$ chỉ đúng khi $x\ge 0$, và $|x|=|y|$ thì $x=y$ hoặc $x=-y$.}
+\end{extf}
+
+\begin{ex}
+%@ a = chon(2, 3, 5, 6, 7, 10, 11, 13)
+Tìm tất cả các số thực $x$ thỏa mãn $x^2={{a}}$.
+\choice{\True $x=\sqrt{{{a}}}$ hoặc $x=-\sqrt{{{a}}}$}
+{$x=\sqrt{{{a}}}$ \sai{$\left(-\sqrt{ {{a}} }\right)^2$ cũng bằng ${{a}}$, nên còn $x=-\sqrt{ {{a}} }$.}}
+{$x={{a/2}}$ \sai{$x^2$ là $x\cdot x$, không phải $2\cdot x$.}}
+{Không có số thực nào \sai{${{a}}$ không là bình phương của số hữu tỉ, nhưng là bình phương của số vô tỉ $\sqrt{ {{a}} }$.}}
+\loigiai{Ta có $\left(\sqrt{{{a}}}\right)^2=\left(-\sqrt{{{a}}}\right)^2={{a}}$, nên $x=\sqrt{{{a}}}$ và $x=-\sqrt{{{a}}}$ đều thỏa mãn. Không còn số nào khác, vì số không âm có bình phương bằng ${{a}}$ chỉ có thể là $\sqrt{{{a}}}$; còn nếu $x<0$ thỏa mãn thì $-x>0$ cũng có bình phương bằng ${{a}}$, nên $-x=\sqrt{{{a}}}$, tức là $x=-\sqrt{{{a}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(0, 9)
+%@ b = ngaunhien(1, 9)
+Cho $x=-{{a}}{,}{{b}}$. Tính $|x|-x$.
+\shortans{{{2*(10*a+b)/10}}}
+\saithuong{0}{$x$ âm nên $|x|=-x$, khác $x$. Do đó $|x|-x=-x-x$.}
+\loigiai{$x<0$ nên $|x|={{a}}{,}{{b}}$. Vậy $|x|-x={{a}}{,}{{b}}-(-{{a}}{,}{{b}})={{2*(10*a+b)/10}}$.}
+\end{exfb}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+Tìm $x$, biết $2x^2-1=13$. Sắp xếp các bước thành lời giải đúng.
+\buoc{$2x^2=13+1$}
+\buoc{$2x^2=14$}
+\buoc{$x^2=7$}
+\buoc{$x=\sqrt{7}$ hoặc $x=-\sqrt{7}$}
+\nhieu{$2x^2=13-1$}{Chuyển $-1$ sang vế phải thì phải đổi dấu thành $+1$.}
+\nhieu{$x=\dfrac{7}{2}$}{$x^2=7$ nghĩa là $x\cdot x=7$, không phải $2\cdot x=7$.}
+\nhieu{$x=\sqrt{7}$}{Còn $x=-\sqrt{7}$, vì $\left(-\sqrt{7}\right)^2=7$.}
+\loigiai{$2x^2=14$ nên $x^2=7$. Có hai số có bình phương bằng $7$ là $\sqrt{7}$ và $-\sqrt{7}$.}
+\end{exsx}
+
+\begin{exfb}
+%@ k = ngaunhien(11, 99)
+Số tự nhiên lớn nhất mà khi làm tròn đến hàng chục được ${{10*k}}$ là số nào?
+\shortans{{{10*k+4}}}
+\saithuong{{{10*k+5}}}{Số ${{10*k+5}}$ có chữ số hàng đơn vị là $5$ nên làm tròn đến hàng chục được ${{10*k+10}}$.}
+\saithuong{{{10*k+9}}}{Số ${{10*k+9}}$ làm tròn đến hàng chục được ${{10*k+10}}$.}
+\loigiai{Các số ${{10*k}}, {{10*k+1}}, \ldots, {{10*k+4}}$ có chữ số hàng đơn vị nhỏ hơn $5$ nên làm tròn được ${{10*k}}$. Từ ${{10*k+5}}$ trở đi làm tròn được ${{10*k+10}}$. Số lớn nhất là ${{10*k+4}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(2, 6)
+%@ n = ngaunhien(2, 6)
+So sánh $A=\sqrt{{{m*m}}}+\sqrt{{{n*n}}}$ và $B=\sqrt{{{m*m+n*n}}}$.
+\choice{\True $A>B$}
+{$A=B$ \sai{Căn của một tổng không bằng tổng các căn. Thử tính $A^2$ hay so ${{m+n}}$ với $\sqrt{ {{m*m+n*n}} }$.}}
+{$A<B$ \sai{$A={{m+n}}=\sqrt{ {{(m+n)*(m+n)}} }$, mà ${{(m+n)*(m+n)}}>{{m*m+n*n}}$.}}
+{Không so sánh được \sai{Hai số thực bất kì luôn so sánh được. Viết $A$ dưới dạng căn bậc hai rồi so sánh.}}
+\loigiai{$A={{m}}+{{n}}={{m+n}}=\sqrt{{{(m+n)*(m+n)}}}$. Vì ${{(m+n)*(m+n)}}>{{m*m+n*n}}$ nên $\sqrt{{{(m+n)*(m+n)}}}>\sqrt{{{m*m+n*n}}}$, tức là $A>B$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau về số vô tỉ đúng hay sai?
+\choiceTF{Tổng của hai số vô tỉ luôn là số vô tỉ. \sai{$\sqrt{2}$ và $-\sqrt{2}$ đều là số vô tỉ nhưng tổng bằng $0$.}}
+{\True Số đối của một số vô tỉ là số vô tỉ.}
+{\True Có số vô tỉ mà bình phương của nó là số hữu tỉ.}
+{Căn bậc hai số học của mọi số tự nhiên đều là số vô tỉ. \sai{$\sqrt{4}=2$ là số hữu tỉ.}}
+\loigiai{$\sqrt{2}+\left(-\sqrt{2}\right)=0\in\mathbb{Q}$. Nếu số đối $-x$ của $x$ là số hữu tỉ thì $x=-(-x)$ cũng là số hữu tỉ; vậy số đối của số vô tỉ là số vô tỉ. $\left(\sqrt{2}\right)^2=2\in\mathbb{Q}$. $\sqrt{4}=2\in\mathbb{Q}$.}
+\end{extf}
+
+\begin{ex}
+Sắp xếp các số $0{,}3$; $0{,}(3)$; $0{,}3(4)$; $0{,}34$ theo thứ tự tăng dần.
+\choice{\True $0{,}3$; $0{,}(3)$; $0{,}34$; $0{,}3(4)$}
+{$0{,}3$; $0{,}(3)$; $0{,}3(4)$; $0{,}34$ \sai{$0{,}3(4)=0{,}3444\ldots$ lớn hơn $0{,}34=0{,}3400$.}}
+{$0{,}(3)$; $0{,}3$; $0{,}34$; $0{,}3(4)$ \sai{$0{,}(3)=0{,}333\ldots$ lớn hơn $0{,}3$.}}
+{$0{,}3$; $0{,}34$; $0{,}(3)$; $0{,}3(4)$ \sai{$0{,}(3)=0{,}3333\ldots$ nhỏ hơn $0{,}3400$.}}
+\loigiai{Viết đủ bốn chữ số sau dấu phẩy để so sánh, ta được $0{,}3000$; $0{,}3333\ldots$; $0{,}3400$; $0{,}3444\ldots$}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 7)
+%@ a = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ dieukien: ucln(a, k) == 1
+Biểu thức $A=|{{k}}x-{{a}}|+{{c}}$ đạt giá trị nhỏ nhất khi $x$ bằng bao nhiêu? (viết dạng a/b)
+\goiy{$|{{k}}x-{{a}}|\ge 0$. Dấu bằng xảy ra khi nào?}
+\shortans{{{ps(a, k)}}}
+\saithuong{{{c}}}{Đó là giá trị nhỏ nhất của $A$. Đề hỏi giá trị của $x$.}
+\saithuong{{{ps(k, a)}}}{${{k}}x={{a}}$ nên $x={{a}}:{{k}}$, không phải ${{k}}:{{a}}$.}
+\loigiai{$|{{k}}x-{{a}}|\ge 0$ nên $A\ge {{c}}$. Dấu bằng xảy ra khi ${{k}}x-{{a}}=0$, tức là $x={{ps(a, k)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(1, 6)
+%@ dieukien: a - b >= 2
+Tìm $x$, biết $\sqrt{x}+{{a}}={{b}}$.
+\goiy{Tính $\sqrt{x}$ trước. $\sqrt{x}$ có thể là số âm không?}
+\choice{\True Không có số $x$ nào thỏa mãn}
+{$x={{(a-b)*(a-b)}}$ \sai{Từ đề, $\sqrt{x}={{b-a}}<0$. Căn bậc hai số học không âm, nên không có $x$.}}
+{$x={{-(a-b)*(a-b)}}$ \sai{Số âm không có căn bậc hai số học. Hơn nữa $\sqrt{x}={{b-a}}$ là số âm, vô lí.}}
+{$x={{b-a}}$ \sai{${{b-a}}$ mới là giá trị tìm được của $\sqrt{x}$, mà $\sqrt{x}$ không thể âm.}}
+\loigiai{$\sqrt{x}={{b}}-{{a}}={{b-a}}<0$. Căn bậc hai số học luôn không âm, nên không có số $x$ nào thỏa mãn.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(2, 9)
+%@ a = ngaunhien(m*m + 1, m*m + 2*m)
+Tìm số nguyên lớn nhất nhỏ hơn $-\sqrt{{{a}}}$.
+\goiy{Kẹp $\sqrt{ {{a}} }$ giữa hai số nguyên liên tiếp trước.}
+\shortans{{{-m-1}}}
+\saithuong{{{-m}}}{${{m}}<\sqrt{ {{a}} }$ nên $-{{m}}>-\sqrt{ {{a}} }$. Số này lớn hơn $-\sqrt{ {{a}} }$.}
+\loigiai{${{m*m}}<{{a}}<{{(m+1)*(m+1)}}$ nên ${{m}}<\sqrt{{{a}}}<{{m+1}}$, suy ra ${{-m-1}}<-\sqrt{{{a}}}<{{-m}}$. Số nguyên lớn nhất nhỏ hơn $-\sqrt{{{a}}}$ là ${{-m-1}}$.}
+\end{exfb}

@@ -1,0 +1,228 @@
+%%% slug: lop8-c2-kho-thi-dau-chuong-2-hang-dang-thuc-dang-nho-va-ung-dung-dot-1
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c2
+%%% sort: 201
+\chude{Kho Thi đấu · Chương 2. Hằng đẳng thức đáng nhớ và ứng dụng · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Hình vuông cạnh $x+y$ được chia thành bốn phần như hình bên. Đẳng thức nào thể hiện diện tích hình vuông bằng tổng diện tích bốn phần?
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (5,5);
+\draw (3,0)--(3,5) (0,3)--(5,3);
+\node at (1.5,1.5) {$x^2$};
+\node at (1.5,4) {$xy$};
+\node at (4,1.5) {$xy$};
+\node at (4,4) {$y^2$};
+\node[below] at (1.5,0) {$x$};
+\node[below] at (4,0) {$y$};
+\node[left] at (0,1.5) {$x$};
+\node[left] at (0,4) {$y$};
+\end{tikzpicture}
+\choice{\True $(x+y)^2=x^2+2xy+y^2$}
+{$(x+y)^2=x^2+y^2$ \sai{Còn hai hình chữ nhật, mỗi hình có diện tích $xy$.}}
+{$(x+y)^2=x^2+xy+y^2$ \sai{Có hai hình chữ nhật diện tích $xy$, không phải một.}}
+{$x^2+y^2=(x+y)^2-xy$ \sai{Phải bớt diện tích cả hai hình chữ nhật, tức là $2xy$.}}
+\loigiai{Hình vuông lớn gồm hình vuông cạnh $x$, hình vuông cạnh $y$ và hai hình chữ nhật kích thước $x$, $y$. Vậy $(x+y)^2=x^2+2xy+y^2$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Đa thức nào KHÔNG viết được dưới dạng bình phương của một tổng hay một hiệu?
+\choice{\True $x^2+{{a}}x+{{a*a}}$}
+{$x^2+{{2*a}}x+{{a*a}}$ \sai{Đa thức này bằng $(x+{{a}})^2$.}}
+{$4x^2+{{4*a}}x+{{a*a}}$ \sai{Đa thức này bằng $(2x+{{a}})^2$, vì $4x^2=(2x)^2$ và ${{4*a}}x=2\cdot 2x\cdot{{a}}$.}}
+{$x^2-{{2*a}}x+{{a*a}}$ \sai{Đa thức này bằng $(x-{{a}})^2$.}}
+\loigiai{Bình phương của $x+{{a}}$ hay $x-{{a}}$ có hạng tử giữa là ${{2*a}}x$ hay $-{{2*a}}x$ (gấp đôi tích). Đa thức $x^2+{{a}}x+{{a*a}}$ có hạng tử giữa ${{a}}x$ nên không có dạng đó.}
+\end{ex}
+
+\begin{extf}
+Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $(x+y)^2-4xy=(x-y)^2$ \sai{$(x+y)^2-4xy=x^2+2xy+y^2-4xy=x^2-2xy+y^2=(x-y)^2$.}}
+{$(-x-y)^3=(x+y)^3$ \sai{$-x-y=-(x+y)$; lập phương giữ dấu, nên $(-x-y)^3=-(x+y)^3$.}}
+{\True $(y-x)(y+x)=y^2-x^2$ \sai{Đây là hiệu hai bình phương với $A=y$, $B=x$.}}
+{$-(x-y)^2=(y-x)^2$ \sai{$(y-x)^2=(x-y)^2$, còn $-(x-y)^2$ là số đối của nó.}}
+\loigiai{$(x+y)^2-4xy=x^2-2xy+y^2=(x-y)^2$; $(-x-y)^3=-(x+y)^3$; $(y-x)(y+x)=y^2-x^2$. $(y-x)^2=(x-y)^2$ nên khác $-(x-y)^2$ khi $x\ne y$.}
+\end{extf}
+
+\begin{exfb}
+%@ d = ngaunhien(2, 5)
+Biết $y-x={{d}}$. Tính $(x-y)^3$.
+\shortans{{{-d*d*d}}}
+\saithuong{{{d*d*d}}}{$x-y$ là số đối của $y-x$, tức $x-y=-{{d}}$. Lập phương của số âm là số âm.}
+\loigiai{$x-y=-(y-x)=-{{d}}$, nên $(x-y)^3=(-{{d}})^3={{-d*d*d}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 5)
+%@ dieukien: a != b
+Bạn An viết $({{a}}x-{{b}})^2={{a*a}}x^2-{{a*b}}x+{{b*b}}$. Nhận xét nào đúng?
+\choice{\True An sai hạng tử giữa, phải là $-{{2*a*b}}x$.}
+{An sai hạng tử cuối, phải là $-{{b*b}}$. \sai{$(-{{b}})^2={{b*b}}$, hạng tử cuối mang dấu cộng là đúng.}}
+{An sai hạng tử đầu, phải là ${{a}}x^2$. \sai{$({{a}}x)^2={{a*a}}x^2$, hạng tử đầu đúng.}}
+{An viết đúng. \sai{Hạng tử giữa của $(A-B)^2$ là $-2AB=-2\cdot{{a}}x\cdot{{b}}$.}}
+\loigiai{$({{a}}x-{{b}})^2=({{a}}x)^2-2\cdot{{a}}x\cdot{{b}}+{{b}}^2={{a*a}}x^2-{{2*a*b}}x+{{b*b}}$. An quên hệ số $2$ ở hạng tử giữa.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+Đa thức nào có nhân tử $x-{{a}}$?
+\choice{\True $x^2-{{a*a}}$}
+{$x^2+{{a*a}}$ \sai{Nếu đa thức có nhân tử $x-{{a}}$ thì nó bằng $0$ tại $x={{a}}$. Tại $x={{a}}$, $x^2+{{a*a}}={{2*a*a}}\ne 0$.}}
+{$x^2+{{2*a}}x+{{a*a}}$ \sai{Đa thức này bằng $(x+{{a}})^2$, nhân tử là $x+{{a}}$.}}
+{$x^3+{{a*a*a}}$ \sai{Đa thức này bằng $(x+{{a}})(x^2-{{a}}x+{{a*a}})$, không có nhân tử $x-{{a}}$.}}
+\loigiai{$x^2-{{a*a}}=(x-{{a}})(x+{{a}})$ có nhân tử $x-{{a}}$.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exmatch}
+Nối mỗi biểu thức với dạng khai triển hoặc dạng tích bằng nó.
+\pair{$(x-2)^2$}{$x^2-4x+4$}
+\pair{$(x-2)^3$}{$x^3-6x^2+12x-8$}
+\pair{$x^3-8$}{$(x-2)(x^2+2x+4)$}
+\pair{$(x-2)(x+2)$}{$x^2-4$}
+\loigiai{Bình phương một hiệu, lập phương một hiệu, hiệu hai lập phương và hiệu hai bình phương với $A=x$, $B=2$.}
+\end{exmatch}
+
+\begin{ex}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+%@ dieukien: a != b
+Đơn thức nào điền vào chỗ trống trong $\,{{a*a}}x^2+\ldots+{{b*b}}y^2$ để được bình phương của một tổng?
+\choice{\True ${{2*a*b}}xy$}
+{${{a*b}}xy$ \sai{$(A+B)^2=A^2+2AB+B^2$. Hạng tử giữa gấp đôi tích $AB$.}}
+{$-{{2*a*b}}xy$ \sai{Khi đó được bình phương của một hiệu, $({{a}}x-{{b}}y)^2$.}}
+{${{a*a*b*b}}xy$ \sai{Hạng tử giữa là $2\cdot{{a}}x\cdot{{b}}y$, không nhân hai hệ số ${{a*a}}$ và ${{b*b}}$.}}
+\loigiai{${{a*a}}x^2=({{a}}x)^2$, ${{b*b}}y^2=({{b}}y)^2$. Hạng tử còn thiếu là $2\cdot{{a}}x\cdot{{b}}y={{2*a*b}}xy$, và ta được $({{a}}x+{{b}}y)^2$.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(31, 99)
+%@ k = ngaunhien(2, 9)
+Tính nhanh ${{n}}^2-{{n-k}}\cdot{{n+k}}$.
+\shortans{{{k*k}}}
+\saithuong{0}{${{n-k}}\cdot{{n+k}}=({{n}}-{{k}})({{n}}+{{k}})={{n}}^2-{{k}}^2$, không bằng ${{n}}^2$.}
+\loigiai{${{n-k}}\cdot{{n+k}}={{n}}^2-{{k}}^2$, nên biểu thức bằng ${{n}}^2-({{n}}^2-{{k}}^2)={{k}}^2={{k*k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 3)
+Biểu thức $(x+{{a}})^3-(x-{{a}})^3$ bằng
+\choice{\True ${{6*a}}x^2+{{2*a*a*a}}$}
+{${{2*a*a*a}}$ \sai{$(x-{{a}})^3$ không bằng $x^3-{{a*a*a}}$, còn các hạng tử chứa $x^2$ và $x$.}}
+{${{6*a}}x^2$ \sai{$-(-{{a*a*a}})=+{{a*a*a}}$, nên còn ${{2*a*a*a}}$.}}
+{${{6*a*a}}x+{{2*a*a*a}}$ \sai{Các hạng tử chứa $x$ triệt tiêu nhau. Các hạng tử chứa $x^2$ thì cộng lại.}}
+\loigiai{$(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$ và $(x-{{a}})^3=x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$. Hiệu là ${{6*a}}x^2+{{2*a*a*a}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 9)
+Cho $P=-{{a}}x^2+{{a*b}}x$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $P=-{{a}}x(x-{{b}})$ \sai{Đặt $-{{a}}x$ ra ngoài thì các hạng tử trong ngoặc đổi dấu.}}
+{\True $P={{a}}x({{b}}-x)$ \sai{${{a}}x\cdot{{b}}-{{a}}x\cdot x={{a*b}}x-{{a}}x^2=P$.}}
+{$P=-{{a}}x(x+{{b}})$ \sai{$-{{a}}x\cdot{{b}}=-{{a*b}}x$, sai dấu.}}
+{$P={{a}}x(x-{{b}})$ \sai{Khai triển được ${{a}}x^2-{{a*b}}x$, là đối của $P$.}}
+\loigiai{$P=-{{a}}x\cdot x+(-{{a}}x)\cdot(-{{b}})=-{{a}}x(x-{{b}})$. Đổi dấu cả nhân tử và ngoặc thì $P={{a}}x({{b}}-x)$.}
+\end{extf}
+
+\begin{ex}
+Với mọi $x$, $y$, biểu thức $(x+y)^2-(x-y)^2$ bằng
+\choice{\True $4xy$}
+{$2y^2$ \sai{$(x+y)^2\ne x^2+y^2$ và $(x-y)^2\ne x^2-y^2$. Khai triển đúng từng bình phương.}}
+{$0$ \sai{Hai bình phương chỉ khác nhau ở dấu hạng tử $2xy$, nên hiệu khác $0$.}}
+{$2xy$ \sai{$2xy-(-2xy)=4xy$.}}
+\loigiai{$(x+y)^2-(x-y)^2=x^2+2xy+y^2-x^2+2xy-y^2=4xy$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(1, 4)
+%@ x0 = ngaunhien(-5, 5)
+%@ dieukien: x0 != 0
+Tìm $x$, biết $(x-{{a}})^2-(x+{{b}})(x-{{b}})={{-2*a*x0+a*a+b*b}}$. Sắp xếp các bước thành lời giải đúng.
+\buoc{$x^2-{{2*a}}x+{{a*a}}-(x^2-{{b*b}})={{-2*a*x0+a*a+b*b}}$}
+\buoc{$-{{2*a}}x+{{a*a+b*b}}={{-2*a*x0+a*a+b*b}}$}
+\buoc{$-{{2*a}}x={{-2*a*x0}}$}
+\buoc{$x={{x0}}$}
+\nhieu{$x^2-{{2*a}}x+{{a*a}}-x^2-{{b*b}}={{-2*a*x0+a*a+b*b}}$}{$-(x^2-{{b*b}})=-x^2+{{b*b}}$, phải đổi dấu cả ${{b*b}}$.}
+\nhieu{$x^2-{{a*a}}-(x^2-{{b*b}})={{-2*a*x0+a*a+b*b}}$}{$(x-{{a}})^2=x^2-{{2*a}}x+{{a*a}}$, không phải $x^2-{{a*a}}$.}
+\loigiai{Vậy $x={{x0}}$.}
+\end{exsx}
+
+\begin{exfb}
+%@ s = ngaunhien(3, 9)
+%@ p = ngaunhien(2, 9)
+%@ dieukien: s*s >= 4*p
+Biết $x+y={{s}}$ và $xy={{p}}$. Tính $x^2+y^2$.
+\shortans{{{s*s-2*p}}}
+\saithuong{{{s*s}}}{$(x+y)^2=x^2+2xy+y^2$, phải bớt đi $2xy$.}
+\saithuong{{{s*s-p}}}{Phải bớt đi $2xy={{2*p}}$, không phải $xy$.}
+\loigiai{$x^2+y^2=(x+y)^2-2xy={{s*s}}-{{2*p}}={{s*s-2*p}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 3)
+Đa thức $x^4-{{a^4}}$ bằng tích nào sau đây?
+\choice{\True $(x-{{a}})(x+{{a}})(x^2+{{a*a}})$}
+{$(x-{{a}})^2(x+{{a}})^2$ \sai{Tích này bằng $(x^2-{{a*a}})^2=x^4-{{2*a*a}}x^2+{{a^4}}$.}}
+{$(x-{{a}})^2(x^2+{{a*a}})$ \sai{$(x-{{a}})^2$ không bằng $x^2-{{a*a}}$. Phải là $(x-{{a}})(x+{{a}})$.}}
+{$(x^2+{{a*a}})^2$ \sai{$(x^2+{{a*a}})^2=x^4+{{2*a*a}}x^2+{{a^4}}$. Đa thức đã cho là hiệu hai bình phương $(x^2)^2-({{a*a}})^2$.}}
+\loigiai{$x^4-{{a^4}}=(x^2)^2-({{a*a}})^2=(x^2-{{a*a}})(x^2+{{a*a}})=(x-{{a}})(x+{{a}})(x^2+{{a*a}})$.}
+\end{ex}
+
+\begin{extf}
+Với mọi số nguyên $n$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $(n+2)^2-(n-2)^2$ chia hết cho $8$ \sai{$(n+2)^2-(n-2)^2=4\cdot 2n=8n$.}}
+{\True $(n+1)^2-(n-1)^2$ chia hết cho $4$ \sai{$(n+1)^2-(n-1)^2=2\cdot 2n=4n$.}}
+{\True $n^2+n$ là số chẵn \sai{$n^2+n=n(n+1)$ là tích hai số nguyên liên tiếp, có một số chẵn.}}
+{$(n+3)^2-(n-3)^2$ chia hết cho $24$ \sai{$(n+3)^2-(n-3)^2=12n$. Với $n=1$ được $12$, không chia hết cho $24$.}}
+\loigiai{Dùng hiệu hai bình phương, $(n+k)^2-(n-k)^2=\big((n+k)-(n-k)\big)\big((n+k)+(n-k)\big)=2k\cdot 2n=4kn$. Với $k=2$ được $8n$, $k=1$ được $4n$, $k=3$ được $12n$. Còn $n^2+n=n(n+1)$ luôn chẵn.}
+\end{extf}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 5)
+Tìm $x$, biết $x^3-3x^2+3x-1={{k^3}}$.
+\shortans{{{k+1}}}
+\saithuong{{{k-1}}}{$x^3-3x^2+3x-1=(x-1)^3$, nên $x-1={{k}}$, tức $x={{k+1}}$.}
+\loigiai{Vế trái bằng $(x-1)^3$. Từ $(x-1)^3={{k}}^3$ suy ra $x-1={{k}}$, nên $x={{k+1}}$.}
+\end{exfb}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ c = a*a + ngaunhien(1, 9)
+%@ dieukien: c - a*a != a
+Tìm giá trị nhỏ nhất của biểu thức $P=x^2-{{2*a}}x+{{c}}$.
+\goiy{Viết $P$ thành một bình phương cộng với một số.}
+\shortans{{{c-a*a}}}
+\saithuong{{{c}}}{Đó là giá trị của $P$ tại $x=0$, chưa phải nhỏ nhất.}
+\saithuong{{{a}}}{Đó là giá trị của $x$ làm $P$ nhỏ nhất. Đề hỏi giá trị nhỏ nhất của $P$.}
+\loigiai{$P=x^2-{{2*a}}x+{{a*a}}+{{c-a*a}}=(x-{{a}})^2+{{c-a*a}}\ge{{c-a*a}}$. Dấu bằng xảy ra khi $x={{a}}$. Giá trị nhỏ nhất là ${{c-a*a}}$.}
+\end{exfb}
+
+\begin{ex}
+Có bao nhiêu cặp số $(x;y)$ thỏa mãn $x^2+y^2-2x+4y+5=0$?
+\goiy{Tách $5=1+4$ để nhóm thành hai bình phương.}
+\choice{\True $1$}
+{$0$ \sai{Cặp $x=1$, $y=-2$ thỏa mãn, thay vào được $1+4-2-8+5=0$.}}
+{$2$ \sai{Tổng hai bình phương bằng $0$ khi cả hai bằng $0$, nên $x$ và $y$ đều chỉ có một giá trị.}}
+{Vô số \sai{Tổng hai bình phương bằng $0$ khi cả hai bằng $0$, nên chỉ có một cặp.}}
+\loigiai{$x^2-2x+1+y^2+4y+4=0$, tức $(x-1)^2+(y+2)^2=0$. Hai bình phương không âm có tổng bằng $0$ nên $x-1=0$ và $y+2=0$. Chỉ có cặp $(1;-2)$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(7, 11, 13, 17, 19, 23)
+Cặp số nguyên dương $(x;y)$ thỏa mãn $x^2-y^2={{p}}$. Tính $x+y$.
+\goiy{Phân tích vế trái thành tích, chú ý ${{p}}$ là số nguyên tố.}
+\shortans{{{p}}}
+\saithuong{1}{Đó là $x-y$. Vì $x+y>x-y>0$ nên $x+y$ là thừa số lớn hơn.}
+\loigiai{$(x-y)(x+y)={{p}}$ với $0<x-y<x+y$. Vì ${{p}}$ là số nguyên tố nên $x-y=1$ và $x+y={{p}}$ (khi đó $x={{(p+1)/2}}$, $y={{(p-1)/2}}$).}
+\end{exfb}

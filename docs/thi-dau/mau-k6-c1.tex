@@ -1,0 +1,217 @@
+%%% slug: lop6-c1-kho-thi-dau-chuong-1-tap-hop-cac-so-tu-nhien-dot-1
+%%% grade: 6
+%%% phan: thi-dau
+%%% chuong: k6-c1
+%%% sort: 101
+%%% nguon: Claude – cố vấn Toán (mẫu chờ thầy duyệt)
+\chude{Kho Thi đấu · Chương 1. Tập hợp các số tự nhiên · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Viết tập hợp $B=\{x\in\mathbb{N}^*\mid x\le 4\}$ bằng cách liệt kê các phần tử.
+\choice{\True $B=\{1;2;3;4\}$}
+{$B=\{0;1;2;3;4\}$ \sai{$\mathbb{N}^*$ là tập các số tự nhiên khác $0$, nên $0\notin B$.}}
+{$B=\{1;2;3\}$ \sai{$x\le 4$ nghĩa là $x$ được bằng $4$, nên $4\in B$.}}
+{$B=\{0;1;2;3\}$ \sai{Vừa lấy nhầm $0$, vừa bỏ sót $4$.}}
+\loigiai{Các số tự nhiên khác $0$ và không lớn hơn $4$ là $1, 2, 3, 4$.}
+\end{ex}
+
+\begin{exfb}
+Số tự nhiên nhỏ nhất có bốn chữ số khác nhau là số nào?
+\shortans{1023}
+\saithuong{1000}{Các chữ số phải khác nhau, ở đây có ba chữ số $0$.}
+\saithuong{1234}{Chữ số $0$ đặt được ở hàng trăm và hàng chục để số nhỏ hơn.}
+\loigiai{Hàng nghìn nhỏ nhất là $1$ (khác $0$). Các hàng sau lần lượt chọn chữ số nhỏ nhất chưa dùng là $0$, $2$, $3$. Số cần tìm là $1023$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(25, 999)
+Ba số tự nhiên liên tiếp tăng dần có số lớn nhất là ${{a}}$. Số nhỏ nhất trong ba số đó là
+\choice{\True ${{a-2}}$}
+{${{a-3}}$ \sai{Ba số liên tiếp là ${{a-2}}, {{a-1}}, {{a}}$. Số nhỏ nhất kém số lớn nhất $2$ đơn vị.}}
+{${{a-1}}$ \sai{Đó là số ở giữa.}}
+{${{a+2}}$ \sai{${{a}}$ là số lớn nhất nên hai số kia nhỏ hơn ${{a}}$.}}
+\loigiai{Ba số tự nhiên liên tiếp tăng dần là ${{a-2}}, {{a-1}}, {{a}}$. Số nhỏ nhất là ${{a-2}}$.}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(11, 99)
+Số liền trước của số ${{k*100}}$ là
+\choice{\True ${{k*100-1}}$}
+{${{k*100+1}}$ \sai{Đó là số liền sau. Số liền trước nhỏ hơn $1$ đơn vị.}}
+{${{k*100-10}}$ \sai{Số liền trước nhỏ hơn số đã cho đúng $1$ đơn vị, không phải $10$.}}
+{${{k*100-100}}$ \sai{Số liền trước nhỏ hơn số đã cho đúng $1$ đơn vị, không phải $100$.}}
+\loigiai{Số liền trước của ${{k*100}}$ là ${{k*100}}-1={{k*100-1}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(3, 9)
+%@ q = ngaunhien(12, 40)
+%@ r = ngaunhien(1, 8)
+%@ dieukien: r < b && r != q
+Chia ${{b*q+r}}$ cho ${{b}}$ thì được số dư bằng bao nhiêu?
+\shortans{{{r}}}
+\saithuong{{{q}}}{Đó là thương. Đề hỏi số dư.}
+\loigiai{${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$ và ${{r}}<{{b}}$ nên số dư là ${{r}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ s = ngaunhien(10, 50)*10
+%@ p = ngaunhien(11, 29)
+%@ q = ngaunhien(3, 9)
+Tổng của hai số tự nhiên là ${{s}}$. Nếu tăng số thứ nhất thêm ${{p}}$ đơn vị và giảm số thứ hai đi ${{q}}$ đơn vị thì tổng mới là
+\choice{\True ${{s+p-q}}$}
+{${{s+p+q}}$ \sai{Số thứ hai giảm đi ${{q}}$ nên tổng cũng giảm ${{q}}$, không tăng.}}
+{${{s-p+q}}$ \sai{Nhầm chiều. Số thứ nhất tăng thì tổng tăng ${{p}}$.}}
+{${{s+p}}$ \sai{Còn phải trừ đi ${{q}}$ vì số thứ hai giảm.}}
+\loigiai{Tổng mới là ${{s}}+{{p}}-{{q}}={{s+p-q}}$.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 5)
+%@ c = ngaunhien(3, 5)
+Giá trị của biểu thức ${{a}}+{{b}}\cdot{{c}}^2$ là
+\choice{\True ${{a+b*c*c}}$}
+{${{a+b*b*c*c}}$ \sai{Lũy thừa chỉ áp dụng cho ${{c}}$, không áp dụng cho tích ${{b}}\cdot{{c}}$.}}
+{${{a+2*b*c}}$ \sai{${{c}}^2={{c}}\cdot{{c}}$, không phải ${{c}}\cdot 2$.}}
+{${{(a+b)*c*c}}$ \sai{Phải tính lũy thừa, rồi nhân, rồi mới cộng.}}
+\loigiai{${{a}}+{{b}}\cdot{{c}}^2={{a}}+{{b}}\cdot{{c*c}}={{a}}+{{b*c*c}}={{a+b*c*c}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $0\in\mathbb{N}$}
+{$0\in\mathbb{N}^*$}
+{Số tự nhiên nhỏ nhất là $1$.}
+{\True Mỗi số tự nhiên có đúng một số liền sau.}
+\loigiai{$\mathbb{N}=\{0;1;2;\ldots\}$ nên $0\in\mathbb{N}$ và số tự nhiên nhỏ nhất là $0$. $\mathbb{N}^*$ là tập các số tự nhiên khác $0$ nên $0\notin\mathbb{N}^*$. Số liền sau của $a$ là $a+1$, chỉ có một số như vậy.}
+\end{extf}
+
+\begin{exfb}
+%@ x = ngaunhien(3, 12)
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 50)
+%@ dieukien: a*x > b
+Tìm số tự nhiên $x$, biết ${{a}}\cdot x-{{b}}={{a*x-b}}$.
+\shortans{{{x}}}
+\loigiai{${{a}}\cdot x={{a*x-b}}+{{b}}={{a*x}}$, nên $x={{a*x}}:{{a}}={{x}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = chon(2, 3)
+%@ k = ngaunhien(2, 3)
+%@ m = ngaunhien(3, 6)
+%@ dieukien: b^k + m != k*m
+Viết tích ${{b^k}}\cdot{{b}}^{ {{m}} }$ dưới dạng một lũy thừa của ${{b}}$.
+\choice{\True ${{b}}^{ {{k+m}} }$}
+{${{b}}^{ {{k*m}} }$ \sai{${{b^k}}={{b}}^{ {{k}} }$. Nhân hai lũy thừa cùng cơ số thì cộng số mũ, không nhân.}}
+{${{b}}^{ {{b^k+m}} }$ \sai{Phải viết ${{b^k}}$ thành ${{b}}^{ {{k}} }$ trước, không cộng thẳng ${{b^k}}$ vào số mũ.}}
+{${{b^(k+1)}}^{ {{m}} }$ \sai{Không được nhân ${{b^k}}$ với cơ số ${{b}}$.}}
+\loigiai{${{b^k}}={{b}}^{ {{k}} }$ nên ${{b^k}}\cdot{{b}}^{ {{m}} }={{b}}^{ {{k}} }\cdot{{b}}^{ {{m}} }={{b}}^{ {{k+m}} }$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 20)
+%@ k = ngaunhien(3, 8)
+Tập hợp $C=\{x\in\mathbb{N}\mid {{a}}<x\le{{a+k}}\}$ có bao nhiêu phần tử?
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{$x>{{a}}$ nên không lấy ${{a}}$.}
+\saithuong{{{k-1}}}{$x\le{{a+k}}$ nên phải lấy cả ${{a+k}}$.}
+\loigiai{$C=\{{{a+1}};\ldots;{{a+k}}\}$, gồm ${{a+k}}-{{a}}={{k}}$ phần tử.}
+\end{exfb}
+
+\begin{exmatch}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$2\cdot 3^2$}{$18$}
+\pair{$(2\cdot 3)^2$}{$36$}
+\pair{$2^3\cdot 3$}{$24$}
+\pair{$2+3^2$}{$11$}
+\loigiai{$2\cdot 3^2=2\cdot 9=18$; $(2\cdot3)^2=6^2=36$; $2^3\cdot 3=8\cdot 3=24$; $2+3^2=2+9=11$.}
+\end{exmatch}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ d = ngaunhien(2, 9)
+%@ e = ngaunhien(2, 4)
+%@ b = ngaunhien(20, 40)
+%@ a = ngaunhien(40, 90)
+%@ dieukien: a - b - e*e >= 0
+Tính ${{a}}-[{{b}}-({{d+e}}-{{d}})^2]$.
+\shortans{{{a-b+e*e}}}
+\saithuong{{{a-b-e*e}}}{Phải tính trong ngoặc vuông trước, ${{b}}-{{e*e}}={{b-e*e}}$, rồi mới lấy ${{a}}$ trừ đi.}
+\loigiai{$({{d+e}}-{{d}})^2={{e}}^2={{e*e}}$; ${{b}}-{{e*e}}={{b-e*e}}$; ${{a}}-{{b-e*e}}={{a-b+e*e}}$.}
+\end{exfb}
+
+\begin{ex}
+Ngày thứ nhất của một năm là thứ Hai. Ngày thứ $100$ của năm đó là thứ mấy?
+\choice{\True Thứ Ba}
+{Thứ Tư \sai{Ngày thứ $100$ cách ngày thứ nhất $99$ ngày, không phải $100$ ngày.}}
+{Thứ Hai \sai{$99$ chia cho $7$ dư $1$, nên lệch $1$ ngày so với thứ Hai.}}
+{Chủ nhật \sai{Đi tiếp $1$ ngày từ thứ Hai là thứ Ba, không lùi lại.}}
+\loigiai{Từ ngày thứ nhất đến ngày thứ $100$ cách nhau $99$ ngày. $99=7\cdot 14+1$, tức là $14$ tuần và $1$ ngày. Vậy ngày thứ $100$ là thứ Ba.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{$2^3=3^2$}
+{\True $2^5>5^2$}
+{\True $2^{10}>1000$}
+{$(2+3)^2=2^2+3^2$}
+\loigiai{$2^3=8$, $3^2=9$ nên $2^3\ne 3^2$. $2^5=32>25=5^2$. $2^{10}=1024>1000$. $(2+3)^2=5^2=25$, còn $2^2+3^2=4+9=13$.}
+\end{extf}
+
+\begin{exsx}
+Tìm số tự nhiên $x$, biết $3\cdot(x-4)+2^3=50$. Sắp xếp các bước thành lời giải đúng.
+\buoc{$3\cdot(x-4)=50-2^3$}
+\buoc{$3\cdot(x-4)=42$}
+\buoc{$x-4=42:3$}
+\buoc{$x-4=14$}
+\buoc{$x=18$}
+\nhieu{$3\cdot(x-4)=50+2^3$}{Số hạng chưa biết bằng tổng trừ số hạng đã biết, không cộng.}
+\nhieu{$x-4=42\cdot 3$}{Thừa số chưa biết bằng tích chia cho thừa số đã biết, không nhân.}
+\nhieu{$3\cdot(x-4)=50-6$}{$2^3=2\cdot2\cdot2=8$, không phải $2\cdot 3$.}
+\loigiai{Thử lại, $3\cdot(18-4)+8=42+8=50$. Vậy $x=18$.}
+\end{exsx}
+
+\begin{ex}
+Có bao nhiêu số tự nhiên $n$ thỏa mãn $20<3^n<250$?
+\choice{\True $3$}
+{$2$ \sai{Bỏ sót $3^5=243<250$.}}
+{$4$ \sai{$3^2=9$ và $3^6=729$ đều không thỏa mãn.}}
+{$5$ \sai{Chỉ đếm $n$ sao cho $3^n$ nằm giữa $20$ và $250$.}}
+\loigiai{$3^2=9$, $3^3=27$, $3^4=81$, $3^5=243$, $3^6=729$. Chỉ $n=3, 4, 5$ thỏa mãn.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+Có bao nhiêu số tự nhiên có ba chữ số mà chữ số hàng trăm gấp đôi chữ số hàng đơn vị?
+\goiy{Chữ số hàng trăm phải khác $0$ và không quá $9$.}
+\shortans{40}
+\saithuong{50}{Nếu hàng đơn vị là $0$ thì hàng trăm cũng là $0$, không phải số có ba chữ số.}
+\saithuong{4}{Còn chữ số hàng chục, được chọn tùy ý từ $0$ đến $9$.}
+\loigiai{Hàng đơn vị $1, 2, 3, 4$ ứng với hàng trăm $2, 4, 6, 8$ (4 cách). Hàng chục có 10 cách. Có $4\cdot 10=40$ số.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 7)
+Tìm số tự nhiên $n$, biết $2^n+2^{n+1}={{3*2^n}}$.
+\goiy{$2^{n+1}=2^n\cdot 2$.}
+\shortans{{{n}}}
+\saithuong{{{2^n}}}{Đó là giá trị của $2^n$. Đề hỏi số mũ $n$.}
+\loigiai{$2^n+2^n\cdot 2=2^n\cdot(1+2)=2^n\cdot 3={{3*2^n}}$, nên $2^n={{2^n}}=2^{ {{n}} }$. Vậy $n={{n}}$.}
+\end{exfb}
+
+\begin{exfb}
+Một quyển sách dày $150$ trang, các trang được đánh số liên tiếp từ $1$ đến $150$. Cần dùng tất cả bao nhiêu chữ số để đánh số trang?
+\goiy{Đếm riêng các trang có một, hai, ba chữ số.}
+\shortans{342}
+\saithuong{450}{Không phải trang nào cũng có $3$ chữ số. Trang $1$ đến $9$ có $1$ chữ số, trang $10$ đến $99$ có $2$ chữ số.}
+\saithuong{150}{Đó là số trang, không phải số chữ số.}
+\loigiai{Trang $1$ đến $9$ dùng $9$ chữ số. Trang $10$ đến $99$ có $90$ trang, dùng $180$ chữ số. Trang $100$ đến $150$ có $51$ trang, dùng $153$ chữ số. Tổng cộng $9+180+153=342$ chữ số.}
+\end{exfb}

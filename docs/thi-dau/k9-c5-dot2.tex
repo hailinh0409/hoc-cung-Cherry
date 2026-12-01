@@ -1,0 +1,227 @@
+%%% grade: 9
+%%% phan: thi-dau
+%%% chuong: k9-c5
+%%% sort: 502
+\chude{Kho Thi đấu · Chương 5. Đường tròn · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Qua điểm $A$ nằm trên đường tròn $(O)$ kẻ được bao nhiêu tiếp tuyến của đường tròn đó?
+\choice{\True Đúng một}
+{Hai \sai{Kẻ được hai tiếp tuyến khi điểm nằm ngoài đường tròn.}}
+{Không kẻ được \sai{Đường thẳng vuông góc với $OA$ tại $A$ là tiếp tuyến.}}
+{Vô số \sai{Tiếp tuyến tại $A$ phải vuông góc với $OA$ tại $A$; chỉ có một đường thẳng như vậy.}}
+\loigiai{Tiếp tuyến tại $A$ là đường thẳng vuông góc với bán kính $OA$ tại $A$. Qua $A$ chỉ có một đường thẳng vuông góc với $OA$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 3)
+Hình chữ nhật $ABCD$ có $AB={{10*k}}$ cm, $BC={{24*k}}$ cm. Đường tròn đi qua bốn đỉnh của hình chữ nhật có bán kính bằng bao nhiêu xăng-ti-mét?
+\shortans{{{13*k}}}
+\saithuong{{{26*k}}}{Đó là đường chéo, cũng là đường kính. Bán kính bằng một nửa.}
+\loigiai{Giao điểm $O$ của hai đường chéo cách đều bốn đỉnh, nên đường tròn có tâm $O$, bán kính bằng nửa đường chéo. $AC=\sqrt{ {{100*k*k}}+{{576*k*k}} }={{26*k}}$ cm, bán kính ${{13*k}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+Vị trí tương đối của hai đường tròn $(O)$ và $(O')$ trong hình là
+\begin{tikzpicture}
+\draw (0,0) circle (2);
+\draw (1,0) circle (1);
+\fill (0,0) circle (1.5pt) node[below left]{$O$};
+\fill (1,0) circle (1.5pt) node[below]{$O'$};
+\fill (2,0) circle (1.5pt) node[right]{$T$};
+\end{tikzpicture}
+\choice{\True tiếp xúc trong}
+{tiếp xúc ngoài \sai{Đường tròn nhỏ nằm bên trong đường tròn lớn, nên không phải tiếp xúc ngoài.}}
+{cắt nhau \sai{Hai đường tròn chỉ có một điểm chung $T$.}}
+{không giao nhau \sai{Hai đường tròn có điểm chung $T$.}}
+\loigiai{Hai đường tròn có đúng một điểm chung $T$ và đường tròn $(O')$ nằm bên trong $(O)$, nên chúng tiếp xúc trong.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Trên cùng một đường tròn, hai cung có số đo bằng nhau thì có độ dài bằng nhau.}
+{\True Giữ nguyên bán kính, gấp đôi số đo cung thì độ dài cung gấp đôi.}
+{Giữ nguyên số đo cung, gấp đôi bán kính thì diện tích hình quạt tròn gấp đôi. \sai{Diện tích quạt tỉ lệ với $R^2$, nên gấp $4$ lần.}}
+{Cung $180^\circ$ có độ dài bằng độ dài đường tròn. \sai{Cung $180^\circ$ là nửa đường tròn, dài $\pi R$.}}
+\loigiai{$l=\dfrac{\pi Rn}{180}$ tỉ lệ với $n$ khi giữ $R$. $S=\dfrac{\pi R^2n}{360}$ gấp $4$ lần khi $R$ gấp đôi. Cung $180^\circ$ dài $\pi R$, bằng nửa độ dài đường tròn.}
+\end{extf}
+
+\begin{exmatch}
+Nối mỗi trường hợp với số điểm chung.
+\pair{Đường thẳng cắt đường tròn}{$2$}
+\pair{Đường thẳng tiếp xúc với đường tròn}{$1$}
+\pair{Hai đường tròn ở ngoài nhau}{$0$}
+\loigiai{Đường thẳng cắt đường tròn có hai điểm chung, tiếp xúc có một điểm chung. Hai đường tròn ở ngoài nhau không có điểm chung.}
+\end{exmatch}
+
+\begin{ex}
+Cho dây $AB$ không đi qua tâm của đường tròn $(O)$, $H$ là trung điểm của $AB$. Khẳng định nào đúng?
+\choice{\True $OH\perp AB$}
+{$OH=\dfrac{AB}{2}$ \sai{Điều này chỉ đúng khi góc $AOB$ vuông.}}
+{$OH=OA$ \sai{$OH$ là cạnh góc vuông, $OA$ là cạnh huyền của tam giác $OHA$, nên $OH<OA$.}}
+{$H$ nằm trên đường tròn $(O)$ \sai{Trung điểm của dây nằm bên trong đường tròn.}}
+\loigiai{$OA=OB$ nên tam giác $OAB$ cân tại $O$. Trung tuyến $OH$ cũng là đường cao, nên $OH\perp AB$.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+%@ R = ngaunhien(2, 12)
+Dây $AB$ của đường tròn $(O;\,{{R}}\text{ cm})$ có $\widehat{AOB}=120^\circ$. Độ dài dây $AB$ là
+\choice{\True ${{R}}\sqrt{3}$ cm}
+{${{R}}$ cm \sai{Dây bằng bán kính khi góc ở tâm bằng $60^\circ$.}}
+{${{R}}\sqrt{2}$ cm \sai{Đó là dây ứng với góc ở tâm $90^\circ$.}}
+{${{2*R}}$ cm \sai{Dây dài ${{2*R}}$ cm là đường kính, ứng với góc $180^\circ$.}}
+\loigiai{Kẻ $OH\perp AB$. Tam giác $OAB$ cân tại $O$ nên $H$ là trung điểm $AB$ và $\widehat{AOH}=60^\circ$. $AH=OA\cdot\sin 60^\circ=\dfrac{ {{R}}\sqrt3}{2}$ cm, nên $AB={{R}}\sqrt{3}$ cm.}
+\end{ex}
+
+\begin{ex}
+%@ R = ngaunhien(2, 12)
+$MA$ là tiếp tuyến của đường tròn $(O;\,{{R}}\text{ cm})$ tại $A$, $MA={{R}}\sqrt{3}$ cm. Số đo góc $AMO$ là
+\choice{\True $30^\circ$}
+{$60^\circ$ \sai{Đó là góc $AOM$. Góc $AMO$ có $\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{1}{\sqrt3}$.}}
+{$45^\circ$ \sai{Góc $45^\circ$ khi $MA=OA$.}}
+{$90^\circ$ \sai{Góc vuông là góc $OAM$ ở tiếp điểm.}}
+\loigiai{Tam giác $OAM$ vuông tại $A$. $\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{ {{R}} }{ {{R}}\sqrt3}=\dfrac{1}{\sqrt3}$, nên $\widehat{AMO}=30^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 15)
+Hai đường thẳng song song $a$ và $b$ cách nhau ${{2*k}}$ cm. Một đường tròn tiếp xúc với cả hai đường thẳng $a$ và $b$. Bán kính của đường tròn đó bằng bao nhiêu xăng-ti-mét?
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{Đó là đường kính. Tâm cách mỗi đường thẳng một khoảng bằng bán kính.}
+\loigiai{Gọi $A$, $B$ là hai tiếp điểm trên $a$, $b$. $OA\perp a$, $OB\perp b$ và $a\parallel b$ nên $A$, $O$, $B$ thẳng hàng, $AB$ là khoảng cách giữa hai đường thẳng. Vậy $2R={{2*k}}$, $R={{k}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ R = ngaunhien(2, 14)
+%@ dieukien: R % 3 != 0
+Dây $AB$ của đường tròn $(O;\,{{R}}\text{ cm})$ dài ${{R}}$ cm. Độ dài cung nhỏ $AB$ là
+\choice{\True ${{ps(R,3)}}\pi$ cm}
+{${{ps(R,6)}}\pi$ cm \sai{Cung $60^\circ$ dài $\dfrac{\pi R\cdot 60}{180}$, chia cho $180$ chứ không chia cho $360$.}}
+{${{ps(2*R,3)}}\pi$ cm \sai{Tam giác $OAB$ đều nên góc ở tâm là $60^\circ$, không phải $120^\circ$.}}
+{${{R}}$ cm \sai{Đó là độ dài dây $AB$. Cung nhỏ dài hơn dây.}}
+\loigiai{$OA=OB=AB={{R}}$ cm nên tam giác $OAB$ đều, $\widehat{AOB}=60^\circ$. Cung nhỏ $AB$ dài $\dfrac{\pi\cdot{{R}}\cdot 60}{180}={{ps(R,3)}}\pi$ cm.}
+\end{ex}
+
+\begin{extf}
+Hai đường tròn $(O;R)$ và $(O';r)$ với $R\ne r$ cắt nhau tại $A$ và $B$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $O$ và $O'$ cùng nằm trên đường trung trực của đoạn thẳng $AB$.}
+{\True $OO'\perp AB$.}
+{Đoạn $AB$ đi qua trung điểm của $OO'$. \sai{Điều này chỉ đúng khi $R=r$.}}
+{$OA=O'A$. \sai{$OA=R$, $O'A=r$ mà $R\ne r$.}}
+\loigiai{$OA=OB$ nên $O$ nằm trên trung trực của $AB$; tương tự $O'A=O'B$. Vậy $OO'$ là trung trực của $AB$, nên $OO'\perp AB$ tại trung điểm của $AB$. Giao điểm đó là trung điểm của $OO'$ chỉ khi hai bán kính bằng nhau.}
+\end{extf}
+
+\begin{exmatch}
+Nối số đo cung của hình quạt tròn với tỉ số giữa diện tích hình quạt và diện tích hình tròn cùng bán kính.
+\pair{$90^\circ$}{$\dfrac14$}
+\pair{$120^\circ$}{$\dfrac13$}
+\pair{$72^\circ$}{$\dfrac15$}
+\pair{$45^\circ$}{$\dfrac18$}
+\loigiai{Tỉ số bằng $\dfrac{n}{360}$. $\dfrac{90}{360}=\dfrac14$, $\dfrac{120}{360}=\dfrac13$, $\dfrac{72}{360}=\dfrac15$, $\dfrac{45}{360}=\dfrac18$.}
+\end{exmatch}
+
+\man{3}{Vận dụng}
+
+\begin{exsd}
+Từ điểm $M$ nằm ngoài đường tròn $(O)$ kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Lấy điểm $B$ khác $A$ trên đường tròn sao cho $MB=MA$. Chứng minh $MB$ là tiếp tuyến của $(O)$.
+\begin{tikzpicture}
+\coordinate (O) at (0,0); \coordinate (M) at (4,0);
+\coordinate (A) at (0.5625,1.3906); \coordinate (B) at (0.5625,-1.3906);
+\draw (O) circle (1.5);
+\draw (O)--(A)--(M)--(B)--cycle;
+\draw (O)--(M);
+\fill (O) circle (1.5pt);
+\node[left] at (O){$O$}; \node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[right] at (M){$M$};
+\end{tikzpicture}
+\nut{1}{$MB$ là tiếp tuyến của $(O)$}{dấu hiệu nhận biết tiếp tuyến}
+\nut{2}[1]{$\widehat{OBM}=\widehat{OAM}$}{hai góc tương ứng}
+\nut{3}[1]{$\widehat{OAM}=90^\circ$}{tiếp tuyến vuông góc với bán kính đi qua tiếp điểm}
+\nut{4}[1]{$B$ nằm trên $(O)$}{giả thiết}
+\nut{5}[2]{$\triangle OAM=\triangle OBM$}{c.c.c}
+\nut{6}[5]{$OA=OB$}{bán kính}
+\nut{7}[5]{$MA=MB$}{giả thiết}
+\nut{8}[5]{$OM$ là cạnh chung}{}
+\an{2,5}
+\anly{3,5}
+\nhieu{$\triangle OAM=\triangle MBO$}{Sai thứ tự đỉnh. $O\leftrightarrow O$, $A\leftrightarrow B$, $M\leftrightarrow M$ nên viết $\triangle OAM=\triangle OBM$.}
+\nhieu{$\widehat{AOM}=90^\circ$}{Góc vuông ở tiếp điểm $A$ là góc $OAM$, không phải góc ở tâm.}
+\nhieuly{c.g.c}{Chưa có cặp góc xen giữa nào bằng nhau; ở đây có ba cặp cạnh bằng nhau.}
+\nhieuly{tính chất hai tiếp tuyến cắt nhau}{Chưa biết $MB$ là tiếp tuyến, đó là điều cần chứng minh.}
+\loigiai{$\triangle OAM=\triangle OBM$ (c.c.c) nên $\widehat{OBM}=\widehat{OAM}=90^\circ$. Vậy $MB\perp OB$ tại $B$ thuộc $(O)$, nên $MB$ là tiếp tuyến của $(O)$.}
+\end{exsd}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 3)
+Từ điểm $M$ kẻ tiếp tuyến $MA$ tới đường tròn $(O;\,{{5*k}}\text{ cm})$ ($A$ là tiếp điểm), $MA={{12*k}}$ cm. Tính khoảng cách ngắn nhất từ $M$ đến một điểm của đường tròn (đơn vị cm).
+\shortans{{{8*k}}}
+\saithuong{{{18*k}}}{Đó là khoảng cách xa nhất, $MO$ cộng bán kính.}
+\saithuong{{{13*k}}}{Đó là $MO$. Điểm gần $M$ nhất nằm trên đoạn $MO$.}
+\loigiai{$MO=\sqrt{ {{144*k*k}}+{{25*k*k}} }={{13*k}}$ cm. Gọi $N$ là giao điểm của đoạn $MO$ với đường tròn. Với mọi điểm $P$ trên đường tròn, $MP\ge MO-OP=MO-ON=MN$. Vậy khoảng cách ngắn nhất là $MN={{13*k}}-{{5*k}}={{8*k}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(1, 5)
+Tam giác $ABC$ vuông tại $A$ có $AB={{3*k}}$ cm, $AC={{4*k}}$ cm. Hai đường tròn $(B;\,{{2*k}}\text{ cm})$ và $(C;\,{{3*k}}\text{ cm})$
+\choice{\True tiếp xúc ngoài}
+{cắt nhau tại hai điểm \sai{$BC={{5*k}}$ cm bằng tổng hai bán kính, không nhỏ hơn.}}
+{ở ngoài nhau \sai{$BC={{5*k}}$ cm bằng tổng hai bán kính, không lớn hơn.}}
+{tiếp xúc trong \sai{Tiếp xúc trong khi khoảng cách hai tâm bằng hiệu hai bán kính, ${{k}}$ cm.}}
+\loigiai{$BC=\sqrt{ {{9*k*k}}+{{16*k*k}} }={{5*k}}$ cm $={{2*k}}+{{3*k}}$, bằng tổng hai bán kính. Hai đường tròn tiếp xúc ngoài.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(1, 5)
+%@ t = chon(1, 2)
+Tính chu vi hình quạt tròn bán kính ${{3*m}}$ cm, ứng với cung ${{60*t}}^\circ$, lấy $\pi\approx 3{,}14$ (đơn vị cm).
+\shortans{{{tron(6*m + 3.14*m*t, 2)}}}
+\saithuong{{{tron(3.14*m*t, 2)}}}{Đó mới là độ dài cung. Chu vi hình quạt gồm cung và hai bán kính.}
+\saithuong{{{tron(3*m + 3.14*m*t, 2)}}}{Hình quạt có hai bán kính, không phải một.}
+\loigiai{Độ dài cung là $\dfrac{\pi\cdot{{3*m}}\cdot{{60*t}}}{180}\approx {{tron(3.14*m*t, 2)}}$ cm. Chu vi hình quạt là $2\cdot{{3*m}}+{{tron(3.14*m*t, 2)}}={{tron(6*m + 3.14*m*t, 2)}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+Tam giác $ABC$ vuông tại $A$ có $BC=10$ cm, $AB=6$ cm, $O$ là trung điểm của $BC$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Điểm $A$ nằm trên đường tròn $(O;\,5\text{ cm})$.}
+{\True Khoảng cách từ $O$ đến đường thẳng $AB$ bằng $4$ cm.}
+{Đường thẳng $AB$ là tiếp tuyến của đường tròn $(O;\,5\text{ cm})$. \sai{Khoảng cách từ $O$ đến $AB$ là $4$ cm, nhỏ hơn $5$ cm, nên $AB$ cắt đường tròn.}}
+{Đường tròn $(O;\,3\text{ cm})$ tiếp xúc với đường thẳng $AB$. \sai{Khoảng cách $4$ cm lớn hơn $3$ cm nên không giao nhau.}}
+\loigiai{$OA=\dfrac{BC}{2}=5$ cm (trung tuyến ứng với cạnh huyền). $AC=\sqrt{100-36}=8$ cm. Gọi $K$ là trung điểm $AB$; $OK$ là đường trung bình nên $OK\parallel AC$, $OK\perp AB$ và $OK=\dfrac{AC}{2}=4$ cm.}
+\end{extf}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ c = ngaunhien(1, 6)
+%@ dieukien: a != b && b != c && a != c
+Ba đường tròn $(A)$, $(B)$, $(C)$ đôi một tiếp xúc ngoài, $AB={{a+b}}$ cm, $BC={{b+c}}$ cm, $CA={{c+a}}$ cm. Tính bán kính của đường tròn $(A)$ (đơn vị cm).
+\goiy{Gọi bán kính ba đường tròn là $x$, $y$, $z$. Mỗi khoảng cách giữa hai tâm bằng tổng hai bán kính.}
+\shortans{{{a}}}
+\saithuong{{{a+b+c}}}{Đó là tổng ba bán kính, bằng nửa chu vi tam giác $ABC$.}
+\loigiai{Gọi bán kính là $x$, $y$, $z$. Ta có $x+y={{a+b}}$, $y+z={{b+c}}$, $z+x={{c+a}}$. Cộng lại được $x+y+z={{a+b+c}}$, nên $x={{a+b+c}}-{{b+c}}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 3)
+Hai đường tròn $(O;\,{{13*k}}\text{ cm})$ và $(O';\,{{15*k}}\text{ cm})$ cắt nhau tại $A$ và $B$, $OO'={{14*k}}$ cm. Tính độ dài dây chung $AB$ (đơn vị cm).
+\goiy{$OO'$ vuông góc với $AB$ tại trung điểm $H$ của $AB$. Đặt $OH=x$ rồi viết $AH^2$ theo hai cách.}
+\shortans{{{24*k}}}
+\saithuong{{{12*k}}}{Đó là $AH$; $AB=2AH$.}
+\loigiai{$OA=OB$, $O'A=O'B$ nên $OO'$ là trung trực của $AB$, cắt $AB$ tại trung điểm $H$. Đặt $OH=x$ thì $O'H={{14*k}}-x$. $AH^2={{169*k*k}}-x^2={{225*k*k}}-({{14*k}}-x)^2$, suy ra ${{28*k}}x={{140*k*k}}$, $x={{5*k}}$. Vậy $AH=\sqrt{ {{169*k*k}}-{{25*k*k}} }={{12*k}}$ cm, $AB={{24*k}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+%@ R = chon(3, 6, 9)
+Từ điểm $M$ kẻ hai tiếp tuyến $MA$, $MB$ tới đường tròn $(O;\,{{R}}\text{ cm})$ ($A$, $B$ là tiếp điểm) sao cho $\widehat{AOB}=120^\circ$. Diện tích phần hình giới hạn bởi hai đoạn $MA$, $MB$ và cung nhỏ $AB$ là
+\goiy{Lấy diện tích tứ giác $OAMB$ trừ diện tích hình quạt $OAB$.}
+\choice{\True $({{R*R}}\sqrt{3}-{{R*R/3}}\pi)$ cm$^2$}
+{$({{R*R}}\sqrt{3}-{{2*R*R/3}}\pi)$ cm$^2$ \sai{Hình quạt cần trừ ứng với cung nhỏ $120^\circ$, không phải cung lớn $240^\circ$.}}
+{$({{R*R/2}}\sqrt{3}-{{R*R/3}}\pi)$ cm$^2$ \sai{Tứ giác $OAMB$ gồm hai tam giác vuông bằng nhau, mỗi tam giác có diện tích $\dfrac{R\cdot R\sqrt3}{2}$.}}
+{$({{R*R}}\sqrt{3}-{{R*R/6}}\pi)$ cm$^2$ \sai{Hình quạt ứng với góc ở tâm $120^\circ$, không phải $60^\circ$.}}
+\loigiai{$OM$ là tia phân giác của góc $AOB$ nên $\widehat{AOM}=60^\circ$, $MA=OA\cdot\tan 60^\circ={{R}}\sqrt3$ cm. Diện tích tứ giác $OAMB$ bằng hai lần diện tích tam giác $OAM$, là ${{R}}\cdot{{R}}\sqrt3={{R*R}}\sqrt3$ cm$^2$. Hình quạt $OAB$ có diện tích $\dfrac{\pi\cdot{{R*R}}\cdot 120}{360}={{R*R/3}}\pi$ cm$^2$. Phần cần tìm có diện tích $({{R*R}}\sqrt{3}-{{R*R/3}}\pi)$ cm$^2$.}
+\end{ex}
