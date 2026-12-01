@@ -249,7 +249,7 @@ const lvBounds=l=>[60*(l-1)**2,60*l**2];
 
 function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
-  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450)}
+  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450)}
 function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');typeset($('#panel'))}
 const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}
@@ -259,15 +259,32 @@ function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   const today=vnDay(),S=P.st||{},sk=liveStreak(S,today),learned=S.last_day===today,lv=level(P.xp),[a,b]=lvBounds(lv),id=$$('.scr.on')[0]?.id;
   const back=['grades','anh','area','journey','ontap','redo','ranked','theory','tlde','thidx'].includes(id);
   const markup=`${back?`<button class="ico" data-back aria-label="Quay lại">${backIco}</button>`:''}
-   <button class="me" data-me>${avatarOf(P,40)}<span><b>${esc(P.nick||ACC.name)}</b><small>Cấp ${lv}</small><i class="xpb"><i style="width:${Math.min(100,(P.xp-a)/(b-a)*100)}%"></i></i></span></button>
+   <div class="me">${avatarOf(P,40)}<span><b>${esc(P.nick||ACC.name)}</b><small>Cấp ${lv}</small><i class="xpb"><i style="width:${Math.min(100,(P.xp-a)/(b-a)*100)}%"></i></i></span></div>
    ${ACC.teacher?'':`<button class="cvc" data-cv aria-label="Quả Cherry vàng">${cvIco(20)}<b>${fmtXP(bal())}</b></button>`}
    <div class="stk${learned?'':' off'}" title="Chuỗi ngày học">${flame(!learned,26)}<b>${sk}</b><span class="shl">${shieldSVG.repeat(S.shields??1)}</span></div>`;
   if (id === 'grades' && el.dataset.lastMarkup === markup) return;
   el.dataset.lastMarkup = markup;
   el.innerHTML = markup;
-  el.querySelector('[data-me]').onclick=()=>{sfx.tap();profFrom=id;profile(ACC.id)};
-  const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shopFrom='subj';shop()};
+  const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shop()};
   const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?onTap():journey()}}
+
+/* ---------- Trang cá nhân: một mục, các thẻ Hồ sơ · Cửa hàng · Bạn bè · Thành tích (thầy dặn 01/12/2026).
+   Lối vào ở đáy màn: thanh Học | Cá nhân (trang chủ, chọn khối, các thẻ cá nhân); trên bản đồ là nút "Cá nhân" trong thanh nút đáy.
+   Màn học trong trạm, câu hỏi, Thi đấu không có thanh này. "Học" quay về màn học vừa rời. ---------- */
+let bnFrom='subj';
+const ME_TABS=[['profile','Hồ sơ'],['shop','Cửa hàng'],['friends','Bạn bè'],['achv','Thành tích']];
+function meGo(k){shopSel=null;tryEq=null;$('#shopBar').classList.remove('on');if(k==='friends'&&newFollowers())frTab='followers';
+  (({shop,friends,achv:()=>achList(ACC.id),grades,anh,journey})[k]||(k==='subj'?subjects:()=>profile(ACC.id)))()}
+const hocIco='<svg viewBox="0 0 24 24" width="30" height="30"><path d="M2.5 6Q7 4 12 6.8 17 4 21.5 6v13Q17 17 12 19.6 7 17 2.5 19z" fill="#fff"/><path d="M12 6.8v12.8" stroke="#2c91a5" stroke-width="1.6"/></svg>';
+function bnav(el,id){const me=ME_TABS.some(t=>t[0]===id),nf=newFollowers();if(!me)bnFrom=id;
+  el.innerHTML=`<button class="jbtn${me?'':' on'}" data-bn="${bnFrom}" style="--c:#2c91a5;--d:#1a697b"><i class="jico">${hocIco}</i><small>Học</small></button><button class="jbtn${me?' on':''}" data-bn="profile" style="--c:#d8f0ff;--d:#9cc7dd"><i class="jico">${avatarOf(P,40)}</i><small>Cá nhân</small>${nf?`<em>${nf}</em>`:''}</button>`;
+  el.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{if(b.dataset.bn===id&&id!=='profile')return;sfx.tap();meGo(b.dataset.bn)})}
+// Đầu trang cá nhân: của em thì có các thẻ; trang của bạn khác thì nút quay lại + tên
+function meHead(sid,back,title){const el=$('#'+sid+' [data-mtop]');
+  el.innerHTML=back?`<div class="top"><button class="ico" data-mb aria-label="Quay lại">${backIco}</button><h1>${esc(title)}</h1></div>`
+    :`<div class="top"><h1>Trang cá nhân</h1></div><div class="seg mtabs">${ME_TABS.filter(t=>!(ACC.teacher&&t[0]==='friends')).map(([k,n])=>`<button data-mt="${k}" class="${k===sid?'on':''}">${n}${k==='friends'&&newFollowers()?' ●':''}</button>`).join('')}</div>`;
+  if(back)el.querySelector('[data-mb]').onclick=()=>{sfx.tap();back()};
+  el.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{if(b.dataset.mt===sid)return;sfx.tap();meGo(b.dataset.mt)})}
 
 /* ---------- đăng nhập ---------- */
 const normName=s=>String(s||'').normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -355,10 +372,8 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
 function subjects(){show('subj');const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
-     ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}
-    ${GV()?'':`<button class="mon shopm" id="sShop" style="animation-delay:${Object.keys(MON).length*.1}s"><span class="shav">${avatarOf(P,64)}</span><b>Cửa hàng<small>Ví ${bal()} XP · đã sưu tầm ${Object.keys(P.own||{}).length}/${ITEMS.length}</small></b><span>Mua sắm ›</span></button>`}</div>
+     ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}</div>
    ${GV()||typeof pushCard!=='function'?'':pushCard()}
-   ${GV()?'':`<button class="frtile" id="sFr"><span class="frava">${followingOf(P).slice(0,4).map(id=>avatarOf(PLAYERS.find(x=>x.id===id),34)).join('')||avatarOf(P,34)}</span><span><b>Bạn bè</b><small>${followingOf(P).length} đang theo dõi · ${followersOf(ACC.id).length} người theo dõi</small></span>${newFollowers()?`<i class="dot">${newFollowers()} mới</i>`:'<i class="go">›</i>'}</button>`}
    ${GV()?`<div class="foot"><button class="btn alt" id="sBank">Ngân hàng câu hỏi</button><button class="btn alt" id="sRep">Câu báo lỗi${repGroups(false).length?` (${repGroups(false).length}) ●`:''}</button><button class="btn alt" id="sHoi">Câu học sinh hỏi${repGroups(false,true).length?` (${repGroups(false,true).length}) ●`:''}</button><button class="btn alt" id="sAcc">Tài khoản học sinh${ACCS.some(a=>a.reset)?' ●':''}</button><button class="btn alt" id="sOut">Thoát</button></div>`:`<div class="foot"><button class="btn alt" id="sOut">Đăng xuất</button></div>`}`;
   $$('#subjBody .mon').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
     if(!hasMon(m)){sfx.no();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return toast(`Em chưa đăng kí môn ${MON[m]?MON[m].n:m}. Em hỏi thầy để đăng kí nhé.`)}
@@ -366,8 +381,6 @@ function subjects(){show('subj');const td=tramDo();
   if(typeof bindPushCard==='function')bindPushCard();
   if(!chaoDa){chaoDa=1;setTimeout(()=>sfx.hien&&sfx.hien(),250)}
   $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;startTram(td.t,td.i)});
-  $('#sShop')&&($('#sShop').onclick=()=>{sfx.tap();shopFrom='subj';shop()});
-  $('#sFr')&&($('#sFr').onclick=()=>{sfx.tap();frTab=newFollowers()?'followers':'feed';friends()});
   $('#sAcc')&&($('#sAcc').onclick=()=>{sfx.tap();accounts()});$('#sRep')&&($('#sRep').onclick=()=>{sfx.tap();reportsPage()});$('#sHoi')&&($('#sHoi').onclick=()=>{sfx.tap();reportsPage(true)});$('#sBank')&&($('#sBank').onclick=()=>{sfx.tap();bank()});$('#sOut').onclick=()=>{sfx.tap();logout()}}
 function anh(){show('anh');$('#anhBody').innerHTML=`<div class="empty"><div style="width:130px;margin:0 auto">${owlSVG}</div><h2 style="margin-top:8px">Tiếng Anh</h2><p>Bản đồ môn Tiếng Anh đang được chuẩn bị. Cherry sẽ báo em khi mở nhé!</p></div>`}
 
@@ -442,7 +455,8 @@ function jdock(){const el=$('#jdock');if(!el)return;const g=G0(curK),c=counts(),
     {k:'ranked',n:'Thi đấu',ico:emblem(tierMe(),38),c:'#20374a',d:'#120f24',bd:T.c,
       big:()=>`<button class="ptile wide rk" data-go="ranked" style="--c:${T.c};--d:${T.d}">${emblem(tierMe(),56)}<div><b>Thi đấu</b><span>${T.n} · ${progTxt(tierMe(),P)}</span></div><i class="go">Vào trận ›</i></button>`},
     GV()&&{k:'asg',n:'Giao bài',ico:JICO.asg,c:'#3aa8e0',d:'#2584b8',act:asgForm},
-    GV()&&{k:'track',n:'Theo dõi',ico:JICO.track,c:'#2fb787',d:'#1f8a63',act:track}].filter(Boolean);
+    GV()&&{k:'track',n:'Theo dõi',ico:JICO.track,c:'#2fb787',d:'#1f8a63',act:track},
+    {k:'me',n:'Cá nhân',ico:avatarOf(P,40),c:'#d8f0ff',d:'#9cc7dd',badge:newFollowers(),act:()=>profile(ACC.id)}].filter(Boolean);
   if(!items.some(x=>x.k===JOPEN&&x.big))JOPEN='';
   const op=items.find(x=>x.k===JOPEN);
   el.innerHTML=(op?`<div class="jshade" data-close></div><div class="jpanel"><button class="jx" data-close aria-label="Thu gọn">×</button>${op.big()}</div>`:'')+
@@ -1268,20 +1282,20 @@ function achMung(){if(!ACH_Q.length||$('#achC')||!P||!ACC)return;const on=$$('.s
 /* Trang thành tích: 6 nhóm × 3 thẻ gọn. Đạt: huy chương màu + ngày đạt. Chưa đạt: mờ, điều kiện ngắn, thanh tiến độ (7/10). */
 let achOf=null;
 function achList(id){const own=ACC&&id===ACC.id,p=own?P:(PLAYERS.find(x=>x.id===id)||{}),ach=p.ach||{},k=ACH.filter(x=>ach[x.id]).length;achOf=id;show('achv');
-  $('#achTitle').textContent=own?'Thành tích':'Thành tích · '+String(p.nick||p.name||'').slice(0,18);
+  own?meHead('achv'):meHead('achv',()=>profile(id),'Thành tích · '+String(p.nick||p.name||'').slice(0,18));
   const fd=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
   const card=x=>{const on=!!ach[x.id],[v,m]=(ACH_TD[x.id]||(()=>[0,1]))(p),pc=Math.max(0,Math.min(100,v/m*100)),tier=['gold','dia','chal'].includes(x.id);
     return `<div class="ach2${on?' on':''}">${achMedal(x.id,on,38)}<b>${x.n}</b>${on?`<small class="ok">✓ Đạt${fd(ach[x.id])?' '+fd(ach[x.id]):''}</small>`
       :`<small>${x.d}</small><i class="achpb"><i style="width:${pc}%"></i></i><em>${tier?'Đang: '+(TIERS[Math.min(v,TIERS.length-1)]||TIERS[0]).n:Math.min(v,m)+'/'+m}</em>`}</div>`};
   $('#achBody').innerHTML=`<div class="achtop"><span>${achMedal('start',true,44)}</span><div><b>${k}<small>/${ACH.length}</small></b><i class="achpb"><i style="width:${k/ACH.length*100}%"></i></i></div></div>
     ${ACH_NHOM.map(N=>{const xs=N.ids.map(i=>ACH.find(a=>a.id===i)).filter(Boolean);return `<h3 class="achg">${N.n}<small>${xs.filter(x=>ach[x.id]).length}/${xs.length}</small></h3><div class="achs2">${xs.map(card).join('')}</div>`}).join('')}`}
-$('#achBack')&&($('#achBack').onclick=()=>{sfx.tap();profile(achOf||ACC.id)});
 function profile(id){try{profile_(id)}catch(e){console.error(e);show('profile');$('#profBody').innerHTML=`<div class="tbox"><b>Chưa mở được trang cá nhân</b><div style="margin:8px 0;word-break:break-word">Lỗi: ${esc(String(e&&e.message||e))}</div><button class="btn" id="pErr">Quay lại</button></div>`;
-  $('#pBack').onclick=$('#pErr').onclick=()=>{sfx.tap();subjects()}}}
+  $('#pErr').onclick=()=>{sfx.tap();subjects()}}}
 function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{...P,name:ACC.name,khoi:ACC.khoi}:(PLAYERS.find(x=>x.id===id)||{});
+  own?meHead('profile'):meHead('profile',()=>(({board,friends})[profFrom]||friends)(),'Trang của bạn');
   const st=p.st||{},t=own?tierMe():tierP(p),T=TIERS[t],lv=level(p.xp),[a,b]=lvBounds(lv),ach=p.ach||{},stats=p.stats||{};
   $('#profBody').innerHTML=`<div class="pcard"><button class="pava" ${own?'id="pAva"':''}>${avatarOf(p,96)}${own?'<i>Đổi</i>':''}</button>
-     <h2>${esc(p.nick||p.name)}</h2>${titleOf(p)?`<div class="ttlb">${esc(titleOf(p))}</div>`:''}<div class="preal">${esc(p.name||'')} · Khối ${esc(p.khoi||'?')}</div><div class="pfol"><a data-pf="following">${followingOf(p).length} đang theo dõi</a> · <a data-pf="followers">${followersOf(id).length} người theo dõi</a></div>${!own&&ACC&&!ACC.teacher?`<button class="fbtn big${isFollow(id)?' on':''}" id="pFol">${isFollow(id)?'Đang theo dõi':p.follow&&p.follow[ACC.id]?'Theo dõi lại':'Theo dõi'}</button>`:''}${own?'<div class="pbtns"><button class="btn sm alt" id="pNick">Đặt nickname</button><button class="btn sm" id="pShop">Tủ đồ & cửa hàng</button></div>':`<small class="pcol">Bộ sưu tập: ${Object.keys(p.own||{}).length} vật phẩm</small>`}</div>
+     <h2>${esc(p.nick||p.name)}</h2>${titleOf(p)?`<div class="ttlb">${esc(titleOf(p))}</div>`:''}<div class="preal">${esc(p.name||'')} · Khối ${esc(p.khoi||'?')}</div><div class="pfol"><a data-pf="following">${followingOf(p).length} đang theo dõi</a> · <a data-pf="followers">${followersOf(id).length} người theo dõi</a></div>${!own&&ACC&&!ACC.teacher?`<button class="fbtn big${isFollow(id)?' on':''}" id="pFol">${isFollow(id)?'Đang theo dõi':p.follow&&p.follow[ACC.id]?'Theo dõi lại':'Theo dõi'}</button>`:''}${own?'<div class="pbtns"><button class="btn sm alt" id="pNick">Đặt nickname</button></div>':`<small class="pcol">Bộ sưu tập: ${Object.keys(p.own||{}).length} vật phẩm</small>`}</div>
    <div class="pstats"><div>${flame(!st.last_day,26)}<b>${liveStreak(st,vnDay())}</b><small>chuỗi ngày (kỷ lục ${st.best_streak||0})</small></div>
      <div><span class="lvb">${lv}</span><b>${p.xp||0}</b><small>XP · cấp ${lv}</small><i class="xpb"><i style="width:${Math.min(100,((p.xp||0)-a)/(b-a)*100)}%"></i></i></div>
      <div style="--c:${T.c}">${emblem(t,30)}<b>${t>=TOP?pdOf(p.tdh):barPct(t,p.lp)+'%'}</b><small>${T.n} · ${p.matches||0} trận</small></div></div>
@@ -1292,7 +1306,6 @@ function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{..
    ${(Array.isArray(p.seasons)?p.seasons:[]).length?`<h2 class="sect">Các mùa thi đấu</h2><div class="tbox">${p.seasons.slice().reverse().map(x=>`<div class="row2"><span>${esc(x.s)}</span><b>${TIERS[x.t!=null?x.t:tierOf(x.lp)].n}</b></div>`).join('')}</div>`:''}
    ${own?`<h2 class="sect">Tài khoản của em</h2><div class="tbox"><div class="row2"><span>Họ và tên<br><small>Theo đăng kí với thầy, không đổi được</small></span><b>${esc(ACC.name)}</b></div><div class="row2"><span>Khối · Môn</span><b>${esc(ACC.khoi||'')} · ${(ACC.mon||['toan']).map(m=>m===CHUYEN_TOAN?'Chuyên Toán':MON[m]?MON[m].n:m).join(', ')}</b></div>${ACC.teacher?'':`<div class="row2"><span>Mật khẩu</span><button class="btn sm alt" id="pPin">Đổi mật khẩu</button></div>`}<div class="row2"><span>Âm thanh</span><button class="btn sm alt" id="pSnd">${muted?'Đang tắt · Bật':'Đang bật · Tắt'}</button></div></div>`:''}
    ${own&&!ACC.teacher?'<button class="btn alt" id="pOut" style="margin-top:14px">Đăng xuất</button>':''}`;
-  $('#pBack').onclick=()=>{sfx.tap();(({board,area,grades,subj:subjects,anh,journey,ontap:onTap,redo,ranked,shop,friends})[profFrom]||area)()};
   $$('#profBody [data-pf]').forEach(b=>b.onclick=()=>{if(!own||ACC.teacher)return;sfx.tap();frTab=b.dataset.pf;friends()});
   $('#pFol')&&($('#pFol').onclick=()=>{toggleFollow(id);profile(id)});
   $('#pAch').onclick=()=>{sfx.tap();achList(id)};
@@ -1302,7 +1315,7 @@ function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{..
     $$('#panel [data-a]').forEach(b=>b.onclick=()=>{P.avatar=+b.dataset.a;save();syncMine();closeOvl();profile(id)});$('#ac').onclick=closeOvl};
   $('#pNick').onclick=()=>{overlay(`<h2>Nickname</h2><p>Bạn bè thấy nickname cùng họ tên thật của em.</p><form id="nf"><input class="name" id="nm" maxlength="20" value="${esc(P.nick)}" placeholder="Ví dụ: Cherry 8A"><button class="btn" type="submit">Lưu</button></form><button class="btn alt" id="nc">Hủy</button>`);
     $('#nc').onclick=closeOvl;$('#nf').onsubmit=e=>{e.preventDefault();P.nick=$('#nm').value.trim().slice(0,20);save();syncMine();closeOvl();profile(id)}};
-  $('#pShop').onclick=()=>{sfx.tap();shopFrom='profile';shop()};$('#pSnd').onclick=()=>{setMute(!muted);profile(id)};
+  $('#pSnd').onclick=()=>{setMute(!muted);profile(id)};
   $('#pOut')&&($('#pOut').onclick=()=>logout())}
 
 /* ---------- XP, tuần, mùa giải ---------- */
@@ -1375,9 +1388,9 @@ function tutorial(){const S=[['Chào em, mình là Cherry!','Mình sẽ đồng 
   const end=()=>{P.tut=1;save();syncMine();closeOvl()};go()}
 
 /* ---------- cửa hàng ---------- */
-let shopTab='hat',shopF='all',tryEq=null,shopSel=null,shopFrom='subj';
+let shopTab='hat',shopF='all',tryEq=null,shopSel=null;
 const fmtXP=n=>Number(n).toLocaleString('vi-VN');
-function shop(){show('shop');if(!tryEq)tryEq={...(P.eq||{})};const own=P.own||{},nOwn=Object.keys(own).length;
+function shop(){show('shop');meHead('shop');if(!tryEq)tryEq={...(P.eq||{})};const own=P.own||{},nOwn=Object.keys(own).length;
   const list=ITEMS.filter(x=>shopTab==='special'?x.special:x.slot===shopTab&&!x.special).filter(x=>shopF==='all'||(shopF==='own')===!!own[x.id]);
   const sel=shopSel&&ITEM[shopSel];
   $('#shopBody').innerHTML=`<div class="shhead"><div class="shprev">${avatar(P.avatar,112,tryEq)}</div><div class="shinfo"><b>${esc(P.nick||ACC.name)}</b>${tryEq.title&&ITEM[tryEq.title]?`<em class="ttl">${esc(ITEM[tryEq.title].name)}</em>`:''}
@@ -1399,8 +1412,7 @@ function shop(){show('shop');if(!tryEq)tryEq={...(P.eq||{})};const own=P.own||{}
       save();syncMine();checkAch();shop()})}else bar.classList.remove('on');
   $$('#shopBody [data-st]').forEach(b=>b.onclick=()=>{sfx.tap();shopTab=b.dataset.st;shopSel=null;tryEq={...P.eq};shop()});
   $$('#shopBody [data-sf]').forEach(b=>b.onclick=()=>{sfx.tap();shopF=b.dataset.sf;shop()});
-  $$('#shopBody [data-it]').forEach(b=>b.onclick=()=>{sfx.tap();const x=ITEM[b.dataset.it];shopSel=x.id;tryEq={...P.eq,[x.slot]:x.id};const y=$('#shopBody').scrollTop;shop();$('#shopBody').scrollTop=y});
-  $('#shBack').onclick=()=>{sfx.tap();shopSel=null;tryEq=null;$('#shopBar').classList.remove('on');shopFrom==='profile'?profile(ACC.id):shopFrom==='subj'?subjects():area()}}
+  $$('#shopBody [data-it]').forEach(b=>b.onclick=()=>{sfx.tap();const x=ITEM[b.dataset.it];shopSel=x.id;tryEq={...P.eq,[x.slot]:x.id};const y=$('#shopBody').scrollTop;shop();$('#shopBody').scrollTop=y});}
 
 /* ---------- giáo viên: chú ý, báo cáo phụ huynh, thời gian màn ---------- */
 /* Bài kiểm tra thăng hạng 14 ngày gần nhất + em đang chờ thi (đầy thanh) */
@@ -1474,7 +1486,7 @@ function feedItems(){const ids=Object.keys(myFollow()),lim=Date.now()-14*864e5,o
     for(const h of (p.hist||[]).slice(-5))if(h.d>0&&Date.parse(h.at)>lim)out.push({p,at:h.at,ico:emblem(tierP(p),28),txt:`thắng trận thi đấu <b>+${h.d}</b> điểm`});
     for(const [k,at] of Object.entries(p.own||{})){const it=ITEM[k];if(it&&typeof at==='string'&&Date.parse(at)>lim&&it.rar>=1)out.push({p,at,ico:`<span class="fic">🎁</span>`,txt:`sưu tầm <b>${esc(it.name)}</b> <i style="color:${RAR[it.rar].c};font-style:normal">${RAR[it.rar].n}</i>`})}}
   return out.sort((a,b)=>b.at.localeCompare(a.at)).slice(0,60)}
-function friends(){show('friends');const me=ACC.id,fl=followingOf(P),fw=followersOf(me),nf=newFollowers();
+function friends(){show('friends');meHead('friends');const me=ACC.id,fl=followingOf(P),fw=followersOf(me),nf=newFollowers();
   const tabs=[['feed','Bảng tin'],['following',`Đang theo dõi (${fl.length})`],['followers',`Người theo dõi (${fw.length})${nf?' ●':''}`],['search','Tìm bạn']];
   let body='';
   if(frTab==='feed'){const it=feedItems();body=it.length?it.map(x=>`<button class="fitem" data-p="${x.p.id}">${avatarOf(x.p,40)}<span class="ftx"><b>${esc(x.p.nick||x.p.name)}</b> ${x.txt}<small>${ago(x.at)}</small></span>${x.ico}</button>`).join('')
@@ -1487,14 +1499,12 @@ function friends(){show('friends');const me=ACC.id,fl=followingOf(P),fw=follower
     body=`<div class="fsearch"><input class="name" id="fq" placeholder="Gõ tên hoặc nickname…" value="${esc(frQ)}" autocomplete="off"></div>
       <div class="seg sm">${['',...KHOI].map(k=>`<button data-fk="${k}" class="${k===frK?'on':''}">${k||'Tất cả'}</button>`).join('')}</div>
       <p class="tnote2">${q?`${L.length} kết quả`:'Gợi ý cho em'}</p>${L.slice(0,40).map(p=>personRow(p)).join('')||'<div class="tempty">Không tìm thấy bạn nào.</div>'}`}
-  $('#frBody').innerHTML=`<div class="fhead">${avatarOf(P,56)}<div><b>${esc(P.nick||ACC.name)}</b><small><a data-ft="following">${fl.length} đang theo dõi</a> · <a data-ft="followers">${fw.length} người theo dõi</a></small></div></div>
-    <div class="shtabs">${tabs.map(([k,n])=>`<button data-ft="${k}" class="${k===frTab?'on':''}">${n}</button>`).join('')}</div>${body}`;
+  $('#frBody').innerHTML=`<div class="shtabs">${tabs.map(([k,n])=>`<button data-ft="${k}" class="${k===frTab?'on':''}">${n}</button>`).join('')}</div>${body}`;
   $$('#frBody [data-ft]').forEach(b=>b.onclick=()=>{sfx.tap();frTab=b.dataset.ft;friends()});
   $$('#frBody [data-fk]').forEach(b=>b.onclick=()=>{sfx.tap();frK=b.dataset.fk;friends()});
   $$('#frBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='friends';profile(b.dataset.p)});
   $$('#frBody [data-f]').forEach(b=>b.onclick=()=>{toggleFollow(b.dataset.f);const y=$('#frBody').scrollTop;friends();$('#frBody').scrollTop=y});
-  const fq=$('#fq');if(fq){let tm;fq.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{frQ=fq.value;friends();const n=$('#fq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)}}
-  $('#frBack').onclick=()=>{sfx.tap();subjects()}}
+  const fq=$('#fq');if(fq){let tm;fq.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{frQ=fq.value;friends();const n=$('#fq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)}}}
 /* đổi mật khẩu ngay trong app (bản artifact: kiểm tra trên máy) */
 async function changePin(o,n){const a=ACCS.find(x=>x.id===ACC.id);if(!a)throw new Error('Không tìm thấy tài khoản');
   if(await hashPin(a.salt,o)!==a.ph)throw new Error('Mật khẩu hiện tại chưa đúng.');await DB.doc('accounts/'+a.id).update({ph:await hashPin(a.salt,n),reset:false,isDefault:false})}
