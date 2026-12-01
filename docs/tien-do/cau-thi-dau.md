@@ -13,7 +13,11 @@
 - `docs/soan-bai.md` mục Kho Thi đấu: cập nhật số câu, phân mức, luật không trùng, nói rõ app tự soát.
 - Chưa commit (thầy chưa cho).
 
-## Trạng thái ghi Supabase (bản nháp)
+## 01/12 (lượt 4) — đã ghi đủ lên Supabase
+- Thầy: "Tất cả các thay đổi có thể ghi trực tiếp trên supabase vì app đang tạm dừng". 21 đợt còn lại đã ghi (3 trợ lý, md5 khớp cả 21). File `docs/thi-dau/kho-thi-dau-cho-ghi.sql` không cần chạy nữa (chạy lại cũng không ghi trùng).
+- Kho Thi đấu HK1 hiện có: 16 chương mới × 40 câu (nháp, chờ Duyệt) + 4 chương cũ đã duyệt (6-c3: 59, 9-c2: 51, 9-c3: 68, 9-c4: 54).
+
+## Trạng thái ghi Supabase (bản nháp, lịch sử)
 - Đã ghi, khớp md5: 6-c1 (2 đợt), 6-c2 (2), 8-c1 (2), 8-c2 đợt 1, 9-c1 (2), 9-c5 (2).
 - Đã soát xong, CHỜ THẦY CHẠY SQL (thầy chọn 01/12): 21 đợt — 6-c4, 6-c5, 7-c1…c5, 8-c2 đợt 2, 8-c3, 8-c4, 8-c5 — gộp trong `docs/thi-dau/kho-thi-dau-cho-ghi.sql`, có bảng đối chiếu md5 ở cuối (mọi dòng phải `true`). Sinh lại bằng `gop-sql.mjs` (thư mục ghi chú chung) nếu sửa file.
 - Tổng HK1 sau khi chạy: 16 chương × 40 = 640 câu mới. 4 chương đã có Kho cũ (6-c3, 9-c2, 9-c3, 9-c4) chưa soạn thêm, chờ thầy duyệt danh sách bỏ câu trùng.
