@@ -101,6 +101,7 @@
 #thChatDiagnostics button {display:block;width:100%;text-align:left;padding:6px 9px;white-space:normal}
 #thChatDiagnostics button.tnote {color:#755315;background:#fff5d4;border:1px solid #e8d197;border-radius:8px}
 /* Trang chỉ có Tóm tắt (phần Lý thuyết riêng) */
+.chat-sumface {width:44px;height:44px;flex:none;object-fit:contain}
 .chat-sumtitle {flex:1;display:flex;flex-direction:column;line-height:1.2;padding-block:2px}
 .chat-sumtitle small {color:var(--chat-muted);font-size:12.5px;font-weight:600}
 .chat-sumtitle b {font:800 19px/1.15 "Baloo 2",system-ui,sans-serif}
@@ -326,9 +327,13 @@ button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-rad
 
 /* Màn tổng kết trạm (thầy góp 01/12/2026): cùng khuôn màn giới thiệu. Cherry nhún khoảng 1 giây (3 sao: thêm hoa giấy CSS),
    sao hiện dần, Quả Cherry vàng, "Cậu vừa học được" (tiêu đề thẻ chính), chấm tiến độ bài, nút ở đáy. Đọc hết ở 390×844. */
-.mb-ket-on>:not(.mb-ket):not(dialog):not(.chat-toast){display:none}
+.mb-ket-on>:not(.mb-ket):not(dialog):not(.chat-toast):not(.mb-bye){display:none}
 /* "Cần nhớ" + Ôn nhanh (thầy chốt 01/12/2026): chip ở màn giới thiệu, nút "Ôn lại" trong phản hồi sai, lớp Ôn nhanh phủ màn đang học */
-.mb-on-open>:not(.mb-on):not(dialog):not(.chat-toast){display:none}
+.mb-bye{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.94);animation:mbBye .2s ease-out}
+.mb-bye img{width:150px;height:150px;object-fit:contain}
+.mb-bye p{margin:0;font:800 22px "Baloo 2",system-ui,sans-serif;color:#37464d}
+@keyframes mbBye{from{opacity:0}to{opacity:1}}
+.mb-on-open>:not(.mb-on):not(dialog):not(.chat-toast):not(.mb-bye){display:none}
 .mb-on{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
 .mb-on>.cherry-chat{flex:1;min-height:0}
 .mb-onkick{font:800 13px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.03em;text-transform:uppercase}

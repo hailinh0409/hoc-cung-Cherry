@@ -122,7 +122,7 @@ test('bật màn theo bước đúng các bài đã duyệt, theo mã bài', () 
 });
 
 test('màn tổng kết trạm: nét mặt theo sao, "Cậu vừa học được" là tiêu đề thẻ chính (tối đa 3), không có thì lấy mục tiêu', () => {
-  assert.equal(chatKetMat(3), 'vui');
+  assert.equal(chatKetMat(3), 'an-mung');
   assert.equal(chatKetMat(2), 'khen');
   assert.equal(chatKetMat(1), 'khen');
   assert.equal(chatKetMat(0), 'dong-vien');
@@ -239,14 +239,32 @@ test('nét mặt Cherry: hỏi suy-nghi, thẻ y-tuong, đúng khen, đúng ngay
   assert.equal(chatMood(q, {}), 'suy-nghi');
   assert.equal(chatMood(q, { sai: 1 }), 'dong-vien'); // chọn sai, chưa chọn lại
   assert.equal(chatMood(q, { correct: true, sai: 1 }), 'khen');
-  assert.equal(chatMood(q, { correct: true }, false, 3), 'ngac-nhien');
+  // 8 ảnh mới (thầy duyệt 02/12/2026): an-mung, buon-tiec, co-len, hoi-hop, thi-tham, chi-tay
+  assert.equal(chatMood(q, { correct: true }, false, 3), 'an-mung');
   assert.equal(chatMood(q, { correct: true }, false, 4), 'vui');
+  assert.equal(chatMood(q, { sai: 2 }), 'buon-tiec'); // sai lần 2 trong cùng câu
+  assert.equal(chatMood(q, {}, false, 0, { truocSai: true }), 'co-len'); // câu mới ngay sau câu vừa sai
   assert.equal(chatMood(m, { msg: 'Biến ở mẫu!' }), 'dong-vien');
+  assert.equal(chatMood(sao, {}), 'co-len'); // câu lấy sao khó (không \vuasuc)
+  assert.equal(chatMood({ type: 'sao', q: { vuasuc: true } }, {}), 'suy-nghi');
+  assert.equal(chatMood(sao, { sel: 1 }), 'hoi-hop'); // đã chọn, chờ Kiểm tra
+  assert.equal(chatMood(sao, { goiy: true }), 'thi-tham');
   assert.equal(chatMood(sao, { tries: 1 }), 'dong-vien');
+  assert.equal(chatMood(sao, { tries: 1, done: true, last: false }), 'buon-tiec');
   assert.equal(chatMood(sao, { done: true, last: true }), 'khen');
-  assert.equal(chatMood({ type: 'read', kind: 'dinhnghia' }, {}), 'y-tuong');
-  assert.equal(chatMood({ type: 'vidu' }, {}), 'y-tuong');
+  assert.equal(chatMood({ type: 'read', kind: 'dinhnghia' }, {}), 'y-tuong'); // gọi tên ý mới
+  assert.equal(chatMood({ type: 'read', kind: 'quytac' }, {}), 'chi-tay');
+  assert.equal(chatMood({ type: 'vidu' }, {}), 'chi-tay');
   assert.equal(chatMood({ type: 'read', kind: 'luuy' }, {}), 'ngac-nhien');
+  const { chatTruocSai } = await import('../client/chat.js');
+  assert.equal(chatTruocSai([q, { type: 'read' }, q], [{ correct: true, sai: 1 }, {}, {}], 2), true);
+  assert.equal(chatTruocSai([q, q], [{ correct: true }, {}], 1), false);
+  // đủ 15 ảnh, file riêng (không nhúng app)
+  const art = readFileSync(new URL('../client/art.js', import.meta.url), 'utf8');
+  for (const n of ['buon-tiec', 'co-len', 'an-mung', 'chi-tay', 'thi-tham', 'doc-sach', 'hoi-hop', 'tam-biet']) {
+    assert.match(art, new RegExp("'" + n + "'"));
+    assert.ok(readFileSync(new URL(`../public/cherry/${n}.webp`, import.meta.url)).length < 25000, n);
+  }
   // chuỗi đúng ngay: thẻ không ngắt chuỗi; câu có lần sai đếm lại
   const sc = [q, { type: 'read', kind: 'quytac' }, m, q, sao, q];
   const v = [{ correct: true }, {}, { correct: true }, { correct: true, sai: 1 }, { done: true, last: true }, { correct: true }];
@@ -257,7 +275,9 @@ test('nét mặt Cherry: hỏi suy-nghi, thẻ y-tuong, đúng khen, đúng ngay
   // đổi nét mặt mượt, ảnh tải trước
   const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
   assert.match(chat, /function doiMat\(img, src\)/);
-  assert.match(chat, /chatMood\(sc, state, !g, chatChuoiDung\(screens, visits, ids\.at\(-1\)\)\)/);
+  assert.match(chat, /chatMood\(sc, state, !g, chatChuoiDung\(screens, visits, ids\.at\(-1\)\), \{ truocSai: chatTruocSai\(screens, visits, ids\[0\]\) \}\)/);
+  assert.match(chat, /tamBiet\(\(\) => options\.onClose\?\.\(\)\)/); // thoát trạm: tam-biet
+  assert.match(chat, /chatImg\('doc-sach'\)/); // Tóm tắt, Ôn nhanh: doc-sach
   const tt = readFileSync(new URL('../client/tai-truoc.js', import.meta.url), 'utf8');
   assert.match(tt, /Object\.values\(CHERRY_IMG\)/);
   // Cherry cùng cỡ, cùng chỗ mọi màn: bong bóng cao tối thiểu 3 dòng, màn không lời vẫn giữ chỗ; ước màn tính cỡ này

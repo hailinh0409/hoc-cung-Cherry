@@ -280,3 +280,21 @@ chạm "Ôn lại" trong phản hồi sai, bấm "Gợi ý" ở câu lấy sao �
 021, 066, 104, 138 (Gợi ý câu lấy sao: Cherry nói một dòng hướng đi trong bong bóng).
 
 Sau vòng này sửa thêm một chỗ nhìn thấy ở 047–048: nút "Ôn lại" trong dải phản hồi bị ăn kiểu nút to của dock (ảnh đầu) rồi mất gạch chân (ảnh sau); đã đặt riêng kiểu chữ liên kết.
+
+### Vòng 4b: 8 nét mặt mới (thầy duyệt 02/12/2026)
+
+Ảnh trong `vong4/net-mat-moi/` (147 màn, có thêm chọn sai lần 2 và bấm "Về bản đồ") và `vong4/net-mat-moi/dung-ngay/` (119 màn, đúng ngay mọi câu).
+0 màn cuộn, 0 lỗi console, Cherry cùng một chỗ ở mọi màn.
+
+| Nét mặt mới | Ảnh tiêu biểu |
+|---|---|
+| `buon-tiec` (sai lần 2 cùng câu) | net-mat-moi/005 |
+| `co-len` (câu sau câu vừa sai, câu lấy sao khó) | net-mat-moi/007, dung-ngay/023 |
+| `thi-tham` (mở Gợi ý) | net-mat-moi/022 |
+| `hoi-hop` (đã chọn, chờ Kiểm tra) | net-mat-moi/024 |
+| `chi-tay` (thẻ quy tắc, ví dụ) | net-mat-moi/055 |
+| `doc-sach` (Ôn nhanh) | net-mat-moi/037–038 |
+| `an-mung` (đúng liền 3 câu, tổng kết 3 sao) | dung-ngay/010, net-mat-moi/146 |
+| `tam-biet` ("Về bản đồ") | net-mat-moi/147 |
+
+Lần chạy đầu có một màn cuộn 6 px (câu lấy sao Đ/S làm lại đúng kèm lời giải); đã bỏ nhãn "Câu tương tự" khi câu đã xong ở màn theo bước.

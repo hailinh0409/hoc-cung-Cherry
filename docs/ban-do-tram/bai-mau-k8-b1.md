@@ -54,18 +54,25 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
   - Viết `\cherry{…}` riêng, ngắn, hợp nội dung trước **mỗi** lệnh sẽ thành một màn: trước `\luuy` (vd "Biến không ghi số mũ thì sao?"), trước câu thử đứng một mình (vd "Chia cho số hay chia cho biến đây?"). Lệnh `\lamhinh` lên bong bóng cũng tính là lời.
   - `\luuy` và câu thử có thể bị tách thành hai màn khi không vừa; khi ấy cả hai cần lời riêng. Cứ viết `\cherry` trước cả hai; nếu vừa một màn thì hai câu hiện chung bong bóng.
   - `kiem-tram.mjs` cảnh báo màn chưa có lời riêng. Màn nào vẫn thiếu thì app thêm một câu dự phòng ngắn theo loại màn (thẻ, lưu ý, ví dụ, câu thử, kéo thả), nhưng câu riêng bao giờ cũng tốt hơn.
-- **Nét mặt Cherry đổi theo tình huống** (app tự làm, bài không viết gì; chỉ dùng 7 ảnh sẵn có, đổi mờ dần 0,2 giây, ảnh tải trước ở màn giới thiệu):
+- **Nét mặt Cherry đổi theo tình huống** (app tự làm, bài không viết gì; 15 ảnh trong `public/cherry/`, file riêng không nhúng app, đổi mờ dần 0,2 giây, ảnh tải trước ở màn giới thiệu; 8 ảnh mới thầy duyệt 02/12/2026):
 
   | Tình huống | Nét mặt |
   |---|---|
   | Màn giới thiệu bài, trạm | `chao` |
   | Đưa câu hỏi, chờ trả lời | `suy-nghi` |
-  | Ra thẻ kiến thức, ví dụ | `y-tuong` |
+  | Câu ngay sau một câu vừa sai; câu lấy sao khó (không `\vuasuc`) | `co-len` |
+  | Đã chọn đáp án câu lấy sao, chờ bấm Kiểm tra | `hoi-hop` |
+  | Mở Gợi ý | `thi-tham` |
+  | Thẻ gọi tên ý mới (định nghĩa) | `y-tuong` |
+  | Thẻ quy tắc, tính chất, ví dụ, màn chỉ hình | `chi-tay` |
   | Ra thẻ Lưu ý | `ngac-nhien` |
   | Trả lời đúng | `khen` |
-  | Đúng ngay lần đầu liền 3, 5… câu | `ngac-nhien`; liền 4, 6… câu: `vui` |
-  | Chọn, kéo, chạm sai | `dong-vien` |
-  | Tổng kết trạm | 3 sao `vui`, 1–2 sao `khen`, 0 sao `dong-vien` |
+  | Đúng ngay lần đầu liền 3, 5… câu | `an-mung`; liền 4, 6… câu: `vui` |
+  | Chọn, kéo, chạm sai lần đầu | `dong-vien` |
+  | Sai lần 2 trở lên trong cùng câu (câu lấy sao: lần hai vẫn sai) | `buon-tiec` |
+  | Ôn nhanh, trang Tóm tắt lý thuyết | `doc-sach` |
+  | Tổng kết trạm | 3 sao `an-mung`, 1–2 sao `khen`, 0 sao `dong-vien` |
+  | Thoát trạm (nút ×, "Về bản đồ") | `tam-biet` (Cherry vẫy tay "Hẹn gặp lại" 0,7 giây) |
 
 ## 4. Trình bày trên điện thoại
 
