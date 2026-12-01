@@ -310,6 +310,51 @@
 @keyframes mb-in{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.mb-iface,.mb-ibub{animation:none}}
 
+/* Màn tổng kết trạm (thầy góp 01/12/2026): cùng khuôn màn giới thiệu. Cherry nhún khoảng 1 giây (3 sao: thêm hoa giấy CSS),
+   sao hiện dần, Quả Cherry vàng, "Cậu vừa học được" (tiêu đề thẻ chính), chấm tiến độ bài, nút ở đáy. Đọc hết ở 390×844. */
+.mb-ket-on>:not(.mb-ket):not(dialog):not(.chat-toast){display:none}
+.mb-ket{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;background:#fff}
+.mb-ket .mb-ihero{position:relative;padding:8px 18px}
+.mb-ket .mb-iface{width:min(130px,17vh);height:min(130px,17vh);animation:mb-pop .45s ease-out both,mb-nhun .5s .5s ease-in-out 1}
+.mb-ket .mb-ibub{margin-top:10px;padding:8px 16px}
+.mb-kkick{margin:10px 0 0;font:800 15px/1.3 "Baloo 2",Nunito,system-ui,sans-serif;color:#526b72;max-width:420px}
+.mb-kstars{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.mb-kstars svg{width:44px;height:44px;animation:mb-pop .4s ease-out both}
+.mb-kstars svg:nth-child(1){animation-delay:.35s}.mb-kstars svg:nth-child(2){animation-delay:.6s}.mb-kstars svg:nth-child(3){animation-delay:.85s}
+.mb-kqua{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;font:800 17px Nunito,system-ui,sans-serif;color:#9a5d00;animation:mb-in .35s 1s ease-out both}
+.mb-kqua>span{display:inline-flex;align-items:center;gap:5px}
+.mb-kqua small{font:700 13px Nunito,system-ui,sans-serif;color:#8a979c}
+.mb-kchest b{color:#37464d}
+.mb-khoc{margin-top:10px;width:100%;max-width:420px;border:2px solid #f5c84c;background:#fff8e1;border-radius:16px;padding:8px 14px;text-align:left;animation:mb-in .35s 1.1s ease-out both}
+.mb-khead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mb-khead b{font:800 13px Nunito,system-ui,sans-serif;color:#b7791f;letter-spacing:.06em;text-transform:uppercase}
+.cherry-chat .mb-khead button{border:0;background:none;padding:2px 0;min-height:0;box-shadow:none;color:#c2410c;font:800 14px Nunito,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.mb-khoc ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.mb-khoc li{position:relative;padding-left:22px;font:400 20px/1.35 var(--nd-phong);color:#37464d}
+.mb-khoc li::before{content:"✓";position:absolute;left:0;top:0;color:#2f9e44;font:800 17px/1.5 Nunito,system-ui,sans-serif}
+.mb-khoc li small{font:800 12px Nunito,system-ui,sans-serif;color:#b7791f;text-transform:uppercase;letter-spacing:.04em}
+.mb-kdots{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.mb-kdots i{width:14px;height:14px;border-radius:50%;background:#e6ebed}
+.mb-kdots i.on{background:#ffd23f;box-shadow:inset 0 0 0 2px #d6a90b}.mb-kdots i.weak{background:#ffe9b8}
+.mb-kdots i.cur{outline:3px solid #ff8a3d55;outline-offset:2px}
+.mb-kdots span{margin-left:4px;font:800 13px Nunito,system-ui,sans-serif;color:#8a979c}
+.mb-kbtns{margin-top:auto;display:grid;gap:8px;padding:12px 14px max(16px,env(safe-area-inset-bottom));border-top:2px solid #eef2f3}
+.cherry-chat .mb-kbtns .mb-kgo{flex:1;min-height:56px;border:0;font:800 19px "Baloo 2",system-ui,sans-serif;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;border-radius:16px;letter-spacing:.03em;text-transform:uppercase}
+.mb-ket3 .mb-kbtns .mb-kgo{background:#2f9e44!important;box-shadow:0 4px 0 #237032!important}
+.cherry-chat .mb-kbtns .mb-side{flex:1;min-height:46px;border-radius:14px}
+/* hoa giấy (chỉ 3 sao): 14 mảnh rơi một lần, khoảng 1,2 giây */
+.mb-kfx{position:absolute;inset:0 0 auto;height:260px;pointer-events:none;overflow:hidden}
+.mb-kfx i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;background:#ffd23f;opacity:0;animation:mb-hoa 1.2s ease-in both}
+.mb-kfx i:nth-child(3n+1){background:#ff8a3d}.mb-kfx i:nth-child(3n+2){background:#2fd18b}.mb-kfx i:nth-child(4n){background:#5ad1e6}
+.mb-kfx i:nth-child(1){left:6%;animation-delay:.05s}.mb-kfx i:nth-child(2){left:14%;animation-delay:.3s}.mb-kfx i:nth-child(3){left:21%;animation-delay:.12s}
+.mb-kfx i:nth-child(4){left:29%;animation-delay:.4s}.mb-kfx i:nth-child(5){left:36%;animation-delay:.2s}.mb-kfx i:nth-child(6){left:43%;animation-delay:.02s}
+.mb-kfx i:nth-child(7){left:50%;animation-delay:.33s}.mb-kfx i:nth-child(8){left:57%;animation-delay:.15s}.mb-kfx i:nth-child(9){left:64%;animation-delay:.45s}
+.mb-kfx i:nth-child(10){left:71%;animation-delay:.08s}.mb-kfx i:nth-child(11){left:78%;animation-delay:.27s}.mb-kfx i:nth-child(12){left:85%;animation-delay:.1s}
+.mb-kfx i:nth-child(13){left:91%;animation-delay:.38s}.mb-kfx i:nth-child(14){left:97%;animation-delay:.22s}
+@keyframes mb-hoa{0%{opacity:1;transform:translateY(0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translateY(250px) rotate(540deg)}}
+@keyframes mb-nhun{0%,100%{transform:none}30%{transform:translateY(-12px)}55%{transform:translateY(0) scaleY(.96)}75%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.mb-ket .mb-iface,.mb-kstars svg,.mb-kqua,.mb-khoc{animation:none}.mb-kfx{display:none}}
+
 /* ---- Phông NỘI DUNG bài học: LM Sans (thầy chốt 01/12/2026) ----
    Chỉ chữ đọc của bài: lời Cherry, thân thẻ kiến thức, đề, phương án, phản hồi đúng/sai, lời giải, tóm tắt.
    Tiêu đề (tên bài, tên trạm, tên thẻ), nhãn kiểu "QUY TẮC", nút, thanh trên giữ phông giao diện.

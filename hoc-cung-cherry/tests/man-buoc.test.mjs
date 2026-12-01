@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseBank } from '../lib/latex.js';
-import { chatPlan, chatGroups, chatTapNow, chatMauAuto, chatIntro } from '../client/chat.js';
+import { chatPlan, chatGroups, chatTapNow, chatMauAuto, chatIntro, chatKetMat, chatKetHoc, CHAT_THE_CHINH } from '../client/chat.js';
 import { uocMan, caoChu, rongChu, VUA_MAN } from '../lib/vua-man.js';
 const chatGroupsReal = chatGroups;
 import { hinhHocPick, hinhHocCheck, hinhHocReady } from '../client/hinhhoc.js';
@@ -116,6 +116,48 @@ test('bật màn theo bước đúng các bài đã duyệt, theo mã bài', () 
   const set = src.match(/MAN_BUOC=new Set\(\[([^\]]*)\]\)/)[1].match(/k\d+-b\d+/g);
   assert.deepEqual(set.sort(), ['k6-b12', 'k6-b4', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b8']);
   assert.match(src, /buoc:manBuoc\(t\)/);
+});
+
+test('màn tổng kết trạm: nét mặt theo sao, "Cậu vừa học được" là tiêu đề thẻ chính (tối đa 3), không có thì lấy mục tiêu', () => {
+  assert.equal(chatKetMat(3), 'vui');
+  assert.equal(chatKetMat(2), 'khen');
+  assert.equal(chatKetMat(1), 'khen');
+  assert.equal(chatKetMat(0), 'dong-vien');
+  const ten = tr => chatKetHoc(tr).map(h => h.title);
+  const k8 = bai('k8-b1').trams;
+  assert.deepEqual(ten(k8[0]), ['Đơn thức']); // bỏ Lưu ý "Cần nhớ"
+  assert.deepEqual(ten(k8[1]), ['Đơn thức thu gọn', 'Hệ số, phần biến', 'Thu gọn đơn thức']);
+  assert.deepEqual(chatKetHoc(k8[3]).map(h => h.kind), ['dinhnghia', 'quytac']);
+  assert.deepEqual(ten(bai('k6-b12').trams[1]), ['Bội chung nhỏ nhất', 'Ba bước tìm BCNN']);
+  assert.deepEqual(ten(bai('k6-b4').trams[1]), ['Phép trừ', 'Hiệu thay đổi thế nào']);
+  // mọi trạm của các bài màn theo bước đều có ít nhất một dòng
+  for (const ma of ['k6-b4', 'k6-b12', 'k7-b12', 'k7-b18', 'k8-b8', 'k8-b1']) for (const tr of bai(ma).trams) {
+    const h = chatKetHoc(tr);
+    assert.ok(h.length >= 1 && h.length <= 3, ma + ' ' + tr.name);
+    assert.ok(h.every(x => CHAT_THE_CHINH.includes(x.kind)), ma + ' ' + tr.name);
+  }
+  // trạm chỉ có lưu ý: lấy \muctieu; trùng tiêu đề thì một dòng; quá 3 thì cắt
+  const read = (kind, title) => ({ type: 'read', kind, title });
+  const tram = screens => ({ goal: 'Mục tiêu trạm.', chat: { parts: [{ screens }] } });
+  assert.deepEqual(chatKetHoc(tram([read('luuy', 'Cần nhớ')])), [{ kind: '', title: 'Mục tiêu trạm.' }]);
+  assert.deepEqual(ten(tram([read('quytac', 'A'), read('tinhchat', 'A'), read('dinhly', 'B'), read('congthuc', 'C'), read('dinhnghia', 'D')])), ['A', 'B', 'C']);
+  assert.deepEqual(chatKetHoc({}), []);
+  // chỉ màn theo bước có màn tổng kết; chat cũ giữ màn kết cũ
+  const src = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
+  assert.match(src, /ket:mb\?tramKet\(t,i,st,/);
+  assert.match(src, /const st=nOk===res\.length\?3:nOk\?2:nFix\?1:0/); // thang sao không đổi
+  const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
+  assert.match(chat, /if \(sc\.type === 'closing' && visits\[index\]\.result\?\.ket\) showKet/);
+});
+
+test('âm thanh bước không tính điểm: đi qua sfx của app (theo nút tắt âm), không thêm file', () => {
+  const fx = readFileSync(new URL('../client/fx.js', import.meta.url), 'utf8');
+  for (const k of ['dung', 'sai', 'chon', 'hien', 'tiep', 'ket0', 'ket', 'ket3']) assert.match(fx, new RegExp('\\b' + k + ':\\(\\)=>'), k);
+  assert.match(fx, /function tone\([^)]*\)\{if\(muted\)return;/);
+  const lesson = readFileSync(new URL('../client/lesson.js', import.meta.url), 'utf8');
+  assert.match(lesson, /sfx:typeof sfx==='object'\?sfx:null/);
+  const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
+  for (const k of ['dung', 'sai', 'tiep', 'hien']) assert.match(chat, new RegExp(`am\\('${k}'\\)|'${k}'`), k);
 });
 
 test('màn giới thiệu: trạm 1 giới thiệu bài, trạm 2 trở đi giới thiệu trạm, làm lại lấy sao thì không', () => {

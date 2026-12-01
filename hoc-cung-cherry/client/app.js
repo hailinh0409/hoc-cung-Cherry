@@ -1609,12 +1609,13 @@ function revive(){overlay(`<div style="width:96px;margin:0 auto">${cherrySVG('do
   $('#rv1').onclick=()=>{closeOvl();G.hearts=3;G.revived=true;G.needRevive=false;hud();G.over?finish():renderQ()};$('#rv2').onclick=()=>{closeOvl();startLevel(G.i)};$('#rv3').onclick=()=>{closeOvl();journey()}}
 
 // Ghi kết quả một chặng/trạm (dùng chung cho màn câu hỏi và câu lấy sao trong chat của trạm). Trả về chuỗi ngày học (hoặc null).
-function passLevel(t,i,pass,st,score,sec,noHint){const k=key(t,i);let s=null;
+// quiet: không phát âm/pháo giấy ở đây (màn tổng kết trạm của màn theo bước tự phát, client/chat.js showKet)
+function passLevel(t,i,pass,st,score,sec,noHint,quiet){const k=key(t,i);let s=null;
   const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
   if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
   if(pass){const first=!(P.best[k]>0),ob=P.best[k]||0;if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
     if(first){P.stats.levels++;addXP(20*st)}addCV(cvSao(ob,st));hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
-    save();sfx.win();confetti(140,.3);s=bumpStreak();syncMine();checkAch()}else save();
+    save();if(!quiet){sfx.win();confetti(140,.3)}s=bumpStreak();syncMine();checkAch()}else save();
   return s}
 function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.cv?` <b class="cvp">+${s.cv}${cvIco(18)}</b>`:''}${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
 function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000),tm=`<div><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>thời gian</div>`,nOk=G.qs.length-G.miss;

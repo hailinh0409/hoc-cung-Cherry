@@ -115,6 +115,22 @@ export function chatIntro(trams, i, lesson, mode) {
     kick: `Trạm ${i + 1}/${trams.length}`, goal: trams[i].goal || '',
   };
 }
+/* Màn tổng kết trạm (thầy góp 01/12/2026: "kết thúc một trạm chưa có gì để đánh dấu"), chỉ ở màn theo bước.
+   Cherry ở giữa như màn giới thiệu: nét mặt theo sao (chatKetMat), "Cậu vừa học được" lấy tiêu đề các thẻ chính
+   của trạm (chatKetHoc: định nghĩa, quy tắc, tính chất, định lý, công thức; tối đa 3), không có thẻ chính thì lấy \muctieu.
+   Dữ liệu sao, Quả Cherry vàng, rương, nút đi tiếp do client/tram.js (saoDone → result.ket) đưa vào: luật sao không đổi. */
+export const CHAT_THE_CHINH = ['dinhnghia', 'quytac', 'tinhchat', 'dinhly', 'congthuc'];
+export const chatKetMat = st => st >= 3 ? 'vui' : st > 0 ? 'khen' : 'dong-vien';
+export function chatKetHoc(tram, max = 3) {
+  const seen = new Set(), list = [];
+  for (const sc of tram?.chat?.parts?.[0]?.screens || []) {
+    const title = String(sc.title || '').trim();
+    if (sc.type !== 'read' || !CHAT_THE_CHINH.includes(sc.kind) || !title || seen.has(title)) continue;
+    seen.add(title);
+    list.push({ kind: sc.kind, title });
+  }
+  return list.length ? list.slice(0, max) : tram?.goal ? [{ kind: '', title: tram.goal }] : [];
+}
 export const chatTapNow = sc => ['quiz', 'calc', 'tap', 'region', 'mau'].includes(sc.type);
 export function chatMauAuto(kind, p, state) {
   if (kind.can) return true;
@@ -456,6 +472,9 @@ export function renderChatLesson(root, topic, options = {}) {
   const lastPart = parts.length - 1;
   const name = String(options.studentName || '').trim().split(/\s+/).at(-1);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Âm thanh bước không tính điểm (thầy góp 01/12/2026): options.sfx là sfx của app (client/fx.js, đã theo nút tắt âm).
+  // Câu lấy sao lần đầu đã có âm ở onSaoAnswer (client/tram.js), ở đây không kêu lại.
+  const am = k => { try { options.sfx?.[k]?.(); } catch (e) { /* không có âm thì thôi */ } };
   const storage = chatStorage(topic, options);
   const buoc = !!options.buoc; // màn theo bước thay cho chat cuộn
   const saved = storage.read();
@@ -818,7 +837,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const [sayIn, stage, cardsBox, bodyBox, fbBox] = ['.mb-sayin', '.mb-stage', '.mb-cards', '.mb-body', '.mb-fb'].map($);
   const foot = $('.mb-foot'), sheet = $('.mb-sheet'), face = $('.mb-face'), starBox = $('.mb-star');
   const backBtn = $('[data-back]'), cardsBtn = $('[data-cards]');
-  if (intro) typeset($('.mb-intro'));
+  if (intro) { typeset($('.mb-intro')); setTimeout(() => shell.isConnected && am('hien'), 250); } // Cherry xuất hiện (sau tiếng chạm trạm): âm thật nhẹ
   if (buoc) rows.push(stream); // thao tác chạm/kéo chỉ nhận trong màn đang hiện
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
     if (!follow) return;
@@ -974,6 +993,34 @@ export function renderChatLesson(root, topic, options = {}) {
     if (g !== shownGroup) { shownGroup = g; feed.scrollTop = 0; cardsBox.scrollTop = 0; }
     if (focus) (focus.split('|').map(s => stream.querySelector(s)).find(Boolean) || next).focus({ preventScroll: true });
   }
+  // Màn tổng kết trạm (màn theo bước): phủ cả trạm như màn giới thiệu; nút đi tiếp làm đúng việc của nút Tiếp tục ở màn kết.
+  function showKet(result) {
+    const k = result.ket;
+    shell.querySelector('.mb-ket')?.remove();
+    const st = k.st || 0, hoc = k.hoc || [];
+    const btn = (id, label, main) => `<button type="button" class="${main ? 'mb-kgo' : 'mb-side'}" data-${id}>${chatEscape(label)}</button>`;
+    const home = result.label !== k.homeLabel; // nút chính đã là "Về bản đồ" thì không lặp
+    shell.insertAdjacentHTML('beforeend', `<div class="mb-ket mb-ket${Math.min(st, 3)}" role="region" aria-label="Tổng kết trạm">
+      <div class="mb-ihero">
+        ${st >= 3 && !reduced ? '<div class="mb-kfx" aria-hidden="true">' + '<i></i>'.repeat(14) + '</div>' : ''}
+        <img class="mb-iface mb-kface" alt="Cherry" width="150" height="150" src="${chatImg(chatKetMat(st))}">
+        <div class="mb-ibub">${text(result.say)}</div>
+        <p class="mb-kkick">${chatEscape(k.kick || '')}</p>
+        ${k.sao ? `<div class="mb-kstars" aria-label="${st} sao">${k.sao}</div>` : ''}
+        ${k.qua ? `<div class="mb-kqua">${k.qua}</div>` : ''}
+        ${hoc.length ? `<div class="mb-khoc"><div class="mb-khead"><b>${st ? 'Cậu vừa học được' : 'Cậu ôn lại nhé'}</b>${seenCards().length ? '<button type="button" data-cards>Xem thẻ ›</button>' : ''}</div>
+          <ul>${hoc.map(h => `<li>${h.kind ? `<small>${chatEscape(CHAT_LABELS[h.kind] || '')}</small> ` : ''}${text(h.title)}</li>`).join('')}</ul></div>` : ''}
+        ${k.dots?.length ? `<div class="mb-kdots" aria-label="${chatEscape(k.dotsLabel || '')}">${k.dots.map((d, j) => `<i class="${d}${j === k.cur ? ' cur' : ''}"></i>`).join('')}<span>${chatEscape(k.dotsLabel || '')}</span></div>` : ''}
+      </div>
+      <div class="mb-kbtns"><div class="mb-row">${btn('ket-go', result.label || 'Tiếp tục', true)}</div>
+        ${result.retry || home ? `<div class="mb-row">${result.retry ? btn('ket-retry', result.retry) : ''}${home ? btn('ket-home', k.homeLabel || 'Về bản đồ') : ''}</div>` : ''}</div>
+    </div>`);
+    shell.classList.add('mb-ket-on');
+    const box = shell.querySelector('.mb-ket');
+    typeset(box);
+    am(st >= 3 ? 'ket3' : st ? 'ket' : 'ket0');
+    box.querySelector('[data-ket-go]').focus({ preventScroll: true });
+  }
   function showCards() {
     clearMath(sheet);
     sheet.innerHTML = '<header><h2>Thẻ đã học</h2><button type="button" data-dismiss>Đóng</button></header><div class="chat-pane-scroll"><div class="mb-cards">' +
@@ -1037,6 +1084,7 @@ export function renderChatLesson(root, topic, options = {}) {
       buocShow();
       dock();
       save();
+      if (sc.type === 'closing' && visits[index].result?.ket) showKet(visits[index].result);
       return;
     }
     if (!anchors.has(sc.p)) {
@@ -1106,7 +1154,8 @@ export function renderChatLesson(root, topic, options = {}) {
       kind0.pick(p, state, index);
       if (state.correct) delete state.msg;
       refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : `.th-tok[data-tok="${index}"]|.th-tok.live` });
-      return mauAuto(sc, state);
+      if (!mauAuto(sc, state)) am(state.correct ? 'dung' : 'chon'); // chấm rồi thì mauCheck đã kêu
+      return;
     }
     const before = state.th?.placed.length || 0;
     const said = kind0.pick(p, state, index, where, tap);
@@ -1121,12 +1170,14 @@ export function renderChatLesson(root, topic, options = {}) {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${index}"]`);
       if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
     }
-    mauAuto(sc, state);
+    // kéo thả, chạm thẻ: đặt sai nhắc nhẹ, đặt đúng một thẻ kêu khẽ, đủ hết kêu đúng (chấm rồi thì mauCheck đã kêu)
+    if (!mauAuto(sc, state)) am(state.correct ? 'dung' : kind === 'sai' || kind === 'trung' ? 'sai' : kind === 'keo' ? '' : 'chon');
   }
   // Màn theo bước: hình mẫu không có nút Kiểm tra, chạm/đặt xong là chấm (chatMauAuto)
   function mauAuto(sc, state) {
     const kind = KEO_THA[sc.figure.mau.name], p = sc.figure.mau.params;
-    if (buoc && kind.check && !state.correct && (kind.ready || kind.can)(p, state) && chatMauAuto(kind, p, state)) mauCheck(sc, state);
+    if (buoc && kind.check && !state.correct && (kind.ready || kind.can)(p, state) && chatMauAuto(kind, p, state)) { mauCheck(sc, state); return true; }
+    return false;
   }
   // Bấm Kiểm tra trên hình mẫu có check: chấm những gì đã chọn/đặt, sai thì nhắc theo \nhac hoặc gợi ý chung.
   // tinh-buoc, luy-thua (có can): đúng một bước mà chưa xong thì không nhắc; truc-so, hang-lop, toa-do (có ready): chưa đúng là nhắc.
@@ -1136,6 +1187,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (state.correct || (kind0.can && kind !== 'sai')) delete state.msg;
     else if (kind === 'trung') state.msg = (TH_NAME[key] ? TH_NAME[key][0].toUpperCase() + TH_NAME[key].slice(1) : key) + ' có rồi!'; // liệt kê: chữ ghi hai lần
     else state.msg = (kind === 'sai' && sc.mau.nhac[key]) || sc.mau.hint;
+    am(state.correct ? 'dung' : state.msg ? 'sai' : 'chon'); // can: đúng một bước mà chưa xong thì chỉ kêu khẽ
     refresh({ scrollToEnd: true, focus: state.correct || kind === 'sai' ? '[data-none]' : '.th-tok.live|.hs-grid.live' });
     if (kind === 'sai' || kind === 'trung') {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${state.th?.bad}"]`);
@@ -1219,6 +1271,7 @@ export function renderChatLesson(root, topic, options = {}) {
     const quiz = sc.calc?.items[index] || sc.quiz;
     const picked = quiz.opts[choice];
     (state['q' + index] ||= []).push(choice);
+    am(picked.ok ? 'dung' : 'sai'); // Thử ngay, Cậu tính
     if (picked.ok) {
       state['praise' + index] = praise[seenOptions++ % praise.length];
       if (sc.calc) state.steps = index + 1;
@@ -1269,6 +1322,7 @@ export function renderChatLesson(root, topic, options = {}) {
       const key = target.dataset.angle || target.dataset.region;
       state.hit = key;
       state.correct = key === (sc.tap?.ans || sc.region?.key);
+      am(state.correct ? 'dung' : 'sai'); // chạm hình
       refresh({ scrollToEnd: state.correct, focus: state.correct ? '[data-none]' : '.cat-hit[data-' +
         (sc.tap ? 'angle' : 'region') + '="' + CSS.escape(key) + '"]' });
     } else if (target.dataset.toggle !== undefined) {
@@ -1283,7 +1337,7 @@ export function renderChatLesson(root, topic, options = {}) {
       setTimeout(() => {
         delete state.waiting;
         state.correct = true;
-        if (shell.isConnected && state === visits.at(-1)) refresh({ scrollToEnd: true, focus: '[data-none]' });
+        if (shell.isConnected && state === visits.at(-1)) { am('dung'); refresh({ scrollToEnd: true, focus: '[data-none]' }); }
       }, reduced || !moving ? 0 : 1400);
     } else {
       const back = target.hasAttribute('data-back-frame');
@@ -1347,6 +1401,7 @@ export function renderChatLesson(root, topic, options = {}) {
     if (q.type === 'ex' && !graded.ok) (st.bad ||= []).push(st.pick);
     Object.assign(st, { done: true, last: graded.ok, why: graded.why });
     if (onAlt) Object.assign(state, { done: true, last: graded.ok });
+    am(graded.ok ? 'dung' : 'sai'); // lần hai không tính sao: âm nhẹ
     refresh({ scrollToEnd: true, focus: '[data-none]' });
   }
 
@@ -1449,7 +1504,10 @@ export function renderChatLesson(root, topic, options = {}) {
     else if (target === pip) scroll(rows.at(-1)?.querySelector('.chat-figure'));
     else if (target.hasAttribute('data-back')) { view = Math.max(0, (view ?? curGroup()) - 1); buocShow(); dock(); }
     else if (target.hasAttribute('data-cards')) showCards();
-    else if (target.hasAttribute('data-start')) { clearMath(target.closest('.mb-intro')); target.closest('.mb-intro').remove(); shell.classList.remove('mb-intro-on'); next.focus({ preventScroll: true }); }
+    else if (target.hasAttribute('data-ket-go')) next.onclick();
+    else if (target.hasAttribute('data-ket-retry')) options.retry?.(); // retry, finish, onClose đã có âm chạm (client/tram.js)
+    else if (target.hasAttribute('data-ket-home')) options.onClose?.();
+    else if (target.hasAttribute('data-start')) { am('tiep'); clearMath(target.closest('.mb-intro')); target.closest('.mb-intro').remove(); shell.classList.remove('mb-intro-on'); next.focus({ preventScroll: true }); }
     else if (target.dataset.part !== undefined) {
       const p = Number(target.dataset.part);
       toc.close();
@@ -1491,6 +1549,7 @@ export function renderChatLesson(root, topic, options = {}) {
       return;
     }
     if (buoc) { // màn theo bước: sang nhóm lượt kế tiếp, không có lời đáp "Tớ hiểu rồi"
+      am('tiep');
       for (const i of groups[curGroup()]) visits[i].final = true;
       visits.push(buocState(visits.length));
       return append(visits.length - 1);

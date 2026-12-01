@@ -1,8 +1,14 @@
 let ac=null,muted=store.get('ltt:mute',false);
-function tone(fs,d=.12,type='triangle'){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+function tone(fs,d=.12,type='triangle',v=.18){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
   fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;const t=ac.currentTime+i*d;
-  g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})}catch(e){}}
-const sfx={ok:()=>tone([660,880,1175]),no:()=>tone([220,165],.18,'sawtooth'),tap:()=>tone([520],.05),win:()=>tone([523,659,784,1047,1319],.13)};
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})}catch(e){}}
+const sfx={ok:()=>tone([660,880,1175]),no:()=>tone([220,165],.18,'sawtooth'),tap:()=>tone([520],.05),win:()=>tone([523,659,784,1047,1319],.13),
+  /* Màn theo bước (thầy góp 01/12/2026: "chỉ câu lấy sao mới có âm"): âm nhẹ cho bước không tính điểm, sinh bằng mã, không file.
+     sai: hai nốt trầm nhẹ (sine, nhỏ), không gắt như no; hien: Cherry xuất hiện; tiep: bấm Tiếp tục; ket*: xong trạm theo số sao. */
+  dung:()=>tone([784,1047],.08,'triangle',.12),sai:()=>tone([330,294],.11,'sine',.09),chon:()=>tone([620],.04,'sine',.07),
+  hien:()=>tone([880,1175],.07,'sine',.06),tiep:()=>tone([560],.035,'sine',.05),
+  ket0:()=>tone([392,523,659],.13,'sine',.11),ket:()=>tone([523,659,784,1047],.12),
+  ket3:()=>{tone([523,659,784,1047,1319,1568],.11);setTimeout(()=>tone([1047,1319,1568],.09,'triangle',.12),700)}};
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(n=70,y=.4){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;

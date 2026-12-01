@@ -111,10 +111,10 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
        ★ chưa đúng ngay câu nào nhưng có câu tự sửa đúng sau lời nhắc · 0 sao vẫn đi qua (mở trạm sau), câu sai đã vào
        Làm lại câu sai; rương bài cần mọi trạm ≥ 1 sao. res: [{ok, fixed}] từng câu. */
     saoDone:res=>{const nOk=res.filter(r=>r.ok).length,nFix=res.filter(r=>r.fixed).length,sec=Math.round((Date.now()-t0)/1000);
-      const st=nOk===res.length?3:nOk?2:nFix?1:0;
-      if(st)passLevel(t,i,true,st,100*nOk,sec,true);
+      const st=nOk===res.length?3:nOk?2:nFix?1:0,mb=manBuoc(t),gc0=P.gc||0;
+      if(st)passLevel(t,i,true,st,100*nOk,sec,true,mb); // màn theo bước: âm mừng do màn tổng kết phát (to hơn khi 3 sao)
       else{passLevel(t,i,false,0,0,sec,true);if(!GV()){P.tq=P.tq||{};P.tq[key(t,i)]=vnDay();save();syncMine()}}
-      const chest=tramChest(t);if(chest){sfx.win();confetti(160,.3)}
+      const chest=tramChest(t);if(chest){if(!mb)sfx.win();confetti(160,.3)}
       const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=i+1>=n&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null;
       go=i+1<n?()=>startTram(t,i+1):nt?()=>{hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())}:()=>journey();
       const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Cậu đã tự sửa được, \\ten!':'Trạm khó đấy, \\ten! Câu sai sẽ quay lại sau.';
@@ -125,9 +125,20 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
           (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
         label:i+1<n?`Trạm ${i+2} ›`:nt?'Bài tiếp theo ›':'Về bản đồ',
-        retry:st<3&&S.canFresh?'Làm lại lấy 3 sao':''}},
+        retry:st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
     retry:()=>{sfx.tap();startTram(t,i,'sao')},
     finish:()=>{sfx.tap();(go||journey)()}})}
+/* Dữ liệu màn tổng kết trạm (màn theo bước, client/chat.js showKet; thầy góp 01/12/2026). Chỉ đọc kết quả đã chấm:
+   sao lần này, Quả Cherry vàng vừa nhận (chênh P.gc trước/sau khi chấm, gồm cả rương), tiêu đề thẻ chính, chấm tiến độ bài.
+   Trạm cuối: thêm tổng sao cả bài và rương (nếu vừa mở). */
+function tramKet(t,i,st,cv,chest){const L=lessonOf(t),n=nMan(t),tr=t.trams[i],last=i+1>=n;
+  const tong=t.trams.reduce((s,_,k)=>s+(bestOf(t,k)||0),0);
+  return {st,kick:`Hoàn thành Trạm ${i+1}/${n} · ${tr.name}`,
+    sao:st?[1,2,3].map(x=>star(x<=st)).join(''):'',
+    qua:(cv>0?`<span class="mb-kcv">+${cv} ${cvIco(22)} <small>Quả Cherry vàng</small></span>`:'')+
+      (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP</span>`:''),
+    hoc:chatKetHoc(tr),dots:t.trams.map((_,k)=>bestOf(t,k)>0?'on':quaOf(t,k)?'weak':''),cur:i,
+    dotsLabel:`${topicPassed(t)}/${n} trạm`+(last?` · cả bài ${tong}/${3*n} sao`:''),homeLabel:'Về bản đồ'}}
 // Rương bài: lần đầu qua hết các trạm thì mở, cộng XP. Trả về số XP vừa nhận (0 nếu chưa mở hoặc đã mở trước đó).
 function tramChest(t){if(GV()||!topicDone(t))return 0;P.tch=P.tch||{};if(P.tch[t.id])return 0;
   P.tch[t.id]=vnDay();addXP(TRAM_CHEST_XP);addCV(CV.ruong);save();syncMine();return TRAM_CHEST_XP}
