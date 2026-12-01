@@ -35,7 +35,7 @@ const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#
 /* ---------- kho dữ liệu ---------- */
 let ACH_Q=[],TOPICS=[],ACCS=[],ACCS_DEL=[],REPS=[],MOC={},BAI_CHAT_KHOI=[],PLAYERS=[],ASG=[],TEACHER=false,DBSTATE='loading',DB=null;
 let ACC=null,P=null,curK='',curPhan='',curT=null,profFrom='grades';
-const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{},rev:{},saved:{},wst:{},stats:{correct:0,maxCombo:0,levels:0,perfect:0,top:0,cleared:0,chests:0},own:{},eq:{},spent:0,dq:null,wk:{},season:'',seasons:[],fails:{},lvt:{},ccl:{},tut:0,follow:{},fseen:'',rseen:{},ach:{},avatar:0,nick:'',tlh:{},thd:{}});
+const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{},rev:{},saved:{},wst:{},stats:{correct:0,maxCombo:0,levels:0,perfect:0,top:0,cleared:0,chests:0},own:{},eq:{},spent:0,dq:null,wk:{},season:'',seasons:[],fails:{},lvt:{},ccl:{},tut:0,follow:{},fseen:'',rseen:{},ach:{},achcv:{},avatar:0,nick:'',tlh:{},thd:{}});
 function fromDoc(d){const v=d.data()||{};const P=parseTopic(v.text);
   return {id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]?v.phan:'dai-so',title:v.title||P.title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,levels:P.levels,errors:P.errors,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',theory:P.theory||null,lesson:P.lesson,chat:P.chat,chatValid:P.chatValid,trams:P.trams}}
 // \\ ngoài công thức = xuống dòng; trong $...$, $$...$$, \(...\), \[...\] giữ nguyên (cases, aligned, ma trận cần \\)
@@ -353,8 +353,8 @@ const MON={toan:{n:'Toán',c:'#ff7a59',d:'#e85a3a',ico:`<svg viewBox="0 0 64 64"
 const monOf=a=>Array.isArray(a&&a.mon)&&a.mon.length?a.mon:['toan'];
 const hasMon=m=>!!ACC&&(ACC.teacher||(ACC.mon||['toan']).includes(m));
 /* ---------- Lời chào của Cherry ở trang chủ (kiểu màn theo bước, thầy yêu cầu 01/12/2026) ----------
-   Cherry to bên trái nói một câu trong bong bóng; câu và nét mặt do lib/loi-chao.js chọn theo giờ, chuỗi ngày,
-   bài thầy giao gần hạn, trạm đang dở, lần học gần nhất (dữ liệu trên máy, không gọi máy chủ).
+   Cherry nhỏ bên trái, bong bóng bên phải (gọn như màn theo bước); câu và nét mặt do lib/loi-chao.js chọn theo giờ, chuỗi ngày,
+   bài thầy giao gần hạn, trạm đang dở, NGÀY HỌC GẦN NHẤT (P.st.last_day, không theo lần mở app; dữ liệu trên máy).
    Có trạm đang dở (bài đã qua ít nhất một trạm, chưa qua hết) thì thêm nút "Học tiếp ›" vào thẳng trạm đó.
    Cherry phóng ra rồi nhún, âm "hiện" chỉ lần đầu sau khi đăng nhập; vẽ lại trang (dữ liệu về) thì đứng yên. */
 let chaoDa=0;
@@ -365,10 +365,10 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
   if(ACC.teacher)c={gv:true,ten,hom,gio,bao:GV()?repGroups(false).length:0};
   else{const st=P.st||{},last=st.last_day?String(st.last_day).slice(0,10):'';let han=null;
     for(const a of hwLeft()){if(!a.due)continue;const h=(Date.parse(a.due)-Date.now())/36e5;if(h>=-CHAO_QUA&&(han==null||h<han))han=h}
-    c={ten,hom,gio,chuoi:liveStreak(st,hom),hocHom:last===hom,vang:last?dayDiff(last,hom):(P.xp>0?0:null),han,doDang:!!td}}
+    c={ten,hom,gio,chuoi:liveStreak(st,hom),hocHom:last===hom,vang:ngayChuaHoc(last,hom,P.xp>0),han,doDang:!!td}}
   const r=chonLoiChao(c),L=td&&lessonOf(td.t);
-  return `<div class="chao${chaoDa?' da':''}"><img class="chao-mat" alt="Cherry" width="118" height="118" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}">
-    <div class="chao-ben"><div class="chao-bub">${esc(r.cau)}</div>${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div></div>`}
+  return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
+    ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
 function subjects(){show('subj');const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
@@ -1263,7 +1263,12 @@ const achMedal=(id,on,sz)=>medal(on,sz,achNhom(id).g);
    Nhiều thành tích cùng lúc: lần lượt từng màn. */
 
 const ACH_CHO=['play','theory','intro','login'];
-function checkAch(){let n=0;for(const a of ACH)if(!P.ach[a.id]&&a.t(P)){P.ach[a.id]=new Date().toISOString();ACH_Q.push(a.id);n++}if(n){save();syncMine();setTimeout(achMung,900)}}
+/* Thưởng Quả Cherry vàng (CV_ACH, lib/cherry-vang.js): cộng ngay lúc đạt (qua addCV, không bay quả giữa bài), ghi P.achcv[id] = số quả.
+   Chống trùng: chỉ thưởng khi thành tích vừa đạt lần đầu (P.ach chưa có) và P.achcv chưa có; P.ach, P.achcv đồng bộ và gộp giữa các máy.
+   Chưa tải xong dữ liệu máy chủ thì chưa xét (tránh máy mới tưởng thành tích cũ là mới). Thành tích đạt từ trước không thưởng bù. */
+function checkAch(){if(DB&&DBSTATE!=='ok')return;let n=0;P.achcv=P.achcv||{};
+  for(const a of ACH)if(!P.ach[a.id]&&a.t(P)){P.ach[a.id]=new Date().toISOString();ACH_Q.push(a.id);n++;if(!P.achcv[a.id]){const q=addCV(cvAch(a.id),0,false);if(q)P.achcv[a.id]=q}}
+  if(n){save();syncMine();setTimeout(achMung,900)}}
 function achMung(){if(!ACH_Q.length||$('#achC')||!P||!ACC)return;const on=$$('.scr.on')[0];if(!on||ACH_CHO.includes(on.id)||$('#ovl').classList.contains('on'))return;
   const a=ACH.find(x=>x.id===ACH_Q[0]);ACH_Q.shift();if(!a)return achMung();const N=achNhom(a.id),k=Object.keys(P.ach||{}).length,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#app').insertAdjacentHTML('beforeend',`<div class="achc" id="achC" role="dialog" aria-modal="true" aria-label="Thành tích mới">
@@ -1273,10 +1278,10 @@ function achMung(){if(!ACH_Q.length||$('#achC')||!P||!ACC)return;const on=$$('.s
       <p class="achc-kick">Thành tích mới · ${esc(N.n)}</p>
       <div class="achc-huy">${medal(true,92,N.g)}</div>
       <h2 class="achc-ten">${esc(a.n)}</h2>
-      <p class="achc-dk">${esc(a.d)}</p>
+      <p class="achc-dk">${esc(a.d)}</p>${P.achcv&&P.achcv[a.id]?`<p class="achc-cv">+${P.achcv[a.id]} ${cvIco(26)}</p>`:''}
       <p class="achc-dem">Đã có ${k}/${ACH.length} thành tích</p></div>
     <div class="achc-nut"><button type="button" class="achc-go" id="achGo">${ACH_Q.length?'Tuyệt! ›':'Tuyệt!'}</button></div></div>`);
-  sfx.ket3&&sfx.ket3();const go=$('#achGo');go.focus({preventScroll:true});
+  sfx.ket3&&sfx.ket3();const cq=$('#achC .achc-cv');cq&&setTimeout(()=>cvFly(P.achcv[a.id],cq),700);const go=$('#achGo');go.focus({preventScroll:true});
   go.onclick=()=>{sfx.tap();$('#achC').remove();if(ACH_Q.length)setTimeout(achMung,250);else if($$('.scr.on')[0]?.id==='profile'||$$('.scr.on')[0]?.id==='achv')profile(ACC.id)}}
 /* Trang thành tích: 6 nhóm × 3 thẻ gọn. Đạt: huy chương màu + ngày đạt. Chưa đạt: mờ, điều kiện ngắn, thanh tiến độ (7/10). */
 let achOf=null;
@@ -1284,7 +1289,8 @@ function achList(id){const own=ACC&&id===ACC.id,p=own?P:(PLAYERS.find(x=>x.id===
   own?meHead('achv'):meHead('achv',()=>profile(id),'Thành tích · '+String(p.nick||p.name||'').slice(0,18));
   const fd=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
   const card=x=>{const on=!!ach[x.id],[v,m]=(ACH_TD[x.id]||(()=>[0,1]))(p),pc=Math.max(0,Math.min(100,v/m*100)),tier=['gold','dia','chal'].includes(x.id);
-    return `<div class="ach2${on?' on':''}">${achMedal(x.id,on,38)}<b>${x.n}</b>${on?`<small class="ok">✓ Đạt${fd(ach[x.id])?' '+fd(ach[x.id]):''}</small>`
+    const cv=on?(p.achcv||{})[x.id]:cvAch(x.id),chip=cv&&!(own&&ACC.teacher)?`<span class="achcv${on?' da':''}">+${cv}${cvIco(13)}</span>`:'';
+    return `<div class="ach2${on?' on':''}">${chip}${achMedal(x.id,on,38)}<b>${x.n}</b>${on?`<small class="ok">✓ Đạt${fd(ach[x.id])?' '+fd(ach[x.id]):''}</small>`
       :`<small>${x.d}</small><i class="achpb"><i style="width:${pc}%"></i></i><em>${tier?'Đang: '+(TIERS[Math.min(v,TIERS.length-1)]||TIERS[0]).n:Math.min(v,m)+'/'+m}</em>`}</div>`};
   $('#achBody').innerHTML=`<div class="achtop"><span>${achMedal('start',true,44)}</span><div><b>${k}<small>/${ACH.length}</small></b><i class="achpb"><i style="width:${k/ACH.length*100}%"></i></i></div></div>
     ${ACH_NHOM.map(N=>{const xs=N.ids.map(i=>ACH.find(a=>a.id===i)).filter(Boolean);return `<h3 class="achg">${N.n}<small>${xs.filter(x=>ach[x.id]).length}/${xs.length}</small></h3><div class="achs2">${xs.map(card).join('')}</div>`}).join('')}`}
@@ -1333,7 +1339,7 @@ function cvHello(){if(!P||$('#ovl').classList.contains('on'))return;P.cvh=1;save
   $('#cvOk').onclick=()=>{closeOvl();refresh()}}
 // Nhận quả. lap: nguồn lặp lại mỗi ngày (trận, câu sai, rương nhiệm vụ) chung trần CV_NGAY. Trả về số quả thật nhận.
 function addCV(n,lap,el){if(!P||!ACC||ACC.teacher||!(n>0))return 0;if(lap){const d=vnDay();if(!P.gcd||P.gcd.d!==d)P.gcd={d,n:0};n=Math.min(n,CV_NGAY-P.gcd.n);if(n<=0)return 0;P.gcd.n+=n}
-  P.gc=(P.gc||0)+n;cvFly(n,el);return n}
+  P.gc=(P.gc||0)+n;if(el!==false)cvFly(n,el);return n}
 function cvFly(n,el){const a=$('#app');if(!a)return;const f=document.createElement('div');f.className='cvfly';f.innerHTML=`+${n} ${cvIco(22)}`;
   if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect(),b=a.getBoundingClientRect();f.style.left=(r.left-b.left+r.width/2-24)+'px';f.style.top=(r.top-b.top)+'px'}else{f.style.right='16px';f.style.top='58px'}
   a.appendChild(f);setTimeout(()=>f.remove(),1500);const c=$('.cvc');if(c){c.querySelector('b').textContent=fmtXP(bal());c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
@@ -2103,7 +2109,7 @@ let syncT=null,syncFirst=0,wq=Promise.resolve(),lastSent={};
 function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=Date.now();if(!syncT)syncFirst=now;clearTimeout(syncT);
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
-  return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,
+  return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,achcv:P.achcv||{},
     best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
 // Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
 // lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
@@ -2139,6 +2145,7 @@ function mergeP(d){const m0=P.matches||0;
   if(d.hist&&d.hist.length>(P.hist||[]).length)P.hist=d.hist;
   if(d.nick&&!P.nick)P.nick=d.nick;if(d.avatar!=null&&!P.avatar)P.avatar=d.avatar;
   if(d.ach)for(const [k,v] of Object.entries(d.ach))if(!P.ach[k])P.ach[k]=v;
+  if(d.achcv)P.achcv={...d.achcv,...(P.achcv||{})}; // thành tích đã thưởng quả (không thưởng lại trên máy khác)
   if(d.stats)for(const [k,v] of Object.entries(d.stats))if((v||0)>(P.stats[k]||0))P.stats[k]=v;
   if(d.best)for(const [k,b] of Object.entries(d.best)){if((b.st||0)>(P.best[k]||0))P.best[k]=b.st;if((b.s||0)>(P.score[k]||0))P.score[k]=b.s;if(b.t&&!P.pt[k])P.pt[k]=b.t}
   if(d.deh){P.deh=P.deh||{};for(const [k,h] of Object.entries(d.deh))if(Array.isArray(h)&&h.length>(P.deh[k]||[]).length)P.deh[k]=h}

@@ -12,7 +12,17 @@ export const CV = {
   nv: 2,                          // rương nhiệm vụ ngày
   khoi: 10,                       // thử thách cả khối (tuần)
 };
-export const CV_NGAY = 12;          // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ
+// Thành tích (thầy chốt 01/12/2026): thưởng ít, 1 lần, theo độ khó. Dễ 5 · vừa 10 · khó 15 · rất khó 20 (18 thành tích, tổng 200).
+// Em chăm tuần đầu thường đạt ~8 thành tích dễ/vừa ≈ 55 quả; về sau mỗi thành tích cách nhau nhiều tuần.
+// Chỉ thưởng thành tích đạt từ nay (P.achcv ghi đã thưởng); thành tích đạt trước đó không thưởng bù.
+export const CV_ACH = {
+  start: 5, perfect: 5, top: 5, c100: 5, combo5: 5, col10: 5,
+  fix10: 10, combo10: 10, s7: 10, chest7: 10, gold: 10,
+  c500: 15, combo20: 15, dia: 15, col50: 15,
+  s30: 20, chal: 20, col150: 20,
+};
+export const cvAch = id => CV_ACH[id] || 0;
+export const CV_NGAY = 12;         // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ
 export const CV_HINT = 1;           // mỗi gợi ý tự luận mở lần đầu
 export const CV_GIAO_NGAY = 7;      // bài giao không có hạn: xong trong 7 ngày kể từ lúc giao là đúng hạn
 export const CV_KHOI_CAU = 40, CV_KHOI_MIN = 200, CV_KHOI_GOP = 15; // thử thách cả khối

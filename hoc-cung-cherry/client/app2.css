@@ -104,14 +104,18 @@ mjx-container svg{max-width:none}
 .ach2{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:118px;padding:8px 6px;border-radius:14px;background:#0003;text-align:center;color:#c9d6da}
 .ach2>svg{opacity:.7}.ach2 b{font-size:13px;line-height:1.2}.ach2 small{font-size:11px;line-height:1.25;color:#8fa6ad}
 .ach2 .achpb{width:100%;height:5px;margin-top:auto}.ach2 em{font-style:normal;font-weight:800;font-size:11px;color:#c9d6da}
+.ach2{position:relative}.achcv{position:absolute;top:5px;right:5px;display:flex;align-items:center;gap:1px;padding:1px 5px 1px 6px;border-radius:9px;background:#fff3c4;color:#9a5d00;font:800 11px/1.3 Nunito,sans-serif}
+.achcv.da{background:#f1f4f5;color:#8a979c}
+.achc-cv{display:flex;align-items:center;gap:4px;margin:8px 0 0;font:800 24px "Baloo 2",sans-serif;color:#9a5d00;animation:mb-pop .45s .7s ease-out both}
 .ach2.on{background:var(--card);color:var(--cink);box-shadow:0 4px 0 #0003}.ach2.on>svg{opacity:1}.ach2.on small.ok{margin-top:auto;color:#2f9e44;font-weight:800}
-/* Lời chào của Cherry ở trang chủ: Cherry to bên trái, bong bóng thoại (chữ nội dung LM Sans), nút Học tiếp */
-.chao{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
-.chao-mat{flex:none;width:118px;height:118px;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px #0004);animation:mb-pop .45s ease-out both,mb-nhun .5s .5s ease-in-out 1}
-.chao-ben{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
-.chao-bub{position:relative;padding:11px 14px;border-radius:18px;background:#fff;color:#37464d;font:400 19px/1.4 var(--nd-phong);box-shadow:0 4px 0 #0002;animation:mb-in .35s .15s ease-out both}
-.chao-bub::before{content:"";position:absolute;left:-7px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:3px;background:#fff;transform:rotate(45deg)}
-.chao-go{min-height:50px;padding:6px 12px;border-radius:14px;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;font:800 18px/1.1 "Baloo 2",sans-serif;letter-spacing:.03em;text-transform:uppercase;animation:mb-in .35s .3s ease-out both}
+/* Lời chào của Cherry ở trang chủ (thầy chốt 01/12/2026): gọn như màn theo bước — Cherry bên trái (84 px, ảnh Cherry, rõ là bạn gái),
+   bong bóng bên phải có đuôi chỉ về Cherry; nút Học tiếp nằm dưới, cả hàng. Không đặt Cherry giữa màn. */
+.chao{display:grid;gap:8px;margin:2px 0 12px}
+.chao-hang{display:flex;align-items:flex-end;gap:6px}
+.chao-mat{flex:none;width:84px;height:84px;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 4px 4px #0004);animation:mb-pop .45s ease-out both,mb-nhun .5s .5s ease-in-out 1}
+.chao-bub{position:relative;flex:1;min-width:0;margin-bottom:12px;padding:10px 13px;border:2px solid #e3e8ea;border-radius:18px;background:#fff;color:#37464d;font:400 18px/1.4 var(--nd-phong);text-align:left;overflow-wrap:anywhere;animation:mb-in .35s .15s ease-out both}
+.chao-bub::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
+.chao-go{width:100%;min-height:50px;padding:6px 12px;border-radius:14px;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;font:800 18px/1.1 "Baloo 2",sans-serif;letter-spacing:.03em;text-transform:uppercase;animation:mb-in .35s .3s ease-out both}
 .chao-go small{display:block;margin-top:2px;font:700 12px Nunito,sans-serif;letter-spacing:0;text-transform:none;opacity:.9}
 .chao-go:active{transform:translateY(3px);box-shadow:0 1px 0 #d9480f}
 .chao.da .chao-mat,.chao.da .chao-bub,.chao.da .chao-go{animation:none}
@@ -128,7 +132,7 @@ mjx-container svg{max-width:none}
 .achc-nut{padding:12px 14px max(16px,env(safe-area-inset-bottom));border-top:2px solid #eef2f3}
 .achc-go{width:100%;min-height:56px;border-radius:16px;background:#2f9e44;color:#fff;box-shadow:0 4px 0 #237032;font:800 19px "Baloo 2",sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .achc-go:active{transform:translateY(3px);box-shadow:0 1px 0 #237032}
-@media (prefers-reduced-motion:reduce){.chao-mat,.chao-bub,.chao-go,.achc,.achc-mat,.achc-bub,.achc-huy{animation:none}}
+@media (prefers-reduced-motion:reduce){.chao-mat,.chao-bub,.chao-go,.achc-cv,.achc,.achc-mat,.achc-bub,.achc-huy{animation:none}}
 .avas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.avas button{border-radius:50%;padding:3px}.avas button.on{box-shadow:0 0 0 4px var(--sun)}
 /* toast */
 .toast{position:absolute;left:16px;right:16px;top:14px;z-index:9;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--cink);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #0006;transform:translateY(-140%);visibility:hidden;transition:transform .35s cubic-bezier(.2,1.2,.4,1),visibility 0s .35s;font-size:14px}
