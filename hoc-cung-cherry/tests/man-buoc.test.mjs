@@ -126,7 +126,8 @@ test('màn tổng kết trạm: nét mặt theo sao, "Cậu vừa học được
   const ten = tr => chatKetHoc(tr).map(h => h.title);
   const k8 = bai('k8-b1').trams;
   assert.deepEqual(ten(k8[0]), ['Đơn thức']); // bỏ Lưu ý "Cần nhớ"
-  assert.deepEqual(ten(k8[1]), ['Đơn thức thu gọn', 'Hệ số, phần biến', 'Thu gọn đơn thức']);
+  assert.deepEqual(ten(k8[1]), ['Đơn thức thu gọn', 'Thu gọn đơn thức']);
+  assert.deepEqual(ten(k8[2]), ['Hệ số, phần biến', 'Bậc của đơn thức']); // thẻ hệ số dạy ở đầu trạm 3
   assert.deepEqual(chatKetHoc(k8[3]).map(h => h.kind), ['dinhnghia', 'quytac']);
   assert.deepEqual(ten(bai('k6-b12').trams[1]), ['Bội chung nhỏ nhất', 'Ba bước tìm BCNN']);
   assert.deepEqual(ten(bai('k6-b4').trams[1]), ['Phép trừ', 'Hiệu thay đổi thế nào']);
@@ -185,12 +186,14 @@ test('màn giới thiệu: trạm 1 giới thiệu bài, trạm 2 trở đi gi�
   assert.match(chat, /const intro = buoc && options\.intro && !options\.startAtSao && !visits\.length/);
 });
 
-test('k8-b1: hình hộp TikZ ở mở bài trạm 1, khép vòng trạm 2 và trạm 4, cùng một khối', () => {
+test('k8-b1: hình hộp TikZ ở mở bài trạm 1 và khép vòng trạm 2 cùng một khối; trạm 4 hai hộp 3x và 5x', () => {
   const t = bai('k8-b1'), src = tr => chatPlan(tr.chat, []).screens.map(s => s.figure?.src).filter(s => /tikzpicture/.test(s || ''));
   const [a, b, c, d] = t.trams.map(src);
   assert.equal(a.length, 1); assert.equal(b.length, 1); assert.equal(c.length, 0); assert.equal(d.length, 1);
-  assert.equal(new Set([...a, ...b, ...d]).size, 1);
+  assert.equal(new Set([...a, ...b]).size, 1);
   assert.match(a[0], /\{\$3x\$\}[\s\S]*\{\$x\$\}[\s\S]*\{\$y\$\}/);
+  assert.notEqual(d[0], a[0]);
+  assert.match(d[0], /3x[\s\S]*5x/);
 });
 
 test('kho hình dịch trên máy (ngan-hang/hinh): sha1 khớp mã TikZ, hình không lỗi thì có file .svgz', async () => {
