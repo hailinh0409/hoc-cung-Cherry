@@ -7,6 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* Phông NỘI DUNG bài học: Latin Modern Sans, phông mặc định của LaTeX Beamer (thầy chốt 01/12/2026).
+   Chỉ dùng cho chữ đọc (lời Cherry, thân thẻ kiến thức, đề, phương án, phản hồi, lời giải, tóm tắt, nhãn hình mẫu);
+   tiêu đề, nút, bản đồ, trang chủ… giữ Baloo 2 / Be Vietnam Pro / Nunito. Công thức vẫn MathJax mathjax-newcm (có chân).
+   Đã cắt gọn chỉ giữ chữ Latin + chữ Việt (public/phong/). Chỉ có nét 400 và 700. Dùng qua biến --nd-phong. */
+@font-face{font-family:"LM Sans";src:url(/phong/lmsans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"LM Sans";src:url(/phong/lmsans-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--nd-phong:"LM Sans",system-ui,sans-serif}
 /* Máy cũ (Safari < 15.4): <dialog> giả lập bằng lớp .dlg-shim; đặt đầu tiên để các lớp riêng (.ls-sheet, .chat-pane…) ghi đè được */
 dialog:not([open]){display:none}
 .dlg-shim{position:fixed;top:0;right:0;bottom:0;left:0;margin:auto;z-index:1000;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;box-shadow:0 0 0 100vmax #0007}

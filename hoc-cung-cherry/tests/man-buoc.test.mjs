@@ -29,8 +29,10 @@ test('gộp lượt đọc vào bước làm kế tiếp; hình khác nhau thì 
 test('bài mẫu k8-b8 trạm 1: thẻ dài không gộp được với câu hỏi thì thành màn đọc riêng', () => {
   const t = bai('k8-b8').trams[0], sao = [{ type: 'ex' }, { type: 'exfb' }];
   const { screens } = chatPlan(t.chat, sao), groups = chatGroups(screens);
+  // Phông nội dung LM Sans 20px (01/12/2026): "Lưu ý" + câu hỏi không còn vừa một màn, nên hai thẻ thành một màn đọc
+  // (đã thử ở 390×844: màn Quy tắc + Lưu ý không cuộn)
   assert.deepEqual(groups.map(g => loai(screens, g)), [
-    ['calc'], ['tap'], ['read:quytac'], ['read:luuy', 'quiz'], ['vidu'], ['quiz'], ['quiz'], ['sao'], ['sao'], ['closing'],
+    ['calc'], ['tap'], ['read:quytac', 'read:luuy'], ['quiz'], ['vidu'], ['quiz'], ['quiz'], ['sao'], ['sao'], ['closing'],
   ]);
   // bỏ ngưỡng thì gộp như cũ
   assert.deepEqual(chatGroups(screens, () => true).map(g => loai(screens, g)).slice(2, 4),

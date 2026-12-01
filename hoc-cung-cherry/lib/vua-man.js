@@ -2,16 +2,18 @@
    mỗi màn phải đọc hết không cần cuộn; ít chữ hơn quan trọng hơn ít lần chạm.
    Dùng chung cho client/chat.js (chatGroups: chỉ gộp thẻ/ví dụ vào bước làm kế tiếp khi cả màn vừa)
    và scripts/kiem-tram.mjs (cảnh báo thẻ hoặc \luuy quá dài để vừa một màn).
-   Đơn vị px, theo thang chữ màn theo bước trong client/chat.css (--mb-chu 18px, Be Vietnam Pro 400, dòng 1,5).
-   Ước rộng tay: chữ thường ~9,6 px; công thức theo số kí tự hiện ra (phân số lấy vế dài hơn, số mũ nhỏ hơn). */
+   Đơn vị px, theo thang chữ màn theo bước trong client/chat.css (--mb-chu 20px, phông nội dung LM Sans 400, dòng 1,45;
+   thầy chốt LM Sans 01/12/2026, trước là Be Vietnam Pro 18px/1,5).
+   Ước rộng tay: chữ thường ~9,4 px (đo trong trình duyệt 8,7 px, cộng dư 8% như khi đo Be Vietnam Pro 8,9 → 9,6); công thức theo số kí tự hiện ra (phân số lấy vế dài hơn, số mũ nhỏ hơn). */
 export const VUA_MAN = {
   vung: 530,    // chiều cao vùng giữa (giữa bong bóng Cherry và nút đáy) khi bong bóng ≤ 2 dòng, trừ lề dưới
-  dong: 27,     // một dòng chữ đọc 18px × 1,5
-  phanSo: 18,   // dòng có \dfrac cao thêm
-  kiTu: 9.6,    // bề rộng trung bình một kí tự (Be Vietnam Pro 18px)
+  dong: 29,     // một dòng chữ đọc 20px × 1,45
+  phanSo: 20,   // dòng có \dfrac cao thêm (công thức theo cỡ chữ 20px)
+  kiTu: 9.4,    // bề rộng trung bình một kí tự (LM Sans 20px)
+  toan: 1.13,   // công thức: một đơn vị của rongCongThuc rộng gấp ngần này một chữ thường (MathJax theo cỡ 20px; hệ số đo khi 18px/9,6)
   rongThe: 330, rongHoi: 330, rongNoi: 242, rongPhanHoi: 360,
   hinh: 352, hinhHoi: 209, hinhChat: 201, // sân khấu hình: một mình 38vh, có câu hỏi 21vh, có cả thẻ 20vh (+ viền, lề ~32)
-  hongThe: 26, nhan: 20, tieuDe: 34, congThucRieng: 62, ganh: 12,
+  hongThe: 26, nhan: 20, tieuDe: 34, congThucRieng: 68, ganh: 12,
 };
 const V = VUA_MAN;
 
@@ -32,7 +34,7 @@ function rongCongThuc(m) {
 export function rongChu(tex) {
   let w = 0;
   const s = String(tex || '').replace(/\\ten\b/g, 'Minh').replace(/\\textbf\s*\{([^{}]*)\}/g, '$1').replace(/\\bt\s*\{[a-z]+\}/g, 'xx');
-  const rest = s.replace(/\$((?:\\.|[^$\\])*)\$/g, (_, m) => { w += rongCongThuc(m); return ''; });
+  const rest = s.replace(/\$((?:\\.|[^$\\])*)\$/g, (_, m) => { w += rongCongThuc(m) * V.toan; return ''; });
   return w + rest.replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '').length;
 }
 // chiều cao (px) một đoạn chữ ở bề rộng rong: tách dòng theo \\, công thức hiển thị \[…\] riêng dòng

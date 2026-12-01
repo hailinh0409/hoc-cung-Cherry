@@ -68,7 +68,9 @@ return{use:function(n){return Promise.resolve(n==='user'?{canEdit:function(){ret
 // ---- ghép trang như scripts/build-app.mjs, nhưng giữ đường khởi động kiểu artifact
 const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js'].map(f => strip(R(f))).join('\n');
 const head0 = R('client/head.html');
-const head = head0.slice(0, head0.indexOf('</style>'));
+let head = head0.slice(0, head0.indexOf('</style>'));
+// Phông nội dung LM Sans: bản thật tải file riêng (public/phong/), artifact không có máy chủ nên nhúng data URI
+for (const w of ['400', '700']) head = must(head, `url(/phong/lmsans-${w}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/lmsans-${w}.woff2`, import.meta.url)).toString('base64')})`);
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/jbar.css') + `
 .btn[disabled]{opacity:.6}
