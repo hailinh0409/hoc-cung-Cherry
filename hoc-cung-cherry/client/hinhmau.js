@@ -243,11 +243,11 @@ function drawEquation(o={}){
   const ext=t=>{const b=parse(t).b;if(!isMB(b))return[26,22];const q=box(b);return[q.up-10,q.dn+10]};
   const relW=r=>r==='⇔'?40:30;
   const draw=(t,x,y,c,key)=>{const p=parse(t),w=tw(t),col=c||CHAT_FIG_INK;let g='',xx=x;
-    if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="26" font-weight="600" fill="${col}" font-family="Be Vietnam Pro">${p.sg}</text>`;xx+=30}
+    if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="28" fill="${col}" font-family="Times New Roman">${p.sg}</text>`;xx+=30}
     const bw=bodyW(p.b);
     if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${d}</text>`}
-    else if(isMB(p.b))g+=`<g font-family="Times New Roman"${c?' font-weight="700"':''}>${box(p.b).draw(xx+2,y+10,col)}</g>`;
-    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="Times New Roman" fill="${col}" font-weight="${c?700:400}">${termSpans(p.b)}</text>`;
+    else if(isMB(p.b))g+=`<g font-family="Times New Roman">${box(p.b).draw(xx+2,y+10,col)}</g>`;
+    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="Times New Roman" fill="${col}">${termSpans(p.b)}</text>`;
     if(o.tap&&key){const[u,d]=ext(t),hh=Math.max(56,u+d+6);g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(termSpeak(t))}" x="${x-4}" y="${y-Math.max(28,u+3)}" width="${w}" height="${hh}" rx="10" fill="transparent"><title>${catEsc(termSpeak(t))}</title></rect>`}
     return g};
   const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Be Vietnam Pro">=</text>`:
