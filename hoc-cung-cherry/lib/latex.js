@@ -381,6 +381,7 @@ export function parseBank(raw) {
 //   \end{tram}
 const TRAM = /\\begin\{tram\}([\s\S]*?)\\end\{tram\}/g;
 const TRAM_QTYPES = new Set(['ex', 'exfb', 'extf']);
+export const CANNHO_MA = /^k\d+-b\d+:\d+$/;
 function parseTram(body, n, line, errors, warnings) {
   const err = msg => errors.push({ line, msg: `Trạm ${n}: ${msg}` });
   const g = group(body, 0);
@@ -390,6 +391,18 @@ function parseTram(body, n, line, errors, warnings) {
   [rest, goal] = takeCmd(rest, 'muctieu');
   [rest, yc] = takeCmd(rest, 'yccd');
   if (!goal) err('thiếu \\muctieu{em làm được gì sau trạm}');
+  // \cannho{k6-b6:3}{nhãn}: kĩ năng nền ở trạm cũ (thầy chốt 01/12/2026). Màn giới thiệu trạm hiện chip "Cần nhớ",
+  // chạm thì mở Ôn nhanh (thẻ + 1–2 câu thử của trạm cũ). Phương án sai trỏ tới được bằng \sai[k6-b6:3]{…}{…}.
+  const cannho = [];
+  rest = rest.replace(/\\cannho\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, ma, nhan) => {
+    ma = ma.trim(); nhan = nhan.trim();
+    if (!CANNHO_MA.test(ma)) err('\\cannho cần mã trạm dạng k6-b6:3 (bài:số trạm), đang là ' + ma);
+    else if (!nhan || [...nhan].length > 40) err('\\cannho{' + ma + '} cần nhãn ngắn (1–40 kí tự)');
+    else if (cannho.some(c => c.ma === ma)) err('\\cannho{' + ma + '} viết hai lần');
+    else cannho.push({ ma, nhan });
+    return '';
+  });
+  if (cannho.length > 3) err('tối đa 3 \\cannho mỗi trạm');
   const qbody = [];
   rest = rest.replace(ENV, m => { qbody.push(m); return ''; });
   const before = errors.length;
@@ -408,7 +421,10 @@ function parseTram(body, n, line, errors, warnings) {
   for (const e of chatErrors) errors.push({ line: e.line, msg: `Trạm ${n}: ${e.msg.replace(/^Bài chat: /, '')}` });
   // Trạm không có modau/ketbai riêng; lời nhắc về hai khối đó không áp dụng
   for (const w of chatWarnings) if (!/Thiếu khối|chưa dùng \\ten/.test(w.msg)) warnings.push({ line: w.line, msg: `Trạm ${n}: ${w.msg.replace(/^Bài chat: /, '')}` });
-  return { n, name, goal: goal || '', yc: yc || '', chat, qs };
+  for (const sc of screens) for (const o of sc.quiz?.opts || []) {
+    if (o.onlai && !cannho.some(c => c.ma === o.onlai)) err('\\sai[' + o.onlai + '] cần \\cannho{' + o.onlai + '}{…} trong cùng trạm');
+  }
+  return { n, name, goal: goal || '', yc: yc || '', chat, qs, ...(cannho.length ? { cannho } : {}) };
 }
 
 function readQuestions(body, where, errors) {
@@ -1236,7 +1252,7 @@ function lessonTokens(body, chat = false) {
       }
     }
     let label = '';
-    if (chat && name === 'thaotac') {
+    if (chat && (name === 'thaotac' || name === 'sai')) { // \sai[k6-b6:3]{…}{…}: phương án sai kèm nút Ôn lại kĩ năng nền
       const optional = lessonLabel(body.slice(end));
       label = optional.label;
       end += optional.end;
@@ -1301,7 +1317,12 @@ function chatOptions(token, error, warn, locate) {
     cursor = cmd.end;
     if (!['dung', 'sai'].includes(cmd.name) || !lessonArgs(cmd, error)) continue;
     const [text, why] = cmd.args;
-    opts.push({ text, ok: cmd.name === 'dung', why });
+    const opt = { text, ok: cmd.name === 'dung', why };
+    if (cmd.label) {
+      if (cmd.name !== 'sai' || !CANNHO_MA.test(cmd.label)) error('\\sai[…] cần mã trạm kĩ năng nền dạng k6-b6:3 (bài:số trạm), đang là ' + cmd.label);
+      else opt.onlai = cmd.label;
+    }
+    opts.push(opt);
     chatMath(why, warn);
   }
   locate(token.start);

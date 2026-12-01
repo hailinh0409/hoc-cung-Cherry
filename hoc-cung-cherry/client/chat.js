@@ -153,17 +153,33 @@ export function chatIntro(trams, i, lesson, mode) {
   if (!i) return {
     face: 'chao', say: `Chào \\ten! Bài này mình cùng học ${chatLower(L.title || trams[0].name)} nhé!`,
     kick: [L.ch ? `Chương ${L.ch.n}. ${L.ch.title}` : '', L.num ? `Bài ${L.num}` : ''].filter(Boolean).join(' · '),
-    list: trams.map(tr => tr.name),
+    list: trams.map(tr => tr.name), can: trams[0].cannho || [],
   };
   return {
     face: 'chao', say: `Chào \\ten! Trạm này ta cùng học ${chatLower(trams[i].name)} nhé!`,
-    kick: `Trạm ${i + 1}/${trams.length}`, goal: trams[i].goal || '',
+    kick: `Trạm ${i + 1}/${trams.length}`, goal: trams[i].goal || '', can: trams[i].cannho || [],
   };
 }
 /* Màn tổng kết trạm (thầy góp 01/12/2026: "kết thúc một trạm chưa có gì để đánh dấu"), chỉ ở màn theo bước.
    Cherry ở giữa như màn giới thiệu: nét mặt theo sao (chatKetMat), "Cậu vừa học được" lấy tiêu đề các thẻ chính
    của trạm (chatKetHoc: định nghĩa, quy tắc, tính chất, định lý, công thức; tối đa 3), không có thẻ chính thì lấy \muctieu.
    Dữ liệu sao, Quả Cherry vàng, rương, nút đi tiếp do client/tram.js (saoDone → result.ket) đưa vào: luật sao không đổi. */
+// Chip "Cần nhớ: …" ở màn giới thiệu (thầy chốt 01/12/2026): chỉ hiện kĩ năng nền app đã có nội dung (co(ma) trả về trạm cũ)
+export function chatCanNho(can, co, text = s => s) {
+  const list = (can || []).filter(c => co?.(c.ma));
+  return list.length ? '<div class="mb-cns">' + list.map(c => `<button type="button" class="mb-cn" data-cn="${c.ma}">Cần nhớ: ${text(c.nhan)}</button>`).join('') + '</div>' : '';
+}
+/* Gợi ý của câu lấy sao: \goiy đầu tiên; câu chưa có \goiy thì câu đầu của \loigiai, miễn là câu ấy không chứa đáp án
+   (phương án đúng, đáp số). Không có gì an toàn thì không có nút Gợi ý. */
+export function chatGoiY(q) {
+  if (q?.hints?.[0]) return q.hints[0];
+  const sol = String(q?.sol || '').trim();
+  if (!sol) return '';
+  const dau = (sol.match(/^[\s\S]*?[.!?](?=\s|$)/) || [sol])[0].trim();
+  const bo = v => String(v ?? '').replace(/\$|\s|\\,|\{|\}/g, '');
+  const dap = [...(q.opts || []).filter(o => o.ok).map(o => o.t), ...(q.ans || [])].map(bo).filter(v => v.length);
+  return dap.some(v => bo(dau).includes(v)) ? '' : dau;
+}
 export const CHAT_THE_CHINH = ['dinhnghia', 'quytac', 'tinhchat', 'dinhly', 'congthuc'];
 export const chatKetMat = st => st >= 3 ? 'vui' : st > 0 ? 'khen' : 'dong-vien';
 export function chatKetHoc(tram, max = 3) {
@@ -440,7 +456,7 @@ export function chatPlan(chat, sao) {
     screens.push({ ...closing, p: lastPart, type: 'closing', figure: fig });
   } else {
     screens.push({ p: lastPart, type: 'closing',
-      cherry: chat.tram ? 'Cậu học xong trạm này rồi, \\ten! Giờ tự làm vài câu để lấy sao nhé.' : undefined });
+      cherry: chat.onLai ? 'Cậu ôn xong trạm này rồi, \\ten! Quay lại học tiếp nhé.' : chat.tram ? 'Cậu học xong trạm này rồi, \\ten! Giờ tự làm vài câu để lấy sao nhé.' : undefined });
   }
   for (const sc of screens) {
     if (sc.type === 'opening') sc.frames = chatHinhBuoc(sc.figure);
@@ -643,7 +659,10 @@ export function renderChatLesson(root, topic, options = {}) {
     if (last) {
       const intro = last.ok && state['praise' + index] ? state['praise' + index] + ' ' : '';
       const why = last.why.replace(/^(Đúng rồi|Đúng hướng|Chính xác|Chuẩn|Đúng)[!.:]?\s+/u, '');
-      content += feedback(last.ok ? intro + why : last.why + ' Cậu thử lại nhé.', last.ok ? '' : 'wrong');
+      // \sai[k6-b6:3]: lỗi do hổng kĩ năng nền thì kèm nút "Ôn lại: …" mở Ôn nhanh (thầy chốt 01/12/2026)
+      const cn = !last.ok && last.onlai && cnOf(last.onlai) && options.cannhoTram?.(last.onlai) ? cnOf(last.onlai) : null;
+      content += cn ? `<div class="chat-feedback" data-wrong role="status">${text(last.why + ' Cậu thử lại nhé.')} <button type="button" class="chat-cn" data-cn="${chatEscape(cn.ma)}">Ôn lại: ${text(cn.nhan)} ›</button></div>`
+        : feedback(last.ok ? intro + why : last.why + ' Cậu thử lại nhé.', last.ok ? '' : 'wrong');
     }
     return content; // nút Kiểm tra là nút dưới cùng (dock), không đặt trong chat
 
@@ -716,7 +735,10 @@ export function renderChatLesson(root, topic, options = {}) {
   }
   function saoHTML(sc, state, live) {
     const q = sc.q, done = !!state.done, alt = state.alt;
-    let h = tag('Câu ' + (sc.k + 1) + '/' + sc.n + ' · lấy sao', 'sao');
+    // Gợi ý miễn phí (thầy chốt 01/12/2026: không mất Quả Cherry vàng): nút trong bong bóng, chỉ hiện khi em bấm; Cherry nói một dòng hướng đi
+    const cq = alt ? alt.q : q, goiy = !done && buoc ? chatGoiY(cq) : '';
+    let h = `<span class="chat-label" data-kind="sao">${chatEscape('Câu ' + (sc.k + 1) + '/' + sc.n + ' · lấy sao')}${goiy && !state.goiy && live ? ' <button type="button" class="chat-goiy-btn" data-goiy>Gợi ý</button>' : ''}</span>`;
+    if (goiy && state.goiy) h += `<span class="chat-label chat-goiy" data-kind="sao">${text(goiy)}</span>`;
     if (!alt) {
       // cùng một câu: lần 1, (nhắc), lần 2 trên chính câu đó
       h += saoQuestionHTML(q, state, live && !done, done, '');
@@ -830,7 +852,7 @@ export function renderChatLesson(root, topic, options = {}) {
     const acts = options.summaryActions || [];
     root.innerHTML = `<div class="cherry-chat chat-summary-page" role="region" aria-label="${chatEscape('Tóm tắt · ' + title)}">
       <div class="chat-top">${options.onClose ? '<button class="chat-close" type="button" data-close aria-label="Đóng tóm tắt">×</button>' : ''}
-        <div class="chat-sumtitle"><small>Tóm tắt lý thuyết</small><b>${chatEscape(title)}</b></div></div>
+        <div class="chat-sumtitle"><small>${chatEscape(options.summaryKick || 'Tóm tắt lý thuyết')}</small><b>${chatEscape(title)}</b></div></div>
       <div class="chat-feed"><div class="chat-summary-inner">${summaryHTML()}</div></div>
       ${acts.length ? `<div class="chat-dock">${acts.map((x, i) => `<button type="button" data-act="${i}"${x.alt ? ' class="chat-recap-button"' : ''}>${chatEscape(x.label)}</button>`).join('')}</div>` : ''}
     </div>`;
@@ -851,7 +873,7 @@ export function renderChatLesson(root, topic, options = {}) {
       <button type="button" class="mb-side" data-back aria-label="Quay lại bước trước">‹</button><button type="button" class="mb-side" data-cards>Xem thẻ</button><button type="button" data-next>Tiếp tục</button></div></div>
     ${intro ? `<div class="mb-intro"><div class="mb-ihero"><img class="mb-iface" alt="Cherry" width="150" height="150" src="${chatImg(intro.face)}">
       <div class="mb-ibub">${text(intro.say)}</div>
-      <div class="mb-imeta">${intro.kick ? `<small>${text(intro.kick)}</small>` : ''}${intro.goal ? `<p>${text(intro.goal)}</p>` : ''}${intro.list ? `<ol>${intro.list.map(s => `<li>${text(s)}</li>`).join('')}</ol>` : ''}</div></div>
+      <div class="mb-imeta">${intro.kick ? `<small>${text(intro.kick)}</small>` : ''}${intro.goal ? `<p>${text(intro.goal)}</p>` : ''}${intro.list ? `<ol>${intro.list.map(s => `<li>${text(s)}</li>`).join('')}</ol>` : ''}${chatCanNho(intro.can, options.cannhoTram, text)}</div></div>
       <div class="mb-row"><button type="button" data-start>Bắt đầu</button></div></div>` : ''}
     <dialog class="chat-pane mb-sheet" aria-label="Thẻ kiến thức"></dialog>
     <div class="chat-toast" role="status" hidden></div>
@@ -1569,9 +1591,86 @@ export function renderChatLesson(root, topic, options = {}) {
     feed.scrollTop = 0;
   }
 
+  /* ---------- Ôn nhanh "Cần nhớ" (thầy chốt 01/12/2026) ----------
+     Mở từ chip "Cần nhớ" ở màn giới thiệu hoặc nút "Ôn lại: …" trong phản hồi sai (\sai[k6-b6:3]). Phủ trên màn đang học, đóng là
+     về đúng chỗ cũ. Bước 1: thẻ của trạm cũ, vẽ như trang Tóm tắt lý thuyết (renderChatLesson summaryOnly). Bước 2: 1–2 câu thử
+     cuối của trạm cũ, chạm là chấm. Đúng ngay ít nhất một câu: quay lại học tiếp. Sai hết: Cherry đưa kĩ năng vào danh sách cần
+     học lại (options.canHocLai, lưu trong P) và cho chọn "Học lại cả trạm" (options.onHocLai). */
+  function cnOf(ma) { return (options.cannho || []).find(c => c.ma === ma); }
+  function onNhanh(ma) {
+    const cn = cnOf(ma), old = cn && options.cannhoTram?.(ma);
+    if (!old) return notify('Phần ôn này chưa mở được, cậu học tiếp nhé.');
+    am('tiep');
+    shell.querySelector('.mb-on')?.remove();
+    const box = document.createElement('div');
+    box.className = 'mb-on';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Ôn nhanh: ' + cn.nhan);
+    shell.append(box);
+    shell.classList.add('mb-on-open');
+    const close = () => { clearMath(box); box.remove(); shell.classList.remove('mb-on-open'); (shell.querySelector('[data-start]') || next).focus({ preventScroll: true }); };
+    const ds = old.chat.parts[0]?.screens || [];
+    const qs = ds.filter(sc => sc.type === 'quiz' && sc.quiz).slice(-2), dung = [];
+    const khung = (mat, say, body, nut) => `<div class="cherry-chat is-tram is-buoc mb-onq"><div class="mb-top"><button class="chat-close" type="button" data-onx aria-label="Đóng">×</button>
+      <span class="mb-onkick">Ôn nhanh · ${chatEscape(cn.nhan)}</span></div>
+      <div class="mb-talk"><img class="mb-face" alt="Cherry" width="84" height="84" src="${chatImg(mat)}"><div class="mb-say"><div class="mb-sayin"><p>${say}</p></div></div></div>
+      <div class="chat-feed"><div class="chat-stream">${body}</div></div><div class="chat-dock mb-foot">${nut}</div></div>`;
+    const ve = html => { clearMath(box); box.innerHTML = html; typeset(box); };
+    function the() {
+      clearMath(box);
+      // chỉ thẻ (định nghĩa, quy tắc, lưu ý…), không hình, không ví dụ: đọc hết một màn điện thoại
+      renderChatLesson(box, { id: 'cannho~' + ma, title: old.name, chat: { parts: [{ title: old.name, goal: old.goal, screens: ds.filter(sc => sc.type === 'read' && !sc.sum) }], tram: true } }, {
+        summaryOnly: true, summaryKick: 'Ôn nhanh · ' + (old.bai || ''), onClose: close, figurePlaceholder: options.figurePlaceholder,
+        summaryActions: qs.length ? [{ label: `Thử ${qs.length} câu ›`, onClick: () => cau(0) }] : [{ label: 'Học tiếp ›', onClick: close }],
+      });
+    }
+    function cau(k) {
+      const sc = qs[k], q = sc.quiz, order = chatOrder(q.opts.length);
+      ve(khung('suy-nghi', text(q.q), (sc.fig ? `<div class="mb-stage">${figureHTML({ ...sc, figure: sc.fig }, {})}</div>` : '') +
+        `<div class="mb-body">${order.map(i => `<button class="chat-choice" type="button" data-oq="${i}"><span>${text(q.opts[i].text)}</span></button>`).join('')}</div>`,
+        `<div class="mb-fb" role="status"></div><div class="mb-row"><button type="button" data-onnext disabled>Câu ${k + 1}/${qs.length} · chọn một đáp án</button></div>`));
+      box.onclick = e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.hasAttribute('data-onx')) return close();
+        if (b.hasAttribute('data-onnext')) return k + 1 < qs.length ? cau(k + 1) : ket();
+        if (b.dataset.oq === undefined || dung[k] !== undefined) return;
+        const o = q.opts[+b.dataset.oq];
+        dung[k] = o.ok;
+        am(o.ok ? 'dung' : 'sai');
+        box.querySelectorAll('[data-oq]').forEach(x => { const p = q.opts[+x.dataset.oq]; x.disabled = true; if (p.ok) x.dataset.mark = 'right'; else if (x === b) x.setAttribute('data-wrong', ''); });
+        box.querySelector('.mb-face').src = chatImg(o.ok ? 'khen' : 'dong-vien');
+        const fb = box.querySelector('.mb-fb');
+        fb.innerHTML = feedback(o.why, o.ok ? '' : 'wrong');
+        box.querySelector('.mb-foot').classList.add(o.ok ? 'ok' : 'bad');
+        typeset(fb);
+        const n = box.querySelector('[data-onnext]');
+        n.disabled = false;
+        n.textContent = k + 1 < qs.length ? 'Câu tiếp ›' : 'Xong ›';
+      };
+    }
+    function ket() {
+      const nho = dung.some(Boolean);
+      if (nho) options.daOn?.(ma); else options.canHocLai?.(ma, cn.nhan);
+      ve(khung(nho ? 'vui' : 'dong-vien', text(nho ? 'Cậu vẫn nhớ, giỏi lắm! Quay lại học tiếp nhé.' : 'Kĩ năng này cậu cần học lại, tớ để vào danh sách Ôn tập nhé!'), '',
+        `<div class="mb-row">${nho ? '' : '<button type="button" class="mb-side" data-onlai>Học lại cả trạm</button>'}<button type="button" data-onx>Học tiếp ›</button></div>`));
+      box.onclick = e => {
+        const b = e.target.closest('button');
+        if (b?.hasAttribute('data-onx')) close();
+        else if (b?.hasAttribute('data-onlai')) options.onHocLai?.(ma);
+      };
+    }
+    the();
+  }
+
   shell.addEventListener('click', event => {
     const target = event.target.closest('button');
-    if (!target) return;
+    if (!target || target.closest('.mb-on')) return; // Ôn nhanh tự xử lí nút của nó
+    if (target.hasAttribute('data-cn')) return onNhanh(target.dataset.cn);
+    if (target.hasAttribute('data-goiy')) { // gợi ý câu lấy sao: miễn phí, không ảnh hưởng sao
+      if (activeScreen()?.type === 'sao' && view === null) { visits.at(-1).goiy = true; am('chon'); refresh({}); }
+      return;
+    }
     if (target.hasAttribute('data-close')) options.onClose?.();
     else if (target.hasAttribute('data-edit')) options.teacherEdit?.();
     else if (target.hasAttribute('data-old-version')) options.onOldVersion?.();

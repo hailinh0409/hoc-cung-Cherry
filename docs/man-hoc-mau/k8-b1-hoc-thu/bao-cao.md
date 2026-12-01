@@ -262,3 +262,21 @@ Nét mặt (đếm ở `vong3/`): suy-nghi 48 (đang hỏi), dong-vien 27 (chọ
 
 Lần đầu chạy vòng 3 (bong bóng tối thiểu 3 dòng, hình chưa thu) có 6 màn câu hỏi kèm hình TikZ cuộn 17 px (004, 005, 036, 037, 117, 118):
 đã bớt sân khấu hình khi có câu hỏi 21vh → 19vh (có thẻ: 20vh → 18vh) và sửa ước lượng `lib/vua-man.js`; chạy lại thì 0 màn cuộn.
+
+## Vòng 4 (02/12/2026): Cần nhớ + Ôn nhanh, gợi ý câu lấy sao, bậc thang trạm 2 (cổng 3044)
+
+Ảnh trong `vong4/` (145 màn). Kịch bản `hoc4.js` (thêm vào `hoc3.js`: chạm chip "Cần nhớ" ở màn giới thiệu, làm Ôn nhanh một lần sai hết rồi "Học lại cả trạm",
+chạm "Ôn lại" trong phản hồi sai, bấm "Gợi ý" ở câu lấy sao đầu mỗi trạm).
+
+| Kiểm | Kết quả |
+|---|---|
+| Màn phải cuộn | **0/145** (cả màn thẻ Ôn nhanh: chỉ thẻ, không hình, không ví dụ) |
+| Màn không có lời Cherry | 0 (trừ bản đồ và trang thẻ Ôn nhanh 047, là trang Tóm tắt) |
+| Vị trí Cherry | cùng một chỗ ở mọi màn |
+| Tràn ngang, chữ thô, công thức gãy, lỗi console | 0 |
+
+Ảnh tiêu biểu: 035 (chip Cần nhớ ở màn giới thiệu trạm 2), 036 (thẻ Ôn nhanh), 037–039 (câu Ôn nhanh, chọn sai, "Kĩ năng này cậu cần học lại…"),
+040–041 (Học lại cả trạm k6-b6 rồi đóng, về đúng trạm 2), 047–048 (nút "Ôn lại: Nhân hai lũy thừa cùng cơ số" trong phản hồi sai câu $2x\cdot 3xy$),
+021, 066, 104, 138 (Gợi ý câu lấy sao: Cherry nói một dòng hướng đi trong bong bóng).
+
+Sau vòng này sửa thêm một chỗ nhìn thấy ở 047–048: nút "Ôn lại" trong dải phản hồi bị ăn kiểu nút to của dock (ảnh đầu) rồi mất gạch chân (ảnh sau); đã đặt riêng kiểu chữ liên kết.

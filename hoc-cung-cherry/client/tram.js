@@ -77,6 +77,17 @@ function bindTramMap(ts){
 const TRAM_SAO_N=2;
 // Màn theo bước (thầy duyệt 01/12/2026): trạm hiện từng màn thay cho chat cuộn. Tạm bật cho 5 bài mẫu;
 // mở cho mọi bài thì đổi manBuoc thành t=>true.
+/* "Cần nhớ" (thầy chốt 01/12/2026): \cannho{k6-b6:3}{nhãn} trỏ tới trạm của bài cũ (thường khối dưới, em không nhận bài đó).
+   Máy chủ gửi kèm khối trạm ấy (CANNHO, lib/topics.js cannhoRefs); đọc một lần rồi nhớ. Không có thì null (ẩn chip, nút Ôn lại). */
+const CN_DOC={};
+function cnTram(ma){if(ma in CN_DOC)return CN_DOC[ma];const r=typeof CANNHO==='object'&&CANNHO&&CANNHO[ma];let tr=null;
+  if(r)try{tr=parseBank('\\chude{'+r.bai+'}\n'+r.tex).trams[0]||null;if(tr)tr.bai=r.bai}catch(e){tr=null}
+  if(r)CN_DOC[ma]=tr;return tr}
+// Học lại cả trạm cũ (từ Ôn nhanh hoặc danh sách cần học lại): chat theo bước của trạm ấy, không có câu lấy sao; đóng hay xong thì back()
+function hocLaiCN(ma,back){const tr=cnTram(ma),body=$('#thBody');if(!tr)return toast('Chưa mở được trạm này.');
+  body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');show('theory');
+  renderChatInApp(body,{id:'cannho~'+ma,title:tr.name,chat:{...tr.chat,onLai:true}},{title:'Học lại · '+tr.bai,buoc:true,
+    onClose:()=>{sfx.tap();back()},finish:()=>{sfx.tap();if(P.hl&&P.hl[ma]){delete P.hl[ma];save()}back()},finishLabel:'Xong, học tiếp ›'})}
 const MAN_BUOC=new Set(['k6-b4','k6-b12','k7-b12','k7-b18','k8-b8','k8-b1']);
 const THE_CHINH=['dinhnghia','quytac','tinhchat','dinhly','congthuc'];
 const manBuoc=t=>MAN_BUOC.has(t.chuong||ALIAS[t.id]); // mã bài (k7-b12…), như ô chọn bài khi sửa câu hỏi
@@ -108,6 +119,11 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
   renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
     intro:manBuoc(t)?chatIntro(t.trams,i,L,mode):null, // màn giới thiệu bài (trạm 1) / trạm (trạm 2+), không có khi "Làm lại lấy 3 sao"
     chuanBi,
+    // "Cần nhớ" (thầy chốt 01/12/2026): kĩ năng nền ở trạm cũ, mở Ôn nhanh; sai hết thì vào danh sách cần học lại (P.hl)
+    cannho:tr.cannho||[],cannhoTram:cnTram,
+    canHocLai:(ma,nhan)=>{if(GV())return;P.hl=P.hl||{};const o=cnTram(ma);P.hl[ma]={nhan,bai:o&&o.bai||'',at:vnDay()};save()},
+    daOn:ma=>{if(P.hl&&P.hl[ma]){delete P.hl[ma];save()}},
+    onHocLai:ma=>hocLaiCN(ma,()=>startTram(t,i)),
     onClose:()=>{sfx.tap();journey()},
     onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
     // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)

@@ -1024,6 +1024,7 @@ function redo(){show('redo');const ix=qIndex(),wr=nbList(ix),sv=Object.entries(P
   const byT={};wr.forEach(([k])=>{const t=ix[k].t.title;byT[t]=(byT[t]||0)+1});const used=new Set(),wait=wr.filter(([k])=>{const x=pickTwin(k,ix,used);if(x)used.add(x.q.key);return !x}).length,ready=wr.length-wait;
   $('#redoBody').innerHTML=`<div class="phead" style="--c:#ff7a59;--d:#e85a3a"><b>Làm lại câu sai</b><span>Mỗi câu sai được thay bằng một câu khác cùng bài để em luyện cách làm, không phải nhớ đáp án. Làm đúng 1 lần là câu được gạch khỏi danh sách.${ACC&&!ACC.teacher&&P.rlock?` Thi đấu đang khóa đến khi còn không quá ${NB_UNLOCK} câu.`:''}</span></div>
    <div class="seg"><button data-tab="sai" class="${redoTab==='sai'?'on':''}">Câu sai (${wr.length})</button><button data-tab="luu" class="${redoTab==='luu'?'on':''}">Đã lưu (${sv.length})</button></div>
+   ${redoTab==='sai'&&hlList().length?`<div class="tbox"><b>Kĩ năng cần học lại</b>${hlList().map(([ma,h])=>`<div class="row2"><span>${esc(h.nhan)}${h.bai?` <small>· ${esc(h.bai)}</small>`:''}</span><button class="btn sm" data-hl="${esc(ma)}">Học lại</button></div>`).join('')}</div>`:''}
    ${redoTab==='sai'?(wr.length?`${ready?`<button class="btn big" id="rGo">Làm lại ${Math.min(10,ready)} câu</button>`:''}${wait?`<p class="tnote2">${wait} câu (bài đã hết câu mới) mở lại vào ngày mai.</p>`:''}<div class="tbox">${Object.entries(byT).map(([t,n])=>`<div class="row2"><span>${esc(t)}</span><b>${n} câu</b></div>`).join('')}</div>`
       :`<div class="empty"><div style="width:90px;margin:0 auto">${cherrySVG('khen')}</div><p>Chưa có câu sai nào cần làm lại. Giỏi lắm!</p></div>`)
     :(sv.length?sv.map(([id,s])=>`<button class="svcard" data-sv="${id}"><span class="tag tt">${s.td?'Thi đấu · ':''}${esc(s.title)}</span>${s.td?` ${s.ok?'✅':'❌'}${s.asked?' · đã hỏi thầy':''}`:''}<div class="stem clamp">${tex(s.q.stem)}</div><small>Lưu ${new Date(s.at).toLocaleDateString('vi-VN')}</small></button>`).join('')
@@ -1031,7 +1032,10 @@ function redo(){show('redo');const ix=qIndex(),wr=nbList(ix),sv=Object.entries(P
   typeset($('#redoBody'));
   $$('#redoBody [data-tab]').forEach(b=>b.onclick=()=>{sfx.tap();redoTab=b.dataset.tab;redo()});
   $('#rGo')&&($('#rGo').onclick=()=>{sfx.tap();startReview()});
-  $$('#redoBody [data-sv]').forEach(b=>b.onclick=()=>{sfx.tap();viewSaved(b.dataset.sv)})}
+  $$('#redoBody [data-sv]').forEach(b=>b.onclick=()=>{sfx.tap();viewSaved(b.dataset.sv)});
+  $$('#redoBody [data-hl]').forEach(b=>b.onclick=()=>{sfx.tap();hocLaiCN(b.dataset.hl,redo)})}
+// Kĩ năng nền Ôn nhanh sai hết (client/tram.js, "Cần nhớ" thầy chốt 01/12/2026): P.hl[mã trạm] = {nhan, bai, at}; học lại xong thì gỡ
+const hlList=()=>Object.entries(P.hl||{}).filter(([ma])=>typeof cnTram!=='function'||cnTram(ma));
 function answerHTML(q){
   const w=x=>x?`<div class="vw">↳ ${tex(x)}</div>`:'';
   if(q.type==='ex')return q.opts.map((o,i)=>`<div class="va${o.ok?' y':''}">${'ABCDEF'[i]}. ${tex(o.t)}${o.ok?' ✓':''}${w(o.why)}</div>`).join('');

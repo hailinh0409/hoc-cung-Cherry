@@ -2,6 +2,7 @@ import 'server-only';
 import crypto from 'node:crypto';
 import { admin } from './supabase/admin';
 import { figBlocks, figRows } from './figcode';
+import { cannhoRefs } from './cannho.js';
 
 const ST = { draft: 'nhap', published: 'giao', hidden: 'an' }, TS = { nhap: 'draft', giao: 'published', an: 'hidden' };
 export const SPECIAL_TOPIC = 'chuyen-toan';
@@ -34,11 +35,12 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
   if (readError) throw readError;
   const topics = (data || []).filter(allowed).map(t => ({ id: t.slug, uid: t.id, khoi: t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', title: t.title, text: t.source,
     trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', capnhat: t.updated_at || '', ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) }));
-  const blocks = [...new Set(topics.flatMap(t => figBlocks(t.text)))];
+  const cannho = cannhoRefs(topics, data || []);
+  const blocks = [...new Set([...topics.flatMap(t => figBlocks(t.text)), ...Object.values(cannho).flatMap(r => figBlocks(r.tex))])];
   const figs = {};
   if (blocks.length) {
     const hs = Object.fromEntries(blocks.map(b => [sha1(b), b]));
     for (const r of await figRows(admin(), Object.keys(hs))) if (!r.error) figs[hs[r.hash]] = r.hash;
   }
-  return { topics, figs, topicVersion };
+  return { topics, figs, topicVersion, cannho };
 }

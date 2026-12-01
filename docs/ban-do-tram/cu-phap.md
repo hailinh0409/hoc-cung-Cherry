@@ -479,6 +479,35 @@ Thêm 01/12/2026, cho Toán 7 Bài 11 (định lí: chỉ ra giả thiết, kế
 - Câu dài tự xuống dòng; cụm dài thì vỡ thành vài mảnh cùng màu.
 - `\nhac{4}{…}` khi tô nhầm cụm thứ 4.
 
+## Cần nhớ, Ôn nhanh, gợi ý câu lấy sao (thầy chốt 01/12/2026)
+
+```latex
+\begin{tram}{Thu gọn đơn thức}
+\muctieu{Nhân các số, gộp lũy thừa cùng biến.}
+\cannho{k6-b6:3}{Nhân hai lũy thừa cùng cơ số}
+\cannho{k6-b16:2}{Nhân hai số nguyên âm}
+…
+\begin{thu}{$2x\cdot 3xy$ viết gọn thành?}
+\dung{$6x^2y$}{…}
+\sai[k6-b6:3]{$6xy$}{$x$ xuất hiện hai lần. $x\cdot x$ bằng mấy?}
+\end{thu}
+…
+\begin{ex}
+Thu gọn …
+\choice{…}
+\goiy{Nhân các số với nhau, nhân các lũy thừa cùng biến (cộng số mũ).}
+\loigiai{…}
+\end{ex}
+```
+
+- `\cannho{mã trạm}{nhãn}`: kĩ năng nền học ở trạm cũ. Mã là `bài:số trạm` trong kho `ngan-hang/tram` (`k6-b6:3` là trạm 3 của bài k6-b6). Nhãn ngắn (≤ 40 kí tự). Tối đa 3 mỗi trạm, đặt sau `\muctieu`.
+  - Màn giới thiệu trạm hiện chip **Cần nhớ: nhãn**. Chạm thì mở **Ôn nhanh** phủ trên màn đang học: thẻ của trạm cũ (vẽ như trang Tóm tắt lý thuyết), rồi 1–2 câu Thử ngay cuối của trạm cũ, chạm là chấm.
+  - Đúng ngay ít nhất một câu: "Quay lại học tiếp", về đúng chỗ đang học. Sai hết: Cherry "Kĩ năng này cậu cần học lại, tớ để vào danh sách Ôn tập nhé!", kĩ năng vào mục **Kĩ năng cần học lại** ở Làm lại câu sai (lưu trong máy, `P.hl`), có nút **Học lại cả trạm** (chat theo bước của trạm cũ, xong thì về chỗ đang học).
+  - Bài cũ có thể ở khối dưới (học sinh không nhận bài ấy): máy chủ gửi kèm đúng khối trạm được trỏ tới (`lib/cannho.js`). Chỉ bài đã duyệt.
+  - `kiem-tram.mjs` báo lỗi khi mã không có trong kho, cảnh báo khi trạm cũ không có câu Thử ngay. Kho không có trạm khớp thì không viết `\cannho` (không bịa).
+- `\sai[mã trạm]{phương án}{lời}` trong `thu`: lỗi do hổng kĩ năng nền. Khi chọn phương án ấy, dưới lời giải thích có nút **Ôn lại: nhãn ›** mở Ôn nhanh. Mã phải có `\cannho` cùng trạm.
+- `\goiy{…}` trong câu lấy sao (`ex`, `exfb`, `extf`): một dòng hướng đi, **không chứa đáp án**. Màn theo bước có nút **Gợi ý** trong bong bóng Cherry, miễn phí (không mất Quả Cherry vàng), không ảnh hưởng sao; chỉ hiện khi em bấm. Câu chưa có `\goiy` thì app lấy câu đầu của `\loigiai` nếu câu ấy không chứa đáp án; không thì không có nút.
+
 ## Quy tắc
 
 - **Bài có trạm thì không dùng `\man`.** Mọi câu hỏi đặt trong các trạm. App tự gộp câu của các trạm vào mức 1, để Thi đấu và Làm lại câu sai vẫn dùng được.

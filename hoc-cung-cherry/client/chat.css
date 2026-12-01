@@ -327,6 +327,16 @@ button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-rad
 /* Màn tổng kết trạm (thầy góp 01/12/2026): cùng khuôn màn giới thiệu. Cherry nhún khoảng 1 giây (3 sao: thêm hoa giấy CSS),
    sao hiện dần, Quả Cherry vàng, "Cậu vừa học được" (tiêu đề thẻ chính), chấm tiến độ bài, nút ở đáy. Đọc hết ở 390×844. */
 .mb-ket-on>:not(.mb-ket):not(dialog):not(.chat-toast){display:none}
+/* "Cần nhớ" + Ôn nhanh (thầy chốt 01/12/2026): chip ở màn giới thiệu, nút "Ôn lại" trong phản hồi sai, lớp Ôn nhanh phủ màn đang học */
+.mb-on-open>:not(.mb-on):not(dialog):not(.chat-toast){display:none}
+.mb-on{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+.mb-on>.cherry-chat{flex:1;min-height:0}
+.mb-onkick{font:800 13px Nunito,system-ui,sans-serif;color:#8a979c;letter-spacing:.03em;text-transform:uppercase}
+.mb-cns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.mb-cn{border:2px solid #f0c36b;background:#fff8e6;color:#8a5a00;border-radius:999px;padding:7px 14px;font:700 15px Nunito,system-ui,sans-serif;cursor:pointer}
+.cherry-chat .chat-dock button.chat-cn,.cherry-chat button.chat-cn,.cherry-chat button.chat-goiy-btn{display:inline;flex:none;min-height:0;box-shadow:none;border-radius:0;text-transform:none;letter-spacing:0;border:0;background:none;padding:0 2px;font:inherit;font-weight:700;color:#0f7a6e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cherry-chat button.chat-goiy-btn{display:inline-block;border:2px solid #9ad7cf;border-radius:999px;padding:1px 10px;text-decoration:none;font-size:.85em;margin-left:6px}
+.chat-goiy{display:block;margin-top:4px;color:#0f5f56}
 .mb-ket{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;background:#fff}
 .mb-ket .mb-ihero{position:relative;padding:8px 18px}
 .mb-ket .mb-iface{width:min(130px,17vh);height:min(130px,17vh);animation:mb-pop .45s ease-out both,mb-nhun .5s .5s ease-in-out 1}

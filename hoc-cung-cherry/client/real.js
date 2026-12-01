@@ -1,6 +1,6 @@
 window.__cherryUp=1;
 /* ===================== BẢN APP THẬT: dữ liệu qua máy chủ ===================== */
-let SERVERP=null,SESS=null,FIGS={};
+let SERVERP=null,SESS=null,FIGS={},CANNHO={}; // CANNHO: khối trạm cũ cho "Cần nhớ" (lib/topics.js cannhoRefs)
 // keepalive: gửi được cả khi trang đang đóng (trình duyệt giới hạn khoảng 64 KB, gói lớn hơn thì gửi thường)
 const api=async(path,body,method,keepalive)=>{const data=body?JSON.stringify(body):undefined;const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:body?{'content-type':'application/json'}:{},body:data,credentials:'same-origin',keepalive:!!keepalive&&!!data&&data.length<60000});
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error((j&&j.error)||('Lỗi kết nối ('+r.status+')')),{status:r.status,data:j});return j};
@@ -25,6 +25,7 @@ async function loadAll(force = false) {
   if (Array.isArray(j.topics)) {
     TOPICS = j.topics.map(t => fromDoc(wrapDoc(t)));
     FIGS = j.figs || {};
+    CANNHO = j.cannho || {};
     topicVersion = j.topicVersion || '';
     lastCatalog = Date.now();
   }

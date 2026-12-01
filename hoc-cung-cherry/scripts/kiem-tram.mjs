@@ -34,7 +34,9 @@ function colonRisks(src) {
     let line = raw.replace(/(^|[^\\])%.*$/, '$1');
     if (!line.includes(':')) return;
     line = line.replace(/\\hinhmau\s*\{[^{}]*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, s => ' '.repeat(s.length))
-      .replace(/\{\s*[a-z][a-z0-9]*\s*=[^{}]*\}/g, s => ' '.repeat(s.length));
+      .replace(/\{\s*[a-z][a-z0-9]*\s*=[^{}]*\}/g, s => ' '.repeat(s.length))
+      // mã trạm k6-b6:3 của \cannho{…} và \sai[…] không phải chữ hiện ra
+      .replace(/\\cannho\s*\{[^{}]*\}|\\sai\[[^\]]*\]/g, s => ' '.repeat(s.length));
     // công thức che bằng $…$ (trong dòng) và #…# (hiển thị), giữ nguyên độ dài
     const masked = line.replace(/\\\[[\s\S]*?\\\]/g, s => '#' + 'x'.repeat(s.length - 2) + '#')
       .replace(/\$(?:\\.|[^$\\])*\$/g, s => '$' + 'x'.repeat(s.length - 2) + '$');
@@ -105,6 +107,14 @@ for (const f of files) {
       const s = plan[g[0]], ten = s.type === 'read' ? (s.kind === 'luuy' ? 'thẻ Lưu ý' : `thẻ "${s.title || s.kind}"`) : s.type === 'vidu' ? 'ví dụ' : s.quiz ? `câu "${String(s.quiz.q).slice(0, 30)}…"` : s.type;
       W.push(`${at}: màn bắt đầu bằng ${ten} chưa có lời Cherry riêng (app sẽ thêm câu dự phòng): viết \\cherry{…} ngắn trước lệnh đó`);
     });
+    // "Cần nhớ" \cannho{k6-b6:3}{…}: trạm cũ phải có trong kho ngan-hang/tram và có câu Thử ngay để Ôn nhanh
+    for (const c of t.cannho || []) {
+      const [bai, so] = c.ma.split(':'), f2 = new URL(`../ngan-hang/tram/lop${bai.match(/^k(\d+)/)[1]}/${bai}.tex`, import.meta.url);
+      let cu = null;
+      try { cu = parseBank(readFileSync(f2, 'utf8')).trams?.[+so - 1]; } catch (e) { /* không có file */ }
+      if (!cu) E.push(`${at}: \\cannho{${c.ma}} không tìm thấy trạm ${so} của ${bai} trong kho ngan-hang/tram`);
+      else if (!(cu.chat?.parts?.[0]?.screens || []).some(s => s.type === 'quiz')) W.push(`${at}: \\cannho{${c.ma}} (${cu.name}) không có câu Thử ngay để Ôn nhanh`);
+    }
     // Nhịp tương tác (thầy chốt 01/12/2026, bài mẫu k8-b1): không quá 2 câu chọn phương án liền nhau; xen kéo thả, chạm hình…
     // (thẻ, ví dụ đứng giữa không ngắt chuỗi)
     let lien = 0, maxLien = 0;

@@ -35,6 +35,15 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
 - **Lời `\sai` có hai vế:** chỉ chỗ nhầm, rồi nhắc ý trong thẻ. Vế nhắc lặp lại nhiều lần trong file không sao, vì học sinh chỉ thấy khi chọn sai.
 - **Kéo thả (`\hinhmau{phan-loai}`) để phân loại**, kèm `\nhac` riêng cho thẻ dễ nhầm. Ví dụ: $-2xy^2$ có dấu trừ là dấu của số, không phải phép trừ.
 - **`\vidu` tách khỏi thẻ.** Các bước thẳng hàng, sau đó là một câu tự làm chỉ thêm một yếu tố mới.
+- **Bậc thang: mỗi câu chỉ thêm một yếu tố mới** (thầy chốt 01/12/2026). Trạm 2: $3x\cdot x\cdot y$ (gộp $x\cdot x$) → $2x\cdot 3xy$ (thêm nhân hai số) → $-2x\cdot 3xy$ (thêm số âm, số mũ vẫn nhỏ) → ví dụ $-2x^2y\cdot 3xy^3$ (thêm số mũ lớn) → $x^2\cdot x$ (số mũ 1 ẩn) → $(-3xy^2)^2$ (bình phương).
+  - *Vì sao:* thêm hai yếu tố một lúc thì học sinh sai mà không biết sai ở yếu tố nào.
+- **Cần nhớ + Ôn nhanh cho kĩ năng nền** (thầy chốt 01/12/2026, cú pháp ở [cu-phap.md](cu-phap.md) mục "Cần nhớ").
+  - Mỗi trạm ghi `\cannho{mã trạm cũ}{nhãn}` cho kĩ năng cũ cần dùng. Thay cho ý thêm màn "nhớ lại" vào trạm: em nhớ thì không mất lượt, quên thì tự chạm chip để ôn.
+  - Phương án sai do hổng kĩ năng cũ ghi `\sai[mã]{…}{…}`: phản hồi có nút "Ôn lại".
+  - k8-b1: trạm 2 `k6-b6:3` Nhân hai lũy thừa cùng cơ số, `k6-b16:2` Nhân hai số nguyên âm, `k7-b3:3` Lũy thừa của lũy thừa; trạm 3 `k6-b6:1` Lũy thừa, số mũ.
+    `\sai[…]` ở $6xy$, $-6xy$ ($x\cdot x$), $-9x^2y^4$ (số âm nhân số âm), $9x^2y^2$ ($y^2\cdot y^2$), bậc $2$ của $4x^2yz$ (số mũ 1).
+  - Trạm 4 (thu gọn kiểu $3a+5a$) **không có** `\cannho`: kho chưa có trạm khớp. Trạm gần nhất `k6-b16:4` (tính chất phân phối) có câu Thử ngay không về phân phối, nên không dùng.
+- **Gợi ý câu lấy sao miễn phí** (thầy chốt 01/12/2026): mọi câu lấy sao có `\goiy{…}` một dòng hướng đi, không chứa đáp án. Em bấm "Gợi ý" thì Cherry nói dòng ấy; không mất Quả Cherry vàng, không đổi sao.
 - **Nhịp tương tác: không quá 2 câu chọn phương án liền nhau** trong một trạm (thẻ, ví dụ đứng giữa không ngắt chuỗi). Thầy chốt 01/12/2026. Xen bằng kiểu app đã có:
   - kéo thả `\hinhmau{phan-loai}` để phân loại, xếp vào nhóm, hoặc **ghép phép tính với kết quả** (nhãn ô là kết quả, thêm một ô bẫy không có thẻ cho lỗi hay gặp);
   - `\hinhmau{luy-thua}{… thao=nhan}` để chạm bung lũy thừa rồi chọn số mũ.
