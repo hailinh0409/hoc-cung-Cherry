@@ -14,7 +14,7 @@ Tài liệu Gemini đọc nằm trong Google Drive của thầy, thư mục "Che
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -30,7 +30,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -46,7 +46,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -62,7 +62,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -78,7 +78,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -94,7 +94,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -112,7 +112,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -128,7 +128,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -144,7 +144,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -160,7 +160,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -178,7 +178,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -194,7 +194,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -210,7 +210,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -226,7 +226,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -242,7 +242,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -260,7 +260,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -276,7 +276,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -292,7 +292,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -308,7 +308,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -324,7 +324,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -340,7 +340,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -356,7 +356,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -372,7 +372,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -390,7 +390,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -406,7 +406,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -422,7 +422,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -438,7 +438,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -456,7 +456,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -472,7 +472,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -488,7 +488,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -504,7 +504,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -520,7 +520,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -536,7 +536,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -554,7 +554,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -570,7 +570,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -586,7 +586,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -602,7 +602,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -618,7 +618,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -634,7 +634,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4, đại số) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -650,7 +650,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -668,7 +668,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -684,7 +684,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b4) https://docs.google.com/document/d/1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54/edit — cách viết mã LaTeX.
@@ -700,7 +700,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -718,7 +718,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -734,7 +734,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -750,7 +750,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -766,7 +766,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -782,7 +782,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -798,7 +798,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -814,7 +814,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
@@ -832,7 +832,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -848,7 +848,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-b20, hình học) https://docs.google.com/document/d/1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM/edit — cách viết mã LaTeX.
@@ -864,7 +864,7 @@ Trả về đúng một khối mã latex chứa cả tệp (viết đủ mọi t
 
 ```
 @Google Drive Đọc kĩ toàn bộ 4 Google Docs này trong Drive của tôi:
-1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1DMqnXelefe0snDXKNdEUKjuevozrOJCFkyHt1ULixRs/edit — bộ quy tắc, làm đúng theo nó.
+1. "Cherry quy tắc soạn bài" https://docs.google.com/document/d/1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo/edit — bộ quy tắc, làm đúng theo nó.
 2. "Cherry cú pháp hình mẫu" https://docs.google.com/document/d/1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ/edit — cú pháp các hình, trò chơi.
 3. "Cherry khung trạm lớp 7" https://docs.google.com/document/d/16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18/edit — tên và thứ tự trạm.
 4. Bài mẫu đã duyệt (k6-c1-lt1, Luyện tập chung) https://docs.google.com/document/d/1l-fQi4fQYCWExlC0pcS1wtCIJngC9DWS48uB-xfNbM4/edit — cách viết mã LaTeX.
