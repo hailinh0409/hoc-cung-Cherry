@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 export default {
   reactStrictMode: true,
+  // MathJax dựng công thức trên máy chủ (lib/cong-thuc.js) nạp thêm phần phông theo tên file lúc chạy: để nguyên trong node_modules
+  experimental: { serverComponentsExternalPackages: ['@mathjax/src', '@mathjax/mathjax-newcm-font'] },
   async rewrites() { return [{ source: '/', destination: '/app.html' }]; },
   async headers() {
     return [

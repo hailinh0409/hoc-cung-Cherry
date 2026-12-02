@@ -188,23 +188,12 @@ d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background
 d.innerHTML='Máy của em chưa chạy được app. Em thử: cập nhật iOS (Cài đặt › Cài đặt chung › Cập nhật phần mềm), hoặc mở link bằng Safari mới nhất / Chrome, rồi báo thầy nhé.<br><small>'+String(window.__cherryFail||'không rõ lỗi').replace(/</g,'&lt;')+'</small>';document.body.appendChild(d)},6000)});
 </script>
 <script>
-/* MathJax 4, phông có chân New Computer Modern như SGK (thầy chốt 01/12/2026, thay Fira 29–30/11): đồng bộ với chữ trong hình mẫu.
-   Tắt đọc to, chữ nổi, menu chuột phải để app nhẹ. Công thức dài tự xuống dòng (thầy chốt 30/11: không cuộn ngang).
-   Máy cũ không chạy được v4 (cần cú pháp ES2020) thì dùng lại MathJax 3.2.2 như trước. */
-(function(){
-  var tex={inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]};
-  var ready=function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(function(){window.__mjReady=true;MathJax.typesetPromise([document.body]).catch(function(){}).then(function(){if(window.mathFit)mathFit(document.body)})})};
-  var v4=true;try{new Function('var a;return a?.b??1')()}catch(e){v4=false}
-  var load=function(src,cfg){window.MathJax=cfg;var s=document.createElement('script');s.src=src;s.async=true;return s};
-  var v3=function(){return load('https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js',{tex:tex,svg:{fontCache:'global'},startup:{typeset:false,ready:ready}})};
-  var s=v4?load('https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-svg-nofont.js',{tex:tex,
-    output:{font:'mathjax-newcm',scale:1.15,displayOverflow:'linebreak',linebreaks:{inline:true}},svg:{fontCache:'global'},
-    options:{enableMenu:false,enableEnrichment:false,enableSpeech:false,enableBraille:false,enableExplorer:false,
-      menuOptions:{settings:{enrich:false,speech:false,braille:false,collapsible:false,assistiveMml:false}}},
-    startup:{typeset:false,ready:ready}}):v3();
-  if(v4)s.onerror=function(){if(!window.__mjReady)document.head.appendChild(v3())};
-  document.head.appendChild(s);
-})();
+/* Công thức: máy chủ dựng sẵn bằng MathJax 4 + phông New Computer Modern như SGK (thầy chốt 01/12/2026), app chỉ gắn SVG
+   (02/12/2026, máy cũ phải mượt: không tải MathJax 874 KB – 2 MB lúc mở app). Mã ở client/ct-gia.js, chèn vào chỗ dưới lúc build.
+   Máy chủ không vẽ được (mất mạng, bản xem thử) thì mới tải MathJax thật như trước. */
+/*@@CT-GIA@@*/
+ctCaiDat(window);
+document.addEventListener('DOMContentLoaded',function(){MathJax.typesetPromise([document.body]).then(function(){if(window.mathFit)mathFit(document.body)},function(){})});
 </script>
 
 <!-- ===================== NGÂN HÀNG CÂU HỎI (soạn bằng LaTeX) =====================
