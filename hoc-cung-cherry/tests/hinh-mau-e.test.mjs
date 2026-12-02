@@ -39,7 +39,12 @@ test('công thức SVG: biến nghiêng, số mũ nâng lên, dấu cách hai b�
   assert.equal(ctPieces('2^{10}').filter(x => x.sup).map(x => x.t).join(''), '10');
   assert.match(ctSpans('a^2'), /<tspan font-style="italic">a<\/tspan><tspan dy="-[\d.]+" font-size/);
   assert.equal(ctHtml('2^2'), '2<sup>2</sup>');
-  assert.equal(ctTex('\\sqrt{2}\\cdot\\pi'), '√2·π');
+  assert.equal(ctTex('\\sqrt{2}\\cdot\\pi'), '√2·π');
+  // dấu căn (02/12/2026): phạm vi dưới căn giữ nguyên, √ trong suốt giữ chỗ để vẽ nét liền sau khi hình vào trang
+  assert.deepEqual(ctPieces('\\sqrt{x+1}-2').map(x => (x.rad ? 'r' : '') + (x.radEnd ? 'e' : '') + x.t), ['√', 'rx', 'r+', 're1', '−', '2']);
+  assert.deepEqual(ctPieces('√2x').map(x => (x.rad ? 'r' : '') + x.t), ['√', 'r2', 'x']);
+  assert.match(ctSpans('\\sqrt{2}'), /class="ct-can" fill-opacity="0"[^>]*>√<\/tspan><tspan class="ct-ce">2</);
+  assert.equal(ctHtml('\\sqrt{3}'), '√<span class="ct-rb">3</span>');
   assert.ok(ctRong('x^2+6x+9', 18) > ctRong('x^2', 18));
 });
 

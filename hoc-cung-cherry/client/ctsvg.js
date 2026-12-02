@@ -4,22 +4,26 @@
    Chuỗi có $…$ thì phần ngoài $ là chữ thường (vd "Số $\ne 0$"); không có $ thì cả chuỗi là công thức.
    Máy cũ (Safari 12) không có baseline-shift: số mũ nâng bằng dy rồi hạ lại. */
 
-const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot|\\times/g, '·'], [/\\sqrt\s*\[\s*3\s*\]\s*\{([^{}]*)\}/g, '∛$1'], [/\\sqrt\s*\{([^{}]*)\}/g, '√$1'], [/\\sqrt\s*(\w)/g, '√$1'],
+const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot|\\times/g, '·'], [/\\sqrt\s*\[\s*3\s*\]\s*\{([^{}]*)\}/g, '∛\uE000$1\uE001'], [/\\sqrt\s*\{([^{}]*)\}/g, '√\uE000$1\uE001'], [/\\sqrt\s*(\w)/g, '√\uE000$1\uE001'],
   [/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '$1/$2'], [/\\pi\b/g, 'π'], [/\\le(q)?\b/g, '≤'], [/\\ge(q)?\b/g, '≥'], [/\\ne(q)?\b/g, '≠'],
   [/\\parallel\b/g, '∥'], [/\\perp\b/g, '⊥'], [/\\widehat\s*\{([^{}]*)\}/g, '∠$1'], [/\\circ\b/g, '°'], [/\\in\b/g, '∈'], [/\\notin\b/g, '∉'], [/\\cap\b/g, '∩'], [/\\cup\b/g, '∪'], [/\\pm\b/g, '±'], [/\\mathbb\s*\{?([NZQR])\}?/g, (_, c) => ({ N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ' })[c]],
   [/\\[{}]/g, m => m[1]], [/\\%/g, '%'], [/\*/g, '·']];
 const CT_OP = new Set(['+', '−', '=', '·', ':', '<', '>', '≤', '≥', '≠', '±', '∈', '∉', '∩', '∪', '×', '∥', '⊥']);
 const ctEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const ctTex = s => CT_TEX.reduce((t, [a, b]) => t.replace(a, b), String(s ?? '').trim()).replace(/-/g, '−');
+// √2, √x viết thẳng (không \sqrt{…}): căn phủ số hoặc một chữ ngay sau. Phạm vi dưới căn đánh dấu bằng \uE000 … \uE001
+export const ctTex = s => CT_TEX.reduce((t, [a, b]) => t.replace(a, b), String(s ?? '').trim())
+  .replace(/([√∛])(?!\uE000)(\d+(?:[.,]\d+)?|[A-Za-zπ])/g, '$1\uE000$2\uE001').replace(/-/g, '−');
+const CT_BO = s => s.replace(/[\uE000\uE001]/g, ''); // bỏ dấu phạm vi căn (đếm, đọc)
 
 // Tách công thức thành mảnh {t, sup, it (nghiêng), op (dấu hai ngôi, có cách hai bên)}
 export function ctPieces(src, { it = true } = {}) {
   const s = ctTex(src), out = [];
+  let rad = false;
   const push = (t, sup) => {
     const prev = out.length ? out[out.length - 1] : null;
     // dấu trừ/cộng đứng đầu, sau ngoặc mở hoặc sau một dấu khác: dấu một ngôi, không cách
     const unary = (t === '−' || t === '+' || t === '±') && (!prev || prev.op || /[(\[{,;]/.test(prev.t));
-    out.push({ t, sup, op: CT_OP.has(t) && !unary && !sup, it: false });
+    out.push({ t, sup, op: CT_OP.has(t) && !unary && !sup, it: false, rad });
   };
   const run = (str, sup) => {
     for (let i = 0; i < str.length; i++) {
@@ -32,6 +36,8 @@ export function ctPieces(src, { it = true } = {}) {
         run(e, true);
         continue;
       }
+      if (c === '\uE000') { rad = true; continue; }
+      if (c === '\uE001') { rad = false; if (out.length) out[out.length - 1].radEnd = true; continue; }
       if (c === '{' || c === '}' || c === '\\') continue;
       if (c === ' ') continue;
       push(c, sup);
@@ -48,20 +54,22 @@ export function ctPieces(src, { it = true } = {}) {
   return out;
 }
 const ctW = (c, it) => /[0-9]/.test(c) ? .5 : /[(),;\[\]|]/.test(c) ? (c === ',' || c === ';' ? .28 : .34) : /[mwMW]/.test(c) ? .8 :
-  /[ijlft]/.test(c) ? .32 : /[A-ZĐƯℕℤℚℝ]/.test(c) ? .7 : c === '√' ? .6 : c === '·' ? .3 : CT_OP.has(c) ? .62 : it ? .5 : .52;
+  /[ijlft]/.test(c) ? .32 : /[A-ZĐƯℕℤℚℝ]/.test(c) ? .7 : c === '√' || c === '∛' ? .62 : c === '·' ? .3 : CT_OP.has(c) ? .62 : it ? .5 : .52;
 const CT_SUP = .68, CT_RISE = .42, CT_GAP = .2;
 // Bề rộng ước lượng (đơn vị SVG) của công thức cỡ F
 export function ctRong(src, F = 18, o) {
-  return ctPieces(src, o).reduce((w, q) => w + ctW(q.t, q.it) * (q.sup ? CT_SUP : 1) * F + (q.op ? 2 * CT_GAP * F : 0), 0);
+  return ctPieces(src, o).reduce((w, q) => w + ctW(q.t, q.it) * (q.sup ? CT_SUP : 1) * F + (q.op ? 2 * CT_GAP * F : 0) + (q.radEnd ? .06 * F : 0), 0);
 }
 // Các <tspan> của công thức (đặt trong một <text text-anchor="middle">): số mũ nâng bằng dy, dấu cách bằng dx
 export function ctSpans(src, F = 18, o, lead = 0) {
-  let s = '', up = false, gap = lead;
+  let s = '', up = false, gap = lead, prevIt = false;
   for (const q of ctPieces(src, o)) {
-    if (q.op) gap += CT_GAP * F;
+    if (q.op) gap += CT_GAP * F + (prevIt ? .06 * F : 0); // chữ nghiêng đứng trước dấu: thêm chút cách
     const dy = q.sup !== up ? ` dy="${+(q.sup ? -CT_RISE * F : CT_RISE * F).toFixed(2)}"` : '';
     const dx = gap ? ` dx="${+gap.toFixed(2)}"` : '';
-    s += `<tspan${dy}${dx}${q.it ? ' font-style="italic"' : ''}${q.t === '√' ? ' font-family="NewCM Toan,Times New Roman,Times,serif"' : ''}${q.sup ? ` font-size="${+(F * CT_SUP).toFixed(2)}"` : ''}>${ctEsc(q.t)}</tspan>`;
+    const can = q.t === '√' || q.t === '∛';
+    s += `<tspan${dy}${dx}${q.it ? ' font-style="italic"' : ''}${can ? ` class="ct-can" fill-opacity="0" data-f="${F}"${q.t === '∛' ? ' data-ba="1"' : ''}` : ''}${q.radEnd ? ' class="ct-ce"' : ''}${q.sup ? ` font-size="${+(F * CT_SUP).toFixed(2)}"` : ''}>${ctEsc(q.t === '∛' ? '√' : q.t)}</tspan>`;
+    prevIt = q.it;
     gap = q.op ? CT_GAP * F : 0; // khoảng sau dấu: cộng vào mảnh kế tiếp (tspan rỗng bị máy cũ bỏ qua)
     up = q.sup;
   }
@@ -86,6 +94,53 @@ export function ctSvg(src, cx, cy, F = 18, { cls = 'hs-so', fill = '', anchor = 
   return `<text class="${cls}" x="${+cx.toFixed(2)}" y="${+(cy + F * .35).toFixed(2)}" font-size="${F}" text-anchor="${anchor}"${fill ? ` fill="${fill}"` : ''}>${body}</text>`;
 }
 // HTML (dòng chữ dưới hình): số mũ thành <sup>
-export const ctHtml = src => ctEsc(ctTex(src)).replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => `<sup>${a ?? b}</sup>`);
+export const ctHtml = src => ctEsc(ctTex(src)).replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => `<sup>${a ?? b}</sup>`)
+  .replace(/\uE000/g, '<span class="ct-rb">').replace(/\uE001/g, '</span>');
 // Lời đọc cho máy đọc màn hình: "x mũ 2 cộng 1"
-export const ctNoi = src => ctTex(String(src ?? '').replace(/\$/g, '')).replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => ' mũ ' + (a ?? b) + ' ').replace(/\s+/g, ' ').trim();
+export const ctNoi = src => CT_BO(ctTex(String(src ?? '').replace(/\$/g, ''))).replace(/√/g, ' căn ').replace(/∛/g, ' căn bậc ba ').replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => ' mũ ' + (a ?? b) + ' ').replace(/\s+/g, ' ').trim();
+
+/* Dấu căn (02/12/2026, thầy báo √ không có gạch trên): chữ √ để trong suốt giữ chỗ; khi hình đã vào trang,
+   đo vị trí thật của các chữ dưới căn rồi vẽ MỘT nét liền: móc căn + gạch trên phủ hết phần dưới căn, cùng màu chữ.
+   Dùng chung cho mọi hình vẽ bằng ctSvg/ctSpans (phân loại, tập hợp, diện tích, thẻ gộp…); vẽ rồi thì không vẽ lại. */
+export function ctCanVe(root) {
+  if (!root || !root.querySelectorAll) return;
+  for (const c of root.querySelectorAll('tspan.ct-can:not([data-ve])')) {
+    const text = c.closest('text');
+    if (!text || !text.getStartPositionOfChar) continue;
+    const sp = [...text.querySelectorAll('tspan')], i0 = sp.indexOf(c);
+    let iE = i0 + 1;
+    while (iE < sp.length && !sp[iE].classList.contains('ct-ce')) iE++;
+    if (iE >= sp.length) continue;
+    try {
+      const F = +c.getAttribute('data-f') || 18, a = c.getStartPositionOfChar(0), b = c.getEndPositionOfChar(0);
+      const last = sp[iE], e = last.getEndPositionOfChar(last.getNumberOfChars() - 1);
+      if (!(b.x > a.x)) continue; // chưa dàn chữ (hình đang ẩn): để lần sau
+      const hasSup = sp.slice(i0 + 1, iE + 1).some(t => t.hasAttribute('font-size'));
+      const B = a.y, top = B - (hasSup ? 1.16 : .8) * F, L = a.x, Rt = b.x, r = v => +v.toFixed(2);
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', `M${r(L + .04 * F)} ${r(B - .3 * F)}L${r(L + .17 * F)} ${r(B - .38 * F)}L${r(L + .36 * F)} ${r(B + .14 * F)}L${r(Rt - .02 * F)} ${r(top)}L${r(e.x + .05 * F)} ${r(top)}`);
+      const fill = getComputedStyle(text).fill;
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', fill && fill !== 'none' ? fill : 'currentColor');
+      p.setAttribute('stroke-width', String(r(.065 * F)));
+      p.setAttribute('stroke-linejoin', 'round');
+      p.setAttribute('stroke-linecap', 'round');
+      p.setAttribute('class', 'ct-can-ve');
+      text.parentNode.insertBefore(p, text.nextSibling);
+      if (c.getAttribute('data-ba')) { // căn bậc ba: số 3 nhỏ ở móc
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', r(L + .1 * F)); t.setAttribute('y', r(B - .42 * F)); t.setAttribute('font-size', r(.5 * F));
+        t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', text.getAttribute('class') || ''); t.setAttribute('fill', p.getAttribute('stroke'));
+        t.textContent = '3'; text.parentNode.insertBefore(t, p.nextSibling);
+      }
+      c.setAttribute('data-ve', '1');
+    } catch (err) { /* hình chưa hiện: lần sau vẽ */ }
+  }
+}
+// Tự vẽ khi hình mới vào trang (một bộ theo dõi cho cả app)
+if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined' && !globalThis.__ctCanObs) {
+  let q = 0;
+  globalThis.__ctCanObs = new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(() => ctCanVe(document.body)); });
+  const go = () => { globalThis.__ctCanObs.observe(document.body, { childList: true, subtree: true }); ctCanVe(document.body); };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+}

@@ -84,6 +84,9 @@ function ltProdSvg(b, n, x, y, F, col, dot, { anim = false, strike = [] } = {}) 
 }
 const ltBrace = (x1, x2, y, label, col) => {
   const m = (x1 + x2) / 2;
+  // ngoặc cần ít nhất 28 đơn vị (hai đầu cong 7 + mũi giữa 12): ôm một thừa số hẹp (x) thì nới đều hai bên, tâm giữ nguyên
+  // (thầy báo 02/12/2026: ngoặc dưới một chữ x bị gập méo)
+  if (x2 - x1 < 28) { x1 = m - 14; x2 = m + 14; }
   return `<path d="M${x1} ${y}q0 7 7 7H${m - 6}q6 0 6 6q0-6 6-6H${x2 - 7}q7 0 7-7" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/>` +
     `<text class="lt-cap" x="${m}" y="${y + 30}" text-anchor="middle" fill="${col}">${ltEsc(label)}</text>`;
 };
