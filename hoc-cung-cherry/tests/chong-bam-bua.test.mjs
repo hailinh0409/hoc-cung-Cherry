@@ -29,7 +29,7 @@ test('trạm: 4 câu lấy sao, có câu điền số nếu trạm có; chưa đ
   const tram = R('client/tram.js'), app = R('client/app.js');
   assert.match(tram, /const TRAM_SAO_N=4;/);
   assert.match(tram, /if\(!pick\.some\(fbTot\)\)/);
-  assert.match(tram, /label:!qua\?'Làm lượt mới'/);
+  assert.match(tram, /label:!qua\?\(hocLai\?'Học lại trạm':'Làm lượt mới'\)/);
   assert.doesNotMatch(tram, /P\.tq\[key\(t,i\)\]=vnDay\(\)/, 'không ghi "qua với 0 sao" nữa');
   assert.match(tram, /lan=P\.fails\[k\]=\(P\.fails\[k\]\|\|0\)\+1/);
   assert.match(app, /const quaOf=\(t,i\)=>bestOf\(t,i\)>0\|\|!!\(P&&P\.tq&&P\.tq\[key\(t,i\)\]\)\|\|!!\(P&&P\.mo&&P\.mo\[key\(t,i\)\]\);/);
@@ -68,4 +68,17 @@ test('k8-b1 (bài mẫu): mỗi trạm 8 câu lấy sao, ít nhất 2 câu đi�
     assert.ok(t.qs.filter(q => q.type === 'exfb' && ts(q)).length >= 2, 'trạm ' + (i + 1));
   }
   assert.match(R('client/tram.js'), /fbTot=k=>tr\.qs\[k\]\.type==='exfb'&&\(coTS\(k\)\|\|!seen\.includes\(k\)\)/);
+});
+
+test('chưa qua trạm: lần 1 "Làm lượt mới" (phụ: Học lại trạm), từ lần 2 "Học lại trạm" (phụ: Làm lượt mới); vào lại từ bản đồ thì học lại nếu chưa học lại sau lần trượt gần nhất', () => {
+  const tram = R('client/tram.js');
+  assert.match(tram, /const hocLai=!qua&&lan>=2,luot=\(\)=>startTram\(t,i,'sao'\),lai=\(\)=>startTram\(t,i,'lai'\);/);
+  assert.match(tram, /label:!qua\?\(hocLai\?'Học lại trạm':'Làm lượt mới'\)/);
+  assert.match(tram, /retry:!qua\?\(hocLai\?'Làm lượt mới':'Học lại trạm'\)/);
+  assert.match(tram, /retry:\(\)=>\{sfx\.tap\(\);\(retryGo\|\|/);
+  assert.match(tram, /return f>=2&&\(\(P\.hlt&&P\.hlt\[k\]\)\|\|0\)<f\}/);
+  assert.match(tram, /if\(mode===false&&canHocLaiTram\(t,i\)\)mode='lai';/);
+  // 'lai' = học lại từ đầu (client/chat.js options.fresh xoá phần học đã lưu)
+  assert.match(tram, /fresh:mode==='lai'/);
+  assert.match(R('client/chat.js'), /if \(options\.fresh\) \{ visits = \[\]; storage\.write\(null\); \}/);
 });

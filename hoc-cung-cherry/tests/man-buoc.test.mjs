@@ -304,5 +304,5 @@ test('hết bài thì về bản đồ, không nối thẳng sang bài kế (th�
     assert.ok(!src.includes('Bài tiếp theo'), `client/${f} còn nút "Bài tiếp theo"`);
   }
   const tram = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
-  assert.match(tram, /go=!qua\?\(\)=>startTram\(t,i,'sao'\):i\+1<n\?\(\)=>startTram\(t,i\+1\):\(\)=>journey\(\);/);
+  assert.match(tram, /go=!qua\?\(hocLai\?lai:luot\):i\+1<n\?\(\)=>startTram\(t,i\+1\):\(\)=>journey\(\);/);
 });

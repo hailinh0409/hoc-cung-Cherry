@@ -116,11 +116,16 @@ function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];tr
   const seen2=[...new Set([...seen,...pick])];
   try{localStorage.setItem(saoSeenKey(t,i),JSON.stringify(seen2))}catch(e){}
   return {pick,canFresh:tr.qs.some(q=>q.params&&Object.keys(q.params).length)||all.some(k=>!seen2.includes(k))}}
+// Học lại trạm (thầy chốt 02/12/2026): trạm chưa qua mà đã trượt từ 2 lượt, vào từ bản đồ thì học lại phần chat từ đầu
+// (mode 'lai'), trừ khi em đã bắt đầu học lại sau lần trượt gần nhất (P.hlt[mã|i] = số lượt trượt lúc bắt đầu học lại): khi đó học tiếp.
+const canHocLaiTram=(t,i)=>{if(GV()||quaOf(t,i))return false;const k=key(t,i),f=(P.fails&&P.fails[k])||0;return f>=2&&((P.hlt&&P.hlt[k])||0)<f};
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
+  if(mode===false&&canHocLaiTram(t,i))mode='lai';
+  if(mode==='lai'&&!GV()){P.hlt=P.hlt||{};P.hlt[key(t,i)]=(P.fails&&P.fails[key(t,i)])||0;save()}
   body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');
   const S=saoPick(t,i);let qs=[];try{qs=S.pick.map(k=>inst(tr.qs[k],{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
   G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
-  let go=null;
+  let go=null,retryGo=null; // nút chính (finish) và nút phụ (retry) của màn kết trạm
   // Tải trước (client/tai-truoc.js): màn giới thiệu chờ tải xong trạm này (mọi màn, câu lấy sao đã sinh số) mới cho Bắt đầu;
   // không có màn giới thiệu (chat kiểu cũ, đang học dở, "Làm lại lấy 3 sao") thì tải ngầm, không chặn. Trạm kế tải ngầm sau đó.
   const TN=nguonTram(t,i,qs.map(({raw,...q})=>q));
@@ -151,18 +156,22 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       const chest=tramChest(t);if(chest){if(!mb)sfx.win();confetti(160,.3)}
       const qua=st>0||daQua;
       // Hết bài (trạm cuối) thì về bản đồ để em tự chọn bài tiếp theo, không nối thẳng sang bài kế (thầy chốt 02/12/2026)
-      go=!qua?()=>startTram(t,i,'sao'):i+1<n?()=>startTram(t,i+1):()=>journey();
+      // Chưa qua (thầy chốt 02/12/2026): lần 1 nút chính "Làm lượt mới", nút phụ "Học lại trạm"; từ lần 2 đổi chỗ hai nút:
+      // học lại phần chat từ đầu rồi mới làm lượt câu lấy sao tiếp theo. Lần 3 thầy đã thấy em trong "Em cần giúp".
+      const hocLai=!qua&&lan>=2,luot=()=>startTram(t,i,'sao'),lai=()=>startTram(t,i,'lai');
+      go=!qua?(hocLai?lai:luot):i+1<n?()=>startTram(t,i+1):()=>journey();
+      retryGo=!qua?(hocLai?luot:lai):luot;
       const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Qua trạm rồi, \\ten!':daQua?'Lượt này chưa đạt, \\ten. Ôn lại thẻ nhé!':
-        lan>=3?'Trạm này khó, tớ đã báo thầy giúp cậu rồi. Ôn thẻ rồi thử lượt mới nhé!':'Chưa qua trạm, \\ten. Ôn lại thẻ rồi làm lượt mới nhé!';
+        lan>=3?'Trạm này khó, tớ đã báo thầy rồi. Mình học lại cùng nhau nhé, \\ten!':hocLai?'Mình học lại trạm này cùng nhau nhé, \\ten!':'Chưa qua trạm, \\ten. Ôn lại thẻ rồi làm lượt mới nhé!';
       // Chưa qua: nhắc lại ý chính của trạm ngay trong chat (chỉ xem).
       // Màn theo bước chỉ nhắc thẻ chính (lưu ý xem ở nút Xem thẻ) để màn kết trạm không phải cuộn (01/12/2026)
       const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read'&&(!manBuoc(t)||THE_CHINH.includes(s.kind))).map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
       return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // chưa qua: không hiện ba sao trống
           (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
-        label:!qua?'Làm lượt mới':i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
-        retry:st&&st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
-    retry:()=>{sfx.tap();startTram(t,i,'sao')},
+        label:!qua?(hocLai?'Học lại trạm':'Làm lượt mới'):i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
+        retry:!qua?(hocLai?'Làm lượt mới':'Học lại trạm'):st&&st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
+    retry:()=>{sfx.tap();(retryGo||(()=>startTram(t,i,'sao')))()},
     finish:()=>{sfx.tap();(go||journey)()}})}
 /* Dữ liệu màn tổng kết trạm (màn theo bước, client/chat.js showKet; thầy góp 01/12/2026). Chỉ đọc kết quả đã chấm:
    sao lần này, Quả Cherry vàng vừa nhận (chênh P.gc trước/sau khi chấm, gồm cả rương), tiêu đề thẻ chính, chấm tiến độ bài.
