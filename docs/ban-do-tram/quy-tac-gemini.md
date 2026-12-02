@@ -16,7 +16,7 @@ Bộ quy tắc này gom lại mọi điều thầy đã chốt khi duyệt bài 
      - bài thường: `hoc-cung-cherry/ngan-hang/tram/lop6/k6-b4.tex` (đại số) hoặc `k6-b20.tex` (hình học);
      - Luyện tập chung: `hoc-cung-cherry/ngan-hang/tram/lop6/k6-c1-lt1.tex`.
 3. Dán câu lệnh mẫu ở mục 1, thay `<…>`.
-4. Gemini trả một khối mã `.tex` và mục "Ghi chú cho thầy". Thầy gửi Claude: **"Nạp bài này"** kèm khối mã (dán hoặc gửi tệp).
+4. Gemini trả một khối mã `.tex` và mục "Ghi chú cho thầy". **Cách đỡ tốn lượt nhất:** bấm nút chép của khối mã, dán vào Notepad, lưu thành `D:\hoc-cung-cherry-moi\gemini\<mã bài>.tex` (vd `k7-b1.tex`, chọn mã hoá UTF-8). Làm nhiều bài rồi nhắn Claude một câu: **"Nạp các bài trong thư mục gemini"**. (Dán thẳng vào chat cũng được, nhưng tốn thêm khoảng 15–20 nghìn token mỗi bài.)
 
 ## 1. Câu lệnh mẫu cho Gemini
 
@@ -77,7 +77,7 @@ Luyện tập chung: mã `kK-cC-ltN` (C là số chương, N là thứ tự ô L
 | `\vidu{Đề}{Lời giải}` | Ví dụ mẫu, các bước thẳng hàng |
 | `\begin{thu}{Câu hỏi?} \dung{phương án}{vì sao} \sai{phương án}{vì sao} \end{thu}` | Câu Thử ngay (không tính sao), 3–4 phương án |
 | `\hinhrieng{\hinhmau{tên}{tham số}}` + `\lamhinh{lệnh}{khen}{gợi ý chung}` + `\nhac{thẻ}{lời}` | Hình tương tác / trò chơi (mục 5) |
-| `\anh{tinh-huong/kK-bN.webp}{mô tả ảnh}` | Ảnh tình huống, đặt trước `\cherry` (chỉ trạm 1). Ảnh chưa có thì vẫn viết, mô tả rõ để Claude/Codex vẽ; ghi vào Ghi chú cho thầy |
+| (ảnh tình huống) | **Không viết `\anh`.** Muốn có ảnh thì mô tả ảnh trong Ghi chú cho thầy; Claude vẽ xong mới thêm lệnh |
 | `\tomtat{…}` | Ý phụ chỉ hiện ở trang Tóm tắt |
 
 Không dùng `\phan`, `\man`, `modau`, `ketbai`, TikZ (trừ khi hình mẫu không làm được; khi ấy ghi vào Ghi chú cho thầy).
@@ -204,6 +204,11 @@ Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm
 6. Câu đề hiểu hai cách (xem mục 6).
 7. Dấu `:` sát số trong lời giải, lời nhắc.
 8. Câu Két sắt dài quá 34 kí tự, phải bỏ đơn vị. Nên soạn câu ngắn ngay từ đầu.
+9. **Lời `\cherry` dài.** Mỗi câu `\cherry` tối đa **15 chữ** (mở bài tối đa 18), không quá 120 kí tự. Câu hỏi để trong `thu`, không nhắc lại trong `\cherry`.
+10. **3 câu `thu` liền nhau** (thẻ, ví dụ đứng giữa không tính là ngắt). Sau 2 câu `thu` phải có một trò/hình (`\lamhinh`) trước câu `thu` thứ ba.
+11. `\nhac{…}` của lat-the/phan-loai phải viết **đúng y nguyên** nội dung thẻ; thẻ có `$` thì không đặt `\nhac` cho thẻ đó.
+12. Thẻ kiến thức dài quá một màn điện thoại (hai tính chất trong một thẻ). Mỗi thẻ một ý, tách thành hai thẻ.
+13. Viết `\anh{…}` khi chưa có ảnh: Claude phải bỏ đi. Chỉ ghi ý tưởng ảnh vào Ghi chú cho thầy, không viết lệnh `\anh`.
 
 ## 10. Gemini tự kiểm trước khi trả
 
