@@ -550,13 +550,16 @@ export function renderChatLesson(root, topic, options = {}) {
   }
   if (thieuHinh.length) {
     const goc = options.chuanBi;
+    // Màn đầu được vẽ sẵn sau màn giới thiệu từ trước khi hình tải xong (hiện "Hình đang chờ dịch"): tải xong thì vẽ lại
+    // màn đang hiện (sửa 02/12/2026, k8-b4 trạm 1 mở bằng hình dien-tich: lần đầu trong phiên hình kẹt ở chữ chờ).
+    const veLai = () => { if (root.isConnected && visits.length) refresh(); };
     options = { ...options, chuanBi: btn => {
-      if (!btn) return taiHinhMau(thieuHinh).then(() => goc?.(btn));
+      if (!btn) return taiHinhMau(thieuHinh).then(() => { veLai(); return goc?.(btn); });
       const nhan = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<span class="tt-cho">Đang chuẩn bị…</span>';
       const doi = () => taiHinhMau(thieuHinh).catch(() => new Promise(ok => setTimeout(ok, 3000)).then(doi));
-      return doi().then(() => { btn.innerHTML = nhan; btn.disabled = false; return goc?.(btn); });
+      return doi().then(() => { veLai(); btn.innerHTML = nhan; btn.disabled = false; return goc?.(btn); });
     } };
   }
   let busy = false, focusedPart = 0, seenOptions = 0, toastTimer;

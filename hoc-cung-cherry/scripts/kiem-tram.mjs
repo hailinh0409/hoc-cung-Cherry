@@ -73,8 +73,12 @@ for (const f of files) {
     if (!t.goal) E.push(`${at}: thiếu \\muctieu`);
     if (!t.yc) W.push(`${at}: thiếu \\yccd`);
     const qs = t.qs || [];
-    if (qs.length < 4) E.push(`${at}: có ${qs.length} câu lấy sao, cần 4–6`);
-    else if (qs.length > 6) W.push(`${at}: có ${qs.length} câu lấy sao (nên 4–6)`);
+    // chuẩn chống bấm bừa (thầy chốt 02/12/2026): lượt 4 câu, mỗi trạm 8 câu để lượt sau gần như toàn câu mới,
+    // ít nhất 2 câu điền số có tham số (docs/ban-do-tram/bai-mau-k8-b1.md)
+    if (qs.length < 4) E.push(`${at}: có ${qs.length} câu lấy sao, cần 8 (tối thiểu 4)`);
+    else if (qs.length < 8) W.push(`${at}: có ${qs.length} câu lấy sao (nên 8: lượt 4 câu, làm lại thì gặp câu mới)`);
+    const fbTS = qs.filter(q => q.type === 'exfb' && q.params && Object.keys(q.params).length).length;
+    if (fbTS < 2) W.push(`${at}: có ${fbTS} câu điền số có tham số (nên ≥ 2)`);
     const vs = qs.filter(q => q.vuasuc);
     if (!vs.length) E.push(`${at}: chưa có câu \\vuasuc`);
     if (vs.length > 2) W.push(`${at}: ${vs.length} câu \\vuasuc (nên 1–2)`);

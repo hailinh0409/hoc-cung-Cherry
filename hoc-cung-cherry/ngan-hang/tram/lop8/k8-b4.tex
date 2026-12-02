@@ -1,46 +1,101 @@
 % =====================================================================
-% Toán 8 · Bài 4 (KNTT): Phép nhân đa thức. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md. Lời Cherry ít chữ nhất có thể.
-% Hình: đẳng thức \hinhmau{dang-thuc} ở trạm 2 (tô hạng tử đồng dạng), trạm 3 (chạm hạng tử đồng dạng).
-% Còn chờ: hình mẫu "hình chữ nhật có cạnh ghi biểu thức" cho trạm 4, "nhân từng hạng tử" cho trạm 1.
-% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b4) khi hợp kỹ năng trạm, thêm câu mới.
+% Toán 8 · Bài 4 (KNTT): Phép nhân đa thức. Soạn lại 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md)
+% và chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Câu chuyện xuyên suốt: vườn rau nhà Cherry.
+%   Trạm 1: vườn rộng x, chia hai luống dài x và 3 → chạm luống 3x trên hình chia ô, thấy x(x+3) = x^2 + 3x, rồi mới có thẻ.
+%   Trạm 2: Cherry nới vườn rộng thêm 2 m → bốn mảnh, (x+2)(x+3) = x^2 + 3x + 2x + 6, tự viết gọn x^2 + 5x + 6, rồi mới có thẻ.
+%   Trạm 3: tính x(x+2) - x^2 tại x = 97: nhân ra thấy x^2 triệt tiêu, còn 2x → 194; gọi tên rút gọn biểu thức.
+%   Trạm 4: bể cá (hop-cn) → thể tích 3x(x+2); hình vuông cạnh x+1 (dien-tich binh-phuong);
+%           khép vòng: vườn (x+2)(x+3) = x^2 + 5x + 6 với x = 5 là 56 m^2 (tính từng bước).
+% Hình (app tự vẽ, không TikZ): dien-tich (trạm 1, 2, 4), dang-thuc (trạm 3), hop-cn (trạm 4), tinh-buoc (trạm 4).
+% Nguyên mẫu: trạm 1 B (lối a + b), trạm 2 B (lối a + b), trạm 3 B (phép tính cồng kềnh, làm sao nhanh?), trạm 4 A.
+% Trò của Góc đố (thay một câu thử cùng kĩ năng): trạm 1 "Ai nói sai?" (noi-sai: sai dấu, quên nhân hạng tử thứ hai),
+% trạm 2 "Thẻ gộp" (the-gop: gộp bốn tích của (x+1)(x-4)), trạm 3 "Lật thẻ" biểu thức ↔ kết quả rút gọn (lat-the: bẫy dấu trừ
+% trước tích), trạm 4 "Két sắt" cuối bài (ket-sat: nhân đơn thức với đa thức → nhân hai đa thức → tính giá trị).
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 chạm ô diện tích, noi-sai; trạm 2 chạm ô, the-gop;
+% trạm 3 chạm hạng tử (dang-thuc), lat-the, kéo thả còn biến / không còn biến (phan-loai); trạm 4 chạm ô hình vuông, tính từng bước.
+% Mỗi câu thử chỉ thêm một khó mới. Trạm 1: x(x+3) → 3x(x+2) → dấu âm (noi-sai) → ví dụ ba hạng tử, hai biến → thêm dấu âm.
+% Trạm 2: (x+2)(x+3) → (x+1)(x+4) đếm tích → dấu âm (the-gop) → ví dụ ba hạng tử → hai biến.
+% Mỗi trạm 8 câu lấy sao (1 \vuasuc), mọi câu có \goiy, ít nhất 2 câu điền số có tham số mà đáp số đổi theo tham số.
+% Câu lấy sao lấy lại từ bản cũ (30/11/2026) khi hợp kĩ năng trạm; bỏ câu trùng khuôn, thêm câu tình huống.
+% Thẻ lythuyet dùng đúng câu thẻ trong trạm.
 % Mã bài: k8-b4 · phan: dai-so
 % =====================================================================
 \chude{Phép nhân đa thức}
 
 \begin{lythuyet}
-\quytac{Nhân đơn thức với đa thức}{Nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích với nhau.}
-\quytac{Nhân đa thức với đa thức}{Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích; sau đó thu gọn.}
-\luuy{Nhân hai lũy thừa cùng biến thì cộng số mũ: \[x^m\cdot x^n=x^{m+n}\]}
-\vidu{Tính $(x+2)(x-3)$.}{$(x+2)(x-3)=x^2-3x+2x-6=x^2-x-6$.}
+\quytac{Nhân đơn thức với đa thức}{Muốn nhân một đơn thức với một đa thức, ta nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích với nhau.}
+\quytac{Nhân đa thức với đa thức}{Muốn nhân một đa thức với một đa thức, ta nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích với nhau.}
+\quytac{Rút gọn biểu thức}{Để rút gọn một biểu thức có phép nhân đa thức, ta thực hiện các phép nhân rồi thu gọn đa thức nhận được.}
+\quytac{Tính giá trị của biểu thức}{Muốn tính giá trị của biểu thức, nên rút gọn trước rồi mới thay giá trị của biến.}
+\quytac{Giá trị không phụ thuộc vào biến}{Biểu thức rút gọn mà không còn biến thì giá trị của nó không phụ thuộc vào giá trị của biến.}
+\quytac{Viết biểu thức diện tích, thể tích}{Để viết biểu thức diện tích (hay thể tích) của một hình, ta lập tích các kích thước theo công thức tính diện tích (hay thể tích) của hình đó, rồi thực hiện phép nhân và thu gọn.}
+\quytac{Diện tích hình vuông}{Hình vuông cạnh $a$ có diện tích $a\cdot a$. Cạnh là $x+1$ thì diện tích là $(x+1)(x+1)$.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhân đơn thức với đa thức}
 \muctieu{Nhân đơn thức với từng hạng tử của đa thức.}
+\cannho{k8-b1:2}{Nhân hai đơn thức}
+\cannho{k6-b16:3}{Xác định dấu của một tích}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\cherry{Chào \ten! Vườn dài $x+3$, rộng $x+2$ (m). Diện tích là đa thức nào?}
-\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x,2; ngang=x,3; thao=xem}}
-\lamhinh{Vườn ghép từ bốn mảnh!}{Cộng bốn mảnh là ra diện tích.}{Bấm Tiếp.}
-\cherry{Giống như với số, $a(b+c)=ab+ac$.}
-\quytac{Nhân với từng hạng tử}{Nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích: \[2x(x^2-3y)=2x^3-6xy\]}
-\begin{thu}{$3x(x+2)=\ldots$}
-\dung{$3x^2+6x$}{$3x\cdot x+3x\cdot 2$.}
-\sai{$3x^2+2$}{Nhân $3x$ với cả số $2$!}
+\cherry{Chào \ten! Vườn rau nhà tớ rộng $x$ m, chia hai luống.}
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x; ngang=x,3; thao=chon; dung=3x}}
+\lamhinh{Chạm luống dài $3$ m!}{Chuẩn! Luống ấy rộng $x$, dài $3$, diện tích $x\cdot 3=3x$.}{Nhìn số ghi trên cạnh ngang.}
+\nhac{x^2}{Luống này dài $x$ m!}
+\cherry{Cả vườn là $x(x+3)=x\cdot x+x\cdot 3$. Nhân $x$ với từng hạng tử!}
+\quytac{Nhân đơn thức với đa thức}{Muốn nhân một đơn thức với một đa thức, ta nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích với nhau.}
+\cherry{Soi thẻ nhé! Nhân với những hạng tử nào?}
+\begin{thu}{Tính $2x(x^2+3)$ thì nhân $2x$ với những hạng tử nào?}
+\dung{$x^2$ và $3$}{Đa thức $x^2+3$ có hai hạng tử, nhân $2x$ với từng hạng tử.}
+\sai{Chỉ $x^2$}{Nhân đơn thức với từng hạng tử của đa thức, cả số $3$ nữa.}
+\sai{Chỉ $3$}{Nhân đơn thức với từng hạng tử của đa thức, cả $x^2$ nữa.}
+\end{thu}
+\cherry{Đến lượt cậu tính, \ten!}
+\begin{thu}{Tính $3x(x+2)$.}
+\dung{$3x^2+6x$}{$3x\cdot x+3x\cdot 2=3x^2+6x$.}
+\sai{$3x^2+2$}{Nhân $3x$ với cả hạng tử $2$!}
 \sai{$3x^2+6$}{$3x\cdot 2$ còn biến $x$ chứ!}
+\sai[k8-b1:2]{$3x+6x$}{$3x\cdot x$ thì $x\cdot x=x^2$.}
+\end{thu}
+\cherry{Có dấu trừ thì sao? Soi kĩ dấu nhé!}
+% Trò Ai nói sai? (02/12/2026, thay câu thử "-2x(x-5)=?"): bẫy sai dấu và quên nhân hạng tử thứ hai.
+\hinhrieng{\hinhmau{noi-sai}{de=-2x(x-5); ban=An: Tích thứ nhất là $-2x^2$; ban=!Bình: Tích thứ hai là $-10x$; ban=Chi: Kết quả có $2$ hạng tử; ban=!Dũng: Kết quả là $-2x^2-5$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $-2x(x-5)=-2x^2+10x$.}{Nhân $-2x$ với từng hạng tử, lấy cả dấu.}
+\nhac{Bình}{$(-2x)\cdot(-5)$, âm nhân âm được số dương!}
+\nhac{Dũng}{Nhân $-2x$ với cả hạng tử $-5$!}
+\nhac{An}{$(-2x)\cdot x=-2x^2$.}
+\nhac{Chi}{Hai tích $-2x^2$ và $10x$ không đồng dạng.}
+\cherry{Đa thức có ba hạng tử, hai biến thì sao? Xem tớ làm nhé!}
+\vidu{Tính $2xy(x^2-3y+1)$.}{Nhân $2xy$ với từng hạng tử, lấy cả dấu. \\ $2xy(x^2-3y+1)$ \\ $=2xy\cdot x^2+2xy\cdot(-3y)+2xy\cdot 1$ \\ $=2x^3y-6xy^2+2xy$}
+\cherry{Giờ đơn thức mang dấu trừ, \ten!}
+\begin{thu}{Tính $-3x^2(x-2y+1)$.}
+\dung{$-3x^3+6x^2y-3x^2$}{$-3x^2\cdot x=-3x^3$; $(-3x^2)\cdot(-2y)=6x^2y$; $(-3x^2)\cdot 1=-3x^2$.}
+\sai[k6-b16:3]{$-3x^3-6x^2y-3x^2$}{$(-3x^2)\cdot(-2y)$, âm nhân âm được số dương.}
+\sai{$-3x^3+6x^2y+1$}{Nhân $-3x^2$ với cả hạng tử $1$!}
+\sai[k8-b1:2]{$-3x^2+6x^2y-3x^2$}{$x^2\cdot x$ thì cộng số mũ, được $x^3$.}
 \end{thu}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 6)
 %@ b = ngaunhien(2, 6)
-%@ c = ngaunhien(2, 6)
-%@ dieukien: b != c
-Tính ${{a}}x({{b}}x-{{c}})$.
-\choice{\True ${{a*b}}x^2-{{a*c}}x$}{${{a*b}}x^2-{{c}}$ \sai{Nhân ${{a}}x$ với cả hạng tử thứ hai.}}{${{a*b}}x-{{a*c}}x$ \sai{$x\cdot x$ bằng gì?}}{${{a*b}}x^2+{{a*c}}x$ \sai{Xem lại dấu của tích thứ hai.}}
-\loigiai{${{a}}x\cdot{{b}}x-{{a}}x\cdot{{c}}={{a*b}}x^2-{{a*c}}x$.}
+%@ c = ngaunhien(2, 9)
+Tính ${{a}}x({{b}}x+{{c}})$.
+\choice{\True ${{a*b}}x^2+{{a*c}}x$}{${{a*b}}x^2+{{c}}$ \sai{Đã nhân ${{a}}x$ với hạng tử ${{c}}$ chưa?}}{${{a*b}}x+{{a*c}}x$ \sai{${{a}}x\cdot{{b}}x$ thì $x\cdot x$ bằng gì?}}{${{a*b}}x^2+{{a*c}}$ \sai{${{a}}x\cdot{{c}}$ còn biến $x$ không?}}
+\goiy{Nhân ${{a}}x$ với từng hạng tử của đa thức rồi cộng các tích.}
+\loigiai{${{a}}x\cdot{{b}}x+{{a}}x\cdot{{c}}={{a*b}}x^2+{{a*c}}x$.}
 \end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 9)
+Tính $-{{a}}x(x-{{b}})$ được $-{{a}}x^2+kx$. Tìm số $k$.
+\shortans{{{a*b}}}
+\saithuong{{{-a*b}}}{Âm nhân âm được số gì?}
+\goiy{Nhân $-{{a}}x$ với hạng tử $-{{b}}$. Chú ý dấu.}
+\loigiai{$-{{a}}x\cdot x+(-{{a}}x)\cdot(-{{b}})=-{{a}}x^2+{{a*b}}x$, nên $k={{a*b}}$.}
+\end{exfb}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 5)
@@ -48,8 +103,9 @@ Tính ${{a}}x({{b}}x-{{c}})$.
 %@ c = chon(2, 3, 5, 6)
 Tìm hệ số của $x^2$ trong đa thức thu được khi tính ${{a}}x({{b}}x^2-{{c}}x+4)$.
 \shortans{{{-a*c}}}
-\saithuong{{{a*c}}}{Xem lại dấu của hạng tử $-{{c}}x$.}
+\saithuong{{{a*c}}}{Hạng tử $-{{c}}x$ mang dấu gì?}
 \saithuong{{{4*a}}}{Hạng tử nào nhân với ${{a}}x$ thì ra $x^2$?}
+\goiy{Tìm hạng tử nhân với ${{a}}x$ thì ra $x^2$, lấy cả dấu.}
 \loigiai{${{a}}x({{b}}x^2-{{c}}x+4)={{a*b}}x^3-{{a*c}}x^2+{{4*a}}x$. Hệ số của $x^2$ là ${{-a*c}}$.}
 \end{exfb}
 
@@ -57,15 +113,17 @@ Tìm hệ số của $x^2$ trong đa thức thu được khi tính ${{a}}x({{b}}
 %@ a = ngaunhien(2, 6)
 %@ b = ngaunhien(2, 6)
 Tính $-{{a}}xy(x^2-{{b}}y)$.
-\choice{\True $-{{a}}x^3y+{{a*b}}xy^2$}{$-{{a}}x^3y-{{a*b}}xy^2$ \sai{Âm nhân âm được gì?}}{$-{{a}}x^2y+{{a*b}}xy$ \sai{Nhân lũy thừa cùng biến: cộng số mũ.}}{$-{{a}}x^3y-{{b}}y$ \sai{Nhân $-{{a}}xy$ với cả hạng tử $-{{b}}y$.}}
+\choice{\True $-{{a}}x^3y+{{a*b}}xy^2$}{$-{{a}}x^3y-{{a*b}}xy^2$ \sai{Âm nhân âm được gì?}}{$-{{a}}x^2y+{{a*b}}xy$ \sai{Nhân lũy thừa cùng biến thì số mũ thế nào?}}{$-{{a}}x^3y-{{b}}y$ \sai{Đã nhân $-{{a}}xy$ với hạng tử $-{{b}}y$ chưa?}}
+\goiy{Nhân $-{{a}}xy$ với từng hạng tử. Âm nhân âm được số dương.}
 \loigiai{$-{{a}}xy\cdot x^2+(-{{a}}xy)\cdot(-{{b}}y)=-{{a}}x^3y+{{a*b}}xy^2$.}
 \end{ex}
 
 \begin{extf}
 %@ a = ngaunhien(2, 9)
 Cho $A={{a}}x(x-1)$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $A={{a}}x^2-{{a}}x$}{$A={{a}}x^2-1$}{\True Bậc của $A$ là $2$}{\True Tại $x=1$ thì $A=0$}
-\loigiai{$A={{a}}x\cdot x-{{a}}x\cdot 1={{a}}x^2-{{a}}x$, bậc $2$. Tại $x=1$ ta có ${{a}}-{{a}}=0$.}
+\choiceTF{\True $A={{a}}x^2-{{a}}x$}{$A={{a}}x^2-1$}{\True $A=-{{a}}x+{{a}}x^2$}{$A={{a}}x^2+{{a}}x$}
+\goiy{Nhân ${{a}}x$ với từng hạng tử $x$ và $-1$, lấy cả dấu.}
+\loigiai{$A={{a}}x\cdot x+{{a}}x\cdot(-1)={{a}}x^2-{{a}}x$. Đổi chỗ hai hạng tử vẫn được $-{{a}}x+{{a}}x^2$.}
 \end{extf}
 
 \begin{exfb}
@@ -73,34 +131,93 @@ Cho $A={{a}}x(x-1)$. Mỗi khẳng định sau đúng hay sai?
 %@ b = chon(3, 4, 5, 6, 7)
 Tính ${{a}}x^2y(2x-{{b}}y+1)$. Hệ số của $x^2y^2$ trong kết quả là bao nhiêu?
 \shortans{{{-a*b}}}
-\saithuong{{{a*b}}}{Xem lại dấu của hạng tử $-{{b}}y$.}
+\saithuong{{{a*b}}}{Hạng tử $-{{b}}y$ mang dấu gì?}
 \saithuong{{{2*a}}}{Hạng tử nào nhân với ${{a}}x^2y$ thì ra $x^2y^2$?}
+\goiy{Tìm hạng tử nhân với ${{a}}x^2y$ thì ra $x^2y^2$, lấy cả dấu.}
 \loigiai{${{a}}x^2y(2x-{{b}}y+1)={{2*a}}x^3y-{{a*b}}x^2y^2+{{a}}x^2y$. Hệ số của $x^2y^2$ là ${{-a*b}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Mảnh vườn hình chữ nhật rộng ${{a}}x$ m, dài $2x+{{b}}$ m. Diện tích vườn viết thành $mx^2+kx$ ($\text{m}^2$). Tìm số $k$.
+\shortans{{{a*b}}}
+\saithuong{{{b}}}{Đã nhân ${{a}}x$ với ${{b}}$ chưa?}
+\saithuong{{{a+b}}}{Diện tích là tích. ${{a}}x\cdot{{b}}$ bằng bao nhiêu?}
+\goiy{Diện tích là ${{a}}x(2x+{{b}})$. Nhân ${{a}}x$ với từng hạng tử.}
+\loigiai{${{a}}x(2x+{{b}})={{2*a}}x^2+{{a*b}}x$, nên $k={{a*b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(3, 5)
+%@ a = ngaunhien(2, 9)
+Tính $x^{{{m}}}(x^2-{{a}}x)$.
+\choice{\True $x^{{{m+2}}}-{{a}}x^{{{m+1}}}$}{$x^{{{2*m}}}-{{a}}x^{{{m}}}$ \sai{Nhân hai lũy thừa cùng biến thì cộng hay nhân số mũ?}}{$x^{{{m+2}}}-{{a}}x^{{{m}}}$ \sai{Biến $x$ đứng riêng có số mũ $1$ đấy.}}{$x^{{{m+2}}}-{{a}}x$ \sai{Đã nhân $x^{{{m}}}$ với hạng tử $-{{a}}x$ chưa?}}
+\goiy{Nhân $x^{{{m}}}$ với từng hạng tử, cộng số mũ của $x$.}
+\loigiai{$x^{{{m}}}\cdot x^2-x^{{{m}}}\cdot{{a}}x=x^{{{m+2}}}-{{a}}x^{{{m+1}}}$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhân đa thức với đa thức}
 \muctieu{Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia, rồi thu gọn.}
+\cannho{k8-b1:2}{Nhân hai đơn thức}
+\cannho{k8-b2:2}{Thu gọn đa thức}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=(x+2)(x+3) = x^2 + 3x + 2x + 6; dong2=(x+2)(x+3) = x^2 + 5x + 6; mui1=gộp hạng tử đồng dạng}}
-\trangthai{to=1p2:cam,1p3:cam,2p2:cam}
-\cherry{$(x+2)(x+3)=x(x+3)+2(x+3)$.}
-\quytac{Nhân hai đa thức}{Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia, cộng các tích rồi thu gọn.}
-\begin{thu}{$(x+1)(x-4)=\ldots$}
-\dung{$x^2-3x-4$}{$-4x+x=-3x$; $1\cdot(-4)=-4$.}
-\sai{$x^2-4$}{Còn hai tích $x\cdot(-4)$ và $1\cdot x$!}
-\sai{$x^2-3x+4$}{$1\cdot(-4)$ mang dấu gì?}
+\cherry{Tớ nới vườn rộng thêm $2$ m. Giờ vườn có bốn mảnh!}
+\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x,2; ngang=x,3; thao=chon; dung=2x,6}}
+\lamhinh{Chạm hai mảnh mới, rộng $2$ m!}{Chuẩn! Hai mảnh mới có diện tích $2x$ và $6$.}{Hàng có cạnh $2$ nhé.}
+\nhac{x^2}{Mảnh này có từ trước, rộng $x$!}
+\nhac{3x}{Mảnh này có từ trước, rộng $x$!}
+\cherry{Cả vườn dài $x+3$, rộng $x+2$.}
+\begin{thu}{Diện tích $(x+2)(x+3)$ viết gọn thành?}
+\dung{$x^2+5x+6$}{Cộng bốn mảnh $x^2+3x+2x+6$, gộp $3x+2x=5x$.}
+\sai{$x^2+6$}{Còn hai mảnh $3x$ và $2x$ nữa!}
+\sai[k8-b2:2]{$x^2+6x+6$}{$3x$ và $2x$ đồng dạng, cộng hệ số $3+2$.}
+\sai{$x^2+5x+5$}{Mảnh góc rộng $2$, dài $3$, diện tích $2\cdot 3$.}
+\end{thu}
+\cherry{Mỗi hạng tử của $x+2$ đã nhân với từng hạng tử của $x+3$.}
+\quytac{Nhân đa thức với đa thức}{Muốn nhân một đa thức với một đa thức, ta nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng các tích với nhau.}
+\cherry{Đếm số tích trước nhé!}
+\begin{thu}{Tính $(x+1)(x+4)$ thì có mấy tích?}
+\dung{$4$}{Hai hạng tử của $x+1$, mỗi hạng tử nhân với hai hạng tử của $x+4$. Có $2\cdot 2=4$ tích.}
+\sai{$2$}{Mỗi hạng tử nhân với từng hạng tử, không chỉ $x\cdot x$ và $1\cdot 4$.}
+\sai{$3$}{Hai hạng tử, mỗi hạng tử nhân với hai hạng tử. Đếm lại nhé.}
+\end{thu}
+\cherry{Bốn tích của $(x+1)(x-4)$ đây, dấu đi theo hạng tử. Gộp cho gọn nhé!}
+% Trò Thẻ gộp (02/12/2026, thay câu thử "(x+1)(x-4) = ?"): bốn tích có dấu âm, gộp -4x với x.
+\hinhrieng{\hinhmau{the-gop}{the=x^2, -4x, x, -4}}
+\lamhinh{Kéo thẻ chồng lên thẻ khác để gộp!}{Chuẩn! $(x+1)(x-4)=x^2-3x-4$.}{Chỉ gộp hai thẻ có phần biến giống hệt nhau.}
+\nhac{khac}{Hai thẻ khác phần biến, không gộp được!}
+\cherry{Đa thức có ba hạng tử thì sao? Xem tớ làm nhé!}
+\vidu{Tính $(2x-1)(x^2+3x-2)$.}{Nhân mỗi hạng tử của $2x-1$ với từng hạng tử của $x^2+3x-2$, rồi thu gọn. \\ $(2x-1)(x^2+3x-2)$ \\ $=2x^3+6x^2-4x-x^2-3x+2$ \\ $=2x^3+5x^2-7x+2$}
+\cherry{Giờ có hai biến, \ten!}
+\begin{thu}{Tính $(x-y)(x+2y)$.}
+\dung{$x^2+xy-2y^2$}{$x^2+2xy-xy-2y^2$, gộp $2xy-xy=xy$.}
+\sai{$x^2-2y^2$}{Còn hai tích $x\cdot 2y$ và $(-y)\cdot x$!}
+\sai{$x^2+3xy-2y^2$}{Tích $(-y)\cdot x$ mang dấu gì?}
+\sai{$x^2+xy+2y^2$}{Tích $(-y)\cdot 2y$ mang dấu gì?}
 \end{thu}
 
 \begin{ex}
 \vuasuc
-%@ a = ngaunhien(2, 7)
-%@ b = ngaunhien(2, 7)
-%@ dieukien: abs(a - b) > 1
-Tính $(x+{{a}})(x-{{b}})$.
-\choice{\True $x^2{{+(a-b)}}x-{{a*b}}$}{$x^2-{{a*b}}$ \sai{Còn hai tích $x\cdot(-{{b}})$ và ${{a}}\cdot x$!}}{$x^2{{+(a-b)}}x+{{a*b}}$ \sai{${{a}}\cdot(-{{b}})$ mang dấu gì?}}{$x^2{{+(a+b)}}x-{{a*b}}$ \sai{Tích $x\cdot(-{{b}})$ mang dấu gì?}}
-\loigiai{$x^2-{{b}}x+{{a}}x-{{a*b}}=x^2{{+(a-b)}}x-{{a*b}}$.}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: a*b != a + b
+Tính $(x+{{a}})(x+{{b}})$.
+\choice{\True $x^2+{{a+b}}x+{{a*b}}$}{$x^2+{{a*b}}$ \sai{Còn hai tích $x\cdot{{b}}$ và ${{a}}\cdot x$!}}{$x^2+{{a*b}}x+{{a+b}}$ \sai{Tích ${{a}}\cdot{{b}}$ có chứa $x$ không?}}{$x^2+{{a+b}}x+{{a+b}}$ \sai{${{a}}\cdot{{b}}$ là nhân hay cộng?}}
+\goiy{Nhân mỗi hạng tử của $x+{{a}}$ với từng hạng tử của $x+{{b}}$, rồi thu gọn.}
+\loigiai{$x^2+{{b}}x+{{a}}x+{{a*b}}=x^2+{{a+b}}x+{{a*b}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+Tính $({{a}}x+1)(x-{{b}})$.
+\choice{\True ${{a}}x^2{{+(1-a*b)}}x-{{b}}$}{${{a}}x^2-{{b}}$ \sai{Còn hai tích ${{a}}x\cdot(-{{b}})$ và $1\cdot x$!}}{${{a}}x^2-{{a*b}}x-{{b}}$ \sai{Còn tích $1\cdot x$ nữa!}}{${{a}}x^2+{{a*b+1}}x-{{b}}$ \sai{${{a}}x\cdot(-{{b}})$ mang dấu gì?}}
+\goiy{Có bốn tích. Chú ý dấu của $-{{b}}$, rồi gộp hai tích chứa $x$.}
+\loigiai{${{a}}x^2-{{a*b}}x+x-{{b}}={{a}}x^2{{+(1-a*b)}}x-{{b}}$.}
 \end{ex}
 
 \begin{exfb}
@@ -112,6 +229,7 @@ Tính $(x+{{a}})(x-{{b}})$.
 Tìm hệ số của $xy$ trong dạng thu gọn của tích $({{a}}x-{{b}}y)({{c}}x+{{d}}y)$.
 \shortans{{{a*d-b*c}}}
 \saithuong{{{a*d+b*c}}}{Tích $-{{b}}y\cdot{{c}}x$ mang dấu gì?}
+\goiy{Chỉ cần hai tích chứa $xy$. Chú ý dấu.}
 \loigiai{Các tích chứa $xy$ là ${{a}}x\cdot{{d}}y={{a*d}}xy$ và $-{{b}}y\cdot{{c}}x=-{{b*c}}xy$. Hệ số của $xy$ là ${{a*d}}-{{b*c}}={{a*d-b*c}}$.}
 \end{exfb}
 
@@ -119,16 +237,18 @@ Tìm hệ số của $xy$ trong dạng thu gọn của tích $({{a}}x-{{b}}y)({{
 %@ a = ngaunhien(3, 7)
 Tính $(x-{{a}})(x^2+x)$.
 \choice{\True $x^3{{+(1-a)}}x^2-{{a}}x$}{$x^3-{{a}}x^2-{{a}}x$ \sai{Còn tích $x\cdot x$ nữa!}}{$x^3{{+(1-a)}}x^2+{{a}}x$ \sai{$-{{a}}\cdot x$ mang dấu gì?}}{$x^3{{+(1+a)}}x^2-{{a}}x$ \sai{$x^2-{{a}}x^2$ bằng bao nhiêu?}}
+\goiy{Có bốn tích. Gộp hai tích chứa $x^2$.}
 \loigiai{$x^3+x^2-{{a}}x^2-{{a}}x=x^3{{+(1-a)}}x^2-{{a}}x$.}
 \end{ex}
 
 \begin{extf}
-%@ a = ngaunhien(2, 6)
-%@ b = ngaunhien(2, 6)
-%@ dieukien: a + b != a*b
-Cho $P=(x+{{a}})(x+{{b}})$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $P=x^2+{{a+b}}x+{{a*b}}$}{$P=x^2+{{a*b}}$}{\True Hệ số của $x$ trong $P$ là ${{a+b}}$}{Hạng tử không chứa $x$ của $P$ là ${{a+b}}$}
-\loigiai{$P=x^2+{{b}}x+{{a}}x+{{a*b}}=x^2+{{a+b}}x+{{a*b}}$. Hạng tử không chứa $x$ là ${{a*b}}$.}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 5)
+%@ dieukien: abs(a - 2*b) > 1
+Cho $P=(2x+{{a}})(x-{{b}})$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $P=2x^2{{+(a-2*b)}}x-{{a*b}}$}{$P=2x^2-{{a*b}}$}{\True Thu gọn xong, $P$ có $3$ hạng tử}{Hệ số của $x$ trong $P$ là ${{a+2*b}}$}
+\goiy{Nhân từng hạng tử để được bốn tích, rồi gộp hai tích chứa $x$.}
+\loigiai{$P=2x^2-{{2*b}}x+{{a}}x-{{a*b}}=2x^2{{+(a-2*b)}}x-{{a*b}}$, có $3$ hạng tử. Hệ số của $x$ là ${{a-2*b}}$.}
 \end{extf}
 
 \begin{exfb}
@@ -138,32 +258,96 @@ Cho $P=(x+{{a}})(x+{{b}})$. Mỗi khẳng định sau đúng hay sai?
 Thu gọn $(2x+{{a}})(3x-{{b}})$. Hệ số của $x$ là bao nhiêu?
 \shortans{{{3*a-2*b}}}
 \saithuong{{{3*a+2*b}}}{Tích $2x\cdot(-{{b}})$ mang dấu gì?}
+\goiy{Tìm hai tích chứa $x$, lấy cả dấu, rồi cộng hệ số.}
 \loigiai{$6x^2-{{2*b}}x+{{3*a}}x-{{a*b}}=6x^2{{+(3*a-2*b)}}x-{{a*b}}$. Hệ số của $x$ là ${{3*a-2*b}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tìm hệ số của $x^2$ trong dạng thu gọn của tích $(x^2-{{a}}x+1)(x+{{b}})$.
+\shortans{{{b-a}}}
+\saithuong{{{b}}}{Tích $-{{a}}x\cdot x$ cũng chứa $x^2$.}
+\saithuong{{{a+b}}}{Tích $-{{a}}x\cdot x$ mang dấu gì?}
+\goiy{Tìm các tích chứa $x^2$, rồi cộng hệ số của chúng.}
+\loigiai{Các tích chứa $x^2$ là $x^2\cdot{{b}}={{b}}x^2$ và $-{{a}}x\cdot x=-{{a}}x^2$. Hệ số của $x^2$ là ${{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 7)
+Tính $(x+{{a}}y)(x-y)$.
+\choice{\True $x^2+{{a-1}}xy-{{a}}y^2$}{$x^2-{{a}}y^2$ \sai{Còn hai tích $x\cdot(-y)$ và ${{a}}y\cdot x$!}}{$x^2+{{a+1}}xy-{{a}}y^2$ \sai{Tích $x\cdot(-y)$ mang dấu gì?}}{$x^2+{{a-1}}xy+{{a}}y^2$ \sai{Tích ${{a}}y\cdot(-y)$ mang dấu gì?}}
+\goiy{Có bốn tích. Gộp hai tích chứa $xy$.}
+\loigiai{$x^2-xy+{{a}}xy-{{a}}y^2=x^2+{{a-1}}xy-{{a}}y^2$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Rút gọn biểu thức có phép nhân}
 \muctieu{Nhân, thu gọn biểu thức rồi tính giá trị.}
+\cannho{k8-b2:2}{Thu gọn đa thức}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản. Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
+\cherry{Tính $x(x+2)-x^2$ tại $x=97$ ư? Nhân ra trước xem!}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=x(x+2) - x^2 = x^2 + 2x - x^2; dong2=x(x+2) - x^2 = 2x; mui1=gộp hạng tử đồng dạng}}
 \trangthai{dong=1; to=1p1:cam}
-\chamhinh{Chạm hạng tử đồng dạng với $x^2$!}{1p3}{Chuẩn! Hai hạng tử triệt tiêu.}{Cùng phần biến $x^2$ nhé!}
-\nhac{1p2}{Phần biến $x$ thôi!}
-\nhac{1t2}{Bỏ ngoặc xong rồi, nhìn vế phải!}
+\chamhinh{Chạm hạng tử đồng dạng với $x^2$!}{1p3}{Chuẩn! $x^2-x^2=0$, chỉ còn $2x$.}{Cùng phần biến $x^2$ nhé!}
+\nhac{1p2}{$2x$ có phần biến $x$ thôi!}
+\nhac{1t2}{Nhìn vế phải, sau khi đã nhân!}
 \saukhitra{dong=2; to=1p1:cam,1p3:cam,2p1:luc}
-\luuy{Rút gọn trước, thay số sau.}
+\cherry{Còn $2x$ thôi, thay số nhẹ hẳn!}
+\begin{thu}{Giá trị của $x(x+2)-x^2$ tại $x=97$?}
+\dung{$194$}{Biểu thức bằng $2x$, nên bằng $2\cdot 97=194$.}
+\sai{$97$}{Còn lại $2x$, không phải $x$.}
+\sai[k8-b2:4]{$99$}{Biểu thức bằng $2x$. Thay $x=97$ vào $2x$.}
+\end{thu}
+\cherry{Nhân rồi thu gọn như thế gọi là rút gọn biểu thức.}
+\quytac{Rút gọn biểu thức}{Để rút gọn một biểu thức có phép nhân đa thức, ta thực hiện các phép nhân rồi thu gọn đa thức nhận được.}
+\cherry{Tính giá trị thì làm sao cho nhanh?}
+\luuy{Muốn tính giá trị của biểu thức, nên rút gọn trước rồi mới thay giá trị của biến.}
+\cherry{Thử rút gọn nhé, \ten!}
 \begin{thu}{Rút gọn $x(x-3)-x^2$.}
 \dung{$-3x$}{$x^2-3x-x^2=-3x$.}
-\sai{$2x^2-3x$}{Trừ $x^2$ hay cộng $x^2$?}
+\sai{$2x^2-3x$}{Biểu thức trừ $x^2$, không cộng $x^2$.}
 \sai{$-3$}{$x\cdot 3$ còn biến $x$ chứ!}
+\sai{$3x$}{$x\cdot(-3)$ mang dấu gì?}
 \end{thu}
+\cherry{Dấu trừ đứng trước cả tích thì sao? Lật thẻ tìm cặp nhé!}
+% Trò Lật thẻ (02/12/2026, thay câu thử "Rút gọn x^2 - x(x+5)"): bẫy dấu trừ trước tích, hai hạng tử triệt tiêu.
+\hinhrieng{\hinhmau{lat-the}{cap=x(x+5)-x^2|5x; cap=x^2-x(x+5)|-5x; cap=x(x-1)+x|x^2}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Trừ cả tích thì đổi dấu mọi hạng tử của tích.}{Nhân ra, thu gọn, rồi tìm thẻ kết quả.}
+\nhac{x(x+5)-x^2}{$x^2+5x-x^2$ còn lại gì?}
+\nhac{x^2-x(x+5)}{$x^2-(x^2+5x)$, dấu trừ đổi dấu cả $5x$!}
+\nhac{x(x-1)+x}{$x^2-x+x$ còn lại gì?}
+\nhac{5x}{Biểu thức nào rút gọn còn $5x$, không có dấu trừ?}
+\nhac{-5x}{Trừ cả tích $x(x+5)$ thì kết quả mang dấu trừ.}
+\nhac{x^2}{Biểu thức nào có $-x$ và $+x$ triệt tiêu?}
+\cherry{Có hai phép nhân thì sao? Xem tớ làm nhé!}
+\vidu{Rút gọn $A=(x+3)(x-1)-x(x+1)$ rồi tính giá trị tại $x=-2$.}{Nhân trước, rồi thu gọn. \\ $A=x^2-x+3x-3-x^2-x$ \\ $A=x-3$ \\ Tại $x=-2$ thì $A=-2-3=-5$.}
+\cherry{Đến lượt cậu! Để ý xem còn lại gì.}
+\begin{thu}{Rút gọn $(x+1)(x+2)-x(x+3)$.}
+\dung{$2$}{$x^2+3x+2-x^2-3x=2$.}
+\sai{$6x+2$}{Trừ cả tích $x(x+3)$, nên $3x-3x=0$.}
+\sai{$2x^2+6x+2$}{Biểu thức trừ $x(x+3)$, không cộng.}
+\sai{$-2$}{$1\cdot 2$ mang dấu gì?}
+\end{thu}
+\cherry{Không còn $x$! Giá trị luôn là $2$, dù $x$ bằng mấy.}
+\luuy{Biểu thức rút gọn mà không còn biến thì giá trị của nó không phụ thuộc vào giá trị của biến.}
+\cherry{Rút gọn rồi xếp thử nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Còn biến $x$: x(x+2)-x^2, x(x+2)-2x; o=Không còn $x$: x(x+2)-x^2-2x, x(x-1)+x-x^2}}
+\lamhinh{Kéo mỗi biểu thức vào đúng ô!}{Chuẩn!}{Nhân ra, thu gọn, xem còn biến $x$ không.}
+\nhac{x(x+2)-x^2}{Rút gọn còn $2x$, vẫn còn biến!}
+\nhac{x(x+2)-2x}{Rút gọn còn $x^2$, vẫn còn biến!}
+\nhac{x(x+2)-x^2-2x}{$x^2+2x-x^2-2x$ còn lại gì?}
+\nhac{x(x-1)+x-x^2}{$x^2-x+x-x^2$ còn lại gì?}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 9)
 Rút gọn ${{a}}x(x+1)-{{a}}x^2$.
-\choice{\True ${{a}}x$}{${{2*a}}x^2+{{a}}x$ \sai{Hạng tử $x^2$ cuối cùng được trừ hay cộng?}}{${{a}}$ \sai{Nhân với $1$ thì biến $x$ còn không?}}{$-{{a}}x$ \sai{Tích với $+1$ mang dấu gì?}}
+\choice{\True ${{a}}x$}{${{2*a}}x^2+{{a}}x$ \sai{Hạng tử cuối cùng được trừ hay cộng?}}{${{a}}$ \sai{Nhân với $1$ thì biến $x$ còn không?}}{$-{{a}}x$ \sai{Tích với $+1$ mang dấu gì?}}
+\goiy{Nhân ${{a}}x$ với từng hạng tử, rồi gộp hạng tử đồng dạng.}
 \loigiai{${{a}}x^2+{{a}}x-{{a}}x^2={{a}}x$.}
 \end{ex}
 
@@ -172,8 +356,9 @@ Rút gọn ${{a}}x(x+1)-{{a}}x^2$.
 %@ x0 = chon(-3, -2, 2, 3, 4)
 Rút gọn rồi tính giá trị của $A=x(x+{{a}})-(x-1)(x+1)$ tại $x={{x0}}$.
 \shortans{{{a*x0+1}}}
-\saithuong{{{a*x0-1}}}{Bỏ ngoặc có dấu trừ trước $(x^2-1)$ thì đổi dấu cả $-1$.}
-\loigiai{$(x-1)(x+1)=x^2-1$. $A=x^2+{{a}}x-x^2+1={{a}}x+1$. Tại $x={{x0}}$ ta có $A={{a*x0+1}}$.}
+\saithuong{{{a*x0-1}}}{Trừ cả tích $(x-1)(x+1)$ thì đổi dấu cả $-1$.}
+\goiy{Nhân ra, thu gọn trước, rồi mới thay $x={{x0}}$.}
+\loigiai{$(x-1)(x+1)=x^2+x-x-1=x^2-1$. $A=x^2+{{a}}x-x^2+1={{a}}x+1$. Tại $x={{x0}}$ ta có $A={{a}}\cdot{{~x0}}+1={{a*x0+1}}$.}
 \end{exfb}
 
 \begin{ex}
@@ -182,14 +367,16 @@ Rút gọn rồi tính giá trị của $A=x(x+{{a}})-(x-1)(x+1)$ tại $x={{x0}
 %@ dieukien: x0 != a
 Giá trị của $B=x(2x-1)-2x(x+{{a}})$ tại $x={{x0}}$ là
 \choice{\True ${{-(2*a+1)*x0}}$}{${{(2*a-1)*x0}}$ \sai{$-2x\cdot{{a}}$ mang dấu gì?}}{${{4*x0*x0-(2*a+1)*x0}}$ \sai{$2x^2-2x^2$ bằng bao nhiêu?}}{${{(2*a+1)*x0}}$ \sai{Xem lại dấu của $-x$ và $-{{2*a}}x$.}}
+\goiy{Rút gọn $B$ trước, rồi mới thay $x={{x0}}$.}
 \loigiai{$B=2x^2-x-2x^2-{{2*a}}x=-{{2*a+1}}x$. Tại $x={{x0}}$ ta có $B={{-(2*a+1)*x0}}$.}
 \end{ex}
 
 \begin{extf}
 %@ a = ngaunhien(2, 8)
 Cho $P=(x+1)(x+{{a}})-x^2$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $P={{a+1}}x+{{a}}$}{$P$ có bậc $2$}{\True Tại $x=0$ thì $P={{a}}$}{Tại $x=-1$ thì $P=1$}
-\loigiai{$P=x^2+{{a+1}}x+{{a}}-x^2={{a+1}}x+{{a}}$, bậc $1$. Tại $x=-1$ ta có $P=-{{a+1}}+{{a}}=-1$.}
+\choiceTF{\True Rút gọn được $P={{a+1}}x+{{a}}$}{Rút gọn được $P=x^2+{{a+1}}x+{{a}}$}{\True Tại $x=0$ thì $P={{a}}$}{Tại $x=-1$ thì $P=1$}
+\goiy{Nhân $(x+1)(x+{{a}})$ ra, trừ $x^2$, rồi mới thay số.}
+\loigiai{$P=x^2+{{a+1}}x+{{a}}-x^2={{a+1}}x+{{a}}$. Tại $x=-1$ ta có $P=-{{a+1}}+{{a}}=-1$.}
 \end{extf}
 
 \begin{exfb}
@@ -199,37 +386,88 @@ Cho $P=(x+1)(x+{{a}})-x^2$. Mỗi khẳng định sau đúng hay sai?
 Rút gọn $C=(x-{{a}})(x+{{b}})-x(x{{+(b-a)}})$. Giá trị của $C$ (với mọi $x$) là bao nhiêu?
 \shortans{{{-a*b}}}
 \saithuong{{{a*b}}}{Tích $-{{a}}\cdot{{b}}$ mang dấu gì?}
+\goiy{Nhân $(x-{{a}})(x+{{b}})$ ra, rồi trừ. Xem còn lại gì.}
 \loigiai{$(x-{{a}})(x+{{b}})=x^2{{+(b-a)}}x-{{a*b}}$. Trừ $x^2{{+(b-a)}}x$ còn $C={{-a*b}}$, không phụ thuộc $x$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: b != 2*a
+Rút gọn $D={{a}}x(x-2)-x({{a}}x-{{b}})$. Hệ số của $x$ trong $D$ là bao nhiêu?
+\shortans{{{b-2*a}}}
+\saithuong{{{-2*a-b}}}{Tích $-x\cdot(-{{b}})$ mang dấu gì?}
+\saithuong{{{-2*a}}}{Còn tích $-x\cdot(-{{b}})$ nữa!}
+\goiy{Nhân ra từng tích, đổi dấu cả tích thứ hai, rồi gộp.}
+\loigiai{$D={{a}}x^2-{{2*a}}x-{{a}}x^2+{{b}}x=({{b}}-{{2*a}})x$. Hệ số của $x$ là ${{b-2*a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+Rút gọn $x(x+{{a}})-(x+{{a}})(x-1)$.
+\choice{\True $x+{{a}}$}{$-x-{{a}}$ \sai{Xem lại dấu sau khi bỏ ngoặc.}}{$x-{{a}}$ \sai{Trừ cả tích thì đổi dấu cả hạng tử $-{{a}}$.}}{${{2*a-1}}x-{{a}}$ \sai{Trừ cả tích thì đổi dấu mọi hạng tử của tích.}}
+\goiy{Nhân $(x+{{a}})(x-1)$ ra, đặt trong ngoặc, rồi bỏ ngoặc có dấu trừ.}
+\loigiai{$(x+{{a}})(x-1)=x^2+{{a-1}}x-{{a}}$. Biểu thức bằng $x^2+{{a}}x-x^2-{{a-1}}x+{{a}}=x+{{a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+Biểu thức nào có giá trị không phụ thuộc vào giá trị của $x$?
+\choice{\True $(x+{{a}})(x+1)-x(x+{{a+1}})$}{$x(x+{{a}})-x^2$ \sai{Rút gọn xong còn biến $x$ không?}}{$(x+1)(x+{{a}})-x^2$ \sai{Rút gọn xong còn hạng tử chứa $x$ không?}}{$x(x+1)-x$ \sai{Rút gọn xong, $x^2$ còn không?}}
+\goiy{Rút gọn từng biểu thức, xem biểu thức nào hết biến $x$.}
+\loigiai{$(x+{{a}})(x+1)-x(x+{{a+1}})=x^2+{{a+1}}x+{{a}}-x^2-{{a+1}}x={{a}}$, không còn $x$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Viết biểu thức diện tích, thể tích}
-\muctieu{Lập và rút gọn biểu thức diện tích, thể tích khi kích thước là biểu thức.}
+\muctieu{Lập tích các kích thước, nhân rồi thu gọn.}
+\cannho{k8-b2:2}{Thu gọn đa thức}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\quytac{Diện tích hình chữ nhật}{Diện tích bằng chiều dài nhân chiều rộng: \[(x+3)\cdot x=x^2+3x\]}
-\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=x; ngang=x,3; thao=xem}}
-\lamhinh{Hình chữ nhật dài $x+3$, rộng $x$!}{Cộng hai ô là ra diện tích.}{Bấm Tiếp.}
-\begin{thu}{Hình vuông cạnh $x+1$. Diện tích?}
-\dung{$x^2+2x+1$}{$(x+1)(x+1)=x^2+x+x+1$.}
-\sai{$x^2+1$}{Còn hai tích $x\cdot 1$ nữa!}
-\sai{$4x+4$}{Đó là chu vi rồi!}
+\cherry{Bể cá nhà tớ dài $x+2$, rộng $x$, cao $3$ (dm).}
+\hinhrieng{\hinhmau{hop-cn}{dai=x+2; rong=x; cao=3}}
+\begin{thu}{Thể tích bể là bao nhiêu $\text{dm}^3$?}
+\dung{$3x^2+6x$}{Thể tích là $(x+2)\cdot x\cdot 3=3x(x+2)=3x^2+6x$.}
+\sai{$x^2+2x+3$}{Thể tích là tích ba kích thước, không cộng.}
+\sai{$3x^2+6$}{Nhân $3x$ với cả hạng tử $2$, còn biến $x$!}
+\sai{$3x+6$}{$x\cdot x$ là $x^2$ chứ!}
 \end{thu}
-\begin{thu}{Hình hộp chữ nhật có ba kích thước $x$; $2x$; $3$. Thể tích?}
-\dung{$6x^2$}{$x\cdot 2x\cdot 3=6x^2$.}
-\sai{$3x+3$}{Thể tích là tích ba kích thước!}
+\cherry{Lập tích các kích thước, rồi nhân và thu gọn.}
+\quytac{Viết biểu thức diện tích, thể tích}{Để viết biểu thức diện tích (hay thể tích) của một hình, ta lập tích các kích thước theo công thức tính diện tích (hay thể tích) của hình đó, rồi thực hiện phép nhân và thu gọn.}
+\cherry{Hình vuông thì sao?}
+\luuy{Hình vuông cạnh $a$ có diện tích $a\cdot a$. Cạnh là $x+1$ thì diện tích là $(x+1)(x+1)$.}
+\cherry{Hình vuông cạnh $x+1$ chia bốn mảnh.}
+\hinhrieng{\hinhmau{dien-tich}{kieu=binh-phuong; a=x; b=1; thao=chon; dung=ab}}
+\lamhinh{Chạm các mảnh dài $x$, rộng $1$!}{Chuẩn! Có hai mảnh $x$, diện tích là $x^2+2x+1$.}{Mảnh hình chữ nhật nhé!}
+\nhac{x^2}{Mảnh này là hình vuông cạnh $x$!}
+\nhac{1}{Mảnh này là hình vuông cạnh $1$!}
+\cherry{Giờ cắt bớt một góc, \ten!}
+\begin{thu}{Tấm bìa hình vuông cạnh $x+3$ (cm), cắt đi hình vuông cạnh $x$ (cm) ở góc. Diện tích phần còn lại?}
+\dung{$6x+9$}{$(x+3)(x+3)-x^2=x^2+6x+9-x^2=6x+9$.}
+\sai{$9$}{$(x+3)(x+3)$ có bốn tích, còn hai tích $3x$ nữa!}
+\sai{$x^2+6x+9$}{Còn phải trừ phần cắt đi, diện tích $x^2$.}
+\sai{$3x+9$}{Có hai tích $x\cdot 3$ và $3\cdot x$.}
 \end{thu}
-\begin{thu}{Vườn dài $x+3$, rộng $x+2$ (m). Diện tích?}
-\dung{$x^2+5x+6$}{$(x+3)(x+2)=x^2+2x+3x+6$.}
-\sai{$x^2+6$}{Còn hai mảnh $3x$ và $2x$!}
-\sai{$4x+10$}{Đó là chu vi!}
-\end{thu}
+\cherry{Quay lại vườn ở trạm 2! Diện tích $x^2+5x+6$, tính với $x=5$ nhé.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=5^2+5*5+6}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Vườn rộng $56\ \text{m}^2$, đúng bằng $7\cdot 8$.}{Lũy thừa trước, rồi nhân, rồi cộng.}
+\nhac{mu}{Lũy thừa trước nhé!}
+\nhac{nhan}{Nhân trước, cộng sau!}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (02/12/2026, thử thách cuối bài): nhân đơn thức với đa thức (trạm 1) → nhân hai đa thức (trạm 2) → tính giá trị sau khi rút gọn (trạm 3).
+\hinhrieng{\hinhmau{ket-sat}{cau=$2x(x+3)=2x^2+ax$, tìm $a$|6|3, 5; cau=$(x+a)(x-1)=x^2+bx-6$, tìm $b$|5|7, -5; cau=Tính $x^2+bx-6$ tại $x=2$|8|20, 2}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$2x\cdot 3$ bằng bao nhiêu?}
+\nhac{2}{$(x+6)(x-1)=x^2-x+6x-6$.}
+\nhac{3}{Thay $x=2$ vào $x^2+5x-6$.}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 9)
 Hình chữ nhật có chiều dài $x+{{a}}$ (cm), chiều rộng $x$ (cm). Diện tích hình chữ nhật (đơn vị $\text{cm}^2$) là
 \choice{\True $x^2+{{a}}x$}{$2x+{{a}}$ \sai{Diện tích là tích hay tổng hai cạnh?}}{$x^2+{{a}}$ \sai{Nhân $x$ với cả số ${{a}}$.}}{$4x+{{2*a}}$ \sai{Đó là chu vi hay diện tích?}}
+\goiy{Diện tích hình chữ nhật bằng chiều dài nhân chiều rộng.}
 \loigiai{$S=(x+{{a}})\cdot x=x^2+{{a}}x$ ($\text{cm}^2$).}
 \end{ex}
 
@@ -241,13 +479,15 @@ Hình chữ nhật có chiều dài $2x+{{a}}$ (m), chiều rộng $x+{{b}}$ (m)
 \shortans{{{2*b+a}}}
 \saithuong{{{a*b}}}{Đó là hạng tử không chứa $x$.}
 \saithuong{{{a+b}}}{Tích $2x\cdot{{b}}$ bằng bao nhiêu?}
+\goiy{Diện tích là $(2x+{{a}})(x+{{b}})$. Tìm hai tích chứa $x$.}
 \loigiai{$S=(2x+{{a}})(x+{{b}})=2x^2+{{2*b}}x+{{a}}x+{{a*b}}=2x^2+{{2*b+a}}x+{{a*b}}$ ($\text{m}^2$).}
 \end{exfb}
 
 \begin{ex}
 %@ a = ngaunhien(2, 6)
 Hình hộp chữ nhật có ba kích thước $x$; $x+{{a}}$; $3$ (cm). Thể tích (đơn vị $\text{cm}^3$) là
-\choice{\True $3x^2+{{3*a}}x$}{$x^2+{{a}}x+3$ \sai{Thể tích: nhân cả ba kích thước.}}{$3x^2+{{a}}x$ \sai{Nhân $3$ với cả hai hạng tử.}}{$3x+{{3*a}}$ \sai{$x\cdot x$ bằng gì?}}
+\choice{\True $3x^2+{{3*a}}x$}{$x^2+{{a}}x+3$ \sai{Thể tích là tích cả ba kích thước.}}{$3x^2+{{a}}x$ \sai{Nhân $3$ với cả hai hạng tử.}}{$3x+{{3*a}}$ \sai{$x\cdot x$ bằng gì?}}
+\goiy{Thể tích là tích ba kích thước. Nhân $3x$ với $x+{{a}}$.}
 \loigiai{$V=x(x+{{a}})\cdot 3=3x^2+{{3*a}}x$ ($\text{cm}^3$).}
 \end{ex}
 
@@ -255,7 +495,8 @@ Hình hộp chữ nhật có ba kích thước $x$; $x+{{a}}$; $3$ (cm). Thể t
 %@ a = ngaunhien(3, 7)
 Hình chữ nhật có chiều dài $x+{{a}}$ (m), chiều rộng $x-1$ (m), với $x>1$. Gọi $S$ là diện tích. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $S=x^2{{+(a-1)}}x-{{a}}$}{$S=x^2-{{a}}$}{Chu vi là $2x+{{a-1}}$}{\True Khi $x=2$ thì $S={{a+2}}$}
-\loigiai{$S=(x+{{a}})(x-1)=x^2-x+{{a}}x-{{a}}=x^2{{+(a-1)}}x-{{a}}$. Chu vi $2(x+{{a}}+x-1)=4x+{{2*a-2}}$. Khi $x=2$ ta có $S={{a+2}}\cdot 1={{a+2}}$.}
+\goiy{Diện tích là $(x+{{a}})(x-1)$. Chu vi là hai lần tổng hai cạnh.}
+\loigiai{$S=(x+{{a}})(x-1)=x^2-x+{{a}}x-{{a}}=x^2{{+(a-1)}}x-{{a}}$. Chu vi là $2(x+{{a}}+x-1)=4x+{{2*a-2}}$. Khi $x=2$ ta có $S={{a+2}}\cdot 1={{a+2}}$.}
 \end{extf}
 
 \begin{exfb}
@@ -263,7 +504,37 @@ Hình chữ nhật có chiều dài $x+{{a}}$ (m), chiều rộng $x-1$ (m), v�
 %@ x0 = ngaunhien(3, 10)
 Tấm bìa hình vuông cạnh $x+{{a}}$ (cm) bị cắt đi một hình vuông cạnh $x$ (cm) ở góc. Tính diện tích phần còn lại (đơn vị $\text{cm}^2$) khi $x={{x0}}$.
 \shortans{{{2*a*x0+a*a}}}
-\saithuong{{{a*a}}}{Tính lại $(x+{{a}})(x+{{a}})$, có bao nhiêu tích?}
+\saithuong{{{a*a}}}{$(x+{{a}})(x+{{a}})$ có bốn tích, không chỉ $x^2$ và ${{a*a}}$.}
+\goiy{Lấy diện tích tấm bìa trừ phần cắt đi, rút gọn rồi thay số.}
 \loigiai{$(x+{{a}})(x+{{a}})-x^2=x^2+{{2*a}}x+{{a*a}}-x^2={{2*a}}x+{{a*a}}$. Khi $x={{x0}}$ ta được ${{2*a*x0+a*a}}$ ($\text{cm}^2$).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 5)
+%@ dieukien: a != b && a*b != a + b
+Mảnh vườn hình vuông cạnh $x$ m được mở rộng thành hình chữ nhật, chiều dài thêm ${{a}}$ m, chiều rộng thêm ${{b}}$ m. Diện tích tăng thêm viết thành $kx+m$ ($\text{m}^2$). Tìm số $k$.
+\shortans{{{a+b}}}
+\saithuong{{{a*b}}}{Đó là hạng tử không chứa $x$.}
+\goiy{Diện tích mới là $(x+{{a}})(x+{{b}})$. Trừ diện tích cũ $x^2$.}
+\loigiai{$(x+{{a}})(x+{{b}})-x^2=x^2+{{a+b}}x+{{a*b}}-x^2={{a+b}}x+{{a*b}}$, nên $k={{a+b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+Diện tích hình vuông cạnh $x+{{a}}$ (cm) là
+\choice{\True $x^2+{{2*a}}x+{{a*a}}$}{$x^2+{{a*a}}$ \sai{Còn hai tích $x\cdot{{a}}$ và ${{a}}\cdot x$!}}{$4x+{{4*a}}$ \sai{Đó là chu vi hay diện tích?}}{$x^2+{{a}}x+{{a*a}}$ \sai{Có mấy tích chứa $x$?}}
+\goiy{Diện tích hình vuông là cạnh nhân cạnh, $(x+{{a}})(x+{{a}})$.}
+\loigiai{$(x+{{a}})(x+{{a}})=x^2+{{a}}x+{{a}}x+{{a*a}}=x^2+{{2*a}}x+{{a*a}}$ ($\text{cm}^2$).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ x0 = ngaunhien(2, 4)
+Hình hộp chữ nhật có đáy là hình vuông cạnh $x$ (cm), chiều cao $x+{{a}}$ (cm). Tính thể tích (đơn vị $\text{cm}^3$) khi $x={{x0}}$.
+\shortans{{{x0*x0*x0+a*x0*x0}}}
+\saithuong{{{x0*x0*x0+a}}}{Nhân $x^2$ với cả hạng tử ${{a}}$.}
+\goiy{Thể tích là $x\cdot x\cdot(x+{{a}})$. Viết gọn rồi thay $x={{x0}}$.}
+\loigiai{$V=x^2(x+{{a}})=x^3+{{a}}x^2$. Khi $x={{x0}}$ thì $V={{x0}}^3+{{a}}\cdot{{x0}}^2={{x0*x0*x0+a*x0*x0}}$ ($\text{cm}^3$).}
 \end{exfb}
 \end{tram}

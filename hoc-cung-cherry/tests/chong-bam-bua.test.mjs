@@ -82,3 +82,9 @@ test('chưa qua trạm: lần 1 "Làm lượt mới" (phụ: Học lại trạm)
   assert.match(tram, /fresh:mode==='lai'/);
   assert.match(R('client/chat.js'), /if \(options\.fresh\) \{ visits = \[\]; storage\.write\(null\); \}/);
 });
+
+test('màn đầu có hình tải sau (dien-tich, lat-the…): tải xong thì vẽ lại màn đang hiện, không kẹt "Hình đang chờ dịch"', () => {
+  const chat = R('client/chat.js');
+  assert.match(chat, /const veLai = \(\) => \{ if \(root\.isConnected && visits\.length\) refresh\(\); \};/);
+  assert.match(chat, /return doi\(\)\.then\(\(\) => \{ veLai\(\);/);
+});

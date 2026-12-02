@@ -1,71 +1,152 @@
 % =====================================================================
-% Toán 8 · Bài 5 (KNTT): Phép chia đa thức cho đơn thức. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md. Lời Cherry ít chữ nhất có thể.
-% Hình: đẳng thức \hinhmau{dang-thuc} ở trạm 3 (tô hạng tử đồng dạng). Còn chờ: hình mẫu "chia từng hạng tử" cho trạm 2.
-% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b5) khi hợp kỹ năng trạm, thêm câu mới.
+% Toán 8 · Bài 5 (KNTT): Phép chia đa thức cho đơn thức. Soạn lại 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md)
+% và chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Câu chuyện xuyên suốt: hình hộp quà (app tự vẽ hinhmau{hop-cn}, không TikZ).
+%   Trạm 1: hộp đáy 3x, x, thể tích 6x^2y → em tìm chiều cao 2y bằng phép nhân đã học (3x·x·□ = 6x^2y),
+%           rồi mới gọi tên phép chia đơn thức (A = B·Q).
+%   Trạm 2: hai bạn chia đều 6 hộp kẹo (x viên) và 4 hộp bánh (y chiếc) (hinhmau{do-vat}) → chia từng phần;
+%           rồi chia cho 2x, gọi tên quy tắc chia từng hạng tử.
+%   Trạm 3: khép vòng — hộp mới cùng đáy, thể tích 6x^2y + 3x^2, cao hơn hộp cũ (2y) bao nhiêu? (2y + 1) − 2y = 1.
+% Nguyên mẫu: trạm 1 B + D (quy tắc chia, điều kiện chia hết), trạm 2 B, trạm 3 B.
+% Khám phá trước thẻ: trạm 1 hộp (giàn giáo phép nhân) + bung lũy thừa x^5 : x^2 (luy-thua thao=chia) trước quy tắc,
+%   thử tìm □ để xy^2·□ = x^2y trước thẻ điều kiện chia hết; trạm 2 chia đều đồ vật, (6x^2 + 4x) : 2x trước quy tắc,
+%   đa thức nào chia hết cho x^2 trước thẻ điều kiện; trạm 3 rút gọn (x^3 + x^2) : x^2 − x trước thẻ.
+% Trò Góc đố mỗi trạm (thay một câu thử cùng kĩ năng, không gắn vào câu lấy sao):
+%   trạm 1 Lật thẻ (lat-the: chia đơn thức có dấu, có biến triệt tiêu) và Phân loại chia hết / không chia hết cho 2x^2y (phan-loai);
+%   trạm 2 Lật thẻ (lat-the: chia đa thức cho x và cho −x, bẫy dấu);
+%   trạm 3 Ai nói sai? (noi-sai: chia trước, cộng sau) và Két sắt cuối bài (ket-sat: chia đơn thức → chia đa thức → giá trị).
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 luy-thua, lat-the, phan-loai; trạm 2 chạm kết quả trên dang-thuc,
+%   lat-the; trạm 3 noi-sai, ket-sat.
+% Mỗi trạm 8 câu lấy sao (1–2 \vuasuc, mọi câu có \goiy, mỗi phương án sai có \sai), ít nhất 2 câu điền số có tham số mà
+%   đáp số đổi theo tham số. Câu lấy sao giữ câu tốt của bản 30/11/2026, bỏ câu "tìm x" (chat chưa luyện), thêm câu tình huống hộp, thảm.
+% Điều kiện chia hết phát biểu đủ như SGK; thẻ lythuyet dùng đúng câu thẻ trong trạm.
 % Mã bài: k8-b5 · phan: dai-so
 % =====================================================================
 \chude{Phép chia đa thức cho đơn thức}
 
 \begin{lythuyet}
-\quytac{Đơn thức chia hết cho đơn thức}{Đơn thức $A$ chia hết cho đơn thức $B$ ($B\ne 0$) khi mỗi biến của $B$ đều là biến của $A$, với số mũ không lớn hơn số mũ của nó trong $A$.}
-\quytac{Chia đơn thức cho đơn thức}{Chia hệ số của $A$ cho hệ số của $B$; chia lũy thừa của từng biến trong $A$ cho lũy thừa của cùng biến đó trong $B$; rồi nhân các kết quả.}
-\quytac{Chia đa thức cho đơn thức}{Đa thức $A$ chia hết cho đơn thức $B$ khi mọi hạng tử của $A$ đều chia hết cho $B$. Khi đó chia từng hạng tử của $A$ cho $B$ rồi cộng các kết quả.}
-\luuy{$x^m:x^n=x^{m-n}$ với $m>n$; $x^n:x^n=1$.}
+\dinhnghia{Đơn thức chia hết cho đơn thức}{Cho $A$, $B$ là hai đơn thức, $B\ne 0$. Ta nói $A$ chia hết cho $B$ nếu tìm được một đơn thức $Q$ sao cho $A=B\cdot Q$. Khi đó $Q$ là thương, viết $Q=A:B$.}
+\quytac{Chia đơn thức cho đơn thức}{Muốn chia đơn thức $A$ cho đơn thức $B$ (trường hợp $A$ chia hết cho $B$), ta chia hệ số của $A$ cho hệ số của $B$, chia lũy thừa của từng biến trong $A$ cho lũy thừa của cùng biến đó trong $B$, rồi nhân các kết quả với nhau.}
+\luuy{Biến có cùng số mũ ở $A$ và $B$ thì chia ra $1$, vì $x^n:x^n=1$. Biến ấy không còn trong thương.}
+\quytac{Khi nào đơn thức chia hết}{Đơn thức $A$ chia hết cho đơn thức $B$ ($B\ne 0$) khi mỗi biến của $B$ đều là biến của $A$ với số mũ không lớn hơn số mũ của nó trong $A$.}
+\quytac{Chia đa thức cho đơn thức}{Muốn chia đa thức $A$ cho đơn thức $B$ (trường hợp mọi hạng tử của $A$ đều chia hết cho $B$), ta chia từng hạng tử của $A$ cho $B$ rồi cộng các kết quả với nhau.}
+\quytac{Khi nào đa thức chia hết}{Đa thức $A$ chia hết cho đơn thức $B$ ($B\ne 0$) khi mọi hạng tử của $A$ đều chia hết cho $B$.}
+\quytac{Rút gọn biểu thức có phép chia}{Để rút gọn biểu thức có phép chia đa thức cho đơn thức, ta làm phép chia trước (chia từng hạng tử), rồi thu gọn đa thức nhận được.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Chia đơn thức cho đơn thức}
-\muctieu{Kiểm tra chia hết, rồi chia hệ số và trừ số mũ.}
+\muctieu{Kiểm tra chia hết, chia hệ số và trừ số mũ.}
+\cannho{k6-b6:4}{Chia hai lũy thừa cùng cơ số}
+\cannho{k6-b17:1}{Chia hai số nguyên}
+\cannho{k8-b1:2}{Thu gọn đơn thức}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\cherry{Chào \ten! Thảm rộng $2x$ m, diện tích $4x^2+6x$ m$^2$. Dài bao nhiêu?}
-\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=2x; ngang=2x,3; thao=chon; dung=4x^2}}
-\lamhinh{Chạm ô có diện tích $4x^2$!}{Đúng! $4x^2:2x=2x$ là cạnh ngang của ô.}{Ô vuông nhé!}
-\nhac{6x}{Ô này là $6x$!}
-\quytac{Chia đơn thức}{Khi $A$ chia hết cho $B$, ta chia hệ số cho hệ số, chia lũy thừa từng biến cho lũy thừa cùng biến (trừ số mũ), rồi nhân các kết quả: \[6x^3y^2:2xy=3x^2y\]}
-\luuy{Thử lại bằng phép nhân, ta có $2xy\cdot 3x^2y=6x^3y^2$, nên $6x^3y^2:2xy=3x^2y$ là đúng.}
-\cherry{$x^2:x^2=1$, nên biến $x$ không còn.}
-\luuy{Đơn thức $A$ chia hết cho đơn thức $B$ ($B\ne 0$) khi mỗi biến của $B$ đều là biến của $A$, với số mũ không lớn hơn số mũ của nó trong $A$.}
-\begin{thu}{$8x^4y:2x^2=\ldots$}
-\dung{$4x^2y$}{$8:2=4$; $x^4:x^2=x^2$.}
-\sai{$4x^2$}{Biến $y$ đi đâu rồi?}
-\sai{$6x^2y$}{Chia hệ số, không trừ!}
+\cherry{Chào \ten! Hộp này có thể tích $6x^2y$.}
+\hinhrieng{\hinhmau{hop-cn}{dai=3x; rong=x; cao=?}}
+\begin{thu}{Cao bao nhiêu để $3x\cdot x\cdot\square=6x^2y$?}
+\dung{$2y$}{$3x\cdot x\cdot 2y=6x^2y$. Hộp cao $2y$.}
+\sai{$2xy$}{Nhân thử thì $3x\cdot x\cdot 2xy=6x^3y$, thừa một $x$.}
+\sai[k8-b1:2]{$3y$}{Nhân thử thì $3x\cdot x\cdot 3y=9x^2y$, không phải $6x^2y$.}
 \end{thu}
-\begin{thu}{$x^2y$ có chia hết cho $xy^2$ không?}
-\dung{Không}{Số mũ của $y$ trong $xy^2$ là $2$, lớn hơn $1$.}
-\sai{Có}{So số mũ của $y$ ở hai đơn thức!}
+\cherry{Cậu vừa tìm $6x^2y:3x^2$ đấy!}
+\dinhnghia{Đơn thức chia hết cho đơn thức}{Cho $A$, $B$ là hai đơn thức, $B\ne 0$. Ta nói $A$ chia hết cho $B$ nếu tìm được một đơn thức $Q$ sao cho $A=B\cdot Q$. Khi đó $Q$ là thương, viết $Q=A:B$.}
+\cherry{Chia lũy thừa thì sao? Bung ra xem!}
+\hinhrieng{\hinhmau{luy-thua}{co=x; mu=5,2; thao=chia}}
+\lamhinh{Chạm để bung, rồi chọn số mũ!}{Chuẩn! $x^5:x^2=x^3$, giữ cơ số, trừ số mũ.}{Gạch từng cặp $x$, đếm số $x$ còn lại.}
+\nhac{7}{Chia thì trừ số mũ, không cộng!}
+\nhac{10}{Không nhân số mũ. Đếm số $x$ còn lại!}
+\cherry{Hệ số chia hệ số, lũy thừa chia lũy thừa cùng biến.}
+\quytac{Chia đơn thức cho đơn thức}{Muốn chia đơn thức $A$ cho đơn thức $B$ (trường hợp $A$ chia hết cho $B$), ta chia hệ số của $A$ cho hệ số của $B$, chia lũy thừa của từng biến trong $A$ cho lũy thừa của cùng biến đó trong $B$, rồi nhân các kết quả với nhau.}
+\cherry{Thử với một biến trước nhé!}
+\begin{thu}{$6x^5:2x^2$ bằng?}
+\dung{$3x^3$}{$6:2=3$; $x^5:x^2=x^3$.}
+\sai{$4x^3$}{Hệ số $6$ chia cho $2$, không trừ.}
+\sai[k6-b6:4]{$3x^7$}{Chia lũy thừa cùng cơ số thì trừ số mũ, $x^5:x^2=x^{5-2}$.}
 \end{thu}
+\cherry{Có hai biến thì chia từng biến. Xem tớ làm nhé!}
+\vidu{Tính $8x^4y^3:2x^2y$.}{Chia hệ số cho hệ số, lũy thừa từng biến cho lũy thừa cùng biến. \\ $8x^4y^3:2x^2y$ \\ $=(8:2)(x^4:x^2)(y^3:y)$ \\ $=4x^2y^2$}
+\cherry{Biến có cùng số mũ ở hai đơn thức thì sao?}
+\luuy{Biến có cùng số mũ ở $A$ và $B$ thì chia ra $1$, vì $x^n:x^n=1$. Biến ấy không còn trong thương.}
+\cherry{Thêm cả số âm nữa. Lật thẻ tìm cặp nhé!}
+% Trò Lật thẻ (02/12/2026, thay hai câu thử "12x^3y^2 : 4xy^2 bằng?" và "(−6x^3y) : (−2x) bằng?"; bớt màn để trạm ≤ 10 màn):
+% mỗi cặp chỉ thêm một chỗ khó, một cặp hết biến x (lưu ý ngay trước), hai cặp bẫy dấu (−3x^2y và 3x^2y).
+\hinhrieng{\hinhmau{lat-the}{cap=-6x^3y:2x|-3x^2y; cap=-6x^3y:(-2x)|3x^2y; cap=10x^4y^2:5x^4y|2y}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Chia hệ số, giữ đúng dấu.}{Chia hệ số (để ý dấu), rồi chia lũy thừa từng biến.}
+\nhac{-6x^3y:2x}{$(-6):2$ là số âm. Tìm thẻ có dấu trừ!}
+\nhac{-6x^3y:(-2x)}{$(-6):(-2)$ là số dương. Tìm thẻ không có dấu trừ!}
+\nhac{10x^4y^2:5x^4y}{$x^4:x^4=1$, nên $x$ không còn. Tìm thẻ chỉ có $y$!}
+\nhac{-3x^2y}{Phép chia nào có thương âm? Âm chia dương được số âm.}
+\nhac{3x^2y}{Âm chia âm được số dương!}
+\nhac{2y}{Phép chia nào hết biến $x$?}
+% Bỏ câu thử "Tìm □ để xy^2·□ = x^2y" (02/12/2026) để trạm 1 không quá 10 màn; ví dụ, phản ví dụ nằm ở trò Phân loại ngay sau thẻ.
+\cherry{Không phải lúc nào cũng chia hết. So số mũ từng biến nhé!}
+\quytac{Khi nào đơn thức chia hết}{Đơn thức $A$ chia hết cho đơn thức $B$ ($B\ne 0$) khi mỗi biến của $B$ đều là biến của $A$ với số mũ không lớn hơn số mũ của nó trong $A$.}
+\cherry{Đơn thức nào chia hết cho $2x^2y$? Xếp thử nhé!}
+% Trò Phân loại (02/12/2026, thay câu thử "Đơn thức nào chia hết cho 2x^2y?"): thiếu biến, số mũ nhỏ hơn, dấu trừ.
+\hinhrieng{\hinhmau{phan-loai}{o=Chia hết: 6x^3y, -x^2y^2, 4x^2y; o=Không chia hết: 4xy, 5x^3, 3xy^2}}
+\lamhinh{Kéo mỗi đơn thức vào đúng ô!}{Chuẩn! Có đủ $x$, $y$ với số mũ không nhỏ hơn thì chia hết.}{Có đủ biến $x$, $y$ chưa? Số mũ có nhỏ hơn số mũ trong $2x^2y$ không?}
+\nhac{4xy}{$x$ chỉ có mũ $1$, nhỏ hơn $2$!}
+\nhac{5x^3}{Không có biến $y$!}
+\nhac{3xy^2}{So số mũ của $x$ nhé!}
+\nhac{-x^2y^2}{$x$ mũ $2$, $y$ mũ $2$ đều không nhỏ hơn. Dấu trừ không sao!}
+\nhac{6x^3y}{$x$ mũ $3$, $y$ mũ $1$ đều không nhỏ hơn!}
+\nhac{4x^2y}{Số mũ bằng nhau vẫn chia hết!}
 
 \begin{ex}
 \vuasuc
 %@ a = chon(2, 3, 4)
 %@ b = ngaunhien(2, 6)
-%@ m = ngaunhien(4, 6)
-%@ n = ngaunhien(3, 5)
+%@ m = ngaunhien(4, 7)
 %@ dieukien: a*b - a != b
-Tính ${{a*b}}x^{{{m}}}y^{{{n}}}:{{a}}x^2y$.
-\choice{\True ${{b}}x^{{{m-2}}}y^{{{n-1}}}$}{${{a*b-a}}x^{{{m-2}}}y^{{{n-1}}}$ \sai{Hệ số chia hay trừ?}}{${{b}}x^{{{m+2}}}y^{{{n+1}}}$ \sai{Chia lũy thừa: cộng hay trừ số mũ?}}{${{b}}x^{{{m-2}}}y^{{{n}}}$ \sai{Số mũ của $y$ cũng phải trừ.}}
-\loigiai{$({{a*b}}:{{a}})(x^{{{m}}}:x^2)(y^{{{n}}}:y)={{b}}x^{{{m-2}}}y^{{{n-1}}}$.}
+Tính ${{a*b}}x^{{{m}}}:{{a}}x^2$.
+\choice{\True ${{b}}x^{{{m-2}}}$}{${{a*b-a}}x^{{{m-2}}}$ \sai{Hệ số ${{a*b}}$ chia cho ${{a}}$, không trừ.}}{${{b}}x^{{{m+2}}}$ \sai{Chia lũy thừa cùng cơ số thì trừ số mũ, không cộng.}}{${{a*b}}x^{{{m-2}}}$ \sai{Hệ số ${{a*b}}$ cũng phải chia cho ${{a}}$.}}
+\goiy{Chia hệ số cho hệ số, chia $x^{{{m}}}$ cho $x^2$ (trừ số mũ).}
+\loigiai{$({{a*b}}:{{a}})(x^{{{m}}}:x^2)={{b}}x^{{{m-2}}}$.}
 \end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(5, 9)
+%@ p = ngaunhien(2, 4)
+Biết ${{a}}x^{{{m}}}y:x^{{{p}}}={{a}}x^ky$. Tìm $k$.
+\shortans{{{m-p}}}
+\saithuong{{{m+p}}}{Chia lũy thừa cùng cơ số thì trừ số mũ, không cộng.}
+\goiy{Chia $x^{{{m}}}$ cho $x^{{{p}}}$, giữ cơ số, trừ số mũ.}
+\loigiai{$x^{{{m}}}:x^{{{p}}}=x^{{{m-p}}}$, nên $k={{m-p}}$.}
+\end{exfb}
 
 \begin{ex}
 %@ a = ngaunhien(2, 9)
 %@ n = ngaunhien(3, 5)
 Đơn thức nào chia hết cho $x^2y^{{{n}}}$?
-\choice{\True ${{a}}x^3y^{{{n+1}}}$}{${{a}}xy^{{{n+2}}}$ \sai{So số mũ của $x$ nhé.}}{${{a}}x^5y^{{{n-1}}}$ \sai{So số mũ của $y$ nhé.}}{${{a}}x^4z^{{{n}}}$ \sai{Đơn thức này có biến $y$ không?}}
+\choice{\True ${{a}}x^3y^{{{n+1}}}$}{${{a}}xy^{{{n+2}}}$ \sai{$x$ chỉ có mũ $1$, nhỏ hơn $2$. Số mũ mỗi biến không được nhỏ hơn số mũ trong $x^2y^{{{n}}}$.}}{${{a}}x^5y^{{{n-1}}}$ \sai{$y$ có mũ ${{n-1}}$, nhỏ hơn ${{n}}$. Số mũ mỗi biến không được nhỏ hơn số mũ trong $x^2y^{{{n}}}$.}}{${{a}}x^4z^{{{n}}}$ \sai{Không có biến $y$. Mỗi biến của đơn thức chia phải có mặt trong đơn thức bị chia.}}
+\goiy{So số mũ của từng biến với số mũ của nó trong $x^2y^{{{n}}}$.}
 \loigiai{${{a}}x^3y^{{{n+1}}}$ có số mũ của $x$ là $3\ge 2$, của $y$ là ${{n+1}}\ge {{n}}$ nên chia hết.}
 \end{ex}
 
-\begin{exfb}
+\begin{ex}
 %@ a = chon(2, 3, 4)
-%@ b = ngaunhien(2, 5)
-%@ x0 = chon(-2, -1, 2)
-%@ y0 = chon(-2, 2, 3)
-Tính giá trị của $({{a*b}}x^3y^2):({{a}}xy)$ tại $x={{x0}}$, $y={{y0}}$.
-\shortans{{{b*x0*x0*y0}}}
-\saithuong{{{b*x0*x0*y0*y0}}}{Số mũ của $y$ sau khi chia là bao nhiêu?}
-\loigiai{$({{a*b}}x^3y^2):({{a}}xy)={{b}}x^2y$. Thay số ta được ${{b}}\cdot{{~x0}}^2\cdot{{~y0}}={{b*x0*x0*y0}}$.}
+%@ b = ngaunhien(2, 6)
+%@ m = ngaunhien(4, 7)
+Tính $(-{{a*b}}x^{{{m}}}y^3z):(-{{a}}x^2yz)$.
+\choice{\True ${{b}}x^{{{m-2}}}y^2$}{$-{{b}}x^{{{m-2}}}y^2$ \sai{$(-{{a*b}}):(-{{a}})$, âm chia âm được số dương.}}{${{b}}x^{{{m-2}}}y^2z$ \sai{$z:z=1$, nên $z$ không còn trong thương.}}{${{b}}x^{{{m-2}}}y^3$ \sai{Số mũ của $y$ cũng phải trừ, $y^3:y=y^2$.}}
+\goiy{Chia hệ số (để ý dấu), rồi chia lũy thừa từng biến.}
+\loigiai{$(-{{a*b}}):(-{{a}})={{b}}$; $x^{{{m}}}:x^2=x^{{{m-2}}}$; $y^3:y=y^2$; $z:z=1$. Kết quả ${{b}}x^{{{m-2}}}y^2$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4, 5)
+%@ b = ngaunhien(2, 7)
+%@ m = ngaunhien(3, 6)
+%@ dieukien: a*b - a != b
+Thương của phép chia $(-{{a*b}}x^{{{m}}}y^2):({{a}}xy)$ có hệ số bằng bao nhiêu?
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Số âm chia số dương được số gì?}
+\saithuong{{{a-a*b}}}{Hệ số chia cho ${{a}}$, không trừ.}
+\saithuong{{{-a*b}}}{Hệ số $-{{a*b}}$ cũng phải chia cho ${{a}}$.}
+\goiy{Chỉ cần chia $-{{a*b}}$ cho ${{a}}$. Chú ý dấu.}
+\loigiai{$(-{{a*b}}x^{{{m}}}y^2):({{a}}xy)=-{{b}}x^{{{m-1}}}y$, hệ số là ${{-b}}$.}
 \end{exfb}
 
 \begin{extf}
@@ -73,27 +154,94 @@ Tính giá trị của $({{a*b}}x^3y^2):({{a}}xy)$ tại $x={{x0}}$, $y={{y0}}$.
 %@ m = ngaunhien(2, 6)
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $x^{{{m}}}y^2$ chia hết cho $x^2y$}{$x^2y$ chia hết cho $xy^2$}{\True ${{2*a}}x^4:{{a}}x^4=2$}{$6x^5:2x=3x^5$}
-\loigiai{$x^2y$ có $y$ mũ $1<2$ nên không chia hết cho $xy^2$. $6x^5:2x=3x^4$ (trừ số mũ).}
+\goiy{So số mũ từng biến để biết có chia hết không. Chia lũy thừa thì trừ số mũ.}
+\loigiai{$x^2y$ có $y$ mũ $1<2$ nên không chia hết cho $xy^2$. $x^4:x^4=1$ nên ${{2*a}}x^4:{{a}}x^4=2$. $6x^5:2x=3x^4$ (trừ số mũ).}
 \end{extf}
 
+\begin{exfb}
+%@ a = chon(2, 3, 4)
+%@ b = ngaunhien(2, 6)
+%@ m = ngaunhien(4, 6)
+%@ n = ngaunhien(3, 5)
+%@ dieukien: a*b - a != b
+Hình hộp chữ nhật có thể tích ${{a*b}}x^{{{m}}}y^{{{n}}}$, đáy dài ${{a}}x$, rộng $xy$. Chiều cao của hộp là $kx^{{{m-2}}}y^{{{n-1}}}$. Tìm $k$.
+\shortans{{{b}}}
+\saithuong{{{a*b-a}}}{Hệ số chia cho ${{a}}$, không trừ.}
+\saithuong{{{a*b}}}{Hệ số ${{a*b}}$ cũng phải chia cho hệ số của đáy.}
+\goiy{Tính diện tích đáy, rồi lấy thể tích chia cho diện tích đáy.}
+\loigiai{Đáy có diện tích ${{a}}x\cdot xy={{a}}x^2y$. Chiều cao là ${{a*b}}x^{{{m}}}y^{{{n}}}:{{a}}x^2y={{b}}x^{{{m-2}}}y^{{{n-1}}}$, nên $k={{b}}$.}
+\end{exfb}
+
 \begin{ex}
-Tính $(-12x^4y^3z):(-4x^2yz)$.
-\choice{\True $3x^2y^2$}{$-3x^2y^2$ \sai{Âm chia âm được gì?}}{$3x^2y^2z$ \sai{$z:z$ bằng bao nhiêu?}}{$3x^2y^3$ \sai{Số mũ của $y$ cũng phải trừ.}}
-\loigiai{$(-12):(-4)=3$; $x^4:x^2=x^2$; $y^3:y=y^2$; $z:z=1$. Kết quả $3x^2y^2$.}
+%@ a = chon(2, 3, 4)
+%@ b = ngaunhien(2, 6)
+%@ m = ngaunhien(4, 6)
+%@ n = ngaunhien(3, 5)
+%@ dieukien: a*b - a != b
+Tìm đơn thức $Q$ biết ${{a}}x^2y\cdot Q={{a*b}}x^{{{m}}}y^{{{n}}}$.
+\choice{\True ${{b}}x^{{{m-2}}}y^{{{n-1}}}$}{${{b}}x^{{{m+2}}}y^{{{n+1}}}$ \sai{Nhân thử thì số mũ còn lớn hơn. $Q$ là thương, chia lũy thừa thì trừ số mũ.}}{${{a*b-a}}x^{{{m-2}}}y^{{{n-1}}}$ \sai{Hệ số ${{a*b}}$ chia cho ${{a}}$, không trừ.}}{${{b}}x^{{{m-2}}}y^{{{n}}}$ \sai{Số mũ của $y$ cũng phải trừ, $y^{{{n}}}:y=y^{{{n-1}}}$.}}
+\goiy{$Q$ là thương của phép chia ${{a*b}}x^{{{m}}}y^{{{n}}}$ cho ${{a}}x^2y$.}
+\loigiai{$Q={{a*b}}x^{{{m}}}y^{{{n}}}:{{a}}x^2y={{b}}x^{{{m-2}}}y^{{{n-1}}}$. Thử lại thì ${{a}}x^2y\cdot{{b}}x^{{{m-2}}}y^{{{n-1}}}={{a*b}}x^{{{m}}}y^{{{n}}}$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Chia đa thức cho đơn thức}
 \muctieu{Chia từng hạng tử của đa thức cho đơn thức rồi cộng các kết quả.}
+\cannho{k8-b5:1}{Chia đơn thức cho đơn thức}
+\cannho{k8-b2:1}{Nhận ra đa thức và các hạng tử}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\hinhrieng{\hinhmau{dien-tich}{kieu=chu-nhat; doc=2x; ngang=2x,3; thao=xem}}
-\lamhinh{Thảm rộng $2x$, chia từng ô cho $2x$!}{Dài $2x+3$ m.}{Bấm Tiếp.}
-\quytac{Chia từng hạng tử}{Đa thức $A$ chia hết cho đơn thức $B$ khi mọi hạng tử của $A$ chia hết cho $B$. Khi đó chia từng hạng tử của $A$ cho $B$ rồi cộng các kết quả: \[(6x^3-4x^2):2x=3x^2-2x\]}
-\begin{thu}{$(9x^2y+3xy):3xy=\ldots$}
+\cherry{Mỗi hộp kẹo có $x$ viên, mỗi hộp bánh có $y$ chiếc.}
+\hinhrieng{\hinhmau{do-vat}{hang=Kẹo: 6 hop x; hang=Bánh: 4 hop y}}
+\begin{thu}{Hai bạn chia đều $6x+4y$ cái kẹo và bánh. Mỗi bạn được?}
+\dung{$3x+2y$}{Mỗi bạn $3$ hộp kẹo, $2$ hộp bánh, tức $6x:2+4y:2=3x+2y$.}
+\sai{$3x+4y$}{Bánh cũng chia đôi, $4y:2=2y$.}
+\sai{$3x$}{Còn bánh nữa! $4y:2=2y$.}
+\end{thu}
+\cherry{Chia từng phần rồi cộng lại. Chia cho $2x$ thử xem!}
+\begin{thu}{$(6x^2+4x):2x$ bằng?}
+\dung{$3x+2$}{$6x^2:2x=3x$; $4x:2x=2$. Cộng lại được $3x+2$.}
+\sai{$3x$}{Còn $4x:2x$ nữa!}
+\sai[k8-b5:1]{$3x+2x$}{$4x:2x$ thì $x:x=1$, nên chỉ còn $2$.}
+\end{thu}
+\cherry{Đó là cách chia đa thức cho đơn thức.}
+\quytac{Chia đa thức cho đơn thức}{Muốn chia đa thức $A$ cho đơn thức $B$ (trường hợp mọi hạng tử của $A$ đều chia hết cho $B$), ta chia từng hạng tử của $A$ cho $B$ rồi cộng các kết quả với nhau.}
+\cherry{Mỗi hạng tử chia ra một phần của kết quả.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(10x^3 + 15x^2):5x = 2x^2 + 3x}}
+\chamhinh{Chạm kết quả của $15x^2:5x$!}{1p2}{Chuẩn! $15x^2:5x=3x$.}{$15:5=3$; $x^2:x=x$.}
+\nhac{1p1}{Đó là kết quả của $10x^3:5x$!}
+\nhac{1t1}{Kết quả nằm ở vế phải!}
+\cherry{Có dấu trừ thì sao? Xem tớ làm nhé!}
+\vidu{Tính $(6x^3y-9x^2y):3xy$.}{Chia từng hạng tử cho $3xy$, hạng tử giữ dấu của nó. \\ $(6x^3y-9x^2y):3xy$ \\ $=6x^3y:3xy-9x^2y:3xy$ \\ $=2x^2-3x$}
+\cherry{Hạng tử giống hệt đơn thức chia thì sao, \ten?}
+\begin{thu}{$(9x^2y+3xy):3xy$ bằng?}
 \dung{$3x+1$}{$9x^2y:3xy=3x$; $3xy:3xy=1$.}
-\sai{$3x$}{Hạng tử $3xy$ chia xong đi đâu rồi?}
-\sai{$3x+3xy$}{Chia cả hạng tử thứ hai nữa!}
+\sai{$3x$}{$3xy:3xy=1$, hạng tử này không mất.}
+\sai{$3x+3xy$}{Hạng tử $3xy$ cũng phải chia cho $3xy$.}
+\end{thu}
+\cherry{Chia cho đơn thức âm nhé! Lật thẻ tìm cặp.}
+% Trò Lật thẻ (02/12/2026, thay câu thử "(x^2 − x) : (−x) bằng?"): cùng đa thức chia cho x và cho −x (bẫy dấu), một cặp có 2x : 2x = 1.
+\hinhrieng{\hinhmau{lat-the}{cap=(x^2-x):x|x-1; cap=(x^2-x):(-x)|-x+1; cap=(4x^3+2x):2x|2x^2+1}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Chia từng hạng tử, giữ đúng dấu.}{Chia từng hạng tử, để ý dấu của đơn thức chia.}
+\nhac{(x^2-x):x}{Chia cho $x$ thì dấu các hạng tử giữ nguyên!}
+\nhac{(x^2-x):(-x)}{$x^2:(-x)=-x$; $(-x):(-x)=1$.}
+\nhac{(4x^3+2x):2x}{$4x^3:2x=2x^2$; $2x:2x=1$.}
+\nhac{x-1}{Phép chia nào chia cho $x$ dương?}
+\nhac{-x+1}{Phép chia nào chia cho $-x$?}
+\nhac{2x^2+1}{Phép chia nào có $4x^3$?}
+\cherry{Có đa thức nào không chia hết không?}
+\begin{thu}{Đa thức nào chia hết cho $x^2$?}
+\dung{$x^3+2x^2$}{$x^3$ và $2x^2$ đều chia hết cho $x^2$.}
+\sai{$x^3+x$}{Hạng tử $x$ có số mũ $1$, nhỏ hơn $2$, nên không chia hết cho $x^2$.}
+\sai{$x^2+1$}{Hạng tử $1$ không có biến $x$, nên không chia hết cho $x^2$.}
+\end{thu}
+\cherry{Mọi hạng tử chia hết thì đa thức mới chia hết.}
+\quytac{Khi nào đa thức chia hết}{Đa thức $A$ chia hết cho đơn thức $B$ ($B\ne 0$) khi mọi hạng tử của $A$ đều chia hết cho $B$.}
+\cherry{Giờ có hai biến. Xét từng hạng tử nhé!}
+\begin{thu}{Đa thức $x^3y-2x^2y^2$ chia hết cho đơn thức nào?}
+\dung{$x^2y$}{$x^3y$ và $-2x^2y^2$ đều chia hết cho $x^2y$.}
+\sai{$x^3y$}{Hạng tử $-2x^2y^2$ có $x$ mũ $2$, nhỏ hơn $3$. Mọi hạng tử phải chia hết.}
+\sai{$xy^2$}{Hạng tử $x^3y$ có $y$ mũ $1$, nhỏ hơn $2$. Mọi hạng tử phải chia hết.}
 \end{thu}
 
 \begin{ex}
@@ -102,18 +250,21 @@ Tính $(-12x^4y^3z):(-4x^2yz)$.
 %@ b = ngaunhien(2, 6)
 %@ c = ngaunhien(2, 6)
 Tính $({{a*b}}x^3+{{a*c}}x^2):{{a}}x$.
-\choice{\True ${{b}}x^2+{{c}}x$}{${{b}}x^3+{{c}}x^2$ \sai{Chia cho $x$ thì số mũ thế nào?}}{${{b}}x^4+{{c}}x^3$ \sai{Chia lũy thừa: cộng hay trừ số mũ?}}{${{b}}x^2+{{a*c}}x^2$ \sai{Chia cả hạng tử thứ hai cho ${{a}}x$.}}
+\choice{\True ${{b}}x^2+{{c}}x$}{${{b}}x^3+{{c}}x^2$ \sai{Chưa chia biến. $x^3:x=x^2$, trừ số mũ.}}{${{b}}x^4+{{c}}x^3$ \sai{Chia lũy thừa thì trừ số mũ, không cộng.}}{${{b}}x^2$ \sai{Còn hạng tử thứ hai. Chia từng hạng tử rồi cộng lại.}}
+\goiy{Chia từng hạng tử cho ${{a}}x$ rồi cộng lại.}
 \loigiai{${{a*b}}x^3:{{a}}x={{b}}x^2$; ${{a*c}}x^2:{{a}}x={{c}}x$. Kết quả ${{b}}x^2+{{c}}x$.}
 \end{ex}
 
 \begin{exfb}
+\vuasuc
 %@ a = chon(2, 3, 4, 5)
 %@ b = ngaunhien(2, 6)
 %@ c = ngaunhien(2, 6)
-Tính $({{a*b}}x^4-{{a*c}}x^3+{{a}}x^2):({{a}}x^2)$. Hệ số của $x$ trong kết quả là bao nhiêu?
+Tính $({{a*b}}x^4-{{a*c}}x^3+{{a}}x^2):{{a}}x^2$. Hệ số của $x$ trong kết quả là bao nhiêu?
 \shortans{{{-c}}}
-\saithuong{{{c}}}{Hạng tử thứ hai mang dấu gì?}
-\saithuong{{{-a*c}}}{Chia cả hệ số cho ${{a}}$ nữa.}
+\saithuong{{{c}}}{Hạng tử thứ hai mang dấu gì? Hạng tử giữ dấu của nó.}
+\saithuong{{{-a*c}}}{Hệ số $-{{a*c}}$ cũng phải chia cho ${{a}}$.}
+\goiy{Chia hạng tử $-{{a*c}}x^3$ cho ${{a}}x^2$, giữ dấu trừ.}
 \loigiai{Kết quả là ${{b}}x^2-{{c}}x+1$. Hệ số của $x$ là ${{-c}}$.}
 \end{exfb}
 
@@ -122,7 +273,8 @@ Tính $({{a*b}}x^4-{{a*c}}x^3+{{a}}x^2):({{a}}x^2)$. Hệ số của $x$ trong k
 %@ b = ngaunhien(2, 5)
 %@ c = ngaunhien(2, 5)
 Tính $({{a*b}}x^3y^2-{{a*c}}x^2y^3):(-{{a}}x^2y^2)$.
-\choice{\True $-{{b}}x+{{c}}y$}{${{b}}x-{{c}}y$ \sai{Chia cho đơn thức âm thì dấu thế nào?}}{$-{{b}}x-{{c}}y$ \sai{Âm chia âm được gì?}}{$-{{b}}x^2+{{c}}y^2$ \sai{$x^3:x^2$ bằng gì?}}
+\choice{\True $-{{b}}x+{{c}}y$}{${{b}}x-{{c}}y$ \sai{Chia cho đơn thức âm thì mỗi thương đổi dấu.}}{$-{{b}}x-{{c}}y$ \sai{$-{{a*c}}x^2y^3:(-{{a}}x^2y^2)$, âm chia âm được số dương.}}{$-{{b}}x^2+{{c}}y^2$ \sai{$x^3:x^2=x$, trừ số mũ.}}
+\goiy{Chia từng hạng tử cho $-{{a}}x^2y^2$, để ý dấu.}
 \loigiai{${{a*b}}x^3y^2:(-{{a}}x^2y^2)=-{{b}}x$; $-{{a*c}}x^2y^3:(-{{a}}x^2y^2)={{c}}y$. Kết quả $-{{b}}x+{{c}}y$.}
 \end{ex}
 
@@ -130,6 +282,7 @@ Tính $({{a*b}}x^3y^2-{{a*c}}x^2y^3):(-{{a}}x^2y^2)$.
 %@ a = ngaunhien(2, 6)
 Cho $A={{2*a}}x^3y-{{a}}x^2y^2$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $A$ chia hết cho ${{a}}x^2y$}{$A$ chia hết cho $x^3y$}{\True $A:{{a}}x^2y=2x-y$}{$A:x^2y={{2*a}}x-y$}
+\goiy{Xét từng hạng tử của $A$. Chia thì chia cả hệ số.}
 \loigiai{Hạng tử $-{{a}}x^2y^2$ có $x$ mũ $2<3$ nên $A$ không chia hết cho $x^3y$. $A:x^2y={{2*a}}x-{{a}}y$.}
 \end{extf}
 
@@ -137,37 +290,109 @@ Cho $A={{2*a}}x^3y-{{a}}x^2y^2$. Mỗi khẳng định sau đúng hay sai?
 %@ a = ngaunhien(2, 9)
 %@ m = ngaunhien(3, 5)
 Đa thức $x^{{{m}}}y^2-{{a}}x^2y^3+xy^4$ chia hết cho đơn thức nào?
-\choice{\True $xy^2$}{$x^2y$ \sai{Hạng tử $xy^4$ có chia hết cho $x^2y$ không?}}{$xy^3$ \sai{Hạng tử $x^{{{m}}}y^2$ có chia hết cho $xy^3$ không?}}{$x^2y^2$ \sai{Xét từng hạng tử: số mũ của $x$ nhỏ nhất là bao nhiêu?}}
+\choice{\True $xy^2$}{$x^2y$ \sai{Hạng tử $xy^4$ có $x$ mũ $1$, nhỏ hơn $2$. Mọi hạng tử phải chia hết.}}{$xy^3$ \sai{Hạng tử $x^{{{m}}}y^2$ có $y$ mũ $2$, nhỏ hơn $3$. Mọi hạng tử phải chia hết.}}{$x^2y^2$ \sai{Hạng tử $xy^4$ có $x$ mũ $1$, nhỏ hơn $2$. Mọi hạng tử phải chia hết.}}
+\goiy{Xét từng hạng tử: số mũ nhỏ nhất của $x$, của $y$ là bao nhiêu?}
 \loigiai{Mọi hạng tử đều có $x$ mũ ít nhất $1$ và $y$ mũ ít nhất $2$, nên đa thức chia hết cho $xy^2$. Hạng tử $xy^4$ không chia hết cho $x^2y$, $x^2y^2$; hạng tử $x^{{{m}}}y^2$ không chia hết cho $xy^3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 9)
+Tấm thảm hình chữ nhật có diện tích $({{a*b}}x^2+{{a*c}}x)$ m$^2$, chiều rộng ${{a}}x$ m. Chiều dài là $({{b}}x+k)$ m. Tìm $k$.
+\shortans{{{c}}}
+\saithuong{{{a*c}}}{Hệ số ${{a*c}}$ cũng phải chia cho ${{a}}$.}
+\goiy{Chiều dài bằng diện tích chia cho chiều rộng. Chia từng hạng tử.}
+\loigiai{Chiều dài là $({{a*b}}x^2+{{a*c}}x):{{a}}x={{b}}x+{{c}}$ (m), nên $k={{c}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4, 5)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 6)
+%@ m = ngaunhien(5, 8)
+%@ n = ngaunhien(2, 3)
+Thương của phép chia $({{a*b}}x^{{{m}}}-{{a*c}}x^{{{n}}}):{{a}}x^{{{n}}}$ có dạng ${{b}}x^k-{{c}}$. Tìm $k$.
+\shortans{{{m-n}}}
+\saithuong{{{m+n}}}{Chia lũy thừa thì trừ số mũ, không cộng.}
+\goiy{Chia hạng tử ${{a*b}}x^{{{m}}}$ cho ${{a}}x^{{{n}}}$, trừ số mũ.}
+\loigiai{${{a*b}}x^{{{m}}}:{{a}}x^{{{n}}}={{b}}x^{{{m-n}}}$; ${{a*c}}x^{{{n}}}:{{a}}x^{{{n}}}={{c}}$. Thương là ${{b}}x^{{{m-n}}}-{{c}}$, nên $k={{m-n}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 3, 4, 5)
+Minh tính $({{2*a}}x^3-{{a}}x^2+{{a}}x):{{a}}x=2x^2-x$. Minh sai ở đâu?
+\choice{\True Thiếu hạng tử $1$ ở cuối}{Phải là $2x^2+x$ \sai{$-{{a}}x^2:{{a}}x=-x$, dấu trừ giữ nguyên. Chỗ này Minh đúng.}}{Phải là $2x^3-x^2$ \sai{$x^3:x=x^2$, trừ số mũ. Chỗ này Minh đúng.}}{Minh làm đúng \sai{Còn hạng tử ${{a}}x:{{a}}x=1$. Chia từng hạng tử, không bỏ hạng tử nào.}}
+\goiy{Chia lần lượt từng hạng tử cho ${{a}}x$, đếm xem có mấy kết quả.}
+\loigiai{${{2*a}}x^3:{{a}}x=2x^2$; $-{{a}}x^2:{{a}}x=-x$; ${{a}}x:{{a}}x=1$. Kết quả đúng là $2x^2-x+1$, Minh thiếu hạng tử $1$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Rút gọn biểu thức có phép chia}
-\muctieu{Chia đa thức cho đơn thức rồi thu gọn biểu thức.}
+\muctieu{Chia đa thức cho đơn thức trước, rồi thu gọn.}
+\cannho{k8-b2:2}{Thu gọn đa thức}
+\cannho{k8-b3:2}{Trừ hai đa thức}
 \yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=(4x^2−2x):2x + 1 = 2x - 1 + 1; dong2=(4x^2−2x):2x + 1 = 2x; mui1=gộp hạng tử đồng dạng}}
-\trangthai{to=1p2:cam,1p3:cam,2p1:luc}
-\luuy{Chia từng hạng tử, rồi thu gọn.}
+\cherry{Biểu thức này vừa chia vừa trừ.}
 \begin{thu}{Rút gọn $(x^3+x^2):x^2-x$.}
-\dung{$1$}{$x+1-x=1$.}
-\sai{$2x+1$}{Trừ $x$ hay cộng $x$?}
-\sai{$0$}{$x^2:x^2$ bằng bao nhiêu?}
+\dung{$1$}{Chia trước được $x+1$. Rồi $x+1-x=1$.}
+\sai{$2x+1$}{$x+1-x$, trừ $x$ chứ không cộng $x$.}
+\sai{$0$}{$x^2:x^2=1$, không phải $0$.}
 \end{thu}
-\begin{thu}{Thảm rộng $2x$ m, diện tích $4x^2+6x$ m$^2$. Dài hơn rộng mấy mét?}
-\dung{$3$ m}{Dài $(4x^2+6x):2x=2x+3$; $2x+3-2x=3$.}
-\sai{$2x+3$ m}{Đó là chiều dài, còn trừ chiều rộng!}
-\sai{$3x$ m}{$6x:2x$ bằng mấy?}
+\cherry{Chia trước, thu gọn sau. Đó là cách rút gọn.}
+\quytac{Rút gọn biểu thức có phép chia}{Để rút gọn biểu thức có phép chia đa thức cho đơn thức, ta làm phép chia trước (chia từng hạng tử), rồi thu gọn đa thức nhận được.}
+\cherry{Bốn bạn bàn về biểu thức này. Soi kĩ nhé!}
+% Trò Ai nói sai? (02/12/2026, thay câu thử "Rút gọn (6x^2 − 3x) : 3x + 1"): thứ tự chia trước cộng sau, hạng tử 3x : 3x = 1.
+\hinhrieng{\hinhmau{noi-sai}{de=(6x^2-3x):3x+1; ban=An: Làm phép chia trước; ban=Bình: Chia xong được $2x-1$; ban=!Chi: Cộng $3x+1$ trước; ban=Dũng: Kết quả là $2x$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Chia trước, rồi $2x-1+1=2x$.}{Chia trước, cộng sau.}
+\nhac{Chi}{Phép chia làm trước phép cộng!}
+\nhac{An}{Chia, nhân làm trước; cộng, trừ làm sau.}
+\nhac{Bình}{$6x^2:3x=2x$; $3x:3x=1$, nên được $2x-1$.}
+\nhac{Dũng}{Chia xong được $2x-1$, cộng $1$ được $2x$.}
+\cherry{Trừ cả một ngoặc thì sao? Xem tớ làm nhé!}
+\vidu{Rút gọn $(6x^2y-4xy):2xy-(3x-5)$.}{Chia trước, rồi bỏ ngoặc (dấu trừ trước ngoặc đổi dấu mọi hạng tử trong ngoặc). \\ $(6x^2y-4xy):2xy-(3x-5)$ \\ $=3x-2-(3x-5)$ \\ $=3x-2-3x+5=3$}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Rút gọn $(8x^3-4x^2):4x^2-(2x+1)$.}
+\dung{$-2$}{Chia được $2x-1$. Rồi $2x-1-2x-1=-2$.}
+\sai[k8-b3:2]{$0$}{Dấu trừ trước ngoặc đổi dấu mọi hạng tử, $-(2x+1)=-2x-1$.}
+\sai{$4x-2$}{Dấu trừ trước ngoặc đổi dấu cả $2x$, nên $2x-2x=0$.}
 \end{thu}
+\cherry{Quay lại hộp lúc đầu! Hộp mới cùng đáy, thể tích $6x^2y+3x^2$.}
+\hinhrieng{\hinhmau{hop-cn}{dai=3x; rong=x; cao=?}}
+\begin{thu}{Hộp cũ cao $2y$. Hộp mới cao hơn bao nhiêu?}
+\dung{$1$}{Đáy $3x\cdot x=3x^2$. Cao mới $(6x^2y+3x^2):3x^2=2y+1$, hơn $2y+1-2y=1$.}
+\sai{$2y+1$}{Đó là chiều cao hộp mới. Còn trừ $2y$!}
+\sai{$3x^2$}{$3x^2$ cũng phải chia cho đáy $3x^2$.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (02/12/2026, thử thách cuối bài): nối chia đơn thức (trạm 1), chia đa thức (trạm 2), rút gọn rồi thay số (trạm 3).
+\hinhrieng{\hinhmau{ket-sat}{cau=$8x^3y:2xy=ax^2$, tìm $a$|4|6, 16; cau=$(ax^2+2x):2x=bx+1$, tìm $b$|2|4, 3; cau=Tính $(bx^2-x):x$ tại $x=-1$|-3|3, -2}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$8:2=4$; $x^3y:xy=x^2$.}
+\nhac{2}{$4x^2:2x=2x$; $2x:2x=1$.}
+\nhac{3}{$(2x^2-x):x=2x-1$, rồi thay $x=-1$.}
 
 \begin{ex}
 \vuasuc
 %@ a = chon(2, 3, 4, 5)
 %@ b = ngaunhien(2, 9)
 Rút gọn $({{a}}x^2+{{a*b}}x):{{a}}x-x$.
-\choice{\True ${{b}}$}{$2x+{{b}}$ \sai{Trừ $x$ hay cộng $x$?}}{${{b}}x$ \sai{${{a*b}}x:{{a}}x$ còn biến $x$ không?}}{${{a*b}}$ \sai{Chia cả hệ số cho ${{a}}$ nữa.}}
+\choice{\True ${{b}}$}{$2x+{{b}}$ \sai{$x+{{b}}-x$, trừ $x$ chứ không cộng. Chia trước rồi thu gọn.}}{${{b}}x$ \sai{${{a*b}}x:{{a}}x$ thì $x:x=1$, không còn $x$.}}{${{a*b}}$ \sai{Hệ số ${{a*b}}$ cũng phải chia cho ${{a}}$.}}
+\goiy{Chia trước, rồi thu gọn.}
 \loigiai{$({{a}}x^2+{{a*b}}x):{{a}}x=x+{{b}}$. Trừ $x$ còn ${{b}}$.}
 \end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = chon(2, 3, 4, 5)
+%@ b = ngaunhien(2, 9)
+Rút gọn $A=({{a*b}}x^3-{{a}}x^2):{{a}}x^2+1$ được $A=kx$. Tìm $k$.
+\shortans{{{b}}}
+\saithuong{{{a*b}}}{Hệ số ${{a*b}}$ cũng phải chia cho ${{a}}$.}
+\goiy{Chia từng hạng tử cho ${{a}}x^2$, rồi cộng $1$.}
+\loigiai{$({{a*b}}x^3-{{a}}x^2):{{a}}x^2={{b}}x-1$, nên $A={{b}}x-1+1={{b}}x$ và $k={{b}}$.}
+\end{exfb}
 
 \begin{exfb}
 %@ a = chon(6, 9, 12)
@@ -177,15 +402,19 @@ Rút gọn $({{a}}x^2+{{a*b}}x):{{a}}x-x$.
 %@ dieukien: a != b
 Tính giá trị của biểu thức $A=({{a}}x^3y^2-{{b}}x^2y^3):(3x^2y^2)$ tại $x={{x0}}$ và $y={{y0}}$.
 \shortans{{{(a/3)*x0-(b/3)*y0}}}
-\saithuong{{{(a/3)*x0+(b/3)*y0}}}{Hạng tử thứ hai mang dấu gì?}
+\saithuong{{{(a/3)*x0+(b/3)*y0}}}{Hạng tử thứ hai mang dấu gì? Hạng tử giữ dấu của nó.}
+\goiy{Rút gọn $A$ trước (chia từng hạng tử), rồi mới thay số.}
 \loigiai{$A={{a/3}}x-{{b/3}}y$. Thay số ta được ${{a/3}}\cdot{{~x0}}-{{b/3}}\cdot{{~y0}}={{(a/3)*x0-(b/3)*y0}}$.}
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(2, 6)
-Rút gọn $({{2*a}}x^2y-{{a}}xy):{{a}}xy-2x$.
-\choice{\True $-1$}{$4x-1$ \sai{Trừ $2x$ hay cộng $2x$?}}{$0$ \sai{${{a}}xy:{{a}}xy$ bằng bao nhiêu?}}{$-4x-1$ \sai{$2x-2x$ bằng bao nhiêu?}}
-\loigiai{$({{2*a}}x^2y-{{a}}xy):{{a}}xy=2x-1$. Trừ $2x$ còn $-1$.}
+%@ a = chon(2, 3, 4)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 6)
+Rút gọn $({{a*b}}x^2-{{a*c}}x):{{a}}x-({{b}}x+1)$.
+\choice{\True $-{{c+1}}$}{${{1-c}}$ \sai{Dấu trừ trước ngoặc đổi dấu mọi hạng tử trong ngoặc, cả số $1$.}}{${{2*b}}x-{{c+1}}$ \sai{Dấu trừ trước ngoặc đổi dấu cả hạng tử chứa $x$ trong ngoặc.}}{$-{{a*c+1}}$ \sai{Hệ số ${{a*c}}$ cũng phải chia cho ${{a}}$.}}
+\goiy{Chia trước, rồi bỏ ngoặc (đổi dấu mọi hạng tử trong ngoặc), rồi thu gọn.}
+\loigiai{$({{a*b}}x^2-{{a*c}}x):{{a}}x={{b}}x-{{c}}$. Rồi ${{b}}x-{{c}}-{{b}}x-1=-{{c+1}}$.}
 \end{ex}
 
 \begin{extf}
@@ -193,17 +422,38 @@ Rút gọn $({{2*a}}x^2y-{{a}}xy):{{a}}xy-2x$.
 %@ x0 = ngaunhien(2, 9)
 Cho $B=({{a}}x^3-{{2*a}}x^2):{{a}}x^2+2$ (với $x\ne 0$). Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $B=x$}{$B=x+4$}{\True Tại $x={{x0}}$ thì $B={{x0}}$}{$B$ có bậc $2$}
+\goiy{Chia trước được $x-2$, rồi cộng $2$.}
 \loigiai{$({{a}}x^3-{{2*a}}x^2):{{a}}x^2=x-2$, nên $B=x-2+2=x$, có bậc $1$.}
 \end{extf}
 
 \begin{exfb}
-%@ a = chon(4, 6, 8)
-%@ b = chon(6, 10, 14)
-%@ x0 = chon(-4, -3, 3, 4)
-%@ dieukien: a != b
-Tìm $x$, biết $({{a}}x^3-{{b}}x^2):(2x^2)+{{b/2}}={{(a/2)*x0}}$ (với $x\ne 0$).
-\shortans{{{x0}}}
-\saithuong{{{(a/2)*x0}}}{Còn phải chia cho hệ số của $x$ nữa.}
-\loigiai{Vế trái bằng ${{a/2}}x-{{b/2}}+{{b/2}}={{a/2}}x$. Từ ${{a/2}}x={{(a/2)*x0}}$ suy ra $x={{x0}}$.}
+%@ a = chon(2, 3, 4)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 9)
+Hình hộp chữ nhật có thể tích ${{a*b}}x^2y+{{a*c}}x^2$, đáy dài ${{a}}x$, rộng $x$. Chiều cao của hộp hơn ${{b}}y$ bao nhiêu?
+\shortans{{{c}}}
+\saithuong{{{a*c}}}{Hạng tử ${{a*c}}x^2$ chia cho đáy ${{a}}x^2$ thì hệ số cũng chia.}
+\goiy{Chiều cao bằng thể tích chia cho diện tích đáy. Rồi trừ ${{b}}y$.}
+\loigiai{Đáy có diện tích ${{a}}x\cdot x={{a}}x^2$. Chiều cao là $({{a*b}}x^2y+{{a*c}}x^2):{{a}}x^2={{b}}y+{{c}}$, hơn ${{b}}y$ là ${{c}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 3)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 9)
+Rút gọn $Q=({{a*b}}x^2y-{{a*c}}xy):(-{{a}}xy)+{{b}}x$. $Q$ bằng bao nhiêu?
+\shortans{{{c}}}
+\saithuong{{{-c}}}{$-{{a*c}}xy:(-{{a}}xy)$, âm chia âm được số dương.}
+\saithuong{{{a*c}}}{Hệ số ${{a*c}}$ cũng phải chia cho ${{a}}$.}
+\goiy{Chia từng hạng tử cho $-{{a}}xy$ (để ý dấu), rồi cộng ${{b}}x$.}
+\loigiai{$({{a*b}}x^2y-{{a*c}}xy):(-{{a}}xy)=-{{b}}x+{{c}}$, nên $Q=-{{b}}x+{{c}}+{{b}}x={{c}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 3, 4, 5)
+Với $x\ne 0$, biểu thức nào bằng $2x$?
+\choice{\True $({{2*a}}x^2-{{a}}x):{{a}}x+1$}{$({{2*a}}x^2+{{a}}x):{{a}}x+1$ \sai{Biểu thức này bằng $2x+1+1=2x+2$. Chia trước rồi thu gọn.}}{$({{2*a}}x^2-{{a}}x):{{a}}x-1$ \sai{Biểu thức này bằng $2x-1-1=2x-2$. Chia trước rồi thu gọn.}}{${{2*a}}x^2:{{a}}x-2x$ \sai{Biểu thức này bằng $2x-2x=0$. Chia trước rồi thu gọn.}}
+\goiy{Rút gọn từng biểu thức. Chia trước rồi thu gọn.}
+\loigiai{$({{2*a}}x^2-{{a}}x):{{a}}x+1=2x-1+1=2x$.}
+\end{ex}
 \end{tram}
