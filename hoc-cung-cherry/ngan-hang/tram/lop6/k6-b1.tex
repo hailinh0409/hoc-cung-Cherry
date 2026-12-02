@@ -1,0 +1,494 @@
+% =====================================================================
+% Toán 6 · Bài 1 (KNTT): Tập hợp. Soạn theo bài mẫu k8-b1 (02/12/2026), kế thừa bài chuẩn cũ docs/ban-do-tram/k6-b1-tram.tex
+% (hình tap-hop thầy duyệt 30/11: giỏ quả đỏ, liệt kê chữ số, chọn số, hai vòng ℕ, ℕ*).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Bài đầu lớp 6: chỉ dùng kiến thức tiểu học.
+% Thứ tự ý: trạm 1 tập hợp, phần tử, ∈ ∉ (đọc được dạng A={…}); trạm 2 quy tắc liệt kê; trạm 3 tính chất đặc trưng,
+% viết "x là số tự nhiên" (chưa có ℕ), dạy dấu ≤ (tiểu học chưa học); trạm 4 ℕ, ℕ*, viết gọn {x∈ℕ | …}.
+% Mở bài: giỏ A chỉ đựng quả đỏ ("viết giỏ A thế nào?"), khép vòng cuối trạm 4 (viết giỏ A bằng tính chất).
+% Trò Góc đố: trạm 1 Ai nói sai? (∈, ∉); trạm 2 Lật thẻ (số ↔ số phần tử của tập chữ số); trạm 3 Ai nói sai? (2<x≤5);
+% trạm 4 Lật thẻ (điều kiện ↔ số giá trị x), Két sắt cuối bài nối trạm 2, 3, 4.
+% Lưu ý cú pháp: tham số hình mẫu tách bằng dấu ";" nên trong trò không viết tập hợp liệt kê {1;3;…}; tập hợp nêu ở \cherry.
+% Mỗi trạm 8 câu lấy sao (1–2 \vuasuc, ≥ 2 câu điền số có tham số, đáp số đổi theo tham số). Không có \cannho (bài đầu lớp 6).
+% Mã bài: k6-b1 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp}
+
+\begin{lythuyet}
+\dinhnghia{Tập hợp, phần tử}{Một nhóm các đối tượng xác định là một tập hợp. Mỗi đối tượng trong nhóm là một phần tử của tập hợp đó. \\ Tập hợp thường được đặt tên bằng chữ cái in hoa $A$, $B$, $C$, …}
+\dinhnghia{Kí hiệu $\in$, $\notin$}{$a\in A$ đọc là "$a$ thuộc $A$", nghĩa là $a$ là phần tử của $A$. \\ $b\notin A$ đọc là "$b$ không thuộc $A$", nghĩa là $b$ không là phần tử của $A$.}
+\quytac{Liệt kê các phần tử}{Viết các phần tử của tập hợp trong dấu ngoặc $\{\ \}$, ngăn cách nhau bởi dấu "$;$". Mỗi phần tử chỉ viết một lần. \\ Ví dụ $H=\{2;0;6\}$.}
+\luuy{Thứ tự liệt kê các phần tử là tùy ý. \\ $\{1;3;5\}$ và $\{5;1;3\}$ là cùng một tập hợp.}
+\quytac{Nêu tính chất đặc trưng}{Ta có thể viết tập hợp bằng cách chỉ ra tính chất đặc trưng cho các phần tử của nó, chẳng hạn \[B=\{x\mid x \text{ là số tự nhiên},\ 1<x<5\}\]}
+\luuy{$x\le 5$ đọc là "$x$ nhỏ hơn hoặc bằng $5$", nghĩa là $x<5$ hoặc $x=5$. \\ $x\ge 2$ đọc là "$x$ lớn hơn hoặc bằng $2$", nghĩa là $x>2$ hoặc $x=2$.}
+\dinhnghia{Tập hợp $\mathbb{N}$}{Tập hợp các số tự nhiên được kí hiệu là $\mathbb{N}$. \[\mathbb{N}=\{0;1;2;3;\ldots\}\]}
+\dinhnghia{Tập hợp $\mathbb{N}^*$}{Tập hợp các số tự nhiên khác $0$ được kí hiệu là $\mathbb{N}^*$. \[\mathbb{N}^*=\{1;2;3;\ldots\}\]}
+\luuy{$\{x\mid x \text{ là số tự nhiên},\ x<4\}$ viết gọn là $\{x\in\mathbb{N}\mid x<4\}$.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra phần tử của tập hợp}
+\muctieu{Biết một thứ có hay không có trong một nhóm, rồi ghi lại bằng kí hiệu.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp. Nhận biết được tập hợp các số tự nhiên.}
+\cherry{Chào \ten! Giỏ $A$ chỉ đựng quả màu đỏ.}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=xep; the=tao,chuoi,dau,nho,cherry,cam; dung=tao,dau,cherry}}
+\lamhinh{Thả quả đỏ vào giỏ A!}{Chuẩn! Giỏ A có 3 quả.}{Quả màu đỏ thôi nhé!}
+\nhac{chuoi}{Chuối màu vàng mà!}
+\nhac{nho}{Nho màu tím mà!}
+\nhac{cam}{Cam màu cam mà!}
+\cherry{Các quả trong giỏ $A$ tạo thành một tập hợp.}
+\dinhnghia{Tập hợp, phần tử}{Một nhóm các đối tượng xác định là một tập hợp. Mỗi đối tượng trong nhóm là một phần tử của tập hợp đó. \\ Tập hợp thường được đặt tên bằng chữ cái in hoa $A$, $B$, $C$, …}
+\cherry{Giỏ $A$ viết là $A=\{$\bt{tao}$;$ \bt{dau}$;$ \bt{cherry}$\}$.}
+\begin{thu}{Quả nào là phần tử của tập hợp $A$?}
+\dung{\bt{dau}}{Dâu màu đỏ, nằm trong giỏ $A$.}
+\sai{\bt{chuoi}}{Chuối không có trong giỏ $A$. Phần tử của $A$ là các quả trong giỏ.}
+\sai{\bt{nho}}{Nho không có trong giỏ $A$. Phần tử của $A$ là các quả trong giỏ.}
+\end{thu}
+\cherry{"Là phần tử của" có kí hiệu riêng đấy!}
+\dinhnghia{Kí hiệu $\in$, $\notin$}{$a\in A$ đọc là "$a$ thuộc $A$", nghĩa là $a$ là phần tử của $A$. \\ $b\notin A$ đọc là "$b$ không thuộc $A$", nghĩa là $b$ không là phần tử của $A$.}
+\cherry{Soi giỏ $A$ rồi chọn nhé!}
+\begin{thu}{Cách viết nào đúng?}
+\dung{\bt{dau} $\in A$}{Dâu có trong giỏ $A$ nên dâu thuộc $A$.}
+\sai{\bt{nho} $\in A$}{Nho không có trong giỏ $A$. Kí hiệu $\in$ chỉ dùng cho phần tử của $A$.}
+\sai{\bt{tao} $\notin A$}{Táo có trong giỏ $A$. Kí hiệu $\notin$ là "không thuộc".}
+\end{thu}
+\cherry{Tập hợp số cũng thế. Cho $B=\{1;3;5;7\}$.}
+% Trò Ai nói sai? (thay câu thử "điền ∈, ∉ với tập số"): tập B nêu ở \cherry vì tham số hình không chứa được dấu ";".
+\hinhrieng{\hinhmau{noi-sai}{de=B; ban=An: $3\in B$; ban=!Bình: $4\in B$; ban=Chi: $6\notin B$; ban=!Dũng: $7\notin B$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $3$ và $7$ thuộc $B$, còn $4$ và $6$ thì không.}{Tìm từng số trong ngoặc nhọn của $B$.}
+\nhac{An}{Số $3$ có trong $B$ nên $3\in B$ là đúng.}
+\nhac{Bình}{Tìm số $4$ trong $B$ xem có không!}
+\nhac{Chi}{Số $6$ không có trong $B$ nên $6\notin B$ là đúng.}
+\nhac{Dũng}{Số $7$ có trong $B$ đấy!}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 4)
+%@ b = a + ngaunhien(2, 3)
+%@ c = b + ngaunhien(2, 3)
+Cho $M=\{{{a}};\,{{b}};\,{{c}}\}$. Cách viết nào đúng?
+\choice{\True ${{b}}\in M$}{${{c+1}}\in M$ \sai{Số ${{c+1}}$ có trong ngoặc nhọn không?}}{${{a}}\notin M$ \sai{$\notin$ là không thuộc. Số ${{a}}$ có trong $M$ không?}}{${{c}}\notin M$ \sai{$\notin$ là không thuộc. Số ${{c}}$ có trong $M$ không?}}
+\goiy{Tìm từng số trong ngoặc nhọn. Có thì dùng $\in$, không có thì dùng $\notin$.}
+\loigiai{$M$ gồm ${{a}};\,{{b}};\,{{c}}$ nên ${{b}}\in M$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(1, 5)
+Cho $M=\{{{a}};\,{{a+2}};\,{{a+4}}\}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True ${{a}}\in M$}{${{a+1}}\in M$}{\True ${{a+4}}\in M$}{${{a+3}}\in M$}
+\goiy{Chỉ những số viết trong ngoặc nhọn mới thuộc $M$.}
+\loigiai{$M$ chỉ có ${{a}}$, ${{a+2}}$ và ${{a+4}}$.}
+\end{extf}
+
+\begin{ex}
+Gọi $H$ là tập hợp các số chẵn nhỏ hơn $10$. Cách viết nào đúng?
+\choice{$12\in H$ \sai{$12$ chẵn, nhưng có nhỏ hơn $10$ không?}}{\True $6\in H$}{$7\in H$ \sai{$7$ là số chẵn hay lẻ?}}{$10\in H$ \sai{Nhỏ hơn $10$ thì có lấy số $10$ không?}}
+\goiy{Phần tử của $H$ phải vừa là số chẵn, vừa nhỏ hơn $10$.}
+\loigiai{Các số chẵn nhỏ hơn $10$ là $0;\,2;\,4;\,6;\,8$, do đó $6\in H$.}
+\end{ex}
+
+\begin{ex}
+Kí hiệu $\notin$ được đọc là
+\choice{thuộc \sai{Để ý nét gạch chéo trên kí hiệu.}}{\True không thuộc}{là tập hợp \sai{Kí hiệu này nối một phần tử với một tập hợp.}}{bằng \sai{Kí hiệu này nối một phần tử với một tập hợp.}}
+\goiy{So $\in$ với $\notin$. Nét gạch chéo có nghĩa là "không".}
+\loigiai{$\in$ đọc là "thuộc", $\notin$ đọc là "không thuộc".}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 5)
+%@ b = a + ngaunhien(2, 4)
+%@ c = b + ngaunhien(2, 4)
+%@ d = c + ngaunhien(2, 4)
+Cho $A=\{{{c}};\,{{a}};\,{{d}};\,{{b}}\}$. Biết $x\in A$ và $x>{{c}}$. Tìm $x$.
+\shortans{{{d}}}
+\saithuong{{{c}}}{Số ${{c}}$ có lớn hơn chính nó không?}
+\saithuong{{{c+1}}}{$x$ phải là phần tử của $A$. Số ${{c+1}}$ có trong $A$ không?}
+\goiy{Xét từng phần tử của $A$, tìm số lớn hơn ${{c}}$.}
+\loigiai{Trong các phần tử ${{c}};\,{{a}};\,{{d}};\,{{b}}$ của $A$, chỉ có ${{d}}>{{c}}$. Vậy $x={{d}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 8)
+Gọi $L$ là tập hợp các số lẻ nhỏ hơn ${{2*n}}$. Tập hợp $L$ có bao nhiêu phần tử?
+\shortans{{{n}}}
+\saithuong{{{2*n}}}{Chỉ đếm các số lẻ thôi nhé.}
+\saithuong{{{n-1}}}{Đếm từ số lẻ nhỏ nhất là $1$, đừng bỏ sót.}
+\goiy{Viết ra các số lẻ $1;\,3;\,5;\,\ldots$ cho đến khi gặp ${{2*n}}$ rồi đếm.}
+\loigiai{$L$ gồm các số $1;\,3;\,5;\,\ldots;\,{{2*n-1}}$, tức là ${{n}}$ phần tử.}
+\end{exfb}
+
+\begin{ex}
+Gọi $B$ là tập hợp các chữ cái của từ "HOA". Chữ cái nào \textbf{không} thuộc $B$?
+\choice{\True $N$}{$H$ \sai{Chữ $H$ có trong từ "HOA" không?}}{$O$ \sai{Chữ $O$ có trong từ "HOA" không?}}{$A$ \sai{Chữ $A$ có trong từ "HOA" không?}}
+\goiy{Đánh vần từ "HOA", xem chữ nào không có mặt.}
+\loigiai{$B$ gồm các chữ $H$, $O$, $A$. Chữ $N$ không có trong từ "HOA" nên $N\notin B$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(1, 4)
+%@ b = a + ngaunhien(1, 3)
+%@ c = b + ngaunhien(1, 3)
+%@ d = c + ngaunhien(1, 3)
+Cho $A=\{{{a}};\,{{b}};\,{{c}}\}$ và $B=\{{{b}};\,{{c}};\,{{d}}\}$. Số nào thuộc $A$ nhưng không thuộc $B$?
+\choice{\True ${{a}}$}{${{b}}$ \sai{Số ${{b}}$ có trong cả $A$ và $B$.}}{${{c}}$ \sai{Số ${{c}}$ có trong cả $A$ và $B$.}}{${{d}}$ \sai{Số ${{d}}$ có trong $A$ không?}}
+\goiy{Tìm số có trong $A$, rồi xem số đó có trong $B$ không.}
+\loigiai{Phần tử của $A$ là ${{a}};\,{{b}};\,{{c}}$. Trong đó ${{b}}$, ${{c}}$ cũng thuộc $B$, chỉ có ${{a}}\notin B$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết tập hợp bằng cách liệt kê}
+\muctieu{Liệt kê đủ, không lặp các phần tử trong dấu ngoặc nhọn.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp. Nhận biết được tập hợp các số tự nhiên.}
+\cherry{Năm nay là năm $2\,026$. Ghi các chữ số của nó nhé!}
+\hinhrieng{\hinhmau{tap-hop}{ten=H; thao=liet-ke; the=2,0,2,6}}
+\lamhinh{Chạm từng chữ số của $2\,026$!}{Chuẩn! Chữ số $2$ chỉ ghi một lần.}{Chạm lần lượt từ trái sang phải.}
+\cherry{Ghi ra từng phần tử như vậy gọi là liệt kê.}
+\quytac{Liệt kê các phần tử}{Viết các phần tử của tập hợp trong dấu ngoặc $\{\ \}$, ngăn cách nhau bởi dấu "$;$". Mỗi phần tử chỉ viết một lần. \\ Ví dụ $H=\{2;0;6\}$.}
+\cherry{Giờ thử với chữ cái nhé, \ten!}
+\begin{thu}{Tập hợp các chữ cái của từ "CA CAO" là}
+\dung{$\{C;A;O\}$}{Chữ $C$, $A$ lặp lại nhưng mỗi chữ chỉ viết một lần.}
+\sai{$\{C;A;C;A;O\}$}{Chữ $C$, $A$ bị viết hai lần. Mỗi phần tử chỉ viết một lần.}
+\sai{$\{C;O\}$}{Còn thiếu chữ $A$. Liệt kê đủ các phần tử nhé.}
+\sai{$(C;A;O)$}{Tập hợp viết trong ngoặc nhọn $\{\ \}$.}
+\end{thu}
+\cherry{Hai tập hợp này khác nhau chỗ nào?}
+\begin{thu}{So sánh $\{1;3;5\}$ và $\{5;1;3\}$.}
+\dung{Chỉ khác thứ tự viết}{Cả hai đều có đúng các phần tử $1$, $3$, $5$.}
+\sai{Khác các phần tử}{Tìm từng số $1$, $3$, $5$ trong tập thứ hai xem!}
+\sai{Khác số phần tử}{Đếm lại, mỗi tập có mấy phần tử?}
+\end{thu}
+\cherry{Vậy thứ tự viết không quan trọng.}
+\luuy{Thứ tự liệt kê các phần tử là tùy ý. \\ $\{1;3;5\}$ và $\{5;1;3\}$ là cùng một tập hợp.}
+\cherry{Mỗi số đi cặp với số phần tử của tập chữ số của nó.}
+% Trò Lật thẻ (thay câu thử "tập hợp các chữ số của một số"): số ↔ số phần tử của tập chữ số; bẫy đếm cả chữ số lặp (1213 ↔ 4).
+\hinhrieng{\hinhmau{lat-the}{cap=5005|2; cap=1213|3; cap=8888|1; cap=1234|4}}
+\lamhinh{Lật một số và số phần tử tập chữ số của nó!}{Chuẩn! Chữ số lặp lại chỉ tính một lần.}{Liệt kê các chữ số, mỗi chữ số một lần, rồi đếm.}
+\nhac{5005}{Tập chữ số của $5\,005$ là $\{5;0\}$. Đếm xem!}
+\nhac{1213}{Chữ số $1$ lặp lại, chỉ tính một lần!}
+\nhac{8888}{Chỉ có một chữ số $8$, viết một lần thôi!}
+\nhac{1234}{Bốn chữ số khác nhau, không có chữ số nào lặp lại.}
+\nhac{2}{Số nào có đúng hai chữ số khác nhau?}
+\nhac{3}{Số nào có đúng ba chữ số khác nhau?}
+\nhac{1}{Số nào chỉ có một chữ số lặp đi lặp lại?}
+\nhac{4}{Số nào có bốn chữ số khác nhau?}
+
+\begin{ex}
+\vuasuc
+Tập hợp các chữ cái trong cụm từ "NHA TRANG" là
+\choice{$\{N;\,H;\,A;\,T;\,R;\,A;\,N;\,G\}$ \sai{Có chữ cái nào bị viết hai lần không?}}{\True $\{N;\,H;\,A;\,T;\,R;\,G\}$}{$\{N;\,H;\,A;\,T;\,R\}$ \sai{Đọc lại đến hết chữ "TRANG".}}{$\{N;\,A;\,T;\,R;\,G\}$ \sai{Đọc lại chữ "NHA".}}
+\goiy{Đọc lần lượt từng chữ cái, chữ nào đã ghi thì bỏ qua.}
+\loigiai{Các chữ cái N, H, A, T, R, G; chữ N và A lặp lại chỉ viết một lần.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(1, 3)
+%@ b = a + ngaunhien(1, 3)
+%@ c = b + ngaunhien(1, 3)
+Cách viết tập hợp nào sau đây đúng?
+\choice{$A=({{a}};\,{{b}};\,{{c}})$ \sai{Tập hợp dùng ngoặc tròn hay ngoặc nhọn?}}{$A=[{{a}};\,{{b}};\,{{c}}]$ \sai{Tập hợp dùng ngoặc vuông hay ngoặc nhọn?}}{\True $A=\{{{a}};\,{{b}};\,{{c}}\}$}{$A={{a}};\,{{b}};\,{{c}}$ \sai{Còn thiếu dấu ngoặc bao quanh.}}
+\goiy{Nhìn dấu ngoặc bao quanh các phần tử.}
+\loigiai{Các phần tử viết trong hai dấu ngoặc nhọn $\{\,\}$, ngăn cách bởi dấu "$;$".}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(1, 4)
+%@ b = a + ngaunhien(2, 4)
+%@ c = b + ngaunhien(2, 4)
+Cho $U=\{{{a}};\,{{b}};\,{{c}}\}$. Các tập hợp sau có bằng $U$ không?
+\choiceTF{\True $\{{{c}};\,{{b}};\,{{a}}\}$}{$\{{{a}};\,{{b}}\}$}{\True $\{{{b}};\,{{a}};\,{{c}}\}$}{$\{{{a}};\,{{b}};\,{{c}};\,{{c+1}}\}$}
+\goiy{Hai cách viết là cùng một tập hợp khi có đúng các phần tử như nhau, thứ tự không quan trọng.}
+\loigiai{Hai tập hợp bằng nhau khi có cùng các phần tử, dù thứ tự liệt kê khác nhau.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(3, 15)
+Tập hợp $E$ các số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$ được viết bằng cách liệt kê là
+\choice{\True $E=\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$}{$E=\{{{a}};\,{{a+1}};\,{{a+2}};\,{{a+3}}\}$ \sai{Lớn hơn ${{a}}$ thì có lấy số ${{a}}$ không?}}{$E=\{{{a+1}};\,{{a+2}};\,{{a+3}};\,{{a+4}}\}$ \sai{Nhỏ hơn ${{a+4}}$ thì có lấy số ${{a+4}}$ không?}}{$E=\{{{a}};\,{{a+4}}\}$ \sai{Đó là hai số ở hai đầu. Cần các số nằm giữa chúng.}}
+\goiy{Đếm dần từ ${{a}}$ lên ${{a+4}}$, chỉ lấy các số nằm giữa.}
+\loigiai{Các số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$ là ${{a+1}};\,{{a+2}};\,{{a+3}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: a != b && b != c && a != c
+Bạn An viết tập hợp $A=\{{{a}};\,{{b}};\,{{a}};\,{{c}}\}$ nhưng viết chưa đúng. Sửa lại cho đúng rồi tính tổng các phần tử của $A$.
+\shortans{{{a+b+c}}}
+\saithuong{{{2*a+b+c}}}{Số ${{a}}$ bị viết hai lần. Mỗi phần tử chỉ tính một lần!}
+\goiy{Bỏ phần tử bị viết lặp, rồi cộng các phần tử còn lại.}
+\loigiai{Viết đúng là $A=\{{{a}};\,{{b}};\,{{c}}\}$. Tổng các phần tử là ${{a}}+{{b}}+{{c}}={{a+b+c}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(3, 8)
+Tập hợp $K$ gồm các số có hai chữ số, chữ số hàng chục là ${{a}}$ và chữ số hàng đơn vị nhỏ hơn ${{b}}$. Tập hợp $K$ có bao nhiêu phần tử?
+\shortans{{{b}}}
+\saithuong{{{b-1}}}{Chữ số hàng đơn vị có thể là $0$ đấy.}
+\saithuong{{{b+1}}}{Nhỏ hơn ${{b}}$ thì có lấy chữ số ${{b}}$ không?}
+\goiy{Liệt kê các số ${{a}}0$, ${{a}}1$, … rồi đếm.}
+\loigiai{$K=\{{{a}}0;\,{{a}}1;\,\ldots;\,{{a}}{{b-1}}\}$. Chữ số hàng đơn vị là $0;\,1;\,\ldots;\,{{b-1}}$ nên $K$ có ${{b}}$ phần tử.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ dieukien: a != b
+Gọi $T$ là tập hợp các chữ số của số ${{a}}{{b}}{{a}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{$T=\{{{a}};\,{{b}};\,{{a}}\}$}{\True $T=\{{{b}};\,{{a}}\}$}{\True ${{b}}\in T$}{$T$ có $3$ phần tử}
+\goiy{Số ${{a}}{{b}}{{a}}$ có những chữ số khác nhau nào? Mỗi chữ số chỉ viết một lần.}
+\loigiai{Chữ số ${{a}}$ xuất hiện hai lần nhưng chỉ viết một lần, nên $T=\{{{a}};\,{{b}}\}$ có $2$ phần tử. Thứ tự viết tùy ý nên $T=\{{{b}};\,{{a}}\}$ cũng đúng.}
+\end{extf}
+
+\begin{ex}
+Hộp bút của Mai có $2$ bút chì, $1$ thước kẻ và $3$ cục tẩy. Gọi $D$ là tập hợp các loại đồ dùng trong hộp. $D$ có bao nhiêu phần tử?
+\choice{\True $3$}{$6$ \sai{Mỗi loại đồ dùng là một phần tử, chỉ tính một lần.}}{$2$ \sai{Kể đủ các loại có trong hộp xem.}}
+\goiy{Liệt kê các loại đồ dùng, mỗi loại viết một lần.}
+\loigiai{$D=\{\text{bút chì};\ \text{thước kẻ};\ \text{cục tẩy}\}$ có $3$ phần tử.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết tập hợp bằng tính chất đặc trưng}
+\muctieu{Viết tập hợp bằng cách nêu điểm chung của các phần tử, và chuyển sang cách liệt kê.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp. Nhận biết được tập hợp các số tự nhiên.}
+\cherry{Số tự nhiên nào lớn hơn $1$ và nhỏ hơn $5$?}
+\hinhrieng{\hinhmau{tap-hop}{ten=B; thao=chon-so; the=0,1,2,3,4,5,6; dung=2,3,4}}
+\lamhinh{Chạm số lớn hơn $1$, nhỏ hơn $5$!}{Chuẩn! $B=\{2;3;4\}$.}{Lớn hơn $1$ và nhỏ hơn $5$ nhé!}
+\nhac{1}{$1$ không lớn hơn $1$!}
+\nhac{5}{$5$ không nhỏ hơn $5$!}
+\nhac{0}{$0$ nhỏ quá!}
+\nhac{6}{$6$ lớn quá!}
+\cherry{Không cần liệt kê, chỉ cần nêu điểm chung.}
+\quytac{Nêu tính chất đặc trưng}{Ta có thể viết tập hợp bằng cách chỉ ra tính chất đặc trưng cho các phần tử của nó, chẳng hạn \[B=\{x\mid x \text{ là số tự nhiên},\ 1<x<5\}\]}
+\cherry{Dấu $\mid$ đọc là "sao cho".}
+\begin{thu}{Số nào thuộc $B=\{x\mid x \text{ là số tự nhiên},\ 1<x<5\}$?}
+\dung{$3$}{$3$ là số tự nhiên và $1<3<5$.}
+\sai{$1$}{$x$ phải lớn hơn $1$. Số $1$ không lớn hơn $1$.}
+\sai{$5$}{$x$ phải nhỏ hơn $5$. Số $5$ không nhỏ hơn $5$.}
+\sai{$\dfrac{5}{2}$}{$x$ phải là số tự nhiên.}
+\end{thu}
+\cherry{Có một dấu mới, $\le$, \ten nhé!}
+\luuy{$x\le 5$ đọc là "$x$ nhỏ hơn hoặc bằng $5$", nghĩa là $x<5$ hoặc $x=5$. \\ $x\ge 2$ đọc là "$x$ lớn hơn hoặc bằng $2$", nghĩa là $x>2$ hoặc $x=2$.}
+\cherry{Thử ngay với dấu $\le$ nhé!}
+\hinhrieng{\hinhmau{tap-hop}{ten=C; thao=chon-so; the=1,2,3,4,5,6,7; dung=3,4,5}}
+\lamhinh{Chạm số $x$ mà $3\le x<6$!}{Chuẩn! Lấy cả $3$, bỏ $6$.}{$\le$ thì lấy cả số đó.}
+\nhac{6}{$x<6$ nên bỏ $6$!}
+\nhac{2}{$2$ nhỏ hơn $3$ rồi!}
+\nhac{7}{$7$ lớn quá!}
+\cherry{Bốn bạn bàn về số tự nhiên $x$ mà $2<x\le 5$.}
+% Trò Ai nói sai? (thay câu thử "{x | 2<x≤5} có số 2, số 5 không?"): đầu mút có lấy hay không.
+\hinhrieng{\hinhmau{noi-sai}{de=2<x\le 5; ban=An: $x$ có thể bằng $5$; ban=!Bình: $x$ có thể bằng $2$; ban=Chi: $x$ nhỏ nhất là $3$; ban=!Dũng: Có $4$ số $x$ như vậy}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $x$ là $3$, $4$ hoặc $5$.}{Liệt kê các số $x$ ra trước đã.}
+\nhac{An}{$x\le 5$ thì lấy cả $5$.}
+\nhac{Bình}{$2<x$ nghĩa là $x$ lớn hơn $2$. Có lấy $2$ không?}
+\nhac{Chi}{$x$ lớn hơn $2$, số tự nhiên nhỏ nhất như vậy là $3$.}
+\nhac{Dũng}{Liệt kê ra $3;4;5$ rồi đếm lại!}
+\cherry{Giờ làm ngược lại, từ liệt kê sang tính chất!}
+\begin{thu}{$\{4;5;6\}=\{x\mid x \text{ là số tự nhiên},\ \ldots\}$. Chỗ trống là}
+\dung{$3<x<7$}{Bỏ hai đầu $3$ và $7$, còn $4;5;6$. Cũng viết được $4\le x\le 6$.}
+\sai{$4<x<6$}{Dấu $<$ bỏ hai đầu $4$ và $6$, chỉ còn $5$.}
+\sai{$4<x<7$}{$4<x$ thì bỏ mất số $4$.}
+\sai{$3<x<6$}{$x<6$ thì bỏ mất số $6$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 15)
+Viết tập hợp $A=\{x\mid x \text{ là số tự nhiên},\ {{a}}<x<{{a+4}}\}$ bằng cách liệt kê.
+\choice{\True $A=\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$}{$A=\{{{a}};\,{{a+1}};\,{{a+2}};\,{{a+3}}\}$ \sai{Dấu $<$ có lấy đầu mút ${{a}}$ không?}}{$A=\{{{a+1}};\,{{a+2}};\,{{a+3}};\,{{a+4}}\}$ \sai{Dấu $<$ có lấy đầu mút ${{a+4}}$ không?}}{$A=\{{{a}};\,{{a+1}};\,{{a+2}};\,{{a+3}};\,{{a+4}}\}$ \sai{Xem lại cả hai đầu mút.}}
+\goiy{Dấu $<$ ở cả hai bên thì không lấy hai số ở hai đầu.}
+\loigiai{Các số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$ là ${{a+1}};\,{{a+2}};\,{{a+3}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 8)
+Cho $F=\{x\mid x \text{ là số tự nhiên},\ {{a}}<x\le {{a+3}}\}$. Mỗi ý sau đúng hay sai?
+\choiceTF{${{a}}\in F$}{\True ${{a+1}}\in F$}{\True ${{a+3}}\in F$}{${{a+4}}\in F$}
+\goiy{Dấu $<$ không lấy đầu mút, dấu $\le$ lấy đầu mút.}
+\loigiai{Đầu mút ${{a}}$ không lấy ($<$), đầu mút ${{a+3}}$ được lấy ($\le$). Vậy $F=\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = a + ngaunhien(4, 8)
+Tập hợp $C=\{x\mid x \text{ là số tự nhiên},\ {{a}}<x<{{b}}\}$ có bao nhiêu phần tử?
+\shortans{{{b-a-1}}}
+\saithuong{{{b-a+1}}}{Dấu $<$ ở cả hai bên. Có lấy hai đầu mút không?}
+\saithuong{{{b-a}}}{Xem lại cả hai đầu mút nhé.}
+\goiy{Liệt kê các số nằm giữa ${{a}}$ và ${{b}}$, không lấy hai đầu, rồi đếm.}
+\loigiai{$C=\{{{a+1}};\,\ldots;\,{{b-1}}\}$ có ${{b}}-{{a}}-1={{b-a-1}}$ phần tử.}
+\end{exfb}
+
+\begin{ex}
+Tập hợp $P=\{1;\,3;\,5;\,7;\,9\}$ được viết bằng cách nêu tính chất đặc trưng là
+\choice{\True $P=\{x\mid x \text{ là số lẻ},\ x<10\}$}{$P=\{x\mid x \text{ là số lẻ},\ x<9\}$ \sai{Với $x<9$, số $9$ có thuộc tập không?}}{$P=\{x\mid x \text{ là số tự nhiên},\ x<10\}$ \sai{Tập này có thêm số chẵn không?}}{$P=\{x\mid x \text{ là số lẻ},\ 1<x<10\}$ \sai{Với $1<x$, số $1$ có thuộc tập không?}}
+\goiy{Các phần tử của $P$ có điểm chung gì? Thử từng phương án với cả số $1$ và số $9$.}
+\loigiai{$1;\,3;\,5;\,7;\,9$ là tất cả các số lẻ nhỏ hơn $10$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 10)
+%@ b = a + ngaunhien(3, 8)
+Tìm phần tử nhỏ nhất của tập hợp $G=\{x\mid x \text{ là số tự nhiên},\ {{a}}<x\le {{b}}\}$.
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{$x$ phải lớn hơn ${{a}}$. Số ${{a}}$ có lớn hơn chính nó không?}
+\saithuong{{{b}}}{Đó là phần tử lớn nhất. Cần phần tử nhỏ nhất.}
+\goiy{Liệt kê vài phần tử đầu tiên của $G$, nhìn dấu ở đầu ${{a}}$.}
+\loigiai{Dấu $<$ không lấy ${{a}}$, nên $G=\{{{a+1}};\,\ldots;\,{{b}}\}$. Phần tử nhỏ nhất là ${{a+1}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 15)
+Tập hợp $\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$ viết bằng cách nêu tính chất đặc trưng là
+\choice{\True $\{x\mid x \text{ là số tự nhiên},\ {{a}}<x<{{a+4}}\}$}{$\{x\mid x \text{ là số tự nhiên},\ {{a+1}}<x<{{a+3}}\}$ \sai{Dấu $<$ bỏ cả ${{a+1}}$ và ${{a+3}}$, chỉ còn một số.}}{$\{x\mid x \text{ là số tự nhiên},\ {{a}}<x<{{a+3}}\}$ \sai{$x<{{a+3}}$ thì bỏ mất số ${{a+3}}$.}}{$\{x\mid x \text{ là số tự nhiên},\ {{a+1}}<x<{{a+4}}\}$ \sai{${{a+1}}<x$ thì bỏ mất số ${{a+1}}$.}}
+\goiy{Dấu $<$ không lấy đầu mút. Đầu mút phải nằm ngay ngoài các phần tử.}
+\loigiai{Các số ${{a+1}};\,{{a+2}};\,{{a+3}}$ là các số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$.}
+\end{ex}
+
+\begin{ex}
+Trên một dãy phố, các nhà có số nhà $x$ là số chẵn và $3<x<11$ được sơn lại. Tập hợp số nhà được sơn lại là
+\choice{\True $\{4;\,6;\,8;\,10\}$}{$\{4;\,6;\,8\}$ \sai{$10<11$ nên số $10$ cũng được lấy.}}{$\{4;\,5;\,6;\,7;\,8;\,9;\,10\}$ \sai{Chỉ lấy các số chẵn thôi.}}{$\{2;\,4;\,6;\,8;\,10\}$ \sai{$x$ phải lớn hơn $3$.}}
+\goiy{Liệt kê các số nằm giữa $3$ và $11$, rồi giữ lại số chẵn.}
+\loigiai{Các số chẵn lớn hơn $3$ và nhỏ hơn $11$ là $4;\,6;\,8;\,10$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 12)
+Tính tổng các phần tử của tập hợp $S=\{x\mid x \text{ là số tự nhiên},\ {{a}}<x\le {{a+3}}\}$.
+\shortans{{{3*a+6}}}
+\saithuong{{{3*a+3}}}{Xem lại hai đầu. Dấu $<$ không lấy ${{a}}$, dấu $\le$ lấy ${{a+3}}$.}
+\saithuong{{{4*a+6}}}{Dấu $<$ ở đầu ${{a}}$ thì có lấy số ${{a}}$ không?}
+\goiy{Liệt kê các phần tử của $S$ trước, rồi cộng lại.}
+\loigiai{$S=\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$. Tổng các phần tử là ${{a+1}}+{{a+2}}+{{a+3}}={{3*a+6}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tập hợp ℕ và ℕ*}
+\muctieu{Nhận ra tập hợp các số tự nhiên và tập hợp các số tự nhiên khác $0$.}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp. Nhận biết được tập hợp các số tự nhiên.}
+\cherry{$0$, $1$, $2$, $3$, … là các số tự nhiên.}
+\hinhrieng{\hinhmau{tap-hop}{ten=T; thao=xep; the=0|5|2,5|12|1/2; dung=0|5|12}}
+\lamhinh{Thả các số tự nhiên vào vòng!}{Chuẩn! $0$ cũng là số tự nhiên.}{Số tự nhiên là $0$, $1$, $2$, $3$, …}
+\nhac{0}{$0$ cũng là số tự nhiên!}
+\nhac{2,5}{$2{,}5$ là số thập phân, không phải số tự nhiên.}
+\nhac{1/2}{$\dfrac{1}{2}$ là phân số, không phải số tự nhiên.}
+\cherry{Tập hợp các số tự nhiên có kí hiệu riêng.}
+\dinhnghia{Tập hợp $\mathbb{N}$}{Tập hợp các số tự nhiên được kí hiệu là $\mathbb{N}$. \[\mathbb{N}=\{0;1;2;3;\ldots\}\]}
+\cherry{Bỏ số $0$ đi thì còn gì?}
+\begin{thu}{Bỏ số $0$ khỏi $\mathbb{N}$, còn lại tập hợp nào?}
+\dung{$\{1;2;3;\ldots\}$}{Các số tự nhiên khác $0$.}
+\sai{$\{0;1;2;3;\ldots\}$}{Đó vẫn là $\mathbb{N}$, còn số $0$.}
+\sai{$\{2;3;4;\ldots\}$}{Chỉ bỏ số $0$, vẫn giữ số $1$.}
+\end{thu}
+\cherry{Tập hợp ấy cũng có kí hiệu riêng.}
+\dinhnghia{Tập hợp $\mathbb{N}^*$}{Tập hợp các số tự nhiên khác $0$ được kí hiệu là $\mathbb{N}^*$. \[\mathbb{N}^*=\{1;2;3;\ldots\}\]}
+\cherry{Mỗi số thuộc vòng nào?}
+\hinhrieng{\hinhmau{tap-hop}{thao=hai-vung; vong=ℕ,ℕ*; the=0,1,7,15; trong=1,7,15}}
+\lamhinh{Thả mỗi số vào đúng vòng!}{Chuẩn! $0$ chỉ thuộc $\mathbb{N}$.}{Số khác $0$ vào vòng trong nhé!}
+\nhac{0}{$\mathbb{N}^*$ không có số $0$!}
+\cherry{Có $\mathbb{N}$ rồi, viết tính chất gọn hơn!}
+\luuy{$\{x\mid x \text{ là số tự nhiên},\ x<4\}$ viết gọn là $\{x\in\mathbb{N}\mid x<4\}$.}
+\cherry{Để ý dấu sao nhé!}
+\begin{thu}{$\{x\in\mathbb{N}^*\mid x<4\}$ là tập hợp nào?}
+\dung{$\{1;2;3\}$}{$\mathbb{N}^*$ bỏ số $0$, còn $x<4$ thì bỏ số $4$.}
+\sai{$\{0;1;2;3\}$}{$\mathbb{N}^*$ không có số $0$.}
+\sai{$\{1;2;3;4\}$}{$x<4$ thì không lấy số $4$.}
+\end{thu}
+\cherry{Mỗi điều kiện có mấy số $x$? Lật tìm cặp nhé!}
+% Trò Lật thẻ (thay câu thử "{x ∈ ℕ | x ≤ 3} có mấy phần tử?"): bẫy quên số 0 (ℕ ↔ ℕ*) và đầu mút ≤.
+\hinhrieng{\hinhmau{lat-the}{cap=x\in ℕ, x<3|3; cap=x\in ℕ^*, x<3|2; cap=x\in ℕ, x\le 3|4}}
+\lamhinh{Lật điều kiện và số các số $x$ thỏa mãn!}{Chuẩn! Nhớ số $0$ và dấu $\le$.}{Liệt kê các số $x$ rồi đếm.}
+\nhac{x\in ℕ, x<3}{$x$ là $0$, $1$, $2$. Nhớ số $0$!}
+\nhac{x\in ℕ^*, x<3}{$\mathbb{N}^*$ không có số $0$, nên $x$ là $1$, $2$.}
+\nhac{x\in ℕ, x\le 3}{$x$ là $0$, $1$, $2$, $3$. Dấu $\le$ lấy cả $3$.}
+\nhac{3}{Điều kiện nào cho đúng ba số $x$?}
+\nhac{2}{Điều kiện nào không có số $0$?}
+\nhac{4}{Điều kiện nào lấy cả số $3$?}
+\cherry{Nhớ giỏ quả đỏ $A$ lúc đầu không?}
+\begin{thu}{Viết giỏ $A$ bằng cách nêu tính chất đặc trưng.}
+\dung{$A=\{x\mid x \text{ là quả màu đỏ}\}$}{Đúng! Cũng viết được $A=\{$\bt{tao}$;$ \bt{dau}$;$ \bt{cherry}$\}$.}
+\sai{$A=\{x\mid x \text{ là quả}\}$}{Chuối, nho cũng là quả. Tính chất phải chỉ đúng các quả trong giỏ $A$.}
+\sai{$A=\{x\mid x \text{ là táo}\}$}{Dâu và cherry cũng thuộc $A$ mà!}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài), mỗi trạm một câu: liệt kê (trạm 2) → ∈ (trạm 1) → đầu mút ≤ (trạm 3) → ℕ* (trạm 4).
+% Số 2020 không có trong chat. Đáp số: a=2, b=0, c=3, d=2.
+\hinhrieng{\hinhmau{ket-sat}{cau=Tập $H$ chữ số của $2\,020$ có $a$ phần tử|2|3, 4; cau=Biết $b\in H$ và $b\ne a$, tìm $b$|0|1, 2; cau=Có $c$ số $x\in ℕ$ mà $b<x\le 3$, tìm $c$|3|2, 4; cau=Có $d$ số $x\in ℕ^*$ mà $x<c$, tìm $d$|2|1, 3}}
+\lamhinh{Tìm $a$, $b$, $c$, $d$ để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Tập chữ số của $2\,020$ là $\{2;0\}$. Mỗi chữ số tính một lần.}
+\nhac{2}{$H=\{2;0\}$. Phần tử nào của $H$ khác $a$?}
+\nhac{3}{$x$ lớn hơn $b$ và nhỏ hơn hoặc bằng $3$. Có lấy số $b$ không?}
+\nhac{4}{$\mathbb{N}^*$ không có số $0$, và $x<c$ thì bỏ số $c$.}
+
+\begin{ex}
+\vuasuc
+Số nào thuộc $\mathbb{N}$ nhưng không thuộc $\mathbb{N}^*$?
+\choice{\True $0$}{$1$ \sai{$1$ khác $0$, vậy có thuộc $\mathbb{N}^*$ không?}}{$5$ \sai{$5$ khác $0$, vậy có thuộc $\mathbb{N}^*$ không?}}{$10$ \sai{$10$ khác $0$, vậy có thuộc $\mathbb{N}^*$ không?}}
+\goiy{$\mathbb{N}^*$ là $\mathbb{N}$ bỏ đi một số. Số nào?}
+\loigiai{$\mathbb{N}^*$ là $\mathbb{N}$ bỏ đi số $0$. Chỉ có $0$ thuộc $\mathbb{N}$ mà không thuộc $\mathbb{N}^*$.}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(2, 20)
+Cách viết nào đúng?
+\choice{\True $0\in\mathbb{N}$}{$0\in\mathbb{N}^*$ \sai{$\mathbb{N}^*$ có số $0$ không?}}{${{k}}\notin\mathbb{N}^*$ \sai{${{k}}$ có phải số tự nhiên khác $0$ không?}}{$\dfrac{1}{2}\in\mathbb{N}$ \sai{$\dfrac{1}{2}$ có phải số tự nhiên không?}}
+\goiy{$\mathbb{N}=\{0;1;2;\ldots\}$, còn $\mathbb{N}^*=\{1;2;3;\ldots\}$.}
+\loigiai{$\mathbb{N}=\{0;1;2;\ldots\}$ có số $0$; $\mathbb{N}^*$ thì không.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(4, 12)
+Tập hợp $\{x\in\mathbb{N}\mid x<{{n}}\}$ có bao nhiêu phần tử?
+\shortans{{{n}}}
+\saithuong{{{n-1}}}{$\mathbb{N}$ có số $0$ đấy, đừng quên!}
+\saithuong{{{n+1}}}{$x<{{n}}$ thì có lấy số ${{n}}$ không?}
+\goiy{Liệt kê từ số $0$ đến số ngay trước ${{n}}$, rồi đếm.}
+\loigiai{Các phần tử là $0;\,1;\,\ldots;\,{{n-1}}$, gồm ${{n}}$ số.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(5, 15)
+Một tòa nhà đánh số các tầng là $x$ với $x\in\mathbb{N}$ và $x\le {{n}}$ (tầng trệt là tầng $0$). Tòa nhà có bao nhiêu tầng?
+\shortans{{{n+1}}}
+\saithuong{{{n}}}{Đừng quên tầng $0$ (tầng trệt)!}
+\saithuong{{{n-1}}}{Dấu $\le$ lấy cả tầng ${{n}}$, và còn tầng $0$ nữa.}
+\goiy{Liệt kê các tầng $0;\,1;\,2;\,\ldots;\,{{n}}$ rồi đếm.}
+\loigiai{Các tầng là $0;\,1;\,\ldots;\,{{n}}$. Từ $1$ đến ${{n}}$ có ${{n}}$ tầng, thêm tầng $0$ là ${{n+1}}$ tầng.}
+\end{exfb}
+
+\begin{extf}
+Mỗi ý sau đúng hay sai?
+\choiceTF{$0\in\mathbb{N}^*$}{\True $\{x\in\mathbb{N}\mid x<3\}=\{0;\,1;\,2\}$}{$\{x\in\mathbb{N}^*\mid x<3\}=\{0;\,1;\,2\}$}{\True $100\in\mathbb{N}$}
+\goiy{$\mathbb{N}$ có số $0$, $\mathbb{N}^*$ thì không.}
+\loigiai{$\mathbb{N}^*$ không có $0$, nên $\{x\in\mathbb{N}^*\mid x<3\}=\{1;\,2\}$.}
+\end{extf}
+
+\begin{ex}
+%@ n = ngaunhien(5, 12)
+Tập hợp $\{x\in\mathbb{N}\mid x<{{n}}\}$ viết bằng cách liệt kê là
+\choice{\True $\{0;\,1;\,2;\,\ldots;\,{{n-1}}\}$}{$\{1;\,2;\,3;\,\ldots;\,{{n-1}}\}$ \sai{$\mathbb{N}$ có số $0$ không?}}{$\{0;\,1;\,2;\,\ldots;\,{{n}}\}$ \sai{$x<{{n}}$ thì có lấy số ${{n}}$ không?}}{$\{1;\,2;\,3;\,\ldots;\,{{n}}\}$ \sai{Xem lại số $0$ và số ${{n}}$.}}
+\goiy{$\mathbb{N}$ bắt đầu từ số $0$. Dấu $<$ không lấy số ${{n}}$.}
+\loigiai{Các số tự nhiên nhỏ hơn ${{n}}$ là $0;\,1;\,\ldots;\,{{n-1}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ n = ngaunhien(4, 15)
+Tập hợp $\{x\mid x \text{ là số tự nhiên},\ x<{{n}}\}$ viết gọn là
+\choice{\True $\{x\in\mathbb{N}\mid x<{{n}}\}$}{$\{x\in\mathbb{N}^*\mid x<{{n}}\}$ \sai{$\mathbb{N}^*$ bỏ mất số $0$. Số $0$ có phải số tự nhiên không?}}{$\{x\in\mathbb{N}\mid x\le {{n}}\}$ \sai{Dấu $\le$ lấy thêm số ${{n}}$.}}{$\{x\in\mathbb{N}\mid x>{{n}}\}$ \sai{Dấu $>$ là lớn hơn, không phải nhỏ hơn.}}
+\goiy{"$x$ là số tự nhiên" viết gọn là $x\in\mathbb{N}$. Giữ nguyên dấu so sánh.}
+\loigiai{"$x$ là số tự nhiên" viết gọn là $x\in\mathbb{N}$, nên tập hợp là $\{x\in\mathbb{N}\mid x<{{n}}\}$.}
+\end{ex}
+
+\begin{ex}
+%@ n = ngaunhien(4, 15)
+Số nào thuộc $\{x\in\mathbb{N}^*\mid x\le {{n}}\}$ nhưng không thuộc $\{x\in\mathbb{N}\mid x<{{n}}\}$?
+\choice{\True ${{n}}$}{$0$ \sai{$\mathbb{N}^*$ có số $0$ không?}}{${{n-1}}$ \sai{${{n-1}}$ thuộc cả hai tập hợp.}}{${{n+1}}$ \sai{Số ${{n+1}}$ có thỏa dấu $\le$ của tập thứ nhất không?}}
+\goiy{Liệt kê hai tập hợp, so từng đầu: số $0$ và số ${{n}}$.}
+\loigiai{Tập thứ nhất là $\{1;\,\ldots;\,{{n}}\}$, tập thứ hai là $\{0;\,\ldots;\,{{n-1}}\}$. Chỉ có ${{n}}$ thuộc tập thứ nhất mà không thuộc tập thứ hai.}
+\end{ex}
+\end{tram}

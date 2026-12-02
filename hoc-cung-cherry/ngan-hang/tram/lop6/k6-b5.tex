@@ -1,94 +1,208 @@
 % =====================================================================
-% Toán 6 · Bài 5 (KNTT): Phép nhân và phép chia số tự nhiên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: tia số \hinhmau{tia-so} ở trạm 2 (nhảy cách đều để chia).
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b5) khi hợp kỹ năng của trạm.
-% Đã sửa câu cũ "số dư thỏa 0<r<b" thành câu về các số dư có thể có khi chia cho 7.
+% Toán 6 · Bài 5 (KNTT): Phép nhân và phép chia số tự nhiên. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng kiến thức tiểu học và Bài 1–4 (chưa lũy thừa, chưa thứ tự thực hiện có nhiều tầng ngoặc).
+% Mở bài: chuyến tham quan, 4 lớp, mỗi lớp 37 bạn, vé 25 nghìn → tiền vé 4·37·25 (trạm 1);
+% khép vòng cuối trạm 4: 148 bạn, xe 45 chỗ, cần ít nhất mấy xe (148 = 45·3 + 13 → 4 xe).
+% Nguyên mẫu: trạm 1 B (tính cách cũ bằng tinh-buoc, ghép cho tròn → thẻ), trạm 2 D (nhảy trên tia số → thẻ chia hết, chia có dư),
+% trạm 3 B (nhẩm ô trống → quy tắc), trạm 4 A (mua vở → thẻ chọn phép tính; luuy "nhiều nhất / ít nhất").
+% Trò Góc đố: trạm 1 tinh-buoc + lat-the (99 = 100 − 1, 101 = 100 + 1, ghép 25·4); trạm 2 noi-sai (dư lớn hơn số chia);
+% trạm 3 phan-loai (khám phá a : x = b) + lat-the (cùng ba số, x là thừa số / số bị chia / số chia);
+% trạm 4 tinh-buoc + noi-sai (tình huống nào giải bằng 48 : 6) + két sắt cuối bài nối 4 trạm.
+% Mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy. Kế thừa câu tốt của bản cũ (5 câu/trạm).
 % Mã bài: k6-b5 · phan: dai-so
 % =====================================================================
 \chude{Phép nhân và phép chia số tự nhiên}
 
 \begin{lythuyet}
-\tinhchat{Tính chất của phép nhân}{Giao hoán $a\cdot b=b\cdot a$. Kết hợp $(a\cdot b)\cdot c=a\cdot(b\cdot c)$. Nhân với số $1$ thì $a\cdot 1=a$. Phân phối đối với phép cộng $a\cdot(b+c)=a\cdot b+a\cdot c$.}
-\quytac{Phép chia hết}{Với $b\ne 0$, nếu $a=b\cdot q$ thì $a$ chia hết cho $b$, $q$ là thương, viết $a:b=q$.}
-\quytac{Phép chia có dư}{Với $b\ne 0$, luôn có duy nhất $q$, $r$ sao cho $a=b\cdot q+r$, $0\le r<b$. Nếu $r=0$ thì ta có phép chia hết; nếu $r\ne 0$ thì ta có phép chia có dư.}
-\luuy{Không có phép chia cho $0$.}
+\tinhchat{Giao hoán, kết hợp}{Với mọi số tự nhiên $a$, $b$, $c$, ta có \\ tính chất giao hoán $a\cdot b=b\cdot a$; \\ tính chất kết hợp $(a\cdot b)\cdot c=a\cdot(b\cdot c)$.}
+\tinhchat{Phân phối}{Phép nhân phân phối đối với phép cộng. Với mọi số tự nhiên $a$, $b$, $c$, ta có \[a\cdot(b+c)=a\cdot b+a\cdot c.\]}
+\luuy{Phép nhân cũng phân phối đối với phép trừ. Với $b\ge c$, ta có \[a\cdot(b-c)=a\cdot b-a\cdot c.\]}
+\dinhnghia{Phép chia hết}{Cho $a,\,b\in\mathbb{N}$, $b\ne 0$. Nếu có số tự nhiên $q$ sao cho $a=b\cdot q$ thì ta có phép chia hết $a:b=q$. \\ $a$ là số bị chia, $b$ là số chia, $q$ là thương.}
+\dinhnghia{Phép chia có dư}{Cho $a,\,b\in\mathbb{N}$, $b\ne 0$. Luôn tìm được đúng một cặp số tự nhiên $q$, $r$ sao cho \[a=b\cdot q+r,\quad 0\le r<b.\] Nếu $r=0$ thì ta có phép chia hết. Nếu $r\ne 0$ thì ta có phép chia có dư, $q$ là thương, $r$ là số dư.}
+\quytac{Tìm số chưa biết}{Thừa số chưa biết bằng tích chia cho thừa số đã biết. \\ $a\cdot x=b$ $(a\ne 0)$ thì $x=b:a$. \\ Số bị chia chưa biết bằng thương nhân với số chia. \\ $x:a=b$ $(a\ne 0)$ thì $x=b\cdot a$. \\ Số chia chưa biết bằng số bị chia chia cho thương. \\ $a:x=b$ $(b\ne 0)$ thì $x=a:b$.}
+\quytac{Chọn phép nhân, chia}{Biết giá trị một phần và số phần bằng nhau, muốn tìm cả tổng thì dùng phép nhân. \\ Biết tổng và số phần bằng nhau, muốn tìm giá trị một phần thì dùng phép chia. \\ Biết tổng và giá trị một phần, muốn tìm số phần thì cũng dùng phép chia.}
+\luuy{Bài toán có phép chia có dư thì xét số dư. \\ Hỏi được nhiều nhất bao nhiêu (hộp đầy, đồ mua được) thì lấy thương. \\ Hỏi cần ít nhất bao nhiêu (để chứa hết) mà số dư khác $0$ thì lấy thương cộng $1$.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhân nhẩm nhờ tính chất}
-\muctieu{Dùng giao hoán, kết hợp, phân phối để nhân nhanh.}
+\muctieu{Đổi chỗ, nhóm, tách các số để nhân nhanh.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
+% Nguyên mẫu B, lối (a): lập phép tính tiền vé (lời đời thường), tính lần lượt bằng tinh-buoc (148·25 mệt),
+% ghép 4·25 cho tròn trăm, cùng kết quả → thẻ giao hoán, kết hợp. Phân phối: tính tiền vé + tiền ăn hai cách, cùng kết quả → thẻ.
 \anh{tinh-huong/k6-b5.webp}{Các bạn xếp hàng lên xe buýt đi tham quan}
-\cherry{Chào \ten! $250$ bạn đi tham quan, xe $45$ chỗ: ít nhất mấy xe?}
-\quytac{Nhân nhẩm}{Phép nhân có tính chất giao hoán, kết hợp: đổi chỗ, nhóm các thừa số cho dễ tính. \[25\cdot 7\cdot 4=(25\cdot 4)\cdot 7=700\] Phép nhân phân phối đối với phép cộng: \[17\cdot 23+17\cdot 77=17\cdot(23+77)=17\cdot 100\]}
-\begin{thu}{$4\cdot 37\cdot 25=?$}
-\dung{$3\,700$}{$4\cdot 25=100$.}
-\sai{$370$}{Với $100\cdot 37$, thêm mấy chữ số $0$?}
+\cherry{Chào \ten! $4$ lớp, mỗi lớp $37$ bạn, đi tham quan.}
+\begin{thu}{Vé $25$ nghìn một bạn. Tiền vé cả $4$ lớp là bao nhiêu nghìn?}
+\dung{$4\times 37\times 25$}{$4$ lớp, mỗi lớp $37$ bạn, mỗi bạn $25$ nghìn.}
+\sai{$4+37+25$}{Mỗi bạn một vé. $37$ bạn là $37$ lần $25$ nghìn, rồi còn $4$ lớp như thế.}
+\sai{$37\times 25$}{Đó là tiền vé của một lớp. Có $4$ lớp mà!}
 \end{thu}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=(4*25)*37}}
-\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $3\,700$.}{Trong ngoặc trước.}
-\nhac{ngoac}{Nhóm $4\cdot 25$ trước nhé!}
+\cherry{Lớp 6 viết $4\times 37$ là $4\cdot 37$. Tính thử nhé!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=4*37*25}}
+\lamhinh{Chạm phép làm trước!}{Bằng $3\,700$ nghìn. Nhẩm $148\cdot 25$ hơi mệt nhỉ?}{Nhân lần lượt từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\cherry{Có cách nhẩm nhanh hơn. Đổi chỗ, ghép hai số cho tròn trước.}
+\begin{thu}{Cặp nào nhân lại được số tròn trăm?}
+\dung{$4\cdot 25$}{$4\cdot 25=100$, rồi $100\cdot 37=3\,700$. Vẫn ra $3\,700$, mà nhẩm nhanh hơn!}
+\sai{$4\cdot 37$}{$4\cdot 37=148$, chưa tròn trăm. Tìm cặp khác!}
+\sai{$37\cdot 25$}{$37\cdot 25=925$, chưa tròn trăm. Tìm cặp khác!}
+\end{thu}
+\cherry{Đổi chỗ, nhóm lại các thừa số thì tích không đổi.}
+\tinhchat{Giao hoán, kết hợp}{Với mọi số tự nhiên $a$, $b$, $c$, ta có \\ tính chất giao hoán $a\cdot b=b\cdot a$; \\ tính chất kết hợp $(a\cdot b)\cdot c=a\cdot(b\cdot c)$.}
+\cherry{Ghép thế nào cho nhanh, \ten?}
+\begin{thu}{$25\cdot 13\cdot 4$ bằng biểu thức nào?}
+\dung{$(25\cdot 4)\cdot 13$}{Đổi chỗ $13$ và $4$, rồi nhóm $25\cdot 4=100$.}
+\sai{$(25+4)\cdot 13$}{Ba số đều nhân với nhau. Đổi chỗ, nhóm lại thì vẫn là phép nhân.}
+\sai{$25\cdot 4+13$}{$13$ cũng là thừa số, phải nhân chứ không cộng.}
+\end{thu}
+\cherry{Lớp 6A có $37$ bạn. Mỗi bạn trả vé $25$ nghìn, ăn trưa $75$ nghìn.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=37*25+37*75}}
+\lamhinh{Tính tổng tiền của lớp!}{Bằng $3\,700$ nghìn. Tính hơi lâu nhỉ?}{Nhân trước, cộng sau.}
+\nhac{nhan}{Nhân trước, cộng sau!}
+\cherry{Gộp lại, mỗi bạn trả $25+75=100$ nghìn.}
+\begin{thu}{Vậy $37$ bạn trả bao nhiêu nghìn?}
+\dung{$37\cdot 100=3\,700$}{Vẫn ra $3\,700$ nghìn, mà nhẩm nhanh hơn nhiều!}
+\sai{$37+100=137$}{$37$ bạn, mỗi bạn $100$ nghìn là $37$ lần $100$ nghìn.}
+\sai{$100$}{Đó là tiền của một bạn. Lớp có $37$ bạn.}
+\end{thu}
+\cherry{Hai cách cùng ra $3\,700$, nên $37\cdot(25+75)=37\cdot 25+37\cdot 75$.}
+\tinhchat{Phân phối}{Phép nhân phân phối đối với phép cộng. Với mọi số tự nhiên $a$, $b$, $c$, ta có \[a\cdot(b+c)=a\cdot b+a\cdot c.\]}
+\cherry{Có phép trừ thì sao?}
+\luuy{Phép nhân cũng phân phối đối với phép trừ. Với $b\ge c$, ta có \[a\cdot(b-c)=a\cdot b-a\cdot c.\]}
+\cherry{$99=100-1$, $101=100+1$. Lật thẻ tìm cặp bằng nhau nhé!}
+% Trò Lật thẻ (thay câu thử "8·99 = ?"): tách 99, 101 cho tròn trăm (phân phối với phép trừ, phép cộng), ghép 25·4 (kết hợp); bẫy dấu 8·100−8 / 8·100+8.
+\hinhrieng{\hinhmau{lat-the}{cap=8\cdot 99|8\cdot 100-8; cap=8\cdot 101|8\cdot 100+8; cap=25\cdot 7\cdot 4|100\cdot 7}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Tách hoặc ghép cho tròn rồi mới nhân.}{Viết $99=100-1$, $101=100+1$, ghép $25\cdot 4$.}
+\nhac{8\cdot 99}{$99=100-1$. Tìm thẻ có dấu trừ!}
+\nhac{8\cdot 101}{$101=100+1$. Tìm thẻ có dấu cộng!}
+\nhac{25\cdot 7\cdot 4}{Ghép $25\cdot 4=100$ trước!}
+\nhac{8\cdot 100-8}{Đây là $8\cdot(100-1)$. Tìm thẻ có $100-1$!}
+\nhac{8\cdot 100+8}{Đây là $8\cdot(100+1)$. Tìm thẻ có $100+1$!}
+\nhac{100\cdot 7}{$100$ là tích của hai số nào?}
 
 \begin{ex}
 \vuasuc
-%@ p = ngaunhien(1, 9)
-%@ q = ngaunhien(1, 9)
-Tính nhanh $25\cdot{{p}}{{q}}\cdot 4$.
-\choice{\True ${{p}}\,{{q}}00$}{${{p}}{{q}}0$ \sai{$25\cdot 4$ bằng bao nhiêu? Đếm lại số chữ số $0$.}}{${{p}}{{q}}\,000$ \sai{$25\cdot 4$ bằng bao nhiêu? Đếm lại số chữ số $0$.}}{${{100+10*p+q}}$ \sai{Nhóm $25\cdot 4$ xong thì nhân hay cộng với ${{p}}{{q}}$?}}
-\loigiai{$25\cdot{{p}}{{q}}\cdot 4=(25\cdot 4)\cdot{{p}}{{q}}=100\cdot{{p}}{{q}}={{p}}\,{{q}}00$.}
+%@ h = ngaunhien(1, 9)
+%@ u = ngaunhien(1, 9)
+%@ n = 10*h + u
+Tính nhanh $25\cdot{{n}}\cdot 4$.
+\choice{\True ${{h}}\,{{u}}00$}{${{n}}0$ \sai{$25\cdot 4$ bằng bao nhiêu? Đếm lại số chữ số $0$.}}{${{n}}\,000$ \sai{$25\cdot 4$ bằng bao nhiêu? Đếm lại số chữ số $0$.}}{${{n+100}}$ \sai{Nhóm $25\cdot 4$ xong thì nhân hay cộng với ${{n}}$?}}
+\goiy{Đổi chỗ để ghép $25$ với $4$ trước.}
+\loigiai{$25\cdot{{n}}\cdot 4=(25\cdot 4)\cdot{{n}}=100\cdot{{n}}={{h}}\,{{u}}00$.}
 \end{ex}
 
 \begin{exfb}
-%@ p = ngaunhien(1, 9)
-%@ q = ngaunhien(1, 9)
+%@ h = ngaunhien(1, 4)
+%@ u = ngaunhien(1, 9)
+%@ a = 10*h + u
 %@ b = ngaunhien(11, 89)
 %@ c = 100 - b
-Tính hợp lí ${{p}}{{q}}\cdot{{b}}+{{p}}{{q}}\cdot{{c}}$.
-\shortans{{{(10*p+q)*100}}}
-\saithuong{{{10*p+q+100}}}{Đặt ${{p}}{{q}}$ ra ngoài ngoặc rồi nhân, không phải cộng.}
-\loigiai{${{p}}{{q}}\cdot({{b}}+{{c}})={{p}}{{q}}\cdot 100={{p}}\,{{q}}00$.}
+%@ dieukien: b != c && a*b + c != 100*a
+Tính hợp lí ${{a}}\cdot{{b}}+{{a}}\cdot{{c}}$.
+\shortans{{{100*a}}}
+\saithuong{{{a+100}}}{Đưa ${{a}}$ ra ngoài thì ${{a}}$ nhân với $({{b}}+{{c}})$, không cộng.}
+\saithuong{{{a*b+c}}}{Số ${{c}}$ cũng được nhân với ${{a}}$ mà!}
+\goiy{Hai tích có chung thừa số ${{a}}$. Dùng tính chất phân phối.}
+\loigiai{${{a}}\cdot{{b}}+{{a}}\cdot{{c}}={{a}}\cdot({{b}}+{{c}})={{a}}\cdot 100={{h}}\,{{u}}00$.}
 \end{exfb}
 
 \begin{ex}
 Đẳng thức nào thể hiện tính chất phân phối của phép nhân đối với phép cộng?
-\choice{$a\cdot b=b\cdot a$ \sai{Đây chỉ là đổi chỗ hai thừa số. Phép cộng đâu?}}{$(a\cdot b)\cdot c=a\cdot(b\cdot c)$ \sai{Đây chỉ là đổi cách nhóm. Phép cộng đâu?}}{\True $a\cdot(b+c)=a\cdot b+a\cdot c$}{$a\cdot 1=a$ \sai{Có phép cộng nào không?}}
-\loigiai{Phân phối: nhân một số với một tổng bằng cách nhân số đó với từng số hạng rồi cộng lại.}
+\choice{$a\cdot b=b\cdot a$ \sai{Đây chỉ là đổi chỗ hai thừa số. Phép cộng đâu?}}{$(a\cdot b)\cdot c=a\cdot(b\cdot c)$ \sai{Đây chỉ là đổi cách nhóm. Phép cộng đâu?}}{\True $a\cdot(b+c)=a\cdot b+a\cdot c$}{$a\cdot(b+c)=a\cdot b+c$ \sai{$a$ phải nhân với cả $b$ và $c$.}}
+\goiy{Tìm đẳng thức có cả phép nhân và phép cộng.}
+\loigiai{Phân phối: nhân một số với một tổng bằng cách nhân số đó với từng số hạng rồi cộng các kết quả.}
 \end{ex}
 
 \begin{ex}
 %@ a = ngaunhien(12, 49)
 %@ b = ngaunhien(2, 9)
-Biểu thức nào bằng ${{a}}\cdot{{10+b}}$?
+Tách ${{10+b}}=10+{{b}}$. Biểu thức nào bằng ${{a}}\cdot{{10+b}}$?
 \choice{\True ${{a}}\cdot 10+{{a}}\cdot{{b}}$}{${{a}}\cdot 10+{{b}}$ \sai{Nhân ${{a}}$ với từng số hạng chưa?}}{${{a}}+10\cdot{{b}}$ \sai{Nhân ${{a}}$ với từng số hạng chưa?}}{${{a}}\cdot 10\cdot{{b}}$ \sai{Tách ${{10+b}}$ thành tổng hay thành tích?}}
+\goiy{Nhân ${{a}}$ với từng số hạng của $10+{{b}}$ rồi cộng.}
 \loigiai{${{a}}\cdot{{10+b}}={{a}}\cdot(10+{{b}})={{a}}\cdot 10+{{a}}\cdot{{b}}$.}
 \end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(12, 49)
+Tính nhanh ${{a}}\cdot 99$.
+\shortans{{{99*a}}}
+\saithuong{{{101*a}}}{$99=100-1$. Nhân ${{a}}$ với $100$ rồi trừ hay cộng ${{a}}$?}
+\saithuong{{{100*a-1}}}{Phải trừ ${{a}}\cdot 1$, không chỉ trừ $1$.}
+\goiy{Viết $99=100-1$ rồi dùng tính chất phân phối đối với phép trừ.}
+\loigiai{${{a}}\cdot 99={{a}}\cdot(100-1)={{a}}\cdot 100-{{a}}={{99*a}}$.}
+\end{exfb}
 
 \begin{extf}
 Bạn Bình tính $25\cdot(4+8)=25\cdot 4+8=108$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{Bình tính đúng}{\True Cách đúng là $25\cdot 4+25\cdot 8$}{\True Kết quả đúng là $300$}{\True $25\cdot(4+8)=25\cdot 12$}
-\loigiai{Phải nhân $25$ với cả $4$ và $8$, được $100+200=300$.}
+\goiy{Theo tính chất phân phối, $25$ phải nhân với cả $4$ và $8$.}
+\loigiai{Phải nhân $25$ với cả $4$ và $8$, được $100+200=300$. Cũng có thể tính $25\cdot 12=300$.}
+\end{extf}
+
+\begin{ex}
+%@ p = ngaunhien(3, 9)
+Cô mua $4$ hộp bút, mỗi hộp $25$ chiếc, mỗi chiếc giá ${{p}}$ nghìn đồng. Cô trả bao nhiêu nghìn đồng?
+\choice{\True ${{100*p}}$}{${{29*p}}$ \sai{Số bút là $4$ hộp nhân với $25$ chiếc, không cộng.}}{${{10*p}}$ \sai{$4\cdot 25$ bằng bao nhiêu? Đếm lại số chữ số $0$.}}{${{100+p}}$ \sai{Mỗi chiếc ${{p}}$ nghìn, nên nhân số bút với giá một chiếc.}}
+\goiy{Tiền là $4\cdot 25\cdot{{p}}$. Ghép $4\cdot 25$ trước.}
+\loigiai{Cô trả $4\cdot 25\cdot{{p}}=100\cdot{{p}}={{100*p}}$ (nghìn đồng).}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(12, 49)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $25\cdot{{a}}\cdot 4={{a}}\cdot 100$}{${{a}}\cdot 11={{a}}\cdot 10+1$}{\True ${{a}}\cdot 9={{a}}\cdot 10-{{a}}$}{${{a}}\cdot(10+2)={{a}}\cdot 10+2$}
+\goiy{Tách $11=10+1$, $9=10-1$; nhân ${{a}}$ với từng số.}
+\loigiai{${{a}}\cdot 11={{a}}\cdot 10+{{a}}$ và ${{a}}\cdot(10+2)={{a}}\cdot 10+{{a}}\cdot 2$. Hai khẳng định còn lại đúng.}
 \end{extf}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Thực hiện phép chia hết và chia có dư}
 \muctieu{Tìm thương và số dư, viết $a=b\cdot q+r$.}
-\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán. Nhận biết được phép chia có dư, định lí về phép chia có dư.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Nhận biết được phép chia có dư, định lí về phép chia có dư.}
+% Nguyên mẫu D, lối (b): nhảy trên tia số 3 vạch một bước, tới 12 thì vừa khít, tới 11 thì thừa 2 vạch → viết 11 = 3·3 + 2 → hai thẻ.
+\cherry{Chia bằng cách nhảy trên tia số nhé!}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=3,6,9,12}}
+\lamhinh{Từ $0$, mỗi bước nhảy $3$ vạch. Chạm các chỗ dừng, tới $12$!}{Chuẩn! $4$ bước vừa khít, $12=3\cdot 4$.}{Mỗi bước đúng $3$ vạch nhé!}
+\nhac{2}{Mỗi bước đúng $3$ vạch, chưa tới $3$!}
+\nhac{4}{Từ $3$ phải nhảy thêm $3$ vạch nữa!}
+\cherry{Giờ thử với $11$ thì sao?}
 \hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=3,6,9}}
-\lamhinh{Chia 11 cho 3, từ 0 nhảy 3 vạch một, không quá 11!}{Chuẩn! 3 bước, còn dư 2.}{Mỗi lần đúng 3 vạch nhé!}
-\nhac{12}{Quá 11 rồi!}
-\nhac{11}{Từ 9 đến 11 chỉ còn 2 vạch!}
-\cherry{$11=3\cdot 3+2$ nên thương $3$, dư $2$.}
-\vidu{Chia $17$ cho $5$.}{$17=5\cdot 3+2$ \\ Thương $3$, dư $2$.}
-\cherry{Bài tham quan có $250=45\cdot 5+25$. Còn $25$ bạn thì sao?}
-\luuy{Chia số tự nhiên $a$ cho số tự nhiên $b\ne 0$ thì luôn có \[a=b\cdot q+r\quad(0\le r<b)\] Nếu $r=0$ thì $a$ chia hết cho $b$. Nếu $r\ne 0$ thì phép chia có dư.}
-\cherry{Dư bằng số chia thì còn nhảy được một bước nữa!}
-\begin{thu}{$23:4$ dư mấy?}
-\dung{$3$}{$23=4\cdot 5+3$.}
-\sai{$5$}{$5$ là thương. Số dư nhỏ hơn $4$!}
-\sai{$1$}{Tính lại $4\cdot 5$ nhé.}
+\lamhinh{Mỗi bước $3$ vạch, không vượt quá $11$!}{Chuẩn! $3$ bước, còn thừa $2$ vạch.}{Mỗi bước đúng $3$ vạch nhé!}
+\nhac{12}{Quá $11$ rồi!}
+\nhac{11}{Từ $9$ đến $11$ chỉ còn $2$ vạch, chưa đủ một bước!}
+\cherry{Viết lại điều vừa thấy nhé!}
+\begin{thu}{Với $11$, cách viết nào đúng?}
+\dung{$11=3\cdot 3+2$}{$3$ bước, mỗi bước $3$ vạch, còn thừa $2$ vạch.}
+\sai{$11=3\cdot 4$}{$3\cdot 4=12$, quá $11$ rồi.}
+\sai{$11=3\cdot 3$}{$3\cdot 3=9$, còn thiếu $2$ vạch.}
+\end{thu}
+\cherry{$12$ chia hết cho $3$. Còn $11$ chia cho $3$ thì dư $2$.}
+\dinhnghia{Phép chia hết}{Cho $a,\,b\in\mathbb{N}$, $b\ne 0$. Nếu có số tự nhiên $q$ sao cho $a=b\cdot q$ thì ta có phép chia hết $a:b=q$. \\ $a$ là số bị chia, $b$ là số chia, $q$ là thương.}
+\cherry{Không chia hết thì còn số dư, nhỏ hơn số chia.}
+\dinhnghia{Phép chia có dư}{Cho $a,\,b\in\mathbb{N}$, $b\ne 0$. Luôn tìm được đúng một cặp số tự nhiên $q$, $r$ sao cho \[a=b\cdot q+r,\quad 0\le r<b.\] Nếu $r=0$ thì ta có phép chia hết. Nếu $r\ne 0$ thì ta có phép chia có dư, $q$ là thương, $r$ là số dư.}
+\cherry{Đọc kĩ từng số nhé!}
+\begin{thu}{Trong $23=4\cdot 5+3$, số dư là?}
+\dung{$3$}{$23$ chia cho $4$ được thương $5$, còn dư $3$, mà $3<4$.}
+\sai{$5$}{$5$ là thương. Số dư đứng sau dấu cộng.}
+\sai{$4$}{$4$ là số chia. Số dư đứng sau dấu cộng.}
+\end{thu}
+\cherry{Số dư luôn nhỏ hơn số chia. Soi kĩ nhé!}
+% Trò Ai nói sai? (thay câu thử "45 : 7 thương, dư bao nhiêu?"): lỗi kinh điển 45 = 7·5 + 10 (số dư lớn hơn số chia).
+\hinhrieng{\hinhmau{noi-sai}{de=45:7; ban=An: Thương là $6$; ban=Bình: Số dư là $3$; ban=!Chi: $45=7\cdot 5+10$; ban=Dũng: Đây là phép chia có dư}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $45=7\cdot 6+3$, số dư $3<7$.}{Số dư phải nhỏ hơn số chia.}
+\nhac{Chi}{Số dư $10$ lớn hơn số chia $7$, còn chia tiếp được!}
+\nhac{An}{$7\cdot 6=42$, chưa vượt $45$; $7\cdot 7=49$ thì vượt.}
+\nhac{Bình}{$45-7\cdot 6=45-42$.}
+\nhac{Dũng}{Số dư khác $0$ nên là phép chia có dư.}
+\cherry{Số lớn hơn thì nhẩm bảng nhân. Xem tớ làm nhé!}
+\vidu{Chia $38$ cho $7$.}{$7\cdot 5=35$ và $7\cdot 6=42$. Mà $35<38<42$, nên thương là $5$. \\ $38=7\cdot 5+3$ \\ Thương là $5$, số dư là $3$.}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Chia $50$ cho $8$ được kết quả nào?}
+\dung{Thương $6$, dư $2$}{$50=8\cdot 6+2$, mà $2<8$.}
+\sai{Thương $5$, dư $10$}{Dư $10$ lớn hơn số chia $8$, còn chia tiếp được.}
+\sai{Thương $2$, dư $6$}{Thương và số dư bị đổi chỗ rồi. Nhẩm bảng nhân $8$ xem.}
 \end{thu}
 
 \begin{ex}
@@ -98,16 +212,19 @@ Bạn Bình tính $25\cdot(4+8)=25\cdot 4+8=108$. Mỗi khẳng định sau đú
 %@ r = ngaunhien(1, b - 1)
 Chia ${{b*q+r}}$ cho ${{b}}$. Số dư của phép chia là
 \choice{\True ${{r}}$}{${{q}}$ \sai{Đó là thương hay số dư?}}{${{b}}$ \sai{Số dư có thể bằng số chia không?}}{$0$ \sai{Phép chia này có hết không? Nhân lại để thử.}}
+\goiy{Tìm thương trước, rồi lấy số bị chia trừ đi số chia nhân thương.}
 \loigiai{${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$, số dư ${{r}}<{{b}}$.}
 \end{ex}
 
 \begin{ex}
-%@ b = ngaunhien(3, 9)
-%@ q = ngaunhien(10, 50)
+%@ b = ngaunhien(4, 9)
+%@ q = ngaunhien(5, 12)
 %@ r = ngaunhien(1, b - 1)
-Phép chia ${{b*q+r}}:{{b}}$ có thương là
-\choice{\True ${{q}}$}{${{q+1}}$ \sai{Nhân lại ${{b}}\cdot{{q+1}}$ xem có vượt số bị chia không?}}{${{r}}$ \sai{Đó là thương hay số dư?}}{${{q-1}}$ \sai{Khi đó số dư có nhỏ hơn số chia không?}}
-\loigiai{${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$ với $0<{{r}}<{{b}}$, nên thương là ${{q}}$.}
+%@ dieukien: b*r + q != b*q + r
+Chia ${{b*q+r}}$ cho ${{b}}$. Cách viết nào đúng?
+\choice{\True ${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$}{${{b*q+r}}={{b}}\cdot{{q-1}}+{{r+b}}$ \sai{Số dư ${{r+b}}$ có nhỏ hơn số chia ${{b}}$ không?}}{${{b*q+r}}={{b}}\cdot{{r}}+{{q}}$ \sai{Nhân lại xem có bằng ${{b*q+r}}$ không. Thương và số dư bị đổi chỗ.}}{${{b*q+r}}={{b}}\cdot{{q+1}}$ \sai{Nhân lại ${{b}}\cdot{{q+1}}$ xem có bằng ${{b*q+r}}$ không.}}
+\goiy{Cách viết đúng phải bằng số bị chia và có số dư nhỏ hơn ${{b}}$.}
+\loigiai{${{b}}\cdot{{q}}={{b*q}}$, ${{b*q+r}}-{{b*q}}={{r}}<{{b}}$. Vậy ${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$.}
 \end{ex}
 
 \begin{exfb}
@@ -119,54 +236,122 @@ Một số tự nhiên chia cho ${{b}}$ được thương là ${{q}}$ và số d
 \shortans{{{b*q+r}}}
 \saithuong{{{b*q}}}{Còn số dư nữa!}
 \saithuong{{{b*r+q}}}{Số chia nhân với thương hay với số dư?}
+\goiy{Số bị chia bằng số chia nhân thương, cộng số dư.}
 \loigiai{Số đó là ${{b}}\cdot{{q}}+{{r}}={{b*q+r}}$.}
 \end{exfb}
 
 \begin{ex}
 Khi chia một số tự nhiên cho $7$, số dư có thể là
 \choice{\True một số trong tập $\{0;\,1;\,2;\,3;\,4;\,5;\,6\}$}{một số trong tập $\{1;\,2;\,3;\,4;\,5;\,6;\,7\}$ \sai{Số dư có thể bằng số chia không? Chia hết thì dư mấy?}}{một số trong tập $\{0;\,1;\,2;\,3;\,4;\,5;\,6;\,7\}$ \sai{Số dư có thể bằng số chia không?}}{một số trong tập $\{1;\,2;\,3;\,4;\,5;\,6\}$ \sai{Chia hết thì số dư bằng mấy?}}
+\goiy{Số dư nhỏ hơn số chia. Chia hết thì số dư là bao nhiêu?}
 \loigiai{Số dư nhỏ hơn số chia $7$ và có thể bằng $0$ (khi chia hết).}
 \end{ex}
 
 \begin{extf}
 Một số tự nhiên $a$ chia cho $6$ dư $4$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $a=6\cdot q+4$ với $q$ là số tự nhiên}{\True $a$ chia cho $3$ dư $1$}{\True $a$ có thể bằng $22$}{$a$ là số lẻ}
-\loigiai{$a=6q+4=3\cdot(2q+1)+1$ nên chia $3$ dư $1$; $22=6\cdot 3+4$. $6q$ và $4$ đều chẵn nên $a$ chẵn.}
+\choiceTF{\True $a=6\cdot q+4$ với $q$ là thương}{\True $a$ có thể bằng $16$}{$a$ có thể bằng $24$}{$a$ chia hết cho $6$}
+\goiy{Viết $a=6\cdot q+4$ rồi thử từng số.}
+\loigiai{$16=6\cdot 2+4$ nên $a$ có thể bằng $16$. $24=6\cdot 4$ chia hết cho $6$ (dư $0$), không dư $4$. Số dư $4\ne 0$ nên $a$ không chia hết cho $6$.}
 \end{extf}
+
+\begin{exfb}
+%@ b = ngaunhien(5, 15)
+Chia một số tự nhiên cho ${{b}}$. Số dư lớn nhất có thể là bao nhiêu?
+\shortans{{{b-1}}}
+\saithuong{{{b}}}{Số dư có thể bằng số chia không?}
+\goiy{Số dư luôn nhỏ hơn số chia.}
+\loigiai{Số dư $r$ thỏa $0\le r<{{b}}$, nên số dư lớn nhất là ${{b-1}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = ngaunhien(3, 9)
+%@ q = ngaunhien(11, 40)
+Phép chia nào là phép chia hết?
+\choice{\True ${{b*q}}:{{b}}$}{${{b*q+1}}:{{b}}$ \sai{Nhân thử ${{b}}$ với ${{q}}$, có ra số bị chia không?}}{${{b*q+2}}:{{b}}$ \sai{Nhân thử ${{b}}$ với ${{q}}$, có ra số bị chia không?}}{${{b*q-1}}:{{b}}$ \sai{Nhân thử ${{b}}$ với ${{q-1}}$, còn dư bao nhiêu?}}
+\goiy{Chia hết khi số dư bằng $0$. Nhân lại để thử.}
+\loigiai{${{b*q}}={{b}}\cdot{{q}}$ nên ${{b*q}}:{{b}}={{q}}$, dư $0$. Ba phép chia còn lại đều có số dư khác $0$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(3, 8)
+%@ q = ngaunhien(4, 12)
+%@ r = ngaunhien(1, b - 1)
+%@ dieukien: r != q
+Có ${{b*q+r}}$ cái kẹo chia đều cho ${{b}}$ bạn, mỗi bạn được nhiều nhất có thể. Còn thừa mấy cái kẹo?
+\shortans{{{r}}}
+\saithuong{{{q}}}{Đó là số kẹo mỗi bạn được. Đề hỏi số kẹo thừa.}
+\goiy{Chia ${{b*q+r}}$ cho ${{b}}$. Số kẹo thừa là số dư.}
+\loigiai{${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$. Mỗi bạn được ${{q}}$ cái, còn thừa ${{r}}$ cái.}
+\end{exfb}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm số chưa biết trong phép nhân, chia}
-\muctieu{Tìm $x$ trong $a\cdot x=b$, $x:a=b$.}
-\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=6·x = 42; dong2=x = 42:6; dong3=x = 7; mui1=lấy tích chia cho thừa số kia; mui2=tính}}
-\quytac{Tìm $x$}{$a\cdot x=b$ ($a\ne 0$) thì $x=b:a$ \\ $x:a=b$ ($a\ne 0$) thì $x=b\cdot a$ \\ $a:x=b$ ($b\ne 0$) thì $x=a:b$}
-\begin{thu}{$6\cdot x=42$. Vậy $x=?$}
-\dung{$7$}{$42:6=7$.}
-\sai{$252$}{$x$ là thừa số: lấy tích chia cho thừa số kia.}
+\muctieu{Tìm $x$ trong $a\cdot x=b$, $x:a=b$, $a:x=b$.}
+\cannho{k6-b4:3}{Tìm số chưa biết trong phép cộng, trừ}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên.}
+% Nguyên mẫu B, lối (a): nhẩm ô trống bằng bảng nhân, chia đã biết, thấy số cần tìm chính là một phép chia hoặc nhân
+% của hai số kia; trò phan-loai cho dạng a : x = b; rồi thẻ ba quy tắc. Không bịa chuyện đời sống.
+\cherry{Nhẩm xem ô trống là số nào.}
+\begin{thu}{$\square\cdot 6=42$. Số trong ô là?}
+\dung{$7$}{$7\cdot 6=42$. Mà $7$ chính là $42:6$.}
+\sai{$36$}{$36\cdot 6$ lớn hơn $42$ nhiều. Số nào nhân $6$ được $42$?}
+\sai{$252$}{$252\cdot 6$ lớn hơn $42$ nhiều. Số nào nhân $6$ được $42$?}
 \end{thu}
-\begin{thu}{$x:5=8$. Vậy $x=?$}
-\dung{$40$}{$8\cdot 5=40$.}
-\sai{$13$}{$x$ là số bị chia: thương nhân với số chia.}
+\cherry{Còn phép chia thì sao?}
+\begin{thu}{$\square:5=8$. Số trong ô là?}
+\dung{$40$}{$40:5=8$. Mà $40$ chính là $8\cdot 5$.}
+\sai{$13$}{$13$ không chia hết cho $5$. Số nào chia cho $5$ được $8$?}
+\sai{$3$}{$3$ nhỏ hơn $5$, chia không được $8$. Số nào chia cho $5$ được $8$?}
 \end{thu}
-\luuy{Nếu có thêm số hạng, chẳng hạn $a\cdot x+b=c$, thì tìm $a\cdot x$ trước, rồi tìm $x$.}
+\cherry{Ô trống thường viết là $x$. Nhẩm tiếp nhé!}
+% Khám phá dạng a : x = b bằng kéo thả; ô bẫy x = 144 cho lỗi lấy 24·6.
+\hinhrieng{\hinhmau{phan-loai}{o=$x=4$: 24:x=6, 28:x=7; o=$x=3$: 15:x=5, 21:x=7; o=$x=144$:}}
+\lamhinh{Kéo mỗi phép tính đến số $x$ của nó!}{Chuẩn! Như $24:6=4$, $15:5=3$.}{Số bị chia chia cho số nào thì được thương đã cho?}
+\cherry{Ba lần nhẩm cho ba quy tắc.}
+\quytac{Tìm số chưa biết}{Thừa số chưa biết bằng tích chia cho thừa số đã biết. \\ $a\cdot x=b$ $(a\ne 0)$ thì $x=b:a$. \\ Số bị chia chưa biết bằng thương nhân với số chia. \\ $x:a=b$ $(a\ne 0)$ thì $x=b\cdot a$. \\ Số chia chưa biết bằng số bị chia chia cho thương. \\ $a:x=b$ $(b\ne 0)$ thì $x=a:b$.}
+\cherry{Trước hết, xem $x$ đứng ở đâu.}
+\begin{thu}{Trong $72:x=8$, $x$ là gì?}
+\dung{Số chia}{$x$ đứng sau dấu chia nên là số chia.}
+\sai{Số bị chia}{Số bị chia đứng trước dấu chia, ở đây là $72$.}
+\sai{Thương}{Thương là kết quả, ở đây là $8$.}
+\end{thu}
+\cherry{Cùng ba số mà $x$ khác nhau. Lật thẻ nhé!}
+% Trò Lật thẻ (thay câu thử "72 : x = 8, x = ?"): cùng 6, 8, 48; x là thừa số, số bị chia, số chia.
+\hinhrieng{\hinhmau{lat-the}{cap=6\cdot x=48|x=8; cap=x:6=8|x=48; cap=48:x=8|x=6}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Xem $x$ đứng ở đâu rồi mới tính.}{$x$ là thừa số, số bị chia hay số chia?}
+\nhac{6\cdot x=48}{$x$ là thừa số. Lấy tích chia cho thừa số kia!}
+\nhac{x=8}{Thay $x=8$ vào, phép tính nào đúng?}
+\nhac{x=48}{Thay $x=48$ vào, phép tính nào đúng?}
+\nhac{x=6}{Thay $x=6$ vào, phép tính nào đúng?}
+\cherry{Có thêm phép cộng, trừ thì sao?}
+\luuy{Nếu có thêm phép cộng, trừ, chẳng hạn $a\cdot x+b=c$, thì tìm $a\cdot x$ trước, rồi tìm $x$.}
+\cherry{Xem tớ làm nhé!}
+\vidu{Tìm $x$ biết $3\cdot x+5=20$.}{Coi $3\cdot x$ là số hạng chưa biết. \\ $3\cdot x=20-5=15$ \\ $x=15:3=5$}
+\cherry{Giờ có phép trừ. Cậu làm nhé, \ten!}
+\begin{thu}{Tìm $x$ biết $4\cdot x-6=30$.}
+\dung{$9$}{$4\cdot x=30+6=36$, nên $x=36:4=9$.}
+\sai[k6-b4:3]{$6$}{$4\cdot x$ là số bị trừ, nên lấy hiệu cộng với số trừ, không phải trừ.}
+\sai{$36$}{Đó mới là $4\cdot x$. Còn tìm $x$ nữa.}
+\end{thu}
 
 \begin{ex}
 \vuasuc
-%@ a = ngaunhien(3, 6)
+%@ a = ngaunhien(3, 9)
 %@ k = ngaunhien(11, 25)
 Tìm $x$ biết ${{a}}\cdot x={{a*k}}$.
 \choice{\True $x={{k}}$}{$x={{a*k-a}}$ \sai{Thừa số chưa biết: lấy tích chia hay trừ đi thừa số kia?}}{$x={{a*k*a}}$ \sai{Lấy tích nhân hay chia cho ${{a}}$?}}{$x={{k+a}}$ \sai{Thay $x$ vào đề, thử lại xem.}}
+\goiy{$x$ là thừa số chưa biết.}
 \loigiai{$x={{a*k}}:{{a}}={{k}}$.}
 \end{ex}
 
 \begin{exfb}
-\vuasuc
 %@ a = ngaunhien(3, 12)
 %@ b = ngaunhien(12, 60)
 Tìm $x$ biết $x:{{a}}={{b}}$.
 \shortans{{{a*b}}}
-\saithuong{{{a+b}}}{$x$ là số bị chia: thương nhân hay cộng với số chia?}
+\saithuong{{{a+b}}}{$x$ là số bị chia. Thương nhân hay cộng với số chia?}
+\goiy{$x$ là số bị chia chưa biết.}
 \loigiai{$x={{b}}\cdot{{a}}={{a*b}}$.}
 \end{exfb}
 
@@ -174,8 +359,10 @@ Tìm $x$ biết $x:{{a}}={{b}}$.
 %@ t = ngaunhien(3, 9)
 %@ b = ngaunhien(4, 10)
 %@ a = t * b
+%@ dieukien: t != b
 Tìm $x$ biết ${{a}}:x={{b}}$.
-\choice{\True $x={{t}}$}{$x={{a*b}}$ \sai{$x$ là số chia. Thay vào đề xem có đúng không.}}{$x={{a-b}}$ \sai{Thay $x$ vào đề, thử lại xem.}}{$x={{t+1}}$ \sai{Nhân lại $x\cdot{{b}}$ xem có bằng ${{a}}$ không.}}
+\choice{\True $x={{t}}$}{$x={{a*b}}$ \sai{$x$ là số chia, không phải số bị chia. Thay vào đề xem có đúng không.}}{$x={{a-b}}$ \sai{Số chia chưa biết: lấy số bị chia chia hay trừ đi thương?}}{$x={{b}}$ \sai{${{b}}$ là thương đã cho. Thay vào đề thử lại xem.}}
+\goiy{$x$ là số chia chưa biết.}
 \loigiai{$x={{a}}:{{b}}={{t}}$.}
 \end{ex}
 
@@ -186,54 +373,127 @@ Tìm $x$ biết ${{a}}:x={{b}}$.
 Tìm $x$ biết ${{a}}\cdot x+{{b}}={{a*t+b}}$.
 \shortans{{{t}}}
 \saithuong{{{a*t}}}{Mới ra ${{a}}\cdot x$ thôi, tìm tiếp $x$ nhé.}
+\goiy{Tìm ${{a}}\cdot x$ trước, rồi tìm $x$.}
 \loigiai{${{a}}\cdot x={{a*t+b}}-{{b}}={{a*t}}$, nên $x={{a*t}}:{{a}}={{t}}$.}
 \end{exfb}
 
 \begin{extf}
-Cho $x:4=12$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $x=48$}{$x=3$}{\True $x$ là số bị chia}{$x=12-4$}
-\loigiai{$x$ là số bị chia nên $x=12\cdot 4=48$.}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(11, 20)
+Cho $x:{{a}}={{b}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $x$ là số bị chia}{$x$ là số chia}{\True $x={{b}}\cdot{{a}}$}{$x={{a+b}}$}
+\goiy{$x$ đứng trước dấu chia.}
+\loigiai{$x$ là số bị chia nên $x={{b}}\cdot{{a}}={{a*b}}$.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+%@ k = ngaunhien(11, 20)
+Một hình chữ nhật có diện tích ${{a*k}}$ cm$^2$, chiều rộng ${{a}}$ cm. Tính chiều dài của hình chữ nhật (theo cm).
+\shortans{{{k}}}
+\saithuong{{{a*k-a}}}{Diện tích bằng dài nhân rộng. Chiều dài là thừa số chưa biết.}
+\saithuong{{{a*k*a}}}{Chiều dài là thừa số chưa biết: lấy tích chia cho thừa số kia.}
+\goiy{Gọi chiều dài là $x$ thì $x\cdot{{a}}={{a*k}}$.}
+\loigiai{$x\cdot{{a}}={{a*k}}$ nên $x={{a*k}}:{{a}}={{k}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ t = ngaunhien(5, 20)
+%@ m = ngaunhien(10, 60)
+%@ n = m + a*t
+Tìm $x$ biết ${{n}}-{{a}}\cdot x={{m}}$.
+\choice{\True $x={{t}}$}{$x={{n-m}}$ \sai{Đó mới là ${{a}}\cdot x$. Còn tìm $x$ nữa.}}{$x={{n-m-a}}$ \sai{${{a}}\cdot x$ là tích, nên chia cho ${{a}}$, không trừ.}}{$x={{(n-m)*a}}$ \sai{${{a}}\cdot x$ là tích, nên chia cho ${{a}}$, không nhân.}}
+\goiy{${{a}}\cdot x$ là số trừ. Tìm ${{a}}\cdot x$ trước, rồi tìm $x$.}
+\loigiai{${{a}}\cdot x={{n}}-{{m}}={{n-m}}$, nên $x={{n-m}}:{{a}}={{t}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 8)
+%@ b = ngaunhien(6, 15)
+Cô chia đều số vở cho ${{a}}$ tổ, mỗi tổ được ${{b}}$ quyển thì vừa hết. Lúc đầu cô có bao nhiêu quyển vở?
+\choice{\True ${{a*b}}$}{${{a+b}}$ \sai{Số vở chia đều thành ${{a}}$ phần bằng nhau, mỗi phần ${{b}}$ quyển. Gộp lại thì nhân.}}{${{b}}$ \sai{Đó là số vở của một tổ.}}
+\goiy{Gọi số vở là $x$ thì $x:{{a}}={{b}}$.}
+\loigiai{$x:{{a}}={{b}}$ nên $x={{b}}\cdot{{a}}={{a*b}}$ (quyển).}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Giải bài toán thực tiễn với nhân, chia}
-\muctieu{Tính tiền, chia đều, xếp hàng bằng nhân, chia.}
-\yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính (ví dụ: tính tiền mua sắm, tính lượng hàng mua được từ số tiền đã có,...).}
-\vidu{Mua $4$ quyển vở, mỗi quyển $8$ nghìn đồng.}{$4\cdot 8=32$ (nghìn đồng).}
-\begin{thu}{$45$ bạn xếp đều $5$ hàng. Mỗi hàng mấy bạn?}
-\dung{$9$}{$45:5=9$.}
-\sai{$225$}{Chia đều thì dùng phép chia.}
+\muctieu{Chọn phép nhân hay chia để tính tiền, chia đều, xếp hàng.}
+\yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính (ví dụ: tính tiền mua sắm, tính lượng hàng mua được từ số tiền đã có,...). Nhận biết được phép chia có dư, định lí về phép chia có dư.}
+% Nguyên mẫu A, lối (a): mua vở (nhân), tiền trả lại (tinh-buoc), số vở mua được (chia) → thẻ chọn phép tính;
+% Ai nói sai về 48 : 6; luuy "nhiều nhất / ít nhất" khi có dư; khép vòng 148 bạn, xe 45 chỗ; két sắt nối 4 trạm.
+\cherry{Đi mua vở cùng tớ nhé!}
+\hinhrieng{\hinhmau{do-vat}{hang=Tớ mua: 4 vo 8}}
+\begin{thu}{Mỗi quyển $8$ nghìn. $4$ quyển hết bao nhiêu nghìn?}
+\dung{$32$}{$4$ quyển, mỗi quyển $8$ nghìn, $4\cdot 8=32$.}
+\sai{$12$}{Có $4$ quyển, mỗi quyển $8$ nghìn, là $4$ lần $8$ nghìn.}
+\sai{$2$}{Tìm tiền của nhiều quyển như nhau thì nhân, không chia.}
 \end{thu}
-\cherry{Nhớ chuyến tham quan không? Giải trọn nhé!}
-\begin{thu}{$250$ bạn, xe $45$ chỗ. Ít nhất mấy xe?}
-\dung{$6$}{$250=45\cdot 5+25$ nên $25$ bạn còn lại cần thêm $1$ xe.}
-\sai{$5$}{Còn $25$ bạn chưa lên xe!}
-\sai{$25$}{Đó là số dư.}
+\cherry{Tớ đưa cô bán hàng $50$ nghìn. Được trả lại bao nhiêu?}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=50-4*8}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Được trả lại $18$ nghìn.}{Tính tiền vở trước, rồi mới trừ.}
+\nhac{nhan}{Tính tiền vở $4\cdot 8$ trước!}
+\cherry{Còn $40$ nghìn thì mua được mấy quyển?}
+\begin{thu}{Vở $8$ nghìn một quyển. $40$ nghìn mua được mấy quyển?}
+\dung{$5$}{Chia $40$ nghìn thành các phần $8$ nghìn, $40:8=5$.}
+\sai{$320$}{Chia $40$ nghìn thành các phần $8$ nghìn, nên dùng phép chia.}
+\sai{$32$}{$40-8$ là tiền còn lại sau khi mua một quyển.}
 \end{thu}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=45*5+25}}
-\lamhinh{Thử lại $45\cdot 5+25$, chạm phép làm trước!}{Chuẩn! Bằng 250, đủ số bạn.}{Nhân trước, cộng sau.}
-\nhac{nhan}{Nhân trước, cộng sau!}
+\cherry{Gộp các phần bằng nhau thì nhân, chia thành phần bằng nhau thì chia.}
+\quytac{Chọn phép nhân, chia}{Biết giá trị một phần và số phần bằng nhau, muốn tìm cả tổng thì dùng phép nhân. \\ Biết tổng và số phần bằng nhau, muốn tìm giá trị một phần thì dùng phép chia. \\ Biết tổng và giá trị một phần, muốn tìm số phần thì cũng dùng phép chia.}
+\cherry{Tình huống nào giải bằng $48:6$?}
+% Trò Ai nói sai? (đọc hiểu thẻ, thay câu thử "Bài nào dùng phép chia?"): hai kiểu chia (tìm một phần, tìm số phần) và một bài phải nhân.
+\hinhrieng{\hinhmau{noi-sai}{de=48:6; ban=An: $48$ bánh chia đều $6$ hộp; ban=!Bình: $6$ hộp, mỗi hộp $48$ bánh; ban=Chi: $48$ bạn, mỗi hàng $6$ bạn}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Bài của Bình phải tính $6\cdot 48$.}{Gộp các phần bằng nhau thì nhân, chia thành phần bằng nhau thì chia.}
+\nhac{Bình}{$6$ hộp, mỗi hộp $48$ bánh là gộp $6$ phần bằng nhau, phải nhân!}
+\nhac{An}{Chia $48$ bánh thành $6$ phần bằng nhau, tìm một phần.}
+\nhac{Chi}{Tìm số hàng, mỗi hàng $6$ bạn, cũng là chia.}
+\cherry{Chia còn dư thì trả lời thế nào?}
+\luuy{Bài toán có phép chia có dư thì xét số dư. \\ Hỏi được nhiều nhất bao nhiêu (hộp đầy, đồ mua được) thì lấy thương. \\ Hỏi cần ít nhất bao nhiêu (để chứa hết) mà số dư khác $0$ thì lấy thương cộng $1$.}
+\cherry{Thử với hộp bánh nhé!}
+\begin{thu}{$30$ cái bánh xếp vào hộp, mỗi hộp $4$ cái. Được nhiều nhất mấy hộp đầy?}
+\dung{$7$}{$30=4\cdot 7+2$. Có $7$ hộp đầy, thừa $2$ cái.}
+\sai{$8$}{Hộp thứ $8$ chỉ có $2$ cái, chưa đầy.}
+\sai{$2$}{Đó là số bánh thừa.}
+\end{thu}
+\cherry{Quay lại chuyến tham quan! $148$ bạn đi, xe $45$ chỗ.}
+\begin{thu}{Cần ít nhất mấy xe để chở hết các bạn?}
+\dung{$4$}{$148=45\cdot 3+13$. $3$ xe chưa đủ, $13$ bạn còn lại cần thêm $1$ xe.}
+\sai{$3$}{Còn $13$ bạn chưa có chỗ ngồi!}
+\sai{$13$}{Đó là số dư, tức số bạn còn lại sau $3$ xe.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): nhân nhẩm (trạm 1), tìm x (trạm 3), chia có dư (trạm 2) trong tình huống (trạm 4).
+\hinhrieng{\hinhmau{ket-sat}{cau=Tính nhanh $a=25\cdot 6\cdot 4$|600|60, 6000; cau=Tìm $x$ biết $x\cdot 8=a$|75|592, 4800; cau=Xe $10$ chỗ, $x$ bạn, ít nhất mấy xe?|8|7, 5}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Ghép $25\cdot 4=100$ trước.}
+\nhac{2}{$x$ là thừa số, lấy $a$ chia cho $8$.}
+\nhac{3}{Chia $x$ cho $10$, còn dư thì thêm $1$ xe.}
 
 \begin{exfb}
 \vuasuc
 %@ k = ngaunhien(3, 9)
 %@ m = ngaunhien(5, 15)
 %@ n = k * m
+%@ dieukien: n - k != m
 Có ${{n}}$ bạn xếp đều thành ${{k}}$ hàng. Mỗi hàng có bao nhiêu bạn?
 \shortans{{{m}}}
-\saithuong{{{n-k}}}{Xếp đều thì dùng phép tính nào?}
+\saithuong{{{n-k}}}{Xếp đều thành các hàng bằng nhau thì dùng phép tính nào?}
+\goiy{Chia ${{n}}$ bạn thành ${{k}}$ phần bằng nhau.}
 \loigiai{${{n}}:{{k}}={{m}}$ (bạn).}
 \end{exfb}
 
 \begin{exfb}
 %@ n = ngaunhien(3, 12)
 %@ p = ngaunhien(6, 15)
-%@ dieukien: n * p < 200 && n * p != 100
+%@ dieukien: n * p < 200 && n * p != 100 && 200 - n - p != 200 - n*p
 Mẹ mua ${{n}}$ quyển vở, mỗi quyển giá ${{p}}$ nghìn đồng, và đưa cho cô bán hàng $200$ nghìn đồng. Mẹ được trả lại bao nhiêu nghìn đồng?
 \shortans{{{200-n*p}}}
 \saithuong{{{n*p}}}{Đó là tiền vở. Đề hỏi tiền trả lại.}
 \saithuong{{{200-n-p}}}{Tiền vở là ${{n}}$ quyển nhân hay cộng với giá?}
+\goiy{Tính tiền vở trước, rồi lấy $200$ trừ đi.}
 \loigiai{Tiền vở ${{n}}\cdot{{p}}={{n*p}}$ nghìn đồng; trả lại $200-{{n*p}}={{200-n*p}}$ nghìn đồng.}
 \end{exfb}
 
@@ -245,6 +505,7 @@ Mẹ mua ${{n}}$ quyển vở, mỗi quyển giá ${{p}}$ nghìn đồng, và đ
 Một trường có ${{n}}$ học sinh đi tham quan, mỗi xe chở được nhiều nhất ${{c}}$ học sinh. Cần ít nhất bao nhiêu xe?
 \shortans{{{q+1}}}
 \saithuong{{{q}}}{Số học sinh còn dư thì ngồi đâu?}
+\goiy{Chia ${{n}}$ cho ${{c}}$. Còn dư thì cần thêm một xe.}
 \loigiai{${{n}}={{c}}\cdot{{q}}+{{n-c*q}}$. ${{q}}$ xe chưa đủ, còn ${{n-c*q}}$ bạn cần thêm $1$ xe, tất cả ${{q+1}}$ xe.}
 \end{exfb}
 
@@ -255,13 +516,49 @@ Một trường có ${{n}}$ học sinh đi tham quan, mỗi xe chở được nh
 %@ a = c * s
 %@ dieukien: s * b != a + b && b != c
 Có ${{b}}$ hộp bánh, mỗi hộp ${{a}}$ cái. Chia đều số bánh cho ${{c}}$ bạn. Mỗi bạn được bao nhiêu cái?
-\choice{\True ${{s*b}}$}{${{a*b}}$ \sai{Đó là tổng số bánh. Đã chia đều chưa?}}{${{a*b*c}}$ \sai{Chia đều thì nhân hay chia?}}{${{a+b}}$ \sai{${{b}}$ hộp, mỗi hộp ${{a}}$ cái: tổng số bánh tính bằng phép gì?}}
+\choice{\True ${{s*b}}$}{${{a*b}}$ \sai{Đó là tổng số bánh. Đã chia đều chưa?}}{${{a*b*c}}$ \sai{Chia đều thì nhân hay chia?}}{${{a+b}}$ \sai{${{b}}$ hộp, mỗi hộp ${{a}}$ cái, tổng số bánh tính bằng phép gì?}}
+\goiy{Tính tổng số bánh trước, rồi chia đều cho ${{c}}$ bạn.}
 \loigiai{Có ${{b}}\cdot{{a}}={{a*b}}$ cái bánh; mỗi bạn được ${{a*b}}:{{c}}={{s*b}}$ cái.}
 \end{ex}
 
 \begin{extf}
 Một lớp có $36$ học sinh, chia đều thành $4$ tổ. Mỗi tổ lại chia đều thành $3$ nhóm. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Mỗi tổ có $9$ học sinh}{\True Mỗi nhóm có $3$ học sinh}{Cả lớp có $7$ nhóm}{Mỗi nhóm có $12$ học sinh}
+\goiy{Chia lớp cho $4$ tổ trước, rồi chia mỗi tổ cho $3$ nhóm.}
 \loigiai{$36:4=9$ học sinh mỗi tổ; $9:3=3$ học sinh mỗi nhóm; cả lớp có $4\cdot 3=12$ nhóm.}
 \end{extf}
+
+\begin{ex}
+%@ p = ngaunhien(6, 15)
+%@ q = ngaunhien(3, 9)
+%@ r = ngaunhien(1, p - 1)
+%@ n = p * q + r
+%@ dieukien: r != q && r != q + 1
+Có ${{n}}$ nghìn đồng, mỗi cái bút giá ${{p}}$ nghìn đồng. Mua được nhiều nhất bao nhiêu cái bút?
+\choice{\True ${{q}}$}{${{q+1}}$ \sai{Mua thêm một cái nữa thì có đủ tiền không?}}{${{r}}$ \sai{Đó là số tiền còn thừa (nghìn đồng).}}{${{n-p}}$ \sai{Chia số tiền cho giá một cái bút, không trừ.}}
+\goiy{Chia ${{n}}$ cho ${{p}}$. Hỏi nhiều nhất thì lấy thương.}
+\loigiai{${{n}}={{p}}\cdot{{q}}+{{r}}$. Mua được nhiều nhất ${{q}}$ cái bút, còn thừa ${{r}}$ nghìn đồng.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(55, 80)
+%@ b = 100 - a
+%@ k = ngaunhien(3, 9)
+Vé người lớn ${{a}}$ nghìn đồng, vé trẻ em ${{b}}$ nghìn đồng. Một đoàn mua ${{k}}$ vé người lớn và ${{k}}$ vé trẻ em. Đoàn trả bao nhiêu nghìn đồng?
+\shortans{{{100*k}}}
+\saithuong{{{k*a+b}}}{Đoàn mua ${{k}}$ vé mỗi loại, vé trẻ em cũng nhân với ${{k}}$.}
+\saithuong{100}{Đó là tiền một vé người lớn và một vé trẻ em.}
+\goiy{Một cặp vé giá $({{a}}+{{b}})$ nghìn. Dùng tính chất phân phối.}
+\loigiai{${{k}}\cdot{{a}}+{{k}}\cdot{{b}}={{k}}\cdot({{a}}+{{b}})={{k}}\cdot 100={{100*k}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ v = ngaunhien(30, 60)
+%@ t = ngaunhien(2, 5)
+%@ s = v * t
+Một ô tô mỗi giờ đi được ${{v}}$ km. Ô tô đi quãng đường ${{s}}$ km hết mấy giờ?
+\choice{\True ${{t}}$}{${{s-v}}$ \sai{Quãng đường gấp mấy lần ${{v}}$ km? Dùng phép chia, không trừ.}}{${{s*v}}$ \sai{Tìm số giờ, tức số phần ${{v}}$ km, thì nhân hay chia?}}
+\goiy{Mỗi giờ ${{v}}$ km. Quãng đường ${{s}}$ km gồm mấy phần ${{v}}$ km?}
+\loigiai{Số giờ là ${{s}}:{{v}}={{t}}$ (giờ).}
+\end{ex}
 \end{tram}

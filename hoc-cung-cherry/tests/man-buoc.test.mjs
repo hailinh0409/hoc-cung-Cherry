@@ -117,7 +117,7 @@ test('hình mẫu chạm nhiều mục: chọn đúng mà chưa đủ thì chờ
 test('bật màn theo bước đúng các bài đã duyệt, theo mã bài', () => {
   const src = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
   const set = src.match(/MAN_BUOC=new Set\(\[([^\]]*)\]\)/)[1].match(/k\d+-(?:b\d+|c\d+-lt\d+)/g);
-  assert.deepEqual(set.sort(), ['k6-b12', 'k6-b4', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b2', 'k8-b3', 'k8-b4', 'k8-b5', 'k8-b8', 'k8-c1-lt1', 'k8-c1-lt2']);
+  assert.deepEqual(set.sort(), ['k6-b1', 'k6-b12', 'k6-b2', 'k6-b3', 'k6-b4', 'k6-b5', 'k6-b6', 'k6-b7', 'k6-c1-lt1', 'k6-c1-lt2', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b2', 'k8-b3', 'k8-b4', 'k8-b5', 'k8-b8', 'k8-c1-lt1', 'k8-c1-lt2']);
   assert.match(src, /buoc:manBuoc\(t\)/);
 });
 
@@ -133,7 +133,7 @@ test('màn tổng kết trạm: nét mặt theo sao, "Cậu vừa học được
   assert.deepEqual(ten(k8[2]), ['Hệ số, phần biến', 'Bậc của đơn thức']); // thẻ hệ số dạy ở đầu trạm 3
   assert.deepEqual(chatKetHoc(k8[3]).map(h => h.kind), ['dinhnghia', 'quytac']);
   assert.deepEqual(ten(bai('k6-b12').trams[1]), ['Bội chung nhỏ nhất', 'Ba bước tìm BCNN']);
-  assert.deepEqual(ten(bai('k6-b4').trams[1]), ['Phép trừ', 'Hiệu thay đổi thế nào']);
+  assert.deepEqual(ten(bai('k6-b4').trams[1]), ['Phép trừ', 'Hiệu không đổi']);
   // mọi trạm của các bài màn theo bước đều có ít nhất một dòng
   for (const ma of ['k6-b4', 'k6-b12', 'k7-b12', 'k7-b18', 'k8-b8', 'k8-b1']) for (const tr of bai(ma).trams) {
     const h = chatKetHoc(tr);

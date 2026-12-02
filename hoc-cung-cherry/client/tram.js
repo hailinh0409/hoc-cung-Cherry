@@ -91,7 +91,7 @@ function hocLaiCN(ma,back){const tr=cnTram(ma),body=$('#thBody');if(!tr)return t
   body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');show('theory');
   renderChatInApp(body,{id:'cannho~'+ma,title:tr.name,chat:{...tr.chat,onLai:true}},{title:'Học lại · '+tr.bai,buoc:true,
     onClose:()=>{sfx.tap();back()},finish:()=>{sfx.tap();if(P.hl&&P.hl[ma]){delete P.hl[ma];save()}back()},finishLabel:'Xong, học tiếp ›'})}
-const MAN_BUOC=new Set(['k6-b4','k6-b12','k7-b12','k7-b18','k8-b8','k8-b1','k8-b2','k8-b3','k8-b4','k8-b5','k8-c1-lt1','k8-c1-lt2']);
+const MAN_BUOC=new Set(['k6-b1','k6-b2','k6-b3','k6-b4','k6-b5','k6-b6','k6-b7','k6-c1-lt1','k6-c1-lt2','k6-b12','k7-b12','k7-b18','k8-b8','k8-b1','k8-b2','k8-b3','k8-b4','k8-b5','k8-c1-lt1','k8-c1-lt2']);
 const THE_CHINH=['dinhnghia','quytac','tinhchat','dinhly','congthuc'];
 const manBuoc=t=>MAN_BUOC.has(t.chuong||ALIAS[t.id]); // mã bài (k7-b12…), như ô chọn bài khi sửa câu hỏi
 const saoSeenKey=(t,i)=>'ltt-sao:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;

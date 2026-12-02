@@ -1,45 +1,85 @@
 % =====================================================================
-% Toán 6 · Bài 6 (KNTT): Lũy thừa với số mũ tự nhiên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{luy-thua} (bung, gộp ở trạm 1; bung ở trạm 2; nhân ở trạm 3; chia ở trạm 4).
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b6) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 6 (KNTT): Lũy thừa với số mũ tự nhiên. Soạn lại 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Chỉ dùng kiến thức tiểu học và Bài 1–5 (chưa có thứ tự thực hiện phép tính của Bài 7:
+% không có biểu thức trộn lũy thừa với cộng, trừ, nhân, chia cần biết thứ tự).
+% Mở bài (câu chuyện xuyên suốt): thùng quà, 2 thùng × 2 hộp × 2 quả = 2·2·2 = 8 quả (hinhmau{do-vat}, app tự vẽ).
+%   Trạm 2: 2^3 = 8; trạm 3: mỗi thùng 2^2 quả, hai thùng 2^2·2 = 2^3; trạm 4 khép vòng: 2^3 quả chia đều 2 thùng, 2^3:2 = 2^2 = 4.
+% Nguyên mẫu: trạm 1 D (kí hiệu mới: lũy thừa, cơ số, số mũ), trạm 2 B (tính bằng phép nhân đã biết), trạm 3–4 B (bung lũy thừa rồi đếm thừa số).
+% Trò (Góc đố): trạm 1 luy-thua gop + lat-the (tích ↔ lũy thừa, bẫy 3^4 / 4^3); trạm 2 lat-the (bẫy 2^5 / 5^2) + phan-loai lũy thừa của 10
+%   (ô bẫy 40 cho 10·4); trạm 3 noi-sai (5^3·5^4) + phan-loai gộp được / không gộp được; trạm 4 phan-loai giá trị (ô bẫy 0 cho a^0) + ket-sat cuối bài.
+% Kế thừa bản cũ (30/11/2026): hình luy-thua bung/gop/nhan/chia, phần lớn câu lấy sao; thêm câu cho đủ 8 câu mỗi trạm, thêm \goiy.
+% Không có \cannho: Bài 1–5 lớp 6 chưa có trạm đã duyệt khớp kĩ năng nền (nhân nhẩm).
 % Mã bài: k6-b6 · phan: dai-so
 % =====================================================================
 \chude{Lũy thừa với số mũ tự nhiên}
 
 \begin{lythuyet}
-\dinhnghia{Lũy thừa}{$a^n=a\cdot a\cdot\ldots\cdot a$ ($n$ thừa số $a$, $n\in\mathbb{N}^*$). $a$ là cơ số, $n$ là số mũ.}
-\quytac{Nhân hai lũy thừa cùng cơ số}{Giữ nguyên cơ số, cộng các số mũ: \[a^m\cdot a^n=a^{m+n}\]}
-\quytac{Chia hai lũy thừa cùng cơ số}{Giữ nguyên cơ số, trừ các số mũ: \[a^m:a^n=a^{m-n}\quad(a\ne 0,\ m\ge n)\]}
-\luuy{$a^2$ đọc là "$a$ bình phương", $a^3$ đọc là "$a$ lập phương". Quy ước $a^1=a$ và $a^0=1$ ($a\ne 0$).}
+\dinhnghia{Lũy thừa}{Lũy thừa bậc $n$ của $a$, kí hiệu $a^n$, là tích của $n$ thừa số bằng nhau, mỗi thừa số bằng $a$, tức là \[a^n=a\cdot a\cdot\ldots\cdot a\quad(n\in\mathbb{N}^*)\]}
+\dinhnghia{Cơ số, số mũ}{Trong lũy thừa $a^n$, $a$ gọi là cơ số, $n$ gọi là số mũ. \\ $a^n$ đọc là "$a$ mũ $n$" hoặc "$a$ lũy thừa $n$".}
+\luuy{$a^2$ còn đọc là "$a$ bình phương" (bình phương của $a$). \\ $a^3$ còn đọc là "$a$ lập phương" (lập phương của $a$).}
+\dinhnghia{Phép nâng lên lũy thừa}{Phép nhân nhiều thừa số bằng nhau gọi là phép nâng lên lũy thừa.}
+\quytac{Lũy thừa của 10}{Với $n\in\mathbb{N}^*$, $10^n$ là số gồm chữ số $1$ và $n$ chữ số $0$ theo sau.}
+\quytac{Nhân hai lũy thừa cùng cơ số}{Khi nhân hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và cộng các số mũ: \[a^m\cdot a^n=a^{m+n}\] ($m$, $n$ là các số tự nhiên khác $0$)}
+\luuy{Quy ước $a^1=a$. Vì vậy $a^m\cdot a=a^m\cdot a^1=a^{m+1}$.}
+\luuy{Quy ước $a^0=1$ ($a\ne 0$).}
+\quytac{Chia hai lũy thừa cùng cơ số}{Khi chia hai lũy thừa cùng cơ số (khác $0$), ta giữ nguyên cơ số và trừ các số mũ: \[a^m:a^n=a^{m-n}\quad(a\ne 0,\ m\ge n)\]}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Viết tích thành lũy thừa}
-\muctieu{Chỉ ra cơ số, số mũ; đọc đúng $a^n$.}
+\muctieu{Viết tích các thừa số bằng nhau thành lũy thừa; chỉ ra cơ số, số mũ.}
 \yccd{Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
-\cherry{Chào \ten! Vi khuẩn cứ $1$ giờ lại tách đôi.}
+\cherry{Có $2$ thùng, mỗi thùng $2$ hộp, mỗi hộp $2$ quả.}
+\hinhrieng{\hinhmau{do-vat}{hang=Thùng 1: 2 hop 2; hang=Thùng 2: 2 hop 2}}
+\begin{thu}{Có tất cả bao nhiêu quả?}
+\dung{$2\cdot 2\cdot 2=8$}{$2$ thùng có $2\cdot 2=4$ hộp. Mỗi hộp $2$ quả nên có $4\cdot 2=8$ quả.}
+\sai{$2+2+2=6$}{Mỗi thùng $2$ hộp, nên số hộp là $2$ lần $2$. Gấp lên mấy lần là phép nhân.}
+\sai{$2\cdot 3=6$}{Có ba số $2$ nhân với nhau, không phải $2$ nhân $3$.}
+\end{thu}
+\cherry{Nhân nhiều số $2$ viết dài lắm. Có cách viết gọn!}
 \hinhrieng{\hinhmau{luy-thua}{co=2; mu=3}}
-\lamhinh{Chạm để bung!}{3 thừa số 2.}{Chạm vào lũy thừa.}
-\cherry{Từ $1$ con, sau $10$ giờ có mấy con?}
-\dinhnghia{Lũy thừa}{Lũy thừa bậc $n$ của $a$ ($n\in\mathbb{N}^*$) là tích của $n$ thừa số bằng nhau, mỗi thừa số bằng $a$, tức là \[a^n=a\cdot a\cdot\ldots\cdot a\] $2^3$ có cơ số $2$, số mũ $3$.}
-\luuy{$a^n$ đọc là "$a$ mũ $n$" hoặc "$a$ lũy thừa $n$". \\ $a^2$ còn đọc là "$a$ bình phương", $a^3$ còn đọc là "$a$ lập phương".}
+\lamhinh{Chạm vào $2^3$ để xem!}{$2^3=2\cdot 2\cdot 2$, có $3$ thừa số $2$.}{Chạm vào số to ở giữa.}
+\cherry{$2^3$ đọc là "$2$ mũ $3$". Cách viết ấy gọi là lũy thừa.}
+\dinhnghia{Lũy thừa}{Lũy thừa bậc $n$ của $a$, kí hiệu $a^n$, là tích của $n$ thừa số bằng nhau, mỗi thừa số bằng $a$, tức là \[a^n=a\cdot a\cdot\ldots\cdot a\quad(n\in\mathbb{N}^*)\]}
+\cherry{Mỗi số trong $a^n$ có một tên riêng.}
+\dinhnghia{Cơ số, số mũ}{Trong lũy thừa $a^n$, $a$ gọi là cơ số, $n$ gọi là số mũ. \\ $a^n$ đọc là "$a$ mũ $n$" hoặc "$a$ lũy thừa $n$".}
+\cherry{Soi $5^3$ theo thẻ nhé, \ten!}
+\begin{thu}{Trong $5^3$, cơ số là số nào?}
+\dung{$5$}{$5^3=5\cdot 5\cdot 5$. Thừa số được lặp lại là cơ số; $3$ là số mũ.}
+\sai{$3$}{$3$ viết nhỏ phía trên là số mũ. Cơ số là thừa số được lặp lại.}
+\sai{$15$}{$5^3$ không phải $5\cdot 3$. Cơ số là thừa số được lặp lại.}
+\end{thu}
+\cherry{Đếm thừa số là ra số mũ.}
 \hinhrieng{\hinhmau{luy-thua}{co=6; mu=5; thao=gop; chon=4,5,6}}
-\lamhinh{Số mũ là mấy?}{Chuẩn! 5 thừa số 6.}{Đếm số thừa số.}
-\nhac{4}{Đếm thừa số, không đếm dấu nhân!}
-\nhac{6}{$6$ là cơ số mà!}
-\begin{thu}{$5\cdot 5\cdot 5\cdot 5=?$}
-\dung{$5^4$}{Bốn thừa số $5$.}
-\sai{$4^5$}{Cơ số là thừa số được lặp lại!}
-\sai{$5\cdot 4$}{Tích các thừa số bằng nhau viết gọn là lũy thừa.}
+\lamhinh{Chọn số mũ rồi bấm Kiểm tra!}{Chuẩn! $5$ thừa số $6$ nên viết là $6^5$.}{Đếm các số $6$, không đếm dấu nhân.}
+\nhac{4}{Đó là số dấu nhân! Đếm các số $6$.}
+\nhac{6}{$6$ là cơ số. Số mũ là số thừa số.}
+\cherry{Lật thẻ tìm cặp bằng nhau nào!}
+% Trò Lật thẻ (thay câu thử "5·5·5·5 viết thành?"): tích ↔ lũy thừa, có cặp bẫy đổi chỗ cơ số, số mũ (3^4 và 4^3).
+\hinhrieng{\hinhmau{lat-the}{cap=3\cdot 3\cdot 3\cdot 3|3^4; cap=4\cdot 4\cdot 4|4^3; cap=7\cdot 7|7^2}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Cơ số là thừa số lặp lại, số mũ là số thừa số.}{Cơ số là thừa số lặp lại, số mũ là số thừa số.}
+\nhac{3\cdot 3\cdot 3\cdot 3}{Bốn thừa số $3$. Cơ số là $3$, số mũ là $4$.}
+\nhac{4\cdot 4\cdot 4}{Ba thừa số $4$. Cơ số là $4$, số mũ là $3$.}
+\nhac{7\cdot 7}{Hai thừa số $7$. Tìm thẻ có cơ số $7$!}
+\nhac{3^4}{$3^4$ có cơ số $3$. Tìm tích các số $3$!}
+\nhac{4^3}{$4^3$ có cơ số $4$. Tìm tích các số $4$!}
+\nhac{7^2}{Tìm tích có hai thừa số $7$!}
+\cherry{Số mũ $2$ và $3$ còn có tên gọi khác.}
+\luuy{$a^2$ còn đọc là "$a$ bình phương" (bình phương của $a$). \\ $a^3$ còn đọc là "$a$ lập phương" (lập phương của $a$).}
+\cherry{Lập phương ứng với số mũ nào nhỉ?}
+\begin{thu}{"$7$ lập phương" viết là?}
+\dung{$7^3$}{Lập phương là số mũ $3$, tức là $7^3=7\cdot 7\cdot 7$.}
+\sai{$3^7$}{Số được lặp lại là $7$, nên $7$ là cơ số. Lập phương là số mũ $3$.}
+\sai{$7^2$}{Số mũ $2$ là bình phương. Lập phương là số mũ $3$.}
+\sai{$7\cdot 3$}{Lập phương của $7$ là tích ba thừa số $7$, không phải $7$ nhân $3$.}
 \end{thu}
 
 \begin{ex}
 \vuasuc
 %@ a = chon(2, 3, 5, 6, 7, 8, 9)
 Tích ${{a}}\cdot{{a}}\cdot{{a}}\cdot{{a}}$ được viết gọn là
-\choice{\True ${{a}}^4$}{$4^{{{a}}}$ \sai{Cơ số là số nào được lặp lại?}}{${{a}}\cdot 4$ \sai{Tích các thừa số bằng nhau viết gọn thế nào?}}{${{a}}^3$ \sai{Đếm lại số thừa số, không đếm dấu nhân.}}
+\choice{\True ${{a}}^4$}{$4^{{{a}}}$ \sai{Cơ số là số nào được lặp lại?}}{${{a}}\cdot 4$ \sai{Tích các thừa số bằng nhau viết gọn thành lũy thừa.}}{${{a}}^3$ \sai{Đếm lại số thừa số, không đếm dấu nhân.}}
+\goiy{Số được lặp lại là cơ số, số thừa số là số mũ.}
 \loigiai{Có $4$ thừa số ${{a}}$ nên tích là ${{a}}^4$.}
 \end{ex}
 
@@ -47,7 +87,8 @@ Tích ${{a}}\cdot{{a}}\cdot{{a}}\cdot{{a}}$ được viết gọn là
 %@ a = ngaunhien(2, 9)
 %@ n = ngaunhien(10, 20)
 Cơ số của lũy thừa ${{a}}^{{{n}}}$ là
-\choice{\True ${{a}}$}{${{n}}$ \sai{Số nhỏ viết phía trên bên phải là cơ số hay số mũ?}}{${{a*n}}$ \sai{Cơ số là một số có sẵn trong lũy thừa.}}{${{a+n}}$ \sai{Cơ số là một số có sẵn trong lũy thừa.}}
+\choice{\True ${{a}}$}{${{n}}$ \sai{Số nhỏ viết phía trên bên phải là số mũ. Cơ số là số nào?}}{${{a*n}}$ \sai{Cơ số là một số có sẵn trong lũy thừa, không phải phép nhân.}}{${{a+n}}$ \sai{Cơ số là một số có sẵn trong lũy thừa, không phải phép cộng.}}
+\goiy{Trong $a^n$, $a$ là cơ số, $n$ là số mũ.}
 \loigiai{Trong ${{a}}^{{{n}}}$, ${{a}}$ là cơ số, ${{n}}$ là số mũ.}
 \end{ex}
 
@@ -57,37 +98,99 @@ Tích $2\cdot 2\cdot\ldots\cdot 2$ có ${{n}}$ thừa số $2$ được viết l
 \shortans{{{n}}}
 \saithuong{{{n-1}}}{Đếm số thừa số, không đếm số dấu nhân.}
 \saithuong{2}{$k$ là số mũ, không phải cơ số.}
+\goiy{Số mũ cho biết có bao nhiêu thừa số bằng nhau.}
 \loigiai{Số mũ bằng số thừa số nên $k={{n}}$.}
 \end{exfb}
 
 \begin{ex}
 Cách đọc nào sau đây của $5^3$ là \textbf{sai}?
 \choice{năm mũ ba \sai{Đây là một cách đọc đúng. Tìm cách đọc khác.}}{năm lũy thừa ba \sai{Đây là một cách đọc đúng. Tìm cách đọc khác.}}{năm lập phương \sai{Số mũ $3$ còn đọc là "lập phương" đấy.}}{\True năm nhân ba}
-\loigiai{$5^3=5\cdot 5\cdot 5$, không phải $5\cdot 3$.}
+\goiy{$5^3$ là tích của ba thừa số $5$.}
+\loigiai{$5^3=5\cdot 5\cdot 5$, không phải $5\cdot 3$. Ba cách đọc kia đều đúng.}
 \end{ex}
 
 \begin{extf}
+%@ a = chon(3, 5, 6, 7, 9)
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $3\cdot 3\cdot 3\cdot 3=3^4$}{$2^5=2\cdot 5$}{\True $10\cdot 10\cdot 10=10^3$}{Trong $6^2$, cơ số là $2$}
-\loigiai{$2^5$ là tích của $5$ thừa số $2$. Trong $6^2$, cơ số là $6$, số mũ là $2$.}
+\choiceTF{\True ${{a}}\cdot{{a}}\cdot{{a}}={{a}}^3$}{$2^5=2\cdot 5$}{\True $10\cdot 10\cdot 10\cdot 10=10^4$}{Trong ${{a}}^2$, cơ số là $2$}
+\goiy{Cơ số là thừa số lặp lại, số mũ là số thừa số.}
+\loigiai{$2^5$ là tích của $5$ thừa số $2$, không phải $2\cdot 5$. Trong ${{a}}^2$, cơ số là ${{a}}$, số mũ là $2$.}
 \end{extf}
+
+\begin{exfb}
+%@ a = chon(2, 4, 5, 6, 7, 8, 9)
+Có ${{a}}$ thùng, mỗi thùng ${{a}}$ hộp, mỗi hộp ${{a}}$ quả. Số quả viết được là $k^3$. Tìm $k$.
+\shortans{{{a}}}
+\saithuong{3}{$3$ là số mũ (có ba thừa số). $k$ là thừa số được lặp lại.}
+\saithuong{{{3*a}}}{Gấp lên mấy lần là phép nhân. Số quả bằng tích ba thừa số giống nhau, không phải tổng.}
+\goiy{Viết số quả thành tích, rồi xem thừa số nào được lặp lại.}
+\loigiai{Số quả là ${{a}}\cdot{{a}}\cdot{{a}}={{a}}^3$, nên $k={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 4, 5, 6, 7, 8)
+Tích nào viết được thành một lũy thừa?
+\choice{\True ${{a}}\cdot{{a}}\cdot{{a}}$}{${{a}}+{{a}}+{{a}}$ \sai{Đây là tổng, không phải tích.}}{${{a}}\cdot{{a+1}}\cdot{{a}}$ \sai{Các thừa số có bằng nhau hết không?}}{${{a}}\cdot 3$ \sai{${{a}}$ và $3$ là hai thừa số khác nhau.}}
+\goiy{Lũy thừa là tích của các thừa số bằng nhau.}
+\loigiai{${{a}}\cdot{{a}}\cdot{{a}}$ là tích ba thừa số bằng nhau, viết được thành ${{a}}^3$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(3, 4, 5, 6, 7, 8, 9)
+"Bình phương của ${{a}}$" viết là
+\choice{\True ${{a}}^2$}{$2^{{{a}}}$ \sai{Số được lặp lại là ${{a}}$, nên ${{a}}$ là cơ số.}}{${{a}}\cdot 2$ \sai{Bình phương là tích hai thừa số ${{a}}$, không phải ${{a}}$ nhân $2$.}}{${{a}}^3$ \sai{Số mũ $3$ là lập phương.}}
+\goiy{Bình phương ứng với số mũ $2$.}
+\loigiai{Bình phương của ${{a}}$ là ${{a}}^2={{a}}\cdot{{a}}$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tính giá trị lũy thừa}
-\muctieu{Tính bình phương, lập phương, lũy thừa của 10.}
+\muctieu{Tính bình phương, lập phương, lũy thừa của $10$.}
 \yccd{Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
-\hinhrieng{\hinhmau{luy-thua}{co=3; mu=4}}
-\lamhinh{Chạm để bung!}{$3\cdot 3\cdot 3\cdot 3=81$.}{Chạm vào lũy thừa.}
-\cherry{Vi khuẩn sau $10$ giờ là $2^{10}=1\,024$ con!}
-\quytac{Lũy thừa của 10}{$10^n$ ($n\in\mathbb{N}^*$) là số $1$ theo sau $n$ chữ số $0$, chẳng hạn \[10^3=1\,000\]}
-\begin{thu}{$2^3=?$}
-\dung{$8$}{$2\cdot 2\cdot 2=8$.}
-\sai{$6$}{$2^3$ là $2\cdot 2\cdot 2$, không phải $2\cdot 3$!}
+\cherry{Thùng quà có $2^3$ quả. Nhớ không?}
+\begin{thu}{$2^3$ bằng bao nhiêu?}
+\dung{$8$}{$2^3=2\cdot 2\cdot 2=8$, đúng số quả trong thùng quà.}
+\sai{$6$}{$2^3$ là $2\cdot 2\cdot 2$, không phải $2\cdot 3$.}
+\sai{$5$}{$2^3$ là tích ba thừa số $2$, không phải tổng $2+3$.}
 \end{thu}
-\begin{thu}{$10^5$ có mấy chữ số $0$?}
-\dung{$5$}{$10^5=100\,000$.}
-\sai{$6$}{Số mũ bao nhiêu thì bấy nhiêu chữ số $0$.}
+\cherry{Giờ thử $3^4$. Bung ra trước đã!}
+\hinhrieng{\hinhmau{luy-thua}{co=3; mu=4}}
+\lamhinh{Chạm vào $3^4$!}{$3^4=3\cdot 3\cdot 3\cdot 3$.}{Chạm vào số to ở giữa.}
+\cherry{Nhân dần từ trái sang phải nhé.}
+\begin{thu}{$3^4$ bằng bao nhiêu?}
+\dung{$81$}{$3\cdot 3=9$; $9\cdot 3=27$; $27\cdot 3=81$.}
+\sai{$12$}{$3^4$ không phải $3\cdot 4$. Nhân bốn thừa số $3$.}
+\sai{$27$}{Đó là $3\cdot 3\cdot 3$. Còn một thừa số $3$ nữa!}
+\end{thu}
+\cherry{Việc cậu vừa làm có tên gọi riêng.}
+\dinhnghia{Phép nâng lên lũy thừa}{Phép nhân nhiều thừa số bằng nhau gọi là phép nâng lên lũy thừa.}
+\cherry{Xem tớ tính $2^5$ nhé!}
+\vidu{Tính $2^5$.}{Nhân lần lượt năm thừa số $2$. \\ $2\cdot 2=4$ \\ $4\cdot 2=8$ \\ $8\cdot 2=16$ \\ $16\cdot 2=32$ \\ Vậy $2^5=32$.}
+\cherry{Lật thẻ tìm cặp bằng nhau nào!}
+% Trò Lật thẻ (thay câu thử "5^2 bằng?"): lũy thừa ↔ giá trị, bẫy đổi chỗ cơ số, số mũ (2^5 = 32, 5^2 = 25).
+\hinhrieng{\hinhmau{lat-the}{cap=5^2|25; cap=2^5|32; cap=3^3|27}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! $5^2=25$, còn $2^5=32$.}{Bung lũy thừa thành tích rồi nhân dần.}
+\nhac{5^2}{$5^2=5\cdot 5$. Tìm thẻ có kết quả!}
+\nhac{2^5}{$2^5$ là năm thừa số $2$, khác $5^2$ đấy!}
+\nhac{3^3}{$3^3=3\cdot 3\cdot 3$. Nhân dần xem!}
+\nhac{25}{Phép nào bằng $5\cdot 5$?}
+\nhac{32}{Phép nào bằng $2\cdot 2\cdot 2\cdot 2\cdot 2$?}
+\nhac{27}{Phép nào bằng $3\cdot 3\cdot 3$?}
+\cherry{Còn $10^2$, $10^3$, $10^4$ thì sao?}
+\hinhrieng{\hinhmau{phan-loai}{o=$100$: 10^2, 10\cdot 10; o=$1\,000$: 10^3; o=$10\,000$: 10^4; o=$40$:}}
+\lamhinh{Kéo mỗi thẻ đến giá trị của nó!}{Chuẩn! Số mũ bao nhiêu thì có bấy nhiêu chữ số $0$.}{Nhân dần các thừa số $10$.}
+\nhac{10^4}{$10^4$ là bốn thừa số $10$, không phải $10\cdot 4$.}
+\nhac{10^3}{$10\cdot 10\cdot 10$ bằng mấy?}
+\nhac{10^2}{$10\cdot 10$ bằng mấy?}
+\nhac{10\cdot 10}{Mỗi lần nhân với $10$ thì thêm một chữ số $0$.}
+\cherry{Đếm chữ số $0$ là biết ngay!}
+\quytac{Lũy thừa của 10}{Với $n\in\mathbb{N}^*$, $10^n$ là số gồm chữ số $1$ và $n$ chữ số $0$ theo sau.}
+\cherry{Thử với số mũ lớn hơn nhé, \ten!}
+\begin{thu}{$10^6$ bằng bao nhiêu?}
+\dung{$1\,000\,000$}{Số mũ $6$ nên có $6$ chữ số $0$ sau chữ số $1$.}
+\sai{$60$}{$10^6$ là sáu thừa số $10$, không phải $10\cdot 6$.}
+\sai{$100\,000$}{Đếm lại: số mũ $6$ thì có mấy chữ số $0$?}
 \end{thu}
 
 \begin{exfb}
@@ -98,29 +201,24 @@ Mỗi khẳng định sau đúng hay sai?
 Tính ${{a}}^{{{n}}}$.
 \shortans{{{a^n}}}
 \saithuong{{{a*n}}}{${{a}}^{{{n}}}$ là nhân ${{n}}$ thừa số ${{a}}$, không phải ${{a}}\cdot{{n}}$.}
+\saithuong{{{a+n}}}{${{a}}^{{{n}}}$ là phép nhân các thừa số ${{a}}$, không phải phép cộng.}
+\goiy{Viết thành tích ${{n}}$ thừa số ${{a}}$ rồi nhân dần.}
 \loigiai{${{a}}^{{{n}}}$ là tích của ${{n}}$ thừa số ${{a}}$, bằng ${{a^n}}$.}
 \end{exfb}
 
 \begin{ex}
 Viết $1\,000\,000$ dưới dạng lũy thừa của $10$.
-\choice{\True $10^6$}{$10^5$ \sai{Đếm lại số chữ số $0$.}}{$10^7$ \sai{Đếm lại số chữ số $0$, không đếm chữ số $1$.}}{$6^{10}$ \sai{Cơ số là $10$ hay số mũ là $10$?}}
+\choice{\True $10^6$}{$10^5$ \sai{Đếm lại số chữ số $0$.}}{$10^7$ \sai{Chỉ đếm chữ số $0$, không đếm chữ số $1$.}}{$6^{10}$ \sai{Cơ số là $10$, số mũ là số chữ số $0$.}}
+\goiy{Số mũ bằng số chữ số $0$ đứng sau chữ số $1$.}
 \loigiai{$1\,000\,000$ có $6$ chữ số $0$ nên bằng $10^6$.}
 \end{ex}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{$2^3=6$}{\True $3^2=9$}{\True $10^4=10\,000$}{$1^5=5$}
-\loigiai{$2^3=8$; $1^5=1\cdot 1\cdot 1\cdot 1\cdot 1=1$.}
+\goiy{Bung từng lũy thừa thành tích rồi nhân dần.}
+\loigiai{$2^3=2\cdot 2\cdot 2=8$; $3^2=3\cdot 3=9$; $10^4=10\,000$; $1^5=1\cdot 1\cdot 1\cdot 1\cdot 1=1$.}
 \end{extf}
-
-\begin{exfb}
-%@ a = ngaunhien(2, 9)
-%@ b = ngaunhien(2, 5)
-Tính ${{a}}^2+{{b}}^3$.
-\shortans{{{a^2+b^3}}}
-\saithuong{{{2*a+3*b}}}{${{a}}^2$ là ${{a}}\cdot{{a}}$, không phải ${{a}}\cdot 2$.}
-\loigiai{${{a}}^2={{a^2}}$, ${{b}}^3={{b^3}}$; tổng bằng ${{a^2+b^3}}$.}
-\end{exfb}
 
 \begin{exfb}
 %@ a = chon(2, 3, 5)
@@ -130,26 +228,90 @@ Tìm số tự nhiên $n$ biết ${{a}}^n={{a^n}}$.
 \shortans{{{n}}}
 \saithuong{{{n+1}}}{Đếm lại: nhân bao nhiêu thừa số ${{a}}$ thì được ${{a^n}}$?}
 \saithuong{{{n-1}}}{Đếm lại: nhân bao nhiêu thừa số ${{a}}$ thì được ${{a^n}}$?}
+\goiy{Nhân dần ${{a}}\cdot{{a}}\cdot\ldots$ cho tới khi được ${{a^n}}$, đếm số thừa số.}
 \loigiai{${{a^n}}$ là tích của ${{n}}$ thừa số ${{a}}$, nên $n={{n}}$.}
 \end{exfb}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(11, 19)
+Một mảnh vườn hình vuông có cạnh ${{a}}$ m. Diện tích mảnh vườn là ${{a}}^2$ $\text{m}^2$. Tính diện tích đó (đơn vị $\text{m}^2$).
+\shortans{{{a*a}}}
+\saithuong{{{2*a}}}{${{a}}^2={{a}}\cdot{{a}}$, không phải ${{a}}\cdot 2$.}
+\saithuong{{{4*a}}}{Đó là chu vi. Diện tích hình vuông là cạnh nhân cạnh.}
+\goiy{${{a}}^2={{a}}\cdot{{a}}$.}
+\loigiai{Diện tích là ${{a}}^2={{a}}\cdot{{a}}={{a*a}}$ ($\text{m}^2$).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+Một khối lập phương cạnh ${{a}}$ cm có thể tích ${{a}}^3$ $\text{cm}^3$. Tính thể tích đó (đơn vị $\text{cm}^3$).
+\shortans{{{a^3}}}
+\saithuong{{{3*a}}}{${{a}}^3$ là ${{a}}\cdot{{a}}\cdot{{a}}$, không phải ${{a}}\cdot 3$.}
+\saithuong{{{a*a}}}{Đó mới là ${{a}}\cdot{{a}}$. Còn một thừa số ${{a}}$ nữa!}
+\goiy{${{a}}^3={{a}}\cdot{{a}}\cdot{{a}}$. Nhân dần từ trái sang phải.}
+\loigiai{Thể tích là ${{a}}^3={{a}}\cdot{{a}}\cdot{{a}}={{a^3}}$ ($\text{cm}^3$).}
+\end{exfb}
+
+\begin{ex}
+%@ n = chon(5, 6, 7, 8, 10, 11, 12)
+Viết $10^{{{n}}}$ ra thành số. Số đó có bao nhiêu chữ số?
+\choice{\True ${{n+1}}$}{${{n}}$ \sai{Đó là số chữ số $0$. Còn chữ số $1$ đứng đầu nữa.}}{${{n-1}}$ \sai{$10^{{{n}}}$ có ${{n}}$ chữ số $0$ sau chữ số $1$. Đếm cả hai loại.}}{${{10*n}}$ \sai{$10^{{{n}}}$ không phải $10\cdot{{n}}$.}}
+\goiy{$10^{{{n}}}$ là chữ số $1$ và ${{n}}$ chữ số $0$ theo sau.}
+\loigiai{$10^{{{n}}}$ gồm chữ số $1$ và ${{n}}$ chữ số $0$, tất cả ${{n+1}}$ chữ số.}
+\end{ex}
+
+\begin{ex}
+So sánh $2^3$ và $3^2$.
+\choice{\True $2^3<3^2$}{$2^3>3^2$ \sai{Tính từng lũy thừa rồi mới so sánh.}}{$2^3=3^2$ \sai{Hai lũy thừa có cùng hai số $2$ và $3$, nhưng giá trị có bằng nhau không? Tính thử.}}
+\goiy{Tính $2^3$ và $3^2$ rồi so sánh hai kết quả.}
+\loigiai{$2^3=8$, $3^2=9$. Vì $8<9$ nên $2^3<3^2$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhân hai lũy thừa cùng cơ số}
 \muctieu{Giữ cơ số, cộng số mũ.}
 \yccd{Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
-\hinhrieng{\hinhmau{luy-thua}{co=2; mu=3,2; thao=nhan}}
-\lamhinh{Gộp lại!}{Giữ cơ số, cộng số mũ!}{Đếm hết thừa số.}
-\nhac{6}{Đếm thừa số, đừng nhân!}
-\nhac{1}{Nhân thì thừa số nhiều thêm!}
-\quytac{Nhân}{Nhân hai lũy thừa cùng cơ số: giữ nguyên cơ số, cộng các số mũ: \[a^m\cdot a^n=a^{m+n}\] ($m$, $n$ là số tự nhiên)}
-\luuy{Quy ước $a^1=a$, nên $a^m\cdot a=a^m\cdot a^1=a^{m+1}$.}
-\begin{thu}{$3^4\cdot 3^2=?$}
-\dung{$3^6$}{$4+2=6$.}
-\sai{$3^8$}{Nhân lũy thừa: cộng số mũ, không nhân!}
-\sai{$9^6$}{Giữ nguyên cơ số nhé!}
+\cherry{$2^3\cdot 2^2$ là tích của mấy thừa số $2$?}
+\hinhrieng{\hinhmau{luy-thua}{co=2; mu=3,2; thao=nhan; chon=1,5,6}}
+\lamhinh{Chạm để bung, rồi chọn số mũ!}{Chuẩn! $3$ thừa số thêm $2$ thừa số là $5$ thừa số.}{Đếm hết các thừa số $2$.}
+\nhac{6}{Đếm thừa số, đừng nhân $3\cdot 2$!}
+\nhac{1}{Nhân thêm thì thừa số nhiều lên, không bớt đi.}
+\cherry{Thử một phép nữa, không cần bung.}
+\begin{thu}{$3^4\cdot 3^2$ bằng?}
+\dung{$3^6$}{$4$ thừa số $3$ và $2$ thừa số $3$, tất cả $6$ thừa số $3$.}
+\sai{$3^8$}{Đếm thừa số, $4$ thêm $2$ chứ không phải $4$ nhân $2$.}
+\sai{$9^6$}{Các thừa số vẫn là $3$. Cơ số giữ nguyên.}
 \end{thu}
-\luuy{Hai lũy thừa khác cơ số thì không cộng số mũ, chẳng hạn $2^3\cdot 5^2=8\cdot 25$.}
+\cherry{Cậu vừa giữ cơ số, cộng số mũ đấy!}
+\quytac{Nhân hai lũy thừa cùng cơ số}{Khi nhân hai lũy thừa cùng cơ số, ta giữ nguyên cơ số và cộng các số mũ: \[a^m\cdot a^n=a^{m+n}\] ($m$, $n$ là các số tự nhiên khác $0$)}
+\cherry{Ai nói đúng về $5^3\cdot 5^4$?}
+% Trò Ai nói sai? (thay câu đọc hiểu "5^3·5^4 bằng?"): hai lỗi kinh điển nhân số mũ, nhân cơ số.
+\hinhrieng{\hinhmau{noi-sai}{de=5^3\cdot 5^4; ban=An: Bằng $5^7$; ban=!Bình: Bằng $5^{12}$; ban=!Chi: Bằng $25^7$; ban=Dũng: Cơ số vẫn là $5$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Giữ cơ số $5$, cộng số mũ $3+4=7$.}{Giữ nguyên cơ số, cộng các số mũ.}
+\nhac{Bình}{Số mũ được cộng, không nhân. $3+4$ bằng mấy?}
+\nhac{Chi}{Cơ số giữ nguyên là $5$, không nhân $5\cdot 5$.}
+\nhac{An}{Giữ cơ số $5$, cộng số mũ $3+4=7$.}
+\nhac{Dũng}{Nhân hai lũy thừa cùng cơ số thì giữ nguyên cơ số.}
+\cherry{Thừa số không ghi số mũ thì sao?}
+\luuy{Quy ước $a^1=a$. Vì vậy $a^m\cdot a=a^m\cdot a^1=a^{m+1}$.}
+\cherry{Quay lại thùng quà! Mỗi thùng có $2^2$ quả.}
+\hinhrieng{\hinhmau{do-vat}{hang=Thùng 1: 2 hop 2; hang=Thùng 2: 2 hop 2}}
+\begin{thu}{Hai thùng có $2^2\cdot 2$ quả. Viết thành một lũy thừa?}
+\dung{$2^3$}{$2^2\cdot 2=2^2\cdot 2^1=2^{2+1}=2^3$. Đúng $8$ quả!}
+\sai{$2^2$}{Còn thừa số $2$ đứng sau. Nó có số mũ $1$.}
+\sai{$4^2$}{Cơ số giữ nguyên là $2$. Thừa số $2$ đứng sau có số mũ $1$.}
+\end{thu}
+\cherry{Khác cơ số thì có cộng số mũ được không?}
+\luuy{Chỉ khi nhân hai lũy thừa cùng cơ số mới giữ cơ số, cộng số mũ. Chẳng hạn $2^3\cdot 3^2=8\cdot 9=72$, không viết được thành $6^5$.}
+\cherry{Phép nào viết được thành một lũy thừa?}
+\hinhrieng{\hinhmau{phan-loai}{o=Gộp được: 2^3\cdot 2^4, 7\cdot 7^5; o=Không gộp được: 2^3\cdot 3^4, 5^2+5^3}}
+\lamhinh{Kéo mỗi thẻ vào đúng ô!}{Chuẩn! Phải là phép nhân và cùng cơ số.}{Có phải phép nhân không? Cơ số có giống nhau không?}
+\nhac{7\cdot 7^5}{$7=7^1$, cùng cơ số $7$ đấy!}
+\nhac{2^3\cdot 3^4}{Cơ số $2$ và $3$ khác nhau!}
+\nhac{5^2+5^3}{Đây là phép cộng! Quy tắc chỉ dùng cho phép nhân.}
+\nhac{2^3\cdot 2^4}{Cùng cơ số $2$, đang nhân với nhau.}
 
 \begin{ex}
 \vuasuc
@@ -159,6 +321,7 @@ Tìm số tự nhiên $n$ biết ${{a}}^n={{a^n}}$.
 %@ dieukien: m + n != m * n
 Viết ${{a}}^{{{m}}}\cdot{{a}}^{{{n}}}$ dưới dạng một lũy thừa.
 \choice{\True ${{a}}^{{{m+n}}}$}{${{a}}^{{{m*n}}}$ \sai{Nhân hai lũy thừa cùng cơ số: số mũ cộng hay nhân?}}{${{a*a}}^{{{m+n}}}$ \sai{Cơ số có thay đổi không?}}{${{2*a}}^{{{m+n}}}$ \sai{Cơ số có thay đổi không?}}
+\goiy{Giữ nguyên cơ số, cộng các số mũ.}
 \loigiai{Giữ cơ số ${{a}}$, cộng số mũ ${{m}}+{{n}}={{m+n}}$.}
 \end{ex}
 
@@ -167,6 +330,7 @@ Viết ${{a}}^{{{m}}}\cdot{{a}}^{{{n}}}$ dưới dạng một lũy thừa.
 %@ m = ngaunhien(3, 9)
 Viết ${{a}}^{{{m}}}\cdot{{a}}$ dưới dạng một lũy thừa.
 \choice{\True ${{a}}^{{{m+1}}}$}{${{a}}^{{{m}}}$ \sai{Thừa số ${{a}}$ đứng sau có số mũ là bao nhiêu?}}{${{a}}^{{{2*m}}}$ \sai{Hai số mũ có bằng nhau không?}}{${{a*a}}^{{{m}}}$ \sai{Cơ số có thay đổi không?}}
+\goiy{${{a}}={{a}}^1$.}
 \loigiai{${{a}}={{a}}^1$, nên ${{a}}^{{{m}}}\cdot{{a}}^1={{a}}^{{{m+1}}}$.}
 \end{ex}
 
@@ -178,8 +342,9 @@ Viết ${{a}}^{{{m}}}\cdot{{a}}$ dưới dạng một lũy thừa.
 Tìm số tự nhiên $x$ biết ${{a}}^x\cdot{{a}}^{{{m}}}={{a}}^{{{x+m}}}$.
 \shortans{{{x}}}
 \saithuong{{{x+m}}}{Đó là số mũ của tích. Cần số mũ của ${{a}}^x$.}
-\saithuong{{{(x+m)*m}}}{Nhân hai lũy thừa: số mũ được cộng hay nhân?}
-\loigiai{${{a}}^x\cdot{{a}}^{{{m}}}={{a}}^{x+{{m}}}$, nên $x+{{m}}={{x+m}}$, $x={{x}}$.}
+\saithuong{{{x+m+m}}}{$x+{{m}}={{x+m}}$. Tìm số hạng chưa biết thì lấy tổng trừ số hạng đã biết.}
+\goiy{Cộng số mũ, rồi tìm $x$ như tìm số hạng chưa biết.}
+\loigiai{${{a}}^x\cdot{{a}}^{{{m}}}={{a}}^{x+{{m}}}$, nên $x+{{m}}={{x+m}}$, $x={{x+m}}-{{m}}={{x}}$.}
 \end{exfb}
 
 \begin{exfb}
@@ -190,42 +355,93 @@ Tìm số tự nhiên $x$ biết ${{a}}^x\cdot{{a}}^{{{m}}}={{a}}^{{{x+m}}}$.
 Viết ${{a}}^{{{m}}}\cdot{{a}}^{{{n}}}\cdot{{a}}^{{{p}}}$ thành ${{a}}^k$. Tìm $k$.
 \shortans{{{m+n+p}}}
 \saithuong{{{m*n*p}}}{Nhân lũy thừa cùng cơ số: số mũ cộng hay nhân?}
+\saithuong{{{m+n}}}{Còn thừa số ${{a}}^{{{p}}}$ nữa!}
+\goiy{Gộp từng đôi: giữ cơ số, cộng các số mũ.}
 \loigiai{$k={{m}}+{{n}}+{{p}}={{m+n+p}}$.}
 \end{exfb}
 
 \begin{extf}
 Bạn An viết $2^3\cdot 3^2=6^5$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{An viết đúng}{\True Chỉ khi nhân hai lũy thừa cùng cơ số mới được cộng số mũ}{\True $2^3\cdot 3^2=72$}{$2^3\cdot 2^2=4^5$}
-\loigiai{$2^3\cdot 3^2=8\cdot 9=72$. Cùng cơ số thì giữ cơ số, chẳng hạn $2^3\cdot 2^2=2^5$.}
+\goiy{Hai lũy thừa khác cơ số thì tính từng lũy thừa rồi nhân.}
+\loigiai{$2^3\cdot 3^2=8\cdot 9=72$, không phải $6^5$. Cùng cơ số thì giữ cơ số, chẳng hạn $2^3\cdot 2^2=2^5$.}
 \end{extf}
+
+\begin{exfb}
+\vuasuc
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(2, 5)
+%@ dieukien: m + n != m * n
+Mỗi hộp có $2^{{{m}}}$ viên bi. Có $2^{{{n}}}$ hộp như thế. Số bi là $2^k$. Tìm $k$.
+\shortans{{{m+n}}}
+\saithuong{{{m*n}}}{Số bi là $2^{{{m}}}\cdot 2^{{{n}}}$. Số mũ cộng hay nhân?}
+\goiy{Số bi bằng số bi mỗi hộp nhân với số hộp.}
+\loigiai{Số bi là $2^{{{m}}}\cdot 2^{{{n}}}=2^{{{m+n}}}$, nên $k={{m+n}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(2, 6)
+%@ n = ngaunhien(2, 6)
+%@ dieukien: m * n != m + n && m * n != m + n + 1
+Viết $10^{{{m}}}\cdot 10^{{{n}}}$ ra thành số thì có bao nhiêu chữ số $0$?
+\choice{\True ${{m+n}}$}{${{m*n}}$ \sai{Nhân hai lũy thừa cùng cơ số: số mũ cộng hay nhân?}}{${{m+n+1}}$ \sai{Chỉ đếm chữ số $0$, không đếm chữ số $1$.}}{${{abs(m-n)}}$ \sai{Đây là phép nhân, số mũ được cộng.}}
+\goiy{Viết tích thành một lũy thừa của $10$ trước.}
+\loigiai{$10^{{{m}}}\cdot 10^{{{n}}}=10^{{{m+n}}}$, là số $1$ với ${{m+n}}$ chữ số $0$ theo sau.}
+\end{ex}
+
+\begin{ex}
+Viết $8\cdot 2^3$ thành một lũy thừa của $2$.
+\choice{\True $2^6$}{$16^3$ \sai{Không nhân $8$ với cơ số $2$. Viết $8$ thành lũy thừa của $2$ trước.}}{$2^4$ \sai{$8$ không phải $2^1$. $8=2\cdot 2\cdot 2$.}}{$8^3$ \sai{Viết $8$ thành lũy thừa của $2$, rồi giữ cơ số $2$.}}
+\goiy{$8=2\cdot 2\cdot 2$. Viết $8$ thành lũy thừa của $2$ trước.}
+\loigiai{$8=2^3$, nên $8\cdot 2^3=2^3\cdot 2^3=2^{3+3}=2^6$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Chia hai lũy thừa cùng cơ số}
-\muctieu{Giữ cơ số, trừ số mũ; nhận ra $a^0=1$.}
+\muctieu{Giữ cơ số, trừ số mũ; biết $a^0=1$.}
 \yccd{Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
+\cherry{$2^5:2^2$ còn lại mấy thừa số $2$?}
 \hinhrieng{\hinhmau{luy-thua}{co=2; mu=5,2; thao=chia; chon=3,7,10}}
-\lamhinh{Gạch rồi đếm!}{Giữ cơ số, trừ số mũ!}{Đếm thừa số còn lại.}
-\nhac{7}{Chia thì trừ số mũ!}
-\nhac{10}{Đừng nhân số mũ!}
-\quytac{Chia}{Chia hai lũy thừa cùng cơ số: giữ nguyên cơ số, trừ các số mũ: \[a^m:a^n=a^{m-n}\] ($a\ne 0$; $m$, $n$ là số tự nhiên, $m\ge n$)}
-\cherry{$5^3:5^3=1$, mà theo quy tắc lại bằng $5^0$.}
-\luuy{\[a^0=1\] ($a\ne 0$)}
-\begin{thu}{$5^7:5^3=?$}
-\dung{$5^4$}{$7-3=4$.}
-\sai{$5^{10}$}{Chia: trừ số mũ!}
-\sai{$1^4$}{Giữ nguyên cơ số!}
+\lamhinh{Chạm để bung, rồi chọn số mũ!}{Chuẩn! Bỏ đi $2$ thừa số, còn $3$ thừa số $2$.}{Đếm các thừa số $2$ chưa bị gạch.}
+\nhac{7}{Chia thì thừa số bớt đi, không thêm!}
+\nhac{10}{Đừng nhân $5\cdot 2$! Đếm thừa số còn lại.}
+\cherry{Số mũ bằng nhau thì sao?}
+\begin{thu}{$5^3:5^3$ bằng bao nhiêu?}
+\dung{$1$}{$5^3=125$, mà $125:125=1$.}
+\sai{$0$}{$125:125$ không bằng $0$. Một số khác $0$ chia cho chính nó được mấy?}
+\sai{$5$}{Gạch hết $3$ thừa số thì không còn thừa số $5$ nào. Tính $125:125$ xem.}
 \end{thu}
-\begin{thu}{$7^0=?$}
-\dung{$1$}{Quy ước $a^0=1$.}
-\sai{$0$}{Số mũ $0$, không phải cơ số $0$!}
+\cherry{Trừ số mũ thì $5^3:5^3=5^{3-3}=5^0$. Mà nó bằng $1$!}
+\luuy{Quy ước $a^0=1$ ($a\ne 0$).}
+\cherry{Bớt thừa số tức là trừ số mũ.}
+\quytac{Chia hai lũy thừa cùng cơ số}{Khi chia hai lũy thừa cùng cơ số (khác $0$), ta giữ nguyên cơ số và trừ các số mũ: \[a^m:a^n=a^{m-n}\quad(a\ne 0,\ m\ge n)\]}
+\cherry{Soi $5^7:5^3$ theo thẻ nhé, \ten!}
+\begin{thu}{$5^7:5^3$ bằng?}
+\dung{$5^4$}{Giữ cơ số $5$, trừ số mũ $7-3=4$.}
+\sai{$5^{10}$}{Chia thì bớt thừa số, nên trừ số mũ, không cộng.}
+\sai{$1^4$}{Thừa số còn lại vẫn là $5$. Cơ số giữ nguyên.}
 \end{thu}
-\cherry{Nhớ vi khuẩn tách đôi không?}
-\begin{thu}{Sau $10$ giờ có $2^{10}$ con, sau $7$ giờ có $2^7$ con. Gấp mấy lần?}
-\dung{$2^3=8$ lần}{$2^{10}:2^7=2^{10-7}=2^3=8$.}
-\sai{$2^{17}$ lần}{Chia thì trừ số mũ!}
-\sai{$3$ lần}{$2^3$ bằng mấy?}
+\cherry{Xếp mỗi thẻ đến giá trị của nó nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=$1$: 7^0, 100^0, 9^4:9^4; o=$7$: 7^1; o=$0$:}}
+\lamhinh{Kéo mỗi thẻ đến giá trị của nó!}{Chuẩn! Số mũ $0$ cho giá trị $1$.}{Nhớ quy ước $a^0=1$ và $a^1=a$.}
+\nhac{7^0}{Quy ước $a^0=1$, không phải $0$.}
+\nhac{100^0}{Cơ số lớn mấy, số mũ $0$ vẫn cho giá trị $1$.}
+\nhac{7^1}{Quy ước $a^1=a$.}
+\cherry{Quay lại thùng quà nhé!}
+\hinhrieng{\hinhmau{do-vat}{hang=Thùng 1: 2 hop 2; hang=Thùng 2: 2 hop 2}}
+\begin{thu}{$2^3$ quả chia đều vào $2$ thùng. Mỗi thùng mấy quả?}
+\dung{$2^3:2=2^2=4$}{$2^3:2^1=2^{3-1}=2^2=4$. Đúng như hình!}
+\sai{$2^3:2=1^3=1$}{Cơ số giữ nguyên là $2$.}
+\sai{$2^3:2=2^3=8$}{$2=2^1$, số mũ là $1$ chứ không phải $0$.}
 \end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): nối trạm 1 (tìm số mũ), trạm 3 (nhân), trạm 4 (chia) và trạm 2 (tính giá trị).
+\hinhrieng{\hinhmau{ket-sat}{cau=Viết $5\cdot 5\cdot 5$ thành $5^n$, tìm $n$|3|2, 125; cau=Biết $5^n\cdot 5^4=5^k$, tìm $k$|7|12, 1; cau=Tính $5^k:5^5$|25|2, 10}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Đếm số thừa số $5$.}
+\nhac{2}{Nhân thì giữ cơ số, cộng số mũ $3+4$.}
+\nhac{3}{Chia thì trừ số mũ $7-5$, rồi tính $5^2$.}
 
 \begin{ex}
 \vuasuc
@@ -234,10 +450,12 @@ Bạn An viết $2^3\cdot 3^2=6^5$. Mỗi khẳng định sau đúng hay sai?
 %@ m = n + ngaunhien(2, 8)
 Viết ${{a}}^{{{m}}}:{{a}}^{{{n}}}$ dưới dạng một lũy thừa.
 \choice{\True ${{a}}^{{{m-n}}}$}{${{a}}^{{{m+n}}}$ \sai{Chia hai lũy thừa cùng cơ số: số mũ cộng hay trừ?}}{${{a}}^{{{m*n}}}$ \sai{Chia hai lũy thừa cùng cơ số: số mũ nhân hay trừ?}}{$1^{{{m-n}}}$ \sai{Cơ số có thay đổi không?}}
+\goiy{Giữ nguyên cơ số, trừ các số mũ.}
 \loigiai{Giữ cơ số ${{a}}$, trừ số mũ ${{m}}-{{n}}={{m-n}}$.}
 \end{ex}
 
 \begin{exfb}
+\vuasuc
 %@ a = ngaunhien(2, 9)
 %@ n = ngaunhien(2, 8)
 %@ d = chon(1, 2)
@@ -245,29 +463,62 @@ Viết ${{a}}^{{{m}}}:{{a}}^{{{n}}}$ dưới dạng một lũy thừa.
 Tính ${{a}}^{{{m}}}:{{a}}^{{{n}}}$.
 \shortans{{{a^d}}}
 \saithuong{{{d}}}{Đó mới là số mũ. Tính tiếp giá trị lũy thừa nhé.}
+\goiy{Viết thành một lũy thừa trước, rồi tính giá trị.}
 \loigiai{${{a}}^{{{m}}}:{{a}}^{{{n}}}={{a}}^{{{d}}}={{a^d}}$.}
 \end{exfb}
 
 \begin{ex}
 Giá trị của $2\,026^0$ là
-\choice{$0$ \sai{Nhớ lại quy ước về số mũ $0$.}}{\True $1$}{$2\,026$ \sai{Nhớ lại quy ước về số mũ $0$.}}{$20\,260$ \sai{Số mũ $0$ có phải là viết thêm chữ số $0$ không?}}
-\loigiai{Quy ước $a^0=1$ với $a\ne 0$.}
-\end{ex}
-
-\begin{ex}
-%@ a = ngaunhien(2, 9)
-%@ m = ngaunhien(3, 9)
-%@ n = ngaunhien(2, 9)
-%@ p = ngaunhien(2, 9)
-%@ dieukien: m + n >= p + 2 && m + p >= n + 2 && n != p && m*n != m+n-p && m*n != m+p-n && m*n != m+n+p
-Viết ${{a}}^{{{m}}}\cdot{{a}}^{{{n}}}:{{a}}^{{{p}}}$ dưới dạng một lũy thừa.
-\choice{\True ${{a}}^{{{m+n-p}}}$}{${{a}}^{{{m+n+p}}}$ \sai{Phép chia làm số mũ tăng hay giảm?}}{${{a}}^{{{m+p-n}}}$ \sai{Lũy thừa nào đang nhân, lũy thừa nào đang chia?}}{${{a}}^{{{m*n}}}$ \sai{Nhân hai lũy thừa cùng cơ số: số mũ cộng hay nhân?}}
-\loigiai{Làm từ trái sang phải, tính ${{a}}^{{{m}}}\cdot{{a}}^{{{n}}}={{a}}^{{{m+n}}}$, rồi chia ${{a}}^{{{p}}}$ được ${{a}}^{{{m+n-p}}}$.}
+\choice{$0$ \sai{Nhớ lại quy ước về số mũ $0$.}}{\True $1$}{$2\,026$ \sai{Đó là $2\,026^1$. Nhớ lại quy ước về số mũ $0$.}}{$20\,260$ \sai{Số mũ $0$ không phải là viết thêm chữ số $0$.}}
+\goiy{Nhớ quy ước $a^0$ với $a\ne 0$.}
+\loigiai{Quy ước $a^0=1$ với $a\ne 0$, nên $2\,026^0=1$.}
 \end{ex}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $3^5:3^5=1$}{$4^6:4^2=4^3$}{\True $10^5:10^2=1\,000$}{$5^0=0$}
+\goiy{Chia hai lũy thừa cùng cơ số: giữ cơ số, trừ số mũ. Nhớ $a^0=1$.}
 \loigiai{$3^5:3^5=3^0=1$; $4^6:4^2=4^4$; $10^5:10^2=10^3=1\,000$; $5^0=1$.}
 \end{extf}
+
+\begin{exfb}
+%@ a = chon(2, 3, 5, 7)
+%@ n = ngaunhien(2, 6)
+%@ m = ngaunhien(2, 6)
+%@ dieukien: m != n && m * n != m + n
+Tìm số tự nhiên $x$ biết ${{a}}^x:{{a}}^{{{n}}}={{a}}^{{{m}}}$.
+\shortans{{{m+n}}}
+\saithuong{{{abs(m-n)}}}{$x-{{n}}={{m}}$. Tìm số bị trừ thì lấy hiệu cộng số trừ.}
+\saithuong{{{m*n}}}{Chia thì trừ số mũ, nên $x-{{n}}={{m}}$.}
+\goiy{Chia thì trừ số mũ, rồi tìm $x$ như tìm số bị trừ.}
+\loigiai{${{a}}^x:{{a}}^{{{n}}}={{a}}^{x-{{n}}}$, nên $x-{{n}}={{m}}$, $x={{m}}+{{n}}={{m+n}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(2, 5)
+%@ m = n + ngaunhien(2, 5)
+Có $2^{{{m}}}$ quả cam, xếp đều vào $2^{{{n}}}$ thùng. Mỗi thùng có $2^k$ quả. Tìm $k$.
+\shortans{{{m-n}}}
+\saithuong{{{m+n}}}{Xếp đều là phép chia. Chia thì trừ số mũ.}
+\goiy{Số quả mỗi thùng là $2^{{{m}}}:2^{{{n}}}$.}
+\loigiai{Mỗi thùng có $2^{{{m}}}:2^{{{n}}}=2^{{{m-n}}}$ quả, nên $k={{m-n}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(3, 9)
+Viết ${{a}}^{{{m}}}:{{a}}$ dưới dạng một lũy thừa.
+\choice{\True ${{a}}^{{{m-1}}}$}{${{a}}^{{{m}}}$ \sai{${{a}}={{a}}^1$, số mũ là $1$ chứ không phải $0$.}}{${{a}}^{{{m+1}}}$ \sai{Chia thì trừ số mũ, không cộng.}}{$1^{{{m}}}$ \sai{Cơ số có thay đổi không?}}
+\goiy{${{a}}={{a}}^1$.}
+\loigiai{${{a}}^{{{m}}}:{{a}}={{a}}^{{{m}}}:{{a}}^1={{a}}^{{{m-1}}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(3, 9)
+Kết quả của ${{a}}^{{{m}}}:{{a}}^{{{m}}}$ là
+\choice{\True $1$}{$0$ \sai{Một số khác $0$ chia cho chính nó được mấy?}}{${{a}}$ \sai{Trừ số mũ ${{m}}-{{m}}$ được bao nhiêu?}}{${{a}}^{{{2*m}}}$ \sai{Chia thì trừ số mũ, không cộng.}}
+\goiy{Trừ số mũ, rồi nhớ quy ước $a^0=1$.}
+\loigiai{${{a}}^{{{m}}}:{{a}}^{{{m}}}={{a}}^0=1$.}
+\end{ex}
 \end{tram}
