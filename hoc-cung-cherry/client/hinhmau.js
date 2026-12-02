@@ -105,7 +105,7 @@ export function catTuyen(params={},state={}, {tap=false,region=false,slide=false
     }
   }
   return `<svg viewBox="0 0 395 325" role="${tap||region?'group':'img'}" aria-label="${catEsc('Đường thẳng '+c+' cắt '+a+' và '+b+' tại '+A+' và '+B)}">
-    <style>.cat-label{font:italic 19px "Times New Roman",serif}.cat-number{font:16px "Times New Roman",serif}.cat-value{font:700 14px "LM Sans",system-ui,sans-serif}</style>${out}</svg>`;
+    <style>.cat-label{font:italic 19px "NewCM Toan","Times New Roman",serif}.cat-number{font:16px "NewCM Toan","Times New Roman",serif}.cat-value{font:700 14px "LM Sans",system-ui,sans-serif}</style>${out}</svg>`;
 }
 
 const CHAT_FIG_INK='#14323a';
@@ -113,7 +113,7 @@ function scaleItem(it,x,y,w,h){
   if(it.k==='w')return `<circle cx="${x}" cy="${y}" r="11" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label||'1')}</text>`;
   if(it.k==='big')return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label)}</text>`;
   if(it.k==='pom')return `<circle cx="${x}" cy="${y}" r="22" fill="#d7e87a" stroke="#8aa536" stroke-width="2"/><path d="M${x} ${y-22}q6 -10 14 -8q-4 8 -14 8" fill="#4fa34a"/><text x="${x}" y="${y+2}" dy=".35em" text-anchor="middle" font-size="22" font-weight="700" fill="${CHAT_FIG_INK}" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label||'?')}</text>`;
-  return `<path d="M${x-18} ${y+20}q-6 -22 8 -30l-2 -8h24l-2 8q14 8 8 30z" fill="#f2b14a" stroke="#b9770e" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-style="italic" font-family="Times New Roman" fill="${CHAT_FIG_INK}">${catEsc(it.label||'x')}</text>`;
+  return `<path d="M${x-18} ${y+20}q-6 -22 8 -30l-2 -8h24l-2 8q14 8 8 30z" fill="#f2b14a" stroke="#b9770e" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-style="italic" font-family="NewCM Toan,Times New Roman,serif" fill="${CHAT_FIG_INK}">${catEsc(it.label||'x')}</text>`;
 }
 function drawScale(o={}){
   const cx=210,py=60,half=140,a=(({bal:0,L:-9,R:9})[o.tilt||'bal'])*Math.PI/180;
@@ -243,15 +243,15 @@ function drawEquation(o={}){
   const ext=t=>{const b=parse(t).b;if(!isMB(b))return[26,22];const q=box(b);return[q.up-10,q.dn+10]};
   const relW=r=>r==='⇔'?40:30;
   const draw=(t,x,y,c,key)=>{const p=parse(t),w=tw(t),col=c||CHAT_FIG_INK;let g='',xx=x;
-    if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="28" fill="${col}" font-family="Times New Roman">${p.sg}</text>`;xx+=30}
+    if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="28" fill="${col}" font-family="NewCM Toan,Times New Roman,serif">${p.sg}</text>`;xx+=30}
     const bw=bodyW(p.b);
-    if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${d}</text>`}
-    else if(isMB(p.b))g+=`<g font-family="Times New Roman">${box(p.b).draw(xx+2,y+10,col)}</g>`;
-    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="Times New Roman" fill="${col}">${termSpans(p.b)}</text>`;
+    if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="NewCM Toan,Times New Roman,serif">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="NewCM Toan,Times New Roman,serif">${d}</text>`}
+    else if(isMB(p.b))g+=`<g font-family="NewCM Toan,Times New Roman,serif">${box(p.b).draw(xx+2,y+10,col)}</g>`;
+    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="NewCM Toan,Times New Roman,serif" fill="${col}">${termSpans(p.b)}</text>`;
     if(o.tap&&key){const[u,d]=ext(t),hh=Math.max(56,u+d+6);g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(termSpeak(t))}" x="${x-4}" y="${y-Math.max(28,u+3)}" width="${w}" height="${hh}" rx="10" fill="transparent"><title>${catEsc(termSpeak(t))}</title></rect>`}
     return g};
-  const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Be Vietnam Pro">=</text>`:
-    `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Times New Roman">${catEsc(r)}</text>`;
+  const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="NewCM Toan,Times New Roman,serif">=</text>`:
+    `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="NewCM Toan,Times New Roman,serif">${catEsc(r)}</text>`;
   // dàn từng dòng: tỉ lệ thu nhỏ k, chiều cao thẻ RH
   const lay=rows.map(r=>{
     const segs=r.segs,rels=r.rels,tot=segs.map(s=>s.reduce((t,z)=>t+tw(z),0));

@@ -72,6 +72,7 @@ const head0 = R('client/head.html');
 let head = head0.slice(0, head0.indexOf('</style>'));
 // Phông nội dung LM Sans: bản thật tải file riêng (public/phong/), artifact không có máy chủ nên nhúng data URI
 for (const w of ['400', '700']) head = must(head, `url(/phong/lmsans-${w}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/lmsans-${w}.woff2`, import.meta.url)).toString('base64')})`);
+for (const k of ['thuong', 'nghieng']) head = must(head, `url(/phong/newcm-${k}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/newcm-${k}.woff2`, import.meta.url)).toString('base64')})`);
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/jbar.css') + `
 .btn[disabled]{opacity:.6}

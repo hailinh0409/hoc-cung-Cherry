@@ -9,7 +9,7 @@
 
 const LT_W = 340, LT_INK = '#14323a', LT_A = '#0f7a6e', LT_B = '#c2410c', LT_OK = '#1f8a57';
 const ltEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LT_FONT = 'font-family="Times New Roman, Times, serif"';
+const LT_FONT = 'font-family="NewCM Toan, Times New Roman, Times, serif"';
 
 // Cơ số: {kind: 'chu'|'so'|'ps', t (chữ hoặc số đã đổi − và dấu phẩy), a, b (tử, mẫu), neg}
 export function ltBase(co) {

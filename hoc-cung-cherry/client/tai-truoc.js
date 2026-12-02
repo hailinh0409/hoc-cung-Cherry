@@ -120,7 +120,9 @@ function ttLamAm(ct) {
 }
 function ttPhong() {
   if (typeof document === 'undefined' || !document.fonts || !document.fonts.load) return Promise.resolve();
-  return Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 16px "LM Sans"', 'Aă')));
+  // + phông chữ toán của hình mẫu (NewCM Toan, client/head.html): đứng và nghiêng
+  return Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 16px "LM Sans"', 'Aă'))
+    .concat(['16px', 'italic 16px'].map(f => document.fonts.load(f + ' "NewCM Toan"', 'x2='))));
 }
 
 /* Nút bắt đầu ở trạng thái chờ cho tới khi tải xong (hoặc hết giờ). Đã có trong bộ nhớ đệm thì gần như tức thì:

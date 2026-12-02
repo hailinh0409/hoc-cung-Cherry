@@ -61,7 +61,7 @@ export function ctSpans(src, F = 18, o, lead = 0) {
     if (q.op) gap += CT_GAP * F;
     const dy = q.sup !== up ? ` dy="${+(q.sup ? -CT_RISE * F : CT_RISE * F).toFixed(2)}"` : '';
     const dx = gap ? ` dx="${+gap.toFixed(2)}"` : '';
-    s += `<tspan${dy}${dx}${q.it ? ' font-style="italic"' : ''}${q.t === '√' ? ' font-family="Times New Roman,Times,serif"' : ''}${q.sup ? ` font-size="${+(F * CT_SUP).toFixed(2)}"` : ''}>${ctEsc(q.t)}</tspan>`;
+    s += `<tspan${dy}${dx}${q.it ? ' font-style="italic"' : ''}${q.t === '√' ? ' font-family="NewCM Toan,Times New Roman,Times,serif"' : ''}${q.sup ? ` font-size="${+(F * CT_SUP).toFixed(2)}"` : ''}>${ctEsc(q.t)}</tspan>`;
     gap = q.op ? CT_GAP * F : 0; // khoảng sau dấu: cộng vào mảnh kế tiếp (tspan rỗng bị máy cũ bỏ qua)
     up = q.sup;
   }
