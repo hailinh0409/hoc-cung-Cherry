@@ -74,6 +74,28 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
   | Tổng kết trạm | 3 sao `an-mung`, 1–2 sao `khen`, 0 sao `dong-vien` |
   | Thoát trạm (nút ×, "Về bản đồ") | `tam-biet` (Cherry vẫy tay "Hẹn gặp lại" 0,7 giây) |
 
+### Trò chơi trong trạm (thầy chốt 02/12/2026)
+- **Ba chỗ đặt, không gắn vào câu lấy sao.**
+  - ① Bước khám phá: trò thay "tình huống + câu thử", em tự thấy quy luật, rồi Cherry gọi tên và hiện thẻ.
+  - ② Xen giữa phần luyện: trò thay một câu thử, để ngắt chuỗi câu chọn.
+  - ③ Cuối bài: Két sắt nối các trạm.
+  - *Vì sao:* sao là phần chấm điểm. Trò có độ dài khác nhau, chơi lại được, nên không đem chấm sao.
+- **Trong trạm chỉ dùng MỘT màn của trò.** Trọn bộ các màn để ở Góc đố, mở sau khi học xong bài.
+  - *Vì sao:* các màn của một trò trải qua nhiều bài, đưa hết vào là dùng ý chưa học; trạm có khuôn 8–11 lượt.
+- **Trò thay chỗ một câu thử, không chèn thêm.** Nhờ vậy trạm không dài ra. Riêng Két sắt cuối bài là màn thêm.
+- **Viết trong `.tex` như một hình mẫu:** `\hinhrieng{\hinhmau{tên}{…}}` + `\lamhinh{lệnh}{khen}{gợi ý}` + `\nhac{…}{…}`.
+  Mã trò là file riêng `public/hm/<tên>.js`, chỉ tải khi bài cần.
+  - `the-gop` (Thẻ gộp): `the=3x^2y, 2xy^2, 5x^2y, -xy^2, 4xy^2`. Kéo thẻ chồng lên nhau; cùng phần biến thì gộp, khác thì nhắc `\nhac{khac}`.
+  - `lat-the` (Lật thẻ tìm cặp): `cap=2x\cdot 3xy|6x^2y; …` (2–4 cặp). Lật lệch thì nhắc `\nhac{thẻ lật trước}`. Nên có một cặp bẫy dấu.
+  - `noi-sai` (Ai nói sai?): `de=biểu thức; ban=An: câu; ban=!Chi: câu sai` (2–4 bạn, `!` = nói sai). Em đánh ✓/✗ từng bạn; nhắc `\nhac{tên}`.
+  - `ket-sat` (Két sắt): `cau=câu hỏi|đáp số|số nhiễu, số nhiễu` (2–4 câu, câu sau dùng đáp số câu trước). Báo câu đầu tiên sai; nhắc `\nhac{số câu}`.
+- **k8-b1:**
+  - trạm 2: Lật thẻ thay câu "−2x·3xy viết gọn thành?";
+  - trạm 3: Ai nói sai thay câu "Bậc của 2x·x²y?";
+  - trạm 4: Thẻ gộp thay câu "Gộp 3x²y+5xy² được không?";
+  - Két sắt ở cuối trạm 4, sau phần khép vòng hai thùng quà.
+  - Trạm 1 không gắn trò (đã có hai thùng quà + kéo thả).
+
 ## 4. Trình bày trên điện thoại
 
 - **Mỗi màn đọc hết không cuộn.** Thẻ dài thì tách. Lời Cherry ngắn nhất có thể, hình nói thay chữ.

@@ -91,7 +91,8 @@ export function ctSvg(src, cx, cy, F = 18, { cls = 'hs-so', fill = '', anchor = 
   const parts = ctDoan(src, chu);
   const body = parts.map((d, i) => d.math ? ctSpans(d.t, F, undefined, i ? 3 : 0)
     : `<tspan class="hs-txt"${i ? ' dx="3"' : ''} font-size="${+(F * .86).toFixed(2)}"${fill ? ` style="fill:${fill}"` : ''}>${ctEsc(d.t.trim())}</tspan>`).join('');
-  return `<text class="${cls}" x="${+cx.toFixed(2)}" y="${+(cy + F * .35).toFixed(2)}" font-size="${F}" text-anchor="${anchor}"${fill ? ` fill="${fill}"` : ''}>${body}</text>`;
+  // màu đặt bằng style: lớp .hs-so trong CSS có fill riêng, đè thuộc tính fill (02/12/2026: chữ vàng trên nền tối bị thành màu mực)
+  return `<text class="${cls}" x="${+cx.toFixed(2)}" y="${+(cy + F * .35).toFixed(2)}" font-size="${F}" text-anchor="${anchor}"${fill ? ` fill="${fill}" style="fill:${fill}"` : ''}>${body}</text>`;
 }
 // HTML (dòng chữ dưới hình): số mũ thành <sup>
 export const ctHtml = src => ctEsc(ctTex(src)).replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => `<sup>${a ?? b}</sup>`)

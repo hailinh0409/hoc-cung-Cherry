@@ -22,6 +22,9 @@ import { luoi, luoiPick, luoiReady, luoiCheck, luoiFinish } from './luoi.js';
 import { doiXung, doiXungPick, doiXungReady, doiXungCheck, doiXungFinish } from './doixung.js';
 import { chonChu, chonChuPick, chonChuReady, chonChuCheck, chonChuFinish } from './chonchu.js';
 import { theGop, theGopPick, theGopReady, theGopCheck, theGopFinish } from './thegop.js';
+import { latThe, latThePick, latTheReady, latTheCheck, latTheFinish } from './latthe.js';
+import { noiSai, noiSaiPick, noiSaiReady, noiSaiCheck, noiSaiFinish } from './noisai.js';
+import { ketSat, ketSatPick, ketSatReady, ketSatCheck, ketSatFinish } from './ketsat.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
 // Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
@@ -45,6 +48,9 @@ export const KEO_THA = {
   'chon-chu': { draw: chonChu, pick: chonChuPick, ready: chonChuReady, check: chonChuCheck, finish: chonChuFinish, keo: '', hint: 'Chạm chọn cụm chữ' },
   // trò trong trạm (02/12/2026): Thẻ gộp — kéo thẻ chồng lên thẻ cùng phần biến để gộp
   'the-gop': { draw: theGop, pick: theGopPick, ready: theGopReady, check: theGopCheck, finish: theGopFinish, keo: 'Kéo thẻ chồng lên thẻ khác nhé!' },
+  'lat-the': { draw: latThe, pick: latThePick, ready: latTheReady, check: latTheCheck, finish: latTheFinish, keo: '', hint: 'Chạm để lật thẻ' },
+  'noi-sai': { draw: noiSai, pick: noiSaiPick, ready: noiSaiReady, check: noiSaiCheck, finish: noiSaiFinish, keo: '', hint: 'Đánh dấu từng bạn' },
+  'ket-sat': { draw: ketSat, pick: ketSatPick, ready: ketSatReady, check: ketSatCheck, finish: ketSatFinish, keo: '', hint: 'Chọn số cho từng câu' },
   // nhóm D (30/11/2026): chọn rồi Kiểm tra như tinh-buoc (kiểu can)
   'tap-nghiem': { draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish, hint: 'Chọn trên hình' },
   'cot-doc': { draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish, hint: 'Chọn số để chia' },

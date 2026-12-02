@@ -7,7 +7,7 @@
 % Sửa 01/12/2026 sau học thử trên điện thoại: hai thùng xếp chồng (An trên, Bình dưới), tên bên trái, để hình hẹp và cao, nhãn x, tên đọc rõ.
 % Hình hộp 3x, x, y (TikZ): mở trạm 2 (viết gọn thể tích 3x·x·y thành 3x^2y).
 % Chat viết lại 01/12/2026 theo docs/ban-do-tram/chuan-su-pham.md: trạm 1–3 nguyên mẫu D, trạm 4 nguyên mẫu B (thẻ đồng dạng là D).
-% Hình: trạm 1, 2, 3 \hinhmau{phan-loai}; trạm 4 \hinhmau{dang-thuc} (3a+5a=8a rồi 3x^2y+5x^2y=8x^2y) và trò \hinhmau{the-gop} (gộp thẻ cùng phần biến). Câu lấy sao giữ nguyên.
+% Hình: trạm 1, 2, 3 \hinhmau{phan-loai}; trạm 4 \hinhmau{dang-thuc} (3a+5a=8a rồi 3x^2y+5x^2y=8x^2y) và trò \hinhmau{the-gop} (gộp thẻ cùng phần biến); trò trạm 2 \hinhmau{lat-the}, trạm 3 \hinhmau{noi-sai}, cuối bài (trạm 4) \hinhmau{ket-sat}. Câu lấy sao giữ nguyên.
 % Sửa 01/12/2026 sau khi thầy học thử trên điện thoại (mỗi màn đọc hết không cuộn): mỗi thẻ một ý, ví dụ tách khỏi thẻ,
 % \luuy nhiều ý tách ra, mỗi ý kèm một câu thử; thẻ hệ số, phần biến tách khỏi thẻ đơn thức thu gọn.
 % Sửa 01/12/2026 theo bản tự đánh giá thầy duyệt: đủ ý định nghĩa (một số, một biến đứng riêng); thẻ hệ số, phần biến
@@ -175,13 +175,16 @@ Cho $A=-x^2y^3$, $B=\sqrt{2}\,xy$, $C=x^2+1$. Biểu thức nào là đơn thứ
 \nhac{2x\cdot 3xy}{Còn hai số $2$ và $3$, và $x$ xuất hiện hai lần!}
 \cherry{Thu gọn là làm như cậu vừa làm.}
 \quytac{Thu gọn đơn thức}{Để thu gọn một đơn thức, ta nhân các số với nhau và nhân các lũy thừa của cùng một biến với nhau.}
-\cherry{Có số âm thì sao? Thử nhé!}
-\begin{thu}{$-2x\cdot 3xy$ viết gọn thành?}
-\dung{$-6x^2y$}{$(-2)\cdot 3=-6$; $x\cdot x=x^2$; còn $y$.}
-\sai{$6x^2y$}{Dấu của $-2$ đâu rồi? Số âm nhân số dương được số âm.}
-\sai{$x^2y$}{Các số nhân với nhau, không cộng. $(-2)\cdot 3$ bằng mấy?}
-\sai[k6-b6:3]{$-6xy$}{$x$ xuất hiện hai lần. $x\cdot x$ bằng mấy?}
-\end{thu}
+\cherry{Có số âm thì sao? Lật thẻ tìm cặp nhé!}
+% Trò Lật thẻ (02/12/2026, thay câu thử "-2x·3xy viết gọn thành?"): 3 cặp phép tính ↔ kết quả, có bẫy dấu (6x^2y và -6x^2y).
+\hinhrieng{\hinhmau{lat-the}{cap=2x\cdot 3xy|6x^2y; cap=-2x\cdot 3xy|-6x^2y; cap=x\cdot 4x|4x^2}}
+\lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Nhân số với số, giữ đúng dấu.}{Nhân các số với nhau, nhân các lũy thừa cùng biến.}
+\nhac{2x\cdot 3xy}{$2\cdot 3=6$ là số dương. Tìm thẻ không có dấu trừ!}
+\nhac{-2x\cdot 3xy}{$(-2)\cdot 3$ là số âm. Tìm thẻ có dấu trừ!}
+\nhac{x\cdot 4x}{$x\cdot x=x^2$. Tìm thẻ có $x^2$!}
+\nhac{6x^2y}{Phép nhân nào ra $6x^2y$? Để ý dấu!}
+\nhac{-6x^2y}{Số âm nhân số dương được số âm. Tìm thẻ có $-2$!}
+\nhac{4x^2}{Phép nhân nào chỉ có biến $x$?}
 \cherry{Giờ số mũ lớn hơn. Xem tớ làm nhé!}
 \vidu{Thu gọn $-2x^2y\cdot 3xy^3$.}{Nhóm số với số, biến với biến. Nhân lũy thừa của cùng một biến thì cộng các số mũ. \\ $-2x^2y\cdot 3xy^3$ \\ $=(-2\cdot 3)(x^2\cdot x)(y\cdot y^3)$ \\ $=-6x^3y^4$}
 \cherry{Thu gọn $x^2y\cdot 4x$ thì $x^2\cdot x$ bằng gì?}
@@ -288,11 +291,13 @@ Thu gọn đơn thức $\dfrac{1}{2}x^2y\cdot(-4xy)$.
 \nhac{x}{$x=x^1$ nên bậc là $1$!}
 \nhac{-3y}{Hệ số không tính vào bậc. $y=y^1$!}
 \cherry{Đơn thức chưa thu gọn thì thu gọn trước đã, \ten.}
-\begin{thu}{Bậc của $2x\cdot x^2y$?}
-\dung{$4$}{Thu gọn được $2x^3y$, bậc $3+1=4$.}
-\sai{$3$}{Còn biến $x$ trong $2x$ nữa. Thu gọn trước rồi cộng số mũ.}
-\sai{$5$}{Hệ số $2$ không tính vào bậc. Thu gọn trước rồi cộng số mũ các biến.}
-\end{thu}
+% Trò Ai nói sai? (02/12/2026, thay câu thử "Bậc của 2x·x^2y?"): em xét cả bốn ý thu gọn, hệ số, phần biến, bậc.
+\hinhrieng{\hinhmau{noi-sai}{de=2x\cdot x^2y; ban=An: Thu gọn được $2x^3y$; ban=Bình: Hệ số là $2$; ban=!Chi: Bậc là $3$; ban=Dũng: Phần biến là $x^3y$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Thu gọn được $2x^3y$, bậc là $3+1=4$.}{Thu gọn trước, rồi xét từng câu.}
+\nhac{Chi}{Thu gọn được $2x^3y$. Cộng số mũ của cả $x$ và $y$!}
+\nhac{An}{$x\cdot x^2=x^3$, nên thu gọn được $2x^3y$.}
+\nhac{Bình}{Hệ số là phần số của $2x^3y$.}
+\nhac{Dũng}{Phần biến là phần còn lại sau hệ số.}
 
 \begin{ex}
 \vuasuc
@@ -412,6 +417,13 @@ Cho đơn thức $M=-{{a}}x^{{{m}}}y^2$. Mỗi khẳng định sau đúng hay sa
 \sai{$8x^2$}{Cộng đơn thức đồng dạng thì giữ nguyên phần biến $x$.}
 \sai{$15x$}{Cộng hai hệ số $3+5$, không nhân.}
 \end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (02/12/2026, thử thách cuối bài): nối thu gọn (trạm 2), bậc (trạm 3), cộng trừ đồng dạng (trạm 4).
+\hinhrieng{\hinhmau{ket-sat}{cau=Thu gọn $2x\cdot 3xy$ được $ax^2y$. $a$ = ?|6|5, 8; cau=Bậc của $ax^2y$ là?|3|2, 6; cau=$ax^2y-10x^2y=cx^2y$. $c$ = ?|-4|4, -16}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$2\cdot 3=6$; $x\cdot x=x^2$.}
+\nhac{2}{Bậc là tổng số mũ các biến, bằng $2+1$.}
+\nhac{3}{Đồng dạng: tính $6-10$, giữ nguyên $x^2y$.}
 
 \begin{ex}
 \vuasuc

@@ -1259,6 +1259,73 @@ function theGopFields(source, error) {
 }
 HINH_B.set('phan-loai', phanLoaiFields).set('dien-tich', dienTichFields); // nhóm E: \lamhinh + chọn → Kiểm tra như nhóm B
 HINH_B.set('the-gop', theGopFields); // trò Thẻ gộp trong trạm (client/thegop.js)
+// Ba trò trong trạm (02/12/2026, k8-b1): lật thẻ tìm cặp, ai nói sai, két sắt tiếp sức.
+const troFields = (ten, keys, source, error) => {
+  const out = [];
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*([\s\S]*)$/.exec(field) || [];
+    if (!keys.includes(key)) { error('Hình ' + ten + ' không có tham số ' + (key || field) + ' (dùng ' + keys.map(k => k + '=').join(', ') + ')'); continue; }
+    out.push([key, value.trim()]);
+  }
+  return out;
+};
+const boDo = s => String(s).replace(/^\$(.*)\$$/, '$1').trim();
+//   \hinhmau{lat-the}{cap=2x\cdot 3xy|6x^2y; cap=-2x\cdot 3xy|-6x^2y; cap=x\cdot 4x|4x^2}   2–4 cặp; \nhac{thẻ}{…} khi lật lệch
+function latTheFields(source, error) {
+  const caps = troFields('lat-the', ['cap'], source, error).map(([, v]) => v.split('|').map(boDo));
+  if (caps.length < 2 || caps.length > 4) error('Hình lat-the cần 2–4 cặp (mỗi cặp cap=thẻ|thẻ)');
+  caps.forEach(c => { if (c.length !== 2 || !c[0] || !c[1]) error('Hình lat-the: mỗi cặp viết cap=thẻ|thẻ'); });
+  const ok = caps.filter(c => c.length === 2), n = ok.length;
+  // xếp chỗ cố định, hai thẻ cùng cặp không đứng cạnh nhau: mặt trước theo thứ tự, mặt sau lệch đi hai (2 cặp thì xen kẽ)
+  const the = [], cap = [];
+  if (n === 2) for (const [i, k] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { the.push(ok[i][k]); cap.push(i); }
+  else for (let i = 0; i < n; i++) { the.push(ok[i][0]); cap.push(i); const j = (i + 2) % n; the.push(ok[j][1]); cap.push(j); }
+  for (const t of the) if (plDai(t) > 12) error('Hình lat-the: thẻ ' + t + ' dài quá (tối đa 12 kí tự)');
+  if (new Set(the).size < the.length) error('Hình lat-the: có hai thẻ giống nhau');
+  return { the, cap };
+}
+//   \hinhmau{noi-sai}{de=2x\cdot x^2y; ban=An: Thu gọn được $2x^3y$; ban=!Chi: Bậc là $3$}   2–4 bạn, dấu ! = nói sai; \nhac{tên}{…}
+function noiSaiFields(source, error) {
+  const p = { de: '', ten: [], loi: [], sai: [] };
+  for (const [key, v] of troFields('noi-sai', ['de', 'ban'], source, error)) {
+    if (key === 'de') { p.de = boDo(v); continue; }
+    const cut = v.indexOf(':');
+    if (cut < 0) { error('Hình noi-sai: mỗi bạn viết ban=Tên: câu nói (thêm ! trước tên nếu bạn ấy nói sai)'); continue; }
+    let ten = v.slice(0, cut).trim();
+    const sai = ten.startsWith('!');
+    if (sai) ten = ten.slice(1).trim();
+    const loi = v.slice(cut + 1).trim();
+    if (!ten || !loi) { error('Hình noi-sai: bạn thiếu tên hoặc câu nói'); continue; }
+    if (plDai(loi) > 24) error('Hình noi-sai: câu của ' + ten + ' dài quá (tối đa 24 kí tự)');
+    p.ten.push(ten); p.loi.push(loi); p.sai.push(sai);
+  }
+  if (!p.de) error('Hình noi-sai cần de= (biểu thức các bạn cùng nói tới)');
+  if (p.ten.length < 2 || p.ten.length > 4) error('Hình noi-sai cần 2–4 bạn (ban=)');
+  if (!p.sai.some(Boolean)) error('Hình noi-sai: cần ít nhất một bạn nói sai (thêm ! trước tên)');
+  if (new Set(p.ten).size < p.ten.length) error('Hình noi-sai: hai bạn trùng tên');
+  p.the = p.ten.slice();
+  return p;
+}
+//   \hinhmau{ket-sat}{cau=Thu gọn $2x\cdot 3xy$ được $ax^2y$. $a$ = ?|6|5,8; …}   2–4 câu: câu|đáp số|các số nhiễu; \nhac{số câu}{…}
+function ketSatFields(source, error) {
+  const p = { cau: [], chon: [], dap: [] };
+  troFields('ket-sat', ['cau'], source, error).forEach(([, v], c) => {
+    const [cau, dap, nhieu] = v.split('|').map(x => (x ?? '').trim());
+    if (!cau || !dap || !nhieu) { error('Hình ket-sat: câu ' + (c + 1) + ' viết cau=câu hỏi|đáp số|số nhiễu, số nhiễu'); return; }
+    if (plDai(cau) > 34) error('Hình ket-sat: câu ' + (c + 1) + ' dài quá (tối đa 34 kí tự)');
+    const ns = tachDanhSach(nhieu).map(boDo);
+    if (ns.length < 1 || ns.length > 3) error('Hình ket-sat: câu ' + (c + 1) + ' cần 1–3 số nhiễu');
+    if (ns.includes(boDo(dap))) error('Hình ket-sat: câu ' + (c + 1) + ' có số nhiễu trùng đáp số');
+    // xếp ô chọn: tăng dần nếu đều là số, để chỗ đáp số không cố định
+    const chon = [boDo(dap), ...ns], so = chon.every(x => /^[-−]?\d+([.,]\d+)?$/.test(x));
+    if (so) chon.sort((a, b) => parseFloat(a.replace('−', '-').replace(',', '.')) - parseFloat(b.replace('−', '-').replace(',', '.')));
+    p.cau.push(cau); p.dap.push(boDo(dap)); p.chon.push(chon);
+  });
+  if (p.cau.length < 2 || p.cau.length > 4) error('Hình ket-sat cần 2–4 câu (cau=)');
+  p.the = p.cau.map((_, c) => String(c + 1));
+  return p;
+}
+HINH_B.set('lat-the', latTheFields).set('noi-sai', noiSaiFields).set('ket-sat', ketSatFields);
 HINH_B.set('luoi', luoiFields).set('doi-xung', doiXungFields).set('chon-chu', chonChuFields); // nhóm G: lưới ô vuông, đối xứng, chọn cụm chữ (lib/luoi.js)
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
