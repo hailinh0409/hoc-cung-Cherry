@@ -47,7 +47,7 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
 - **Nhịp tương tác: không quá 2 câu chọn phương án liền nhau** trong một trạm (thẻ, ví dụ đứng giữa không ngắt chuỗi). Thầy chốt 01/12/2026. Xen bằng kiểu app đã có:
   - kéo thả `\hinhmau{phan-loai}` để phân loại, xếp vào nhóm, hoặc **ghép phép tính với kết quả** (nhãn ô là kết quả, thêm một ô bẫy không có thẻ cho lỗi hay gặp);
   - `\hinhmau{luy-thua}{… thao=nhan}` để chạm bung lũy thừa rồi chọn số mũ.
-  - Ở k8-b1: trạm 1 câu số thực → kéo thả "Đơn thức / Không phải"; trạm 2 câu $x^2y\cdot 4x$ → hình $x^2\cdot x^1=x^{\square}$; trạm 3 câu "bậc của $-7$" → kéo thả theo bậc (Bậc 0, Bậc 1, Không có bậc); trạm 4 câu "đồng dạng với $2x^2y$" → kéo vào nhóm đồng dạng $x^2y$ / $xy^2$, câu $5xy-8xy$ → kéo phép tính đến kết quả (ô bẫy $-3x^2y^2$).
+  - Ở k8-b1: trạm 1 câu số thực → kéo thả "Đơn thức / Không phải"; trạm 2 câu $x^2y\cdot 4x$ → hình $x^2\cdot x^1=x^{\square}$; trạm 3 câu "bậc của $-7$" → kéo thả theo bậc (Bậc 0, Bậc 1, Không có bậc); trạm 4 câu $5xy-8xy$ → kéo phép tính đến kết quả, có ô $0$ cho $3xy-3xy$ (soát 02/12/2026: bỏ ô bẫy $-3x^2y^2$ để em gặp kết quả bằng $0$ trước câu lấy sao; bỏ màn kéo vào nhóm đồng dạng vì lặp Thẻ gộp).
   - *Vì sao:* toàn câu chọn thì học sinh dễ đoán, đọc lướt; kéo, chạm buộc nhìn từng đối tượng. Lỗi hay gặp vẫn giữ, nằm trong `\nhac` của từng thẻ.
   - `kiem-tram.mjs` cảnh báo trạm có quá 2 câu chọn liền nhau. Kiểu app chưa có (gõ số mũ, điền đáp số ngay trong chat) thì không tự chế, ghi đề xuất cho thầy.
 - **Màn nào cũng có một câu ngắn của Cherry.** Thầy chốt 01/12/2026.
@@ -94,6 +94,11 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
   - trạm 3: Ai nói sai thay câu "Bậc của 2x·x²y?";
   - trạm 4: Thẻ gộp thay câu "Gộp 3x²y+5xy² được không?";
   - Két sắt ở cuối trạm 4, sau phần khép vòng hai thùng quà.
+  - Soát sư phạm 02/12/2026 (thầy duyệt):
+    - trạm 2: hình bung $x^2\cdot x$ đứng **trước** ví dụ, để ví dụ không nói "cộng số mũ" trước khi em tự thấy;
+    - Két sắt không dùng lại phép tính đã gặp trong trạm (đổi $2x\cdot 3xy$ thành $-2x\cdot 4xy$), kẻo em nhớ đáp số thay vì tính;
+    - lời gợi ý "đã thu gọn" ghi "chỉ còn một số (số $1$ thì không viết)", vì $x^2y$ cũng đã thu gọn;
+    - câu lấy sao có trường hợp nào (như kết quả bằng $0$) thì chat phải có trước.
   - Trạm 1 không gắn trò (đã có hai thùng quà + kéo thả).
 
 ## 4. Trình bày trên điện thoại
