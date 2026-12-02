@@ -1266,13 +1266,24 @@ function classCard(){const w=weekId(),k=ACC.khoi,mates=PLAYERS.filter(p=>p.khoi=
   return `<div class="ccard"><div class="qhd"><b>Thử thách cả khối ${esc(k)}</b><small>Tuần này</small></div><p>Cả khối làm đúng <b>${goal}</b> câu mới. Em góp từ ${CV_KHOI_GOP} câu: <b>+${CV.khoi}</b> ${cvIco(18)}</p>
     <div class="ccbar"><i style="width:${Math.min(100,sum/goal*100)}%"></i><span>${sum}/${goal} câu</span></div>${done&&got?'<div class="qok2">Đã nhận thưởng tuần này ✓</div>':done&&mine>=CV_KHOI_GOP?`<button class="btn sm" id="ccB">Nhận +${CV.khoi} ${cvIco(16)}</button>`:`<small>Em đã góp ${mine}/${CV_KHOI_GOP} câu.</small>`}</div>`}
 
-/* ---------- hướng dẫn lần đầu ---------- */
-function tutorial(){const S=[['Chào em, mình là Cherry!','Mình sẽ đồng hành cùng em cả năm học. Mỗi ngày học một chút là đủ để giỏi lên nhiều đó!'],
-  ['Hành trình kho báu','Bản đồ gồm mọi chương của cả năm. Mỗi chương có 3 màn: Nhận biết, Thông hiểu, Vận dụng. Qua màn 2 là mở được chương tiếp theo.'],
-  ['Nhiệm vụ hôm nay','Mỗi ngày có 3 nhiệm vụ nhỏ. Xong cả 3 được mở rương, có khi còn được tặng đồ!'],
-  ['Cửa hàng Cherry','Mọi XP em kiếm được dùng để mua mũ, kính, khung, nền và danh hiệu cho avatar. Có hàng trăm món để sưu tầm!'],
-  ['Thi đấu và bảng tiến bộ','Thi đấu để leo bậc từ Đồng lên Thách Đấu. Bảng Tiến bộ tuần làm mới mỗi thứ Hai, ai chăm cũng có thể đứng đầu.']];let i=0;
-  const go=()=>{overlay(`<div style="width:110px;margin:0 auto">${cherrySVG('y-tuong')}</div><h2 style="font-size:28px">${S[i][0]}</h2><p>${S[i][1]}</p><div class="tdots">${S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="btn" id="tn">${i<S.length-1?'Tiếp':'Bắt đầu thôi!'}</button>${i<S.length-1?'<button class="btn alt" id="ts">Bỏ qua</button>':''}`);
+/* ---------- hướng dẫn lần đầu (làm lại 02/12/2026: theo bản đồ bài → trạm → sao → rương, Quả Cherry vàng, các nút đáy) ----------
+   Mỗi màn một hình vẽ bằng mã (không ảnh mới, hợp máy cũ) và một câu ngắn; chào bằng tên em như lời chào trang chủ (chaoHTML). */
+function tutFig(i){
+  if(i===0)return `<img class="tut-mat" alt="Cherry" width="150" height="150" src="${CHERRY_IMG.chao}">`;
+  if(i===1){const tr=[[40,128,'1',1],[115,98,'2',0],[190,68,'3',0]];
+    return `<svg class="tut-svg" viewBox="0 0 300 156" role="img" aria-label="Bài có 3 trạm, cuối là rương">
+      <path d="M40 128C78 128 80 98 115 98S152 68 190 68S236 58 250 44" stroke="#c9a46a" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+      ${tr.map(([x,y,n,on])=>`<circle cx="${x}" cy="${y}" r="20" fill="${on?'#ff7a59':'#fff'}" stroke="${on?'#e85a3a':'#c9a46a'}" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="900" fill="${on?'#fff':'#a8875a'}">${n}</text>`).join('')}
+      ${chestSVG(false,64).replace('<svg ','<svg x="226" y="2" ')}</svg>`}
+  if(i===2)return `<div class="tut-row">${stars(3)}<span class="tut-to">›</span>${chestSVG(true,56)}<span class="tut-to">›</span>${cvIco(44)}</div>`;
+  const nut=[[chestSVG(false,26),'#ffb703','#d98e00','Nhiệm vụ'],[bookSVG.replace(/18/g,'26'),'#2c91a5','#1a697b','Lý thuyết'],[JICO.ontap,'#8d7bff','#6a57e0','Ôn tập'],[JICO.redo,'#ff7a59','#e85a3a','Câu sai'],[emblem(tierMe(),30),'#20374a','#120f24','Thi đấu']];
+  return `<div class="tut-dock">${nut.map(([ico,c,d,n])=>`<span><i style="--c:${c};--d:${d}">${ico}</i><small>${n}</small></span>`).join('')}</div>`}
+function tutorial(){const ten=esc(String(P.nick||ACC.name||'').trim().split(' ').slice(-1)[0]);
+  const S=[[`Chào ${ten}!`,'Tớ là Cherry. Mình cùng học Toán nhé!'],
+    ['Bản đồ bài học','Mỗi bài có vài trạm. Học cùng tớ, trả lời đúng để lấy sao.'],
+    ['Sao và rương','Đủ sao là mở rương, nhận Quả Cherry vàng để mua đồ.'],
+    ['Các nút ở đây','Học xong, ghé các nút này nhé.']];let i=0;
+  const go=()=>{overlay(`<div class="tut-fig">${tutFig(i)}</div><h2 style="font-size:26px">${S[i][0]}</h2><p>${S[i][1]}</p><div class="tutdots">${S.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="btn" id="tn">${i<S.length-1?'Tiếp':'Bắt đầu thôi!'}</button>${i<S.length-1?'<button class="btn alt" id="ts">Bỏ qua</button>':''}`);
     $('#tn').onclick=()=>{sfx.tap();if(++i<S.length)go();else end()};$('#ts')&&($('#ts').onclick=end)};
   const end=()=>{P.tut=1;save();syncMine();closeOvl()};go()}
 
