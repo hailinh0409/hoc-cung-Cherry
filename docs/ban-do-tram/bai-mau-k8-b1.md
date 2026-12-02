@@ -99,6 +99,10 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
     - Két sắt không dùng lại phép tính đã gặp trong trạm (đổi $2x\cdot 3xy$ thành $-2x\cdot 4xy$), kẻo em nhớ đáp số thay vì tính;
     - lời gợi ý "đã thu gọn" ghi "chỉ còn một số (số $1$ thì không viết)", vì $x^2y$ cũng đã thu gọn;
     - câu lấy sao có trường hợp nào (như kết quả bằng $0$) thì chat phải có trước.
+  - Học thử vai học sinh yếu 02/12/2026 (thầy duyệt):
+    - mỗi câu thử chỉ thêm **một** khó mới: trước $(-3xy^2)^2$ (dấu + lũy thừa của lũy thừa) phải có $(2x)^2$ (chỉ "nhân với chính nó");
+    - thẻ trong bảng lý thuyết dùng **đúng câu** thẻ trong trạm (một khái niệm, một cách phát biểu);
+    - câu thử đầu tiên sau định nghĩa có đáp án là **trường hợp thường**, không phải trường hợp đặc biệt vừa nêu ở lưu ý.
   - Trạm 1 không gắn trò (đã có hai thùng quà + kéo thả).
 
 ## 4. Trình bày trên điện thoại
