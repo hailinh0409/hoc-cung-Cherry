@@ -1,6 +1,6 @@
 import { parseHinhBuoc } from '../lib/latex.js';
 import { uocMan } from '../lib/vua-man.js';
-import { can, catTuyen, dangThuc } from './hinhmau.js';
+import { can, catTuyen, dangThuc, doVat, hopCn } from './hinhmau.js';
 import { thIcon, TH_NAME } from './th-icon.js';
 // Hình mẫu có thao tác: bảng KEO_THA ở client/hinh-mau-bang.js (bản thật tải từng loại hình khi bài cần)
 import { KEO_THA, hmThieu, taiHinhMau } from './hinh-mau-bang.js';
@@ -179,7 +179,7 @@ const CHAT_LABELS = {
   tinhchat: 'Tính chất', nhanxet: 'Nhận xét', luuy: 'Lưu ý', vidu: 'Ví dụ', tomtat: 'Tóm tắt',
 };
 const CHAT_ECHO = ['Tớ hiểu rồi', 'Tiếp đi Cherry', 'Tớ sẵn sàng rồi', 'Được, tiếp nào'];
-const CHAT_FIGURES = { can, 'dang-thuc': dangThuc, 'cat-tuyen': catTuyen };
+const CHAT_FIGURES = { can, 'dang-thuc': dangThuc, 'cat-tuyen': catTuyen, 'do-vat': doVat, 'hop-cn': hopCn };
 // Ảnh đời sống \anh: file riêng public/<thư mục>/<tên>.webp, tải khi tới lượt (loading=lazy), không nhúng vào app.
 // Bản artifact một trang thay dòng dưới bằng bảng ảnh nhúng (scripts/build-artifact.mjs).
 const CHAT_ANH_DATA = null;

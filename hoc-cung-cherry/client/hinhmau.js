@@ -1,3 +1,4 @@
+import { ctSvg, ctNoi } from './ctsvg.js';
 const CAT_COLORS={cam:'#f28c28',lam:'#3b7be0',luc:'#2fa36b',tim:'#8b5cf6',do:'#e0475a'};
 const CAT_NUMBERS=[3,2,1,4];
 const CAT_SCALE=56;
@@ -315,4 +316,85 @@ export function dangThuc(params = {}, state = {}, { tap = false } = {}) {
     rows, colors: values.to, tap, arrows: [values.mui1, values.mui2, values.mui3], noArrows: values.muiten === 'khong',
     label: rows.map(({ segs, rels }) => segs.map(side => side.map(termSpeak).join(' ')).reduce((a, b, j) => a + EQ_REL_SAY[rels[j - 1]] + b)).join('. '),
   });
+}
+
+/* Hình đồ vật xếp hàng (02/12/2026, thay TikZ "hai thùng quà" k8-b1, "vở và bút" k8-b2; thầy: hình app tự vẽ thân thiện hơn).
+   \hinhmau{do-vat}{hang=An: 3 hop x; hang=Bình: 5 hop x}   \hinhmau{do-vat}{hang=Lần 1: 3 vo x, 2 but y}
+   params.hang = [{ten, nhom: [{n, loai: 'hop'|'vo'|'but', nhan}]}] (lib/latex.js doVatFields).
+   hop: dãy hộp liền nhau (khối hộp, mỗi ô ghi nhãn); vo: quyển vở; but: cây bút, nhãn bên phải. */
+const DV_MAU={hop:{mat:'#ffe9cc',tren:'#ffd49a',ben:'#f6b25c',vien:'#c4701f'},vo:{mat:'#e2edff',gay:'#9fc1f5',vien:'#3b7be0'},but:{than:'#ffcf8a',nap:'#e07b1a',ngoi:'#8a9aa0',vien:'#b85f10'}};
+const DV_S=46,DV_DX=15,DV_DY=11;
+const dvR=v=>+v.toFixed(1);
+function dvRong(g){
+  if(g.loai==='hop')return g.n*DV_S+DV_DX;
+  if(g.loai==='vo')return g.n*48-8;
+  return g.n*40-8;
+}
+function dvNhom(g,x,y){ // y: đáy hàng
+  let s='';const c=DV_MAU[g.loai];
+  if(g.loai==='hop'){
+    const top=y-DV_S,x1=x+g.n*DV_S;
+    s+=`<path d="M${x} ${top}L${x1} ${top}L${x1+DV_DX} ${top-DV_DY}L${x+DV_DX} ${top-DV_DY}Z" fill="${c.tren}"/>`;
+    s+=`<path d="M${x1} ${top}L${x1+DV_DX} ${top-DV_DY}L${x1+DV_DX} ${y-DV_DY}L${x1} ${y}Z" fill="${c.ben}"/>`;
+    s+=`<rect x="${x}" y="${top}" width="${g.n*DV_S}" height="${DV_S}" fill="${c.mat}"/>`;
+    let d=`M${x} ${top}H${x1}V${y}H${x}Z M${x1} ${top}l${DV_DX} ${-DV_DY}V${y-DV_DY}L${x1} ${y} M${x} ${top}l${DV_DX} ${-DV_DY}H${x1+DV_DX}`;
+    for(let i=1;i<g.n;i++)d+=` M${x+i*DV_S} ${y}V${top}l${DV_DX} ${-DV_DY}`;
+    s+=`<path d="${d}" fill="none" stroke="${c.vien}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for(let i=0;i<g.n;i++)s+=ctSvg(g.nhan,x+i*DV_S+DV_S/2,top+DV_S/2,22);
+  }else if(g.loai==='vo'){
+    for(let i=0;i<g.n;i++){
+      const vx=x+i*48;
+      s+=`<rect x="${vx}" y="${y-50}" width="40" height="50" rx="5" fill="${c.mat}" stroke="${c.vien}" stroke-width="2"/>`;
+      s+=`<path d="M${vx+9} ${y-50}V${y}" stroke="${c.vien}" stroke-width="2"/><rect x="${vx+1}" y="${y-49}" width="7" height="48" rx="3" fill="${c.gay}"/>`;
+      s+=ctSvg(g.nhan,vx+24,y-25,21);
+    }
+  }else{
+    for(let i=0;i<g.n;i++){
+      const bx=x+i*40;
+      s+=`<path d="M${bx} ${y-11}L${bx+6} ${y}L${bx+12} ${y-11}Z" fill="${c.ngoi}" stroke="${c.vien}" stroke-width="1.6" stroke-linejoin="round"/>`;
+      s+=`<rect x="${bx}" y="${y-48}" width="12" height="37" rx="2" fill="${c.than}" stroke="${c.vien}" stroke-width="1.6"/>`;
+      s+=`<rect x="${bx}" y="${y-48}" width="12" height="11" rx="2" fill="${c.nap}" stroke="${c.vien}" stroke-width="1.6"/>`;
+      s+=ctSvg(g.nhan,bx+21,y-28,19);
+    }
+  }
+  return s;
+}
+export function doVat(params={}){
+  const hang=params.hang||[];
+  if(!hang.length)return '';
+  const tenW=Math.max(...hang.map(h=>[...h.ten].length))*10.5+14;
+  const rows=hang.map(h=>{
+    const w=h.nhom.reduce((a,g)=>a+dvRong(g),0)+(h.nhom.length-1)*14;
+    const cao=h.nhom.some(g=>g.loai==='hop')?DV_S+DV_DY:52;
+    return {h,w,cao};
+  });
+  const W=Math.max(340,tenW+Math.max(...rows.map(r=>r.w))+16);
+  const noi=Math.max(...rows.map(r=>r.w));
+  const x0=(W-(tenW+noi))/2;
+  let y=10,s='';
+  for(const {h,cao} of rows){
+    const day=y+cao;
+    s+=`<text class="hs-txt" x="${dvR(x0+tenW-12)}" y="${dvR((cao>52?day-DV_S/2:day-25)+6)}" font-size="18" text-anchor="end" style="fill:${CHAT_FIG_INK}">${catEsc(h.ten)}</text>`;
+    let x=x0+tenW;
+    for(const g of h.nhom){s+=dvNhom(g,x,day);x+=dvRong(g)+14;}
+    y=day+18;
+  }
+  const loai={hop:'hộp',vo:'vở',but:'bút'};
+  const label=hang.map(h=>h.ten+': '+h.nhom.map(g=>`${g.n} ${loai[g.loai]} ${ctNoi(g.nhan)}`).join(', ')).join('. ');
+  return `<svg class="hs" viewBox="0 0 ${dvR(W)} ${dvR(y-8)}" role="img" aria-label="${catEsc(label)}">${s}</svg>`;
+}
+
+/* Hình hộp chữ nhật (02/12/2026, thay TikZ hình hộp 3x, x, y ở k8-b1 trạm 2): \hinhmau{hop-cn}{dai=3x; rong=x; cao=y}
+   Nhãn: dài dưới cạnh đáy trước, rộng cạnh đáy bên phải, cao cạnh trái; cạnh khuất nét đứt. */
+export function hopCn(params={}){
+  const {dai='',rong='',cao=''}=params, c=DV_MAU.hop;
+  const L=80,T=58,W=190,H=82,DX=62,DY=40,R=L+W,B=T+H;
+  let s=`<path d="M${L} ${T}L${R} ${T}L${R+DX} ${T-DY}L${L+DX} ${T-DY}Z" fill="${c.tren}"/>`;
+  s+=`<path d="M${R} ${T}L${R+DX} ${T-DY}L${R+DX} ${B-DY}L${R} ${B}Z" fill="${c.ben}"/>`;
+  s+=`<rect x="${L}" y="${T}" width="${W}" height="${H}" fill="${c.mat}" fill-opacity=".92"/>`;
+  s+=`<path d="M${L+DX} ${B-DY}L${L} ${B}M${L+DX} ${B-DY}H${R+DX}M${L+DX} ${B-DY}V${T-DY}" stroke="${c.vien}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>`;
+  s+=`<path d="M${L} ${T}H${R}V${B}H${L}Z M${R} ${T}l${DX} ${-DY}V${B-DY}L${R} ${B} M${L} ${T}l${DX} ${-DY}H${R+DX}" fill="none" stroke="${c.vien}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  s+=ctSvg(dai,L+W/2,B+20,22)+ctSvg(rong,R+DX/2+16,B-DY/2+12,22,{anchor:'start'})+ctSvg(cao,L-12,T+H/2,22,{anchor:'end'});
+  const label=`Hình hộp chữ nhật: dài ${ctNoi(dai)}, rộng ${ctNoi(rong)}, cao ${ctNoi(cao)}`;
+  return `<svg class="hs" viewBox="0 0 400 ${B+36}" role="img" aria-label="${catEsc(label)}">${s}</svg>`;
 }

@@ -7,7 +7,7 @@
 %   Trạm 3: bậc của đa thức (nguyên mẫu D): kéo hạng tử vào ô theo bậc (bậc của đơn thức đã học) → bậc cao nhất.
 %   Trạm 4: vở 8 nghìn, bút 5 nghìn → tính tiền lần 1 (khám phá), gọi tên giá trị của đa thức;
 %           khép vòng: hai lần Lan trả 4x + 6y = 4·8 + 6·5 = 62 nghìn đồng.
-% Hình vở, bút (TikZ, font=\Large): trạm 1 (một hàng: Lan), trạm 2 và khép vòng trạm 4 (hai hàng: Lần 1, Lần 2, cùng một mã).
+% Hình vở, bút (app tự vẽ hinhmau{do-vat}, thay TikZ 02/12/2026): trạm 1 (một hàng: Lan), trạm 2 và khép vòng trạm 4 (hai hàng: Lần 1, Lần 2).
 % Nguyên mẫu: trạm 1 D, trạm 2 B, trạm 3 D, trạm 4 A + B.
 % Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 chạm hạng tử (dang-thuc), kéo thả đa thức / không phải;
 % trạm 2 kéo thả đã thu gọn / chưa; trạm 3 kéo hạng tử theo bậc, kéo đa thức theo bậc; trạm 4 tính từng bước (tinh-buoc).
@@ -29,22 +29,7 @@
 \cannho{k8-b1:1}{Nhận ra đơn thức}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
 \cherry{Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng.}
-\hinhrieng{\begin{tikzpicture}[line join=round,font=\Large]
-\foreach \y/\v/\b/\ai in {0/3/2/Lan} {
-\node[left] at (-0.2,\y+0.37) {\ai};
-\foreach \k in {1,...,\v} {
-\pgfmathsetmacro\x{(\k-1)*1.08}
-\fill[blue!12] (\x,\y) rectangle ++(0.85,0.75);
-\draw[thick] (\x,\y) rectangle ++(0.85,0.75);
-\draw[thick] (\x+0.16,\y)--++(0,0.75);
-\node at (\x+0.5,\y+0.37) {$x$};}
-\foreach \k in {1,...,\b} {
-\pgfmathsetmacro\x{\v*1.08+0.2+(\k-1)*0.98}
-\fill[orange!30] (\x,\y+0.2) rectangle ++(0.3,0.55);
-\draw[thick] (\x,\y+0.2) rectangle ++(0.3,0.55);
-\draw[thick,fill=gray!30] (\x,\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);
-\node[right] at (\x+0.26,\y+0.47) {$y$};}}
-\end{tikzpicture}}
+\hinhrieng{\hinhmau{do-vat}{hang=Lan: 3 vo x, 2 but y}}
 \begin{thu}{Lan mua $3$ vở và $2$ bút. Lan trả bao nhiêu nghìn đồng?}
 \dung{$3x+2y$}{Tiền vở là $3x$, tiền bút là $2y$. Cộng lại được $3x+2y$.}
 \sai{$5xy$}{Vở và bút giá khác nhau. Tính tiền vở, tiền bút riêng rồi cộng lại.}
@@ -136,22 +121,7 @@ Nam mua ${{a}}$ quyển vở giá $x$ nghìn đồng, ${{b}}$ chiếc bút giá 
 \cannho{k8-b1:4}{Cộng, trừ đơn thức đồng dạng}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
 \cherry{Lan mua thêm $1$ vở, $4$ bút. Hai lần trả $3x+2y+x+4y$.}
-\hinhrieng{\begin{tikzpicture}[line join=round,font=\Large]
-\foreach \y/\v/\b/\ai in {1.1/3/2/Lần 1, 0/1/4/Lần 2} {
-\node[left] at (-0.2,\y+0.37) {\ai};
-\foreach \k in {1,...,\v} {
-\pgfmathsetmacro\x{(\k-1)*1.08}
-\fill[blue!12] (\x,\y) rectangle ++(0.85,0.75);
-\draw[thick] (\x,\y) rectangle ++(0.85,0.75);
-\draw[thick] (\x+0.16,\y)--++(0,0.75);
-\node at (\x+0.5,\y+0.37) {$x$};}
-\foreach \k in {1,...,\b} {
-\pgfmathsetmacro\x{\v*1.08+0.2+(\k-1)*0.98}
-\fill[orange!30] (\x,\y+0.2) rectangle ++(0.3,0.55);
-\draw[thick] (\x,\y+0.2) rectangle ++(0.3,0.55);
-\draw[thick,fill=gray!30] (\x,\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);
-\node[right] at (\x+0.26,\y+0.47) {$y$};}}
-\end{tikzpicture}}
+\hinhrieng{\hinhmau{do-vat}{hang=Lần 1: 3 vo x, 2 but y; hang=Lần 2: 1 vo x, 4 but y}}
 \begin{thu}{$3x+2y+x+4y$ viết gọn thành?}
 \dung{$4x+6y$}{Tiền vở $3x+x=4x$, tiền bút $2y+4y=6y$.}
 \sai{$10xy$}{Tiền vở, tiền bút khác loại, không gộp được.}
@@ -346,22 +316,7 @@ Bậc của đa thức $x^3y^2-{{a}}x^4+xy-x^3y^2$ là
 \cannho{k6-b16:3}{Xác định dấu của một tích}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
 \cherry{Giờ vở giá $8$ nghìn đồng, bút giá $5$ nghìn đồng.}
-\hinhrieng{\begin{tikzpicture}[line join=round,font=\Large]
-\foreach \y/\v/\b/\ai in {1.1/3/2/Lần 1, 0/1/4/Lần 2} {
-\node[left] at (-0.2,\y+0.37) {\ai};
-\foreach \k in {1,...,\v} {
-\pgfmathsetmacro\x{(\k-1)*1.08}
-\fill[blue!12] (\x,\y) rectangle ++(0.85,0.75);
-\draw[thick] (\x,\y) rectangle ++(0.85,0.75);
-\draw[thick] (\x+0.16,\y)--++(0,0.75);
-\node at (\x+0.5,\y+0.37) {$x$};}
-\foreach \k in {1,...,\b} {
-\pgfmathsetmacro\x{\v*1.08+0.2+(\k-1)*0.98}
-\fill[orange!30] (\x,\y+0.2) rectangle ++(0.3,0.55);
-\draw[thick] (\x,\y+0.2) rectangle ++(0.3,0.55);
-\draw[thick,fill=gray!30] (\x,\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);
-\node[right] at (\x+0.26,\y+0.47) {$y$};}}
-\end{tikzpicture}}
+\hinhrieng{\hinhmau{do-vat}{hang=Lần 1: 3 vo x, 2 but y; hang=Lần 2: 1 vo x, 4 but y}}
 \begin{thu}{Lần 1 trả $3x+2y$, là bao nhiêu nghìn đồng?}
 \dung{$34$}{Thay $x=8$, $y=5$ được $3\cdot 8+2\cdot 5=24+10=34$.}
 \sai{$13$}{$3x$ là $3$ nhân $x$, tức $3\cdot 8$, không phải $3+8$.}

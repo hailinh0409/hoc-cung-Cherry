@@ -1544,6 +1544,36 @@ function chatApplyState(figure, state, error) {
   return { ...figure, mau: { ...figure.mau, params } };
 }
 
+// Hình đồ vật xếp hàng (02/12/2026, client/hinhmau.js doVat): hang=Tên: 3 hop x, 2 but y (1–4 hàng, mỗi hàng 1–3 nhóm,
+// mỗi nhóm "số loại nhãn": số 1–8, loại hop | vo | but, nhãn là công thức ngắn như x, y, 2x).
+function doVatFields(source, error) {
+  const hang = [];
+  for (const field of source.split(';').map(t => t.trim()).filter(Boolean)) {
+    const m = /^hang\s*=\s*([^:]+):\s*(.+)$/.exec(field);
+    if (!m) { error('Hình do-vat chỉ có tham số hang=Tên: 3 hop x, 2 but y; đang là: ' + field); continue; }
+    const nhom = m[2].split(',').map(t => t.trim()).map(t => {
+      const g = /^([1-8])\s+(hop|vo|but)\s+(\S+)$/.exec(t);
+      if (!g) { error('Hình do-vat, nhóm "' + t + '": cần dạng "3 hop x" (số 1–8, loại hop, vo hoặc but, nhãn)'); return null; }
+      return { n: Number(g[1]), loai: g[2], nhan: g[3] };
+    });
+    if (nhom.every(Boolean) && nhom.length <= 3) hang.push({ ten: m[1].trim(), nhom });
+    else if (nhom.length > 3) error('Hình do-vat: mỗi hàng nhiều nhất 3 nhóm');
+  }
+  if (hang.length < 1 || hang.length > 4) error('Hình do-vat cần 1–4 hàng (hang=…)');
+  return { hang };
+}
+// Hình hộp chữ nhật (02/12/2026, client/hinhmau.js hopCn): dai=3x; rong=x; cao=y (đủ ba nhãn)
+function hopCnFields(source, error) {
+  const out = {};
+  for (const field of source.split(';').map(t => t.trim()).filter(Boolean)) {
+    const m = /^(dai|rong|cao)\s*=\s*(\S.*)$/.exec(field);
+    if (!m) { error('Hình hop-cn chỉ có tham số dai=, rong=, cao=; đang là: ' + field); continue; }
+    out[m[1]] = m[2].trim();
+  }
+  if (!out.dai || !out.rong || !out.cao) error('Hình hop-cn cần đủ dai=, rong=, cao=');
+  return out;
+}
+
 function lessonFigureToken(token, error, chat) {
   if (token.name === 'hinhmau' && lessonArgs(token, error)) {
     const [name, source] = token.args;
@@ -1554,6 +1584,8 @@ function lessonFigureToken(token, error, chat) {
       }
       return { kind: 'mau', src: token.raw, mau: { name, params } };
     }
+    if (chat && name === 'do-vat') return { kind: 'mau', src: token.raw, mau: { name, params: doVatFields(source, error) } };
+    if (chat && name === 'hop-cn') return { kind: 'mau', src: token.raw, mau: { name, params: hopCnFields(source, error) } };
     if (chat && name === 'tap-hop') return { kind: 'mau', src: token.raw, mau: { name, params: tapHopFields(source, error) } };
     if (chat && name === 'tia-so') return { kind: 'mau', src: token.raw, mau: { name, params: tiaSoFields(source, error) } };
     if (chat && name === 'tinh-buoc') return { kind: 'mau', src: token.raw, mau: { name, params: tinhBuocFields(source, error) } };

@@ -189,14 +189,13 @@ test('màn giới thiệu: trạm 1 giới thiệu bài, trạm 2 trở đi gi�
   assert.match(chat, /const intro = buoc && options\.intro && !options\.startAtSao && !visits\.length/);
 });
 
-test('k8-b1: hình hai thùng quà TikZ ở mở bài trạm 1 và khép vòng trạm 4 cùng một khối; trạm 2 hộp 3x, x, y', () => {
-  const t = bai('k8-b1'), src = tr => chatPlan(tr.chat, []).screens.map(s => s.figure?.src).filter(s => /tikzpicture/.test(s || ''));
-  const [a, b, c, d] = t.trams.map(src);
+test('k8-b1: hình hai thùng quà (app tự vẽ do-vat) ở mở bài trạm 1 và khép vòng trạm 4 cùng tham số; trạm 2 hộp 3x, x, y (hop-cn)', () => {
+  const t = bai('k8-b1'), mau = tr => chatPlan(tr.chat, []).screens.map(s => s.figure?.mau).filter(m => ['do-vat', 'hop-cn'].includes(m?.name));
+  const [a, b, c, d] = t.trams.map(mau);
   assert.equal(a.length, 1); assert.equal(b.length, 1); assert.equal(c.length, 0); assert.equal(d.length, 1);
-  assert.equal(new Set([...a, ...d]).size, 1);
-  assert.match(a[0], /An[\s\S]*Bình/);
-  assert.notEqual(b[0], a[0]);
-  assert.match(b[0], /\{\$3x\$\}[\s\S]*\{\$x\$\}[\s\S]*\{\$y\$\}/);
+  assert.equal(a[0].name, 'do-vat'); assert.deepEqual(d[0], a[0]);
+  assert.deepEqual(a[0].params.hang.map(h => [h.ten, h.nhom[0].n]), [['An', 3], ['Bình', 5]]);
+  assert.deepEqual(b[0], { name: 'hop-cn', params: { dai: '3x', rong: 'x', cao: 'y' } });
   // mở bài không dùng thuật ngữ mới
   const mo = t.trams[0].chat.parts[0].screens[0];
   assert.ok(!/đơn thức|hệ số/i.test(JSON.stringify(mo)));
