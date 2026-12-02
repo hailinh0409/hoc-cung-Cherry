@@ -156,14 +156,21 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 @keyframes blink{50%{opacity:.3}}
 @keyframes tw{50%{opacity:.1}}
 @keyframes pulse{50%{transform:scale(1.08)}}
-@keyframes bob{50%{margin-top:-6px}}
-@keyframes jump{40%{margin-top:-34px}}
+/* Nhún bằng transform (02/12/2026, máy cũ): trước đây dùng margin-top nên mỗi khung hình máy phải tính lại bố cục cả bản đồ.
+   Giữ nguyên dịch gốc của từng phần tử: bob/jump cho phần tử đứng trên điểm (translate(-50%,-100%)), bobC cho phần tử căn giữa. */
+@keyframes bob{50%{transform:translate(-50%,-100%) translateY(-6px)}}
+@keyframes bobC{50%{transform:translate(-50%,-50%) translateY(-6px)}}
+@keyframes jump{40%{transform:translate(-50%,-100%) translateY(-34px)}}
 @keyframes tilt{30%{rotate:-14deg}70%{rotate:10deg}}
 @keyframes flap{0%,80%,100%{transform:rotate(0)}90%{transform:rotate(-18deg)}}
 @keyframes slideIn{from{transform:translateY(24px);opacity:0}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes up{to{transform:translateY(-70px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Chế độ nhẹ (02/12/2026, máy cũ phải mượt): máy yếu (RAM ≤ 2 GB, ≤ 2 lõi, hoặc đo thấy vẽ dưới 40 hình/giây, xem script cuối
+   phần đầu trang) thì html có lớp .nhe: tắt chuyển động trang trí chạy mãi và bóng mờ. Hiệu ứng phản hồi đúng/sai (rung, nảy) vẫn giữ. */
+html.nhe .girl,html.nhe .tchest,html.nhe .owl:not(.cheer):not(.sad),html.nhe .owl .w1,html.nhe .owl .w2,html.nhe .cherry .leaf,html.nhe .imas .cherry,html.nhe .lhead .cherry,html.nhe .sky i,html.nhe .logo .ring{animation:none}
+html.nhe .rcard .emb,html.nhe .chao-mat,html.nhe .achc-huy{filter:none}
 </style>
 <script>
 /* Máy cũ: bù các hàm Safari < 15.4 chưa có; nếu mã chính không chạy được thì báo rõ thay vì đứng ở màn logo. */
@@ -191,6 +198,15 @@ d.innerHTML='Máy của em chưa chạy được app. Em thử: cập nhật iOS
 /* Công thức: máy chủ dựng sẵn bằng MathJax 4 + phông New Computer Modern như SGK (thầy chốt 01/12/2026), app chỉ gắn SVG
    (02/12/2026, máy cũ phải mượt: không tải MathJax 874 KB – 2 MB lúc mở app). Mã ở client/ct-gia.js, chèn vào chỗ dưới lúc build.
    Máy chủ không vẽ được (mất mạng, bản xem thử) thì mới tải MathJax thật như trước. */
+/* Chế độ nhẹ: nhận máy yếu → lớp .nhe trên html, window.__nhe (fx.js: pháo hoa ít hạt hơn) */
+(function(){var n=navigator,h=document.documentElement,m=n.deviceMemory,c=n.hardwareConcurrency;
+  var bat=function(){h.classList.add('nhe');window.__nhe=true};
+  if((m&&m<=2)||(c&&c<=2))bat();
+  // chưa rõ (Safari không cho biết RAM): 1,5 giây sau khi mở, đo 40 khung hình; trung vị trên 25 ms (dưới 40 hình/giây) là máy yếu
+  if(!window.__nhe&&window.requestAnimationFrame)window.addEventListener('load',function(){setTimeout(function(){var t=[],p=0;
+    var f=function(x){if(p)t.push(x-p);p=x;if(t.length<40)requestAnimationFrame(f);else{t.sort(function(a,b){return a-b});if(t[20]>25)bat()}};
+    requestAnimationFrame(f)},1500)});
+})();
 /*@@CT-GIA@@*/
 ctCaiDat(window);
 document.addEventListener('DOMContentLoaded',function(){MathJax.typesetPromise([document.body]).then(function(){if(window.mathFit)mathFit(document.body)},function(){})});

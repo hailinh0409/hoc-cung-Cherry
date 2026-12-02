@@ -11,7 +11,8 @@ const sfx={ok:()=>tone([660,880,1175]),no:()=>tone([220,165],.18,'sawtooth'),tap
   ket3:()=>{tone([523,659,784,1047,1319,1568],.11);setTimeout(()=>tone([1047,1319,1568],.09,'triangle',.12),700)}};
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function confetti(n=70,y=.4){if(calm)return;const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;
+function confetti(n=70,y=.4){if(calm)return;if(window.__nhe)n=Math.ceil(n/3);// máy yếu: ít hạt hơn (chế độ nhẹ, client/head.html)
+const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;
   const cols=['#ffd23f','#ff7a59','#2fd18b','#fffaf2','#5ad1e6'];const go=!parts.length;
   for(let i=0;i<n;i++)parts.push({x:cv.width/2,y:cv.height*y,vx:(Math.random()-.5)*26,vy:-Math.random()*26-8,s:Math.random()*10+6,c:cols[i%5],r:Math.random()*6,life:90});
   if(go)requestAnimationFrame(tick)}

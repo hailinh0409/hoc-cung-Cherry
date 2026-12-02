@@ -18,3 +18,11 @@ test('không nhúng ảnh lớn vào trang (ảnh để ở public/, máy tải 
   const big = [...html.toString('utf8').matchAll(/data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+/g)].filter(m => m[0].length > 8 * 1024);
   assert.equal(big.length, 0, `có ${big.length} ảnh nhúng lớn hơn 8 KB trong public/app.html`);
 });
+
+// Máy yếu tốn thời gian đọc mã theo dung lượng GỐC, không theo cỡ nén (02/12/2026, thầy: iPhone 8, Android cũ phải mượt).
+// 02/12/2026: 965 KB (sau khi bỏ MathJax khỏi máy học sinh, client/ct-gia.js).
+const NGAN_SACH_GOC_KB = 1000;
+test('app.html nằm trong ngân sách dung lượng gốc (máy yếu đọc mã theo cỡ này)', () => {
+  const kb = html.length / 1024;
+  assert.ok(kb <= NGAN_SACH_GOC_KB, `public/app.html gốc ${kb.toFixed(0)} KB, vượt ngân sách ${NGAN_SACH_GOC_KB} KB`);
+});
