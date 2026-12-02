@@ -3,15 +3,26 @@ import crypto from 'node:crypto';
 import { admin } from './supabase/admin';
 import { figBlocks, figRows } from './figcode';
 import { cannhoRefs } from './cannho.js';
+import { tomTat, dauBai } from './tom-tat.js';
 
 const ST = { draft: 'nhap', published: 'giao', hidden: 'an' }, TS = { nhap: 'draft', giao: 'published', an: 'hidden' };
 export const SPECIAL_TOPIC = 'chuyen-toan';
 export const toStatus = s => TS[s];
 const sha1 = c => crypto.createHash('sha1').update(c, 'utf8').digest('hex');
 
+// Tóm tắt bài (lib/tom-tat.js) nhớ theo mã bài + lần sửa
+const TOM = new Map();
+const tomCua = t => {
+  const k = t.id + '|' + (t.updated_at || '') + '|' + (t.source || '').length;
+  let v = TOM.get(k);
+  if (!v) { if (TOM.size > 3000) TOM.clear(); v = tomTat(t.source); TOM.set(k, v); }
+  return v;
+};
+
 // Chủ đề theo định dạng giao diện dùng; học sinh chỉ nhận chủ đề đã duyệt
 // khoi: khối của học sinh. Học sinh chỉ nhận bài của khối mình (cộng Chuyên Toán nếu được mở); giáo viên nhận tất cả.
-export async function loadTopics(teacher, knownVersion = '', specialAccess = teacher, khoi = '') {
+// daCo: tập dấu (dauBai) các bài máy học sinh đã lưu; bài trùng dấu thì không gửi chữ (máy dùng bản đã lưu).
+export async function loadTopics(teacher, knownVersion = '', specialAccess = teacher, khoi = '', daCo = null) {
   let manifest = admin().from('ltt_topics').select('id,updated_at,chuong,grade');
   if (!teacher) manifest = manifest.eq('status','published');
   // Mốc thay đổi của hình đã dịch: hình được dịch sau khi bài lưu (GitHub Actions), nên phiên bản phải tính cả hình.
@@ -33,10 +44,14 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
   if (!teacher) q = q.eq('status', 'published');
   const { data, error: readError } = await q;
   if (readError) throw readError;
-  const topics = (data || []).filter(allowed).map(t => ({ id: t.slug, uid: t.id, khoi: t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', title: t.title, text: t.source,
-    trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', capnhat: t.updated_at || '', ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) }));
-  const cannho = cannhoRefs(topics, data || []);
-  const blocks = [...new Set([...topics.flatMap(t => figBlocks(t.text)), ...Object.values(cannho).flatMap(r => figBlocks(r.tex))])];
+  const topics = (data || []).filter(allowed).map(t => {
+    const capnhat = t.updated_at || '', co = !!(daCo && capnhat && daCo.has(dauBai(t.slug, capnhat)));
+    return { id: t.slug, uid: t.id, khoi: t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', title: t.title,
+      ...(co ? { daCo: 1 } : { text: t.source }), tom: tomCua(t),
+      trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', capnhat, ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) };
+  });
+  const cannho = cannhoRefs((data || []).filter(allowed).map(t => ({ text: t.source })), data || []);
+  const blocks = [...new Set([...(data || []).filter(allowed).flatMap(t => figBlocks(t.source)), ...Object.values(cannho).flatMap(r => figBlocks(r.tex))])];
   const figs = {};
   if (blocks.length) {
     const hs = Object.fromEntries(blocks.map(b => [sha1(b), b]));

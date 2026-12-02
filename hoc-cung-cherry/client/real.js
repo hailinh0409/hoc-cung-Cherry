@@ -1,4 +1,5 @@
 window.__cherryUp=1;
+/*@@KHO-BAI@@*/
 /* ===================== BẢN APP THẬT: dữ liệu qua máy chủ ===================== */
 let SERVERP=null,SESS=null,FIGS={},CANNHO={}; // CANNHO: khối trạm cũ cho "Cần nhớ" (lib/topics.js cannhoRefs)
 // keepalive: gửi được cả khi trang đang đóng (trình duyệt giới hạn khoảng 64 KB, gói lớn hơn thì gửi thường)
@@ -6,6 +7,8 @@ const api=async(path,body,method,keepalive)=>{const data=body?JSON.stringify(bod
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error((j&&j.error)||('Lỗi kết nối ('+r.status+')')),{status:r.status,data:j});return j};
 const wrapDoc=x=>({id:x.id,exists:true,data:()=>x});
 let topicVersion = '', lastCatalog = 0, lastSync = 0, lastPlayers = 0, syncSequence = 0;
+// Kho bài lưu trên máy (client/kho-bai.js), chỉ cho học sinh: KHO_ID tài khoản, KHO_RAW bài (có chữ), KHO_AT lúc tải đầy đủ gần nhất
+let KHO_ID = '', KHO_RAW = null, KHO_AT = 0, khoDay = false;
 // Danh sách người chơi (bảng xếp hạng, bạn bè, theo dõi) là phần nặng nhất: học sinh 30 phút tải lại một lần,
 // giáo viên 10 phút (trang Theo dõi). Thao tác của giáo viên (giao bài, sửa bài…) vẫn tải lại ngay (after()).
 const PLAYERS_EVERY = () => (TEACHER ? 10 : 30) * 60000;
@@ -16,18 +19,28 @@ async function loadAll(force = false) {
   const sequence = ++syncSequence;
   // Phiên bản bài đã gồm cả hình đã dịch, nên chỉ tải lại kho bài khi bài hoặc hình thật sự đổi.
   // Dự phòng: 3 giờ tải lại hẳn một lần, phòng khi bài bị sửa thẳng trên Supabase mà không đổi updated_at.
-  const version = !force && Date.now() - lastCatalog < 3 * 3600000 ? topicVersion : '';
+  // Học sinh có kho bài đã lưu trên máy (client/kho-bai.js): lúc mở app cũng chỉ hỏi phiên bản, không tải lại cả kho.
+  const version = (!force || KHO_RAW) && Date.now() - lastCatalog < 3 * 3600000 ? topicVersion : '';
   const withPlayers = force || Date.now() - lastPlayers >= PLAYERS_EVERY();
-  const q = [version ? 'topics=' + encodeURIComponent(version) : '', withPlayers ? '' : 'players=0'].filter(Boolean).join('&');
+  const co = KHO_RAW && !khoDay ? dauKho(KHO_RAW) : '';
+  const q = [version ? 'topics=' + encodeURIComponent(version) : '', co ? 'co=' + co : '', withPlayers ? '' : 'players=0'].filter(Boolean).join('&');
   const j = await api('/api/sync' + (q ? '?' + q : ''));
   if (sequence !== syncSequence) return;
   specialAccess = j.specialAccess === true;
   if (Array.isArray(j.topics)) {
-    TOPICS = j.topics.map(t => fromDoc(wrapDoc(t)));
+    const ds = co ? ghepKho(j.topics, KHO_RAW) : j.topics;
+    if (!ds) { khoDay = true; try { return await loadAll(force); } finally { khoDay = false; } } // kho trên máy thiếu bài: tải đầy đủ
+    TOPICS = ds.map(t => fromDoc(wrapDoc(t)));
     FIGS = j.figs || {};
     CANNHO = j.cannho || {};
     topicVersion = j.topicVersion || '';
     lastCatalog = Date.now();
+    if (KHO_ID) {
+      KHO_RAW = ds;
+      const v = { acc: KHO_ID, v: topicVersion, at: co && KHO_AT ? KHO_AT : Date.now(), topics: ds, figs: FIGS, cannho: CANNHO };
+      KHO_AT = v.at;
+      setTimeout(() => khoGhi(v), 1500); // ghi sau, không chen vào lúc app đang vẽ
+    }
   }
   ASG=j.assignments||[];if(typeof hwReward==='function')setTimeout(hwReward,0); MOC=j.moc||{}; BAI_CHAT_KHOI=chatGrades(j.chatGrades);
   if (Array.isArray(j.players)) { PLAYERS=j.players; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
@@ -109,7 +122,8 @@ function login(view='in',msg='',pre={}){show('login');const w=$('#lwrap');
       onLogin(r)
     }catch(err){sfx.no();login(view,esc(err.message),{...P0,choose:$('#lK')?[...$('#lK').options].map(o=>o.value):undefined})}}}
 async function onLogin(r){TEACHER=r.acc.role==='teacher';SERVERP=r.data||null;
-  topicVersion=''; lastCatalog=0;
+  topicVersion=''; lastCatalog=0; KHO_ID=TEACHER?'':String(r.acc.id||''); KHO_RAW=null; KHO_AT=0;
+  if(KHO_ID){const c=await khoDoc(KHO_ID);if(c){KHO_RAW=c.topics;KHO_AT=c.at;FIGS=c.figs||{};CANNHO=c.cannho||{};TOPICS=c.topics.map(t=>fromDoc(wrapDoc(t)));topicVersion=c.v||'';lastCatalog=c.at}}
   try{await Promise.all([loadAll(true),TEACHER?loadGV():null])}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok'; // thầy: tải thêm công cụ giáo viên (public/gv.js)
   if(TEACHER)enter({id:'gv',name:r.acc.name||'Giáo viên',khoi:'8',teacher:true});else enter(r.acc,r.isDefault)}
 function start(){started=true;if(SESS){const s=SESS;SESS=null;onLogin(s)}else login()}

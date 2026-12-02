@@ -9,6 +9,9 @@ import { touchSeen, seenFor } from '@/lib/online-db';
 const playerFields = ['name','khoi','nick','avatar','eq','xp','lp','tier','tdh','matches','season','seasons','wk','st','stats','ach','own','follow','best','hist'];
 const publicPlayerColumns = ['account_id','mau', ...playerFields.map(k => k + ':data->' + k)].join(',');
 
+// ?co=dấu1.dấu2…: các bài máy học sinh đã lưu (client/kho-bai.js), máy chủ không gửi lại chữ của các bài đó.
+const daCo = s => s ? new Set(s.split('.').filter(x => /^[0-9a-z]{1,8}$/.test(x)).slice(0, 2000)) : null;
+
 export async function GET(request) {
   const a = await getAccount();
   if (!a) return fail('Chưa đăng nhập', 401);
@@ -19,7 +22,7 @@ export async function GET(request) {
   const withPlayers = params.get('players') !== '0';
   const none = Promise.resolve({ data: null });
   const [catalog, asg, pl, accs, rep, st, seen] = await Promise.all([
-    loadTopics(T, params.get('topics'), specialAccess, T ? '' : a.khoi),
+    loadTopics(T, params.get('topics'), specialAccess, T ? '' : a.khoi, daCo(params.get('co'))),
     db.from('ltt_assignments').select('id,class,levels,due_at,note,created_at,topic:ltt_topics(slug)'),
     withPlayers ? db.from('ltt_players').select(T ? 'account_id,data,mau' : publicPlayerColumns) : none,
     withPlayers ? db.from('ltt_accounts').select(T ? 'id,name,khoi,mon,reset_req,is_default,active' : 'id,active').eq('role', 'student') : none,

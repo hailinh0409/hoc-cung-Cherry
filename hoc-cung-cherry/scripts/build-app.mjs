@@ -56,7 +56,7 @@ js = must(js, 'function logout(view){ACC=null;', "function logout(view){flushMin
 js = must(js, 'const tex=s=>brOut(esc(s))', 'const tex=s=>brOut(figImg(esc(figSwap(s))))');
 js = must(js, "wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive}))", "wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive}).then(r=>{if(ACC&&ACC.id===id)reconcile(part,r)}))");
 // Bản thật: không còn bước "Chạm để bắt đầu"; mở link là vào thẳng (màn chờ chỉ hiện logo, tên app, tên CLB)
-js = must(js, "$('#intro').onclick=()=>{sfx.win();start()};", R('client/real.js'));
+js = must(js, "$('#intro').onclick=()=>{sfx.win();start()};", R('client/real.js').replace('/*@@KHO-BAI@@*/', () => strip(R('client/kho-bai.js')))); // kho bài lưu trên máy (client/kho-bai.js)
 const a = js.indexOf("(async()=>{if(!window.claude");
 const b = js.lastIndexOf('})();', js.lastIndexOf('</script>'));
 if (a < 0 || b < a) throw new Error('Không tìm thấy khối khởi động artifact');

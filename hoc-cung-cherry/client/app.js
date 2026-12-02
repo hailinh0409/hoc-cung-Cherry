@@ -36,8 +36,14 @@ const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#
 let ACH_Q=[],TOPICS=[],ACCS=[],ACCS_DEL=[],REPS=[],MOC={},BAI_CHAT_KHOI=[],PLAYERS=[],ASG=[],TEACHER=false,DBSTATE='loading',DB=null;
 let ACC=null,P=null,curK='',curPhan='',curT=null,profFrom='grades';
 const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{},rev:{},saved:{},wst:{},stats:{correct:0,maxCombo:0,levels:0,perfect:0,top:0,cleared:0,chests:0},own:{},eq:{},spent:0,dq:null,wk:{},season:'',seasons:[],fails:{},lvt:{},ccl:{},tut:0,follow:{},fseen:'',rseen:{},ach:{},achcv:{},avatar:0,nick:'',tlh:{},thd:{}});
-function fromDoc(d){const v=d.data()||{};const P=parseTopic(v.text);
-  return {id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]?v.phan:'dai-so',title:v.title||P.title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,levels:P.levels,errors:P.errors,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',theory:P.theory||null,lesson:P.lesson,chat:P.chat,chatValid:P.chatValid,trams:P.trams}}
+/* Đọc bài khi cần (02/12/2026, máy cũ): trước đây mọi bài của khối được phân tích (parseTopic) ngay lúc đăng nhập; khối 40 bài
+   làm máy cũ đơ khoảng 6 giây. Nay levels, errors, theory, lesson, chat, chatValid, trams chỉ được phân tích khi có chỗ đọc tới
+   (thường là lúc mở bài). Bản đồ dùng tóm tắt máy chủ gửi kèm (v.tom, lib/topics.js tomTat) qua tomOf. */
+let DOC_N=0;
+function fromDoc(d){const v=d.data()||{};let P=null;const doc=()=>{if(!P){P=parseTopic(v.text);DOC_N++;window.__soDocBai=DOC_N}return P};
+  const o={id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]?v.phan:'dai-so',title:v.title||doc().title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',tom:v.tom||null,daDoc:()=>!!P};
+  for(const k of ['levels','errors','theory','lesson','chat','chatValid','trams'])Object.defineProperty(o,k,{enumerable:true,configurable:true,get(){const x=doc()[k];return k==='theory'?x||null:x},set(x){doc()[k]=x}});
+  return o}
 // \\ ngoài công thức = xuống dòng; trong $...$, $$...$$, \(...\), \[...\] giữ nguyên (cases, aligned, ma trận cần \\)
 const brOut=s=>s.replace(/(\\\$|\$\$[\s\S]*?\$\$|\$(?:\\[\s\S]|[^$\\])*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])|\\\\/g,(m,keep)=>keep?mathBreak(m):'<br>');
 /* Công thức dài trên điện thoại (thầy chốt 26/11/2026). MathJax 3 không tự xuống dòng, nên:
@@ -227,10 +233,11 @@ function chapOf(t){if(isKho(t)||isBM(t)){const m=/^k\d+-c(\d+)$/.exec(t.chuong||
 const mocOf=k=>Number(MOC&&MOC[k])||0;
 const chRange=m=>m===1?'Chương 1':`Chương 1–${m}`;
 const inMoc=t=>{const m=mocOf(t.khoi),c=chapOf(t);return !m||c==null||c<=m};
-const isTL=t=>isTLBank(t.levels); // đề tự luận: học sinh làm vào vở, app chỉ có đề và gợi ý
+const tomOf=t=>t&&t.tom&&t.daDoc&&!t.daDoc()?t.tom:null; // tóm tắt máy chủ, khi bài chưa được đọc (fromDoc)
+const isTL=t=>{const m=tomOf(t);return m?!!m.tl:isTLBank(t.levels)}; // đề tự luận: học sinh làm vào vở, app chỉ có đề và gợi ý
 // Mỗi bài (hoặc đề) là một chặng; bài có trạm kỹ năng thì mỗi trạm là một chặng nhỏ (P.best[mã bài|số thứ tự trạm])
-const hasTram=t=>!!(t&&t.trams&&t.trams.length);
-const nMan=t=>hasTram(t)?t.trams.length:1;
+const hasTram=t=>{const m=tomOf(t);return m?m.tram>0:!!(t&&t.trams&&t.trams.length)};
+const nMan=t=>{const m=tomOf(t);return m?Math.max(1,m.tram):hasTram(t)?t.trams.length:1};
 const MAN_NAME=['Nhận biết','Thông hiểu','Vận dụng'];
 const LESSON_PLAN=[3,3,2]; // số câu mức 1, 2, 3 trong một bài (khoảng 10 phút)
 const topicStars=t=>{let s=0;for(let i=0;i<nMan(t);i++)s+=bestOf(t,i);return s};
@@ -240,9 +247,9 @@ const topicDone=t=>topicPassed(t)>=nMan(t); // mọi chặng có sao (bài có t
 // Đi qua là đủ để mở trạm sau, bài sau; rương bài vẫn cần mọi trạm có sao (topicDone).
 const quaOf=(t,i)=>bestOf(t,i)>0||!!(P&&P.tq&&P.tq[key(t,i)]);
 const topicQua=t=>{let s=0;for(let i=0;i<nMan(t);i++)if(quaOf(t,i))s++;return s};
-const visible=t=>GV()?true:(t.status==='giao'&&!t.errors.length);
+const visible=t=>{if(GV())return true;if(t.status!=='giao')return false;const m=tomOf(t);return m?!m.loi:!t.errors.length};
 const gradeTopics=k=>TOPICS.filter(t=>t.khoi===k&&visible(t)).sort((a,b)=>(a.status==='an')-(b.status==='an')||a.order-b.order||a.title.localeCompare(b.title,'vi'));
-const hasQ=t=>t.levels.some(l=>l.qs.length); // bài chỉ có lý thuyết thì không tính vào đường đi
+const hasQ=t=>{const m=tomOf(t);return m?!!m.cau:t.levels.some(l=>l.qs.length)}; // bài chỉ có lý thuyết thì không tính vào đường đi
 const routeTopics=k=>mapItems(k).filter(x=>x.t&&hasQ(x.t)).map(x=>x.t);
 const deTopics=k=>gradeTopics(k).filter(isDe);
 const deDone=t=>!!(P.pt&&P.pt[key(t,0)]);
@@ -869,9 +876,12 @@ function startDe(t,qs0){curT=t;let qs=qs0;if(!qs)try{qs=deQs(t)}catch(e){return 
 
 /* ---------- làm lại câu sai + câu đã lưu ---------- */
 let redoTab='sai';
-function qIndex(){const ix={};for(const t of TOPICS){if(!visible(t)||t.khoi!==(ACC?.khoi||curK))continue;t.levels.forEach((l,li)=>l.qs.forEach(q=>{ix[q.key]={q,t,li}}))}return ix}
+// can: tập mã câu cần tìm; chỉ đọc (phân tích) các bài có câu trong đó. qNhe: chỉ biết câu thuộc bài nào, không đọc bài.
+const qKeysOf=t=>{const m=tomOf(t);return m&&m.k?m.k:t.levels.flatMap(l=>l.qs.map(q=>q.key))};
+function qNhe(){const ix={};for(const t of TOPICS){if(!visible(t)||t.khoi!==(ACC?.khoi||curK))continue;qKeysOf(t).forEach(k=>{ix[k]={t}})}return ix}
+function qIndex(can){const ix={};for(const t of TOPICS){if(!visible(t)||t.khoi!==(ACC?.khoi||curK))continue;if(can&&!qKeysOf(t).some(k=>can.has(k)))continue;t.levels.forEach((l,li)=>l.qs.forEach(q=>{ix[q.key]={q,t,li}}))}return ix}
 // Sổ Câu sai: chỉ câu của Bản đồ kho báu và Ôn tập (câu Kho Thi đấu không vào, để không lộ đáp án kho Thi đấu)
-function nbList(ix=qIndex()){return Object.entries(P.rev||{}).filter(([k,r])=>ix[k]&&r.in_notebook&&!isKho(ix[k].t))}
+function nbList(ix=qNhe()){return Object.entries(P.rev||{}).filter(([k,r])=>ix[k]&&r.in_notebook&&!isKho(ix[k].t))}
 /* Làm lại câu sai bằng câu thay thế (thầy chốt 28/11/2026): không đưa lại đúng câu đã sai.
    Thứ tự: câu khác cùng bài, cùng mức em chưa gặp → cùng mức em chưa làm đúng → cùng bài ở mức cao hơn, rồi mức thấp hơn (cũng chưa gặp / chưa đúng)
    → câu gốc nếu có tham số (đổi số) → đường cùng: câu gốc (đảo phương án), chỉ mở lại sau 1 ngày. */
@@ -883,7 +893,7 @@ function pickTwin(k,ix,used,today=vnDay()){const {q,t,li}=ix[k],r=P.rev[k]||{},n
   for(const want of [0,1])for(const L of order){const c=shuffle(t.levels[L].qs.filter(x=>rk(x)===want));if(c.length)return {q:c[0],t,li:L,twin:true}}
   if(q.params||!r.due||r.due<=today)return {q,t,li,twin:false};
   return null}
-function redo(){show('redo');const ix=qIndex(),wr=nbList(ix),sv=Object.entries(P.saved||{}).sort((a,b)=>b[1].at.localeCompare(a[1].at));
+function redo(){show('redo');const ix=qIndex(new Set([...Object.keys(P.rev||{}),...Object.keys(P.saved||{})])),wr=nbList(ix),sv=Object.entries(P.saved||{}).sort((a,b)=>b[1].at.localeCompare(a[1].at));
   const byT={};wr.forEach(([k])=>{const t=ix[k].t.title;byT[t]=(byT[t]||0)+1});const used=new Set(),wait=wr.filter(([k])=>{const x=pickTwin(k,ix,used);if(x)used.add(x.q.key);return !x}).length,ready=wr.length-wait;
   $('#redoBody').innerHTML=`<div class="phead" style="--c:#ff7a59;--d:#e85a3a"><b>Làm lại câu sai</b><span>Mỗi câu sai được thay bằng một câu khác cùng bài để em luyện cách làm, không phải nhớ đáp án. Làm đúng 1 lần là câu được gạch khỏi danh sách.${ACC&&!ACC.teacher&&P.rlock?` Thi đấu đang khóa đến khi còn không quá ${NB_UNLOCK} câu.`:''}</span></div>
    <div class="seg"><button data-tab="sai" class="${redoTab==='sai'?'on':''}">Câu sai (${wr.length})</button><button data-tab="luu" class="${redoTab==='luu'?'on':''}">Đã lưu (${sv.length})</button></div>
@@ -1373,7 +1383,7 @@ function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.
   $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();openTheoryReview(t)});choG()}
 // Tải trước (client/tai-truoc.js) đúng các câu sắp ra (đã sinh số): nút #go chờ tải xong, có hạn giờ, không khóa học sinh.
 const choG=()=>choNut($('#go'),G.qs.map(({raw,...q})=>q));
-function startReview(){const ix=qIndex(),used=new Set(),picks=[];
+function startReview(){const ix=qIndex(new Set(Object.keys(P.rev||{}))),used=new Set(),picks=[];
   for(const [k] of nbList(ix).sort((a,b)=>String(a[1].due).localeCompare(String(b[1].due)))){if(picks.length>=10)break;const x=pickTwin(k,ix,used);if(!x)continue;used.add(x.q.key);picks.push([k,x])}
   if(!picks.length)return msgBox('Làm lại câu sai','Chưa có câu sai nào làm lại được hôm nay.');
   let items;try{items=shuffle(picks.map(([k,{q,t,li}])=>inst(q,{tid:t.id,level:li,title:t.title,_of:k})))}catch(err){return msgBox('Câu hỏi lỗi',esc(err.message))}

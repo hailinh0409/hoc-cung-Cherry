@@ -41,12 +41,12 @@ function builtInLesson(t){
   if(t?.khoi==='6'&&t.chuong==='k6-b1'&&!t.theory?.some(it=>['loidan','minhhoa','thungay'].includes(it.k)))return setLesson;
   return null;
 }
-function showsChat(t,version){
-  return Boolean(t?.chatValid&&t.chat&&(GV()?version!=='old':BAI_CHAT_KHOI.includes(Number(t.khoi))));
+function showsChat(t,version){const m=tomOf(t); // tóm tắt máy chủ: không phải đọc bài (client/app.js fromDoc)
+  return Boolean((m?m.chat:t?.chatValid&&t.chat)&&(GV()?version!=='old':BAI_CHAT_KHOI.includes(Number(t.khoi))));
 }
 // Bài có trạm: tóm tắt gom từ các trạm (thầy chốt 30/11/2026), không dùng khối lythuyet riêng
 function tramSummary(t){if(!t?.trams?.length)return null;return {modau:null,ketbai:null,summary:true,parts:t.trams.map(tr=>({title:tr.name,goal:tr.goal,fig:tr.chat?.parts?.[0]?.fig||null,screens:(tr.chat?.parts||[]).flatMap(p=>p.screens)}))}}
-function hasTheory(t){return showsChat(t)||Boolean(t?.trams?.length)||Boolean(t?.lesson?.parts.length||t?.theory?.length||builtInLesson(t))}
+function hasTheory(t){const m=tomOf(t);if(m)return showsChat(t)||m.tram>0||!!m.ly||!!builtInLesson(t);return showsChat(t)||Boolean(t?.trams?.length)||Boolean(t?.lesson?.parts.length||t?.theory?.length||builtInLesson(t))}
 function renderChatInApp(root,t,options={}){
   const renderTikz=code=>{
     const hash=typeof FIGS==='object'&&FIGS[code];
