@@ -1,0 +1,417 @@
+% =====================================================================
+% Toán 8 · Luyện tập chung 1, chương I (KNTT, sau Bài 3): ôn phối hợp Bài 1 Đơn thức, Bài 2 Đa thức,
+% Bài 3 Phép cộng và phép trừ đa thức. Soạn 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md)
+% và chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md).
+% Thầy chốt: bài Luyện tập không có lý thuyết, không \begin{lythuyet}, không thẻ (\dinhnghia, \quytac, \luuy…) trong trạm.
+% Ý chiến lược ("thu gọn trước rồi mới thay số") nói qua lời \cherry, phản hồi câu thử và \vidu.
+% Mỗi trạm một kiểu phối hợp (bám mục Luyện tập chung SGK sau Bài 3):
+%   Trạm 1: thu gọn → tìm bậc → tính giá trị; mở bằng P = 5x^2y − xy + 3 − 5x^2y + xy tại x = 13, y = 27
+%           (thay số ngay thì dài, thu gọn trước được P = 3).
+%   Trạm 2: cộng, trừ, tìm M → thu gọn → tìm bậc, tính giá trị; mở bằng A + B tại x = 2, y = 7 (y triệt tiêu).
+%   Trạm 3: bài thực tế (tiền vở bút của Mai, Hà như k8-b3; chu vi; quãng đường) → lập đa thức → cộng/trừ → tính giá trị.
+% Mỗi trạm: tình huống mở (2 câu thử) → trò Góc đố → \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào) → câu tự làm.
+% Trò Góc đố: trạm 1 "Ai nói sai?" (noi-sai: thu gọn, bậc, giá trị của cùng một Q); trạm 2 "Lật thẻ" (lat-the: A+B, A−B, B−A);
+% trạm 3 "Thẻ gộp" (the-gop: chu vi tứ giác) và "Két sắt" cuối bài (ket-sat: cộng → trừ → giá trị, câu sau dùng đáp số câu trước).
+% Hình (app tự vẽ, không TikZ): dang-thuc trạm 1, do-vat trạm 3.
+% Không quá 2 câu chọn liền nhau; mỗi màn một câu \cherry riêng.
+% Mỗi trạm 8 câu lấy sao, đều nhiều bước, 2 câu \vuasuc, mọi câu có \goiy; mỗi trạm 4 câu điền số có tham số (đáp số đổi theo tham số).
+% \cannho: trạm 1 k8-b2:2, 3, 4; trạm 2 k8-b3:1, 2, 3; trạm 3 k8-b2:4, k8-b3:1, 2. Không dùng kiến thức sau Bài 3.
+% Mã bài: k8-c1-lt1 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Thu gọn rồi tìm bậc, tính giá trị}
+\muctieu{Thu gọn đa thức trước, rồi tìm bậc và tính giá trị thật nhanh.}
+\cannho{k8-b2:2}{Thu gọn đa thức}
+\cannho{k8-b2:3}{Tìm bậc của đa thức}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
+\yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
+\cherry{Lan phải tính $P$ tại $x=13$, $y=27$. Thay số ngay thì dài lắm!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=P = 5x^2y - xy + 3 - 5x^2y + xy; dong2=P = 3; mui1=gộp hạng tử đồng dạng}}
+\trangthai{dong=1}
+\begin{thu}{Thu gọn $P$ trước, được?}
+\dung{$3$}{$5x^2y-5x^2y=0$; $-xy+xy=0$; còn lại $3$.}
+\sai{$10x^2y+3$}{Hạng tử $-5x^2y$ mang dấu trừ. $5x^2y-5x^2y$ bằng bao nhiêu?}
+\sai[k8-b2:2]{$-2xy+3$}{$-xy$ và $xy$ đồng dạng, gộp lại bằng $0$.}
+\end{thu}
+\saukhitra{dong=2; to=1p1:cam,1p4:cam,1p2:lam,1p5:lam,2p1:luc}
+\cherry{$P$ không còn chứa $x$, $y$ nữa.}
+\begin{thu}{Giá trị của $P$ tại $x=13$, $y=27$?}
+\dung{$3$}{$P=3$ với mọi $x$, $y$. Thu gọn trước rồi mới thay số, nhanh hơn hẳn!}
+\sai{$0$}{Hạng tử $3$ không chứa biến, vẫn còn sau khi thu gọn.}
+\sai{Phải thay số mới biết}{$P$ thu gọn chỉ còn một số, không còn biến để thay.}
+\end{thu}
+\cherry{Thu gọn trước rồi mới tìm bậc, thay số nhé! Bốn bạn bàn về $Q$.}
+% Trò Ai nói sai? (thay một câu thử): mỗi bạn nói một bước (thu gọn, số hạng tử, bậc, giá trị) của cùng Q.
+\hinhrieng{\hinhmau{noi-sai}{de=Q = x^3 + 2xy - x^3 - 5; ban=An: Thu gọn được $2xy-5$; ban=!Bình: $Q$ có bậc $3$; ban=!Chi: Tại $x=1$, $y=2$ thì $Q=9$; ban=Dũng: $Q$ có $2$ hạng tử}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $Q=2xy-5$, bậc $2$; tại $x=1$, $y=2$ thì $Q=-1$.}{Thu gọn $Q$ trước, rồi mới tìm bậc và thay số.}
+\nhac{An}{$x^3-x^3=0$, còn $2xy-5$.}
+\nhac{Bình}{$x^3$ đã triệt tiêu! Thu gọn trước rồi mới tìm bậc.}
+\nhac{Chi}{$2\cdot 1\cdot 2-5$, hạng tử $-5$ mang dấu trừ!}
+\nhac{Dũng}{Thu gọn xong còn $2xy$ và $-5$.}
+\cherry{Đủ ba bước đây. Xem tớ làm nhé!}
+\vidu{Cho $A=3x^2y-2xy+x^2y+xy-4$. Thu gọn, tìm bậc, tính $A$ tại $x=-1$, $y=2$.}{Bước 1, thu gọn (Bài 2). \\ $A=(3x^2y+x^2y)+(-2xy+xy)-4=4x^2y-xy-4$ \\ Bước 2, tìm bậc (Bài 2). $4x^2y$ có bậc $3$ cao nhất, nên $A$ có bậc $3$. \\ Bước 3, thay số vào $A$ đã thu gọn (Bài 2). \\ $4\cdot(-1)^2\cdot 2-(-1)\cdot 2-4=8+2-4=6$}
+\cherry{Đến lượt cậu, \ten! Có cả bình phương nữa.}
+\begin{thu}{Thu gọn rồi tính $B=x^3+2xy-x^3+y^2$ tại $x=-2$, $y=3$.}
+\dung{$-3$}{Thu gọn được $B=2xy+y^2$. Thay số được $2\cdot(-2)\cdot 3+3^2=-12+9=-3$.}
+\sai[k8-b2:4]{$21$}{$x=-2$ là số âm. Tích $2\cdot(-2)\cdot 3$ mang dấu gì?}
+\sai{$-6$}{$y^2$ là $3\cdot 3$, không phải $2\cdot 3$.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 20)
+Lan nói giá trị của $P={{a}}x^2-{{b}}xy+{{c}}+{{b}}xy-{{a}}x^2$ không phụ thuộc vào $x$, $y$. Tính giá trị đó.
+\shortans{{{c}}}
+\saithuong{0}{Hạng tử không chứa biến có mất đi khi thu gọn không?}
+\saithuong{{{-c}}}{Hạng tử không chứa biến mang dấu gì?}
+\goiy{Thu gọn $P$ trước: tìm các cặp hạng tử đồng dạng triệt tiêu nhau.}
+\loigiai{$P=({{a}}x^2-{{a}}x^2)+(-{{b}}xy+{{b}}xy)+{{c}}={{c}}$, không còn biến. Giá trị đó là ${{c}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ m = ngaunhien(3, 6)
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Bậc của đa thức $x^{{{m}}}y-{{a}}xy^2+{{b}}-x^{{{m}}}y$ là
+\choice{\True $3$}{${{m+1}}$ \sai{Thu gọn trước, $x^{{{m}}}y-x^{{{m}}}y$ còn lại gì?}}{${{m+4}}$ \sai{Không cộng bậc các hạng tử. Thu gọn trước rồi lấy bậc cao nhất.}}{$2$ \sai{Bậc của $xy^2$ là tổng số mũ của $x$ và $y$.}}
+\goiy{Thu gọn trước, rồi tìm hạng tử có bậc cao nhất.}
+\loigiai{$x^{{{m}}}y-x^{{{m}}}y=0$ nên đa thức thu gọn là $-{{a}}xy^2+{{b}}$. Hạng tử $-{{a}}xy^2$ có bậc $1+2=3$, nên đa thức có bậc $3$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(2, 5)
+%@ a = b + ngaunhien(2, 4)
+%@ x0 = chon(-2, -1, 2)
+%@ y0 = chon(-3, -1, 3)
+Cho $Q={{a}}x^2y+3xy-{{b}}x^2y-xy$. Thu gọn $Q$ rồi tính giá trị của $Q$ tại $x={{x0}}$, $y={{y0}}$.
+\shortans{{{(a-b)*x0*x0*y0+2*x0*y0}}}
+\saithuong{{{(a-b)*x0*x0*y0+4*x0*y0}}}{$3xy-xy$ bằng bao nhiêu?}
+\saithuong{{{(a+b)*x0*x0*y0+2*x0*y0}}}{Hạng tử $-{{b}}x^2y$ mang dấu gì?}
+\goiy{Thu gọn trước để còn hai hạng tử, rồi mới thay số.}
+\loigiai{$Q=({{a}}-{{b}})x^2y+(3-1)xy={{a-b}}x^2y+2xy$. Thay số ta được ${{a-b}}\cdot{{~x0}}^2\cdot{{~y0}}+2\cdot{{~x0}}\cdot{{~y0}}={{(a-b)*x0*x0*y0+2*x0*y0}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Cho $P=x^3-{{a}}xy+2x^3+{{a}}xy-1$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Thu gọn được $P=3x^3-1$}{$P$ có bậc $6$}{\True Tại $x=-1$ thì $P=-4$}{Giá trị của $P$ phụ thuộc vào $y$}
+\goiy{Thu gọn $P$ trước, rồi xét bậc, giá trị và biến còn lại.}
+\loigiai{$P=(x^3+2x^3)+(-{{a}}xy+{{a}}xy)-1=3x^3-1$, có bậc $3$ và không còn $y$. Tại $x=-1$ thì $P=3\cdot(-1)^3-1=-4$.}
+\end{extf}
+
+\begin{exfb}
+%@ m = ngaunhien(3, 5)
+%@ n = ngaunhien(2, 4)
+%@ k = ngaunhien(2, 5)
+%@ a = ngaunhien(2, 9)
+%@ dieukien: m + n > k + 1
+Thu gọn rồi tìm bậc của đa thức $Q=x^{{{m}}}y^{{{n}}}-{{a}}x^{{{k}}}y+x^2-x^{{{m}}}y^{{{n}}}$.
+\shortans{{{k+1}}}
+\saithuong{{{m+n}}}{Thu gọn trước! Hạng tử đầu và hạng tử cuối còn lại gì?}
+\saithuong{{{k}}}{Bậc của $x^{{{k}}}y$ còn số mũ của $y$ nữa.}
+\goiy{Thu gọn trước. Có hai hạng tử triệt tiêu nhau.}
+\loigiai{$x^{{{m}}}y^{{{n}}}-x^{{{m}}}y^{{{n}}}=0$ nên $Q=-{{a}}x^{{{k}}}y+x^2$. Hạng tử $-{{a}}x^{{{k}}}y$ có bậc ${{k}}+1={{k+1}}$, cao hơn bậc $2$ của $x^2$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = ngaunhien(2, 9)
+%@ y0 = chon(-5, -4, -3, 2, 3)
+%@ dieukien: b != -2*y0 && b != -y0
+Giá trị của $P={{b}}x^2y-y+{{b}}-{{b}}x^2y$ tại $x=2\,025$, $y={{y0}}$ là
+\choice{\True ${{b-y0}}$}{${{b+y0}}$ \sai{Hạng tử $-y$ mang dấu trừ. $-y$ tại $y={{y0}}$ là bao nhiêu?}}{${{-y0}}$ \sai{Số ${{b}}$ đứng riêng, không triệt tiêu với hạng tử nào.}}{${{b}}$ \sai{Còn hạng tử $-y$ nữa.}}
+\goiy{Thu gọn trước, $x$ sẽ biến mất. Rồi chỉ thay $y$.}
+\loigiai{${{b}}x^2y-{{b}}x^2y=0$ nên $P=-y+{{b}}$. Tại $y={{y0}}$ ta có $P=-{{~y0}}+{{b}}={{b-y0}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: a != 5
+Cho $P={{b}}x^3+x^2-{{a}}x-{{b}}x^3$. Gọi $d$ là bậc của $P$. Tính giá trị của $P$ tại $x=d$.
+\shortans{{{4-2*a}}}
+\saithuong{{{9-3*a}}}{Thu gọn trước rồi mới tìm bậc. ${{b}}x^3-{{b}}x^3$ còn lại gì?}
+\goiy{Thu gọn, tìm bậc $d$, rồi thay $x=d$ vào $P$ đã thu gọn.}
+\loigiai{${{b}}x^3-{{b}}x^3=0$ nên $P=x^2-{{a}}x$, có bậc $d=2$. Tại $x=2$ ta có $P=2^2-{{a}}\cdot 2={{4-2*a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = a + ngaunhien(2, 5)
+Thu gọn $P=x^4-{{a}}x^2y+3xy-x^4+{{b}}x^2y$. Hạng tử có bậc cao nhất của $P$ là
+\choice{\True ${{b-a}}x^2y$}{$x^4$ \sai{Thu gọn trước, $x^4-x^4$ bằng bao nhiêu?}}{${{a+b}}x^2y$ \sai{Hai hạng tử chứa $x^2y$ mang dấu khác nhau. Gộp lại thế nào?}}{$3xy$ \sai{$3xy$ có bậc $2$. Còn hạng tử nào bậc cao hơn không?}}
+\goiy{Thu gọn trước, rồi so bậc các hạng tử còn lại.}
+\loigiai{$P=(x^4-x^4)+(-{{a}}+{{b}})x^2y+3xy={{b-a}}x^2y+3xy$. Hạng tử ${{b-a}}x^2y$ có bậc $3$, cao hơn bậc $2$ của $3xy$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Cộng, trừ đa thức rồi tính giá trị}
+\muctieu{Cộng, trừ đa thức hoặc tìm $M$, thu gọn, rồi tìm bậc và tính giá trị.}
+\cannho{k8-b3:1}{Cộng hai đa thức}
+\cannho{k8-b3:2}{Trừ hai đa thức}
+\cannho{k8-b3:3}{Tìm đa thức chưa biết}
+\yccd{Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Tính được giá trị của đa thức khi biết giá trị của các biến.}
+\cherry{Cho $A=x^2+3xy-1$ và $B=2x^2-3xy+5$. Tính $A+B$ nhé!}
+\begin{thu}{Tính $A+B$ và thu gọn, được?}
+\dung{$3x^2+4$}{$x^2+2x^2=3x^2$; $3xy-3xy=0$; $-1+5=4$.}
+\sai[k8-b3:1]{$3x^2+6xy+4$}{$3xy$ và $-3xy$ đồng dạng, gộp lại bằng $0$.}
+\sai{$3x^2+6$}{Hạng tử $-1$ mang dấu trừ. $-1+5$ bằng bao nhiêu?}
+\end{thu}
+\cherry{Giờ thay số. $y$ đâu mất rồi nhỉ?}
+\begin{thu}{Giá trị của $A+B$ tại $x=2$, $y=7$?}
+\dung{$16$}{$3\cdot 2^2+4=16$. Cộng trước rồi mới thay số, chẳng cần đến $y=7$!}
+\sai{$10$}{$x^2$ là $x\cdot x$, tức $2\cdot 2$.}
+\sai{$40$}{$3x^2$ là $3\cdot 2^2$, không phải $(3\cdot 2)^2$.}
+\end{thu}
+\cherry{Cho $A=x^2+xy$, $B=x^2-xy$. Lật thẻ tìm cặp nhé!}
+% Trò Lật thẻ (thay một câu thử): ghép A+B, A-B, B-A với kết quả; cặp bẫy dấu 2xy / -2xy (A-B hay B-A).
+\hinhrieng{\hinhmau{lat-the}{cap=A+B|2x^2; cap=A-B|2xy; cap=B-A|-2xy}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Trừ thì đổi dấu mọi hạng tử của đa thức đứng sau.}{Bỏ ngoặc, đổi dấu khi trừ, rồi thu gọn.}
+\nhac{A+B}{$xy-xy=0$, còn $x^2+x^2$!}
+\nhac{A-B}{$x^2+xy-x^2+xy$, còn lại hạng tử nào?}
+\nhac{B-A}{$x^2-xy-x^2-xy$, để ý dấu!}
+\nhac{2x^2}{Phép tính nào làm $xy$ triệt tiêu?}
+\nhac{2xy}{Lấy $A$ trừ $B$ hay $B$ trừ $A$?}
+\nhac{-2xy}{Lấy $A$ trừ $B$ hay $B$ trừ $A$?}
+\cherry{Có trừ, có bậc, có số âm. Xem tớ làm nhé!}
+\vidu{Cho $P=x^2y-2xy+3$, $Q=x^2y+xy-1$. Tính $P-Q$, tìm bậc, tính tại $x=-2$, $y=5$.}{Bước 1, trừ hai đa thức (Bài 3). \\ $P-Q=x^2y-2xy+3-x^2y-xy+1=-3xy+4$ \\ Bước 2, tìm bậc (Bài 2). $-3xy$ có bậc $2$, nên $P-Q$ có bậc $2$. \\ Bước 3, thay số (Bài 2). \\ $-3\cdot(-2)\cdot 5+4=30+4=34$}
+\cherry{Đến lượt cậu, \ten! Lần này là tìm $M$.}
+\begin{thu}{Tìm $M$ biết $M+(x^2-2xy)=3x^2-xy$, rồi tính $M$ tại $x=1$, $y=-1$.}
+\dung{$1$}{$M=3x^2-xy-x^2+2xy=2x^2+xy$. Thay số được $2\cdot 1^2+1\cdot(-1)=1$.}
+\sai[k8-b3:3]{$7$}{Đó là $B+A$. $M+A=B$ thì $M=B-A$.}
+\sai[k8-b3:2]{$5$}{Bỏ ngoặc có dấu trừ thì $-2xy$ thành $+2xy$.}
+\sai{$3$}{Tích $1\cdot(-1)$ mang dấu gì?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Cho $A=x^2+{{a}}xy$ và $B=2x^2-{{a}}xy+{{b}}$. Đa thức $A+B$ và bậc của nó là
+\choice{\True $3x^2+{{b}}$, bậc $2$}{$3x^2+{{2*a}}xy+{{b}}$, bậc $2$ \sai{Hạng tử $-{{a}}xy$ mang dấu gì?}}{$3x^4+{{b}}$, bậc $4$ \sai{Cộng hạng tử đồng dạng thì giữ nguyên phần biến.}}{$x^2+{{b}}$, bậc $2$ \sai{$x^2+2x^2$ bằng bao nhiêu?}}
+\goiy{Bỏ ngoặc, gộp hạng tử đồng dạng, rồi tìm bậc cao nhất.}
+\loigiai{$A+B=(x^2+2x^2)+({{a}}xy-{{a}}xy)+{{b}}=3x^2+{{b}}$, có bậc $2$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ x0 = chon(-3, 3, 4, 5)
+%@ dieukien: a != b
+Cho $A={{a}}x^2-3xy$ và $B={{b}}x^2+3xy$. Tính giá trị của $A+B$ tại $x={{x0}}$, $y=2\,025$.
+\shortans{{{(a+b)*x0*x0}}}
+\saithuong{{{2*(a+b)*x0}}}{$x^2$ là $x\cdot x$, không phải $2\cdot x$.}
+\saithuong{{{(a-b)*x0*x0}}}{Phép cộng thì hạng tử ${{b}}x^2$ giữ nguyên dấu.}
+\goiy{Tính $A+B$ và thu gọn trước, $y$ sẽ biến mất.}
+\loigiai{$A+B=({{a}}+{{b}})x^2+(-3+3)xy={{a+b}}x^2$. Tại $x={{x0}}$ ta có ${{a+b}}\cdot{{~x0}}^2={{(a+b)*x0*x0}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 7)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ x0 = chon(-2, -1, 2, 3)
+%@ y0 = chon(-3, 2, 5)
+Cho $P={{a}}x^2-xy+{{b}}$ và $Q=x^2-xy-{{c}}$. Tính giá trị của $P-Q$ tại $x={{x0}}$, $y={{y0}}$.
+\shortans{{{(a-1)*x0*x0+b+c}}}
+\saithuong{{{(a-1)*x0*x0+b-c}}}{Bỏ ngoặc có dấu trừ thì $-{{c}}$ thành gì?}
+\saithuong{{{(a-1)*x0*x0-2*x0*y0+b+c}}}{Bỏ ngoặc có dấu trừ thì $-xy$ của $Q$ thành gì?}
+\goiy{Tính $P-Q$ và thu gọn trước, rồi mới thay số.}
+\loigiai{$P-Q={{a}}x^2-xy+{{b}}-x^2+xy+{{c}}={{a-1}}x^2+{{b+c}}$. Thay số ta được ${{a-1}}\cdot{{~x0}}^2+{{b+c}}={{(a-1)*x0*x0+b+c}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Cho $A=x^2-{{a}}xy+1$ và $B=-x^2+{{a}}xy+3$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A+B=4$}{$A+B$ có bậc $2$}{\True $A-B=2x^2-{{2*a}}xy-2$}{Tại $x=1$, $y=0$ thì $A-B=2$}
+\goiy{Tính $A+B$ và $A-B$, thu gọn, rồi xét bậc và giá trị.}
+\loigiai{$A+B=(x^2-x^2)+(-{{a}}xy+{{a}}xy)+(1+3)=4$, có bậc $0$. $A-B=x^2-{{a}}xy+1+x^2-{{a}}xy-3=2x^2-{{2*a}}xy-2$; tại $x=1$, $y=0$ thì $A-B=2-0-2=0$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 7)
+%@ x0 = chon(-2, -1, 1, 2)
+%@ y0 = chon(-2, -1, 2, 3)
+%@ dieukien: a*x0 != y0
+Tìm đa thức $M$ biết $M-({{a}}x^2-xy)=x^2+{{b}}xy$, rồi tính giá trị của $M$ tại $x={{x0}}$, $y={{y0}}$.
+\shortans{{{(a+1)*x0*x0+(b-1)*x0*y0}}}
+\saithuong{{{(1-a)*x0*x0+(b+1)*x0*y0}}}{$M-A=B$ thì $M=B+A$ hay $B-A$?}
+\goiy{$M-A=B$ thì $M=B+A$. Tìm $M$, thu gọn, rồi thay số.}
+\loigiai{$M=(x^2+{{b}}xy)+({{a}}x^2-xy)={{a+1}}x^2+{{b-1}}xy$. Thay số ta được ${{a+1}}\cdot{{~x0}}^2+{{b-1}}\cdot{{~x0}}\cdot{{~y0}}={{(a+1)*x0*x0+(b-1)*x0*y0}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Biết $M+({{a}}x^3y-xy)={{a}}x^3y+{{b}}xy^2$. Bậc của đa thức $M$ là
+\choice{\True $3$}{$4$ \sai{$M+A=B$ thì $M=B-A$. Tìm $M$ và thu gọn trước, ${{a}}x^3y$ còn không?}}{$2$ \sai{$M$ còn hạng tử ${{b}}xy^2$, bậc của nó là $1+2$.}}{$5$ \sai{Không cộng bậc các hạng tử. Lấy bậc cao nhất.}}
+\goiy{$M+A=B$ thì $M=B-A$. Tìm $M$, thu gọn, rồi tìm bậc.}
+\loigiai{$M={{a}}x^3y+{{b}}xy^2-{{a}}x^3y+xy={{b}}xy^2+xy$. Hạng tử ${{b}}xy^2$ có bậc $3$ cao nhất, nên $M$ có bậc $3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ x0 = chon(11, 17, 23)
+%@ y0 = chon(-3, -2, 2, 3)
+Cho $A=3x+{{a}}y$ và $B=3x-{{b}}y$. Tính giá trị của $A-B$ tại $x={{x0}}$, $y={{y0}}$.
+\shortans{{{(a+b)*y0}}}
+\saithuong{{{(a-b)*y0}}}{Bỏ ngoặc có dấu trừ thì $-{{b}}y$ thành gì?}
+\goiy{Tính $A-B$ và thu gọn trước, $x$ sẽ biến mất.}
+\loigiai{$A-B=3x+{{a}}y-3x+{{b}}y={{a+b}}y$. Tại $y={{y0}}$ ta có ${{a+b}}\cdot{{~y0}}={{(a+b)*y0}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: b != a + 1
+Cho $P=2x^2-{{a}}x+1$ và $Q=x^2+x-{{b}}$. Giá trị của $P-Q$ tại $x=-1$ là
+\choice{\True ${{a+b+3}}$}{${{a+b+1}}$ \sai{Bỏ ngoặc có dấu trừ thì $x$ của $Q$ thành $-x$.}}{${{a-b+3}}$ \sai{Bỏ ngoặc có dấu trừ thì $-{{b}}$ thành gì?}}{${{b-a+1}}$ \sai{$-{{a+1}}\cdot(-1)$ mang dấu gì?}}
+\goiy{Tính $P-Q$ và thu gọn trước, rồi thay $x=-1$ trong ngoặc.}
+\loigiai{$P-Q=2x^2-{{a}}x+1-x^2-x+{{b}}=x^2-{{a+1}}x+{{b+1}}$. Tại $x=-1$ ta có $(-1)^2-{{a+1}}\cdot(-1)+{{b+1}}=1+{{a+1}}+{{b+1}}={{a+b+3}}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán thực tế}
+\muctieu{Lập đa thức từ bài toán, cộng hoặc trừ, rồi thay số để tính.}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
+\cannho{k8-b3:1}{Cộng hai đa thức}
+\cannho{k8-b3:2}{Trừ hai đa thức}
+\yccd{Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Tính được giá trị của đa thức khi biết giá trị của các biến.}
+\cherry{Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Mai, Hà mua như hình.}
+\hinhrieng{\hinhmau{do-vat}{hang=Mai: 3 vo x, 2 but y; hang=Hà: 2 vo x, 5 but y}}
+\begin{thu}{Hà trả nhiều hơn Mai bao nhiêu?}
+\dung{$-x+3y$}{$(2x+5y)-(3x+2y)=2x+5y-3x-2y=-x+3y$.}
+\sai{$x+3y$}{Hà mua ít vở hơn Mai. $2x-3x$ bằng bao nhiêu?}
+\sai{$5x+7y$}{Đó là tổng. Hỏi nhiều hơn bao nhiêu thì trừ.}
+\sai[k8-b3:2]{$-x+7y$}{Bỏ ngoặc có dấu trừ thì $2y$ thành $-2y$.}
+\end{thu}
+\cherry{Giờ thay số vào đa thức vừa lập.}
+\begin{thu}{Vở $6$ nghìn, bút $4$ nghìn. Hà trả nhiều hơn mấy nghìn đồng?}
+\dung{$6$}{$-6+3\cdot 4=-6+12=6$. Lập đa thức, trừ, rồi mới thay số.}
+\sai{$18$}{$-x$ tại $x=6$ là $-6$, mang dấu trừ.}
+\sai{$58$}{Đó là tổng tiền của hai bạn.}
+\end{thu}
+\cherry{Có ba cạnh thì cộng cả ba. Xem tớ làm nhé!}
+\vidu{Tam giác có ba cạnh $x+2y$, $2x-y$, $2x+y$ (cm). Tính chu vi khi $x=4$, $y=3$.}{Bước 1, lập đa thức chu vi rồi cộng (Bài 3). \\ $(x+2y)+(2x-y)+(2x+y)=5x+2y$ \\ Bước 2, thay số (Bài 2). \\ $5\cdot 4+2\cdot 3=20+6=26$ (cm)}
+\cherry{Tứ giác có bốn cạnh $2x$, $x+y$, $3y$, $3x-y$. Gộp thẻ tính chu vi!}
+% Trò Thẻ gộp (thay câu thử "chu vi tứ giác"): bốn cạnh bỏ ngoặc thành sáu thẻ; thẻ -y làm hệ số của y giảm.
+\hinhrieng{\hinhmau{the-gop}{the=2x, x, y, 3y, 3x, -y}}
+\lamhinh{Kéo thẻ chồng lên thẻ khác để gộp!}{Chuẩn! Chu vi là $6x+3y$.}{Chỉ gộp hai thẻ có phần biến giống hệt nhau.}
+\nhac{khac}{Hai thẻ khác phần biến, không gộp được!}
+\cherry{Đến lượt cậu, \ten! Lần này là trừ.}
+\begin{thu}{Quãng đường dài $(5x+2y)$ km, xe đã đi $(2x-y)$ km. Còn lại bao nhiêu km, biết $x=10$, $y=4$?}
+\dung{$42$}{Còn lại $(5x+2y)-(2x-y)=3x+3y$. Thay số được $30+12=42$.}
+\sai[k8-b3:2]{$34$}{Bỏ ngoặc có dấu trừ thì $-y$ thành $+y$.}
+\sai{$74$}{Đó là tổng hai quãng đường. Còn lại thì trừ.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): cộng → trừ → giá trị; không dùng lại phép tính đã gặp trong trạm hay trong k8-b3.
+\hinhrieng{\hinhmau{ket-sat}{cau=$(x+2y)+(3x-y)=ax+y$, tìm $a$|4|3, 2; cau=$(ax+y)-(x-2y)=bx+3y$, tìm $b$|3|5, 2; cau=Tính $bx+3y$ tại $x=2$, $y=-1$|3|9, -3}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã ôn xong chương này.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$x+3x=4x$, còn $2y-y=y$.}
+\nhac{2}{Bỏ ngoặc được $4x+y-x+2y$. Tính $4x-x$.}
+\nhac{3}{$3\cdot 2+3\cdot(-1)=6-3$.}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 4)
+%@ c = ngaunhien(1, 6)
+%@ x0 = ngaunhien(5, 12)
+%@ dieukien: a + c > b
+Tam giác có ba cạnh $x+{{a}}$, $2x-{{b}}$, $x+{{c}}$ (cm). Tính chu vi tam giác khi $x={{x0}}$.
+\shortans{{{4*x0+a-b+c}}}
+\saithuong{{{4*x0+a+b+c}}}{Hạng tử $-{{b}}$ mang dấu gì?}
+\goiy{Cộng ba cạnh và thu gọn, rồi thay $x={{x0}}$.}
+\loigiai{Chu vi là $(x+{{a}})+(2x-{{b}})+(x+{{c}})=4x{{+(a-b+c)}}$. Thay $x={{x0}}$ được $4\cdot{{x0}}{{+(a-b+c)}}={{4*x0+a-b+c}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ c = ngaunhien(1, 3)
+%@ a = c + ngaunhien(2, 4)
+%@ d = ngaunhien(1, 3)
+%@ b = d + ngaunhien(2, 4)
+%@ dieukien: a - c != b - d
+Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Mai mua ${{a}}$ vở, ${{b}}$ bút; Hà mua ${{c}}$ vở, ${{d}}$ bút. Mai trả nhiều hơn Hà bao nhiêu nghìn đồng?
+\choice{\True ${{a-c}}x+{{b-d}}y$}{${{a+c}}x+{{b+d}}y$ \sai{Đó là tổng. Hỏi nhiều hơn thì trừ.}}{${{a-c}}x+{{b+d}}y$ \sai{Bỏ ngoặc có dấu trừ thì tiền bút của Hà thành gì?}}{${{a-c+b-d}}xy$ \sai{Tiền vở, tiền bút khác loại, không gộp được.}}
+\goiy{Lập tiền của từng bạn, rồi lấy tiền của Mai trừ tiền của Hà.}
+\loigiai{$({{a}}x+{{b}}y)-({{c}}x+{{d}}y)={{a}}x+{{b}}y-{{c}}x-{{d}}y={{a-c}}x+{{b-d}}y$ (nghìn đồng).}
+\end{ex}
+
+\begin{exfb}
+%@ c = ngaunhien(2, 4)
+%@ a = c + ngaunhien(2, 4)
+%@ b = ngaunhien(10, 20)
+%@ d = ngaunhien(2, 5)
+%@ x0 = chon(5, 8, 10)
+Quãng đường dài $({{a}}x+{{b}})$ km. Một người đã đi được $({{c}}x-{{d}})$ km. Quãng đường còn lại dài bao nhiêu ki-lô-mét, biết $x={{x0}}$?
+\shortans{{{(a-c)*x0+b+d}}}
+\saithuong{{{(a-c)*x0+b-d}}}{Bỏ ngoặc có dấu trừ thì $-{{d}}$ thành gì?}
+\goiy{Lấy cả quãng đường trừ phần đã đi, thu gọn, rồi thay $x$.}
+\loigiai{Còn lại $({{a}}x+{{b}})-({{c}}x-{{d}})={{a-c}}x+{{b+d}}$. Thay $x={{x0}}$ được ${{a-c}}\cdot{{x0}}+{{b+d}}={{(a-c)*x0+b+d}}$ (km).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Mai trả ${{a}}x+2y$, Hà trả $x+{{a+1}}y$ (nghìn đồng). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Cả hai trả ${{a+1}}x+{{a+3}}y$ nghìn đồng}{Mai trả nhiều hơn Hà ${{a-1}}x+{{a-1}}y$ nghìn đồng}{\True Khi vở và bút cùng giá thì hai bạn trả bằng nhau}{Khi $x=5$, $y=2$ thì Hà trả nhiều hơn Mai}
+\goiy{Lập tổng, hiệu hai đa thức rồi thu gọn; thay số để so sánh.}
+\loigiai{Tổng là ${{a+1}}x+{{a+3}}y$. Hiệu là ${{a}}x+2y-x-{{a+1}}y={{a-1}}x-{{a-1}}y$, bằng $0$ khi $x=y$. Khi $x=5$, $y=2$ thì Mai trả ${{5*a+4}}$, Hà trả ${{2*a+7}}$ nghìn đồng, Mai trả nhiều hơn.}
+\end{extf}
+
+\begin{exfb}
+%@ c = ngaunhien(1, 4)
+%@ a = c + ngaunhien(2, 4)
+%@ b = ngaunhien(3, 8)
+%@ x0 = chon(3, 4, 5, 6)
+Một mảnh vườn có diện tích $({{a}}x^2+{{b}}x)$ mét vuông, trong đó phần trồng rau có diện tích $({{c}}x^2+x)$ mét vuông. Phần còn lại có diện tích bao nhiêu mét vuông, biết $x={{x0}}$?
+\shortans{{{(a-c)*x0*x0+(b-1)*x0}}}
+\saithuong{{{(a-c)*x0*x0+(b+1)*x0}}}{Bỏ ngoặc có dấu trừ thì $x$ thành $-x$.}
+\saithuong{{{(a+c)*x0*x0+(b+1)*x0}}}{Phần còn lại thì lấy cả mảnh vườn trừ phần trồng rau.}
+\goiy{Lấy diện tích cả vườn trừ phần trồng rau, thu gọn, rồi thay $x$.}
+\loigiai{Phần còn lại có diện tích $({{a}}x^2+{{b}}x)-({{c}}x^2+x)={{a-c}}x^2+{{b-1}}x$. Thay $x={{x0}}$ được ${{a-c}}\cdot{{x0}}^2+{{b-1}}\cdot{{x0}}={{(a-c)*x0*x0+(b-1)*x0}}$ (mét vuông).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+Hình chữ nhật có chiều dài $({{a}}x+y)$ m, chiều rộng $(x+{{b}}y)$ m. Chu vi hình chữ nhật là
+\choice{\True ${{2*a+2}}x+{{2*b+2}}y$}{${{a+1}}x+{{b+1}}y$ \sai{Đó là tổng một chiều dài và một chiều rộng. Hình chữ nhật có bốn cạnh.}}{${{2*a+2*b+4}}xy$ \sai{Hạng tử chứa $x$ và hạng tử chứa $y$ có gộp được không?}}{${{2*a}}x+{{2*b}}y$ \sai{Còn $y$ ở chiều dài và $x$ ở chiều rộng nữa.}}
+\goiy{Chu vi là tổng bốn cạnh: hai chiều dài và hai chiều rộng.}
+\loigiai{Chu vi là $({{a}}x+y)+(x+{{b}}y)+({{a}}x+y)+(x+{{b}}y)={{2*a+2}}x+{{2*b+2}}y$ (m).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(1, 3)
+%@ x0 = chon(8, 10, 12)
+%@ y0 = chon(4, 5, 6)
+%@ dieukien: a*x0 + b*y0 != 50
+Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Mai mua ${{a}}$ vở, ${{b}}$ bút và đưa $100$ nghìn đồng. Mai được trả lại bao nhiêu nghìn đồng, biết $x={{x0}}$, $y={{y0}}$?
+\shortans{{{100-a*x0-b*y0}}}
+\saithuong{{{100-a*x0+b*y0}}}{Bỏ ngoặc có dấu trừ thì ${{b}}y$ thành gì?}
+\saithuong{{{a*x0+b*y0}}}{Đó là số tiền Mai phải trả. Còn tiền trả lại thì sao?}
+\goiy{Tiền trả lại là $100$ trừ tiền mua. Lập đa thức, thu gọn, rồi thay số.}
+\loigiai{Tiền trả lại là $100-({{a}}x+{{b}}y)=100-{{a}}x-{{b}}y$. Thay số được $100-{{a}}\cdot{{x0}}-{{b}}\cdot{{y0}}={{100-a*x0-b*y0}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 7)
+%@ b = ngaunhien(5, 12)
+%@ c = ngaunhien(1, 4)
+Quãng đường từ $A$ qua $B$ đến $C$ dài $({{a}}x+{{b}})$ km, đoạn $AB$ dài $(x-{{c}})$ km. Đoạn $BC$ dài
+\choice{\True $({{a-1}}x+{{b+c}})$ km}{$({{a-1}}x{{+(b-c)}})$ km \sai{Bỏ ngoặc có dấu trừ thì $-{{c}}$ thành gì?}}{$({{a+1}}x{{+(b-c)}})$ km \sai{Đoạn $BC$ ngắn hơn cả quãng đường. Lấy cả quãng đường trừ đoạn $AB$.}}{${{a-1+b+c}}x$ km \sai{Số đứng riêng và hạng tử chứa $x$ có đồng dạng không?}}
+\goiy{Đoạn $BC$ bằng cả quãng đường trừ đoạn $AB$. Nhớ đổi dấu khi bỏ ngoặc.}
+\loigiai{$BC=({{a}}x+{{b}})-(x-{{c}})={{a}}x+{{b}}-x+{{c}}={{a-1}}x+{{b+c}}$ (km).}
+\end{ex}
+\end{tram}

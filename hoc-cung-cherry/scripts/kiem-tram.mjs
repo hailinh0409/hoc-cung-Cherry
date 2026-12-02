@@ -55,7 +55,8 @@ const blocks = src => { const out = []; const re = /\\begin\{tram\}([\s\S]*?)\\e
 let nErr = 0, nWarn = 0;
 for (const f of files) {
   const src = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
-  const ma = (src.match(/Mã bài:\s*(k\d+-b\d+)/) || basename(f).match(/(k\d+-b\d+)/) || [])[1];
+  // mã bài: k8-b3; Luyện tập chung k8-c1-lt1 (không có khung trạm, không có thẻ lý thuyết)
+  const ma = (src.match(/Mã bài:\s*(k\d+-(?:b\d+|c\d+-(?:lt\d+|cc)))/) || basename(f).match(/(k\d+-(?:b\d+|c\d+-(?:lt\d+|cc)))/) || [])[1];
   const E = [], W = [];
   const P = parseBank(src);
   P.errors.forEach(e => E.push(errorText(e)));
@@ -64,8 +65,8 @@ for (const f of files) {
   if (/\\man\b/.test(src.replace(/^\s*%.*$/gm, '')) && trams.length) E.push('Bài có trạm không dùng \\man');
   const kh = ma && KHUNG[ma];
   if (!ma) W.push('Không thấy mã bài (dòng "% Mã bài: k6-b3" hoặc tên file)');
-  else if (!kh) W.push(`Mã ${ma} không có trong khung trạm`);
-  else if (kh.length !== trams.length) W.push(`Khung có ${kh.length} trạm, bài có ${trams.length}`);
+  else if (!kh && !/-c\d+-/.test(ma)) W.push(`Mã ${ma} không có trong khung trạm`); // bài Luyện tập chung: không có khung trạm
+  else if (kh && kh.length !== trams.length) W.push(`Khung có ${kh.length} trạm, bài có ${trams.length}`);
   const raws = blocks(src);
   trams.forEach((t, i) => {
     const at = `Trạm ${i + 1} "${t.name}"`, raw = raws[i] || '';

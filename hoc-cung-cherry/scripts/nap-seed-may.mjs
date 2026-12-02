@@ -29,10 +29,12 @@ for (const f of tex) {
   for (const b of figBlocks(s)) can.set(sha1(b), [b, basename(f, '.tex')]);
   const t = s.match(/Mã tự luận:\s*(k(\d+)-c(\d+))/);
   if (t) { topics.push(mk('tl-' + basename(f, '.tex'), (s.match(/\\chude\{([^}]*)\}/) || [])[1] || t[1], t[2], 'bai-mau', t[1], 10, s)); tl++; continue; }
-  const ma = s.match(/Mã bài:\s*(k(\d+)-b(\d+))/) || basename(f).match(/(k(\d+)-b(\d+))/);
+  // mã bài: k8-b3 (bài), k8-c1-lt1 (Luyện tập chung chương 1, ô thứ nhất), k8-c1-cc (Bài tập cuối chương) — 02/12/2026
+  const MA = /(k(\d+)-(?:b(\d+)|c\d+-(?:lt\d+|cc)))/;
+  const ma = s.match(new RegExp('Mã bài:\\s*' + MA.source)) || basename(f).match(MA);
   if (!ma) { console.warn('Bỏ qua: ' + f); continue; }
   topics = topics.filter(x => !(x.chuong === ma[1] || (!x.chuong && ALIAS[x.slug] === ma[1])));
-  topics.push(mk('soan-' + ma[1], (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1], ma[2], (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so', ma[1], +ma[3] * 10, s));
+  topics.push(mk('soan-' + ma[1], (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1], ma[2], (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so', ma[1], ma[3] ? +ma[3] * 10 : 5, s));
   them++;
 }
 seed.ltt_topics = topics;

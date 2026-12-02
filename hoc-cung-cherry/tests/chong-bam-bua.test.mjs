@@ -32,7 +32,7 @@ test('trạm: 4 câu lấy sao, có câu điền số nếu trạm có; chưa đ
   assert.match(tram, /label:!qua\?\(hocLai\?'Học lại trạm':'Làm lượt mới'\)/);
   assert.doesNotMatch(tram, /P\.tq\[key\(t,i\)\]=vnDay\(\)/, 'không ghi "qua với 0 sao" nữa');
   assert.match(tram, /lan=P\.fails\[k\]=\(P\.fails\[k\]\|\|0\)\+1/);
-  assert.match(app, /const quaOf=\(t,i\)=>bestOf\(t,i\)>0\|\|!!\(P&&P\.tq&&P\.tq\[key\(t,i\)\]\)\|\|!!\(P&&P\.mo&&P\.mo\[key\(t,i\)\]\);/);
+  assert.match(app, /const quaOf=\(t,i\)=>bestOf\(t,i\)>0\|\|!!\(P&&P\.tq&&P\.tq\[key\(t,i\)\]\)\|\|!!\(P&&P\.mo&&P\.mo\[key\(t,i\)\]\)\|\|/);
 });
 
 test('bấm Kiểm tra quá nhanh thì chưa chấm, nhắc đọc đề', () => {

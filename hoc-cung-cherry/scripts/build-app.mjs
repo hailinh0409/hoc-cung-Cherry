@@ -45,7 +45,7 @@ js = must(js, '@@Q2@@', R('client/q2.js'));
 // (thầy chốt 02/12/2026: học tới đâu tải tới đó; client/hinh-mau-bang.js, scripts/hinh-mau-tach.mjs). Trong trang chỉ giữ phần dùng chung:
 // chonkiem.js (chọn rồi Kiểm tra), ctsvg.js (công thức SVG), hinhmau.js (căn, hằng đẳng thức, cát tuyến: bài giảng cũ dùng), th-icon.js (biểu tượng trong chữ).
 const HM = hinhMauTach(c => transformSync(c, { loader: 'js', target: TARGET, minifyWhitespace: true }).code);
-js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/ctsvg.js', 'client/hinhmau.js', 'client/th-icon.js'].map(f => strip(R(f))).join('\n') + '\n' + HM.bang + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/ctsvg.js', 'client/hinhmau.js', 'client/th-icon.js'].map(f => strip(R(f))).join('\n') + '\n' + HM.bang + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js') + '\n' + R('client/cuoi-chuong.js'));
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js') + R('client/avatar-du-lieu.js') + R('client/avatar-anh.js')); // avatar ảnh: P.avatar 12..19
 js = must(js, "function login(view='in',msg=''){", "function login_artifact(view='in',msg=''){");
 js = must(js, 'function start(){', 'function start_artifact(){');
