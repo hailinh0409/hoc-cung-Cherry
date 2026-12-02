@@ -1,40 +1,93 @@
 % =====================================================================
-% Toán 6 · Bài 17 (KNTT): Phép chia hết. Ước và bội của một số nguyên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tinh-buoc} (chia từ trái sang phải, dấu của thương, trạm 1),
-%       \hinhmau{tap-hop} thao=chon-so (chọn đủ các ước của 4, có ước âm, trạm 2),
-%       \hinhmau{truc-so} chia=1, tu âm, thao=chon (chạm các bội của 3, trạm 3). Bấm Kiểm tra mới chấm.
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b17) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 17 (KNTT): Phép chia hết. Ước và bội của một số nguyên. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng kiến thức chương 1, 2 (chia hết, ước, bội trong số tự nhiên ở k6-b8) và Bài 13–16 (số đối, so sánh,
+% nhân số nguyên). Câu chuyện xuyên suốt: tủ đông của Cherry (nối tiếp k6-b16).
+% Mở bài: tủ đông giảm đều 28 độ trong 4 giờ → 4·(−7) = −28 → (−28):4 = −7 → thẻ phép chia hết.
+% Khép vòng cuối trạm 3: mỗi giờ thay đổi −7 độ, sau một số giờ tròn có thể thay đổi đúng −30 độ không (−30 không là bội của −7).
+% Nguyên mẫu: trạm 1 B (đọc phép chia từ phép nhân; kéo phép chia vào ô thương dương/âm → quy tắc dấu);
+% trạm 2 D (12 = (−4)·(−3) → −4 là ước của 12 → thẻ ước, bội; chọn đủ ước của 4 → cách tìm ước);
+% trạm 3 D (−6 = 3·(−2); chạm các bội của 3 trên trục số → cách tìm bội; bội của số âm).
+% Trò Góc đố: trạm 1 phan-loai (khám phá dấu của thương) + lat-the (phép chia ↔ thương, cặp bẫy dấu, có 0:(−7));
+% trạm 2 noi-sai (các ước của −8: số 0, đếm thiếu ước âm); trạm 3 phan-loai (bội của −5) + két sắt cuối bài nối 3 trạm.
+% Mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy. Kế thừa câu tốt của bản cũ (5 câu/trạm).
 % Mã bài: k6-b17 · phan: dai-so
 % =====================================================================
 \chude{Phép chia hết. Ước và bội của một số nguyên}
 
+\begin{lythuyet}
+\dinhnghia{Phép chia hết}{Cho $a,\,b\in\mathbb{Z}$, $b\ne 0$. Nếu có số nguyên $q$ sao cho $a=b\cdot q$ thì ta có phép chia hết $a:b=q$. Ta nói $a$ chia hết cho $b$, kí hiệu $a\,\vdots\,b$.}
+\quytac{Chia hai số nguyên}{Khi $a\,\vdots\,b$ ($a$, $b$ là hai số nguyên khác $0$), ta chia phần số tự nhiên của $a$ cho phần số tự nhiên của $b$ rồi đặt dấu \\ $a$, $b$ cùng dấu thì thương dương; \\ $a$, $b$ khác dấu thì thương âm.}
+\luuy{Với $b\ne 0$, ta có $0:b=0$ vì $0=b\cdot 0$. \\ Không có phép chia cho $0$.}
+\dinhnghia{Ước và bội}{Cho $a,\,b\in\mathbb{Z}$, $b\ne 0$. Nếu $a\,\vdots\,b$ thì ta nói $a$ là bội của $b$, và $b$ là ước của $a$.}
+\quytac{Tìm ước}{Nếu $b$ là ước của $a$ thì $-b$ cũng là ước của $a$. \\ Để tìm các ước của số nguyên $a$ ($a\ne 0$), ta tìm các ước dương của $a$ rồi thêm các số đối của chúng.}
+\luuy{Số $0$ không là ước của số nguyên nào. \\ Số $1$ và $-1$ là ước của mọi số nguyên.}
+\quytac{Tìm bội}{Để tìm các bội của số nguyên $b$ ($b\ne 0$), ta nhân $b$ lần lượt với $0;\,1;\,-1;\,2;\,-2;\,3;\,-3;\,\ldots$}
+\luuy{Số $0$ là bội của mọi số nguyên khác $0$, vì $0=b\cdot 0$.}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Chia hết hai số nguyên}
-\muctieu{Tìm thương và dấu của thương.}
-\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Chào \ten! Tủ đông giảm đều $28^\circ\mathrm{C}$ trong $4$ giờ. Mỗi giờ?}
-\dinhnghia{Chia hết}{Cho $a,\,b\in\mathbb{Z}$, $b\ne 0$. Nếu có số nguyên $q$ sao cho $a=b\cdot q$ thì $a$ chia hết cho $b$, $q$ là thương, viết $a:b=q$.}
-\vidu{Tủ đông giảm đều $28^\circ\mathrm{C}$ trong $4$ giờ.}{$4\cdot(-7)=-28$ nên $(-28):4=-7$. \\ Mỗi giờ giảm $7^\circ\mathrm{C}$.}
-\quytac{Chia hai số nguyên}{Khi $a$ chia hết cho $b$ ($a,\,b$ là hai số nguyên khác $0$): chia phần số tự nhiên của $a$ cho phần số tự nhiên của $b$; \\ $a,\,b$ cùng dấu thì thương dương; \\ $a,\,b$ khác dấu thì thương âm.}
-\tomtat{Cho $a,\,b\in\mathbb{Z}$, $b\ne 0$. Nếu có số nguyên $q$ sao cho $a=b\cdot q$ thì $a$ chia hết cho $b$, $q$ là thương. Muốn chia hai số nguyên (chia hết), ta chia hai phần số tự nhiên; hai số cùng dấu thì thương dương, khác dấu thì thương âm.}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=(-36):(-4):3}}
-\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $3$.}{Chỉ có phép chia: làm từ trái sang phải.}
-\nhac{trai}{Từ trái sang phải nhé!}
-\begin{thu}{$(-45):5=?$}
-\dung{$-9$}{$45:5=9$; khác dấu nên thương âm.}
-\sai{$9$}{Khác dấu: thương mang dấu gì?}
-\sai{$-40$}{Chia, không phải trừ!}
+\muctieu{Tìm thương của hai số nguyên và dấu của thương.}
+\cannho{k6-b16:1}{Nhân hai số nguyên khác dấu}
+\cannho{k6-b16:2}{Nhân hai số nguyên cùng dấu}
+\cannho{k6-b5:3}{Tìm số chưa biết trong phép nhân, chia}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên.}
+% Nguyên mẫu B, lối (a): tủ đông 4 giờ giảm 28 độ → tìm số nhân 4 được −28 → đọc thành phép chia → thẻ;
+% đọc hiểu (đọc phép chia từ phép nhân); kéo phép chia vào ô thương dương/âm (nhẩm bằng phép nhân) → quy tắc dấu;
+% lưu ý số 0 → lật thẻ; tìm x (thêm một yếu tố: thừa số chưa biết); chia rồi nhân từ trái sang phải.
+\cherry{Chào \ten! Tủ đông của tớ giảm đều trong $4$ giờ, tổng cộng giảm $28^\circ\mathrm{C}$.}
+\begin{thu}{Mỗi giờ nhiệt độ thay đổi bao nhiêu?}
+\dung{$-7^\circ\mathrm{C}$}{Mỗi giờ thay đổi $-7^\circ\mathrm{C}$ thì $4$ giờ thay đổi $4\cdot(-7)=-28$ ($^\circ\mathrm{C}$).}
+\sai[k6-b16:1]{$7^\circ\mathrm{C}$}{Nhiệt độ giảm nên thay đổi là số âm. Số nào nhân với $4$ được $-28$?}
+\sai{$-24^\circ\mathrm{C}$}{Đó là $-28+4$. Cần số nhân với $4$ được $-28$.}
 \end{thu}
+\cherry{$4\cdot(-7)=-28$ nên $(-28):4=-7$. Ta nói $-28$ chia hết cho $4$.}
+\dinhnghia{Phép chia hết}{Cho $a,\,b\in\mathbb{Z}$, $b\ne 0$. Nếu có số nguyên $q$ sao cho $a=b\cdot q$ thì ta có phép chia hết $a:b=q$. Ta nói $a$ chia hết cho $b$, kí hiệu $a\,\vdots\,b$.}
+\cherry{Từ phép nhân, đọc ra phép chia nhé!}
+\begin{thu}{$-15=3\cdot(-5)$. Phép chia nào đúng?}
+\dung{$(-15):3=-5$}{$a=b\cdot q$ thì $a:b=q$. Ở đây $a=-15$, $b=3$, $q=-5$.}
+\sai[k6-b16:2]{$(-15):(-5)=-3$}{$(-5)\cdot(-3)=15$, không phải $-15$.}
+\sai{$3:(-5)=-15$}{Số bị chia là tích $-15$, phải viết đứng trước.}
+\end{thu}
+\cherry{Thương dương hay âm? Nhẩm bằng phép nhân nhé!}
+% Khám phá dấu của thương (trước thẻ quy tắc): nhẩm "số nào nhân với số chia được số bị chia".
+\hinhrieng{\hinhmau{phan-loai}{o=Thương dương: (-20):(-4), (-18):(-3), 24:6; o=Thương âm: (-28):4, 12:(-3), 30:(-5)}}
+\lamhinh{Kéo mỗi phép chia vào đúng ô!}{Chuẩn! Hai số cùng dấu thì thương dương.}{Số nào nhân với số chia thì được số bị chia? Số ấy âm hay dương?}
+\nhac{(-20):(-4)}{$(-4)\cdot 5=-20$.}
+\nhac{(-18):(-3)}{$(-3)\cdot 6=-18$.}
+\cherry{Cùng dấu thì thương dương, khác dấu thì thương âm!}
+\quytac{Chia hai số nguyên}{Khi $a\,\vdots\,b$ ($a$, $b$ là hai số nguyên khác $0$), ta chia phần số tự nhiên của $a$ cho phần số tự nhiên của $b$ rồi đặt dấu \\ $a$, $b$ cùng dấu thì thương dương; \\ $a$, $b$ khác dấu thì thương âm.}
+\cherry{Số bị chia là $0$ thì sao?}
+\luuy{Với $b\ne 0$, ta có $0:b=0$ vì $0=b\cdot 0$. \\ Không có phép chia cho $0$.}
+\cherry{Lật thẻ, ghép phép chia với thương!}
+% Trò Lật thẻ (thay câu thử "(−36):(−9) bằng?"): cặp bẫy dấu −4 / 4, có 0:(−7).
+\hinhrieng{\hinhmau{lat-the}{cap=(-36):9|-4; cap=(-36):(-9)|4; cap=0:(-7)|0; cap=45:(-5)|-9}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Xét dấu trước, rồi chia.}{Cùng dấu thì thương dương, khác dấu thì thương âm.}
+\nhac{(-36):(-9)}{Hai số cùng dấu: thương dương.}
+\nhac{-4}{Thương âm khi hai số khác dấu.}
+\nhac{4}{Thương dương khi hai số cùng dấu.}
+\nhac{0}{$0$ chia cho số khác $0$ thì bằng $0$.}
+\nhac{-9}{$45$ chia cho $5$ được $9$. Xét dấu nhé!}
+\cherry{Tìm thừa số chưa biết cũng dùng phép chia.}
+\begin{thu}{$(-5)\cdot x=40$. Tìm $x$.}
+\dung{$x=-8$}{$x=40:(-5)=-8$. Thử lại $(-5)\cdot(-8)=40$.}
+\sai{$x=8$}{$40$ và $-5$ khác dấu: thương mang dấu gì?}
+\sai[k6-b5:3]{$x=-200$}{Tìm thừa số chưa biết thì lấy tích chia cho thừa số kia.}
+\end{thu}
+\cherry{Có cả chia và nhân thì làm từ trái sang phải.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(-36):4*(-2)}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $18$.}{Chỉ có nhân, chia thì làm từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 12)
 %@ b = ngaunhien(2, 12)
-%@ dieukien: a*b - a != b && !(a == 5 && b == 9)
+%@ dieukien: a*b - a != b
 Kết quả của phép tính $(-{{a*b}}):{{a}}$ là
-\choice{\True $-{{b}}$}{${{b}}$ \sai{Khác dấu: thương mang dấu gì?}}{$-{{a*b-a}}$ \sai{Chia hay trừ?}}
+\choice{\True $-{{b}}$}{${{b}}$ \sai{Hai số khác dấu: thương mang dấu gì?}}{$-{{a*b-a}}$ \sai{Chia hay trừ?}}
+\goiy{Chia hai phần số tự nhiên, rồi xét dấu.}
 \loigiai{${{a*b}}:{{a}}={{b}}$; hai số khác dấu nên $(-{{a*b}}):{{a}}=-{{b}}$.}
 \end{ex}
 
@@ -44,6 +97,7 @@ Kết quả của phép tính $(-{{a*b}}):{{a}}$ là
 Tính $(-{{a*b}}):(-{{b}})$.
 \shortans{{{a}}}
 \saithuong{{{-a}}}{Hai số cùng dấu: thương mang dấu gì?}
+\goiy{Hai số cùng dấu thì thương dương.}
 \loigiai{${{a*b}}:{{b}}={{a}}$; hai số cùng dấu nên thương dương, bằng ${{a}}$.}
 \end{exfb}
 
@@ -53,6 +107,7 @@ Tính $(-{{a*b}}):(-{{b}})$.
 Tìm số nguyên $x$, biết ${{a}}\cdot x=-{{a*b}}$.
 \shortans{{{-b}}}
 \saithuong{{{b}}}{Tích âm, thừa số ${{a}}$ dương, vậy $x$ âm hay dương?}
+\goiy{Lấy tích chia cho thừa số đã biết.}
 \loigiai{$x=(-{{a*b}}):{{a}}={{-b}}$.}
 \end{exfb}
 
@@ -61,30 +116,97 @@ Tìm số nguyên $x$, biết ${{a}}\cdot x=-{{a*b}}$.
 %@ k = ngaunhien(2, 9)
 Nhiệt độ trong một kho lạnh giảm đều trong ${{h}}$ giờ, tổng cộng giảm ${{h*k}}^\circ\mathrm{C}$. Trung bình mỗi giờ, nhiệt độ thay đổi
 \choice{\True $-{{k}}^\circ\mathrm{C}$}{${{k}}^\circ\mathrm{C}$ \sai{Nhiệt độ giảm: thay đổi là số âm hay dương?}}{$-{{h*h*k}}^\circ\mathrm{C}$ \sai{Chia đều cho số giờ: chia hay nhân?}}
+\goiy{Tổng thay đổi là $-{{h*k}}^\circ\mathrm{C}$, chia đều cho ${{h}}$ giờ.}
 \loigiai{Nhiệt độ thay đổi $-{{h*k}}^\circ\mathrm{C}$ trong ${{h}}$ giờ, ta có $(-{{h*k}}):{{h}}=-{{k}}$.}
 \end{ex}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $(-20):(-4)=5$}{$18:(-3)=6$}{\True $0:(-7)=0$}{$(-15):5=3$}
-\loigiai{$18:(-3)=-6$; $(-15):5=-3$ (khác dấu, thương âm).}
+\goiy{Xét dấu hai số trước, rồi chia.}
+\loigiai{$18:(-3)=-6$; $(-15):5=-3$ (khác dấu, thương âm). $0$ chia cho số khác $0$ bằng $0$.}
 \end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Không tính, phép chia nào có thương là số âm?
+\choice{$(-{{a*b}}):(-{{a}})$ \sai{Hai số cùng dấu: thương dương.}}{\True $(-{{a*b}}):{{a}}$}{${{a*b}}:{{a}}$ \sai{Hai số cùng dấu: thương dương.}}{$0:(-{{a}})$ \sai{$0$ chia cho số khác $0$ bằng $0$. Số $0$ không âm, cũng không dương.}}
+\goiy{Tìm phép chia có hai số khác dấu, số bị chia khác $0$.}
+\loigiai{$-{{a*b}}$ và ${{a}}$ khác dấu nên $(-{{a*b}}):{{a}}=-{{b}}$ là số âm.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Tính $(-{{a*b}}):{{a}}\cdot(-{{c}})$.
+\shortans{{{b*c}}}
+\saithuong{{{-b*c}}}{$(-{{b}})\cdot(-{{c}})$ là tích hai số cùng dấu.}
+\goiy{Chỉ có chia, nhân: làm từ trái sang phải.}
+\loigiai{$(-{{a*b}}):{{a}}\cdot(-{{c}})=(-{{b}})\cdot(-{{c}})={{b*c}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a != b
+Bạn An viết $(-{{a*b}}):(-{{a}})=-{{b}}$ vì "chia hai số âm thì ra số âm". Ý nào đúng?
+\choice{\True An sai, thương bằng ${{b}}$}{An đúng \sai{Hai số cùng dấu thì thương mang dấu gì?}}{An sai, không chia được \sai{Có số nguyên $q$ để $-{{a*b}}=(-{{a}})\cdot q$ không?}}
+\goiy{Thử lại bằng phép nhân $(-{{a}})\cdot(-{{b}})$.}
+\loigiai{$(-{{a}})\cdot{{b}}=-{{a*b}}$ nên $(-{{a*b}}):(-{{a}})={{b}}$. Hai số cùng dấu thì thương dương; An sai.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm ước của một số nguyên}
-\muctieu{Liệt kê cả ước dương và ước âm.}
+\muctieu{Liệt kê đủ các ước dương và ước âm của một số nguyên.}
+\cannho{k6-b8:2}{Tìm ước và bội}
+\cannho{k6-b13:2}{Số đối của một số nguyên}
+\cannho{k6-b16:2}{Nhân hai số nguyên cùng dấu}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội trong tập hợp các số nguyên.}
-\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=-4,-3,-2,-1,0,1,2,4; dung=-4,-2,-1,1,2,4}}
-\lamhinh{$A$ gồm mọi ước của $4$. Chọn đủ nhé!}{Chuẩn! Có cả ước âm.}{$4$ có chia hết cho số đó không?}
-\nhac{0}{Không chia cho $0$ được!}
-\nhac{-3}{$4:(-3)$ có hết không?}
-\quytac{Ước của số nguyên}{Với $a,\,b\in\mathbb{Z}$, $b\ne 0$, nếu $a$ chia hết cho $b$ thì $b$ là ước của $a$. \\ Các ước của một số nguyên gồm các ước dương của nó và số đối của chúng. \[\text{Ư}(6)=\{\pm 1;\,\pm 2;\,\pm 3;\,\pm 6\}\]}
-\luuy{Số $0$ không là ước của số nào.}
-\tomtat{Nếu $a$ chia hết cho $b$ thì $b$ là ước của $a$ và $a$ là bội của $b$. Các ước của một số nguyên gồm các ước dương (ước tự nhiên) và số đối của chúng. Số $0$ không là ước của số nào; $1$ và $-1$ là ước của mọi số nguyên.}
-\begin{thu}{$-4$ có là ước của $12$ không?}
-\dung{Có}{$12=(-4)\cdot(-3)$.}
-\sai{Không}{Thử chia $12$ cho $-4$!}
+% Nguyên mẫu D, lối (a): 12 = (−4)·(−3) → 12:(−4) = −3 → gọi tên −4 là ước của 12 → thẻ ước, bội;
+% đọc hiểu ai là ước, ai là bội; chọn đủ ước của 4 (có ước âm, bẫy 0) → cách tìm ước; ví dụ Ư(−6);
+% lưu ý 0, 1, −1 → Ai nói sai về Ư(−8) → tự làm Ư(−10).
+\cherry{Cậu biết $4$ là ước của $12$. Còn $-4$ thì sao?}
+\begin{thu}{$12=(-4)\cdot(-3)$. Vậy $12:(-4)$ bằng?}
+\dung{$-3$}{$12=(-4)\cdot(-3)$ nên $12:(-4)=-3$, chia hết.}
+\sai[k6-b16:2]{$3$}{$(-4)\cdot 3=-12$, không phải $12$.}
+\sai{Không chia hết}{Có số nguyên $q$ để $12=(-4)\cdot q$ đấy. Nhìn lại phép nhân!}
+\end{thu}
+\cherry{Vậy $12$ chia hết cho $-4$. Ta nói $-4$ là ước của $12$.}
+\dinhnghia{Ước và bội}{Cho $a,\,b\in\mathbb{Z}$, $b\ne 0$. Nếu $a\,\vdots\,b$ thì ta nói $a$ là bội của $b$, và $b$ là ước của $a$.}
+\cherry{Đọc kĩ ai là ước, ai là bội nhé!}
+\begin{thu}{$-18\,\vdots\,6$. Câu nào đúng?}
+\dung{$6$ là ước của $-18$}{$-18\,\vdots\,6$ nên $6$ là ước của $-18$, $-18$ là bội của $6$.}
+\sai{$-18$ là ước của $6$}{Số chia $6$ là ước, số bị chia $-18$ là bội.}
+\sai{$6$ là bội của $-18$}{Ngược rồi! Số bị chia $-18$ mới là bội.}
+\end{thu}
+\cherry{Tìm đủ các ước của $4$ nhé!}
+\hinhrieng{\hinhmau{tap-hop}{ten=Ư(4); thao=chon-so; the=-4,-2,-1,0,1,2,3,4; dung=-4,-2,-1,1,2,4}}
+\lamhinh{Chạm mọi ước của $4$!}{Chuẩn! Ba ước dương, ba ước âm.}{$4$ có chia hết cho số đó không?}
+\nhac{0}{Không có phép chia cho $0$!}
+\nhac{3}{$4:3$ còn dư $1$!}
+\cherry{Mỗi ước dương đi cùng số đối của nó.}
+\quytac{Tìm ước}{Nếu $b$ là ước của $a$ thì $-b$ cũng là ước của $a$. \\ Để tìm các ước của số nguyên $a$ ($a\ne 0$), ta tìm các ước dương của $a$ rồi thêm các số đối của chúng.}
+\cherry{Xem tớ tìm các ước của $-6$.}
+\vidu{Tìm các ước của $-6$.}{Các ước dương của $-6$ là $1;\,2;\,3;\,6$. \\ Thêm các số đối của chúng. \\ $\text{Ư}(-6)=\{-6;\,-3;\,-2;\,-1;\,1;\,2;\,3;\,6\}$.}
+\cherry{Có hai điều đặc biệt cần nhớ.}
+\luuy{Số $0$ không là ước của số nguyên nào. \\ Số $1$ và $-1$ là ước của mọi số nguyên.}
+\cherry{Bốn bạn nói về các ước của $-8$. Soi kĩ nhé!}
+% Trò Ai nói sai? (thay câu thử "Khẳng định nào đúng về ước của −8?"): bẫy số 0, bẫy quên ước âm khi đếm.
+\hinhrieng{\hinhmau{noi-sai}{de=Ư(-8); ban=An: $-8$ là ước của $-8$; ban=!Bình: $0$ là ước của $-8$; ban=Chi: $-1$ là ước của $-8$; ban=!Dũng: $-8$ có $4$ ước}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $-8$ có $8$ ước.}{Tìm các ước dương rồi thêm số đối.}
+\nhac{An}{$-8=(-8)\cdot 1$.}
+\nhac{Bình}{Không có phép chia cho $0$.}
+\nhac{Chi}{$-1$ là ước của mọi số nguyên.}
+\nhac{Dũng}{$1;\,2;\,4;\,8$ và các số đối của chúng. Đếm lại nhé!}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Tập hợp các ước của $-10$ là?}
+\dung{$\{-10;\,-5;\,-2;\,-1;\,1;\,2;\,5;\,10\}$}{Các ước dương là $1;\,2;\,5;\,10$, thêm các số đối của chúng.}
+\sai{$\{1;\,2;\,5;\,10\}$}{Còn các ước âm. Số đối của mỗi ước cũng là ước.}
+\sai{$\{-10;\,-5;\,-2;\,-1\}$}{Còn các ước dương.}
+\sai{$\{-10;\,-1;\,1;\,10\}$}{Còn $2$ và $5$. $-10$ có chia hết cho $2$ không?}
 \end{thu}
 
 \begin{ex}
@@ -92,69 +214,132 @@ Mỗi khẳng định sau đúng hay sai?
 %@ p = chon(2, 3)
 %@ q = chon(5, 7)
 Tập hợp các ước của $-{{p*q}}$ là
-\choice{\True $\{\pm 1;\,\pm {{p}};\,\pm {{q}};\,\pm {{p*q}}\}$}{$\{1;\,{{p}};\,{{q}};\,{{p*q}}\}$ \sai{Còn các ước âm thì sao?}}{$\{-1;\,-{{p}};\,-{{q}};\,-{{p*q}}\}$ \sai{Còn các ước dương thì sao?}}{$\{0;\,\pm 1;\,\pm {{p}};\,\pm {{q}};\,\pm {{p*q}}\}$ \sai{Có chia được cho $0$ không?}}
-\loigiai{Ước dương của ${{p*q}}$ là $1;\,{{p}};\,{{q}};\,{{p*q}}$. Thêm các số đối, được $\pm 1;\,\pm {{p}};\,\pm {{q}};\,\pm {{p*q}}$.}
+\choice{\True $\{-{{p*q}};\,-{{q}};\,-{{p}};\,-1;\,1;\,{{p}};\,{{q}};\,{{p*q}}\}$}{$\{1;\,{{p}};\,{{q}};\,{{p*q}}\}$ \sai{Còn các ước âm thì sao?}}{$\{-{{p*q}};\,-{{q}};\,-{{p}};\,-1\}$ \sai{Còn các ước dương thì sao?}}{$\{-{{p*q}};\,-1;\,0;\,1;\,{{p*q}}\}$ \sai{Có phép chia cho $0$ không? Còn ${{p}}$, ${{q}}$ thì sao?}}
+\goiy{Tìm các ước dương rồi thêm các số đối của chúng.}
+\loigiai{Các ước dương của $-{{p*q}}$ là $1;\,{{p}};\,{{q}};\,{{p*q}}$. Thêm các số đối của chúng được $8$ ước.}
 \end{ex}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(2, 9)
-%@ dieukien: a != b && !(a == 4 && b == 3)
+%@ dieukien: a != b
 Khẳng định nào sau đây đúng?
-\choice{\True $-{{a}}$ là ước của ${{a*b}}$}{$0$ là ước của $-{{a}}$ \sai{Có chia được cho $0$ không?}}{${{a*b}}$ là ước của $-{{a}}$ \sai{$-{{a}}$ có chia hết cho ${{a*b}}$ không?}}{${{a*b+1}}$ là ước của ${{a*b}}$ \sai{Ước dương của một số có lớn hơn số đó được không?}}
-\loigiai{${{a*b}}=(-{{a}})\cdot(-{{b}})$ nên $-{{a}}$ là ước của ${{a*b}}$.}
+\choice{\True $-{{a}}$ là ước của ${{a*b}}$}{$0$ là ước của $-{{a}}$ \sai{Có phép chia cho $0$ không?}}{${{a*b}}$ là ước của $-{{a}}$ \sai{$-{{a}}$ có chia hết cho ${{a*b}}$ không?}}{${{a*b+1}}$ là ước của ${{a*b}}$ \sai{${{a*b}}$ chia cho ${{a*b+1}}$ có hết không?}}
+\goiy{$b$ là ước của $a$ khi $a$ chia hết cho $b$.}
+\loigiai{${{a*b}}=(-{{a}})\cdot(-{{b}})$ nên ${{a*b}}\,\vdots\,(-{{a}})$, tức $-{{a}}$ là ước của ${{a*b}}$.}
 \end{ex}
 
 \begin{exfb}
-%@ n = chon(12, 18, 20)
+%@ b = chon(2, 3)
+%@ k = ngaunhien(2, 5)
+%@ n = b^k
+%@ dieukien: n != 4 && n <= 32
 Số ${{n}}$ có tất cả bao nhiêu ước nguyên?
-\shortans{12}
-\saithuong{6}{Có quên các ước âm không?}
-\saithuong{13}{Số $0$ có là ước không?}
-\loigiai{${{n}}$ có $6$ ước tự nhiên; thêm các số đối của chúng: tất cả $12$ ước nguyên.}
+\shortans{{{2*k+2}}}
+\saithuong{{{k+1}}}{Có quên các ước âm không?}
+\saithuong{{{2*k+3}}}{Số $0$ có là ước không?}
+\goiy{Đếm các ước dương, rồi thêm các số đối của chúng.}
+\loigiai{${{n}}$ có ${{k+1}}$ ước dương; thêm các số đối của chúng, được tất cả ${{2*k+2}}$ ước nguyên.}
 \end{exfb}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $1$ và $-1$ là ước của mọi số nguyên}{$0$ là ước của mọi số nguyên}{\True $a$ và $-a$ có cùng tập hợp các ước}{Số $-7$ chỉ có hai ước}
-\loigiai{Không có phép chia cho $0$ nên $0$ không là ước của số nào. Các ước của $-7$ là $\pm 1;\,\pm 7$, có bốn ước.}
+\choiceTF{\True $1$ và $-1$ là ước của mọi số nguyên}{$0$ là ước của mọi số nguyên}{\True Số $-1$ có hai ước}{Số $-7$ chỉ có hai ước}
+\goiy{Nhớ lưu ý về $0$, $1$, $-1$. Đếm cả ước âm.}
+\loigiai{Không có phép chia cho $0$ nên $0$ không là ước của số nào. Các ước của $-1$ là $-1;\,1$. Các ước của $-7$ là $-7;\,-1;\,1;\,7$, có bốn ước.}
 \end{extf}
 
 \begin{exfb}
-%@ n = chon(6, 8, 10, 12, 15)
-%@ k = ngaunhien(2, 9)
-Tìm số nguyên $x$ lớn nhất sao cho $x-{{k}}$ là ước của ${{n}}$.
-\shortans{{{n+k}}}
-\saithuong{{{k-n}}}{Đó là $x$ nhỏ nhất hay lớn nhất?}
-\saithuong{{{n}}}{Đó là giá trị của $x-{{k}}$ hay của $x$?}
-\loigiai{$x-{{k}}$ lớn nhất khi bằng ước lớn nhất của ${{n}}$ là ${{n}}$. Khi đó $x={{n}}+{{k}}={{n+k}}$.}
+%@ n = ngaunhien(6, 30)
+Ước âm nhỏ nhất của ${{n}}$ là số nào?
+\shortans{{{-n}}}
+\saithuong{-1}{Đó là ước âm lớn nhất. Đề hỏi nhỏ nhất.}
+\saithuong{{{n}}}{Đề hỏi ước âm.}
+\goiy{Các ước âm của ${{n}}$ là số đối của các ước dương.}
+\loigiai{Ước dương lớn nhất của ${{n}}$ là ${{n}}$, nên ước âm nhỏ nhất là $-{{n}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Vì $-{{b}}$ là ước của ${{a*b}}$ nên ${{a*b}}=(-{{b}})\cdot q$ với $q$ là số nguyên. Tìm $q$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{$(-{{b}})\cdot{{a}}$ là số âm hay dương?}
+\goiy{$q={{a*b}}:(-{{b}})$.}
+\loigiai{$q={{a*b}}:(-{{b}})={{-a}}$. Thử lại $(-{{b}})\cdot(-{{a}})={{a*b}}$.}
+\end{exfb}
+
+\begin{ex}
+Một tàu lặn từ mặt nước (độ cao $0$ m) xuống độ cao $-18$ m qua vài lần lặn. Mỗi lần, độ cao thay đổi như nhau, bằng một số nguyên mét. Mỗi lần độ cao có thể thay đổi
+\choice{\True $-6$ m}{$-4$ m \sai{$-18$ có chia hết cho $-4$ không?}}{$6$ m \sai{Lặn xuống thì độ cao tăng hay giảm?}}{$-36$ m \sai{Mỗi lần thay đổi phải là ước của $-18$. $-36$ có là ước của $-18$ không?}}
+\goiy{Mỗi lần thay đổi là một ước âm của $-18$.}
+\loigiai{$-18=3\cdot(-6)$ nên lặn $3$ lần, mỗi lần thay đổi $-6$ m. $-18$ không chia hết cho $-4$.}
+\end{ex}
+
+\begin{ex}
+Bạn An viết $\text{Ư}(-9)=\{1;\,3;\,9\}$. Ý nào đúng?
+\choice{\True An thiếu các ước $-9;\,-3;\,-1$}{An đúng \sai{$-9=(-3)\cdot 3$, vậy $-3$ có là ước của $-9$ không?}}{An thiếu số $0$ \sai{Số $0$ không là ước của số nguyên nào.}}{$-9$ là số âm nên không có ước \sai{$-9=9\cdot(-1)$, nên $9$ là ước của $-9$.}}
+\goiy{Số đối của mỗi ước cũng là ước.}
+\loigiai{$\text{Ư}(-9)=\{-9;\,-3;\,-1;\,1;\,3;\,9\}$. An thiếu các ước âm.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm bội của một số nguyên}
-\muctieu{Liệt kê bội trong một khoảng cho trước.}
+\muctieu{Liệt kê các bội của một số nguyên trong một khoảng cho trước.}
+\cannho{k6-b8:2}{Tìm ước và bội}
+\cannho{k6-b13:3}{So sánh hai số nguyên}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội trong tập hợp các số nguyên.}
+% Nguyên mẫu D, lối (a)+(b): −6 = 3·(−2) nên −6 là bội của 3 → chạm các bội của 3 trên trục số → cách tìm bội;
+% lưu ý số 0 → tự làm bội của 4 trong khoảng; bội của số âm (kéo thả); khép vòng tủ đông; két sắt nối 3 trạm.
+\cherry{Giờ đến bội. Nhớ thẻ ước và bội nhé!}
+\begin{thu}{$-6$ có là bội của $3$ không?}
+\dung{Có, vì $-6=3\cdot(-2)$}{$-6\,\vdots\,3$ nên $-6$ là bội của $3$.}
+\sai{Không, vì $-6$ là số âm}{Bội có thể là số âm. Xem $3$ nhân với số nào được $-6$.}
+\sai{Không, vì $-6$ nhỏ hơn $3$}{Bội không cần lớn hơn. Xem $3$ nhân với số nào được $-6$.}
+\end{thu}
+\cherry{Tìm hết các bội của $3$ trên trục số!}
 \hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=-3,0,3}}
-\lamhinh{Chạm các bội của $3$!}{Chuẩn! Có cả $0$ và số âm.}{Số nào chia hết cho $3$?}
-\nhac{-2}{$-2$ chia $3$ có hết không?}
-\nhac{2}{$2$ chia $3$ có hết không?}
-\nhac{-1}{$-1$ chia $3$ có hết không?}
-\nhac{1}{$1$ chia $3$ có hết không?}
-\quytac{Bội của số nguyên}{Bội của số nguyên $b\ne 0$ có dạng $b\cdot k$, với $k\in\mathbb{Z}$. \\ $0$ là bội của mọi số nguyên khác $0$.}
-\luuy{Với $b\ne 0$, nếu $a$ là bội của $b$ thì $b$ là ước của $a$, và ngược lại.}
-\begin{thu}{Bội của $4$ lớn hơn $-10$, nhỏ hơn $10$?}
-\dung{$-8;\,-4;\,0;\,4;\,8$}{Các số $4\cdot k$ nằm trong khoảng.}
+\lamhinh{Chạm mọi bội của $3$!}{Chuẩn! Đó là $3$ nhân với $-1$, $0$, $1$.}{Số nào chia hết cho $3$? Nhớ cả số $0$.}
+\nhac{-4}{$-4$ chia cho $3$ không hết.}
+\nhac{-2}{$-2$ chia cho $3$ không hết.}
+\nhac{2}{$2$ chia cho $3$ không hết.}
+\nhac{4}{$4$ chia cho $3$ không hết.}
+\cherry{Nhân $3$ với $0$, $1$, $-1$, $2$, $-2$, … là ra hết.}
+\quytac{Tìm bội}{Để tìm các bội của số nguyên $b$ ($b\ne 0$), ta nhân $b$ lần lượt với $0;\,1;\,-1;\,2;\,-2;\,3;\,-3;\,\ldots$}
+\cherry{Đừng quên số $0$ nhé!}
+\luuy{Số $0$ là bội của mọi số nguyên khác $0$, vì $0=b\cdot 0$.}
+\cherry{Thử ngay, \ten!}
+\begin{thu}{Các bội của $4$ lớn hơn $-10$ và nhỏ hơn $10$ là?}
+\dung{$-8;\,-4;\,0;\,4;\,8$}{Nhân $4$ với $-2$, $-1$, $0$, $1$, $2$. Còn $4\cdot 3=12$ thì vượt quá $10$.}
 \sai{$-8;\,-4;\,4;\,8$}{Có quên số $0$ không?}
-\sai{$4;\,8$}{Bội có số âm không?}
+\sai{$0;\,4;\,8$}{Bội có số âm không?}
+\sai{$-12;\,-8;\,-4;\,0;\,4;\,8;\,12$}{$12$ có nhỏ hơn $10$ không?}
 \end{thu}
-\cherry{Nhớ tủ đông không? Lần này khó hơn!}
-\begin{thu}{Tủ giảm đều từ $4^\circ\mathrm{C}$ xuống $-24^\circ\mathrm{C}$ trong $4$ giờ. Mỗi giờ thay đổi?}
-\dung{$-7^\circ\mathrm{C}$}{$(-24-4):4=(-28):4=-7$.}
-\sai{$-5^\circ\mathrm{C}$}{Thay đổi $=$ sau $-$ trước, tức $-24-4$.}
-\sai{$7^\circ\mathrm{C}$}{Giảm thì âm!}
+\cherry{Bội của số âm cũng tìm như vậy.}
+% Trò Phân loại (thay câu thử "Số nào là bội của −5?"): bội của số âm, có số 0 và bội dương.
+\hinhrieng{\hinhmau{phan-loai}{o=Bội của $-5$: -15, 0, 20; o=Không là bội: -12, 7, 18}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! $-15=(-5)\cdot 3$, $20=(-5)\cdot(-4)$.}{Nhân $-5$ với $0$, $1$, $-1$, $2$, $-2$, …}
+\nhac{-15}{$-15=(-5)\cdot 3$.}
+\nhac{0}{$0=(-5)\cdot 0$.}
+\nhac{20}{$20=(-5)\cdot(-4)$.}
+\nhac{-12}{$-12$ chia cho $-5$ không hết.}
+\nhac{7}{$7$ chia cho $-5$ không hết.}
+\nhac{18}{$18$ chia cho $-5$ không hết.}
+\cherry{Quay lại tủ đông! Mỗi giờ thay đổi $-7^\circ\mathrm{C}$.}
+\begin{thu}{Sau một số giờ tròn, nhiệt độ có thể thay đổi đúng $-30^\circ\mathrm{C}$ không?}
+\dung{Không, vì $-30$ không là bội của $-7$}{Sau $k$ giờ thay đổi $(-7)\cdot k$, là bội của $-7$. $4$ giờ được $-28$, $5$ giờ được $-35$.}
+\sai{Có, sau $4$ giờ}{$4\cdot(-7)=-28$, chưa tới $-30$.}
+\sai{Có, vì $-30$ là số âm}{Sau $k$ giờ thay đổi $(-7)\cdot k$. $-30$ có chia hết cho $-7$ không?}
 \end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): chia số nguyên (trạm 1) → đếm ước (trạm 2) → đếm bội trong khoảng (trạm 3).
+\hinhrieng{\hinhmau{ket-sat}{cau=$(-42):6=a$, tìm $a$|-7|7, -36; cau=$a$ có $b$ ước, tìm $b$|4|2, 5; cau=Số bội của $b$ từ $-10$ đến $10$|5|4, 2}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Hai số khác dấu: thương mang dấu gì?}
+\nhac{2}{Đếm cả ước dương và ước âm.}
+\nhac{3}{Nhớ cả số $0$ và các bội âm.}
 
 \begin{ex}
 \vuasuc
@@ -163,7 +348,8 @@ Tìm số nguyên $x$ lớn nhất sao cho $x-{{k}}$ là ước của ${{n}}$.
 %@ dieukien: b != 4 || m != 10
 Tập hợp các bội của ${{b}}$ lớn hơn $-{{m}}$ và nhỏ hơn ${{m}}$ là
 \choice{\True $\{-{{2*b}};\,-{{b}};\,0;\,{{b}};\,{{2*b}}\}$}{$\{-{{2*b}};\,-{{b}};\,{{b}};\,{{2*b}}\}$ \sai{Số $0$ có là bội của ${{b}}$ không?}}{$\{0;\,{{b}};\,{{2*b}}\}$ \sai{Bội của ${{b}}$ có số âm không?}}{$\{-{{b}};\,0;\,{{b}}\}$ \sai{Còn bội nào khác nằm trong khoảng không?}}
-\loigiai{Các bội của ${{b}}$ là ${{b}}\cdot k$; trong khoảng từ $-{{m}}$ đến ${{m}}$ có $-{{2*b}};\,-{{b}};\,0;\,{{b}};\,{{2*b}}$.}
+\goiy{Nhân ${{b}}$ với $0$, $1$, $-1$, $2$, $-2$, … rồi giữ các số nằm trong khoảng.}
+\loigiai{Các bội của ${{b}}$ là ${{b}}\cdot k$; lớn hơn $-{{m}}$ và nhỏ hơn ${{m}}$ có $-{{2*b}};\,-{{b}};\,0;\,{{b}};\,{{2*b}}$.}
 \end{ex}
 
 \begin{exfb}
@@ -172,6 +358,7 @@ Bội âm lớn nhất của ${{b}}$ là số nào?
 \shortans{{{-b}}}
 \saithuong{{{b}}}{Đề hỏi bội âm hay bội dương?}
 \saithuong{0}{$0$ có là số âm không?}
+\goiy{Các bội âm của ${{b}}$ là ${{b}}\cdot(-1)$, ${{b}}\cdot(-2)$, …}
 \loigiai{Các bội âm của ${{b}}$ là $-{{b}};\,-{{2*b}};\,\ldots$; lớn nhất là $-{{b}}$.}
 \end{exfb}
 
@@ -180,6 +367,7 @@ Bội âm lớn nhất của ${{b}}$ là số nào?
 %@ k = ngaunhien(2, 9)
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $0$ là bội của $-{{b}}$}{\True $-{{b*k}}$ là bội của ${{b}}$}{$-{{b}}$ là bội của ${{b*k}}$}{${{b*k+1}}$ là bội của ${{b}}$}
+\goiy{$a$ là bội của $b$ khi $a=b\cdot k$ với $k$ là số nguyên.}
 \loigiai{$0=(-{{b}})\cdot 0$; $-{{b*k}}={{b}}\cdot(-{{k}})$. $-{{b}}$ là ước (không phải bội) của ${{b*k}}$. ${{b*k+1}}$ chia ${{b}}$ dư $1$.}
 \end{extf}
 
@@ -191,6 +379,7 @@ Có bao nhiêu số nguyên $x$ là bội của ${{b}}$ và $-{{m}}<x<{{m}}$?
 \shortans{{{2*c+1}}}
 \saithuong{{{2*c}}}{Có đếm số $0$ chưa?}
 \saithuong{{{c+1}}}{Có đếm các bội âm chưa?}
+\goiy{Đếm các bội dương nhỏ hơn ${{m}}$, thêm số đối của chúng và số $0$.}
 \loigiai{Các bội dương nhỏ hơn ${{m}}$ là ${{b}};\,{{2*b}};\,\ldots;\,{{b*c}}$, có ${{c}}$ số. Thêm các số đối của chúng và số $0$, được tất cả ${{2*c+1}}$ số.}
 \end{exfb}
 
@@ -198,6 +387,38 @@ Có bao nhiêu số nguyên $x$ là bội của ${{b}}$ và $-{{m}}<x<{{m}}$?
 %@ k = ngaunhien(2, 9)
 Số nào sau đây là bội của $-6$?
 \choice{\True $-{{6*k}}$}{$-3$ \sai{$-3$ có chia hết cho $-6$ không?}}{${{6*k+3}}$ \sai{${{6*k+3}}$ có chia hết cho $6$ không?}}{$-{{6*k-2}}$ \sai{$-{{6*k-2}}$ có chia hết cho $6$ không?}}
+\goiy{Bội của $-6$ có dạng $(-6)\cdot k$.}
 \loigiai{$-{{6*k}}=(-6)\cdot{{k}}$ nên $-{{6*k}}$ là bội của $-6$.}
+\end{ex}
+
+\begin{ex}
+%@ d = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 6)
+%@ dieukien: d + k != d*k && k % d != 0
+Mỗi giờ, nhiệt độ trong một kho lạnh thay đổi $-{{d}}^\circ\mathrm{C}$. Sau một số giờ tròn, nhiệt độ có thể đã thay đổi
+\choice{\True $-{{d*k}}^\circ\mathrm{C}$}{$-{{d*k+1}}^\circ\mathrm{C}$ \sai{$-{{d*k+1}}$ có là bội của $-{{d}}$ không?}}{${{d*k}}^\circ\mathrm{C}$ \sai{Nhiệt độ giảm dần: thay đổi âm hay dương?}}{$-{{d+k}}^\circ\mathrm{C}$ \sai{$-{{d+k}}$ có là bội của $-{{d}}$ không?}}
+\goiy{Sau $t$ giờ, nhiệt độ thay đổi $(-{{d}})\cdot t$, là một bội của $-{{d}}$.}
+\loigiai{Sau ${{k}}$ giờ, nhiệt độ thay đổi $(-{{d}})\cdot{{k}}=-{{d*k}}$ ($^\circ\mathrm{C}$).}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 9)
+%@ r = ngaunhien(1, b - 1)
+%@ s = ngaunhien(1, b - 1)
+Tìm số nguyên $x$, biết $x$ là bội của $-{{b}}$ và $-{{b*k+r}}<x<-{{b*k-s}}$.
+\shortans{{{-b*k}}}
+\saithuong{{{b*k}}}{$x$ nằm giữa hai số âm, vậy $x$ âm hay dương?}
+\goiy{Liệt kê các bội âm của $-{{b}}$ gần khoảng đó.}
+\loigiai{Các bội của $-{{b}}$ gần khoảng là $-{{b*k+b}};\,-{{b*k}};\,-{{b*k-b}}$. Chỉ có $-{{b*k}}$ nằm giữa $-{{b*k+r}}$ và $-{{b*k-s}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+$-{{a*b}}$ là bội của ${{a}}$. Câu nào đúng?
+\choice{\True ${{a}}$ là ước của $-{{a*b}}$}{$-{{a*b}}$ là ước của ${{a}}$ \sai{${{a}}$ có chia hết cho $-{{a*b}}$ không?}}{${{a}}$ là bội của $-{{a*b}}$ \sai{Ngược rồi! Bội là số bị chia.}}
+\goiy{$a$ là bội của $b$ thì $b$ là ước của $a$.}
+\loigiai{$-{{a*b}}={{a}}\cdot(-{{b}})$ nên $-{{a*b}}\,\vdots\,{{a}}$; ${{a}}$ là ước của $-{{a*b}}$.}
 \end{ex}
 \end{tram}

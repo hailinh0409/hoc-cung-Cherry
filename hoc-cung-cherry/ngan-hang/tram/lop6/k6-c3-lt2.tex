@@ -1,0 +1,422 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung (KNTT, sau Bài 17, chương III): ôn phối hợp Bài 16 Phép nhân số nguyên (dấu của tích,
+% tính chất) và Bài 17 Phép chia hết, ước và bội của số nguyên, cùng cộng trừ (Bài 14), dấu ngoặc (Bài 15),
+% tìm x và bài toán thực tế (lãi lỗ, điểm thi, nhiệt độ, độ cao).
+% Soạn mới 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm và mẫu Luyện tập k6-c1-lt2, k6-c2-lt2.
+% Bài Luyện tập KHÔNG có lý thuyết (thầy chốt 02/12/2026): không khối lythuyet, không thẻ \dinhnghia, \quytac, \luuy.
+% Ý chiến lược ("đếm thừa số âm trước khi nhân", "nhân chia trước, cộng trừ sau", "gỡ x từ ngoài vào trong",
+% "lãi ghi số dương, lỗ ghi số âm") nói qua lời \cherry và trong \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào).
+%   Trạm 1: tính giá trị biểu thức số nguyên: nhân trước, trừ số âm; dấu của tích nhiều thừa số; ngoặc; gom thừa số chung.
+%           Trò "Ai nói sai?" (noi-sai với (-2)·(-5)·(-3)·4: ba thừa số âm nên tích âm, bằng -120).
+%   Trạm 2: tìm x (thừa số, số bị chia, số chia chưa biết; hai bước), ước và bội của số nguyên.
+%           Trò "Lật thẻ" (lat-the: đẳng thức chứa x ↔ giá trị x, cặp bẫy dấu x = 3 / x = -3);
+%           kéo thả phan-loai (ước của -12, có bẫy 0, -8, 24).
+%   Trạm 3: bài toán thực tế: lãi lỗ (lỗ ghi số âm), điểm thi có câu bị trừ điểm, nhiệt độ giảm đều;
+%           phan-loai tuần lãi / lỗ / hòa vốn; trò "Két sắt" cuối bài (ket-sat: tính biểu thức → tìm x → lãi 5 ngày, chạm đủ 3 trạm).
+% Hình (app tự vẽ, không TikZ): noi-sai (trạm 1), lat-the, phan-loai (trạm 2), phan-loai, ket-sat (trạm 3).
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 thu, noi-sai, thu, thu; trạm 2 thu, thu, lat-the, phan-loai, thu;
+%   trạm 3 thu, thu, phan-loai, thu, ket-sat.
+% Mỗi trạm 8 câu lấy sao (2 \vuasuc), mọi câu có \goiy; mỗi trạm 4 câu điền số có tham số.
+% \cannho: trạm 1 k6-b14:3, k6-b16:2, k6-b16:4; trạm 2 k6-b17:1, k6-b17:2, k6-b17:3; trạm 3 k6-b16:1, k6-b14:4, k6-b17:1.
+% Mã bài: k6-c3-lt2 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính giá trị biểu thức số nguyên}
+\muctieu{Nhân, chia, cộng, trừ số nguyên đúng thứ tự, tính nhanh khi được.}
+\cannho{k6-b14:3}{Trừ số nguyên bằng cộng số đối}
+\cannho{k6-b16:2}{Nhân hai số nguyên cùng dấu}
+\cannho{k6-b16:4}{Tính nhanh nhờ tính chất phép nhân}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\cherry{Chào \ten! Hôm nay ta luyện cả chương số nguyên. Nhân trước, trừ sau nhé!}
+\begin{thu}{Tính $(-3)\cdot 4-(-5)$.}
+\dung{$-7$}{$(-3)\cdot 4=-12$, rồi $-12-(-5)=-12+5=-7$.}
+\sai[k6-b14:3]{$-17$}{Trừ $-5$ là cộng số đối của nó, tức là cộng $5$.}
+\sai{$7$}{$(-3)\cdot 4$ là tích hai số khác dấu, nên tích âm.}
+\sai{$-27$}{Nhân trước, trừ sau. Không lấy $-3$ nhân với $4-(-5)$.}
+\end{thu}
+\cherry{Nhiều thừa số âm thì đếm trước khi nhân. Soi từng bạn nhé!}
+% Trò Ai nói sai? (thay một câu thử): ba thừa số âm (số lẻ) nên tích âm; bẫy quên dấu, đếm sai số thừa số âm.
+\hinhrieng{\hinhmau{noi-sai}{de=(-2)\cdot(-5)\cdot(-3)\cdot 4; ban=An: Tích mang dấu $-$; ban=!Bình: Tích bằng $120$; ban=Chi: Tích bằng $-120$; ban=!Dũng: Có $2$ thừa số âm}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Ba thừa số âm nên tích âm, bằng $-120$.}{Đếm số thừa số âm, chẵn hay lẻ?}
+\nhac{An}{Có $3$ thừa số âm, số lẻ, nên tích mang dấu $-$.}
+\nhac{Bình}{Ba thừa số âm, số lẻ. Tích có dương được không?}
+\nhac{Chi}{$2\cdot 5\cdot 3\cdot 4=120$, ba thừa số âm nên đặt dấu $-$.}
+\nhac{Dũng}{Đếm lại, $-2$, $-5$, $-3$ là ba thừa số âm.}
+\cherry{Có cả ngoặc, nhân, chia, cộng. Xem tớ làm nhé!}
+\vidu{Tính $(-25)\cdot 7\cdot 4+(-36):(-4)$.}{Bước 1, nhóm $(-25)\cdot 4$ để nhân nhanh (Bài 16) \\ $(-25)\cdot 4\cdot 7=(-100)\cdot 7=-700$ \\ Bước 2, chia hai số cùng dấu, thương dương (Bài 17) \\ $(-36):(-4)=9$ \\ Bước 3, cộng hai số khác dấu (Bài 14) \\ $-700+9=-691$}
+\cherry{Đến lượt cậu, \ten! Trong ngoặc trước nhé.}
+\begin{thu}{Tính $20-(-4)\cdot(3-8)$.}
+\dung{$0$}{$3-8=-5$, $(-4)\cdot(-5)=20$, rồi $20-20=0$.}
+\sai[k6-b16:2]{$40$}{$(-4)\cdot(-5)$ là tích hai số cùng dấu, nên tích dương.}
+\sai{$-120$}{Nhân trước, trừ sau. Không lấy $20-(-4)$ trước.}\end{thu}
+\cherry{Hai tích có chung thừa số? Gom ra cho nhanh!}
+\begin{thu}{Tính nhanh $(-13)\cdot 57+(-13)\cdot 43$.}
+\dung{$-1\,300$}{$(-13)\cdot(57+43)=(-13)\cdot 100=-1\,300$.}
+\sai{$1\,300$}{$-13$ nhân với $100$ là hai số khác dấu, nên tích âm.}
+\sai[k6-b16:4]{$87$}{Gom $-13$ ra thì nhân với tổng $57+43$, không cộng.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 20)
+%@ dieukien: a*b > c
+Giá trị của biểu thức $(-{{a}})\cdot{{b}}+{{c}}$ là
+\choice{\True ${{c-a*b}}$}{$-{{a*b+c}}$ \sai{Biểu thức cộng ${{c}}$, không trừ. Tính $-{{a*b}}+{{c}}$, hai số khác dấu.}}{${{a*b+c}}$ \sai{Tích hai số khác dấu là số âm.}}{$-{{a*(b+c)}}$ \sai{Nhân trước, cộng sau. Không nhân với tổng ${{b}}+{{c}}$.}}
+\goiy{Nhân trước, cộng sau. Tích hai số khác dấu mang dấu gì?}
+\loigiai{$(-{{a}})\cdot{{b}}+{{c}}=-{{a*b}}+{{c}}={{c-a*b}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ b = ngaunhien(2, 9)
+%@ q = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Tính $(-{{b*q}}):{{b}}\cdot(-{{c}})$.
+\shortans{{{q*c}}}
+\saithuong{{{-q*c}}}{$-{{q}}$ nhân $-{{c}}$ là hai số cùng dấu, nên tích dương.}
+\goiy{Chỉ có nhân, chia thì làm từ trái sang phải. Chia trước, rồi nhân.}
+\loigiai{$(-{{b*q}}):{{b}}=-{{q}}$, rồi $(-{{q}})\cdot(-{{c}})={{q*c}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 30)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(2, 15)
+%@ d = ngaunhien(2, 9)
+%@ dieukien: b < c
+Tính ${{a}}-({{b}}-{{c}})\cdot{{d}}$.
+\shortans{{{a+(c-b)*d}}}
+\saithuong{{{a-(c-b)*d}}}{${{b}}-{{c}}$ là số âm. Trừ một số âm là cộng số đối của nó.}
+\saithuong{{{(a+c-b)*d}}}{Nhân trước, trừ sau. Không lấy ${{a}}-({{b}}-{{c}})$ trước.}
+\goiy{Trong ngoặc trước, rồi nhân, cuối cùng mới trừ.}
+\loigiai{${{b}}-{{c}}={{b-c}}$, $({{b-c}})\cdot{{d}}={{(b-c)*d}}$. Vậy ${{a}}-({{(b-c)*d}})={{a}}+{{(c-b)*d}}={{a+(c-b)*d}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(11, 89)
+%@ dieukien: b % 10 != 0
+Tính hợp lí ${{a}}\cdot{{b}}-{{a}}\cdot{{b+100}}$.
+\shortans{{{-100*a}}}
+\saithuong{{{100*a}}}{${{b}}-{{b+100}}=-100$, là số âm. Tích của ${{a}}$ với số âm mang dấu gì?}
+\saithuong{{{a*(2*b+100)}}}{Đề là hiệu hai tích, không phải tổng.}
+\goiy{Gom thừa số chung ${{a}}$ ra ngoài, trong ngoặc là hiệu.}
+\loigiai{${{a}}\cdot{{b}}-{{a}}\cdot{{b+100}}={{a}}\cdot({{b}}-{{b+100}})={{a}}\cdot(-100)={{-100*a}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $(-{{a}})\cdot(-{{b}})\cdot(-1)=-{{a*b}}$}{\True $(-{{a*b}}):(-{{a}})={{b}}$}{$(-{{a}})^2=-{{a*a}}$}{$(-{{a}})-(-{{b}})=-{{a+b}}$}
+\goiy{Đếm số thừa số âm để biết dấu. Trừ một số là cộng số đối của nó.}
+\loigiai{Ba thừa số âm nên tích âm, bằng $-{{a*b}}$. Hai số cùng dấu nên thương dương, bằng ${{b}}$. $(-{{a}})^2=(-{{a}})\cdot(-{{a}})={{a*a}}$. $(-{{a}})-(-{{b}})=-{{a}}+{{b}}={{b-a}}$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(5, 15)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b < a
+Minh tính $-{{a}}+{{b}}\cdot(-{{c}})$. Bước 1, $-{{a}}+{{b}}={{b-a}}$. Bước 2, $({{b-a}})\cdot(-{{c}})={{(a-b)*c}}$. Minh sai ở bước nào?
+\choice{\True Bước 1}{Bước 2 \sai{Bước 2 nhân hai số âm ra số dương, phép nhân ấy đúng. Lỗi nằm trước đó.}}{Minh làm đúng \sai{Biểu thức có cả cộng và nhân. Phép nào làm trước?}}
+\goiy{Biểu thức không có ngoặc, có cả cộng và nhân. Phép nào làm trước?}
+\loigiai{Bước 1 sai vì phải nhân trước. ${{b}}\cdot(-{{c}})={{-b*c}}$, rồi $-{{a}}+({{-b*c}})={{-a-b*c}}$.}
+\end{ex}
+
+\begin{ex}
+Biểu thức nào có giá trị dương?
+\choice{$(-2)^3$ \sai{$(-2)^3$ có $3$ thừa số $-2$, số lẻ, nên âm.}}{$(-3)\cdot(-4)\cdot(-1)$ \sai{Có $3$ thừa số âm, số lẻ, nên tích âm.}}{$(-5)^2\cdot(-1)$ \sai{$(-5)^2=25$ dương, nhân với $-1$ thì âm.}}{\True $(-2)\cdot(-3)\cdot(-4)\cdot(-1)$}
+\goiy{Đếm số thừa số âm trong mỗi tích. Số chẵn thì tích dương.}
+\loigiai{$(-2)\cdot(-3)\cdot(-4)\cdot(-1)$ có $4$ thừa số âm, số chẵn, nên tích dương, bằng $24$. Ba biểu thức kia đều có số lẻ thừa số âm.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 4)
+%@ dieukien: a*a != b*b*b
+Tính $(-{{a}})^2+(-{{b}})^3$.
+\shortans{{{a*a-b*b*b}}}
+\saithuong{{{a*a+b*b*b}}}{$(-{{b}})^3$ có $3$ thừa số âm, số lẻ, nên là số âm.}
+\saithuong{{{-a*a-b*b*b}}}{$(-{{a}})^2$ có $2$ thừa số âm, số chẵn, nên là số dương.}
+\goiy{Tính từng lũy thừa trước. Đếm số thừa số âm để biết dấu.}
+\loigiai{$(-{{a}})^2={{a*a}}$, $(-{{b}})^3={{-b*b*b}}$. Vậy tổng bằng ${{a*a}}+({{-b*b*b}})={{a*a-b*b*b}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm x, tìm ước và bội}
+\muctieu{Tìm số nguyên $x$ chưa biết, liệt kê ước và bội của số nguyên.}
+\cannho{k6-b17:1}{Chia hết hai số nguyên}
+\cannho{k6-b17:2}{Tìm ước của một số nguyên}
+\cannho{k6-b17:3}{Tìm bội của một số nguyên}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Nhận biết được quan hệ chia hết, khái niệm ước và bội trong tập hợp các số nguyên.}
+\cherry{Chào \ten! Tìm số còn thiếu nhé.}
+\begin{thu}{Tìm số nguyên $x$, biết $(-6)\cdot x=42$.}
+\dung{$-7$}{$x=42:(-6)=-7$. Thử lại $(-6)\cdot(-7)=42$.}
+\sai[k6-b17:1]{$7$}{$42$ và $-6$ khác dấu, nên thương âm.}
+\sai{$36$}{Không cộng, không trừ. $x$ bằng tích chia thừa số kia.}
+\sai{$-252$}{Phải chia, không nhân. $x=42:(-6)$.}
+\end{thu}
+\cherry{Có hai phép tính thì gỡ từ ngoài vào. Xem tớ làm nhé!}
+\vidu{Tìm số nguyên $x$, biết $3\cdot x-5=-17$.}{Bước 1, $3\cdot x$ là số bị trừ, bằng hiệu cộng số trừ (Bài 14) \\ $3\cdot x=-17+5=-12$ \\ Bước 2, $x$ là thừa số chưa biết (Bài 17) \\ $x=(-12):3=-4$ \\ Thử lại $3\cdot(-4)-5=-12-5=-17$}
+\cherry{Đến lượt cậu! Lần này là phép cộng.}
+\begin{thu}{Tìm số nguyên $x$, biết $2\cdot x+9=-11$.}
+\dung{$-10$}{$2\cdot x=-11-9=-20$, nên $x=(-20):2=-10$.}
+\sai{$-1$}{$2\cdot x$ là số hạng chưa biết, bằng $-11-9$, không phải $-11+9$.}
+\sai{$10$}{$(-20):2$ là hai số khác dấu, nên thương âm.}
+\sai{$-20$}{Đó là $2\cdot x$. Còn chia cho $2$ nữa.}
+\end{thu}
+\cherry{Lật thẻ tìm cặp! Mỗi đẳng thức ứng với $x$ nào?}
+% Trò Lật thẻ (thay một câu thử): thừa số, số bị chia, số chia chưa biết; cặp bẫy dấu x = 3 và x = -3.
+\hinhrieng{\hinhmau{lat-the}{cap=(-4)\cdot x=20|x=-5; cap=x:(-3)=4|x=-12; cap=x\cdot(-7)=-21|x=3; cap=(-18):x=6|x=-3}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Thử lại bằng cách thay $x$ vào là chắc nhất.}{Thay $x$ trên thẻ vào đẳng thức xem có đúng không.}
+\nhac{x:(-3)=4}{$x$ là số bị chia, bằng $4\cdot(-3)$.}
+\nhac{(-18):x=6}{$x$ là số chia, bằng $(-18):6$.}
+\nhac{x\cdot(-7)=-21}{$-21$ và $-7$ cùng dấu, nên $x$ dương.}
+\nhac{(-4)\cdot x=20}{$x=20:(-4)$, khác dấu nên âm.}
+\cherry{Giờ đến ước. Ước có cả số âm nhé!}
+% Phân loại (thay một câu thử): ước của -12 có số âm; bẫy 0, bội -8 không phải ước, 24 là bội.
+\hinhrieng{\hinhmau{phan-loai}{o=Ước của $-12$: -4, 6, -12, 1; o=Không phải: 0, 5, -8, 24}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! $-12$ chia hết cho $-4$, $6$, $-12$, $1$.}{$-12$ có chia hết cho số đó không?}
+\nhac{0}{Không có phép chia cho $0$, nên $0$ không là ước của số nào.}
+\nhac{5}{$-12$ chia cho $5$ có hết không?}
+\nhac{-8}{$-12$ chia cho $-8$ có hết không?}
+\nhac{24}{$24$ là bội của $-12$, không phải ước.}
+\nhac{-4}{$-12=(-4)\cdot 3$.}
+\cherry{Còn bội thì sao? Bội có cả $0$ và số âm.}
+\begin{thu}{Các bội của $-6$ lớn hơn $-20$ và nhỏ hơn $20$ là?}
+\dung{$-18;\,-12;\,-6;\,0;\,6;\,12;\,18$}{Các số $(-6)\cdot k$ nằm trong khoảng, kể cả $0$.}
+\sai[k6-b17:3]{$-18;\,-12;\,-6;\,6;\,12;\,18$}{$0=(-6)\cdot 0$ cũng là bội của $-6$.}
+\sai{$6;\,12;\,18$}{Bội của $-6$ có cả số âm, như $-6$, $-12$.}
+\sai{$-6;\,-3;\,-2;\,-1;\,1;\,2;\,3;\,6$}{Đó là các ước của $-6$. Bội có dạng $(-6)\cdot k$.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 15)
+%@ b = ngaunhien(2, 15)
+%@ dieukien: a != b
+Số nguyên $x$ thỏa mãn $x-{{a}}=-{{b}}$ là
+\choice{\True ${{a-b}}$}{$-{{a+b}}$ \sai{$x$ là số bị trừ, bằng hiệu cộng số trừ, tức là $-{{b}}+{{a}}$.}}{${{b-a}}$ \sai{Tính $-{{b}}+{{a}}$, cẩn thận dấu của ${{b}}$.}}{${{a+b}}$ \sai{$-{{b}}$ là số âm. Hiệu cộng số trừ là $-{{b}}+{{a}}$.}}
+\goiy{$x$ là số bị trừ. Số bị trừ bằng hiệu cộng số trừ.}
+\loigiai{$x=-{{b}}+{{a}}={{a-b}}$. Thử lại ${{a-b}}-{{a}}=-{{b}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tìm số nguyên $x$, biết $x:(-{{a}})={{b}}$.
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{$x$ bằng ${{b}}\cdot(-{{a}})$, tích hai số khác dấu nên âm.}
+\goiy{$x$ là số bị chia. Số bị chia bằng thương nhân số chia.}
+\loigiai{$x={{b}}\cdot(-{{a}})={{-a*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ q = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 15)
+%@ dieukien: a*q > b
+Tìm số nguyên $x$, biết ${{a}}\cdot x+{{b}}=-{{a*q-b}}$.
+\shortans{{{-q}}}
+\saithuong{{{q}}}{${{a}}\cdot x$ là số âm, mà ${{a}}$ dương. Vậy $x$ âm hay dương?}
+\saithuong{{{-a*q}}}{Đó là ${{a}}\cdot x$. Còn chia cho ${{a}}$ nữa.}
+\goiy{Tìm ${{a}}\cdot x$ trước (số hạng chưa biết), rồi tìm $x$ (thừa số chưa biết).}
+\loigiai{${{a}}\cdot x=-{{a*q-b}}-{{b}}={{-a*q}}$, nên $x=({{-a*q}}):{{a}}={{-q}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 5)
+Có bao nhiêu bội của ${{b}}$ lớn hơn $-{{k*b}}$ và nhỏ hơn ${{k*b}}$?
+\shortans{{{2*k-1}}}
+\saithuong{{{2*k-2}}}{Có quên số $0$ không? $0$ là bội của mọi số nguyên khác $0$.}
+\saithuong{{{k-1}}}{Bội của ${{b}}$ có cả số âm.}
+\goiy{Liệt kê các số ${{b}}\cdot k$ nằm trong khoảng, kể cả $0$ và số âm.}
+\loigiai{Các bội cần tìm là $\pm{{b}};\,\ldots;\,\pm{{(k-1)*b}}$ và $0$. Có ${{k-1}}$ bội dương, ${{k-1}}$ bội âm và số $0$, tất cả ${{2*k-1}}$ số.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $-{{a}}$ là ước của ${{a*b}}$}{\True $0$ là bội của $-{{a}}$}{$0$ là ước của ${{a*b}}$}{$x=-{{b}}$ thỏa mãn $(-{{a}})\cdot x=-{{a*b}}$}
+\goiy{$b$ là ước của $a$ khi $a$ chia hết cho $b$. Thay $x$ vào để thử lại.}
+\loigiai{${{a*b}}=(-{{a}})\cdot(-{{b}})$ nên $-{{a}}$ là ước của ${{a*b}}$. $0=(-{{a}})\cdot 0$ nên $0$ là bội của $-{{a}}$. Không có phép chia cho $0$, nên $0$ không là ước của số nào. $(-{{a}})\cdot(-{{b}})={{a*b}}$, không bằng $-{{a*b}}$.}
+\end{extf}
+
+\begin{ex}
+%@ k = ngaunhien(2, 5)
+%@ q = ngaunhien(1, 9)
+%@ m = ngaunhien(1, 4)
+%@ a = k*m
+%@ b = k*q + a
+Minh tìm $x$, biết ${{k}}\cdot x-{{a}}=-{{b}}$. Bước 1, ${{k}}\cdot x=-{{b}}-{{a}}=-{{a+b}}$. Bước 2, $x=(-{{a+b}}):{{k}}=-{{(a+b)/k}}$. Minh sai ở bước nào?
+\choice{\True Bước 1}{Bước 2 \sai{Bước 2 chia đúng số đã có. Lỗi nằm trước đó.}}{Minh làm đúng \sai{Thay $x=-{{(a+b)/k}}$ vào, vế trái có bằng $-{{b}}$ không?}}
+\goiy{${{k}}\cdot x$ là số bị trừ. Số bị trừ bằng hiệu cộng hay trừ số trừ?}
+\loigiai{Bước 1 sai. ${{k}}\cdot x=-{{b}}+{{a}}={{a-b}}$, nên $x=({{a-b}}):{{k}}={{(a-b)/k}}$.}
+\end{ex}
+
+\begin{ex}
+Các số nguyên $x$ là bội của $4$ và $-10<x<-3$ là
+\choice{\True $-8;\,-4$}{$-8$ \sai{$-4$ cũng nhỏ hơn $-3$, và $-4$ là bội của $4$.}}{$4;\,8$ \sai{Số lớn hơn $-10$, nhỏ hơn $-3$ là số âm.}}{$-8;\,-4;\,0$ \sai{$0$ lớn hơn $-3$, không nằm trong khoảng.}}
+\goiy{Bội của $4$ có dạng $4\cdot k$. Chọn các số nằm giữa $-10$ và $-3$.}
+\loigiai{Các bội của $4$ là $\ldots;\,-12;\,-8;\,-4;\,0;\,4;\,\ldots$ Trong khoảng từ $-10$ đến $-3$ (không kể hai đầu) có $-8$ và $-4$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: a != c
+Tìm số nguyên $x$, biết $(x+{{a}})\cdot(-{{b}})={{b*c}}$.
+\shortans{{{-c-a}}}
+\saithuong{{{c-a}}}{${{b*c}}$ chia cho $-{{b}}$ là hai số khác dấu, nên $x+{{a}}$ âm.}
+\saithuong{{{a-c}}}{$x$ là số hạng chưa biết, bằng tổng trừ số hạng kia, tức là $-{{c}}-{{a}}$.}
+\goiy{Coi $x+{{a}}$ là thừa số chưa biết. Tìm $x+{{a}}$ trước, rồi tìm $x$.}
+\loigiai{$x+{{a}}={{b*c}}:(-{{b}})=-{{c}}$, nên $x=-{{c}}-{{a}}={{-c-a}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán lãi lỗ, điểm số, nhiệt độ}
+\muctieu{Ghi lãi, lỗ, tăng, giảm bằng số nguyên rồi tính.}
+\cannho{k6-b16:1}{Nhân hai số nguyên khác dấu}
+\cannho{k6-b14:4}{Giải bài toán nhiệt độ, độ cao}
+\cannho{k6-b17:1}{Chia hết hai số nguyên}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính về số nguyên (ví dụ: tính lỗ lãi khi buôn bán,...).}
+\cherry{Chào \ten! Tiền lãi ghi số dương, lỗ thì ghi số âm.}
+\begin{thu}{Cô Lan lỗ $2$ triệu đồng mỗi ngày, trong $5$ ngày. Tiền lãi của cô là?}
+\dung{$-10$ triệu đồng}{$(-2)\cdot 5=-10$, tức là lỗ $10$ triệu đồng.}
+\sai[k6-b16:1]{$10$ triệu đồng}{Lỗ ghi số âm. $(-2)\cdot 5$ khác dấu nên tích âm.}
+\sai{$-7$ triệu đồng}{Mỗi ngày lỗ như nhau, $5$ ngày thì nhân, không cộng.}
+\end{thu}
+\cherry{Có ngày lãi, có ngày lỗ thì sao? Xem tớ làm nhé!}
+\vidu{Cô Lan lãi $5$ triệu đồng mỗi ngày trong $3$ ngày, rồi lỗ $3$ triệu đồng mỗi ngày trong $2$ ngày. Cả $5$ ngày, cô lãi bao nhiêu?}{Bước 1, lãi ghi số dương, lỗ ghi số âm (Bài 13) \\ lãi $5$, lỗ ghi $-3$ \\ Bước 2, nhân cho từng loại ngày (Bài 16) \\ $3\cdot 5=15$, $\ 2\cdot(-3)=-6$ \\ Bước 3, cộng lại (Bài 14) \\ $15+(-6)=9$, cô lãi $9$ triệu đồng}
+\cherry{Đến lượt cậu! Cuộc thi có câu bị trừ điểm.}
+\begin{thu}{Câu đúng được $10$ điểm, câu sai bị trừ $5$ điểm. An đúng $7$ câu, sai $3$ câu. An được mấy điểm?}
+\dung{$55$}{$7\cdot 10+3\cdot(-5)=70+(-15)=55$.}
+\sai{$85$}{Câu sai bị trừ điểm, ghi $-5$. Cộng số âm thì điểm giảm.}
+\sai{$40$}{Câu đúng, câu sai có điểm khác nhau. Tính riêng rồi cộng lại.}
+\sai{$-55$}{$70+(-15)$ là hai số khác dấu. Số nào có phần số tự nhiên lớn hơn?}
+\end{thu}
+\cherry{Mỗi thẻ là tiền lãi một tuần. Lãi, lỗ hay hòa vốn?}
+% Phân loại (thay một câu thử): tính biểu thức lãi lỗ, kết quả dương, âm hay bằng 0; một thẻ bằng 0 (hòa vốn).
+\hinhrieng{\hinhmau{phan-loai}{o=Lãi: 4\cdot 3+(-10), 6+4\cdot(-1); o=Lỗ: 3\cdot 5+2\cdot(-8), (-2)\cdot 6+5; o=Hòa vốn: 2\cdot 6+3\cdot(-4)}}
+\lamhinh{Kéo mỗi thẻ vào đúng ô!}{Chuẩn! Kết quả dương là lãi, âm là lỗ, bằng $0$ là hòa vốn.}{Nhân trước, cộng sau, rồi xem kết quả dương, âm hay bằng $0$.}
+\nhac{3\cdot 5+2\cdot(-8)}{$15+(-16)=-1$, là số âm.}
+\nhac{2\cdot 6+3\cdot(-4)}{$12+(-12)=0$, không lãi không lỗ.}
+\nhac{6+4\cdot(-1)}{Nhân trước. $6+(-4)=2$, là số dương.}
+\nhac{4\cdot 3+(-10)}{$12+(-10)=2$, là số dương.}
+\nhac{(-2)\cdot 6+5}{$-12+5=-7$, là số âm.}
+\cherry{Nhiệt độ giảm đều thì chia ra mỗi giờ nhé!}
+\begin{thu}{Kho lạnh đang $5^\circ\mathrm{C}$, giảm đều trong $4$ giờ, còn $-15^\circ\mathrm{C}$. Mỗi giờ thay đổi?}
+\dung{$-5^\circ\mathrm{C}$}{Cả $4$ giờ thay đổi $-15-5=-20$, mỗi giờ $(-20):4=-5$.}
+\sai[k6-b17:1]{$5^\circ\mathrm{C}$}{Nhiệt độ giảm nên thay đổi là số âm. $(-20):4$ khác dấu, thương âm.}
+\sai{$-20^\circ\mathrm{C}$}{Đó là thay đổi của cả $4$ giờ. Còn chia cho $4$.}
+\sai[k6-b14:4]{$-10^\circ\mathrm{C}$}{Thay đổi là $-15-5$, không phải $-15+5$. Rồi chia cho $4$.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (cuối bài, chạm đủ 3 trạm): tính biểu thức (trạm 1) → tìm x (trạm 2) → lãi 5 ngày (trạm 3).
+\hinhrieng{\hinhmau{ket-sat}{cau=$a=(-4)\cdot 5+(-3)\cdot(-2)$, tìm $a$|-14|-26, 14; cau=$7\cdot x=a$, tìm $x$|-2|2, -7; cau=Mỗi ngày lãi $x$ triệu, $5$ ngày?|-10|10, 3}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã luyện xong chương số nguyên.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Nhân trước, cộng sau. $(-3)\cdot(-2)$ cùng dấu nên dương.}
+\nhac{2}{$x=a:7$, khác dấu thì thương âm.}
+\nhac{3}{Lãi âm là lỗ. Nhân $x$ với $5$, không cộng.}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a + b != a*b
+Một cửa hàng lỗ ${{a}}$ triệu đồng mỗi tháng, trong ${{b}}$ tháng. Tiền lãi của cửa hàng sau ${{b}}$ tháng là
+\choice{\True $-{{a*b}}$ triệu đồng}{${{a*b}}$ triệu đồng \sai{Lỗ ghi số âm. $(-{{a}})\cdot{{b}}$ khác dấu nên tích âm.}}{$-{{a+b}}$ triệu đồng \sai{Mỗi tháng lỗ như nhau, ${{b}}$ tháng thì nhân, không cộng.}}{$-{{a}}$ triệu đồng \sai{Đó là một tháng. Còn ${{b}}$ tháng thì sao?}}
+\goiy{Ghi lỗ là số âm, rồi nhân với số tháng.}
+\loigiai{Mỗi tháng lãi $-{{a}}$ triệu đồng. Sau ${{b}}$ tháng lãi $(-{{a}})\cdot{{b}}=-{{a*b}}$ triệu đồng, tức là lỗ ${{a*b}}$ triệu đồng.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 9)
+Một thợ lặn bắt đầu ở mặt nước (độ cao $0$ m), lặn xuống đều. Sau ${{b}}$ phút, thợ lặn ở độ cao $-{{a*b}}$ m. Mỗi phút, độ cao thay đổi bao nhiêu mét?
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Lặn xuống nên độ cao giảm, thay đổi là số âm.}
+\saithuong{{{-a*b}}}{Đó là thay đổi của cả ${{b}}$ phút. Còn chia cho ${{b}}$.}
+\goiy{Chia thay đổi của cả ${{b}}$ phút cho số phút.}
+\loigiai{Mỗi phút độ cao thay đổi $(-{{a*b}}):{{b}}={{-a}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+%@ d = chon(4, 5, 10)
+%@ s = chon(2, 3)
+%@ x = ngaunhien(6, 12)
+%@ y = ngaunhien(1, 5)
+Câu đúng được ${{d}}$ điểm, câu sai bị trừ ${{s}}$ điểm. An trả lời đúng ${{x}}$ câu, các câu còn lại sai, được ${{d*x-s*y}}$ điểm. An sai bao nhiêu câu?
+\shortans{{{y}}}
+\saithuong{{{-y}}}{Số câu sai là số tự nhiên. Điểm bị trừ mới ghi số âm.}
+\saithuong{{{s*y}}}{Đó là số điểm bị trừ. Còn chia cho ${{s}}$ điểm mỗi câu.}
+\goiy{Tính điểm của các câu đúng. So với điểm của An thì bị trừ bao nhiêu? Chia cho số điểm trừ mỗi câu.}
+\loigiai{Câu đúng được ${{x}}\cdot{{d}}={{d*x}}$ điểm. Bị trừ ${{d*x}}-{{d*x-s*y}}={{s*y}}$ điểm, mỗi câu sai trừ ${{s}}$ điểm. An sai ${{s*y}}:{{s}}={{y}}$ câu.}
+\end{exfb}
+
+\begin{exfb}
+%@ h = ngaunhien(5, 40)
+%@ d = ngaunhien(3, 25)
+Một con chim bay ở độ cao ${{h}}$ m, một con cá bơi ở độ cao $-{{d}}$ m. Con chim cao hơn con cá bao nhiêu mét?
+\shortans{{{h+d}}}
+\saithuong{{{h-d}}}{Lấy ${{h}}-(-{{d}})$. Trừ một số âm là cộng số đối của nó.}
+\goiy{Lấy độ cao con chim trừ độ cao con cá.}
+\loigiai{${{h}}-(-{{d}})={{h}}+{{d}}={{h+d}}$ (m).}
+\end{exfb}
+
+\begin{extf}
+%@ p = ngaunhien(3, 12)
+%@ q = ngaunhien(3, 12)
+%@ r = ngaunhien(2, 9)
+%@ dieukien: p < q + r
+Một cửa hàng tháng $1$ lãi ${{p}}$ triệu đồng, tháng $2$ lỗ ${{q}}$ triệu đồng, tháng $3$ lỗ ${{r}}$ triệu đồng. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Tiền lãi tháng $2$ ghi là $-{{q}}$ triệu đồng}{\True Cả ba tháng, tiền lãi là ${{p-q-r}}$ triệu đồng}{Cả ba tháng, tiền lãi là ${{p+q+r}}$ triệu đồng}{Cả ba tháng, cửa hàng có lãi}
+\goiy{Ghi lãi là số dương, lỗ là số âm, rồi cộng lại.}
+\loigiai{Tiền lãi ba tháng là ${{p}}+(-{{q}})+(-{{r}})={{p-q-r}}$ triệu đồng. Số này âm, nên cả ba tháng cửa hàng lỗ ${{q+r-p}}$ triệu đồng.}
+\end{extf}
+
+\begin{ex}
+%@ m = ngaunhien(2, 5)
+%@ a = ngaunhien(2, 9)
+%@ n = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 9)
+Cửa hàng lãi ${{a}}$ triệu đồng mỗi ngày trong ${{m}}$ ngày, rồi lỗ ${{b}}$ triệu đồng mỗi ngày trong ${{n}}$ ngày. Minh tính tiền lãi cả đợt là ${{m}}\cdot{{a}}+{{n}}\cdot{{b}}={{m*a+n*b}}$ triệu đồng. Minh sai ở đâu?
+\choice{\True Lỗ phải ghi là $-{{b}}$}{Phải nhân ${{m+n}}$ với ${{a+b}}$ \sai{Ngày lãi và ngày lỗ có số tiền khác nhau. Tính riêng rồi cộng lại.}}{Phải cộng ${{a}}$ với ${{b}}$ trước \sai{Mỗi loại ngày nhân với số ngày của nó trước.}}{Minh làm đúng \sai{Ngày lỗ thì tiền lãi là số dương hay số âm?}}
+\goiy{Lãi ghi số dương, lỗ ghi số âm.}
+\loigiai{Lỗ ${{b}}$ triệu đồng ghi là $-{{b}}$. Tiền lãi cả đợt là ${{m}}\cdot{{a}}+{{n}}\cdot(-{{b}})={{m*a-n*b}}$ triệu đồng.}
+\end{ex}
+
+\begin{exfb}
+%@ c = ngaunhien(2, 9)
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(3, 6)
+%@ dieukien: c < a*b
+Một kho lạnh đang ở ${{c}}^\circ\mathrm{C}$. Mỗi giờ nhiệt độ giảm ${{a}}^\circ\mathrm{C}$. Sau ${{b}}$ giờ, nhiệt độ trong kho là bao nhiêu độ C?
+\shortans{{{c-a*b}}}
+\saithuong{{{c+a*b}}}{Nhiệt độ giảm, mỗi giờ thay đổi $-{{a}}^\circ\mathrm{C}$.}
+\saithuong{{{-a*b}}}{Đó mới là thay đổi sau ${{b}}$ giờ. Còn cộng với nhiệt độ lúc đầu.}
+\goiy{Tính thay đổi sau ${{b}}$ giờ bằng phép nhân, rồi cộng với nhiệt độ lúc đầu.}
+\loigiai{Sau ${{b}}$ giờ nhiệt độ thay đổi $(-{{a}})\cdot{{b}}={{-a*b}}$. Nhiệt độ còn ${{c}}+({{-a*b}})={{c-a*b}}^\circ\mathrm{C}$.}
+\end{exfb}
+
+\begin{ex}
+Sa Pa lúc $6$ giờ là $-2^\circ\mathrm{C}$, đến $12$ giờ tăng $9^\circ\mathrm{C}$, đến $22$ giờ giảm $8^\circ\mathrm{C}$. Nhiệt độ lúc $22$ giờ là
+\choice{\True $-1^\circ\mathrm{C}$}{$15^\circ\mathrm{C}$ \sai{Giảm $8^\circ\mathrm{C}$ thì trừ $8$, không cộng.}}{$-19^\circ\mathrm{C}$ \sai{Tăng $9^\circ\mathrm{C}$ thì cộng $9$, không trừ.}}{$3^\circ\mathrm{C}$ \sai{Lúc $6$ giờ là $-2^\circ\mathrm{C}$, số âm.}}
+\goiy{Tăng thì cộng, giảm thì trừ. Bắt đầu từ $-2$.}
+\loigiai{$-2+9-8=7-8=-1$. Lúc $22$ giờ là $-1^\circ\mathrm{C}$.}
+\end{ex}
+\end{tram}
