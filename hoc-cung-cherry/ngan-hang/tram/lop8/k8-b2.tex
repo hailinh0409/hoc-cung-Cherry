@@ -1,33 +1,83 @@
 % =====================================================================
-% Toán 8 · Bài 2 (KNTT): Đa thức. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md. Lời Cherry ít chữ nhất có thể.
-% Hình: hình mẫu đẳng thức \hinhmau{dang-thuc} ở trạm 1 (chạm hạng tử) và trạm 2 (tô hạng tử đồng dạng), trạm 3 (thu gọn trước khi tìm bậc).
-% Mỗi trạm: chat ngắn (hình → thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b2) khi hợp kỹ năng trạm, thêm câu mới.
+% Toán 8 · Bài 2 (KNTT): Đa thức. Soạn lại 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md)
+% và chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Câu chuyện xuyên suốt: Lan mua vở (giá x nghìn đồng) và bút (giá y nghìn đồng).
+%   Trạm 1: Lan mua 3 vở, 2 bút → tự viết 3x + 2y, rồi mới gọi tên đa thức, hạng tử.
+%   Trạm 2: Lan mua thêm 1 vở, 4 bút → 3x + 2y + x + 4y, tự viết gọn 4x + 6y, rồi gọi tên thu gọn.
+%   Trạm 3: bậc của đa thức (nguyên mẫu D): kéo hạng tử vào ô theo bậc (bậc của đơn thức đã học) → bậc cao nhất.
+%   Trạm 4: vở 8 nghìn, bút 5 nghìn → tính tiền lần 1 (khám phá), gọi tên giá trị của đa thức;
+%           khép vòng: hai lần Lan trả 4x + 6y = 4·8 + 6·5 = 62 nghìn đồng.
+% Hình vở, bút (TikZ, font=\Large): trạm 1 (một hàng: Lan), trạm 2 và khép vòng trạm 4 (hai hàng: Lần 1, Lần 2, cùng một mã).
+% Nguyên mẫu: trạm 1 D, trạm 2 B, trạm 3 D, trạm 4 A + B.
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 chạm hạng tử (dang-thuc), kéo thả đa thức / không phải;
+% trạm 2 kéo thả đã thu gọn / chưa; trạm 3 kéo hạng tử theo bậc, kéo đa thức theo bậc; trạm 4 tính từng bước (tinh-buoc).
+% Câu lấy sao lấy lại từ bản cũ (30/11/2026) khi hợp kĩ năng trạm; bỏ câu trùng khuôn, thêm câu tình huống, thêm \goiy.
 % Mã bài: k8-b2 · phan: dai-so
 % =====================================================================
 \chude{Đa thức}
 
 \begin{lythuyet}
-\dinhnghia{Đa thức}{Đa thức là một tổng của những đơn thức; mỗi đơn thức trong tổng là một hạng tử. Mỗi đơn thức cũng là một đa thức.}
-\quytac{Thu gọn đa thức}{Cộng các hạng tử đồng dạng với nhau cho đến khi không còn hai hạng tử nào đồng dạng.}
-\quytac{Bậc của đa thức}{Bậc của đa thức là bậc của hạng tử có bậc cao nhất trong dạng thu gọn. Số $0$ là đa thức không có bậc.}
-\quytac{Giá trị của đa thức}{Thay giá trị của các biến vào đa thức rồi tính. Nên thu gọn đa thức trước khi thay số.}
+\dinhnghia{Đa thức}{Đa thức là một tổng của những đơn thức. Mỗi đơn thức trong tổng gọi là một hạng tử của đa thức đó. Mỗi đơn thức cũng được coi là một đa thức.}
+\dinhnghia{Đa thức thu gọn}{Đa thức thu gọn là đa thức không có hai hạng tử nào đồng dạng. Để thu gọn đa thức, ta nhóm các hạng tử đồng dạng rồi cộng, trừ chúng với nhau.}
+\quytac{Bậc của đa thức}{Bậc của một đa thức là bậc của hạng tử có bậc cao nhất trong dạng thu gọn của đa thức đó. Số thực khác $0$ là đa thức bậc $0$; đa thức không (số $0$) không có bậc.}
+\quytac{Giá trị của đa thức}{Để tính giá trị của một đa thức tại những giá trị cho trước của các biến, ta thay các giá trị đó vào đa thức rồi thực hiện phép tính.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhận ra đa thức và các hạng tử}
-\muctieu{Chỉ ra các hạng tử của đa thức, lấy cả dấu đứng trước.}
+\muctieu{Nhận ra đa thức và chỉ ra các hạng tử của nó.}
+\cannho{k8-b1:1}{Nhận ra đơn thức}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\cherry{Chào \ten! $3$ vở giá $x$, $2$ bút giá $y$, tổng $3x+2y$ gọi là gì?}
-\dinhnghia{Đa thức}{Đa thức là một tổng của những đơn thức. \\ Mỗi đơn thức trong tổng là một hạng tử của đa thức, lấy cả dấu đứng trước. \\ Mỗi đơn thức cũng được coi là một đa thức.}
-\cherry{$x^2y-3xy+5=x^2y+(-3xy)+5$.}
+\cherry{Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng.}
+\hinhrieng{\begin{tikzpicture}[line join=round,font=\Large]
+\foreach \y/\v/\b/\ai in {0/3/2/Lan} {
+\node[left] at (-0.2,\y+0.37) {\ai};
+\foreach \k in {1,...,\v} {
+\pgfmathsetmacro\x{(\k-1)*1.08}
+\fill[blue!12] (\x,\y) rectangle ++(0.85,0.75);
+\draw[thick] (\x,\y) rectangle ++(0.85,0.75);
+\draw[thick] (\x+0.16,\y)--++(0,0.75);
+\node at (\x+0.5,\y+0.37) {$x$};}
+\foreach \k in {1,...,\b} {
+\pgfmathsetmacro\x{\v*1.08+0.2+(\k-1)*0.98}
+\fill[orange!30] (\x,\y+0.2) rectangle ++(0.3,0.55);
+\draw[thick] (\x,\y+0.2) rectangle ++(0.3,0.55);
+\draw[thick,fill=gray!30] (\x,\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);
+\node[right] at (\x+0.26,\y+0.47) {$y$};}}
+\end{tikzpicture}}
+\begin{thu}{Lan mua $3$ vở và $2$ bút. Lan trả bao nhiêu nghìn đồng?}
+\dung{$3x+2y$}{Tiền vở là $3x$, tiền bút là $2y$. Cộng lại được $3x+2y$.}
+\sai{$5xy$}{Vở và bút giá khác nhau. Tính tiền vở, tiền bút riêng rồi cộng lại.}
+\sai{$3x\cdot 2y$}{Tiền vở và tiền bút được cộng lại, không nhân với nhau.}
+\end{thu}
+\cherry{$3x+2y$ là tổng của hai đơn thức. Tổng như vậy gọi là đa thức.}
+\dinhnghia{Đa thức}{Đa thức là một tổng của những đơn thức. Mỗi đơn thức trong tổng gọi là một hạng tử của đa thức đó.}
+\cherry{Đếm thử các hạng tử nhé!}
+\begin{thu}{Đa thức $x^2+2xy+5$ có mấy hạng tử?}
+\dung{$3$}{Ba đơn thức $x^2$; $2xy$; $5$ cộng với nhau.}
+\sai{$2$}{Số $5$ đứng riêng cũng là một đơn thức, nên cũng là một hạng tử.}
+\sai{$4$}{$x^2$ là một đơn thức. Đếm các đơn thức được cộng với nhau.}
+\end{thu}
+\cherry{Có dấu trừ thì hạng tử thế nào?}
+\luuy{Hạng tử lấy cả dấu đứng trước nó, vì $x^2y-3xy+5=x^2y+(-3xy)+5$.}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=P = x^2y - 3xy + 5}}
-\chamhinh{Chạm hạng tử thứ hai!}{1p2}{Chuẩn! Hạng tử $-3xy$, lấy cả dấu.}{Đếm từ trái sang nhé!}
-\nhac{1t1}{$P$ là tên đa thức!}
-\begin{thu}{$2x-y^2+xy$ có mấy hạng tử?}
-\dung{$3$}{$2x$; $-y^2$; $xy$.}
-\sai{$2$}{Đếm các đơn thức nối bởi dấu $+$, $-$ nhé!}
+\chamhinh{Chạm hạng tử thứ hai của $P$!}{1p2}{Chuẩn! Hạng tử thứ hai là $-3xy$, lấy cả dấu.}{Đếm từ trái sang phải sau dấu $=$.}
+\nhac{1t1}{$P$ chỉ là tên của đa thức!}
+\nhac{1p1}{Đó là hạng tử thứ nhất!}
+\nhac{1p3}{Đó là hạng tử thứ ba!}
+\cherry{Một đơn thức thì có phải đa thức không?}
+\luuy{Mỗi đơn thức cũng được coi là một đa thức, chỉ có một hạng tử.}
+\hinhrieng{\hinhmau{phan-loai}{o=Đa thức: 3x+2y, x^2y-3xy+5, -5xy, 7; o=Không phải: 1/x+y, (x+1)/y}}
+\lamhinh{Kéo mỗi biểu thức vào đúng ô!}{Chuẩn!}{Mỗi hạng tử phải là một đơn thức. Biến nằm ở mẫu thì không phải.}
+\nhac{-5xy}{Một đơn thức cũng là một đa thức!}
+\nhac{7}{Số $7$ là đơn thức, nên cũng là đa thức!}
+\nhac{1/x+y}{$\dfrac{1}{x}$ có biến ở mẫu, không phải đơn thức!}
+\nhac{(x+1)/y}{Biến $y$ nằm ở mẫu!}
+\cherry{Soi kĩ dấu của từng hạng tử, \ten!}
+\begin{thu}{Các hạng tử của đa thức $2x-y^2+xy$ là?}
+\dung{$2x$; $-y^2$; $xy$}{Hạng tử lấy cả dấu đứng trước, nên có $-y^2$.}
+\sai{$2x$; $y^2$; $xy$}{Hạng tử lấy cả dấu đứng trước nó. $y^2$ có dấu trừ đứng trước.}
+\sai{$2x-y^2$; $xy$}{Mỗi hạng tử là một đơn thức. $2x-y^2$ còn có phép trừ.}
 \end{thu}
 
 \begin{exfb}
@@ -38,18 +88,8 @@
 Đa thức ${{a}}x^2y-xy^{{{n}}}+{{b}}x-7$ có bao nhiêu hạng tử?
 \shortans{4}
 \saithuong{3}{Số đứng riêng có là hạng tử không?}
+\goiy{Đếm các đơn thức nối với nhau bởi dấu cộng, trừ.}
 \loigiai{Các hạng tử là ${{a}}x^2y$; $-xy^{{{n}}}$; ${{b}}x$; $-7$.}
-\end{exfb}
-
-\begin{exfb}
-\vuasuc
-%@ a = ngaunhien(2, 9)
-%@ b = ngaunhien(2, 9)
-%@ m = ngaunhien(3, 5)
-Đa thức $x^{{{m}}}-{{a}}x^2y+xy-{{b}}y+1$ có bao nhiêu hạng tử?
-\shortans{5}
-\saithuong{4}{Số đứng riêng có là hạng tử không?}
-\loigiai{Các hạng tử là $x^{{{m}}}$; $-{{a}}x^2y$; $xy$; $-{{b}}y$; $1$.}
 \end{exfb}
 
 \begin{ex}
@@ -57,6 +97,7 @@
 %@ b = ngaunhien(2, 9)
 Các hạng tử của đa thức $x^3-{{a}}xy+{{b}}$ là
 \choice{\True $x^3$; $-{{a}}xy$; ${{b}}$}{$x^3$; ${{a}}xy$; ${{b}}$ \sai{Hạng tử lấy kèm dấu đứng trước nó.}}{$x^3$; $-{{a}}xy$ \sai{Số đứng riêng có là hạng tử không?}}{$x^3-{{a}}xy$; ${{b}}$ \sai{Mỗi hạng tử là một đơn thức.}}
+\goiy{Mỗi hạng tử là một đơn thức, lấy cả dấu đứng trước.}
 \loigiai{Đa thức là tổng $x^3+(-{{a}}xy)+{{b}}$, gồm ba hạng tử $x^3$; $-{{a}}xy$; ${{b}}$.}
 \end{ex}
 
@@ -64,37 +105,85 @@ Các hạng tử của đa thức $x^3-{{a}}xy+{{b}}$ là
 %@ a = chon(2, 3, 5)
 Biểu thức nào là đa thức?
 \choice{\True $\dfrac{x}{{{a}}}+y^2$}{$\dfrac{{{a}}}{x}+y$ \sai{Biến $x$ ở tử hay ở mẫu?}}{$\dfrac{x+1}{y}$ \sai{Mẫu có chứa biến không?}}{$x^2+\dfrac{1}{y^2}$ \sai{$\dfrac{1}{y^2}$ có phải đơn thức không?}}
+\goiy{Mỗi hạng tử phải là một đơn thức. Chia cho một số khác $0$ thì vẫn được.}
 \loigiai{$\dfrac{x}{{{a}}}+y^2=\dfrac{1}{{{a}}}x+y^2$ là tổng của hai đơn thức.}
 \end{ex}
-
-\begin{extf}
-%@ a = ngaunhien(2, 9)
-%@ b = ngaunhien(2, 9)
-Cho $P={{a}}x^2y-{{b}}xy+1$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $P$ có $3$ hạng tử}{Hạng tử thứ hai của $P$ là ${{b}}xy$}{\True Số $1$ là một hạng tử của $P$}{$P$ là một đơn thức}
-\loigiai{$P$ có ba hạng tử ${{a}}x^2y$; $-{{b}}xy$; $1$. $P$ có phép cộng, trừ nên không phải đơn thức.}
-\end{extf}
 
 \begin{exfb}
 Trong các biểu thức $-7x$; $y^2-2xy+1$; $\dfrac{x}{3y}+4$; $xy$; $2\,025x^3+2$; $\dfrac{x+y}{5}$, có bao nhiêu đa thức?
 \shortans{5}
 \saithuong{3}{Một đơn thức có phải là đa thức không?}
 \saithuong{4}{$\dfrac{x+y}{5}$ có mẫu chứa biến không?}
+\goiy{Một đơn thức cũng là đa thức. Chỉ loại biểu thức có biến ở mẫu.}
 \loigiai{Chỉ $\dfrac{x}{3y}+4$ có biến ở mẫu. Năm biểu thức còn lại là đa thức (đơn thức cũng là đa thức; $\dfrac{x+y}{5}=\dfrac{1}{5}x+\dfrac{1}{5}y$).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = chon(15, 20, 25, 30)
+Nam mua ${{a}}$ quyển vở giá $x$ nghìn đồng, ${{b}}$ chiếc bút giá $y$ nghìn đồng và một hộp màu giá ${{c}}$ nghìn đồng. Số tiền Nam trả là một đa thức. Đa thức ấy có bao nhiêu hạng tử?
+\shortans{3}
+\saithuong{2}{Tiền hộp màu cũng là một hạng tử.}
+\goiy{Viết số tiền thành tổng tiền vở, tiền bút, tiền hộp màu.}
+\loigiai{Số tiền là ${{a}}x+{{b}}y+{{c}}$, gồm ba hạng tử ${{a}}x$; ${{b}}y$; ${{c}}$.}
 \end{exfb}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Thu gọn đa thức}
 \muctieu{Gộp các hạng tử đồng dạng để được đa thức thu gọn.}
+\cannho{k8-b1:4}{Cộng, trừ đơn thức đồng dạng}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=P = 3x^2y - xy + x^2y; dong2=P = 4x^2y - xy; mui1=gộp hạng tử đồng dạng}}
-\trangthai{to=1p1:cam,1p3:cam,2p1:cam}
-\quytac{Thu gọn}{Thu gọn đa thức: cộng (trừ) các hạng tử đồng dạng cho đến khi không còn hai hạng tử nào đồng dạng.}
+\cherry{Lan mua thêm $1$ vở, $4$ bút. Hai lần trả $3x+2y+x+4y$.}
+\hinhrieng{\begin{tikzpicture}[line join=round,font=\Large]
+\foreach \y/\v/\b/\ai in {1.1/3/2/Lần 1, 0/1/4/Lần 2} {
+\node[left] at (-0.2,\y+0.37) {\ai};
+\foreach \k in {1,...,\v} {
+\pgfmathsetmacro\x{(\k-1)*1.08}
+\fill[blue!12] (\x,\y) rectangle ++(0.85,0.75);
+\draw[thick] (\x,\y) rectangle ++(0.85,0.75);
+\draw[thick] (\x+0.16,\y)--++(0,0.75);
+\node at (\x+0.5,\y+0.37) {$x$};}
+\foreach \k in {1,...,\b} {
+\pgfmathsetmacro\x{\v*1.08+0.2+(\k-1)*0.98}
+\fill[orange!30] (\x,\y+0.2) rectangle ++(0.3,0.55);
+\draw[thick] (\x,\y+0.2) rectangle ++(0.3,0.55);
+\draw[thick,fill=gray!30] (\x,\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);
+\node[right] at (\x+0.26,\y+0.47) {$y$};}}
+\end{tikzpicture}}
+\begin{thu}{$3x+2y+x+4y$ viết gọn thành?}
+\dung{$4x+6y$}{Tiền vở $3x+x=4x$, tiền bút $2y+4y=6y$.}
+\sai{$10xy$}{Tiền vở, tiền bút khác loại, không gộp được.}
+\sai{$3x+6y$}{$x$ có hệ số $1$, nên $3x+x=4x$.}
+\end{thu}
+\cherry{Đa thức như $4x+6y$ gọi là đa thức thu gọn.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=A = 3x + 2y + x + 4y; dong2=A = 4x + 6y; mui1=gộp hạng tử đồng dạng}}
+\trangthai{to=1p1:cam,1p3:cam,2p1:cam,1p2:lam,1p4:lam,2p2:lam}
+\dinhnghia{Đa thức thu gọn}{Đa thức thu gọn là đa thức không có hai hạng tử nào đồng dạng.}
+\cherry{Đa thức nào đã thu gọn? Xếp thử nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Đã thu gọn: 4x+6y, x^2-xy+1; o=Chưa thu gọn: 2x+3x-y, xy+y-xy, x^2+x+x^2}}
+\lamhinh{Kéo mỗi đa thức vào đúng ô!}{Chuẩn!}{Tìm hai hạng tử có cùng phần biến.}
+\nhac{x^2-xy+1}{$x^2$ và $xy$ khác phần biến, không gộp được!}
+\nhac{2x+3x-y}{$2x$ và $3x$ đồng dạng!}
+\nhac{xy+y-xy}{$xy$ và $-xy$ đồng dạng!}
+\nhac{x^2+x+x^2}{Có hai hạng tử $x^2$!}
+\cherry{Thu gọn là làm như cậu vừa làm.}
+\quytac{Thu gọn đa thức}{Để thu gọn một đa thức, ta nhóm các hạng tử đồng dạng rồi cộng, trừ chúng với nhau.}
+\cherry{Dấu đi theo hạng tử nhé!}
 \begin{thu}{Thu gọn $5xy+2x-3xy$.}
-\dung{$2xy+2x$}{$5xy-3xy=2xy$.}
-\sai{$4xy$}{$2x$ và $xy$ có đồng dạng không?}
-\sai{$8xy+2x$}{Xem lại dấu của $3xy$.}
+\dung{$2xy+2x$}{$5xy-3xy=2xy$, còn $2x$ giữ nguyên.}
+\sai{$4xy$}{$2x$ và $xy$ khác phần biến, không gộp được.}
+\sai{$8xy+2x$}{Hạng tử $-3xy$ mang dấu trừ. $5xy-3xy$ bằng bao nhiêu?}
+\end{thu}
+\cherry{Có hạng tử triệt tiêu nhau thì sao? Xem tớ làm nhé!}
+\vidu{Thu gọn $x^2y+2xy-x^2y+5-3xy$.}{Nhóm các hạng tử đồng dạng. \\ $x^2y+2xy-x^2y+5-3xy$ \\ $=(x^2y-x^2y)+(2xy-3xy)+5$ \\ $=0-xy+5=-xy+5$}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Thu gọn $x^2-3xy+2x^2+xy-1$.}
+\dung{$3x^2-2xy-1$}{$x^2+2x^2=3x^2$; $-3xy+xy=-2xy$; còn $-1$.}
+\sai[k8-b1:4]{$2x^2-2xy-1$}{$x^2$ có hệ số $1$, nên $x^2+2x^2=3x^2$.}
+\sai{$3x^2-4xy-1$}{$-3xy+xy$ bằng $(-3+1)xy$.}
+\sai{$3x^2-2xy$}{Hạng tử $-1$ đi đâu rồi?}
 \end{thu}
 
 \begin{ex}
@@ -104,6 +193,7 @@ Trong các biểu thức $-7x$; $y^2-2xy+1$; $\dfrac{x}{3y}+4$; $xy$; $2\,025x^3
 %@ c = ngaunhien(2, 3)
 Thu gọn $P={{a}}x^2y+{{b}}xy-{{c}}x^2y$.
 \choice{\True ${{a-c}}x^2y+{{b}}xy$}{${{a+c}}x^2y+{{b}}xy$ \sai{Hạng tử thứ ba mang dấu gì?}}{${{a-c+b}}x^3y^2$ \sai{Hai hạng tử không đồng dạng có gộp được không?}}{${{a-c}}x^2y-{{b}}xy$ \sai{Dấu của ${{b}}xy$ có đổi không?}}
+\goiy{Tìm hai hạng tử đồng dạng, cộng trừ hệ số của chúng.}
 \loigiai{$P=({{a}}-{{c}})x^2y+{{b}}xy={{a-c}}x^2y+{{b}}xy$.}
 \end{ex}
 
@@ -115,21 +205,16 @@ Thu gọn $Q=x^2-{{a}}xy+{{c}}xy+2x^2$. Hệ số của $xy$ trong $Q$ là bao n
 \shortans{{{c-a}}}
 \saithuong{{{a+c}}}{Hạng tử $-{{a}}xy$ mang dấu gì?}
 \saithuong{{{a-c}}}{Tính $-{{a}}+{{c}}$ cẩn thận nhé.}
+\goiy{Gộp hai hạng tử chứa $xy$, lấy cả dấu của từng hạng tử.}
 \loigiai{$Q=3x^2+(-{{a}}+{{c}})xy=3x^2{{+(c-a)}}xy$. Hệ số của $xy$ là ${{c-a}}$.}
 \end{exfb}
-
-\begin{ex}
-%@ a = ngaunhien(2, 9)
-Thu gọn $M=x^2y-3xy^2+2x^2y+xy^2-{{a}}$.
-\choice{\True $3x^2y-2xy^2-{{a}}$}{$3x^2y-4xy^2-{{a}}$ \sai{$-3xy^2+xy^2$ bằng bao nhiêu?}}{$2x^2y-2xy^2-{{a}}$ \sai{Hạng tử $x^2y$ có hệ số bao nhiêu?}}{$3x^2y-2xy^2$ \sai{Hạng tử $-{{a}}$ đi đâu rồi?}}
-\loigiai{$M=(1+2)x^2y+(-3+1)xy^2-{{a}}=3x^2y-2xy^2-{{a}}$.}
-\end{ex}
 
 \begin{extf}
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(2, 9)
 Cho $P={{a}}x^2+xy-{{a}}x^2+{{b}}$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Thu gọn được $P=xy+{{b}}$}{Sau khi thu gọn, $P$ có $4$ hạng tử}{\True $P$ thu gọn không còn chứa $x^2$}{Thu gọn được $P={{2*a}}x^2+xy+{{b}}$}
+\goiy{Hai hạng tử ${{a}}x^2$ và $-{{a}}x^2$ gộp lại được bao nhiêu?}
 \loigiai{${{a}}x^2-{{a}}x^2=0$ nên $P=xy+{{b}}$, có hai hạng tử.}
 \end{extf}
 
@@ -138,22 +223,71 @@ Thu gọn $A=x^2y+2xy-x^2y+5-3xy+y$. Đa thức thu gọn có bao nhiêu hạng 
 \shortans{3}
 \saithuong{6}{Thu gọn trước rồi mới đếm nhé.}
 \saithuong{4}{$x^2y-x^2y$ còn lại gì?}
+\goiy{Thu gọn trước, rồi mới đếm hạng tử.}
 \loigiai{$A=(x^2y-x^2y)+(2xy-3xy)+5+y=-xy+y+5$, có $3$ hạng tử.}
 \end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 6)
+%@ d = ngaunhien(2, 6)
+%@ dieukien: a + c != b + d && a*c != a + c && b*d != b + d
+Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Mai mua ${{a}}$ vở, ${{b}}$ bút; Hà mua ${{c}}$ vở, ${{d}}$ bút. Tổng số tiền hai bạn trả, viết dạng thu gọn, là
+\choice{\True ${{a+c}}x+{{b+d}}y$}{${{a+b+c+d}}xy$ \sai{Tiền vở và tiền bút có gộp thành một hạng tử được không?}}{${{a*c}}x+{{b*d}}y$ \sai{Gộp hạng tử đồng dạng là cộng hệ số, không nhân.}}{${{a+c}}x^2+{{b+d}}y^2$ \sai{Cộng hạng tử đồng dạng thì phần biến giữ nguyên.}}
+\goiy{Viết tiền của từng bạn, rồi gộp tiền vở với tiền vở, tiền bút với tiền bút.}
+\loigiai{${{a}}x+{{b}}y+{{c}}x+{{d}}y=({{a}}+{{c}})x+({{b}}+{{d}})y={{a+c}}x+{{b+d}}y$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm bậc của đa thức}
 \muctieu{Thu gọn rồi lấy bậc cao nhất của các hạng tử.}
+\cannho{k8-b1:3}{Bậc của đơn thức}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\quytac{Bậc của đa thức}{Bậc của đa thức là bậc của hạng tử có bậc cao nhất trong dạng thu gọn của đa thức đó. \\ $x^3y-2xy+5$ có bậc $4$.}
+\cherry{Mỗi hạng tử là một đơn thức, có bậc riêng của nó.}
+\hinhrieng{\hinhmau{phan-loai}{o=Bậc 5: x^2y^3; o=Bậc 2: 4xy; o=Bậc 0: -1}}
+\lamhinh{Kéo mỗi hạng tử của $x^2y^3+4xy-1$ vào ô đúng bậc!}{Chuẩn!}{Bậc của đơn thức là tổng số mũ các biến.}
+\nhac{x^2y^3}{Cộng số mũ $2+3$!}
+\nhac{4xy}{Hệ số không tính vào bậc. $x$, $y$ đều có số mũ $1$!}
+\nhac{-1}{Số khác $0$ có bậc $0$!}
+\cherry{Bậc cao nhất là $5$. Đó là bậc của đa thức.}
+\dinhnghia{Bậc của đa thức}{Bậc của một đa thức là bậc của hạng tử có bậc cao nhất trong dạng thu gọn của đa thức đó.}
+\cherry{Tìm hạng tử có bậc cao nhất nhé!}
+\begin{thu}{Bậc của đa thức $3x^4-x^2y^3+2$?}
+\dung{$5$}{$-x^2y^3$ có bậc $2+3=5$, cao hơn bậc $4$ của $3x^4$.}
+\sai[k8-b1:3]{$4$}{$x^2y^3$ có bậc $2+3=5$, cao hơn bậc $4$ của $3x^4$.}
+\sai{$9$}{Không cộng bậc các hạng tử. Lấy bậc cao nhất.}
+\sai{$3$}{Đó là số hạng tử. Bậc là bậc của hạng tử có bậc cao nhất.}
+\end{thu}
+\cherry{Đa thức chưa thu gọn thì sao?}
+\luuy{Đa thức chưa thu gọn thì phải thu gọn trước, rồi mới tìm bậc.}
+\cherry{Soi kĩ $Q$ trước nhé!}
 \hinhrieng{\hinhmau{dang-thuc}{dong1=Q = x^5 + 2x - x^5; dong2=Q = 2x; mui1=gộp hạng tử đồng dạng}}
-\trangthai{to=1p1:cam,1p3:cam,2p1:luc}
-\luuy{Thu gọn trước! $Q$ có bậc $1$, không phải $5$.}
-\begin{thu}{Bậc của $x^2y^3+4xy-1$?}
-\dung{$5$}{$x^2y^3$ có bậc $2+3=5$, cao nhất.}
-\sai{$7$}{Không cộng bậc các hạng tử!}
-\sai{$3$}{Bậc của $x^2y^3$ là tổng các số mũ.}
+\trangthai{dong=1}
+\begin{thu}{Bậc của $Q=x^5+2x-x^5$?}
+\dung{$1$}{$x^5-x^5=0$, nên $Q=2x$, có bậc $1$.}
+\sai{$5$}{$x^5$ và $-x^5$ triệt tiêu nhau. Thu gọn trước rồi mới tìm bậc.}
+\sai{$2$}{Hệ số không tính vào bậc. $Q=2x$ có bậc mấy?}
+\end{thu}
+\saukhitra{dong=2; to=1p1:cam,1p3:cam,2p1:luc}
+\cherry{Còn đa thức chỉ là một số thì sao?}
+\luuy{Số thực khác $0$ là đa thức bậc $0$. Số $0$ cũng là một đa thức, gọi là đa thức không, và không có bậc.}
+\hinhrieng{\hinhmau{phan-loai}{o=Bậc 0: 7, -1/2; o=Bậc 1: x+1, 2x-y; o=Không có bậc: 0, x^2-x^2}}
+\lamhinh{Kéo mỗi đa thức vào ô đúng bậc!}{Chuẩn!}{Thu gọn trước. Số $0$ là trường hợp riêng.}
+\nhac{7}{Số khác $0$ có bậc $0$!}
+\nhac{-1/2}{Số khác $0$ có bậc $0$!}
+\nhac{0}{Đa thức không thì không có bậc!}
+\nhac{x^2-x^2}{Thu gọn trước, $x^2-x^2=0$!}
+\nhac{2x-y}{Mỗi hạng tử có bậc $1$. Không cộng bậc các hạng tử!}
+\cherry{Bài đủ bước đây, xem tớ làm nhé!}
+\vidu{Tìm bậc của $A=x^4y^2+3xy^2-x^4y^2+x^3$.}{Thu gọn trước. $x^4y^2-x^4y^2=0$, nên $A=3xy^2+x^3$. \\ $3xy^2$ có bậc $1+2=3$, $x^3$ có bậc $3$. \\ Vậy $A$ có bậc $3$.}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Bậc của $B=-x^5+2x^2y^2+x^5-3$?}
+\dung{$4$}{$-x^5+x^5=0$, nên $B=2x^2y^2-3$, có bậc $2+2=4$.}
+\sai{$5$}{$-x^5$ và $x^5$ triệt tiêu nhau. Thu gọn trước rồi mới tìm bậc.}
+\sai[k8-b1:3]{$2$}{$x^2y^2$ có bậc $2+2=4$. Bậc là tổng số mũ các biến.}
+\sai{$9$}{Không cộng bậc các hạng tử. Lấy bậc cao nhất sau khi thu gọn.}
 \end{thu}
 
 \begin{ex}
@@ -165,6 +299,7 @@ Thu gọn $A=x^2y+2xy-x^2y+5-3xy+y$. Đa thức thu gọn có bao nhiêu hạng 
 %@ dieukien: m != n
 Bậc của đa thức $x^{{{m}}}y^{{{n}}}-{{a}}xy+{{b}}$ là
 \choice{\True ${{m+n}}$}{${{max(m, n)}}$ \sai{Bậc của một hạng tử là tổng các số mũ.}}{${{m+n+2}}$ \sai{Có cộng bậc của mọi hạng tử không?}}{$2$ \sai{Hạng tử nào có bậc cao nhất?}}
+\goiy{Tìm bậc của từng hạng tử, rồi lấy bậc cao nhất.}
 \loigiai{Hạng tử $x^{{{m}}}y^{{{n}}}$ có bậc cao nhất là ${{m+n}}$.}
 \end{ex}
 
@@ -175,6 +310,7 @@ Bậc của đa thức $x^{{{m}}}y^{{{n}}}-{{a}}xy+{{b}}$ là
 Tìm bậc của đa thức $Q=5x^{{{m+2}}}y^{{{n}}}-2x^{{{m}}}y^{{{n}}}+{{k}}xy-5x^{{{m+2}}}y^{{{n}}}+9$.
 \shortans{{{m+n}}}
 \saithuong{{{m+n+2}}}{Thu gọn trước đã: hai hạng tử đầu và thứ tư còn lại gì?}
+\goiy{Thu gọn trước. Có hai hạng tử triệt tiêu nhau.}
 \loigiai{$5x^{{{m+2}}}y^{{{n}}}-5x^{{{m+2}}}y^{{{n}}}=0$ nên $Q=-2x^{{{m}}}y^{{{n}}}+{{k}}xy+9$, có bậc ${{m+n}}$.}
 \end{exfb}
 
@@ -183,6 +319,7 @@ Tìm bậc của đa thức $Q=5x^{{{m+2}}}y^{{{n}}}-2x^{{{m}}}y^{{{n}}}+{{k}}xy
 %@ a = ngaunhien(2, 9)
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Đa thức $x^{{{m}}}+1$ có bậc ${{m}}$}{Số $0$ là đa thức bậc $0$}{\True Số ${{a}}$ là đa thức bậc $0$}{Đa thức $x^2y+xy^2$ có bậc $6$}
+\goiy{Nhớ trường hợp riêng của số $0$. Bậc là bậc cao nhất, không cộng các bậc.}
 \loigiai{Số $0$ không có bậc. $x^2y+xy^2$ có bậc $3$ (không cộng bậc các hạng tử).}
 \end{extf}
 
@@ -190,40 +327,74 @@ Mỗi khẳng định sau đúng hay sai?
 %@ a = ngaunhien(2, 9)
 Bậc của đa thức $x^3y^2-{{a}}x^4+xy-x^3y^2$ là
 \choice{\True $4$}{$5$ \sai{Thu gọn trước đã!}}{$2$ \sai{Thu gọn xong, hạng tử nào bậc cao nhất?}}{$16$ \sai{Có cộng bậc của mọi hạng tử không?}}
+\goiy{Thu gọn trước, rồi tìm hạng tử có bậc cao nhất.}
 \loigiai{Thu gọn được $-{{a}}x^4+xy$. Hạng tử $-{{a}}x^4$ có bậc cao nhất là $4$.}
 \end{ex}
 
-\begin{exfb}
-%@ m = ngaunhien(2, 6)
-%@ n = ngaunhien(2, 5)
-%@ a = ngaunhien(2, 9)
-%@ dieukien: m + 1 != n + 2
-Tìm bậc của đa thức $x^{{{m}}}y-{{a}}x^2y^{{{n}}}+3$.
-\shortans{{{max(m + 1, n + 2)}}}
-\saithuong{{{m+n+3}}}{Có cộng bậc của mọi hạng tử không?}
-\loigiai{Hạng tử $x^{{{m}}}y$ có bậc ${{m+1}}$, hạng tử $-{{a}}x^2y^{{{n}}}$ có bậc ${{n+2}}$. Bậc của đa thức là số lớn hơn, tức là ${{max(m + 1, n + 2)}}$.}
-\end{exfb}
+\begin{ex}
+Đa thức nào có bậc $3$?
+\choice{\True $xy^2-5x+1$}{$x^3y$ \sai{Bậc của $x^3y$ là $3+1$.}}{$x+y+z$ \sai{Mỗi hạng tử có bậc $1$. Có cộng bậc các hạng tử không?}}{$x^3-x^3+2$ \sai{Thu gọn trước, $x^3-x^3=0$.}}
+\goiy{Thu gọn từng đa thức nếu cần, rồi tìm hạng tử có bậc cao nhất.}
+\loigiai{$xy^2$ có bậc $1+2=3$, cao nhất trong $xy^2-5x+1$, nên đa thức này có bậc $3$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tính giá trị của đa thức}
 \muctieu{Thay giá trị các biến vào đa thức rồi tính.}
+\cannho{k7-b3:1}{Tính lũy thừa của số hữu tỉ}
+\cannho{k6-b16:3}{Xác định dấu của một tích}
 \yccd{Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến. Tính được giá trị của đa thức khi biết giá trị của các biến. Thực hiện được việc thu gọn đơn thức, đa thức.}
-\quytac{Tính giá trị}{Thay giá trị đã cho của các biến vào đa thức (nên thu gọn trước) rồi thực hiện phép tính. \\ Giá trị của $x^2y$ tại $x=-2$, $y=3$ là \[(-2)^2\cdot 3=12\]}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=(-2)^2*3}}
-\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $12$.}{Lũy thừa trước, nhân sau.}
+\cherry{Giờ vở giá $8$ nghìn đồng, bút giá $5$ nghìn đồng.}
+\hinhrieng{\begin{tikzpicture}[line join=round,font=\Large]
+\foreach \y/\v/\b/\ai in {1.1/3/2/Lần 1, 0/1/4/Lần 2} {
+\node[left] at (-0.2,\y+0.37) {\ai};
+\foreach \k in {1,...,\v} {
+\pgfmathsetmacro\x{(\k-1)*1.08}
+\fill[blue!12] (\x,\y) rectangle ++(0.85,0.75);
+\draw[thick] (\x,\y) rectangle ++(0.85,0.75);
+\draw[thick] (\x+0.16,\y)--++(0,0.75);
+\node at (\x+0.5,\y+0.37) {$x$};}
+\foreach \k in {1,...,\b} {
+\pgfmathsetmacro\x{\v*1.08+0.2+(\k-1)*0.98}
+\fill[orange!30] (\x,\y+0.2) rectangle ++(0.3,0.55);
+\draw[thick] (\x,\y+0.2) rectangle ++(0.3,0.55);
+\draw[thick,fill=gray!30] (\x,\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);
+\node[right] at (\x+0.26,\y+0.47) {$y$};}}
+\end{tikzpicture}}
+\begin{thu}{Lần 1 trả $3x+2y$, là bao nhiêu nghìn đồng?}
+\dung{$34$}{Thay $x=8$, $y=5$ được $3\cdot 8+2\cdot 5=24+10=34$.}
+\sai{$13$}{$3x$ là $3$ nhân $x$, tức $3\cdot 8$, không phải $3+8$.}
+\sai{$31$}{$x$ là giá vở, $y$ là giá bút. Thay $x=8$, $y=5$ cho đúng chỗ.}
+\end{thu}
+\cherry{Thay số vào biến rồi tính, là tính giá trị của đa thức.}
+\quytac{Tính giá trị của đa thức}{Để tính giá trị của một đa thức tại những giá trị cho trước của các biến, ta thay các giá trị đó vào đa thức rồi thực hiện phép tính.}
+\cherry{Biến nhận số âm thì sao?}
+\luuy{Thay số âm vào biến thì đặt số ấy trong ngoặc, như $x^2$ tại $x=-2$ là $(-2)^2=4$.}
+\cherry{Tính $2x^2y-1$ tại $x=-2$, $y=3$ nhé!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=2*(-2)^2*3-1}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Giá trị là $23$.}{Lũy thừa trước, rồi nhân, rồi trừ.}
 \nhac{mu}{Lũy thừa trước nhé!}
-\luuy{Thay số âm: đặt trong ngoặc.}
+\nhac{nhan}{Nhân trước, trừ sau!}
+\cherry{Để ý dấu của tích, \ten!}
 \begin{thu}{Giá trị của $2xy+1$ tại $x=3$, $y=-1$?}
-\dung{$-5$}{$2\cdot 3\cdot(-1)+1=-5$.}
-\sai{$7$}{Để ý $y$ là số âm.}
-\sai{$-7$}{Còn $+1$, cộng hay trừ?}
+\dung{$-5$}{$2\cdot 3\cdot(-1)+1=-6+1=-5$.}
+\sai[k6-b16:3]{$7$}{$y=-1$ là số âm. Tích $2\cdot 3\cdot(-1)$ mang dấu gì?}
+\sai{$-7$}{$-6+1$ bằng bao nhiêu? Số $1$ được cộng vào.}
 \end{thu}
-\begin{thu}{Mua $3$ vở, $2$ bút, rồi $1$ vở, $4$ bút. $x=8$, $y=5$ (nghìn). Tất cả?}
-\dung{$62$ nghìn}{$3x+2y+x+4y=4x+6y$; $4\cdot 8+6\cdot 5=62$.}
-\sai{$34$ nghìn}{Còn lần mua thứ hai!}
-\sai{$68$ nghìn}{$x$ là giá vở: nhân với số vở!}
+\cherry{Thu gọn trước thì tính nhanh hơn. Xem tớ làm nhé!}
+\vidu{Tính giá trị của $M=x^2y+5xy-x^2y$ tại $x=-2$, $y=3$.}{Thu gọn trước. $x^2y-x^2y=0$, nên $M=5xy$. \\ Thay $x=-2$, $y=3$ được $5\cdot(-2)\cdot 3=-30$.}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Giá trị của $N=x^2+3xy-2xy$ tại $x=-1$, $y=2$?}
+\dung{$-1$}{Thu gọn được $N=x^2+xy$. Thay số được $(-1)^2+(-1)\cdot 2=1-2=-1$.}
+\sai[k7-b3:1]{$-3$}{$(-1)^2=(-1)\cdot(-1)$ là số dương.}
+\sai{$3$}{$xy$ tại $x=-1$, $y=2$ là số âm.}
+\sai{$1$}{Còn hạng tử $xy$ sau khi thu gọn.}
 \end{thu}
+\cherry{Quay lại lần mua của Lan! Tính $4x+6y$ với $x=8$, $y=5$.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=4*8+6*5}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Hai lần Lan trả $62$ nghìn đồng.}{Nhân trước, cộng sau.}
+\nhac{nhan}{Nhân trước, cộng sau!}
 
 \begin{ex}
 \vuasuc
@@ -234,6 +405,7 @@ Tìm bậc của đa thức $x^{{{m}}}y-{{a}}x^2y^{{{n}}}+3$.
 %@ dieukien: a*x0*y0 != b && x0 + y0 != x0*y0 && x0 + y0 != -x0*y0 && a*(x0 + y0) + b != a*x0*y0 - b
 Giá trị của đa thức ${{a}}xy+{{b}}$ tại $x={{x0}}$, $y={{y0}}$ là
 \choice{\True ${{a*x0*y0+b}}$}{${{-a*x0*y0+b}}$ \sai{Tích $xy$ có mấy thừa số âm?}}{${{a*x0*y0-b}}$ \sai{Số ${{b}}$ được cộng hay trừ?}}{${{a*(x0+y0)+b}}$ \sai{$xy$ là tích hay tổng?}}
+\goiy{Thay $x$, $y$ vào, nhân trước rồi cộng. Chú ý dấu của tích.}
 \loigiai{${{a}}\cdot{{~x0}}\cdot{{~y0}}+{{b}}={{a*x0*y0}}+{{b}}={{a*x0*y0+b}}$.}
 \end{ex}
 
@@ -245,6 +417,7 @@ Giá trị của đa thức ${{a}}xy+{{b}}$ tại $x={{x0}}$, $y={{y0}}$ là
 Tính giá trị của đa thức $M={{a}}x^2y-{{b}}xy+3x^2y-{{a}}x^2y$ tại $x={{x0}}$ và $y={{y0}}$.
 \shortans{{{3*x0*x0*y0-b*x0*y0}}}
 \saithuong{{{6*x0*y0-b*x0*y0}}}{$x^2$ là $x\cdot x$ hay $2x$?}
+\goiy{Thu gọn trước để còn ít hạng tử, rồi mới thay số.}
 \loigiai{Thu gọn được $M=3x^2y-{{b}}xy$. Thay số ta được $3\cdot{{~x0}}^2\cdot{{~y0}}-{{b}}\cdot{{~x0}}\cdot{{~y0}}={{3*x0*x0*y0-b*x0*y0}}$.}
 \end{exfb}
 
@@ -252,6 +425,7 @@ Tính giá trị của đa thức $M={{a}}x^2y-{{b}}xy+3x^2y-{{a}}x^2y$ tại $x
 %@ a = ngaunhien(2, 9)
 Cho $P=x^2+{{a}}y$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Tại $x=1$, $y=0$ thì $P=1$}{\True Tại $x=-1$, $y=1$ thì $P={{1+a}}$}{Tại $x=-2$, $y=0$ thì $P=-4$}{Tại $x=0$, $y=-1$ thì $P={{a}}$}
+\goiy{Thay từng cặp số vào. Số âm đặt trong ngoặc trước khi bình phương.}
 \loigiai{$(-2)^2=4$ nên ý 3 sai. Tại $x=0$, $y=-1$ ta có $P={{a}}\cdot(-1)={{-a}}$.}
 \end{extf}
 
@@ -265,6 +439,7 @@ Cho $P=x^2+{{a}}y$. Mỗi khẳng định sau đúng hay sai?
 Vở giá $x$ nghìn đồng một quyển, bút giá $y$ nghìn đồng một chiếc. Lan mua ${{a}}$ quyển vở và ${{b}}$ chiếc bút; Minh mua ${{c}}$ quyển vở và ${{d}}$ chiếc bút. Hai bạn trả tất cả bao nhiêu nghìn đồng, biết $x={{x0}}$, $y={{y0}}$?
 \shortans{{{(a+c)*x0+(b+d)*y0}}}
 \saithuong{{{a*x0+b*y0}}}{Còn tiền của Minh nữa!}
+\goiy{Viết tổng số tiền, thu gọn, rồi thay $x$, $y$.}
 \loigiai{Tổng tiền là ${{a}}x+{{b}}y+{{c}}x+{{d}}y={{a+c}}x+{{b+d}}y$. Thay số ta được ${{a+c}}\cdot{{x0}}+{{b+d}}\cdot{{y0}}={{(a+c)*x0+(b+d)*y0}}$ (nghìn đồng).}
 \end{exfb}
 
@@ -272,6 +447,7 @@ Vở giá $x$ nghìn đồng một quyển, bút giá $y$ nghìn đồng một c
 %@ a = ngaunhien(2, 9)
 Giá trị của đa thức $x^3-{{a}}x$ tại $x=-2$ là
 \choice{\True ${{2*a-8}}$}{${{8+2*a}}$ \sai{Lũy thừa bậc lẻ của số âm mang dấu gì?}}{${{-8-2*a}}$ \sai{Tích của hai số âm mang dấu gì?}}{${{2*a-6}}$ \sai{Lập phương là nhân ba thừa số bằng nhau, không phải nhân với $3$.}}
+\goiy{Thay $x=-2$ trong ngoặc. $(-2)^3$ là tích ba thừa số $-2$.}
 \loigiai{$(-2)^3-{{a}}\cdot(-2)=-8+{{2*a}}={{2*a-8}}$.}
 \end{ex}
 \end{tram}
