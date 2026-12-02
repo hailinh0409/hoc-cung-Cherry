@@ -231,9 +231,9 @@ test('cot-doc: tham số, báo lỗi, chọn rồi Kiểm tra từng dòng', () 
   assert.match(cotDoc(q, {}, {}), /60 = /);
 });
 
-test('chat.js có đăng kí hai hình mới', async () => {
+test('bảng hình mẫu (client/hinh-mau-bang.js) có đăng kí hai hình mới', async () => {
   const { readFileSync } = await import('node:fs');
-  const src = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
+  const src = readFileSync(new URL('../client/hinh-mau-bang.js', import.meta.url), 'utf8');
   assert.match(src, /'tap-nghiem': \{ draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish/);
   assert.match(src, /'cot-doc': \{ draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish/);
 });

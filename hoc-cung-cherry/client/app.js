@@ -389,6 +389,8 @@ function subjects(){show('subj');const td=tramDo();
   if(typeof bindPushCard==='function')bindPushCard();
   if(!chaoDa){chaoDa=1;setTimeout(()=>sfx.hien&&sfx.hien(),250)}
   $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;startTram(td.t,td.i)});
+  // Màn chào có nút Học tiếp: tải ngầm luôn hình mẫu của trạm đó (học tới đâu tải tới đó, client/hinh-mau-bang.js)
+  if(td&&td.t.trams&&td.t.trams[td.i])taiHinhMau(hmCan(td.t.trams[td.i].chat)).catch(()=>{});
   $('#sAcc')&&($('#sAcc').onclick=()=>{sfx.tap();accounts()});$('#sRep')&&($('#sRep').onclick=()=>{sfx.tap();reportsPage()});$('#sHoi')&&($('#sHoi').onclick=()=>{sfx.tap();reportsPage(true)});$('#sBank')&&($('#sBank').onclick=()=>{sfx.tap();bank()})}
 function anh(){show('anh');$('#anhBody').innerHTML=`<div class="empty"><div style="width:130px;margin:0 auto">${owlSVG}</div><h2 style="margin-top:8px">Tiếng Anh</h2><p>Bản đồ môn Tiếng Anh đang được chuẩn bị. Cherry sẽ báo em khi mở nhé!</p></div>`}
 

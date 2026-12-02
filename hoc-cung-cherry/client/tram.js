@@ -115,7 +115,8 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
   // Tải trước (client/tai-truoc.js): màn giới thiệu chờ tải xong trạm này (mọi màn, câu lấy sao đã sinh số) mới cho Bắt đầu;
   // không có màn giới thiệu (chat kiểu cũ, đang học dở, "Làm lại lấy 3 sao") thì tải ngầm, không chặn. Trạm kế tải ngầm sau đó.
   const TN=nguonTram(t,i,qs.map(({raw,...q})=>q));
-  const chuanBi=btn=>choNut(btn,TN.chinh,btn?{}:{han:0}).then(()=>{if(TN.ke.length)taiNgam(TN.ke,1500,true)});
+  // Xong phần trạm này thì tải ngầm phần trạm kế: hình, ảnh (taiNgam) và hình mẫu có thao tác (client/hinh-mau-bang.js)
+  const chuanBi=btn=>choNut(btn,TN.chinh,btn?{}:{han:0}).then(()=>{if(TN.ke.length)taiNgam(TN.ke,1500,true);if(t.trams[i+1])taiHinhMau(hmCan(t.trams[i+1].chat)).catch(()=>{})});
   renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
     intro:manBuoc(t)?chatIntro(t.trams,i,L,mode):null, // màn giới thiệu bài (trạm 1) / trạm (trạm 2+), không có khi "Làm lại lấy 3 sao"
     chuanBi,

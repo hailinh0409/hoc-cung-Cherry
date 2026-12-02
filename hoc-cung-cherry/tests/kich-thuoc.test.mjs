@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
-const NGAN_SACH_KB = 330; // 01/12/2026: 298 KB; 02/12/2026: 328,6 → 298,8 KB (bỏ Soạn bằng Gemini, tách công cụ giáo viên ra public/gv.js)
+const NGAN_SACH_KB = 330; // 01/12/2026: 298 KB; 02/12/2026: 328,6 → 298,8 KB (bỏ Soạn bằng Gemini, tách công cụ giáo viên ra public/gv.js); → 263,2 KB (hình mẫu tải khi bài cần, public/hm/)
 const html = readFileSync(new URL('../public/app.html', import.meta.url));
 
 test('app.html nằm trong ngân sách dung lượng (gzip)', () => {
