@@ -298,3 +298,12 @@ test('k8-b1: nhịp tương tác, không trạm nào quá 2 câu chọn phương
     assert.ok(lam.some(x => x !== 'quiz'), t.name);
   }
 });
+
+test('hết bài thì về bản đồ, không nối thẳng sang bài kế (thầy chốt 02/12/2026)', () => {
+  for (const f of ['tram.js', 'app.js']) {
+    const src = readFileSync(new URL('../client/' + f, import.meta.url), 'utf8');
+    assert.ok(!src.includes('Bài tiếp theo'), `client/${f} còn nút "Bài tiếp theo"`);
+  }
+  const tram = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
+  assert.match(tram, /go=i\+1<n\?\(\)=>startTram\(t,i\+1\):\(\)=>journey\(\);/);
+});

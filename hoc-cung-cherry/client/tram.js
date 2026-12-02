@@ -137,8 +137,8 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       if(st)passLevel(t,i,true,st,100*nOk,sec,true,mb); // màn theo bước: âm mừng do màn tổng kết phát (to hơn khi 3 sao)
       else{passLevel(t,i,false,0,0,sec,true);if(!GV()){P.tq=P.tq||{};P.tq[key(t,i)]=vnDay();save();syncMine()}}
       const chest=tramChest(t);if(chest){if(!mb)sfx.win();confetti(160,.3)}
-      const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=i+1>=n&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null;
-      go=i+1<n?()=>startTram(t,i+1):nt?()=>{hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())}:()=>journey();
+      // Hết bài (trạm cuối) thì về bản đồ để em tự chọn bài tiếp theo, không nối thẳng sang bài kế (thầy chốt 02/12/2026)
+      go=i+1<n?()=>startTram(t,i+1):()=>journey();
       const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Cậu đã tự sửa được, \\ten!':'Trạm khó đấy, \\ten! Câu sai sẽ quay lại sau.';
       // 0 sao: nhắc lại ý chính của trạm ngay trong chat (chỉ xem), không bắt làm lại.
       // Màn theo bước chỉ nhắc thẻ chính (lưu ý xem ở nút Xem thẻ) để màn kết trạm không phải cuộn (01/12/2026)
@@ -146,7 +146,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // 0 sao: không hiện ba sao trống
           (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
-        label:i+1<n?`Trạm ${i+2} ›`:nt?'Bài tiếp theo ›':'Về bản đồ',
+        label:i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
         retry:st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
     retry:()=>{sfx.tap();startTram(t,i,'sao')},
     finish:()=>{sfx.tap();(go||journey)()}})}

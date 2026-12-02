@@ -1570,18 +1570,19 @@ function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000)
      <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
   const {t,i}=G,pass=G.hearts>0;const st=pass?(G.revived?1:G.miss===0?3:G.miss===1?2:1):0;
   const s=passLevel(t,i,pass,st,G.score,sec,!G.htot);
-  const rt=routeTopics(t.khoi),nj=rt.findIndex(x=>x.id===t.id)+1,nt=pass&&nj>0&&nj<rt.length&&topicOpen(rt,nj)?rt[nj]:null,L0=lessonOf(t);
+  // Hết bài thì về bản đồ để em tự chọn bài tiếp theo, không có nút nối thẳng sang bài kế (thầy chốt 02/12/2026)
+  const L0=lessonOf(t);
   const TR=hasTram(t),ntr=TR&&pass&&i+1<nMan(t)?i+1:-1,chest=TR&&pass?tramChest(t):0;
   overlay(`<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
    <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
    <div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
    ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${L0&&L0.num?'Bài '+L0.num:'bài'}!</b> Em qua hết ${nMan(t)} trạm: <b>+${chest} XP</b></p></div>`:''}
-   ${ntr>=0?`<button class="btn" id="r5">Trạm ${ntr+1} ›</button>`:nt?`<button class="btn" id="r1">Bài tiếp theo ›</button>`:''}
+   ${ntr>=0?`<button class="btn" id="r5">Trạm ${ntr+1} ›</button>`:''}
    ${!pass||st<3?`<button class="btn ${pass?'alt':''}" id="r2">${TR?'Làm lại trạm này':'Làm lại bài này'}</button>`:''}${!TR&&hasTheory(t)?`<button class="btn alt thbtn" id="r4">${bookSVG} Xem lại lý thuyết</button>`:''}<button class="btn alt" id="r3">Về bản đồ</button>`);
   if(chest){sfx.win();confetti(160,.3)}
   $('#r4')&&($('#r4').onclick=()=>openTheoryReview(t,'Về kết quả'));
   $('#r5')&&($('#r5').onclick=()=>{closeOvl();startTram(t,ntr)});
-  $('#r1')&&($('#r1').onclick=()=>{closeOvl();hasTram(nt)?startTram(nt,0):(curT=nt,startLevel())});$('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i)});$('#r3').onclick=()=>{closeOvl();journey()}}
+  $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i)});$('#r3').onclick=()=>{closeOvl();journey()}}
 $('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Kết quả lượt này sẽ không được lưu.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
   $('#q1').onclick=()=>{closeOvl();$('#sheet').classList.remove('on');clearInterval(TM);
     if(m==='rank'&&G.started){G.miss+=G.qs.length-G.k;G.k=G.qs.length;finish();return}
