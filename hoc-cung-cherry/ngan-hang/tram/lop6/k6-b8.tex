@@ -1,97 +1,215 @@
 % =====================================================================
-% Toán 6 · Bài 8 (KNTT): Quan hệ chia hết và tính chất. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tap-hop} (chon-so ở trạm 1, 2; xep ở trạm 3), \hinhmau{tia-so} (bội trên tia, trạm 2).
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b8) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 8 (KNTT): Quan hệ chia hết và tính chất. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng kiến thức chương 1 (phép chia hết, chia có dư ở k6-b5:2; tập hợp liệt kê ở k6-b1:2).
+% Chưa dùng dấu hiệu chia hết (Bài 9), số nguyên tố (Bài 10).
+% Mở bài: Cherry chia kẹo đều cho 3 bạn: 12 cái vừa hết, 14 cái thừa 2 (hình do-vat 3 hộp) → thẻ chia hết.
+% Khép vòng cuối trạm 3: gộp 12 cái và 14 cái, chia đều 3 bạn được không (12 ⋮ 3, 14 ⋮̸ 3 → thừa 2).
+% Nguyên mẫu: trạm 1 D (chia kẹo, chọn số chia 3 không dư → thẻ chia hết, lưu ý số 0);
+% trạm 2 D (chia 8 cái kẹo cho mấy bạn → thẻ ước, bội; bội của 4 trên tia số → cách tìm bội);
+% trạm 3 B (kéo tổng vào ô chia hết / còn dư, thấy quy luật ở số hạng → hai tính chất).
+% Trò Góc đố: trạm 1 noi-sai (đổi chỗ số bị chia, số chia); trạm 2 lat-the (ghép Ư(n) với các ước);
+% trạm 3 phan-loai (khám phá) + noi-sai (tổng ba số hạng có một số hạng không chia hết) + két sắt cuối bài nối 3 trạm.
+% Mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy. Kế thừa câu tốt của bản cũ (5 câu/trạm).
 % Mã bài: k6-b8 · phan: dai-so
 % =====================================================================
 \chude{Quan hệ chia hết và tính chất}
 
+\begin{lythuyet}
+\dinhnghia{Chia hết}{Cho hai số tự nhiên $a$ và $b$, $b\ne 0$. Nếu có số tự nhiên $k$ sao cho $a=b\cdot k$ thì ta nói $a$ chia hết cho $b$, kí hiệu $a\,\vdots\,b$. \\ Nếu $a$ không chia hết cho $b$, ta kí hiệu $a\,\not\vdots\,b$.}
+\luuy{Chia $a$ cho $b$ ($b\ne 0$). Số dư bằng $0$ thì $a\,\vdots\,b$; số dư khác $0$ thì $a\,\not\vdots\,b$. \\ $14:3$ dư $2$ nên $14\,\not\vdots\,3$.}
+\luuy{Số $0$ chia hết cho mọi số tự nhiên $b$ khác $0$, vì $0=b\cdot 0$. \\ Không có phép chia cho $0$.}
+\dinhnghia{Ước và bội}{Nếu $a\,\vdots\,b$ thì ta nói $a$ là bội của $b$, và $b$ là ước của $a$.}
+\quytac{Tìm ước}{Kí hiệu $\text{Ư}(a)$ là tập hợp các ước của $a$. \\ Để tìm các ước của $a$ ($a>1$), ta chia $a$ lần lượt cho các số tự nhiên từ $1$ đến $a$; $a$ chia hết cho số nào thì số đó là ước của $a$.}
+\quytac{Tìm bội}{Kí hiệu $\text{B}(b)$ là tập hợp các bội của $b$. \\ Để tìm các bội của $b$ ($b\ne 0$), ta nhân $b$ lần lượt với $0;\,1;\,2;\,3;\,\ldots$}
+\luuy{Số $0$ là bội của mọi số tự nhiên khác $0$.}
+\tinhchat{Chia hết của một tổng}{Nếu tất cả các số hạng của một tổng đều chia hết cho cùng một số thì tổng chia hết cho số đó. Tính chất cũng đúng với một hiệu ($a\ge b$). \\ $a\,\vdots\,m$ và $b\,\vdots\,m$ thì $(a+b)\,\vdots\,m$ và $(a-b)\,\vdots\,m$.}
+\tinhchat{Tổng không chia hết}{Nếu chỉ có một số hạng của tổng không chia hết cho một số đã cho, còn các số hạng khác đều chia hết cho số đó, thì tổng không chia hết cho số đã cho. \\ $a\,\not\vdots\,m$ và $b\,\vdots\,m$ thì $(a+b)\,\not\vdots\,m$.}
+\luuy{Có từ hai số hạng trở lên không chia hết cho $m$ thì chưa kết luận được, phải tính thử. \\ $2$ và $3$ đều không chia hết cho $5$, nhưng $2+3=5$ chia hết cho $5$.}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Nhận ra quan hệ chia hết}
-\muctieu{Viết $a\,\vdots\,b$, $a\,\not\vdots\,b$ đúng chỗ.}
+\muctieu{Biết khi nào một số chia hết cho một số khác, viết kí hiệu đúng.}
+\cannho{k6-b5:2}{Phép chia hết và chia có dư}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
-\cherry{Chào \ten! Túi kẹo nào chia đều cho $3$ bạn, không thừa?}
-\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=12,14,15,16,18,20,21,25; dung=12,15,18,21}}
-\lamhinh{Chọn số chia hết cho 3!}{Chuẩn! Chia 3 không dư.}{Chia thử cho 3 nhé!}
-\nhac{14}{$14:3$ còn dư!}
-\nhac{16}{$16:3$ còn dư!}
-\nhac{20}{$20:3$ còn dư!}
-\nhac{25}{$25:3$ còn dư!}
-\dinhnghia{Chia hết}{Số tự nhiên $a$ chia cho số tự nhiên $b\ne 0$, nếu dư $0$ thì $a\,\vdots\,b$; dư khác $0$ thì $a\,\not\vdots\,b$. \\ $15:3$ không dư nên $15\,\vdots\,3$. \\ $14:3$ dư $2$ nên $14\,\not\vdots\,3$. \\ Nói cách khác, $a\,\vdots\,b$ khi có số tự nhiên $k$ sao cho $a=b\cdot k$.}
-\luuy{Số $0$ chia hết cho mọi số tự nhiên khác $0$. \\ Chẳng hạn $0=5\cdot 0$ nên $0\,\vdots\,5$.}
-\tomtat{Số tự nhiên $a$ chia hết cho số tự nhiên $b$ khác $0$ nếu có số tự nhiên $k$ sao cho \[a=b\cdot k\] Kí hiệu $a\,\vdots\,b$. Ngược lại, kí hiệu $a\,\not\vdots\,b$.}
-\begin{thu}{$20$ … $6$?}
-\dung{$\not\vdots$}{$20:6$ dư $2$.}
-\sai{$\vdots$}{Chia thử xem $20:6$ có dư không?}
+% Nguyên mẫu D, lối (a)+(b): chia kẹo đều (12 vừa hết, 14 thừa 2), chạm số chia 3 không dư → gọi tên → thẻ.
+\cherry{Chào \ten! Tớ có $12$ cái kẹo, chia đều vào $3$ hộp cho $3$ bạn.}
+\hinhrieng{\hinhmau{do-vat}{hang=3 bạn: 3 hop ?}}
+\begin{thu}{Mỗi hộp mấy cái? Có thừa không?}
+\dung{$4$ cái, không thừa}{$3\cdot 4=12$, chia vừa hết.}
+\sai{$4$ cái, thừa $1$ cái}{$3$ hộp, mỗi hộp $4$ cái là $3\cdot 4=12$ cái, vừa đủ.}
+\sai{$3$ cái, thừa $3$ cái}{Thừa $3$ cái thì mỗi hộp còn bỏ thêm được $1$ cái nữa.}
 \end{thu}
-
-\begin{ex}
-\vuasuc
-%@ b = ngaunhien(3, 9)
-%@ k = ngaunhien(3, 12)
-%@ r = ngaunhien(1, b - 1)
-Khẳng định nào sau đây đúng?
-\choice{\True ${{b*k+r}}\,\not\vdots\,{{b}}$}{${{b*k+r}}\,\vdots\,{{b}}$ \sai{Chia thử ${{b*k+r}}$ cho ${{b}}$ xem có dư không?}}{${{b*k}}\,\not\vdots\,{{b}}$ \sai{Chia thử ${{b*k}}$ cho ${{b}}$ xem có dư không?}}
-\loigiai{${{b*k+r}}={{b}}\cdot{{k}}+{{r}}$, chia cho ${{b}}$ dư ${{r}}$ nên ${{b*k+r}}\,\not\vdots\,{{b}}$.}
-\end{ex}
+\cherry{Nếu tớ có $14$ cái kẹo thì sao?}
+\begin{thu}{$14$ cái kẹo chia đều cho $3$ bạn thì thế nào?}
+\dung{Mỗi bạn $4$ cái, thừa $2$ cái}{$14=3\cdot 4+2$. Còn thừa $2$ cái, không chia vừa hết.}
+\sai{Mỗi bạn $5$ cái, vừa hết}{$3\cdot 5=15$, nhiều hơn $14$ rồi.}
+\sai[k6-b5:2]{Mỗi bạn $4$ cái, vừa hết}{$3\cdot 4=12$, vẫn còn $14-12$ cái chưa chia.}
+\end{thu}
+\cherry{Số kẹo nào chia đều cho $3$ bạn mà không thừa?}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=12,14,15,16,18,20,21,25; dung=12,15,18,21}}
+\lamhinh{Chạm các số chia cho $3$ không dư!}{Chuẩn! $12$, $15$, $18$, $21$ chia cho $3$ không dư.}{Chia thử từng số cho $3$ nhé!}
+\nhac{14}{$14:3$ còn dư $2$!}
+\nhac{16}{$16:3$ còn dư $1$!}
+\nhac{20}{$20:3$ còn dư $2$!}
+\nhac{25}{$25:3$ còn dư $1$!}
+\cherry{$12=3\cdot 4$, chia cho $3$ không dư. Ta nói $12$ chia hết cho $3$.}
+\dinhnghia{Chia hết}{Cho hai số tự nhiên $a$ và $b$, $b\ne 0$. Nếu có số tự nhiên $k$ sao cho $a=b\cdot k$ thì ta nói $a$ chia hết cho $b$, kí hiệu $a\,\vdots\,b$. \\ Nếu $a$ không chia hết cho $b$, ta kí hiệu $a\,\not\vdots\,b$.}
+\cherry{Muốn xét nhanh thì chia thử, nhìn số dư.}
+\luuy{Chia $a$ cho $b$ ($b\ne 0$). Số dư bằng $0$ thì $a\,\vdots\,b$; số dư khác $0$ thì $a\,\not\vdots\,b$. \\ $14:3$ dư $2$ nên $14\,\not\vdots\,3$.}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{$20$ chia cho $6$ dư $2$. Viết thế nào?}
+\dung{$20\,\not\vdots\,6$}{Số dư $2$ khác $0$, nên $20$ không chia hết cho $6$.}
+\sai{$20\,\vdots\,6$}{Số dư là $2$, khác $0$. Kí hiệu $\vdots$ chỉ dùng khi dư $0$.}
+\sai{$6\,\not\vdots\,20$}{Số bị chia $20$ viết trước, số chia $6$ viết sau.}
+\end{thu}
+\cherry{Bốn bạn cùng nói về số $24$. Soi kĩ nhé!}
+% Trò Ai nói sai? (thay câu thử "Cách viết nào đúng với 24?"): bẫy chia không hết, bẫy đổi chỗ số bị chia và số chia.
+\hinhrieng{\hinhmau{noi-sai}{de=24; ban=An: $24$ chia hết cho $6$; ban=!Bình: $24$ chia hết cho $5$; ban=Chi: $24$ chia hết cho $8$; ban=!Dũng: $6$ chia hết cho $24$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $24=6\cdot 4=8\cdot 3$.}{Chia thử, xem số dư có bằng $0$ không.}
+\nhac{An}{$24=6\cdot 4$, chia vừa hết.}
+\nhac{Bình}{$24:5$ được $4$, còn dư $4$.}
+\nhac{Chi}{$24=8\cdot 3$, chia vừa hết.}
+\nhac{Dũng}{$6:24$ được thương $0$, còn dư $6$.}
+\cherry{Còn số $0$ thì sao?}
+\luuy{Số $0$ chia hết cho mọi số tự nhiên $b$ khác $0$, vì $0=b\cdot 0$. \\ Không có phép chia cho $0$.}
+\cherry{Thử ngay nhé!}
+\begin{thu}{Với $0$ và $5$, viết thế nào mới đúng?}
+\dung{$0\,\vdots\,5$}{$0=5\cdot 0$, nên $0$ chia hết cho $5$.}
+\sai{$5\,\vdots\,0$}{Không có phép chia cho $0$.}
+\sai{$0\,\not\vdots\,5$}{$0:5=0$, số dư bằng $0$.}
+\end{thu}
 
 \begin{ex}
 \vuasuc
 %@ b = ngaunhien(3, 9)
 %@ k = ngaunhien(3, 9)
 Cách viết nào đúng?
-\choice{\True ${{b*k}}\,\vdots\,{{b}}$}{${{b*k+1}}\,\vdots\,{{b}}$ \sai{Chia thử ${{b*k+1}}$ cho ${{b}}$ xem có dư không?}}{${{b}}\,\vdots\,{{b*k}}$ \sai{Số bị chia đứng trước dấu $\vdots$. ${{b}}:{{b*k}}$ có ra số tự nhiên không?}}{${{b*k}}\,\not\vdots\,{{b}}$ \sai{Chia thử ${{b*k}}$ cho ${{b}}$ xem có dư không?}}
+\choice{\True ${{b*k}}\,\vdots\,{{b}}$}{${{b*k+1}}\,\vdots\,{{b}}$ \sai{Chia thử ${{b*k+1}}$ cho ${{b}}$, số dư có bằng $0$ không?}}{${{b}}\,\vdots\,{{b*k}}$ \sai{Số bị chia viết trước dấu $\vdots$. ${{b}}$ chia cho ${{b*k}}$ có hết không?}}{${{b*k}}\,\not\vdots\,{{b}}$ \sai{Chia thử ${{b*k}}$ cho ${{b}}$, số dư có bằng $0$ không?}}
+\goiy{Chia thử số đứng trước cho số đứng sau, xem số dư.}
 \loigiai{${{b*k}}={{b}}\cdot{{k}}$ nên ${{b*k}}\,\vdots\,{{b}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(4, 12)
+%@ r = ngaunhien(1, b - 1)
+%@ dieukien: 2*r != b && r != k && b - r != k
+Có ${{b*k+r}}$ cái kẹo chia đều cho ${{b}}$ bạn. Bớt ra ít nhất mấy cái kẹo thì số kẹo còn lại chia hết cho ${{b}}$?
+\shortans{{{r}}}
+\saithuong{{{b-r}}}{Đó là số kẹo cần thêm vào. Đề hỏi số kẹo bớt ra.}
+\saithuong{{{k}}}{Đó là số kẹo mỗi bạn được. Đề hỏi số kẹo bớt ra.}
+\goiy{Chia ${{b*k+r}}$ cho ${{b}}$. Phần thừa ra là số dư.}
+\loigiai{${{b*k+r}}={{b}}\cdot{{k}}+{{r}}$. Bớt ra ${{r}}$ cái thì còn ${{b*k}}={{b}}\cdot{{k}}$, chia hết cho ${{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(6, 25)
+Tìm số tự nhiên $k$ sao cho ${{b*k}}={{b}}\cdot k$.
+\shortans{{{k}}}
+\saithuong{{{b*k-b}}}{$k$ là thừa số chưa biết. Lấy tích chia cho thừa số kia, không trừ.}
+\goiy{$k$ là thừa số chưa biết: lấy ${{b*k}}$ chia cho ${{b}}$.}
+\loigiai{$k={{b*k}}:{{b}}={{k}}$. Vì ${{b*k}}={{b}}\cdot{{k}}$ nên ${{b*k}}\,\vdots\,{{b}}$.}
+\end{exfb}
+
+\begin{ex}
+Khẳng định nào sau đây đúng?
+\choice{\True $0\,\vdots\,7$}{$7\,\vdots\,0$ \sai{Có phép chia cho $0$ không?}}{$7\,\vdots\,2$ \sai{$7:2$ có dư không?}}{$2\,\vdots\,7$ \sai{$2:7$ được thương $0$, dư $2$.}}
+\goiy{Số $0$ chia hết cho mọi số khác $0$. Không có phép chia cho $0$.}
+\loigiai{$0=7\cdot 0$ nên $0\,\vdots\,7$. Không có phép chia cho $0$; $7:2$ dư $1$; $2:7$ dư $2$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Kí hiệu $a\,\vdots\,b$ đọc là
+\choice{\True $a$ chia hết cho $b$}{$b$ chia hết cho $a$ \sai{Số nào đứng trước dấu $\vdots$?}}{$a$ chia cho $b$ có dư \sai{Ba chấm dọc nghĩa là chia hết hay có dư?}}{$a$ nhân với $b$ \sai{Dấu $\vdots$ nói về phép chia.}}
+\goiy{Số đứng trước là số bị chia.}
+\loigiai{$a\,\vdots\,b$ đọc là "$a$ chia hết cho $b$".}
 \end{ex}
 
 \begin{extf}
 %@ b = ngaunhien(3, 9)
 %@ k = ngaunhien(3, 9)
 %@ dieukien: b != k
-Mỗi ý sau đúng hay sai?
+Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True ${{b*k}}\,\vdots\,{{b}}$}{\True ${{b*k}}\,\vdots\,{{k}}$}{${{b*k+1}}\,\vdots\,{{b}}$}{${{b}}\,\vdots\,{{b*k}}$}
-\loigiai{${{b*k}}={{b}}\cdot{{k}}$ nên chia hết cho ${{b}}$ và cho ${{k}}$. ${{b*k+1}}$ chia cho ${{b}}$ dư $1$. Số ${{b}}$ nhỏ hơn ${{b*k}}$ nên không chia hết cho ${{b*k}}$.}
+\goiy{Viết ${{b*k}}$ thành tích của hai số.}
+\loigiai{${{b*k}}={{b}}\cdot{{k}}$ nên chia hết cho ${{b}}$ và cho ${{k}}$. ${{b*k+1}}$ chia cho ${{b}}$ dư $1$. ${{b}}$ chia cho ${{b*k}}$ được thương $0$, dư ${{b}}$.}
 \end{extf}
 
 \begin{ex}
-Khẳng định nào sau đây đúng?
-\choice{\True $0\,\vdots\,7$}{$7\,\vdots\,0$ \sai{Có chia được cho $0$ không?}}{$7\,\vdots\,2$ \sai{$7:2$ có dư không?}}{$2\,\vdots\,7$ \sai{$2:7$ có ra số tự nhiên không?}}
-\loigiai{$0=7\cdot 0$ nên $0\,\vdots\,7$. Không có phép chia cho $0$.}
+%@ d = chon(4, 5, 6)
+%@ m = ngaunhien(5, 9)
+%@ n = d * m
+%@ dieukien: n % (d + 1) != 0 && n % (d + 2) != 0 && n % (d - 1) != 0
+Lớp có ${{n}}$ học sinh chia thành các nhóm bằng nhau. Mỗi nhóm bao nhiêu bạn thì không thừa ai?
+\choice{\True ${{d}}$}{${{d-1}}$ \sai{${{n}}:{{d-1}}$ còn dư.}}{${{d+1}}$ \sai{${{n}}:{{d+1}}$ còn dư.}}{${{d+2}}$ \sai{${{n}}:{{d+2}}$ còn dư.}}
+\goiy{Chia ${{n}}$ cho từng số, chọn số chia hết.}
+\loigiai{${{n}}={{d}}\cdot{{m}}$ nên ${{n}}\,\vdots\,{{d}}$. Chia được ${{m}}$ nhóm, mỗi nhóm ${{d}}$ bạn.}
 \end{ex}
 
 \begin{ex}
-Kí hiệu $a\,\vdots\,b$ đọc là
-\choice{\True $a$ chia hết cho $b$}{$b$ chia hết cho $a$ \sai{Số nào đứng trước dấu $\vdots$?}}{$a$ chia cho $b$ có dư \sai{Ba chấm dọc nghĩa là chia hết hay có dư?}}{$a$ nhân với $b$ \sai{Dấu $\vdots$ nói về phép chia.}}
-\loigiai{$a\,\vdots\,b$ đọc là "$a$ chia hết cho $b$".}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 12)
+Vì sao ${{b*k}}\,\vdots\,{{b}}$?
+\choice{\True Vì ${{b*k}}={{b}}\cdot{{k}}$}{Vì ${{b*k}}$ lớn hơn ${{b}}$ \sai{Lớn hơn chưa chắc chia hết, như ${{b+1}}$ lớn hơn ${{b}}$ mà ${{b+1}}\,\not\vdots\,{{b}}$.}}{Vì ${{b*k}}={{b}}+{{b*k-b}}$ \sai{Đây là tổng. Chia hết cần viết được thành tích ${{b}}\cdot k$.}}
+\goiy{Nhớ thẻ, $a\,\vdots\,b$ khi có số tự nhiên $k$ để $a=b\cdot k$.}
+\loigiai{Có số tự nhiên ${{k}}$ để ${{b*k}}={{b}}\cdot{{k}}$, nên ${{b*k}}\,\vdots\,{{b}}$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm ước và bội}
 \muctieu{Liệt kê ước của một số, tìm bội nhỏ hơn một số cho trước.}
+\cannho{k6-b1:2}{Viết tập hợp bằng cách liệt kê}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
-\dinhnghia{Ước và bội}{Nếu $a\,\vdots\,b$ thì $a$ là bội của $b$, $b$ là ước của $a$. \\ $12\,\vdots\,3$ nên $12$ là bội của $3$, \\ $3$ là ước của $12$.}
-\luuy{$\text{Ư}(a)$ là tập hợp các ước của $a$. \\ Tìm các ước của $a$ ($a>1$): chia $a$ lần lượt cho $1;\,2;\,\ldots;\,a$; $a$ chia hết cho số nào thì số đó là ước của $a$.}
+% Nguyên mẫu D, lối (b): chia 8 cái kẹo cho mấy bạn thì vừa hết → gọi tên ước, bội → thẻ; cách tìm ước;
+% lật thẻ Ư(n); chạm bội của 4 trên tia số → cách tìm bội (nhân với 0, 1, 2, …); lưu ý số 0.
+\cherry{Tớ có $8$ cái kẹo. Chia đều cho mấy bạn thì vừa hết?}
 \hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=1,2,3,4,5,6,7,8; dung=1,2,4,8}}
-\lamhinh{Chọn các ước của 8!}{Chuẩn! Ư(8) có 4 số.}{Chia 8 cho từng số xem!}
-\nhac{3}{$8:3$ còn dư!}
-\nhac{5}{$8:5$ còn dư!}
-\nhac{6}{$8:6$ còn dư!}
-\nhac{7}{$8:7$ còn dư!}
-\luuy{$\text{B}(b)$ là tập hợp các bội của $b$. \\ Tìm các bội của $b$ ($b\ne 0$): nhân $b$ lần lượt với $0;\,1;\,2;\,3;\,\ldots$}
+\lamhinh{Chạm mọi số bạn chia vừa hết!}{Chuẩn! $8$ chia hết cho $1$, $2$, $4$, $8$.}{Chia $8$ cho từng số, xem có dư không.}
+\nhac{3}{$8:3$ còn dư $2$!}
+\nhac{5}{$8:5$ còn dư $3$!}
+\nhac{6}{$8:6$ còn dư $2$!}
+\nhac{7}{$8:7$ còn dư $1$!}
+\cherry{$1$, $2$, $4$, $8$ gọi là ước của $8$. Còn $8$ là bội của chúng.}
+\dinhnghia{Ước và bội}{Nếu $a\,\vdots\,b$ thì ta nói $a$ là bội của $b$, và $b$ là ước của $a$.}
+\cherry{Đọc kĩ ai là ước, ai là bội nhé!}
+\begin{thu}{$15\,\vdots\,5$. Câu nào đúng?}
+\dung{$5$ là ước của $15$}{$15\,\vdots\,5$ nên $5$ là ước của $15$, $15$ là bội của $5$.}
+\sai{$15$ là ước của $5$}{Số bị chia $15$ là bội, số chia $5$ là ước.}
+\sai{$5$ là bội của $15$}{Ngược rồi! $15$ là bội của $5$.}
+\end{thu}
+\cherry{Tìm ước như cậu vừa làm với $8$ cái kẹo.}
+\quytac{Tìm ước}{Kí hiệu $\text{Ư}(a)$ là tập hợp các ước của $a$. \\ Để tìm các ước của $a$ ($a>1$), ta chia $a$ lần lượt cho các số tự nhiên từ $1$ đến $a$; $a$ chia hết cho số nào thì số đó là ước của $a$.}
+\cherry{Lật thẻ, ghép mỗi tập với các ước của nó!}
+% Trò Lật thẻ (thay câu thử "Ư(6) là tập nào?"): Ư(6) và Ư(8) cùng có 1, 2 (dễ lật nhầm).
+\hinhrieng{\hinhmau{lat-the}{cap=Ư(6)|1, 2, 3, 6; cap=Ư(9)|1, 3, 9; cap=Ư(8)|1, 2, 4, 8}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Số $1$ và chính số ấy luôn là ước.}{Chia số ấy cho $1$, $2$, $3$, … xem số nào chia hết.}
+\nhac{Ư(6)}{$6$ chia hết cho $1$, $2$, $3$, $6$.}
+\nhac{Ư(9)}{$9$ chia hết cho $1$, $3$, $9$.}
+\nhac{Ư(8)}{$8$ chia hết cho $1$, $2$, $4$, $8$.}
+\nhac{1, 2, 3, 6}{Số nào chia hết cho cả $3$ và $6$?}
+\nhac{1, 3, 9}{Số nào chia hết cho $9$?}
+\nhac{1, 2, 4, 8}{Số nào chia hết cho $4$ và $8$?}
+\cherry{Giờ đến bội. Bội của $4$ là các số chia hết cho $4$.}
 \hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=0,4,8,12}}
-\lamhinh{Chạm các bội của 4!}{Chuẩn! Có cả số 0.}{Lấy 4 nhân 0, 1, 2, … nhé!}
-\nhac{2}{$2:4$ không ra số tự nhiên!}
-\nhac{6}{$6:4$ còn dư!}
-\nhac{10}{$10:4$ còn dư!}
-\luuy{$0$ là bội của mọi số tự nhiên khác $0$. \\ $1$ là ước của mọi số tự nhiên.}
-\tomtat{Tìm các ước của $a$ ($a>1$): chia $a$ lần lượt cho $1;\,2;\,\ldots;\,a$; $a$ chia hết cho số nào thì số đó là ước của $a$. Tìm các bội của $b$ (khác $0$): nhân $b$ lần lượt với $0;\,1;\,2;\,3;\,\ldots$ Kí hiệu $\text{Ư}(a)$ là tập hợp các ước của $a$, $\text{B}(b)$ là tập hợp các bội của $b$.}
-\begin{thu}{$\text{Ư}(6)$ là tập nào?}
-\dung{$\{1;\,2;\,3;\,6\}$}{Chia $6$ cho từng số từ $1$ đến $6$.}
-\sai{$\{2;\,3\}$}{Còn $1$ và chính số $6$ nữa!}
-\sai{$\{0;\,6;\,12\}$}{Đó là các bội của $6$!}
+\lamhinh{Chạm các bội của $4$ trên tia!}{Chuẩn! $0=4\cdot 0$, $4=4\cdot 1$, $8=4\cdot 2$, $12=4\cdot 3$.}{Số nào chia cho $4$ không dư? Nhớ cả số $0$.}
+\nhac{2}{$2:4$ được thương $0$, dư $2$!}
+\nhac{6}{$6:4$ còn dư $2$!}
+\nhac{10}{$10:4$ còn dư $2$!}
+\cherry{Nhanh hơn: nhân $4$ với $0$, $1$, $2$, $3$, … là ra.}
+\quytac{Tìm bội}{Kí hiệu $\text{B}(b)$ là tập hợp các bội của $b$. \\ Để tìm các bội của $b$ ($b\ne 0$), ta nhân $b$ lần lượt với $0;\,1;\,2;\,3;\,\ldots$}
+\cherry{Đừng quên số $0$ nhé!}
+\luuy{Số $0$ là bội của mọi số tự nhiên khác $0$.}
+\cherry{Thử ngay, \ten!}
+\begin{thu}{Tập hợp các bội của $3$ nhỏ hơn $10$ là?}
+\dung{$\{0;\,3;\,6;\,9\}$}{Nhân $3$ với $0$, $1$, $2$, $3$ được $0$, $3$, $6$, $9$; $3\cdot 4=12$ thì vượt $10$.}
+\sai{$\{3;\,6;\,9\}$}{Còn thiếu $0=3\cdot 0$.}
+\sai{$\{1;\,3\}$}{Đó là các ước của $3$. Bội thì nhân $3$ với $0$, $1$, $2$, …}
+\sai{$\{0;\,3;\,6;\,9;\,12\}$}{$12$ không nhỏ hơn $10$.}
 \end{thu}
 
 \begin{ex}
@@ -100,7 +218,8 @@ Kí hiệu $a\,\vdots\,b$ đọc là
 %@ k = ngaunhien(3, 12)
 Số nào sau đây là bội của ${{a}}$?
 \choice{${{a*k+1}}$ \sai{Chia ${{a*k+1}}$ cho ${{a}}$ xem có dư không?}}{${{a*k+2}}$ \sai{Chia ${{a*k+2}}$ cho ${{a}}$ xem có dư không?}}{\True ${{a*k}}$}{${{a*k-1}}$ \sai{Chia ${{a*k-1}}$ cho ${{a}}$ xem có dư không?}}
-\loigiai{${{a*k}}={{a}}\cdot{{k}}$ nên ${{a*k}}\,\vdots\,{{a}}$.}
+\goiy{Bội của ${{a}}$ là số chia hết cho ${{a}}$.}
+\loigiai{${{a*k}}={{a}}\cdot{{k}}$ nên ${{a*k}}\,\vdots\,{{a}}$, tức ${{a*k}}$ là bội của ${{a}}$.}
 \end{ex}
 
 \begin{ex}
@@ -108,7 +227,8 @@ Số nào sau đây là bội của ${{a}}$?
 %@ p = chon(2, 3, 5)
 %@ q = chon(7, 11, 13)
 Tập hợp các ước của ${{p*q}}$ là
-\choice{\True $\{1;\,{{p}};\,{{q}};\,{{p*q}}\}$}{$\{0;\,1;\,{{p}};\,{{q}};\,{{p*q}}\}$ \sai{Có chia được cho $0$ không?}}{$\{{{p}};\,{{q}}\}$ \sai{Còn hai ước luôn có của mọi số nữa.}}{$\{1;\,{{p}};\,{{q}}\}$ \sai{${{p*q}}$ có chia hết cho chính nó không?}}
+\choice{\True $\{1;\,{{p}};\,{{q}};\,{{p*q}}\}$}{$\{0;\,1;\,{{p}};\,{{q}};\,{{p*q}}\}$ \sai{Có phép chia cho $0$ không?}}{$\{{{p}};\,{{q}}\}$ \sai{Còn số $1$ và chính số ${{p*q}}$ nữa.}}{$\{1;\,{{p}};\,{{q}}\}$ \sai{${{p*q}}$ có chia hết cho chính nó không?}}
+\goiy{Chia ${{p*q}}$ lần lượt cho $1$, $2$, …, ${{p*q}}$.}
 \loigiai{Chia ${{p*q}}$ lần lượt cho $1;\,2;\,\ldots;\,{{p*q}}$, chỉ chia hết cho $1;\,{{p}};\,{{q}};\,{{p*q}}$.}
 \end{ex}
 
@@ -121,12 +241,14 @@ Tập hợp các ước của ${{p*q}}$ là
 Có bao nhiêu bội của ${{a}}$ nhỏ hơn ${{n}}$?
 \shortans{{{k+1}}}
 \saithuong{{{k}}}{Có tính số $0$ không?}
-\loigiai{Các bội là $0;\,{{a}};\,\ldots;\,{{a*k}}$, gồm ${{k+1}}$ số (kể cả số $0$).}
+\goiy{Nhân ${{a}}$ lần lượt với $0$, $1$, $2$, … cho tới khi sắp vượt ${{n}}$.}
+\loigiai{Các bội của ${{a}}$ nhỏ hơn ${{n}}$ là $0;\,{{a}};\,\ldots;\,{{a*k}}$, gồm ${{k+1}}$ số (kể cả số $0$).}
 \end{exfb}
 
 \begin{ex}
 Tập hợp các bội của $4$ nhỏ hơn $20$ là
 \choice{$\{4;\,8;\,12;\,16\}$ \sai{Có quên số $0$ không?}}{$\{0;\,4;\,8;\,12;\,16;\,20\}$ \sai{$20$ có nhỏ hơn $20$ không?}}{\True $\{0;\,4;\,8;\,12;\,16\}$}{$\{1;\,2;\,4\}$ \sai{Đó là các ước của $4$. Bội thì tìm thế nào?}}
+\goiy{Nhân $4$ lần lượt với $0$, $1$, $2$, …}
 \loigiai{Nhân $4$ với $0;\,1;\,2;\,3;\,4$ được $0;\,4;\,8;\,12;\,16$. $20$ không nhỏ hơn $20$.}
 \end{ex}
 
@@ -135,41 +257,98 @@ Số $12$ có bao nhiêu ước?
 \shortans{6}
 \saithuong{4}{Có quên số $1$ hoặc chính số $12$ không?}
 \saithuong{5}{Thử chia $12$ lần lượt cho $1$ đến $12$ nhé.}
-\loigiai{$\text{Ư}(12)=\{1;\,2;\,3;\,4;\,6;\,12\}$.}
+\goiy{Chia $12$ lần lượt cho $1$, $2$, …, $12$, đếm số lần chia hết.}
+\loigiai{$\text{Ư}(12)=\{1;\,2;\,3;\,4;\,6;\,12\}$, có $6$ ước.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ m = ngaunhien(5, 12)
+Viết các bội của ${{a}}$ từ nhỏ đến lớn thành dãy $0;\,{{a}};\,{{2*a}};\,\ldots$ Số thứ ${{m}}$ của dãy là bao nhiêu?
+\shortans{{{a*(m-1)}}}
+\saithuong{{{a*m}}}{Dãy bắt đầu từ số $0$. Đếm lại nhé.}
+\goiy{Số thứ nhất là ${{a}}\cdot 0$, số thứ hai là ${{a}}\cdot 1$, …}
+\loigiai{Số thứ ${{m}}$ là ${{a}}\cdot{{m-1}}={{a*(m-1)}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 9)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True ${{a}}$ là ước của ${{a*k}}$}{${{a*k}}$ là ước của ${{a}}$}{\True $0$ là bội của ${{a}}$}{${{a*k+1}}$ là bội của ${{a}}$}
+\goiy{$a\,\vdots\,b$ thì $a$ là bội, $b$ là ước.}
+\loigiai{${{a*k}}={{a}}\cdot{{k}}$ nên ${{a}}$ là ước của ${{a*k}}$, còn ${{a*k}}$ không là ước của ${{a}}$. $0={{a}}\cdot 0$ nên $0$ là bội của ${{a}}$. ${{a*k+1}}$ chia cho ${{a}}$ dư $1$ nên không là bội của ${{a}}$.}
+\end{extf}
+
+\begin{ex}
+Xe buýt cứ $15$ phút có một chuyến, chuyến đầu lúc $6$ giờ đúng. Lúc nào sau đây có một chuyến xe?
+\choice{\True $6$ giờ $45$ phút}{$6$ giờ $40$ phút \sai{Số phút phải là bội của $15$. $40$ có chia hết cho $15$ không?}}{$6$ giờ $50$ phút \sai{Số phút phải là bội của $15$. $50$ có chia hết cho $15$ không?}}{$6$ giờ $25$ phút \sai{Số phút phải là bội của $15$. $25$ có chia hết cho $15$ không?}}
+\goiy{Các chuyến cách $6$ giờ một số phút là bội của $15$.}
+\loigiai{Các chuyến lúc $6$ giờ và $15$, $30$, $45$ phút sau. $45=15\cdot 3$ nên có chuyến lúc $6$ giờ $45$ phút.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Xét tổng có chia hết không}
-\muctieu{Dùng tính chất chia hết của một tổng, một hiệu.}
+\muctieu{Không tính tổng, xét tổng (hiệu) có chia hết cho một số không.}
+\cannho{k6-b5:2}{Phép chia hết và chia có dư}
 \yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
-\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=xep; the=15+20,40+35,25+13,10+7,30+45,50+12; dung=15+20,40+35,30+45}}
-\lamhinh{Tổng nào chia hết cho 5? Thả vào A!}{Chuẩn! Hai số hạng đều chia hết cho 5.}{Xem từng số hạng nhé!}
-\nhac{25+13}{$13$ có chia hết cho $5$ không?}
-\nhac{10+7}{$7$ có chia hết cho $5$ không?}
-\nhac{50+12}{$12$ có chia hết cho $5$ không?}
-\tinhchat{Chia hết của tổng}{Với $a$, $b$, $m$ là số tự nhiên, $m\ne 0$, ta có \[a\,\vdots\,m,\ b\,\vdots\,m\ \Rightarrow\ (a+b)\,\vdots\,m\] \[a\,\not\vdots\,m,\ b\,\vdots\,m\ \Rightarrow\ (a+b)\,\not\vdots\,m\]}
-\luuy{Tính chất cũng đúng với hiệu ($a\ge b$). \\ Nếu cả hai số hạng không chia hết cho $m$ thì chưa kết luận được! $2$, $3$ không chia hết cho $5$ nhưng $2+3$ chia hết cho $5$.}
-\tomtat{Với $m\ne 0$, nếu mọi số hạng đều chia hết cho $m$ thì tổng chia hết cho $m$. Nếu chỉ một số hạng không chia hết cho $m$, các số hạng còn lại chia hết cho $m$, thì tổng không chia hết cho $m$. Tính chất đúng với hiệu ($a\ge b$) và tổng nhiều số hạng.}
-\begin{thu}{$35+12$ … $7$?}
-\dung{$\not\vdots$}{$35\,\vdots\,7$ nhưng $12\,\not\vdots\,7$.}
-\sai{$\vdots$}{$12$ có chia hết cho $7$ không?}
+% Nguyên mẫu B, lối (a): kéo tổng vào ô "chia hết cho 5 / chia 5 còn dư" (tự tính), thấy quy luật ở số hạng → hai tính chất;
+% Ai nói sai về tổng ba số hạng; lưu ý hai số hạng cùng không chia hết; khép vòng túi kẹo 12 + 14; két sắt nối 3 trạm.
+\cherry{Tính tổng rồi chia cho $5$. Xem có quy luật gì không nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Chia hết cho $5$: 15+20, 40+35, 30+45; o=Chia $5$ còn dư: 25+13, 10+7, 50+12}}
+\lamhinh{Kéo mỗi tổng vào đúng ô!}{Chuẩn! Ô trên, cả hai số hạng đều chia hết cho $5$.}{Tính tổng rồi chia cho $5$.}
+\nhac{15+20}{$15+20=35=5\cdot 7$.}
+\nhac{40+35}{$40+35=75=5\cdot 15$.}
+\nhac{30+45}{$30+45=75=5\cdot 15$.}
+\nhac{25+13}{$25+13=38$, chia $5$ dư $3$.}
+\nhac{10+7}{$10+7=17$, chia $5$ dư $2$.}
+\nhac{50+12}{$50+12=62$, chia $5$ dư $2$.}
+\cherry{Mọi số hạng chia hết cho $5$ thì tổng cũng chia hết cho $5$!}
+\tinhchat{Chia hết của một tổng}{Nếu tất cả các số hạng của một tổng đều chia hết cho cùng một số thì tổng chia hết cho số đó. Tính chất cũng đúng với một hiệu ($a\ge b$). \\ $a\,\vdots\,m$ và $b\,\vdots\,m$ thì $(a+b)\,\vdots\,m$ và $(a-b)\,\vdots\,m$.}
+\cherry{Không cần tính tổng đâu, \ten!}
+\begin{thu}{Không tính, tổng nào chia hết cho $7$?}
+\dung{$14+35$}{$14\,\vdots\,7$ và $35\,\vdots\,7$, nên $(14+35)\,\vdots\,7$.}
+\sai{$14+30$}{$30$ có chia hết cho $7$ không?}
+\sai{$21+15$}{$15$ có chia hết cho $7$ không?}
 \end{thu}
-\cherry{Nhớ túi kẹo chia $3$ bạn không?}
-\begin{thu}{Gộp túi $15$ viên với túi $14$ viên, chia đều cho $3$ bạn được không?}
-\dung{Không}{$15\,\vdots\,3$ nhưng $14\,\not\vdots\,3$, nên $(15+14)\,\not\vdots\,3$.}
-\sai{Được}{$14$ có chia hết cho $3$ không?}
+\cherry{Có phép trừ cũng vậy. Thử nhé!}
+\begin{thu}{Không tính, hiệu nào chia hết cho $6$?}
+\dung{$60-18$}{$60\,\vdots\,6$ và $18\,\vdots\,6$, nên $(60-18)\,\vdots\,6$.}
+\sai{$60-15$}{$15$ có chia hết cho $6$ không?}
+\sai{$50-18$}{$50$ có chia hết cho $6$ không?}
 \end{thu}
-
-\begin{ex}
-\vuasuc
-%@ m = ngaunhien(3, 9)
-%@ x = ngaunhien(3, 15)
-%@ y = ngaunhien(3, 15)
-Không tính tổng, khẳng định nào sau đây đúng?
-\choice{\True $({{m*x}}+{{m*y+1}})\,\not\vdots\,{{m}}$}{$({{m*x}}+{{m*y+1}})\,\vdots\,{{m}}$ \sai{${{m*y+1}}$ có chia hết cho ${{m}}$ không?}}{$({{m*x}}+{{m*y}})\,\not\vdots\,{{m}}$ \sai{${{m*x}}$ và ${{m*y}}$ có cùng chia hết cho ${{m}}$ không?}}
-\loigiai{${{m*x}}\,\vdots\,{{m}}$ nhưng ${{m*y+1}}\,\not\vdots\,{{m}}$ nên tổng không chia hết cho ${{m}}$.}
-\end{ex}
+\cherry{Nhìn lại ô dưới: một số hạng chia hết cho $5$, số kia thì không.}
+\tinhchat{Tổng không chia hết}{Nếu chỉ có một số hạng của tổng không chia hết cho một số đã cho, còn các số hạng khác đều chia hết cho số đó, thì tổng không chia hết cho số đã cho. \\ $a\,\not\vdots\,m$ và $b\,\vdots\,m$ thì $(a+b)\,\not\vdots\,m$.}
+\cherry{Bốn bạn bàn về một tổng ba số hạng. Ai nói sai?}
+% Trò Ai nói sai? (thay câu thử "35 + 14 + 12 có chia hết cho 7 không?"): tổng ba số hạng, chỉ một số hạng không chia hết.
+\hinhrieng{\hinhmau{noi-sai}{de=35+14+12; ban=An: $35$ chia hết cho $7$; ban=Bình: $12$ không chia hết cho $7$; ban=!Chi: Tổng chia hết cho $7$; ban=Dũng: Tổng chia $7$ còn dư}}
+\lamhinh{Xét chia hết cho $7$. Bạn nào nói sai?}{Chuẩn! Chỉ $12$ không chia hết cho $7$, nên tổng không chia hết cho $7$.}{Xem từng số hạng có chia hết cho $7$ không.}
+\nhac{An}{$35=7\cdot 5$.}
+\nhac{Bình}{$12:7$ còn dư $5$.}
+\nhac{Chi}{$35$, $14$ chia hết cho $7$, chỉ $12$ thì không. Tổng thế nào?}
+\nhac{Dũng}{Tổng không chia hết cho $7$ thì chia $7$ còn dư.}
+\cherry{Cả hai số hạng đều không chia hết thì sao?}
+\luuy{Có từ hai số hạng trở lên không chia hết cho $m$ thì chưa kết luận được, phải tính thử. \\ $2$ và $3$ đều không chia hết cho $5$, nhưng $2+3=5$ chia hết cho $5$.}
+\cherry{$12$ và $9$ đều không chia hết cho $7$.}
+\begin{thu}{Tổng $12+9$ có chia hết cho $7$ không?}
+\dung{Có ($12+9=21$)}{Hai số hạng đều không chia hết, nên tính thử, $21=7\cdot 3$.}
+\sai{Không (hai số hạng đều không chia hết)}{Tính chất chỉ dùng khi đúng một số hạng không chia hết. Tính thử tổng xem!}
+\sai{Không biết được}{Tính thử tổng rồi chia cho $7$.}
+\end{thu}
+\cherry{Quay lại $12$ cái kẹo của tớ! Mẹ cho thêm $14$ cái.}
+\begin{thu}{Gộp lại, chia đều cho $3$ bạn được không?}
+\dung{Không, thừa $2$ cái}{$12\,\vdots\,3$ nhưng $14\,\not\vdots\,3$, nên $(12+14)\,\not\vdots\,3$. Phần thừa là số dư của $14$ chia $3$, là $2$ cái.}
+\sai{Được, vì $12\,\vdots\,3$}{Còn $14$ cái thì sao? $14$ có chia hết cho $3$ không?}
+\sai{Được, mỗi bạn $8$ cái}{$3\cdot 8=24$, chưa đủ $12+14=26$ cái.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): chia hết qua số dư (trạm 1), đếm ước (trạm 2), tính chất chia hết của tổng (trạm 3).
+\hinhrieng{\hinhmau{ket-sat}{cau=$23-a$ chia hết cho $5$, $a$ nhỏ nhất?|3|2, 4; cau=Số ước của $6\cdot a$ là $b$, tìm $b$|6|4, 5; cau=$x+b$ chia hết cho $3$, $x$ là?|9|7, 10}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$23$ chia cho $5$ dư mấy?}
+\nhac{2}{Chia $18$ lần lượt cho $1$, $2$, …, $18$.}
+\nhac{3}{$b$ chia hết cho $3$ rồi. Còn $x$ thì sao?}
 
 \begin{ex}
 \vuasuc
@@ -178,13 +357,25 @@ Không tính tổng, khẳng định nào sau đây đúng?
 %@ y = ngaunhien(3, 15)
 Không tính tổng, tổng nào chia hết cho ${{m}}$?
 \choice{\True ${{m*x}}+{{m*y}}$}{${{m*x}}+{{m*y+1}}$ \sai{${{m*y+1}}$ có chia hết cho ${{m}}$ không?}}{${{m*x+1}}+{{m*y}}$ \sai{${{m*x+1}}$ có chia hết cho ${{m}}$ không?}}{${{m*x+2}}+{{m*y}}$ \sai{${{m*x+2}}$ có chia hết cho ${{m}}$ không?}}
+\goiy{Xem từng số hạng có chia hết cho ${{m}}$ không.}
 \loigiai{${{m*x}}\,\vdots\,{{m}}$ và ${{m*y}}\,\vdots\,{{m}}$ nên tổng chia hết cho ${{m}}$.}
+\end{ex}
+
+\begin{ex}
+%@ m = ngaunhien(3, 9)
+%@ x = ngaunhien(10, 20)
+%@ y = ngaunhien(2, 9)
+Không tính, điều nào đúng về hiệu ${{m*x}}-{{m*y}}$?
+\choice{\True Hiệu chia hết cho ${{m}}$}{Hiệu không chia hết cho ${{m}}$ \sai{${{m*x}}$ và ${{m*y}}$ đều chia hết cho ${{m}}$. Tính chất đúng cả với hiệu.}}{Phải tính ra mới biết \sai{Tính chất chia hết của tổng cũng đúng với hiệu. Xem từng số.}}
+\goiy{Xem số bị trừ và số trừ có chia hết cho ${{m}}$ không.}
+\loigiai{${{m*x}}={{m}}\cdot{{x}}$ và ${{m*y}}={{m}}\cdot{{y}}$ đều chia hết cho ${{m}}$, nên $({{m*x}}-{{m*y}})\,\vdots\,{{m}}$.}
 \end{ex}
 
 \begin{extf}
 Không tính, mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $(12+18)\,\vdots\,6$}{$(15+7)\,\vdots\,3$}{\True $(35-14)\,\vdots\,7$}{Nếu $a\,\vdots\,3$ và $b\,\not\vdots\,3$ thì $(a+b)\,\vdots\,3$}
-\loigiai{$15\,\vdots\,3$ nhưng $7\,\not\vdots\,3$ nên $(15+7)\,\not\vdots\,3$. Tương tự, khẳng định cuối sai.}
+\goiy{Xét từng số hạng có chia hết cho số đã cho không.}
+\loigiai{$12$, $18$ đều chia hết cho $6$; $35$, $14$ đều chia hết cho $7$. $15\,\vdots\,3$ nhưng $7\,\not\vdots\,3$ nên $(15+7)\,\not\vdots\,3$. Tương tự, khẳng định cuối sai.}
 \end{extf}
 
 \begin{exfb}
@@ -194,12 +385,46 @@ Không tính, mỗi khẳng định sau đúng hay sai?
 Không tính giá trị, tìm số dư khi chia ${{a}}\cdot{{m}}+{{b}}$ cho ${{a}}$.
 \shortans{{{b}}}
 \saithuong{0}{${{a}}\cdot{{m}}$ chia hết cho ${{a}}$, còn số hạng ${{b}}$ thì sao?}
+\goiy{${{a}}\cdot{{m}}$ chia hết cho ${{a}}$. Phần thừa ra là ${{b}}$.}
 \loigiai{${{a}}\cdot{{m}}\,\vdots\,{{a}}$ và ${{b}}<{{a}}$ nên số dư là ${{b}}$.}
 \end{exfb}
 
 \begin{ex}
 Tìm $x\in\{12;\,15;\,20;\,27\}$ để $A=18+36+x$ chia hết cho $9$.
 \choice{$x=12$ \sai{$18$, $36$ đã chia hết cho $9$. Còn $12$ thì sao?}}{$x=15$ \sai{$18$, $36$ đã chia hết cho $9$. Còn $15$ thì sao?}}{$x=20$ \sai{$18$, $36$ đã chia hết cho $9$. Còn $20$ thì sao?}}{\True $x=27$}
+\goiy{$18$ và $36$ đều chia hết cho $9$. Cần thêm điều gì ở $x$?}
 \loigiai{$18\,\vdots\,9$, $36\,\vdots\,9$ nên $A\,\vdots\,9$ khi $x\,\vdots\,9$. Chỉ có $27\,\vdots\,9$.}
+\end{ex}
+
+\begin{exfb}
+%@ m = ngaunhien(3, 9)
+%@ x = ngaunhien(3, 12)
+%@ y = ngaunhien(3, 12)
+%@ r = ngaunhien(1, m - 1)
+%@ dieukien: x + y != r
+Hộp có ${{m*x}}$ viên bi xanh và ${{m*y+r}}$ viên bi đỏ. Chia đều tất cả số bi cho ${{m}}$ bạn, mỗi bạn được nhiều nhất có thể. Còn thừa mấy viên bi?
+\shortans{{{r}}}
+\saithuong{0}{Số bi đỏ có chia hết cho ${{m}}$ không?}
+\saithuong{{{x+y}}}{Đó là số bi mỗi bạn được. Đề hỏi số bi thừa.}
+\goiy{Bi xanh chia hết cho ${{m}}$. Xem bi đỏ chia cho ${{m}}$ dư mấy.}
+\loigiai{${{m*x}}={{m}}\cdot{{x}}$ và ${{m*y+r}}={{m}}\cdot{{y}}+{{r}}$. Tổng bằng ${{m}}\cdot{{x+y}}+{{r}}$, nên mỗi bạn được ${{x+y}}$ viên, còn thừa ${{r}}$ viên.}
+\end{exfb}
+
+\begin{ex}
+Bạn Minh nói: "$17$ và $13$ đều không chia hết cho $5$, nên $17+13$ không chia hết cho $5$." Ý nào đúng?
+\choice{\True Minh sai, vì $17+13=30$ chia hết cho $5$}{Minh đúng, theo tính chất chia hết của tổng \sai{Tính chất chỉ dùng khi đúng một số hạng không chia hết. Ở đây có hai số hạng như vậy.}}{Minh sai, vì $17$ chia hết cho $5$ \sai{$17:5$ còn dư $2$. Thử tính tổng xem.}}
+\goiy{Hai số hạng đều không chia hết thì chưa kết luận được. Tính thử tổng.}
+\loigiai{Hai số hạng đều không chia hết cho $5$ thì chưa kết luận được. Tính thử $17+13=30=5\cdot 6$, nên tổng chia hết cho $5$. Minh sai.}
+\end{ex}
+
+\begin{ex}
+%@ m = ngaunhien(3, 9)
+%@ a = ngaunhien(5, 12)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 9)
+Không tính, tổng nào sau đây không chia hết cho ${{m}}$?
+\choice{\True ${{m*a}}+{{m*b}}+{{m*c+1}}$}{${{m*a}}+{{m*b}}+{{m*c}}$ \sai{Cả ba số hạng đều chia hết cho ${{m}}$.}}{${{m*a+1}}+{{m*b-1}}+{{m*c}}$ \sai{Hai số hạng không chia hết thì chưa kết luận được. Tính thử: tổng bằng ${{m*(a+b+c)}}$.}}{${{m*a}}-{{m*b}}+{{m*c}}$ \sai{Các số đều chia hết cho ${{m}}$. Tính chất đúng cả với hiệu.}}
+\goiy{Tìm tổng có đúng một số hạng không chia hết cho ${{m}}$.}
+\loigiai{Trong ${{m*a}}+{{m*b}}+{{m*c+1}}$, chỉ ${{m*c+1}}$ không chia hết cho ${{m}}$, nên tổng không chia hết cho ${{m}}$.}
 \end{ex}
 \end{tram}

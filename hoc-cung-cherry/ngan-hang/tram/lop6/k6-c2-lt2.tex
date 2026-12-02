@@ -1,0 +1,446 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung (KNTT, sau Bài 12, chương II): ôn phối hợp Bài 11 Ước chung, ƯCLN, phân số tối giản và
+% Bài 12 Bội chung, BCNN, cộng trừ phân số, cùng Bài 10 (phân tích ra thừa số nguyên tố) và bài toán chia nhóm, xếp hàng.
+% Soạn mới 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm và mẫu Luyện tập k6-c1-lt2, k8-c1-lt2.
+% Bài Luyện tập KHÔNG có lý thuyết (thầy chốt 02/12/2026): không khối lythuyet, không thẻ \dinhnghia, \quytac, \luuy.
+% Ý chiến lược ("một lần phân tích ra cả ƯCLN lẫn BCNN", "quy đồng bằng BCNN rồi rút gọn bằng ƯCLN", "chia đều nhiều nhất
+% dùng ƯCLN, xếp hàng / gặp lại dùng BCNN") nói qua lời \cherry và trong \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào).
+%   Trạm 1: phân tích 36, 48 → ƯCLN và BCNN cùng lúc → rút gọn 36/48 về tối giản.
+%           Trò "Ai nói sai?" (noi-sai với 24 = 2^3·3, 40 = 2^3·5: BCNN = tích, ƯCLN chỉ lấy một thừa số 2).
+%   Trạm 2: cộng, trừ phân số: mẫu chung là BCNN các mẫu, kết quả rút gọn bằng ƯCLN; ba phân số.
+%           Trò "Lật thẻ" (lat-the: phép tính ↔ kết quả tối giản; hai cặp phải rút gọn 3/6, 2/6).
+%   Trạm 3: bài toán thực tế: chia nhóm nhiều nhất (ƯCLN, lớp 6B 24 nam 30 nữ, bieu-do tranh), xếp hàng trong khoảng (BCNN, phan-loai),
+%           gặp lại cùng lúc (xe buýt); trò "Két sắt" cuối bài (ket-sat: BCNN → cộng phân số → chia đĩa nhiều nhất, chạm đủ 3 trạm).
+% Hình (app tự vẽ, không TikZ): noi-sai (trạm 1), lat-the (trạm 2), bieu-do, phan-loai, ket-sat (trạm 3).
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 thu, thu, noi-sai, thu; trạm 2 thu, thu, lat-the, thu;
+%   trạm 3 thu, thu, phan-loai, thu, ket-sat.
+% Mỗi trạm 8 câu lấy sao (2 \vuasuc), mọi câu có \goiy; mỗi trạm 4 câu điền số có tham số.
+% \cannho: trạm 1 k6-b11:2, k6-b12:2, k6-b11:3; trạm 2 k6-b12:2, k6-b12:3, k6-b11:3; trạm 3 k6-b11:4, k6-b12:4, k6-b12:1.
+% Mã bài: k6-c2-lt2 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm ƯCLN, BCNN rồi rút gọn phân số}
+\muctieu{Phân tích ra thừa số nguyên tố, tìm ƯCLN, BCNN, rút gọn phân số.}
+\cannho{k6-b11:2}{Tìm ƯCLN bằng phân tích}
+\cannho{k6-b12:2}{Tìm BCNN bằng phân tích}
+\cannho{k6-b11:3}{Rút gọn về phân số tối giản}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản. Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\cherry{Chào \ten! Hôm nay ta luyện với hai số $36$ và $48$.}
+\begin{thu}{$36=2^2\cdot 3^2$. Phân tích $48$ ra thừa số nguyên tố.}
+\dung{$2^4\cdot 3$}{$48=2\cdot 2\cdot 2\cdot 2\cdot 3$, có bốn thừa số $2$.}
+\sai{$2^3\cdot 3$}{$2^3\cdot 3=24$. Đếm lại số thừa số $2$.}
+\sai{$4\cdot 12$}{$4$ và $12$ chưa phải số nguyên tố. Chia tiếp nhé.}
+\sai{$2^4\cdot 3^2$}{$2^4\cdot 3^2=144$, không bằng $48$.}
+\end{thu}
+\cherry{Một lần phân tích, ra cả ƯCLN lẫn BCNN. Xem tớ làm nhé!}
+\vidu{Tìm $\text{ƯCLN}(36,\,48)$ và $\text{BCNN}(36,\,48)$.}{Bước 1, phân tích ra thừa số nguyên tố (Bài 10) \\ $36=2^2\cdot 3^2$, $48=2^4\cdot 3$ \\ Bước 2, ƯCLN lấy thừa số chung, số mũ nhỏ nhất (Bài 11) \\ $\text{ƯCLN}=2^2\cdot 3=12$ \\ Bước 3, BCNN lấy thừa số chung và riêng, số mũ lớn nhất (Bài 12) \\ $\text{BCNN}=2^4\cdot 3^2=144$}
+\cherry{Đến lượt cậu, \ten! Lần này có cả thừa số riêng.}
+\begin{thu}{$30=2\cdot 3\cdot 5$, $45=3^2\cdot 5$. ƯCLN và BCNN của $30$ và $45$ là?}
+\dung{$15$ và $90$}{Chung là $3$, $5$ với số mũ nhỏ nhất, được $15$. Lấy cả $2$, $3^2$, $5$, được $90$.}
+\sai[k6-b11:2]{$45$ và $90$}{ƯCLN lấy số mũ nhỏ nhất, nên lấy $3$, không lấy $3^2$.}
+\sai[k6-b12:2]{$15$ và $45$}{BCNN lấy cả thừa số riêng $2$ của $30$.}
+\sai{$15$ và $1\,350$}{Tích hai số là một bội chung, nhưng chưa nhỏ nhất.}
+\end{thu}
+\cherry{Bốn bạn cùng tìm với $24$ và $40$. Soi từng bạn nhé!}
+% Trò Ai nói sai? (thay một câu thử): bẫy BCNN = tích hai số, ƯCLN chỉ lấy một thừa số 2.
+\hinhrieng{\hinhmau{noi-sai}{de=24=2^3\cdot 3,\ \ 40=2^3\cdot 5; ban=An: ƯCLN là $8$; ban=!Bình: BCNN là $960$; ban=Chi: BCNN là $120$; ban=!Dũng: ƯCLN là $2$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! ƯCLN là $2^3=8$, BCNN là $2^3\cdot 3\cdot 5=120$.}{ƯCLN lấy số mũ nhỏ nhất, BCNN lấy số mũ lớn nhất.}
+\nhac{An}{Thừa số chung là $2$, số mũ nhỏ nhất là $3$.}
+\nhac{Bình}{$960$ là tích hai số, chưa phải bội chung nhỏ nhất.}
+\nhac{Chi}{Lấy $2^3$, $3$, $5$ rồi nhân lại.}
+\nhac{Dũng}{Phần chung là $2^3$, không phải chỉ một thừa số $2$.}
+\cherry{Có ƯCLN rồi thì rút gọn phân số chỉ một bước!}
+\begin{thu}{Rút gọn $\dfrac{36}{48}$ về phân số tối giản.}
+\dung{$\dfrac{3}{4}$}{$\text{ƯCLN}(36,\,48)=12$. Chia cả tử và mẫu cho $12$.}
+\sai[k6-b11:3]{$\dfrac{9}{12}$}{$9$ và $12$ còn ước chung $3$. Chia cho ƯCLN thì một lần là xong.}
+\sai[k6-b11:3]{$\dfrac{18}{24}$}{$18$ và $24$ còn ước chung khác $1$. Chia cho ƯCLN nhé.}
+\sai{$\dfrac{4}{3}$}{Tử mới chia ra từ tử cũ, mẫu mới chia ra từ mẫu cũ.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ g = ngaunhien(2, 6)
+%@ m = ngaunhien(2, 7)
+%@ n = ngaunhien(2, 7)
+%@ dieukien: m < n && ucln(m, n) == 1
+ƯCLN và BCNN của ${{g*m}}$ và ${{g*n}}$ lần lượt là
+\choice{\True ${{g}}$ và ${{g*m*n}}$}{${{g*m*n}}$ và ${{g}}$ \sai{Đổi chỗ rồi. ƯCLN là ước của cả hai số, BCNN là bội của cả hai số.}}{${{g}}$ và ${{g*g*m*n}}$ \sai{Tích hai số là một bội chung, nhưng chưa nhỏ nhất.}}{$1$ và ${{g*g*m*n}}$ \sai{Hai số còn ước chung khác $1$. Tích hai số cũng chưa phải bội chung nhỏ nhất.}}
+\goiy{Phân tích hai số ra thừa số nguyên tố. ƯCLN lấy thừa số chung, số mũ nhỏ nhất; BCNN lấy thừa số chung và riêng, số mũ lớn nhất.}
+\loigiai{${{g*m}}={{g}}\cdot{{m}}$ và ${{g*n}}={{g}}\cdot{{n}}$, mà ${{m}}$ và ${{n}}$ chỉ có ước chung là $1$. Vậy $\text{ƯCLN}={{g}}$ và $\text{BCNN}={{g}}\cdot{{m}}\cdot{{n}}={{g*m*n}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ g = chon(6, 12, 18)
+%@ m = ngaunhien(1, 9)
+%@ n = ngaunhien(2, 11)
+%@ dieukien: m < n && ucln(m, n) == 1
+Rút gọn $\dfrac{{{g*m}}}{{{g*n}}}$ về phân số tối giản (viết dạng $a/b$).
+\shortans{{{ps(m, n)}}}
+\saithuong{{{g*m/2}}/{{g*n/2}}}{Tử và mẫu còn ước chung khác $1$. Chia cho ƯCLN thì một lần là xong.}
+\goiy{Tìm ƯCLN của tử và mẫu, rồi chia cả tử và mẫu cho ƯCLN.}
+\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Chia cả tử và mẫu cho ${{g}}$ được $\dfrac{{{m}}}{{{n}}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ g = ngaunhien(6, 15)
+%@ m = ngaunhien(2, 9)
+%@ n = ngaunhien(2, 9)
+%@ dieukien: m < n && ucln(m, n) == 1
+Tìm số tự nhiên $x$ lớn nhất sao cho ${{g*m}}\,\vdots\,x$ và ${{g*n}}\,\vdots\,x$.
+\shortans{{{g}}}
+\saithuong{{{g*m*n}}}{Số đó là một bội chung. Cần $x$ là ước của cả hai số.}
+\saithuong{1}{$1$ là ước chung nhỏ nhất. Cần $x$ lớn nhất.}
+\goiy{$x$ là ước chung của hai số. Ước chung lớn nhất là số nào?}
+\loigiai{$x\in\text{ƯC}({{g*m}},\,{{g*n}})$ và $x$ lớn nhất, nên $x=\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(6, 8, 9, 10, 12, 15)
+%@ b = chon(8, 9, 10, 12, 15, 18, 20)
+%@ dieukien: a < b && b % a != 0 && ucln(a, b) > 1
+Tìm số tự nhiên $x$ nhỏ nhất khác $0$ sao cho $x\,\vdots\,{{a}}$ và $x\,\vdots\,{{b}}$.
+\shortans{{{bcnn(a, b)}}}
+\saithuong{{{a*b}}}{Tích hai số là một bội chung, nhưng chưa nhỏ nhất.}
+\saithuong{{{ucln(a, b)}}}{Số đó là ước chung. Cần $x$ chia hết cho cả hai số.}
+\goiy{$x$ là bội chung khác $0$ nhỏ nhất của hai số.}
+\loigiai{$x$ là bội chung khác $0$ nhỏ nhất của ${{a}}$ và ${{b}}$, nên $x=\text{BCNN}({{a}},\,{{b}})={{bcnn(a, b)}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ p = ngaunhien(2, 4)
+%@ q = ngaunhien(2, 3)
+Cho $a=2^{{{p}}}\cdot 3$ và $b=2\cdot 3^{{{q}}}\cdot 5$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\text{ƯCLN}(a,\,b)=6$}{\True $\text{BCNN}(a,\,b)=2^{{{p}}}\cdot 3^{{{q}}}\cdot 5$}{$\text{ƯCLN}(a,\,b)=2^{{{p}}}\cdot 3^{{{q}}}$}{$\dfrac{a}{b}$ là phân số tối giản}
+\goiy{ƯCLN lấy thừa số chung với số mũ nhỏ nhất; BCNN lấy mọi thừa số với số mũ lớn nhất. Phân số tối giản khi tử và mẫu chỉ có ước chung là $1$.}
+\loigiai{Thừa số chung là $2$ và $3$, số mũ nhỏ nhất đều là $1$, nên $\text{ƯCLN}=2\cdot 3=6$. $\text{BCNN}=2^{{{p}}}\cdot 3^{{{q}}}\cdot 5$. Tử và mẫu có ước chung $6$ nên $\dfrac{a}{b}$ chưa tối giản.}
+\end{extf}
+
+\begin{ex}
+%@ p = ngaunhien(2, 4)
+%@ q = ngaunhien(2, 4)
+%@ dieukien: p != q
+Minh tìm BCNN của $2^{{{p}}}\cdot 3$ và $2^{{{q}}}\cdot 5$. Bước 1, chọn các thừa số chung và riêng $2$, $3$, $5$. Bước 2, mỗi thừa số lấy số mũ nhỏ nhất, được $2^{{{min(p,q)}}}\cdot 3\cdot 5$. Bước 3, tính ra ${{2^min(p,q)*15}}$. Minh sai ở bước nào?
+\choice{\True Bước 2}{Bước 1 \sai{Bước 1 đúng, BCNN lấy cả thừa số chung lẫn thừa số riêng.}}{Bước 3 \sai{Bước 3 chỉ nhân các số đã chọn, phép nhân ấy không sai.}}{Minh làm đúng \sai{Kiểm lại xem BCNN lấy số mũ lớn nhất hay nhỏ nhất.}}
+\goiy{Nhớ lại ba bước tìm BCNN. Mỗi thừa số lấy với số mũ nào?}
+\loigiai{Bước 2 sai vì BCNN lấy số mũ lớn nhất. Kết quả đúng là $2^{{{max(p,q)}}}\cdot 3\cdot 5={{2^max(p,q)*15}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 4)
+%@ r = ngaunhien(2, 4)
+%@ q = ngaunhien(2, 3)
+%@ s = ngaunhien(2, 3)
+%@ dieukien: p != r && q != s
+Rút gọn $\dfrac{2^{{{p}}}\cdot 3^{{{q}}}\cdot 5}{2^{{{r}}}\cdot 3^{{{s}}}\cdot 7}$ về phân số tối giản (viết dạng $a/b$).
+\shortans{{{ps(2^p*3^q*5, 2^r*3^s*7)}}}
+\saithuong{{{2^p*3^q*5}}/{{2^r*3^s*7}}}{Chưa rút gọn. Chia cả tử và mẫu cho ƯCLN của chúng.}
+\goiy{ƯCLN của tử và mẫu lấy các thừa số chung $2$, $3$ với số mũ nhỏ nhất. Chia cả tử và mẫu cho ƯCLN.}
+\loigiai{ƯCLN của tử và mẫu là $2^{{{min(p,r)}}}\cdot 3^{{{min(q,s)}}}$. Chia cả tử và mẫu cho số này được ${{ps(2^p*3^q*5, 2^r*3^s*7)}}$.}
+\end{exfb}
+
+\begin{ex}
+Phân số nào sau đây chưa tối giản?
+\choice{$\dfrac{21}{40}$ \sai{$21=3\cdot 7$, $40=2^3\cdot 5$, không có thừa số chung.}}{$\dfrac{35}{48}$ \sai{$35=5\cdot 7$, $48=2^4\cdot 3$, không có thừa số chung.}}{\True $\dfrac{51}{85}$}{$\dfrac{49}{90}$ \sai{$49=7^2$, $90=2\cdot 3^2\cdot 5$, không có thừa số chung.}}
+\goiy{Phân tích tử và mẫu ra thừa số nguyên tố, xem có thừa số chung không.}
+\loigiai{$51=3\cdot 17$, $85=5\cdot 17$, nên $\text{ƯCLN}(51,\,85)=17$ và $\dfrac{51}{85}=\dfrac{3}{5}$. Ba phân số kia có tử và mẫu không có thừa số nguyên tố chung.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Cộng, trừ phân số rồi rút gọn}
+\muctieu{Quy đồng bằng BCNN các mẫu, tính, rồi rút gọn bằng ƯCLN.}
+\cannho{k6-b12:2}{Tìm BCNN bằng phân tích}
+\cannho{k6-b12:3}{Cộng, trừ phân số nhờ BCNN}
+\cannho{k6-b11:3}{Rút gọn về phân số tối giản}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\cherry{Chào \ten! Tính $\dfrac{5}{12}+\dfrac{1}{4}$ nhé. Tìm mẫu chung trước!}
+\begin{thu}{Mẫu chung nhỏ nhất của $\dfrac{5}{12}$ và $\dfrac{1}{4}$ là?}
+\dung{$12$}{$12$ chia hết cho $4$, nên $\text{BCNN}(12,\,4)=12$.}
+\sai[k6-b12:2]{$48$}{$48$ là một mẫu chung, nhưng chưa nhỏ nhất.}
+\sai{$4$}{$4$ không chia hết cho $12$. Mẫu chung phải chia hết cho mọi mẫu.}
+\sai{$16$}{Không cộng hai mẫu. Mẫu chung phải chia hết cho mọi mẫu.}
+\end{thu}
+\cherry{Quy đồng, cộng tử, rồi nhớ rút gọn nhé!}
+\begin{thu}{Tính $\dfrac{5}{12}+\dfrac{1}{4}$, viết kết quả tối giản.}
+\dung{$\dfrac{2}{3}$}{$\dfrac{5}{12}+\dfrac{3}{12}=\dfrac{8}{12}$, chia cả tử và mẫu cho $4$.}
+\sai[k6-b11:3]{$\dfrac{8}{12}$}{Đúng giá trị nhưng chưa tối giản. $8$ và $12$ còn ước chung khác $1$.}
+\sai[k6-b12:3]{$\dfrac{6}{12}$}{Đổi $\dfrac{1}{4}$ sang mẫu $12$ thì tử cũng nhân với $3$.}
+\sai[k6-b12:3]{$\dfrac{6}{16}$}{Không cộng mẫu với mẫu. Quy đồng rồi cộng các tử.}
+\end{thu}
+\cherry{Phép trừ cũng vậy. Xem tớ làm nhé!}
+\vidu{Tính $\dfrac{7}{10}-\dfrac{8}{15}$.}{Bước 1, tìm mẫu chung là BCNN các mẫu (Bài 12) \\ $10=2\cdot 5$, $15=3\cdot 5$, $\text{BCNN}=30$ \\ Bước 2, quy đồng (Bài 12) \\ $\dfrac{21}{30}-\dfrac{16}{30}=\dfrac{5}{30}$ \\ Bước 3, rút gọn bằng ƯCLN (Bài 11) \\ $\text{ƯCLN}(5,\,30)=5$, được $\dfrac{1}{6}$}
+\cherry{Lật thẻ tìm cặp! Mỗi phép tính bằng phân số nào?}
+% Trò Lật thẻ (thay một câu thử): hai cặp phải rút gọn (3/6 → 1/2, 2/6 → 1/3), không có thẻ chưa rút gọn.
+\hinhrieng{\hinhmau{lat-the}{cap=\frac{1}{2}+\frac{1}{3}|\frac{5}{6}; cap=\frac{3}{4}-\frac{1}{6}|\frac{7}{12}; cap=\frac{1}{6}+\frac{1}{3}|\frac{1}{2}; cap=\frac{5}{6}-\frac{1}{2}|\frac{1}{3}}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Quy đồng, tính, rồi rút gọn.}{Quy đồng mẫu, tính tử, rồi rút gọn.}
+\nhac{\frac{1}{6}+\frac{1}{3}}{Được $\dfrac{3}{6}$, rút gọn tiếp nhé!}
+\nhac{\frac{5}{6}-\frac{1}{2}}{Được $\dfrac{2}{6}$, rút gọn tiếp nhé!}
+\nhac{\frac{3}{4}-\frac{1}{6}}{Mẫu chung nhỏ nhất là $12$.}
+\cherry{Ba phân số thì sao? Lấy BCNN của cả ba mẫu!}
+\begin{thu}{Tính $\dfrac{3}{8}+\dfrac{5}{12}-\dfrac{1}{6}$, viết kết quả tối giản.}
+\dung{$\dfrac{5}{8}$}{Mẫu chung $24$, được $\dfrac{9}{24}+\dfrac{10}{24}-\dfrac{4}{24}=\dfrac{15}{24}=\dfrac{5}{8}$.}
+\sai[k6-b11:3]{$\dfrac{15}{24}$}{Chưa tối giản. $15$ và $24$ còn ước chung khác $1$.}
+\sai{$\dfrac{23}{24}$}{Phân số cuối bị trừ, không cộng.}
+\sai[k6-b12:3]{$\dfrac{7}{26}$}{Không cộng, trừ mẫu với mẫu. Quy đồng trước.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ b = chon(3, 4, 5, 6)
+%@ k = chon(2, 3)
+%@ d = b*k
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ dieukien: ucln(a, b) == 1 && ucln(c, d) == 1 && (a+c)*d != (a*k+c)*(b+d)
+Tính $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}$ (viết kết quả dạng $a/b$ tối giản).
+\shortans{{{ps(a*k+c, d)}}}
+\saithuong{{{a+c}}/{{b+d}}}{Không cộng mẫu với mẫu. Quy đồng rồi cộng các tử.}
+\saithuong{{{a+c}}/{{d}}}{Đổi mẫu phân số đầu thì tử cũng nhân với thừa số phụ.}
+\goiy{Lấy BCNN của hai mẫu làm mẫu chung, quy đồng, cộng các tử, rồi rút gọn.}
+\loigiai{${{d}}$ chia hết cho ${{b}}$ nên mẫu chung nhỏ nhất là ${{d}}$. Ta có $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}=\dfrac{{{a*k}}}{{{d}}}+\dfrac{{{c}}}{{{d}}}=\dfrac{{{a*k+c}}}{{{d}}}={{ps(a*k+c, d)}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ b = chon(4, 6, 8, 9, 10)
+%@ d = chon(6, 8, 9, 10, 12, 15)
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ L = bcnn(b, d)
+%@ dieukien: b < d && d % b != 0 && ucln(b, d) > 1 && ucln(a, b) == 1 && ucln(c, d) == 1
+Quy đồng mẫu hai phân số $\dfrac{{{a}}}{{{b}}}$ và $\dfrac{{{c}}}{{{d}}}$ với mẫu chung nhỏ nhất, ta được
+\choice{\True $\dfrac{{{a*L/b}}}{{{L}}}$ và $\dfrac{{{c*L/d}}}{{{L}}}$}{$\dfrac{{{a*d}}}{{{b*d}}}$ và $\dfrac{{{c*b}}}{{{b*d}}}$ \sai{Mẫu chung ${{b*d}}$ chưa nhỏ nhất. Mẫu chung nhỏ nhất là BCNN của hai mẫu.}}{$\dfrac{{{a}}}{{{L}}}$ và $\dfrac{{{c}}}{{{L}}}$ \sai{Tử cũng phải nhân với thừa số phụ.}}{$\dfrac{{{a*L/b}}}{{{L}}}$ và $\dfrac{{{c}}}{{{L}}}$ \sai{Tử của phân số thứ hai chưa nhân với thừa số phụ.}}
+\goiy{Mẫu chung nhỏ nhất là BCNN của hai mẫu. Nhân cả tử và mẫu với thừa số phụ.}
+\loigiai{$\text{BCNN}({{b}},\,{{d}})={{L}}$. Thừa số phụ là ${{L}}:{{b}}={{L/b}}$ và ${{L}}:{{d}}={{L/d}}$. Ta được $\dfrac{{{a*L/b}}}{{{L}}}$ và $\dfrac{{{c*L/d}}}{{{L}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = chon(6, 8, 9, 10, 12)
+%@ d = chon(4, 6, 8, 9, 10, 12, 15)
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ L = bcnn(b, d)
+%@ dieukien: b != d && ucln(b, d) > 1 && a*d > c*b && ucln(a, b) == 1 && ucln(c, d) == 1
+Tính $\dfrac{{{a}}}{{{b}}}-\dfrac{{{c}}}{{{d}}}$ (viết kết quả dạng $a/b$ tối giản).
+\shortans{{{ps(a*L/b - c*L/d, L)}}}
+\saithuong{{{a*d-c*b}}/{{b*d}}}{Rút gọn về tối giản chưa? Tử và mẫu còn ước chung khác $1$.}
+\goiy{Quy đồng với mẫu chung là BCNN hai mẫu, trừ các tử, rồi chia cả tử và mẫu cho ƯCLN của chúng.}
+\loigiai{Mẫu chung $\text{BCNN}({{b}},\,{{d}})={{L}}$. Ta có $\dfrac{{{a*L/b}}}{{{L}}}-\dfrac{{{c*L/d}}}{{{L}}}=\dfrac{{{a*L/b - c*L/d}}}{{{L}}}={{ps(a*L/b - c*L/d, L)}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ b = chon(4, 6, 8, 10)
+%@ d = chon(6, 9, 10, 12, 15)
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ L = bcnn(b, d)
+%@ dieukien: b < d && d % b != 0 && ucln(b, d) > 1 && ucln(a, b) == 1 && ucln(c, d) == 1 && (a+c)*b*d != (a*d+c*b)*(b+d)
+Tính $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Mẫu chung nhỏ nhất là ${{L}}$}{\True Tổng bằng ${{ps(a*d+c*b, b*d)}}$}{Mẫu chung nhỏ nhất là ${{b*d}}$}{Tổng bằng $\dfrac{{{a+c}}}{{{b+d}}}$}
+\goiy{Mẫu chung nhỏ nhất là BCNN của hai mẫu. Quy đồng, cộng các tử, rồi rút gọn.}
+\loigiai{$\text{BCNN}({{b}},\,{{d}})={{L}}$, nhỏ hơn ${{b*d}}$. Tổng là $\dfrac{{{a*L/b}}}{{{L}}}+\dfrac{{{c*L/d}}}{{{L}}}={{ps(a*d+c*b, b*d)}}$. Không được cộng mẫu với mẫu.}
+\end{extf}
+
+\begin{ex}
+%@ b = chon(4, 6, 8, 9, 10)
+%@ d = chon(6, 8, 9, 10, 12, 15)
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ L = bcnn(b, d)
+%@ dieukien: b < d && d % b != 0 && ucln(b, d) > 1 && ucln(a, b) == 1 && ucln(c, d) == 1 && a*d > c*b && a*L/b > c
+Minh tính $\dfrac{{{a}}}{{{b}}}-\dfrac{{{c}}}{{{d}}}$. Bước 1, mẫu chung là ${{L}}$. Bước 2, $\dfrac{{{a}}}{{{b}}}=\dfrac{{{a*L/b}}}{{{L}}}$ và $\dfrac{{{c}}}{{{d}}}=\dfrac{{{c}}}{{{L}}}$. Bước 3, hiệu là $\dfrac{{{a*L/b-c}}}{{{L}}}$. Minh sai ở bước nào?
+\choice{\True Bước 2}{Bước 1 \sai{Bước 1 đúng, ${{L}}$ là BCNN của hai mẫu.}}{Bước 3 \sai{Bước 3 trừ đúng hai tử đã có. Lỗi nằm trước đó.}}{Minh làm đúng \sai{Phân số thứ hai đổi mẫu thì tử có đổi theo không?}}
+\goiy{Kiểm lại từng bước. Đổi mẫu một phân số thì tử phải làm gì?}
+\loigiai{Bước 2 sai. $\dfrac{{{c}}}{{{d}}}=\dfrac{{{c*L/d}}}{{{L}}}$ (nhân cả tử và mẫu với ${{L/d}}$). Kết quả đúng là $\dfrac{{{a*L/b}}}{{{L}}}-\dfrac{{{c*L/d}}}{{{L}}}={{ps(a*L/b - c*L/d, L)}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = chon(3, 4, 5, 6)
+%@ d = chon(6, 8, 10, 12)
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ dieukien: b < d && ucln(a, b) == 1 && ucln(c, d) == 1 && a*d + c*b < b*d && (a+c)*b*d != (a*d+c*b)*(b+d)
+Ngày thứ nhất, Hà đọc được $\dfrac{{{a}}}{{{b}}}$ cuốn sách. Ngày thứ hai, Hà đọc được $\dfrac{{{c}}}{{{d}}}$ cuốn sách. Cả hai ngày Hà đọc được bao nhiêu phần cuốn sách? (viết dạng $a/b$ tối giản)
+\shortans{{{ps(a*d+c*b, b*d)}}}
+\saithuong{{{a+c}}/{{b+d}}}{Không cộng mẫu với mẫu. Quy đồng rồi cộng các tử.}
+\goiy{Cộng hai phân số. Lấy BCNN hai mẫu làm mẫu chung, rồi rút gọn kết quả.}
+\loigiai{Hai ngày Hà đọc được $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}$. Quy đồng với mẫu chung $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$ rồi cộng các tử, được ${{ps(a*d+c*b, b*d)}}$ cuốn sách.}
+\end{exfb}
+
+\begin{exfb}
+%@ b = chon(4, 8)
+%@ d = chon(6, 12)
+%@ f = chon(3, 9)
+%@ a = ngaunhien(1, b-1)
+%@ c = ngaunhien(1, d-1)
+%@ e = ngaunhien(1, f-1)
+%@ dieukien: ucln(a, b) == 1 && ucln(c, d) == 1 && ucln(e, f) == 1 && a*d*f + c*b*f > e*b*d
+Tính $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}-\dfrac{{{e}}}{{{f}}}$ (viết kết quả dạng $a/b$ tối giản).
+\shortans{{{ps(a*d*f + c*b*f - e*b*d, b*d*f)}}}
+\saithuong{{{ps(a*d*f + c*b*f + e*b*d, b*d*f)}}}{Phân số cuối bị trừ, không cộng.}
+\goiy{Lấy BCNN của cả ba mẫu làm mẫu chung, quy đồng, tính các tử, rồi rút gọn.}
+\loigiai{Mẫu chung là BCNN của ${{b}}$, ${{d}}$, ${{f}}$, bằng ${{bcnn(bcnn(b, d), f)}}$. Quy đồng rồi tính các tử, rút gọn được ${{ps(a*d*f + c*b*f - e*b*d, b*d*f)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = chon(2, 3, 4, 5, 6)
+%@ d = chon(4, 6, 8, 9, 10, 12)
+%@ L = bcnn(b, d)
+%@ dieukien: d - b > 1
+Mai ăn $\dfrac{1}{{{b}}}$ cái bánh, Lan ăn $\dfrac{1}{{{d}}}$ cái bánh. Mai ăn nhiều hơn Lan bao nhiêu phần cái bánh?
+\choice{\True ${{ps(L/b - L/d, L)}}$}{$\dfrac{1}{{{d-b}}}$ \sai{Không trừ mẫu cho mẫu. Quy đồng rồi trừ các tử.}}{$0$ \sai{Hai phân số khác mẫu, phải quy đồng trước rồi mới trừ các tử.}}{${{ps(L/b + L/d, L)}}$ \sai{Câu hỏi là nhiều hơn bao nhiêu, nên tính hiệu, không tính tổng.}}
+\goiy{Tính hiệu hai phân số. Quy đồng với mẫu chung là BCNN hai mẫu.}
+\loigiai{Mẫu chung $\text{BCNN}({{b}},\,{{d}})={{L}}$. Ta có $\dfrac{1}{{{b}}}-\dfrac{1}{{{d}}}=\dfrac{{{L/b}}}{{{L}}}-\dfrac{{{L/d}}}{{{L}}}={{ps(L/b - L/d, L)}}$ (cái bánh).}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán chia nhóm, xếp hàng}
+\muctieu{Nhận ra bài cần ƯCLN hay BCNN, rồi giải.}
+\cannho{k6-b11:4}{Giải bài toán chia nhóm nhiều nhất}
+\cannho{k6-b12:4}{Giải bài toán gặp lại cùng lúc}
+\cannho{k6-b12:1}{Tìm bội chung bằng liệt kê}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
+\cherry{Chào \ten! Lớp 6B có $24$ bạn nam, $30$ bạn nữ đi dã ngoại.}
+\hinhrieng{\hinhmau{bieu-do}{loai=tranh; ten=Lớp 6B; nhan=Nam,Nữ; so=24,30; k=6; donvi=bạn; bieutuong=nguoi}}
+\begin{thu}{Chia đều nam và nữ vào các nhóm. Nhiều nhất mấy nhóm?}
+\dung{$6$}{Số nhóm là ước chung của $24$ và $30$. Nhiều nhất là $\text{ƯCLN}(24,\,30)=6$.}
+\sai[k6-b11:4]{$3$}{Chia $3$ nhóm được, nhưng còn nhiều nhóm hơn không?}
+\sai{$120$}{$120$ là BCNN. Số nhóm phải là ước của cả $24$ và $30$.}
+\sai{$54$}{Không cộng số bạn. $24$ và $30$ đều phải chia hết cho số nhóm.}
+\end{thu}
+\cherry{Mỗi nhóm có mấy bạn nam, mấy bạn nữ?}
+\begin{thu}{Chia $6$ nhóm thì mỗi nhóm có?}
+\dung{$4$ nam, $5$ nữ}{$24:6=4$ và $30:6=5$.}
+\sai{$5$ nam, $4$ nữ}{$24$ bạn nam chia đều $6$ nhóm thì mỗi nhóm mấy bạn nam?}
+\sai{$6$ nam, $6$ nữ}{$6$ là số nhóm. Chia số bạn cho số nhóm.}
+\end{thu}
+\cherry{Bài xếp hàng thì dùng BCNN. Xem tớ làm nhé!}
+\vidu{Khối 6 xếp hàng $6$ hay hàng $8$ đều vừa đủ, số học sinh từ $100$ đến $130$. Tìm số học sinh.}{Bước 1, số học sinh là bội chung của $6$ và $8$ (Bài 12) \\ Bước 2, tìm BCNN (Bài 10, Bài 12) \\ $6=2\cdot 3$, $8=2^3$, $\text{BCNN}=24$ \\ Bước 3, bội chung là bội của $24$ \\ $0;\ 24;\ 48;\ 72;\ 96;\ 120;\ 144;\ \ldots$ \\ Bước 4, chọn số trong khoảng, được $120$ học sinh}
+\cherry{Lớp 6C xếp hàng $4$ hay $6$ đều vừa đủ, có $40$ đến $70$ bạn.}
+% Phân loại (thay một câu thử): số bạn là bội của BCNN(4, 6) = 12 trong khoảng; bẫy chia hết một số, bẫy ngoài khoảng.
+\hinhrieng{\hinhmau{phan-loai}{o=Có thể là số bạn: 48, 60; o=Không thể: 42, 50, 64, 72}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! Bội của $12$ trong khoảng là $48$ và $60$.}{Số bạn chia hết cho cả $4$ và $6$, lại nằm trong khoảng.}
+\nhac{42}{$42$ chia cho $4$ còn dư.}
+\nhac{50}{$50$ chia cho $4$ còn dư.}
+\nhac{64}{$64$ chia cho $6$ còn dư.}
+\nhac{72}{$72$ chia hết cho $4$ và $6$, nhưng lớn hơn $70$.}
+\cherry{Còn bài gặp lại cùng lúc thì sao?}
+\begin{thu}{Hai xe buýt cứ $20$ phút và $30$ phút có một chuyến, cùng chạy lúc $7$ giờ. Lúc mấy giờ hai xe lại cùng chạy?}
+\dung{$8$ giờ}{$\text{BCNN}(20,\,30)=60$ phút, tức là $1$ giờ.}
+\sai[k6-b12:4]{$17$ giờ}{$20\cdot 30=600$ phút là một bội chung, nhưng chưa nhỏ nhất.}
+\sai{$7$ giờ $10$ phút}{$10$ là ƯCLN. Sau $10$ phút chưa xe nào chạy lại.}
+\sai{$7$ giờ $50$ phút}{Không cộng số phút. Số phút phải là bội chung của $20$ và $30$.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (cuối bài, chạm đủ 3 trạm): BCNN (trạm 1) → cộng phân số (trạm 2) → chia đĩa nhiều nhất (trạm 3).
+\hinhrieng{\hinhmau{ket-sat}{cau=$a=\text{BCNN}(4,6)$, tìm $a$|12|2, 24; cau=$\frac{1}{4}+\frac{1}{6}=\frac{b}{a}$, tìm $b$|5|2, 7; cau=$12\cdot b$ cam, $36$ lê, tối đa mấy đĩa?|12|6, 180}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã luyện xong chương.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{BCNN lấy mọi thừa số, số mũ lớn nhất.}
+\nhac{2}{Mẫu chung là $a$. Quy đồng rồi cộng các tử.}
+\nhac{3}{Thay $b$ vào, được số cam. Chia đều nhiều đĩa nhất thì dùng ƯCLN.}
+
+\begin{exfb}
+\vuasuc
+%@ g = ngaunhien(4, 12)
+%@ m = ngaunhien(2, 9)
+%@ n = ngaunhien(2, 9)
+%@ dieukien: m != n && ucln(m, n) == 1 && m != g
+Cô có ${{g*m}}$ quyển vở và ${{g*n}}$ chiếc bút, chia đều vào nhiều phần quà nhất. Mỗi phần quà có bao nhiêu quyển vở?
+\shortans{{{m}}}
+\saithuong{{{g}}}{Đó là số phần quà. Còn chia số vở cho số phần quà.}
+\saithuong{{{n}}}{Đó là số bút mỗi phần. Câu hỏi hỏi số vở.}
+\goiy{Số phần quà nhiều nhất là ƯCLN của số vở và số bút. Rồi chia số vở cho số phần quà.}
+\loigiai{Số phần quà nhiều nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Mỗi phần quà có ${{g*m}}:{{g}}={{m}}$ quyển vở.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(20, 30, 40, 45)
+%@ b = chon(30, 40, 60, 90)
+%@ dieukien: a < b && b % a != 0 && bcnn(a, b) % 60 == 0
+%@ L = bcnn(a, b)
+Hai xe buýt cùng xuất bến lúc $6$ giờ. Xe thứ nhất cứ ${{a}}$ phút, xe thứ hai cứ ${{b}}$ phút lại xuất bến một lần. Lúc mấy giờ hai xe lại cùng xuất bến?
+\choice{\True ${{6+L/60}}$ giờ}{$6$ giờ ${{ucln(a, b)}}$ phút \sai{Đó là ƯCLN. Lúc ấy chưa xe nào xuất bến lại.}}{${{6+2*L/60}}$ giờ \sai{Lúc ấy hai xe cùng xuất bến, nhưng chưa phải lần gần nhất.}}{$6$ giờ ${{a}}$ phút \sai{Lúc ấy mới xe thứ nhất xuất bến lại, xe thứ hai chưa.}}
+\goiy{Số phút là BCNN của ${{a}}$ và ${{b}}$. Đổi ra giờ rồi cộng vào $6$ giờ.}
+\loigiai{$\text{BCNN}({{a}},\,{{b}})={{L}}$ phút, tức là ${{L/60}}$ giờ. Hai xe lại cùng xuất bến lúc ${{6+L/60}}$ giờ.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(6, 8, 9, 10, 12)
+%@ b = chon(8, 9, 10, 12, 15)
+%@ dieukien: a < b && b % a != 0 && bcnn(a, b) <= 60
+%@ L = bcnn(a, b)
+%@ k = ngaunhien(3, 6)
+%@ lo = L*k - ngaunhien(1, 5)
+%@ hi = L*k + ngaunhien(1, 5)
+%@ dieukien: a*b != L*k
+Thư viện có một số sách. Buộc thành từng bó ${{a}}$ quyển hay từng bó ${{b}}$ quyển đều vừa hết. Số sách từ ${{lo}}$ đến ${{hi}}$ quyển. Thư viện có bao nhiêu quyển sách?
+\shortans{{{L*k}}}
+\saithuong{{{L}}}{Số sách nằm trong khoảng nào?}
+\saithuong{{{a*b}}}{Tích hai số là một bội chung, nhưng có nằm trong khoảng không?}
+\goiy{Số sách là bội chung của ${{a}}$ và ${{b}}$, tức là bội của BCNN. Chọn bội nằm trong khoảng.}
+\loigiai{Số sách là bội của $\text{BCNN}({{a}},\,{{b}})={{L}}$. Trong khoảng từ ${{lo}}$ đến ${{hi}}$ chỉ có ${{L*k}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ g = ngaunhien(2, 8)
+%@ m = ngaunhien(2, 7)
+%@ n = ngaunhien(2, 7)
+%@ dieukien: m > n && ucln(m, n) == 1 && m*n != g
+Tấm bìa hình chữ nhật dài ${{g*m}}$ cm, rộng ${{g*n}}$ cm. Cắt tấm bìa thành các hình vuông bằng nhau, lớn nhất có thể, không thừa bìa. Cắt được bao nhiêu hình vuông?
+\shortans{{{m*n}}}
+\saithuong{{{g}}}{Đó là độ dài cạnh hình vuông. Còn đếm số hình vuông.}
+\goiy{Cạnh hình vuông lớn nhất là ƯCLN của chiều dài và chiều rộng. Đếm số hình vuông theo chiều dài, theo chiều rộng rồi nhân.}
+\loigiai{Cạnh hình vuông là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$ (cm). Theo chiều dài có ${{m}}$ hình, theo chiều rộng có ${{n}}$ hình. Cắt được ${{m}}\cdot{{n}}={{m*n}}$ hình vuông.}
+\end{exfb}
+
+\begin{extf}
+%@ g = ngaunhien(3, 9)
+%@ m = ngaunhien(2, 7)
+%@ n = ngaunhien(2, 7)
+%@ dieukien: m < n && ucln(m, n) == 1
+Có ${{g*m}}$ quả cam và ${{g*n}}$ quả quýt, chia đều vào các đĩa. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chia được nhiều nhất ${{g}}$ đĩa}{\True Khi chia nhiều đĩa nhất, mỗi đĩa có ${{n}}$ quả quýt}{Chia được nhiều nhất ${{g*m*n}}$ đĩa}{Chia được ${{g*m}}$ đĩa, mỗi đĩa $1$ quả cam}
+\goiy{Số đĩa là ước chung của số cam và số quýt. Nhiều nhất là ƯCLN.}
+\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$, nên chia được nhiều nhất ${{g}}$ đĩa, mỗi đĩa ${{m}}$ cam và ${{n}}$ quýt. ${{g*m*n}}$ là BCNN, không là ước của số cam. ${{g*n}}$ quýt không chia đều được cho ${{g*m}}$ đĩa.}
+\end{extf}
+
+\begin{ex}
+%@ g = ngaunhien(4, 9)
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(2, 5)
+%@ dieukien: m < n && ucln(m, n) == 1
+Chia đều ${{g*m}}$ quyển vở và ${{g*n}}$ chiếc bút vào nhiều phần quà nhất. Minh viết số phần quà là $\text{BCNN}({{g*m}},\,{{g*n}})={{g*m*n}}$. Minh sai ở đâu?
+\choice{\True Phải dùng ƯCLN, vì số phần quà là ước của cả hai số}{Phải dùng tích hai số \sai{Tích hai số còn lớn hơn số vở, chia sao được?}}{Minh tính BCNN sai \sai{BCNN tính đúng, nhưng bài này có cần BCNN không?}}{Minh làm đúng \sai{Chia ${{g*m*n}}$ phần quà thì mỗi phần được mấy quyển vở?}}
+\goiy{Số phần quà chia hết số vở, hay số vở chia hết cho số phần quà?}
+\loigiai{Số vở và số bút đều chia hết cho số phần quà, nên số phần quà là ước chung. Nhiều nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$ phần quà.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 6)
+%@ c = chon(8, 9, 10)
+%@ dieukien: a*b*c != bcnn(bcnn(a, b), c)
+An cứ ${{a}}$ ngày, Bình cứ ${{b}}$ ngày, Chi cứ ${{c}}$ ngày đến thư viện một lần. Hôm nay ba bạn cùng đến. Sau ít nhất bao nhiêu ngày nữa ba bạn lại cùng đến thư viện?
+\shortans{{{bcnn(bcnn(a, b), c)}}}
+\saithuong{{{a*b*c}}}{Tích ba số là một bội chung, nhưng chưa nhỏ nhất.}
+\goiy{Số ngày là bội chung khác $0$ nhỏ nhất của ba số.}
+\loigiai{Số ngày là $\text{BCNN}({{a}},\,{{b}},\,{{c}})={{bcnn(bcnn(a, b), c)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ g = chon(2, 3, 4, 6)
+%@ x = ngaunhien(2, 9)
+%@ y = ngaunhien(2, 9)
+%@ z = ngaunhien(2, 9)
+%@ dieukien: x < y && ucln(x, y) > 1 && ucln(ucln(x, y), z) == 1 && z != x && z != y
+Cô có ${{g*x}}$ quyển vở, ${{g*y}}$ cái bút và ${{g*z}}$ cái thước, chia đều vào nhiều phần quà nhất. Chia được bao nhiêu phần quà?
+\choice{\True ${{g}}$}{${{g*ucln(x, y)}}$ \sai{Số phần quà còn phải là ước của số thước.}}{$1$ \sai{Ba số còn ước chung lớn hơn $1$.}}{${{g*(x+y+z)}}$ \sai{Không cộng số đồ vật. Số phần quà là ước chung của ba số.}}
+\goiy{Số phần quà là ước chung của cả ba số. Nhiều nhất là ƯCLN của ba số.}
+\loigiai{Số phần quà nhiều nhất là $\text{ƯCLN}({{g*x}},\,{{g*y}},\,{{g*z}})={{g}}$.}
+\end{ex}
+\end{tram}
