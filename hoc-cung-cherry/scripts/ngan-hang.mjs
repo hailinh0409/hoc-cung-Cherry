@@ -17,8 +17,11 @@ const DIR = join(ROOT, 'ngan-hang');
 const [cmd, ...rest] = process.argv.slice(2);
 const flag = n => rest.includes('--' + n);
 const opt = n => { const i = rest.indexOf('--' + n); return i >= 0 ? rest[i + 1] : null; };
-const paths = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--khoi');
+const paths = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--khoi' && rest[i - 1] !== '--phan');
 const khoi = opt('khoi');
+// --phan thi-dau: chỉ lấy một loại chủ đề (vd Kho Thi đấu), kéo về ngan-hang/<phan>/lop<khối>/ (thầy 02/12/2026:
+// chuẩn bị mọi câu Thi đấu trên máy, sau này đẩy đè lên Supabase một lần: day ngan-hang/thi-dau --thu, rồi day ngan-hang/thi-dau)
+const phan = opt('phan');
 const sha1 = c => crypto.createHash('sha1').update(c, 'utf8').digest('hex');
 const TYPES = { ex: 'tn', extf: 'ds', exfb: 'dien', exmatch: 'noi' };
 
@@ -37,6 +40,7 @@ const FIELDS = 'id,slug,title,grade,status,source,sort,nguon,phan,chuong,updated
 async function fetchTopics() {
   let q = db.from('ltt_topics').select(FIELDS).order('grade').order('sort').order('slug');
   if (khoi) q = q.eq('grade', khoi);
+  if (phan) q = q.eq('phan', phan);
   const { data, error } = await q;
   if (error) { console.error(error.message); process.exit(1); }
   return data;
@@ -81,10 +85,10 @@ if (cmd === 'thongke') {
 if (cmd === 'keo') {
   const rows = await fetchTopics();
   for (const t of rows) {
-    const d = join(DIR, 'lop' + t.grade); mkdirSync(d, { recursive: true });
+    const d = phan ? join(DIR, phan, 'lop' + t.grade) : join(DIR, 'lop' + t.grade); mkdirSync(d, { recursive: true });
     writeFileSync(join(d, t.slug + '.tex'), writeHeader(t) + t.source);
   }
-  console.log(`Đã kéo ${rows.length} chủ đề về ${DIR}`);
+  console.log(`Đã kéo ${rows.length} chủ đề về ${phan ? join(DIR, phan) : DIR}`);
 }
 
 if (cmd === 'kiemtra' || cmd === 'day') {
