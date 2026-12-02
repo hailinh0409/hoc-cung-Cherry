@@ -7,7 +7,7 @@ const K = process.argv[2] || '7';
 const R = new URL('../', import.meta.url), D = new URL('../../docs/ban-do-tram/', import.meta.url);
 const DOC = id => `https://docs.google.com/document/d/${id}/edit`;
 const DRIVE = {
-  quyTac: '1A9__ZOZiT3ligGoXaLHzM1rvvOcGWkIc5BI0uChbcUo',
+  quyTac: '1fmJSlNDvwNV_IyhUUyTjdrJIi-BWjqvprS0bYt-SC1k',
   cuPhap: '1y3gzObUybtF_gLTrHYKIlMyDDbLTCT6_kHSIBBQm4gQ',
   khung: { 6: '1joHEsV92aOqCyxBbnClJCWNwwO3K6pM01oNSQ9P9IlY', 7: '16ko6wt2UQrqpOGA2Fuqtf5SNeDV8DLgvx0W64_sJq18' },
   mau: { 'dai-so': ['1lWapoXvjIR93eh6GBnzXqviQ88wtZ4ObiaPCguiUQ54', 'k6-b4, đại số'], 'hinh-hoc': ['1kGNNL9DJFloavPThQZTLi3Lsr1E1Qqp55CnLJwmh-LM', 'k6-b20, hình học'],

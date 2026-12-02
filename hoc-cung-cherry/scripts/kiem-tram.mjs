@@ -125,6 +125,13 @@ for (const f of files) {
     let lien = 0, maxLien = 0;
     screens.filter(s => LAM.includes(s.type)).forEach(s => { lien = s.type === 'quiz' ? lien + 1 : 0; maxLien = Math.max(maxLien, lien); });
     if (maxLien > 2) W.push(`${at}: có ${maxLien} câu chọn phương án liền nhau (nên ≤ 2): thay một câu bằng kéo thả, chạm hình… (\\lamhinh)`);
+    // Hình minh họa (thầy chốt 03/12/2026: trạm toàn chữ và công thức): mỗi trạm ít nhất 2 hình trong phần chat.
+    // Tính hình mẫu (tia số, lưới, tập hợp, hình học…), ảnh \anh, TikZ; KHÔNG tính trò thẻ chữ (lat-the, noi-sai, ket-sat, the-gop).
+    const chatRaw = raw.split(/\\begin\{ex(?:fb|tf)?\}/)[0];
+    const nHinh = [...chatRaw.matchAll(/\\hinhmau\{([a-z-]+)\}/g)].filter(m => !['lat-the', 'noi-sai', 'ket-sat', 'the-gop'].includes(m[1])).length
+      + (chatRaw.match(/\\anh\{/g) || []).length + (chatRaw.match(/\\begin\{tikzpicture\}/g) || []).length;
+    if (nHinh < 2) W.push(`${at}: chỉ có ${nHinh} hình minh họa (nên ≥ 2, không tính Lật thẻ, Ai nói sai, Két sắt): thêm hình mẫu ở bước khám phá hoặc ảnh \\anh`);
+    if (i === 0 && !/Mã bài:\s*k\d+-c\d+-/.test(src) && !/\\anh\{/.test(chatRaw)) W.push(`${at}: chưa có ảnh tình huống \\anh ở trạm 1`);
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });
     qs.forEach((q, j) => {

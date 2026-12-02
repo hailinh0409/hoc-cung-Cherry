@@ -77,7 +77,7 @@ Luyện tập chung: mã `kK-cC-ltN` (C là số chương, N là thứ tự ô L
 | `\vidu{Đề}{Lời giải}` | Ví dụ mẫu, các bước thẳng hàng |
 | `\begin{thu}{Câu hỏi?} \dung{phương án}{vì sao} \sai{phương án}{vì sao} \end{thu}` | Câu Thử ngay (không tính sao), 3–4 phương án |
 | `\hinhrieng{\hinhmau{tên}{tham số}}` + `\lamhinh{lệnh}{khen}{gợi ý chung}` + `\nhac{thẻ}{lời}` | Hình tương tác / trò chơi (mục 5) |
-| (ảnh tình huống) | **Không viết `\anh`.** Muốn có ảnh thì mô tả ảnh trong Ghi chú cho thầy; Claude vẽ xong mới thêm lệnh |
+| `\anh{tinh-huong/<mã bài>.webp}{mô tả}` | Ảnh minh họa đời sống (Claude vẽ bằng Codex rồi lưu đúng tên). **Bắt buộc ở màn mở bài trạm 1** (trừ Luyện tập chung). Thêm tối đa 2 ảnh nữa trong bài cho đồ vật được nhắc tới, tên `<mã bài>-2.webp`, `<mã bài>-3.webp`. Mô tả: cảnh, đồ vật, số lượng đếm được; **không chữ, không số, không công thức trong ảnh** |
 | `\tomtat{…}` | Ý phụ chỉ hiện ở trang Tóm tắt |
 
 Không dùng `\phan`, `\man`, `modau`, `ketbai`, TikZ (trừ khi hình mẫu không làm được; khi ấy ghi vào Ghi chú cho thầy).
@@ -97,6 +97,7 @@ THẺ CHÍNH (đủ ý như SGK)  →  \luuy (nếu có)  →  ĐỌC HIỂU (th
 5. **Mỗi lần thử chỉ thêm một khó mới.** Lần thử đầu tiên sau định nghĩa dùng trường hợp thường, không dùng trường hợp đặc biệt vừa nêu ở lưu ý.
 6. **Không quá 2 câu chọn phương án liền nhau** (thu). Xen bằng kéo thả, chạm hình, trò chơi.
 7. **Ngắn không có nghĩa là cắt bước suy luận.** Cắt chữ thừa, giữ mạch dẫn.
+11. **Hình nói thay chữ (thầy chốt 03/12/2026).** Mỗi trạm **ít nhất 2 hình minh họa** trong phần chat: hình mẫu (tia số, trục số, lưới, tập hợp, hình học, lũy thừa, cột dọc, biểu đồ…) hoặc ảnh `\anh`. Lật thẻ, Ai nói sai, Két sắt **không** tính là hình (chỉ là thẻ chữ). Bước khám phá ưu tiên một hình để học sinh chạm, kéo; thẻ quy tắc nên đi ngay sau một hình minh họa ý của nó.
 8. **Mỗi màn đọc hết trên điện thoại, không cuộn**: thẻ dài thì tách, ví dụ tách khỏi thẻ. Trạm khoảng 8–11 lượt.
 9. **Lời `\sai` có hai vế**: chỉ chỗ nhầm, rồi nhắc ý trong thẻ.
 10. **Khép vòng**: tình huống mở bài trạm 1 được Cherry nhắc lại và giải ở trạm cuối.
@@ -186,7 +187,7 @@ Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm
 - Công thức luôn trong `$…$`. Nhân viết `\cdot`. Số lớn cách nhóm `1\,000`.
 - Phương án ngắn: công thức trước, mô tả trong ngoặc sau, vd "$2(x+y)$ (chu vi)".
 - Lời Cherry ngắn nhất có thể, hình nói thay chữ. Hướng dẫn chỉ nói một chỗ.
-- Nhắc đồ vật (hộp, thùng, vườn…) thì nên có hình; không có hình mẫu phù hợp thì ghi vào Ghi chú cho thầy.
+- Nhắc đồ vật (hộp, thùng, vườn…) thì phải có hình: hình mẫu nếu có, không thì `\anh` kèm mô tả để Claude vẽ.
 
 ## 8. Cần nhớ (`\cannho`)
 
@@ -208,7 +209,7 @@ Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm
 10. **3 câu `thu` liền nhau** (thẻ, ví dụ đứng giữa không tính là ngắt). Sau 2 câu `thu` phải có một trò/hình (`\lamhinh`) trước câu `thu` thứ ba.
 11. `\nhac{…}` của lat-the/phan-loai phải viết **đúng y nguyên** nội dung thẻ; thẻ có `$` thì không đặt `\nhac` cho thẻ đó.
 12. Thẻ kiến thức dài quá một màn điện thoại (hai tính chất trong một thẻ). Mỗi thẻ một ý, tách thành hai thẻ.
-13. Viết `\anh{…}` khi chưa có ảnh: Claude phải bỏ đi. Chỉ ghi ý tưởng ảnh vào Ghi chú cho thầy, không viết lệnh `\anh`.
+13. Trạm toàn chữ và công thức, chỉ có trò thẻ chữ (gặp ở 24/111 trạm lớp 6). Mỗi trạm phải có ≥ 2 hình minh họa (mục 4.2 luật 11).
 
 ## 10. Gemini tự kiểm trước khi trả
 
@@ -220,6 +221,7 @@ Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm
 6. Đếm kí tự thẻ trò (12 / 24 / 34 / 16).
 7. Không còn dấu `:` sát số/công thức? Thẻ trong `lythuyet` khớp từng chữ?
 8. Số trạm, tên trạm đúng khung? Dòng `% Mã bài:` có chưa?
+9. Mỗi trạm ≥ 2 hình minh họa (không tính trò thẻ chữ)? Trạm 1 có `\anh` mở bài kèm mô tả?
 
 ---
 
