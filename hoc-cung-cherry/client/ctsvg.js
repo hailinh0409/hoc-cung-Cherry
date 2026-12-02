@@ -7,13 +7,13 @@
 const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot|\\times/g, '·'], [/\\sqrt\s*\[\s*3\s*\]\s*\{([^{}]*)\}/g, '∛\uE000$1\uE001'], [/\\sqrt\s*\{([^{}]*)\}/g, '√\uE000$1\uE001'], [/\\sqrt\s*(\w)/g, '√\uE000$1\uE001'],
   [/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '$1/$2'], [/\\pi\b/g, 'π'], [/\\le(q)?\b/g, '≤'], [/\\ge(q)?\b/g, '≥'], [/\\ne(q)?\b/g, '≠'],
   [/\\parallel\b/g, '∥'], [/\\perp\b/g, '⊥'], [/\\widehat\s*\{([^{}]*)\}/g, '∠$1'], [/\\circ\b/g, '°'], [/\\in\b/g, '∈'], [/\\notin\b/g, '∉'], [/\\cap\b/g, '∩'], [/\\cup\b/g, '∪'], [/\\pm\b/g, '±'], [/\\mathbb\s*\{?([NZQR])\}?/g, (_, c) => ({ N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ' })[c]],
-  [/\\[{}]/g, m => m[1]], [/\\%/g, '%'], [/\*/g, '·']];
-const CT_OP = new Set(['+', '−', '=', '·', ':', '<', '>', '≤', '≥', '≠', '±', '∈', '∉', '∩', '∪', '×', '∥', '⊥']);
+  [/\\([{}])/g, (_, c) => (c === '{' ? '\uE002' : '\uE003')], [/\\%/g, '%'], [/(\^\{?)?\*/g, (m, p) => (p ? m : '·')], [/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, '$1'], [/\\mid\b/g, '∣']];
+const CT_OP = new Set(['+', '−', '=', '·', ':', '<', '>', '≤', '≥', '≠', '±', '∈', '∉', '∩', '∪', '×', '∥', '⊥', '∣']);
 const ctEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // √2, √x viết thẳng (không \sqrt{…}): căn phủ số hoặc một chữ ngay sau. Phạm vi dưới căn đánh dấu bằng \uE000 … \uE001
 export const ctTex = s => CT_TEX.reduce((t, [a, b]) => t.replace(a, b), String(s ?? '').trim())
   .replace(/([√∛])(?!\uE000)(\d+(?:[.,]\d+)?|[A-Za-zπ])/g, '$1\uE000$2\uE001').replace(/-/g, '−');
-const CT_BO = s => s.replace(/[\uE000\uE001]/g, ''); // bỏ dấu phạm vi căn (đếm, đọc)
+const CT_BO = s => s.replace(/[\uE000\uE001]/g, '').replace(/\uE002/g, '{').replace(/\uE003/g, '}'); // bỏ dấu phạm vi căn (đếm, đọc)
 
 // Tách công thức thành mảnh {t, sup, it (nghiêng), op (dấu hai ngôi, có cách hai bên)}
 export function ctPieces(src, { it = true } = {}) {
@@ -38,6 +38,7 @@ export function ctPieces(src, { it = true } = {}) {
       }
       if (c === '\uE000') { rad = true; continue; }
       if (c === '\uE001') { rad = false; if (out.length) out[out.length - 1].radEnd = true; continue; }
+      if (c === '\uE002' || c === '\uE003') { push(c === '\uE002' ? '{' : '}', sup); continue; } // \{ \} của tập hợp: giữ ngoặc
       if (c === '{' || c === '}' || c === '\\') continue;
       if (c === ' ') continue;
       push(c, sup);
@@ -95,7 +96,7 @@ export function ctSvg(src, cx, cy, F = 18, { cls = 'hs-so', fill = '', anchor = 
   return `<text class="${cls}" x="${+cx.toFixed(2)}" y="${+(cy + F * .35).toFixed(2)}" font-size="${F}" text-anchor="${anchor}"${fill ? ` fill="${fill}" style="fill:${fill}"` : ''}>${body}</text>`;
 }
 // HTML (dòng chữ dưới hình): số mũ thành <sup>
-export const ctHtml = src => ctEsc(ctTex(src)).replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => `<sup>${a ?? b}</sup>`)
+export const ctHtml = src => ctEsc(ctTex(src).replace(/\uE002/g, '{').replace(/\uE003/g, '}')).replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => `<sup>${a ?? b}</sup>`)
   .replace(/\uE000/g, '<span class="ct-rb">').replace(/\uE001/g, '</span>');
 // Lời đọc cho máy đọc màn hình: "x mũ 2 cộng 1"
 export const ctNoi = src => CT_BO(ctTex(String(src ?? '').replace(/\$/g, ''))).replace(/√/g, ' căn ').replace(/∛/g, ' căn bậc ba ').replace(/\^\{([^}]*)\}|\^(\d+|.)/g, (_, a, b) => ' mũ ' + (a ?? b) + ' ').replace(/\s+/g, ' ').trim();
@@ -149,7 +150,18 @@ if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined' &
 /* Công thức HTML cho thẻ trò chơi (02/12/2026, trò trong trạm làm giống artifact): chữ có chân kiểu SGK,
    biến nghiêng, số mũ, dấu cách quanh phép tính, dấu căn vẽ một nét kéo theo chiều cao, gạch trên phủ phần dưới căn. */
 const CTQ_RAD = '<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5L2.6 11L5.2 19.2L9.6 0.8L10.6 0.8" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+// Thẻ có chữ (03/12/2026): "Có $2$ trục", "Nợ 5 nghìn" — phần chữ giữ dấu cách, chữ đứng;
+// chỉ phần trong $…$ (hoặc cả thẻ khi không có chữ) mới vẽ như công thức.
+const CTQ_CHU = /\p{L}{2,}/u;
 export function ctHtmlToan(src) {
+  const s = String(src ?? '');
+  if (s.includes('$')) return `<span class="ctq">${s.split('$').map((p, j) => (j % 2 ? ctHtmlCt(p) : p ? `<span class="ctq-chu">${ctEsc(p)}</span>` : '')).join('')}</span>`;
+  if (/\s/.test(s.trim()) && CTQ_CHU.test(s) && !/\\[a-zA-Z]/.test(s)) return `<span class="ctq"><span class="ctq-chu">${ctEsc(s)}</span></span>`;
+  return ctHtmlCt(s);
+}
+function ctHtmlCt(src) {
+  // \overline{2ab}: số viết bằng chữ số, gạch ngang phía trên
+  if (/\\overline\s*\{/.test(src)) return `<span class="ctq">${String(src).split(/\\overline\s*\{([^{}]*)\}/).map((p, j) => (!p ? '' : j % 2 ? `<span class="ctq-ol">${ctHtmlCt(p)}</span>` : ctHtmlCt(p))).join('')}</span>`;
   let h = '', mo = 0;
   for (const q of ctPieces(src)) {
     if (q.t === '√' || q.t === '∛') { h += `<span class="ctq-rt">${q.t === '∛' ? '<sup class="ctq-ba">3</sup>' : ''}<span class="ctq-rs">${CTQ_RAD}</span><span class="ctq-rb">`; mo++; continue; }
@@ -168,7 +180,7 @@ export function ctTroCss(id, css) {
   const st = document.createElement('style');
   st.id = 'css-' + id;
   st.textContent = '.ctq{display:inline-block;white-space:nowrap;font-family:"NewCM Toan","Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;font-weight:400;line-height:1.15}' +
-    '.ctq i{font-style:italic}.ctq sup{font-size:.68em;vertical-align:.5em;line-height:0;margin-left:.02em}.ctq-op{margin:0 .2em}' +
+    '.ctq i{font-style:italic}.ctq-ol{display:inline-block;border-top:.07em solid currentColor;padding-top:.04em}.ctq-chu{white-space:pre-wrap;font-family:"Nunito",system-ui,sans-serif;font-weight:800;font-size:.86em}.ctq sup{font-size:.68em;vertical-align:.5em;line-height:0;margin-left:.02em}.ctq-op{margin:0 .2em}' +
     '.ctq-rt{display:inline-flex;flex-direction:row;align-items:stretch;vertical-align:middle;margin-left:.04em}.ctq-rs{display:block;flex:none;width:.55em;min-height:1.1em}' +
     '.ctq-rs svg{display:block;width:100%;height:100%;overflow:visible}.ctq-rb{display:inline-block;border-top:.08em solid currentColor;padding:.05em .08em 0 .04em}' +
     '.ctq-ba{font-size:.5em;margin-right:-.5em;vertical-align:.9em}' +
