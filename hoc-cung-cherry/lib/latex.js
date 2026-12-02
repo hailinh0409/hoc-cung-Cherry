@@ -1223,7 +1223,42 @@ function cotDocFields(source, error) {
   return p;
 }
 HINH_B.set('tap-nghiem', tapNghiemFields).set('cot-doc', cotDocFields);
+// Thẻ gộp (client/thegop.js, 02/12/2026): các thẻ đơn thức của một tổng, kéo chồng để gộp thẻ cùng phần biến.
+//   \hinhmau{the-gop}{the=3x^2y, 5x^2y, 2xy^2, -xy^2, 4xy^2}   — thẻ: hệ số nguyên (có thể âm, bỏ 1) + phần biến, hoặc một số
+//   \nhac{khac}{…}: lời nhắc khi em gộp hai thẻ khác phần biến.
+export function tgDonThuc(s) {
+  const t = String(s ?? '').replace(/\s+/g, '').replace(/−/g, '-');
+  const m = /^([+-]?)(\d*)((?:[a-z](?:\^\{?\d+\}?)?)*)$/.exec(t);
+  if (!t || !m || (!m[2] && !m[3])) return null;
+  const c = (m[1] === '-' ? -1 : 1) * (m[2] ? +m[2] : 1);
+  if (c === 0) return null;
+  const mu = {};
+  for (const [, x, e] of m[3].matchAll(/([a-z])(?:\^\{?(\d+)\}?)?/g)) mu[x] = (mu[x] || 0) + (e ? +e : 1);
+  const v = Object.keys(mu).sort().map(x => x + (mu[x] === 1 ? '' : '^' + mu[x])).join('');
+  return { c, v };
+}
+function theGopFields(source, error) {
+  const p = { the: [], c: [], v: [], k: [], loai: [], nhacKhoa: ['khac'] };
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*([\s\S]*)$/.exec(field) || [];
+    if (key !== 'the') { error('Hình the-gop chỉ có tham số the= (các thẻ đơn thức, ngăn bằng dấu phẩy)'); continue; }
+    p.the = tachDanhSach(value).map(c => c.replace(/^\$(.*)\$$/, '$1').trim()).filter(Boolean);
+  }
+  if (p.the.length < 2 || p.the.length > 8) error('Hình the-gop cần 2–8 thẻ');
+  for (const t of p.the) {
+    const d = tgDonThuc(t);
+    if (!d) { error('Hình the-gop: thẻ ' + t + ' không phải đơn thức thu gọn có hệ số nguyên khác 0 (vd 3x^2y, -xy^2, 7)'); p.c.push(1); p.v.push(''); p.k.push(0); continue; }
+    if (plDai(t) > 10) error('Hình the-gop: thẻ ' + t + ' dài quá (tối đa 10 kí tự)');
+    let k = p.loai.indexOf(d.v);
+    if (k < 0) { k = p.loai.length; p.loai.push(d.v); }
+    p.c.push(d.c); p.v.push(d.v); p.k.push(k);
+  }
+  if (p.loai.length > 6) error('Hình the-gop: tối đa 6 loại phần biến');
+  if (p.the.length && p.loai.length === p.the.length) error('Hình the-gop: cần ít nhất hai thẻ cùng phần biến để gộp');
+  return p;
+}
 HINH_B.set('phan-loai', phanLoaiFields).set('dien-tich', dienTichFields); // nhóm E: \lamhinh + chọn → Kiểm tra như nhóm B
+HINH_B.set('the-gop', theGopFields); // trò Thẻ gộp trong trạm (client/thegop.js)
 HINH_B.set('luoi', luoiFields).set('doi-xung', doiXungFields).set('chon-chu', chonChuFields); // nhóm G: lưới ô vuông, đối xứng, chọn cụm chữ (lib/luoi.js)
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);

@@ -21,6 +21,7 @@ import { dienTich, dienTichPick, dienTichReady, dienTichCheck, dienTichFinish } 
 import { luoi, luoiPick, luoiReady, luoiCheck, luoiFinish } from './luoi.js';
 import { doiXung, doiXungPick, doiXungReady, doiXungCheck, doiXungFinish } from './doixung.js';
 import { chonChu, chonChuPick, chonChuReady, chonChuCheck, chonChuFinish } from './chonchu.js';
+import { theGop, theGopPick, theGopReady, theGopCheck, theGopFinish } from './thegop.js';
 
 // Hình mẫu có thao tác kéo/chạm thẻ (lượt \lamhinh): vẽ, xử lý một lần đặt thẻ, làm hộ khi bỏ qua.
 // Mọi hình đều có check: chạm/kéo chỉ để chọn (pick), nút dưới thành "Kiểm tra" khi ready()/can() đúng, bấm mới chấm (check).
@@ -42,6 +43,8 @@ export const KEO_THA = {
   luoi: { draw: luoi, pick: luoiPick, ready: luoiReady, check: luoiCheck, finish: luoiFinish, keo: '', hint: 'Chạm trên hình' },
   'doi-xung': { draw: doiXung, pick: doiXungPick, ready: doiXungReady, check: doiXungCheck, finish: doiXungFinish, keo: '', hint: 'Chạm chọn hình' },
   'chon-chu': { draw: chonChu, pick: chonChuPick, ready: chonChuReady, check: chonChuCheck, finish: chonChuFinish, keo: '', hint: 'Chạm chọn cụm chữ' },
+  // trò trong trạm (02/12/2026): Thẻ gộp — kéo thẻ chồng lên thẻ cùng phần biến để gộp
+  'the-gop': { draw: theGop, pick: theGopPick, ready: theGopReady, check: theGopCheck, finish: theGopFinish, keo: 'Kéo thẻ chồng lên thẻ khác nhé!' },
   // nhóm D (30/11/2026): chọn rồi Kiểm tra như tinh-buoc (kiểu can)
   'tap-nghiem': { draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish, hint: 'Chọn trên hình' },
   'cot-doc': { draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish, hint: 'Chọn số để chia' },
