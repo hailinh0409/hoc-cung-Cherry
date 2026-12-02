@@ -117,7 +117,7 @@ test('hình mẫu chạm nhiều mục: chọn đúng mà chưa đủ thì chờ
 test('bật màn theo bước đúng các bài đã duyệt, theo mã bài', () => {
   const src = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
   const set = src.match(/MAN_BUOC=new Set\(\[([^\]]*)\]\)/)[1].match(/k\d+-(?:b\d+|c\d+-lt\d+)/g);
-  assert.deepEqual(set.sort(), ['k6-b1', 'k6-b10', 'k6-b11', 'k6-b12', 'k6-b13', 'k6-b14', 'k6-b15', 'k6-b16', 'k6-b17', 'k6-b18', 'k6-b19', 'k6-b2', 'k6-b20', 'k6-b21', 'k6-b22', 'k6-b3', 'k6-b4', 'k6-b5', 'k6-b6', 'k6-b7', 'k6-b8', 'k6-b9', 'k6-c1-lt1', 'k6-c1-lt2', 'k6-c2-lt1', 'k6-c2-lt2', 'k6-c3-lt1', 'k6-c3-lt2', 'k6-c4-lt1', 'k6-c5-lt1', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b2', 'k8-b3', 'k8-b4', 'k8-b5', 'k8-b8', 'k8-c1-lt1', 'k8-c1-lt2']);
+  assert.deepEqual(set.sort(), ['k6-b1', 'k6-b10', 'k6-b11', 'k6-b12', 'k6-b13', 'k6-b14', 'k6-b15', 'k6-b16', 'k6-b17', 'k6-b18', 'k6-b19', 'k6-b2', 'k6-b20', 'k6-b21', 'k6-b22', 'k6-b23', 'k6-b3', 'k6-b4', 'k6-b5', 'k6-b6', 'k6-b7', 'k6-b8', 'k6-b9', 'k6-c1-lt1', 'k6-c1-lt2', 'k6-c2-lt1', 'k6-c2-lt2', 'k6-c3-lt1', 'k6-c3-lt2', 'k6-c4-lt1', 'k6-c5-lt1', 'k7-b12', 'k7-b18', 'k8-b1', 'k8-b2', 'k8-b3', 'k8-b4', 'k8-b5', 'k8-b8', 'k8-c1-lt1', 'k8-c1-lt2']);
   assert.match(src, /buoc:manBuoc\(t\)/);
 });
 

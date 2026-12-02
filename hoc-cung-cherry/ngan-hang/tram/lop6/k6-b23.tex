@@ -1,0 +1,592 @@
+% =====================================================================
+% Toán 6 · Bài 23 (KNTT): Mở rộng phân số. Phân số bằng nhau. Gemini soạn theo docs/ban-do-tram/quy-tac-gemini.md, Claude nạp 03/12/2026.
+% Câu chuyện xuyên suốt: nhóm 6 bạn bán đồ thủ công bị lỗ 4 triệu đồng (-4 triệu đồng), chia đều cho 6 bạn (chưa có ảnh tình huống: Sáu bạn ngồi quanh bàn có sổ ghi chép và đồ thủ công, đang bàn bạc).
+%   Trạm 1 viết kết quả phép chia thành phân số -4/6; trạm 4 khép vòng rút gọn về phân số tối giản mẫu dương -2/3 (triệu đồng).
+% Trò Góc đố: trạm 1 Phân loại (phân số / không phải) + Lật thẻ (phép chia ↔ phân số);
+%   trạm 2 Lật thẻ (cặp phân số bằng nhau) + Ai nói sai? (xét -3/5 và 6/-10);
+%   trạm 3 Phân loại (bằng -2/3 hay 2/3) + Ai nói sai? (biến đổi -4/6);
+%   trạm 4 Phân loại (tối giản / chưa tối giản) + Lật thẻ (phân số ↔ tối giản mẫu dương) + Két sắt cuối bài (nối đủ 4 trạm).
+% Mỗi trạm 8 câu lấy sao (2 \vuasuc, 3 câu exfb có tham số), mọi câu có \goiy.
+% \cannho dùng: k6-b11:2, k6-b11:3, k6-b16:1, k6-b16:2, k6-b17:1.
+% Mã bài: k6-b23 · phan: dai-so
+% =====================================================================
+\chude{Mở rộng phân số. Phân số bằng nhau}
+
+\begin{lythuyet}
+\dinhnghia{Phân số}{Với $a,\,b\in\mathbb{Z}$ và $b\ne 0$, ta gọi $\frac{a}{b}$ là một phân số, trong đó $a$ là tử số (tử) và $b$ là mẫu số (mẫu) của phân số. \\ Phân số $\frac{a}{b}$ là kết quả của phép chia số nguyên $a$ cho số nguyên $b$ ($b\ne 0$).}
+\quytac{Hai phân số bằng nhau}{Hai phân số $\frac{a}{b}$ và $\frac{c}{d}$ ($a,\,b,\,c,\,d\in\mathbb{Z}$, $b\ne 0$, $d\ne 0$) gọi là bằng nhau, viết là $\frac{a}{b}=\frac{c}{d}$, nếu \[a\cdot d = b\cdot c\]}
+\tinhchat{Tính chất 1 của phân số}{Nhân cả tử và mẫu của $\frac{a}{b}$ ($a,\,b\in\mathbb{Z}$, $b\ne 0$) với cùng một số nguyên $m\ne 0$ thì được phân số bằng phân số đã cho \[\frac{a}{b}=\frac{a\cdot m}{b\cdot m}\]}
+\tinhchat{Tính chất 2 của phân số}{Chia cả tử và mẫu của $\frac{a}{b}$ ($a,\,b\in\mathbb{Z}$, $b\ne 0$) cho cùng một ước chung $n$ của $a$ và $b$ thì được phân số bằng phân số đã cho \[\frac{a}{b}=\frac{a : n}{b : n}\]}
+\dinhnghia{Phân số tối giản}{Phân số $\frac{a}{b}$ ($a,\,b\in\mathbb{Z}$, $b\ne 0$) là phân số tối giản nếu $a$ và $b$ không có ước chung nào khác $1$ và $-1$.}
+\quytac{Rút gọn về phân số tối giản mẫu dương}{Bước $1$, nếu mẫu âm thì nhân cả tử và mẫu với $-1$ để được mẫu dương. \\ Bước $2$, tìm ƯCLN của phần số tự nhiên của tử và mẫu, rồi chia cả tử và mẫu cho ƯCLN đó.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết phân số có tử hoặc mẫu âm}
+\muctieu{Đọc, viết phân số có tử số hoặc mẫu số là số nguyên âm.}
+\yccd{Nhận biết được phân số với tử số hoặc mẫu số là số nguyên âm. Nhận biết được khái niệm hai phân số bằng nhau và nhận biết được quy tắc bằng nhau của hai phân số. Nêu được hai tính chất cơ bản của phân số. So sánh được hai phân số cho trước. Nhận biết được số đối của một phân số. Nhận biết được hỗn số dương.}
+\cannho{k6-b17:1}{Chia hết hai số nguyên}
+\cherry{Chào \ten! $6$ bạn lỗ $4$ triệu, chia đều. Mỗi bạn ghi sao?}
+\begin{thu}{Lỗ $4$ triệu đồng được ghi bằng số nguyên nào?}
+\dung{$-4$}{Lỗ $4$ triệu là âm $4$ triệu, ghi là $-4$.}
+\sai{$4$}{Lãi mới ghi số dương $4$. Khoản lỗ được ghi bằng số nguyên âm.}
+\sai{$-6$}{$6$ là số bạn trong nhóm, không phải số tiền bị lỗ.}
+\end{thu}
+\cherry{$4$ chia $6$ viết là $\frac{4}{6}$. Còn $-4$ chia $6$?}
+\begin{thu}{Theo cách viết đó, phép chia $-4$ cho $6$ viết thành phân số nào?}
+\dung{$\frac{-4}{6}$}{Số bị chia $-4$ viết ở trên gạch ngang, số chia $6$ viết ở dưới.}
+\sai{$\frac{6}{-4}$}{Đảo ngược rồi. Số bị chia viết ở trên, số chia viết ở dưới.}
+\sai{$\frac{4}{6}$}{Quên dấu trừ của $-4$ rồi. Khoản lỗ mang dấu âm.}
+\end{thu}
+\cherry{Đúng! Tử và mẫu giờ có thể âm.}
+\dinhnghia{Phân số}{Với $a,\,b\in\mathbb{Z}$ và $b\ne 0$, ta gọi $\frac{a}{b}$ là một phân số, trong đó $a$ là tử số (tử) và $b$ là mẫu số (mẫu) của phân số. \\ Phân số $\frac{a}{b}$ là kết quả của phép chia số nguyên $a$ cho số nguyên $b$ ($b\ne 0$).}
+\cherry{Có một điều kiện không bao giờ được quên khi viết phân số.}
+\luuy{Mẫu số của phân số luôn phải khác $0$ ($b\ne 0$).}
+\cherry{Còn số nguyên thì sao? Mọi số nguyên đều chia hết cho $1$.}
+\luuy{Mọi số nguyên $a$ đều có thể viết dưới dạng phân số là $\frac{a}{1}$.}
+\cherry{Cách viết nào là phân số? Xếp thử nào!}
+\hinhrieng{\hinhmau{phan-loai}{o=Là phân số: -3/4|5/-7|0/3|-2/-5; o=Không phải: 4/0|1,5/2|-3/0,5}}
+\lamhinh{Kéo mỗi cách viết vào đúng ô!}{Chuẩn! Tử và mẫu đều phải là số nguyên, và mẫu khác $0$.}{Kiểm tra hai điều kiện, tử và mẫu là số nguyên và mẫu khác $0$.}
+\nhac{0/3}{Tử bằng $0$ vẫn là phân số, miễn mẫu khác $0$!}
+\nhac{4/0}{Mẫu số bằng $0$ nên không phải phân số!}
+\nhac{1,5/2}{$1{,}5$ không phải số nguyên!}
+\nhac{-3/0,5}{$0{,}5$ không phải số nguyên!}
+\cherry{Thử chỉ ra tử và mẫu của một phân số có mẫu âm nhé, \ten!}
+\begin{thu}{Phân số $\frac{5}{-8}$ có tử số và mẫu số là?}
+\dung{Tử là $5$, mẫu là $-8$}{Số viết trên gạch ngang là tử số, số viết dưới là mẫu số.}
+\sai{Tử là $-8$, mẫu là $5$}{Nhầm vị trí rồi. Tử số luôn nằm trên gạch ngang, mẫu số nằm dưới.}
+\sai{Tử là $-5$, mẫu là $8$}{Dấu trừ đang nằm ở mẫu số, nên tử là $5$ và mẫu là $-8$.}
+\end{thu}
+\cherry{Tử chia hết cho mẫu thì sao? Xem nhé!}
+\vidu{Viết phép chia $(-12)$ cho $4$ dưới dạng phân số rồi tính kết quả.}{Phép chia $(-12)$ cho $4$ viết dưới dạng phân số là $\frac{-12}{4}$. \\ Vì $(-12) : 4 = -3$ nên $\frac{-12}{4} = -3$.}
+\cherry{Ghép phép chia với phân số! Coi chừng bẫy.}
+\hinhrieng{\hinhmau{lat-the}{cap=$-7$ chia $9$|-7/9; cap=$9$ chia $-7$|9/-7; cap=$-6$ chia $2$|-3}}
+\lamhinh{Lật phép chia và kết quả tương ứng!}{Chuẩn! Số bị chia đứng trên, số chia đứng dưới.}{Nhớ số bị chia là tử số, số chia là mẫu số.}
+\nhac{-7/9}{Tử là $-7$, mẫu là $9$ thì phép chia nào đúng?}
+\nhac{9/-7}{Tử là $9$, mẫu là $-7$ thì phép chia nào đúng?}
+\nhac{-3}{Phép chia nào ra thương bằng $-3$?}
+\cherry{Tử và mẫu đều âm thì sao, \ten?}
+\begin{thu}{Phân số $\frac{-15}{-3}$ bằng số nguyên nào?}
+\dung{$5$}{$(-15) : (-3) = 5$, hai số nguyên cùng dấu chia nhau ra dương.}
+\sai[k6-b17:1]{$-5$}{Chia hai số nguyên cùng dấu âm thì thương mang dấu dương, không mang dấu âm.}
+\sai{$-12$}{Phân số biểu thị phép chia tử cho mẫu, không phải phép cộng hay trừ.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = -ngaunhien(2, 15)
+%@ b = ngaunhien(3, 19)
+%@ dieukien: abs(a) != b
+Phân số $\frac{{{a}}}{{{b}}}$ có tử số và mẫu số lần lượt là
+\choice{\True ${{a}}$ và ${{b}}$}{${{b}}$ và ${{a}}$ \sai{Nhầm thứ tự rồi. Tử số nằm trên gạch ngang, mẫu số nằm dưới.}}{${{-a}}$ và ${{-b}}$ \sai{Dấu trừ đang nằm ở tử số ${{a}}$, không nằm ở mẫu số ${{b}}$.}}{${{-a}}$ và ${{b}}$ \sai{Quên dấu trừ ở tử số rồi.}}
+\goiy{Số nằm trên gạch ngang là tử số, số nằm dưới là mẫu số.}
+\loigiai{Trong phân số $\frac{{{a}}}{{{b}}}$, tử số là ${{a}}$ và mẫu số là ${{b}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+Cách viết nào sau đây \textbf{không} cho ta một phân số?
+\choice{\True $\frac{-7}{0}$}{$\frac{0}{-7}$ \sai{Tử số bằng $0$ và mẫu số $-7\ne 0$ nên đây vẫn là một phân số.}}{$\frac{-3}{-8}$ \sai{Cả tử và mẫu đều là số nguyên, mẫu $-8\ne 0$ nên đây là phân số.}}{$\frac{5}{-1}$ \sai{Cả tử và mẫu đều là số nguyên, mẫu $-1\ne 0$ nên đây là phân số.}}
+\goiy{Kiểm tra hai điều kiện, tử và mẫu là số nguyên, mẫu khác $0$.}
+\loigiai{Phân số phải có mẫu số khác $0$, nên $\frac{-7}{0}$ không phải là phân số.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 19)
+%@ b = -ngaunhien(2, 15)
+%@ dieukien: a != abs(b)
+Viết phép chia số nguyên ${{a}}$ cho số nguyên $({{b}})$ dưới dạng phân số. Mẫu số của phân số đó là bao nhiêu?
+\shortans{{{b}}}
+\saithuong{{{a}}}{${{a}}$ là số bị chia nên là tử số. Đề hỏi mẫu số.}
+\saithuong{{{-b}}}{Quên dấu trừ của số chia $({{b}})$ rồi.}
+\goiy{Trong phép chia $a$ cho $b$, số chia $b$ là mẫu số.}
+\loigiai{Phép chia ${{a}}$ cho $({{b}})$ viết thành $\frac{{{a}}}{{{b}}}$, có mẫu số là ${{b}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = -ngaunhien(2, 15)
+%@ b = -ngaunhien(2, 15)
+%@ dieukien: a != b
+Phân số nào biểu diễn kết quả của phép chia $({{a}})$ cho $({{b}})$?
+\choice{\True $\frac{{{a}}}{{{b}}}$}{$\frac{{{b}}}{{{a}}}$ \sai{Đảo ngược rồi. Số bị chia $({{a}})$ ở tử số, số chia $({{b}})$ ở mẫu số.}}{$\frac{{{-a}}}{{{b}}}$ \sai{Số bị chia là ${{a}}$, giữ nguyên dấu âm ở tử số.}}{$\frac{{{a}}}{{{-b}}}$ \sai{Số chia là ${{b}}$, giữ nguyên dấu âm ở mẫu số.}}
+\goiy{Số bị chia viết ở tử số, số chia viết ở mẫu số.}
+\loigiai{Phép chia $({{a}})$ cho $({{b}})$ được viết dưới dạng phân số là $\frac{{{a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ q = -ngaunhien(2, 9)
+%@ b = chon(-7, -5, -4, -3, 3, 4, 5, 7)
+%@ a = q * b
+%@ dieukien: a - b != q && a - b != -q
+Phân số $\frac{{{a}}}{{{b}}}$ bằng số nguyên nào?
+\shortans{{{q}}}
+\saithuong{{{-q}}}{Kiểm tra lại dấu của thương khi chia hai số nguyên nhé.}
+\saithuong{{{a-b}}}{Phân số biểu thị phép chia tử cho mẫu, không phải phép trừ.}
+\goiy{Tính phép chia tử số cho mẫu số, chú ý dấu của hai số nguyên.}
+\loigiai{$\frac{{{a}}}{{{b}}} = {{~a}} : {{~b}} = {{q}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Phân số $\frac{0}{-5}$ có tử số bằng $0$ và mẫu số bằng $-5$}{Cách viết $\frac{2{,}5}{-4}$ là một phân số}{\True Mọi số nguyên $a$ đều viết được thành phân số $\frac{a}{1}$}{Trong phân số $\frac{-3}{7}$, mẫu số là $-3$}
+\goiy{Phân số có tử và mẫu đều là số nguyên, mẫu khác $0$, tử ở trên và mẫu ở dưới.}
+\loigiai{$\frac{0}{-5}$ là phân số có tử $0$, mẫu $-5$. Cách viết $\frac{2{,}5}{-4}$ không phải phân số vì $2{,}5$ không phải số nguyên. Mọi số nguyên $a$ đều viết thành $\frac{a}{1}$. Trong $\frac{-3}{7}$, $-3$ là tử số còn $7$ là mẫu số.}
+\end{extf}
+
+\begin{ex}
+%@ n = ngaunhien(3, 9)
+%@ m = ngaunhien(2, 11)
+%@ dieukien: m != n && m % n != 0
+Nhóm gồm ${{n}}$ bạn cùng góp vốn mở quầy bán nước, cuối tháng bị lỗ ${{m}}$ triệu đồng (ghi là ${{-m}}$ triệu đồng) và chia đều cho cả nhóm. Phân số biểu thị số tiền thu được của mỗi bạn (đơn vị triệu đồng) là
+\choice{\True $\frac{{{-m}}}{{{n}}}$}{$\frac{{{m}}}{{{n}}}$ \sai{Lỗ ${{m}}$ triệu đồng phải ghi bằng số nguyên âm ${{-m}}$.}}{$\frac{{{n}}}{{{-m}}}$ \sai{Đảo ngược rồi. Ta lấy số tiền chia cho số bạn.}}{$\frac{{{-n}}}{{{m}}}$ \sai{Nhầm giữa số tiền bị lỗ và số bạn trong nhóm rồi.}}
+\goiy{Lấy số tiền ghi bằng số âm chia đều cho số bạn.}
+\loigiai{Chia đều ${{-m}}$ triệu đồng cho ${{n}}$ bạn, mỗi bạn nhận được $\frac{{{-m}}}{{{n}}}$ triệu đồng.}
+\end{ex}
+
+\begin{exfb}
+%@ v = ngaunhien(3, 12)
+%@ t = ngaunhien(2, 8)
+%@ a = v * t
+Một tàu lặn đi từ mặt nước xuống độ sâu ${{a}}$ m (ghi là ${{-a}}$ m) trong ${{t}}$ phút với tốc độ đều. Biểu thị sự thay đổi độ cao mỗi phút bằng phân số $\frac{{{-a}}}{{{t}}}$. Giá trị số nguyên của phân số đó là bao nhiêu?
+\shortans{{{-v}}}
+\saithuong{{{v}}}{Tàu đi xuống sâu nên độ cao thay đổi mang dấu âm.}
+\saithuong{{{-a}}}{Đó là tổng độ sâu sau ${{t}}$ phút. Cần chia cho ${{t}}$.}
+\goiy{Tính phép chia $({{{-a}}})$ cho ${{t}}$.}
+\loigiai{$\frac{{{-a}}}{{{t}}} = ({{{-a}}}) : {{t}} = {{-v}}$ (m).}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhận ra hai phân số bằng nhau}
+\muctieu{Kiểm tra hai phân số bằng nhau bằng quy tắc $a\cdot d = b\cdot c$.}
+\yccd{Nhận biết được phân số với tử số hoặc mẫu số là số nguyên âm. Nhận biết được khái niệm hai phân số bằng nhau và nhận biết được quy tắc bằng nhau của hai phân số. Nêu được hai tính chất cơ bản của phân số. So sánh được hai phân số cho trước. Nhận biết được số đối của một phân số. Nhận biết được hỗn số dương.}
+\cannho{k6-b16:1}{Nhân hai số nguyên khác dấu}
+\cannho{k6-b16:2}{Nhân hai số nguyên cùng dấu}
+\cannho{k6-b17:1}{Chia hết hai số nguyên}
+\cherry{$\frac{1}{2} = \frac{2}{4}$. Nhân chéo thử xem!}
+\begin{thu}{Với $\frac{1}{2}$ và $\frac{2}{4}$, hai tích chéo $1\cdot 4$ và $2\cdot 2$ thế nào?}
+\dung{Bằng nhau, cùng bằng $4$}{$1\cdot 4 = 4$ và $2\cdot 2 = 4$.}
+\sai{Khác nhau}{Tính lại $1\cdot 4$ và $2\cdot 2$ xem hai tích đó ra mấy.}
+\sai{Cùng bằng $8$}{Ta nhân tử này với mẫu kia, không phải nhân cả ba số.}
+\end{thu}
+\cherry{Còn hai phân số không bằng nhau như $\frac{1}{2}$ và $\frac{2}{3}$ thì sao?}
+\begin{thu}{Tính hai tích chéo $1\cdot 3$ và $2\cdot 2$ của $\frac{1}{2}$ và $\frac{2}{3}$.}
+\dung{$3$ và $4$, khác nhau}{Hai phân số không bằng nhau nên hai tích chéo khác nhau.}
+\sai{$3$ và $3$, bằng nhau}{Tích thứ hai là $2\cdot 2 = 4$, khác với $3$.}
+\sai{$2$ và $6$, khác nhau}{Nhân chéo là lấy tử này nhân mẫu kia, tức $1\cdot 3$ và $2\cdot 2$.}
+\end{thu}
+\cherry{Đúng! Nhân chéo dùng được cả khi có số âm.}
+\quytac{Hai phân số bằng nhau}{Hai phân số $\frac{a}{b}$ và $\frac{c}{d}$ ($a,\,b,\,c,\,d\in\mathbb{Z}$, $b\ne 0$, $d\ne 0$) gọi là bằng nhau, viết là $\frac{a}{b}=\frac{c}{d}$, nếu \[a\cdot d = b\cdot c\]}
+\cherry{Khi có số âm, dấu của hai tích rất dễ nhầm đấy!}
+\luuy{Nhân đúng cặp chéo (tử này nhân mẫu kia) và cẩn thận dấu của tích hai số nguyên.}
+\cherry{Lật hai thẻ ghi hai phân số bằng nhau nhé! Coi chừng bẫy dấu.}
+\hinhrieng{\hinhmau{lat-the}{cap=-1/2|2/-4; cap=1/2|-3/-6; cap=-2/3|-4/6}}
+\lamhinh{Lật hai phân số bằng nhau!}{Chuẩn! Cậu kiểm tra dấu rất chắc.}{Tính hai tích chéo $a\cdot d$ và $b\cdot c$ xem có bằng nhau không.}
+\nhac{-1/2}{Tính tích chéo, xem phân số nào khớp với $\frac{-1}{2}$!}
+\nhac{-3/-6}{Tử âm, mẫu âm. Tích chéo với phân số nào cùng dấu?}
+\nhac{2/-4}{$(-1)\cdot(-4) = 2\cdot 2 = 4$!}
+\nhac{-4/6}{$(-2)\cdot 6 = 3\cdot(-4) = -12$!}
+\cherry{Kiểm tra thử một cặp phân số âm nhé, \ten!}
+\begin{thu}{Hai phân số $\frac{-2}{3}$ và $\frac{4}{-6}$ có bằng nhau không?}
+\dung{Bằng nhau, vì $(-2)\cdot(-6) = 3\cdot 4 = 12$}{Hai tích chéo đều bằng $12$.}
+\sai[k6-b16:2]{Không bằng nhau, vì $(-2)\cdot(-6) = -12$}{Tích hai số nguyên cùng dấu âm phải dương. Tính lại $(-2)\cdot(-6)$ nhé.}
+\sai[k6-b16:1]{Không bằng nhau, vì $(-2)\cdot 4 \ne 3\cdot(-6)$}{Đó là tử nhân tử và mẫu nhân mẫu. Quy tắc là nhân chéo tử này với mẫu kia.}
+\end{thu}
+\cherry{Nhân chéo còn giúp tìm $x$. Xem nhé!}
+\vidu{Tìm số nguyên $x$ biết $\frac{x}{6} = \frac{-5}{10}$.}{Vì $\frac{x}{6} = \frac{-5}{10}$ nên \[x\cdot 10 = 6\cdot(-5)\] \[x\cdot 10 = -30\] \[x = (-30) : 10 = -3\]}
+\cherry{Đến lượt cậu tìm $x$ nhé, \ten!}
+\begin{thu}{Tìm số nguyên $x$ biết $\frac{-3}{4} = \frac{x}{-8}$.}
+\dung{$x = 6$}{$(-3)\cdot(-8) = 4\cdot x$ nên $24 = 4\cdot x$, suy ra $x = 24 : 4 = 6$.}
+\sai[k6-b16:2]{$x = -6$}{Tích $(-3)\cdot(-8)$ là tích hai số âm nên bằng $24$, không phải $-24$.}
+\sai[k6-b17:1]{$x = 24$}{$24$ mới là $4\cdot x$. Còn phải chia cho $4$ để tìm $x$.}
+\end{thu}
+\cherry{Bốn bạn kiểm tra $\frac{-3}{5}$ và $\frac{6}{-10}$. Ai nói sai?}
+\hinhrieng{\hinhmau{noi-sai}{de=Xét $\frac{-3}{5}$ và $\frac{6}{-10}$; ban=An: $(-3)\cdot(-10)=30$; ban=Bình: Tích $5\cdot 6$ bằng $30$; ban=!Chi: Không bằng vì khác dấu; ban=Dũng: Hai phân số bằng nhau}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Cả hai tích chéo đều bằng $30$ nên hai phân số bằng nhau.}{Tính hai tích chéo $a\cdot d$ và $b\cdot c$ rồi so sánh.}
+\nhac{Chi}{Đừng nhìn vị trí dấu trừ vội! Tính hai tích chéo xem có bằng nhau không.}
+\nhac{An}{Hai số âm nhân nhau ra dương, $(-3)\cdot(-10) = 30$ là đúng.}
+\nhac{Bình}{$5\cdot 6 = 30$ là đúng.}
+\nhac{Dũng}{Hai tích chéo cùng bằng $30$ nên hai phân số bằng nhau.}
+
+\begin{ex}
+\vuasuc
+Theo quy tắc bằng nhau của hai phân số, $\frac{a}{b} = \frac{c}{d}$ ($a,\,b,\,c,\,d\in\mathbb{Z}$, $b\ne 0$, $d\ne 0$) khi và chỉ khi
+\choice{\True $a\cdot d = b\cdot c$}{$a\cdot c = b\cdot d$ \sai{Đây là tử nhân tử, mẫu nhân mẫu. Phải nhân chéo tử này với mẫu kia.}}{$a\cdot b = c\cdot d$ \sai{Đây là tử nhân mẫu của cùng một phân số. Phải nhân chéo hai phân số.}}{$a + d = b + c$ \sai{Quy tắc dùng phép nhân chéo, không phải phép cộng.}}
+\goiy{Nhân chéo tử của phân số này với mẫu của phân số kia.}
+\loigiai{Hai phân số $\frac{a}{b}$ và $\frac{c}{d}$ bằng nhau nếu $a\cdot d = b\cdot c$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = -chon(1, 2, 3, 5)
+%@ b = chon(2, 3, 4, 7)
+%@ k = chon(2, 3, 4)
+%@ dieukien: ucln(abs(a), b) == 1 && b + k != b * k
+Phân số nào sau đây bằng phân số $\frac{{{a}}}{{{b}}}$?
+\choice{\True $\frac{{{-a*k}}}{{{-b*k}}}$}{$\frac{{{-a*k}}}{{{b*k}}}$ \sai{Kiểm tra dấu hai tích chéo, một bên âm còn một bên dương.}}{$\frac{{{a*k}}}{{{-b*k}}}$ \sai{Kiểm tra dấu hai tích chéo, một bên dương còn một bên âm.}}{$\frac{{{a+k}}}{{{b+k}}}$ \sai{Thử nhân chéo xem hai tích có bằng nhau không.}}
+\goiy{Kiểm tra từng phương án bằng quy tắc $a\cdot d = b\cdot c$, chú ý dấu.}
+\loigiai{Vì $({{a}})\cdot ({{{-b*k}}}) = {{-a*b*k}}$ và ${{b}}\cdot ({{{-a*k}}}) = {{-a*b*k}}$ nên $\frac{{{a}}}{{{b}}} = \frac{{{-a*k}}}{{{-b*k}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(1, 2, 3)
+%@ q = chon(2, 3, 4)
+%@ k = chon(2, 3)
+%@ m = chon(3, 4, 5)
+%@ dieukien: ucln(p, q) == 1 && m != k && p * m * q * k <= 120
+Tìm số nguyên $x$ biết $\frac{x}{{{q*k}}} = \frac{{{-p*m}}}{{{q*m}}}$.
+\shortans{{{-p*k}}}
+\saithuong{{{p*k}}}{Kiểm tra lại dấu khi nhân số dương với số âm nhé.}
+\saithuong{{{-p*m}}}{Chưa nhân chéo đúng cặp tử này với mẫu kia rồi.}
+\goiy{Dùng quy tắc nhân chéo $x\cdot {{q*m}} = {{q*k}}\cdot ({{{-p*m}}})$, rồi chia cho ${{q*m}}$.}
+\loigiai{Ta có $x\cdot {{q*m}} = {{q*k}}\cdot ({{{-p*m}}}) = {{-p*m*q*k}}$, suy ra $x = ({{{-p*m*q*k}}}) : {{q*m}} = {{-p*k}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = -chon(2, 3, 4, 5)
+%@ b = chon(3, 5, 7)
+%@ k = chon(2, 3, 4)
+%@ dieukien: ucln(abs(a), b) == 1
+Tìm số nguyên $x$ biết $\frac{{{a}}}{{{b}}} = \frac{{{-a*k}}}{x}$.
+\shortans{{{-b*k}}}
+\saithuong{{{b*k}}}{Kiểm tra lại dấu khi chia số dương cho số âm $({{a}})$ nhé.}
+\saithuong{{{-a*k}}}{Thay vào đề kiểm tra lại hai tích chéo xem có bằng nhau không.}
+\goiy{Viết $({{a}})\cdot x = {{b}}\cdot {{{-a*k}}}$, rồi tìm $x$ bằng phép chia.}
+\loigiai{Ta có $({{a}})\cdot x = {{b}}\cdot {{{-a*k}}} = {{-a*b*k}}$, suy ra $x = {{-a*b*k}} : ({{a}}) = {{-b*k}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\frac{-3}{5} = \frac{6}{-10}$}{$\frac{-2}{7} = \frac{-4}{-14}$}{\True $\frac{-4}{-6} = \frac{2}{3}$}{$\frac{1}{4} = \frac{2}{5}$}
+\goiy{Kiểm tra từng cặp bằng hai tích chéo $a\cdot d$ và $b\cdot c$.}
+\loigiai{$(-3)\cdot(-10) = 5\cdot 6 = 30$ (đúng); $(-2)\cdot(-14) = 28 \ne 7\cdot(-4) = -28$ (sai); $(-4)\cdot 3 = (-6)\cdot 2 = -12$ (đúng); $1\cdot 5 = 5 \ne 4\cdot 2 = 8$ (sai).}
+\end{extf}
+
+\begin{ex}
+%@ a = -chon(2, 3, 5)
+%@ d = chon(4, 6, 8, 9)
+%@ b = chon(2, 3, 4, 6)
+%@ c = (a * d) / b
+%@ dieukien: (a * d) % b == 0 && abs(a) != b && abs(a) != abs(c) && b != d && abs(c) != d
+Từ đẳng thức $({{a}})\cdot {{d}} = {{b}}\cdot ({{c}})$, cặp phân số nào sau đây bằng nhau?
+\choice{\True $\frac{{{a}}}{{{b}}} = \frac{{{c}}}{{{d}}}$}{$\frac{{{a}}}{{{d}}} = \frac{{{b}}}{{{c}}}$ \sai{Nhân chéo cho $({{a}})\cdot ({{c}})$ và ${{d}}\cdot {{b}}$, khác với đẳng thức đã cho.}}{$\frac{{{a}}}{{{c}}} = \frac{{{d}}}{{{b}}}$ \sai{Nhân chéo cho $({{a}})\cdot {{b}}$ và $({{c}})\cdot {{d}}$, khác với đẳng thức đã cho.}}{$\frac{{{b}}}{{{c}}} = \frac{{{d}}}{{{a}}}$ \sai{Nhân chéo cho ${{b}}\cdot ({{a}})$ và $({{c}})\cdot {{d}}$, khác với đẳng thức đã cho.}}
+\goiy{Thử nhân chéo từng phương án xem cặp nào cho lại đúng đẳng thức đã cho.}
+\loigiai{Từ $({{a}})\cdot {{d}} = {{b}}\cdot ({{c}})$, hai thừa số cùng một vế nằm ở vị trí chéo nhau, nên $\frac{{{a}}}{{{b}}} = \frac{{{c}}}{{{d}}}$.}
+\end{ex}
+
+\begin{ex}
+%@ p = chon(1, 2, 3)
+%@ q = chon(2, 3, 4, 5)
+%@ k1 = chon(2, 3)
+%@ k2 = chon(4, 5)
+%@ dieukien: ucln(p, q) == 1
+%@ a1 = p * k1
+%@ b1 = q * k1
+%@ a2 = p * k2
+%@ b2 = q * k2
+Nhóm $1$ gồm ${{b1}}$ bạn bị lỗ ${{a1}}$ triệu đồng (ghi là ${{-a1}}$ triệu đồng), chia đều cho cả nhóm. Nhóm $2$ gồm ${{b2}}$ bạn bị lỗ ${{a2}}$ triệu đồng (ghi là ${{-a2}}$ triệu đồng), chia đều cho cả nhóm. Nhận xét nào đúng về phần lỗ của mỗi bạn ở hai nhóm?
+\choice{\True Như nhau, vì $\frac{{{-a1}}}{{{b1}}} = \frac{{{-a2}}}{{{b2}}}$}{Khác nhau, vì ${{a1}} \ne {{a2}}$ \sai{Hai nhóm có số bạn khác nhau nên cần kiểm tra hai phân số $\frac{{{-a1}}}{{{b1}}}$ và $\frac{{{-a2}}}{{{b2}}}$ bằng tích chéo.}}{Khác nhau, vì $({{{-a1}}})\cdot {{b2}} \ne {{b1}}\cdot ({{{-a2}}})$ \sai{Tính lại hai tích chéo $({{{-a1}}})\cdot {{b2}}$ và ${{b1}}\cdot ({{{-a2}}})$ xem chúng có bằng nhau không.}}{Không kiểm tra được vì đều có dấu âm \sai{Quy tắc nhân chéo $a\cdot d = b\cdot c$ dùng được cho cả phân số có tử hoặc mẫu âm.}}
+\goiy{Viết phân số cho mỗi nhóm rồi kiểm tra bằng quy tắc tích chéo.}
+\loigiai{Ta có $({{{-a1}}})\cdot {{b2}} = {{-a1*b2}}$ và ${{b1}}\cdot ({{{-a2}}}) = {{-b1*a2}}$, nên $\frac{{{-a1}}}{{{b1}}} = \frac{{{-a2}}}{{{b2}}}$. Phần lỗ mỗi bạn ở hai nhóm như nhau.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4, 5)
+%@ b = chon(3, 4, 5, 7)
+%@ dieukien: ucln(a, b) == 1
+Cho biết $\frac{x}{{{-b}}} = \frac{{{-a}}}{1}$. Số nguyên $x$ bằng bao nhiêu?
+\shortans{{{a*b}}}
+\saithuong{{{-a*b}}}{Tích hai số nguyên cùng dấu âm mang dấu dương nhé.}
+\saithuong{{{a+b}}}{Quy tắc bằng nhau dùng phép nhân chéo, không phải phép cộng.}
+\goiy{Dùng quy tắc nhân chéo $x\cdot 1 = ({{{-b}}})\cdot ({{{-a}}})$.}
+\loigiai{$x\cdot 1 = ({{{-b}}})\cdot ({{{-a}}}) = {{a*b}}$, suy ra $x = {{a*b}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tính chất cơ bản của phân số}
+\muctieu{Nhân hoặc chia cả tử và mẫu để viết phân số bằng phân số đã cho.}
+\yccd{Nhận biết được phân số với tử số hoặc mẫu số là số nguyên âm. Nhận biết được khái niệm hai phân số bằng nhau và nhận biết được quy tắc bằng nhau của hai phân số. Nêu được hai tính chất cơ bản của phân số. So sánh được hai phân số cho trước. Nhận biết được số đối của một phân số. Nhận biết được hỗn số dương.}
+\cannho{k6-b16:1}{Nhân hai số nguyên khác dấu}
+\cannho{k6-b16:2}{Nhân hai số nguyên cùng dấu}
+\cannho{k6-b17:1}{Chia hết hai số nguyên}
+\cherry{Nhân cả tử và mẫu của $\frac{-2}{3}$ với $-3$ thử xem!}
+\begin{thu}{Nhân cả tử và mẫu của $\frac{-2}{3}$ với $-3$, ta được phân số nào?}
+\dung{$\frac{6}{-9}$}{$(-2)\cdot(-3) = 6$ và $3\cdot(-3) = -9$. Kiểm tra tích chéo thấy $(-2)\cdot(-9) = 3\cdot 6 = 18$.}
+\sai[k6-b16:2]{$\frac{-6}{-9}$}{Tử số là $(-2)\cdot(-3)$, hai số âm nhân nhau ra $6$, không phải $-6$.}
+\sai{$\frac{6}{3}$}{Phải nhân cả mẫu số $3$ với $-3$ nữa, không chỉ nhân tử số.}
+\end{thu}
+\cherry{Giờ chia cả tử và mẫu của $\frac{-8}{12}$ cho $4$!}
+\begin{thu}{Chia cả tử và mẫu của $\frac{-8}{12}$ cho $4$, ta được phân số nào?}
+\dung{$\frac{-2}{3}$}{$(-8) : 4 = -2$ và $12 : 4 = 3$. Kiểm tra tích chéo thấy $(-8)\cdot 3 = 12\cdot(-2) = -24$.}
+\sai[k6-b17:1]{$\frac{2}{3}$}{$(-8)$ chia $4$ là chia hai số trái dấu nên kết quả là $-2$, không phải $2$.}
+\sai{$\frac{-2}{12}$}{Phải chia cả mẫu số $12$ cho $4$ nữa, không chỉ chia tử số.}
+\end{thu}
+\cherry{Hai cách đều giữ nguyên phân số!}
+\tinhchat{Tính chất 1 của phân số}{Nhân cả tử và mẫu của $\frac{a}{b}$ ($a,\,b\in\mathbb{Z}$, $b\ne 0$) với cùng một số nguyên $m\ne 0$ thì được phân số bằng phân số đã cho \[\frac{a}{b}=\frac{a\cdot m}{b\cdot m}\]}
+\cherry{Còn chia thì sao?}
+\tinhchat{Tính chất 2 của phân số}{Chia cả tử và mẫu của $\frac{a}{b}$ ($a,\,b\in\mathbb{Z}$, $b\ne 0$) cho cùng một ước chung $n$ của $a$ và $b$ thì được phân số bằng phân số đã cho \[\frac{a}{b}=\frac{a : n}{b : n}\]}
+\cherry{Một mẹo cực hay từ tính chất $1$ để đổi mẫu âm sang mẫu dương!}
+\luuy{Mọi phân số có mẫu âm đều viết được thành phân số bằng nó có mẫu dương bằng cách nhân cả tử và mẫu với $-1$.}
+\cherry{Bốn bạn biến đổi phân số $\frac{-4}{6}$. Ai nói sai?}
+\hinhrieng{\hinhmau{noi-sai}{de=Biến đổi $\frac{-4}{6}$; ban=An: Bằng $\frac{4}{-6}$; ban=Bình: Bằng $\frac{-8}{12}$; ban=!Chi: Cộng $2$ vào tử và mẫu; ban=Dũng: Chia tử, mẫu cho $2$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Chỉ được nhân hoặc chia, không được cộng cùng một số vào tử và mẫu.}{Nhớ lại hai tính chất cơ bản của phân số.}
+\nhac{Chi}{Cộng $2$ vào tử và mẫu ra $\frac{-2}{8}$, thử nhân chéo thấy khác $\frac{-4}{6}$!}
+\nhac{An}{An nhân cả tử và mẫu với $-1$, đúng theo tính chất $1$.}
+\nhac{Bình}{Bình nhân cả tử và mẫu với $2$, đúng theo tính chất $1$.}
+\nhac{Dũng}{$2$ là ước chung của $-4$ và $6$, nên chia được.}
+
+\cherry{Áp dụng tính chất $1$ cho một trường hợp quen trước nhé, \ten!}
+\begin{thu}{Nhân cả tử và mẫu của $\frac{-3}{5}$ với $4$, ta được phân số nào?}
+\dung{$\frac{-12}{20}$}{$(-3)\cdot 4 = -12$ và $5\cdot 4 = 20$.}
+\sai[k6-b16:1]{$\frac{12}{20}$}{$(-3)\cdot 4$ là nhân hai số khác dấu nên kết quả là $-12$, không phải $12$.}
+\sai{$\frac{1}{9}$}{Tính chất là nhân cả tử và mẫu với $4$, không phải cộng thêm $4$.}
+\end{thu}
+\cherry{Xem tớ đổi mẫu âm sang mẫu dương rồi đưa về mẫu mong muốn nhé!}
+\vidu{Viết phân số $\frac{5}{-6}$ thành phân số bằng nó có mẫu dương, rồi viết thành phân số có mẫu bằng $18$.}{Nhân cả tử và mẫu với $-1$ để được mẫu dương \[\frac{5}{-6} = \frac{5\cdot(-1)}{(-6)\cdot(-1)} = \frac{-5}{6}\] Muốn có mẫu bằng $18$, ta nhân cả tử và mẫu của $\frac{-5}{6}$ với $3$ \[\frac{-5}{6} = \frac{(-5)\cdot 3}{6\cdot 3} = \frac{-15}{18}\]}
+\cherry{Phân loại các phân số này xem mỗi thẻ bằng $\frac{-2}{3}$ hay bằng $\frac{2}{3}$ nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=$\frac{-2}{3}$: 2/-3, -4/6, 6/-9; o=$\frac{2}{3}$: -2/-3, 4/6, -6/-9}}
+\lamhinh{Kéo mỗi phân số vào ô bằng nó!}{Chuẩn! Nhân cả tử và mẫu với $-1$ giúp thấy ngay dấu của phân số.}{Đưa phân số có mẫu âm về mẫu dương trước nhé.}
+\nhac{-2/-3}{Nhân cả tử và mẫu với $-1$ được $\frac{2}{3}$!}
+\nhac{2/-3}{Nhân cả tử và mẫu với $-1$ được $\frac{-2}{3}$!}
+\nhac{-6/-9}{Chia cả tử và mẫu cho $-3$ được $\frac{2}{3}$!}
+\nhac{6/-9}{Chia cả tử và mẫu cho $-3$ được $\frac{-2}{3}$!}
+\cherry{Giờ tìm số nguyên $x$ nhờ tính chất cơ bản nhé, \ten!}
+\begin{thu}{Tìm số nguyên $x$ biết $\frac{-3}{7} = \frac{x}{-21}$.}
+\dung{$x = 9$}{Mẫu $7$ nhân với $-3$ được $-21$, nên tử $-3$ cũng nhân với $-3$ được $9$.}
+\sai[k6-b16:2]{$x = -9$}{Mẫu nhân với $-3$ để ra $-21$, nên tử cũng phải nhân với $-3$. Tính lại $(-3)\cdot(-3)$ nhé.}
+\sai{$x = -31$}{Phải nhân cả tử và mẫu với cùng một số, không phải trừ cùng một số.}
+\end{thu}
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3, 5, 7)
+%@ b = chon(3, 4, 5, 8, 9)
+%@ dieukien: ucln(a, b) == 1
+Viết phân số $\frac{{{a}}}{{{-b}}}$ thành phân số bằng nó có mẫu dương, ta được
+\choice{\True $\frac{{{-a}}}{{{b}}}$}{$\frac{{{a}}}{{{b}}}$ \sai{Khi nhân mẫu với $-1$ để thành mẫu dương, tử số cũng phải nhân với $-1$.}}{$\frac{{{b}}}{{{a}}}$ \sai{Không đảo vị trí tử và mẫu. Chỉ nhân cả tử và mẫu với $-1$.}}{$\frac{{{-b}}}{{{a}}}$ \sai{Không đảo vị trí tử và mẫu. Chỉ nhân cả tử và mẫu với $-1$.}}
+\goiy{Nhân cả tử số và mẫu số với $-1$.}
+\loigiai{$\frac{{{a}}}{{{-b}}} = \frac{{{a}}\cdot(-1)}{({{{-b}}})\cdot(-1)} = \frac{{{-a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(3, 5, 7, 11)
+%@ b = chon(2, 4, 6, 8, 9)
+%@ dieukien: ucln(a, b) == 1
+Viết phân số $\frac{{{-a}}}{{{-b}}}$ thành phân số bằng nó có mẫu dương, ta được
+\choice{\True $\frac{{{a}}}{{{b}}}$}{$\frac{{{-a}}}{{{b}}}$ \sai{Tử số ${{-a}}$ nhân với $-1$ phải ra số dương ${{a}}$.}}{$\frac{{{a}}}{{{-b}}}$ \sai{Mẫu số phải dương. Nhân cả tử và mẫu với $-1$ nhé.}}{$\frac{{{b}}}{{{a}}}$ \sai{Không đảo vị trí tử và mẫu.}}
+\goiy{Nhân cả tử số và mẫu số với $-1$, chú ý âm nhân âm ra dương.}
+\loigiai{$\frac{{{-a}}}{{{-b}}} = \frac{({{{-a}}})\cdot(-1)}{({{{-b}}})\cdot(-1)} = \frac{{{a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(-5, -3, -2, 2, 3, 5)
+%@ b = chon(4, 7, 8, 9)
+%@ m = -chon(2, 3, 4, 5)
+%@ dieukien: ucln(abs(a), b) == 1 && a + m != a * m && a + m != -a * m
+Viết phân số $\frac{{{a}}}{{{b}}}$ thành phân số bằng nó có mẫu số là ${{b*m}}$. Tử số của phân số mới là bao nhiêu?
+\shortans{{{a*m}}}
+\saithuong{{{-a*m}}}{Kiểm tra lại dấu khi nhân tử số ${{a}}$ với ${{m}}$.}
+\saithuong{{{a+m}}}{Phải nhân tử số với ${{m}}$, không phải cộng với ${{m}}$.}
+\goiy{Tìm số nguyên $m$ sao cho ${{b}}\cdot m = {{b*m}}$, rồi nhân tử số với $m$.}
+\loigiai{Vì ${{b}}\cdot ({{m}}) = {{b*m}}$ nên tử số mới là ${{~a}}\cdot ({{m}}) = {{a*m}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = -chon(2, 3, 5, 7)
+%@ q = chon(3, 4, 5, 8)
+%@ n = chon(2, 3, 4, 5)
+%@ dieukien: ucln(abs(p), q) == 1
+Biết $\frac{{{p*n}}}{{{q*n}}} = \frac{x}{{{q}}}$. Dùng tính chất cơ bản của phân số, tìm số nguyên $x$.
+\shortans{{{p}}}
+\saithuong{{{-p}}}{Chia số âm cho số dương thì thương mang dấu âm.}
+\saithuong{{{p*n}}}{Tử số cũng phải chia cho ${{n}}$ giống mẫu số.}
+\goiy{Mẫu số ${{q*n}}$ chia cho số nào để được ${{q}}$? Hãy chia tử số cho số đó.}
+\loigiai{Mẫu số chia cho ${{n}}$ được ${{q}}$, nên $x = ({{{p*n}}}) : {{n}} = {{p}}$.}
+\end{exfb}
+
+\begin{ex}
+Khẳng định nào sau đây \textbf{sai} khi dùng tính chất cơ bản của phân số?
+\choice{\True Nhân cả tử và mẫu của $\frac{-3}{5}$ với $0$ thì được phân số bằng $\frac{-3}{5}$}{Nhân cả tử và mẫu của $\frac{-3}{5}$ với $-2$ thì được $\frac{6}{-10}$ \sai{$-2\ne 0$, và $(-3)\cdot(-2)=6$, $5\cdot(-2)=-10$, nên khẳng định này đúng.}}{Chia cả tử và mẫu của $\frac{-12}{18}$ cho $6$ thì được $\frac{-2}{3}$ \sai{$6$ là ước chung của $-12$ và $18$, nên khẳng định này đúng.}}{Chia cả tử và mẫu của $\frac{-12}{18}$ cho $-6$ thì được $\frac{2}{-3}$ \sai{$-6$ cũng là ước chung của $-12$ và $18$, nên khẳng định này đúng.}}
+\goiy{Nhớ lại điều kiện của số $m$ trong tính chất $1$.}
+\loigiai{Khi nhân cả tử và mẫu với $0$, mẫu số sẽ bằng $0$, không tạo thành phân số. Số $m$ luôn phải khác $0$.}
+\end{ex}
+
+\begin{extf}
+Cho phân số $\frac{-5}{8}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\frac{-5}{8} = \frac{5}{-8}$}{$\frac{-5}{8} = \frac{-5+2}{8+2}$}{\True $\frac{-5}{8} = \frac{-15}{24}$}{$\frac{-5}{8} = \frac{10}{16}$}
+\goiy{Kiểm tra xem tử và mẫu có cùng nhân với một số nguyên khác $0$ hay không.}
+\loigiai{Nhân cả tử và mẫu với $-1$ được $\frac{5}{-8}$; nhân với $3$ được $\frac{-15}{24}$. Cộng cùng $2$ vào tử và mẫu không giữ nguyên phân số; nhân mẫu với $2$ thì tử phải là $(-5)\cdot 2 = -10$, không phải $10$.}
+\end{extf}
+
+\begin{exfb}
+%@ k = chon(1, 2, 3, 4, 5)
+%@ d = chon(2, 3, 4, 5, 6)
+%@ dieukien: k < d && ucln(k, d) == 1 && k != 60 / d
+%@ phut = k * (60 / d)
+Một buổi tự học kéo dài ${{phut}}$ phút, tức là $\frac{{{phut}}}{60}$ giờ. Chia cả tử và mẫu cho ${{60/d}}$, ta viết được thành phân số có mẫu số là ${{d}}$ và tử số bằng bao nhiêu?
+\shortans{{{k}}}
+\saithuong{{{60/d}}}{Đó là số chia, không phải tử số mới.}
+\saithuong{{{d}}}{Đó là mẫu số mới, đề hỏi tử số.}
+\goiy{Chia tử số ${{phut}}$ cho ${{60/d}}$.}
+\loigiai{$\frac{{{phut}}}{60} = \frac{{{phut}} : {{60/d}}}{60 : {{60/d}}} = \frac{{{k}}}{{{d}}}$, nên tử số là ${{k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(1, 2, 3, 5)
+%@ b = chon(2, 3, 4, 5)
+%@ k = chon(2, 3, 4)
+%@ dieukien: ucln(a, b) == 1
+Viết phân số $\frac{{{a}}}{{{-b}}}$ thành phân số bằng nó có mẫu số bằng ${{b*k}}$, ta được
+\choice{\True $\frac{{{-a*k}}}{{{b*k}}}$}{$\frac{{{a*k}}}{{{b*k}}}$ \sai{Mẫu ${{-b}}$ phải nhân với ${{-k}}$ mới ra ${{b*k}}$, nên tử số cũng phải nhân với ${{-k}}$.}}{$\frac{{{-a}}}{{{b*k}}}$ \sai{Đã đổi dấu tử nhưng quên nhân tử với ${{k}}$.}}{$\frac{{{-a*k}}}{{{-b*k}}}$ \sai{Mẫu số đề yêu cầu là ${{b*k}}$ (dương), không phải ${{-b*k}}$.}}
+\goiy{Đổi sang mẫu dương bằng cách nhân với $-1$, rồi nhân cả tử và mẫu với ${{k}}$.}
+\loigiai{$\frac{{{a}}}{{{-b}}} = \frac{{{-a}}}{{{b}}} = \frac{({{{-a}}})\cdot {{k}}}{{{b}}\cdot {{k}}} = \frac{{{-a*k}}}{{{b*k}}}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rút gọn phân số}
+\muctieu{Rút gọn phân số về phân số tối giản có mẫu dương.}
+\yccd{Nhận biết được phân số với tử số hoặc mẫu số là số nguyên âm. Nhận biết được khái niệm hai phân số bằng nhau và nhận biết được quy tắc bằng nhau của hai phân số. Nêu được hai tính chất cơ bản của phân số. So sánh được hai phân số cho trước. Nhận biết được số đối của một phân số. Nhận biết được hỗn số dương. Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+\cannho{k6-b11:2}{Tìm ƯCLN bằng phân tích}
+\cannho{k6-b11:3}{Rút gọn về phân số tối giản}
+\cannho{k6-b17:1}{Chia hết hai số nguyên}
+\cherry{Viết $\frac{-12}{18}$ gọn hơn nào!}
+\begin{thu}{Chia cả tử và mẫu của $\frac{-12}{18}$ cho $2$, ta được $\frac{-6}{9}$. Còn rút gọn tiếp được không?}
+\dung{Còn, vì $-6$ và $9$ vẫn cùng chia hết cho $3$}{Chia tiếp cho $3$ thì được $\frac{-2}{3}$.}
+\sai{Không, vì $9$ là số lẻ}{Ngoài $2$, còn có các ước chung khác như $3$. Thử chia $-6$ và $9$ cho $3$ xem.}
+\sai{Không, vì tử là số âm}{Số âm vẫn có ước chung với số dương. $-6$ và $9$ cùng chia hết cho $3$.}
+\end{thu}
+\cherry{Chia một lần thôi thì chia cho số nào?}
+\begin{thu}{Để rút gọn $\frac{-12}{18}$ trong một bước thành $\frac{-2}{3}$, ta chia cả tử và mẫu cho số nào?}
+\dung{$6$, chính là ƯCLN$(12,\,18)$}{Chia cả tử và mẫu cho $6$ được ngay $\frac{-2}{3}$.}
+\sai[k6-b11:2]{$2$}{Chia cho $2$ mới được $\frac{-6}{9}$, chưa gọn hết. Tìm ước chung lớn nhất của $12$ và $18$ nhé.}
+\sai{$3$}{Chia cho $3$ mới được $\frac{-4}{6}$, vẫn còn chia tiếp được cho $2$.}
+\end{thu}
+\cherry{Phân số $\frac{-2}{3}$ không rút gọn được nữa, gọi là phân số tối giản!}
+\dinhnghia{Phân số tối giản}{Phân số $\frac{a}{b}$ ($a,\,b\in\mathbb{Z}$, $b\ne 0$) là phân số tối giản nếu $a$ và $b$ không có ước chung nào khác $1$ và $-1$.}
+\cherry{Rút gọn một lần là xong!}
+\quytac{Rút gọn về phân số tối giản mẫu dương}{Bước $1$, nếu mẫu âm thì nhân cả tử và mẫu với $-1$ để được mẫu dương. \\ Bước $2$, tìm ƯCLN của phần số tự nhiên của tử và mẫu, rồi chia cả tử và mẫu cho ƯCLN đó.}
+\cherry{Phân số nào đã tối giản, phân số nào chưa? Xếp thử nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Tối giản: -3/5, 7/-9, -1/4; o=Chưa tối giản: -4/6, 9/-12, -10/-15}}
+\lamhinh{Kéo mỗi phân số vào đúng ô!}{Chuẩn! Nếu tử và mẫu còn ước chung lớn hơn $1$ thì chưa tối giản.}{Xem phần số tự nhiên của tử và mẫu còn cùng chia hết cho số nào lớn hơn $1$ không.}
+\nhac{7/-9}{$7$ và $-9$ không có ước chung nào khác $1$ và $-1$, nên đã tối giản!}
+\nhac{-4/6}{$-4$ và $6$ cùng chia hết cho $2$!}
+\nhac{9/-12}{$9$ và $-12$ cùng chia hết cho $3$!}
+\nhac{-10/-15}{$-10$ và $-15$ cùng chia hết cho $5$!}
+\cherry{Giờ rút gọn một phân số có mẫu âm nhé. Xem tớ làm!}
+\vidu{Rút gọn phân số $\frac{24}{-36}$ về phân số tối giản có mẫu dương.}{Đổi sang mẫu dương bằng cách nhân cả tử và mẫu với $-1$ \[\frac{24}{-36} = \frac{-24}{36}\] Ta có ƯCLN$(24,\,36) = 12$. Chia cả tử và mẫu cho $12$ \[\frac{-24}{36} = \frac{(-24) : 12}{36 : 12} = \frac{-2}{3}\]}
+\cherry{Thử rút gọn một phân số có cả tử và mẫu đều âm nhé, \ten!}
+\begin{thu}{Rút gọn $\frac{-18}{-24}$ về phân số tối giản có mẫu dương.}
+\dung{$\frac{3}{4}$}{Đổi mẫu dương được $\frac{18}{24}$, rồi chia cả tử và mẫu cho ƯCLN$(18,\,24) = 6$ được $\frac{3}{4}$.}
+\sai[k6-b17:1]{$\frac{-3}{4}$}{Cả tử và mẫu đều âm. Khi nhân cả hai với $-1$, tử $-18$ thành $18$ (dương).}
+\sai[k6-b11:3]{$\frac{9}{12}$}{$9$ và $12$ vẫn còn chia hết cho $3$. Cần chia cho ƯCLN$(18,\,24) = 6$ để tối giản.}
+\end{thu}
+\cherry{Lật thẻ ghép mỗi phân số với dạng tối giản mẫu dương của nó nào!}
+\hinhrieng{\hinhmau{lat-the}{cap=-8/12|-2/3; cap=-10/-15|2/3; cap=15/-20|-3/4}}
+\lamhinh{Lật phân số và dạng tối giản mẫu dương của nó!}{Chuẩn! Cậu xử lí dấu và rút gọn đều chắc.}{Đưa về mẫu dương trước, rồi chia cả tử và mẫu cho ƯCLN.}
+\nhac{-8/12}{Chia tử và mẫu cho $4$, giữ nguyên dấu âm ở tử!}
+\nhac{-10/-15}{Cả tử và mẫu đều âm nên đổi sang mẫu dương sẽ thành $\frac{10}{15}$!}
+\nhac{15/-20}{Đưa dấu trừ lên tử thành $\frac{-15}{20}$, rồi chia cho $5$!}
+\nhac{-2/3}{Phân số nào có một dấu trừ và rút gọn về $\frac{-2}{3}$?}
+\nhac{2/3}{Phân số nào có hai dấu trừ nên rút gọn ra dương?}
+\nhac{-3/4}{Tìm phân số có tử và mẫu chia hết cho $5$!}
+\cherry{Nhớ $\frac{-4}{6}$ triệu đầu bài? Viết gọn nhất nào!}
+\begin{thu}{Viết $\frac{-4}{6}$ về phân số tối giản có mẫu dương.}
+\dung{$\frac{-2}{3}$}{ƯCLN$(4,\,6) = 2$, chia cả tử và mẫu cho $2$ được $\frac{-2}{3}$ (triệu đồng). Thế là giải xong câu hỏi đầu bài!}
+\sai{$\frac{2}{3}$}{Quên dấu trừ rồi. Khoản lỗ phải mang dấu âm.}
+\sai{$\frac{2}{-3}$}{Đề yêu cầu mẫu dương, nên để dấu trừ ở tử số là $\frac{-2}{3}$.}
+\end{thu}
+\cherry{Mở két cuối bài nào, \ten! Bốn câu nối tiếp qua cả bốn trạm.}
+\hinhrieng{\hinhmau{ket-sat}{cau=Tử $a$ của phân số $(-3)$ chia $7$?|-3|3, 7; cau=$\frac{a}{6}=\frac{b}{-8}$, tìm $b$|4|-4, 24; cau=Viết $\frac{b}{-3}$ có mẫu $15$, tử $c$?|-20|20, -12; cau=Rút gọn $\frac{c}{-16}$ (mẫu dương), tử?|5|-5, 10}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã làm chủ cả Bài 23.}{Làm lần lượt, dùng đáp số câu trước cho câu sau.}
+\nhac{1}{Số bị chia đứng ở tử số, giữ nguyên dấu âm.}
+\nhac{2}{Dùng quy tắc nhân chéo $a\cdot(-8) = 6\cdot b$.}
+\nhac{3}{Mẫu $-3$ nhân với $-5$ được $15$, nên tử $b$ cũng nhân với $-5$.}
+\nhac{4}{Cả tử và mẫu đều âm nên đổi sang mẫu dương trước, rồi chia cho ƯCLN.}
+
+\begin{ex}
+\vuasuc
+Phân số nào sau đây là phân số tối giản?
+\choice{\True $\frac{-5}{8}$}{$\frac{-6}{9}$ \sai{$-6$ và $9$ cùng chia hết cho $3$, chưa tối giản.}}{$\frac{8}{-12}$ \sai{$8$ và $-12$ cùng chia hết cho $4$, chưa tối giản.}}{$\frac{-10}{-15}$ \sai{$-10$ và $-15$ cùng chia hết cho $5$, chưa tối giản.}}
+\goiy{Tìm phân số mà tử và mẫu không có ước chung nào khác $1$ và $-1$.}
+\loigiai{ƯCLN$(5,\,8) = 1$ nên $\frac{-5}{8}$ là phân số tối giản.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ p = -chon(1, 2, 3, 5)
+%@ q = chon(2, 3, 4, 7)
+%@ k = chon(3, 4, 5, 6)
+%@ dieukien: ucln(abs(p), q) == 1
+Rút gọn phân số $\frac{{{p*k}}}{{{q*k}}}$ về phân số tối giản, ta được
+\choice{\True $\frac{{{p}}}{{{q}}}$}{$\frac{{{-p}}}{{{q}}}$ \sai{Tử số âm chia cho số dương ${{k}}$ thì kết quả vẫn mang dấu âm.}}{$\frac{{{p*2}}}{{{q*2}}}$ \sai{Phân số này vẫn còn rút gọn được nữa cho $2$.}}{$\frac{{{q}}}{{{p}}}$ \sai{Không đảo vị trí tử và mẫu khi rút gọn.}}
+\goiy{Tìm ƯCLN của ${{{-p*k}}}$ và ${{q*k}}$, rồi chia cả tử và mẫu cho số đó.}
+\loigiai{ƯCLN$({{{-p*k}}},\,{{q*k}}) = {{k}}$, nên $\frac{{{p*k}}}{{{q*k}}} = \frac{({{{p*k}}}) : {{k}}}{{{q*k}} : {{k}}} = \frac{{{p}}}{{{q}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(2, 3, 5, 7)
+%@ q = chon(3, 4, 5, 8)
+%@ k = chon(4, 6, 8, 10, 12, 14)
+%@ dieukien: ucln(p, q) == 1
+Để rút gọn phân số $\frac{{{-p*k}}}{{{q*k}}}$ về phân số tối giản trong một bước, ta chia cả tử và mẫu cho số nguyên dương lớn nhất nào?
+\shortans{{{k}}}
+\saithuong{{{k/2}}}{Chia cho ${{k/2}}$ thì tử và mẫu vẫn còn rút gọn tiếp được cho $2$.}
+\saithuong{{{-k}}}{Đề hỏi số nguyên dương lớn nhất (ƯCLN của hai phần số tự nhiên).}
+\goiy{Tìm ƯCLN của ${{p*k}}$ và ${{q*k}}$.}
+\loigiai{Vì ƯCLN$({{p}},\,{{q}}) = 1$ nên ƯCLN$({{p*k}},\,{{q*k}}) = {{k}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = chon(1, 2, 3, 5)
+%@ q = chon(2, 3, 4, 7)
+%@ k = chon(2, 3, 4, 5)
+%@ dieukien: ucln(p, q) == 1
+Rút gọn phân số $\frac{{{p*k}}}{{{-q*k}}}$ về phân số tối giản có mẫu dương. Tử số của phân số nhận được là bao nhiêu?
+\shortans{{{-p}}}
+\saithuong{{{p}}}{Khi đổi mẫu âm thành mẫu dương, dấu trừ chuyển lên tử số nhé.}
+\saithuong{{{-q}}}{Đó là số đối của mẫu số. Đề hỏi tử số.}
+\goiy{Đổi sang mẫu dương trước, rồi chia cả tử và mẫu cho ƯCLN.}
+\loigiai{$\frac{{{p*k}}}{{{-q*k}}} = \frac{{{-p*k}}}{{{q*k}}} = \frac{({{{-p*k}}}) : {{k}}}{{{q*k}} : {{k}}} = \frac{{{-p}}}{{{q}}}$, nên tử số là ${{-p}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = chon(2, 3, 4, 5)
+%@ q = chon(3, 5, 7, 9)
+%@ k = chon(2, 3, 4, 5)
+%@ dieukien: ucln(p, q) == 1
+Rút gọn phân số $\frac{{{-p*k}}}{{{-q*k}}}$ về phân số tối giản có mẫu dương, ta được
+\choice{\True $\frac{{{p}}}{{{q}}}$}{$\frac{{{-p}}}{{{q}}}$ \sai{Cả tử và mẫu đều âm. Khi nhân cả hai với $-1$, phân số mới có cả tử và mẫu dương.}}{$\frac{{{p}}}{{{-q}}}$ \sai{Đề yêu cầu mẫu dương. Nhân cả tử và mẫu với $-1$ nhé.}}{$\frac{{{-p}}}{{{-q}}}$ \sai{Đề yêu cầu viết phân số tối giản có mẫu dương.}}
+\goiy{Nhân cả tử và mẫu với $-1$ để được mẫu dương trước, rồi rút gọn.}
+\loigiai{$\frac{{{-p*k}}}{{{-q*k}}} = \frac{{{p*k}}}{{{q*k}}} = \frac{{{p}}}{{{q}}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Phân số $\frac{-7}{12}$ là phân số tối giản}{Rút gọn $\frac{-12}{-16}$ về phân số tối giản có mẫu dương được $\frac{-3}{4}$}{\True Rút gọn $\frac{18}{-27}$ về phân số tối giản có mẫu dương được $\frac{-2}{3}$}{Phân số $\frac{-15}{25}$ tối giản vì $15$ và $25$ đều là số lẻ}
+\goiy{Đổi sang mẫu dương trước, rồi kiểm tra ước chung của hai phần số tự nhiên.}
+\loigiai{$\frac{-7}{12}$ tối giản vì ƯCLN$(7,\,12)=1$. $\frac{-12}{-16}=\frac{12}{16}=\frac{3}{4}$ (sai). $\frac{18}{-27}=\frac{-18}{27}=\frac{-2}{3}$ (đúng). $\frac{-15}{25}$ chưa tối giản vì cùng chia hết cho $5$ (sai).}
+\end{extf}
+
+\begin{exfb}
+%@ m = chon(15, 20, 25, 35, 40, 45, 50)
+%@ g = ucln(m, 60)
+Nam dành ${{m}}$ phút mỗi ngày để đọc sách. Viết khoảng thời gian đó theo đơn vị giờ dưới dạng phân số tối giản.
+\shortans{{{ps(m, 60)}}}
+\saithuong{{{m}}}{Cần chia cho $60$ để đổi từ phút sang giờ, rồi rút gọn phân số.}
+\goiy{Một giờ có $60$ phút. Viết phân số $\frac{{{m}}}{60}$ rồi chia cả tử và mẫu cho ƯCLN$({{m}},\,60)$.}
+\loigiai{${{m}}$ phút bằng $\frac{{{m}}}{60}$ giờ. Chia cả tử và mẫu cho ƯCLN$({{m}},\,60) = {{g}}$, ta được $\frac{{{m/g}}}{{{60/g}}}$ giờ.}
+\end{exfb}
+
+\begin{ex}
+%@ p = chon(2, 3, 5)
+%@ q = chon(3, 4, 7)
+%@ k = chon(2, 3, 4)
+%@ dieukien: ucln(p, q) == 1
+Một câu lạc bộ gồm ${{q*k}}$ bạn cùng tổ chức gian hàng và bị lỗ ${{p*k}}$ triệu đồng (ghi là ${{-p*k}}$ triệu đồng), chia đều cho cả nhóm. Phân số tối giản có mẫu dương biểu thị số tiền thu được của mỗi bạn (đơn vị triệu đồng) là
+\choice{\True $\frac{{{-p}}}{{{q}}}$}{$\frac{{{-p*k}}}{{{q*k}}}$ \sai{Phân số này chưa tối giản. Chia cả tử và mẫu cho ${{k}}$ nhé.}}{$\frac{{{p}}}{{{q}}}$ \sai{Khoản lỗ mang dấu âm, nên tử số phải là ${{-p}}$.}}{$\frac{{{-q}}}{{{p}}}$ \sai{Đảo tử và mẫu rồi. Lấy số tiền lỗ chia cho số bạn là $\frac{{{-p*k}}}{{{q*k}}}$.}}
+\goiy{Viết phân số biểu thị phần lỗ mỗi bạn, rồi chia cả tử và mẫu cho ƯCLN.}
+\loigiai{Mỗi bạn chịu $\frac{{{-p*k}}}{{{q*k}}} = \frac{{{-p}}}{{{q}}}$ triệu đồng.}
+\end{ex}
+\end{tram}
