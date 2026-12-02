@@ -43,7 +43,7 @@ function promoBox(st){const lim=Date.now()-14*864e5,dt=a=>new Date(a).toLocaleSt
   return `<h2 class="sect">Bài kiểm tra thăng hạng (14 ngày)</h2><div class="tbox">${wait.length?`<p class="tnote">Đầy thanh, đang chờ thi: ${wait.map(v=>`${esc(v.name)} (lên ${TIERS[tierP(v)+1].n})`).join(', ')}.</p>`:''}${rows.length?rows.slice(0,15).map(({v,h})=>`<div class="row2"><span>${esc(v.name)}<br><small>${dt(h.at)} · ${TIERS[h.from].n} → ${TIERS[h.to].n} · ${h.c}/${h.n} câu${h.n3?` · mức 3 đúng ${h.ok3}/${h.n3}`:''}</small></span><b class="${h.ok?'y':'n'}">${h.pc}% ${h.ok?'Đạt':'Trượt'}</b></div>`).join(''):'<p class="tnote">Chưa có em nào làm bài kiểm tra thăng hạng.</p>'}</div>`}
 function teacherExtra(kh,st,ix){const today=vnDay(),real=st.filter(v=>!v.mau);
   const idle=real.map(v=>{const d=v.st&&v.st.last_day;return {v,d:d?dayDiff(d,today):999}}).filter(x=>x.d>=3).sort((a,b)=>b.d-a.d);
-  const stuck=[];for(const v of real)for(const [k,n] of Object.entries(v.fails||{})){if(n<3)continue;const b=v.best&&v.best[k];if(b&&b.st>0)continue;const [tid,lv]=k.split('|'),t=TOPICS.find(x=>x.id===tid);if(t)stuck.push({v,t,lv:+lv,n})}
+  const stuck=[];for(const v of real)for(const [k,n] of Object.entries(v.fails||{})){if(n<3)continue;const b=v.best&&v.best[k];if(b&&b.st>0)continue;const [tid,lv]=k.split('|'),t=TOPICS.find(x=>x.id===tid);if(t&&!hasTram(t))stuck.push({v,t,lv:+lv,n})} // trạm: xem "Em cần giúp"
   const tm={};for(const v of real)for(const [k,x] of Object.entries(v.lvt||{})){const g=tm[k]||(tm[k]={n:0,s:0});g.n+=x.n;g.s+=x.s}
   const tms=Object.entries(tm).map(([k,g])=>{const [tid,lv]=k.split('|'),t=TOPICS.find(x=>x.id===tid);return t&&t.khoi===kh?{t,lv:+lv,avg:g.s/g.n,n:g.n}:null}).filter(Boolean).sort((a,b)=>b.avg-a.avg);
   const mm=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
@@ -152,16 +152,20 @@ function asgForm(){const ts=gradeTopics(curK).filter(t=>t.status==='giao'&&!t.er
     $('#fS').onclick=async()=>{try{await DB.collection('assignments').doc().set({khoi:curK,topicId:$('#fT').value,levels:+$('#fL').value,due:$('#fH').checked?new Date($('#fD').value).toISOString():null,note:$('#fN').value.trim(),created:new Date().toISOString()});sfx.ok();closeOvl();area()}catch(e){msgBox('Chưa lưu được',esc(e.message))}}}
   $$('#panel [data-del]').forEach(b=>b.onclick=async()=>{try{await DB.doc('assignments/'+b.dataset.del).delete();asgForm()}catch(e){msgBox('Chưa lưu được',esc(e.message))}});
   $('#fC').onclick=closeOvl}
-/* "Em cần giúp" (thầy chốt 30/11/2026): trạm học sinh đi qua với 0 sao (P.tq, đã có lời nhắc và lời giải mà vẫn chưa đúng câu nào)
-   và tới giờ vẫn chưa lấy được sao. Gom theo trạm để thầy biết kỹ năng nào cả lớp đang vướng. */
+/* "Em cần giúp" (thầy chốt 30/11/2026, đổi 02/12/2026): trạm em làm từ 3 lượt trở lên mà chưa qua (P.fails, chưa có sao,
+   thầy chưa mở hộ), cùng các trạm em đã đi qua với 0 sao theo luật cũ (P.tq). Gom theo trạm để thầy biết kỹ năng nào cả lớp
+   đang vướng. Mỗi em có số lượt, số lần bấm Kiểm tra quá nhanh (P.nh) và nút Mở trạm hộ (P.mo, app/api/admin/accounts). */
 function needHelp(kh,st){const by={};
-  for(const v of st)for(const [k,day] of Object.entries(v.tq||{})){if(((v.best||{})[k]||{}).st>0)continue;const [tid,i]=k.split('|'),t=TOPICS.find(x=>x.id===tid);if(!t||t.khoi!==kh)continue;
-    (by[k]||(by[k]={t,i:+i,who:[]})).who.push({name:v.name||'?',day})}
+  const add=(v,k,o)=>{if(((v.best||{})[k]||{}).st>0||(v.mo||{})[k])return;const [tid,i]=k.split('|'),t=TOPICS.find(x=>x.id===tid);if(!t||t.khoi!==kh||!hasTram(t))return;
+    const r=by[k]||(by[k]={t,i:+i,who:[]});if(!r.who.some(w=>w.id===v.id))r.who.push({id:v.id,name:v.name||'?',k,nh:(v.nh||{})[k]||0,...o})};
+  for(const v of st){for(const [k,n] of Object.entries(v.fails||{}))if(n>=3)add(v,k,{lan:n});for(const [k,day] of Object.entries(v.tq||{}))add(v,k,{day})}
   const rows=Object.values(by).sort((a,b)=>b.who.length-a.who.length);
   if(!rows.length)return '';
+  const ghi=w=>esc(w.name)+' ('+(w.lan?w.lan+' lượt':'qua 0 sao '+esc(String(w.day).slice(5).split('-').reverse().join('/')))+(w.nh?', bấm nhanh '+w.nh+' lần':'')+')';
   return `<h2 class="sect">Em cần giúp</h2><div class="tbox">${rows.map(r=>{const L=lessonOf(r.t),tr=(r.t.trams||[])[r.i];
-    return `<div class="row2"><span><b>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${r.i+1}${tr?': '+esc(tr.name):''}</b><br><small>${r.who.map(w=>esc(w.name)+' ('+esc(String(w.day).slice(5).split('-').reverse().join('/'))+')').join(', ')}</small></span><span class="chip nhap">${r.who.length} em</span></div>`}).join('')}
-    <p class="tnote">Các em đã làm cả lần sửa sau lời nhắc mà chưa đúng câu nào ở trạm này (0 sao), câu sai đã vào Làm lại câu sai. Em lấy được sao ở trạm đó thì tự hết khỏi danh sách.</p></div>`}
+    return `<div class="row2"><span><b>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${r.i+1}${tr?': '+esc(tr.name):''}</b><br><small>${r.who.map(w=>ghi(w)+(w.lan?` <button class="btn sm alt" data-motram="${esc(w.id)}" data-k="${esc(w.k)}">Mở trạm</button>`:'')).join(' · ')}</small></span><span class="chip nhap">${r.who.length} em</span></div>`}).join('')}
+    <p class="tnote">Em làm từ 3 lượt mà chưa qua trạm (cần đúng ngay ít nhất 2/4 câu). Thầy hỏi em rồi bấm Mở trạm để em đi tiếp. Em lấy được sao thì tự hết khỏi danh sách.</p></div>`}
+function bindNeedHelp(){$$('[data-motram]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await DB.doc('accounts/'+b.dataset.motram).update({motram:b.dataset.k});sfx.ok();b.textContent='Đã mở'}catch(e){b.disabled=false;msgBox('Chưa lưu được',esc(e.message))}})}
 function track(){show('track');$('#trTitle').textContent='Theo dõi khối '+curK;const kh=curK,ix={},today=vnDay();
   for(const t of TOPICS){if(t.khoi!==kh)continue;t.levels.forEach((l,li)=>l.qs.forEach(q=>{ix[q.key]={q,t,li}}))}
   const st=PLAYERS.filter(v=>v.khoi===kh).sort((a,b)=>(a.name||'').localeCompare(b.name||'','vi'));
@@ -180,7 +184,7 @@ function track(){show('track');$('#trTitle').textContent='Theo dõi khối '+cur
    ${hard.length?hard.map(([k,g])=>{const {q,t,li}=ix[k];let q2=q;try{q2=instantiate(q)}catch(e){}
      return `<div class="tbox hq"><div class="hqh"><span class="chip nhap">${Math.round(g.w/g.n*100)}% sai</span><span class="chip">${g.w}/${g.n} lượt · ${g.who} em</span><small>${esc(t.title)} · mức ${li+1}</small></div><div class="stem">${tex(q2.stem)}</div><div class="vans">${answerHTML(q2)}</div><button class="btn sm alt" data-eq="${t.id}|${k}" style="margin-top:8px">✎ Sửa câu này</button></div>`}).join('')
      :'<div class="tbox"><p>Chưa đủ dữ liệu (cần ít nhất 3 lượt trả lời mỗi câu).</p></div>'}`;
-  typeset($('#trk'));$('#trBack').onclick=()=>{sfx.tap();area()};$$('#trk [data-rp]').forEach(b=>b.onclick=()=>parentReport(PLAYERS.find(p=>p.id===b.dataset.rp)));
+  typeset($('#trk'));bindNeedHelp();$('#trBack').onclick=()=>{sfx.tap();area()};$$('#trk [data-rp]').forEach(b=>b.onclick=()=>parentReport(PLAYERS.find(p=>p.id===b.dataset.rp)));
   $$('#trk [data-dh]').forEach(b=>b.onclick=()=>{sfx.tap();const [vid,tid]=b.dataset.dh.split('|');deHistBox(PLAYERS.find(p=>p.id===vid),TOPICS.find(t=>t.id===tid))});
   $$('#trk [data-eq]').forEach(b=>b.onclick=()=>{const [tid,k]=b.dataset.eq.split('|'),t=TOPICS.find(x=>x.id===tid),bs=qBlocks(t.raw),i=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===k);if(i<0)return toast('Không tìm thấy câu này.');editQ(t,i)})}
 

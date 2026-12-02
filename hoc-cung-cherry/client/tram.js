@@ -72,11 +72,12 @@ function bindTramMap(ts){
   $$('#tmap [data-tc]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tc);if(!t)return;
     toast(topicDone(t)?'Em đã mở rương bài này rồi!':`Mỗi trạm có ít nhất 1 sao là mở được rương nhé.`)})}
 // Vào trạm: chat với Cherry của trạm; câu lấy sao nằm ngay cuối đoạn chat (thầy chốt 30/11/2026), không qua màn câu hỏi riêng.
-// Thang sao xem saoDone; 0 sao vẫn đi qua (P.tq). Ghi kết quả bằng passLevel như chặng cũ.
+// Thang sao: saoThang (client/chat.js). Chưa đủ ★ thì chưa qua trạm, làm lượt mới (thầy chốt 02/12/2026; trước đó 0 sao vẫn qua, P.tq
+// cũ vẫn được tính). Không qua 3 lượt: vào "Em cần giúp" của thầy, thầy mở trạm hộ (P.mo, chỉ máy chủ ghi). Ghi kết quả bằng passLevel.
 // Sai lần đầu: chỉ nhắc, tự làm lại một lần (cùng câu hoặc câu tương tự), xong mới hiện đáp án (client/chat.js).
 // Làm lại trạm thì ưu tiên câu chưa gặp. Không còn câu mới (kể cả câu đổi số) thì không cho "Làm lại lấy 3 sao":
 // làm lại câu đã xem đáp án không đo được gì (thầy chỉ ra 30/11/2026).
-const TRAM_SAO_N=2;
+const TRAM_SAO_N=4; // 4 câu lấy sao mỗi lượt, có ít nhất 1 câu điền số nếu trạm có (thầy chốt 02/12/2026, chống bấm bừa)
 // Màn theo bước (thầy duyệt 01/12/2026): trạm hiện từng màn thay cho chat cuộn. Tạm bật cho 5 bài mẫu;
 // mở cho mọi bài thì đổi manBuoc thành t=>true.
 /* "Cần nhớ" (thầy chốt 01/12/2026): \cannho{k6-b6:3}{nhãn} trỏ tới trạm của bài cũ (thường khối dưới, em không nhận bài đó).
@@ -106,6 +107,8 @@ function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];tr
     const tfLast=k=>tr.qs[k].type==='extf'?1:0;
     pick=[...fresh,...old].slice(0,N).sort((a,b)=>tfLast(a)-tfLast(b)||a-b);
   }
+  // ít nhất một câu điền đáp số (không đoán được): thay câu cuối nếu lượt chưa có
+  if(!pick.some(k=>tr.qs[k].type==='exfb')){const fb=pref(all.filter(k=>tr.qs[k].type==='exfb'&&!pick.includes(k)));if(fb.length&&pick.length)pick[pick.length-1]=fb[0]}
   const seen2=[...new Set([...seen,...pick])];
   try{localStorage.setItem(saoSeenKey(t,i),JSON.stringify(seen2))}catch(e){}
   return {pick,canFresh:tr.qs.some(q=>q.params&&Object.keys(q.params).length)||all.some(k=>!seen2.includes(k))}}
@@ -128,28 +131,33 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
     daOn:ma=>{if(P.hl&&P.hl[ma]){delete P.hl[ma];save()}},
     onHocLai:ma=>hocLaiCN(ma,()=>startTram(t,i)),
     onClose:()=>{sfx.tap();journey()},
+    // bấm Kiểm tra quá nhanh (client/chat.js SAO_NHANH_MS): đếm theo trạm để thầy thấy ở Theo dõi
+    onNhanh:()=>{if(GV())return;P.nh=P.nh||{};const k=key(t,i);P.nh[k]=(P.nh[k]||0)+1;save()},
     onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
     // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)
     variant:q=>{try{return q.raw?inst(q.raw,{tid:t.id,level:0,title:t.title}):q}catch(e){return q}},
-    /* Thang sao (thầy chốt 30/11/2026): ★★★ mọi câu đúng ngay lần đầu · ★★ có câu đúng ngay lần đầu ·
-       ★ chưa đúng ngay câu nào nhưng có câu tự sửa đúng sau lời nhắc · 0 sao vẫn đi qua (mở trạm sau), câu sai đã vào
-       Làm lại câu sai; rương bài cần mọi trạm ≥ 1 sao. res: [{ok, fixed}] từng câu. */
-    saoDone:res=>{const nOk=res.filter(r=>r.ok).length,nFix=res.filter(r=>r.fixed).length,sec=Math.round((Date.now()-t0)/1000);
-      const st=nOk===res.length?3:nOk?2:nFix?1:0,mb=manBuoc(t),gc0=P.gc||0;
+    /* Thang sao (thầy chốt 02/12/2026, chống bấm bừa; thay thang 30/11): chỉ tính câu đúng ngay lần đầu (saoThang).
+       Lần làm lại sau lời nhắc vẫn có để em học, không tính sao. Chưa đủ ★: chưa qua, nút chính là "Làm lượt mới" (câu khác/số khác);
+       mỗi lượt chưa qua cộng P.fails, từ lượt thứ 3 thầy thấy em trong "Em cần giúp". Rương bài cần mọi trạm ≥ 1 sao. res: [{ok, fixed}]. */
+    saoDone:res=>{const nOk=res.filter(r=>r.ok).length,sec=Math.round((Date.now()-t0)/1000),k=key(t,i);
+      const st=saoThang(nOk,res.length),mb=manBuoc(t),gc0=P.gc||0;
+      let lan=0;const daQua=quaOf(t,i); // đã qua từ trước (sao cũ, thầy mở hộ): lượt này chưa đạt vẫn đi tiếp được
       if(st)passLevel(t,i,true,st,100*nOk,sec,true,mb); // màn theo bước: âm mừng do màn tổng kết phát (to hơn khi 3 sao)
-      else{passLevel(t,i,false,0,0,sec,true);if(!GV()){P.tq=P.tq||{};P.tq[key(t,i)]=vnDay();save();syncMine()}}
+      else{passLevel(t,i,false,0,0,sec,true);if(!GV()&&!daQua){P.fails=P.fails||{};lan=P.fails[k]=(P.fails[k]||0)+1;save();syncMine()}}
       const chest=tramChest(t);if(chest){if(!mb)sfx.win();confetti(160,.3)}
+      const qua=st>0||daQua;
       // Hết bài (trạm cuối) thì về bản đồ để em tự chọn bài tiếp theo, không nối thẳng sang bài kế (thầy chốt 02/12/2026)
-      go=i+1<n?()=>startTram(t,i+1):()=>journey();
-      const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Cậu đã tự sửa được, \\ten!':'Trạm khó đấy, \\ten! Câu sai sẽ quay lại sau.';
-      // 0 sao: nhắc lại ý chính của trạm ngay trong chat (chỉ xem), không bắt làm lại.
+      go=!qua?()=>startTram(t,i,'sao'):i+1<n?()=>startTram(t,i+1):()=>journey();
+      const say=st===3?'Hoàn hảo, \\ten!':st===2?'Giỏi lắm, \\ten!':st===1?'Qua trạm rồi, \\ten!':daQua?'Lượt này chưa đạt, \\ten. Ôn lại thẻ nhé!':
+        lan>=3?'Trạm này khó, tớ đã báo thầy giúp cậu rồi. Ôn thẻ rồi thử lượt mới nhé!':'Chưa qua trạm, \\ten. Ôn lại thẻ rồi làm lượt mới nhé!';
+      // Chưa qua: nhắc lại ý chính của trạm ngay trong chat (chỉ xem).
       // Màn theo bước chỉ nhắc thẻ chính (lưu ý xem ở nút Xem thẻ) để màn kết trạm không phải cuộn (01/12/2026)
       const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read'&&(!manBuoc(t)||THE_CHINH.includes(s.kind))).map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
-      return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // 0 sao: không hiện ba sao trống
+      return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // chưa qua: không hiện ba sao trống
           (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
-        label:i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
-        retry:st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
+        label:!qua?'Làm lượt mới':i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
+        retry:st&&st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
     retry:()=>{sfx.tap();startTram(t,i,'sao')},
     finish:()=>{sfx.tap();(go||journey)()}})}
 /* Dữ liệu màn tổng kết trạm (màn theo bước, client/chat.js showKet; thầy góp 01/12/2026). Chỉ đọc kết quả đã chấm:
@@ -157,7 +165,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
    Trạm cuối: thêm tổng sao cả bài và rương (nếu vừa mở). */
 function tramKet(t,i,st,cv,chest){const L=lessonOf(t),n=nMan(t),tr=t.trams[i],last=i+1>=n;
   const tong=t.trams.reduce((s,_,k)=>s+(bestOf(t,k)||0),0);
-  return {st,kick:`Hoàn thành Trạm ${i+1}/${n} · ${tr.name}`,
+  return {st,kick:`${st?'Hoàn thành ':''}Trạm ${i+1}/${n} · ${tr.name}`,
     sao:st?[1,2,3].map(x=>star(x<=st)).join(''):'',
     qua:(cv>0?`<span class="mb-kcv">+${cv} ${cvIco(22)} <small>Quả Cherry vàng</small></span>`:'')+
       (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP</span>`:''),

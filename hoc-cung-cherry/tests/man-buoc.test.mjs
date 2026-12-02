@@ -149,7 +149,7 @@ test('màn tổng kết trạm: nét mặt theo sao, "Cậu vừa học được
   // chỉ màn theo bước có màn tổng kết; chat cũ giữ màn kết cũ
   const src = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
   assert.match(src, /ket:mb\?tramKet\(t,i,st,/);
-  assert.match(src, /const st=nOk===res\.length\?3:nOk\?2:nFix\?1:0/); // thang sao không đổi
+  assert.match(src, /const st=saoThang\(nOk,res\.length\)/); // thang sao chống bấm bừa (02/12/2026, tests/chong-bam-bua.test.mjs)
   const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
   assert.match(chat, /if \(sc\.type === 'closing' && visits\[index\]\.result\?\.ket\) showKet/);
 });
@@ -304,5 +304,5 @@ test('hết bài thì về bản đồ, không nối thẳng sang bài kế (th�
     assert.ok(!src.includes('Bài tiếp theo'), `client/${f} còn nút "Bài tiếp theo"`);
   }
   const tram = readFileSync(new URL('../client/tram.js', import.meta.url), 'utf8');
-  assert.match(tram, /go=i\+1<n\?\(\)=>startTram\(t,i\+1\):\(\)=>journey\(\);/);
+  assert.match(tram, /go=!qua\?\(\)=>startTram\(t,i,'sao'\):i\+1<n\?\(\)=>startTram\(t,i\+1\):\(\)=>journey\(\);/);
 });

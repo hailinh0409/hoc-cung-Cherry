@@ -382,6 +382,16 @@ export function saoSame(a, b) {
   const x = saoVal(a), y = saoVal(b);
   return !isNaN(x) && !isNaN(y) ? Math.abs(x - y) < 1e-9 : saoNorm(a) === saoNorm(b);
 }
+// Bấm Kiểm tra câu lấy sao sớm hơn mốc này (tính từ lúc câu hiện ra) thì chưa chấm (02/12/2026)
+export const SAO_NHANH_MS = 3000;
+// Thang sao một lượt trạm (thầy chốt 02/12/2026): chỉ tính câu đúng ngay lần đầu. 4 câu: 4 → ★★★, 3 → ★★, 2 → ★ (qua trạm),
+// dưới 2 → chưa qua. Bấm bừa (câu 4 phương án) qua trạm chỉ khoảng 15–25%; câu điền số gần như không đoán được.
+export function saoThang(nOk, n) {
+  if (!n) return 0;
+  if (nOk >= n) return 3;
+  if (n >= 3 && nOk >= n - 1) return 2;
+  return nOk >= Math.ceil(n / 2) ? 1 : 0;
+}
 // Chấm một câu lấy sao. state: pick (ex) · tf[] (extf) · typed (exfb). Trả về {ok, ans, why}.
 export function saoGrade(q, state) {
   if (q.type === 'ex') {
@@ -689,6 +699,7 @@ export function renderChatLesson(root, topic, options = {}) {
   // p: tiền tố data-sao ('' cho câu chính, 'p.' cho câu tương tự).
   function saoQuestionHTML(q, st, open, reveal, p) {
     const bad = st.bad || [];
+    if (open && !st.t0) st.t0 = Date.now(); // lúc câu hiện ra: bấm Kiểm tra quá nhanh thì chưa chấm (SAO_NHANH_MS)
     let h = bubble(q.stem, true);
     if (q.type === 'ex') {
       const order = st.order || (st.order = chatOrder(q.opts.length));
@@ -717,6 +728,7 @@ export function renderChatLesson(root, topic, options = {}) {
       h += `<div class="sao-box${reveal ? (st.last ? ' ok' : ' no') : ''}" aria-live="polite">${shown ? chatEscape(shown) : '<i>Nhập đáp số</i>'}</div>`;
       if (open) h += '<div class="sao-pad">' + SAO_KEYS.map(k => `<button type="button" data-sao="${p}key:${k}">${k}</button>`).join('') + '</div>';
     }
+    if (open && st.nhanh) h += feedback('Đọc kĩ đề đã nhé!', 'warn');
     if (reveal && !st.last) {
       // câu chọn đáp án: đáp án đúng đã tô xanh ngay trên, không nhắc lại bằng chữ
       const right = q.type === 'ex' ? '' : 'Đáp án: ' + (q.type === 'extf'
@@ -1491,10 +1503,15 @@ export function renderChatLesson(root, topic, options = {}) {
       st.sel = +a;
       return refresh({ focus: `[data-sao="${p}sel:${a}"]` });
     }
-    if (q.type === 'ex') {
-      if (st.sel === undefined) return;
-      st.pick = st.sel;
+    if (q.type === 'ex' && st.sel === undefined) return;
+    // Bấm Kiểm tra chưa tới SAO_NHANH_MS sau khi câu hiện ra: chưa chấm, nhắc đọc đề (chống bấm bừa, thầy chốt 02/12/2026)
+    if (st.t0 && Date.now() - st.t0 < SAO_NHANH_MS) {
+      st.nhanh = true;
+      options.onNhanh?.();
+      return refresh({ focus: '[data-none]' });
     }
+    st.nhanh = false;
+    if (q.type === 'ex') st.pick = st.sel;
     const graded = saoGrade(q, st);
     if (!onAlt && !state.tries) {
       // Lần đầu: tính sao
