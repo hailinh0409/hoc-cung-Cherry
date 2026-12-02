@@ -1,0 +1,428 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung, chương IV (KNTT, sau Bài 20): ôn phối hợp Bài 18 Hình tam giác đều. Hình vuông. Hình lục giác đều,
+% Bài 19 Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân, Bài 20 Chu vi và diện tích của một số tứ giác đã học,
+% với bài toán thực tế (lát nền, rào vườn, tính tiền).
+% Soạn 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md)
+% và khuôn bài Luyện tập chung k6-c1-lt1.
+% Thầy chốt: bài Luyện tập không có lý thuyết, không \begin{lythuyet}, không thẻ (\dinhnghia, \quytac, \luuy…) trong trạm.
+% Ý chiến lược ("tìm cạnh còn thiếu nhờ tính chất hình rồi mới cộng", "chia hình hoặc bớt phần bỏ đi",
+% "rào là chu vi, lát là diện tích, rồi mới tính tiền") nói qua \cherry, phản hồi câu thử và \vidu.
+% Mỗi trạm một kiểu phối hợp:
+%   Trạm 1: tính chất cạnh của hình (Bài 18, 19) → chu vi (Bài 20); khung tranh lục giác đều ghép từ 6 tam giác đều.
+%   Trạm 2: chia hình, ghép hình, bớt phần bỏ đi (Bài 18, 19) → diện tích (Bài 20); mặt trước ngôi nhà đồ chơi
+%           (hình chữ nhật + hình thang cân), sân có bồn hoa hình thoi.
+%   Trạm 3: rào (chu vi), lát (diện tích) → số gạch, số hộp (chia có dư, Bài 5) → tiền; vườn nhà Mai.
+% Mỗi trạm: tình huống mở (hình, 2 câu thử) → trò Góc đố → \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào) → câu tự làm.
+% Trò Góc đố: trạm 1 "Ai nói sai?" (noi-sai: hình chữ nhật ABCD dài 6, rộng 4); trạm 2 "Lật thẻ" (lat-the: diện tích hình thang,
+% hình thoi, cặp bẫy quên chia 2); trạm 3 "Phân loại" (phan-loai: sân 6 m × 4 m → chu vi, diện tích, gạch trên 1 m², số viên)
+% và "Két sắt" cuối bài (ket-sat: chu vi lục giác đều → diện tích hình thoi → số viên gạch, câu sau dùng đáp số câu trước).
+% Không dùng số thập phân (chương VII), không tính diện tích tam giác (chưa học ở Bài 20).
+% Hình: \hinhmau{hinh-hoc} (lục giác đều, lục giác đều có tâm O, ngôi nhà chia đoạn HC, vườn hình chữ nhật);
+%       ví dụ sân có bồn hoa hình thoi không kèm hình để vừa một màn điện thoại.
+% Không quá 2 câu chọn liền nhau; mỗi màn một câu \cherry riêng.
+% Mỗi trạm 8 câu lấy sao, 2 câu \vuasuc, mọi câu có \goiy; mỗi trạm ít nhất 3 câu điền số có tham số.
+% \cannho: trạm 1 k6-b18:4, k6-b19:3, k6-b20:1; trạm 2 k6-b20:2, k6-b20:3, k6-b20:4; trạm 3 k6-b20:1, k6-b20:4, k6-b5:2.
+% Mã bài: k6-c4-lt1 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm cạnh nhờ tính chất hình, rồi tính chu vi}
+\muctieu{Dùng các cạnh bằng nhau của hình đã học để tìm cạnh còn thiếu, rồi tính chu vi.}
+\cannho{k6-b18:4}{Ghép lục giác đều từ tam giác đều}
+\cannho{k6-b19:3}{Mô tả hình bình hành}
+\cannho{k6-b20:1}{Tính chu vi tứ giác}
+\yccd{Nhận dạng được tam giác đều, hình vuông, lục giác đều. Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, hình thang cân. Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt nói trên.}
+\cherry{Mẹ làm khung tranh hình lục giác đều, mỗi cạnh $4$ dm.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA; canh=AB:1,BC:1,CD:1,DE:1,EF:1,FA:1}}
+\begin{thu}{Viền khung dài bao nhiêu?}
+\dung{$24$ dm}{Lục giác đều có $6$ cạnh bằng nhau, $6\cdot 4=24$.}
+\sai{$16$ dm}{Đó là $4$ cạnh. Đếm lại các cạnh trên hình.}
+\sai{$12$ dm}{Đó là ba cạnh. Lục giác đều có $6$ cạnh bằng nhau.}
+\end{thu}
+\cherry{Thêm $6$ nan tre nối tâm $O$ với các đỉnh.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA,OA,OB,OC,OD,OE,OF; to=OAB; canh=OA:1,OB:1,AB:1}}
+\begin{thu}{Mỗi nan như $OA$ dài bao nhiêu?}
+\dung{$4$ dm}{$6$ tam giác đều ghép thành lục giác đều, nên $OA=AB=4$ dm.}
+\sai[k6-b18:4]{$2$ dm}{Tam giác $OAB$ là tam giác đều. Ba cạnh của nó thế nào?}
+\sai{$8$ dm}{$8$ dm là cả $AD$. Một nan chỉ là đoạn $OA$.}
+\end{thu}
+\cherry{Bìa hình chữ nhật $ABCD$ dài $6$ cm, rộng $4$ cm.}
+% Trò Ai nói sai? (thay một câu thử): cạnh đối, đường chéo (Bài 19) và chu vi (Bài 20) của cùng một hình chữ nhật.
+\hinhrieng{\hinhmau{noi-sai}{de=ABCD; ban=An: $CD=6$ cm; ban=!Bình: Chu vi là $10$ cm; ban=Chi: Hai đường chéo bằng nhau; ban=!Dũng: Chu vi là $24$ cm}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Chu vi là $2\cdot(6+4)=20$ cm.}{Hình chữ nhật có các cạnh đối bằng nhau.}
+\nhac{An}{$CD$ đối diện $AB$. Hai cạnh đối thế nào?}
+\nhac{Bình}{$6+4$ mới là nửa vòng quanh hình.}
+\nhac{Chi}{Hai đường chéo của hình chữ nhật thế nào?}
+\nhac{Dũng}{$6\cdot 4$ là phép nhân. Chu vi là tổng các cạnh.}
+\cherry{Tìm cạnh còn thiếu rồi mới cộng. Xem tớ làm nhé!}
+\vidu{Hình thang cân $ABCD$ có hai đáy $AB=4$ cm, $CD=10$ cm, cạnh bên $AD=5$ cm. Tính chu vi.}{Bước 1, tìm cạnh còn thiếu (Bài 19). \\ Hình thang cân có hai cạnh bên bằng nhau, nên $BC=AD=5$ cm. \\ Bước 2, cộng bốn cạnh (Bài 20). \\ $4+10+5+5=24$ (cm)}
+\cherry{Đến lượt cậu, \ten! Lần này là hình bình hành.}
+\begin{thu}{Hình bình hành $ABCD$ có $AB=8$ cm, $BC=5$ cm. Chu vi là?}
+\dung{$26$ cm}{$CD=AB=8$ cm, $DA=BC=5$ cm. Chu vi là $8+5+8+5=26$.}
+\sai{$13$ cm}{Mới có hai cạnh $AB$, $BC$. Còn $CD$ và $DA$.}
+\sai[k6-b19:3]{$21$ cm}{Hình bình hành có các cạnh đối bằng nhau, nên $DA=BC=5$ cm. Đừng bỏ sót cạnh nào.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 15)
+Khung ảnh hình lục giác đều có mỗi cạnh dài ${{a}}$ cm. Tính độ dài viền khung (đơn vị: cm).
+\shortans{{{6*a}}}
+\saithuong{{{4*a}}}{Lục giác đều có mấy cạnh?}
+\saithuong{{{3*a}}}{Đó là ba cạnh. Lục giác đều có mấy cạnh?}
+\goiy{Lục giác đều có các cạnh bằng nhau. Viền khung là tổng các cạnh.}
+\loigiai{Lục giác đều có $6$ cạnh bằng nhau nên viền khung dài $6\cdot{{a}}={{6*a}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(6, 15)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a > b && a*b != 2*(a+b) && a*b != 2*a+b
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Chu vi hình bình hành là
+\choice{\True ${{2*(a+b)}}$ cm}{${{a+b}}$ cm \sai{Mới có hai cạnh $AB$, $BC$. Còn $CD$ và $DA$.}}{${{2*a+b}}$ cm \sai{$DA$ đối diện $BC$ nên $DA={{b}}$ cm. Đừng bỏ sót cạnh nào.}}{${{a*b}}$ cm \sai{Chu vi là tổng các cạnh, không phải tích.}}
+\goiy{Hình bình hành có các cạnh đối bằng nhau. Tìm $CD$, $DA$ rồi cộng bốn cạnh.}
+\loigiai{$CD=AB={{a}}$ cm, $DA=BC={{b}}$ cm. Chu vi là $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (cm).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = a + ngaunhien(4, 10)
+%@ c = ngaunhien(4, 9)
+%@ dieukien: 2*c > b - a
+Hình thang cân $ABCD$ có hai đáy $AB={{a}}$ cm, $CD={{b}}$ cm và cạnh bên $AD={{c}}$ cm. Tính chu vi hình thang cân (đơn vị: cm).
+\shortans{{{a+b+2*c}}}
+\saithuong{{{a+b+c}}}{Còn cạnh bên $BC$. Hai cạnh bên của hình thang cân thế nào?}
+\saithuong{{{a+b}}}{Mới có hai đáy. Còn hai cạnh bên nữa.}
+\goiy{Tìm cạnh bên $BC$ trước, rồi cộng bốn cạnh.}
+\loigiai{Hình thang cân có hai cạnh bên bằng nhau nên $BC=AD={{c}}$ cm. Chu vi là ${{a}}+{{b}}+{{c}}+{{c}}={{a+b+2*c}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 9)
+Một tam giác đều cạnh ${{4*k}}$ cm và một hình vuông có chu vi bằng nhau. Tính cạnh của hình vuông (đơn vị: cm).
+\shortans{{{3*k}}}
+\saithuong{{{4*k}}}{Chu vi bằng nhau, chưa chắc cạnh bằng nhau. Tính chu vi tam giác đều trước.}
+\saithuong{{{12*k}}}{Đó là chu vi. Hình vuông có $4$ cạnh bằng nhau.}
+\goiy{Tính chu vi tam giác đều, rồi chia đều cho $4$ cạnh của hình vuông.}
+\loigiai{Chu vi tam giác đều là $3\cdot{{4*k}}={{12*k}}$ (cm). Cạnh hình vuông là ${{12*k}}:4={{3*k}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(6, 15)
+%@ b = ngaunhien(2, 5)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $CD={{a}}$ cm}{\True $AC=BD$}{Chu vi hình chữ nhật là ${{a+b}}$ cm}{$AD={{a}}$ cm}
+\goiy{Vẽ hình, đánh dấu các cạnh đối bằng nhau và nhớ tính chất hai đường chéo.}
+\loigiai{Hình chữ nhật có các cạnh đối bằng nhau nên $CD=AB={{a}}$ cm, $AD=BC={{b}}$ cm. Hai đường chéo bằng nhau nên $AC=BD$. Chu vi là $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (cm), không phải ${{a+b}}$ cm.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+Khung đèn hình lục giác đều được ghép từ $6$ tam giác đều cạnh ${{a}}$ dm. Người ta uốn nan tre theo viền khung và theo $6$ đoạn nối tâm với các đỉnh. Tổng độ dài nan tre là bao nhiêu đề-xi-mét?
+\shortans{{{12*a}}}
+\saithuong{{{18*a}}}{Cộng chu vi $6$ tam giác thì mỗi đoạn từ tâm bị tính hai lần.}
+\saithuong{{{6*a}}}{Đó mới là viền khung. Còn $6$ đoạn từ tâm.}
+\goiy{Tính viền khung, rồi cộng thêm $6$ đoạn từ tâm, mỗi đoạn bằng cạnh tam giác đều.}
+\loigiai{Viền khung dài $6\cdot{{a}}={{6*a}}$ (dm). Mỗi đoạn từ tâm là cạnh tam giác đều, dài ${{a}}$ dm, nên $6$ đoạn dài ${{6*a}}$ dm. Tổng cộng ${{6*a}}+{{6*a}}={{12*a}}$ (dm).}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(1, 4)
+Hình thoi $ABCD$ có hai đường chéo cắt nhau tại $O$, biết $OA={{3*k}}$ cm, $OB={{4*k}}$ cm, $AB={{5*k}}$ cm. Chu vi hình thoi là
+\choice{\True ${{20*k}}$ cm}{${{28*k}}$ cm \sai{Chu vi là tổng các cạnh, không cộng các đường chéo.}}{${{12*k}}$ cm \sai{Đó là ba cạnh của tam giác $OAB$. Chu vi hình thoi là tổng bốn cạnh.}}{${{10*k}}$ cm \sai{Hình thoi có mấy cạnh bằng $AB$?}}
+\goiy{Hình thoi có bốn cạnh bằng nhau. Cạnh nào đã biết độ dài?}
+\loigiai{$AB$ là cạnh của hình thoi. Hình thoi có bốn cạnh bằng nhau nên chu vi là $4\cdot{{5*k}}={{20*k}}$ (cm). Các đoạn $OA$, $OB$ nằm trên đường chéo, không tính vào chu vi.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 12)
+Ghép hai hình vuông cạnh ${{a}}$ cm sát nhau thành một hình chữ nhật. Chu vi hình chữ nhật là
+\choice{\True ${{6*a}}$ cm}{${{8*a}}$ cm \sai{Cạnh chung nằm bên trong, không còn trên đường bao.}}{${{3*a}}$ cm \sai{Đó là dài cộng rộng, mới nửa vòng.}}{${{4*a}}$ cm \sai{Hình chữ nhật dài ${{2*a}}$ cm, rộng ${{a}}$ cm, không phải hình vuông cạnh ${{a}}$ cm.}}
+\goiy{Tìm chiều dài, chiều rộng của hình chữ nhật mới, rồi tính chu vi.}
+\loigiai{Hình chữ nhật dài ${{a}}+{{a}}={{2*a}}$ (cm), rộng ${{a}}$ cm. Chu vi là $2\cdot({{2*a}}+{{a}})={{6*a}}$ (cm).}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chia, ghép hình để tính diện tích}
+\muctieu{Chia hình thành các hình đã học, hoặc lấy hình lớn bớt phần bỏ đi, rồi tính diện tích.}
+\cannho{k6-b20:2}{Diện tích hình chữ nhật, hình vuông}
+\cannho{k6-b20:3}{Diện tích bình hành, thoi, thang}
+\cannho{k6-b20:4}{Chia hình phức tạp}
+\yccd{Nhận biết được hình chữ nhật, hình thoi, hình bình hành, hình thang cân. Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt nói trên.}
+\cherry{Mặt trước ngôi nhà đồ chơi gồm tường và mái.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1,0),B(5,0),C(5,3),D(6,3),E(4,5),F(2,5),G(0,3),H(1,3); doan=AB,BC,CD,DE,EF,FG,GH,HA,HC:dut; to=ABCH; to=GDEF; thao=chon; dung=HC; chon=doan}}
+\lamhinh{Chạm đoạn chia hình thành hai hình đã học!}{Chuẩn! Hình chữ nhật và hình thang cân.}{Đoạn nằm bên trong hình.}
+\nhac{GH}{Đó là mép mái, nằm trên đường bao.}
+\nhac{CD}{Đó là mép mái, nằm trên đường bao.}
+\nhac{AB}{Đó là cạnh của hình!}
+\cherry{Mái là hình thang cân. Tính mái trước nhé!}
+\begin{thu}{Mái có hai đáy $6$ dm, $2$ dm, cao $2$ dm. Diện tích mái?}
+\dung{$8\ \mathrm{dm}^2$}{$\dfrac{(6+2)\cdot 2}{2}=8$.}
+\sai{$16\ \mathrm{dm}^2$}{Diện tích hình thang phải chia $2$.}
+\sai[k6-b20:3]{$12\ \mathrm{dm}^2$}{$6\cdot 2$ mới lấy một đáy. Hình thang lấy tổng hai đáy.}
+\end{thu}
+\cherry{Tường dài $4$ dm, cao $3$ dm. Cộng thêm nhé!}
+\begin{thu}{Diện tích cả mặt trước là?}
+\dung{$20\ \mathrm{dm}^2$}{$4\cdot 3+8=12+8=20$.}
+\sai[k6-b20:4]{$12\ \mathrm{dm}^2$}{Đó mới là tường. Diện tích cả hình là tổng hai phần.}
+\sai{$28\ \mathrm{dm}^2$}{Mái là $8\ \mathrm{dm}^2$, nhớ chia $2$.}
+\end{thu}
+\cherry{Hình thang, hình thoi hay quên chia $2$. Lật thẻ tìm cặp nhé!}
+% Trò Lật thẻ (thay một câu thử): ghép cách tính diện tích với kết quả; hai cặp bẫy quên chia 2.
+\hinhrieng{\hinhmau{lat-the}{cap=\frac{(6+2)\cdot 2}{2}|8; cap=(6+2)\cdot 2|16; cap=\frac{6\cdot 4}{2}|12; cap=6\cdot 4|24}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Hình thang, hình thoi đều có chia $2$.}{Tính từng thẻ, nhìn kĩ có chia $2$ không.}
+\nhac{\frac{(6+2)\cdot 2}{2}}{$(6+2)\cdot 2=16$, rồi chia $2$.}
+\nhac{(6+2)\cdot 2}{Không có chia $2$. Bằng bao nhiêu?}
+\nhac{\frac{6\cdot 4}{2}}{$6\cdot 4=24$, rồi chia $2$.}
+\nhac{6\cdot 4}{Không có chia $2$. Bằng bao nhiêu?}
+\nhac{8}{Thẻ nào lấy $16$ chia $2$?}
+\nhac{16}{Thẻ nào bằng $8\cdot 2$ mà không chia?}
+\nhac{12}{Thẻ nào lấy $24$ chia $2$?}
+\nhac{24}{Thẻ nào là $6$ nhân $4$, không chia?}
+\cherry{Có khi phải bớt đi một phần. Xem tớ làm nhé!}
+\vidu{Sân dài $10$ m, rộng $6$ m có bồn hoa hình thoi, hai đường chéo $4$ m, $2$ m. Phần sân còn lại?}{Bước 1, cả sân và bồn hoa (Bài 20). \\ $10\cdot 6=60$, $\dfrac{1}{2}\cdot 4\cdot 2=4$ \\ Bước 2, sân trừ bồn hoa. \\ $60-4=56\ (\mathrm{m}^2)$}
+\cherry{Đến lượt cậu, \ten! Lần này khoét lỗ hình bình hành.}
+\begin{thu}{Tấm bìa hình vuông cạnh $8$ cm, khoét lỗ hình bình hành có cạnh $4$ cm, chiều cao ứng với cạnh đó $2$ cm. Phần còn lại?}
+\dung{$56\ \mathrm{cm}^2$}{$8\cdot 8-4\cdot 2=64-8=56$.}
+\sai{$60\ \mathrm{cm}^2$}{Hình bình hành không chia $2$. Lỗ là $4\cdot 2=8\ \mathrm{cm}^2$.}
+\sai[k6-b20:2]{$24\ \mathrm{cm}^2$}{$32$ là chu vi tấm bìa. Diện tích hình vuông là cạnh nhân cạnh.}
+\sai{$72\ \mathrm{cm}^2$}{Khoét đi thì diện tích giảm, phải trừ.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(6, 12)
+%@ b = ngaunhien(2, 4)
+%@ h = ngaunhien(1, 3)
+Tấm bìa hình vuông cạnh ${{a}}$ cm bị khoét một lỗ hình bình hành có một cạnh ${{b}}$ cm, chiều cao ứng với cạnh đó ${{h}}$ cm. Tính diện tích phần bìa còn lại (đơn vị $\mathrm{cm}^2$).
+\shortans{{{a*a-b*h}}}
+\saithuong{{{a*a+b*h}}}{Khoét đi thì diện tích giảm, phải trừ.}
+\saithuong{{{4*a-b*h}}}{${{4*a}}$ là chu vi. Diện tích hình vuông là cạnh nhân cạnh.}
+\goiy{Tính diện tích tấm bìa và diện tích lỗ, rồi lấy tấm bìa trừ lỗ.}
+\loigiai{Tấm bìa có diện tích ${{a}}\cdot{{a}}={{a*a}}\ (\mathrm{cm}^2)$. Lỗ có diện tích ${{b}}\cdot{{h}}={{b*h}}\ (\mathrm{cm}^2)$. Phần còn lại là ${{a*a}}-{{b*h}}={{a*a-b*h}}\ (\mathrm{cm}^2)$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(4, 8)
+%@ b = ngaunhien(3, 6)
+%@ c = ngaunhien(1, 3)
+%@ h = ngaunhien(2, 4)
+%@ dieukien: ((a+2+c)*h) % 2 == 0 && a*b != (a+2+c)*h/2
+Mặt trước ngôi nhà đồ chơi gồm phần tường hình chữ nhật dài ${{a}}$ dm, cao ${{b}}$ dm và phần mái hình thang có hai đáy ${{a+2}}$ dm, ${{c}}$ dm, chiều cao ${{h}}$ dm. Diện tích mặt trước là
+\choice{\True ${{a*b+(a+2+c)*h/2}}\ \mathrm{dm}^2$}{${{a*b+(a+2+c)*h}}\ \mathrm{dm}^2$ \sai{Diện tích hình thang phải chia $2$.}}{${{a*b}}\ \mathrm{dm}^2$ \sai{Đó mới là tường. Còn phần mái.}}{${{(a+2+c)*h/2}}\ \mathrm{dm}^2$ \sai{Đó mới là mái. Còn phần tường.}}
+\goiy{Tính diện tích tường và diện tích mái, rồi cộng lại.}
+\loigiai{Tường có diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{dm}^2)$. Mái có diện tích $\dfrac{({{a+2}}+{{c}})\cdot{{h}}}{2}={{(a+2+c)*h/2}}\ (\mathrm{dm}^2)$. Mặt trước có diện tích ${{a*b}}+{{(a+2+c)*h/2}}={{a*b+(a+2+c)*h/2}}\ (\mathrm{dm}^2)$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(6, 15)
+%@ b = ngaunhien(2, 5)
+%@ c = ngaunhien(5, 9)
+%@ dieukien: a*b != 2*(a+b)
+Mảnh đất gồm một phần hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m và một phần hình vuông cạnh ${{c}}$ m ghép sát nhau, không chồng lên nhau. Tính diện tích mảnh đất (đơn vị $\mathrm{m}^2$).
+\shortans{{{a*b+c*c}}}
+\saithuong{{{a*b+4*c}}}{${{4*c}}$ là chu vi hình vuông. Diện tích hình vuông là cạnh nhân cạnh.}
+\saithuong{{{2*(a+b)+c*c}}}{Phần hình chữ nhật cần diện tích, không phải chu vi.}
+\goiy{Tính diện tích từng phần, rồi cộng lại.}
+\loigiai{Phần hình chữ nhật có diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{m}^2)$. Phần hình vuông có diện tích ${{c}}\cdot{{c}}={{c*c}}\ (\mathrm{m}^2)$. Mảnh đất có diện tích ${{a*b}}+{{c*c}}={{a*b+c*c}}\ (\mathrm{m}^2)$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(8, 20)
+%@ b = ngaunhien(5, 10)
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(2, 4)
+%@ dieukien: (m*n) % 2 == 0 && b < a
+Một sân hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m. Giữa sân có một bồn hoa hình thoi với hai đường chéo ${{m}}$ m và ${{n}}$ m. Tính diện tích phần sân còn lại (đơn vị $\mathrm{m}^2$).
+\shortans{{{a*b-m*n/2}}}
+\saithuong{{{a*b-m*n}}}{Diện tích hình thoi bằng nửa tích hai đường chéo.}
+\saithuong{{{a*b}}}{Còn phải bớt phần bồn hoa.}
+\goiy{Tính diện tích cả sân và diện tích bồn hoa, rồi lấy sân trừ bồn hoa.}
+\loigiai{Sân có diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{m}^2)$. Bồn hoa có diện tích $\dfrac{1}{2}\cdot{{m}}\cdot{{n}}={{m*n/2}}\ (\mathrm{m}^2)$. Phần còn lại là ${{a*b}}-{{m*n/2}}={{a*b-m*n/2}}\ (\mathrm{m}^2)$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 9)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Ghép hai hình vuông cạnh ${{a}}$ cm thành một hình chữ nhật thì hình chữ nhật có diện tích ${{2*a*a}}\ \mathrm{cm}^2$}{Hình vuông cạnh ${{2*a}}$ cm có diện tích gấp đôi hình vuông cạnh ${{a}}$ cm}{\True Cắt một tấm bìa thành hai mảnh thì tổng diện tích hai mảnh bằng diện tích tấm bìa}{Hai hình chữ nhật có diện tích bằng nhau thì có chu vi bằng nhau}
+\goiy{Tính thử bằng số cụ thể cho từng khẳng định.}
+\loigiai{Hai hình vuông có diện tích ${{a*a}}+{{a*a}}={{2*a*a}}\ (\mathrm{cm}^2)$. Hình vuông cạnh ${{2*a}}$ cm có diện tích ${{4*a*a}}\ \mathrm{cm}^2$, gấp $4$ lần hình vuông cạnh ${{a}}$ cm. Cắt ra không mất phần nào nên tổng diện tích không đổi. Hình chữ nhật $6\times 1$ và $3\times 2$ cùng có diện tích $6$ nhưng chu vi là $14$ và $10$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(6, 12)
+%@ h = ngaunhien(3, 5)
+%@ b = h + ngaunhien(1, 3)
+%@ dieukien: (a*h) % 2 == 0
+Hình bình hành có một cạnh ${{a}}$ cm, cạnh kia ${{b}}$ cm, chiều cao ứng với cạnh ${{a}}$ cm là ${{h}}$ cm. Cắt một phần ở đầu này rồi ghép sang đầu kia, được một hình chữ nhật. Diện tích hình chữ nhật đó là
+\choice{\True ${{a*h}}\ \mathrm{cm}^2$}{${{a*b}}\ \mathrm{cm}^2$ \sai{Chiều rộng hình chữ nhật là chiều cao ${{h}}$ cm, không phải cạnh bên.}}{${{a*h/2}}\ \mathrm{cm}^2$ \sai{Cắt rồi ghép, không bỏ đi phần nào. Hình bình hành không chia $2$.}}
+\goiy{Cắt ghép không làm mất phần nào. Diện tích hình bình hành tính thế nào?}
+\loigiai{Cắt ghép không làm thay đổi diện tích. Hình chữ nhật có diện tích bằng hình bình hành, là ${{a}}\cdot{{h}}={{a*h}}\ (\mathrm{cm}^2)$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(6, 15)
+%@ dieukien: b < a
+Một vườn hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m. Người ta làm hai lối đi rộng $1$ m cắt nhau: một lối chạy hết chiều dài, một lối chạy hết chiều rộng của vườn. Tính diện tích hai lối đi (đơn vị $\mathrm{m}^2$).
+\shortans{{{a+b-1}}}
+\saithuong{{{a+b}}}{Chỗ hai lối đi cắt nhau là ô vuông $1\ \mathrm{m}^2$, bị tính hai lần.}
+\saithuong{{{2*(a+b)}}}{Đó là chu vi vườn.}
+\goiy{Cộng diện tích hai lối đi, rồi bớt ô vuông chỗ chúng cắt nhau vì ô đó bị tính hai lần.}
+\loigiai{Lối dọc có diện tích ${{a}}\cdot 1={{a}}\ (\mathrm{m}^2)$, lối ngang có diện tích ${{b}}\cdot 1={{b}}\ (\mathrm{m}^2)$. Chỗ cắt nhau là hình vuông cạnh $1$ m bị tính hai lần. Diện tích hai lối đi là ${{a}}+{{b}}-1={{a+b-1}}\ (\mathrm{m}^2)$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(4, 12)
+%@ b = ngaunhien(2, 8)
+%@ dieukien: b < a && (a*b) % 4 == 0
+Nối trung điểm bốn cạnh của một hình chữ nhật dài ${{a}}$ cm, rộng ${{b}}$ cm, ta được một hình thoi có hai đường chéo dài ${{a}}$ cm và ${{b}}$ cm. Diện tích hình thoi là
+\choice{\True ${{a*b/2}}\ \mathrm{cm}^2$}{${{a*b}}\ \mathrm{cm}^2$ \sai{Đó là diện tích hình chữ nhật. Diện tích hình thoi bằng nửa tích hai đường chéo.}}{${{a*b/4}}\ \mathrm{cm}^2$ \sai{Diện tích hình thoi bằng nửa tích hai đường chéo, không phải một phần tư.}}
+\goiy{Dùng công thức diện tích hình thoi theo hai đường chéo.}
+\loigiai{$S=\dfrac{1}{2}\cdot{{a}}\cdot{{b}}={{a*b/2}}\ (\mathrm{cm}^2)$, bằng nửa diện tích hình chữ nhật.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán lát nền, rào vườn, tính tiền}
+\muctieu{Chọn chu vi hay diện tích theo việc cần làm, rồi tính độ dài rào, số gạch và số tiền.}
+\cannho{k6-b20:1}{Tính chu vi tứ giác}
+\cannho{k6-b20:4}{Giải bài toán lát nền, làm hàng rào}
+\cannho{k6-b5:2}{Phép chia có dư}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt nói trên (ví dụ: tính chu vi hoặc diện tích của một số đối tượng có dạng đặc biệt nói trên,...).}
+\cherry{Nhà Mai có vườn hình chữ nhật dài $12$ m, rộng $8$ m.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(6,0),C(6,4),D(0,4); doan=AB,BC,CD,DA; canh=AB:1,CD:1,BC:2,DA:2; goc=DAB:v,ABC:v,BCD:v,CDA:v}}
+\begin{thu}{Rào quanh vườn cần bao nhiêu mét lưới?}
+\dung{$40$ m}{Rào đi quanh mép vườn, dài bằng chu vi, $2\cdot(12+8)=40$.}
+\sai{$96$ m}{$12\cdot 8$ là diện tích. Rào đi quanh mép vườn.}
+\sai[k6-b20:1]{$20$ m}{$12+8$ mới là nửa vòng. Còn hai cạnh nữa.}
+\end{thu}
+\cherry{Lưới giá $25$ nghìn đồng một mét.}
+\begin{thu}{Tiền mua lưới là bao nhiêu nghìn đồng?}
+\dung{$1\,000$}{$40\cdot 25=1\,000$.}
+\sai{$2\,400$}{Tiền tính theo số mét lưới là $40$ m, không theo diện tích.}
+\sai{$500$}{Phải mua $40$ m lưới, không phải $20$ m.}
+\end{thu}
+\cherry{Sân nhà Mai dài $6$ m, rộng $4$ m, lát gạch vuông cạnh $50$ cm.}
+% Trò Phân loại (thay một câu thử): kéo 4 số vào đúng ý nghĩa; chu vi (rào) hay diện tích (lát) là chỗ hay nhầm.
+\hinhrieng{\hinhmau{phan-loai}{o=Chu vi sân: 20; o=Diện tích sân: 24; o=Viên trên 1 m²: 4; o=Số viên gạch: 96}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! Sân cần $24\cdot 4=96$ viên gạch.}{Rào đi quanh mép, lát phủ kín mặt sân.}
+\nhac{20}{$2\cdot(6+4)=20$ là độ dài quanh mép sân.}
+\nhac{24}{$6\cdot 4=24$ là phần mặt sân cần lát.}
+\nhac{4}{Một viên $50\cdot 50=2\,500\ \mathrm{cm}^2$. $1\ \mathrm{m}^2=10\,000\ \mathrm{cm}^2$ cần mấy viên?}
+\nhac{96}{Mỗi mét vuông $4$ viên, sân $24\ \mathrm{m}^2$.}
+\cherry{Gạch bán theo hộp thì sao? Xem tớ làm nhé!}
+\vidu{Lát nền cần $96$ viên gạch. Mỗi hộp có $10$ viên, giá $150$ nghìn đồng. Tiền mua gạch ít nhất là bao nhiêu?}{Bước 1, chia có dư để tìm số hộp (Bài 5). \\ $96=10\cdot 9+6$, còn $6$ viên nên mua thêm $1$ hộp. \\ Số hộp là $9+1=10$ \\ Bước 2, nhân để tính tiền (Bài 5). \\ $10\cdot 150=1\,500$ (nghìn đồng)}
+\cherry{Đến lượt cậu, \ten! Lần này tự tính số viên trước.}
+\begin{thu}{Nền kho dài $5$ m, rộng $3$ m, lát gạch vuông cạnh $50$ cm. Mỗi hộp $8$ viên. Cần mua ít nhất mấy hộp?}
+\dung{$8$ hộp}{Nền $5\cdot 3=15\ \mathrm{m}^2$ cần $15\cdot 4=60$ viên. $60=8\cdot 7+4$, còn $4$ viên nên cần $7+1=8$ hộp.}
+\sai[k6-b5:2]{$7$ hộp}{$7$ hộp có $56$ viên, còn $4$ viên chưa có hộp.}
+\sai[k6-b20:4]{$2$ hộp}{$15$ là số mét vuông, chưa phải số viên. Một mét vuông cần $4$ viên.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): chu vi lục giác đều (trạm 1) → diện tích hình thoi (trạm 2) → số viên gạch (trạm 3);
+% không dùng lại số đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=Lục giác đều cạnh $3$, chu vi là $a$|18|12, 9; cau=Hình thoi chéo $a$ và $4$ có $S=b$|36|72, 22; cau=Lát $b$ m², $4$ viên một m², số viên?|144|40, 9}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã ôn xong cả chương.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Lục giác đều có $6$ cạnh bằng nhau.}
+\nhac{2}{Nhân hai đường chéo rồi chia $2$.}
+\nhac{3}{Lấy số mét vuông nhân với $4$.}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(10, 25)
+%@ b = ngaunhien(5, 9)
+%@ p = chon(15, 20, 25, 30)
+%@ dieukien: a*b != 2*(a+b)
+Rào quanh một vườn hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m bằng lưới giá ${{p}}$ nghìn đồng một mét. Tiền mua lưới là bao nhiêu nghìn đồng?
+\shortans{{{2*(a+b)*p}}}
+\saithuong{{{a*b*p}}}{Rào đi quanh mép vườn nên tính chu vi, không tính diện tích.}
+\saithuong{{{(a+b)*p}}}{${{a}}+{{b}}$ mới là nửa vòng quanh vườn.}
+\goiy{Tính độ dài hàng rào trước, rồi nhân với giá một mét.}
+\loigiai{Hàng rào dài bằng chu vi vườn, $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (m). Tiền lưới là ${{2*(a+b)}}\cdot{{p}}={{2*(a+b)*p}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ d = ngaunhien(3, 8)
+%@ r = ngaunhien(2, 5)
+%@ k = chon(6, 8, 9, 12)
+%@ dieukien: (4*d*r) % k != 0 && r < d
+%@ q = (4*d*r - (4*d*r) % k) / k
+Nền phòng hình chữ nhật dài ${{d}}$ m, rộng ${{r}}$ m được lát bằng gạch vuông cạnh $50$ cm. Gạch bán theo hộp, mỗi hộp ${{k}}$ viên. Cần mua ít nhất bao nhiêu hộp?
+\choice{\True ${{q+1}}$ hộp}{${{q}}$ hộp \sai{Còn vài viên lẻ chưa có hộp. Phải mua thêm $1$ hộp.}}{${{4*d*r}}$ hộp \sai{Đó là số viên gạch. Mỗi hộp có ${{k}}$ viên.}}
+\goiy{Tính số viên gạch (mỗi mét vuông $4$ viên), rồi chia cho số viên một hộp.}
+\loigiai{Nền có diện tích ${{d}}\cdot{{r}}={{d*r}}\ (\mathrm{m}^2)$, cần ${{d*r}}\cdot 4={{4*d*r}}$ viên. ${{4*d*r}}={{k}}\cdot{{q}}+{{4*d*r-k*q}}$, còn ${{4*d*r-k*q}}$ viên lẻ nên cần ${{q}}+1={{q+1}}$ hộp.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(3, 6)
+%@ p = chon(120, 150, 200, 250)
+%@ dieukien: b < a && a*b != 2*(a+b)
+Lát nền một phòng hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m. Tiền công lát là ${{p}}$ nghìn đồng mỗi mét vuông. Tiền công lát cả phòng là bao nhiêu nghìn đồng?
+\shortans{{{a*b*p}}}
+\saithuong{{{2*(a+b)*p}}}{Lát phủ kín mặt nền nên tính diện tích, không tính chu vi.}
+\saithuong{{{(a+b)*p}}}{Diện tích hình chữ nhật là dài nhân rộng.}
+\goiy{Tính diện tích nền, rồi nhân với tiền công một mét vuông.}
+\loigiai{Nền có diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{m}^2)$. Tiền công là ${{a*b}}\cdot{{p}}={{a*b*p}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(8, 20)
+%@ c = chon(2, 3)
+%@ p = chon(20, 30, 40, 50)
+Rào quanh một mảnh vườn hình vuông cạnh ${{a}}$ m, chừa một cổng rộng ${{c}}$ m không rào. Lưới giá ${{p}}$ nghìn đồng một mét. Tiền mua lưới là bao nhiêu nghìn đồng?
+\shortans{{{(4*a-c)*p}}}
+\saithuong{{{4*a*p}}}{Chỗ cổng không rào. Hàng rào ngắn hơn chu vi.}
+\saithuong{{{(4*a+c)*p}}}{Chừa cổng thì hàng rào bớt đi, không thêm.}
+\goiy{Hàng rào dài bằng chu vi vườn trừ bề rộng cổng. Tính độ dài rồi mới tính tiền.}
+\loigiai{Chu vi vườn là $4\cdot{{a}}={{4*a}}$ (m). Hàng rào dài ${{4*a}}-{{c}}={{4*a-c}}$ (m). Tiền lưới là ${{4*a-c}}\cdot{{p}}={{(4*a-c)*p}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(2, 5)
+%@ dieukien: b < a && a*b != 2*(a+b)
+Một sân hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m được lát kín bằng gạch vuông cạnh $50$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Diện tích sân là ${{a*b}}\ \mathrm{m}^2$}{\True Mỗi viên gạch có diện tích $2\,500\ \mathrm{cm}^2$}{Cần ${{a*b}}$ viên gạch}{Hàng rào quanh sân dài ${{a*b}}$ m}
+\goiy{Một mét vuông lát được mấy viên gạch cạnh $50$ cm? Hàng rào ứng với chu vi hay diện tích?}
+\loigiai{Sân có diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{m}^2)$. Mỗi viên gạch có diện tích $50\cdot 50=2\,500\ (\mathrm{cm}^2)$, nên $1\ \mathrm{m}^2=10\,000\ \mathrm{cm}^2$ cần $4$ viên, cả sân cần ${{4*a*b}}$ viên. Hàng rào dài bằng chu vi, $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (m).}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(20, 40)
+%@ b = ngaunhien(10, 19)
+%@ h = ngaunhien(10, 20)
+%@ k = chon(2, 3, 4, 5)
+%@ dieukien: ((a+b)*h) % 2 == 0
+Thửa ruộng hình thang có hai đáy ${{a}}$ m và ${{b}}$ m, chiều cao ${{h}}$ m. Mỗi mét vuông gieo ${{k}}$ gam hạt giống. Cần bao nhiêu gam hạt giống?
+\choice{\True ${{(a+b)*h/2*k}}$ g}{${{(a+b)*h*k}}$ g \sai{Diện tích hình thang phải chia $2$.}}{${{(a+b)*h/2}}$ g \sai{Đó mới là diện tích thửa ruộng. Mỗi mét vuông ${{k}}$ gam.}}
+\goiy{Tính diện tích thửa ruộng, rồi nhân với số gam hạt giống trên một mét vuông.}
+\loigiai{Thửa ruộng có diện tích $\dfrac{({{a}}+{{b}})\cdot{{h}}}{2}={{(a+b)*h/2}}\ (\mathrm{m}^2)$. Cần ${{(a+b)*h/2}}\cdot{{k}}={{(a+b)*h/2*k}}$ (g) hạt giống.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ k = chon(3, 4, 5)
+Bồn hoa hình lục giác đều có cạnh ${{a}}$ m. Người ta xếp gạch viền quanh mép bồn hoa, mỗi mét viền cần ${{k}}$ viên. Cần bao nhiêu viên gạch?
+\shortans{{{6*a*k}}}
+\saithuong{{{4*a*k}}}{Lục giác đều có mấy cạnh?}
+\saithuong{{{6*a}}}{Đó là số mét viền. Mỗi mét cần ${{k}}$ viên.}
+\goiy{Tính độ dài viền (chu vi lục giác đều), rồi nhân với số viên trên một mét.}
+\loigiai{Viền bồn hoa dài $6\cdot{{a}}={{6*a}}$ (m). Cần ${{6*a}}\cdot{{k}}={{6*a*k}}$ viên gạch.}
+\end{exfb}
+
+\begin{ex}
+%@ d = ngaunhien(3, 8)
+%@ r = ngaunhien(2, 6)
+Nền nhà hình chữ nhật dài ${{d}}$ m, rộng ${{r}}$ m được lát kín bằng gạch vuông cạnh $20$ cm. Cần bao nhiêu viên gạch?
+\choice{\True ${{25*d*r}}$ viên}{${{5*d*r}}$ viên \sai{Một hàng dài $1$ m có $5$ viên, mà $1\ \mathrm{m}^2$ có $5$ hàng như thế.}}{${{4*d*r}}$ viên \sai{$4$ viên một mét vuông là gạch cạnh $50$ cm.}}{${{d*r}}$ viên \sai{Một viên gạch không phủ kín $1\ \mathrm{m}^2$.}}
+\goiy{Đổi $1\ \mathrm{m}^2=10\,000\ \mathrm{cm}^2$, tìm số viên lát kín $1\ \mathrm{m}^2$, rồi nhân với diện tích nền.}
+\loigiai{Một viên gạch có diện tích $20\cdot 20=400\ (\mathrm{cm}^2)$. $1\ \mathrm{m}^2=10\,000\ \mathrm{cm}^2$ cần $10\,000:400=25$ viên. Nền có diện tích ${{d*r}}\ \mathrm{m}^2$ nên cần ${{d*r}}\cdot 25={{25*d*r}}$ viên.}
+\end{ex}
+\end{tram}

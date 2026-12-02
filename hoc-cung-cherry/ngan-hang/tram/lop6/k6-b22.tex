@@ -1,115 +1,224 @@
 % =====================================================================
-% Toán 6 · Bài 22 (KNTT): Hình có tâm đối xứng.
-% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
-% Hình: \hinhmau{hinh-hoc} (hình bình hành có tâm O: chạm đỉnh mà A tới khi quay nửa vòng; chạm tâm đối xứng
-%       giữa O và trung điểm cạnh; hình chữ nhật có trục nét đứt). 01/12/2026: \hinhmau{doi-xung} (trạm 1 chạm hình
-%       có tâm; trạm 3 hai lượt trục/tâm thay cho kéo phân loại), \hinhmau{luoi} thao=tam (trạm 2, hình thoi).
-%       Hoạt họa quay nửa vòng chưa làm được. Câu lấy sao nói rõ bằng lời, không phụ thuộc hình.
-% Mỗi trạm: chat ngắn + 5–6 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b22) khi hợp kỹ năng của trạm.
-% Chữ cái in hoa: chỉ dùng chữ rõ ràng ở kiểu chữ in thông thường (có tâm: H, I, N, O, S, X, Z;
-% không có tâm: A, E, F, L, M, T, U, V, Y).
+% Toán 6 · Bài 22 (KNTT): Hình có tâm đối xứng. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Dùng: tiểu học (hình tròn, tâm, bán kính), k6-b18 (hình vuông, lục giác đều, đường chéo chính AD=2·AB),
+%   k6-b19 (hình bình hành: hai đường chéo cắt nhau tại trung điểm mỗi đường), k6-b21 (trục đối xứng).
+% Kế thừa bản cũ (5 câu/trạm): hình bình hành chạm đỉnh A tới đâu, lưới hình thoi thao=tam, doi-xung hai lượt trục/tâm,
+%   hình chữ nhật có hai trục nét đứt, câu lấy sao tốt (lục giác AD, đếm hình, khẳng định đúng sai).
+% Mở bài (lời đời thường): chữ SOS quay nửa vòng vẫn là SOS. Khép vòng cuối trạm 3: Ai nói sai? về chữ SOS.
+% Hoạt họa quay nửa vòng chưa có: thay bằng kim quay quanh O (chạm chỗ đầu kim tới), rồi chạm đỉnh A tới đâu.
+% Nguyên mẫu: trạm 1 C + D (kim quay → hình bình hành → định nghĩa; lưu ý O nằm giữa M, N, OM=ON),
+%   trạm 2 C (chạm tâm hình chữ nhật, hình thoi trên lưới, lục giác đều, chữ N → thẻ tâm của các hình quen),
+%   trạm 3 D (hai lượt doi-xung trên cùng bộ hình → thẻ cách xét trục và tâm, tự lập vì SGK không có thẻ riêng).
+% Trò Góc đố: trạm 1 doi-xung (phân loại có/không tâm) + noi-sai (hình bình hành); trạm 2 lat-the (đỉnh lục giác đổi chỗ);
+%   trạm 3 doi-xung hai lượt (có trục / có tâm → có cả hai) + noi-sai SOS (khép vòng) + ket-sat cuối bài (mỗi trạm ít nhất một câu).
+% Chữ cái in hoa: có tâm H, I, N, O, S, X, Z; không có tâm A, E, F, L, M, T, U, V, Y (theo DX_HINH của app).
+% Mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy.
 % Mã bài: k6-b22 · phan: hinh-hoc
 % =====================================================================
 \chude{Hình có tâm đối xứng}
 
+\begin{lythuyet}
+\dinhnghia{Hình có tâm đối xứng}{Hình có tâm đối xứng là hình có một điểm $O$ sao cho khi quay hình đó nửa vòng xung quanh điểm $O$, hình thu được chồng khít với hình ban đầu. \\ Điểm $O$ được gọi là tâm đối xứng của hình.}
+\luuy{Quay nửa vòng quanh $O$, điểm $M$ tới điểm $N$ thì $O$ nằm giữa $M$ và $N$, $OM=ON$.}
+\tinhchat{Tâm đối xứng của một số hình}{Hình tròn: tâm của hình tròn. \\ Hình bình hành, hình chữ nhật, hình thoi, hình vuông: giao điểm hai đường chéo. \\ Lục giác đều: giao điểm ba đường chéo chính.}
+\luuy{Các chữ cái in hoa H, I, N, O, S, X, Z có tâm đối xứng, là điểm chính giữa của chữ.}
+\quytac{Xét trục và tâm của một hình}{Gấp hình theo một đường thẳng mà hai phần chồng khít lên nhau thì hình có trục đối xứng. \\ Quay hình nửa vòng quanh một điểm mà hình thu được chồng khít với hình ban đầu thì hình có tâm đối xứng. \\ Một hình có thể chỉ có trục, chỉ có tâm, có cả hai, hoặc không có cả hai.}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Nhận ra hình có tâm đối xứng}
-\muctieu{Quay hình nửa vòng quanh một điểm để kiểm tra hình có trùng với chính nó không.}
+\muctieu{Quay hình nửa vòng quanh một điểm để xem hình có chồng khít với chính nó không.}
+\cannho{k6-b19:3}{Hình bình hành}
 \yccd{Nhận biết được tâm đối xứng của một hình phẳng.}
 \cherry{Chào \ten! Chữ SOS quay nửa vòng vẫn đọc là SOS!}
-% Hoạt họa quay nửa vòng chưa làm được: chạm điểm A tới (dưới), rồi thẻ hình quen chạm hình có tâm đối xứng.
+% Kim OM quay quanh O: em tự thấy "nửa vòng" là sang phía đối diện, cách O như cũ (chưa nói chữ "tâm đối xứng").
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),M(0,2),N(0,-2),P(2,0),Q(-2,0); doan=OM; tron=O,M; thao=chon; dung=diem:N; chon=diem}}
+\lamhinh{Kim $OM$ quay nửa vòng quanh $O$. Đầu kim $M$ tới đâu?}{Chuẩn! $M$ sang phía bên kia $O$, cách $O$ như cũ.}{Nửa vòng là quay tới phía đối diện.}
+\nhac{diem:P}{Đó mới là một phần tư vòng.}
+\nhac{diem:Q}{Đó mới là một phần tư vòng.}
+\nhac{diem:O}{Đầu kim luôn cách $O$ một đoạn bằng $OM$.}
+\nhac{diem:M}{Quay cả vòng mới về chỗ cũ.}
+\cherry{$M$, $O$, $N$ thẳng hàng, $ON=OM$. Giờ quay cả hình bình hành!}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(1,2.5),B(5,2.5),C(4,0),D(0,0),O(2.5,1.25); doan=AB,BC,CD,DA,AC,BD; canh=OA:1,OC:1,OB:2,OD:2; thao=chon; dung=diem:C; chon=diem}}
-\lamhinh{Quay nửa vòng quanh $O$ thì $A$ tới đâu?}{Chuẩn! $A$ tới $C$.}{Đi từ $A$ qua $O$, thêm một đoạn bằng $OA$.}
+\lamhinh{Quay hình nửa vòng quanh $O$. Đỉnh $A$ tới đâu?}{Chuẩn! $A$, $O$, $C$ thẳng hàng và $OC=OA$.}{Đi từ $A$ qua $O$, thêm một đoạn bằng $OA$.}
 \nhac{diem:B}{$A$, $O$, $B$ có thẳng hàng không?}
 \nhac{diem:D}{$A$, $O$, $D$ có thẳng hàng không?}
-\nhac{diem:A}{Quay nửa vòng, $A$ có đứng yên không?}
-\cherry{Vì $A$, $O$, $C$ thẳng hàng và $OA=OC$.}
-\dinhnghia{Tâm đối xứng}{Hình có tâm đối xứng: có một điểm $O$ sao cho quay hình nửa vòng quanh $O$ thì hình thu được chồng khít với hình ban đầu. \\ Điểm $O$ là tâm đối xứng của hình.}
-\tomtat{Hình có tâm đối xứng là hình mà có một điểm $O$ sao cho khi quay hình đó nửa vòng xung quanh điểm $O$, hình thu được chồng khít với hình ban đầu. Điểm $O$ được gọi là tâm đối xứng của hình. Ví dụ: quay hình bình hành $ABCD$ nửa vòng quanh giao điểm $O$ của hai đường chéo thì $A$ tới $C$, $B$ tới $D$ và hình chồng khít với chính nó.}
-\cherry{Còn chữ nào quay nửa vòng vẫn y nguyên?}
-\hinhrieng{\hinhmau{doi-xung}{hinh=binh-hanh,tam-giac-deu,chong-chong,N,A,tim; hoi=tam; dung=binh-hanh,chong-chong,N}}
-\lamhinh{Chạm các hình có tâm đối xứng!}{Chuẩn!}{Quay nửa vòng, hình có trùng chính nó không?}
+\nhac{diem:A}{Quay nửa vòng thì $A$ phải rời chỗ cũ.}
+\cherry{Tương tự, $B$ tới $D$.}
+\begin{thu}{$A$ tới $C$, $C$ tới $A$, $B$ tới $D$, $D$ tới $B$. Hình mới thế nào?}
+\dung{Chồng khít hình cũ}{Bốn đỉnh chỉ đổi chỗ cho nhau, hình về đúng chỗ cũ.}
+\sai{Nằm lệch khỏi hình cũ}{Bốn đỉnh mới vẫn là $A$, $B$, $C$, $D$, chỉ đổi chỗ cho nhau.}
+\sai{Thành một hình khác}{Các cạnh vẫn nối đúng các đỉnh ấy, nên vẫn là hình bình hành $ABCD$.}
+\end{thu}
+\cherry{Hình như thế gọi là hình có tâm đối xứng.}
+\dinhnghia{Hình có tâm đối xứng}{Hình có tâm đối xứng là hình có một điểm $O$ sao cho khi quay hình đó nửa vòng xung quanh điểm $O$, hình thu được chồng khít với hình ban đầu. \\ Điểm $O$ được gọi là tâm đối xứng của hình.}
+\tomtat{Ví dụ: quay hình bình hành $ABCD$ nửa vòng quanh giao điểm $O$ của hai đường chéo thì $A$ tới $C$, $B$ tới $D$ và hình chồng khít với chính nó, nên $O$ là tâm đối xứng của hình bình hành.}
+\cherry{Hình nào quay nửa vòng vẫn y nguyên?}
+% Trò phân loại (Góc đố): chạm hình có tâm đối xứng; có cả hình không có (tam giác đều, chữ A, trái tim).
+\hinhrieng{\hinhmau{doi-xung}{hinh=binh-hanh,tam-giac-deu,chong-chong,S,A,tim,tron; hoi=tam; dung=binh-hanh,chong-chong,S,tron}}
+\lamhinh{Chạm các hình có tâm đối xứng!}{Chuẩn! Bốn hình này quay nửa vòng vẫn khít.}{Quay nửa vòng, hình có chồng khít chính nó không?}
 \nhac{tam-giac-deu}{Quay nửa vòng, đỉnh trên chạy xuống dưới!}
 \nhac{A}{Quay nửa vòng, chữ A bị lộn ngược.}
 \nhac{tim}{Quay nửa vòng, trái tim bị lộn ngược.}
-\begin{thu}{Quay hình chữ nhật $ABCD$ nửa vòng quanh giao điểm hai đường chéo. Đỉnh $B$ tới đỉnh nào?}
-\dung{$D$}{$B$, $O$, $D$ thẳng hàng, $OB=OD$.}
-\sai{$C$}{$B$, $O$, $C$ có thẳng hàng không?}
-\sai{$B$}{Quay nửa vòng, $B$ có đứng yên không?}
-\end{thu}
+\cherry{Nhớ cái kim lúc nãy không?}
+\luuy{Quay nửa vòng quanh $O$, điểm $M$ tới điểm $N$ thì $O$ nằm giữa $M$ và $N$, $OM=ON$.}
+\cherry{Bốn bạn nói về hình bình hành $ABCD$ tâm $O$.}
+% Trò Ai nói sai? (thay câu thử "OA = 3 cm thì AC = ?"): dùng lưu ý vừa học.
+\hinhrieng{\hinhmau{noi-sai}{de=ABCD; ban=An: Quay nửa vòng, $C$ tới $A$; ban=!Bình: Quay nửa vòng, $D$ tới $C$; ban=Chi: $OB=OD$; ban=!Dũng: $AC=OA$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $O$ nằm giữa $A$ và $C$, nên $AC=2\cdot OA$.}{$O$ nằm giữa hai điểm đổi chỗ cho nhau.}
+\nhac{Bình}{$D$, $O$, $C$ có thẳng hàng không?}
+\nhac{Dũng}{$AC$ gồm hai đoạn $OA$ và $OC$ bằng nhau.}
+\nhac{An}{$A$ tới $C$ thì $C$ cũng tới $A$.}
+\nhac{Chi}{$B$ tới $D$ nên $OB=OD$.}
 
 \begin{ex}
 \vuasuc
-Quay hình bình hành $ABCD$ nửa vòng quanh giao điểm $O$ của hai đường chéo. Đỉnh $A$ tới đỉnh nào?
-\choice{\True $C$}{$B$ \sai{$A$, $O$, $B$ có thẳng hàng không?}}{$D$ \sai{$A$, $O$, $D$ có thẳng hàng không?}}{$A$ \sai{Quay nửa vòng, $A$ có đứng yên không?}}
-\loigiai{$O$ là trung điểm của $AC$ nên quay nửa vòng quanh $O$ thì $A$ tới $C$ (và $C$ tới $A$).}
+Quay hình bình hành $ABCD$ nửa vòng quanh giao điểm $O$ của hai đường chéo. Đỉnh $B$ tới đỉnh nào?
+\choice{\True $D$}{$C$ \sai{$B$, $O$, $C$ có thẳng hàng không?}}{$A$ \sai{$B$, $O$, $A$ có thẳng hàng không?}}{$B$ \sai{Quay nửa vòng thì $B$ phải rời chỗ cũ.}}
+\goiy{Đi từ $B$ qua $O$, thêm một đoạn bằng $OB$.}
+\loigiai{$B$, $O$, $D$ thẳng hàng và $OB=OD$ nên quay nửa vòng quanh $O$ thì $B$ tới $D$.}
 \end{ex}
 
 \begin{ex}
 Hình nào sau đây có tâm đối xứng?
-\choice{\True Hình bình hành}{Tam giác đều \sai{Quay nửa vòng, đỉnh ở trên sẽ nằm ở đâu?}}{Hình thang cân \sai{Quay nửa vòng, đáy lớn có trùng đáy nhỏ không?}}{Chữ cái in hoa A \sai{Quay nửa vòng, chữ còn đứng đúng chiều không?}}
-\loigiai{Quay hình bình hành nửa vòng quanh giao điểm hai đường chéo thì hình chồng khít với chính nó. Ba hình còn lại quay nửa vòng thì bị "lộn ngược".}
+\choice{\True Hình tròn}{Tam giác đều \sai{Quay nửa vòng, đỉnh ở trên sẽ nằm ở đâu?}}{Hình trái tim \sai{Quay nửa vòng, trái tim có bị lộn ngược không?}}{Chữ cái in hoa A \sai{Quay nửa vòng, chữ còn đứng đúng chiều không?}}
+\goiy{Quay từng hình nửa vòng: hình nào vẫn chồng khít chính nó?}
+\loigiai{Quay hình tròn nửa vòng quanh tâm thì hình chồng khít với chính nó. Ba hình còn lại quay nửa vòng thì bị lộn ngược.}
 \end{ex}
 
 \begin{exfb}
 %@ a = ngaunhien(4, 15)
 %@ b = ngaunhien(2, 9)
 %@ dieukien: a != b
-Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Quay hình nửa vòng quanh tâm đối xứng $O$ thì cạnh $AB$ chồng khít lên cạnh $CD$. Tính độ dài $CD$ (đơn vị: cm).
+Hình bình hành $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Quay hình nửa vòng quanh tâm đối xứng $O$ thì $A$ tới $C$, $B$ tới $D$, nên cạnh $AB$ chồng khít lên cạnh $CD$. Tính độ dài $CD$ (đơn vị: cm).
 \shortans{{{a}}}
 \saithuong{{{b}}}{Cạnh nào chồng khít lên $CD$?}
+\goiy{Hai đoạn chồng khít lên nhau thì dài bằng nhau.}
 \loigiai{$AB$ chồng khít lên $CD$ nên $CD=AB={{a}}$ cm.}
 \end{exfb}
 
 \begin{exfb}
-%@ r = ngaunhien(2, 15)
-Hình tròn tâm $O$ bán kính ${{r}}$ cm có tâm đối xứng là $O$. Quay hình tròn nửa vòng quanh $O$, điểm $M$ trên đường tròn tới điểm $N$. Tính độ dài $MN$ (đơn vị: cm).
+%@ r = ngaunhien(5, 15)
+Kim phút của đồng hồ dài ${{r}}$ cm. Từ $7$ giờ đến $7$ giờ $30$ phút, kim phút quay nửa vòng quanh tâm đồng hồ. Đầu kim lúc $7$ giờ và lúc $7$ giờ $30$ phút cách nhau bao nhiêu xăng-ti-mét?
 \shortans{{{2*r}}}
-\saithuong{{{r}}}{Đó là $OM$. $MN$ gồm những đoạn nào?}
-\loigiai{Quay nửa vòng quanh $O$ thì $M$, $O$, $N$ thẳng hàng và $ON=OM={{r}}$ cm. Vậy $MN$ là đường kính và $MN={{2*r}}$ cm.}
+\saithuong{{{r}}}{Đó là độ dài kim. Hai vị trí đầu kim nằm ở hai phía của tâm.}
+\goiy{Tâm đồng hồ nằm giữa hai vị trí đầu kim.}
+\loigiai{Quay nửa vòng thì tâm nằm giữa hai vị trí đầu kim và cách mỗi vị trí ${{r}}$ cm. Hai vị trí cách nhau ${{r}}+{{r}}={{2*r}}$ (cm).}
 \end{exfb}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 12)
-Hình bình hành $ABCD$ có tâm đối xứng $O$ và $OA={{a}}$ cm. Quay hình nửa vòng quanh $O$ thì $A$ tới $C$. Tính độ dài đường chéo $AC$ (đơn vị: cm).
-\shortans{{{2*a}}}
-\saithuong{{{a}}}{Đó là $OA$. $AC$ gồm những đoạn nào?}
-\loigiai{$O$ là trung điểm của $AC$ nên $AC=2\cdot OA={{2*a}}$ (cm).}
+Quay một hình nửa vòng quanh điểm $O$ thì điểm $M$ tới điểm $N$. Biết $MN={{2*a}}$ cm. Tính độ dài $OM$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$OM$ là cả đoạn $MN$ hay một phần?}
+\saithuong{{{4*a}}}{$O$ nằm giữa $M$ và $N$, $OM$ ngắn hơn $MN$.}
+\goiy{$O$ nằm giữa $M$ và $N$, $OM=ON$.}
+\loigiai{$O$ nằm giữa $M$, $N$ và $OM=ON$ nên $OM={{2*a}}:2={{a}}$ (cm).}
 \end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Quay hình bình hành nửa vòng quanh giao điểm hai đường chéo thì hình chồng khít với chính nó.}{Tam giác đều có tâm đối xứng.}{\True Chữ cái in hoa S có tâm đối xứng.}{Quay nửa vòng quanh $O$ thì một điểm $M$ khác $O$ vẫn ở chỗ cũ.}
+\goiy{Tưởng tượng quay từng hình nửa vòng. Điểm $M$ khác $O$ thì sang phía bên kia $O$.}
+\loigiai{Tam giác đều quay nửa vòng thì bị lộn ngược nên không có tâm đối xứng. Quay nửa vòng quanh $O$ thì $M$ tới điểm $N$ ở phía bên kia $O$, chỉ riêng $O$ đứng yên.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ c = ngaunhien(1, 6)
+Nam cắt ${{a}}$ hình tròn, ${{b}}$ hình trái tim và ${{c}}$ hình bình hành. Có bao nhiêu hình có tâm đối xứng?
+\shortans{{{a + c}}}
+\saithuong{{{a + b + c}}}{Trái tim quay nửa vòng có chồng khít không?}
+\saithuong{{{a}}}{Hình bình hành có tâm đối xứng không?}
+\goiy{Hình tròn, hình bình hành có tâm đối xứng; trái tim thì sao?}
+\loigiai{Hình tròn và hình bình hành có tâm đối xứng; trái tim quay nửa vòng thì bị lộn ngược. Số hình là ${{a}}+{{c}}={{a + c}}$.}
+\end{exfb}
+
+\begin{ex}
+Quay nửa vòng quanh $O$ thì điểm $M$ tới điểm $N$. Khẳng định nào đúng?
+\choice{\True $O$ nằm giữa $M$ và $N$, $OM=ON$}{$N$ trùng với $M$ \sai{Quay nửa vòng thì $M$ có đứng yên không?}}{$OM=2\cdot ON$ \sai{$M$ và $N$ cách $O$ như nhau.}}{$M$, $O$, $N$ không thẳng hàng \sai{Nửa vòng là quay tới phía đối diện qua $O$.}}
+\goiy{Nhớ đầu kim $M$ quay nửa vòng quanh $O$.}
+\loigiai{Quay nửa vòng quanh $O$ thì $M$ sang phía bên kia $O$, nên $O$ nằm giữa $M$ và $N$, $OM=ON$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Chỉ ra tâm đối xứng}
-\muctieu{Xác định tâm đối xứng của hình bình hành, hình tròn, lục giác đều, chữ cái.}
+\muctieu{Xác định tâm đối xứng của hình bình hành, hình chữ nhật, hình thoi, hình vuông, hình tròn, lục giác đều, chữ cái.}
+\cannho{k6-b19:3}{Hình bình hành}
+\cannho{k6-b18:4}{Ghép lục giác đều}
 \yccd{Nhận biết được tâm đối xứng của một hình phẳng.}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1,2.5),B(5,2.5),C(4,0),D(0,0),O(2.5,1.25),M(3,2.5); doan=AB,BC,CD,DA,AC,BD; thao=chon; dung=diem:O; chon=diem}}
-\lamhinh{Chạm tâm đối xứng của hình bình hành!}{Chuẩn! Giao điểm hai đường chéo.}{Điểm chung của hai đường chéo.}
-\nhac{diem:M}{Quay nửa vòng quanh $M$, hình có về chỗ cũ không?}
-\nhac{diem:A}{Quay quanh một đỉnh, hình có về chỗ cũ không?}
+\cherry{Tâm hình bình hành là giao điểm hai đường chéo. Còn hình chữ nhật?}
+\hinhrieng{\hinhmau{luoi}{rong=8; cao=6; hinh=1,1 7,1 7,5 1,5; nhan=A,B,C,D; thao=tam; ung=4,3 4,1 1,1 6,3}}
+\lamhinh{Chạm tâm đối xứng của hình chữ nhật!}{Chuẩn! Đó là giao điểm hai đường chéo $AC$, $BD$.}{Từ $A$ qua điểm đó, đi thêm đúng bấy nhiêu ô, có tới $C$ không?}
+\nhac{4,1}{Quay quanh điểm này nửa vòng, $D$ đi ra ngoài hình.}
+\nhac{1,1}{Quay quanh đỉnh $A$, hình có về chỗ cũ không?}
+\nhac{6,3}{Từ $A$ qua điểm này, có tới đúng $C$ không?}
+\cherry{Hình thoi thì sao?}
 \hinhrieng{\hinhmau{luoi}{rong=6; cao=6; hinh=3,0 5,3 3,6 1,3; nhan=A,B,C,D; thao=tam; ung=3,3 3,0 4,4.5 1,3}}
-\lamhinh{Chạm tâm đối xứng của hình thoi!}{Chuẩn! Giao điểm hai đường chéo.}{Quay nửa vòng quanh điểm đó, $A$ tới $C$?}
+\lamhinh{Chạm tâm đối xứng của hình thoi!}{Chuẩn! Lại là giao điểm hai đường chéo.}{Quay nửa vòng quanh điểm đó, $A$ có tới $C$ không?}
 \nhac{4,4.5}{Đó là trung điểm cạnh $BC$. Quay quanh nó, $A$ tới đâu?}
-\tinhchat{Tâm đối xứng}{Hình bình hành (cả hình chữ nhật, hình thoi, hình vuông): giao điểm hai đường chéo. \\ Hình tròn: tâm của hình tròn. \\ Lục giác đều: giao điểm ba đường chéo chính. \\ Chữ cái in hoa có tâm đối xứng: H, I, N, O, S, X, Z.}
-\tomtat{Tâm đối xứng của hình bình hành (kể cả hình chữ nhật, hình thoi, hình vuông) là giao điểm hai đường chéo. Tâm đối xứng của hình tròn là tâm của hình tròn. Tâm đối xứng của lục giác đều là giao điểm ba đường chéo chính. Các chữ cái in hoa H, I, N, O, S, X, Z có tâm đối xứng. Tam giác đều, hình thang cân không có tâm đối xứng.}
+\nhac{3,0}{Quay quanh đỉnh $A$, hình có về chỗ cũ không?}
+\nhac{1,3}{Quay quanh đỉnh $D$, hình có về chỗ cũ không?}
+\cherry{Lục giác đều có ba đường chéo chính.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(2,0),B(1,1.73),C(-1,1.73),D(-2,0),E(-1,-1.73),F(1,-1.73),O(0,0),M(trung:AB); doan=AB,BC,CD,DE,EF,FA,AD,BE,CF; thao=chon; dung=diem:O; chon=diem}}
+\lamhinh{Chạm tâm đối xứng của lục giác đều!}{Chuẩn! Giao điểm ba đường chéo chính.}{Điểm chung của $AD$, $BE$, $CF$.}
+\nhac{diem:M}{Quay quanh $M$ nửa vòng, $D$ tới đâu? Có còn trong hình không?}
+\nhac{diem:A}{Quay quanh một đỉnh, hình có về chỗ cũ không?}
+\cherry{Quay nửa vòng quanh $O$, đỉnh nào đổi chỗ với đỉnh nào?}
+% Trò Lật thẻ (thay câu thử "Quay nửa vòng quanh O, B tới đâu?"): ba cặp đỉnh đối diện của lục giác đều.
+\hinhrieng{\hinhmau{lat-the}{cap=A|D; cap=B|E; cap=C|F}}
+\lamhinh{Lật hai đỉnh đổi chỗ cho nhau!}{Chuẩn! Mỗi đỉnh đi qua $O$ tới đỉnh đối diện.}{Hai đỉnh đổi chỗ nằm trên một đường chéo chính.}
+\nhac{A}{$A$ đi qua $O$ tới đỉnh nào?}
+\nhac{B}{$B$ đi qua $O$ tới đỉnh nào?}
+\nhac{C}{$C$ đi qua $O$ tới đỉnh nào?}
+\nhac{D}{$D$ đi qua $O$ tới đỉnh nào?}
+\nhac{E}{$E$ đi qua $O$ tới đỉnh nào?}
+\nhac{F}{$F$ đi qua $O$ tới đỉnh nào?}
+\cherry{Hình tròn quay quanh tâm luôn khít. Ghi nhớ nhé!}
+\tinhchat{Tâm đối xứng của một số hình}{Hình tròn: tâm của hình tròn. \\ Hình bình hành, hình chữ nhật, hình thoi, hình vuông: giao điểm hai đường chéo. \\ Lục giác đều: giao điểm ba đường chéo chính.}
+\tomtat{Tam giác đều, hình thang cân không có tâm đối xứng.}
+\cherry{Hình vuông cũng có hai đường chéo, \ten.}
 \begin{thu}{Tâm đối xứng của hình vuông $ABCD$ là?}
-\dung{Giao điểm của $AC$ và $BD$}{Quay nửa vòng quanh nó, hình khít.}
-\sai{Đỉnh $A$}{Quay quanh $A$ nửa vòng, hình đi đâu?}
-\sai{Trung điểm của $AB$}{Quay quanh điểm này, hình có về chỗ cũ?}
+\dung{Giao điểm của $AC$ và $BD$}{Quay nửa vòng quanh điểm đó, $A$ tới $C$, $B$ tới $D$.}
+\sai{Đỉnh $A$}{Quay quanh $A$ nửa vòng, hình đi ra chỗ khác. Tâm hình vuông là giao điểm hai đường chéo.}
+\sai{Trung điểm của $AB$}{Quay quanh điểm này, $C$ đi ra ngoài hình. Tâm hình vuông là giao điểm hai đường chéo.}
 \end{thu}
+\cherry{Chữ cái cũng có tâm đấy!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=P(0,0),Q(0,3),R(2,0),S(2,3),I(1,1.5),K(0,1.5); doan=PQ,QR,RS; thao=chon; dung=diem:I; chon=diem}}
+\lamhinh{Chạm tâm đối xứng của chữ N!}{Chuẩn! Quay nửa vòng quanh $I$, $P$ tới $S$, $Q$ tới $R$.}{Điểm chính giữa của chữ.}
+\nhac{diem:K}{Quay quanh $K$ nửa vòng, nét $RS$ sang tận bên trái.}
+\nhac{diem:Q}{Quay quanh một đầu nét, chữ có về chỗ cũ không?}
+\nhac{diem:P}{Quay quanh một đầu nét, chữ có về chỗ cũ không?}
+\nhac{diem:R}{Quay quanh một đầu nét, chữ có về chỗ cũ không?}
+\nhac{diem:S}{Quay quanh một đầu nét, chữ có về chỗ cũ không?}
+\cherry{Chữ nào nữa có tâm?}
+\luuy{Các chữ cái in hoa H, I, N, O, S, X, Z có tâm đối xứng, là điểm chính giữa của chữ.}
 
 \begin{ex}
 \vuasuc
 Tâm đối xứng của hình chữ nhật $ABCD$ là
-\choice{\True giao điểm của hai đường chéo $AC$ và $BD$}{trung điểm của cạnh $AB$ \sai{Quay quanh điểm này, hình có về chỗ cũ?}}{đỉnh $A$ \sai{Quay quanh $A$ nửa vòng, hình đi đâu?}}{Hình chữ nhật không có tâm đối xứng \sai{Hình chữ nhật có phải hình bình hành không?}}
+\choice{\True giao điểm của hai đường chéo $AC$ và $BD$}{trung điểm của cạnh $AB$ \sai{Quay quanh điểm này, hình có về chỗ cũ?}}{đỉnh $A$ \sai{Quay quanh $A$ nửa vòng, hình đi đâu?}}{Hình chữ nhật không có tâm đối xứng \sai{Quay hình chữ nhật nửa vòng quanh giao điểm hai đường chéo thì sao?}}
+\goiy{Hình chữ nhật có tâm giống hình bình hành.}
 \loigiai{Quay hình chữ nhật nửa vòng quanh giao điểm hai đường chéo thì $A$ tới $C$, $B$ tới $D$ nên hình chồng khít với chính nó.}
 \end{ex}
 
 \begin{ex}
 \vuasuc
-Chữ cái in hoa nào sau đây có tâm đối xứng?
-\choice{\True N}{A \sai{Quay nửa vòng, chữ còn đứng đúng chiều không?}}{T \sai{Quay nửa vòng, chữ còn đứng đúng chiều không?}}{E \sai{Quay nửa vòng, chữ còn quay đúng hướng không?}}
-\loigiai{Quay chữ N nửa vòng quanh điểm chính giữa thì được lại chữ N. Các chữ A, T, E quay nửa vòng thì bị lộn ngược.}
+%@ r = ngaunhien(2, 9)
+Tâm đối xứng của hình tròn tâm $O$ bán kính ${{r}}$ cm là
+\choice{\True điểm $O$}{một điểm trên đường tròn \sai{Quay quanh một điểm trên đường tròn, hình có về chỗ cũ?}}{trung điểm của một bán kính \sai{Quay quanh điểm này, $O$ đi đâu?}}{Hình tròn không có tâm đối xứng \sai{Quay hình tròn nửa vòng quanh tâm thì sao?}}
+\goiy{Quay hình tròn nửa vòng quanh điểm nào thì vẫn khít?}
+\loigiai{Quay hình tròn nửa vòng quanh tâm $O$ thì hình chồng khít với chính nó, nên tâm đối xứng là $O$.}
+\end{ex}
+
+\begin{ex}
+Tâm đối xứng của lục giác đều $ABCDEF$ là
+\choice{\True giao điểm của ba đường chéo chính $AD$, $BE$, $CF$}{giao điểm của $AC$ và $BD$ \sai{$AC$, $BD$ có phải đường chéo chính không?}}{đỉnh $A$ \sai{Quay quanh một đỉnh, hình có về chỗ cũ?}}{trung điểm của cạnh $AB$ \sai{Quay quanh điểm này, $D$ đi đâu?}}
+\goiy{Đường chéo chính nối hai đỉnh đối diện.}
+\loigiai{Quay lục giác đều nửa vòng quanh giao điểm $O$ của ba đường chéo chính thì $A$ tới $D$, $B$ tới $E$, $C$ tới $F$ nên hình chồng khít với chính nó.}
 \end{ex}
 
 \begin{exfb}
@@ -117,7 +226,8 @@ Chữ cái in hoa nào sau đây có tâm đối xứng?
 Hình chữ nhật $ABCD$ có tâm đối xứng $O$ và đường chéo $BD={{2*a}}$ cm. Tính độ dài $OB$ (đơn vị: cm).
 \shortans{{{a}}}
 \saithuong{{{2*a}}}{$OB$ là cả đường chéo hay một phần?}
-\loigiai{Quay nửa vòng quanh $O$ thì $B$ tới $D$, nên $O$ là trung điểm của $BD$, do đó $OB={{2*a}}:2={{a}}$ (cm).}
+\goiy{Quay nửa vòng quanh $O$ thì $B$ tới $D$.}
+\loigiai{Quay nửa vòng quanh $O$ thì $B$ tới $D$, nên $O$ nằm giữa $B$, $D$ và $OB=OD$. Do đó $OB={{2*a}}:2={{a}}$ (cm).}
 \end{exfb}
 
 \begin{exfb}
@@ -125,87 +235,117 @@ Hình chữ nhật $ABCD$ có tâm đối xứng $O$ và đường chéo $BD={{2
 Lục giác đều $ABCDEF$ có cạnh ${{a}}$ cm, tâm đối xứng là $O$. Quay hình nửa vòng quanh $O$ thì $A$ tới $D$. Tính độ dài $AD$ (đơn vị: cm).
 \shortans{{{2*a}}}
 \saithuong{{{a}}}{$AD$ đi qua $O$, gồm mấy đoạn dài bằng cạnh?}
+\saithuong{{{6*a}}}{Đó là chu vi. Đề hỏi đường chéo chính $AD$.}
+\goiy{Lục giác đều ghép từ $6$ tam giác đều chung đỉnh $O$.}
 \loigiai{Lục giác đều ghép từ $6$ tam giác đều cạnh ${{a}}$ cm chung đỉnh $O$, nên $OA=OD={{a}}$ cm và $AD={{2*a}}$ cm.}
 \end{exfb}
 
 \begin{exfb}
-%@ a = ngaunhien(3, 15)
-Hình vuông $ABCD$ có tâm đối xứng $O$ và đường chéo $AC={{2*a}}$ cm. Tính độ dài $OD$ (đơn vị: cm).
-\shortans{{{a}}}
-\saithuong{{{2*a}}}{$OD$ là cả đường chéo hay một phần?}
-\loigiai{Hai đường chéo bằng nhau nên $BD=AC={{2*a}}$ cm. $O$ là trung điểm của $BD$ nên $OD={{a}}$ cm.}
+%@ a = ngaunhien(2, 15)
+Hình vuông $ABCD$ có tâm đối xứng $O$ và $OA={{a}}$ cm. Tính độ dài đường chéo $BD$ (đơn vị: cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là $OB$. $BD$ gồm những đoạn nào?}
+\goiy{Tính $AC$ trước. Hình vuông có hai đường chéo bằng nhau.}
+\loigiai{$O$ nằm giữa $A$, $C$ và $OA=OC$, nên $AC={{2*a}}$ cm. Hai đường chéo của hình vuông bằng nhau nên $BD=AC={{2*a}}$ cm.}
 \end{exfb}
 
-\begin{exfb}
-Trong các chữ cái in hoa Z, H, N, O, X, S, A, M có bao nhiêu chữ cái có tâm đối xứng?
-\shortans{6}
-\saithuong{8}{Quay nửa vòng từng chữ: chữ nào bị lộn ngược?}
-\saithuong{4}{Quay thử lại từng chữ nửa vòng quanh điểm chính giữa!}
-\loigiai{Các chữ có tâm đối xứng: Z, H, N, O, X, S. Chữ A, M quay nửa vòng thì bị lộn ngược.}
-\end{exfb}
+\begin{ex}
+Tâm đối xứng của chữ cái in hoa N là
+\choice{\True điểm chính giữa nét chéo}{đầu trên của nét dọc bên trái \sai{Quay quanh một đầu nét, chữ có về chỗ cũ?}}{điểm chính giữa nét dọc bên trái \sai{Quay quanh điểm này, nét dọc bên phải đi đâu?}}{Chữ N không có tâm đối xứng \sai{Quay chữ N nửa vòng quanh điểm chính giữa thì sao?}}
+\goiy{Tâm đối xứng của chữ cái là điểm chính giữa của chữ.}
+\loigiai{Quay chữ N nửa vòng quanh điểm chính giữa nét chéo thì hai nét dọc đổi chỗ cho nhau, chữ chồng khít với chính nó.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Tâm đối xứng của hình thoi là giao điểm hai đường chéo.}{Tâm đối xứng của hình tròn là một điểm trên đường tròn.}{\True Tâm đối xứng của lục giác đều là giao điểm ba đường chéo chính.}{Tâm đối xứng của hình chữ nhật là trung điểm của một cạnh.}
+\goiy{Nhớ lại tâm đối xứng của các hình quen.}
+\loigiai{Tâm đối xứng của hình tròn là tâm của hình tròn. Tâm đối xứng của hình chữ nhật là giao điểm hai đường chéo.}
+\end{extf}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Phân loại trục và tâm đối xứng}
 \muctieu{Chọn hình chỉ có trục, chỉ có tâm, có cả trục và tâm đối xứng.}
+\cannho{k6-b21:1}{Hình có trục đối xứng}
 \yccd{Nhận biết được trục đối xứng của một hình phẳng. Nhận biết được tâm đối xứng của một hình phẳng. Nhận biết được những hình phẳng trong thế giới tự nhiên có tâm đối xứng (khi quan sát trên hình ảnh 2 chiều).}
-\cherry{Gấp để tìm trục, quay để tìm tâm.}
-% Kéo vào ba ô "Chỉ có trục / Chỉ có tâm / Có cả hai" chưa làm được: thay bằng hai lượt doi-xung trên cùng bộ hình
-% (lượt 1 chạm hình có trục, lượt 2 chạm hình có tâm); hình có mặt ở cả hai lượt là hình có cả hai.
-\hinhrieng{\hinhmau{doi-xung}{hinh=tam-giac-deu,thang-can,binh-hanh,chu-nhat,N,A,H; hoi=truc; dung=tam-giac-deu,thang-can,chu-nhat,A,H}}
-\lamhinh{Lượt 1, chạm hình có trục đối xứng!}{Chuẩn!}{Gập đôi hình, hai nửa có trùng nhau không?}
-\nhac{binh-hanh}{Gập hình bình hành này theo đường nào cũng không khít.}
-\nhac{N}{Gập chữ N thế nào cũng không trùng.}
-\hinhrieng{\hinhmau{doi-xung}{hinh=tam-giac-deu,thang-can,binh-hanh,chu-nhat,N,A,H; hoi=tam; dung=binh-hanh,chu-nhat,N,H}}
-\lamhinh{Lượt 2, chạm hình có tâm đối xứng!}{Đúng rồi! Hình chữ nhật, chữ H có cả hai.}{Quay nửa vòng, hình có trùng chính nó không?}
+\cherry{Gấp để tìm trục, quay nửa vòng để tìm tâm.}
+% Trò phân loại hai lượt trên cùng bộ hình: lượt 1 có trục, lượt 2 có tâm; hình có mặt ở cả hai lượt là hình có cả hai.
+\hinhrieng{\hinhmau{doi-xung}{hinh=tam-giac-deu,thang-can,binh-hanh,chu-nhat,H,N,sao,bong-tuyet; hoi=truc; dung=tam-giac-deu,thang-can,chu-nhat,H,sao,bong-tuyet}}
+\lamhinh{Lượt 1, chạm hình có trục đối xứng!}{Chuẩn!}{Gấp đôi hình, hai phần có chồng khít không?}
+\nhac{binh-hanh}{Gấp hình bình hành này theo đường nào cũng không khít.}
+\nhac{N}{Gấp chữ N thế nào cũng không khít.}
+\cherry{Cũng các hình ấy, giờ tìm tâm!}
+\hinhrieng{\hinhmau{doi-xung}{hinh=tam-giac-deu,thang-can,binh-hanh,chu-nhat,H,N,sao,bong-tuyet; hoi=tam; dung=binh-hanh,chu-nhat,H,N,bong-tuyet}}
+\lamhinh{Lượt 2, chạm hình có tâm đối xứng!}{Chuẩn! Hình chữ nhật, chữ H, bông tuyết có cả hai.}{Quay nửa vòng, hình có chồng khít chính nó không?}
 \nhac{tam-giac-deu}{Quay nửa vòng, đỉnh trên chạy xuống dưới!}
 \nhac{thang-can}{Quay nửa vòng, đáy lớn lên trên rồi!}
-\nhac{A}{Quay nửa vòng, chữ A bị lộn ngược.}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(5,0),C(5,3),D(0,3),O(2.5,1.5),M(2.5,0),N(2.5,3),P(0,1.5),Q(5,1.5); doan=AB,BC,CD,DA,AC,BD; duong=MN:dut,PQ:dut}}
-\vidu{Hình chữ nhật}{Có $2$ trục đối xứng ($MN$, $PQ$) và có tâm đối xứng $O$.}
-\tinhchat{Trục và tâm}{Chỉ có trục: tam giác đều, hình thang cân. \\ Chỉ có tâm: hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông. \\ Có cả hai: hình chữ nhật, hình thoi, hình vuông, lục giác đều, hình tròn.}
-\tomtat{Tam giác đều và hình thang cân có trục đối xứng nhưng không có tâm đối xứng. Hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông có tâm đối xứng nhưng không có trục đối xứng. Hình chữ nhật, hình thoi, hình vuông, lục giác đều, hình tròn vừa có trục đối xứng vừa có tâm đối xứng. Chữ H, O, X có cả trục và tâm đối xứng; chữ N, S, Z chỉ có tâm đối xứng; chữ A, M, T chỉ có trục đối xứng.}
-\begin{thu}{Hình nào có trục nhưng không có tâm đối xứng?}
-\dung{Tam giác đều}{$3$ trục; quay nửa vòng thì lộn ngược.}
-\sai{Hình vuông}{Hình vuông quay nửa vòng có khít không?}
-\sai{Hình tròn}{Hình tròn có tâm đối xứng không?}
+\nhac{sao}{Quay nửa vòng, cánh trên chúc xuống dưới!}
+\cherry{Có hình có cả hai, có hình chỉ có một.}
+\quytac{Xét trục và tâm của một hình}{Gấp hình theo một đường thẳng mà hai phần chồng khít lên nhau thì hình có trục đối xứng. \\ Quay hình nửa vòng quanh một điểm mà hình thu được chồng khít với hình ban đầu thì hình có tâm đối xứng. \\ Một hình có thể chỉ có trục, chỉ có tâm, có cả hai, hoặc không có cả hai.}
+\tomtat{Tam giác đều, hình thang cân, ngôi sao năm cánh chỉ có trục đối xứng. Hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông chỉ có tâm đối xứng. Hình chữ nhật, hình thoi, hình vuông, lục giác đều, hình tròn, bông tuyết vừa có trục vừa có tâm đối xứng. Chữ H, O, X có cả trục và tâm; chữ N, S, Z chỉ có tâm; chữ A, M, T chỉ có trục.}
+\cherry{Hình chữ nhật có hai trục nét đứt $MN$, $PQ$.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(4,0),C(4,2.4),D(0,2.4),O(2,1.2),M(2,0),N(2,2.4),P(0,1.2),Q(4,1.2); doan=AB,BC,CD,DA,AC,BD; duong=MN:dut,PQ:dut; thao=chon; dung=diem:O; chon=diem}}
+\lamhinh{Nó còn có tâm đối xứng. Chạm tâm!}{Chuẩn! Hình chữ nhật có $2$ trục và $1$ tâm.}{Giao điểm hai đường chéo.}
+\nhac{diem:M}{Quay quanh $M$ nửa vòng, hình đi xuống dưới mất.}
+\nhac{diem:N}{Quay quanh $N$ nửa vòng, hình đi lên trên mất.}
+\nhac{diem:P}{Quay quanh $P$ nửa vòng, hình sang trái mất.}
+\nhac{diem:Q}{Quay quanh $Q$ nửa vòng, hình sang phải mất.}
+\cherry{Soi từng hình nhé, \ten!}
+\begin{thu}{Hình nào có trục đối xứng nhưng không có tâm đối xứng?}
+\dung{Tam giác đều}{Gấp được theo $3$ trục, nhưng quay nửa vòng thì lộn ngược.}
+\sai{Hình vuông}{Quay hình vuông nửa vòng quanh giao điểm hai đường chéo thì khít. Hình vuông có cả hai.}
+\sai{Chữ N}{Gấp chữ N thế nào cũng không khít. Chữ N chỉ có tâm.}
 \end{thu}
-\cherry{Nhớ SOS không? Thử chữ khác nhé!}
-\begin{thu}{Quay nửa vòng, chữ nào vẫn y nguyên?}
-\dung{Z}{Chữ Z có tâm đối xứng.}
-\sai{A}{Quay nửa vòng, A lộn ngược!}
-\sai{T}{Quay nửa vòng, T lộn ngược!}
-\end{thu}
+\cherry{Nhớ chữ SOS lúc đầu không?}
+% Trò Ai nói sai? khép vòng mở bài: vì sao SOS quay nửa vòng vẫn là SOS.
+\hinhrieng{\hinhmau{noi-sai}{de=SOS; ban=An: Chữ O có cả trục và tâm; ban=!Bình: Chữ S có trục đối xứng; ban=Chi: Chữ S có tâm đối xứng; ban=Dũng: Cả SOS có tâm đối xứng}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Vì thế SOS quay nửa vòng vẫn là SOS.}{Gấp thử, rồi quay thử từng chữ.}
+\nhac{Bình}{Gấp chữ S thế nào cũng không khít.}
+\nhac{An}{Gấp chữ O theo đường dọc thì sao? Quay nửa vòng thì sao?}
+\nhac{Chi}{Quay chữ S nửa vòng quanh điểm chính giữa thì sao?}
+\nhac{Dũng}{Quay cả chữ quanh tâm chữ O, hai chữ S đổi chỗ cho nhau.}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): câu 1 trạm 1 (chữ có tâm), câu 2 trạm 2 (tâm hình bình hành), câu 3–4 trạm 3 (trục và tâm).
+\hinhrieng{\hinhmau{ket-sat}{cau=Mấy chữ có tâm: A, H, N, S, Z?|4|3, 5; cau=Hình bình hành tâm $O$, $OA=4$, tìm $AC$|8|4, 2; cau=Hình chữ nhật dài $8$ có mấy trục?|2|1, 4; cau=Nó có mấy tâm đối xứng?|1|0, 2}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Chữ A quay nửa vòng thì lộn ngược.}
+\nhac{2}{$O$ nằm giữa $A$, $C$ và $OC=OA$.}
+\nhac{3}{Gấp theo đường đi qua trung điểm hai cạnh đối. Đường chéo thì không khít.}
+\nhac{4}{Hình chữ nhật có một tâm, là giao điểm hai đường chéo.}
 
 \begin{ex}
 \vuasuc
 Hình nào sau đây có trục đối xứng nhưng không có tâm đối xứng?
-\choice{\True Hình thang cân}{Hình chữ nhật \sai{Quay hình chữ nhật nửa vòng quanh giao điểm hai đường chéo thì sao?}}{Hình thoi \sai{Hình thoi có phải hình bình hành không?}}{Hình tròn \sai{Quay hình tròn nửa vòng quanh tâm thì sao?}}
+\choice{\True Hình thang cân}{Hình chữ nhật \sai{Quay hình chữ nhật nửa vòng quanh giao điểm hai đường chéo thì sao?}}{Hình thoi \sai{Quay hình thoi nửa vòng quanh giao điểm hai đường chéo thì sao?}}{Hình tròn \sai{Quay hình tròn nửa vòng quanh tâm thì sao?}}
+\goiy{Tìm hình gấp được mà quay nửa vòng thì không khít.}
 \loigiai{Hình thang cân có $1$ trục đối xứng; quay nửa vòng thì đáy lớn và đáy nhỏ đổi chỗ, hình không chồng khít nên không có tâm đối xứng.}
 \end{ex}
 
 \begin{ex}
 Hình nào sau đây có tâm đối xứng nhưng không có trục đối xứng?
-\choice{\True Hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông}{Hình thoi \sai{Gấp hình thoi theo đường chéo thì sao?}}{Lục giác đều \sai{Gấp theo đường chéo chính thì sao?}}{Hình tròn \sai{Gấp theo một đường kính thì sao?}}
+\choice{\True Hình bình hành có hai cạnh kề không bằng nhau và không có góc vuông}{Hình thoi \sai{Gấp hình thoi theo một đường chéo thì sao?}}{Lục giác đều \sai{Gấp theo một đường chéo chính thì sao?}}{Hình tròn \sai{Gấp theo một đường kính thì sao?}}
+\goiy{Tìm hình quay nửa vòng thì khít mà gấp theo đường nào cũng không khít.}
 \loigiai{Hình bình hành như vậy có tâm đối xứng là giao điểm hai đường chéo nhưng gấp theo đường nào hai phần cũng không chồng khít. Hình thoi, lục giác đều, hình tròn có cả trục và tâm.}
 \end{ex}
 
-\begin{extf}
-Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Chữ cái in hoa H vừa có trục đối xứng vừa có tâm đối xứng.}{Tam giác đều có tâm đối xứng vì nó có ba trục đối xứng.}{\True Hình thang cân có trục đối xứng.}{Chữ cái in hoa N có trục đối xứng.}
-\loigiai{Tam giác đều có ba trục đối xứng nhưng quay nửa vòng thì không chồng khít nên không có tâm đối xứng. Chữ N chỉ có tâm đối xứng.}
-\end{extf}
+\begin{ex}
+%@ a = ngaunhien(5, 12)
+%@ b = ngaunhien(2, 4)
+Hình chữ nhật dài ${{a}}$ cm, rộng ${{b}}$ cm có bao nhiêu trục đối xứng và bao nhiêu tâm đối xứng?
+\choice{\True $2$ trục, $1$ tâm}{$4$ trục, $1$ tâm \sai{Gấp theo đường chéo, hai phần có chồng khít không?}}{$2$ trục, không có tâm \sai{Quay nửa vòng quanh giao điểm hai đường chéo thì sao?}}{$1$ trục, $1$ tâm \sai{Gấp theo đường dọc ở giữa, rồi đường ngang ở giữa xem.}}
+\goiy{Gấp thử theo đường dọc, đường ngang, đường chéo. Rồi quay thử nửa vòng.}
+\loigiai{Hình chữ nhật (dài khác rộng) có $2$ trục đối xứng là hai đường đi qua trung điểm hai cạnh đối, và có $1$ tâm đối xứng là giao điểm hai đường chéo. Gấp theo đường chéo thì không khít.}
+\end{ex}
 
-\begin{exfb}
-%@ a = ngaunhien(1, 5)
-%@ b = ngaunhien(1, 5)
-%@ c = ngaunhien(1, 5)
-Bạn An vẽ ${{a}}$ hình vuông, ${{b}}$ tam giác đều và ${{c}}$ hình bình hành (có hai cạnh kề không bằng nhau, không có góc vuông). Có bao nhiêu hình có tâm đối xứng?
-\shortans{{{a + c}}}
-\saithuong{{{a + b + c}}}{Tam giác đều có tâm đối xứng không?}
-\saithuong{{{a}}}{Hình bình hành có tâm đối xứng không?}
-\loigiai{Hình vuông và hình bình hành có tâm đối xứng; tam giác đều không có. Số hình là ${{a}}+{{c}}={{a + c}}$.}
-\end{exfb}
+\begin{extf}
+%@ a = ngaunhien(5, 12)
+%@ b = ngaunhien(2, 4)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm, tâm đối xứng $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Quay nửa vòng quanh $O$ thì cạnh $AB$ chồng khít lên cạnh $CD$, nên $CD={{a}}$ cm.}{Gấp theo đường chéo $AC$ thì hai phần chồng khít lên nhau.}{\True Đường thẳng đi qua trung điểm của $AB$ và của $CD$ là một trục đối xứng.}{Hình chữ nhật này có trục đối xứng nhưng không có tâm đối xứng.}
+\goiy{Quay nửa vòng quanh $O$ thì $A$ tới $C$, $B$ tới $D$. Gấp thử theo từng đường.}
+\loigiai{Quay nửa vòng quanh $O$ thì $AB$ chồng khít lên $CD$ nên $CD=AB={{a}}$ cm. Hình chữ nhật dài khác rộng có $2$ trục là hai đường đi qua trung điểm hai cạnh đối (không có trục là đường chéo) và có tâm đối xứng $O$.}
+\end{extf}
 
 \begin{exfb}
 %@ a = ngaunhien(1, 5)
@@ -215,17 +355,35 @@ Bạn Bình vẽ ${{a}}$ hình chữ nhật, ${{b}}$ hình bình hành (có hai 
 \shortans{{{a + c}}}
 \saithuong{{{a + b + c}}}{Gấp hình bình hành đó theo đường nào cũng khít không?}
 \saithuong{{{a}}}{Hình thang cân có trục đối xứng không?}
+\goiy{Xét từng loại hình: gấp được thành hai phần chồng khít không?}
 \loigiai{Hình chữ nhật và hình thang cân có trục đối xứng; hình bình hành đó không có. Số hình là ${{a}}+{{c}}={{a + c}}$.}
 \end{exfb}
 
 \begin{exfb}
-%@ a = ngaunhien(1, 5)
-%@ b = ngaunhien(1, 5)
-%@ c = ngaunhien(1, 5)
-Bạn Chi vẽ ${{a}}$ hình tròn, ${{b}}$ hình thang cân và ${{c}}$ tam giác đều. Có bao nhiêu hình vừa có trục đối xứng vừa có tâm đối xứng?
-\shortans{{{a}}}
-\saithuong{{{a + b + c}}}{Hình nào quay nửa vòng thì không khít?}
-\saithuong{{{a + b}}}{Hình thang cân có tâm đối xứng không?}
-\loigiai{Hình tròn có cả trục và tâm. Hình thang cân, tam giác đều chỉ có trục, không có tâm. Số hình là ${{a}}$.}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Hình thoi $ABCD$ có tâm đối xứng $O$, $OA={{a}}$ cm, $OB={{b}}$ cm. Đường chéo $AC$ cũng là một trục đối xứng của hình thoi. Tính độ dài $AC$ (đơn vị: cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là $OA$. $AC$ gồm những đoạn nào?}
+\saithuong{{{2*b}}}{Đó là $BD$. Đề hỏi đường chéo $AC$.}
+\goiy{Quay nửa vòng quanh $O$ thì $A$ tới $C$.}
+\loigiai{Quay nửa vòng quanh $O$ thì $A$ tới $C$, nên $O$ nằm giữa $A$, $C$ và $OC=OA={{a}}$ cm. Vậy $AC={{2*a}}$ cm.}
 \end{exfb}
+
+\begin{exfb}
+Trong các chữ cái in hoa H, N, O, S, A, Z có bao nhiêu chữ vừa có trục đối xứng vừa có tâm đối xứng?
+\shortans{2}
+\saithuong{5}{Đó là số chữ có tâm. Chữ nào gấp không khít?}
+\saithuong{3}{Đó là số chữ có trục. Chữ nào quay nửa vòng thì lộn ngược?}
+\goiy{Gấp thử rồi quay thử từng chữ.}
+\loigiai{Chữ có cả trục và tâm: H, O. Chữ N, S, Z chỉ có tâm; chữ A chỉ có trục.}
+\end{exfb}
+
+\begin{ex}
+Hình nào sau đây có tâm đối xứng?
+\choice{\True Bông tuyết sáu cánh}{Ngôi sao năm cánh \sai{Quay nửa vòng, cánh trên có chúc xuống dưới không?}}{Hình thang cân \sai{Quay nửa vòng, đáy lớn có lên trên không?}}{Trái tim \sai{Quay nửa vòng, trái tim có bị lộn ngược không?}}
+\goiy{Có trục chưa chắc có tâm. Quay thử từng hình nửa vòng.}
+\loigiai{Bông tuyết sáu cánh quay nửa vòng quanh điểm chính giữa thì chồng khít với chính nó. Ngôi sao năm cánh, hình thang cân, trái tim chỉ có trục đối xứng.}
+\end{ex}
 \end{tram}

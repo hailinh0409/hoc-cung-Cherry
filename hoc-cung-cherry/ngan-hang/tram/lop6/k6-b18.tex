@@ -1,69 +1,122 @@
 % =====================================================================
-% Toán 6 · Bài 18 (KNTT): Hình tam giác đều. Hình vuông. Hình lục giác đều.
-% Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
-% Hình: \hinhmau{hinh-hoc} (tọa độ đúng: tam giác đều cạnh 3, hình vuông cạnh 3, lục giác đều cạnh 2 tâm O),
-%       chạm chọn đoạn (đường chéo, đường chéo chính, hai nửa của đường chéo chính); compa vẽ bằng cung nét đứt.
-%       Lưới \hinhmau{luoi} (01/12/2026): trạm 1 chạm 4 cạnh hình vuông (phân biệt với hình chữ nhật bằng đếm ô).
-%       Trạm 3 có hai cách vẽ tam giác đều như SGK: thước và compa; thước và thước đo góc ($60^\circ$).
-%       Câu lấy sao tự nói rõ bằng lời, không phụ thuộc hình.
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b18) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 18 (KNTT): Hình tam giác đều. Hình vuông. Hình lục giác đều. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng kiến thức tiểu học (hình vuông, hình chữ nhật, góc vuông, song song, vuông góc, đường tròn, compa, ê ke)
+% và chương 1–3 (chia hết số tự nhiên). Không dùng số đo góc (độ, thước đo góc học ở chương VIII): bỏ cách vẽ
+% tam giác đều bằng thước đo góc của bản cũ, chỉ giữ cách vẽ bằng thước và compa.
+% Câu chuyện xuyên suốt: ô tổ ong cạnh 3 mm (trạm 1 hỏi "hai đỉnh đối diện cách bao xa?"), khép vòng cuối trạm 4 (6 mm).
+% Hình: \hinhmau{hinh-hoc} (tam giác đều cạnh 3, hình vuông cạnh 3, lục giác đều cạnh 2 tâm O; gạch cạnh, cung góc;
+% chạm chọn đoạn), \hinhmau{luoi} (gạch vuông/chữ nhật đếm ô; tô hình vuông 9 ô). Không cần TikZ.
+% Nguyên mẫu: trạm 1 D (gạch vuông → tam giác có/không ba cạnh bằng nhau → thẻ; ô tổ ong → thẻ; phản ví dụ hình thoi);
+% trạm 2 C (thẻ đường chéo → chạm đường chéo, đo → song song → thẻ hình vuông; tam giác không có đường chéo;
+% chạm đường chéo chính → thẻ lục giác đều); trạm 3 A/C (điểm C cách A, B bao xa → compa → quy tắc; tô hình vuông
+% trên lưới → ê ke → quy tắc); trạm 4 C (3 tam giác ghép → thêm mấy tam giác → thẻ; AD = OA + OD → đường chéo chính gấp đôi cạnh).
+% Trò Góc đố: trạm 1 noi-sai (lục giác đều), trạm 2 lat-the (hình ↔ các yếu tố bằng nhau), trạm 3 noi-sai (các bước vẽ
+% tam giác đều), trạm 4 phan-loai (đoạn bằng cạnh / gấp đôi cạnh) + Két sắt cuối bài nối 4 trạm.
+% Mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy. Kế thừa câu tốt và hình của bản cũ (5 câu/trạm).
 % Mã bài: k6-b18 · phan: hinh-hoc
 % =====================================================================
 \chude{Hình tam giác đều. Hình vuông. Hình lục giác đều}
 
+\begin{lythuyet}
+\dinhnghia{Tam giác đều}{Tam giác đều là tam giác có ba cạnh bằng nhau và ba góc bằng nhau.}
+\dinhnghia{Lục giác đều}{Lục giác đều là hình có sáu cạnh bằng nhau và sáu góc bằng nhau.}
+\luuy{Hình có bốn cạnh bằng nhau mà góc không vuông thì không phải hình vuông.}
+\dinhnghia{Đường chéo}{Đường chéo của một hình là đoạn thẳng nối hai đỉnh không kề nhau (hai đỉnh không cùng nằm trên một cạnh).}
+\tinhchat{Hình vuông}{Hình vuông $ABCD$ có \\ bốn cạnh bằng nhau $AB=BC=CD=DA$; \\ hai cạnh đối $AB$ và $CD$, $AD$ và $BC$ song song với nhau; \\ bốn góc ở các đỉnh $A$, $B$, $C$, $D$ đều là góc vuông; \\ hai đường chéo bằng nhau $AC=BD$.}
+\tinhchat{Tam giác đều}{Tam giác đều $ABC$ có \\ ba cạnh bằng nhau $AB=BC=CA$; \\ ba góc ở các đỉnh $A$, $B$, $C$ bằng nhau.}
+\tinhchat{Lục giác đều}{Lục giác đều $ABCDEF$ có \\ sáu cạnh bằng nhau $AB=BC=CD=DE=EF=FA$; \\ sáu góc ở các đỉnh $A$, $B$, $C$, $D$, $E$, $F$ bằng nhau; \\ ba đường chéo chính bằng nhau $AD=BE=CF$.}
+\quytac{Vẽ tam giác đều}{Vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và compa \\ 1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ hai phần đường tròn tâm $A$ và tâm $B$, cùng bán kính $a$, cắt nhau tại $C$. \\ 3) Vẽ các đoạn thẳng $AC$, $BC$.}
+\quytac{Vẽ hình vuông}{Vẽ hình vuông $ABCD$ cạnh $a$ bằng thước và ê ke \\ 1) Vẽ đoạn thẳng $AB=a$. \\ 2) Đặt góc vuông của ê ke ở $A$, vẽ đoạn $AD=a$ vuông góc với $AB$. \\ 3) Làm như thế ở $B$, vẽ đoạn $BC=a$ cùng phía với $AD$. \\ 4) Vẽ đoạn thẳng $DC$.}
+\tinhchat{Ghép lục giác đều}{Ghép $6$ tam giác đều bằng nhau, chung một đỉnh $O$, không chồng lên nhau, ta được một lục giác đều. Cạnh của lục giác đều bằng cạnh của tam giác đều.}
+\tinhchat{Đường chéo chính}{Mỗi đường chéo chính của lục giác đều gồm hai cạnh tam giác đều nối tiếp, nên dài gấp đôi cạnh, tức là $AD=2\cdot AB$.}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Nhận dạng tam giác đều, hình vuông, lục giác đều}
-\muctieu{Chỉ ra tam giác đều, hình vuông, lục giác đều trong hình vẽ và vật thật.}
+\muctieu{Nhận ra tam giác đều, hình vuông, lục giác đều trong hình vẽ và đồ vật.}
+\cannho{k6-b5:2}{Chia hết hai số tự nhiên}
 \yccd{Nhận dạng được tam giác đều, hình vuông, lục giác đều.}
-\cherry{Chào \ten! Biển báo, ô gạch, ô tổ ong: ba hình đều!}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,2.598),B(0,0),C(3,0); doan=AB,BC,CA; canh=AB:1,BC:1,CA:1; goc=BAC:1,ABC:1,BCA:1}}
-\luuy{Tam giác đều $ABC$ có ba cạnh bằng nhau, ba góc bằng nhau.}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(3,3),C(3,0),D(0,0); doan=AB,BC,CD,DA; canh=AB:1,BC:1,CD:1,DA:1; goc=DAB:v,ABC:v,BCD:v,CDA:v}}
-\luuy{Hình vuông $ABCD$ có bốn cạnh bằng nhau, bốn góc vuông.}
-\cherry{Ô tổ ong cạnh $3$ mm: hai đỉnh đối diện cách bao xa?}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA; canh=AB:1,BC:1,CD:1,DE:1,EF:1,FA:1; goc=FAB:1,ABC:1,BCD:1,CDE:1,DEF:1,EFA:1}}
-\luuy{Lục giác đều $ABCDEF$ có sáu cạnh bằng nhau, sáu góc bằng nhau.}
-% Ảnh vật thật (biển báo, viên gạch, tổ ong) chưa vẽ được: thay bằng lưới — phân biệt hình vuông với hình chữ nhật bằng cách đếm ô.
+% Nguyên mẫu D. Khám phá bằng kiến thức tiểu học: đếm ô tìm viên gạch có 4 cạnh bằng nhau (hình vuông) →
+% gạch nhỏ đánh dấu cạnh bằng nhau → tam giác nào có ba cạnh bằng nhau → thẻ tam giác đều → phản ví dụ (hai cạnh bằng nhau);
+% ô tổ ong (mở câu hỏi "hai đỉnh đối diện cách bao xa?", khép vòng ở trạm 4) → chạm 6 cạnh → thẻ lục giác đều → trò Ai nói sai;
+% phản ví dụ hình vuông: hình thoi bốn cạnh bằng nhau mà góc không vuông.
+\cherry{Chào \ten! Hai viên gạch lát nền đây. Viên nào vuông?}
 \hinhrieng{\hinhmau{luoi}{rong=8; cao=5; hinh=1,1 4,1 4,4 1,4; hinh=5,1 7,1 7,4 5,4; nhan=A,B,C,D,M,N,P,Q; thao=chon; dung=AB,BC,CD,DA}}
-\lamhinh{Chạm $4$ cạnh của hình vuông!}{Chuẩn! Bốn cạnh đều $3$ ô.}{Đếm ô: cạnh nào cũng dài bằng nhau?}
-\nhac{MN}{$MN$ và $NP$ có dài bằng nhau không?}
-\nhac{NP}{$MN$ và $NP$ có dài bằng nhau không?}
-\nhac{PQ}{Đếm ô xem $PQ$ và $QM$ có bằng nhau không?}
-\nhac{QM}{Đếm ô xem $PQ$ và $QM$ có bằng nhau không?}
-\dinhnghia{Ba hình đều}{Tam giác đều: ba cạnh bằng nhau, ba góc bằng nhau. \\ Hình vuông: bốn cạnh bằng nhau, bốn góc vuông. \\ Lục giác đều: sáu cạnh bằng nhau, sáu góc bằng nhau.}
-\tomtat{Tam giác đều là tam giác có ba cạnh bằng nhau và ba góc bằng nhau. Hình vuông có bốn cạnh bằng nhau và bốn góc bằng nhau, đều là góc vuông. Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng nhau. Trong thực tế: biển báo nguy hiểm có dạng tam giác đều, viên gạch lát nền thường có dạng hình vuông, mỗi ô tổ ong có dạng lục giác đều.}
-\begin{thu}{Hình có $4$ cạnh bằng nhau, $4$ góc vuông là?}
-\dung{Hình vuông}{Đúng đặc điểm của hình vuông.}
-\sai{Tam giác đều}{Tam giác có mấy cạnh?}
-\sai{Lục giác đều}{Lục giác có mấy cạnh?}
+\lamhinh{Chạm $4$ cạnh của viên có $4$ cạnh dài bằng nhau!}{Chuẩn! Mỗi cạnh $3$ ô, lại có $4$ góc vuông. Đó là hình vuông.}{Đếm số ô dọc theo từng cạnh.}
+\nhac{MN}{$MN$ dài $2$ ô, còn $NP$ dài $3$ ô. Không bằng nhau!}
+\nhac{NP}{$NP$ dài $3$ ô, còn $MN$ dài $2$ ô. Không bằng nhau!}
+\nhac{PQ}{$PQ$ dài $2$ ô, còn $QM$ dài $3$ ô. Không bằng nhau!}
+\nhac{QM}{$QM$ dài $3$ ô, còn $PQ$ dài $2$ ô. Không bằng nhau!}
+\cherry{Trên hình, cạnh cùng số gạch nhỏ thì dài bằng nhau.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,2.598),B(0,0),C(3,0),D(5.5,2.8),E(4.5,0),F(6.5,0); doan=AB,BC,CA,DE,EF,FD; canh=AB:1,BC:1,CA:1,DE:2,DF:2,EF:3}}
+\begin{thu}{Tam giác nào có ba cạnh bằng nhau?}
+\dung{Tam giác $ABC$}{Ba cạnh $AB$, $BC$, $CA$ cùng một gạch nên dài bằng nhau.}
+\sai{Tam giác $DEF$}{$EF$ có ba gạch, khác hai cạnh kia. Chỉ $DE$ và $DF$ bằng nhau.}
+\sai{Cả hai tam giác}{Đếm gạch trên ba cạnh của tam giác $DEF$ xem!}
+\end{thu}
+\cherry{Ba góc của $ABC$ cũng bằng nhau. Đó là tam giác đều.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,2.598),B(0,0),C(3,0); doan=AB,BC,CA; canh=AB:1,BC:1,CA:1; goc=BAC:1,ABC:1,BCA:1}}
+\dinhnghia{Tam giác đều}{Tam giác đều là tam giác có ba cạnh bằng nhau và ba góc bằng nhau.}
+\cherry{Hai cạnh bằng nhau đã đủ chưa?}
+\begin{thu}{Tam giác có hai cạnh dài $5$ cm, cạnh còn lại dài $4$ cm. Nó là tam giác đều không?}
+\dung{Không, vì ba cạnh không bằng nhau}{Tam giác đều cần cả ba cạnh bằng nhau.}
+\sai{Có, vì có hai cạnh bằng nhau}{Cạnh $4$ cm khác hai cạnh kia. Tam giác đều cần ba cạnh bằng nhau.}
+\sai{Có, vì nó là tam giác}{Không phải tam giác nào cũng đều. Tam giác đều có ba cạnh bằng nhau, ba góc bằng nhau.}
+\end{thu}
+\cherry{Ô tổ ong cạnh $3$ mm. Hai đỉnh đối diện cách bao xa?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA; canh=AB:1,BC:1,CD:1,DE:1,EF:1,FA:1; goc=FAB:1,ABC:1,BCD:1,CDE:1,DEF:1,EFA:1; thao=chon; dung=AB,BC,CD,DE,EF,FA; chon=doan}}
+\lamhinh{Ô tổ ong có mấy cạnh? Chạm hết các cạnh!}{Chuẩn! $6$ cạnh cùng một gạch nên dài bằng nhau.}{Chạm từng đoạn trên đường bao quanh ô.}
+\cherry{Sáu cạnh bằng nhau, sáu góc cũng bằng nhau. Đó là lục giác đều.}
+\dinhnghia{Lục giác đều}{Lục giác đều là hình có sáu cạnh bằng nhau và sáu góc bằng nhau.}
+\cherry{$ABCDEF$ là một lục giác đều. Ai nói sai?}
+% Trò Ai nói sai (thay câu đọc hiểu "lục giác đều có gì bằng nhau?"): góc không vuông, các cạnh bằng nhau.
+\hinhrieng{\hinhmau{noi-sai}{de=ABCDEF; ban=An: Có $6$ cạnh bằng nhau; ban=Bình: Có $6$ góc bằng nhau; ban=!Chi: Có $6$ góc vuông; ban=!Dũng: Cạnh $AB$ dài hơn $BC$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Lục giác đều có $6$ cạnh bằng nhau, $6$ góc bằng nhau.}{Đọc lại thẻ lục giác đều rồi xét từng bạn.}
+\nhac{An}{Ô tổ ong có $6$ cạnh cùng một gạch, dài bằng nhau.}
+\nhac{Bình}{Thẻ lục giác đều nói gì về sáu góc?}
+\nhac{Chi}{Góc của ô tổ ong rộng hơn góc vuông. Sáu góc bằng nhau, nhưng không vuông.}
+\nhac{Dũng}{Sáu cạnh của lục giác đều dài bằng nhau.}
+\cherry{Hình vuông thì sao? Bốn cạnh bằng nhau đã đủ chưa?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=M(0,0),N(2.5,0),P(3.75,2.165),Q(1.25,2.165); doan=MN,NP,PQ,QM; canh=MN:1,NP:1,PQ:1,QM:1}}
+\luuy{Hình có bốn cạnh bằng nhau mà góc không vuông thì không phải hình vuông.}
+\cherry{Soi cả cạnh lẫn góc nhé, \ten!}
+\begin{thu}{Viên gạch có $4$ góc vuông, hai cạnh dài $20$ cm và $30$ cm. Mặt viên gạch có dạng gì?}
+\dung{Không phải hình vuông}{Các cạnh không bằng nhau. Hình vuông cần bốn cạnh bằng nhau và bốn góc vuông.}
+\sai{Hình vuông}{Có $4$ góc vuông, nhưng cạnh $20$ cm khác cạnh $30$ cm.}
+\sai{Lục giác đều}{Viên gạch có mấy cạnh?}
 \end{thu}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 12)
 Một hình có ba cạnh bằng nhau, mỗi cạnh dài ${{a}}$ cm, và ba góc bằng nhau. Hình đó là
-\choice{\True tam giác đều}{hình vuông \sai{Hình vuông có mấy cạnh?}}{lục giác đều \sai{Lục giác có mấy cạnh?}}
+\choice{\True tam giác đều}{hình vuông \sai{Hình vuông có mấy cạnh?}}{lục giác đều \sai{Lục giác đều có mấy cạnh?}}
+\goiy{Đếm số cạnh, rồi xem các cạnh, các góc có bằng nhau không.}
 \loigiai{Hình có ba cạnh bằng nhau và ba góc bằng nhau là tam giác đều.}
 \end{ex}
 
 \begin{ex}
-\vuasuc
-%@ a = ngaunhien(2, 15)
-Một hình có sáu cạnh bằng nhau, mỗi cạnh dài ${{a}}$ cm, và sáu góc bằng nhau. Hình đó là
-\choice{\True lục giác đều}{tam giác đều \sai{Hình này có mấy cạnh?}}{hình vuông \sai{Hình vuông có mấy cạnh?}}
-\loigiai{Hình có sáu cạnh bằng nhau và sáu góc bằng nhau là lục giác đều.}
+Hình nào sau đây chắc chắn là hình vuông?
+\choice{\True Hình có $4$ cạnh bằng nhau và $4$ góc vuông}{Hình có $4$ cạnh bằng nhau \sai{Hình $MNPQ$ có $4$ cạnh bằng nhau mà góc không vuông. Hình vuông cần thêm điều gì?}}{Hình có $4$ góc vuông \sai{Hình chữ nhật cũng có $4$ góc vuông. Các cạnh của nó có bằng nhau không?}}{Hình có $4$ cạnh \sai{Hình có $4$ cạnh chưa chắc các cạnh bằng nhau, các góc vuông.}}
+\goiy{Hình vuông cần đủ cả hai điều: về cạnh và về góc.}
+\loigiai{Hình vuông có bốn cạnh bằng nhau và bốn góc vuông. Chỉ có một trong hai điều thì chưa chắc là hình vuông.}
 \end{ex}
 
 \begin{ex}
-Mỗi ô (mỗi lỗ) của tổ ong có dạng hình gì?
-\choice{\True Lục giác đều}{Hình vuông \sai{Đếm số cạnh của một ô xem!}}{Tam giác đều \sai{Đếm số cạnh của một ô xem!}}
-\loigiai{Mỗi ô của tổ ong có sáu cạnh bằng nhau, sáu góc bằng nhau: dạng lục giác đều.}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: a != b && b < 2*a
+Một tam giác có hai cạnh dài ${{a}}$ cm, cạnh còn lại dài ${{b}}$ cm. Tam giác đó
+\choice{\True không phải tam giác đều}{là tam giác đều \sai{Có đủ ba cạnh bằng nhau không?}}{là lục giác đều \sai{Tam giác có mấy cạnh?}}
+\goiy{Tam giác đều cần cả ba cạnh bằng nhau.}
+\loigiai{Cạnh ${{b}}$ cm khác hai cạnh ${{a}}$ cm, nên ba cạnh không bằng nhau. Tam giác đó không phải tam giác đều.}
 \end{ex}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Mặt bàn cờ vua (gồm $64$ ô) có dạng hình vuông.}{\True Biển báo "Đường giao nhau" (biển cảnh báo nguy hiểm) có dạng tam giác đều.}{Mặt chiếc đồng hồ treo tường hình tròn có dạng lục giác đều.}{Một hình có bốn cạnh bằng nhau thì có dạng tam giác đều.}
+\goiy{Đếm số cạnh của từng đồ vật, rồi xem các cạnh có bằng nhau không.}
 \loigiai{Bàn cờ vua có dạng hình vuông; biển cảnh báo nguy hiểm có dạng tam giác đều. Mặt đồng hồ hình tròn không có cạnh nên không phải lục giác đều. Tam giác chỉ có ba cạnh.}
 \end{extf}
 
@@ -76,38 +129,101 @@ Bạn Lan xếp que tính (mỗi cạnh một que, các hình không dùng chung
 \shortans{{{3*t + 4*v + 6*l}}}
 \saithuong{{{t + v + l}}}{Mỗi hình cần bao nhiêu que, đúng bằng số cạnh?}
 \saithuong{{{4*t + 4*v + 4*l}}}{Tam giác đều và lục giác đều có mấy cạnh?}
+\goiy{Số que của mỗi hình bằng số cạnh của hình đó.}
 \loigiai{Tam giác đều có $3$ cạnh, hình vuông có $4$ cạnh, lục giác đều có $6$ cạnh. Số que là $3\cdot{{t}}+4\cdot{{v}}+6\cdot{{l}}={{3*t + 4*v + 6*l}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = chon(50, 60, 70, 80, 90)
+Một biển báo có dạng tam giác đều. Tổng độ dài ba cạnh của biển báo là ${{3*a}}$ cm. Mỗi cạnh của biển báo dài bao nhiêu xăng-ti-mét?
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Đó là tổng ba cạnh. Đề hỏi một cạnh.}
+\saithuong{{{9*a}}}{Chia đều cho ba cạnh, hay nhân?}
+\goiy{Ba cạnh của tam giác đều dài bằng nhau.}
+\loigiai{Ba cạnh bằng nhau nên mỗi cạnh dài ${{3*a}}:3={{a}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 12)
+Tam giác $ABC$ có $AB={{a}}$ cm, $BC={{a}}$ cm. Cần thêm điều gì để tam giác $ABC$ là tam giác đều?
+\choice{\True $CA={{a}}$ cm}{$CA={{a+2}}$ cm \sai{Ba cạnh tam giác đều dài như thế nào?}}{Không cần thêm gì \sai{Mới có hai cạnh bằng nhau. Còn cạnh $CA$ thì sao?}}
+\goiy{Tam giác đều có ba cạnh bằng nhau. Cạnh nào chưa biết?}
+\loigiai{Cần $CA=AB=BC={{a}}$ cm thì ba cạnh bằng nhau (khi đó ba góc cũng bằng nhau).}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+Hình $ABCDEF$ là lục giác đều cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hình có $6$ cạnh, mỗi cạnh dài ${{a}}$ cm.}{\True Sáu góc ở các đỉnh $A$, $B$, $C$, $D$, $E$, $F$ bằng nhau.}{Mỗi góc của hình là góc vuông.}{Cạnh $EF$ dài ${{2*a}}$ cm.}
+\goiy{Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng nhau.}
+\loigiai{Sáu cạnh bằng nhau nên mỗi cạnh, kể cả $EF$, dài ${{a}}$ cm. Sáu góc bằng nhau nhưng không phải góc vuông (như ô tổ ong).}
+\end{extf}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Mô tả cạnh, góc, đường chéo}
 \muctieu{Nêu các cạnh, góc, đường chéo bằng nhau của tam giác đều, hình vuông, lục giác đều.}
 \yccd{Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của: tam giác đều (ví dụ: ba cạnh bằng nhau, ba góc bằng nhau); hình vuông (ví dụ: bốn cạnh bằng nhau, mỗi góc là góc vuông, hai đường chéo bằng nhau); lục giác đều (ví dụ: sáu cạnh bằng nhau, sáu góc bằng nhau, ba đường chéo chính bằng nhau).}
-\cherry{Đường chéo nối hai đỉnh không kề nhau.}
+% Nguyên mẫu C. Thẻ đường chéo (tên gọi, lối c) → chạm hai đường chéo hình vuông → Cherry đo AC = BD → song song (chạm cạnh
+% đối với AB) → thẻ hình vuông → đọc hiểu (AC = 6 thì BD?) → tam giác không có đường chéo → thẻ tam giác đều →
+% chạm ba đoạn nối hai đỉnh đối diện của lục giác (Cherry đo bằng nhau) → thẻ lục giác đều → trò Lật thẻ (hình ↔ đẳng thức).
+\cherry{Hai đỉnh cùng nằm trên một cạnh gọi là hai đỉnh kề nhau.}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(3,3),C(3,0),D(0,0); doan=AB,BC,CD,DA,AC,BD; canh=AB:1,BC:1,CD:1,DA:1; goc=DAB:v,ABC:v,BCD:v,CDA:v; thao=chon; dung=AC,BD; chon=doan}}
-\lamhinh{Chạm hai đường chéo của hình vuông!}{Chuẩn! $AC=BD$.}{Nối hai đỉnh đối nhau.}
-\nhac{AB}{Đó là cạnh!}
-\nhac{CD}{Đó là cạnh!}
-\tinhchat{Hình vuông $ABCD$}{Bốn cạnh bằng nhau $AB=BC=CD=DA$. \\ Bốn góc ở các đỉnh $A$, $B$, $C$, $D$ bằng nhau và đều là góc vuông. \\ Hai đường chéo bằng nhau $AC=BD$.}
-\tinhchat{Tam giác đều $ABC$}{Ba cạnh bằng nhau $AB=BC=CA$. \\ Ba góc ở các đỉnh $A$, $B$, $C$ bằng nhau.}
-\cherry{Đường chéo chính nối hai đỉnh đối diện.}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA,AD,BE,CF,AC; thao=chon; dung=AD,BE,CF; chon=doan}}
-\lamhinh{Chạm ba đường chéo chính!}{Chuẩn! $AD=BE=CF$.}{Nối hai đỉnh đối diện nhau.}
-\nhac{AC}{$A$, $C$ có đối diện nhau không?}
-\tinhchat{Lục giác đều $ABCDEF$}{Sáu cạnh bằng nhau. \\ Sáu góc ở các đỉnh bằng nhau. \\ Ba đường chéo chính bằng nhau $AD=BE=CF$.}
-\tomtat{Tam giác đều $ABC$ có ba cạnh bằng nhau $AB=BC=CA$, ba góc ở các đỉnh $A$, $B$, $C$ bằng nhau. Hình vuông $ABCD$ có bốn cạnh bằng nhau $AB=BC=CD=DA$; bốn góc ở các đỉnh bằng nhau và đều là góc vuông; hai đường chéo bằng nhau $AC=BD$. Lục giác đều $ABCDEF$ có sáu cạnh bằng nhau, sáu góc ở các đỉnh bằng nhau, ba đường chéo chính bằng nhau $AD=BE=CF$.}
-\begin{thu}{Hình vuông $ABCD$ có $AC=6$ cm. $BD=\;?$}
-\dung{$6$ cm}{Hai đường chéo hình vuông bằng nhau.}
-\sai{$3$ cm}{$BD$ là cả đường chéo hay một nửa?}
-\sai{Chưa tính được}{Hai đường chéo hình vuông thế nào với nhau?}
+\lamhinh{Chạm hai đoạn nối hai đỉnh không kề nhau!}{Chuẩn! Hình vuông cạnh $4$ cm, tớ đo được $AC=BD=5{,}7$ cm.}{Nối hai đỉnh không cùng nằm trên một cạnh.}
+\nhac{AB}{$A$, $B$ cùng nằm trên cạnh $AB$. Đó là cạnh!}
+\nhac{BC}{$B$, $C$ cùng nằm trên cạnh $BC$. Đó là cạnh!}
+\nhac{CD}{$C$, $D$ cùng nằm trên cạnh $CD$. Đó là cạnh!}
+\nhac{DA}{$D$, $A$ cùng nằm trên cạnh $DA$. Đó là cạnh!}
+\cherry{$AC$, $BD$ gọi là hai đường chéo. Chúng dài bằng nhau.}
+\dinhnghia{Đường chéo}{Đường chéo của một hình là đoạn thẳng nối hai đỉnh không kề nhau (hai đỉnh không cùng nằm trên một cạnh).}
+\cherry{Cạnh nào nằm đối diện với cạnh $AB$?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,3),B(3,3),C(3,0),D(0,0); doan=AB,BC,CD,DA; goc=DAB:v,ABC:v,BCD:v,CDA:v; thao=chon; dung=CD; chon=doan}}
+\lamhinh{Chạm cạnh song song với $AB$!}{Chuẩn! $AB$ song song với $CD$. Tương tự $AD$ song song với $BC$.}{Cạnh nằm đối diện với $AB$.}
+\nhac{BC}{$BC$ vuông góc với $AB$, không song song.}
+\nhac{DA}{$DA$ vuông góc với $AB$, không song song.}
+\nhac{AB}{Tìm một cạnh khác, song song với $AB$.}
+\cherry{Ghi lại các yếu tố của hình vuông nhé.}
+\tinhchat{Hình vuông}{Hình vuông $ABCD$ có \\ bốn cạnh bằng nhau $AB=BC=CD=DA$; \\ hai cạnh đối $AB$ và $CD$, $AD$ và $BC$ song song với nhau; \\ bốn góc ở các đỉnh $A$, $B$, $C$, $D$ đều là góc vuông; \\ hai đường chéo bằng nhau $AC=BD$.}
+\cherry{Dùng thẻ để tính nhé!}
+\begin{thu}{Hình vuông $ABCD$ có $AC=6$ cm. Đường chéo $BD$ dài bao nhiêu?}
+\dung{$6$ cm}{Hai đường chéo của hình vuông bằng nhau.}
+\sai{$3$ cm}{$BD$ là cả đường chéo, không phải một nửa. Hai đường chéo hình vuông thế nào?}
+\sai{$12$ cm}{Hai đường chéo của hình vuông bằng nhau, không gấp đôi.}
 \end{thu}
+\cherry{Tam giác đều $ABC$ có đường chéo không?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(1.5,2.598),B(0,0),C(3,0); doan=AB,BC,CA; canh=AB:1,BC:1,CA:1; goc=BAC:1,ABC:1,BCA:1}}
+\begin{thu}{Tam giác $ABC$ có mấy đường chéo?}
+\dung{Không có đường chéo nào}{Hai đỉnh nào của tam giác cũng nằm trên một cạnh.}
+\sai{$3$ đường chéo}{$AB$, $BC$, $CA$ là cạnh, không phải đường chéo.}
+\sai{$1$ đường chéo}{Tìm hai đỉnh không cùng nằm trên một cạnh xem. Có không?}
+\end{thu}
+\cherry{Nên tam giác đều chỉ cần nói về cạnh và góc.}
+\tinhchat{Tam giác đều}{Tam giác đều $ABC$ có \\ ba cạnh bằng nhau $AB=BC=CA$; \\ ba góc ở các đỉnh $A$, $B$, $C$ bằng nhau.}
+\cherry{Lục giác đều $ABCDEF$ cạnh $2$ cm. Đỉnh nào đối diện với $A$?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA,AD,BE,CF,AC,CE; thao=chon; dung=AD,BE,CF; chon=doan}}
+\lamhinh{Chạm ba đoạn nối hai đỉnh đối diện nhau!}{Chuẩn! Tớ đo được $AD=BE=CF=4$ cm.}{Đỉnh đối diện với một đỉnh là đỉnh xa nó nhất.}
+\nhac{AC}{$A$ và $C$ chưa đối diện. Giữa chúng chỉ có một đỉnh $B$.}
+\nhac{CE}{$C$ và $E$ chưa đối diện. Giữa chúng chỉ có một đỉnh $D$.}
+\nhac{AB}{Đó là cạnh!}
+\cherry{$AD$, $BE$, $CF$ gọi là ba đường chéo chính.}
+\tinhchat{Lục giác đều}{Lục giác đều $ABCDEF$ có \\ sáu cạnh bằng nhau $AB=BC=CD=DE=EF=FA$; \\ sáu góc ở các đỉnh $A$, $B$, $C$, $D$, $E$, $F$ bằng nhau; \\ ba đường chéo chính bằng nhau $AD=BE=CF$.}
+\cherry{Lật thẻ, ghép mỗi hình với các đoạn bằng nhau của nó!}
+% Trò Lật thẻ (thay câu "hình nào có ba đường chéo chính bằng nhau?"): mỗi đẳng thức chỉ đúng với một hình.
+\hinhrieng{\hinhmau{lat-the}{cap=ABC|AB=BC=CA; cap=ABCD|AB=BC=CD=DA; cap=ABCDEF|AD=BE=CF}}
+\lamhinh{Lật hai thẻ khớp nhau!}{Chuẩn! Mỗi hình có những đoạn bằng nhau của riêng nó.}{$ABC$ có $3$ đỉnh, $ABCD$ có $4$ đỉnh, $ABCDEF$ có $6$ đỉnh.}
+\nhac{ABC}{Tam giác đều $ABC$ có ba cạnh nào bằng nhau?}
+\nhac{ABCD}{Hình vuông $ABCD$ có bốn cạnh bằng nhau.}
+\nhac{ABCDEF}{Lục giác đều: ba đường chéo chính bằng nhau.}
+\nhac{AB=BC=CA}{$CA$ là cạnh khi hình chỉ có ba đỉnh.}
+\nhac{AB=BC=CD=DA}{$DA$ là cạnh khi hình có bốn đỉnh $A$, $B$, $C$, $D$.}
+\nhac{AD=BE=CF}{Có $E$, $F$ thì hình có sáu đỉnh.}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(3, 15)
 Hình vuông $ABCD$ có đường chéo $AC={{a}}$ cm. Độ dài đường chéo $BD$ là
 \choice{\True ${{a}}$ cm}{${{2*a}}$ cm \sai{Hai đường chéo hình vuông dài như thế nào so với nhau?}}{Chưa tính được \sai{Hình vuông có tính chất gì về hai đường chéo?}}
+\goiy{Nhớ lại thẻ hình vuông: hai đường chéo thế nào?}
 \loigiai{Hai đường chéo của hình vuông bằng nhau nên $BD=AC={{a}}$ cm.}
 \end{ex}
 
@@ -117,6 +233,7 @@ Hình vuông $ABCD$ có đường chéo $AC={{a}}$ cm. Độ dài đường ché
 Tam giác đều $MNP$ có cạnh $MN={{a}}$ cm. Tính độ dài cạnh $NP$ (đơn vị: cm).
 \shortans{{{a}}}
 \saithuong{{{3*a}}}{Đề hỏi một cạnh hay tổng ba cạnh?}
+\goiy{Ba cạnh của tam giác đều dài bằng nhau.}
 \loigiai{Ba cạnh của tam giác đều bằng nhau nên $NP=MN={{a}}$ cm.}
 \end{exfb}
 
@@ -124,41 +241,102 @@ Tam giác đều $MNP$ có cạnh $MN={{a}}$ cm. Tính độ dài cạnh $NP$ (�
 %@ a = ngaunhien(3, 12)
 Cho hình vuông $ABCD$ có cạnh $AB={{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $CD={{a}}$ cm.}{\True Góc ở đỉnh $C$ là góc vuông.}{\True $AC=BD$.}{$AC={{a}}$ cm.}
-\loigiai{Bốn cạnh bằng nhau nên $CD={{a}}$ cm; bốn góc đều vuông; hai đường chéo bằng nhau. Đường chéo $AC$ dài hơn cạnh $AB$ (vẽ hình vuông rồi đo sẽ thấy) nên $AC\ne{{a}}$ cm.}
+\goiy{Đọc lại thẻ hình vuông: cạnh, góc, đường chéo.}
+\loigiai{Bốn cạnh bằng nhau nên $CD={{a}}$ cm; bốn góc đều vuông; hai đường chéo bằng nhau. Đường chéo dài hơn cạnh (hình vuông cạnh $4$ cm có đường chéo $5{,}7$ cm), nên $AC\ne{{a}}$ cm.}
 \end{extf}
 
 \begin{exfb}
-%@ a = ngaunhien(2, 12)
-Lục giác đều $ABCDEF$ có đường chéo chính $AD={{2*a}}$ cm. Tính độ dài đường chéo chính $CF$ (đơn vị: cm).
-\shortans{{{2*a}}}
-\saithuong{{{a}}}{$CF$ là đường chéo chính hay một nửa của nó?}
-\loigiai{Ba đường chéo chính của lục giác đều bằng nhau nên $CF=AD={{2*a}}$ cm.}
+%@ d = ngaunhien(3, 20)
+Lục giác đều $ABCDEF$ có đường chéo chính $AD={{d}}$ cm. Tính độ dài đường chéo chính $CF$ (đơn vị: cm).
+\shortans{{{d}}}
+\saithuong{{{2*d}}}{Ba đường chéo chính dài như thế nào so với nhau?}
+\goiy{$CF$ cũng là một đường chéo chính.}
+\loigiai{Ba đường chéo chính của lục giác đều bằng nhau nên $CF=AD={{d}}$ cm.}
 \end{exfb}
 
 \begin{ex}
 Hình nào sau đây có ba đường chéo chính bằng nhau?
 \choice{\True Lục giác đều}{Hình vuông \sai{Hình vuông có mấy đường chéo?}}{Tam giác đều \sai{Tam giác có đường chéo không?}}
+\goiy{Đường chéo chính nối hai đỉnh đối diện của hình sáu đỉnh.}
 \loigiai{Lục giác đều $ABCDEF$ có ba đường chéo chính $AD$, $BE$, $CF$ bằng nhau.}
+\end{ex}
+
+\begin{ex}
+Trong hình vuông $ABCD$, cạnh $AD$ song song với cạnh nào?
+\choice{\True $BC$}{$AB$ \sai{$AB$ và $AD$ cùng đi qua $A$, chúng vuông góc với nhau.}}{$CD$ \sai{$CD$ và $AD$ cùng đi qua $D$, chúng vuông góc với nhau.}}{$BD$ \sai{$BD$ là đường chéo, không phải cạnh.}}
+\goiy{Tìm cạnh nằm đối diện với $AD$.}
+\loigiai{Hai cạnh đối $AD$ và $BC$ của hình vuông song song với nhau.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 15)
+Tam giác đều $ABC$ có $AB+BC={{2*a}}$ cm. Tính độ dài cạnh $CA$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$AB$ và $BC$ bằng nhau. Mỗi cạnh dài bao nhiêu?}
+\saithuong{{{3*a}}}{Đề hỏi một cạnh $CA$ thôi.}
+\goiy{$AB=BC$, nên mỗi cạnh dài bằng một nửa tổng.}
+\loigiai{$AB=BC$ nên mỗi cạnh dài ${{2*a}}:2={{a}}$ (cm). Ba cạnh bằng nhau nên $CA={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+Trong lục giác đều $ABCDEF$, đoạn nào là đường chéo chính?
+\choice{\True $BE$}{$AC$ \sai{$A$ và $C$ chưa đối diện, giữa chúng chỉ có đỉnh $B$.}}{$EF$ \sai{$E$, $F$ cùng nằm trên một cạnh. Đó là cạnh.}}{$BD$ \sai{$B$ và $D$ chưa đối diện, giữa chúng chỉ có đỉnh $C$.}}
+\goiy{Đường chéo chính nối hai đỉnh đối diện, mỗi bên có hai đỉnh khác.}
+\loigiai{$B$ và $E$ đối diện nhau, nên $BE$ là đường chéo chính. Ba đường chéo chính là $AD$, $BE$, $CF$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Vẽ tam giác đều, hình vuông}
-\muctieu{Sắp đúng thứ tự các bước vẽ tam giác đều (thước và compa, hoặc thước và thước đo góc) và hình vuông (thước, ê ke).}
+\muctieu{Sắp đúng thứ tự các bước vẽ tam giác đều (thước, compa) và hình vuông (thước, ê ke).}
 \yccd{Vẽ được tam giác đều, hình vuông bằng dụng cụ học tập.}
-\cherry{Compa giữ đúng độ dài!}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(1.5,2.598),P(2.819,-1.026),Q(0.181,-1.026); an=P,Q; doan=AB,AC,BC; cung=A,P,C,dut; cung=B,Q,C,dut; canh=AB:1,AC:1,BC:1}}
-\quytac{Vẽ tam giác đều cạnh $a$ (thước, compa)}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ một phần đường tròn tâm $A$ bán kính $a$ và một phần đường tròn tâm $B$ bán kính $a$; chúng cắt nhau tại $C$. \\ 3) Vẽ các đoạn thẳng $AC$, $BC$.}
-\cherry{Hoặc dùng thước đo góc!}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(1.5,2.598),x(2,3.464); doan=AB,BC; tia=Ax; goc=BAC:1:60; canh=AB:1,AC:1}}
-\quytac{Vẽ tam giác đều cạnh $a$ (thước, thước đo góc)}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Dùng thước đo góc vẽ tia $Ax$ sao cho góc $BAx$ bằng $60^\circ$; trên tia $Ax$ lấy điểm $C$ sao cho $AC=a$. \\ 3) Vẽ đoạn thẳng $BC$.}
-\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(3,3),D(0,3); doan=AB,BC,CD,DA; goc=BAD:v,ABC:v; canh=AB:1,BC:1,AD:1}}
-\quytac{Vẽ hình vuông cạnh $a$}{1) Vẽ đoạn thẳng $AB=a$. \\ 2) Dùng ê ke vẽ đường thẳng vuông góc với $AB$ tại $A$; lấy $D$ trên đó sao cho $AD=a$. \\ 3) Dùng ê ke vẽ đường thẳng vuông góc với $AB$ tại $B$; lấy $C$ (cùng phía với $D$ đối với $AB$) sao cho $BC=a$. \\ 4) Vẽ đoạn thẳng $CD$.}
-\tomtat{Vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và compa: vẽ đoạn thẳng $AB=a$; vẽ một phần đường tròn tâm $A$ bán kính $a$ và một phần đường tròn tâm $B$ bán kính $a$, chúng cắt nhau tại $C$; vẽ các đoạn thẳng $AC$, $BC$. Cũng có thể vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và thước đo góc: vẽ đoạn thẳng $AB=a$; vẽ tia $Ax$ sao cho góc $BAx$ bằng $60^\circ$, trên tia $Ax$ lấy điểm $C$ sao cho $AC=a$; vẽ đoạn thẳng $BC$. Vẽ hình vuông $ABCD$ cạnh $a$ bằng thước và ê ke: vẽ đoạn thẳng $AB=a$; vẽ đường thẳng vuông góc với $AB$ tại $A$, lấy $D$ trên đó sao cho $AD=a$; vẽ đường thẳng vuông góc với $AB$ tại $B$, lấy $C$ cùng phía với $D$ đối với $AB$ sao cho $BC=a$; vẽ đoạn thẳng $CD$.}
-\begin{thu}{Vẽ tam giác đều cạnh $4$ cm: đã có $AB=4$ cm. Hai cung tâm $A$, $B$ bán kính bao nhiêu?}
-\dung{$4$ cm}{Để $CA=CB=AB$.}
-\sai{$2$ cm}{$CA$ phải dài bằng cạnh nào?}
-\sai{$8$ cm}{Ba cạnh tam giác đều thế nào?}
+% Nguyên mẫu C. Đã có AB = 4 cm → C phải cách A, B bao xa (khám phá) → compa vẽ các điểm cách A đúng 4 cm → quy tắc
+% → trò Ai nói sai (các bước vẽ, cạnh 5 cm) → tô hình vuông 9 ô trên lưới (cạnh bằng nhau, góc vuông theo đường kẻ)
+% → giấy trắng: dụng cụ vẽ góc vuông → quy tắc vẽ hình vuông → đọc hiểu (bước tiếp theo).
+\cherry{Vẽ tam giác đều $ABC$ cạnh $4$ cm. Đã vẽ xong đoạn $AB=4$ cm.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0); doan=AB}}
+\begin{thu}{Điểm $C$ phải cách $A$ và cách $B$ bao xa?}
+\dung{Cùng cách $4$ cm}{Để $CA=CB=AB=4$ cm.}
+\sai{Cùng cách $2$ cm}{$CA$ phải dài bằng cạnh nào? Ba cạnh tam giác đều bằng nhau.}
+\sai{Cùng cách $8$ cm}{Ba cạnh tam giác đều dài bằng nhau, không gấp đôi.}
+\end{thu}
+\cherry{Compa vẽ hai phần đường tròn, tâm $A$ và tâm $B$, bán kính $4$ cm.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(1.5,2.598),P(2.819,-1.026),Q(0.181,-1.026); doan=AB; cung=A,P,C,dut; cung=B,Q,C,dut; thao=chon; dung=C; chon=diem}}
+\lamhinh{Chạm điểm cách cả $A$ và $B$ đúng $4$ cm!}{Chuẩn! $C$ nằm trên cả hai phần đường tròn. Nối $AC$, $BC$ là xong.}{Điểm nằm trên cả hai phần đường tròn.}
+\nhac{P}{$P$ chỉ nằm trên phần đường tròn tâm $A$, nên chỉ cách $A$ đúng $4$ cm.}
+\nhac{Q}{$Q$ chỉ nằm trên phần đường tròn tâm $B$, nên chỉ cách $B$ đúng $4$ cm.}
+\nhac{A}{Đó là tâm. Tìm điểm nằm trên cả hai phần đường tròn.}
+\nhac{B}{Đó là tâm. Tìm điểm nằm trên cả hai phần đường tròn.}
+\cherry{Đó là cách vẽ tam giác đều bằng thước và compa.}
+\quytac{Vẽ tam giác đều}{Vẽ tam giác đều $ABC$ cạnh $a$ bằng thước và compa \\ 1) Vẽ đoạn thẳng $AB=a$. \\ 2) Vẽ hai phần đường tròn tâm $A$ và tâm $B$, cùng bán kính $a$, cắt nhau tại $C$. \\ 3) Vẽ các đoạn thẳng $AC$, $BC$.}
+\cherry{Vẽ tam giác đều cạnh $5$ cm, đã có $AB=5$ cm. Ai nói sai?}
+% Trò Ai nói sai (thay câu "bán kính hai cung bằng bao nhiêu?"): bán kính gấp đôi; lấy tâm C khi chưa có C.
+\hinhrieng{\hinhmau{noi-sai}{de=AB=5; ban=An: Cung tâm $A$ bán kính $5$; ban=!Bình: Cung tâm $B$ bán kính $10$; ban=Chi: $C$ là giao của hai cung; ban=!Dũng: Cung tâm $C$ bán kính $5$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Hai cung tâm $A$, $B$ cùng bán kính $5$ cm, cắt nhau tại $C$.}{Đọc lại quy tắc vẽ, xét từng bạn.}
+\nhac{An}{$C$ cách $A$ đúng $5$ cm, nên cung tâm $A$ có bán kính $5$ cm.}
+\nhac{Bình}{Bán kính phải bằng cạnh tam giác đều.}
+\nhac{Chi}{$C$ nằm trên cả hai cung, nên $C$ là chỗ hai cung cắt nhau.}
+\nhac{Dũng}{Lúc này chưa có điểm $C$. Lấy tâm ở $A$ và $B$.}
+\cherry{Giờ đến hình vuông. Tô thử trên giấy kẻ ô nhé!}
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=5; thao=to; dung=9; dang=vuong}}
+\lamhinh{Tô một hình vuông gồm $9$ ô!}{Chuẩn! Mỗi cạnh $3$ ô, các góc vuông theo đường kẻ.}{Tô $3$ hàng, mỗi hàng $3$ ô, xếp thẳng nhau.}
+\nhac{thieu}{Chưa đủ $9$ ô!}
+\nhac{thua}{Thừa ô rồi! Hình vuông này có $9$ ô.}
+\nhac{dang}{Chưa thành hình vuông. Mỗi hàng $3$ ô, xếp thẳng $3$ hàng.}
+\cherry{Giấy trắng không có ô kẻ. Lấy góc vuông ở đâu?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(3,0),C(3,3),D(0,3); doan=AB,BC,CD,DA; goc=BAD:v,ABC:v; canh=AB:1,BC:1,AD:1,CD:1}}
+\begin{thu}{Dụng cụ nào giúp vẽ góc vuông ở $A$, ở $B$?}
+\dung{Ê ke}{Ê ke có một góc vuông, vẽ theo hai cạnh của góc ấy.}
+\sai{Compa}{Compa vẽ đường tròn, lấy các điểm cách đều một điểm.}
+\sai{Thước thẳng}{Thước thẳng vẽ và đo đoạn thẳng, không cho ta góc vuông.}
+\end{thu}
+\cherry{Thước đo cạnh, ê ke lấy góc vuông. Làm thế này nhé!}
+\quytac{Vẽ hình vuông}{Vẽ hình vuông $ABCD$ cạnh $a$ bằng thước và ê ke \\ 1) Vẽ đoạn thẳng $AB=a$. \\ 2) Đặt góc vuông của ê ke ở $A$, vẽ đoạn $AD=a$ vuông góc với $AB$. \\ 3) Làm như thế ở $B$, vẽ đoạn $BC=a$ cùng phía với $AD$. \\ 4) Vẽ đoạn thẳng $DC$.}
+\cherry{Đã có $AB$ và $AD$. Làm gì tiếp?}
+\begin{thu}{Vẽ hình vuông $ABCD$ cạnh $5$ cm, đã có $AB=AD=5$ cm. Bước tiếp theo là gì?}
+\dung{Vẽ $BC=5$ cm vuông góc với $AB$}{Đúng bước 3. Sau đó nối $D$ với $C$.}
+\sai{Vẽ đoạn $BD$}{$BD$ là đường chéo, không phải cạnh. Còn thiếu điểm $C$.}
+\sai{Vẽ $BC=10$ cm vuông góc với $AB$}{Bốn cạnh hình vuông dài bằng nhau.}
 \end{thu}
 
 \begin{ex}
@@ -166,22 +344,17 @@ Hình nào sau đây có ba đường chéo chính bằng nhau?
 %@ a = chon(4, 6, 8, 10)
 Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm bằng thước và compa. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm, ta vẽ hai phần đường tròn tâm $A$ và tâm $B$ có bán kính
 \choice{\True ${{a}}$ cm}{${{a/2}}$ cm \sai{Cạnh $CA$ phải dài bằng cạnh nào?}}{${{2*a}}$ cm \sai{Ba cạnh tam giác đều dài như thế nào?}}
+\goiy{$C$ cách $A$ và cách $B$ bao xa thì $CA=CB=AB$?}
 \loigiai{$C$ cách $A$ và cách $B$ đều ${{a}}$ cm thì $CA=CB=AB={{a}}$ cm, nên bán kính là ${{a}}$ cm.}
-\end{ex}
-
-\begin{ex}
-%@ a = chon(3, 4, 5, 6, 7)
-Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm bằng thước và thước đo góc. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm, ta vẽ tia $Ax$ sao cho góc $BAx$ bằng
-\choice{\True $60^\circ$}{$90^\circ$ \sai{Góc vuông thì $ABC$ có còn là tam giác đều?}}{$45^\circ$ \sai{Nhớ lại cách vẽ: đặt thước đo góc ở vạch bao nhiêu?}}{$30^\circ$ \sai{Nhớ lại cách vẽ: đặt thước đo góc ở vạch bao nhiêu?}}
-\loigiai{Theo cách vẽ bằng thước đo góc: vẽ góc $BAx$ bằng $60^\circ$, rồi lấy $C$ trên tia $Ax$ sao cho $AC={{a}}$ cm.}
 \end{ex}
 
 \begin{exfb}
 \vuasuc
 %@ a = ngaunhien(3, 9)
-Vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm và đường thẳng vuông góc với $AB$ tại $A$, ta lấy điểm $D$ trên đường thẳng đó sao cho $AD$ dài bao nhiêu xăng-ti-mét?
+Vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm. Sau khi vẽ đoạn thẳng $AB={{a}}$ cm, dùng ê ke vẽ đoạn $AD$ vuông góc với $AB$. Đoạn $AD$ dài bao nhiêu xăng-ti-mét?
 \shortans{{{a}}}
 \saithuong{{{2*a}}}{Bốn cạnh hình vuông dài như thế nào?}
+\goiy{$AD$ là một cạnh của hình vuông.}
 \loigiai{Hình vuông có bốn cạnh bằng nhau nên $AD=AB={{a}}$ cm.}
 \end{exfb}
 
@@ -189,47 +362,113 @@ Vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm. Sau khi vẽ đoạn thẳng $AB={{a
 %@ a = ngaunhien(3, 8)
 Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm. Các bước (chưa theo thứ tự): \\ (1) Vẽ các đoạn thẳng $AC$, $BC$. \\ (2) Vẽ đoạn thẳng $AB={{a}}$ cm. \\ (3) Vẽ hai phần đường tròn tâm $A$, tâm $B$ cùng bán kính ${{a}}$ cm, cắt nhau tại $C$. \\ Thứ tự đúng là
 \choice{\True (2), (3), (1)}{(3), (2), (1) \sai{Chưa có $A$, $B$ thì lấy tâm ở đâu?}}{(2), (1), (3) \sai{Chưa có điểm $C$ thì nối $AC$ thế nào?}}{(1), (2), (3) \sai{Bước đầu tiên phải vẽ gì trước?}}
+\goiy{Có điểm nào rồi mới dùng điểm đó.}
 \loigiai{Vẽ $AB$ (2), vẽ hai phần đường tròn để có $C$ (3), rồi nối $AC$, $BC$ (1).}
 \end{ex}
 
 \begin{ex}
 %@ a = ngaunhien(3, 8)
-Vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm. Các bước (chưa theo thứ tự): \\ (1) Vẽ đường thẳng vuông góc với $AB$ tại $B$, lấy $C$ (cùng phía với $D$) sao cho $BC={{a}}$ cm. \\ (2) Vẽ đoạn thẳng $CD$. \\ (3) Vẽ đoạn thẳng $AB={{a}}$ cm. \\ (4) Vẽ đường thẳng vuông góc với $AB$ tại $A$, lấy $D$ sao cho $AD={{a}}$ cm. \\ Thứ tự đúng là
-\choice{\True (3), (4), (1), (2)}{(4), (3), (1), (2) \sai{Chưa có $AB$ thì vuông góc với đường nào?}}{(3), (2), (4), (1) \sai{Chưa có $C$, $D$ thì vẽ $CD$ thế nào?}}{(3), (4), (2), (1) \sai{Có điểm $C$ chưa mà vẽ $CD$?}}
-\loigiai{Vẽ $AB$ (3), dựng $D$ (4), dựng $C$ (1), nối $CD$ (2).}
+Vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm. Các bước (chưa theo thứ tự): \\ (1) Vẽ đoạn $BC={{a}}$ cm vuông góc với $AB$, cùng phía với $AD$. \\ (2) Vẽ đoạn thẳng $DC$. \\ (3) Vẽ đoạn thẳng $AB={{a}}$ cm. \\ (4) Vẽ đoạn $AD={{a}}$ cm vuông góc với $AB$. \\ Thứ tự đúng là
+\choice{\True (3), (4), (1), (2)}{(4), (3), (1), (2) \sai{Chưa có $AB$ thì vuông góc với đường nào?}}{(3), (2), (4), (1) \sai{Chưa có $C$, $D$ thì vẽ $DC$ thế nào?}}{(3), (4), (2), (1) \sai{Có điểm $C$ chưa mà vẽ $DC$?}}
+\goiy{Có điểm nào rồi mới dùng điểm đó.}
+\loigiai{Vẽ $AB$ (3), dựng $D$ (4), dựng $C$ (1), nối $DC$ (2).}
 \end{ex}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Dùng ê ke để vẽ góc vuông của hình vuông.}{\True Dùng compa để lấy điểm $C$ cách đều $A$ và $B$ một khoảng cho trước.}{Vẽ bốn đoạn thẳng bằng nhau nối tiếp nhau (khép kín) thì luôn được hình vuông.}{Vẽ tam giác đều cạnh $6$ cm thì hai phần đường tròn có bán kính $3$ cm.}
-\loigiai{Bốn đoạn bằng nhau nối tiếp nhau chưa chắc có góc vuông, nên chưa chắc là hình vuông. Bán kính phải bằng cạnh, tức là $6$ cm.}
+\choiceTF{\True Dùng ê ke để vẽ góc vuông của hình vuông.}{\True Dùng compa để lấy điểm $C$ cách $A$ và cách $B$ một khoảng cho trước.}{Vẽ bốn đoạn thẳng bằng nhau nối tiếp nhau (khép kín) thì luôn được hình vuông.}{Vẽ tam giác đều cạnh $6$ cm thì hai phần đường tròn có bán kính $3$ cm.}
+\goiy{Nhớ lại việc của từng dụng cụ và các bước vẽ.}
+\loigiai{Bốn đoạn bằng nhau nối tiếp nhau chưa chắc có góc vuông (như hình $MNPQ$ ở trạm 1), nên chưa chắc là hình vuông. Bán kính phải bằng cạnh, tức là $6$ cm.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 12)
+Mở compa ${{a}}$ cm rồi vẽ tam giác đều theo cách đã học. Tổng độ dài ba cạnh của tam giác vẽ được là bao nhiêu xăng-ti-mét?
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Đó là một cạnh. Đề hỏi tổng ba cạnh.}
+\saithuong{{{2*a}}}{Tam giác có mấy cạnh?}
+\goiy{Bán kính compa bằng cạnh tam giác đều.}
+\loigiai{Mỗi cạnh dài bằng bán kính, ${{a}}$ cm. Tổng ba cạnh là $3\cdot{{a}}={{3*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 7)
+%@ dieukien: n != 4
+Trên giấy kẻ ô vuông, bạn Minh tô một hình vuông có mỗi cạnh dài ${{n}}$ ô. Minh đã tô bao nhiêu ô?
+\shortans{{{n*n}}}
+\saithuong{{{4*n}}}{Đó là số ô dọc theo bốn cạnh. Đếm cả các ô bên trong.}
+\saithuong{{{2*n}}}{Hình vuông có ${{n}}$ hàng, mỗi hàng ${{n}}$ ô.}
+\goiy{Hình vuông có bao nhiêu hàng, mỗi hàng bao nhiêu ô?}
+\loigiai{Hình vuông có ${{n}}$ hàng, mỗi hàng ${{n}}$ ô, nên có ${{n}}\cdot{{n}}={{n*n}}$ ô.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Dùng compa vẽ một phần đường tròn tâm $A$ bán kính ${{a}}$ cm. Mỗi điểm trên phần đường tròn đó cách $A$
+\choice{\True ${{a}}$ cm}{${{2*a}}$ cm \sai{Đó là độ dài đường kính. Từ tâm đến điểm trên đường tròn là bán kính.}}{Mỗi điểm một khác \sai{Mọi điểm trên đường tròn đều cách tâm bằng bán kính.}}
+\goiy{Từ tâm đến một điểm trên đường tròn là bán kính.}
+\loigiai{Mọi điểm trên đường tròn tâm $A$ bán kính ${{a}}$ cm đều cách $A$ đúng ${{a}}$ cm. Vì thế compa giúp lấy điểm $C$ với $CA={{a}}$ cm.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Ghép lục giác đều từ tam giác đều}
-\muctieu{Ghép 6 tam giác đều bằng nhau thành lục giác đều; tính cạnh, đường chéo chính.}
+\muctieu{Ghép $6$ tam giác đều thành lục giác đều; tính cạnh, đường chéo chính.}
+\cannho{k6-b5:2}{Chia hết hai số tự nhiên}
 \yccd{Tạo lập được lục giác đều thông qua việc lắp ghép các tam giác đều.}
-\cherry{Sáu tam giác đều quanh $O$!}
-% Kéo ghép chưa làm được: thay bằng hai hình tĩnh "đang ghép" (3 tam giác) rồi "ghép xong" (6 tam giác, chạm đường chéo chính).
+% Nguyên mẫu C. 3 tam giác đều ghép quanh O → thêm mấy tam giác thì kín (khám phá) → thẻ ghép lục giác đều → đọc hiểu
+% (cạnh) → chạm hai đoạn ghép thành AD → thẻ đường chéo chính gấp đôi cạnh → trò Phân loại (đoạn bằng cạnh / gấp đôi cạnh)
+% → khép vòng ô tổ ong (cạnh 3 mm, hai đỉnh đối diện cách 6 mm) → Két sắt nối 4 trạm.
+\cherry{Ghép các tam giác đều bằng nhau quanh điểm $O$. Mới có $3$ tam giác.}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); an=E,F; doan=OA,AB,OB,BC,OC,CD,OD; to=OAB; to=OBC; to=OCD; canh=OA:1,AB:1,OB:1,BC:1,OC:1,CD:1,OD:1}}
-\luuy{Ghép dần các tam giác đều bằng nhau quanh đỉnh chung $O$. Mới có $3$ tam giác, ghép đủ $6$ thì được lục giác đều.}
+\begin{thu}{Ghép thêm mấy tam giác nữa thì kín quanh $O$?}
+\dung{$3$ tam giác}{$3$ tam giác mới phủ nửa vòng quanh $O$. Thêm $3$ nữa là đủ $6$.}
+\sai{$1$ tam giác}{Ba tam giác mới phủ nửa vòng quanh $O$. Nửa còn lại cần bao nhiêu?}
+\sai{$5$ tam giác}{Thêm $5$ thì các tam giác chồng lên nhau. Nửa còn lại cần bằng nửa đã có.}
+\end{thu}
+\cherry{Ghép đủ $6$ tam giác, ta được hình gì?}
+\tinhchat{Ghép lục giác đều}{Ghép $6$ tam giác đều bằng nhau, chung một đỉnh $O$, không chồng lên nhau, ta được một lục giác đều. Cạnh của lục giác đều bằng cạnh của tam giác đều.}
+\cherry{Thử với số đo cụ thể nhé!}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA,OA,OB,OC,OD,OE,OF; to=OAB; to=OCD; to=OEF; canh=AB:1,BC:1,CD:1,DE:1,EF:1,FA:1}}
+\begin{thu}{Ghép $6$ tam giác đều cạnh $3$ cm. Cạnh lục giác đều dài bao nhiêu?}
+\dung{$3$ cm}{Mỗi cạnh lục giác là một cạnh tam giác đều.}
+\sai{$6$ cm}{Đoạn $6$ cm đi qua $O$, gồm hai cạnh tam giác. Cạnh lục giác nằm trên đường bao ngoài.}
+\sai{$18$ cm}{Đó là tổng sáu cạnh. Đề hỏi một cạnh.}
+\end{thu}
+\cherry{Đường chéo chính $AD$ đi qua $O$. Nó gồm mấy đoạn?}
 \hinhrieng{\hinhmau{hinh-hoc}{diem=O(0,0),A(-1,1.732),B(1,1.732),C(2,0),D(1,-1.732),E(-1,-1.732),F(-2,0); doan=AB,BC,CD,DE,EF,FA,OA,OB,OC,OD,OE,OF; to=OAB; to=OCD; to=OEF; thao=chon; dung=OA,OD; chon=doan}}
-\lamhinh{Đường chéo chính $AD$ gồm hai đoạn nào?}{Chuẩn! $AD=OA+OD$.}{Đi từ $A$ qua $O$ tới $D$.}
-\nhac{AB}{Đó là cạnh lục giác!}
-\tinhchat{Ghép lục giác đều}{Ghép $6$ tam giác đều bằng nhau, chung đỉnh $O$, không chồng lên nhau, ta được lục giác đều. \\ Cạnh lục giác đều bằng cạnh tam giác đều. \\ Mỗi đường chéo chính dài gấp đôi cạnh, $AD=2\cdot AB$.}
-\tomtat{Ghép sáu tam giác đều bằng nhau có chung một đỉnh $O$ (không chồng lên nhau) ta được một lục giác đều $ABCDEF$. Cạnh của lục giác đều bằng cạnh của tam giác đều; ba đường chéo chính $AD$, $BE$, $CF$ cùng đi qua $O$ và mỗi đường dài gấp đôi cạnh của lục giác đều.}
-\begin{thu}{Ghép $6$ tam giác đều cạnh $3$ cm. Cạnh lục giác đều dài?}
-\dung{$3$ cm}{Mỗi cạnh lục giác là một cạnh tam giác.}
-\sai{$6$ cm}{Đó là đường chéo chính hay cạnh?}
-\sai{$18$ cm}{Một cạnh hay cả chu vi?}
+\lamhinh{Chạm hai đoạn ghép thành $AD$!}{Chuẩn! $AD=OA+OD$, mỗi đoạn là cạnh một tam giác đều.}{Đi từ $A$ qua $O$ tới $D$.}
+\nhac{AB}{Đó là cạnh lục giác, không nằm trên $AD$.}
+\nhac{OB}{$OB$ không nằm trên đường từ $A$ tới $D$.}
+\nhac{OE}{$OE$ không nằm trên đường từ $A$ tới $D$.}
+\cherry{$OA$, $OD$ đều dài bằng cạnh. Vậy $AD$ gấp đôi cạnh!}
+\tinhchat{Đường chéo chính}{Mỗi đường chéo chính của lục giác đều gồm hai cạnh tam giác đều nối tiếp, nên dài gấp đôi cạnh, tức là $AD=2\cdot AB$.}
+\cherry{$ABCDEF$ ghép từ $6$ tam giác đều chung đỉnh $O$. Xếp các đoạn nhé!}
+% Trò Phân loại (thay câu "OD dài bao nhiêu?"): đoạn từ O tới đỉnh bằng cạnh; đường chéo chính gấp đôi.
+\hinhrieng{\hinhmau{phan-loai}{o=Dài bằng $AB$: OA, OD, BC, OE; o=Gấp đôi $AB$: AD, BE, CF}}
+\lamhinh{Kéo mỗi đoạn vào đúng ô!}{Chuẩn! Đoạn từ $O$ tới đỉnh bằng cạnh, đường chéo chính gấp đôi.}{Đoạn đi qua $O$ gồm mấy cạnh tam giác?}
+\nhac{OA}{$OA$ là cạnh của tam giác đều $OAB$, nên $OA=AB$.}
+\nhac{OD}{$OD$ là cạnh của tam giác đều $OCD$, dài bằng cạnh lục giác.}
+\nhac{OE}{$OE$ là cạnh của tam giác đều $ODE$, dài bằng cạnh lục giác.}
+\nhac{BC}{$BC$ là một cạnh của lục giác đều.}
+\nhac{AD}{$AD=OA+OD$, gồm hai cạnh tam giác.}
+\nhac{BE}{$BE$ là đường chéo chính, đi qua $O$.}
+\nhac{CF}{$CF$ là đường chéo chính, đi qua $O$.}
+\cherry{Nhớ ô tổ ong cạnh $3$ mm không? Giờ trả lời được rồi!}
+\begin{thu}{Hai đỉnh đối diện của ô tổ ong cách nhau bao xa?}
+\dung{$6$ mm}{Đoạn nối hai đỉnh đối diện là đường chéo chính, gấp đôi cạnh, bằng $2\cdot 3=6$ (mm).}
+\sai{$3$ mm}{Đó là cạnh. Đường chéo chính gồm mấy cạnh tam giác?}
+\sai{$18$ mm}{Đó là tổng sáu cạnh. Đường chéo chính chỉ gồm hai cạnh tam giác.}
 \end{thu}
-\cherry{Nhớ ô tổ ong không? Giờ trả lời được rồi!}
-\begin{thu}{Ô tổ ong là lục giác đều cạnh $3$ mm. Đường chéo chính dài?}
-\dung{$6$ mm}{Đường chéo chính gấp đôi cạnh nên dài $2\cdot 3=6$.}
-\sai{$3$ mm}{Đó là cạnh!}
-\sai{$18$ mm}{Đó là chu vi!}
-\end{thu}
+\cherry{Thử thách cuối bài! Mở két sắt nhé, \ten!}
+% Két sắt nối 4 trạm: lục giác đều có 6 cạnh (trạm 1) → hình vuông NQ = MP (trạm 2) → bán kính compa (trạm 3)
+% → đường chéo chính gấp đôi cạnh (trạm 4). Bộ số không trùng câu đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=Lục giác đều có $a$ cạnh, tìm $a$|6|4, 5, 8; cau=Hình vuông $MNPQ$ có $MP=a$, tìm $NQ$|6|3, 12; cau=Tam giác đều cạnh $NQ$, bán kính $r$?|6|3, 12; cau=Lục giác đều cạnh $r$, tìm $AD$|12|6, 18, 36}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Đếm số cạnh của ô tổ ong.}
+\nhac{2}{$MP$, $NQ$ là hai đường chéo của hình vuông.}
+\nhac{3}{Hai cung vẽ $C$ có bán kính bằng cạnh tam giác đều.}
+\nhac{4}{Đường chéo chính $AD$ gấp đôi cạnh.}
 
 \begin{exfb}
 \vuasuc
@@ -237,7 +476,8 @@ Mỗi khẳng định sau đúng hay sai?
 Ghép $6$ tam giác đều cạnh ${{a}}$ cm thành một lục giác đều. Mỗi cạnh của lục giác đều dài bao nhiêu xăng-ti-mét?
 \shortans{{{a}}}
 \saithuong{{{2*a}}}{Đó là đường chéo chính. Cạnh nằm trên đường bao ngoài.}
-\saithuong{{{6*a}}}{Đề hỏi một cạnh hay cả chu vi?}
+\saithuong{{{6*a}}}{Đề hỏi một cạnh hay tổng sáu cạnh?}
+\goiy{Mỗi cạnh lục giác là một cạnh của một tam giác đều.}
 \loigiai{Mỗi cạnh của lục giác đều là một cạnh của tam giác đều nên dài ${{a}}$ cm.}
 \end{exfb}
 
@@ -245,7 +485,8 @@ Ghép $6$ tam giác đều cạnh ${{a}}$ cm thành một lục giác đều. M�
 \vuasuc
 %@ a = ngaunhien(2, 9)
 Ghép $6$ tam giác đều cạnh ${{a}}$ cm thành lục giác đều $ABCDEF$. Đường chéo chính $AD$ dài
-\choice{\True ${{2*a}}$ cm}{${{a}}$ cm \sai{$AD$ gồm mấy cạnh tam giác đều nối tiếp?}}{${{3*a}}$ cm \sai{Đi từ $A$ qua $O$ tới $D$ là mấy đoạn?}}{${{6*a}}$ cm \sai{Đó là độ dài đường bao quanh.}}
+\choice{\True ${{2*a}}$ cm}{${{a}}$ cm \sai{$AD$ gồm mấy cạnh tam giác đều nối tiếp?}}{${{3*a}}$ cm \sai{Đi từ $A$ qua $O$ tới $D$ là mấy đoạn?}}{${{6*a}}$ cm \sai{Đó là tổng sáu cạnh.}}
+\goiy{$AD$ đi qua $O$, gồm hai đoạn $OA$ và $OD$.}
 \loigiai{$AD=OA+OD$, mỗi đoạn là cạnh một tam giác đều nên $AD={{a}}+{{a}}={{2*a}}$ (cm).}
 \end{ex}
 
@@ -255,19 +496,50 @@ Uốn một sợi dây thép dài ${{6*k}}$ cm thành một lục giác đều (
 \shortans{{{k}}}
 \saithuong{{{2*k}}}{Lục giác có mấy cạnh?}
 \saithuong{{{3*k}}}{Lục giác có mấy cạnh?}
+\goiy{Dây chia đều cho sáu cạnh bằng nhau.}
 \loigiai{Lục giác đều có $6$ cạnh bằng nhau nên mỗi cạnh dài ${{6*k}}:6={{k}}$ (cm).}
 \end{exfb}
 
 \begin{ex}
 Ghép bao nhiêu tam giác đều bằng nhau (chung một đỉnh, không chồng lên nhau) để được một lục giác đều?
-\choice{\True $6$}{$3$ \sai{Lục giác có mấy cạnh? Mỗi tam giác góp một cạnh.}}{$4$ \sai{Lục giác có mấy cạnh? Mỗi tam giác góp một cạnh.}}{$8$ \sai{Ghép thử: các tam giác có bị chồng lên nhau không?}}
+\choice{\True $6$}{$3$ \sai{$3$ tam giác mới phủ nửa vòng quanh đỉnh chung.}}{$4$ \sai{Lục giác có mấy cạnh? Mỗi tam giác góp một cạnh.}}{$8$ \sai{Ghép thử: các tam giác có bị chồng lên nhau không?}}
+\goiy{Mỗi tam giác góp một cạnh của lục giác.}
 \loigiai{Mỗi tam giác đều góp một cạnh của lục giác đều; lục giác có $6$ cạnh nên cần $6$ tam giác.}
 \end{ex}
 
 \begin{extf}
 %@ a = ngaunhien(2, 9)
 Lục giác đều $ABCDEF$ cạnh ${{a}}$ cm được ghép từ $6$ tam giác đều chung đỉnh $O$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Tam giác $OAB$ là tam giác đều.}{\True $OA={{a}}$ cm.}{$OD={{2*a}}$ cm.}{Tam giác $OAC$ là tam giác đều.}
-\loigiai{$OAB$ là một trong sáu tam giác đều nên $OA=AB={{a}}$ cm; tương tự $OD={{a}}$ cm. $OAC$ không phải một trong sáu tam giác đó. $AC$ dài hơn $OA$ nên $OAC$ không là tam giác đều.}
+\choiceTF{\True Tam giác $OAB$ là tam giác đều.}{\True $OA={{a}}$ cm.}{$OD={{2*a}}$ cm.}{\True $AD={{2*a}}$ cm.}
+\goiy{Đoạn từ $O$ tới một đỉnh là cạnh của một tam giác đều.}
+\loigiai{$OAB$ là một trong sáu tam giác đều nên $OA=AB={{a}}$ cm; tương tự $OD={{a}}$ cm. Đường chéo chính $AD=OA+OD={{2*a}}$ cm.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 15)
+Lục giác đều $ABCDEF$ có đường chéo chính $AD={{2*a}}$ cm. Tính độ dài cạnh $AB$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đường chéo chính dài gấp đôi cạnh. Cạnh dài bằng mấy phần đường chéo chính?}
+\saithuong{{{4*a}}}{Cạnh ngắn hơn đường chéo chính. Chia hay nhân?}
+\goiy{Đường chéo chính dài gấp đôi cạnh.}
+\loigiai{$AD=2\cdot AB$ nên $AB={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(2, 9)
+Bạn Hà muốn ghép ${{n}}$ lục giác đều rời nhau, mỗi lục giác ghép từ các tam giác đều bằng nhau như đã học. Hà cần tất cả bao nhiêu tam giác đều?
+\shortans{{{6*n}}}
+\saithuong{{{3*n}}}{Mỗi lục giác cần mấy tam giác đều?}
+\saithuong{{{n + 6}}}{Mỗi lục giác cần $6$ tam giác. Có ${{n}}$ lục giác thì cộng hay nhân?}
+\goiy{Mỗi lục giác đều cần $6$ tam giác đều.}
+\loigiai{Mỗi lục giác cần $6$ tam giác đều nên ${{n}}$ lục giác cần $6\cdot{{n}}={{6*n}}$ tam giác đều.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Ghép $6$ tam giác đều cạnh ${{a}}$ cm thành một lục giác đều. Tổng độ dài sáu cạnh của lục giác đều là
+\choice{\True ${{6*a}}$ cm}{${{a}}$ cm \sai{Đó là một cạnh. Lục giác có mấy cạnh?}}{${{2*a}}$ cm \sai{Đó là đường chéo chính.}}{${{3*a}}$ cm \sai{Lục giác có sáu cạnh, mỗi cạnh ${{a}}$ cm.}}
+\goiy{Mỗi cạnh lục giác dài bằng cạnh tam giác đều.}
+\loigiai{Mỗi cạnh dài ${{a}}$ cm, sáu cạnh dài $6\cdot{{a}}={{6*a}}$ (cm).}
+\end{ex}
 \end{tram}
