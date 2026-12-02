@@ -1098,7 +1098,7 @@ const ACH=[
   {id:'combo10',n:'Liên hoàn 10',d:'Đúng 10 câu liên tiếp',t:p=>p.stats.maxCombo>=10},
   {id:'combo20',n:'Không thể cản',d:'Đúng 20 câu liên tiếp',t:p=>p.stats.maxCombo>=20},
   {id:'perfect',n:'Hoàn hảo',d:'Qua một màn không sai câu nào',t:p=>p.stats.perfect>=1},
-  {id:'top',n:'Lên đỉnh tháp',d:'Qua mức cuối của một chủ đề',t:p=>p.stats.top>=1},
+  {id:'top',n:'Về đích',d:'Qua trạm cuối của một bài',t:p=>p.stats.top>=1}, // stats.top: số lần qua trạm cuối (đổi tên 02/12/2026, thôi kiểu "tháp")
   {id:'c100',n:'100 câu đúng',d:'Tổng cộng 100 câu đúng',t:p=>p.stats.correct>=100},
   {id:'c500',n:'500 câu đúng',d:'Tổng cộng 500 câu đúng',t:p=>p.stats.correct>=500},
   {id:'fix10',n:'Sửa sai',d:'Gạch được 10 câu khỏi danh sách câu sai',t:p=>p.stats.cleared>=10},
