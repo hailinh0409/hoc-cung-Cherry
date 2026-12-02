@@ -254,9 +254,14 @@ function drawEquation(o={}){
   const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="NewCM Toan,Times New Roman,serif">=</text>`:
     `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="NewCM Toan,Times New Roman,serif">${catEsc(r)}</text>`;
   // dàn từng dòng: tỉ lệ thu nhỏ k, chiều cao thẻ RH
+  // Dòng hai vế: dấu "=" thẳng hàng giữa các dòng nhưng không bắt buộc ở giữa khung (sửa 02/12/2026: "P = 5x²y − xy + 3 − 5x²y + xy"
+  // trước đây chỉ được nửa khung nên chữ nhỏ xíu). Mọi dòng hai vế dùng chung một tỉ lệ K và một vị trí dấu "=" (E, tính từ cx).
+  const hai=rows.filter(r=>r.segs.length===2).map(r=>({g:relW(r.rels[0]),t:r.segs.map(s=>s.reduce((t,z)=>t+tw(z),0))}));
+  const mL=hai.length?Math.max(...hai.map(h=>h.t[0])):0,mR=hai.length?Math.max(...hai.map(h=>h.t[1])):0,mG=hai.length?Math.max(...hai.map(h=>h.g)):0;
+  const K=Math.min(1,372/(mL+2*mG+mR)),E=(mL-mR)/2;
   const lay=rows.map(r=>{
     const segs=r.segs,rels=r.rels,tot=segs.map(s=>s.reduce((t,z)=>t+tw(z),0));
-    const k=segs.length===2?Math.min(1,186/(relW(rels[0])+Math.max(...tot))):Math.min(1,372/(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0)));
+    const k=segs.length===2?K:Math.min(1,372/(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0)));
     const e=segs.flat().map(ext),up=Math.max(...e.map(q=>q[0])),dn=Math.max(...e.map(q=>q[1]));
     return{k,tot,up,dn,RH:Math.max(58,Math.ceil(2*Math.max(up,dn)*k+12))};
   });
@@ -268,7 +273,7 @@ function drawEquation(o={}){
     const letters=[['t','p'],['t','g','p'],['t','g','h','p']][segs.length-2];
     const terms=(L,x,li)=>{L.forEach((t,j)=>{const key=`${i+1}${li}${j+1}`;s+=draw(t,x,yc,CAT_COLORS[o.colors?.[key]],key);x+=tw(t)});return x};
     if(segs.length===2){
-      const g=relW(rels[0]);terms(segs[0],cx-g-tot[0],'t');s+=relText(rels[0],cx,yc);terms(segs[1],cx+g,'p');
+      const g=relW(rels[0]),ex=cx+E;terms(segs[0],ex-g-tot[0],'t');s+=relText(rels[0],ex,yc);terms(segs[1],ex+g,'p');
     }else{
       let x=cx-(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0))/2;
       segs.forEach((L,j)=>{x=terms(L,x,letters[j]);if(j<rels.length){s+=relText(rels[j],x+relW(rels[j]),yc);x+=2*relW(rels[j])}});
