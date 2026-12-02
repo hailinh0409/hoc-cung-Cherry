@@ -145,3 +145,36 @@ if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined' &
   const go = () => { globalThis.__ctCanObs.observe(document.body, { childList: true, subtree: true }); ctCanVe(document.body); };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 }
+
+/* Công thức HTML cho thẻ trò chơi (02/12/2026, trò trong trạm làm giống artifact): chữ có chân kiểu SGK,
+   biến nghiêng, số mũ, dấu cách quanh phép tính, dấu căn vẽ một nét kéo theo chiều cao, gạch trên phủ phần dưới căn. */
+const CTQ_RAD = '<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5L2.6 11L5.2 19.2L9.6 0.8L10.6 0.8" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+export function ctHtmlToan(src) {
+  let h = '', mo = 0;
+  for (const q of ctPieces(src)) {
+    if (q.t === '√' || q.t === '∛') { h += `<span class="ctq-rt">${q.t === '∛' ? '<sup class="ctq-ba">3</sup>' : ''}<span class="ctq-rs">${CTQ_RAD}</span><span class="ctq-rb">`; mo++; continue; }
+    let t = ctEsc(q.t);
+    if (q.it) t = `<i>${t}</i>`;
+    if (q.sup) t = `<sup>${t}</sup>`;
+    if (q.op) t = `<span class="ctq-op">${t}</span>`;
+    h += t;
+    if (q.radEnd && mo) { h += '</span></span>'; mo--; }
+  }
+  return `<span class="ctq">${h}${'</span></span>'.repeat(mo)}</span>`;
+}
+// CSS của một trò: chỉ chèn một lần, khi file trò được tải (không gói vào app.html)
+export function ctTroCss(id, css) {
+  if (typeof document === 'undefined' || document.getElementById('css-' + id)) return;
+  const st = document.createElement('style');
+  st.id = 'css-' + id;
+  st.textContent = '.ctq{display:inline-block;white-space:nowrap;font-family:"NewCM Toan","Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;font-weight:400;line-height:1.15}' +
+    '.ctq i{font-style:italic}.ctq sup{font-size:.68em;vertical-align:.5em;line-height:0;margin-left:.02em}.ctq-op{margin:0 .2em}' +
+    '.ctq-rt{display:inline-flex;flex-direction:row;align-items:stretch;vertical-align:middle;margin-left:.04em}.ctq-rs{display:block;flex:none;width:.55em;min-height:1.1em}' +
+    '.ctq-rs svg{display:block;width:100%;height:100%;overflow:visible}.ctq-rb{display:inline-block;border-top:.08em solid currentColor;padding:.05em .08em 0 .04em}' +
+    '.ctq-ba{font-size:.5em;margin-right:-.5em;vertical-align:.9em}' +
+    '@keyframes tro-rung{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}' +
+    '@keyframes tro-nay{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}' +
+    '.tro-rung{animation:tro-rung .45s}.tro-nay{animation:tro-nay .35s cubic-bezier(.3,1.6,.5,1)}' +
+    '@media (prefers-reduced-motion:reduce){.tro-rung,.tro-nay{animation:none}}' + css;
+  document.head.appendChild(st);
+}

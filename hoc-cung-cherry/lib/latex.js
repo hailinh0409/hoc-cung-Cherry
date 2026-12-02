@@ -1297,6 +1297,7 @@ function noiSaiFields(source, error) {
     const loi = v.slice(cut + 1).trim();
     if (!ten || !loi) { error('Hình noi-sai: bạn thiếu tên hoặc câu nói'); continue; }
     if (plDai(loi) > 24) error('Hình noi-sai: câu của ' + ten + ' dài quá (tối đa 24 kí tự)');
+    if (/\$\s*[.:]/.test(loi)) error('Hình noi-sai: câu của ' + ten + ' có dấu chấm hoặc hai chấm ngay sau công thức (dễ nhầm dấu nhân, phép chia)');
     p.ten.push(ten); p.loi.push(loi); p.sai.push(sai);
   }
   if (!p.de) error('Hình noi-sai cần de= (biểu thức các bạn cùng nói tới)');
@@ -1313,6 +1314,7 @@ function ketSatFields(source, error) {
     const [cau, dap, nhieu] = v.split('|').map(x => (x ?? '').trim());
     if (!cau || !dap || !nhieu) { error('Hình ket-sat: câu ' + (c + 1) + ' viết cau=câu hỏi|đáp số|số nhiễu, số nhiễu'); return; }
     if (plDai(cau) > 34) error('Hình ket-sat: câu ' + (c + 1) + ' dài quá (tối đa 34 kí tự)');
+    if (/\$\s*[.:]/.test(cau)) error('Hình ket-sat: câu ' + (c + 1) + ' có dấu chấm hoặc hai chấm ngay sau công thức (dễ nhầm dấu nhân, phép chia); viết "…, tìm $a$"');
     const ns = tachDanhSach(nhieu).map(boDo);
     if (ns.length < 1 || ns.length > 3) error('Hình ket-sat: câu ' + (c + 1) + ' cần 1–3 số nhiễu');
     if (ns.includes(boDo(dap))) error('Hình ket-sat: câu ' + (c + 1) + ' có số nhiễu trùng đáp số');

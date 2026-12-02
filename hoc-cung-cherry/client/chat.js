@@ -21,7 +21,7 @@ const CHAT_ASK=['sao','quiz','tap','region','slide','mau','calc','act'];
    - đúng → khen; đúng ngay liền ≥ 3 câu → an-mung (câu thứ 3, 5…) / vui (câu thứ 4, 6…);
    - sai lần đầu → dong-vien; sai lần 2 trở lên trong cùng câu → buon-tiec;
    - thẻ gọi tên ý mới (định nghĩa) → y-tuong; thẻ quy tắc, tính chất…, ví dụ, chỉ hình → chi-tay; Lưu ý → ngac-nhien;
-   - màn giới thiệu, màn đầu chỉ có lời → chao (tổng kết trạm: chatKetMat; Ôn nhanh, Tóm tắt: doc-sach; thoát: tam-biet).
+   - màn giới thiệu, màn đầu chỉ có lời → chao (tổng kết trạm: chatKetMat; Ôn nhanh, Tóm tắt: doc-sach; thoát trạm: về bản đồ ngay, không tạm biệt).
    chuoi: số câu đúng ngay liền nhau tới màn này (chatChuoiDung); o.truocSai: câu trước có lần sai (chatTruocSai). */
 const CHAT_CHON = st => st && (st.sel !== undefined || !!st.typed || (Array.isArray(st.tf) && st.tf.some(v => v !== undefined)));
 export function chatMood(sc,st,first,chuoi=0,o={}){st=st||{};
@@ -1260,7 +1260,7 @@ export function renderChatLesson(root, topic, options = {}) {
     refresh({ scrollToEnd: !!state.correct, focus: state.correct ? '[data-none]' : kind0.check ? `.th-tok.live[data-tok="${index}"]|.hs-grid.live|.th-tok.live` : '.th-tok.live' });
     if (kind === 'sai' || kind === 'trung') {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${index}"]`);
-      if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
+      if (node && !reduced) { node.classList.remove('shake'); void (node.getBBox ? node.getBBox() : node.offsetWidth); node.classList.add('shake'); }
     }
     // kéo thả, chạm thẻ: đặt sai nhắc nhẹ, đặt đúng một thẻ kêu khẽ, đủ hết kêu đúng (chấm rồi thì mauCheck đã kêu)
     if (!mauAuto(sc, state)) am(state.correct ? 'dung' : kind === 'sai' || kind === 'trung' ? 'sai' : kind === 'keo' ? '' : 'chon');
@@ -1284,13 +1284,21 @@ export function renderChatLesson(root, topic, options = {}) {
     refresh({ scrollToEnd: true, focus: state.correct || kind === 'sai' ? '[data-none]' : '.th-tok.live|.hs-grid.live' });
     if (kind === 'sai' || kind === 'trung') {
       const node = rows.at(-1)?.querySelector(`.th-tok[data-tok="${state.th?.bad}"]`);
-      if (node && !reduced) { node.classList.remove('shake'); void node.getBBox(); node.classList.add('shake'); }
+      if (node && !reduced) { node.classList.remove('shake'); void (node.getBBox ? node.getBBox() : node.offsetWidth); node.classList.add('shake'); }
     }
   }
   let drag = null;
   stream.addEventListener('pointerdown', event => {
     const g = event.target.closest('.th-tok.live');
     if (!g || busy || !rows.at(-1)?.contains(g)) return;
+    // thẻ HTML của trò trong trạm (02/12/2026): kéo bằng toạ độ màn hình, thả xuống thẻ nào thì đó là chỗ thả
+    if (!g.ownerSVGElement) {
+      if (!g.dataset.keo) return;
+      event.preventDefault();
+      g.setPointerCapture?.(event.pointerId);
+      drag = { html: true, g, sx: event.clientX, sy: event.clientY, moved: false };
+      return;
+    }
     const svg = g.ownerSVGElement, [, x0, y0] = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(g.style.transform) || [];
     if (x0 === undefined) return;
     event.preventDefault();
@@ -1300,12 +1308,30 @@ export function renderChatLesson(root, topic, options = {}) {
   });
   stream.addEventListener('pointermove', event => {
     if (!drag) return;
+    if (drag.html) {
+      const dx = event.clientX - drag.sx, dy = event.clientY - drag.sy;
+      if (Math.hypot(dx, dy) > 8) drag.moved = true;
+      if (drag.moved) { drag.g.classList.add('drag'); drag.g.style.transform = `translate(${dx}px,${dy}px)`; drag.cx = event.clientX; drag.cy = event.clientY; }
+      return;
+    }
     const at = svgPoint(drag.svg, event), dx = at.x - drag.sx, dy = at.y - drag.sy;
     if (Math.hypot(dx, dy) > 8) drag.moved = true;
     if (drag.moved) { drag.g.classList.add('drag'); drag.g.style.transform = `translate(${drag.x0 + dx}px,${drag.y0 + dy}px)`; drag.x = drag.x0 + dx; drag.y = drag.y0 + dy; }
   });
   const drop = () => {
     if (!drag) return;
+    if (drag.html) {
+      const { g, moved, cx, cy } = drag;
+      drag = null;
+      g.classList.remove('drag');
+      g.style.transform = '';
+      lastDrag = Date.now();
+      if (!moved) return pickToken(Number(g.dataset.tok), 0, true);
+      g.style.pointerEvents = 'none';
+      const dich = document.elementFromPoint(cx, cy)?.closest('[data-tok]');
+      g.style.pointerEvents = '';
+      return pickToken(Number(g.dataset.tok), dich && dich !== g && g.parentNode.contains(dich) ? Number(dich.dataset.tok) : -1, false);
+    }
     const { g, svg, moved, x, y, origin } = drag;
     drag = null;
     g.classList.remove('drag');
@@ -1598,9 +1624,10 @@ export function renderChatLesson(root, topic, options = {}) {
      cuối của trạm cũ, chạm là chấm. Đúng ngay ít nhất một câu: quay lại học tiếp. Sai hết: Cherry đưa kĩ năng vào danh sách cần
      học lại (options.canHocLai, lưu trong P) và cho chọn "Học lại cả trạm" (options.onHocLai). */
   function cnOf(ma) { return (options.cannho || []).find(c => c.ma === ma); }
-  // Thoát trạm (nút ×, "Về bản đồ" ở màn tổng kết): Cherry vẫy tay tạm biệt một thoáng rồi mới rời (ảnh tam-biet, 02/12/2026)
+  // Thoát trạm (nút ×, "Về bản đồ" ở màn tổng kết): về bản đồ ngay. Thầy bỏ lời "Hẹn gặp lại" (02/12/2026): em về bản đồ
+  // để học bài khác, không phải thoát hẳn app. Giữ hàm (và ảnh tam-biet) để dùng khi em thoát hẳn nếu sau này cần.
   function tamBiet(then) {
-    if (!buoc || !chatImg('tam-biet') || shell.querySelector('.mb-bye')) return then();
+    if (!options.tamBiet || !buoc || !chatImg('tam-biet') || shell.querySelector('.mb-bye')) return then();
     shell.insertAdjacentHTML('beforeend', `<div class="mb-bye" role="status"><img alt="Cherry" width="150" height="150" src="${chatImg('tam-biet')}"><p>${text('Hẹn gặp lại, \\ten!')}</p></div>`);
     setTimeout(then, reduced ? 250 : 700);
   }

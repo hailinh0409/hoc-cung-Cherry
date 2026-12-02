@@ -1,13 +1,30 @@
-/* Hình mẫu "ai nói sai" (02/12/2026, trò Ai nói sai? trong trạm): vài bạn cùng nói về một biểu thức; em đánh dấu
-   ✓ (đúng) hoặc ✗ (sai) cho từng bạn. Đánh đủ thì chấm: bạn đánh sai rung, Cherry nhắc theo \nhac{tên bạn}.
+/* Hình mẫu "ai nói sai" (02/12/2026, trò Ai nói sai? trong trạm; giao diện như trò ở Góc đố): vài bạn cùng nói về
+   một biểu thức; em đánh dấu ✓ (đúng) hoặc ✗ (sai) cho từng bạn. Đánh đủ thì chấm: bạn đánh sai rung, Cherry nhắc theo \nhac{tên bạn}.
    \hinhmau{noi-sai}{de=2x\cdot x^2y; ban=An: Thu gọn được $2x^3y$; ban=Bình: Hệ số là $2$; ban=!Chi: Bậc là $3$}
    Dấu ! trước tên: bạn ấy nói sai. Đọc tham số: noiSaiFields (lib/latex.js) → {de, ten: [tên], loi: [câu nói], sai: [true/false], the: [tên]}.
    Mỗi bạn hai nút: data-tok = 2·i (✓) hoặc 2·i + 1 (✗). state.th.at[i]: 0 = ✓, 1 = ✗, -1 = chưa đánh; lock: bạn đã chấm đúng. */
-import { ckTh, ckR } from './chonkiem.js';
-import { ctSvg } from './ctsvg.js';
+import { ckTh } from './chonkiem.js';
+import { ctHtmlToan, ctTroCss } from './ctsvg.js';
 
-const NS_W = 340, NS_ROW = 58, NS_TOP = 54;
-const NS_MAU = ['#1d64c4', '#c2410c', '#1f8a57', '#6d3fd6', '#c81f3d'];
+const NS_MAU = ['#3aa8e0', '#ff7a59', '#2fb787', '#8d7bff', '#ff5d8f'];
+const NS_CSS = `
+.ns2{display:grid;gap:8px}
+.ns2-de{background:#06262e;color:#ffd23f;border-radius:20px;padding:8px 14px 10px;text-align:center}
+.ns2-de small{display:block;font:700 12.5px "Be Vietnam Pro",system-ui,sans-serif;color:#a9d3d6}
+.ns2-de .ctq{font-size:30px}
+.ns2-p{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 8px 8px 8px;border-radius:18px;background:#fffaf2;color:#173b43;box-shadow:inset 0 -5px 0 #d9cdb3}
+.ns2-p.dung{background:#e3f6ea;box-shadow:inset 0 0 0 3px #2fd18b,inset 0 -5px 0 #2fd18b}
+.ns2-p.sai{background:#fff0f1;box-shadow:inset 0 0 0 3px #ef4b5f,inset 0 -5px 0 #ef4b5f}
+.ns2-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 22px "Nunito",sans-serif;color:#fff;background:var(--c);box-shadow:inset 0 -4px 0 #0002}
+.ns2-q{flex:1;min-width:0;font:600 15px/1.35 "Be Vietnam Pro",system-ui,sans-serif}
+.ns2-q b{display:block;font:800 13px/1.2 "Baloo 2",system-ui,sans-serif;color:#6b878d}
+.ns2-q .ctq{font-size:17px}
+.ns2-k{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 22px "Nunito",sans-serif;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 2.5px var(--m),inset 0 -4px 0 #0001;color:var(--m)}
+.ns2-k.on{background:var(--m);color:#fff;box-shadow:inset 0 -4px 0 #0003}
+.ns2-k.tro-rung{animation:tro-rung .45s}
+.ns2-mk{flex:none;width:50px;text-align:center;font:900 13px "Baloo 2",sans-serif}
+.ns2-p.dung .ns2-mk{color:#1f8a57}.ns2-p.sai .ns2-mk{color:#d93a4b}`;
+
 const nsTh = (p, state) => { const th = ckTh(state); if (th.at.length !== p.ten.length) th.at = p.ten.map(() => -1); return th; };
 
 export function noiSaiPick(p, state, k) {
@@ -37,22 +54,20 @@ export function noiSaiFinish(p, state) {
 }
 
 export function noiSai(p, state = {}, { live = false } = {}) {
-  const th = state.th || { at: [], lock: [], bad: [] }, H = NS_TOP + p.ten.length * NS_ROW + 2;
-  let svg = `<svg class="th hs hs-ns" viewBox="0 0 ${NS_W} ${ckR(H)}" role="img" aria-label="Ai nói sai? Đánh dấu đúng hoặc sai cho từng bạn">`;
-  svg += `<rect x="70" y="4" width="200" height="40" rx="20" fill="#10343c"/>` + ctSvg(p.de, NS_W / 2, 24, 20, { fill: '#ffd23f' });
+  ctTroCss('noi-sai', NS_CSS);
+  const th = state.th || { at: [], lock: [], bad: [] };
+  let h = `<div class="ns2"><div class="ns2-de"><small>${p.ten.length} bạn cùng nói về</small>${ctHtmlToan(p.de)}</div>`;
   p.ten.forEach((ten, i) => {
-    const y = NS_TOP + i * NS_ROW, col = NS_MAU[i % 5], v = state.correct ? (p.sai[i] ? 1 : 0) : th.at?.[i] ?? -1, done = state.correct || th.lock?.includes(i);
-    svg += `<rect x="2" y="${y}" width="${NS_W - 4}" height="${NS_ROW - 8}" rx="14" fill="${done ? (p.sai[i] ? '#fff0f1' : '#eefaf0') : '#fffaf2'}" stroke="${done ? (p.sai[i] ? '#e5484d' : '#1f8a57') : '#e6dcc6'}" stroke-width="2"/>` +
-      `<circle cx="26" cy="${y + 25}" r="17" fill="${col}"/><text x="26" y="${y + 31}" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">${ten[0]}</text>` +
-      `<text x="50" y="${y + 17}" font-size="11.5" font-weight="700" fill="#6b878d">${ten}</text>` +
-      ctSvg(p.loi[i], 50, y + 31, 15, { anchor: 'start', chu: true, fill: '#173b43' });
-    [['✓', '#1f8a57'], ['✗', '#e5484d']].forEach(([kt, mau], b) => {
-      const x = NS_W - 88 + b * 44, on = v === b, tok = 2 * i + b, act = live && !done;
-      svg += `<g class="th-tok hs-tok${act ? ' live' : ''}${(th.bad || []).includes(tok) ? ' shake' : ''}" data-tok="${tok}" style="transform:translate(${x + 18}px,${y + 25}px)"` +
-        (act ? ` tabindex="0" role="button" aria-pressed="${on}" aria-label="${ten} nói ${b ? 'sai' : 'đúng'}"` : '') + '>' +
-        `<rect class="hs-pad" x="-19" y="-19" width="38" height="38" rx="11" style="fill:${on ? mau : '#fff'};stroke:${mau};stroke-width:2"/>` +
-        `<text y="7" font-size="20" font-weight="900" text-anchor="middle" fill="${on ? '#fff' : mau}">${kt}</text></g>`;
+    const done = state.correct || (th.lock || []).includes(i), v = done ? (p.sai[i] ? 1 : 0) : (th.at?.[i] ?? -1);
+    h += `<div class="ns2-p${done ? (p.sai[i] ? ' sai' : ' dung') : ''}"><span class="ns2-av" style="--c:${NS_MAU[i % 5]}">${ten[0]}</span>` +
+      `<span class="ns2-q"><b>${ten}</b>${p.loi[i].split('$').map((s, j) => (j % 2 ? ctHtmlToan(s) : s)).join('')}</span>`;
+    if (done) h += `<span class="ns2-mk">${p.sai[i] ? '✗ Sai' : '✓ Đúng'}</span>`;
+    else [['✓', '#1f8a57', 'đúng'], ['✗', '#ef4b5f', 'sai']].forEach(([kt, m, doc], b) => {
+      const tok = 2 * i + b, act = live;
+      h += `<span class="ns2-k th-tok${act ? ' live' : ''}${v === b ? ' on' : ''}${(th.bad || []).includes(tok) ? ' tro-rung' : ''}" style="--m:${m}" data-tok="${tok}"` +
+        (act ? ` tabindex="0" role="button" aria-pressed="${v === b}" aria-label="${ten} nói ${doc}"` : '') + `>${kt}</span>`;
     });
+    h += '</div>';
   });
-  return `<div class="th-wrap">${svg}</svg></div>`;
+  return `<div class="th-wrap tro-html">${h}</div></div>`;
 }

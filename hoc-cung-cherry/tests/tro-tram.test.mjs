@@ -13,7 +13,7 @@ const bank = body => parseBank(`\\chude{Thử}\n\\begin{tram}{Kỹ năng thử}\
 const fig = (name, src, extra = '') => `\\hinhrieng{\\hinhmau{${name}}{${src}}}\n\\lamhinh{Làm đi!}{Chuẩn!}{Nhìn lại nhé!}${extra}`;
 const params = (name, src) => { const P = bank(fig(name, src)); assert.deepEqual(P.errors, [], src); return P.trams[0].chat.parts[0].screens[0].fig.mau.params; };
 const msgs = (name, src) => bank(fig(name, src)).errors.map(e => e.msg).join(' | ');
-const sane = html => { assert.doesNotMatch(html, /NaN|undefined|Infinity|null/); assert.match(html, /viewBox="0 0 340 [\d.]+"/); };
+const sane = html => { assert.doesNotMatch(html, /NaN|undefined|Infinity|null/); assert.match(html, /tro-html/); }; // trò vẽ bằng HTML (giống artifact)
 
 const LT = 'cap=2x\\cdot 3xy|6x^2y; cap=-2x\\cdot 3xy|-6x^2y; cap=x\\cdot 4x|4x^2';
 test('lat-the: xếp chỗ, hai thẻ cùng cặp không cạnh nhau, báo lỗi', () => {
@@ -44,7 +44,7 @@ test('lat-the: lật lệch thì nhắc, chạm tiếp úp lại; đúng cặp t
   assert.equal(st.correct, true);
   sane(latThe(p, st, { live: true }));
   const f = {}; latTheFinish(p, f); assert.equal(f.correct, true); sane(latThe(p, f));
-  assert.doesNotMatch(latThe(p, {}, { live: true }), /6x/); // lúc đầu mọi thẻ úp
+  assert.doesNotMatch(latThe(p, {}, { live: true }), / up[" ]/); // lúc đầu mọi thẻ úp
 });
 
 const NS = 'de=2x\\cdot x^2y; ban=An: Thu gọn được $2x^3y$; ban=Bình: Hệ số là $2$; ban=!Chi: Bậc là $3$; ban=Dũng: Phần biến là $x^3y$';
@@ -73,7 +73,7 @@ test('noi-sai: đánh đủ mới chấm; bạn đánh sai bị bỏ dấu và n
   const f = {}; noiSaiFinish(p, f); sane(noiSai(p, f));
 });
 
-const KS = 'cau=Thu gọn $2x\\cdot 3xy$ được $ax^2y$. $a$ = ?|6|5, 8; cau=Bậc của $ax^2y$?|3|2, 6; cau=$ax^2y + 4x^2y = cx^2y$. $c$ = ?|10|24, 2';
+const KS = 'cau=Thu gọn $2x\\cdot 3xy$ được $ax^2y$, tìm $a$|6|5, 8; cau=Bậc của $ax^2y$?|3|2, 6; cau=Biết $ax^2y + 4x^2y = cx^2y$, tìm $c$|10|24, 2';
 test('ket-sat: đọc câu, ô chọn xếp tăng dần, báo lỗi', () => {
   const p = params('ket-sat', KS);
   assert.deepEqual(p.dap, ['6', '3', '10']);
@@ -82,6 +82,7 @@ test('ket-sat: đọc câu, ô chọn xếp tăng dần, báo lỗi', () => {
   assert.match(msgs('ket-sat', 'cau=a?|1|2'), /2–4 câu/);
   assert.match(msgs('ket-sat', 'cau=a?|1|1; cau=b?|2|3'), /trùng đáp số/);
   assert.match(msgs('ket-sat', 'cau=a?|1; cau=b?|2|3'), /câu hỏi\|đáp số\|số nhiễu/);
+  assert.match(msgs('ket-sat', 'cau=Tính $2x$. $a$?|1|2; cau=b?|2|3'), /dễ nhầm dấu nhân/);
 });
 test('ket-sat: báo câu đầu tiên sai, chọn lại từ đó; đúng hết thì mở', () => {
   const p = params('ket-sat', KS), st = {};

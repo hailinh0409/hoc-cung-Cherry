@@ -72,7 +72,7 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
   | Sai lần 2 trở lên trong cùng câu (câu lấy sao: lần hai vẫn sai) | `buon-tiec` |
   | Ôn nhanh, trang Tóm tắt lý thuyết | `doc-sach` |
   | Tổng kết trạm | 3 sao `an-mung`, 1–2 sao `khen`, 0 sao `dong-vien` |
-  | Thoát trạm (nút ×, "Về bản đồ") | `tam-biet` (Cherry vẫy tay "Hẹn gặp lại" 0,7 giây) |
+  | Thoát trạm (nút ×, "Về bản đồ") | về bản đồ ngay, không có lời "Hẹn gặp lại" (thầy bỏ 02/12/2026: em về bản đồ học bài khác, không phải thoát hẳn) |
 
 ### Trò chơi trong trạm (thầy chốt 02/12/2026)
 - **Ba chỗ đặt, không gắn vào câu lấy sao.**

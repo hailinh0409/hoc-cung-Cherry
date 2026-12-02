@@ -12,8 +12,8 @@ const fig = (src, extra = '') => `\\hinhrieng{\\hinhmau{the-gop}{${src}}}\n\\lam
 const screen = P => P.trams[0].chat.parts[0].screens[0];
 const params = src => { const P = bank(fig(src)); assert.deepEqual(P.errors, [], src); return screen(P).fig.mau.params; };
 const msgs = src => bank(fig(src)).errors.map(e => e.msg).join(' | ');
-const TOK = /data-tok="(\d+)" style="transform:translate\(([-\d.]+)px,([-\d.]+)px\)"/g;
-const toks = html => Object.fromEntries([...html.matchAll(TOK)].map(m => [+m[1], [+m[2], +m[3]]]));
+const TOK = /data-tok="(\d+)"/g; // thẻ HTML (giống artifact): mỗi nhóm một thẻ, thẻ đã nhập nhóm ẩn nhưng giữ chỗ
+const toks = html => [...html.matchAll(TOK)].map(m => +m[1]);
 
 test('đơn thức: hệ số nguyên có dấu, phần biến chuẩn hoá', () => {
   assert.deepEqual(tgDonThuc('3x^2y'), { c: 3, v: 'x^2y' });
@@ -71,20 +71,20 @@ test('thẻ dương gặp thẻ âm cùng loại: thành 0, không gộp tiếp'
   assert.equal(theGopPick(p, st, 0, 2, false), '');
   assert.equal(st.th.at[2], 2);
   assert.equal(theGopReady(p, st), true); // còn một thẻ khác 0 của loại xy
-  assert.match(theGop(p, st, { live: true }), /tg-zero/);
+  assert.match(theGop(p, st, { live: true }), / zero/);
 });
 
 test('vẽ: thẻ đứng yên chỗ cũ khi gộp, chỗ thả là thẻ gốc, làm hộ ra đúng kết quả', () => {
   const p = params('the=3x^2y, 5x^2y, 2xy^2, -xy^2, 4xy^2'), st = {};
   const h0 = theGop(p, st, { live: true }), t0 = toks(h0);
-  assert.equal(Object.keys(t0).length, 5);
+  assert.deepEqual(t0, [0, 1, 2, 3, 4]);
   assert.doesNotMatch(h0, /NaN|undefined|Infinity/);
   theGopPick(p, st, 1, 0, false);
-  const h1 = theGop(p, st, { live: true }), t1 = toks(h1);
-  assert.equal(Object.keys(t1).length, 4);
-  for (const i of [0, 2, 3, 4]) assert.deepEqual(t1[i], t0[i], 'thẻ ' + i + ' không xô lệch');
-  const slots = JSON.parse(/data-slots='([^']*)'/.exec(h1)[1]);
-  assert.ok(slots[1][2] === 0 && slots[0][2] > 0, 'thẻ đã nhập nhóm không còn là chỗ thả');
+  const h1 = theGop(p, st, { live: true });
+  assert.deepEqual(toks(h1), [0, 2, 3, 4]);
+  assert.equal((h1.match(/tg2-t an/g) || []).length, 1, 'thẻ đã nhập nhóm ẩn nhưng giữ chỗ, các thẻ khác không xô lệch');
+  assert.match(h1, /data-tok="0"[^>]*data-keo="1"/);
+  assert.match(h1, /<em>2<\/em>/);
   const f = {};
   theGopFinish(p, f);
   assert.equal(f.correct, true);

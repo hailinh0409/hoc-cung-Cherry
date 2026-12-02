@@ -1,15 +1,26 @@
-/* Hình mẫu "thẻ gộp" (02/12/2026, trò Thẻ gộp đưa vào trạm): các thẻ đơn thức của một tổng; kéo thẻ chồng lên thẻ khác
-   (hoặc chạm thẻ này rồi chạm thẻ kia) để gộp. Cùng phần biến: gộp, hệ số cộng lại (tổng 0 thì thành thẻ "0" mờ);
-   khác phần biến: thẻ rung, Cherry nhắc theo \nhac{khac}{…}. Gộp hết các thẻ gộp được thì xong (màn theo bước tự chấm).
+/* Hình mẫu "thẻ gộp" (02/12/2026, trò Thẻ gộp trong trạm; giao diện như trò Thẻ đại số ở Góc đố): các thẻ đơn thức màu
+   trên sân tối; kéo thẻ chồng lên thẻ khác (hoặc chạm thẻ này rồi chạm thẻ kia) để gộp. Cùng phần biến: gộp, hệ số cộng lại,
+   thẻ nảy lên và có số đếm thẻ đã gộp (tổng 0 thành thẻ "0" mờ); khác phần biến: thẻ rung, Cherry nhắc theo \nhac{khac}.
+   Gộp hết các thẻ gộp được thì xong (màn theo bước tự chấm).
    \hinhmau{the-gop}{the=3x^2y, 5x^2y, 2xy^2, -xy^2, 4xy^2}
    Đọc tham số: theGopFields (lib/latex.js) → {the: [thẻ], c: [hệ số], v: [phần biến chuẩn], k: [số thứ tự loại], loai: [phần biến]}.
-   state.th.at[i]: thẻ gốc của nhóm chứa thẻ i (gốc đứng yên chỗ cũ, thẻ kéo tới nhập vào gốc); th.pick: thẻ đang cầm. */
-import { ckTh, ckCls, ckR } from './chonkiem.js';
-import { ctSvg, ctRong, ctNoi } from './ctsvg.js';
+   state.th.at[i]: thẻ gốc của nhóm chứa thẻ i (gốc đứng yên chỗ cũ, thẻ kéo tới nhập vào gốc); th.pick: thẻ đang cầm; th.moi: nhóm vừa gộp. */
+import { ckTh } from './chonkiem.js';
+import { ctHtmlToan, ctNoi, ctTroCss } from './ctsvg.js';
 
-const TG_W = 340, TG_H = 44, TG_GAP = 8, TG_ROW = 54;
-const TG_FILL = ['#fff3e2', '#eef6ff', '#eefaf0', '#f4efff', '#fff0f1', '#e9f8f7'];
-const TG_INK = ['#c2410c', '#1d64c4', '#1f8a57', '#6d3fd6', '#c81f3d', '#0f7a6e'];
+const TG_MAU = [['#3aa8e0', '#2584b8'], ['#2fb787', '#1f8a63'], ['#ff9f1c', '#d67b00'], ['#8d7bff', '#6a57e0'], ['#ff5d8f', '#d93e70'], ['#2c91a5', '#1a697b']];
+const TG_CSS = `
+.tg2{display:grid;gap:8px}
+.tg2-bd{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:14px 10px;border-radius:22px;background:#06262e;user-select:none;-webkit-user-select:none;touch-action:none}
+.tg2-t{position:relative;min-width:84px;height:60px;padding:0 12px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:inset 0 -6px 0 var(--d),0 4px 0 -1px #0004;font-size:23px;cursor:grab;touch-action:none}
+.tg2-t.sel{box-shadow:0 0 0 4px #ffd23f,inset 0 -6px 0 var(--d)}
+.tg2-t.drag{z-index:5;cursor:grabbing;opacity:.92;box-shadow:0 0 0 4px #ffd23f,0 10px 18px #0006}
+.tg2-t.zero{background:#ffffff14;color:#ffffff88;box-shadow:inset 0 0 0 2px #ffffff33;cursor:default}
+.tg2-t.an{visibility:hidden}
+.tg2-t em{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:#ffd23f;color:#3a2a00;font:900 13px/24px "Nunito",sans-serif;font-style:normal}
+.tg2-kq{background:#fffaf2;color:#173b43;border-radius:18px;padding:8px 12px;text-align:center;box-shadow:inset 0 -5px 0 #d9cdb3}
+.tg2-kq small{display:block;font:700 12.5px "Be Vietnam Pro",system-ui,sans-serif;color:#6b878d}
+.tg2-kq .ctq{font-size:24px}`;
 
 // Viết một đơn thức từ hệ số và phần biến: 1·x²y → x^2y, −1·x²y → -x^2y, phần biến rỗng → số
 export const tgViet = (c, v) => (v ? (c === 1 ? '' : c === -1 ? '-' : String(c)) + v : String(c));
@@ -35,11 +46,12 @@ function tgGop(p, state, a, b) {
   if (p.k[ra] !== p.k[rb]) { th.bad = [ra]; return 'sai:khac'; }
   th.at = th.at.map(r => (r === ra ? rb : r));
   th.placed.push([ra, rb]); // có gộp được thì chat.js bỏ lời nhắc cũ
+  th.moi = [rb];
   return '';
 }
 export function theGopPick(p, state, i, where, tap) {
   const th = tgTh(p, state);
-  th.bad = [];
+  th.bad = []; th.moi = [];
   if (state.correct || i < 0 || th.at[i] !== i) return '';
   const g = tgNhom(p, th).find(n => n.r === i);
   if (!g || g.c === 0) return ''; // thẻ 0 không gộp tiếp
@@ -74,31 +86,20 @@ export function theGopBieuThuc(p, state) {
 }
 
 export function theGop(p, state = {}, { live = false } = {}) {
+  ctTroCss('the-gop', TG_CSS);
   const th = state.th ? state.th : { at: p.the.map((_, i) => i), pick: -1, lock: [], bad: [] };
   if (th.at.length !== p.the.length) th.at = p.the.map((_, i) => i);
-  const pick = th.pick >= 0 ? th.pick : -1, ns = tgNhom(p, th);
-  // chỗ cố định của từng thẻ (theo thẻ ban đầu): thẻ đi nhập nhóm thì để trống chỗ, các thẻ khác không xô lệch
-  const F = 19, w = p.the.map(t => Math.max(56, ctRong(t, F) + 26));
-  const rows = [[]];
-  let used = 0;
-  p.the.forEach((_, i) => { if (rows.at(-1).length && used + TG_GAP + w[i] > TG_W - 8) { rows.push([]); used = 0; } used += (rows.at(-1).length ? TG_GAP : 0) + w[i]; rows.at(-1).push(i); });
-  const home = {};
-  rows.forEach((row, l) => { const tot = row.reduce((s, i) => s + w[i], 0) + TG_GAP * (row.length - 1); let x = (TG_W - tot) / 2; for (const i of row) { home[i] = [x + w[i] / 2, 8 + TG_H / 2 + l * TG_ROW]; x += w[i] + TG_GAP; } });
-  const top = 8 + rows.length * TG_ROW, H = top + 46;
-  // chỗ thả: mỗi thẻ gốc còn gộp được là một ô (chỉ số = số thứ tự thẻ); thẻ khác ô rỗng ngoài khung
-  const slots = p.the.map((_, i) => { const g = ns.find(n => n.r === i); if (!g || g.c === 0) return [-99, -99, 0, 0]; const [x, y] = home[i]; return [ckR(x - w[i] / 2 - 4), ckR(y - TG_H / 2 - 4), ckR(w[i] + 8), TG_H + 8]; });
-  let svg = `<svg class="th hs hs-tg" viewBox="0 0 ${TG_W} ${ckR(H)}" role="img" aria-label="Gộp các thẻ đơn thức" data-slots='${JSON.stringify(slots)}'>`;
-  for (const g of ns) {
-    const [x, y] = home[g.r], t = g.c === 0 ? '0' : tgViet(g.c, p.v[g.r]), ink = TG_INK[g.k % 6], cw = Math.max(56, ctRong(t, F) + 26);
-    const zero = g.c === 0, act = live && !zero && !state.correct;
-    svg += `<g class="${ckCls(th, g.r, { live: act, sel: pick === g.r })}${zero ? ' tg-zero' : ''}" data-tok="${g.r}" style="transform:translate(${ckR(x)}px,${ckR(y)}px)"` +
-      (act ? ` tabindex="0" role="button" aria-pressed="${pick === g.r}" aria-label="Thẻ ${ctNoi(t)}${g.ids.length > 1 ? ', đã gộp ' + g.ids.length + ' thẻ' : ''}"` : '') + '>' +
-      `<rect class="hs-pad" x="${ckR(-cw / 2)}" y="${-TG_H / 2}" width="${ckR(cw)}" height="${TG_H}" rx="12" style="fill:${zero ? '#f1f1ee' : TG_FILL[g.k % 6]};stroke:${pick === g.r ? '#f0a400' : zero ? '#d6d6cf' : ink};stroke-width:${pick === g.r ? 3.5 : 2.2}"/>` +
-      (g.ids.length > 1 && !zero ? `<circle cx="${ckR(cw / 2 - 4)}" cy="${-TG_H / 2 + 4}" r="9" fill="${ink}"/><text x="${ckR(cw / 2 - 4)}" y="${-TG_H / 2 + 8}" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${g.ids.length}</text>` : '') +
-      ctSvg(t, 0, 0, F, { fill: zero ? '#a3a39b' : ink }) + '</g>';
-  }
-  // dòng kết quả: tổng các thẻ đang còn
-  svg += `<path d="M24 ${ckR(top - 2)}H${TG_W - 24}" stroke="#d9cfb8" stroke-width="1.5" stroke-dasharray="5 5"/>` +
-    ctSvg('= ' + theGopBieuThuc(p, { th }), TG_W / 2, top + 22, 20, { fill: '#173b43' });
-  return `<div class="th-wrap">${svg}</svg></div>`;
+  const pick = th.pick >= 0 ? th.pick : -1, ns = tgNhom(p, th), moi = th.moi || [];
+  // mỗi thẻ ban đầu giữ một chỗ (thẻ đã nhập nhóm thì ẩn nhưng vẫn chiếm chỗ): các thẻ khác không xô lệch
+  let h = `<div class="tg2"><div class="tg2-bd" role="group" aria-label="Gộp các thẻ đơn thức">`;
+  p.the.forEach((t0, i) => {
+    const g = ns.find(n => n.r === i);
+    if (!g) { h += `<span class="tg2-t an" aria-hidden="true">${ctHtmlToan(t0)}</span>`; return; }
+    const t = g.c === 0 ? '0' : tgViet(g.c, p.v[i]), zero = g.c === 0, act = live && !zero && !state.correct, [c, d] = TG_MAU[g.k % 6];
+    h += `<span class="tg2-t th-tok${act ? ' live' : ''}${zero ? ' zero' : ''}${pick === i ? ' sel' : ''}${(th.bad || []).includes(i) ? ' tro-rung' : ''}${moi.includes(i) ? ' tro-nay' : ''}" style="--c:${c};--d:${d}" data-tok="${i}"${act ? ' data-keo="1"' : ''}` +
+      (act ? ` tabindex="0" role="button" aria-pressed="${pick === i}" aria-label="Thẻ ${ctNoi(t)}${g.ids.length > 1 ? ', đã gộp ' + g.ids.length + ' thẻ' : ''}"` : '') + '>' +
+      ctHtmlToan(t) + (g.ids.length > 1 && !zero ? `<em>${g.ids.length}</em>` : '') + '</span>';
+  });
+  h += `</div><div class="tg2-kq"><small>Tổng các thẻ đang có</small>${ctHtmlToan(theGopBieuThuc(p, { th }))}</div>`;
+  return `<div class="th-wrap tro-html">${h}</div></div>`;
 }
