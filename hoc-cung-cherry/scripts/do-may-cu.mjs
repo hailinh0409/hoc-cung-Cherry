@@ -85,6 +85,8 @@ try {
   await send('Emulation.setCPUThrottlingRate', { rate: CPU }, s);
   await send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8 }, s);
   await send('Network.clearBrowserCache', {}, s);
+  // lần đầu thật sự: xoá cả bộ nhớ đệm của service worker (lúc đăng nhập trang đã chạy và lưu vỏ app), giữ cookie đăng nhập
+  await evalIn(s, `(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); })()`);
   const kq = [];
   for (let i = 1; i <= LAN; i++) kq.push(await moLan(s, i === 1 ? 'mở lần đầu' : 'mở lại'));
   console.log(JSON.stringify({ url: URL0, cpuCham: CPU, mayCu: MAYCU, dangNhap: dn, kq }, null, 1));
