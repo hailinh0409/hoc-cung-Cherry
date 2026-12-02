@@ -1,6 +1,6 @@
 // Đo tốc độ app trên máy yếu giả lập (02/12/2026, thầy: iPhone 8, Android cũ phải mượt).
 // Mở app bằng Edge chạy ẩn qua giao thức gỡ lỗi (CDP), giới hạn CPU và mạng, đăng nhập tài khoản thử (bản máy, dữ liệu giả),
-// rồi ghi: lúc app chạy xong, lúc bộ vẽ công thức sẵn sàng, thời gian vẽ 40 công thức (bằng một màn chat dày), bộ nhớ JS,
+// rồi ghi: lúc app chạy xong, lúc tải xong kho bài (/api/sync, sau đó chờ 5 s cho app xử lý), lúc bộ vẽ công thức sẵn sàng, thời gian vẽ 40 công thức (bằng một màn chat dày), bộ nhớ JS,
 // tổng thời gian các tác vụ dài (> 50 ms, gây giật).
 //   node scripts/do-may-cu.mjs [url=http://localhost:3005] [--cpu 6] [--may-cu] [--lan 2]
 // --may-cu: giả máy không chạy được cú pháp mới (như Safari 12, Chrome cũ) để app tự chuyển sang bộ vẽ dự phòng.
@@ -48,13 +48,21 @@ const PROBE = `(() => {
 async function moLan(s, lan) {
   await send('Page.navigate', { url: URL0 + '/' }, s);
   const t0 = Date.now();
-  let app = null, mj = null;
-  while (Date.now() - t0 < 90000 && (app === null || mj === null)) {
+  let app = null, mj = null, bai = null;
+  const e0 = events.length;
+  const xongKho = () => events.slice(e0).some(e => e.method === 'Network.loadingFinished' && syncIds().has(e.params.requestId));
+  const syncIds = () => new Set(events.slice(e0).filter(e => e.method === 'Network.responseReceived' && /\/api\/sync/.test(e.params.response.url)).map(e => e.params.requestId));
+  while (Date.now() - t0 < 90000 && (app === null || mj === null || bai === null)) {
     await sleep(100);
     const st = await evalIn(s, `({ up: !!window.__cherryUp, mj: !!window.__mjReady })`).catch(() => ({}));
     if (st.up && app === null) app = Date.now() - t0;
     if (st.mj && mj === null) mj = Date.now() - t0;
+    if (bai === null && xongKho()) bai = Date.now() - t0;
   }
+  await sleep(5000); // chờ app xử lý xong kho bài vừa tải (phần này gây giật nhiều nhất khi kho lớn)
+  // dung lượng tải kho bài (/api/sync) qua mạng
+  const syncId = syncIds();
+  const syncKB = Math.round(events.slice(e0).filter(e => e.method === 'Network.loadingFinished' && syncId.has(e.params.requestId)).reduce((a, e) => a + e.params.encodedDataLength, 0) / 1024);
   await sleep(1500);
   // Vẽ 40 công thức như một màn chat dày (mỗi màn thật thường 5–15 công thức)
   const veCT = await evalIn(s, `(async () => {
@@ -67,7 +75,7 @@ async function moLan(s, lan) {
   })()`).catch(() => null);
   const m = Object.fromEntries((await send('Performance.getMetrics', {}, s)).metrics.map(x => [x.name, x.value]));
   const dai = await evalIn(s, `({ dai: Math.round(__do.dai), so: __do.soDai, v4: !!(window.MathJax && MathJax.version && MathJax.version[0] === '4') })`);
-  return { lan, appMs: app, congThucSanSangMs: mj, ve40CongThucMs: veCT, tacVuDaiMs: dai.dai, soTacVuDai: dai.so,
+  return { lan, appMs: app, taiKhoBaiXongMs: bai, taiKhoBaiKB: syncKB, congThucSanSangMs: mj, ve40CongThucMs: veCT, tacVuDaiMs: dai.dai, soTacVuDai: dai.so,
     boNhoJsMB: +(m.JSHeapUsedSize / 1048576).toFixed(1), chayMaMs: Math.round(m.ScriptDuration * 1000), mathjax: dai.v4 ? 4 : 3 };
 }
 
