@@ -28,7 +28,7 @@ test('bấm bừa khó qua trạm: 4 câu chọn 1 trong 4 thì qua khoảng 26%
 test('trạm: 4 câu lấy sao, có câu điền số nếu trạm có; chưa đủ sao thì làm lượt mới, không còn qua với 0 sao', () => {
   const tram = R('client/tram.js'), app = R('client/app.js');
   assert.match(tram, /const TRAM_SAO_N=4;/);
-  assert.match(tram, /if\(!pick\.some\(k=>tr\.qs\[k\]\.type==='exfb'\)\)/);
+  assert.match(tram, /if\(!pick\.some\(fbTot\)\)/);
   assert.match(tram, /label:!qua\?'Làm lượt mới'/);
   assert.doesNotMatch(tram, /P\.tq\[key\(t,i\)\]=vnDay\(\)/, 'không ghi "qua với 0 sao" nữa');
   assert.match(tram, /lan=P\.fails\[k\]=\(P\.fails\[k\]\|\|0\)\+1/);
@@ -56,4 +56,16 @@ test('trạm thầy mở hộ (P.mo): chỉ giáo viên ghi; học sinh gửi l�
   const gv = R('client/gv.js');
   assert.match(gv, /data-motram=/);
   assert.match(gv, /for\(const \[k,n\] of Object\.entries\(v\.fails\|\|\{\}\)\)if\(n>=3\)add\(v,k,\{lan:n\}\)/);
+});
+
+test('k8-b1 (bài mẫu): mỗi trạm 8 câu lấy sao, ít nhất 2 câu điền số có tham số; câu điền số ưu tiên câu đổi số hoặc chưa gặp', async () => {
+  const { parseBank } = await import('../lib/latex.js');
+  const P = parseBank(R('ngan-hang/tram/lop8/k8-b1.tex'));
+  assert.deepEqual(P.errors, []);
+  const ts = q => !!(q.params && Object.keys(q.params).length);
+  for (const [i, t] of P.trams.entries()) {
+    assert.equal(t.qs.length, 8, 'trạm ' + (i + 1));
+    assert.ok(t.qs.filter(q => q.type === 'exfb' && ts(q)).length >= 2, 'trạm ' + (i + 1));
+  }
+  assert.match(R('client/tram.js'), /fbTot=k=>tr\.qs\[k\]\.type==='exfb'&&\(coTS\(k\)\|\|!seen\.includes\(k\)\)/);
 });

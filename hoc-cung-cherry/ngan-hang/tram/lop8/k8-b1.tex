@@ -24,6 +24,9 @@
 % Két sắt đổi bộ số (-2x·4xy, a=-8; c=2); gợi ý "đã thu gọn" thêm "số 1 thì không viết"; lythuyet tách thẻ bậc, đồng dạng.
 % Sửa 02/12/2026 sau học thử vai học sinh yếu (thầy duyệt): trạm 2 thêm bậc (2x)^2 trước (-3xy^2)^2; lythuyet dùng đúng câu thẻ
 % "Đơn thức thu gọn" của trạm 2 và thêm thẻ hệ số, phần biến; trạm 4 câu "Cặp nào đồng dạng?" đáp án đúng là cặp có biến.
+% Soát cuối 02/12/2026 (thầy duyệt): mỗi trạm 8 câu lấy sao (lượt 4 câu, chưa qua làm lượt mới: lượt 2 gần như toàn câu mới),
+% mỗi trạm ít nhất 2 câu điền số có tham số; Lật thẻ trạm 2 thêm hệ số 1/2 (chuẩn bị câu 1/2 x^2y.(-4xy)).
+% Tính giá trị của đơn thức: để sang bài Đa thức (thầy chốt).
 % =====================================================================
 \chude{Đơn thức}
 
@@ -125,6 +128,35 @@ Cho $A=-x^2y^3$, $B=\sqrt{2}\,xy$, $C=x^2+1$. Biểu thức nào là đơn thứ
 \goiy{$\sqrt{2}$ cũng là một số. Biểu thức nào có phép cộng?}
 \loigiai{$A$ và $B$ là tích của một số với các biến. $C$ có phép cộng nên không phải đơn thức.}
 \end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4, 5, 7)
+Biểu thức $\dfrac{x^2y}{{{a}}}$ là đơn thức $kx^2y$. Tìm số $k$.
+\shortans{{{ps(1, a)}}}
+\saithuong{{{a}}}{Chia cho ${{a}}$ là nhân với số nào?}
+\goiy{Chia cho một số khác $0$ là nhân với nghịch đảo của số đó.}
+\loigiai{$\dfrac{x^2y}{{{a}}}=\dfrac{1}{{{a}}}x^2y$, nên $k=\dfrac{1}{{{a}}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = chon(2, 3, 4, 5)
+%@ dieukien: a != b
+Mảnh vườn hình chữ nhật dài ${{a}}x$ m, rộng $y$ m, chia thành ${{b}}$ phần bằng nhau. Diện tích mỗi phần là đơn thức $kxy$. Tìm số $k$.
+\shortans{{{ps(a, b)}}}
+\saithuong{{{a*b}}}{Chia cho ${{b}}$ hay nhân với ${{b}}$?}
+\goiy{Diện tích cả vườn là ${{a}}x\cdot y$. Chia cho ${{b}}$ là nhân với $\dfrac{1}{{{b}}}$.}
+\loigiai{Diện tích cả vườn ${{a}}xy$; mỗi phần $\dfrac{{{a}}xy}{{{b}}}=\dfrac{{{a}}}{{{b}}}xy$, nên $k=\dfrac{{{a}}}{{{b}}}$ (rút gọn nếu được).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(2, 5)
+Biểu thức nào \textbf{không} phải đơn thức?
+\choice{\True ${{a}}x-y$}{$-{{a}}x^{{{m}}}$ \sai{Dấu trừ ở đây là dấu của số $-{{a}}$.}}{$\dfrac{x}{{{a}}}$ \sai{Chia cho số ${{a}}$ là nhân với $\dfrac{1}{{{a}}}$.}}{${{a}}$ \sai{Một số đứng riêng cũng là đơn thức.}}
+\goiy{Tìm biểu thức có phép cộng, trừ giữa các hạng tử hoặc có biến ở mẫu.}
+\loigiai{${{a}}x-y$ có phép trừ giữa ${{a}}x$ và $y$ nên không phải đơn thức. Ba biểu thức còn lại là đơn thức.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
@@ -159,14 +191,14 @@ Cho $A=-x^2y^3$, $B=\sqrt{2}\,xy$, $C=x^2+1$. Biểu thức nào là đơn thứ
 \quytac{Thu gọn đơn thức}{Để thu gọn một đơn thức, ta nhân các số với nhau và nhân các lũy thừa của cùng một biến với nhau.}
 \cherry{Có số âm thì sao? Lật thẻ tìm cặp nhé!}
 % Trò Lật thẻ (02/12/2026, thay câu thử "-2x·3xy viết gọn thành?"): 3 cặp phép tính ↔ kết quả, có bẫy dấu (6x^2y và -6x^2y).
-\hinhrieng{\hinhmau{lat-the}{cap=2x\cdot 3xy|6x^2y; cap=-2x\cdot 3xy|-6x^2y; cap=x\cdot 4x|4x^2}}
+\hinhrieng{\hinhmau{lat-the}{cap=2x\cdot 3xy|6x^2y; cap=-2x\cdot 3xy|-6x^2y; cap=\dfrac{1}{2}x\cdot 4x|2x^2}}
 \lamhinh{Lật hai thẻ bằng nhau!}{Chuẩn! Nhân số với số, giữ đúng dấu.}{Nhân các số với nhau, nhân các lũy thừa cùng biến.}
 \nhac{2x\cdot 3xy}{$2\cdot 3=6$ là số dương. Tìm thẻ không có dấu trừ!}
 \nhac{-2x\cdot 3xy}{$(-2)\cdot 3$ là số âm. Tìm thẻ có dấu trừ!}
-\nhac{x\cdot 4x}{$x\cdot x=x^2$. Tìm thẻ có $x^2$!}
+\nhac{\dfrac{1}{2}x\cdot 4x}{$\dfrac{1}{2}\cdot 4=2$; $x\cdot x=x^2$. Tìm thẻ có $2x^2$!}
 \nhac{6x^2y}{Phép nhân nào ra $6x^2y$? Để ý dấu!}
 \nhac{-6x^2y}{Số âm nhân số dương được số âm. Tìm thẻ có $-2$!}
-\nhac{4x^2}{Phép nhân nào chỉ có biến $x$?}
+\nhac{2x^2}{Phép nhân nào chỉ có biến $x$? Nhân $\dfrac{1}{2}$ với $4$.}
 \cherry{Giờ số mũ lớn hơn. $x^2\cdot x$ bằng gì?}
 % Bung lũy thừa đứng trước ví dụ (soát 02/12/2026): em tự thấy cộng số mũ rồi mới xem ví dụ dùng ý đó.
 \hinhrieng{\hinhmau{luy-thua}{co=x; mu=2,1; thao=nhan}}
@@ -235,6 +267,36 @@ Thu gọn đơn thức $\dfrac{1}{2}x^2y\cdot(-4xy)$.
 \choice{\True $-2x^3y^2$}{$2x^3y^2$ \sai{Dấu của $-4$ đâu rồi?}}{$-2x^2y$ \sai{Nhân biến với biến: số mũ thế nào?}}{$-\dfrac{7}{2}x^3y^2$ \sai{Hai số $\dfrac{1}{2}$ và $-4$ nhân hay cộng?}}
 \goiy{Nhân $\dfrac{1}{2}$ với $-4$ trước, rồi gộp $x$ với $x$, $y$ với $y$.}
 \loigiai{$\left(\dfrac{1}{2}\cdot(-4)\right)(x^2\cdot x)(y\cdot y)=-2x^3y^2$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+Thu gọn $(-{{a}}xy)\cdot(-{{b}}x^2)$ được $kx^3y$. Tìm số $k$.
+\shortans{{{a*b}}}
+\saithuong{{{-a*b}}}{Số âm nhân số âm được số gì?}
+\saithuong{{{-a-b}}}{Hai số $-{{a}}$ và $-{{b}}$ nhân hay cộng?}
+\goiy{Chỉ cần nhân hai số $-{{a}}$ và $-{{b}}$. Chú ý dấu.}
+\loigiai{$(-{{a}})\cdot(-{{b}})={{a*b}}$; $x\cdot x^2=x^3$; còn $y$. Vậy $k={{a*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 7)
+Thu gọn $(-{{a}}x^2)^2$ được $kx^4$. Tìm số $k$.
+\shortans{{{a*a}}}
+\saithuong{{{-a*a}}}{Bình phương của một số âm mang dấu gì?}
+\saithuong{{{2*a}}}{$(-{{a}})^2$ là $(-{{a}})\cdot(-{{a}})$, không phải $(-{{a}})\cdot 2$.}
+\goiy{Bình phương là nhân với chính nó: $(-{{a}}x^2)\cdot(-{{a}}x^2)$.}
+\loigiai{$(-{{a}})\cdot(-{{a}})={{a*a}}$; $x^2\cdot x^2=x^4$. Vậy $k={{a*a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 3, 4)
+%@ b = ngaunhien(2, 5)
+Thu gọn đơn thức $\dfrac{1}{{{a}}}x\cdot {{a*b}}xy$.
+\choice{\True ${{b}}x^2y$}{${{b}}xy$ \sai{$x\cdot x$ bằng mấy?}}{${{a*b}}x^2y$ \sai{Còn số $\dfrac{1}{{{a}}}$ chưa nhân.}}{$-{{b}}x^2y$ \sai{Hai số đều dương, tích mang dấu gì?}}
+\goiy{Nhân $\dfrac{1}{{{a}}}$ với ${{a*b}}$ trước, rồi gộp $x$ với $x$.}
+\loigiai{$\left(\dfrac{1}{{{a}}}\cdot {{a*b}}\right)(x\cdot x)\,y={{b}}x^2y$.}
 \end{ex}
 \end{tram}
 
@@ -337,6 +399,36 @@ Cho đơn thức $M=-{{a}}x^{{{m}}}y^2$. Mỗi khẳng định sau đúng hay sa
 \goiy{Đơn thức không có biến thì bậc là gì? Nhớ trường hợp riêng của số $0$.}
 \loigiai{Số thực khác $0$ là đơn thức bậc $0$, nên $-7$ có bậc $0$. Số $0$ không có bậc.}
 \end{ex}
+
+\begin{ex}
+%@ n = ngaunhien(3, 6)
+Đơn thức nào có bậc ${{n}}$?
+\choice{\True $x^{{{n-1}}}y$}{${{n}}x$ \sai{Hệ số không tính vào bậc.}}{$x^{{{n}}}y$ \sai{Còn số mũ của $y$ nữa.}}{$x^{{{n-2}}}y$ \sai{Cộng các số mũ xem.}}
+\goiy{Cộng số mũ của tất cả các biến. Biến không ghi số mũ thì số mũ là $1$.}
+\loigiai{$x^{{{n-1}}}y$ có bậc ${{n-1}}+1={{n}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(2, 4)
+%@ p = ngaunhien(2, 3)
+Đơn thức $-{{a}}x^{{{m}}}y^{{{n}}}z^{{{p}}}$ có bậc bằng bao nhiêu?
+\shortans{{{m+n+p}}}
+\saithuong{{{a+m+n+p}}}{Hệ số có tính vào bậc không?}
+\saithuong{{{m*n*p}}}{Bậc là tổng hay tích các số mũ?}
+\goiy{Bậc là tổng số mũ của các biến.}
+\loigiai{Bậc là ${{m}}+{{n}}+{{p}}={{m+n+p}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(2, 5)
+Cho đơn thức $N=-x^{{{m}}}y^{{{n}}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hệ số của $N$ là $-1$}{$N$ không có hệ số}{\True Bậc của $N$ là ${{m+n}}$}{Phần biến của $N$ là $-x^{{{m}}}y^{{{n}}}$}
+\goiy{$-x^{{{m}}}y^{{{n}}}=(-1)\cdot x^{{{m}}}y^{{{n}}}$. Phần biến chỉ gồm các biến.}
+\loigiai{$N$ có hệ số $-1$, phần biến $x^{{{m}}}y^{{{n}}}$, bậc ${{m}}+{{n}}={{m+n}}$.}
+\end{extf}
 \end{tram}
 
 % ---------------------------------------------------------------------
@@ -449,4 +541,37 @@ Hai mảnh đất hình chữ nhật cùng chiều rộng $y$. Chiều dài lầ
 \goiy{Diện tích mỗi mảnh là dài nhân rộng, rồi cộng hai đơn thức đồng dạng.}
 \loigiai{Diện tích hai mảnh là ${{a}}x\cdot y={{a}}xy$ và ${{b}}x\cdot y={{b}}xy$. Tổng diện tích là ${{a}}xy+{{b}}xy={{a+b}}xy$, nên $k={{a+b}}$.}
 \end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Biểu thức nào thu gọn được thành một đơn thức?
+\choice{\True ${{a}}x^2y-{{b}}x^2y$}{${{a}}x^2y+{{b}}xy^2$ \sai{So số mũ của $x$ và của $y$ ở hai hạng tử.}}{${{a}}x^2+{{b}}x$ \sai{$x^2$ và $x$ có cùng phần biến không?}}{${{a}}xy+{{b}}x$ \sai{Hạng tử thứ hai có biến $y$ không?}}
+\goiy{Chỉ cộng, trừ được các đơn thức đồng dạng (cùng phần biến).}
+\loigiai{${{a}}x^2y$ và ${{b}}x^2y$ đồng dạng: ${{a}}x^2y-{{b}}x^2y={{a-b}}x^2y$. Các biểu thức còn lại có hai hạng tử khác phần biến.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ m = ngaunhien(2, 4)
+%@ dieukien: a - b + c != 0
+Tìm số $k$ biết ${{a}}x^{{{m}}}-{{b}}x^{{{m}}}+{{c}}x^{{{m}}}=kx^{{{m}}}$.
+\shortans{{{a-b+c}}}
+\saithuong{{{a+b+c}}}{Dấu trừ trước ${{b}}x^{{{m}}}$ đâu rồi?}
+\goiy{Ba đơn thức đồng dạng: cộng, trừ các hệ số, giữ nguyên $x^{{{m}}}$.}
+\loigiai{$({{a}}-{{b}}+{{c}})x^{{{m}}}={{a-b+c}}x^{{{m}}}$, nên $k={{a-b+c}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: abs(a - b) > 1
+Cho $A={{a}}x^2y$, $B=-{{b}}x^2y$, $C={{a}}xy^2$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A$ và $B$ đồng dạng}{$A$ và $C$ đồng dạng}{\True $A+B={{a-b}}x^2y$}{$A+C={{2*a}}x^2y$}
+\goiy{Đồng dạng là cùng phần biến. Chỉ cộng được các đơn thức đồng dạng.}
+\loigiai{$A$, $B$ cùng phần biến $x^2y$ nên $A+B=({{a}}-{{b}})x^2y={{a-b}}x^2y$. $A$ và $C$ khác phần biến ($x^2y$ và $xy^2$) nên $A+C$ không gộp được.}
+\end{extf}
 \end{tram}

@@ -107,8 +107,12 @@ function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];tr
     const tfLast=k=>tr.qs[k].type==='extf'?1:0;
     pick=[...fresh,...old].slice(0,N).sort((a,b)=>tfLast(a)-tfLast(b)||a-b);
   }
-  // ít nhất một câu điền đáp số (không đoán được): thay câu cuối nếu lượt chưa có
-  if(!pick.some(k=>tr.qs[k].type==='exfb')){const fb=pref(all.filter(k=>tr.qs[k].type==='exfb'&&!pick.includes(k)));if(fb.length&&pick.length)pick[pick.length-1]=fb[0]}
+  // ít nhất một câu điền đáp số (không đoán được): thay câu cuối nếu lượt chưa có. Câu "tốt" là câu có tham số (mỗi lượt đổi số)
+  // hoặc câu chưa gặp; câu không tham số đã gặp thì em có thể nhớ đáp án (soát cuối k8-b1, 02/12/2026), chỉ dùng khi không còn câu khác.
+  const coTS=k=>!!(tr.qs[k].params&&Object.keys(tr.qs[k].params).length),fbTot=k=>tr.qs[k].type==='exfb'&&(coTS(k)||!seen.includes(k));
+  if(!pick.some(fbTot)){const ngoai=k=>tr.qs[k].type==='exfb'&&!pick.includes(k);
+    const fb=[...pref(all.filter(k=>ngoai(k)&&coTS(k))),...pref(all.filter(k=>ngoai(k)&&!coTS(k)))].filter(k=>fbTot(k)||!pick.some(j=>tr.qs[j].type==='exfb'));
+    if(fb.length&&pick.length){const j=pick.findIndex(k=>tr.qs[k].type==='exfb');pick[j>=0?j:pick.length-1]=fb[0]}}
   const seen2=[...new Set([...seen,...pick])];
   try{localStorage.setItem(saoSeenKey(t,i),JSON.stringify(seen2))}catch(e){}
   return {pick,canFresh:tr.qs.some(q=>q.params&&Object.keys(q.params).length)||all.some(k=>!seen2.includes(k))}}

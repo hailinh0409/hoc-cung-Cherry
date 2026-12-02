@@ -103,6 +103,10 @@ Thầy chốt ngày 01/12/2026: k8-b1 là **bài mẫu**, các bài sau soạn v
     - mỗi câu thử chỉ thêm **một** khó mới: trước $(-3xy^2)^2$ (dấu + lũy thừa của lũy thừa) phải có $(2x)^2$ (chỉ "nhân với chính nó");
     - thẻ trong bảng lý thuyết dùng **đúng câu** thẻ trong trạm (một khái niệm, một cách phát biểu);
     - câu thử đầu tiên sau định nghĩa có đáp án là **trường hợp thường**, không phải trường hợp đặc biệt vừa nêu ở lưu ý.
+  - Soát cuối 02/12/2026 (thầy duyệt), theo luật chống bấm bừa (lượt 4 câu, dưới 2/4 chưa qua, làm lượt mới):
+    - **mỗi trạm 8 câu lấy sao**, trong đó **ít nhất 2 câu điền số có tham số**; nên để nhiều câu có tham số. Ít câu thì lượt sau lặp câu cũ, em nhớ đáp án (câu chọn theo khái niệm như "A và B" thì thêm tham số cũng không chữa được, phải thêm câu);
+    - câu lấy sao có yếu tố mới (hệ số phân số…) thì chat phải cho làm trước, có thể gài ngay vào trò chơi (Lật thẻ trạm 2 có cặp $\frac12x\cdot 4x$);
+    - tính giá trị của đơn thức để sang bài Đa thức (thầy chốt).
   - Trạm 1 không gắn trò (đã có hai thùng quà + kéo thả).
 
 ## 4. Trình bày trên điện thoại
