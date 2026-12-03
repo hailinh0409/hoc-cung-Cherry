@@ -193,8 +193,8 @@
 /* công thức nhỏ trong dòng (∈ A…) hay rộng hơn khung 1–2 px: không hiện thanh cuộn xám; công thức dài vẫn vuốt ngang được */
 .cherry-chat mjx-container:not([display="true"]){padding:0 2px;scrollbar-width:none}
 .cherry-chat mjx-container::-webkit-scrollbar{display:none}
-/* công thức trong dòng dài hơn cả hộp (máy chủ dựng sẵn, không tự xuống dòng được): thu nhỏ cho vừa hộp, không tràn (03/12/2026) */
-.cherry-chat mjx-container:not([display="true"]){display:inline-block;max-width:100%;box-sizing:border-box}
+/* công thức trong dòng dài hơn cả hộp (máy chủ dựng sẵn, không tự xuống dòng được): thu nhỏ cho vừa hộp, không tràn (03/12/2026).
+   Giữ khung inline như MathJax (inline-block làm lệch dòng chữ – thầy chỉ ra ở k8-b1): % của svg tính theo khối chứa là hộp. */
 .cherry-chat mjx-container:not([display="true"]) > svg{max-width:100%;height:auto}
 /* nút trong chat: thắng quy tắc chung ".cherry-chat button {font:inherit}" */
 .cherry-chat .chat-choice{font-size:18px;font-weight:800}
