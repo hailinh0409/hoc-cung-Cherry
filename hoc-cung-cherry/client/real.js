@@ -1,11 +1,14 @@
 window.__cherryUp=1;
+/*@@KHO-BAI@@*/
 /* ===================== BẢN APP THẬT: dữ liệu qua máy chủ ===================== */
-let SERVERP=null,SESS=null,FIGS={};
+let SERVERP=null,SESS=null,FIGS={},CANNHO={}; // CANNHO: khối trạm cũ cho "Cần nhớ" (lib/topics.js cannhoRefs)
 // keepalive: gửi được cả khi trang đang đóng (trình duyệt giới hạn khoảng 64 KB, gói lớn hơn thì gửi thường)
 const api=async(path,body,method,keepalive)=>{const data=body?JSON.stringify(body):undefined;const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:body?{'content-type':'application/json'}:{},body:data,credentials:'same-origin',keepalive:!!keepalive&&!!data&&data.length<60000});
   let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error((j&&j.error)||('Lỗi kết nối ('+r.status+')')),{status:r.status,data:j});return j};
 const wrapDoc=x=>({id:x.id,exists:true,data:()=>x});
 let topicVersion = '', lastCatalog = 0, lastSync = 0, lastPlayers = 0, syncSequence = 0;
+// Kho bài lưu trên máy (client/kho-bai.js), chỉ cho học sinh: KHO_ID tài khoản, KHO_RAW bài (có chữ), KHO_AT lúc tải đầy đủ gần nhất
+let KHO_ID = '', KHO_RAW = null, KHO_AT = 0, khoDay = false;
 // Danh sách người chơi (bảng xếp hạng, bạn bè, theo dõi) là phần nặng nhất: học sinh 30 phút tải lại một lần,
 // giáo viên 10 phút (trang Theo dõi). Thao tác của giáo viên (giao bài, sửa bài…) vẫn tải lại ngay (after()).
 const PLAYERS_EVERY = () => (TEACHER ? 10 : 30) * 60000;
@@ -16,29 +19,55 @@ async function loadAll(force = false) {
   const sequence = ++syncSequence;
   // Phiên bản bài đã gồm cả hình đã dịch, nên chỉ tải lại kho bài khi bài hoặc hình thật sự đổi.
   // Dự phòng: 3 giờ tải lại hẳn một lần, phòng khi bài bị sửa thẳng trên Supabase mà không đổi updated_at.
-  const version = !force && Date.now() - lastCatalog < 3 * 3600000 ? topicVersion : '';
+  // Học sinh có kho bài đã lưu trên máy (client/kho-bai.js): lúc mở app cũng chỉ hỏi phiên bản, không tải lại cả kho.
+  const version = (!force || KHO_RAW) && Date.now() - lastCatalog < 3 * 3600000 ? topicVersion : '';
   const withPlayers = force || Date.now() - lastPlayers >= PLAYERS_EVERY();
-  const q = [version ? 'topics=' + encodeURIComponent(version) : '', withPlayers ? '' : 'players=0'].filter(Boolean).join('&');
+  const co = KHO_RAW && !khoDay ? dauKho(KHO_RAW) : '';
+  const q = [version ? 'topics=' + encodeURIComponent(version) : '', co ? 'co=' + co : '', withPlayers ? '' : 'players=0'].filter(Boolean).join('&');
   const j = await api('/api/sync' + (q ? '?' + q : ''));
   if (sequence !== syncSequence) return;
   specialAccess = j.specialAccess === true;
   if (Array.isArray(j.topics)) {
-    TOPICS = j.topics.map(t => fromDoc(wrapDoc(t)));
+    const ds = co ? ghepKho(j.topics, KHO_RAW) : j.topics;
+    if (!ds) { khoDay = true; try { return await loadAll(force); } finally { khoDay = false; } } // kho trên máy thiếu bài: tải đầy đủ
+    TOPICS = ds.map(t => fromDoc(wrapDoc(t)));
     FIGS = j.figs || {};
+    CANNHO = j.cannho || {};
     topicVersion = j.topicVersion || '';
     lastCatalog = Date.now();
+    if (KHO_ID) {
+      KHO_RAW = ds;
+      const v = { acc: KHO_ID, v: topicVersion, at: co && KHO_AT ? KHO_AT : Date.now(), topics: ds, figs: FIGS, cannho: CANNHO };
+      KHO_AT = v.at;
+      setTimeout(() => khoGhi(v), 1500); // ghi sau, không chen vào lúc app đang vẽ
+    }
   }
   ASG=j.assignments||[];if(typeof hwReward==='function')setTimeout(hwReward,0); MOC=j.moc||{}; BAI_CHAT_KHOI=chatGrades(j.chatGrades);
-  if (Array.isArray(j.players)) { PLAYERS=j.players; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
+  if (Array.isArray(j.players)) { PLAYERS=j.players; TIER_DEM=j.tierDem||null; KHOI_TUAN=j.khoiTuan||null; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
+  if (j.seen) { setSeen(j.seen); if (!TEACHER) lastSeenPing = Date.now(); } // đồng bộ cũng là một lần báo "còn đây"
   lastSync = Date.now();
 }
+/* Hồ sơ đầy đủ một bạn (trang cá nhân, thành tích): đồng bộ chỉ có thẻ gọn (lib/xep-hang.js). Tải khi mở, giữ 5 phút. */
+const HS_AT={};
+function taiHoSo(id,lai){if(!id||(ACC&&id===ACC.id))return;const p=PLAYERS.find(x=>x.id===id),t=HS_AT[id]||0;
+  if(p&&p._full&&Date.now()-t<300000)return;if(Date.now()-t<5000)return;HS_AT[id]=Date.now();
+  api('/api/player?id='+encodeURIComponent(id)).then(j=>{gopPL([...(j.ban||[]),j.player]);lai&&lai()}).catch(()=>{})}
+/* Tìm bạn: máy chủ tìm theo tên/nickname. Trả true khi đang chờ kết quả lần tìm này. */
+let TIM={k:'',xong:false};
+function timBanMay(q,k,lai){const key=plain(q)+'|'+k;if(TIM.k===key)return !TIM.xong;TIM={k:key,xong:false};
+  api('/api/players?q='+encodeURIComponent(q)+'&k='+encodeURIComponent(k||'')).then(j=>{if(TIM.k!==key)return;gopPL(j.players);TIM.xong=true;lai&&lai()}).catch(()=>{if(TIM.k===key){TIM.xong=true;lai&&lai()}});return true}
+/* Giáo viên, trang Theo dõi khối: tiến độ đầy đủ của học sinh một khối (đồng bộ chỉ gửi thẻ gọn). Giữ 10 phút. */
+const GV_DU={};
+function gvDu(kh,lai){const g=GV_DU[kh];if(g&&g.at&&Date.now()-g.at<600000){gopPL(g.ds);return true}
+  if(!g||!g.dang){GV_DU[kh]={dang:1};api('/api/admin/players?khoi='+encodeURIComponent(kh)).then(j=>{GV_DU[kh]={at:Date.now(),ds:j.players||[]}},e=>{console.error(e);GV_DU[kh]={at:Date.now(),ds:[]}})
+    .then(()=>{try{lai&&lai()}catch(e){console.error(e)}})}return false}
 function softRefresh(){const on=$$('.scr.on')[0]?.id;if($('#ovl').classList.contains('on')||on==='play')return;
   if(BANKON&&!QE&&on==='track'){if(document.activeElement&&document.activeElement.id==='bkQ')return;return bank(true)}
   if(QE&&on==='track'){const t=TOPICS.find(x=>x.id===QE);if(t)qedit(t);return}
   if(on==='track'&&$('#trTitle').textContent.startsWith('Tài khoản'))return accounts();if(on==='track'&&$('#trTitle').textContent.startsWith('Câu báo lỗi'))return reportsPage();if(on==='track'&&$('#trTitle').textContent.startsWith('Câu học sinh hỏi'))return reportsPage(true);if(on==='track'&&$('#trTitle').textContent.startsWith('Theo dõi'))return track();refresh()}
 const after=p=>p.then(r=>{lastPlayers=0;loadAll().then(softRefresh).catch(()=>{});return r});
 DB={doc:path=>{const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1);return {
-    update:v=>c==='settings'?after(api('/api/admin/settings',{action:id==='chat'?CHAT_SETTING_KEY:'moc',...v})):c==='reports'?after(api('/api/admin/report',v)):c==='topics'?after(api('/api/admin/topic',{id,...v})):c==='accounts'?after(v.restore?api('/api/admin/accounts',{action:'restore',id}):v.mon?api('/api/admin/accounts',{action:'mon',id,mon:v.mon}):('ph' in v)&&v.isDefault?api('/api/admin/accounts',{action:'reset',id}):Promise.resolve()):Promise.resolve(),
+    update:v=>c==='settings'?after(api('/api/admin/settings',{action:id==='chat'?CHAT_SETTING_KEY:'moc',...v})):c==='reports'?after(api('/api/admin/report',v)):c==='topics'?after(api('/api/admin/topic',{id,...v})):c==='accounts'?after(v.motram?api('/api/admin/accounts',{action:'motram',id,k:v.motram}):v.restore?api('/api/admin/accounts',{action:'restore',id}):v.mon?api('/api/admin/accounts',{action:'mon',id,mon:v.mon}):('ph' in v)&&v.isDefault?api('/api/admin/accounts',{action:'reset',id}):Promise.resolve()):Promise.resolve(),
     set:(v,o)=>c==='players'?api('/api/me/save',{doc:v},undefined,o&&o.keepalive):Promise.resolve(),
     delete:()=>c==='assignments'?after(api('/api/admin/assign?id='+encodeURIComponent(id),null,'DELETE')):c==='players'?after(api('/api/admin/samples',{id})):c==='accounts'?after(api('/api/admin/accounts',{action:'remove',id})):Promise.resolve()}},
   collection:c=>({doc:()=>({set:v=>c==='reports'?api('/api/report',v):c==='topics'?api('/api/admin/topic',{action:'create',...v}).then(async r=>{await loadAll();return r}):c==='assignments'?after(api('/api/admin/assign',v)):c==='accounts'?after(api('/api/admin/accounts',{action:'create',name:v.name,khoi:v.khoi,mon:v.mon})):Promise.resolve()})})};
@@ -107,8 +136,9 @@ function login(view='in',msg='',pre={}){show('login');const w=$('#lwrap');
       onLogin(r)
     }catch(err){sfx.no();login(view,esc(err.message),{...P0,choose:$('#lK')?[...$('#lK').options].map(o=>o.value):undefined})}}}
 async function onLogin(r){TEACHER=r.acc.role==='teacher';SERVERP=r.data||null;
-  topicVersion=''; lastCatalog=0;
-  try{await loadAll(true)}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok';
+  topicVersion=''; lastCatalog=0; KHO_ID=TEACHER?'':String(r.acc.id||''); KHO_RAW=null; KHO_AT=0;
+  if(KHO_ID){const c=await khoDoc(KHO_ID);if(c){KHO_RAW=c.topics;KHO_AT=c.at;FIGS=c.figs||{};CANNHO=c.cannho||{};TOPICS=c.topics.map(t=>fromDoc(wrapDoc(t)));topicVersion=c.v||'';lastCatalog=c.at}}
+  try{await Promise.all([loadAll(true),TEACHER?loadGV():null])}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok'; // thầy: tải thêm công cụ giáo viên (public/gv.js)
   if(TEACHER)enter({id:'gv',name:r.acc.name||'Giáo viên',khoi:'8',teacher:true});else enter(r.acc,r.isDefault)}
 function start(){started=true;if(SESS){const s=SESS;SESS=null;onLogin(s)}else login()}
 (async()=>{try{const me=await api('/api/me');if(me&&me.acc)SESS=me}catch(e){}DBSTATE='ok';if(!started)start();else if(!ACC&&SESS){const s=SESS;SESS=null;onLogin(s)}})();
@@ -123,6 +153,29 @@ async function refreshVisible() {
 }
 setInterval(refreshVisible, 60000);
 document.addEventListener('visibilitychange', refreshVisible);
+
+/* ---------- ai đang online (lib/online.js, app/api/me/seen) ----------
+   Học sinh đang mở app, tab đang hiện: khoảng 2 phút báo "còn đây" một lần (lần đồng bộ /api/sync cũng tính),
+   nhận lại lần cuối hoạt động của bạn bè hai chiều. Tab ẩn thì không báo. */
+let lastSeenPing = 0, seenBusy = false, seenT = null;
+// Vẽ lại danh sách bạn bè khi nhãn đổi (có bạn vừa online, hay "Đang online" thành "5 phút trước")
+const seenSig = m => JSON.stringify(Object.keys(m).sort().map(k => [k, (onlNhan(m[k]) || {}).txt]));
+function setSeen(m) {
+  const old = seenSig(SEEN); SEEN = m || {};
+  if (old === seenSig(SEEN) || $$('.scr.on')[0]?.id !== 'friends' || frTab === 'search' || $('#ovl').classList.contains('on')) return;
+  const y = $('#frBody').scrollTop; friends(); $('#frBody').scrollTop = y;
+}
+async function pingSeen(force) {
+  if (!ACC || TEACHER || seenBusy || document.visibilityState !== 'visible') return;
+  if (!force && Date.now() - lastSeenPing < ONL_PING - 10000) return;
+  seenBusy = true; const account = ACC;
+  try { const r = await api('/api/me/seen', {}); lastSeenPing = Date.now(); if (ACC === account) setSeen(r.seen); }
+  catch (e) {} finally { seenBusy = false; }
+}
+// Vừa theo dõi / bỏ theo dõi: gửi ngay phần theo dõi đã đổi (không đợi gom 20 giây), lưu xong thì hỏi lại danh sách online
+function seenSoon() { clearTimeout(seenT); seenT = setTimeout(() => { flushMine(); wq.finally(() => pingSeen(true)); }, 1500); }
+setInterval(() => pingSeen(), 30000);
+document.addEventListener('visibilitychange', () => pingSeen());
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 /* đổi mật khẩu trong app: máy chủ kiểm tra mật khẩu cũ */

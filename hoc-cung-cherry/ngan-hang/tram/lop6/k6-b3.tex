@@ -1,0 +1,528 @@
+% =====================================================================
+% Toán 6 · Bài 3 (KNTT): Thứ tự trong tập hợp các số tự nhiên. Soạn lại theo bài mẫu k8-b1 (02/12/2026).
+% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Kế thừa bài chuẩn cũ docs/ban-do-tram/k6-b3-tram.tex (hình tia-so thầy duyệt).
+% Chỉ dùng kiến thức tiểu học và Bài 1 (tập hợp, ℕ), Bài 2 (hàng, lớp).
+% Mở bài: khu vui chơi miễn vé cho bé "từ 6 tuổi trở xuống" (lời đời thường, chưa có dấu ≤); khép vòng ở trạm 4: x ≤ 6.
+% Nguyên mẫu: trạm 1 D (điểm a trên tia số) + B (thứ tự, bắc cầu); trạm 2 B (so sánh); trạm 3 D (liền trước, liền sau); trạm 4 D (kí hiệu ≤, ≥).
+% Trò: trạm 1 Ai nói sai (noi-sai) về tia số; trạm 2 kéo thả phân loại (lớn hơn / nhỏ hơn 10 000, xếp thứ tự);
+% trạm 3 Lật thẻ (lat-the) liền trước, liền sau; trạm 4 Ai nói sai về x ≤ 3, Két sắt cuối bài nối cả 4 trạm (mỗi trạm 1 câu).
+% Mỗi trạm 8 câu lấy sao, có \goiy, ≥ 2 câu điền số có tham số.
+% Mã bài: k6-b3 · phan: dai-so
+% =====================================================================
+\chude{Thứ tự trong tập hợp các số tự nhiên}
+
+\begin{lythuyet}
+\dinhnghia{Điểm $a$}{Mỗi số tự nhiên được biểu diễn bởi một điểm trên tia số. Điểm biểu diễn số $a$ gọi là điểm $a$.}
+\tinhchat{Thứ tự trên tia số}{Với hai số tự nhiên $a$, $b$ khác nhau, ta luôn có $a<b$ hoặc $b<a$. Trên tia số nằm ngang, nếu $a<b$ thì điểm $a$ nằm bên trái điểm $b$.}
+\tinhchat{Tính chất bắc cầu}{Với các số tự nhiên $a$, $b$, $c$, nếu $a<b$ và $b<c$ thì $a<c$.}
+\quytac{Hai số khác số chữ số}{Trong hai số tự nhiên có số chữ số khác nhau, số nào có nhiều chữ số hơn thì lớn hơn.}
+\quytac{Hai số cùng số chữ số}{Nếu hai số tự nhiên có cùng số chữ số thì ta so sánh từng cặp chữ số cùng hàng, từ trái sang phải. Ở cặp chữ số khác nhau đầu tiên, số nào có chữ số lớn hơn thì lớn hơn.}
+\quytac{Số liền trước, liền sau}{Mỗi số tự nhiên $a$ có đúng một số liền sau là $a+1$. Mỗi số tự nhiên $a$ khác $0$ có đúng một số liền trước là $a-1$.}
+\luuy{Số $0$ là số tự nhiên nhỏ nhất. Số $0$ không có số liền trước.}
+\luuy{Hai số tự nhiên liên tiếp hơn kém nhau $1$ đơn vị.}
+\dinhnghia{Kí hiệu $\le$, $\ge$}{$a\le b$ (đọc là $a$ nhỏ hơn hoặc bằng $b$) nghĩa là $a<b$ hoặc $a=b$. \\ $a\ge b$ (đọc là $a$ lớn hơn hoặc bằng $b$) nghĩa là $a>b$ hoặc $a=b$.}
+\end{lythuyet}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Biểu diễn số trên tia số}
+\muctieu{Đặt đúng số tự nhiên lên tia số, đọc thứ tự trên tia số.}
+\yccd{Nhận biết được (quan hệ) thứ tự trong tập hợp các số tự nhiên; so sánh được hai số tự nhiên cho trước.}
+\anh{tinh-huong/k6-b3.webp}{Cổng khu vui chơi, bố mẹ và các bé xếp hàng ở quầy vé}
+\cherry{Chào \ten! Khu vui chơi miễn vé cho bé từ $6$ tuổi trở xuống.}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=10; thao=dat; the=3,6,8}}
+\lamhinh{Ba bé $3$, $6$, $8$ tuổi. Kéo tuổi lên tia số!}{Chuẩn!}{Đếm vạch từ $0$ nhé!}
+\nhac{8}{Đếm từ $0$ sang phải tám vạch nhé!}
+\cherry{Mỗi số tự nhiên ứng với một điểm trên tia số.}
+\dinhnghia{Điểm $a$}{Mỗi số tự nhiên được biểu diễn bởi một điểm trên tia số. Điểm biểu diễn số $a$ gọi là điểm $a$.}
+\cherry{Nhìn tia số nhé!}
+\begin{thu}{Điểm $3$ nằm bên nào điểm $6$?}
+\dung{Bên trái}{$3<6$. Số nhỏ hơn nằm bên trái.}
+\sai{Bên phải}{Đếm từ $0$, điểm nào gần $0$ hơn?}
+\sai{Trùng với điểm $6$}{Hai số khác nhau ứng với hai điểm khác nhau.}
+\end{thu}
+\cherry{Số nhỏ hơn thì nằm bên trái số lớn hơn.}
+\tinhchat{Thứ tự trên tia số}{Với hai số tự nhiên $a$, $b$ khác nhau, ta luôn có $a<b$ hoặc $b<a$. Trên tia số nằm ngang, nếu $a<b$ thì điểm $a$ nằm bên trái điểm $b$.}
+\cherry{Thử với điểm $4$ nhé, \ten!}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=8; thao=chon; dung=0,1,2,3}}
+\lamhinh{Chạm mọi điểm nằm bên trái điểm $4$!}{Chuẩn! $0$; $1$; $2$; $3$ đều nhỏ hơn $4$.}{Số nào nhỏ hơn $4$? Kể cả số $0$ nhé!}
+\nhac{4}{Đó chính là điểm $4$!}
+\nhac{5}{$5>4$ nên điểm $5$ ở bên phải!}
+\nhac{6}{$6>4$ nên điểm $6$ ở bên phải!}
+\cherry{Ba bé ở điểm $3$, $6$, $8$. Ta có $3<6$ và $6<8$.}
+\begin{thu}{Vậy so sánh $3$ với $8$ thế nào?}
+\dung{$3<8$}{Điểm $3$ bên trái điểm $6$, điểm $6$ bên trái điểm $8$. Nên điểm $3$ bên trái điểm $8$.}
+\sai{$3>8$}{Điểm $3$ nằm bên nào điểm $8$?}
+\sai{Chưa so được}{Đi từ điểm $3$ qua điểm $6$ rồi tới điểm $8$, luôn sang phải.}
+\end{thu}
+\cherry{Điều này đúng với mọi số tự nhiên.}
+\tinhchat{Tính chất bắc cầu}{Với các số tự nhiên $a$, $b$, $c$, nếu $a<b$ và $b<c$ thì $a<c$.}
+\cherry{Bốn bạn nói về ba điểm $5$, $7$, $9$. Ai nói sai?}
+% Trò Ai nói sai? thay câu thử đọc hiểu: em xét cả vị trí trên tia số lẫn bắc cầu.
+\hinhrieng{\hinhmau{noi-sai}{de=5<7,\ 7<9; ban=An: Điểm $5$ bên trái điểm $7$; ban=!Bình: Điểm $9$ bên trái điểm $7$; ban=Chi: $5<9$; ban=!Dũng: Điểm $5$ bên phải điểm $9$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $5<7$ và $7<9$ nên $5<9$.}{Số nhỏ hơn thì nằm bên trái.}
+\nhac{An}{$5<7$, số nhỏ hơn nằm bên trái.}
+\nhac{Bình}{$9>7$ nên điểm $9$ ở bên phải điểm $7$.}
+\nhac{Chi}{$5<7$ và $7<9$. Bắc cầu thì sao?}
+\nhac{Dũng}{$5<9$ nên điểm $5$ ở bên nào điểm $9$?}
+
+\begin{ex}
+\vuasuc
+%@ n = ngaunhien(4, 9)
+%@ k = ngaunhien(1, 3)
+Trên tia số, điểm nào nằm bên trái điểm ${{n}}$?
+\choice{\True ${{n-k}}$}{${{n+1}}$ \sai{So ${{n+1}}$ với ${{n}}$, số lớn hơn nằm bên nào?}}{${{n+2}}$ \sai{So ${{n+2}}$ với ${{n}}$, số lớn hơn nằm bên nào?}}{${{n+4}}$ \sai{So ${{n+4}}$ với ${{n}}$, số lớn hơn nằm bên nào?}}
+\goiy{Số nhỏ hơn thì nằm bên trái.}
+\loigiai{Số nhỏ hơn nằm bên trái. Trong các số đã cho chỉ có ${{n-k}}<{{n}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(1, 5)
+%@ b = a + ngaunhien(2, 4)
+Trên tia số, điểm ${{b}}$ nằm
+\choice{bên trái điểm ${{a}}$ \sai{${{b}}$ lớn hơn hay nhỏ hơn ${{a}}$?}}{\True bên phải điểm ${{a}}$}{trùng với điểm ${{a}}$ \sai{Hai số khác nhau thì hai điểm có trùng nhau không?}}{bên trái điểm $0$ \sai{Trên tia số, có điểm nào nằm bên trái điểm $0$ không?}}
+\goiy{So ${{b}}$ với ${{a}}$ trước. Số lớn hơn nằm bên phải.}
+\loigiai{${{b}}>{{a}}$ nên điểm ${{b}}$ nằm bên phải điểm ${{a}}$.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(5, 9)
+%@ k = ngaunhien(10, 19)
+Trên tia số, mỗi ý sau đúng hay sai?
+\choiceTF{\True Điểm $0$ nằm bên trái điểm ${{n}}$}{Điểm ${{n+3}}$ nằm bên trái điểm ${{n}}$}{\True Điểm ${{k}}$ nằm bên phải điểm ${{n}}$}{Điểm ${{k}}$ nằm bên trái điểm ${{n}}$}
+\goiy{So hai số trước. Số nhỏ hơn nằm bên trái.}
+\loigiai{$0<{{n}}$, ${{n}}<{{n+3}}$, ${{n}}<{{k}}$. Số nhỏ hơn nằm bên trái, nên ý 1 và ý 3 đúng.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(5, 15)
+Trên tia số, có bao nhiêu điểm biểu diễn số tự nhiên nằm bên trái điểm ${{n}}$?
+\shortans{{{n}}}
+\saithuong{{{n-1}}}{Có đếm điểm $0$ chưa?}
+\saithuong{{{n+1}}}{Điểm ${{n}}$ có nằm bên trái chính nó không?}
+\goiy{Đó là các số nhỏ hơn ${{n}}$, kể cả số $0$.}
+\loigiai{Đó là các điểm $0$; $1$; $\ldots$; ${{n-1}}$, có ${{n}}$ điểm.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(21, 29)
+%@ b = ngaunhien(3, 9)
+%@ c = ngaunhien(10, 19)
+%@ d = ngaunhien(31, 39)
+Đánh dấu các điểm ${{a}}$; ${{b}}$; ${{c}}$; ${{d}}$ trên tia số. Điểm nằm bên trái cùng là điểm nào?
+\shortans{{{b}}}
+\saithuong{{{c}}}{So ${{c}}$ với ${{b}}$, số nào nhỏ hơn?}
+\saithuong{{{d}}}{Số lớn nhất nằm bên phải cùng.}
+\goiy{Điểm bên trái cùng là số nhỏ nhất.}
+\loigiai{Số nhỏ nhất là ${{b}}$ nên điểm ${{b}}$ nằm bên trái cùng.}
+\end{exfb}
+
+\begin{ex}
+Trên tia số nằm ngang, điểm $m$ nằm bên phải điểm $n$. Khẳng định nào đúng?
+\choice{\True $m>n$}{$m<n$ \sai{Số nằm bên phải lớn hơn hay nhỏ hơn?}}{$m=n$ \sai{Hai điểm khác chỗ thì hai số có bằng nhau không?}}{$n>m$ \sai{$n>m$ cũng là $m<n$. Số nằm bên phải lớn hơn hay nhỏ hơn?}}
+\goiy{Nếu $a<b$ thì điểm $a$ nằm bên trái điểm $b$.}
+\loigiai{Điểm $n$ nằm bên trái điểm $m$ nên $n<m$, tức là $m>n$.}
+\end{ex}
+
+\begin{ex}
+Ba số tự nhiên $a$, $b$, $c$ có $a<b$ và $b<c$. Trên tia số, điểm $c$ nằm
+\choice{\True bên phải điểm $a$}{bên trái điểm $a$ \sai{$a<b$ và $b<c$ thì $a$ so với $c$ thế nào?}}{trùng với điểm $a$ \sai{$a<b$ và $b<c$ thì $a$ có bằng $c$ không?}}{giữa điểm $a$ và điểm $b$ \sai{$b<c$ nên điểm $c$ ở bên nào điểm $b$?}}
+\goiy{Dùng tính chất bắc cầu để so $a$ với $c$.}
+\loigiai{$a<b$ và $b<c$ nên $a<c$. Vậy điểm $c$ nằm bên phải điểm $a$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(11, 19)
+%@ c = ngaunhien(21, 40)
+Trên một con đường thẳng, ba trạm xe buýt ở km số ${{c}}$, km số ${{a}}$ và km số ${{b}}$ (tính từ km số $0$). Trạm nào nằm giữa hai trạm còn lại?
+\choice{\True Trạm ở km ${{b}}$}{Trạm ở km ${{a}}$ \sai{Xếp ba số từ nhỏ đến lớn, số nào đứng giữa?}}{Trạm ở km ${{c}}$ \sai{Xếp ba số từ nhỏ đến lớn, số nào đứng giữa?}}
+\goiy{Đường thẳng như một tia số. Xếp ba số từ nhỏ đến lớn.}
+\loigiai{${{a}}<{{b}}$ và ${{b}}<{{c}}$, nên trạm ở km ${{b}}$ nằm giữa.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{So sánh hai số tự nhiên}
+\muctieu{So sánh theo số chữ số, rồi theo từng hàng.}
+\cannho{k6-b2:2}{Hàng của mỗi chữ số}
+\yccd{Nhận biết được (quan hệ) thứ tự trong tập hợp các số tự nhiên; so sánh được hai số tự nhiên cho trước.}
+\cherry{Hôm qua khu vui chơi bán $987$ vé, hôm nay bán $1\,250$ vé.}
+\begin{thu}{Hôm nào bán được nhiều vé hơn?}
+\dung{Hôm nay}{$1\,250$ có bốn chữ số, $987$ chỉ có ba chữ số.}
+\sai{Hôm qua}{$9>1$ nhưng $987$ chỉ có ba chữ số. Đếm số chữ số trước!}
+\sai{Bằng nhau}{Hai số khác nhau mà!}
+\end{thu}
+\cherry{Số có nhiều chữ số hơn thì lớn hơn.}
+\quytac{Hai số khác số chữ số}{Trong hai số tự nhiên có số chữ số khác nhau, số nào có nhiều chữ số hơn thì lớn hơn.}
+\cherry{Đếm chữ số rồi xếp nhé!}
+% Trò phân loại: thẻ 9 999 (chữ số to mà ít chữ số) và 987 là bẫy hay gặp.
+\hinhrieng{\hinhmau{phan-loai}{o=Lớn hơn $10\,000$: 100\,000|123\,456; o=Nhỏ hơn $10\,000$: 9\,999|987}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! Đếm chữ số là so được.}{$10\,000$ có năm chữ số. Mỗi số có mấy chữ số?}
+\nhac{9\,999}{$9\,999$ có bốn chữ số, $10\,000$ có năm chữ số.}
+\nhac{100\,000}{$100\,000$ có sáu chữ số!}
+\cherry{Còn hai số cùng số chữ số thì sao?}
+\hinhrieng{\hinhmau{hang-lop}{so=5382; thao=chon; hoi=chuc}}
+\lamhinh{So $5\,382$ với $5\,328$. Chạm chữ số ở hàng đầu tiên khác nhau!}{Chuẩn! Hàng chục, $8>2$.}{So từ trái sang, nghìn, trăm, chục.}
+\nhac{nghin}{Hàng nghìn cùng là $5$!}
+\nhac{tram}{Hàng trăm cùng là $3$!}
+\nhac{don-vi}{So từ trái sang nhé!}
+\cherry{Vậy số nào lớn hơn?}
+\begin{thu}{Điền dấu vào ô trống $5\,382\;\square\;5\,328$}
+\dung{$>$}{Ở hàng chục, $8>2$.}
+\sai{$<$}{Hàng nghìn, hàng trăm bằng nhau. Ở hàng chục, chữ số nào lớn hơn?}
+\sai{$=$}{Hai số có giống nhau ở mọi hàng không?}
+\end{thu}
+\cherry{Cậu vừa so từng hàng, từ trái sang phải.}
+\quytac{Hai số cùng số chữ số}{Nếu hai số tự nhiên có cùng số chữ số thì ta so sánh từng cặp chữ số cùng hàng, từ trái sang phải. Ở cặp chữ số khác nhau đầu tiên, số nào có chữ số lớn hơn thì lớn hơn.}
+\cherry{Hai số này cùng năm chữ số đấy!}
+\begin{thu}{Số nào lớn hơn, $12\,409$ hay $12\,490$?}
+\dung{$12\,490$}{Hàng chục nghìn, nghìn, trăm bằng nhau. Ở hàng chục, $9>0$.}
+\sai{$12\,409$}{$9>0$ ở hàng đơn vị, nhưng phải so từ trái sang. Hàng chục khác nhau trước!}
+\sai{Bằng nhau}{Hai số khác nhau ở hàng chục và hàng đơn vị.}
+\end{thu}
+\cherry{Xếp ba số từ nhỏ đến lớn nào!}
+\hinhrieng{\hinhmau{phan-loai}{o=Nhỏ nhất: 9\,999|; o=Ở giữa: 10\,099|; o=Lớn nhất: 10\,909|}}
+\lamhinh{Kéo mỗi số vào đúng chỗ!}{Chuẩn! $9\,999<10\,099<10\,909$.}{Đếm chữ số trước, rồi so từng hàng từ trái sang.}
+\nhac{9\,999}{$9\,999$ chỉ có bốn chữ số!}
+\nhac{10\,099}{Cùng năm chữ số với $10\,909$. So hàng trăm nhé!}
+\nhac{10\,909}{Ở hàng trăm, $9>0$!}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = ngaunhien(1, 9)
+%@ e = ngaunhien(0, 8)
+%@ d = ngaunhien(0, 9)
+%@ dieukien: e < c
+Điền dấu vào ô trống ${{a}}\,{{b}}{{c}}{{d}}\;\square\;{{a}}\,{{b}}{{e}}{{d}}$
+\choice{\True $>$}{$<$ \sai{Hàng nghìn, hàng trăm bằng nhau. Ở hàng chục, chữ số nào lớn hơn?}}{$=$ \sai{Hai số có giống nhau ở mọi hàng không?}}
+\goiy{Hai số cùng bốn chữ số. So từng hàng từ trái sang.}
+\loigiai{Hàng nghìn, hàng trăm bằng nhau; ở hàng chục ${{c}}>{{e}}$.}
+\end{ex}
+
+\begin{ex}
+Khẳng định nào đúng?
+\choice{\True $12\,345<12\,354$}{$9\,876>10\,000$ \sai{Đếm số chữ số của hai số.}}{$45\,600<45\,060$ \sai{So hàng trăm của hai số.}}{$70\,001<7\,001$ \sai{Đếm số chữ số của hai số.}}
+\goiy{Đếm số chữ số trước. Cùng số chữ số thì so từng hàng từ trái sang.}
+\loigiai{$12\,345$ và $12\,354$ khác nhau đầu tiên ở hàng chục, $4<5$, nên $12\,345<12\,354$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(50, 99)
+%@ b = ngaunhien(10, 49)
+Mỗi ý sau đúng hay sai?
+\choiceTF{\True ${{a}}>{{b}}$}{${{100+b}}<{{a}}$}{\True ${{a}}<{{100+b}}$}{${{b}}>{{a}}$}
+\goiy{Đếm số chữ số trước, rồi so hàng chục.}
+\loigiai{Số có ba chữ số lớn hơn số có hai chữ số; hai số cùng hai chữ số thì so hàng chục.}
+\end{extf}
+
+\begin{ex}
+%@ p = ngaunhien(1, 8)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p < q
+Dãy nào sắp xếp theo thứ tự từ nhỏ đến lớn?
+\choice{\True $1\,0{{p}}{{q}};\ 1\,0{{q}}{{p}};\ 1\,{{p}}0{{q}};\ 1\,{{p}}{{q}}0$}{$1\,0{{q}}{{p}};\ 1\,0{{p}}{{q}};\ 1\,{{p}}0{{q}};\ 1\,{{p}}{{q}}0$ \sai{So hai số đầu ở hàng chục.}}{$1\,0{{p}}{{q}};\ 1\,0{{q}}{{p}};\ 1\,{{p}}{{q}}0;\ 1\,{{p}}0{{q}}$ \sai{So hai số cuối ở hàng chục.}}{$1\,{{p}}{{q}}0;\ 1\,{{p}}0{{q}};\ 1\,0{{q}}{{p}};\ 1\,0{{p}}{{q}}$ \sai{Từ nhỏ đến lớn thì số nhỏ đứng trước.}}
+\goiy{Bốn số cùng bốn chữ số, cùng hàng nghìn. So hàng trăm, rồi hàng chục.}
+\loigiai{So hàng trăm trước, rồi hàng chục.}
+\end{ex}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 7)
+%@ q = ngaunhien(2, 8)
+%@ r = ngaunhien(3, 9)
+%@ dieukien: p < q && q < r
+Số lớn nhất trong bốn số ${{100*q+10*p+r}}$; ${{100*q+10*r+p}}$; ${{100*p+10*r+q}}$; ${{100*p+10*q+r}}$ là số nào?
+\shortans{{{100*q+10*r+p}}}
+\saithuong{{{100*q+10*p+r}}}{Hai số cùng chữ số hàng trăm. So hàng chục nhé.}
+\saithuong{{{100*p+10*r+q}}}{So hàng trăm trước nhé.}
+\goiy{Bốn số cùng ba chữ số. So hàng trăm trước, rồi hàng chục.}
+\loigiai{Hai số có hàng trăm ${{q}}$ lớn hơn hai số còn lại. So hàng chục, ${{r}}>{{p}}$, nên số lớn nhất là ${{100*q+10*r+p}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ x = ngaunhien(900, 999)
+%@ u = ngaunhien(0, 9)
+%@ v = ngaunhien(0, 9)
+Tháng Năm khu vui chơi đón ${{x}}$ khách, tháng Sáu đón $1\,0{{u}}{{v}}$ khách. Tháng đông khách hơn đón bao nhiêu khách?
+\shortans{{{1000+10*u+v}}}
+\saithuong{{{x}}}{Đếm số chữ số của mỗi số trước nhé.}
+\goiy{Số nào có nhiều chữ số hơn thì lớn hơn.}
+\loigiai{$1\,0{{u}}{{v}}$ có bốn chữ số, ${{x}}$ có ba chữ số, nên tháng Sáu đông khách hơn.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a < b
+Ba món đồ chơi giá ${{b}}{{a}}\,000$ đồng, ${{a}}{{b}}\,500$ đồng và ${{a}}{{b}}\,000$ đồng. Món rẻ nhất giá bao nhiêu?
+\choice{\True ${{a}}{{b}}\,000$ đồng}{${{a}}{{b}}\,500$ đồng \sai{So hàng trăm của hai giá cùng bắt đầu bằng ${{a}}{{b}}$.}}{${{b}}{{a}}\,000$ đồng \sai{So hàng chục nghìn trước nhé.}}{Ba món bằng giá \sai{Ba giá có giống nhau ở mọi hàng không?}}
+\goiy{Rẻ nhất là giá nhỏ nhất. So từng hàng từ trái sang.}
+\loigiai{Hai giá có hàng chục nghìn là ${{a}}$ nhỏ hơn giá còn lại. So hàng trăm, $0<5$, nên rẻ nhất là ${{a}}{{b}}\,000$ đồng.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ e = ngaunhien(0, 9)
+%@ c = ngaunhien(0, 9)
+%@ d = ngaunhien(0, 9)
+%@ f = ngaunhien(0, 9)
+%@ g = ngaunhien(0, 9)
+%@ dieukien: b != e
+Hai số ${{a}}\,{{b}}{{c}}{{d}}$ và ${{a}}\,{{e}}{{f}}{{g}}$ khác nhau đầu tiên (từ trái sang) ở hàng nào?
+\choice{\True Hàng trăm}{Hàng nghìn \sai{Hai số có cùng chữ số hàng nghìn không?}}{Hàng chục \sai{So từ trái sang, hàng trăm đứng trước hàng chục.}}{Hàng đơn vị \sai{So từ trái sang, không phải từ phải sang.}}
+\goiy{Chữ số đầu tiên bên trái là hàng nghìn. So lần lượt sang phải.}
+\loigiai{Hàng nghìn cùng là ${{a}}$; ở hàng trăm ${{b}}\ne{{e}}$. Vậy hai số khác nhau đầu tiên ở hàng trăm.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm số liền trước, liền sau}
+\muctieu{Viết số liền trước, liền sau, các số nằm giữa.}
+\yccd{Nhận biết được (quan hệ) thứ tự trong tập hợp các số tự nhiên; so sánh được hai số tự nhiên cho trước.}
+\cherry{Các bé xếp hàng lấy vé theo số $1$, $2$, $3$, …}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=10; thao=chon; dung=6,8}}
+\lamhinh{Chạm hai số đứng sát hai bên số $7$!}{Chuẩn! $6$ và $8$.}{Ngay sát $7$ nhé!}
+\nhac{7}{Bỏ $7$, lấy hai bên!}
+\nhac{5}{Còn cách $7$ một số nữa!}
+\nhac{9}{Còn cách $7$ một số nữa!}
+\cherry{$6$ là số liền trước, $8$ là số liền sau của $7$.}
+\begin{thu}{Số liền sau của $7$ bằng?}
+\dung{$7+1$}{$7+1=8$. Liền sau thì hơn $1$ đơn vị.}
+\sai{$7-1$}{$7-1=6$ là số liền trước.}
+\sai{$7+2$}{$7+2=9$, còn cách $7$ một số nữa.}
+\end{thu}
+\cherry{Liền sau thì cộng $1$, liền trước thì trừ $1$.}
+\quytac{Số liền trước, liền sau}{Mỗi số tự nhiên $a$ có đúng một số liền sau là $a+1$. Mỗi số tự nhiên $a$ khác $0$ có đúng một số liền trước là $a-1$.}
+\cherry{Nối từng cặp nhé!}
+% Trò Nối ý: liền sau / liền trước, có cặp bẫy 19 ↔ 20 (lẫn trước, sau), qua 99 → 100.
+\hinhrieng{\hinhmau{noi-y}{cap=Liền sau 8|9; cap=Liền trước 9|8; cap=Liền sau 99|100; cap=Liền trước 1|0}}
+\lamhinh{Nối các thẻ đi với nhau!}{Chuẩn! Liền sau cộng $1$, liền trước trừ $1$.}{Liền sau thì cộng $1$, liền trước thì trừ $1$.}
+\nhac{Liền sau 8}{$8+1$ bằng mấy?}
+\nhac{Liền trước 9}{$9-1$ bằng mấy?}
+\nhac{Liền sau 99}{$99+1$ bằng mấy?}
+\nhac{Liền trước 1}{$1-1$ bằng mấy?}
+\cherry{Còn số $0$ thì sao?}
+\begin{thu}{Số liền trước của $0$ là?}
+\dung{Không có}{Không có số tự nhiên nào nhỏ hơn $0$.}
+\sai{$1$}{$1$ là số liền sau của $0$!}
+\sai{$0$}{Một số không đứng trước chính nó.}
+\end{thu}
+\cherry{Số $0$ đứng đầu tiên trên tia số.}
+\luuy{Số $0$ là số tự nhiên nhỏ nhất. Số $0$ không có số liền trước.}
+\cherry{$7$ và $8$ là hai số liên tiếp.}
+\luuy{Hai số tự nhiên liên tiếp hơn kém nhau $1$ đơn vị.}
+\cherry{Giữa $3$ và $8$ có những số nào?}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=10; thao=chon; dung=4,5,6,7}}
+\lamhinh{Chạm các số nằm giữa $3$ và $8$!}{Chuẩn! $4$; $5$; $6$; $7$.}{Lớn hơn $3$ và nhỏ hơn $8$.}
+\nhac{3}{$3$ là một đầu, không nằm giữa!}
+\nhac{8}{$8$ là một đầu, không nằm giữa!}
+\cherry{Ba số liên tiếp, mỗi số hơn số trước $1$.}
+\begin{thu}{Ba số tự nhiên liên tiếp có số ở giữa là $100$. Đó là}
+\dung{$99$; $100$; $101$}{Liền trước $100$ là $99$, liền sau $100$ là $101$.}
+\sai{$100$; $101$; $102$}{$100$ phải đứng ở giữa.}
+\sai{$98$; $100$; $102$}{Hai số liên tiếp hơn kém nhau $1$ đơn vị.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ n = ngaunhien(100, 998)
+Số liền sau của ${{n}}$ là
+\choice{\True ${{n+1}}$}{${{n-1}}$ \sai{Liền sau lớn hơn hay nhỏ hơn?}}{${{n+2}}$ \sai{Liền sau hơn mấy đơn vị?}}{${{n+10}}$ \sai{Liền sau hơn mấy đơn vị?}}
+\goiy{Số liền sau của $a$ là $a+1$.}
+\loigiai{Số liền sau của ${{n}}$ là ${{n}}+1={{n+1}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(2, 9)
+Số liền trước của ${{100*n}}$ là số nào?
+\shortans{{{100*n-1}}}
+\saithuong{{{100*n+1}}}{Đó là số liền sau.}
+\saithuong{{{100*n-10}}}{Liền trước kém mấy đơn vị?}
+\goiy{Số liền trước của $a$ là $a-1$.}
+\loigiai{${{100*n}}-1={{100*n-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(20, 999)
+Ba số tự nhiên liên tiếp có số lớn nhất là ${{n}}$. Số nhỏ nhất là bao nhiêu?
+\shortans{{{n-2}}}
+\saithuong{{{n-1}}}{Đó là số ở giữa.}
+\saithuong{{{n-3}}}{Ba số liên tiếp, mỗi số hơn số trước $1$.}
+\goiy{Tìm số liền trước của ${{n}}$, rồi số liền trước của số đó.}
+\loigiai{Ba số liên tiếp là ${{n-2}};\,{{n-1}};\,{{n}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{Mọi số tự nhiên đều có số liền trước}{\True Số $0$ là số tự nhiên nhỏ nhất}{\True Số liền sau của $99$ là $100$}{Giữa hai số tự nhiên bất kì luôn có một số tự nhiên khác}
+\goiy{Nhớ trường hợp số $0$, và hai số liên tiếp như $3$ và $4$.}
+\loigiai{Số $0$ không có số liền trước. $99+1=100$. Giữa hai số liên tiếp như $3$ và $4$ không có số tự nhiên nào.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 6)
+%@ b = a + ngaunhien(3, 6)
+Có bao nhiêu số tự nhiên nằm giữa ${{a}}$ và ${{b}}$?
+\shortans{{{b-a-1}}}
+\saithuong{{{b-a+1}}}{Có tính ${{a}}$ và ${{b}}$ không?}
+\saithuong{{{b-a}}}{Xem lại hai đầu nhé.}
+\goiy{Số nằm giữa thì lớn hơn ${{a}}$ và nhỏ hơn ${{b}}$.}
+\loigiai{Đó là các số từ ${{a+1}}$ đến ${{b-1}}$, có ${{b-a-1}}$ số.}
+\end{exfb}
+
+\begin{ex}
+%@ n = ngaunhien(2, 27)
+Hôm nay là ngày ${{n}}$. Ngày mai và hôm qua (trong cùng tháng) lần lượt là ngày
+\choice{\True ${{n+1}}$ và ${{n-1}}$}{${{n-1}}$ và ${{n+1}}$ \sai{Ngày mai đứng sau hay đứng trước hôm nay?}}{${{n+2}}$ và ${{n-2}}$ \sai{Ngày mai cách hôm nay mấy ngày?}}{${{n+1}}$ và ${{n}}$ \sai{Hôm qua là ngày liền trước hôm nay.}}
+\goiy{Ngày mai là số liền sau, hôm qua là số liền trước.}
+\loigiai{Ngày mai là ${{n}}+1={{n+1}}$, hôm qua là ${{n}}-1={{n-1}}$.}
+\end{ex}
+
+\begin{ex}
+Số liền trước của số nhỏ nhất có bốn chữ số là
+\choice{\True $999$}{$1\,001$ \sai{Đó là số liền sau.}}{$1\,000$ \sai{Đó chính là số nhỏ nhất có bốn chữ số.}}{$9\,998$ \sai{Số nhỏ nhất có bốn chữ số là số nào?}}
+\goiy{Tìm số nhỏ nhất có bốn chữ số trước, rồi trừ $1$.}
+\loigiai{Số nhỏ nhất có bốn chữ số là $1\,000$. Số liền trước của nó là $1\,000-1=999$.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(11, 999)
+Số tự nhiên $x$ có số liền sau là ${{n}}$. Tìm $x$.
+\shortans{{{n-1}}}
+\saithuong{{{n+1}}}{Số liền sau lớn hơn hay nhỏ hơn $x$?}
+\goiy{Số liền sau của $x$ là $x+1$.}
+\loigiai{$x+1={{n}}$ nên $x={{n-1}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng kí hiệu ≤, ≥}
+\muctieu{Liệt kê tập hợp cho bởi điều kiện có $\le$, $\ge$.}
+\yccd{Nhận biết được (quan hệ) thứ tự trong tập hợp các số tự nhiên; so sánh được hai số tự nhiên cho trước.}
+\anh{tinh-huong/k6-b3.webp}{Cổng khu vui chơi, bố mẹ và các bé xếp hàng ở quầy vé}
+\cherry{Nhớ vé miễn phí cho bé từ $6$ tuổi trở xuống chứ?}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=10; thao=chon; dung=0,1,2,3,4,5,6}}
+\lamhinh{Chạm mọi tuổi được miễn vé!}{Chuẩn! Có cả bé $6$ tuổi.}{"Trở xuống" là lấy cả $6$. Bé chưa tròn $1$ tuổi là $0$ tuổi.}
+\nhac{7}{$7$ tuổi lớn hơn $6$ rồi!}
+\nhac{8}{$8$ tuổi lớn hơn $6$ rồi!}
+\cherry{Tuổi $x$ nhỏ hơn $6$ hoặc bằng $6$, viết gọn là $x\le 6$.}
+\dinhnghia{Kí hiệu $\le$, $\ge$}{$a\le b$ (đọc là $a$ nhỏ hơn hoặc bằng $b$) nghĩa là $a<b$ hoặc $a=b$. \\ $a\ge b$ (đọc là $a$ lớn hơn hoặc bằng $b$) nghĩa là $a>b$ hoặc $a=b$.}
+\cherry{Soi từng số nhé, \ten!}
+\begin{thu}{Trong các số $5$; $6$; $7$, số nào thỏa mãn $x\le 6$?}
+\dung{$5$ và $6$}{$5<6$, còn $6=6$. Cả hai đều thỏa mãn.}
+\sai{Chỉ $5$}{Dấu $\le$ lấy cả trường hợp bằng nhau.}
+\sai{$6$ và $7$}{$7>6$ rồi!}
+\end{thu}
+\cherry{Giờ đến dấu $\ge$!}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=10; thao=chon; dung=7,8,9}}
+\lamhinh{Chạm số $x$ mà $x\ge 7$ và $x\le 9$!}{Chuẩn! $7$; $8$; $9$.}{Dấu $\ge$ thì lấy cả $7$ nhé!}
+\nhac{6}{$6<7$ rồi!}
+\nhac{10}{$10>9$ rồi!}
+\cherry{Dùng dấu mới để viết tập hợp nhé!}
+\hinhrieng{\hinhmau{tap-hop}{ten=A; thao=chon-so; the=2,3,4,5,6,7; dung=3,4,5}}
+\lamhinh{$A=\{x\in\mathbb{N}\mid 3\le x<6\}$. Chạm các phần tử của $A$!}{Chuẩn! $A=\{3;\,4;\,5\}$.}{Lấy $3$ vì có dấu $\le$. Dấu $<$ thì sao?}
+\nhac{6}{$6<6$ không đúng, nên bỏ $6$!}
+\nhac{2}{$2<3$, chưa đủ lớn!}
+\nhac{7}{$7>6$ rồi!}
+\cherry{Số $0$ cũng là số tự nhiên đấy!}
+\begin{thu}{Viết $B=\{x\in\mathbb{N}\mid x\le 3\}$ bằng cách liệt kê.}
+\dung{$B=\{0;\,1;\,2;\,3\}$}{Các số tự nhiên nhỏ hơn hoặc bằng $3$, kể cả $0$.}
+\sai{$B=\{1;\,2;\,3\}$}{Còn số $0$ thì sao? $0$ cũng là số tự nhiên.}
+\sai{$B=\{0;\,1;\,2\}$}{Dấu $\le$ có lấy số $3$ không?}
+\end{thu}
+\cherry{Bốn bạn bàn về số tự nhiên $x$ với $x\le 3$.}
+% Trò Ai nói sai?: thay một câu thử, xét số 0, số 3, số 4 và cách viết x < 4.
+\hinhrieng{\hinhmau{noi-sai}{de=x\le 3; ban=An: $x$ có thể bằng $3$; ban=Bình: $x$ có thể bằng $0$; ban=!Chi: $x$ có thể bằng $4$; ban=Dũng: Viết được là $x<4$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $x$ là $0$, $1$, $2$ hoặc $3$.}{$x\le 3$ là $x<3$ hoặc $x=3$.}
+\nhac{An}{$x=3$ thì $x\le 3$ đúng không?}
+\nhac{Bình}{$0$ là số tự nhiên, $0<3$.}
+\nhac{Chi}{$4>3$ rồi!}
+\nhac{Dũng}{Các số nhỏ hơn $4$ là $0$, $1$, $2$, $3$.}
+\cherry{Quay lại vé khu vui chơi nhé!}
+\begin{thu}{Bé được miễn vé khi tuổi $x$ thỏa mãn}
+\dung{$x\le 6$}{Từ $6$ tuổi trở xuống là nhỏ hơn hoặc bằng $6$.}
+\sai{$x<6$}{Bé $6$ tuổi cũng được miễn. $x<6$ bỏ mất số $6$.}
+\sai{$x\ge 6$}{"Trở xuống" là nhỏ hơn hoặc bằng.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài), mỗi trạm 1 câu: điểm bên trái (trạm 1), liền sau (trạm 3), so sánh 25 với 9 (trạm 2), đếm với ≤, < (trạm 4).
+\hinhrieng{\hinhmau{ket-sat}{cau=Có $a$ điểm bên trái điểm $5$, tìm $a$|5|4, 6; cau=Số liền sau của $a+19$ là $b$, tìm $b$|25|23, 26; cau=So $b$ với $9$, số lớn hơn là $c$, tìm $c$|25|9; cau=Có $d$ số $x$ mà $20\le x<c$, tìm $d$|5|4, 6}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Đó là các điểm nhỏ hơn $5$, kể cả điểm $0$.}
+\nhac{2}{Tính $a+19$ trước, rồi cộng thêm $1$.}
+\nhac{3}{Đếm số chữ số của hai số trước nhé!}
+\nhac{4}{Lấy cả $20$ vì có dấu $\le$, bỏ $c$ vì dấu $<$.}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 12)
+Các số tự nhiên $x$ mà ${{a}}\le x\le {{a+2}}$ là
+\choice{\True ${{a}};\ {{a+1}};\ {{a+2}}$}{${{a+1}}$ \sai{Dấu $\le$ có lấy hai đầu không?}}{${{a}};\ {{a+1}}$ \sai{Xem lại đầu bên phải.}}{${{a+1}};\ {{a+2}}$ \sai{Xem lại đầu bên trái.}}
+\goiy{Dấu $\le$ lấy cả trường hợp bằng.}
+\loigiai{$\le$ ở cả hai bên nên lấy cả ${{a}}$ và ${{a+2}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 12)
+Viết $C=\{x\in\mathbb{N}\mid x\ge {{a}}\text{ và }x<{{a+3}}\}$ bằng cách liệt kê.
+\choice{\True $C=\{{{a}};\,{{a+1}};\,{{a+2}}\}$}{$C=\{{{a+1}};\,{{a+2}}\}$ \sai{Dấu $\ge$ có lấy số ${{a}}$ không?}}{$C=\{{{a}};\,{{a+1}};\,{{a+2}};\,{{a+3}}\}$ \sai{Dấu $<$ có lấy số ${{a+3}}$ không?}}{$C=\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$ \sai{Xem lại cả hai đầu.}}
+\goiy{$\ge$ lấy cả số ${{a}}$; $<$ thì không lấy số ${{a+3}}$.}
+\loigiai{Lấy ${{a}}$ (vì $\ge$), bỏ ${{a+3}}$ (vì $<$).}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(3, 8)
+Cho $A=\{x\in\mathbb{N}\mid x\le {{n}}\}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $0\in A$}{\True ${{n}}\in A$}{${{n+1}}\in A$}{$A$ có ${{n}}$ phần tử}
+\goiy{Liệt kê $A$ ra, nhớ số $0$.}
+\loigiai{$A=\{0;\,1;\,\ldots;\,{{n}}\}$ có ${{n+1}}$ phần tử.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 10)
+%@ b = a + ngaunhien(3, 7)
+Tập hợp $B=\{x\in\mathbb{N}\mid {{a}}\le x\le {{b}}\}$ có bao nhiêu phần tử?
+\shortans{{{b-a+1}}}
+\saithuong{{{b-a-1}}}{$\le$ ở cả hai bên, có lấy hai đầu không?}
+\saithuong{{{b-a}}}{Xem lại hai đầu nhé.}
+\goiy{Lấy cả ${{a}}$ và ${{b}}$. Đếm các số từ ${{a}}$ đến ${{b}}$.}
+\loigiai{$B=\{{{a}};\,\ldots;\,{{b}}\}$ có ${{b}}-{{a}}+1={{b-a+1}}$ phần tử.}
+\end{exfb}
+
+\begin{ex}
+%@ n = ngaunhien(3, 9)
+Với số tự nhiên $x$, cách viết nào cùng nghĩa với $x\le {{n}}$?
+\choice{\True $x<{{n+1}}$}{$x<{{n}}$ \sai{$x<{{n}}$ có lấy số ${{n}}$ không?}}{$x\ge {{n}}$ \sai{$\ge$ là lớn hơn hoặc bằng.}}{$x\le {{n+1}}$ \sai{$x\le {{n+1}}$ có lấy số ${{n+1}}$ không?}}
+\goiy{Liệt kê các số $x$ thỏa mãn $x\le {{n}}$, rồi thử từng cách viết.}
+\loigiai{$x\le {{n}}$ nghĩa là $x\in\{0;\,1;\,\ldots;\,{{n}}\}$, cũng là các số tự nhiên nhỏ hơn ${{n+1}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ n = ngaunhien(8, 12)
+%@ k = ngaunhien(2, 6)
+Thang máy chở số người $x$ với $x\le {{n}}$. Trong thang đang có ${{k}}$ người. Có thể vào thêm nhiều nhất bao nhiêu người?
+\shortans{{{n-k}}}
+\saithuong{{{n-k-1}}}{Dấu $\le$ có cho phép đủ ${{n}}$ người không?}
+\saithuong{{{n-k+1}}}{Số người không được vượt quá ${{n}}$.}
+\goiy{Số người nhiều nhất là ${{n}}$. Trừ đi số người đang có.}
+\loigiai{Thang chở nhiều nhất ${{n}}$ người, đang có ${{k}}$ người, nên vào thêm nhiều nhất ${{n}}-{{k}}={{n-k}}$ người.}
+\end{exfb}
+
+\begin{ex}
+%@ n = ngaunhien(10, 18)
+Phim dành cho khán giả từ ${{n}}$ tuổi trở lên. Tuổi $x$ của khán giả thỏa mãn
+\choice{\True $x\ge {{n}}$}{$x>{{n}}$ \sai{Khán giả đúng ${{n}}$ tuổi có được xem không?}}{$x\le {{n}}$ \sai{"Trở lên" là lớn hơn hay nhỏ hơn?}}{$x<{{n}}$ \sai{"Trở lên" là lớn hơn hay nhỏ hơn?}}
+\goiy{"Từ ${{n}}$ tuổi trở lên" là lớn hơn hoặc bằng ${{n}}$.}
+\loigiai{Từ ${{n}}$ tuổi trở lên là $x>{{n}}$ hoặc $x={{n}}$, viết là $x\ge {{n}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 15)
+Số tự nhiên $x$ thỏa mãn cả $x\ge {{a}}$ và $x\le {{a}}$ là
+\choice{\True $x={{a}}$}{Không có số nào \sai{Dấu $\ge$, $\le$ có lấy trường hợp bằng không?}}{$x={{a+1}}$ \sai{${{a+1}}\le {{a}}$ có đúng không?}}{$x={{a-1}}$ \sai{${{a-1}}\ge {{a}}$ có đúng không?}}
+\goiy{Thử từng phương án với cả hai điều kiện.}
+\loigiai{$x\ge {{a}}$ và $x\le {{a}}$ thì $x$ không lớn hơn, cũng không nhỏ hơn ${{a}}$. Vậy $x={{a}}$.}
+\end{ex}
+\end{tram}

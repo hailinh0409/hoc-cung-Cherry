@@ -1,30 +1,72 @@
 % =====================================================================
-% Toán 6 · Bài 14 (KNTT): Phép cộng và phép trừ số nguyên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{truc-so} chia=1, tu âm, thao=chon ở cả 4 trạm: cộng, trừ bằng bước nhảy trên trục
-%       (cộng số dương: sang phải; cộng số âm: sang trái). Bấm Kiểm tra mới chấm.
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b14) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 14 (KNTT): Phép cộng và phép trừ số nguyên. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng chương 1, 2 và Bài 13 (số nguyên âm, trục số, số đối, so sánh). Chưa có quy tắc dấu ngoặc, phép nhân số nguyên.
+% Câu chuyện xuyên suốt: gian hàng hội chợ của lớp Cherry lỗ 20 nghìn, lỗ 30 nghìn, rồi lãi 70 nghìn.
+%   Trạm 1 (−20)+(−30); trạm 2 (−50)+70; trạm 4 khép vòng (−20)+(−30)+70 = 20 (lãi 20 nghìn) bằng tinh-buoc.
+% Nguyên mẫu: trạm 1 A + B (lỗ dồn lại → đi sang trái trên trục số → thẻ), trạm 2 A + B (lãi bù lỗ → hai bước nhảy
+%   sang phải → thẻ; (−4)+4 trên trục số → lưu ý số đối), trạm 3 B (giàn giáo: dãy 5−4, 5−5, 5−6 và 5−1, 5−0, 5−(−1),
+%   so với 5+(−6) trên trục số → thẻ trừ là cộng số đối), trạm 4 A (nhiệt độ, thợ lặn; tự lập hai thẻ cách làm).
+% Trò Góc đố: trạm 1 Lật thẻ (tổng ↔ kết quả, bẫy 7+5 ↔ 12 và (−6)+(−6) ↔ −12); trạm 2 Ai nói sai? ((−12)+7);
+%   trạm 3 Lật thẻ (phép trừ ↔ phép cộng số đối, bốn cặp cùng số 3 và 8); trạm 4 kéo thả phép tính của thợ lặn
+%   + Ai nói sai? (đêm −2, trưa 7) + tinh-buoc khép vòng + Két sắt cuối bài (mỗi trạm một câu, câu sau dùng đáp số câu trước).
+% Mỗi trạm 8 câu lấy sao (1–2 \vuasuc, ≥ 2 câu điền số có tham số), mọi câu có \goiy.
+% So với bản cũ (5 câu/trạm): bỏ mở bài "tối giảm thêm 3 độ" (là phép trừ, chưa học) ở trạm cộng; thêm khám phá trước mọi thẻ;
+%   tách lưu ý số đối, lưu ý "phép trừ luôn thực hiện được"; thẻ trạm 4 tách hai (tăng giảm; độ thay đổi).
 % Mã bài: k6-b14 · phan: dai-so
 % =====================================================================
 \chude{Phép cộng và phép trừ số nguyên}
 
+\begin{lythuyet}
+\quytac{Cộng hai số nguyên cùng dấu}{Muốn cộng hai số nguyên âm, ta cộng hai phần số tự nhiên của chúng rồi đặt dấu $-$ trước kết quả. \[(-2)+(-3)=-(2+3)=-5\] Cộng hai số nguyên dương chính là cộng hai số tự nhiên.}
+\quytac{Cộng hai số nguyên khác dấu}{Muốn cộng hai số nguyên khác dấu (không đối nhau), ta tìm hiệu hai phần số tự nhiên của chúng (số lớn trừ số nhỏ) rồi đặt trước hiệu tìm được dấu của số có phần số tự nhiên lớn hơn. \[(-5)+3=-(5-3)=-2\] \[(-2)+6=6-2=4\]}
+\luuy{Hai số nguyên đối nhau có tổng bằng $0$. \[a+(-a)=0\]}
+\quytac{Phép trừ hai số nguyên}{Muốn trừ số nguyên $a$ cho số nguyên $b$, ta cộng $a$ với số đối của $b$. \[a-b=a+(-b)\] \[5-6=5+(-6)=-1\] \[5-(-1)=5+1=6\]}
+\luuy{Phép trừ trong tập hợp số nguyên luôn thực hiện được, kể cả khi số bị trừ nhỏ hơn số trừ.}
+\quytac{Tăng, giảm}{Một đại lượng (nhiệt độ, độ cao, số tiền) đang có giá trị $a$, và $b$ là số tự nhiên. \\ Tăng thêm $b$ đơn vị (nóng lên, lên cao, lãi) thì giá trị mới là $a+b$. \\ Giảm đi $b$ đơn vị (lạnh đi, xuống thấp, lỗ) thì giá trị mới là $a-b$.}
+\quytac{Độ thay đổi}{Một đại lượng đổi từ giá trị $a$ (lúc trước) thành giá trị $c$ (lúc sau) thì độ thay đổi là $c-a$. \\ Kết quả dương là tăng, kết quả âm là giảm. \[5-(-3)=8\ \text{(tăng}\ 8^\circ\mathrm{C)}\]}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Cộng hai số nguyên cùng dấu}
-\muctieu{Cộng phần số tự nhiên, giữ dấu chung.}
+\muctieu{Cộng hai số nguyên âm: cộng hai phần số tự nhiên, đặt dấu $-$ trước kết quả.}
+\cannho{k6-b13:1}{Số âm chỉ tiền nợ, nhiệt độ, độ cao}
+\cannho{k6-b13:3}{So sánh hai số nguyên}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Chào \ten! Sáng $-2^\circ\mathrm{C}$, tối giảm thêm $3^\circ\mathrm{C}$. Tối mấy độ?}
+% Lỗ dồn lại (đời thường) → ghi bằng số âm → bước nhảy sang trái trên trục số → thẻ → đọc hiểu → Lật thẻ → ba số hạng.
+\cherry{Chào \ten! Gian hàng lớp tớ hôm qua lỗ $20$ nghìn, nay lỗ $30$ nghìn.}
+\begin{thu}{Cả hai ngày, gian hàng lãi hay lỗ, bao nhiêu?}
+\dung{Lỗ $50$ nghìn}{Lỗ dồn lại, $20+30=50$.}
+\sai{Lỗ $10$ nghìn}{Hai ngày đều lỗ thì lỗ dồn lại nhiều hơn chứ!}
+\sai{Lãi $50$ nghìn}{Ngày nào cũng lỗ thì lãi sao được?}
+\end{thu}
+\cherry{Ghi lỗ bằng số âm thì $(-20)+(-30)=-50$. Lỗ thêm, tiền ít đi.}
 \hinhrieng{\hinhmau{truc-so}{tu=-8; den=2; thao=chon; dung=-5}}
-\lamhinh{Với $(-2)+(-3)$, từ $-2$ đi sang trái $3$ bước!}{Chuẩn! $(-2)+(-3)=-5$.}{Xuất phát từ $-2$, đi sang trái.}
+\lamhinh{Cộng số âm là đi sang trái. Tính $(-2)+(-3)$, từ $-2$ đi sang trái $3$ bước!}{Chuẩn! $(-2)+(-3)=-5$.}{Xuất phát từ $-2$, đi sang trái.}
 \nhac{1}{Cộng số âm thì đi sang trái!}
-\nhac{-4}{Đếm lại số bước nhé!}
-\nhac{-6}{Đếm lại số bước nhé!}
-\quytac{Cộng hai số nguyên âm}{Cộng hai phần số tự nhiên của chúng rồi đặt dấu $-$ trước kết quả. \[(-2)+(-3)=-(2+3)=-5\]}
-\tomtat{Muốn cộng hai số nguyên âm, ta cộng hai phần số tự nhiên của chúng rồi đặt dấu $-$ trước kết quả. Cộng hai số nguyên dương là cộng hai số tự nhiên.}
+\nhac{-4}{Đếm đủ $3$ bước nhé!}
+\nhac{-6}{Đếm lại, chỉ $3$ bước thôi!}
+\cherry{Phần số tự nhiên của $-2$ là $2$. Thấy không? $2+3=5$, rồi thêm dấu $-$.}
+\quytac{Cộng hai số nguyên cùng dấu}{Muốn cộng hai số nguyên âm, ta cộng hai phần số tự nhiên của chúng rồi đặt dấu $-$ trước kết quả. \[(-2)+(-3)=-(2+3)=-5\] Cộng hai số nguyên dương chính là cộng hai số tự nhiên.}
+\cherry{Soi theo thẻ nhé, \ten!}
 \begin{thu}{$(-4)+(-7)=?$}
 \dung{$-11$}{$-(4+7)=-11$.}
-\sai{$11$}{Tổng hai số âm là số âm hay dương?}
-\sai{$-3$}{Cùng dấu: cộng hay trừ phần số tự nhiên?}
+\sai{$11$}{Tổng hai số nguyên âm là số âm hay dương?}
+\sai{$-3$}{Cùng dấu thì cộng hay trừ hai phần số tự nhiên?}
+\end{thu}
+\cherry{Nối các cặp bằng nhau! Coi chừng dấu.}
+% Trò Nối ý (thay câu thử "(−9)+(−5) bằng?"): bẫy 7+5 ↔ 12 và (−6)+(−6) ↔ −12.
+\hinhrieng{\hinhmau{noi-y}{cap=(-9)+(-5)|-14; cap=(-6)+(-6)|-12; cap=7+5|12; cap=(-8)+(-12)|-20}}
+\lamhinh{Nối các thẻ bằng nhau!}{Chuẩn! Âm cộng âm ra âm, dương cộng dương ra dương.}{Cộng hai phần số tự nhiên, rồi xem dấu.}
+\nhac{(-9)+(-5)}{$9+5=14$, hai số âm nên tổng âm.}
+\nhac{(-6)+(-6)}{Hai số âm cộng lại ra số âm!}
+\nhac{7+5}{Hai số dương cộng lại ra số dương!}
+\nhac{(-8)+(-12)}{$8+12=20$, hai số âm nên tổng âm.}
+\cherry{Ba ngày lỗ thì sao? Cộng lần lượt nhé.}
+\begin{thu}{$(-5)+(-8)+(-7)=?$}
+\dung{$-20$}{$(-5)+(-8)=-13$, rồi $(-13)+(-7)=-20$.}
+\sai{$20$}{Tổng các số nguyên âm là số âm hay dương?}
+\sai{$-10$}{Cộng lại các phần số tự nhiên, $5+8+7$ bằng bao nhiêu?}
 \end{thu}
 
 \begin{ex}
@@ -32,18 +74,22 @@
 %@ a = ngaunhien(11, 40)
 %@ b = ngaunhien(2, 9)
 Kết quả của phép tính $(-{{a}})+(-{{b}})$ là
-\choice{\True $-{{a+b}}$}{${{a+b}}$ \sai{Tổng hai số âm mang dấu gì?}}{$-{{a-b}}$ \sai{Cùng dấu: cộng hay trừ hai phần số tự nhiên?}}{${{a-b}}$ \sai{Cùng dấu: cộng hay trừ hai phần số tự nhiên? Dấu là gì?}}
+\choice{\True $-{{a+b}}$}{${{a+b}}$ \sai{Tổng hai số nguyên âm là số âm hay số dương?}}{$-{{a-b}}$ \sai{Cùng dấu thì cộng hay trừ hai phần số tự nhiên?}}{${{a-b}}$ \sai{Cùng dấu thì cộng hay trừ hai phần số tự nhiên? Dấu của tổng là gì?}}
+\goiy{Hai số cùng âm. Cộng hai phần số tự nhiên rồi đặt dấu $-$.}
 \loigiai{$(-{{a}})+(-{{b}})=-({{a}}+{{b}})=-{{a+b}}$.}
 \end{ex}
 
 \begin{exfb}
+\vuasuc
 %@ a = ngaunhien(2, 20)
 %@ b = ngaunhien(2, 20)
-Ông Ba đang nợ ${{a}}$ triệu đồng, ông vay thêm ${{b}}$ triệu đồng. Viết số tiền của ông Ba (triệu đồng) bằng một số nguyên.
+%@ dieukien: a != b
+Ông Ba đang nợ ${{a}}$ triệu đồng, ông vay thêm ${{b}}$ triệu đồng. Số tiền của ông Ba (triệu đồng) được ghi bằng số nguyên nào?
 \shortans{{{-a-b}}}
-\saithuong{{{a+b}}}{Tiền nợ được viết bằng số âm hay số dương?}
-\saithuong{{{b-a}}}{Vay thêm: nợ nhiều lên hay ít đi?}
-\loigiai{Nợ ${{a}}$ triệu là $-{{a}}$, vay thêm ${{b}}$ triệu là $-{{b}}$, ta có $(-{{a}})+(-{{b}})={{-a-b}}$.}
+\saithuong{{{a+b}}}{Tiền nợ được ghi bằng số âm hay số dương?}
+\saithuong{{{b-a}}}{Vay thêm thì nợ nhiều lên hay ít đi?}
+\goiy{Nợ ${{a}}$ triệu ghi là $-{{a}}$. Vay thêm là nợ thêm.}
+\loigiai{Nợ ${{a}}$ triệu là $-{{a}}$, vay thêm ${{b}}$ triệu là $-{{b}}$. Ta có $(-{{a}})+(-{{b}})={{-a-b}}$.}
 \end{exfb}
 
 \begin{exfb}
@@ -52,107 +98,253 @@ Kết quả của phép tính $(-{{a}})+(-{{b}})$ là
 %@ c = ngaunhien(2, 30)
 Tính $(-{{a}})+(-{{b}})+(-{{c}})$.
 \shortans{{{-a-b-c}}}
-\saithuong{{{a+b+c}}}{Tổng các số âm mang dấu gì?}
+\saithuong{{{a+b+c}}}{Tổng các số nguyên âm là số âm hay dương?}
+\goiy{Cộng lần lượt từ trái sang phải. Các số đều âm.}
 \loigiai{$(-{{a}})+(-{{b}})+(-{{c}})=-({{a}}+{{b}}+{{c}})={{-a-b-c}}$.}
 \end{exfb}
 
 \begin{extf}
+%@ a = ngaunhien(5, 20)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $(-15)+(-7)=-22$}{$(-6)+(-6)=0$}{\True Tổng hai số nguyên âm là một số nguyên âm}{$(-9)+(-1)=-8$}
-\loigiai{$(-6)+(-6)=-12$; $(-9)+(-1)=-10$. Cộng hai số âm: cộng phần số tự nhiên rồi đặt dấu $-$.}
+\choiceTF{\True $(-{{a}})+(-{{b}})=-{{a+b}}$}{$(-{{c}})+(-{{c}})=0$}{\True Tổng hai số nguyên âm là một số nguyên âm}{$(-{{a}})+(-1)=-{{a-1}}$}
+\goiy{Hai số âm: cộng hai phần số tự nhiên rồi đặt dấu $-$.}
+\loigiai{$(-{{c}})+(-{{c}})=-{{2*c}}$, không bằng $0$. $(-{{a}})+(-1)=-{{a+1}}$. Tổng hai số âm luôn là số âm.}
 \end{extf}
 
 \begin{ex}
 %@ a = ngaunhien(2, 30)
 %@ b = ngaunhien(2, 30)
 Điền dấu vào ô trống $(-{{a}})+(-{{b}})\;\square\;-{{a}}$
-\choice{\True $<$}{$>$ \sai{Cộng thêm một số âm thì đi sang trái hay sang phải?}}{$=$ \sai{Cộng thêm $-{{b}}$ thì tổng có giữ nguyên không?}}
-\loigiai{$(-{{a}})+(-{{b}})={{-a-b}}$, nằm bên trái $-{{a}}$ trên trục số, nên nhỏ hơn $-{{a}}$.}
+\choice{\True $<$}{$>$ \sai{Cộng thêm một số âm là đi sang trái hay sang phải trên trục số?}}{$=$ \sai{Cộng thêm $-{{b}}$ thì tổng có giữ nguyên là $-{{a}}$ không?}}
+\goiy{Tính tổng trước, rồi so sánh hai số nguyên âm.}
+\loigiai{$(-{{a}})+(-{{b}})={{-a-b}}$. Vì ${{a+b}}>{{a}}$ nên ${{-a-b}}<-{{a}}$.}
+\end{ex}
+
+\begin{ex}
+%@ x = ngaunhien(3, 12)
+%@ y = ngaunhien(3, 12)
+%@ k = x + y
+Tổng nào bằng $-{{k}}$?
+\choice{\True $(-{{x}})+(-{{y}})$}{${{x}}+{{y}}$ \sai{Tổng hai số nguyên dương là số âm hay dương?}}{$(-{{x}})+(-{{y+1}})$ \sai{Cộng hai phần số tự nhiên xem có bằng ${{k}}$ không.}}{$(-{{k}})+(-{{k}})$ \sai{$-{{k}}$ cộng thêm một số âm thì còn bằng $-{{k}}$ không?}}
+\goiy{Tính từng tổng. Hai số âm: cộng phần số tự nhiên, đặt dấu $-$.}
+\loigiai{$(-{{x}})+(-{{y}})=-({{x}}+{{y}})=-{{k}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 40)
+Tính tổng của số nguyên âm lớn nhất và số $-{{a}}$.
+\shortans{{{-a-1}}}
+\saithuong{{{a+1}}}{Tổng hai số nguyên âm là số âm hay dương?}
+\saithuong{{{1-a}}}{Số nguyên âm lớn nhất là $1$ hay $-1$?}
+\goiy{Số nguyên âm lớn nhất nằm sát bên trái $0$.}
+\loigiai{Số nguyên âm lớn nhất là $-1$. Ta có $(-1)+(-{{a}})=-(1+{{a}})={{-a-1}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b && a != 2*b
+Trên trục số, từ điểm $-{{a}}$ đi sang trái ${{b}}$ đơn vị thì tới điểm
+\choice{\True $-{{a+b}}$}{${{a+b}}$ \sai{Đi sang trái từ một số âm thì tới số âm hay dương?}}{${{b-a}}$ \sai{Đi sang trái hay sang phải?}}{$-{{b}}$ \sai{Xuất phát từ điểm $-{{a}}$ chứ không phải điểm $0$!}}
+\goiy{Đi sang trái ${{b}}$ đơn vị là cộng thêm $-{{b}}$.}
+\loigiai{$(-{{a}})+(-{{b}})=-({{a}}+{{b}})=-{{a+b}}$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Cộng hai số nguyên khác dấu}
-\muctieu{Lấy hiệu hai phần số tự nhiên, đặt dấu của số có phần số tự nhiên lớn hơn.}
+\muctieu{Cộng hai số nguyên khác dấu; biết hai số đối nhau có tổng bằng $0$.}
+\cannho{k6-b13:2}{Số đối, trục số}
+\cannho{k6-b4:2}{Phép trừ số tự nhiên}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Cộng số dương: đi sang phải.}
-\hinhrieng{\hinhmau{truc-so}{tu=-6; den=4; thao=chon; dung=-2}}
-\lamhinh{Với $(-5)+3$, từ $-5$ đi sang phải $3$ bước!}{Chuẩn! $(-5)+3=-2$.}{Xuất phát từ $-5$, đi sang phải.}
-\nhac{2}{Xuất phát từ $-5$ nhé!}
-\nhac{-1}{Đếm lại số bước nhé!}
-\nhac{-3}{Đếm lại số bước nhé!}
-\hinhrieng{\hinhmau{truc-so}{tu=-6; den=4; thao=chon; dung=4}}
-\lamhinh{Với $(-2)+6$, từ $-2$ đi sang phải $6$ bước!}{Chuẩn! $(-2)+6=4$.}{Xuất phát từ $-2$, đi sang phải.}
-\nhac{-4}{Cộng số dương thì đi sang phải!}
-\nhac{3}{Đếm lại số bước nhé!}
-\quytac{Cộng hai số khác dấu}{Hai số nguyên khác dấu, không đối nhau: lấy phần số tự nhiên lớn hơn trừ phần số tự nhiên nhỏ hơn, rồi đặt trước kết quả dấu của số có phần số tự nhiên lớn hơn. \[(-5)+3=-(5-3)=-2\] \[(-2)+6=6-2=4\]}
-\luuy{Hai số đối nhau có tổng bằng $0$. \[a+(-a)=0\]}
-\begin{thu}{$(-9)+4=?$}
-\dung{$-5$}{$9>4$ nên lấy $9-4$, đặt dấu của $-9$.}
-\sai{$-13$}{Khác dấu: cộng hay trừ phần số tự nhiên?}
-\sai{$5$}{Dấu theo số có phần số tự nhiên lớn hơn: số nào?}
+% Lãi bù lỗ (đời thường) → hai bước nhảy sang phải → soi phần số tự nhiên và dấu → thẻ → đọc hiểu → Ai nói sai?
+% → số dương đứng trước → (−4)+4 trên trục số → lưu ý số đối.
+\cherry{Ngày thứ ba, gian hàng lãi $70$ nghìn!}
+\begin{thu}{Đang lỗ $50$ nghìn, lãi thêm $70$ nghìn. Tính chung thì sao?}
+\dung{Lãi $20$ nghìn}{Lấy $50$ nghìn bù hết phần lỗ, còn lãi $70-50=20$.}
+\sai{Lỗ $20$ nghìn}{Tiền lãi nhiều hơn tiền lỗ mà!}
+\sai{Lãi $120$ nghìn}{Phải bù phần lỗ $50$ nghìn trước chứ!}
 \end{thu}
+\cherry{Tức là $(-50)+70=20$. Trên trục số, cộng số dương là đi sang phải.}
+\hinhrieng{\hinhmau{truc-so}{tu=-6; den=4; thao=chon; dung=-2}}
+\lamhinh{Tính $(-5)+3$ nhé. Từ $-5$ đi sang phải $3$ bước!}{Chuẩn! $(-5)+3=-2$.}{Xuất phát từ $-5$, đi sang phải.}
+\nhac{2}{Xuất phát từ $-5$, không phải từ $0$!}
+\nhac{-1}{Đếm lại, chỉ $3$ bước thôi!}
+\nhac{-3}{Đếm đủ $3$ bước nhé!}
+\cherry{Thêm một lần nữa nào!}
+\hinhrieng{\hinhmau{truc-so}{tu=-6; den=4; thao=chon; dung=4}}
+\lamhinh{Tính $(-2)+6$ nhé. Từ $-2$ đi sang phải $6$ bước!}{Chuẩn! $(-2)+6=4$.}{Xuất phát từ $-2$, đi sang phải.}
+\nhac{-4}{Cộng số dương thì đi sang phải!}
+\nhac{3}{Đếm đủ $6$ bước nhé!}
+\cherry{$5-3=2$, lấy dấu của $-5$. Còn $6-2=4$, lấy dấu của $6$.}
+\quytac{Cộng hai số nguyên khác dấu}{Muốn cộng hai số nguyên khác dấu (không đối nhau), ta tìm hiệu hai phần số tự nhiên của chúng (số lớn trừ số nhỏ) rồi đặt trước hiệu tìm được dấu của số có phần số tự nhiên lớn hơn. \[(-5)+3=-(5-3)=-2\] \[(-2)+6=6-2=4\]}
+\cherry{Số nào có phần số tự nhiên lớn hơn?}
+\begin{thu}{$(-9)+4=?$}
+\dung{$-5$}{$9>4$ nên lấy $9-4=5$, đặt dấu của $-9$.}
+\sai{$-13$}{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}
+\sai{$5$}{$9>4$, vậy lấy dấu của $-9$ hay của $4$?}
+\end{thu}
+\cherry{Bốn bạn tính $(-12)+7$. Ai nói sai?}
+% Trò Ai nói sai? (thay câu thử "(−12)+7 bằng?"): lỗi cộng phần số, lỗi lấy dấu.
+\hinhrieng{\hinhmau{noi-sai}{de=(-12)+7; ban=An: Kết quả là số âm; ban=!Bình: Bằng $-19$; ban=Chi: Bằng $-(12-7)$; ban=!Dũng: Bằng $5$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $(-12)+7=-(12-7)=-5$.}{Khác dấu: lấy hiệu, dấu theo số có phần số tự nhiên lớn hơn.}
+\nhac{Bình}{Khác dấu thì lấy hiệu, không cộng hai phần số tự nhiên!}
+\nhac{Dũng}{$12>7$ nên kết quả mang dấu của $-12$.}
+\nhac{An}{Phần số tự nhiên của $-12$ lớn hơn, nên tổng âm.}
+\nhac{Chi}{Lấy $12-7$ rồi đặt dấu của $-12$.}
+\cherry{Giờ số dương đứng trước, \ten!}
+\begin{thu}{$13+(-8)=?$}
+\dung{$5$}{$13>8$ nên lấy $13-8=5$, mang dấu của $13$.}
+\sai{$-5$}{$13>8$, vậy lấy dấu của $13$ hay của $-8$?}
+\sai{$21$}{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}
+\end{thu}
+\cherry{Còn $(-4)+4$ thì sao? Đi trên trục số nhé.}
+\hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=0}}
+\lamhinh{Tính $(-4)+4$ nhé. Từ $-4$ đi sang phải $4$ bước!}{Chuẩn! Về đúng số $0$.}{Xuất phát từ $-4$, đi sang phải.}
+\nhac{4}{Xuất phát từ $-4$, không phải từ $0$!}
+\nhac{1}{Đếm lại, chỉ $4$ bước thôi!}
+\nhac{-1}{Đếm đủ $4$ bước nhé!}
+\cherry{$-4$ và $4$ là hai số đối nhau đấy!}
+\luuy{Hai số nguyên đối nhau có tổng bằng $0$. \[a+(-a)=0\]}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(20, 60)
 %@ b = ngaunhien(5, 19)
 Kết quả của phép tính $(-{{a}})+{{b}}$ là
-\choice{\True $-{{a-b}}$}{${{a-b}}$ \sai{Số có phần số tự nhiên lớn hơn là số âm hay dương?}}{$-{{a+b}}$ \sai{Khác dấu: cộng hay trừ hai phần số tự nhiên?}}{${{a+b}}$ \sai{Khác dấu: cộng hay trừ hai phần số tự nhiên?}}
+\choice{\True $-{{a-b}}$}{${{a-b}}$ \sai{Số nào có phần số tự nhiên lớn hơn, số âm hay số dương?}}{$-{{a+b}}$ \sai{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}}{${{a+b}}$ \sai{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}}
+\goiy{Khác dấu. Lấy hiệu hai phần số tự nhiên, dấu theo số có phần số tự nhiên lớn hơn.}
 \loigiai{${{a}}>{{b}}$ nên $(-{{a}})+{{b}}=-({{a}}-{{b}})=-{{a-b}}$.}
 \end{ex}
 
 \begin{exfb}
+\vuasuc
 %@ a = ngaunhien(20, 60)
 %@ b = ngaunhien(5, 19)
 Tính ${{a}}+(-{{b}})$.
 \shortans{{{a-b}}}
-\saithuong{{{b-a}}}{Số có phần số tự nhiên lớn hơn là số âm hay dương?}
-\saithuong{{{a+b}}}{Khác dấu: cộng hay trừ hai phần số tự nhiên?}
+\saithuong{{{b-a}}}{Số nào có phần số tự nhiên lớn hơn, số âm hay số dương?}
+\saithuong{{{a+b}}}{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}
+\goiy{So hai phần số tự nhiên ${{a}}$ và ${{b}}$ trước.}
 \loigiai{${{a}}>{{b}}$ nên ${{a}}+(-{{b}})={{a}}-{{b}}={{a-b}}$.}
 \end{exfb}
 
 \begin{exfb}
-%@ a = ngaunhien(5, 40)
-%@ b = ngaunhien(2, 30)
-Tính ${{a}}+(-{{a+b}})$.
-\shortans{{{-b}}}
-\saithuong{{{b}}}{Số có phần số tự nhiên lớn hơn là số âm hay dương?}
-\saithuong{{{-2*a-b}}}{Khác dấu: cộng hay trừ hai phần số tự nhiên?}
-\loigiai{${{a+b}}>{{a}}$ nên ${{a}}+(-{{a+b}})=-({{a+b}}-{{a}})={{-b}}$.}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: a != b
+Một tòa nhà có tầng hầm ghi là tầng $-{{a}}$. Thang máy đang ở tầng $-{{a}}$, đi lên ${{b}}$ tầng. Thang máy dừng ở tầng nào?
+\shortans{{{b-a}}}
+\saithuong{{{-a-b}}}{Đi lên là cộng số dương hay cộng số âm?}
+\saithuong{{{a+b}}}{Tầng hầm ghi bằng số âm, xuất phát từ đó chứ!}
+\goiy{Tầng mới là $(-{{a}})+{{b}}$.}
+\loigiai{$(-{{a}})+{{b}}={{b-a}}$. Thang máy dừng ở tầng ${{b-a}}$.}
 \end{exfb}
 
 \begin{extf}
+%@ a = ngaunhien(5, 30)
+%@ c = ngaunhien(10, 20)
+%@ d = ngaunhien(2, 9)
+%@ e = ngaunhien(2, 9)
+%@ f = e + ngaunhien(1, 9)
+%@ g = ngaunhien(2, 9)
+%@ h = g + ngaunhien(1, 9)
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $(-12)+12=0$}{$(-15)+7=-22$}{\True $(-3)+10=7$}{$8+(-11)=3$}
-\loigiai{$(-15)+7=-(15-7)=-8$; $8+(-11)=-(11-8)=-3$.}
+\choiceTF{\True $(-{{a}})+{{a}}=0$}{$(-{{c}})+{{d}}=-{{c+d}}$}{\True $(-{{e}})+{{f}}={{f-e}}$}{${{g}}+(-{{h}})={{h-g}}$}
+\goiy{Khác dấu: lấy hiệu, dấu theo số có phần số tự nhiên lớn hơn.}
+\loigiai{$(-{{c}})+{{d}}=-({{c}}-{{d}})=-{{c-d}}$. ${{h}}>{{g}}$ nên ${{g}}+(-{{h}})=-({{h}}-{{g}})=-{{h-g}}$. Hai số đối nhau có tổng bằng $0$.}
 \end{extf}
 
 \begin{ex}
 %@ a = ngaunhien(3, 30)
 Tổng nào sau đây bằng $0$?
 \choice{\True $(-{{a}})+{{a}}$}{$(-{{a}})+(-{{a}})$ \sai{Hai số âm cộng lại có bằng $0$ không?}}{${{a}}+{{a}}$ \sai{Hai số dương cộng lại có bằng $0$ không?}}{$(-{{a}})+{{a+1}}$ \sai{Hai số này có đối nhau không?}}
+\goiy{Tìm hai số đối nhau.}
 \loigiai{$-{{a}}$ và ${{a}}$ là hai số đối nhau nên tổng bằng $0$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: a != b
+Trên trục số, từ điểm $-{{a}}$ đi sang phải ${{b}}$ đơn vị thì tới điểm nào?
+\shortans{{{b-a}}}
+\saithuong{{{-a-b}}}{Đi sang phải hay sang trái?}
+\saithuong{{{a+b}}}{Điểm xuất phát nằm bên trái $0$ mà!}
+\goiy{Đi sang phải ${{b}}$ đơn vị là cộng thêm ${{b}}$.}
+\loigiai{$(-{{a}})+{{b}}={{b-a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(20, 60)
+%@ b = ngaunhien(5, 19)
+Không cần tính, tổng $(-{{a}})+{{b}}$ là
+\choice{\True một số nguyên âm}{một số nguyên dương \sai{Số nào có phần số tự nhiên lớn hơn, $-{{a}}$ hay ${{b}}$?}}{số $0$ \sai{$-{{a}}$ và ${{b}}$ có đối nhau không?}}
+\goiy{Dấu của tổng là dấu của số có phần số tự nhiên lớn hơn.}
+\loigiai{${{a}}>{{b}}$ nên tổng mang dấu của $-{{a}}$, là số nguyên âm.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(10, 20)
+%@ b = ngaunhien(2, 9)
+Bạn Minh tính $(-{{a}})+{{b}}={{a-b}}$. Nhận xét nào đúng?
+\choice{\True Minh sai dấu, kết quả đúng là $-{{a-b}}$}{Minh sai phần số, kết quả đúng là $-{{a+b}}$ \sai{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}}{Minh làm đúng \sai{Số nào có phần số tự nhiên lớn hơn? Tổng mang dấu của số ấy.}}
+\goiy{Phần số tự nhiên của $-{{a}}$ và của ${{b}}$, cái nào lớn hơn?}
+\loigiai{${{a}}>{{b}}$ nên tổng mang dấu của $-{{a}}$, tức là $(-{{a}})+{{b}}=-{{a-b}}$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Trừ số nguyên bằng cộng số đối}
-\muctieu{Viết $a-b=a+(-b)$ rồi cộng.}
+\muctieu{Đổi phép trừ thành phép cộng với số đối, $a-b=a+(-b)$, rồi tính.}
+\cannho{k6-b13:2}{Số đối, trục số}
+\cannho{k6-b4:2}{Phép trừ số tự nhiên}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Trừ $5$ là cộng $-5$ nên đi sang trái.}
-\hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=-3}}
-\lamhinh{Với $2-5=2+(-5)$, từ $2$ đi sang trái $5$ bước!}{Chuẩn! $2-5=-3$.}{Xuất phát từ $2$, đi sang trái.}
-\nhac{3}{Trừ số dương thì đi sang trái!}
-\nhac{-2}{Đếm lại số bước nhé!}
-\nhac{-4}{Đếm lại số bước nhé!}
-\quytac{Phép trừ}{Muốn trừ số nguyên $a$ cho số nguyên $b$, ta cộng $a$ với số đối của $b$, tức là \[a-b=a+(-b)\] \[5-(-3)=5+3=8\]}
-\tomtat{Muốn trừ số nguyên $a$ cho số nguyên $b$, ta cộng $a$ với số đối của $b$, tức là $a-b=a+(-b)$. Đặc biệt, trừ đi một số âm là cộng với số đối (dương) của nó, tức là $a-(-b)=a+b$.}
-\begin{thu}{$6-(-4)=?$}
-\dung{$10$}{Số đối của $-4$ là $4$ nên tính $6+4$.}
-\sai{$2$}{Trừ $-4$ là cộng với số nào?}
-\sai{$-10$}{Cộng hai số dương ra số gì?}
+% Giàn giáo: dãy hiệu giảm dần (5−6 = −1) → so với 5+(−6) trên trục số → dãy hiệu tăng dần (5−(−1) = 6) → thẻ
+% → Lật thẻ đổi phép trừ thành phép cộng (đọc hiểu) → tự làm 6−(−4) → 4−11 (trong ℕ không trừ được) → lưu ý.
+\cherry{Trừ dần theo hàng nhé, \ten!}
+\begin{thu}{$5-4=1$, $5-5=0$. Vậy $5-6=?$}
+\dung{$-1$}{Số trừ thêm $1$ thì hiệu bớt $1$. Dưới $0$ là $-1$.}
+\sai{Không trừ được}{Với số tự nhiên thì không. Với số nguyên, hiệu cứ bớt $1$ nữa.}
+\sai{$1$}{Hiệu đang giảm dần, $1$ rồi $0$, tiếp theo là số nào?}
 \end{thu}
+\cherry{Thử $5+(-6)$ trên trục số xem.}
+\hinhrieng{\hinhmau{truc-so}{tu=-3; den=7; thao=chon; dung=-1}}
+\lamhinh{Tính $5+(-6)$ nhé. Từ $5$ đi sang trái $6$ bước!}{Chuẩn! Cũng bằng $-1$.}{Cộng số âm thì đi sang trái.}
+\nhac{0}{Mới đi $5$ bước thôi, thêm $1$ bước nữa!}
+\nhac{-2}{Đếm lại, chỉ $6$ bước thôi!}
+\cherry{$5-6$ và $5+(-6)$ cùng bằng $-1$. Còn trừ số âm thì sao?}
+\begin{thu}{$5-1=4$, $5-0=5$. Vậy $5-(-1)=?$}
+\dung{$6$}{Số trừ bớt $1$ thì hiệu thêm $1$. Mà $6=5+1$.}
+\sai{$4$}{Hiệu đang tăng dần, $4$ rồi $5$, tiếp theo là số nào?}
+\sai{$-6$}{Hiệu đang tăng dần, $4$ rồi $5$, tiếp theo là số nào?}
+\end{thu}
+\cherry{Trừ $6$ là cộng $-6$, trừ $-1$ là cộng $1$. Cộng số đối!}
+\quytac{Phép trừ hai số nguyên}{Muốn trừ số nguyên $a$ cho số nguyên $b$, ta cộng $a$ với số đối của $b$. \[a-b=a+(-b)\] \[5-6=5+(-6)=-1\] \[5-(-1)=5+1=6\]}
+\cherry{Nối phép trừ với phép cộng bằng nó!}
+% Trò Nối ý (thay câu đọc hiểu "3 − (−8) viết thành phép cộng nào?"): bốn cặp cùng số 3 và 8, chỉ khác dấu.
+\hinhrieng{\hinhmau{noi-y}{cap=3-8|3+(-8); cap=3-(-8)|3+8; cap=(-3)-8|(-3)+(-8); cap=(-3)-(-8)|(-3)+8}}
+\lamhinh{Nối các thẻ bằng nhau!}{Chuẩn! Giữ số bị trừ, cộng với số đối của số trừ.}{Số đối của số trừ là số nào?}
+\nhac{3-8}{Số đối của $8$ là $-8$.}
+\nhac{3-(-8)}{Số đối của $-8$ là $8$.}
+\nhac{(-3)-8}{Giữ nguyên $-3$, số đối của $8$ là $-8$.}
+\nhac{(-3)-(-8)}{Giữ nguyên $-3$, số đối của $-8$ là $8$.}
+\cherry{Đổi thành phép cộng rồi tính nhé.}
+\begin{thu}{$6-(-4)=?$}
+\dung{$10$}{Số đối của $-4$ là $4$, nên $6-(-4)=6+4=10$.}
+\sai[k6-b13:2]{$2$}{Số đối của $-4$ là $4$ hay $-4$?}
+\sai{$-10$}{$6+4$ là cộng hai số dương mà!}
+\end{thu}
+\cherry{Ở số tự nhiên, $4-11$ không trừ được. Còn số nguyên?}
+\begin{thu}{$4-11=?$}
+\dung{$-7$}{$4+(-11)=-(11-4)=-7$.}
+\sai{$7$}{$4+(-11)$, số nào có phần số tự nhiên lớn hơn?}
+\sai{Không trừ được}{Đổi thành $4+(-11)$ là tính được!}
+\end{thu}
+\cherry{Số nguyên trừ số nguyên, lúc nào cũng được!}
+\luuy{Phép trừ trong tập hợp số nguyên luôn thực hiện được, kể cả khi số bị trừ nhỏ hơn số trừ.}
 
 \begin{ex}
 \vuasuc
@@ -161,15 +353,18 @@ Tổng nào sau đây bằng $0$?
 %@ dieukien: a != b
 Kết quả của phép tính ${{a}}-(-{{b}})$ là
 \choice{\True ${{a+b}}$}{${{a-b}}$ \sai{Trừ $-{{b}}$ là cộng với số nào?}}{$-{{a+b}}$ \sai{Cộng hai số dương ra số âm hay dương?}}
+\goiy{Đổi thành phép cộng với số đối của $-{{b}}$.}
 \loigiai{${{a}}-(-{{b}})={{a}}+{{b}}={{a+b}}$.}
 \end{ex}
 
 \begin{exfb}
+\vuasuc
 %@ a = ngaunhien(5, 20)
 %@ b = ngaunhien(25, 60)
 Tính ${{a}}-{{b}}$.
 \shortans{{{a-b}}}
-\saithuong{{{b-a}}}{Số bị trừ nhỏ hơn số trừ: hiệu âm hay dương?}
+\saithuong{{{b-a}}}{${{a}}+(-{{b}})$, số nào có phần số tự nhiên lớn hơn?}
+\goiy{Đổi thành ${{a}}+(-{{b}})$ rồi cộng hai số khác dấu.}
 \loigiai{${{a}}-{{b}}={{a}}+(-{{b}})=-({{b}}-{{a}})={{a-b}}$.}
 \end{exfb}
 
@@ -180,13 +375,15 @@ Tính ${{a}}-{{b}}$.
 Tính $(-{{a}})-{{b}}$.
 \shortans{{{-a-b}}}
 \saithuong{{{b-a}}}{Trừ ${{b}}$ là cộng với số nào?}
-\saithuong{{{a+b}}}{Tổng hai số âm mang dấu gì?}
+\saithuong{{{a+b}}}{Tổng hai số nguyên âm là số âm hay dương?}
+\goiy{Đổi thành $(-{{a}})+(-{{b}})$.}
 \loigiai{$(-{{a}})-{{b}}=(-{{a}})+(-{{b}})={{-a-b}}$.}
 \end{exfb}
 
 \begin{ex}
 Với hai số nguyên $a,\ b$, hiệu $a-b$ bằng
-\choice{\True $a+(-b)$}{$a+b$ \sai{Trừ $b$ là cộng với số nào?}}{$-a+b$ \sai{Số bị trừ $a$ có đổi dấu không?}}{$b-a$ \sai{Phép trừ có đổi chỗ hai số được không?}}
+\choice{\True $a+(-b)$}{$a+b$ \sai{Trừ $b$ là cộng với số nào?}}{$(-a)+b$ \sai{Số bị trừ $a$ có đổi dấu không?}}{$b-a$ \sai{Đổi chỗ hai số thì hiệu có giữ nguyên không? Thử $5-3$ và $3-5$.}}
+\goiy{Trừ đi một số là cộng với số đối của nó.}
 \loigiai{Muốn trừ $a$ cho $b$, ta cộng $a$ với số đối của $b$, tức là $a-b=a+(-b)$.}
 \end{ex}
 
@@ -194,43 +391,126 @@ Với hai số nguyên $a,\ b$, hiệu $a-b$ bằng
 %@ a = ngaunhien(10, 20)
 %@ b = ngaunhien(2, 9)
 Bạn Minh tính $(-{{a}})-(-{{b}})=-{{a+b}}$. Kết quả đúng là
-\choice{\True $-{{a-b}}$}{$-{{a+b}}$ \sai{Trừ một số âm: số đối của số trừ là âm hay dương?}}{${{a-b}}$ \sai{Số có phần số tự nhiên lớn hơn là số âm hay dương?}}{${{a+b}}$ \sai{Khác dấu: cộng hay trừ hai phần số tự nhiên?}}
+\choice{\True $-{{a-b}}$}{$-{{a+b}}$ \sai{Trừ một số âm thì đổi thành cộng số âm hay số dương?}}{${{a-b}}$ \sai{Số nào có phần số tự nhiên lớn hơn, số âm hay số dương?}}{${{a+b}}$ \sai{Khác dấu thì cộng hay trừ hai phần số tự nhiên?}}
+\goiy{Đổi thành $(-{{a}})+{{b}}$ rồi cộng hai số khác dấu.}
 \loigiai{$(-{{a}})-(-{{b}})=(-{{a}})+{{b}}=-({{a}}-{{b}})=-{{a-b}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+%@ c = ngaunhien(2, 9)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True ${{a}}-{{b}}={{a-b}}$}{${{a}}-(-{{c}})={{a-c}}$}{\True $(-{{c}})-(-{{c}})=0$}{Phép trừ ${{a}}-{{b}}$ không thực hiện được trong tập hợp số nguyên}
+\goiy{Đổi mỗi phép trừ thành phép cộng với số đối.}
+\loigiai{${{a}}-{{b}}={{a}}+(-{{b}})={{a-b}}$. ${{a}}-(-{{c}})={{a}}+{{c}}={{a+c}}$. $(-{{c}})-(-{{c}})=(-{{c}})+{{c}}=0$. Phép trừ số nguyên luôn thực hiện được.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 20)
+%@ b = a + ngaunhien(2, 20)
+Tính $(-{{a}})-(-{{b}})$.
+\shortans{{{b-a}}}
+\saithuong{{{-a-b}}}{Trừ $-{{b}}$ là cộng với số nào?}
+\saithuong{{{a-b}}}{Số nào có phần số tự nhiên lớn hơn, số âm hay số dương?}
+\goiy{Đổi thành $(-{{a}})+{{b}}$.}
+\loigiai{$(-{{a}})-(-{{b}})=(-{{a}})+{{b}}={{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+Hiệu nào có kết quả là số dương?
+\choice{\True ${{a}}-(-{{b}})$}{${{a}}-{{b}}$ \sai{Đổi thành ${{a}}+(-{{b}})$, số nào có phần số tự nhiên lớn hơn?}}{$(-{{a}})-{{b}}$ \sai{Đổi thành $(-{{a}})+(-{{b}})$, hai số âm cộng lại ra số gì?}}{$(-{{b}})-(-{{a}})$ \sai{Đổi thành $(-{{b}})+{{a}}$, số nào có phần số tự nhiên lớn hơn?}}
+\goiy{Đổi từng hiệu thành phép cộng với số đối, rồi xem dấu.}
+\loigiai{${{a}}-(-{{b}})={{a}}+{{b}}={{a+b}}$, là số dương. Ba hiệu còn lại lần lượt bằng ${{a-b}}$, ${{-a-b}}$, ${{a-b}}$, đều âm.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Giải bài toán nhiệt độ, độ cao}
-\muctieu{Dùng cộng, trừ số nguyên trong bài toán thực tiễn.}
+\muctieu{Lập phép cộng, trừ số nguyên cho bài toán nhiệt độ, độ cao, lãi lỗ.}
+\cannho{k6-b13:1}{Số âm chỉ tiền nợ, nhiệt độ, độ cao}
 \yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính về số nguyên (ví dụ: tính lỗ lãi khi buôn bán,...).}
+% Tăng: bước nhảy sang phải; giảm: Thử ngay → thẻ Tăng, giảm → kéo thả phép tính của thợ lặn (đọc hiểu, thay ví dụ) → tự làm
+% → đếm bước từ −3 đến 5 → thẻ Độ thay đổi → Ai nói sai? → khép vòng gian hàng (tinh-buoc) → Két sắt.
+\cherry{Sa Pa sáng $-3^\circ\mathrm{C}$, trưa tăng thêm $5^\circ\mathrm{C}$.}
 \hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=2}}
-\lamhinh{Sáng $-3^\circ\mathrm{C}$, trưa tăng $5^\circ\mathrm{C}$. Chạm nhiệt độ trưa!}{Chuẩn! $(-3)+5=2$.}{Tăng nhiệt độ: đi sang phải.}
-\nhac{-2}{Đếm đủ $5$ bước nhé!}
-\nhac{5}{Xuất phát từ $-3$ nhé!}
-\nhac{-4}{Tăng thì đi sang phải!}
-\quytac{Lập phép tính}{Tăng, lên cao, thu vào: cộng. \\ Giảm, xuống sâu, chi ra: trừ.}
-\vidu{Thợ lặn ở độ cao $-5$ m, lặn xuống thêm $3$ m.}{$(-5)-3=-8$ (m).}
-\vidu{Từ $-3^\circ\mathrm{C}$ lên $5^\circ\mathrm{C}$, tăng bao nhiêu độ?}{Lấy sau trừ trước: \\ $5-(-3)=8$ ($^\circ\mathrm{C}$).}
-\begin{thu}{Đang $2^\circ\mathrm{C}$, giảm $6^\circ\mathrm{C}$. Còn?}
+\lamhinh{Nhiệt độ tăng thì đi sang phải. Chạm nhiệt độ buổi trưa!}{Chuẩn! $(-3)+5=2$, trưa $2^\circ\mathrm{C}$.}{Xuất phát từ $-3$, đi sang phải $5$ bước.}
+\nhac{5}{Xuất phát từ $-3$, không phải từ $0$!}
+\nhac{1}{Đếm đủ $5$ bước nhé!}
+\nhac{3}{Đếm lại, chỉ $5$ bước thôi!}
+\cherry{Tối đến, nhiệt độ giảm $6^\circ\mathrm{C}$.}
+\begin{thu}{Trưa $2^\circ\mathrm{C}$, tối giảm $6^\circ\mathrm{C}$. Tối mấy độ?}
 \dung{$-4^\circ\mathrm{C}$}{$2-6=2+(-6)=-4$.}
-\sai{$4^\circ\mathrm{C}$}{Giảm $6$ độ từ $2$ độ: qua $0^\circ\mathrm{C}$ chưa?}
-\sai{$-8^\circ\mathrm{C}$}{Xuất phát từ $2^\circ\mathrm{C}$ hay $-2^\circ\mathrm{C}$?}
+\sai{$4^\circ\mathrm{C}$}{$2-6$, số bị trừ nhỏ hơn số trừ, hiệu âm hay dương?}
+\sai{$-8^\circ\mathrm{C}$}{Xuất phát từ $2^\circ\mathrm{C}$ chứ không phải $-2^\circ\mathrm{C}$!}
 \end{thu}
-\cherry{Nhớ tối hôm đó $-5^\circ\mathrm{C}$ không?}
-\begin{thu}{Tối $-5^\circ\mathrm{C}$, trưa hôm sau $7^\circ\mathrm{C}$. Tăng bao nhiêu độ?}
-\dung{$12^\circ\mathrm{C}$}{$7-(-5)=7+5=12$.}
-\sai{$2^\circ\mathrm{C}$}{Lấy sau trừ trước, tức $7-(-5)$.}
-\sai{$-12^\circ\mathrm{C}$}{Tăng mà!}
+\cherry{Tăng thì cộng, giảm thì trừ.}
+\quytac{Tăng, giảm}{Một đại lượng (nhiệt độ, độ cao, số tiền) đang có giá trị $a$, và $b$ là số tự nhiên. \\ Tăng thêm $b$ đơn vị (nóng lên, lên cao, lãi) thì giá trị mới là $a+b$. \\ Giảm đi $b$ đơn vị (lạnh đi, xuống thấp, lỗ) thì giá trị mới là $a-b$.}
+\cherry{Thợ lặn đang ở độ cao $-6$ m. Phép tính nào?}
+\hinhrieng{\hinhmau{phan-loai}{o=Lặn xuống $4$ m: (-6)-4; o=Nổi lên $4$ m: (-6)+4; o=Nổi lên $6$ m: (-6)+6}}
+\lamhinh{Kéo mỗi phép tính vào đúng ô!}{Chuẩn! Lên cao thì cộng, xuống sâu thì trừ.}{Lên cao thì độ cao tăng, xuống sâu thì giảm.}
+\nhac{(-6)-4}{Trừ đi $4$ là độ cao giảm, tức là lặn xuống!}
+\nhac{(-6)+4}{Cộng $4$ là độ cao tăng $4$ m.}
+\nhac{(-6)+6}{Cộng $6$ là độ cao tăng $6$ m.}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Đang $-2^\circ\mathrm{C}$, giảm thêm $7^\circ\mathrm{C}$. Còn mấy độ?}
+\dung{$-9^\circ\mathrm{C}$}{$(-2)-7=(-2)+(-7)=-9$.}
+\sai{$5^\circ\mathrm{C}$}{Giảm thì trừ, tính $(-2)-7$ nhé.}
+\sai{$9^\circ\mathrm{C}$}{Giảm nhiệt độ mà lại ấm hơn sao?}
 \end{thu}
+\cherry{Từ $-3^\circ\mathrm{C}$ lên $5^\circ\mathrm{C}$ là tăng mấy độ?}
+\begin{thu}{Trên trục số, từ $-3$ đến $5$ là mấy bước?}
+\dung{$8$ bước}{$3$ bước tới $0$, thêm $5$ bước tới $5$.}
+\sai{$2$ bước}{Đếm cả $3$ bước từ $-3$ về $0$ nữa!}
+\sai{$5$ bước}{Đó mới từ $0$ tới $5$ thôi.}
+\end{thu}
+\cherry{$8=5-(-3)$. Lấy nhiệt độ sau trừ nhiệt độ trước!}
+\quytac{Độ thay đổi}{Một đại lượng đổi từ giá trị $a$ (lúc trước) thành giá trị $c$ (lúc sau) thì độ thay đổi là $c-a$. \\ Kết quả dương là tăng, kết quả âm là giảm. \[5-(-3)=8\ \text{(tăng}\ 8^\circ\mathrm{C)}\]}
+\cherry{Đêm $-2^\circ\mathrm{C}$, trưa $7^\circ\mathrm{C}$. Ai nói sai?}
+% Trò Ai nói sai? (thay câu thử "đêm −2, trưa 7, tăng mấy độ?"): lỗi lấy 7 − 2, lỗi lấy trước trừ sau.
+\hinhrieng{\hinhmau{noi-sai}{de=7-(-2); ban=An: Nhiệt độ tăng $9$ độ; ban=!Bình: Nhiệt độ tăng $5$ độ; ban=Chi: Bằng $7+2$; ban=!Dũng: Bằng $(-2)-7$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $7-(-2)=7+2=9$, tăng $9$ độ.}{Lấy nhiệt độ sau trừ nhiệt độ trước.}
+\nhac{Bình}{Trừ $-2$ là cộng $2$, không phải trừ $2$!}
+\nhac{Dũng}{Lấy sau trừ trước, tức là $7-(-2)$.}
+\nhac{An}{$7-(-2)=7+2=9$.}
+\nhac{Chi}{Số đối của $-2$ là $2$.}
+\cherry{Nhớ gian hàng lớp tớ không? Lỗ, lỗ, rồi lãi.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(-20)+(-30)+70}}
+\lamhinh{Tính chung ba ngày! Chạm phép làm trước.}{Chuẩn! Ba ngày lãi $20$ nghìn đồng.}{Cộng lần lượt từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): cộng cùng dấu (trạm 1) → cộng khác dấu (trạm 2) → trừ số âm (trạm 3) → độ thay đổi (trạm 4).
+% Bộ số mới. Số nhiễu là lỗi thật: sai dấu, cộng thay trừ phần số, trừ thay cộng số đối, lấy trước trừ sau.
+\hinhrieng{\hinhmau{ket-sat}{cau=Tính $(-7)+(-9)=a$, tìm $a$|-16|16, -2; cau=Tính $a+25=b$, tìm $b$|9|-41, -9; cau=Tính $b-(-6)=c$, tìm $c$|15|3, -15; cau=Từ $-4$ độ lên $c$ độ là tăng mấy?|19|11, -19}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Hai số âm: cộng phần số tự nhiên, đặt dấu $-$.}
+\nhac{2}{Khác dấu: lấy $25-16$, dấu của số có phần số tự nhiên lớn hơn.}
+\nhac{3}{Trừ $-6$ là cộng $6$.}
+\nhac{4}{Lấy nhiệt độ sau trừ nhiệt độ trước, $c-(-4)$.}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(10, 15)
 Nhiệt độ buổi sáng ở Sa Pa là $-{{a}}^\circ\mathrm{C}$. Đến trưa, nhiệt độ tăng thêm ${{b}}^\circ\mathrm{C}$. Nhiệt độ buổi trưa là
-\choice{\True ${{b-a}}^\circ\mathrm{C}$}{$-{{a+b}}^\circ\mathrm{C}$ \sai{Tăng nhiệt độ: cộng hay trừ?}}{${{a+b}}^\circ\mathrm{C}$ \sai{Nhiệt độ buổi sáng là số âm hay dương?}}{$-{{b-a}}^\circ\mathrm{C}$ \sai{Số có phần số tự nhiên lớn hơn là số âm hay dương?}}
-\loigiai{$(-{{a}})+{{b}}={{b}}-{{a}}={{b-a}}$, nhiệt độ buổi trưa là ${{b-a}}^\circ\mathrm{C}$.}
+\choice{\True ${{b-a}}^\circ\mathrm{C}$}{$-{{a+b}}^\circ\mathrm{C}$ \sai{Nhiệt độ tăng thì cộng hay trừ?}}{${{a+b}}^\circ\mathrm{C}$ \sai{Nhiệt độ buổi sáng là số âm hay dương?}}{$-{{b-a}}^\circ\mathrm{C}$ \sai{Số nào có phần số tự nhiên lớn hơn, số âm hay số dương?}}
+\goiy{Tăng thì cộng. Tính $(-{{a}})+{{b}}$.}
+\loigiai{$(-{{a}})+{{b}}={{b}}-{{a}}={{b-a}}$. Nhiệt độ buổi trưa là ${{b-a}}^\circ\mathrm{C}$.}
 \end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(5, 20)
+%@ b = ngaunhien(2, 9)
+Nhiệt độ trong một tủ đông đang là $-{{a}}^\circ\mathrm{C}$. Bật nút lạnh hơn, nhiệt độ giảm thêm ${{b}}^\circ\mathrm{C}$. Nhiệt độ mới của tủ là bao nhiêu độ C?
+\shortans{{{-a-b}}}
+\saithuong{{{b-a}}}{Giảm nhiệt độ thì cộng hay trừ?}
+\saithuong{{{a+b}}}{Tủ đông đang dưới $0^\circ\mathrm{C}$, lại giảm thêm, nhiệt độ âm hay dương?}
+\goiy{Giảm thì trừ. Tính $(-{{a}})-{{b}}$.}
+\loigiai{$(-{{a}})-{{b}}=(-{{a}})+(-{{b}})={{-a-b}}$ ($^\circ\mathrm{C}$).}
+\end{exfb}
 
 \begin{exfb}
 %@ a = ngaunhien(5, 15)
@@ -241,31 +521,57 @@ Một thợ lặn đang ở độ cao $-{{a}}$ m so với mực nước biển. 
 \shortans{{{-a-b+c}}}
 \saithuong{{{-a+b+c}}}{Lặn xuống thì độ cao tăng hay giảm?}
 \saithuong{{{-a-b-c}}}{Nổi lên thì độ cao tăng hay giảm?}
-\loigiai{$(-{{a}})-{{b}}+{{c}}={{-a-b+c}}$ (m).}
+\goiy{Lặn xuống thì trừ, nổi lên thì cộng. Tính lần lượt từ trái sang phải.}
+\loigiai{$(-{{a}})-{{b}}+{{c}}={{-a-b}}+{{c}}={{-a-b+c}}$ (m).}
 \end{exfb}
 
 \begin{ex}
 %@ a = ngaunhien(2, 6)
 %@ b = ngaunhien(7, 12)
-Tài khoản của ông Ba đang có ${{a}}$ triệu đồng. Ông rút ${{b}}$ triệu đồng (ngân hàng cho rút quá số dư). Số dư mới (triệu đồng) là
-\choice{\True ${{a-b}}$}{${{b-a}}$ \sai{Rút nhiều hơn số đang có thì số dư âm hay dương?}}{${{a+b}}$ \sai{Rút tiền: cộng hay trừ?}}{$-{{a+b}}$ \sai{Phần số tự nhiên của hiệu là bao nhiêu?}}
-\loigiai{${{a}}-{{b}}={{a-b}}$ nên ông Ba đang nợ ngân hàng ${{b-a}}$ triệu đồng.}
+Tài khoản của ông Ba đang có ${{a}}$ triệu đồng. Ông rút ${{b}}$ triệu đồng (ngân hàng cho rút quá số tiền đang có). Số tiền trong tài khoản (triệu đồng) lúc này là
+\choice{\True ${{a-b}}$}{${{b-a}}$ \sai{Rút nhiều hơn số đang có thì số tiền trong tài khoản âm hay dương?}}{${{a+b}}$ \sai{Rút tiền thì cộng hay trừ?}}{$-{{a+b}}$ \sai{Đổi thành ${{a}}+(-{{b}})$, khác dấu thì cộng hay trừ hai phần số tự nhiên?}}
+\goiy{Rút tiền thì số tiền giảm. Tính ${{a}}-{{b}}$.}
+\loigiai{${{a}}-{{b}}={{a}}+(-{{b}})={{a-b}}$, nghĩa là ông Ba đang nợ ngân hàng ${{b-a}}$ triệu đồng.}
 \end{ex}
 
 \begin{exfb}
 Nhà toán học Pythagore sinh năm $-570$ (năm $570$ trước Công nguyên), nhà toán học Archimedes sinh năm $-287$. Pythagore sinh trước Archimedes bao nhiêu năm?
 \shortans{283}
-\saithuong{857}{Trừ đi một số âm thì làm thế nào?}
-\saithuong{-283}{Số năm là số âm hay dương?}
-\loigiai{$(-287)-(-570)=-287+570=283$ (năm).}
+\saithuong{857}{Trừ đi một số âm là cộng với số đối của nó. Kiểm tra lại dấu nhé.}
+\saithuong{-283}{Lấy năm sau trừ năm trước, tức là $(-287)-(-570)$.}
+\goiy{Lấy năm sinh của Archimedes trừ năm sinh của Pythagore.}
+\loigiai{$(-287)-(-570)=(-287)+570=570-287=283$ (năm).}
 \end{exfb}
 
 \begin{extf}
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(3, 12)
 %@ dieukien: b > a
-Nhiệt độ trên đỉnh núi lúc 6 giờ là $-{{a}}^\circ\mathrm{C}$, lúc 12 giờ là ${{b}}^\circ\mathrm{C}$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Từ 6 giờ đến 12 giờ, nhiệt độ tăng ${{a+b}}^\circ\mathrm{C}$}{Từ 6 giờ đến 12 giờ, nhiệt độ tăng ${{b-a}}^\circ\mathrm{C}$}{\True Độ tăng nhiệt độ tính bằng ${{b}}-(-{{a}})$}{Lúc 6 giờ ấm hơn lúc 12 giờ}
-\loigiai{Độ tăng là ${{b}}-(-{{a}})={{b}}+{{a}}={{a+b}}$ ($^\circ\mathrm{C}$). $-{{a}}<{{b}}$ nên lúc 6 giờ lạnh hơn.}
+Nhiệt độ trên đỉnh núi lúc $6$ giờ là $-{{a}}^\circ\mathrm{C}$, lúc $12$ giờ là ${{b}}^\circ\mathrm{C}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Từ $6$ giờ đến $12$ giờ, nhiệt độ tăng ${{a+b}}^\circ\mathrm{C}$}{Từ $6$ giờ đến $12$ giờ, nhiệt độ tăng ${{b-a}}^\circ\mathrm{C}$}{\True Độ thay đổi nhiệt độ tính bằng ${{b}}-(-{{a}})$}{Lúc $6$ giờ ấm hơn lúc $12$ giờ}
+\goiy{Độ thay đổi bằng nhiệt độ sau trừ nhiệt độ trước.}
+\loigiai{Độ thay đổi là ${{b}}-(-{{a}})={{b}}+{{a}}={{a+b}}$ ($^\circ\mathrm{C}$), dương nên nhiệt độ tăng. $-{{a}}<{{b}}$ nên lúc $6$ giờ lạnh hơn.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 20)
+%@ b = ngaunhien(2, 30)
+%@ c = ngaunhien(2, 20)
+%@ dieukien: a != b && b != c
+Một cửa hàng tháng thứ nhất lỗ ${{a}}$ triệu đồng, tháng thứ hai lãi ${{b}}$ triệu đồng, tháng thứ ba lỗ ${{c}}$ triệu đồng. Ghi lãi bằng số dương, lỗ bằng số âm. Tính chung ba tháng, kết quả kinh doanh (triệu đồng) là số nào?
+\shortans{{{b-a-c}}}
+\saithuong{{{a+b+c}}}{Tiền lỗ ghi bằng số âm hay số dương?}
+\saithuong{{{b-a+c}}}{Tháng thứ ba lỗ thì ghi bằng số âm hay số dương?}
+\goiy{Tính $(-{{a}})+{{b}}+(-{{c}})$ lần lượt từ trái sang phải.}
+\loigiai{$(-{{a}})+{{b}}+(-{{c}})={{b-a}}+(-{{c}})={{b-a-c}}$ (triệu đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(10, 20)
+%@ b = ngaunhien(2, 9)
+Một con chim đang bay ở độ cao ${{a}}$ m, một con cá đang bơi ở độ cao $-{{b}}$ m. Con chim ở cao hơn con cá bao nhiêu mét?
+\choice{\True ${{a+b}}$}{${{a-b}}$ \sai{Lấy ${{a}}-(-{{b}})$, trừ $-{{b}}$ là cộng với số nào?}}{${{b-a}}$ \sai{Lấy độ cao của chim trừ độ cao của cá, tức là ${{a}}-(-{{b}})$.}}{$-{{a+b}}$ \sai{Chim ở cao hơn, khoảng chênh là số dương.}}
+\goiy{Lấy độ cao của chim trừ độ cao của cá.}
+\loigiai{${{a}}-(-{{b}})={{a}}+{{b}}={{a+b}}$ (m).}
+\end{ex}
 \end{tram}

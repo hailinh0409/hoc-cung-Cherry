@@ -98,14 +98,15 @@ export const phanLoaiFinish = (p, state) => ckXongDat(state, p.vao);
 
 export function phanLoai(p, state = {}, { live = false } = {}) {
   const th = state.th || ckTh({}), g = plGeo(p, th, live), pick = th.pick >= 0 ? th.pick : -1;
+  // Nhãn ô: MỘT cỡ chữ chung cho mọi ô (cỡ của nhãn chật nhất), không co từng nhãn một (học thử k8-b1 01/12/2026: chữ to nhỏ lệch nhau)
+  const FO = Math.min(17, ...g.boxes.map((b, k) => { const lw = ctDoanRong(p.o[k], 17, true); return lw > b.w - 12 ? Math.max(11, 17 * (b.w - 12) / lw) : 17; }));
   const slots = g.boxes.map(b => [ckR(b.x), ckR(b.y), ckR(b.w), ckR(b.h)]);
   let svg = `<svg class="th hs hs-pl" viewBox="0 0 ${PL_W} ${ckR(g.H)}" role="img" aria-label="Phân loại thẻ vào ${p.o.length} ô" data-slots='${JSON.stringify(slots)}'>`;
   g.boxes.forEach((b, k) => {
     const ink = PL_INK[k % 7], glow = live && pick >= 0 && th.wrongs >= 2 && p.vao[pick] === k;
-    const lw = ctDoanRong(p.o[k], 17, true), F = lw > b.w - 12 ? Math.max(11, 17 * (b.w - 12) / lw) : 17;
     svg += `<rect x="${ckR(b.x)}" y="${ckR(b.y)}" width="${ckR(b.w)}" height="${ckR(b.h)}" rx="12" fill="${PL_FILL[k % 7]}" stroke="${glow ? '#f08a24' : ink}" stroke-width="${glow ? 4 : 2.5}"${live && pick >= 0 && !glow ? ' stroke-dasharray="7 4"' : ''}/>` +
       `<path d="M${ckR(b.x + 8)} ${ckR(b.y + PL_HEAD - 2)}H${ckR(b.x + b.w - 8)}" stroke="${ink}" stroke-opacity=".35" stroke-width="1.5"/>` +
-      ctSvg(p.o[k], b.x + b.w / 2, b.y + PL_HEAD / 2 - 1, ckR(F), { fill: ink, chu: true });
+      ctSvg(p.o[k], b.x + b.w / 2, b.y + PL_HEAD / 2 - 1, ckR(FO), { fill: ink, chu: true });
     // cả ô là chỗ chạm (đặt thẻ đang cầm); không có transform nên không kéo được ô
     if (live) svg += `<g class="th-tok hs-tok live pl-box" data-tok="${PL_BOX + k}" tabindex="0" role="button" aria-label="Ô ${ctNoi(p.o[k])}"><rect class="hs-hit" x="${ckR(b.x)}" y="${ckR(b.y)}" width="${ckR(b.w)}" height="${ckR(b.h)}" rx="12"/></g>`;
   });

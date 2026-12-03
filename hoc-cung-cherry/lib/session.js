@@ -1,25 +1,26 @@
 import 'server-only';
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
-import { admin } from './supabase/admin';
+import { admin } from './db/admin';
 
 const NAME = 'cherry_s';
 const DAYS = 60;
 const key = () => {
   const k = process.env.SESSION_SECRET;
-  if (!k || k.length < 32) throw Object.assign(new Error('Máy chủ chưa cấu hình SESSION_SECRET (cần ít nhất 32 ký tự) trong Vercel → Settings → Environment Variables.'), { config: true });
+  if (!k || k.length < 32) throw Object.assign(new Error('Máy chủ chưa cấu hình SESSION_SECRET (cần ít nhất 32 ký tự) (Cloudflare: npx wrangler secret put SESSION_SECRET; trên máy: file .dev.vars).'), { config: true });
   return k;
 };
 const sign = s => crypto.createHmac('sha256', key()).update(s).digest('base64url');
 
-export function setSession(acc) {
+// Next 15: cookies() trả lời hứa, phải await (03/12/2026)
+export async function setSession(acc) {
   const body = Buffer.from(JSON.stringify({ id: acc.id, r: acc.role, e: Date.now() + DAYS * 864e5 })).toString('base64url');
-  cookies().set(NAME, `${body}.${sign(body)}`, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: DAYS * 86400 });
+  (await cookies()).set(NAME, `${body}.${sign(body)}`, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: DAYS * 86400 });
 }
-export function clearSession() { cookies().set(NAME, '', { path: '/', maxAge: 0 }); }
+export async function clearSession() { (await cookies()).set(NAME, '', { path: '/', maxAge: 0 }); }
 
-function readCookie() {
-  const v = cookies().get(NAME)?.value || '';
+async function readCookie() {
+  const v = (await cookies()).get(NAME)?.value || '';
   const [body, sig] = v.split('.');
   if (!body || !sig) return null;
   const good = sign(body);
@@ -29,7 +30,7 @@ function readCookie() {
 
 // Tài khoản đang đăng nhập (kiểm tra lại trong cơ sở dữ liệu: còn hoạt động không)
 export async function getAccount() {
-  const s = readCookie();
+  const s = await readCookie();
   if (!s) return null;
   const { data } = await admin().from('ltt_accounts').select('id,role,name,khoi,mon,is_default,active').eq('id', s.id).maybeSingle();
   return data && data.active ? data : null;

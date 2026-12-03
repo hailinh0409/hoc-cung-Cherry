@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 import { CHAT_SETTING_KEY, chatGrades, inspectChatSource } from '@/lib/chat-source';
 import { SPECIAL_TOPIC } from '@/lib/topics';

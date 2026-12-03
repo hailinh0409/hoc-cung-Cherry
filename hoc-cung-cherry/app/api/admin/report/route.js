@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 
 // Giáo viên xử lý báo lỗi: ids là danh sách (các bạn cùng báo một câu được xử lý một lần)

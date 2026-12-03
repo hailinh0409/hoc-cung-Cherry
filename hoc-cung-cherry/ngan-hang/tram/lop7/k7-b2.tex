@@ -1,288 +1,574 @@
 % =====================================================================
-% Toán 7 · Bài 2 (KNTT): Cộng, trừ, nhân, chia số hữu tỉ. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k7.md. Lời Cherry ít chữ nhất có thể.
-% Chưa có hình mẫu hợp (phép tính phân số): các màn kiến thức chỉ có chữ.
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k7-b2), thêm lời nhắc không lộ đáp án.
+% Toán 7 · Bài 2 (KNTT): Cộng, trừ, nhân, chia số hữu tỉ.
+% Câu chuyện xuyên suốt: Minh có 1,5 lít nước cam, pha thêm 3/4 lít nước cốt rồi rót đều vào các cốc, mỗi cốc 3/8 lít (ảnh tinh-huong/k7-b2.webp).
+%   Trạm 1 tính tổng lượng nước cam 1,5 + 3/4 = 9/4 (lít); trạm 4 khép vòng chia đều 9/4 : 3/8 = 6 (cốc).
+% Trò Góc đố: trạm 1 Lật thẻ (phép tính ↔ kết quả) + Ai nói sai? (tính 0,25 - 3/4);
+%   trạm 2 Phân loại (tích dương / tích âm) + Ai nói sai? (tính -2/3 : (-4));
+%   trạm 3 Lật thẻ (cặp có tổng là số nguyên) + Ai nói sai? (tính hợp lí phân phối);
+%   trạm 4 Phân loại (ý nghĩa từng biểu thức) + Két sắt cuối bài (nối đủ 4 trạm).
+% Mỗi trạm 8 câu lấy sao (2 \vuasuc, 3 câu exfb có tham số), mọi câu có \goiy.
+% \cannho dùng: k6-b4:4, k6-b5:4, k6-b14:2, k6-b14:3, k6-b16:1, k6-b16:2, k6-b16:4, k7-b1:3.
 % Mã bài: k7-b2 · phan: dai-so
 % =====================================================================
 \chude{Cộng, trừ, nhân, chia số hữu tỉ}
 
 \begin{lythuyet}
-\quytac{Cộng, trừ số hữu tỉ}{Viết các số hữu tỉ dưới dạng phân số cùng mẫu dương rồi cộng, trừ tử; hoặc cùng đưa về số thập phân rồi tính.}
-\quytac{Nhân, chia số hữu tỉ}{$\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{a\cdot c}{b\cdot d}$; $\dfrac{a}{b}:\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}$ (với $c\ne 0$). Tích hai số cùng dấu là số dương, khác dấu là số âm.}
-\tinhchat{Tính chất của phép tính}{Phép cộng và phép nhân số hữu tỉ có tính chất giao hoán, kết hợp; phép nhân phân phối đối với phép cộng, tức là $a\cdot(b+c)=a\cdot b+a\cdot c$.}
-\luuy{Số nghịch đảo của $x\ne 0$ là $\dfrac{1}{x}$; tích của $x$ và số nghịch đảo của nó bằng $1$. Số $0$ không có số nghịch đảo.}
+\quytac{Cộng, trừ hai số hữu tỉ}{Ta có thể cộng, trừ hai số hữu tỉ $x$, $y$ bằng cách viết chúng dưới dạng hai phân số có cùng một mẫu dương rồi áp dụng quy tắc cộng, trừ phân số. \\ Khi hai số hữu tỉ đều viết được dưới dạng số thập phân (với ít chữ số sau dấu phẩy) thì ta có thể cộng, trừ hai số thập phân đó.}
+\quytac{Nhân, chia hai số hữu tỉ}{Viết hai số hữu tỉ dưới dạng phân số $\frac{a}{b}$ và $\frac{c}{d}$ ($a,\,b,\,c,\,d\in\mathbb{Z}$, $b\ne 0$, $d\ne 0$), ta có \\ Phép nhân \[\frac{a}{b}\cdot\frac{c}{d}=\frac{a\cdot c}{b\cdot d}\] Phép chia (với $c\ne 0$) \[\frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}\]}
+\tinhchat{Tính chất của phép cộng và phép nhân trong $\mathbb{Q}$}{Với mọi số hữu tỉ $a$, $b$, $c$, ta có \\ Giao hoán, $a + b = b + a$ và $a\cdot b = b\cdot a$. \\ Kết hợp, $(a + b) + c = a + (b + c)$ và $(a\cdot b)\cdot c = a\cdot(b\cdot c)$. \\ Cộng với số $0$ và số đối, $a + 0 = a$ và $a + (-a) = 0$. \\ Nhân với $1$ và phân phối, $a\cdot 1 = a$ và $a\cdot(b + c) = a\cdot b + a\cdot c$.}
+\quytac{Giải bài toán thực tiễn với số hữu tỉ}{Bước $1$, đọc kĩ đề, đổi các số đo về cùng một đơn vị (chẳng hạn đổi phút sang giờ). \\ Bước $2$, lập phép tính theo tình huống (thêm vào thì cộng, bớt đi thì trừ, lặp lại nhiều phần bằng nhau thì nhân, chia đều thì chia). \\ Bước $3$, đưa số hữu tỉ về cùng dạng phân số hoặc số thập phân rồi tính, ghi đơn vị cho kết quả.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Cộng, trừ số hữu tỉ}
-\muctieu{Đưa về phân số cùng mẫu (hoặc số thập phân) rồi cộng, trừ.}
+\muctieu{Cộng, trừ hai số hữu tỉ bằng cách đưa về phân số cùng mẫu hoặc số thập phân.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc với số hữu tỉ trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Chào \ten! Thùng có $2{,}5$ kg gạo, mẹ dùng $\dfrac{3}{4}$ kg. Còn mấy kg?}
-\quytac{Cộng, trừ}{Viết các số thành phân số cùng mẫu dương, rồi cộng (trừ) các tử, giữ nguyên mẫu: \[\dfrac{a}{m}+\dfrac{b}{m}=\dfrac{a+b}{m}\] \[\dfrac{a}{m}-\dfrac{b}{m}=\dfrac{a-b}{m}\]}
-\vidu{Tính $-0{,}5+\dfrac{2}{3}$.}{$-\dfrac{1}{2}+\dfrac{2}{3}$ \\ $-\dfrac{3}{6}+\dfrac{4}{6}$ \\ $\dfrac{1}{6}$}
-\begin{thu}{$-\dfrac{1}{5}+\dfrac{3}{5}=\;?$}
-\dung{$\dfrac{2}{5}$}{$-1+3=2$, giữ mẫu $5$.}
-\sai{$\dfrac{2}{10}$}{Cùng mẫu thì giữ nguyên mẫu!}
-\sai{$-\dfrac{4}{5}$}{$-1+3$ bằng mấy?}
+\cannho{k6-b14:2}{Cộng hai số nguyên khác dấu}
+\cannho{k6-b14:3}{Trừ số nguyên bằng cộng số đối}
+\cannho{k7-b1:3}{Tìm số đối của số hữu tỉ}
+\anh{tinh-huong/k7-b2.webp}{Hai bình đo thể tích chứa nước cam đặt trên bàn gỗ cạnh mấy chiếc cốc thủy tinh}
+\cherry{Chào \ten! Minh pha nước cam với nước cốt. Được mấy lít?}
+\begin{thu}{Để tính $1{,}5 + \frac{3}{4}$, ta đổi $1{,}5$ thành phân số có mẫu bằng $4$ là bao nhiêu?}
+\dung{$\frac{6}{4}$}{$1{,}5 = \frac{15}{10} = \frac{3}{2} = \frac{6}{4}$.}
+\sai{$\frac{15}{4}$}{$1{,}5 = \frac{15}{10}$, mẫu ban đầu là $10$ chứ không phải $4$.}
+\sai{$\frac{3}{4}$}{$1{,}5$ lớn hơn $1$, còn $\frac{3}{4}$ nhỏ hơn $1$.}
 \end{thu}
-\begin{thu}{$\dfrac{1}{2}-\dfrac{1}{3}=\;?$}
-\dung{$\dfrac{1}{6}$}{$\dfrac{3}{6}-\dfrac{2}{6}$.}
-\sai{$0$}{Không trừ tử với tử, mẫu với mẫu. Quy đồng trước!}
+\cherry{Cùng mẫu $4$ rồi! Cộng hai phân số lại nào.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=6/4+3/4}}
+\lamhinh{Chạm phép tính để cộng!}{Chuẩn! Giữ mẫu $4$, cộng tử được $\frac{9}{4}$ lít.}{Cùng mẫu thì cộng tử, giữ nguyên mẫu.}
+\cherry{Cộng, trừ số hữu tỉ: đưa về cùng dạng.}
+\quytac{Cộng, trừ hai số hữu tỉ}{Ta có thể cộng, trừ hai số hữu tỉ $x$, $y$ bằng cách viết chúng dưới dạng hai phân số có cùng một mẫu dương rồi áp dụng quy tắc cộng, trừ phân số. \\ Khi hai số hữu tỉ đều viết được dưới dạng số thập phân (với ít chữ số sau dấu phẩy) thì ta có thể cộng, trừ hai số thập phân đó.}
+\cherry{Trừ thì đổi thành cộng số đối nhé!}
+\luuy{Trừ đi một số hữu tỉ là cộng với số đối của nó, tức là $x - y = x + (-y)$.}
+\cherry{Thử cộng hai phân số có số âm nhé!}
+\begin{thu}{Tính $\frac{-2}{5} + \frac{1}{5}$.}
+\dung{$\frac{-1}{5}$}{Cùng mẫu dương $5$, cộng tử $(-2) + 1 = -1$, được $\frac{-1}{5}$.}
+\sai[k6-b14:2]{$\frac{-3}{5}$}{$-2$ và $1$ là hai số nguyên khác dấu. Lấy hiệu phần số rồi theo dấu của $-2$ nhé.}
+\sai{$\frac{-1}{10}$}{Giữ nguyên mẫu chung $5$, không cộng hai mẫu số.}
+\end{thu}
+\cherry{Xem tớ trừ số thập phân với phân số!}
+\vidu{Tính $-0{,}4 - \left(-\frac{3}{5}\right)$.}{Đổi $-0{,}4 = \frac{-2}{5}$ rồi đổi phép trừ thành cộng với số đối \[-0{,}4 - \left(-\frac{3}{5}\right) = \frac{-2}{5} + \frac{3}{5} = \frac{(-2) + 3}{5} = \frac{1}{5}\]}
+\cherry{Ghép mỗi phép tính với kết quả đúng nào! Coi chừng bẫy dấu.}
+\hinhrieng{\hinhmau{noi-y}{cap=-1/2+1/4|-1/4; cap=-1/2-1/4|-3/4; cap=1/4-(-1/2)|3/4}}
+\lamhinh{Nối phép tính và kết quả đúng của nó!}{Chuẩn! Cậu quy đồng và xử lí dấu rất chắc.}{Đổi $\frac{1}{2} = \frac{2}{4}$, đổi phép trừ thành cộng số đối rồi tính.}
+\nhac{-1/2+1/4}{Đổi thành $\frac{-2}{4} + \frac{1}{4}$, cộng hai số khác dấu!}
+\nhac{-1/2-1/4}{Đổi thành $\frac{-2}{4} + \frac{-1}{4}$, cộng hai số cùng dấu âm!}
+\nhac{1/4-(-1/2)}{Trừ đi $-\frac{1}{2}$ là cộng với $\frac{1}{2}$!}
+\cherry{Bốn bạn tính $0{,}25 - \frac{3}{4}$. Ai nói sai?}
+\hinhrieng{\hinhmau{noi-sai}{de=Tính $0{,}25-\frac{3}{4}$; ban=An: Đổi $0{,}25=\frac{1}{4}$; ban=Bình: Được $\frac{1}{4}-\frac{3}{4}$; ban=!Chi: Kết quả là $\frac{1}{2}$; ban=Dũng: Kết quả là $-\frac{1}{2}$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $\frac{1}{4} - \frac{3}{4} = \frac{-2}{4} = -\frac{1}{2}$.}{So sánh hai tử số $1$ và $3$ để xác định dấu của hiệu.}
+\nhac{Chi}{$1 - 3 = -2$, nên kết quả phải mang dấu âm $-\frac{1}{2}$!}
+\nhac{An}{$0{,}25 = \frac{25}{100} = \frac{1}{4}$, đúng!}
+\nhac{Bình}{Thay $0{,}25 = \frac{1}{4}$ được $\frac{1}{4} - \frac{3}{4}$, đúng!}
+\nhac{Dũng}{$\frac{1 - 3}{4} = \frac{-2}{4} = -\frac{1}{2}$, đúng!}
+\cherry{Cậu tự trừ hai phân số khác mẫu nhé!}
+\begin{thu}{Tính $\frac{-1}{3} - \frac{1}{6}$.}
+\dung{$\frac{-1}{2}$}{Quy đồng $\frac{-2}{6} - \frac{1}{6} = \frac{-3}{6} = \frac{-1}{2}$.}
+\sai[k6-b14:3]{$\frac{-1}{6}$}{$\frac{-2}{6} - \frac{1}{6} = \frac{-2}{6} + \frac{-1}{6}$, cộng hai số âm $-2$ và $-1$ nhé.}
+\sai[k7-b1:3]{$\frac{1}{2}$}{Cả hai số hạng sau khi đổi thành phép cộng đều âm nên kết quả phải mang dấu âm.}
 \end{thu}
 
 \begin{ex}
 \vuasuc
+%@ a = -ngaunhien(4, 9)
+%@ b = ngaunhien(1, 3)
 %@ m = chon(5, 7, 11)
-%@ a = ngaunhien(1, 5)
-%@ b = ngaunhien(2, 8)
-%@ dieukien: a < b && b % m != 0 && (b - a) % m != 0 && (a + b) % m != 0
-Kết quả của $\dfrac{-{{a}}}{{{m}}}+\dfrac{{{b}}}{{{m}}}$ là
-\choice{\True ${{ps(b-a, m)}}$}{${{ps(a-b, m)}}$ \sai{Tử $-{{a}}+{{b}}$ âm hay dương?}}{${{ps(a+b, m)}}$ \sai{Tử của số hạng đầu là $-{{a}}$ đấy.}}{${{ps(b-a, 2*m)}}$ \sai{Cùng mẫu thì giữ nguyên mẫu.}}
-\loigiai{$\dfrac{-{{a}}}{{{m}}}+\dfrac{{{b}}}{{{m}}}=\dfrac{-{{a}}+{{b}}}{{{m}}}={{ps(b-a, m)}}$.}
+%@ dieukien: ucln(abs(a + b), m) == 1 && abs(a) != b
+Tính $\frac{{{a}}}{{{m}}} + \frac{{{b}}}{{{m}}}$.
+\choice{\True $\frac{{{a+b}}}{{{m}}}$}{$\frac{{{a-b}}}{{{m}}}$ \sai{${{a}}$ và ${{b}}$ là hai số nguyên khác dấu, lấy hiệu phần số chứ không cộng phần số.}}{$\frac{{{a+b}}}{{{2*m}}}$ \sai{Cộng hai phân số cùng mẫu thì giữ nguyên mẫu ${{m}}$, không cộng hai mẫu.}}{$\frac{{{-a-b}}}{{{m}}}$ \sai{Số âm ${{a}}$ có phần số lớn hơn ${{b}}$ nên tổng mang dấu âm.}}
+\goiy{Giữ nguyên mẫu dương ${{m}}$ rồi cộng hai tử số ${{a}}$ và ${{b}}$.}
+\loigiai{$\frac{{{a}}}{{{m}}} + \frac{{{b}}}{{{m}}} = \frac{{{a}} + {{b}}}{{{m}}} = \frac{{{a+b}}}{{{m}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 5)
+%@ dieukien: a > b && a - b != b
+Tính ${{a}}{,}5 - (-{{b}}{,}5)$.
+\choice{\True ${{a+b+1}}$}{${{a-b}}$ \sai{Trừ đi số âm $-{{b}}{,}5$ là cộng với số đối ${{b}}{,}5$, không phải trừ đi ${{b}}{,}5$.}}{${{a+b}}$ \sai{Quên cộng phần thập phân $0{,}5 + 0{,}5 = 1$ rồi.}}{$-{{a+b+1}}$ \sai{Đổi thành phép cộng hai số dương nên kết quả phải dương.}}
+\goiy{Đổi phép trừ thành cộng với số đối của $-{{b}}{,}5$.}
+\loigiai{${{a}}{,}5 - (-{{b}}{,}5) = {{a}}{,}5 + {{b}}{,}5 = {{a+b+1}}$.}
 \end{ex}
 
 \begin{exfb}
-\vuasuc
-%@ m = chon(7, 9, 11, 13)
-%@ a = ngaunhien(1, 6)
-%@ b = a + ngaunhien(1, 5)
-%@ dieukien: b < m
-Tính $\dfrac{{{a}}}{{{m}}}-\dfrac{{{b}}}{{{m}}}$ (viết dạng a/b).
-\shortans{{{ps(a-b, m)}}}
-\saithuong{{{ps(b-a, m)}}}{Số bị trừ nhỏ hơn số trừ: kết quả âm hay dương?}
-\saithuong{{{ps(a+b, m)}}}{Phép trừ hay phép cộng?}
-\loigiai{$\dfrac{{{a}}}{{{m}}}-\dfrac{{{b}}}{{{m}}}=\dfrac{{{a}}-{{b}}}{{{m}}}={{ps(a-b, m)}}$.}
+%@ a = ngaunhien(1, 4)
+%@ b = chon(1, 3, 5, 7)
+%@ dieukien: 2 * a != b && b != 4 * a
+Tính $-{{a}}{,}5 + \frac{{{b}}}{4}$ (viết kết quả dưới dạng phân số tối giản).
+\shortans{{{ps(-4*a-2+b, 4)}}}
+\saithuong{{{ps(4*a+2+b, 4)}}}{Số $-{{a}}{,}5$ mang dấu âm, đừng bỏ dấu trừ nhé.}
+\saithuong{{{ps(-4*a-2-b, 4)}}}{Đây là phép cộng với $\frac{{{b}}}{4}$, không phải phép trừ.}
+\goiy{Đổi $-{{a}}{,}5$ thành phân số có mẫu $4$, rồi cộng hai tử số.}
+\loigiai{$-{{a}}{,}5 + \frac{{{b}}}{4} = \frac{{{-4*a-2}}}{4} + \frac{{{b}}}{4} = \frac{{{-4*a-2+b}}}{4}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(1, 2, 4, 5)
+%@ b = chon(1, 3, 5)
+%@ dieukien: a != b && ucln(a, 3) == 1 && ucln(b, 2) == 1 && 2 * a != 3 * b
+Viết kết quả phép tính $\frac{{{-a}}}{3} - \frac{{{b}}}{2}$ dưới dạng phân số có mẫu số là $6$. Tử số của phân số đó là bao nhiêu?
+\shortans{{{-2*a-3*b}}}
+\saithuong{{{-2*a+3*b}}}{Đổi phép trừ thành cộng với số đối $\frac{{{-b}}}{2}$, hai tử số đều âm.}
+\saithuong{{{-a-b}}}{Chưa quy đồng hai phân số về cùng mẫu $6$ trước khi tính.}
+\goiy{Quy đồng hai phân số về mẫu chung $6$, rồi lấy tử trừ tử.}
+\loigiai{$\frac{{{-a}}}{3} - \frac{{{b}}}{2} = \frac{{{-2*a}}}{6} - \frac{{{3*b}}}{6} = \frac{{{-2*a-3*b}}}{6}$, nên tử số là ${{{-2*a-3*b}}}$.}
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(1, 5)
-%@ b = ngaunhien(1, 5)
-%@ dieukien: (2*a - 3*b) % 2 != 0 && (2*a - 3*b) % 3 != 0 && a != b && a != 2*b && 3*a != 4*b
-Kết quả của $\dfrac{{{a}}}{3}-\dfrac{{{b}}}{2}$ là
-\choice{\True ${{ps(2*a-3*b, 6)}}$}{${{ps(3*b-2*a, 6)}}$ \sai{Lấy số bị trừ trừ số trừ: đúng thứ tự chưa?}}{${{ps(2*a+3*b, 6)}}$ \sai{Phép trừ hay phép cộng?}}{${{ps(a-b, 6)}}$ \sai{Quy đồng: mỗi tử phải nhân thêm bao nhiêu?}}
-\loigiai{$\dfrac{{{a}}}{3}-\dfrac{{{b}}}{2}=\dfrac{{{2*a}}}{6}-\dfrac{{{3*b}}}{6}={{ps(2*a-3*b, 6)}}$.}
+%@ a = chon(1, 2, 4, 5)
+%@ b = chon(1, 5, 7)
+%@ dieukien: ucln(a, 3) == 1 && ucln(b, 6) == 1 && a != b && ucln(abs(-2 * a + b), 6) == 1
+Tính $\frac{{{a}}}{-3} + \frac{{{b}}}{6}$.
+\choice{\True $\frac{{{-2*a+b}}}{6}$}{$\frac{{{2*a+b}}}{6}$ \sai{Đổi $\frac{{{a}}}{-3} = \frac{{{-a}}}{3}$ trước, quên dấu trừ ở mẫu $-3$ rồi.}}{$\frac{{{-a+b}}}{6}$ \sai{Khi quy đồng mẫu $3$ lên $6$, tử số ${{-a}}$ cũng phải nhân với $2$.}}{$\frac{{{-2*a-b}}}{6}$ \sai{Đây là phép cộng với $\frac{{{b}}}{6}$, không phải phép trừ.}}
+\goiy{Đổi phân số có mẫu âm sang mẫu dương, quy đồng mẫu chung $6$ rồi cộng tử.}
+\loigiai{$\frac{{{a}}}{-3} + \frac{{{b}}}{6} = \frac{{{-a}}}{3} + \frac{{{b}}}{6} = \frac{{{-2*a}}}{6} + \frac{{{b}}}{6} = \frac{{{-2*a+b}}}{6}$.}
 \end{ex}
-
-\begin{exfb}
-%@ a = chon(1, 3, 5, 7)
-%@ c = chon(1, 5, 7)
-Tính $-\dfrac{{{a}}}{4}+\dfrac{{{c}}}{6}$ (viết dạng a/b).
-\shortans{{{ps(2*c-3*a, 12)}}}
-\saithuong{{{ps(c-a, 10)}}}{Cộng tử với tử, mẫu với mẫu là sai. Quy đồng trước!}
-\saithuong{{{ps(2*c+3*a, 12)}}}{Số hạng đầu mang dấu gì?}
-\loigiai{Với mẫu chung $12$, ta có $-\dfrac{{{3*a}}}{12}+\dfrac{{{2*c}}}{12}={{ps(2*c-3*a, 12)}}$.}
-\end{exfb}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $-0{,}5+\dfrac{3}{4}=\dfrac{1}{4}$}{$1\dfrac{1}{2}-\dfrac{5}{6}=\dfrac{1}{3}$}{\True $-\dfrac{1}{3}-\dfrac{1}{6}=-\dfrac{1}{2}$}{$0{,}2-\dfrac{1}{2}=0{,}3$}
-\loigiai{$-\dfrac{2}{4}+\dfrac{3}{4}=\dfrac{1}{4}$; $\dfrac{9}{6}-\dfrac{5}{6}=\dfrac{2}{3}$; $-\dfrac{2}{6}-\dfrac{1}{6}=-\dfrac{1}{2}$; $0{,}2-0{,}5=-0{,}3$.}
+\choiceTF{\True $-\frac{3}{4} + 0{,}75 = 0$}{$-\frac{1}{2} - \frac{1}{3} = -\frac{1}{6}$}{\True $0{,}2 - (-0{,}8) = 1$}{$\frac{-2}{5} + \frac{1}{-5} = \frac{-1}{5}$}
+\goiy{Đưa các số về cùng dạng (cùng phân số mẫu dương hoặc cùng số thập phân) rồi tính.}
+\loigiai{$-\frac{3}{4} + 0{,}75 = -0{,}75 + 0{,}75 = 0$ (đúng); $-\frac{1}{2} - \frac{1}{3} = \frac{-3}{6} - \frac{2}{6} = \frac{-5}{6}$ (sai); $0{,}2 - (-0{,}8) = 0{,}2 + 0{,}8 = 1$ (đúng); $\frac{-2}{5} + \frac{-1}{5} = \frac{-3}{5}$ (sai).}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: b > a
+Buổi sáng, nhiệt độ tại một trạm khí tượng vùng núi là $-{{a}}{,}5^\circ\text{C}$. Đến trưa, nhiệt độ tăng thêm $\frac{{{2*b+1}}}{2}^\circ\text{C}$. Nhiệt độ buổi trưa là bao nhiêu độ C?
+\shortans{{{b-a}}}
+\saithuong{{{a+b+1}}}{Nhiệt độ buổi sáng mang dấu âm $-{{a}}{,}5$, đừng bỏ dấu trừ nhé.}
+\saithuong{{{-a-b-1}}}{Nhiệt độ tăng thêm thì dùng phép cộng, không phải phép trừ.}
+\goiy{Đổi $\frac{{{2*b+1}}}{2}$ sang số thập phân rồi cộng với $-{{a}}{,}5$.}
+\loigiai{$-{{a}}{,}5 + \frac{{{2*b+1}}}{2} = -{{a}}{,}5 + {{b}}{,}5 = {{b-a}}$ ($^\circ\text{C}$).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 7)
+Một tàu lặn đang ở độ cao $-{{a}}{,}25$ km so với mực nước biển, sau đó nổi lên $\frac{3}{4}$ km. Độ cao mới của tàu lặn so với mực nước biển là
+\choice{\True $-{{a-1}}{,}5$ km}{$-{{a+1}}$ km \sai{Tàu nổi lên thì độ cao tăng thêm (cộng thêm $0{,}75$), không phải trừ đi.}}{${{a-1}}{,}5$ km \sai{Tàu vẫn đang ở dưới mặt nước biển nên độ cao mới vẫn mang dấu âm.}}{$-{{a}}{,}5$ km \sai{Kiểm tra lại phép trừ phần số $a{,}25 - 0{,}75$, có nhớ ở hàng đơn vị nhé.}}
+\goiy{Đổi $\frac{3}{4} = 0{,}75$ rồi cộng với $-{{a}}{,}25$.}
+\loigiai{$-{{a}}{,}25 + \frac{3}{4} = -{{a}}{,}25 + 0{,}75 = -{{a-1}}{,}5$ (km).}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhân, chia số hữu tỉ}
-\muctieu{Nhân với số nghịch đảo của số chia; xác định đúng dấu kết quả.}
+\muctieu{Nhân hai số hữu tỉ, chia số hữu tỉ bằng cách nhân với nghịch đảo và xác định đúng dấu kết quả.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc với số hữu tỉ trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\quytac{Nhân, chia}{Nhân tử với tử, mẫu với mẫu: \[\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{a\cdot c}{b\cdot d}\] Chia: nhân với số nghịch đảo của số chia ($c\ne 0$): \[\dfrac{a}{b}:\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}\]}
-\luuy{Hai số khác $0$ cùng dấu thì tích (thương) của chúng dương; \\ khác dấu thì tích (thương) âm.}
-\luuy{Hai số gọi là nghịch đảo của nhau nếu tích của chúng bằng $1$. \\ Số $0$ không có số nghịch đảo.}
-\begin{thu}{Số nghịch đảo của $-\dfrac{2}{3}$?}
-\dung{$-\dfrac{3}{2}$}{Nhân lại được $1$.}
-\sai{$\dfrac{3}{2}$}{Nhân lại phải được $1$. Dấu thế nào?}
-\sai{$\dfrac{2}{3}$}{Đó là số đối!}
+\cannho{k6-b16:1}{Nhân hai số nguyên khác dấu}
+\cannho{k6-b16:2}{Nhân hai số nguyên cùng dấu}
+\cherry{Nhân số hữu tỉ như nhân phân số, cẩn thận dấu!}
+\begin{thu}{Để tính $(-0{,}5)\cdot\frac{-4}{5}$, ta viết $-0{,}5 = \frac{-1}{2}$ rồi nhân tử với tử, mẫu với mẫu. Kết quả là?}
+\dung{$\frac{2}{5}$}{$\frac{(-1)\cdot(-4)}{2\cdot 5} = \frac{4}{10} = \frac{2}{5}$, hai số âm nhân nhau ra dương.}
+\sai[k6-b16:2]{$\frac{-2}{5}$}{Tích của hai số âm luôn mang dấu dương. Tính lại $(-1)\cdot(-4)$ nhé.}
+\sai{$\frac{5}{8}$}{Nhân hai phân số là nhân tử với tử, mẫu với mẫu, không nhân chéo.}
 \end{thu}
-\begin{thu}{$\dfrac{1}{2}:\left(-\dfrac{1}{4}\right)=\;?$}
-\dung{$-2$}{$\dfrac{1}{2}\cdot(-4)=-2$.}
-\sai{$-\dfrac{1}{8}$}{Chia thì nhân với số nghịch đảo!}
-\sai{$2$}{Khác dấu: kết quả âm.}
+\cherry{Còn chia? Nhân với số nghịch đảo nhé!}
+\begin{thu}{Tính $\frac{-3}{4} : \frac{1}{2}$ bằng cách nhân với số nghịch đảo của $\frac{1}{2}$.}
+\dung{$\frac{-3}{2}$}{$\frac{-3}{4}\cdot\frac{2}{1} = \frac{-6}{4} = \frac{-3}{2}$.}
+\sai{$\frac{-3}{8}$}{Đó là nhân với $\frac{1}{2}$, chưa lấy nghịch đảo $\frac{2}{1}$ của số chia.}
+\sai[k6-b16:1]{$\frac{3}{2}$}{Số âm chia cho số dương thì kết quả phải mang dấu âm.}
 \end{thu}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=1/2:(-1/4)*3/4}}
-\lamhinh{Nhân thêm $\dfrac{3}{4}$. Chạm phép làm trước!}{Chuẩn! Bằng $-\dfrac{3}{2}$.}{Chỉ có nhân, chia thì làm từ trái sang phải.}
-\nhac{trai}{Từ trái sang phải nhé!}
+\cherry{Đúng! Đây là quy tắc nhân, chia.}
+\quytac{Nhân, chia hai số hữu tỉ}{Viết hai số hữu tỉ dưới dạng phân số $\frac{a}{b}$ và $\frac{c}{d}$ ($a,\,b,\,c,\,d\in\mathbb{Z}$, $b\ne 0$, $d\ne 0$), ta có \\ Phép nhân \[\frac{a}{b}\cdot\frac{c}{d}=\frac{a\cdot c}{b\cdot d}\] Phép chia (với $c\ne 0$) \[\frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}\]}
+\cherry{Nhớ quy tắc dấu giống hệt phép nhân, chia số nguyên nhé!}
+\luuy{Tích hoặc thương của hai số hữu tỉ cùng dấu là số dương, khác dấu là số âm. Khi hai số ở dạng số thập phân gọn, có thể nhân, chia trực tiếp như số thập phân rồi đặt dấu.}
+\cherry{Chưa tính, xét dấu rồi xếp nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Tích dương: -2\cdot(-1/3)|-0,5\cdot(-2)|-3/4\cdot(-1); o=Tích âm: -2/3\cdot 1/2|0,4\cdot(-3)|-1/5\cdot 5}}
+\lamhinh{Kéo mỗi phép nhân vào đúng ô dấu của tích!}{Chuẩn! Cùng dấu thì dương, khác dấu thì âm.}{Đếm xem hai thừa số cùng dấu hay khác dấu.}
+\nhac{-2\cdot(-1/3)}{Cả hai thừa số đều âm nên tích mang dấu dương!}
+\nhac{-0,5\cdot(-2)}{Hai số âm nhân nhau ra số dương!}
+\nhac{-3/4\cdot(-1)}{Hai số âm nhân nhau ra số dương!}
+\nhac{-2/3\cdot 1/2}{Một số âm nhân một số dương nên tích mang dấu âm!}
+\nhac{0,4\cdot(-3)}{Hai thừa số trái dấu nên tích mang dấu âm!}
+\nhac{-1/5\cdot 5}{Một số âm nhân một số dương nên tích mang dấu âm!}
+\cherry{Phân biệt thật rõ số đối và số nghịch đảo nào, \ten!}
+\begin{thu}{Số nghịch đảo của $\frac{-3}{5}$ là số nào?}
+\dung{$\frac{5}{-3}$ (hay $-\frac{5}{3}$)}{Nghịch đảo giữ nguyên dấu âm và đảo tử với mẫu để tích hai số bằng $1$.}
+\sai{$\frac{3}{5}$}{$\frac{3}{5}$ là số đối, không phải số nghịch đảo. Tích hai số nghịch đảo phải bằng $1$.}
+\sai{$\frac{5}{3}$}{Lấy nghịch đảo không làm mất dấu trừ. Kiểm tra $\frac{-3}{5}\cdot\frac{5}{3} = -1 \ne 1$.}
+\end{thu}
+\cherry{Xem tớ chia có hỗn số nhé!}
+\vidu{Tính $-1\frac{1}{2} : \left(-\frac{3}{4}\right)$.}{Đổi hỗn số sang phân số, rồi nhân với số nghịch đảo \[-1\frac{1}{2} : \left(-\frac{3}{4}\right) = \frac{-3}{2} : \frac{-3}{4} = \frac{-3}{2}\cdot\frac{4}{-3} = \frac{(-3)\cdot 4}{2\cdot(-3)} = 2\]}
+\cherry{Đến lượt cậu chia nhé, \ten!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=0,6:(-3/5)}}
+\lamhinh{Chạm phép tính để chia!}{Chuẩn! Dương chia âm ra $-1$.}{Đổi $0{,}6$ thành phân số rồi nhân với nghịch đảo.}
+\cherry{Bốn bạn tính $\frac{-2}{3} : (-4)$. Ai nói sai?}
+\hinhrieng{\hinhmau{noi-sai}{de=Tính $\frac{-2}{3} : (-4)$; ban=An: Bằng $\frac{-2}{3}\cdot\frac{1}{-4}$; ban=!Bình: Bằng $\frac{-2}{3}\cdot(-4)$; ban=Chi: Kết quả mang dấu dương; ban=Dũng: Kết quả là $\frac{1}{6}$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Chia cho $-4$ là nhân với nghịch đảo $\frac{1}{-4}$, được $\frac{1}{6}$.}{Viết $-4 = \frac{-4}{1}$ rồi lấy nghịch đảo của nó.}
+\nhac{Bình}{Chia cho $-4$ phải nhân với nghịch đảo $\frac{1}{-4}$, không phải nhân với $-4$!}
+\nhac{An}{Số nghịch đảo của $-4$ là $\frac{1}{-4}$, đúng!}
+\nhac{Chi}{Hai số âm chia nhau cho kết quả dương, đúng!}
+\nhac{Dũng}{$\frac{-2}{3}\cdot\frac{1}{-4} = \frac{-2}{-12} = \frac{1}{6}$, đúng!}
 
 \begin{ex}
 \vuasuc
-%@ a = ngaunhien(2, 7)
-%@ b = ngaunhien(3, 9)
+%@ a = chon(2, 3, 5)
+%@ b = chon(3, 4, 7)
+%@ k = chon(2, 3, 5)
+%@ dieukien: ucln(a, b) == 1 && ucln(a, k) == 1 && ucln(b, k) == 1 && b != k * k
+Tính $\frac{{{-a}}}{{{k}}}\cdot\frac{{{k}}}{{{b}}}$.
+\choice{\True $\frac{{{-a}}}{{{b}}}$}{$\frac{{{a}}}{{{b}}}$ \sai{Tích của số âm và số dương phải mang dấu âm.}}{$\frac{{{-a}}}{{{k*k}}}$ \sai{Rút gọn ${{k}}$ ở tử và mẫu, mẫu còn lại là ${{b}}$, không phải ${{k*k}}$.}}{$\frac{{{-b}}}{{{a}}}$ \sai{Không đảo vị trí tử và mẫu khi nhân hai phân số.}}
+\goiy{Nhân tử với tử, mẫu với mẫu, rút gọn thừa số chung ${{k}}$ trước.}
+\loigiai{$\frac{{{-a}}}{{{k}}}\cdot\frac{{{k}}}{{{b}}} = \frac{({{{-a}}})\cdot {{k}}}{{{k}}\cdot {{b}}} = \frac{{{-a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = chon(2, 3, 5, 7)
+%@ b = chon(3, 4, 5, 8, 9)
 %@ dieukien: ucln(a, b) == 1
-Số nghịch đảo của $-\dfrac{{{a}}}{{{b}}}$ là
-\choice{\True $-\dfrac{{{b}}}{{{a}}}$}{$\dfrac{{{b}}}{{{a}}}$ \sai{Nhân lại phải được $1$, vậy dấu thế nào?}}{$\dfrac{{{a}}}{{{b}}}$ \sai{Đó là số đối, chưa lật phân số.}}{$-\dfrac{{{a}}}{{{b}}}$ \sai{Đó là chính số đã cho.}}
-\loigiai{$\left(-\dfrac{{{a}}}{{{b}}}\right)\cdot\left(-\dfrac{{{b}}}{{{a}}}\right)=1$.}
+Số nghịch đảo của $-\frac{{{a}}}{{{b}}}$ là
+\choice{\True $-\frac{{{b}}}{{{a}}}$}{$\frac{{{b}}}{{{a}}}$ \sai{Lấy số nghịch đảo không đổi dấu. Tích hai số nghịch đảo phải bằng $1$.}}{$\frac{{{a}}}{{{b}}}$ \sai{Đó là số đối, không phải số nghịch đảo.}}{$-\frac{{{a}}}{{{b}}}$ \sai{Cần đảo vị trí tử số và mẫu số để được số nghịch đảo.}}
+\goiy{Đảo vị trí tử và mẫu, giữ nguyên dấu âm sao cho tích hai số bằng $1$.}
+\loigiai{Vì $\left(-\frac{{{a}}}{{{b}}}\right)\cdot\left(-\frac{{{b}}}{{{a}}}\right) = 1$ nên số nghịch đảo của $-\frac{{{a}}}{{{b}}}$ là $-\frac{{{b}}}{{{a}}}$.}
 \end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 3)
+%@ c = chon(4, 6, 8, 10, 12)
+%@ dieukien: ucln(c, 2 * a + 1) == 1
+Tính $(-{{a}}{,}5)\cdot\left(-\frac{{{c}}}{{{2*a+1}}}\right)$.
+\shortans{{{c/2}}}
+\saithuong{{{-c/2}}}{Hai số hữu tỉ cùng dấu âm nhân nhau cho kết quả dương.}
+\saithuong{{{c}}}{Đổi $-{{a}}{,}5 = \frac{{{-2*a-1}}}{2}$, nhớ chia cho mẫu $2$ nữa nhé.}
+\goiy{Đổi $-{{a}}{,}5$ thành phân số mẫu $2$ rồi nhân và rút gọn.}
+\loigiai{$(-{{a}}{,}5)\cdot\left(-\frac{{{c}}}{{{2*a+1}}}\right) = \frac{{{-2*a-1}}}{2}\cdot\frac{{{-c}}}{{{2*a+1}}} = \frac{{{c}}}{2} = {{c/2}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = chon(3, 5)
+%@ q = chon(7, 11)
+%@ k = chon(2, 3, 4)
+%@ dieukien: ucln(p, q) == 1
+Tính $\frac{{{-p*k}}}{{{q}}} : \frac{{{p}}}{{{2*q}}}$.
+\shortans{{{-2*k}}}
+\saithuong{{{2*k}}}{Số âm chia cho số dương thì thương mang dấu âm.}
+\saithuong{{{-k}}}{Khi nhân nghịch đảo, rút gọn $\frac{{{2*q}}}{{{q}}} = 2$, đừng quên nhân với $2$ nhé.}
+\goiy{Đổi phép chia thành nhân với nghịch đảo $\frac{{{2*q}}}{{{p}}}$, rồi rút gọn.}
+\loigiai{$\frac{{{-p*k}}}{{{q}}} : \frac{{{p}}}{{{2*q}}} = \frac{{{-p*k}}}{{{q}}}\cdot\frac{{{2*q}}}{{{p}}} = {{-2*k}}$.}
+\end{exfb}
 
 \begin{ex}
-\vuasuc
-%@ a = chon(1, 2, 3, 5)
-%@ b = chon(2, 3, 4, 5, 7)
-%@ c = chon(1, 2, 3, 4)
-%@ d = chon(3, 5, 7)
-%@ dieukien: ucln(a, b) == 1 && ucln(c, d) == 1 && a != b && a*d != b*c
-Tính ${{ps(a, b)}}:\left({{ps(-c, d)}}\right)$.
-\choice{\True ${{ps(-a*d, b*c)}}$}{${{ps(-a*c, b*d)}}$ \sai{Chia thì nhân với số nghịch đảo của số chia.}}{${{ps(a*d, b*c)}}$ \sai{Khác dấu: thương âm hay dương?}}{${{ps(-b*c, a*d)}}$ \sai{Lật số chia, không lật số bị chia.}}
-\loigiai{${{ps(a, b)}}:\left({{ps(-c, d)}}\right)={{ps(a, b)}}\cdot\left({{ps(-d, c)}}\right)={{ps(-a*d, b*c)}}$.}
+%@ a = ngaunhien(1, 3)
+%@ k = chon(2, 3)
+%@ dieukien: ucln(2 * a + 1, k) == 1
+Tính $-{{a}}\frac{1}{2} : \left(-\frac{{{2*a+1}}}{{{2*k}}}\right)$.
+\choice{\True ${{k}}$}{${{-k}}$ \sai{Hai số hữu tỉ cùng dấu âm chia nhau cho kết quả dương.}}{$\frac{1}{{{k}}}$ \sai{Lấy nghịch đảo của số chia, không lấy nghịch đảo của số bị chia.}}{${{2*k}}$ \sai{Khi rút gọn $\frac{{{2*k}}}{2}$ ta được ${{k}}$, không phải ${{2*k}}$.}}
+\goiy{Đổi hỗn số sang phân số mẫu $2$, rồi nhân với nghịch đảo của số chia.}
+\loigiai{$-{{a}}\frac{1}{2} : \left(-\frac{{{2*a+1}}}{{{2*k}}}\right) = \frac{{{-2*a-1}}}{2}\cdot\frac{{{-2*k}}}{{{2*a+1}}} = {{k}}$.}
 \end{ex}
-
-\begin{exfb}
-%@ a = ngaunhien(2, 7)
-%@ b = ngaunhien(2, 7)
-%@ k = ngaunhien(2, 5)
-%@ dieukien: ucln(a, b) == 1 && a != b && ucln(a, k) == 1 && ucln(b, k) == 1
-Tính $\left(-\dfrac{{{a}}}{{{k}}}\right)\cdot\left(-\dfrac{{{k}}}{{{b}}}\right)$ (viết dạng a/b).
-\shortans{{{ps(a, b)}}}
-\saithuong{{{ps(-a, b)}}}{Hai thừa số cùng dấu: tích âm hay dương?}
-\loigiai{Tích hai số âm là số dương. Rút gọn ${{k}}$ ta được $\left(-\dfrac{{{a}}}{{{k}}}\right)\cdot\left(-\dfrac{{{k}}}{{{b}}}\right)={{ps(a, b)}}$.}
-\end{exfb}
-
-\begin{exfb}
-%@ a = chon(1, 3, 5, 7)
-%@ b = chon(2, 3, 5, 7)
-%@ c = ngaunhien(2, 9)
-%@ dieukien: ucln(a, c) == 1 && ucln(b, c) == 1 && a != b
-Tính ${{ps(-a, c)}}:{{ps(b, c)}}$ (viết dạng a/b).
-\shortans{{{ps(-a, b)}}}
-\saithuong{{{ps(-a*b, c*c)}}}{Chia thì nhân với số nghịch đảo của số chia.}
-\saithuong{{{ps(a, b)}}}{Khác dấu: thương âm hay dương?}
-\loigiai{${{ps(-a, c)}}:{{ps(b, c)}}={{ps(-a, c)}}\cdot{{ps(c, b)}}={{ps(-a, b)}}$.}
-\end{exfb}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Tích của hai số hữu tỉ âm là số hữu tỉ dương}{Số $0$ có số nghịch đảo là $0$}{\True $\left(-\dfrac{2}{5}\right)\cdot 1{,}5=-\dfrac{3}{5}$}{$-\dfrac{4}{9}:\left(-\dfrac{2}{3}\right)=-\dfrac{2}{3}$}
-\loigiai{Không số nào nhân với $0$ được $1$, nên $0$ không có số nghịch đảo. $\left(-\dfrac{2}{5}\right)\cdot\dfrac{3}{2}=-\dfrac{3}{5}$. $-\dfrac{4}{9}\cdot\left(-\dfrac{3}{2}\right)=\dfrac{2}{3}$.}
+\choiceTF{\True $(-0{,}4)\cdot(-2{,}5) = 1$}{$\frac{-3}{5} : \frac{3}{5} = 1$}{\True Số nghịch đảo của $-0{,}25$ là $-4$}{$\frac{2}{3} : (-2) = -\frac{4}{3}$}
+\goiy{Kiểm tra dấu và đổi phép chia thành nhân với số nghịch đảo cho từng ý.}
+\loigiai{$(-0{,}4)\cdot(-2{,}5) = 1$ (đúng); $\frac{-3}{5} : \frac{3}{5} = -1$ (sai); $(-0{,}25)\cdot(-4) = 1$ nên $-4$ là nghịch đảo của $-0{,}25$ (đúng); $\frac{2}{3} : (-2) = \frac{2}{3}\cdot\frac{1}{-2} = -\frac{1}{3}$ (sai).}
 \end{extf}
+
+\begin{exfb}
+%@ n = chon(3, 5, 7, 9)
+Một bình chứa $\frac{{{3*n}}}{4}$ lít nước ép. Người ta rót đều toàn bộ lượng nước đó vào các chai, mỗi chai chứa $\frac{3}{8}$ lít. Hỏi rót được tất cả bao nhiêu chai?
+\shortans{{{2*n}}}
+\saithuong{{{n}}}{Rút gọn $\frac{8}{4} = 2$, đừng bỏ quên thừa số $2$ nhé.}
+\saithuong{{{3*n}}}{Cần chia cho $\frac{3}{8}$, tức là nhân với $\frac{8}{3}$ rồi rút gọn $3$ với $3$.}
+\goiy{Lấy tổng lượng nước chia cho dung tích một chai, tức là nhân với nghịch đảo của $\frac{3}{8}$.}
+\loigiai{$\frac{{{3*n}}}{4} : \frac{3}{8} = \frac{{{3*n}}}{4}\cdot\frac{8}{3} = {{2*n}}$ (chai).}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(3, 5, 7)
+%@ t = chon(2, 4, 6)
+Mỗi giờ, nhiệt độ trong phòng đông lạnh thay đổi $-\frac{{{a}}}{2}^\circ\text{C}$. Sau ${{t}}$ giờ, nhiệt độ trong phòng thay đổi bao nhiêu độ C?
+\choice{\True ${{-a*t/2}}^\circ\text{C}$}{${{a*t/2}}^\circ\text{C}$ \sai{Nhiệt độ mỗi giờ thay đổi theo số âm, nhân với ${{t}}$ giờ vẫn mang dấu âm.}}{${{-a*t}}^\circ\text{C}$ \sai{Quên chia cho mẫu số $2$ của phân số $-\frac{{{a}}}{2}$ rồi.}}{$-\frac{{{a}}}{{{2*t}}}^\circ\text{C}$ \sai{Muốn tìm độ thay đổi sau ${{t}}$ giờ, ta nhân với ${{t}}$ chứ không chia cho ${{t}}$.}}
+\goiy{Nhân mức thay đổi mỗi giờ $-\frac{{{a}}}{2}$ với ${{t}}$ giờ.}
+\loigiai{$-\frac{{{a}}}{2}\cdot {{t}} = {{-a*t/2}}$ ($^\circ\text{C}$).}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tính hợp lí với số hữu tỉ}
-\muctieu{Dùng giao hoán, kết hợp, phân phối để tính nhanh.}
+\muctieu{Vận dụng tính chất giao hoán, kết hợp và phân phối để tính nhanh với số hữu tỉ.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc với số hữu tỉ trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\tinhchat{Tính nhanh}{Phép cộng, phép nhân có tính chất giao hoán, kết hợp: đổi chỗ, nhóm các số cho dễ tính. \\ Phép nhân phân phối đối với phép cộng: \[a\cdot b+a\cdot c=a\cdot(b+c)\] \[a\cdot b-a\cdot c=a\cdot(b-c)\]}
-\vidu{Tính $\dfrac{2}{5}\cdot\dfrac{3}{7}+\dfrac{2}{5}\cdot\dfrac{4}{7}$.}{$\dfrac{2}{5}\cdot\left(\dfrac{3}{7}+\dfrac{4}{7}\right)$ \\ $\dfrac{2}{5}\cdot 1=\dfrac{2}{5}$}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=2/5*(3/7+4/7)}}
-\lamhinh{Đặt thừa số chung rồi. Chạm phép làm trước!}{Chuẩn! Bằng $\dfrac{2}{5}$.}{Trong ngoặc trước.}
-\nhac{ngoac}{Trong ngoặc trước!}
-\begin{thu}{$-\dfrac{3}{4}+\dfrac{5}{7}+\dfrac{3}{4}$, nhóm thế nào cho nhanh?}
-\dung{$\left(-\dfrac{3}{4}+\dfrac{3}{4}\right)+\dfrac{5}{7}$}{Hai số đối: tổng bằng $0$.}
-\sai{$\left(-\dfrac{3}{4}+\dfrac{5}{7}\right)+\dfrac{3}{4}$}{Phải quy đồng, lâu lắm! Tìm hai số đối.}
+\cannho{k6-b16:4}{Tính nhanh nhờ tính chất phép nhân}
+\cannho{k7-b1:3}{Tìm số đối của số hữu tỉ}
+\cherry{Quy đồng mẫu $35$ thì dài. Ghép cặp trước nhé!}
+\begin{thu}{Trong tổng $\frac{-3}{7} + \frac{2}{5} + \frac{3}{7}$, cặp số nào cộng lại bằng $0$?}
+\dung{$\frac{-3}{7}$ và $\frac{3}{7}$}{Hai số đối nhau có tổng bằng $0$, nên tổng cả biểu thức bằng đúng $\frac{2}{5}$.}
+\sai[k7-b1:3]{$\frac{-3}{7}$ và $\frac{2}{5}$}{Hai số đối nhau phải có cùng phần số và trái dấu nhau.}
+\sai{$\frac{2}{5}$ và $\frac{3}{7}$}{Cả hai số đều dương nên tổng lớn hơn $0$, không thể bằng $0$.}
 \end{thu}
-\begin{thu}{$-\dfrac{2}{3}\cdot\dfrac{1}{5}-\dfrac{2}{3}\cdot\dfrac{4}{5}=\;?$}
-\dung{$-\dfrac{2}{3}$}{$-\dfrac{2}{3}\cdot\left(\dfrac{1}{5}+\dfrac{4}{5}\right)=-\dfrac{2}{3}\cdot 1=-\dfrac{2}{3}$.}
-\sai{$\dfrac{2}{3}$}{Thừa số chung là $-\dfrac{2}{3}$, mang dấu trừ!}
-\sai{$\dfrac{2}{5}$}{Đặt $-\dfrac{2}{3}$ ra ngoài: trong ngoặc là tổng hay hiệu?}
+\cherry{Tính theo cách ghép cặp nào!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(-3/7+3/7)+2/5}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Cặp số đối bằng $0$, còn $\frac{2}{5}$.}{Trong ngoặc trước.}
+\cherry{Phép nhân cũng có mẹo: đặt thừa số chung!}
+\begin{thu}{Đặt thừa số chung $\frac{2}{5}$ ra ngoài, ta viết $\frac{2}{5}\cdot\frac{-3}{7} + \frac{2}{5}\cdot\frac{-4}{7}$ thành?}
+\dung{$\frac{2}{5}\cdot\left(\frac{-3}{7} + \frac{-4}{7}\right)$}{Trong ngoặc bằng $\frac{-7}{7} = -1$, nên kết quả bằng $-\frac{2}{5}$, nhẩm được ngay!}
+\sai[k6-b16:4]{$\frac{2}{5}\cdot\left(\frac{-3}{7}\cdot\frac{-4}{7}\right)$}{Giữa hai tích là dấu cộng, nên trong ngoặc phải là phép cộng, không phải phép nhân.}
+\sai{$\frac{4}{5}\cdot\left(\frac{-3}{7} + \frac{-4}{7}\right)$}{Thừa số chung $\frac{2}{5}$ chỉ viết một lần ở ngoài ngoặc, không cộng hai lần.}
 \end{thu}
-
-\begin{exfb}
-\vuasuc
-%@ a = ngaunhien(1, 6)
-%@ b = ngaunhien(2, 9)
-%@ c = ngaunhien(1, 8)
-%@ d = ngaunhien(2, 9)
-%@ dieukien: a < b && ucln(a, b) == 1 && ucln(c, d) == 1 && b != d
-Tính nhanh ${{ps(-a, b)}}+{{ps(c, d)}}+{{ps(a, b)}}$ (viết dạng a/b).
-\shortans{{{ps(c, d)}}}
-\saithuong{{{ps(-c, d)}}}{Nhóm hai số đối trước. Số còn lại mang dấu gì?}
-\loigiai{$\left({{ps(-a, b)}}+{{ps(a, b)}}\right)+{{ps(c, d)}}=0+{{ps(c, d)}}={{ps(c, d)}}$.}
-\end{exfb}
+\cherry{Tính thử cách đặt thừa số chung!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=2/5*(-3/7+(-4/7))}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Trong ngoặc bằng $-1$, nhẩm ngay.}{Trong ngoặc trước.}
+\cherry{Các tính chất ấy vẫn đúng trong $\mathbb{Q}$!}
+\tinhchat{Tính chất của phép cộng và phép nhân trong $\mathbb{Q}$}{Với mọi số hữu tỉ $a$, $b$, $c$, ta có \\ Giao hoán, $a + b = b + a$ và $a\cdot b = b\cdot a$. \\ Kết hợp, $(a + b) + c = a + (b + c)$ và $(a\cdot b)\cdot c = a\cdot(b\cdot c)$. \\ Cộng với số $0$ và số đối, $a + 0 = a$ và $a + (-a) = 0$. \\ Nhân với $1$ và phân phối, $a\cdot 1 = a$ và $a\cdot(b + c) = a\cdot b + a\cdot c$.}
+\cherry{Có hai chi tiết nhỏ nhưng rất hay giúp tránh sai dấu khi tính nhanh.}
+\luuy{Khi nhóm số hạng, chú ý mang theo dấu đứng trước nó; nếu có số hạng đứng riêng như $a$, viết thành $a\cdot 1$ trước khi đặt thừa số chung.}
+\cherry{Săn các cặp số ghép lại ra số nguyên để cộng nhanh nào!}
+\hinhrieng{\hinhmau{noi-y}{cap=-3/7|3/7; cap=-2/5|-3/5; cap=0,75|1/4}}
+\lamhinh{Nối các cặp có tổng là một số nguyên!}{Chuẩn! Ghép các cặp ra $0$, $-1$ hay $1$ giúp tính nhẩm cực nhanh.}{Tìm hai phân số cùng mẫu hoặc đổi $0{,}75$ sang phân số mẫu $4$.}
+\nhac{-3/7}{Tìm số đối của $-\frac{3}{7}$ để tổng bằng $0$!}
+\nhac{-2/5}{Cần thêm mấy phần $5$ (mang dấu âm) để được $-1$?}
+\nhac{0,75}{Đổi $0{,}75 = \frac{3}{4}$, cộng thêm bao nhiêu thì được $1$?}
+\cherry{Xem tớ dùng phân phối và số đối nhé!}
+\vidu{Tính hợp lí $\frac{-3}{5}\cdot\frac{2}{7} + \frac{-3}{5}\cdot\frac{5}{7} + \frac{3}{5}$.}{Đặt thừa số chung $\frac{-3}{5}$ ở hai tích đầu \[\frac{-3}{5}\cdot\left(\frac{2}{7} + \frac{5}{7}\right) + \frac{3}{5} = \frac{-3}{5}\cdot 1 + \frac{3}{5} = \frac{-3}{5} + \frac{3}{5} = 0\]}
+\cherry{Cậu thử tự tính nhanh một câu dùng tính chất phân phối nhé, \ten!}
+\begin{thu}{Tính hợp lí $\frac{4}{9}\cdot\frac{-5}{11} + \frac{4}{9}\cdot\frac{-6}{11}$.}
+\dung{$-\frac{4}{9}$}{$\frac{4}{9}\cdot\left(\frac{-5}{11} + \frac{-6}{11}\right) = \frac{4}{9}\cdot(-1) = -\frac{4}{9}$.}
+\sai[k6-b16:4]{$\frac{4}{9}$}{Trong ngoặc là $\frac{-5}{11} + \frac{-6}{11} = \frac{-11}{11} = -1$, không phải $1$.}
+\sai{$-\frac{8}{9}$}{Thừa số chung $\frac{4}{9}$ chỉ đặt một lần ở ngoài ngoặc.}
+\end{thu}
+\cherry{Bốn bạn tính hợp lí $\frac{5}{8}\cdot\frac{-2}{3} - \frac{5}{8}\cdot\frac{1}{3}$. Ai nói sai?}
+\hinhrieng{\hinhmau{noi-sai}{de=Tính $\frac{5}{8}\cdot\frac{-2}{3}-\frac{5}{8}\cdot\frac{1}{3}$; ban=An: Đặt thừa số chung $\frac{5}{8}$; ban=Bình: Trong ngoặc $\frac{-2}{3}-\frac{1}{3}$; ban=!Chi: Trong ngoặc bằng $-\frac{1}{3}$; ban=Dũng: Kết quả là $-\frac{5}{8}$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $\frac{-2}{3} - \frac{1}{3} = \frac{-3}{3} = -1$, nên kết quả là $-\frac{5}{8}$.}{Đặt $\frac{5}{8}$ ra ngoài rồi tính kĩ hiệu hai phân số trong ngoặc.}
+\nhac{Chi}{$-2 - 1 = -3$, nên trong ngoặc bằng $\frac{-3}{3} = -1$, không phải $-\frac{1}{3}$!}
+\nhac{An}{Hai tích đều có thừa số chung $\frac{5}{8}$, đúng!}
+\nhac{Bình}{Giữa hai tích là dấu trừ nên trong ngoặc là $\frac{-2}{3} - \frac{1}{3}$, đúng!}
+\nhac{Dũng}{$\frac{5}{8}\cdot(-1) = -\frac{5}{8}$, đúng!}
 
 \begin{ex}
 \vuasuc
-%@ a = ngaunhien(2, 7)
-%@ b = chon(3, 5, 9)
-%@ c = ngaunhien(1, 5)
-%@ dieukien: ucln(a, b) == 1
-Giá trị của $-\dfrac{{{a}}}{{{b}}}\cdot\dfrac{{{c}}}{7}-\dfrac{{{a}}}{{{b}}}\cdot\dfrac{{{7-c}}}{7}$ là
-\choice{\True $-\dfrac{{{a}}}{{{b}}}$}{$\dfrac{{{a}}}{{{b}}}$ \sai{Thừa số chung mang dấu âm hay dương?}}{$-\dfrac{{{2*a}}}{{{b}}}$ \sai{Đặt thừa số chung ra ngoài. Trong ngoặc bằng mấy?}}{$0$ \sai{Trong ngoặc là tổng hay hiệu hai phân số?}}
-\loigiai{$-\dfrac{{{a}}}{{{b}}}\cdot\left(\dfrac{{{c}}}{7}+\dfrac{{{7-c}}}{7}\right)=-\dfrac{{{a}}}{{{b}}}\cdot 1=-\dfrac{{{a}}}{{{b}}}$.}
+%@ a = chon(2, 3, 5, 7)
+%@ b = chon(3, 4, 5, 8, 9)
+%@ c = chon(1, 2, 4)
+%@ d = chon(5, 7, 9)
+%@ dieukien: ucln(a, b) == 1 && ucln(c, d) == 1 && b != d && c * b != 2 * a * d
+Tính hợp lí $-\frac{{{a}}}{{{b}}} + \frac{{{c}}}{{{d}}} + \frac{{{a}}}{{{b}}}$.
+\choice{\True $\frac{{{c}}}{{{d}}}$}{$-\frac{{{c}}}{{{d}}}$ \sai{Hai số đối nhau triệt tiêu, số còn lại giữ nguyên dấu.}}{$0$ \sai{Chỉ hai số đối nhau có tổng bằng $0$, vẫn còn một số hạng nữa.}}{$\frac{{{2*a}}}{{{b}}}$ \sai{$-\frac{{{a}}}{{{b}}}$ và $\frac{{{a}}}{{{b}}}$ trái dấu nên tổng bằng $0$, không nhân đôi lên.}}
+\goiy{Dùng tính chất giao hoán và kết hợp để nhóm hai số đối nhau trước.}
+\loigiai{$\left(-\frac{{{a}}}{{{b}}} + \frac{{{a}}}{{{b}}}\right) + \frac{{{c}}}{{{d}}} = 0 + \frac{{{c}}}{{{d}}} = \frac{{{c}}}{{{d}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ m = chon(5, 7, 9)
+%@ p = ngaunhien(1, m - 2)
+%@ q = m - p
+%@ a = chon(2, 3, 5)
+%@ b = chon(7, 8, 11)
+%@ dieukien: ucln(a, b) == 1 && ucln(p, m) == 1 && ucln(q, m) == 1 && p != q
+Cách biến đổi nào giúp tính nhanh $\frac{{{a}}}{{{b}}}\cdot\frac{{{-p}}}{{{m}}} + \frac{{{a}}}{{{b}}}\cdot\frac{{{-q}}}{{{m}}}$?
+\choice{\True $\frac{{{a}}}{{{b}}}\cdot\left(\frac{{{-p}}}{{{m}}} + \frac{{{-q}}}{{{m}}}\right)$}{$\frac{{{a}}}{{{b}}}\cdot\left(\frac{{{-p}}}{{{m}}}\cdot\frac{{{-q}}}{{{m}}}\right)$ \sai{Giữa hai tích là dấu cộng, nên trong ngoặc phải là phép cộng.}}{$\frac{{{2*a}}}{{{b}}}\cdot\left(\frac{{{-p}}}{{{m}}} + \frac{{{-q}}}{{{m}}}\right)$ \sai{Thừa số chung $\frac{{{a}}}{{{b}}}$ chỉ đặt một lần ở ngoài ngoặc.}}{$\left(\frac{{{a}}}{{{b}}} + \frac{{{a}}}{{{b}}}\right)\cdot\frac{{{-p}}}{{{m}}}$ \sai{Hai tích có thừa số chung là $\frac{{{a}}}{{{b}}}$, không phải $\frac{{{-p}}}{{{m}}}$.}}
+\goiy{Áp dụng tính chất phân phối $a\cdot b + a\cdot c = a\cdot(b + c)$.}
+\loigiai{Đặt thừa số chung $\frac{{{a}}}{{{b}}}$ ra ngoài, ta được $\frac{{{a}}}{{{b}}}\cdot\left(\frac{{{-p}}}{{{m}}} + \frac{{{-q}}}{{{m}}}\right) = \frac{{{a}}}{{{b}}}\cdot(-1) = -\frac{{{a}}}{{{b}}}$.}
 \end{ex}
 
 \begin{exfb}
-%@ a = ngaunhien(1, 8)
-%@ b = ngaunhien(2, 9)
-%@ c = ngaunhien(1, 6)
-%@ dieukien: ucln(a, b) == 1
-Tính hợp lí ${{ps(a, b)}}\cdot\left({{ps(-c, 7)}}\right)+{{ps(a, b)}}\cdot\left({{ps(c-7, 7)}}\right)$ (viết dạng a/b).
-\shortans{{{ps(-a, b)}}}
-\saithuong{{{ps(a, b)}}}{Tổng trong ngoặc âm hay dương?}
-\loigiai{${{ps(a, b)}}\cdot\left({{ps(-c, 7)}}{{+ps(c-7, 7)}}\right)={{ps(a, b)}}\cdot(-1)={{ps(-a, b)}}$.}
+%@ k = ngaunhien(2, 5)
+%@ m = chon(5, 7)
+%@ a = ngaunhien(1, m - 1)
+%@ b = k * m - a
+%@ n = chon(3, 4)
+%@ c = ngaunhien(1, n - 1)
+%@ d = n - c
+%@ dieukien: ucln(a, m) == 1 && ucln(c, n) == 1 && a != b && c != d
+Tính hợp lí $\frac{{{a}}}{{{m}}} - \frac{{{c}}}{{{n}}} + \frac{{{b}}}{{{m}}} - \frac{{{d}}}{{{n}}}$.
+\shortans{{{k-1}}}
+\saithuong{{{k+1}}}{Cả $\frac{{{c}}}{{{n}}}$ và $\frac{{{d}}}{{{n}}}$ đều có dấu trừ phía trước, nên gộp lại là trừ đi $1$.}
+\saithuong{{{k}}}{Đó mới là tổng cặp mẫu ${{m}}$. Còn cặp mẫu ${{n}}$ nữa nhé!}
+\goiy{Nhóm hai phân số cùng mẫu ${{m}}$ và nhóm hai phân số cùng mẫu ${{n}}$ (mang theo dấu của chúng).}
+\loigiai{$\left(\frac{{{a}}}{{{m}}} + \frac{{{b}}}{{{m}}}\right) + \left(-\frac{{{c}}}{{{n}}} - \frac{{{d}}}{{{n}}}\right) = {{k}} + (-1) = {{k-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 3, 5, 7)
+%@ b = chon(3, 4, 5, 8, 9)
+%@ k = chon(-9, -7, -6, -4, -3, 3, 4, 6, 7, 9)
+%@ dieukien: ucln(a, b) == 1 && abs(k) != a && abs(k) != b
+Tính hợp lí $\frac{{{-a}}}{{{b}}}\cdot {{~k}}\cdot\frac{{{b}}}{{{a}}}$.
+\shortans{{{-k}}}
+\saithuong{{{k}}}{Tích $\frac{{{-a}}}{{{b}}}\cdot\frac{{{b}}}{{{a}}}$ bằng $-1$, không phải $1$. Kiểm tra lại dấu nhé.}
+\saithuong{{{-1}}}{Đó mới là tích của hai phân số, còn phải nhân với ${{~k}}$ nữa!}
+\goiy{Đổi chỗ để nhân $\frac{{{-a}}}{{{b}}}$ với $\frac{{{b}}}{{{a}}}$ trước.}
+\loigiai{$\left(\frac{{{-a}}}{{{b}}}\cdot\frac{{{b}}}{{{a}}}\right)\cdot {{~k}} = (-1)\cdot {{~k}} = {{-k}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(-7, -5, -4, -3, 3, 4, 5, 7)
+%@ m = chon(5, 7, 9)
+%@ p = ngaunhien(1, m - 1)
+%@ q = m - p
+%@ dieukien: ucln(p, m) == 1 && ucln(q, m) == 1 && p != q && abs(a) != m
+Tính hợp lí ${{~a}}\cdot\frac{{{-p}}}{{{m}}} + {{~a}}\cdot\frac{{{-q}}}{{{m}}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Trong ngoặc là $\frac{{{-p}}}{{{m}}} + \frac{{{-q}}}{{{m}}} = -1$, chú ý đổi dấu khi nhân với $-1$.}
+\saithuong{{{-2*a}}}{Thừa số chung ${{a}}$ chỉ đặt một lần ở ngoài ngoặc.}
+\goiy{Đặt thừa số chung ${{a}}$ ra ngoài rồi cộng hai phân số trong ngoặc.}
+\loigiai{${{~a}}\cdot\left(\frac{{{-p}}}{{{m}}} + \frac{{{-q}}}{{{m}}}\right) = {{~a}}\cdot(-1) = {{-a}}$.}
 \end{exfb}
 
 \begin{extf}
-Cho $M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}\right)+\dfrac{3}{5}\cdot\left(-\dfrac{3}{7}\right)$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}-\dfrac{3}{7}\right)$}{$M=\dfrac{3}{5}\cdot\left(\dfrac{4}{7}+\dfrac{3}{7}\right)$}{\True $M=-\dfrac{3}{5}$}{$M>0$}
-\loigiai{$M=\dfrac{3}{5}\cdot\left(-\dfrac{4}{7}-\dfrac{3}{7}\right)=\dfrac{3}{5}\cdot(-1)=-\dfrac{3}{5}<0$.}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $-0{,}75 + 2{,}3 + 0{,}75 = 2{,}3$}{$\frac{2}{3}\cdot\frac{1}{5} + \frac{2}{3}\cdot\frac{4}{5} = \frac{4}{3}$}{\True $(-0{,}25)\cdot\frac{-3}{7}\cdot(-4) = -\frac{3}{7}$}{$\frac{3}{5}\cdot\frac{2}{7} + \frac{3}{5} = \frac{3}{5}\cdot\left(\frac{2}{7} + 0\right)$}
+\goiy{Nhóm số đối, ghép cặp có tích đẹp hoặc đặt thừa số chung cho từng ý.}
+\loigiai{$(-0{,}75 + 0{,}75) + 2{,}3 = 2{,}3$ (đúng); $\frac{2}{3}\cdot\left(\frac{1}{5} + \frac{4}{5}\right) = \frac{2}{3}$ (sai); $\big((-0{,}25)\cdot(-4)\big)\cdot\frac{-3}{7} = 1\cdot\frac{-3}{7} = -\frac{3}{7}$ (đúng); $\frac{3}{5} = \frac{3}{5}\cdot 1$ nên trong ngoặc phải là $\frac{2}{7} + 1$ (sai).}
 \end{extf}
 
 \begin{ex}
-Giá trị của $\dfrac{4}{9}\cdot\dfrac{1}{3}-\dfrac{4}{9}\cdot\dfrac{7}{3}$ là
-\choice{\True $-\dfrac{8}{9}$}{$\dfrac{8}{9}$ \sai{Trong ngoặc $\dfrac{1}{3}-\dfrac{7}{3}$ âm hay dương?}}{$-\dfrac{8}{3}$ \sai{Nhân tử với tử, mẫu với mẫu nhé.}}{$-2$ \sai{Còn nhân với $\dfrac{4}{9}$ nữa.}}
-\loigiai{$\dfrac{4}{9}\cdot\left(\dfrac{1}{3}-\dfrac{7}{3}\right)=\dfrac{4}{9}\cdot(-2)=-\dfrac{8}{9}$.}
+%@ a = chon(2, 3, 4, 5)
+%@ b = chon(5, 7, 9)
+%@ m = chon(3, 5, 7)
+%@ p = ngaunhien(1, m - 1)
+%@ dieukien: ucln(a, b) == 1 && ucln(p, m) == 1 && b != m
+Tính hợp lí $\frac{{{a}}}{{{b}}}\cdot\frac{{{m+p}}}{{{m}}} - \frac{{{a}}}{{{b}}}\cdot\frac{{{p}}}{{{m}}}$.
+\choice{\True $\frac{{{a}}}{{{b}}}$}{$-\frac{{{a}}}{{{b}}}$ \sai{Trong ngoặc là $\frac{{{m+p}}}{{{m}}} - \frac{{{p}}}{{{m}}} = \frac{{{m}}}{{{m}}} = 1$, dương chứ không âm.}}{$0$ \sai{Hiệu trong ngoặc bằng $1$, không bằng $0$.}}{$\frac{{{a*p}}}{{{b*m}}}$ \sai{Đặt thừa số chung ra ngoài rồi trừ hai phân số trong ngoặc nhé.}}
+\goiy{Đặt thừa số chung $\frac{{{a}}}{{{b}}}$ ra ngoài rồi tính hiệu trong ngoặc.}
+\loigiai{$\frac{{{a}}}{{{b}}}\cdot\left(\frac{{{m+p}}}{{{m}}} - \frac{{{p}}}{{{m}}}\right) = \frac{{{a}}}{{{b}}}\cdot 1 = \frac{{{a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{ex}
+%@ p = chon(12, 16, 20, 24)
+%@ a = chon(1, 3)
+%@ b = 4 - a
+%@ k = chon(1, 2)
+Mẹ mua hai tấm vải cùng giá ${{p}}$ nghìn đồng một mét. Tấm thứ nhất dài ${{k}}\frac{{{a}}}{4}$ m, tấm thứ hai dài $\frac{{{b}}}{4}$ m. Tính hợp lí tổng số tiền mẹ phải trả.
+\choice{\True ${{p*(k+1)}}$ nghìn đồng}{${{p*k}}$ nghìn đồng \sai{Quên cộng hai phần phân số $\frac{{{a}}}{4} + \frac{{{b}}}{4} = 1$ m rồi.}}{${{p*(k+2)}}$ nghìn đồng \sai{Kiểm tra lại tổng chiều dài hai tấm vải ${{k}}\frac{{{a}}}{4} + \frac{{{b}}}{4}$.}}{${{2*p*(k+1)}}$ nghìn đồng \sai{Đơn giá ${{p}}$ nghìn đồng là thừa số chung, chỉ nhân một lần với tổng chiều dài.}}
+\goiy{Đặt đơn giá ${{p}}$ làm thừa số chung, cộng chiều dài hai tấm vải trước.}
+\loigiai{${{p}}\cdot\left({{k}}\frac{{{a}}}{4} + \frac{{{b}}}{4}\right) = {{p}}\cdot {{k+1}} = {{p*(k+1)}}$ (nghìn đồng).}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Giải bài toán thực tiễn với số hữu tỉ}
-\muctieu{Đọc tình huống, lập đúng phép tính với số hữu tỉ.}
+\muctieu{Lập phép tính với số hữu tỉ để giải các bài toán thực tiễn về đo đạc, mua bán, chuyển động.}
 \yccd{Giải quyết được một số vấn đề thực tiễn gắn với các phép tính về số hữu tỉ (ví dụ: các bài toán liên quan đến chuyển động trong Vật lí, trong đo đạc,...).}
-\luuy{Muốn tìm $\dfrac{m}{n}$ của số $a$, ta tính $a\cdot\dfrac{m}{n}$.}
-\vidu{Chai có $1{,}5$ lít nước. Uống $\dfrac{1}{3}$ chai. Còn bao nhiêu lít?}{Đã uống $1{,}5\cdot\dfrac{1}{3}=0{,}5$ (lít). \\ Còn lại $1{,}5-0{,}5=1$ (lít).}
-\begin{thu}{Bánh nặng $\dfrac{3}{4}$ kg, cắt $\dfrac{1}{3}$ cái. Phần cắt nặng?}
-\dung{$\dfrac{1}{4}$ kg}{$\dfrac{3}{4}\cdot\dfrac{1}{3}=\dfrac{1}{4}$.}
-\sai{$\dfrac{5}{12}$ kg}{"$\dfrac{1}{3}$ của": nhân, không trừ!}
-\sai{$\dfrac{9}{4}$ kg}{"$\dfrac{1}{3}$ của": nhân, không chia!}
+\cannho{k6-b4:4}{Giải bài toán thực tiễn với cộng, trừ}
+\cannho{k6-b5:4}{Giải bài toán thực tiễn với nhân, chia}
+\cherry{Số đo đời sống hay lẻ. Chọn đúng phép tính!}
+\begin{thu}{Cuộn dây dài $10$ m. Cắt đi $3$ đoạn bằng nhau, mỗi đoạn dài $1{,}25$ m. Phép tính nào cho độ dài dây còn lại?}
+\dung{$10 - 3\cdot 1{,}25$}{Tính tổng độ dài $3$ đoạn đã cắt là $3\cdot 1{,}25$, rồi lấy $10$ trừ đi.}
+\sai[k6-b5:4]{$10 - 1{,}25$}{Cắt đi $3$ đoạn chứ không phải $1$ đoạn. Cần nhân $1{,}25$ với $3$ trước.}
+\sai[k6-b4:4]{$10 + 3\cdot 1{,}25$}{Cắt bớt dây đi thì độ dài còn lại giảm xuống, phải dùng phép trừ.}
 \end{thu}
-\cherry{Nhớ thùng gạo không? Giải trọn nhé!}
-\begin{thu}{Thùng $2{,}5$ kg gạo. Mẹ dùng $\dfrac{3}{4}$ kg, rồi dùng $\dfrac{1}{7}$ số còn lại. Còn?}
-\dung{$\dfrac{3}{2}$ kg}{Còn $2{,}5-\dfrac{3}{4}=\dfrac{7}{4}$; dùng $\dfrac{7}{4}\cdot\dfrac{1}{7}=\dfrac{1}{4}$; còn $\dfrac{7}{4}-\dfrac{1}{4}=\dfrac{3}{2}$ (kg).}
-\sai{$\dfrac{7}{4}$ kg}{Còn lần dùng thứ hai!}
-\sai{$\dfrac{45}{28}$ kg}{$\dfrac{1}{7}$ số còn lại: nhân, không trừ thẳng $\dfrac{1}{7}$!}
+\cherry{Chuyển động: nhớ quãng đường, vận tốc, thời gian!}
+\begin{thu}{Xe đạp đi với vận tốc $12$ km/h trong $1{,}5$ giờ. Phép tính nào cho quãng đường đi được?}
+\dung{$12\cdot 1{,}5$}{Quãng đường bằng vận tốc nhân thời gian, $12\cdot 1{,}5 = 18$ km.}
+\sai{$12 : 1{,}5$}{Chia vận tốc cho thời gian không ra quãng đường. Nhớ quãng đường bằng vận tốc nhân thời gian.}
+\sai{$12 + 1{,}5$}{Vận tốc và thời gian khác đơn vị, không cộng với nhau được.}
 \end{thu}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=2,5-3/4-(2,5-3/4)*1/7}}
-\lamhinh{Gộp thành một biểu thức. Chạm phép làm trước!}{Chuẩn! Còn $\dfrac{3}{2}$ kg.}{Ngoặc → nhân chia → cộng trừ.}
-\nhac{ngoac}{Tính số gạo còn lại trong ngoặc trước!}
-\nhac{nhan}{Nhân trước, trừ sau!}
+\cherry{Gom lại thành $3$ bước nhé.}
+\quytac{Giải bài toán thực tiễn với số hữu tỉ}{Bước $1$, đọc kĩ đề, đổi các số đo về cùng một đơn vị (chẳng hạn đổi phút sang giờ). \\ Bước $2$, lập phép tính theo tình huống (thêm vào thì cộng, bớt đi thì trừ, lặp lại nhiều phần bằng nhau thì nhân, chia đều thì chia). \\ Bước $3$, đưa số hữu tỉ về cùng dạng phân số hoặc số thập phân rồi tính, ghi đơn vị cho kết quả.}
+\cherry{Gặp phút và km/h trong bài chuyển động thì nhớ đổi đơn vị trước nhé!}
+\luuy{Khi tính chuyển động theo km/h, luôn đổi phút sang giờ bằng cách chia cho $60$, chẳng hạn $15$ phút bằng $\frac{1}{4}$ giờ, $30$ phút bằng $0{,}5$ giờ.}
+\anh{tinh-huong/k7-b2-2.webp}{Hà mua táo ở quầy hoa quả, cô bán hàng cân táo}
+\cherry{Hà có $50$ nghìn, mua $1{,}5$ kg táo giá $20$ nghìn.}
+\hinhrieng{\hinhmau{phan-loai}{o=Tiền Hà có: 50; o=Tiền mua táo: 1{,}5\cdot 20; o=Tiền còn lại: 50-1{,}5\cdot 20}}
+\lamhinh{Kéo mỗi biểu thức vào đúng ô ý nghĩa của nó!}{Chuẩn! Tính tiền mua táo trước, rồi lấy tiền có trừ đi.}{Giá $1$ kg nhân số kg ra tiền mua táo.}
+\nhac{50}{$50$ nghìn là số tiền Hà có lúc đầu!}
+\nhac{1{,}5\cdot 20}{Số kg táo nhân đơn giá ra tiền mua táo!}
+\nhac{50-1{,}5\cdot 20}{Lấy tiền có trừ tiền mua táo ra tiền còn lại!}
+\cherry{Xem tớ giải bài chuyển động nhé!}
+\vidu{Một người đi xe đạp với vận tốc $12$ km/h trong $45$ phút, rồi đi thêm $3{,}5$ km nữa. Tính tổng quãng đường người đó đã đi.}{Đổi $45$ phút bằng $\frac{45}{60} = \frac{3}{4}$ giờ. \\ Quãng đường đi trong $45$ phút là $12\cdot\frac{3}{4} = 9$ (km). \\ Tổng quãng đường đã đi là $9 + 3{,}5 = 12{,}5$ (km).}
+\cherry{Cậu thử tự giải một bài toán đo đạc diện tích nhé, \ten!}
+\begin{thu}{Mảnh vườn hình chữ nhật dài $7{,}5$ m và rộng $4$ m. Người ta dùng $\frac{3}{5}$ diện tích vườn để trồng rau. Diện tích trồng rau là?}
+\dung{$18\text{ m}^2$}{Diện tích vườn là $7{,}5\cdot 4 = 30\text{ m}^2$. Diện tích trồng rau là $30\cdot\frac{3}{5} = 18\text{ m}^2$.}
+\sai{$12\text{ m}^2$}{$12\text{ m}^2$ là diện tích phần còn lại. Đề hỏi diện tích trồng rau ($\frac{3}{5}$ diện tích vườn).}
+\sai{$50\text{ m}^2$}{Muốn tìm $\frac{3}{5}$ của $30$, ta nhân $30$ với $\frac{3}{5}$, không chia cho $\frac{3}{5}$.}
+\end{thu}
+\anh{tinh-huong/k7-b2.webp}{Hai bình đo thể tích chứa nước cam đặt trên bàn gỗ cạnh mấy chiếc cốc thủy tinh}
+\cherry{Nhớ $\frac{9}{4}$ lít nước cam của Minh không? Giải nốt nào!}
+\begin{thu}{Rót đều $\frac{9}{4}$ lít nước cam vào các cốc, mỗi cốc chứa $\frac{3}{8}$ lít. Hỏi rót được bao nhiêu cốc?}
+\dung{$6$ cốc}{$\frac{9}{4} : \frac{3}{8} = \frac{9}{4}\cdot\frac{8}{3} = 6$ (cốc). Thế là giải xong câu hỏi đầu bài!}
+\sai{$3$ cốc}{Rút gọn $\frac{8}{4} = 2$ và $\frac{9}{3} = 3$, rồi nhân $3\cdot 2 = 6$ nhé.}
+\sai{$\frac{27}{32}$ cốc}{Muốn tìm số cốc phải chia cho $\frac{3}{8}$ (tức nhân với $\frac{8}{3}$), không phải nhân với $\frac{3}{8}$.}
+\end{thu}
+\cherry{Mở két cuối bài nào, \ten! Bốn câu nối tiếp qua cả bốn trạm.}
+\hinhrieng{\hinhmau{ket-sat}{cau=Tính $a=-1{,}5-\frac{3}{2}$|-3|0, 3; cau=Tính $b=a : \left(-\frac{3}{4}\right)$|4|-4, 12; cau=Tính $c=b\cdot\frac{5}{4}+b\cdot\frac{3}{4}$|8|4, 16; cau=Đi $c$ km/h trong $2{,}5$ giờ được?|20|16, 18}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã làm chủ cả Bài 2.}{Làm lần lượt, dùng đáp số câu trước cho câu sau.}
+\nhac{1}{Đổi $\frac{3}{2} = 1{,}5$, rồi tính $-1{,}5 - 1{,}5$.}
+\nhac{2}{Nhân $a$ với nghịch đảo $-\frac{4}{3}$, hai số âm nhân nhau ra dương.}
+\nhac{3}{Đặt $b$ làm thừa số chung rồi cộng $\frac{5}{4} + \frac{3}{4}$ trước.}
+\nhac{4}{Quãng đường bằng vận tốc $c$ nhân thời gian $2{,}5$ giờ.}
 
 \begin{ex}
 \vuasuc
-%@ m = chon(2, 3)
-%@ n = chon(5, 7)
-%@ k = ngaunhien(2, 6)
-%@ a = k*n
-Một bình có ${{a}}$ lít nước. Đã dùng $\dfrac{{{m}}}{{{n}}}$ lượng nước trong bình. Đã dùng bao nhiêu lít?
-\choice{\True ${{k*m}}$ lít}{${{a-k*m}}$ lít \sai{Đề hỏi phần đã dùng hay phần còn lại?}}{${{k}}$ lít \sai{Đó mới là $\dfrac{1}{{{n}}}$ lượng nước.}}{${{a*m}}$ lít \sai{Đã nhân với tử ${{m}}$. Còn chia cho mẫu chưa?}}
-\loigiai{${{a}}\cdot\dfrac{{{m}}}{{{n}}}={{k*m}}$ (lít).}
+%@ v = chon(12, 16, 20, 24)
+%@ m = chon(15, 30, 45)
+Một người đi xe đạp với vận tốc ${{v}}$ km/h trong ${{m}}$ phút. Quãng đường người đó đi được là
+\choice{\True ${{v*m/60}}$ km}{${{v*m}}$ km \sai{Chưa đổi ${{m}}$ phút sang giờ rồi! Một giờ có $60$ phút.}}{${{v+m}}$ km \sai{Quãng đường bằng vận tốc nhân thời gian (tính theo giờ), không phải phép cộng.}}{${{v*m/30}}$ km \sai{Một giờ có $60$ phút, nên chia cho $60$ chứ không chia cho $30$.}}
+\goiy{Đổi ${{m}}$ phút sang giờ bằng cách chia cho $60$, rồi nhân với vận tốc ${{v}}$.}
+\loigiai{Đổi ${{m}}$ phút bằng $\frac{{{m}}}{60}$ giờ. Quãng đường đi được là ${{v}}\cdot\frac{{{m}}}{60} = {{v*m/60}}$ (km).}
 \end{ex}
 
 \begin{ex}
-%@ a = chon(8, 12, 16, 20)
-Vườn hình chữ nhật dài ${{a}}$ m, rộng bằng $\dfrac{3}{4}$ chiều dài. $\dfrac{1}{3}$ vườn trồng rau, còn lại trồng hoa. Diện tích trồng hoa là
-\choice{\True ${{a*a/2}}\ \mathrm{m}^2$}{${{a*a/4}}\ \mathrm{m}^2$ \sai{Đó là phần trồng rau. Phần trồng hoa chiếm mấy phần?}}{${{3*a*a/4}}\ \mathrm{m}^2$ \sai{Đó là cả mảnh vườn.}}{${{a*a}}\ \mathrm{m}^2$ \sai{Chiều rộng có bằng chiều dài không?}}
-\loigiai{Rộng ${{a}}\cdot\dfrac{3}{4}={{3*a/4}}$ (m). Diện tích vườn ${{a}}\cdot{{3*a/4}}={{3*a*a/4}}\ (\mathrm{m}^2)$. Diện tích trồng hoa là ${{3*a*a/4}}\cdot\dfrac{2}{3}={{a*a/2}}\ (\mathrm{m}^2)$.}
+\vuasuc
+%@ L = chon(12, 15, 18, 20)
+%@ n = chon(2, 4)
+%@ dieukien: L != 3 * n
+Một cuộn dây dài ${{L}}$ m. Người ta cắt đi ${{n}}$ đoạn bằng nhau, mỗi đoạn dài $1{,}5$ m. Cuộn dây còn lại bao nhiêu mét?
+\choice{\True ${{L-3*n/2}}$ m}{${{L+3*n/2}}$ m \sai{Cắt bớt dây đi thì độ dài còn lại phải giảm, dùng phép trừ.}}{${{3*n/2}}$ m \sai{Đó là độ dài phần dây đã cắt. Đề hỏi phần còn lại.}}{${{L-n}}$ m \sai{Mỗi đoạn dài $1{,}5$ m chứ không phải $1$ m.}}
+\goiy{Tính tổng độ dài ${{n}}$ đoạn đã cắt rồi lấy ${{L}}$ trừ đi.}
+\loigiai{Tổng độ dài đã cắt là ${{n}}\cdot 1{,}5 = {{3*n/2}}$ (m). Cuộn dây còn lại ${{L}} - {{3*n/2}} = {{L-3*n/2}}$ (m).}
 \end{ex}
 
 \begin{exfb}
-%@ L = chon(12, 16, 20, 24, 30)
-Thùng đầy xăng. Lần đầu lấy $\dfrac{2}{5}$ lượng xăng. Lần sau lấy $\dfrac{1}{3}$ lượng xăng còn lại. Thùng còn ${{L}}$ lít. Ban đầu thùng có bao nhiêu lít?
-\shortans{{{L*5/2}}}
-\saithuong{{{L*15/4}}}{"$\dfrac{1}{3}$ lượng còn lại", không phải $\dfrac{1}{3}$ cả thùng.}
-\loigiai{Sau lần đầu còn $\dfrac{3}{5}$ thùng. Lần sau lấy $\dfrac{1}{3}\cdot\dfrac{3}{5}=\dfrac{1}{5}$ thùng. Còn $\dfrac{3}{5}-\dfrac{1}{5}=\dfrac{2}{5}$ thùng, ứng với ${{L}}$ lít. Ban đầu thùng có ${{L}}:\dfrac{2}{5}={{L*5/2}}$ (lít).}
+%@ a = chon(1, 2, 3)
+%@ g = chon(18, 20, 24, 26)
+%@ dieukien: (2 * a + 1) * g != 100
+Lan mua ${{a}}{,}5$ kg cam với giá ${{g}}$ nghìn đồng một kg và đưa người bán $100$ nghìn đồng. Lan được trả lại bao nhiêu nghìn đồng?
+\shortans{{{100-(2*a+1)*g/2}}}
+\saithuong{{{(2*a+1)*g/2}}}{Đó là số tiền phải trả. Đề hỏi số tiền Lan được trả lại.}
+\saithuong{{{100-a*g}}}{Còn $0{,}5$ kg cam nữa, chưa tính đủ ${{a}}{,}5$ kg.}
+\goiy{Tính tiền mua cam bằng ${{a}}{,}5\cdot {{g}}$, rồi lấy $100$ trừ đi.}
+\loigiai{Tiền mua cam là ${{a}}{,}5\cdot {{g}} = {{(2*a+1)*g/2}}$ (nghìn đồng). Tiền trả lại là $100 - {{(2*a+1)*g/2}} = {{100-(2*a+1)*g/2}}$ (nghìn đồng).}
 \end{exfb}
 
 \begin{exfb}
-%@ a = ngaunhien(1, 4)
-%@ b = ngaunhien(a + 1, 9)
-Buổi sáng nhiệt độ ở một trạm là $-{{a}}{,}5\,^\circ\mathrm{C}$. Đến trưa nhiệt độ tăng thêm ${{b}}{,}5\,^\circ\mathrm{C}$. Nhiệt độ buổi trưa là bao nhiêu độ C?
-\shortans{{{b-a}}}
-\saithuong{{{-(a+b+1)}}}{Nhiệt độ tăng thì cộng hay trừ?}
-\saithuong{{{a+b+1}}}{Nhiệt độ buổi sáng âm hay dương?}
-\loigiai{$-{{a}}{,}5+{{b}}{,}5={{b-a}}\ (^\circ\mathrm{C})$.}
+%@ a = chon(6, 8, 10, 12)
+%@ b = chon(3, 5, 7)
+%@ dieukien: a > b
+Một mảnh vườn hình chữ nhật có chiều dài ${{a}}{,}5$ m và chiều rộng ${{b}}{,}5$ m. Chu vi mảnh vườn là bao nhiêu mét?
+\shortans{{{2*(a+b+1)}}}
+\saithuong{{{a+b+1}}}{Đó mới là nửa chu vi (tổng chiều dài và chiều rộng). Nhớ nhân $2$ nhé.}
+\saithuong{{{2*(a+b)}}}{Quên cộng hai phần thập phân $0{,}5 + 0{,}5 = 1$ rồi.}
+\goiy{Chu vi hình chữ nhật bằng $2$ lần tổng chiều dài và chiều rộng.}
+\loigiai{Chu vi mảnh vườn là $2\cdot({{a}}{,}5 + {{b}}{,}5) = 2\cdot {{a+b+1}} = {{2*(a+b+1)}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(6, 9, 12, 15)
+Một thùng dầu chứa ${{a}}$ lít. Người ta lấy ra $\frac{1}{3}$ lượng dầu trong thùng, rồi chia đều phần dầu còn lại vào các can, mỗi can chứa $0{,}5$ lít. Hỏi chia được bao nhiêu can?
+\shortans{{{4*a/3}}}
+\saithuong{{{2*a/3}}}{Đó là số lít dầu còn lại. Mỗi can chỉ chứa $0{,}5$ lít nên cần chia cho $0{,}5$.}
+\saithuong{{{2*a}}}{Cậu quên trừ đi $\frac{1}{3}$ lượng dầu đã lấy ra rồi.}
+\goiy{Tính lượng dầu còn lại sau khi lấy đi $\frac{1}{3}$, rồi chia cho $0{,}5$ (tức nhân với $2$).}
+\loigiai{Lượng dầu lấy ra là ${{a}}\cdot\frac{1}{3} = {{a/3}}$ (lít). Lượng dầu còn lại là ${{a}} - {{a/3}} = {{2*a/3}}$ (lít). Số can dầu là ${{2*a/3}} : 0{,}5 = {{4*a/3}}$ (can).}
 \end{exfb}
 
 \begin{extf}
-Lan có $50$ nghìn đồng, mua $2$ quyển vở giá $12{,}5$ nghìn đồng mỗi quyển và $1$ cây bút giá $7{,}5$ nghìn đồng. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Tiền mua vở là $25$ nghìn đồng}{Lan phải trả tất cả $37{,}5$ nghìn đồng}{\True Lan còn lại $17{,}5$ nghìn đồng}{Tiền mua bút bằng $\dfrac{1}{3}$ tiền mua vở}
-\loigiai{Tiền vở là $2\cdot 12{,}5=25$; tổng là $25+7{,}5=32{,}5$; còn lại $50-32{,}5=17{,}5$ (nghìn đồng). $7{,}5:25=\dfrac{3}{10}$.}
+Một nhà thám hiểm đứng ở độ cao $1{,}2$ km so với mực nước biển. Chặng $1$ người đó đi lên thêm $\frac{3}{5}$ km, chặng $2$ đi xuống $0{,}8$ km. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Đổi $\frac{3}{5}\text{ km} = 0{,}6\text{ km}$}{\True Sau chặng $1$, người đó ở độ cao $1{,}8$ km}{Sau chặng $2$, người đó ở độ cao $2{,}6$ km}{\True Sau cả hai chặng, người đó ở độ cao $1$ km}
+\goiy{Đi lên thì cộng thêm, đi xuống thì trừ đi. Đổi $\frac{3}{5}$ sang số thập phân.}
+\loigiai{$\frac{3}{5} = 0{,}6$ km (đúng). Sau chặng $1$, độ cao là $1{,}2 + 0{,}6 = 1{,}8$ km (đúng). Sau chặng $2$, đi xuống phải trừ nên $1{,}8 - 0{,}8 = 1$ km (ý $3$ sai, ý $4$ đúng).}
 \end{extf}
+
+\begin{ex}
+%@ p = chon(150, 200, 250, 300, 350)
+%@ k = chon(1, 2)
+Một chiếc ba lô có giá niêm yết ${{p}}$ nghìn đồng. Nhân dịp khai giảng, cửa hàng giảm $\frac{{{k}}}{5}$ giá niêm yết. Giá bán của chiếc ba lô sau khi giảm là
+\choice{\True ${{p*(5-k)/5}}$ nghìn đồng}{${{p*k/5}}$ nghìn đồng \sai{Đó là số tiền được giảm. Đề hỏi giá bán sau khi giảm.}}{${{p*(5+k)/5}}$ nghìn đồng \sai{Giảm giá thì trừ đi số tiền giảm, không cộng thêm.}}{${{p-k*10}}$ nghìn đồng \sai{Cần tính $\frac{{{k}}}{5}$ của ${{p}}$ bằng phép nhân ${{p}}\cdot\frac{{{k}}}{5}$.}}
+\goiy{Tính số tiền được giảm là ${{p}}\cdot\frac{{{k}}}{5}$, rồi lấy ${{p}}$ trừ đi.}
+\loigiai{Số tiền được giảm là ${{p}}\cdot\frac{{{k}}}{5} = {{p*k/5}}$ (nghìn đồng). Giá sau khi giảm là ${{p}} - {{p*k/5}} = {{p*(5-k)/5}}$ (nghìn đồng).}
+\end{ex}
+
+\begin{ex}
+%@ v = chon(40, 48, 56, 60)
+%@ k = chon(3, 5, 7)
+Một ô tô chạy đều với vận tốc ${{v}}$ km/h trên quãng đường dài ${{v*k/4}}$ km. Thời gian ô tô đi hết quãng đường đó là
+\choice{\True $\frac{{{k}}}{4}$ giờ}{$\frac{4}{{{k}}}$ giờ \sai{Thời gian bằng quãng đường chia vận tốc, không phải vận tốc chia quãng đường.}}{${{k}}$ giờ \sai{Kiểm tra lại phép chia ${{v*k/4}} : {{v}}$, còn mẫu số $4$.}}{$\frac{{{k}}}{2}$ giờ \sai{Rút gọn lại phân số $\frac{{{v*k/4}}}{{{v}}}$ nhé.}}
+\goiy{Lấy quãng đường chia cho vận tốc rồi rút gọn phân số.}
+\loigiai{Thời gian đi là ${{v*k/4}} : {{v}} = \frac{{{k}}}{4}$ (giờ).}
+\end{ex}
 \end{tram}

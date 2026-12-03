@@ -36,6 +36,8 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   if (JSON.stringify(doc).length > MAX_BYTES) throw new Error('Dữ liệu quá lớn');
   const n = { ...o, ...doc }; // gộp: gói tin thiếu trường không làm mất dữ liệu cũ
   n.name = acc.name; n.khoi = acc.khoi;
+  // Trạm thầy mở hộ (P.mo): chỉ giáo viên ghi qua app/api/admin/accounts (action 'motram'), học sinh gửi lên thì bỏ
+  if (o.mo) n.mo = o.mo; else delete n.mo;
   delete n.mau;
 
   // XP và số trận: "xô token" nạp lại theo thời gian, gửi nhiều lần cũng không vượt được

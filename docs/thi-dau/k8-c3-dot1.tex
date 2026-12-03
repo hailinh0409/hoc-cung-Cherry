@@ -1,0 +1,243 @@
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c3
+%%% sort: 301
+\chude{Kho Thi đấu · Chương 3. Tứ giác · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Bộ bốn số đo nào sau đây có thể là số đo bốn góc của một tứ giác lồi?
+\choice{\True $65^\circ$, $95^\circ$, $110^\circ$, $90^\circ$}
+{$70^\circ$, $80^\circ$, $100^\circ$, $120^\circ$ \sai{Tổng bằng $370^\circ$, khác $360^\circ$.}}
+{$60^\circ$, $60^\circ$, $60^\circ$, $180^\circ$ \sai{Tổng đúng $360^\circ$ nhưng góc $180^\circ$ thì ba đỉnh thẳng hàng, không tạo thành tứ giác.}}
+{$30^\circ$, $40^\circ$, $50^\circ$, $60^\circ$ \sai{Tổng bằng $180^\circ$. Đó là tổng ba góc của tam giác, tổng bốn góc của tứ giác là $360^\circ$.}}
+\loigiai{Tổng các góc của một tứ giác bằng $360^\circ$ và mỗi góc của tứ giác lồi nhỏ hơn $180^\circ$. Chỉ bộ $65^\circ+95^\circ+110^\circ+90^\circ=360^\circ$ thỏa mãn.}
+\end{ex}
+
+\begin{ex}
+Hình nào sau đây luôn có hai đường chéo vuông góc với nhau?
+\choice{\True Hình thoi}
+{Hình chữ nhật \sai{Hai đường chéo của hình chữ nhật bằng nhau, chỉ vuông góc khi đó là hình vuông.}}
+{Hình bình hành \sai{Hai đường chéo của hình bình hành cắt nhau tại trung điểm mỗi đường, chưa chắc vuông góc.}}
+{Hình thang cân \sai{Hai đường chéo của hình thang cân bằng nhau, chưa chắc vuông góc.}}
+\loigiai{Trong hình thoi, hai đường chéo vuông góc với nhau. Hình chữ nhật, hình bình hành, hình thang cân không có tính chất này.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(50, 130)
+%@ dieukien: x != 90
+Tứ giác lồi $ABCD$ có góc kề bù với góc $D$ bằng ${{x}}^\circ$. Tính tổng $\widehat{A}+\widehat{B}+\widehat{C}$ (đơn vị độ).
+\shortans{{{180+x}}}
+\saithuong{{{180-x}}}{Đó là số đo góc $D$. Đề hỏi tổng ba góc còn lại.}
+\loigiai{$\widehat{D}=180^\circ-{{x}}^\circ={{180-x}}^\circ$. Tổng các góc của tứ giác bằng $360^\circ$ nên $\widehat{A}+\widehat{B}+\widehat{C}=360^\circ-{{180-x}}^\circ={{180+x}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Hình thang $ABCD$ có $AB\parallel CD$. Cặp góc nào sau đây luôn bù nhau?
+\choice{\True $\widehat{A}$ và $\widehat{D}$}
+{$\widehat{A}$ và $\widehat{B}$ \sai{$\widehat{A}$, $\widehat{B}$ là hai góc kề đáy $AB$, chỉ bằng nhau khi là hình thang cân, không luôn bù nhau.}}
+{$\widehat{A}$ và $\widehat{C}$ \sai{Đây là hai góc đối, chỉ bù nhau trong một số trường hợp riêng.}}
+{$\widehat{B}$ và $\widehat{D}$ \sai{Đây là hai góc đối, chỉ bù nhau trong một số trường hợp riêng.}}
+\loigiai{$AB\parallel CD$ nên $\widehat{A}$ và $\widehat{D}$ là hai góc trong cùng phía tạo bởi cạnh bên $AD$, do đó $\widehat{A}+\widehat{D}=180^\circ$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Hình chữ nhật là hình bình hành.}
+{Hình thang cân là hình bình hành.}
+{\True Hình vuông vừa là hình chữ nhật, vừa là hình thoi.}
+{Hình thoi là hình chữ nhật.}
+\loigiai{Hình chữ nhật có các cạnh đối song song nên là hình bình hành. Hình thang cân thường chỉ có một cặp cạnh đối song song nên không là hình bình hành. Hình vuông có bốn góc vuông và bốn cạnh bằng nhau nên vừa là hình chữ nhật, vừa là hình thoi. Hình thoi chưa chắc có góc vuông nên không là hình chữ nhật.}
+\end{extf}
+
+\begin{ex}
+Tứ giác $ABCD$ có các kí hiệu như hình vẽ. Tên gọi chính xác nhất của tứ giác $ABCD$ là
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,3); \coordinate (D) at (0,3);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (0.3,0)--(0.3,0.3)--(0,0.3);
+\draw (1.5,-0.12)--(1.5,0.12); \draw (2.88,1.5)--(3.12,1.5); \draw (1.5,2.88)--(1.5,3.12); \draw (-0.12,1.5)--(0.12,1.5);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\end{tikzpicture}
+\choice{\True hình vuông}
+{hình thoi \sai{Bốn cạnh bằng nhau nên là hình thoi, nhưng hình thoi này còn có một góc vuông.}}
+{hình chữ nhật \sai{Hình còn có bốn cạnh bằng nhau, nên có tên gọi chính xác hơn.}}
+{hình bình hành \sai{Chưa dùng hết các kí hiệu: bốn cạnh bằng nhau và một góc vuông.}}
+\loigiai{Các kí hiệu cho biết bốn cạnh bằng nhau nên $ABCD$ là hình thoi. Hình thoi có một góc vuông là hình vuông.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ d = chon(20, 30, 40, 50, 60, 70)
+Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{A}-\widehat{D}={{d}}^\circ$. Tính số đo góc $A$ (đơn vị độ).
+\shortans{{{(180+d)/2}}}
+\saithuong{{{(180-d)/2}}}{Đó là số đo góc $D$. Góc $A$ lớn hơn góc $D$.}
+\loigiai{$AB\parallel CD$ nên $\widehat{A}+\widehat{D}=180^\circ$. Kết hợp $\widehat{A}-\widehat{D}={{d}}^\circ$ được $\widehat{A}=(180^\circ+{{d}}^\circ):2={{(180+d)/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(25, 60)
+%@ b = ngaunhien(25, 60)
+%@ dieukien: a != b && a + b < 150 && a + b != 90 && 180 - a - b != a && 180 - a - b != b
+Hình bình hành $ABCD$ có $\widehat{BAC}={{a}}^\circ$ và $\widehat{CAD}={{b}}^\circ$. Số đo góc $ACD$ bằng
+\choice{\True ${{a}}^\circ$}
+{${{b}}^\circ$ \sai{$\widehat{CAD}$ so le trong với $\widehat{ACB}$ (vì $AD\parallel BC$), không phải với $\widehat{ACD}$.}}
+{${{a+b}}^\circ$ \sai{Đó là số đo góc $BAD$.}}
+{${{180-a-b}}^\circ$ \sai{Đó là số đo góc $ADC$.}}
+\loigiai{$AB\parallel CD$ nên $\widehat{ACD}=\widehat{BAC}={{a}}^\circ$ (hai góc so le trong).}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(20, 40)
+%@ dieukien: a != 30
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $\widehat{ACD}={{a}}^\circ$. Số đo góc $BDC$ bằng
+\choice{\True ${{a}}^\circ$}
+{${{2*a}}^\circ$ \sai{Hai góc này bằng nhau vì $\triangle ADC=\triangle BCD$, không gấp đôi nhau.}}
+{${{90-a}}^\circ$ \sai{Hai đường chéo hình thang cân không nhất thiết vuông góc.}}
+{${{180-2*a}}^\circ$ \sai{Đó là số đo góc tạo bởi hai đường chéo, $\widehat{DOC}$ với $O$ là giao điểm của $AC$ và $BD$.}}
+\loigiai{$\triangle ADC$ và $\triangle BCD$ có $AD=BC$, $\widehat{ADC}=\widehat{BCD}$, $DC$ chung nên $\triangle ADC=\triangle BCD$ (c.g.c). Suy ra $\widehat{BDC}=\widehat{ACD}={{a}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+Tứ giác $ABCD$ có hai đường chéo cắt nhau tại $O$. Nối mỗi điều kiện với tên gọi chính xác nhất của $ABCD$.
+\pair{$OA=OC$, $OB=OD$}{Hình bình hành}
+\pair{$OA=OB=OC=OD$}{Hình chữ nhật}
+\pair{$OA=OC$, $OB=OD$, $AC\perp BD$}{Hình thoi}
+\pair{$OA=OB=OC=OD$, $AC\perp BD$}{Hình vuông}
+\loigiai{Hai đường chéo cắt nhau tại trung điểm mỗi đường thì $ABCD$ là hình bình hành. Thêm hai đường chéo bằng nhau ($OA=OB=OC=OD$) thì là hình chữ nhật. Hình bình hành có hai đường chéo vuông góc là hình thoi. Hình chữ nhật có hai đường chéo vuông góc là hình vuông.}
+\end{exmatch}
+
+\begin{exfb}
+%@ a = ngaunhien(60, 100)
+%@ c = ngaunhien(40, 90)
+%@ dieukien: (360 - a - c) % 2 == 0 && a != c
+Tứ giác $ABCD$ có $AB=AD$, $CB=CD$, $\widehat{BAD}={{a}}^\circ$ và $\widehat{BCD}={{c}}^\circ$. Tính số đo góc $ABC$ (đơn vị độ).
+\shortans{{{(360-a-c)/2}}}
+\saithuong{{{360-a-c}}}{Đó là tổng $\widehat{ABC}+\widehat{ADC}$. Hai góc này bằng nhau.}
+\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{ABC}=\widehat{ADC}$. Tổng các góc của tứ giác bằng $360^\circ$ nên $\widehat{ABC}+\widehat{ADC}=360^\circ-{{a}}^\circ-{{c}}^\circ={{360-a-c}}^\circ$. Vậy $\widehat{ABC}={{(360-a-c)/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(8, 15)
+%@ c = ngaunhien(5, 14)
+%@ dieukien: c < p && p != 2*c
+Hình bình hành $ABCD$ có chu vi ${{2*p}}$ cm và đường chéo $AC={{c}}$ cm. Chu vi tam giác $ABC$ bằng
+\choice{\True ${{p+c}}$ cm}
+{${{2*p+c}}$ cm \sai{Chu vi hình bình hành gồm bốn cạnh. Tam giác $ABC$ chỉ có $AB+BC$, bằng nửa chu vi.}}
+{${{p}}$ cm \sai{Đó mới là $AB+BC$, còn thiếu cạnh $AC$.}}
+{${{2*p-c}}$ cm \sai{Chu vi tam giác là tổng ba cạnh $AB+BC+CA$, phải cộng $AC$.}}
+\loigiai{Hai cạnh đối của hình bình hành bằng nhau nên $AB+BC={{2*p}}:2={{p}}$ (cm). Chu vi tam giác $ABC$ bằng $AB+BC+AC={{p}}+{{c}}={{p+c}}$ (cm).}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ b = ngaunhien(4, 9)
+%@ d = ngaunhien(2, 6)
+%@ dieukien: b != d
+Hình bình hành $ABCD$ có $AB={{b+d}}$ cm, $AD={{b}}$ cm. Tia phân giác của góc $A$ cắt cạnh $CD$ tại $E$. Tính độ dài $EC$ (đơn vị cm).
+\shortans{{{d}}}
+\saithuong{{{b}}}{Đó là độ dài $DE$. Đề hỏi $EC$.}
+\loigiai{$AB\parallel CD$ nên $\widehat{DEA}=\widehat{EAB}$ (so le trong). Mà $\widehat{EAB}=\widehat{DAE}$ (tia phân giác) nên $\widehat{DEA}=\widehat{DAE}$, tam giác $ADE$ cân tại $D$, $DE=AD={{b}}$ cm. Vậy $EC=CD-DE={{b+d}}-{{b}}={{d}}$ (cm).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 12)
+Hình thoi $ABCD$ có chu vi ${{4*a}}$ cm và $\widehat{BAD}=60^\circ$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Tam giác $ABD$ là tam giác đều.}
+{\True $BD={{a}}$ cm.}
+{$AC={{2*a}}$ cm.}
+{\True $\widehat{ABC}=120^\circ$.}
+\loigiai{Cạnh hình thoi bằng ${{4*a}}:4={{a}}$ (cm). Tam giác $ABD$ cân tại $A$ ($AB=AD$) có góc $60^\circ$ nên là tam giác đều, $BD=AB={{a}}$ cm. Gọi $O$ là giao điểm hai đường chéo, tam giác $AOB$ vuông tại $O$ nên $AO<AB={{a}}$ cm, do đó $AC=2AO<{{2*a}}$ cm. Hai góc kề một cạnh bù nhau nên $\widehat{ABC}=180^\circ-60^\circ=120^\circ$.}
+\end{extf}
+
+\begin{extf}
+Mỗi khẳng định sau về dấu hiệu nhận biết đúng hay sai?
+\choiceTF{\True Tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường và bằng nhau là hình chữ nhật.}
+{Tứ giác có hai đường chéo vuông góc với nhau là hình thoi.}
+{\True Tứ giác có hai đường chéo vuông góc với nhau tại trung điểm của mỗi đường là hình thoi.}
+{Hình thang có hai đường chéo bằng nhau là hình chữ nhật.}
+\loigiai{Hai đường chéo cắt nhau tại trung điểm mỗi đường thì tứ giác là hình bình hành; hình bình hành có hai đường chéo bằng nhau là hình chữ nhật, có hai đường chéo vuông góc là hình thoi. Chỉ biết hai đường chéo vuông góc thì chưa có hình bình hành (ví dụ tứ giác có $AB=AD$, $CB=CD$, $AB\ne CB$). Hình thang có hai đường chéo bằng nhau là hình thang cân, chưa chắc là hình chữ nhật.}
+\end{extf}
+
+\begin{exsd}
+Cho hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Một đường thẳng đi qua $O$ cắt cạnh $AB$ tại $E$ và cắt cạnh $CD$ tại $F$. Chứng minh tứ giác $AECF$ là hình bình hành.
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5.2,2.6); \coordinate (D) at (1.2,2.6);
+\coordinate (O) at (2.6,1.3); \coordinate (E) at (1.6,0); \coordinate (F) at (3.6,2.6);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C); \draw (B)--(D); \draw (E)--(F);
+\draw[dashed] (E)--(C); \draw[dashed] (A)--(F);
+\fill (O) circle (1.5pt);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node[below] at (E) {$E$}; \node[above] at (F) {$F$}; \node[right] at (2.68,1.2) {$O$};
+\end{tikzpicture}
+\nut{1}{$AECF$ là hình bình hành}{tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường}
+\nut{2}[1]{$OA=OC$}{hai đường chéo của hình bình hành $ABCD$ cắt nhau tại trung điểm mỗi đường}
+\nut{3}[1]{$OE=OF$}{hai cạnh tương ứng}
+\nut{4}[3]{$\triangle OBE=\triangle ODF$}{g.c.g}
+\nut{5}[4]{$\widehat{OBE}=\widehat{ODF}$}{so le trong, $AB\parallel CD$}
+\nut{6}[4]{$OB=OD$}{hai đường chéo của hình bình hành $ABCD$ cắt nhau tại trung điểm mỗi đường}
+\nut{7}[4]{$\widehat{BOE}=\widehat{DOF}$}{hai góc đối đỉnh}
+\an{3,5}
+\anly{1,4}
+\nhieu{$OE=OB$}{Không có lí do để $OE=OB$. Cần $OE=OF$ để $O$ là trung điểm của $EF$.}
+\nhieu{$\widehat{OBE}=\widehat{OFD}$}{Cặp góc so le trong (cát tuyến $BD$ cắt $AB$, $CD$) là $\widehat{OBE}$ và $\widehat{ODF}$.}
+\nhieuly{c.g.c}{Ở đây có một cạnh $OB=OD$ và hai góc kề cạnh đó, đó là trường hợp g.c.g.}
+\nhieuly{tứ giác có hai cạnh đối song song}{Đó chưa phải dấu hiệu hình bình hành. Ở đây hai đường chéo $AC$, $EF$ cắt nhau tại trung điểm $O$ của mỗi đường.}
+\loigiai{$\triangle OBE=\triangle ODF$ (g.c.g) nên $OE=OF$. Lại có $OA=OC$, nên hai đường chéo $AC$, $EF$ của tứ giác $AECF$ cắt nhau tại trung điểm $O$ của mỗi đường. Vậy $AECF$ là hình bình hành.}
+\end{exsd}
+
+\begin{ex}
+Cho hình bình hành $ABCD$, $E$ và $F$ lần lượt là trung điểm của $AB$ và $CD$. Vẽ thêm các đoạn thẳng $EF$, $DE$, $BF$ như hình. Trong hình có bao nhiêu hình bình hành?
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (6.2,2.6); \coordinate (D) at (1.2,2.6);
+\coordinate (E) at (2.5,0); \coordinate (F) at (3.7,2.6);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (E)--(F); \draw (D)--(E); \draw (B)--(F);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node[below] at (E) {$E$}; \node[above] at (F) {$F$};
+\end{tikzpicture}
+\choice{\True $4$}
+{$3$ \sai{Còn tứ giác $EBFD$ có $EB=DF$ và $EB\parallel DF$.}}
+{$2$ \sai{Còn sót. Các tứ giác $ABCD$, $AEFD$, $EBCF$, $EBFD$ đều là hình bình hành.}}
+{$5$ \sai{Tứ giác $ABFD$ và $EBCD$ chỉ có một cặp cạnh đối song song, hai cạnh đó không bằng nhau, nên chỉ là hình thang.}}
+\loigiai{$AE=EB=DF=FC=\dfrac{1}{2}AB$ và $AB\parallel CD$. Các tứ giác $AEFD$, $EBCF$, $EBFD$ có một cặp cạnh đối song song và bằng nhau nên là hình bình hành. Cùng với $ABCD$, có $4$ hình bình hành.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(4, 26)
+%@ dieukien: b > a && b < 3*a
+Hình thang cân $ABCD$ ($AB\parallel CD$, $AB<CD$) có $AB={{a}}$ cm, $CD={{b}}$ cm và đường chéo $DB$ là tia phân giác của góc $ADC$. Tính chu vi hình thang (đơn vị cm).
+\goiy{Tìm một tam giác cân có cạnh $AB$.}
+\shortans{{{3*a+b}}}
+\saithuong{{{a+3*b}}}{Tam giác cân là $ABD$ (cân tại $A$) nên $AD=AB$, không phải $AD=CD$.}
+\saithuong{{{2*a+b}}}{Còn cạnh bên $BC$. Hình thang cân có $BC=AD$.}
+\loigiai{$AB\parallel CD$ nên $\widehat{ABD}=\widehat{BDC}$ (so le trong). Mà $\widehat{BDC}=\widehat{ADB}$ (tia phân giác) nên $\widehat{ABD}=\widehat{ADB}$, tam giác $ABD$ cân tại $A$, $AD=AB={{a}}$ cm. Hình thang cân nên $BC=AD={{a}}$ cm. Chu vi bằng ${{a}}+{{a}}+{{a}}+{{b}}={{3*a+b}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+Hình bình hành $ABCD$ có $AB=2AD$. Gọi $M$ là trung điểm của $AB$. Tính số đo góc $DMC$ (đơn vị độ).
+\goiy{So sánh $AM$ với $AD$, và $MB$ với $BC$.}
+\shortans{90}
+\saithuong{60}{Tam giác $ADM$ chỉ cân tại $A$, chưa chắc đều. Hãy tính tổng $\widehat{AMD}+\widehat{BMC}$.}
+\loigiai{$AM=AD$ nên tam giác $ADM$ cân tại $A$, $\widehat{AMD}=(180^\circ-\widehat{A}):2$. $MB=BC$ nên tam giác $BMC$ cân tại $B$, $\widehat{BMC}=(180^\circ-\widehat{B}):2$. Vì $\widehat{A}+\widehat{B}=180^\circ$ nên $\widehat{AMD}+\widehat{BMC}=(360^\circ-180^\circ):2=90^\circ$. Do đó $\widehat{DMC}=180^\circ-90^\circ=90^\circ$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 10)
+%@ m = ngaunhien(1, 5)
+%@ dieukien: a != 2*m && a != m
+Hình thang cân $ABCD$ ($AB\parallel CD$) có $AB={{a}}$ cm, $CD={{a+2*m}}$ cm và $\widehat{ADC}=60^\circ$. Độ dài cạnh bên $AD$ bằng
+\goiy{Qua $B$ kẻ đường thẳng song song với $AD$.}
+\choice{\True ${{2*m}}$ cm}
+{${{m}}$ cm \sai{Đó là nửa hiệu hai đáy. Tam giác tạo thành là tam giác đều có cạnh bằng cả hiệu hai đáy.}}
+{${{a}}$ cm \sai{Cạnh bên không nhất thiết bằng đáy nhỏ.}}
+{${{a+2*m}}$ cm \sai{Đó là đáy lớn $CD$.}}
+\loigiai{Qua $B$ kẻ $BE\parallel AD$ ($E$ thuộc $CD$). Tứ giác $ABED$ có các cạnh đối song song nên là hình bình hành, $DE=AB={{a}}$ cm, $BE=AD$. Suy ra $EC={{2*m}}$ cm. $\widehat{BEC}=\widehat{ADC}=60^\circ$ (đồng vị) và $\widehat{BCE}=\widehat{ADC}=60^\circ$ (hình thang cân), nên tam giác $BEC$ đều, $BC=EC={{2*m}}$ cm. Vậy $AD=BC={{2*m}}$ cm.}
+\end{ex}

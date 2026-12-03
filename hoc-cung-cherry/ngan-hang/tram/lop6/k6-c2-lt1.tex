@@ -1,0 +1,394 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung 1, chương II (KNTT, sau Bài 10): ôn phối hợp Bài 8 Quan hệ chia hết và tính chất,
+% Bài 9 Dấu hiệu chia hết, Bài 10 Số nguyên tố, cùng kiến thức chương I (cách ghi số, lũy thừa, chia có dư).
+% Soạn 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md)
+% và khuôn bài Luyện tập chung k6-c1-lt1, k8-c1-lt1.
+% Thầy chốt: bài Luyện tập không có lý thuyết, không \begin{lythuyet}, không thẻ (\dinhnghia, \quytac, \luuy…) trong trạm.
+% Ý chiến lược ("xét từng số hạng rồi kết luận cho tổng", "chữ số tận cùng trước, tổng các chữ số sau",
+% "phân tích ra thừa số nguyên tố rồi so thừa số") nói qua \cherry, phản hồi câu thử và \vidu.
+% Mỗi trạm một kiểu phối hợp:
+%   Trạm 1: dấu hiệu chia hết (Bài 9) cho từng số hạng → tính chất chia hết của tổng, hiệu (Bài 8); số hạng là tích, lũy thừa của 10.
+%           Mở bằng 135 quả táo, 240 quả lê.
+%   Trạm 2: tìm chữ số theo nhiều dấu hiệu (Bài 9) → chữ số để được số nguyên tố (Bài 10); mã khóa vali 57*.
+%   Trạm 3: phân tích ra thừa số nguyên tố, viết bằng lũy thừa (Bài 10, Bài 6) → xét chia hết, ước (Bài 8); 36 bạn xếp hàng.
+% Mỗi trạm: tình huống mở (câu thử) → \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào) → câu tự làm → trò Góc đố.
+% Trò Góc đố: trạm 1 "Ai nói sai?" (noi-sai: A = 405 + 1 260); trạm 2 "Phân loại" (phan-loai: 1* là số nguyên tố hay hợp số);
+% trạm 3 "Lật thẻ" (lat-the: số ↔ cách phân tích, cặp bẫy 24 = 2^3·3 / 54 = 2·3^3)
+% và "Két sắt" cuối bài (ket-sat: chia có dư của tổng → chữ số để chia hết cho 9 → phân tích, câu sau dùng đáp số câu trước).
+% Chưa dùng ước chung, ƯCLN, bội chung, BCNN (Bài 11, 12).
+% Không quá 2 câu chọn liền nhau; mỗi màn một câu \cherry riêng.
+% Mỗi trạm 8 câu lấy sao, 2 câu \vuasuc, mọi câu có \goiy; mỗi trạm ít nhất 2 câu điền số có tham số, đáp số đổi theo tham số.
+% \cannho: trạm 1 k6-b8:3, k6-b9:1, k6-b9:2; trạm 2 k6-b9:1, k6-b9:3, k6-b10:1; trạm 3 k6-b8:2, k6-b10:2, k6-b10:3.
+% Mã bài: k6-c2-lt1 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xét tổng, hiệu có chia hết không}
+\muctieu{Dùng dấu hiệu chia hết cho từng số hạng, rồi kết luận cho tổng, hiệu mà không cần tính.}
+\cannho{k6-b8:3}{Xét tổng có chia hết không}
+\cannho{k6-b9:1}{Dấu hiệu chia hết cho 2 và 5}
+\cannho{k6-b9:2}{Dấu hiệu chia hết cho 9 và 3}
+\yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội. Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\cherry{Có $135$ quả táo và $240$ quả lê. Chia đều vào $5$ giỏ được không?}
+\begin{thu}{Không tính tổng, $135+240$ có chia hết cho $5$ không?}
+\dung{Chia hết cho $5$}{$135$ tận cùng $5$, $240$ tận cùng $0$. Hai số hạng đều chia hết cho $5$ nên tổng chia hết cho $5$.}
+\sai[k6-b9:1]{Không chia hết cho $5$}{Nhìn chữ số tận cùng của từng số hạng.}
+\sai[k6-b8:3]{Phải tính tổng mới biết}{Hai số hạng đều chia hết cho $5$ thì tổng thế nào?}
+\end{thu}
+\cherry{Lê nhiều hơn táo $240-135$ quả. Chia đôi phần hơn ấy được không?}
+\begin{thu}{Không tính hiệu, $240-135$ có chia hết cho $2$ không?}
+\dung{Không chia hết cho $2$}{$240$ chia hết cho $2$, còn $135$ thì không. Nên hiệu không chia hết cho $2$.}
+\sai{Chia hết cho $2$}{$135$ tận cùng $5$. Nó có chia hết cho $2$ không?}
+\sai[k6-b8:3]{Chưa kết luận được}{Chỉ một số không chia hết cho $2$, số kia chia hết, thì kết luận được.}
+\end{thu}
+\cherry{Bốn bạn nói về số $A$. Ai nói sai?}
+% Trò Ai nói sai? (thay một câu thử): 405 chia hết cho 3, 5, 9, không chia hết cho 2; 1 260 chia hết cho 2, 3, 5, 9.
+\hinhrieng{\hinhmau{noi-sai}{de=A=405+1\,260; ban=An: $A$ chia hết cho $5$; ban=!Bình: $A$ chia hết cho $2$; ban=Chi: $A$ chia hết cho $9$; ban=!Dũng: $A$ không chia hết cho $3$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $A$ chia hết cho $3$, $5$, $9$, không chia hết cho $2$.}{Xét từng số hạng, rồi kết luận cho tổng.}
+\nhac{An}{$405$ và $1\,260$ đều tận cùng $5$ hoặc $0$.}
+\nhac{Bình}{$405$ tận cùng $5$, là số lẻ.}
+\nhac{Chi}{Cộng các chữ số của $405$, rồi của $1\,260$.}
+\nhac{Dũng}{Tổng các chữ số của mỗi số hạng có chia hết cho $3$ không?}
+\cherry{Số hạng là một tích thì sao? Xem tớ làm nhé!}
+\vidu{Không tính, xét $B=3\cdot 4\cdot 5+21$ có chia hết cho $3$, cho $2$ không.}{Bước 1, xét số hạng là tích (Bài 8). \\ $3\cdot 4\cdot 5=3\cdot 20$ chia hết cho $3$, \\ $3\cdot 4\cdot 5=2\cdot 30$ chia hết cho $2$. \\ Bước 2, xét $21$ (Bài 9). \\ $2+1=3$ nên $21\,\vdots\,3$; $21$ lẻ nên $21\,\not\vdots\,2$. \\ Bước 3, kết luận (Bài 8). \\ $B\,\vdots\,3$ và $B\,\not\vdots\,2$}
+\cherry{Đến lượt cậu, \ten! Lần này có lũy thừa.}
+\begin{thu}{Không tính, $10^4+5$ chia hết cho cả hai số nào?}
+\dung{$3$ và $5$}{$10^4+5=10\,005$ tận cùng $5$, tổng các chữ số $1+5=6$ chia hết cho $3$.}
+\sai{$2$ và $5$}{Tận cùng là $5$. Số lẻ có chia hết cho $2$ không?}
+\sai[k6-b9:2]{$5$ và $9$}{Tổng các chữ số là $1+5=6$. Có chia hết cho $9$ không?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ x = ngaunhien(12, 98)
+%@ y = ngaunhien(10, 99)
+Không tính, tổng ${{10*x}}+{{10*y+5}}$
+\choice{\True chia hết cho $5$, không chia hết cho $2$}{chia hết cho cả $2$ và $5$ \sai{${{10*y+5}}$ tận cùng $5$, là số lẻ. Một số hạng không chia hết cho $2$, số kia chia hết, thì tổng thế nào?}}{chia hết cho $2$, không chia hết cho $5$ \sai{Hai số hạng đều tận cùng $0$ hoặc $5$. Chúng có chia hết cho $5$ không?}}{không chia hết cho $2$, cũng không chia hết cho $5$ \sai{Xem lại hai số hạng có cùng chia hết cho $5$ không.}}
+\goiy{Nhìn chữ số tận cùng của từng số hạng.}
+\loigiai{${{10*x}}$ tận cùng $0$ nên chia hết cho $2$ và $5$. ${{10*y+5}}$ tận cùng $5$ nên chia hết cho $5$, không chia hết cho $2$. Vậy tổng chia hết cho $5$, không chia hết cho $2$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = 3*ngaunhien(40, 300)
+%@ r = ngaunhien(1, 2)
+%@ b = 3*ngaunhien(10, 30) + r
+Không tính hiệu, ${{a}}-{{b}}$ có chia hết cho $3$ không?
+\choice{\True Không chia hết cho $3$}{Chia hết cho $3$ \sai{Tổng các chữ số của ${{b}}$ có chia hết cho $3$ không?}}{Chưa kết luận được \sai{Chỉ một số không chia hết cho $3$, số kia chia hết, thì kết luận được.}}
+\goiy{Cộng các chữ số của từng số, xem số nào chia hết cho $3$.}
+\loigiai{Tổng các chữ số của ${{a}}$ chia hết cho $3$ nên ${{a}}\,\vdots\,3$. Tổng các chữ số của ${{b}}$ không chia hết cho $3$ nên ${{b}}\,\not\vdots\,3$. Vậy ${{a}}-{{b}}$ không chia hết cho $3$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(117, 126, 135, 207, 216, 225, 306, 315, 405, 504)
+%@ q = ngaunhien(11, 40)
+%@ dieukien: q % 3 != 0 && q % 9 <= 6
+%@ r = q % 9
+%@ s = 9 - r
+%@ t = 3 - q % 3
+Không tính tổng, tìm số tự nhiên $x$ nhỏ nhất để $({{p}}+{{q}}+x)\,\vdots\,9$.
+\shortans{{{s}}}
+\saithuong{{{r}}}{Đó là số dư khi chia ${{q}}$ cho $9$. Cần thêm bao nhiêu nữa?}
+\saithuong{{{t}}}{Khi đó tổng chia hết cho $3$, chưa chia hết cho $9$.}
+\goiy{Xét ${{p}}$ trước bằng tổng các chữ số, rồi xét ${{q}}+x$.}
+\loigiai{Tổng các chữ số của ${{p}}$ chia hết cho $9$ nên ${{p}}\,\vdots\,9$. Cần $({{q}}+x)\,\vdots\,9$. Số chia hết cho $9$ nhỏ nhất không nhỏ hơn ${{q}}$ là ${{q+s}}$, nên $x={{q+s}}-{{q}}={{s}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ n = ngaunhien(3, 9)
+Không tính, mỗi khẳng định sau về số $10^{{{n}}}+8$ đúng hay sai?
+\choiceTF{\True Chia hết cho $2$}{Chia hết cho $5$}{\True Chia hết cho $9$}{Có ${{n}}$ chữ số}
+\goiy{$10^{{{n}}}$ là chữ số $1$ và ${{n}}$ chữ số $0$. Cộng thêm $8$ rồi xét chữ số tận cùng, tổng các chữ số.}
+\loigiai{$10^{{{n}}}$ gồm chữ số $1$ và ${{n}}$ chữ số $0$, nên $10^{{{n}}}+8$ có ${{n+1}}$ chữ số, tận cùng $8$, tổng các chữ số $1+8=9$. Vậy nó chia hết cho $2$ và $9$, không chia hết cho $5$.}
+\end{extf}
+
+\begin{ex}
+Hai số tự nhiên $a$, $b$ đều không chia hết cho $3$. Khẳng định nào đúng?
+\choice{\True $a+b$ có thể chia hết cho $3$, có thể không}{$a+b$ chắc chắn không chia hết cho $3$ \sai{Thử $a=1$, $b=2$. $1+2$ có chia hết cho $3$ không?}}{$a+b$ chắc chắn chia hết cho $3$ \sai{Thử $a=1$, $b=1$. $1+1$ có chia hết cho $3$ không?}}
+\goiy{Thử vài cặp số nhỏ không chia hết cho $3$.}
+\loigiai{$1+2=3$ chia hết cho $3$, còn $1+1=2$ không chia hết cho $3$. Khi cả hai số hạng không chia hết cho $3$ thì chưa kết luận được về tổng.}
+\end{ex}
+
+\begin{exfb}
+%@ a = 5*ngaunhien(20, 99)
+%@ b = ngaunhien(21, 99)
+%@ dieukien: b % 5 != 0
+%@ r = b % 5
+Bác Ba hái ${{a}}$ quả bưởi ở vườn trước và ${{b}}$ quả ở vườn sau. Bác xếp vào các sọt, mỗi sọt đủ $5$ quả. Còn thừa mấy quả?
+\shortans{{{r}}}
+\saithuong{{{5-r}}}{Đó là số quả cần thêm cho đủ một sọt nữa.}
+\saithuong{0}{Số quả ở vườn sau có chia hết cho $5$ không?}
+\goiy{${{a}}$ đã chia hết cho $5$. Xét ${{b}}$ chia cho $5$ dư mấy.}
+\loigiai{${{a}}$ tận cùng $0$ hoặc $5$ nên ${{a}}\,\vdots\,5$. ${{b}}=5\cdot{{(b-r)/5}}+{{r}}$. Vậy tổng số quả chia cho $5$ dư ${{r}}$, còn thừa ${{r}}$ quả.}
+\end{exfb}
+
+\begin{ex}
+%@ p = chon(117, 126, 135, 144, 153, 171, 180, 198)
+%@ q = 9*ngaunhien(2, 10)
+Không tính, hiệu nào chia hết cho $9$?
+\choice{\True ${{p}}-{{q}}$}{${{p}}-{{q+3}}$ \sai{Tổng các chữ số của ${{q+3}}$ chia hết cho $3$. Có chia hết cho $9$ không?}}{${{p}}-{{q+1}}$ \sai{Tổng các chữ số của ${{q+1}}$ có chia hết cho $9$ không?}}{${{p+1}}-{{q}}$ \sai{Tổng các chữ số của ${{p+1}}$ có chia hết cho $9$ không?}}
+\goiy{Cộng các chữ số của từng số. Hiệu chia hết cho $9$ khi cả hai số đều chia hết cho $9$.}
+\loigiai{Tổng các chữ số của ${{p}}$ và của ${{q}}$ đều chia hết cho $9$, nên ${{p}}-{{q}}$ chia hết cho $9$. Mỗi hiệu còn lại có đúng một số không chia hết cho $9$.}
+\end{ex}
+
+\begin{ex}
+Thư viện có ba giá sách với $126$, $243$, $216$ quyển. Gộp lại rồi chia đều cho $2$ lớp, hoặc cho $9$ lớp. Cách nào được?
+\choice{\True Chỉ chia cho $9$ lớp được}{Chỉ chia cho $2$ lớp được \sai{$243$ là số lẻ, hai số kia chẵn. Tổng có chia hết cho $2$ không?}}{Cả hai cách đều được \sai{$243$ là số lẻ, hai số kia chẵn. Tổng có chia hết cho $2$ không?}}{Cả hai cách đều không được \sai{Cộng các chữ số của từng số. Có chia hết cho $9$ không?}}
+\goiy{Xét từng số với $2$ (chữ số tận cùng) và với $9$ (tổng các chữ số).}
+\loigiai{$126$, $243$, $216$ đều có tổng các chữ số bằng $9$ nên đều chia hết cho $9$, tổng chia hết cho $9$. $126$, $216$ chia hết cho $2$ còn $243$ thì không, nên tổng không chia hết cho $2$. Chỉ chia đều cho $9$ lớp được.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm chữ số theo nhiều điều kiện}
+\muctieu{Tìm chữ số còn thiếu để số chia hết cho nhiều số, hoặc để được số nguyên tố.}
+\cannho{k6-b9:1}{Dấu hiệu chia hết cho 2 và 5}
+\cannho{k6-b9:3}{Điền chữ số để chia hết}
+\cannho{k6-b10:1}{Số nguyên tố và hợp số}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không. Nhận biết được khái niệm số nguyên tố, hợp số.}
+\cherry{Mã khóa vali là số $\overline{57{*}}$, chia hết cho cả $2$ và $5$.}
+\begin{thu}{Chữ số $*$ là?}
+\dung{$0$}{Chia hết cho $2$ thì tận cùng chẵn, cho $5$ thì tận cùng $0$ hoặc $5$. Cả hai thì tận cùng $0$.}
+\sai[k6-b9:1]{$5$}{$575$ tận cùng $5$, là số lẻ. Có chia hết cho $2$ không?}
+\sai{$2$}{$572$ chia hết cho $2$. Có chia hết cho $5$ không?}
+\end{thu}
+\cherry{Hai chữ số còn thiếu, bốn điều kiện. Xem tớ làm nhé!}
+\vidu{Tìm các chữ số $a$, $b$ để $\overline{1a5b}$ chia hết cho cả $2$, $3$, $5$, $9$.}{Bước 1, chia hết cho $2$ và $5$ (Bài 9). \\ Chữ số tận cùng $b=0$ \\ Bước 2, chia hết cho $9$ (Bài 9). \\ $1+a+5+0=6+a$ chia hết cho $9$ nên $a=3$ \\ Bước 3, thử lại. \\ $1\,350$ có tổng các chữ số $9$, chia hết cho cả $3$ và $9$}
+\cherry{Đến lượt cậu, \ten! Lần này chỉ cần chia hết cho $3$.}
+\begin{thu}{$\overline{4{*}0}$ chia hết cho $3$. Chữ số $*$ có mấy cách chọn?}
+\dung{$3$ cách}{$4+*$ là $6$, $9$ hoặc $12$, nên $*$ là $2$, $5$ hoặc $8$.}
+\sai{$1$ cách}{Tổng $4+*$ có thể là $6$, cũng có thể là số khác chia hết cho $3$.}
+\sai[k6-b9:3]{$2$ cách}{Thử lần lượt $*$ từ $0$ đến $9$. Có bỏ sót chữ số nào không?}
+\end{thu}
+\cherry{$\overline{1{*}}$ là số nguyên tố khi $*$ là chữ số nào?}
+% Trò Phân loại (thay một câu thử): dùng dấu hiệu chia hết cho 2, 5 để loại hợp số; 11, 13, 17, 19 là số nguyên tố.
+\hinhrieng{\hinhmau{phan-loai}{o=Số nguyên tố: 11, 13, 17, 19; o=Hợp số: 12, 14, 15, 18}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! $*$ là $1$, $3$, $7$ hoặc $9$.}{Dùng dấu hiệu chia hết cho $2$, cho $5$ trước.}
+\nhac{12}{Tận cùng $2$ nên chia hết cho $2$.}
+\nhac{14}{Tận cùng $4$ nên chia hết cho $2$.}
+\nhac{18}{Tận cùng $8$ nên chia hết cho $2$.}
+\nhac{15}{Tận cùng $5$ nên chia hết cho $5$.}
+\nhac{11}{$11$ chỉ có hai ước là $1$ và $11$.}
+\nhac{13}{$13$ chỉ có hai ước là $1$ và $13$.}
+\nhac{17}{$17$ chỉ có hai ước là $1$ và $17$.}
+\nhac{19}{$19$ chỉ có hai ước là $1$ và $19$.}
+\cherry{Giờ thêm dấu hiệu chia hết cho $3$ nhé!}
+\begin{thu}{Chữ số $*$ nào làm $\overline{3{*}}$ là số nguyên tố?}
+\dung{$1$}{$31$ chỉ có hai ước là $1$ và $31$.}
+\sai[k6-b10:1]{$3$}{$3+3=6$ chia hết cho $3$, nên $33$ chia hết cho $3$.}
+\sai{$9$}{$3+9=12$ chia hết cho $3$, nên $39$ chia hết cho $3$.}
+\sai{$5$}{$35$ tận cùng $5$ nên chia hết cho $5$.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ m = ngaunhien(1, 9)
+%@ n = ngaunhien(0, 9)
+%@ dieukien: (m + n) % 9 != 0
+%@ a = 9 - (m + n) % 9
+%@ c = (18 - (m + n + 5) % 9) % 9
+Tìm chữ số $a$, biết số $\overline{{{m}}a{{n}}b}$ chia hết cho cả $2$, $3$, $5$ và $9$.
+\shortans{{{a}}}
+\saithuong{{{c}}}{Chia hết cho cả $2$ và $5$ thì chữ số tận cùng $b$ là mấy?}
+\goiy{Tìm $b$ trước nhờ dấu hiệu chia hết cho $2$ và $5$, rồi xét tổng các chữ số.}
+\loigiai{Chia hết cho cả $2$ và $5$ nên $b=0$. Tổng các chữ số ${{m}}+a+{{n}}+0={{m+n}}+a$ chia hết cho $9$ nên $a={{a}}$. Khi đó số chia hết cho $9$ nên cũng chia hết cho $3$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+Số $\overline{{{a}}{{b}}{*}}$ chia hết cho $5$ nhưng không chia hết cho $2$. Chữ số $*$ là
+\choice{\True $5$}{$0$ \sai{Số tận cùng $0$ chia hết cho cả $2$.}}{$0$ hoặc $5$ \sai{Số tận cùng $0$ có chia hết cho $2$ không?}}{$1$, $3$, $5$, $7$ hoặc $9$ \sai{Số tận cùng $1$ có chia hết cho $5$ không?}}
+\goiy{Chia hết cho $5$ thì tận cùng $0$ hoặc $5$. Loại chữ số làm số chia hết cho $2$.}
+\loigiai{Chia hết cho $5$ nên $*$ là $0$ hoặc $5$. Không chia hết cho $2$ nên $*$ lẻ. Vậy $*=5$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ s = 9 - (a + b) % 3
+%@ t = (3 - (a + b) % 3) % 3
+Tìm chữ số $*$ lớn nhất để $\overline{{{a}}{*}{{b}}}$ chia hết cho $3$.
+\shortans{{{s}}}
+\saithuong{{{t}}}{Đó là chữ số nhỏ nhất. Còn chữ số lớn hơn nào nữa không?}
+\goiy{Tổng ${{a+b}}+*$ phải chia hết cho $3$. Thử $*$ từ $9$ trở xuống.}
+\loigiai{Tổng các chữ số là ${{a+b}}+*$. Thử từ $9$ trở xuống, chữ số lớn nhất làm tổng chia hết cho $3$ là ${{s}}$ (tổng bằng ${{a+b+s}}$).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ dieukien: (a + b) % 3 != 0
+Cho $n=\overline{{{a}}{{b}}0}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $n$ chia hết cho cả $2$ và $5$}{\True $n$ là hợp số}{$n$ chia hết cho $3$}{Đổi chữ số $0$ cuối thành $5$ thì số mới chia hết cho $2$}
+\goiy{Nhìn chữ số tận cùng, rồi tính tổng các chữ số.}
+\loigiai{$n$ tận cùng $0$ nên chia hết cho $2$ và $5$; $n>2$ có thêm ước $2$ nên là hợp số. Tổng các chữ số ${{a+b}}$ không chia hết cho $3$ nên $n$ không chia hết cho $3$. Số $\overline{{{a}}{{b}}5}$ lẻ nên không chia hết cho $2$.}
+\end{extf}
+
+\begin{ex}
+Thay $*$ bằng chữ số nào để $\overline{5{*}}$ là số nguyên tố?
+\choice{\True $3$}{$1$ \sai{$5+1=6$ chia hết cho $3$, nên $51$ chia hết cho $3$.}}{$7$ \sai{$5+7=12$ chia hết cho $3$, nên $57$ chia hết cho $3$.}}{$5$ \sai{$55$ tận cùng $5$ nên chia hết cho $5$.}}
+\goiy{Loại các số chia hết cho $2$, $3$, $5$ nhờ dấu hiệu.}
+\loigiai{$51$ và $57$ chia hết cho $3$, $55$ chia hết cho $5$. $53$ chỉ có hai ước là $1$ và $53$, nên $*=3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ dieukien: a != b && b != c && a != c
+%@ lon = max(a, b, c)
+%@ nho = min(a, b, c)
+%@ giua = a + b + c - lon - nho
+Từ bốn chữ số $0$, ${{a}}$, ${{b}}$, ${{c}}$, viết số lớn nhất có ba chữ số khác nhau, chia hết cho cả $2$ và $5$.
+\shortans{{{100*lon+10*giua}}}
+\saithuong{{{100*lon+10*giua+nho}}}{Số này tận cùng ${{nho}}$. Chia hết cho cả $2$ và $5$ thì tận cùng là chữ số nào?}
+\saithuong{{{100*lon+10*nho}}}{Chưa phải lớn nhất. Hàng chục nên đặt chữ số nào?}
+\goiy{Chọn chữ số tận cùng trước, rồi xếp hai chữ số lớn nhất còn lại theo thứ tự giảm dần.}
+\loigiai{Chia hết cho cả $2$ và $5$ nên tận cùng là $0$. Hàng trăm, hàng chục lần lượt là ${{lon}}$, ${{giua}}$. Số cần tìm là ${{100*lon+10*giua}}$.}
+\end{exfb}
+
+\begin{ex}
+Số nhỏ nhất có ba chữ số chia hết cho cả $3$ và $5$ là
+\choice{\True $105$}{$100$ \sai{$1+0+0=1$, không chia hết cho $3$.}}{$120$ \sai{$120$ đúng là chia hết cho $3$ và $5$. Số tận cùng $5$ cũng chia hết cho $5$, có số nhỏ hơn không?}}{$115$ \sai{$1+1+5=7$, không chia hết cho $3$.}}
+\goiy{Chia hết cho $5$ thì tận cùng $0$ hoặc $5$. Thử từ $100$ trở lên.}
+\loigiai{Các số tận cùng $0$ hoặc $5$ từ $100$ là $100$, $105$, $110$, … $100$ có tổng các chữ số $1$, $105$ có tổng các chữ số $6$ chia hết cho $3$. Vậy số cần tìm là $105$.}
+\end{ex}
+
+\begin{ex}
+%@ c = chon(111, 117, 123, 129, 141, 147, 153, 159)
+%@ p = chon(101, 103, 107)
+%@ q = chon(109, 113, 127)
+%@ s = chon(131, 137, 139)
+Số nào sau đây là hợp số?
+\choice{${{p}}$ \sai{${{p}}$ không chia hết cho $2$, $3$, $5$, $7$. Nó chỉ có hai ước.}}{\True ${{c}}$}{${{q}}$ \sai{${{q}}$ không chia hết cho $2$, $3$, $5$, $7$, $11$. Nó chỉ có hai ước.}}{${{s}}$ \sai{${{s}}$ không chia hết cho $2$, $3$, $5$, $7$, $11$. Nó chỉ có hai ước.}}
+\goiy{Cộng các chữ số của từng số, xem số nào chia hết cho $3$.}
+\loigiai{Tổng các chữ số của ${{c}}$ chia hết cho $3$ nên ${{c}}\,\vdots\,3$. Vậy ${{c}}$ có thêm ước $3$, là hợp số. Ba số còn lại là số nguyên tố.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Phân tích ra thừa số nguyên tố rồi xét chia hết}
+\muctieu{Phân tích ra thừa số nguyên tố, viết gọn bằng lũy thừa, rồi dùng để xét chia hết, tìm ước.}
+\cannho{k6-b8:2}{Tìm ước và bội}
+\cannho{k6-b10:2}{Phân tích theo cột dọc}
+\cannho{k6-b10:3}{Viết kết quả bằng lũy thừa}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản. Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
+\cherry{Lớp 6A có $36$ bạn. Phân tích $36$ ra thừa số nguyên tố nhé!}
+\hinhrieng{\hinhmau{cot-doc}{so=36; chia=nho; viet=luythua}}
+\lamhinh{Chia cho số nguyên tố nhỏ nhất!}{Chuẩn! $36=2\cdot 2\cdot 3\cdot 3$.}{Bắt đầu từ $2$.}
+\nhac{khong-chia}{Số đang xét có chia hết cho số đó không?}
+\nhac{nho}{Còn số nguyên tố nhỏ hơn chia hết đấy!}
+\cherry{Viết gọn bằng lũy thừa nào!}
+\begin{thu}{$36=2\cdot 2\cdot 3\cdot 3$ viết gọn là?}
+\dung{$2^2\cdot 3^2$}{$2$ lặp lại $2$ lần, $3$ lặp lại $2$ lần.}
+\sai{$4\cdot 9$}{$4$, $9$ có phải số nguyên tố không?}
+\sai[k6-b10:3]{$2^2\cdot 3$}{Đếm lại, thừa số $3$ có mấy lần?}
+\sai{$6^2$}{$6$ có phải số nguyên tố không?}
+\end{thu}
+\cherry{Xếp $36$ bạn thành các hàng bằng nhau. Xem tớ làm nhé!}
+\vidu{Mỗi hàng $12$ bạn được không? $8$ bạn thì sao?}{Bước 1, phân tích (Bài 10). \\ $36=2^2\cdot 3^2$, $12=2^2\cdot 3$, $8=2^3$ \\ Bước 2, so các thừa số (Bài 8). \\ $36=(2^2\cdot 3)\cdot 3=12\cdot 3$ nên $36\,\vdots\,12$ \\ $36$ chỉ có hai thừa số $2$, mà $8$ cần ba. \\ Thử lại, $36:8=4$ dư $4$ nên $36\,\not\vdots\,8$}
+\cherry{Đến lượt cậu, \ten! Lần này có ba số nguyên tố.}
+\begin{thu}{$90=2\cdot 3^2\cdot 5$. Số nào không là ước của $90$?}
+\dung{$4$}{$4=2^2$ cần hai thừa số $2$, mà $90$ chỉ có một.}
+\sai[k6-b8:2]{$18$}{$18=2\cdot 3^2$, và $90=18\cdot 5$.}
+\sai{$45$}{$45=3^2\cdot 5$, và $90=45\cdot 2$.}
+\sai{$15$}{$15=3\cdot 5$, và $90=15\cdot 6$.}
+\end{thu}
+\cherry{Ghép mỗi số với cách phân tích của nó!}
+% Trò Nối ý (thay một câu thử): số ↔ phân tích ra thừa số nguyên tố; cặp bẫy 24 = 2^3·3 và 54 = 2·3^3 (đổi chỗ số mũ).
+\hinhrieng{\hinhmau{noi-y}{cap=24|2^3\cdot 3; cap=54|2\cdot 3^3; cap=72|2^3\cdot 3^2; cap=48|2^4\cdot 3}}
+\lamhinh{Nối các thẻ khớp nhau!}{Chuẩn! Đếm đúng số thừa số $2$, số thừa số $3$.}{Phân tích số trên thẻ, rồi so số mũ.}
+\nhac{24}{$24=8\cdot 3$, mà $8=2^3$.}
+\nhac{54}{$54=2\cdot 27$, mà $27=3^3$.}
+\nhac{72}{$72=8\cdot 9$, mà $8=2^3$, $9=3^2$.}
+\nhac{48}{$48=16\cdot 3$, mà $16=2^4$.}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài, chạm đủ 3 trạm): chia có dư của tổng (trạm 1) → chữ số để chia hết cho 9 (trạm 2)
+% → phân tích ra thừa số nguyên tố (trạm 3); không dùng lại phép tính đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=Chia $250+43$ cho $5$ dư $a$, tìm $a$|3|0, 2; cau=$\overline{2ab}$ chia hết cho $9$, tìm $b$|4|1, 7; cau=$b\cdot 50=2^m\cdot 5^2$, tìm $m$|3|2, 4}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã ôn xong Bài 8, 9, 10.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$250$ chia hết cho $5$. Còn $43$ chia cho $5$ dư mấy?}
+\nhac{2}{Tổng $2+a+b$ phải chia hết cho $9$.}
+\nhac{3}{Tính $b\cdot 50$, rồi phân tích ra thừa số nguyên tố.}
+
+\begin{ex}
+\vuasuc
+%@ x = ngaunhien(2, 4)
+%@ y = ngaunhien(2, 3)
+%@ dieukien: x != y
+Phân tích ${{2^x*3^y}}$ ra thừa số nguyên tố, viết gọn bằng lũy thừa, được
+\choice{\True $2^{{{x}}}\cdot 3^{{{y}}}$}{$2^{{{y}}}\cdot 3^{{{x}}}$ \sai{Đếm lại, ${{2^x*3^y}}$ chia được cho $2$ mấy lần liên tiếp?}}{${{2^x}}\cdot 3^{{{y}}}$ \sai{${{2^x}}$ có phải số nguyên tố không?}}{$2^{{{x}}}\cdot{{3^y}}$ \sai{${{3^y}}$ có phải số nguyên tố không?}}
+\goiy{Chia lần lượt cho $2$ đến khi không chia hết, rồi chia cho $3$. Đếm số lần chia.}
+\loigiai{${{2^x*3^y}}$ chia cho $2$ được ${{x}}$ lần liên tiếp, còn ${{3^y}}$; ${{3^y}}$ chia cho $3$ được ${{y}}$ lần. Vậy ${{2^x*3^y}}=2^{{{x}}}\cdot 3^{{{y}}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ x = ngaunhien(2, 3)
+Cho $n=2^{{{x}}}\cdot 3\cdot 5$. Số nào không là ước của $n$?
+\choice{\True $9$}{${{2^x*3}}$ \sai{${{2^x*3}}=2^{{{x}}}\cdot 3$, mà $n={{2^x*3}}\cdot 5$.}}{$15$ \sai{$15=3\cdot 5$, mà $n=15\cdot{{2^x}}$.}}{${{2^x*5}}$ \sai{${{2^x*5}}=2^{{{x}}}\cdot 5$, mà $n={{2^x*5}}\cdot 3$.}}
+\goiy{Phân tích từng số ra thừa số nguyên tố, so với các thừa số của $n$.}
+\loigiai{$9=3^2$ cần hai thừa số $3$, mà $n$ chỉ có một thừa số $3$. Thử lại, $n={{2^x*15}}$ chia cho $9$ còn dư. Các số còn lại đều là ước của $n$.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(2, 3)
+%@ p = chon(5, 7)
+Một số khi phân tích ra thừa số nguyên tố được $2^{{{x}}}\cdot 3^2\cdot{{p}}$. Số đó bằng bao nhiêu?
+\shortans{{{2^x*9*p}}}
+\saithuong{{{12*x*p}}}{$2^{{{x}}}$ là ${{x}}$ thừa số $2$ nhân với nhau, không phải $2\cdot{{x}}$.}
+\goiy{Tính từng lũy thừa trước, rồi nhân.}
+\loigiai{$2^{{{x}}}\cdot 3^2\cdot{{p}}={{2^x}}\cdot 9\cdot{{p}}={{2^x*9*p}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ x = ngaunhien(1, 3)
+%@ y = ngaunhien(1, 3)
+%@ p = chon(5, 7)
+%@ dieukien: x != y && 2^x*3^y*p < 1000
+Phân tích ${{2^x*3^y*p}}$ ra thừa số nguyên tố. Số mũ của $3$ là bao nhiêu?
+\shortans{{{y}}}
+\saithuong{{{x}}}{Đó là số mũ của $2$.}
+\goiy{Chia cho $2$ đến khi không chia hết, rồi đếm số lần chia hết cho $3$.}
+\loigiai{${{2^x*3^y*p}}=2^{{{x}}}\cdot 3^{{{y}}}\cdot{{p}}$. Số ${{2^x*3^y*p}}$ chia cho $3$ được ${{y}}$ lần liên tiếp.}
+\end{exfb}
+
+\begin{extf}
+%@ x = ngaunhien(2, 3)
+%@ y = ngaunhien(2, 3)
+Cho $n=2^{{{x}}}\cdot 3^{{{y}}}$. Không tính $n$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $n$ chia hết cho $6$}{$n$ chia hết cho $5$}{$n$ chia hết cho ${{2^x*2}}$}{\True $n$ là hợp số}
+\goiy{Viết số chia ra thừa số nguyên tố, so với các thừa số của $n$.}
+\loigiai{$6=2\cdot 3$ nên $n=6\cdot 2^{{{x-1}}}\cdot 3^{{{y-1}}}$ chia hết cho $6$. $n$ không có thừa số $5$. ${{2^x*2}}=2^{{{x+1}}}$ cần ${{x+1}}$ thừa số $2$, mà $n$ chỉ có ${{x}}$. $n$ có các ước $1$, $2$, $3$, $n$ nên là hợp số.}
+\end{extf}
+
+\begin{ex}
+Một mảnh vườn hình chữ nhật có diện tích $30\,\text{m}^2$. Chiều dài, chiều rộng là số tự nhiên (mét) lớn hơn $1$. Có mấy cách chọn chiều dài và chiều rộng?
+\choice{\True $3$}{$4$ \sai{Cạnh phải lớn hơn $1$ m, nên bỏ cách $30\cdot 1$.}}{$2$ \sai{Viết $30=2\cdot 3\cdot 5$, rồi ghép thành tích hai số theo mọi cách.}}{$6$ \sai{Chiều dài lớn hơn chiều rộng. Dài $15$, rộng $2$ và dài $2$, rộng $15$ là một cách.}}
+\goiy{Viết $30=2\cdot 3\cdot 5$, rồi ghép thành tích của hai số lớn hơn $1$.}
+\loigiai{$30=2\cdot 3\cdot 5$. Ghép thành tích hai số lớn hơn $1$ được $15\cdot 2$, $10\cdot 3$, $6\cdot 5$. Có $3$ cách.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(2, 3)
+%@ q = ngaunhien(2, 3)
+Không tính tích, phân tích ${{2^p*3}}\cdot{{2*3^q}}$ ra thừa số nguyên tố được
+\choice{\True $2^{{{p+1}}}\cdot 3^{{{q+1}}}$}{$2^{{{p}}}\cdot 3^{{{q}}}$ \sai{Còn thừa số $2$ của ${{2*3^q}}$ và thừa số $3$ của ${{2^p*3}}$.}}{$2^{{{p+1}}}\cdot 3^{{{q}}}$ \sai{${{2^p*3}}$ còn một thừa số $3$ nữa.}}{$2^{{{p}}}\cdot 3^{{{q+1}}}$ \sai{${{2*3^q}}$ còn một thừa số $2$ nữa.}}
+\goiy{Phân tích từng số, rồi gộp các lũy thừa cùng cơ số (cộng số mũ).}
+\loigiai{${{2^p*3}}=2^{{{p}}}\cdot 3$, ${{2*3^q}}=2\cdot 3^{{{q}}}$. Tích là $2^{{{p}}}\cdot 2\cdot 3\cdot 3^{{{q}}}=2^{{{p+1}}}\cdot 3^{{{q+1}}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ x = ngaunhien(1, 3)
+%@ p = chon(5, 7, 11, 13)
+Cô có ${{3*2^x*p}}$ quyển vở, chia đều cho một nhóm bạn. Số bạn là một số nguyên tố, lớn nhất có thể. Mỗi bạn được mấy quyển?
+\shortans{{{3*2^x}}}
+\saithuong{{{p}}}{Đó là số bạn trong nhóm. Mỗi bạn được mấy quyển?}
+\saithuong{{{3*2^x*p/2}}}{Số bạn là số nguyên tố lớn nhất, không phải nhỏ nhất.}
+\goiy{Phân tích số vở ra thừa số nguyên tố. Số bạn là thừa số nguyên tố lớn nhất.}
+\loigiai{${{3*2^x*p}}=2^{{{x}}}\cdot 3\cdot{{p}}$. Số nguyên tố lớn nhất chia hết số vở là ${{p}}$, nên nhóm có ${{p}}$ bạn. Mỗi bạn được ${{3*2^x*p}}:{{p}}={{3*2^x}}$ (quyển).}
+\end{exfb}
+\end{tram}

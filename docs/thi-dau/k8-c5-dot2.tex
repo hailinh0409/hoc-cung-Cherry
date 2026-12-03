@@ -1,0 +1,283 @@
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c5
+%%% sort: 502
+\chude{Kho Thi đấu · Chương 5. Dữ liệu và biểu đồ · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Cách thu thập dữ liệu nào sau đây là thu thập gián tiếp?
+\choice{\True Lấy số liệu dân số các tỉnh từ trang web của cơ quan thống kê}
+{Đứng ở cổng trường đếm số xe đạp đi qua \sai{Tự quan sát và đếm là thu thập trực tiếp.}}
+{Phát phiếu hỏi các bạn trong lớp \sai{Tự hỏi các bạn là thu thập trực tiếp.}}
+{Đun nước và bấm giờ đến khi nước sôi \sai{Tự làm thí nghiệm là thu thập trực tiếp.}}
+\loigiai{Thu thập gián tiếp là lấy dữ liệu có sẵn (sách, báo, Internet, cơ quan thống kê). Ba cách còn lại là tự quan sát, tự hỏi, tự làm thí nghiệm.}
+\end{ex}
+
+\begin{exfb}
+Biểu đồ đoạn thẳng dưới đây biểu diễn nhiệt độ trung bình ở một thành phố từ tháng 1 (Th1) đến tháng 6 (Th6).
+\begin{tikzpicture}
+\draw[gray!35] (0,0.4) -- (5.65,0.4);
+\draw[gray!35] (0,0.8) -- (5.65,0.8);
+\draw[gray!35] (0,1.2) -- (5.65,1.2);
+\draw[gray!35] (0,1.6) -- (5.65,1.6);
+\draw[gray!35] (0,2) -- (5.65,2);
+\draw[gray!35] (0,2.4) -- (5.65,2.4);
+\draw[gray!35] (0,2.8) -- (5.65,2.8);
+\draw[gray!35] (0,3.2) -- (5.65,3.2);
+\draw[->] (0,0) -- (5.85,0);
+\draw[->] (0,0) -- (0,3.7) node[above] {\small Nhiệt độ ($^\circ$C)};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.4) {\small $4$};
+\node[left] at (0,0.8) {\small $8$};
+\node[left] at (0,1.2) {\small $12$};
+\node[left] at (0,1.6) {\small $16$};
+\node[left] at (0,2) {\small $20$};
+\node[left] at (0,2.4) {\small $24$};
+\node[left] at (0,2.8) {\small $28$};
+\node[left] at (0,3.2) {\small $32$};
+\draw[thick, blue] (0.9,1.6) -- (1.8,1.7) -- (2.7,2) -- (3.6,2.4) -- (4.5,2.8) -- (5.4,3);
+\fill[blue] (0.9,1.6) circle (1.6pt);
+\node[below] at (0.9,0) {\small Th1};
+\fill[blue] (1.8,1.7) circle (1.6pt);
+\node[below] at (1.8,0) {\small Th2};
+\fill[blue] (2.7,2) circle (1.6pt);
+\node[below] at (2.7,0) {\small Th3};
+\fill[blue] (3.6,2.4) circle (1.6pt);
+\node[below] at (3.6,0) {\small Th4};
+\fill[blue] (4.5,2.8) circle (1.6pt);
+\node[below] at (4.5,0) {\small Th5};
+\fill[blue] (5.4,3) circle (1.6pt);
+\node[below] at (5.4,0) {\small Th6};
+\end{tikzpicture}
+Nhiệt độ trung bình tháng 4 là bao nhiêu độ C?
+\shortans{24}
+\saithuong{28}{Đó là nhiệt độ tháng 5. Dóng từ mốc tháng 4.}
+\saithuong{20}{Đó là nhiệt độ tháng 3.}
+\loigiai{Điểm của tháng 4 nằm ngang vạch $24$ trên trục đứng, nên nhiệt độ trung bình tháng 4 là $24^\circ$C.}
+\end{exfb}
+
+\begin{ex}
+%@ y = ngaunhien(2010, 2016)
+%@ n = ngaunhien(5, 9)
+Một biểu đồ đoạn thẳng có ${{n}}$ điểm, biểu diễn số liệu của ${{n}}$ năm liên tiếp, điểm đầu tiên ứng với năm ${{y}}$. Điểm cuối cùng ứng với năm nào?
+\choice{\True Năm ${{y+n-1}}$}
+{Năm ${{y+n}}$ \sai{Năm ${{y}}$ đã là điểm thứ nhất nên điểm thứ ${{n}}$ là năm ${{y}}+{{n-1}}$.}}
+{Năm ${{y+n-2}}$ \sai{Đếm lại, điểm thứ hai là năm ${{y+1}}$.}}
+{Năm ${{y+n+1}}$ \sai{Năm ${{y}}$ đã là điểm thứ nhất, không cộng thêm.}}
+\loigiai{Điểm thứ nhất là năm ${{y}}$, điểm thứ ${{n}}$ là năm ${{y}}+{{n-1}}={{y+n-1}}$.}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi dữ liệu cần tìm với cách thu thập phù hợp.
+\pair{Số xe máy qua ngã tư trong $15$ phút}{Quan sát, đếm}
+\pair{Độ dài lò xo khi treo vật nặng}{Làm thí nghiệm}
+\pair{Ý kiến của phụ huynh về giờ vào học}{Lập phiếu hỏi}
+\pair{Diện tích các tỉnh của Việt Nam}{Lấy từ nguồn có sẵn}
+\loigiai{Số xe đếm bằng quan sát; độ dài lò xo đo bằng thí nghiệm; ý kiến hỏi bằng phiếu; diện tích các tỉnh lấy từ số liệu có sẵn.}
+\end{exmatch}
+
+\begin{ex}
+Số liệu nào sau đây chắc chắn không hợp lí?
+\choice{\True Tỉ lệ học sinh đeo kính của lớp 8A là $120\%$}
+{Cân nặng của một bạn lớp 8 là $48{,}5$ kg \sai{Học sinh lớp 8 nặng khoảng $48{,}5$ kg là bình thường.}}
+{Hôm nay lớp 8B có $0$ bạn vắng mặt \sai{Cả lớp đi học đủ là có thể.}}
+{Tỉ lệ học sinh đi xe đạp của trường là $45\%$ \sai{Tỉ lệ $45\%$ nằm trong khoảng từ $0\%$ đến $100\%$, có thể xảy ra.}}
+\loigiai{Số học sinh đeo kính không vượt quá sĩ số lớp nên tỉ lệ không thể lớn hơn $100\%$.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(10, 40, 55, 70)
+Một biểu đồ hình quạt tròn có bốn phần. Phần A chiếm ${{p}}\%$, ba phần B, C, D bằng nhau. Mỗi phần B, C, D chiếm bao nhiêu phần trăm?
+\shortans{{{(100-p)/3}}}
+\saithuong{{{100-p}}}{Đó là tổng ba phần B, C, D. Chia đều cho $3$.}
+\saithuong{25}{Bốn phần không bằng nhau vì phần A chiếm ${{p}}\%$.}
+\loigiai{Ba phần B, C, D chiếm $100\%-{{p}}\%={{100-p}}\%$. Mỗi phần chiếm ${{100-p}}\%:3={{(100-p)/3}}\%$.}
+\end{exfb}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+Bạn Nam ghi thời gian ngủ mỗi đêm của bốn bạn, làm tròn đến giờ, được $7$; $8$; $9$; $8$ (giờ). Dữ liệu thời gian ngủ là
+\choice{\True số liệu liên tục}
+{số liệu rời rạc \sai{Làm tròn chỉ là cách ghi. Thời gian ngủ vẫn có thể nhận giá trị tùy ý trong một khoảng, chẳng hạn $7{,}5$ giờ.}}
+{dữ liệu không là số \sai{Thời gian ngủ được ghi bằng số.}}
+\loigiai{Thời gian có thể nhận giá trị tùy ý trong một khoảng nên là số liệu liên tục, dù được ghi làm tròn.}
+\end{ex}
+
+\begin{exfb}
+Biểu đồ cột kép dưới đây biểu diễn số học sinh nam và số học sinh nữ của ba lớp.
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.6,0);
+\draw[->] (0,0) -- (0,3.5) node[above] {\small Số học sinh};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.75) {\small $5$};
+\node[left] at (0,1.5) {\small $10$};
+\node[left] at (0,2.25) {\small $15$};
+\node[left] at (0,3) {\small $20$};
+\fill[blue!35] (1.1,0) rectangle (1.6,2.7);
+\draw (1.1,0) rectangle (1.6,2.7);
+\node[above] at (1.35,2.7) {\small $18$};
+\fill[orange!50] (1.6,0) rectangle (2.1,2.25);
+\draw (1.6,0) rectangle (2.1,2.25);
+\node[above] at (1.85,2.25) {\small $15$};
+\node[below] at (1.6,0) {\small 8A};
+\fill[blue!35] (2.7,0) rectangle (3.2,3);
+\draw (2.7,0) rectangle (3.2,3);
+\node[above] at (2.95,3) {\small $20$};
+\fill[orange!50] (3.2,0) rectangle (3.7,2.55);
+\draw (3.2,0) rectangle (3.7,2.55);
+\node[above] at (3.45,2.55) {\small $17$};
+\node[below] at (3.2,0) {\small 8B};
+\fill[blue!35] (4.3,0) rectangle (4.8,2.4);
+\draw (4.3,0) rectangle (4.8,2.4);
+\node[above] at (4.55,2.4) {\small $16$};
+\fill[orange!50] (4.8,0) rectangle (5.3,2.85);
+\draw (4.8,0) rectangle (5.3,2.85);
+\node[above] at (5.05,2.85) {\small $19$};
+\node[below] at (4.8,0) {\small 8C};
+\fill[blue!35] (1.2,3.9) rectangle (1.5,4.15); \node[right] at (1.5,4.02) {\small Nam};
+\fill[orange!50] (3.0,3.9) rectangle (3.3,4.15); \node[right] at (3.3,4.02) {\small Nữ};
+\end{tikzpicture}
+Tổng số học sinh nam của ba lớp nhiều hơn tổng số học sinh nữ của ba lớp bao nhiêu em?
+\shortans{3}
+\saithuong{54}{Đó là tổng số học sinh nam. Đề hỏi nhiều hơn bao nhiêu.}
+\saithuong{105}{Đó là tổng số học sinh của ba lớp.}
+\loigiai{Nam có $18+20+16=54$ em, nữ có $15+17+19=51$ em. Nam nhiều hơn nữ $54-51=3$ (em).}
+\end{exfb}
+
+\begin{ex}
+Muốn biểu diễn tỉ lệ phần trăm học sinh đạt mức Tốt của một trường qua năm năm học liên tiếp, biểu đồ nào thích hợp nhất?
+\choice{\True Biểu đồ đoạn thẳng}
+{Biểu đồ hình quạt tròn \sai{Tỉ lệ của năm năm học không phải là các phần của một tổng thể. Dữ liệu thay đổi theo thời gian.}}
+{Biểu đồ cột kép \sai{Ở đây chỉ có một bộ số liệu.}}
+\loigiai{Dữ liệu là một đại lượng thay đổi theo thời gian (các năm học) nên dùng biểu đồ đoạn thẳng, dù số liệu là tỉ lệ phần trăm.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau về chuyển dữ liệu từ dạng biểu diễn này sang dạng khác đúng hay sai?
+\choiceTF{\True Từ biểu đồ hình quạt tròn có ghi tổng số đối tượng, lập được bảng số lượng của từng phần.}
+{Từ biểu đồ hình quạt tròn không ghi tổng số đối tượng, tính được số lượng của từng phần. \sai{Biết tỉ lệ mà không biết tổng số thì không tính được số lượng.}}
+{\True Từ biểu đồ cột về số học sinh chọn mỗi môn (mỗi bạn chọn một môn), lập được biểu đồ hình quạt tròn.}
+{Biểu đồ đoạn thẳng về nhiệt độ các tháng chuyển được thành biểu đồ hình quạt tròn có ý nghĩa. \sai{Nhiệt độ các tháng không phải là các phần của một tổng thể.}}
+\loigiai{Số lượng của một phần bằng tổng số nhân với tỉ lệ, nên cần biết tổng số. Từ biểu đồ cột tính được tổng và tỉ lệ từng phần. Biểu đồ hình quạt tròn chỉ dùng cho các phần của một tổng thể.}
+\end{extf}
+
+\begin{ex}
+%@ q = 5*ngaunhien(2, 6)
+%@ k = ngaunhien(2, 4)
+%@ dieukien: k*q + q < 100
+Trên một biểu đồ hình quạt tròn, phần A chiếm ${{k*q}}\%$, phần B chiếm ${{q}}\%$. Vẽ lại dữ liệu bằng biểu đồ cột với trục đứng bắt đầu từ $0$. Cột A cao gấp mấy lần cột B?
+\choice{\True ${{k}}$ lần}
+{${{k*q-q}}$ lần \sai{Đó là hiệu hai tỉ lệ. "Gấp mấy lần" thì lấy thương.}}
+{Không tính được vì chưa biết tổng số \sai{Hai phần cùng một tổng số nên tỉ số số lượng bằng tỉ số hai tỉ lệ phần trăm.}}
+\loigiai{Số lượng của mỗi phần bằng tổng số nhân tỉ lệ, nên A gấp B là ${{k*q}}\%:{{q}}\%={{k}}$ (lần). Cột A cao gấp ${{k}}$ lần cột B.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(14, 18)
+%@ d = ngaunhien(10, 14)
+%@ e = ngaunhien(6, 12)
+Biểu đồ đoạn thẳng biểu diễn nhiệt độ trung bình các tháng ở một thành phố. Tháng 1 là ${{a}}^\circ$C; tháng 7 cao hơn tháng 1 là ${{d}}^\circ$C; tháng 12 thấp hơn tháng 7 là ${{e}}^\circ$C. Nhiệt độ trung bình tháng 12 là bao nhiêu độ C?
+\shortans{{{a+d-e}}}
+\saithuong{{{a+d+e}}}{Tháng 12 thấp hơn tháng 7 nên phải trừ.}
+\saithuong{{{a-e}}}{Phải so với tháng 7, không so với tháng 1.}
+\loigiai{Tháng 7 là ${{a}}+{{d}}={{a+d}}$ ($^\circ$C). Tháng 12 là ${{a+d}}-{{e}}={{a+d-e}}$ ($^\circ$C).}
+\end{exfb}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+%@ N = chon(120, 140, 160)
+%@ a = ngaunhien(28, 45)
+%@ b = ngaunhien(28, 45)
+%@ d = 3*N/4 - a - b
+%@ dieukien: a != N/4 && b != N/4 && d != N/4 && d >= 25 && d <= 50
+Biểu đồ cột cho biết số học sinh bốn lớp 8A, 8B, 8C, 8D lần lượt là ${{a}}$; ${{b}}$; ${{N/4}}$; ${{d}}$. Chuyển sang biểu đồ hình quạt tròn biểu diễn tỉ lệ học sinh mỗi lớp trong khối. Lớp nào chiếm đúng $25\%$?
+\choice{\True Lớp 8C}
+{Lớp 8A \sai{$25\%$ là một phần tư tổng số. ${{a}}$ khác ${{N}}:4={{N/4}}$.}}
+{Lớp 8B \sai{$25\%$ là một phần tư tổng số. ${{b}}$ khác ${{N}}:4={{N/4}}$.}}
+{Lớp 8D \sai{$25\%$ là một phần tư tổng số. ${{d}}$ khác ${{N}}:4={{N/4}}$.}}
+\loigiai{Tổng số học sinh là ${{a}}+{{b}}+{{N/4}}+{{d}}={{N}}$. $25\%$ của ${{N}}$ là ${{N/4}}$, đúng bằng số học sinh lớp 8C.}
+\end{ex}
+
+\begin{exfb}
+%@ p = chon(20, 25, 40)
+%@ N = 20*ngaunhien(5, 15)
+Một cửa hàng hỏi ý kiến khách về chất lượng phục vụ rồi vẽ biểu đồ hình quạt tròn. Có ${{N*p/100}}$ khách chọn "Rất tốt", phần này chiếm ${{p}}\%$ cả hình tròn. Cửa hàng đã hỏi bao nhiêu khách?
+\shortans{{{N}}}
+\saithuong{{{N*p*p/10000}}}{Biết ${{p}}\%$ của một số là ${{N*p/100}}$ thì tìm số đó bằng phép chia cho ${{p}}\%$, không nhân.}
+\loigiai{Số khách được hỏi là ${{N*p/100}}:{{p}}\%={{N*p/100}}\cdot\dfrac{100}{ {{p}} }={{N}}$.}
+\end{exfb}
+
+\begin{extf}
+%@ N = chon(50, 200, 400)
+%@ p = chon(70, 80, 90)
+Một công ty quảng cáo "${{p}}\%$ khách hàng hài lòng", dựa trên khảo sát ${{N}}$ khách do chính công ty chọn. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Có ${{N*p/100}}$ khách được hỏi trả lời hài lòng.}
+{\True Mẫu do công ty tự chọn nên có thể không đại diện cho mọi khách hàng.}
+{Chắc chắn ${{p}}\%$ khách hàng của công ty hài lòng. \sai{Kết quả chỉ đúng với ${{N}}$ khách được chọn; mẫu chưa chắc đại diện.}}
+{Có ${{100-p}}$ khách được hỏi không hài lòng. \sai{Số khách không hài lòng là ${{N}}\cdot{{100-p}}\%={{N*(100-p)/100}}$.}}
+\loigiai{${{N}}\cdot{{p}}\%={{N*p/100}}$ khách hài lòng, ${{N*(100-p)/100}}$ khách không hài lòng. Công ty tự chọn khách để hỏi nên kết luận cho mọi khách hàng chưa đáng tin.}
+\end{extf}
+
+\begin{exsx}
+%@ n1 = chon(40, 50)
+%@ n2 = chon(20, 25)
+%@ a = ngaunhien(10, 20)
+%@ b = ngaunhien(5, 12)
+%@ dieukien: a > b && (100*a) % n1 == 0 && (100*b) % n2 == 0 && 100*a/n1 < 100*b/n2
+Lớp 8A có ${{n1}}$ học sinh, trong đó ${{a}}$ bạn đạt mức Tốt; lớp 8B có ${{n2}}$ học sinh, trong đó ${{b}}$ bạn đạt mức Tốt. Lớp nào có tỉ lệ học sinh đạt mức Tốt cao hơn? Sắp xếp các bước thành lời giải đúng.
+\buoc[1]{Tỉ lệ của lớp 8A là $\dfrac{ {{a}} }{ {{n1}} }\cdot 100\%={{100*a/n1}}\%$.}
+\buoc[1]{Tỉ lệ của lớp 8B là $\dfrac{ {{b}} }{ {{n2}} }\cdot 100\%={{100*b/n2}}\%$.}
+\buoc{Ta có ${{100*a/n1}}\%<{{100*b/n2}}\%$.}
+\buoc{Vậy lớp 8B có tỉ lệ đạt mức Tốt cao hơn.}
+\nhieu{Vì ${{a}}>{{b}}$ nên lớp 8A có tỉ lệ cao hơn.}{Hai lớp có sĩ số khác nhau, phải so sánh tỉ lệ chứ không so sánh số bạn.}
+\nhieu{Tỉ lệ của lớp 8A là $\dfrac{ {{a}} }{ {{n2}} }\cdot 100\%$.}{Phải chia cho sĩ số của chính lớp 8A là ${{n1}}$.}
+\loigiai{Lớp 8A nhiều bạn đạt mức Tốt hơn nhưng tỉ lệ thấp hơn vì sĩ số đông hơn.}
+\end{exsx}
+
+\begin{ex}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(0, 3)
+%@ d = ngaunhien(1, 5)
+Biểu đồ đoạn thẳng biểu diễn số học sinh vắng mặt của lớp 8C từ thứ Hai đến thứ Năm có các điểm ứng với ${{a}}$; ${{b}}$; $2{,}5$; ${{d}}$. Nhận xét nào đúng?
+\choice{\True Điểm của thứ Tư không hợp lí vì số học sinh vắng là số liệu rời rạc}
+{Biểu đồ hợp lí vì $2{,}5$ không lớn hơn sĩ số lớp \sai{Số học sinh chỉ nhận các giá trị $0; 1; 2; \ldots$, không thể là $2{,}5$.}}
+{Điểm của thứ Hai không hợp lí \sai{${{a}}$ học sinh vắng là có thể xảy ra.}}
+{Không được dùng biểu đồ đoạn thẳng cho số học sinh vắng các ngày \sai{Số học sinh vắng thay đổi theo ngày nên dùng biểu đồ đoạn thẳng được.}}
+\loigiai{Số học sinh vắng là số liệu rời rạc, chỉ nhận giá trị $0; 1; 2; \ldots$ nên điểm ứng với $2{,}5$ (thứ Tư) không hợp lí, có thể đã ghi nhầm.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Bạn Minh hỏi các bạn "Em thích những môn thể thao nào? (được chọn nhiều môn)" rồi tính tỉ lệ bạn chọn mỗi môn, được Bóng đá $55\%$, Cầu lông $45\%$, Bơi $35\%$. Tổng ba tỉ lệ là $135\%$. Nhận xét nào đúng?
+\goiy{Một bạn có thể được đếm ở nhiều môn.}
+\choice{\True Số liệu có thể đúng, nhưng không biểu diễn bằng biểu đồ hình quạt tròn được; nên dùng biểu đồ cột}
+{Số liệu chắc chắn sai vì tổng lớn hơn $100\%$ \sai{Mỗi bạn được chọn nhiều môn nên một bạn được đếm nhiều lần; tổng có thể vượt $100\%$.}}
+{Vẽ được biểu đồ hình quạt tròn gồm ba phần $55\%$, $45\%$, $35\%$ \sai{Cả hình tròn chỉ là $100\%$. Các nhóm chồng lên nhau nên không vẽ thành các hình quạt được.}}
+{Chia mỗi tỉ lệ cho $1{,}35$ rồi vẽ biểu đồ hình quạt tròn \sai{Làm vậy thì các số không còn là tỉ lệ bạn thích mỗi môn.}}
+\loigiai{Câu hỏi cho chọn nhiều môn nên các nhóm không tách rời, tổng tỉ lệ có thể vượt $100\%$. Biểu đồ hình quạt tròn chỉ dùng cho các phần không chồng lên nhau của một tổng thể; ở đây dùng biểu đồ cột để so sánh các môn.}
+\end{ex}
+
+\begin{exfb}
+%@ j = ngaunhien(2, 8)
+Lớp 8D có $40$ học sinh, mỗi bạn chọn đúng một môn học yêu thích. Trên biểu đồ hình quạt tròn, phần Toán chiếm ${{5*j}}\%$. Lớp nhận thêm $10$ bạn mới và cả $10$ bạn đều chọn Toán. Vẽ lại biểu đồ cho cả lớp thì phần Toán chiếm bao nhiêu phần trăm?
+\goiy{Sĩ số mới của lớp là bao nhiêu?}
+\shortans{{{4*j+20}}}
+\saithuong{{{5*j+10}}}{Không cộng thẳng $10$ bạn vào tỉ lệ phần trăm.}
+\saithuong{{{5*j+25}}}{$10$ bạn mới phải so với sĩ số mới là $50$, không phải $40$.}
+\loigiai{Lúc đầu có $40\cdot{{5*j}}\%={{2*j}}$ bạn chọn Toán, lúc sau có ${{2*j+10}}$ bạn trong $50$ bạn. Phần Toán chiếm $\dfrac{ {{2*j+10}} }{50}\cdot 100\%={{4*j+20}}\%$.}
+\end{exfb}
+
+\begin{extf}
+Năm 2023, trường khảo sát $200$ học sinh, phần chọn bóng đá trên biểu đồ hình quạt tròn chiếm $40\%$. Năm 2024, trường khảo sát $300$ học sinh, phần chọn bóng đá chiếm $30\%$. Mỗi khẳng định sau đúng hay sai?
+\goiy{Đổi tỉ lệ ra số học sinh của từng năm.}
+\choiceTF{\True Tỉ lệ học sinh chọn bóng đá năm 2024 giảm so với năm 2023.}
+{Số học sinh chọn bóng đá năm 2024 ít hơn năm 2023. \sai{Năm 2023 có $200\cdot 40\%=80$ em, năm 2024 có $300\cdot 30\%=90$ em, nhiều hơn.}}
+{\True Năm 2024 có $90$ học sinh chọn bóng đá.}
+{Chỉ cần hai biểu đồ hình quạt tròn, không cần biết số học sinh được hỏi, là biết số học sinh chọn bóng đá tăng hay giảm. \sai{Tỉ lệ giảm nhưng số học sinh vẫn có thể tăng, vì tổng số khác nhau.}}
+\loigiai{Tỉ lệ giảm từ $40\%$ xuống $30\%$ nhưng số học sinh tăng từ $80$ lên $90$ vì năm 2024 hỏi nhiều học sinh hơn.}
+\end{extf}

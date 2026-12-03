@@ -14,7 +14,8 @@ input.pin::placeholder{color:#b8cccc}
 .okbox{background:#dcfbe9;color:#0c6b3f;border-radius:12px;padding:8px 12px;font-weight:700;margin-top:8px}
 .ubar{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;position:sticky;top:0;z-index:2}
 .ubar .me{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 10px 5px 5px;border-radius:99px;background:#0004;text-align:left;color:var(--ink)}
-.ubar .me span{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.15}
+.ubar .me>span:not(.ava){min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.15}
+.ubar .me>.ava{flex:none}
 .ubar .me b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .ubar .me small{color:var(--mute);font-size:12px}
 .xpb{display:block;height:5px;border-radius:9px;background:#fff2;margin-top:3px;overflow:hidden}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#8d7bff,#c2b8ff)}
@@ -89,10 +90,50 @@ mjx-container svg{max-width:none}
 .pstats b{font:800 24px "Baloo 2"}.pstats small{font-size:11px;color:var(--mute);line-height:1.2}
 .pstats .xpb{width:80%}
 .lvb{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#8d7bff;font:800 15px "Baloo 2"}
-.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.ach{background:#0003;border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;opacity:.55}
-.ach.on{background:var(--card);color:var(--cink);opacity:1;animation:pop .4s both}
-.ach b{font-size:13px;line-height:1.2;margin-top:4px}.ach small{font-size:11px;color:#7a9399;line-height:1.2}
+/* Thành tích kiểu mới (thầy yêu cầu 01/12/2026): ô tóm tắt ở trang cá nhân, trang Thành tích 6 nhóm × 3 thẻ,
+   màn chúc mừng như màn tổng kết trạm (Cherry "vui", hoa giấy .mb-kfx của chat.css, nút ở đáy) */
+.achpb{display:block;height:7px;border-radius:4px;background:#0003;overflow:hidden}.achpb>i{display:block;height:100%;border-radius:4px;background:var(--sun)}
+.achsum{display:grid;gap:8px;width:100%;margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--card);color:var(--cink);text-align:left;box-shadow:0 5px 0 #0003}
+.achsum-h{display:flex;align-items:baseline;gap:8px}.achsum-h b{font:800 20px "Baloo 2",sans-serif}.achsum-h small{font-weight:800;color:#7a9399}
+.achsum-h .go{margin-left:auto;font-style:normal;font-weight:800;font-size:14px;color:#c2410c}
+.achsum .achpb{background:#e6ebed}.achsum-m{display:flex;gap:4px;min-height:34px;align-items:center}.achsum-m small{color:#7a9399;font-size:13px}
+.achtop{display:flex;align-items:center;gap:12px;margin:4px 0 2px;padding:10px 14px;border-radius:18px;background:#0003}
+.achtop>div{flex:1}.achtop b{font:800 26px/1 "Baloo 2",sans-serif}.achtop b small{font-size:16px;color:var(--mute)}.achtop .achpb{margin-top:6px}
+.achg{display:flex;align-items:baseline;gap:8px;margin:12px 2px 6px;font:800 15px Nunito,sans-serif;color:#fff;letter-spacing:.03em;text-transform:uppercase}
+.achg small{font-size:13px;color:var(--mute)}
+.achs2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ach2{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:118px;padding:8px 6px;border-radius:14px;background:#0003;text-align:center;color:#c9d6da}
+.ach2>svg{opacity:.7}.ach2 b{font-size:13px;line-height:1.2}.ach2 small{font-size:11px;line-height:1.25;color:#8fa6ad}
+.ach2 .achpb{width:100%;height:5px;margin-top:auto}.ach2 em{font-style:normal;font-weight:800;font-size:11px;color:#c9d6da}
+.ach2{position:relative}.achcv{position:absolute;top:5px;right:5px;display:flex;align-items:center;gap:1px;padding:1px 5px 1px 6px;border-radius:9px;background:#fff3c4;color:#9a5d00;font:800 11px/1.3 Nunito,sans-serif}
+.achcv.da{background:#f1f4f5;color:#8a979c}
+.achc-cv{display:flex;align-items:center;gap:4px;margin:8px 0 0;font:800 24px "Baloo 2",sans-serif;color:#9a5d00;animation:mb-pop .45s .7s ease-out both}
+.ach2.on{background:var(--card);color:var(--cink);box-shadow:0 4px 0 #0003}.ach2.on>svg{opacity:1}.ach2.on small.ok{margin-top:auto;color:#2f9e44;font-weight:800}
+/* Lời chào của Cherry ở trang chủ (thầy chốt 01/12/2026): gọn như màn theo bước — Cherry bên trái (84 px, ảnh Cherry, rõ là bạn gái),
+   bong bóng bên phải có đuôi chỉ về Cherry; nút Học tiếp nằm dưới, cả hàng. Không đặt Cherry giữa màn. */
+.chao{display:grid;gap:8px;margin:2px 0 12px}
+.chao-hang{display:flex;align-items:flex-end;gap:6px}
+.chao-mat{flex:none;width:84px;height:84px;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 4px 4px #0004);animation:mb-pop .45s ease-out both,mb-nhun .5s .5s ease-in-out 1}
+.chao-bub{position:relative;flex:1;min-width:0;margin-bottom:12px;padding:10px 13px;border:2px solid #e3e8ea;border-radius:18px;background:#fff;color:#37464d;font:400 18px/1.4 var(--nd-phong);text-align:left;overflow-wrap:anywhere;animation:mb-in .35s .15s ease-out both}
+.chao-bub::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
+.chao-go{width:100%;min-height:50px;padding:6px 12px;border-radius:14px;background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9480f;font:800 18px/1.1 "Baloo 2",sans-serif;letter-spacing:.03em;text-transform:uppercase;animation:mb-in .35s .3s ease-out both}
+.chao-go small{display:block;margin-top:2px;font:700 12px Nunito,sans-serif;letter-spacing:0;text-transform:none;opacity:.9}
+.chao-go:active{transform:translateY(3px);box-shadow:0 1px 0 #d9480f}
+.chao.da .chao-mat,.chao.da .chao-bub,.chao.da .chao-go{animation:none}
+.achc{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:#fff;color:#37464d;animation:fade .25s}
+.achc-in{position:relative;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 20px;text-align:center}
+.achc-mat{width:min(130px,17vh);height:min(130px,17vh);object-fit:contain;transform-origin:50% 100%;animation:mb-pop .45s ease-out both,mb-nhun .5s .5s ease-in-out 1}
+.achc-bub{position:relative;margin-top:12px;padding:8px 16px;max-width:340px;border:2px solid #e3e8ea;border-radius:18px;background:#fff;font:400 20px/1.4 var(--nd-phong);animation:mb-in .35s .15s ease-out both}
+.achc-bub::before{content:"";position:absolute;left:50%;top:-11px;width:18px;height:18px;margin-left:-9px;background:#fff;border-left:2px solid #e3e8ea;border-top:2px solid #e3e8ea;transform:rotate(45deg)}
+.achc-kick{margin:16px 0 0;font:800 13px Nunito,sans-serif;color:#b7791f;letter-spacing:.06em;text-transform:uppercase}
+.achc-huy{margin-top:4px;filter:drop-shadow(0 6px 8px #c99a0855);animation:mb-pop .5s .45s ease-out both}
+.achc-ten{margin:2px 0 0;font:800 28px/1.15 "Baloo 2",sans-serif;color:#1f3a42}
+.achc-dk{margin:4px 0 0;font:400 19px/1.35 var(--nd-phong);color:#526b72}
+.achc-dem{margin:12px 0 0;font:700 13px Nunito,sans-serif;color:#8a979c}
+.achc-nut{padding:12px 14px max(16px,env(safe-area-inset-bottom));border-top:2px solid #eef2f3}
+.achc-go{width:100%;min-height:56px;border-radius:16px;background:#2f9e44;color:#fff;box-shadow:0 4px 0 #237032;font:800 19px "Baloo 2",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.achc-go:active{transform:translateY(3px);box-shadow:0 1px 0 #237032}
+@media (prefers-reduced-motion:reduce){.chao-mat,.chao-bub,.chao-go,.achc-cv,.achc,.achc-mat,.achc-bub,.achc-huy{animation:none}}
 .avas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}.avas button{border-radius:50%;padding:3px}.avas button.on{box-shadow:0 0 0 4px var(--sun)}
 /* toast */
 .toast{position:absolute;left:16px;right:16px;top:14px;z-index:9;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--cink);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #0006;transform:translateY(-140%);visibility:hidden;transition:transform .35s cubic-bezier(.2,1.2,.4,1),visibility 0s .35s;font-size:14px}
@@ -105,6 +146,9 @@ textarea.ta{min-height:110px;padding:10px 12px;font:15px/1.4 "Be Vietnam Pro";re
 /* Công thức trong dòng đứng đúng dòng chữ (lỗi 30/11/2026 khi lên MathJax 4: hộp inline-block căn giữa làm mảnh có ngoặc nhọn tụt xuống).
    Chỉ công thức đã thu nhỏ mà vẫn quá rộng (mathFit gắn data-mscroll) mới thành hộp cuộn ngang. */
 mjx-container:not([display="true"]){display:inline}
+/* Công thức trong dòng không bẻ giữa chừng ở ·, +, = (học thử k8-b1 01/12/2026: "3x·x / ·y" dễ đọc nhầm): cả công thức xuống dòng
+   một khối. Chỉ công thức rộng hơn cả dòng (mathFit gắn data-mwrap) mới cho MathJax 4 bẻ, nên vẫn không tràn ngang. */
+mjx-container:not([display="true"]):not([data-mwrap]) mjx-break{white-space:nowrap}
 /* Nét công thức (phông Fira, MathJax 4) mảnh hơn chữ app: viền thêm 28/1000 em quanh mỗi nét cho cân với chữ nửa đậm (thầy chốt 30/11/2026).
    MathJax vẽ trong <g stroke="currentColor" stroke-width="0">; CSS thắng thuộc tính đó. */
 mjx-container[jax="SVG"] svg g[stroke-width="0"]{stroke-width:28px}
@@ -161,7 +205,7 @@ input[type=checkbox]{accent-color:var(--coral)}
 .tlab{margin-top:4px;font-size:12px;font-weight:800;color:#5a3a12;background:#fff8e6cc;padding:1px 8px;border-radius:99px;white-space:nowrap}
 .tnode .stars svg{width:16px;height:16px}
 .tnode.lock .tlab{color:#9a8462}
-.tchest{position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;animation:bob 2.6s ease-in-out infinite}
+.tchest{position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2;animation:bobC 2.6s ease-in-out infinite}
 .tchest b{display:block;font:800 18px "Baloo 2";color:#5a3a12}
 .girl{position:absolute;width:76px;transform:translate(-50%,-100%);pointer-events:none;z-index:3;animation:bob 2.2s ease-in-out infinite}
 .empty.dark p{color:#5a3a12}
@@ -223,8 +267,6 @@ h2.sect{display:flex;align-items:center;justify-content:space-between;gap:8px}h2
 .ccard p{margin:4px 0 8px;font-size:14px}.ccbar{position:relative;height:22px;border-radius:12px;background:#e3eeee;overflow:hidden}
 .ccbar i{display:block;height:100%;background:linear-gradient(90deg,#3aa8e0,#8d7bff)}.ccbar span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;color:#12313a}
 .ccard small{display:block;margin-top:6px;color:#7a9399}.ccard .btn{margin-top:8px}.qok2{margin-top:6px;font-weight:800;color:#0c8a4f;font-size:14px}
-.ptile.shopt{background:linear-gradient(120deg,#ff7eb6,#a55cff);box-shadow:inset 0 -7px 0 #7a3bc8,0 8px 18px #0004}
-.ptile.shopt div{flex:1;display:flex;flex-direction:column}.ptile.shopt .go{background:#fff;color:#7a3bc8}.shav .ava{border:3px solid #fff;border-radius:50%}
 .tdots{display:flex;justify-content:center;gap:6px;margin:4px 0}.tdots i{width:8px;height:8px;border-radius:50%;background:#cfe2e2}.tdots i.on{background:var(--coral);width:20px;border-radius:9px}
 /* bảng tuần */
 .seg.sm button{font-size:13px;padding:7px 6px}.tnote2{color:var(--mute);font-size:13px;margin:4px 2px 6px}
@@ -251,12 +293,7 @@ textarea.code.light{background:#fff;color:#12313a;font:14px/1.5 "Be Vietnam Pro"
 .lnk{color:#2584b8;font-weight:700;text-decoration:underline;text-align:left}
 
 /* ===== bạn bè ===== */
-.frtile{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:20px;background:var(--card);color:var(--cink);text-align:left;box-shadow:0 6px 0 #0003;position:relative;animation:rise .45s both}
-.frtile b{display:block;font:800 20px "Baloo 2"}.frtile small{color:#7a9399;font-size:13px}.frtile>span:nth-child(2){flex:1}
-.frava{display:flex}.frava .ava{border:2px solid #fff;margin-left:-10px}.frava .ava:first-child{margin-left:0}
-.frtile .dot{font-style:normal;font-size:12px;font-weight:800;background:#ff4d6d;color:#fff;padding:3px 10px;border-radius:99px}.frtile .go{font-style:normal;font-size:26px;color:#7a9399}
-.fhead{display:flex;align-items:center;gap:12px;background:var(--card);color:var(--cink);border-radius:20px;padding:10px 14px;margin-top:6px}
-.fhead b{display:block;font:800 20px "Baloo 2"}.fhead small{font-size:13px;color:#7a9399}.fhead a,.pfol a{cursor:pointer;text-decoration:underline}
+.pfol a{cursor:pointer;text-decoration:underline}
 .frow{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--cink);border-radius:16px;padding:6px 8px;margin-top:8px;animation:rise .35s both}
 .fmain{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;color:inherit}
 .fmeta{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:#ff7a59}.fmeta i{font-style:normal;display:flex;align-items:center;gap:2px}
@@ -290,10 +327,6 @@ textarea.code.light{background:#fff;color:#12313a;font:14px/1.5 "Be Vietnam Pro"
 .jpanel{position:absolute;left:10px;right:80px;bottom:calc(14px + env(safe-area-inset-bottom));max-height:72%;overflow-y:auto;z-index:6;animation:rise .25s both;padding-top:20px}
 .jpanel .ptile{margin:0}.jpanel .qcard,.jpanel .ccard{margin:0 0 10px}
 .jx{position:absolute;top:-4px;right:0;width:34px;height:34px;border-radius:50%;background:#fff;color:#12313a;font:800 22px/1 sans-serif;z-index:2;box-shadow:0 3px 8px #0004}
-/* Cửa hàng cạnh Toán, Tiếng Anh */
-.mon.shopm{background:linear-gradient(120deg,#ff7eb6,#a55cff);box-shadow:inset 0 -8px 0 #7a3bc8,0 10px 20px #0004}
-.mon.shopm b{display:flex;flex-direction:column}.mon.shopm b small{font:700 13px "Be Vietnam Pro",sans-serif;opacity:.92;white-space:normal}
-.mon.shopm .shav .ava{border:3px solid #fff;border-radius:50%}
 
 /* Tóm tắt lý thuyết */
 .thhead{padding:6px 2px 4px}.thhead span{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#ffd23f}
@@ -456,3 +489,23 @@ textarea.code.light{background:#fff;color:#12313a;font:14px/1.5 "Be Vietnam Pro"
 @keyframes cvup{0%{opacity:0;transform:translateY(10px)}15%{opacity:1}100%{opacity:0;transform:translateY(-44px)}}
 .cvp{color:#b07800;margin-left:4px}
 .cvbig{display:flex;align-items:center;justify-content:center;gap:6px;font-size:30px;font-weight:800;color:#b07800;margin:6px 0}
+/* ai đang online (lib/online.js): chấm xanh trên avatar + dòng "Đang online" / "5 phút trước" */
+.oava{position:relative;display:inline-flex;flex:none}
+.oava .odot{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#22b357;border:2.5px solid var(--card)}
+.bn small.pres,.pres{display:flex;align-items:center;gap:5px;color:#8a9ea3;font-size:12px;font-weight:600;margin-top:1px}
+.bn small.pres.on,.pres.on{color:#16924a;font-weight:800}
+.pres .odot{width:8px;height:8px;border-radius:50%;background:#22b357;flex:none}
+.pcard .pres{justify-content:center;margin:-4px 0 8px}
+
+/* hướng dẫn lần đầu (client/app.js tutorial) */
+.tut-fig{display:flex;justify-content:center;align-items:center;min-height:150px;margin:0 auto 6px}
+.tut-mat{width:150px;height:150px;object-fit:contain}
+.tut-svg{width:100%;max-width:300px;height:auto}
+.tut-row{display:flex;align-items:center;gap:10px}.tut-row .stars svg{width:30px;height:30px}
+.tut-to{font-size:30px;font-weight:900;color:#c9a46a}
+.tut-dock{display:flex;justify-content:center;gap:6px;background:#0a3d4a;border-radius:16px;padding:10px 8px 8px}
+.tut-dock span{display:flex;flex-direction:column;align-items:center;gap:3px;width:54px}
+.tut-dock i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--c);border:2px solid var(--d)}
+.tut-dock i svg{max-width:28px;max-height:28px}
+.tut-dock small{font-size:10.5px;color:#fff;font-weight:800;white-space:nowrap}
+.tutdots{display:flex;justify-content:center;gap:6px;margin:4px 0}.tutdots i{width:8px;height:8px;border-radius:50%;background:#cfe2e2}.tutdots i.on{background:var(--coral);width:20px;border-radius:9px}

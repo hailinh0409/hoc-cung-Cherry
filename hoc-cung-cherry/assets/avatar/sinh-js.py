@@ -2,7 +2,7 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 cat=json.load(open('catalog.json')); av=json.load(open('neo.json'))['av']
-TEN={'a1':'Minh Anh','a2':'Quang','a3':'Khang','a4':'Thảo','a5':'Ngọc','a6':'Bảo','a7':'Linh','a8':'Huy'}
+TEN={'a1':'Tóc bob','a2':'Rẽ ngôi','a3':'Tóc xoăn','a4':'Đuôi ngựa','a5':'Xoăn dài','a6':'Đầu đinh','a7':'Tóc dài','a8':'Tóc mái'}
 # [ảnh, slot, mã kiểu cũ (None = món mới), tên, giá, nhóm]   nhóm: cu / de-thuong / dang-gia / thu-thach
 M=[
  ('len','hat','len','Mũ len',120,'cu'),('luoitrai','hat','luoitrai','Mũ lưỡi trai',150,'cu'),('beret','hat','beret','Mũ nồi',170,'cu'),
@@ -27,16 +27,16 @@ M=[
  ('k-lua','frame','#frame-lua','Khung lửa',0,'thu-thach','Chuỗi 7 ngày học'),
  ('k-tuan','frame','#frame-tuan','Khung quán quân tuần',0,'thu-thach','Đứng đầu bảng tiến bộ tuần'),
  # mới: dễ thương
- ('taimeo','hat',None,'Mũ tai mèo',350,'de-thuong'),('ech','hat',None,'Mũ ếch',450,'de-thuong'),('kepdau','hat',None,'Kẹp tóc dâu tây',280,'de-thuong'),
- ('bangdan','acc',None,'Băng dán má',150,'de-thuong'),('meocon','acc',None,'Mèo con trên vai',900,'de-thuong'),('huyhieu','acc',None,'Huy hiệu ngôi sao',240,'de-thuong'),
- ('n-anhdao','bg',None,'Nền hoa anh đào',900,'de-thuong'),
+ ('taimeo','hat','taimeo','Mũ tai mèo',350,'de-thuong'),('ech','hat','ech','Mũ ếch',450,'de-thuong'),('kepdau','hat','kepdau','Kẹp tóc dâu tây',280,'de-thuong'),
+ ('bangdan','acc','bangdan','Băng dán má',150,'de-thuong'),('meocon','acc','meocon','Mèo con trên vai',900,'de-thuong'),('huyhieu','acc','huyhieu','Huy hiệu ngôi sao',240,'de-thuong'),
+ ('n-anhdao','bg','anhdao','Nền hoa anh đào',900,'de-thuong'),
  # mới: đáng giá
- ('phale','hat',None,'Vương miện pha lê',3200,'dang-gia'),('haoquang','hat',None,'Hào quang thiên thần',2800,'dang-gia'),
- ('hacker','glass',None,'Kính tương lai',1600,'dang-gia'),('n-thienha','bg',None,'Nền thiên hà',2400,'dang-gia'),
+ ('phale','hat','phale','Vương miện pha lê',3200,'dang-gia'),('haoquang','hat','haoquang','Hào quang thiên thần',2800,'dang-gia'),
+ ('hacker','glass','hacker','Kính tương lai',1600,'dang-gia'),('n-thienha','bg','thienha','Nền thiên hà',2400,'dang-gia'),
  # mới: thử thách
- ('mupi','hat',None,'Mũ số π',0,'thu-thach','500 câu đúng'),('kinhlua','glass',None,'Kính lửa',0,'thu-thach','Đúng 20 câu liên tiếp'),
- ('nguyetquevang','hat',None,'Vòng nguyệt quế vàng',0,'thu-thach','Chuỗi 30 ngày học'),('huyhieusua','acc',None,'Huy hiệu Thợ sửa sai',0,'thu-thach','Gạch 50 câu khỏi danh sách câu sai'),
- ('k-thap','frame',None,'Khung đỉnh tháp',0,'thu-thach','Qua đỉnh 5 chủ đề'),('n-bangden','bg',None,'Nền bảng đen',0,'thu-thach','30 màn không sai câu nào'),
+ ('mupi','hat','#hat-mupi','Mũ số π',0,'thu-thach','500 câu đúng'),('kinhlua','glass','#glass-kinhlua','Kính lửa',0,'thu-thach','Đúng 20 câu liên tiếp'),
+ ('nguyetquevang','hat','#hat-nguyetquevang','Vòng nguyệt quế vàng',0,'thu-thach','Chuỗi 30 ngày học'),('huyhieusua','acc','#acc-huyhieusua','Huy hiệu Thợ sửa sai',0,'thu-thach','Gạch 50 câu khỏi danh sách câu sai'),
+ ('k-thap','frame','#frame-thap','Khung đỉnh tháp',0,'thu-thach','Qua đỉnh 5 chủ đề'),('n-bangden','bg','#bg-bangden','Nền bảng đen',0,'thu-thach','30 màn không sai câu nào'),
 ]
 DO=[]
 for r in M:
@@ -48,6 +48,7 @@ for r in M:
     if anh in ('mieng','ria','bangdan'): o['loai']='mat'
     if anh in ('hoatai',): o['loai']='dau'
     if dk:o['dk']=dk
+    if nhom!='cu' and not (cu or '').startswith(('#hat-cherry','#hat-vuongmien','#acc-huychuong','#frame-lua','#frame-tuan')): o['moi']=1
     if mau:o['codinh']=mau
     DO.append(o)
 AV={k:dict(n=TEN[k],**v) for k,v in av.items()}
@@ -55,3 +56,18 @@ dong=',\n'.join(json.dumps(o,ensure_ascii=False,separators=(',',':')) for o in D
 js='/* SINH TỰ ĐỘNG bởi sinh-js.py: neo avatar + danh mục đồ ảnh */\nconst AV='+json.dumps(AV,ensure_ascii=False)+';\nconst DO=[\n'+dong+'];\n'
 open('D:/hoc-cung-cherry-moi/docs/trang-ca-nhan/avatar-do.js','w',encoding='utf8').write(js)
 print(len(DO),'muc')
+# dữ liệu cho app: client/avatar-du-lieu.js (gọn)
+def key(o): return o['cu'][1:] if o['cu'].startswith('#') else o['slot']+'-'+o['cu']
+NEO={k:[v[x] for x in ('ex1','ex2','ey','top','hl','hr')] for k,v in av.items()}
+D={}
+for o in DO:
+    r=[o['anh'],o['loai'],o.get('codinh') or o.get('mau','F')]
+    if o['loai'] in('dau','mat','than'): r+= [o['x'],o['y'],o['w']]
+    D[key(o)]=r
+app='''/* SINH TỰ ĐỘNG bởi hoc-cung-cherry/assets/avatar/sinh-js.py. Không sửa tay.
+   AVA_NEO: a1..a8 -> [mắt trái x, mắt phải x, mắt y, đỉnh tóc, đầu trái, đầu phải] (% khung)
+   AVA_DO: mã món (bỏ số màu) -> [ảnh, cách đặt, màu R=đổi màu được/F=cố định/kc/9, x, y, rộng] (% khung ma-nơ-canh a2) */
+'''
+app+='const AVA_TEN='+json.dumps({k:v['n'] for k,v in AV.items()},ensure_ascii=False)+';\nconst AVA_NEO='+json.dumps(NEO,separators=(',',':'))+';\nconst AVA_DO='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';\n'
+open('D:/hoc-cung-cherry-moi/hoc-cung-cherry/client/avatar-du-lieu.js','w',encoding='utf8').write(app)
+print('client/avatar-du-lieu.js',len(app),'byte')

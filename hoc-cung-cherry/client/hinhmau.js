@@ -1,3 +1,4 @@
+import { ctSvg, ctNoi } from './ctsvg.js';
 const CAT_COLORS={cam:'#f28c28',lam:'#3b7be0',luc:'#2fa36b',tim:'#8b5cf6',do:'#e0475a'};
 const CAT_NUMBERS=[3,2,1,4];
 const CAT_SCALE=56;
@@ -105,15 +106,15 @@ export function catTuyen(params={},state={}, {tap=false,region=false,slide=false
     }
   }
   return `<svg viewBox="0 0 395 325" role="${tap||region?'group':'img'}" aria-label="${catEsc('Đường thẳng '+c+' cắt '+a+' và '+b+' tại '+A+' và '+B)}">
-    <style>.cat-label{font:italic 19px "Times New Roman",serif}.cat-number{font:16px "Times New Roman",serif}.cat-value{font:700 13.5px Nunito,sans-serif}</style>${out}</svg>`;
+    <style>.cat-label{font:italic 19px "NewCM Toan","Times New Roman",serif}.cat-number{font:16px "NewCM Toan","Times New Roman",serif}.cat-value{font:700 14px "LM Sans",system-ui,sans-serif}</style>${out}</svg>`;
 }
 
 const CHAT_FIG_INK='#14323a';
 function scaleItem(it,x,y,w,h){
-  if(it.k==='w')return `<circle cx="${x}" cy="${y}" r="11" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Be Vietnam Pro">${catEsc(it.label||'1')}</text>`;
-  if(it.k==='big')return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Be Vietnam Pro">${catEsc(it.label)}</text>`;
-  if(it.k==='pom')return `<circle cx="${x}" cy="${y}" r="22" fill="#d7e87a" stroke="#8aa536" stroke-width="2"/><path d="M${x} ${y-22}q6 -10 14 -8q-4 8 -14 8" fill="#4fa34a"/><text x="${x}" y="${y+2}" dy=".35em" text-anchor="middle" font-size="22" font-weight="700" fill="${CHAT_FIG_INK}" font-family="Be Vietnam Pro">${catEsc(it.label||'?')}</text>`;
-  return `<path d="M${x-18} ${y+20}q-6 -22 8 -30l-2 -8h24l-2 8q14 8 8 30z" fill="#f2b14a" stroke="#b9770e" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-style="italic" font-family="Times New Roman" fill="${CHAT_FIG_INK}">${catEsc(it.label||'x')}</text>`;
+  if(it.k==='w')return `<circle cx="${x}" cy="${y}" r="11" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label||'1')}</text>`;
+  if(it.k==='big')return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label)}</text>`;
+  if(it.k==='pom')return `<circle cx="${x}" cy="${y}" r="22" fill="#d7e87a" stroke="#8aa536" stroke-width="2"/><path d="M${x} ${y-22}q6 -10 14 -8q-4 8 -14 8" fill="#4fa34a"/><text x="${x}" y="${y+2}" dy=".35em" text-anchor="middle" font-size="22" font-weight="700" fill="${CHAT_FIG_INK}" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label||'?')}</text>`;
+  return `<path d="M${x-18} ${y+20}q-6 -22 8 -30l-2 -8h24l-2 8q14 8 8 30z" fill="#f2b14a" stroke="#b9770e" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-style="italic" font-family="NewCM Toan,Times New Roman,serif" fill="${CHAT_FIG_INK}">${catEsc(it.label||'x')}</text>`;
 }
 function drawScale(o={}){
   const cx=210,py=60,half=140,a=(({bal:0,L:-9,R:9})[o.tilt||'bal'])*Math.PI/180;
@@ -129,7 +130,7 @@ function drawScale(o={}){
   let s=`<polygon points="140,238 280,238 258,216 162,216" fill="#d9c7a0" stroke="#9a7b4f" stroke-width="2"/><rect x="203" y="${py}" width="14" height="${216-py}" fill="#b08d5a"/>`;
   s+=pan(Lx,Ly,o.L||[])+pan(Rx,Ry,o.R||[]);
   s+=`<line x1="${Lx}" y1="${Ly}" x2="${Rx}" y2="${Ry}" stroke="#7a5a2f" stroke-width="9" stroke-linecap="round"/><circle cx="${cx}" cy="${py}" r="10" fill="#b08d5a" stroke="#7a5a2f" stroke-width="2"/>`;
-  if(o.note)s+=`<text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${(o.tilt||'bal')==='bal'?'#1f8a57':'#c2410c'}" font-family="Be Vietnam Pro">${catEsc(o.note)}</text>`;
+  if(o.note)s+=`<text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${(o.tilt||'bal')==='bal'?'#1f8a57':'#c2410c'}" font-family="LM Sans,system-ui,sans-serif">${catEsc(o.note)}</text>`;
   return `<svg viewBox="0 0 420 250" role="img" aria-label="${catEsc(o.label||'Cân đĩa')}">${s}</svg>`;
 }
 /* Hạng tử có số mũ (30/11/2026): 3x^2y, -x^3, x^{10}. Sau ^ lấy {…}, hoặc cả dãy chữ số, hoặc một kí tự.
@@ -243,19 +244,24 @@ function drawEquation(o={}){
   const ext=t=>{const b=parse(t).b;if(!isMB(b))return[26,22];const q=box(b);return[q.up-10,q.dn+10]};
   const relW=r=>r==='⇔'?40:30;
   const draw=(t,x,y,c,key)=>{const p=parse(t),w=tw(t),col=c||CHAT_FIG_INK;let g='',xx=x;
-    if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="26" font-weight="600" fill="${col}" font-family="Be Vietnam Pro">${p.sg}</text>`;xx+=30}
+    if(p.sg){g+=`<text x="${xx+13}" y="${y}" dy=".35em" text-anchor="middle" font-size="28" fill="${col}" font-family="NewCM Toan,Times New Roman,serif">${p.sg}</text>`;xx+=30}
     const bw=bodyW(p.b);
-    if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="Times New Roman">${d}</text>`}
-    else if(isMB(p.b))g+=`<g font-family="Times New Roman"${c?' font-weight="700"':''}>${box(p.b).draw(xx+2,y+10,col)}</g>`;
-    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="Times New Roman" fill="${col}" font-weight="${c?700:400}">${termSpans(p.b)}</text>`;
+    if(isFr(p.b)){const[n,d]=p.b.split('/');g+=`<text x="${xx+bw/2}" y="${y-12}" text-anchor="middle" font-size="20" fill="${col}" font-family="NewCM Toan,Times New Roman,serif">${n}</text><line x1="${xx}" x2="${xx+bw}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2"/><text x="${xx+bw/2}" y="${y+18}" text-anchor="middle" font-size="20" fill="${col}" font-family="NewCM Toan,Times New Roman,serif">${d}</text>`}
+    else if(isMB(p.b))g+=`<g font-family="NewCM Toan,Times New Roman,serif">${box(p.b).draw(xx+2,y+10,col)}</g>`;
+    else g+=`<text x="${xx+bw/2}" y="${y+10}" text-anchor="middle" font-size="28" font-family="NewCM Toan,Times New Roman,serif" fill="${col}">${termSpans(p.b)}</text>`;
     if(o.tap&&key){const[u,d]=ext(t),hh=Math.max(56,u+d+6);g+=`<rect class="cat-hit" data-angle="${key}" tabindex="0" role="button" aria-label="${catEsc(termSpeak(t))}" x="${x-4}" y="${y-Math.max(28,u+3)}" width="${w}" height="${hh}" rx="10" fill="transparent"><title>${catEsc(termSpeak(t))}</title></rect>`}
     return g};
-  const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Be Vietnam Pro">=</text>`:
-    `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="Times New Roman">${catEsc(r)}</text>`;
+  const relText=(r,x,y)=>r==='='?`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="NewCM Toan,Times New Roman,serif">=</text>`:
+    `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="30" fill="${CHAT_FIG_INK}" font-family="NewCM Toan,Times New Roman,serif">${catEsc(r)}</text>`;
   // dàn từng dòng: tỉ lệ thu nhỏ k, chiều cao thẻ RH
+  // Dòng hai vế: dấu "=" thẳng hàng giữa các dòng nhưng không bắt buộc ở giữa khung (sửa 02/12/2026: "P = 5x²y − xy + 3 − 5x²y + xy"
+  // trước đây chỉ được nửa khung nên chữ nhỏ xíu). Mọi dòng hai vế dùng chung một tỉ lệ K và một vị trí dấu "=" (E, tính từ cx).
+  const hai=rows.filter(r=>r.segs.length===2).map(r=>({g:relW(r.rels[0]),t:r.segs.map(s=>s.reduce((t,z)=>t+tw(z),0))}));
+  const mL=hai.length?Math.max(...hai.map(h=>h.t[0])):0,mR=hai.length?Math.max(...hai.map(h=>h.t[1])):0,mG=hai.length?Math.max(...hai.map(h=>h.g)):0;
+  const K=Math.min(1,372/(mL+2*mG+mR)),E=(mL-mR)/2;
   const lay=rows.map(r=>{
     const segs=r.segs,rels=r.rels,tot=segs.map(s=>s.reduce((t,z)=>t+tw(z),0));
-    const k=segs.length===2?Math.min(1,186/(relW(rels[0])+Math.max(...tot))):Math.min(1,372/(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0)));
+    const k=segs.length===2?K:Math.min(1,372/(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0)));
     const e=segs.flat().map(ext),up=Math.max(...e.map(q=>q[0])),dn=Math.max(...e.map(q=>q[1]));
     return{k,tot,up,dn,RH:Math.max(58,Math.ceil(2*Math.max(up,dn)*k+12))};
   });
@@ -267,7 +273,7 @@ function drawEquation(o={}){
     const letters=[['t','p'],['t','g','p'],['t','g','h','p']][segs.length-2];
     const terms=(L,x,li)=>{L.forEach((t,j)=>{const key=`${i+1}${li}${j+1}`;s+=draw(t,x,yc,CAT_COLORS[o.colors?.[key]],key);x+=tw(t)});return x};
     if(segs.length===2){
-      const g=relW(rels[0]);terms(segs[0],cx-g-tot[0],'t');s+=relText(rels[0],cx,yc);terms(segs[1],cx+g,'p');
+      const g=relW(rels[0]),ex=cx+E;terms(segs[0],ex-g-tot[0],'t');s+=relText(rels[0],ex,yc);terms(segs[1],ex+g,'p');
     }else{
       let x=cx-(tot.reduce((a,b)=>a+b,0)+rels.reduce((a,q)=>a+2*relW(q),0))/2;
       segs.forEach((L,j)=>{x=terms(L,x,letters[j]);if(j<rels.length){s+=relText(rels[j],x+relW(rels[j]),yc);x+=2*relW(rels[j])}});
@@ -277,7 +283,7 @@ function drawEquation(o={}){
     if(i<rows.length-1){const ya=y+3,yb=ya+AG-6;
       if(!o.noArrows){
         s+=`<path d="M${cx} ${ya}V${yb}" stroke="#149c8c" stroke-width="2.5" fill="none"/><path d="M${cx-6} ${yb-6}L${cx} ${yb}L${cx+6} ${yb-6}" stroke="#149c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-        if((o.arrows||[])[i])s+=`<text x="${cx+14}" y="${ya+AG/2-1}" dy=".35em" font-size="13" font-weight="600" fill="#0f7a6e" font-family="Be Vietnam Pro">${catEsc(o.arrows[i])}</text>`}
+        if((o.arrows||[])[i])s+=`<text x="${cx+14}" y="${ya+AG/2-1}" dy=".35em" font-size="13" font-weight="700" fill="#0f7a6e" font-family="LM Sans,system-ui,sans-serif">${catEsc(o.arrows[i])}</text>`}
       y+=AG}
   });
   return `<svg viewBox="0 0 420 ${H}" role="${o.tap?'group':'img'}" aria-label="${catEsc(o.label||'Đẳng thức')}">${s}</svg>`;
@@ -315,4 +321,85 @@ export function dangThuc(params = {}, state = {}, { tap = false } = {}) {
     rows, colors: values.to, tap, arrows: [values.mui1, values.mui2, values.mui3], noArrows: values.muiten === 'khong',
     label: rows.map(({ segs, rels }) => segs.map(side => side.map(termSpeak).join(' ')).reduce((a, b, j) => a + EQ_REL_SAY[rels[j - 1]] + b)).join('. '),
   });
+}
+
+/* Hình đồ vật xếp hàng (02/12/2026, thay TikZ "hai thùng quà" k8-b1, "vở và bút" k8-b2; thầy: hình app tự vẽ thân thiện hơn).
+   \hinhmau{do-vat}{hang=An: 3 hop x; hang=Bình: 5 hop x}   \hinhmau{do-vat}{hang=Lần 1: 3 vo x, 2 but y}
+   params.hang = [{ten, nhom: [{n, loai: 'hop'|'vo'|'but', nhan}]}] (lib/latex.js doVatFields).
+   hop: dãy hộp liền nhau (khối hộp, mỗi ô ghi nhãn); vo: quyển vở; but: cây bút, nhãn bên phải. */
+const DV_MAU={hop:{mat:'#ffe9cc',tren:'#ffd49a',ben:'#f6b25c',vien:'#c4701f'},vo:{mat:'#e2edff',gay:'#9fc1f5',vien:'#3b7be0'},but:{than:'#ffcf8a',nap:'#e07b1a',ngoi:'#8a9aa0',vien:'#b85f10'}};
+const DV_S=46,DV_DX=15,DV_DY=11;
+const dvR=v=>+v.toFixed(1);
+function dvRong(g){
+  if(g.loai==='hop')return g.n*DV_S+DV_DX;
+  if(g.loai==='vo')return g.n*48-8;
+  return g.n*40-8;
+}
+function dvNhom(g,x,y){ // y: đáy hàng
+  let s='';const c=DV_MAU[g.loai];
+  if(g.loai==='hop'){
+    const top=y-DV_S,x1=x+g.n*DV_S;
+    s+=`<path d="M${x} ${top}L${x1} ${top}L${x1+DV_DX} ${top-DV_DY}L${x+DV_DX} ${top-DV_DY}Z" fill="${c.tren}"/>`;
+    s+=`<path d="M${x1} ${top}L${x1+DV_DX} ${top-DV_DY}L${x1+DV_DX} ${y-DV_DY}L${x1} ${y}Z" fill="${c.ben}"/>`;
+    s+=`<rect x="${x}" y="${top}" width="${g.n*DV_S}" height="${DV_S}" fill="${c.mat}"/>`;
+    let d=`M${x} ${top}H${x1}V${y}H${x}Z M${x1} ${top}l${DV_DX} ${-DV_DY}V${y-DV_DY}L${x1} ${y} M${x} ${top}l${DV_DX} ${-DV_DY}H${x1+DV_DX}`;
+    for(let i=1;i<g.n;i++)d+=` M${x+i*DV_S} ${y}V${top}l${DV_DX} ${-DV_DY}`;
+    s+=`<path d="${d}" fill="none" stroke="${c.vien}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for(let i=0;i<g.n;i++)s+=ctSvg(g.nhan,x+i*DV_S+DV_S/2,top+DV_S/2,22);
+  }else if(g.loai==='vo'){
+    for(let i=0;i<g.n;i++){
+      const vx=x+i*48;
+      s+=`<rect x="${vx}" y="${y-50}" width="40" height="50" rx="5" fill="${c.mat}" stroke="${c.vien}" stroke-width="2"/>`;
+      s+=`<path d="M${vx+9} ${y-50}V${y}" stroke="${c.vien}" stroke-width="2"/><rect x="${vx+1}" y="${y-49}" width="7" height="48" rx="3" fill="${c.gay}"/>`;
+      s+=ctSvg(g.nhan,vx+24,y-25,21);
+    }
+  }else{
+    for(let i=0;i<g.n;i++){
+      const bx=x+i*40;
+      s+=`<path d="M${bx} ${y-11}L${bx+6} ${y}L${bx+12} ${y-11}Z" fill="${c.ngoi}" stroke="${c.vien}" stroke-width="1.6" stroke-linejoin="round"/>`;
+      s+=`<rect x="${bx}" y="${y-48}" width="12" height="37" rx="2" fill="${c.than}" stroke="${c.vien}" stroke-width="1.6"/>`;
+      s+=`<rect x="${bx}" y="${y-48}" width="12" height="11" rx="2" fill="${c.nap}" stroke="${c.vien}" stroke-width="1.6"/>`;
+      s+=ctSvg(g.nhan,bx+21,y-28,19);
+    }
+  }
+  return s;
+}
+export function doVat(params={}){
+  const hang=params.hang||[];
+  if(!hang.length)return '';
+  const tenW=Math.max(...hang.map(h=>[...h.ten].length))*10.5+14;
+  const rows=hang.map(h=>{
+    const w=h.nhom.reduce((a,g)=>a+dvRong(g),0)+(h.nhom.length-1)*14;
+    const cao=h.nhom.some(g=>g.loai==='hop')?DV_S+DV_DY:52;
+    return {h,w,cao};
+  });
+  const W=Math.max(340,tenW+Math.max(...rows.map(r=>r.w))+16);
+  const noi=Math.max(...rows.map(r=>r.w));
+  const x0=(W-(tenW+noi))/2;
+  let y=10,s='';
+  for(const {h,cao} of rows){
+    const day=y+cao;
+    s+=`<text class="hs-txt" x="${dvR(x0+tenW-12)}" y="${dvR((cao>52?day-DV_S/2:day-25)+6)}" font-size="18" text-anchor="end" style="fill:${CHAT_FIG_INK}">${catEsc(h.ten)}</text>`;
+    let x=x0+tenW;
+    for(const g of h.nhom){s+=dvNhom(g,x,day);x+=dvRong(g)+14;}
+    y=day+18;
+  }
+  const loai={hop:'hộp',vo:'vở',but:'bút'};
+  const label=hang.map(h=>h.ten+': '+h.nhom.map(g=>`${g.n} ${loai[g.loai]} ${ctNoi(g.nhan)}`).join(', ')).join('. ');
+  return `<svg class="hs" viewBox="0 0 ${dvR(W)} ${dvR(y-8)}" role="img" aria-label="${catEsc(label)}">${s}</svg>`;
+}
+
+/* Hình hộp chữ nhật (02/12/2026, thay TikZ hình hộp 3x, x, y ở k8-b1 trạm 2): \hinhmau{hop-cn}{dai=3x; rong=x; cao=y}
+   Nhãn: dài dưới cạnh đáy trước, rộng cạnh đáy bên phải, cao cạnh trái; cạnh khuất nét đứt. */
+export function hopCn(params={}){
+  const {dai='',rong='',cao=''}=params, c=DV_MAU.hop;
+  const L=80,T=58,W=190,H=82,DX=62,DY=40,R=L+W,B=T+H;
+  let s=`<path d="M${L} ${T}L${R} ${T}L${R+DX} ${T-DY}L${L+DX} ${T-DY}Z" fill="${c.tren}"/>`;
+  s+=`<path d="M${R} ${T}L${R+DX} ${T-DY}L${R+DX} ${B-DY}L${R} ${B}Z" fill="${c.ben}"/>`;
+  s+=`<rect x="${L}" y="${T}" width="${W}" height="${H}" fill="${c.mat}" fill-opacity=".92"/>`;
+  s+=`<path d="M${L+DX} ${B-DY}L${L} ${B}M${L+DX} ${B-DY}H${R+DX}M${L+DX} ${B-DY}V${T-DY}" stroke="${c.vien}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".7"/>`;
+  s+=`<path d="M${L} ${T}H${R}V${B}H${L}Z M${R} ${T}l${DX} ${-DY}V${B-DY}L${R} ${B} M${L} ${T}l${DX} ${-DY}H${R+DX}" fill="none" stroke="${c.vien}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  s+=ctSvg(dai,L+W/2,B+20,22)+ctSvg(rong,R+DX/2+16,B-DY/2+12,22,{anchor:'start'})+ctSvg(cao,L-12,T+H/2,22,{anchor:'end'});
+  const label=`Hình hộp chữ nhật: dài ${ctNoi(dai)}, rộng ${ctNoi(rong)}, cao ${ctNoi(cao)}`;
+  return `<svg class="hs" viewBox="0 0 400 ${B+36}" role="img" aria-label="${catEsc(label)}">${s}</svg>`;
 }

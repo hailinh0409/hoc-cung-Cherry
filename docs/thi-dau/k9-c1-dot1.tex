@@ -1,0 +1,224 @@
+%%% grade: 9
+%%% phan: thi-dau
+%%% chuong: k9-c1
+%%% sort: 101
+\chude{Kho Thi đấu · Chương 1. Phương trình và hệ hai phương trình bậc nhất hai ẩn · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ c = ngaunhien(1, 15)
+Mọi nghiệm của phương trình ${{a}}x+y={{c}}$ có dạng
+\choice{\True $(x;\,{{c}}-{{a}}x)$ với $x$ tùy ý}
+{$(x;\,{{a}}x-{{c}})$ với $x$ tùy ý \sai{Từ ${{a}}x+y={{c}}$ suy ra $y={{c}}-{{a}}x$, không phải ${{a}}x-{{c}}$.}}
+{$(x;\,{{c}}+{{a}}x)$ với $x$ tùy ý \sai{Chuyển ${{a}}x$ sang vế phải phải đổi dấu thành $-{{a}}x$.}}
+{$({{c}}-{{a}}y;\,y)$ với $y$ tùy ý \sai{Hệ số ${{a}}$ đi với $x$, không đi với $y$.}}
+\loigiai{${{a}}x+y={{c}}$ nên $y={{c}}-{{a}}x$. Mỗi giá trị của $x$ cho một nghiệm $(x;\,{{c}}-{{a}}x)$.}
+\end{ex}
+
+\begin{ex}
+Tập nghiệm của phương trình nào sau đây gồm mọi cặp số $(x;\,2)$ với $x$ tùy ý?
+\choice{\True $0x+y=2$}
+{$x+0y=2$ \sai{Phương trình này cho $x=2$, nghiệm có dạng $(2;\,y)$ với $y$ tùy ý.}}
+{$x+y=2$ \sai{Nghiệm của phương trình này có dạng $(x;\,2-x)$, ví dụ $(1;2)$ không phải nghiệm.}}
+{$2x+y=0$ \sai{Thay $(1;2)$ được $2+2=4\ne 0$.}}
+\loigiai{$0x+y=2$ đúng với mọi $x$ khi $y=2$, nên tập nghiệm gồm mọi cặp $(x;\,2)$.}
+\end{ex}
+
+\begin{ex}
+Hai đường thẳng $d_1$, $d_2$ trong hình biểu diễn tập nghiệm của hai phương trình của một hệ. Hệ đó
+\begin{tikzpicture}
+\draw[->] (-2,0)--(3.6,0) node[below]{$x$};
+\draw[->] (0,-2)--(0,3.6) node[left]{$y$};
+\node[below left] at (0,0){$O$};
+\draw[thick] (-2,-1)--(2.3,3.3) node[right]{$d_1$};
+\draw[thick] (-1,-2)--(3.3,2.3) node[right]{$d_2$};
+\end{tikzpicture}
+\choice{\True vô nghiệm}
+{có nghiệm duy nhất \sai{Có nghiệm duy nhất khi hai đường thẳng cắt nhau. Ở đây chúng song song.}}
+{có vô số nghiệm \sai{Vô số nghiệm khi hai đường thẳng trùng nhau. Ở đây chúng song song.}}
+{có đúng hai nghiệm \sai{Mỗi nghiệm của hệ ứng với một điểm chung của $d_1$ và $d_2$. Hai đường song song không có điểm chung nào.}}
+\loigiai{Nghiệm của hệ ứng với điểm chung của $d_1$ và $d_2$. Hai đường thẳng song song không có điểm chung nên hệ vô nghiệm.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 9)
+%@ c = ngaunhien(3, 12)
+Tìm $m$ để $(m-{{k}})x+(2m-{{2*k}})y={{c}}$ không phải là phương trình bậc nhất hai ẩn.
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{Với $m={{2*k}}$ thì hệ số của $x$ là ${{k}}\ne 0$, vẫn là phương trình bậc nhất hai ẩn.}
+\saithuong{{{-k}}}{$m-{{k}}=0$ cho $m={{k}}$, không đổi dấu.}
+\loigiai{Phương trình $ax+by=c$ không phải bậc nhất hai ẩn khi $a=0$ và $b=0$, tức là $m-{{k}}=0$ và $2m-{{2*k}}=0$. Vậy $m={{k}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Mỗi phương trình bậc nhất hai ẩn có vô số nghiệm. \sai{Chọn $x$ tùy ý (hoặc $y$ tùy ý) luôn tìm được ẩn còn lại.}}
+{Mọi hệ hai phương trình bậc nhất hai ẩn đều có nghiệm. \sai{Hệ $\begin{cases}x+y=1\\x+y=2\end{cases}$ vô nghiệm.}}
+{Nếu cặp số $(x_0;y_0)$ là nghiệm của phương trình thứ nhất của một hệ thì nó là nghiệm của hệ đó. \sai{Nghiệm của hệ phải thỏa mãn cả hai phương trình.}}
+{\True Nếu cặp số $(x_0;y_0)$ là nghiệm của một hệ thì nó là nghiệm của cả hai phương trình của hệ đó.}
+\loigiai{Phương trình bậc nhất hai ẩn luôn có vô số nghiệm. Hệ có thể vô nghiệm, ví dụ $\begin{cases}x+y=1\\x+y=2\end{cases}$. Nghiệm của hệ là cặp số thỏa mãn cả hai phương trình của hệ.}
+\end{extf}
+
+\begin{ex}
+Cặp số nào sau đây là nghiệm của mọi phương trình bậc nhất hai ẩn dạng $ax+by=0$?
+\choice{\True $(0;0)$}
+{$(1;1)$ \sai{Với phương trình $x+y=0$ thì $1+1\ne 0$.}}
+{$(1;0)$ \sai{Thay vào được $a=0$, sai khi $a\ne 0$.}}
+{$(a;b)$ \sai{Thay vào được $a^2+b^2$, khác $0$ vì $a$, $b$ không cùng bằng $0$.}}
+\loigiai{Thay $x=0$, $y=0$ được $a\cdot 0+b\cdot 0=0$, luôn đúng. Vậy $(0;0)$ là nghiệm của mọi phương trình $ax+by=0$.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exmatch}
+Nối mỗi hệ với số nghiệm của nó.
+\pair{$\begin{cases}x+y=1\\x+y=2\end{cases}$}{Vô nghiệm}
+\pair{$\begin{cases}x+y=1\\2x+2y=2\end{cases}$}{Vô số nghiệm}
+\pair{$\begin{cases}x+y=1\\x-y=1\end{cases}$}{Có nghiệm duy nhất}
+\loigiai{Hệ thứ nhất có $x+y$ vừa bằng $1$ vừa bằng $2$, vô lí. Hệ thứ hai có phương trình sau gấp đôi phương trình đầu nên hai phương trình có cùng tập nghiệm. Hệ thứ ba cộng từng vế được $2x=2$, nên $x=1$, $y=0$.}
+\end{exmatch}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 6)
+%@ y = ngaunhien(3, 20)
+Một sợi dây dài ${{(k+1)*y}}$ m được cắt thành hai đoạn, đoạn thứ nhất dài gấp ${{k}}$ lần đoạn thứ hai. Đoạn thứ hai dài bao nhiêu mét?
+\shortans{{{y}}}
+\saithuong{{{k*y}}}{Đó là độ dài đoạn thứ nhất.}
+\loigiai{Gọi độ dài hai đoạn là $x$, $y$ (m). Ta có $\begin{cases}x+y={{(k+1)*y}}\\x={{k}}y\end{cases}$. Thế vào được ${{k+1}}y={{(k+1)*y}}$, nên $y={{y}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(2, 8)
+Lớp 9A có $x$ học sinh và $y$ ghế băng. Nếu mỗi ghế ngồi $3$ bạn thì ${{p}}$ bạn không có chỗ ngồi. Nếu mỗi ghế ngồi $4$ bạn thì thừa $1$ ghế. Hệ phương trình đúng là
+\choice{\True $\begin{cases}x=3y+{{p}}\\x=4(y-1)\end{cases}$}
+{$\begin{cases}x=3y-{{p}}\\x=4(y-1)\end{cases}$ \sai{${{p}}$ bạn không có chỗ là số bạn còn thừa ra, nên $x=3y+{{p}}$.}}
+{$\begin{cases}x=3y+{{p}}\\x=4(y+1)\end{cases}$ \sai{Thừa $1$ ghế nghĩa là chỉ có $y-1$ ghế có người ngồi.}}
+{$\begin{cases}x=3y+{{p}}\\x=4y-1\end{cases}$ \sai{Thừa $1$ ghế chứ không phải thiếu $1$ bạn; số bạn là $4(y-1)$.}}
+\loigiai{Mỗi ghế $3$ bạn thì $3y$ bạn có chỗ, còn ${{p}}$ bạn đứng, nên $x=3y+{{p}}$. Mỗi ghế $4$ bạn thì chỉ $y-1$ ghế có người, nên $x=4(y-1)$.}
+\end{ex}
+
+\begin{exfb}
+%@ u = ngaunhien(1, 6)
+%@ v = ngaunhien(1, 4)
+%@ dieukien: 3*v != 2*u && 2*u != 3*v + 1
+Giải hệ $\begin{cases}\dfrac{x}{2}+\dfrac{y}{3}={{u+v}}\\[2mm]x-y={{2*u-3*v}}\end{cases}$. Tìm $y$.
+\shortans{{{3*v}}}
+\saithuong{{{2*u}}}{Đó là giá trị của $x$. Đề hỏi $y$.}
+\loigiai{Nhân hai vế phương trình thứ nhất với $6$ được $3x+2y={{6*(u+v)}}$. Từ phương trình thứ hai, $x=y{{+(2*u-3*v)}}$. Thế vào được $3y{{+3*(2*u-3*v)}}+2y={{6*(u+v)}}$, tức $5y={{15*v}}$, nên $y={{3*v}}$ (và $x={{2*u}}$).}
+\end{exfb}
+
+\begin{extf}
+Cho hệ $\begin{cases}2x+3y=7\\4x-y=7\end{cases}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nhân hai vế phương trình thứ nhất với $2$ rồi trừ từng vế cho phương trình thứ hai, ta được $7y=7$.}
+{\True Từ phương trình thứ hai rút ra $y=4x-7$.}
+{Thế $y=4x-7$ vào phương trình thứ nhất được $2x+12x-7=7$. \sai{$3(4x-7)=12x-21$, phải nhân $3$ với cả $-7$.}}
+{Nghiệm của hệ là $(1;2)$. \sai{Thử lại $4\cdot 1-2=2\ne 7$. Nghiệm đúng là $(2;1)$.}}
+\loigiai{$(4x+6y)-(4x-y)=14-7$ cho $7y=7$, nên $y=1$, rồi $4x=8$, $x=2$. Thế $y=4x-7$ vào phương trình đầu được $2x+3(4x-7)=7$, tức $2x+12x-21=7$. Nghiệm là $(2;1)$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 7)
+%@ b = ngaunhien(2, 7)
+%@ k = chon(-4, -3, -2, 2, 3, 4)
+Đường thẳng biểu diễn tập nghiệm của phương trình ${{a}}x+{{b}}y={{(a+b)*k}}$ cắt đường thẳng biểu diễn tập nghiệm của phương trình $x-y=0$ tại điểm
+\choice{\True $({{k}};\,{{k}})$}
+{$({{-k}};\,{{-k}})$ \sai{Thay $y=x$ được ${{a+b}}x={{(a+b)*k}}$, nên $x={{k}}$, không đổi dấu.}}
+{$({{(a+b)*k}};\,{{(a+b)*k}})$ \sai{Thay $y=x$ được ${{a+b}}x={{(a+b)*k}}$; còn phải chia cho ${{a+b}}$.}}
+{$({{k}};\,{{-k}})$ \sai{Điểm thuộc đường thẳng $x-y=0$ phải có $y=x$.}}
+\loigiai{Tọa độ giao điểm là nghiệm của hệ $\begin{cases}{{a}}x+{{b}}y={{(a+b)*k}}\\x-y=0\end{cases}$. Từ $y=x$ được ${{a+b}}x={{(a+b)*k}}$, nên $x=y={{k}}$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+Giải hệ $\begin{cases}2x+5y=1\\3x+4y=5\end{cases}$ bằng phương pháp cộng đại số. Sắp xếp các bước thành lời giải đúng.
+\buoc[1]{$6x+15y=3$}
+\buoc[1]{$6x+8y=10$}
+\buoc{$7y=-7$}
+\buoc{$y=-1$}
+\buoc{$x=3$}
+\nhieu{$7y=7$}{Trừ từng vế, vế phải là $3-10=-7$, không phải $7$.}
+\nhieu{$23y=13$}{Hai phương trình có cùng hệ số $6$ của $x$ thì trừ từng vế, không cộng.}
+\nhieu{$6x+8y=5$}{Nhân phương trình thứ hai với $2$ thì nhân cả vế phải, $5\cdot 2=10$.}
+\loigiai{Nhân phương trình thứ nhất với $3$, phương trình thứ hai với $2$ rồi trừ từng vế được $7y=-7$, nên $y=-1$. Thay vào $2x+5y=1$ được $2x=6$, $x=3$. Nghiệm là $(3;-1)$.}
+\end{exsx}
+
+\begin{exfb}
+%@ x = ngaunhien(2, 9)
+%@ y = ngaunhien(3, 17)
+%@ dieukien: y > x && y < 2*x && ucln(x, y) == 1
+Một phân số có tổng của tử số và mẫu số bằng ${{x+y}}$. Nếu thêm ${{2*x-y}}$ đơn vị vào mẫu số thì được phân số mới bằng $\dfrac{1}{2}$. Tìm tử số của phân số ban đầu.
+\shortans{{{x}}}
+\saithuong{{{y}}}{Đó là mẫu số. Đề hỏi tử số.}
+\loigiai{Gọi tử số là $a$, mẫu số là $b$. Ta có $\begin{cases}a+b={{x+y}}\\b+{{2*x-y}}=2a\end{cases}$. Thế $b=2a-{{2*x-y}}$ vào phương trình đầu được $3a={{3*x}}$, nên $a={{x}}$ (khi đó $b={{y}}$).}
+\end{exfb}
+
+\begin{exfb}
+%@ x0 = ngaunhien(2, 5)
+%@ y0 = ngaunhien(2, 5)
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ dieukien: x0 != y0 && a != b
+Biết hệ $\begin{cases}ax+by={{a*x0+b*y0}}\\bx+ay={{b*x0+a*y0}}\end{cases}$ (ẩn $x$, $y$) có nghiệm $({{x0}};\,{{y0}})$. Tìm $a$.
+\shortans{{{a}}}
+\saithuong{{{b}}}{Đó là giá trị của $b$.}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$ được hệ ẩn $a$, $b$ là $\begin{cases}{{x0}}a+{{y0}}b={{a*x0+b*y0}}\\{{y0}}a+{{x0}}b={{b*x0+a*y0}}\end{cases}$. Giải hệ này được $a={{a}}$, $b={{b}}$.}
+\end{exfb}
+
+\begin{ex}
+Thu gọn từng phương trình rồi giải. Nghiệm của hệ $\begin{cases}2(x+y)-y=3\\3(x-y)+2y=7\end{cases}$ là
+\choice{\True $(2;-1)$}
+{$(4;-5)$ \sai{$3(x-y)=3x-3y$, nên phương trình thứ hai là $3x-y=7$, không phải $3x+y=7$.}}
+{$(2;1)$ \sai{Từ $2x+y=3$ được $y=3-2x=-1$, không phải $2x-3$.}}
+{$(-1;2)$ \sai{Viết hoành độ $x$ trước, tung độ $y$ sau.}}
+\loigiai{Thu gọn được $\begin{cases}2x+y=3\\3x-y=7\end{cases}$. Cộng từng vế được $5x=10$, $x=2$, rồi $y=3-4=-1$.}
+\end{ex}
+
+\begin{ex}
+%@ x0 = ngaunhien(-5, 8)
+%@ y0 = ngaunhien(-5, 8)
+%@ dieukien: x0 + y0 != 0 && x0 != y0
+Gọi $(x_0;y_0)$ là nghiệm của hệ $\begin{cases}5x+3y={{5*x0+3*y0}}\\3x+5y={{3*x0+5*y0}}\end{cases}$. Không cần tìm $x_0$, $y_0$, hãy tính $x_0^2-y_0^2$.
+\choice{\True ${{(x0+y0)*(x0-y0)}}$}
+{${{16*(x0+y0)*(x0-y0)}}$ \sai{Cộng từng vế được $8(x+y)$, trừ từng vế được $2(x-y)$; phải chia cho $8$ và cho $2$.}}
+{${{8*(x0+y0)*(x0-y0)}}$ \sai{Cộng từng vế được $8(x_0+y_0)={{8*(x0+y0)}}$; quên chia cho $8$.}}
+{${{2*(x0+y0)*(x0-y0)}}$ \sai{Trừ từng vế được $2(x_0-y_0)={{2*(x0-y0)}}$; quên chia cho $2$.}}
+\loigiai{$x_0^2-y_0^2=(x_0+y_0)(x_0-y_0)$. Cộng từng vế được $8(x_0+y_0)={{8*(x0+y0)}}$, nên $x_0+y_0={{x0+y0}}$. Trừ từng vế được $2(x_0-y_0)={{2*(x0-y0)}}$, nên $x_0-y_0={{x0-y0}}$. Vậy $x_0^2-y_0^2={{x0+y0}}\cdot{{~x0-y0}}={{(x0+y0)*(x0-y0)}}$.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ p = ngaunhien(2, 5)
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 9)
+%@ d = ngaunhien(1, 19)
+%@ dieukien: d != 2*b
+Tìm $m$ để hệ $\begin{cases}{{p}}x+{{a}}y={{b}}\\mx+{{2*a}}y={{d}}\end{cases}$ vô nghiệm.
+\goiy{Nhân hai vế phương trình thứ nhất với $2$ rồi so sánh với phương trình thứ hai.}
+\shortans{{{2*p}}}
+\saithuong{{{p}}}{Với $m={{p}}$, trừ từng vế còn ${{p}}x={{2*b-d}}$, hệ có nghiệm duy nhất.}
+\loigiai{Nhân phương trình thứ nhất với $2$ được ${{2*p}}x+{{2*a}}y={{2*b}}$. Trừ từng vế cho phương trình thứ hai được $({{2*p}}-m)x={{2*b-d}}$. Nếu $m\ne {{2*p}}$ thì tìm được duy nhất $x$, rồi $y$. Nếu $m={{2*p}}$ thì $0x={{2*b-d}}$, vô lí, hệ vô nghiệm. Vậy $m={{2*p}}$.}
+\end{exfb}
+
+\begin{ex}
+Bạn An giải hệ $\begin{cases}x-3y=2\\2x+y=11\end{cases}$ như sau. Từ phương trình thứ nhất có $x=3y+2$ (bước 1). Thế vào phương trình thứ hai được $7y+4=11$ (bước 2). Suy ra $7y=15$ (bước 3). Vậy $y=\dfrac{15}{7}$ (bước 4). Bạn An sai từ bước nào?
+\goiy{Kiểm tra lại từng bước biến đổi, nhất là khi chuyển vế.}
+\choice{\True Bước 3}
+{Bước 1 \sai{$x-3y=2$ cho $x=3y+2$, bước này đúng.}}
+{Bước 2 \sai{$2(3y+2)+y=6y+4+y=7y+4$, bước này đúng.}}
+{Không sai bước nào \sai{Thử lại $y=\dfrac{15}{7}$ thì $7y+4=19\ne 11$.}}
+\loigiai{Từ $7y+4=11$ phải có $7y=11-4=7$ (chuyển $4$ sang vế phải thì đổi dấu). Bạn An cộng $4$ nên sai ở bước 3. Đúng ra $y=1$, $x=5$.}
+\end{ex}
+
+\begin{extf}
+Có thể chọn $15$ chiếc bàn gồm bàn $2$ chỗ và bàn $4$ chỗ sao cho tổng cộng có $45$ chỗ ngồi được không? Gọi $x$ là số bàn $2$ chỗ, $y$ là số bàn $4$ chỗ ($x$, $y$ là số tự nhiên). Mỗi ý sau đúng hay sai?
+\goiy{Giải hệ rồi đối chiếu nghiệm với điều kiện của ẩn.}
+\choiceTF{\True Nếu chọn được thì $x$, $y$ thỏa mãn hệ $\begin{cases}x+y=15\\2x+4y=45\end{cases}$.}
+{\True Giải hệ đó được $y=7{,}5$.}
+{Chọn $8$ bàn $4$ chỗ và $7$ bàn $2$ chỗ thì được đúng $45$ chỗ. \sai{Với $y=8$, $x=7$ thì có $14+32=46$ chỗ, không phải $45$. Không được làm tròn nghiệm.}}
+{\True Không có cách chọn nào thỏa mãn yêu cầu.}
+\loigiai{Thế $x=15-y$ vào phương trình thứ hai được $2(15-y)+4y=45$, tức $2y=15$, $y=7{,}5$. Số bàn phải là số tự nhiên nên không có cách chọn nào thỏa mãn. Cũng thấy ngay $2x+4y$ luôn chẵn nên không thể bằng $45$.}
+\end{extf}

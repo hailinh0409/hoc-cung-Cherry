@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 import { hashSecret } from '@/lib/secret';
 import { normName, plainName, cleanName } from '@/lib/names';
@@ -39,6 +39,17 @@ export async function POST(req) {
     if (same?.length) return fail('Khối này đã có một tài khoản cùng họ tên đang dùng', 409);
     const { error } = await db.from('ltt_accounts').update({ active: true }).eq('id', b.id).eq('role', 'student');
     return error ? fail('Chưa khôi phục được', 500) : json({ ok: true });
+  }
+  // Mở trạm hộ (thầy chốt 02/12/2026): em làm nhiều lượt chưa qua trạm, thầy xem rồi mở để em đi tiếp.
+  // Ghi vào dữ liệu người chơi (data.mo[mã bài|số trạm] = ngày); học sinh không tự ghi được (lib/validate.js).
+  if (b.action === 'motram') {
+    const k = String(b.k || '');
+    if (!/^[\w-]{1,80}\|\d{1,2}$/.test(k)) return fail('Trạm không hợp lệ');
+    const { data: row } = await db.from('ltt_players').select('data').eq('account_id', b.id).maybeSingle();
+    if (!row) return fail('Không tìm thấy học sinh', 404);
+    const data = { ...(row.data || {}), mo: { ...(row.data?.mo || {}), [k]: new Date().toISOString().slice(0, 10) } };
+    const { error } = await db.from('ltt_players').update({ data }).eq('account_id', b.id);
+    return error ? fail('Chưa lưu được', 500) : json({ ok: true });
   }
   return fail('Thao tác không hợp lệ');
 }

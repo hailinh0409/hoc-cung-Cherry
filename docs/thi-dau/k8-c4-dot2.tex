@@ -1,0 +1,248 @@
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c4
+%%% sort: 402
+\chude{Kho Thi đấu · Chương 4. Định lí Thalès · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ n = ngaunhien(5, 9)
+%@ k = ngaunhien(2, 7)
+%@ dieukien: k <= n - 2 && 2*k != n
+Đoạn thẳng $AB$ được chia thành ${{n}}$ đoạn nhỏ bằng nhau. Điểm $C$ là điểm chia thứ ${{k}}$ kể từ $A$. Tỉ số $\dfrac{AC}{CB}$ bằng
+\choice{\True ${{ps(k, n-k)}}$}
+{${{ps(k, n)}}$ \sai{Đó là tỉ số $\dfrac{AC}{AB}$.}}
+{${{ps(n-k, k)}}$ \sai{Đó là tỉ số $\dfrac{CB}{AC}$, viết ngược.}}
+{${{ps(n-k, n)}}$ \sai{Đó là tỉ số $\dfrac{CB}{AB}$.}}
+\loigiai{$AC$ gồm ${{k}}$ đoạn nhỏ, $CB$ gồm ${{n}}-{{k}}={{n-k}}$ đoạn nhỏ. Vậy $\dfrac{AC}{CB}={{ps(k, n-k)}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau về tỉ số của hai đoạn thẳng đúng hay sai?
+\choiceTF{Tỉ số của hai đoạn thẳng luôn nhỏ hơn $1$.}
+{\True Nếu $\dfrac{AB}{CD}=1$ thì $AB=CD$.}
+{Nếu $\dfrac{AB}{CD}=\dfrac{2}{3}$ thì $AB=2$ cm và $CD=3$ cm.}
+{\True Nếu $\dfrac{AB}{CD}=\dfrac{2}{3}$ thì $\dfrac{CD}{AB}=\dfrac{3}{2}$.}
+\loigiai{Tỉ số $\dfrac{AB}{CD}$ lớn hơn $1$ khi $AB>CD$. Tỉ số bằng $1$ khi hai đoạn bằng nhau. $\dfrac{AB}{CD}=\dfrac{2}{3}$ chỉ cho biết $AB$ bằng $\dfrac{2}{3}$ của $CD$, ví dụ $AB=4$ cm, $CD=6$ cm. Nghịch đảo tỉ số thì được $\dfrac{CD}{AB}=\dfrac{3}{2}$.}
+\end{extf}
+
+\begin{exfb}
+%@ k = chon(1000, 2000, 5000)
+%@ a = ngaunhien(2, 9)
+Trên một bản vẽ, tỉ số giữa độ dài đoạn thẳng trên bản vẽ và độ dài thật tương ứng là $\dfrac{1}{ {{k}} }$. Hai điểm $A$, $B$ trên bản vẽ cách nhau ${{a}}$ cm. Khoảng cách thật giữa hai điểm đó là bao nhiêu mét?
+\shortans{{{a*k/100}}}
+\saithuong{{{a*k}}}{Đó là số xăng-ti-mét. Đề hỏi số mét ($1$ m $=100$ cm).}
+\loigiai{Độ dài thật bằng ${{a}}\cdot{{k}}={{a*k}}$ (cm), tức ${{a*k/100}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ c = ngaunhien(20, 60)
+%@ dieukien: c > 4*a + 2
+Tam giác $ABC$ có chu vi ${{c}}$ cm. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$; biết $MN={{a}}$ cm. Tính $AB+AC$ (đơn vị cm).
+\shortans{{{c-2*a}}}
+\saithuong{{{c-a}}}{$MN$ chỉ bằng nửa $BC$, nên $BC={{2*a}}$ cm.}
+\loigiai{$MN$ là đường trung bình nên $BC=2MN={{2*a}}$ (cm). Vậy $AB+AC={{c}}-{{2*a}}={{c-2*a}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Trong hình vẽ, $M$ là trung điểm của $AB$, $MN\parallel BC$ và $AN=3$ cm. Độ dài $AC$ bằng
+\begin{tikzpicture}
+\coordinate (B) at (0,0); \coordinate (C) at (5.5,0); \coordinate (A) at (2,3);
+\coordinate (M) at (1,1.5); \coordinate (N) at (3.75,1.5);
+\draw (A)--(B)--(C)--cycle;
+\draw (M)--(N);
+\draw (1.4,2.32)--(1.6,2.18); \draw (0.4,0.82)--(0.6,0.68);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[left] at (M) {$M$}; \node[right] at (N) {$N$};
+\node[right] at (2.9,2.35) {$3$ cm};
+\end{tikzpicture}
+\choice{\True $6$ cm}
+{$3$ cm \sai{Đó là độ dài $AN$, mới là một nửa $AC$.}}
+{$1{,}5$ cm \sai{$N$ là trung điểm nên $AC=2AN$, không phải $AN:2$.}}
+{$9$ cm \sai{$AN=NC$ nên $NC=3$ cm, không phải $6$ cm.}}
+\loigiai{Đường thẳng qua trung điểm $M$ của $AB$ và song song với $BC$ thì đi qua trung điểm của $AC$. Vậy $N$ là trung điểm của $AC$, $AC=2\cdot 3=6$ (cm).}
+\end{ex}
+
+\begin{ex}
+%@ k = ngaunhien(2, 10)
+Tam giác $ABC$ có $BC={{8*k}}$ cm. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AC$; $P$, $Q$ lần lượt là trung điểm của $AM$, $AN$. Độ dài $PQ$ bằng
+\choice{\True ${{2*k}}$ cm}
+{${{4*k}}$ cm \sai{Đó là độ dài $MN$.}}
+{${{k}}$ cm \sai{Chỉ lấy nửa hai lần. $MN=\dfrac{1}{2}BC$, $PQ=\dfrac{1}{2}MN$.}}
+{Chưa tính được vì chưa biết $AB$, $AC$. \sai{$PQ$ là đường trung bình của tam giác $AMN$, chỉ cần biết $MN$.}}
+\loigiai{$MN$ là đường trung bình của tam giác $ABC$ nên $MN=\dfrac{1}{2}\cdot{{8*k}}={{4*k}}$ (cm). $PQ$ là đường trung bình của tam giác $AMN$ nên $PQ=\dfrac{1}{2}\cdot{{4*k}}={{2*k}}$ (cm).}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exmatch}
+Tam giác $ABC$ có $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$, $D$ thuộc cạnh $BC$. Nối mỗi suy luận với định lí hoặc tính chất được dùng.
+\pair{$MN\parallel BC\Rightarrow\dfrac{AM}{MB}=\dfrac{AN}{NC}$}{Định lí Thalès}
+\pair{$\dfrac{AM}{MB}=\dfrac{AN}{NC}\Rightarrow MN\parallel BC$}{Định lí Thalès đảo}
+\pair{$AM=MB$, $AN=NC\Rightarrow MN=\dfrac{1}{2}BC$}{Tính chất đường trung bình}
+\pair{$\widehat{BAD}=\widehat{DAC}\Rightarrow\dfrac{DB}{DC}=\dfrac{AB}{AC}$}{Tính chất đường phân giác}
+\loigiai{Định lí Thalès đi từ song song đến tỉ lệ; định lí đảo đi từ tỉ lệ đến song song. $M$, $N$ là trung điểm thì $MN$ là đường trung bình. $AD$ là phân giác góc $A$ thì $D$ chia $BC$ theo tỉ số $\dfrac{AB}{AC}$.}
+\end{exmatch}
+
+\begin{ex}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(2, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ g = ngaunhien(40, 80)
+%@ dieukien: p != q
+Tam giác $ABC$ có $\widehat{ABC}={{g}}^\circ$. Lấy $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$ sao cho $AM={{p*k}}$ cm, $MB={{q*k}}$ cm, $AN={{p*l}}$ cm, $NC={{q*l}}$ cm. Số đo góc $AMN$ bằng
+\choice{\True ${{g}}^\circ$}
+{${{180-g}}^\circ$ \sai{$\widehat{AMN}$ và $\widehat{ABC}$ là cặp góc đồng vị, bằng nhau.}}
+{số đo góc $ACB$ \sai{$\widehat{ACB}$ đồng vị với $\widehat{ANM}$, không phải với $\widehat{AMN}$.}}
+{Chưa tính được vì đề không cho $MN\parallel BC$. \sai{$\dfrac{AM}{MB}=\dfrac{AN}{NC}$ nên theo định lí Thalès đảo, $MN\parallel BC$.}}
+\loigiai{$\dfrac{AM}{MB}={{ps(p, q)}}=\dfrac{AN}{NC}$ nên $MN\parallel BC$ (định lí Thalès đảo). Do đó $\widehat{AMN}=\widehat{ABC}={{g}}^\circ$ (đồng vị).}
+\end{ex}
+
+\begin{ex}
+Tam giác $ABC$ vuông tại $A$; $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AC$, $BC$. Tứ giác $AMPN$ là
+\choice{\True hình chữ nhật}
+{hình vuông \sai{Chỉ là hình vuông khi $AB=AC$.}}
+{hình thoi \sai{$AM=\dfrac{1}{2}AB$, $AN=\dfrac{1}{2}AC$ chưa chắc bằng nhau.}}
+{hình thang cân nhưng không phải hình bình hành \sai{$PM\parallel AC$ và $PN\parallel AB$ nên các cạnh đối song song.}}
+\loigiai{$PM$, $PN$ là đường trung bình nên $PM\parallel AC$, $PN\parallel AB$. Tứ giác $AMPN$ có các cạnh đối song song nên là hình bình hành, lại có $\widehat{A}=90^\circ$ nên là hình chữ nhật.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 12)
+Tam giác $ABC$ vuông tại $A$ có $BC={{2*a}}$ cm. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AC$, $BC$. Tính $AP+MN$ (đơn vị cm).
+\shortans{{{2*a}}}
+\saithuong{{{3*a}}}{$AP$ là đường trung tuyến ứng với cạnh huyền nên chỉ bằng nửa $BC$.}
+\loigiai{Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền nên $AP={{a}}$ cm. $MN$ là đường trung bình nên $MN=\dfrac{1}{2}BC={{a}}$ cm. Vậy $AP+MN={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 6)
+%@ dieukien: a < b + c && b < a + c && c < a + b
+Tam giác $ABC$ có $AB={{3*a}}$ cm, $AC={{3*b}}$ cm, $BC={{3*c}}$ cm. Lấy $M$ trên cạnh $AB$, $N$ trên cạnh $AC$, $P$ trên cạnh $BC$ sao cho $AM={{a}}$ cm, $AN={{b}}$ cm, $BP={{2*c}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $MN\parallel BC$.}
+{\True $MP\parallel AC$.}
+{$NP\parallel AB$.}
+{\True $\dfrac{AM}{MB}=\dfrac{AN}{NC}$.}
+\loigiai{$\dfrac{AM}{MB}=\dfrac{ {{a}} }{ {{2*a}} }=\dfrac{1}{2}=\dfrac{AN}{NC}$ nên $MN\parallel BC$. $\dfrac{BM}{MA}=2=\dfrac{BP}{PC}$ nên $MP\parallel AC$. $\dfrac{CN}{NA}=2$ nhưng $\dfrac{CP}{PB}=\dfrac{1}{2}$ nên $NP$ không song song với $AB$ (nếu song song thì theo định lí Thalès hai tỉ số này phải bằng nhau).}
+\end{extf}
+
+\begin{ex}
+Tam giác $ABC$ có $MN\parallel BC$ ($M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$). Bạn Nam viết $\dfrac{AM}{MB}=\dfrac{AN}{AC}$. Nhận xét nào đúng?
+\choice{\True Sai, phải là $\dfrac{AM}{MB}=\dfrac{AN}{NC}$.}
+{Đúng, theo định lí Thalès. \sai{Hai vế phải lấy các đoạn tương ứng, $AM$ ứng với $AN$, $MB$ ứng với $NC$.}}
+{Sai, phải là $\dfrac{AM}{MB}=\dfrac{NC}{AN}$. \sai{Viết ngược tỉ số ở vế phải.}}
+{Sai, phải là $\dfrac{AM}{MB}=\dfrac{MN}{BC}$. \sai{$MN$, $BC$ không nằm trên hai cạnh $AB$, $AC$; định lí Thalès nói về các đoạn trên hai cạnh đó.}}
+\loigiai{Theo định lí Thalès, $MN\parallel BC$ thì $\dfrac{AM}{MB}=\dfrac{AN}{NC}$ (hoặc $\dfrac{AM}{AB}=\dfrac{AN}{AC}$). Nam đã ghép $MB$ (một phần của $AB$) với $AC$ (cả cạnh).}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+%@ m = ngaunhien(1, 5)
+Tam giác $ABC$ có $AB={{6*m}}$ cm và $G$ là trọng tâm. Đường thẳng qua $G$ song song với $BC$ cắt $AB$ tại $E$. Độ dài $AE$ bằng
+\choice{\True ${{4*m}}$ cm}
+{${{2*m}}$ cm \sai{Đó là độ dài $EB$.}}
+{${{3*m}}$ cm \sai{$G$ không phải trung điểm của đường trung tuyến; $AG=\dfrac{2}{3}AM$.}}
+{Chưa tính được vì chưa biết $BC$. \sai{Chỉ cần tỉ số $\dfrac{AG}{AM}$ của trọng tâm.}}
+\loigiai{Gọi $M$ là trung điểm của $BC$, $G$ thuộc $AM$ và $AG=\dfrac{2}{3}AM$. Trong tam giác $ABM$ có $GE\parallel BM$ nên $\dfrac{AE}{AB}=\dfrac{AG}{AM}=\dfrac{2}{3}$. Vậy $AE=\dfrac{2}{3}\cdot{{6*m}}={{4*m}}$ (cm).}
+\end{ex}
+
+\begin{exsd}
+Cho tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$). Qua $D$ kẻ đường thẳng song song với $AB$ cắt $AC$ tại $E$. Chứng minh $\dfrac{ED}{EC}=\dfrac{AB}{AC}$.
+\begin{tikzpicture}
+\coordinate (A) at (1,3); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+\coordinate (D) at (2.11,0); \coordinate (E) at (2.76,1.95);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(D); \draw (D)--(E);
+\node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$};
+\node[below] at (D) {$D$}; \node[above right] at (E) {$E$};
+\end{tikzpicture}
+\nut{1}{$\dfrac{ED}{EC}=\dfrac{AB}{AC}$}{bắc cầu và thay $EA$ bởi $ED$}
+\nut{2}[1]{$EA=ED$}{$\triangle AED$ cân tại $E$}
+\nut{3}[2]{$\widehat{EDA}=\widehat{EAD}$}{cùng bằng $\widehat{DAB}$}
+\nut{4}[3]{$\widehat{EDA}=\widehat{DAB}$}{so le trong, $DE\parallel AB$}
+\nut{5}[3]{$\widehat{EAD}=\widehat{DAB}$}{$AD$ là phân giác của góc $A$}
+\nut{6}[1]{$\dfrac{EA}{EC}=\dfrac{DB}{DC}$}{định lí Thalès, $DE\parallel AB$}
+\nut{7}[1]{$\dfrac{DB}{DC}=\dfrac{AB}{AC}$}{tính chất đường phân giác}
+\an{2,6}
+\anly{4,7}
+\nhieu{$\dfrac{EA}{EC}=\dfrac{DC}{DB}$}{Trong tam giác $CAB$ có $DE\parallel AB$, nên đoạn $EA$ ứng với $DB$, đoạn $EC$ ứng với $DC$.}
+\nhieu{$ED=EC$}{Không có lí do để $ED=EC$. Tam giác cân là $AED$, cân tại $E$.}
+\nhieuly{đồng vị, $DE\parallel AB$}{$\widehat{EDA}$ và $\widehat{DAB}$ nằm ở hai phía của cát tuyến $AD$, đó là cặp góc so le trong.}
+\nhieuly{định lí Thalès đảo}{Ở đây đã có $DE\parallel AB$ và cần suy ra tỉ số, đó là định lí Thalès.}
+\loigiai{$\triangle AED$ cân tại $E$ nên $EA=ED$. Theo định lí Thalès và tính chất đường phân giác, $\dfrac{EA}{EC}=\dfrac{DB}{DC}=\dfrac{AB}{AC}$. Thay $EA$ bởi $ED$ được $\dfrac{ED}{EC}=\dfrac{AB}{AC}$.}
+\end{exsd}
+
+\begin{extf}
+%@ p = ngaunhien(3, 9)
+%@ q = ngaunhien(3, 9)
+%@ dieukien: p != q
+Tứ giác $ABCD$ có $AC={{2*p}}$ cm, $BD={{2*q}}$ cm. Gọi $E$, $F$, $G$, $H$ lần lượt là trung điểm của $AB$, $BC$, $CD$, $DA$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $EF={{p}}$ cm.}
+{$FG={{p}}$ cm.}
+{\True Chu vi tứ giác $EFGH$ bằng ${{2*(p+q)}}$ cm.}
+{$EFGH$ là hình thoi.}
+\loigiai{$EF$, $HG$ là đường trung bình của các tam giác $ABC$, $ADC$ nên bằng $\dfrac{1}{2}AC={{p}}$ cm. $FG$, $EH$ là đường trung bình của các tam giác $BCD$, $BAD$ nên bằng $\dfrac{1}{2}BD={{q}}$ cm. Chu vi $EFGH$ bằng $2\cdot({{p}}+{{q}})={{2*(p+q)}}$ (cm). Hai cạnh kề $EF\ne FG$ nên $EFGH$ không là hình thoi.}
+\end{extf}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 5)
+%@ q = ngaunhien(1, 5)
+%@ k = ngaunhien(1, 4)
+%@ l = ngaunhien(1, 4)
+%@ dieukien: p != q && ucln(p, q) == 1
+Hình thang $ABCD$ ($AB\parallel CD$) có $E$ thuộc cạnh $AD$, $F$ thuộc cạnh $BC$ sao cho $EF\parallel AB$. Biết $AE={{p*k}}$ cm, $ED={{q*k}}$ cm và $BC={{(p+q)*l}}$ cm. Tính $BF$ (đơn vị cm).
+\shortans{{{p*l}}}
+\saithuong{{{q*l}}}{Đó là độ dài $FC$.}
+\loigiai{Gọi $I$ là giao điểm của $EF$ và $AC$. Trong tam giác $ADC$ có $EI\parallel DC$ nên $\dfrac{AI}{IC}=\dfrac{AE}{ED}={{ps(p, q)}}$. Trong tam giác $CAB$ có $IF\parallel AB$ nên $\dfrac{BF}{FC}=\dfrac{AI}{IC}={{ps(p, q)}}$. Vậy $BF=\dfrac{ {{p}} }{ {{p+q}} }\cdot{{(p+q)*l}}={{p*l}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(40, 110)
+%@ dieukien: a != 90
+Tam giác $ABC$ có $\widehat{BAC}={{a}}^\circ$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AC$, $BC$. Số đo góc $MPN$ bằng
+\choice{\True ${{a}}^\circ$}
+{${{180-a}}^\circ$ \sai{$\widehat{MPN}$ và $\widehat{MAN}$ là hai góc đối của hình bình hành $AMPN$, không phải hai góc kề.}}
+{$90^\circ$ \sai{Tam giác $ABC$ không vuông tại $A$ nên $AMPN$ không phải hình chữ nhật.}}
+{Chưa tính được vì chưa biết góc $B$, góc $C$. \sai{$AMPN$ là hình bình hành nên chỉ cần góc $A$.}}
+\loigiai{$PM\parallel AC$, $PN\parallel AB$ (đường trung bình) nên $AMPN$ là hình bình hành. Hai góc đối bằng nhau nên $\widehat{MPN}=\widehat{MAN}={{a}}^\circ$.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Tam giác $ABC$ có $BD$ là đường phân giác của góc $B$ ($D$ thuộc $AC$), $CE$ là đường phân giác của góc $C$ ($E$ thuộc $AB$). Khi nào thì $DE\parallel BC$?
+\goiy{Tính $\dfrac{AD}{DC}$ và $\dfrac{AE}{EB}$ theo các cạnh của tam giác.}
+\choice{\True Khi và chỉ khi $AB=AC$.}
+{Khi và chỉ khi $AB=BC$. \sai{Khi đó $\dfrac{AD}{DC}=1$ nhưng $\dfrac{AE}{EB}=\dfrac{AC}{BC}$ chưa chắc bằng $1$.}}
+{Khi và chỉ khi $AC=BC$. \sai{Khi đó $\dfrac{AE}{EB}=1$ nhưng $\dfrac{AD}{DC}=\dfrac{AB}{BC}$ chưa chắc bằng $1$.}}
+{Khi và chỉ khi $\widehat{A}=90^\circ$. \sai{Góc $A$ vuông không làm cho $\dfrac{AD}{DC}=\dfrac{AE}{EB}$.}}
+\loigiai{$\dfrac{AD}{DC}=\dfrac{AB}{BC}$ và $\dfrac{AE}{EB}=\dfrac{AC}{BC}$. Theo định lí Thalès và định lí đảo, $DE\parallel BC$ khi và chỉ khi $\dfrac{AE}{EB}=\dfrac{AD}{DC}$, tức là $AC=AB$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(5, 16)
+%@ c = ngaunhien(3, 14)
+%@ dieukien: c < b && (b + c) % 2 == 0
+Tam giác $ABC$ có $AB={{c}}$ cm, $AC={{b}}$ cm, $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$), $M$ là trung điểm của $BC$. Đường thẳng qua $M$ song song với $AD$ cắt cạnh $AC$ tại $E$. Tính $CE$ (đơn vị cm).
+\goiy{Tính $\dfrac{CD}{CB}$, rồi dùng định lí Thalès trong tam giác $CAD$.}
+\shortans{{{(b+c)/2}}}
+\saithuong{{{b/2}}}{$M$ là trung điểm của $BC$ nhưng $E$ không phải trung điểm của $AC$, vì $ME$ song song với $AD$ chứ không song song với $AB$.}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{ {{c}} }{ {{b}} }$ nên $CD=\dfrac{ {{b}} }{ {{b+c}} }CB$, còn $CM=\dfrac{1}{2}CB$. Trong tam giác $CAD$ có $ME\parallel AD$ nên $\dfrac{CE}{CA}=\dfrac{CM}{CD}=\dfrac{ {{b+c}} }{ {{2*b}} }$. Vậy $CE=\dfrac{ {{b+c}} }{ {{2*b}} }\cdot{{b}}={{(b+c)/2}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 10)
+%@ b = ngaunhien(6, 20)
+%@ dieukien: b > a && (b - a) % 2 == 0
+Hình thang $ABCD$ ($AB\parallel CD$) có $AB={{a}}$ cm, $CD={{b}}$ cm. Gọi $I$, $K$ lần lượt là trung điểm của hai đường chéo $AC$, $BD$. Tính $IK$ (đơn vị cm).
+\goiy{Gọi $E$ là trung điểm của $AD$, xét các đoạn $EI$ và $EK$.}
+\shortans{{{(b-a)/2}}}
+\saithuong{{{(a+b)/2}}}{Đó là độ dài đoạn nối trung điểm hai cạnh bên. $I$, $K$ nằm giữa đoạn đó.}
+\loigiai{Gọi $E$ là trung điểm của $AD$. $EK$ là đường trung bình của $\triangle ABD$ nên $EK\parallel AB$, $EK=\dfrac{ {{a}} }{2}$ cm. $EI$ là đường trung bình của $\triangle ADC$ nên $EI\parallel CD$, $EI=\dfrac{ {{b}} }{2}$ cm. Vì $AB\parallel CD$ nên $E$, $K$, $I$ thẳng hàng và $IK=EI-EK=\dfrac{ {{b-a}} }{2}={{(b-a)/2}}$ (cm).}
+\end{exfb}

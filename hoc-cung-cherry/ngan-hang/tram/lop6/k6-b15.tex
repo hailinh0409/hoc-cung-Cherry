@@ -1,31 +1,72 @@
 % =====================================================================
-% Toán 6 · Bài 15 (KNTT): Quy tắc dấu ngoặc. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tinh-buoc} (chạm phép làm trước, bấm Kiểm tra): trạm 1, 2 tính một biểu thức
-%       hai cách (trong ngoặc trước / bỏ ngoặc rồi tính) để thấy cùng kết quả; trạm 3 tính sau khi nhóm.
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b15) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 15 (KNTT): Quy tắc dấu ngoặc. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 3 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng chương 1, 2 và Bài 13, 14 (số đối, cộng, trừ số nguyên, giao hoán, kết hợp); chưa có phép nhân số nguyên.
+% Mở bài (nguyên mẫu B, "phép tính cồng kềnh, làm sao nhanh?"): (37+258)-(258-63). Khép vòng cuối trạm 3: bỏ ngoặc,
+%   nhóm 258-258=0, còn 37+63=100.
+% Trạm 1, 2 nguyên mẫu B: tính trong ngoặc trước (cách cũ, tinh-buoc) rồi bỏ ngoặc tính lại, thấy cùng kết quả → quy tắc.
+%   Trạm 2 thêm bước "giữ nguyên dấu thì sai" (10-6-2=2 khác 6) trước khi đổi dấu. Trạm 3 nguyên mẫu B: tính từ trái sang
+%   phải rồi đổi chỗ, nhóm số đối (tinh-buoc hai lần) → tính chất; luuy đặt ngoặc có dấu "-" đằng trước.
+% Trò Góc đố: trạm 1 tinh-buoc (khám phá) + lat-the (biểu thức ↔ bỏ ngoặc, bẫy dấu số âm đứng đầu ngoặc);
+%   trạm 2 tinh-buoc (khám phá) + noi-sai (sót đổi dấu số cuối, đổi dấu ngược); trạm 3 tinh-buoc (khám phá)
+%   + lat-the (cặp có tổng 0 hoặc tròn trăm) + ket-sat cuối bài (mỗi trạm một câu, câu sau dùng đáp số câu trước).
+% Kế thừa bản cũ: tinh-buoc 7+(5-9), 10-(6-2), câu lấy sao hợp kĩ năng. Bỏ câu "đặt -b, c vào ngoặc" ở trạm 1
+%   (chat trạm 1 chưa dạy đặt ngoặc); đặt ngoặc dạy ở luuy trạm 3.
+% Mỗi trạm 8 câu lấy sao (≥ 2 câu điền số có tham số), mọi câu có \goiy.
 % Mã bài: k6-b15 · phan: dai-so
 % =====================================================================
 \chude{Quy tắc dấu ngoặc}
 
+\begin{lythuyet}
+\quytac{Bỏ ngoặc có dấu $+$ đằng trước}{Khi bỏ dấu ngoặc có dấu "$+$" đằng trước, ta giữ nguyên dấu của các số hạng trong ngoặc. \[a+(b-c)=a+b-c\]}
+\quytac{Bỏ ngoặc có dấu $-$ đằng trước}{Khi bỏ dấu ngoặc có dấu "$-$" đằng trước, ta phải đổi dấu tất cả các số hạng trong ngoặc, dấu "$+$" thành dấu "$-$" và dấu "$-$" thành dấu "$+$". \[a-(b-c)=a-b+c\]}
+\luuy{Phải đổi dấu tất cả các số hạng trong ngoặc, kể cả số hạng cuối cùng. \[20-(5-8+3)=20-5+8-3\]}
+\tinhchat{Đổi chỗ, nhóm số hạng}{Trong một biểu thức chỉ có phép cộng, phép trừ các số nguyên, ta có thể đổi chỗ tùy ý các số hạng kèm theo dấu của chúng, và đặt dấu ngoặc để nhóm các số hạng một cách tùy ý.}
+\luuy{Nếu trước dấu ngoặc vừa đặt là dấu "$-$" thì phải đổi dấu tất cả các số hạng đưa vào ngoặc. \[a-b-c=a-(b+c)\]}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Bỏ ngoặc có dấu cộng đằng trước}
 \muctieu{Bỏ ngoặc có dấu $+$ đằng trước, giữ nguyên dấu các số hạng.}
+\cannho{k6-b14:2}{Cộng hai số nguyên khác dấu}
+\cannho{k6-b7:2}{Tính biểu thức có ngoặc}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Chào \ten! Quỹ lớp: thu $125$, chi $87$, thu $87$, chi $25$. Tăng bao nhiêu?}
+\cherry{Chào \ten! $(37+258)-(258-63)$ có nhẩm nhanh được không? Thử số nhỏ trước nhé!}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=7+(5-9)}}
 \lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $3$.}{Trong ngoặc trước nhé.}
 \nhac{ngoac}{Trong ngoặc trước!}
-\quytac{Ngoặc có dấu $+$ đằng trước}{Bỏ ngoặc, giữ nguyên dấu của các số hạng trong ngoặc. \[7+(5-9)=7+5-9\]}
-\tomtat{Khi bỏ dấu ngoặc có dấu $+$ đằng trước, ta giữ nguyên dấu của các số hạng trong ngoặc, tức là $a+(b-c)=a+b-c$.}
+\cherry{Giờ xóa ngoặc đi, tính lại xem.}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=7+5-9}}
-\lamhinh{Bỏ ngoặc rồi, tính tiếp!}{Chuẩn! Vẫn bằng $3$.}{Chỉ có cộng, trừ: làm từ trái sang phải.}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Vẫn bằng $3$.}{Chỉ có cộng, trừ thì làm từ trái sang phải.}
 \nhac{trai}{Từ trái sang phải nhé!}
-\begin{thu}{Bỏ ngoặc trong $12+(-3+8)$}
-\dung{$12-3+8$}{Dấu $+$ đằng trước: giữ nguyên dấu.}
-\sai{$12+3-8$}{Dấu $+$ đằng trước: có đổi dấu không?}
-\sai{$12-3-8$}{Số $8$ trong ngoặc mang dấu gì?}
+\cherry{Thử thêm một cặp nữa nhé.}
+\begin{thu}{Tính $4+(12-15)$ và $4+12-15$.}
+\dung{Cùng bằng $1$}{$4+(-3)=1$ và $16-15=1$. Bỏ ngoặc vẫn ra cùng kết quả.}
+\sai[k6-b14:2]{$7$ và $1$}{$12-15=-3$. Còn $4+(-3)$ là cộng hai số khác dấu, bằng mấy?}
+\sai{$1$ và $31$}{$4+12-15$ là trừ $15$, không cộng $15$.}
+\end{thu}
+\cherry{Trước ngoặc là dấu $+$ thì bỏ ngoặc, dấu bên trong giữ nguyên.}
+\quytac{Bỏ ngoặc có dấu $+$ đằng trước}{Khi bỏ dấu ngoặc có dấu "$+$" đằng trước, ta giữ nguyên dấu của các số hạng trong ngoặc. \[a+(b-c)=a+b-c\]}
+\cherry{Soi dấu từng số trong ngoặc nhé!}
+\begin{thu}{Bỏ ngoặc trong $10+(6-2)$.}
+\dung{$10+6-2$}{Dấu $+$ đằng trước nên giữ nguyên dấu của $6$ và $-2$.}
+\sai{$10-6+2$}{Trước ngoặc là dấu $+$. Giữ nguyên dấu các số hạng, không đổi dấu.}
+\sai{$10+6+2$}{Trong ngoặc, số $2$ mang dấu $-$. Bỏ ngoặc vẫn giữ dấu đó.}
+\end{thu}
+\cherry{Số trong ngoặc mang dấu $-$ thì sao? Nối từng cặp nhé!}
+% Trò Nối ý (thay câu thử "Bỏ ngoặc trong 12+(-3+8)"): mỗi cặp là biểu thức ↔ cách bỏ ngoặc; bẫy dấu của số âm đứng đầu ngoặc.
+\hinhrieng{\hinhmau{noi-y}{cap=9+(4-3)|9+4-3; cap=9+(-4+3)|9-4+3; cap=9+(-4-3)|9-4-3}}
+\lamhinh{Nối các thẻ bằng nhau!}{Chuẩn! Dấu $+$ đằng trước, dấu trong ngoặc giữ nguyên.}{Bỏ ngoặc, giữ nguyên dấu từng số trong ngoặc.}
+\nhac{9+(4-3)}{Trong ngoặc là $4$ và $-3$. Giữ nguyên dấu nhé!}
+\nhac{9+(-4+3)}{Trong ngoặc là $-4$ và $3$. Tìm thẻ có $-4$ và $+3$!}
+\nhac{9+(-4-3)}{Trong ngoặc là $-4$ và $-3$. Tìm thẻ có hai dấu trừ!}
+\cherry{Bỏ ngoặc giúp tính nhanh hơn. Xem tớ làm nhé!}
+\vidu{Tính nhanh $(-46)+(46+17)$.}{Bỏ ngoặc, giữ nguyên dấu. Hai số đối cộng lại bằng $0$. \\ $(-46)+(46+17)$ \\ $=-46+46+17$ \\ $=0+17$ \\ $=17$}
+\cherry{Đến lượt cậu! Lần này số cuối mang dấu $-$.}
+\begin{thu}{Tính nhanh $(-58)+(58-13)$.}
+\dung{$-13$}{$-58+58-13=0-13=-13$.}
+\sai{$13$}{Số $13$ trong ngoặc mang dấu gì? Bỏ ngoặc vẫn giữ dấu đó.}
+\sai[k6-b14:2]{$103$}{Số đầu là $-58$. Còn $-58+58$ là hai số đối, bằng mấy?}
 \end{thu}
 
 \begin{ex}
@@ -33,9 +74,10 @@
 %@ a = ngaunhien(10, 40)
 %@ b = ngaunhien(2, 9)
 %@ c = ngaunhien(2, 9)
-%@ dieukien: b != c && !(a == 12 && b == 3 && c == 8)
-Bỏ ngoặc trong ${{a}}+(-{{b}}+{{c}})$
-\choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}+{{b}}-{{c}}$ \sai{Dấu $+$ đằng trước ngoặc: dấu trong ngoặc đổi hay giữ?}}{${{a}}-{{b}}-{{c}}$ \sai{Số ${{c}}$ trong ngoặc mang dấu gì?}}{${{a}}+{{b}}+{{c}}$ \sai{Số ${{b}}$ trong ngoặc mang dấu gì?}}
+%@ dieukien: b != c
+Bỏ ngoặc trong ${{a}}+(-{{b}}+{{c}})$.
+\choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}+{{b}}-{{c}}$ \sai{Dấu $+$ đằng trước ngoặc thì dấu trong ngoặc đổi hay giữ?}}{${{a}}-{{b}}-{{c}}$ \sai{Số ${{c}}$ trong ngoặc mang dấu gì?}}{${{a}}+{{b}}+{{c}}$ \sai{Số ${{b}}$ trong ngoặc mang dấu gì?}}
+\goiy{Dấu $+$ đằng trước ngoặc, giữ nguyên dấu từng số hạng.}
 \loigiai{Dấu $+$ đằng trước ngoặc nên giữ nguyên dấu, được ${{a}}+(-{{b}}+{{c}})={{a}}-{{b}}+{{c}}$.}
 \end{ex}
 
@@ -45,51 +87,118 @@ Bỏ ngoặc trong ${{a}}+(-{{b}}+{{c}})$
 Tính hợp lí $(-{{a}})+({{a}}-{{b}})$.
 \shortans{{{-b}}}
 \saithuong{{{b}}}{Bỏ ngoặc xong, số ${{b}}$ mang dấu gì?}
-\saithuong{{{-2*a-b}}}{Bỏ ngoặc: số ${{a}}$ trong ngoặc mang dấu gì?}
+\saithuong{{{-2*a-b}}}{Bỏ ngoặc thì số ${{a}}$ trong ngoặc mang dấu gì?}
+\goiy{Bỏ ngoặc, rồi cộng hai số đối.}
 \loigiai{$(-{{a}})+({{a}}-{{b}})=-{{a}}+{{a}}-{{b}}=0-{{b}}={{-b}}$.}
 \end{exfb}
 
 \begin{extf}
 Mỗi đẳng thức sau đúng hay sai?
 \choiceTF{\True $a+(b-c)=a+b-c$}{$a+(-b+c)=a+b-c$}{\True $(x-y)+z=x-y+z$}{$5+(-2-3)=5+2+3$}
-\loigiai{Bỏ ngoặc có dấu $+$ đằng trước thì giữ nguyên dấu, tức là $a+(-b+c)=a-b+c$; $5+(-2-3)=5-2-3$.}
+\goiy{Ngoặc có dấu $+$ đằng trước thì giữ nguyên dấu các số hạng trong ngoặc.}
+\loigiai{Bỏ ngoặc có dấu $+$ đằng trước thì giữ nguyên dấu, nên $a+(-b+c)=a-b+c$ và $5+(-2-3)=5-2-3$.}
+\end{extf}
+
+\begin{extf}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(11, 20)
+Cho $A={{a}}+({{b}}-{{c}})$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A={{a}}+{{b}}-{{c}}$}{$A={{a}}-{{b}}+{{c}}$}{\True $A={{a+b-c}}$}{$A={{a+b+c}}$}
+\goiy{Bỏ ngoặc, giữ nguyên dấu, rồi tính từ trái sang phải.}
+\loigiai{$A={{a}}+{{b}}-{{c}}={{a+b}}-{{c}}={{a+b-c}}$.}
 \end{extf}
 
 \begin{exfb}
-%@ a = ngaunhien(101, 999)
-%@ b = ngaunhien(10, 99)
-%@ c = ngaunhien(10, 99)
-Tính hợp lí $({{a}}+{{b}})+(-{{a}}+{{c}})$.
-\shortans{{{b+c}}}
-\saithuong{{{b-c}}}{Số ${{c}}$ trong ngoặc mang dấu gì?}
-\saithuong{{{2*a+b+c}}}{Số ${{a}}$ trong ngoặc thứ hai mang dấu gì?}
-\loigiai{$={{a}}+{{b}}-{{a}}+{{c}}=({{a}}-{{a}})+{{b}}+{{c}}={{b+c}}$.}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 15)
+%@ c = ngaunhien(2, 8)
+Lúc $6$ giờ sáng, nhiệt độ ở một thị trấn là $-{{a}}^\circ$C. Đến trưa nhiệt độ tăng ${{b}}^\circ$C, đến tối lại giảm ${{c}}^\circ$C. Nhiệt độ lúc tối (độ C) là $-{{a}}+({{b}}-{{c}})$. Tính nhiệt độ đó.
+\shortans{{{-a+b-c}}}
+\saithuong{{{-a+b+c}}}{Đến tối nhiệt độ giảm. Số ${{c}}$ trong ngoặc mang dấu gì?}
+\saithuong{{{a+b-c}}}{Lúc sáng là $-{{a}}$ độ, số âm đấy.}
+\goiy{Bỏ ngoặc, giữ nguyên dấu, rồi tính từ trái sang phải.}
+\loigiai{$-{{a}}+({{b}}-{{c}})=-{{a}}+{{b}}-{{c}}={{-a+b}}-{{c}}={{-a+b-c}}$ (độ C).}
 \end{exfb}
 
 \begin{ex}
-Đặt các số hạng $-b$ và $c$ vào ngoặc có dấu $+$ đằng trước, $a-b+c=a+(\ldots)$
-\choice{\True $a+(-b+c)$}{$a+(b-c)$ \sai{Trong đề, số hạng nào mang dấu $-$?}}{$a+(b+c)$ \sai{Số hạng $b$ mang dấu gì?}}{$a+(-b-c)$ \sai{Số hạng $c$ mang dấu gì?}}
-\loigiai{Dấu $+$ đằng trước ngoặc nên các số hạng giữ nguyên dấu, được $a-b+c=a+(-b+c)$.}
+%@ a = ngaunhien(10, 50)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Biểu thức nào bằng ${{a}}+{{b}}-{{c}}$?
+\choice{\True ${{a}}+({{b}}-{{c}})$}{${{a}}+({{b}}+{{c}})$ \sai{Bỏ ngoặc thì số ${{c}}$ mang dấu gì?}}{${{a}}+(-{{b}}-{{c}})$ \sai{Bỏ ngoặc thì số ${{b}}$ mang dấu gì?}}{${{a}}+({{c}}-{{b}})$ \sai{Bỏ ngoặc thì số nào mang dấu $-$?}}
+\goiy{Bỏ ngoặc từng biểu thức rồi so với ${{a}}+{{b}}-{{c}}$.}
+\loigiai{${{a}}+({{b}}-{{c}})={{a}}+{{b}}-{{c}}$ vì dấu $+$ đằng trước ngoặc nên giữ nguyên dấu.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(1, 5)
+%@ c = ngaunhien(11, 89)
+%@ a = 100*k + c
+%@ b = ngaunhien(11, 89)
+Tính hợp lí $({{a}}-{{b}})+({{b}}-{{c}})$.
+\shortans{{{a-c}}}
+\saithuong{{{a-2*b-c}}}{Số ${{b}}$ trong ngoặc thứ hai mang dấu gì?}
+\saithuong{{{a+c}}}{Số ${{c}}$ trong ngoặc thứ hai mang dấu gì?}
+\goiy{Bỏ cả hai ngoặc, giữ nguyên dấu, rồi tìm hai số đối.}
+\loigiai{$({{a}}-{{b}})+({{b}}-{{c}})={{a}}-{{b}}+{{b}}-{{c}}={{a}}+0-{{c}}={{a-c}}$.}
+\end{exfb}
+
+\begin{ex}
+Bạn Lan viết $20+(-8+5)=20+8-5$. Lan sai ở đâu?
+\choice{\True Đổi dấu cả $8$ và $5$}{Chỉ sai dấu của $8$ \sai{Trong ngoặc, $5$ mang dấu $+$. Bên phải, $5$ mang dấu gì?}}{Chỉ sai dấu của $5$ \sai{Trong ngoặc, $8$ mang dấu $-$. Bên phải, $8$ mang dấu gì?}}{Lan làm đúng \sai{Trước ngoặc là dấu gì? Khi đó dấu trong ngoặc đổi hay giữ?}}
+\goiy{Trước ngoặc là dấu $+$. So dấu từng số trước và sau khi bỏ ngoặc.}
+\loigiai{Dấu $+$ đằng trước ngoặc nên giữ nguyên dấu, đúng là $20+(-8+5)=20-8+5$. Lan đã đổi dấu cả $8$ và $5$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Bỏ ngoặc có dấu trừ đằng trước}
 \muctieu{Bỏ ngoặc có dấu $-$ đằng trước, đổi dấu mọi số hạng trong ngoặc.}
+\cannho{k6-b14:3}{Trừ số nguyên}
+\cannho{k6-b13:2}{Số đối}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\cherry{Trước ngoặc là dấu $-$ thì sao? Tính thử nhé!}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=10-(6-2)}}
 \lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $6$.}{Trong ngoặc trước nhé.}
 \nhac{ngoac}{Trong ngoặc trước!}
-\quytac{Ngoặc có dấu $-$ đằng trước}{Bỏ ngoặc, đổi dấu tất cả các số hạng trong ngoặc: dấu $+$ thành $-$, dấu $-$ thành $+$. \[10-(6-2)=10-6+2\]}
-\tomtat{Khi bỏ dấu ngoặc có dấu $-$ đằng trước, ta đổi dấu tất cả các số hạng trong ngoặc: dấu $+$ thành $-$, dấu $-$ thành $+$. Chẳng hạn $a-(b-c)=a-b+c$, $-(a+b)=-a-b$.}
+\cherry{Bỏ ngoặc mà giữ nguyên dấu thì sao?}
+\begin{thu}{$10-6-2$ bằng bao nhiêu?}
+\dung{$2$}{Đúng! Nhưng $2$ khác $6$. Giữ nguyên dấu là sai rồi.}
+\sai{$6$}{Tính từ trái sang phải, $10-6=4$ rồi $4-2$.}
+\sai{$14$}{Có dấu $-$ trước $2$ nên bớt $2$, không thêm $2$.}
+\end{thu}
+\cherry{Bớt đi $(6-2)$ là bớt $6$, rồi trả lại $2$.}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=10-6+2}}
-\lamhinh{Bỏ ngoặc rồi, tính tiếp!}{Chuẩn! Vẫn bằng $6$.}{Chỉ có cộng, trừ: làm từ trái sang phải.}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Lại bằng $6$.}{Chỉ có cộng, trừ thì làm từ trái sang phải.}
 \nhac{trai}{Từ trái sang phải nhé!}
-\luuy{Đổi dấu tất cả các số hạng, kể cả số hạng cuối trong ngoặc.}
-\begin{thu}{Bỏ ngoặc trong $15-(7-x)$}
-\dung{$15-7+x$}{Đổi dấu cả $7$ và $-x$.}
-\sai{$15-7-x$}{Số hạng $-x$ đã đổi dấu chưa?}
-\sai{$15+7-x$}{Số $7$ trong ngoặc đổi thành dấu gì?}
+\cherry{Trước ngoặc là dấu $-$ thì bỏ ngoặc phải đổi dấu.}
+\quytac{Bỏ ngoặc có dấu $-$ đằng trước}{Khi bỏ dấu ngoặc có dấu "$-$" đằng trước, ta phải đổi dấu tất cả các số hạng trong ngoặc, dấu "$+$" thành dấu "$-$" và dấu "$-$" thành dấu "$+$". \[a-(b-c)=a-b+c\]}
+\tomtat{Chẳng hạn $-(a+b-c)=-a-b+c$.}
+\cherry{Đổi dấu từng số nhé!}
+\begin{thu}{Bỏ ngoặc trong $15-(7+3)$.}
+\dung{$15-7-3$}{Đổi dấu cả $7$ và $3$.}
+\sai{$15-7+3$}{Số $3$ chưa đổi dấu. Phải đổi dấu tất cả các số hạng trong ngoặc.}
+\sai{$15+7+3$}{Trước ngoặc là dấu $-$, không phải dấu $+$. Phải đổi dấu các số hạng.}
+\end{thu}
+\cherry{Ngoặc có nhiều số thì hay sót số cuối lắm!}
+\luuy{Phải đổi dấu tất cả các số hạng trong ngoặc, kể cả số hạng cuối cùng. \[20-(5-8+3)=20-5+8-3\]}
+\cherry{Bạn nào nói đúng? Soi từng dấu nhé!}
+% Trò Ai nói sai? (thay câu thử "Bỏ ngoặc trong 12-(4-9+2)"): lỗi sót đổi dấu số cuối (Bình), đổi dấu ngược (Chi).
+\hinhrieng{\hinhmau{noi-sai}{de=12-(4-9+2); ban=An: Bằng $12-4+9-2$; ban=!Bình: Bằng $12-4+9+2$; ban=!Chi: Bằng $12+4-9+2$; ban=Dũng: Kết quả là $15$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $12-4+9-2=15$.}{Đổi dấu cả ba số $4$, $-9$, $2$ trong ngoặc.}
+\nhac{An}{$4$ thành $-4$, $-9$ thành $9$, $2$ thành $-2$.}
+\nhac{Bình}{Số $2$ cuối ngoặc đã đổi dấu chưa?}
+\nhac{Chi}{Dấu $-$ trước ngoặc thì $4$ phải thành $-4$.}
+\nhac{Dũng}{Tính $12-4+9-2$ từ trái sang phải.}
+\cherry{Tính nhanh nhờ bỏ ngoặc. Xem tớ làm nhé!}
+\vidu{Tính nhanh $25-(25-14)$.}{Dấu $-$ đằng trước ngoặc nên đổi dấu cả $25$ và $-14$. \\ $25-(25-14)$ \\ $=25-25+14$ \\ $=0+14$ \\ $=14$}
+\cherry{Đến lượt cậu! Ngoặc đứng đầu cũng vậy.}
+\begin{thu}{Tính nhanh $-(30-12)+30$.}
+\dung{$12$}{$-30+12+30=12$, vì $-30$ và $30$ là hai số đối.}
+\sai{$-12$}{Số $-12$ trong ngoặc phải đổi thành $+12$.}
+\sai{$48$}{Dấu $-$ trước ngoặc nên $30$ trong ngoặc đổi thành $-30$.}
 \end{thu}
 
 \begin{ex}
@@ -98,15 +207,17 @@ Tính hợp lí $({{a}}+{{b}})+(-{{a}}+{{c}})$.
 %@ b = ngaunhien(2, 15)
 %@ c = ngaunhien(2, 15)
 %@ dieukien: b != c
-Bỏ ngoặc trong ${{a}}-({{b}}-{{c}})$
-\choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}-{{b}}-{{c}}$ \sai{Dấu $-$ đằng trước: đổi dấu bao nhiêu số hạng?}}{${{a}}+{{b}}-{{c}}$ \sai{Mỗi số hạng trong ngoặc đổi thành dấu nào?}}{${{a}}+{{b}}+{{c}}$ \sai{Số ${{b}}$ trong ngoặc đổi thành dấu gì?}}
+Bỏ ngoặc trong ${{a}}-({{b}}-{{c}})$.
+\choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}-{{b}}-{{c}}$ \sai{Dấu $-$ đằng trước thì đổi dấu bao nhiêu số hạng?}}{${{a}}+{{b}}-{{c}}$ \sai{Mỗi số hạng trong ngoặc đổi thành dấu nào?}}{${{a}}+{{b}}+{{c}}$ \sai{Số ${{b}}$ trong ngoặc đổi thành dấu gì?}}
+\goiy{Dấu $-$ đằng trước ngoặc, đổi dấu tất cả các số hạng trong ngoặc.}
 \loigiai{Dấu $-$ đằng trước ngoặc nên đổi dấu mọi số hạng, được ${{a}}-({{b}}-{{c}})={{a}}-{{b}}+{{c}}$.}
 \end{ex}
 
 \begin{ex}
 Bỏ dấu ngoặc trong biểu thức $-(a-b+c)$ ta được
-\choice{\True $-a+b-c$}{$-a-b+c$ \sai{Đã đổi dấu mọi số hạng trong ngoặc chưa?}}{$a-b+c$ \sai{Dấu $-$ đằng trước: có đổi dấu không?}}{$-a-b-c$ \sai{Số hạng $-b$ đổi thành dấu gì?}}
-\loigiai{Đổi dấu mọi số hạng, $a\to -a$, $-b\to b$, $c\to -c$.}
+\choice{\True $-a+b-c$}{$-a-b+c$ \sai{Đã đổi dấu mọi số hạng trong ngoặc chưa?}}{$a-b+c$ \sai{Dấu $-$ đằng trước thì có đổi dấu không?}}{$-a-b-c$ \sai{Số hạng $-b$ đổi thành dấu gì?}}
+\goiy{Đổi dấu lần lượt $a$, $-b$, $c$.}
+\loigiai{Đổi dấu mọi số hạng, $a$ thành $-a$, $-b$ thành $b$, $c$ thành $-c$. Vậy $-(a-b+c)=-a+b-c$.}
 \end{ex}
 
 \begin{exfb}
@@ -115,59 +226,123 @@ Bỏ dấu ngoặc trong biểu thức $-(a-b+c)$ ta được
 %@ c = ngaunhien(10, 99)
 Tính hợp lí $({{a}}-{{b}})-({{a}}+{{c}})$.
 \shortans{{{-b-c}}}
-\saithuong{{{c-b}}}{Bỏ ngoặc thứ hai: số ${{c}}$ đổi thành dấu gì?}
+\saithuong{{{c-b}}}{Bỏ ngoặc thứ hai thì số ${{c}}$ đổi thành dấu gì?}
 \saithuong{{{2*a-b+c}}}{Số ${{a}}$ trong ngoặc thứ hai đổi thành dấu gì?}
-\loigiai{$={{a}}-{{b}}-{{a}}-{{c}}=({{a}}-{{a}})-{{b}}-{{c}}={{-b-c}}$.}
+\goiy{Bỏ hai ngoặc (ngoặc sau đổi dấu), rồi tìm hai số đối.}
+\loigiai{$({{a}}-{{b}})-({{a}}+{{c}})={{a}}-{{b}}-{{a}}-{{c}}=({{a}}-{{a}})-{{b}}-{{c}}={{-b-c}}$.}
 \end{exfb}
 
 \begin{exfb}
-%@ a = ngaunhien(200, 900)
-%@ b = ngaunhien(20, 99)
-%@ c = ngaunhien(20, 99)
-%@ dieukien: b != c
-Tính hợp lí $-({{a}}-{{b}})+({{a}}-{{c}})$.
-\shortans{{{b-c}}}
-\saithuong{{{-b-c}}}{Bỏ ngoặc đầu thì $-{{b}}$ đổi thành dấu gì?}
-\saithuong{{{-2*a+b-c}}}{Số ${{a}}$ trong ngoặc sau giữ dấu hay đổi dấu?}
-\loigiai{$=-{{a}}+{{b}}+{{a}}-{{c}}=(-{{a}}+{{a}})+{{b}}-{{c}}={{b-c}}$.}
+%@ a = ngaunhien(50, 100)
+%@ b = ngaunhien(20, 45)
+%@ c = ngaunhien(3, 9)
+Mai có ${{a}}$ nghìn đồng. Mai mua một cuốn truyện giá ${{b}}$ nghìn đồng nhưng được giảm giá ${{c}}$ nghìn đồng. Số tiền Mai còn lại (nghìn đồng) là ${{a}}-({{b}}-{{c}})$. Tính số tiền đó.
+\shortans{{{a-b+c}}}
+\saithuong{{{a-b-c}}}{Được giảm giá thì Mai còn nhiều hơn hay ít hơn? Số ${{c}}$ đã đổi dấu chưa?}
+\saithuong{{{a+b-c}}}{Dấu $-$ trước ngoặc thì số ${{b}}$ đổi thành dấu gì?}
+\goiy{Bỏ ngoặc có dấu $-$ đằng trước, rồi tính từ trái sang phải.}
+\loigiai{${{a}}-({{b}}-{{c}})={{a}}-{{b}}+{{c}}={{a-b}}+{{c}}={{a-b+c}}$ (nghìn đồng).}
 \end{exfb}
 
 \begin{extf}
 Mỗi đẳng thức sau đúng hay sai?
 \choiceTF{\True $-(x+y)=-x-y$}{$-(x-y)=-x-y$}{\True $30-(15-8)=30-15+8$}{$a-(b-c)=a-b-c$}
-\loigiai{Dấu $-$ đằng trước ngoặc thì đổi dấu mọi số hạng, tức là $-(x-y)=-x+y$; $a-(b-c)=a-b+c$.}
+\goiy{Dấu $-$ đằng trước ngoặc thì đổi dấu tất cả các số hạng trong ngoặc.}
+\loigiai{Dấu $-$ đằng trước ngoặc thì đổi dấu mọi số hạng, nên $-(x-y)=-x+y$ và $a-(b-c)=a-b+c$.}
 \end{extf}
+
+\begin{ex}
+Bạn Hùng viết $30-(12-5+3)=30-12+5+3$. Hùng sai ở đâu?
+\choice{\True Quên đổi dấu số $3$}{Đổi sai dấu số $5$ \sai{Trong ngoặc, $5$ mang dấu $-$. Bỏ ngoặc có dấu $-$ thì nó thành dấu gì?}}{Đổi sai dấu số $12$ \sai{Trong ngoặc, $12$ mang dấu $+$. Bỏ ngoặc có dấu $-$ thì nó thành dấu gì?}}{Hùng làm đúng \sai{Soát dấu từng số trong ngoặc, trước và sau khi bỏ ngoặc.}}
+\goiy{Dấu $-$ đằng trước ngoặc thì mọi số hạng đều đổi dấu. Soát từng số.}
+\loigiai{Đúng là $30-(12-5+3)=30-12+5-3$. Hùng quên đổi dấu số hạng cuối $3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 99)
+%@ b = ngaunhien(101, 999)
+Tính hợp lí $-(-{{a}}+{{b}})+{{b}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Số $-{{a}}$ trong ngoặc đổi thành dấu gì?}
+\saithuong{{{a+2*b}}}{Số ${{b}}$ trong ngoặc đã đổi dấu chưa?}
+\goiy{Bỏ ngoặc có dấu $-$ đằng trước, rồi tìm hai số đối.}
+\loigiai{$-(-{{a}}+{{b}})+{{b}}={{a}}-{{b}}+{{b}}={{a}}+0={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(20, 60)
+%@ b = ngaunhien(2, 15)
+%@ c = ngaunhien(2, 15)
+%@ dieukien: b != c
+Biểu thức nào bằng ${{a}}-{{b}}-{{c}}$?
+\choice{\True ${{a}}-({{b}}+{{c}})$}{${{a}}-({{b}}-{{c}})$ \sai{Bỏ ngoặc thì $-{{c}}$ đổi thành dấu gì?}}{${{a}}-(-{{b}}+{{c}})$ \sai{Bỏ ngoặc thì $-{{b}}$ đổi thành dấu gì?}}{${{a}}+({{b}}+{{c}})$ \sai{Dấu $+$ đằng trước thì dấu trong ngoặc đổi hay giữ?}}
+\goiy{Bỏ ngoặc từng biểu thức rồi so với ${{a}}-{{b}}-{{c}}$.}
+\loigiai{${{a}}-({{b}}+{{c}})={{a}}-{{b}}-{{c}}$ vì dấu $-$ đằng trước ngoặc nên đổi dấu cả ${{b}}$ và ${{c}}$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tính hợp lí nhờ đổi chỗ, nhóm số hạng}
-\muctieu{Nhóm các số đối nhau, các số tròn chục để tính nhanh.}
+\muctieu{Đổi chỗ, nhóm các số đối nhau, các số tròn chục để tính nhanh.}
+\cannho{k6-b4:1}{Cộng nhẩm nhờ giao hoán, kết hợp}
+\cannho{k6-b13:2}{Số đối}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
-\cherry{Tìm cặp số đối nhau trước!}
-\quytac{Tính hợp lí}{Phép cộng số nguyên có tính chất giao hoán, kết hợp: đổi chỗ các số hạng (kèm theo dấu của chúng), nhóm các số đối nhau hoặc các số có tổng tròn chục. \[(-17)+25+17+(-5)\] \[=[(-17)+17]+[25+(-5)]\]}
-\tomtat{Trong một tổng, ta có thể đổi chỗ tùy ý các số hạng kèm theo dấu của chúng và nhóm chúng bằng dấu ngoặc (giao hoán, kết hợp). Nên nhóm các số đối nhau (tổng bằng $0$) hoặc các số có tổng tròn chục, tròn trăm.}
+\cherry{Tính từ trái sang phải nhé, \ten!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(-17)+25+17+(-5)}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $20$. Hơi vất vả nhỉ?}{Chỉ có cộng, trừ thì làm từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\cherry{Tớ đổi chỗ, nhóm $-17$ với $17$. Tính lại xem!}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=[(-17)+17]+[25+(-5)]}}
-\lamhinh{Nhóm xong rồi, tính!}{Chuẩn! Bằng $20$.}{Trong ngoặc trước nhé.}
-\nhac{ngoac}{Tính trong ngoặc trước!}
-\begin{thu}{Tính nhanh $(-36)+59+36$ thì nên nhóm}
-\dung{$[(-36)+36]+59$}{Hai số đối nhau: tổng bằng $0$.}
-\sai{$[(-36)+59]+36$}{Cặp nào có tổng bằng $0$?}
-\sai{$(-36)+[59+36]$}{Cặp nào có tổng bằng $0$?}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Vẫn bằng $20$, mà nhẩm nhanh hơn hẳn!}{Trong ngoặc trước nhé.}
+\nhac{ngoac}{Trong ngoặc trước!}
+\cherry{Đổi chỗ, nhóm lại được, nhưng mỗi số phải mang theo dấu.}
+\tinhchat{Đổi chỗ, nhóm số hạng}{Trong một biểu thức chỉ có phép cộng, phép trừ các số nguyên, ta có thể đổi chỗ tùy ý các số hạng kèm theo dấu của chúng, và đặt dấu ngoặc để nhóm các số hạng một cách tùy ý.}
+\cherry{Mỗi số mang dấu đứng ngay trước nó.}
+\begin{thu}{Đổi chỗ $-7$ và $8$ trong $12-7+8$, ta được}
+\dung{$12+8-7$}{$-7$ mang theo dấu $-$, $8$ mang theo dấu $+$.}
+\sai{$12-8+7$}{Số $8$ mang dấu $+$, số $7$ mang dấu $-$. Đổi chỗ phải mang theo dấu.}
+\sai{$12+7-8$}{Đổi chỗ chứ không đổi dấu. Số $7$ vẫn mang dấu $-$.}
 \end{thu}
-\cherry{Nhớ quỹ lớp không? Nhẩm nhanh nhé!}
-\begin{thu}{Sổ quỹ: thu $125$, chi $87$, thu $87$, chi $25$ nghìn. Quỹ tăng?}
-\dung{$100$ nghìn}{$[125+(-25)]+[(-87)+87]=100+0=100$.}
-\sai{$324$ nghìn}{Chi thì trừ!}
-\sai{$150$ nghìn}{Chi $25$ nghìn thì cộng hay trừ?}
+\cherry{Nhóm cặp nào thì nhẩm nhanh? Nối từng cặp nhé!}
+% Trò Nối ý (thay câu thử "Tính nhanh (-36)+59+36 thì nên nhóm"): ba cặp có tổng 0 hoặc tròn trăm; không cặp lệch nào tròn trăm.
+\hinhrieng{\hinhmau{noi-y}{cap=-37|37; cap=64|36; cap=-58|-42}}
+\lamhinh{Nối hai số có tổng bằng $0$ hoặc tròn trăm!}{Chuẩn! Những cặp này nhẩm rất nhanh.}{Tìm hai số đối nhau, hoặc hai số có tổng tròn trăm.}
+\nhac{-37}{$-37$ cộng với số nào thì bằng $0$?}
+\nhac{64}{$64$ cộng với số nào thì được $100$?}
+\nhac{-58}{$-58$ cộng với số âm nào thì được $-100$?}
+\cherry{Có bốn số? Xem tớ nhóm nhé!}
+\vidu{Tính nhanh $(-45)+138+45+(-38)$.}{Đổi chỗ cho hai số đối đứng cạnh nhau, rồi nhóm. \\ $(-45)+138+45+(-38)$ \\ $=[(-45)+45]+[138+(-38)]$ \\ $=0+100$ \\ $=100$}
+\cherry{Đặt ngoặc mà trước ngoặc là dấu $-$ thì sao?}
+\luuy{Nếu trước dấu ngoặc vừa đặt là dấu "$-$" thì phải đổi dấu tất cả các số hạng đưa vào ngoặc. \[a-b-c=a-(b+c)\]}
+\cherry{Gộp $13$ và $37$ vào một ngoặc nhé!}
+\begin{thu}{$50-13-37=50-(\ldots)$. Trong ngoặc là}
+\dung{$13+37$}{Bỏ ngoặc lại được $-13-37$. Vậy $50-(13+37)=50-50=0$.}
+\sai{$13-37$}{Bỏ ngoặc $50-(13-37)$ thì $-37$ thành $+37$. Có đúng đề không?}
+\sai{$-13-37$}{Bỏ ngoặc $50-(-13-37)$ thì được $50+13+37$. Có đúng đề không?}
 \end{thu}
+\cherry{Quay lại phép tính đầu bài nhé!}
+\begin{thu}{Tính nhanh $(37+258)-(258-63)$.}
+\dung{$100$}{Bỏ ngoặc được $37+258-258+63$. Nhóm $258-258=0$, còn $37+63=100$.}
+\sai{$-26$}{Dấu $-$ trước ngoặc nên $-63$ đổi thành $+63$.}
+\sai{$616$}{Dấu $-$ trước ngoặc nên $258$ trong ngoặc đổi thành $-258$.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Két sắt (thử thách cuối bài), mỗi trạm một câu: trạm 1 (bỏ ngoặc dấu +), trạm 2 (bỏ ngoặc dấu −), trạm 3 (nhóm số đối).
+% Chuỗi đáp số 20 → 16 → 40.
+\hinhrieng{\hinhmau{ket-sat}{cau=Tính $a=9+(-4+15)$|20|-2, 28; cau=Tính $b=30-(a-6)$|16|4, 56; cau=Tính nhanh $c=(-b)+57+b+(-17)$|40|72, 74}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Dấu $+$ trước ngoặc, giữ nguyên dấu $-4$ và $15$.}
+\nhac{2}{Dấu $-$ trước ngoặc, $a$ thành $-a$, $-6$ thành $+6$.}
+\nhac{3}{Nhóm $-b$ với $b$, rồi tính $57+(-17)$.}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(21, 99)
 %@ b = ngaunhien(21, 99)
-%@ dieukien: a != b && !(a == 36 && b == 59)
+%@ dieukien: a != b && a % 10 != 0 && b % 10 != 0
 Tính nhanh $(-{{a}})+{{b}}+{{a}}$ thì nên nhóm
 \choice{\True $[(-{{a}})+{{a}}]+{{b}}$}{$[(-{{a}})+{{b}}]+{{a}}$ \sai{Cặp nào có tổng bằng $0$?}}{$(-{{a}})+[{{b}}+{{a}}]$ \sai{Cặp nào có tổng bằng $0$?}}
+\goiy{Tìm hai số đối nhau để nhóm.}
 \loigiai{$-{{a}}$ và ${{a}}$ đối nhau nên $[(-{{a}})+{{a}}]+{{b}}=0+{{b}}={{b}}$.}
 \end{ex}
 
@@ -177,8 +352,9 @@ Tính nhanh $(-{{a}})+{{b}}+{{a}}$ thì nên nhóm
 %@ c = ngaunhien(61, 99)
 Tính hợp lí $(-{{a}})+{{b}}+{{a}}+(-{{c}})$.
 \shortans{{{b-c}}}
-\saithuong{{{c-b}}}{Với ${{b}}+(-{{c}})$, số nào có phần số tự nhiên lớn hơn?}
+\saithuong{{{c-b}}}{Trong ${{b}}+(-{{c}})$, số nào có phần số tự nhiên lớn hơn? Kết quả mang dấu của số đó.}
 \saithuong{{{b+c}}}{Số ${{c}}$ mang dấu gì?}
+\goiy{Nhóm hai số đối với nhau, rồi tính phần còn lại.}
 \loigiai{$[(-{{a}})+{{a}}]+[{{b}}+(-{{c}})]=0+({{b-c}})={{b-c}}$.}
 \end{exfb}
 
@@ -190,6 +366,8 @@ Tính hợp lí $(-{{a}})+{{b}}+{{a}}+(-{{c}})$.
 Tính hợp lí $({{a}}+{{b}})-({{a}}-{{c}})+(-{{b}})$.
 \shortans{{{c}}}
 \saithuong{{{-c}}}{Bỏ ngoặc thứ hai thì $-{{c}}$ đổi thành dấu gì?}
+\saithuong{{{2*a+c}}}{Bỏ ngoặc thứ hai thì ${{a}}$ đổi thành dấu gì?}
+\goiy{Bỏ hai ngoặc (ngoặc có dấu $-$ thì đổi dấu), rồi nhóm các số đối.}
 \loigiai{$={{a}}+{{b}}-{{a}}+{{c}}-{{b}}=({{a}}-{{a}})+({{b}}-{{b}})+{{c}}={{c}}$.}
 \end{exfb}
 
@@ -201,12 +379,43 @@ Tính hợp lí $({{a}}+{{b}})-({{a}}-{{c}})+(-{{b}})$.
 Tính hợp lí ${{a}}+(-{{b}})+{{10*k-a}}$.
 \shortans{{{10*k-b}}}
 \saithuong{{{10*k+b}}}{Số ${{b}}$ mang dấu gì?}
+\goiy{Hai số nào cộng lại được số tròn chục? Nhóm chúng trước.}
 \loigiai{$=({{a}}+{{10*k-a}})+(-{{b}})={{10*k}}+(-{{b}})={{10*k-b}}$.}
 \end{exfb}
 
 \begin{ex}
 Thu gọn biểu thức $(a-b)+(b+c)-(a+c)$ ta được
 \choice{\True $0$}{$2b$ \sai{Gộp $-b$ và $b$ được gì?}}{$2a$ \sai{Bỏ ngoặc cuối thì $a$ đổi thành dấu gì?}}{$-2c$ \sai{Gộp $c$ và $-c$ được gì?}}
+\goiy{Bỏ ba ngoặc, rồi nhóm từng cặp số đối.}
 \loigiai{$=a-b+b+c-a-c=(a-a)+(-b+b)+(c-c)=0$.}
+\end{ex}
+
+\begin{extf}
+Mỗi đẳng thức sau đúng hay sai?
+\choiceTF{\True $15-8+5=15+5-8$}{$15-8+5=15-5+8$}{\True $a-b-c=a-(b+c)$}{$a-b+c=a-(b+c)$}
+\goiy{Đổi chỗ thì mang theo dấu. Đặt ngoặc có dấu $-$ đằng trước thì đổi dấu các số đưa vào.}
+\loigiai{$15-8+5=15+5-8$ vì mỗi số mang theo dấu của nó. Bỏ ngoặc $a-(b+c)=a-b-c$, nên $a-b+c\ne a-(b+c)$.}
+\end{extf}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 4)
+%@ c = ngaunhien(21, 79)
+%@ a = 100*k - c
+%@ m = ngaunhien(5, 9)
+%@ d = ngaunhien(11, 39)
+%@ b = 10*m - d
+Tháng này quỹ lớp thu ${{a}}$ nghìn đồng, chi ${{b}}$ nghìn đồng, thu thêm ${{c}}$ nghìn đồng rồi chi ${{d}}$ nghìn đồng. Quỹ lớp tăng thêm bao nhiêu nghìn đồng?
+\shortans{{{100*k-10*m}}}
+\saithuong{{{a+b+c+d}}}{Tiền chi làm quỹ tăng hay giảm?}
+\saithuong{{{a-b+c+d}}}{Lần chi thứ hai cũng phải trừ.}
+\goiy{Thu là cộng, chi là trừ. Nhóm hai lần thu, hai lần chi.}
+\loigiai{${{a}}-{{b}}+{{c}}-{{d}}=({{a}}+{{c}})-({{b}}+{{d}})={{100*k}}-{{10*m}}={{100*k-10*m}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+Bạn Tú viết $40-13+7=40-7+13$. Tú sai ở đâu?
+\choice{\True Đổi chỗ mà không mang theo dấu}{Không được đổi chỗ các số hạng \sai{Đổi chỗ được. Nhưng mỗi số phải mang theo gì?}}{Tú làm đúng \sai{Tính thử hai vế, có bằng nhau không?}}
+\goiy{Mỗi số mang dấu đứng ngay trước nó. So dấu của $13$ và $7$ ở hai vế.}
+\loigiai{Đổi chỗ phải mang theo dấu, đúng là $40-13+7=40+7-13=34$. Tú đã đổi dấu cả $13$ và $7$.}
 \end{ex}
 \end{tram}

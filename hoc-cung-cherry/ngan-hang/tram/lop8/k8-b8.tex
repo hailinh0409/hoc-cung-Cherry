@@ -1,9 +1,10 @@
 % =====================================================================
 % Toán 8 · Bài 8 (KNTT): Tổng và hiệu hai lập phương.
 % Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
-% Hình: đẳng thức \hinhmau{dang-thuc}: trạm 1 (chạm B^3 rồi viết thành tích), trạm 2 (chạm cặp hạng tử đối nhau triệt tiêu).
-% Trạm 3 chưa có hình: còn chờ hình mẫu "phân loại thẻ" (kéo biểu thức vào đúng ô hằng đẳng thức).
-% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
+% Chat viết lại 01/12/2026 theo docs/ban-do-tram/chuan-su-pham.md, bài mẫu nguyên mẫu B (Quy tắc biến đổi), cả 3 trạm là B.
+% Mở bài: tính (x+2)(x^2-2x+4)-(x-2)(x^2+2x+4); khép vòng ở cuối chat trạm 2 (bằng 16).
+% Hình dang-thuc: trạm 1, 2 học sinh nhân phá ngoặc (tinh), chạm hạng tử triệt tiêu, rồi mới có thẻ. Trạm 3: phan-loai trước, thẻ tổng kết sau.
+% Mỗi trạm: chat (khám phá → thẻ → đọc hiểu → ví dụ → tự làm) + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
 % Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b8) khi hợp kỹ năng, sửa lời nhắc không lộ đáp án.
 % Mã bài: k8-b8 · phan: dai-so
 % =====================================================================
@@ -13,21 +14,46 @@
 \begin{tram}{Khai triển tổng hai lập phương}
 \muctieu{Dùng $a^3+b^3=(a+b)(a^2-ab+b^2)$.}
 \yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
-\cherry{Chào \ten! Bình viết $x^3+8=(x+2)^3$. Đúng không?}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=x^3 + 8 = x^3 + 2^3; dong2=x^3 + 8 = (x+2)(x^2−2x+4); mui1=A = x, B = 2}}
+\cherry{Chào \ten! Tính $(x+2)(x^2-2x+4)-(x-2)(x^2+2x+4)$. Nhân hết thì dài quá! Nhân thử tích đầu xem.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x+2)(x^2-2x+4) = x(x^2 - 2x + 4) + 2(x^2 - 2x + 4); dong2=(x+2)(x^2-2x+4) = x^3 - 2x^2 + 4x + 2x^2 - 4x + 8; dong3=(x+2)(x^2-2x+4) = x^3 + 8; mui1=nhân phá ngoặc; mui2=rút gọn}}
 \trangthai{dong=1}
-\chamhinh{Chạm $B^3$!}{1p2}{Chuẩn! $8$ là $2^3$.}{Số nào là lập phương?}
-\nhac{1p1}{Đó là $A^3$!}
-\nhac{1t2}{Nhìn vế phải nhé!}
-\saukhitra{dong=2; to=1p2:cam,2p1:luc}
-\congthuc{Tổng hai lập phương}{\[A^3+B^3=(A+B)(A^2-AB+B^2)\]}
-\cherry{Nhân thử $(x+2)(x^2-2x+4)$ thì các hạng tử giữa triệt tiêu.}
-\luuy{Trong ngoặc $A^2-AB+B^2$, hạng tử giữa là $AB$, không phải $2AB$.}
-\cherry{Chú ý, $A^3+B^3$ khác $(A+B)^3$!}
-\begin{thu}{$x^3+27=\ldots$}
-\dung{$(x+3)(x^2-3x+9)$}{$27$ là $3^3$.}
-\sai{$(x+3)(x^2+3x+9)$}{Hạng tử $AB$ trong ngoặc sau mang dấu gì?}
-\sai{$(x+3)(x^2-6x+9)$}{Ngoặc sau có số $2$ không?}
+\begin{tinh}{Nhân $x$ với ngoặc sau, được?}
+\dung{$x^3-2x^2+4x$}{Nhân $x$ với từng hạng tử.}
+\sai{$x^3-2x+4$}{Nhân $x$ với cả ba hạng tử nhé!}
+\sai{$x^3+2x^2+4x$}{$x\cdot(-2x)$ mang dấu gì?}
+\end{tinh}
+\begin{tinh}{Nhân $2$ với ngoặc sau, được?}
+\dung{$2x^2-4x+8$}{Nhân $2$ với từng hạng tử.}
+\sai{$2x^2-2x+4$}{Nhân $2$ với cả ba hạng tử nhé!}
+\sai{$2x^2+4x+8$}{$2\cdot(-2x)$ mang dấu gì?}
+\end{tinh}
+\saukhitra{dong=2; to=2p2:cam}
+\ketluan{Được sáu hạng tử. Có hạng tử nào bỏ đi được không?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x+2)(x^2-2x+4) = x(x^2 - 2x + 4) + 2(x^2 - 2x + 4); dong2=(x+2)(x^2-2x+4) = x^3 - 2x^2 + 4x + 2x^2 - 4x + 8; dong3=(x+2)(x^2-2x+4) = x^3 + 8; mui1=nhân phá ngoặc; mui2=rút gọn}}
+\trangthai{dong=2; to=2p2:cam}
+\chamhinh{Chạm hạng tử đối của $-2x^2$!}{2p4}{Chuẩn! $-2x^2$ và $2x^2$ triệt tiêu.}{Cùng phần biến $x^2$, khác dấu.}
+\nhac{2p2}{Đó chính là $-2x^2$ rồi!}
+\nhac{2p5}{Phần biến là $x$, chưa phải $x^2$.}
+\saukhitra{dong=3; to=2p2:cam,2p4:cam,2p3:lam,2p5:lam,3p1:luc,3p2:luc}
+\cherry{$4x$ và $-4x$ cũng triệt tiêu. Còn lại $x^3+8$, tức là $x^3+2^3$!}
+\quytac{Tổng hai lập phương}{Với $A$, $B$ là hai biểu thức tùy ý, ta có \[A^3+B^3=(A+B)(A^2-AB+B^2)\]}
+\luuy{Ngoặc sau là $A^2-AB+B^2$. Hạng tử giữa là $AB$ (không có số $2$) và mang dấu trừ. \\ Tổng hai lập phương $A^3+B^3$ khác lập phương của một tổng $(A+B)^3$.}
+\begin{thu}{$x^3+27$ có dạng $A^3+B^3$. $B$ là?}
+\dung{$3$}{$27$ là $3^3$.}
+\sai{$27$}{$27$ là $B^3$, chưa phải $B$. Thẻ ghi $A^3+B^3$.}
+\sai{$9$}{$9^3$ lớn hơn $27$ nhiều. Tìm số có lập phương là $27$.}
+\end{thu}
+\vidu{Viết $x^3+27$ thành tích.}{$x^3+27=x^3+3^3$ \\ $=(x+3)(x^2-x\cdot 3+3^2)$ \\ $=(x+3)(x^2-3x+9)$}
+\begin{thu}{Viết $8x^3+1$ thành tích.}
+\dung{$(2x+1)(4x^2-2x+1)$}{Ở đây $A$ là $2x$, $B$ là $1$.}
+\sai{$(2x+1)(2x^2-2x+1)$}{$A$ là $2x$ thì $A^2$ là $(2x)^2$. Tính lại nhé!}
+\sai{$(2x+1)(4x^2+2x+1)$}{Thẻ ghi $A^2-AB+B^2$. Hạng tử $AB$ mang dấu gì?}
+\sai{$(8x+1)(64x^2-8x+1)$}{$8x^3$ là lập phương của $2x$, chưa phải của $8x$.}
+\end{thu}
+\begin{thu}{Bình viết $x^3+8$ thành $(x+2)^3$. Thay $x$ bằng $1$, hai biểu thức bằng?}
+\dung{$9$ và $27$}{Hai số khác nhau, nên Bình sai. $A^3+B^3$ khác $(A+B)^3$.}
+\sai{Cùng bằng $9$}{$(1+2)^3$ là $3^3$. Bằng mấy?}
+\sai{Cùng bằng $27$}{$1^3+8$ bằng mấy?}
 \end{thu}
 
 \begin{ex}
@@ -79,17 +105,42 @@ Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
 \begin{tram}{Khai triển hiệu hai lập phương}
 \muctieu{Dùng $a^3-b^3=(a-b)(a^2+ab+b^2)$.}
 \yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=(x−3)(x^2+3x+9) = x^3 + 3x^2 + 9x - 3x^2 - 9x - 27; dong2=(x−3)(x^2+3x+9) = x^3 - 27; mui1=hạng tử đối nhau triệt tiêu}}
-\trangthai{dong=1; to=1p2:cam}
-\chamhinh{Chạm hạng tử đối của $3x^2$!}{1p4}{Chuẩn! Hai hạng tử triệt tiêu.}{Tìm $-3x^2$ nhé!}
-\nhac{1p3}{Đó là $9x$!}
-\nhac{1p5}{Đó là đối của $9x$!}
-\saukhitra{dong=2; to=1p2:cam,1p4:cam,1p3:lam,1p5:lam,2p1:luc,2p2:luc}
-\congthuc{Hiệu hai lập phương}{\[A^3-B^3=(A-B)(A^2+AB+B^2)\]}
-\begin{thu}{$(x-2)(x^2+2x+4)=\ldots$}
-\dung{$x^3-8$}{$A=x$, $B=2$.}
-\sai{$x^3+8$}{Ngoặc đầu là tổng hay hiệu?}
-\sai{$(x-2)^3$}{Khai triển $(x-2)^3$ có ra $x^3-8$ không?}
+\cherry{Giờ đến tích sau, \ten. Nhân thử $(x-2)(x^2+2x+4)$ nhé!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x-2)(x^2+2x+4) = x(x^2 + 2x + 4) - 2(x^2 + 2x + 4); dong2=(x-2)(x^2+2x+4) = x^3 + 2x^2 + 4x - 2x^2 - 4x - 8; dong3=(x-2)(x^2+2x+4) = x^3 - 8; mui1=nhân phá ngoặc; mui2=rút gọn}}
+\trangthai{dong=1}
+\begin{tinh}{Nhân $-2$ với ngoặc sau, được?}
+\dung{$-2x^2-4x-8$}{Nhân $-2$ với từng hạng tử.}
+\sai{$-2x^2+4x+8$}{$(-2)\cdot 2x$ và $(-2)\cdot 4$ mang dấu gì?}
+\sai{$-2x^2-4x+8$}{$(-2)\cdot 4$ bằng mấy?}
+\end{tinh}
+\saukhitra{dong=2; to=2p2:cam}
+\ketluan{Nhân $x$ ra $x^3+2x^2+4x$. Cộng lại được sáu hạng tử.}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=(x-2)(x^2+2x+4) = x(x^2 + 2x + 4) - 2(x^2 + 2x + 4); dong2=(x-2)(x^2+2x+4) = x^3 + 2x^2 + 4x - 2x^2 - 4x - 8; dong3=(x-2)(x^2+2x+4) = x^3 - 8; mui1=nhân phá ngoặc; mui2=rút gọn}}
+\trangthai{dong=2; to=2p2:cam}
+\chamhinh{Chạm hạng tử đối của $2x^2$!}{2p4}{Chuẩn! Hai hạng tử triệt tiêu.}{Cùng phần biến $x^2$, khác dấu.}
+\nhac{2p3}{Phần biến là $x$, chưa phải $x^2$.}
+\nhac{2p5}{Phần biến là $x$, chưa phải $x^2$.}
+\saukhitra{dong=3; to=2p2:cam,2p4:cam,2p3:lam,2p5:lam,3p1:luc,3p2:luc}
+\cherry{Lại triệt tiêu! Còn lại $x^3-8$, tức là $x^3-2^3$.}
+\quytac{Hiệu hai lập phương}{Với $A$, $B$ là hai biểu thức tùy ý, ta có \[A^3-B^3=(A-B)(A^2+AB+B^2)\]}
+\luuy{Ngoặc đầu là hiệu $A-B$. Ngoặc sau là $A^2+AB+B^2$, hạng tử giữa mang dấu cộng, không có số $2$. \\ $A^3-B^3$ khác $(A-B)^3$.}
+\begin{thu}{Khớp $(x-3)(x^2+3x+9)$ với thẻ. $A$ và $B$ là?}
+\dung{$x$ và $3$}{Ngoặc đầu $A-B$ là $x-3$. Vậy tích bằng $x^3-27$.}
+\sai{$x$ và $9$}{$9$ là $B^2$. Nhìn ngoặc đầu $A-B$ để tìm $B$.}
+\sai{$x$ và $-3$}{Ngoặc đầu là $A-B$, dấu trừ đã có sẵn. Vậy $B$ là?}
+\end{thu}
+\vidu{Viết $8x^3-27$ thành tích.}{$8x^3-27=(2x)^3-3^3$ \\ $=(2x-3)\left[(2x)^2+2x\cdot 3+3^2\right]$ \\ $=(2x-3)(4x^2+6x+9)$}
+\begin{thu}{Viết $x^3-8y^3$ thành tích.}
+\dung{$(x-2y)(x^2+2xy+4y^2)$}{Ở đây $A$ là $x$, $B$ là $2y$.}
+\sai{$(x-2y)(x^2+2xy+2y^2)$}{$B$ là $2y$ thì $B^2$ là $(2y)^2$. Tính lại nhé!}
+\sai{$(x-2y)(x^2-2xy+4y^2)$}{Thẻ ghi $A^2+AB+B^2$. Hạng tử $AB$ mang dấu gì?}
+\sai{$(x-2y)(x^2+4xy+4y^2)$}{Thẻ ghi $AB$, không có số $2$.}
+\end{thu}
+\begin{thu}{Quay lại câu lúc đầu. Tính \[(x+2)(x^2-2x+4)-(x-2)(x^2+2x+4)\]}
+\dung{$16$}{Hai tích là $x^3+8$ và $x^3-8$. Trừ đi thì $x^3$ mất, còn $8+8$, bằng $16$. Không cần nhân phá ngoặc!}
+\sai{$0$}{Hai tích là $x^3+8$ và $x^3-8$. Hiệu có bằng $0$ không?}
+\sai{$-16$}{$8-(-8)$ bằng mấy?}
+\sai{$2x^3$}{Trừ $(x^3+8)-(x^3-8)$ thì $x^3$ còn không?}
 \end{thu}
 
 \begin{ex}
@@ -141,27 +192,30 @@ Dùng hằng đẳng thức, tính $A=({{a}}-{{b}})({{a}}^2+{{a}}\cdot{{b}}+{{b}
 \begin{tram}{Phân biệt bảy hằng đẳng thức}
 \muctieu{Chọn đúng hằng đẳng thức cho từng biểu thức.}
 \yccd{Nhận biết được các khái niệm: đồng nhất thức, hằng đẳng thức. Mô tả được các hằng đẳng thức: bình phương của tổng và hiệu; hiệu hai bình phương; lập phương của tổng và hiệu; tổng và hiệu hai lập phương.}
-\quytac{Bảy hằng đẳng thức}{\[(A\pm B)^2=A^2\pm 2AB+B^2\] \[A^2-B^2=(A-B)(A+B)\] \[(A\pm B)^3=A^3\pm 3A^2B+3AB^2\pm B^3\] \[A^3\pm B^3=(A\pm B)(A^2\mp AB+B^2)\]}
-\dinhnghia{Tên bảy hằng đẳng thức}{$(A+B)^2$ là bình phương của một tổng. \\ $(A-B)^2$ là bình phương của một hiệu. \\ $A^2-B^2$ là hiệu hai bình phương. \\ $(A+B)^3$ là lập phương của một tổng. \\ $(A-B)^3$ là lập phương của một hiệu. \\ $A^3+B^3$ là tổng hai lập phương. \\ $A^3-B^3$ là hiệu hai lập phương.}
+\cherry{Bảy hằng đẳng thức dễ lẫn lắm, \ten! Xếp thử nhé.}
 \hinhrieng{\hinhmau{phan-loai}{o=$(A+B)^2$: x^2+6x+9; o=$(A-B)^2$: 1-2a+a^2; o=$A^2-B^2$: x^2-9; o=$(A+B)^3$: (y+1)^3; o=$A^3+B^3$: y^3+1; o=$A^3-B^3$: 27-a^3}}
 \lamhinh{Kéo mỗi thẻ vào đúng dạng!}{Chuẩn!}{Đếm số hạng tử, nhìn số mũ và dấu.}
 \nhac{y^3+1}{Chỉ hai hạng tử, mũ $3$ đấy!}
 \nhac{(y+1)^3}{Lập phương của cả một tổng!}
+\cherry{Mẹo là đếm số hạng tử, nhìn số mũ và dấu. Cả bảy đây!}
+\quytac{Bảy hằng đẳng thức}{Với $A$, $B$ là hai biểu thức tùy ý, ta có \[(A\pm B)^2=A^2\pm 2AB+B^2\] \[A^2-B^2=(A-B)(A+B)\] \[(A\pm B)^3=A^3\pm 3A^2B+3AB^2\pm B^3\] \[A^3\pm B^3=(A\pm B)(A^2\mp AB+B^2)\]}
+\dinhnghia{Tên bảy hằng đẳng thức}{$(A+B)^2$ là bình phương của một tổng. \\ $(A-B)^2$ là bình phương của một hiệu. \\ $A^2-B^2$ là hiệu hai bình phương. \\ $(A+B)^3$ là lập phương của một tổng. \\ $(A-B)^3$ là lập phương của một hiệu. \\ $A^3+B^3$ là tổng hai lập phương. \\ $A^3-B^3$ là hiệu hai lập phương.}
 \luuy{Khai triển $(A-B)^3$ có bốn hạng tử; $A^3-B^3$ chỉ có hai hạng tử.}
 \tomtat{Bảy hằng đẳng thức đáng nhớ: bình phương của một tổng, bình phương của một hiệu, hiệu hai bình phương, lập phương của một tổng, lập phương của một hiệu, tổng hai lập phương, hiệu hai lập phương. Đếm số hạng tử, số mũ và dấu để chọn đúng hằng đẳng thức.}
 \begin{thu}{$x^3-8$ là dạng nào?}
-\dung{Hiệu hai lập phương}{$x^3-2^3$.}
-\sai{Lập phương của một hiệu}{$(x-2)^3$ có bốn hạng tử!}
-\sai{Hiệu hai bình phương}{Số mũ là $3$ chứ!}
+\dung{Hiệu hai lập phương}{$x^3-2^3$, hai hạng tử, mũ $3$.}
+\sai{Lập phương của một hiệu}{$(x-2)^3$ khai triển có bốn hạng tử. $x^3-8$ chỉ có hai.}
+\sai{Hiệu hai bình phương}{Số mũ là $3$, không phải $2$.}
 \end{thu}
 \begin{thu}{$x^2+4x+4$ là dạng nào?}
-\dung{Bình phương của một tổng}{$(x+2)^2$.}
+\dung{Bình phương của một tổng}{$x^2+2\cdot x\cdot 2+2^2$, tức $(x+2)^2$.}
 \sai{Tổng hai lập phương}{Số mũ cao nhất là mấy?}
+\sai{Hiệu hai bình phương}{Có ba hạng tử, đều mang dấu cộng.}
 \end{thu}
 \begin{thu}{$x^3+8$ và $(x+2)^3$ lần lượt là dạng nào?}
-\dung{Tổng hai lập phương; lập phương của một tổng}{Bình viết sai: tại $x=1$, $x^3+8=9$ còn $(x+2)^3=27$.}
+\dung{Tổng hai lập phương; lập phương của một tổng}{Hai dạng khác nhau, như ở trạm 1 đã thử với $x$ bằng $1$.}
 \sai{Lập phương của một tổng; tổng hai lập phương}{Đếm số hạng tử, $(x+2)^3$ khai triển ra mấy hạng tử?}
-\sai{Hai dạng giống nhau}{Thử $x=1$ thì được $9$ và $27$!}
+\sai{Hai dạng giống nhau}{Thử $x$ bằng $1$ thì được $9$ và $27$!}
 \end{thu}
 
 \begin{ex}

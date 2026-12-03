@@ -14,7 +14,7 @@ const GIRL_BODY=`<path d="M30 46c-6 14-4 30 4 38h32c8-8 10-24 4-38z" fill="#7a43
 // Ảnh Cherry thầy gửi 30/11 (scripts/cherry-anh.py) thay hình vẽ cũ GIRL_BODY
 // Cherry 7 biểu cảm (scripts/cherry-anh.py): ảnh riêng public/cherry/<tên>.webp, không nhúng vào trang cho app nhẹ.
 // Bản artifact thay dòng CHERRY_IMG bằng ảnh nhúng (scripts/build-artifact.mjs). cherrySVG(tên); owlSVG = vẫy tay chào.
-const CHERRY_V=1,CHERRY_IMG={};['chao','khen','y-tuong','suy-nghi','dong-vien','vui','ngac-nhien'].forEach(n=>CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V);
+const CHERRY_V=1,CHERRY_IMG={};['chao','khen','y-tuong','suy-nghi','dong-vien','vui','ngac-nhien','buon-tiec','co-len','an-mung','chi-tay','thi-tham','doc-sach','hoi-hop','tam-biet'].forEach(n=>CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V);
 const cherrySVG=(m='chao')=>`<svg viewBox="0 0 100 100" class="cherry"><ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#0004"/><image href="${CHERRY_IMG[m]||CHERRY_IMG.chao}" x="2" y="0" width="96" height="96"/></svg>`;
 const owlSVG=cherrySVG();
 

@@ -1,0 +1,17 @@
+# Tiêu đề HTTP cho tệp tĩnh trên Cloudflare (Workers Static Assets). Giống headers() trong next.config.mjs.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+
+# Vỏ app: luôn hỏi bản mới (service worker đưa bản đã lưu trước, ETag nên không đổi thì rất nhẹ)
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/app.html
+  Cache-Control: no-cache
+
+# Phông chữ: ít khi đổi, máy nhớ 30 ngày
+/phong/*
+  Cache-Control: public, max-age=2592000

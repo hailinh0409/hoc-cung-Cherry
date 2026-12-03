@@ -37,7 +37,9 @@ export function cotDocFinish(p, state) {
 }
 
 // Kết quả kiểu MathJax: 84 = 2²·3·7 (số mũ là chữ nhỏ nâng lên bằng dy, máy cũ không có baseline-shift)
+// viet=tich (mặc định, 03/12/2026: trạm chia cột dọc chưa học viết gọn): 60 = 2·2·3·5; viet=luythua: 60 = 2²·3·5
 function cdKetQua(p, steps, cx, y) {
+  if (p.viet !== 'luythua') return `<text class="hs-so" x="${cx}" y="${y}" font-size="24" text-anchor="middle" style="fill:${CD_NEW}" font-weight="700">${p.so} = ${steps.slice().sort((a, b) => a - b).join('·')}</text>`;
   const dem = new Map();
   for (const v of steps.slice().sort((a, b) => a - b)) dem.set(v, (dem.get(v) || 0) + 1);
   let t = `<tspan>${p.so} = </tspan>`, first = true, up = false;

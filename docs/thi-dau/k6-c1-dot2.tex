@@ -1,0 +1,218 @@
+%%% slug: lop6-c1-kho-thi-dau-chuong-1-tap-hop-cac-so-tu-nhien-dot-2
+%%% grade: 6
+%%% phan: thi-dau
+%%% chuong: k6-c1
+%%% sort: 102
+\chude{Kho Thi đấu · Chương 1. Tập hợp các số tự nhiên · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(5, 90)
+Cho $A$ là tập hợp các số tự nhiên lớn hơn ${{a}}$ và nhỏ hơn ${{a+4}}$. Khẳng định nào sau đây đúng?
+\choice{\True ${{a+2}}\in A$}
+{${{a}}\in A$ \sai{$A$ gồm các số lớn hơn ${{a}}$, nên ${{a}}\notin A$.}}
+{${{a+4}}\in A$ \sai{$A$ gồm các số nhỏ hơn ${{a+4}}$, nên ${{a+4}}\notin A$.}}
+{${{a+1}}\notin A$ \sai{${{a}}<{{a+1}}<{{a+4}}$ nên ${{a+1}}\in A$.}}
+\loigiai{$A=\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$. Vậy ${{a+2}}\in A$.}
+\end{ex}
+
+\begin{ex}
+Với hai số tự nhiên $a$ và $b$, cách viết $a\le b$ có nghĩa là
+\choice{\True $a<b$ hoặc $a=b$}
+{$a<b$ \sai{$a\le b$ còn cho phép $a=b$, chẳng hạn $5\le 5$ là đúng.}}
+{$a=b$ \sai{$a\le b$ còn cho phép $a<b$, chẳng hạn $3\le 5$ là đúng.}}
+{$a>b$ hoặc $a=b$ \sai{Đó là nghĩa của $a\ge b$.}}
+\loigiai{$a\le b$ đọc là "$a$ nhỏ hơn hoặc bằng $b$", nghĩa là $a<b$ hoặc $a=b$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(50, 99)
+%@ b = ngaunhien(11, 49)
+%@ dieukien: a - b != b
+Trong phép tính ${{a}}-{{b}}={{a-b}}$, số ${{b}}$ được gọi là
+\choice{\True số trừ}
+{số bị trừ \sai{Số bị trừ là số đứng trước dấu trừ, ở đây là ${{a}}$.}}
+{hiệu \sai{Hiệu là kết quả của phép trừ, ở đây là ${{a-b}}$.}}
+{số hạng \sai{Số hạng là tên các số trong phép cộng.}}
+\loigiai{Trong phép trừ ${{a}}-{{b}}={{a-b}}$, ${{a}}$ là số bị trừ, ${{b}}$ là số trừ, ${{a-b}}$ là hiệu.}
+\end{ex}
+
+\begin{extf}
+Với mọi số tự nhiên $a$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $0\cdot a=0$}
+{$1\cdot a=1$ \sai{Chỉ đúng khi $a=1$, chẳng hạn $1\cdot 5=5$. Đúng là $1\cdot a=a$.}}
+{\True $a+0=a$}
+{$a:0=0$ \sai{Không có phép chia cho $0$.}}
+\loigiai{Số nào nhân với $0$ cũng bằng $0$; nhân với $1$ thì bằng chính nó; cộng với $0$ thì bằng chính nó. Phép chia cho $0$ không thực hiện được.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 12)
+Số $10^{ {{n}} }$ khi viết ra có bao nhiêu chữ số?
+\shortans{{{n+1}}}
+\saithuong{{{n}}}{Đó là số chữ số $0$. Còn chữ số $1$ đứng đầu.}
+\loigiai{$10^{ {{n}} }$ là chữ số $1$ và ${{n}}$ chữ số $0$ đứng sau, tất cả ${{n+1}}$ chữ số.}
+\end{exfb}
+
+\begin{ex}
+Với biểu thức không có dấu ngoặc, gồm các phép cộng, trừ, nhân, chia và nâng lên lũy thừa, ta thực hiện theo thứ tự nào?
+\choice{\True Lũy thừa, rồi nhân và chia, rồi cộng và trừ}
+{Nhân và chia, rồi lũy thừa, rồi cộng và trừ \sai{Lũy thừa được thực hiện trước nhân và chia.}}
+{Từ trái sang phải, không phân biệt phép tính \sai{Chỉ làm từ trái sang phải khi các phép tính cùng loại (chỉ có cộng, trừ hoặc chỉ có nhân, chia).}}
+{Cộng và trừ, rồi nhân và chia, rồi lũy thừa \sai{Đây là thứ tự ngược lại.}}
+\loigiai{Thứ tự là lũy thừa, rồi nhân và chia, rồi cộng và trừ.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{extf}
+Cho $a$, $b$, $c$ là các số tự nhiên. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $a<b$ và $b<c$ thì $a<c$.}
+{Có một số tự nhiên lớn nhất. \sai{Số nào cũng có số liền sau lớn hơn nó, nên không có số tự nhiên lớn nhất.}}
+{Giữa hai số tự nhiên liên tiếp có đúng một số tự nhiên. \sai{Hai số liên tiếp hơn kém nhau $1$ đơn vị, giữa chúng không có số tự nhiên nào.}}
+{\True Nếu $a<b$ thì $a+1\le b$.}
+\loigiai{Thứ tự có tính bắc cầu. Số liền sau của $a$ là $a+1$, nên số tự nhiên nhỏ nhất lớn hơn $a$ là $a+1$; vì thế $a<b$ thì $a+1\le b$, và giữa $a$ và $a+1$ không có số tự nhiên nào. Không có số tự nhiên lớn nhất.}
+\end{extf}
+
+\begin{ex}
+%@ d = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = ngaunhien(0, 9)
+%@ dieukien: b != d && c != d
+Trong số ${{d}}\,{{b}}{{d}}{{c}}$, giá trị của chữ số ${{d}}$ ở hàng nghìn gấp bao nhiêu lần giá trị của chữ số ${{d}}$ ở hàng chục?
+\choice{\True $100$}
+{$10$ \sai{Hàng nghìn cách hàng chục hai hàng, mỗi hàng gấp $10$ lần hàng liền sau, nên gấp $10\cdot 10=100$ lần.}}
+{$1\,000$ \sai{Chữ số ${{d}}$ ở hàng nghìn có giá trị ${{d*1000}}$, ở hàng chục có giá trị ${{d*10}}$. Lấy ${{d*1000}}:{{d*10}}$ để so sánh.}}
+{$1$ \sai{Cùng một chữ số nhưng ở hai hàng khác nhau thì giá trị khác nhau.}}
+\loigiai{Chữ số ${{d}}$ ở hàng nghìn có giá trị ${{d*1000}}$, ở hàng chục có giá trị ${{d*10}}$. Ta có ${{d*1000}}:{{d*10}}=100$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(60, 500)
+Trong một phép trừ, tổng của số bị trừ, số trừ và hiệu bằng ${{2*a}}$. Tìm số bị trừ.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là tổng của ba số. Số trừ cộng hiệu bằng số bị trừ, nên tổng ba số gấp đôi số bị trừ.}
+\loigiai{Số trừ cộng hiệu bằng số bị trừ. Vậy tổng ba số bằng hai lần số bị trừ, số bị trừ là ${{2*a}}:2={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+Số nào sau đây là lập phương của một số tự nhiên?
+\choice{\True $125$}
+{$25$ \sai{$25=5^2$ là bình phương của $5$. Ta có $2^3=8$, $3^3=27$, không số nào có lập phương bằng $25$.}}
+{$15$ \sai{Lập phương của $5$ là $5^3=5\cdot 5\cdot 5=125$, không phải $5\cdot 3$.}}
+{$100$ \sai{$100=10^2$. Ta có $4^3=64$, $5^3=125$, nên $100$ không là lập phương của số tự nhiên nào.}}
+\loigiai{$125=5\cdot 5\cdot 5=5^3$.}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi tổng với số tự nhiên bằng nó.
+\pair{$3\cdot 10^3+5\cdot 10$}{$3\,050$}
+\pair{$3\cdot 10^3+5$}{$3\,005$}
+\pair{$3\cdot 10^2+5\cdot 10$}{$350$}
+\pair{$3\cdot 10^4+5\cdot 10^2$}{$30\,500$}
+\loigiai{$3\cdot 10^3+5\cdot 10=3\,000+50=3\,050$; $3\cdot 10^3+5=3\,005$; $3\cdot 10^2+5\cdot 10=300+50=350$; $3\cdot 10^4+5\cdot 10^2=30\,000+500=30\,500$.}
+\end{exmatch}
+
+\begin{exfb}
+%@ a = ngaunhien(12, 39)
+%@ b = ngaunhien(12, 39)
+%@ dieukien: a != b
+Biết ${{a}}\cdot{{b}}={{a*b}}$. Tính ${{a+1}}\cdot{{b}}$.
+\shortans{{{a*b+b}}}
+\saithuong{{{a*b+1}}}{Thừa số thứ nhất tăng thêm $1$ thì tích tăng thêm một lần ${{b}}$, không phải $1$.}
+\loigiai{${{a+1}}\cdot{{b}}=({{a}}+1)\cdot{{b}}={{a}}\cdot{{b}}+{{b}}={{a*b}}+{{b}}={{a*b+b}}$.}
+\end{exfb}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ d = ngaunhien(2, 9)
+Đặt một cặp dấu ngoặc tròn vào biểu thức ${{a}}\cdot{{b}}+{{c}}\cdot{{d}}$ để được giá trị lớn nhất. Cách đặt nào đúng?
+\choice{\True ${{a}}\cdot({{b}}+{{c}})\cdot{{d}}$}
+{$({{a}}\cdot{{b}}+{{c}})\cdot{{d}}$ \sai{Cách này cho giá trị ${{(a*b+c)*d}}$, nhỏ hơn ${{a*(b+c)*d}}$.}}
+{${{a}}\cdot({{b}}+{{c}}\cdot{{d}})$ \sai{Cách này cho giá trị ${{a*(b+c*d)}}$, nhỏ hơn ${{a*(b+c)*d}}$.}}
+{$({{a}}\cdot{{b}})+({{c}}\cdot{{d}})$ \sai{Ngoặc này không đổi thứ tự tính, giá trị vẫn là ${{a*b+c*d}}$.}}
+\loigiai{${{a}}\cdot({{b}}+{{c}})\cdot{{d}}={{a}}\cdot{{b+c}}\cdot{{d}}={{a*(b+c)*d}}$. Các cách khác cho $({{a}}\cdot{{b}}+{{c}})\cdot{{d}}={{(a*b+c)*d}}$, ${{a}}\cdot({{b}}+{{c}}\cdot{{d}})={{a*(b+c*d)}}$, còn không đổi thứ tự thì được ${{a*b+c*d}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ n = ngaunhien(3, 6)
+%@ dieukien: n != 4
+Một đĩa nuôi cấy có ${{a}}$ con vi khuẩn. Cứ sau mỗi giờ, số vi khuẩn lại tăng gấp đôi. Hỏi sau ${{n}}$ giờ đĩa có bao nhiêu con vi khuẩn?
+\shortans{{{a*2^n}}}
+\saithuong{{{2*a*n}}}{Mỗi giờ số vi khuẩn nhân với $2$, sau ${{n}}$ giờ là nhân với $2^{ {{n}} }$, không phải nhân với $2\cdot{{n}}$.}
+\saithuong{{{a*2^(n-1)}}}{Đếm lại số lần gấp đôi. Sau $1$ giờ đã gấp đôi một lần.}
+\loigiai{Sau mỗi giờ số vi khuẩn nhân với $2$. Sau ${{n}}$ giờ có ${{a}}\cdot 2^{ {{n}} }={{a}}\cdot{{2^n}}={{a*2^n}}$ con.}
+\end{exfb}
+
+\begin{extf}
+Cho $a$ là số tự nhiên khác $0$; $m$, $n$ là các số tự nhiên. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{$a^m+a^n=a^{m+n}$ \sai{Chỉ khi nhân hai lũy thừa cùng cơ số mới cộng số mũ. Chẳng hạn $2^2+2^3=12$, còn $2^5=32$.}}
+{\True $a^m:a^n=a^{m-n}$ với $m\ge n$}
+{$a^m\cdot a^n=a^{m\cdot n}$ \sai{Nhân hai lũy thừa cùng cơ số thì cộng số mũ. Chẳng hạn $2^2\cdot 2^3=2^5$, không phải $2^6$.}}
+{\True $1^n=1$}
+\loigiai{$a^m\cdot a^n=a^{m+n}$; $a^m:a^n=a^{m-n}$ khi $a\ne 0$, $m\ge n$; tích của các thừa số $1$ luôn bằng $1$ và $1^0=1$. Phép cộng hai lũy thừa không có quy tắc cộng số mũ.}
+\end{extf}
+
+\begin{exsx}
+%@ a = ngaunhien(12, 49)
+%@ b = ngaunhien(21, 79)
+%@ c = 101 - b
+Tính hợp lí ${{a}}\cdot{{b}}+{{a}}\cdot{{c}}-{{a}}$. Sắp xếp các bước thành lời giải đúng.
+\buoc{$={{a}}\cdot{{b}}+{{a}}\cdot{{c}}-{{a}}\cdot 1$}
+\buoc{$={{a}}\cdot({{b}}+{{c}}-1)$}
+\buoc{$={{a}}\cdot 100$}
+\buoc{$={{100*a}}$}
+\nhieu{$={{a}}\cdot({{b}}+{{c}})$}{Số hạng ${{a}}$ bằng ${{a}}\cdot 1$, nên trong ngoặc còn phải trừ $1$.}
+\nhieu{$={{a}}\cdot({{b}}+{{c}}-0)$}{${{a}}={{a}}\cdot 1$, không phải ${{a}}\cdot 0$.}
+\loigiai{Viết ${{a}}={{a}}\cdot 1$ rồi đặt thừa số chung ${{a}}$ ra ngoài. Ta có ${{b}}+{{c}}-1=100$, nên kết quả là ${{100*a}}$.}
+\end{exsx}
+
+\begin{ex}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: a != b
+Từ ba chữ số $0$, ${{a}}$, ${{b}}$ viết được bao nhiêu số tự nhiên có ba chữ số khác nhau?
+\choice{\True $4$}
+{$6$ \sai{Chữ số $0$ không đứng ở hàng trăm, nên phải bỏ $2$ cách xếp bắt đầu bằng $0$.}}
+{$3$ \sai{Mỗi chữ số ở hàng trăm (${{a}}$ hoặc ${{b}}$) cho $2$ số, tất cả $4$ số.}}
+{$2$ \sai{Còn đổi chỗ được hai chữ số ở hàng chục và hàng đơn vị.}}
+\loigiai{Hàng trăm là ${{a}}$ hoặc ${{b}}$. Các số là ${{a}}0{{b}}$, ${{a}}{{b}}0$, ${{b}}0{{a}}$, ${{b}}{{a}}0$. Có $4$ số.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ b = ngaunhien(5, 12)
+Chia số tự nhiên $a$ khác $0$ cho ${{b}}$ thì được thương bằng số dư. Có bao nhiêu số $a$ như vậy?
+\goiy{Viết $a={{b}}\cdot q+r$ với $q=r$, rồi xét xem số dư $r$ nhận được những giá trị nào.}
+\shortans{{{b-1}}}
+\saithuong{{{b}}}{Số dư $r=0$ cho $a=0$, bị loại vì $a\ne 0$. Số dư cũng không được bằng ${{b}}$.}
+\loigiai{$a={{b}}\cdot r+r={{b+1}}\cdot r$ với $r$ là số dư, $0\le r<{{b}}$. Vì $a\ne 0$ nên $r\ne 0$, tức $r$ nhận ${{b-1}}$ giá trị $1, 2, \ldots, {{b-1}}$. Có ${{b-1}}$ số $a$ là ${{b+1}}, {{2*(b+1)}}, \ldots, {{(b-1)*(b+1)}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(10, 99)
+%@ d = ngaunhien(0, 9)
+Viết thêm chữ số ${{d}}$ vào bên phải một số tự nhiên có hai chữ số thì được số mới lớn hơn số ban đầu ${{9*n+d}}$ đơn vị. Tìm số ban đầu.
+\goiy{Gọi số ban đầu là $n$. Viết thêm chữ số ${{d}}$ vào bên phải thì được $10\cdot n+{{d}}$.}
+\shortans{{{n}}}
+\saithuong{{{10*n+d}}}{Đó là số mới. Đề hỏi số ban đầu.}
+\loigiai{Số mới hơn số ban đầu $(10\cdot n+{{d}})-n=9\cdot n+{{d}}$. Vậy $9\cdot n+{{d}}={{9*n+d}}$, $9\cdot n={{9*n}}$, $n={{n}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(3, 5)
+Cho một phép chia hết. Nếu tăng số bị chia lên gấp ${{k}}$ lần và giảm số chia đi ${{k}}$ lần (phép chia mới vẫn là phép chia hết) thì thương
+\goiy{Thử với một phép chia cụ thể, rồi xét riêng tác động của từng thay đổi.}
+\choice{\True tăng gấp ${{k*k}}$ lần}
+{không đổi \sai{Cả hai thay đổi đều làm thương tăng, chúng không bù trừ nhau.}}
+{tăng gấp ${{k}}$ lần \sai{Mới tính tác động của số bị chia. Số chia giảm ${{k}}$ lần cũng làm thương tăng ${{k}}$ lần nữa.}}
+{tăng gấp ${{2*k}}$ lần \sai{Hai lần tăng gấp ${{k}}$ lần thì thương gấp ${{k}}\cdot{{k}}$ lần, không phải ${{k}}+{{k}}$ lần.}}
+\loigiai{Gọi phép chia ban đầu là $a:b=q$, tức $a=b\cdot q$. Số chia mới là $c=b:{{k}}$, tức $b={{k}}\cdot c$. Số bị chia mới là ${{k}}\cdot a={{k}}\cdot{{k}}\cdot c\cdot q$, chia cho $c$ được ${{k*k}}\cdot q$. Thương tăng gấp ${{k*k}}$ lần.}
+\end{ex}

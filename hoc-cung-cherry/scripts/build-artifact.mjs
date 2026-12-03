@@ -3,6 +3,7 @@
 // Dữ liệu là bài trong tests/seed.json; tài khoản thử "Học sinh 6/7/8/9", mật khẩu 1234.
 // Tiến độ lưu trong trình duyệt của từng máy (localStorage). Không gọi máy chủ nào.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
+import { gvSource } from './gv-nguon.mjs';
 import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { transformSync } from 'esbuild';
@@ -66,10 +67,13 @@ return{use:function(n){return Promise.resolve(n==='user'?{canEdit:function(){ret
 </script>`;
 
 // ---- ghép trang như scripts/build-app.mjs, nhưng giữ đường khởi động kiểu artifact
-const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/srs.js', 'lib/rank.js'].map(f => strip(R(f))).join('\n');
+const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/loi-chao.js', 'lib/online.js'].map(f => strip(R(f))).join('\n');
 const head0 = R('client/head.html');
-const head = head0.slice(0, head0.indexOf('</style>'));
-const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- ====='));
+let head = head0.slice(0, head0.indexOf('</style>'));
+// Phông nội dung LM Sans: bản thật tải file riêng (public/phong/), artifact không có máy chủ nên nhúng data URI
+for (const w of ['400', '700']) head = must(head, `url(/phong/lmsans-${w}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/lmsans-${w}.woff2`, import.meta.url)).toString('base64')})`);
+for (const k of ['thuong', 'nghieng']) head = must(head, `url(/phong/newcm-${k}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/newcm-${k}.woff2`, import.meta.url)).toString('base64')})`);
+const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- =====')).replace('/*@@CT-GIA@@*/', () => 'window.__ctKhongMayChu=1;' + strip(R('client/ct-gia.js'))); // công thức dựng sẵn trên máy chủ (client/ct-gia.js)
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/jbar.css') + `
 .btn[disabled]{opacity:.6}
 /* Khung artifact đã chừa tai thỏ, thanh dưới (padding của :root). App không cộng thêm lần nữa,
@@ -94,10 +98,24 @@ js = must(js, '/*@@LESSON@@*/', ['client/ctsvg.js', 'client/phanloai.js', 'clien
 js = must(js, '/*@@LESSON@@*/', strip(R('client/bieudo.js')) + '\n/*@@LESSON@@*/');
 // Hình mẫu nhóm G (lưới ô vuông, thẻ hình đối xứng, chọn cụm chữ)
 js = must(js, '/*@@LESSON@@*/', ['client/luoi.js', 'client/doixung.js', 'client/chonchu.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/th-icon.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + strip(R('client/hinh-mau-bang.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+// Artifact chỉ có một trang: chép thẳng công cụ giáo viên vào (bản thật tải riêng public/gv.js)
+js = must(js, '/*@@GV@@*/', gvSource());
 js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
 // Artifact chỉ có một trang: nhúng ảnh Cherry (public/cherry/*.webp) thay cho đường dẫn tải riêng của bản thật
 js = must(js, "CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V", "CHERRY_IMG[n]=CHERRY_DATA[n]");
+// Hình TikZ đã dịch trên máy (ngan-hang/hinh/<sha1>.svgz, danh-muc.json): nhúng vào bản artifact (không có máy chủ /hinh/)
+{
+  const dir = new URL('../ngan-hang/hinh/', import.meta.url);
+  let dm = {}; try { dm = JSON.parse(readFileSync(new URL('danh-muc.json', dir), 'utf8')); } catch {}
+  const { gunzipSync } = await import('node:zlib');
+  const figs = {}, data = {};
+  for (const [h, v] of Object.entries(dm)) {
+    try { data[h] = 'data:image/svg+xml;base64,' + gunzipSync(readFileSync(new URL(h + '.svgz', dir))).toString('base64'); figs[v.tikz] = h; } catch {}
+  }
+  js = 'var FIGS=' + JSON.stringify(figs) + ',FIGDATA=' + JSON.stringify(data) + ';\n' + js;
+  js = must(js, 'src="/hinh/${hash}"', 'src="${FIGDATA[hash]||\'/hinh/\'+hash}"');
+}
 js = must(js, 'const CHERRY_V=1,', 'const CHERRY_DATA=' + JSON.stringify(Object.fromEntries(readdirSync(new URL('../public/cherry/', import.meta.url)).filter(f => f.endsWith('.webp')).map(f => [f.slice(0, -5), 'data:image/webp;base64,' + readFileSync(new URL('../public/cherry/' + f, import.meta.url)).toString('base64')]))) + ';const CHERRY_V=1,');
 // Ảnh đời sống \anh (public/tinh-huong/*.webp): bản thật tải file riêng, artifact một trang thì nhúng
 const ANH_DIR = new URL('../public/tinh-huong/', import.meta.url);

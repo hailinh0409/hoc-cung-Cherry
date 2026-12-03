@@ -1,0 +1,35 @@
+// Công cụ giáo viên (client/gv.js): thêm dòng gắn mọi hàm, hằng cấp ngoài cùng lên window.
+// Bản thật chạy gv.js bằng eval bên trong hàm loadGV (client/app.js), nên tên khai báo trong đó chỉ sống trong lần eval;
+// gắn lên window thì mã của app gọi bank(), qedit()… như cũ. Dùng chung cho build-app.mjs và build-artifact.mjs.
+import { readFileSync } from 'node:fs';
+
+// Tên khai báo ở cấp ngoài cùng: function / async function / const|let (kể cả "const A=…,B=…" ở độ sâu 0)
+export function topNames(src) {
+  const names = [];
+  for (const line of src.split('\n')) {
+    let m = line.match(/^(?:async\s+)?function\s+([\w$]+)/);
+    if (m) { names.push(m[1]); continue; }
+    m = line.match(/^(?:const|let)\s+/);
+    if (!m) continue;
+    let depth = 0, q = null, i = m[0].length, expectName = true;
+    for (; i < line.length; i++) {
+      const c = line[i];
+      if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; }
+      if (expectName && depth === 0) {
+        const n = line.slice(i).match(/^\s*([\w$]+)\s*=/);
+        if (n) { names.push(n[1]); i += n[0].length - 1; expectName = false; continue; }
+      }
+      if (c === '"' || c === "'" || c === '`') q = c;
+      else if ('([{'.includes(c)) depth++;
+      else if (')]}'.includes(c)) depth--;
+      else if (c === ',' && depth === 0) expectName = true;
+      else if (c === ';' && depth === 0) break;
+    }
+  }
+  return [...new Set(names)];
+}
+
+export function gvSource() {
+  const src = readFileSync(new URL('../client/gv.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  return src + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
+}

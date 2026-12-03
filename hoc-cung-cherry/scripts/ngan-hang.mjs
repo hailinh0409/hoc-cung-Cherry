@@ -1,9 +1,9 @@
-// Kéo / kiểm tra / đẩy ngân hàng câu hỏi (bảng ltt_topics) giữa Supabase và thư mục ngan-hang/ trên máy.
+// Kéo / kiểm tra / đẩy ngân hàng câu hỏi (bảng ltt_topics) giữa cơ sở dữ liệu D1 (Cloudflare) và thư mục ngan-hang/ trên máy.
 //   node --env-file=.env.local scripts/ngan-hang.mjs thongke [--khoi 7]      đếm số câu theo bài, theo mức
 //   node --env-file=.env.local scripts/ngan-hang.mjs keo [--khoi 7]          kéo về ngan-hang/lop7/<slug>.tex
 //   node --env-file=.env.local scripts/ngan-hang.mjs kiemtra [đường dẫn...]  chỉ kiểm tra cú pháp các file
 //   node --env-file=.env.local scripts/ngan-hang.mjs day [đường dẫn...] [--thu] [--ep]
-//        đẩy file đã sửa lên Supabase. --thu: chạy thử, không ghi. --ep: bỏ qua cảnh báo "có người sửa trên app".
+//        đẩy file đã sửa lên D1. --thu: chạy thử, không ghi. --ep: bỏ qua cảnh báo "có người sửa trên app".
 // Quy ước: chủ đề MỚI luôn ở trạng thái nháp; chủ đề có sẵn giữ nguyên trạng thái. Không bao giờ xóa chủ đề.
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, basename, resolve } from 'node:path';
@@ -17,8 +17,11 @@ const DIR = join(ROOT, 'ngan-hang');
 const [cmd, ...rest] = process.argv.slice(2);
 const flag = n => rest.includes('--' + n);
 const opt = n => { const i = rest.indexOf('--' + n); return i >= 0 ? rest[i + 1] : null; };
-const paths = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--khoi');
+const paths = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--khoi' && rest[i - 1] !== '--phan');
 const khoi = opt('khoi');
+// --phan thi-dau: chỉ lấy một loại chủ đề (vd Kho Thi đấu), kéo về ngan-hang/<phan>/lop<khối>/ (thầy 02/12/2026:
+// chuẩn bị mọi câu Thi đấu trên máy, sau này đẩy đè lên D1 một lần: day ngan-hang/thi-dau --thu, rồi day ngan-hang/thi-dau)
+const phan = opt('phan');
 const sha1 = c => crypto.createHash('sha1').update(c, 'utf8').digest('hex');
 const TYPES = { ex: 'tn', extf: 'ds', exfb: 'dien', exmatch: 'noi' };
 
@@ -26,17 +29,15 @@ if (!['thongke', 'keo', 'kiemtra', 'day'].includes(cmd)) {
   console.log('Lệnh: thongke | keo | kiemtra | day  (xem hướng dẫn đầu file scripts/ngan-hang.mjs)'); process.exit(1);
 }
 const db = (cmd === 'kiemtra') ? null : await (async () => {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    console.error('Thiếu NEXT_PUBLIC_SUPABASE_URL hoặc SUPABASE_SERVICE_ROLE_KEY. Tạo file .env.local từ .env.example rồi chạy với --env-file=.env.local'); process.exit(1);
-  }
-  const { createClient } = await import('@supabase/supabase-js');
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+  const { scriptDb } = await import('../lib/db/script.mjs');
+  try { return await scriptDb(); } catch (e) { console.error(e.message + ' Tạo file .env.local từ .env.example rồi chạy với --env-file=.env.local'); process.exit(1); }
 })();
 
 const FIELDS = 'id,slug,title,grade,status,source,sort,nguon,phan,chuong,updated_at';
 async function fetchTopics() {
   let q = db.from('ltt_topics').select(FIELDS).order('grade').order('sort').order('slug');
   if (khoi) q = q.eq('grade', khoi);
+  if (phan) q = q.eq('phan', phan);
   const { data, error } = await q;
   if (error) { console.error(error.message); process.exit(1); }
   return data;
@@ -81,10 +82,10 @@ if (cmd === 'thongke') {
 if (cmd === 'keo') {
   const rows = await fetchTopics();
   for (const t of rows) {
-    const d = join(DIR, 'lop' + t.grade); mkdirSync(d, { recursive: true });
+    const d = phan ? join(DIR, phan, 'lop' + t.grade) : join(DIR, 'lop' + t.grade); mkdirSync(d, { recursive: true });
     writeFileSync(join(d, t.slug + '.tex'), writeHeader(t) + t.source);
   }
-  console.log(`Đã kéo ${rows.length} chủ đề về ${DIR}`);
+  console.log(`Đã kéo ${rows.length} chủ đề về ${phan ? join(DIR, phan) : DIR}`);
 }
 
 if (cmd === 'kiemtra' || cmd === 'day') {
@@ -106,7 +107,7 @@ if (cmd === 'kiemtra' || cmd === 'day') {
       res = await db.from('ltt_topics').insert({ slug: meta.slug, grade: meta.grade, status: 'draft', ...row });
       if (!res.error) console.log(`+ ${name}: đã tạo mới (nháp)`);
     } else {
-      if (meta.updated_at && cur.updated_at !== meta.updated_at && !flag('ep')) { skip++; console.log(`! ${name}: bản trên Supabase mới hơn bản đã kéo (có người sửa trên app?). Kéo lại hoặc dùng --ep để ghi đè.`); continue; }
+      if (meta.updated_at && cur.updated_at !== meta.updated_at && !flag('ep')) { skip++; console.log(`! ${name}: bản trên D1 mới hơn bản đã kéo (có người sửa trên app?). Kéo lại hoặc dùng --ep để ghi đè.`); continue; }
       if (cur.source === source && cur.sort === row.sort && (cur.phan || 'dai-so') === row.phan && (cur.chuong || null) === row.chuong) { skip++; continue; }
       if (flag('thu')) { console.log(`~ ${name}: SẼ CẬP NHẬT (trạng thái giữ nguyên: ${cur.status})`); ok++; continue; }
       res = await db.from('ltt_topics').update({ ...row, ban_truoc: cur.source, updated_at: new Date().toISOString() }).eq('slug', meta.slug);

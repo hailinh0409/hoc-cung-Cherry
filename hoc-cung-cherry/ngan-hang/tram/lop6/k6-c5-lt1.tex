@@ -1,0 +1,396 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung, chương V (KNTT, sau Bài 22): ôn phối hợp Bài 21 Hình có trục đối xứng,
+% Bài 22 Hình có tâm đối xứng, với các hình phẳng chương IV (tam giác đều, hình vuông, lục giác đều,
+% hình chữ nhật, hình thoi, hình bình hành, hình thang cân: cạnh, đường chéo, chu vi, diện tích),
+% chữ cái in hoa, hình trong tự nhiên và kiến trúc.
+% Soạn 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md)
+% và khuôn bài Luyện tập chung k6-c1-lt1.
+% Thầy chốt: bài Luyện tập không có lý thuyết, không \begin{lythuyet}, không thẻ (\dinhnghia, \quytac, \luuy…) trong trạm.
+% Ý chiến lược ("gấp để tìm trục, quay nửa vòng để tìm tâm", "tâm là trung điểm đường chéo nên tính được độ dài",
+% "xét trục rồi xét tâm") nói qua \cherry, phản hồi câu thử và \vidu.
+% Mỗi trạm một kiểu phối hợp:
+%   Trạm 1: đếm trục đối xứng của các hình chương IV (Bài 18, 19, 21), dùng trục để tính cạnh, chu vi, diện tích (Bài 20);
+%           mở bằng gấp tờ giấy vuông làm thiệp (lưới, chạm mọi trục).
+%   Trạm 2: tâm đối xứng là giao điểm hai đường chéo (Bài 22) + tính chất đường chéo (Bài 19) → độ dài, diện tích (Bài 20);
+%           mở bằng tấm bảng hình chữ nhật quay quanh cái đinh.
+%   Trạm 3: xét cả trục và tâm (Bài 21, 22) ở chữ cái in hoa, bông tuyết, ngôi sao, chong chóng, mặt tiền ngôi nhà;
+%           mở bằng biển tên lớp bằng chữ in hoa.
+% Mỗi trạm: tình huống mở (chạm hình, 2 câu thử) → trò Góc đố → \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào) → câu tự làm.
+% Trò Góc đố: trạm 1 "Phân loại" (phan-loai: kéo số trục 3, 4, 6, 1, 0 vào đúng hình);
+% trạm 2 "Lật thẻ" (lat-the: quay nửa vòng quanh O thì điểm, cạnh nào tới điểm, cạnh nào của hình chữ nhật);
+% trạm 3 "Ai nói sai?" (noi-sai: chữ S, chữ O trong SOS có trục, có tâm không)
+% và "Két sắt" cuối bài (ket-sat: số trục → nửa đường chéo hình thoi → đếm chữ có trục, câu sau dùng đáp số câu trước).
+% Thẻ trò chơi chỉ là công thức (chữ in hoa đứng một mình bị nghiêng), nên chữ cái in hoa để ở hình doi-xung và trò noi-sai.
+% Không quá 2 câu chọn liền nhau; mỗi màn một câu \cherry riêng.
+% Mỗi trạm 8 câu lấy sao, 2 câu \vuasuc, mọi câu có \goiy; mỗi trạm ít nhất 3 câu điền số có tham số.
+% \cannho: trạm 1 k6-b19:4, k6-b21:1, k6-b21:2; trạm 2 k6-b19:1, k6-b20:3, k6-b22:2; trạm 3 k6-b21:3, k6-b22:1, k6-b22:3.
+% Mã bài: k6-c5-lt1 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đếm trục đối xứng, tính cạnh và diện tích}
+\muctieu{Đếm trục đối xứng của các hình đã học, rồi dùng trục để tính cạnh, chu vi, diện tích.}
+\cannho{k6-b19:4}{Mô tả hình thang cân}
+\cannho{k6-b21:1}{Nhận ra hình có trục đối xứng}
+\cannho{k6-b21:2}{Chỉ ra trục đối xứng}
+\yccd{Nhận biết được trục đối xứng của một hình phẳng. Nhận dạng được tam giác đều, hình vuông, lục giác đều, hình chữ nhật, hình thoi, hình bình hành, hình thang cân. Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt nói trên.}
+\cherry{Lớp 6A gấp thiệp. Gấp tờ giấy vuông sao cho hai nửa khít nhau?}
+\hinhrieng{\hinhmau{luoi}{rong=6; cao=6; hinh=1,1 5,1 5,5 1,5; thao=truc; truc=x=3|y=3|1,1 5,5|1,5 5,1|x=2; dung=a,b,c,d}}
+\lamhinh{Chạm mọi đường gấp cho hai nửa khít nhau!}{Chuẩn! Hình vuông có $4$ trục đối xứng.}{Gập theo đường đó, hai nửa có trùng nhau không?}
+\nhac{e}{Gập theo $e$, hai phần to nhỏ khác nhau.}
+\cherry{Tờ giấy hình chữ nhật thì sao?}
+\begin{thu}{Hình chữ nhật có chiều dài khác chiều rộng có mấy trục đối xứng?}
+\dung{$2$}{Hai đường thẳng nối trung điểm hai cạnh đối.}
+\sai[k6-b21:2]{$4$}{Gập theo đường chéo, hai nửa không khít. Chỉ hai đường nối trung điểm hai cạnh đối là trục.}
+\sai{$1$}{Gập theo chiều dọc được, theo chiều ngang thì sao?}
+\end{thu}
+\cherry{Mỗi hình có mấy trục? Hình bình hành này không phải chữ nhật, hình thoi.}
+% Trò Phân loại (thay câu thử "đếm trục từng hình"): kéo số trục vào đúng hình; 0 cho hình bình hành là chỗ hay nhầm.
+\hinhrieng{\hinhmau{phan-loai}{o=Tam giác đều: 3; o=Hình vuông: 4; o=Lục giác đều: 6; o=Hình thang cân: 1; o=Hình bình hành: 0}}
+\lamhinh{Kéo số trục vào đúng hình!}{Chuẩn! Hình bình hành này không có trục nào.}{Gập thử từng hình trong đầu, đếm các đường gập khít.}
+\nhac{3}{Mỗi trục qua một đỉnh. Hình nào có $3$ đỉnh?}
+\nhac{4}{Hai đường chéo và hai đường nối trung điểm cạnh đối.}
+\nhac{6}{$3$ trục qua đỉnh, $3$ trục qua trung điểm cạnh.}
+\nhac{1}{Chỉ một đường, qua trung điểm hai đáy.}
+\nhac{0}{Gập hình bình hành này theo đường nào cũng không khít.}
+\cherry{Nhiều hình thì đếm từng hình rồi cộng. Xem tớ làm nhé!}
+\vidu{Tấm thiệp dán $2$ hình vuông và $1$ tam giác đều. Các hình đó có tất cả bao nhiêu trục đối xứng?}{Bước 1, đếm trục của mỗi hình (Bài 21). \\ Hình vuông có $4$ trục, tam giác đều có $3$ trục. \\ Bước 2, cộng lại. \\ $2\cdot 4+3=11$ (trục)}
+\cherry{Đến lượt cậu, \ten! Lần này có hình thoi.}
+\begin{thu}{Tấm thiệp dán $1$ hình thoi không là hình vuông và $1$ lục giác đều. Các hình đó có tất cả bao nhiêu trục đối xứng?}
+\dung{$8$}{Hình thoi có $2$ trục, lục giác đều có $6$ trục, $2+6=8$.}
+\sai[k6-b21:2]{$10$}{Hình thoi không là hình vuông chỉ có $2$ trục là hai đường chéo.}
+\sai{$5$}{Lục giác đều có $6$ trục, $3$ qua hai đỉnh đối diện, $3$ qua trung điểm hai cạnh đối diện.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(1, 4)
+%@ dieukien: a != b
+Một tấm thiệp dán ${{a}}$ hình vuông và ${{b}}$ tam giác đều. Các hình đó có tất cả bao nhiêu trục đối xứng?
+\shortans{{{4*a+3*b}}}
+\saithuong{{{a+b}}}{Đó là số hình. Mỗi hình có mấy trục?}
+\saithuong{{{2*a+3*b}}}{Hình vuông có thêm hai trục là hai đường chéo.}
+\saithuong{{{4*a+b}}}{Tam giác đều có $3$ trục, mỗi trục qua một đỉnh.}
+\goiy{Đếm trục của một hình vuông, một tam giác đều, rồi nhân và cộng.}
+\loigiai{Hình vuông có $4$ trục, tam giác đều có $3$ trục. Tất cả có ${{a}}\cdot 4+{{b}}\cdot 3={{4*a+3*b}}$ trục.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+Hình nào sau đây có đúng $2$ trục đối xứng?
+\choice{\True Hình chữ nhật có chiều dài khác chiều rộng}{Hình vuông \sai{Hình vuông có thêm hai trục là hai đường chéo.}}{Tam giác đều \sai{Tam giác đều có $3$ trục, mỗi trục qua một đỉnh.}}{Hình thang cân \sai{Hình thang cân chỉ có $1$ trục, qua trung điểm hai đáy.}}
+\goiy{Đếm trục của từng hình. Đường chéo hình nào là trục?}
+\loigiai{Hình chữ nhật có chiều dài khác chiều rộng có $2$ trục là hai đường thẳng nối trung điểm hai cạnh đối. Hình vuông có $4$ trục, tam giác đều có $3$ trục, hình thang cân có $1$ trục.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(4, 6, 8, 10, 12)
+Gấp tờ giấy hình vuông cạnh ${{a}}$ cm theo hai trục đối xứng là hai đường thẳng nối trung điểm hai cạnh đối, rồi mở ra. Tờ giấy được chia thành $4$ hình vuông nhỏ bằng nhau. Mỗi hình vuông nhỏ có diện tích bao nhiêu xăng-ti-mét vuông?
+\shortans{{{a*a/4}}}
+\saithuong{{{a*a}}}{Đó là diện tích cả tờ giấy.}
+\saithuong{{{a*a/2}}}{Hai đường gấp chia tờ giấy thành mấy phần?}
+\saithuong{{{a/2}}}{Đó là cạnh hình vuông nhỏ. Còn diện tích thì sao?}
+\goiy{Tìm cạnh hình vuông nhỏ trước, rồi tính diện tích.}
+\loigiai{Mỗi đường gấp đi qua trung điểm các cạnh, nên hình vuông nhỏ có cạnh ${{a}}:2={{a/2}}$ (cm). Diện tích mỗi hình vuông nhỏ là ${{a/2}}\cdot{{a/2}}={{a*a/4}}\ (\mathrm{cm}^2)$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(3, 12)
+Hình thoi $ABCD$ không là hình vuông, có cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Đường thẳng $AC$ là một trục đối xứng của hình thoi}{Đường thẳng đi qua trung điểm của $AB$ và trung điểm của $CD$ là một trục đối xứng}{\True Gấp hình thoi theo đường thẳng $BD$ thì $A$ trùng $C$}{Chu vi hình thoi là ${{2*a}}$ cm}
+\goiy{Hình thoi không là hình vuông có trục là những đường nào? Hình thoi có mấy cạnh bằng nhau?}
+\loigiai{Hình thoi không là hình vuông có $2$ trục đối xứng là hai đường chéo $AC$, $BD$. Gấp theo $BD$ thì $A$ trùng $C$. Đường nối trung điểm hai cạnh đối không phải trục. Hình thoi có bốn cạnh bằng nhau nên chu vi là $4\cdot{{a}}={{4*a}}$ (cm).}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: 2*a != b
+Tờ giấy hình chữ nhật $ABCD$ có $AB={{2*a}}$ cm, $BC={{b}}$ cm. Cắt tờ giấy theo trục đối xứng đi qua trung điểm của $AB$ và $CD$, được hai hình chữ nhật bằng nhau. Tính chu vi một hình chữ nhật nhỏ (đơn vị: cm).
+\shortans{{{2*(a+b)}}}
+\saithuong{{{2*(2*a+b)}}}{Đó là chu vi cả tờ giấy. Hình nhỏ dài bao nhiêu?}
+\saithuong{{{a+b}}}{Chu vi bằng hai lần tổng chiều dài và chiều rộng.}
+\goiy{Hình nhỏ dài bằng nửa $AB$, rộng bằng $BC$.}
+\loigiai{Trục đi qua trung điểm của $AB$ nên hình nhỏ có chiều dài ${{2*a}}:2={{a}}$ (cm), chiều rộng ${{b}}$ cm. Chu vi là $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Hình thang cân $ABCD$ có hai đáy $AB$, $CD$. Trục đối xứng của nó là
+\choice{\True đường thẳng đi qua trung điểm của $AB$ và trung điểm của $CD$}{đường thẳng $AC$ \sai{Gấp theo đường chéo, hai phần không khít.}}{đường thẳng đi qua trung điểm của $AD$ và trung điểm của $BC$ \sai{Gấp theo đường này, đáy lớn có trùng đáy nhỏ không?}}{Hình thang cân không có trục đối xứng \sai{Gấp theo đường đi qua trung điểm hai đáy thử xem.}}
+\goiy{Gấp hình thang cân sao cho mỗi đáy gập đôi.}
+\loigiai{Hình thang cân có $1$ trục đối xứng là đường thẳng đi qua trung điểm của hai đáy $AB$ và $CD$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 8)
+%@ c = a + ngaunhien(2, 6)
+%@ x = ngaunhien(4, 10)
+%@ dieukien: 2*x > c - a
+Hình thang cân $ABCD$ có đáy nhỏ $AB={{a}}$ cm, đáy lớn $CD={{c}}$ cm và chu vi ${{a+c+2*x}}$ cm. Gấp theo trục đối xứng thì cạnh bên $AD$ chồng khít lên cạnh bên $BC$. Tính độ dài $AD$ (đơn vị: cm).
+\shortans{{{x}}}
+\saithuong{{{2*x}}}{Đó là tổng hai cạnh bên. Hai cạnh bên bằng nhau.}
+\saithuong{{{c+2*x}}}{Chu vi phải trừ đi cả hai đáy.}
+\goiy{Lấy chu vi trừ hai đáy, được tổng hai cạnh bên bằng nhau.}
+\loigiai{$AD$ chồng khít lên $BC$ nên $AD=BC$. Tổng hai cạnh bên là ${{a+c+2*x}}-{{a}}-{{c}}={{2*x}}$ (cm), nên $AD={{2*x}}:2={{x}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+Hình bình hành $ABCD$ có hai cạnh kề không bằng nhau và không có góc vuông. Hình đó có bao nhiêu trục đối xứng?
+\choice{\True $0$}{$2$ \sai{Gấp theo đường chéo, hai phần có khít không?}}{$1$ \sai{Gấp theo đường nối trung điểm hai cạnh đối, hai phần có khít không?}}{$4$ \sai{Đó là số trục của hình vuông.}}
+\goiy{Gấp thử theo hai đường chéo, theo hai đường nối trung điểm cạnh đối.}
+\loigiai{Gấp hình bình hành như vậy theo đường nào thì hai phần cũng không chồng khít, nên nó không có trục đối xứng.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tâm đối xứng để tính độ dài, diện tích}
+\muctieu{Tìm tâm đối xứng, dùng nó để tính đoạn thẳng, đường chéo, diện tích.}
+\cannho{k6-b19:1}{Mô tả hình chữ nhật}
+\cannho{k6-b20:3}{Tính diện tích hình thoi}
+\cannho{k6-b22:2}{Chỉ ra tâm đối xứng}
+\yccd{Nhận biết được tâm đối xứng của một hình phẳng. Mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của hình chữ nhật, hình thoi, hình bình hành, lục giác đều. Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt nói trên.}
+\cherry{Bảng quay quanh một cái đinh. Đinh ở đâu để quay nửa vòng vẫn khít?}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(5,0),C(5,3),D(0,3),O(2.5,1.5),M(2.5,0); doan=AB,BC,CD,DA,AC,BD; thao=chon; dung=diem:O; chon=diem}}
+\lamhinh{Chạm chỗ đóng đinh!}{Chuẩn! $O$ là tâm đối xứng, giao điểm hai đường chéo.}{Quay nửa vòng quanh điểm đó, $A$ phải tới $C$.}
+\nhac{diem:M}{Quay nửa vòng quanh $M$, bảng bị lật xuống dưới.}
+\nhac{diem:A}{Quay quanh một góc bảng, bảng đi chỗ khác mất.}
+\cherry{Đinh ở $O$. Đường chéo $AC$ dài $10$ cm.}
+\begin{thu}{$OA$ dài bao nhiêu xăng-ti-mét?}
+\dung{$5$}{Quay nửa vòng, $A$ tới $C$ nên $O$ là trung điểm của $AC$. $OA=10:2=5$.}
+\sai[k6-b22:2]{$10$}{Đó là cả đường chéo $AC$. $O$ nằm ở đâu trên $AC$?}
+\sai{$20$}{$OA$ chỉ là một phần của $AC$.}
+\end{thu}
+\cherry{Còn $OB$ thì sao?}
+\begin{thu}{$OB$ dài bao nhiêu xăng-ti-mét?}
+\dung{$5$}{Hai đường chéo hình chữ nhật bằng nhau nên $BD=10$ cm. $O$ là trung điểm của $BD$ nên $OB=5$ cm.}
+\sai[k6-b19:1]{Chưa tính được}{Hình chữ nhật có hai đường chéo bằng nhau. $BD$ dài bao nhiêu?}
+\sai{$10$}{Đó là cả đường chéo $BD$. $O$ là trung điểm của nó.}
+\end{thu}
+\cherry{Quay bảng nửa vòng quanh $O$, cái gì tới chỗ nào?}
+% Trò Nối ý (thay câu thử "quay nửa vòng, A tới đâu"): ghép điểm với điểm, cạnh với cạnh; cặp bẫy AD với CB (không phải BC theo thứ tự).
+\hinhrieng{\hinhmau{noi-y}{cap=A|C; cap=B|D; cap=AB|CD; cap=AD|CB}}
+\lamhinh{Nối: quay nửa vòng, thẻ này tới chỗ thẻ kia!}{Chuẩn! Quay nửa vòng quanh $O$, $A$ tới $C$, $B$ tới $D$.}{Đi từ điểm qua $O$, thêm một đoạn dài bằng thế.}
+\nhac{A}{$A$, $O$ và điểm đó phải thẳng hàng.}
+\nhac{B}{$B$, $O$ và điểm đó phải thẳng hàng.}
+\nhac{AB}{$A$ tới $C$, $B$ tới $D$. Cạnh $AB$ tới cạnh nào?}
+\nhac{AD}{$A$ tới $C$, $D$ tới $B$. Cạnh $AD$ tới cạnh nào?}
+\cherry{Biết nửa đường chéo là tính được diện tích. Xem tớ làm nhé!}
+\vidu{Hình thoi $ABCD$ có tâm đối xứng $O$, $OA=3$ cm, $OB=2$ cm. Tính diện tích hình thoi.}{Bước 1, tìm hai đường chéo (Bài 22). \\ $O$ là trung điểm của $AC$ và của $BD$ \\ $AC=2\cdot 3=6$ (cm), $BD=2\cdot 2=4$ (cm) \\ Bước 2, tính diện tích (Bài 20). \\ $S=\dfrac{1}{2}\cdot 6\cdot 4=12\ (\mathrm{cm}^2)$}
+\cherry{Đến lượt cậu, \ten! Lần này biết cả đường chéo $AC$.}
+\begin{thu}{Hình thoi $ABCD$ có tâm đối xứng $O$, $AC=10$ cm, $OB=3$ cm. Diện tích hình thoi là?}
+\dung{$30\ \mathrm{cm}^2$}{$BD=2\cdot 3=6$ (cm), $S=\dfrac{1}{2}\cdot 10\cdot 6=30\ (\mathrm{cm}^2)$.}
+\sai[k6-b20:3]{$60\ \mathrm{cm}^2$}{Diện tích hình thoi bằng nửa tích hai đường chéo. Còn chia $2$.}
+\sai{$15\ \mathrm{cm}^2$}{$OB$ mới là nửa đường chéo $BD$. $BD$ dài bao nhiêu?}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 12)
+Hình chữ nhật $ABCD$ có tâm đối xứng $O$ và đường chéo $AC={{2*a}}$ cm. Tính độ dài $OB$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là cả đường chéo. $O$ là trung điểm của $BD$.}
+\saithuong{{{4*a}}}{$OB$ chỉ là một phần của đường chéo $BD$.}
+\goiy{Hai đường chéo hình chữ nhật bằng nhau. $O$ là trung điểm của mỗi đường chéo.}
+\loigiai{Hai đường chéo hình chữ nhật bằng nhau nên $BD=AC={{2*a}}$ cm. $O$ là trung điểm của $BD$ nên $OB={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+Tâm đối xứng của hình thoi $ABCD$ là
+\choice{\True giao điểm của hai đường chéo $AC$ và $BD$}{đỉnh $A$ \sai{Quay nửa vòng quanh $A$, hình đi chỗ khác.}}{trung điểm của cạnh $AB$ \sai{Quay nửa vòng quanh điểm này, $A$ tới $B$ nhưng $C$ đi đâu?}}{Hình thoi không có tâm đối xứng \sai{Hình thoi cũng là hình bình hành.}}
+\goiy{Hình thoi cũng là hình bình hành. Tâm của hình bình hành ở đâu?}
+\loigiai{Quay hình thoi nửa vòng quanh giao điểm hai đường chéo thì $A$ tới $C$, $B$ tới $D$, hình chồng khít với chính nó. Vậy tâm đối xứng là giao điểm của $AC$ và $BD$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b && b != 3*a
+Hình bình hành $ABCD$ có tâm đối xứng $O$, $OA={{a}}$ cm, $OB={{b}}$ cm. Tính tổng độ dài hai đường chéo $AC+BD$ (đơn vị: cm).
+\shortans{{{2*(a+b)}}}
+\saithuong{{{a+b}}}{Đó là $OA+OB$. $AC$ gồm hai đoạn bằng $OA$.}
+\saithuong{{{4*a}}}{Hai đường chéo hình bình hành có thể không bằng nhau. Tính riêng $BD$ từ $OB$.}
+\goiy{$O$ là trung điểm của mỗi đường chéo. Tính $AC$, $BD$ rồi cộng.}
+\loigiai{$O$ là trung điểm của $AC$ và của $BD$ nên $AC=2\cdot{{a}}={{2*a}}$ (cm), $BD=2\cdot{{b}}={{2*b}}$ (cm). Vậy $AC+BD={{2*(a+b)}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(2, 8)
+%@ dieukien: a != b
+Hình thoi $ABCD$ có tâm đối xứng $O$, $OA={{a}}$ cm, $OB={{b}}$ cm. Tính diện tích hình thoi theo xăng-ti-mét vuông.
+\shortans{{{2*a*b}}}
+\saithuong{{{4*a*b}}}{Diện tích hình thoi bằng nửa tích hai đường chéo. Còn chia $2$.}
+\saithuong{{{a*b}}}{$OA$, $OB$ mới là nửa đường chéo. Tính $AC$, $BD$ trước.}
+\goiy{Tính hai đường chéo từ $OA$, $OB$, rồi lấy nửa tích hai đường chéo.}
+\loigiai{$AC=2\cdot{{a}}={{2*a}}$ (cm), $BD=2\cdot{{b}}={{2*b}}$ (cm). Diện tích là $\dfrac{1}{2}\cdot{{2*a}}\cdot{{2*b}}={{2*a*b}}\ (\mathrm{cm}^2)$.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 12)
+Lục giác đều $ABCDEF$ có cạnh ${{a}}$ cm, tâm đối xứng là $O$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $OA={{a}}$ cm}{Quay hình nửa vòng quanh $O$ thì $B$ tới $D$}{\True $AD={{2*a}}$ cm}{Chu vi lục giác đều là ${{5*a}}$ cm}
+\goiy{Lục giác đều ghép từ $6$ tam giác đều chung đỉnh $O$. Quay nửa vòng thì mỗi đỉnh tới đỉnh đối diện.}
+\loigiai{Lục giác đều ghép từ $6$ tam giác đều cạnh ${{a}}$ cm chung đỉnh $O$, nên $OA=OD={{a}}$ cm và $AD={{2*a}}$ cm. Quay nửa vòng quanh $O$ thì $B$ tới đỉnh đối diện là $E$. Chu vi là $6\cdot{{a}}={{6*a}}$ (cm).}
+\end{extf}
+
+\begin{ex}
+Điểm nào là tâm đối xứng của hình tròn có đường kính $AB$?
+\choice{\True Trung điểm của $AB$}{Điểm $A$ \sai{Quay nửa vòng quanh $A$, hình tròn đi chỗ khác.}}{Mọi điểm trên đường tròn \sai{Quay quanh một điểm trên đường tròn, hình có về chỗ cũ không?}}{Hình tròn không có tâm đối xứng \sai{Quay nửa vòng quanh tâm hình tròn thử xem.}}
+\goiy{Tâm hình tròn nằm ở đâu trên đường kính?}
+\loigiai{Tâm đối xứng của hình tròn là tâm của nó. Tâm nằm giữa đường kính $AB$, tức là trung điểm của $AB$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 15)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: a != b
+Hình bình hành $ABCD$ có chu vi ${{2*(a+b)}}$ cm và $AB={{a}}$ cm. Quay hình nửa vòng quanh tâm đối xứng thì $AB$ chồng khít lên $CD$, $AD$ chồng khít lên $CB$. Tính độ dài $AD$ (đơn vị: cm).
+\shortans{{{b}}}
+\saithuong{{{a+2*b}}}{Chu vi phải trừ cả $AB$ và $CD$.}
+\saithuong{{{a}}}{Đó là $AB$. $AD$ là cạnh kề với $AB$.}
+\goiy{$CD=AB$, $CB=AD$. Lấy chu vi trừ $AB$, $CD$ rồi chia đôi.}
+\loigiai{$CD=AB={{a}}$ cm và $CB=AD$. Tổng $AD+CB={{2*(a+b)}}-2\cdot{{a}}={{2*b}}$ (cm), nên $AD={{b}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+Quay hình bình hành $ABCD$ nửa vòng quanh tâm đối xứng $O$. Điểm $M$ nằm trên cạnh $AB$ thì tới điểm $N$ nằm trên cạnh nào?
+\choice{\True $CD$}{$AB$ \sai{Quay nửa vòng, $A$ tới $C$, $B$ tới $D$. Cạnh $AB$ tới đâu?}}{$BC$ \sai{$M$, $O$, $N$ thẳng hàng. Đường thẳng $MO$ cắt cạnh nào ở phía bên kia?}}{$AD$ \sai{Cạnh $AB$ tới cạnh đối diện, không tới cạnh kề.}}
+\goiy{Quay nửa vòng thì $A$ tới đâu, $B$ tới đâu?}
+\loigiai{Quay nửa vòng quanh $O$ thì $A$ tới $C$, $B$ tới $D$, nên cạnh $AB$ tới cạnh $CD$. Điểm $M$ trên $AB$ tới điểm $N$ trên $CD$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xét cả trục và tâm đối xứng quanh ta}
+\muctieu{Xét một hình có trục, có tâm đối xứng không: chữ cái, bông tuyết, ngôi sao, mặt tiền ngôi nhà.}
+\cannho{k6-b21:3}{Tìm trục đối xứng trong tự nhiên}
+\cannho{k6-b22:1}{Nhận ra hình có tâm đối xứng}
+\cannho{k6-b22:3}{Phân loại trục và tâm đối xứng}
+\yccd{Nhận biết được trục đối xứng, tâm đối xứng của một hình phẳng. Nhận biết được những hình phẳng trong tự nhiên có trục đối xứng, có tâm đối xứng (khi quan sát trên hình ảnh 2 chiều). Nhận biết được tính đối xứng trong Toán học, tự nhiên, nghệ thuật, kiến trúc. Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đối xứng.}
+\cherry{Lớp 6A làm biển tên bằng chữ in hoa. Gấp trước nhé!}
+\hinhrieng{\hinhmau{doi-xung}{hinh=H,O,A,T,N,S; hoi=truc; dung=H,O,A,T}}
+\lamhinh{Lượt 1, chạm chữ có trục đối xứng!}{Chuẩn!}{Gập đôi chữ theo chiều dọc hoặc ngang thử xem.}
+\nhac{N}{Gập chữ N thế nào cũng không trùng.}
+\nhac{S}{Gập chữ S thế nào cũng không trùng.}
+\cherry{Giờ quay nửa vòng nhé!}
+\hinhrieng{\hinhmau{doi-xung}{hinh=H,O,A,T,N,S; hoi=tam; dung=H,O,N,S}}
+\lamhinh{Lượt 2, chạm chữ có tâm đối xứng!}{Đúng rồi!}{Quay nửa vòng, chữ có y nguyên không?}
+\nhac{A}{Quay nửa vòng, chữ A bị lộn ngược.}
+\nhac{T}{Quay nửa vòng, chữ T bị lộn ngược.}
+\cherry{Chữ nào được chạm ở cả hai lượt?}
+\begin{thu}{Chữ nào vừa có trục đối xứng vừa có tâm đối xứng?}
+\dung{H}{Gập đôi khít, quay nửa vòng cũng y nguyên.}
+\sai{A}{Chữ A có trục, nhưng quay nửa vòng thì lộn ngược.}
+\sai{N}{Chữ N có tâm, nhưng gập thế nào cũng không khít.}
+\end{thu}
+\cherry{Bốn bạn nói về chữ S, chữ O trong SOS. Ai nói sai?}
+% Trò Ai nói sai? (thay một câu thử): mỗi bạn nói trục hoặc tâm của S, O; bẫy "S có trục", "O chỉ có trục".
+\hinhrieng{\hinhmau{noi-sai}{de=SOS; ban=An: Chữ S có tâm đối xứng; ban=!Bình: Chữ S có trục đối xứng; ban=Chi: Chữ O có cả trục và tâm; ban=!Dũng: Chữ O chỉ có trục}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Cả chữ SOS quay nửa vòng vẫn đọc là SOS.}{Xét từng chữ, gập rồi quay.}
+\nhac{An}{Quay chữ S nửa vòng thử xem.}
+\nhac{Bình}{Gập chữ S theo chiều dọc, chiều ngang, hai nửa có khít?}
+\nhac{Chi}{Gập chữ O, rồi quay nửa vòng thử xem.}
+\nhac{Dũng}{Quay chữ O nửa vòng, có y nguyên không?}
+\cherry{Thiên nhiên cũng có đối xứng!}
+\hinhrieng{\hinhmau{doi-xung}{hinh=la,bong-tuyet,chong-chong,sao; hoi=tam; dung=bong-tuyet,chong-chong}}
+\lamhinh{Chạm các hình có tâm đối xứng!}{Chuẩn! Bông tuyết và chong chóng quay nửa vòng vẫn y nguyên.}{Quay nửa vòng, hình có trùng chính nó không?}
+\nhac{la}{Quay nửa vòng, cuống lá chạy lên trên.}
+\nhac{sao}{Quay nửa vòng, cánh trên của ngôi sao chạy xuống dưới.}
+\cherry{Mặt tiền ngôi nhà có trục $d$ ở giữa.}
+\hinhrieng{\hinhmau{hinh-hoc}{diem=A(0,0),B(6,0),C(6,3),D(3,5),E(0,3),M(3,0),P(1,1.5),Q(5,1.5),R(4,1.5); doan=AB,BC,CD,DE,EA; duong=DM:d:dut; thao=chon; dung=diem:Q; chon=diem}}
+\lamhinh{Cửa sổ $P$ gấp theo $d$ thì tới điểm nào?}{Chuẩn! $P$ và $Q$ cùng cách trục $2$ ô.}{Đếm xem $P$ cách trục mấy ô.}
+\nhac{diem:R}{$R$ cách trục $1$ ô, còn $P$ cách trục mấy ô?}
+\nhac{diem:P}{Gấp theo $d$, $P$ sang bên kia trục.}
+\cherry{Xét cả trục lẫn tâm. Xem tớ làm nhé!}
+\vidu{Bông tuyết có $6$ cánh giống nhau xếp đều. Nó có trục đối xứng không? Có tâm đối xứng không?}{Bước 1, gấp theo đường qua hai cánh đối diện (Bài 21). \\ Hai nửa khít nhau, nên có trục đối xứng. \\ Bước 2, quay nửa vòng quanh điểm giữa (Bài 22). \\ Mỗi cánh tới cánh đối diện, nên có tâm đối xứng. \\ Bông tuyết có cả trục và tâm đối xứng.}
+\cherry{Đến lượt cậu, \ten! Lần này cánh lẻ.}
+\begin{thu}{Ngôi sao có $5$ cánh giống nhau xếp đều thì sao?}
+\dung{Chỉ có trục}{Gấp theo đường qua một cánh thì khít. Quay nửa vòng, cánh trên chạy xuống chỗ khe giữa hai cánh.}
+\sai[k6-b22:3]{Có cả trục và tâm}{$5$ cánh là số lẻ. Quay nửa vòng, cánh trên có tới đúng một cánh không?}
+\sai{Chỉ có tâm}{Gấp theo đường qua một cánh và nhụy giữa thử xem.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): số trục (trạm 1) → đường chéo hình thoi (trạm 2) → đếm chữ có trục (trạm 3);
+% không dùng lại phép tính đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=$3$ tam giác đều có $a$ trục, tìm $a$|9|3, 6; cau=Thoi tâm $O$, $OA=a$, $AC=b$, tìm $b$|18|9, 36; cau=$b$ chữ H, $b$ chữ N, mấy chữ có trục?|18|36, 0}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã ôn xong trục và tâm đối xứng.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Mỗi tam giác đều có $3$ trục, mỗi trục qua một đỉnh.}
+\nhac{2}{$O$ là trung điểm của $AC$.}
+\nhac{3}{Chữ N có trục đối xứng không?}
+
+\begin{ex}
+\vuasuc
+Chữ cái in hoa nào sau đây vừa có trục đối xứng vừa có tâm đối xứng?
+\choice{\True X}{A \sai{Chữ A có trục, nhưng quay nửa vòng thì lộn ngược.}}{N \sai{Chữ N có tâm, nhưng gập thế nào cũng không khít.}}{T \sai{Chữ T có trục, nhưng quay nửa vòng thì lộn ngược.}}
+\goiy{Gập từng chữ để xét trục, rồi quay nửa vòng để xét tâm.}
+\loigiai{Chữ X gập theo đường dọc hay đường ngang đều khít, quay nửa vòng cũng y nguyên. Chữ A, T chỉ có trục, chữ N chỉ có tâm.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 6)
+%@ dieukien: a != b
+Biển tên có ${{a}}$ chữ H và ${{b}}$ chữ T (chữ in hoa). Có bao nhiêu chữ có tâm đối xứng?
+\shortans{{{a}}}
+\saithuong{{{a+b}}}{Quay chữ T nửa vòng, có y nguyên không?}
+\saithuong{{{b}}}{Quay chữ H nửa vòng thử xem.}
+\goiy{Quay nửa vòng từng loại chữ, chữ nào y nguyên?}
+\loigiai{Chữ H có tâm đối xứng, chữ T quay nửa vòng thì lộn ngược. Có ${{a}}$ chữ có tâm đối xứng.}
+\end{exfb}
+
+\begin{exfb}
+Trong các chữ cái in hoa H, O, X, N, S, A, T, M, có bao nhiêu chữ vừa có trục đối xứng vừa có tâm đối xứng?
+\shortans{3}
+\saithuong{5}{Chữ N, S chỉ có tâm, gập thế nào cũng không khít.}
+\saithuong{6}{Chữ A, T, M chỉ có trục, quay nửa vòng thì lộn ngược.}
+\goiy{Lọc chữ có trục trước, rồi xem chữ nào trong đó có tâm.}
+\loigiai{Chữ có trục: H, O, X, A, T, M. Trong đó chữ có cả tâm: H, O, X. Có $3$ chữ.}
+\end{exfb}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 6)
+Một bông hoa có ${{2*k}}$ cánh giống nhau xếp đều quanh nhụy, đánh số lần lượt $1$, $2$, $3$, … theo một chiều. Quay bông hoa nửa vòng quanh nhụy thì cánh số $1$ tới chỗ cánh số mấy?
+\shortans{{{k+1}}}
+\saithuong{{{k}}}{Nửa vòng là đi qua ${{k}}$ cánh, tính từ cánh số $1$.}
+\saithuong{{{2*k}}}{Đó là cánh sát cạnh cánh số $1$. Nửa vòng thì phải tới cánh đối diện.}
+\goiy{Nửa vòng thì đi qua một nửa số cánh, tới cánh đối diện.}
+\loigiai{Bông hoa có ${{2*k}}$ cánh, quay nửa vòng thì mỗi cánh đi qua ${{2*k}}:2={{k}}$ cánh. Cánh số $1$ tới chỗ cánh số $1+{{k}}={{k+1}}$, là cánh đối diện.}
+\end{exfb}
+
+\begin{extf}
+%@ k = chon(2, 4)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Bông hoa có ${{2*k}}$ cánh giống nhau xếp đều có cả trục và tâm đối xứng}{Chiếc lá có tâm đối xứng}{\True Mặt tiền cân đối của nhiều ngôi nhà, ngôi đình có trục đối xứng}{Ngôi sao có $5$ cánh giống nhau xếp đều có tâm đối xứng}
+\goiy{Gập để xét trục, quay nửa vòng để xét tâm.}
+\loigiai{Bông hoa ${{2*k}}$ cánh đều có trục qua hai cánh đối diện, quay nửa vòng thì mỗi cánh tới cánh đối diện, nên có cả trục và tâm. Chiếc lá chỉ có trục là gân giữa, quay nửa vòng thì cuống lá chạy lên trên. Mặt tiền cân đối có trục đối xứng ở giữa. Ngôi sao $5$ cánh chỉ có trục, quay nửa vòng thì cánh trên tới khe giữa hai cánh.}
+\end{extf}
+
+\begin{ex}
+Viết cả từ bằng chữ in hoa rồi quay cả từ nửa vòng. Từ nào vẫn đọc như cũ?
+\choice{\True SOS}{TOT \sai{Quay nửa vòng, chữ T bị lộn ngược.}}{MOM \sai{Quay nửa vòng, chữ M thành chữ gì?}}{HAH \sai{Quay nửa vòng, chữ A bị lộn ngược.}}
+\goiy{Mỗi chữ trong từ phải có tâm đối xứng, và từ đọc xuôi, đọc ngược như nhau.}
+\loigiai{Quay cả từ nửa vòng thì thứ tự chữ đảo lại và mỗi chữ quay nửa vòng. Chữ S, O có tâm đối xứng và SOS đọc ngược vẫn là SOS. Các từ kia có chữ T, M, A không có tâm đối xứng.}
+\end{ex}
+
+\begin{exfb}
+%@ h = ngaunhien(6, 12)
+%@ d = ngaunhien(1, h - 1)
+Mặt tiền một ngôi nhà rộng ${{2*h}}$ m, có trục đối xứng là đường thẳng đứng ở chính giữa. Cửa sổ bên trái cách mép trái ${{d}}$ m. Gấp theo trục thì nó chồng khít lên cửa sổ bên phải. Cửa sổ bên phải cách mép trái bao nhiêu mét?
+\shortans{{{2*h-d}}}
+\saithuong{{{d}}}{Đó là khoảng cách tới mép phải. Hỏi tới mép trái.}
+\saithuong{{{h}}}{Đó là chỗ của trục, ở chính giữa.}
+\goiy{Cửa sổ phải cách mép phải ${{d}}$ m. Lấy chiều rộng trừ đi.}
+\loigiai{Gấp theo trục thì mép trái trùng mép phải, cửa sổ trái trùng cửa sổ phải. Vậy cửa sổ phải cách mép phải ${{d}}$ m, cách mép trái ${{2*h}}-{{d}}={{2*h-d}}$ (m).}
+\end{exfb}
+
+\begin{ex}
+Hình nào sau đây có tâm đối xứng nhưng không có trục đối xứng?
+\choice{\True Chong chóng $4$ cánh giống nhau, xoay cùng chiều}{Bông tuyết có $6$ cánh giống nhau xếp đều \sai{Gấp theo đường qua hai cánh đối diện thì sao?}}{Ngôi sao có $5$ cánh giống nhau xếp đều \sai{Quay nửa vòng, cánh trên tới đâu?}}{Hình thang cân \sai{Quay nửa vòng, đáy lớn lên trên rồi.}}
+\goiy{Loại hình không có tâm trước, rồi loại hình có trục.}
+\loigiai{Chong chóng quay nửa vòng vẫn y nguyên nhưng gập thế nào cũng không khít. Bông tuyết có cả hai, ngôi sao $5$ cánh và hình thang cân chỉ có trục.}
+\end{ex}
+\end{tram}

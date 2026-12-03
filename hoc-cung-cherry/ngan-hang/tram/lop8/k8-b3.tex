@@ -1,36 +1,74 @@
 % =====================================================================
-% Toán 8 · Bài 3 (KNTT): Phép cộng và phép trừ đa thức. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md. Lời Cherry ít chữ nhất có thể.
-% Hình: hình mẫu đẳng thức \hinhmau{dang-thuc}: trạm 1 (chạm hạng tử đồng dạng), trạm 2 (bỏ ngoặc đổi dấu), trạm 3 (M + A = B → M = B − A).
-% Mỗi trạm: chat ngắn (thẻ kiến thức → Thử ngay) + 5 câu lấy sao (1 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k8-b3) khi hợp kỹ năng trạm, thêm câu mới.
+% Toán 8 · Bài 3 (KNTT): Phép cộng và phép trừ đa thức. Soạn lại 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md)
+% và chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md). 3 trạm theo khung docs/ban-do-tram/khung-tram/k8.md.
+% Câu chuyện xuyên suốt: Mai và Hà mua vở (giá x nghìn đồng) và bút (giá y nghìn đồng).
+%   Trạm 1: Mai trả A = 3x + 2y, Hà trả B = 2x + 5y → cả hai trả bao nhiêu? Tự tính 5x + 7y (thu gọn, đã học k8-b2),
+%           rồi hình dang-thuc viết từng bước (bỏ ngoặc → gộp), mới đưa thẻ Cộng hai đa thức.
+%   Trạm 2: Mai trả 5x + 4y, Hà trả 2x + y → Mai trả nhiều hơn bao nhiêu? Tự tính 3x + 3y (vở hơn 3x, bút hơn 3y),
+%           rồi hình dang-thuc chỉ chỗ đổi dấu khi bỏ ngoặc có dấu trừ (đã học k6-b15:2), mới đưa thẻ Trừ hai đa thức.
+%   Trạm 3: "tớ nghĩ một số, cộng 5 được 8" → khép vòng trạm 1: cả hai trả 5x + 7y, Mai trả 3x + 2y → Hà trả 2x + 5y
+%           (M + A = B thì M = B − A), rồi thẻ Tìm đa thức chưa biết.
+% Nguyên mẫu: cả ba trạm B (quy tắc biến đổi), lối vào (a) giàn giáo từ thu gọn đa thức, bỏ ngoặc, tìm số hạng chưa biết.
+% Hình (app tự vẽ, không TikZ): do-vat (vở, bút của Mai, Hà) trạm 1, 2; dang-thuc (các bước) cả ba trạm.
+% Trò Góc đố mỗi trạm (thay một câu thử cùng kĩ năng): trạm 1 "Thẻ gộp" (the-gop, gộp hạng tử sau khi bỏ ngoặc);
+% trạm 2 "Ai nói sai?" (noi-sai, bẫy quên đổi dấu hạng tử âm khi bỏ ngoặc có dấu trừ); trạm 3 "Lật thẻ" (lat-the, M+A=B và M-A=B ↔ M);
+% Két sắt cuối bài (ket-sat, cuối trạm 3): cộng → trừ → tìm M, câu sau dùng đáp số câu trước, không dùng lại phép tính trong trạm.
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): mỗi trạm có chạm hạng tử trên hình dang-thuc và một trò.
+% Mỗi trạm 8 câu lấy sao (1–2 \vuasuc), mọi câu có \goiy; mỗi trạm ít nhất 2 câu điền số có tham số mà đáp số đổi theo tham số.
+% Câu lấy sao lấy lại từ bản cũ (30/11/2026) khi hợp kĩ năng trạm, thêm câu mới. Thẻ lythuyet dùng đúng câu thẻ trong trạm.
 % Mã bài: k8-b3 · phan: dai-so
 % =====================================================================
 \chude{Phép cộng và phép trừ đa thức}
 
 \begin{lythuyet}
-\quytac{Cộng hai đa thức}{Viết hai đa thức thành tổng, bỏ dấu ngoặc rồi thu gọn đa thức nhận được.}
-\quytac{Trừ hai đa thức}{Viết hiệu hai đa thức. Bỏ dấu ngoặc có dấu "$-$" đằng trước thì đổi dấu mọi hạng tử trong ngoặc, rồi thu gọn.}
-\luuy{Phép cộng đa thức có tính chất giao hoán và kết hợp như phép cộng các số.}
-\vidu{Cho $A=x^2+2xy$, $B=3x^2-xy$. Tính $A-B$.}{$A-B=x^2+2xy-3x^2+xy=-2x^2+3xy$.}
+\quytac{Cộng hai đa thức}{Để cộng hai đa thức, ta viết tổng của chúng, mỗi đa thức trong một dấu ngoặc, rồi bỏ dấu ngoặc và thu gọn đa thức nhận được.}
+\quytac{Trừ hai đa thức}{Để trừ hai đa thức, ta viết hiệu của chúng, mỗi đa thức trong một dấu ngoặc, rồi bỏ dấu ngoặc (đổi dấu mọi hạng tử của đa thức thứ hai) và thu gọn đa thức nhận được.}
+\quytac{Bỏ ngoặc có dấu trừ}{Bỏ dấu ngoặc có dấu $-$ đằng trước thì đổi dấu mọi hạng tử trong ngoặc, kể cả hạng tử mang dấu $-$, như $-(x-2y)=-x+2y$.}
+\quytac{Tìm đa thức chưa biết}{Với các đa thức $A$, $B$ đã biết, nếu $M+A=B$ thì $M=B-A$; nếu $M-A=B$ thì $M=B+A$.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Cộng hai đa thức}
-\muctieu{Bỏ ngoặc rồi gộp hạng tử đồng dạng để tính tổng hai đa thức.}
-\yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\cherry{Chào \ten! Hai luống có diện tích $A$, $B$ (m$^2$). Cả vườn bao nhiêu?}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=A + B = (x^2+2xy) + (3x^2−xy); dong2=A + B = x^2 + 2xy + 3x^2 - xy; dong3=A + B = 4x^2 + xy; mui1=bỏ ngoặc; mui2=gộp hạng tử đồng dạng}}
+\muctieu{Bỏ ngoặc rồi gộp các hạng tử đồng dạng để cộng hai đa thức.}
+\cannho{k8-b2:2}{Thu gọn đa thức}
+\cannho{k8-b2:3}{Tìm bậc của đa thức}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
+\yccd{Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản.}
+\cherry{Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng.}
+\hinhrieng{\hinhmau{do-vat}{hang=Mai: 3 vo x, 2 but y; hang=Hà: 2 vo x, 5 but y}}
+\begin{thu}{Mai trả $A=3x+2y$, Hà trả $B=2x+5y$. Cả hai trả bao nhiêu?}
+\dung{$5x+7y$}{Tiền vở $3x+2x=5x$, tiền bút $2y+5y=7y$.}
+\sai{$12xy$}{Tiền vở, tiền bút khác loại, không gộp được.}
+\sai{$5x^2+7y^2$}{Cộng hạng tử đồng dạng thì giữ nguyên phần biến.}
+\end{thu}
+\cherry{Viết từng bước nhé. Hạng tử nào gộp với $3x$?}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=A + B = (3x + 2y) + (2x + 5y); dong2=A + B = 3x + 2y + 2x + 5y; dong3=A + B = 5x + 7y; mui1=bỏ ngoặc; mui2=gộp hạng tử đồng dạng}}
 \trangthai{dong=2; to=2p1:cam}
-\chamhinh{Chạm hạng tử đồng dạng với $x^2$!}{2p3}{Chuẩn! Cùng phần biến $x^2$.}{Cùng phần biến $x^2$ nhé!}
-\nhac{2p2}{Phần biến $xy$ mà!}
-\nhac{2p4}{Phần biến $xy$ mà!}
+\chamhinh{Chạm hạng tử gộp được với $3x$!}{2p3}{Chuẩn! $3x$ và $2x$ cùng là tiền vở.}{Tìm hạng tử cùng phần biến $x$.}
+\nhac{2p2}{Đó là tiền bút, phần biến $y$!}
+\nhac{2p4}{Đó là tiền bút, phần biến $y$!}
 \saukhitra{dong=3; to=2p3:cam,2p2:lam,2p4:lam,3p1:cam,3p2:lam}
-\quytac{Cộng đa thức}{Cộng hai đa thức: viết tổng hai đa thức, bỏ dấu ngoặc rồi gộp các hạng tử đồng dạng.}
-\begin{thu}{$(2x+y)+(x-3y)=\ldots$}
-\dung{$3x-2y$}{$2x+x=3x$; $y-3y=-2y$.}
-\sai{$3x+4y$}{$y-3y$ ra bao nhiêu?}
-\sai{$x-2y$}{$2x+x$ bằng mấy?}
+\cherry{Cậu vừa cộng hai đa thức đấy!}
+\quytac{Cộng hai đa thức}{Để cộng hai đa thức, ta viết tổng của chúng, mỗi đa thức trong một dấu ngoặc, rồi bỏ dấu ngoặc và thu gọn đa thức nhận được.}
+\cherry{Dấu $+$ trước ngoặc thì bỏ ngoặc thế nào?}
+\begin{thu}{Bỏ ngoặc trong $(x^2+3xy)+(2x^2-xy)$ được?}
+\dung{$x^2+3xy+2x^2-xy$}{Dấu $+$ đằng trước thì các hạng tử giữ nguyên dấu.}
+\sai{$x^2+3xy+2x^2+xy$}{$-xy$ đã đổi dấu. Dấu $+$ đằng trước thì giữ nguyên dấu mọi hạng tử.}
+\sai{$x^2+3xy-2x^2+xy$}{Dấu $+$ đằng trước thì không đổi dấu hạng tử nào.}
+\end{thu}
+\cherry{Giờ gộp thẻ để thu gọn nhé! Dấu đi theo hạng tử.}
+% Trò Thẻ gộp (02/12/2026, thay câu thử "Thu gọn x^2+3xy+2x^2-xy"): gộp thẻ cùng phần biến; x^2 có hệ số 1, thẻ -xy làm hệ số giảm.
+\hinhrieng{\hinhmau{the-gop}{the=x^2, 3xy, 2x^2, -xy}}
+\lamhinh{Kéo thẻ chồng lên thẻ khác để gộp!}{Chuẩn! Tổng là $3x^2+2xy$.}{Chỉ gộp hai thẻ có phần biến giống hệt nhau.}
+\nhac{khac}{Hai thẻ khác phần biến, không gộp được!}
+\cherry{Có hạng tử triệt tiêu nhau thì sao? Xem tớ làm nhé!}
+\vidu{Tính $(x^2y-2xy+3)+(-x^2y+5xy-1)$.}{Bỏ ngoặc, rồi nhóm các hạng tử đồng dạng. \\ $x^2y-2xy+3-x^2y+5xy-1$ \\ $=(x^2y-x^2y)+(-2xy+5xy)+(3-1)$ \\ $=3xy+2$}
+\cherry{Đến lượt cậu, \ten! Có hạng tử chỉ ở một đa thức.}
+\begin{thu}{Tính $(x^2-3xy+y^2)+(-x^2+xy)$.}
+\dung{$-2xy+y^2$}{$x^2-x^2=0$; $-3xy+xy=-2xy$; còn $y^2$.}
+\sai[k8-b2:2]{$2x^2-2xy+y^2$}{$x^2$ và $-x^2$ gộp lại bằng $0$.}
+\sai{$-4xy+y^2$}{$-3xy+xy$ bằng $(-3+1)xy$.}
+\sai{$-2xy$}{Hạng tử $y^2$ đi đâu rồi?}
 \end{thu}
 
 \begin{ex}
@@ -41,9 +79,23 @@
 %@ d = ngaunhien(2, 9)
 %@ dieukien: abs(b - d) > 1 && abs(a + c + b - d) > 1
 Tính $({{a}}x+{{b}}y)+({{c}}x-{{d}}y)$.
-\choice{\True ${{a+c}}x{{+(b-d)}}y$}{${{a+c}}x+{{b+d}}y$ \sai{Hạng tử $-{{d}}y$ mang dấu gì?}}{${{a+c+b-d}}xy$ \sai{$x$ và $y$ có đồng dạng không?}}{${{a+c}}x^2{{+(b-d)}}y^2$ \sai{Cộng hạng tử đồng dạng: số mũ có đổi không?}}
+\choice{\True ${{a+c}}x{{+(b-d)}}y$}{${{a+c}}x+{{b+d}}y$ \sai{Hạng tử $-{{d}}y$ mang dấu gì?}}{${{a+c+b-d}}xy$ \sai{$x$ và $y$ khác phần biến, có gộp được không?}}{${{a+c}}x^2{{+(b-d)}}y^2$ \sai{Cộng hạng tử đồng dạng thì phần biến có đổi không?}}
+\goiy{Bỏ ngoặc, rồi gộp các hạng tử chứa $x$, các hạng tử chứa $y$.}
 \loigiai{Bỏ ngoặc ta được ${{a}}x+{{b}}y+{{c}}x-{{d}}y=({{a}}+{{c}})x+({{b}}-{{d}})y={{a+c}}x{{+(b-d)}}y$.}
 \end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(3, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: a*c != a + c
+Thu gọn $({{a}}x^2+{{b}}x)+({{c}}x^2-x)$. Hệ số của $x^2$ là bao nhiêu?
+\shortans{{{a+c}}}
+\saithuong{{{a*c}}}{Gộp hạng tử đồng dạng là cộng hệ số, không nhân.}
+\goiy{Bỏ ngoặc, rồi gộp hai hạng tử chứa $x^2$.}
+\loigiai{Tổng bằng $({{a}}+{{c}})x^2+({{b}}-1)x={{a+c}}x^2+{{b-1}}x$. Hệ số của $x^2$ là ${{a+c}}$.}
+\end{exfb}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 6)
@@ -53,6 +105,7 @@ Tính $({{a}}x+{{b}}y)+({{c}}x-{{d}}y)$.
 Cho $A={{a}}x^2-3xy+{{b}}y^2$ và $B=x^2+3xy-{{b}}y^2$. Tính giá trị của $A+B$ tại $x={{x0}}$ và $y={{y0}}$.
 \shortans{{{(a+1)*x0*x0}}}
 \saithuong{{{a*x0*x0}}}{Hạng tử $x^2$ của $B$ có hệ số bao nhiêu?}
+\goiy{Tính $A+B$ và thu gọn trước, rồi mới thay số.}
 \loigiai{$A+B=({{a}}+1)x^2+(-3+3)xy+({{b}}-{{b}})y^2={{a+1}}x^2$. Tại $x={{x0}}$ ta có ${{a+1}}\cdot{{~x0}}^2={{(a+1)*x0*x0}}$.}
 \end{exfb}
 
@@ -61,6 +114,7 @@ Cho $A={{a}}x^2-3xy+{{b}}y^2$ và $B=x^2+3xy-{{b}}y^2$. Tính giá trị của $
 %@ b = a + ngaunhien(2, 5)
 Cho $P=x^2y-{{a}}xy+3$ và $Q=-x^2y+{{b}}xy-1$. Đa thức $P+Q$ là
 \choice{\True ${{b-a}}xy+2$}{$2x^2y+{{b-a}}xy+2$ \sai{$x^2y+(-x^2y)$ bằng bao nhiêu?}}{${{b-a}}xy+4$ \sai{$3+(-1)$ bằng mấy?}}{${{-a-b}}xy+2$ \sai{Xem lại dấu của $-{{a}}xy+{{b}}xy$.}}
+\goiy{Bỏ ngoặc, nhóm các hạng tử đồng dạng. Có hai hạng tử triệt tiêu nhau.}
 \loigiai{$P+Q=(x^2y-x^2y)+(-{{a}}+{{b}})xy+(3-1)={{b-a}}xy+2$.}
 \end{ex}
 
@@ -68,6 +122,7 @@ Cho $P=x^2y-{{a}}xy+3$ và $Q=-x^2y+{{b}}xy-1$. Đa thức $P+Q$ là
 %@ a = ngaunhien(2, 9)
 Cho $A=x^2+{{a}}x$ và $B=x^2-{{a}}x+1$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $A+B=2x^2+1$}{$A+B=2x^4+1$}{\True $A+B$ có bậc $2$}{$A+B=x^2+1$}
+\goiy{Tính $A+B$ và thu gọn trước, rồi xét từng khẳng định.}
 \loigiai{$A+B=(x^2+x^2)+({{a}}x-{{a}}x)+1=2x^2+1$, có bậc $2$.}
 \end{extf}
 
@@ -80,21 +135,83 @@ Cho $A=x^2+{{a}}x$ và $B=x^2-{{a}}x+1$. Mỗi khẳng định sau đúng hay sa
 Tháng thứ nhất cửa hàng bán được ${{a}}x+{{b}}y$ sản phẩm, tháng thứ hai bán được ${{c}}x+2y$ sản phẩm. Cả hai tháng bán được bao nhiêu sản phẩm, biết $x={{x0}}$, $y={{y0}}$?
 \shortans{{{(a+c)*x0+(b+2)*y0}}}
 \saithuong{{{(a+c)*x0+b*y0}}}{Tháng thứ hai còn hạng tử $2y$ nữa.}
+\goiy{Cộng hai đa thức và thu gọn, rồi thay $x$, $y$.}
 \loigiai{$({{a}}x+{{b}}y)+({{c}}x+2y)={{a+c}}x+{{b+2}}y$. Thay số ta được ${{a+c}}\cdot{{x0}}+{{b+2}}\cdot{{y0}}={{(a+c)*x0+(b+2)*y0}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: abs(a - b) > 1
+Cho $A=x^2-{{a}}xy$ và $B={{b}}xy+y^2$. Hệ số của $xy$ trong $A+B$ là bao nhiêu?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Hạng tử $-{{a}}xy$ mang dấu gì?}
+\saithuong{{{a-b}}}{Tính $-{{a}}+{{b}}$ cẩn thận nhé.}
+\goiy{Gộp hai hạng tử chứa $xy$, lấy cả dấu của từng hạng tử.}
+\loigiai{$A+B=x^2+(-{{a}}+{{b}})xy+y^2=x^2{{+(b-a)}}xy+y^2$. Hệ số của $xy$ là ${{b-a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ c = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 9)
+%@ d = ngaunhien(2, 9)
+%@ dieukien: b != d && abs(a + c + b - d) > 1
+Quãng đường từ nhà Nam đến chợ dài $({{a}}x+{{b}})$ km, từ chợ đến trường dài $({{c}}x-{{d}})$ km. Quãng đường từ nhà Nam qua chợ đến trường dài bao nhiêu ki-lô-mét?
+\choice{\True ${{a+c}}x{{+(b-d)}}$}{${{a+c}}x+{{b+d}}$ \sai{Hạng tử $-{{d}}$ mang dấu gì?}}{${{a+c+b-d}}x$ \sai{Số đứng riêng và hạng tử chứa $x$ có đồng dạng không?}}{${{a+c}}x^2{{+(b-d)}}$ \sai{Cộng hạng tử đồng dạng thì phần biến giữ nguyên.}}
+\goiy{Cộng hai quãng đường: bỏ ngoặc rồi thu gọn.}
+\loigiai{$({{a}}x+{{b}})+({{c}}x-{{d}})=({{a}}+{{c}})x+({{b}}-{{d}})={{a+c}}x{{+(b-d)}}$ (km).}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Trừ hai đa thức}
-\muctieu{Đổi dấu mọi hạng tử của đa thức trừ khi bỏ ngoặc.}
-\yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=A - B = (x^2+2xy) - (3x^2−xy); dong2=A - B = x^2 + 2xy - 3x^2 + xy; dong3=A - B = -2x^2 + 3xy; mui1=bỏ ngoặc, đổi dấu; mui2=gộp hạng tử đồng dạng}}
-\trangthai{to=1p2:cam,2p3:cam,2p4:cam}
-\quytac{Bỏ ngoặc có dấu trừ}{Trừ hai đa thức: viết hiệu rồi bỏ ngoặc. Ngoặc có dấu $-$ đằng trước thì đổi dấu mọi hạng tử trong ngoặc. Cuối cùng thu gọn.}
-\begin{thu}{$(3x+2y)-(x-y)=\ldots$}
-\dung{$2x+3y$}{$-(x-y)=-x+y$.}
-\sai{$2x+y$}{Đổi dấu cả $-y$ nữa!}
-\sai{$4x+y$}{Bỏ ngoặc có dấu trừ thì $x$ đổi dấu chưa?}
+\muctieu{Đổi dấu mọi hạng tử của đa thức đứng sau dấu trừ khi bỏ ngoặc.}
+\cannho{k6-b15:2}{Bỏ ngoặc có dấu trừ đằng trước}
+\cannho{k8-b2:2}{Thu gọn đa thức}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
+\yccd{Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản.}
+\cherry{Lần này Mai trả $5x+4y$, Hà trả $2x+y$.}
+\hinhrieng{\hinhmau{do-vat}{hang=Mai: 5 vo x, 4 but y; hang=Hà: 2 vo x, 1 but y}}
+\begin{thu}{Mai trả nhiều hơn Hà bao nhiêu?}
+\dung{$3x+3y$}{Tiền vở hơn $5x-2x=3x$, tiền bút hơn $4y-y=3y$.}
+\sai{$3x+5y$}{Mai có $4$ bút, Hà có $1$ bút. Tiền bút hơn $4y-y$.}
+\sai{$7x+5y$}{Đó là tổng số tiền. Hỏi hơn bao nhiêu thì trừ.}
+\end{thu}
+\cherry{Viết từng bước nhé. Soi dòng giữa!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=A - B = (5x + 4y) - (2x + y); dong2=A - B = 5x + 4y - 2x - y; dong3=A - B = 3x + 3y; mui1=bỏ ngoặc, đổi dấu; mui2=gộp hạng tử đồng dạng}}
+\trangthai{dong=2}
+\chamhinh{$y$ của Hà thành hạng tử nào? Chạm nó!}{2p4}{Chuẩn! Bỏ ngoặc có dấu trừ, $y$ đổi thành $-y$.}{Tìm hạng tử có từ ngoặc thứ hai.}
+\nhac{2p1}{Đó là $5x$ của Mai!}
+\nhac{2p2}{Đó là $4y$ của Mai, giữ nguyên!}
+\nhac{2p3}{Đó là $-2x$, có từ $2x$ của Hà!}
+\saukhitra{dong=3; to=2p3:cam,2p4:cam,3p1:cam,3p2:lam}
+\cherry{Trừ hai đa thức cũng làm như vậy.}
+\quytac{Trừ hai đa thức}{Để trừ hai đa thức, ta viết hiệu của chúng, mỗi đa thức trong một dấu ngoặc, rồi bỏ dấu ngoặc (đổi dấu mọi hạng tử của đa thức thứ hai) và thu gọn đa thức nhận được.}
+\cherry{Soi dấu từng hạng tử sau khi bỏ ngoặc nhé!}
+\begin{thu}{Bỏ ngoặc trong $(x^2+3xy)-(2x^2+xy)$ được?}
+\dung{$x^2+3xy-2x^2-xy$}{Dấu $-$ đằng trước, đổi dấu cả $2x^2$ và $xy$.}
+\sai[k6-b15:2]{$x^2+3xy-2x^2+xy$}{$xy$ đã đổi dấu chưa? Phải đổi dấu mọi hạng tử trong ngoặc.}
+\sai{$x^2+3xy+2x^2+xy$}{Dấu $-$ đằng trước thì phải đổi dấu mọi hạng tử trong ngoặc.}
+\end{thu}
+\cherry{Trong ngoặc có hạng tử mang dấu trừ thì sao?}
+\luuy{Bỏ dấu ngoặc có dấu $-$ đằng trước thì đổi dấu mọi hạng tử trong ngoặc, kể cả hạng tử mang dấu $-$, như $-(x-2y)=-x+2y$.}
+\cherry{Bốn bạn tính hiệu này. Soi kĩ dấu nhé, \ten!}
+% Trò Ai nói sai? (02/12/2026, thay câu thử "Tính (3x^2+xy)-(x^2-2xy)"): bẫy quên đổi dấu hạng tử âm -2xy.
+\hinhrieng{\hinhmau{noi-sai}{de=(3x^2+xy)-(x^2-2xy); ban=!An: Bỏ ngoặc được $-x^2-2xy$; ban=Bình: Kết quả là $2x^2+3xy$; ban=!Chi: Kết quả là $2x^2-xy$; ban=Dũng: Có $-x^2$ do đổi dấu $x^2$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $-(x^2-2xy)=-x^2+2xy$, nên kết quả là $2x^2+3xy$.}{Bỏ ngoặc có dấu trừ thì đổi dấu mọi hạng tử, cả $-2xy$.}
+\nhac{An}{$-2xy$ trong ngoặc phải đổi thành $+2xy$!}
+\nhac{Chi}{Quên đổi dấu $-2xy$ rồi! $xy+2xy=3xy$.}
+\nhac{Bình}{$3x^2-x^2=2x^2$; $xy+2xy=3xy$.}
+\nhac{Dũng}{$x^2$ trong ngoặc đổi dấu thành $-x^2$.}
+\cherry{Có ba hạng tử và hạng tử triệt tiêu. Xem tớ làm nhé!}
+\vidu{Tính $(x^2y+3xy-2)-(x^2y-xy-5)$.}{Bỏ ngoặc, đổi dấu mọi hạng tử của đa thức thứ hai. \\ $x^2y+3xy-2-x^2y+xy+5$ \\ $=(x^2y-x^2y)+(3xy+xy)+(-2+5)$ \\ $=4xy+3$}
+\cherry{Đến lượt cậu! Có hạng tử chỉ ở đa thức thứ nhất.}
+\begin{thu}{Tính $(2x^2-xy+y^2)-(x^2-3xy)$.}
+\dung{$x^2+2xy+y^2$}{Bỏ ngoặc được $2x^2-xy+y^2-x^2+3xy$. Thu gọn ra $x^2+2xy+y^2$.}
+\sai[k6-b15:2]{$x^2-4xy+y^2$}{$-(-3xy)$ thành $+3xy$. Đổi dấu mọi hạng tử trong ngoặc.}
+\sai{$3x^2-4xy+y^2$}{Đó là tổng hai đa thức. Phép trừ thì đổi dấu đa thức thứ hai.}
+\sai{$x^2+2xy$}{Hạng tử $y^2$ đi đâu rồi?}
 \end{thu}
 
 \begin{ex}
@@ -106,8 +223,23 @@ Tháng thứ nhất cửa hàng bán được ${{a}}x+{{b}}y$ sản phẩm, thá
 %@ dieukien: abs(b - d) > 1
 Tính $({{a}}x+{{b}}y)-({{c}}x-{{d}}y)$.
 \choice{\True ${{a-c}}x+{{b+d}}y$}{${{a-c}}x{{+(b-d)}}y$ \sai{Bỏ ngoặc có dấu trừ thì $-{{d}}y$ thành gì?}}{${{a+c}}x{{+(b-d)}}y$ \sai{Đổi dấu mọi hạng tử trong ngoặc nhé.}}{${{a+c}}x+{{b+d}}y$ \sai{Hạng tử ${{c}}x$ đổi dấu thành gì?}}
+\goiy{Bỏ ngoặc có dấu trừ, đổi dấu cả ${{c}}x$ và $-{{d}}y$.}
 \loigiai{${{a}}x+{{b}}y-{{c}}x+{{d}}y=({{a}}-{{c}})x+({{b}}+{{d}})y={{a-c}}x+{{b+d}}y$.}
 \end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ d = ngaunhien(2, 9)
+%@ dieukien: b != d
+Tính $({{a}}x+{{b}}y)-({{c}}x+{{d}}y)$. Hệ số của $y$ trong kết quả là bao nhiêu?
+\shortans{{{b-d}}}
+\saithuong{{{b+d}}}{Bỏ ngoặc có dấu trừ thì ${{d}}y$ thành gì?}
+\goiy{Bỏ ngoặc có dấu trừ, rồi gộp hai hạng tử chứa $y$.}
+\loigiai{Bỏ ngoặc được ${{a}}x+{{b}}y-{{c}}x-{{d}}y$. Hệ số của $y$ là ${{b}}-{{d}}={{b-d}}$.}
+\end{exfb}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 9)
@@ -117,6 +249,7 @@ Tính $({{a}}x+{{b}}y)-({{c}}x-{{d}}y)$.
 Cho $M={{a}}x^2+{{c}}y$ và $N={{b}}x^2-{{c}}y$. Tìm hệ số của $y$ trong đa thức $M-N$.
 \shortans{{{2*c}}}
 \saithuong{0}{Bỏ ngoặc có dấu trừ thì $-{{c}}y$ đổi thành gì?}
+\goiy{Bỏ ngoặc có dấu trừ, đổi dấu cả hạng tử $-{{c}}y$.}
 \loigiai{$M-N={{a}}x^2+{{c}}y-{{b}}x^2+{{c}}y={{a-b}}x^2+{{2*c}}y$. Hệ số của $y$ là ${{2*c}}$.}
 \end{exfb}
 
@@ -124,6 +257,7 @@ Cho $M={{a}}x^2+{{c}}y$ và $N={{b}}x^2-{{c}}y$. Tìm hệ số của $y$ trong 
 %@ a = ngaunhien(2, 9)
 Cho $P=2x^2y-xy+{{a}}$ và $Q=x^2y-3xy+{{a}}$. Đa thức $P-Q$ là
 \choice{\True $x^2y+2xy$}{$x^2y-4xy$ \sai{$-(-3xy)$ thành gì?}}{$x^2y+2xy+{{2*a}}$ \sai{${{a}}-{{a}}$ bằng mấy?}}{$3x^2y-4xy+{{2*a}}$ \sai{Đây là $P+Q$ hay $P-Q$?}}
+\goiy{Bỏ ngoặc, đổi dấu mọi hạng tử của $Q$, rồi thu gọn.}
 \loigiai{$P-Q=2x^2y-xy+{{a}}-x^2y+3xy-{{a}}=x^2y+2xy$.}
 \end{ex}
 
@@ -131,7 +265,8 @@ Cho $P=2x^2y-xy+{{a}}$ và $Q=x^2y-3xy+{{a}}$. Đa thức $P-Q$ là
 %@ a = ngaunhien(3, 6)
 Cho $A=x^2-{{a}}x+1$ và $B=x^2+x-1$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $A-B={{-a-1}}x+2$}{$A-B={{1-a}}x$}{\True $B-A={{a+1}}x-2$}{$A-B$ có bậc $2$}
-\loigiai{$A-B=x^2-{{a}}x+1-x^2-x+1={{-a-1}}x+2$, có bậc $1$. $B-A$ là đa thức đối, bằng ${{a+1}}x-2$.}
+\goiy{Tính $A-B$ và $B-A$, mỗi lần đổi dấu mọi hạng tử của đa thức thứ hai.}
+\loigiai{$A-B=x^2-{{a}}x+1-x^2-x+1={{-a-1}}x+2$, có bậc $1$. $B-A=x^2+x-1-x^2+{{a}}x-1={{a+1}}x-2$.}
 \end{extf}
 
 \begin{exfb}
@@ -142,32 +277,93 @@ Cho $A=x^2-{{a}}x+1$ và $B=x^2+x-1$. Mỗi khẳng định sau đúng hay sai?
 Cho $A={{a}}x^2-3xy+{{b}}y^2$ và $B=2x^2+3xy-{{b}}y^2$. Tính giá trị của $A-B$ tại $x={{x0}}$, $y={{y0}}$.
 \shortans{{{(a-2)*x0*x0-6*x0*y0+2*b*y0*y0}}}
 \saithuong{{{(a-2)*x0*x0-6*x0*y0}}}{Bỏ ngoặc có dấu trừ thì $-{{b}}y^2$ đổi thành gì?}
+\goiy{Tính $A-B$ và thu gọn trước, rồi mới thay số.}
 \loigiai{$A-B={{a-2}}x^2-6xy+{{2*b}}y^2$. Thay số ta được ${{a-2}}\cdot{{~x0}}^2-6\cdot{{~x0}}\cdot{{~y0}}+{{2*b}}\cdot{{~y0}}^2={{(a-2)*x0*x0-6*x0*y0+2*b*y0*y0}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ c = ngaunhien(2, 5)
+%@ a = c + ngaunhien(2, 4)
+%@ b = ngaunhien(3, 6)
+%@ x0 = chon(5, 6, 8, 10)
+%@ y0 = chon(2, 3, 4)
+Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Mai trả ${{a}}x+{{b}}y$ nghìn đồng, Hà trả ${{c}}x+y$ nghìn đồng. Mai trả nhiều hơn Hà bao nhiêu nghìn đồng, biết $x={{x0}}$, $y={{y0}}$?
+\shortans{{{(a-c)*x0+(b-1)*y0}}}
+\saithuong{{{(a-c)*x0+(b+1)*y0}}}{Bỏ ngoặc có dấu trừ thì $y$ của Hà thành gì?}
+\goiy{Tính hiệu hai đa thức và thu gọn, rồi thay $x$, $y$.}
+\loigiai{$({{a}}x+{{b}}y)-({{c}}x+y)={{a-c}}x+{{b-1}}y$. Thay số ta được ${{a-c}}\cdot{{x0}}+{{b-1}}\cdot{{y0}}={{(a-c)*x0+(b-1)*y0}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ c = ngaunhien(2, 5)
+%@ a = c + ngaunhien(2, 5)
+%@ b = ngaunhien(2, 9)
+%@ d = ngaunhien(2, 9)
+Hiệu $({{a}}x^2-{{b}}xy+1)-({{c}}x^2-{{b}}xy-{{d}})$ bằng
+\choice{\True ${{a-c}}x^2+{{d+1}}$}{${{a-c}}x^2-{{2*b}}xy+{{d+1}}$ \sai{Bỏ ngoặc có dấu trừ thì $-{{b}}xy$ thành gì?}}{${{a-c}}x^2{{+(1-d)}}$ \sai{Bỏ ngoặc có dấu trừ thì $-{{d}}$ thành gì?}}{${{a+c}}x^2+{{d+1}}$ \sai{Hạng tử ${{c}}x^2$ đổi dấu thành gì?}}
+\goiy{Đổi dấu mọi hạng tử trong ngoặc thứ hai, kể cả hạng tử mang dấu $-$.}
+\loigiai{Bỏ ngoặc được ${{a}}x^2-{{b}}xy+1-{{c}}x^2+{{b}}xy+{{d}}=({{a}}-{{c}})x^2+(1+{{d}})={{a-c}}x^2+{{d+1}}$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm đa thức chưa biết}
-\muctieu{Tìm đa thức $M$ từ $M+A=B$ hoặc $M-A=B$.}
-\yccd{Thực hiện được phép nhân đơn thức với đa thức và phép chia hết một đơn thức cho một đơn thức. Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản. Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=M + A = B; dong2=M = B - A; mui1=chuyển +A, đổi dấu}}
-\trangthai{to=1t2:cam,2p2:cam}
-\quytac{Tìm $M$}{$M+A=B$ thì $M=B-A$. \\ $M-A=B$ thì $M=B+A$.}
-\cherry{Giống tìm $x$ trong $x+5=8$ thì $x=8-5$.}
-\begin{thu}{$M+(x^2+1)=3x^2$. Tìm $M$.}
-\dung{$2x^2-1$}{$M=3x^2-(x^2+1)$.}
-\sai{$4x^2+1$}{$M=B-A$ hay $B+A$?}
-\sai{$2x^2+1$}{Đổi dấu cả số $1$!}
+\muctieu{Tìm đa thức $M$ khi biết $M+A=B$ hoặc $M-A=B$.}
+\cannho{k7-b4:5}{Tìm x bằng quy tắc chuyển vế}
+\cannho{k6-b15:2}{Bỏ ngoặc có dấu trừ đằng trước}
+\cannho{k8-b2:4}{Tính giá trị của đa thức}
+\yccd{Thực hiện được các phép tính: phép cộng, phép trừ, phép nhân các đa thức nhiều biến trong những trường hợp đơn giản.}
+\cherry{Tớ nghĩ một số. Cộng thêm $5$ thì được $8$.}
+\begin{thu}{Số tớ nghĩ là bao nhiêu?}
+\dung{$3$}{Số cần tìm là $8-5=3$.}
+\sai{$13$}{$13+5=18$, không phải $8$. Lấy $8$ trừ đi $5$.}
+\sai{$-3$}{$-3+5=2$, không phải $8$. Lấy $8$ trừ đi $5$.}
 \end{thu}
-\begin{thu}{$M-x^2=2x^2+1$. Tìm $M$.}
-\dung{$3x^2+1$}{$M=(2x^2+1)+x^2$.}
-\sai{$x^2+1$}{$M-A=B$ thì $M=B+A$ hay $B-A$?}
+\cherry{Quay lại Mai và Hà nhé! Cả hai trả $5x+7y$, Mai trả $3x+2y$.}
+\begin{thu}{Hà trả bao nhiêu?}
+\dung{$2x+5y$}{Tiền vở $5x-3x=2x$, tiền bút $7y-2y=5y$.}
+\sai{$8x+9y$}{Hà trả ít hơn tổng. Lấy tổng trừ đi tiền của Mai.}
+\sai[k6-b15:2]{$2x+9y$}{Tiền bút của Hà là $7y-2y$. Trừ cả $2y$ nữa.}
 \end{thu}
-\begin{thu}{Cả vườn $4x^2+xy$, luống $A=x^2+2xy$. Luống còn lại?}
-\dung{$3x^2-xy$}{$M=(4x^2+xy)-(x^2+2xy)=3x^2-xy$.}
-\sai{$5x^2+3xy$}{$M$ = tổng $-A$ hay tổng $+A$?}
-\sai{$3x^2+3xy$}{Trừ đa thức: đổi dấu cả $2xy$!}
+\cherry{Gọi tiền Hà là $M$. Viết từng bước nhé!}
+\hinhrieng{\hinhmau{dang-thuc}{dong1=M + (3x + 2y) = 5x + 7y; dong2=M = (5x + 7y) - (3x + 2y); dong3=M = 5x + 7y - 3x - 2y; dong4=M = 2x + 5y; mui1=lấy tổng trừ phần đã biết; mui2=bỏ ngoặc, đổi dấu; mui3=gộp hạng tử đồng dạng}}
+\trangthai{dong=3}
+\chamhinh{$2y$ của Mai thành hạng tử nào? Chạm nó!}{3p4}{Chuẩn! Bỏ ngoặc có dấu trừ, $2y$ đổi thành $-2y$.}{Tìm hạng tử có từ ngoặc thứ hai.}
+\nhac{3p1}{Đó là $5x$ của tổng!}
+\nhac{3p2}{Đó là $7y$ của tổng, giữ nguyên!}
+\nhac{3p3}{Đó là $-3x$, có từ $3x$ của Mai!}
+\saukhitra{dong=4; to=3p4:cam,4p1:cam,4p2:lam}
+\cherry{Tìm đa thức chưa biết cũng như tìm số chưa biết.}
+\quytac{Tìm đa thức chưa biết}{Với các đa thức $A$, $B$ đã biết, nếu $M+A=B$ thì $M=B-A$; nếu $M-A=B$ thì $M=B+A$.}
+\cherry{Soi thẻ rồi chọn nhé!}
+\begin{thu}{Biết $M+A=B$. Đa thức $M$ bằng?}
+\dung{$B-A$}{Như $3+5=8$ thì $3=8-5$.}
+\sai{$B+A$}{$M$ cộng $A$ mới được $B$, nên $M$ nhỏ hơn $B$. Lấy $B$ trừ $A$.}
+\sai{$A-B$}{Lấy $B$ trừ $A$, không phải $A$ trừ $B$.}
 \end{thu}
+\cherry{Có cả dạng $M-A=B$ nữa. Nối từng cặp nhé!}
+% Trò Nối ý (02/12/2026, thay câu thử "Tìm M biết M - 2x = 5x"): ghép đẳng thức với M; có cặp bẫy 3x / 7x (nhầm B - A với B + A).
+\hinhrieng{\hinhmau{noi-y}{cap=M+2x=5x|M=3x; cap=M-2x=5x|M=7x; cap=M+x=x^2|M=x^2-x}}
+\lamhinh{Nối các thẻ khớp nhau!}{Chuẩn! $M+A=B$ thì $M=B-A$; $M-A=B$ thì $M=B+A$.}{$M+A=B$ thì $M=B-A$; $M-A=B$ thì $M=B+A$.}
+\nhac{M+2x=5x}{$M$ cộng $2x$ được $5x$, nên $M=5x-2x$!}
+\nhac{M-2x=5x}{$M$ trừ $2x$ được $5x$, nên $M=5x+2x$!}
+\nhac{M+x=x^2}{$M=x^2-x$. Hai hạng tử khác phần biến, giữ nguyên!}
+\cherry{Đa thức có hạng tử âm thì sao? Xem tớ làm nhé!}
+\vidu{Tìm $M$ biết $M-(x^2-2xy)=3x^2+xy$.}{$M-A=B$ thì $M=B+A$. \\ $M=(3x^2+xy)+(x^2-2xy)$ \\ $=3x^2+xy+x^2-2xy$ \\ $=4x^2-xy$}
+\cherry{Đến lượt cậu, \ten! Nhớ đổi dấu khi trừ.}
+\begin{thu}{Tìm $M$ biết $M+(2x^2-xy)=x^2+3xy$.}
+\dung{$-x^2+4xy$}{$M=(x^2+3xy)-(2x^2-xy)=x^2+3xy-2x^2+xy=-x^2+4xy$.}
+\sai{$3x^2+2xy$}{Đó là $B+A$. $M+A=B$ thì $M=B-A$.}
+\sai[k6-b15:2]{$-x^2+2xy$}{Bỏ ngoặc có dấu trừ thì $-xy$ thành $+xy$.}
+\sai{$x^2-4xy$}{Đó là $A-B$. Lấy $B$ trừ $A$.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (02/12/2026, thử thách cuối bài): nối cộng (trạm 1), trừ (trạm 2), tìm M (trạm 3); không dùng lại phép tính trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=$(2x+y)+(x+3y)=ax+4y$, tìm $a$|3|2, 6; cau=$(ax+y)-(2x-y)=bx+2y$, tìm $b$|1|5, -1; cau=$M+bx=5x$ và $M=cx$, tìm $c$|4|6, -4}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$2x+x=3x$, còn $y+3y=4y$.}
+\nhac{2}{Bỏ ngoặc được $3x+y-2x+y$. Tính $3x-2x$.}
+\nhac{3}{$M+A=B$ thì $M=B-A$, tức $M=5x-x$.}
 
 \begin{ex}
 \vuasuc
@@ -175,22 +371,38 @@ Cho $A={{a}}x^2-3xy+{{b}}y^2$ và $B=2x^2+3xy-{{b}}y^2$. Tính giá trị của 
 %@ b = a + ngaunhien(2, 5)
 %@ c = ngaunhien(3, 8)
 Tìm đa thức $M$, biết $M+({{a}}x-y)={{b}}x+{{c}}y$.
-\choice{\True $M={{b-a}}x+{{c+1}}y$}{$M={{a+b}}x+{{c-1}}y$ \sai{$M=B-A$ hay $M=B+A$?}}{$M={{b-a}}x+{{c-1}}y$ \sai{Bỏ ngoặc có dấu trừ thì $-y$ đổi thành gì?}}{$M={{a-b}}x{{+(-c-1)}}y$ \sai{$M$ là $B-A$ hay $A-B$?}}
+\choice{\True $M={{b-a}}x+{{c+1}}y$}{$M={{a+b}}x+{{c-1}}y$ \sai{$M+A=B$ thì $M=B-A$ hay $M=B+A$?}}{$M={{b-a}}x+{{c-1}}y$ \sai{Bỏ ngoặc có dấu trừ thì $-y$ đổi thành gì?}}{$M={{a-b}}x{{+(-c-1)}}y$ \sai{$M$ là $B-A$ hay $A-B$?}}
+\goiy{$M+A=B$ thì $M=B-A$. Nhớ đổi dấu mọi hạng tử của $A$.}
 \loigiai{$M={{b}}x+{{c}}y-({{a}}x-y)={{b}}x+{{c}}y-{{a}}x+y={{b-a}}x+{{c+1}}y$.}
 \end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: abs(a - b) > 1
+Biết $M+{{a}}x^2={{b}}x^2+1$. Hệ số của $x^2$ trong $M$ là bao nhiêu?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{$M+A=B$ thì $M=B-A$ hay $M=B+A$?}
+\saithuong{{{a-b}}}{Lấy $B$ trừ $A$, không phải $A$ trừ $B$.}
+\goiy{$M+A=B$ thì $M=B-A$.}
+\loigiai{$M={{b}}x^2+1-{{a}}x^2={{b-a}}x^2+1$. Hệ số của $x^2$ là ${{b-a}}$.}
+\end{exfb}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 9)
 Cho $M-({{a}}x^2-3xy)=2x^2+3xy$. Tìm hệ số của $x^2$ trong đa thức $M$.
 \shortans{{{a+2}}}
 \saithuong{{{2-a}}}{$M-A=B$ thì $M=B+A$ hay $B-A$?}
+\goiy{$M-A=B$ thì $M=B+A$.}
 \loigiai{$M=2x^2+3xy+({{a}}x^2-3xy)={{a+2}}x^2$. Hệ số của $x^2$ là ${{a+2}}$.}
 \end{exfb}
 
 \begin{ex}
 %@ a = ngaunhien(3, 7)
 Tìm đa thức $N$, biết $N+(x^2y-{{a}}xy)=x^2y+xy$.
-\choice{\True $N={{a+1}}xy$}{$N={{1-a}}xy$ \sai{Bỏ ngoặc có dấu trừ thì $-{{a}}xy$ đổi thành gì?}}{$N=2x^2y{{+(1-a)}}xy$ \sai{$N=B-A$ hay $B+A$?}}{$N=2x^2y+{{a+1}}xy$ \sai{$x^2y-x^2y$ bằng bao nhiêu?}}
+\choice{\True $N={{a+1}}xy$}{$N={{1-a}}xy$ \sai{Bỏ ngoặc có dấu trừ thì $-{{a}}xy$ đổi thành gì?}}{$N=2x^2y{{+(1-a)}}xy$ \sai{$N+A=B$ thì $N=B-A$ hay $B+A$?}}{$N=2x^2y+{{a+1}}xy$ \sai{$x^2y-x^2y$ bằng bao nhiêu?}}
+\goiy{$N+A=B$ thì $N=B-A$. Bỏ ngoặc có dấu trừ rồi thu gọn.}
 \loigiai{$N=x^2y+xy-(x^2y-{{a}}xy)=x^2y+xy-x^2y+{{a}}xy={{a+1}}xy$.}
 \end{ex}
 
@@ -200,6 +412,7 @@ Tìm đa thức $N$, biết $N+(x^2y-{{a}}xy)=x^2y+xy$.
 %@ dieukien: a != b
 Cho $A=x^2+{{a}}$, $B=3x^2-{{b}}$ và $M+A=B$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $M=B-A$}{$M=A-B$}{\True $M=2x^2-{{a+b}}$}{$M=4x^2{{+(a-b)}}$}
+\goiy{$M+A=B$ thì $M=B-A$. Tính $B-A$ rồi xét từng khẳng định.}
 \loigiai{$M=B-A=3x^2-{{b}}-x^2-{{a}}=2x^2-{{a+b}}$.}
 \end{extf}
 
@@ -212,6 +425,30 @@ Cho $A=x^2+{{a}}$, $B=3x^2-{{b}}$ và $M+A=B$. Mỗi khẳng định sau đúng 
 Cho đa thức $P$ thỏa mãn $P-(x^2-{{a}}xy+{{b}}y^2)=2x^2+{{a}}xy$. Tính giá trị của $P$ tại $x={{x0}}$, $y={{y0}}$.
 \shortans{{{3*x0*x0+b*y0*y0}}}
 \saithuong{{{x0*x0+2*a*x0*y0-b*y0*y0}}}{$P-A=B$ thì $P=B+A$ hay $B-A$?}
+\goiy{Tìm $P$ và thu gọn trước, rồi mới thay số.}
 \loigiai{$P=2x^2+{{a}}xy+x^2-{{a}}xy+{{b}}y^2=3x^2+{{b}}y^2$. Thay số ta được $3\cdot{{~x0}}^2+{{b}}\cdot{{~y0}}^2={{3*x0*x0+b*y0*y0}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ c = ngaunhien(2, 5)
+%@ a = c + ngaunhien(2, 4)
+%@ d = ngaunhien(2, 5)
+%@ b = d + ngaunhien(2, 4)
+%@ x0 = chon(5, 6, 8, 10)
+%@ y0 = chon(2, 3, 4)
+Vở giá $x$ nghìn đồng, bút giá $y$ nghìn đồng. Hai bạn trả tất cả ${{a}}x+{{b}}y$ nghìn đồng, trong đó Mai trả ${{c}}x+{{d}}y$ nghìn đồng. Hà trả bao nhiêu nghìn đồng, biết $x={{x0}}$, $y={{y0}}$?
+\shortans{{{(a-c)*x0+(b-d)*y0}}}
+\saithuong{{{(a+c)*x0+(b+d)*y0}}}{Hà trả ít hơn tổng. $M+A=B$ thì $M=B-A$.}
+\goiy{Gọi tiền Hà là $M$, ta có $M+({{c}}x+{{d}}y)={{a}}x+{{b}}y$.}
+\loigiai{$M=({{a}}x+{{b}}y)-({{c}}x+{{d}}y)={{a-c}}x+{{b-d}}y$. Thay số ta được ${{a-c}}\cdot{{x0}}+{{b-d}}\cdot{{y0}}={{(a-c)*x0+(b-d)*y0}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+Tìm đa thức $M$, biết $M-({{a}}xy-{{b}}y^2)=xy+y^2$.
+\choice{\True $M={{a+1}}xy{{+(1-b)}}y^2$}{$M={{1-a}}xy+{{b+1}}y^2$ \sai{$M-A=B$ thì $M=B+A$ hay $B-A$?}}{$M={{a+1}}xy+{{b+1}}y^2$ \sai{Phép cộng thì giữ nguyên dấu $-{{b}}y^2$.}}{$M={{a-1}}xy-{{b+1}}y^2$ \sai{Đó là $A-B$. $M-A=B$ thì $M=B+A$.}}
+\goiy{$M-A=B$ thì $M=B+A$. Cộng thì giữ nguyên dấu các hạng tử.}
+\loigiai{$M=(xy+y^2)+({{a}}xy-{{b}}y^2)=(1+{{a}})xy+(1-{{b}})y^2={{a+1}}xy{{+(1-b)}}y^2$.}
+\end{ex}
 \end{tram}

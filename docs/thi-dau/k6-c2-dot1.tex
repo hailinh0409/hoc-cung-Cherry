@@ -1,0 +1,231 @@
+%%% slug: lop6-c2-kho-thi-dau-chuong-2-tinh-chia-het-trong-tap-hop-cac-so-tu-nhien-dot-1
+%%% grade: 6
+%%% phan: thi-dau
+%%% chuong: k6-c2
+%%% sort: 201
+\chude{Kho Thi đấu · Chương 2. Tính chia hết trong tập hợp các số tự nhiên · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Cho $a$, $b$, $q$ là các số tự nhiên, $b\ne 0$ và $a=b\cdot q$. Khẳng định nào sau đây đúng?
+\choice{\True $a$ là bội của $b$}
+{$b$ là bội của $a$ \sai{Từ $a=b\cdot q$ ta có $a\,\vdots\,b$, nên $a$ mới là bội của $b$.}}
+{$a$ là ước của $b$ \sai{Ngược rồi. $a\,\vdots\,b$ nên $b$ là ước của $a$.}}
+{$b$ chia hết cho $a$ \sai{Chẳng hạn $6=2\cdot 3$ nhưng $2$ không chia hết cho $6$.}}
+\loigiai{$a=b\cdot q$ nên $a\,\vdots\,b$. Khi đó $a$ là bội của $b$, còn $b$ là ước của $a$.}
+\end{ex}
+
+\begin{ex}
+Một số tự nhiên chia hết cho cả $2$ và $3$. Khẳng định nào sau đây chắc chắn đúng?
+\choice{\True Chữ số tận cùng của nó là chữ số chẵn và tổng các chữ số của nó chia hết cho $3$.}
+{Chữ số tận cùng của nó là $6$. \sai{Chẳng hạn $12$ chia hết cho cả $2$ và $3$ nhưng tận cùng là $2$.}}
+{Tổng các chữ số của nó chia hết cho $6$. \sai{Chẳng hạn $12$ có tổng các chữ số là $3$, không chia hết cho $6$. Không có dấu hiệu "tổng các chữ số" cho số $6$.}}
+{Tổng các chữ số của nó chia hết cho $9$. \sai{Chẳng hạn $12$ có tổng các chữ số là $3$.}}
+\loigiai{Chia hết cho $2$ thì chữ số tận cùng là chữ số chẵn; chia hết cho $3$ thì tổng các chữ số chia hết cho $3$. Hai điều này phải cùng đúng.}
+\end{ex}
+
+\begin{ex}
+Số nào sau đây không là số nguyên tố, cũng không là hợp số?
+\choice{\True $1$}
+{$2$ \sai{$2$ có đúng hai ước là $1$ và $2$, nên là số nguyên tố.}}
+{$9$ \sai{$9$ có ước $3$ khác $1$ và $9$, nên là hợp số.}}
+{$11$ \sai{$11$ chỉ có hai ước là $1$ và $11$, nên là số nguyên tố.}}
+\loigiai{Số nguyên tố và hợp số đều là số tự nhiên lớn hơn $1$. Hai số $0$ và $1$ không là số nguyên tố, cũng không là hợp số.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(6, 19)
+%@ s = 99 % a
+%@ q = (99 - s)/a
+Tìm bội lớn nhất có hai chữ số của ${{a}}$.
+\shortans{{{a*q}}}
+\saithuong{{{q}}}{Đó là thương khi chia $99$ cho ${{a}}$. Bội cần tìm là ${{a}}\cdot{{q}}$.}
+\saithuong{{{a*q+a}}}{Số này có ba chữ số.}
+\loigiai{$99={{a}}\cdot{{q}}+{{s}}$. Bội lớn nhất của ${{a}}$ không vượt quá $99$ là ${{a}}\cdot{{q}}={{a*q}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ n = ngaunhien(1000, 9999)
+%@ dieukien: n % 5 != 0
+%@ r = n % 5
+%@ t = n % 10
+%@ h = n - t
+Số dư khi chia ${{n}}$ cho $5$ là bao nhiêu?
+\shortans{{{r}}}
+\saithuong{{{5 - r}}}{Đó là số cần thêm vào để được số chia hết cho $5$. Đề hỏi số dư.}
+\loigiai{${{n}}={{h}}+{{t}}$, mà ${{h}}$ có tận cùng là $0$ nên chia hết cho $5$. Số dư khi chia ${{n}}$ cho $5$ bằng số dư khi chia ${{t}}$ cho $5$, là ${{r}}$.}
+\end{exfb}
+
+\begin{ex}
+Cặp số nào sau đây là hai số nguyên tố cùng nhau?
+\choice{\True $8$ và $15$}
+{$12$ và $18$ \sai{Cả hai số đều chia hết cho $6$, nên ƯCLN bằng $6$.}}
+{$9$ và $21$ \sai{Cả hai số đều chia hết cho $3$.}}
+{$14$ và $35$ \sai{Cả hai số đều chia hết cho $7$.}}
+\loigiai{$8=2^3$, $15=3\cdot 5$ không có thừa số nguyên tố chung, nên $\text{ƯCLN}(8,\,15)=1$. Hai số nguyên tố cùng nhau không nhất thiết là số nguyên tố.}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+%@ m = chon(9, 12, 15)
+%@ r = ngaunhien(2, m - 2)
+%@ s = m - r
+%@ dieukien: r != s && (r*s) % m != 0
+Số tự nhiên $a$ chia cho ${{m}}$ dư ${{r}}$, số tự nhiên $b$ chia cho ${{m}}$ dư ${{s}}$. Khẳng định nào sau đây đúng?
+\choice{\True $(a+b)\,\vdots\,{{m}}$}
+{$(a+b)\,\vdots\,{{2*m}}$ \sai{Chưa chắc. Chẳng hạn $a={{r}}$, $b={{s}}$ thì $a+b={{m}}$, không chia hết cho ${{2*m}}$.}}
+{$(a\cdot b)\,\vdots\,{{m}}$ \sai{Chưa chắc. Chẳng hạn $a={{r}}$, $b={{s}}$ thì $a\cdot b={{r*s}}$, không chia hết cho ${{m}}$.}}
+{$(a+{{r}})\,\vdots\,{{m}}$ \sai{Chưa chắc. Chẳng hạn $a={{r}}$ thì $a+{{r}}={{2*r}}$, không chia hết cho ${{m}}$.}}
+\loigiai{$a={{m}}\cdot p+{{r}}$, $b={{m}}\cdot q+{{s}}$ với $p$, $q$ là số tự nhiên. Khi đó $a+b={{m}}\cdot p+{{m}}\cdot q+{{m}}$, cả ba số hạng đều chia hết cho ${{m}}$, nên $(a+b)\,\vdots\,{{m}}$.}
+\end{ex}
+
+\begin{extf}
+%@ n = ngaunhien(3, 9)
+Xét số $A=10^{ {{n}} }+8$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A\,\vdots\,2$}
+{\True $A\,\vdots\,9$}
+{$A\,\vdots\,5$ \sai{Chữ số tận cùng của $A$ là $8$, không phải $0$ hay $5$.}}
+{$A$ là số nguyên tố \sai{$A$ chia hết cho $2$ và lớn hơn $2$, nên $A$ là hợp số.}}
+\loigiai{$A$ viết ra gồm chữ số $1$, rồi các chữ số $0$, tận cùng là $8$. Tận cùng $8$ nên $A\,\vdots\,2$ và $A\,\not\vdots\,5$. Tổng các chữ số là $1+8=9$ nên $A\,\vdots\,9$. $A$ có ước $2$ nên là hợp số.}
+\end{extf}
+
+\begin{exmatch}
+Nối mỗi số với kết quả phân tích ra thừa số nguyên tố của nó.
+\pair{$60$}{$2^2\cdot 3\cdot 5$}
+\pair{$84$}{$2^2\cdot 3\cdot 7$}
+\pair{$90$}{$2\cdot 3^2\cdot 5$}
+\pair{$150$}{$2\cdot 3\cdot 5^2$}
+\loigiai{$60=4\cdot 15=2^2\cdot 3\cdot 5$; $84=4\cdot 21=2^2\cdot 3\cdot 7$; $90=2\cdot 45=2\cdot 3^2\cdot 5$; $150=2\cdot 75=2\cdot 3\cdot 5^2$.}
+\end{exmatch}
+
+\begin{extf}
+%@ p = chon(3, 5, 7)
+%@ q = chon(11, 13, 17, 19)
+Cho $n={{p*q}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $n$ là hợp số}
+{\True $n$ có đúng $4$ ước}
+{$n\,\vdots\,{{p*p}}$ \sai{$n={{p}}\cdot{{q}}$ chỉ có một thừa số ${{p}}$; ${{p*q}}:{{p}}={{q}}$ không chia hết cho ${{p}}$.}}
+{$n=1\cdot{{p*q}}$ là kết quả phân tích $n$ ra thừa số nguyên tố \sai{${{p*q}}$ chưa phải số nguyên tố, và không viết thừa số $1$. Kết quả đúng là ${{p}}\cdot{{q}}$.}}
+\loigiai{$n={{p}}\cdot{{q}}$ với ${{p}}$, ${{q}}$ là hai số nguyên tố. Các ước của $n$ là $1$, ${{p}}$, ${{q}}$, ${{p*q}}$ (đúng $4$ ước), nên $n$ là hợp số.}
+\end{extf}
+
+\begin{ex}
+%@ a = chon(4, 8, 9, 25)
+%@ b = chon(9, 15, 21, 49)
+%@ dieukien: ucln(a, b) == 1 && a < b
+Hai số ${{a}}$ và ${{b}}$ là hai số nguyên tố cùng nhau. $\text{BCNN}({{a}},\,{{b}})$ bằng
+\choice{\True ${{a*b}}$}
+{$1$ \sai{$1$ là ƯCLN của hai số. BCNN là bội chung nhỏ nhất khác $0$.}}
+{${{a+b}}$ \sai{${{a+b}}$ không chia hết cho ${{a}}$, nên không là bội chung.}}
+{${{b}}$ \sai{${{b}}$ không chia hết cho ${{a}}$, nên không là bội chung.}}
+\loigiai{${{a}}$ và ${{b}}$ không có thừa số nguyên tố chung, nên BCNN là tích của chúng, bằng ${{a}}\cdot{{b}}={{a*b}}$.}
+\end{ex}
+
+\begin{ex}
+%@ p = chon(3, 5, 7)
+%@ q = chon(11, 13)
+Số nào sau đây có đúng $3$ ước?
+\choice{\True ${{p*p}}$}
+{${{p*q}}$ \sai{Có $4$ ước là $1$, ${{p}}$, ${{q}}$, ${{p*q}}$.}}
+{${{p*p*p}}$ \sai{Có $4$ ước là $1$, ${{p}}$, ${{p*p}}$, ${{p*p*p}}$.}}
+{${{q}}$ \sai{${{q}}$ là số nguyên tố, chỉ có $2$ ước.}}
+\loigiai{${{p*p}}={{p}}^2$ có các ước là $1$, ${{p}}$, ${{p*p}}$, đúng $3$ ước.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+Chứng tỏ tổng của ba số tự nhiên liên tiếp luôn chia hết cho $3$. Sắp xếp các bước thành lời giải đúng.
+\buoc{Gọi ba số tự nhiên liên tiếp là $n$, $n+1$, $n+2$ với $n\in\mathbb{N}$.}
+\buoc{Tổng của chúng là $n+(n+1)+(n+2)=3\cdot n+3$.}
+\buoc{$3\cdot n+3=3\cdot(n+1)$.}
+\buoc{$3\cdot(n+1)\,\vdots\,3$ nên tổng ba số luôn chia hết cho $3$.}
+\nhieu{Tổng của chúng là $n+(n+1)+(n+2)=3\cdot n+2$.}{Cộng các số hạng $1+2=3$, không phải $2$.}
+\nhieu{Gọi ba số tự nhiên liên tiếp là $n$, $n+2$, $n+4$ với $n\in\mathbb{N}$.}{Ba số tự nhiên liên tiếp hơn kém nhau $1$ đơn vị, không phải $2$.}
+\loigiai{Ba số liên tiếp là $n$, $n+1$, $n+2$, tổng bằng $3\cdot n+3=3\cdot(n+1)$, chia hết cho $3$.}
+\end{exsx}
+
+\begin{exfb}
+%@ a = chon(4, 6, 8)
+%@ b = chon(9, 10, 12, 15)
+%@ dieukien: ucln(a, b) > 1
+%@ L = bcnn(a, b)
+%@ r = ngaunhien(1, 3)
+Tìm số tự nhiên nhỏ nhất lớn hơn ${{r}}$ mà chia cho ${{a}}$ và chia cho ${{b}}$ đều dư ${{r}}$.
+\shortans{{{L+r}}}
+\saithuong{{{L}}}{Số này chia hết cho cả hai số (dư $0$). Phải cộng thêm số dư ${{r}}$.}
+\saithuong{{{a*b+r}}}{${{a*b}}$ là một bội chung nhưng chưa nhỏ nhất.}
+\loigiai{Gọi số cần tìm là $x$ thì $x-{{r}}$ là bội chung của ${{a}}$ và ${{b}}$, khác $0$ vì $x>{{r}}$. Nhỏ nhất thì $x-{{r}}=\text{BCNN}({{a}},\,{{b}})={{L}}$, nên $x={{L+r}}$.}
+\end{exfb}
+
+\begin{extf}
+Cho $a$ là số tự nhiên. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $a\,\vdots\,6$ thì $a\,\vdots\,3$.}
+{\True Nếu $a\,\vdots\,2$ và $a\,\vdots\,3$ thì $a\,\vdots\,6$.}
+{Nếu $a\,\vdots\,4$ và $a\,\vdots\,6$ thì $a\,\vdots\,24$. \sai{Chẳng hạn $a=12$. Đúng là $a$ chia hết cho $\text{BCNN}(4,\,6)=12$.}}
+{Nếu $a\,\vdots\,2$ và $a\,\vdots\,4$ thì $a\,\vdots\,8$. \sai{Chẳng hạn $a=4$. Đúng là $a$ chia hết cho $\text{BCNN}(2,\,4)=4$.}}
+\loigiai{$a\,\vdots\,6$ thì $a=6\cdot k=3\cdot(2\cdot k)$ nên $a\,\vdots\,3$. Nếu $a$ chia hết cho hai số thì $a$ là bội chung, nên $a$ chia hết cho BCNN của hai số đó, chưa chắc chia hết cho tích của chúng. $\text{BCNN}(2,\,3)=6$, $\text{BCNN}(4,\,6)=12$, $\text{BCNN}(2,\,4)=4$.}
+\end{extf}
+
+\begin{exfb}
+%@ g = ngaunhien(4, 15)
+%@ m = ngaunhien(2, 9)
+%@ n = ngaunhien(2, 9)
+%@ dieukien: m < n && ucln(m, n) == 1 && g != m + n
+Hai sợi dây dài ${{g*m}}$ cm và ${{g*n}}$ cm. Cắt cả hai sợi thành các đoạn dài bằng nhau, độ dài mỗi đoạn là số tự nhiên xăng-ti-mét, dài nhất có thể và không thừa. Được tất cả bao nhiêu đoạn?
+\shortans{{{m+n}}}
+\saithuong{{{g}}}{Đó là độ dài mỗi đoạn. Đề hỏi số đoạn.}
+\loigiai{Độ dài mỗi đoạn là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$ cm. Sợi thứ nhất được ${{g*m}}:{{g}}={{m}}$ đoạn, sợi thứ hai được ${{g*n}}:{{g}}={{n}}$ đoạn. Tất cả ${{m+n}}$ đoạn.}
+\end{exfb}
+
+\begin{ex}
+%@ N = ngaunhien(200, 900)
+%@ u = N - N % 10 + 10
+%@ v = N - N % 18 + 18
+%@ w = N - N % 45 + 45
+%@ z = N - N % 90 + 90
+%@ dieukien: u != z && v != z && w != z && u != v && u != w && v != w
+Số tự nhiên nhỏ nhất lớn hơn ${{N}}$ và chia hết cho cả $2$, $5$ và $9$ là
+\choice{\True ${{z}}$}
+{${{u}}$ \sai{Số này chia hết cho $2$ và $5$, nhưng tổng các chữ số không chia hết cho $9$.}}
+{${{v}}$ \sai{Số này chia hết cho $2$ và $9$, nhưng chữ số tận cùng không phải $0$ hay $5$ nên không chia hết cho $5$.}}
+{${{w}}$ \sai{Số này chia hết cho $5$ và $9$, nhưng là số lẻ nên không chia hết cho $2$.}}
+\loigiai{Chia hết cho $2$ và $5$ thì tận cùng là $0$; còn phải có tổng các chữ số chia hết cho $9$. Xét lần lượt các số tận cùng $0$ lớn hơn ${{N}}$, bắt đầu từ ${{u}}$. Số đầu tiên có tổng các chữ số chia hết cho $9$ là ${{z}}$.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ x = ngaunhien(1, 3)
+%@ y = ngaunhien(1, 2)
+%@ k = 2^x*3^y
+Có bao nhiêu số tự nhiên $n$ khác $0$ sao cho $({{k}}+n)\,\vdots\,n$?
+\goiy{$n\,\vdots\,n$. Dùng tính chất chia hết của một hiệu để suy ra ${{k}}$ và $n$ có quan hệ gì.}
+\shortans{{{(x+1)*(y+1)}}}
+\saithuong{{{(x+1)*(y+1)-1}}}{Đếm thiếu. Các ước của ${{k}}$ gồm cả $1$ và ${{k}}$.}
+\saithuong{{{(x+1)*(y+1)+1}}}{$n$ khác $0$, không có phép chia cho $0$.}
+\loigiai{Nếu $({{k}}+n)\,\vdots\,n$ thì vì $n\,\vdots\,n$ nên $[({{k}}+n)-n]\,\vdots\,n$, tức ${{k}}\,\vdots\,n$. Ngược lại nếu ${{k}}\,\vdots\,n$ thì $({{k}}+n)\,\vdots\,n$. Vậy $n$ là ước của ${{k}}$. Liệt kê các ước của ${{k}}$ được ${{(x+1)*(y+1)}}$ số.}
+\end{exfb}
+
+\begin{ex}
+%@ p = chon(13, 17, 19, 23, 29, 31, 37, 41, 43)
+Tổng của hai số nguyên tố bằng ${{p+2}}$. Số nhỏ hơn trong hai số đó là
+\goiy{${{p+2}}$ là số lẻ. Hai số lẻ cộng lại thì được số chẵn hay số lẻ?}
+\choice{\True $2$}
+{$3$ \sai{Khi đó số kia là ${{p-1}}$, số chẵn lớn hơn $2$, nên là hợp số.}}
+{$1$ \sai{$1$ không là số nguyên tố.}}
+{$5$ \sai{Khi đó số kia là ${{p-3}}$, số chẵn lớn hơn $2$, nên là hợp số.}}
+\loigiai{Tổng ${{p+2}}$ là số lẻ nên hai số không thể cùng lẻ; một số phải là số nguyên tố chẵn duy nhất là $2$. Số kia là ${{p}}$, đúng là số nguyên tố. Số nhỏ hơn là $2$.}
+\end{ex}
+
+\begin{exfb}
+%@ g = ngaunhien(2, 9)
+%@ s = chon(9, 10)
+Có bao nhiêu cặp số tự nhiên $(a;\,b)$ khác $0$, với $a<b$, $a+b={{g*s}}$ và $\text{ƯCLN}(a,\,b)={{g}}$?
+\goiy{Viết $a={{g}}\cdot m$, $b={{g}}\cdot n$ với $m<n$ và $\text{ƯCLN}(m,\,n)=1$.}
+\shortans{{{12-s}}}
+\saithuong{4}{Chưa loại các cặp $m$, $n$ có ước chung khác $1$, khi đó ƯCLN của $a$ và $b$ lớn hơn ${{g}}$.}
+\loigiai{$a={{g}}\cdot m$, $b={{g}}\cdot n$ với $\text{ƯCLN}(m,\,n)=1$, $m<n$, và $m+n={{g*s}}:{{g}}={{s}}$. Xét các cặp $(m;\,n)$ có tổng ${{s}}$, giữ các cặp có ƯCLN bằng $1$ (với tổng $9$ là $(1;\,8)$, $(2;\,7)$, $(4;\,5)$; với tổng $10$ là $(1;\,9)$, $(3;\,7)$). Có ${{12-s}}$ cặp.}
+\end{exfb}

@@ -1,0 +1,412 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung 1, chương III (KNTT, sau Bài 15): ôn phối hợp Bài 13 Tập hợp các số nguyên
+% (số âm trong thực tiễn, trục số, so sánh, sắp xếp), Bài 14 Phép cộng và phép trừ số nguyên, Bài 15 Quy tắc dấu ngoặc,
+% với bài toán thực tế (nhiệt độ, độ cao, lãi lỗ).
+% Soạn 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md)
+% và khuôn bài Luyện tập chung k6-c1-lt1, k6-c2-lt1.
+% Thầy chốt: bài Luyện tập không có lý thuyết, không \begin{lythuyet}, không thẻ (\dinhnghia, \quytac, \luuy…) trong trạm.
+% Ý chiến lược ("so sánh trước, lấy số lớn trừ số nhỏ", "bỏ ngoặc rồi nhóm số đối", "viết lãi, lỗ thành số nguyên rồi nhóm")
+% nói qua \cherry, phản hồi câu thử và \vidu.
+% Mỗi trạm một kiểu phối hợp:
+%   Trạm 1: so sánh, sắp xếp trên trục số (Bài 13) → tính chênh lệch bằng phép trừ (Bài 14); nhiệt độ bốn nơi.
+%   Trạm 2: bỏ ngoặc (Bài 15) → nhóm số đối, cộng trừ số nguyên (Bài 14, 15); tính $(35-17)-(35+13)$.
+%   Trạm 3: viết lãi, lỗ, độ cao bằng số nguyên (Bài 13) → lập tổng, nhóm hợp lí (Bài 15) → tính (Bài 14); tiệm bánh cô Hoa.
+% Mỗi trạm: tình huống mở (hình, câu thử) → \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào) → câu tự làm → trò Góc đố.
+% Trò Góc đố: trạm 1 "Ai nói sai?" (noi-sai: -7, 3, -4, 0); trạm 2 "Lật thẻ" (lat-the: bỏ ngoặc, 4 cặp bẫy dấu của -(±7±2));
+% trạm 3 "Phân loại" (phan-loai: tổng hai tháng là Lãi, Lỗ hay Hòa vốn)
+% và "Két sắt" cuối bài (ket-sat: chênh lệch nhiệt độ → bỏ ngoặc → độ cao, câu sau dùng đáp số câu trước).
+% Chưa dùng phép nhân, chia số nguyên (Bài 16, 17).
+% Không quá 2 câu chọn liền nhau; mỗi màn một câu \cherry riêng.
+% Mỗi trạm 8 câu lấy sao, 2 câu \vuasuc, mọi câu có \goiy; mỗi trạm 3 câu điền số có tham số, đáp số đổi theo tham số.
+% \cannho: trạm 1 k6-b13:3, k6-b13:4, k6-b14:3; trạm 2 k6-b14:2, k6-b15:2, k6-b15:3; trạm 3 k6-b13:1, k6-b14:4, k6-b15:3.
+% Mã bài: k6-c3-lt1 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{So sánh rồi tính chênh lệch}
+\muctieu{So sánh, sắp xếp các số nguyên, rồi lấy số lớn trừ số nhỏ để tính chênh lệch.}
+\cannho{k6-b13:3}{So sánh hai số nguyên}
+\cannho{k6-b13:4}{Sắp xếp các số nguyên}
+\cannho{k6-b14:3}{Trừ số nguyên bằng cộng số đối}
+\yccd{Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Thực hiện được các phép tính: cộng, trừ trong tập hợp các số nguyên.}
+\cherry{Nhiệt độ sáng nay ở bốn nơi đây, \ten!}
+\hinhrieng{\hinhmau{truc-so}{tu=-3; den=6; thao=dat; the=-2,-1,1,6}}
+\lamhinh{Mẫu Sơn $-2$, Đồng Văn $-1$, Sa Pa $1$, Hà Nội $6$ (độ C). Đặt lên trục số!}{Chuẩn! Càng bên trái càng lạnh.}{Số âm nằm bên trái $0$.}
+\nhac{-2}{$-2$ cách $0$ hai vạch, về bên trái.}
+\nhac{-1}{$-1$ nằm sát bên trái $0$.}
+\nhac{1}{$1$ nằm sát bên phải $0$.}
+\nhac{6}{Đếm $6$ vạch từ $0$ sang phải.}
+\cherry{Nhìn trục số nhé!}
+\begin{thu}{Nơi nào lạnh nhất?}
+\dung{Mẫu Sơn}{$-2$ nằm bên trái nhất, nên $-2$ nhỏ nhất.}
+\sai[k6-b13:3]{Đồng Văn}{$-1$ nằm bên phải $-2$. Số nào nhỏ hơn?}
+\sai{Sa Pa}{$1>0$. Có nơi nào dưới $0^\circ\mathrm{C}$ không?}
+\end{thu}
+\cherry{Hà Nội ấm hơn Mẫu Sơn bao nhiêu độ?}
+\begin{thu}{Hà Nội $6^\circ\mathrm{C}$, Mẫu Sơn $-2^\circ\mathrm{C}$. Hơn bao nhiêu độ?}
+\dung{$8^\circ\mathrm{C}$}{$6-(-2)=6+2=8$. Trên trục số cũng cách nhau $8$ vạch.}
+\sai[k6-b14:3]{$4^\circ\mathrm{C}$}{Đó là $6-2$. Phải trừ $-2$, tức là cộng số đối của $-2$.}
+\sai{$-8^\circ\mathrm{C}$}{Lấy nhiệt độ cao trừ nhiệt độ thấp, kết quả là số dương.}
+\end{thu}
+\cherry{Hai nơi đều dưới $0^\circ\mathrm{C}$ thì sao? Xem tớ làm nhé!}
+\vidu{Đỉnh núi A $-5^\circ\mathrm{C}$, đỉnh núi B $-2^\circ\mathrm{C}$. Nơi nào ấm hơn, hơn mấy độ?}{Bước 1, so sánh (Bài 13). \\ $5>2$ nên $-5<-2$. Núi B ấm hơn. \\ Bước 2, lấy cao trừ thấp (Bài 14). \\ $(-2)-(-5)=(-2)+5=3$ \\ Núi B ấm hơn $3^\circ\mathrm{C}$.}
+\cherry{Bốn bạn nói về bốn số này. Ai nói sai?}
+% Trò Ai nói sai? (thay một câu thử): so sánh số âm (Bài 13) và trừ số âm (Bài 14).
+\hinhrieng{\hinhmau{noi-sai}{de=-7,\ 3,\ -4,\ 0; ban=An: $-7$ là số nhỏ nhất; ban=!Bình: $-4<-7$; ban=Chi: $3-(-7)=10$; ban=!Dũng: $0-(-4)=-4$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Bình và Dũng nói sai.}{So sánh trên trục số; trừ thì cộng số đối.}
+\nhac{An}{$-7$ nằm bên trái cả $-4$, $0$, $3$.}
+\nhac{Bình}{$7>4$ nên $-7$ so với $-4$ thế nào?}
+\nhac{Chi}{$3-(-7)=3+7$.}
+\nhac{Dũng}{$0-(-4)=0+4$.}
+\cherry{Đến lượt cậu, \ten! Lần này có bốn số.}
+\begin{thu}{Bốn ngày lạnh $-3^\circ\mathrm{C}$, $2^\circ\mathrm{C}$, $-6^\circ\mathrm{C}$, $0^\circ\mathrm{C}$. Xếp từ lạnh đến ấm?}
+\dung{$-6$, $-3$, $0$, $2$}{Xếp tăng dần, từ trái sang phải trên trục số.}
+\sai[k6-b13:4]{$-3$, $-6$, $0$, $2$}{$6>3$ nên $-6<-3$. Số nào đứng trước?}
+\sai{$2$, $0$, $-3$, $-6$}{Đó là từ ấm đến lạnh.}
+\sai{$0$, $-3$, $-6$, $2$}{$0$ lớn hơn mọi số âm.}
+\end{thu}
+\cherry{Ngày ấm nhất hơn ngày lạnh nhất mấy độ?}
+\begin{thu}{Ngày ấm nhất $2^\circ\mathrm{C}$, lạnh nhất $-6^\circ\mathrm{C}$. Chênh lệch là?}
+\dung{$8^\circ\mathrm{C}$}{$2-(-6)=2+6=8$.}
+\sai[k6-b14:3]{$4^\circ\mathrm{C}$}{Đó là $6-2$. Phải tính $2-(-6)$.}
+\sai{$5^\circ\mathrm{C}$}{Đó là $2-(-3)$. Ngày lạnh nhất là ngày nào?}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 25)
+Sáng nay, thành phố A có nhiệt độ $-{{a}}^\circ\mathrm{C}$, thành phố B có nhiệt độ ${{b}}^\circ\mathrm{C}$. Thành phố B ấm hơn thành phố A bao nhiêu độ?
+\choice{\True ${{a+b}}^\circ\mathrm{C}$}{${{b-a}}^\circ\mathrm{C}$ \sai{Đó là ${{b}}-{{a}}$. Phải trừ $-{{a}}$, tức là cộng ${{a}}$.}}{${{b}}^\circ\mathrm{C}$ \sai{Đó mới là phần từ $0^\circ\mathrm{C}$ lên. Còn phần từ $-{{a}}$ lên $0$ nữa.}}
+\goiy{Lấy nhiệt độ cao trừ nhiệt độ thấp.}
+\loigiai{${{b}}-(-{{a}})={{b}}+{{a}}={{a+b}}$. Thành phố B ấm hơn ${{a+b}}^\circ\mathrm{C}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 19)
+%@ c = ngaunhien(1, 9)
+Số nhỏ nhất trong các số $-{{a}}$, ${{c}}$, $-{{b}}$, $0$ là
+\choice{\True $-{{b}}$}{$-{{a}}$ \sai{Hai số âm, số nào có phần số tự nhiên lớn hơn thì nhỏ hơn.}}{$0$ \sai{Số âm nhỏ hơn $0$.}}{${{c}}$ \sai{${{c}}$ là số dương, lớn hơn mọi số âm.}}
+\goiy{Số âm nhỏ hơn $0$ và số dương. Hai số âm, số nào có phần số tự nhiên lớn hơn thì nhỏ hơn.}
+\loigiai{Hai số âm là $-{{a}}$ và $-{{b}}$. ${{b}}>{{a}}$ nên $-{{b}}<-{{a}}$. Vậy $-{{b}}$ nhỏ nhất.}
+\end{ex}
+
+\begin{exfb}
+%@ a = 10*ngaunhien(2, 6)
+%@ b = a + 5*ngaunhien(2, 8)
+Tàu ngầm A ở độ cao $-{{a}}$ m, tàu ngầm B ở độ cao $-{{b}}$ m (so với mực nước biển). Tàu A cao hơn tàu B bao nhiêu mét?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Hai độ cao đều âm. Tính $(-{{a}})-(-{{b}})$.}
+\saithuong{{{a-b}}}{Lấy độ cao lớn hơn trừ độ cao nhỏ hơn thì được số dương.}
+\goiy{So sánh $-{{a}}$ và $-{{b}}$, rồi lấy số lớn trừ số nhỏ.}
+\loigiai{${{b}}>{{a}}$ nên $-{{a}}>-{{b}}$. Ta có $(-{{a}})-(-{{b}})=(-{{a}})+{{b}}={{b-a}}$. Tàu A cao hơn ${{b-a}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 9)
+Có bao nhiêu số nguyên $x$ thỏa mãn $-{{a}}<x<{{b}}$?
+\shortans{{{a+b-1}}}
+\saithuong{{{a+b+1}}}{Dấu $<$ không lấy hai số $-{{a}}$ và ${{b}}$.}
+\saithuong{{{a+b-2}}}{Đừng quên số $0$.}
+\goiy{Viết các số nguyên nằm giữa $-{{a}}$ và ${{b}}$ trên trục số rồi đếm.}
+\loigiai{Các số nguyên đó là $-{{a-1}}$, $\ldots$, $-1$, $0$, $1$, $\ldots$, ${{b-1}}$. Có ${{a-1}}$ số âm, số $0$ và ${{b-1}}$ số dương, tất cả ${{a+b-1}}$ số.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(6, 12)
+%@ b = ngaunhien(1, 5)
+%@ c = ngaunhien(3, 15)
+Nhiệt độ thấp nhất trong ngày ở ba nơi là X $-{{a}}^\circ\mathrm{C}$, Y $-{{b}}^\circ\mathrm{C}$, Z ${{c}}^\circ\mathrm{C}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True X lạnh nhất}{Y lạnh hơn X}{\True Z ấm hơn X ${{a+c}}^\circ\mathrm{C}$}{Y ấm hơn X ${{a+b}}^\circ\mathrm{C}$}
+\goiy{So sánh ba số trên trục số. Chênh lệch thì lấy số lớn trừ số nhỏ.}
+\loigiai{${{a}}>{{b}}$ nên $-{{a}}<-{{b}}<{{c}}$, X lạnh nhất, Y ấm hơn X. ${{c}}-(-{{a}})={{a+c}}$. $(-{{b}})-(-{{a}})=(-{{b}})+{{a}}={{a-b}}$, nên Y ấm hơn X ${{a-b}}^\circ\mathrm{C}$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 8)
+%@ c = ngaunhien(9, 15)
+%@ b = ngaunhien(1, 9)
+Sắp xếp $-{{a}}$, ${{b}}$, $-{{c}}$, $0$ theo thứ tự giảm dần.
+\choice{\True ${{b}}$, $0$, $-{{a}}$, $-{{c}}$}{${{b}}$, $0$, $-{{c}}$, $-{{a}}$ \sai{${{c}}>{{a}}$ nên $-{{c}}<-{{a}}$. Số nào đứng sau cùng?}}{$-{{c}}$, $-{{a}}$, $0$, ${{b}}$ \sai{Đó là thứ tự tăng dần.}}{${{b}}$, $-{{a}}$, $-{{c}}$, $0$ \sai{$0$ lớn hơn mọi số âm.}}
+\goiy{Giảm dần là từ phải sang trái trên trục số.}
+\loigiai{${{c}}>{{a}}$ nên $-{{c}}<-{{a}}<0<{{b}}$. Thứ tự giảm dần là ${{b}}$, $0$, $-{{a}}$, $-{{c}}$.}
+\end{ex}
+
+\begin{ex}
+Nhiệt độ thấp nhất và cao nhất của ba ngày là Thứ Hai từ $-3^\circ\mathrm{C}$ đến $5^\circ\mathrm{C}$, Thứ Ba từ $-1^\circ\mathrm{C}$ đến $6^\circ\mathrm{C}$, Thứ Tư từ $-5^\circ\mathrm{C}$ đến $4^\circ\mathrm{C}$. Ngày nào có chênh lệch giữa nhiệt độ cao nhất và thấp nhất lớn nhất?
+\choice{\True Thứ Tư}{Thứ Ba \sai{$6$ là nhiệt độ cao nhất, nhưng chênh lệch là $6-(-1)$. Tính cả ba ngày.}}{Thứ Hai \sai{$5-(-3)=8$. Tính nốt hai ngày kia rồi so sánh.}}
+\goiy{Mỗi ngày tính cao trừ thấp, rồi so sánh ba kết quả.}
+\loigiai{Thứ Hai $5-(-3)=8$, Thứ Ba $6-(-1)=7$, Thứ Tư $4-(-5)=9$. Thứ Tư chênh lệch lớn nhất.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 9)
+%@ d = ngaunhien(1, 9)
+%@ dieukien: a != c && b != d
+Tính hiệu của số lớn nhất và số nhỏ nhất trong các số $-{{a}}$, ${{b}}$, $-{{c}}$, ${{d}}$.
+\shortans{{{max(b, d)+max(a, c)}}}
+\saithuong{{{max(b, d)-max(a, c)}}}{Trừ một số âm là cộng số đối của nó.}
+\saithuong{{{max(b, d)+min(a, c)}}}{Hai số âm, số nào có phần số tự nhiên lớn hơn thì nhỏ hơn.}
+\goiy{Tìm số lớn nhất, số nhỏ nhất trước, rồi lấy số lớn trừ số nhỏ.}
+\loigiai{Số lớn nhất là ${{max(b, d)}}$, số nhỏ nhất là $-{{max(a, c)}}$. Hiệu là ${{max(b, d)}}-(-{{max(a, c)}})={{max(b, d)}}+{{max(a, c)}}={{max(b, d)+max(a, c)}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Bỏ ngoặc rồi tính hợp lí}
+\muctieu{Bỏ ngoặc đúng dấu, nhóm các số đối nhau, rồi cộng, trừ số nguyên.}
+\cannho{k6-b14:2}{Cộng hai số nguyên khác dấu}
+\cannho{k6-b15:2}{Bỏ ngoặc có dấu trừ đằng trước}
+\cannho{k6-b15:3}{Tính hợp lí nhờ đổi chỗ, nhóm}
+\yccd{Thực hiện được các phép tính: cộng, trừ trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\cherry{Tính $(35-17)-(35+13)$ theo cách quen thuộc trước nhé!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=(35-17)-(35+13)}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng $-30$.}{Trong ngoặc trước.}
+\nhac{ngoac}{Tính trong ngoặc trước!}
+\cherry{Có cách nhanh hơn không? Bỏ ngoặc thử xem!}
+\begin{thu}{Bỏ ngoặc $(35-17)-(35+13)$ được?}
+\dung{$35-17-35-13$}{Ngoặc sau có dấu $-$ đằng trước, đổi dấu cả $35$ và $13$.}
+\sai[k6-b15:2]{$35-17-35+13$}{Đổi dấu tất cả số hạng trong ngoặc, kể cả $13$.}
+\sai{$35-17+35+13$}{Dấu $-$ trước ngoặc làm $+35$ thành $-35$.}
+\end{thu}
+\cherry{Có $35$ và $-35$ đối nhau. Xem tớ làm nhé!}
+\vidu{Tính nhanh $(35-17)-(35+13)$.}{Bước 1, bỏ ngoặc (Bài 15). \\ $=35-17-35-13$ \\ Bước 2, nhóm số đối (Bài 15). \\ $=(35-35)-(17+13)$ \\ Bước 3, tính (Bài 14). \\ $=0-30=-30$ \\ Khớp với cách tính trong ngoặc trước!}
+\cherry{Ghép mỗi ngoặc với cách bỏ ngoặc!}
+% Trò Nối ý (thay một câu thử): bỏ ngoặc có dấu trừ đằng trước; bốn cặp chỉ khác dấu, bẫy nhau.
+\hinhrieng{\hinhmau{noi-y}{cap=-(7-2)|-7+2; cap=-(-7+2)|7-2; cap=-(7+2)|-7-2; cap=-(-7-2)|7+2}}
+\lamhinh{Nối các thẻ khớp nhau!}{Chuẩn! Đổi dấu mọi số hạng trong ngoặc.}{Dấu $-$ trước ngoặc: đổi dấu từng số.}
+\nhac{-(7-2)}{$7$ thành $-7$, $-2$ thành $+2$.}
+\nhac{-(-7+2)}{$-7$ thành $+7$, $+2$ thành $-2$.}
+\nhac{-(7+2)}{$7$ thành $-7$, $+2$ thành $-2$.}
+\nhac{-(-7-2)}{$-7$ thành $+7$, $-2$ thành $+2$.}
+\cherry{Đến lượt cậu, \ten! Lần này trong ngoặc có số âm.}
+\begin{thu}{$-(-16+29)+29$ bằng?}
+\dung{$16$}{$=16-29+29=16+0=16$.}
+\sai[k6-b15:2]{$-16$}{$-(-16)$ thành $+16$.}
+\sai{$74$}{$+29$ trong ngoặc phải đổi thành $-29$.}
+\end{thu}
+\cherry{Thử một số lớn hơn nhé!}
+\begin{thu}{$2\,024-(2\,024-37)+(-37)$ bằng?}
+\dung{$0$}{$=2\,024-2\,024+37-37=0$.}
+\sai[k6-b15:2]{$-74$}{$-(2\,024-37)$ thì $-37$ đổi thành $+37$.}
+\sai[k6-b15:3]{$-37$}{Còn số hạng cuối $(-37)$ nữa.}
+\end{thu}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 60)
+%@ b = ngaunhien(11, 19)
+%@ c = ngaunhien(2, 9)
+Bỏ ngoặc ${{a}}-({{b}}-{{c}})$ được
+\choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}-{{b}}-{{c}}$ \sai{Dấu $-$ trước ngoặc đổi $-{{c}}$ thành gì?}}{${{a}}+{{b}}-{{c}}$ \sai{Dấu $-$ trước ngoặc làm ${{b}}$ thành $-{{b}}$.}}{${{a}}+{{b}}+{{c}}$ \sai{Bỏ ngoặc có dấu $-$ đằng trước thì đổi dấu từng số hạng trong ngoặc.}}
+\goiy{Dấu $-$ trước ngoặc: đổi dấu tất cả số hạng trong ngoặc.}
+\loigiai{Dấu $-$ trước ngoặc nên ${{b}}$ thành $-{{b}}$, $-{{c}}$ thành $+{{c}}$. Ta được ${{a}}-{{b}}+{{c}}$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(101, 999)
+%@ b = ngaunhien(10, 60)
+%@ c = ngaunhien(10, 40)
+Tính hợp lí $({{a}}+{{b}})-({{a}}-{{c}})$.
+\shortans{{{b+c}}}
+\saithuong{{{b-c}}}{Dấu $-$ trước ngoặc đổi $-{{c}}$ thành $+{{c}}$.}
+\goiy{Bỏ ngoặc, rồi nhóm ${{a}}$ với $-{{a}}$.}
+\loigiai{$({{a}}+{{b}})-({{a}}-{{c}})={{a}}+{{b}}-{{a}}+{{c}}=({{a}}-{{a}})+{{b}}+{{c}}={{b+c}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(12, 49)
+%@ b = ngaunhien(51, 99)
+Tính $(-{{a}})-({{b}}-{{a}})$.
+\shortans{{{-b}}}
+\saithuong{{{-2*a-b}}}{Dấu $-$ trước ngoặc đổi $-{{a}}$ thành $+{{a}}$.}
+\saithuong{{{b}}}{Dấu $-$ trước ngoặc làm ${{b}}$ thành $-{{b}}$.}
+\goiy{Bỏ ngoặc, rồi nhóm hai số đối nhau.}
+\loigiai{$(-{{a}})-({{b}}-{{a}})=-{{a}}-{{b}}+{{a}}=(-{{a}}+{{a}})-{{b}}={{-b}}$.}
+\end{exfb}
+
+\begin{ex}
+Bạn An làm như sau. \[12-(5-8)=12-5-8=-1\] An sai ở đâu?
+\choice{\True Chưa đổi dấu số $8$, kết quả đúng là $15$}{Chưa đổi dấu số $5$, kết quả đúng là $25$ \sai{$5$ đã đổi thành $-5$ rồi. Còn $-8$ thì sao?}}{Không sai \sai{Dấu $-$ trước ngoặc phải đổi dấu cả $-8$.}}
+\goiy{Dấu $-$ trước ngoặc: đổi dấu tất cả số hạng trong ngoặc.}
+\loigiai{$12-(5-8)=12-5+8=15$. An quên đổi $-8$ thành $+8$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(40, 90)
+%@ b = ngaunhien(20, 35)
+%@ c = ngaunhien(2, 15)
+Cho $A={{a}}-({{b}}-{{c}})-{{a}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A={{a}}-{{b}}+{{c}}-{{a}}$}{$A={{a}}-{{b}}-{{c}}-{{a}}$}{\True $A={{c-b}}$}{$A$ là số dương}
+\goiy{Bỏ ngoặc, rồi nhóm ${{a}}$ với $-{{a}}$.}
+\loigiai{$A={{a}}-{{b}}+{{c}}-{{a}}=({{a}}-{{a}})+({{c}}-{{b}})={{c-b}}$. Vì ${{c}}<{{b}}$ nên $A$ là số âm.}
+\end{extf}
+
+\begin{exfb}
+%@ n = ngaunhien(3, 9)
+Tính tổng các số nguyên $x$ thỏa mãn $-{{n}}<x<{{n+3}}$.
+\shortans{{{3*n+3}}}
+\saithuong{{{2*n+3}}}{Dấu $<$ không lấy số $-{{n}}$.}
+\saithuong{0}{Không phải số nào cũng có số đối trong tổng. Số ${{n}}$, ${{n+1}}$, ${{n+2}}$ thì sao?}
+\goiy{Liệt kê các số, rồi nhóm từng cặp số đối nhau.}
+\loigiai{$x\in\{-{{n-1}};\,\ldots;\,{{n-1}};\,{{n}};\,{{n+1}};\,{{n+2}}\}$. Các cặp số đối từ $-{{n-1}}$ đến ${{n-1}}$ có tổng $0$. Tổng còn lại ${{n}}+{{n+1}}+{{n+2}}={{3*n+3}}$.}
+\end{exfb}
+
+\begin{extf}
+Với mọi số nguyên $a$, $b$, $c$, mỗi đẳng thức sau đúng hay sai?
+\choiceTF{\True $a-(b+c)=a-b-c$}{$a-(b-c)=a-b-c$}{\True $-(a-b)=b-a$}{$a+(b-c)=a+b+c$}
+\goiy{Dấu $-$ trước ngoặc đổi dấu mọi số hạng; dấu $+$ trước ngoặc giữ nguyên.}
+\loigiai{$a-(b+c)=a-b-c$ đúng. $a-(b-c)=a-b+c$ nên đẳng thức thứ hai sai. $-(a-b)=-a+b=b-a$ đúng. $a+(b-c)=a+b-c$ nên đẳng thức cuối sai.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(20, 90)
+%@ b = ngaunhien(10, 19)
+%@ c = ngaunhien(2, 9)
+Không tính, so sánh $A={{a}}-({{b}}-{{c}})$ và $B={{a}}-{{b}}-{{c}}$.
+\choice{\True $A>B$}{$A<B$ \sai{Bỏ ngoặc $A$ thì $-{{c}}$ thành $+{{c}}$.}}{$A=B$ \sai{Dấu $-$ trước ngoặc đổi dấu cả $-{{c}}$.}}
+\goiy{Bỏ ngoặc ở $A$, rồi so với $B$.}
+\loigiai{$A={{a}}-{{b}}+{{c}}$, $B={{a}}-{{b}}-{{c}}$. $A$ cộng ${{c}}$, $B$ trừ ${{c}}$, nên $A>B$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán lãi lỗ, độ cao}
+\muctieu{Viết lãi, lỗ, độ cao bằng số nguyên, lập tổng rồi nhóm hợp lí để tính.}
+\cannho{k6-b13:1}{Đọc số nguyên âm trong thực tiễn}
+\cannho{k6-b14:4}{Giải bài toán nhiệt độ, độ cao}
+\cannho{k6-b15:3}{Tính hợp lí nhờ đổi chỗ, nhóm}
+\yccd{Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn. Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính về số nguyên (ví dụ: tính lỗ lãi khi buôn bán,...).}
+\cherry{Tiệm bánh cô Hoa tháng 1 lãi $5$ triệu, tháng 2 lỗ $2$ triệu.}
+\begin{thu}{Viết hai số tiền đó bằng số nguyên (triệu đồng)?}
+\dung{$5$ và $-2$}{Lãi dùng số dương, lỗ dùng số âm.}
+\sai[k6-b13:1]{$-5$ và $2$}{Lãi là có thêm tiền. Số dương hay số âm?}
+\sai{$5$ và $2$}{Lỗ là mất tiền, dùng số âm.}
+\end{thu}
+\cherry{Tháng 3 lãi $3$ triệu. Cả ba tháng thế nào?}
+\begin{thu}{$5+(-2)+3$ bằng?}
+\dung{$6$, lãi $6$ triệu}{$5+(-2)=3$, $3+3=6$. Số dương nên lãi.}
+\sai[k6-b14:4]{$10$, lãi $10$ triệu}{$-2$ là lỗ, phải bớt đi. $5+(-2)$ bằng mấy?}
+\sai{$6$, lỗ $6$ triệu}{Kết quả là số dương nên lãi.}
+\end{thu}
+\cherry{Mỗi thẻ là tiền lãi, lỗ của hai tháng. Cộng lại xem nhé!}
+% Trò Phân loại (thay một câu thử): cộng hai số nguyên (Bài 14), đọc nghĩa dấu của kết quả (Bài 13).
+\hinhrieng{\hinhmau{phan-loai}{o=Lãi: 7+(-3), (-2)+9; o=Lỗ: 4+(-10), (-5)+(-1); o=Hòa vốn: (-6)+6, 8+(-8)}}
+\lamhinh{Kéo mỗi thẻ vào đúng ô!}{Chuẩn! Dương là lãi, âm là lỗ, $0$ là hòa vốn.}{Tính tổng, rồi xem dấu.}
+\nhac{7+(-3)}{$7+(-3)=4$, số dương.}
+\nhac{(-2)+9}{$9$ có phần số tự nhiên lớn hơn, kết quả dương.}
+\nhac{4+(-10)}{$10>4$ nên kết quả mang dấu $-$.}
+\nhac{(-5)+(-1)}{Hai số âm, tổng là số âm.}
+\nhac{(-6)+6}{Hai số đối nhau, tổng bằng $0$.}
+\nhac{8+(-8)}{Hai số đối nhau, tổng bằng $0$.}
+\cherry{Bốn quý thì nhóm cho nhanh. Xem tớ làm nhé!}
+\vidu{Bốn quý, một cửa hàng lãi $12$ triệu, lỗ $5$ triệu, lỗ $7$ triệu, lãi $8$ triệu. Cả năm lãi hay lỗ bao nhiêu?}{Bước 1, viết số nguyên (Bài 13). \\ $12$; $-5$; $-7$; $8$ \\ Bước 2, nhóm hợp lí (Bài 15). \\ $12+(-5)+(-7)+8=(12+8)+[(-5)+(-7)]$ \\ Bước 3, tính (Bài 14). \\ $=20+(-12)=8$ \\ Cả năm lãi $8$ triệu đồng.}
+\cherry{Đến lượt cậu, \ten! Lần này là độ cao.}
+\begin{thu}{Tàu ngầm ở độ cao $-60$ m, nổi lên $25$ m, rồi lặn xuống $15$ m. Độ cao mới?}
+\dung{$-50$ m}{$(-60)+25-15=(-35)-15=-50$.}
+\sai[k6-b14:4]{$-20$ m}{Lặn xuống là trừ, không phải cộng.}
+\sai{$-100$ m}{Nổi lên là cộng, không phải trừ.}
+\sai{$50$ m}{Tàu vẫn ở dưới mực nước biển.}
+\end{thu}
+\cherry{Còn tiền nợ thì sao?}
+\begin{thu}{Bình có $20$ nghìn, mua cuốn truyện $35$ nghìn, nợ bạn phần còn thiếu. Số tiền của Bình viết là?}
+\dung{$-15$ nghìn}{$20-35=-15$. Số âm nghĩa là nợ $15$ nghìn.}
+\sai[k6-b13:1]{$15$ nghìn}{Bình đang nợ, dùng số âm.}
+\sai{$-55$ nghìn}{Bình có $20$ nghìn là số dương, $20-35$ bằng mấy?}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài, chạm đủ 3 trạm): chênh lệch nhiệt độ (trạm 1) → bỏ ngoặc (trạm 2)
+% → độ cao (trạm 3); không dùng lại phép tính đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=Từ $-4$ độ lên $5$ độ, tăng $a$ độ|9|1, -9; cau=$b=a-(a+7)$, tìm $b$|-7|7, -16; cau=Từ độ cao $b$ m lên $10$ m, tới?|3|-17, 17}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã ôn xong Bài 13, 14, 15.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Lấy $5-(-4)$.}
+\nhac{2}{Dấu $-$ trước ngoặc đổi dấu cả $a$ và $7$.}
+\nhac{3}{Lên cao là cộng. Tính $b+10$.}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+Tháng 1 một cửa hàng lãi ${{a}}$ triệu đồng, tháng 2 lỗ ${{b}}$ triệu đồng. Sau hai tháng, cửa hàng
+\choice{\True lỗ ${{b-a}}$ triệu đồng}{lãi ${{b-a}}$ triệu đồng \sai{${{a}}+(-{{b}})$ mang dấu của số có phần số tự nhiên lớn hơn.}}{lãi ${{a+b}}$ triệu đồng \sai{Lỗ viết là $-{{b}}$, phải bớt đi.}}{lỗ ${{a+b}}$ triệu đồng \sai{Lãi ${{a}}$ triệu bù lại được một phần.}}
+\goiy{Viết lãi là số dương, lỗ là số âm, rồi cộng.}
+\loigiai{${{a}}+(-{{b}})=-({{b}}-{{a}})={{a-b}}$. Số âm nên cửa hàng lỗ ${{b-a}}$ triệu đồng.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ a = 10*ngaunhien(4, 9)
+%@ b = 5*ngaunhien(2, 7)
+Một tàu ngầm đang ở độ cao $-{{a}}$ m so với mực nước biển, rồi nổi lên ${{b}}$ m. Độ cao mới của tàu là bao nhiêu mét?
+\shortans{{{b-a}}}
+\saithuong{{{-a-b}}}{Nổi lên là cộng, không phải trừ.}
+\saithuong{{{a-b}}}{Tàu vẫn ở dưới mực nước biển, độ cao là số âm.}
+\goiy{Tính $(-{{a}})+{{b}}$.}
+\loigiai{$(-{{a}})+{{b}}=-({{a}}-{{b}})={{b-a}}$. Độ cao mới là ${{b-a}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = 5*ngaunhien(2, 8)
+%@ b = 5*ngaunhien(2, 6)
+%@ c = 5*ngaunhien(1, 9)
+%@ dieukien: c < a + b && c != a
+An nợ bạn ${{a}}$ nghìn đồng, hôm sau mượn thêm ${{b}}$ nghìn đồng, rồi trả ${{c}}$ nghìn đồng. Coi tiền nợ là số âm. Số tiền của An lúc này là bao nhiêu nghìn đồng?
+\shortans{{{c-a-b}}}
+\saithuong{{{a+b-c}}}{An vẫn còn nợ, nên số tiền là số âm.}
+\saithuong{{{b+c-a}}}{Mượn thêm là nợ thêm, phải trừ.}
+\goiy{Viết $(-{{a}})-{{b}}+{{c}}$ rồi tính.}
+\loigiai{$(-{{a}})-{{b}}+{{c}}={{-a-b}}+{{c}}={{c-a-b}}$. An còn nợ ${{a+b-c}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{ex}
+Cách viết nào đúng?
+\choice{\True Lỗ $3$ triệu đồng viết là $-3$ triệu đồng}{Nhiệt độ $5$ độ dưới $0^\circ\mathrm{C}$ viết là $5^\circ\mathrm{C}$ \sai{Dưới $0^\circ\mathrm{C}$ thì dùng số âm.}}{Độ sâu $20$ m dưới mực nước biển viết là độ cao $20$ m \sai{Dưới mực nước biển thì độ cao là số âm.}}{Nợ $10$ nghìn đồng viết là $10$ nghìn đồng \sai{Nợ thì dùng số âm.}}
+\goiy{Lỗ, nợ, dưới $0^\circ\mathrm{C}$, dưới mực nước biển dùng số âm.}
+\loigiai{Lỗ $3$ triệu đồng viết là $-3$ triệu đồng. Các cách còn lại phải dùng số âm là $-5^\circ\mathrm{C}$, $-20$ m, $-10$ nghìn đồng.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(10, 20)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ d = ngaunhien(5, 15)
+%@ dieukien: a + d > b + c && a + d - b - c != b + c
+Bốn quý, một cửa hàng lần lượt lãi ${{a}}$ triệu, lỗ ${{b}}$ triệu, lỗ ${{c}}$ triệu, lãi ${{d}}$ triệu đồng. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Kết quả cả năm là ${{a}}+(-{{b}})+(-{{c}})+{{d}}$}{Cả năm lỗ ${{a+d-b-c}}$ triệu đồng}{\True Cả năm lãi ${{a+d-b-c}}$ triệu đồng}{Quý 2 và quý 3 lãi ${{b+c}}$ triệu đồng}
+\goiy{Viết lãi là số dương, lỗ là số âm, nhóm số dương với số dương, số âm với số âm.}
+\loigiai{${{a}}+(-{{b}})+(-{{c}})+{{d}}=({{a}}+{{d}})+[(-{{b}})+(-{{c}})]={{a+d}}+({{-b-c}})={{a+d-b-c}}$. Số dương nên cả năm lãi ${{a+d-b-c}}$ triệu. Quý 2 và quý 3 lỗ ${{b+c}}$ triệu.}
+\end{extf}
+
+\begin{ex}
+Lúc $6$ giờ nhiệt độ là $-3^\circ\mathrm{C}$, đến trưa tăng $8^\circ\mathrm{C}$, buổi tối giảm $6^\circ\mathrm{C}$. Biểu thức tính nhiệt độ buổi tối là
+\choice{\True $(-3)+8-6$}{$(-3)-8+6$ \sai{Tăng là cộng, giảm là trừ.}}{$3+8-6$ \sai{Nhiệt độ lúc $6$ giờ là số âm.}}{$(-3)+8+6$ \sai{Giảm $6^\circ\mathrm{C}$ là trừ $6$.}}
+\goiy{Bắt đầu từ $-3$. Tăng thì cộng, giảm thì trừ.}
+\loigiai{Bắt đầu $-3$, tăng $8$ là $+8$, giảm $6$ là $-6$. Biểu thức là $(-3)+8-6$, bằng $-1$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(300, 600)
+%@ k = ngaunhien(50, 85)
+%@ b = a - k
+Một nhà toán học Hy Lạp sinh năm $-{{a}}$ và mất năm $-{{b}}$ (năm âm là năm trước Công nguyên). Ông sống khoảng bao nhiêu năm?
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Hai năm đều là số âm. Tính $(-{{b}})-(-{{a}})$.}
+\saithuong{{{b-a}}}{Năm mất sau năm sinh, lấy năm mất trừ năm sinh được số dương.}
+\goiy{Lấy năm mất trừ năm sinh.}
+\loigiai{$(-{{b}})-(-{{a}})=(-{{b}})+{{a}}={{a-b}}$. Ông sống khoảng ${{a-b}}$ năm.}
+\end{exfb}
+
+\begin{ex}
+Sáu tháng, một cửa hàng có kết quả lần lượt $-15$, $23$, $-8$, $15$, $-23$, $10$ (triệu đồng). Sau sáu tháng, cửa hàng
+\choice{\True lãi $2$ triệu đồng}{lỗ $2$ triệu đồng \sai{$(-8)+10$ mang dấu của số có phần số tự nhiên lớn hơn.}}{lỗ $18$ triệu đồng \sai{$10$ là lãi, số dương, phải cộng.}}
+\goiy{Nhóm các số đối nhau trước.}
+\loigiai{$[(-15)+15]+[23+(-23)]+[(-8)+10]=0+0+2=2$. Cửa hàng lãi $2$ triệu đồng.}
+\end{ex}
+\end{tram}

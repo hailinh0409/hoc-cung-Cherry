@@ -1,0 +1,139 @@
+// Bảng xếp hạng, bạn bè gọn nhẹ (03/12/2026, migrations/0002_xep_hang.sql).
+// Trước: mỗi lần đồng bộ gửi hồ sơ MỌI học sinh (cả điểm từng bài) về máy → chậm khi đông, lộ thông tin khi mở cho người ngoài.
+// Nay máy chủ chỉ gửi "thẻ gọn" (tên, ảnh, bậc, XP tuần…) của những người màn hình cần:
+//   bản thân · người em theo dõi (đủ hồ sơ công khai, cho Bảng tin) · người theo dõi em · top 50 tuần (khối em, toàn CLB)
+//   · top 50 mỗi bậc thi đấu · 40 bạn cùng khối nhiều XP (gợi ý kết bạn)
+// kèm số bạn mỗi bậc (BXH) và tổng câu đúng tuần của khối (Thử thách cả khối). Hồ sơ đầy đủ một bạn: /api/player.
+// exec(sql, params) → Promise<dòng[]> (lib/db/d1.js d1Exec, lib/db/may.mjs sqliteExec).
+import { tierOfP, PD_N, PD_MIN, pdOf, seasonName, SEASON_DROP } from './rank.js';
+import { vnDay, addDays } from './srs.js';
+import { plainName } from './names.js';
+import { publicOf } from './validate.js';
+
+export const TOP_N = 50, GOI_Y_N = 40, THEO_TOI_DA = 300;
+// Tuần (ngày thứ Hai) như client/app.js weekId
+export const weekId = (day = vnDay()) => addDays(day, -((new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7));
+
+// Thẻ gọn: đủ cho bảng xếp hạng, danh sách bạn bè, thử thách khối (client: avatarOf, tierP, titleOf, liveStreak)
+export function theOf(d) {
+  d = d || {};
+  return {
+    name: d.name || '', khoi: d.khoi || '', nick: d.nick || '', avatar: d.avatar || 0, eq: d.eq || {},
+    xp: d.xp || 0, lp: d.lp || 0, tier: tierOfP(d), tdh: Array.isArray(d.tdh) ? d.tdh.slice(-PD_N) : [], matches: d.matches || 0,
+    season: d.season || '', wk: d.wk || {}, st: d.st || {},
+  };
+}
+// Các cột chép từ data (ghi cùng lúc lưu tiến độ)
+export function cotXepHang(d) {
+  d = d || {};
+  const t = theOf(d), wk = d.wk || {};
+  return {
+    khoi: t.khoi || null, xp: Math.floor(+t.xp || 0), lp: Math.floor(+t.lp || 0), tier: t.tier, season: t.season, tran: Math.floor(+t.matches || 0),
+    pd: pdOf(t.tdh), pd_ok: t.tdh.length >= PD_MIN ? 1 : 0,
+    wk_w: typeof wk.w === 'string' ? wk.w : '', wk_xp: Math.floor(+wk.xp || 0), wk_c: Math.floor(+wk.c || 0),
+    tim: plainName((t.name || '') + ' ' + (t.nick || '')), the: t,
+  };
+}
+
+// Đồng bộ bảng ltt_follows với data.follow của một học sinh
+export async function ghiTheoDoi(exec, id, follow) {
+  const f = Object.entries(follow || {}).slice(0, THEO_TOI_DA);
+  await exec('DELETE FROM ltt_follows WHERE nguoi = ? AND theo NOT IN (SELECT key FROM json_each(?))', [id, JSON.stringify(Object.fromEntries(f))]);
+  if (f.length) await exec('INSERT INTO ltt_follows (nguoi, theo, luc) SELECT ?, key, value FROM json_each(?) WHERE true ON CONFLICT(nguoi, theo) DO UPDATE SET luc = excluded.luc',
+    [id, JSON.stringify(Object.fromEntries(f))]);
+}
+
+// Bù cột cho các dòng chưa tính (dữ liệu chép từ Supabase, dữ liệu mẫu): mỗi lần tối đa 200 dòng
+export async function buThe(exec) {
+  const rows = await exec('SELECT account_id, data FROM ltt_players WHERE the IS NULL LIMIT 200');
+  for (const r of rows) {
+    let d = {};
+    try { d = JSON.parse(r.data || '{}'); } catch {}
+    const c = cotXepHang(d), ks = Object.keys(c);
+    await exec(`UPDATE ltt_players SET ${ks.map(k => `"${k}" = ?`).join(', ')} WHERE account_id = ?`, [...ks.map(k => (k === 'the' ? JSON.stringify(c[k]) : c[k])), r.account_id]);
+    await ghiTheoDoi(exec, r.account_id, d.follow);
+  }
+  return rows.length;
+}
+
+// Học sinh đang hoạt động + bậc theo mùa hiện tại (như client tierP: sang mùa mới tụt SEASON_DROP bậc)
+const C = `WITH c AS (SELECT p.account_id AS id, p.the, p.mau, p.khoi, p.xp, p.lp, p.tran, p.pd, p.pd_ok, p.wk_w, p.wk_xp, p.wk_c,
+    CASE WHEN p.season = '' OR p.season = ? THEN p.tier ELSE max(0, p.tier - ${SEASON_DROP}) END AS et
+  FROM ltt_players p JOIN ltt_accounts a ON a.id = p.account_id AND a.active = 1 AND a.role = 'student' WHERE p.the IS NOT NULL) `;
+const the = r => { let t = {}; try { t = typeof r.the === 'string' ? JSON.parse(r.the) : r.the || {}; } catch {} return { ...t, id: r.id, mau: !!r.mau }; };
+
+// Danh sách cho máy học sinh a: { players, tierDem: {bậc: số bạn}, khoiTuan: { n, c } }
+export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
+  await buThe(exec);
+  const s = seasonName(day), w = weekId(day), k = a.khoi || '', me = a.id;
+  const [rank, dem, tuanK, tuanAll, goiY, kt, fw, mine] = await Promise.all([
+    exec(C + `SELECT id, the, mau FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY et ORDER BY pd_ok DESC, pd DESC, lp DESC, xp DESC) AS rn
+      FROM c WHERE lp > 0 OR tran > 0) WHERE rn <= ${TOP_N}`, [s]),
+    exec(C + 'SELECT et, count(*) AS n FROM c WHERE lp > 0 OR tran > 0 GROUP BY et', [s]),
+    exec(C + `SELECT id, the, mau FROM c WHERE khoi = ? AND wk_w = ? AND wk_xp > 0 ORDER BY wk_xp DESC LIMIT ${TOP_N}`, [s, k, w]),
+    exec(C + `SELECT id, the, mau FROM c WHERE wk_w = ? AND wk_xp > 0 ORDER BY wk_xp DESC LIMIT ${TOP_N}`, [s, w]),
+    exec(C + `SELECT id, the, mau FROM c WHERE khoi = ? AND mau = 0 AND id <> ? ORDER BY xp DESC LIMIT ${GOI_Y_N}`, [s, k, me]),
+    exec(C + 'SELECT count(*) AS n, sum(CASE WHEN wk_w = ? THEN wk_c ELSE 0 END) AS c FROM c WHERE khoi = ? AND mau = 0 AND id <> ?', [s, w, k, me]),
+    exec(C + `SELECT c.id, c.the, c.mau, f.luc FROM ltt_follows f JOIN c ON c.id = f.nguoi WHERE f.theo = ? LIMIT ${THEO_TOI_DA}`, [s, me]),
+    exec("SELECT data -> '$.follow' AS follow FROM ltt_players WHERE account_id = ?", [me]),
+  ]);
+  const out = new Map();
+  for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY]) if (!out.has(r.id)) out.set(r.id, the(r));
+  // Người theo dõi em: thẻ gọn + đúng một khoá follow (em) để biết "Theo dõi lại", "mới"
+  for (const r of fw) { const p = out.get(r.id) || the(r); p.follow = { ...(p.follow || {}), [me]: r.luc || '' }; out.set(r.id, p); }
+  // Người em theo dõi: hồ sơ công khai đầy đủ (Bảng tin cần thành tích, bài đã qua, đồ mới…)
+  let follow = {};
+  try { follow = JSON.parse(mine[0]?.follow || '{}') || {}; } catch {}
+  const ids = Object.keys(follow).filter(x => x !== me).slice(0, THEO_TOI_DA);
+  if (ids.length) {
+    const rows = await exec(`SELECT p.account_id AS id, p.data, p.mau FROM ltt_players p JOIN ltt_accounts a ON a.id = p.account_id AND a.active = 1
+      WHERE p.account_id IN (SELECT value FROM json_each(?))`, [JSON.stringify(ids)]);
+    for (const r of rows) {
+      let d = {};
+      try { d = JSON.parse(r.data || '{}'); } catch {}
+      const p = publicOf(r.id, d, !!r.mau), cu = out.get(r.id);
+      p.follow = p.follow && p.follow[me] ? { [me]: p.follow[me] } : {};
+      p._full = 1;
+      out.set(r.id, cu && cu.follow ? { ...p, follow: { ...cu.follow, ...p.follow } } : p);
+    }
+  }
+  const tierDem = Object.fromEntries(dem.map(r => [r.et, Number(r.n) || 0]));
+  return { players: [...out.values()], tierDem, khoiTuan: { n: Number(kt[0]?.n) || 0, c: Number(kt[0]?.c) || 0 } };
+}
+
+// Giáo viên: thẻ gọn của mọi học sinh (cả dữ liệu mẫu); hồ sơ đầy đủ theo khối ở /api/admin/players
+export async function danhSachGv(exec, { day = vnDay() } = {}) {
+  await buThe(exec);
+  return (await exec(C + 'SELECT id, the, mau FROM c', [seasonName(day)])).map(the);
+}
+
+// Hồ sơ công khai đầy đủ của một bạn + thẻ gọn những người bạn ấy theo dõi / theo dõi bạn ấy
+export async function hoSo(exec, id, xem, { day = vnDay() } = {}) {
+  const s = seasonName(day);
+  const [r] = await exec(`SELECT p.account_id AS id, p.data, p.mau FROM ltt_players p JOIN ltt_accounts a ON a.id = p.account_id AND a.active = 1
+    WHERE p.account_id = ?`, [id]);
+  if (!r) return null;
+  let d = {};
+  try { d = JSON.parse(r.data || '{}'); } catch {}
+  const p = publicOf(r.id, d, !!r.mau);
+  const ids = Object.keys(p.follow || {}).slice(0, THEO_TOI_DA);
+  const [dang, fw] = await Promise.all([
+    ids.length ? exec(C + 'SELECT id, the, mau FROM c WHERE id IN (SELECT value FROM json_each(?))', [s, JSON.stringify(ids)]) : [],
+    exec(C + `SELECT c.id, c.the, c.mau, f.luc FROM ltt_follows f JOIN c ON c.id = f.nguoi WHERE f.theo = ? LIMIT ${THEO_TOI_DA}`, [s, id]),
+  ]);
+  // Bạn ấy theo dõi những ai: chỉ giữ người còn hoạt động. Người xem (xem) có trong follow thì giữ để hiện "Theo dõi lại".
+  const con = new Set(dang.map(x => x.id));
+  p.follow = Object.fromEntries(Object.entries(p.follow || {}).filter(([k]) => con.has(k) || k === xem));
+  p._full = 1;
+  p._fw = fw.map(x => x.id);
+  return { player: p, ban: [...dang.map(the), ...fw.map(x => ({ ...the(x), follow: { [id]: x.luc || '' } }))] };
+}
+
+// Tìm bạn theo tên / nickname (bỏ dấu), lọc khối
+export async function timBan(exec, q, khoi, me, { day = vnDay() } = {}) {
+  const t = plainName(q).replace(/[\\%_]/g, '').slice(0, 40);
+  if (!t) return [];
+  return (await exec(C + `SELECT c.id, c.the, c.mau FROM c JOIN ltt_players p ON p.account_id = c.id
+    WHERE p.tim LIKE ? AND (? = '' OR c.khoi = ?) AND c.id <> ? ORDER BY c.xp DESC LIMIT ${GOI_Y_N}`,
+  [seasonName(day), '%' + t + '%', khoi || '', khoi || '', me || ''])).map(the);
+}

@@ -1,47 +1,96 @@
 % =====================================================================
-% Toán 6 · Bài 13 (KNTT): Tập hợp các số nguyên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: \hinhmau{tap-hop} thao=hai-vung (ℕ ⊂ ℤ, trạm 1); \hinhmau{truc-so} chia=1, tu âm
-%       (đặt điểm, chạm số đối: trạm 2; chạm số nhỏ hơn: trạm 3; đặt rồi đọc thứ tự: trạm 4). Bấm Kiểm tra mới chấm.
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b13) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 13 (KNTT): Tập hợp các số nguyên. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Lần đầu học số âm. Chỉ dùng kiến thức chương 1 (tập hợp, ℕ ở k6-b1:4; tia số, thứ tự ở k6-b3) và chương 2.
+% Kế thừa bản cũ (5 câu/trạm): hình tap-hop hai vòng ℤ ⊃ ℕ, hình truc-so (đặt điểm, chạm số đối, chạm số nhỏ hơn), câu lấy sao tốt.
+% Mở bài (lời đời thường, chưa có chữ "số âm"): đêm đông Sa Pa 3 độ dưới 0, Mẫu Sơn 1 độ dưới 0.
+%   Trạm 3 so sánh Sa Pa với Mẫu Sơn (nơi nào lạnh hơn); khép vòng cuối trạm 4: thêm Hà Nội 8 độ, xếp ba nơi từ lạnh nhất.
+% Nguyên mẫu: trạm 1 D + A (quy ước dấu trừ: một ví dụ → tự viết → thẻ; lưu ý độ sâu, tiền nợ; tập ℤ, số 0),
+%   trạm 2 D (kéo số lên trục, nhìn nhãn có sẵn → thẻ trục số; hai điểm 3, −3 → thẻ số đối),
+%   trạm 3 B (Sa Pa lạnh hơn → trục số → quy tắc; chạm số nhỏ hơn 0 → tính chất; −8 và −3 → lưu ý hai số âm),
+%   trạm 4 B (đặt số lên trục, đọc từ trái sang → quy tắc sắp xếp).
+% Trò Góc đố: trạm 1 lat-the (nợ/có, sâu/cao ↔ số, bẫy dấu) + tap-hop hai vòng; trạm 2 noi-sai (về −6);
+%   trạm 3 phan-loai (nhỏ hơn / lớn hơn −5, bẫy −9); trạm 4 phan-loai (xếp giảm dần) + ket-sat cuối bài (mỗi trạm một câu).
+% Mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy.
 % Mã bài: k6-b13 · phan: dai-so
 % =====================================================================
 \chude{Tập hợp các số nguyên}
 
+\begin{lythuyet}
+\dinhnghia{Số nguyên âm}{Các số $-1;\,-2;\,-3;\,\ldots$ là các số nguyên âm. \\ Số $-3$ đọc là "âm ba" hoặc "trừ ba".}
+\luuy{Số nguyên âm dùng để chỉ nhiệt độ dưới $0^\circ\mathrm{C}$, độ cao dưới mực nước biển, số tiền nợ. \\ Sâu $20$ m dưới mực nước biển thì độ cao là $-20$ m. \\ Nợ $50$ nghìn đồng thì ghi là $-50$ nghìn đồng.}
+\dinhnghia{Tập hợp các số nguyên}{Các số $1;\,2;\,3;\,\ldots$ là các số nguyên dương. \\ Tập hợp gồm các số nguyên âm, số $0$ và các số nguyên dương là tập hợp các số nguyên, kí hiệu $\mathbb{Z}$. \[\mathbb{Z}=\{\ldots;\,-3;\,-2;\,-1;\,0;\,1;\,2;\,3;\,\ldots\}\]}
+\luuy{Số $0$ không là số nguyên âm, cũng không là số nguyên dương.}
+\dinhnghia{Trục số}{Tia số kéo dài về bên trái điểm $0$ gọi là trục số; điểm $0$ là điểm gốc. \\ Trên trục số nằm ngang, các số nguyên dương nằm bên phải điểm $0$, các số nguyên âm nằm bên trái điểm $0$. \\ Điểm biểu diễn số nguyên $a$ gọi là điểm $a$.}
+\dinhnghia{Số đối}{Hai số nguyên có điểm biểu diễn nằm ở hai phía của điểm $0$ và cách đều điểm $0$ gọi là hai số đối nhau. \\ Số đối của $3$ là $-3$; số đối của $-3$ là $3$.}
+\luuy{Số đối của $0$ là $0$.}
+\quytac{So sánh hai số nguyên}{Trên trục số nằm ngang, nếu điểm $a$ nằm bên trái điểm $b$ thì số nguyên $a$ nhỏ hơn số nguyên $b$, viết $a<b$ (hay $b>a$).}
+\tinhchat{Số âm, số $0$, số dương}{Mọi số nguyên âm đều nhỏ hơn $0$. \\ Mọi số nguyên dương đều lớn hơn $0$. \\ Mọi số nguyên âm đều nhỏ hơn bất kì số nguyên dương nào.}
+\luuy{Với hai số nguyên dương $a$ và $b$, nếu $a>b$ thì $-a<-b$. \[8>3\ \text{nên}\ -8<-3\]}
+\quytac{Sắp xếp các số nguyên}{Xếp tăng dần: viết các số theo thứ tự các điểm biểu diễn trên trục số nằm ngang, từ trái sang phải. \\ Xếp giảm dần: viết theo thứ tự từ phải sang trái.}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Đọc số nguyên âm trong thực tiễn}
-\muctieu{Dùng số âm cho nhiệt độ, độ cao, nợ.}
-\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên. Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
-\cherry{Chào \ten! Sa Pa $3$ độ dưới $0$, Mẫu Sơn $1$ độ dưới $0$.}
-\hinhrieng{\hinhmau{tap-hop}{thao=hai-vung; vong=ℤ,ℕ; the=-3,0,5,-1,2,-7; trong=0,5,2}}
-\lamhinh{$-1;\,-2;\,-3;\,\ldots$ là số nguyên âm; $\mathbb{Z}$ là tập hợp các số nguyên. Thả số vào đúng vòng!}{Chuẩn! Số âm chỉ thuộc $\mathbb{Z}$.}{Số có dấu $-$ có là số tự nhiên không?}
-\nhac{0}{$0$ là số tự nhiên mà!}
-\dinhnghia{Số nguyên}{Tập hợp các số nguyên gồm các số nguyên âm, số $0$ và các số nguyên dương: \[\mathbb{Z}=\{\ldots;\,-2;\,-1;\,0;\,1;\,2;\,\ldots\}\] Số $0$ không là số nguyên âm, cũng không là số nguyên dương.}
-\tomtat{Các số $-1;\,-2;\,-3;\,\ldots$ là số nguyên âm; các số $1;\,2;\,3;\,\ldots$ là số nguyên dương. Tập hợp các số nguyên $\mathbb{Z}$ gồm số nguyên âm, số $0$ và số nguyên dương. Số $0$ không là số nguyên âm, cũng không là số nguyên dương. Số âm dùng để chỉ nhiệt độ dưới $0^\circ\mathrm{C}$, độ cao dưới mực nước biển, số tiền nợ.}
-\vidu{Nợ $50$ nghìn đồng viết là?}{$-50$ nghìn đồng.}
-\luuy{Độ cao dưới mực nước biển cũng dùng số âm: sâu $20$ m dưới mực nước biển là độ cao $-20$ m.}
-\cherry{Nơi nào lạnh hơn? Trước hết, viết cho gọn đã!}
-\begin{thu}{$3^\circ\mathrm{C}$ dưới $0^\circ\mathrm{C}$ viết là?}
-\dung{$-3^\circ\mathrm{C}$}{Dưới $0^\circ\mathrm{C}$ thì dùng số âm.}
-\sai{$3^\circ\mathrm{C}$}{Đó là nhiệt độ trên $0^\circ\mathrm{C}$!}
-\sai{$+3^\circ\mathrm{C}$}{Dấu $+$ chỉ nhiệt độ trên $0^\circ\mathrm{C}$!}
+\muctieu{Viết, đọc nhiệt độ dưới $0$, độ sâu, tiền nợ bằng số có dấu trừ.}
+\cannho{k6-b1:4}{Tập hợp ℕ}
+\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
+\cherry{Chào \ten! Đêm đông, Sa Pa lạnh tới $3$ độ dưới $0$.}
+\vidu{Viết gọn "$3$ độ dưới $0$".}{Thêm dấu trừ trước số $3$. \\ $-3^\circ\mathrm{C}$, đọc là "âm ba độ C".}
+\cherry{Mẫu Sơn đêm ấy $1$ độ dưới $0$.}
+\begin{thu}{Nhiệt độ ở Mẫu Sơn viết thế nào?}
+\dung{$-1^\circ\mathrm{C}$}{Dưới $0$ thì thêm dấu trừ, như Sa Pa $-3^\circ\mathrm{C}$.}
+\sai{$1^\circ\mathrm{C}$}{$1^\circ\mathrm{C}$ là $1$ độ trên $0$. Dưới $0$ thì thêm dấu trừ.}
+\sai{$-3^\circ\mathrm{C}$}{Đó là nhiệt độ ở Sa Pa. Mẫu Sơn chỉ $1$ độ dưới $0$.}
 \end{thu}
+\cherry{Các số $-1$, $-3$ như thế gọi là số nguyên âm.}
+\dinhnghia{Số nguyên âm}{Các số $-1;\,-2;\,-3;\,\ldots$ là các số nguyên âm. \\ Số $-3$ đọc là "âm ba" hoặc "trừ ba".}
+\cherry{Soi dấu từng số nhé!}
+\begin{thu}{Trong $5$; $-2$; $0$; $-8$, số nào là số nguyên âm?}
+\dung{$-2$ và $-8$}{Hai số này có dấu trừ đằng trước.}
+\sai{$-2$; $0$ và $-8$}{Số $0$ không có dấu trừ. Số nguyên âm là $-1;\,-2;\,-3;\,\ldots$}
+\sai{Chỉ $-8$}{$-2$ cũng có dấu trừ đằng trước mà!}
+\sai{$5$ và $0$}{Hai số này không có dấu trừ. Số nguyên âm là $-1;\,-2;\,-3;\,\ldots$}
+\end{thu}
+\cherry{Số nguyên âm không chỉ dùng cho nhiệt độ đâu.}
+\luuy{Số nguyên âm dùng để chỉ nhiệt độ dưới $0^\circ\mathrm{C}$, độ cao dưới mực nước biển, số tiền nợ. \\ Sâu $20$ m dưới mực nước biển thì độ cao là $-20$ m. \\ Nợ $50$ nghìn đồng thì ghi là $-50$ nghìn đồng.}
+\cherry{Nối từng cặp nhé! Để ý dấu.}
+% Trò Nối ý (thay câu thử "Nợ 5 nghìn ghi là?"): ghép lời với số, có cặp bẫy dấu (nợ/có, sâu/cao).
+\hinhrieng{\hinhmau{noi-y}{cap=Nợ 5 nghìn|-5; cap=Có 5 nghìn|5; cap=Sâu 20 m|-20; cap=Cao 20 m|20}}
+\lamhinh{Nối các thẻ đi với nhau!}{Chuẩn! Nợ và dưới mực nước biển thì có dấu trừ.}{Nợ, sâu dưới mực nước biển thì ghi số có dấu trừ.}
+\nhac{Nợ 5 nghìn}{Tiền nợ ghi bằng số có dấu trừ!}
+\nhac{Có 5 nghìn}{Tiền đang có thì không có dấu trừ.}
+\nhac{Sâu 20 m}{Dưới mực nước biển thì có dấu trừ!}
+\nhac{Cao 20 m}{Trên mực nước biển thì không có dấu trừ.}
+\cherry{Còn $1$, $2$, $3$, … là số nguyên dương. Gộp lại nhé!}
+\dinhnghia{Tập hợp các số nguyên}{Các số $1;\,2;\,3;\,\ldots$ là các số nguyên dương. \\ Tập hợp gồm các số nguyên âm, số $0$ và các số nguyên dương là tập hợp các số nguyên, kí hiệu $\mathbb{Z}$. \[\mathbb{Z}=\{\ldots;\,-3;\,-2;\,-1;\,0;\,1;\,2;\,3;\,\ldots\}\]}
+\tomtat{Số nguyên dương còn được viết có dấu cộng, như $+1;\,+2;\,+3;\,\ldots$}
+\cherry{Còn số $0$ thì sao?}
+\luuy{Số $0$ không là số nguyên âm, cũng không là số nguyên dương.}
+\cherry{Vòng ngoài là $\mathbb{Z}$, vòng trong là $\mathbb{N}$.}
+\hinhrieng{\hinhmau{tap-hop}{thao=hai-vung; vong=ℤ,ℕ; the=-3,0,5,-1,2,-7; trong=0,5,2}}
+\lamhinh{Thả mỗi số vào đúng vòng!}{Chuẩn! Số nguyên âm thuộc $\mathbb{Z}$ nhưng không thuộc $\mathbb{N}$.}{Số có dấu trừ có là số tự nhiên không?}
+\nhac{0}{$0$ là số tự nhiên mà!}
+\nhac{-3}{$-3$ không phải số tự nhiên!}
+\nhac{-1}{$-1$ không phải số tự nhiên!}
+\nhac{-7}{$-7$ không phải số tự nhiên!}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(2, 15)
 %@ dieukien: a != 3
 Nhiệt độ ${{a}}^\circ\mathrm{C}$ dưới $0^\circ\mathrm{C}$ được viết là
-\choice{\True $-{{a}}^\circ\mathrm{C}$}{${{a}}^\circ\mathrm{C}$ \sai{Dưới $0^\circ\mathrm{C}$ thì dùng số âm hay số dương?}}{$+{{a}}^\circ\mathrm{C}$ \sai{Dấu $+$ chỉ nhiệt độ trên hay dưới $0^\circ\mathrm{C}$?}}{$-{{a+1}}^\circ\mathrm{C}$ \sai{Nhiệt độ thấp hơn $0^\circ\mathrm{C}$ bao nhiêu độ?}}
+\choice{\True $-{{a}}^\circ\mathrm{C}$}{${{a}}^\circ\mathrm{C}$ \sai{Dưới $0^\circ\mathrm{C}$ thì có thêm dấu trừ không?}}{$+{{a}}^\circ\mathrm{C}$ \sai{Dấu $+$ chỉ nhiệt độ trên hay dưới $0^\circ\mathrm{C}$?}}{$-{{a+1}}^\circ\mathrm{C}$ \sai{Nhiệt độ thấp hơn $0^\circ\mathrm{C}$ bao nhiêu độ?}}
+\goiy{Dưới $0^\circ\mathrm{C}$ thì thêm dấu trừ trước số độ.}
 \loigiai{Nhiệt độ dưới $0^\circ\mathrm{C}$ viết bằng số nguyên âm nên là $-{{a}}^\circ\mathrm{C}$.}
 \end{ex}
 
 \begin{ex}
 %@ a = ngaunhien(2, 30)
 Số tiền của ông An được ghi là $-{{a}}$ triệu đồng. Điều đó có nghĩa là
-\choice{\True ông An nợ ${{a}}$ triệu đồng}{ông An có ${{a}}$ triệu đồng \sai{Số âm chỉ tiền có hay tiền nợ?}}{ông An không có tiền, cũng không nợ \sai{Khi nào số tiền được ghi là $0$?}}{ông An nợ ${{a+1}}$ triệu đồng \sai{Số tiền nợ là bao nhiêu triệu đồng?}}
-\loigiai{Số tiền nợ được ghi bằng số âm, $-{{a}}$ triệu đồng là nợ ${{a}}$ triệu đồng.}
+\choice{\True ông An nợ ${{a}}$ triệu đồng}{ông An có ${{a}}$ triệu đồng \sai{Số có dấu trừ chỉ tiền có hay tiền nợ?}}{ông An không có tiền, cũng không nợ \sai{Khi nào số tiền được ghi là $0$?}}{ông An nợ ${{a+1}}$ triệu đồng \sai{Số tiền nợ là bao nhiêu triệu đồng?}}
+\goiy{Số nguyên âm dùng để chỉ số tiền nợ.}
+\loigiai{Số tiền nợ được ghi bằng số nguyên âm, $-{{a}}$ triệu đồng là nợ ${{a}}$ triệu đồng.}
 \end{ex}
 
 \begin{ex}
@@ -49,12 +98,14 @@ Số tiền của ông An được ghi là $-{{a}}$ triệu đồng. Điều đ�
 %@ b = ngaunhien(2, 9)
 Khẳng định nào sau đây đúng?
 \choice{$-{{a}}\in\mathbb{N}$ \sai{Số nguyên âm có là số tự nhiên không?}}{\True $-{{a}}\in\mathbb{Z}$}{${{b}}\notin\mathbb{Z}$ \sai{Số tự nhiên có là số nguyên không?}}{$0\notin\mathbb{Z}$ \sai{Số $0$ có trong tập hợp $\mathbb{Z}$ không?}}
+\goiy{$\mathbb{Z}$ gồm số nguyên âm, số $0$ và số nguyên dương. $\mathbb{N}$ không có số nguyên âm.}
 \loigiai{$-{{a}}$ là số nguyên âm nên $-{{a}}\in\mathbb{Z}$, nhưng $-{{a}}\notin\mathbb{N}$. Mọi số tự nhiên (kể cả $0$) đều thuộc $\mathbb{Z}$.}
 \end{ex}
 
 \begin{extf}
 Cho các số $-5;\ 3;\ 0;\ -12;\ 8$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Có hai số nguyên âm}{$0$ là số nguyên dương}{\True Có ba số thuộc $\mathbb{N}$}{$-12\in\mathbb{N}$}
+\goiy{Số nguyên âm có dấu trừ đằng trước. Số $0$ là trường hợp riêng.}
 \loigiai{Số nguyên âm là $-5$, $-12$. Số $0$ không âm, không dương. Các số thuộc $\mathbb{N}$ là $3;\,0;\,8$. Số $-12$ không là số tự nhiên.}
 \end{extf}
 
@@ -62,46 +113,99 @@ Cho các số $-5;\ 3;\ 0;\ -12;\ 8$. Mỗi khẳng định sau đúng hay sai?
 %@ a = ngaunhien(20, 300)
 Một tàu ngầm đang ở độ sâu ${{a}}$ m dưới mực nước biển. Độ cao của tàu ngầm (so với mực nước biển) là bao nhiêu mét?
 \shortans{{{-a}}}
-\saithuong{{{a}}}{Dưới mực nước biển thì độ cao là số âm hay dương?}
-\loigiai{Độ cao dưới mực nước biển viết bằng số âm nên là $-{{a}}$ m.}
+\saithuong{{{a}}}{Dưới mực nước biển thì độ cao có dấu trừ không?}
+\goiy{Độ cao dưới mực nước biển ghi bằng số nguyên âm.}
+\loigiai{Độ cao dưới mực nước biển viết bằng số nguyên âm nên là $-{{a}}$ m.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 60)
+Một con cá đang bơi ở độ cao $-{{a}}$ m (so với mực nước biển). Con cá ở dưới mực nước biển bao nhiêu mét?
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Đề hỏi số mét dưới mực nước biển, chỉ cần số mét thôi.}
+\goiy{Độ cao $-{{a}}$ m nghĩa là ${{a}}$ m dưới mực nước biển.}
+\loigiai{Độ cao $-{{a}}$ m nghĩa là con cá ở ${{a}}$ m dưới mực nước biển.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(20, 50)
+%@ b = ngaunhien(5, 15)
+Bình nợ An ${{a}}$ nghìn đồng, đã trả ${{b}}$ nghìn đồng. Số tiền Bình còn nợ, ghi bằng số nguyên âm, là bao nhiêu nghìn đồng?
+\shortans{{{b-a}}}
+\saithuong{{{a-b}}}{Tiền nợ ghi bằng số có dấu trừ.}
+\saithuong{{{-a}}}{Bình đã trả bớt ${{b}}$ nghìn đồng rồi.}
+\goiy{Tính số tiền còn nợ trước, rồi ghi bằng số có dấu trừ.}
+\loigiai{Bình còn nợ ${{a}}-{{b}}={{a-b}}$ nghìn đồng, ghi là ${{b-a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{ex}
+Khẳng định nào đúng về số $0$?
+\choice{\True $0$ là số nguyên, không âm cũng không dương}{$0$ là số nguyên âm \sai{$0$ có dấu trừ đằng trước không?}}{$0$ là số nguyên dương \sai{Số nguyên dương là $1;\,2;\,3;\,\ldots$}}{$0$ không phải số nguyên \sai{$\mathbb{Z}$ gồm số nguyên âm, số $0$ và số nguyên dương.}}
+\goiy{Nhớ lại lưu ý về số $0$.}
+\loigiai{$0\in\mathbb{Z}$. Số $0$ không là số nguyên âm, cũng không là số nguyên dương.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Biểu diễn số nguyên trên trục số}
 \muctieu{Đặt đúng điểm trên trục số, tìm số đối.}
-\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên. Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
+\cannho{k6-b3:1}{Biểu diễn số trên tia số}
+\yccd{Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên.}
+\cherry{Kéo dài tia số sang trái điểm $0$. Đặt $-3$, $-1$, $2$ vào đâu?}
 \hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=dat; the=-3,2,-1}}
-\lamhinh{Kéo thẻ lên trục!}{Chuẩn!}{Số âm ở bên nào của $0$?}
-\nhac{-3}{Số âm: bên trái $0$!}
-\nhac{-1}{Số âm: bên trái $0$!}
-\nhac{2}{Số dương: bên phải $0$!}
-\dinhnghia{Trục số}{Trên trục số nằm ngang: \\ điểm biểu diễn số nguyên dương nằm bên phải điểm $0$; \\ điểm biểu diễn số nguyên âm nằm bên trái điểm $0$.}
-\hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=-4}}
-\lamhinh{Chạm số đối của $4$!}{Chuẩn! Hai phía $0$, cùng cách $0$ là $4$.}{Bên kia $0$, cách $0$ bằng nhau.}
-\nhac{4}{Đó chính là số $4$!}
-\nhac{-3}{Đếm lại số đơn vị từ $0$ nhé!}
-\nhac{-5}{Đếm lại số đơn vị từ $0$ nhé!}
-\dinhnghia{Số đối}{Trên trục số, hai số nguyên có điểm biểu diễn nằm ở hai phía của điểm $0$ và cách đều điểm $0$ là hai số đối nhau. \\ Số đối của $4$ là $-4$, của $-4$ là $4$. \\ Số đối của $0$ là $0$.}
-\begin{thu}{Số đối của $-9$?}
-\dung{$9$}{Hai phía $0$, cùng cách $0$ là $9$.}
-\sai{$-9$}{Đó chính là $-9$!}
-\sai{$0$}{Chỉ $0$ có số đối là $0$.}
+\lamhinh{Kéo các số lên đúng vạch!}{Chuẩn! Số nguyên âm nằm bên trái $0$.}{Nhìn các số đã ghi sẵn trên vạch.}
+\nhac{-3}{$-3$ nằm ngay bên trái $-2$!}
+\nhac{-1}{$-1$ nằm giữa $-2$ và $0$!}
+\nhac{2}{$2$ nằm giữa $1$ và $3$!}
+\cherry{Đường thẳng này gọi là trục số.}
+\dinhnghia{Trục số}{Tia số kéo dài về bên trái điểm $0$ gọi là trục số; điểm $0$ là điểm gốc. \\ Trên trục số nằm ngang, các số nguyên dương nằm bên phải điểm $0$, các số nguyên âm nằm bên trái điểm $0$. \\ Điểm biểu diễn số nguyên $a$ gọi là điểm $a$.}
+\cherry{Đếm số vạch từ $0$ nhé!}
+\begin{thu}{Điểm $-4$ nằm ở đâu?}
+\dung{Bên trái điểm $0$, cách $0$ là $4$ đơn vị}{Số nguyên âm nằm bên trái $0$; từ $0$ sang trái $4$ vạch.}
+\sai{Bên phải điểm $0$, cách $0$ là $4$ đơn vị}{$-4$ là số nguyên âm. Số nguyên âm nằm bên nào điểm $0$?}
+\sai[k6-b3:1]{Bên trái điểm $0$, cách $0$ là $3$ đơn vị}{Đếm lại từ $0$ sang trái, qua $-1$, $-2$, $-3$, $-4$.}
 \end{thu}
+\cherry{Hai điểm $3$ và $-3$ thì sao?}
+\begin{thu}{So với điểm $0$, hai điểm $3$ và $-3$ nằm thế nào?}
+\dung{Hai phía của $0$, cùng cách $0$ là $3$ đơn vị}{$3$ bên phải, $-3$ bên trái, mỗi điểm cách $0$ ba vạch.}
+\sai{Cùng phía bên phải $0$}{$-3$ là số nguyên âm, nằm bên trái $0$.}
+\sai{Hai phía của $0$, cách $0$ khác nhau}{Đếm số vạch từ $0$ đến mỗi điểm xem.}
+\end{thu}
+\cherry{$3$ và $-3$ gọi là hai số đối nhau.}
+\dinhnghia{Số đối}{Hai số nguyên có điểm biểu diễn nằm ở hai phía của điểm $0$ và cách đều điểm $0$ gọi là hai số đối nhau. \\ Số đối của $3$ là $-3$; số đối của $-3$ là $3$.}
+\cherry{Tìm số đối của $4$ trên trục nhé!}
+\hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=-4}}
+\lamhinh{Chạm số đối của $4$!}{Chuẩn! $-4$ ở bên kia $0$, cũng cách $0$ là $4$.}{Bên kia điểm $0$, cách $0$ bằng nhau.}
+\nhac{4}{Đó chính là số $4$!}
+\nhac{-3}{Đếm lại số vạch từ $0$ nhé!}
+\nhac{-5}{Đếm lại số vạch từ $0$ nhé!}
+\nhac{0}{Số đối nằm ở phía bên kia $0$.}
+\cherry{Điểm $0$ ở ngay gốc, vậy số đối của $0$ là gì?}
+\luuy{Số đối của $0$ là $0$.}
+\cherry{Bốn bạn nói về số $-6$. Ai nói sai?}
+% Trò Ai nói sai? (thay câu thử "Số đối của −6?"): xét số đối, vị trí, khoảng cách tới 0.
+\hinhrieng{\hinhmau{noi-sai}{de=-6; ban=An: Số đối là $6$; ban=!Bình: Nằm bên phải điểm $0$; ban=Chi: Cách $0$ là $6$ đơn vị; ban=!Dũng: Số đối là $-6$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $-6$ nằm bên trái $0$, số đối là $6$.}{Số nguyên âm nằm bên trái $0$. Số đối ở phía bên kia.}
+\nhac{An}{$6$ và $-6$ ở hai phía $0$, cùng cách $0$ là $6$.}
+\nhac{Bình}{$-6$ là số nguyên âm. Nằm bên nào điểm $0$?}
+\nhac{Chi}{Đếm từ $0$ sang trái đến $-6$ xem!}
+\nhac{Dũng}{Số đối phải ở phía bên kia điểm $0$.}
 
 \begin{ex}
 \vuasuc
-%@ a = ngaunhien(12, 49)
+%@ a = ngaunhien(7, 49)
 Số đối của $-{{a}}$ là
-\choice{\True ${{a}}$}{$-{{a}}$ \sai{Số đối nằm ở phía nào của $0$?}}{$0$ \sai{Số nào có số đối là $0$?}}{${{a}}$ hoặc $-{{a}}$ \sai{Một số có mấy số đối?}}
+\choice{\True ${{a}}$}{$-{{a}}$ \sai{Số đối nằm ở phía nào của $0$?}}{$0$ \sai{Chỉ số $0$ có số đối là $0$.}}{${{a+1}}$ \sai{Số đối cách $0$ bao nhiêu đơn vị?}}
+\goiy{Số đối nằm ở phía bên kia điểm $0$, cách $0$ bằng nhau.}
 \loigiai{$-{{a}}$ và ${{a}}$ nằm ở hai phía của $0$, cùng cách $0$ là ${{a}}$ đơn vị.}
 \end{ex}
 
 \begin{ex}
 %@ a = ngaunhien(2, 9)
 Trên trục số nằm ngang, điểm $-{{a}}$ nằm
-\choice{\True bên trái điểm $0$, cách $0$ là ${{a}}$ đơn vị}{bên phải điểm $0$, cách $0$ là ${{a}}$ đơn vị \sai{Số âm nằm bên nào của $0$?}}{bên trái điểm $0$, cách $0$ là ${{a+1}}$ đơn vị \sai{Đếm lại số đơn vị từ $0$ đến điểm đó.}}{trùng với điểm ${{a}}$ \sai{$-{{a}}$ và ${{a}}$ có bằng nhau không?}}
-\loigiai{Số âm nằm bên trái $0$; điểm $-{{a}}$ cách $0$ đúng ${{a}}$ đơn vị.}
+\choice{\True bên trái điểm $0$, cách $0$ là ${{a}}$ đơn vị}{bên phải điểm $0$, cách $0$ là ${{a}}$ đơn vị \sai{Số nguyên âm nằm bên nào của $0$?}}{bên trái điểm $0$, cách $0$ là ${{a+1}}$ đơn vị \sai{Đếm lại số đơn vị từ $0$ đến điểm đó.}}{trùng với điểm ${{a}}$ \sai{$-{{a}}$ và ${{a}}$ có phải cùng một số không?}}
+\goiy{Số nguyên âm nằm bên trái $0$. Đếm số vạch từ $0$.}
+\loigiai{Số nguyên âm nằm bên trái $0$; điểm $-{{a}}$ cách $0$ đúng ${{a}}$ đơn vị.}
 \end{ex}
 
 \begin{exfb}
@@ -111,44 +215,100 @@ Trên trục số nằm ngang, điểm $-{{a}}$ nằm
 Trên trục số, điểm $A$ biểu diễn số $-{{a}}$, điểm $B$ biểu diễn số ${{b}}$. Khoảng cách $AB$ là bao nhiêu đơn vị?
 \shortans{{{a+b}}}
 \saithuong{{{abs(a-b)}}}{Hai điểm ở cùng phía hay hai phía của $0$?}
+\goiy{Tính khoảng cách từ mỗi điểm đến $0$. Hai điểm ở hai phía của $0$.}
 \loigiai{$A$ cách $0$ là ${{a}}$ đơn vị (bên trái), $B$ cách $0$ là ${{b}}$ đơn vị (bên phải). Vậy $AB={{a}}+{{b}}={{a+b}}$ đơn vị.}
 \end{exfb}
 
 \begin{extf}
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Số đối của $0$ là $0$}{Số đối của $-7$ là $-7$}{\True Điểm $-2$ nằm bên trái điểm $0$}{Điểm $-6$ cách điểm $0$ là $-6$ đơn vị}
-\loigiai{Số đối của $-7$ là $7$. Khoảng cách không âm: điểm $-6$ cách $0$ là $6$ đơn vị.}
+\goiy{Số đối ở phía bên kia $0$. Khoảng cách là số vạch đếm được.}
+\loigiai{Số đối của $-7$ là $7$. Khoảng cách đếm bằng số vạch nên điểm $-6$ cách $0$ là $6$ đơn vị.}
 \end{extf}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 30)
 Trên trục số, điểm $M$ ở bên trái $0$ và cách $0$ đúng ${{a}}$ đơn vị. Điểm $M$ biểu diễn số nào?
 \shortans{{{-a}}}
-\saithuong{{{a}}}{Bên trái $0$ là số âm hay số dương?}
-\loigiai{Bên trái $0$ là các số âm, nên $M$ biểu diễn $-{{a}}$.}
+\saithuong{{{a}}}{Bên trái $0$ là số nguyên âm hay số nguyên dương?}
+\goiy{Bên trái $0$ là các số nguyên âm.}
+\loigiai{Bên trái $0$ là các số nguyên âm, nên $M$ biểu diễn $-{{a}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 20)
+Hai số đối nhau có hai điểm biểu diễn cách nhau ${{2*a}}$ đơn vị. Số nguyên âm trong hai số ấy là số nào?
+\shortans{{{-a}}}
+\saithuong{{{-2*a}}}{Hai điểm cách đều $0$. Mỗi điểm cách $0$ bao nhiêu đơn vị?}
+\saithuong{{{a}}}{Đề hỏi số nguyên âm.}
+\goiy{Hai số đối nhau cách đều $0$. Mỗi điểm cách $0$ một nửa khoảng cách ấy.}
+\loigiai{Mỗi điểm cách $0$ là ${{a}}$ đơn vị (một nửa của ${{2*a}}$). Hai số là ${{a}}$ và $-{{a}}$; số nguyên âm là $-{{a}}$.}
+\end{exfb}
+
+\begin{ex}
+Số nguyên nào có số đối là chính nó?
+\choice{\True $0$}{$1$ \sai{Số đối của $1$ là $-1$, ở phía bên kia $0$.}}{$-1$ \sai{Số đối của $-1$ là $1$, ở phía bên kia $0$.}}{Không có số nào \sai{Nhớ lại lưu ý về số $0$.}}
+\goiy{Điểm nào không có phía bên kia của $0$?}
+\loigiai{Số đối của $0$ là $0$. Mọi số khác $0$ có số đối ở phía bên kia điểm $0$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 15)
+Trên trục số, các điểm cách điểm $0$ đúng ${{a}}$ đơn vị là
+\choice{\True điểm ${{a}}$ và điểm $-{{a}}$}{chỉ điểm ${{a}}$ \sai{Bên trái $0$ có điểm nào cách $0$ là ${{a}}$ đơn vị không?}}{chỉ điểm $-{{a}}$ \sai{Bên phải $0$ có điểm nào cách $0$ là ${{a}}$ đơn vị không?}}{điểm $0$ và điểm ${{a}}$ \sai{Điểm $0$ cách chính nó bao nhiêu đơn vị?}}
+\goiy{Xét cả hai phía của điểm $0$.}
+\loigiai{Bên phải có điểm ${{a}}$, bên trái có điểm $-{{a}}$, đều cách $0$ là ${{a}}$ đơn vị. Đó là hai số đối nhau.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{So sánh hai số nguyên}
 \muctieu{So sánh hai số nguyên nhờ vị trí trên trục số.}
-\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên. Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
-\hinhrieng{\hinhmau{truc-so}{tu=-6; den=4; thao=chon; dung=-5}}
-\lamhinh{Số nào nhỏ hơn, $-5$ hay $-2$? Chạm nó!}{Chuẩn! $-5$ ở bên trái $-2$.}{Bên trái thì nhỏ hơn.}
-\nhac{-2}{Điểm nào nằm bên trái?}
-\quytac{So sánh}{Trên trục số nằm ngang, điểm $a$ nằm bên trái điểm $b$ thì $a<b$. \[-5<-2<0<3\]}
-\cherry{Sa Pa $-3^\circ\mathrm{C}<-1^\circ\mathrm{C}$ nên Sa Pa lạnh hơn!}
-\luuy{Với hai số nguyên âm, số nào có phần số tự nhiên lớn hơn thì số đó nhỏ hơn. \[8>3\ \text{nên}\ -8<-3\]}
-\tomtat{Trên trục số nằm ngang, điểm $a$ nằm bên trái điểm $b$ thì $a<b$. Mọi số nguyên âm đều nhỏ hơn $0$ và nhỏ hơn mọi số nguyên dương. Với hai số nguyên âm, số nào có phần số tự nhiên lớn hơn thì nhỏ hơn.}
-\begin{thu}{$-8$ … $-3$}
-\dung{$<$}{$-8$ ở bên trái $-3$.}
-\sai{$>$}{$8>3$, nhưng điểm $-8$ nằm bên nào?}
+\cannho{k6-b3:1}{Thứ tự trên tia số}
+\yccd{Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước.}
+\cherry{Sa Pa $-3^\circ\mathrm{C}$, Mẫu Sơn $-1^\circ\mathrm{C}$.}
+\begin{thu}{Nơi nào lạnh hơn?}
+\dung{Sa Pa}{$3$ độ dưới $0$ lạnh hơn $1$ độ dưới $0$.}
+\sai{Mẫu Sơn}{$3$ độ dưới $0$ hay $1$ độ dưới $0$ lạnh hơn?}
+\sai{Lạnh như nhau}{Hai nơi cùng dưới $0$ độ, nhưng dưới bao nhiêu độ?}
+\end{thu}
+\cherry{Lạnh hơn là nhiệt độ thấp hơn. Nhìn trên trục số nhé!}
+\hinhrieng{\hinhmau{truc-so}{tu=-5; den=5; thao=chon; dung=-3}}
+\lamhinh{Trong hai điểm $-3$ và $-1$, chạm điểm nằm bên trái!}{Chuẩn! $-3$ nằm bên trái $-1$, và $-3$ lạnh hơn.}{Bên trái là phía có số $-5$.}
+\nhac{-1}{$-1$ gần $0$ hơn, nó ở bên phải $-3$!}
+\cherry{Như trên tia số, điểm nằm bên trái thì số nhỏ hơn. Vậy $-3<-1$.}
+\quytac{So sánh hai số nguyên}{Trên trục số nằm ngang, nếu điểm $a$ nằm bên trái điểm $b$ thì số nguyên $a$ nhỏ hơn số nguyên $b$, viết $a<b$ (hay $b>a$).}
+\cherry{Thử với một số âm và một số dương!}
+\begin{thu}{Điền dấu vào ô trống $-4\;\square\;2$}
+\dung{$<$}{Điểm $-4$ nằm bên trái điểm $2$.}
+\sai[k6-b3:1]{$>$}{$4>2$, nhưng điểm $-4$ nằm bên nào điểm $2$?}
 \sai{$=$}{Hai số khác nhau mà!}
 \end{thu}
-\begin{thu}{$-1$ … $-10$}
-\dung{$>$}{$-1$ ở bên phải $-10$.}
-\sai{$<$}{Số nào gần $0$ hơn?}
+\cherry{Những số nào nhỏ hơn $0$?}
+\hinhrieng{\hinhmau{truc-so}{tu=-4; den=4; thao=chon; dung=-4,-3,-2,-1}}
+\lamhinh{Chạm mọi số nhỏ hơn $0$!}{Chuẩn! Đó đều là số nguyên âm.}{Số nhỏ hơn $0$ nằm bên trái $0$.}
+\nhac{0}{$0$ không nhỏ hơn chính nó!}
+\nhac{1}{$1$ nằm bên phải $0$!}
+\nhac{2}{$2$ nằm bên phải $0$!}
+\cherry{Số nguyên âm nằm bên trái $0$, số nguyên dương nằm bên phải.}
+\tinhchat{Số âm, số $0$, số dương}{Mọi số nguyên âm đều nhỏ hơn $0$. \\ Mọi số nguyên dương đều lớn hơn $0$. \\ Mọi số nguyên âm đều nhỏ hơn bất kì số nguyên dương nào.}
+\cherry{Hai số nguyên âm thì sao? Nhìn trục số nhé.}
+\begin{thu}{Điền dấu vào ô trống $-8\;\square\;-3$}
+\dung{$<$}{Điểm $-8$ nằm bên trái điểm $-3$.}
+\sai{$>$}{$8>3$, nhưng điểm $-8$ xa $0$ hơn về bên trái. Điểm nào nằm bên trái?}
+\sai{$=$}{Hai số khác nhau mà!}
 \end{thu}
+\cherry{$8>3$ mà $-8<-3$ đấy!}
+\luuy{Với hai số nguyên dương $a$ và $b$, nếu $a>b$ thì $-a<-b$. \[8>3\ \text{nên}\ -8<-3\]}
+\cherry{So từng số với $-5$ nào!}
+% Trò kéo thả (thay câu thử "-1 … -10"): bẫy -9 (9 > 5 nhưng -9 < -5), -6, và -4, -1 gần 0.
+\hinhrieng{\hinhmau{phan-loai}{o=Nhỏ hơn $-5$: -9, -6; o=Lớn hơn $-5$: -4, -1, 2}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! Số nào xa $0$ hơn về bên trái thì nhỏ hơn.}{Hai số nguyên âm, $a>b$ thì $-a<-b$.}
+\nhac{-9}{$9>5$ nên $-9<-5$!}
+\nhac{-6}{$6>5$ nên $-6<-5$!}
+\nhac{-4}{$4<5$ nên $-4>-5$!}
+\nhac{-1}{$-1$ gần $0$ hơn $-5$!}
+\nhac{2}{Số nguyên dương lớn hơn mọi số nguyên âm!}
 
 \begin{ex}
 \vuasuc
@@ -156,31 +316,24 @@ Trên trục số, điểm $M$ ở bên trái $0$ và cách $0$ đúng ${{a}}$ �
 %@ b = ngaunhien(1, 5)
 %@ dieukien: a != 8 || b != 3
 Điền dấu vào ô trống $-{{a}}\;\square\;-{{b}}$
-\choice{\True $<$}{$>$ \sai{Hai số âm: điểm nào nằm bên trái?}}{$=$ \sai{Hai số có bằng nhau không?}}
+\choice{\True $<$}{$>$ \sai{Hai số nguyên âm: điểm nào nằm bên trái?}}{$=$ \sai{Hai số có bằng nhau không?}}
+\goiy{${{a}}>{{b}}$. Với hai số nguyên âm, số nào nằm bên trái?}
 \loigiai{${{a}}>{{b}}$ nên $-{{a}}<-{{b}}$ (điểm $-{{a}}$ nằm bên trái điểm $-{{b}}$).}
-\end{ex}
-
-\begin{ex}
-\vuasuc
-%@ a = ngaunhien(1, 5)
-%@ b = a + ngaunhien(1, 9)
-%@ dieukien: a != 1 || b != 10
-Điền dấu vào ô trống $-{{a}}\;\square\;-{{b}}$
-\choice{\True $>$}{$<$ \sai{Số nào gần $0$ hơn?}}{$=$ \sai{Hai số có bằng nhau không?}}
-\loigiai{${{a}}<{{b}}$ nên $-{{a}}>-{{b}}$ (điểm $-{{a}}$ nằm bên phải điểm $-{{b}}$).}
 \end{ex}
 
 \begin{ex}
 %@ a = ngaunhien(6, 15)
 %@ b = ngaunhien(1, 5)
 Khẳng định nào sau đây đúng?
-\choice{\True $-{{a}}<-{{b}}$}{$-{{a}}>-{{b}}$ \sai{Hai số âm: số nào có phần số tự nhiên lớn hơn?}}{$-{{a}}>0$ \sai{Số âm so với $0$ thế nào?}}{$0<-{{b}}$ \sai{Số âm so với $0$ thế nào?}}
-\loigiai{Số âm nhỏ hơn $0$. ${{a}}>{{b}}$ nên $-{{a}}<-{{b}}$.}
+\choice{\True $-{{a}}<-{{b}}$}{$-{{a}}>-{{b}}$ \sai{Hai số nguyên âm: số nào nằm bên trái?}}{$-{{a}}>0$ \sai{Số nguyên âm so với $0$ thế nào?}}{$0<-{{b}}$ \sai{Số nguyên âm so với $0$ thế nào?}}
+\goiy{Số nguyên âm nhỏ hơn $0$. Hai số nguyên âm thì so như trên trục số.}
+\loigiai{Số nguyên âm nhỏ hơn $0$. ${{a}}>{{b}}$ nên $-{{a}}<-{{b}}$.}
 \end{ex}
 
 \begin{ex}
 Số nguyên âm lớn nhất là
-\choice{\True $-1$}{$0$ \sai{$0$ có là số nguyên âm không?}}{$-99$ \sai{Điểm này nằm rất xa bên trái $0$, có lớn không?}}{Không có số nguyên âm lớn nhất \sai{Số âm nào nằm sát $0$ nhất?}}
+\choice{\True $-1$}{$0$ \sai{$0$ có là số nguyên âm không?}}{$-99$ \sai{Điểm này nằm rất xa bên trái $0$, có lớn không?}}{Không có số nguyên âm lớn nhất \sai{Số nguyên âm nào nằm sát $0$ nhất?}}
+\goiy{Số lớn nhất nằm bên phải nhất. Các số nguyên âm đều nằm bên trái $0$.}
 \loigiai{Các số nguyên âm đều nằm bên trái $0$; số nằm sát $0$ nhất là $-1$.}
 \end{ex}
 
@@ -190,30 +343,85 @@ Số nguyên âm lớn nhất là
 %@ dieukien: a != b
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $-{{a}}<{{b}}$}{$0<-{{a}}$}{\True $-{{a}}>-{{a+b}}$}{${{b}}<-{{b}}$}
-\loigiai{Số âm nhỏ hơn $0$ và nhỏ hơn mọi số dương. ${{a}}<{{a+b}}$ nên $-{{a}}>-{{a+b}}$.}
+\goiy{Số nguyên âm nhỏ hơn $0$ và nhỏ hơn mọi số nguyên dương.}
+\loigiai{Số nguyên âm nhỏ hơn $0$ và nhỏ hơn mọi số nguyên dương. ${{a}}<{{a+b}}$ nên $-{{a}}>-{{a+b}}$.}
 \end{extf}
+
+\begin{exfb}
+%@ b = ngaunhien(1, 6)
+%@ a = b + ngaunhien(1, 5)
+Sáng nay, nhiệt độ ở Mẫu Sơn là $-{{b}}^\circ\mathrm{C}$, ở Sa Pa là $-{{a}}^\circ\mathrm{C}$. Nơi lạnh hơn có nhiệt độ bao nhiêu độ C?
+\shortans{{{-a}}}
+\saithuong{{{-b}}}{Lạnh hơn là nhiệt độ nhỏ hơn. Hai số nguyên âm, số nào nhỏ hơn?}
+\saithuong{{{a}}}{Nhiệt độ dưới $0$ có dấu trừ.}
+\goiy{Lạnh hơn là nhiệt độ nhỏ hơn. So $-{{a}}$ với $-{{b}}$.}
+\loigiai{${{a}}>{{b}}$ nên $-{{a}}<-{{b}}$. Sa Pa lạnh hơn, nhiệt độ $-{{a}}^\circ\mathrm{C}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 15)
+Có bao nhiêu số nguyên âm lớn hơn $-{{a}}$?
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Có tính $-{{a}}$ hay số $0$ không? Hai số ấy không thỏa mãn.}
+\goiy{Đó là các số nguyên âm nằm giữa $-{{a}}$ và $0$ trên trục số.}
+\loigiai{Đó là các số $-{{a-1}};\ \ldots;\ -2;\ -1$, có ${{a-1}}$ số.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(4, 12)
+Số nào lớn hơn $-{{a}}$?
+\choice{\True ${{1-a}}$}{${{-a-1}}$ \sai{Hai số nguyên âm: số nào gần $0$ hơn?}}{${{-a-3}}$ \sai{Hai số nguyên âm: số nào gần $0$ hơn?}}{${{-2*a}}$ \sai{${{2*a}}>{{a}}$ nên $-{{2*a}}$ so với $-{{a}}$ thế nào?}}
+\goiy{Số lớn hơn nằm bên phải, gần $0$ hơn.}
+\loigiai{${{a-1}}<{{a}}$ nên ${{1-a}}>-{{a}}$. Ba số còn lại đều nằm bên trái $-{{a}}$.}
+\end{ex}
+
+\begin{ex}
+$m$ là một số nguyên âm. Khẳng định nào đúng?
+\choice{\True $m<0$}{$m>0$ \sai{Số nguyên âm nằm bên nào điểm $0$?}}{$m\ge 0$ \sai{$m$ có thể bằng $0$ không?}}{$m>-1$ \sai{Số nguyên âm sát $0$ nhất là $-1$. $m$ có nằm bên phải $-1$ được không?}}
+\goiy{Số nguyên âm nằm bên trái điểm $0$.}
+\loigiai{Mọi số nguyên âm đều nhỏ hơn $0$, nên $m<0$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Sắp xếp các số nguyên}
 \muctieu{Xếp các số nguyên theo thứ tự tăng dần, giảm dần.}
-\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên. Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
+\yccd{Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước.}
+\cherry{Đặt ba số lên trục, rồi đọc từ trái sang nhé!}
 \hinhrieng{\hinhmau{truc-so}{tu=-6; den=4; thao=dat; the=2,-5,-1}}
-\lamhinh{Kéo thẻ lên trục!}{Chuẩn! Từ trái sang phải là $-5;\,-1;\,2$.}{Số âm ở bên nào của $0$?}
-\nhac{-5}{Số âm: bên trái $0$!}
-\nhac{-1}{Số âm: bên trái $0$!}
-\quytac{Sắp xếp}{Xếp tăng dần: viết các số theo thứ tự điểm biểu diễn trên trục số nằm ngang, từ trái sang phải. \\ Xếp giảm dần: từ phải sang trái.}
+\lamhinh{Kéo các số lên đúng vạch!}{Chuẩn! Từ trái sang phải là $-5;\,-1;\,2$.}{Số nguyên âm nằm bên trái $0$.}
+\nhac{-5}{$-5$ nằm ngay bên phải $-6$!}
+\nhac{-1}{$-1$ nằm sát bên trái $0$!}
+\nhac{2}{$2$ nằm bên phải $0$!}
+\cherry{Từ trái sang phải là từ nhỏ đến lớn, $-5<-1<2$.}
+\quytac{Sắp xếp các số nguyên}{Xếp tăng dần: viết các số theo thứ tự các điểm biểu diễn trên trục số nằm ngang, từ trái sang phải. \\ Xếp giảm dần: viết theo thứ tự từ phải sang trái.}
+\cherry{Đến lượt cậu, \ten!}
 \begin{thu}{Xếp tăng dần các số $3;\,-4;\,0;\,-1$}
-\dung{$-4;\,-1;\,0;\,3$}{Đọc trục từ trái sang phải.}
-\sai{$-1;\,-4;\,0;\,3$}{$-4$ và $-1$, điểm nào bên trái?}
-\sai{$0;\,-1;\,3;\,-4$}{Số âm nhỏ hơn $0$!}
+\dung{$-4;\,-1;\,0;\,3$}{Số nguyên âm trước, rồi $0$, rồi số nguyên dương. $-4<-1$.}
+\sai{$-1;\,-4;\,0;\,3$}{$-4$ và $-1$, điểm nào nằm bên trái?}
+\sai{$0;\,-1;\,-4;\,3$}{Số nguyên âm nhỏ hơn $0$!}
 \end{thu}
-\cherry{Nhớ Sa Pa, Mẫu Sơn không?}
-\begin{thu}{Sa Pa $-3^\circ\mathrm{C}$, Mẫu Sơn $-1^\circ\mathrm{C}$, Hà Nội $8^\circ\mathrm{C}$. Xếp từ lạnh nhất?}
-\dung{Sa Pa, Mẫu Sơn, Hà Nội}{$-3<-1<8$.}
-\sai{Mẫu Sơn, Sa Pa, Hà Nội}{$-3$ và $-1$, số nào bên trái?}
+\cherry{Giờ xếp giảm dần, lớn nhất đứng đầu!}
+% Trò kéo thả (thay câu thử "Xếp giảm dần -6; 4; -2"): ba ô thứ tự, bẫy -6 và -2.
+\hinhrieng{\hinhmau{phan-loai}{o=Thứ nhất: 4; o=Thứ hai: -2; o=Thứ ba: -6}}
+\lamhinh{Xếp giảm dần $-6$; $4$; $-2$. Kéo mỗi số vào đúng chỗ!}{Chuẩn! $4>-2>-6$.}{Giảm dần là đọc trục số từ phải sang trái.}
+\nhac{4}{Số nguyên dương lớn nhất, đứng đầu!}
+\nhac{-2}{$-2$ nằm bên phải $-6$, nên lớn hơn $-6$.}
+\nhac{-6}{$6>2$ nên $-6<-2$. Số nhỏ nhất đứng cuối!}
+\cherry{Quay lại đêm đông! Hà Nội đêm ấy $8$ độ.}
+\begin{thu}{Sa Pa $-3^\circ\mathrm{C}$, Mẫu Sơn $-1^\circ\mathrm{C}$, Hà Nội $8^\circ\mathrm{C}$. Xếp từ lạnh nhất.}
+\dung{Sa Pa, Mẫu Sơn, Hà Nội}{$-3<-1<8$. Lạnh nhất là Sa Pa.}
+\sai{Mẫu Sơn, Sa Pa, Hà Nội}{$-3$ và $-1$, điểm nào nằm bên trái?}
 \sai{Hà Nội, Mẫu Sơn, Sa Pa}{Đó là từ ấm nhất!}
 \end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài), mỗi trạm 1 câu: tiền nợ (trạm 1), số đối (trạm 2), so hai số âm (trạm 3), xếp tăng dần (trạm 4).
+\hinhrieng{\hinhmau{ket-sat}{cau=Nợ $7$ nghìn ghi là $a$ nghìn, tìm $a$|-7|7, 0; cau=Số đối của $a$ là $b$, tìm $b$|7|-7, 0; cau=Số nhỏ hơn trong $-b$, $-5$ là $c$|-7|-5, 7; cau=Xếp $c$, $0$, $-3$ tăng dần, số giữa?|-3|-7, 0}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Tiền nợ ghi bằng số có dấu trừ.}
+\nhac{2}{Số đối ở phía bên kia $0$, cách $0$ bằng nhau.}
+\nhac{3}{$-b$ là $-7$. $7>5$ nên $-7$ so với $-5$ thế nào?}
+\nhac{4}{Xếp tăng dần là đọc trục số từ trái sang phải.}
 
 \begin{ex}
 \vuasuc
@@ -222,8 +430,9 @@ Mỗi khẳng định sau đúng hay sai?
 %@ b = ngaunhien(1, 9)
 %@ dieukien: a > c && !(a == 4 && c == 1 && b == 3)
 Xếp các số $0;\ -{{a}};\ {{b}};\ -{{c}}$ theo thứ tự tăng dần.
-\choice{\True $-{{a}};\ -{{c}};\ 0;\ {{b}}$}{$-{{c}};\ -{{a}};\ 0;\ {{b}}$ \sai{Hai số âm: điểm nào nằm bên trái?}}{$0;\ -{{c}};\ -{{a}};\ {{b}}$ \sai{Số âm so với $0$ thế nào?}}{${{b}};\ 0;\ -{{c}};\ -{{a}}$ \sai{Tăng dần: số nhỏ nhất đứng đầu hay cuối?}}
-\loigiai{Số âm nhỏ hơn $0$, $0$ nhỏ hơn số dương; ${{a}}>{{c}}$ nên $-{{a}}<-{{c}}$.}
+\choice{\True $-{{a}};\ -{{c}};\ 0;\ {{b}}$}{$-{{c}};\ -{{a}};\ 0;\ {{b}}$ \sai{Hai số nguyên âm: điểm nào nằm bên trái?}}{$0;\ -{{c}};\ -{{a}};\ {{b}}$ \sai{Số nguyên âm so với $0$ thế nào?}}{${{b}};\ 0;\ -{{c}};\ -{{a}}$ \sai{Tăng dần: số nhỏ nhất đứng đầu hay cuối?}}
+\goiy{Tăng dần là đọc trục số từ trái sang phải.}
+\loigiai{Số nguyên âm nhỏ hơn $0$, $0$ nhỏ hơn số nguyên dương; ${{a}}>{{c}}$ nên $-{{a}}<-{{c}}$.}
 \end{ex}
 
 \begin{ex}
@@ -232,7 +441,8 @@ Xếp các số $0;\ -{{a}};\ {{b}};\ -{{c}}$ theo thứ tự tăng dần.
 %@ r = ngaunhien(2, 9)
 %@ s = r + ngaunhien(1, 6)
 Xếp các số $-{{p}};\ {{s}};\ 0;\ -{{q}};\ {{r}}$ theo thứ tự giảm dần.
-\choice{\True ${{s}};\ {{r}};\ 0;\ -{{p}};\ -{{q}}$}{${{s}};\ {{r}};\ 0;\ -{{q}};\ -{{p}}$ \sai{Hai số âm: số nào lớn hơn?}}{$-{{q}};\ -{{p}};\ 0;\ {{r}};\ {{s}}$ \sai{Giảm dần: số lớn nhất đứng đầu hay cuối?}}{$-{{p}};\ -{{q}};\ 0;\ {{r}};\ {{s}}$ \sai{Giảm dần: số lớn nhất đứng đầu hay cuối?}}
+\choice{\True ${{s}};\ {{r}};\ 0;\ -{{p}};\ -{{q}}$}{${{s}};\ {{r}};\ 0;\ -{{q}};\ -{{p}}$ \sai{Hai số nguyên âm: số nào lớn hơn?}}{$-{{q}};\ -{{p}};\ 0;\ {{r}};\ {{s}}$ \sai{Giảm dần: số lớn nhất đứng đầu hay cuối?}}{$-{{p}};\ -{{q}};\ 0;\ {{r}};\ {{s}}$ \sai{Giảm dần: số lớn nhất đứng đầu hay cuối?}}
+\goiy{Giảm dần là đọc trục số từ phải sang trái.}
 \loigiai{Giảm dần là đọc trục từ phải sang trái. ${{p}}<{{q}}$ nên $-{{p}}>-{{q}}$.}
 \end{ex}
 
@@ -241,14 +451,16 @@ Xếp các số $-{{p}};\ {{s}};\ 0;\ -{{q}};\ {{r}}$ theo thứ tự giảm d�
 %@ b = ngaunhien(2, 9)
 Tập hợp các số nguyên $x$ thỏa mãn $-{{a}}<x<{{b}}$ có bao nhiêu phần tử?
 \shortans{{{a+b-1}}}
-\saithuong{{{a+b+1}}}{Dấu $<$ có lấy hai đầu mút không?}
+\saithuong{{{a+b+1}}}{Dấu $<$ có lấy hai đầu không?}
 \saithuong{{{a+b-2}}}{Có đếm số $0$ chưa?}
-\loigiai{Các số đó là $-{{a-1}};\ \ldots;\ {{b-1}}$, gồm ${{a-1}}$ số âm, số $0$ và ${{b-1}}$ số dương, tất cả ${{a+b-1}}$ phần tử.}
+\goiy{Viết các số nằm giữa $-{{a}}$ và ${{b}}$ trên trục số, kể cả số $0$.}
+\loigiai{Các số đó là $-{{a-1}};\ \ldots;\ {{b-1}}$, gồm ${{a-1}}$ số nguyên âm, số $0$ và ${{b-1}}$ số nguyên dương, tất cả ${{a+b-1}}$ phần tử.}
 \end{exfb}
 
 \begin{extf}
 Cho các số $-5;\ 3;\ 0;\ -12;\ 8$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{Số nhỏ nhất là $-5$}{\True Số lớn nhất là $8$}{Thứ tự tăng dần là $-5;\ -12;\ 0;\ 3;\ 8$}{\True Thứ tự giảm dần là $8;\ 3;\ 0;\ -5;\ -12$}
+\goiy{So $-5$ với $-12$ trước, nhớ $12>5$.}
 \loigiai{$12>5$ nên $-12<-5$. Thứ tự tăng dần là $-12;\ -5;\ 0;\ 3;\ 8$.}
 \end{extf}
 
@@ -257,7 +469,39 @@ Cho các số $-5;\ 3;\ 0;\ -12;\ 8$. Mỗi khẳng định sau đúng hay sai?
 Số nguyên lớn nhất nhỏ hơn $-{{a}}$ là số nào?
 \shortans{{{-a-1}}}
 \saithuong{{{-a+1}}}{Số nhỏ hơn $-{{a}}$ nằm bên trái hay bên phải điểm $-{{a}}$?}
-\saithuong{{{a+1}}}{Số nhỏ hơn một số âm là số âm hay dương?}
+\saithuong{{{a+1}}}{Số nhỏ hơn một số nguyên âm là số âm hay dương?}
+\goiy{Tìm điểm nằm ngay bên trái điểm $-{{a}}$ trên trục số.}
 \loigiai{Trên trục số, số nguyên liền bên trái $-{{a}}$ là $-{{a+1}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ c = ngaunhien(1, 8)
+%@ a = c + ngaunhien(1, 6)
+%@ b = ngaunhien(1, 9)
+Xếp các số ${{b}};\ -{{a}};\ 0;\ -{{c}}$ theo thứ tự tăng dần. Số đứng thứ hai là số nào?
+\shortans{{{-c}}}
+\saithuong{{{-a}}}{${{a}}>{{c}}$ nên $-{{a}}$ so với $-{{c}}$ thế nào?}
+\saithuong{0}{Số nguyên âm nhỏ hơn $0$. Có hai số nguyên âm đứng trước $0$.}
+\goiy{Tăng dần thì hai số nguyên âm đứng trước, rồi $0$, rồi số nguyên dương.}
+\loigiai{Thứ tự tăng dần là $-{{a}};\ -{{c}};\ 0;\ {{b}}$. Số đứng thứ hai là $-{{c}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ c = ngaunhien(1, 8)
+%@ a = c + ngaunhien(1, 6)
+%@ b = ngaunhien(1, 9)
+Nhiệt độ ba ngày ghi được là thứ Hai $-{{a}}^\circ\mathrm{C}$, thứ Ba ${{b}}^\circ\mathrm{C}$, thứ Tư $-{{c}}^\circ\mathrm{C}$. Xếp các ngày từ lạnh nhất đến ấm nhất.
+\choice{\True Thứ Hai, thứ Tư, thứ Ba}{Thứ Tư, thứ Hai, thứ Ba \sai{${{a}}>{{c}}$ nên $-{{a}}$ so với $-{{c}}$ thế nào?}}{Thứ Ba, thứ Tư, thứ Hai \sai{Đó là từ ấm nhất đến lạnh nhất.}}{Thứ Ba, thứ Hai, thứ Tư \sai{Nhiệt độ trên $0$ ấm hơn hay lạnh hơn nhiệt độ dưới $0$?}}
+\goiy{Lạnh nhất là nhiệt độ nhỏ nhất. Xếp ba số tăng dần.}
+\loigiai{$-{{a}}<-{{c}}<{{b}}$ nên từ lạnh nhất là thứ Hai, thứ Tư, thứ Ba.}
+\end{ex}
+
+\begin{ex}
+%@ b = ngaunhien(1, 6)
+%@ a = b + ngaunhien(2, 6)
+Số nguyên nào nằm giữa $-{{a}}$ và $-{{b}}$ trên trục số?
+\choice{\True ${{-b-1}}$}{${{-a-1}}$ \sai{Số này nằm bên trái cả $-{{a}}$.}}{${{1-b}}$ \sai{Số này nằm bên phải cả $-{{b}}$.}}{${{b+1}}$ \sai{Số nguyên dương nằm bên phải $0$, không nằm giữa hai số nguyên âm.}}
+\goiy{Số nằm giữa thì lớn hơn $-{{a}}$ và nhỏ hơn $-{{b}}$.}
+\loigiai{${{b}}<{{b+1}}<{{a}}$ nên $-{{a}}<{{-b-1}}<-{{b}}$.}
+\end{ex}
 \end{tram}

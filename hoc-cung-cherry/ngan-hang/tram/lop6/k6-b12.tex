@@ -1,24 +1,42 @@
 % =====================================================================
-% Toán 6 · Bài 12 (KNTT): Bội chung. Bội chung nhỏ nhất. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: trạm 1 \hinhmau{tap-hop} thao=giao (hai vòng B(2), B(3) với các bội đến 12, phần chung là bội chung;
-%       không ghi ten= vì BC(2,3) vô hạn, dòng "= { … }" tự ghi sẽ thiếu "…"); \hinhmau{tia-so} thao=chon (ngày gặp lại, trạm 4);
-%       \hinhmau{tap-hop} thao=chon-so (chọn mẫu chung); trạm 2: \hinhmau{phan-loai} (lũy thừa nào lấy/không lấy để lập BCNN,
-%       thẻ số mũ thật 2^2) rồi \hinhmau{tinh-buoc} (nhân ra BCNN, cộng phân số).
-% Trạm 2 không dùng tap-hop để chọn thừa số (dòng "C = {2²; 3; 5}" tự ghi không phải tập hợp); bước chọn dùng phan-loai (Lấy / Không lấy).
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b12) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 12 (KNTT): Bội chung. Bội chung nhỏ nhất. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng kiến thức tiểu học (quy đồng mẫu số), chương 1 và Bài 8–11 (bội, phân tích ra thừa số nguyên tố, ƯCLN, rút gọn phân số).
+% Giữ bố cục màn theo bước thầy đã duyệt (bản 01/12/2026): mở bài hai đèn nháy (xanh 2 giây, đỏ 3 giây), hình tap-hop hai vòng B(2), B(3);
+%   trạm 2 "sau ít nhất mấy giây lại cùng nháy?" → BCNN; trạm 3 chọn mẫu chung trên tap-hop; trạm 4 tia số ngày trực.
+%   Khép vòng cuối trạm 4: thêm đèn vàng 4 giây, chạm giây cả ba đèn lại cùng nháy (tia số, 12).
+% Nguyên mẫu: trạm 1 D (hai vòng bội → phần chung → thẻ, luuy số 0 kèm kéo thả), trạm 2 D + B (BCNN qua đèn → thẻ;
+%   quy tắc qua liệt kê bội của 30 rồi soi phân tích 12, 30, 60), trạm 3 B (quy đồng 1/6 + 1/4 bằng cách cũ → thừa số phụ → quy tắc),
+%   trạm 4 A (tia số ngày trực → thẻ cách làm; BC = B(BCNN) khám phá trước luuy).
+% Trò Góc đố: trạm 1 phan-loai (thuộc BC(4,6), có số 0) + noi-sai (BC(2,5), bẫy "chỉ có 0, 10, 20"); trạm 2 lat-the (BCNN ↔ số,
+%   bẫy 24 là tích 4·6 và là BCNN(8,12)) + phan-loai lấy/không lấy lũy thừa; trạm 3 tinh-buoc + noi-sai (3/10 + 1/4: cộng tử cộng mẫu,
+%   quên nhân tử); trạm 4 noi-sai (BCNN(10,15), xe buýt) + ket-sat cuối bài (mỗi trạm một câu, câu sau dùng đáp số câu trước).
+% Sửa so với bản cũ: thử đầu sau thẻ BCNN là trường hợp thường (BC(4,6)), BCNN(4,12) chuyển thành luuy a ⋮ b + lật thẻ;
+%   câu "BC(4,6) = B(12)" chuyển sang trạm 4 (ý của luuy trạm 4); mỗi trạm 8 câu lấy sao, ≥ 2 câu điền số có tham số, mọi câu có \goiy.
 % Mã bài: k6-b12 · phan: dai-so
 % =====================================================================
 \chude{Bội chung. Bội chung nhỏ nhất}
 
+\begin{lythuyet}
+\dinhnghia{Bội chung}{Một số được gọi là bội chung của hai hay nhiều số nếu nó là bội của tất cả các số đó. \\ Tập hợp các bội chung của $a$ và $b$ kí hiệu là $\text{BC}(a,\,b)$. \[x\in\text{BC}(a,\,b)\ \text{nếu}\ x\,\vdots\,a\ \text{và}\ x\,\vdots\,b\]}
+\luuy{Số $0$ là bội của mọi số khác $0$, nên $0$ là bội chung của mọi số khác $0$.}
+\dinhnghia{Bội chung nhỏ nhất}{Bội chung nhỏ nhất của hai hay nhiều số là số nhỏ nhất khác $0$ trong tập hợp các bội chung của các số đó. \\ Kí hiệu $\text{BCNN}(a,\,b)$. \[\text{BC}(2,\,3)=\{0;\,6;\,12;\,\ldots\}\ \Rightarrow\ \text{BCNN}(2,\,3)=6\]}
+\luuy{Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì BCNN của $a$ và $b$ chính là $a$. \[12\,\vdots\,4\ \Rightarrow\ \text{BCNN}(12,\,4)=12\]}
+\quytac{Ba bước tìm BCNN}{Muốn tìm BCNN của hai hay nhiều số lớn hơn $1$, ta làm ba bước. \\ Phân tích mỗi số ra thừa số nguyên tố. \\ Chọn ra các thừa số nguyên tố chung và riêng. \\ Lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ lớn nhất của nó. Tích đó là BCNN phải tìm.}
+\quytac{Cộng, trừ hai phân số khác mẫu}{Quy đồng mẫu, rồi cộng (trừ) các tử, giữ nguyên mẫu chung. \\ Quy đồng mẫu gồm ba bước. \\ Tìm mẫu chung, thường lấy BCNN của các mẫu. \\ Tìm thừa số phụ của mỗi mẫu bằng cách chia mẫu chung cho mẫu đó. \\ Nhân cả tử và mẫu của mỗi phân số với thừa số phụ tương ứng.}
+\quytac{Bài toán gặp lại cùng lúc}{Hai việc cùng diễn ra một lúc, sau đó việc thứ nhất cứ $a$ ngày (giờ, phút, giây…), việc thứ hai cứ $b$ ngày lặp lại một lần. Số ngày đến lúc chúng lại cùng diễn ra là một bội chung khác $0$ của $a$ và $b$. \\ Lần gần nhất là sau $\text{BCNN}(a,\,b)$ ngày.}
+\luuy{Các bội chung của hai hay nhiều số đều là bội của BCNN của các số đó, và ngược lại. Muốn tìm bội chung, ta tìm các bội của BCNN. \[\text{BC}(3,\,4)=\text{B}(12)=\{0;\,12;\,24;\,\ldots\}\]}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm bội chung bằng liệt kê}
 \muctieu{Liệt kê bội của từng số rồi lấy phần chung.}
+\cannho{k6-b8:2}{Tìm ước và bội}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
+% Nguyên mẫu D, lối (b): thả các giây vào hai vòng B(2), B(3), thấy phần chung → thêm một ví dụ liệt kê → gọi tên → thẻ.
 \cherry{Chào \ten! Đèn xanh cứ $2$ giây nháy, đèn đỏ cứ $3$ giây.}
 \hinhrieng{\hinhmau{tap-hop}{thao=giao; vong=B(2),B(3); the=0,2,3,4,6,8,9,12; a=0,2,4,6,8,12; b=0,3,6,9,12}}
-\lamhinh{Thả mỗi số vào đúng vùng!}{Chuẩn! Phần chung là bội chung, có cả số 0.}{Số nào chia hết cho cả 2 và 3?}
+\lamhinh{Đèn xanh nháy ở giây là bội của $2$, đèn đỏ ở bội của $3$. Thả số vào đúng vùng!}{Chuẩn! Giây $0$, $6$, $12$ cả hai đèn cùng nháy.}{Số đó chia hết cho $2$ không? Cho $3$ không?}
 \nhac{0}{$0$ chia cho $2$, cho $3$ thế nào?}
 \nhac{2}{$2$ có chia hết cho $3$ không?}
 \nhac{3}{$3$ có chia hết cho $2$ không?}
@@ -27,12 +45,48 @@
 \nhac{8}{$8$ có chia hết cho $3$ không?}
 \nhac{9}{$9$ có chia hết cho $2$ không?}
 \nhac{12}{$12$ chia hết cho $2$, cho $3$ không?}
-\cherry{Vừa cùng nháy. Sau ít nhất mấy giây lại cùng nháy?}
-\dinhnghia{Bội chung}{Bội chung của hai hay nhiều số là bội của tất cả các số đó. \\ \[\text{BC}(2,\,3)=\{0;\,6;\,12;\,\ldots\}\]}
-\tomtat{Bội chung của hai hay nhiều số là bội của tất cả các số đó. Tìm bội chung: liệt kê các bội của từng số rồi lấy các số có mặt trong mọi danh sách. Kí hiệu $\text{BC}(a,\,b)$. Số $0$ là bội chung của mọi số khác $0$.}
-\begin{thu}{$12$ có thuộc $\text{BC}(4,\,6)$ không?}
-\dung{Có}{$12\,\vdots\,4$ và $12\,\vdots\,6$.}
-\sai{Không}{Thử chia $12$ cho $4$, cho $6$!}
+\cherry{$0$, $6$, $12$ là bội của cả $2$ và $3$. Thêm ví dụ!}
+\begin{thu}{\[\text{B}(4)=\{0;\,4;\,8;\,12;\,16;\,20;\,24;\,\ldots\}\] \[\text{B}(6)=\{0;\,6;\,12;\,18;\,24;\,\ldots\}\] Số nào vừa là bội của $4$, vừa là bội của $6$?}
+\dung{$12$}{$12$ có mặt ở cả hai tập.}
+\sai{$8$}{$8$ chỉ có trong $\text{B}(4)$. Cần số có mặt ở cả hai tập!}
+\sai{$18$}{$18$ chỉ có trong $\text{B}(6)$. Cần số có mặt ở cả hai tập!}
+\sai[k6-b8:2]{$2$}{$2$ là ước của $4$, không phải bội. Tìm trong hai tập trên!}
+\end{thu}
+\cherry{Số có mặt ở mọi tập bội như thế gọi là bội chung.}
+\dinhnghia{Bội chung}{Một số được gọi là bội chung của hai hay nhiều số nếu nó là bội của tất cả các số đó. \\ Tập hợp các bội chung của $a$ và $b$ kí hiệu là $\text{BC}(a,\,b)$. \[x\in\text{BC}(a,\,b)\ \text{nếu}\ x\,\vdots\,a\ \text{và}\ x\,\vdots\,b\]}
+\cherry{Soi từng số theo thẻ nhé, \ten!}
+\begin{thu}{Số nào thuộc $\text{BC}(3,\,4)$?}
+\dung{$24$}{$24\,\vdots\,3$ và $24\,\vdots\,4$.}
+\sai{$8$}{$8$ là bội của $4$ nhưng không là bội của $3$. Bội chung phải là bội của tất cả các số.}
+\sai{$9$}{$9$ là bội của $3$ nhưng không là bội của $4$. Bội chung phải là bội của tất cả các số.}
+\sai{$1$}{$1$ là ước chung của $3$ và $4$. Bội chung phải chia hết cho cả $3$ và $4$.}
+\end{thu}
+\cherry{Còn số $0$ thì sao?}
+\luuy{Số $0$ là bội của mọi số khác $0$, nên $0$ là bội chung của mọi số khác $0$.}
+\cherry{Xếp thử nhé! Đừng quên số $0$.}
+\hinhrieng{\hinhmau{phan-loai}{o=Thuộc $BC(4,6)$: 0, 12, 36; o=Không thuộc: 4, 6, 18}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! $0$, $12$, $36$ chia hết cho cả $4$ và $6$.}{Số đó chia hết cho $4$ không? Cho $6$ không?}
+\nhac{0}{$0$ chia hết cho mọi số khác $0$!}
+\nhac{4}{$4$ có chia hết cho $6$ không?}
+\nhac{6}{$6$ có chia hết cho $4$ không?}
+\nhac{18}{$18$ có chia hết cho $4$ không?}
+\nhac{36}{$36=4\cdot 9=6\cdot 6$.}
+\cherry{Viết cả tập bội chung thế nào? Xem tớ làm nhé!}
+\vidu{Tìm $\text{BC}(6,\,8)$}{Liệt kê bội của từng số. \[\text{B}(6)=\{0;\,6;\,12;\,18;\,24;\,30;\,36;\,42;\,48;\,\ldots\}\] \[\text{B}(8)=\{0;\,8;\,16;\,24;\,32;\,40;\,48;\,\ldots\}\] \\ Lấy các số có mặt ở cả hai tập. Bội chung có vô số, nên viết thêm dấu $\ldots$ \[\text{BC}(6,\,8)=\{0;\,24;\,48;\,\ldots\}\]}
+\cherry{Bốn bạn nói về $\text{BC}(2,\,5)$. Ai sai?}
+% Trò Ai nói sai? (thay câu thử "Số nào thuộc BC(2,5)?"): bẫy quên số 0, bẫy bội của một số, bẫy "chỉ có vài số" (bội chung vô số).
+\hinhrieng{\hinhmau{noi-sai}{de=BC(2,5); ban=An: $0$ là một bội chung; ban=!Bình: $5$ là một bội chung; ban=Chi: $20$ là một bội chung; ban=!Dũng: Chỉ có $0$, $10$, $20$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $\text{BC}(2,\,5)=\{0;\,10;\,20;\,30;\,\ldots\}$.}{Liệt kê bội của $2$ và của $5$, lấy phần chung.}
+\nhac{An}{$0$ là bội của mọi số khác $0$!}
+\nhac{Bình}{$5$ có chia hết cho $2$ không?}
+\nhac{Chi}{$20$ chia hết cho cả $2$ và $5$.}
+\nhac{Dũng}{Còn $30$, $40$, … nữa! Bội chung có vô số.}
+\cherry{Giờ chỉ lấy bội chung nhỏ hơn một số.}
+\begin{thu}{Các bội chung của $6$ và $9$ nhỏ hơn $40$ là?}
+\dung{$0;\ 18;\ 36$}{Có mặt ở cả $\text{B}(6)$ và $\text{B}(9)$, lại nhỏ hơn $40$.}
+\sai{$18;\ 36$}{Quên số $0$! $0$ là bội chung của mọi số khác $0$.}
+\sai{$0;\ 9;\ 18;\ 27;\ 36$}{$9$, $27$ không là bội của $6$. Bội chung phải là bội của cả hai số.}
+\sai{$0;\ 18;\ 36;\ 54$}{$54$ có nhỏ hơn $40$ không? Chỉ lấy bội chung nhỏ hơn $40$.}
 \end{thu}
 
 \begin{ex}
@@ -43,6 +97,7 @@
 %@ L = bcnn(a, b)
 Số nào sau đây là bội chung của ${{a}}$ và ${{b}}$?
 \choice{${{L+a}}$ \sai{${{L+a}}$ có chia hết cho ${{b}}$ không?}}{\True ${{2*L}}$}{${{L+b}}$ \sai{${{L+b}}$ có chia hết cho ${{a}}$ không?}}{${{2*L+1}}$ \sai{${{2*L+1}}$ có chia hết cho ${{a}}$ không?}}
+\goiy{Bội chung phải chia hết cho cả ${{a}}$ và ${{b}}$. Thử chia từng số.}
 \loigiai{${{2*L}}={{a}}\cdot{{2*L/a}}={{b}}\cdot{{2*L/b}}$ nên chia hết cho cả ${{a}}$ và ${{b}}$.}
 \end{ex}
 
@@ -50,6 +105,7 @@ Số nào sau đây là bội chung của ${{a}}$ và ${{b}}$?
 \vuasuc
 Tập hợp các bội chung của $4$ và $6$ nhỏ hơn $30$ là
 \choice{\True $\{0;\,12;\,24\}$}{$\{12;\,24\}$ \sai{Có quên số $0$ không?}}{$\{0;\,12;\,24;\,36\}$ \sai{$36$ có nhỏ hơn $30$ không?}}{$\{0;\,6;\,12;\,18;\,24\}$ \sai{$18$ có chia hết cho $4$ không?}}
+\goiy{Liệt kê bội của $4$ và bội của $6$ nhỏ hơn $30$, lấy các số có mặt ở cả hai.}
 \loigiai{$\text{B}(4)=\{0;4;8;12;16;20;24;28;\ldots\}$, $\text{B}(6)=\{0;6;12;18;24;\ldots\}$. Phần chung nhỏ hơn $30$ là $\{0;\,12;\,24\}$.}
 \end{ex}
 
@@ -60,52 +116,121 @@ Tập hợp các bội chung của $4$ và $6$ nhỏ hơn $30$ là
 %@ L = bcnn(a, b)
 Xét hai số ${{a}}$ và ${{b}}$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $0\in\text{BC}({{a}},\,{{b}})$}{\True ${{L}}\in\text{BC}({{a}},\,{{b}})$}{${{L+a}}\in\text{BC}({{a}},\,{{b}})$}{${{b}}\in\text{BC}({{a}},\,{{b}})$}
-\loigiai{$0$ và ${{L}}$ chia hết cho cả ${{a}}$ và ${{b}}$. ${{L+a}}$ và ${{b}}$ không chia hết cho ${{a}}$ hoặc ${{b}}$.}
+\goiy{Số thuộc $\text{BC}({{a}},\,{{b}})$ khi nó chia hết cho cả ${{a}}$ và ${{b}}$.}
+\loigiai{$0$ và ${{L}}$ chia hết cho cả ${{a}}$ và ${{b}}$. ${{L+a}}$ không chia hết cho ${{b}}$; ${{b}}$ không chia hết cho ${{a}}$.}
 \end{extf}
 
 \begin{exfb}
 %@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(2, 9)
-%@ dieukien: a < b && b % a != 0 && bcnn(a, b) <= 30
+%@ dieukien: a < b && b % a != 0 && bcnn(a, b) <= 24
 %@ L = bcnn(a, b)
-%@ k = ngaunhien(2, 4)
+%@ k = ngaunhien(2, 3)
 %@ n = L*k + ngaunhien(1, L-1)
 Có bao nhiêu bội chung của ${{a}}$ và ${{b}}$ nhỏ hơn ${{n}}$?
 \shortans{{{k+1}}}
 \saithuong{{{k}}}{Có tính số $0$ không?}
-\loigiai{Các bội chung là $0;\,{{L}};\,\ldots;\,{{L*k}}$ (các bội của ${{L}}$), gồm ${{k+1}}$ số nhỏ hơn ${{n}}$.}
+\goiy{Liệt kê các bội của ${{b}}$ nhỏ hơn ${{n}}$, giữ lại số chia hết cho ${{a}}$. Nhớ số $0$.}
+\loigiai{Các bội chung nhỏ hơn ${{n}}$ là $0;\,{{L}};\,\ldots;\,{{L*k}}$, gồm ${{k+1}}$ số.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a < b && b % a != 0 && bcnn(a, b) <= 45
+%@ L = bcnn(a, b)
+%@ M = 99 - 99 % L
+Tìm số lớn nhất có hai chữ số là bội chung của ${{a}}$ và ${{b}}$.
+\shortans{{{M}}}
+\saithuong{{{L}}}{Đó là bội chung nhỏ nhất khác $0$. Đề hỏi số lớn nhất có hai chữ số.}
+\goiy{Tìm vài bội chung đầu tiên, rồi đếm tiếp cho tới gần $99$.}
+\loigiai{Các bội chung khác $0$ là ${{L}};\,{{2*L}};\,\ldots$ (cứ thêm ${{L}}$). Số lớn nhất không quá $99$ là ${{M}}$.}
 \end{exfb}
 
 \begin{ex}
-Khẳng định nào sau đây đúng?
-\choice{\True $\text{BC}(4,\,6)=\text{B}(12)$}{$\text{BC}(4,\,6)=\text{B}(24)$ \sai{$12$ có thuộc $\text{BC}(4,\,6)$ không?}}{$\text{BC}(4,\,6)=\text{B}(4)$ \sai{$4$ có chia hết cho $6$ không?}}{$\text{BC}(4,\,6)=\{12;\,24\}$ \sai{Có quên số $0$ và các bội lớn hơn không?}}
-\loigiai{Các bội chung của $4$ và $6$ là $0;\,12;\,24;\,36;\,\ldots$, chính là các bội của $12$.}
+Bạn Lan viết $\text{BC}(6,\,10)=\{30;\,60;\,90;\,\ldots\}$. Lan sai ở đâu?
+\choice{\True Thiếu số $0$}{Thừa số $90$ \sai{$90$ có chia hết cho $6$ và $10$ không?}}{Thiếu số $10$ \sai{$10$ có chia hết cho $6$ không?}}{Lan viết đúng \sai{Số $0$ có là bội của $6$ và $10$ không?}}
+\goiy{Kiểm tra từng số trong tập, rồi xem còn thiếu số nào nhỏ hơn $30$.}
+\loigiai{$0$ là bội chung của mọi số khác $0$, nên $\text{BC}(6,\,10)=\{0;\,30;\,60;\,90;\,\ldots\}$.}
 \end{ex}
+
+\begin{ex}
+Biết $x\in\text{BC}(4,\,9)$. Khẳng định nào đúng?
+\choice{\True $x\,\vdots\,4$ và $x\,\vdots\,9$}{$4\,\vdots\,x$ và $9\,\vdots\,x$ \sai{Đó là ước chung. Bội chung phải chia hết cho từng số.}}{$x\,\vdots\,4$ hoặc $x\,\vdots\,9$ \sai{Chỉ chia hết cho một số thì chưa đủ. Bội chung là bội của tất cả các số.}}{$x\,\vdots\,13$ \sai{$4+9=13$, nhưng bội chung chia hết cho từng số $4$ và $9$.}}
+\goiy{Bội chung là bội của tất cả các số.}
+\loigiai{$x$ là bội chung của $4$ và $9$ nên $x\,\vdots\,4$ và $x\,\vdots\,9$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 6, 9, 10)
+%@ dieukien: b % a != 0
+%@ L = bcnn(a, b)
+Đèn xanh cứ ${{a}}$ giây, đèn đỏ cứ ${{b}}$ giây nháy một lần. Hai đèn cùng nháy ở giây $0$. Không tính giây $0$, lần thứ ba hai đèn cùng nháy là giây thứ mấy?
+\shortans{{{3*L}}}
+\saithuong{{{2*L}}}{Đã bỏ giây $0$ chưa?}
+\goiy{Tìm các giây là bội chung của ${{a}}$ và ${{b}}$, bỏ số $0$, đếm tới số thứ ba.}
+\loigiai{Hai đèn cùng nháy ở các giây là bội chung của ${{a}}$ và ${{b}}$, gồm $0;\,{{L}};\,{{2*L}};\,{{3*L}};\,\ldots$ Bỏ giây $0$, lần thứ ba là giây ${{3*L}}$.}
+\end{exfb}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm BCNN bằng phân tích ra thừa số nguyên tố}
 \muctieu{Chọn mọi thừa số với số mũ lớn nhất.}
+\cannho{k6-b10:2}{Phân tích ra thừa số nguyên tố}
+\cannho{k6-b6:2}{Tính giá trị lũy thừa}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\cherry{Hai đèn lại cùng nháy sau $6$, $12$, … giây. Ít nhất?}
-\dinhnghia{Bội chung nhỏ nhất}{Bội chung nhỏ nhất của hai hay nhiều số là số nhỏ nhất khác $0$ trong tập hợp các bội chung của các số đó. Kí hiệu $\text{BCNN}(a,\,b)$. \\ \[\text{BC}(2,\,3)=\{0;\,6;\,12;\,\ldots\}\ \Rightarrow\ \text{BCNN}(2,\,3)=6\]}
-\cherry{Liệt kê lâu quá? Có cách nhanh hơn!}
-\vidu{$\text{BCNN}(12,\,30)$}{\[12=2^2\cdot 3\] \[30=2\cdot 3\cdot 5\]}
-\cherry{BCNN phải chia hết cho cả $2^2\cdot 3$ lẫn $2\cdot 3\cdot 5$.}
-\hinhrieng{\hinhmau{phan-loai}{o=Lấy: 2^2, 3, 5; o=Không lấy: 2}}
-\lamhinh{Tính $\text{BCNN}(12,\,30)$ thì lấy lũy thừa nào?}{Chuẩn! Chung và riêng, số mũ lớn nhất.}{So số mũ của cùng một thừa số.}
-\nhac{2}{$2^2$ và $2$, số mũ nào lớn hơn?}
-\nhac{2^2}{$2^2$ và $2$, số mũ nào lớn hơn?}
-\nhac{5}{Thừa số riêng có lấy không?}
-\nhac{3}{$3$ có mặt ở cả hai số!}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=2^2*3*5}}
-\lamhinh{Nhân lại!}{$\text{BCNN}(12,\,30)=60$.}{Lũy thừa trước.}
-\nhac{mu}{Tính lũy thừa trước!}
-\quytac{Ba bước}{Phân tích mỗi số ra thừa số nguyên tố. \\ Chọn các thừa số nguyên tố chung và riêng. \\ Lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ lớn nhất của nó. Tích đó là BCNN.}
-\begin{thu}{$\text{BCNN}(2^3\cdot 3,\ 2\cdot 5)$ là?}
-\dung{$2^3\cdot 3\cdot 5$}{Đủ $2$, $3$, $5$; mũ lớn nhất của $2$ là $3$.}
-\sai{$2$}{Đó là ƯCLN!}
-\sai{$2\cdot 3\cdot 5$}{Lấy số mũ lớn nhất của $2$!}
+% Nguyên mẫu D (thẻ BCNN qua câu hỏi hai đèn) rồi B (quy tắc: liệt kê bội của 30 tìm số chia hết cho 12, soi phân tích 12, 30, 60).
+\cherry{Hai đèn cùng nháy ở giây $0$, $6$, $12$, …}
+\begin{thu}{\[\text{BC}(2,\,3)=\{0;\,6;\,12;\,18;\,\ldots\}\] Vừa cùng nháy ở giây $0$. Sau ít nhất mấy giây hai đèn lại cùng nháy?}
+\dung{$6$ giây}{Bỏ số $0$, số nhỏ nhất còn lại trong tập là $6$.}
+\sai{$0$ giây}{$0$ là lúc vừa cùng nháy, chưa phải lần sau! Bỏ số $0$, tìm số nhỏ nhất còn lại.}
+\sai{$12$ giây}{Giây $12$ có cùng nháy, nhưng trong tập còn số nhỏ hơn khác $0$.}
+\end{thu}
+\cherry{Số $6$ đó gọi là bội chung nhỏ nhất của $2$ và $3$.}
+\dinhnghia{Bội chung nhỏ nhất}{Bội chung nhỏ nhất của hai hay nhiều số là số nhỏ nhất khác $0$ trong tập hợp các bội chung của các số đó. \\ Kí hiệu $\text{BCNN}(a,\,b)$. \[\text{BC}(2,\,3)=\{0;\,6;\,12;\,\ldots\}\ \Rightarrow\ \text{BCNN}(2,\,3)=6\]}
+\cherry{Liệt kê bội, rồi nối nhé! Coi chừng số $24$.}
+% Trò Lật thẻ (thay hai câu thử "BCNN(4,6) là?", "BCNN(4,12) là?"), làm câu đọc hiểu sau thẻ: cặp thường (4, 6) đứng đầu,
+% cặp chia hết (5, 10) dẫn vào luuy, cặp chỉ có ước chung 1 (3, 5), bẫy tích 4·6 = 24 trùng BCNN(8,12).
+\hinhrieng{\hinhmau{noi-y}{cap=BCNN(4,6)|12; cap=BCNN(5,10)|10; cap=BCNN(3,5)|15; cap=BCNN(8,12)|24}}
+\lamhinh{Nối các thẻ bằng nhau!}{Chuẩn! Liệt kê bội của số lớn, tìm số đầu tiên chia hết cho số nhỏ.}{Liệt kê vài bội khác $0$ của số lớn hơn.}
+\nhac{BCNN(4,6)}{$24=4\cdot 6$ chưa nhỏ nhất! $12$ đã chia hết cho $4$ và $6$.}
+\nhac{BCNN(5,10)}{$10\,\vdots\,5$, nên BCNN là $10$.}
+\nhac{BCNN(3,5)}{Bội của $5$ là $5$, $10$, $15$. Số nào chia hết cho $3$?}
+\nhac{BCNN(8,12)}{Bội của $12$ là $12$, $24$. Số nào chia hết cho $8$?}
+\cherry{$\text{BCNN}(5,\,10)=10$, chính là số lớn. Vì sao?}
+\luuy{Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì BCNN của $a$ và $b$ chính là $a$. \[12\,\vdots\,4\ \Rightarrow\ \text{BCNN}(12,\,4)=12\]}
+\cherry{Số lớn thì liệt kê lâu. Thử tìm $\text{BCNN}(12,\,30)$!}
+\begin{thu}{Các bội khác $0$ của $30$ là \[30;\ 60;\ 90;\ 120;\ \ldots\] Số đầu tiên chia hết cho $12$ là?}
+\dung{$60$}{$60$ chia hết cho $12$. Vậy $60$ là BCNN của $12$ và $30$.}
+\sai{$30$}{$30:12$ còn dư. Cần số chia hết cho $12$, thử số kế tiếp!}
+\sai{$90$}{$90:12$ còn dư. Cần số chia hết cho $12$.}
+\sai{$120$}{$120$ chia hết cho $12$, nhưng có số nhỏ hơn rồi. Tìm số đầu tiên!}
+\end{thu}
+\cherry{Phân tích ra thừa số nguyên tố, xem vì sao là $60$.}
+\begin{thu}{\[12=2^2\cdot 3\] \[30=2\cdot 3\cdot 5\] \[60=2^2\cdot 3\cdot 5\] Vì sao $60$ có $2^2$, không chỉ có $2$?}
+\dung{Để chia hết cho $12$}{$12$ có $2^2$ nên bội của $12$ phải có $2^2$. Có $2^2$ thì cũng chia hết cho $2$.}
+\sai{Để chia hết cho $30$}{$30$ chỉ có $2$ (mũ $1$). Số nào trong hai số có $2^2$?}
+\sai{Để chia hết cho $5$}{$5$ không chứa thừa số $2$. Số nào trong hai số có $2^2$?}
+\end{thu}
+\cherry{Lấy mọi thừa số, chung và riêng, mỗi thừa số lấy số mũ lớn nhất.}
+\quytac{Ba bước tìm BCNN}{Muốn tìm BCNN của hai hay nhiều số lớn hơn $1$, ta làm ba bước. \\ Phân tích mỗi số ra thừa số nguyên tố. \\ Chọn ra các thừa số nguyên tố chung và riêng. \\ Lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ lớn nhất của nó. Tích đó là BCNN phải tìm.}
+\cherry{Lũy thừa nào được chọn? Kéo thử nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Lấy: 2^3, 3^2, 5; o=Không lấy: 2, 3}}
+\lamhinh{Tính $\text{BCNN}(2^3\cdot 3,\ 2\cdot 3^2\cdot 5)$ thì lấy lũy thừa nào?}{Chuẩn! Chung và riêng, số mũ lớn nhất.}{So số mũ của cùng một thừa số.}
+\nhac{2}{$2^3$ và $2$, số mũ nào lớn hơn?}
+\nhac{3}{$3$ và $3^2$, số mũ nào lớn hơn?}
+\nhac{2^3}{$2^3$ và $2$, số mũ nào lớn hơn?}
+\nhac{3^2}{$3$ và $3^2$, số mũ nào lớn hơn?}
+\nhac{5}{Thừa số riêng cũng phải lấy!}
+\cherry{Đủ ba bước nào! Xem tớ làm nhé!}
+\vidu{Tìm $\text{BCNN}(18,\,24)$}{Phân tích ra thừa số nguyên tố. \[18=2\cdot 3^2\] \[24=2^3\cdot 3\] \\ Thừa số chung và riêng là $2$, $3$. Số mũ lớn nhất của $2$ là $3$, của $3$ là $2$. \\ \[\text{BCNN}(18,\,24)=2^3\cdot 3^2=72\]}
+\cherry{Ba số cũng làm y như vậy, \ten!}
+\begin{thu}{$\text{BCNN}(6,\,8,\,10)$ bằng?}
+\dung{$120$}{$6=2\cdot 3$, $8=2^3$, $10=2\cdot 5$. Lấy $2^3$, $3$, $5$. Tích là $120$.}
+\sai{$480$}{Tích ba số là một bội chung, nhưng chưa nhỏ nhất. Mỗi thừa số chỉ lấy một lần, với số mũ lớn nhất.}
+\sai{$30$}{$30$ không chia hết cho $8$. Thừa số $2$ phải lấy số mũ lớn nhất.}
+\sai{$2$}{Đó là ƯCLN. BCNN lấy mọi thừa số chung và riêng.}
 \end{thu}
 
 \begin{ex}
@@ -117,6 +242,7 @@ Khẳng định nào sau đây đúng?
 %@ dieukien: a != c && b != d
 $\text{BCNN}(2^{{{a}}}\cdot 3^{{{b}}}\cdot 5,\ 2^{{{c}}}\cdot 3^{{{d}}}\cdot 7)$ bằng
 \choice{\True $2^{{{max(a,c)}}}\cdot 3^{{{max(b,d)}}}\cdot 5\cdot 7$}{$2^{{{min(a,c)}}}\cdot 3^{{{min(b,d)}}}$ \sai{Đó là cách tìm ƯCLN. BCNN lấy những thừa số nào?}}{$2^{{{max(a,c)}}}\cdot 3^{{{max(b,d)}}}$ \sai{Còn thừa số riêng nào chưa lấy?}}{$2^{{{min(a,c)}}}\cdot 3^{{{min(b,d)}}}\cdot 5\cdot 7$ \sai{Lấy số mũ lớn nhất hay nhỏ nhất?}}
+\goiy{Lấy mọi thừa số chung và riêng, mỗi thừa số với số mũ lớn nhất.}
 \loigiai{Lấy mọi thừa số $2$, $3$, $5$, $7$; mỗi thừa số với số mũ lớn nhất.}
 \end{ex}
 
@@ -127,12 +253,14 @@ $\text{BCNN}(2^{{{a}}}\cdot 3^{{{b}}}\cdot 5,\ 2^{{{c}}}\cdot 3^{{{d}}}\cdot 7)$
 Tìm $\text{BCNN}({{a}},\,{{b}})$.
 \shortans{{{bcnn(a, b)}}}
 \saithuong{{{a*b}}}{Tích hai số là một bội chung, nhưng đã nhỏ nhất chưa?}
+\goiy{Phân tích hai số ra thừa số nguyên tố, lấy mọi thừa số với số mũ lớn nhất.}
 \loigiai{Phân tích ${{a}}$ và ${{b}}$ ra thừa số nguyên tố, lấy mọi thừa số với số mũ lớn nhất, được $\text{BCNN}({{a}},\,{{b}})={{bcnn(a, b)}}$.}
 \end{exfb}
 
 \begin{ex}
 Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì $\text{BCNN}(a,\,b)$ bằng
 \choice{\True $a$}{$b$ \sai{$b$ có chia hết cho $a$ không?}}{$a\cdot b$ \sai{Có bội chung nào khác $0$ nhỏ hơn $a\cdot b$ không?}}{$1$ \sai{$1$ có là bội của $a$ không?}}
+\goiy{Thử với một cặp số cụ thể, như $12$ và $4$.}
 \loigiai{$a$ là bội của $a$ và của $b$; không có bội nào của $a$ khác $0$ nhỏ hơn $a$.}
 \end{ex}
 
@@ -144,36 +272,100 @@ Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì $\text{BCNN}(a,\,b)$ bằng
 Tìm $\text{BCNN}({{a}},\,{{b}},\,{{c}})$.
 \shortans{{{bcnn(bcnn(a, b), c)}}}
 \saithuong{{{a*b*c}}}{Tích ba số là một bội chung, nhưng đã nhỏ nhất chưa?}
+\goiy{Phân tích ba số ra thừa số nguyên tố, lấy mọi thừa số với số mũ lớn nhất.}
 \loigiai{Phân tích ba số ra thừa số nguyên tố, lấy mọi thừa số với số mũ lớn nhất, được $\text{BCNN}={{bcnn(bcnn(a, b), c)}}$.}
 \end{exfb}
 
 \begin{extf}
 Cho $m=2^2\cdot 3$ và $n=2\cdot 3^2\cdot 5$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $\text{BCNN}(m,\,n)=2^2\cdot 3^2\cdot 5$}{\True $\text{BCNN}(m,\,n)=180$}{$\text{BCNN}(m,\,n)=2\cdot 3$}{$\text{BCNN}(m,\,n)=2^2\cdot 3^2$}
+\goiy{Lấy mọi thừa số $2$, $3$, $5$; so số mũ của từng thừa số.}
 \loigiai{Lấy mọi thừa số $2$, $3$, $5$ với số mũ lớn nhất, được $2^2\cdot 3^2\cdot 5=180$. $2\cdot 3$ là ƯCLN; $2^2\cdot 3^2$ thiếu thừa số riêng $5$.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 15)
+%@ k = ngaunhien(2, 6)
+Tìm $\text{BCNN}({{a}},\,{{a*k}})$.
+\shortans{{{a*k}}}
+\saithuong{{{a*a*k}}}{Tích hai số là một bội chung, nhưng đã nhỏ nhất chưa?}
+\saithuong{{{a}}}{${{a}}$ có chia hết cho ${{a*k}}$ không?}
+\goiy{${{a*k}}$ có chia hết cho ${{a}}$ không?}
+\loigiai{${{a*k}}={{a}}\cdot{{k}}$ chia hết cho ${{a}}$, nên $\text{BCNN}({{a}},\,{{a*k}})={{a*k}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(4, 13)
+%@ dieukien: a < b && ucln(a, b) == 1
+Hai số ${{a}}$ và ${{b}}$ chỉ có ước chung là $1$. $\text{BCNN}({{a}},\,{{b}})$ bằng
+\choice{\True ${{a*b}}$}{$1$ \sai{Đó là ƯCLN. BCNN phải chia hết cho cả hai số.}}{${{b}}$ \sai{${{b}}$ có chia hết cho ${{a}}$ không?}}{${{a+b}}$ \sai{${{a+b}}$ có chia hết cho ${{a}}$ không?}}
+\goiy{Phân tích ra thừa số nguyên tố, hai số không có thừa số chung.}
+\loigiai{${{a}}$ và ${{b}}$ không có thừa số nguyên tố chung, nên BCNN là tích mọi thừa số của cả hai số, tức là ${{a}}\cdot{{b}}={{a*b}}$.}
+\end{ex}
+
+\begin{ex}
+Bạn Nam tìm $\text{BCNN}(12,\,18)$ như sau. \[12=2^2\cdot 3,\quad 18=2\cdot 3^2\] \[\text{BCNN}(12,\,18)=2\cdot 3=6\] Nam sai ở đâu?
+\choice{\True Lấy số mũ nhỏ nhất}{Phân tích sai \sai{Nhân lại, $2^2\cdot 3=12$ và $2\cdot 3^2=18$. Phân tích đúng rồi!}}{Thiếu thừa số riêng \sai{$12$ và $18$ chỉ có thừa số $2$ và $3$, không có thừa số riêng.}}{Nam làm đúng \sai{$6$ có chia hết cho $12$ không?}}
+\goiy{BCNN lấy mỗi thừa số với số mũ lớn nhất hay nhỏ nhất?}
+\loigiai{Phải lấy số mũ lớn nhất, $\text{BCNN}(12,\,18)=2^2\cdot 3^2=36$. Nam đã tính ra ƯCLN.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Cộng, trừ phân số nhờ BCNN}
 \muctieu{Lấy BCNN các mẫu làm mẫu chung rồi cộng, trừ.}
+\cannho{k6-b11:3}{Rút gọn về phân số tối giản}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\vidu{$\dfrac{1}{6}+\dfrac{1}{4}$}{Mẫu chung là bội chung của $6$ và $4$.}
+% Nguyên mẫu B, lối (a): quy đồng 1/6 + 1/4 như ở tiểu học (chọn mẫu chung trên tap-hop), thấy mẫu chung nhỏ nhất là BCNN,
+% nhân tử và mẫu, cộng bằng tinh-buoc → gọi tên thừa số phụ → quy tắc.
+\cherry{Tính $\dfrac{1}{6}+\dfrac{1}{4}$. Khác mẫu, phải quy đồng trước.}
 \hinhrieng{\hinhmau{tap-hop}{ten=M; thao=chon-so; the=8,10,12,16,18,24,36; dung=12,24,36}}
-\lamhinh{Chọn mẫu chung của 6 và 4!}{Chuẩn! Nhỏ nhất là 12.}{Chia hết cả 6 và 4 nhé!}
+\lamhinh{Chọn các số làm được mẫu chung của 6 và 4!}{Chuẩn! Nhỏ nhất là 12.}{Mẫu chung chia hết cho cả 6 và 4.}
 \nhac{8}{$8:6$ còn dư!}
 \nhac{10}{$10:4$ còn dư!}
 \nhac{16}{$16:6$ còn dư!}
 \nhac{18}{$18:4$ còn dư!}
-\cherry{$12:6=2$, $12:4=3$ nên $2$, $3$ là thừa số phụ.}
-\luuy{Quy đồng: nhân cả tử và mẫu của mỗi phân số với thừa số phụ tương ứng. \\ $\dfrac{1}{6}=\dfrac{1\cdot 2}{6\cdot 2}=\dfrac{2}{12}$, $\dfrac{1}{4}=\dfrac{1\cdot 3}{4\cdot 3}=\dfrac{3}{12}$.}
+\cherry{$12$ chính là $\text{BCNN}(6,\,4)$, mẫu chung nhỏ nhất.}
+\begin{thu}{Quy đồng với mẫu $12$. \[\dfrac{1}{6}=\dfrac{?}{12}\]}
+\dung{$2$}{$12$ chia $6$ được $2$, nên nhân cả tử và mẫu với $2$.}
+\sai{$1$}{Mẫu đã nhân với $2$ thì tử cũng phải nhân với $2$!}
+\sai{$6$}{Mẫu $6$ nhân mấy thành $12$? Tử nhân đúng số đó.}
+\end{thu}
+\cherry{Tương tự, $\dfrac{1}{4}$ nhân cả tử và mẫu với $3$.}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=2/12+3/12}}
 \lamhinh{Quy đồng xong, cộng!}{Chuẩn! Được $\dfrac{5}{12}$.}{Cộng tử, giữ mẫu chung.}
-\quytac{Cộng, trừ phân số}{Cộng (trừ) hai phân số khác mẫu: quy đồng mẫu (mẫu chung thường lấy là BCNN của các mẫu), rồi cộng (trừ) các tử, giữ nguyên mẫu chung.}
+\cherry{Số $2$, $3$ vừa nhân gọi là thừa số phụ.}
+\quytac{Cộng, trừ hai phân số khác mẫu}{Quy đồng mẫu, rồi cộng (trừ) các tử, giữ nguyên mẫu chung. \\ Quy đồng mẫu gồm ba bước. \\ Tìm mẫu chung, thường lấy BCNN của các mẫu. \\ Tìm thừa số phụ của mỗi mẫu bằng cách chia mẫu chung cho mẫu đó. \\ Nhân cả tử và mẫu của mỗi phân số với thừa số phụ tương ứng.}
+\cherry{Bước đầu tiên là tìm mẫu chung.}
 \begin{thu}{Mẫu chung nhỏ nhất của $\dfrac{1}{8}$ và $\dfrac{1}{12}$?}
-\dung{$24$}{$\text{BCNN}(8,\,12)=24$.}
-\sai{$96$}{Là một mẫu chung, nhưng chưa nhỏ nhất!}
-\sai{$4$}{$4$ không chia hết cho $8$!}
+\dung{$24$}{BCNN của $8$ và $12$ là $24$.}
+\sai{$96$}{$96=8\cdot 12$ là một mẫu chung, nhưng chưa nhỏ nhất. Mẫu chung nhỏ nhất là BCNN của các mẫu.}
+\sai{$4$}{$4$ không chia hết cho $8$. Mẫu chung phải chia hết cho mọi mẫu.}
+\sai{$48$}{$48$ là một mẫu chung, nhưng chưa nhỏ nhất. Mẫu chung nhỏ nhất là BCNN của các mẫu.}
+\end{thu}
+\cherry{Giờ đủ cả ba bước. Xem tớ làm nhé!}
+\vidu{$\dfrac{3}{4}+\dfrac{1}{6}$}{Mẫu chung \[\text{BCNN}(4,\,6)=12\] \\ Thừa số phụ \[12:4=3,\quad 12:6=2\] \\ Quy đồng rồi cộng các tử. \[\dfrac{3}{4}+\dfrac{1}{6}=\dfrac{9}{12}+\dfrac{2}{12}=\dfrac{11}{12}\]}
+\cherry{Bốn bạn tính $\dfrac{3}{10}+\dfrac{1}{4}$. Ai sai?}
+% Trò Ai nói sai? (thay câu thử "Minh sai ở đâu?"): hai lỗi kinh điển, cộng tử với tử, mẫu với mẫu; đổi mẫu mà quên nhân tử.
+\hinhrieng{\hinhmau{noi-sai}{de=\dfrac{3}{10}+\dfrac{1}{4}; ban=An: Mẫu chung nhỏ nhất là $20$; ban=!Bình: $\dfrac{3}{10}=\dfrac{3}{20}$; ban=!Chi: Bằng $\dfrac{4}{14}$; ban=Dũng: Bằng $\dfrac{11}{20}$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $\dfrac{6}{20}+\dfrac{5}{20}=\dfrac{11}{20}$.}{Quy đồng mẫu trước, rồi mới cộng các tử.}
+\nhac{An}{$\text{BCNN}(10,\,4)=20$.}
+\nhac{Bình}{Mẫu nhân $2$ thì tử cũng phải nhân $2$!}
+\nhac{Chi}{Không cộng mẫu với mẫu! Quy đồng rồi cộng các tử.}
+\nhac{Dũng}{$\dfrac{3}{10}=\dfrac{6}{20}$, $\dfrac{1}{4}=\dfrac{5}{20}$. Cộng các tử.}
+\cherry{Phép trừ cũng làm như vậy.}
+\begin{thu}{Tính \[\dfrac{5}{6}-\dfrac{3}{8}\]}
+\dung{$\dfrac{11}{24}$}{Mẫu chung $24$, thừa số phụ $4$ và $3$. Lấy $\dfrac{20}{24}$ trừ $\dfrac{9}{24}$.}
+\sai{$\dfrac{2}{24}$}{Mới đổi mẫu, tử chưa nhân với thừa số phụ. Nhân cả tử và mẫu!}
+\sai{$\dfrac{2}{2}$}{Không trừ mẫu cho mẫu! Quy đồng rồi trừ các tử, giữ nguyên mẫu chung.}
+\end{thu}
+\cherry{Kết quả nhớ rút gọn về tối giản nhé!}
+\begin{thu}{Tính \[\dfrac{1}{6}+\dfrac{1}{10}\]}
+\dung{$\dfrac{4}{15}$}{$\dfrac{5}{30}+\dfrac{3}{30}=\dfrac{8}{30}$, chia cả tử và mẫu cho $2$ được $\dfrac{4}{15}$.}
+\sai[k6-b11:3]{$\dfrac{8}{30}$}{Đúng giá trị nhưng chưa tối giản. $8$ và $30$ còn ước chung $2$!}
+\sai{$\dfrac{2}{16}$}{Không cộng mẫu với mẫu! Quy đồng rồi cộng các tử.}
+\sai{$\dfrac{2}{30}$}{Mới đổi mẫu, tử chưa nhân với thừa số phụ. Nhân cả tử và mẫu!}
 \end{thu}
 
 \begin{ex}
@@ -183,6 +375,7 @@ Cho $m=2^2\cdot 3$ và $n=2\cdot 3^2\cdot 5$. Mỗi khẳng định sau đúng h
 %@ dieukien: b < d && d % b != 0 && ucln(b, d) > 1
 Mẫu chung nhỏ nhất của hai phân số $\dfrac{1}{{{b}}}$ và $\dfrac{1}{{{d}}}$ là
 \choice{\True ${{bcnn(b, d)}}$}{${{b*d}}$ \sai{Là một mẫu chung, nhưng đã nhỏ nhất chưa?}}{${{b+d}}$ \sai{${{b+d}}$ có chia hết cho ${{b}}$ không?}}{${{ucln(b, d)}}$ \sai{Mẫu chung phải chia hết cho cả hai mẫu.}}
+\goiy{Mẫu chung nhỏ nhất là BCNN của các mẫu.}
 \loigiai{Mẫu chung nhỏ nhất là $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$.}
 \end{ex}
 
@@ -195,8 +388,42 @@ Mẫu chung nhỏ nhất của hai phân số $\dfrac{1}{{{b}}}$ và $\dfrac{1}{
 Tính $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}$ (viết kết quả dạng $a/b$ tối giản).
 \shortans{{{ps(a*d+c*b, b*d)}}}
 \saithuong{{{a+c}}/{{b+d}}}{Có được cộng mẫu với mẫu không?}
-\loigiai{Quy đồng với mẫu chung $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$ rồi cộng các tử: kết quả bằng ${{ps(a*d+c*b, b*d)}}$.}
+\goiy{Lấy BCNN của ${{b}}$ và ${{d}}$ làm mẫu chung, nhân tử với thừa số phụ, cộng các tử rồi rút gọn.}
+\loigiai{Quy đồng với mẫu chung $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$ rồi cộng các tử, kết quả bằng ${{ps(a*d+c*b, b*d)}}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ b = chon(4, 6, 8, 9, 10, 12, 15)
+%@ d = chon(4, 6, 8, 9, 10, 12, 15)
+%@ dieukien: b < d && d % b != 0 && ucln(b, d) > 1
+Quy đồng mẫu hai phân số $\dfrac{1}{{{b}}}$ và $\dfrac{1}{{{d}}}$ với mẫu chung nhỏ nhất. Thừa số phụ của mẫu ${{b}}$ là bao nhiêu?
+\shortans{{{bcnn(b, d)/b}}}
+\saithuong{{{bcnn(b, d)/d}}}{Đó là thừa số phụ của mẫu ${{d}}$.}
+\saithuong{{{d}}}{Mẫu chung ${{b*d}}$ đã nhỏ nhất chưa?}
+\goiy{Tìm mẫu chung nhỏ nhất trước, rồi chia nó cho ${{b}}$.}
+\loigiai{Mẫu chung nhỏ nhất là $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$. Thừa số phụ của mẫu ${{b}}$ là ${{bcnn(b, d)}}:{{b}}={{bcnn(b, d)/b}}$.}
+\end{exfb}
+
+\begin{ex}
+Quy đồng mẫu hai phân số $\dfrac{5}{12}$ và $\dfrac{7}{18}$ với mẫu chung nhỏ nhất, ta được
+\choice{\True $\dfrac{15}{36}$ và $\dfrac{14}{36}$}{$\dfrac{30}{72}$ và $\dfrac{28}{72}$ \sai{Mẫu chung $72$ đã nhỏ nhất chưa?}}{$\dfrac{15}{36}$ và $\dfrac{7}{36}$ \sai{Tử của $\dfrac{7}{18}$ đã nhân với thừa số phụ chưa?}}{$\dfrac{5}{36}$ và $\dfrac{7}{36}$ \sai{Tử cũng phải nhân với thừa số phụ!}}
+\goiy{Tìm $\text{BCNN}(12,\,18)$, rồi tìm thừa số phụ của từng mẫu.}
+\loigiai{$\text{BCNN}(12,\,18)=36$; thừa số phụ là $36:12=3$, $36:18=2$.}
+\end{ex}
+
+\begin{extf}
+Tính $\dfrac{1}{6}+\dfrac{3}{8}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Mẫu chung nhỏ nhất là $24$}{\True $\dfrac{1}{6}=\dfrac{4}{24}$}{$\dfrac{3}{8}=\dfrac{3}{24}$}{Kết quả là $\dfrac{4}{14}$}
+\goiy{Mẫu chung nhỏ nhất là $\text{BCNN}(6,\,8)$. Nhân cả tử và mẫu với thừa số phụ.}
+\loigiai{$\text{BCNN}(6,\,8)=24$; $\dfrac{1}{6}=\dfrac{4}{24}$, $\dfrac{3}{8}=\dfrac{9}{24}$. Tổng là $\dfrac{13}{24}$.}
+\end{extf}
+
+\begin{ex}
+Hôm qua Lan đọc $\dfrac{2}{9}$ cuốn sách, hôm nay đọc thêm $\dfrac{1}{6}$ cuốn. Hai ngày Lan đọc được mấy phần cuốn sách?
+\choice{\True $\dfrac{7}{18}$}{$\dfrac{3}{15}$ \sai{Không cộng mẫu với mẫu! Quy đồng rồi cộng các tử.}}{$\dfrac{3}{18}$ \sai{Tử chưa nhân với thừa số phụ. Nhân cả tử và mẫu!}}{$\dfrac{1}{18}$ \sai{Đề hỏi cả hai ngày, phải cộng hay trừ?}}
+\goiy{Cộng hai phân số. Mẫu chung nhỏ nhất là $\text{BCNN}(9,\,6)$.}
+\loigiai{$\text{BCNN}(9,\,6)=18$. $\dfrac{2}{9}+\dfrac{1}{6}=\dfrac{4}{18}+\dfrac{3}{18}=\dfrac{7}{18}$ cuốn sách.}
+\end{ex}
 
 \begin{exfb}
 %@ b = chon(4, 6, 8, 9, 10, 12)
@@ -204,51 +431,85 @@ Tính $\dfrac{{{a}}}{{{b}}}+\dfrac{{{c}}}{{{d}}}$ (viết kết quả dạng $a/
 %@ a = ngaunhien(1, b-1)
 %@ c = ngaunhien(1, d-1)
 %@ dieukien: b != d && ucln(b, d) > 1 && a*d > c*b && ucln(a, b) == 1 && ucln(c, d) == 1 && ucln(a*d-c*b, b*d) > 1
-Tính $\dfrac{{{a}}}{{{b}}}-\dfrac{{{c}}}{{{d}}}$ (viết kết quả dạng $a/b$ tối giản).
+Một bình đầy nước. Lần đầu Mai rót ra $\dfrac{{{a}}}{{{b}}}$ bình, lần sau rót ra $\dfrac{{{c}}}{{{d}}}$ bình. Lần đầu rót nhiều hơn lần sau mấy phần bình? (viết kết quả dạng $a/b$ tối giản)
 \shortans{{{ps(a*d-c*b, b*d)}}}
 \saithuong{{{a*d-c*b}}/{{b*d}}}{Rút gọn về tối giản chưa?}
-\loigiai{Quy đồng với mẫu chung $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$ rồi trừ các tử: kết quả bằng ${{ps(a*d-c*b, b*d)}}$.}
+\goiy{Lấy lần đầu trừ lần sau. Quy đồng với mẫu chung là BCNN của ${{b}}$ và ${{d}}$.}
+\loigiai{Quy đồng với mẫu chung $\text{BCNN}({{b}},\,{{d}})={{bcnn(b, d)}}$ rồi trừ các tử, kết quả bằng ${{ps(a*d-c*b, b*d)}}$ bình.}
 \end{exfb}
 
 \begin{ex}
-Quy đồng mẫu hai phân số $\dfrac{5}{12}$ và $\dfrac{7}{18}$ với mẫu chung nhỏ nhất, ta được
-\choice{\True $\dfrac{15}{36}$ và $\dfrac{14}{36}$}{$\dfrac{30}{72}$ và $\dfrac{28}{72}$ \sai{Mẫu chung $72$ đã nhỏ nhất chưa?}}{$\dfrac{15}{36}$ và $\dfrac{7}{36}$ \sai{Tử của $\dfrac{7}{18}$ đã nhân với thừa số phụ chưa?}}{$\dfrac{5}{36}$ và $\dfrac{7}{36}$ \sai{Tử cũng phải nhân với thừa số phụ!}}
-\loigiai{$\text{BCNN}(12,\,18)=36$; thừa số phụ là $36:12=3$, $36:18=2$.}
+Bạn Hà tính \[\dfrac{5}{6}-\dfrac{1}{4}=\dfrac{5-1}{6-4}=\dfrac{4}{2}=2\] Hà sai ở đâu?
+\choice{\True Trừ mẫu cho mẫu}{Trừ tử cho tử \sai{Trừ các tử thì được, sau khi đã quy đồng. Xem lại mẫu!}}{Rút gọn $\dfrac{4}{2}$ sai \sai{$\dfrac{4}{2}=2$ đúng rồi. Lỗi nằm ở bước trước.}}{Hà làm đúng \sai{$2$ còn lớn hơn $\dfrac{5}{6}$, hiệu sao lớn hơn số bị trừ?}}
+\goiy{Muốn trừ hai phân số khác mẫu, phải làm gì trước?}
+\loigiai{Phải quy đồng, $\dfrac{5}{6}-\dfrac{1}{4}=\dfrac{10}{12}-\dfrac{3}{12}=\dfrac{7}{12}$. Không được trừ mẫu cho mẫu.}
 \end{ex}
-
-\begin{extf}
-Tính $\dfrac{1}{6}+\dfrac{3}{8}$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Mẫu chung nhỏ nhất là $24$}{\True $\dfrac{1}{6}=\dfrac{4}{24}$}{$\dfrac{3}{8}=\dfrac{3}{24}$}{Kết quả là $\dfrac{4}{14}$}
-\loigiai{$\text{BCNN}(6,\,8)=24$; $\dfrac{1}{6}=\dfrac{4}{24}$, $\dfrac{3}{8}=\dfrac{9}{24}$. Tổng là $\dfrac{13}{24}$.}
-\end{extf}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Giải bài toán gặp lại cùng lúc}
 \muctieu{Nhận ra bài toán cần BCNN và giải.}
 \yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
-\cherry{An cứ $3$ ngày, Bình cứ $4$ ngày trực một lần.}
+% Nguyên mẫu A: chạm ngày cùng trực trên tia số → thẻ cách làm → đọc hiểu (bài nào cần BCNN) → ví dụ giải bài hai chuông →
+% trò Ai nói sai (xe buýt) → khám phá BC(3,4) = B(12) → luuy → tự làm → khép vòng đèn (thêm đèn vàng) → Két sắt.
+\cherry{An cứ $2$ ngày, Bình cứ $5$ ngày trực một lần.}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=10}}
+\lamhinh{Hôm nay (ngày 0) cùng trực. Chạm ngày gần nhất lại cùng trực!}{Chuẩn! Ngày 10.}{Ngày đó chia hết cho cả 2 và 5.}
+\nhac{2}{Bình chưa trực ngày $2$!}
+\nhac{4}{Bình chưa trực ngày $4$!}
+\nhac{5}{An không trực ngày $5$!}
+\nhac{6}{$6$ không chia hết cho $5$!}
+\nhac{8}{$8$ không chia hết cho $5$!}
+\cherry{Số ngày đó chia hết cho cả $2$ và $5$, lại nhỏ nhất khác $0$.}
+\quytac{Bài toán gặp lại cùng lúc}{Hai việc cùng diễn ra một lúc, sau đó việc thứ nhất cứ $a$ ngày (giờ, phút, giây…), việc thứ hai cứ $b$ ngày lặp lại một lần. Số ngày đến lúc chúng lại cùng diễn ra là một bội chung khác $0$ của $a$ và $b$. \\ Lần gần nhất là sau $\text{BCNN}(a,\,b)$ ngày.}
+\cherry{Bài nào thuộc loại này?}
+\begin{thu}{Bài nào giải bằng BCNN?}
+\dung{Hai chuông cứ $6$ phút, $8$ phút reo. Khi nào lại cùng reo?}{Hai việc lặp lại rồi gặp lại cùng lúc, cần lần gần nhất.}
+\sai{Chia $12$ cam, $18$ táo đều vào nhiều đĩa nhất.}{Chia đều thành nhiều phần nhất là bài ƯCLN. BCNN dành cho bài hai việc lặp lại, gặp lại cùng lúc.}
+\sai{Mỗi hộp có $6$ bút. $8$ hộp có mấy bút?}{Bài này chỉ cần phép nhân. BCNN dành cho bài hai việc lặp lại, gặp lại cùng lúc.}
+\end{thu}
+\cherry{Giải bài hai chuông nhé!}
+\vidu{Hai chuông cứ $6$ phút, $8$ phút reo một lần, vừa cùng reo. Sau ít nhất bao nhiêu phút lại cùng reo?}{Số phút là bội chung khác $0$ nhỏ nhất của $6$ và $8$. \[6=2\cdot 3,\quad 8=2^3\] \[\text{BCNN}(6,\,8)=2^3\cdot 3=24\] Vậy sau ít nhất $24$ phút hai chuông lại cùng reo.}
+\cherry{Hai xe buýt cứ $10$ phút, $15$ phút một chuyến, cùng chạy lúc $6$ giờ.}
+% Trò Ai nói sai? (thay câu thử "Lần sau hai xe cùng chạy?"): bẫy tích 150, bẫy ƯCLN 5; đổi ra giờ (6 giờ 30).
+\hinhrieng{\hinhmau{noi-sai}{de=BCNN(10,15); ban=An: Bằng $30$; ban=!Bình: Bằng $150$; ban=Chi: Lúc $6$ giờ $30$ lại gặp; ban=!Dũng: Gặp lại sau $5$ phút}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Sau $30$ phút, tức $6$ giờ $30$ phút, hai xe lại cùng chạy.}{Tìm BCNN của $10$ và $15$.}
+\nhac{An}{$10=2\cdot 5$, $15=3\cdot 5$, nên BCNN là $2\cdot 3\cdot 5$.}
+\nhac{Bình}{$150=10\cdot 15$ là một bội chung, chưa nhỏ nhất!}
+\nhac{Chi}{$6$ giờ thêm $30$ phút là $6$ giờ $30$ phút.}
+\nhac{Dũng}{Sau $5$ phút chưa xe nào chạy lại. $5$ là ƯCLN!}
+\cherry{Các lần gặp lại cách nhau bao lâu? Soi kĩ nhé!}
+\begin{thu}{\[\text{BC}(3,\,4)=\{0;\,12;\,24;\,36;\,\ldots\}\] Tập này chính là tập bội của số nào?}
+\dung{$12$}{Các bội chung cách nhau đúng $12$, mà $12$ là BCNN của $3$ và $4$.}
+\sai{$3$}{$\text{B}(3)$ còn có $3$, $6$, $9$, mà tập trên không có. Tìm số có các bội đúng bằng tập trên.}
+\sai{$24$}{$\text{B}(24)$ thiếu số $12$. Tìm số có các bội đúng bằng tập trên.}
+\end{thu}
+\cherry{Điều đó luôn đúng!}
+\luuy{Các bội chung của hai hay nhiều số đều là bội của BCNN của các số đó, và ngược lại. Muốn tìm bội chung, ta tìm các bội của BCNN. \[\text{BC}(3,\,4)=\text{B}(12)=\{0;\,12;\,24;\,\ldots\}\]}
+\cherry{Dùng ngay nhé, \ten!}
+\begin{thu}{Số học sinh xếp hàng $3$ hay hàng $4$ đều vừa đủ, trong khoảng từ $30$ đến $40$. Có bao nhiêu học sinh?}
+\dung{$36$}{Số học sinh là bội của $12$, BCNN của $3$ và $4$. Trong khoảng đó chỉ có $36$.}
+\sai{$12$}{$12$ là BCNN, nhưng không nằm trong khoảng từ $30$ đến $40$. Xét các bội của $12$.}
+\sai{$32$}{$32$ xếp hàng $3$ thì dư. Số học sinh phải là bội chung của $3$ và $4$.}
+\sai{$33$}{$33$ xếp hàng $4$ thì dư. Số học sinh phải là bội chung của $3$ và $4$.}
+\end{thu}
+\cherry{Quay lại hai đèn! Thêm đèn vàng cứ $4$ giây nháy.}
 \hinhrieng{\hinhmau{tia-so}{tu=0; den=12; thao=chon; dung=12}}
-\lamhinh{Hôm nay (ngày 0) cùng trực. Chạm ngày lại cùng trực!}{Chuẩn! Ngày 12.}{Ngày đó chia hết cho cả 3 và 4.}
-\nhac{3}{Bình chưa trực ngày $3$!}
-\nhac{4}{An chưa trực ngày $4$!}
-\nhac{6}{$6$ không chia hết cho $4$!}
-\nhac{8}{$8$ không chia hết cho $3$!}
-\nhac{9}{$9$ không chia hết cho $4$!}
-\vidu{Sau ít nhất mấy ngày hai bạn lại cùng trực?}{Số ngày là bội chung khác $0$ nhỏ nhất của $3$ và $4$: \\ $\text{BCNN}(3,\,4)=12$ ngày.}
-\luuy{"Lại cùng lúc", "ít nhất" và chia hết cho các số: dùng BCNN.}
-\luuy{Các bội chung của hai hay nhiều số đều là bội của BCNN của các số đó, và ngược lại. \\ \[\text{BC}(8,\,10,\,12)=\text{B}(120)=\{0;\,120;\,240;\,\ldots\}\]}
-\begin{thu}{Hai xe buýt cứ $10$ phút và $15$ phút có một chuyến, cùng chạy lúc $6$ giờ. Lần sau cùng chạy?}
-\dung{$6$ giờ $30$ phút}{$\text{BCNN}(10,\,15)=30$.}
-\sai{$8$ giờ $30$ phút}{$150$ phút là bội chung, nhưng đã nhỏ nhất chưa?}
-\sai{$6$ giờ $5$ phút}{$5$ phút: xe nào đã quay lại đâu!}
-\end{thu}
-\cherry{Nhớ đèn xanh, đèn đỏ không? Thêm đèn vàng!}
-\begin{thu}{Thêm đèn vàng cứ $4$ giây nháy. Cả ba lại cùng nháy sau ít nhất?}
-\dung{$12$ giây}{$\text{BCNN}(2,\,3,\,4)=12$.}
-\sai{$24$ giây}{Là bội chung, nhưng nhỏ nhất chưa?}
-\sai{$6$ giây}{$6$ chia hết cho $4$ không?}
-\end{thu}
+\lamhinh{Cả ba đèn cùng nháy ở giây $0$. Chạm giây gần nhất cả ba lại cùng nháy!}{Chuẩn! $\text{BCNN}(2,\,3,\,4)=12$ giây.}{Giây đó chia hết cho cả $2$, $3$ và $4$.}
+\nhac{6}{Đèn vàng chưa nháy ở giây $6$!}
+\nhac{4}{Đèn đỏ chưa nháy ở giây $4$!}
+\nhac{8}{Đèn đỏ chưa nháy ở giây $8$!}
+\nhac{3}{Đèn xanh và đèn vàng chưa nháy ở giây $3$!}
+\nhac{2}{Đèn đỏ chưa nháy ở giây $2$!}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): câu 1 trạm 1 (liệt kê BC), câu 2 trạm 2 (BCNN, trường hợp chia hết), câu 3 trạm 3 (cộng phân số),
+% câu 4 trạm 4 (BC = B(BCNN), tìm trong khoảng). Bộ số mới, không lặp phép tính đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=$BC(4,10)$ có $a$ số nhỏ hơn $50$, tìm $a$|3|2, 4; cau=BCNN của $a$ và $9$ là $b$, tìm $b$|9|27, 3; cau=$\dfrac{1}{b}+\dfrac{1}{6}=\dfrac{c}{18}$, tìm $c$|5|2, 1; cau=Số $d\in BC(c,4)$, $30<d<50$, tìm $d$|40|20, 45}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{$\text{BC}(4,\,10)=\{0;\,20;\,40;\,\ldots\}$. Nhớ đếm cả số $0$!}
+\nhac{2}{$9\,\vdots\,3$, nên BCNN của $3$ và $9$ là $9$.}
+\nhac{3}{$\dfrac{1}{9}=\dfrac{2}{18}$, $\dfrac{1}{6}=\dfrac{3}{18}$. Cộng các tử.}
+\nhac{4}{$\text{BC}(5,\,4)=\text{B}(20)$. Bội nào của $20$ nằm giữa $30$ và $50$?}
 
 \begin{exfb}
 \vuasuc
@@ -259,6 +520,7 @@ Hôm nay An và Bình cùng trực nhật. An cứ ${{a}}$ ngày trực một l�
 \shortans{{{bcnn(a, b)}}}
 \saithuong{{{a*b}}}{Tích là một bội chung, nhưng đã nhỏ nhất chưa?}
 \saithuong{{{ucln(a, b)}}}{Sau ${{ucln(a, b)}}$ ngày An đã trực lại chưa?}
+\goiy{Số ngày là bội chung khác $0$ nhỏ nhất của ${{a}}$ và ${{b}}$.}
 \loigiai{Số ngày là bội chung khác $0$ nhỏ nhất của ${{a}}$ và ${{b}}$, bằng $\text{BCNN}({{a}},\,{{b}})={{bcnn(a, b)}}$.}
 \end{exfb}
 
@@ -266,24 +528,25 @@ Hôm nay An và Bình cùng trực nhật. An cứ ${{a}}$ ngày trực một l�
 \vuasuc
 %@ a = chon(10, 12, 15, 18, 20)
 %@ b = chon(12, 15, 18, 20, 25, 30)
-%@ dieukien: a < b && b % a != 0 && ucln(a, b) > 1
+%@ dieukien: a < b && b % a != 0 && ucln(a, b) > 1 && a + b != bcnn(a, b)
 Hai xe buýt cùng xuất bến. Xe thứ nhất cứ ${{a}}$ phút, xe thứ hai cứ ${{b}}$ phút lại xuất bến một lần. Sau ít nhất bao nhiêu phút hai xe lại cùng xuất bến?
 \choice{\True ${{bcnn(a, b)}}$ phút}{${{a*b}}$ phút \sai{Có bội chung nào khác $0$ nhỏ hơn không?}}{${{ucln(a, b)}}$ phút \sai{Sau ${{ucln(a, b)}}$ phút xe thứ nhất đã quay lại chưa?}}{${{a+b}}$ phút \sai{${{a+b}}$ có chia hết cho ${{a}}$ không?}}
+\goiy{Số phút là bội chung khác $0$ nhỏ nhất của ${{a}}$ và ${{b}}$.}
 \loigiai{Số phút là $\text{BCNN}({{a}},\,{{b}})={{bcnn(a, b)}}$.}
 \end{ex}
 
-\begin{exfb}
-Số học sinh của một trường khi xếp hàng $8$, hàng $10$ hay hàng $12$ đều vừa đủ. Biết số học sinh trong khoảng từ $200$ đến $300$. Trường có bao nhiêu học sinh?
-\shortans{240}
-\saithuong{120}{Số học sinh nằm trong khoảng nào?}
-\saithuong{360}{Số học sinh nằm trong khoảng nào?}
-\loigiai{$\text{BCNN}(8,\,10,\,12)=120$; các bội chung là $0;\,120;\,240;\,360;\,\ldots$ Trong khoảng $200$ đến $300$ chỉ có $240$.}
-\end{exfb}
+\begin{ex}
+Ba chuông cùng reo lúc $7$ giờ. Chuông thứ nhất cứ $8$ phút, chuông thứ hai cứ $10$ phút, chuông thứ ba cứ $12$ phút reo một lần. Lần gần nhất ba chuông lại cùng reo là lúc mấy giờ?
+\choice{\True $9$ giờ}{$8$ giờ \sai{Sau $60$ phút chuông thứ nhất đã reo chưa? $60$ có chia hết cho $8$ không?}}{$7$ giờ $2$ phút \sai{$2$ là ƯCLN. Số phút phải là bội chung của cả ba số.}}{$11$ giờ \sai{$240$ phút là một bội chung, nhưng chưa nhỏ nhất.}}
+\goiy{Tìm BCNN của $8$, $10$, $12$ rồi đổi ra giờ.}
+\loigiai{$8=2^3$, $10=2\cdot 5$, $12=2^2\cdot 3$ nên $\text{BCNN}=2^3\cdot 3\cdot 5=120$ phút, tức $2$ giờ. Ba chuông lại cùng reo lúc $9$ giờ.}
+\end{ex}
 
 \begin{extf}
 Bạn An nói: "$\text{BCNN}(6,\,9)=54$ vì $6\cdot 9=54$." Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $54$ là một bội chung của $6$ và $9$}{$\text{BCNN}(6,\,9)=54$}{\True $\text{BCNN}(6,\,9)=18$}{$\text{BCNN}(a,\,b)$ luôn bằng $a\cdot b$}
-\loigiai{$18$ đã chia hết cho cả $6$ và $9$. BCNN bằng tích hai số chỉ khi hai số có ƯCLN bằng $1$.}
+\goiy{Tìm $\text{BCNN}(6,\,9)$ rồi so với $54$.}
+\loigiai{$18$ đã chia hết cho cả $6$ và $9$, nên $\text{BCNN}(6,\,9)=18$. BCNN bằng tích hai số chỉ khi hai số có ƯCLN bằng $1$.}
 \end{extf}
 
 \begin{exfb}
@@ -299,6 +562,41 @@ Bạn An nói: "$\text{BCNN}(6,\,9)=54$ vì $6\cdot 9=54$." Mỗi khẳng địn
 Số học sinh khối 6 khi xếp hàng ${{a}}$ hay hàng ${{b}}$ đều vừa đủ. Biết số học sinh từ ${{lo}}$ đến ${{hi}}$. Khối 6 có bao nhiêu học sinh?
 \shortans{{{L*k}}}
 \saithuong{{{L}}}{Số học sinh nằm trong khoảng nào?}
+\goiy{Số học sinh là bội của $\text{BCNN}({{a}},\,{{b}})$. Tìm bội nằm trong khoảng.}
 \loigiai{Số học sinh là bội chung của ${{a}}$ và ${{b}}$, tức là bội của $\text{BCNN}({{a}},\,{{b}})={{L}}$. Trong khoảng từ ${{lo}}$ đến ${{hi}}$ chỉ có ${{L*k}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 6)
+%@ c = chon(8, 9, 10)
+%@ dieukien: a*b*c != bcnn(bcnn(a, b), c) && bcnn(a, b) != bcnn(bcnn(a, b), c)
+Ba đèn nháy cứ ${{a}}$ giây, ${{b}}$ giây, ${{c}}$ giây một lần, vừa cùng nháy. Sau ít nhất bao nhiêu giây ba đèn lại cùng nháy?
+\shortans{{{bcnn(bcnn(a, b), c)}}}
+\saithuong{{{a*b*c}}}{Tích ba số là một bội chung, nhưng đã nhỏ nhất chưa?}
+\saithuong{{{bcnn(a, b)}}}{Đèn thứ ba đã nháy ở giây ${{bcnn(a, b)}}$ chưa?}
+\goiy{Số giây là BCNN của cả ba số ${{a}}$, ${{b}}$, ${{c}}$.}
+\loigiai{Số giây là $\text{BCNN}({{a}},\,{{b}},\,{{c}})={{bcnn(bcnn(a, b), c)}}$.}
+\end{exfb}
+
+\begin{ex}
+Bài toán nào giải bằng cách tìm BCNN?
+\choice{\True Hai tàu cùng rời cảng, cứ $10$ ngày và $12$ ngày rời cảng một lần. Sau ít nhất mấy ngày lại cùng rời cảng?}{Chia $24$ bút, $36$ vở đều vào nhiều túi nhất. \sai{Chia đều thành nhiều phần nhất là bài ƯCLN.}}{Mỗi túi có $6$ bút. $5$ túi có mấy bút? \sai{Bài này chỉ cần phép nhân.}}{$36$ bạn xếp đều $4$ hàng. Mỗi hàng mấy bạn? \sai{Bài này chỉ cần phép chia.}}
+\goiy{Tìm bài có hai việc lặp lại rồi gặp lại cùng lúc.}
+\loigiai{Hai tàu lặp lại theo chu kì $10$ và $12$ ngày rồi gặp lại cùng lúc, nên cần $\text{BCNN}(10,\,12)=60$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(4, 6, 8, 9, 10, 12, 15)
+%@ b = chon(4, 6, 8, 9, 10, 12, 15)
+%@ dieukien: a < b && b % a != 0 && bcnn(a, b) <= 60
+%@ L = bcnn(a, b)
+%@ k = ngaunhien(2, 5)
+%@ n = L*k + ngaunhien(0, L-1)
+Hai tàu cùng rời cảng hôm nay. Tàu thứ nhất cứ ${{a}}$ ngày, tàu thứ hai cứ ${{b}}$ ngày rời cảng một lần. Trong ${{n}}$ ngày tới, hai tàu cùng rời cảng thêm mấy lần?
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Có tính hôm nay không?}
+\goiy{Các ngày cùng rời cảng là bội của $\text{BCNN}({{a}},\,{{b}})$. Đếm các bội khác $0$ không quá ${{n}}$.}
+\loigiai{$\text{BCNN}({{a}},\,{{b}})={{L}}$. Hai tàu cùng rời cảng sau ${{L}};\,{{2*L}};\,\ldots;\,{{L*k}}$ ngày, gồm ${{k}}$ lần trong ${{n}}$ ngày tới.}
 \end{exfb}
 \end{tram}

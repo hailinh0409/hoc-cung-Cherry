@@ -219,7 +219,8 @@ test('cot-doc: tham số, báo lỗi, chọn rồi Kiểm tra từng dòng', () 
   assert.equal(st.correct, true);
   const done = cotDoc(p, st, {});
   sane(done);
-  assert.match(done, />84 = <\/tspan><tspan>2<\/tspan><tspan dy="-9" font-size="15">2<\/tspan><tspan dy="9">·3<\/tspan><tspan>·7<\/tspan>/);
+  assert.match(done, />84 = 2·2·3·7</, 'mặc định viết tích (03/12/2026)');
+  assert.match(cotDoc({ ...p, viet: 'luythua' }, st, {}), />84 = <\/tspan><tspan>2<\/tspan><tspan dy="-9" font-size="15">2<\/tspan><tspan dy="9">·3<\/tspan><tspan>·7<\/tspan>/);
   // chia=nho: phải chia số nhỏ nhất; hợp số bị nhắc hop-so
   const q = params('cot-doc', 'so=60; chon=2,3,4,5; chia=nho'), s2 = {};
   cotDocPick(q, s2, 1); assert.equal(cotDocCheck(q, s2), 'sai:nho');
@@ -231,9 +232,9 @@ test('cot-doc: tham số, báo lỗi, chọn rồi Kiểm tra từng dòng', () 
   assert.match(cotDoc(q, {}, {}), /60 = /);
 });
 
-test('chat.js có đăng kí hai hình mới', async () => {
+test('bảng hình mẫu (client/hinh-mau-bang.js) có đăng kí hai hình mới', async () => {
   const { readFileSync } = await import('node:fs');
-  const src = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');
+  const src = readFileSync(new URL('../client/hinh-mau-bang.js', import.meta.url), 'utf8');
   assert.match(src, /'tap-nghiem': \{ draw: tapNghiem, pick: tapNghiemPick, can: tapNghiemCan, check: tapNghiemCheck, finish: tapNghiemFinish/);
   assert.match(src, /'cot-doc': \{ draw: cotDoc, pick: cotDocPick, can: cotDocCan, check: cotDocCheck, finish: cotDocFinish/);
 });

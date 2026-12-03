@@ -1,38 +1,72 @@
 % =====================================================================
-% Toán 6 · Bài 4 (KNTT): Phép cộng và phép trừ số tự nhiên. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: tia số \hinhmau{tia-so} ở trạm 2 (lùi trên tia số để trừ).
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ một nửa có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b4) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 4 (KNTT): Phép cộng và phép trừ số tự nhiên. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng kiến thức tiểu học và Bài 1–3 (chưa có tính chất phép nhân, chưa có lũy thừa).
+% Câu chuyện xuyên suốt: có 150 nghìn, mua sách 46, vở 17, bút 54 nghìn (ảnh tinh-huong/k6-b4.webp).
+%   Trạm 1 tính tiền mua (46+17+54 → ghép 46+54); trạm 4 khép vòng: còn lại 150−(46+17+54)=33 nghìn.
+% Nguyên mẫu: trạm 1 B (giàn giáo: cộng trái sang phải rồi ghép tròn trăm), trạm 2 A + B (lùi trên tia số, tuổi mẹ con),
+%   trạm 3 B (nhẩm ô trống bằng bảng cộng, trừ đã biết), trạm 4 A (chọn phép tính cho câu chuyện).
+% Trò Góc đố: trạm 1 Lật thẻ (cặp tổng 100); trạm 2 Ai nói sai? (nhẩm 700−397) + kéo thả trừ được/không;
+%   trạm 3 kéo thả vai của x + Lật thẻ (phép tính ↔ x, có bẫy x−15=40 → 25); trạm 4 kéo thả ý nghĩa từng số + Két sắt cuối bài.
+% Mỗi trạm 8 câu lấy sao (1–2 \vuasuc, ≥ 2 câu điền số có tham số), mọi câu có \goiy.
+% Không có \cannho: chương đầu lớp 6, kho chưa có trạm nền khớp (cộng, trừ là kiến thức tiểu học).
+% So với bản cũ (5 câu/trạm): bỏ ý "tăng số bị trừ thì hiệu tăng" (giữ một thẻ: cùng thêm vào hai số thì hiệu không đổi),
+%   bỏ phần tìm x có ngoặc ở trạm 3 (ngoài khung trạm, thêm hai khó một lúc), thẻ tìm số chưa biết tách hai thẻ.
 % Mã bài: k6-b4 · phan: dai-so
 % =====================================================================
 \chude{Phép cộng và phép trừ số tự nhiên}
 
 \begin{lythuyet}
-\tinhchat{Tính chất của phép cộng}{Giao hoán $a+b=b+a$. Kết hợp $(a+b)+c=a+(b+c)$. Cộng với số $0$ thì $a+0=0+a=a$.}
-\quytac{Phép trừ}{Với $a,\,b\in\mathbb{N}$, phép trừ $a-b$ thực hiện được khi $a\ge b$. Số bị trừ $-$ số trừ $=$ hiệu.}
-\quytac{Tìm số chưa biết}{$x+a=b$ thì $x=b-a$; $x-a=b$ thì $x=b+a$; $a-x=b$ thì $x=a-b$.}
-\vidu{Tính hợp lí $135+47+65$.}{$135+47+65=(135+65)+47=200+47=247$.}
+\tinhchat{Giao hoán, kết hợp}{Với mọi số tự nhiên $a$, $b$, $c$ ta có \\ Tính chất giao hoán (đổi chỗ các số hạng thì tổng không đổi) \[a+b=b+a\] Tính chất kết hợp (đổi cách nhóm các số hạng thì tổng không đổi) \[(a+b)+c=a+(b+c)\]}
+\quytac{Phép trừ}{Với hai số tự nhiên $a$, $b$, nếu có số tự nhiên $c$ sao cho $b+c=a$ thì ta có phép trừ $a-b=c$ ($a$ là số bị trừ, $b$ là số trừ, $c$ là hiệu). \\ Trong tập hợp số tự nhiên, phép trừ $a-b$ chỉ thực hiện được khi $a\ge b$.}
+\tinhchat{Hiệu không đổi}{Cộng cùng một số tự nhiên vào cả số bị trừ và số trừ thì hiệu không đổi.}
+\quytac{Tìm số hạng chưa biết}{Muốn tìm số hạng chưa biết, ta lấy tổng trừ đi số hạng đã biết. \\ $x+a=b$ hay $a+x=b$ thì $x=b-a$.}
+\quytac{Tìm số bị trừ, số trừ}{Muốn tìm số bị trừ, ta lấy hiệu cộng với số trừ. \\ $x-a=b$ thì $x=b+a$. \\ Muốn tìm số trừ, ta lấy số bị trừ trừ đi hiệu. \\ $a-x=b$ thì $x=a-b$.}
+\quytac{Lập phép tính từ tình huống}{Thêm vào, gộp lại thì dùng phép cộng. Bớt đi, bán, tiêu, cho đi thì dùng phép trừ. \\ Phần cần tính trước (như tổng tiền đã mua) thì đặt trong ngoặc. \\ Viết đơn vị sau kết quả.}
 \end{lythuyet}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Cộng nhẩm nhờ giao hoán, kết hợp}
-\muctieu{Nhóm các số hạng để cộng nhanh.}
+\muctieu{Đổi chỗ, nhóm các số hạng để cộng nhanh.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
-\cherry{Chào \ten! Sách $46$ nghìn, vở $17$ nghìn, bút $54$ nghìn: hết bao nhiêu?}
-\quytac{Nhóm cho tròn trăm}{Phép cộng có tính chất giao hoán, kết hợp: đổi chỗ, nhóm các số hạng cho tròn trăm. \[135+47+65=(135+65)+47\] \[=200+47=247\]}
-\cherry{Giao hoán $a+b=b+a$. Kết hợp $(a+b)+c=a+(b+c)$.}
-\begin{thu}{Với $46+17+54$, nhóm hai số nào trước?}
+\anh{tinh-huong/k6-b4.webp}{Sách, vở và bút có thẻ giá trên bàn}
+% Giàn giáo: cộng lần lượt từ trái sang phải (cách cũ, 63+54 hơi mệt) → ghép 46+54 tròn trăm → vẫn 117 → thẻ.
+\cherry{\ten có $150$ nghìn. Mua sách $46$, vở $17$, bút $54$ nghìn.}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=46+17+54}}
+\lamhinh{Tính tiền mua trước. Chạm phép làm trước!}{Bằng $117$. Nhẩm $63+54$ hơi mệt nhỉ?}{Cộng lần lượt từ trái sang phải.}
+\nhac{trai}{Từ trái sang phải nhé!}
+\cherry{Có cách nhẩm nhanh hơn. Ghép hai số cho tròn trước.}
+\begin{thu}{Cặp nào cộng lại được số tròn trăm?}
 \dung{$46+54$}{Được $100$, tròn trăm.}
-\sai{$46+17$}{$46+17=63$, không tròn!}
+\sai{$46+17$}{$46+17$ bằng $63$, chưa tròn.}
+\sai{$17+54$}{$17+54$ bằng $71$, chưa tròn.}
 \end{thu}
-\begin{thu}{$46+17+54=?$}
-\dung{$117$}{$100+17=117$.}
-\sai{$107$}{Tính lại $100+17$ nhé.}
-\end{thu}
+\cherry{Đổi chỗ cho $46$ và $54$ đứng gần nhau nhé.}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=(46+54)+17}}
-\lamhinh{Chạm phép làm trước!}{Chuẩn! Bằng 117.}{Trong ngoặc trước.}
-\nhac{ngoac}{Nhóm $46+54$ trước nhé!}
+\lamhinh{Ghép $46$ với $54$. Chạm phép làm trước!}{Chuẩn! Vẫn là $117$, mà nhẩm nhanh hơn.}{Trong ngoặc trước.}
+\nhac{ngoac}{Tính $46+54$ trước nhé!}
+\cherry{Đổi chỗ, nhóm lại, tổng vẫn thế. Đó là hai tính chất.}
+\tinhchat{Giao hoán, kết hợp}{Với mọi số tự nhiên $a$, $b$, $c$ ta có \\ Tính chất giao hoán (đổi chỗ các số hạng thì tổng không đổi) \[a+b=b+a\] Tính chất kết hợp (đổi cách nhóm các số hạng thì tổng không đổi) \[(a+b)+c=a+(b+c)\]}
+\cherry{Đổi chỗ hay đổi cách nhóm đây?}
+\begin{thu}{Trả $17$ rồi $54$, hay $54$ rồi $17$, tổng tiền như nhau. Đó là tính chất nào?}
+\dung{Giao hoán}{Hai số hạng đổi chỗ, tổng không đổi.}
+\sai{Kết hợp}{Ở đây không đổi cách nhóm, chỉ đổi chỗ hai số hạng. Đổi chỗ là giao hoán.}
+\end{thu}
+\cherry{Săn các cặp tròn trăm nào!}
+% Trò Nối ý (thay câu thử "Cặp nào có tổng 100?"): ba cặp, nhắc nhìn chữ số hàng đơn vị.
+\hinhrieng{\hinhmau{noi-y}{cap=37|63; cap=48|52; cap=26|74}}
+\lamhinh{Nối các cặp có tổng bằng $100$!}{Chuẩn! Ba cặp tròn trăm.}{Hàng đơn vị cộng lại phải được $10$.}
+\nhac{37}{$7$ cần thêm $3$ cho tròn chục. Tìm số tận cùng là $3$!}
+\nhac{48}{$8$ cần thêm $2$ cho tròn chục. Tìm số tận cùng là $2$!}
+\nhac{26}{$6$ cần thêm $4$ cho tròn chục. Tìm số tận cùng là $4$!}
+\cherry{Ghép cặp xong thì cộng nhanh. Xem tớ làm nhé!}
+\vidu{Tính hợp lí $135+47+65$.}{Nhóm $135$ với $65$ cho tròn trăm rồi mới cộng. \[135+47+65=(135+65)+47\] \[=200+47=247\]}
+\cherry{Bốn số thì ghép hai cặp, \ten!}
+\begin{thu}{Tính hợp lí $24+38+76+62$.}
+\dung{$200$}{$(24+76)+(38+62)=100+100=200$.}
+\sai{$190$}{Tính lại $38+62$, nhớ $1$ sang hàng chục nhé.}
+\sai{$100$}{Còn cặp $38+62$ nữa!}
+\end{thu}
 
 \begin{exfb}
 \vuasuc
@@ -42,16 +76,20 @@
 %@ dieukien: a % 10 != 0
 Tính hợp lí ${{a}}+{{b}}+{{c}}$.
 \shortans{{{a+b+c}}}
-\saithuong{{{b+90}}}{Kiểm tra lại ${{a}}+{{c}}$, nhớ phần nhớ nhé.}
+\saithuong{{{b+90}}}{Kiểm tra lại ${{a}}+{{c}}$, nhớ $1$ sang hàng chục nhé.}
 \saithuong{{{b}}}{Còn ${{a}}$ và ${{c}}$ thì sao?}
+\goiy{Tìm hai số cộng lại tròn trăm, cộng chúng trước.}
 \loigiai{$({{a}}+{{c}})+{{b}}=100+{{b}}={{a+b+c}}$.}
 \end{exfb}
 
 \begin{ex}
 \vuasuc
-Kết quả của phép tính $135+360+65+40$ là
-\choice{$500$ \sai{Đã cộng đủ cả bốn số chưa?}}{\True $600$}{$590$ \sai{Thử nhóm $135+65$ và $360+40$ rồi cộng lại.}}{$700$ \sai{Tính lại $135+65$ nhé.}}
-\loigiai{$(135+65)+(360+40)=200+400=600$.}
+%@ a = ngaunhien(11, 89)
+%@ dieukien: a % 10 != 0
+Cặp số nào có tổng tròn trăm?
+\choice{\True ${{a}}$ và ${{100-a}}$}{${{a}}$ và ${{110-a}}$ \sai{Cộng thử xem, tổng có tròn trăm không? Hàng đơn vị đủ $10$ thì nhớ $1$ sang hàng chục.}}{${{a}}$ và ${{90-a}}$ \sai{Cộng thử xem, tổng có tròn trăm không? Nhớ $1$ sang hàng chục rồi mới cộng hàng chục.}}
+\goiy{Cộng thử từng cặp, nhớ $1$ sang hàng chục khi hàng đơn vị đủ $10$.}
+\loigiai{${{a}}+{{100-a}}=100$ là số tròn trăm.}
 \end{ex}
 
 \begin{ex}
@@ -61,13 +99,15 @@ Kết quả của phép tính $135+360+65+40$ là
 %@ dieukien: b % 10 != 0 && (a + c) % 100 != 0 && (a + b) % 100 != 0
 Cách nhóm nào giúp tính nhanh ${{b}}+{{a}}+{{c}}$?
 \choice{\True $({{b}}+{{c}})+{{a}}$}{$({{b}}+{{a}})+{{c}}$ \sai{Tổng trong ngoặc có tròn trăm không?}}{$({{a}}+{{c}})+{{b}}$ \sai{Tổng trong ngoặc có tròn trăm không?}}{Không nhóm được vì ${{a}}$ đứng giữa \sai{Đổi chỗ các số hạng thì tổng có thay đổi không?}}
+\goiy{Tìm hai số có tổng tròn trăm. Đổi chỗ được mà tổng không đổi.}
 \loigiai{${{b}}+{{c}}=100$ nên $({{b}}+{{c}})+{{a}}=100+{{a}}={{a+100}}$.}
 \end{ex}
 
 \begin{ex}
 Đẳng thức nào thể hiện tính chất giao hoán của phép cộng?
-\choice{\True $a+b=b+a$}{$(a+b)+c=a+(b+c)$ \sai{Đây là đổi chỗ hay đổi cách nhóm?}}{$a+0=a$ \sai{Có hai số hạng nào đổi chỗ không?}}{$a\cdot b=b\cdot a$ \sai{Đây là phép cộng hay phép nhân?}}
-\loigiai{Giao hoán: đổi chỗ các số hạng thì tổng không đổi.}
+\choice{\True $a+b=b+a$}{$(a+b)+c=a+(b+c)$ \sai{Đây là đổi chỗ hay đổi cách nhóm?}}{$a-b=b-a$ \sai{Đây là phép trừ. Thử $5-3$ và $3-5$ xem có bằng nhau không.}}{$a+0=a$ \sai{Có hai số hạng nào đổi chỗ không?}}
+\goiy{Giao hoán là đổi chỗ các số hạng của một tổng.}
+\loigiai{Giao hoán: đổi chỗ các số hạng thì tổng không đổi, $a+b=b+a$.}
 \end{ex}
 
 \begin{extf}
@@ -77,59 +117,143 @@ Cách nhóm nào giúp tính nhanh ${{b}}+{{a}}+{{c}}$?
 %@ dieukien: a != 50 && a % 10 != 0
 Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True ${{a}}+({{c}}+{{b}})=({{a}}+{{c}})+{{b}}$}{\True ${{a}}+{{b}}+{{c}}={{b+100}}$}{${{a}}+{{b}}+{{c}}={{b+90}}$}{${{a}}+{{b}}={{b}}+{{c}}$}
+\goiy{Đổi chỗ thì các số hạng giữ nguyên, chỉ đổi vị trí. Cộng ${{a}}$ với ${{c}}$ trước.}
 \loigiai{${{a}}+{{c}}=100$ nên tổng là ${{b+100}}$. Tính chất giao hoán cho ${{a}}+{{b}}={{b}}+{{a}}$, không bằng ${{b}}+{{c}}$.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(11, 89)
+%@ c = 100 - a
+%@ t = ngaunhien(3, 9)
+%@ b = ngaunhien(11, 10*t - 11)
+%@ d = 10*t - b
+%@ dieukien: a % 10 != 0 && b % 10 != 0 && b != a && b != c && d != a && d != c && b != d
+Tính hợp lí ${{a}}+{{b}}+{{c}}+{{d}}$.
+\shortans{{{100+10*t}}}
+\saithuong{{{90+10*t}}}{Kiểm tra lại ${{b}}+{{d}}$, nhớ $1$ sang hàng chục nhé.}
+\saithuong{{{10*t}}}{Còn cặp ${{a}}+{{c}}$ nữa!}
+\goiy{Ghép hai cặp: một cặp tròn trăm, một cặp tròn chục.}
+\loigiai{$({{a}}+{{c}})+({{b}}+{{d}})=100+{{10*t}}={{100+10*t}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(101, 499)
+%@ b = ngaunhien(11, 89)
+%@ c = 100 - b
+%@ dieukien: b % 10 != 0 && (a + b) % 100 != 0 && (a + c) % 100 != 0
+Ba tổ góp sách cho thư viện lớp. Tổ $1$ góp ${{a}}$ quyển, tổ $2$ góp ${{b}}$ quyển, tổ $3$ góp ${{c}}$ quyển. Cả ba tổ góp bao nhiêu quyển?
+\shortans{{{a+100}}}
+\saithuong{{{a+90}}}{Kiểm tra lại ${{b}}+{{c}}$, nhớ $1$ sang hàng chục nhé.}
+\saithuong{100}{Còn số sách của tổ $1$ nữa!}
+\goiy{Cộng số sách của ba tổ. Tìm hai số có tổng tròn trăm để cộng trước.}
+\loigiai{${{a}}+{{b}}+{{c}}={{a}}+({{b}}+{{c}})={{a}}+100={{a+100}}$ (quyển).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(12, 99)
+%@ b = ngaunhien(12, 99)
+%@ c = ngaunhien(12, 99)
+%@ dieukien: a != b && b != c && a != c && a + b != c
+Số thích hợp điền vào ô trống là số nào? \[({{a}}+{{b}})+{{c}}={{a}}+(\square+{{c}})\]
+\choice{\True ${{b}}$}{${{a}}$ \sai{Số ${{a}}$ đã đứng ngoài ngoặc rồi. Đổi cách nhóm thì các số hạng giữ nguyên.}}{${{c}}$ \sai{Số ${{c}}$ đã có trong ngoặc rồi. Đổi cách nhóm thì các số hạng giữ nguyên.}}{${{a+b}}$ \sai{Vế phải đã có ${{a}}$ đứng ngoài. Mỗi số hạng chỉ có mặt một lần.}}
+\goiy{Tính chất kết hợp chỉ đổi cách nhóm, ba số hạng vẫn là ba số cũ.}
+\loigiai{Theo tính chất kết hợp, $({{a}}+{{b}})+{{c}}={{a}}+({{b}}+{{c}})$.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Thực hiện phép trừ}
 \muctieu{Nhận ra khi nào phép trừ thực hiện được; tính hiệu.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
+% Lùi trên tia số (cách cũ) → thấy không lùi quá 0 → thẻ phép trừ → kéo thả trừ được/không → thử lại bằng phép cộng;
+% tuổi mẹ con (cùng thêm 3) → thẻ hiệu không đổi → ví dụ 500−198 → trò Ai nói sai? (lỗi kinh điển "trừ thừa lại trừ tiếp").
+\cherry{Trừ trên tia số là lùi lại.}
 \hinhrieng{\hinhmau{tia-so}{tu=0; den=8; thao=chon; dung=4}}
-\lamhinh{Từ 7 lùi 3 bước, chạm số tới!}{Chuẩn! $7-3=4$.}{Lùi từng vạch từ 7 nhé!}
-\nhac{3}{Lùi 3 bước, không phải số 3!}
+\lamhinh{Từ $7$ lùi $3$ bước, chạm số tới!}{Chuẩn! $7-3=4$.}{Lùi từng vạch từ $7$ nhé!}
+\nhac{3}{Lùi $3$ bước, không phải số $3$!}
 \nhac{7}{Phải lùi đi chứ!}
-\quytac{Phép trừ}{Trong tập hợp số tự nhiên, phép trừ $a-b$ chỉ thực hiện được khi $a\ge b$.}
-\begin{thu}{$5-8$ làm được trong $\mathbb{N}$ không?}
-\dung{Không}{$5<8$.}
-\sai{Có}{Số bị trừ nhỏ hơn số trừ mà!}
+\cherry{Lùi quá số $0$ được không nhỉ?}
+\begin{thu}{Từ $5$ lùi $8$ bước thì tới số nào?}
+\dung{Không tới được}{Lùi $5$ bước đã về $0$, hết tia số.}
+\sai{$3$}{$3$ là $8-5$. Đếm lùi từ $5$ thì tới $0$ là hết tia, lùi tiếp được không?}
+\sai{$0$}{Tới $0$ mới lùi $5$ bước, còn $3$ bước nữa. Lùi tiếp được không?}
 \end{thu}
-\luuy{Tăng số bị trừ thêm $k$ đơn vị, giữ nguyên số trừ thì hiệu tăng $k$ đơn vị. \\ Tăng cả số bị trừ và số trừ cùng $k$ đơn vị thì hiệu không đổi, chẳng hạn $73-28=75-30$.}
-\begin{thu}{$100-37=103-\ldots$?}
-\dung{$40$}{Số bị trừ thêm $3$, số trừ cũng thêm $3$.}
-\sai{$34$}{Thêm cùng một số vào cả hai thì hiệu không đổi.}
+\cherry{Số bị trừ nhỏ hơn số trừ thì không trừ được.}
+\quytac{Phép trừ}{Với hai số tự nhiên $a$, $b$, nếu có số tự nhiên $c$ sao cho $b+c=a$ thì ta có phép trừ $a-b=c$ ($a$ là số bị trừ, $b$ là số trừ, $c$ là hiệu). \\ Trong tập hợp số tự nhiên, phép trừ $a-b$ chỉ thực hiện được khi $a\ge b$.}
+\cherry{Phép trừ nào làm được? Xếp thử nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Trừ được: 9-9, 15-8, 7-0; o=Không trừ được: 6-9, 0-3}}
+\lamhinh{Kéo mỗi phép trừ vào đúng ô!}{Chuẩn! Số bị trừ phải lớn hơn hoặc bằng số trừ.}{So số bị trừ với số trừ.}
+\nhac{9-9}{Số bị trừ bằng số trừ vẫn trừ được, hiệu là $0$!}
+\nhac{7-0}{Trừ đi $0$ thì vẫn còn $7$!}
+\nhac{6-9}{Số bị trừ $6$ nhỏ hơn số trừ $9$!}
+\nhac{0-3}{Từ $0$ không lùi được nữa!}
+\cherry{Tính xong thì thử lại bằng phép cộng.}
+\begin{thu}{$352-128=224$. Thử lại thế nào?}
+\dung{$224+128$}{Hiệu cộng số trừ được $352$, đúng bằng số bị trừ.}
+\sai{$352+128$}{Thử lại là lấy hiệu cộng số trừ, xem có ra số bị trừ không.}
+\sai{$224-128$}{Thử lại phép trừ bằng phép cộng, hiệu cộng số trừ phải ra số bị trừ.}
 \end{thu}
-\begin{thu}{Tính nhẩm $500-198$.}
-\dung{$302$}{$500-198=502-200=302$.}
-\sai{$298$}{Thêm $2$ vào cả số bị trừ và số trừ.}
+\cherry{An $12$ tuổi, mẹ $40$ tuổi. Mẹ hơn An $28$ tuổi.}
+\begin{thu}{$3$ năm nữa, mẹ hơn An mấy tuổi?}
+\dung{$28$}{An $15$, mẹ $43$. Mẹ vẫn hơn $28$ tuổi.}
+\sai{$31$}{Mẹ thêm $3$ tuổi thì An cũng thêm $3$ tuổi. Tính $43-15$ nhé.}
+\sai{$25$}{An thêm $3$ tuổi thì mẹ cũng thêm $3$ tuổi. Tính $43-15$ nhé.}
 \end{thu}
+\cherry{Cả hai cùng thêm $3$, hiệu vẫn thế.}
+\tinhchat{Hiệu không đổi}{Cộng cùng một số tự nhiên vào cả số bị trừ và số trừ thì hiệu không đổi.}
+\cherry{Dùng ý này để trừ nhẩm. Xem tớ làm nhé!}
+\vidu{Tính nhẩm $500-198$.}{Thêm $2$ vào cả số bị trừ và số trừ, hiệu không đổi. \[500-198=502-200\] \[=302\]}
+\cherry{Bốn bạn nhẩm $700-397$. Ai nói sai?}
+% Trò Ai nói sai? (thay câu thử "Minh nhẩm 500−200−2"): lỗi kinh điển trừ thừa rồi còn trừ tiếp.
+\hinhrieng{\hinhmau{noi-sai}{de=700-397; ban=An: Bằng $703-400$; ban=!Bình: Bằng $700-400-3$; ban=Chi: Kết quả là $303$; ban=Dũng: Bằng $700-400+3$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Trừ $400$ là trừ thừa $3$, phải cộng lại $3$.}{Thêm $3$ vào cả hai số, hoặc trừ thừa rồi cộng lại.}
+\nhac{Bình}{Trừ $400$ là trừ thừa $3$. Phải cộng lại chứ không trừ tiếp!}
+\nhac{An}{Thêm $3$ vào cả hai số thì hiệu không đổi.}
+\nhac{Chi}{$703-400=303$.}
+\nhac{Dũng}{Trừ $400$ là trừ thừa $3$, nên cộng lại $3$.}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(10, 50)
 %@ b = a + ngaunhien(1, 9)
 Phép trừ nào thực hiện được trong tập hợp số tự nhiên?
-\choice{\True ${{b}}-{{a}}$}{${{a}}-{{b}}$ \sai{So số bị trừ với số trừ: số nào lớn hơn?}}{${{a}}-{{b+5}}$ \sai{So số bị trừ với số trừ: số nào lớn hơn?}}{${{a-1}}-{{a}}$ \sai{So số bị trừ với số trừ: số nào lớn hơn?}}
+\choice{\True ${{b}}-{{a}}$}{${{a}}-{{b}}$ \sai{So số bị trừ với số trừ, số nào lớn hơn?}}{${{a}}-{{b+5}}$ \sai{So số bị trừ với số trừ, số nào lớn hơn?}}{${{a-1}}-{{a}}$ \sai{So số bị trừ với số trừ, số nào lớn hơn?}}
+\goiy{Phép trừ làm được khi số bị trừ lớn hơn hoặc bằng số trừ.}
 \loigiai{Chỉ có ${{b}}\ge {{a}}$, nên ${{b}}-{{a}}={{b-a}}$.}
 \end{ex}
 
 \begin{exfb}
+\vuasuc
 %@ a = ngaunhien(300, 999)
 %@ b = ngaunhien(100, 299)
 Tính ${{a}}-{{b}}$.
 \shortans{{{a-b}}}
 \saithuong{{{a+b}}}{Đây là phép trừ mà!}
+\goiy{Trừ từng hàng từ phải sang trái. Xong thì thử lại bằng phép cộng.}
 \loigiai{${{a}}-{{b}}={{a-b}}$. Thử lại ${{a-b}}+{{b}}={{a}}$.}
 \end{exfb}
 
+\begin{ex}
+%@ a = ngaunhien(400, 999)
+%@ b = ngaunhien(100, 299)
+%@ c = a - b
+%@ dieukien: c > b
+Để thử lại phép trừ ${{a}}-{{b}}={{c}}$, ta tính
+\choice{\True ${{c}}+{{b}}$}{${{a}}+{{b}}$ \sai{Thử lại là lấy hiệu cộng số trừ, xem có ra số bị trừ không.}}{${{c}}-{{b}}$ \sai{Thử lại phép trừ bằng phép cộng.}}{${{a}}+{{c}}$ \sai{Thử lại là cộng hiệu với số trừ, không cộng với số bị trừ.}}
+\goiy{Hiệu cộng số trừ phải bằng số bị trừ.}
+\loigiai{Vì ${{c}}+{{b}}={{a}}$ nên ${{a}}-{{b}}={{c}}$ là đúng.}
+\end{ex}
+
 \begin{exfb}
-%@ h = ngaunhien(20, 90)
-%@ k = ngaunhien(3, 15)
-Hiệu của hai số là ${{h}}$. Nếu tăng số bị trừ thêm ${{k}}$ đơn vị và giữ nguyên số trừ thì hiệu mới bằng bao nhiêu?
-\shortans{{{h+k}}}
-\saithuong{{{h-k}}}{Số bị trừ tăng thì hiệu tăng hay giảm?}
-\saithuong{{{h}}}{Thử với hai số cụ thể xem hiệu có đổi không.}
-\loigiai{Số bị trừ tăng ${{k}}$, số trừ giữ nguyên thì hiệu tăng ${{k}}$, nên hiệu mới là ${{h}}+{{k}}={{h+k}}$.}
+%@ a = ngaunhien(300, 900)
+%@ k = chon(1, 2, 3)
+%@ dieukien: a % 100 != 0
+Tính nhẩm ${{a}}-{{100-k}}$.
+\shortans{{{a-100+k}}}
+\saithuong{{{a-100-k}}}{Trừ $100$ là trừ thừa ${{k}}$. Phải cộng lại chứ không trừ tiếp!}
+\saithuong{{{a-100}}}{Trừ $100$ là trừ thừa ${{k}}$ rồi.}
+\goiy{Thêm ${{k}}$ vào cả số bị trừ và số trừ cho số trừ tròn trăm.}
+\loigiai{${{a}}-{{100-k}}={{a+k}}-100={{a-100+k}}$.}
 \end{exfb}
 
 \begin{ex}
@@ -138,41 +262,104 @@ Hiệu của hai số là ${{h}}$. Nếu tăng số bị trừ thêm ${{k}}$ đ�
 %@ k = ngaunhien(5, 20)
 %@ dieukien: a - b > k
 Biết ${{a}}-{{b}}={{a-b}}$. Khi đó ${{a+k}}-{{b+k}}$ bằng
-\choice{\True ${{a-b}}$}{${{a-b+k}}$ \sai{Số trừ cũng tăng ${{k}}$ mà. Số trừ tăng thì hiệu tăng hay giảm?}}{${{a-b+2*k}}$ \sai{Số trừ tăng thì hiệu tăng hay giảm?}}{${{a-b-k}}$ \sai{Số bị trừ cũng tăng ${{k}}$ mà. Số bị trừ tăng thì hiệu tăng hay giảm?}}
-\loigiai{Tăng cả số bị trừ và số trừ cùng ${{k}}$ đơn vị thì hiệu không đổi.}
+\choice{\True ${{a-b}}$}{${{a-b+k}}$ \sai{Số trừ cũng thêm ${{k}}$ mà. Cùng thêm vào cả hai số thì hiệu thế nào?}}{${{a-b+2*k}}$ \sai{Cùng thêm vào cả số bị trừ và số trừ thì hiệu thế nào?}}{${{a-b-k}}$ \sai{Số bị trừ cũng thêm ${{k}}$ mà. Cùng thêm vào cả hai số thì hiệu thế nào?}}
+\goiy{So hai số mới với ${{a}}$ và ${{b}}$, mỗi số thêm bao nhiêu?}
+\loigiai{Cộng cùng ${{k}}$ vào cả số bị trừ và số trừ thì hiệu không đổi.}
 \end{ex}
 
 \begin{extf}
 Bạn Hùng tính nhẩm $1\,000-498=1\,000-500-2=498$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{Hùng tính đúng}{\True Cách đúng là $1\,000-500+2$}{\True Kết quả đúng là $502$}{\True $1\,000-498=1\,002-500$}
-\loigiai{Trừ $500$ là trừ thừa $2$, nên phải cộng lại $2$, được $1\,000-500+2=502$.}
+\goiy{Trừ $500$ là trừ thừa hay trừ thiếu $2$?}
+\loigiai{Trừ $500$ là trừ thừa $2$, nên phải cộng lại $2$, được $1\,000-500+2=502$. Cũng có thể thêm $2$ vào cả hai số, $1\,002-500=502$.}
 \end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(100, 500)
+%@ b = ngaunhien(20, 99)
+Trong phép trừ ${{a}}-{{b}}={{a-b}}$, số ${{b}}$ gọi là
+\choice{\True số trừ}{số bị trừ \sai{Số bị trừ đứng trước dấu trừ.}}{hiệu \sai{Hiệu là kết quả, đứng sau dấu bằng.}}{số hạng \sai{Số hạng là tên trong phép cộng.}}
+\goiy{Số bị trừ $-$ số trừ $=$ hiệu.}
+\loigiai{${{a}}$ là số bị trừ, ${{b}}$ là số trừ, ${{a-b}}$ là hiệu.}
+\end{ex}
+
+\begin{exfb}
+%@ h = ngaunhien(22, 35)
+%@ k = ngaunhien(3, 15)
+Năm nay mẹ hơn con ${{h}}$ tuổi. Sau ${{k}}$ năm nữa, mẹ hơn con bao nhiêu tuổi?
+\shortans{{{h}}}
+\saithuong{{{h+k}}}{Mẹ thêm ${{k}}$ tuổi thì con cũng thêm ${{k}}$ tuổi.}
+\saithuong{{{h-k}}}{Con thêm ${{k}}$ tuổi thì mẹ cũng thêm ${{k}}$ tuổi.}
+\goiy{Mỗi năm cả mẹ và con cùng thêm $1$ tuổi. Hiệu thay đổi thế nào?}
+\loigiai{Cùng thêm ${{k}}$ tuổi vào tuổi mẹ và tuổi con thì hiệu không đổi, mẹ vẫn hơn con ${{h}}$ tuổi.}
+\end{exfb}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm số chưa biết trong phép cộng, trừ}
 \muctieu{Tìm $x$ trong $x+a=b$, $x-a=b$, $a-x=b$.}
 \yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
-\cherry{$x+3=10$ thì $x=10-3$, vì $7+3=10$.}
-\hinhrieng{\hinhmau{dang-thuc}{dong1=x + 3 = 10; dong2=x = 10 - 3; dong3=x = 7; mui1=lấy tổng trừ số hạng kia; mui2=tính}}
-\quytac{Tìm $x$}{$x+a=b$ thì $x=b-a$ \\ $x-a=b$ thì $x=b+a$ \\ $a-x=b$ thì $x=a-b$}
-\begin{thu}{$x+15=40$. Vậy $x=?$}
-\dung{$25$}{$40-15=25$.}
-\sai{$55$}{Số hạng chưa biết: lấy tổng trừ số hạng kia.}
+% Nhẩm ô trống bằng bảng cộng, trừ đã biết, thấy số cần tìm là một phép trừ (cộng) của hai số kia → thẻ.
+% Phép cộng trước (thẻ số hạng + câu thử thường), rồi phép trừ (lùi trên tia số như trạm 2) → thẻ số bị trừ, số trừ
+% → kéo thả vai của x (đọc hiểu) → trò Lật thẻ giải cả ba dạng (có bẫy x−15=40 → 25).
+\cherry{Nhẩm xem ô trống là số nào nhé.}
+\begin{thu}{$\square+3=10$. Số trong ô là?}
+\dung{$7$}{$7+3=10$. Mà $7$ chính là $10-3$.}
+\sai{$13$}{$13+3$ bằng $16$, không phải $10$. Số nào cộng $3$ được $10$?}
 \end{thu}
-\begin{thu}{$50-x=20$. Vậy $x=?$}
-\dung{$30$}{$50-30=20$. Đúng!}
-\sai{$70$}{$x$ là số trừ: lấy số bị trừ trừ đi hiệu.}
+\cherry{Ô trống là số hạng. Lấy tổng trừ số hạng kia.}
+\quytac{Tìm số hạng chưa biết}{Muốn tìm số hạng chưa biết, ta lấy tổng trừ đi số hạng đã biết. \\ $x+a=b$ hay $a+x=b$ thì $x=b-a$.}
+\cherry{Ô trống thường viết là $x$. Thử nhé, \ten!}
+\begin{thu}{$x+25=60$. Vậy $x$ bằng?}
+\dung{$35$}{$x=60-25=35$. Thử lại $35+25=60$.}
+\sai{$85$}{$x$ là số hạng, nên lấy tổng $60$ trừ đi $25$.}
+\sai{$45$}{Tính lại $60-25$ nhé. Thử lại bằng phép cộng xem.}
 \end{thu}
-\luuy{Tìm $x$ khi có ngoặc chứa $x$ thì coi cả ngoặc là số chưa biết, tìm giá trị của ngoặc trước, rồi tìm $x$.}
+\cherry{Còn phép trừ? Nhớ tia số ở trạm trước nhé.}
+\hinhrieng{\hinhmau{tia-so}{tu=0; den=10; thao=chon; dung=10}}
+\lamhinh{$\square-4=6$. Từ số nào lùi $4$ bước thì tới $6$?}{Chuẩn! $10-4=6$. Mà $10$ chính là $6+4$.}{Từ $6$ đếm ngược lại $4$ bước, sang bên phải.}
+\nhac{2}{Từ $2$ lùi $4$ bước thì không tới $6$. Số cần tìm lớn hơn $6$!}
+\nhac{6}{Lùi $4$ bước từ $6$ thì không còn ở $6$!}
+\cherry{Giờ ô trống ở chỗ số trừ.}
+\begin{thu}{$9-\square=5$. Số trong ô là?}
+\dung{$4$}{$9-4=5$. Mà $4$ chính là $9-5$.}
+\sai{$14$}{$9-14$ không trừ được. Số trừ không được lớn hơn $9$.}
+\end{thu}
+\cherry{Số bị trừ thì cộng, số trừ thì trừ.}
+\quytac{Tìm số bị trừ, số trừ}{Muốn tìm số bị trừ, ta lấy hiệu cộng với số trừ. \\ $x-a=b$ thì $x=b+a$. \\ Muốn tìm số trừ, ta lấy số bị trừ trừ đi hiệu. \\ $a-x=b$ thì $x=a-b$.}
+\cherry{Trước hết, $x$ là gì trong mỗi phép tính?}
+\hinhrieng{\hinhmau{phan-loai}{o=Số hạng: x+7=20, 18+x=30; o=Số bị trừ: x-9=4; o=Số trừ: 35-x=12}}
+\lamhinh{Kéo mỗi thẻ vào ô gọi đúng tên $x$!}{Chuẩn! Biết tên $x$ rồi mới chọn cách tìm.}{Phép cộng hay phép trừ? $x$ đứng trước hay sau dấu trừ?}
+\nhac{x+7=20}{Phép cộng thì $x$ là số hạng!}
+\nhac{18+x=30}{Phép cộng thì $x$ là số hạng, đứng sau cũng vậy!}
+\nhac{x-9=4}{$x$ đứng trước dấu trừ nên là số bị trừ!}
+\nhac{35-x=12}{$x$ đứng sau dấu trừ nên là số trừ!}
+\cherry{Tìm $x$ rồi nối nào! Coi chừng bẫy.}
+% Trò Nối ý (thay câu thử "x−15=40 thì x=?"): ba dạng, cặp bẫy x−15=40 với 25 (lấy hiệu trừ số trừ).
+\hinhrieng{\hinhmau{noi-y}{cap=x+15=40|25; cap=x-15=40|55; cap=55-x=40|15}}
+\lamhinh{Nối phép tính và giá trị $x$ của nó!}{Chuẩn! Gọi đúng tên $x$ rồi mới tính.}{Thay số vào $x$, thử lại xem có đúng không.}
+\nhac{x+15=40}{$x$ là số hạng, lấy tổng trừ số hạng kia!}
+\nhac{x-15=40}{$x$ là số bị trừ, lấy hiệu cộng số trừ!}
+\nhac{55-x=40}{$x$ là số trừ, lấy số bị trừ trừ đi hiệu!}
 
 \begin{ex}
 \vuasuc
 %@ a = ngaunhien(20, 90)
 %@ b = a + ngaunhien(15, 80)
 Tìm $x$ biết $x+{{a}}={{b}}$.
-\choice{$x={{a+b}}$ \sai{Số hạng chưa biết: lấy tổng trừ hay cộng số hạng kia?}}{\True $x={{b-a}}$}{$x={{b-a+10}}$ \sai{Thay $x$ vào đề, thử lại xem.}}{$x={{b-a-10}}$ \sai{Thay $x$ vào đề, thử lại xem.}}
-\loigiai{$x={{b}}-{{a}}={{b-a}}$.}
+\choice{$x={{a+b}}$ \sai{Số hạng chưa biết thì lấy tổng trừ hay cộng số hạng kia?}}{\True $x={{b-a}}$}{$x={{b-a+10}}$ \sai{Thay $x$ vào đề, thử lại xem.}}{$x={{b-a-10}}$ \sai{Thay $x$ vào đề, thử lại xem.}}
+\goiy{$x$ là số hạng. Lấy tổng trừ đi số hạng đã biết.}
+\loigiai{$x={{b}}-{{a}}={{b-a}}$. Thử lại ${{b-a}}+{{a}}={{b}}$.}
+\end{ex}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(50, 99)
+%@ b = ngaunhien(10, 40)
+Trong ${{a}}-x={{b}}$, $x$ là
+\choice{\True số trừ}{số bị trừ \sai{Số bị trừ đứng trước dấu trừ, ở đây là ${{a}}$.}}{hiệu \sai{Hiệu là kết quả, đứng sau dấu bằng.}}{số hạng \sai{Đây là phép trừ, không phải phép cộng.}}
+\goiy{Số bị trừ $-$ số trừ $=$ hiệu. $x$ đứng ở chỗ nào?}
+\loigiai{${{a}}$ là số bị trừ, $x$ là số trừ, ${{b}}$ là hiệu.}
 \end{ex}
 
 \begin{exfb}
@@ -181,56 +368,107 @@ Tìm $x$ biết $x+{{a}}={{b}}$.
 %@ dieukien: b > a
 Tìm $x$ biết $x-{{a}}={{b}}$.
 \shortans{{{a+b}}}
-\saithuong{{{b-a}}}{$x$ là số bị trừ: lấy hiệu cộng hay trừ số trừ?}
-\loigiai{$x={{b}}+{{a}}={{a+b}}$.}
+\saithuong{{{b-a}}}{$x$ là số bị trừ. Lấy hiệu cộng hay trừ số trừ?}
+\goiy{$x$ là số bị trừ. Lấy hiệu cộng với số trừ.}
+\loigiai{$x={{b}}+{{a}}={{a+b}}$. Thử lại ${{a+b}}-{{a}}={{b}}$.}
 \end{exfb}
 
-\begin{ex}
-\vuasuc
+\begin{exfb}
 %@ a = ngaunhien(100, 300)
 %@ b = ngaunhien(20, 90)
 Tìm $x$ biết ${{a}}-x={{b}}$.
-\choice{$x={{a+b}}$ \sai{$x$ là số trừ. Thay vào đề xem có đúng không.}}{\True $x={{a-b}}$}{$x={{a-b-10}}$ \sai{Thay $x$ vào đề, thử lại xem.}}{$x={{a-b+10}}$ \sai{Thay $x$ vào đề, thử lại xem.}}
-\loigiai{$x={{a}}-{{b}}={{a-b}}$.}
-\end{ex}
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{$x$ là số trừ. Thay vào đề, ${{a}}$ trừ số ấy có ra ${{b}}$ không?}
+\goiy{$x$ là số trừ. Lấy số bị trừ trừ đi hiệu.}
+\loigiai{$x={{a}}-{{b}}={{a-b}}$. Thử lại ${{a}}-{{a-b}}={{b}}$.}
+\end{exfb}
 
 \begin{exfb}
-%@ x = ngaunhien(10, 60)
-%@ b = ngaunhien(10, 60)
-%@ c = ngaunhien(10, 60)
-%@ a = x + b + c
-Tìm $x$ biết ${{a}}-(x+{{b}})={{c}}$.
-\shortans{{{x}}}
-\saithuong{{{a-c+b}}}{Tìm $x+{{b}}$ trước, rồi mới tìm $x$.}
-\saithuong{{{a-c}}}{Đó mới là $x+{{b}}$.}
-\loigiai{$x+{{b}}={{a}}-{{c}}={{a-c}}$, nên $x={{a-c}}-{{b}}={{x}}$.}
+%@ a = ngaunhien(15, 60)
+%@ b = a + ngaunhien(20, 90)
+Một số cộng với ${{a}}$ thì được ${{b}}$. Số đó là bao nhiêu?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Số đó cộng ${{a}}$ mới được ${{b}}$, nên số đó nhỏ hơn ${{b}}$.}
+\goiy{Gọi số đó là $x$ thì $x+{{a}}={{b}}$.}
+\loigiai{$x+{{a}}={{b}}$ nên $x={{b}}-{{a}}={{b-a}}$.}
 \end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(11, 40)
+%@ b = a + ngaunhien(10, 50)
+Bài nào tìm $x$ bằng phép cộng?
+\choice{\True $x-{{a}}={{b}}$}{$x+{{a}}={{b}}$ \sai{$x$ là số hạng, nên lấy tổng trừ đi số hạng kia.}}{${{b}}-x={{a}}$ \sai{$x$ là số trừ, nên lấy số bị trừ trừ đi hiệu.}}{${{a}}+x={{b}}$ \sai{$x$ là số hạng, nên lấy tổng trừ đi số hạng kia.}}
+\goiy{Gọi tên $x$ trong từng bài. Chỉ số bị trừ mới tìm bằng phép cộng.}
+\loigiai{Trong $x-{{a}}={{b}}$, $x$ là số bị trừ nên $x={{b}}+{{a}}={{a+b}}$. Ba bài còn lại tìm $x$ bằng phép trừ.}
+\end{ex}
 
 \begin{extf}
 Cho $a,\,b,\,c\in\mathbb{N}$ thỏa mãn $a-b=c$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $a=b+c$}{\True $b=a-c$}{\True $a\ge b$}{$c>a$}
-\loigiai{Từ $a-b=c$ có $a=b+c$, nên $a\ge b$ và $a\ge c$.}
+\goiy{$a$ là số bị trừ, $b$ là số trừ, $c$ là hiệu.}
+\loigiai{Từ $a-b=c$ có $a=b+c$ (số bị trừ bằng hiệu cộng số trừ) và $b=a-c$ (số trừ bằng số bị trừ trừ hiệu). Vì $a=b+c$ nên $a\ge b$ và $a\ge c$.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(120, 400)
+%@ b = ngaunhien(30, 99)
+Một phép trừ có số bị trừ là ${{a}}$, hiệu là ${{b}}$. Số trừ là bao nhiêu?
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Số trừ phải nhỏ hơn số bị trừ ${{a}}$ chứ!}
+\goiy{${{a}}-x={{b}}$. Số trừ bằng số bị trừ trừ đi hiệu.}
+\loigiai{Số trừ là ${{a}}-{{b}}={{a-b}}$. Thử lại ${{a}}-{{a-b}}={{b}}$.}
+\end{exfb}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Giải bài toán thực tiễn với cộng, trừ}
 \muctieu{Lập phép tính từ tình huống mua bán, đo đạc.}
 \yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính (ví dụ: tính tiền mua sắm, tính lượng hàng mua được từ số tiền đã có,...).}
-\vidu{Lan có $35$ nghìn đồng, mua bút hết $12$ nghìn đồng. Lan còn bao nhiêu?}{$35-12=23$ (nghìn đồng).}
-\begin{thu}{Có $20$ quả, thêm $15$ quả, cho đi $8$ quả. Phép tính?}
-\dung{$20+15-8$}{Thêm thì cộng, cho đi thì trừ.}
-\sai{$20-15+8$}{"Thêm" là cộng hay trừ?}
+% Hai chuyện có số cụ thể, chọn phép tính → thẻ → kéo thả ý nghĩa từng số (đọc hiểu) → ví dụ → tự làm
+% → khép vòng tình huống trạm 1 (150−(46+17+54)) → Két sắt nối bốn trạm.
+\cherry{Mỗi câu chuyện là một phép tính. Đoán xem!}
+\begin{thu}{Có $20$ quả, hái thêm $15$ quả, cho bạn $8$ quả. Phép tính nào cho số quả còn lại?}
+\dung{$20+15-8$}{Hái thêm thì số quả tăng, cho bạn thì số quả giảm.}
+\sai{$20-15+8$}{Hái thêm thì số quả tăng hay giảm?}
+\sai{$20+15+8$}{Cho bạn thì số quả tăng hay giảm?}
 \end{thu}
-\cherry{Nhớ tiền sách, vở, bút không?}
-\begin{thu}{Mang $150$ nghìn, mua hết $46+17+54$ nghìn. Còn lại?}
-\dung{$33$ nghìn}{$46+17+54=117$; $150-117=33$.}
-\sai{$43$ nghìn}{Tính lại $46+17+54$.}
-\sai{$267$ nghìn}{Mua thì trừ!}
+\cherry{Đi chợ thì sao? Mua hai thứ cùng lúc.}
+\begin{thu}{Mẹ đưa $100$ nghìn, mua cá $50$ nghìn và rau $20$ nghìn. Tiền trả lại là?}
+\dung{$100-(50+20)$}{Tính tiền mua trước, $50+20=70$, rồi lấy $100$ trừ đi.}
+\sai{$100-50+20$}{Rau cũng phải trả tiền, nên phải bớt cả $20$ nghìn.}
+\sai{$100+50+20$}{Mua hàng thì tiền của mẹ tăng hay giảm?}
 \end{thu}
+\cherry{Tăng thì cộng, giảm thì trừ. Tính trước thì để trong ngoặc.}
+\quytac{Lập phép tính từ tình huống}{Thêm vào, gộp lại thì dùng phép cộng. Bớt đi, bán, tiêu, cho đi thì dùng phép trừ. \\ Phần cần tính trước (như tổng tiền đã mua) thì đặt trong ngoặc. \\ Viết đơn vị sau kết quả.}
+\cherry{Lan có $100$ nghìn, mua truyện $35$ nghìn, bút $15$ nghìn.}
+\hinhrieng{\hinhmau{phan-loai}{o=Tiền Lan có: 100; o=Tiền đã mua: 35+15; o=Tiền còn lại: 100-(35+15)}}
+\lamhinh{Mỗi thẻ chỉ gì? Kéo vào đúng ô!}{Chuẩn! Phần trong ngoặc là tiền đã mua, tính trước.}{Truyện và bút gộp lại là gì?}
+\nhac{35+15}{Truyện và bút gộp lại là tiền đã mua!}
+\nhac{100-(35+15)}{Lấy tiền có trừ tiền đã mua thì được tiền còn lại!}
+\nhac{100}{$100$ nghìn là tiền Lan có lúc đầu!}
+\cherry{Giải đầy đủ thì viết thế này.}
+\vidu{Lan có $100$ nghìn đồng, mua truyện $35$ nghìn đồng và bút $15$ nghìn đồng. Lan còn bao nhiêu?}{Tiền đã mua là $35+15=50$ (nghìn đồng). \\ Tiền còn lại là $100-50=50$ (nghìn đồng).}
+\cherry{Đến lượt cậu, \ten!}
+\begin{thu}{Thùng có $60$ lít nước. Dùng $25$ lít, rồi đổ thêm $18$ lít. Thùng có bao nhiêu lít?}
+\dung{$53$ lít}{$60-25+18=35+18=53$ (lít).}
+\sai{$17$ lít}{Đổ thêm thì nước tăng hay giảm?}
+\sai{$103$ lít}{Dùng thì nước tăng hay giảm?}
+\end{thu}
+\anh{tinh-huong/k6-b4.webp}{Sách, vở và bút có thẻ giá trên bàn}
+\cherry{Nhớ câu hỏi lúc đầu? Có $150$ nghìn, mua sách, vở, bút.}
 \hinhrieng{\hinhmau{tinh-buoc}{bt=150-(46+17+54)}}
-\lamhinh{Tính tiền còn lại!}{Chuẩn! Còn 33 nghìn đồng.}{Tiền đã mua trong ngoặc, tính trước.}
+\lamhinh{Tính tiền còn lại! Chạm phép làm trước.}{Chuẩn! Mua hết $117$ nghìn, còn lại $33$ nghìn đồng.}{Tiền đã mua trong ngoặc, tính trước.}
 \nhac{ngoac}{Tính tiền đã mua trước!}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): cộng nhanh (trạm 1) → trừ nhẩm (trạm 2) → tìm x (trạm 3) → tiền còn lại (trạm 4).
+% Bộ số mới, không dùng lại phép tính đã gặp trong trạm. Số nhiễu là lỗi thật: quên nhớ, trừ thừa lại trừ tiếp,
+% lấy hiệu trừ số trừ, trừ từng hàng lấy số lớn trừ số bé (100−74 → 36).
+\hinhrieng{\hinhmau{ket-sat}{cau=Tính nhanh $28+59+72=a$, tìm $a$|159|149, 169; cau=Tính nhẩm $a-98=b$, tìm $b$|61|57, 71; cau=Tìm $x$ biết $x-b=13$|74|48, 84; cau=Có $100$ nghìn, tiêu $x$ nghìn, còn?|26|36, 174}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Ghép $28+72$ cho tròn trăm, rồi cộng $59$.}
+\nhac{2}{Trừ $100$ là trừ thừa $2$, phải cộng lại $2$.}
+\nhac{3}{$x$ là số bị trừ, lấy hiệu cộng với số trừ.}
+\nhac{4}{Tiền còn lại là $100-x$. Thử lại bằng phép cộng nhé.}
 
 \begin{exfb}
 \vuasuc
@@ -242,6 +480,7 @@ Bạn Hoa có ${{a}}$ quyển truyện, mua thêm ${{b}}$ quyển rồi tặng b
 \shortans{{{a+b-c}}}
 \saithuong{{{a-b+c}}}{Mua thêm thì cộng hay trừ?}
 \saithuong{{{a+b+c}}}{Tặng bạn thì cộng hay trừ?}
+\goiy{Mua thêm thì số truyện tăng, tặng bạn thì giảm.}
 \loigiai{${{a}}+{{b}}-{{c}}={{a+b-c}}$ (quyển).}
 \end{exfb}
 
@@ -251,6 +490,7 @@ Bạn Hoa có ${{a}}$ quyển truyện, mua thêm ${{b}}$ quyển rồi tặng b
 %@ dieukien: a + b != 100 && 2*a + b != 200
 Mẹ mua cá hết ${{a}}$ nghìn đồng, mua rau hết ${{b}}$ nghìn đồng. Mẹ đưa người bán $200$ nghìn đồng. Mẹ được trả lại bao nhiêu nghìn đồng?
 \choice{\True ${{200-a-b}}$}{${{200-a+b}}$ \sai{Tiền rau phải trả thêm hay được bớt?}}{${{a+b}}$ \sai{Đó là số tiền phải trả. Đề hỏi tiền trả lại.}}{${{200-a}}$ \sai{Còn tiền rau nữa.}}
+\goiy{Tính tiền đã mua trước, rồi lấy $200$ nghìn trừ đi.}
 \loigiai{$200-({{a}}+{{b}})=200-{{a+b}}={{200-a-b}}$ (nghìn đồng).}
 \end{ex}
 
@@ -263,6 +503,7 @@ Một cuộn dây dài ${{a}}$ m. Lần thứ nhất cắt đi ${{b}}$ m, lần 
 \shortans{{{a-b-c}}}
 \saithuong{{{a-b+c}}}{Lần thứ hai cũng cắt đi mà!}
 \saithuong{{{b+c}}}{Đó là phần đã cắt. Còn lại bao nhiêu?}
+\goiy{Cắt đi thì dây ngắn lại. Bớt cả hai lần cắt.}
 \loigiai{${{a}}-{{b}}-{{c}}={{a-b-c}}$ (m).}
 \end{exfb}
 
@@ -272,12 +513,48 @@ Một cuộn dây dài ${{a}}$ m. Lần thứ nhất cắt đi ${{b}}$ m, lần 
 %@ k = a + ngaunhien(5, 12)
 Năm nay An ${{a}}$ tuổi, mẹ An ${{m}}$ tuổi. Khi An ${{k}}$ tuổi thì mẹ An bao nhiêu tuổi?
 \choice{\True ${{k+m-a}}$}{${{m-a}}$ \sai{Đó là mẹ hơn An bao nhiêu tuổi. Đề hỏi tuổi mẹ lúc đó.}}{${{m+k}}$ \sai{Sau bao nhiêu năm nữa thì An ${{k}}$ tuổi?}}{${{m}}$ \sai{An lớn thêm thì mẹ có lớn thêm không?}}
+\goiy{Mẹ hơn An bao nhiêu tuổi? Số tuổi hơn ấy không đổi.}
 \loigiai{Mẹ hơn An ${{m}}-{{a}}={{m-a}}$ tuổi. Khi An ${{k}}$ tuổi, mẹ ${{k}}+{{m-a}}={{k+m-a}}$ tuổi.}
 \end{ex}
 
 \begin{extf}
 Một cửa hàng có $250$ kg gạo. Buổi sáng bán $85$ kg, buổi chiều bán $70$ kg. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Cả ngày bán được $155$ kg}{\True Số gạo còn lại là $250-(85+70)$ kg}{Số gạo còn lại là $250-85+70$ kg}{Cửa hàng còn lại $105$ kg}
+\goiy{Bán thì gạo giảm. Tính số gạo bán cả ngày trước.}
 \loigiai{Cả ngày bán $85+70=155$ kg, còn lại $250-155=95$ kg.}
 \end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(30, 70)
+%@ b = ngaunhien(20, 45)
+%@ c = ngaunhien(15, 40)
+%@ dieukien: a > b && b + c > a && a - b != b + c - a
+Lan có ${{a}}$ nghìn đồng. Lan muốn mua một quyển vở giá ${{b}}$ nghìn đồng và một hộp bút giá ${{c}}$ nghìn đồng. Lan còn thiếu bao nhiêu nghìn đồng?
+\shortans{{{b+c-a}}}
+\saithuong{{{b+c}}}{Đó là số tiền cần trả. Lan đã có ${{a}}$ nghìn rồi.}
+\saithuong{{{a-b}}}{Đó là tiền còn sau khi mua vở. Còn hộp bút nữa.}
+\goiy{Tính tiền cần trả trước, rồi so với tiền Lan có.}
+\loigiai{Tiền cần trả là ${{b}}+{{c}}={{b+c}}$ (nghìn đồng). Lan còn thiếu ${{b+c}}-{{a}}={{b+c-a}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(20, 40)
+%@ b = ngaunhien(5, 15)
+%@ c = ngaunhien(3, 12)
+%@ dieukien: b != c
+Xe buýt có ${{a}}$ hành khách. Đến bến, ${{b}}$ người xuống xe và ${{c}}$ người lên xe. Phép tính nào cho số hành khách trên xe lúc này?
+\choice{\True ${{a}}-{{b}}+{{c}}$}{${{a}}+{{b}}-{{c}}$ \sai{Người xuống xe thì số khách tăng hay giảm?}}{${{a}}-({{b}}+{{c}})$ \sai{Người lên xe thì số khách tăng hay giảm?}}{${{a}}+{{b}}+{{c}}$ \sai{Người xuống xe thì số khách tăng hay giảm?}}
+\goiy{Xuống xe thì bớt đi, lên xe thì thêm vào.}
+\loigiai{${{b}}$ người xuống thì trừ, ${{c}}$ người lên thì cộng, được ${{a}}-{{b}}+{{c}}={{a-b+c}}$ (người).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(600, 999)
+%@ b = ngaunhien(150, 500)
+Quãng đường từ nhà Minh đến trường dài ${{a}}$ m. Minh đã đi được ${{b}}$ m. Minh còn phải đi bao nhiêu mét nữa?
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Đi được rồi thì quãng đường còn lại dài hơn hay ngắn hơn?}
+\goiy{Quãng đường còn lại là cả quãng đường bớt đi phần đã đi.}
+\loigiai{${{a}}-{{b}}={{a-b}}$ (m).}
+\end{exfb}
 \end{tram}

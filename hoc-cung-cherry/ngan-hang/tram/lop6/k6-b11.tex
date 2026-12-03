@@ -1,62 +1,112 @@
 % =====================================================================
-% Toán 6 · Bài 11 (KNTT): Ước chung. Ước chung lớn nhất. Soạn theo bài chuẩn k6-b1, k6-b3 (30/11/2026).
-% 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md. Lời Cherry ít chữ nhất có thể.
-% Hình: trạm 1 \hinhmau{tap-hop} thao=giao (hai vòng Ư(12), Ư(18), phần chung là ƯC(12,18));
-%       \hinhmau{tap-hop} thao=chon-so (phân số tối giản, số phần quà);
-%       trạm 2: \hinhmau{phan-loai} (lũy thừa nào lấy/không lấy để lập ƯCLN, thẻ số mũ thật 2^2) rồi \hinhmau{tinh-buoc} (nhân ra ƯCLN).
-% Trạm 2 không dùng tap-hop để chọn thừa số (dòng "C = {2²; 3}" tự ghi không phải tập hợp); bước chọn dùng phan-loai (Lấy / Không lấy).
-% Mỗi trạm: chat ngắn + 5 câu lấy sao (1–2 \vuasuc, ≥ 3 câu có tham số).
-% Câu lấy sao lấy lại từ bài cũ trên Supabase (chuong k6-b11) khi hợp kỹ năng của trạm.
+% Toán 6 · Bài 11 (KNTT): Ước chung. Ước chung lớn nhất. Soạn lại 02/12/2026 theo bài mẫu k8-b1
+% (docs/ban-do-tram/bai-mau-k8-b1.md, chuan-su-pham.md). 4 trạm theo khung docs/ban-do-tram/khung-tram/k6.md.
+% Chỉ dùng Chương I và Bài 8–10 (ước, Ư(a), chia hết, số nguyên tố, phân tích ra thừa số nguyên tố, lũy thừa);
+% chưa có bội chung, BCNN (Bài 12). Phân số chỉ dùng như tiểu học (tử, mẫu là số tự nhiên; rút gọn; phân số tối giản).
+% Mở bài: lớp 6A có 12 nam, 18 nữ, chia thành các tổ như nhau (biểu đồ tranh). Khép vòng cuối trạm 4:
+% nhiều nhất 6 tổ, mỗi tổ 2 nam, 3 nữ.
+% Nguyên mẫu: trạm 1 D (chia tổ → thả số vào hai vòng giao nhau → thẻ ước chung), trạm 2 B (ƯCLN là số lớn nhất;
+% lũy thừa nào là ước của cả 12 và 18 → thấy "số mũ nhỏ nhất" → quy tắc ba bước), trạm 3 B (rút gọn kiểu tiểu học
+% hai lần → chia một lần cho ƯCLN), trạm 4 A (chia truyện cho các lớp → thẻ cách làm; ƯC qua ƯCLN).
+% Trò Góc đố: trạm 1 tap-hop giao (khám phá) + noi-sai (ước chung của ba số); trạm 2 phan-loai (khám phá, tự làm)
+% + lat-the (ƯCLN có trường hợp đặc biệt, ba số); trạm 3 phan-loai (khám phá) + lat-the (rút gọn);
+% trạm 4 noi-sai (mỗi lớp nhận bao nhiêu) + két sắt cuối bài nối 4 trạm (mỗi trạm 1 câu).
+% Mỗi trạm 8 câu lấy sao (≥ 2 câu điền số có tham số), mọi câu có \goiy. Kế thừa câu tốt của bản cũ (5 câu/trạm).
+% Câu điền số không hỏi "viết phân số tối giản a/b" (app chấm theo giá trị, 6/8 sẽ được tính bằng 3/4): hỏi tử, mẫu hoặc số chia.
 % Mã bài: k6-b11 · phan: dai-so
 % =====================================================================
 \chude{Ước chung. Ước chung lớn nhất}
 
+\begin{lythuyet}
+\dinhnghia{Ước chung}{Một số được gọi là ước chung của hai hay nhiều số nếu nó là ước của tất cả các số đó. \\ Tập hợp các ước chung của $a$ và $b$ kí hiệu là $\text{ƯC}(a,\,b)$. \\ $\text{ƯC}(12,\,18)=\{1;\,2;\,3;\,6\}$.}
+\luuy{$x\in\text{ƯC}(a,\,b)$ nếu $a\,\vdots\,x$ và $b\,\vdots\,x$. \\ $x\in\text{ƯC}(a,\,b,\,c)$ nếu $a\,\vdots\,x$, $b\,\vdots\,x$ và $c\,\vdots\,x$.}
+\dinhnghia{Ước chung lớn nhất}{Ước chung lớn nhất của hai hay nhiều số là số lớn nhất trong tập hợp các ước chung của các số đó. \\ Ước chung lớn nhất của $a$ và $b$ kí hiệu là $\text{ƯCLN}(a,\,b)$. \\ $\text{ƯCLN}(12,\,18)=6$.}
+\quytac{Tìm ƯCLN}{Muốn tìm ƯCLN của hai hay nhiều số lớn hơn $1$, ta làm ba bước. \\ Bước 1. Phân tích mỗi số ra thừa số nguyên tố. \\ Bước 2. Chọn ra các thừa số nguyên tố chung. \\ Bước 3. Lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ nhỏ nhất của nó. Tích đó là ƯCLN phải tìm.}
+\luuy{Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì $\text{ƯCLN}(a,\,b)=b$. \\ $36\,\vdots\,12$ nên $\text{ƯCLN}(36,\,12)=12$.}
+\luuy{Nếu hai số không có thừa số nguyên tố chung thì ƯCLN của chúng bằng $1$. Hai số có ƯCLN bằng $1$ gọi là hai số nguyên tố cùng nhau. \\ $8=2^3$, $15=3\cdot 5$ nên $\text{ƯCLN}(8,\,15)=1$.}
+\dinhnghia{Phân số tối giản}{Phân số $\dfrac{a}{b}$ là phân số tối giản nếu tử và mẫu chỉ có ước chung là $1$, tức là $\text{ƯCLN}(a,\,b)=1$.}
+\quytac{Rút gọn về phân số tối giản}{Muốn rút gọn một phân số về phân số tối giản, ta chia cả tử và mẫu của nó cho ƯCLN của tử và mẫu. \[\frac{18}{24}=\frac{18:6}{24:6}=\frac{3}{4}\]}
+\quytac{Chia đều thành nhiều phần nhất}{Chia đều hai hay nhiều loại đồ vật thành các phần như nhau (mỗi loại chia đều vào các phần, không thừa) thì số phần là ước chung của các số lượng. \\ Số phần nhiều nhất là ƯCLN của các số lượng.}
+\luuy{Muốn tìm các ước chung của các số đã cho, ta tìm các ước của ƯCLN của các số đó. \\ $\text{ƯC}(24,\,36)=\text{Ư}(12)=\{1;\,2;\,3;\,4;\,6;\,12\}$.}
+\end{lythuyet}
+
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm ước chung bằng liệt kê}
-\muctieu{Liệt kê ước của từng số rồi lấy phần chung.}
-\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\cherry{Chào \ten! Lớp 6A có $12$ bạn nam, $18$ bạn nữ.}
+\muctieu{Liệt kê ước của từng số rồi lấy các số có mặt ở mọi danh sách.}
+\cannho{k6-b8:2}{Tìm các ước của một số}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên.}
+% Nguyên mẫu D, lối (b): chia lớp thành các tổ như nhau (lời đời thường) → thả số vào hai vòng Ư(12), Ư(18)
+% (chưa ghi tên phần chung) → gọi tên ước chung → thẻ. Ví dụ ƯC(15, 25), tự làm ƯC(20, 30); lưu ý ba số + Ai nói sai.
+\cherry{Chào \ten! Lớp 6A có $12$ bạn nam và $18$ bạn nữ.}
 \hinhrieng{\hinhmau{bieu-do}{loai=tranh; ten=Lớp 6A; nhan=Nam,Nữ; so=12,18; k=2; donvi=bạn; bieutuong=nguoi}}
-\begin{thu}{Chia đều cả nam lẫn nữ vào $4$ tổ, được không?}
-\dung{Không}{$12:4=3$, nhưng $18:4$ còn dư $2$.}
-\sai{Được}{Mỗi tổ mấy bạn nữ? $18:4$ có hết không?}
+\begin{thu}{Cô chia lớp thành các tổ, tổ nào cũng có số nam như nhau, số nữ như nhau. Chia mấy tổ thì được?}
+\dung{$3$ tổ}{$12:3=4$ và $18:3=6$, chia hết cả hai.}
+\sai{$4$ tổ}{$12:4=3$, nhưng $18:4$ còn dư $2$.}
+\sai{$9$ tổ}{$18:9=2$, nhưng $12:9$ còn dư $3$.}
+\sai{$12$ tổ}{$12:12=1$, nhưng $18:12$ còn dư $6$.}
 \end{thu}
-\cherry{Vậy nhiều nhất chia được mấy tổ?}
-\hinhrieng{\hinhmau{tap-hop}{thao=giao; vong=Ư(12),Ư(18); ten=ƯC(12,18); the=1,2,3,4,6,9,12,18; a=1,2,3,4,6,12; b=1,2,3,6,9,18}}
-\lamhinh{Số tổ phải là ước của cả $12$ và $18$. Thả số!}{Chuẩn! Phần chung là ƯC.}{Số nào là ước của cả hai?}
-\nhac{4}{$18:4$ thì sao?}
-\nhac{6}{Thử chia $12$ và $18$ cho $6$!}
-\nhac{9}{$12:9$ thì sao?}
-\nhac{12}{$18:12$ thì sao?}
-\nhac{18}{$12:18$ thì sao?}
-\dinhnghia{Ước chung}{Ước chung của hai hay nhiều số là ước của tất cả các số đó. \\ $\text{ƯC}(a,\,b)$ là kí hiệu tập hợp các ước chung của $a$ và $b$.}
-\cherry{$\text{ƯC}(12,\,18)=\{1;\,2;\,3;\,6\}$ nên chia được $1$, $2$, $3$ hoặc $6$ tổ.}
-\begin{thu}{$4$ có thuộc $\text{ƯC}(8,\,12)$ không?}
-\dung{Có}{$8\,\vdots\,4$ và $12\,\vdots\,4$.}
-\sai{Không}{Thử chia $8$ và $12$ cho $4$!}
+\cherry{Còn số tổ nào nữa? Xét ước của $12$ và ước của $18$.}
+\hinhrieng{\hinhmau{tap-hop}{thao=giao; vong=Ư(12),Ư(18); the=1,2,3,4,6,9,12,18; a=1,2,3,4,6,12; b=1,2,3,6,9,18}}
+\lamhinh{Thả mỗi số vào đúng vùng!}{Chuẩn! $1$, $2$, $3$, $6$ là ước của cả hai số.}{Chia thử $12$ và $18$ cho số đó.}
+\nhac{4}{$12\,\vdots\,4$, nhưng $18:4$ còn dư!}
+\nhac{6}{$12:6=2$ và $18:6=3$, chia hết cả hai!}
+\nhac{9}{$18\,\vdots\,9$, nhưng $12:9$ còn dư!}
+\nhac{12}{$12\,\vdots\,12$, nhưng $18:12$ còn dư!}
+\nhac{18}{$18\,\vdots\,18$, nhưng $12:18$ không chia hết!}
+\cherry{Số ở phần chung gọi là ước chung của $12$ và $18$!}
+\dinhnghia{Ước chung}{Một số được gọi là ước chung của hai hay nhiều số nếu nó là ước của tất cả các số đó. \\ Tập hợp các ước chung của $a$ và $b$ kí hiệu là $\text{ƯC}(a,\,b)$. \\ $\text{ƯC}(12,\,18)=\{1;\,2;\,3;\,6\}$.}
+\cherry{Ước của cả hai số nhé!}
+\begin{thu}{Số nào là ước chung của $8$ và $12$?}
+\dung{$4$}{$8:4=2$ và $12:4=3$.}
+\sai{$8$}{$8$ là ước của $8$, nhưng $12:8$ còn dư.}
+\sai{$3$}{$12\,\vdots\,3$, nhưng $8:3$ còn dư.}
+\sai{$24$}{$24$ chia hết cho $8$ và $12$, nên $24$ là bội, không phải ước.}
 \end{thu}
-\tomtat{Ước chung của hai hay nhiều số là ước của tất cả các số đó. Tìm ước chung: liệt kê các ước của từng số rồi lấy các số có mặt trong mọi danh sách. Kí hiệu $\text{ƯC}(a,\,b)$.}
+\cherry{Tìm hết các ước chung thế nào? Xem tớ làm!}
+\vidu{Tìm $\text{ƯC}(15,\,25)$.}{$\text{Ư}(15)=\{1;\,3;\,5;\,15\}$ \\ $\text{Ư}(25)=\{1;\,5;\,25\}$ \\ Số có mặt ở cả hai tập là $1$ và $5$. \\ $\text{ƯC}(15,\,25)=\{1;\,5\}$}
+\cherry{Đến lượt cậu, \ten!}
+\hinhrieng{\hinhmau{tap-hop}{ten=ƯC(20,30); thao=chon-so; the=1,2,3,4,5,6,10,15; dung=1,2,5,10}}
+\lamhinh{Chọn các ước chung của $20$ và $30$!}{Chuẩn! $\text{ƯC}(20,\,30)=\{1;\,2;\,5;\,10\}$.}{Liệt kê ước của $20$, rồi giữ số cũng là ước của $30$.}
+\nhac{3}{$30\,\vdots\,3$, nhưng $20:3$ còn dư!}
+\nhac{4}{$20\,\vdots\,4$, nhưng $30:4$ còn dư!}
+\nhac{6}{$30\,\vdots\,6$, nhưng $20:6$ còn dư!}
+\nhac{15}{$30\,\vdots\,15$, nhưng $20:15$ còn dư!}
+\cherry{Ba số thì sao?}
+\luuy{$x\in\text{ƯC}(a,\,b)$ nếu $a\,\vdots\,x$ và $b\,\vdots\,x$. \\ $x\in\text{ƯC}(a,\,b,\,c)$ nếu $a\,\vdots\,x$, $b\,\vdots\,x$ và $c\,\vdots\,x$.}
+\cherry{Các bạn nói về ước chung của ba số. Ai nói sai?}
+% Trò Ai nói sai? (thay câu thử "Số nào thuộc ƯC(6, 9, 15)?"): số chỉ là ước của hai trong ba số.
+\hinhrieng{\hinhmau{noi-sai}{de=ƯC(6,9,15); ban=An: $3$ là ước chung; ban=!Bình: $9$ là ước chung; ban=Chi: $1$ là ước chung; ban=!Dũng: $6$ là ước chung}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $\text{ƯC}(6,\,9,\,15)=\{1;\,3\}$.}{Ước chung phải là ước của cả ba số.}
+\nhac{Bình}{$9\,\vdots\,9$, nhưng $6:9$ không chia hết!}
+\nhac{Dũng}{$6\,\vdots\,6$, nhưng $9:6$ còn dư!}
+\nhac{An}{$6$, $9$, $15$ đều chia hết cho $3$.}
+\nhac{Chi}{$1$ là ước của mọi số tự nhiên.}
+\tomtat{Tìm ước chung bằng liệt kê: viết tập hợp các ước của từng số, rồi lấy các số có mặt ở tất cả các tập đó.}
 
 \begin{ex}
 \vuasuc
 %@ g = ngaunhien(2, 6)
 %@ m = ngaunhien(2, 7)
 %@ n = ngaunhien(2, 7)
-%@ dieukien: m != n && ucln(m, n) == 1
+%@ dieukien: m < n && ucln(m, n) == 1
 Số nào sau đây là ước chung của ${{g*m}}$ và ${{g*n}}$?
-\choice{\True ${{g}}$}{${{g*m}}$ \sai{${{g*n}}$ có chia hết cho ${{g*m}}$ không?}}{${{g*n}}$ \sai{${{g*m}}$ có chia hết cho ${{g*n}}$ không?}}{${{g*m*n}}$ \sai{Ước của một số có lớn hơn số đó được không?}}
+\choice{\True ${{g}}$}{${{g*m}}$ \sai{${{g*n}}$ có chia hết cho ${{g*m}}$ không?}}{${{g*n}}$ \sai{${{g*m}}$ có chia hết cho ${{g*n}}$ không?}}{${{g*m*n}}$ \sai{${{g*m*n}}$ lớn hơn cả hai số, nên là bội chứ không phải ước.}}
+\goiy{Ước chung là số mà cả hai số đều chia hết cho nó.}
 \loigiai{${{g*m}}={{g}}\cdot{{m}}$ và ${{g*n}}={{g}}\cdot{{n}}$ đều chia hết cho ${{g}}$.}
 \end{ex}
 
-\begin{ex}
+\begin{exfb}
 \vuasuc
-%@ p = chon(2, 3)
-%@ q = chon(5, 7)
-%@ r = chon(11, 13)
-Tập hợp $\text{ƯC}({{p*q}},\,{{p*r}})$ là
-\choice{\True $\{1;\,{{p}}\}$}{$\{{{p}}\}$ \sai{Có ước nào chung của mọi số không?}}{$\{1;\,{{p}};\,{{q}};\,{{r}}\}$ \sai{${{q}}$ có là ước của ${{p*r}}$ không?}}{$\{1;\,{{q}};\,{{r}}\}$ \sai{${{q}}$ có là ước của ${{p*r}}$ không?}}
+%@ p = chon(2, 3, 5)
+%@ q = chon(7, 11)
+%@ r = chon(13, 17)
+Ngoài số $1$, hai số ${{p*q}}$ và ${{p*r}}$ còn đúng một ước chung nữa. Đó là số nào?
+\shortans{{{p}}}
+\saithuong{{{q}}}{${{p*r}}$ có chia hết cho ${{q}}$ không?}
+\saithuong{{{p*q}}}{${{p*r}}$ có chia hết cho ${{p*q}}$ không?}
+\goiy{Liệt kê các ước của từng số rồi tìm số có mặt ở cả hai.}
 \loigiai{$\text{Ư}({{p*q}})=\{1;\,{{p}};\,{{q}};\,{{p*q}}\}$, $\text{Ư}({{p*r}})=\{1;\,{{p}};\,{{r}};\,{{p*r}}\}$. Phần chung là $\{1;\,{{p}}\}$.}
-\end{ex}
+\end{exfb}
 
 \begin{extf}
 %@ g = ngaunhien(2, 9)
@@ -65,55 +115,107 @@ Tập hợp $\text{ƯC}({{p*q}},\,{{p*r}})$ là
 %@ dieukien: m != n && ucln(m, n) == 1
 Xét hai số ${{g*m}}$ và ${{g*n}}$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $1\in\text{ƯC}({{g*m}},\,{{g*n}})$}{\True ${{g}}\in\text{ƯC}({{g*m}},\,{{g*n}})$}{${{g*m}}\in\text{ƯC}({{g*m}},\,{{g*n}})$}{$0\in\text{ƯC}({{g*m}},\,{{g*n}})$}
-\loigiai{$1$ là ước của mọi số; ${{g}}$ là ước của cả hai số. ${{g*n}}$ không chia hết cho ${{g*m}}$. Số $0$ không là ước của số nào.}
+\goiy{Với mỗi số, thử xem cả ${{g*m}}$ và ${{g*n}}$ có chia hết cho nó không.}
+\loigiai{$1$ là ước của mọi số; ${{g}}$ là ước của cả hai số. ${{g*n}}$ không chia hết cho ${{g*m}}$. Không chia được cho $0$, nên $0$ không là ước của số nào.}
 \end{extf}
 
 \begin{exfb}
-$\text{ƯC}(24,\,36)$ có bao nhiêu phần tử?
-\shortans{6}
-\saithuong{5}{Có quên ước $1$ hoặc ước lớn nhất không?}
-\saithuong{4}{Liệt kê lại đủ các ước của $24$ nhé.}
-\loigiai{$\text{Ư}(24)=\{1;2;3;4;6;8;12;24\}$, $\text{Ư}(36)=\{1;2;3;4;6;9;12;18;36\}$. Phần chung $\{1;\,2;\,3;\,4;\,6;\,12\}$ có $6$ phần tử.}
+%@ x = ngaunhien(1, 3)
+%@ y = ngaunhien(0, 1)
+%@ g = 2^x * 3^y
+%@ m = ngaunhien(2, 7)
+%@ n = ngaunhien(2, 7)
+%@ dieukien: m < n && ucln(m, n) == 1 && g*n <= 60
+Tập hợp $\text{ƯC}({{g*m}},\,{{g*n}})$ có bao nhiêu phần tử?
+\shortans{{{(x+1)*(y+1)}}}
+\saithuong{{{(x+1)*(y+1)-1}}}{Có quên số $1$ hoặc số lớn nhất ở phần chung không?}
+\goiy{Liệt kê các ước của ${{g*m}}$, rồi giữ lại các số cũng là ước của ${{g*n}}$.}
+\loigiai{Liệt kê ước của hai số rồi lấy phần chung, được đúng các ước của ${{g}}$. Có ${{(x+1)*(y+1)}}$ số như vậy.}
 \end{exfb}
 
 \begin{ex}
 Tìm $x$ biết $x\in\text{ƯC}(16,\,24)$ và $x>4$.
-\choice{\True $x=8$}{$x=6$ \sai{$16:6$ có hết không?}}{$x=12$ \sai{$16:12$ có hết không?}}{$x=16$ \sai{$24:16$ có hết không?}}
-\loigiai{$\text{ƯC}(16,\,24)=\{1;\,2;\,4;\,8\}$; chỉ có $8>4$.}
+\choice{\True $x=8$}{$x=6$ \sai{$16:6$ còn dư.}}{$x=12$ \sai{$16:12$ còn dư.}}{$x=16$ \sai{$24:16$ còn dư.}}
+\goiy{Liệt kê $\text{ƯC}(16,\,24)$ trước, rồi chọn số lớn hơn $4$.}
+\loigiai{$\text{Ư}(16)=\{1;\,2;\,4;\,8;\,16\}$, $\text{Ư}(24)=\{1;\,2;\,3;\,4;\,6;\,8;\,12;\,24\}$, nên $\text{ƯC}(16,\,24)=\{1;\,2;\,4;\,8\}$. Chỉ có $8>4$.}
+\end{ex}
+
+\begin{ex}
+$\text{ƯC}(12,\,18,\,30)$ là
+\choice{\True $\{1;\,2;\,3;\,6\}$}{$\{1;\,2;\,3;\,4;\,6\}$ \sai{$18:4$ còn dư.}}{$\{1;\,2;\,3;\,6;\,12\}$ \sai{$18:12$ còn dư.}}{$\{2;\,3;\,6\}$ \sai{Còn thiếu một số là ước của mọi số tự nhiên.}}
+\goiy{Ước chung của ba số phải là ước của cả ba số.}
+\loigiai{$\text{Ư}(12)=\{1;\,2;\,3;\,4;\,6;\,12\}$. Trong đó, các số $18$ và $30$ cùng chia hết là $1;\,2;\,3;\,6$.}
+\end{ex}
+
+\begin{ex}
+Có $30$ quả cam và $45$ quả quýt chia đều vào các đĩa (đĩa nào cũng có số cam như nhau, số quýt như nhau). Số đĩa có thể là
+\choice{\True $15$}{$10$ \sai{$45$ quả quýt chia cho $10$ đĩa thì còn dư.}}{$9$ \sai{$30$ quả cam chia cho $9$ đĩa thì còn dư.}}{$90$ \sai{$30$ quả cam chia cho $90$ đĩa thì không đủ.}}
+\goiy{Số đĩa phải là ước của cả $30$ và $45$.}
+\loigiai{$30:15=2$ và $45:15=3$, nên $15\in\text{ƯC}(30,\,45)$. Chia $15$ đĩa, mỗi đĩa $2$ cam, $3$ quýt.}
+\end{ex}
+
+\begin{ex}
+$x\in\text{ƯC}(a,\,b)$ nghĩa là
+\choice{\True $a\,\vdots\,x$ và $b\,\vdots\,x$}{$x\,\vdots\,a$ và $x\,\vdots\,b$ \sai{Ngược rồi. Ước chung thì $a$ và $b$ chia hết cho $x$.}}{$a\,\vdots\,x$ hoặc $b\,\vdots\,x$ \sai{Ước chung phải là ước của cả hai số.}}{$(a+b)\,\vdots\,x$ \sai{$(5+7)\,\vdots\,4$, nhưng $4$ không là ước của $5$.}}
+\goiy{Ước chung là ước của tất cả các số đã cho.}
+\loigiai{$x$ là ước chung của $a$ và $b$ khi $x$ là ước của $a$ và là ước của $b$, tức $a\,\vdots\,x$ và $b\,\vdots\,x$.}
 \end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Tìm ƯCLN bằng phân tích ra thừa số nguyên tố}
-\muctieu{Chọn thừa số chung với số mũ nhỏ nhất.}
-\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\cherry{Lớp 6A chia được $1$, $2$, $3$ hoặc $6$ tổ. Nhiều nhất?}
-\dinhnghia{Ước chung lớn nhất}{Ước chung lớn nhất của hai hay nhiều số là số lớn nhất trong tập hợp các ước chung của các số đó. Kí hiệu: ƯCLN.}
-\cherry{$\text{ƯCLN}(12,\,18)=6$ nên nhiều nhất $6$ tổ!}
-\luuy{Tất cả các ước chung của hai hay nhiều số đều là ước của ƯCLN của các số đó. \\ $\text{ƯC}(12,\,18)=\{1;\,2;\,3;\,6\}=\text{Ư}(6)$.}
-\cherry{Số lớn thì tìm ƯCLN nhờ phân tích ra thừa số nguyên tố.}
-\vidu{$\text{ƯCLN}(24,\,36)$}{\[24=2^3\cdot 3\] \[36=2^2\cdot 3^2\]}
-\begin{thu}{$2^3$ có là ước của $36=2^2\cdot 3^2$ không?}
-\dung{Không}{$36$ chỉ có hai thừa số $2$.}
-\sai{Có}{$36$ có mấy thừa số $2$?}
+\muctieu{Phân tích ra thừa số nguyên tố, lấy thừa số chung với số mũ nhỏ nhất.}
+\cannho{k6-b10:2}{Phân tích ra thừa số nguyên tố}
+\cannho{k6-b10:3}{Viết kết quả phân tích bằng lũy thừa}
+\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên.}
+% Nguyên mẫu B, lối (a): số tổ nhiều nhất → thẻ ƯCLN; liệt kê ước thì lâu → xét lũy thừa nào là ước của cả 12 = 2²·3
+% và 18 = 2·3² (phan-loai, em tự chia thử) → thấy chỉ lấy số mũ nhỏ nhất → quy tắc ba bước. Ví dụ 24, 36;
+% tự làm 40, 60 (thêm thừa số không chung); hai lưu ý (a ⋮ b; nguyên tố cùng nhau) + Lật thẻ (có ba số).
+\cherry{Lớp 6A chia được $1$, $2$, $3$ hoặc $6$ tổ.}
+\begin{thu}{Chia được nhiều nhất là mấy tổ?}
+\dung{$6$ tổ}{$6$ là số lớn nhất trong các ước chung của $12$ và $18$.}
+\sai{$3$ tổ}{$3$ tổ được, nhưng còn chia được nhiều tổ hơn.}
+\sai{$18$ tổ}{$12$ bạn nam không chia đều cho $18$ tổ được.}
 \end{thu}
-\cherry{Vậy chỉ lấy $2^2$, số mũ nhỏ nhất.}
-\quytac{Ba bước}{Phân tích mỗi số ra thừa số nguyên tố. \\ Chọn các thừa số nguyên tố chung. \\ Lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ nhỏ nhất của nó. Tích đó là ƯCLN.}
-\hinhrieng{\hinhmau{phan-loai}{o=Lấy: 2^2, 3; o=Không lấy: 2^3, 3^2}}
-\lamhinh{Tính $\text{ƯCLN}(24,\,36)$ thì lấy lũy thừa nào?}{Chuẩn! Chung, số mũ nhỏ nhất.}{So số mũ của cùng một thừa số.}
-\nhac{2^3}{$2^3$ và $2^2$, số mũ nào nhỏ hơn?}
+\cherry{$6$ là ước chung lớn nhất của $12$ và $18$.}
+\dinhnghia{Ước chung lớn nhất}{Ước chung lớn nhất của hai hay nhiều số là số lớn nhất trong tập hợp các ước chung của các số đó. \\ Ước chung lớn nhất của $a$ và $b$ kí hiệu là $\text{ƯCLN}(a,\,b)$. \\ $\text{ƯCLN}(12,\,18)=6$.}
+\cherry{Số lớn nhất nhé!}
+\begin{thu}{Biết $\text{ƯC}(20,\,30)=\{1;\,2;\,5;\,10\}$. $\text{ƯCLN}(20,\,30)$ là?}
+\dung{$10$}{$10$ là số lớn nhất trong $\text{ƯC}(20,\,30)$.}
+\sai{$30$}{$30$ không là ước của $20$.}
+\sai{$1$}{$1$ là ước chung nhỏ nhất, không phải lớn nhất.}
+\end{thu}
+\cherry{Số lớn thì liệt kê lâu. Soi $12=2^2\cdot 3$, $18=2\cdot 3^2$ nhé!}
+% Khám phá "số mũ nhỏ nhất": em chia thử 12, 18 cho từng lũy thừa (kĩ năng Bài 8), thấy 2², 3² bị loại.
+\hinhrieng{\hinhmau{phan-loai}{o=Ước của cả hai: 2, 3; o=Không phải: 2^2, 3^2}}
+\lamhinh{Lũy thừa nào là ước của cả $12$ và $18$?}{Chuẩn! Lấy $2$ và $3$, được $2\cdot 3=6$, đúng ƯCLN!}{Chia thử $12$ và $18$ cho số đó.}
+\nhac{2^2}{$2^2=4$, mà $18:4$ còn dư!}
+\nhac{3^2}{$3^2=9$, mà $12:9$ còn dư!}
+\nhac{2}{$12$ và $18$ đều chẵn!}
+\nhac{3}{$12:3=4$ và $18:3=6$.}
+\cherry{$18$ chỉ có một thừa số $2$. Vậy lấy số mũ nhỏ nhất!}
+\quytac{Tìm ƯCLN}{Muốn tìm ƯCLN của hai hay nhiều số lớn hơn $1$, ta làm ba bước. \\ Bước 1. Phân tích mỗi số ra thừa số nguyên tố. \\ Bước 2. Chọn ra các thừa số nguyên tố chung. \\ Bước 3. Lập tích các thừa số đã chọn, mỗi thừa số lấy với số mũ nhỏ nhất của nó. Tích đó là ƯCLN phải tìm.}
+\cherry{Xem tớ làm với $24$ và $36$ nhé!}
+\vidu{Tìm $\text{ƯCLN}(24,\,36)$.}{$24=2^3\cdot 3$, \ $36=2^2\cdot 3^2$ \\ Thừa số nguyên tố chung là $2$ và $3$. \\ Số mũ nhỏ nhất của $2$ là $2$, của $3$ là $1$. \\ $\text{ƯCLN}(24,\,36)=2^2\cdot 3=12$}
+\cherry{$40=2^3\cdot 5$, $60=2^2\cdot 3\cdot 5$. Có một thừa số không chung đấy!}
+\hinhrieng{\hinhmau{phan-loai}{o=Lấy: 2^2, 5; o=Không lấy: 2^3, 3}}
+\lamhinh{Tìm $\text{ƯCLN}(40,\,60)$. Kéo mỗi thẻ vào đúng ô!}{Chuẩn! $\text{ƯCLN}(40,\,60)=2^2\cdot 5=20$.}{Chỉ lấy thừa số chung, số mũ nhỏ nhất.}
+\nhac{3}{$40$ không có thừa số $3$, không lấy!}
+\nhac{2^3}{$60$ chỉ có $2^2$. Lấy số mũ nhỏ nhất!}
 \nhac{2^2}{$2^3$ và $2^2$, số mũ nào nhỏ hơn?}
-\nhac{3^2}{$3$ và $3^2$, số mũ nào nhỏ hơn?}
-\nhac{3}{$3$ và $3^2$, số mũ nào nhỏ hơn?}
-\hinhrieng{\hinhmau{tinh-buoc}{bt=2^2*3}}
-\lamhinh{Nhân lại!}{$\text{ƯCLN}(24,\,36)=12$.}{Lũy thừa trước.}
-\nhac{mu}{Tính lũy thừa trước!}
-\begin{thu}{$\text{ƯCLN}(2^3\cdot 5,\ 2^2\cdot 3)$ là?}
-\dung{$2^2$}{Chung chỉ có $2$, mũ nhỏ nhất là $2$.}
-\sai{$2^3$}{Lấy số mũ nhỏ nhất!}
-\sai{$2^2\cdot 3\cdot 5$}{Chỉ lấy thừa số chung!}
-\end{thu}
-\luuy{Nếu $a\,\vdots\,b$ ($b\ne 0$) thì $\text{ƯCLN}(a,\,b)=b$. \\ $18\,\vdots\,6$ nên $\text{ƯCLN}(18,\,6)=6$.}
+\nhac{5}{$40$ và $60$ đều có thừa số $5$!}
+\cherry{Có hai trường hợp đặc biệt. Thứ nhất!}
+\luuy{Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì $\text{ƯCLN}(a,\,b)=b$. \\ $36\,\vdots\,12$ nên $\text{ƯCLN}(36,\,12)=12$.}
+\cherry{Thứ hai, khi không có thừa số chung!}
+\luuy{Nếu hai số không có thừa số nguyên tố chung thì ƯCLN của chúng bằng $1$. Hai số có ƯCLN bằng $1$ gọi là hai số nguyên tố cùng nhau. \\ $8=2^3$, $15=3\cdot 5$ nên $\text{ƯCLN}(8,\,15)=1$.}
+\cherry{Nối các cặp khớp nhau nhé!}
+% Trò Nối ý (thay câu thử "ƯCLN(14, 15)?"): trường hợp thường, a ⋮ b, nguyên tố cùng nhau, ba số.
+\hinhrieng{\hinhmau{noi-y}{cap=ƯCLN(8,12)|4; cap=ƯCLN(9,27)|9; cap=ƯCLN(14,15)|1; cap=ƯCLN(6,9,15)|3}}
+\lamhinh{Nối các thẻ khớp nhau!}{Chuẩn! Cậu tìm ƯCLN giỏi lắm.}{Tìm số lớn nhất mà các số đều chia hết.}
+\nhac{ƯCLN(8,12)}{$8=2^3$, $12=2^2\cdot 3$. Chung $2$, số mũ nhỏ nhất $2$.}
+\nhac{ƯCLN(9,27)}{$27\,\vdots\,9$ đấy!}
+\nhac{ƯCLN(14,15)}{$14=2\cdot 7$, $15=3\cdot 5$. Không có thừa số chung.}
+\nhac{ƯCLN(6,9,15)}{Ba số đều chia hết cho $3$, không cùng chia hết cho số lớn hơn.}
 
 \begin{ex}
 \vuasuc
@@ -123,26 +225,30 @@ Tìm $x$ biết $x\in\text{ƯC}(16,\,24)$ và $x>4$.
 %@ d = ngaunhien(2, 3)
 %@ dieukien: a != c && b != d
 $\text{ƯCLN}(2^{{{a}}}\cdot 3^{{{b}}}\cdot 5,\ 2^{{{c}}}\cdot 3^{{{d}}}\cdot 7)$ bằng
-\choice{\True $2^{{{min(a,c)}}}\cdot 3^{{{min(b,d)}}}$}{$2^{{{max(a,c)}}}\cdot 3^{{{max(b,d)}}}$ \sai{Lấy số mũ lớn nhất hay nhỏ nhất?}}{$2^{{{min(a,c)}}}\cdot 3^{{{max(b,d)}}}$ \sai{Xem lại số mũ của $3$.}}{$2^{{{max(a,c)}}}\cdot 3^{{{min(b,d)}}}$ \sai{Xem lại số mũ của $2$.}}
+\choice{\True $2^{{{min(a,c)}}}\cdot 3^{{{min(b,d)}}}$}{$2^{{{max(a,c)}}}\cdot 3^{{{max(b,d)}}}$ \sai{Lấy số mũ lớn nhất hay nhỏ nhất?}}{$2^{{{min(a,c)}}}\cdot 3^{{{max(b,d)}}}$ \sai{Xem lại số mũ của $3$.}}{$2^{{{min(a,c)}}}\cdot 3^{{{min(b,d)}}}\cdot 5\cdot 7$ \sai{$5$ và $7$ có phải thừa số chung không?}}
+\goiy{Chỉ lấy thừa số chung, mỗi thừa số lấy số mũ nhỏ nhất.}
 \loigiai{Thừa số chung là $2$ và $3$ ($5$, $7$ không chung). Lấy số mũ nhỏ nhất, được $2^{{{min(a,c)}}}\cdot 3^{{{min(b,d)}}}$.}
 \end{ex}
 
 \begin{exfb}
-%@ g = ngaunhien(2, 12)
-%@ m = ngaunhien(2, 9)
-%@ n = ngaunhien(2, 9)
+\vuasuc
+%@ g = chon(6, 8, 10, 12, 14, 15)
+%@ m = ngaunhien(2, 7)
+%@ n = ngaunhien(2, 7)
 %@ dieukien: m < n && ucln(m, n) == 1
 Tìm $\text{ƯCLN}({{g*m}},\,{{g*n}})$.
 \shortans{{{g}}}
-\saithuong{{{g*m*n}}}{Đó là một bội chung. ƯCLN phải là ước của cả hai số.}
-\saithuong{1}{Hai số còn ước chung nào lớn hơn $1$ không?}
-\loigiai{${{g*m}}={{g}}\cdot{{m}}$, ${{g*n}}={{g}}\cdot{{n}}$, mà ${{m}}$ và ${{n}}$ chỉ có ước chung là $1$. Vậy $\text{ƯCLN}={{g}}$.}
+\saithuong{{{g*m}}}{${{g*n}}$ có chia hết cho ${{g*m}}$ không?}
+\saithuong{1}{Hai số còn thừa số nguyên tố chung nào không?}
+\goiy{Phân tích hai số ra thừa số nguyên tố rồi làm theo ba bước.}
+\loigiai{${{g*m}}={{g}}\cdot{{m}}$, ${{g*n}}={{g}}\cdot{{n}}$, mà ${{m}}$ và ${{n}}$ không có thừa số nguyên tố chung. Vậy $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$.}
 \end{exfb}
 
 \begin{extf}
-Xét hai số $24$ và $36$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $\text{ƯCLN}(24,\,36)=12$}{$\text{ƯCLN}(24,\,36)=6$}{\True $\text{ƯC}(24,\,36)=\text{Ư}(12)$}{$\text{ƯCLN}(24,\,36)=2^3\cdot 3^2$}
-\loigiai{$24=2^3\cdot 3$, $36=2^2\cdot 3^2$ nên $\text{ƯCLN}=2^2\cdot 3=12$. Các ước chung là các ước của ƯCLN.}
+Xét hai số $36=2^2\cdot 3^2$ và $48=2^4\cdot 3$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Thừa số nguyên tố chung là $2$ và $3$}{\True $\text{ƯCLN}(36,\,48)=12$}{$\text{ƯCLN}(36,\,48)=2^4\cdot 3^2$}{$\text{ƯCLN}(36,\,48)=6$}
+\goiy{Thừa số chung lấy với số mũ nhỏ nhất.}
+\loigiai{Thừa số chung là $2$ và $3$. Số mũ nhỏ nhất của $2$ là $2$, của $3$ là $1$, nên $\text{ƯCLN}(36,\,48)=2^2\cdot 3=12$.}
 \end{extf}
 
 \begin{exfb}
@@ -154,31 +260,89 @@ Xét hai số $24$ và $36$. Mỗi khẳng định sau đúng hay sai?
 Tìm $\text{ƯCLN}({{g*x}},\,{{g*y}},\,{{g*z}})$.
 \shortans{{{g}}}
 \saithuong{1}{Ba số cùng chia hết cho số nào lớn hơn $1$?}
-\loigiai{Ba số đều bằng ${{g}}$ nhân một số, mà ${{x}};\,{{y}};\,{{z}}$ chỉ có ước chung là $1$. Vậy $\text{ƯCLN}={{g}}$.}
+\goiy{Phân tích cả ba số, chỉ lấy thừa số có mặt ở cả ba số.}
+\loigiai{${{g*x}}={{g}}\cdot{{x}}$, ${{g*y}}={{g}}\cdot{{y}}$, ${{g*z}}={{g}}\cdot{{z}}$, mà ${{x}};\,{{y}};\,{{z}}$ không cùng chia hết cho số nào lớn hơn $1$. Vậy $\text{ƯCLN}={{g}}$.}
 \end{exfb}
 
 \begin{ex}
 Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì $\text{ƯCLN}(a,\,b)$ bằng
-\choice{$a$ \sai{$a$ có là ước của $b$ không?}}{\True $b$}{$1$ \sai{Thử với $a=6$, $b=3$.}}{$a\cdot b$ \sai{ƯCLN có lớn hơn từng số được không?}}
-\loigiai{$b$ là ước của $a$ và của chính nó, mà không có ước nào của $b$ lớn hơn $b$.}
+\choice{$a$ \sai{$a$ có là ước của $b$ không? Thử $a=6$, $b=3$.}}{\True $b$}{$1$ \sai{Thử với $a=6$, $b=3$.}}{$a\cdot b$ \sai{Ước chung không lớn hơn từng số.}}
+\goiy{Thử với $a=6$, $b=3$.}
+\loigiai{$b$ là ước của $a$ và của chính nó, mà không có ước nào của $b$ lớn hơn $b$. Vậy $\text{ƯCLN}(a,\,b)=b$.}
 \end{ex}
+
+\begin{ex}
+Cặp số nào là hai số nguyên tố cùng nhau?
+\choice{\True $9$ và $16$}{$9$ và $21$ \sai{$9$ và $21$ cùng chia hết cho $3$.}}{$14$ và $35$ \sai{$14$ và $35$ cùng chia hết cho $7$.}}{$12$ và $18$ \sai{$12$ và $18$ cùng chia hết cho $6$.}}
+\goiy{Hai số nguyên tố cùng nhau có ƯCLN bằng $1$.}
+\loigiai{$9=3^2$, $16=2^4$, không có thừa số nguyên tố chung, nên $\text{ƯCLN}(9,\,16)=1$.}
+\end{ex}
+
+\begin{ex}
+Minh tìm $\text{ƯCLN}(18,\,30)$ như sau. $18=2\cdot 3^2$, $30=2\cdot 3\cdot 5$, nên $\text{ƯCLN}(18,\,30)=2\cdot 3^2=18$. Minh sai ở đâu?
+\choice{\True Lấy $3^2$, phải lấy số mũ nhỏ nhất}{Phân tích $18$ sai \sai{$2\cdot 3^2=2\cdot 9=18$, phân tích đúng rồi.}}{Thiếu thừa số $5$ \sai{$5$ không phải thừa số chung, không được lấy.}}{Minh làm đúng \sai{$30:18$ còn dư, nên $18$ không là ước của $30$.}}
+\goiy{So số mũ của $3$ trong $18$ và trong $30$.}
+\loigiai{Số mũ nhỏ nhất của $3$ là $1$, nên $\text{ƯCLN}(18,\,30)=2\cdot 3=6$.}
+\end{ex}
+
+\begin{exfb}
+%@ b = ngaunhien(6, 25)
+%@ k = ngaunhien(2, 6)
+Biết ${{b*k}}={{b}}\cdot{{k}}$. Tìm $\text{ƯCLN}({{b*k}},\,{{b}})$.
+\shortans{{{b}}}
+\saithuong{{{b*k}}}{${{b*k}}$ có là ước của ${{b}}$ không?}
+\saithuong{1}{${{b*k}}$ chia hết cho ${{b}}$ mà!}
+\goiy{${{b*k}}$ chia hết cho ${{b}}$.}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên $\text{ƯCLN}({{b*k}},\,{{b}})={{b}}$.}
+\end{exfb}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Rút gọn về phân số tối giản}
-\muctieu{Chia tử và mẫu cho ƯCLN.}
-\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất.}
-\dinhnghia{Tối giản}{Phân số tối giản là phân số có tử và mẫu chỉ có ước chung là $1$.}
-\hinhrieng{\hinhmau{tap-hop}{ten=T; thao=chon-so; the=2/3,4/6,5/7,6/9,7/14,8/15; dung=2/3,5/7,8/15}}
-\lamhinh{Chọn phân số tối giản!}{Chuẩn!}{Tử, mẫu còn ước chung khác 1 không?}
-\nhac{4/6}{Cùng chia hết cho $2$!}
-\nhac{6/9}{Cùng chia hết cho $3$!}
-\nhac{7/14}{Cùng chia hết cho $7$!}
-\quytac{Rút gọn}{Chia cả tử và mẫu cho ƯCLN của chúng, được phân số tối giản: \[\frac{18}{24}=\frac{18:6}{24:6}=\frac{3}{4}\]}
-\begin{thu}{$\dfrac{12}{16}$ rút gọn tối giản là?}
-\dung{$\dfrac{3}{4}$}{$\text{ƯCLN}(12,\,16)=4$.}
-\sai{$\dfrac{6}{8}$}{Còn chia tiếp cho $2$ được!}
+\muctieu{Chia tử và mẫu cho ƯCLN của chúng.}
+\yccd{Xác định được ước chung, ước chung lớn nhất; nhận biết được phân số tối giản.}
+% Nguyên mẫu B, lối (a): rút gọn kiểu tiểu học 18/24 → 9/12 → 3/4 (phan-loai còn rút gọn được / không) → thẻ tối giản;
+% chia 2 rồi 3 là chia 6 = ƯCLN(18, 24) → quy tắc. Ví dụ 24/36 (ƯCLN đã tìm ở trạm 2); Lật thẻ rút gọn.
+\cherry{Ở tiểu học, cậu đã rút gọn phân số rồi nhỉ!}
+\begin{thu}{Chia cả tử và mẫu của $\dfrac{18}{24}$ cho $2$, ta được?}
+\dung{$\dfrac{9}{12}$}{$18:2=9$, $24:2=12$.}
+\sai{$\dfrac{9}{24}$}{Phải chia cả mẫu nữa.}
+\sai{$\dfrac{16}{22}$}{Rút gọn là chia, không phải trừ.}
 \end{thu}
+\cherry{$\dfrac{9}{12}$ còn rút gọn được không? Phân loại nhé!}
+\hinhrieng{\hinhmau{phan-loai}{o=Còn rút gọn được: 9/12, 6/8; o=Không rút gọn: 3/4, 5/7}}
+\lamhinh{Kéo mỗi phân số vào đúng ô!}{Chuẩn! $\dfrac{9}{12}=\dfrac{3}{4}$, đến đây hết rút gọn.}{Tử và mẫu còn cùng chia hết cho số nào lớn hơn $1$ không?}
+\nhac{9/12}{$9$ và $12$ cùng chia hết cho $3$!}
+\nhac{6/8}{$6$ và $8$ cùng chia hết cho $2$!}
+\nhac{3/4}{$3$ và $4$ chỉ cùng chia hết cho $1$.}
+\nhac{5/7}{$5$ và $7$ chỉ cùng chia hết cho $1$.}
+\cherry{$3$ và $4$ chỉ có ước chung là $1$. $\dfrac{3}{4}$ là phân số tối giản.}
+\dinhnghia{Phân số tối giản}{Phân số $\dfrac{a}{b}$ là phân số tối giản nếu tử và mẫu chỉ có ước chung là $1$, tức là $\text{ƯCLN}(a,\,b)=1$.}
+\cherry{Soi ước chung của tử và mẫu nhé!}
+\begin{thu}{Phân số nào là phân số tối giản?}
+\dung{$\dfrac{5}{8}$}{$\text{ƯCLN}(5,\,8)=1$.}
+\sai{$\dfrac{4}{10}$}{$4$ và $10$ cùng chia hết cho $2$.}
+\sai{$\dfrac{6}{14}$}{$6$ và $14$ cùng chia hết cho $2$.}
+\sai{$\dfrac{12}{20}$}{$12$ và $20$ cùng chia hết cho $4$.}
+\end{thu}
+\cherry{Tớ chia $2$ rồi chia $3$. Gộp thành một lần được không?}
+\begin{thu}{Chia cho $2$ rồi cho $3$, tức là chia cả tử và mẫu cho số nào?}
+\dung{$6$}{Chia $2$ rồi chia $3$ là chia cho $2\cdot 3=6$. Mà $6=\text{ƯCLN}(18,\,24)$!}
+\sai{$5$}{Chia $2$ rồi chia $3$ là chia cho $2\cdot 3$, không phải $2+3$.}
+\sai{$3$}{Còn lần chia cho $2$ nữa!}
+\end{thu}
+\cherry{Chia cho ƯCLN là ra phân số tối giản ngay!}
+\quytac{Rút gọn về phân số tối giản}{Muốn rút gọn một phân số về phân số tối giản, ta chia cả tử và mẫu của nó cho ƯCLN của tử và mẫu. \[\frac{18}{24}=\frac{18:6}{24:6}=\frac{3}{4}\]}
+\cherry{Xem tớ làm nhé!}
+\vidu{Rút gọn $\dfrac{24}{36}$ về phân số tối giản.}{$\text{ƯCLN}(24,\,36)=12$ \\ $\dfrac{24}{36}=\dfrac{24:12}{36:12}=\dfrac{2}{3}$}
+\cherry{Đến lượt cậu! Nối các cặp bằng nhau.}
+% Trò Nối ý (thay câu thử "Rút gọn 12/18?"): mỗi phân số với dạng tối giản của nó; 3/5 và 2/5 dễ lật lệch.
+\hinhrieng{\hinhmau{noi-y}{cap=12/18|2/3; cap=15/25|3/5; cap=16/40|2/5; cap=20/28|5/7}}
+\lamhinh{Nối các thẻ bằng nhau!}{Chuẩn! Chia cả tử và mẫu cho ƯCLN.}{Tìm ƯCLN của tử và mẫu, rồi chia.}
+\nhac{12/18}{$\text{ƯCLN}(12,\,18)=6$.}
+\nhac{15/25}{$\text{ƯCLN}(15,\,25)=5$.}
+\nhac{16/40}{$\text{ƯCLN}(16,\,40)=8$.}
+\nhac{20/28}{$\text{ƯCLN}(20,\,28)=4$.}
 
 \begin{ex}
 \vuasuc
@@ -188,24 +352,28 @@ Nếu $a\,\vdots\,b$ ($a$, $b$ khác $0$) thì $\text{ƯCLN}(a,\,b)$ bằng
 %@ dieukien: m < n && ucln(m, n) == 1
 Rút gọn $\dfrac{{{g*m}}}{{{g*n}}}$ về phân số tối giản, ta được
 \choice{\True $\dfrac{{{m}}}{{{n}}}$}{$\dfrac{{{g*m/2}}}{{{g*n/2}}}$ \sai{Tử và mẫu còn ước chung khác $1$ không?}}{$\dfrac{{{n}}}{{{m}}}$ \sai{Tử mới phải chia ra từ tử cũ.}}{$\dfrac{{{m}}}{{{g*n}}}$ \sai{Phải chia cả tử và mẫu cho cùng một số.}}
+\goiy{Tìm ƯCLN của tử và mẫu, rồi chia cả hai cho nó.}
 \loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Chia cả tử và mẫu cho ${{g}}$ được $\dfrac{{{m}}}{{{n}}}$.}
 \end{ex}
 
 \begin{exfb}
 \vuasuc
-%@ g = chon(4, 6, 8, 10)
-%@ m = ngaunhien(1, 9)
-%@ n = ngaunhien(2, 12)
+%@ g = chon(6, 8, 10, 12)
+%@ m = ngaunhien(1, 7)
+%@ n = ngaunhien(2, 9)
 %@ dieukien: m < n && ucln(m, n) == 1
-Rút gọn phân số $\dfrac{{{g*m}}}{{{g*n}}}$ về phân số tối giản (viết dạng $a/b$).
-\shortans{{{ps(m, n)}}}
-\saithuong{{{g*m/2}}/{{g*n/2}}}{Tử và mẫu còn ước chung khác $1$ không?}
-\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$; chia cả tử và mẫu cho ${{g}}$ được $\dfrac{{{m}}}{{{n}}}$.}
+Muốn rút gọn $\dfrac{{{g*m}}}{{{g*n}}}$ thành phân số tối giản chỉ bằng một lần chia, ta chia cả tử và mẫu cho số nào?
+\shortans{{{g}}}
+\saithuong{2}{Chia cho $2$ được, nhưng tử và mẫu mới vẫn còn ước chung khác $1$.}
+\saithuong{{{g/2}}}{Chia cho ${{g/2}}$ thì tử và mẫu vẫn còn cùng chia hết cho $2$.}
+\goiy{Số cần chia là ƯCLN của tử và mẫu.}
+\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Chia cả tử và mẫu cho ${{g}}$ được $\dfrac{{{m}}}{{{n}}}$, là phân số tối giản.}
 \end{exfb}
 
 \begin{ex}
 Phân số nào sau đây là phân số tối giản?
-\choice{$\dfrac{6}{9}$ \sai{$6$ và $9$ cùng chia hết cho số nào?}}{$\dfrac{10}{25}$ \sai{$10$ và $25$ cùng chia hết cho số nào?}}{\True $\dfrac{7}{15}$}{$\dfrac{14}{21}$ \sai{$14$ và $21$ cùng chia hết cho số nào?}}
+\choice{$\dfrac{6}{9}$ \sai{$6$ và $9$ cùng chia hết cho $3$.}}{$\dfrac{10}{25}$ \sai{$10$ và $25$ cùng chia hết cho $5$.}}{\True $\dfrac{7}{15}$}{$\dfrac{14}{21}$ \sai{$14$ và $21$ cùng chia hết cho $7$.}}
+\goiy{Tìm phân số có tử và mẫu chỉ có ước chung là $1$.}
 \loigiai{$\text{ƯCLN}(7,\,15)=1$ nên $\dfrac{7}{15}$ tối giản.}
 \end{ex}
 
@@ -216,87 +384,190 @@ Phân số nào sau đây là phân số tối giản?
 %@ dieukien: m < n && ucln(m, n) == 1
 Cho phân số $\dfrac{{{g*m}}}{{{g*n}}}$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$}{Phân số đã tối giản}{\True Rút gọn tối giản được $\dfrac{{{m}}}{{{n}}}$}{$\dfrac{{{m}}}{{{n}}}$ chưa tối giản}
+\goiy{Tìm ƯCLN của tử và mẫu trước.}
 \loigiai{Tử và mẫu có ƯCLN là ${{g}}>1$ nên chưa tối giản. Chia cho ${{g}}$ được $\dfrac{{{m}}}{{{n}}}$, mà $\text{ƯCLN}({{m}},\,{{n}})=1$.}
 \end{extf}
 
 \begin{exfb}
-Rút gọn phân số $\dfrac{36}{84}$ về phân số tối giản (viết dạng $a/b$).
-\shortans{3/7}
-\saithuong{18/42}{Còn rút gọn được nữa không?}
-\saithuong{9/21}{Còn rút gọn được nữa không?}
-\loigiai{$\text{ƯCLN}(36,\,84)=12$. Chia cả tử và mẫu cho $12$ được $\dfrac{3}{7}$.}
+Rút gọn $\dfrac{36}{84}$ về phân số tối giản. Mẫu số của phân số tối giản đó là bao nhiêu?
+\shortans{7}
+\saithuong{42}{$\dfrac{18}{42}$ còn rút gọn được nữa.}
+\saithuong{21}{$\dfrac{9}{21}$ còn rút gọn được nữa.}
+\saithuong{14}{$\dfrac{6}{14}$ còn rút gọn được nữa.}
+\goiy{Tìm $\text{ƯCLN}(36,\,84)$ trước.}
+\loigiai{$36=2^2\cdot 3^2$, $84=2^2\cdot 3\cdot 7$, nên $\text{ƯCLN}(36,\,84)=2^2\cdot 3=12$. Chia cả tử và mẫu cho $12$ được $\dfrac{3}{7}$.}
 \end{exfb}
+
+\begin{exfb}
+%@ g = chon(2, 3, 4, 5, 6)
+%@ m = ngaunhien(1, 8)
+%@ n = ngaunhien(2, 9)
+%@ dieukien: m < n && ucln(m, n) == 1 && g*n >= 24 && g*n <= 45
+Lớp có ${{g*n}}$ học sinh, trong đó ${{g*m}}$ bạn đi xe đạp đến trường. Số bạn đi xe đạp bằng $\dfrac{{{g*m}}}{{{g*n}}}$ số học sinh cả lớp. Rút gọn phân số này về phân số tối giản. Mẫu số mới là bao nhiêu?
+\shortans{{{n}}}
+\saithuong{{{g*n}}}{Phân số $\dfrac{{{g*m}}}{{{g*n}}}$ chưa tối giản. Rút gọn đã nhé!}
+\goiy{Chia cả tử và mẫu cho $\text{ƯCLN}({{g*m}},\,{{g*n}})$.}
+\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$, nên $\dfrac{{{g*m}}}{{{g*n}}}=\dfrac{{{m}}}{{{n}}}$. Mẫu số mới là ${{n}}$.}
+\end{exfb}
+
+\begin{ex}
+Bình rút gọn $\dfrac{12}{16}=\dfrac{6}{8}$ rồi nói đã được phân số tối giản. Bình nói đúng không?
+\choice{\True Chưa đúng, $6$ và $8$ còn cùng chia hết cho $2$}{Đúng, vì đã chia cả tử và mẫu cho $2$ \sai{$\dfrac{6}{8}$ còn rút gọn được nữa. Tử và mẫu còn ước chung nào khác $1$?}}{Chưa đúng, phải chia cho $3$ \sai{$12$ và $16$ có cùng chia hết cho $3$ không?}}{Chưa đúng, phải chia cho $12$ \sai{$16$ có chia hết cho $12$ không?}}
+\goiy{Tìm $\text{ƯCLN}(12,\,16)$.}
+\loigiai{$\text{ƯCLN}(12,\,16)=4$. Rút gọn tối giản được $\dfrac{12:4}{16:4}=\dfrac{3}{4}$.}
+\end{ex}
+
+\begin{ex}
+Chia cả tử và mẫu của một phân số cho ƯCLN của tử và mẫu, ta được phân số mới. Khẳng định nào đúng?
+\choice{\True Phân số mới tối giản và bằng phân số cũ}{Phân số mới tối giản nhưng nhỏ hơn phân số cũ \sai{Rút gọn không làm đổi giá trị phân số, như $\dfrac{18}{24}=\dfrac{3}{4}$.}}{Phân số mới còn rút gọn được \sai{Đã chia cho ƯCLN thì tử, mẫu mới chỉ còn ước chung là $1$.}}{Phân số mới luôn có tử bằng $1$ \sai{Thử với $\dfrac{18}{24}=\dfrac{3}{4}$.}}
+\goiy{Nhớ lại $\dfrac{18}{24}=\dfrac{18:6}{24:6}=\dfrac{3}{4}$.}
+\loigiai{Chia cả tử và mẫu cho cùng một số thì được phân số bằng phân số cũ. Chia cho ƯCLN thì tử và mẫu mới chỉ có ước chung là $1$, nên phân số mới tối giản.}
+\end{ex}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Giải bài toán chia nhóm nhiều nhất}
 \muctieu{Nhận ra bài toán cần ƯCLN và giải.}
-\yccd{Xác định được ước chung, ước chung lớn nhất; xác định được bội chung, bội chung nhỏ nhất của hai hoặc ba số tự nhiên; nhận biết được phân số tối giản; thực hiện được phép cộng, phép trừ phân số bằng cách sử dụng ước chung lớn nhất, bội chung nhỏ nhất. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
-\cherry{$24$ vở, $36$ bút chia đều thành các phần quà.}
-\hinhrieng{\hinhmau{tap-hop}{ten=Q; thao=chon-so; the=2,3,4,5,6,8,9,12; dung=2,3,4,6,12}}
-\lamhinh{Chọn số phần quà chia đều được!}{Chuẩn! Nhiều nhất 12 phần.}{Chia hết cả 24 và 36 nhé!}
-\nhac{5}{$24:5$ còn dư!}
+\yccd{Xác định được ước chung, ước chung lớn nhất. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
+% Nguyên mẫu A, lối (a): chia truyện cho các lớp (biểu đồ tranh) → thử số lớp → chọn hết số lớp chia được (ƯC)
+% → nhiều nhất là ƯCLN → thẻ cách làm; Ai nói sai (mỗi lớp nhận bao nhiêu); lưu ý ƯC qua ƯCLN;
+% ví dụ có phân tích ra thừa số; khép vòng lớp 6A; Két sắt nối 4 trạm.
+\cherry{Thư viện có $24$ truyện tranh, $36$ truyện cổ tích.}
+\hinhrieng{\hinhmau{bieu-do}{loai=tranh; ten=Truyện tặng các lớp; nhan=Truyện tranh,Cổ tích; so=24,36; k=4; donvi=quyển; bieutuong=sach}}
+\begin{thu}{Lớp nào cũng nhận số truyện tranh như nhau, số truyện cổ tích như nhau. Chia cho mấy lớp thì được?}
+\dung{$6$ lớp}{$24:6=4$ và $36:6=6$.}
+\sai{$8$ lớp}{$24:8=3$, nhưng $36:8$ còn dư $4$.}
+\sai{$9$ lớp}{$36:9=4$, nhưng $24:9$ còn dư $6$.}
+\sai{$5$ lớp}{$24:5$ và $36:5$ đều còn dư.}
+\end{thu}
+\cherry{Số lớp phải là ước chung của $24$ và $36$. Chọn hết nhé!}
+\hinhrieng{\hinhmau{tap-hop}{ten=ƯC(24,36); thao=chon-so; the=1,2,3,4,6,8,9,12; dung=1,2,3,4,6,12}}
+\lamhinh{Chọn các số lớp chia được!}{Chuẩn! Chia được $1$, $2$, $3$, $4$, $6$ hoặc $12$ lớp.}{Số lớp phải chia hết được cả $24$ và $36$.}
 \nhac{8}{$36:8$ còn dư!}
 \nhac{9}{$24:9$ còn dư!}
-\vidu{Chia nhiều phần quà nhất?}{Số phần quà là ước chung của $24$ và $36$. \\ Nhiều nhất là $\text{ƯCLN}(24,\,36)=12$ phần.}
-\luuy{Chia đều hai loại đồ vật thành các phần: số phần phải là ước của cả hai số lượng, tức là ước chung. \\ Cần nhiều phần nhất thì lấy ƯCLN.}
-\begin{thu}{$18$ cam, $27$ táo chia đều vào các đĩa. Nhiều nhất mấy đĩa?}
-\dung{$9$}{$\text{ƯCLN}(18,\,27)=9$.}
-\sai{$3$}{$3$ đĩa được, nhưng còn nhiều hơn không?}
-\sai{$54$}{Số đĩa phải là ước của $18$!}
+\cherry{Muốn tặng được nhiều lớp nhất thì sao?}
+\begin{thu}{Chia được nhiều nhất là mấy lớp?}
+\dung{$12$ lớp}{$12$ là ước chung lớn nhất, $\text{ƯCLN}(24,\,36)=12$.}
+\sai{$36$ lớp}{$24$ quyển truyện tranh không chia đều cho $36$ lớp được.}
+\sai{$6$ lớp}{$6$ lớp được, nhưng còn chia được nhiều lớp hơn.}
+\sai{$60$ lớp}{$60$ là tổng số truyện, không phải số lớp.}
 \end{thu}
-\cherry{Nhớ lớp 6A không? Giải trọn nhé!}
-\begin{thu}{$12$ nam, $18$ nữ chia đều vào nhiều tổ nhất. Mỗi tổ có?}
+\cherry{Số lớp nhiều nhất là ƯCLN của các số lượng.}
+\quytac{Chia đều thành nhiều phần nhất}{Chia đều hai hay nhiều loại đồ vật thành các phần như nhau (mỗi loại chia đều vào các phần, không thừa) thì số phần là ước chung của các số lượng. \\ Số phần nhiều nhất là ƯCLN của các số lượng.}
+\cherry{Chia $12$ lớp thì mỗi lớp nhận bao nhiêu? Ai nói sai?}
+% Trò Ai nói sai? (đọc hiểu thẻ, thay câu thử "Mỗi lớp nhận mấy quyển?"): chia từng loại cho số lớp; lỗi nhầm loại, chọn số lớp không chia hết.
+\hinhrieng{\hinhmau{noi-sai}{de=ƯCLN(24,36)=12; ban=An: Mỗi lớp $2$ truyện tranh; ban=!Bình: Mỗi lớp $2$ truyện cổ tích; ban=Chi: Mỗi lớp $5$ quyển; ban=!Dũng: Chia $8$ lớp cũng được}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! Mỗi lớp $2$ truyện tranh, $3$ truyện cổ tích.}{Chia từng loại truyện cho $12$ lớp.}
+\nhac{An}{$24:12=2$.}
+\nhac{Bình}{$36:12=3$, không phải $2$!}
+\nhac{Chi}{$2$ truyện tranh và $3$ truyện cổ tích là $5$ quyển.}
+\nhac{Dũng}{$36:8$ còn dư!}
+\cherry{Không cần liệt kê hết ước chung đâu!}
+\luuy{Muốn tìm các ước chung của các số đã cho, ta tìm các ước của ƯCLN của các số đó. \\ $\text{ƯC}(24,\,36)=\text{Ư}(12)=\{1;\,2;\,3;\,4;\,6;\,12\}$.}
+\cherry{Thử ngay nhé, \ten!}
+\begin{thu}{Biết $\text{ƯCLN}(a,\,b)=8$. Tập $\text{ƯC}(a,\,b)$ là?}
+\dung{$\{1;\,2;\,4;\,8\}$}{Các ước chung là các ước của $8$.}
+\sai{$\{8;\,16;\,24\}$}{Đó là các bội của $8$, cần các ước của $8$.}
+\sai{$\{1;\,8\}$}{$2$ và $4$ cũng là ước của $8$.}
+\end{thu}
+\cherry{Số lớn hơn thì phân tích ra thừa số. Xem tớ giải!}
+\vidu{$48$ bút, $72$ vở chia đều vào nhiều phần quà nhất. Mỗi phần có gì?}{Số phần quà nhiều nhất là $\text{ƯCLN}(48,\,72)$. \\ $48=2^4\cdot 3$, \ $72=2^3\cdot 3^2$ \\ $\text{ƯCLN}(48,\,72)=2^3\cdot 3=24$ \\ Mỗi phần có $48:24=2$ bút và $72:24=3$ vở.}
+\cherry{Quay lại lớp 6A, $12$ nam và $18$ nữ!}
+\begin{thu}{Chia lớp thành nhiều tổ nhất. Mỗi tổ có bao nhiêu bạn?}
 \dung{$6$ tổ, mỗi tổ $2$ nam, $3$ nữ}{$\text{ƯCLN}(12,\,18)=6$; $12:6=2$, $18:6=3$.}
-\sai{$3$ tổ, mỗi tổ $4$ nam, $6$ nữ}{Chia $3$ tổ được, nhưng còn nhiều tổ hơn không?}
-\sai{$6$ tổ, mỗi tổ $3$ nam, $2$ nữ}{$12$ bạn nam chia $6$ tổ: mỗi tổ mấy bạn?}
+\sai{$3$ tổ, mỗi tổ $4$ nam, $6$ nữ}{Chia $3$ tổ được, nhưng còn chia được nhiều tổ hơn.}
+\sai{$6$ tổ, mỗi tổ $3$ nam, $2$ nữ}{$12$ bạn nam chia cho $6$ tổ thì mỗi tổ mấy bạn nam?}
 \end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): ƯC liệt kê (trạm 1) → ƯCLN phân tích (trạm 2) → rút gọn (trạm 3) → chia nhiều túi nhất (trạm 4).
+% Không dùng lại số đã gặp trong chat: 18 và 27; 27 và 45; 9/15; 20 và 30 kẹo bánh (c = 5 nên 4·c = 20).
+\hinhrieng{\hinhmau{ket-sat}{cau=ƯC$(18,27)$ có $a$ số, tìm $a$|3|2, 9; cau=$b$ là ƯCLN$(9\cdot a,45)$, tìm $b$|9|3, 27; cau=Rút gọn $\frac{b}{15}$, mẫu mới là $c$, tìm $c$|5|3, 15; cau=$4\cdot c$ kẹo, $30$ bánh, nhiều túi nhất?|10|5, 50}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã nắm cả bài.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Liệt kê ước của $18$ và của $27$, đếm số có mặt ở cả hai.}
+\nhac{2}{$9\cdot 3=27=3^3$, $45=3^2\cdot 5$. Lấy số mũ nhỏ nhất.}
+\nhac{3}{Chia cả tử và mẫu cho $\text{ƯCLN}(9,\,15)$.}
+\nhac{4}{Chia đều vào nhiều túi nhất. $4\cdot 5=20$ kẹo; tìm $\text{ƯCLN}(20,\,30)$.}
 
 \begin{ex}
+Bài toán nào sau đây cần tìm ƯCLN?
+\choice{\True Chia đều $24$ vở, $36$ bút vào nhiều phần quà nhất}{Tính tổng số vở và số bút \sai{Bài này chỉ cần phép cộng.}}{Chia $24$ vở cho $4$ bạn, mỗi bạn mấy quyển \sai{Chỉ có một loại đồ vật và đã biết số bạn: chỉ cần phép chia.}}{Mua $24$ vở, mỗi quyển $8$ nghìn, hết bao nhiêu tiền \sai{Bài này chỉ cần phép nhân.}}
+\goiy{Tìm bài chia đều hai loại đồ vật thành nhiều phần nhất.}
+\loigiai{Chia đều $24$ vở và $36$ bút vào nhiều phần quà nhất: số phần là $\text{ƯCLN}(24,\,36)$.}
+\end{ex}
+
+\begin{exfb}
+\vuasuc
+%@ g = ngaunhien(3, 8)
+%@ m = ngaunhien(2, 7)
+%@ n = ngaunhien(2, 7)
+%@ dieukien: m != n && ucln(m, n) == 1 && n != g
+Đội văn nghệ có ${{g*m}}$ bạn nam và ${{g*n}}$ bạn nữ, chia đều vào nhiều nhóm nhất (nhóm nào cũng có số nam như nhau, số nữ như nhau). Mỗi nhóm có bao nhiêu bạn nữ?
+\shortans{{{n}}}
+\saithuong{{{g}}}{Đó là số nhóm. Đề hỏi số bạn nữ mỗi nhóm.}
+\saithuong{{{m}}}{Đó là số bạn nam mỗi nhóm.}
+\goiy{Tìm số nhóm nhiều nhất trước, rồi chia số bạn nữ cho số nhóm.}
+\loigiai{Số nhóm nhiều nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Mỗi nhóm có ${{g*n}}:{{g}}={{n}}$ bạn nữ.}
+\end{exfb}
+
+\begin{exfb}
 \vuasuc
 %@ g = ngaunhien(4, 12)
 %@ m = ngaunhien(2, 9)
 %@ n = ngaunhien(2, 9)
 %@ dieukien: m != n && ucln(m, n) == 1
-Có ${{g*m}}$ quyển vở và ${{g*n}}$ chiếc bút, chia đều vào các phần thưởng. Chia được nhiều nhất bao nhiêu phần thưởng?
-\choice{\True ${{g}}$}{${{g*m*n}}$ \sai{Số phần thưởng phải là ước của số vở.}}{${{g*m+g*n}}$ \sai{Có cộng số vở và số bút không?}}{$1$ \sai{Còn chia được nhiều phần hơn không?}}
-\loigiai{Số phần thưởng là ước chung của ${{g*m}}$ và ${{g*n}}$; nhiều nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$.}
-\end{ex}
-
-\begin{exfb}
-\vuasuc
-%@ g = ngaunhien(3, 15)
-%@ m = ngaunhien(2, 9)
-%@ n = ngaunhien(2, 9)
-%@ dieukien: m > n && ucln(m, n) == 1
-Một mảnh vườn hình chữ nhật dài ${{g*m}}$ m, rộng ${{g*n}}$ m được chia thành các ô vuông bằng nhau, không thừa đất. Cạnh ô vuông lớn nhất là bao nhiêu mét?
+Có ${{g*m}}$ quả cam và ${{g*n}}$ quả quýt chia đều vào các đĩa (đĩa nào cũng có số cam như nhau, số quýt như nhau). Chia được nhiều nhất bao nhiêu đĩa?
 \shortans{{{g}}}
-\saithuong{{{g*m*n}}}{Cạnh ô vuông phải là ước của chiều dài.}
-\saithuong{1}{Còn ô vuông nào lớn hơn không?}
-\loigiai{Cạnh ô vuông là ước chung của ${{g*m}}$ và ${{g*n}}$; lớn nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$ (m).}
+\saithuong{1}{Còn chia được nhiều đĩa hơn không?}
+\saithuong{{{g*m+g*n}}}{Không cộng số cam và số quýt. Số đĩa phải là ước của cả hai số.}
+\goiy{Số đĩa nhiều nhất là ƯCLN của số cam và số quýt.}
+\loigiai{Số đĩa là ước chung của ${{g*m}}$ và ${{g*n}}$; nhiều nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$.}
 \end{exfb}
 
 \begin{exfb}
 Tìm số tự nhiên $x$ biết $112\,\vdots\,x$, $140\,\vdots\,x$ và $10<x<20$.
 \shortans{14}
-\saithuong{28}{Xem lại điều kiện $10<x<20$.}
-\saithuong{7}{Xem lại điều kiện $10<x<20$.}
-\loigiai{$x\in\text{ƯC}(112,\,140)$. $\text{ƯCLN}(112,\,140)=28$ nên $\text{ƯC}=\{1;2;4;7;14;28\}$. Chỉ có $14$ nằm giữa $10$ và $20$.}
+\saithuong{28}{$28$ là ước chung, nhưng xem lại điều kiện $10<x<20$.}
+\saithuong{7}{$7$ là ước chung, nhưng xem lại điều kiện $10<x<20$.}
+\goiy{$x$ là ước chung của $112$ và $140$. Tìm ƯCLN trước, rồi lấy các ước của nó.}
+\loigiai{$112=2^4\cdot 7$, $140=2^2\cdot 5\cdot 7$, nên $\text{ƯCLN}(112,\,140)=2^2\cdot 7=28$. $\text{ƯC}(112,\,140)=\text{Ư}(28)=\{1;\,2;\,4;\,7;\,14;\,28\}$. Chỉ có $14$ nằm giữa $10$ và $20$.}
 \end{exfb}
 
 \begin{extf}
 %@ g = ngaunhien(3, 9)
 %@ m = ngaunhien(2, 7)
 %@ n = ngaunhien(2, 7)
-%@ dieukien: m != n && ucln(m, n) == 1
-Lớp có ${{g*m}}$ bạn nam và ${{g*n}}$ bạn nữ, chia đều vào các tổ. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Chia được nhiều nhất ${{g}}$ tổ}{\True Khi chia ${{g}}$ tổ, mỗi tổ có ${{m}}$ bạn nam}{Chia được ${{g*m}}$ tổ}{Khi chia ${{g}}$ tổ, mỗi tổ có ${{n}}$ bạn nam}
-\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Chia ${{g}}$ tổ thì mỗi tổ có ${{m}}$ nam, ${{n}}$ nữ. ${{g*n}}$ không chia hết cho ${{g*m}}$.}
+%@ dieukien: m != n && ucln(m, n) == 1 && n != g && m != g
+Có ${{g*m}}$ bánh quy và ${{g*n}}$ bánh dẻo chia đều vào các hộp (hộp nào cũng có số bánh quy như nhau, số bánh dẻo như nhau). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Chia được nhiều nhất ${{g}}$ hộp}{\True Khi chia ${{g}}$ hộp, mỗi hộp có ${{m}}$ bánh quy}{Chia được ${{g*m}}$ hộp}{Khi chia ${{g}}$ hộp, mỗi hộp có ${{g}}$ bánh dẻo}
+\goiy{Tìm $\text{ƯCLN}({{g*m}},\,{{g*n}})$, rồi chia từng loại bánh cho số hộp.}
+\loigiai{$\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Chia ${{g}}$ hộp thì mỗi hộp có ${{m}}$ bánh quy, ${{n}}$ bánh dẻo. ${{g*n}}$ không chia hết cho ${{g*m}}$ nên không chia được ${{g*m}}$ hộp.}
 \end{extf}
 
 \begin{ex}
-Bài toán nào sau đây cần tìm ƯCLN?
-\choice{\True Chia $24$ vở, $36$ bút đều vào nhiều phần quà nhất}{Hai xe cùng xuất bến, tìm lần sớm nhất lại cùng xuất bến \sai{"Lần sớm nhất lại cùng lúc" cần ước chung hay bội chung?}}{Xếp hàng $8$ hay hàng $10$ đều vừa đủ, tìm số học sinh \sai{Số học sinh chia hết cho $8$ và $10$, vậy là ước chung hay bội chung?}}{Tính tổng số vở và số bút \sai{Bài này chỉ cần phép cộng.}}
-\loigiai{Chia đều nhiều phần nhất: số phần là ước chung lớn nhất.}
+Chia đều $36$ bút và $48$ vở thành các phần quà như nhau. Số phần quà không thể là
+\choice{\True $8$}{$4$ \sai{$36:4=9$ và $48:4=12$, chia được.}}{$6$ \sai{$36:6=6$ và $48:6=8$, chia được.}}{$12$ \sai{$36:12=3$ và $48:12=4$, chia được.}}
+\goiy{Số phần quà là ước của $\text{ƯCLN}(36,\,48)$.}
+\loigiai{$\text{ƯCLN}(36,\,48)=12$, nên số phần quà là ước của $12$. $8$ không là ước của $12$ ($36:8$ còn dư).}
 \end{ex}
+
+\begin{ex}
+Có $28$ quả táo và $42$ quả lê chia đều vào các rổ. Minh nói $28\,\vdots\,7$, $42\,\vdots\,7$ nên chia được nhiều nhất $7$ rổ. Minh sai ở đâu?
+\choice{\True $7$ chỉ là một ước chung; nhiều nhất là $14$ rổ}{Phải chia $28+42=70$ rổ \sai{Mỗi rổ phải có ít nhất một quả táo; $28$ không chia đều cho $70$.}}{Nhiều nhất là $2$ rổ \sai{$2$ rổ được, nhưng $7$ rổ cũng được và nhiều hơn.}}{Minh làm đúng \sai{$28:14=2$ và $42:14=3$, nên chia được $14$ rổ, nhiều hơn $7$.}}
+\goiy{Số rổ nhiều nhất là $\text{ƯCLN}(28,\,42)$.}
+\loigiai{$28=2^2\cdot 7$, $42=2\cdot 3\cdot 7$, nên $\text{ƯCLN}(28,\,42)=2\cdot 7=14$. Chia được nhiều nhất $14$ rổ.}
+\end{ex}
+
+\begin{exfb}
+%@ g = ngaunhien(3, 9)
+%@ m = ngaunhien(2, 8)
+%@ n = ngaunhien(2, 8)
+%@ dieukien: m != n && ucln(m, n) == 1 && m + n != g
+Có ${{g*m}}$ viên kẹo và ${{g*n}}$ cái bánh, chia đều cho nhiều bạn nhất (bạn nào cũng có số kẹo như nhau, số bánh như nhau). Mỗi bạn được tất cả bao nhiêu cái, kể cả kẹo và bánh?
+\shortans{{{m+n}}}
+\saithuong{{{g}}}{Đó là số bạn. Đề hỏi mỗi bạn được bao nhiêu cái.}
+\saithuong{{{m}}}{Mới tính số kẹo, còn bánh nữa.}
+\saithuong{{{n}}}{Mới tính số bánh, còn kẹo nữa.}
+\goiy{Tìm số bạn nhiều nhất, rồi tính mỗi bạn được mấy kẹo, mấy bánh.}
+\loigiai{Số bạn nhiều nhất là $\text{ƯCLN}({{g*m}},\,{{g*n}})={{g}}$. Mỗi bạn được ${{m}}$ kẹo và ${{n}}$ bánh, tất cả ${{m+n}}$ cái.}
+\end{exfb}
 \end{tram}

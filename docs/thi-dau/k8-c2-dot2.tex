@@ -1,0 +1,217 @@
+%%% slug: lop8-c2-kho-thi-dau-chuong-2-hang-dang-thuc-dang-nho-va-ung-dung-dot-2
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c2
+%%% sort: 202
+\chude{Kho Thi đấu · Chương 2. Hằng đẳng thức đáng nhớ và ứng dụng · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+Đa thức $x^3+{{a^3}}$ có nhân tử nào sau đây?
+\choice{\True $x+{{a}}$}
+{$x-{{a}}$ \sai{$x^3+{{a^3}}$ là tổng hai lập phương, $(x+{{a}})(x^2-{{a}}x+{{a*a}})$. Nhân tử $x-{{a}}$ là của hiệu hai lập phương.}}
+{$x^2+{{a}}x+{{a*a}}$ \sai{Thừa số thứ hai là $x^2-{{a}}x+{{a*a}}$, hạng tử giữa mang dấu trừ.}}
+{$x+{{a^3}}$ \sai{${{a^3}}={{a}}^3$, nên $x^3+{{a^3}}$ là tổng lập phương của $x$ và ${{a}}$.}}
+\loigiai{$x^3+{{a^3}}=x^3+{{a}}^3=(x+{{a}})(x^2-{{a}}x+{{a*a}})$, có nhân tử $x+{{a}}$.}
+\end{ex}
+
+\begin{ex}
+Từ một tấm bìa hình vuông cạnh $x$, người ta cắt bỏ một hình vuông cạnh $y$ ở một góc (phần tô màu là phần còn lại). Biểu thức nào bằng diện tích phần còn lại?
+\begin{tikzpicture}
+\fill[gray!25] (0,0)--(5,0)--(5,3)--(3,3)--(3,5)--(0,5)--cycle;
+\draw[thick] (0,0)--(5,0)--(5,3)--(3,3)--(3,5)--(0,5)--cycle;
+\draw[dashed] (3,3) rectangle (5,5);
+\node[below] at (2.5,0) {$x$};
+\node[left] at (0,2.5) {$x$};
+\node[above] at (4,5) {$y$};
+\node[right] at (5,4) {$y$};
+\end{tikzpicture}
+\choice{\True $(x-y)(x+y)$}
+{$(x-y)^2$ \sai{$(x-y)^2$ là diện tích hình vuông cạnh $x-y$. Phần còn lại có diện tích $x^2-y^2$.}}
+{$x^2+y^2$ \sai{Phần hình vuông cạnh $y$ bị cắt bỏ nên phải trừ đi $y^2$.}}
+{$x(x-y)$ \sai{Đó mới là diện tích hình chữ nhật kích thước $x$ và $x-y$, còn thiếu phần $y(x-y)$.}}
+\loigiai{Diện tích phần còn lại là $x^2-y^2=(x-y)(x+y)$.}
+\end{ex}
+
+\begin{exfb}
+%@ s = ngaunhien(5, 20)
+%@ d = ngaunhien(2, 9)
+%@ dieukien: d < s
+Biết $x+y={{s}}$ và $x^2-y^2={{s*d}}$. Tính $x-y$.
+\shortans{{{d}}}
+\saithuong{{{s*s*d}}}{$x^2-y^2=(x-y)(x+y)$, nên $(x-y)\cdot{{s}}={{s*d}}$. Tìm thừa số chưa biết thì chia cho ${{s}}$, không nhân.}
+\loigiai{$x^2-y^2=(x-y)(x+y)$, nên $(x-y)\cdot{{s}}={{s*d}}$, suy ra $x-y={{d}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Nhân tử chung của hai đa thức $(x-{{a}})^2$ và $x^2-{{a*a}}$ là
+\choice{\True $x-{{a}}$}
+{$x+{{a}}$ \sai{$(x-{{a}})^2=(x-{{a}})(x-{{a}})$ không có nhân tử $x+{{a}}$.}}
+{$(x-{{a}})^2$ \sai{$x^2-{{a*a}}=(x-{{a}})(x+{{a}})$ chỉ chứa $x-{{a}}$ một lần.}}
+{$x^2$ \sai{$x^2-{{a*a}}$ không có nhân tử $x^2$. Hãy phân tích cả hai đa thức trước.}}
+\loigiai{$(x-{{a}})^2=(x-{{a}})(x-{{a}})$ và $x^2-{{a*a}}=(x-{{a}})(x+{{a}})$. Nhân tử chung là $x-{{a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ s = ngaunhien(2, 9)
+%@ q = ngaunhien(3, 20)
+%@ dieukien: 4*q >= s*s && q != s*s
+Biết $a+b={{s}}$ và $a^2-ab+b^2={{q}}$. Tính $a^3+b^3$.
+\shortans{{{s*q}}}
+\saithuong{{{s^3}}}{$a^3+b^3$ không bằng $(a+b)^3$. Dùng $a^3+b^3=(a+b)(a^2-ab+b^2)$.}
+\loigiai{$a^3+b^3=(a+b)(a^2-ab+b^2)={{s}}\cdot{{q}}={{s*q}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi đa thức sau có viết được dưới dạng bình phương của một tổng hoặc một hiệu không?
+\choiceTF{\True $4x^2-4xy+y^2$ \sai{$4x^2-4xy+y^2=(2x)^2-2\cdot 2x\cdot y+y^2=(2x-y)^2$.}}
+{\True $x^2y^2+2xy+1$ \sai{$x^2y^2=(xy)^2$, nên đa thức bằng $(xy+1)^2$.}}
+{$x^2+2xy-y^2$ \sai{Hạng tử $-y^2$ mang dấu trừ, trong khi bình phương của tổng hay hiệu đều có $+y^2$.}}
+{$9x^2+6x+4$ \sai{$(3x+2)^2=9x^2+12x+4$. Hạng tử giữa phải là $12x$.}}
+\loigiai{$4x^2-4xy+y^2=(2x-y)^2$; $x^2y^2+2xy+1=(xy+1)^2$. Đa thức $x^2+2xy-y^2$ có $-y^2$ nên không có dạng đó; $9x^2+6x+4$ có hạng tử giữa $6x\ne 2\cdot 3x\cdot 2$.}
+\end{extf}
+
+\man{2}{Thông hiểu}
+
+\begin{exmatch}
+Nối mỗi đa thức với dạng phân tích thành nhân tử của nó.
+\pair{$x^2-9$}{$(x-3)(x+3)$}
+\pair{$x^2-6x+9$}{$(x-3)^2$}
+\pair{$x^3-27$}{$(x-3)(x^2+3x+9)$}
+\pair{$x^3-9x$}{$x(x-3)(x+3)$}
+\loigiai{$x^2-9$ là hiệu hai bình phương; $x^2-6x+9$ là bình phương một hiệu; $x^3-27$ là hiệu hai lập phương; $x^3-9x=x(x^2-9)=x(x-3)(x+3)$.}
+\end{exmatch}
+
+\begin{extf}
+Với mọi $x$, $y$, mỗi đẳng thức sau đúng hay sai?
+\choiceTF{\True $x^3+y^3=(x+y)^3-3xy(x+y)$ \sai{$(x+y)^3=x^3+3x^2y+3xy^2+y^3=x^3+y^3+3xy(x+y)$.}}
+{$x^3+y^3=(x+y)^3$ \sai{$(x+y)^3$ còn hai hạng tử $3x^2y$ và $3xy^2$.}}
+{\True $x^3-y^3=(x-y)^3+3xy(x-y)$ \sai{$(x-y)^3=x^3-y^3-3x^2y+3xy^2=x^3-y^3-3xy(x-y)$.}}
+{$(x-y)^3=x^3-y^3$ \sai{$(x-y)^3=x^3-3x^2y+3xy^2-y^3$, còn hai hạng tử ở giữa.}}
+\loigiai{$(x+y)^3=x^3+y^3+3xy(x+y)$ và $(x-y)^3=x^3-y^3-3xy(x-y)$. Chuyển vế được hai đẳng thức đúng.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 5)
+Bạn Bình viết $x^3+{{a^3}}=(x+{{a}})(x^2+{{a}}x+{{a*a}})$. Nhận xét nào đúng?
+\choice{\True Bình sai dấu hạng tử giữa của ngoặc thứ hai, phải là $-{{a}}x$.}
+{Bình sai ngoặc thứ nhất, phải là $x-{{a}}$. \sai{Tổng hai lập phương có nhân tử $x+{{a}}$, ngoặc thứ nhất đúng.}}
+{Bình sai hạng tử giữa, phải là $-{{2*a}}x$. \sai{Hạng tử giữa là $-AB=-{{a}}x$, không có hệ số $2$.}}
+{Bình viết đúng. \sai{Khai triển thử, $(x+{{a}})(x^2+{{a}}x+{{a*a}})=x^3+{{2*a}}x^2+{{2*a*a}}x+{{a^3}}$.}}
+\loigiai{$A^3+B^3=(A+B)(A^2-AB+B^2)$, nên $x^3+{{a^3}}=(x+{{a}})(x^2-{{a}}x+{{a*a}})$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ s = ngaunhien(10, 20)
+Tìm số tự nhiên $x$, biết $x^2+{{2*a}}x+{{a*a}}={{s*s}}$.
+\shortans{{{s-a}}}
+\saithuong{{{s+a}}}{Vế trái bằng $(x+{{a}})^2$. Từ $x+{{a}}={{s}}$ suy ra $x={{s}}-{{a}}$.}
+\loigiai{$(x+{{a}})^2={{s}}^2$. Vì $x$ là số tự nhiên nên $x+{{a}}>0$, do đó $x+{{a}}={{s}}$, $x={{s-a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+Phân tích $(x-{{a}})^3+(x-{{a}})^2$ thành nhân tử, ta được
+\choice{\True $(x-{{a}})^2(x-{{a-1}})$}
+{$(x-{{a}})^5$ \sai{Cộng hai lũy thừa không được cộng số mũ. Hãy đặt nhân tử chung $(x-{{a}})^2$.}}
+{$(x-{{a}})^2(x-{{a}})$ \sai{Còn hạng tử $1$ vì $(x-{{a}})^2=(x-{{a}})^2\cdot 1$, nên ngoặc sau là $x-{{a}}+1$.}}
+{$(x-{{a}})(x-{{a-1}})$ \sai{Nhân tử chung lớn nhất là $(x-{{a}})^2$, không phải $x-{{a}}$.}}
+\loigiai{$(x-{{a}})^3+(x-{{a}})^2=(x-{{a}})^2\big[(x-{{a}})+1\big]=(x-{{a}})^2(x-{{a-1}})$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+Đa thức nào bằng $(x^2-{{a}})^2$ với mọi $x$?
+\choice{\True $x^4-{{2*a}}x^2+{{a*a}}$}
+{$x^4-{{a*a}}$ \sai{Bình phương một hiệu còn hạng tử $-2AB$ ở giữa.}}
+{$x^4-{{2*a}}x+{{a*a}}$ \sai{Ở đây $A=x^2$, nên $2AB=2\cdot x^2\cdot{{a}}={{2*a}}x^2$.}}
+{$x^2-{{2*a}}x+{{a*a}}$ \sai{$A=x^2$ nên $A^2=(x^2)^2=x^4$.}}
+\loigiai{Với $A=x^2$, $B={{a}}$, ta có $(x^2-{{a}})^2=x^4-2\cdot x^2\cdot{{a}}+{{a*a}}=x^4-{{2*a}}x^2+{{a*a}}$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+%@ a = ngaunhien(2, 9)
+Phân tích $x^3-{{a}}x^2+x-{{a}}$ thành nhân tử. Sắp xếp các bước thành lời giải đúng.
+\buoc{$x^3-{{a}}x^2+x-{{a}}=(x^3-{{a}}x^2)+(x-{{a}})$}
+\buoc{$=x^2(x-{{a}})+(x-{{a}})$}
+\buoc{$=(x-{{a}})(x^2+1)$}
+\nhieu{$=x^2(x-{{a}})-(x-{{a}})$}{Nhóm thứ hai là $+(x-{{a}})$, không đổi dấu.}
+\nhieu{$=(x-{{a}})\cdot x^2$}{Còn nhóm $(x-{{a}})=(x-{{a}})\cdot 1$, nên ngoặc sau là $x^2+1$.}
+\loigiai{Vậy $x^3-{{a}}x^2+x-{{a}}=(x-{{a}})(x^2+1)$.}
+\end{exsx}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 4)
+%@ dieukien: b < a
+Khai triển $({{a}}x-{{b}})^3$ thành đa thức. Tổng các hệ số của đa thức đó là bao nhiêu?
+\shortans{{{(a-b)^3}}}
+\saithuong{{{a^3-b^3}}}{$({{a}}x-{{b}})^3$ còn hai hạng tử ở giữa. Tổng các hệ số bằng giá trị của đa thức tại $x=1$.}
+\loigiai{$({{a}}x-{{b}})^3={{a^3}}x^3-{{3*a*a*b}}x^2+{{3*a*b*b}}x-{{b^3}}$. Tổng các hệ số là ${{a^3}}-{{3*a*a*b}}+{{3*a*b*b}}-{{b^3}}={{(a-b)^3}}$. Cách nhanh hơn là thay $x=1$ vào đa thức, vì khi đó mỗi hạng tử chỉ còn đúng hệ số của nó; nên tổng các hệ số bằng $({{a}}\cdot 1-{{b}})^3=({{a}}-{{b}})^3={{(a-b)^3}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 3)
+%@ c = ngaunhien(2, 9)
+Viết $x^3+{{3*a}}x^2+{{3*a*a}}x+{{a^3+c}}$ dưới dạng $(x+m)^3+n$ với $m$, $n$ là số, ta được
+\choice{\True $(x+{{a}})^3+{{c}}$}
+{$(x+{{a}})^3+{{a^3+c}}$ \sai{$(x+{{a}})^3$ đã chứa ${{a^3}}$, chỉ còn thừa ${{c}}$.}}
+{$(x+{{3*a}})^3+{{c}}$ \sai{Hạng tử thứ hai của $(x+m)^3$ là $3mx^2$, nên $3m={{3*a}}$, $m={{a}}$.}}
+{$(x+{{a}})^3-{{c}}$ \sai{${{a^3+c}}={{a^3}}+{{c}}$, phần thừa ra là $+{{c}}$.}}
+\loigiai{$(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a^3}}$, nên đa thức đã cho bằng $(x+{{a}})^3+{{c}}$.}
+\end{ex}
+
+\begin{extf}
+Cho đa thức $A=x^3-x$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $A=(x-1)x(x+1)$ \sai{$A=x(x^2-1)=x(x-1)(x+1)$.}}
+{\True Với mọi số nguyên $x$, $A$ chia hết cho $6$. \sai{$A=(x-1)x(x+1)$ là tích ba số nguyên liên tiếp, nên chia hết cho $2$ và cho $3$.}}
+{$A=x(x-1)^2$ \sai{$x^2-1=(x-1)(x+1)$, không phải $(x-1)^2$.}}
+{Với mọi $x\ge 0$ thì $A\ge 0$. \sai{Với $0<x<1$ thì $x-1<0$ nên $A<0$, ví dụ $x=\dfrac12$ thì $A=-\dfrac38$.}}
+\loigiai{$A=x(x^2-1)=(x-1)x(x+1)$. Với $x$ nguyên, đây là tích ba số nguyên liên tiếp nên có một thừa số chia hết cho $2$, một thừa số chia hết cho $3$, do đó $A$ chia hết cho $6$. Với $x=\dfrac12$ thì $A=\dfrac18-\dfrac12=-\dfrac38<0$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 5)
+%@ x0 = ngaunhien(3, 15)
+Một hình vuông có cạnh $x$ (cm). Nếu tăng cạnh thêm ${{a}}$ cm thì diện tích tăng thêm ${{2*a*x0+a*a}}$ $\text{cm}^2$. Tìm $x$.
+\shortans{{{x0}}}
+\saithuong{{{x0+a}}}{Đó là cạnh sau khi tăng. Đề hỏi cạnh ban đầu $x$.}
+\loigiai{Diện tích tăng thêm là $(x+{{a}})^2-x^2={{2*a}}x+{{a*a}}$. Từ ${{2*a}}x+{{a*a}}={{2*a*x0+a*a}}$ suy ra ${{2*a}}x={{2*a*x0}}$, $x={{x0}}$.}
+\end{exfb}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $x^2-y^2=15$?
+\goiy{$(x-y)(x+y)=15$ với $0<x-y<x+y$.}
+\choice{\True $2$}
+{$1$ \sai{Ngoài cặp ứng với $x-y=1$, $x+y=15$ còn cặp ứng với $x-y=3$, $x+y=5$.}}
+{$4$ \sai{Chỉ lấy cách viết $15$ thành tích hai số dương mà thừa số đầu nhỏ hơn, có hai cách $1\cdot 15$ và $3\cdot 5$.}}
+{$0$ \sai{Thử $x=4$, $y=1$ thì $16-1=15$.}}
+\loigiai{$(x-y)(x+y)=15$ và $0<x-y<x+y$. Có hai trường hợp, $x-y=1$, $x+y=15$ cho $(8;7)$; $x-y=3$, $x+y=5$ cho $(4;1)$. Vậy có $2$ cặp.}
+\end{ex}
+
+\begin{ex}
+Bạn Nam "chứng minh" $2=1$ như sau. Cho $a=b\ne 0$. Khi đó (1) $a^2-b^2=ab-b^2$; (2) $(a-b)(a+b)=b(a-b)$; (3) $a+b=b$; (4) $2b=b$, nên $2=1$. Nam sai ở bước nào?
+\goiy{Ở mỗi bước, Nam đã làm phép biến đổi gì với hai vế? Phép biến đổi đó có được phép khi $a=b$ không?}
+\choice{\True Bước (3)}
+{Bước (1) \sai{Từ $a=b$ có $a^2=ab$, trừ hai vế cho $b^2$ được bước (1), đúng.}}
+{Bước (2) \sai{Bước (2) chỉ phân tích hai vế thành nhân tử, đúng.}}
+{Bước (4) \sai{Thay $a=b$ vào $a+b=b$ được $2b=b$; nếu bước (3) đúng thì chia cho $b\ne 0$ là được phép.}}
+\loigiai{Ở bước (3), Nam chia hai vế cho $a-b$. Nhưng $a=b$ nên $a-b=0$, không được chia cho $0$.}
+\end{ex}
+
+\begin{exfb}
+%@ s = ngaunhien(2, 6)
+Biết $x+y={{s}}$. Tính giá trị của $A=x^3+y^3+{{3*s}}xy$.
+\goiy{Viết $x^3+y^3$ theo $x+y$ và $xy$.}
+\shortans{{{s^3}}}
+\saithuong{{{s*s}}}{Biểu thức có bậc $3$. Dùng $x^3+y^3=(x+y)^3-3xy(x+y)$.}
+\loigiai{$x^3+y^3=(x+y)^3-3xy(x+y)={{s^3}}-{{3*s}}xy$. Vậy $A={{s^3}}-{{3*s}}xy+{{3*s}}xy={{s^3}}$.}
+\end{exfb}

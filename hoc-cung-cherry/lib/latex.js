@@ -381,6 +381,7 @@ export function parseBank(raw) {
 //   \end{tram}
 const TRAM = /\\begin\{tram\}([\s\S]*?)\\end\{tram\}/g;
 const TRAM_QTYPES = new Set(['ex', 'exfb', 'extf']);
+export const CANNHO_MA = /^k\d+-b\d+:\d+$/;
 function parseTram(body, n, line, errors, warnings) {
   const err = msg => errors.push({ line, msg: `Trạm ${n}: ${msg}` });
   const g = group(body, 0);
@@ -390,6 +391,18 @@ function parseTram(body, n, line, errors, warnings) {
   [rest, goal] = takeCmd(rest, 'muctieu');
   [rest, yc] = takeCmd(rest, 'yccd');
   if (!goal) err('thiếu \\muctieu{em làm được gì sau trạm}');
+  // \cannho{k6-b6:3}{nhãn}: kĩ năng nền ở trạm cũ (thầy chốt 01/12/2026). Màn giới thiệu trạm hiện chip "Cần nhớ",
+  // chạm thì mở Ôn nhanh (thẻ + 1–2 câu thử của trạm cũ). Phương án sai trỏ tới được bằng \sai[k6-b6:3]{…}{…}.
+  const cannho = [];
+  rest = rest.replace(/\\cannho\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (_, ma, nhan) => {
+    ma = ma.trim(); nhan = nhan.trim();
+    if (!CANNHO_MA.test(ma)) err('\\cannho cần mã trạm dạng k6-b6:3 (bài:số trạm), đang là ' + ma);
+    else if (!nhan || [...nhan].length > 40) err('\\cannho{' + ma + '} cần nhãn ngắn (1–40 kí tự)');
+    else if (cannho.some(c => c.ma === ma)) err('\\cannho{' + ma + '} viết hai lần');
+    else cannho.push({ ma, nhan });
+    return '';
+  });
+  if (cannho.length > 3) err('tối đa 3 \\cannho mỗi trạm');
   const qbody = [];
   rest = rest.replace(ENV, m => { qbody.push(m); return ''; });
   const before = errors.length;
@@ -408,7 +421,10 @@ function parseTram(body, n, line, errors, warnings) {
   for (const e of chatErrors) errors.push({ line: e.line, msg: `Trạm ${n}: ${e.msg.replace(/^Bài chat: /, '')}` });
   // Trạm không có modau/ketbai riêng; lời nhắc về hai khối đó không áp dụng
   for (const w of chatWarnings) if (!/Thiếu khối|chưa dùng \\ten/.test(w.msg)) warnings.push({ line: w.line, msg: `Trạm ${n}: ${w.msg.replace(/^Bài chat: /, '')}` });
-  return { n, name, goal: goal || '', yc: yc || '', chat, qs };
+  for (const sc of screens) for (const o of sc.quiz?.opts || []) {
+    if (o.onlai && !cannho.some(c => c.ma === o.onlai)) err('\\sai[' + o.onlai + '] cần \\cannho{' + o.onlai + '}{…} trong cùng trạm');
+  }
+  return { n, name, goal: goal || '', yc: yc || '', chat, qs, ...(cannho.length ? { cannho } : {}) };
 }
 
 function readQuestions(body, where, errors) {
@@ -1186,8 +1202,10 @@ const laNguyenTo = n => n >= 2 && thuaSoNguyenTo(n).length === 1;
 //   chon= các số để chọn (2–6 số, phải có mọi thừa số nguyên tố); chia=tuy (mặc định: số nguyên tố nào chia hết cũng được) | nho (phải chia số nhỏ nhất)
 export const COTDOC_NHAC = ['khong-chia', 'hop-so', 'nho'];
 function cotDocFields(source, error) {
-  const f = hinhFieldList('cot-doc', source, error, ['so', 'chon', 'chia']);
-  const p = { so: Number(f.so), chia: f.chia || 'tuy' };
+  const f = hinhFieldList('cot-doc', source, error, ['so', 'chon', 'chia', 'viet']);
+  const p = { so: Number(f.so), chia: f.chia || 'tuy', viet: f.viet || 'tich' };
+  // viet=tich (mặc định): kết quả 60 = 2·2·3·5; viet=luythua: 60 = 2²·3·5 (chỉ dùng khi đã học viết gọn bằng lũy thừa)
+  if (!['tich', 'luythua'].includes(p.viet)) { error('Hình cot-doc: viet= chỉ nhận tich hoặc luythua'); p.viet = 'tich'; }
   if (!/^\d+$/.test(f.so || '') || p.so < 4 || p.so > 100000) { error('Hình cot-doc cần so= số tự nhiên từ 4 đến 100000'); p.so = 12; }
   if (!['tuy', 'nho'].includes(p.chia)) { error('Hình cot-doc: chia= chỉ nhận tuy hoặc nho (phải chia cho số nguyên tố nhỏ nhất trước)'); p.chia = 'tuy'; }
   p.thua = thuaSoNguyenTo(p.so);
@@ -1207,7 +1225,123 @@ function cotDocFields(source, error) {
   return p;
 }
 HINH_B.set('tap-nghiem', tapNghiemFields).set('cot-doc', cotDocFields);
+// Thẻ gộp (client/thegop.js, 02/12/2026): các thẻ đơn thức của một tổng, kéo chồng để gộp thẻ cùng phần biến.
+//   \hinhmau{the-gop}{the=3x^2y, 5x^2y, 2xy^2, -xy^2, 4xy^2}   — thẻ: hệ số nguyên (có thể âm, bỏ 1) + phần biến, hoặc một số
+//   \nhac{khac}{…}: lời nhắc khi em gộp hai thẻ khác phần biến.
+export function tgDonThuc(s) {
+  const t = String(s ?? '').replace(/\s+/g, '').replace(/−/g, '-');
+  const m = /^([+-]?)(\d*)((?:[a-z](?:\^\{?\d+\}?)?)*)$/.exec(t);
+  if (!t || !m || (!m[2] && !m[3])) return null;
+  const c = (m[1] === '-' ? -1 : 1) * (m[2] ? +m[2] : 1);
+  if (c === 0) return null;
+  const mu = {};
+  for (const [, x, e] of m[3].matchAll(/([a-z])(?:\^\{?(\d+)\}?)?/g)) mu[x] = (mu[x] || 0) + (e ? +e : 1);
+  const v = Object.keys(mu).sort().map(x => x + (mu[x] === 1 ? '' : '^' + mu[x])).join('');
+  return { c, v };
+}
+function theGopFields(source, error) {
+  const p = { the: [], c: [], v: [], k: [], loai: [], nhacKhoa: ['khac'] };
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*([\s\S]*)$/.exec(field) || [];
+    if (key !== 'the') { error('Hình the-gop chỉ có tham số the= (các thẻ đơn thức, ngăn bằng dấu phẩy)'); continue; }
+    p.the = tachDanhSach(value).map(c => c.replace(/^\$(.*)\$$/, '$1').trim()).filter(Boolean);
+  }
+  if (p.the.length < 2 || p.the.length > 8) error('Hình the-gop cần 2–8 thẻ');
+  for (const t of p.the) {
+    const d = tgDonThuc(t);
+    if (!d) { error('Hình the-gop: thẻ ' + t + ' không phải đơn thức thu gọn có hệ số nguyên khác 0 (vd 3x^2y, -xy^2, 7)'); p.c.push(1); p.v.push(''); p.k.push(0); continue; }
+    if (plDai(t) > 10) error('Hình the-gop: thẻ ' + t + ' dài quá (tối đa 10 kí tự)');
+    let k = p.loai.indexOf(d.v);
+    if (k < 0) { k = p.loai.length; p.loai.push(d.v); }
+    p.c.push(d.c); p.v.push(d.v); p.k.push(k);
+  }
+  if (p.loai.length > 6) error('Hình the-gop: tối đa 6 loại phần biến');
+  if (p.the.length && p.loai.length === p.the.length) error('Hình the-gop: cần ít nhất hai thẻ cùng phần biến để gộp');
+  return p;
+}
 HINH_B.set('phan-loai', phanLoaiFields).set('dien-tich', dienTichFields); // nhóm E: \lamhinh + chọn → Kiểm tra như nhóm B
+HINH_B.set('the-gop', theGopFields); // trò Thẻ gộp trong trạm (client/thegop.js)
+// Ba trò trong trạm (02/12/2026, k8-b1): lật thẻ tìm cặp, ai nói sai, két sắt tiếp sức.
+const troFields = (ten, keys, source, error) => {
+  const out = [];
+  for (const field of source.split(';').map(s => s.trim()).filter(Boolean)) {
+    const [, key, value] = /^([a-z-]+)\s*=\s*([\s\S]*)$/.exec(field) || [];
+    if (!keys.includes(key)) { error('Hình ' + ten + ' không có tham số ' + (key || field) + ' (dùng ' + keys.map(k => k + '=').join(', ') + ')'); continue; }
+    out.push([key, value.trim()]);
+  }
+  return out;
+};
+const boDo = s => String(s).replace(/^\$(.*)\$$/, '$1').trim();
+//   \hinhmau{lat-the}{cap=2x\cdot 3xy|6x^2y; cap=-2x\cdot 3xy|-6x^2y; cap=x\cdot 4x|4x^2}   2–4 cặp; \nhac{thẻ}{…} khi lật lệch
+function latTheFields(source, error) {
+  const caps = troFields('lat-the', ['cap'], source, error).map(([, v]) => v.split('|').map(boDo));
+  if (caps.length < 2 || caps.length > 4) error('Hình lat-the cần 2–4 cặp (mỗi cặp cap=thẻ|thẻ)');
+  caps.forEach(c => { if (c.length !== 2 || !c[0] || !c[1]) error('Hình lat-the: mỗi cặp viết cap=thẻ|thẻ'); });
+  const ok = caps.filter(c => c.length === 2), n = ok.length;
+  // xếp chỗ cố định, hai thẻ cùng cặp không đứng cạnh nhau: mặt trước theo thứ tự, mặt sau lệch đi hai (2 cặp thì xen kẽ)
+  const the = [], cap = [];
+  if (n === 2) for (const [i, k] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { the.push(ok[i][k]); cap.push(i); }
+  else for (let i = 0; i < n; i++) { the.push(ok[i][0]); cap.push(i); const j = (i + 2) % n; the.push(ok[j][1]); cap.push(j); }
+  for (const t of the) if (plDai(t) > 12) error('Hình lat-the: thẻ ' + t + ' dài quá (tối đa 12 kí tự)');
+  if (new Set(the).size < the.length) error('Hình lat-the: có hai thẻ giống nhau');
+  return { the, cap };
+}
+//   \hinhmau{noi-y}{cap=x\in\mathbb{N}, x<3|3; cap=…}   2–5 cặp, cột trái giữ thứ tự, cột phải xoay vòng một chỗ (không hàng nào thẳng cặp);
+//   \nhac{thẻ trái}{…} khi nối lệch (03/12/2026, thầy: dạng tính rồi ghép thì nối ý hay hơn lật thẻ)
+function noiYFields(source, error) {
+  const caps = troFields('noi-y', ['cap'], source, error).map(([, v]) => v.split('|').map(boDo));
+  if (caps.length < 2 || caps.length > 5) error('Hình noi-y cần 2–5 cặp (mỗi cặp cap=thẻ trái|thẻ phải)');
+  caps.forEach(c => { if (c.length !== 2 || !c[0] || !c[1]) error('Hình noi-y: mỗi cặp viết cap=thẻ trái|thẻ phải'); });
+  const ok = caps.filter(c => c.length === 2), n = ok.length;
+  const trai = ok.map(c => c[0]), phai = ok.map((_, j) => ok[(j + 1) % n][1]), dung = trai.map((_, i) => (i - 1 + n) % n);
+  for (const t of [...trai, ...phai]) if (plDai(t) > 14) error('Hình noi-y: thẻ ' + t + ' dài quá (tối đa 14 kí tự)');
+  if (new Set(trai).size < n || new Set(phai).size < n) error('Hình noi-y: có hai thẻ cùng cột giống nhau');
+  return { trai, phai, dung, the: trai };
+}
+//   \hinhmau{noi-sai}{de=2x\cdot x^2y; ban=An: Thu gọn được $2x^3y$; ban=!Chi: Bậc là $3$}   2–4 bạn, dấu ! = nói sai; \nhac{tên}{…}
+function noiSaiFields(source, error) {
+  const p = { de: '', ten: [], loi: [], sai: [] };
+  for (const [key, v] of troFields('noi-sai', ['de', 'ban'], source, error)) {
+    if (key === 'de') { p.de = boDo(v); continue; }
+    const cut = v.indexOf(':');
+    if (cut < 0) { error('Hình noi-sai: mỗi bạn viết ban=Tên: câu nói (thêm ! trước tên nếu bạn ấy nói sai)'); continue; }
+    let ten = v.slice(0, cut).trim();
+    const sai = ten.startsWith('!');
+    if (sai) ten = ten.slice(1).trim();
+    const loi = v.slice(cut + 1).trim();
+    if (!ten || !loi) { error('Hình noi-sai: bạn thiếu tên hoặc câu nói'); continue; }
+    if (plDai(loi) > 24) error('Hình noi-sai: câu của ' + ten + ' dài quá (tối đa 24 kí tự)');
+    if (/\$\s*[.:]/.test(loi)) error('Hình noi-sai: câu của ' + ten + ' có dấu chấm hoặc hai chấm ngay sau công thức (dễ nhầm dấu nhân, phép chia)');
+    p.ten.push(ten); p.loi.push(loi); p.sai.push(sai);
+  }
+  if (!p.de) error('Hình noi-sai cần de= (biểu thức các bạn cùng nói tới)');
+  if (p.ten.length < 2 || p.ten.length > 4) error('Hình noi-sai cần 2–4 bạn (ban=)');
+  if (!p.sai.some(Boolean)) error('Hình noi-sai: cần ít nhất một bạn nói sai (thêm ! trước tên)');
+  if (new Set(p.ten).size < p.ten.length) error('Hình noi-sai: hai bạn trùng tên');
+  p.the = p.ten.slice();
+  return p;
+}
+//   \hinhmau{ket-sat}{cau=Thu gọn $2x\cdot 3xy$ được $ax^2y$. $a$ = ?|6|5,8; …}   2–4 câu: câu|đáp số|các số nhiễu; \nhac{số câu}{…}
+function ketSatFields(source, error) {
+  const p = { cau: [], chon: [], dap: [] };
+  troFields('ket-sat', ['cau'], source, error).forEach(([, v], c) => {
+    const [cau, dap, nhieu] = v.split('|').map(x => (x ?? '').trim());
+    if (!cau || !dap || !nhieu) { error('Hình ket-sat: câu ' + (c + 1) + ' viết cau=câu hỏi|đáp số|số nhiễu, số nhiễu'); return; }
+    if (plDai(cau) > 34) error('Hình ket-sat: câu ' + (c + 1) + ' dài quá (tối đa 34 kí tự)');
+    if (/\$\s*[.:]/.test(cau)) error('Hình ket-sat: câu ' + (c + 1) + ' có dấu chấm hoặc hai chấm ngay sau công thức (dễ nhầm dấu nhân, phép chia); viết "…, tìm $a$"');
+    const ns = tachDanhSach(nhieu).map(boDo);
+    if (ns.length < 1 || ns.length > 3) error('Hình ket-sat: câu ' + (c + 1) + ' cần 1–3 số nhiễu');
+    if (ns.includes(boDo(dap))) error('Hình ket-sat: câu ' + (c + 1) + ' có số nhiễu trùng đáp số');
+    // xếp ô chọn: tăng dần nếu đều là số, để chỗ đáp số không cố định
+    const chon = [boDo(dap), ...ns], so = chon.every(x => /^[-−]?\d+([.,]\d+)?$/.test(x));
+    if (so) chon.sort((a, b) => parseFloat(a.replace('−', '-').replace(',', '.')) - parseFloat(b.replace('−', '-').replace(',', '.')));
+    p.cau.push(cau); p.dap.push(boDo(dap)); p.chon.push(chon);
+  });
+  if (p.cau.length < 2 || p.cau.length > 4) error('Hình ket-sat cần 2–4 câu (cau=)');
+  p.the = p.cau.map((_, c) => String(c + 1));
+  return p;
+}
+HINH_B.set('lat-the', latTheFields).set('noi-y', noiYFields).set('noi-sai', noiSaiFields).set('ket-sat', ketSatFields);
 HINH_B.set('luoi', luoiFields).set('doi-xung', doiXungFields).set('chon-chu', chonChuFields); // nhóm G: lưới ô vuông, đối xứng, chọn cụm chữ (lib/luoi.js)
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);
@@ -1236,7 +1370,7 @@ function lessonTokens(body, chat = false) {
       }
     }
     let label = '';
-    if (chat && name === 'thaotac') {
+    if (chat && (name === 'thaotac' || name === 'sai')) { // \sai[k6-b6:3]{…}{…}: phương án sai kèm nút Ôn lại kĩ năng nền
       const optional = lessonLabel(body.slice(end));
       label = optional.label;
       end += optional.end;
@@ -1301,7 +1435,12 @@ function chatOptions(token, error, warn, locate) {
     cursor = cmd.end;
     if (!['dung', 'sai'].includes(cmd.name) || !lessonArgs(cmd, error)) continue;
     const [text, why] = cmd.args;
-    opts.push({ text, ok: cmd.name === 'dung', why });
+    const opt = { text, ok: cmd.name === 'dung', why };
+    if (cmd.label) {
+      if (cmd.name !== 'sai' || !CANNHO_MA.test(cmd.label)) error('\\sai[…] cần mã trạm kĩ năng nền dạng k6-b6:3 (bài:số trạm), đang là ' + cmd.label);
+      else opt.onlai = cmd.label;
+    }
+    opts.push(opt);
     chatMath(why, warn);
   }
   locate(token.start);
@@ -1419,6 +1558,36 @@ function chatApplyState(figure, state, error) {
   return { ...figure, mau: { ...figure.mau, params } };
 }
 
+// Hình đồ vật xếp hàng (02/12/2026, client/hinhmau.js doVat): hang=Tên: 3 hop x, 2 but y (1–4 hàng, mỗi hàng 1–3 nhóm,
+// mỗi nhóm "số loại nhãn": số 1–8, loại hop | vo | but, nhãn là công thức ngắn như x, y, 2x).
+function doVatFields(source, error) {
+  const hang = [];
+  for (const field of source.split(';').map(t => t.trim()).filter(Boolean)) {
+    const m = /^hang\s*=\s*([^:]+):\s*(.+)$/.exec(field);
+    if (!m) { error('Hình do-vat chỉ có tham số hang=Tên: 3 hop x, 2 but y; đang là: ' + field); continue; }
+    const nhom = m[2].split(',').map(t => t.trim()).map(t => {
+      const g = /^([1-8])\s+(hop|vo|but)\s+(\S+)$/.exec(t);
+      if (!g) { error('Hình do-vat, nhóm "' + t + '": cần dạng "3 hop x" (số 1–8, loại hop, vo hoặc but, nhãn)'); return null; }
+      return { n: Number(g[1]), loai: g[2], nhan: g[3] };
+    });
+    if (nhom.every(Boolean) && nhom.length <= 3) hang.push({ ten: m[1].trim(), nhom });
+    else if (nhom.length > 3) error('Hình do-vat: mỗi hàng nhiều nhất 3 nhóm');
+  }
+  if (hang.length < 1 || hang.length > 4) error('Hình do-vat cần 1–4 hàng (hang=…)');
+  return { hang };
+}
+// Hình hộp chữ nhật (02/12/2026, client/hinhmau.js hopCn): dai=3x; rong=x; cao=y (đủ ba nhãn)
+function hopCnFields(source, error) {
+  const out = {};
+  for (const field of source.split(';').map(t => t.trim()).filter(Boolean)) {
+    const m = /^(dai|rong|cao)\s*=\s*(\S.*)$/.exec(field);
+    if (!m) { error('Hình hop-cn chỉ có tham số dai=, rong=, cao=; đang là: ' + field); continue; }
+    out[m[1]] = m[2].trim();
+  }
+  if (!out.dai || !out.rong || !out.cao) error('Hình hop-cn cần đủ dai=, rong=, cao=');
+  return out;
+}
+
 function lessonFigureToken(token, error, chat) {
   if (token.name === 'hinhmau' && lessonArgs(token, error)) {
     const [name, source] = token.args;
@@ -1429,6 +1598,8 @@ function lessonFigureToken(token, error, chat) {
       }
       return { kind: 'mau', src: token.raw, mau: { name, params } };
     }
+    if (chat && name === 'do-vat') return { kind: 'mau', src: token.raw, mau: { name, params: doVatFields(source, error) } };
+    if (chat && name === 'hop-cn') return { kind: 'mau', src: token.raw, mau: { name, params: hopCnFields(source, error) } };
     if (chat && name === 'tap-hop') return { kind: 'mau', src: token.raw, mau: { name, params: tapHopFields(source, error) } };
     if (chat && name === 'tia-so') return { kind: 'mau', src: token.raw, mau: { name, params: tiaSoFields(source, error) } };
     if (chat && name === 'tinh-buoc') return { kind: 'mau', src: token.raw, mau: { name, params: tinhBuocFields(source, error) } };

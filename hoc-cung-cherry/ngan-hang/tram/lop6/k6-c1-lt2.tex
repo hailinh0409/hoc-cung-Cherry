@@ -1,0 +1,417 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung (KNTT, sau Bài 7, chương I): ôn phối hợp Bài 6 Lũy thừa với số mũ tự nhiên,
+% Bài 7 Thứ tự thực hiện các phép tính, cùng cộng, trừ, nhân, chia (Bài 4, Bài 5), tìm x và bài toán thực tế.
+% Soạn mới 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm và mẫu Luyện tập k8-c1-lt2.
+% Bài Luyện tập KHÔNG có lý thuyết (thầy chốt 02/12/2026): không khối lythuyet, không thẻ \dinhnghia, \quytac, \luuy.
+% Ý chiến lược ("gộp lũy thừa cùng cơ số trước rồi mới tính", "tính lũy thừa trước rồi gỡ dần x", "lập biểu thức, có ngoặc
+% khi cần") nói qua lời \cherry và trong \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào).
+%   Trạm 1: tính giá trị biểu thức có lũy thừa: gộp nhân, chia lũy thừa cùng cơ số, rồi làm đúng thứ tự, có ngoặc.
+%           Mở bằng A = 5^10 : 5^8 + 2·3^2 (tính 5^10 thì mỏi tay, gộp trước được 5^2).
+%           Trò "Ai nói sai?" (noi-sai: 2^3 = 6, 3·4^2 = 12^2).
+%   Trạm 2: tìm x có lũy thừa: tính lũy thừa trước, rồi tìm số hạng, thừa số, số bị trừ, số bị chia; tìm số mũ (2^n = 16).
+%           Trò "Lật thẻ" (lat-the: x+3, x−3, 2·x, x:2 cùng bằng 2^3).
+%   Trạm 3: bài toán thực tế: bể cá hình lập phương (hop-cn) → thể tích 5^3 → múc ra 4 thùng 2^3 lít (tinh-buoc)
+%           → vidu lát gạch phòng vuông → rót hai bể vào can (biểu thức có ngoặc); trò "Két sắt" cuối bài (ket-sat).
+% Hình (app tự vẽ, không TikZ): noi-sai (trạm 1), lat-the (trạm 2), hop-cn, tinh-buoc, ket-sat (trạm 3).
+% Xen kẽ tương tác (không quá 2 câu chọn liền nhau): trạm 1 thu, thu, noi-sai, thu; trạm 2 thu, thu, lat-the, thu, thu;
+%   trạm 3 hop-cn, thu, thu, tinh-buoc, thu, ket-sat.
+% Mỗi trạm 8 câu lấy sao nhiều bước (2 \vuasuc), mọi câu có \goiy và tham số; mỗi trạm 4 câu điền số có tham số.
+% Chỉ số tự nhiên (chưa học số nguyên âm): mọi hiệu không âm, mọi phép chia là chia hết; kết quả dưới 1 000.
+% \cannho: trạm 1 k6-b6:3, k6-b6:4, k6-b7:1; trạm 2 k6-b4:3, k6-b5:3, k6-b6:2; trạm 3 k6-b6:2, k6-b7:2, k6-b7:4.
+% Mã bài: k6-c1-lt2 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính giá trị biểu thức có lũy thừa}
+\muctieu{Gộp lũy thừa cùng cơ số, tính lũy thừa, rồi làm đúng thứ tự.}
+\cannho{k6-b6:3}{Nhân hai lũy thừa cùng cơ số}
+\cannho{k6-b6:4}{Chia hai lũy thừa cùng cơ số}
+\cannho{k6-b7:1}{Tính biểu thức không có ngoặc}
+\yccd{Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên. Nhận biết được thứ tự thực hiện các phép tính. Vận dụng được các tính chất của phép tính (kể cả phép tính lũy thừa với số mũ tự nhiên) để tính nhẩm, tính nhanh một cách hợp lí.}
+\cherry{Chào \ten! Tính $A=5^{10}:5^8+2\cdot 3^2$ nhé. Tính $5^{10}$ thì mỏi tay lắm!}
+\begin{thu}{Gộp trước đã. $5^{10}:5^8$ bằng bao nhiêu?}
+\dung{$25$}{Giữ cơ số, trừ số mũ được $5^{10}:5^8=5^2=25$.}
+\sai[k6-b6:4]{$5^{18}$}{Chia hai lũy thừa cùng cơ số thì trừ số mũ, không cộng.}
+\sai{$10$}{$5^2=5\cdot 5$, không phải $5\cdot 2$.}
+\sai[k6-b6:4]{$1$}{Giữ nguyên cơ số $5$, chỉ trừ số mũ.}
+\end{thu}
+\cherry{Gộp xong mới tính, nhanh hẳn! Giờ tính nốt $A$ nhé.}
+\begin{thu}{Tính $A=5^{10}:5^8+2\cdot 3^2$.}
+\dung{$43$}{$A=25+2\cdot 9=25+18=43$.}
+\sai[k6-b7:1]{$61$}{Trong $2\cdot 3^2$, lũy thừa làm trước rồi mới nhân.}
+\sai[k6-b7:1]{$243$}{Nhân trước, cộng sau.}
+\sai{$37$}{$3^2=3\cdot 3$, không phải $3\cdot 2$.}
+\end{thu}
+\cherry{Có cả ngoặc thì sao? Xem tớ làm nhé!}
+\vidu{Tính $B=(3^4:3^2+1)\cdot 2^3-4^2$.}{Bước 1, trong ngoặc, chia hai lũy thừa cùng cơ số (Bài 6) \\ $3^4:3^2=3^2=9$ \\ Bước 2, xong ngoặc (Bài 7) \\ $9+1=10$ \\ Bước 3, tính lũy thừa (Bài 6) \\ $2^3=8$, $4^2=16$ \\ Bước 4, nhân rồi trừ (Bài 7) \\ $B=10\cdot 8-16=80-16=64$}
+\cherry{Bốn bạn cùng tính một bài. Soi từng bước nhé!}
+% Trò Ai nói sai? (thay một câu thử): bẫy 2^3 = 2·3, nhân trước lũy thừa (3·4^2 = 12^2).
+\hinhrieng{\hinhmau{noi-sai}{de=2^3\cdot 2^2+3\cdot 4^2; ban=!An: $2^3=6$; ban=Bình: $2^3\cdot 2^2=2^5$; ban=!Chi: $3\cdot 4^2=12^2$; ban=Dũng: Kết quả là $80$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $2^5+3\cdot 16=32+48=80$.}{Lũy thừa trước, rồi nhân, cuối cùng cộng.}
+\nhac{An}{$2^3=2\cdot 2\cdot 2$, không phải $2\cdot 3$!}
+\nhac{Bình}{Nhân hai lũy thừa cùng cơ số thì giữ cơ số, cộng số mũ.}
+\nhac{Chi}{Lũy thừa trước, nhân sau! Tính $4^2$ trước đã.}
+\nhac{Dũng}{Tính $2^5$ và $3\cdot 4^2$, rồi cộng lại.}
+\cherry{Giờ chia lũy thừa trong ngoặc nhé, \ten!}
+\begin{thu}{Tính $(2^7:2^4-3)\cdot 3^2$.}
+\dung{$45$}{$(2^3-3)\cdot 9=(8-3)\cdot 9=5\cdot 9=45$.}
+\sai{$27$}{$2^3=2\cdot 2\cdot 2$, không phải $2\cdot 3$.}
+\sai{$30$}{$3^2=3\cdot 3$, không phải $3\cdot 2$.}
+\sai[k6-b7:1]{$225$}{Ra $5\cdot 3^2$ thì lũy thừa trước rồi mới nhân.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ m = ngaunhien(5, 9)
+%@ b = ngaunhien(2, 9)
+Tính ${{a}}^{{{m}}}:{{a}}^{{{m-2}}}+{{b}}\cdot 2^3$.
+\shortans{{{a^2+8*b}}}
+\saithuong{{{(a^2+b)*8}}}{Nhân trước, cộng sau.}
+\saithuong{{{a^2+6*b}}}{$2^3=2\cdot 2\cdot 2$, không phải $2\cdot 3$.}
+\goiy{Gộp phép chia hai lũy thừa cùng cơ số trước, rồi tính lũy thừa, nhân, cuối cùng cộng.}
+\loigiai{${{a}}^{{{m}}}:{{a}}^{{{m-2}}}={{a}}^2={{a^2}}$; ${{b}}\cdot 2^3={{b}}\cdot 8={{8*b}}$. Kết quả là ${{a^2}}+{{8*b}}={{a^2+8*b}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(10, 30)
+%@ dieukien: c != b*b - b
+Giá trị của ${{c}}+{{b}}\cdot{{a}}^2$ là
+\choice{\True ${{c+b*a^2}}$}{${{(c+b)*a^2}}$ \sai{Nhân trước, cộng sau.}}{${{c+(b*a)^2}}$ \sai{Lũy thừa làm trước rồi mới nhân.}}{${{c+2*a*b}}$ \sai{${{a}}^2={{a}}\cdot{{a}}$, không phải ${{a}}\cdot 2$.}}
+\goiy{Lũy thừa trước, rồi nhân, cuối cùng cộng.}
+\loigiai{${{a}}^2={{a^2}}$; ${{b}}\cdot{{a^2}}={{b*a^2}}$; ${{c}}+{{b*a^2}}={{c+b*a^2}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(1, 9)
+%@ m = ngaunhien(4, 8)
+Tính $[{{a}}^2-(2^{{{m}}}:2^{{{m-2}}}+{{b}})]\cdot 3$.
+\shortans{{{(a^2-4-b)*3}}}
+\saithuong{{{a^2-4-b}}}{Còn nhân kết quả trong ngoặc vuông với $3$.}
+\saithuong{{{(a^2-1-b)*3}}}{Chia hai lũy thừa cùng cơ số thì giữ nguyên cơ số $2$.}
+\goiy{Làm trong ngoặc tròn trước, rồi ngoặc vuông, cuối cùng nhân với $3$.}
+\loigiai{$2^{{{m}}}:2^{{{m-2}}}=2^2=4$; trong ngoặc tròn là $4+{{b}}={{4+b}}$. Ngoặc vuông là ${{a^2}}-{{4+b}}={{a^2-4-b}}$. Kết quả là ${{a^2-4-b}}\cdot 3={{(a^2-4-b)*3}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ m = ngaunhien(3, 6)
+%@ n = ngaunhien(3, 6)
+%@ k = ngaunhien(3, 5)
+Giá trị của $2^{{{m}}}\cdot 2^{{{n}}}:2^{{{m+n-k}}}+3^2$ là
+\choice{\True ${{2^k+9}}$}{${{2*k+9}}$ \sai{$2^{{{k}}}$ là tích ${{k}}$ thừa số $2$, không phải $2\cdot{{k}}$.}}{${{2^k+6}}$ \sai{$3^2=3\cdot 3$, không phải $3\cdot 2$.}}{$10$ \sai{Chia hai lũy thừa cùng cơ số thì giữ nguyên cơ số $2$, chỉ trừ số mũ.}}
+\goiy{Gộp phép nhân, phép chia các lũy thừa cơ số $2$ thành một lũy thừa, rồi tính và cộng.}
+\loigiai{$2^{{{m}}}\cdot 2^{{{n}}}=2^{{{m+n}}}$; $2^{{{m+n}}}:2^{{{m+n-k}}}=2^{{{k}}}={{2^k}}$. Kết quả là ${{2^k}}+9={{2^k+9}}$.}
+\end{ex}
+
+\begin{extf}
+%@ m = ngaunhien(4, 9)
+%@ b = ngaunhien(2, 9)
+Cho $A=2^{{{m}}}:2^{{{m-3}}}+{{b}}\cdot 3^2$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $2^{{{m}}}:2^{{{m-3}}}=8$}{${{b}}\cdot 3^2={{3*b}}^2$}{\True $A={{8+9*b}}$}{$A={{(8+b)*9}}$}
+\goiy{Gộp phép chia lũy thừa trước. Trong ${{b}}\cdot 3^2$, lũy thừa làm trước rồi mới nhân.}
+\loigiai{$2^{{{m}}}:2^{{{m-3}}}=2^3=8$; ${{b}}\cdot 3^2={{b}}\cdot 9={{9*b}}$, khác ${{3*b}}^2$. $A=8+{{9*b}}={{8+9*b}}$, không phải $(8+{{b}})\cdot 9$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(4, 9)
+Minh tính $C={{a}}\cdot 2^3-3^{{{m}}}:3^{{{m-2}}}$. Bước 1 được ${{a}}\cdot 8-3^2$; bước 2 được ${{8*a}}-6$; bước 3 được ${{8*a-6}}$. Minh sai ở bước nào?
+\choice{\True Bước 2}{Bước 1 \sai{Bước 1 đúng, $2^3=8$ và chia hai lũy thừa cùng cơ số được $3^2$.}}{Bước 3 \sai{Bước 3 chỉ trừ hai số đã có, phép trừ ấy không sai.}}{Minh làm đúng \sai{Kiểm lại cách tính $3^2$.}}
+\goiy{Kiểm lại từng bước. Lũy thừa là tích các thừa số bằng nhau.}
+\loigiai{Bước 2 sai vì $3^2=3\cdot 3=9$, không phải $6$. Kết quả đúng là $C={{8*a}}-9={{8*a-9}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ t = chon(20, 30, 40, 50)
+%@ a = ngaunhien(3, t - 3)
+%@ b = t - a
+Tính hợp lí ${{a}}\cdot 2^3+{{b}}\cdot 2^3$.
+\shortans{{{t*8}}}
+\saithuong{{{8*a+b}}}{Còn nhân ${{b}}$ với $2^3$ nữa.}
+\saithuong{{{t*6}}}{$2^3=2\cdot 2\cdot 2$, không phải $2\cdot 3$.}
+\goiy{Hai tích có chung thừa số $2^3$. Đặt thừa số chung ra ngoài cho nhanh.}
+\loigiai{${{a}}\cdot 2^3+{{b}}\cdot 2^3=({{a}}+{{b}})\cdot 2^3={{t}}\cdot 8={{t*8}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 30)
+%@ b = ngaunhien(20, 40)
+%@ c = ngaunhien(1, 4)
+%@ k = chon(3, 4)
+Tính $2\cdot\{ {{a}}+[{{b}}-({{k+c}}-{{c}})^2]\}$.
+\shortans{{{2*(a+b-k*k)}}}
+\saithuong{{{2*a+b-k*k}}}{Nhân $2$ với cả kết quả trong ngoặc nhọn.}
+\saithuong{{{2*(a+b-2*k)}}}{Bình phương một số là nhân số đó với chính nó.}
+\goiy{Làm lần lượt $(\ )$, rồi lũy thừa, rồi $[\ ]$, rồi $\{\ \}$, cuối cùng nhân $2$.}
+\loigiai{$({{k+c}}-{{c}})^2={{k}}^2={{k*k}}$; $[{{b}}-{{k*k}}]={{b-k*k}}$; $\{ {{a}}+{{b-k*k}}\}={{a+b-k*k}}$. Kết quả là $2\cdot{{a+b-k*k}}={{2*(a+b-k*k)}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm x trong bài có lũy thừa}
+\muctieu{Tính lũy thừa trước, rồi tìm $x$ từng bước.}
+\cannho{k6-b4:3}{Tìm số chưa biết trong phép cộng, trừ}
+\cannho{k6-b5:3}{Tìm số chưa biết trong phép nhân, chia}
+\cannho{k6-b6:2}{Tính giá trị lũy thừa}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán. Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
+\cherry{Tớ nghĩ một số, nhân với $2$ rồi cộng $3$ thì được $5^2$. Số nào?}
+\begin{thu}{Số tớ nghĩ là $x$, ta có $2\cdot x+3=5^2$. Tìm $x$.}
+\dung{$11$}{$5^2=25$, nên $2\cdot x=25-3=22$ và $x=22:2=11$.}
+\sai[k6-b4:3]{$14$}{Tìm $2\cdot x$ thì lấy $25$ trừ đi $3$, không cộng.}
+\sai[k6-b5:3]{$44$}{Tìm thừa số $x$ thì lấy tích chia cho thừa số $2$.}
+\sai{$22$}{$2\cdot x=22$, còn chia cho $2$ nữa.}
+\end{thu}
+\cherry{Tính lũy thừa trước, rồi gỡ dần từ ngoài vào. Xem tớ làm nhé!}
+\vidu{Tìm $x$ biết $(x-5)\cdot 2^3=64$.}{Bước 1, tính lũy thừa (Bài 6) \\ $(x-5)\cdot 8=64$ \\ Bước 2, tìm thừa số chưa biết (Bài 5) \\ $x-5=64:8=8$ \\ Bước 3, tìm số bị trừ (Bài 4) \\ $x=8+5=13$}
+\cherry{Đến lượt cậu, \ten! Lần này có phép chia.}
+\begin{thu}{Tìm $x$ biết $(x+4):3=2^3$.}
+\dung{$20$}{$(x+4):3=8$, nên $x+4=8\cdot 3=24$ và $x=24-4=20$.}
+\sai[k6-b5:3]{$4$}{Số bị chia bằng thương nhân với số chia, nên $x+4=8\cdot 3$.}
+\sai[k6-b4:3]{$28$}{Tìm số hạng $x$ thì lấy tổng trừ số hạng kia.}
+\sai[k6-b6:2]{$14$}{$2^3=2\cdot 2\cdot 2$, không phải $2\cdot 3$.}
+\end{thu}
+\cherry{Nối từng cặp! Mỗi thẻ tìm $x$ ứng với số nào?}
+% Trò Nối ý (thay một câu thử): cùng vế phải 2^3, bốn phép tính khác nhau; bẫy 2^3 = 6 không có thẻ.
+\hinhrieng{\hinhmau{noi-y}{cap=x+3=2^3|5; cap=x-3=2^3|11; cap=2\cdot x=2^3|4; cap=x:2=2^3|16}}
+\lamhinh{Nối các thẻ khớp nhau!}{Chuẩn! Tính $2^3=8$ trước, rồi mới tìm $x$.}{Tính $2^3$ trước, rồi tìm $x$.}
+\nhac{x+3=2^3}{$x+3=8$, tìm số hạng $x$ thì lấy tổng trừ số hạng kia.}
+\nhac{x-3=2^3}{$x-3=8$, tìm số bị trừ thì lấy hiệu cộng số trừ.}
+\nhac{2\cdot x=2^3}{$2\cdot x=8$, lấy tích chia cho thừa số kia.}
+\cherry{Số chưa biết nằm ở số mũ thì sao? Đếm thừa số nhé!}
+\begin{thu}{Tìm $n$ biết $2^n=16$.}
+\dung{$4$}{$2\cdot 2\cdot 2\cdot 2=16$, có $4$ thừa số $2$, nên $2^4=16$.}
+\sai{$8$}{$2^n$ là tích $n$ thừa số $2$, không phải $2\cdot n$.}
+\sai[k6-b6:2]{$3$}{$2^3=2\cdot 2\cdot 2=8$, chưa bằng $16$.}
+\end{thu}
+\cherry{Thêm một phép cộng trước số mũ nhé!}
+\begin{thu}{Tìm $n$ biết $3^n+2=29$.}
+\dung{$3$}{$3^n=29-2=27=3\cdot 3\cdot 3$, nên $n=3$.}
+\sai{$9$}{$3^n=27$. Mà $3^n$ là tích $n$ thừa số $3$, không phải $3\cdot n$.}
+\sai{$27$}{$3^n=27$ rồi, còn đếm xem $27$ là tích mấy thừa số $3$.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ x0 = ngaunhien(2, 9)
+%@ a = chon(2, 3, 4, 5)
+%@ c = ngaunhien(5, 9)
+%@ b = c*c - a*x0
+%@ dieukien: b >= 1
+Tìm $x$ biết ${{a}}\cdot x+{{b}}={{c}}^2$.
+\shortans{{{x0}}}
+\saithuong{{{a*x0}}}{Còn chia cho ${{a}}$ nữa mới ra $x$.}
+\saithuong{{{a*a*x0}}}{Tìm thừa số $x$ thì lấy tích chia cho ${{a}}$, không nhân.}
+\goiy{Tính ${{c}}^2$ trước, rồi tìm ${{a}}\cdot x$, cuối cùng tìm $x$.}
+\loigiai{${{c}}^2={{c*c}}$. Ta có ${{a}}\cdot x={{c*c}}-{{b}}={{a*x0}}$, nên $x={{a*x0}}:{{a}}={{x0}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ m = ngaunhien(3, 5)
+Tìm $x$ biết $x:{{a}}=2^{{{m}}}$.
+\choice{\True ${{a*2^m}}$}{${{2*a*m}}$ \sai{$2^{{{m}}}$ là tích ${{m}}$ thừa số $2$, không phải $2\cdot{{m}}$.}}{${{2^m+a}}$ \sai{Số bị chia bằng thương nhân với số chia, không cộng.}}{${{2^m}}$ \sai{Còn nhân với ${{a}}$, vì số bị chia bằng thương nhân số chia.}}
+\goiy{Tính $2^{{{m}}}$ trước. Số bị chia bằng thương nhân với số chia.}
+\loigiai{$2^{{{m}}}={{2^m}}$. Ta có $x:{{a}}={{2^m}}$, nên $x={{2^m}}\cdot{{a}}={{a*2^m}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ b = chon(2, 3)
+%@ k = ngaunhien(2, 9)
+Tìm $x$ biết $(x-{{a}})\cdot{{b}}^2={{k*b*b}}$.
+\shortans{{{k+a}}}
+\saithuong{{{k}}}{Đó là $x-{{a}}$. Tìm số bị trừ thì lấy hiệu cộng số trừ.}
+\saithuong{{{k*b+a}}}{Chia cho ${{b}}^2$, không phải chia cho ${{b}}$.}
+\goiy{Tính ${{b}}^2$ trước, tìm $x-{{a}}$, rồi tìm $x$.}
+\loigiai{${{b}}^2={{b*b}}$. Ta có $x-{{a}}={{k*b*b}}:{{b*b}}={{k}}$, nên $x={{k}}+{{a}}={{k+a}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = chon(2, 3, 5)
+%@ m = ngaunhien(3, 4)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a^(m-1) != m + 1 && a^(m-1) != m
+Tìm $n$ biết ${{a}}^n+{{b}}={{a^m+b}}$.
+\choice{\True ${{m}}$}{${{a^m}}$ \sai{Đó là giá trị của lũy thừa. Còn tìm số mũ $n$.}}{${{a^(m-1)}}$ \sai{Lũy thừa là tích các thừa số bằng nhau, không phải cơ số nhân với số mũ.}}{${{m+1}}$ \sai{Đếm lại số thừa số bằng nhau.}}
+\goiy{Tìm ${{a}}^n$ trước, rồi viết số ấy thành tích các thừa số ${{a}}$.}
+\loigiai{${{a}}^n={{a^m+b}}-{{b}}={{a^m}}={{a}}^{{{m}}}$, nên $n={{m}}$.}
+\end{ex}
+
+\begin{extf}
+%@ m = chon(2, 3)
+%@ b = chon(1, 3, 5, 7)
+Tìm $x$ biết $2\cdot x-{{b}}=3^{{{m}}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $3^{{{m}}}={{3^m}}$}{$2\cdot x={{3^m-b}}$}{\True $x={{(3^m+b)/2}}$}{$x={{(3^m-b)/2}}$}
+\goiy{Tính $3^{{{m}}}$ trước. Tìm số bị trừ $2\cdot x$ thì lấy hiệu cộng số trừ.}
+\loigiai{$3^{{{m}}}={{3^m}}$. Ta có $2\cdot x={{3^m}}+{{b}}={{3^m+b}}$, nên $x={{3^m+b}}:2={{(3^m+b)/2}}$.}
+\end{extf}
+
+\begin{exfb}
+%@ q = chon(2, 3, 4, 5)
+%@ x0 = ngaunhien(2, 9)
+%@ m = ngaunhien(2, 5)
+%@ p = q*x0 + 2^m
+Tìm $x$ biết ${{p}}-{{q}}\cdot x=2^{{{m}}}$.
+\shortans{{{x0}}}
+\saithuong{{{q*x0}}}{Còn chia cho ${{q}}$ nữa mới ra $x$.}
+\goiy{Tính $2^{{{m}}}$ trước. ${{q}}\cdot x$ là số trừ: lấy số bị trừ trừ đi hiệu.}
+\loigiai{$2^{{{m}}}={{2^m}}$. Ta có ${{q}}\cdot x={{p}}-{{2^m}}={{q*x0}}$, nên $x={{q*x0}}:{{q}}={{x0}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 5)
+Minh tìm $x$ biết $(x+{{a}}):{{b}}=3^2$. Bước 1 được $(x+{{a}}):{{b}}=9$; bước 2 được $x+{{a}}={{9*b}}$; bước 3 được $x={{9*b+a}}$. Minh sai ở bước nào?
+\choice{\True Bước 3}{Bước 1 \sai{Bước 1 đúng, $3^2=3\cdot 3=9$.}}{Bước 2 \sai{Bước 2 đúng, số bị chia bằng thương nhân với số chia.}}{Minh làm đúng \sai{Tìm số hạng $x$ thì lấy tổng trừ số hạng kia, không cộng.}}
+\goiy{Kiểm lại từng bước. Tìm số hạng chưa biết thì làm phép tính gì?}
+\loigiai{Bước 3 sai. Từ $x+{{a}}={{9*b}}$ ta có $x={{9*b}}-{{a}}={{9*b-a}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = chon(2, 3, 5)
+%@ a = ngaunhien(2, 9)
+Tìm số tự nhiên $x$ biết ${{k}}\cdot x^2={{k*a*a}}$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Đó là $x^2$. Còn tìm số $x$ mà $x\cdot x$ bằng số ấy.}
+\goiy{Tìm $x^2$ trước (tìm thừa số chưa biết), rồi tìm số $x$ nhân với chính nó.}
+\loigiai{$x^2={{k*a*a}}:{{k}}={{a*a}}={{a}}\cdot{{a}}$, nên $x={{a}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán thực tế có lũy thừa}
+\muctieu{Lập biểu thức cho tình huống, rồi tính đúng thứ tự.}
+\cannho{k6-b7:4}{Lập biểu thức từ bài toán}
+\cannho{k6-b6:2}{Tính giá trị lũy thừa}
+\cannho{k6-b7:2}{Tính biểu thức có ngoặc}
+\yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính (ví dụ: tính tiền mua sắm, tính lượng hàng mua được từ số tiền đã có,...). Thực hiện được phép tính lũy thừa với số mũ tự nhiên; thực hiện được các phép nhân và phép chia hai lũy thừa cùng cơ số với số mũ tự nhiên.}
+\cherry{Bể cá nhà tớ hình lập phương cạnh $5$ dm, đầy nước.}
+\hinhrieng{\hinhmau{hop-cn}{dai=5; rong=5; cao=5}}
+\begin{thu}{Thể tích bể là bao nhiêu $\text{dm}^3$ (tức là bao nhiêu lít)?}
+\dung{$125$}{Thể tích hình lập phương là $5\cdot 5\cdot 5=5^3=125\ \text{dm}^3$.}
+\sai[k6-b6:2]{$15$}{$5^3$ là tích ba thừa số $5$, không phải $5\cdot 3$.}
+\sai{$25$}{$5\cdot 5$ mới là diện tích một mặt. Nhân thêm cạnh nữa.}
+\sai{$20$}{Thể tích hình lập phương là cạnh nhân cạnh nhân cạnh.}
+\end{thu}
+\cherry{Tớ múc ra $4$ thùng nhỏ, mỗi thùng $2^3$ lít.}
+\begin{thu}{Biểu thức nào tính số lít nước còn lại trong bể?}
+\dung{$5^3-4\cdot 2^3$}{Múc ra $4\cdot 2^3$ lít, nên còn $5^3-4\cdot 2^3$ lít.}
+\sai[k6-b7:4]{$(5^3-4)\cdot 2^3$}{Lấy $5^3$ trừ đi cả lượng nước của $4$ thùng.}
+\sai{$5^3+4\cdot 2^3$}{Múc ra thì nước trong bể ít đi.}
+\sai{$4\cdot 2^3-5^3$}{Nước trong bể nhiều hơn, đứng trước dấu trừ.}
+\end{thu}
+\cherry{Tính xem bể còn bao nhiêu lít nhé!}
+\hinhrieng{\hinhmau{tinh-buoc}{bt=5^3-4*2^3}}
+\lamhinh{Chạm phép làm trước!}{Chuẩn! Bể còn $93$ lít.}{Lũy thừa trước, rồi nhân, cuối cùng trừ.}
+\nhac{mu}{Lũy thừa trước nhé!}
+\nhac{nhan}{Nhân trước, trừ sau!}
+\cherry{Bài nhiều bước hơn thì sao? Xem tớ làm nhé!}
+\vidu{Phòng hình vuông cạnh $6$ m. Lát gạch giá $100$ nghìn đồng mỗi $\text{m}^2$, tiền công $500$ nghìn đồng. Tính tổng tiền.}{Bước 1, lập biểu thức (Bài 7) \\ $6^2\cdot 100+500$ \\ Bước 2, tính lũy thừa (Bài 6) \\ $6^2=36$ \\ Bước 3, nhân rồi cộng (Bài 5, Bài 4) \\ $36\cdot 100+500=3\,600+500=4\,100$ (nghìn đồng)}
+\cherry{Bể nhỏ cạnh $4$ dm cũng đầy. Rót cả hai bể vào can $7$ lít.}
+\begin{thu}{Biểu thức nào tính số can đựng hết nước?}
+\dung{$(5^3+4^3):7$}{Cả hai bể có $5^3+4^3$ lít, chia cho $7$ lít mỗi can.}
+\sai[k6-b7:2]{$5^3+4^3:7$}{Chia cả tổng số lít, nên đặt tổng trong ngoặc.}
+\sai{$(5+4)^3:7$}{Mỗi bể tính thể tích riêng, là $5^3$ và $4^3$.}
+\sai{$(5^3+4^3)\cdot 7$}{Mỗi can $7$ lít, tìm số can thì chia.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (cuối bài): nhân hai lũy thừa cùng cơ số → tìm x → tính biểu thức có lũy thừa.
+\hinhrieng{\hinhmau{ket-sat}{cau=$2^3\cdot 2^2=2^a$, tìm $a$|5|6, 4; cau=$(x-a)\cdot 2=2^3$, tìm $x$|9|4, 21; cau=Tính $x^2-x$|72|9, 81}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã luyện xong chương.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Nhân hai lũy thừa cùng cơ số thì cộng số mũ.}
+\nhac{2}{Tính $2^3$ trước, rồi tìm $x-5$, rồi tìm $x$.}
+\nhac{3}{Thay $x=9$. Lũy thừa trước, trừ sau.}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(5, 9)
+%@ n = ngaunhien(2, 5)
+%@ v = ngaunhien(2, 5)
+%@ dieukien: a*a > n*v
+Thùng hình lập phương cạnh ${{a}}$ dm đựng đầy nước. Múc ra ${{n}}$ xô, mỗi xô ${{v}}$ lít. Thùng còn bao nhiêu lít nước?
+\shortans{{{a^3-n*v}}}
+\saithuong{{{a^3+n*v}}}{Múc ra thì nước trong thùng ít đi.}
+\saithuong{{{a*a-n*v}}}{Thể tích hình lập phương là cạnh nhân cạnh nhân cạnh.}
+\goiy{Thể tích thùng là ${{a}}^3$ lít. Trừ đi lượng nước đã múc.}
+\loigiai{Thùng có ${{a}}^3={{a^3}}$ lít. Múc ra ${{n}}\cdot{{v}}={{n*v}}$ lít. Còn ${{a^3}}-{{n*v}}={{a^3-n*v}}$ (lít).}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(8, 15)
+%@ b = ngaunhien(10, 40)
+%@ dieukien: a != b
+Mảnh vườn hình vuông cạnh ${{a}}$ m. Bác Hùng trồng rau trên ${{b}}$ $\text{m}^2$, phần còn lại trồng hoa. Biểu thức tính diện tích trồng hoa ($\text{m}^2$) là
+\choice{\True ${{a}}^2-{{b}}$}{${{a}}\cdot 4-{{b}}$ \sai{Đó là chu vi. Diện tích hình vuông là cạnh nhân cạnh.}}{$({{a}}-{{b}})^2$ \sai{Lấy cả diện tích vườn trừ đi diện tích trồng rau.}}{${{a}}^2+{{b}}$ \sai{Phần trồng hoa là phần còn lại, phải trừ.}}
+\goiy{Diện tích vườn là cạnh nhân cạnh. Trừ đi phần trồng rau.}
+\loigiai{Diện tích vườn là ${{a}}\cdot{{a}}={{a}}^2$. Diện tích trồng hoa là ${{a}}^2-{{b}}={{a*a-b}}$ ($\text{m}^2$).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(5, 15)
+Cửa hàng có ${{a}}$ thùng bánh, mỗi thùng ${{a}}$ hộp, mỗi hộp ${{a}}$ cái. Cửa hàng bán đi ${{b}}$ cái. Còn lại bao nhiêu cái bánh?
+\shortans{{{a^3-b}}}
+\saithuong{{{a*a-b}}}{${{a}}$ thùng, mỗi thùng ${{a}}$ hộp, mỗi hộp ${{a}}$ cái, có ba thừa số ${{a}}$.}
+\saithuong{{{a^3+b}}}{Bán đi thì số bánh ít đi.}
+\goiy{Viết số bánh lúc đầu thành một lũy thừa, tính ra rồi trừ số bánh đã bán.}
+\loigiai{Lúc đầu có ${{a}}\cdot{{a}}\cdot{{a}}={{a}}^3={{a^3}}$ cái. Còn lại ${{a^3}}-{{b}}={{a^3-b}}$ (cái).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(2, 4)
+Hộp A hình lập phương cạnh ${{a}}$ cm, hộp B hình lập phương cạnh ${{2*a}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Thể tích hộp A là ${{a^3}}$ $\text{cm}^3$}{Thể tích hộp B gấp $2$ lần thể tích hộp A}{\True Thể tích hộp B là ${{8*a^3}}$ $\text{cm}^3$}{Thể tích hộp B là ${{6*a}}$ $\text{cm}^3$}
+\goiy{Tính thể tích từng hộp bằng lũy thừa bậc ba của cạnh, rồi so sánh.}
+\loigiai{Hộp A có thể tích ${{a}}^3={{a^3}}$ $\text{cm}^3$. Hộp B có thể tích ${{2*a}}^3={{8*a^3}}$ $\text{cm}^3$, gấp ${{8*a^3}}:{{a^3}}=8$ lần hộp A.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 20)
+%@ b = ngaunhien(1, 3)
+Tấm bìa hình vuông cạnh ${{a}}$ cm. Cắt bỏ ở mỗi góc một hình vuông nhỏ cạnh ${{b}}$ cm. Phần bìa còn lại có diện tích bao nhiêu $\text{cm}^2$?
+\shortans{{{a*a-4*b*b}}}
+\saithuong{{{a*a-b*b}}}{Có $4$ góc, cắt bỏ $4$ hình vuông nhỏ.}
+\saithuong{{{a*a-16*b*b}}}{Trong $4\cdot{{b}}^2$, tính lũy thừa trước rồi mới nhân.}
+\goiy{Lấy diện tích tấm bìa trừ diện tích $4$ hình vuông nhỏ. Lập biểu thức rồi tính đúng thứ tự.}
+\loigiai{Phần còn lại là ${{a}}^2-4\cdot{{b}}^2={{a*a}}-4\cdot{{b*b}}={{a*a}}-{{4*b*b}}={{a*a-4*b*b}}$ ($\text{cm}^2$).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(8, 12)
+%@ b = ngaunhien(2, 4)
+%@ c = chon(50, 60, 80)
+Sân hình vuông cạnh ${{a}}$ m, giữa sân có bồn hoa hình vuông cạnh ${{b}}$ m. Lát gạch phần còn lại, mỗi $\text{m}^2$ hết ${{c}}$ nghìn đồng. Biểu thức tính tiền gạch (nghìn đồng) là
+\choice{\True $({{a}}^2-{{b}}^2)\cdot{{c}}$}{${{a}}^2-{{b}}^2\cdot{{c}}$ \sai{Phải tính diện tích lát gạch trước, nên đặt hiệu trong ngoặc.}}{$({{a}}-{{b}})^2\cdot{{c}}$ \sai{Phần lát gạch là diện tích sân trừ diện tích bồn hoa.}}{$({{a}}^2+{{b}}^2)\cdot{{c}}$ \sai{Bồn hoa không lát gạch, phải trừ đi.}}
+\goiy{Tìm diện tích phần lát gạch trước, rồi nhân với giá mỗi $\text{m}^2$.}
+\loigiai{Phần lát gạch có diện tích ${{a}}^2-{{b}}^2$ ($\text{m}^2$). Tiền gạch là $({{a}}^2-{{b}}^2)\cdot{{c}}$ (nghìn đồng).}
+\end{ex}
+
+\begin{exfb}
+%@ a = chon(4, 6, 8)
+%@ v = chon(2, 4, 8)
+Bể hình lập phương cạnh ${{a}}$ dm đang cạn. Vòi nước chảy mỗi phút ${{v}}$ lít. Sau bao nhiêu phút thì bể đầy?
+\shortans{{{a^3/v}}}
+\saithuong{{{a^3*v}}}{Mỗi phút chảy ${{v}}$ lít, tìm số phút thì chia, không nhân.}
+\saithuong{{{a^3-v}}}{Mỗi phút chảy ${{v}}$ lít, tìm số phút thì chia, không trừ.}
+\goiy{Tính thể tích bể (số lít), rồi chia cho số lít chảy mỗi phút.}
+\loigiai{Bể chứa ${{a}}^3={{a^3}}$ lít. Số phút là ${{a^3}}:{{v}}={{a^3/v}}$ (phút).}
+\end{exfb}
+
+\begin{ex}
+%@ m = chon(150, 200)
+%@ n = ngaunhien(2, 4)
+%@ p = ngaunhien(5, 12)
+%@ q = ngaunhien(8, 20)
+Mai có ${{m}}$ nghìn đồng. Mai mua ${{n}}$ quyển vở, mỗi quyển ${{p}}$ nghìn đồng, và $1$ hộp bút giá ${{q}}$ nghìn đồng. Mai còn bao nhiêu nghìn đồng?
+\choice{\True ${{m-n*p-q}}$}{${{m-n*p+q}}$ \sai{Tiền hộp bút cũng phải trừ đi, không cộng.}}{${{m-n*(p+q)}}$ \sai{Chỉ có $1$ hộp bút, không nhân giá hộp bút với số quyển vở.}}{${{m-n*p}}$ \sai{Còn trừ tiền hộp bút nữa.}}
+\goiy{Lập biểu thức ${{m}}-(\text{tiền vở}+\text{tiền bút})$, rồi tính.}
+\loigiai{Tiền vở là ${{n}}\cdot{{p}}={{n*p}}$. Mai còn ${{m}}-({{n*p}}+{{q}})={{m}}-{{n*p+q}}={{m-n*p-q}}$ (nghìn đồng).}
+\end{ex}
+\end{tram}

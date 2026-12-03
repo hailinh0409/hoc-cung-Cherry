@@ -1,0 +1,75 @@
+// Nạp các bài trạm đã soạn (ngan-hang/tram/lopN/*.tex) và hình TikZ của chúng lên D1 (03/12/2026, dùng ngày mở lại app).
+//   node --env-file=.env.local scripts/nap-tram.mjs [thư mục hoặc file .tex...] [--thu] [--may] [--xuat-ban]
+//   --thu: chỉ in ra sẽ làm gì, không ghi.  --may: ghi D1 trên máy (wrangler dev) thay vì Cloudflare.
+//   --xuat-ban: bài trạm MỚI (chưa có chủ đề nào cùng mã) cho học sinh thấy ngay; không có thì để nháp.
+// Bài đã có chủ đề cùng mã (cột chuong, hoặc slug cũ trong ALIAS của client/app.js): sửa tại chỗ (giữ id, bài giao,
+// trạng thái), bản cũ lưu ở ban_truoc. Không xoá chủ đề nào.
+// Hình: lấy SVG đã dịch sẵn trong ngan-hang/hinh (scripts/dich-tikz.mjs); hình chưa dịch thì báo, không dịch ở đây.
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, basename, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { figBlocks } from '../lib/figcode.js';
+import { sha1, svgzMay } from './dich-tikz.mjs';
+import { scriptDb } from '../lib/db/script.mjs';
+
+const repo = fileURLToPath(new URL('..', import.meta.url));
+const args = process.argv.slice(2), co = n => args.includes('--' + n);
+const thu = co('thu'), xuatBan = co('xuat-ban');
+const goc = args.filter(a => !a.startsWith('--'));
+if (!goc.length) goc.push(join(repo, 'ngan-hang/tram'));
+const ALIAS = JSON.parse(readFileSync(join(repo, 'client/app.js'), 'utf8').match(/const ALIAS=(\{[^}]*\})/)[1].replace(/'/g, '"'));
+const MA = /(k(\d+)-(?:b(\d+)|c\d+-(?:lt\d+|cc)))/;
+
+const tex = [];
+const walk = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(f => walk(join(p, f))) : /\.tex$/.test(p) && tex.push(p);
+for (const g of goc) { const p = resolve(g); if (!existsSync(p)) { console.error('Không thấy ' + g); process.exit(1); } walk(p); }
+
+const db = await scriptDb();
+const { data: cu, error: e0 } = await db.from('ltt_topics').select('id,slug,chuong,status,source');
+if (e0) { console.error('Không đọc được ltt_topics: ' + e0.message); process.exit(1); }
+const now = new Date().toISOString(), dem = { sua: 0, moi: 0, giu: 0, bo: 0 }, hinh = new Map();
+
+for (const f of tex) {
+  const s = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  const ma = s.match(new RegExp('Mã bài:\\s*' + MA.source)) || basename(f).match(MA);
+  if (!ma || /Mã tự luận:/.test(s)) { console.warn('Bỏ qua (không có mã bài): ' + f); dem.bo++; continue; }
+  for (const b of figBlocks(s)) hinh.set(sha1(b), b);
+  const title = (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1];
+  const phan = (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so';
+  const sort = ma[3] ? +ma[3] * 10 : 5;
+  const t = cu.find(x => x.chuong === ma[1]) || cu.find(x => !x.chuong && ALIAS[x.slug] === ma[1]);
+  if (t) {
+    if (t.source === s) { dem.giu++; continue; }
+    console.log(`~ ${ma[1]}: sửa chủ đề ${t.slug} (${t.status})`);
+    dem.sua++;
+    if (!thu) {
+      const { error } = await db.from('ltt_topics').update({ source: s, title, phan, chuong: ma[1], sort, ban_truoc: t.source, updated_at: now }).eq('id', t.id);
+      if (error) throw new Error(ma[1] + ': ' + error.message);
+    }
+  } else {
+    console.log(`+ ${ma[1]}: chủ đề mới soan-${ma[1]} (${xuatBan ? 'xuất bản' : 'nháp'})`);
+    dem.moi++;
+    if (!thu) {
+      const { error } = await db.from('ltt_topics').insert({ id: randomUUID(), slug: 'soan-' + ma[1], title, grade: ma[2], status: xuatBan ? 'published' : 'draft', sort, nguon: 'Đang soạn', phan, chuong: ma[1], source: s, updated_at: now });
+      if (error) throw new Error(ma[1] + ': ' + error.message);
+    }
+  }
+}
+
+// Hình: chỉ đẩy hình D1 còn thiếu hoặc đang ghi lỗi
+const { data: daCo = [] } = await db.from('ltt_figures').select('hash,error').in('hash', [...hinh.keys()]);
+const ok = new Set(daCo.filter(r => !r.error).map(r => r.hash));
+const hd = { day: 0, co: 0, thieu: 0 };
+for (const [h, b] of hinh) {
+  if (ok.has(h)) { hd.co++; continue; }
+  const svgz = svgzMay(h);
+  if (!svgz) { hd.thieu++; continue; }
+  hd.day++;
+  if (!thu) {
+    const { error } = await db.from('ltt_figures').upsert({ hash: h, tikz: b, svgz, error: null, updated_at: now });
+    if (error) throw new Error('hình ' + h.slice(0, 8) + ': ' + error.message);
+  }
+}
+console.log(`${thu ? '[chạy thử] ' : ''}Bài trạm: sửa ${dem.sua}, mới ${dem.moi}, không đổi ${dem.giu}, bỏ qua ${dem.bo}.`);
+console.log(`Hình: đẩy ${hd.day}, D1 đã có ${hd.co}, chưa dịch trên máy ${hd.thieu}${hd.thieu ? ' (chạy scripts/d1-seed.mjs hoặc dich-tikz để dịch trước)' : ''}.`);

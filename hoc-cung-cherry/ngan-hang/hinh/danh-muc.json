@@ -1,0 +1,32 @@
+{
+ "39ac66f2a9debd0b3354105d6394692bcc413621": {
+  "bai": "k8-b1",
+  "ngay": "2026-12-01",
+  "tikz": "\\begin{tikzpicture}[line join=round,font=\\large]\n\\coordinate (A) at (0,0); \\coordinate (B) at (4.4,0); \\coordinate (C) at (4.4,1.8); \\coordinate (D) at (0,1.8);\n\\coordinate (A1) at (1.3,0.9); \\coordinate (B1) at (5.7,0.9); \\coordinate (C1) at (5.7,2.7); \\coordinate (D1) at (1.3,2.7);\n\\fill[orange!12] (A)--(B)--(C)--(D)--cycle;\n\\fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;\n\\fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;\n\\draw[dashed,gray] (A)--(A1) (A1)--(B1) (A1)--(D1);\n\\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);\n\\path (A)--(B) node[midway,below] {$3x$};\n\\path (B)--(B1) node[midway,below right] {$x$};\n\\path (A)--(D) node[midway,left] {$y$};\n\\end{tikzpicture}"
+ },
+ "402900cdbd89b5583751b6cdd33f36c1a8c8f282": {
+  "bai": "k8-b2",
+  "ngay": "2026-12-02",
+  "tikz": "\\begin{tikzpicture}[line join=round,font=\\Large]\n\\foreach \\y/\\v/\\b/\\ai in {0/3/2/Lan} {\n\\node[left] at (-0.2,\\y+0.37) {\\ai};\n\\foreach \\k in {1,...,\\v} {\n\\pgfmathsetmacro\\x{(\\k-1)*1.08}\n\\fill[blue!12] (\\x,\\y) rectangle ++(0.85,0.75);\n\\draw[thick] (\\x,\\y) rectangle ++(0.85,0.75);\n\\draw[thick] (\\x+0.16,\\y)--++(0,0.75);\n\\node at (\\x+0.5,\\y+0.37) {$x$};}\n\\foreach \\k in {1,...,\\b} {\n\\pgfmathsetmacro\\x{\\v*1.08+0.2+(\\k-1)*0.98}\n\\fill[orange!30] (\\x,\\y+0.2) rectangle ++(0.3,0.55);\n\\draw[thick] (\\x,\\y+0.2) rectangle ++(0.3,0.55);\n\\draw[thick,fill=gray!30] (\\x,\\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);\n\\node[right] at (\\x+0.26,\\y+0.47) {$y$};}}\n\\end{tikzpicture}"
+ },
+ "807c3b2db2b814098e6ba9047082d5c2fd85ed0d": {
+  "bai": "k8-b1",
+  "ngay": "2026-12-01",
+  "tikz": "\\begin{tikzpicture}[line join=round,font=\\Large]\n\\foreach \\y/\\n/\\ai in {2/3/An, 0/5/Bình} {\n\\begin{scope}[yshift=\\y cm]\n\\pgfmathsetmacro\\d{1.1*\\n}\n\\coordinate (A) at (0,0); \\coordinate (B) at (\\d,0); \\coordinate (C) at (\\d,1.1); \\coordinate (D) at (0,1.1);\n\\coordinate (C1) at (\\d+0.5,1.5); \\coordinate (D1) at (0.5,1.5); \\coordinate (B1) at (\\d+0.5,0.4);\n\\fill[orange!12] (A)--(B)--(C)--(D)--cycle;\n\\fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;\n\\fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;\n\\foreach \\k in {1,...,\\n} {\\node at ({1.1*\\k-0.55},0.55) {$x$};}\n\\foreach \\k in {1,...,\\numexpr\\n-1\\relax} {\\draw ({1.1*\\k},0)--({1.1*\\k},1.1)--({1.1*\\k+0.5},1.5);}\n\\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);\n\\node[left] at (-0.1,0.55) {\\ai};\n\\end{scope}}\n\\end{tikzpicture}"
+ },
+ "9fe0ffc8a611a6d16eb1bee898324f827120ae7f": {
+  "bai": "k8-b1",
+  "ngay": "2026-12-01",
+  "tikz": "\\begin{tikzpicture}[line join=round,font=\\large]\n\\foreach \\o/\\n/\\ten in {0/3/An, 5.2/5/Bình} {\n\\begin{scope}[xshift=\\o cm]\n\\pgfmathsetmacro\\d{1.1*\\n}\n\\coordinate (A) at (0,0); \\coordinate (B) at (\\d,0); \\coordinate (C) at (\\d,1.2); \\coordinate (D) at (0,1.2);\n\\coordinate (C1) at (\\d+0.7,1.7); \\coordinate (D1) at (0.7,1.7); \\coordinate (B1) at (\\d+0.7,0.5);\n\\fill[orange!12] (A)--(B)--(C)--(D)--cycle;\n\\fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;\n\\fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;\n\\foreach \\k in {1,...,\\n} {\\node at ({1.1*\\k-0.55},0.6) {$x$};}\n\\foreach \\k in {1,...,\\numexpr\\n-1\\relax} {\\draw ({1.1*\\k},0)--({1.1*\\k},1.2)--({1.1*\\k+0.7},1.7);}\n\\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);\n\\node[below] at ({\\d/2},0) {\\ten};\n\\end{scope}}\n\\end{tikzpicture}"
+ },
+ "a833ce3921d585f01a9404904aa4138427cf097e": {
+  "bai": "k8-b2",
+  "ngay": "2026-12-02",
+  "tikz": "\\begin{tikzpicture}[line join=round,font=\\Large]\n\\foreach \\y/\\v/\\b/\\ai in {1.1/3/2/Lần 1, 0/1/4/Lần 2} {\n\\node[left] at (-0.2,\\y+0.37) {\\ai};\n\\foreach \\k in {1,...,\\v} {\n\\pgfmathsetmacro\\x{(\\k-1)*1.08}\n\\fill[blue!12] (\\x,\\y) rectangle ++(0.85,0.75);\n\\draw[thick] (\\x,\\y) rectangle ++(0.85,0.75);\n\\draw[thick] (\\x+0.16,\\y)--++(0,0.75);\n\\node at (\\x+0.5,\\y+0.37) {$x$};}\n\\foreach \\k in {1,...,\\b} {\n\\pgfmathsetmacro\\x{\\v*1.08+0.2+(\\k-1)*0.98}\n\\fill[orange!30] (\\x,\\y+0.2) rectangle ++(0.3,0.55);\n\\draw[thick] (\\x,\\y+0.2) rectangle ++(0.3,0.55);\n\\draw[thick,fill=gray!30] (\\x,\\y+0.2)--++(0.15,-0.2)--++(0.15,0.2);\n\\node[right] at (\\x+0.26,\\y+0.47) {$y$};}}\n\\end{tikzpicture}"
+ },
+ "ebd21e83165ea0058c0cca4f0c1812def7499150": {
+  "bai": "k8-b1",
+  "ngay": "2026-12-01",
+  "tikz": "\\begin{tikzpicture}[line join=round,font=\\huge]\n\\foreach \\o/\\d/\\lab in {0/4.4/3x, 6.9/6/5x} {\n\\begin{scope}[xshift=\\o cm]\n\\coordinate (A) at (0,0); \\coordinate (B) at (\\d,0); \\coordinate (C) at (\\d,1.8); \\coordinate (D) at (0,1.8);\n\\coordinate (A1) at (1.3,0.9); \\coordinate (B1) at (\\d+1.3,0.9); \\coordinate (C1) at (\\d+1.3,2.7); \\coordinate (D1) at (1.3,2.7);\n\\fill[orange!12] (A)--(B)--(C)--(D)--cycle;\n\\fill[orange!25] (D)--(C)--(C1)--(D1)--cycle;\n\\fill[orange!35] (B)--(B1)--(C1)--(C)--cycle;\n\\draw[dashed,gray] (A)--(A1) (A1)--(B1) (A1)--(D1);\n\\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (D)--(D1)--(C1);\n\\path (A)--(B) node[midway,below] {$\\lab$};\n\\path (B)--(B1) node[midway,below right] {$x$};\n\\path (A)--(D) node[midway,left] {$y$};\n\\end{scope}}\n\\end{tikzpicture}"
+ }
+}

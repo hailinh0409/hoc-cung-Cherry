@@ -1,0 +1,227 @@
+%%% slug: lop7-c1-kho-thi-dau-chuong-1-so-huu-ti-dot-1
+%%% grade: 7
+%%% phan: thi-dau
+%%% chuong: k7-c1
+%%% sort: 101
+%%% nguon: Claude – cố vấn Toán (chờ thầy duyệt)
+\chude{Kho Thi đấu · Chương 1. Số hữu tỉ · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 5)
+%@ dieukien: a < b && ucln(a, b) == 1
+Phân số nào biểu diễn cùng một số hữu tỉ với ${{ps(-a, b)}}$?
+\choice{\True $\dfrac{{{-k*a}}}{{{k*b}}}$}
+{$\dfrac{{{-a-k}}}{{{b+k}}}$ \sai{Cộng cùng một số vào tử và mẫu thì được số khác. Phải nhân (hoặc chia) cả tử và mẫu với cùng một số khác $0$.}}
+{$\dfrac{{{k*a}}}{{{k*b}}}$ \sai{Phân số này dương, còn ${{ps(-a, b)}}$ là số âm.}}
+{$\dfrac{{{-b}}}{{{a}}}$ \sai{Không được đổi chỗ tử và mẫu.}}
+\loigiai{$\dfrac{{{-k*a}}}{{{k*b}}}=\dfrac{(-{{a}})\cdot{{k}}}{{{b}}\cdot{{k}}}={{ps(-a, b)}}$.}
+\end{ex}
+
+\begin{ex}
+Số nào sau đây là số hữu tỉ âm?
+\choice{\True $\dfrac{4}{-7}$}
+{$\dfrac{-3}{-5}$ \sai{Tử và mẫu cùng âm nên $\dfrac{-3}{-5}=\dfrac{3}{5}>0$.}}
+{$-\dfrac{-2}{9}$ \sai{$\dfrac{-2}{9}$ là số âm, thêm dấu trừ phía trước thì được số dương $\dfrac{2}{9}$.}}
+{$\dfrac{0}{-3}$ \sai{$\dfrac{0}{-3}=0$, mà $0$ không là số hữu tỉ âm.}}
+\loigiai{$\dfrac{4}{-7}=-\dfrac{4}{7}<0$. Các số còn lại là $\dfrac{-3}{-5}=\dfrac{3}{5}>0$, $-\dfrac{-2}{9}=\dfrac{2}{9}>0$ và $\dfrac{0}{-3}=0$.}
+\end{ex}
+
+\begin{ex}
+%@ p = ngaunhien(1, 5)
+%@ q = ngaunhien(2, 7)
+%@ dieukien: p < q && ucln(p, q) == 1
+Viết tích $\left({{ps(-p, q)}}\right)\cdot\left({{ps(-p, q)}}\right)\cdot\left({{ps(-p, q)}}\right)\cdot\left({{ps(-p, q)}}\right)$ dưới dạng một lũy thừa.
+\choice{\True $\left({{ps(-p, q)}}\right)^4$}
+{$-\left({{ps(p, q)}}\right)^4$ \sai{Tích bốn số âm là số dương, còn $-\left({{ps(p, q)}}\right)^4$ là số âm. Dấu trừ phải nằm trong ngoặc.}}
+{$4\cdot\left({{ps(-p, q)}}\right)$ \sai{Nhân $4$ thừa số bằng nhau là lũy thừa bậc $4$, không phải nhân với $4$.}}
+{$\left({{ps(-p, q)}}\right)^3$ \sai{Đếm số thừa số, không đếm số dấu nhân. Có $4$ thừa số.}}
+\loigiai{Tích gồm $4$ thừa số cùng bằng ${{ps(-p, q)}}$ nên bằng $\left({{ps(-p, q)}}\right)^4$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(2, 9)
+Tính $(-{{a}}{,}{{b}})\cdot{{c}}$.
+\shortans{{{-(10*a+b)*c/10}}}
+\saithuong{{{(10*a+b)*c/10}}}{Số âm nhân với số dương thì được số âm.}
+\loigiai{$(-{{a}}{,}{{b}})\cdot{{c}}=-({{a}}{,}{{b}}\cdot{{c}})={{-(10*a+b)*c/10}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = ngaunhien(1, 6)
+%@ q = ngaunhien(2, 9)
+%@ dieukien: p < q && ucln(p, q) == 1
+Tính $\left({{ps(-p, q)}}\right)^0+\left({{ps(-p, q)}}\right)^1$ (viết dạng a/b).
+\shortans{{{ps(q-p, q)}}}
+\saithuong{{{ps(-p, q)}}}{Lũy thừa bậc $0$ của một số khác $0$ bằng $1$, không bằng $0$.}
+\saithuong{{{ps(q+p, q)}}}{$\left({{ps(-p, q)}}\right)^1$ là chính số ${{ps(-p, q)}}$, vẫn là số âm.}
+\loigiai{$\left({{ps(-p, q)}}\right)^0=1$ và $\left({{ps(-p, q)}}\right)^1={{ps(-p, q)}}$. Tổng bằng $1-{{ps(p, q)}}={{ps(q-p, q)}}$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Mọi số nguyên đều là số hữu tỉ.}
+{$\mathbb{Q}\subset\mathbb{Z}$ \sai{$\dfrac{1}{2}\in\mathbb{Q}$ nhưng $\dfrac{1}{2}\notin\mathbb{Z}$.}}
+{\True $\dfrac{-12}{4}\in\mathbb{Z}$}
+{Có số hữu tỉ không viết được dưới dạng phân số. \sai{Theo định nghĩa, số hữu tỉ là số viết được dưới dạng phân số $\dfrac{a}{b}$ với $a, b\in\mathbb{Z}$, $b\ne 0$.}}
+\loigiai{Số nguyên $a$ viết được thành $\dfrac{a}{1}$ nên $\mathbb{Z}\subset\mathbb{Q}$. Ngược lại $\dfrac{1}{2}\in\mathbb{Q}$ nhưng $\dfrac{1}{2}\notin\mathbb{Z}$. $\dfrac{-12}{4}=-3\in\mathbb{Z}$. Mọi số hữu tỉ đều viết được dưới dạng phân số.}
+\end{extf}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+%@ k = ngaunhien(2, 5)
+%@ n = ngaunhien(3, 7)
+%@ s = 1 - 2*(n % 2)
+Giá trị của $\left({{ps(-1, k)}}\right)^{ {{n}} }\cdot {{k}}^{ {{n}} }$ là
+\choice{\True ${{s}}$}
+{${{-s}}$ \sai{$\left({{ps(-1, k)}}\right)^{ {{n}} }=\dfrac{(-1)^{ {{n}} }}{ {{k}}^{ {{n}} } }$. Số mũ ${{n}}$ chẵn hay lẻ?}}
+{${{k^n}}$ \sai{$\left({{ps(-1, k)}}\right)^{ {{n}} }$ có mẫu là ${{k}}^{ {{n}} }$, nhân với ${{k}}^{ {{n}} }$ thì mẫu bị triệt tiêu, chỉ còn $(-1)^{ {{n}} }$.}}
+{$0$ \sai{${{ps(-1, k)}}\cdot{{k}}=-1$, không phải $0$.}}
+\loigiai{$\left({{ps(-1, k)}}\right)^{ {{n}} }\cdot {{k}}^{ {{n}} }=\dfrac{(-1)^{ {{n}} }}{ {{k}}^{ {{n}} } }\cdot {{k}}^{ {{n}} }=(-1)^{ {{n}} }={{s}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(3, 6)
+Tính giá trị của biểu thức $2x^2-x$ tại $x={{ps(-1, k)}}$ (viết dạng a/b).
+\shortans{{{ps(2+k, k*k)}}}
+\saithuong{{{ps(k-2, k*k)}}}{$x^2=\left({{ps(-1, k)}}\right)^2$ là số dương.}
+\saithuong{{{ps(4+k, k*k)}}}{$2x^2$ là $2\cdot x^2$, không phải $(2x)^2$.}
+\loigiai{$2\cdot\left({{ps(-1, k)}}\right)^2-\left({{ps(-1, k)}}\right)=2\cdot{{ps(1, k*k)}}+{{ps(1, k)}}={{ps(2+k, k*k)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(2, 7)
+%@ c = ngaunhien(1, 5)
+%@ d = ngaunhien(2, 7)
+%@ dieukien: ucln(a, b) == 1 && ucln(c, d) == 1 && a != b && c != d && b*c != a*d
+Tìm $x$, biết $x:\left({{ps(-a, b)}}\right)={{ps(c, d)}}$.
+\choice{\True $x={{ps(-a*c, b*d)}}$}
+{$x={{ps(-b*c, a*d)}}$ \sai{Số bị chia bằng thương nhân với số chia, không phải thương chia cho số chia.}}
+{$x={{ps(a*c, b*d)}}$ \sai{Thương dương, số chia âm thì số bị chia là số âm.}}
+{$x={{ps(-a*d, b*c)}}$ \sai{Đã lấy số chia chia cho thương. Số bị chia bằng thương nhân với số chia.}}
+\loigiai{$x={{ps(c, d)}}\cdot\left({{ps(-a, b)}}\right)={{ps(-a*c, b*d)}}$.}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$\left(-\dfrac{1}{2}\right)^2$}{$\dfrac{1}{4}$}
+\pair{$-\left(\dfrac{1}{2}\right)^2$}{$-\dfrac{1}{4}$}
+\pair{$\left(-\dfrac{1}{2}\right)^3$}{$-\dfrac{1}{8}$}
+\pair{$\dfrac{(-1)^2}{2^3}$}{$\dfrac{1}{8}$}
+\loigiai{$\left(-\dfrac{1}{2}\right)^2=\dfrac{1}{4}$ (mũ chẵn, kết quả dương). $-\left(\dfrac{1}{2}\right)^2=-\dfrac{1}{4}$ (dấu trừ nằm ngoài lũy thừa). $\left(-\dfrac{1}{2}\right)^3=-\dfrac{1}{8}$ (mũ lẻ, kết quả âm). $\dfrac{(-1)^2}{2^3}=\dfrac{1}{8}$.}
+\end{exmatch}
+
+\begin{extf}
+Cho hai số hữu tỉ $x<0$ và $y>0$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Luôn có $x\cdot y<0$.}
+{Luôn có $x:y>0$. \sai{Hai số khác dấu thì thương là số âm.}}
+{\True Luôn có $x-y<0$.}
+{Luôn có $x+y>0$. \sai{Chưa chắc. Với $x=-2$, $y=1$ thì $x+y=-1<0$.}}
+\loigiai{Hai số khác dấu thì tích và thương đều âm. $x-y=x+(-y)$ là tổng của hai số âm nên âm. $x+y$ có thể âm, dương hoặc bằng $0$ (ví dụ $x=-2$, $y=1$ thì $x+y=-1$).}
+\end{extf}
+
+\begin{ex}
+Số hữu tỉ nào nằm giữa $-\dfrac{1}{3}$ và $-\dfrac{1}{4}$?
+\choice{\True $-\dfrac{7}{24}$}
+{$-\dfrac{1}{5}$ \sai{$-\dfrac{1}{5}=-\dfrac{12}{60}$ lớn hơn $-\dfrac{1}{4}=-\dfrac{15}{60}$, nên nằm bên phải cả hai số.}}
+{$-\dfrac{3}{8}$ \sai{$-\dfrac{3}{8}=-\dfrac{9}{24}$ nhỏ hơn $-\dfrac{1}{3}=-\dfrac{8}{24}$.}}
+{$-\dfrac{1}{2}$ \sai{$-\dfrac{1}{2}$ nhỏ hơn cả hai số.}}
+\loigiai{$-\dfrac{1}{3}=-\dfrac{8}{24}$ và $-\dfrac{1}{4}=-\dfrac{6}{24}$. Ta có $-\dfrac{8}{24}<-\dfrac{7}{24}<-\dfrac{6}{24}$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{exsx}
+Tìm $x$, biết $\dfrac{3}{4}-\left(x+\dfrac{1}{2}\right)=-\dfrac{1}{3}$. Sắp xếp các bước thành lời giải đúng.
+\buoc{$x+\dfrac{1}{2}=\dfrac{3}{4}+\dfrac{1}{3}$}
+\buoc{$x+\dfrac{1}{2}=\dfrac{13}{12}$}
+\buoc{$x=\dfrac{13}{12}-\dfrac{1}{2}$}
+\buoc{$x=\dfrac{7}{12}$}
+\nhieu{$x+\dfrac{1}{2}=\dfrac{3}{4}-\dfrac{1}{3}$}{Chuyển $-\dfrac{1}{3}$ sang vế kia thì phải đổi dấu thành $+\dfrac{1}{3}$.}
+\nhieu{$x=\dfrac{13}{12}+\dfrac{1}{2}$}{Chuyển $+\dfrac{1}{2}$ sang vế phải thì đổi dấu thành $-\dfrac{1}{2}$.}
+\nhieu{$x+\dfrac{1}{2}=\dfrac{4}{7}$}{Cộng hai phân số phải quy đồng mẫu, không cộng tử với tử, mẫu với mẫu.}
+\loigiai{Thử lại thì $\dfrac{7}{12}+\dfrac{1}{2}=\dfrac{13}{12}$ và $\dfrac{3}{4}-\dfrac{13}{12}=\dfrac{9}{12}-\dfrac{13}{12}=-\dfrac{1}{3}$. Vậy $x=\dfrac{7}{12}$.}
+\end{exsx}
+
+\begin{exfb}
+%@ t = ngaunhien(2, 8)
+Một mảnh đất hình chữ nhật có chu vi ${{10*t}}$ m, chiều rộng bằng $\dfrac{2}{3}$ chiều dài. Tính diện tích mảnh đất (đơn vị $\mathrm{m}^2$).
+\shortans{{{6*t*t}}}
+\saithuong{{{24*t*t}}}{Tổng chiều dài và chiều rộng bằng nửa chu vi, tức là ${{5*t}}$ m, không phải ${{10*t}}$ m.}
+\saithuong{{{10*t}}}{Đó là chu vi. Đề hỏi diện tích.}
+\loigiai{Nửa chu vi là ${{5*t}}$ m. Chiều dài và chiều rộng ứng với $3$ phần và $2$ phần bằng nhau, tổng $5$ phần, mỗi phần ${{5*t}}:5={{t}}$ m. Chiều dài ${{3*t}}$ m, chiều rộng ${{2*t}}$ m, diện tích ${{3*t}}\cdot{{2*t}}={{6*t*t}}\ \mathrm{m}^2$.}
+\end{exfb}
+
+\begin{ex}
+%@ k = ngaunhien(1, 3)
+Một ô tô đi quãng đường $AB$ trong ba giờ. Giờ thứ nhất đi được $\dfrac{1}{3}$ quãng đường, giờ thứ hai đi được $\dfrac{2}{5}$ quãng đường, giờ thứ ba đi được ${{60*k}}$ km. Quãng đường $AB$ dài
+\choice{\True ${{225*k}}$ km}
+{${{96*k}}$ km \sai{$\dfrac{1}{3}+\dfrac{2}{5}$ phải quy đồng, bằng $\dfrac{11}{15}$, không phải $\dfrac{3}{8}$.}}
+{${{100*k}}$ km \sai{Quên phần đi trong giờ thứ nhất. Giờ thứ ba đi $1-\dfrac{1}{3}-\dfrac{2}{5}$ quãng đường.}}
+{${{90*k}}$ km \sai{Quên phần đi trong giờ thứ hai.}}
+\loigiai{Giờ thứ ba đi được $1-\dfrac{1}{3}-\dfrac{2}{5}=\dfrac{4}{15}$ quãng đường. Quãng đường $AB$ dài ${{60*k}}:\dfrac{4}{15}={{225*k}}$ km.}
+\end{ex}
+
+\begin{extf}
+Với $x$ là số hữu tỉ khác $0$, mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\left(x^2\right)^3=x^6$}
+{$\left(x^3\right)^2=x^9$ \sai{Lũy thừa của lũy thừa thì nhân hai số mũ, $3\cdot 2=6$.}}
+{\True $(-x)^4=x^4$}
+{$(-x)^3=x^3$ \sai{Mũ lẻ giữ nguyên dấu, $(-x)^3=-x^3$.}}
+\loigiai{$\left(x^2\right)^3=x^{2\cdot 3}=x^6$; $\left(x^3\right)^2=x^6$. $(-x)^4=(-x)(-x)(-x)(-x)=x^4$; $(-x)^3=-x^3$, khác $x^3$ vì $x\ne 0$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(1, 7)
+%@ b = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 5)
+%@ m = ngaunhien(2, 5)
+%@ dieukien: ucln(a, b) == 1 && k != m
+Giá trị của ${{ps(a, b)}}:{{ps(1, k)}}\cdot{{ps(1, m)}}$ là
+\choice{\True ${{ps(a*k, b*m)}}$}
+{${{ps(a*k*m, b)}}$ \sai{Nhân và chia đứng liền nhau thì làm từ trái sang phải, không nhân trước.}}
+{${{ps(a, b*k*m)}}$ \sai{Chia cho ${{ps(1, k)}}$ là nhân với ${{k}}$, không phải nhân với ${{ps(1, k)}}$.}}
+{${{ps(a*m, b*k)}}$ \sai{Chỉ đổi số chia ${{ps(1, k)}}$ thành số nghịch đảo ${{k}}$, không đổi thừa số ${{ps(1, m)}}$.}}
+\loigiai{Làm từ trái sang phải. ${{ps(a, b)}}:{{ps(1, k)}}={{ps(a, b)}}\cdot{{k}}={{ps(a*k, b)}}$, rồi ${{ps(a*k, b)}}\cdot{{ps(1, m)}}={{ps(a*k, b*m)}}$.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Bạn An tính $A=-\dfrac{3}{4}+\dfrac{1}{4}:\dfrac{1}{2}$ qua ba bước. Bước 1 được $A=-\dfrac{2}{4}:\dfrac{1}{2}$. Bước 2 được $A=-\dfrac{1}{2}:\dfrac{1}{2}$. Bước 3 được $A=-1$. An làm sai từ bước nào?
+\goiy{Trong biểu thức không có ngoặc, phép cộng và phép chia, phép nào làm trước?}
+\choice{\True Bước 1}
+{Bước 2 \sai{$-\dfrac{2}{4}=-\dfrac{1}{2}$ là rút gọn đúng. Lỗi nằm trước đó.}}
+{Bước 3 \sai{Từ bước 2 thì $-\dfrac{1}{2}:\dfrac{1}{2}=-1$ là đúng. Lỗi nằm trước đó.}}
+{An làm đúng \sai{Phải chia trước, cộng sau. Kết quả đúng là $A=-\dfrac{1}{4}$.}}
+\loigiai{Bước 1 đã cộng $-\dfrac{3}{4}+\dfrac{1}{4}$ trước khi chia. Đúng phải là $\dfrac{1}{4}:\dfrac{1}{2}=\dfrac{1}{2}$, rồi $A=-\dfrac{3}{4}+\dfrac{1}{2}=-\dfrac{1}{4}$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = chon(3, 5, 7)
+Có bao nhiêu số tự nhiên $n$ thỏa mãn $\left(-\dfrac{1}{2}\right)^n\le -{{ps(1, 2^k)}}$?
+\goiy{Với $n$ chẵn thì $\left(-\dfrac{1}{2}\right)^n$ là số âm hay số dương?}
+\shortans{{{(k+1)/2}}}
+\saithuong{{{k}}}{Với $n$ chẵn thì lũy thừa là số dương, không nhỏ hơn số âm. Chỉ xét $n$ lẻ.}
+\saithuong{{{(k-1)/2}}}{Dấu $\le$ cho phép bằng, nên $n={{k}}$ cũng thỏa mãn.}
+\loigiai{Với $n$ chẵn (kể cả $n=0$), $\left(-\dfrac{1}{2}\right)^n>0$, không thỏa mãn. Với $n$ lẻ, $\left(-\dfrac{1}{2}\right)^n=-\dfrac{1}{2^n}$, và $-\dfrac{1}{2^n}\le-\dfrac{1}{2^{ {{k}} }}$ khi $2^n\le 2^{ {{k}} }$, tức là $n\le {{k}}$. Các số lẻ từ $1$ đến ${{k}}$ có ${{(k+1)/2}}$ số.}
+\end{exfb}
+
+\begin{exfb}
+%@ p = ngaunhien(-7, 7)
+%@ q = ngaunhien(1, 9)
+%@ dieukien: p != 0 && p + q > 0 && (p + q) % 8 != 0
+Hai số hữu tỉ có tổng bằng ${{ps(p, 4)}}$, hiệu của số lớn trừ số nhỏ bằng ${{ps(q, 4)}}$. Tìm số lớn (viết dạng a/b).
+\goiy{Cộng tổng với hiệu thì được mấy lần số lớn?}
+\shortans{{{ps(p+q, 8)}}}
+\saithuong{{{ps(p+q, 4)}}}{Tổng cộng hiệu bằng hai lần số lớn. Còn phải chia cho $2$.}
+\saithuong{{{ps(p-q, 8)}}}{Đó là số nhỏ.}
+\loigiai{Tổng cộng hiệu bằng hai lần số lớn. Số lớn bằng $\left({{ps(p, 4)}}+{{ps(q, 4)}}\right):2={{ps(p+q, 4)}}:2={{ps(p+q, 8)}}$.}
+\end{exfb}

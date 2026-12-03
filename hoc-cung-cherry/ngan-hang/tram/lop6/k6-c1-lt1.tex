@@ -1,0 +1,391 @@
+% =====================================================================
+% Toán 6 · Luyện tập chung 1, chương I (KNTT, sau Bài 5): ôn phối hợp Bài 1 Tập hợp, Bài 2 Cách ghi số tự nhiên,
+% Bài 3 Thứ tự trong tập hợp các số tự nhiên, Bài 4 Phép cộng và phép trừ, Bài 5 Phép nhân và phép chia số tự nhiên.
+% Soạn 02/12/2026 theo bài mẫu k8-b1 (docs/ban-do-tram/bai-mau-k8-b1.md), chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md)
+% và khuôn bài Luyện tập chung k8-c1-lt1.
+% Thầy chốt: bài Luyện tập không có lý thuyết, không \begin{lythuyet}, không thẻ (\dinhnghia, \quytac, \luuy…) trong trạm.
+% Ý chiến lược ("liệt kê đủ rồi mới tính", "ghép cho tròn rồi mới tìm x", "chia có dư thì nhìn số dư") nói qua \cherry, phản hồi câu thử và \vidu.
+% Mỗi trạm một kiểu phối hợp (bám mục Luyện tập chung SGK sau Bài 5):
+%   Trạm 1: điều kiện so sánh, phép chia có dư → liệt kê tập hợp → đếm, cộng nhẩm, ghép số;
+%           mở bằng tủ đồ số x mà 12 < x ≤ 16 (liệt kê, rồi cộng nhẩm tổng các phần tử).
+%   Trạm 2: tính nhanh (giao hoán, kết hợp, phân phối) → tìm x; mở bằng x − 45 = 37·25 + 63·25.
+%   Trạm 3: bài thực tế (tiền vé, tiền trả lại, xếp túi, thuê xe, thuê thuyền) → cộng, trừ, nhân, chia có dư.
+% Mỗi trạm: tình huống mở (2 câu thử) → trò Góc đố → \vidu "Xem tớ làm nhé!" (mỗi bước ghi kĩ năng của bài nào) → câu tự làm.
+% Trò Góc đố: trạm 1 "Ai nói sai?" (noi-sai: tập B = {x ∈ ℕ* | x < 5}); trạm 2 "Lật thẻ" (lat-the: ghép tròn, cặp bẫy 12·99 / 12·99+12);
+% trạm 3 "Phân loại" (phan-loai: 50 quả cam, túi 8 quả → túi đầy, quả lẻ, túi cần có, quả ở túi đầy)
+% và "Két sắt" cuối bài (ket-sat: đếm phần tử → tính nhanh → chia có dư, câu sau dùng đáp số câu trước).
+% Không dùng lũy thừa (Bài 6), không dùng biểu thức nhiều tầng ngoặc (Bài 7).
+% Không quá 2 câu chọn liền nhau; mỗi màn một câu \cherry riêng.
+% Mỗi trạm 8 câu lấy sao, 2 câu \vuasuc, mọi câu có \goiy; mỗi trạm ít nhất 3 câu điền số có tham số.
+% \cannho: trạm 1 k6-b5:2; trạm 2 k6-b4:3, k6-b5:1, k6-b5:3; trạm 3 k6-b4:4, k6-b5:2, k6-b5:4
+% (k6-b1, k6-b3 chưa có trong kho ngan-hang/tram nên không trỏ tới).
+% Mã bài: k6-c1-lt1 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Viết tập hợp các số thỏa điều kiện}
+\muctieu{Đọc điều kiện so sánh, phép chia, liệt kê đủ các số rồi đếm hoặc tính.}
+\cannho{k6-b5:2}{Phép chia có dư}
+\yccd{Sử dụng được thuật ngữ tập hợp, phần tử thuộc (không thuộc) một tập hợp; sử dụng được cách cho tập hợp. Nhận biết được tập hợp các số tự nhiên. Nhận biết được (quan hệ) thứ tự trong tập hợp các số tự nhiên; so sánh được hai số tự nhiên cho trước.}
+\cherry{Tủ đồ của lớp được đánh số. Lan chọn tủ số $x$ mà $12<x\le 16$.}
+\begin{thu}{Tập hợp $A$ các số tủ Lan chọn được là?}
+\dung{$A=\{13;\,14;\,15;\,16\}$}{$12<x$ nên không lấy $12$; $x\le 16$ nên lấy cả $16$.}
+\sai{$A=\{12;\,13;\,14;\,15;\,16\}$}{$12<x$ thì $x$ lớn hơn hẳn $12$. Có lấy $12$ không?}
+\sai{$A=\{13;\,14;\,15\}$}{Dấu $\le$ là nhỏ hơn hoặc bằng. Có lấy $16$ không?}
+\end{thu}
+\cherry{Lan muốn biết tổng các số trong $A$. Ghép cho tròn nhé!}
+\begin{thu}{Tổng các phần tử của $A$ là?}
+\dung{$58$}{$(13+16)+(14+15)=29+29=58$.}
+\sai{$70$}{$12$ không thuộc $A$, đừng cộng vào.}
+\sai{$42$}{Còn thiếu phần tử $16$. Đếm lại xem $A$ có mấy số.}
+\end{thu}
+\cherry{Bốn bạn nói về tập hợp $B$. Ai nói sai?}
+% Trò Ai nói sai? (thay một câu thử): mỗi bạn nói một ý (thuộc, số phần tử, số lớn nhất, tổng) của cùng B.
+\hinhrieng{\hinhmau{noi-sai}{de=B=\{x\in\mathbb{N}^*\mid x<5\}; ban=!An: Số $0$ thuộc $B$; ban=Bình: Tập $B$ có $4$ phần tử; ban=!Chi: Số lớn nhất là $5$; ban=Dũng: Tổng các số là $10$}}
+\lamhinh{Bạn nào nói đúng, bạn nào nói sai?}{Chuẩn! $B=\{1;\,2;\,3;\,4\}$, tổng các số là $10$.}{Liệt kê $B$ trước, rồi xét từng bạn.}
+\nhac{An}{$\mathbb{N}^*$ là tập hợp các số tự nhiên khác $0$.}
+\nhac{Bình}{Liệt kê $B$ rồi đếm lại.}
+\nhac{Chi}{$x<5$ thì có lấy $5$ không?}
+\nhac{Dũng}{Cộng các số $1$, $2$, $3$, $4$ xem.}
+\cherry{Có cả điều kiện về phép chia. Xem tớ làm nhé!}
+\vidu{Viết tập hợp $C$ các số tự nhiên nhỏ hơn $20$ mà chia cho $5$ dư $2$.}{Bước 1, số chia cho $5$ dư $2$ có dạng $5\cdot q+2$ (Bài 5). \\ $q=0;\,1;\,2;\,3$ cho $2;\,7;\,12;\,17$ \\ Bước 2, so sánh với $20$ (Bài 3). \\ $5\cdot 4+2=22>20$ nên dừng. \\ Bước 3, viết tập hợp (Bài 1). \\ $C=\{2;\,7;\,12;\,17\}$}
+\cherry{Đến lượt cậu, \ten! Lần này chia cho $3$.}
+\begin{thu}{Tập hợp $D$ các số tự nhiên nhỏ hơn $15$ mà chia cho $3$ dư $1$ có mấy phần tử?}
+\dung{$5$}{$D=\{1;\,4;\,7;\,10;\,13\}$, có $5$ phần tử.}
+\sai[k6-b5:2]{$4$}{Thương có thể bằng $0$. $3\cdot 0+1$ bằng bao nhiêu?}
+\sai{$6$}{$3\cdot 5+1=16$, lớn hơn $15$ rồi.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(10, 40)
+%@ b = a + ngaunhien(4, 9)
+Tập hợp $A=\{x\in\mathbb{N}\mid {{a}}<x\le {{b}}\}$ có bao nhiêu phần tử?
+\shortans{{{b-a}}}
+\saithuong{{{b-a+1}}}{Dấu $<$ đứng sau ${{a}}$. Có lấy ${{a}}$ không?}
+\saithuong{{{b-a-1}}}{Dấu $\le$ đứng trước ${{b}}$. Có lấy ${{b}}$ không?}
+\goiy{Tìm số nhỏ nhất và số lớn nhất của $A$, rồi đếm.}
+\loigiai{$A=\{{{a+1}};\,{{a+2}};\,\ldots;\,{{b}}\}$ gồm các số từ ${{a+1}}$ đến ${{b}}$, có ${{b}}-{{a}}={{b-a}}$ phần tử.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(20, 95)
+Tập hợp các số tự nhiên $x$ mà ${{a}}\le x<{{a+4}}$ là
+\choice{\True $\{{{a}};\,{{a+1}};\,{{a+2}};\,{{a+3}}\}$}{$\{{{a+1}};\,{{a+2}};\,{{a+3}}\}$ \sai{Dấu $\le$ đứng sau ${{a}}$. Có lấy ${{a}}$ không?}}{$\{{{a}};\,{{a+1}};\,{{a+2}};\,{{a+3}};\,{{a+4}}\}$ \sai{Dấu $<$ đứng trước ${{a+4}}$. $x$ nhỏ hơn hẳn ${{a+4}}$.}}{$\{{{a+1}};\,{{a+2}};\,{{a+3}};\,{{a+4}}\}$ \sai{Đọc lại hai dấu. Dấu nào lấy cả số đứng cạnh nó?}}
+\goiy{Dấu $\le$ lấy cả số đó, dấu $<$ thì không.}
+\loigiai{$x$ lớn hơn hoặc bằng ${{a}}$ và nhỏ hơn ${{a+4}}$, nên $x$ là ${{a}}$, ${{a+1}}$, ${{a+2}}$, ${{a+3}}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 60)
+Tính tổng các phần tử của tập hợp $T=\{x\in\mathbb{N}\mid {{a}}<x<{{a+7}}\}$.
+\shortans{{{6*a+21}}}
+\saithuong{{{7*a+21}}}{$x>{{a}}$ thì có lấy ${{a}}$ không?}
+\saithuong{{{7*a+28}}}{$x<{{a+7}}$ thì có lấy ${{a+7}}$ không?}
+\goiy{Liệt kê $T$, rồi ghép số đầu với số cuối cho dễ cộng.}
+\loigiai{$T=\{{{a+1}};\,{{a+2}};\,\ldots;\,{{a+6}}\}$ có $6$ phần tử, ghép thành ba cặp, mỗi cặp ${{a+1}}+{{a+6}}={{2*a+7}}$. Tổng là $3\cdot{{2*a+7}}={{6*a+21}}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ b = ngaunhien(4, 9)
+%@ r = ngaunhien(1, b - 1)
+%@ k = ngaunhien(4, 8)
+%@ n = b*(k - 1) + r + ngaunhien(1, b)
+Có bao nhiêu số tự nhiên nhỏ hơn ${{n}}$ mà chia cho ${{b}}$ dư ${{r}}$?
+\shortans{{{k}}}
+\saithuong{{{k-1}}}{Thương có thể bằng $0$. Số ${{r}}$ chia cho ${{b}}$ dư mấy?}
+\saithuong{{{k+1}}}{Số ${{b*k+r}}$ có nhỏ hơn ${{n}}$ không?}
+\goiy{Viết các số dạng ${{b}}\cdot q+{{r}}$ với $q=0;\,1;\,2;\,\ldots$ cho tới khi không còn nhỏ hơn ${{n}}$.}
+\loigiai{Các số đó có dạng ${{b}}\cdot q+{{r}}$, gồm ${{r}};\,{{b+r}};\,\ldots;\,{{b*(k-1)+r}}$ ứng với $q=0;\,1;\,\ldots;\,{{k-1}}$. Số tiếp theo là ${{b*k+r}}$, không nhỏ hơn ${{n}}$. Có ${{k}}$ số.}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(4, 7)
+Cho $E=\{x\in\mathbb{N}\mid x<{{a}}\}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $0\in E$}{$E$ có ${{a-1}}$ phần tử}{\True Số lớn nhất của $E$ là ${{a-1}}$}{$E=\{x\in\mathbb{N}^*\mid x<{{a}}\}$}
+\goiy{Liệt kê $E$. Nhớ rằng $\mathbb{N}$ có số $0$, còn $\mathbb{N}^*$ thì không.}
+\loigiai{$E=\{0;\,1;\,\ldots;\,{{a-1}}\}$ có ${{a}}$ phần tử, số lớn nhất là ${{a-1}}$. Vì $0\in E$ mà $0\notin\mathbb{N}^*$ nên $E$ khác tập hợp $\{x\in\mathbb{N}^*\mid x<{{a}}\}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ dieukien: a != b && b != c && a != c
+%@ lon = max(a, b, c)
+%@ nho = min(a, b, c)
+%@ giua = a + b + c - lon - nho
+Viết số tự nhiên lớn nhất có ba chữ số khác nhau, mỗi chữ số là một phần tử của tập hợp $\{{{a}};\,{{b}};\,{{c}}\}$.
+\shortans{{{100*lon+10*giua+nho}}}
+\saithuong{{{100*nho+10*giua+lon}}}{Đó là số nhỏ nhất. Chữ số lớn nhất đặt ở hàng nào?}
+\goiy{Chữ số lớn nhất đặt ở hàng cao nhất, rồi giảm dần.}
+\loigiai{So sánh ${{lon}}>{{giua}}>{{nho}}$. Xếp từ hàng trăm xuống hàng đơn vị theo thứ tự giảm dần, được số ${{100*lon+10*giua+nho}}$.}
+\end{exfb}
+
+\begin{ex}
+Có bao nhiêu số tự nhiên có hai chữ số mà tổng hai chữ số bằng $4$?
+\choice{\True $4$}{$5$ \sai{Chữ số hàng chục của số có hai chữ số phải khác $0$.}}{$3$ \sai{Chữ số hàng đơn vị có thể là $0$. Đừng bỏ sót.}}{$2$ \sai{Hai chữ số có thể bằng nhau.}}
+\goiy{Chọn chữ số hàng chục từ $1$ trở lên, rồi tìm chữ số hàng đơn vị.}
+\loigiai{Chữ số hàng chục là $1$, $2$, $3$, $4$ thì chữ số hàng đơn vị là $3$, $2$, $1$, $0$. Có $4$ số là $13$, $22$, $31$, $40$.}
+\end{ex}
+
+\begin{ex}
+Tập hợp các số tự nhiên $x$ mà $x\cdot 0=0$ là
+\choice{\True $\mathbb{N}$}{$\{0\}$ \sai{Thử $x=5$. $5\cdot 0$ bằng bao nhiêu?}}{$\mathbb{N}^*$ \sai{$0\cdot 0=0$, nên $x=0$ cũng thỏa.}}{$\{1\}$ \sai{Thử $x=7$. $7\cdot 0$ bằng bao nhiêu?}}
+\goiy{Số tự nhiên nào nhân với $0$ cũng bằng $0$?}
+\loigiai{Mọi số tự nhiên nhân với $0$ đều bằng $0$, kể cả số $0$. Vậy tập hợp đó là $\mathbb{N}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính nhanh rồi tìm số chưa biết}
+\muctieu{Ghép số cho tròn để tính nhanh, rồi dùng kết quả để tìm $x$.}
+\cannho{k6-b4:3}{Tìm số chưa biết trong phép cộng, trừ}
+\cannho{k6-b5:1}{Nhân nhẩm nhờ tính chất}
+\cannho{k6-b5:3}{Tìm số chưa biết trong phép nhân, chia}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng trong tính toán.}
+\cherry{Tìm $x$ biết $x-45=37\cdot 25+63\cdot 25$. Vế phải dài quá!}
+\begin{thu}{Tính nhanh $37\cdot 25+63\cdot 25$ được?}
+\dung{$2\,500$}{$37\cdot 25+63\cdot 25=(37+63)\cdot 25=100\cdot 25=2\,500$.}
+\sai[k6-b5:1]{$5\,000$}{Thừa số chung $25$ chỉ viết một lần, thành $(37+63)\cdot 25$.}
+\sai{$250$}{$100\cdot 25$ là viết thêm hai chữ số $0$ vào sau $25$.}
+\end{thu}
+\cherry{Vế phải bằng $2\,500$. Giờ tìm $x$ nhé!}
+\begin{thu}{Tìm $x$ biết $x-45=2\,500$.}
+\dung{$2\,545$}{Số bị trừ bằng hiệu cộng số trừ, $x=2\,500+45=2\,545$.}
+\sai[k6-b4:3]{$2\,455$}{$x$ trừ đi $45$ mới còn $2\,500$, nên $x$ lớn hơn $2\,500$.}
+\sai{$2\,500$}{Đó là hiệu. $x$ là số bị trừ.}
+\end{thu}
+\cherry{Ghép cho tròn là tính nhanh. Nối từng cặp nhé!}
+% Trò Nối ý (thay một câu thử): ghép phép tính với kết quả; cặp bẫy 12·99 (1 188) và 12·99 + 12 (1 200).
+\hinhrieng{\hinhmau{noi-y}{cap=25\cdot 7\cdot 4|700; cap=25+7+75|107; cap=12\cdot 99+12|1\,200; cap=12\cdot 99|1\,188}}
+\lamhinh{Nối các thẻ khớp nhau!}{Chuẩn! Ghép $25$ với $4$, $25$ với $75$, $99$ với $1$ cho tròn.}{Ghép các số cho tròn chục, tròn trăm rồi mới tính.}
+\nhac{25\cdot 7\cdot 4}{Ghép $25\cdot 4$ trước!}
+\nhac{25+7+75}{Ghép $25+75$ trước!}
+\nhac{12\cdot 99+12}{$12$ là $12\cdot 1$. Ghép $99$ với $1$!}
+\nhac{12\cdot 99}{Không có $+12$ thì kém $12\cdot 100$ đúng $12$.}
+\cherry{Tính nhanh trước, rồi mới tìm $x$. Xem tớ làm nhé!}
+\vidu{Tìm $x$ biết $x+128=56\cdot 3+44\cdot 3$.}{Bước 1, tính nhanh vế phải (Bài 5). \\ $56\cdot 3+44\cdot 3=(56+44)\cdot 3=100\cdot 3=300$ \\ Bước 2, tìm số hạng chưa biết (Bài 4). \\ $x+128=300$ nên $x=300-128=172$}
+\cherry{Đến lượt cậu, \ten! Lần này $x$ ở trong phép nhân.}
+\begin{thu}{Tìm $x$ biết $5\cdot x=18\cdot 15+18\cdot 5$.}
+\dung{$72$}{$18\cdot 15+18\cdot 5=18\cdot(15+5)=18\cdot 20=360$. Thừa số chưa biết bằng tích chia cho thừa số kia, $x=360:5=72$.}
+\sai[k6-b5:3]{$1\,800$}{$5\cdot x=360$ thì $x$ nhỏ hơn $360$. Tìm thừa số thì chia.}
+\sai{$355$}{$5\cdot x$ là phép nhân, không phải phép cộng. Tìm thừa số thì chia.}
+\end{thu}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(11, 89)
+%@ dieukien: b != 50
+Tính nhanh ${{a}}\cdot{{b}}+{{a}}\cdot{{100-b}}$.
+\shortans{{{100*a}}}
+\saithuong{{{200*a}}}{Thừa số chung ${{a}}$ chỉ viết một lần.}
+\goiy{Đưa thừa số chung ra ngoài, ghép hai số còn lại cho tròn trăm.}
+\loigiai{${{a}}\cdot{{b}}+{{a}}\cdot{{100-b}}={{a}}\cdot({{b}}+{{100-b}})={{a}}\cdot 100={{100*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ a = ngaunhien(11, 99)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: 90*b != 2*a && 99*b != 2*a
+Tìm $x$ biết $x-{{a}}=25\cdot{{b}}\cdot 4$.
+\choice{\True ${{100*b+a}}$}{${{100*b-a}}$ \sai{$x$ trừ đi ${{a}}$ mới còn ${{100*b}}$, nên $x$ lớn hơn ${{100*b}}$.}}{${{10*b+a}}$ \sai{$25\cdot 4=100$, không phải $10$.}}{${{b+a}}$ \sai{Vế phải là $25\cdot{{b}}\cdot 4$, còn phải nhân với $25\cdot 4$.}}
+\goiy{Tính nhanh vế phải bằng cách ghép $25$ với $4$, rồi tìm số bị trừ.}
+\loigiai{$25\cdot{{b}}\cdot 4=(25\cdot 4)\cdot{{b}}=100\cdot{{b}}={{100*b}}$. Từ $x-{{a}}={{100*b}}$ ta có $x={{100*b}}+{{a}}={{100*b+a}}$.}
+\end{ex}
+
+\begin{extf}
+%@ a = ngaunhien(12, 40)
+%@ b = a + ngaunhien(15, 50)
+%@ c = ngaunhien(3, 9)
+%@ d = ngaunhien(6, 15)
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu $x+{{a}}={{b}}$ thì $x={{b-a}}$}{Nếu $x-{{a}}={{b}}$ thì $x={{b-a}}$}{\True Nếu ${{c}}\cdot x={{c*d}}$ thì $x={{d}}$}{Nếu $x:{{c}}={{d}}$ thì $x={{c+d}}$}
+\goiy{Xét $x$ là số hạng, số bị trừ, thừa số hay số bị chia, rồi tìm theo các số còn lại.}
+\loigiai{$x+{{a}}={{b}}$ thì $x={{b}}-{{a}}={{b-a}}$. $x-{{a}}={{b}}$ thì $x={{b}}+{{a}}={{a+b}}$. ${{c}}\cdot x={{c*d}}$ thì $x={{c*d}}:{{c}}={{d}}$. $x:{{c}}={{d}}$ thì $x={{d}}\cdot{{c}}={{c*d}}$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(6, 12)
+%@ q = ngaunhien(15, 60)
+%@ r = ngaunhien(1, a - 1)
+Tìm số tự nhiên $x$, biết $x$ chia cho ${{a}}$ được thương là ${{q}}$ và số dư là ${{r}}$.
+\shortans{{{a*q+r}}}
+\saithuong{{{a*q}}}{Còn số dư ${{r}}$ nữa.}
+\saithuong{{{a*q-r}}}{Số bị chia bằng số chia nhân thương, cộng với số dư.}
+\goiy{Số bị chia bằng số chia nhân thương, cộng với số dư.}
+\loigiai{$x={{a}}\cdot{{q}}+{{r}}={{a*q}}+{{r}}={{a*q+r}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ m = ngaunhien(1, 4)
+%@ x0 = 2*m + ngaunhien(1, 9)
+Tìm $x$ biết ${{a}}\cdot x-{{a*m}}={{a*(x0-m)}}$.
+\choice{\True ${{x0}}$}{${{x0-2*m}}$ \sai{Tích trừ đi một số mới còn kết quả. Tìm số bị trừ thì cộng, không trừ.}}{${{a*x0}}$ \sai{Đó mới là giá trị của tích. Còn phải chia để tìm $x$.}}
+\goiy{Tìm ${{a}}\cdot x$ trước (đó là số bị trừ), rồi mới tìm $x$.}
+\loigiai{${{a}}\cdot x={{a*(x0-m)}}+{{a*m}}={{a*x0}}$, nên $x={{a*x0}}:{{a}}={{x0}}$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+So sánh $A={{a}}\cdot 25\cdot 4$ và $B={{a}}\cdot 99+{{a}}$.
+\choice{\True $A=B$}{$A>B$ \sai{$B={{a}}\cdot 99+{{a}}\cdot 1$. Đưa ${{a}}$ ra ngoài rồi tính.}}{$A<B$ \sai{$A={{a}}\cdot(25\cdot 4)$. Tính nhanh cả hai rồi mới so sánh.}}
+\goiy{Tính nhanh từng biểu thức, rồi so sánh hai kết quả.}
+\loigiai{$A={{a}}\cdot(25\cdot 4)={{a}}\cdot 100={{100*a}}$. $B={{a}}\cdot(99+1)={{a}}\cdot 100={{100*a}}$. Vậy $A=B$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(10, 40)
+%@ b = ngaunhien(3, 9)
+%@ c = a + ngaunhien(5, 40)
+Tìm $x$ biết ${{b}}\cdot(x-{{a}})={{b*c}}$.
+\shortans{{{a+c}}}
+\saithuong{{{c-a}}}{$x$ trừ đi ${{a}}$ mới còn kết quả, nên $x$ là số bị trừ. Tìm số bị trừ thì cộng.}
+\saithuong{{{b*c+a}}}{Chia cho ${{b}}$ trước để tìm $x-{{a}}$.}
+\goiy{Tìm $x-{{a}}$ trước (đó là thừa số chưa biết), rồi mới tìm $x$.}
+\loigiai{$x-{{a}}={{b*c}}:{{b}}={{c}}$, nên $x={{c}}+{{a}}={{a+c}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(13, 89)
+Biểu thức nào bằng ${{a}}\cdot 101$?
+\choice{\True ${{a}}\cdot 100+{{a}}$}{${{a}}\cdot 100+1$ \sai{Phân phối thì nhân ${{a}}$ với cả $100$ và $1$.}}{${{a}}\cdot 100\cdot 1$ \sai{$101=100+1$ là tổng, không phải tích.}}{${{a+101}}$ \sai{Đó là ${{a}}+101$. Ở đây là phép nhân.}}
+\goiy{Viết $101=100+1$, rồi nhân ${{a}}$ với từng số hạng.}
+\loigiai{${{a}}\cdot 101={{a}}\cdot(100+1)={{a}}\cdot 100+{{a}}\cdot 1={{a}}\cdot 100+{{a}}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán thực tế}
+\muctieu{Lập phép tính từ bài toán mua sắm, chia đều, xếp chỗ rồi tính.}
+\cannho{k6-b4:4}{Giải bài toán thực tiễn với cộng, trừ}
+\cannho{k6-b5:2}{Phép chia có dư}
+\cannho{k6-b5:4}{Giải bài toán thực tiễn với nhân, chia}
+\yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính (ví dụ: tính tiền mua sắm, tính lượng hàng mua được từ số tiền đã có,...). Nhận biết được phép chia có dư, định lí về phép chia có dư.}
+\cherry{Lớp 6A có $40$ bạn đi xem xiếc. Mỗi vé giá $25$ nghìn đồng.}
+\begin{thu}{Cả lớp trả bao nhiêu nghìn đồng tiền vé?}
+\dung{$1\,000$}{$40\cdot 25=10\cdot(4\cdot 25)=10\cdot 100=1\,000$.}
+\sai{$65$}{Đó là $40+25$. Mỗi bạn một vé thì nhân.}
+\sai{$100$}{$40$ là $4\cdot 10$. Còn phải nhân thêm với $10$.}
+\end{thu}
+\cherry{Cô giáo đưa $1\,200$ nghìn đồng để trả tiền vé.}
+\begin{thu}{Cô được trả lại bao nhiêu nghìn đồng?}
+\dung{$200$}{$1\,200-1\,000=200$.}
+\sai[k6-b4:4]{$2\,200$}{Trả lại thì lấy tiền đưa trừ tiền vé.}
+\sai{$1\,175$}{Phải trừ tiền vé của cả lớp, không phải một vé.}
+\end{thu}
+\cherry{Có $50$ quả cam, xếp vào túi, mỗi túi $8$ quả.}
+% Trò Phân loại (thay câu thử "chia 50 cho 8"): kéo 4 số vào đúng ý nghĩa; 7 túi (cần thêm túi cho quả lẻ) là chỗ hay nhầm.
+\hinhrieng{\hinhmau{phan-loai}{o=Số túi đầy: 6; o=Số quả còn lẻ: 2; o=Túi để đựng hết: 7; o=Số quả ở túi đầy: 48}}
+\lamhinh{Kéo mỗi số vào đúng ô!}{Chuẩn! $50=8\cdot 6+2$, cần $7$ túi để đựng hết.}{Chia $50$ cho $8$, tìm thương và số dư.}
+\nhac{6}{$6$ là thương khi chia $50$ cho $8$.}
+\nhac{2}{$2$ là số dư khi chia $50$ cho $8$.}
+\nhac{7}{Quả lẻ cũng cần một túi nữa.}
+\nhac{48}{$6$ túi đầy, mỗi túi $8$ quả.}
+\cherry{Xếp xe rồi tính tiền. Xem tớ làm nhé!}
+\vidu{$124$ bạn đi tham quan, mỗi xe chở $30$ bạn, thuê mỗi xe $800$ nghìn đồng. Tiền thuê xe ít nhất là bao nhiêu?}{Bước 1, chia có dư để tìm số xe (Bài 5). \\ $124=30\cdot 4+4$, còn $4$ bạn nên cần thêm $1$ xe. \\ Số xe là $4+1=5$ \\ Bước 2, nhân để tính tiền (Bài 5). \\ $5\cdot 800=4\,000$ (nghìn đồng)}
+\cherry{Đến lượt cậu, \ten! Lần này đi thuyền.}
+\begin{thu}{$75$ bạn đi thuyền, mỗi thuyền chở $10$ bạn, thuê mỗi thuyền $50$ nghìn đồng. Tiền thuê thuyền ít nhất là?}
+\dung{$400$}{$75=10\cdot 7+5$, cần $7+1=8$ thuyền. Tiền thuê là $8\cdot 50=400$ (nghìn đồng).}
+\sai[k6-b5:2]{$350$}{$7$ thuyền chở $70$ bạn, còn $5$ bạn chưa có chỗ.}
+\sai{$3\,750$}{Tiền tính theo số thuyền, không theo số bạn.}
+\end{thu}
+\cherry{Mở két cuối bài nào! Câu trước giúp câu sau.}
+% Trò Két sắt (thử thách cuối bài): đếm phần tử → tính nhanh → chia có dư; không dùng lại phép tính đã gặp trong trạm.
+\hinhrieng{\hinhmau{ket-sat}{cau=Có $a$ số tự nhiên $n$ mà $3<n<8$, tìm $a$|4|3, 5; cau=$b=25\cdot 7\cdot a$, tìm $b$|700|70, 175; cau=$b$ bạn, xe $30$ chỗ thì cần mấy xe?|24|10, 23}}
+\lamhinh{Chọn đáp số từng câu để mở két!}{Két mở rồi! Cậu đã ôn xong từ Bài 1 đến Bài 5.}{Làm lần lượt, dùng đáp số câu trước.}
+\nhac{1}{Liệt kê các số $n$ lớn hơn $3$, nhỏ hơn $8$.}
+\nhac{2}{Ghép $25\cdot 4$ trước.}
+\nhac{3}{Chia $b$ cho $30$. Còn dư thì thêm một xe.}
+
+\begin{exfb}
+\vuasuc
+%@ a = ngaunhien(3, 9)
+%@ b = chon(6, 8, 9, 12, 15)
+%@ c = chon(100, 200)
+%@ dieukien: a*b < c && c != 2*a*b
+Mai mua ${{a}}$ quyển vở, mỗi quyển giá ${{b}}$ nghìn đồng. Mai đưa ${{c}}$ nghìn đồng. Mai được trả lại bao nhiêu nghìn đồng?
+\shortans{{{c-a*b}}}
+\saithuong{{{a*b}}}{Đó là tiền vở. Còn tiền trả lại thì sao?}
+\saithuong{{{c-a-b}}}{Mỗi quyển ${{b}}$ nghìn, mua ${{a}}$ quyển thì tiền vở tính bằng phép nhân.}
+\goiy{Tính tiền vở trước, rồi lấy tiền đưa trừ tiền vở.}
+\loigiai{Tiền vở là ${{a}}\cdot{{b}}={{a*b}}$ (nghìn đồng). Tiền trả lại là ${{c}}-{{a*b}}={{c-a*b}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+\vuasuc
+%@ b = ngaunhien(3, 6)
+%@ q = ngaunhien(6, 12)
+%@ r = ngaunhien(2, b - 1)
+Lớp có ${{b*q+r}}$ bạn, mỗi bàn ngồi ${{b}}$ bạn. Cần ít nhất bao nhiêu bàn?
+\choice{\True ${{q+1}}$}{${{q}}$ \sai{Còn ${{r}}$ bạn chưa có chỗ ngồi.}}{${{r}}$ \sai{Đó là số dư, tức số bạn còn lại.}}{${{q+r}}$ \sai{Số bạn còn lại chỉ cần thêm một bàn.}}
+\goiy{Chia số bạn cho ${{b}}$. Còn dư thì cần thêm một bàn.}
+\loigiai{${{b*q+r}}={{b}}\cdot{{q}}+{{r}}$. Xếp được ${{q}}$ bàn đủ ${{b}}$ bạn, còn ${{r}}$ bạn cần thêm $1$ bàn. Cần ít nhất ${{q+1}}$ bàn.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+%@ b = chon(12, 20, 24, 25)
+%@ c = ngaunhien(10, 40)
+%@ dieukien: c < a*b
+Cửa hàng nhập ${{a}}$ thùng sữa, mỗi thùng ${{b}}$ hộp. Cửa hàng đã bán ${{c}}$ hộp. Còn lại bao nhiêu hộp sữa?
+\shortans{{{a*b-c}}}
+\saithuong{{{a*b+c}}}{Đã bán thì số hộp bớt đi.}
+\saithuong{{{a*b}}}{Chưa trừ số hộp đã bán.}
+\goiy{Tính số hộp nhập về trước, rồi trừ số hộp đã bán.}
+\loigiai{Số hộp nhập về là ${{a}}\cdot{{b}}={{a*b}}$. Còn lại ${{a*b}}-{{c}}={{a*b-c}}$ (hộp).}
+\end{exfb}
+
+\begin{extf}
+%@ k = ngaunhien(4, 9)
+%@ q = ngaunhien(5, 12)
+%@ r = ngaunhien(1, k - 1)
+%@ dieukien: r != q && 2*r != k
+Cô có ${{k*q+r}}$ quyển vở, chia đều cho ${{k}}$ bạn sao cho mỗi bạn được nhiều nhất có thể. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Mỗi bạn được ${{q}}$ quyển}{Cô còn thừa ${{q}}$ quyển}{\True ${{k*q+r}}={{k}}\cdot{{q}}+{{r}}$}{Cô cần thêm ${{r}}$ quyển để mỗi bạn được thêm $1$ quyển}
+\goiy{Chia số vở cho số bạn, tìm thương và số dư.}
+\loigiai{${{k*q+r}}={{k}}\cdot{{q}}+{{r}}$ với ${{r}}<{{k}}$. Mỗi bạn được ${{q}}$ quyển, cô còn thừa ${{r}}$ quyển. Muốn mỗi bạn được thêm $1$ quyển thì cần ${{k}}$ quyển, tức cần thêm ${{k}}-{{r}}={{k-r}}$ quyển.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(6, 9)
+Có $4$ hộp kẹo, mỗi hộp $25$ gói, mỗi gói ${{a}}$ cái kẹo. Có tất cả bao nhiêu cái kẹo?
+\choice{\True ${{100*a}}$}{${{25*a}}$ \sai{Đó mới là số kẹo trong một hộp. Có $4$ hộp.}}{${{100+a}}$ \sai{Mỗi gói ${{a}}$ cái, nên nhân tiếp với ${{a}}$, không cộng.}}{${{29+a}}$ \sai{Tìm tổng số kẹo của nhiều hộp, nhiều gói thì nhân, không cộng.}}
+\goiy{Nhân ba số với nhau, ghép $4$ với $25$ cho tròn.}
+\loigiai{Số kẹo là $4\cdot 25\cdot{{a}}=(4\cdot 25)\cdot{{a}}=100\cdot{{a}}={{100*a}}$ (cái).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(11, 29)
+%@ p = chon(15, 18, 22, 25)
+Buổi sáng cửa hàng bán ${{a}}$ ki-lô-gam gạo, buổi chiều bán ${{40-a}}$ ki-lô-gam gạo. Mỗi ki-lô-gam giá ${{p}}$ nghìn đồng. Cả ngày cửa hàng thu được bao nhiêu nghìn đồng?
+\shortans{{{40*p}}}
+\saithuong{{{p*a+40-a}}}{Gạo bán buổi chiều cũng phải nhân với giá tiền.}
+\saithuong{{{40+p}}}{Tiền bán gạo là số ki-lô-gam nhân với giá, không phải cộng.}
+\goiy{Cộng số gạo hai buổi cho tròn chục trước, rồi nhân với giá.}
+\loigiai{${{p}}\cdot{{a}}+{{p}}\cdot{{40-a}}={{p}}\cdot({{a}}+{{40-a}})={{p}}\cdot 40={{40*p}}$ (nghìn đồng).}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(3, 9)
+%@ m = ngaunhien(2, 5)
+%@ x0 = ngaunhien(2, 12)
+%@ dieukien: a*x0 != x0 + 2*m && x0 != a && x0 != a*m && x0 != m
+Lan nghĩ một số. Lan nhân số đó với ${{a}}$ rồi cộng thêm ${{a*m}}$ thì được ${{a*(x0+m)}}$. Số Lan nghĩ là
+\choice{\True ${{x0}}$}{${{x0+2*m}}$ \sai{Lan cộng thêm ${{a*m}}$, nên phải trừ ${{a*m}}$ đi.}}{${{a*x0}}$ \sai{Đó là số Lan có sau khi nhân. Còn phải chia cho ${{a}}$.}}
+\goiy{Đi ngược lại. Bỏ phần cộng thêm trước, rồi mới bỏ phép nhân.}
+\loigiai{Số Lan có sau khi nhân là ${{a*(x0+m)}}-{{a*m}}={{a*x0}}$. Số Lan nghĩ là ${{a*x0}}:{{a}}={{x0}}$.}
+\end{ex}
+
+\begin{ex}
+Một năm có $365$ ngày. Năm đó có bao nhiêu tuần và còn dư mấy ngày?
+\choice{\True $52$ tuần, dư $1$ ngày}{$52$ tuần, dư $3$ ngày \sai{Tính lại $7\cdot 52$, rồi lấy $365$ trừ đi.}}{$51$ tuần, dư $8$ ngày \sai{Số dư phải nhỏ hơn số chia $7$.}}{$53$ tuần, dư $0$ ngày \sai{$7\cdot 53=371$, lớn hơn $365$.}}
+\goiy{Một tuần có $7$ ngày. Chia $365$ cho $7$, tìm thương và số dư.}
+\loigiai{$365=7\cdot 52+1$. Vậy năm đó có $52$ tuần và dư $1$ ngày.}
+\end{ex}
+\end{tram}

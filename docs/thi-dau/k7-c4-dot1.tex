@@ -1,0 +1,256 @@
+%%% grade: 7
+%%% phan: thi-dau
+%%% chuong: k7-c4
+%%% sort: 401
+\chude{Kho Thi đấu · Chương 4. Tam giác bằng nhau · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(30, 70)
+%@ b = ngaunhien(30, 70)
+%@ dieukien: a + b != 90 && a + b != 95 && 2*a + b != 180
+Bộ ba số đo nào sau đây có thể là số đo ba góc của một tam giác?
+\choice{\True ${{a}}^\circ$; ${{b}}^\circ$; ${{180-a-b}}^\circ$}
+{${{a}}^\circ$; ${{b}}^\circ$; ${{a+b}}^\circ$ \sai{Tổng ba số đo là ${{2*(a+b)}}^\circ$, khác $180^\circ$.}}
+{${{a}}^\circ$; ${{b}}^\circ$; ${{180-a}}^\circ$ \sai{Tổng ba số đo là ${{180+b}}^\circ$, vượt quá $180^\circ$.}}
+{${{a}}^\circ$; ${{b}}^\circ$; ${{190-a-b}}^\circ$ \sai{Tổng ba số đo là $190^\circ$, khác $180^\circ$.}}
+\loigiai{Tổng ba góc của một tam giác bằng $180^\circ$. Chỉ có ${{a}}^\circ+{{b}}^\circ+{{180-a-b}}^\circ=180^\circ$.}
+\end{ex}
+
+\begin{ex}
+Trong một tam giác cân, góc nào có thể là góc tù?
+\choice{\True Chỉ góc ở đỉnh}
+{Chỉ góc ở đáy \sai{Hai góc ở đáy bằng nhau; nếu chúng tù thì tổng hai góc đã vượt $180^\circ$.}}
+{Cả góc ở đỉnh và góc ở đáy \sai{Góc ở đáy không thể tù vì hai góc ở đáy bằng nhau, tổng phải nhỏ hơn $180^\circ$.}}
+{Không góc nào \sai{Góc ở đỉnh có thể tù, ví dụ góc ở đỉnh $120^\circ$, mỗi góc ở đáy $30^\circ$.}}
+\loigiai{Hai góc ở đáy bằng nhau và có tổng nhỏ hơn $180^\circ$, nên mỗi góc ở đáy nhỏ hơn $90^\circ$. Chỉ góc ở đỉnh có thể tù.}
+\end{ex}
+
+\begin{ex}
+Mỗi tam giác có ít nhất bao nhiêu góc nhọn?
+\choice{\True $2$}
+{$1$ \sai{Nếu chỉ có một góc nhọn thì hai góc còn lại đều không nhỏ hơn $90^\circ$, tổng ba góc đã vượt $180^\circ$.}}
+{$3$ \sai{Tam giác vuông hoặc tam giác tù chỉ có hai góc nhọn.}}
+{$0$ \sai{Tổng ba góc bằng $180^\circ$ nên không thể có hai góc từ $90^\circ$ trở lên.}}
+\loigiai{Một tam giác có nhiều nhất một góc vuông hoặc tù (hai góc như vậy đã có tổng ít nhất $180^\circ$). Vậy có ít nhất $2$ góc nhọn.}
+\end{ex}
+
+\begin{ex}
+Hai tam giác vuông có thêm điều kiện nào sau đây thì CHƯA chắc bằng nhau?
+\choice{\True Hai góc nhọn bằng nhau từng đôi một}
+{Hai cạnh góc vuông bằng nhau từng đôi một \sai{Đây là trường hợp hai cạnh góc vuông, hai tam giác bằng nhau.}}
+{Cạnh huyền và một góc nhọn bằng nhau từng đôi một \sai{Đây là trường hợp cạnh huyền – góc nhọn, hai tam giác bằng nhau.}}
+{Cạnh huyền và một cạnh góc vuông bằng nhau từng đôi một \sai{Đây là trường hợp cạnh huyền – cạnh góc vuông, hai tam giác bằng nhau.}}
+\loigiai{Phóng to một tam giác vuông được tam giác vuông khác có các góc như cũ nhưng cạnh dài hơn. Chỉ biết các góc bằng nhau thì chưa đủ.}
+\end{ex}
+
+\begin{ex}
+Tam giác $ABC$ cân tại $A$. Đường trung trực của đoạn thẳng $BC$ luôn đi qua điểm nào?
+\choice{\True Điểm $A$}
+{Điểm $B$ \sai{Đường trung trực của $BC$ đi qua trung điểm của $BC$ và vuông góc với $BC$, không đi qua $B$.}}
+{Trung điểm của $AB$ \sai{Trung điểm của $AB$ nói chung không cách đều $B$ và $C$.}}
+{Không đi qua đỉnh nào của tam giác \sai{$AB=AC$ nên $A$ cách đều $B$, $C$, do đó $A$ nằm trên đường trung trực của $BC$.}}
+\loigiai{Tam giác $ABC$ cân tại $A$ nên $AB=AC$. Điểm cách đều hai đầu mút của đoạn thẳng thì nằm trên đường trung trực của đoạn thẳng đó, nên $A$ thuộc đường trung trực của $BC$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 20)
+%@ b = ngaunhien(3, 25)
+%@ dieukien: b < 2*a && b != a && b != 2*a - b
+Tam giác $ABC$ cân tại $A$ có chu vi ${{2*a+b}}$ cm và cạnh đáy $BC={{b}}$ cm. Tính độ dài $AB$ (đơn vị: cm).
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là tổng hai cạnh bên $AB+AC$. Hai cạnh bên bằng nhau nên mỗi cạnh bằng một nửa.}
+\loigiai{$AB+AC={{2*a+b}}-{{b}}={{2*a}}$ (cm). Vì $AB=AC$ nên $AB={{2*a}}:2={{a}}$ (cm).}
+\end{exfb}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ x = ngaunhien(25, 80)
+%@ dieukien: x != 60
+Điểm $M$ nằm trên đường trung trực của đoạn thẳng $AB$ ($M$ không thuộc $AB$), $\widehat{MAB}={{x}}^\circ$. Tính số đo $\widehat{AMB}$ (đơn vị: độ).
+\shortans{{{180-2*x}}}
+\saithuong{{{x}}}{Đó là $\widehat{MBA}$ (bằng $\widehat{MAB}$). Góc cần tìm là góc ở đỉnh $M$.}
+\saithuong{{{180-x}}}{Tam giác $MAB$ có hai góc ở đáy cùng bằng ${{x}}^\circ$, phải trừ cả hai.}
+\loigiai{$M$ thuộc đường trung trực của $AB$ nên $MA=MB$, tam giác $MAB$ cân tại $M$. Do đó $\widehat{MBA}=\widehat{MAB}={{x}}^\circ$ và $\widehat{AMB}=180^\circ-2\cdot{{x}}^\circ={{180-2*x}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{Hai tam giác có ba góc bằng nhau từng đôi một thì bằng nhau. \sai{Phóng to một tam giác được tam giác có ba góc như cũ nhưng các cạnh dài hơn.}}
+{Hai tam giác có chu vi bằng nhau thì bằng nhau. \sai{Tam giác có ba cạnh $3$, $4$, $5$ và tam giác có ba cạnh $4$, $4$, $4$ cùng chu vi $12$ nhưng không bằng nhau.}}
+{\True Hai tam giác bằng nhau thì có chu vi bằng nhau.}
+{\True Hai tam giác vuông có hai cạnh góc vuông bằng nhau từng đôi một thì bằng nhau.}
+\loigiai{Hai tam giác bằng nhau có các cạnh tương ứng bằng nhau nên chu vi bằng nhau, nhưng điều ngược lại sai. Ba góc bằng nhau cũng chưa đủ. Hai cạnh góc vuông bằng nhau là một trường hợp bằng nhau của tam giác vuông.}
+\end{extf}
+
+\begin{ex}
+%@ b = ngaunhien(50, 80)
+%@ dieukien: b != 60
+Tam giác $ABC$ cân tại $A$ có $\widehat{B}={{b}}^\circ$. Kẻ $BH$ vuông góc với $AC$ tại $H$ ($H$ nằm trên cạnh $AC$). Số đo $\widehat{HBC}$ là
+\choice{\True ${{90-b}}^\circ$}
+{${{b}}^\circ$ \sai{Đó là $\widehat{ABC}$. $\widehat{HBC}$ nằm trong tam giác $HBC$ vuông tại $H$.}}
+{${{180-2*b}}^\circ$ \sai{Đó là $\widehat{A}$.}}
+{${{2*b-90}}^\circ$ \sai{Đó là $\widehat{ABH}$, tính trong tam giác $ABH$ vuông tại $H$.}}
+\loigiai{$\widehat{C}=\widehat{B}={{b}}^\circ$. Tam giác $HBC$ vuông tại $H$ nên $\widehat{HBC}=90^\circ-\widehat{C}={{90-b}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+Hai tam giác $ABC$ và $DEF$ có các cặp yếu tố bằng nhau như sau. Nối mỗi dữ kiện với trường hợp để kết luận $\triangle ABC=\triangle DEF$.
+\pair{$AB=DE$, $BC=EF$, $CA=FD$}{c.c.c}
+\pair{$AB=DE$, $\widehat{B}=\widehat{E}$, $BC=EF$}{c.g.c}
+\pair{$\widehat{B}=\widehat{E}$, $BC=EF$, $\widehat{C}=\widehat{F}$}{g.c.g}
+\pair{$\widehat{A}=\widehat{D}=90^\circ$, $BC=EF$, $AB=DE$}{cạnh huyền – cạnh góc vuông}
+\loigiai{Ba cặp cạnh: c.c.c. Hai cạnh và góc xen giữa ($\widehat{B}$ xen giữa $AB$, $BC$): c.g.c. Một cạnh và hai góc kề ($\widehat{B}$, $\widehat{C}$ kề $BC$): g.c.g. Hai tam giác vuông có cạnh huyền $BC=EF$ và cạnh góc vuông $AB=DE$: cạnh huyền – cạnh góc vuông.}
+\end{exmatch}
+
+\begin{ex}
+Nếu $\triangle ABC=\triangle ACB$ thì
+\choice{\True tam giác $ABC$ cân tại $A$}
+{tam giác $ABC$ cân tại $B$ \sai{$B$ ứng với $C$ nên cạnh $AB$ ứng với $AC$, tức là $AB=AC$; tam giác cân tại $A$.}}
+{tam giác $ABC$ vuông tại $A$ \sai{Đẳng thức chỉ cho $AB=AC$ và $\widehat{B}=\widehat{C}$, không cho góc vuông.}}
+{cách viết sai vì một tam giác không thể bằng chính nó \sai{Mỗi tam giác bằng chính nó. Ở đây đỉnh $B$ ứng với $C$, cho biết thêm $AB=AC$.}}
+\loigiai{$\triangle ABC=\triangle ACB$ cho $A\leftrightarrow A$, $B\leftrightarrow C$, $C\leftrightarrow B$, nên $AB=AC$ (cạnh tương ứng). Vậy tam giác $ABC$ cân tại $A$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(3, 15)
+Tam giác $ABC$ vuông tại $A$ và tam giác $ABD$ vuông tại $A$, hai điểm $C$, $D$ nằm khác phía đối với đường thẳng $AB$, $\widehat{ABC}=\widehat{ABD}$ và $AC={{a}}$ cm. Tính độ dài $CD$ (đơn vị: cm).
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là $AC$ (hoặc $AD$). $CD$ gồm cả hai đoạn $AC$ và $AD$.}
+\loigiai{Hai tam giác vuông $ABC$, $ABD$ có cạnh góc vuông $AB$ chung và góc nhọn kề $\widehat{ABC}=\widehat{ABD}$ nên $\triangle ABC=\triangle ABD$, suy ra $AD=AC={{a}}$ cm. Vì $AC\perp AB$, $AD\perp AB$ và $C$, $D$ khác phía đối với $AB$ nên $C$, $A$, $D$ thẳng hàng, $A$ nằm giữa $C$ và $D$. Vậy $CD={{a}}+{{a}}={{2*a}}$ (cm).}
+\end{exfb}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ k = ngaunhien(15, 70)
+%@ dieukien: k != 30
+Tam giác $ABC$ có $\widehat{A}={{2*k}}^\circ$. Tia phân giác của $\widehat{B}$ và tia phân giác của $\widehat{C}$ cắt nhau tại $I$. Tính số đo $\widehat{BIC}$ (đơn vị: độ).
+\shortans{{{90+k}}}
+\saithuong{{{90-k}}}{Đó là $\widehat{IBC}+\widehat{ICB}$. Còn phải lấy $180^\circ$ trừ đi.}
+\saithuong{{{180-2*k}}}{Đó là $\widehat{B}+\widehat{C}$.}
+\loigiai{$\widehat{B}+\widehat{C}=180^\circ-{{2*k}}^\circ={{180-2*k}}^\circ$ nên $\widehat{IBC}+\widehat{ICB}={{90-k}}^\circ$. Trong tam giác $IBC$, $\widehat{BIC}=180^\circ-{{90-k}}^\circ={{90+k}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+%@ x = ngaunhien(20, 70)
+%@ dieukien: x != 45
+Tam giác $ABC$ vuông tại $A$ và tam giác $DEF$ vuông tại $D$ có $BC=EF$, $\widehat{B}={{x}}^\circ$, $\widehat{F}={{90-x}}^\circ$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\widehat{E}={{x}}^\circ$}
+{\True $\triangle ABC=\triangle DEF$ (cạnh huyền – góc nhọn)}
+{$\triangle ABC=\triangle DFE$ \sai{$\widehat{B}={{x}}^\circ$ ứng với $\widehat{E}={{x}}^\circ$, không ứng với $\widehat{F}={{90-x}}^\circ$.}}
+{\True $AC=DF$}
+\loigiai{Tam giác $DEF$ vuông tại $D$ nên $\widehat{E}=90^\circ-{{90-x}}^\circ={{x}}^\circ=\widehat{B}$. Hai tam giác vuông có cạnh huyền $BC=EF$ và góc nhọn $\widehat{B}=\widehat{E}$ nên $\triangle ABC=\triangle DEF$, suy ra $AC=DF$.}
+\end{extf}
+
+\begin{extf}
+%@ k = ngaunhien(15, 70)
+%@ dieukien: k != 45
+Tam giác $ABC$ cân tại $A$ có $\widehat{BAC}={{2*k}}^\circ$, $M$ là trung điểm của $BC$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\triangle ABM=\triangle ACM$}
+{\True $\widehat{BAM}={{k}}^\circ$}
+{\True $AM\perp BC$}
+{$\widehat{ABM}={{k}}^\circ$ \sai{$\widehat{ABM}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$.}}
+\loigiai{$AB=AC$, $MB=MC$, $AM$ chung nên $\triangle ABM=\triangle ACM$ (c.c.c). Suy ra $\widehat{BAM}=\widehat{CAM}={{k}}^\circ$ và $\widehat{AMB}=\widehat{AMC}$; hai góc này kề bù nên mỗi góc $90^\circ$, tức là $AM\perp BC$. $\widehat{ABM}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$.}
+\end{extf}
+
+\begin{exsd}
+Cho $\widehat{xOy}$ (khác góc bẹt). Trên tia $Ox$ lấy hai điểm $A$, $C$, trên tia $Oy$ lấy hai điểm $B$, $D$ sao cho $OA=OB$, $OC=OD$. Chứng minh $AD=BC$.
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\coordinate (A) at (2,0);
+\coordinate (C) at (4,0);
+\coordinate (B) at (1.53,1.29);
+\coordinate (D) at (3.06,2.57);
+\draw (O)--(5,0) node[right]{$x$};
+\draw (O)--(3.6,3.02) node[above]{$y$};
+\draw (A)--(D);
+\draw (B)--(C);
+\fill (O) circle (1.5pt) node[left]{$O$};
+\fill (A) circle (1.5pt) node[below]{$A$};
+\fill (C) circle (1.5pt) node[below]{$C$};
+\fill (B) circle (1.5pt) node[above left]{$B$};
+\fill (D) circle (1.5pt) node[above left]{$D$};
+\end{tikzpicture}
+\nut{1}{$AD=BC$}{hai cạnh tương ứng}
+\nut{2}[1]{$\triangle OAD=\triangle OBC$}{c.g.c}
+\nut{3}[2]{$OA=OB$}{giả thiết}
+\nut{4}[2]{$\widehat{O}$ là góc chung}{}
+\nut{5}[2]{$OD=OC$}{giả thiết}
+\an{2,4}
+\anly{2}
+\nhieu{$\triangle OAD=\triangle OCB$}{$A$ ứng với $B$ (vì $OA=OB$), $D$ ứng với $C$. Phải viết $\triangle OAD=\triangle OBC$.}
+\nhieu{$\widehat{OAD}=\widehat{OBC}$}{Đó là hệ quả khi đã có hai tam giác bằng nhau, không phải điều kiện để chứng minh chúng bằng nhau.}
+\nhieuly{c.c.c}{Chưa biết $AD=BC$ (đó là điều phải chứng minh) nên không dùng được c.c.c.}
+\nhieuly{g.c.g}{Mới có một cặp góc bằng nhau là $\widehat{O}$.}
+\loigiai{Xét $\triangle OAD$ và $\triangle OBC$ có $OA=OB$, $\widehat{O}$ chung, $OD=OC$. Góc $\widehat{O}$ xen giữa hai cạnh nên $\triangle OAD=\triangle OBC$ (c.g.c), suy ra $AD=BC$.}
+\end{exsd}
+
+\begin{ex}
+Tứ giác $ABCD$ có $AB=AD$, $CB=CD$; hai đường chéo $AC$, $BD$ cắt nhau tại $O$ (hình). Từ giả thiết, chứng minh được bao nhiêu cặp tam giác bằng nhau trên hình?
+\begin{tikzpicture}
+\coordinate (A) at (0,2.4);
+\coordinate (B) at (-1.8,0);
+\coordinate (C) at (0,-1.2);
+\coordinate (D) at (1.8,0);
+\coordinate (O) at (0,0);
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C);
+\draw (B)--(D);
+\fill (A) circle (1.5pt) node[above]{$A$};
+\fill (B) circle (1.5pt) node[left]{$B$};
+\fill (C) circle (1.5pt) node[below]{$C$};
+\fill (D) circle (1.5pt) node[right]{$D$};
+\node at (0.25,-0.25) {$O$};
+\end{tikzpicture}
+\choice{\True $3$}
+{$1$ \sai{Ngoài $\triangle ABC=\triangle ADC$ còn hai cặp tam giác nhỏ quanh $O$.}}
+{$2$ \sai{Từ $\triangle ABC=\triangle ADC$ chứng minh được cả $\triangle ABO=\triangle ADO$ và $\triangle CBO=\triangle CDO$.}}
+{$4$ \sai{$\triangle ABD$ và $\triangle CBD$ có $AB\ne CB$ (nói chung) nên không bằng nhau.}}
+\loigiai{$\triangle ABC=\triangle ADC$ (c.c.c) nên $\widehat{BAO}=\widehat{DAO}$, $\widehat{BCO}=\widehat{DCO}$. Khi đó $\triangle ABO=\triangle ADO$ (c.g.c) và $\triangle CBO=\triangle CDO$ (c.g.c). Có $3$ cặp.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Cho hình vẽ, $Ax\parallel By$ (hai tia $Ax$, $By$ nằm cùng phía đối với đường thẳng $AB$). Tia phân giác của $\widehat{xAB}$ và tia phân giác của $\widehat{ABy}$ cắt nhau tại $C$. Số đo $\widehat{ACB}$ là
+\begin{tikzpicture}
+\coordinate (A) at (0.8,2.4);
+\coordinate (B) at (0,0);
+\coordinate (C) at (1.67,1.2);
+\draw (A)--(4.6,2.4) node[right]{$x$};
+\draw (B)--(4.6,0) node[right]{$y$};
+\draw (A)--(B);
+\draw (A)--(C)--(B);
+\fill (A) circle (1.5pt) node[above]{$A$};
+\fill (B) circle (1.5pt) node[below]{$B$};
+\fill (C) circle (1.5pt) node[right]{$C$};
+\end{tikzpicture}
+\goiy{Tính tổng $\widehat{xAB}+\widehat{ABy}$ trước.}
+\choice{\True $90^\circ$}
+{$45^\circ$ \sai{$\widehat{CAB}+\widehat{CBA}=90^\circ$. Góc $\widehat{ACB}$ bằng $180^\circ$ trừ tổng đó, không phải một nửa của nó.}}
+{$60^\circ$ \sai{Không có lí do để ba góc của tam giác $ABC$ bằng nhau.}}
+{Chưa đủ dữ kiện vì chưa biết số đo $\widehat{xAB}$ \sai{Dù $\widehat{xAB}$ bằng bao nhiêu, $\widehat{xAB}+\widehat{ABy}$ luôn bằng $180^\circ$ nên kết quả không đổi.}}
+\loigiai{$Ax\parallel By$ và hai góc $\widehat{xAB}$, $\widehat{ABy}$ nằm cùng phía đối với $AB$ nên $\widehat{xAB}+\widehat{ABy}=180^\circ$ (góc kề bù với $\widehat{xAB}$ và $\widehat{ABy}$ là hai góc so le trong nên bằng nhau). Do đó $\widehat{CAB}+\widehat{CBA}=90^\circ$. Trong tam giác $ABC$, $\widehat{ACB}=180^\circ-90^\circ=90^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(10, 25)
+%@ dieukien: k != 18
+Tam giác $ABC$ cân tại $A$ có $\widehat{A}={{2*k}}^\circ$. Trên cạnh $AC$ lấy điểm $D$ sao cho $BD=BC$. Tính số đo $\widehat{ABD}$ (đơn vị: độ).
+\goiy{Tam giác $BDC$ cân tại đỉnh nào?}
+\shortans{{{90-3*k}}}
+\saithuong{{{2*k}}}{Đó là $\widehat{DBC}$. Góc cần tìm là $\widehat{ABC}-\widehat{DBC}$.}
+\loigiai{$\widehat{ABC}=\widehat{C}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$. Tam giác $BDC$ cân tại $B$ nên $\widehat{BDC}=\widehat{C}={{90-k}}^\circ$, suy ra $\widehat{DBC}=180^\circ-2\cdot{{90-k}}^\circ={{2*k}}^\circ$. Vậy $\widehat{ABD}={{90-k}}^\circ-{{2*k}}^\circ={{90-3*k}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ j = ngaunhien(5, 30)
+Tam giác $ABC$ có $\widehat{B}-\widehat{C}={{2*j}}^\circ$. Tia phân giác của $\widehat{A}$ cắt $BC$ tại $D$. Tính $\widehat{ADC}-\widehat{ADB}$ (đơn vị: độ).
+\goiy{Tính mỗi góc $\widehat{ADC}$, $\widehat{ADB}$ theo $\widehat{B}$ (hoặc $\widehat{C}$) và $\dfrac{1}{2}\widehat{A}$.}
+\shortans{{{2*j}}}
+\saithuong{{{j}}}{Tia phân giác chia đôi $\widehat{A}$, không chia đôi hiệu $\widehat{B}-\widehat{C}$.}
+\loigiai{Trong tam giác $ADC$, $\widehat{ADC}=180^\circ-\widehat{C}-\dfrac{1}{2}\widehat{A}$. Trong tam giác $ADB$, $\widehat{ADB}=180^\circ-\widehat{B}-\dfrac{1}{2}\widehat{A}$. Trừ vế theo vế được $\widehat{ADC}-\widehat{ADB}=\widehat{B}-\widehat{C}={{2*j}}^\circ$.}
+\end{exfb}

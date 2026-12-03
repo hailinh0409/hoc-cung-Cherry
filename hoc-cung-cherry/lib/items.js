@@ -101,7 +101,7 @@ const SVG0=()=>'';
  {id:'glass-kinhlua',slot:'glass',name:'Kính lửa',txt:'Đúng 20 câu liên tiếp',cond:p=>(p.stats.maxCombo||0)>=20},
  {id:'hat-nguyetquevang',slot:'hat',name:'Vòng nguyệt quế vàng',txt:'Chuỗi 30 ngày học',cond:p=>(p.st.best_streak||0)>=30},
  {id:'acc-huyhieusua',slot:'acc',name:'Huy hiệu Thợ sửa sai',txt:'Gạch 50 câu khỏi danh sách câu sai',cond:p=>(p.stats.cleared||0)>=50},
- {id:'frame-thap',slot:'frame',name:'Khung đỉnh tháp',txt:'Qua đỉnh 5 chủ đề',cond:p=>(p.stats.top||0)>=5},
+ {id:'frame-thap',slot:'frame',name:'Khung về đích',txt:'Qua trạm cuối của 5 bài',cond:p=>(p.stats.top||0)>=5},
  {id:'bg-bangden',slot:'bg',name:'Nền bảng đen',txt:'30 màn không sai câu nào',cond:p=>(p.stats.perfect||0)>=30}]
  .forEach(x=>addI({...x,rar:3,price:0,special:true,svg:SVG0}));
 const SLOTS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['frame','Khung'],['bg','Nền'],['title','Danh hiệu'],['special','Đặc biệt']];

@@ -168,5 +168,5 @@ Thầy chọn: sửa dấu ":" chỗ dễ nhầm nhất; thêm hình theo bảng
   - **Gỡ 2 hình phân loại ở k7-b17.** Hình `phan-loai` chỉ hợp với thẻ công thức; thẻ chữ tiếng Việt hiện xám trên nền đỏ, khó đọc.
   - k9-b3 trạm 3 bỏ qua vì nghiệm (22; 18) ra ngoài lưới tọa độ.
   - Còn 12 trạm chưa có hình: số La Mã, chu kì, máy tính cầm tay, đặt ẩn… Một số trạm trong đó sẽ có ảnh đời sống.
-- **Ảnh đời sống**: đã có lệnh `\anh` (cú pháp ở `docs/ban-do-tram/cu-phap.md`, test `tests/anh-tinh-huong.test.mjs`). Codex hết lượt tới 12:04, đã hẹn vẽ lại lúc 12:06.
+- **Ảnh đời sống**: đã có lệnh `\anh` (cú pháp ở `docs/ban-do-tram/cu-phap.md`, test `tests/anh-tinh-huong.test.mjs`). Đã gắn 10 ảnh (Codex vẽ; bản gốc ở `assets/tinh-huong/`, bản dùng 600×400 ở `public/tinh-huong/`, mỗi file 7–24 KB, tổng 136 KB) vào màn mở bài trạm 1 của k6-b4, k6-b5, k7-b2, k7-b14, k7-b17, k8-b15, k8-b16, k9-b1, k9-b11, k9-b12. Ảnh tải riêng khi mở trạm, không làm nặng `app.html`.
 - `kiem-tram` không còn báo nhầm dấu ":" ngay trước xuống dòng `\`, và bỏ qua tham số dạng `dong1=…`.

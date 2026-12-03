@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { pickStudent, verify } from '@/lib/accounts';
 import { hashSecret } from '@/lib/secret';
 import { json, fail } from '@/lib/session';

@@ -1,0 +1,225 @@
+%%% slug: lop7-c1-kho-thi-dau-chuong-1-so-huu-ti-dot-2
+%%% grade: 7
+%%% phan: thi-dau
+%%% chuong: k7-c1
+%%% sort: 102
+%%% nguon: Claude – cố vấn Toán (chờ thầy duyệt)
+\chude{Kho Thi đấu · Chương 1. Số hữu tỉ · đợt 2}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Đẳng thức $\left(-\dfrac{2}{3}+\dfrac{1}{5}\right)+\dfrac{4}{5}=-\dfrac{2}{3}+\left(\dfrac{1}{5}+\dfrac{4}{5}\right)$ thể hiện tính chất nào của phép cộng số hữu tỉ?
+\choice{\True Tính chất kết hợp}
+{Tính chất giao hoán \sai{Giao hoán là đổi chỗ các số hạng. Ở đây thứ tự các số hạng giữ nguyên, chỉ đổi cách nhóm.}}
+{Tính chất phân phối của phép nhân đối với phép cộng \sai{Trong đẳng thức không có phép nhân.}}
+{Cộng với số $0$ \sai{Không có số hạng nào bằng $0$.}}
+\loigiai{Hai vế có cùng các số hạng theo cùng thứ tự, chỉ khác cách nhóm, đúng dạng $(a+b)+c=a+(b+c)$. Đó là tính chất kết hợp.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ k = chon(2, 4, 5)
+Tính $-{{a}}{,}{{b}}:{{ps(1, k)}}$.
+\shortans{{{-(10*a+b)*k/10}}}
+\saithuong{{{-(10*a+b)/(10*k)}}}{Chia cho ${{ps(1, k)}}$ là nhân với ${{k}}$, không phải chia cho ${{k}}$.}
+\saithuong{{{(10*a+b)*k/10}}}{Số âm chia cho số dương thì được số âm.}
+\loigiai{$-{{a}}{,}{{b}}:{{ps(1, k)}}=-{{a}}{,}{{b}}\cdot{{k}}={{-(10*a+b)*k/10}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ b = chon(2, 4, 5)
+%@ a = ngaunhien(1, 9)
+%@ dieukien: ucln(a, b) == 1
+Số nào sau đây không bằng $-\dfrac{{{a}}}{{{b}}}$?
+\choice{\True $-\dfrac{-{{a}}}{{{b}}}$}
+{$\dfrac{{{a}}}{-{{b}}}$ \sai{Đổi dấu cả tử và mẫu thì được phân số bằng nó, $\dfrac{{{a}}}{-{{b}}}=\dfrac{-{{a}}}{{{b}}}=-\dfrac{{{a}}}{{{b}}}$.}}
+{${{-a/b}}$ \sai{Chia ${{a}}$ cho ${{b}}$ được ${{a/b}}$, nên $-\dfrac{{{a}}}{{{b}}}={{-a/b}}$.}}
+{$\dfrac{{{-2*a}}}{{{2*b}}}$ \sai{Nhân cả tử và mẫu của $\dfrac{-{{a}}}{{{b}}}$ với $2$ thì được phân số bằng nó.}}
+\loigiai{$-\dfrac{-{{a}}}{{{b}}}=\dfrac{{{a}}}{{{b}}}>0$, còn $-\dfrac{{{a}}}{{{b}}}<0$. Ba số còn lại đều bằng $-\dfrac{{{a}}}{{{b}}}$.}
+\end{ex}
+
+\begin{extf}
+Mỗi khẳng định sau về cách viết và so sánh số hữu tỉ đúng hay sai?
+\choiceTF{\True $-0{,}5=-\dfrac{1}{2}$}
+{$\dfrac{-3}{4}>\dfrac{-3}{5}$ \sai{$\dfrac{-3}{4}=-0{,}75$ và $\dfrac{-3}{5}=-0{,}6$. Vì $-0{,}75<-0{,}6$ nên $\dfrac{-3}{4}<\dfrac{-3}{5}$.}}
+{$-1\dfrac{1}{2}=-1+\dfrac{1}{2}$ \sai{Dấu trừ đứng trước cả hỗn số, $-1\dfrac{1}{2}=-\left(1+\dfrac{1}{2}\right)=-1-\dfrac{1}{2}$.}}
+{\True $\dfrac{2}{-3}<0$}
+\loigiai{$-0{,}5=-\dfrac{5}{10}=-\dfrac{1}{2}$. $\dfrac{-3}{4}=-\dfrac{15}{20}<-\dfrac{12}{20}=\dfrac{-3}{5}$. $-1\dfrac{1}{2}=-\dfrac{3}{2}$, còn $-1+\dfrac{1}{2}=-\dfrac{1}{2}$. $\dfrac{2}{-3}=-\dfrac{2}{3}<0$.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 4)
+Số nghịch đảo của $-{{a}}{,}5$ là số nào? (viết dạng a/b)
+\shortans{{{ps(-2, 2*a+1)}}}
+\saithuong{{{ps(2*a+1, 2)}}}{Đó là số đối. Số nghịch đảo của $x$ là số $y$ sao cho $x\cdot y=1$.}
+\saithuong{{{ps(2, 2*a+1)}}}{Tích hai số nghịch đảo bằng $1$, nên hai số đó cùng dấu.}
+\loigiai{$-{{a}}{,}5={{ps(-(2*a+1), 2)}}$ nên số nghịch đảo là ${{ps(-2, 2*a+1)}}$.}
+\end{exfb}
+
+\begin{ex}
+%@ p = ngaunhien(2, 5)
+%@ q = ngaunhien(3, 7)
+%@ n = ngaunhien(3, 6)
+%@ dieukien: p < q && ucln(p, q) == 1
+Viết $\dfrac{{{p}}^{ {{n}} }}{{{q}}^{ {{n}} }}$ dưới dạng lũy thừa của một số hữu tỉ.
+\choice{\True $\left(\dfrac{{{p}}}{{{q}}}\right)^{ {{n}} }$}
+{$\left(\dfrac{{{p}}}{{{q}}}\right)^{ {{2*n}} }$ \sai{Không cộng số mũ của tử với số mũ của mẫu.}}
+{$\left(\dfrac{{{q}}}{{{p}}}\right)^{ {{n}} }$ \sai{Giữ nguyên tử và mẫu, không đảo ngược phân số.}}
+{${{n}}\cdot\dfrac{{{p}}}{{{q}}}$ \sai{Lũy thừa là nhân lặp lại, không phải nhân với số mũ.}}
+\loigiai{$\dfrac{{{p}}^{ {{n}} }}{{{q}}^{ {{n}} }}=\dfrac{{{p}}\cdot{{p}}\cdots{{p}}}{{{q}}\cdot{{q}}\cdots{{q}}}=\left(\dfrac{{{p}}}{{{q}}}\right)^{ {{n}} }$ (mỗi tích có ${{n}}$ thừa số).}
+\end{ex}
+
+\man{2}{Thông hiểu}
+
+\begin{exmatch}
+Nối mỗi phép tính với kết quả của nó.
+\pair{$-\dfrac{1}{2}+\dfrac{2}{3}$}{$\dfrac{1}{6}$}
+\pair{$-\dfrac{1}{2}-\dfrac{2}{3}$}{$-\dfrac{7}{6}$}
+\pair{$-\dfrac{1}{2}\cdot\dfrac{2}{3}$}{$-\dfrac{1}{3}$}
+\pair{$-\dfrac{1}{2}:\dfrac{2}{3}$}{$-\dfrac{3}{4}$}
+\loigiai{$-\dfrac{3}{6}+\dfrac{4}{6}=\dfrac{1}{6}$; $-\dfrac{3}{6}-\dfrac{4}{6}=-\dfrac{7}{6}$; $-\dfrac{1}{2}\cdot\dfrac{2}{3}=-\dfrac{2}{6}=-\dfrac{1}{3}$; $-\dfrac{1}{2}\cdot\dfrac{3}{2}=-\dfrac{3}{4}$.}
+\end{exmatch}
+
+\begin{ex}
+Phép tính nào sau đây đúng?
+\choice{\True $-\dfrac{1}{2}\cdot\dfrac{4}{3}=-\dfrac{2}{3}$}
+{$\dfrac{-1}{2}+\dfrac{3}{4}=\dfrac{2}{6}$ \sai{Không cộng tử với tử, mẫu với mẫu. Quy đồng mẫu được $-\dfrac{2}{4}+\dfrac{3}{4}=\dfrac{1}{4}$.}}
+{$\dfrac{3}{4}:\dfrac{1}{2}=\dfrac{3}{8}$ \sai{Chia cho $\dfrac{1}{2}$ là nhân với $2$, được $\dfrac{3}{2}$.}}
+{$-\dfrac{2}{3}-\dfrac{1}{3}=-\dfrac{1}{3}$ \sai{Hai số âm cộng lại vẫn âm và xa $0$ hơn, $-\dfrac{2}{3}-\dfrac{1}{3}=-1$.}}
+\loigiai{$-\dfrac{1}{2}\cdot\dfrac{4}{3}=-\dfrac{4}{6}=-\dfrac{2}{3}$. Các phép tính còn lại cho kết quả đúng là $\dfrac{1}{4}$, $\dfrac{3}{2}$ và $-1$.}
+\end{ex}
+
+\begin{exfb}
+%@ k = ngaunhien(3, 6)
+%@ m = ngaunhien(4, 9)
+%@ dieukien: k < m && 2*(k+m) != k*m
+Một chiếc bánh được chia cho ba bạn. An ăn ${{ps(1, k)}}$ chiếc bánh, Bình ăn ${{ps(1, m)}}$ chiếc bánh, Chi ăn phần còn lại. Chi ăn bao nhiêu phần chiếc bánh? (viết dạng a/b)
+\shortans{{{ps(k*m-k-m, k*m)}}}
+\saithuong{{{ps(k+m-2, k+m)}}}{Cộng ${{ps(1, k)}}+{{ps(1, m)}}$ phải quy đồng mẫu, không cộng tử với tử, mẫu với mẫu.}
+\saithuong{{{ps(k+m, k*m)}}}{Đó là phần An và Bình đã ăn. Chi ăn phần còn lại.}
+\loigiai{An và Bình ăn ${{ps(1, k)}}+{{ps(1, m)}}={{ps(k+m, k*m)}}$ chiếc bánh. Chi ăn $1-{{ps(k+m, k*m)}}={{ps(k*m-k-m, k*m)}}$ chiếc bánh.}
+\end{exfb}
+
+\begin{extf}
+Mỗi khẳng định sau về lũy thừa của số âm đúng hay sai?
+\choiceTF{$-2^4=(-2)^4$ \sai{$-2^4=-(2^4)=-16$, còn $(-2)^4=16$.}}
+{\True $\left(-1\dfrac{1}{2}\right)^2=\dfrac{9}{4}$}
+{\True $-(-0{,}1)^3=0{,}001$}
+{$(-1)^{2025}=1$ \sai{Số mũ $2025$ lẻ nên $(-1)^{2025}=-1$.}}
+\loigiai{$-2^4=-16$ và $(-2)^4=16$. $\left(-1\dfrac{1}{2}\right)^2=\left(-\dfrac{3}{2}\right)^2=\dfrac{9}{4}$. $(-0{,}1)^3=-0{,}001$ nên $-(-0{,}1)^3=0{,}001$. Số mũ lẻ nên $(-1)^{2025}=-1$.}
+\end{extf}
+
+\begin{ex}
+Với các số hữu tỉ $a$, $b$, $c$ trong đó $b\ne 0$ và $c\ne 0$, đẳng thức nào sau đây luôn đúng?
+\choice{\True $a:(b\cdot c)=a:b:c$}
+{$a:(b:c)=a:b:c$ \sai{Thử $a=1$, $b=1$, $c=2$. Vế trái bằng $1:\dfrac{1}{2}=2$, vế phải bằng $1:1:2=\dfrac{1}{2}$.}}
+{$a\cdot(b-c)=a\cdot b-c$ \sai{Phải nhân $a$ với cả $b$ và $c$, được $a\cdot b-a\cdot c$.}}
+{$(a+b):c=a+b:c$ \sai{Vế phải chỉ chia $b$ cho $c$. Thử $a=b=1$, $c=2$ thì vế trái bằng $1$, vế phải bằng $\dfrac{3}{2}$.}}
+\loigiai{Chia cho tích $b\cdot c$ là nhân với $\dfrac{1}{b\cdot c}=\dfrac{1}{b}\cdot\dfrac{1}{c}$, giống như chia lần lượt cho $b$ rồi cho $c$. Vậy $a:(b\cdot c)=a:b:c$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(2, 6)
+%@ c = ngaunhien(1, 5)
+%@ d = ngaunhien(2, 6)
+%@ dieukien: ucln(a, b) == 1 && ucln(c, d) == 1 && b != d
+Tìm $x$, biết $x+{{ps(a, b)}}$ bằng số đối của ${{ps(c, d)}}$ (viết dạng a/b).
+\shortans{{{ps(-c*b-a*d, b*d)}}}
+\saithuong{{{ps(c*b-a*d, b*d)}}}{Số đối của ${{ps(c, d)}}$ là ${{ps(-c, d)}}$, không phải ${{ps(c, d)}}$.}
+\saithuong{{{ps(a*d-c*b, b*d)}}}{Chuyển ${{ps(a, b)}}$ sang vế phải thì phải đổi dấu thành $-{{ps(a, b)}}$.}
+\loigiai{$x+{{ps(a, b)}}={{ps(-c, d)}}$ nên $x={{ps(-c, d)}}-{{ps(a, b)}}={{ps(-c*b-a*d, b*d)}}$.}
+\end{exfb}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 9)
+%@ dieukien: k != 2 && k != 3 && k != 6
+Tìm $x$, biết $\dfrac{x}{2}-\dfrac{x}{3}={{ps(1, k)}}$ (viết dạng a/b).
+\shortans{{{ps(6, k)}}}
+\saithuong{{{ps(k, 6)}}}{Từ $\dfrac{x}{6}={{ps(1, k)}}$ thì $x=6\cdot{{ps(1, k)}}$, không phải ${{k}}:6$.}
+\saithuong{{{ps(-1, k)}}}{$\dfrac{x}{2}-\dfrac{x}{3}=x\cdot\left(\dfrac{1}{2}-\dfrac{1}{3}\right)$, không phải $\dfrac{x}{2-3}$.}
+\loigiai{$\dfrac{x}{2}-\dfrac{x}{3}=x\cdot\left(\dfrac{1}{2}-\dfrac{1}{3}\right)=\dfrac{x}{6}$. Vậy $\dfrac{x}{6}={{ps(1, k)}}$, nên $x=6\cdot{{ps(1, k)}}={{ps(6, k)}}$.}
+\end{exfb}
+
+\begin{exsx}
+Tính $\left(-\dfrac{1}{2}\right)^2:\dfrac{3}{4}-\dfrac{2}{3}$. Sắp xếp các bước thành lời giải đúng.
+\buoc{$=\dfrac{1}{4}:\dfrac{3}{4}-\dfrac{2}{3}$}
+\buoc{$=\dfrac{1}{4}\cdot\dfrac{4}{3}-\dfrac{2}{3}$}
+\buoc{$=\dfrac{1}{3}-\dfrac{2}{3}$}
+\buoc{$=-\dfrac{1}{3}$}
+\nhieu{$=-\dfrac{1}{4}:\dfrac{3}{4}-\dfrac{2}{3}$}{Bình phương của một số âm là số dương, $\left(-\dfrac{1}{2}\right)^2=\dfrac{1}{4}$.}
+\nhieu{$=\dfrac{1}{4}:\dfrac{1}{12}$}{Phải chia trước, trừ sau. Không được tính $\dfrac{3}{4}-\dfrac{2}{3}$ trước.}
+\nhieu{$=\dfrac{1}{4}\cdot\dfrac{3}{4}-\dfrac{2}{3}$}{Chia cho $\dfrac{3}{4}$ là nhân với số nghịch đảo $\dfrac{4}{3}$.}
+\loigiai{Thứ tự là lũy thừa, rồi chia, rồi trừ. Kết quả bằng $-\dfrac{1}{3}$.}
+\end{exsx}
+
+\begin{ex}
+%@ c = ngaunhien(1, 7)
+%@ d = ngaunhien(2, 9)
+%@ dieukien: ucln(c, d) == 1
+Tìm $x$, biết $\left(-\dfrac{1}{2}\right)^3\cdot x={{ps(c, d)}}$.
+\choice{\True $x={{ps(-8*c, d)}}$}
+{$x={{ps(8*c, d)}}$ \sai{$\left(-\dfrac{1}{2}\right)^3=-\dfrac{1}{8}$ là số âm, nên $x$ là số âm.}}
+{$x={{ps(-c, 8*d)}}$ \sai{Tìm thừa số chưa biết thì lấy tích chia cho thừa số đã biết, không nhân.}}
+{$x={{ps(-2*c, 3*d)}}$ \sai{$\left(-\dfrac{1}{2}\right)^3$ là nhân $-\dfrac{1}{2}$ với chính nó ba lần, bằng $-\dfrac{1}{8}$, không phải $-\dfrac{3}{2}$.}}
+\loigiai{$\left(-\dfrac{1}{2}\right)^3=-\dfrac{1}{8}$, nên $x={{ps(c, d)}}:\left(-\dfrac{1}{8}\right)={{ps(c, d)}}\cdot(-8)={{ps(-8*c, d)}}$.}
+\end{ex}
+
+\begin{extf}
+Cho $a=-\dfrac{3}{4}$ và $b=\dfrac{2}{3}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $a+b<0$}
+{$a-b>0$ \sai{$a-b=-\dfrac{3}{4}-\dfrac{2}{3}=-\dfrac{17}{12}<0$.}}
+{\True $a\cdot b>a$}
+{$a^2<b^2$ \sai{$a^2=\dfrac{9}{16}=\dfrac{81}{144}$ và $b^2=\dfrac{4}{9}=\dfrac{64}{144}$, nên $a^2>b^2$.}}
+\loigiai{$a+b=-\dfrac{9}{12}+\dfrac{8}{12}=-\dfrac{1}{12}<0$. $a-b=-\dfrac{17}{12}<0$. $a\cdot b=-\dfrac{1}{2}$ và $-\dfrac{1}{2}>-\dfrac{3}{4}$. $a^2=\dfrac{81}{144}>\dfrac{64}{144}=b^2$.}
+\end{extf}
+
+\begin{ex}
+%@ a = ngaunhien(1, 3)
+%@ c = ngaunhien(1, 4)
+%@ d = ngaunhien(2, 5)
+%@ dieukien: c < d && ucln(c, d) == 1 && a*d != 4*c
+Một vòi nước chảy vào một bể chưa có nước. Sau ${{ps(a, 4)}}$ giờ, vòi chảy được ${{ps(c, d)}}$ bể. Nếu cứ chảy đều như vậy thì vòi chảy đầy bể trong bao lâu?
+\choice{\True ${{ps(a*d, 4*c)}}$ giờ}
+{${{ps(a*c, 4*d)}}$ giờ \sai{Đã nhân thời gian với phần bể. Phải chia thời gian cho phần bể.}}
+{${{ps(4*c, a*d)}}$ giờ \sai{Đã lấy phần bể chia cho thời gian. Đó là phần bể vòi chảy được trong $1$ giờ.}}
+{${{ps(a*(d-c), 4*c)}}$ giờ \sai{Đó là thời gian chảy nốt phần còn lại, chưa cộng thời gian đã chảy.}}
+\loigiai{Thời gian chảy đầy bể là ${{ps(a, 4)}}:{{ps(c, d)}}={{ps(a, 4)}}\cdot{{ps(d, c)}}={{ps(a*d, 4*c)}}$ giờ.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Cho số hữu tỉ $x=\dfrac{a-3}{4}$, trong đó $a$ là số nguyên. Số $x$ là số hữu tỉ âm khi và chỉ khi
+\goiy{Mẫu $4$ dương. Dấu của $x$ là dấu của tử.}
+\choice{\True $a<3$}
+{$a\le 3$ \sai{Với $a=3$ thì $x=0$, mà $0$ không là số hữu tỉ âm.}}
+{$a<0$ \sai{Thử $a=1$ thì $x=-\dfrac{1}{2}<0$ dù $a>0$.}}
+{$a>3$ \sai{Khi đó $a-3>0$ nên $x>0$.}}
+\loigiai{Mẫu $4>0$ nên $x<0$ khi và chỉ khi tử $a-3<0$, tức là $a<3$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ c = ngaunhien(-7, 7)
+%@ dieukien: c != 0
+Biết $x=-\dfrac{1}{2}$ thỏa mãn đẳng thức $a\cdot x{{+ps(c, 4)}}={{ps(c-2*a, 4)}}$. Tìm $a$.
+\goiy{Thay $x=-\dfrac{1}{2}$ vào đẳng thức rồi tìm $a$.}
+\shortans{{{a}}}
+\saithuong{{{-a}}}{$a\cdot\left(-\dfrac{1}{2}\right)=-\dfrac{a}{2}$. Khi chuyển vế cần giữ đúng dấu.}
+\loigiai{Thay $x=-\dfrac{1}{2}$ ta được $-\dfrac{a}{2}{{+ps(c, 4)}}={{ps(c-2*a, 4)}}$. Chuyển vế, $-\dfrac{a}{2}={{ps(c-2*a, 4)}}-\left({{ps(c, 4)}}\right)={{ps(-a, 2)}}$. Vậy $a={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+Cho số hữu tỉ $x$ thỏa mãn $-1<x<0$. Sắp xếp $x$, $x^2$, $x^3$ theo thứ tự tăng dần.
+\goiy{Thử với $x=-\dfrac{1}{2}$, rồi xem dấu và độ lớn của từng số.}
+\choice{\True $x$; $x^3$; $x^2$}
+{$x^3$; $x$; $x^2$ \sai{Thử $x=-\dfrac{1}{2}$ thì $x^3=-\dfrac{1}{8}$ lớn hơn $x=-\dfrac{1}{2}$.}}
+{$x$; $x^2$; $x^3$ \sai{$x^2$ là số dương còn $x^3$ là số âm, nên $x^3<x^2$.}}
+{$x^2$; $x^3$; $x$ \sai{$x^2>0$, còn $x$ và $x^3$ đều âm, nên $x^2$ lớn nhất.}}
+\loigiai{$x^2>0$, còn $x$ và $x^3=x\cdot x^2$ đều âm, nên $x^2$ lớn nhất. Vì $0<x^2<1$ nên $x^3=x\cdot x^2$ là số âm nằm gần $0$ hơn $x$ (ví dụ $x=-\dfrac{1}{2}$ thì $x^3=-\dfrac{1}{8}$), tức là $x<x^3$. Vậy $x<x^3<x^2$.}
+\end{ex}

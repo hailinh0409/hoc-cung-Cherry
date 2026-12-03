@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 import { toStatus, SPECIAL_TOPIC } from '@/lib/topics';
 import { errorText, parseBank } from '@/lib/latex';

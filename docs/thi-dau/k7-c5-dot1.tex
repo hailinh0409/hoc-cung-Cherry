@@ -1,0 +1,334 @@
+%%% grade: 7
+%%% phan: thi-dau
+%%% chuong: k7-c5
+%%% sort: 501
+\chude{Kho Thi đấu · Chương 5. Thu thập và biểu diễn dữ liệu · đợt 1}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ k = ngaunhien(2, 9)
+Một hình tròn được chia thành $20$ hình quạt nhỏ bằng nhau để vẽ biểu đồ hình quạt tròn. Phần "Đọc sách" gồm ${{k}}$ hình quạt nhỏ. Phần "Đọc sách" chiếm bao nhiêu phần trăm?
+\choice{\True ${{5*k}}\%$}
+{${{k}}\%$ \sai{Mỗi hình quạt nhỏ là $100\%:20=5\%$, không phải $1\%$.}}
+{${{10*k}}\%$ \sai{Hình tròn chia $20$ phần nên mỗi phần là $5\%$. Mỗi phần $10\%$ là khi chia $10$ phần.}}
+{${{100-5*k}}\%$ \sai{Đó là phần còn lại của hình tròn.}}
+\loigiai{Mỗi hình quạt nhỏ chiếm $100\%:20=5\%$. ${{k}}$ hình quạt nhỏ chiếm ${{k}}\cdot 5\%={{5*k}}\%$.}
+\end{ex}
+
+\begin{ex}
+Biểu đồ đoạn thẳng dưới đây biểu diễn số vé xem kịch lớp 7A bán được từ thứ Hai (T2) đến thứ Sáu (T6).
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.5,0);
+\draw[->] (0,0) -- (0,3.7) node[above] {\small Số vé};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,1.07) {\small $10$};
+\node[left] at (0,2.13) {\small $20$};
+\node[left] at (0,3.2) {\small $30$};
+\draw[thick, blue] (1,2.13) -- (2,2.67) -- (3,2.67) -- (4,1.92) -- (5,3.2);
+\fill[blue] (1,2.13) circle (1.6pt);
+\node[below] at (1,2.13) {\small $20$};
+\node[below] at (1,0) {\small T2};
+\fill[blue] (2,2.67) circle (1.6pt);
+\node[above] at (2,2.67) {\small $25$};
+\node[below] at (2,0) {\small T3};
+\fill[blue] (3,2.67) circle (1.6pt);
+\node[above] at (3,2.67) {\small $25$};
+\node[below] at (3,0) {\small T4};
+\fill[blue] (4,1.92) circle (1.6pt);
+\node[below] at (4,1.92) {\small $18$};
+\node[below] at (4,0) {\small T5};
+\fill[blue] (5,3.2) circle (1.6pt);
+\node[above] at (5,3.2) {\small $30$};
+\node[below] at (5,0) {\small T6};
+\end{tikzpicture}
+Trong khoảng nào số vé bán được không đổi?
+\choice{\True Từ thứ Ba đến thứ Tư}
+{Từ thứ Hai đến thứ Ba \sai{Đoạn này đi lên, số vé tăng từ $20$ lên $25$.}}
+{Từ thứ Tư đến thứ Năm \sai{Đoạn này đi xuống, số vé giảm từ $25$ còn $18$.}}
+{Từ thứ Năm đến thứ Sáu \sai{Đoạn này đi lên, số vé tăng từ $18$ lên $30$.}}
+\loigiai{Đoạn nối hai điểm của thứ Ba và thứ Tư nằm ngang (cùng $25$ vé) nên số vé không đổi.}
+\end{ex}
+
+\begin{ex}
+Dữ liệu nào sau đây là dữ liệu định tính sắp xếp được theo thứ tự?
+\choice{\True Mức độ hài lòng với bữa trưa (rất hài lòng, hài lòng, không hài lòng)}
+{Màu sắc yêu thích (đỏ, xanh, vàng) \sai{Đây là dữ liệu định tính nhưng các màu không có thứ tự trước sau.}}
+{Cân nặng của các bạn (kg) \sai{Cân nặng là số nên là dữ liệu định lượng.}}
+{Nơi sinh của các bạn \sai{Đây là dữ liệu định tính nhưng các nơi sinh không có thứ tự trước sau.}}
+\loigiai{Mức độ hài lòng không phải là số nên là dữ liệu định tính, và xếp được từ "không hài lòng" đến "rất hài lòng".}
+\end{ex}
+
+\begin{exfb}
+%@ y = ngaunhien(2010, 2016)
+%@ k = ngaunhien(5, 9)
+Biểu đồ đoạn thẳng biểu diễn số cây trường trồng được mỗi năm, từ năm ${{y}}$ đến năm ${{y+k}}$, mỗi năm một điểm. Biểu đồ có bao nhiêu điểm?
+\shortans{{{k+1}}}
+\saithuong{{{k}}}{Phải đếm cả năm ${{y}}$ và năm ${{y+k}}$.}
+\loigiai{Các năm ${{y}}; {{y+1}}; \ldots; {{y+k}}$ gồm ${{k}}+1={{k+1}}$ năm, mỗi năm một điểm, nên có ${{k+1}}$ điểm.}
+\end{exfb}
+
+\begin{ex}
+Biểu đồ đoạn thẳng dưới đây biểu diễn lượng mưa (mm) ở một địa phương từ tháng 5 (Th5) đến tháng 9 (Th9).
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.5,0);
+\draw[->] (0,0) -- (0,3.8) node[above] {\small Lượng mưa (mm)};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,1.1) {\small $100$};
+\node[left] at (0,2.2) {\small $200$};
+\node[left] at (0,3.3) {\small $300$};
+\draw[thick, blue] (1,0.99) -- (2,1.65) -- (3,2.53) -- (4,2.86) -- (5,1.87);
+\fill[blue] (1,0.99) circle (1.6pt);
+\node[below] at (1,0.99) {\small $90$};
+\node[below] at (1,0) {\small Th5};
+\fill[blue] (2,1.65) circle (1.6pt);
+\node[above] at (2,1.65) {\small $150$};
+\node[below] at (2,0) {\small Th6};
+\fill[blue] (3,2.53) circle (1.6pt);
+\node[above] at (3,2.53) {\small $230$};
+\node[below] at (3,0) {\small Th7};
+\fill[blue] (4,2.86) circle (1.6pt);
+\node[above] at (4,2.86) {\small $260$};
+\node[below] at (4,0) {\small Th8};
+\fill[blue] (5,1.87) circle (1.6pt);
+\node[below] at (5,1.87) {\small $170$};
+\node[below] at (5,0) {\small Th9};
+\end{tikzpicture}
+Tháng mưa nhiều nhất có lượng mưa nhiều hơn tháng mưa ít nhất bao nhiêu mi-li-mét?
+\choice{\True $170$ mm}
+{$260$ mm \sai{Đó là lượng mưa của tháng mưa nhiều nhất. Đề hỏi nhiều hơn bao nhiêu.}}
+{$30$ mm \sai{Đó là chênh lệch của tháng 8 và tháng 7. Tháng mưa ít nhất là tháng 5.}}
+{$350$ mm \sai{Nhiều hơn bao nhiêu thì lấy hiệu, không cộng.}}
+\loigiai{Nhiều nhất là tháng 8 ($260$ mm), ít nhất là tháng 5 ($90$ mm). Chênh lệch $260-90=170$ (mm).}
+\end{ex}
+
+\begin{exmatch}
+Nối mỗi phần của hình tròn với tỉ lệ phần trăm mà nó biểu diễn trên biểu đồ hình quạt tròn.
+\pair{Nửa hình tròn}{$50\%$}
+\pair{Một phần tư hình tròn}{$25\%$}
+\pair{Một phần năm hình tròn}{$20\%$}
+\pair{Một phần mười hình tròn}{$10\%$}
+\loigiai{Cả hình tròn biểu diễn $100\%$. $\dfrac{1}{2}\cdot 100\%=50\%$; $\dfrac{1}{4}\cdot 100\%=25\%$; $\dfrac{1}{5}\cdot 100\%=20\%$; $\dfrac{1}{10}\cdot 100\%=10\%$.}
+\end{exmatch}
+
+\man{2}{Thông hiểu}
+
+\begin{exfb}
+%@ N = chon(10, 20, 25, 50)
+Lớp có ${{N}}$ học sinh, mỗi bạn chọn đúng một môn thể thao yêu thích. Trên biểu đồ hình quạt tròn biểu diễn kết quả, mỗi bạn ứng với bao nhiêu phần trăm?
+\shortans{{{100/N}}}
+\saithuong{1}{Chỉ khi có $100$ bạn thì mỗi bạn mới ứng với $1\%$.}
+\loigiai{${{N}}$ bạn ứng với cả hình tròn là $100\%$, nên mỗi bạn ứng với $100\%:{{N}}={{100/N}}\%$.}
+\end{exfb}
+
+\begin{ex}
+%@ a = ngaunhien(20, 26)
+%@ b = a + ngaunhien(3, 7)
+%@ c = b - ngaunhien(2, 9)
+%@ dieukien: c != a
+Nhiệt độ lúc 6 giờ, 12 giờ, 18 giờ của một ngày lần lượt là ${{a}}^\circ$C, ${{b}}^\circ$C, ${{c}}^\circ$C. Trên biểu đồ đoạn thẳng biểu diễn ba số liệu này, đường gấp khúc
+\choice{\True đi lên rồi đi xuống}
+{đi xuống rồi đi lên \sai{${{a}}<{{b}}$ nên đoạn từ 6 giờ đến 12 giờ đi lên.}}
+{đi lên hai lần liên tiếp \sai{${{c}}<{{b}}$ nên đoạn từ 12 giờ đến 18 giờ đi xuống.}}
+{đi xuống hai lần liên tiếp \sai{${{b}}>{{a}}$ nên đoạn đầu đi lên.}}
+\loigiai{${{a}}<{{b}}$ nên đoạn đầu đi lên; ${{b}}>{{c}}$ nên đoạn sau đi xuống.}
+\end{ex}
+
+\begin{extf}
+Để biết thời gian đọc sách mỗi tuần của học sinh khối 7, Mai phỏng vấn các bạn trong câu lạc bộ Đọc sách. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Thời gian đọc sách mỗi tuần là dữ liệu định lượng.}
+{\True Mai thu thập dữ liệu bằng cách phỏng vấn.}
+{Kết quả của Mai đại diện cho học sinh khối 7. \sai{Các bạn câu lạc bộ Đọc sách thường đọc nhiều hơn các bạn khác, nên không đại diện cho cả khối.}}
+{Tên cuốn sách yêu thích của mỗi bạn là dữ liệu định lượng. \sai{Tên sách không phải là số nên là dữ liệu định tính.}}
+\loigiai{Thời gian là số: dữ liệu định lượng. Mai hỏi trực tiếp từng bạn: phỏng vấn. Chỉ hỏi câu lạc bộ Đọc sách là một nhóm đặc biệt nên không đại diện cho khối 7. Tên sách là dữ liệu định tính.}
+\end{extf}
+
+\begin{exfb}
+%@ k = ngaunhien(2, 5)
+Trong lớp 7B, $\dfrac{1}{4}$ số học sinh đi bộ, ${{ps(k, 10)}}$ số học sinh đi xe đạp, các bạn còn lại đi xe buýt. Trên biểu đồ hình quạt tròn, phần "Xe buýt" chiếm bao nhiêu phần trăm?
+\shortans{{{75-10*k}}}
+\saithuong{{{25+10*k}}}{Đó là tổng hai phần đi bộ và đi xe đạp. Lấy $100\%$ trừ đi tổng đó.}
+\loigiai{$\dfrac{1}{4}=25\%$ và ${{ps(k, 10)}}={{10*k}}\%$. Phần xe buýt chiếm $100\%-25\%-{{10*k}}\%={{75-10*k}}\%$.}
+\end{exfb}
+
+\begin{ex}
+Một quảng cáo ghi "$9$ trên $10$ nha sĩ khuyên dùng kem đánh răng X". Thật ra hãng X chỉ hỏi $10$ nha sĩ đang làm việc cho hãng. Nhận xét nào đúng?
+\choice{\True Kết luận không đáng tin vì mẫu quá ít và không đại diện cho các nha sĩ}
+{Kết luận đáng tin vì người được hỏi đều là nha sĩ \sai{Nha sĩ làm cho hãng X dễ chọn kem X; mẫu không đại diện cho mọi nha sĩ.}}
+{Kết luận đáng tin vì $9$ trên $10$ là $90\%$ \sai{Tỉ lệ tính đúng, nhưng mẫu không đại diện thì kết luận vẫn không đáng tin.}}
+{Kết luận không đáng tin vì $9$ trên $10$ không phải là $90\%$ \sai{$\dfrac{9}{10}=90\%$. Chỗ sai là cách chọn người được hỏi.}}
+\loigiai{Chỉ hỏi $10$ nha sĩ, lại đều làm cho hãng X, nên mẫu không đại diện cho các nha sĩ. Kết luận của quảng cáo không đáng tin.}
+\end{ex}
+
+\begin{ex}
+Biểu đồ hình quạt tròn dưới đây biểu diễn phương tiện đến trường của học sinh lớp 7C.
+\begin{tikzpicture}
+\fill[blue!30] (0,0) -- (0,1.5) arc[start angle=90, end angle=-54, radius=1.5] -- cycle;
+\draw (0,0) -- (0,1.5);
+\node at (0.88,0.29) {\small $40\%$};
+\node[anchor=west] at (1.52,0.49) {\small Xe đạp};
+\fill[orange!45] (0,0) -- (0.88,-1.21) arc[start angle=-54, end angle=-108, radius=1.5] -- cycle;
+\draw (0,0) -- (0.88,-1.21);
+\node at (0.15,-0.92) {\small $15\%$};
+\node[anchor=north] at (0.25,-1.58) {\small Đi bộ};
+\fill[green!35] (0,0) -- (-0.46,-1.43) arc[start angle=-108, end angle=-216, radius=1.5] -- cycle;
+\draw (0,0) -- (-0.46,-1.43);
+\node at (-0.88,-0.29) {\small $30\%$};
+\node[anchor=east] at (-1.52,-0.49) {\small Xe buýt};
+\fill[red!25] (0,0) -- (-1.21,0.88) arc[start angle=-216, end angle=-270, radius=1.5] -- cycle;
+\draw (0,0) -- (-1.21,0.88);
+\node at (-0.42,0.83) {\small $15\%$};
+\node[anchor=east] at (-0.73,1.43) {\small Được đưa đón};
+\draw (0,0) circle (1.5);
+\end{tikzpicture}
+Nhận xét nào đúng?
+\choice{\True Số bạn đi xe buýt gấp đôi số bạn đi bộ}
+{Hơn một nửa số bạn đi xe đạp \sai{Xe đạp chiếm $40\%$, chưa đến $50\%$.}}
+{Số bạn đi xe đạp gấp ba số bạn được đưa đón \sai{$3\cdot 15\%=45\%$, khác $40\%$.}}
+{Số bạn đi bộ nhiều hơn số bạn được đưa đón \sai{Hai phần cùng chiếm $15\%$ nên số bạn bằng nhau.}}
+\loigiai{Xe buýt chiếm $30\%=2\cdot 15\%$, gấp đôi phần đi bộ, nên số bạn đi xe buýt gấp đôi số bạn đi bộ.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+Biểu đồ hình quạt tròn dưới đây biểu diễn môn thể thao yêu thích của $40$ học sinh lớp 7D, mỗi bạn chọn một môn.
+\begin{tikzpicture}
+\fill[blue!30] (0,0) -- (0,1.5) arc[start angle=90, end angle=-72, radius=1.5] -- cycle;
+\draw (0,0) -- (0,1.5);
+\node at (0.92,0.15) {\small $45\%$};
+\node[anchor=west] at (1.58,0.25) {\small Bóng đá};
+\fill[orange!45] (0,0) -- (0.46,-1.43) arc[start angle=-72, end angle=-180, radius=1.5] -- cycle;
+\draw (0,0) -- (0.46,-1.43);
+\node at (-0.55,-0.75) {\small $30\%$};
+\node[anchor=east] at (-0.94,-1.29) {\small Cầu lông};
+\fill[green!35] (0,0) -- (-1.5,-0) arc[start angle=-180, end angle=-234, radius=1.5] -- cycle;
+\draw (0,0) -- (-1.5,-0);
+\node at (-0.83,0.42) {\small $15\%$};
+\node[anchor=east] at (-1.43,0.73) {\small Bơi};
+\fill[red!25] (0,0) -- (-0.88,1.21) arc[start angle=-234, end angle=-270, radius=1.5] -- cycle;
+\draw (0,0) -- (-0.88,1.21);
+\node at (-0.29,0.88) {\small $10\%$};
+\node[anchor=south] at (-0.49,1.52) {\small Cờ vua};
+\draw (0,0) circle (1.5);
+\end{tikzpicture}
+Số bạn chọn Bóng đá nhiều hơn tổng số bạn chọn Bơi và Cờ vua là bao nhiêu bạn?
+\choice{\True $8$ bạn}
+{$20$ bạn \sai{$20\%$ là hiệu hai tỉ lệ, chưa đổi ra số bạn.}}
+{$18$ bạn \sai{Đó là số bạn chọn Bóng đá.}}
+{$10$ bạn \sai{Đó là tổng số bạn chọn Bơi và Cờ vua.}}
+\loigiai{Bơi và Cờ vua chiếm $15\%+10\%=25\%$. Bóng đá hơn $45\%-25\%=20\%$, ứng với $40\cdot 20\%=8$ (bạn).}
+\end{ex}
+
+\begin{exfb}
+%@ t = ngaunhien(1, 3)
+%@ N = 20*t
+%@ p = 5*ngaunhien(4, 9)
+Lớp 7E có ${{N}}$ học sinh. Trên biểu đồ hình quạt tròn biểu diễn số bạn nam và số bạn nữ của lớp, phần "Nam" chiếm ${{p}}\%$. Số bạn nữ nhiều hơn số bạn nam bao nhiêu bạn?
+\shortans{{{N*(100-2*p)/100}}}
+\saithuong{{{100-2*p}}}{Đó là hiệu hai tỉ lệ phần trăm, chưa đổi ra số bạn.}
+\saithuong{{{N*p/100}}}{Đó là số bạn nam.}
+\loigiai{Nữ chiếm $100\%-{{p}}\%={{100-p}}\%$. Nữ hơn nam ${{100-p}}\%-{{p}}\%={{100-2*p}}\%$, ứng với ${{N}}\cdot{{100-2*p}}\%={{N*(100-2*p)/100}}$ (bạn).}
+\end{exfb}
+
+\begin{extf}
+%@ a = ngaunhien(15, 25)
+%@ u = ngaunhien(6, 10)
+%@ v = ngaunhien(2, 5)
+%@ w = ngaunhien(3, 5)
+Số khách đến thư viện từ thứ Hai đến thứ Năm lần lượt là ${{a}}$; ${{a+u}}$; ${{a+u-v}}$; ${{a+u-v+w}}$ người và được biểu diễn bằng biểu đồ đoạn thẳng. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Từ thứ Hai đến thứ Năm, số khách tăng tất cả ${{u-v+w}}$ người.}
+{\True Đoạn thẳng từ thứ Ba đến thứ Tư đi xuống.}
+{\True Đoạn thẳng từ thứ Hai đến thứ Ba dốc hơn đoạn thẳng từ thứ Tư đến thứ Năm.}
+{Số khách thứ Tư nhiều hơn thứ Ba ${{v}}$ người. \sai{${{a+u-v}}<{{a+u}}$ nên thứ Tư ít hơn thứ Ba ${{v}}$ người.}}
+\loigiai{Thứ Năm hơn thứ Hai ${{a+u-v+w}}-{{a}}={{u-v+w}}$ (người). Thứ Tư ít hơn thứ Ba ${{v}}$ người nên đoạn đó đi xuống. Thứ Hai sang thứ Ba tăng ${{u}}$ người, thứ Tư sang thứ Năm chỉ tăng ${{w}}$ người, nên đoạn đầu dốc hơn.}
+\end{extf}
+
+\begin{exsx}
+%@ p = chon(10, 20, 25, 40)
+%@ t = ngaunhien(1, 3)
+%@ N = 20*t
+Trên biểu đồ hình quạt tròn về môn học yêu thích của lớp 7G, phần "Tin học" chiếm ${{p}}\%$ và ứng với ${{N*p/100}}$ bạn. Tìm số học sinh của lớp. Sắp xếp các bước thành lời giải đúng.
+\buoc{${{p}}\%$ số học sinh của lớp là ${{N*p/100}}$ bạn.}
+\buoc{Số học sinh của lớp là ${{N*p/100}}:{{p}}\%$}
+\buoc{$={{N*p/100}}\cdot\dfrac{100}{{{p}}}$}
+\buoc{$={{N}}$ (học sinh).}
+\nhieu{Số học sinh của lớp là ${{N*p/100}}\cdot{{p}}\%$}{Biết ${{p}}\%$ của một số là ${{N*p/100}}$ thì tìm số đó bằng phép chia cho ${{p}}\%$, không nhân.}
+\nhieu{$={{N*p/100}}\cdot\dfrac{{{p}}}{100}$}{Chia cho $\dfrac{{{p}}}{100}$ là nhân với $\dfrac{100}{{{p}}}$.}
+\loigiai{Thử lại, ${{N}}\cdot{{p}}\%={{N*p/100}}$. Vậy lớp có ${{N}}$ học sinh.}
+\end{exsx}
+
+\begin{exfb}
+%@ a = chon(20, 40)
+%@ b = chon(25, 50)
+%@ p = 5*ngaunhien(4, 8)
+%@ q = 4*ngaunhien(5, 10)
+Lớp 7A có ${{a}}$ học sinh, lớp 7B có ${{b}}$ học sinh. Theo biểu đồ hình quạt tròn của từng lớp, bạn thích bóng đá chiếm ${{p}}\%$ số học sinh lớp 7A và ${{q}}\%$ số học sinh lớp 7B. Cả hai lớp có bao nhiêu bạn thích bóng đá?
+\shortans{{{a*p/100+b*q/100}}}
+\saithuong{{{p+q}}}{Đó là tổng hai tỉ lệ phần trăm. Phải đổi tỉ lệ của từng lớp ra số bạn rồi mới cộng.}
+\loigiai{Lớp 7A có ${{a}}\cdot{{p}}\%={{a*p/100}}$ bạn, lớp 7B có ${{b}}\cdot{{q}}\%={{b*q/100}}$ bạn. Cả hai lớp có ${{a*p/100}}+{{b*q/100}}={{a*p/100+b*q/100}}$ (bạn).}
+\end{exfb}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+%@ t = ngaunhien(2, 6)
+%@ i = ngaunhien(5, 9)
+%@ j = ngaunhien(1, 4)
+%@ dieukien: i + j <= 14 && 5*(i-j) != 20*t
+Hỏi một số học sinh khối 7 về loại quả yêu thích, mỗi bạn chọn một loại. Trên biểu đồ hình quạt tròn, phần "Xoài" chiếm ${{5*i}}\%$, phần "Ổi" chiếm ${{5*j}}\%$. Số bạn chọn Xoài nhiều hơn số bạn chọn Ổi là ${{t*(i-j)}}$ bạn. Có bao nhiêu học sinh được hỏi?
+\goiy{Hiệu hai tỉ lệ phần trăm ứng với hiệu hai số bạn.}
+\shortans{{{20*t}}}
+\saithuong{{{5*(i-j)}}}{Đó là hiệu hai tỉ lệ phần trăm, chưa phải số học sinh.}
+\loigiai{Xoài hơn Ổi ${{5*i}}\%-{{5*j}}\%={{5*(i-j)}}\%$, ứng với ${{t*(i-j)}}$ bạn. Số học sinh được hỏi là ${{t*(i-j)}}:{{5*(i-j)}}\%={{20*t}}$.}
+\end{exfb}
+
+\begin{ex}
+Lớp 7H có $25$ học sinh, mỗi bạn chọn đúng một món ăn sáng. Tỉ lệ nào sau đây không thể là tỉ lệ của một phần trên biểu đồ hình quạt tròn biểu diễn kết quả?
+\goiy{Mỗi bạn ứng với bao nhiêu phần trăm?}
+\choice{\True $30\%$}
+{$12\%$ \sai{$25\cdot 12\%=3$ bạn, có thể xảy ra.}}
+{$36\%$ \sai{$25\cdot 36\%=9$ bạn, có thể xảy ra.}}
+{$64\%$ \sai{$25\cdot 64\%=16$ bạn, có thể xảy ra.}}
+\loigiai{Mỗi bạn ứng với $100\%:25=4\%$, nên tỉ lệ của mỗi phần phải là bội của $4\%$. $30\%$ ứng với $25\cdot 30\%=7{,}5$ bạn, vô lí.}
+\end{ex}
+
+\begin{extf}
+Bạn Nam đo nhiệt độ ngoài trời lúc 6 giờ, 9 giờ, 12 giờ, 15 giờ, 18 giờ rồi vẽ biểu đồ đoạn thẳng như hình.
+\begin{tikzpicture}
+\draw[->] (0,0) -- (5.5,0);
+\draw[->] (0,0) -- (0,3.83) node[above] {\small Nhiệt độ ($^\circ$C)};
+\node[left] at (0,0) {\small $0$};
+\node[left] at (0,0.47) {\small $5$};
+\node[left] at (0,0.95) {\small $10$};
+\node[left] at (0,1.43) {\small $15$};
+\node[left] at (0,1.9) {\small $20$};
+\node[left] at (0,2.38) {\small $25$};
+\node[left] at (0,2.85) {\small $30$};
+\node[left] at (0,3.33) {\small $35$};
+\draw[thick, blue] (1,2.28) -- (2,2.56) -- (3,3.04) -- (4,2.85) -- (5,2.47);
+\fill[blue] (1,2.28) circle (1.6pt);
+\node[below] at (1,2.28) {\small $24$};
+\node[below] at (1,0) {\small 6};
+\fill[blue] (2,2.56) circle (1.6pt);
+\node[above] at (2,2.56) {\small $27$};
+\node[below] at (2,0) {\small 9};
+\fill[blue] (3,3.04) circle (1.6pt);
+\node[above] at (3,3.04) {\small $32$};
+\node[below] at (3,0) {\small 12};
+\fill[blue] (4,2.85) circle (1.6pt);
+\node[above] at (4,2.85) {\small $30$};
+\node[below] at (4,0) {\small 15};
+\fill[blue] (5,2.47) circle (1.6pt);
+\node[below] at (5,2.47) {\small $26$};
+\node[below] at (5,0) {\small 18};
+\node[below] at (2.75,-0.45) {\small Giờ};
+\end{tikzpicture}
+Mỗi khẳng định sau đúng hay sai?
+\goiy{Biểu đồ chỉ cho biết số liệu tại các mốc đã đo.}
+\choiceTF{\True Biểu đồ cho biết nhiệt độ lúc 12 giờ là $32^\circ$C.}
+{\True Từ 9 giờ đến 12 giờ, nhiệt độ tăng $5^\circ$C.}
+{Biểu đồ cho biết chính xác nhiệt độ lúc 10 giờ. \sai{Nam không đo lúc 10 giờ. Đoạn thẳng chỉ nối hai số liệu đo được, không cho số liệu chính xác ở giữa.}}
+{Nhiệt độ cao nhất từ 6 giờ đến 18 giờ chắc chắn là $32^\circ$C. \sai{$32^\circ$C chỉ là cao nhất trong năm lần đo. Lúc 13 giờ có thể nóng hơn mà Nam không đo.}}
+\loigiai{Lúc 12 giờ là $32^\circ$C; từ 9 giờ đến 12 giờ tăng $32-27=5$ ($^\circ$C). Biểu đồ chỉ có số liệu ở năm mốc đo, nên không biết chính xác nhiệt độ lúc 10 giờ và không chắc nhiệt độ cao nhất từ 6 giờ đến 18 giờ.}
+\end{extf}

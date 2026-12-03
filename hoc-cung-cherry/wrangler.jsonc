@@ -1,0 +1,16 @@
+// Cloudflare Workers cho Học cùng Cherry (03/12/2026). Hướng dẫn: docs/cloudflare/chuyen-sang-cloudflare.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hoc-cung-cherry",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Cơ sở dữ liệu D1. database_id: thay bằng mã thật sau khi tạo (npx wrangler d1 create cherry); trên máy không cần
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cherry", "database_id": "THAY-BANG-MA-D1-THAT", "migrations_dir": "migrations" }
+  ]
+  // Khoá bí mật (không ghi vào file này): SESSION_SECRET, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY
+  //   npx wrangler secret put SESSION_SECRET   (trên máy: ghi vào .dev.vars)
+}

@@ -5,6 +5,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parseBank, errorText } from '../lib/latex.js';
 import { instantiate } from '../lib/params.js';
+import { uocMan } from '../lib/vua-man.js';
+import { chatPlan, chatGroups, chatThieuLoi } from '../client/chat.js';
 
 const khungSrc = readFileSync(new URL('../client/khung-tram.js', import.meta.url), 'utf8');
 const KHUNG = JSON.parse(khungSrc.slice(khungSrc.indexOf('{'), khungSrc.indexOf('};') + 1));
@@ -32,7 +34,11 @@ function colonRisks(src) {
     let line = raw.replace(/(^|[^\\])%.*$/, '$1');
     if (!line.includes(':')) return;
     line = line.replace(/\\hinhmau\s*\{[^{}]*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, s => ' '.repeat(s.length))
-      .replace(/\{\s*[a-z][a-z0-9]*\s*=[^{}]*\}/g, s => ' '.repeat(s.length));
+      .replace(/\{\s*[a-z][a-z0-9]*\s*=[^{}]*\}/g, s => ' '.repeat(s.length))
+      // mã trạm k6-b6:3 của \cannho{…} và \sai[…] không phải chữ hiện ra
+      .replace(/\\cannho\s*\{[^{}]*\}|\\sai\[[^\]]*\]/g, s => ' '.repeat(s.length))
+      // tên thẻ trong \nhac{thẻ}{…} (vd -6x^3y:2x) là khóa, không hiện ra
+      .replace(/^\\nhac\s*\{(?:[^{}]|\{[^{}]*\})*\}/, s => ' '.repeat(s.length));
     // công thức che bằng $…$ (trong dòng) và #…# (hiển thị), giữ nguyên độ dài
     const masked = line.replace(/\\\[[\s\S]*?\\\]/g, s => '#' + 'x'.repeat(s.length - 2) + '#')
       .replace(/\$(?:\\.|[^$\\])*\$/g, s => '$' + 'x'.repeat(s.length - 2) + '$');
@@ -51,7 +57,8 @@ const blocks = src => { const out = []; const re = /\\begin\{tram\}([\s\S]*?)\\e
 let nErr = 0, nWarn = 0;
 for (const f of files) {
   const src = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
-  const ma = (src.match(/Mã bài:\s*(k\d+-b\d+)/) || basename(f).match(/(k\d+-b\d+)/) || [])[1];
+  // mã bài: k8-b3; Luyện tập chung k8-c1-lt1 (không có khung trạm, không có thẻ lý thuyết)
+  const ma = (src.match(/Mã bài:\s*(k\d+-(?:b\d+|c\d+-(?:lt\d+|cc)))/) || basename(f).match(/(k\d+-(?:b\d+|c\d+-(?:lt\d+|cc)))/) || [])[1];
   const E = [], W = [];
   const P = parseBank(src);
   P.errors.forEach(e => E.push(errorText(e)));
@@ -60,8 +67,8 @@ for (const f of files) {
   if (/\\man\b/.test(src.replace(/^\s*%.*$/gm, '')) && trams.length) E.push('Bài có trạm không dùng \\man');
   const kh = ma && KHUNG[ma];
   if (!ma) W.push('Không thấy mã bài (dòng "% Mã bài: k6-b3" hoặc tên file)');
-  else if (!kh) W.push(`Mã ${ma} không có trong khung trạm`);
-  else if (kh.length !== trams.length) W.push(`Khung có ${kh.length} trạm, bài có ${trams.length}`);
+  else if (!kh && !/-c\d+-/.test(ma)) W.push(`Mã ${ma} không có trong khung trạm`); // bài Luyện tập chung: không có khung trạm
+  else if (kh && kh.length !== trams.length) W.push(`Khung có ${kh.length} trạm, bài có ${trams.length}`);
   const raws = blocks(src);
   trams.forEach((t, i) => {
     const at = `Trạm ${i + 1} "${t.name}"`, raw = raws[i] || '';
@@ -69,8 +76,12 @@ for (const f of files) {
     if (!t.goal) E.push(`${at}: thiếu \\muctieu`);
     if (!t.yc) W.push(`${at}: thiếu \\yccd`);
     const qs = t.qs || [];
-    if (qs.length < 4) E.push(`${at}: có ${qs.length} câu lấy sao, cần 4–6`);
-    else if (qs.length > 6) W.push(`${at}: có ${qs.length} câu lấy sao (nên 4–6)`);
+    // chuẩn chống bấm bừa (thầy chốt 02/12/2026): lượt 4 câu, mỗi trạm 8 câu để lượt sau gần như toàn câu mới,
+    // ít nhất 2 câu điền số có tham số (docs/ban-do-tram/bai-mau-k8-b1.md)
+    if (qs.length < 4) E.push(`${at}: có ${qs.length} câu lấy sao, cần 8 (tối thiểu 4)`);
+    else if (qs.length < 8) W.push(`${at}: có ${qs.length} câu lấy sao (nên 8: lượt 4 câu, làm lại thì gặp câu mới)`);
+    const fbTS = qs.filter(q => q.type === 'exfb' && q.params && Object.keys(q.params).length).length;
+    if (fbTS < 2) W.push(`${at}: có ${fbTS} câu điền số có tham số (nên ≥ 2)`);
     const vs = qs.filter(q => q.vuasuc);
     if (!vs.length) E.push(`${at}: chưa có câu \\vuasuc`);
     if (vs.length > 2) W.push(`${at}: ${vs.length} câu \\vuasuc (nên 1–2)`);
@@ -79,6 +90,70 @@ for (const f of files) {
     const screens = (t.chat?.parts || []).flatMap(p => p.screens || []);
     const thu = screens.filter(s => s.type === 'quiz');
     if (!thu.length && !/\\lamhinh\{/.test(raw)) W.push(`${at}: chưa có Thử ngay`);
+    // Chuẩn sư phạm (docs/ban-do-tram/chuan-su-pham.md, thầy chốt 01/12/2026): khám phá → thẻ chính → đọc hiểu
+    const LAM = ['quiz', 'tap', 'region', 'slide', 'mau', 'calc', 'act'];
+    const iThe = screens.findIndex(s => s.type === 'read' && ['dinhnghia', 'quytac', 'tinhchat', 'dinhly', 'congthuc'].includes(s.kind));
+    if (iThe >= 0) {
+      const the = screens[iThe], truoc = screens.slice(0, iThe), sau = screens.slice(iThe + 1);
+      // Định nghĩa được đưa sớm (lối c) nhưng phải có ví dụ hoặc bước thử trước; quy tắc, tính chất phải có bước thử trước
+      if (the.kind === 'dinhnghia' ? !truoc.some(s => LAM.includes(s.type) || s.type === 'vidu') : !truoc.some(s => LAM.includes(s.type)))
+        W.push(`${at}: thẻ "${the.title || the.kind}" hiện trước mọi bước học sinh tự làm (chuẩn: khám phá trước thẻ)`);
+      if (!sau.some(s => LAM.includes(s.type))) W.push(`${at}: sau thẻ "${the.title || the.kind}" chưa có câu đọc hiểu`);
+    }
+    // Mỗi màn đọc hết trên điện thoại 390×844 không cuộn (thầy chốt 01/12/2026), cùng ngưỡng với màn theo bước (lib/vua-man.js):
+    // thẻ, \luuy, ví dụ dài hơn một màn khi đứng một mình thì báo để cắt chữ hoặc tách ý
+    screens.forEach(s => {
+      if (!['read', 'vidu'].includes(s.type) || s.sum) return;
+      const u = uocMan([s]);
+      if (!u.vua) W.push(`${at}: ${s.type === 'vidu' ? 'ví dụ' : `thẻ "${s.kind === 'luuy' ? 'Lưu ý' : s.title || s.kind}"`} dài quá một màn điện thoại (ước ${u.cao}/${u.vung} px): "${String(s.body).slice(0, 40)}…" (mỗi thẻ một ý, ví dụ tách khỏi thẻ)`);
+    });
+    // Màn nào cũng có một câu ngắn của Cherry (thầy chốt 01/12/2026): chia màn như màn theo bước (client/chat.js chatGroups),
+    // màn không có \cherry riêng (cũng không có lệnh \lamhinh, \chamhinh lên bong bóng) thì app phải dùng lời dự phòng: báo để viết câu riêng
+    const plan = chatPlan(t.chat, []).screens;
+    chatGroups(plan).filter(g => chatThieuLoi(plan, g)).forEach(g => {
+      const s = plan[g[0]], ten = s.type === 'read' ? (s.kind === 'luuy' ? 'thẻ Lưu ý' : `thẻ "${s.title || s.kind}"`) : s.type === 'vidu' ? 'ví dụ' : s.quiz ? `câu "${String(s.quiz.q).slice(0, 30)}…"` : s.type;
+      W.push(`${at}: màn bắt đầu bằng ${ten} chưa có lời Cherry riêng (app sẽ thêm câu dự phòng): viết \\cherry{…} ngắn trước lệnh đó`);
+    });
+    // "Cần nhớ" \cannho{k6-b6:3}{…}: trạm cũ phải có trong kho ngan-hang/tram và có câu Thử ngay để Ôn nhanh
+    for (const c of t.cannho || []) {
+      const [bai, so] = c.ma.split(':'), f2 = new URL(`../ngan-hang/tram/lop${bai.match(/^k(\d+)/)[1]}/${bai}.tex`, import.meta.url);
+      let cu = null;
+      try { cu = parseBank(readFileSync(f2, 'utf8')).trams?.[+so - 1]; } catch (e) { /* không có file */ }
+      if (!cu) E.push(`${at}: \\cannho{${c.ma}} không tìm thấy trạm ${so} của ${bai} trong kho ngan-hang/tram`);
+      else if (!(cu.chat?.parts?.[0]?.screens || []).some(s => s.type === 'quiz')) W.push(`${at}: \\cannho{${c.ma}} (${cu.name}) không có câu Thử ngay để Ôn nhanh`);
+    }
+    // Nhịp tương tác (thầy chốt 01/12/2026, bài mẫu k8-b1): không quá 2 câu chọn phương án liền nhau; xen kéo thả, chạm hình…
+    // (thẻ, ví dụ đứng giữa không ngắt chuỗi)
+    let lien = 0, maxLien = 0;
+    screens.filter(s => LAM.includes(s.type)).forEach(s => { lien = s.type === 'quiz' ? lien + 1 : 0; maxLien = Math.max(maxLien, lien); });
+    if (maxLien > 2) W.push(`${at}: có ${maxLien} câu chọn phương án liền nhau (nên ≤ 2): thay một câu bằng kéo thả, chạm hình… (\\lamhinh)`);
+    // Hình minh họa (thầy chốt 03/12/2026: trạm toàn chữ và công thức): mỗi trạm ít nhất 2 hình trong phần chat.
+    // Tính hình mẫu (tia số, lưới, tập hợp, hình học…), ảnh \anh, TikZ; KHÔNG tính trò thẻ chữ (lat-the, noi-sai, ket-sat, the-gop).
+    const chatRaw = raw.split(/\\begin\{ex(?:fb|tf)?\}/)[0];
+    const nHinh = [...chatRaw.matchAll(/\\hinhmau\{([a-z-]+)\}/g)].filter(m => !['lat-the', 'noi-y', 'noi-sai', 'ket-sat', 'the-gop'].includes(m[1])).length
+      + (chatRaw.match(/\\anh\{/g) || []).length + (chatRaw.match(/\\begin\{tikzpicture\}/g) || []).length;
+    if (nHinh < 2) W.push(`${at}: chỉ có ${nHinh} hình minh họa (nên ≥ 2, không tính Lật thẻ, Ai nói sai, Két sắt): thêm hình mẫu ở bước khám phá hoặc ảnh \\anh`);
+    // Câu thử ngay sau thẻ mà đáp án đúng chép nguyên văn từ thẻ (thầy chỉ ra 03/12/2026, k6-b2 trạm 3): học sinh chép lại, không phải nghĩ
+    {
+      const khoi = (str, i) => { let d = 0, j = i; for (; j < str.length; j++) { if (str[j] === '{') d++; else if (str[j] === '}' && --d === 0) break; } return str.slice(i + 1, j); };
+      const gon = x => String(x).replace(/\$|\\,|\s/g, '');
+      // chữ: so theo từ (k6-b10: Lưu ý "0 và 1 không là số nguyên tố và cũng không là hợp số" rồi hỏi ngay "Số 1 là")
+      const tu = x => String(x).toLowerCase().replace(/\$[^$]*\$/g, ' ').match(/\p{L}+/gu) || [];
+      for (const m of chatRaw.matchAll(/\\(quytac|tinhchat|dinhnghia)\{(?:[^{}]|\{[^{}]*\})*\}\{|\\luuy\{/g)) {
+        const raw0 = khoi(chatRaw, m.index + m[0].length - 1), body = gon(raw0), sau = chatRaw.slice(m.index + m[0].length);
+        const d = sau.search(/\\(quytac|tinhchat|dinhnghia|luuy)\{|\\hinhrieng/), t = sau.search(/\\dung\{/);
+        if (t < 0 || (d >= 0 && d < t)) continue;
+        const ansRaw = khoi(sau, t + 5), ans = gon(ansRaw), tA = tu(ansRaw), tB = new Set(tu(raw0));
+        const congThuc = ans.length >= 8 && /[+=<>-]|\\(times|cdot|le|ge)/.test(ans) && body.includes(ans);
+        const chu = tA.length >= 5 && tA.filter(w => tB.has(w)).length / tA.length >= .85;
+        if (congThuc || chu) W.push(`${at}: câu thử ngay sau thẻ có đáp án chép gần nguyên từ thẻ ("${String(ansRaw).slice(0, 30)}"): đưa câu ấy lên trước thẻ để học sinh tự suy ra, sau thẻ hỏi một ý mới`);
+      }
+    }
+    // Màn khép vòng ("Nhớ …", "Quay lại …") ở trạm cuối hiện lại ảnh mở bài (thầy đề xuất 03/12/2026; cùng tệp nên không tải lại)
+    if (i > 0 && i === raws.length - 1 && /\\anh\{/.test((raws[0] || '').split(/\\begin\{ex(?:fb|tf)?\}/)[0])
+      && /^\\cherry\{(Nhớ|Quay lại|Còn nhớ)/m.test(chatRaw) && !/\\anh\{/.test(chatRaw))
+      W.push(`${at}: màn khép vòng chưa hiện lại ảnh mở bài: đặt lại \\anh của trạm 1 ngay trước lời "Nhớ …"`);
+    if (i === 0 && !/Mã bài:\s*k\d+-c\d+-/.test(src) && !/\\anh\{/.test(chatRaw)) W.push(`${at}: chưa có ảnh tình huống \\anh ở trạm 1`);
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });
     qs.forEach((q, j) => {
@@ -119,7 +194,8 @@ for (const f of files) {
   if (colon.length) W.push(`Dấu ":" sát số/công thức (học sinh dễ đọc thành phép chia) ${colon.length} chỗ, dòng ` +
     `${colon.slice(0, 8).map(c => c.line).join(', ')}${colon.length > 8 ? '…' : ''}: "${colon[0].ctx}" ` +
     '(thay bằng dấu phẩy, "là", "thì", "bằng" hoặc xuống dòng; xem docs/tien-do/trinh-bay-chat.md)');
-  P.warnings.forEach(w => W.push(errorText(w)));
+  // Bỏ hai cảnh báo của bộ đọc không khớp chuẩn trạm: màn thẻ vốn chỉ có chữ; bước ngắn "46+54=100" được để trong câu
+  P.warnings.map(errorText).filter(w => !/chỉ có chữ|trên dòng riêng/.test(w)).forEach(w => W.push(w));
   nErr += E.length; nWarn += W.length;
   const nq = trams.reduce((s, t) => s + (t.qs || []).length, 0);
   console.log(`\n${E.length ? '✗' : '✓'} ${f}  (${ma || '?'} · ${trams.length} trạm · ${nq} câu lấy sao)`);
