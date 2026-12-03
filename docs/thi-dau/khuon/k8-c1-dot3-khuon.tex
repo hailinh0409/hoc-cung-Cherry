@@ -1,0 +1,158 @@
+%%% slug: lop8-c1-kho-thi-dau-chuong-1-da-thuc-dot-3
+%%% grade: 8
+%%% phan: thi-dau
+%%% chuong: k8-c1
+%%% sort: 103
+% KHUÔN (Claude viết, 03/12/2026). Gemini chỉ thay mỗi «…» bằng lời văn theo docs/thi-dau/khuon/README.md.
+% Không sửa dòng %@, công thức có số trong đề, phương án, đáp số, \saithuong (vế đầu), \pair, khẳng định Đ/S.
+\chude{Kho Thi đấu · Chương 1. Đa thức · đợt 3}
+
+\man{1}{Nhận biết}
+
+% Ý: bậc của đơn thức chưa thu gọn (biến không ghi số mũ là mũ 1). Lỗi: bỏ mũ 1; cộng cả hệ số.
+\begin{exfb}
+%@ a = ngaunhien(2, 9)
+%@ m = ngaunhien(2, 5)
+%@ n = ngaunhien(2, 5)
+«Hỏi: đơn thức sau, sau khi thu gọn, có bậc bao nhiêu?» $-{{a}}x^{{{m}}}y\cdot xy^{{{n}}}$
+\shortans{{{m+n+2}}}
+\saithuong{{{m+n}}}{«Nhắc: x và y không ghi số mũ thì số mũ là 1, phải cộng vào.»}
+\saithuong{{{a+m+n+2}}}{«Nhắc: bậc chỉ cộng số mũ của các biến, không cộng hệ số.»}
+\loigiai{«Giải: thu gọn thành $-{{a}}x^{{{m+1}}}y^{{{n+1}}}$, bậc là $({{m}}+1)+({{n}}+1)={{m+n+2}}$.»}
+\end{exfb}
+
+% Ý: cộng, trừ ba đơn thức đồng dạng. Lỗi: bỏ dấu trừ; cộng cả số mũ.
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: abs(a - b + c) >= 2 && abs(a - b - c) >= 2
+«Hỏi: thu gọn biểu thức sau ta được đơn thức nào?» ${{a}}x^2y-{{b}}x^2y+{{c}}x^2y$
+\choice{\True ${{a-b+c}}x^2y$}
+{${{a+b+c}}x^2y$ \sai{«Nhắc: hạng tử thứ hai mang dấu trừ.»}}
+{${{a-b-c}}x^2y$ \sai{«Nhắc: hạng tử thứ ba mang dấu cộng.»}}
+{${{a-b+c}}x^6y^3$ \sai{«Nhắc: cộng đơn thức đồng dạng thì giữ nguyên phần biến, chỉ cộng hệ số.»}}
+\loigiai{«Giải: cộng hệ số ${{a}}-{{b}}+{{c}}={{a-b+c}}$, giữ phần biến $x^2y$.»}
+\end{ex}
+
+% Ý: nhận ra đơn thức, đa thức (biến không nằm ở mẫu, không có phép chia cho biến).
+\begin{extf}
+«Hỏi: mỗi khẳng định sau đúng hay sai?»
+\choiceTF{\True $-\dfrac{2}{3}x^2y$ là một đơn thức. \sai{«Nhắc vì sao đúng: chỉ gồm số và biến nhân với nhau.»}}
+{$x+\dfrac{1}{y}$ là một đa thức. \sai{«Nhắc vì sao sai: có phép chia cho biến $y$.»}}
+{\True $\sqrt{2}\,x^3$ là một đơn thức. \sai{«Nhắc vì sao đúng: $\sqrt{2}$ là một số, hệ số có thể là số vô tỉ.»}}
+{$\dfrac{1}{x^2}$ là một đơn thức. \sai{«Nhắc vì sao sai: biến nằm ở mẫu.»}}
+\loigiai{«Giải: tóm tắt — đơn thức chỉ gồm số, biến và phép nhân; biến không được nằm ở mẫu.»}
+\end{extf}
+
+\man{2}{Thông hiểu}
+
+% Ý: giá trị đa thức tại giá trị âm của biến. Lỗi: quên đổi dấu khi nhân với số âm; (-k)^2 thành -k^2.
+\begin{exfb}
+%@ k = ngaunhien(2, 5)
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: a != k
+«Hỏi: tính giá trị của đa thức» $P=x^2-{{a}}x+{{b}}$ «tại» $x=-{{k}}$«.»
+\shortans{{{k*k+a*k+b}}}
+\saithuong{{{k*k-a*k+b}}}{«Nhắc: $-{{a}}\cdot(-{{k}})$ là số dương.»}
+\saithuong{{{-k*k+a*k+b}}}{«Nhắc: $(-{{k}})^2={{k*k}}$, bình phương của số âm là số dương.»}
+\loigiai{«Giải: $P=(-{{k}})^2-{{a}}\cdot(-{{k}})+{{b}}={{k*k}}+{{a*k}}+{{b}}={{k*k+a*k+b}}$.»}
+\end{exfb}
+
+% Ý: dấu khi nhân đơn thức với đa thức (hai dấu trừ).
+\begin{exmatch}
+%@ a = ngaunhien(2, 9)
+«Hỏi: nối mỗi tích với kết quả thu gọn của nó.»
+\pair{${{a}}x(x+1)$}{${{a}}x^2+{{a}}x$}
+\pair{${{a}}x(x-1)$}{${{a}}x^2-{{a}}x$}
+\pair{$-{{a}}x(x+1)$}{$-{{a}}x^2-{{a}}x$}
+\pair{$-{{a}}x(x-1)$}{$-{{a}}x^2+{{a}}x$}
+\loigiai{«Giải: nhân đơn thức với từng hạng tử, chú ý dấu; nêu riêng tích cuối $-{{a}}x\cdot(-1)={{a}}x$.»}
+\end{exmatch}
+
+% Ý: chu vi hình chữ nhật có cạnh là đa thức (bối cảnh đời thật). Lỗi: quên nhân 2.
+\begin{exfb}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 6)
+«Bối cảnh: một mảnh vườn hình chữ nhật có chiều dài» ${{a}}x+{{b}}$ «(m) và chiều rộng» ${{c}}x-1$ «(m), với $x>1$. Hỏi: chu vi mảnh vườn là một đa thức của $x$; hệ số của $x$ trong đa thức đó là bao nhiêu?»
+\shortans{{{2*(a+c)}}}
+\saithuong{{{a+c}}}{«Nhắc: chu vi bằng hai lần tổng chiều dài và chiều rộng.»}
+\loigiai{«Giải: chu vi $2\,[({{a}}x+{{b}})+({{c}}x-1)]={{2*(a+c)}}x+{{2*(b-1)}}$, hệ số của $x$ là ${{2*(a+c)}}$.»}
+\end{exfb}
+
+% Ý: nhân hai đơn thức có dấu. Lỗi: nhân số mũ; cộng hệ số; sai dấu.
+\begin{ex}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a + b != a*b
+«Hỏi: tích sau bằng đơn thức nào?» $(-{{a}}x^2y)\cdot({{b}}xy^3)$
+\choice{\True $-{{a*b}}x^3y^4$}
+{$-{{a*b}}x^2y^3$ \sai{«Nhắc: nhân hai lũy thừa cùng cơ số thì cộng số mũ.»}}
+{$-{{a+b}}x^3y^4$ \sai{«Nhắc: hệ số phải nhân với nhau, không cộng.»}}
+{${{a*b}}x^3y^4$ \sai{«Nhắc: số âm nhân số dương ra số âm.»}}
+\loigiai{«Giải: hệ số $(-{{a}})\cdot{{b}}=-{{a*b}}$; $x^2\cdot x=x^3$; $y\cdot y^3=y^4$.»}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+% Ý: thể tích hình hộp chữ nhật có cạnh là đa thức (bối cảnh đời thật). Lỗi: nhân chiều cao thiếu hạng tử.
+\begin{ex}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(2, 6)
+%@ h = ngaunhien(2, 5)
+%@ dieukien: a != b
+«Bối cảnh: một bể cá dạng hình hộp chữ nhật có chiều dài» $x+{{b}}$ «(dm), chiều rộng» $x+{{a}}$ «(dm) và chiều cao» ${{h}}$ «dm. Hỏi: thể tích của bể» $(\text{dm}^3)$ «là»
+\choice{\True ${{h}}x^2+{{h*(a+b)}}x+{{h*a*b}}$}
+{${{h}}x^2+{{a+b}}x+{{a*b}}$ \sai{«Nhắc: chiều cao phải nhân với cả ba hạng tử của tích đáy.»}}
+{$x^2+{{a+b}}x+{{h*a*b}}$ \sai{«Nhắc: chiều cao phải nhân với cả ba hạng tử, không chỉ hạng tử tự do.»}}
+{${{h}}x^2+{{h*(a+b)}}x+{{a*b}}$ \sai{«Nhắc: còn quên nhân chiều cao với hạng tử tự do.»}}
+\loigiai{«Giải: $(x+{{b}})(x+{{a}})=x^2+{{a+b}}x+{{a*b}}$, nhân với ${{h}}$ được ${{h}}x^2+{{h*(a+b)}}x+{{h*a*b}}$.»}
+\end{ex}
+
+% Ý: dấu của giá trị biểu thức với mọi x (dùng x^2 ≥ 0).
+\begin{extf}
+%@ a = ngaunhien(2, 9)
+«Hỏi: với mọi giá trị của $x$, mỗi khẳng định sau đúng hay sai?»
+\choiceTF{\True Giá trị của $x^2+{{a}}$ luôn dương. \sai{«Nhắc vì sao đúng.»}}
+{\True Giá trị của $-x^2-{{a}}$ luôn âm. \sai{«Nhắc vì sao đúng.»}}
+{Giá trị của $x^2-{{a}}x$ luôn không âm. \sai{«Nhắc vì sao sai: chỉ ra một giá trị $x$ làm biểu thức âm, ví dụ $x=1$.»}}
+{\True Giá trị của $x^4+x^2+{{a}}$ luôn lớn hơn hoặc bằng ${{a}}$. \sai{«Nhắc vì sao đúng.»}}
+\loigiai{«Giải: dùng $x^2\ge 0$, $x^4\ge 0$; với $x=1$ thì $x^2-{{a}}x=1-{{a}}<0$.»}
+\end{extf}
+
+% Ý: tìm hệ số chưa biết bằng cách so sánh hệ số sau khi nhân. Lỗi: quên chia cho a.
+\begin{exfb}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(2, 6)
+«Hỏi: tìm số $c$, biết đẳng thức sau đúng với mọi $x$.» $({{a}}x+{{b}})(x+c)={{a}}x^2+{{a*c+b}}x+{{b*c}}$
+\shortans{{{c}}}
+\saithuong{{{a*c}}}{«Nhắc: hệ số của $x$ là ${{a}}c+{{b}}$, tìm được ${{a}}c$ rồi còn phải chia cho ${{a}}$.»}
+\loigiai{«Giải: khai triển vế trái được ${{a}}x^2+({{a}}c+{{b}})x+{{b}}c$; so hằng số: ${{b}}c={{b*c}}$ nên $c={{c}}$ (kiểm lại hệ số của $x$).»}
+\end{exfb}
+
+\man{4}{Vận dụng cao}
+
+% Ý: trò chơi đoán số — biểu thức có giá trị không phụ thuộc số đã nghĩ. Lỗi: sai dấu khi bỏ ngoặc.
+\begin{ex}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+«Bối cảnh: trò chơi — bạn nghĩ một số $x$ bất kì rồi tính biểu thức sau. Hỏi: kết quả luôn bằng bao nhiêu?» $x(x+{{a}})-(x-{{b}})(x+{{a+b}})$
+\choice{\True ${{b*(a+b)}}$}
+{${{-b*(a+b)}}$ \sai{«Nhắc: bỏ ngoặc có dấu trừ đằng trước thì đổi dấu mọi hạng tử.»}}
+{${{a*b}}$ \sai{«Nhắc: khai triển lại $(x-{{b}})(x+{{a+b}})$ cho đủ bốn tích.»}}
+{Phụ thuộc vào số đã nghĩ \sai{«Nhắc: khai triển rồi thu gọn, các hạng tử chứa $x$ triệt tiêu.»}}
+\loigiai{«Giải: $(x-{{b}})(x+{{a+b}})=x^2+{{a}}x-{{b*(a+b)}}$, nên biểu thức bằng $x^2+{{a}}x-x^2-{{a}}x+{{b*(a+b)}}={{b*(a+b)}}$.»}
+\end{ex}
+
+% Ý: tính giá trị nhờ thay x^2 bằng biểu thức bậc nhất (x^3 = x·x^2). Lỗi: bỏ sót hạng tử tự do.
+\begin{exfb}
+%@ a = ngaunhien(2, 12)
+%@ k = ngaunhien(1, 20)
+«Hỏi: biết số $x$ thỏa mãn» $x^2=x+{{a}}$«. Tính giá trị của biểu thức» $B=x^3-x^2-{{a}}x+{{k}}$«.»
+\shortans{{{k}}}
+\saithuong{0}{«Nhắc: các hạng tử chứa $x$ triệt tiêu nhưng còn số ${{k}}$.»}
+\loigiai{«Giải: $x^3=x\cdot x^2=x(x+{{a}})=x^2+{{a}}x$, nên $B=x^2+{{a}}x-x^2-{{a}}x+{{k}}={{k}}$.»}
+\end{exfb}
