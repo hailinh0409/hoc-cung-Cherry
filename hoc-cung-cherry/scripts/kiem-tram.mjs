@@ -36,7 +36,9 @@ function colonRisks(src) {
     line = line.replace(/\\hinhmau\s*\{[^{}]*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, s => ' '.repeat(s.length))
       .replace(/\{\s*[a-z][a-z0-9]*\s*=[^{}]*\}/g, s => ' '.repeat(s.length))
       // mã trạm k6-b6:3 của \cannho{…} và \sai[…] không phải chữ hiện ra
-      .replace(/\\cannho\s*\{[^{}]*\}|\\sai\[[^\]]*\]/g, s => ' '.repeat(s.length));
+      .replace(/\\cannho\s*\{[^{}]*\}|\\sai\[[^\]]*\]/g, s => ' '.repeat(s.length))
+      // tên thẻ trong \nhac{thẻ}{…} (vd -6x^3y:2x) là khóa, không hiện ra
+      .replace(/^\\nhac\s*\{(?:[^{}]|\{[^{}]*\})*\}/, s => ' '.repeat(s.length));
     // công thức che bằng $…$ (trong dòng) và #…# (hiển thị), giữ nguyên độ dài
     const masked = line.replace(/\\\[[\s\S]*?\\\]/g, s => '#' + 'x'.repeat(s.length - 2) + '#')
       .replace(/\$(?:\\.|[^$\\])*\$/g, s => '$' + 'x'.repeat(s.length - 2) + '$');

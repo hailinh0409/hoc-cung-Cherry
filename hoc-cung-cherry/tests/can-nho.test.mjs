@@ -70,9 +70,9 @@ test('gợi ý câu lấy sao miễn phí: \\goiy, không có thì câu đầu l
 test('k8-b1 trạm 2: bậc thang mỗi câu thêm một yếu tố mới (số âm trước, số mũ lớn sau)', () => {
   const s = bai('k8-b1').trams[1].chat.parts[0].screens;
   const qs = s.filter(x => x.quiz).map(x => x.quiz.q), vidu = s.findIndex(x => x.type === 'vidu');
-  // 02/12/2026: bước số âm (-2x·3xy) nằm trong trò Lật thẻ (\hinhmau{lat-the}), ngay sau câu 2x·3xy và trước ví dụ số mũ lớn
+  // 02/12/2026: bước số âm (-2x·3xy) nằm trong trò (Lật thẻ, từ 03/12/2026 là Nối ý \hinhmau{noi-y}), ngay sau câu 2x·3xy và trước ví dụ số mũ lớn
   const i2 = s.findIndex(x => x.quiz && /2x\\cdot 3xy/.test(x.quiz.q) && !/-2x/.test(x.quiz.q));
-  const i3 = s.findIndex(x => x.fig?.mau?.name === 'lat-the' && x.fig.mau.params.the.includes('-2x\\cdot 3xy'));
+  const i3 = s.findIndex(x => x.fig?.mau?.name === 'noi-y' && x.fig.mau.params.the.includes('-2x\\cdot 3xy'));
   assert.ok(i2 >= 0 && i3 > i2, qs.join(' | '));
   assert.ok(i3 < vidu);
 });
