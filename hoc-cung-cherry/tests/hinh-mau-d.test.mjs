@@ -219,7 +219,8 @@ test('cot-doc: tham số, báo lỗi, chọn rồi Kiểm tra từng dòng', () 
   assert.equal(st.correct, true);
   const done = cotDoc(p, st, {});
   sane(done);
-  assert.match(done, />84 = <\/tspan><tspan>2<\/tspan><tspan dy="-9" font-size="15">2<\/tspan><tspan dy="9">·3<\/tspan><tspan>·7<\/tspan>/);
+  assert.match(done, />84 = 2·2·3·7</, 'mặc định viết tích (03/12/2026)');
+  assert.match(cotDoc({ ...p, viet: 'luythua' }, st, {}), />84 = <\/tspan><tspan>2<\/tspan><tspan dy="-9" font-size="15">2<\/tspan><tspan dy="9">·3<\/tspan><tspan>·7<\/tspan>/);
   // chia=nho: phải chia số nhỏ nhất; hợp số bị nhắc hop-so
   const q = params('cot-doc', 'so=60; chon=2,3,4,5; chia=nho'), s2 = {};
   cotDocPick(q, s2, 1); assert.equal(cotDocCheck(q, s2), 'sai:nho');

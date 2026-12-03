@@ -1202,8 +1202,10 @@ const laNguyenTo = n => n >= 2 && thuaSoNguyenTo(n).length === 1;
 //   chon= các số để chọn (2–6 số, phải có mọi thừa số nguyên tố); chia=tuy (mặc định: số nguyên tố nào chia hết cũng được) | nho (phải chia số nhỏ nhất)
 export const COTDOC_NHAC = ['khong-chia', 'hop-so', 'nho'];
 function cotDocFields(source, error) {
-  const f = hinhFieldList('cot-doc', source, error, ['so', 'chon', 'chia']);
-  const p = { so: Number(f.so), chia: f.chia || 'tuy' };
+  const f = hinhFieldList('cot-doc', source, error, ['so', 'chon', 'chia', 'viet']);
+  const p = { so: Number(f.so), chia: f.chia || 'tuy', viet: f.viet || 'tich' };
+  // viet=tich (mặc định): kết quả 60 = 2·2·3·5; viet=luythua: 60 = 2²·3·5 (chỉ dùng khi đã học viết gọn bằng lũy thừa)
+  if (!['tich', 'luythua'].includes(p.viet)) { error('Hình cot-doc: viet= chỉ nhận tich hoặc luythua'); p.viet = 'tich'; }
   if (!/^\d+$/.test(f.so || '') || p.so < 4 || p.so > 100000) { error('Hình cot-doc cần so= số tự nhiên từ 4 đến 100000'); p.so = 12; }
   if (!['tuy', 'nho'].includes(p.chia)) { error('Hình cot-doc: chia= chỉ nhận tuy hoặc nho (phải chia cho số nguyên tố nhỏ nhất trước)'); p.chia = 'tuy'; }
   p.thua = thuaSoNguyenTo(p.so);
