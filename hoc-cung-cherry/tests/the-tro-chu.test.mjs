@@ -17,7 +17,7 @@ test('thẻ công thức vẫn như cũ; \\overline, \\text, \\mid, ngoặc tậ
   assert.doesNotMatch(ctHtmlToan('ƯCLN(12,18)'), /ctq-chu/);
   assert.match(ctHtmlToan('\\overline{2ab}'), /class="ctq-ol"/);
   assert.equal(chu(ctHtmlToan('\\text{BCNN}(4,6)')), 'BCNN(4,6)');
-  assert.equal(chu(ctHtmlToan('B=\\{x\\in\\mathbb{N}^*\\mid x<5\\}')), 'B={x∈ℕ*∣x&lt;5}');
+  assert.equal(chu(ctHtmlToan('B=\\{x\\in\\mathbb{N}^*\\mid x<5\\}')), 'B={x∈ℕ∗∣x&lt;5}');
   assert.equal(chu(ctHtmlToan('3\\cdot 4')), '3·4');
 });
 

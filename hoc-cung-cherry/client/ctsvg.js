@@ -20,6 +20,7 @@ export function ctPieces(src, { it = true } = {}) {
   const s = ctTex(src), out = [];
   let rad = false;
   const push = (t, sup) => {
+    if (sup && t === '*') t = '∗'; // ℕ^*: dấu sao toán (giữa dòng) như MathJax, không dùng * chữ vốn đã nằm cao (03/12/2026)
     const prev = out.length ? out[out.length - 1] : null;
     // dấu trừ/cộng đứng đầu, sau ngoặc mở hoặc sau một dấu khác: dấu một ngôi, không cách
     const unary = (t === '−' || t === '+' || t === '±') && (!prev || prev.op || /[(\[{,;]/.test(prev.t));
