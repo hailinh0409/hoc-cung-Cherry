@@ -1049,7 +1049,7 @@ export function renderChatLesson(root, topic, options = {}) {
     fillGroup();
     const g = view ?? curGroup(), last = visits.length - 1, ids = groups[g];
     const say = [], cards = [], body = [];
-    let fig = '', fb = null;
+    let fig = '', fb = null, photo = '';
     for (const i of ids) {
       const sc = screens[i], state = visits[i];
       const t = document.createElement('template');
@@ -1057,6 +1057,8 @@ export function renderChatLesson(root, topic, options = {}) {
       const ask = ['tap', 'region', 'mau'].includes(sc.type); // lệnh chạm hình: Cherry nói trong bong bóng
       for (const el of [...t.content.children]) {
         if (el.matches('.chat-figure')) fig ||= el.outerHTML;
+        // ảnh tình huống đứng trên hình toán, cùng ở sân khấu (03/12/2026: trước đây ảnh rơi xuống dưới bảng hàng – lớp)
+        else if (el.matches('.chat-photo')) photo ||= el.outerHTML;
         else if (el.matches('.chat-bubble') && (ask || !el.matches('.chat-question'))) say.push(el.innerHTML);
         else if (el.matches('.chat-label[data-kind="sao"]')) say.push(el.innerHTML);
         else if (el.matches('.chat-knowledge') && CHAT_READ.includes(sc.type)) cards.push(el.outerHTML);
@@ -1080,7 +1082,7 @@ export function renderChatLesson(root, topic, options = {}) {
       for (const node of removed) clearMath(node);
       return added;
     };
-    const added = [put(sayIn, say.map(s => `<p>${s}</p>`).join('')), put(stage, fig), put(cardsBox, cards.join('')),
+    const added = [put(sayIn, say.map(s => `<p>${s}</p>`).join('')), put(stage, photo && fig ? photo.replace('class="chat-photo"', 'class="chat-photo nho"') + fig : photo + fig), put(cardsBox, cards.join('')),
       put(bodyBox, body.map(el => el.outerHTML).join('')), put(fbBox, fb ? fb.outerHTML : '')].flat();
     sayIn.parentNode.toggleAttribute('data-trong', !say.length); // không lời: giữ chỗ bong bóng để Cherry không xê dịch
     chuHinh(stage);
