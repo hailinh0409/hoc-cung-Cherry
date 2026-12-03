@@ -1119,7 +1119,7 @@ export function renderChatLesson(root, topic, options = {}) {
         ${k.qua ? `<div class="mb-kqua">${k.qua}</div>` : ''}
         ${hoc.length ? `<div class="mb-khoc"><div class="mb-khead"><b>${st ? 'Cậu vừa học được' : 'Cậu ôn lại nhé'}</b>${seenCards().length ? '<button type="button" data-cards>Xem thẻ ›</button>' : ''}</div>
           <ul>${hoc.map(h => `<li>${h.kind ? `<small>${chatEscape(CHAT_LABELS[h.kind] || '')}</small> ` : ''}${text(h.title)}</li>`).join('')}</ul></div>` : ''}
-        ${k.dots?.length ? `<div class="mb-kdots" aria-label="${chatEscape(k.dotsLabel || '')}">${k.dots.map((d, j) => `<i class="${d}${j === k.cur ? ' cur' : ''}"></i>`).join('')}<span>${chatEscape(k.dotsLabel || '')}</span></div>` : ''}
+        ${k.mini ? k.mini : k.dots?.length ? `<div class="mb-kdots" aria-label="${chatEscape(k.dotsLabel || '')}">${k.dots.map((d, j) => `<i class="${d}${j === k.cur ? ' cur' : ''}"></i>`).join('')}<span>${chatEscape(k.dotsLabel || '')}</span></div>` : ''}
       </div>
       <div class="mb-kbtns"><div class="mb-row">${btn('ket-go', result.label || 'Tiếp tục', true)}</div>
         ${result.retry || home ? `<div class="mb-row">${result.retry ? btn('ket-retry', result.retry) : ''}${home ? btn('ket-home', k.homeLabel || 'Về bản đồ') : ''}</div>` : ''}</div>

@@ -182,8 +182,25 @@ function tramKet(t,i,st,cv,chest){const L=lessonOf(t),n=nMan(t),tr=t.trams[i],la
     sao:st?[1,2,3].map(x=>star(x<=st)).join(''):'',
     qua:(cv>0?`<span class="mb-kcv">+${cv} ${cvIco(22)} <small>Quả Cherry vàng</small></span>`:'')+
       (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP</span>`:''),
-    hoc:chatKetHoc(tr),dots:t.trams.map((_,k)=>bestOf(t,k)>0?'on':quaOf(t,k)?'weak':''),cur:i,
+    hoc:chatKetHoc(tr),mini:tramMini(t,i,st),dots:t.trams.map((_,k)=>bestOf(t,k)>0?'on':quaOf(t,k)?'weak':''),cur:i,
     dotsLabel:`${topicPassed(t)}/${n} trạm`+(last?` · cả bài ${tong}/${3*n} sao`:''),homeLabel:'Về bản đồ'}}
+/* Bản đồ mini ở màn tổng kết trạm (thầy cho làm thử 03/12/2026): đường đi qua các trạm của bài, rương cuối đường.
+   Trạm vừa qua bật lên (mm-just), đoạn đường tới trạm kế sáng dần (mm-new), trạm kế nhấp nháy chờ (mm-next).
+   Hiệu ứng chỉ transform/opacity (máy cũ phải mượt). Dòng dưới: trạm kế tiếp tên gì, hoặc cả bài được bao nhiêu sao. */
+function tramMini(t,i,st){const n=nMan(t),W=320,x0=26,dx=(W-2*x0)/n,Y=k=>k%2?54:30,X=k=>x0+k*dx;
+  const done=k=>k<n?quaOf(t,k):topicDone(t),just=st>0?i:-1,nx=st>0?(i+1<n?i+1:-1):i,tong=t.trams.reduce((s,_,k)=>s+(bestOf(t,k)||0),0);
+  let h='';
+  for(let k=0;k<n;k++){const a=X(k),b=X(k+1),ya=Y(k),yb=Y(k+1),d=`M${a} ${ya}C${a+dx/2} ${ya} ${b-dx/2} ${yb} ${b} ${yb}`;
+    h+=`<path d="${d}" class="mm-road"/>`;if(done(k))h+=`<path d="${d}" class="mm-lit${k===just?' mm-new':''}"/>`}
+  for(let k=0;k<n;k++){const x=X(k),y=Y(k),b=bestOf(t,k)||0,c=k===just?' mm-just':k===nx?' mm-next':'';
+    const cls=b>0?'on':done(k)?'weak':k===i?'cur':'';
+    h+=`<g class="mm-st ${cls}${c}">${k===nx?`<circle class="mm-ring" cx="${x}" cy="${y}" r="15"/>`:''}<g class="mm-n"><circle cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y+5}">${k+1}</text></g>`;
+    if(b>0)for(let j=0;j<3;j++)h+=`<g transform="translate(${x-13+j*13} ${y+(y<40?-27:21)}) scale(.42)"><path class="mm-s${j<b?' on':''}" style="animation-delay:${(k===just?.75:0)+j*.12}s" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></g>`;
+    h+='</g>'}
+  const cx=X(n),cy=Y(n),mo=topicDone(t);
+  h+=`<g class="mm-chest${mo?' on':''}${just===n-1?' mm-just':''}"><g class="mm-n">${chestSVG(mo,34).replace('<svg ',`<svg x="${cx-17}" y="${cy-17}" `)}</g></g>`;
+  const cap=st>0&&i+1<n?`<b>Tiếp theo:</b> Trạm ${i+2} · ${esc(t.trams[i+1].name)}`:st>0?`<b>Xong cả bài!</b> ${tong}/${3*n} sao`:`Qua trạm ${i+1} để đi tiếp nhé!`;
+  return `<div class="mm" role="img" aria-label="${topicPassed(t)}/${n} trạm"><svg viewBox="0 0 ${W} 88" class="mm-svg">${h}</svg><p class="mm-cap">${cap}</p></div>`}
 // Rương bài: lần đầu qua hết các trạm thì mở, cộng XP. Trả về số XP vừa nhận (0 nếu chưa mở hoặc đã mở trước đó).
 function tramChest(t){if(GV()||!topicDone(t))return 0;P.tch=P.tch||{};if(P.tch[t.id])return 0;
   P.tch[t.id]=vnDay();addXP(TRAM_CHEST_XP);addCV(CV.ruong);save();syncMine();return TRAM_CHEST_XP}
