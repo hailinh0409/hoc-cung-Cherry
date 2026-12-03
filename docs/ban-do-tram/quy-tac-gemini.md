@@ -211,6 +211,7 @@ Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm
 10. **3 câu `thu` liền nhau** (thẻ, ví dụ đứng giữa không tính là ngắt). Sau 2 câu `thu` phải có một trò/hình (`\lamhinh`) trước câu `thu` thứ ba.
 11. `\nhac{…}` của lat-the/phan-loai phải viết **đúng y nguyên** nội dung thẻ; thẻ có `$` thì không đặt `\nhac` cho thẻ đó.
 12. Thẻ kiến thức dài quá một màn điện thoại (hai tính chất trong một thẻ). Mỗi thẻ một ý, tách thành hai thẻ.
+14. Câu thử ngay sau thẻ hỏi lại đúng công thức trên thẻ (học sinh chỉ chép lại). Câu tìm ra công thức từ ví dụ số phải đứng TRƯỚC thẻ; sau thẻ hỏi một ý mới (trường hợp có số 0, dấu âm…).
 13. Trạm toàn chữ và công thức, chỉ có trò thẻ chữ (gặp ở 24/111 trạm lớp 6). Mỗi trạm phải có ≥ 2 hình minh họa (mục 4.2 luật 11).
 
 ## 10. Gemini tự kiểm trước khi trả

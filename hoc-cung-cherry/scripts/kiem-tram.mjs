@@ -133,6 +133,18 @@ for (const f of files) {
     const nHinh = [...chatRaw.matchAll(/\\hinhmau\{([a-z-]+)\}/g)].filter(m => !['lat-the', 'noi-y', 'noi-sai', 'ket-sat', 'the-gop'].includes(m[1])).length
       + (chatRaw.match(/\\anh\{/g) || []).length + (chatRaw.match(/\\begin\{tikzpicture\}/g) || []).length;
     if (nHinh < 2) W.push(`${at}: chỉ có ${nHinh} hình minh họa (nên ≥ 2, không tính Lật thẻ, Ai nói sai, Két sắt): thêm hình mẫu ở bước khám phá hoặc ảnh \\anh`);
+    // Câu thử ngay sau thẻ mà đáp án đúng chép nguyên văn từ thẻ (thầy chỉ ra 03/12/2026, k6-b2 trạm 3): học sinh chép lại, không phải nghĩ
+    {
+      const khoi = (str, i) => { let d = 0, j = i; for (; j < str.length; j++) { if (str[j] === '{') d++; else if (str[j] === '}' && --d === 0) break; } return str.slice(i + 1, j); };
+      const gon = x => String(x).replace(/\$|\\,|\s/g, '');
+      for (const m of chatRaw.matchAll(/\\(quytac|tinhchat|dinhnghia)\{(?:[^{}]|\{[^{}]*\})*\}\{/g)) {
+        const body = gon(khoi(chatRaw, m.index + m[0].length - 1)), sau = chatRaw.slice(m.index + m[0].length);
+        const d = sau.search(/\\(quytac|tinhchat|dinhnghia)\{|\\hinhrieng/), t = sau.search(/\\dung\{/);
+        if (t < 0 || (d >= 0 && d < t)) continue;
+        const ans = gon(khoi(sau, t + 5));
+        if (ans.length >= 8 && /[+=<>-]|\\(times|cdot|le|ge)/.test(ans) && body.includes(ans)) W.push(`${at}: câu thử ngay sau thẻ có đáp án chép nguyên từ thẻ ("${ans.slice(0, 30)}"): đưa câu ấy lên trước thẻ làm bước khám phá, sau thẻ hỏi một ý mới`);
+      }
+    }
     // Màn khép vòng ("Nhớ …", "Quay lại …") ở trạm cuối hiện lại ảnh mở bài (thầy đề xuất 03/12/2026; cùng tệp nên không tải lại)
     if (i > 0 && i === raws.length - 1 && /\\anh\{/.test((raws[0] || '').split(/\\begin\{ex(?:fb|tf)?\}/)[0])
       && /^\\cherry\{(Nhớ|Quay lại|Còn nhớ)/m.test(chatRaw) && !/\\anh\{/.test(chatRaw))
