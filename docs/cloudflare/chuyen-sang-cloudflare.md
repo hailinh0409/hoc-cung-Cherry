@@ -41,10 +41,10 @@ npx wrangler d1 migrations apply cherry --remote
 ```
 
 ## 4. Khoá ký phiên đăng nhập
+Một lệnh tự tạo chuỗi 64 ký tự và gửi thẳng lên, không chép dán (dán tay vào ô ẩn dễ chỉ vào 1 ký tự → app báo thiếu SESSION_SECRET):
 ```powershell
-npx wrangler secret put SESSION_SECRET
+node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))" | npx wrangler secret put SESSION_SECRET
 ```
-Khi được hỏi, dán một chuỗi ngẫu nhiên. Tạo chuỗi bằng: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 
 Khoá thông báo (VAPID) không cần đặt: app tự tạo một lần rồi lưu trong D1.
 
