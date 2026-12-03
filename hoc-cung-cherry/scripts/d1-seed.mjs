@@ -1,18 +1,16 @@
-// Dữ liệu giả cho bản chạy thử trên máy (FAKE_DB=1, tests/fakedb.cjs). KHÔNG ghi Supabase.
-//   node scripts/nap-seed-may.mjs <thư mục bản chạy thử>
-// Ghi <thư mục>/tests/seed.json = seed mẫu của repo + mọi bài trạm trong ngan-hang/tram (thay bài cùng mã),
-// và đưa hình TikZ của các bài trạm vào bảng ltt_figures giả:
+// Dữ liệu giả cho D1 trên máy (wrangler dev, 03/12/2026 thay cho FAKE_DB + tests/fakedb.cjs). CHỈ ghi bản trên máy.
+//   npm run db:local   (= wrangler d1 migrations apply cherry --local && node scripts/d1-seed.mjs)
+// Xoá sạch rồi nạp: seed mẫu của repo (tests/seed.json: giáo viên thaylinh, học sinh thử…) + mọi bài trạm trong ngan-hang/tram
+// (thay bài cùng mã), và hình TikZ của các bài trạm vào ltt_figures:
 // hình chưa có trong kho ngan-hang/hinh thì dịch trên máy rồi lưu vào kho (scripts/dich-tikz.mjs), có rồi thì không dịch lại.
 // Máy chưa có xelatex trong PATH: đặt TEX_BIN (các thư mục cách nhau bởi ;) trỏ tới thư mục chứa xelatex, pdftocairo/dvisvgm.
 // Máy thầy: TEX_BIN='C:\texlive\2023\bin\windows' (TinyTeX thiếu gói tkz-euclide mà phần khai báo hình cần).
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, basename, delimiter } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { figBlocks } from '../lib/figcode.js';
 
-const dst = process.argv[2];
-if (!dst) { console.error('Cần thư mục bản chạy thử'); process.exit(1); }
 if (process.env.TEX_BIN) process.env.PATH = process.env.TEX_BIN + delimiter + process.env.PATH;
 const { luuHinh, sha1, docDanhMuc, svgzMay } = await import('./dich-tikz.mjs');
 const repo = fileURLToPath(new URL('..', import.meta.url));
@@ -45,6 +43,19 @@ const dm = docDanhMuc(), now = new Date().toISOString();
 const figs = (seed.ltt_figures || []).filter(r => !can.has(r.hash));
 for (const [h, [b]] of can) figs.push({ hash: h, tikz: b, svgz: svgzMay(h), error: svgzMay(h) ? null : dm[h]?.loi || 'Chưa dịch', updated_at: now });
 seed.ltt_figures = figs;
-writeFileSync(join(dst, 'tests/seed.json'), JSON.stringify(seed));
+// Bài giao trỏ tới bài mẫu đã bị bài trạm thay thì bỏ
+const coBai = new Set(seed.ltt_topics.map(t => t.id));
+seed.ltt_assignments = (seed.ltt_assignments || []).filter(a => coBai.has(a.topic_id));
+// Ghi vào D1 trên máy: xoá sạch (con trước, cha sau) rồi thêm (cha trước)
+const { fileD1May, moSqlite, dbSqlite } = await import('../lib/db/may.mjs');
+const file = fileD1May(repo);
+if (!file) { console.error('Chưa có D1 trên máy: chạy `npx wrangler d1 migrations apply cherry --local` trước.'); process.exit(1); }
+const sq = moSqlite(file, null), db = dbSqlite(sq);
+for (const t of ['ltt_push_subs', 'ltt_reports', 'ltt_assignments', 'ltt_players', 'ltt_figures', 'ltt_settings', 'ltt_topics', 'ltt_accounts']) sq.exec(`DELETE FROM ${t}`);
+for (const t of ['ltt_accounts', 'ltt_topics', 'ltt_players', 'ltt_assignments', 'ltt_figures']) {
+  for (const r of seed[t] || []) { const { error } = await db.from(t).insert(r); if (error) throw new Error(t + ': ' + error.message); }
+}
+sq.close();
+console.log('Đã nạp vào ' + file);
 console.log(`Bài trạm: ${them}, bài tự luận: ${tl}, tổng chủ đề: ${topics.length}`);
 console.log(`Hình TikZ bài trạm: ${can.size} (vừa dịch ${dem.moi}, lỗi ${dem.loi}, có sẵn ${dem.co})`);

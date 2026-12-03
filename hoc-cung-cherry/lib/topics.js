@@ -1,6 +1,6 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { admin } from './supabase/admin';
+import { admin } from './db/admin';
 import { figBlocks, figRows } from './figcode';
 import { cannhoRefs } from './cannho.js';
 import { tomTat, dauBai } from './tom-tat.js';

@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 
 // Xoá người chơi mẫu (dùng để xem trước bảng xếp hạng)

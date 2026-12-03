@@ -1,5 +1,5 @@
 import 'server-only';
-import { admin } from './supabase/admin';
+import { admin } from './db/admin';
 import { normName, plainName } from './names';
 import { checkSecret } from './secret';
 

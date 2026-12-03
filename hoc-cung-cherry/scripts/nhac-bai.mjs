@@ -1,13 +1,9 @@
 // Nhắc học sinh chưa làm bài thầy giao (gửi thông báo về máy). GitHub Actions chạy mỗi tối (.github/workflows/nhac-bai.yml).
 // Chạy tay trên máy:  node --env-file=.env.local scripts/nhac-bai.mjs
-import { createClient } from '@supabase/supabase-js';
+import { scriptDb } from '../lib/db/script.mjs';
 import { nhacBai } from '../lib/push-core.mjs';
 
-if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-  console.error('Thiếu NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY');
-  process.exit(1);
-}
-const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const db = await scriptDb().catch(e => { console.error(e.message); process.exit(1); });
 try {
   const r = await nhacBai(db);
   console.log(`Đã nhắc ${r.hocSinh} học sinh (${r.sent} thông báo).`);

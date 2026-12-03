@@ -1,5 +1,5 @@
 // Dịch một khối TikZ thành SVG nén (gzip, base64) như cột svgz của bảng ltt_figures.
-// Dùng chung cho scripts/dung-hinh.mjs (ghi Supabase) và scripts/nap-seed-may.mjs (dữ liệu giả trên máy, không ghi Supabase).
+// Dùng chung cho scripts/dung-hinh.mjs (ghi D1) và scripts/d1-seed.mjs (dữ liệu giả cho D1 trên máy).
 // Cần: xelatex; pdftocairo (poppler) hoặc dvisvgm (có sẵn trong TeX Live).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
@@ -29,7 +29,7 @@ export function compileTikz(block, { usePdf = has('pdftocairo') } = {}) {
 }
 
 /* ---------- Kho hình dịch trên máy: ngan-hang/hinh (thầy dặn 01/12/2026) ----------
-   Dịch một lần, lưu trong repo, sau này đẩy lên Supabase từ đây (dung-hinh.mjs --tu-may), không dịch lại.
+   Dịch một lần, lưu trong repo, sau này đẩy lên D1 từ đây (dung-hinh.mjs --tu-may), không dịch lại.
    - <sha1>.svgz: SVG nén gzip (đúng định dạng .svgz; cột svgz của ltt_figures là base64 của chính các byte này).
    - danh-muc.json: { sha1: { bai, ngay, tikz, loi? } }. tikz là nguyên văn khối (đã bỏ chú thích %, như lib/figcode.js)
      để đẩy lên mà không cần đọc lại bài; loi: hình dịch lỗi (không có file .svgz), sửa mã TikZ thì sha1 đổi, dịch lại. */

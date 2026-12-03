@@ -1,4 +1,4 @@
-// Dịch các hình TikZ còn thiếu thành SVG và lưu lên Supabase (bảng ltt_figures).
+// Dịch các hình TikZ còn thiếu thành SVG và lưu vào cơ sở dữ liệu D1 (bảng ltt_figures; thêm --may để dùng D1 trên máy).
 // Cần: TeX Live có xelatex; pdftocairo (poppler) hoặc dvisvgm (có sẵn trong TeX Live).
 //   node --env-file=.env.local scripts/dung-hinh.mjs              (mọi chủ đề)
 //   node --env-file=.env.local scripts/dung-hinh.mjs lop8-hinh-chu-nhat   (một chủ đề theo slug)
@@ -6,19 +6,19 @@
 //   --dem        chỉ đếm số hình cần dịch, không dịch (không cần TeX); ghi `can_dich=<số>` vào GITHUB_OUTPUT nếu có
 //   --bo-qua-loi bỏ qua hình đã dịch lỗi trước đó (mã TikZ chưa sửa thì dịch lại vẫn lỗi)
 //   --tu-may     đẩy các hình đã dịch sẵn trong ngan-hang/hinh lên, không dịch lại (xem dưới)
-import { createClient } from '@supabase/supabase-js';
+import { scriptDb } from '../lib/db/script.mjs';
 import { appendFileSync } from 'node:fs';
 import { figBlocks, figRows } from '../lib/figcode.js';
 import { compileTikz, has, sha1, docDanhMuc, svgzMay } from './dich-tikz.mjs';
 
-const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const db = await scriptDb();
 const args = process.argv.slice(2);
 const countOnly = args.includes('--dem'), skipErr = args.includes('--bo-qua-loi');
 const usePdf = !countOnly && has('pdftocairo');
 const compile = block => compileTikz(block, { usePdf });
 
-// --tu-may: đẩy lên Supabase các hình đã dịch sẵn trên máy (ngan-hang/hinh, xem scripts/dich-tikz.mjs), không dịch lại.
-// Chỉ ghi hình Supabase còn thiếu (so theo sha1) hoặc đang ghi lỗi; hình dịch lỗi trên máy thì bỏ qua.
+// --tu-may: đẩy lên D1 các hình đã dịch sẵn trên máy (ngan-hang/hinh, xem scripts/dich-tikz.mjs), không dịch lại.
+// Chỉ ghi hình D1 còn thiếu (so theo sha1) hoặc đang ghi lỗi; hình dịch lỗi trên máy thì bỏ qua.
 //   node --env-file=.env.local scripts/dung-hinh.mjs --tu-may
 if (args.includes('--tu-may')) {
   const dm = docDanhMuc(), list = Object.keys(dm).filter(h => !dm[h].loi && svgzMay(h));
@@ -30,7 +30,7 @@ if (args.includes('--tu-may')) {
     const { error: e2 } = await db.from('ltt_figures').insert({ tikz: dm[h].tikz, svgz: svgzMay(h), error: null });
     if (e2) { failed++; console.log(`✗ ${dm[h].bai} ${h.slice(0, 8)}: ${e2.message}`); } else { made++; console.log(`✓ ${dm[h].bai} ${h.slice(0, 8)}: đã đẩy lên`); }
   }
-  console.log(`Từ máy: ${list.length} hình, Supabase đã có ${ok.size}, vừa đẩy ${made}, lỗi ${failed}.`);
+  console.log(`Từ máy: ${list.length} hình, D1 đã có ${ok.size}, vừa đẩy ${made}, lỗi ${failed}.`);
   if (failed) process.exitCode = 1;
   process.exit();
 }

@@ -1,4 +1,4 @@
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 import { getAccount, json, fail } from '@/lib/session';
 import { loadTopics, SPECIAL_TOPIC } from '@/lib/topics';
 import { publicOf } from '@/lib/validate';
@@ -18,7 +18,7 @@ export async function GET(request) {
   const T = a.role === 'teacher', db = admin();
   const specialAccess = T || (a.mon || []).includes(SPECIAL_TOPIC);
   const params = new URL(request.url).searchParams;
-  // ?players=0: máy đã có danh sách người chơi mới tải gần đây, không gửi lại (giảm lưu lượng Supabase).
+  // ?players=0: máy đã có danh sách người chơi mới tải gần đây, không gửi lại (giảm lưu lượng máy chủ).
   const withPlayers = params.get('players') !== '0';
   const none = Promise.resolve({ data: null });
   const [catalog, asg, pl, accs, rep, st, seen] = await Promise.all([

@@ -1,9 +1,9 @@
 import zlib from 'node:zlib';
-import { admin } from '@/lib/supabase/admin';
+import { admin } from '@/lib/db/admin';
 
 // Ảnh SVG của hình TikZ đã dịch. Địa chỉ theo hash nội dung nên lưu đệm vĩnh viễn được.
 export async function GET(_req, { params }) {
-  const h = String(params.hash || '').replace(/\.svg$/, '');
+  const h = String((await params).hash || '').replace(/\.svg$/, '');
   if (!/^[0-9a-f]{40}$/.test(h)) return new Response('Not found', { status: 404 });
   const { data } = await admin().from('ltt_figures').select('svgz').eq('hash', h).maybeSingle();
   if (!data?.svgz) return new Response('Not found', { status: 404 });

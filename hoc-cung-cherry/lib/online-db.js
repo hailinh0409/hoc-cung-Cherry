@@ -1,7 +1,7 @@
 // Lần cuối hoạt động trên máy chủ (cột ltt_accounts.last_seen, sql/ltt_accounts_last_seen.sql).
 // Riêng tư: học sinh chỉ nhận giờ hoạt động của bạn bè hai chiều (em theo dõi bạn và bạn theo dõi em);
 // giáo viên nhận của mọi học sinh (giáo viên vốn xem được toàn bộ dữ liệu học sinh).
-// Cột chưa tạo trên Supabase thì mọi lệnh ở đây lặng lẽ bỏ qua, app vẫn chạy như cũ.
+// Cột chưa tạo trong cơ sở dữ liệu thì mọi lệnh ở đây lặng lẽ bỏ qua, app vẫn chạy như cũ.
 import { banHaiChieu } from './online.js';
 
 // Học sinh báo "còn đây"

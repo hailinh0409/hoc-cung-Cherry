@@ -18,7 +18,7 @@ export function figBlocks(src) {
 }
 
 // Hỏi bảng ltt_figures theo từng nhóm mã hình. Không gửi cả danh sách một lần: từ khoảng 700 mã trở lên
-// đường dẫn quá dài, Supabase trả lỗi 400 và trước đây app lặng lẽ coi như chưa có hình nào
+// đường dẫn quá dài, Supabase (trước đây) trả lỗi 400 và trước đây app lặng lẽ coi như chưa có hình nào
 // (lỗi 26/11/2026: tài khoản giáo viên tải mọi khối, khoảng 730 hình, nên mất hết hình). Lỗi thì ném ra, không nuốt.
 export const FIG_BATCH = 200;
 export async function figRows(db, hashes, cols = 'hash,error') {
