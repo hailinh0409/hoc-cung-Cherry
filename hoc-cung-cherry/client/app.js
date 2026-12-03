@@ -1501,7 +1501,13 @@ function checkMatch(){G.done=true;G.ansTxt=G.L.map((x,l)=>x.t+' ⟶ '+(G.link[l]
 // Ghi nhận: lịch ôn / câu sai / thống kê / XP
 // Thi đấu: không ghi vào lịch ôn / Câu sai (câu sai Thi đấu không vào Làm lại câu sai).
 // Làm lại câu sai: q._of là câu sai gốc, q là câu thay thế; kết quả ghi cho câu gốc (đúng 1 lần là ra khỏi Câu sai).
-function recordQ(q,ok){if(!q.key)return;const today=vnDay();
+/* Elo ngầm (lib/elo.js, chỉ giáo viên xem): ghi lần làm ĐẦU mỗi câu ở Hành trình, Thi đấu, Ôn tập, Bài tập cuối chương; gửi kèm lần lưu (pushMine).
+   m: mức 1–4 (q.level đếm từ 0); câu trạm, cuối chương không gắn mức thì gửi 0. */
+const LAM_MODE={man:1,rank:1,de:1,cc:1},LAM_GUI=100,LAMK=id=>'ltt:lam:'+id;let LAMN=0;
+function lamAdd(q,ok){if(!ACC||ACC.teacher||!/^[0-9a-f]{16}$/.test(q.key||''))return;const L=store.get(LAMK(ACC.id),[]),f=Math.min(1,Math.max(0,G.frac||0));
+  L.push({i:Date.now().toString(36)+(LAMN++),k:q.key,t:q.tid||'',m:G.mode==='cc'||(G.t&&typeof hasTram==='function'&&hasTram(G.t))?0:(q.level||0)+1,y:q.type||'',s:ok?1:Math.round(100*f)/100,g:q.type==='ex'&&q.opts&&q.opts.length>1?Math.round(100/q.opts.length)/100:0});
+  store.set(LAMK(ACC.id),L.slice(-300))}
+function recordQ(q,ok){if(!q.key)return;const today=vnDay();if(!P.wst[q.key]&&LAM_MODE[G.mode]&&!G.twin)lamAdd(q,ok);
   if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua,1)}P.rev[q._of]=r}}
   else if(G.mode!=='rank'){const prev=P.rev[q.key],nx=nextReview(prev||null,ok,today);if(nx)P.rev[q.key]={...nx,tid:q.tid,level:q.level}}
   const w=P.wst[q.key]||{n:0,w:0,tid:q.tid};w.n++;if(!ok)w.w++;w.d=today;P.wst[q.key]=w;
@@ -1652,9 +1658,9 @@ function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)retur
   if(lastSent.__id!==id)lastSent={__id:id};
   const full=myDoc(),part={name:full.name,khoi:full.khoi,capnhat:full.capnhat},sig={};
   for(const [k,v] of Object.entries(full)){if(k==='name'||k==='khoi'||k==='capnhat')continue;const s=JSON.stringify(v===undefined?null:v);if(lastSent[k]!==s){part[k]=v;sig[k]=s}}
-  if(!Object.keys(sig).length)return;
+  const lam=store.get(LAMK(id),[]).slice(0,LAM_GUI);if(!Object.keys(sig).length&&!lam.length)return;if(lam.length)part.lam=lam;
   Object.assign(lastSent,sig);
-  wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive})).catch(()=>{if(lastSent.__id===id)for(const k of Object.keys(sig))if(lastSent[k]===sig[k])delete lastSent[k]})}
+  wq=wq.then(()=>DB.doc('players/'+id).set(part,{keepalive})).then(()=>{if(!lam.length)return;const xong=new Set(lam.map(x=>x.i));store.set(LAMK(id),store.get(LAMK(id),[]).filter(x=>!xong.has(x.i)))}).catch(()=>{if(lastSent.__id===id)for(const k of Object.keys(sig))if(lastSent[k]===sig[k])delete lastSent[k]})}
 function flushMine(keepalive){if(syncT){clearTimeout(syncT);syncT=null;pushMine(keepalive)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushMine(true)});
 window.addEventListener('pagehide',()=>flushMine(true));
