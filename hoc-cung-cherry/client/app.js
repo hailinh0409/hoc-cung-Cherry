@@ -955,7 +955,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
     <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được câu nào đúng, câu nào sai (không có đáp án), lưu câu và bấm <b>Hỏi thầy</b> nếu cần thầy giải thích. Câu sai trong Thi đấu không vào Làm lại câu sai.</div>
     <div>• Có hơn ${NB_LOCK} câu sai (ở Hành trình, Ôn tập) chưa làm lại thì tạm khóa Thi đấu; làm lại đến khi còn không quá ${NB_UNLOCK} câu là mở lại.</div>
-    <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi))} (đến chương ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc chương mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã làm, ô trống là câu chưa làm; bấm ô trống để làm câu đó trước. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì bỏ qua làm sau. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Câu sắp xếp lời giải, sơ đồ: đúng một phần được điểm theo số dòng/ô đúng.</div></div>
+    <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi))} (đến chương ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc chương mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Câu sắp xếp lời giải, sơ đồ: đúng một phần được điểm theo số dòng/ô đúng.</div></div>
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
    ${(P.prh||[]).length?`<h2 class="sect">Bài kiểm tra thăng hạng</h2><div class="tbox">${P.prh.slice(-4).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · lên ${TIERS[h.to].n} · ${h.pc}%</span><b class="${h.ok?'y':'n'}">${h.ok?'Đạt':'Chưa đạt'}</b></div>`).join('')}</div>`:''}
    ${(P.hist||[]).length?`<h2 class="sect">Trận gần đây</h2><div class="tbox">${P.hist.slice(-6).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${h.c}/${h.n} câu · ${h.s} điểm trận</span><b class="${h.d>=0?'y':'n'}">${h.d>=0?'+':''}${h.d}</b></div>`).join('')}</div>`:''}`;
@@ -1046,7 +1046,7 @@ function startRank(){if(ACC.teacher&&!TEACHER)return;if(rankLock()||(!ACC.teache
   const picks=rankMix(R,RANK_BY_TIER[tierMe()]||RANK_PICK);
   let qs;try{qs=picks.map(x=>rankInst(x))}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   newG('rank',qs,{used:0});G.tot=qs.reduce((a,q)=>a+qLim(q),0);hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
-  overlay(`${emblem(tierMe(),80)}<h2>Sẵn sàng?</h2><p>${qs.length} câu · không gợi ý · ${fmtT(G.tot)} cho cả trận, bấm số câu ở trên để làm câu khác trước. Thoát giữa trận vẫn bị tính kết quả.</p><button class="btn" id="go">Bắt đầu trận</button><button class="btn alt" id="gb">Để sau</button>`);
+  overlay(`${emblem(tierMe(),80)}<h2>Sẵn sàng?</h2><p>${qs.length} câu · không gợi ý · ${fmtT(G.tot)} cho cả trận, bấm số câu ở trên để chuyển câu, sửa được đáp án đến khi nộp bài. Thoát giữa trận vẫn bị tính kết quả.</p><button class="btn" id="go">Bắt đầu trận</button><button class="btn alt" id="gb">Để sau</button>`);
   $('#go').onclick=()=>{sfx.tap();closeOvl();G.started=true;rankSeen(qs);save();renderQ()};$('#gb').onclick=()=>{closeOvl();ranked()};
   choG()} // câu đã rút sẵn ở trên: tải trước đúng các câu đó; đồng hồ chỉ chạy khi bấm Bắt đầu trận (renderQ)
 /* Bài kiểm tra thăng hạng: PROMO_N câu theo cơ cấu mức của bậc sắp lên, ít nhất một nửa không phải trắc nghiệm chọn đáp án. */
@@ -1060,10 +1060,10 @@ function startPromo(){const t=tierMe(),to=t+1;if(to>TOP||rankLock()||!barFull(t,
   let qs;try{qs=picks.map(x=>rankInst(x))}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   newG('rank',qs,{used:0,promo:{from:t,to},ok3:0,wk:[]});G.tot=qs.reduce((a,q)=>a+qLim(q),0);hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';$('#modeLbl').textContent='Thăng hạng';
   const T=TIERS[to],n3=qs.filter(q=>(q.level||0)>=2).length,need3=Math.min(promoNeed3(to),n3);
-  overlay(`${emblem(to,80)}<h2>Thi lên ${T.n}</h2><p>${qs.length} câu · ${fmtT(G.tot)} cho cả bài · không gợi ý.<br>Cần đạt <b>${Math.round(promoPass(to)*100)}%</b> điểm bài${need3?` và đúng ít nhất <b>${need3} câu mức 3</b>`:''}. Trả lời sai bị trừ điểm; chưa chắc thì bỏ qua làm sau.<br>Thoát giữa chừng tính là chưa đạt.</p><button class="btn" id="go">Bắt đầu thi</button><button class="btn alt" id="gb">Để sau</button>`);
+  overlay(`${emblem(to,80)}<h2>Thi lên ${T.n}</h2><p>${qs.length} câu · ${fmtT(G.tot)} cho cả bài · không gợi ý.<br>Cần đạt <b>${Math.round(promoPass(to)*100)}%</b> điểm bài${need3?` và đúng ít nhất <b>${need3} câu mức 3</b>`:''}. Trả lời sai bị trừ điểm; chưa chắc thì để đó, làm câu khác trước.<br>Thoát giữa chừng tính là chưa đạt.</p><button class="btn" id="go">Bắt đầu thi</button><button class="btn alt" id="gb">Để sau</button>`);
   $('#go').onclick=()=>{sfx.tap();closeOvl();G.started=true;rankSeen(qs);save();renderQ()};$('#gb').onclick=()=>{closeOvl();ranked()};choG()}
 function promoFinish(nOk,tm){const {from,to}=G.promo,mx=G.qs.reduce((s,q)=>s+RANK_PTS[Math.min(3,q.level||0)],0),n3=G.qs.filter(q=>(q.level||0)>=2).length;
-  const r=promoResult({score:G.score,max:mx,ok3:G.ok3||0,n3,to}),today=vnDay(),T=TIERS[to];
+  const r=promoResult({score:G.score,max:mx,ok3:G.ok3||0,n3,to}),today=vnDay(),T=TIERS[to];if(G.quit)r.pass=false; // thoát giữa chừng: chưa đạt
   P.matches=(P.matches||0)+1;P.pr={d:today,n:(P.pr&&P.pr.d===today?P.pr.n||0:0)+1};
   P.prh=[...(P.prh||[]),{at:new Date().toISOString(),from,to,pc:r.pc,ok:r.pass,c:nOk,n:G.qs.length,ok3:G.ok3||0,n3}].slice(-20);
   if(r.pass){P.gct=P.gct||{};const ses=P.season||'';if(to>(P.gct[ses]||0)){P.gct[ses]=to;addCV(cvBac(to))} // lên bậc mới lần đầu trong mùa
@@ -1412,7 +1412,7 @@ function startReview(){const ix=qIndex(new Set(Object.keys(P.rev||{}))),used=new
   if(!picks.length)return msgBox('Làm lại câu sai','Chưa có câu sai nào làm lại được hôm nay.');
   let items;try{items=shuffle(picks.map(([k,{q,t,li}])=>inst(q,{tid:t.id,level:li,title:t.title,_of:k})))}catch(err){return msgBox('Câu hỏi lỗi',esc(err.message))}
   newG('so',items,{});hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';renderQ()}
-function hud(){$('#progB').style.width=(G.k/G.qs.length*100)+'%';
+function hud(){$('#progB').style.width=((G.mode==='rank'?G.qs.filter(rkDone).length:G.k)/G.qs.length*100)+'%';
   $('#hearts').innerHTML=G.hearts>50?'':[0,1,2].map(i=>heart.replace('<svg',`<svg class="${i<G.hearts?'':'lost'}"`)).join('');
   if(G.mode==='rank')qNav();else $('#qnum').textContent=`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
   // Thi đấu: trong trận không lộ đúng/sai (điểm, chuỗi đúng chỉ hiện sau khi nộp bài)
@@ -1420,11 +1420,42 @@ function hud(){$('#progB').style.width=(G.k/G.qs.length*100)+'%';
   $('#combo').textContent=!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:''}
 /* Thi đấu (thầy dặn 03/12/2026): thanh số câu thay cho nút bỏ qua cũ. Ô vàng: đang làm; ô ✓: đã làm; ô trống: chưa làm, bấm để làm trước.
    Không lộ đúng/sai. G.qs[0..G.k-1] là các câu đã làm, G.qs[G.k] đang làm; chuyển câu = đưa câu được chọn lên vị trí G.k. */
-function qNav(){G.qs.forEach((q,i)=>{if(!q._no)q._no=i+1});const left=G.qs.length-Math.min(G.k,G.qs.length);
-  $('#qnum').innerHTML=`<span class="qnav" role="group" aria-label="Chọn câu" style="grid-template-columns:repeat(${G.qs.length>10?Math.ceil(G.qs.length/2):G.qs.length},1fr)">${[...G.qs].sort((a,b)=>a._no-b._no).map(q=>{const i=G.qs.indexOf(q),st=i<G.k?'xong':i===G.k?'on':'chua';
-    return `<button class="qn ${st}" data-qn="${i}"${st==='chua'?'':' disabled'} aria-label="Câu ${q._no}, ${st==='xong'?'đã làm':st==='on'?'đang làm':'chưa làm'}">${q._no}</button>`}).join('')}</span><span class="qleft">${left?`Còn ${left} câu · bấm số để chuyển câu`:'Đã làm hết'}</span>`;
+function qNav(){G.qs.forEach((q,i)=>{if(!q._no)q._no=i+1});const left=G.qs.filter(q=>!rkDone(q)).length;
+  $('#qnum').innerHTML=`<span class="qnav" role="group" aria-label="Chọn câu" style="grid-template-columns:repeat(${G.qs.length>10?Math.ceil(G.qs.length/2):G.qs.length},1fr)">${G.qs.map((q,i)=>{const st=i===G.k?'on':rkDone(q)?'xong':'chua';
+    return `<button class="qn ${st}" data-qn="${i}"${st==='on'?' disabled':''} aria-label="Câu ${q._no}, ${st==='xong'?'đã trả lời':st==='on'?'đang làm':'chưa làm'}">${q._no}</button>`}).join('')}</span><span class="qleft">${left?`Còn ${left} câu chưa làm · bấm số để chuyển câu`:'Đã trả lời hết · xem lại rồi nộp bài'}</span>`;
   $$('#qnum [data-qn]').forEach(b=>b.onclick=()=>goQ(+b.dataset.qn))}
-function goQ(i){if(!G||G.mode!=='rank'||G.done||G.over||i<=G.k||i>=G.qs.length)return;sfx.tap();pauseTimer();const x=G.qs.splice(i,1)[0];G.qs.splice(G.k,0,x);renderQ()}
+/* Thi đấu (thầy dặn 03/12/2026): chưa chấm khi chọn; đáp án từng câu giữ trong q._s, sửa được đến khi nộp bài, chấm cả bài lúc nộp (rkSubmit). */
+const rkDone=q=>{const s=q._s;if(!s)return false;
+  if(q.type==='ex')return s.sel!=null;if(q.type==='extf')return !!s.tf&&s.tf.every(x=>x!==null);if(q.type==='exfb')return !!s.typed;
+  if(q.type==='exmatch')return !!s.L&&Object.keys(s.link).length>=s.L.length;
+  return isQ2(q)&&!!s.q2&&(q.type==='exsx'?s.q2.place.every(x=>x!=null):s.q2.slots.every(x=>s.q2.fill[x.key]!=null))};
+function rkSave(){const q=G&&G.qs[G.k];if(!q||G.mode!=='rank'||G.done)return;q._s={opts:G.opts,sel:G.sel,tf:G.tf,typed:G.typed,L:G.L,R:G.R,link:G.link,q2:G.q2}}
+function goQ(i){if(!G||G.mode!=='rank'||!G.started||G.done||G.over||i===G.k||i<0||i>=G.qs.length)return;sfx.tap();rkSave();pauseTimer();G.k=i;renderQ()}
+// Nút dưới cùng: Câu tiếp theo (câu chưa làm kế tiếp); không còn câu nào khác chưa làm thì thành Nộp bài
+function rkBar(){if(!G||G.mode!=='rank'||G.done)return;rkSave();let b=$('#rnx');
+  if(!b){$('#dock').insertAdjacentHTML('beforeend','<div class="chk"><button class="btn" id="rnx"></button></div>');b=$('#rnx');b.onclick=rkNext}
+  const sub=G.qs.every((q,i)=>i===G.k||rkDone(q));b.textContent=sub?'Nộp bài':'Câu tiếp theo';b.classList.toggle('nop',sub);hud()}
+function rkNext(){if(G.done)return;sfx.tap();rkSave();const n=G.qs.length,nx=[...Array(n-1)].map((_,j)=>(G.k+1+j)%n).find(i=>!rkDone(G.qs[i]));
+  if(nx==null)return rkAsk();pauseTimer();G.k=nx;renderQ()}
+function rkAsk(){const m=G.qs.filter(q=>!rkDone(q)).length;
+  overlay(`<h2>Nộp bài?</h2><p>${m?`Còn <b>${m} câu</b> chưa làm, tính là sai. `:''}Nộp rồi thì không sửa đáp án được nữa.</p><button class="btn" id="sb1">Nộp bài</button><button class="btn alt" id="sb2">Xem lại bài</button>`);
+  $('#sb1').onclick=()=>{closeOvl();rkSubmit()};$('#sb2').onclick=closeOvl}
+// Chấm một câu từ đáp án đã giữ; null: chưa làm
+function rkGrade(q){if(!rkDone(q))return null;const s=q._s;
+  if(q.type==='ex'){const o=s.opts[s.sel];return {ok:!!o.ok,frac:0,ans:o.t}}
+  if(q.type==='extf')return {ok:q.items.every((it,i)=>s.tf[i]===it.ok),frac:0,ans:q.items.map((it,i)=>`${'abcdef'[i]}) ${s.tf[i]?'Đúng':'Sai'}`).join('; ')};
+  if(q.type==='exfb')return {ok:q.ans.some(a=>same(s.typed,a)),frac:0,ans:s.typed};
+  if(q.type==='exmatch')return {ok:s.L.every((x,l)=>s.link[l]!=null&&x.i===s.R[s.link[l]].i),frac:0,ans:s.L.map((x,l)=>x.t+' ⟶ '+(s.link[l]!=null?s.R[s.link[l]].t:'?')).join('; ')};
+  const r=q2Score(q,s.q2);return {ok:r.ok===r.tot,frac:r.tot?r.ok/r.tot:0,ans:r.ans}}
+// Nộp bài (bấm Nộp, hết giờ, hoặc Thoát): chấm lần lượt theo số câu; câu chưa làm tính sai, không trừ điểm
+function rkSubmit(){if(!G||G.sent)return;G.sent=1;pauseTimer();clearInterval(TM);rkSave();G.done=true;G.log=[];G.miss=0;G.combo=0;
+  G.qs.forEach(q=>{const g=rkGrade(q),lv=Math.min(3,q.level||0);G.frac=g?g.frac:0;
+    if(!g){G.miss++;G.combo=0;G.log.push(rankLogOf(q,false,null));return}
+    recordQ(q,g.ok);if(G.promo){if(g.ok&&(q.level||0)>=2)G.ok3++;if(!g.ok&&q.key)G.wk.push(q.key)}let pts;
+    if(g.ok){G.combo++;P.stats.maxCombo=Math.max(P.stats.maxCombo,G.combo);qev('chuoi5',G.combo,true);pts=RANK_PTS[lv]}
+    else{G.combo=0;G.miss++;pts=G.frac>0?Math.round(RANK_PTS[lv]*G.frac):-wrongPenalty(RANK_PTS[lv])}
+    G.score+=pts;G.log.push(rankLogOf(q,g.ok,g.ans))});
+  G.k=G.qs.length;G.over=true;$('#dock').innerHTML='';checkAch();finish()}
 function isSaved(q){return Object.values(P.saved||{}).some(s=>s.k===q.key&&s.q.stem===q.stem)}
 function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k===q.key&&s.q.stem===q.stem);
   if(ex)delete P.saved[ex[0]];else{if(Object.keys(P.saved).length>=60)return toast('Đã lưu tối đa 60 câu. Em bỏ bớt câu cũ nhé.');
@@ -1435,37 +1466,38 @@ function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML
   const reviewButton=$('#playTheory');reviewButton.hidden=!hasTheory(reviewTopic);
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
-  const RK=G.mode==='rank',saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
+  const RK=G.mode==='rank',SV=RK&&q._s,saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
   let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
     <div class="stem">${tex(q.stem)}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
-  if(q.type==='ex'){G.opts=shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
-  if(q.type==='extf'){G.tf=q.items.map(()=>null);h+=`<div class="tf">${q.items.map((it,i)=>`<div class="tfrow" style="animation-delay:${.07*i}s"><div class="lbl"><b>${'abcdef'[i]})</b> ${tex(it.t)}</div><div class="tfb"><button class="t" data-i="${i}" data-v="1">Đ</button><button class="f" data-i="${i}" data-v="0">S</button></div></div>`).join('')}</div>`}
-  if(q.type==='exfb'){G.typed='';h+=`<div class="ansbox" id="ab"></div>`}
-  if(q.type==='exmatch'){G.L=q.pairs.map((p,i)=>({t:p[0],i}));G.R=shuffle(q.pairs.map((p,i)=>({t:p[1],i})));G.link={};G.sel=null;const wide=q.pairs.some(p=>p[0].length>18||p[1].length>18);
+  if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
+  if(q.type==='extf'){G.tf=SV?SV.tf:q.items.map(()=>null);h+=`<div class="tf">${q.items.map((it,i)=>`<div class="tfrow" style="animation-delay:${.07*i}s"><div class="lbl"><b>${'abcdef'[i]})</b> ${tex(it.t)}</div><div class="tfb"><button class="t" data-i="${i}" data-v="1">Đ</button><button class="f" data-i="${i}" data-v="0">S</button></div></div>`).join('')}</div>`}
+  if(q.type==='exfb'){G.typed=SV&&SV.typed||'';h+=`<div class="ansbox" id="ab">${esc(G.typed)}</div>`}
+  if(q.type==='exmatch'){G.L=SV?SV.L:q.pairs.map((p,i)=>({t:p[0],i}));G.R=SV?SV.R:shuffle(q.pairs.map((p,i)=>({t:p[1],i})));G.link=SV?SV.link:{};G.sel=null;const wide=q.pairs.some(p=>p[0].length>18||p[1].length>18);
     h+=`<div class="mgrid${wide?' stack':''}"><div class="mcol">${G.L.map((x,j)=>`<button class="mi" data-s="L" data-j="${j}" style="animation-delay:${.07*j}s"><span class="tx">${tex(x.t)}</span></button>`).join('')}</div>
      <div class="mcol">${G.R.map((x,j)=>`<button class="mi" data-s="R" data-j="${j}" style="animation-delay:${.07*j+.1}s"><span class="tx">${tex(x.t)}</span></button>`).join('')}</div></div>
      <div class="hint">Chạm một ô bên trái, rồi chạm ô bên phải để nối; cặp đã nối cùng màu. Chạm lại để bỏ nối.</div>`}
   if(isQ2(q))h+=`<div id="q2a"></div>`;
-  st.innerHTML=h+'</div>';typeset(st);if(isQ2(q)){q2Init(q);q2Draw()}
+  st.innerHTML=h+'</div>';typeset(st);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
   $('#editB')&&($('#editB').onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const bs=qBlocks(t.raw),b=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong chủ đề (có thể đã được sửa).');editQ(t,b)});
   $('#saveB')&&($('#saveB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)});
   if(nh)$('#hintB').onclick=()=>{if(G.done)return;sfx.tap();G.hu=Math.min(G.hu+1,nh);G.htot=(G.htot||0)+1;const box=$('#hintsBox');box.style.display='';
     box.innerHTML=q.hints.slice(0,G.hu).map((x,i)=>`<div><b>Gợi ý ${i+1}.</b> ${tex(x)}</div>`).join('');typeset(box);
     const left=nh-G.hu;if(left)$('#hintB').textContent=`Gợi ý (${left})${G.mode==='man'?' · −30 điểm':''}`;else $('#hintB').remove()};
   // Chạm đáp án chỉ để chọn (đổi được), bấm Kiểm tra mới chấm (thầy chốt 30/11/2026: tránh bấm nhầm), cả Thi đấu
-  if(q.type==='ex'){G.sel=null;$$('#stage .opt').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();G.sel=+b.dataset.i;
-      $$('#stage .opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b))});$('#ochk').disabled=false});
-    $('#dock').innerHTML=`<div class="chk"><button class="btn" id="ochk" disabled>Kiểm tra</button></div>`;
-    $('#ochk').onclick=()=>{if(G.done||G.sel==null)return;answerMC($$('#stage .opt')[G.sel])}}
-  if(q.type==='extf'){$$('#stage .tfb button').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const i=+b.dataset.i;G.tf[i]=b.dataset.v==='1';
-      b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#tchk').disabled=G.tf.some(x=>x===null)});
-    $('#dock').innerHTML=`<div class="chk"><button class="btn" id="tchk" disabled>Kiểm tra</button></div>`;$('#tchk').onclick=checkTF}
-  if(q.type==='exfb'){$('#dock').innerHTML=`<div class="pad">${['7','8','9','⌫','4','5','6','−','1','2','3','/','0',',','OK'].map(k=>`<button data-k="${k}" class="${k==='OK'?'go':''}">${k==='OK'?'Kiểm tra':k}</button>`).join('')}</div>`;
+  if(q.type==='ex'){G.sel=SV?SV.sel:null;const paint=()=>$$('#stage .opt').forEach((x,i)=>{x.classList.toggle('sel',i===G.sel);x.setAttribute('aria-pressed',String(i===G.sel))});paint();
+    $$('#stage .opt').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();G.sel=+b.dataset.i;paint();if(RK)return rkBar();$('#ochk').disabled=false});
+    if(!RK){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="ochk" disabled>Kiểm tra</button></div>`;
+    $('#ochk').onclick=()=>{if(G.done||G.sel==null)return;answerMC($$('#stage .opt')[G.sel])}}}
+  if(q.type==='extf'){$$('#stage .tfb button').forEach(b=>{const i=+b.dataset.i;if(G.tf[i]!==null&&(b.dataset.v==='1')===G.tf[i])b.classList.add('on');
+      b.onclick=()=>{if(G.done)return;sfx.tap();G.tf[i]=b.dataset.v==='1';
+      b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(RK)return rkBar();$('#tchk').disabled=G.tf.some(x=>x===null)}});
+    if(!RK){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="tchk" disabled>Kiểm tra</button></div>`;$('#tchk').onclick=checkTF}}
+  if(q.type==='exfb'){$('#dock').innerHTML=`<div class="pad">${['7','8','9','⌫','4','5','6','−','1','2','3','/','0',','].concat(RK?[]:['OK']).map(k=>`<button data-k="${k}" class="${k==='OK'?'go':''}">${k==='OK'?'Kiểm tra':k}</button>`).join('')}</div>`;
     $$('#dock button').forEach(b=>b.onclick=()=>keyIn(b.dataset.k))}
-  if(q.type==='exmatch'){$$('#stage .mi').forEach(b=>b.onclick=()=>tapMatch(b));
-    $('#dock').innerHTML=`<div class="chk"><button class="btn" id="mchk" disabled>Kiểm tra</button></div>`;$('#mchk').onclick=checkMatch}
-  if(G.mode==='rank')startTimer(q)}
+  if(q.type==='exmatch'){$$('#stage .mi').forEach(b=>b.onclick=()=>tapMatch(b));if(SV)paintMatch();
+    if(!RK){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="mchk" disabled>Kiểm tra</button></div>`;$('#mchk').onclick=checkMatch}}
+  if(RK){rkBar();startTimer(q)}}
 /* Thi đấu: một đồng hồ cho cả trận (tổng thời gian chuẩn của các câu); đồng hồ dừng khi đọc lời giải. */
 const qLim=q=>(RANK_TIME[Math.min(3,q.level||0)]+(q.type==='exmatch'||q.type==='extf'?15:0)+(q.type==='exsd'?SD_SLOT_S*q2Slots(q):q.type==='exsx'?SX_EXTRA_S:0))*1000;
 const fmtT=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1473,7 +1505,7 @@ const timeLeft=()=>Math.max(0,G.tot-G.used-(G.qt0?Date.now()-G.qt0:0));
 function pauseTimer(){clearInterval(TM);if(G&&G.qt0){G.used+=Date.now()-G.qt0;G.qt0=0}}
 function startTimer(q){clearInterval(TM);G.qt0=Date.now();
   const tick=()=>{const left=timeLeft();$('#timerB').style.width=(left/G.tot*100)+'%';$('#timer').classList.toggle('low',left<30000);$('#modeLbl').textContent=fmtT(left);
-    if(left<=0&&!G.done){clearInterval(TM);G.done=true;G.timeUp=true;G.ansTxt='(hết giờ, chưa trả lời)';$('#qc').classList.add('lock');
+    if(left<=0&&!G.done){clearInterval(TM);if(G.mode==='rank'){G.timeUp=true;return rkSubmit()}G.done=true;G.timeUp=true;G.ansTxt='(hết giờ, chưa trả lời)';$('#qc').classList.add('lock');
       result(false,null,'',true)}};tick();TM=setInterval(tick,200)}
 const whyBox=xs=>xs.length?`<div class="loi"><b>Vì sao chưa đúng?</b>${xs.map(x=>`<div>${x}</div>`).join('')}</div>`:'';
 function answerMC(b){if(G.done)return;G.done=true;const o=G.opts[+b.dataset.i];G.ansTxt=o.t;$('#qc').classList.add('lock');
@@ -1490,11 +1522,11 @@ function keyIn(k){const ab=$('#ab');if(!ab||G.done)return;sfx.tap();
   if(k==='OK'){if(!G.typed)return;G.done=true;G.ansTxt=G.typed;const q=cur();const ok=q.ans.some(a=>same(G.typed,a));if(G.mode!=='rank')ab.classList.add(ok?'ok':'no');
     const tr=!ok&&(q.traps||[]).find(x=>same(G.typed,x.a));
     result(ok,ab,ok?'':whyBox(tr?[tex(tr.why)]:[])+`Đáp số đúng: <b>${tex(q.ans[0])}</b>`);return}
-  if(k==='⌫')G.typed=G.typed.slice(0,-1);else if(G.typed.length<12)G.typed+=k;ab.textContent=G.typed}
+  if(k==='⌫')G.typed=G.typed.slice(0,-1);else if(G.typed.length<12)G.typed+=k;ab.textContent=G.typed;if(G.mode==='rank')rkBar()}
 function tapMatch(b){if(G.done)return;sfx.tap();const s=b.dataset.s,j=+b.dataset.j;
   if(s==='L'){if(G.link[j]!=null){delete G.link[j];G.sel=null}else G.sel=G.sel===j?null:j}
   else{const owner=Object.keys(G.link).find(k=>G.link[k]===j);if(owner!=null)delete G.link[owner];else if(G.sel!=null){G.link[G.sel]=j;G.sel=null}}
-  paintMatch();$('#mchk').disabled=Object.keys(G.link).length<G.L.length}
+  paintMatch();if(G.mode==='rank')rkBar();else $('#mchk').disabled=Object.keys(G.link).length<G.L.length}
 function paintMatch(){const it=$$('#stage .mi');it.forEach(e=>{e.classList.remove('sel');e.style.background='';e.style.boxShadow=''});
   const L=it.filter(e=>e.dataset.s==='L'),R=it.filter(e=>e.dataset.s==='R');
   if(G.sel!=null)L[G.sel].classList.add('sel');
@@ -1633,7 +1665,7 @@ function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000)
   $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i)});$('#r3').onclick=()=>{closeOvl();journey()}}
 $('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Kết quả lượt này sẽ không được lưu.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
   $('#q1').onclick=()=>{closeOvl();$('#sheet').classList.remove('on');clearInterval(TM);
-    if(m==='rank'&&G.started){G.qs.slice(G.k).forEach(x=>(G.log||(G.log=[])).push(rankLogOf(x,false,null)));G.miss+=G.qs.length-G.k;G.k=G.qs.length;finish();return}
+    if(m==='rank'&&G.started){if(G.promo)G.quit=1;rkSubmit();return}
     m==='man'?journey():m==='rank'?ranked():m==='de'?onTap():redo()};$('#q2').onclick=closeOvl};
 $('#snd').onclick=()=>setMute(!muted);
 
