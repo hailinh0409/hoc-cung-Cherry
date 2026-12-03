@@ -61,6 +61,11 @@ const GV_DU={};
 function gvDu(kh,lai){const g=GV_DU[kh];if(g&&g.at&&Date.now()-g.at<600000){gopPL(g.ds);return true}
   if(!g||!g.dang){GV_DU[kh]={dang:1};api('/api/admin/players?khoi='+encodeURIComponent(kh)).then(j=>{GV_DU[kh]={at:Date.now(),ds:j.players||[]}},e=>{console.error(e);GV_DU[kh]={at:Date.now(),ds:[]}})
     .then(()=>{try{lai&&lai()}catch(e){console.error(e)}})}return false}
+/* Giáo viên: Elo từng câu của một khối (lib/elo.js; học sinh không nhận). Trả bảng đang có ngay, tải xong thì gọi lai. Giữ 10 phút. */
+const ELO_Q={};
+function eloQ(kh,lai){const g=ELO_Q[kh];if(g&&g.at&&Date.now()-g.at<600000)return g.q;
+  if(!g||!g.dang){ELO_Q[kh]={dang:1,q:(g&&g.q)||{}};api('/api/admin/elo?khoi='+encodeURIComponent(kh)).then(j=>{ELO_Q[kh]={at:Date.now(),q:j.q||{}}},e=>{console.error(e);ELO_Q[kh]={at:Date.now(),q:{}}})
+    .then(()=>{try{lai&&lai()}catch(e){console.error(e)}})}return ELO_Q[kh].q}
 function softRefresh(){const on=$$('.scr.on')[0]?.id;if($('#ovl').classList.contains('on')||on==='play')return;
   if(BANKON&&!QE&&on==='track'){if(document.activeElement&&document.activeElement.id==='bkQ')return;return bank(true)}
   if(QE&&on==='track'){const t=TOPICS.find(x=>x.id===QE);if(t)qedit(t);return}

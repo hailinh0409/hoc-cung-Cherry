@@ -18,7 +18,7 @@ if (!url || !key) { console.error('Thiếu NEXT_PUBLIC_SUPABASE_URL / SUPABASE_S
 async function doc(bang) {
   const out = [];
   for (let tu = 0; ; tu += 500) {
-    const r = await fetch(`${url}/rest/v1/${bang}?select=*&order=${KHOA[bang]}.asc&limit=500&offset=${tu}`, { headers: { apikey: key, Authorization: 'Bearer ' + key } });
+    const r = await fetch(`${url}/rest/v1/${bang}?select=*&order=${KHOA[bang]}.asc&limit=500&offset=${tu}`, { headers: key.startsWith('eyJ') ? { apikey: key, Authorization: 'Bearer ' + key } : { apikey: key } });
     if (r.status === 404) return null; // bảng chưa có trên Supabase
     if (!r.ok) throw new Error(`${bang}: Supabase trả ${r.status} ${await r.text()}`);
     const j = await r.json();
