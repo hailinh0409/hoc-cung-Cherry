@@ -1633,7 +1633,7 @@ function finish(){clearInterval(TM);const sec=Math.round((Date.now()-G.t0)/1000)
   $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i)});$('#r3').onclick=()=>{closeOvl();journey()}}
 $('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Kết quả lượt này sẽ không được lưu.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
   $('#q1').onclick=()=>{closeOvl();$('#sheet').classList.remove('on');clearInterval(TM);
-    if(m==='rank'&&G.started){G.miss+=G.qs.length-G.k;G.k=G.qs.length;finish();return}
+    if(m==='rank'&&G.started){G.qs.slice(G.k).forEach(x=>(G.log||(G.log=[])).push(rankLogOf(x,false,null)));G.miss+=G.qs.length-G.k;G.k=G.qs.length;finish();return}
     m==='man'?journey():m==='rank'?ranked():m==='de'?onTap():redo()};$('#q2').onclick=closeOvl};
 $('#snd').onclick=()=>setMute(!muted);
 

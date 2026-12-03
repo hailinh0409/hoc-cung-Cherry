@@ -35,3 +35,9 @@ test('chuyển câu giữ đúng thứ tự còn lại', () => {
   G.k = 2;
   assert.equal(G.qs[G.k]._no, 2);
 });
+
+test('thoát giữa trận: câu chưa làm vẫn vào Xem lại bài làm, ghi "Chưa làm"', () => {
+  const app = R('client/app.js');
+  assert.match(app, /if\(m==='rank'&&G\.started\)\{G\.qs\.slice\(G\.k\)\.forEach\(x=>\(G\.log\|\|\(G\.log=\[\]\)\)\.push\(rankLogOf\(x,false,null\)\)\)/);
+  assert.match(app, /x\.ans==null\?'<b class="n">❌ Chưa làm<\/b>'/);
+});
