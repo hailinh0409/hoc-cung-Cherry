@@ -137,12 +137,16 @@ for (const f of files) {
     {
       const khoi = (str, i) => { let d = 0, j = i; for (; j < str.length; j++) { if (str[j] === '{') d++; else if (str[j] === '}' && --d === 0) break; } return str.slice(i + 1, j); };
       const gon = x => String(x).replace(/\$|\\,|\s/g, '');
-      for (const m of chatRaw.matchAll(/\\(quytac|tinhchat|dinhnghia)\{(?:[^{}]|\{[^{}]*\})*\}\{/g)) {
-        const body = gon(khoi(chatRaw, m.index + m[0].length - 1)), sau = chatRaw.slice(m.index + m[0].length);
-        const d = sau.search(/\\(quytac|tinhchat|dinhnghia)\{|\\hinhrieng/), t = sau.search(/\\dung\{/);
+      // chữ: so theo từ (k6-b10: Lưu ý "0 và 1 không là số nguyên tố và cũng không là hợp số" rồi hỏi ngay "Số 1 là")
+      const tu = x => String(x).toLowerCase().replace(/\$[^$]*\$/g, ' ').match(/\p{L}+/gu) || [];
+      for (const m of chatRaw.matchAll(/\\(quytac|tinhchat|dinhnghia)\{(?:[^{}]|\{[^{}]*\})*\}\{|\\luuy\{/g)) {
+        const raw0 = khoi(chatRaw, m.index + m[0].length - 1), body = gon(raw0), sau = chatRaw.slice(m.index + m[0].length);
+        const d = sau.search(/\\(quytac|tinhchat|dinhnghia|luuy)\{|\\hinhrieng/), t = sau.search(/\\dung\{/);
         if (t < 0 || (d >= 0 && d < t)) continue;
-        const ans = gon(khoi(sau, t + 5));
-        if (ans.length >= 8 && /[+=<>-]|\\(times|cdot|le|ge)/.test(ans) && body.includes(ans)) W.push(`${at}: câu thử ngay sau thẻ có đáp án chép nguyên từ thẻ ("${ans.slice(0, 30)}"): đưa câu ấy lên trước thẻ làm bước khám phá, sau thẻ hỏi một ý mới`);
+        const ansRaw = khoi(sau, t + 5), ans = gon(ansRaw), tA = tu(ansRaw), tB = new Set(tu(raw0));
+        const congThuc = ans.length >= 8 && /[+=<>-]|\\(times|cdot|le|ge)/.test(ans) && body.includes(ans);
+        const chu = tA.length >= 5 && tA.filter(w => tB.has(w)).length / tA.length >= .85;
+        if (congThuc || chu) W.push(`${at}: câu thử ngay sau thẻ có đáp án chép gần nguyên từ thẻ ("${String(ansRaw).slice(0, 30)}"): đưa câu ấy lên trước thẻ để học sinh tự suy ra, sau thẻ hỏi một ý mới`);
       }
     }
     // Màn khép vòng ("Nhớ …", "Quay lại …") ở trạm cuối hiện lại ảnh mở bài (thầy đề xuất 03/12/2026; cùng tệp nên không tải lại)
