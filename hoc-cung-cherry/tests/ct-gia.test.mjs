@@ -33,6 +33,18 @@ test('máy chủ dựng công thức: SVG kiểu MathJax 4, nét chữ dùng chu
   for (const id of ids) assert.match(r.defs[id] || '', new RegExp(`^<path id="${id}" d="[^"]+"/>$`), id);
 });
 
+test('máy chủ không gửi lại nét chữ app đã có (co); app lưu công thức lâu trên máy (03/12/2026)', async () => {
+  const r1 = await veCongThuc(['I3x^2y']);
+  const ids = Object.keys(r1.defs);
+  assert.ok(ids.length >= 3);
+  const r2 = await veCongThuc(['I3x^2y', 'I5x'], ids);
+  for (const id of ids) assert.ok(!(id in r2.defs), 'đã có thì không gửi: ' + id);
+  assert.ok(r2.ct['I3x^2y'] && r2.ct['I5x']);
+  const src = readFileSync(new URL('../client/ct-gia.js', import.meta.url), 'utf8');
+  assert.match(src, /indexedDB\.open\('cherry-ct'/, 'kho công thức trên máy');
+  assert.match(src, /JSON\.stringify\(\{ ds, co: netDaCo\(\) \}\)/, 'gửi kèm nét chữ đã có');
+});
+
 test('app không tải MathJax lúc mở: chỉ tải khi máy chủ không vẽ được', () => {
   const head = readFileSync(new URL('../client/head.html', import.meta.url), 'utf8');
   assert.doesNotMatch(head, /mathjax@4|cdnjs\.cloudflare\.com\/ajax\/libs\/mathjax/, 'head.html không còn tự tải MathJax');

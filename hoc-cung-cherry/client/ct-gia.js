@@ -46,6 +46,28 @@ export function ctTach(s) {
 }
 
 const ctKhoa = m => (m.d ? 'D' : 'I') + m.tex;
+export const ctNetCua = html => { const o = [], re = /href="#([^"]+)"/g; let m; while ((m = re.exec(html))) if (o.indexOf(m[1]) < 0) o.push(m[1]); return o; };
+
+/* Kho công thức trên máy (03/12/2026, Vercel tạm dừng app vì máy chủ gửi ra quá nhiều dữ liệu): trước đây công thức chỉ nhớ
+   trong một lần mở app, mở lại là xin máy chủ dựng lại cả bài (khoảng 400 KB một bài). Nay lưu trong IndexedDB 'cherry-ct':
+   kho 'ct' (khóa → html), kho 'net' (id nét chữ → <path>). Mỗi công thức, mỗi nét chữ chỉ tải một lần trên một máy;
+   lúc xin máy chủ thì gửi kèm các nét chữ trang đã có (co) để máy chủ không gửi lại.
+   CT_PHIEN: tăng khi máy chủ đổi cách dựng (bản MathJax, cỡ chữ…) thì kho cũ bị xoá. Không có IndexedDB thì bỏ qua. */
+const CT_PHIEN = 1, CT_TOI_DA_MAY = 40000;
+function ctMo(w) {
+  return new Promise((ok, no) => {
+    try {
+      const r = w.indexedDB.open('cherry-ct', CT_PHIEN);
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        ['ct', 'net'].forEach(s => { if (db.objectStoreNames.contains(s)) db.deleteObjectStore(s); db.createObjectStore(s); });
+      };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => no(r.error);
+      r.onblocked = () => no(new Error('blocked'));
+    } catch (e) { no(e); }
+  });
+}
 
 export function ctCaiDat(w) {
   const doc = w.document;
@@ -86,23 +108,74 @@ export function ctCaiDat(w) {
     const nguon = tam.firstChild.firstChild;
     while (nguon.firstChild) defs.appendChild(nguon.firstChild);
   }
+  // Kho trên máy (IndexedDB): mở một lần; hỏng hay chậm quá 2 giây thì coi như không có
+  let may = null;
+  const moMay = () => may || (may = w.indexedDB && !w.__ctKhongMayChu ? new Promise(ok => {
+    const hen = setTimeout(() => ok(null), 2000);
+    ctMo(w).then(db => { clearTimeout(hen); ok(db); }, () => { clearTimeout(hen); ok(null); });
+  }) : Promise.resolve(null));
+  const lo = (st, keys) => new Promise(ok => { // đọc nhiều khóa trong một kho, thiếu thì undefined
+    const out = {}; let con = keys.length;
+    if (!con) return ok(out);
+    keys.forEach(k => { const r = st.get(k); r.onsuccess = () => { out[k] = r.result; if (!--con) ok(out); }; r.onerror = () => { if (!--con) ok(out); }; });
+  });
+  // Lấy từ kho trên máy các công thức còn thiếu; công thức nào thiếu nét chữ thì để máy chủ dựng lại
+  function docMay(can) {
+    return moMay().then(db => {
+      if (!db) return;
+      const tx = db.transaction(['ct', 'net']);
+      return lo(tx.objectStore('ct'), can).then(ct => {
+        const ids = [];
+        for (const k of can) if (typeof ct[k] === 'string') ctNetCua(ct[k]).forEach(id => { if (ids.indexOf(id) < 0 && !doc.getElementById(id)) ids.push(id); });
+        return lo(tx.objectStore('net'), ids).then(net => {
+          const co = {};
+          for (const id of ids) if (typeof net[id] === 'string') co[id] = net[id];
+          themNet(co);
+          for (const k of can) {
+            const h = ct[k];
+            if (typeof h === 'string' && ctNetCua(h).every(id => doc.getElementById(id))) KHO[k] = h;
+          }
+        });
+      });
+    }).catch(() => {});
+  }
+  function ghiMay(ds, j) {
+    moMay().then(db => {
+      if (!db) return;
+      try {
+        const tx = db.transaction(['ct', 'net'], 'readwrite'), sc = tx.objectStore('ct'), sn = tx.objectStore('net');
+        const dem = sc.count();
+        dem.onsuccess = () => {
+          if (dem.result > CT_TOI_DA_MAY) { sc.clear(); sn.clear(); } // kho quá to (rất hiếm): xoá làm lại
+          for (const k of ds) if (j.ct && typeof j.ct[k] === 'string') sc.put(j.ct[k], k);
+          for (const id in j.defs || {}) sn.put(j.defs[id], id);
+        };
+      } catch (e) {}
+    });
+  }
   function lay(khoa) {
-    const can = khoa.filter(k => !(k in KHO) && !DANG[k]);
+    const can = [];
+    for (const k of khoa) if (!(k in KHO) && !DANG[k] && can.indexOf(k) < 0) can.push(k);
     let p = Promise.resolve();
     if (can.length) {
-      const hua = [];
-      for (let i = 0; i < can.length; i += 300) hua.push(goi(can.slice(i, i + 300)));
-      p = Promise.all(hua);
+      p = docMay(can).then(() => {
+        const con = can.filter(k => !(k in KHO)), hua = [];
+        can.forEach(k => { if (k in KHO) delete DANG[k]; });
+        for (let i = 0; i < con.length; i += 300) hua.push(goi(con.slice(i, i + 300)));
+        return Promise.all(hua);
+      });
       can.forEach(k => { DANG[k] = p; });
     }
     return Promise.all([p].concat(khoa.filter(k => DANG[k] && DANG[k] !== p).map(k => DANG[k])));
   }
+  // Nét chữ trang đã có (máy chủ khỏi gửi lại)
+  const netDaCo = () => { const o = []; if (defs) for (let c = defs.firstChild; c; c = c.nextSibling) if (c.id) o.push(c.id); return o; };
   function goi(ds) {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const hen = setTimeout(() => ctl && ctl.abort(), 10000);
-    return w.fetch('/api/ct', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ds }), credentials: 'same-origin', signal: ctl ? ctl.signal : undefined })
+    return w.fetch('/api/ct', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ds, co: netDaCo() }), credentials: 'same-origin', signal: ctl ? ctl.signal : undefined })
       .then(r => { if (!r.ok) throw new Error('ct ' + r.status); return r.json(); })
-      .then(j => { themNet(j.defs || {}); for (const k of ds) { KHO[k] = j.ct && k in j.ct ? j.ct[k] : null; delete DANG[k]; } })
+      .then(j => { themNet(j.defs || {}); for (const k of ds) { KHO[k] = j.ct && k in j.ct ? j.ct[k] : null; delete DANG[k]; } ghiMay(ds, j); })
       .catch(e => { ds.forEach(k => { delete DANG[k]; }); throw e; })
       .then(() => clearTimeout(hen), e => { clearTimeout(hen); throw e; });
   }

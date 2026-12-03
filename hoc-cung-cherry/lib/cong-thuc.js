@@ -92,15 +92,16 @@ function netChu(ids) {
   return Object.fromEntries(ids.map(id => [id, NET.get(id)]).filter(([, v]) => v));
 }
 
-export async function veCongThuc(ds) {
-  const ct = {}, ids = new Set();
+// co: id nét chữ app đã có (client/ct-gia.js), không gửi lại
+export async function veCongThuc(ds, co = []) {
+  const ct = {}, ids = new Set(), daCo = new Set(co);
   for (const khoa of ds) {
     if (typeof khoa !== 'string' || !/^[ID]/.test(khoa) || khoa.length > CT_DAI_TOI_DA + 1) continue;
     const r = await mot(khoa);
     ct[khoa] = r.html;
     r.ids.forEach(i => ids.add(i));
   }
-  return { ct, defs: doc ? netChu([...ids]) : {} };
+  return { ct, defs: doc ? netChu([...ids].filter(i => !daCo.has(i))) : {} };
 }
 
 // CSS MathJax tự chèn khi chạy trên máy (đầu ra SVG): app đưa sẵn vào trang (scripts/build-app.mjs)
