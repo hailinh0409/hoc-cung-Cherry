@@ -46,3 +46,9 @@ test('Câu tiếp theo chọn đúng câu', () => {
   assert.equal(next(3, [0, 1, 1, 0]), 0, 'vòng lại câu bỏ dở ở đầu');
   assert.equal(next(2, [1, 1, 0, 1]), undefined, 'chỉ còn câu đang làm: thành Nộp bài');
 });
+
+test('Thi đấu chỉ ra trắc nghiệm, trả lời ngắn, đúng/sai, nối ý', () => {
+  assert.match(app, /const RANK_TYPES=\{ex:1,exfb:1,extf:1,exmatch:1\};/);
+  assert.match(app, /l\.qs\.forEach\(q=>\{if\(!RANK_TYPES\[q\.type\]\)return;/);
+  assert.match(app, /Dạng câu: trắc nghiệm, trả lời ngắn, đúng\/sai, nối ý\./);
+});
