@@ -9,7 +9,9 @@
 
 import { TH_ICON, TH_NAME, thIcon } from './th-icon.js';
 
-import { ctSpans, ctRong, ctHtml, ctNoi } from './ctsvg.js';
+import { ctSpans, ctRong, ctHtml, ctNoi, ctSvg } from './ctsvg.js';
+// Thẻ phân số (1/2, -3/4, \frac{2}{3}): vẽ phân số đứng trong ô vuông (03/12/2026)
+const TH_PS = /^\s*(?:\\d?frac\s*\{[^{}]*\}\s*\{[^{}]*\}|-?\d+(?:,\d+)?\s*\/\s*-?\d+)\s*$/;
 
 const TH_W = 340;
 const thEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -133,7 +135,7 @@ export function tapHop(p, state = {}, { live = false } = {}) {
     const cls = 'th-tok' + (placed ? ' done' : '') + (glow ? ' glow' : '') + (th.bad === i ? ' shake' : '') + (live ? ' live' : '');
     const body = TH_ICON[k]
       ? `<circle class="th-pad" r="23"/><g transform="translate(-20,-20)">${TH_ICON[k]}</g>`
-      : `<rect class="th-pad" x="-21" y="-21" width="42" height="42" rx="12"/><text class="th-lbl" y="8" text-anchor="middle">${thLbl(k)}</text>`;
+      : `<rect class="th-pad" x="-21" y="-21" width="42" height="42" rx="12"/>${TH_PS.test(k) ? ctSvg(k, 0, 0, 19, { cls: 'th-lbl' }) : `<text class="th-lbl" y="8" text-anchor="middle">${thLbl(k)}</text>`}`;
     svg += `<g class="${cls}" data-tok="${i}" style="transform:translate(${x}px,${y}px)"${live ? ` tabindex="0" role="button" aria-label="${thEsc(TH_NAME[k] || (thHasMu(k) ? ctNoi(k) : k))}${placed ? ' (chạm để lấy ra)' : ''}"` : ''}>${body}</g>`;
   });
   svg += '</svg>';

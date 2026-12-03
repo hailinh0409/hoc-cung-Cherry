@@ -58,7 +58,13 @@ const ctW = (c, it) => /[0-9]/.test(c) ? .5 : /[(),;\[\]|]/.test(c) ? (c === ','
   /[ijlft]/.test(c) ? .32 : /[A-ZĐƯℕℤℚℝ]/.test(c) ? .7 : c === '√' || c === '∛' ? .62 : c === '·' ? .3 : CT_OP.has(c) ? .62 : it ? .5 : .52;
 const CT_SUP = .68, CT_RISE = .42, CT_GAP = .2;
 // Bề rộng ước lượng (đơn vị SVG) của công thức cỡ F
+// Cả công thức là MỘT phân số (thẻ tap-hop, phan-loai: 1/2, -3/4, 5/-7, \frac{2}{3}): vẽ phân số đứng (03/12/2026)
+const CT_PS1 = /^\s*(?:\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}|(-?\d+(?:,\d+)?|-?[a-zA-Z])\s*\/\s*(-?\d+(?:,\d+)?|[a-zA-Z]))\s*$/;
+const ctPs = s => { const m = String(s ?? '').match(CT_PS1); return m ? [m[1] ?? m[3], m[2] ?? m[4]] : null; };
+const CT_PSF = .78;
 export function ctRong(src, F = 18, o) {
+  const ps = ctPs(src);
+  if (ps) return Math.max(ctRong(ps[0], F * CT_PSF, o), ctRong(ps[1], F * CT_PSF, o)) + .3 * F;
   return ctPieces(src, o).reduce((w, q) => w + ctW(q.t, q.it) * (q.sup ? CT_SUP : 1) * F + (q.op ? 2 * CT_GAP * F : 0) + (q.radEnd ? .06 * F : 0), 0);
 }
 // Các <tspan> của công thức (đặt trong một <text text-anchor="middle">): số mũ nâng bằng dy, dấu cách bằng dx
@@ -90,6 +96,11 @@ export function ctDoanRong(src, F = 18, chu = false) {
 // Một dòng công thức (hoặc chữ lẫn công thức), tâm (cx, cy). cls: lớp của <text> (mặc định hs-so: chữ toán serif)
 export function ctSvg(src, cx, cy, F = 18, { cls = 'hs-so', fill = '', anchor = 'middle', chu = false } = {}) {
   const parts = ctDoan(src, chu);
+  const ps = parts.length === 1 && parts[0].math && anchor === 'middle' ? ctPs(parts[0].t) : null;
+  if (ps) { // phân số đứng: tử, gạch ngang, mẫu
+    const f = F * CT_PSF, w = Math.max(ctRong(ps[0], f), ctRong(ps[1], f)) / 2 + .12 * F, mau = fill || '#1d3b45';
+    return `<g class="ct-ps">${ctSvg(ps[0], cx, cy - .5 * F, f, { cls, fill, anchor })}<line x1="${+(cx - w).toFixed(2)}" y1="${+cy.toFixed(2)}" x2="${+(cx + w).toFixed(2)}" y2="${+cy.toFixed(2)}" stroke="${mau}" stroke-width="${+(F * .07).toFixed(2)}" stroke-linecap="round"/>${ctSvg(ps[1], cx, cy + .52 * F, f, { cls, fill, anchor })}</g>`;
+  }
   const body = parts.map((d, i) => d.math ? ctSpans(d.t, F, undefined, i ? 3 : 0)
     : `<tspan class="hs-txt"${i ? ' dx="3"' : ''} font-size="${+(F * .86).toFixed(2)}"${fill ? ` style="fill:${fill}"` : ''}>${ctEsc(d.t.trim())}</tspan>`).join('');
   // màu đặt bằng style: lớp .hs-so trong CSS có fill riêng, đè thuộc tính fill (02/12/2026: chữ vàng trên nền tối bị thành màu mực)
@@ -159,9 +170,28 @@ export function ctHtmlToan(src) {
   if (/\s/.test(s.trim()) && CTQ_CHU.test(s) && !/\\[a-zA-Z]/.test(s)) return `<span class="ctq"><span class="ctq-chu">${ctEsc(s)}</span></span>`;
   return ctHtmlCt(s);
 }
+// Phân số đứng trong thẻ (thầy chỉ ra 03/12/2026: thẻ hay hiện 1/2 thay vì phân số):
+// \frac{a}{b}, \dfrac{a}{b} và a/b (a là số không dấu hoặc một chữ; b có thể âm). Dấu trừ đứng trước giữ ở ngoài: −1/2.
+const CT_PS_G = /\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}|(\d+(?:,\d+)?|[a-zA-Z])\s*\/\s*(-?\d+(?:,\d+)?|[a-zA-Z])/g;
+const CT_OP1 = /^\s*(\+|-|−|=|:|<|>|\\cdot|\\le|\\ge|\\ne|\\times)\s*$/;
 function ctHtmlCt(src) {
   // \overline{2ab}: số viết bằng chữ số, gạch ngang phía trên
   if (/\\overline\s*\{/.test(src)) return `<span class="ctq">${String(src).split(/\\overline\s*\{([^{}]*)\}/).map((p, j) => (!p ? '' : j % 2 ? `<span class="ctq-ol">${ctHtmlCt(p)}</span>` : ctHtmlCt(p))).join('')}</span>`;
+  const s0 = String(src ?? '');
+  CT_PS_G.lastIndex = 0;
+  if (CT_PS_G.test(s0)) {
+    CT_PS_G.lastIndex = 0;
+    const out = []; let k = 0, m;
+    while ((m = CT_PS_G.exec(s0))) {
+      if (m.index > k) out.push({ t: s0.slice(k, m.index) });
+      out.push({ ps: [m[1] ?? m[3], m[2] ?? m[4]] });
+      k = m.index + m[0].length;
+    }
+    if (k < s0.length) out.push({ t: s0.slice(k) });
+    return `<span class="ctq">${out.map((d, i) => d.ps
+      ? `<span class="ctq-ps"><span>${ctHtmlCt(d.ps[0])}</span><span>${ctHtmlCt(d.ps[1])}</span></span>`
+      : CT_OP1.test(d.t) && i > 0 && i < out.length - 1 ? `<span class="ctq-op">${ctEsc(ctTex(d.t))}</span>` : d.t.trim() ? ctHtmlCt(d.t) : '').join('')}</span>`;
+  }
   let h = '', mo = 0;
   for (const q of ctPieces(src)) {
     if (q.t === '√' || q.t === '∛') { h += `<span class="ctq-rt">${q.t === '∛' ? '<sup class="ctq-ba">3</sup>' : ''}<span class="ctq-rs">${CTQ_RAD}</span><span class="ctq-rb">`; mo++; continue; }
@@ -180,7 +210,7 @@ export function ctTroCss(id, css) {
   const st = document.createElement('style');
   st.id = 'css-' + id;
   st.textContent = '.ctq{display:inline-block;white-space:nowrap;font-family:"NewCM Toan","Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;font-weight:400;line-height:1.15}' +
-    '.ctq i{font-style:italic}.ctq-ol{display:inline-block;border-top:.07em solid currentColor;padding-top:.04em}.ctq-chu{white-space:pre-wrap;font-family:"Nunito",system-ui,sans-serif;font-weight:800;font-size:.86em}.ctq sup{font-size:.68em;vertical-align:.5em;line-height:0;margin-left:.02em}.ctq-op{margin:0 .2em}' +
+    '.ctq i{font-style:italic}.ctq-ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;line-height:1.08;margin:0 .1em}.ctq-ps>span:last-child{border-top:.08em solid currentColor;padding:0 .12em;align-self:stretch;text-align:center}.ctq-ol{display:inline-block;border-top:.07em solid currentColor;padding-top:.04em}.ctq-chu{white-space:pre-wrap;font-family:"Nunito",system-ui,sans-serif;font-weight:800;font-size:.86em}.ctq sup{font-size:.68em;vertical-align:.5em;line-height:0;margin-left:.02em}.ctq-op{margin:0 .2em}' +
     '.ctq-rt{display:inline-flex;flex-direction:row;align-items:stretch;vertical-align:middle;margin-left:.04em}.ctq-rs{display:block;flex:none;width:.55em;min-height:1.1em}' +
     '.ctq-rs svg{display:block;width:100%;height:100%;overflow:visible}.ctq-rb{display:inline-block;border-top:.08em solid currentColor;padding:.05em .08em 0 .04em}' +
     '.ctq-ba{font-size:.5em;margin-right:-.5em;vertical-align:.9em}' +
