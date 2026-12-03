@@ -51,7 +51,7 @@ const { fileD1May, moSqlite, dbSqlite } = await import('../lib/db/may.mjs');
 const file = fileD1May(repo);
 if (!file) { console.error('Chưa có D1 trên máy: chạy `npx wrangler d1 migrations apply cherry --local` trước.'); process.exit(1); }
 const sq = moSqlite(file, null), db = dbSqlite(sq);
-for (const t of ['ltt_push_subs', 'ltt_reports', 'ltt_assignments', 'ltt_players', 'ltt_figures', 'ltt_settings', 'ltt_topics', 'ltt_accounts']) sq.exec(`DELETE FROM ${t}`);
+for (const t of ['ltt_follows', 'ltt_push_subs', 'ltt_reports', 'ltt_assignments', 'ltt_players', 'ltt_figures', 'ltt_settings', 'ltt_topics', 'ltt_accounts']) sq.exec(`DELETE FROM ${t}`);
 for (const t of ['ltt_accounts', 'ltt_topics', 'ltt_players', 'ltt_assignments', 'ltt_figures']) {
   for (const r of seed[t] || []) { const { error } = await db.from(t).insert(r); if (error) throw new Error(t + ': ' + error.message); }
 }

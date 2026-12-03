@@ -14,7 +14,7 @@ const uuid = () => crypto.randomUUID();
 const sha1 = s => createHash('sha1').update(String(s)).digest('hex');
 export const BANG = {
   ltt_accounts: { pk: 'id', json: ['mon'], bool: ['is_default', 'reset_req', 'active'], sinh: { id: uuid } },
-  ltt_players: { pk: 'account_id', json: ['data'], bool: ['mau'] },
+  ltt_players: { pk: 'account_id', json: ['data', 'the'], bool: ['mau'] },
   ltt_topics: { pk: 'id', json: [], bool: [], sinh: { id: uuid } },
   ltt_assignments: { pk: 'id', json: [], bool: [], sinh: { id: uuid } },
   ltt_figures: { pk: 'hash', json: [], bool: [], sinh: { hash: d => sha1(d.tikz) } }, // như cột sinh tự động trên Supabase

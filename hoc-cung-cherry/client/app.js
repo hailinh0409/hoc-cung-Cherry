@@ -33,7 +33,7 @@ const RANK_TIME=[30,45,60,90],RANK_PTS=[10,15,20,30],RANK_PICK=[3,3,2,2],RANK_BY
 const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#d6f7e6','#1fa86b'],['#fff1c2','#e0a100'],['#ffe0ec','#e84a8a']];
 
 /* ---------- kho dữ liệu ---------- */
-let ACH_Q=[],TOPICS=[],ACCS=[],ACCS_DEL=[],REPS=[],MOC={},BAI_CHAT_KHOI=[],PLAYERS=[],ASG=[],TEACHER=false,DBSTATE='loading',DB=null;
+let ACH_Q=[],TOPICS=[],ACCS=[],ACCS_DEL=[],REPS=[],MOC={},BAI_CHAT_KHOI=[],PLAYERS=[],TIER_DEM=null,KHOI_TUAN=null,ASG=[],TEACHER=false,DBSTATE='loading',DB=null;
 let ACC=null,P=null,curK='',curPhan='',curT=null,profFrom='grades';
 const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{},rev:{},saved:{},wst:{},stats:{correct:0,maxCombo:0,levels:0,perfect:0,top:0,cleared:0,chests:0},own:{},eq:{},spent:0,dq:null,wk:{},season:'',seasons:[],fails:{},lvt:{},ccl:{},tut:0,follow:{},fseen:'',rseen:{},ach:{},achcv:{},avatar:0,nick:'',tlh:{},thd:{}});
 /* Đọc bài khi cần (02/12/2026, máy cũ): trước đây mọi bài của khối được phân tích (parseTopic) ngay lúc đăng nhập; khối 40 bài
@@ -1088,12 +1088,12 @@ function board(){show('board');const me=ACC.id,ses=seasonName();
       <p class="tnote2">XP kiếm được từ thứ Hai tuần này. Ai cũng có cơ hội đứng đầu, làm mới mỗi tuần!</p>`+
       (rows.length?rows.map((p,i)=>`<button class="brow${p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.nick||p.name||'?')}</b><small>Khối ${esc(p.khoi||'?')} · ${p.wk.c||0} câu đúng</small></span><b class="blp">+${p.wk.xp}</b></button>`).join(''):'<div class="tempty">Tuần này chưa ai kiếm XP. Em mở màn đầu tiên nhé!</div>')}
   else{const ps=all.filter(p=>p.lp>0||p.id===me||p.matches);const myT=ACC.teacher?0:tierMe();if(boardT==null)boardT=myT;
-    const cnt=TIERS.map((_,i)=>ps.filter(p=>tierP(p)===i).length),top=boardT===TOP,T=TIERS[boardT];
+    const cnt=TIERS.map((_,i)=>TIER_DEM&&!ACC.teacher?TIER_DEM[i]||0:ps.filter(p=>tierP(p)===i).length),top=boardT===TOP,T=TIERS[boardT];
     // dưới Thách Đấu không xếp thứ hạng (chỉ có thanh tiến trình); Thách Đấu xếp theo điểm phong độ
     const rows=ps.filter(p=>tierP(p)===boardT).sort(top?(a,b)=>((b.tdh||[]).length>=PD_MIN)-((a.tdh||[]).length>=PD_MIN)||pdOf(b.tdh)-pdOf(a.tdh):(a,b)=>(a.nick||a.name||'').localeCompare(b.nick||b.name||'','vi'));
     const ok=p=>(p.tdh||[]).length>=PD_MIN;
     $('#boardBody').innerHTML=tabs+`<div class="tgrid">${TIERS.map((x,i)=>i).reverse().map(i=>`<button class="tt${i===boardT?' on':''}" data-t="${i}" style="--c:${TIERS[i].c};--d:${TIERS[i].d}">${emblem(i,36)}<b>${TIERS[i].n}</b><small>${cnt[i]} bạn</small>${i===myT&&!ACC.teacher?'<i>Em</i>':''}</button>`).join('')}</div>
-     <div class="tier" style="--c:${T.c};--d:${T.d}"><div class="thd">${emblem(boardT,40)}<b>${T.n}</b><small>${top?`Xếp theo điểm phong độ (${PD_N} trận gần nhất)`:'Đầy thanh tiến trình và thi đạt để lên bậc'} · ${rows.length} bạn</small></div>
+     <div class="tier" style="--c:${T.c};--d:${T.d}"><div class="thd">${emblem(boardT,40)}<b>${T.n}</b><small>${top?`Xếp theo điểm phong độ (${PD_N} trận gần nhất)`:'Đầy thanh tiến trình và thi đạt để lên bậc'} · ${cnt[boardT]>rows.length?cnt[boardT]+' bạn, hiện '+rows.length+' bạn đứng đầu':rows.length+' bạn'}</small></div>
       ${rows.map((p,i)=>`<button class="brow${p.id===me?' me':''}" data-p="${p.id}"><span class="bno">${top&&ok(p)?i+1:''}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.nick||p.name||'?')}</b>${titleOf(p)?`<em class="ttl">${esc(titleOf(p))}</em>`:''}<small>${p.nick?esc(p.name)+' · ':''}Khối ${esc(p.khoi||'?')}${p.mau?' · mẫu':''}${top&&!ok(p)?` · chưa đủ ${PD_MIN} trận`:''}</small></span><b class="blp">${top&&ok(p)?pdOf(p.tdh):''}</b></button>`).join('')||'<div class="tempty">Chưa có bạn nào ở bậc này.</div>'}</div>`}
   $('#boardBody').innerHTML+=(GV()&&PLAYERS.some(p=>p.mau)?'<button class="btn sm alt" id="clrMau" style="margin:14px auto">Xóa dữ liệu mẫu</button>':'');
   $$('#boardBody [data-bt]').forEach(b=>b.onclick=()=>{sfx.tap();boardTab=b.dataset.bt;board()});
@@ -1175,7 +1175,7 @@ function achMung(){if(!ACH_Q.length||$('#achC')||!P||!ACC)return;const on=$$('.s
   go.onclick=()=>{sfx.tap();$('#achC').remove();if(ACH_Q.length)setTimeout(achMung,250);else if($$('.scr.on')[0]?.id==='profile'||$$('.scr.on')[0]?.id==='achv')profile(ACC.id)}}
 /* Trang thành tích: 6 nhóm × 3 thẻ gọn. Đạt: huy chương màu + ngày đạt. Chưa đạt: mờ, điều kiện ngắn, thanh tiến độ (7/10). */
 let achOf=null;
-function achList(id){const own=ACC&&id===ACC.id,p=own?P:(PLAYERS.find(x=>x.id===id)||{}),ach=p.ach||{},k=ACH.filter(x=>ach[x.id]).length;achOf=id;show('achv');
+function achList(id){const own=ACC&&id===ACC.id,p=own?P:(PLAYERS.find(x=>x.id===id)||{});if(!own)xemHoSo(id,()=>{if(achOf===id&&$('#achv').classList.contains('on'))achList(id)});const ach=p.ach||{},k=ACH.filter(x=>ach[x.id]).length;achOf=id;show('achv');
   own?meHead('achv'):meHead('achv',()=>profile(id),'Thành tích · '+String(p.nick||p.name||'').slice(0,18));
   const fd=s=>{const d=new Date(s);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
   const card=x=>{const on=!!ach[x.id],[v,m]=(ACH_TD[x.id]||(()=>[0,1]))(p),pc=Math.max(0,Math.min(100,v/m*100)),tier=['gold','dia','chal'].includes(x.id);
@@ -1186,7 +1186,9 @@ function achList(id){const own=ACC&&id===ACC.id,p=own?P:(PLAYERS.find(x=>x.id===
     ${ACH_NHOM.map(N=>{const xs=N.ids.map(i=>ACH.find(a=>a.id===i)).filter(Boolean);return `<h3 class="achg">${N.n}<small>${xs.filter(x=>ach[x.id]).length}/${xs.length}</small></h3><div class="achs2">${xs.map(card).join('')}</div>`}).join('')}`}
 function profile(id){try{profile_(id)}catch(e){console.error(e);show('profile');$('#profBody').innerHTML=`<div class="tbox"><b>Chưa mở được trang cá nhân</b><div style="margin:8px 0;word-break:break-word">Lỗi: ${esc(String(e&&e.message||e))}</div><button class="btn" id="pErr">Quay lại</button></div>`;
   $('#pErr').onclick=()=>{sfx.tap();subjects()}}}
-function profile_(id){show('profile');const own=ACC&&id===ACC.id;const p=own?{...P,name:ACC.name,khoi:ACC.khoi}:(PLAYERS.find(x=>x.id===id)||{});
+let profId=null;
+function profile_(id){show('profile');profId=id;const own=ACC&&id===ACC.id;const p=own?{...P,name:ACC.name,khoi:ACC.khoi}:(PLAYERS.find(x=>x.id===id)||{});
+  if(!own)xemHoSo(id,()=>{if(profId===id&&$('#profile').classList.contains('on'))profile(id)});
   own?meHead('profile'):meHead('profile',()=>(({board,friends})[profFrom]||friends)(),'Trang của bạn');
   const st=p.st||{},t=own?tierMe():tierP(p),T=TIERS[t],lv=level(p.xp),[a,b]=lvBounds(lv),ach=p.ach||{},stats=p.stats||{};
   $('#profBody').innerHTML=`<div class="pcard"><button class="pava" ${own?'id="pAva"':''}>${avatarOf(p,96)}${own?'<i>Đổi</i>':''}</button>
@@ -1267,7 +1269,7 @@ function bindQuest(){$$('#jdock [data-claim]').forEach(b=>b.onclick=()=>{const q
 
 /* ---------- thử thách cả lớp (theo tuần) ---------- */
 function classCard(){const w=weekId(),k=ACC.khoi,mates=PLAYERS.filter(p=>p.khoi===k&&!p.mau&&p.id!==ACC.id);
-  const sum=mates.reduce((s,p)=>s+(p.wk&&p.wk.w===w?p.wk.c||0:0),0)+(wkE().c||0),goal=cvKhoiMuc(mates.length+1),done=sum>=goal,got=P.ccl[w],mine=wkE().c||0; // thầy chốt 01/12/2026: chỉ tặng quả, em góp từ CV_KHOI_GOP câu
+  const KT=KHOI_TUAN&&!ACC.teacher?KHOI_TUAN:null,sum=(KT?KT.c:mates.reduce((s,p)=>s+(p.wk&&p.wk.w===w?p.wk.c||0:0),0))+(wkE().c||0),goal=cvKhoiMuc((KT?KT.n:mates.length)+1),done=sum>=goal,got=P.ccl[w],mine=wkE().c||0; // thầy chốt 01/12/2026: chỉ tặng quả, em góp từ CV_KHOI_GOP câu
   setTimeout(()=>{$('#ccB')&&($('#ccB').onclick=()=>{if(P.ccl[w]||(wkE().c||0)<CV_KHOI_GOP)return;P.ccl[w]=1;addCV(CV.khoi);save();syncMine();sfx.win();confetti(120,.4);toast(`Cả khối giỏi quá! <b>+${CV.khoi}</b> ${cvIco(20)}`);setTimeout(area,600)})},0);
   return `<div class="ccard"><div class="qhd"><b>Thử thách cả khối ${esc(k)}</b><small>Tuần này</small></div><p>Cả khối làm đúng <b>${goal}</b> câu mới. Em góp từ ${CV_KHOI_GOP} câu: <b>+${CV.khoi}</b> ${cvIco(18)}</p>
     <div class="ccbar"><i style="width:${Math.min(100,sum/goal*100)}%"></i><span>${sum}/${goal} câu</span></div>${done&&got?'<div class="qok2">Đã nhận thưởng tuần này ✓</div>':done&&mine>=CV_KHOI_GOP?`<button class="btn sm" id="ccB">Nhận +${CV.khoi} ${cvIco(16)}</button>`:`<small>Em đã góp ${mine}/${CV_KHOI_GOP} câu.</small>`}</div>`}
@@ -1322,6 +1324,11 @@ function shop(){show('shop');meHead('shop');if(!tryEq)tryEq={...(P.eq||{})};cons
 
 /* ---------- bạn bè: theo dõi, tìm kiếm, bảng tin ---------- */
 let frTab='feed',frQ='',frK='';
+/* Bản thật (03/12/2026, lib/xep-hang.js): đồng bộ chỉ gửi thẻ gọn của top 50, bạn bè; hồ sơ đầy đủ một bạn tải khi mở trang (taiHoSo, client/real.js).
+   gopPL: thêm/cập nhật người chơi vào PLAYERS, bản đầy đủ (_full) không bị thẻ gọn đè, các khoá follow gộp lại. */
+function gopPL(ds){for(const p of ds||[]){if(!p||!p.id)continue;const i=PLAYERS.findIndex(x=>x.id===p.id),e=PLAYERS[i];
+  if(!e){PLAYERS.push(p);continue}const fo={...(e.follow||{}),...(p.follow||{})};PLAYERS[i]=p._full||!e._full?{...e,...p,follow:fo}:{...e,follow:fo}}}
+const xemHoSo=(id,lai)=>{if(typeof taiHoSo==='function')taiHoSo(id,lai)};
 // Ai đang online (lib/online.js): SEEN = {id: lần cuối hoạt động} máy chủ cho xem (bạn bè hai chiều; giáo viên: mọi học sinh)
 let SEEN={};
 const onlTag=id=>{const n=onlNhan(SEEN[id]);return n?`<small class="pres${n.on?' on':''}">${n.on?'<i class="odot"></i>':''}${n.txt}</small>`:''};
@@ -1353,11 +1360,11 @@ function friends(){show('friends');meHead('friends');const me=ACC.id,fl=followin
   if(frTab==='following')body=fl.length?onlXep(fl.map(id=>PLAYERS.find(x=>x.id===id)),SEEN).map(p=>personRow(p)).join(''):'<div class="tempty">Em chưa theo dõi ai.</div>';
   if(frTab==='followers'){body=fw.length?onlXep(fw.sort((a,b)=>(b.follow[me]||'').localeCompare(a.follow[me]||'')),SEEN).map(p=>personRow(p,(p.follow[me]||'')>(P.fseen||'')?'<em class="newb">mới</em>':ago(p.follow[me]))).join(''):'<div class="tempty">Chưa có ai theo dõi em. Chăm học, lên bậc cao là sẽ có nhiều bạn chú ý đó!</div>';
     if(nf){P.fseen=new Date().toISOString();save();syncMine()}}
-  if(frTab==='search'){const q=plain(frQ);let L=PLAYERS.filter(p=>p.id!==me&&(!frK||p.khoi===frK));
+  if(frTab==='search'){const q=plain(frQ),dang=q&&typeof timBanMay==='function'&&timBanMay(frQ,frK,()=>{if(frTab==='search'&&$('#friends').classList.contains('on'))friends()});let L=PLAYERS.filter(p=>p.id!==me&&(!frK||p.khoi===frK));
     if(q)L=L.filter(p=>plain(p.name).includes(q)||plain(p.nick||'').includes(q));else L=L.filter(p=>!isFollow(p.id)).sort((a,b)=>(b.khoi===ACC.khoi)-(a.khoi===ACC.khoi)||(b.xp||0)-(a.xp||0));
     body=`<div class="fsearch"><input class="name" id="fq" placeholder="Gõ tên hoặc nickname…" value="${esc(frQ)}" autocomplete="off"></div>
       <div class="seg sm">${['',...KHOI].map(k=>`<button data-fk="${k}" class="${k===frK?'on':''}">${k||'Tất cả'}</button>`).join('')}</div>
-      <p class="tnote2">${q?`${L.length} kết quả`:'Gợi ý cho em'}</p>${L.slice(0,40).map(p=>personRow(p)).join('')||'<div class="tempty">Không tìm thấy bạn nào.</div>'}`}
+      <p class="tnote2">${q?(dang?"Đang tìm…":`${L.length} kết quả`):'Gợi ý cho em'}</p>${L.slice(0,40).map(p=>personRow(p)).join('')||'<div class="tempty">Không tìm thấy bạn nào.</div>'}`}
   $('#frBody').innerHTML=`<div class="shtabs">${tabs.map(([k,n])=>`<button data-ft="${k}" class="${k===frTab?'on':''}">${n}</button>`).join('')}</div>${body}`;
   $$('#frBody [data-ft]').forEach(b=>b.onclick=()=>{sfx.tap();frTab=b.dataset.ft;friends()});
   $$('#frBody [data-fk]').forEach(b=>b.onclick=()=>{sfx.tap();frK=b.dataset.fk;friends()});

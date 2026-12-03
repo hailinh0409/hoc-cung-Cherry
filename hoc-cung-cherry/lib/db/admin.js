@@ -7,3 +7,7 @@ import { taoDb, d1Exec } from './d1.js';
 export function admin() {
   return taoDb(d1Exec(getCloudflareContext().env.DB));
 }
+// Câu SQL tự viết (lib/xep-hang.js: bảng xếp hạng cần JOIN, xếp theo nhóm)
+export function adminExec() {
+  return d1Exec(getCloudflareContext().env.DB);
+}

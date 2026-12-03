@@ -85,8 +85,9 @@ test('cột last_seen chưa có (Supabase báo lỗi): không ai online, không 
 
 test('danh sách người chơi gửi học sinh không có giờ hoạt động; đồng bộ và /api/me/seen dùng seenFor', () => {
   const sync = R('app/api/sync/route.js'), seen = R('app/api/me/seen/route.js');
-  assert.doesNotMatch(sync.match(/const playerFields = \[[^\]]*\]/)[0], /last_seen|saved_at/);
-  assert.match(sync, /'id,active'\)\.eq\('role', 'student'\)/, 'học sinh chỉ nhận id, active của tài khoản');
+  // 03/12/2026: thẻ người chơi do lib/xep-hang.js theOf tạo; học sinh không còn nhận danh sách tài khoản
+  assert.doesNotMatch(R('lib/xep-hang.js').match(/export function theOf[\s\S]*?\n}/)[0], /last_seen|saved_at/);
+  assert.match(sync, /T && withPlayers \? db\.from\('ltt_accounts'\)/, 'chỉ giáo viên nhận danh sách tài khoản');
   assert.match(sync, /seenFor\(db, a\)/);
   assert.match(sync, /touchSeen\(db, a\)/);
   assert.match(seen, /touchSeen\(db, a\)/);

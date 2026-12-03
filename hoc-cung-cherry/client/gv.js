@@ -167,6 +167,7 @@ function needHelp(kh,st){const by={};
     <p class="tnote">Em làm từ 3 lượt mà chưa qua trạm (cần đúng ngay ít nhất 2/4 câu). Thầy hỏi em rồi bấm Mở trạm để em đi tiếp. Em lấy được sao thì tự hết khỏi danh sách.</p></div>`}
 function bindNeedHelp(){$$('[data-motram]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await DB.doc('accounts/'+b.dataset.motram).update({motram:b.dataset.k});sfx.ok();b.textContent='Đã mở'}catch(e){b.disabled=false;msgBox('Chưa lưu được',esc(e.message))}})}
 function track(){show('track');$('#trTitle').textContent='Theo dõi khối '+curK;const kh=curK,ix={},today=vnDay();
+  if(typeof gvDu==='function'&&!gvDu(kh,()=>{if($$('.scr.on')[0]?.id==='track'&&$('#trTitle').textContent==='Theo dõi khối '+kh)track()})){$('#trk').innerHTML='<div class="tbox"><p>Đang tải tiến độ học sinh khối '+esc(kh)+'…</p></div>';$('#trBack').onclick=()=>{sfx.tap();area()};return}
   for(const t of TOPICS){if(t.khoi!==kh)continue;t.levels.forEach((l,li)=>l.qs.forEach(q=>{ix[q.key]={q,t,li}}))}
   const st=PLAYERS.filter(v=>v.khoi===kh).sort((a,b)=>(a.name||'').localeCompare(b.name||'','vi'));
   const A=ASG.filter(a=>a.khoi===kh).sort((a,b)=>(a.created||'').localeCompare(b.created||'')).slice(-6);

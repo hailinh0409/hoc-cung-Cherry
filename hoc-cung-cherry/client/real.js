@@ -43,10 +43,24 @@ async function loadAll(force = false) {
     }
   }
   ASG=j.assignments||[];if(typeof hwReward==='function')setTimeout(hwReward,0); MOC=j.moc||{}; BAI_CHAT_KHOI=chatGrades(j.chatGrades);
-  if (Array.isArray(j.players)) { PLAYERS=j.players; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
+  if (Array.isArray(j.players)) { PLAYERS=j.players; TIER_DEM=j.tierDem||null; KHOI_TUAN=j.khoiTuan||null; ACCS=j.accounts||[]; ACCS_DEL=j.removed||[]; REPS=j.reports||[]; lastPlayers = Date.now(); }
   if (j.seen) { setSeen(j.seen); if (!TEACHER) lastSeenPing = Date.now(); } // đồng bộ cũng là một lần báo "còn đây"
   lastSync = Date.now();
 }
+/* Hồ sơ đầy đủ một bạn (trang cá nhân, thành tích): đồng bộ chỉ có thẻ gọn (lib/xep-hang.js). Tải khi mở, giữ 5 phút. */
+const HS_AT={};
+function taiHoSo(id,lai){if(!id||(ACC&&id===ACC.id))return;const p=PLAYERS.find(x=>x.id===id),t=HS_AT[id]||0;
+  if(p&&p._full&&Date.now()-t<300000)return;if(Date.now()-t<5000)return;HS_AT[id]=Date.now();
+  api('/api/player?id='+encodeURIComponent(id)).then(j=>{gopPL([...(j.ban||[]),j.player]);lai&&lai()}).catch(()=>{})}
+/* Tìm bạn: máy chủ tìm theo tên/nickname. Trả true khi đang chờ kết quả lần tìm này. */
+let TIM={k:'',xong:false};
+function timBanMay(q,k,lai){const key=plain(q)+'|'+k;if(TIM.k===key)return !TIM.xong;TIM={k:key,xong:false};
+  api('/api/players?q='+encodeURIComponent(q)+'&k='+encodeURIComponent(k||'')).then(j=>{if(TIM.k!==key)return;gopPL(j.players);TIM.xong=true;lai&&lai()}).catch(()=>{if(TIM.k===key){TIM.xong=true;lai&&lai()}});return true}
+/* Giáo viên, trang Theo dõi khối: tiến độ đầy đủ của học sinh một khối (đồng bộ chỉ gửi thẻ gọn). Giữ 10 phút. */
+const GV_DU={};
+function gvDu(kh,lai){const g=GV_DU[kh];if(g&&g.at&&Date.now()-g.at<600000){gopPL(g.ds);return true}
+  if(!g||!g.dang){GV_DU[kh]={dang:1};api('/api/admin/players?khoi='+encodeURIComponent(kh)).then(j=>{GV_DU[kh]={at:Date.now(),ds:j.players||[]}},e=>{console.error(e);GV_DU[kh]={at:Date.now(),ds:[]}})
+    .then(()=>{try{lai&&lai()}catch(e){console.error(e)}})}return false}
 function softRefresh(){const on=$$('.scr.on')[0]?.id;if($('#ovl').classList.contains('on')||on==='play')return;
   if(BANKON&&!QE&&on==='track'){if(document.activeElement&&document.activeElement.id==='bkQ')return;return bank(true)}
   if(QE&&on==='track'){const t=TOPICS.find(x=>x.id===QE);if(t)qedit(t);return}
