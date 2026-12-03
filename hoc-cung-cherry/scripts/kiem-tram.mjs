@@ -133,6 +133,10 @@ for (const f of files) {
     const nHinh = [...chatRaw.matchAll(/\\hinhmau\{([a-z-]+)\}/g)].filter(m => !['lat-the', 'noi-y', 'noi-sai', 'ket-sat', 'the-gop'].includes(m[1])).length
       + (chatRaw.match(/\\anh\{/g) || []).length + (chatRaw.match(/\\begin\{tikzpicture\}/g) || []).length;
     if (nHinh < 2) W.push(`${at}: chỉ có ${nHinh} hình minh họa (nên ≥ 2, không tính Lật thẻ, Ai nói sai, Két sắt): thêm hình mẫu ở bước khám phá hoặc ảnh \\anh`);
+    // Màn khép vòng ("Nhớ …", "Quay lại …") ở trạm cuối hiện lại ảnh mở bài (thầy đề xuất 03/12/2026; cùng tệp nên không tải lại)
+    if (i > 0 && i === raws.length - 1 && /\\anh\{/.test((raws[0] || '').split(/\\begin\{ex(?:fb|tf)?\}/)[0])
+      && /^\\cherry\{(Nhớ|Quay lại|Còn nhớ)/m.test(chatRaw) && !/\\anh\{/.test(chatRaw))
+      W.push(`${at}: màn khép vòng chưa hiện lại ảnh mở bài: đặt lại \\anh của trạm 1 ngay trước lời "Nhớ …"`);
     if (i === 0 && !/Mã bài:\s*k\d+-c\d+-/.test(src) && !/\\anh\{/.test(chatRaw)) W.push(`${at}: chưa có ảnh tình huống \\anh ở trạm 1`);
     const thuQ = new Set(thu.map(s => norm(s.quiz?.q)));
     argOf(raw, 'cherry').forEach(c => { if (words(c) > 15) W.push(`${at}: lời Cherry dài ${words(c)} chữ: "${c.slice(0, 50)}…"`); });

@@ -100,7 +100,7 @@ THẺ CHÍNH (đủ ý như SGK)  →  \luuy (nếu có)  →  ĐỌC HIỂU (th
 11. **Hình nói thay chữ (thầy chốt 03/12/2026).** Mỗi trạm **ít nhất 2 hình minh họa** trong phần chat: hình mẫu (tia số, trục số, lưới, tập hợp, hình học, lũy thừa, cột dọc, biểu đồ…) hoặc ảnh `\anh`. Lật thẻ, Ai nói sai, Két sắt **không** tính là hình (chỉ là thẻ chữ). Bước khám phá ưu tiên một hình để học sinh chạm, kéo; thẻ quy tắc nên đi ngay sau một hình minh họa ý của nó.
 8. **Mỗi màn đọc hết trên điện thoại, không cuộn**: thẻ dài thì tách, ví dụ tách khỏi thẻ. Trạm khoảng 8–11 lượt.
 9. **Lời `\sai` có hai vế**: chỉ chỗ nhầm, rồi nhắc ý trong thẻ.
-10. **Khép vòng**: tình huống mở bài trạm 1 được Cherry nhắc lại và giải ở trạm cuối.
+10. **Khép vòng**: tình huống mở bài trạm 1 được Cherry nhắc lại và giải ở trạm cuối. Màn khép vòng đặt lại đúng lệnh `nh` của mở bài ngay trước lời "Nhớ …" (cùng tệp ảnh, máy không tải lại).
 
 ## 5. Trò Góc đố (game hóa — BẮT BUỘC)
 
