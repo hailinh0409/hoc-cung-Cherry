@@ -1284,6 +1284,18 @@ function latTheFields(source, error) {
   if (new Set(the).size < the.length) error('Hình lat-the: có hai thẻ giống nhau');
   return { the, cap };
 }
+//   \hinhmau{noi-y}{cap=x\in\mathbb{N}, x<3|3; cap=…}   2–5 cặp, cột trái giữ thứ tự, cột phải xoay vòng một chỗ (không hàng nào thẳng cặp);
+//   \nhac{thẻ trái}{…} khi nối lệch (03/12/2026, thầy: dạng tính rồi ghép thì nối ý hay hơn lật thẻ)
+function noiYFields(source, error) {
+  const caps = troFields('noi-y', ['cap'], source, error).map(([, v]) => v.split('|').map(boDo));
+  if (caps.length < 2 || caps.length > 5) error('Hình noi-y cần 2–5 cặp (mỗi cặp cap=thẻ trái|thẻ phải)');
+  caps.forEach(c => { if (c.length !== 2 || !c[0] || !c[1]) error('Hình noi-y: mỗi cặp viết cap=thẻ trái|thẻ phải'); });
+  const ok = caps.filter(c => c.length === 2), n = ok.length;
+  const trai = ok.map(c => c[0]), phai = ok.map((_, j) => ok[(j + 1) % n][1]), dung = trai.map((_, i) => (i - 1 + n) % n);
+  for (const t of [...trai, ...phai]) if (plDai(t) > 14) error('Hình noi-y: thẻ ' + t + ' dài quá (tối đa 14 kí tự)');
+  if (new Set(trai).size < n || new Set(phai).size < n) error('Hình noi-y: có hai thẻ cùng cột giống nhau');
+  return { trai, phai, dung, the: trai };
+}
 //   \hinhmau{noi-sai}{de=2x\cdot x^2y; ban=An: Thu gọn được $2x^3y$; ban=!Chi: Bậc là $3$}   2–4 bạn, dấu ! = nói sai; \nhac{tên}{…}
 function noiSaiFields(source, error) {
   const p = { de: '', ten: [], loi: [], sai: [] };
@@ -1327,7 +1339,7 @@ function ketSatFields(source, error) {
   p.the = p.cau.map((_, c) => String(c + 1));
   return p;
 }
-HINH_B.set('lat-the', latTheFields).set('noi-sai', noiSaiFields).set('ket-sat', ketSatFields);
+HINH_B.set('lat-the', latTheFields).set('noi-y', noiYFields).set('noi-sai', noiSaiFields).set('ket-sat', ketSatFields);
 HINH_B.set('luoi', luoiFields).set('doi-xung', doiXungFields).set('chon-chu', chonChuFields); // nhóm G: lưới ô vuông, đối xứng, chọn cụm chữ (lib/luoi.js)
 const CHAT_ENVS = new Set(['thu', 'tinh']);
 const LESSON_ENVS = new Set(['modau', 'ketbai', 'tikzpicture', 'hinhbuoc', 'giaimau']);

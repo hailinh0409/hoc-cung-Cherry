@@ -23,6 +23,7 @@ import { doiXung, doiXungPick, doiXungReady, doiXungCheck, doiXungFinish } from 
 import { chonChu, chonChuPick, chonChuReady, chonChuCheck, chonChuFinish } from './chonchu.js';
 import { theGop, theGopPick, theGopReady, theGopCheck, theGopFinish } from './thegop.js';
 import { latThe, latThePick, latTheReady, latTheCheck, latTheFinish } from './latthe.js';
+import { noiY, noiYPick, noiYReady, noiYCheck, noiYFinish } from './noiy.js';
 import { noiSai, noiSaiPick, noiSaiReady, noiSaiCheck, noiSaiFinish } from './noisai.js';
 import { ketSat, ketSatPick, ketSatReady, ketSatCheck, ketSatFinish } from './ketsat.js';
 
@@ -49,6 +50,7 @@ export const KEO_THA = {
   // trò trong trạm (02/12/2026): Thẻ gộp — kéo thẻ chồng lên thẻ cùng phần biến để gộp
   'the-gop': { draw: theGop, pick: theGopPick, ready: theGopReady, check: theGopCheck, finish: theGopFinish, keo: 'Kéo thẻ chồng lên thẻ khác nhé!' },
   'lat-the': { draw: latThe, pick: latThePick, ready: latTheReady, check: latTheCheck, finish: latTheFinish, keo: '', hint: 'Chạm để lật thẻ' },
+  'noi-y': { draw: noiY, pick: noiYPick, ready: noiYReady, check: noiYCheck, finish: noiYFinish, keo: '', hint: 'Chạm một thẻ trái rồi một thẻ phải' },
   'noi-sai': { draw: noiSai, pick: noiSaiPick, ready: noiSaiReady, check: noiSaiCheck, finish: noiSaiFinish, keo: '', hint: 'Đánh dấu từng bạn' },
   'ket-sat': { draw: ketSat, pick: ketSatPick, ready: ketSatReady, check: ketSatCheck, finish: ketSatFinish, keo: '', hint: 'Chọn số cho từng câu' },
   // nhóm D (30/11/2026): chọn rồi Kiểm tra như tinh-buoc (kiểu can)
