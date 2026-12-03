@@ -111,6 +111,8 @@ THẺ CHÍNH (đủ ý như SGK)  →  \luuy (nếu có)  →  ĐỌC HIỂU (th
 | Trò | Tham số | Giới hạn |
 |---|---|---|
 | `lat-the` Lật thẻ tìm cặp | `cap=thẻ A|thẻ B; cap=…` | 2–4 cặp; mỗi thẻ ≤ 12 kí tự hiện ra; nên có một cặp bẫy |
+| `noi-y` Nối ý | `cap=thẻ trái|thẻ phải; cap=…` | 2–5 cặp; thẻ ≤ 14 kí tự; `
+hac{thẻ trái}{…}`. **Dùng cho dạng tính rồi ghép** (điều kiện ↔ số nghiệm, phép tính ↔ kết quả): học sinh nhìn thấy cả hai cột. Lật thẻ chỉ dùng khi cần nhớ, nhận ra nhanh |
 | `noi-sai` Ai nói sai? | `de=đề; ban=An: câu; ban=!Bình: câu sai` | 2–4 bạn; `!` = bạn nói sai; mỗi câu ≤ 24 kí tự |
 | `ket-sat` Két sắt | `cau=câu hỏi|đáp số|nhiễu, nhiễu; cau=…` | 2–4 câu; mỗi câu ≤ 34 kí tự; hai số nhiễu là lỗi thật |
 | `phan-loai` Phân loại | `o=Nhãn: thẻ, thẻ; o=Nhãn ô bẫy:` | 2–7 ô; 1–8 thẻ; nhãn ≤ 16, thẻ ≤ 12 kí tự; số thập phân thì ngăn thẻ bằng `|` |
