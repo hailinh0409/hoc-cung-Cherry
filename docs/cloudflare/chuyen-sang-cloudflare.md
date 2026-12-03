@@ -19,7 +19,8 @@ Thầy làm bước 1–2 trên trang Cloudflare. Các bước sau gõ lệnh tr
 3. Nếu mua tên miền (ví dụ `hoccungcherry.vn`): trỏ DNS về Cloudflare. Tên miền mua ở Cloudflare Registrar thì tự có sẵn.
 
 ## 2. Khoá API cho script và GitHub
-Vào **My Profile → API Tokens → Create Token → Custom token**. Chọn quyền **Account · D1 · Edit**, rồi bấm **Create**.
+Vào **My Profile → API Tokens → Create Token**, chọn mẫu **Edit Cloudflare Workers** (Use template), bấm **+ Add more** thêm dòng **Account · D1 · Edit**, rồi **Continue → Create Token**.
+- Cần đủ hai quyền vì wrangler đọc `.env.local`: khi có `CF_API_TOKEN` thì wrangler dùng token này thay cho `wrangler login`. Token chỉ có quyền D1 thì `wrangler deploy` và `wrangler secret put` sẽ báo lỗi quyền.
 - Chép token vào file `.env.local` ở dòng `CF_API_TOKEN=` (file này không lên GitHub; mẫu ở `.env.example`).
 - Lấy **Account ID** (trang Workers & Pages, cột phải) và điền vào `CF_ACCOUNT_ID=`.
 
