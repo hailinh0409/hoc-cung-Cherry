@@ -71,6 +71,11 @@ test('noi-sai: đánh đủ mới chấm; bạn đánh sai bị bỏ dấu và n
   assert.equal(st.correct, true);
   sane(noiSai(p, st, { live: true }));
   const f = {}; noiSaiFinish(p, f); sane(noiSai(p, f));
+  // chấm xong: ô nào cũng xanh (em chấm đúng), nhãn nói lời bạn đúng/sai (03/12/2026)
+  const xong = noiSai(p, f);
+  assert.equal((xong.match(/class="ns2-p dung/g) || []).length, p.ten.length);
+  assert.doesNotMatch(xong, /class="ns2-p sai/);
+  assert.match(xong, /✗ Nói sai/); assert.match(xong, /✓ Nói đúng/);
 });
 
 const KS = 'cau=Thu gọn $2x\\cdot 3xy$ được $ax^2y$, tìm $a$|6|5, 8; cau=Bậc của $ax^2y$?|3|2, 6; cau=Biết $ax^2y + 4x^2y = cx^2y$, tìm $c$|10|24, 2';

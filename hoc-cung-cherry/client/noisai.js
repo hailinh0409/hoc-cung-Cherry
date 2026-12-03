@@ -22,8 +22,8 @@ const NS_CSS = `
 .ns2-k{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 22px "Nunito",sans-serif;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 2.5px var(--m),inset 0 -4px 0 #0001;color:var(--m)}
 .ns2-k.on{background:var(--m);color:#fff;box-shadow:inset 0 -4px 0 #0003}
 .ns2-k.tro-rung{animation:tro-rung .45s}
-.ns2-mk{flex:none;width:50px;text-align:center;font:900 13px "Baloo 2",sans-serif}
-.ns2-p.dung .ns2-mk{color:#1f8a57}.ns2-p.sai .ns2-mk{color:#d93a4b}`;
+.ns2-mk{flex:none;width:64px;text-align:center;font:900 13px/1.15 "Baloo 2",sans-serif}
+.ns2-p.dung .ns2-mk{color:#1f8a57}.ns2-p.noi-sai .ns2-mk{color:#d93a4b}`;
 
 const nsTh = (p, state) => { const th = ckTh(state); if (th.at.length !== p.ten.length) th.at = p.ten.map(() => -1); return th; };
 
@@ -59,9 +59,11 @@ export function noiSai(p, state = {}, { live = false } = {}) {
   let h = `<div class="ns2"><div class="ns2-de"><small>${p.ten.length} bạn cùng nói về</small>${ctHtmlToan(p.de)}</div>`;
   p.ten.forEach((ten, i) => {
     const done = state.correct || (th.lock || []).includes(i), v = done ? (p.sai[i] ? 1 : 0) : (th.at?.[i] ?? -1);
-    h += `<div class="ns2-p${done ? (p.sai[i] ? ' sai' : ' dung') : ''}"><span class="ns2-av" style="--c:${NS_MAU[i % 5]}">${ten[0]}</span>` +
+    // ô chấm xong luôn xanh: em đã chấm đúng bạn này (thầy chỉ ra 03/12/2026: ô đỏ trông như em làm sai);
+    // nhãn bên phải mới nói lời bạn đúng hay sai
+    h += `<div class="ns2-p${done ? ' dung' + (p.sai[i] ? ' noi-sai' : '') : ''}"><span class="ns2-av" style="--c:${NS_MAU[i % 5]}">${ten[0]}</span>` +
       `<span class="ns2-q"><b>${ten}</b>${p.loi[i].split('$').map((s, j) => (j % 2 ? ctHtmlToan(s) : s)).join('')}</span>`;
-    if (done) h += `<span class="ns2-mk">${p.sai[i] ? '✗ Sai' : '✓ Đúng'}</span>`;
+    if (done) h += `<span class="ns2-mk">${p.sai[i] ? '✗ Nói sai' : '✓ Nói đúng'}</span>`;
     else [['✓', '#1f8a57', 'đúng'], ['✗', '#ef4b5f', 'sai']].forEach(([kt, m, doc], b) => {
       const tok = 2 * i + b, act = live;
       h += `<span class="ns2-k th-tok${act ? ' live' : ''}${v === b ? ' on' : ''}${(th.bad || []).includes(tok) ? ' tro-rung' : ''}" style="--m:${m}" data-tok="${tok}"` +
