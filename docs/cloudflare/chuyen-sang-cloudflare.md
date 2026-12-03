@@ -2,6 +2,15 @@
 
 Soạn ngày 03/12/2026. Mã đã sẵn trên nhánh `claude/cloudflare` (thư mục `hoc-cung-cherry/`). Chi phí: gói **Workers Paid 5 USD/tháng**, đã gồm D1 (5 GB, dư cho ~1000 học sinh).
 
+Đã soát 03/12/2026: `npm test` đạt 302/302, `npm run build:cf` chạy được, `wrangler deploy --dry-run` nhận đủ D1 + assets (nén 3,2 MB). Chỉ còn phần tài khoản của thầy.
+
+**Việc của thầy, gọn:** (1) tạo tài khoản → (2) chọn Workers Paid → (3) tên miền (không bắt buộc) → (4) `wrangler login` → (5) tạo D1, dán `database_id` → (6) chạy migration (gồm cả `0003_elo.sql`) → (7) đặt `SESSION_SECRET` → (8) `npm run deploy` → (9) dữ liệu (mục 6) → (10) token + Secrets GitHub (mục 2, 7).
+
+**Tên biến/bí mật cần có** (chỉ thầy tự nhập giá trị):
+- Trên Cloudflare (`wrangler secret put`): `SESSION_SECRET` (bắt buộc, ≥ 32 ký tự). `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` không bắt buộc.
+- `.env.local` trên máy: `CF_ACCOUNT_ID`, `CF_D1_ID`, `CF_API_TOKEN` (thêm `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` nếu chép dữ liệu cũ).
+- GitHub Secrets: `CF_ACCOUNT_ID`, `CF_D1_ID`, `CF_API_TOKEN`.
+
 Thầy làm bước 1–2 trên trang Cloudflare. Các bước sau gõ lệnh trong PowerShell, ở thư mục `hoc-cung-cherry`. Em làm cùng thầy được.
 
 ## 1. Tài khoản và gói
@@ -25,7 +34,7 @@ Lệnh tạo sẽ in ra `database_id`. Dán mã đó vào hai chỗ:
 - `wrangler.jsonc`, thay `THAY-BANG-MA-D1-THAT`;
 - `.env.local`, dòng `CF_D1_ID=`.
 
-Sau đó tạo bảng:
+Sau đó tạo bảng (chạy cả 3 file trong `migrations/`, kể cả `0003_elo.sql`):
 ```powershell
 npx wrangler d1 migrations apply cherry --remote
 ```
@@ -42,7 +51,7 @@ Khoá thông báo (VAPID) không cần đặt: app tự tạo một lần rồi 
 ```powershell
 npm run deploy
 ```
-Xong sẽ có địa chỉ `https://hoc-cung-cherry.<tên-tài-khoản>.workers.dev`. Gắn tên miền riêng ở **Workers → hoc-cung-cherry → Settings → Domains & Routes**.
+Lần đầu wrangler có thể hỏi đặt tên miền con `workers.dev`: gõ một tên ngắn. Xong sẽ có địa chỉ `https://hoc-cung-cherry.<tên-tài-khoản>.workers.dev`. Gắn tên miền riêng ở **Workers → hoc-cung-cherry → Settings → Domains & Routes**.
 
 ## 6. Dữ liệu
 Chọn **một** trong hai cách:
@@ -87,6 +96,6 @@ Ghi trong `hoc-cung-cherry/README.md`, mục *Chạy thử trên máy*: `npm run
 
 ## Ghi chú kỹ thuật
 - `lib/db/d1.js`: lớp nối giữ cách gọi kiểu supabase-js. Các route trong `app/api` không phải đổi. Kiểm thử ở `tests/d1.test.mjs`, chạy trên SQLite thật.
-- `migrations/`: cấu trúc bảng. Đổi cấu trúc thì thêm file `0002_….sql`, rồi chạy `wrangler d1 migrations apply cherry --remote`.
+- `migrations/`: cấu trúc bảng. Đổi cấu trúc thì thêm file `0004_….sql`, rồi chạy `wrangler d1 migrations apply cherry --remote`.
 - D1 có **Time Travel**: khôi phục dữ liệu về bất kỳ thời điểm nào trong 30 ngày (`npx wrangler d1 time-travel restore cherry --timestamp …`).
 - OpenNext cảnh báo Windows chưa hỗ trợ đầy đủ. Bản dựng trên máy thầy đã chạy được. Nếu `npm run deploy` lỗi trên Windows thì chạy trong WSL, hoặc để GitHub Actions dựng (`kiem-tra.yml` đã dựng bản Cloudflare trên Linux).
