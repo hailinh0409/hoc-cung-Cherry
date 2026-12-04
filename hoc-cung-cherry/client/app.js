@@ -28,7 +28,7 @@ const tierP=p=>{let t=tierOfP(p);if(p&&p.season&&p.season!==seasonName())t=seaso
 const tierMe=()=>Number.isInteger(P&&P.tier)?P.tier:tierOfP(P);
 const progTxt=(t,p)=>t>=TOP?`Phong độ ${pdOf(p.tdh)}`:barFull(t,p.lp)?'Chờ thi thăng hạng':barPct(t,p.lp)+'%';
 const TYPE={ex:'Trắc nghiệm',extf:'Đúng / Sai',exfb:'Điền đáp số',exmatch:'Nối ý',exsx:'Sắp xếp lời giải',exsd:'Sơ đồ đi lên',extl:'Tự luận'};
-const MODE={so:'Làm lại câu sai',one:'Câu đã lưu',rank:'Thi đấu',de:'Ôn tập',cc:'Bài tập cuối chương'};
+const MODE={so:'Làm lại câu sai',one:'Câu đã lưu',rank:'Thi đấu',de:'Ôn tập',cc:'Ôn cuối chủ đề'};
 
 const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#d6f7e6','#1fa86b'],['#fff1c2','#e0a100'],['#ffe0ec','#e84a8a']];
 
@@ -207,11 +207,64 @@ const CURR={
   ['Xác suất có điều kiện','thong-ke',['Xác suất có điều kiện','Công thức xác suất toàn phần và công thức Bayes','CC']]]};
 /* chủ đề mẫu có sẵn được gắn vào bài tương ứng */
 const ALIAS={'lop6-uoc-va-boi':'k6-b11','lop7-so-huu-ti':'k7-b1','lop8-hang-dang-thuc':'k8-b6','lop9-can-bac-hai':'k9-b7'};
-/* danh sách phẳng: {hk} | {ch:{n,title,phan}} | {id,num,title,lt,ch} */
-const currOf=k=>{const out=[];let num=0,cn=0;for(const c of CURR[k]||[]){if(c==='HK1'){out.push({hk:1});continue}
-  cn++;const ch={n:cn,title:c[0],phan:c[1]};out.push({ch});let lt=0;
-  for(const b of c[2]){if(b==='LT'){lt++;out.push({id:`k${k}-c${cn}-lt${lt}`,num:0,title:'Luyện tập chung',lt:true,coin:'LT',ch})}else if(b==='CC'){out.push({id:`k${k}-c${cn}-cc`,num:0,title:'Bài tập cuối chương',lt:true,coin:'ÔT',ch})}else{num++;out.push({id:`k${k}-b${num}`,num,title:b,ch})}}}return out};
-const lessonName=L=>L.lt?`${L.title} · Chương ${L.ch.n}`:`Bài ${L.num}. ${L.title}`;
+/* Tên riêng của app cho khối 6–9 (thầy chốt 04/12/2026, tránh chép y mục lục SGK): chương → "chủ đề" mang tên riêng, không
+   đánh số; bài đánh số lại từ 1 trong mỗi chủ đề; "Luyện tập chung" → "Ôn tập". Mã bên trong (k7-b1, k7-c1-lt1, ch.n) GIỮ
+   nguyên theo SGK để tiến độ, bài đã soạn, \saubai không đổi; tên SGK còn ở L.sgk / ch.sgk cho màn của thầy.
+   Tên không có trong bảng thì giữ như SGK (tên khái niệm toán). Khối 10–12 chưa đổi. */
+const TEN_GON={
+ '6':['Số tự nhiên||Ghi số tự nhiên|So sánh số tự nhiên|Cộng, trừ số tự nhiên|Nhân, chia số tự nhiên|Lũy thừa|Thứ tự phép tính',
+  'Chia hết, ước và bội|Chia hết và tính chất|||Ước chung, ƯCLN|Bội chung, BCNN',
+  '|Số nguyên và trục số|Cộng, trừ số nguyên|Bỏ dấu ngoặc|Nhân số nguyên|Ước và bội trong số nguyên',
+  'Hình phẳng quen thuộc|Tam giác đều, hình vuông, lục giác đều|Chữ nhật, thoi, bình hành, thang cân|Chu vi và diện tích tứ giác',
+  'Hình có tính đối xứng|Trục đối xứng|Tâm đối xứng',
+  '|Phân số bằng nhau|So sánh phân số, hỗn số|Cộng, trừ phân số|Nhân, chia phân số|Phân số của một số và ngược lại',
+  '||Phép tính với số thập phân||Tỉ số và tỉ số phần trăm',
+  'Điểm, đường thẳng, góc||Điểm nằm giữa, tia|Đoạn thẳng và độ dài|Trung điểm đoạn thẳng||',
+  'Thống kê và xác suất thực nghiệm|Thu thập dữ liệu|Bảng thống kê, biểu đồ tranh|||Kết quả có thể và sự kiện|'],
+ '7':['|Số hữu tỉ và trục số|Bốn phép tính với số hữu tỉ|Lũy thừa của số hữu tỉ|Thứ tự phép tính và chuyển vế',
+  '|Số thập phân vô hạn tuần hoàn|Số vô tỉ và căn bậc hai|Số thực và trục số',
+  'Đường thẳng song song|Góc kề bù, đối đỉnh, tia phân giác|Nhận biết hai đường thẳng song song|Tiên đề Euclid và tính chất song song|Định lí và chứng minh',
+  '|Tổng ba góc của tam giác|Bằng nhau: cạnh – cạnh – cạnh|Cạnh – góc – cạnh, góc – cạnh – góc|Tam giác vuông bằng nhau|Tam giác cân và đường trung trực',
+  'Đọc và vẽ biểu đồ|Thu thập, phân loại dữ liệu|Biểu đồ quạt tròn|',
+  'Tỉ lệ thức, tỉ lệ thuận – nghịch||Dãy tỉ số bằng nhau|Tỉ lệ thuận|Tỉ lệ nghịch',
+  'Đa thức một biến|||Cộng, trừ đa thức|Nhân đa thức|Chia đa thức',
+  'Biến cố và xác suất|Biến cố|Xác suất của biến cố',
+  'Cạnh, góc và các đường trong tam giác|Góc và cạnh đối diện|Đường vuông góc, đường xiên|Bất đẳng thức tam giác|Trung tuyến, phân giác đồng quy|Trung trực, đường cao đồng quy',
+  'Hình hộp và lăng trụ đứng||Lăng trụ đứng tam giác, tứ giác'],
+ '8':['|||Cộng, trừ đa thức|Nhân đa thức|',
+  'Hằng đẳng thức|Bình phương tổng, hiệu; hiệu hai bình phương|Lập phương tổng, hiệu||',
+  '|||||',
+  '|Định lí Thalès|Đường trung bình tam giác|Đường phân giác tam giác',
+  'Phân tích dữ liệu|Thu thập, phân loại dữ liệu|Biểu diễn dữ liệu|Đọc số liệu từ biểu đồ',
+  '||Tính chất cơ bản của phân thức|Cộng, trừ phân thức|Nhân, chia phân thức',
+  'Phương trình và hàm số bậc nhất||Lập phương trình giải toán|Hàm số và đồ thị|Hàm số bậc nhất|Hệ số góc',
+  'Tính xác suất|Kết quả thuận lợi|Xác suất bằng tỉ số|Xác suất thực nghiệm và xác suất',
+  '||Các trường hợp đồng dạng|Định lí Pythagore|Tam giác vuông đồng dạng|',
+  'Hình chóp đều||'],
+ '9':['Hệ phương trình bậc nhất hai ẩn|Phương trình và hệ bậc nhất hai ẩn|Giải hệ phương trình|Lập hệ phương trình giải toán',
+  'Bất phương trình bậc nhất|Phương trình tích, chứa ẩn ở mẫu|Bất đẳng thức|',
+  'Căn thức|Căn bậc hai, căn thức bậc hai|Căn của tích, căn của thương|Rút gọn biểu thức chứa căn|Căn bậc ba',
+  'Tỉ số lượng giác||Hệ thức cạnh và góc trong tam giác vuông',
+  '|Đường tròn và tính đối xứng|Cung và dây|Độ dài cung, diện tích quạt tròn|Đường thẳng và đường tròn|Hai đường tròn',
+  'Hàm số y = ax² và phương trình bậc hai|||Định lí Viète|Lập phương trình giải toán',
+  'Bảng tần số||Tần số tương đối|Số liệu ghép nhóm',
+  'Không gian mẫu và xác suất||Tính xác suất của biến cố',
+  'Góc nội tiếp và tứ giác nội tiếp||Đường tròn ngoại tiếp, nội tiếp tam giác||',
+  'Hình trụ, hình nón, hình cầu||']};
+/* TEN[k][tên SGK] = tên mới, dựng từ TEN_GON theo đúng thứ tự CURR */
+const TEN={};for(const k in TEN_GON){const m=TEN[k]={};CURR[k].filter(c=>c!=='HK1').forEach((c,i)=>{const s=TEN_GON[k][i].split('|');if(s[0])m[c[0]]=s[0];c[2].filter(b=>b!=='LT'&&b!=='CC').forEach((b,j)=>{if(s[j+1])m[b]=s[j+1]})})}
+const tenMoi=k=>!!TEN[k];
+/* danh sách phẳng: {hk} | {ch:{n,title,sgk,phan,moi}} | {id,num,sgkNum,title,sgk,lt,ch}; num: số bài hiển thị (khối có tên mới: đếm lại trong chủ đề) */
+const currOf=k=>{const out=[],T=TEN[k],ten=s=>T&&T[s]||s;let num=0,cn=0;for(const c of CURR[k]||[]){if(c==='HK1'){out.push({hk:1});continue}
+  cn++;const ch={n:cn,title:ten(c[0]),sgk:c[0],phan:c[1],moi:!!T};out.push({ch});let lt=0,bn=0;
+  for(const b of c[2]){if(b==='LT'){lt++;out.push({id:`k${k}-c${cn}-lt${lt}`,num:0,title:T?'Ôn tập':'Luyện tập chung',sgk:'Luyện tập chung',lt:true,coin:T?'ÔT':'LT',ch})}else if(b==='CC'){out.push({id:`k${k}-c${cn}-cc`,num:0,title:'Bài tập cuối chương',lt:true,coin:'ÔT',ch})}else{num++;bn++;out.push({id:`k${k}-b${num}`,num:T?bn:num,sgkNum:num,title:ten(b),sgk:b,ch})}}}return out};
+/* nhãn chương cho học sinh: khối có tên mới chỉ ghi tên chủ đề; khối khác "Chương n. Tên" */
+const chLab=ch=>!ch?'':ch.moi?ch.title:`Chương ${ch.n}. ${ch.title}`;
+const chNo=ch=>!ch?'':ch.moi?'Chủ đề':`Chương ${ch.n}`;
+const chOf=(k,n)=>(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch;
+/* đối chiếu SGK, chỉ hiện ở màn của thầy */
+const sgkLab=L=>!L||!L.ch||!L.ch.moi?'':L.lt?`≈ SGK KNTT · Luyện tập chung chương ${L.ch.n}`:`≈ SGK KNTT · Bài ${L.sgkNum}`;
+const lessonName=L=>L.lt?`${L.title} · ${L.ch.moi?L.ch.title:'Chương '+L.ch.n}`:`Bài ${L.num}. ${L.title}`;
 function mapItems(k){const all=gradeTopics(k).filter(t=>!isDe(t)&&!isTL(t)&&!isKho(t)&&!isBM(t)),used=new Set(),items=[];
   for(const c of currOf(k)){if(!c.id){items.push(c);continue}
     const ts=all.filter(t=>!used.has(t)&&((t.chuong||ALIAS[t.id])===c.id));ts.forEach(t=>used.add(t));
@@ -233,7 +286,7 @@ const chapTitle=(k,n)=>{const c=chapsOf(k).find(x=>x.ch&&x.ch.n===n);return c?c.
 function chapOf(t){if(isKho(t)||isBM(t)){const m=/^k\d+-c(\d+)$/.exec(t.chuong||'');return m?+m[1]:null}
   const id=t.chuong||ALIAS[t.id];if(!id)return null;const c=currC(t.khoi).find(x=>x.id===id);return c&&c.ch?c.ch.n:null}
 const mocOf=k=>Number(MOC&&MOC[k])||0;
-const chRange=m=>m===1?'Chương 1':`Chương 1–${m}`;
+const chRange=(m,k)=>TEN[k]?(m===1?'chủ đề đầu':`${m} chủ đề đầu`):m===1?'Chương 1':`Chương 1–${m}`;
 const inMoc=t=>{const m=mocOf(t.khoi),c=chapOf(t);return !m||c==null||c<=m};
 const tomOf=t=>t&&t.tom&&t.daDoc&&!t.daDoc()?t.tom:null; // tóm tắt máy chủ, khi bài chưa được đọc (fromDoc)
 const isTL=t=>{const m=tomOf(t);return m?!!m.tl:isTLBank(t.levels)}; // đề tự luận: học sinh làm vào vở, app chỉ có đề và gợi ý
@@ -511,7 +564,7 @@ function journey(){show('journey');jdock();if(curK===ACC.khoi&&!ACC.teacher&&!P.
     if(x.hk){const fy=y-HKH/2;pts.push([W/2,fy]);html+=flag(fy,'Hết học kì I · Sang học kì II');y-=HKH;return}
     if(x.ch&&!x.L){const c=x.ch,by=y-BAN/2,odd=k++%2,ph=PHAN[c.phan]||PHAN['dai-so'],S=chStat(c);pts.push([W/2,by]);
       deco+=(odd?palm('calc(100% - 60px)',by-80,1):palm('8px',by-84))+wave(odd?'20px':'calc(100% - 70px)',by+34);
-      html+=`<div class="plank${S.has?'':' wait'}" style="top:${by}px;--c:${ph.c}"><span class="ptag">${ph.name}</span>${c.n?`<span class="cno">Chương ${c.n}</span>`:''}<b>${esc(c.title)}</b>
+      html+=`<div class="plank${S.has?'':' wait'}" style="top:${by}px;--c:${ph.c}"><span class="ptag">${ph.name}</span>${c.n?`<span class="cno">${chNo(c)}</span>`:''}<b>${esc(c.title)}</b>
         <span class="pinfo">${S.has?`${star(1)} ${S.st}/${S.mx} · đã qua ${S.done}/${S.n} bài`:'Sắp mở · đang chờ câu hỏi'}</span></div>`;
       y-=BAN+30;return}
     if(x.tl){const n=x.tl.n,side=[.3,.7,.62,.38][ni++%4],x2=side*W,ny=y-STEP/2,S=tlStat(curK,n);pts.push([x2,ny]);
@@ -519,12 +572,12 @@ function journey(){show('journey');jdock();if(curK===ACC.khoi&&!ACC.teacher&&!P.
       if(S.need)html+=`<div class="tlchest" style="left:calc(${x2}% + ${x2<W/2?92:-92}px);top:${ny-6}px">${chestSVG(S.opened,44)}<small>${S.opened?'Đã mở':S.ready?'Mở được!':`${Math.min(S.done,S.need)}/${S.need}`}</small></div>`;
       y-=STEP+26;return}
     if(x.cc){const n=x.cc.n,side=[.3,.7,.62,.38][ni++%4],x2=side*W,ny=y-STEP/2,S=ccTT(curK,n);pts.push([x2,ny]); // Bài tập cuối chương: tự biết ôn hay học vượt
-      html+=`<button class="tnode cnode ${S.r.ok&&!S.vuot?'done':'open'}${x2<W/2?' l':' r'}" data-cc="${n}" style="left:${x2}%;top:${ny}px"><span class="coin">ÔT</span><span class="tlab"><b>Cuối chương</b><i>${S.vuot?'Học vượt · '+S.chua.length+' trạm':'Ôn tập'}${S.r.pc!=null?' · '+S.r.pc+'%':''}</i></span></button>`;
+      html+=`<button class="tnode cnode ${S.r.ok&&!S.vuot?'done':'open'}${x2<W/2?' l':' r'}" data-cc="${n}" style="left:${x2}%;top:${ny}px"><span class="coin">ÔT</span><span class="tlab"><b>${chOf(curK,n)&&chOf(curK,n).moi?'Cuối chủ đề':'Cuối chương'}</b><i>${S.vuot?'Học vượt · '+S.chua.length+' trạm':'Ôn tập'}${S.r.pc!=null?' · '+S.r.pc+'%':''}</i></span></button>`;
       y-=STEP+26;return}
     if(x.t&&hasTram(x.t)&&hasQ(x.t)){const r=tramRows(x.t,x.L,ts,y,W,ni);ni=r.ni;pts.push(...r.pts);html+=r.html;if(r.cur&&!cur)cur=r.cur;y-=r.h;return}
     if(hasPlan(x)){const r=planRows(x,ts,y,W,ni);ni=r.ni;pts.push(...r.pts);html+=r.html;if(r.cur&&!cur)cur=r.cur;y-=r.h;return} // bài chưa có trạm: khung trạm "đang soạn"
     const L=x.L,t=x.t,side=[.3,.7,.62,.38][ni++%4],x2=side*W,ny=y-STEP/2;pts.push([x2,ny]);
-    const lab=`<span class="tlab"><b>${L.lt?L.title:L.num?'Bài '+L.num:'Bổ sung'}</b>${L.lt?'':`<i>${esc(t&&!L.num?t.title:L.title)}</i>`}</span>`;
+    const lab=`<span class="tlab"><b>${L.lt?L.title:L.num?'Bài '+L.num:'Bổ sung'}</b>${L.lt?'':`<i>${esc(t&&!L.num?t.title:L.title)}</i>`}${GV()&&sgkLab(L)?`<em class="sgkx">${esc(sgkLab(L))}</em>`:''}</span>`;
     if(!t){const gv=GV()&&L.id;html+=`<${gv?'button':'div'} class="tnode ghost${x2<W/2?' l':' r'}"${gv?` data-gl="${esc(L.id)}"`:''} style="left:${x2}%;top:${ny}px"><span class="coin">${L.lt?L.coin:L.num||'?'}</span>${lab}${gv?'<em class="hwn st">+ Dán bài</em>':''}</${gv?'button':'div'}>`;y-=STEP;return}
     if(!hasQ(t)){html+=`<button class="tnode ghost thy${x2<W/2?' l':' r'}" data-th="${esc(t.id)}" style="left:${x2}%;top:${ny}px"><span class="coin">${L.lt?L.coin:L.num||'?'}</span>${lab}<i class="thb">${bookSVG}</i>${GV()&&t.status!=='giao'?`<em class="hwn st">${({nhap:'Nháp',an:'Đã ẩn'})[t.status]||t.status}</em>`:''}</button>`;y-=STEP;return}
     const TR=hasTram(t),j=ts.indexOf(t),lo=topicOpen(ts,j),b=TR?(topicDone(t)?Math.round(topicStars(t)/nMan(t)):0):bestOf(t,0),a=asgFor(t),as=a&&asgStatus(a,myPt),st=!lo?'lock':b?'done':'open';
@@ -572,12 +625,12 @@ function bmNeed(t){const k=t.khoi,n=chapOf(t),id=bmAfter(t.raw);
   const ts=ls.flatMap(L=>gradeTopics(k).filter(x=>(x.chuong||ALIAS[x.id])===L.id&&!isDe(x)&&!isTL(x)&&!isKho(x)&&!isBM(x)&&hasQ(x)));
   return {L:id?ls[0]:null,ts}}
 const bmOpen=t=>GV()||bmNeed(t).ts.every(topicDone);
-const bmLockText=t=>{const {L}=bmNeed(t);return L?`Mở khi em qua ${lessonName(L)}`:'Mở khi em qua hết các bài của chương'};
+const bmLockText=t=>{const {L}=bmNeed(t);return L?`Mở khi em qua ${lessonName(L)}`:'Mở khi em qua hết các bài của chủ đề'};
 // Yêu cầu soạn một bài mẫu cho Gemini (giống docs/soan-bai-mau.txt), có sẵn chương, mã bài và quy trình kiểm tra
 function bmAsk(k,n){const ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch,ls=currOf(k).filter(c=>c.id&&c.ch&&c.ch.n===n&&!c.lt);
-  return [`Soạn MỘT bài tự luận cho chặng Tự luận của Chương ${n}. ${ch?ch.title:''}, Toán ${k}, SGK Kết nối tri thức, app Học cùng Cherry.`,
+  return [`Soạn MỘT bài tự luận cho chặng Tự luận của Chương ${n}. ${ch?ch.sgk||ch.title:''}, Toán ${k}, SGK Kết nối tri thức, app Học cùng Cherry.`,
   'Học sinh giải cùng Cherry kiểu chat: mỗi bước Cherry nêu mục tiêu và hướng, học sinh viết vào vở (bí thì xin gợi ý), trả lời một câu kiểm tra nhỏ, rồi so vở với dòng trình bày mẫu. App không chấm vở.',
-  'Các bài trong chương (mã bài: tên bài):',...ls.map(L=>`- ${L.id}: ${lessonName(L)}`),'',
+  'Các bài trong chương (mã bài: tên bài):',...ls.map(L=>`- ${L.id}: Bài ${L.sgkNum||L.num}. ${L.sgk||L.title}`),'',
   'Đề bài thầy chọn (nếu trống thì tự chọn một bài tự luận 2–3 câu sát Luyện tập chung, câu cuối phân loại theo mức độ hiểu bài, không "tính mẹo"; chỉ dùng kiến thức đã học):','[DÁN ĐỀ BÀI Ở ĐÂY]','',
   ...TL_SYNTAX,'',...TL_CHECKLIST].join('\n')}
 // Cú pháp và quy trình kiểm tra cho người soạn (giống docs/tu-luan/yeu-cau-gemini.md)
@@ -625,12 +678,12 @@ function tlStat(k,n,p=P){const all=bmOf(k,n),live=tlLive(k,n),bm=(p&&p.bm)||{},d
 function withTL(k,items){const out=[];let ch=null;const flush=()=>{if(ch&&ch.n&&(GV()||tlLive(k,ch.n).length))out.push({tl:ch});if(ch&&ch.n&&ccCo(k,ch.n))out.push({cc:ch});ch=null}; // cc: Bài tập cuối chương
   for(const x of items){if(x.hk||(x.ch&&!x.L)){flush();if(x.ch&&!x.L)ch=x.ch}out.push(x)}flush();return out}
 function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);addCV(CV.ruong);save();syncMine();sfx.win();
-  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của Chương ${n}. Em nhận được <b>+${TL_CHEST_XP} XP</b> và <b>+${CV.ruong}</b> ${cvIco(20)}</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
+  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của ${esc(chLab(chOf(curK,n)))}. Em nhận được <b>+${TL_CHEST_XP} XP</b> và <b>+${CV.ruong}</b> ${cvIco(20)}</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
   $('#tlOk').onclick=()=>{closeOvl();journey();setTimeout(()=>bmList(n),50)}}
 function bmList(n){const k=curK,ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch,list=bmOf(k,n),S=tlStat(k,n);P.bm=P.bm||{};
   const row=(t,i)=>{const open=bmOpen(t),e=P.bm[t.id],ok=tlDone(e),c=tuLuanInfo(t.raw).cau,part=e&&!ok&&e.c?`Đang làm · xong ${e.c}/${c} câu`:'';
     return `<button type="button" class="tlrow${open?'':' lock'}${ok?' done':''}" data-i="${i}"><span class="tlno">${open?(ok?'✓':'TL'+(i+1)):lockSVG}</span><span class="tltx"><b>${esc(t.title)}</b><small>${open?(ok?'Đã làm trọn':part||`Chưa làm · ${c} câu`):esc(bmLockText(t))}</small></span>${GV()&&t.status!=='giao'?`<em class="bmst">${({nhap:'Nháp',an:'Đã ẩn'})[t.status]||t.status}</em>`:!GV()&&!ok&&S.opened?'<em class="tlnew">Mới</em>':''}</button>`};
-  overlay(`<h2 style="font-size:22px">Tự luận · Chương ${n}</h2><p class="tnote">${esc(ch?ch.title:'')}<br>Giải cùng Cherry từng bước, em <b>viết lời giải vào vở</b>. Có thể bỏ qua để sang chương mới.</p>
+  overlay(`<h2 style="font-size:22px">Tự luận · ${ch&&ch.moi?esc(ch.title):'Chương '+n}</h2><p class="tnote">${ch&&!ch.moi?esc(ch.title)+'<br>':''}Giải cùng Cherry từng bước, em <b>viết lời giải vào vở</b>. Có thể bỏ qua để sang chương mới.</p>
     ${S.need?`<div class="tlbox">${chestSVG(S.opened,46)}<span>${S.opened?'Em đã mở rương của chặng này.':S.ready?'<b>Mở rương thưởng được rồi!</b>':`Làm trọn <b>${S.need} bài</b> để mở rương · đã xong ${Math.min(S.done,S.need)}/${S.need}`}</span></div>${S.ready&&!GV()?'<button class="btn" id="tlOpen">Mở rương</button>':''}`:''}
     <div class="bmlist">${list.map(row).join('')||'<p class="tnote">Chương này chưa có bài tự luận.</p>'}</div>
     ${GV()?'<button class="btn" id="bmAdd">+ Dán bài tự luận</button><button class="btn alt" id="bmAsk">Sao chép yêu cầu cho Gemini</button>':''}<button class="btn alt" id="bmX">Đóng</button>`);
@@ -1007,7 +1060,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
     <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được câu nào đúng, câu nào sai (không có đáp án), lưu câu và bấm <b>Hỏi thầy</b> nếu cần thầy giải thích. Câu sai trong Thi đấu không vào Làm lại câu sai.</div>
     <div>• Có hơn ${NB_LOCK} câu sai (ở Hành trình, Ôn tập) chưa làm lại thì tạm khóa Thi đấu; làm lại đến khi còn không quá ${NB_UNLOCK} câu là mở lại.</div>
-    <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi))} (đến chương ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc chương mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Dạng câu: trắc nghiệm, trả lời ngắn, đúng/sai, nối ý.</div></div>
+    <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi),ACC.khoi)} (đến ${TEN[ACC.khoi]?'chủ đề':'chương'} ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc ${TEN[ACC.khoi]?'chủ đề':'chương'} mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Dạng câu: trắc nghiệm, trả lời ngắn, đúng/sai, nối ý.</div></div>
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
    ${(P.prh||[]).length?`<h2 class="sect">Bài kiểm tra thăng hạng</h2><div class="tbox">${P.prh.slice(-4).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · lên ${TIERS[h.to].n} · ${h.pc}%</span><b class="${h.ok?'y':'n'}">${h.ok?'Đạt':'Chưa đạt'}</b></div>`).join('')}</div>`:''}
    ${(P.hist||[]).length?`<h2 class="sect">Trận gần đây</h2><div class="tbox">${P.hist.slice(-6).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${h.c}/${h.n} câu · ${h.s} điểm trận</span><b class="${h.d>=0?'y':'n'}">${h.d>=0?'+':''}${h.d}</b></div>`).join('')}</div>`:''}`;
@@ -1475,7 +1528,7 @@ function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.
     <p>${items.length} câu chấm sao. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button><button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button></div>`);
     $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)};choG();return}
   const cnt=[0,1,2].map(m=>items.filter(x=>x.m===m).length);
-  overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.ch?'Chương '+L.ch.n+' · '+esc(L.ch.title):esc(t.title)}</p><div class="num">${L?(L.lt?L.coin:L.num):'★'}</div><h2 style="font-size:26px">${esc(L?(L.title):t.title)}</h2>
+  overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.ch?esc(chLab(L.ch)):esc(t.title)}</p><div class="num">${L?(L.lt?L.coin:L.num):'★'}</div><h2 style="font-size:26px">${esc(L?(L.title):t.title)}</h2>
     <p>${items.length} câu, khó dần: ${cnt[0]} nhận biết · ${cnt[1]} thông hiểu · ${cnt[2]} vận dụng<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button>${hasTheory(t)?`<button class="btn alt thbtn" id="th">${bookSVG} Xem lý thuyết</button>`:''}</div>`);
   $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();openTheoryReview(t)});choG()}
 // Tải trước (client/tai-truoc.js) đúng các câu sắp ra (đã sinh số): nút #go chờ tải xong, có hạn giờ, không khóa học sinh.
