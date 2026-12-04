@@ -26,22 +26,21 @@ export function chuongCua(khoi, t) {
   return null;
 }
 
+// Mục lục câu của một chủ đề: [[mã câu, mức 0..3, dạng, có tham số 0/1], …] — chỉ những gì cần để rút đề.
+// Ghi ở bảng ltt_kho (migrations/0008) để máy chủ mới khởi động không phải tải toàn văn bài; nhớ trong BO theo lần sửa.
+export function mucLuc(source) {
+  const P = parseBank(source || ''), out = [];
+  if (!P.errors.length) P.levels.forEach((l, i) => {
+    const li = Math.min(3, Math.max(0, (Number(l.n) || i + 1) - 1));
+    l.qs.forEach(q => { if (RANK_TYPES[q.type] && q.key) out.push([q.key, li, q.type, q.params ? 1 : 0]); });
+  });
+  return out;
+}
 const BO = new Map(); // bộ câu đã đọc của từng chủ đề (theo lần sửa: updated_at luôn đổi khi bài đổi)
 const khoa = t => t.slug + '|' + (t.updated_at || '');
-function cauCua(t) {
-  const k = khoa(t);
-  let cau = BO.get(k);
-  if (!cau) {
-    const P = parseBank(t.source || '');
-    cau = [];
-    if (!P.errors.length) P.levels.forEach((l, i) => {
-      const li = Math.min(3, Math.max(0, (Number(l.n) || i + 1) - 1));
-      l.qs.forEach(q => { if (RANK_TYPES[q.type] && q.key) cau.push({ q, tid: t.slug, li }); });
-    });
-    BO.set(k, cau);
-  }
-  return cau;
-}
+const nap = (t, ml) => { const cau = (Array.isArray(ml) ? ml : []).map(([key, li, type, pr]) => ({ q: { key, type, params: pr ? 1 : null }, tid: t.slug, li })); BO.set(khoa(t), cau); };
+const cauCua = t => BO.get(khoa(t)) || [];
+export const quenKho = () => BO.clear(); // cho test: giả máy chủ mới khởi động
 
 export async function khoKhoi(db, khoi) {
   const k = String(khoi || '');
@@ -50,14 +49,22 @@ export async function khoKhoi(db, khoi) {
     db.from('ltt_settings').select('value').eq('key', 'moc_thi_dau').maybeSingle(),
   ]);
   if (error) throw error;
-  // toàn văn bài chỉ tải khi máy chủ chưa có bản đọc sẵn của đúng lần sửa đó
-  let thieu = (data || []).filter(t => !BO.has(khoa(t))).map(t => t.slug);
+  // máy chủ chưa nhớ bộ câu của đúng lần sửa: đọc mục lục ltt_kho; mục lục chưa có / cũ thì mới tải toàn văn bài rồi ghi mục lục
+  let thieu = (data || []).filter(t => !BO.has(khoa(t)));
   if (thieu.length) {
-    if (BO.size + thieu.length > 400) { BO.clear(); thieu = (data || []).map(t => t.slug); } // dọn bộ nhớ thì đọc lại cả khối
-    const { data: s, error: e2 } = await db.from('ltt_topics').select('slug,source').in('slug', thieu);
-    if (e2) throw e2;
-    const nguon = new Map((s || []).map(r => [r.slug, r.source || '']));
-    for (const t of data || []) if (nguon.has(t.slug)) cauCua({ ...t, source: nguon.get(t.slug) });
+    if (BO.size + thieu.length > 400) { BO.clear(); thieu = data || []; } // dọn bộ nhớ thì đọc lại cả khối
+    const { data: ml } = await db.from('ltt_kho').select('slug,updated_at,cau').in('slug', thieu.map(t => t.slug));
+    const co = new Map((ml || []).map(r => [r.slug, r]));
+    const cu = [];
+    for (const t of thieu) { const r = co.get(t.slug); if (r && r.updated_at === (t.updated_at || null)) nap(t, r.cau); else cu.push(t); }
+    if (cu.length) {
+      const { data: s, error: e2 } = await db.from('ltt_topics').select('slug,source').in('slug', cu.map(t => t.slug));
+      if (e2) throw e2;
+      const nguon = new Map((s || []).map(r => [r.slug, r.source || '']));
+      const ghi = cu.filter(t => nguon.has(t.slug)).map(t => ({ slug: t.slug, updated_at: t.updated_at || null, cau: mucLuc(nguon.get(t.slug)) }));
+      for (const r of ghi) nap(r, r.cau);
+      if (ghi.length) { const { error: e3 } = await db.from('ltt_kho').upsert(ghi); if (e3) console.error('ltt_kho', e3); }
+    }
   }
   const m = Number(st?.value?.[k]) || 0, P4 = () => [[], [], [], []], all = P4(), rec = P4(), old = P4();
   for (const t of data || []) {

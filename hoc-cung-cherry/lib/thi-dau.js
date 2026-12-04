@@ -9,7 +9,7 @@ import { instantiate, seeded } from './params.js';
 import { vnDay } from './srs.js';
 import { sanitize } from './validate.js';
 import { cotXepHang } from './xep-hang.js';
-import { phongVaoTran, phongGhiTran, phongNop } from './phong.js';
+import { phongVaoTran, phongGiuCho, phongTraCho, phongNop } from './phong.js';
 import { khoKhoi, rutDe, rutPromo } from './rut-de.js';
 import { ghiHoSo } from './ho-so.js';
 import {
@@ -57,6 +57,16 @@ async function taiBai(db, slugs, khoi) {
   }
   return out;
 }
+// Câu đã gặp (data.rseen, chỉ máy chủ ghi từ 04/12/2026): {mã câu: "số trận|mã đề"}; mã đề như hashS trên máy (client/app.js)
+// để lần sau câu có tham số được đổi số. Giữ 1500 câu gần nhất.
+const hashS = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+export function ghiDaGap(cu, m, ds) {
+  const r = { ...(cu && typeof cu === 'object' && !Array.isArray(cu) ? cu : {}) };
+  for (const x of ds) if (x.key) r[x.key] = m + '|' + hashS(String(x.stem || ''));
+  const ks = Object.keys(r);
+  if (ks.length > 1500) ks.sort((a, b) => (+String(r[a]).split('|')[0]) - (+String(r[b]).split('|')[0])).slice(0, ks.length - 1500).forEach(k => delete r[k]);
+  return r;
+}
 // Câu thật của trận: dựng lại từ mầm + số lần đổi số k
 const dung = (x, k) => ({ ...instantiate(x.q, seeded((x.seed + k) >>> 0)), level: x.level, type: x.q.type });
 
@@ -78,6 +88,17 @@ export async function batDau(db, acc, body, now = Date.now()) {
   // Kiểm tra trước khi đóng trận dở: bấm vào trận lần nữa (mạng chập chờn) không làm mất trận đang làm.
   const ph = kind === 'rank' && body.phong ? await phongVaoTran(db, acc, body.phong, ds, now) : null;
   if (ph && ph.lai) return ph.lai;
+  const id = randomUUID();
+  if (ph && !(await phongGiuCho(db, ph.R, ph.v, id))) {
+    // lượt bấm khác vừa giữ chỗ trước: trả lại đúng trận đó (nếu còn trong lúc đếm ngược)
+    const lai = await phongVaoTran(db, acc, body.phong, ds, now);
+    if (lai && lai.lai) return lai.lai;
+    throw loi('Em đã vào trận này rồi.');
+  }
+  try { return await taoTran(db, acc, body, now, kind, ds, ph, id); }
+  catch (e) { if (ph) await phongTraCho(db, ph.R, ph.v, id).catch(() => {}); throw e; }
+}
+async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   if (acc.role === 'student') await dongTranCu(db, acc, now);
   const P = acc.role === 'student' ? sanitize(await hoSo(db, acc), {}, acc, now) : (body.P || {});
   const tier = tierOfP(P);
@@ -114,12 +135,10 @@ export async function batDau(db, acc, body, now = Date.now()) {
   const pts = a => a.reduce((s, q) => s + RANK_PTS[q.level], 0), muon = want.reduce((s, k, i) => s + k * RANK_PTS[i], 0);
   if (pts(qs) < 0.8 * muon) throw loi('Đề quá dễ so với bậc của em.');
   const tot = qs.reduce((s, q) => s + qGiay(q), 0);
-  const id = randomUUID();
   // Giáo viên chơi thử: ghi trận (để máy chủ nào nhận lượt nộp cũng tìm thấy) kèm khối + hồ sơ tạm; không ghi hồ sơ thật
   const gv = acc.role === 'student' ? null : { gv: { khoi, P: { tier, lp: P.lp || 0, shield: P.shield || 0 } } };
   const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(ph ? Math.max(now, ph.batDau) : now).toISOString(), done: 0, result: gv, phong: ph ? ph.R.id : null });
   if (error) throw error;
-  if (ph) await phongGhiTran(db, ph.R, ph.v, id);
   return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key })) };
 }
 
@@ -171,10 +190,12 @@ async function cham(db, acc, body, T, gv, hs, now) {
         hist: [...(P0.hist || []), { at, s: r.score, c: r.nOk, n: r.n, d: r.d }].slice(-20) };
     }
   };
-  if (hs) await ghiHoSo(db, acc.id, old => { const P0 = sanitize(old || {}, {}, acc, now); tinh(P0); return { ...P0, ...doi }; }, now);
+  // trận bỏ dở cũng tính là đã gặp các câu của trận (không lấy lại đề cũ bằng cách thoát giữa chừng)
+  const gap = T.qs.map((x, i) => ({ key: x.key, stem: de[i].bo ? '' : de[i].stem }));
+  if (hs) await ghiHoSo(db, acc.id, old => { const P0 = sanitize(old || {}, {}, acc, now); tinh(P0); return { ...P0, ...doi, rseen: ghiDaGap(P0.rseen, P0.matches || 0, gap) }; }, now);
   else tinh(gv.P || {});
   const result = { ...r, kind: T.kind, ok: kq, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
   await db.from('ltt_tran').update({ done: 1, result }).eq('id', T.id);
-  if (T.phong) await phongNop(db, T.phong, T.id, result); // trận Đấu 1–1: ghi kết quả vào phòng
+  if (T.phong) await phongNop(db, T.phong, T.id, result, now); // trận Đấu 1–1: ghi kết quả vào phòng
   return result;
 }
