@@ -306,3 +306,28 @@ test('trang giáo viên: đếm số em đang thi đấu (đơn / đối kháng)
   k = await dangThi(E, T0 + 3 * 3600e3);
   assert.equal(k.em + k.cap + k.cho, 0, 'hết giờ làm bài thì không còn tính');
 });
+
+test('trận kẹt "đang chấm": quá hạn thì chấm lại, không cộng hai lần; gửi lại thì ghi lại kết quả vào phòng', async () => {
+  const { db, hs } = await coSo();
+  const so = async () => (await db.from('ltt_players').select('data').eq('account_id', 'an').maybeSingle()).data.data.matches;
+  const st = await batDau(db, hs.an, { kind: 'rank' }, T0);
+  const { data: T } = await db.from('ltt_tran').select('tot').eq('id', st.id).maybeSingle();
+  const han = T0 + (T.tot + TRE + 60) * 1000;
+  await db.from('ltt_tran').update({ done: 2 }).eq('id', st.id);          // máy chủ bị cắt ngang trước khi ghi hồ sơ
+  await assert.rejects(nopBai(db, hs.an, { id: st.id, ans: [] }, T0 + 60000), /đang được chấm/);
+  await nopBai(db, hs.an, { id: st.id, ans: [] }, han + 1000);
+  assert.equal(await so(), 1, 'quá hạn: chấm lại được');
+  await db.from('ltt_tran').update({ done: 2 }).eq('id', st.id);          // bị cắt ngang SAU khi đã ghi hồ sơ
+  await nopBai(db, hs.an, { id: st.id, ans: [] }, han + 2000);
+  assert.equal(await so(), 1, 'không cộng trận hai lần');
+  // Đấu 1–1: chấm xong nhưng ghi vào phòng lỗi → gửi lại thì phòng nhận kết quả
+  const { id } = await tao(db, hs.an, T0);
+  await vao(db, hs.binh, id, T0);
+  await batDauPhong(db, hs.an, id, T0);
+  const ds = (await trangThai(db, hs.an, id, T0)).qs;
+  const sa = await batDau(db, hs.an, { kind: 'rank', phong: id, qs: ds }, T0 + 1000);
+  await nopBai(db, hs.an, { id: sa.id, ans: [] }, T0 + DEM + 30000);
+  await db.from('ltt_phong').update({ kq_chu: null }).eq('id', id);
+  await nopBai(db, hs.an, { id: sa.id, ans: [] }, T0 + DEM + 31000);
+  assert.ok((await db.from('ltt_phong').select('kq_chu').eq('id', id).maybeSingle()).data.kq_chu, 'phòng có lại kết quả');
+});

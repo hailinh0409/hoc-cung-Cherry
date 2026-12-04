@@ -77,7 +77,7 @@ async function hoSo(db, acc) {
 
 // Trận còn dở (thoát app, mất mạng quá lâu): chấm như không trả lời; bài kiểm tra thăng hạng tính là chưa đạt
 export async function dongTranCu(db, acc, now = Date.now()) {
-  const { data } = await db.from('ltt_tran').select('id').eq('account_id', acc.id).eq('done', 0);
+  const { data } = await db.from('ltt_tran').select('id').eq('account_id', acc.id).in('done', [0, 2]); // 2: có thể kẹt "đang chấm"
   for (const r of data || []) await nopBai(db, acc, { id: r.id, ans: [], quit: true, bo: true }, now).catch(() => {});
 }
 
@@ -148,12 +148,18 @@ export async function nopBai(db, acc, body, now = Date.now()) {
   const { data: T } = await db.from('ltt_tran').select('*').eq('id', id).eq('account_id', acc.id).maybeSingle();
   if (!T) throw loi('Không tìm thấy trận này.');
   const gv = !hs && T.result && T.result.gv || {};
-  if (T.done === 1) return T.result; // gửi lại (mạng chập chờn): trả kết quả đã chấm
+  // gửi lại (mạng chập chờn): trả kết quả đã chấm. Trận Đấu 1–1 thì ghi lại kết quả vào phòng (lần trước có thể lỗi giữa chừng;
+  // ghi hai lần không sao), để em không bị tính bỏ trận.
+  const daCham = async r => { if (T.phong) await phongNop(db, T.phong, T.id, r, now).catch(e => console.error('phongNop', e)); return r; };
+  if (T.done === 1) return daCham(T.result);
+  // Kẹt "đang chấm" (máy chủ bị cắt ngang lúc chấm): quá hạn nộp 1 phút thì trả trận về để chấm lại.
+  // Hồ sơ ghi mã trận đã tính (data.trx) nên chấm lại không cộng điểm hai lần.
+  if (T.done === 2 && now > Date.parse(T.started_at) + (T.tot + TRE + 60) * 1000) await db.from('ltt_tran').update({ done: 0 }).eq('id', T.id).eq('done', 2);
   // Giữ trận (done 0 → 2 "đang chấm"): hai lượt nộp cùng lúc thì chỉ một lượt được chấm, không cộng điểm hai lần
   const { data: giu0 } = await db.from('ltt_tran').update({ done: 2 }).eq('id', T.id).eq('done', 0).select('id');
   if (!giu0 || !giu0.length) {
     const { data: T2 } = await db.from('ltt_tran').select('done,result').eq('id', T.id).maybeSingle();
-    if (T2 && T2.done === 1) return T2.result;
+    if (T2 && T2.done === 1) return daCham(T2.result);
     throw loi('Bài đang được chấm, em chờ chút rồi gửi lại nhé.');
   }
   try { return await cham(db, acc, body, T, gv, hs, now); }
@@ -192,7 +198,12 @@ async function cham(db, acc, body, T, gv, hs, now) {
   };
   // trận bỏ dở cũng tính là đã gặp các câu của trận (không lấy lại đề cũ bằng cách thoát giữa chừng)
   const gap = T.qs.map((x, i) => ({ key: x.key, stem: de[i].bo ? '' : de[i].stem }));
-  if (hs) await ghiHoSo(db, acc.id, old => { const P0 = sanitize(old || {}, {}, acc, now); tinh(P0); return { ...P0, ...doi, rseen: ghiDaGap(P0.rseen, P0.matches || 0, gap) }; }, now);
+  if (hs) await ghiHoSo(db, acc.id, old => {
+    const P0 = sanitize(old || {}, {}, acc, now), trx = Array.isArray(P0.trx) ? P0.trx : [];
+    tinh(P0);
+    if (trx.includes(T.id)) return P0; // trận này đã cộng vào hồ sơ ở lượt chấm trước (bị cắt ngang sau khi ghi hồ sơ)
+    return { ...P0, ...doi, rseen: ghiDaGap(P0.rseen, P0.matches || 0, gap), trx: [...trx, T.id].slice(-10) };
+  }, now);
   else tinh(gv.P || {});
   const result = { ...r, kind: T.kind, ok: kq, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
   await db.from('ltt_tran').update({ done: 1, result }).eq('id', T.id);
