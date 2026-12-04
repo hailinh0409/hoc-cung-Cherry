@@ -95,7 +95,7 @@ function lessonPick(t){const L=lessonOfT(t),route=routeTopics(t.khoi),i=route.fi
   const learn=o('learn','💬','Học từ đầu','Cherry dẫn em học từng bước, có thử ngay',!done),
     sum=o('sum','📝','Tóm tắt lý thuyết','Đọc nhanh định nghĩa, quy tắc, công thức chính',false),
     prac=o('prac','✏️','Làm bài luôn',can?'Vào luyện tập chặng này':q?'Qua bài trước để mở':'Bài này chưa có câu hỏi',done&&can,!can);
-  overlay(`<div class="lpk-top">${lessonIco(L)}<div><small>${L.num?'Bài '+L.num:''}${L.ch?' · '+esc(L.ch.moi?L.ch.title:'Chương '+L.ch.n):''}</small><b>${esc(L.title||t.title)}</b></div></div>
+  overlay(`<div class="lpk-top">${lessonIco(L)}<div><small>${[soBai(L),L.ch?esc(L.ch.moi?L.ch.title:'Chương '+L.ch.n):''].filter(Boolean).join(' · ')}</small><b>${esc(L.title||t.title)}</b></div></div>
     <div class="lpk">${done&&can?prac+learn+sum:learn+sum+prac}</div>
     <p class="tnote">${done?'Em đã học lý thuyết bài này cùng Cherry.':'Em chưa học bài này: nên học từ đầu. Nếu đã nắm chắc, em vẫn chọn được “Làm bài luôn”.'}</p>
     <button type="button" class="btn alt" id="lpC">Đóng</button>`);
@@ -103,7 +103,7 @@ function lessonPick(t){const L=lessonOfT(t),route=routeTopics(t.khoi),i=route.fi
   $$('#panel .lpick').forEach(b=>b.onclick=()=>{if(b.disabled)return;sfx.tap();closeOvl();const k=b.dataset.k;
     if(k==='learn')theory(t);else if(k==='sum')thSummary(t,'map');else{curT=t;startLevel()}})}
 // Trang tóm tắt lý thuyết (không có chat). from: 'map' (bảng chọn) hoặc 'th' (mục Lý thuyết)
-function thSummary(t,from='th'){const body=$('#thBody'),L=lessonOfT(t),name=L.num?`Bài ${L.num}. ${L.title}`:t.title;
+function thSummary(t,from='th'){const body=$('#thBody'),L=lessonOfT(t),name=L.num?lessonName(L):t.title;
   const route=routeTopics(t.khoi),i=route.findIndex(x=>x.id===t.id),can=hasQ(t)&&(i<0||topicOpen(route,i));
   body._lectureDispose?.();body.classList.remove('lstep-host','chat-host');thT=null;curT=t;show('theory');
   const back=()=>{sfx.tap();from==='th'?thIdx():journey()},practice=()=>{sfx.tap();curT=t;startLevel()},learn=()=>{sfx.tap();theory(t)};
@@ -132,8 +132,8 @@ function thIdx(){show('thidx');const k=curK,items=mapItems(k),chs=items.filter(x
     <div class="thx-chaps" id="thxC">${chs.map((x,i)=>`${i===firstHK2&&i>0?'<span class="thx-hk">Học kì II</span>':''}<button type="button" class="thx-chap${i===ci?' on':''}" data-c="${i}" aria-label="${esc(chLab(x))}"><b>${roman(x.n)}</b><span>${currOf(k).filter(L=>L.id&&!L.lt&&L.ch&&L.ch.n===x.n).length} bài</span></button>`).join('')}</div>
     <div class="thx-ch"><h3>${c.moi?'':'Chương '+roman(c.n)+'. '}${esc(c.title)}</h3><p>${PH[c.phan]||''} · ${ls.length} bài</p></div>
     ${ls.map(L=>{const t=tOf(L.id),on=t&&hasTheory(t);
-      return on?`<button type="button" class="thx-card" data-l="${esc(L.id)}">${lessonIco(L)}<span class="thx-t"><small>Bài ${L.num}${thDone(t)?' · <i class="thx-ok">✓ đã học cùng Cherry</i>':''}</small><b>${esc(L.title)}</b></span><span class="thx-arr">›</span></button>`
-        :`<button type="button" class="thx-card off" data-off="1">${lessonIco(L,true)}<span class="thx-t"><small>Bài ${L.num} · <i>Đang soạn</i></small><b>${esc(L.title)}</b></span></button>`}).join('')}`;
+      return on?`<button type="button" class="thx-card" data-l="${esc(L.id)}">${lessonIco(L)}<span class="thx-t"><small>${soBai(L)}${thDone(t)?(soBai(L)?' · ':'')+'<i class="thx-ok">✓ đã học cùng Cherry</i>':''}</small><b>${esc(L.title)}</b></span><span class="thx-arr">›</span></button>`
+        :`<button type="button" class="thx-card off" data-off="1">${lessonIco(L,true)}<span class="thx-t"><small>${soBai(L)?soBai(L)+' · ':''}<i>Đang soạn</i></small><b>${esc(L.title)}</b></span></button>`}).join('')}`;
   const cs=$('#thxC'),onb=cs.querySelector('.on');if(onb)cs.scrollLeft=onb.offsetLeft-cs.offsetLeft-(cs.clientWidth-onb.clientWidth)/2;
   $$('#thIdxBody [data-c]').forEach(b=>b.onclick=()=>{sfx.tap();thChap[k]=+b.dataset.c;thIdx()});
   $$('#thIdxBody [data-l]').forEach(b=>b.onclick=()=>{sfx.tap();const t=tOf(b.dataset.l);if(t)thSummary(t,'th')});

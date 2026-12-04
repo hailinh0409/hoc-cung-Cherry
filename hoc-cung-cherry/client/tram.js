@@ -14,7 +14,7 @@ function tramDots(t){return `<span class="tdots" aria-hidden="true">${Array.from
 const tramTen=t=>{const m=tomOf(t);return m&&m.ten?m.ten.map(name=>({name})):t.trams};
 function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(t);let html='',pts=[],cur=null,curName='';
   const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
-  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${L&&L.num?'Bài '+L.num:esc(t.title)}"><span class="stag">${L&&L.num?'Bài '+L.num:'Bài'}</span>${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
+  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${soBai(L)||esc(L&&L.title||t.title)}"><span class="stag">${soBai(L)||'Mục tiêu'}</span>${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
   y-=TR_SIGN;
   tramTen(t).forEach((tr,i)=>{const side=[.3,.7,.62,.38][ni++%4],x=side*W,ny=y-TR_STEP/2,b=bestOf(t,i),open=tramOpen(ts,j,i),st=b>0?'done':quaOf(t,i)?'weak':open?'open':'lock';pts.push([x,ny]); // weak: đã đi qua, 0 sao
     if(st==='open'&&!cur){cur={x,y:ny};curName=tr.name}
@@ -35,19 +35,19 @@ const PL_PRAC=TR_STEP+28;
 const planH=x=>TR_SIGN+khungOf(x.L).length*TR_STEP+(x.t&&hasQ(x.t)?PL_PRAC:0);
 function planRows(x,ts,y,W,ni){const L=x.L,t=x.t,K=khungOf(L);let html='',pts=[],cur=null;
   const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
-  html+=`<div class="tsign plan" style="top:${sy}px"><button type="button" class="tsgo" data-pg="${esc(L.id)}" aria-label="Các trạm của Bài ${L.num}"><span class="stag">Bài ${L.num}</span><span class="tsoon">${K.length} trạm · đang soạn</span><b class="sname">${esc(L.title)}</b></button></div>`;
+  html+=`<div class="tsign plan" style="top:${sy}px"><button type="button" class="tsgo" data-pg="${esc(L.id)}" aria-label="Các trạm của ${soBai(L)||esc(L.title)}"><span class="stag">${soBai(L)||'Mục tiêu'}</span><span class="tsoon">${K.length} trạm · đang soạn</span><b class="sname">${esc(L.title)}</b></button></div>`;
   y-=TR_SIGN;
   K.forEach((k,i)=>{const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-TR_STEP/2;pts.push([xx,ny]);
     html+=`<button type="button" class="tnode tram plan" data-pl="${esc(L.id)}:${i}" style="left:${xx}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(k[0])} (đang soạn)"><span class="coin">${i+1}</span></button>`;
     y-=TR_STEP});
   if(t&&hasQ(t)){const side=[.3,.7,.62,.38][ni++%4],xx=side*W,ny=y-PL_PRAC/2,j=ts.indexOf(t),lo=topicOpen(ts,j),b=bestOf(t,0),st=!lo?'lock':b?'done':'open';pts.push([xx,ny]);
     if(st==='open')cur={x:xx,y:ny};
-    html+=`<button class="tnode ${st}${xx<W/2?' l':' r'}" data-t="${j}" style="left:${xx}%;top:${ny}px"><span class="coin">${st==='lock'?lockSVG:pencilSVG}</span><span class="tlab"><b>Luyện tập bài</b><i>Bài ${L.num}</i></span>${stars(b)}</button>`;
+    html+=`<button class="tnode ${st}${xx<W/2?' l':' r'}" data-t="${j}" style="left:${xx}%;top:${ny}px"><span class="coin">${st==='lock'?lockSVG:pencilSVG}</span><span class="tlab"><b>Luyện tập bài</b><i>${soBai(L)||esc(L.title)}</i></span>${stars(b)}</button>`;
     y-=PL_PRAC}
   html=`<div class="tisland plan" style="top:${y+6}px;height:${bot-y-12}px"></div>`+html;
   return {html,pts,cur,ni,h:bot-y}}
 function planGoal(id){const L=currOf(curK).find(x=>x.id===id),K=khungOf(L);if(!K)return;
-  overlay(`<p class="tkick">BÀI ${L.num} · CÁC TRẠM SẮP CÓ</p><h2 style="font-size:24px">${esc(L.title)}</h2>
+  overlay(`<p class="tkick">${soBai(L)?soBai(L).toUpperCase()+' · ':''}CÁC TRẠM SẮP CÓ</p><h2 style="font-size:24px">${esc(L.title)}</h2>
     <ol class="tgoal">${K.map(k=>`<li><b>${esc(k[0])}</b><span>${esc(k[1])}</span></li>`).join('')}</ol>
     <p class="tnote">Thầy đang soạn nội dung các trạm này. Trong lúc chờ, em làm <b>Luyện tập bài</b> ở cuối chặng nhé.</p>
     ${GV()?`<p class="tnote">Mã yêu cầu cần đạt: ${[...new Set(K.flatMap(k=>k[2].split(',')))].join(', ')} (docs/ban-do-tram/khung-tram).</p>`:''}
@@ -58,7 +58,7 @@ function bindPlanMap(){
     toast(`Trạm ${+i+1} · ${k[0]}: đang soạn, sắp có nhé!`)});
   $$('#tmap [data-pg]').forEach(b=>b.onclick=()=>{sfx.tap();planGoal(b.dataset.pg)})}
 function tramGoal(t){const L=lessonOf(t);
-  overlay(`<p class="tkick">${L&&L.num?'BÀI '+L.num+' · ':''}MỤC TIÊU</p><h2 style="font-size:24px">${esc(L?L.title:t.title)}</h2>
+  overlay(`<p class="tkick">${soBai(L)?soBai(L).toUpperCase()+' · ':''}MỤC TIÊU</p><h2 style="font-size:24px">${esc(L?L.title:t.title)}</h2>
     <ol class="tgoal">${t.trams.map((tr,i)=>`<li class="${bestOf(t,i)>0?'on':''}"><b>${esc(tr.name)}</b><span>${tex(tr.goal)}</span>${bestOf(t,i)>0?stars(bestOf(t,i)):''}</li>`).join('')}</ol>
     ${GV()&&t.trams.some(tr=>tr.yc)?`<details class="tyc"><summary>Yêu cầu cần đạt (CT GDPT 2018)</summary><ul>${[...new Set(t.trams.map(tr=>tr.yc).filter(Boolean))].map(y=>`<li>${tex(y)}</li>`).join('')}</ul></details>`:''}
     ${GV()?'<button class="btn alt" id="tgE">Cài đặt & sửa câu hỏi</button>':''}<button class="btn alt" id="tgX">Đóng</button>`);
@@ -131,7 +131,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
   const TN=nguonTram(t,i,qs.map(({raw,...q})=>q));
   // Xong phần trạm này thì tải ngầm phần trạm kế: hình, ảnh (taiNgam) và hình mẫu có thao tác (client/hinh-mau-bang.js)
   const chuanBi=btn=>choNut(btn,TN.chinh,btn?{}:{han:0}).then(()=>{if(TN.ke.length)taiNgam(TN.ke,1500,true);if(t.trams[i+1])taiHinhMau(hmCan(t.trams[i+1].chat)).catch(()=>{})});
-  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
+  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${soBai(L)?soBai(L)+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
     intro:manBuoc(t)?chatIntro(t.trams,i,L,mode):null, // màn giới thiệu bài (trạm 1) / trạm (trạm 2+), không có khi "Làm lại lấy 3 sao"
     chuanBi,
     // "Cần nhớ" (thầy chốt 01/12/2026): kĩ năng nền ở trạm cũ, mở Ôn nhanh; sai hết thì vào danh sách cần học lại (P.hl)
@@ -167,7 +167,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       // Màn theo bước chỉ nhắc thẻ chính (lưu ý xem ở nút Xem thẻ) để màn kết trạm không phải cuộn (01/12/2026)
       const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read'&&(!manBuoc(t)||THE_CHINH.includes(s.kind))).map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
       return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // chưa qua: không hiện ba sao trống
-          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
+          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${soBai(L)||'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
         label:!qua?(hocLai?'Học lại trạm':'Làm lượt mới'):i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
         retry:!qua?(hocLai?'Làm lượt mới':'Học lại trạm'):st&&st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
@@ -181,7 +181,7 @@ function tramKet(t,i,st,cv,chest){const L=lessonOf(t),n=nMan(t),tr=t.trams[i],la
   return {st,kick:`${st?'Hoàn thành ':''}Trạm ${i+1}/${n} · ${tr.name}`,
     sao:st?[1,2,3].map(x=>star(x<=st)).join(''):'',
     qua:(cv>0?`<span class="mb-kcv">+${cv} ${cvIco(22)} <small>Quả Cherry vàng</small></span>`:'')+
-      (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${L&&L.num?'Bài '+L.num:'bài'}!</b> +${chest} XP</span>`:''),
+      (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${soBai(L)||'bài'}!</b> +${chest} XP</span>`:''),
     hoc:chatKetHoc(tr),mini:tramMini(t,i,st),dots:t.trams.map((_,k)=>bestOf(t,k)>0?'on':quaOf(t,k)?'weak':''),cur:i,
     dotsLabel:`${topicPassed(t)}/${n} trạm`+(last?` · cả bài ${tong}/${3*n} sao`:''),homeLabel:'Về bản đồ'}}
 /* Bản đồ mini ở màn tổng kết trạm (thầy cho làm thử 03/12/2026): đường đi qua các trạm của bài, rương cuối đường.

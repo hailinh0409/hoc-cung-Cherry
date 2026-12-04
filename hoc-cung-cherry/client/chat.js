@@ -127,7 +127,7 @@ export function chatIntro(trams, i, lesson, mode) {
   const L = lesson || {};
   if (!i) return {
     face: 'chao', say: `Chào \\ten! Bài này mình cùng học ${chatLower(L.title || trams[0].name)} nhé!`,
-    kick: [L.ch ? (typeof chLab === 'function' ? chLab(L.ch) : `Chương ${L.ch.n}. ${L.ch.title}`) : '', L.num ? `Bài ${L.num}` : ''].filter(Boolean).join(' · '),
+    kick: [L.ch ? (typeof chLab === 'function' ? chLab(L.ch) : `Chương ${L.ch.n}. ${L.ch.title}`) : '', (typeof soBai === 'function' ? soBai(L) : (L.num ? `Bài ${L.num}` : ''))].filter(Boolean).join(' · '),
     list: trams.map(tr => tr.name), can: trams[0].cannho || [],
   };
   return {
