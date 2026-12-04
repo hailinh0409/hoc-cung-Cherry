@@ -29,7 +29,9 @@ function avatarAnh(n,sz,eq){eq=eq||{};const it=k=>eq[k]&&ITEM[eq[k]];
  return `<span class="ava avx" style="width:${sz}px;height:${sz}px"><span class="c" style="${nen}">${nenSvg}<span class="i">${h}</span></span>${khung}</span>`}
 /* chặn avatar() cũ: số >= 12 là bạn mới. Thầy bỏ avatar con vật (01/12/2026, con vật để dành làm pet):
    em nào còn số 0..11 (con vật cũ, kể cả tài khoản mới mặc định 0) thì hiện một bạn mới tương ứng. avatarConVat giữ cho pet sau này. */
-const avatarConVat=avatar,AVA_SO=Object.keys(AVA_NEO).length||8;
+const avatarConVat=avatar,AVA_SO=8;/* số 0..11 cũ đổi sang a1..a8 như trước, thêm bạn mới cũng không đổi */
+/* a1, a2 áo trắng (P.avatar 12, 13): avatar mặc định, ai cũng dùng được. Còn lại chỉ học sinh CLB (tài khoản thầy tạo). */
+const AVA_MD=[12,13],avaCLB=()=>!ACC||ACC.clb!==false,avaDuoc=i=>avaCLB()||AVA_MD.includes(i);
 avatar=function(i,sz,eq){i=i|0;sz=sz||44;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;return AVA_NEO['a'+(i-AVA_MOI+1)]?avatarAnh('a'+(i-AVA_MOI+1),sz,eq):avatarConVat(i,sz,eq)};
 document.head.insertAdjacentHTML('beforeend',`<style>.avx{position:relative;display:block;flex:none}.avx .c{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;overflow:hidden;background:#cfe3ff}
 .avx .c>svg{position:absolute;top:0;left:0;width:100%;height:100%}.avx .i{position:absolute;left:5%;top:10%;width:90%;height:90%}

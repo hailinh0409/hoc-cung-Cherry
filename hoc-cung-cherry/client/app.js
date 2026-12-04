@@ -355,8 +355,9 @@ function login(view='in',msg=''){show('login');const w=$('#lwrap');
       sfx.ok();return msgBox('Đã đổi mật khẩu','Lần sau em đăng nhập bằng mật khẩu mới.'),login('in')}
     enter(a,old==='0000')}}
 
-function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.teacher,mon:a.teacher?['toan','anh']:monOf(a)};store.set('ltt:acc',ACC);
+function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.teacher,mon:a.teacher?['toan','anh']:monOf(a),clb:!a.ngoaiClb};store.set('ltt:acc',ACC);
   P=Object.assign(newP(),store.get('ltt:p:'+ACC.id,{}));const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);if(!Number.isInteger(P.tier))P.tier=tierOf(P.lp);
+  if(!avaDuoc(P.avatar))P.avatar=AVA_MD[0];/* học sinh ngoài CLB (tự đăng ký, a.ngoaiClb) chỉ dùng 2 avatar mặc định */
   if(!P.nick)P.nick='';curK=ACC.khoi;chaoDa=0;ACH_Q=[];if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
   if(!ACC.teacher&&isDefault){subjects();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
     $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=()=>{closeOvl();if(!P.cvh)setTimeout(cvHello,300)}}
@@ -1230,8 +1231,9 @@ function profile_(id){show('profile');profId=id;const own=ACC&&id===ACC.id;const
   $('#pAch').onclick=()=>{sfx.tap();achList(id)};
   if(!own)return;
   $('#pPin')&&($('#pPin').onclick=()=>{sfx.tap();pinForm()});
-  $('#pAva').onclick=()=>{overlay(`<h2>Chọn avatar</h2><div class="avas">${Object.keys(AVA_NEO).map((k,j)=>[AVA_MOI+j,AVA_TEN[k]]).map(([i,n])=>`<button data-a="${i}" class="${i===P.avatar?'on':''}">${avatar(i,64,P.eq)}<small>${n}</small></button>`).join('')}</div><button class="btn alt" id="ac">Đóng</button>`);
-    $$('#panel [data-a]').forEach(b=>b.onclick=()=>{P.avatar=+b.dataset.a;save();syncMine();closeOvl();profile(id)});$('#ac').onclick=closeOvl};
+  $('#pAva').onclick=()=>{const ds=Object.keys(AVA_NEO).map((k,j)=>[AVA_MOI+j,AVA_TEN[k]]).sort((a,b)=>avaDuoc(b[0])-avaDuoc(a[0]));
+    overlay(`<h2>Chọn avatar</h2><div class="avas">${ds.map(([i,n])=>`<button data-a="${i}" class="${i===P.avatar?'on':''}${avaDuoc(i)?'':' khoa'}">${avatar(i,64,P.eq)}<small>${avaDuoc(i)?n:'🔒 CLB'}</small></button>`).join('')}</div>${avaCLB()?'':'<p class="avclb">🔒 Dành cho học sinh CLB</p>'}<button class="btn alt" id="ac">Đóng</button>`);
+    $$('#panel [data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;if(!avaDuoc(i))return;P.avatar=i;save();syncMine();closeOvl();profile(id)});$('#ac').onclick=closeOvl};
   $('#pNick').onclick=()=>{overlay(`<h2>Nickname</h2><p>Bạn bè thấy nickname cùng họ tên thật của em.</p><form id="nf"><input class="name" id="nm" maxlength="20" value="${esc(P.nick)}" placeholder="Ví dụ: Cherry 8A"><button class="btn" type="submit">Lưu</button></form><button class="btn alt" id="nc">Hủy</button>`);
     $('#nc').onclick=closeOvl;$('#nf').onsubmit=e=>{e.preventDefault();P.nick=$('#nm').value.trim().slice(0,20);save();syncMine();closeOvl();profile(id)}};
   $('#pSnd').onclick=()=>{setMute(!muted);profile(id)};
