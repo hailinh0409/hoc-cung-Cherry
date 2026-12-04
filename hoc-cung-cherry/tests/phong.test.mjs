@@ -9,8 +9,8 @@ import { parseBank } from '../lib/latex.js';
 import { instantiate, seeded } from '../lib/params.js';
 import { batDau, nopBai, TRE } from '../lib/thi-dau.js';
 import { sanitize } from '../lib/validate.js';
-import { sanh, tao, vao, ra, moiRa, batDauPhong, trangThai, aiThang, mixPhong, quenElo, DEM, CHU_VANG, KHACH_VANG, LAI } from '../lib/phong.js';
-import { chuongCua, khoKhoi, rutDe } from '../lib/rut-de.js';
+import { sanh, tao, vao, ra, moiRa, batDauPhong, trangThai, aiThang, mixPhong, quenElo, DEM, CHU_VANG, KHACH_VANG, LAI, VAO_TRE } from '../lib/phong.js';
+import { chuongCua, khoKhoi, rutDe, quenKho } from '../lib/rut-de.js';
 import { tenTam } from '../lib/xep-hang.js';
 import { RANK_BY_TIER } from '../lib/rank.js';
 
@@ -244,4 +244,65 @@ test('ghi hồ sơ không đè nhau: lượt ghi chen vào giữa thì tính l�
   const [a, b] = await Promise.allSettled([nopBai(db, hs.an, { id: st.id, ans: [] }, T0 + 60000), nopBai(db, hs.an, { id: st.id, ans: [] }, T0 + 60000)]);
   assert.ok(a.status === 'fulfilled' || b.status === 'fulfilled');
   assert.equal((await db.from('ltt_players').select('data').eq('account_id', 'an').maybeSingle()).data.data.matches, 1, 'chỉ tính một trận');
+});
+
+test('bạn không vào trận sau 90 giây: em đã nộp thắng ngay, bạn vào muộn không được; hai lượt vào trận cùng lúc chỉ một trận', async () => {
+  const { db, hs } = await coSo();
+  const { id } = await tao(db, hs.an, T0);
+  await vao(db, hs.binh, id, T0);
+  await batDauPhong(db, hs.an, id, T0);
+  const ds = (await trangThai(db, hs.an, id, T0)).qs;
+  const [x, y] = await Promise.allSettled([batDau(db, hs.an, { kind: 'rank', phong: id, qs: ds }, T0 + 1000), batDau(db, hs.an, { kind: 'rank', phong: id, qs: ds }, T0 + 1000)]);
+  const ok = [x, y].filter(r => r.status === 'fulfilled').map(r => r.value.id);
+  assert.ok(ok.length >= 1 && new Set(ok).size === 1, 'cùng một trận');
+  assert.equal((await db.from('ltt_tran').select('id').eq('account_id', 'an')).data.length, 1, 'không sinh hai trận');
+  await nopBai(db, hs.an, { id: ok[0], ans: [] }, T0 + DEM + 30000);
+  assert.equal((await trangThai(db, hs.an, id, T0 + DEM + VAO_TRE - 1000)).tt, 'dang', 'chưa quá 90 giây: còn chờ bạn');
+  const k = await trangThai(db, hs.an, id, T0 + DEM + VAO_TRE + 1000);
+  assert.equal(k.tt, 'xong'); assert.equal(k.thang, 'chu');
+  await assert.rejects(batDau(db, hs.binh, { kind: 'rank', phong: id, qs: ds }, T0 + DEM + VAO_TRE + 2000), /không còn/);
+});
+
+test('máy chủ tự ghi câu đã gặp (máy em không sửa được); trận bỏ dở cũng tính', async () => {
+  const { db, hs } = await coSo();
+  const st = await batDau(db, hs.an, { kind: 'rank' }, T0);
+  await batDau(db, hs.an, { kind: 'rank' }, T0 + 1000);   // bỏ trận đầu: máy chủ đóng trận cũ
+  const d = (await db.from('ltt_players').select('data').eq('account_id', 'an').maybeSingle()).data.data;
+  for (const q of st.qs) assert.match(String(d.rseen[q.key]), /^0\|[0-9a-z]+$/);
+  assert.deepEqual(sanitize(d, { ...d, rseen: {} }, hs.an, T0 + 2000).rseen, d.rseen, 'máy gửi rseen rỗng không xoá được');
+});
+
+test('mục lục kho: máy chủ mới khởi động đọc ltt_kho, không tải toàn văn bài', async () => {
+  const log = [];
+  const { db } = await coSo(ex => async (sql, p) => { log.push(sql); return ex(sql, p); });
+  const R1 = await khoKhoi(db, '8');
+  assert.equal((await db.from('ltt_kho').select('slug,cau').eq('slug', 'k8-thu').maybeSingle()).data.cau.length, 20);
+  quenKho(); log.length = 0;
+  const R2 = await khoKhoi(db, '8');
+  assert.ok(!log.some(q => /source/i.test(q)), 'không tải toàn văn');
+  assert.deepEqual(R2.all.map(a => a.map(x => x.q.key)), R1.all.map(a => a.map(x => x.q.key)));
+  await db.from('ltt_topics').update({ title: 'Thử 2' }).eq('slug', 'k8-thu');
+  quenKho(); log.length = 0;
+  await khoKhoi(db, '8');
+  assert.ok(log.some(q => /source/i.test(q)), 'bài vừa sửa: đọc lại toàn văn, ghi lại mục lục');
+});
+
+test('trang giáo viên: đếm số em đang thi đấu (đơn / đối kháng), số cặp đang đối kháng, phòng đang chờ', async () => {
+  const { dangThi } = await import('../lib/dang-thi.js');
+  let E;
+  const { db, hs } = await coSo(ex => (E = ex));
+  const st = await batDau(db, hs.dung, { kind: 'rank' }, T0).catch(() => null); // khối 9 không có kho: không vào được
+  assert.equal(st, null);
+  await batDau(db, hs.chi, { kind: 'rank' }, T0);
+  const { id } = await tao(db, hs.an, T0);
+  await vao(db, hs.binh, id, T0);
+  await batDauPhong(db, hs.an, id, T0);
+  const ds = (await trangThai(db, hs.an, id, T0)).qs;
+  await batDau(db, hs.an, { kind: 'rank', phong: id, qs: ds }, T0 + 1000);
+  await tao(db, hs.dung, T0);
+  let k = await dangThi(E, T0 + 2000);
+  assert.equal(k.em, 2); assert.equal(k.don, 1); assert.equal(k.dk, 1); assert.equal(k.cap, 1); assert.equal(k.cho, 1);
+  assert.deepEqual(k.khoi['8'], { em: 2, cap: 1, cho: 0 }); assert.equal(k.khoi['9'].cho, 1);
+  k = await dangThi(E, T0 + 3 * 3600e3);
+  assert.equal(k.em + k.cap + k.cho, 0, 'hết giờ làm bài thì không còn tính');
 });

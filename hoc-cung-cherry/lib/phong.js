@@ -190,18 +190,25 @@ export async function phongVaoTran(db, acc, id, ds, now = Date.now()) {
   if (a !== b) throw loi('Bộ câu không đúng với phòng.');
   return { R, v, mix: R.mix, batDau: ms(R.bat_dau) }; // lấy đề ngay lúc đếm ngược để kịp tải, đồng hồ trận tính từ hết đếm ngược
 }
-export async function phongGhiTran(db, R, v, tranId) {
-  await db.from('ltt_phong').update({ ['tran_' + v]: tranId }).eq('id', R.id);
+// Giữ chỗ của em trong phòng TRƯỚC khi tạo trận: hai lượt bấm vào trận cùng lúc (mạng chập chờn, hai thẻ) chỉ một lượt giữ được,
+// không sinh hai trận cho một em. Trận đã chốt (bạn vắng bị xử thua) thì không giữ được nữa.
+export async function phongGiuCho(db, R, v, tranId) {
+  const { data } = await db.from('ltt_phong').update({ ['tran_' + v]: tranId })
+    .eq('id', R.id).eq('tt', 'dang').eq('tran_' + v, null).select('id');
+  return !!(data && data.length);
+}
+export async function phongTraCho(db, R, v, tranId) {
+  await db.from('ltt_phong').update({ ['tran_' + v]: null }).eq('id', R.id).eq('tran_' + v, tranId);
 }
 
 // lib/thi-dau.js nopBai gọi sau khi chấm một trận: trận đó thuộc phòng nào thì ghi kết quả cho em
-export async function phongNop(db, phongId, tranId, result) {
+export async function phongNop(db, phongId, tranId, result, now = Date.now()) {
   const { data: R } = await db.from('ltt_phong').select('*').eq('id', phongId).maybeSingle();
   const v = R && R.tt === 'dang' ? (R.tran_chu === tranId ? 'chu' : R.tran_khach === tranId ? 'khach' : null) : null;
   if (!v) return;
   const kq = { score: result.score || 0, nOk: result.nOk || 0, n: result.n || 0, giay: result.giay ?? null, bo: !!result.tre };
   await db.from('ltt_phong').update({ ['kq_' + v]: kq }).eq('id', R.id);
-  await chot(db, { ...R, ['kq_' + v]: kq });
+  await chot(db, { ...R, ['kq_' + v]: kq }, now);
 }
 
 // Hạn cuối của trận: giờ phát câu + thời gian cả trận + 2 phút nộp trễ; chưa ai vào trận thì chờ VAO_TRE
@@ -219,7 +226,9 @@ async function hanCuoi(db, R) {
 // Công bố kết quả khi cả hai đã nộp (hoặc hết hạn): chỉ một lượt gọi đổi được 'dang' → 'xong', lượt đó cộng thống kê
 async function chot(db, R, now = Date.now(), ep = false) {
   if (R.tt !== 'dang') return R;
-  const du = R.kq_chu && R.kq_khach;
+  // bạn không vào trận sau VAO_TRE giây kể từ giờ phát câu: coi như bỏ trận, em đã nộp không phải chờ hết hạn
+  const vang = w => !R['tran_' + w] && now > ms(R.bat_dau) + VAO_TRE;
+  const du = (R.kq_chu || vang('chu')) && (R.kq_khach || vang('khach'));
   // trận ngắn nhất cũng ≥ 30 giây mỗi câu: trước mốc đó chắc chắn chưa hết hạn, khỏi hỏi ltt_tran mỗi lần
   const som = ms(R.bat_dau) + Math.max(VAO_TRE, ((R.qs || []).length * 30 + TRE) * 1000);
   if (!du && !(ep && now > som && now > await hanCuoi(db, R))) return R;
