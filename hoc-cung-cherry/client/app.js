@@ -898,6 +898,20 @@ function tlQs(t){return t.levels.flatMap(l=>l.qs).map(q=>{if(!q.params)return q;
    câu hỏi ("Chứng minh…", "Tính…", "Tìm…") xuống dòng riêng sau phần giả thiết. Không nhận ra phần/ý nào thì giữ như cũ. */
 const TL_MATH=/(\\\$|\$\$[\s\S]*?\$\$|\$(?:\\[\s\S]|[^$\\])*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/;
 const TL_ASK=/^(Chứng minh|Chứng tỏ|Tính(?! chất)|Tìm|Hỏi|Xác định|Giải|Rút gọn|So sánh|Vẽ|Hãy)\b/;
+// Biểu thức, phương trình đứng sau "biểu thức/phương trình/hàm số…", hoặc công thức lớn có dấu =,<,> (phân số, căn, hệ): đưa xuống dòng riêng, căn giữa (thầy chốt 04/12/2026)
+const CT_KHOA=/(biểu thức|phương trình|hàm số|đa thức|đẳng thức|phân thức|(^|\s)hệ)(\s+sau)?\s*:?\s*$/i,CT_LON=/\\(d?frac|sqrt|begin|sum|int)/,CT_REL=/[=<>]|\\(le|ge|leq|geq|ne|neq)(?![a-z])/;
+function noiCT(s){
+  const ps=String(s||'').split(TL_MATH);
+  for(let i=1;i<ps.length;i+=2){
+    if(!/^\$[^$]/.test(ps[i]))continue;
+    const x=ps[i].slice(1,-1).trim(),n=x.replace(/\s/g,'').length;
+    if(!(CT_KHOA.test(ps[i-1])&&n>=6&&CT_REL.test(x)||CT_LON.test(x)&&CT_REL.test(x)&&n>=16))continue;
+    const m=(ps[i+1]||'').match(/^\s*([.,;])/);let d='';
+    if(m){d=m[1];ps[i+1]=ps[i+1].slice(m[0].length)}
+    ps[i]='$$'+x+d+'$$';
+  }
+  return ps.join('');
+}
 // Tách chữ (ngoài công thức) thành dòng theo \\ hoặc xuống dòng; trả [{t, br}] (br: dòng trước kết thúc bằng \\)
 function tlDong(s){
   const out=[];let cur='',br=false;
@@ -929,7 +943,7 @@ function tlStem(raw){
     else if(bl.length)bl[bl.length-1].t+=(l.br?'\\\\':' ')+l.t;
     else bl.push({k:'',t:l.t});
   }
-  const body=t=>{const [a,b]=tlAsk(t);return tex(a)+(b?`<span class="tl-ask">${tex(b)}</span>`:'')};
+  const body=t=>{const [a,b]=tlAsk(t);return tex(noiCT(a))+(b?`<span class="tl-ask">${tex(noiCT(b))}</span>`:'')};
   if(!bl.some(b=>b.k))return {pts,html:body(s)};
   let h='',open=false;
   for(const b of bl){
@@ -1032,7 +1046,7 @@ function answerHTML(q){
   if(q.type==='exfb')return `<div class="va y">Đáp số: ${tex(q.ans.join(' hoặc '))}</div>`+(q.traps||[]).map(x=>`<div class="va">Nếu ghi ${tex(x.a)}${w(x.why)}</div>`).join('');
   return q.pairs.map((p,i)=>`<div class="va"><span class="mdot" style="background:${MPC[i%MPC.length][1]}"></span>${tex(p[0])} ⟶ ${tex(p[1])}</div>`).join('')}
 function viewSaved(id){const s=P.saved[id];if(!s)return;if(s.td)return viewTd(id);
-  overlay(`<div class="viewq"><span class="tag tt">${esc(s.title)}</span><div class="stem">${tex(s.q.stem)}</div><div class="vans">${answerHTML(s.q)}</div>
+  overlay(`<div class="viewq"><span class="tag tt">${esc(s.title)}</span><div class="stem">${tex(noiCT(s.q.stem))}</div><div class="vans">${answerHTML(s.q)}</div>
     ${s.q.hints?s.q.hints.map((h,i)=>`<div class="vh"><b>Gợi ý ${i+1}.</b> ${tex(h)}</div>`).join(''):''}${s.q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(s.q.sol)}</div>`:''}</div>
     <button class="btn" id="vT">Làm thử lại</button><button class="btn alt" id="vD">Bỏ lưu</button><button class="btn alt" id="vC">Đóng</button>`);
   $('#vC').onclick=closeOvl;$('#vD').onclick=()=>{delete P.saved[id];save();syncMine();closeOvl();redo()};
@@ -1093,7 +1107,7 @@ function rankReview(){const L=rankLast();if(!L)return ranked();redoRv=true;show(
   $('#redoBody').innerHTML=`<div class="phead" style="--c:#7c5cff;--d:#5a3fd6"><b>Xem lại bài làm</b><span>${esc(L.name)} · ${new Date(L.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${nOk}/${L.log.length} câu đúng. Thi đấu không hiện đáp án: câu nào chưa hiểu, em lưu lại rồi bấm Hỏi thầy.</span></div>
    <div class="seg"><button data-rw="0" class="${rvOnlyWrong?'':'on'}">Tất cả (${L.log.length})</button><button data-rw="1" class="${rvOnlyWrong?'on':''}">Chỉ câu sai (${L.log.length-nOk})</button></div>
    ${rows.length?rows.map(({x,i})=>`<div class="tbox rvq"><div class="row2"><b>Câu ${no({x,i})}</b>${okMark(x)}</div><span class="tag tt">${esc(x.q.title||'')}</span>
-     <div class="stem">${tex(x.q.stem)}</div><div class="vans">${myAnsHTML(x.q,x.ans)}</div>
+     <div class="stem">${tex(noiCT(x.q.stem))}</div><div class="vans">${myAnsHTML(x.q,x.ans)}</div>
      <div class="srow"><button class="btn alt sv" data-rs="${i}">${bookmark(tdSaved(x.q))} ${tdSaved(x.q)?'Đã lưu':'Lưu câu này'}</button></div></div>`).join('')
      :'<div class="empty"><p>Em đúng hết, không có câu sai nào. Giỏi lắm!</p></div>'}
    <button class="btn" id="rvB">Về thi đấu</button>`;
@@ -1109,7 +1123,7 @@ function tdToggle(x){const ex=tdEntry(x.q);if(ex){delete P.saved[ex[0]];save();s
   P.saved[(x.q.key||'q')+'-'+Date.now().toString(36)]={k:x.q.key,title:x.q.title||'',q:x.q,td:1,ok:x.ok,part:x.part,ans:x.ans,at:new Date().toISOString()};
   save();syncMine();toast(`${bookmark(true)}<span>Đã lưu vào <b>Làm lại câu sai › Đã lưu</b>. Mở câu đó để bấm <b>Hỏi thầy</b>.</span>`)}
 function viewTd(id){const s=P.saved[id];if(!s)return;
-  overlay(`<div class="viewq"><span class="tag tt">Thi đấu · ${esc(s.title)}</span><div class="row2" style="margin-top:6px"><span></span>${okMark(s)}</div><div class="stem">${tex(s.q.stem)}</div><div class="vans">${myAnsHTML(s.q,s.ans)}</div>
+  overlay(`<div class="viewq"><span class="tag tt">Thi đấu · ${esc(s.title)}</span><div class="row2" style="margin-top:6px"><span></span>${okMark(s)}</div><div class="stem">${tex(noiCT(s.q.stem))}</div><div class="vans">${myAnsHTML(s.q,s.ans)}</div>
     <p class="tnote">Câu Thi đấu không kèm đáp án. ${s.asked?'Em đã hỏi thầy câu này, thầy sẽ chữa trên lớp.':'Chưa hiểu thì bấm <b>Hỏi thầy</b>, thầy sẽ giải thích.'}</p>
     ${s.asked?'':`<textarea class="name ta" id="hqN" maxlength="300" placeholder="Em vướng ở đâu? (không bắt buộc)"></textarea>`}</div>
     ${s.asked?'':'<button class="btn" id="hqS">Hỏi thầy</button>'}<button class="btn alt" id="vD">Bỏ lưu</button><button class="btn alt" id="vC">Đóng</button>`);
@@ -1609,7 +1623,7 @@ function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML
   const RK=G.mode==='rank',SV=RK&&q._s,saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
   let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
-    <div class="stem">${tex(q.stem)}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
+    <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
   if(q.type==='extf'){G.tf=SV?SV.tf:q.items.map(()=>null);h+=`<div class="tf">${q.items.map((it,i)=>`<div class="tfrow" style="animation-delay:${.07*i}s"><div class="lbl"><b>${'abcdef'[i]})</b> ${tex(it.t)}</div><div class="tfb"><button class="t" data-i="${i}" data-v="1">Đ</button><button class="f" data-i="${i}" data-v="0">S</button></div></div>`).join('')}</div>`}
   if(q.type==='exfb'){G.typed=SV&&SV.typed||'';h+=`<div class="ansbox" id="ab">${esc(G.typed)}</div>`}
