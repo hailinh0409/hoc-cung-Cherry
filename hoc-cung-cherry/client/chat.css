@@ -434,23 +434,26 @@ button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-rad
 /* màn giới thiệu bài/trạm: chữ trong bong bóng */
 .cherry-chat .mb-ibub{font:400 20px/1.45 var(--nd-phong)}
 .cherry-chat .mb-ibub strong,.cherry-chat .mb-ibub b{font-weight:700}
+/* Cỡ chữ nội dung: mọi phần (trạm, câu hỏi, lời giải, tự luận, đề) cùng 20px như màn theo bước — thầy chốt 04/12/2026 */
+:root{--nd-co:20px}
 /* màn câu hỏi riêng (Ôn tập, Thi đấu, câu đã lưu), thẻ lý thuyết */
 .stem,.opt,.mi,.hints,.sheet .why,.sheet .sol,.vans,.thc .thb2,.thc.hbwrap{font-family:var(--nd-phong)}
-.stem{font-size:19px;line-height:1.55}
-.opt{font-size:19px}.mi{font-size:17px}
-.sheet .why{font-size:18px}.sheet .sol{font-size:17px}
-.thc .thb2{font-size:18px}
+.stem{font-size:var(--nd-co);line-height:1.55}
+.opt{font-size:var(--nd-co)}.mi{font-size:var(--nd-co)}
+.sheet .why{font-size:var(--nd-co)}.sheet .sol{font-size:var(--nd-co)}
+.thc .thb2{font-size:var(--nd-co)}
 .opt .k{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 /* bài theo khung cũ (lesson.css: .lstep) */
 .ls-bub,.ls-text,.ls-eg,.ls-sol,.ls-q,.ls-opt,.ls-fb div,.ls-note,.ls-answer-note,.ls-frame-caption,.ls-bullets li,.gm-tip,.gm-why>div,.gm-node,.hb-cap{font-family:var(--nd-phong)}
 .lstep .ls-opt,.lstep .hb-cap{font-weight:400}
 .lstep .ls-q{font-weight:700}
-.lstep .ls-fb div{font-size:18px}
+.lstep .ls-fb div{font-size:var(--nd-co)}
+.lstep,.ls-lecture,.ls-lecture .ls-bub,.ls-lecture .ls-opt,.ls-lecture .ls-frame-caption,.gm-tip,.gm-why>div{font-size:var(--nd-co)}
 /* Tự luận (tuluan.css) và đề tự luận */
-.tl .tl-bub,.tl .tl-card,.tl .tl-opt,.tl .tl-sol{font-family:var(--nd-phong);font-size:18px}
-.tl .tl-bub.q{font-weight:700;font-size:18px}
+.tl .tl-bub,.tl .tl-card,.tl .tl-opt,.tl .tl-sol,.tl-sol details{font-family:var(--nd-phong);font-size:var(--nd-co)}
+.tl .tl-bub.q{font-weight:700;font-size:var(--nd-co)}
 .tl .tl-kind,.tl .tl-step,.tl .tl-lb,.tl .tl-sol summary{font-family:"Be Vietnam Pro",system-ui,sans-serif}
-.tl-question .tl-question-text{font-family:var(--nd-phong);font-size:clamp(18px,2.6vw,20px)}
+.tl-question .tl-question-text,.tl-annotation{font-family:var(--nd-phong);font-size:var(--nd-co)}
 /* Không để một chữ mồ côi ở dòng cuối (học thử k8-b1 01/12/2026: "…vào đúng / ô!") */
 .mb-sayin p,.mb-ibub,.mb-imeta p,.mb-kkick,.chat-feedback,.chat-bubble,.chat-knowledge{text-wrap:pretty}
 /* Đang tải hình mẫu của bài (client/hinh-mau-bang.js): chỉ hiện khi không có màn giới thiệu */
