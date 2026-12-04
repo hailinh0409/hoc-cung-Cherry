@@ -83,6 +83,10 @@ node --env-file=.env.local scripts/nap-tram.mjs --xuat-ban
 ```
 - Bài đã có chủ đề cùng mã thì được sửa tại chỗ, giữ bài giao.
 - Bài mới: có `--xuat-ban` thì hiện ngay cho học sinh; không có thì để nháp.
+- Thầy sửa trạm trên app (nút **✎ Sửa** trong trạm, tài khoản giáo viên): lệnh nạp không ghi đè bản đó mà báo `!`. Kéo bản sửa về tệp trên máy:
+```powershell
+node --env-file=.env.local scripts/nap-tram.mjs --keo
+```
 
 ## 7. GitHub Actions (dịch hình, nhắc bài)
 Vào repo → **Settings → Secrets and variables → Actions**:
