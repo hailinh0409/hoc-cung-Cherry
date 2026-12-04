@@ -114,7 +114,7 @@ function dauLyDo(s){const a=s.chu.kq,b=s.khach&&s.khach.kq;if(!a||!b||s.thang===
   if(a.nOk!==b.nOk)return `<p class="dlydo">Bằng điểm, ${ten} đúng nhiều câu hơn.</p>`;
   const g=Math.abs((a.giay||0)-(b.giay||0)),m=Math.floor(g/60),gi=g%60;
   return `<p class="dlydo">Bằng điểm, ${ten} nộp bài nhanh hơn ${m?m+' phút':''}${m&&gi?' ':''}${gi?gi+' giây':''}.</p>`}
-function dauVeKetQua(s){dauDung();const ta=s.la,ban=ta==='chu'?'khach':'chu',me=s[ta],bn=s[ban]||{},o=(G&&G.phong===s.id&&G.dauKq)||null;
+function dauVeKetQua(s){dauDung();rankMo(s.id);const ta=s.la,ban=ta==='chu'?'khach':'chu',me=s[ta],bn=s[ban]||{},o=(G&&G.phong===s.id&&G.dauKq)||null;
   const kq=s.thang===null?'khong':s.thang==='hoa'?'hoa':s.thang===ta?'thang':'thua';
   if(kq!=='khong'){P.dk={w:0,d:0,l:0,...(P.dk||{})};if(!P.dkDa||P.dkDa!==s.id){P.dk[kq==='thang'?'w':kq==='hoa'?'d':'l']++;P.dkDa=s.id;save()}}
   if(kq==='thang'){sfx.win();confetti(140,.3)}

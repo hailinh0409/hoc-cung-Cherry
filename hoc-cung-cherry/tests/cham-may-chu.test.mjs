@@ -177,7 +177,7 @@ test('máy học sinh: bấm Bắt đầu mới lấy mầm số, nộp bài g�
 
 test('đang xem lại bài làm Thi đấu: tự làm mới (đồng bộ 60 giây) không nhảy sang Làm lại câu sai', () => {
   const app = R('client/app.js');
-  assert.match(app, /function rankReview\(\)\{const L=rankLast\(\);if\(!L\)return ranked\(\);redoRv=true;show\('redo'\);/);
+  assert.match(R('client/xem-lai.js'), /async function rvXem\(\)\{const L=rankLast\(\);if\(!L\)return ranked\(\);redoRv=true;show\('redo'\);/);
   assert.match(app, /function redo\(\)\{redoRv=false;show\('redo'\);/);
   assert.match(app, /else if\(on==='redo'&&!redoRv\)redo\(\);/);
 });
