@@ -13,13 +13,13 @@ export const CT_BO_QUA = /^(SCRIPT|STYLE|TEXTAREA|CODE|PRE|NOSCRIPT|MJX-CONTAINE
 export function ctTach(s) {
   if (s.indexOf('$') < 0 && s.indexOf('\\(') < 0 && s.indexOf('\\[') < 0) return null;
   const out = [];
-  let chu = '', i = 0, co = false;
+  let chu = '', i = 0, co = false, dongI = -1; // dongI: vị trí ngay sau dấu $ đóng công thức trong dòng
   const n = s.length;
   while (i < n) {
     const c = s[i];
     if (c === '\\' && s[i + 1] === '$') { chu += '$'; i += 2; co = true; continue; } // như MathJax: \$ hiện thành $
     let mo = null, dong = null, d = false;
-    if (c === '$') { if (s[i + 1] === '$') { mo = '$$'; dong = '$$'; d = true; } else { mo = '$'; dong = '$'; } }
+    if (c === '$') { if (s[i + 1] === '$' && i !== dongI) { mo = '$$'; dong = '$$'; d = true; } else { mo = '$'; dong = '$'; } }
     else if (c === '\\' && s[i + 1] === '(') { mo = '\\('; dong = '\\)'; }
     else if (c === '\\' && s[i + 1] === '[') { mo = '\\['; dong = '\\]'; d = true; }
     if (!mo) { chu += c; i++; continue; }
@@ -40,6 +40,7 @@ export function ctTach(s) {
     out.push({ tex: tex.trim(), d });
     co = true;
     i = het + dong.length;
+    dongI = mo === '$' ? i : -1;
   }
   if (chu) out.push({ t: chu });
   return co ? out : null;
@@ -227,7 +228,8 @@ export function ctCaiDat(w) {
       if (!ds.length) return Promise.resolve();
       const khoa = [];
       ds.forEach(x => x.m.forEach(p => { if (p.tex !== undefined) khoa.push(ctKhoa(p)); }));
-      return lay(khoa).then(() => gan(ds), () => {
+      const thuLai = (n) => lay(khoa).catch(e => n > 0 ? new Promise(r => setTimeout(r, 1200)).then(() => thuLai(n - 1)) : Promise.reject(e));
+      return thuLai(2).then(() => gan(ds), () => {
         hong++;
         // máy chủ không vẽ được: tải MathJax thật, từ đây nó vẽ mọi chỗ (window.MathJax được thay bằng bản thật)
         return napThat().then(() => w.MathJax.typesetPromise(els));

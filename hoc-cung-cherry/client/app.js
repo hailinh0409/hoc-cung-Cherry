@@ -1174,7 +1174,9 @@ async function tranBatDau(picks,kind,tai){if(!TRAN_MC())return;const r=await api
   const by=rankKho(ACC.khoi),pk=(r.qs||[]).map(x=>by.get(x.tid+'|'+x.key));
   if(!pk.length||pk.some(x=>!x))throw new Error('Máy em chưa có đủ bài của trận này. Em tải lại app rồi thử lại nhé.');
   G.picks=pk;G.tranId=r.id;G.qs=pk.map((x,i)=>rankInst(x,r.seeds[i]));G.tot=G.qs.reduce((a,q)=>a+qLim(q),0);
-  await taiTruoc(G.qs.map(({raw,...q})=>q),{han:8000,tienDo:tai})}
+  const ds=G.qs.map(({raw,...q})=>q);let r2=await taiTruoc(ds,{han:20000,tienDo:tai});
+  if(!r2.du)r2=await taiTruoc(ds,{han:20000,tienDo:tai}); // mạng chậm (04/12/2026: học sinh vào trận khi công thức chưa vẽ)
+}
 const tranTai=b=>p=>{if(b&&b.isConnected)b.textContent=p>=1?'Vào trận…':'Đang tải đề… '+Math.round(p*100)+'%'};
 function rkAns(q){if(!rkDone(q))return null;const s=q._s;if(q.type==='ex')return q.opts.indexOf(s.opts[s.sel]);if(q.type==='extf')return s.tf.slice();if(q.type==='exfb')return s.typed;
   if(q.type==='exmatch'){const m={};s.L.forEach((x,l)=>{if(s.link[l]!=null)m[x.i]=s.R[s.link[l]].i});return m}return null}
