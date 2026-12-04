@@ -11,6 +11,7 @@ import { khoKhoi, rutDe } from './rut-de.js';
 import { tenTam } from './xep-hang.js';
 import { ghiHoSo } from './ho-so.js';
 import { TRE } from './thi-dau.js';
+import { sendTo } from './push-core.mjs';
 
 export const DEM = 5000;          // đếm ngược trước khi phát câu (ms)
 export const CHU_VANG = 60000;    // chủ phòng không hỏi phòng quá 60 giây: phòng đang chờ tự huỷ
@@ -21,6 +22,9 @@ export const LAI = 10000;         // tải lại app lúc đếm ngược (đế
 export const ELO_CHENH = 150;     // chỉ ghép hai em Elo chênh không quá 150
 export const ELO_TIN = 30;        // làm dưới 30 câu thì Elo chưa ổn định: ước theo bậc
 export const ELO_LECH = 100;      // đề nhắm khoảng 65% đúng: Elo trung bình của câu thấp hơn Elo em chừng 100
+export const MOI_PHONG = 5;       // một phòng mời tối đa 5 bạn
+export const MOI_10P = 10;        // một em gửi tối đa 10 lời mời trong 10 phút (tạo phòng mới cũng không lách được)
+export const MOI_NHAC = 600000;   // cùng một bạn: báo về điện thoại tối đa 1 lần mỗi 10 phút (vẫn hiện trong sảnh)
 const loi = m => Object.assign(new Error(m), { tran: true });
 const ms = s => Date.parse(s || '') || 0;
 const iso = t => new Date(t).toISOString();
@@ -54,6 +58,7 @@ async function eloNho(db, id, now) {
   return e;
 }
 const hop = (a, b) => a == null || b == null || Math.abs(a - b) <= ELO_CHENH;
+const duocMoi = (R, id) => Array.isArray(R.moi) && R.moi.some(x => x && x.id === id);
 
 // Ai thắng (thầy chốt 04/12/2026): điểm trận cao hơn; bằng điểm thì đúng nhiều câu hơn; vẫn bằng thì nộp nhanh hơn.
 // Thời gian chỉ tính khi nộp cách nhau từ CHENH_GIAY trở lên; chênh ít hơn là hòa.
@@ -102,15 +107,17 @@ async function roiPhongCho(db, acc, tru) {
 
 // lan: lần đầu mở sảnh thì xem em có đang ở phòng nào không (mở lại app giữa chừng); các lần hỏi sau bỏ qua
 export async function sanh(db, acc, now = Date.now(), lan = true) {
-  const { data } = await db.from('ltt_phong').select('id,chu,khach,chu_the,chu_elo,ping_chu,tao').eq('khoi', String(acc.khoi || '')).eq('tt', 'cho');
+  const { data } = await db.from('ltt_phong').select('id,chu,khach,chu_the,chu_elo,ping_chu,tao,moi').eq('khoi', String(acc.khoi || '')).eq('tt', 'cho');
   const song = [], chet = [];
   for (const R of data || []) (now - ms(R.ping_chu || R.tao) < CHU_VANG ? song : chet).push(R);
   // phòng chủ đã bỏ đi: huỷ luôn, để danh sách phòng chờ của khối không phình ra theo thời gian
   if (chet.length) await db.from('ltt_phong').update({ tt: 'huy' }).in('id', chet.map(R => R.id)).eq('tt', 'cho');
   const cho = song.filter(R => R.chu !== acc.id && !R.khach);
-  const me = cho.length ? await eloNho(db, acc.id, now) : null;
-  const ds = cho.filter(R => hop(R.chu_elo, me)) // chỉ hiện phòng của bạn gần sức mình
-    .sort((a, b) => ms(b.tao) - ms(a.tao)).slice(0, 30).map(R => ({ id: R.id, chu: R.chu_the }));
+  const me = cho.some(R => !duocMoi(R, acc.id)) ? await eloNho(db, acc.id, now) : null;
+  // phòng mời em: lên đầu, không xét Elo; phòng khác chỉ hiện của bạn gần sức mình
+  const ds = cho.filter(R => duocMoi(R, acc.id) || hop(R.chu_elo, me))
+    .sort((a, b) => duocMoi(b, acc.id) - duocMoi(a, acc.id) || ms(b.tao) - ms(a.tao)).slice(0, 30)
+    .map(R => ({ id: R.id, chu: R.chu_the, ...(duocMoi(R, acc.id) ? { moi: 1 } : {}) }));
   const mo = lan ? (await phongMo(db, acc))[0] : null;
   return { ds, cua: mo ? mo.id : null };
 }
@@ -134,7 +141,7 @@ export async function vao(db, acc, id, now = Date.now()) {
   if (String(R.khoi) !== String(acc.khoi)) throw loi('Chỉ vào được phòng của bạn cùng khối.');
   if (R.khach) throw loi('Phòng đã đủ hai bạn.');
   const the = await theCua(db, acc.id), elo = await eloCua(db, acc.id, the.tier);
-  if (!hop(R.chu_elo, elo)) throw loi('Bạn này đang luyện ở mức khác em. Em chọn phòng khác nhé.');
+  if (!duocMoi(R, acc.id) && !hop(R.chu_elo, elo)) throw loi('Bạn này đang luyện ở mức khác em. Em chọn phòng khác nhé.');
   await roiPhongCho(db, acc, R.id);
   const { data: ok } = await db.from('ltt_phong').update({ khach: acc.id, khach_the: the, khach_elo: elo, ping_khach: iso(now) })
     .eq('id', R.id).eq('tt', 'cho').eq('khach', null).select('id');
@@ -155,6 +162,37 @@ export async function moiRa(db, acc, id) {
   if (!R || R.chu !== acc.id) throw loi('Chỉ chủ phòng mới mời bạn ra được.');
   if (R.tt === 'cho' && R.khach) await db.from('ltt_phong').update({ khach: null, khach_the: null, khach_elo: null, ping_khach: null }).eq('id', R.id).eq('tt', 'cho');
   return { ok: true };
+}
+
+// Chủ phòng mời một bạn cùng khối vào trận (thầy 04/12/2026). Bạn được mời thấy phòng ở đầu sảnh Đấu 1–1 (vào được dù Elo chênh),
+// và nhận thông báo trên điện thoại nếu đã bật thông báo. Không có chữ tự gõ: lời mời chỉ có biệt danh người mời.
+export async function moiBan(db, acc, id, banId, now = Date.now(), gui = sendTo) {
+  banId = String(banId || '');
+  const { data: R } = await db.from('ltt_phong').select('*').eq('id', String(id || '')).maybeSingle();
+  if (!R || R.chu !== acc.id) throw loi('Chỉ chủ phòng mới mời bạn được.');
+  if (R.tt !== 'cho' || R.khach) throw loi('Phòng đã đủ hai bạn.');
+  if (!banId || banId === acc.id) throw loi('Em chọn một bạn khác nhé.');
+  const { data: B } = await db.from('ltt_accounts').select('id,role,khoi').eq('id', banId).maybeSingle();
+  if (!B || B.role !== 'student') throw loi('Không tìm thấy bạn này.');
+  if (String(B.khoi) !== String(R.khoi)) throw loi('Chỉ mời được bạn cùng khối.');
+  const moi = Array.isArray(R.moi) ? R.moi : [];
+  if (moi.some(x => x.id === banId)) return { ok: true, moi: moi.map(x => x.id) };
+  if (moi.length >= MOI_PHONG) throw loi(`Mỗi phòng mời tối đa ${MOI_PHONG} bạn.`);
+  // các phòng em tạo trong 10 phút qua: đếm lời mời, và xem đã báo bạn này chưa
+  const { data: gan } = await db.from('ltt_phong').select('id,moi,tao').eq('chu', acc.id).order('tao', { ascending: false }).limit(20);
+  const cu = (gan || []).flatMap(P => (Array.isArray(P.moi) ? P.moi : [])).filter(x => now - ms(x.at) < MOI_NHAC);
+  if (cu.length >= MOI_10P) throw loi('Em mời nhiều quá rồi, đợi một lát nhé.');
+  const moi2 = [...moi, { id: banId, at: iso(now) }];
+  const { data: ok } = await db.from('ltt_phong').update({ moi: moi2 }).eq('id', R.id).eq('tt', 'cho').select('id');
+  if (!ok || !ok.length) throw loi('Phòng này không còn nữa.');
+  if (!cu.some(x => x.id === banId)) {
+    try {
+      const { data: subs } = await db.from('ltt_push_subs').select('endpoint,sub').eq('account_id', banId);
+      const ten = (R.chu_the && R.chu_the.name) || tenTam(acc.id);
+      if (subs && subs.length) await gui(db, subs, { title: 'Đấu 1–1', body: `${ten} mời em vào trận! Mở app để vào phòng nhé.`, tag: 'moi-dau', url: '/?dau=' + R.id });
+    } catch (e) { console.error('moi push', e); } // không gửi được thông báo thì lời mời vẫn hiện trong sảnh
+  }
+  return { ok: true, moi: moi2.map(x => x.id) };
 }
 
 // Chủ phòng bấm Bắt đầu: máy chủ rút bộ câu chung theo độ khó của phòng (lib/rut-de.js), ưu tiên câu cả hai em chưa gặp
@@ -264,6 +302,7 @@ export async function trangThai(db, acc, id, now = Date.now()) {
   const ben = w => ({ the: R[w + '_the'], vao: !!R['tran_' + w], nop: !!R['kq_' + w], kq: xong ? R['kq_' + w] || null : null });
   return {
     id: R.id, tt: R.tt, la: v, now, chu: ben('chu'), khach: R.khach ? ben('khach') : null,
+    ...(v === 'chu' && R.tt === 'cho' ? { moi: (Array.isArray(R.moi) ? R.moi : []).map(x => x.id) } : {}), // chủ phòng: các bạn đã mời
     mix: R.tt === 'cho' ? mixPhong(R.chu_elo, R.khach_elo) : R.mix,
     qs: R.tt === 'dang' && (!R['tran_' + v] || (!R['kq_' + v] && now < ms(R.bat_dau) + LAI)) ? R.qs : null, bat_dau: R.bat_dau, thang: xong ? R.thang : null,
     tran: R.tt === 'dang' && !R['kq_' + v] ? R['tran_' + v] || null : null, // trận của em chưa nộp (vào lại app giữa trận thì nộp phần đã làm)

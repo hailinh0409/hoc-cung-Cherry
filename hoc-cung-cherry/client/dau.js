@@ -29,7 +29,7 @@ async function dauHoiSanh(){if(!DAU||!dauOn()||DAU.id)return;let r;
   if(!DAU||!dauOn()||DAU.id)return;
   if(r){if(r.cua)return dauPhong(r.cua); // em đang ở một phòng (mở lại app giữa chừng)
     const me=DAU.cho&&r.ds.find(x=>x.chu&&x.chu.id===DAU.cho);if(me)return dauVao(me.id);
-    const el=$('#dDs');if(el)el.innerHTML=r.ds.length?r.ds.map(x=>`<button class="dphong" data-ph="${esc(x.id)}">${dauAva(x.chu,44,'cam')}<span class="dtx"><b>${dauTen(x.chu)}</b><small>${TIERS[(x.chu&&x.chu.tier)||0].n}</small></span><i>Vào ›</i></button>`).join('')
+    const el=$('#dDs');if(el)el.innerHTML=r.ds.length?r.ds.map(x=>`<button class="dphong${x.moi?' moi':''}" data-ph="${esc(x.id)}">${dauAva(x.chu,44,'cam')}<span class="dtx"><b>${dauTen(x.chu)}</b><small>${x.moi?'💌 Mời em vào trận':TIERS[(x.chu&&x.chu.tier)||0].n}</small></span><i>Vào ›</i></button>`).join('')
       :`<div class="dtrong">Chưa có phòng nào. Em tạo phòng rồi rủ bạn vào nhé!</div>`;
     $$('#dDs [data-ph]').forEach(b=>b.onclick=()=>{sfx.tap();dauVao(b.dataset.ph)})}
   DAU.tm=setTimeout(dauHoiSanh,4000)} // sảnh: 4 giây một lần
@@ -54,18 +54,32 @@ async function dauHoi(){if(!DAU||!DAU.id)return;const id=DAU.id;let s;
     else if(s.tt==='xong'){if(dauOn())return dauVeKetQua(s)}}
   if(DAU&&DAU.id===id&&DAU.st&&DAU.st.tt!=='xong')DAU.tm=setTimeout(dauHoi,dauNhip(id))}
 function dauVeCho(s){const ta=s.la,ban=ta==='chu'?'khach':'chu',T=s[ta]&&s[ta].the,B=s[ban]&&s[ban].the,chu=ta==='chu',n=(s.mix||[]).reduce((a,b)=>a+b,0);
-  const k=JSON.stringify([s.tt,B&&B.id,chu]);if(DAU.ve===k)return;DAU.ve=k;
+  const moi=s.moi||[];DAU.moi=moi;
+  const k=JSON.stringify([s.tt,B&&B.id,chu,moi]);if(DAU.ve===k)return;DAU.ve=k;
+  const daMoi=moi.map(id=>{const p=PLAYERS.find(x=>x.id===id);return p?dauTen(p):null}).filter(Boolean);
   const ben=(t,cls,nhan,tre)=>`<div class="dben">${t?dauAva(t,92,cls+' nhip'+(tre?' tre':'')):`<span class="dava trong" style="width:92px;height:92px">?</span>`}<b>${t?dauTen(t):'Đang chờ…'}</b><small>${t?TIERS[t.tier||0].n:'&nbsp;'}</small>${nhan?`<span class="dchip">${nhan}</span>`:''}</div>`;
   $('#dauBody').innerHTML=`<div class="dphongw"><div class="dtop"><button class="ico" id="dX" aria-label="Rời phòng">✕</button><b>Phòng của ${dauTen(s.chu.the)}</b><span></span></div>
    <div class="darena"><div class="dtia"></div>${ben(chu?T:B,'cam',chu?'Em · chủ phòng':'Chủ phòng')}<div class="dvs nhip">VS</div>${ben(chu?B:T,'tim',B||!chu?(chu?'✓ Sẵn sàng':'Em · ✓ Sẵn sàng'):'',true)}</div>
    <div class="dtt"><div><b>${n||10}</b>câu</div><div><b>Khối ${esc(ACC.khoi)}</b>cùng đề</div><div><b>${TIERS[Math.round((((s.chu.the||{}).tier||0)+(((s.khach||{}).the||{}).tier||0))/2)].n}</b>độ khó</div></div>
-   <div class="dday">${chu?(B?`<button class="btn big nhip" id="dGo">Bắt đầu</button><button class="btn dphu" id="dMoi">Mời ${dauTen(B)} ra khỏi phòng</button>`:`<p class="dnote">Chờ bạn vào phòng… Bạn cùng khối mở Đấu 1–1 là thấy phòng của em.</p>`)
+   <div class="dday">${chu?(B?`<button class="btn big nhip" id="dGo">Bắt đầu</button><button class="btn dphu" id="dMoi">Mời ${dauTen(B)} ra khỏi phòng</button>`:`<button class="btn big" id="dMoiBan">💌 Mời bạn vào trận</button><p class="dnote">${daMoi.length?`Đã mời ${daMoi.join(', ')}. Chờ bạn vào phòng…`:'Chờ bạn vào phòng… Bạn cùng khối mở Đấu 1–1 là thấy phòng của em.'}</p>`)
      :`<p class="dnote">Chờ ${dauTen(B)} bấm Bắt đầu…</p><button class="btn dphu" id="dRa">Thoát phòng</button>`}</div></div>`;
   $('#dX').onclick=()=>dauRoi();$('#dRa')&&($('#dRa').onclick=()=>dauRoi());
+  $('#dMoiBan')&&($('#dMoiBan').onclick=()=>{sfx.tap();dauMoiBan(s.id)});
   $('#dMoi')&&($('#dMoi').onclick=async()=>{sfx.tap();try{await api('/api/phong',{act:'moi-ra',id:s.id});DAU.ve=null}catch(e){dauLoi(e)}});
   $('#dGo')&&($('#dGo').onclick=async()=>{const b=$('#dGo');if(b.disabled)return;b.disabled=true;sfx.tap();
     try{await api('/api/phong',{act:'bat-dau',id:s.id});clearTimeout(DAU.tm);dauHoi()} // máy chủ rút bộ câu
     catch(e){b.disabled=false;dauLoi(e)}})}
+// Mời bạn: bạn cùng khối (đang theo dõi / theo dõi em lên đầu). Không có ô gõ chữ: bạn chỉ thấy "<biệt danh> mời em vào trận".
+function dauMoiBan(id){const fo=(P&&P.follow)||{},quen=p=>!!fo[p.id]||!!(p.follow&&p.follow[ACC.id]);
+  const L=PLAYERS.filter(p=>p.id!==ACC.id&&!p.mau&&String(p.khoi)===String(ACC.khoi)).sort((a,b)=>quen(b)-quen(a)||(b.xp||0)-(a.xp||0)).slice(0,40);
+  const ve=()=>{const moi=(DAU&&DAU.moi)||[],el=$('#dMoiDs');if(!el)return;
+    el.innerHTML=L.length?L.map(p=>{const da=moi.includes(p.id);return `<div class="dmoirow">${dauAva(p,40,'tim')}<span class="dtx"><b>${dauTen(p)}</b><small>${quen(p)?'Bạn bè · ':''}${TIERS[tierOf(p.lp)].n}</small></span><button class="btn sm${da?' alt':''}" data-mb="${esc(p.id)}"${da?' disabled':''}>${da?'Đã mời ✓':'Mời'}</button></div>`}).join('')
+      :'<div class="dtrong">Chưa thấy bạn cùng khối nào.</div>';
+    $$('#dMoiDs [data-mb]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;sfx.tap();
+      try{const r=await api('/api/phong',{act:'moi-ban',id,ban:b.dataset.mb});if(DAU&&DAU.id===id){DAU.moi=r.moi;DAU.ve=null}ve()}
+      catch(e){b.disabled=false;dauLoi(e)}})};
+  overlay(`<h2>Mời bạn vào trận</h2><p class="tnote">Bạn được mời thấy phòng của em ở đầu sảnh Đấu 1–1${(typeof pushOK==="function"&&pushOK())?', và nhận thông báo nếu đã bật':''}.</p><div id="dMoiDs" class="dmoids"></div><button class="btn alt" id="dMoiX">Xong</button>`);
+  $('#dMoiX').onclick=closeOvl;ve()}
 async function dauRoi(){sfx.tap();const id=DAU&&DAU.id;dauDung();DAU=null;if(id)api('/api/phong',{act:'ra',id}).catch(()=>{});dauSanh()}
 // Đếm ngược tới giờ phát câu của máy chủ (hai máy cùng một mốc); 5 → 1 rồi vào trận
 // Đếm ngược: lấy đề ngay từ đầu rồi tải sẵn hình, vẽ sẵn công thức (thầy 04/12/2026: vào trận không còn mã LaTeX).

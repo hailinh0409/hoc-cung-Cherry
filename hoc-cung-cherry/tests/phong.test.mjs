@@ -9,7 +9,7 @@ import { parseBank } from '../lib/latex.js';
 import { instantiate, seeded } from '../lib/params.js';
 import { batDau, nopBai, TRE } from '../lib/thi-dau.js';
 import { sanitize } from '../lib/validate.js';
-import { sanh, tao, vao, ra, moiRa, batDauPhong, trangThai, aiThang, mixPhong, quenElo, DEM, CHU_VANG, KHACH_VANG, LAI, VAO_TRE } from '../lib/phong.js';
+import { sanh, tao, vao, ra, moiRa, moiBan, MOI_PHONG, batDauPhong, trangThai, aiThang, mixPhong, quenElo, DEM, CHU_VANG, KHACH_VANG, LAI, VAO_TRE } from '../lib/phong.js';
 import { chuongCua, khoKhoi, rutDe, quenKho } from '../lib/rut-de.js';
 import { tenTam } from '../lib/xep-hang.js';
 import { RANK_BY_TIER } from '../lib/rank.js';
@@ -363,4 +363,39 @@ test('câu đã gặp (kho đã cạn) không tính điểm; Đấu 1–1 vẫn 
   assert.equal(ra.khongTinh, true);
   const kq = await trangThai(db, hs.an, id, T0 + 200000 + DEM + 61000);
   assert.equal(kq.chu.kq.score, kq.khach.kq.score); assert.equal(kq.chu.kq.nOk, 10); assert.equal(kq.thang, 'hoa');
+});
+
+test('mời bạn vào trận: chỉ chủ phòng, cùng khối; bạn được mời thấy phòng ở đầu sảnh, vào được dù Elo chênh; báo điện thoại một lần', async () => {
+  const { db, hs } = await coSo();
+  await db.from('ltt_hs_elo').insert({ account_id: 'chi', elo: 1600, n: 40 }); // Chi giỏi hơn An nhiều: bình thường không thấy phòng của An
+  await db.from('ltt_push_subs').insert({ endpoint: 'https://push.test/chi', account_id: 'chi', sub: { endpoint: 'https://push.test/chi', keys: { p256dh: 'x', auth: 'y' } } });
+  const gui = [], g = async (_db, rows, tin) => { gui.push({ rows, tin }); return { sent: rows.length } };
+  const { id } = await tao(db, hs.an, T0);
+  assert.equal((await sanh(db, hs.chi, T0)).ds.length, 0);
+  await assert.rejects(moiBan(db, hs.binh, id, 'chi', T0, g), /chủ phòng/);
+  await assert.rejects(moiBan(db, hs.an, id, 'dung', T0, g), /cùng khối/);   // Dũng khối 9
+  await assert.rejects(moiBan(db, hs.an, id, 'an', T0, g), /bạn khác/);
+  const r = await moiBan(db, hs.an, id, 'chi', T0, g);
+  assert.deepEqual(r.moi, ['chi']);
+  assert.equal(gui.length, 1);
+  assert.match(gui[0].tin.body, /mời em vào trận/);
+  assert.equal(gui[0].tin.url, '/?dau=' + id);
+  assert.ok(gui[0].tin.body.startsWith(tenTam('an'))); // chỉ biệt danh, không tên thật
+  await moiBan(db, hs.an, id, 'chi', T0 + 1000, g); // mời lại cùng phòng: không báo thêm
+  assert.equal(gui.length, 1);
+  const s = await sanh(db, hs.chi, T0 + 2000);
+  assert.equal(s.ds.length, 1);
+  assert.equal(s.ds[0].moi, 1);
+  assert.deepEqual((await trangThai(db, hs.an, id, T0 + 2000)).moi, ['chi']);
+  await vao(db, hs.chi, id, T0 + 3000);
+  assert.equal((await trangThai(db, hs.an, id, T0 + 3000)).khach.the.id, 'chi');
+  await assert.rejects(moiBan(db, hs.an, id, 'binh', T0 + 4000, g), /đủ hai bạn/);
+  // phòng mới trong 10 phút: mời lại Chi thì hiện trong sảnh nhưng không báo điện thoại nữa
+  await ra(db, hs.chi, id);
+  await ra(db, hs.an, id);
+  const p2 = await tao(db, hs.an, T0 + 5000);
+  await moiBan(db, hs.an, p2.id, 'chi', T0 + 6000, g);
+  assert.equal(gui.length, 1);
+  assert.equal((await sanh(db, hs.chi, T0 + 7000)).ds[0].moi, 1);
+  assert.equal(MOI_PHONG, 5);
 });

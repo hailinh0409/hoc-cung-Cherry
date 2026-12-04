@@ -446,7 +446,7 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
   const r=chonLoiChao(c),L=td&&lessonOf(td.t);
   return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
     ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${baiTruoc(L)}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
-function subjects(){show('subj');const td=tramDo();
+function subjects(){show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
      ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}</div>
@@ -1825,6 +1825,10 @@ let DAU_P=null;
 function loadDau(){if(window.__dauOK)return Promise.resolve();
   return DAU_P||(DAU_P=fetch('/dau.js?v=@@DAUV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được Đấu 1–1');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=dau.js')}).catch(e=>{DAU_P=null;throw e}))}
 function dauMo(cho){sfx.tap();loadDau().then(()=>dauSanh(cho)).catch(e=>msgBox('Chưa mở được Đấu 1–1',esc(e.message||'Lỗi kết nối')))}
+// Lời mời Đấu 1–1 từ thông báo điện thoại (/?dau=<phòng>, lib/phong.js moiBan): về màn chính thì mở sảnh, phòng mời em nằm đầu danh sách
+let DAU_MOI=new URLSearchParams(location.search).get('dau');if(DAU_MOI)history.replaceState(null,'',location.pathname);
+function dauMoiMo(){if(!DAU_MOI||!ACC||ACC.teacher||(G&&!G.over))return;DAU_MOI=null;dauMo()}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.dau){DAU_MOI=e.data.dau;if($('#subj').classList.contains('on'))dauMoiMo()}});
 
 /* ---------- đồng bộ dữ liệu cá nhân ---------- */
 /* Giảm truy cập máy chủ (30/11/2026: Vercel tạm dừng app, Supabase cảnh báo vì gọi liên tục):
