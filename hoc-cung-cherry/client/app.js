@@ -1061,7 +1061,7 @@ const dkTxt=dk=>{dk=dk||{};return `${dk.w||0} thắng · ${dk.d||0} hòa · ${dk
 function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.lp||0,lk=rankLock(),SO=seasonOf(),full=barFull(t,lp),pc=barPct(t,lp);
   const hw=full?hwLeft():[],left=promoLeft();
   const act=lk?`<div class="tbox rlock"><b>Thi đấu đang tạm khóa</b><div>Em còn <b>${lk} câu sai</b> chưa làm lại đúng. Làm lại đến khi còn không quá <b>${NB_UNLOCK} câu</b> là mở lại Thi đấu (còn ${lk-NB_UNLOCK} câu nữa): hiểu chắc bài cũ thì thi đấu mới lên hạng bền.</div></div><button class="btn big co" id="rFix">Làm lại câu sai (${lk})</button>`
-    :!full?`<button class="btn big" id="rPlay">Vào trận</button>`
+    :!full?`<button class="btn big" id="rPlay">Thi đấu đơn</button>`
     :hw.length?`<div class="tbox rlock"><b>Làm xong bài thầy giao trước nhé</b><div>Thanh tiến trình đã đầy! Em còn <b>${hw.length} bài</b> thầy giao chưa xong: ${hw.slice(0,3).map(a=>esc((TOPICS.find(x=>x.id===a.topicId)||{}).title||'?')).join(', ')}${hw.length>3?'…':''}. Làm xong là được thi lên ${N.n}.</div></div><button class="btn big co" id="rHw">Đến Hành trình</button>`
     :left<=0?`<div class="tbox rlock"><b>Hết lượt thi hôm nay</b><div>Mỗi ngày được thi thăng hạng ${PROMO_PER_DAY} lần. Mai em thi tiếp nhé!</div></div>`
     :`<button class="btn big" id="rPromo">Làm bài kiểm tra lên ${N.n}</button><p class="tnote2">Còn ${left} lượt thi hôm nay.</p>`;
@@ -1070,7 +1070,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
        :`<div class="rlp">${pdOf(P.tdh)} điểm phong độ</div><small>Trung bình ${Math.min(PD_N,(P.tdh||[]).length)} trận gần nhất</small><div class="rnext"><i style="width:${pc}%"></i></div><small>Độ vững bậc ${pc}%: thua nhiều về 0% sẽ tụt Đại Cao Thủ</small>`}
      ${P.shield>0&&t>0?`<small>Bảo vệ bậc: còn ${P.shield} trận không bị tụt</small>`:''}</div>
    ${act}
-   ${!lk&&ACC&&!ACC.teacher&&TRAN_MC()?`<button class="btn big dau1" id="rDau">Đấu 1–1 với bạn</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
+   ${!lk&&ACC&&!ACC.teacher&&TRAN_MC()?`<button class="btn big dau1" id="rDau">Thi đấu đối kháng</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
    <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.</p>
    <details class="tbox rules"><summary>Luật thi đấu</summary>
