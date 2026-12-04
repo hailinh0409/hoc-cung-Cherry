@@ -51,7 +51,7 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // tụt 2 bậc, thanh về đầu bậc, bỏ khiên và phong độ; Quả Cherry vàng thưởng cuối mùa theo bậc + số trận của mùa đó.
   const om = num(o.matches), oLp = num(o.lp);
   const day = vnDay(now), ses = seasonName(day), t0 = tierOfP(o);
-  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
+  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
   n.matches = om;
   n.gcm = num(o.gcm); n._ms = num(o._ms);
   if (o.season !== ses) {
@@ -119,7 +119,7 @@ export function publicOf(id, d, mau) {
     id, mau: !!mau, name: d.name, khoi: d.khoi, nick: d.nick || '', avatar: d.avatar || 0, eq: d.eq || {},
     xp: d.xp || 0, lp: d.lp || 0, tier: tierOfP(d), tdh: Array.isArray(d.tdh) ? d.tdh.slice(-PD_N) : [], matches: d.matches || 0, season: d.season || '', seasons: d.seasons || [],
     wk: d.wk || {}, st: d.st || {}, stats: d.stats || {}, ach: d.ach || {}, own: d.own || {}, follow: d.follow || {},
-    best: Object.fromEntries(Object.entries(d.best || {}).map(([k, b]) => [k, { st: b && b.st || 0, t: b && b.t || null }])), hist: (d.hist || []).slice(-5),
+    best: Object.fromEntries(Object.entries(d.best || {}).map(([k, b]) => [k, { st: b && b.st || 0, t: b && b.t || null }])), hist: (d.hist || []).slice(-5), dk: d.dk || null,
   };
 }
 export const itemCount = () => ITEMS.length;

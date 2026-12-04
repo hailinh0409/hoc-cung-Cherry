@@ -9,6 +9,9 @@ import { instantiate, seeded } from './params.js';
 import { vnDay } from './srs.js';
 import { sanitize } from './validate.js';
 import { cotXepHang } from './xep-hang.js';
+import { phongVaoTran, phongGhiTran, phongNop } from './phong.js';
+import { khoKhoi, rutDe, rutPromo } from './rut-de.js';
+import { ghiHoSo } from './ho-so.js';
 import {
   RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, PROMO_PER_DAY, TOP, tierOfP, barFull, seasonName,
   promoMix, qGiay, chamCau, tinhTran, tinhPromo
@@ -21,14 +24,26 @@ const loi = m => Object.assign(new Error(m), { tran: true });
 // Đề đã phân tích, nhớ theo bài + lần sửa (máy chủ Cloudflare giữ trong bộ nhớ giữa các lượt gọi)
 const BO = new Map();
 async function taiBai(db, slugs, khoi) {
-  const { data, error } = await db.from('ltt_topics').select('slug,grade,status,source,updated_at').in('slug', slugs);
+  // Chỉ hỏi "bài sửa lúc nào"; toàn văn (vài chục KB mỗi bài) chỉ tải khi máy chủ chưa có bản đọc sẵn của đúng lần sửa đó.
+  // updated_at luôn đổi khi bài đổi (trigger ltt_topics_touch).
+  const { data, error } = await db.from('ltt_topics').select('slug,grade,status,updated_at').in('slug', slugs);
   if (error) throw error;
+  const ds = (data || []).filter(t => t.status === 'published' && String(t.grade) === String(khoi));
+  const khoa = t => t.slug + '|' + (t.updated_at || '');
+  const san = new Map(ds.map(t => [t.slug, BO.get(khoa(t))])); // giữ bản đọc sẵn trước khi bộ nhớ có thể bị dọn bên dưới
+  const thieu = ds.filter(t => !san.get(t.slug)).map(t => t.slug);
+  const nguon = new Map();
+  if (thieu.length) {
+    const { data: s, error: e2 } = await db.from('ltt_topics').select('slug,source').in('slug', thieu);
+    if (e2) throw e2;
+    for (const r of s || []) nguon.set(r.slug, r.source || '');
+  }
   const out = new Map();
-  for (const t of data || []) {
-    if (t.status !== 'published' || String(t.grade) !== String(khoi)) continue;
-    const k = t.slug + '|' + (t.updated_at || '') + '|' + (t.source || '').length;
-    let cau = BO.get(k);
+  for (const t of ds) {
+    const k = khoa(t);
+    let cau = san.get(t.slug);
     if (!cau) {
+      t.source = nguon.get(t.slug) || '';
       if (BO.size > 400) BO.clear();
       cau = new Map();
       const P = parseBank(t.source || '');
@@ -58,7 +73,11 @@ export async function dongTranCu(db, acc, now = Date.now()) {
 
 export async function batDau(db, acc, body, now = Date.now()) {
   const kind = body && body.kind === 'promo' ? 'promo' : 'rank';
-  const ds = Array.isArray(body && body.qs) ? body.qs : [];
+  let ds = Array.isArray(body && body.qs) ? body.qs : []; // chỉ Đấu 1–1 gửi (để đối chiếu bộ câu của phòng)
+  // Đấu 1–1 (lib/phong.js): bộ câu chung của phòng, độ khó theo bậc trung bình của hai em.
+  // Kiểm tra trước khi đóng trận dở: bấm vào trận lần nữa (mạng chập chờn) không làm mất trận đang làm.
+  const ph = kind === 'rank' && body.phong ? await phongVaoTran(db, acc, body.phong, ds, now) : null;
+  if (ph && ph.lai) return ph.lai;
   if (acc.role === 'student') await dongTranCu(db, acc, now);
   const P = acc.role === 'student' ? sanitize(await hoSo(db, acc), {}, acc, now) : (body.P || {});
   const tier = tierOfP(P);
@@ -70,14 +89,21 @@ export async function batDau(db, acc, body, now = Date.now()) {
     if (acc.role === 'student' && pr.d === vnDay(now) && (pr.n || 0) >= PROMO_PER_DAY) throw loi('Hôm nay em đã thi thăng hạng đủ số lần rồi.');
     want = promoMix(to);
   } else want = RANK_BY_TIER[tier] || RANK_PICK;
+  if (ph) want = ph.mix;
   const n = kind === 'promo' ? PROMO_N : want.reduce((a, b) => a + b, 0);
+  const khoi = acc.role === 'student' ? acc.khoi : String(body.khoi || ''); // giáo viên chơi thử: khối đang xem
+  // Máy chủ rút đề (thầy chốt 04/12/2026, lib/rut-de.js): máy học sinh không được chọn câu. Đấu 1–1 dùng bộ câu chung của phòng.
+  if (!ph) {
+    const R = await khoKhoi(db, khoi), seen = [P.rseen];
+    ds = kind === 'promo' ? rutPromo(R, want, seen) : rutDe(R, want, seen);
+    if (ds.length < n) throw loi('Khối này cần thêm chủ đề đã giao để mở thi đấu.');
+  }
   if (ds.length !== n) throw loi('Số câu của trận không đúng.');
   const keys = new Set();
   for (const x of ds) {
     if (!x || typeof x.tid !== 'string' || typeof x.key !== 'string' || keys.has(x.key)) throw loi('Danh sách câu không hợp lệ.');
     keys.add(x.key);
   }
-  const khoi = acc.role === 'student' ? acc.khoi : String(body.khoi || ''); // giáo viên chơi thử: khối đang xem
   const bai = await taiBai(db, [...new Set(ds.map(x => x.tid))], khoi);
   const qs = ds.map(x => {
     const c = bai.get(x.tid)?.get(x.key);
@@ -91,9 +117,10 @@ export async function batDau(db, acc, body, now = Date.now()) {
   const id = randomUUID();
   // Giáo viên chơi thử: ghi trận (để máy chủ nào nhận lượt nộp cũng tìm thấy) kèm khối + hồ sơ tạm; không ghi hồ sơ thật
   const gv = acc.role === 'student' ? null : { gv: { khoi, P: { tier, lp: P.lp || 0, shield: P.shield || 0 } } };
-  const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(now).toISOString(), done: 0, result: gv });
+  const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(ph ? Math.max(now, ph.batDau) : now).toISOString(), done: 0, result: gv, phong: ph ? ph.R.id : null });
   if (error) throw error;
-  return { id, seeds: qs.map(q => q.seed), tot };
+  if (ph) await phongGhiTran(db, ph.R, ph.v, id);
+  return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key })) };
 }
 
 export async function nopBai(db, acc, body, now = Date.now()) {
@@ -102,40 +129,52 @@ export async function nopBai(db, acc, body, now = Date.now()) {
   const { data: T } = await db.from('ltt_tran').select('*').eq('id', id).eq('account_id', acc.id).maybeSingle();
   if (!T) throw loi('Không tìm thấy trận này.');
   const gv = !hs && T.result && T.result.gv || {};
-  if (T.done) return T.result; // gửi lại (mạng chập chờn): trả kết quả đã chấm
+  if (T.done === 1) return T.result; // gửi lại (mạng chập chờn): trả kết quả đã chấm
+  // Giữ trận (done 0 → 2 "đang chấm"): hai lượt nộp cùng lúc thì chỉ một lượt được chấm, không cộng điểm hai lần
+  const { data: giu0 } = await db.from('ltt_tran').update({ done: 2 }).eq('id', T.id).eq('done', 0).select('id');
+  if (!giu0 || !giu0.length) {
+    const { data: T2 } = await db.from('ltt_tran').select('done,result').eq('id', T.id).maybeSingle();
+    if (T2 && T2.done === 1) return T2.result;
+    throw loi('Bài đang được chấm, em chờ chút rồi gửi lại nhé.');
+  }
+  try { return await cham(db, acc, body, T, gv, hs, now); }
+  catch (e) { try { await db.from('ltt_tran').update({ done: 0 }).eq('id', T.id).eq('done', 2); } catch {} throw e; } // lỗi giữa chừng: trả trận về để gửi lại
+}
+async function cham(db, acc, body, T, gv, hs, now) {
   const ans = Array.isArray(body.ans) ? body.ans : [];
-  const giay = (now - Date.parse(T.started_at)) / 1000, tre = giay > T.tot + TRE || body.bo;
+  const giay = Math.max(0, (now - Date.parse(T.started_at)) / 1000), tre = giay > T.tot + TRE || body.bo;
   const qs = T.qs.map((x, i) => { const a = ans[i] || {}, k = Number.isInteger(a.k) && a.k >= 0 && a.k < SO_LAN_DOI ? a.k : 0; return { x, k, a: tre ? null : a.a }; });
   const bai = await taiBai(db, [...new Set(T.qs.map(x => x.tid))], hs ? acc.khoi : gv.khoi);
   const de = qs.map(({ x, k }) => { const c = bai.get(x.tid)?.get(x.key); return c ? dung({ ...c, seed: x.seed }, k) : { level: x.level, type: x.type, bo: true }; });
   // Câu thầy vừa xoá/sửa mất trong lúc trận đang diễn ra: không tính (không cộng, không trừ)
   const giu = de.map((q, i) => !q.bo ? i : -1).filter(i => i >= 0);
   const kq = qs.map(({ a }, i) => de[i].bo ? null : chamCau(de[i], a));
-  const P0 = hs ? sanitize(await hoSo(db, acc), {}, acc, now) : (gv.P || {});
-  const dsQ = giu.map(i => de[i]), dsKq = giu.map(i => kq[i]);
-  const at = new Date(now).toISOString();
+  // Tính kết quả từ hồ sơ P0. Học sinh: tính ngay trong lượt ghi hồ sơ (lib/ho-so.js), có lượt ghi khác chen vào thì
+  // tính lại trên bản hồ sơ mới nhất, không đè mất phần vừa lưu.
   let r, doi;
-  if (T.kind === 'promo') {
-    r = tinhPromo({ qs: dsQ, kq: dsKq, P: { ...P0, tier: T.tier }, to: T.promo_to, quit: !!body.quit });
-    const today = vnDay(now), ses = seasonName(vnDay(now)), gct = { ...(P0.gct || {}) };
-    r.moiBac = r.pass && T.promo_to > (gct[ses] || 0);
-    if (r.moiBac) gct[ses] = T.promo_to;
-    doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1, gct,
-      pr: { d: today, n: (P0.pr && P0.pr.d === today ? P0.pr.n || 0 : 0) + 1 },
-      prh: [...(P0.prh || []), { at, from: r.from, to: r.to, pc: r.pc, ok: r.pass, c: r.nOk, n: r.n, ok3: r.ok3, n3: r.n3 }].slice(-20),
-      ...(r.pass ? { prw: [] } : {}) };
-  } else {
-    const leftFrac = tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot);
-    r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier } });
-    doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1,
-      hist: [...(P0.hist || []), { at, s: r.score, c: r.nOk, n: r.n, d: r.d }].slice(-20) };
-  }
-  const result = { ...r, kind: T.kind, ok: kq, tre: !!tre, ...doi };
-  if (hs) {
-    const data = { ...P0, ...doi };
-    const { error } = await db.from('ltt_players').upsert({ account_id: acc.id, data, saved_at: at, ...cotXepHang(data) });
-    if (error) throw error;
-  }
+  const tinh = P0 => {
+    const dsQ = giu.map(i => de[i]), dsKq = giu.map(i => kq[i]);
+    const at = new Date(now).toISOString();
+    if (T.kind === 'promo') {
+      r = tinhPromo({ qs: dsQ, kq: dsKq, P: { ...P0, tier: T.tier }, to: T.promo_to, quit: !!body.quit });
+      const today = vnDay(now), ses = seasonName(vnDay(now)), gct = { ...(P0.gct || {}) };
+      r.moiBac = r.pass && T.promo_to > (gct[ses] || 0);
+      if (r.moiBac) gct[ses] = T.promo_to;
+      doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1, gct,
+        pr: { d: today, n: (P0.pr && P0.pr.d === today ? P0.pr.n || 0 : 0) + 1 },
+        prh: [...(P0.prh || []), { at, from: r.from, to: r.to, pc: r.pc, ok: r.pass, c: r.nOk, n: r.n, ok3: r.ok3, n3: r.n3 }].slice(-20),
+        ...(r.pass ? { prw: [] } : {}) };
+    } else {
+      const leftFrac = tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot);
+      r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier } });
+      doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1,
+        hist: [...(P0.hist || []), { at, s: r.score, c: r.nOk, n: r.n, d: r.d }].slice(-20) };
+    }
+  };
+  if (hs) await ghiHoSo(db, acc.id, old => { const P0 = sanitize(old || {}, {}, acc, now); tinh(P0); return { ...P0, ...doi }; }, now);
+  else tinh(gv.P || {});
+  const result = { ...r, kind: T.kind, ok: kq, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
   await db.from('ltt_tran').update({ done: 1, result }).eq('id', T.id);
+  if (T.phong) await phongNop(db, T.phong, T.id, result); // trận Đấu 1–1: ghi kết quả vào phòng
   return result;
 }

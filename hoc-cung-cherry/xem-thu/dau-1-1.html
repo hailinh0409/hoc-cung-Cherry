@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đấu 1–1 phác thảo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d3440;--bg2:#06222b;--kem:#fdf8ef;--vang:#ffd23f;--vang2:#d9a90f;--ta:#ff7a59;--ta2:#d9573a;--ban:#8d7bff;--ban2:#6a57e0;--chu:#1d3340}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;background:#e9eef0;padding:24px;color:var(--chu)}
+.hang{display:flex;gap:22px;align-items:flex-start}
+.o{display:flex;flex-direction:column;align-items:center;gap:10px}
+.nhan{font-weight:800;font-size:15px;color:#33505c}
+.dt{width:300px;height:640px;border-radius:30px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 0%,#17586a,var(--bg) 45%,var(--bg2));border:6px solid #12232a;color:#fff}
+.sao{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff6,transparent),radial-gradient(1px 1px at 85% 60%,#fff8,transparent),radial-gradient(1px 1px at 10% 85%,#fff7,transparent)}
+.top{position:relative;display:flex;align-items:center;gap:8px;padding:14px 14px 0}
+.x{width:34px;height:34px;border-radius:10px;background:#ffffff1a;display:grid;place-items:center;font-weight:900}
+.tieu{flex:1;font-weight:900;font-size:15px;text-align:center}
+.av{border-radius:50%;background:#fff center/cover;position:relative}
+.vong-ta{box-shadow:0 0 0 4px var(--ta),0 0 0 9px #ff7a5933}
+.vong-ban{box-shadow:0 0 0 4px var(--ban),0 0 0 9px #8d7bff33}
+.ten{font-weight:900;font-size:16px;margin-top:14px}
+.bac{font-size:12px;font-weight:700;opacity:.8}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;margin-top:6px}
+.san{background:#2fb78733;color:#7df0c4}
+.vs{font-weight:900;font-size:46px;color:var(--vang);text-shadow:0 3px 0 var(--vang2);font-style:italic;letter-spacing:-2px}
+.btn{display:block;text-align:center;font-weight:900;font-size:17px;padding:13px;border-radius:16px;background:var(--vang);color:var(--chu);box-shadow:0 5px 0 var(--vang2)}
+.btn.phu{background:#ffffff14;color:#fff;box-shadow:none;font-size:14px;padding:10px}
+.dap{animation:dap 1.6s ease-in-out infinite}
+@keyframes dap{50%{transform:scale(1.06)}}
+.tia{position:absolute;width:3px;height:120px;background:linear-gradient(transparent,#ffd23f,transparent);left:50%;top:175px;transform:rotate(18deg);opacity:.5}
+.ttin{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.tt{background:#ffffff12;border-radius:12px;padding:8px 10px;text-align:center;font-size:11px;font-weight:700;opacity:.95}
+.tt b{display:block;font-size:16px;font-weight:900}
+.so{font-weight:900;font-size:130px;line-height:1;color:var(--vang);text-shadow:0 6px 0 var(--vang2)}
+.vong5{width:190px;height:190px;border-radius:50%;border:8px solid #ffffff1f;display:grid;place-items:center;position:relative}
+.vong5:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:8px solid var(--vang);clip-path:polygon(50% 50%,50% 0,100% 0,100% 100%,0 100%,0 50%,0 0,20% 0)}
+.thanh{height:8px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.thanh i{display:block;height:100%;background:linear-gradient(90deg,#3fd3a0,var(--vang))}
+.qnav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:0 14px;margin-top:10px}
+.qnav span{height:24px;border-radius:7px;background:#ffffff14;font-size:11px;font-weight:900;display:grid;place-items:center}
+.qnav .on{background:var(--vang);color:var(--chu)}
+.qnav .xong{background:#3fd3a033;color:#7df0c4}
+.doi{margin:10px 14px 0;display:flex;align-items:center;gap:9px;background:#8d7bff26;border:1.5px solid #8d7bff66;border-radius:14px;padding:7px 10px}
+.doi .tr{flex:1;font-size:12px;font-weight:800;line-height:1.25}
+.doi .tr small{display:block;font-weight:700;opacity:.75;font-size:11px}
+.cham i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#c9c0ff;margin-left:2px;animation:ch 1.2s infinite}
+.cham i:nth-child(2){animation-delay:.2s}.cham i:nth-child(3){animation-delay:.4s}
+@keyframes ch{50%{opacity:.2}}
+.danop{background:#2fb78733;color:#7df0c4;font-weight:900;font-size:11px;padding:4px 8px;border-radius:99px}
+.the{background:var(--kem);color:var(--chu);border-radius:20px;margin:10px 14px 0;padding:14px;font-size:14px;font-weight:700}
+.pa{border:2px solid #d7e4e6;border-radius:12px;padding:9px 12px;margin-top:8px;font-weight:800}
+.pa.chon{border-color:var(--vang2);background:#fff5cf}
+.day{position:absolute;left:14px;right:14px;bottom:16px}
+.kq{font-weight:900;font-size:38px;color:var(--vang);text-shadow:0 4px 0 var(--vang2);text-align:center;margin-top:18px;letter-spacing:1px}
+.bang{display:flex;gap:10px;margin:16px 14px 0}
+.ben{flex:1;border-radius:16px;padding:12px 8px;text-align:center}
+.ben.ta{background:#ff7a5926;border:2px solid var(--ta)}
+.ben.ban{background:#8d7bff1f;border:2px solid #8d7bff66}
+.ben .d{font-size:28px;font-weight:900}
+.ben small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.thuong{margin:14px 14px 0;background:#ffffff12;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;display:flex;justify-content:space-around}
+</style></head><body>
+<div class="hang">
+
+<!-- 1. Phòng chờ -->
+<div class="o"><div class="dt"><div class="sao"></div>
+ <div class="top"><div class="x">✕</div><div class="tieu">Phòng của Bình</div><div style="width:34px"></div></div>
+ <div class="tia"></div>
+ <div style="position:relative;display:flex;justify-content:space-around;align-items:center;margin-top:46px;padding:0 6px">
+  <div style="text-align:center"><div class="av vong-ta dap" style="width:84px;height:84px;margin:auto;background-image:url(../public/avatar/a3.webp)"></div><div class="ten">Bình</div><div class="bac">Vàng</div><span class="chip san">Chủ phòng</span></div>
+  <div class="vs dap">VS</div>
+  <div style="text-align:center"><div class="av vong-ban dap" style="width:84px;height:84px;margin:auto;background-image:url(../public/avatar/a6.webp);animation-delay:.8s"></div><div class="ten">An</div><div class="bac">Bạc</div><span class="chip san">✓ Sẵn sàng</span></div>
+ </div>
+ <div class="ttin"><div class="tt"><b>10</b>câu</div><div class="tt"><b>8:10</b>phút</div><div class="tt"><b>Khối 8</b>Chương 1–2</div></div>
+ <div class="day"><div class="btn dap">Bắt đầu</div><div style="height:10px"></div><div class="btn phu">Mời An ra khỏi phòng</div></div>
+</div><div class="nhan">1. Phòng chờ</div></div>
+
+<!-- 2. Đếm ngược -->
+<div class="o"><div class="dt"><div class="sao"></div>
+ <div style="position:relative;display:flex;justify-content:space-between;padding:40px 30px 0">
+  <div style="text-align:center"><div class="av vong-ta" style="width:58px;height:58px;background-image:url(../public/avatar/a3.webp)"></div><div class="ten" style="font-size:13px;margin-top:10px">Bình</div></div>
+  <div style="text-align:center"><div class="av vong-ban" style="width:58px;height:58px;background-image:url(../public/avatar/a6.webp)"></div><div class="ten" style="font-size:13px;margin-top:10px">An</div></div>
+ </div>
+ <div style="display:grid;place-items:center;margin-top:60px"><div class="vong5"><div class="so" id="dem">5</div></div></div>
+ <div style="text-align:center;margin-top:34px;font-weight:900;font-size:18px">Chuẩn bị…</div>
+</div><div class="nhan">2. Đếm ngược từ 5</div></div>
+
+<!-- 3. Làm bài -->
+<div class="o"><div class="dt"><div class="sao"></div>
+ <div class="top"><div class="x">✕</div><div style="flex:1" class="thanh"><i style="width:40%"></i></div><div style="font-weight:900;background:#ffffff1a;border-radius:10px;padding:5px 9px;font-size:14px">6:42</div></div>
+ <div class="doi"><div class="av" style="width:32px;height:32px;background-image:url(../public/avatar/a6.webp);box-shadow:0 0 0 2px var(--ban)"></div><div class="tr">An<small>Đang làm bài</small></div><span class="cham"><i></i><i></i><i></i></span></div>
+ <div class="qnav"><span class="xong">1</span><span class="xong">2</span><span class="xong">3</span><span class="on">4</span><span>5</span><span>6</span><span class="xong">7</span><span>8</span><span>9</span><span>10</span></div>
+ <div class="the">
+  <div style="font-size:12px;color:#7a8b92;font-weight:800">Câu 4/10 · Trắc nghiệm</div>
+  <div style="margin-top:6px">Thu gọn đơn thức 3x²y · (−2xy³).</div>
+  <div class="pa">A. −6x³y⁴</div><div class="pa chon">B. −6x²y³</div><div class="pa">C. 6x³y⁴</div><div class="pa">D. −5x³y⁴</div>
+ </div>
+ <div class="day"><div class="btn">Câu tiếp theo</div></div>
+</div><div class="nhan">3. Làm bài (như Thi đấu riêng)</div></div>
+
+<!-- 3b. An đã nộp -->
+<div class="o"><div class="dt"><div class="sao"></div>
+ <div class="top"><div class="x">✕</div><div style="flex:1" class="thanh"><i style="width:90%"></i></div><div style="font-weight:900;background:#ffffff1a;border-radius:10px;padding:5px 9px;font-size:14px">3:05</div></div>
+ <div class="doi" style="background:#2fb78722;border-color:#2fb78788"><div class="av" style="width:32px;height:32px;background-image:url(../public/avatar/a6.webp);box-shadow:0 0 0 2px var(--ban)"></div><div class="tr">An<small>Đang chờ em</small></div><span class="danop">✓ Đã nộp</span></div>
+ <div class="qnav"><span class="xong">1</span><span class="xong">2</span><span class="xong">3</span><span class="xong">4</span><span class="xong">5</span><span class="xong">6</span><span class="xong">7</span><span class="xong">8</span><span class="on">9</span><span class="xong">10</span></div>
+ <div class="the">
+  <div style="font-size:12px;color:#7a8b92;font-weight:800">Câu 9/10 · Trả lời ngắn</div>
+  <div style="margin-top:6px">Tìm bậc của đơn thức −4x³y²z.</div>
+  <div class="pa" style="text-align:center;color:#9aa9ae">Nhập số</div>
+ </div>
+ <div class="day"><div class="btn">Nộp bài</div></div>
+</div><div class="nhan">3b. Bạn kia nộp trước</div></div>
+
+<!-- 4. Chờ nộp -->
+<div class="o"><div class="dt"><div class="sao"></div>
+ <div style="position:relative;text-align:center;padding-top:70px">
+  <div style="display:flex;justify-content:center;gap:34px">
+   <div><div class="av vong-ta" style="width:70px;height:70px;background-image:url(../public/avatar/a3.webp)"></div><span class="chip san" style="margin-top:14px">✓ Đã nộp</span></div>
+   <div><div class="av vong-ban dap" style="width:70px;height:70px;background-image:url(../public/avatar/a6.webp)"></div><span class="chip" style="margin-top:14px;background:#8d7bff33;color:#d4ccff">Đang làm <span class="cham"><i></i><i></i><i></i></span></span></div>
+  </div>
+  <div style="font-weight:900;font-size:20px;margin-top:40px">Chờ An nộp bài</div>
+  <div style="font-weight:700;opacity:.8;margin-top:6px">Trận còn 2:18</div>
+  <div style="font-weight:700;opacity:.7;font-size:12px;margin:18px 30px 0">Cả hai nộp xong mới công bố kết quả</div>
+ </div>
+</div><div class="nhan">4. Chờ bạn nộp</div></div>
+
+<!-- 5. Kết quả -->
+<div class="o"><div class="dt"><div class="sao"></div>
+ <div class="kq">CHIẾN THẮNG!</div>
+ <div class="bang">
+  <div class="ben ta"><div class="av" style="width:50px;height:50px;margin:auto;background-image:url(../public/avatar/a3.webp)"></div><div class="ten" style="margin-top:6px;font-size:14px">Bình</div><div class="d">86</div><small>8/10 đúng · 6:52</small></div>
+  <div class="ben ban"><div class="av" style="width:50px;height:50px;margin:auto;background-image:url(../public/avatar/a6.webp)"></div><div class="ten" style="margin-top:6px;font-size:14px">An</div><div class="d">71</div><small>7/10 đúng · 5:40</small></div>
+ </div>
+ <div class="thuong"><span style="color:var(--vang)">+2 Cherry vàng</span><span>Thanh bậc +18</span></div>
+ <div style="text-align:center;font-size:12px;font-weight:700;opacity:.75;margin-top:10px">Đối kháng: 9 thắng · 2 hòa · 5 thua</div>
+ <div class="day"><div class="btn">Đấu lại</div><div style="height:8px"></div><div class="btn phu">Xem lại bài làm</div><div style="height:6px"></div><div class="btn phu">Về sảnh</div></div>
+</div><div class="nhan">5. Kết quả</div></div>
+
+</div>
+<script>let n=5;const d=document.getElementById('dem');setInterval(()=>{n=n>1?n-1:5;d.textContent=n},1000)</script>
+</body></html>

@@ -9,6 +9,6 @@ export async function GET(request) {
   if (!a) return fail('Chưa đăng nhập', 401);
   const id = String(new URL(request.url).searchParams.get('id') || '').slice(0, 64);
   if (!id) return fail('Thiếu mã');
-  const r = await hoSo(adminExec(), id, a.id);
+  const r = await hoSo(adminExec(), id, a.id, { gv: a.role === 'teacher' });
   return r ? json(r) : fail('Không tìm thấy', 404);
 }
