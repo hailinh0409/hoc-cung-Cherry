@@ -54,7 +54,9 @@ test('app chỉ đọc bài khi cần: dựng danh sách bài không phân tích
 
 test('máy chủ gửi tóm tắt kèm mỗi bài, bỏ chữ bài máy đã có; app lưu kho trên máy', () => {
   const t = R('lib/topics.js'), sync = R('app/api/sync/route.js'), real = R('client/real.js');
-  assert.match(t, /\.\.\.\(co \? \{ daCo: 1 \} : \{ text: t\.source \}\), tom: tomCua\(t\)/);
+  assert.match(t, /\.\.\.\(co \? \{ daCo: 1 \} : \{ text: source \}\)/);
+  assert.match(t, /source: t\.source, tom: tomCua\(t\)/);
+  assert.match(t, /KHO\.get\(topicVersion\)/, 'phần nặng nhớ theo phiên bản kho');
   assert.match(sync, /daCo\(params\.get\('co'\)\)/);
   assert.match(real, /\/\*@@KHO-BAI@@\*\//);
   assert.match(real, /const c=await khoDoc\(KHO_ID\)/);
