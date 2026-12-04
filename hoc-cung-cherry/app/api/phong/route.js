@@ -1,6 +1,6 @@
 import { admin } from '@/lib/db/admin';
 import { getAccount, json, fail } from '@/lib/session';
-import { sanh, tao, vao, ra, moiRa, batDauPhong, trangThai } from '@/lib/phong';
+import { sanh, tao, vao, ra, moiRa, moiBan, batDauPhong, trangThai } from '@/lib/phong';
 
 // Đấu 1–1 (lib/phong.js). GET ?id=… : trạng thái phòng; GET không id: sảnh (phòng đang chờ cùng khối)
 export async function GET(req) {
@@ -11,7 +11,7 @@ export async function GET(req) {
   catch (e) { console.error('phong', e); return fail('Máy chủ bận, em thử lại nhé', 500); }
 }
 
-// POST {act: tao | vao | ra | moi-ra | bat-dau, id, qs}
+// POST {act: tao | vao | ra | moi-ra | moi-ban | bat-dau, id, ban}
 export async function POST(req) {
   const a = await getAccount();
   if (!a) return fail('Chưa đăng nhập', 401);
@@ -21,6 +21,7 @@ export async function POST(req) {
     if (b.act === 'vao') return json(await vao(db, a, b.id));
     if (b.act === 'ra') return json(await ra(db, a, b.id));
     if (b.act === 'moi-ra') return json(await moiRa(db, a, b.id));
+    if (b.act === 'moi-ban') return json(await moiBan(db, a, b.id, b.ban));
     if (b.act === 'bat-dau') return json(await batDauPhong(db, a, b.id));
     return fail('Thao tác lạ');
   } catch (e) { if (e.tran) return fail(e.message); console.error('phong', e); return fail('Máy chủ bận, em thử lại nhé', 500); }

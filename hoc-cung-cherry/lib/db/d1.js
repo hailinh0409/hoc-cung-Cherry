@@ -24,7 +24,7 @@ export const BANG = {
   ltt_tran: { pk: 'id', json: ['qs', 'result'], bool: [], sinh: { id: uuid } },
   ltt_hs_elo: { pk: 'account_id', json: [], bool: [] },
   ltt_kho: { pk: 'slug', json: ['cau'], bool: [] },
-  ltt_phong: { pk: 'id', json: ['chu_the', 'khach_the', 'mix', 'qs', 'kq_chu', 'kq_khach'], bool: [] },
+  ltt_phong: { pk: 'id', json: ['chu_the', 'khach_the', 'mix', 'qs', 'kq_chu', 'kq_khach', 'moi'], bool: [] },
 };
 // Bảng liên kết dùng trong select('ten:bang(cot,…)'): bảng chính → bảng liên kết → cột khoá ngoại
 const LIEN_KET = { ltt_assignments: { ltt_topics: 'topic_id' } };

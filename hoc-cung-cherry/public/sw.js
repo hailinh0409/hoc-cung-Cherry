@@ -56,6 +56,9 @@ self.addEventListener('notificationclick', e => {
   const url = (e.notification.data && e.notification.data.url) || '/';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     const open = list.find(c => new URL(c.url).origin === location.origin);
+    // app đang mở: báo cho app (lời mời Đấu 1–1 thì app tự mở sảnh), không tải lại trang
+    const dau = new URL(url, location.origin).searchParams.get('dau');
+    if (open && dau) open.postMessage({ dau });
     return open ? open.focus() : self.clients.openWindow(url);
   }));
 });
