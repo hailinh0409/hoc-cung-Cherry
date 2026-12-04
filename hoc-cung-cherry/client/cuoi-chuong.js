@@ -13,7 +13,7 @@ function ccTrams(k,n){const out=[];for(const x of mapItems(k)){if(!x.t||!x.L||!x
 const ccCo=(k,n)=>ccTrams(k,n).length>0;
 function ccTT(k,n){const ds=ccTrams(k,n),chua=ds.filter(x=>!quaOf(x.t,x.i)),r=(P&&P.cc&&P.cc[ccKey(k,n)])||{},hn=r.ngay===vnDay()?r.lan||0:0;
   return {ds,chua,vuot:chua.length>0,r,hn,het:!GV()&&hn>=CC_LUOT_NGAY}}
-const ccTen=x=>(x.L.lt?x.L.title:'Bài '+x.L.num)+' · Trạm '+(x.i+1);
+const ccTen=x=>(x.L.lt?x.L.title:(soBai(x.L)||x.L.title))+' · Trạm '+(x.i+1);
 function ccMo(n){const k=curK,S=ccTT(k,n),ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch||{title:''};
   overlay(`<p style="margin:0">${ch.n?esc(chLab(ch)):''}</p><div class="num">ÔT</div><h2 style="font-size:26px">${ch.moi?'Ôn tập cuối chủ đề':'Bài tập cuối chương'}</h2>
     <p>${S.vuot?`<b>Học vượt.</b> Em còn ${S.chua.length} trạm chưa qua. Đúng từ ${Math.round(CC_DAT*100)}% và bài nào cũng đúng ít nhất một nửa thì các trạm ấy được mở.`:'<b>Ôn tập.</b> Em đã qua mọi trạm của chương. Làm để ôn lại cả chương nhé!'}</p>

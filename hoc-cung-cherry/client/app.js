@@ -264,7 +264,10 @@ const chNo=ch=>!ch?'':ch.moi?'Chủ đề':`Chương ${ch.n}`;
 const chOf=(k,n)=>(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch;
 /* đối chiếu SGK, chỉ hiện ở màn của thầy */
 const sgkLab=L=>!L||!L.ch||!L.ch.moi?'':L.lt?`≈ SGK KNTT · Luyện tập chung chương ${L.ch.n}`:`≈ SGK KNTT · Bài ${L.sgkNum}`;
-const lessonName=L=>L.lt?`${L.title} · ${L.ch.moi?L.ch.title:'Chương '+L.ch.n}`:`Bài ${L.num}. ${L.title}`;
+const lessonName=L=>L.lt?`${L.title} · ${L.ch.moi?L.ch.title:'Chương '+L.ch.n}`:L.ch&&L.ch.moi?L.title:`Bài ${L.num}. ${L.title}`;
+/* "Bài n" chỉ còn ở khối chưa đổi tên (10–12); khối 6–9 học sinh chỉ thấy tên bài (thầy chốt 04/12/2026) */
+const soBai=L=>L&&L.num&&!(L.ch&&L.ch.moi)?'Bài '+L.num:'';
+const baiTruoc=L=>!L||!L.num?'':L.ch&&L.ch.moi?esc(L.title)+' · ':'Bài '+L.num+' · ';
 function mapItems(k){const all=gradeTopics(k).filter(t=>!isDe(t)&&!isTL(t)&&!isKho(t)&&!isBM(t)),used=new Set(),items=[];
   for(const c of currOf(k)){if(!c.id){items.push(c);continue}
     const ts=all.filter(t=>!used.has(t)&&((t.chuong||ALIAS[t.id])===c.id));ts.forEach(t=>used.add(t));
@@ -442,7 +445,7 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
     c={ten,hom,gio,chuoi:liveStreak(st,hom),hocHom:last===hom,vang:ngayChuaHoc(last,hom,P.xp>0),han,doDang:!!td}}
   const r=chonLoiChao(c),L=td&&lessonOf(td.t);
   return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
-    ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
+    ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${baiTruoc(L)}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
 function subjects(){show('subj');const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
@@ -577,7 +580,7 @@ function journey(){show('journey');jdock();if(curK===ACC.khoi&&!ACC.teacher&&!P.
     if(x.t&&hasTram(x.t)&&hasQ(x.t)){const r=tramRows(x.t,x.L,ts,y,W,ni);ni=r.ni;pts.push(...r.pts);html+=r.html;if(r.cur&&!cur)cur=r.cur;y-=r.h;return}
     if(hasPlan(x)){const r=planRows(x,ts,y,W,ni);ni=r.ni;pts.push(...r.pts);html+=r.html;if(r.cur&&!cur)cur=r.cur;y-=r.h;return} // bài chưa có trạm: khung trạm "đang soạn"
     const L=x.L,t=x.t,side=[.3,.7,.62,.38][ni++%4],x2=side*W,ny=y-STEP/2;pts.push([x2,ny]);
-    const lab=`<span class="tlab"><b>${L.lt?L.title:L.num?'Bài '+L.num:'Bổ sung'}</b>${L.lt?'':`<i>${esc(t&&!L.num?t.title:L.title)}</i>`}${GV()&&sgkLab(L)?`<em class="sgkx">${esc(sgkLab(L))}</em>`:''}</span>`;
+    const lab=`<span class="tlab">${!L.lt&&L.num&&L.ch&&L.ch.moi?`<b>${esc(L.title)}</b>`:`<b>${L.lt?L.title:L.num?'Bài '+L.num:'Bổ sung'}</b>${L.lt?'':`<i>${esc(t&&!L.num?t.title:L.title)}</i>`}`}${GV()&&sgkLab(L)?`<em class="sgkx">${esc(sgkLab(L))}</em>`:''}</span>`;
     if(!t){const gv=GV()&&L.id;html+=`<${gv?'button':'div'} class="tnode ghost${x2<W/2?' l':' r'}"${gv?` data-gl="${esc(L.id)}"`:''} style="left:${x2}%;top:${ny}px"><span class="coin">${L.lt?L.coin:L.num||'?'}</span>${lab}${gv?'<em class="hwn st">+ Dán bài</em>':''}</${gv?'button':'div'}>`;y-=STEP;return}
     if(!hasQ(t)){html+=`<button class="tnode ghost thy${x2<W/2?' l':' r'}" data-th="${esc(t.id)}" style="left:${x2}%;top:${ny}px"><span class="coin">${L.lt?L.coin:L.num||'?'}</span>${lab}<i class="thb">${bookSVG}</i>${GV()&&t.status!=='giao'?`<em class="hwn st">${({nhap:'Nháp',an:'Đã ẩn'})[t.status]||t.status}</em>`:''}</button>`;y-=STEP;return}
     const TR=hasTram(t),j=ts.indexOf(t),lo=topicOpen(ts,j),b=TR?(topicDone(t)?Math.round(topicStars(t)/nMan(t)):0):bestOf(t,0),a=asgFor(t),as=a&&asgStatus(a,myPt),st=!lo?'lock':b?'done':'open';
@@ -1524,7 +1527,7 @@ function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.
   if(!items.length)return msgBox('Bài trống','Bài này chưa có câu hỏi.');
   try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0});hud()}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
-  if(tr){overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${i+1}/${t.trams.length}</p><div class="num">${i+1}</div><h2 style="font-size:26px">${esc(tr.name)}</h2>
+  if(tr){overlay(`<div class="lvlcard"><p style="margin:0">${baiTruoc(L)}Trạm ${i+1}/${t.trams.length}</p><div class="num">${i+1}</div><h2 style="font-size:26px">${esc(tr.name)}</h2>
     <p>${items.length} câu chấm sao. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button><button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button></div>`);
     $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)};choG();return}
   const cnt=[0,1,2].map(m=>items.filter(x=>x.m===m).length);
@@ -1784,7 +1787,7 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
   overlay(`<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
    <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
    <div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
-   ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${L0&&L0.num?'Bài '+L0.num:'bài'}!</b> Em qua hết ${nMan(t)} trạm: <b>+${chest} XP</b></p></div>`:''}
+   ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(L0)||'bài'}!</b> Em qua hết ${nMan(t)} trạm: <b>+${chest} XP</b></p></div>`:''}
    ${ntr>=0?`<button class="btn" id="r5">Trạm ${ntr+1} ›</button>`:''}
    ${!pass||st<3?`<button class="btn ${pass?'alt':''}" id="r2">${TR?'Làm lại trạm này':'Làm lại bài này'}</button>`:''}${!TR&&hasTheory(t)?`<button class="btn alt thbtn" id="r4">${bookSVG} Xem lại lý thuyết</button>`:''}<button class="btn alt" id="r3">Về bản đồ</button>`);
   if(chest){sfx.win();confetti(160,.3)}
