@@ -971,8 +971,12 @@ function tlStem(raw){
 /* Đề ôn tự luận dạng chat cùng Cherry (thầy chốt 04/12/2026, bỏ trang đề giấy): "thử trước, bí mới dắt" (client/tuluan.js renderOnTL).
    Tiến độ P.otl[id] = {c: số câu đã xong, xp, max} để làm tiếp. Lần đầu làm trọn: XP = ⭐, Quả Cherry vàng theo tỉ lệ ⭐ (cvTL).
    Chuyên Toán (đề HSG, chưa có kịch bản chat) vẫn dùng trang đề giấy tlDeGiay. */
+let OTL_P=null; // luồng chat đề ôn ở public/on-tu-luan.js, chỉ tải khi mở đề (giữ app nhẹ)
+function loadOTL(){if(window.__otlOK)return Promise.resolve();
+  return OTL_P||(OTL_P=fetch('/on-tu-luan.js?v=@@OTLV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được đề');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=on-tu-luan.js')}).catch(e=>{OTL_P=null;throw e}))}
 function tlDe(t,lab){
   if(t.khoi===CHUYEN_TOAN)return tlDeGiay(t,lab);
+  if(!window.__otlOK)return loadOTL().then(()=>tlDe(t,lab),e=>msgBox('Chưa mở được',esc(e.message||'Lỗi kết nối')));
   const body=$('#tlBody');tlT=t;if(lab)tlLab=lab;show('tlde');
   body._tlChat?.dispose();body.classList.add('chat-host');body.scrollTop=0;
   const qs=tlQs(t),k=key(t,0),done=P.pt&&P.pt[k];P.otl=P.otl||{};const e=P.otl[t.id];

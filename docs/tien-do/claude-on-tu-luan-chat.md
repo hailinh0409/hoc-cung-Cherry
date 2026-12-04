@@ -5,7 +5,7 @@
 - Trạng thái: bản thử xong, chờ thầy xem
 
 ## Bắt đầu từ đâu
-Đề ôn tự luận (`extl`, phần Ôn tập) giờ mở thành chat với Cherry thay cho trang đề giấy. Mã chính: `renderOnTL`/`playOn` trong `hoc-cung-cherry/client/tuluan.js`, `tlDe` trong `client/app.js`, `\dapso` trong `parseGiaiMau` (`lib/latex.js`). Nội dung mẫu: `docs/on-tu-luan/tl1-cau1.tex` (đã nạp vào dữ liệu giả `tests/seed.json`, lớp 6, slug `lop6-de-on-hk1-tl1`).
+Đề ôn tự luận (`extl`, phần Ôn tập) giờ mở thành chat với Cherry thay cho trang đề giấy. Mã chính: luồng chat `onTuLuanPlay` trong `hoc-cung-cherry/client/on-tu-luan.js` (gói thành file tải sau `public/on-tu-luan.js`, app gọi `loadOTL` khi mở đề), khung chat `renderOnTL` trong `client/tuluan.js`, `tlDe` trong `client/app.js`, `\dapso` trong `parseGiaiMau` (`lib/latex.js`). Nội dung mẫu: `docs/on-tu-luan/tl1-cau1.tex` (đã nạp vào dữ liệu giả `tests/seed.json`, lớp 6, slug `lop6-de-on-hk1-tl1`).
 
 ## Mục tiêu
 Thầy: học sinh gần như không hứng thú làm phần tự luận kiểu đề thi giấy; chuyển đề ôn tự luận thành dạng chat với Cherry, dùng khung chat tự luận đã có.
@@ -21,16 +21,18 @@ Thầy: học sinh gần như không hứng thú làm phần tự luận kiểu 
 - [x] Luồng chat đề ôn `renderOnTL`, tách hàm `step` dùng chung với bài mẫu, ô nhập đáp số có nút "Tớ bí rồi" — `client/tuluan.js`
 - [x] `tlDe` mở chat, lưu tiến độ `P.otl[id] = {c, xp, max}` để làm tiếp; thầy có nút "Sửa đề" ở hộp mở đề — `client/app.js`
 - [x] Nội dung TL1 Câu 1 + dữ liệu giả — `docs/on-tu-luan/tl1-cau1.tex`, `tests/seed.json`
-- [x] Bài kiểm tra `tests/tu-luan.test.mjs`, `tests/giai-mau.test.mjs`; ngân sách app 1005 → 1010 KB (+9,3 KB gốc) — `tests/kich-thuoc.test.mjs`
+- [x] Bài kiểm tra `tests/tu-luan.test.mjs`, `tests/giai-mau.test.mjs`
+- [x] Thầy chọn không nâng ngân sách: luồng chat tách ra `public/on-tu-luan.js` (5,7 KB, tải khi mở đề); app chính 1001,7 KB gốc / 292,2 KB nén, ngân sách giữ 1005 KB — `client/on-tu-luan.js`, `scripts/build-app.mjs`
 
 ## Việc tiếp theo
 - Thầy xem bản thử, chốt luồng và điểm ⭐.
 - Soạn kịch bản cho các câu còn lại của TL1 (lời văn, hình học): khuôn → Gemini soạn → Claude kiểm.
-- Nếu muốn gọn dung lượng: tách luồng ôn tự luận ra file tải sau (như `public/hm/`).
 
 ## File liên quan
 - `AGENTS.md`
 - `hoc-cung-cherry/client/tuluan.js`
+- `hoc-cung-cherry/client/on-tu-luan.js`
+- `hoc-cung-cherry/scripts/build-app.mjs`
 - `hoc-cung-cherry/client/app.js` (hàm `tlDe`, `onTap`)
 - `hoc-cung-cherry/lib/latex.js` (`parseGiaiMau`)
 - `hoc-cung-cherry/lib/cherry-vang.js` (`cvTL`)
