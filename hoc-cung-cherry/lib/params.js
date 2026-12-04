@@ -184,3 +184,6 @@ export function instantiate(q, rng = Math.random) {
   const { params, ...rest } = fillQ(q, env);
   return rest;
 }
+
+// Số ngẫu nhiên theo mầm (mulberry32): máy chủ và máy học sinh dựng ra đúng cùng một đề từ cùng một mầm (Thi đấu, 04/12/2026)
+export const seeded = s => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

@@ -60,15 +60,15 @@ test('điểm phong độ Thách Đấu: trung bình 10 trận gần nhất', ()
   assert.equal(pdOf([]), 0);
 });
 
-test('máy chủ: không trần ngày, không vượt mốc khi chưa thi, mỗi trận lên tối đa 1 bậc', () => {
+test('máy chủ: máy học sinh không tự đổi được bậc, điểm, số trận (máy chủ chấm trận, lib/thi-dau.js)', () => {
   let d = sanitize(null, { lp: 0, matches: 0 }, acc, T0);
-  for (let i = 1; i <= 6; i++) d = sanitize(d, { ...d, lp: d.lp + 30, matches: d.matches + 1 }, acc, T0 + i * 120000);
-  assert.equal(d.lp, 100); assert.equal(d.tier, 0);         // Đồng: dừng ở mốc Bạc
-  d = sanitize(d, { ...d, tier: 3, lp: 400, matches: d.matches + 1 }, acc, T0 + 7 * 120000);
-  assert.equal(d.tier, 1); assert.equal(d.lp, 130);
-  const old = { ...sanitize(null, { lp: 0 }, acc, T0), lp: 760, tier: 5, season: 'Mùa cũ' };
+  d = sanitize(d, { ...d, tier: 3, lp: 400, matches: 9, shield: 5, tdh: [1, 1, 1], hist: [{ d: 30 }], pr: { n: 0 }, gct: { x: 7 } }, acc, T0 + 120000);
+  assert.equal(d.tier, 0); assert.equal(d.lp, 0); assert.equal(d.matches, 0); assert.equal(d.shield, 0);
+  assert.deepEqual(d.tdh, []); assert.equal(d.hist, undefined); assert.equal(d.gct, undefined);
+  const old = { ...sanitize(null, { lp: 0 }, acc, T0), lp: 760, tier: 5, shield: 3, tdh: [0.5], season: 'Mùa cũ' };
   const s2 = sanitize(old, { ...old }, acc, T0 + 60000);
-  assert.equal(s2.tier, 3); assert.equal(s2.lp, 350);
+  assert.equal(s2.tier, 3); assert.equal(s2.lp, 350); assert.equal(s2.shield, 0); assert.deepEqual(s2.tdh, []);
+  assert.deepEqual(s2.seasons.at(-1), { s: 'Mùa cũ', lp: 760, t: 5 });
 });
 
 test('trừ điểm câu sai: chọn bừa trung bình được 0 điểm và bị tụt hạng', () => {
