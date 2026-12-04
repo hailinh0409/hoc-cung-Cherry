@@ -3,15 +3,28 @@
 // (có ETag nên không đổi thì chỉ tốn vài trăm byte); bản mới được lưu cho lần mở sau. Chưa có bản lưu thì lấy từ mạng.
 // Dữ liệu học (/api/…) luôn lấy từ mạng.
 const CACHE = 'cherry-v1', VO = 'cherry-vo';
+// Có bản mới (04/12/2026): trang có thể chưa sẵn sàng khi tải xong, nên vừa báo ngay vừa trả lời khi trang hỏi ('hoi-ban-moi').
+let banMoi = false;
+const baoBanMoi = () => self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('ban-moi')));
+self.addEventListener('message', e => { if (e.data === 'hoi-ban-moi' && banMoi && e.source) e.source.postMessage('ban-moi'); });
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (e.request.mode === 'navigate' && (u.pathname === '/' || u.pathname === '/app.html')) {
+    banMoi = false;
     e.respondWith(caches.open(VO).then(async c => {
       const hit = await c.match('/app.html');
-      const moi = fetch(e.request).then(res => { if (res.ok && !res.redirected) c.put('/app.html', res.clone()); return res; });
+      const cu = hit ? hit.clone().text() : null;
+      const moi = fetch(e.request).then(async res => {
+        if (res.ok && !res.redirected) {
+          await c.put('/app.html', res.clone());
+          // bản lưu khác bản trên máy chủ: báo trang hiện dòng "Có bản mới, chạm để cập nhật"
+          if (cu && (await cu) !== (await res.clone().text())) { banMoi = true; baoBanMoi(); }
+        }
+        return res;
+      });
       if (hit) { e.waitUntil(moi.catch(() => {})); return hit; }
       return moi;
     }));
