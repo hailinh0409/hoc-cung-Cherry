@@ -40,14 +40,30 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
   const topicVersion = rows && rows.length < 1000 && visibleRows.every(r => r.updated_at)
     ? sha1(JSON.stringify([teacher, specialAccess, ownGrade, figStamp, visibleRows.map(r => [r.id, r.updated_at]).sort()])) : '';
   if (topicVersion && topicVersion === knownVersion) return { topicVersion };
+  // Kết quả nặng (đọc toàn văn mọi bài, dò hình, căn nhỏ) nhớ theo phiên bản kho trong máy chủ (đo 04/12/2026: /api/sync chiếm
+  // ~3/4 thời gian tính toán, có lượt 1,7 giây). Mọi em cùng khối cùng phiên bản dùng chung; mỗi lượt chỉ còn đánh dấu bài máy em đã có.
+  let goc = topicVersion ? KHO.get(topicVersion) : null;
+  if (!goc) {
+    goc = await dungKho(teacher, allowed);
+    if (topicVersion) { if (KHO.size >= 8) KHO.delete(KHO.keys().next().value); KHO.set(topicVersion, goc); }
+  }
+  const topics = goc.topics.map(({ source, ...t }) => {
+    const co = !!(daCo && t.capnhat && daCo.has(dauBai(t.id, t.capnhat)));
+    return { ...t, ...(co ? { daCo: 1 } : { text: source }) };
+  });
+  return { topics, figs: goc.figs, topicVersion, cannho: goc.cannho };
+}
+const KHO = new Map();
+export const quenKhoBai = () => KHO.clear(); // cho test
+async function dungKho(teacher, allowed) {
   let q = admin().from('ltt_topics').select('id,slug,title,grade,status,source,sort,nguon,phan,chuong,created_at,updated_at' + (teacher ? ',ban_truoc' : ''));
   if (!teacher) q = q.eq('status', 'published');
   const { data, error: readError } = await q;
   if (readError) throw readError;
   const topics = (data || []).filter(allowed).map(t => {
-    const capnhat = t.updated_at || '', co = !!(daCo && capnhat && daCo.has(dauBai(t.slug, capnhat)));
+    const capnhat = t.updated_at || '';
     return { id: t.slug, uid: t.id, khoi: t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', title: t.title,
-      ...(co ? { daCo: 1 } : { text: t.source }), tom: tomCua(t),
+      source: t.source, tom: tomCua(t),
       trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', tao: t.created_at || '', capnhat, ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) };
   });
   const cannho = cannhoRefs((data || []).filter(allowed).map(t => ({ text: t.source })), data || []);
@@ -57,5 +73,5 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
     const hs = Object.fromEntries(blocks.map(b => [sha1(b), b]));
     for (const r of await figRows(admin(), Object.keys(hs))) if (!r.error) figs[hs[r.hash]] = r.hash;
   }
-  return { topics, figs, topicVersion, cannho };
+  return { topics, figs, cannho };
 }
