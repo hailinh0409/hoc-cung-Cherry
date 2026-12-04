@@ -56,7 +56,7 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
 const KHO = new Map();
 export const quenKhoBai = () => KHO.clear(); // cho test
 async function dungKho(teacher, allowed) {
-  let q = admin().from('ltt_topics').select('id,slug,title,grade,status,source,sort,nguon,phan,chuong,updated_at' + (teacher ? ',ban_truoc' : ''));
+  let q = admin().from('ltt_topics').select('id,slug,title,grade,status,source,sort,nguon,phan,chuong,created_at,updated_at' + (teacher ? ',ban_truoc' : ''));
   if (!teacher) q = q.eq('status', 'published');
   const { data, error: readError } = await q;
   if (readError) throw readError;
@@ -64,7 +64,7 @@ async function dungKho(teacher, allowed) {
     const capnhat = t.updated_at || '';
     return { id: t.slug, uid: t.id, khoi: t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', title: t.title,
       source: t.source, tom: tomCua(t),
-      trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', capnhat, ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) };
+      trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', tao: t.created_at || '', capnhat, ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) };
   });
   const cannho = cannhoRefs((data || []).filter(allowed).map(t => ({ text: t.source })), data || []);
   const blocks = [...new Set([...(data || []).filter(allowed).flatMap(t => figBlocks(t.source)), ...Object.values(cannho).flatMap(r => figBlocks(r.tex))])];

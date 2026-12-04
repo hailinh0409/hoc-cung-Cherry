@@ -41,7 +41,7 @@ const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{}
    (thường là lúc mở bài). Bản đồ dùng tóm tắt máy chủ gửi kèm (v.tom, lib/topics.js tomTat) qua tomOf. */
 let DOC_N=0;
 function fromDoc(d){const v=d.data()||{};let P=null;const doc=()=>{if(!P){P=parseTopic(v.text);DOC_N++;window.__soDocBai=DOC_N}return P};
-  const o={id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]?v.phan:'dai-so',title:v.title||doc().title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',tom:v.tom||null,daDoc:()=>!!P};
+  const o={id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]?v.phan:'dai-so',title:v.title||doc().title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',tao:v.tao||'',tom:v.tom||null,daDoc:()=>!!P};
   for(const k of ['levels','errors','theory','lesson','chat','chatValid','trams'])Object.defineProperty(o,k,{enumerable:true,configurable:true,get(){const x=doc()[k];return k==='theory'?x||null:x},set(x){doc()[k]=x}});
   return o}
 // \\ ngoài công thức = xuống dòng; trong $...$, $$...$$, \(...\), \[...\] giữ nguyên (cases, aligned, ma trận cần \\)
@@ -862,34 +862,44 @@ function editChatTheory(t,drafts){
 /* ---------- ôn tập: lưới đề, Phần 1 trắc nghiệm (TN), Phần 2 tự luận (TL) ---------- */
 const ICO_TN='<svg viewBox="0 0 24 24" width="34" height="34"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><circle cx="8.5" cy="8.5" r="1.8" fill="#8d7bff"/><circle cx="8.5" cy="13" r="1.8" fill="none" stroke="#8d7bff" stroke-width="1.4"/><circle cx="8.5" cy="17.5" r="1.8" fill="none" stroke="#8d7bff" stroke-width="1.4"/><path d="M12 8.5h5M12 13h5M12 17.5h4" stroke="#b9aefc" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const ICO_TL='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 4.5c3-1 5.5-.6 8 1v15c-2.5-1.6-5-2-8-1z" fill="#fff"/><path d="M20 4.5c-3-1-5.5-.6-8 1v15c2.5-1.6 5-2 8-1z" fill="#ffe7c2"/><path d="M6.3 9h3.6M6.3 12h3.6M14 9h3.6" stroke="#f08a24" stroke-width="1.4" stroke-linecap="round"/><path d="M13.5 17.5l5.8-7.3 1.8 1.4-5.8 7.3-2.3.9z" fill="#f08a24"/></svg>';
-function deTile(t,lab,i){const a=asgFor(t),as=a&&asgStatus(a,myPt),tl=isTL(t),done=deDone(t),sc=P.score[key(t,0)];
-  return `<div class="dtile${tl?' tl':''}" style="animation-delay:${i*.04}s"><button class="dtmain" data-de="${t.id}">
-    ${a&&!as.complete?`<em class="dbadge ${as.overdue?'late':''}">Thầy giao</em>`:''}<i class="dtico">${tl?ICO_TL:ICO_TN}</i><b>${lab}</b><small>${esc(t.title)}</small>
-    <span class="dst">${tl?(done?'✓ Đã làm':'Làm vào vở'):(sc!=null?sc+'%':'Chưa làm')}</span>
-    ${GV()?`<span class="chip ${t.status}">${({nhap:'Nháp',giao:'Đã duyệt',an:'Đã ẩn'})[t.status]}${t.errors.length?' · lỗi':''}</span>`:''}</button>
-    ${GV()?`<button class="dtset" data-ds="${t.id}" aria-label="Cài đặt">⚙</button>`:''}</div>`}
+/* Ôn tập gọn (04/12/2026): mỗi đề một nút tròn xếp lưới, chạm mới hiện tên đề.
+   Chỉ đề đã giao có số TN1/TL1…, đếm từ đề cũ nhất (ngày tạo); đề nháp/ẩn (chỉ thầy thấy) xếp sau, ghi Nháp/Ẩn. */
+const deXep=list=>{const g=list.filter(t=>t.status==='giao').sort((a,b)=>(a.tao||'').localeCompare(b.tao||'')||a.order-b.order||a.title.localeCompare(b.title,'vi'));
+  return [...g,...list.filter(t=>t.status!=='giao')]};
+const deNhan=(t,list,pre)=>t.status==='giao'?pre+(list.filter(x=>x.status==='giao').indexOf(t)+1):({nhap:'Nháp',an:'Ẩn'})[t.status]||'Nháp';
+function deTile(t,lab,i){const a=asgFor(t),as=a&&asgStatus(a,myPt),tl=isTL(t),done=deDone(t),sc=P.score[key(t,0)],so=t.status==='giao';
+  const dau=tl?(done?'✓':''):(sc!=null?sc+'%':'');
+  return `<button class="dcir${tl?' tl':''}${(tl?done:sc!=null)?' xong':''}${so?'':' nhap'}" data-de="${t.id}" style="animation-delay:${i*.03}s" aria-label="${lab}">
+    <b>${lab}</b>${dau?`<small>${dau}</small>`:''}${a&&!as.complete?`<i class="ddot${as.overdue?' late':''}"></i>`:''}${GV()&&t.errors.length?'<i class="derr">!</i>':''}</button>`}
 function onTap(){
   const special=curK===CHUYEN_TOAN;
   if(special&&!canOpenSpecial())return grades();
-  show('ontap');const tl=deTopics(curK).filter(isTL),tn=special?[]:deTopics(curK).filter(t=>!isTL(t)),de=[...tl,...tn];
-  const sect=(h,sub,list,pre,c)=>`<div class="dsect" style="--c:${c}"><b>${h}</b><span>${sub}</span></div>`+
-    (list.length?`<div class="dgrid">${list.map((t,i)=>deTile(t,pre+(i+1),i)).join('')}</div>`:`<div class="tbox dnone">${DBSTATE==='ok'?'Chưa có đề nào ở phần này.':'Đang tải…'}</div>`);
+  show('ontap');const tl=deXep(deTopics(curK).filter(isTL)),tn=special?[]:deXep(deTopics(curK).filter(t=>!isTL(t))),de=[...tl,...tn];
+  const lab=t=>isTL(t)?deNhan(t,tl,'TL'):deNhan(t,tn,'TN');
+  const sect=(h,sub,list,c)=>`<div class="dsect" style="--c:${c}"><b>${h}</b><span>${sub}</span></div>`+
+    (list.length?`<div class="dluoi">${list.map((t,i)=>deTile(t,lab(t),i)).join('')}</div>`:`<div class="tbox dnone">${DBSTATE==='ok'?'Chưa có đề nào ở phần này.':'Đang tải…'}</div>`);
   $('#ontapBody').innerHTML=(special?
     `<div class="phead" style="--c:#4679c1;--d:#325d9b"><b>Chuyên Toán</b><span>Đề thi học sinh giỏi và đề thi chuyên. Làm vào vở.</span></div>`+
-    sect('Đề tự luận','',tl,'TL','#4679c1'):
+    sect('Đề tự luận','',tl,'#4679c1'):
     `<div class="phead" style="--c:#8d7bff;--d:#6a57e0"><b>Ôn tập</b><span>Đề tổng hợp để ôn thi. Phần 1 làm ngay trên app, Phần 2 làm vào vở.</span></div>`+
-    sect('Phần 1 · Trắc nghiệm','Trắc nghiệm, đúng/sai, trả lời ngắn, nối ý. Làm xong biết điểm ngay.',tn,'TN','#8d7bff')+
-    sect('Phần 2 · Tự luận','Làm bài vào vở bài tập. Bí thì mở gợi ý, từng bước một.',tl,'TL','#f08a24'))+
+    sect('Phần 1 · Trắc nghiệm','Làm xong biết điểm ngay.',tn,'#8d7bff')+
+    sect('Phần 2 · Tự luận','Làm vào vở. Bí thì mở gợi ý.',tl,'#f08a24'))+
     (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ ${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</button>`:'');
   const byId=id=>de.find(t=>t.id===id);
-  $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),lab=(isTL(t)?'TL':'TN')+((isTL(t)?tl:tn).indexOf(t)+1);
-    if(isTL(t))return tlDe(t,lab);
-    const n=t.levels.reduce((s,l)=>s+l.qs.length,0);
-    // sinh số trước (đúng bộ số sẽ hiện) để tải trước hình, công thức của cả đề; nút chờ tải xong (client/tai-truoc.js)
-    let qs=null;try{qs=deQs(t)}catch(e){}
-    overlay(`<h2>${lab} · ${esc(t.title)}</h2><p>${n} câu · không có gợi ý, không giới hạn tim. Làm xong mới xem điểm.</p><button class="btn" id="dGo">Bắt đầu làm đề</button><button class="btn alt" id="dNo">Để sau</button>`);
-    $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};$('#dNo').onclick=closeOvl;if(qs)choNut($('#dGo'),qs.map(({raw,...q})=>q))});
-  $$('#ontapBody [data-ds]').forEach(b=>b.onclick=()=>{sfx.tap();tOpts(byId(b.dataset.ds))});
+  $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),L=lab(t),a=asgFor(t),as=a&&asgStatus(a,myPt);
+    const giao=a&&!as.complete?`<p class="dgiao${as.overdue?' late':''}">Thầy giao${a.due?' · hạn '+new Date(a.due).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'}):''}${as.overdue?' · quá hạn':''}</p>`:'';
+    const gv=GV()?`<button class="btn alt" id="dSet">Cài đặt đề</button>`:'';
+    if(isTL(t)){
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>Đề tự luận, làm vào vở.${deDone(t)?' Em đã làm đề này ✓':''}</p><button class="btn" id="dGo">Mở đề</button>${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      $('#dGo').onclick=()=>{closeOvl();tlDe(t,L)};
+    }else{
+      const n=t.levels.reduce((s,l)=>s+l.qs.length,0),sc=P.score[key(t,0)];
+      // sinh số trước (đúng bộ số sẽ hiện) để tải trước hình, công thức của cả đề; nút chờ tải xong (client/tai-truoc.js)
+      let qs=null;try{qs=deQs(t)}catch(e){}
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${n} câu · không có gợi ý, không giới hạn tim. Làm xong mới xem điểm.${sc!=null?` Lần trước: <b>${sc}%</b>.`:''}</p><button class="btn" id="dGo">Bắt đầu làm đề</button>${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};if(qs)choNut($('#dGo'),qs.map(({raw,...q})=>q));
+    }
+    $('#dNo').onclick=closeOvl;$('#dSet')&&($('#dSet').onclick=()=>{closeOvl();tOpts(t)})});
   $('#deNew')&&($('#deNew').onclick=()=>{sfx.tap();bankNewDe(curK,d=>{closeOvl();sfx.ok();if(special){BANKON=false;curT=d}qedit(d)})})}
 
 /* ---------- đề tự luận: đề bài + gợi ý (mua bằng XP), học sinh làm vào vở ---------- */
