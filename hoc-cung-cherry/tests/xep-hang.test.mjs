@@ -68,7 +68,14 @@ test('hồ sơ một bạn, tìm bạn (bỏ dấu, nickname), giáo viên nhậ
   assert.equal(h.ban.find(x => x.id === 'h3' && x.follow).follow.h0, '2026-12-03T01:00:00Z');
   assert.equal(await hoSo(exec, 'khong-co', 'h0', { day: DAY }), null);
   assert.deepEqual((await timBan(exec, 'sieu sao', '', 'h0', { day: DAY })).map(x => x.id), ['h5']);
-  assert.deepEqual((await timBan(exec, 'học sinh 3', '9', 'h0', { day: DAY })).map(x => x.id), ['h39']);
+  // học sinh chỉ tìm được bạn theo biệt danh, chỉ thấy biệt danh; giáo viên tìm được cả tên thật
+  assert.deepEqual(await timBan(exec, 'học sinh 3', '9', 'h0', { day: DAY }), []);
+  assert.deepEqual((await timBan(exec, 'học sinh 3', '9', 'h0', { day: DAY, gv: true })).map(x => x.id), ['h39']);
+  const ss = (await timBan(exec, 'sieu sao', '', 'h0', { day: DAY }))[0];
+  assert.ok(!/học sinh/i.test(ss.name) && ss.nick === '', 'không lộ tên thật');
+  assert.ok(!/học sinh/i.test(h.player.name), 'hồ sơ bạn khác: chỉ biệt danh');
+  assert.ok(h.ban.every(x => x.id === 'h3' || !/học sinh/i.test(x.name)));
+  assert.match((await hoSo(exec, 'h0', 'gv', { day: DAY, gv: true })).player.name, /học sinh/i, 'giáo viên thấy tên thật');
   assert.deepEqual(await timBan(exec, '%', '', 'h0', { day: DAY }), []);
   const gv = await danhSachGv(exec, { day: DAY });
   assert.equal(gv.length, 40);

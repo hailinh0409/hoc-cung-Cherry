@@ -10,6 +10,12 @@ import { vnDay, addDays } from './srs.js';
 import { plainName } from './names.js';
 import { publicOf } from './validate.js';
 
+// Tên học sinh (thầy chốt 04/12/2026): máy học sinh chỉ thấy BIỆT DANH của bạn khác, tên thật chỉ giáo viên thấy.
+// Bạn chưa đặt biệt danh: tên tạm cố định theo mã tài khoản ("Bạn Cherry 274"). name = tên hiện, nick bỏ trống
+// (máy hiện p.nick || p.name, và hiện tên thật bên dưới khi có nick: bỏ nick để không lộ tên).
+export const tenTam = id => { let h = 0; for (const c of String(id || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 'Bạn Cherry ' + (100 + h % 900); };
+export const anTen = p => (p ? { ...p, name: String(p.nick || '').trim() || tenTam(p.id), nick: '' } : p);
+
 export const TOP_N = 50, GOI_Y_N = 40, THEO_TOI_DA = 300;
 // Tuần (ngày thứ Hai) như client/app.js weekId
 export const weekId = (day = vnDay()) => addDays(day, -((new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7));
@@ -98,7 +104,7 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
     }
   }
   const tierDem = Object.fromEntries(dem.map(r => [r.et, Number(r.n) || 0]));
-  return { players: [...out.values()], tierDem, khoiTuan: { n: Number(kt[0]?.n) || 0, c: Number(kt[0]?.c) || 0 } };
+  return { players: [...out.values()].map(p => (p.id === me ? p : anTen(p))), tierDem, khoiTuan: { n: Number(kt[0]?.n) || 0, c: Number(kt[0]?.c) || 0 } };
 }
 
 // Giáo viên: thẻ gọn của mọi học sinh (cả dữ liệu mẫu); hồ sơ đầy đủ theo khối ở /api/admin/players
@@ -108,7 +114,7 @@ export async function danhSachGv(exec, { day = vnDay() } = {}) {
 }
 
 // Hồ sơ công khai đầy đủ của một bạn + thẻ gọn những người bạn ấy theo dõi / theo dõi bạn ấy
-export async function hoSo(exec, id, xem, { day = vnDay() } = {}) {
+export async function hoSo(exec, id, xem, { day = vnDay(), gv = false } = {}) {
   const s = seasonName(day);
   const [r] = await exec(`SELECT p.account_id AS id, p.data, p.mau FROM ltt_players p JOIN ltt_accounts a ON a.id = p.account_id AND a.active = 1
     WHERE p.account_id = ?`, [id]);
@@ -126,14 +132,18 @@ export async function hoSo(exec, id, xem, { day = vnDay() } = {}) {
   p.follow = Object.fromEntries(Object.entries(p.follow || {}).filter(([k]) => con.has(k) || k === xem));
   p._full = 1;
   p._fw = fw.map(x => x.id);
-  return { player: p, ban: [...dang.map(the), ...fw.map(x => ({ ...the(x), follow: { [id]: x.luc || '' } }))] };
+  const ban = [...dang.map(the), ...fw.map(x => ({ ...the(x), follow: { [id]: x.luc || '' } }))];
+  if (gv) return { player: p, ban };
+  return { player: id === xem ? p : anTen(p), ban: ban.map(x => (x.id === xem ? x : anTen(x))) };
 }
 
-// Tìm bạn theo tên / nickname (bỏ dấu), lọc khối
-export async function timBan(exec, q, khoi, me, { day = vnDay() } = {}) {
+// Tìm bạn theo biệt danh (bỏ dấu), lọc khối. Học sinh không tìm được bạn theo tên thật
+// (cột tim có cả tên: lọc lại theo biệt danh; giáo viên tìm cả tên thật).
+export async function timBan(exec, q, khoi, me, { day = vnDay(), gv = false } = {}) {
   const t = plainName(q).replace(/[\\%_]/g, '').slice(0, 40);
   if (!t) return [];
-  return (await exec(C + `SELECT c.id, c.the, c.mau FROM c JOIN ltt_players p ON p.account_id = c.id
-    WHERE p.tim LIKE ? AND (? = '' OR c.khoi = ?) AND c.id <> ? ORDER BY c.xp DESC LIMIT ${GOI_Y_N}`,
+  const ds = (await exec(C + `SELECT c.id, c.the, c.mau FROM c JOIN ltt_players p ON p.account_id = c.id
+    WHERE p.tim LIKE ? AND (? = '' OR c.khoi = ?) AND c.id <> ? ORDER BY c.xp DESC LIMIT ${gv ? GOI_Y_N : 300}`,
   [seasonName(day), '%' + t + '%', khoi || '', khoi || '', me || ''])).map(the);
+  return gv ? ds : ds.filter(p => plainName(p.nick || '').includes(t)).slice(0, GOI_Y_N).map(anTen);
 }

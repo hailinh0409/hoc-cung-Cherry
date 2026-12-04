@@ -27,14 +27,14 @@ const B = parseBank(SRC);
 const Q = B.levels.flatMap((l, li) => l.qs.map(q => ({ q, li })));
 const theo = t => Q.find(x => x.q.type === t).q;
 
-async function coSo({ tier = 0, lp = 0, pr } = {}) {
+async function coSo({ tier = 0, lp = 0, pr, rseen } = {}) {
   const sq = moSqlite(), db = dbSqlite(sq);
   await db.from('ltt_accounts').insert({ id: 'hs', role: 'student', name: 'An', secret_hash: 'x', khoi: '8' });
   await db.from('ltt_accounts').insert({ id: 'gv', role: 'teacher', name: 'Thầy', secret_hash: 'x' });
   await db.from('ltt_topics').insert({ id: 'u1', slug: 'k8-thu', title: 'Thử', grade: '8', status: 'published', source: SRC });
   await db.from('ltt_topics').insert({ id: 'u2', slug: 'k9-thu', title: 'Thử 9', grade: '9', status: 'published', source: SRC });
   const acc = { id: 'hs', role: 'student', name: 'An', khoi: '8' };
-  const data = { ...sanitize(null, {}, acc, T0), tier, lp, ...(pr ? { pr } : {}) };
+  const data = { ...sanitize(null, {}, acc, T0), tier, lp, ...(pr ? { pr } : {}), ...(rseen ? { rseen } : {}) };
   await db.from('ltt_players').upsert({ account_id: 'hs', data });
   return { db, acc };
 }
@@ -77,7 +77,7 @@ test('trận thật: bắt đầu → nộp đúng hết → máy chủ ghi đi�
   const { db, acc } = await coSo();
   const ds = de10(), st = await batDau(db, acc, { kind: 'rank', qs: ds }, T0);
   assert.equal(st.seeds.length, 10); assert.ok(st.tot >= 10 * 30);
-  const de = deTu(st, ds);
+  const de = deTu(st, st.qs);
   const r = await nopBai(db, acc, { id: st.id, ans: de.map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
   assert.deepEqual(r.ok, Array(10).fill(true)); assert.equal(r.nOk, 10);
   assert.ok(r.d > 0 && r.sb > 0, 'đúng hết, nhanh: cộng điểm + thưởng thời gian');
@@ -90,10 +90,13 @@ test('trận thật: bắt đầu → nộp đúng hết → máy chủ ghi đi�
 });
 
 test('đổi số (k) để tránh đề cũ: máy chủ dựng lại đúng lần đổi đó', async () => {
-  const { db, acc } = await coSo();
-  const ds = de10(), st = await batDau(db, acc, { kind: 'rank', qs: ds }, T0);
-  const i = ds.findIndex(x => x.key === theo('exfb').key);
-  const ans = deTu(st, ds).map(q => ({ k: 0, a: dung(q) }));
+  // các câu mức 1 khác đã gặp: máy chủ ưu tiên câu chưa gặp nên chắc chắn rút câu trả lời ngắn
+  const dk = new Set(de10().map(x => x.key)), rseen = Object.fromEntries(Q.filter(x => x.li === 0 && !dk.has(x.q.key)).map(x => [x.q.key, '1|a']));
+  const { db, acc } = await coSo({ rseen });
+  const st = await batDau(db, acc, { kind: 'rank' }, T0);
+  const i = st.qs.findIndex(x => x.key === theo('exfb').key);
+  assert.ok(i >= 0);
+  const ans = deTu(st, st.qs).map(q => ({ k: 0, a: dung(q) }));
   const q3 = instantiate(theo('exfb'), seeded((st.seeds[i] + 3) >>> 0));
   ans[i] = { k: 3, a: q3.ans[0] };
   const r = await nopBai(db, acc, { id: st.id, ans }, T0 + 60000);
@@ -109,21 +112,24 @@ test('máy học sinh không tự sửa được điểm/bậc/số trận qua l
   assert.equal(n.lp, r.lp); assert.equal(n.tier, r.tier); assert.equal(n.matches, 1); assert.equal(n.hist.length, 1);
 });
 
-test('kiểm tra đề lúc bắt đầu: sai số câu, trùng câu, câu khối khác, đề quá dễ', async () => {
+test('máy chủ rút đề: máy gửi câu lên cũng bị bỏ qua; đề đúng cơ cấu bậc, đúng khối, không trùng', async () => {
   const { db, acc } = await coSo({ tier: 5, lp: TIER_LP[5] });
-  const ds = de10();
-  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: ds.slice(0, 4) }, T0), /Số câu/);
-  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: [...ds.slice(0, 9), ds[0]] }, T0), /không hợp lệ/);
-  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: ds.map(x => ({ ...x, tid: 'k9-thu' })) }, T0), /không thuộc kho/);
-  // Kim Cương cần 5 câu mức 2 + 5 câu mức 3: gửi toàn câu mức 1 là quá dễ
-  assert.equal(RANK_BY_TIER[5].reduce((a, b) => a + b), 10);
-  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: ds }, T0), /quá dễ/);
+  // Kim Cương: 5 câu mức 2 + 5 câu mức 3. Máy cố gửi toàn câu mức 1 đã thuộc: máy chủ không dùng
+  assert.deepEqual(RANK_BY_TIER[5], [0, 5, 5, 0]);
+  const st = await batDau(db, acc, { kind: 'rank', qs: de10() }, T0);
+  const lv = new Map(Q.map(x => [x.q.key, x.li]));
+  assert.deepEqual([0, 1, 2, 3].map(i => st.qs.filter(x => lv.get(x.key) === i).length), [0, 5, 5, 0]);
+  assert.ok(st.qs.every(x => x.tid === 'k8-thu'), 'chỉ kho của khối em');
+  assert.equal(new Set(st.qs.map(x => x.key)).size, 10);
+  // kho của khối không đủ câu thì báo
+  await db.from('ltt_topics').update({ status: 'draft' }).eq('slug', 'k8-thu');
+  await assert.rejects(batDau(db, acc, { kind: 'rank' }, T0 + 1e7), /cần thêm chủ đề/);
 });
 
 test('hết giờ quá lâu thì bỏ đáp án; trận bỏ dở được chấm như không trả lời khi bắt đầu trận mới', async () => {
   const { db, acc } = await coSo({ lp: 50 });
   const ds = de10(), st = await batDau(db, acc, { kind: 'rank', qs: ds }, T0);
-  const ans = deTu(st, ds).map(q => ({ k: 0, a: dung(q) }));
+  const ans = deTu(st, st.qs).map(q => ({ k: 0, a: dung(q) }));
   const r = await nopBai(db, acc, { id: st.id, ans }, T0 + (st.tot + TRE + 5) * 1000);
   assert.equal(r.tre, true); assert.equal(r.nOk, 0); assert.ok(r.d < 0);
   const st2 = await batDau(db, acc, { kind: 'rank', qs: ds }, T0 + 1e7);
@@ -139,11 +145,11 @@ test('bài kiểm tra thăng hạng: cần đầy thanh; đạt thì lên bậc,
   await assert.rejects(batDau(db, acc, { kind: 'promo', qs: p12 }, T0), /điều kiện/);
   const c2 = await coSo({ tier: 0, lp: TIER_LP[1] });
   const st = await batDau(c2.db, c2.acc, { kind: 'promo', qs: p12 }, T0);
-  const r = await nopBai(c2.db, c2.acc, { id: st.id, ans: deTu(st, p12).map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
+  const r = await nopBai(c2.db, c2.acc, { id: st.id, ans: deTu(st, st.qs).map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
   assert.equal(r.pass, true); assert.equal(r.tier, 1); assert.equal(r.shield, 5); assert.equal(r.moiBac, true);
   const c3 = await coSo({ tier: 0, lp: TIER_LP[1] + 10 });
   const s3 = await batDau(c3.db, c3.acc, { kind: 'promo', qs: p12 }, T0);
-  const r3 = await nopBai(c3.db, c3.acc, { id: s3.id, ans: deTu(s3, p12).map(q => ({ k: 0, a: dung(q) })), quit: true }, T0 + 60000);
+  const r3 = await nopBai(c3.db, c3.acc, { id: s3.id, ans: deTu(s3, s3.qs).map(q => ({ k: 0, a: dung(q) })), quit: true }, T0 + 60000);
   assert.equal(r3.pass, false); assert.equal(r3.lp, TIER_LP[1] - 20); // thanh đầy (tối đa mốc bậc trên) lùi 20
   const c4 = await coSo({ tier: 0, lp: TIER_LP[1], pr: { d: '2026-12-04', n: 2 } });
   await assert.rejects(batDau(c4.db, c4.acc, { kind: 'promo', qs: p12 }, T0), /đủ số lần/);
@@ -153,7 +159,7 @@ test('giáo viên chơi thử: chấm như thật, không ghi hồ sơ', async (
   const { db } = await coSo();
   const gv = { id: 'gv', role: 'teacher', name: 'Thầy', khoi: null };
   const ds = de10(), st = await batDau(db, gv, { kind: 'rank', qs: ds, khoi: '8', P: { tier: 0, lp: 0 } }, T0);
-  const r = await nopBai(db, gv, { id: st.id, ans: deTu(st, ds).map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
+  const r = await nopBai(db, gv, { id: st.id, ans: deTu(st, st.qs).map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
   assert.equal(r.nOk, 10);
   assert.equal((await db.from('ltt_players').select('account_id').eq('account_id', 'gv').maybeSingle()).data, null);
 });

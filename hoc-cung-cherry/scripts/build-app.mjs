@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { gvSource } from './gv-nguon.mjs';
+import { gvSource, topNames } from './gv-nguon.mjs';
 import { hinhMauTach } from './hinh-mau-tach.mjs';
 import { mkdirSync, rmSync } from 'node:fs';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
@@ -67,9 +67,22 @@ const gv = transformSync(gvSource(), { loader: 'js', target: TARGET, minifyWhite
 js = must(js, '/*@@GV@@*/', '');
 js = must(js, '@@GVV@@', createHash('sha1').update(gv).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/gv.js', import.meta.url), gv);
+// Đấu 1–1 (client/dau.js + dau.css): file riêng public/dau.js, chỉ tải khi em mở Đấu 1–1 (client/app.js loadDau)
+const dauJs = R('client/dau.js'), dauCss = transformSync(R('client/dau.css'), { loader: 'css', target: TARGET, minify: true }).code;
+const dau = transformSync(dauJs + `
+(function(){var s=document.createElement('style');s.textContent=${JSON.stringify(dauCss)};document.head.appendChild(s)})();
+Object.assign(window,{${topNames(dauJs).join(',')}});window.__dauOK=1;
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@DAUV@@', createHash('sha1').update(dau).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/dau.js', import.meta.url), dau);
 const hmDir = new URL('../public/hm/', import.meta.url);
 rmSync(hmDir, { recursive: true, force: true }); mkdirSync(hmDir, { recursive: true });
 for (const [f, code] of Object.entries(HM.tep)) writeFileSync(new URL(f + '.js', hmDir), code);
 writeFileSync(new URL('../public/app.html', import.meta.url), oldPhones(head + css + mj + R('client/body.html') + js));
 writeFileSync(new URL('../lib/items.js', import.meta.url), '// SINH TỰ ĐỘNG từ client/items.js bởi scripts/build-app.mjs. Không sửa trực tiếp.\n' + R('client/items.js') + '\nexport { ITEMS, ITEM, SPECIAL, SLOTS, RAR };\n');
-console.log('Đã tạo public/app.html, public/gv.js và lib/items.js');
+{ // bảng chương trình SGK cho máy chủ (lib/rut-de.js: bài nào thuộc chương nào, để lọc theo mốc chương Thi đấu)
+  const A = R('client/app.js'), a = A.indexOf('const CURR={'), b = A.indexOf('\n', A.indexOf('const ALIAS={'));
+  if (a < 0 || b < 0) throw new Error('Không thấy CURR / ALIAS trong client/app.js');
+  writeFileSync(new URL('../lib/chuong-trinh.js', import.meta.url), '// SINH TỰ ĐỘNG từ client/app.js (CURR, ALIAS) bởi scripts/build-app.mjs. Không sửa trực tiếp.\n' + A.slice(a, b) + '\nexport { CURR, ALIAS };\n');
+}
+console.log('Đã tạo public/app.html, public/gv.js, lib/items.js và lib/chuong-trinh.js');
