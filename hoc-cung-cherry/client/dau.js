@@ -69,17 +69,19 @@ function dauVeCho(s){const ta=s.la,ban=ta==='chu'?'khach':'chu',T=s[ta]&&s[ta].t
   $('#dGo')&&($('#dGo').onclick=async()=>{const b=$('#dGo');if(b.disabled)return;b.disabled=true;sfx.tap();
     try{await api('/api/phong',{act:'bat-dau',id:s.id});clearTimeout(DAU.tm);dauHoi()} // máy chủ rút bộ câu
     catch(e){b.disabled=false;dauLoi(e)}})}
-// Mời bạn: bạn cùng khối (đang theo dõi / theo dõi em lên đầu). Không có ô gõ chữ: bạn chỉ thấy "<biệt danh> mời em vào trận".
-function dauMoiBan(id){const fo=(P&&P.follow)||{},quen=p=>!!fo[p.id]||!!(p.follow&&p.follow[ACC.id]);
-  const L=PLAYERS.filter(p=>p.id!==ACC.id&&!p.mau&&String(p.khoi)===String(ACC.khoi)).sort((a,b)=>quen(b)-quen(a)||(b.xp||0)-(a.xp||0)).slice(0,40);
-  const ve=()=>{const moi=(DAU&&DAU.moi)||[],el=$('#dMoiDs');if(!el)return;
-    el.innerHTML=L.length?L.map(p=>{const da=moi.includes(p.id);return `<div class="dmoirow">${dauAva(p,40,'tim')}<span class="dtx"><b>${dauTen(p)}</b><small>${quen(p)?'Bạn bè · ':''}${TIERS[tierOf(p.lp)].n}</small></span><button class="btn sm${da?' alt':''}" data-mb="${esc(p.id)}"${da?' disabled':''}>${da?'Đã mời ✓':'Mời'}</button></div>`}).join('')
-      :'<div class="dtrong">Chưa thấy bạn cùng khối nào.</div>';
+// Mời bạn (thầy 04/12/2026): chỉ bạn bè cùng khối ĐANG ONLINE (lib/online.js: hoạt động trong 5 phút). Học sinh chỉ được biết
+// ai online trong số bạn bè hai chiều (lib/online-db.js), nên danh sách là bạn bè hai chiều. Không có ô gõ chữ.
+function dauMoiBan(id){const fo=(P&&P.follow)||{};
+  const ds=()=>PLAYERS.filter(p=>p.id!==ACC.id&&!p.mau&&String(p.khoi)===String(ACC.khoi)&&fo[p.id]&&p.follow&&p.follow[ACC.id]&&onlNow(SEEN[p.id]));
+  const ve=()=>{const moi=(DAU&&DAU.moi)||[],el=$('#dMoiDs'),L=ds();if(!el)return;
+    el.innerHTML=L.length?L.map(p=>{const da=moi.includes(p.id);return `<div class="dmoirow">${onlAva(p,40)}<span class="dtx"><b>${dauTen(p)}</b><small>${TIERS[tierOf(p.lp)].n}</small></span><button class="btn sm${da?' alt':''}" data-mb="${esc(p.id)}"${da?' disabled':''}>${da?'Đã mời ✓':'Mời'}</button></div>`}).join('')
+      :'<div class="dtrong">Chưa có bạn nào đang online.<br><small>Chỉ hiện bạn bè cùng khối (hai em theo dõi nhau).</small></div>';
     $$('#dMoiDs [data-mb]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;sfx.tap();
       try{const r=await api('/api/phong',{act:'moi-ban',id,ban:b.dataset.mb});if(DAU&&DAU.id===id){DAU.moi=r.moi;DAU.ve=null}ve()}
       catch(e){b.disabled=false;dauLoi(e)}})};
-  overlay(`<h2>Mời bạn vào trận</h2><p class="tnote">Bạn được mời thấy phòng của em ở đầu sảnh Đấu 1–1${(typeof pushOK==="function"&&pushOK())?', và nhận thông báo nếu đã bật':''}.</p><div id="dMoiDs" class="dmoids"></div><button class="btn alt" id="dMoiX">Xong</button>`);
-  $('#dMoiX').onclick=closeOvl;ve()}
+  overlay(`<h2>Mời bạn vào trận</h2><p class="tnote">Bạn bè đang online. Bạn được mời thấy phòng của em ở đầu sảnh Đấu 1–1.</p><div id="dMoiDs" class="dmoids"></div><button class="btn alt" id="dMoiX">Xong</button>`);
+  $('#dMoiX').onclick=closeOvl;ve();
+  if(typeof pingSeen==='function')pingSeen(true).then(ve)} // hỏi lại ai đang online ngay lúc mở
 async function dauRoi(){sfx.tap();const id=DAU&&DAU.id;dauDung();DAU=null;if(id)api('/api/phong',{act:'ra',id}).catch(()=>{});dauSanh()}
 // Đếm ngược tới giờ phát câu của máy chủ (hai máy cùng một mốc); 5 → 1 rồi vào trận
 // Đếm ngược: lấy đề ngay từ đầu rồi tải sẵn hình, vẽ sẵn công thức (thầy 04/12/2026: vào trận không còn mã LaTeX).
