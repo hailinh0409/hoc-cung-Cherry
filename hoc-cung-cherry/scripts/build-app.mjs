@@ -82,6 +82,13 @@ Object.assign(window,{${topNames(xlJs).join(',')}});window.__xlOK=1;
 `, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@XLV@@', createHash('sha1').update(xl).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/xem-lai.js', import.meta.url), xl);
+// Đề ôn tự luận dạng chat (client/on-tu-luan.js): file riêng public/on-tu-luan.js, chỉ tải khi em mở đề (client/app.js loadOTL)
+const otlJs = R('client/on-tu-luan.js');
+const otl = transformSync(otlJs + `
+Object.assign(window,{${topNames(otlJs).join(',')}});window.__otlOK=1;
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@OTLV@@', createHash('sha1').update(otl).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/on-tu-luan.js', import.meta.url), otl);
 const hmDir = new URL('../public/hm/', import.meta.url);
 rmSync(hmDir, { recursive: true, force: true }); mkdirSync(hmDir, { recursive: true });
 for (const [f, code] of Object.entries(HM.tep)) writeFileSync(new URL(f + '.js', hmDir), code);

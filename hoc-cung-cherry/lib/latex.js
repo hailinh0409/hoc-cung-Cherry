@@ -115,16 +115,20 @@ function gmArgs(body, at, n) {
   while ((n == null || args.length < n) && (g = group(body, at))) { args.push(g[0].trim()); at = g[1]; }
   return [args, at];
 }
-// Hướng dẫn tự luận (\begin{huongdan} trong \begin{extl}): cùng cú pháp nhưng chỉ có \buocgiai và sơ đồ, không cần \de;
-// mỗi \buocgiai hoặc sơ đồ là một gợi ý học sinh mở bằng XP. Không có lời giải chi tiết.
+// Hướng dẫn tự luận (\begin{huongdan} trong \begin{extl}) = kịch bản chat ôn tập cùng Cherry (thầy chốt 04/12/2026, client/tuluan.js renderOnTL):
+// cùng cú pháp bài mẫu (\cau, \buocgiai, \huong, \goiy, \kiemtra, \doan, \nhanxet) nhưng không có \de (đề nằm trong extl). Thêm:
+//   \cau{a)}{đề ý}\dapso{đáp số}[{đáp số sai}{vì sao sai}…]   học sinh làm vở rồi nhập đáp số của cả ý trước;
+//                                                           đúng thì xem trình bày mẫu, sai hoặc bí thì Cherry dắt từng \buocgiai của ý đó.
 export const HUONGDAN = /\\begin\{huongdan\}([\s\S]*?)\\end\{huongdan\}/g;
+// Số trong đáp số: nguyên, thập phân (phẩy hoặc chấm), phân số a/b; bỏ $ và khoảng trắng
+const gmNum = v => { const x = String(v).replace(/\s|\$/g, '').replace(',', '.'), f = /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(x); return f ? Number(f[1]) / Number(f[2]) : (x === '' ? NaN : Number(x)); };
 export function parseGiaiMau(raw, guide = false) {
   const body = noComment(raw), errors = [];
   const pics = body.match(TIKZ_ONE) || [], tikz = pics[0] || '';
   if (pics.length > 1) errors.push(`Bài giải mẫu chỉ có một hình tikzpicture (đang có ${pics.length}); phần thay đổi theo bước dùng \\hien{k}{…} và \\sang{k}{…}`);
   const rest = pics.reduce((x, p) => x.replace(p, ''), body);
   const items = []; let de = '', n = 0, m;
-  const re = /\\(de|cau|doan|buocgiai|nhanxet|huong|goiy|kiemtra)\b|\\begin\{sodo\}/g;
+  const re = /\\(de|cau|dapso|doan|buocgiai|nhanxet|huong|goiy|kiemtra)\b|\\begin\{sodo\}/g;
   while ((m = re.exec(rest))) {
     const k = m[1];
     if (!k) {
@@ -139,16 +143,26 @@ export function parseGiaiMau(raw, guide = false) {
     }
     const want = { de: 1, cau: 2, buocgiai: 3, nhanxet: 1, huong: 1 }[k];
     const [a, at] = gmArgs(rest, re.lastIndex, want); re.lastIndex = at;
-    if (k === 'de') { de = a[0] || ''; continue; }
+    if (k === 'de') { if (guide) errors.push('Hướng dẫn tự luận không dùng \\de: đề bài viết ngay trong \\begin{extl}'); else de = a[0] || ''; continue; }
+    if (k === 'dapso') {
+      const c = items[items.length - 1];
+      if (!c || c.k !== 'cau') { errors.push('\\dapso phải đứng ngay sau một \\cau{…}{…}'); continue; }
+      if (c.ans) { errors.push(`${c.title}: chỉ một \\dapso`); continue; }
+      if (!a.length || a.length % 2 === 0) errors.push(`${c.title}: \\dapso cần {đáp số}, thêm đáp số sai thì thêm từng cặp {đáp số sai}{vì sao sai}`);
+      const ansText = String(a[0] || '').replace(/\$/g, '').trim(), wrong = [];
+      for (let i = 1; i + 1 < a.length; i += 2) { wrong.push({ v: gmNum(a[i]), t: a[i], ex: a[i + 1] }); if (!Number.isFinite(gmNum(a[i]))) errors.push(`${c.title}: \\dapso có đáp số sai "${a[i]}" không phải số`); }
+      if (!Number.isFinite(gmNum(ansText))) errors.push(`${c.title}: \\dapso "${ansText}" phải là số nguyên, số thập phân hoặc phân số a/b`);
+      c.ans = { ans: gmNum(ansText), ansText, wrong };
+      continue;
+    }
     if (k === 'huong' || k === 'goiy' || k === 'kiemtra') {
       const st = items[items.length - 1];
-      if (guide) { errors.push(`Hướng dẫn tự luận không dùng \\${k}`); continue; }
       if (!st || st.k !== 'buocgiai') { errors.push(`\\${k} phải đứng ngay sau một \\buocgiai`); continue; }
       if (k === 'huong') { if (st.lead) errors.push(`Bước ${st.n}: chỉ một \\huong`); st.lead = a[0] || ''; if (!st.lead) errors.push(`Bước ${st.n}: \\huong để trống`); continue; }
       if (k === 'goiy') { (st.hints = st.hints || []).push(a.join(' ')); if (!a[0]) errors.push(`Bước ${st.n}: \\goiy để trống`); if (st.hints.length > 3) errors.push(`Bước ${st.n}: tối đa 3 \\goiy`); continue; }
       if (st.check) { errors.push(`Bước ${st.n}: chỉ một \\kiemtra`); continue; }
       if (/^=/.test(a[1] || '')) {
-        const num = v => { const x = String(v).replace(/\s|\$/g, '').replace(',', '.'), f = /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(x); return f ? Number(f[1]) / Number(f[2]) : (x === '' ? NaN : Number(x)); };
+        const num = gmNum;
         const ans = a[1].slice(1).trim(), wrong = [];
         if (a.length < 3 || a.length % 2 === 0) errors.push(`Bước ${st.n}: \\kiemtra nhập số cần {câu hỏi}{=đáp số}{vì sao đúng}, thêm đáp số sai thì thêm từng cặp {đáp số sai}{vì sao sai}`);
         for (let i = 3; i + 1 < a.length; i += 2) { wrong.push({ v: num(a[i]), t: a[i], ex: a[i + 1] }); if (!Number.isFinite(num(a[i]))) errors.push(`Bước ${st.n}: \\kiemtra có đáp số sai "${a[i]}" không phải số`); }
@@ -177,8 +191,9 @@ export function parseGiaiMau(raw, guide = false) {
     if (k === 'nhanxet') items.push({ k, body: a[0] || '', done: n });
   }
   if (guide) {
-    if (items.some(x => !['buocgiai', 'sodo'].includes(x.k))) errors.push('Hướng dẫn tự luận chỉ dùng \\buocgiai{mục tiêu}{gợi ý}{vì sao} và sơ đồ \\begin{sodo}');
-    if (!items.length) errors.push('Hướng dẫn tự luận cần ít nhất một \\buocgiai hoặc một sơ đồ');
+    if (!items.some(x => x.k === 'buocgiai' || x.k === 'sodo')) errors.push('Hướng dẫn tự luận cần ít nhất một \\buocgiai hoặc một sơ đồ');
+    // ý có đáp số cần ít nhất một bước để Cherry dắt khi học sinh sai hoặc bí
+    items.forEach((x, i) => { if (x.k === 'cau' && x.ans && items.slice(i + 1).find(y => y.k === 'cau' || y.k === 'buocgiai')?.k !== 'buocgiai') errors.push(`${x.title}: có \\dapso nhưng chưa có \\buocgiai nào để Cherry dắt khi học sinh bí`); });
   } else {
     if (!de) errors.push('Bài giải mẫu thiếu \\de{đề bài}');
     if (!n) errors.push('Bài giải mẫu cần ít nhất một \\buocgiai{mục tiêu}{lời giải}{vì sao}');

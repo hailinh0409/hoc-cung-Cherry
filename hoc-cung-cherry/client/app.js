@@ -883,15 +883,17 @@ function onTap(){
     sect('Đề tự luận','',tl,'#4679c1'):
     `<div class="phead" style="--c:#8d7bff;--d:#6a57e0"><b>Ôn tập</b><span>Đề tổng hợp để ôn thi. Phần 1 làm ngay trên app, Phần 2 làm vào vở.</span></div>`+
     sect('Phần 1 · Trắc nghiệm','Làm xong biết điểm ngay.',tn,'#8d7bff')+
-    sect('Phần 2 · Tự luận','Làm vào vở. Bí thì mở gợi ý.',tl,'#f08a24'))+
+    sect('Phần 2 · Tự luận','Giải cùng Cherry. Bí thì Cherry dắt.',tl,'#f08a24'))+
     (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ ${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</button>`:'');
   const byId=id=>de.find(t=>t.id===id);
   $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),L=lab(t),a=asgFor(t),as=a&&asgStatus(a,myPt);
     const giao=a&&!as.complete?`<p class="dgiao${as.overdue?' late':''}">Thầy giao${a.due?' · hạn '+new Date(a.due).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'}):''}${as.overdue?' · quá hạn':''}</p>`:'';
     const gv=GV()?`<button class="btn alt" id="dSet">Cài đặt đề</button>`:'';
     if(isTL(t)){
-      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>Đề tự luận, làm vào vở.${deDone(t)?' Em đã làm đề này ✓':''}</p><button class="btn" id="dGo">Mở đề</button>${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      const nq=t.levels.reduce((s,l)=>s+l.qs.length,0),otl=(P.otl||{})[t.id],dang=!deDone(t)&&otl&&otl.c>0&&!special;
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${special?'Đề tự luận, làm vào vở.':`${nq} câu tự luận, giải cùng Cherry. Em làm vào vở rồi nhập kết quả.`}${deDone(t)?' Em đã làm đề này ✓':dang?` Đã xong ${otl.c}/${nq} câu.`:''}</p><button class="btn" id="dGo">${special?'Mở đề':dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
       $('#dGo').onclick=()=>{closeOvl();tlDe(t,L)};
+      $('#dEd')&&($('#dEd').onclick=()=>{closeOvl();qedit(t)});
     }else{
       const n=t.levels.reduce((s,l)=>s+l.qs.length,0),sc=P.score[key(t,0)];
       // sinh số trước (đúng bộ số sẽ hiện) để tải trước hình, công thức của cả đề; nút chờ tải xong (client/tai-truoc.js)
@@ -966,9 +968,31 @@ function tlStem(raw){
   if(open)h+='</div>';
   return {pts,html:h};
 }
+/* Đề ôn tự luận dạng chat cùng Cherry (thầy chốt 04/12/2026, bỏ trang đề giấy): "thử trước, bí mới dắt" (client/tuluan.js renderOnTL).
+   Tiến độ P.otl[id] = {c: số câu đã xong, xp, max} để làm tiếp. Lần đầu làm trọn: XP = ⭐, Quả Cherry vàng theo tỉ lệ ⭐ (cvTL).
+   Chuyên Toán (đề HSG, chưa có kịch bản chat) vẫn dùng trang đề giấy tlDeGiay. */
+let OTL_P=null; // luồng chat đề ôn ở public/on-tu-luan.js, chỉ tải khi mở đề (giữ app nhẹ)
+function loadOTL(){if(window.__otlOK)return Promise.resolve();
+  return OTL_P||(OTL_P=fetch('/on-tu-luan.js?v=@@OTLV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được đề');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=on-tu-luan.js')}).catch(e=>{OTL_P=null;throw e}))}
 function tlDe(t,lab){
+  if(t.khoi===CHUYEN_TOAN)return tlDeGiay(t,lab);
+  if(!window.__otlOK)return loadOTL().then(()=>tlDe(t,lab),e=>msgBox('Chưa mở được',esc(e.message||'Lỗi kết nối')));
+  const body=$('#tlBody');tlT=t;if(lab)tlLab=lab;show('tlde');
+  body._tlChat?.dispose();body.classList.add('chat-host');body.scrollTop=0;
+  const qs=tlQs(t),k=key(t,0),done=P.pt&&P.pt[k];P.otl=P.otl||{};const e=P.otl[t.id];
+  const keep=(c,xp,max)=>{if(GV())return;P.otl[t.id]={...(P.otl[t.id]||{}),c,xp,max,d:new Date().toISOString()};save();syncMine()};
+  body._tlChat=renderOnTL(body,{title:(tlLab?tlLab+' · ':'')+t.title,raw:''},qs,{studentName:GV()?'An':ACC?.name,teacher:GV(),figImg:gmImg,
+    start:done?0:(e&&e.c)||0,xp0:e&&e.xp,max0:e&&e.max,firstTime:!done,
+    stemHTML:q=>{const st=tlStem(q.stem);return (st.pts?`<span class="tl-pts">${st.pts}</span>`:'')+`<div class="stem tl-question-text">${st.html}</div>`},
+    sfx:{tap:()=>sfx.tap(),ok:()=>sfx.ok(),no:()=>sfx.no()},
+    onProgress:(c,n,xp,max)=>keep(c>=n?0:c,xp,max),
+    onFinish:st=>{if(GV()||done)return 0;P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;if(st.xp>0)addXP(st.xp);
+      const g=cvTL(st.pc);addCV(g);P.otl[t.id]={c:0,pc:st.pc,xp:st.xp,max:st.max};save();syncMine();return g},
+    onClose:()=>{body._tlChat?.dispose();onTap()}});
+}
+function tlDeGiay(t,lab){
   if(t.khoi===CHUYEN_TOAN&&!canOpenSpecial())return grades();
-  const body=$('#tlBody');
+  const body=$('#tlBody');body._tlChat?.dispose();body._tlChat=null;body.classList.remove('chat-host');
   const scrollTop=$('#tlde').classList.contains('on')&&tlT?.id===t.id?body.scrollTop:0;
   tlT=t;if(lab)tlLab=lab;show('tlde');
   const qs=tlQs(t),gv=GV(),k=key(t,0),done=P.pt&&P.pt[k],a=asgFor(t),as=a&&asgStatus(a,myPt);
@@ -1906,7 +1930,7 @@ function refresh(){const on=$$('.scr.on')[0]?.id;
   if(curK===CHUYEN_TOAN&&((on==='ontap'&&!canOpenSpecial())||(on==='tlde'&&(!canOpenSpecial()||!TOPICS.some(t=>t.id===tlT?.id)))))return grades();
   if(on==='login'&&!$('#lName')?.value)login();else if(on==='grades')refreshGrades();else if(on==='subj')subjects();else if(on==='shop')shop();else if(on==='friends'&&!$('#fq'))friends();else if(on==='area')area();else if(on==='journey')journey();else if(on==='thidx')thIdx();else if(on==='theory'&&thT){const x=TOPICS.find(y=>y.id===thT.id);
     // Làm mới tự động (60 giây/lần, khi quay lại tab) không được vẽ lại trang lý thuyết nếu nội dung không đổi, để học sinh không bị nhảy về ý 1.
-    if(x&&(showsChat(x,thVersion)!==!!$('#thBody .cherry-chat')||JSON.stringify(showsChat(x,thVersion)?x.chat:x.lesson||x.theory)!==JSON.stringify(showsChat(x,thVersion)?thT.chat:thT.lesson||thT.theory)))theory(x,true)}else if(on==='ontap')onTap();else if(on==='tlde'&&tlT){const x=TOPICS.find(y=>y.id===tlT.id);if(x)tlDe(x)}else if(on==='redo'&&!redoRv)redo();else if(on==='ranked')ranked();else if(on==='board')board();
+    if(x&&(showsChat(x,thVersion)!==!!$('#thBody .cherry-chat')||JSON.stringify(showsChat(x,thVersion)?x.chat:x.lesson||x.theory)!==JSON.stringify(showsChat(x,thVersion)?thT.chat:thT.lesson||thT.theory)))theory(x,true)}else if(on==='ontap')onTap();else if(on==='tlde'&&tlT&&!$('#tlBody').classList.contains('chat-host')){const x=TOPICS.find(y=>y.id===tlT.id);if(x)tlDe(x)}else if(on==='redo'&&!redoRv)redo();else if(on==='ranked')ranked();else if(on==='board')board();
 }
 (async()=>{if(!window.claude||!claude.use){DBSTATE='off';refresh();return}
   const tm=setTimeout(()=>{if(DBSTATE==='loading'){DBSTATE='slow';refresh()}},10000);

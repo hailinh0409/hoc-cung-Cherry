@@ -57,6 +57,8 @@ test('hướng dẫn tự luận trong extl: tách khỏi đề, đọc bước 
   assert.deepEqual(g.items.map(x => x.k), ['buocgiai', 'sodo', 'buocgiai']);
   assert.equal(g.frames.length, 3); // bước 1 tô sáng, sơ đồ (đã qua 1 bước), bước 2
   assert.equal(figBlocks(tl).length, 3);
-  const bad = parseBank(tl.replace('\\buocgiai{Nhận dạng}', '\\doan{a}{b}{c}{d}{e}\\buocgiai{Nhận dạng}'));
-  assert.ok(bad.errors.some(e => /Hướng dẫn tự luận chỉ dùng/.test(e.msg)));
+  // kịch bản chat ôn tập: \doan được phép, \de thì không (đề nằm trong extl)
+  assert.deepEqual(parseBank(tl.replace('\\buocgiai{Nhận dạng}', '\\doan{a}{b}{c}{d}{e}\\buocgiai{Nhận dạng}')).errors, []);
+  const bad = parseBank(tl.replace('\\buocgiai{Nhận dạng}', '\\de{x}\\buocgiai{Nhận dạng}'));
+  assert.ok(bad.errors.some(e => /không dùng \\de/.test(e.msg)));
 });
