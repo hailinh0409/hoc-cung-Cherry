@@ -95,7 +95,7 @@ function lessonPick(t){const L=lessonOfT(t),route=routeTopics(t.khoi),i=route.fi
   const learn=o('learn','💬','Học từ đầu','Cherry dẫn em học từng bước, có thử ngay',!done),
     sum=o('sum','📝','Tóm tắt lý thuyết','Đọc nhanh định nghĩa, quy tắc, công thức chính',false),
     prac=o('prac','✏️','Làm bài luôn',can?'Vào luyện tập chặng này':q?'Qua bài trước để mở':'Bài này chưa có câu hỏi',done&&can,!can);
-  overlay(`<div class="lpk-top">${lessonIco(L)}<div><small>${L.num?'Bài '+L.num:''}${L.ch?' · Chương '+L.ch.n:''}</small><b>${esc(L.title||t.title)}</b></div></div>
+  overlay(`<div class="lpk-top">${lessonIco(L)}<div><small>${L.num?'Bài '+L.num:''}${L.ch?' · '+esc(L.ch.moi?L.ch.title:'Chương '+L.ch.n):''}</small><b>${esc(L.title||t.title)}</b></div></div>
     <div class="lpk">${done&&can?prac+learn+sum:learn+sum+prac}</div>
     <p class="tnote">${done?'Em đã học lý thuyết bài này cùng Cherry.':'Em chưa học bài này: nên học từ đầu. Nếu đã nắm chắc, em vẫn chọn được “Làm bài luôn”.'}</p>
     <button type="button" class="btn alt" id="lpC">Đóng</button>`);
@@ -129,8 +129,8 @@ function thIdx(){show('thidx');const k=curK,items=mapItems(k),chs=items.filter(x
   const PH={'dai-so':'Đại số','hinh-hoc':'Hình học','thong-ke':'Thống kê, xác suất'};
   const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n]||n;
   $('#thIdxBody').innerHTML=`<div class="thx-head"><h2>Lý thuyết lớp ${esc(k)}</h2><p>Tóm tắt lý thuyết từng bài. Học cùng Cherry ở các chặng trên bản đồ.</p></div>
-    <div class="thx-chaps" id="thxC">${chs.map((x,i)=>`${i===firstHK2&&i>0?'<span class="thx-hk">Học kì II</span>':''}<button type="button" class="thx-chap${i===ci?' on':''}" data-c="${i}" aria-label="Chương ${roman(x.n)}. ${esc(x.title)}"><b>${roman(x.n)}</b><span>${currOf(k).filter(L=>L.id&&!L.lt&&L.ch&&L.ch.n===x.n).length} bài</span></button>`).join('')}</div>
-    <div class="thx-ch"><h3>Chương ${roman(c.n)}. ${esc(c.title)}</h3><p>${PH[c.phan]||''} · ${ls.length} bài</p></div>
+    <div class="thx-chaps" id="thxC">${chs.map((x,i)=>`${i===firstHK2&&i>0?'<span class="thx-hk">Học kì II</span>':''}<button type="button" class="thx-chap${i===ci?' on':''}" data-c="${i}" aria-label="${esc(chLab(x))}"><b>${roman(x.n)}</b><span>${currOf(k).filter(L=>L.id&&!L.lt&&L.ch&&L.ch.n===x.n).length} bài</span></button>`).join('')}</div>
+    <div class="thx-ch"><h3>${c.moi?'':'Chương '+roman(c.n)+'. '}${esc(c.title)}</h3><p>${PH[c.phan]||''} · ${ls.length} bài</p></div>
     ${ls.map(L=>{const t=tOf(L.id),on=t&&hasTheory(t);
       return on?`<button type="button" class="thx-card" data-l="${esc(L.id)}">${lessonIco(L)}<span class="thx-t"><small>Bài ${L.num}${thDone(t)?' · <i class="thx-ok">✓ đã học cùng Cherry</i>':''}</small><b>${esc(L.title)}</b></span><span class="thx-arr">›</span></button>`
         :`<button type="button" class="thx-card off" data-off="1">${lessonIco(L,true)}<span class="thx-t"><small>Bài ${L.num} · <i>Đang soạn</i></small><b>${esc(L.title)}</b></span></button>`}).join('')}`;

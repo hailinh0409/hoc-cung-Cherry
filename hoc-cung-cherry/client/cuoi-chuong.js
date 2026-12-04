@@ -15,7 +15,7 @@ function ccTT(k,n){const ds=ccTrams(k,n),chua=ds.filter(x=>!quaOf(x.t,x.i)),r=(P
   return {ds,chua,vuot:chua.length>0,r,hn,het:!GV()&&hn>=CC_LUOT_NGAY}}
 const ccTen=x=>(x.L.lt?x.L.title:'Bài '+x.L.num)+' · Trạm '+(x.i+1);
 function ccMo(n){const k=curK,S=ccTT(k,n),ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch||{title:''};
-  overlay(`<p style="margin:0">Chương ${n} · ${esc(ch.title)}</p><div class="num">ÔT</div><h2 style="font-size:26px">Bài tập cuối chương</h2>
+  overlay(`<p style="margin:0">${ch.n?esc(chLab(ch)):''}</p><div class="num">ÔT</div><h2 style="font-size:26px">${ch.moi?'Ôn tập cuối chủ đề':'Bài tập cuối chương'}</h2>
     <p>${S.vuot?`<b>Học vượt.</b> Em còn ${S.chua.length} trạm chưa qua. Đúng từ ${Math.round(CC_DAT*100)}% và bài nào cũng đúng ít nhất một nửa thì các trạm ấy được mở.`:'<b>Ôn tập.</b> Em đã qua mọi trạm của chương. Làm để ôn lại cả chương nhé!'}</p>
     <p style="font-size:14px">${S.ds.length} câu, mỗi trạm một câu, không có gợi ý.${S.r.pc!=null?` Lần trước: ${S.r.pc}%.`:''}</p>
     ${S.het?'<p class="tnote">Hôm nay em đã làm 2 lần. Mai quay lại nhé!</p>':''}
@@ -40,7 +40,7 @@ function ccKet(tm){const k=G.ccK,n=G.ccN,qs=G.qs,{N,nOk,pc,bai,deuBai,dat}=ccCha
     bumpStreak();save();syncMine();checkAch()}
   if(dat){sfx.win();confetti(120,.3)}
   const sai=qs.filter(q=>!q._ok).map(q=>q._cc.ten);
-  overlay(`<h2>${dat?(mo?'Vượt chương!':'Ôn tập tốt lắm!'):'Chưa đạt rồi'}</h2><p>Bài tập cuối chương ${n}</p>
+  overlay(`<h2>${dat?(mo?(TEN[curK]?'Vượt chủ đề!':'Vượt chương!'):'Ôn tập tốt lắm!'):'Chưa đạt rồi'}</h2><p>${esc(chLab(chOf(curK,n)))}</p>
     <div class="stat"><div><b>${pc}%</b>đúng</div><div><b>${nOk}/${N}</b>câu</div>${tm}</div>
     ${dat&&mo?`<p>Em đã mở <b>${mo} trạm</b> chưa học. Muốn lấy sao thì quay lại học từng trạm nhé.</p>`:''}
     ${!dat?`<p style="font-size:14px">Cần đúng từ ${Math.round(CC_DAT*100)}% và bài nào cũng đúng ít nhất một nửa.${!deuBai?' Bài còn yếu: '+Object.values(bai).filter(b=>b.ok*2<b.n).map(b=>esc(b.ten)).join(', ')+'.':''}</p>`:''}
