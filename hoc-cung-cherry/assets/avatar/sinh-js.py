@@ -2,7 +2,7 @@
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 cat=json.load(open('catalog.json')); av=json.load(open('neo.json'))['av']
-TEN={'a1':'Tóc bob','a2':'Rẽ ngôi','a3':'Tóc xoăn','a4':'Đuôi ngựa','a5':'Xoăn dài','a6':'Đầu đinh','a7':'Tóc dài','a8':'Tóc mái'}
+TEN={'a1':'Tóc bob','a2':'Rẽ ngôi','a3':'Tóc xoăn','a4':'Đuôi ngựa','a5':'Xoăn dài','a6':'Đầu đinh','a7':'Tóc dài','a8':'Tóc mái','a9':'Tóc ngắn','a10':'Tóc bím','a11':'Búi tóc','a12':'Tóc rẽ giữa'}
 # [ảnh, slot, mã kiểu cũ (None = món mới), tên, giá, nhóm]   nhóm: cu / de-thuong / dang-gia / thu-thach
 M=[
  ('len','hat','len','Mũ len',120,'cu'),('luoitrai','hat','luoitrai','Mũ lưỡi trai',150,'cu'),('beret','hat','beret','Mũ nồi',170,'cu'),
@@ -65,7 +65,7 @@ for o in DO:
     if o['loai'] in('dau','mat','than'): r+= [o['x'],o['y'],o['w']]
     D[key(o)]=r
 app='''/* SINH TỰ ĐỘNG bởi hoc-cung-cherry/assets/avatar/sinh-js.py. Không sửa tay.
-   AVA_NEO: a1..a8 -> [mắt trái x, mắt phải x, mắt y, đỉnh tóc, đầu trái, đầu phải] (% khung)
+   AVA_NEO: a1..a12 (a1, a2 = mặc định, ai cũng dùng; còn lại chỉ học sinh CLB) -> [mắt trái x, mắt phải x, mắt y, đỉnh tóc, đầu trái, đầu phải] (% khung)
    AVA_DO: mã món (bỏ số màu) -> [ảnh, cách đặt, màu R=đổi màu được/F=cố định/kc/9, x, y, rộng] (% khung ma-nơ-canh a2) */
 '''
 app+='const AVA_TEN='+json.dumps({k:v['n'] for k,v in AV.items()},ensure_ascii=False)+';\nconst AVA_NEO='+json.dumps(NEO,separators=(',',':'))+';\nconst AVA_DO='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';\n'

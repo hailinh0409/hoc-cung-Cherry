@@ -99,7 +99,7 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   n.eq = eq;
 
   if (typeof n.nick === 'string') n.nick = n.nick.slice(0, 20); else n.nick = '';
-  n.avatar = Math.max(0, Math.min(19, Math.floor(num(n.avatar)))); // 0..11 con vật cũ, 12..19 nhân vật ảnh a1..a8 (client/avatar-anh.js)
+  n.avatar = Math.max(0, Math.min(23, Math.floor(num(n.avatar)))); // 0..11 con vật cũ, 12..23 nhân vật ảnh a1..a12 (12, 13 = a1, a2 mặc định) (client/avatar-anh.js)
   // theo dõi: tối đa 300 người, không tự theo dõi mình
   const fol = {};
   for (const [k, v] of Object.entries(n.follow || {}).slice(0, 300)) if (typeof k === 'string' && k !== acc.id && k.length < 64) fol[k] = String(v).slice(0, 30);

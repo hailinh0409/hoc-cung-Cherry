@@ -126,3 +126,19 @@ Câu lệnh Codex đầy đủ ở `assets/avatar/cau-lenh-codex.txt`.
 
 - [ ] Giá theo **đơn vị tiền mới** (phiên tiền tệ).
 - [ ] Thầy xem trên app, góp ý món nào cần vẽ lại.
+
+---
+
+## 8. Thêm 4 bạn, avatar riêng cho CLB (04/12)
+
+![a9, a10, a11, a12 mới · a1, a2 cũ để so](anh/avatar-moi-4.jpg)
+
+| Bạn | P.avatar | Ai dùng |
+|---|---|---|
+| a1 Tóc bob (nữ), a2 Rẽ ngôi (nam), 2 bạn áo trắng | 12, 13 | **mặc định**, mọi học sinh |
+| a3–a8, a9 Tóc ngắn, a10 Tóc bím, a11 Búi tóc, a12 Tóc rẽ giữa | 14–23 | chỉ học sinh CLB |
+
+- Học sinh CLB = tài khoản thầy tạo (mọi tài khoản hiện có). Tài khoản tự đăng ký sau này đặt `ngoaiClb: true` → `ACC.clb=false`.
+- Học sinh ngoài CLB: ô Chọn avatar hiện 2 bạn mặc định trước, 10 bạn còn lại mờ, ghi 🔒 CLB, bấm không đổi. Nếu đang dùng avatar CLB thì khi vào app tự chuyển về a1.
+- Số cũ 0..11 vẫn đổi sang a1..a8 như trước (`AVA_SO=8`), nên avatar của các em hiện có không đổi.
+- Vẽ bằng `assets/avatar/ve-ban.sh` (Codex, mẫu nét a1 + a2, khung chuẩn). 4 ảnh thêm 45 KB, app.html 290 KB gzip.
