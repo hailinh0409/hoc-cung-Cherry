@@ -163,6 +163,8 @@ test('máy học sinh: bấm Bắt đầu mới lấy mầm số, nộp bài g�
   assert.match(app, /api\('\/api\/tran\/start'/);
   assert.match(app, /api\('\/api\/tran\/submit'/);
   assert.match(app, /seeded\(\(seed\+k\)>>>0\)/);
-  assert.match(app, /if\(G\.mode==='rank'&&TRAN_MC&&!G\.sv\)\{pauseTimer\(\);return tranKetQua\(\)\}/);
+  assert.match(app, /if\(G\.mode==='rank'&&TRAN_MC\(\)&&!G\.sv\)\{pauseTimer\(\);return tranKetQua\(\)\}/);
+  // api khai báo sau (client/real.js): chỉ hỏi lúc dùng, không hỏi lúc tải app (lỗi 04/12: "Cannot access 'api' before initialization")
+  assert.match(app, /const TRAN_MC=\(\)=>\{try\{return typeof api==='function'\}catch\(e\)\{return false\}\};/);
   assert.ok(!/const RANK_TIME=/.test(app), 'hằng số Thi đấu nằm ở lib/rank.js (dùng chung máy chủ)');
 });

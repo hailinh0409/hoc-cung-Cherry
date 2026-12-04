@@ -1027,8 +1027,9 @@ function rankInst(x,seed){const old=String((P.rseen||{})[x.q.key]||'').split('|'
   delete q.hints;q.raw=null;q.rh=hashS(q.stem);return q}
 /* Thi đấu chấm trên máy chủ (04/12/2026): bấm Bắt đầu thì máy chủ cấp mầm số và ghi giờ; nộp bài chỉ gửi đáp án, máy chủ tự chấm,
    tính điểm thi đấu, bậc rồi trả về. Bản không có máy chủ (bản xem thử) vẫn chấm trên máy như cũ. */
-const TRAN_MC=typeof api==='function';
-async function tranBatDau(picks,kind){if(!TRAN_MC)return;const r=await api('/api/tran/start',{kind,qs:picks.map(x=>({tid:x.t.id,key:x.q.key})),khoi:ACC.khoi,P:{tier:tierMe(),lp:P.lp||0,shield:P.shield||0,pr:P.pr}});
+// Hỏi lúc dùng (api khai báo sau, trong client/real.js; bản xem thử không có api)
+const TRAN_MC=()=>{try{return typeof api==='function'}catch(e){return false}};
+async function tranBatDau(picks,kind){if(!TRAN_MC())return;const r=await api('/api/tran/start',{kind,qs:picks.map(x=>({tid:x.t.id,key:x.q.key})),khoi:ACC.khoi,P:{tier:tierMe(),lp:P.lp||0,shield:P.shield||0,pr:P.pr}});
   G.tranId=r.id;G.qs=picks.map((x,i)=>rankInst(x,r.seeds[i]));G.tot=G.qs.reduce((a,q)=>a+qLim(q),0)}
 function rkAns(q){if(!rkDone(q))return null;const s=q._s;if(q.type==='ex')return q.opts.indexOf(s.opts[s.sel]);if(q.type==='extf')return s.tf.slice();if(q.type==='exfb')return s.typed;
   if(q.type==='exmatch'){const m={};s.L.forEach((x,l)=>{if(s.link[l]!=null)m[x.i]=s.R[s.link[l]].i});return m}return null}
@@ -1639,7 +1640,7 @@ function passLevel(t,i,pass,st,score,sec,noHint,quiet){const k=key(t,i);let s=nu
     save();if(!quiet){sfx.win();confetti(140,.3)}s=bumpStreak();syncMine();checkAch()}else save();
   return s}
 function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.cv?` <b class="cvp">+${s.cv}${cvIco(18)}</b>`:''}${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
-function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC&&!G.sv){pauseTimer();return tranKetQua()}const sec=Math.round((Date.now()-G.t0)/1000),tm=`<div><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>thời gian</div>`,nOk0=G.qs.length-G.miss;let nOk=nOk0;
+function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseTimer();return tranKetQua()}const sec=Math.round((Date.now()-G.t0)/1000),tm=`<div><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>thời gian</div>`,nOk0=G.qs.length-G.miss;let nOk=nOk0;
   if(G.mode==='rank'&&G.promo){pauseTimer();return promoFinish(nOk,tm)}
   if(G.mode==='rank'){qev('rank');pauseTimer();G.score=Math.max(0,G.score);let sb,RD,t0,before=P.lp||0,d;
     if(G.sv){const r=G.sv;t0=r.t0;sb=r.sb;RD={bonus:r.bonus};G.score=r.score;nOk=r.nOk;Object.assign(P,{tier:r.tier,lp:r.lp,shield:r.shield,tdh:r.tdh,matches:r.matches,hist:r.hist});d=r.d}
