@@ -53,7 +53,7 @@ export const ctNetCua = html => { const o = [], re = /href="#([^"]+)"/g; let m; 
    kho 'ct' (khóa → html), kho 'net' (id nét chữ → <path>). Mỗi công thức, mỗi nét chữ chỉ tải một lần trên một máy;
    lúc xin máy chủ thì gửi kèm các nét chữ trang đã có (co) để máy chủ không gửi lại.
    CT_PHIEN: tăng khi máy chủ đổi cách dựng (bản MathJax, cỡ chữ…) thì kho cũ bị xoá. Không có IndexedDB thì bỏ qua. */
-const CT_PHIEN = 1, CT_TOI_DA_MAY = 40000;
+const CT_PHIEN = 2, CT_TOI_DA_MAY = 40000;
 function ctMo(w) {
   return new Promise((ok, no) => {
     try {
@@ -206,7 +206,7 @@ export function ctCaiDat(w) {
       const nap = (src, cfg) => { w.MathJax = cfg; const s = doc.createElement('script'); s.src = src; s.async = true; return s; };
       const v3 = () => nap('https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js', { tex, svg: { fontCache: 'global' }, startup: { typeset: false, ready: xong } });
       const s = v4 ? nap('https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-svg-nofont.js', { tex,
-        output: { font: 'mathjax-newcm', scale: 1.15, displayOverflow: 'linebreak', linebreaks: { inline: true } }, svg: { fontCache: 'global' },
+        output: { font: 'mathjax-newcm', scale: 0.92, displayOverflow: 'linebreak', linebreaks: { inline: true } }, svg: { fontCache: 'global' },
         options: { enableMenu: false, enableEnrichment: false, enableSpeech: false, enableBraille: false, enableExplorer: false,
           menuOptions: { settings: { enrich: false, speech: false, braille: false, collapsible: false, assistiveMml: false } } },
         startup: { typeset: false, ready: xong } }) : v3();
