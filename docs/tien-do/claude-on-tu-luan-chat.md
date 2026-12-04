@@ -14,7 +14,7 @@ Thầy: học sinh gần như không hứng thú làm phần tự luận kiểu 
 - Luồng "thử trước, bí mới dắt": mỗi ý học sinh làm vở rồi nhập kết quả. Đúng lần 1 +10⭐, lần 2 +6⭐, rồi so với trình bày mẫu. Sai 2 lần hoặc bấm "Tớ bí rồi" thì Cherry dắt từng `\buocgiai` (⭐ ít: kiểm tra đúng +2/+1, bước không câu hỏi +1, gợi ý −1) để tự giải luôn lợi hơn.
 - Bỏ hẳn trang đề giấy với đề ôn thường. Chuyên Toán (đề HSG, chưa có kịch bản) vẫn dùng trang giấy (`tlDeGiay`).
 - Thưởng Quả Cherry vàng lần đầu làm trọn đề, theo tỉ lệ ⭐ của chính em (không xếp hạng giữa các em): ≥ 90% → 3, ≥ 70% → 2, làm trọn → 1 (`cvTL` trong `lib/cherry-vang.js`). XP = số ⭐.
-- Làm thử TL1 Câu 1 (tính toán) trước, chạy local, chưa ghi Supabase.
+- Làm thử TL1 Câu 1 (tính toán) trước, chạy local, chưa đẩy dữ liệu lên app (D1).
 
 ## Đã xong (đã commit)
 - [x] `\dapso{đáp số}[{sai}{vì sao}…]` sau `\cau`; `huongdan` nay dùng được `\cau`, `\huong`, `\goiy`, `\kiemtra`, `\doan`, `\nhanxet` (chỉ cấm `\de`) — `lib/latex.js`
@@ -42,5 +42,5 @@ Thầy: học sinh gần như không hứng thú làm phần tự luận kiểu 
 `npm ci && node scripts/build-app.mjs && npm test` (339 bài đạt). Đã chạy luồng chat trên Chrome cỡ 390×844 bằng trang thử: sai 1 lần ý a, xin dắt ý b, đúng ngay ý c, d → ⭐ 30/40 = 75% → 2 Quả Cherry vàng; không lỗi console. Chưa chạy trong app đầy đủ (máy chủ thử) vì trình duyệt của Claude đã đủ 5 máy chủ: thầy chạy `FAKE_DB=1 … npx next dev -p 3070`, đăng nhập học sinh lớp 6, vào Ôn tập → Phần 2 · Tự luận.
 
 ## Lưu ý cho người tiếp quản
-- Không ghi gì lên Supabase.
+- Chưa đẩy dữ liệu gì lên app (D1 Cloudflare).
 - Đề cũ chỉ có `\goiy` (không có `huongdan`) vẫn mở được: Cherry đưa đề, học sinh xin gợi ý, bấm "Tớ làm xong".
