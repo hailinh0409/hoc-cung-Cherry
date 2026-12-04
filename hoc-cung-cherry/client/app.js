@@ -108,6 +108,8 @@ function mathFit(el){
     // Công thức trong dòng không bẻ giữa chừng (app2.css); cả công thức rộng hơn một dòng thì mới cho MathJax bẻ (data-mwrap).
     if(x.getAttribute('display')!=='true'&&room>0&&x.querySelector(':scope>mjx-break')){
       const tong=[...x.querySelectorAll(':scope>svg')].reduce((s,v)=>s+v.getBoundingClientRect().width,0)/k;
+      // Chỉ rộng hơn dòng chút ít (≤ 1/0,85): thu nhỏ để cả công thức nằm trọn một dòng, không bẻ kiểu "P(x)" | "= …" (04/12/2026)
+      if(tong>room+1&&tong*0.85<=room){const base=x.style.fontSize||'';x.setAttribute('data-mfit',base);x.style.fontSize=Math.floor((parseFloat(base)||100)*room/tong)+'%';return}
       if(tong>room+1)x.setAttribute('data-mwrap','1')}
     const w=wOf();
     if(!w||room<=0||w<=room+1)return;
