@@ -182,6 +182,15 @@ function seenSoon() { clearTimeout(seenT); seenT = setTimeout(() => { flushMine(
 setInterval(() => pingSeen(), 30000);
 document.addEventListener('visibilitychange', () => pingSeen());
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+/* sw.js báo app có bản mới (đã lưu sẵn): hiện nút nhỏ, chạm là tải lại để dùng bản mới. Tắt nút thì lần mở sau tự có bản mới. */
+function banMoiNut(){if(document.getElementById('banMoi'))return;const b=document.createElement('div');b.id='banMoi';
+ b.innerHTML='<button class="bm-ok">✨ Có bản mới · Chạm để cập nhật</button><button class="bm-x" aria-label="Để sau">×</button>';
+ b.querySelector('.bm-ok').onclick=()=>location.reload();b.querySelector('.bm-x').onclick=()=>b.remove();document.body.appendChild(b)}
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='ban-moi')banMoiNut()});
+ navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('hoi-ban-moi')).catch(()=>{})}
+document.head.insertAdjacentHTML('beforeend',`<style>#banMoi{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:2px;background:#123c45;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);padding:3px;animation:bmVao .35s ease-out}
+#banMoi button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}#banMoi .bm-ok{background:var(--sun,#ffd34d);color:#12343b;border-radius:999px;padding:10px 16px}#banMoi .bm-x{padding:8px 10px;font-size:18px;opacity:.8}
+@keyframes bmVao{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}</style>`);
 
 /* đổi mật khẩu trong app: máy chủ kiểm tra mật khẩu cũ */
 async function changePin(o,n){await api('/api/me/pin',{old:o,pin:n})}
