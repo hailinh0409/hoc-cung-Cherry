@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { RANK_TYPES } from '../lib/rank.js';
 
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const app = R('client/app.js'), q2 = R('client/q2.js');
@@ -48,7 +49,7 @@ test('Câu tiếp theo chọn đúng câu', () => {
 });
 
 test('Thi đấu chỉ ra trắc nghiệm, trả lời ngắn, đúng/sai, nối ý', () => {
-  assert.match(app, /const RANK_TYPES=\{ex:1,exfb:1,extf:1,exmatch:1\};/);
+  assert.deepEqual(RANK_TYPES, { ex: 1, exfb: 1, extf: 1, exmatch: 1 }); // lib/rank.js, dùng chung với máy chủ
   assert.match(app, /l\.qs\.forEach\(q=>\{if\(!RANK_TYPES\[q\.type\]\)return;/);
   assert.match(app, /Dạng câu: trắc nghiệm, trả lời ngắn, đúng\/sai, nối ý\./);
 });

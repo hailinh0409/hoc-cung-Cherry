@@ -77,3 +77,56 @@ export function rankDelta({ score, max, correct, n, tier }) {
   const bonus = accBonus(correct, n);
   return { d: Math.min(RANK_UP, base + bonus), base, bonus };
 }
+
+/* ---------- Chấm trận trên máy chủ (04/12/2026, thầy chọn "Mức 1") ----------
+   Dùng chung: app/api/tran (máy chủ chấm thật, ghi điểm) và client/app.js (hằng số, cơ cấu đề). */
+export const RANK_TIME = [30, 45, 60, 90], RANK_PTS = [10, 15, 20, 30], RANK_PICK = [3, 3, 2, 2];
+export const RANK_BY_TIER = [[8, 2, 0, 0], [6, 4, 0, 0], [5, 5, 0, 0], [5, 3, 2, 0], [3, 3, 4, 0], [0, 5, 5, 0], [0, 3, 5, 2], [0, 0, 6, 4]];
+export const RANK_TYPES = { ex: 1, exfb: 1, extf: 1, exmatch: 1 };
+// Cơ cấu mức của bài kiểm tra lên bậc `to`: PROMO_N câu, thêm câu vào các mức khó nhất có trong bậc
+export function promoMix(to) {
+  const w = [...(RANK_BY_TIER[to] || RANK_PICK)]; let add = PROMO_N - w.reduce((a, b) => a + b, 0);
+  const ix = w.map((n, i) => n ? i : -1).filter(i => i >= 0).reverse();
+  for (let k = 0; add > 0; k++, add--) w[ix[k % ix.length]]++;
+  return w;
+}
+// Thời gian của một câu (giây); cả trận = tổng các câu
+export const qGiay = q => RANK_TIME[Math.min(3, q.level || 0)] + (q.type === 'exmatch' || q.type === 'extf' ? 15 : 0);
+const tdNorm = s => String(s).replace(/\s/g, '').replace(/−/g, '-').replace(/,/g, '.');
+const tdVal = s => { s = tdNorm(s); if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split('/').map(Number); return b ? a / b : NaN; } return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN; };
+export const tdSame = (a, b) => { const x = tdVal(a), y = tdVal(b); return !isNaN(x) && !isNaN(y) ? Math.abs(x - y) < 1e-9 : tdNorm(a) === tdNorm(b); };
+// Chấm một câu từ đáp án gửi lên. a: ex → chỉ số phương án gốc (q.opts); extf → mảng true/false; exfb → chuỗi;
+// exmatch → { chỉ số vế trái: chỉ số cặp của vế phải đã nối }. Trả null nếu chưa trả lời (hoặc gửi sai dạng).
+export function chamCau(q, a) {
+  if (a == null) return null;
+  if (q.type === 'ex') { const o = Number.isInteger(a) ? (q.opts || [])[a] : null; return o ? !!o.ok : null; }
+  if (q.type === 'extf') { const it = q.items || []; if (!Array.isArray(a) || a.length !== it.length || a.some(x => typeof x !== 'boolean')) return null; return it.every((x, i) => a[i] === !!x.ok); }
+  if (q.type === 'exfb') { if (typeof a !== 'string' || !a.trim()) return null; return (q.ans || []).some(x => tdSame(a.slice(0, 200), x)); }
+  if (q.type === 'exmatch') { const p = q.pairs || []; if (!a || typeof a !== 'object' || p.some((_, i) => !Number.isInteger(a[i]))) return null; return p.every((_, i) => a[i] === i); }
+  return null;
+}
+// Điểm một trận (thi đấu thường) như client trước đây: đúng +RANK_PTS, sai −1/3, chưa làm 0; điểm trận không âm;
+// thưởng thời gian theo thời gian còn dư; rồi điểm thi đấu cộng/trừ (rankDelta) và bậc mới (applyMatch).
+export function tinhTran({ qs, kq, leftFrac, P }) {
+  let score = 0, nOk = 0;
+  qs.forEach((q, i) => { const lv = Math.min(3, q.level || 0), g = kq[i]; if (g === true) { nOk++; score += RANK_PTS[lv]; } else if (g === false) score -= wrongPenalty(RANK_PTS[lv]); });
+  score = Math.max(0, score);
+  const sb = speedBonus(score, leftFrac); score += sb;
+  const t0 = tierOfP(P), mx = qs.reduce((s, q) => s + RANK_PTS[Math.min(3, q.level || 0)] * (1 + RANK_SPEED), 0);
+  const RD = rankDelta({ score, max: mx, correct: nOk, n: qs.length, tier: t0 });
+  const before = P.lp || 0, A = applyMatch({ tier: t0, lp: before, shield: P.shield || 0 }, RD.d);
+  const tdh = t0 >= TOP && !A.down ? [...(P.tdh || []), Math.round(1000 * Math.min(1, score / mx)) / 1000].slice(-PD_N) : (P.tdh || []);
+  return { score, sb, bonus: RD.bonus, nOk, n: qs.length, d: A.lp - before, t0, tier: A.tier, lp: A.lp, shield: A.shield, tdh };
+}
+// Bài kiểm tra thăng hạng: không thưởng thời gian; thoát giữa chừng (quit) là chưa đạt.
+export function tinhPromo({ qs, kq, P, to, quit }) {
+  let score = 0, nOk = 0, ok3 = 0;
+  qs.forEach((q, i) => { const lv = Math.min(3, q.level || 0), g = kq[i]; if (g === true) { nOk++; score += RANK_PTS[lv]; if ((q.level || 0) >= 2) ok3++; } else if (g === false) score -= wrongPenalty(RANK_PTS[lv]); });
+  const mx = qs.reduce((s, q) => s + RANK_PTS[Math.min(3, q.level || 0)], 0), n3 = qs.filter(q => (q.level || 0) >= 2).length;
+  const r = promoResult({ score, max: mx, ok3, n3, to }); if (quit) r.pass = false;
+  const from = tierOfP(P);
+  const out = { score, nOk, n: qs.length, ok3, n3, pc: r.pc, pass: r.pass, need3: r.need3, from, to, tier: from, lp: P.lp || 0, shield: P.shield || 0, tdh: P.tdh || [] };
+  if (r.pass) { out.tier = to; out.lp = Math.max(P.lp || 0, TIER_LP[to]); out.shield = SHIELD; if (to === TOP) out.tdh = []; }
+  else out.lp = Math.max(TIER_LP[from], (P.lp || 0) - PROMO_FAIL);
+  return out;
+}

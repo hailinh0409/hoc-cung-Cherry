@@ -46,23 +46,27 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   const tok = Math.floor(Math.min(800, (last ? num(o._tok ?? 800) : 1500) + 60 * mins));
   const oxp = num(o.xp), gain = Math.max(0, Math.min(Math.floor(num(n.xp)) - oxp, tok));
   n.xp = oxp + gain; n._tok = Math.floor(tok - gain);
+  // Thi đấu do máy chủ chấm (lib/thi-dau.js, 04/12/2026): bậc, điểm, khiên, phong độ, số trận, lịch sử trận, bài kiểm tra
+  // thăng hạng chỉ máy chủ ghi; máy học sinh gửi lên thì bỏ. Ở đây chỉ còn xử lý sang mùa mới (mùa 30 ngày):
+  // tụt 2 bậc, thanh về đầu bậc, bỏ khiên và phong độ; Quả Cherry vàng thưởng cuối mùa theo bậc + số trận của mùa đó.
   const om = num(o.matches), oLp = num(o.lp);
-  const mt = Math.min(6, (last ? num(o._mt ?? 6) : 6) + mins / 1.5);
-  const dm = Math.max(0, Math.min(Math.floor(num(n.matches)) - om, Math.floor(mt)));
-  n.matches = om + dm; n._mt = mt - dm;
-  // Thi đấu: mùa 30 ngày do máy chủ tính (sang mùa mới tụt 2 bậc, thanh về đầu bậc); mỗi trận tối đa +30 / −20.
-  // Bậc: mỗi trận (bài kiểm tra thăng hạng cũng tính là một trận) lên hoặc xuống tối đa 1 bậc;
-  // dưới Thách Đấu, điểm không vượt mốc bậc trên (phải thi mới lên).
-  const day = vnDay(now), ses = seasonName(day);
-  const t0 = tierOfP(o), S = o.season === ses ? { tier: t0, lp: oLp } : (o.season ? seasonStart(t0) : { tier: t0, lp: oLp });
-  // Quả Cherry vàng thưởng cuối mùa: máy chủ tự cộng khi sang mùa mới, theo bậc lúc hết mùa và số trận của mùa đó (dữ liệu máy chủ)
+  const day = vnDay(now), ses = seasonName(day), t0 = tierOfP(o);
+  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
+  n.matches = om;
   n.gcm = num(o.gcm); n._ms = num(o._ms);
-  if (o.season !== ses) { if (o.season) n.gcm += cvMua(t0, om - num(o._ms)); n._ms = om; }
-  const tier = Math.max(0, Math.min(TOP, S.tier + dm, Math.max(S.tier - dm, Math.floor(num(n.tier ?? tierOfP(n))))));
-  n.tier = tier;
-  n.lp = Math.max(0, Math.min(Math.floor(num(n.lp)), S.lp + RANK_UP * dm, capOf(tier)), S.lp - RANK_DOWN * dm, tier < S.tier ? 0 : Math.min(S.lp, TIER_LP[tier]));
+  if (o.season !== ses) {
+    if (o.season) {
+      n.gcm += cvMua(t0, om - num(o._ms));
+      const S = seasonStart(t0);
+      n.seasons = [...(Array.isArray(o.seasons) ? o.seasons : []), { s: o.season, lp: oLp, t: t0 }].slice(-12);
+      n.tier = S.tier; n.lp = S.lp; n.shield = 0; n.tdh = []; n.prw = [];
+    }
+    n._ms = om;
+  }
+  n.tier = Math.max(0, Math.min(TOP, Number.isInteger(n.tier) ? n.tier : tierOfP(o)));
+  n.lp = Math.max(0, Math.min(num(n.lp), capOf(n.tier)));
   n.season = ses;
-  delete n._lpd;
+  delete n._lpd; delete n._mt;
   n.shield = Math.max(0, Math.min(5, Math.floor(num(n.shield))));
   n.tdh = (Array.isArray(n.tdh) ? n.tdh : []).slice(-PD_N).map(x => Math.max(0, Math.min(1, num(x))));
 

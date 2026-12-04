@@ -4,7 +4,7 @@
    Chuỗi có $…$ thì phần ngoài $ là chữ thường (vd "Số $\ne 0$"); không có $ thì cả chuỗi là công thức.
    Máy cũ (Safari 12) không có baseline-shift: số mũ nâng bằng dy rồi hạ lại. */
 
-const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot|\\times/g, '·'], [/\\sqrt\s*\[\s*3\s*\]\s*\{([^{}]*)\}/g, '∛\uE000$1\uE001'], [/\\sqrt\s*\{([^{}]*)\}/g, '√\uE000$1\uE001'], [/\\sqrt\s*(\w)/g, '√\uE000$1\uE001'],
+const CT_TEX = [[/\\left|\\right|\\,|\\;|\\!/g, ''], [/\\cdot/g, '·'], [/\\times/g, '×'], [/\\sqrt\s*\[\s*3\s*\]\s*\{([^{}]*)\}/g, '∛\uE000$1\uE001'], [/\\sqrt\s*\{([^{}]*)\}/g, '√\uE000$1\uE001'], [/\\sqrt\s*(\w)/g, '√\uE000$1\uE001'],
   [/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '$1/$2'], [/\\pi\b/g, 'π'], [/\\le(q)?\b/g, '≤'], [/\\ge(q)?\b/g, '≥'], [/\\ne(q)?\b/g, '≠'],
   [/\\parallel\b/g, '∥'], [/\\perp\b/g, '⊥'], [/\\widehat\s*\{([^{}]*)\}/g, '∠$1'], [/\\circ\b/g, '°'], [/\\in\b/g, '∈'], [/\\notin\b/g, '∉'], [/\\cap\b/g, '∩'], [/\\cup\b/g, '∪'], [/\\pm\b/g, '±'], [/\\mathbb\s*\{?([NZQR])\}?/g, (_, c) => ({ N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ' })[c]],
   [/\\([{}])/g, (_, c) => (c === '{' ? '\uE002' : '\uE003')], [/\\%/g, '%'], [/(\^\{?)?\*/g, (m, p) => (p ? m : '·')], [/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, '$1'], [/\\mid\b/g, '∣']];
