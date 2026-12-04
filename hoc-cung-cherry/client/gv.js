@@ -483,3 +483,11 @@ async function gvLive(){clearTimeout(GVLIVE);const on=()=>$('#gvLive')&&$('#subj
   gvLiveVe(GVK);
   if(document.visibilityState!=='hidden'&&(!GVK||Date.now()-GVK.nhan>15000)){try{GVK=await api('/api/admin/dang-thi');GVK.nhan=Date.now();gvLiveVe(GVK)}catch(e){}}
   if(on())GVLIVE=setTimeout(gvLive,20000)}
+
+/* ---------- Thầy học như học sinh khối đang chọn (04/12/2026) ---------- */
+// Trước đây tài khoản thầy luôn là khối 8. Thầy bấm khối nào ở màn Khối thì app coi thầy là học sinh khối đó
+// (bản đồ "Khối của em", Thi đấu, nhiệm vụ, bảng xếp hạng khối) và nhớ trên máy cho lần đăng nhập sau.
+// Đặt ở gv.js (chỉ máy thầy tải) để không tăng dung lượng app.html của học sinh.
+{const _enter=enter,_area=area;
+enter=function(a,...r){if(a&&a.teacher){try{a.khoi=localStorage.getItem('gv_khoi')||a.khoi}catch(e){}}return _enter(a,...r)};
+area=function(){if(ACC&&ACC.teacher&&curK&&curK!==CHUYEN_TOAN&&curK!==ACC.khoi){ACC.khoi=curK;try{localStorage.setItem('gv_khoi',curK)}catch(e){}}return _area()}}
