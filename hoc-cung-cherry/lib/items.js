@@ -112,6 +112,6 @@ function avatar(i,sz=44,eq){const a=ANIMALS[(i||0)%ANIMALS.length],e=eq||{},po=P
   const gy=po.ey||56,glass=gl?(po.gs?`<g transform="translate(50 ${gy}) scale(${po.gs} 1) translate(-50 ${-gy})">${gl.svg(gy)}</g>`:gl.svg(gy)):'';
   return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="ava"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs>
    <g clip-path="url(#avc)">${bg?bg.svg():`<rect width="100" height="100" fill="${a.bg}"/>`}<g transform="translate(0 2)">${a.d}${ac?ac.svg():''}${glass}${hat?`<g transform="translate(0 ${po.hy||0})">${hat.svg()}</g>`:''}</g></g>${fr?fr.svg():''}</svg>`}
-const avatarOf=(p,sz)=>avatar(p&&p.avatar,sz,p&&p.eq);
+const avatarOf=(p,sz)=>avatar(p&&p.avatar,sz,p&&p.eq,typeof laCLB==='function'&&laCLB(p));
 
 export { ITEMS, ITEM, SPECIAL, SLOTS, RAR };
