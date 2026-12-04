@@ -122,7 +122,7 @@ const canHocLaiTram=(t,i)=>{if(GV()||quaOf(t,i))return false;const k=key(t,i),f=
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
   if(mode===false&&canHocLaiTram(t,i))mode='lai';
   if(mode==='lai'&&!GV()){P.hlt=P.hlt||{};P.hlt[key(t,i)]=(P.fails&&P.fails[key(t,i)])||0;save()}
-  body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');
+  body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');if(GV())gvSuaNut(t,i);
   const S=saoPick(t,i);let qs=[];try{qs=S.pick.map(k=>inst(tr.qs[k],{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
   G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
   let go=null,retryGo=null; // nút chính (finish) và nút phụ (retry) của màn kết trạm

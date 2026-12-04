@@ -246,6 +246,33 @@ function editQ(t,bi,lvNew){const bs=qBlocks(t.raw),b=bi!=null?bs[bi]:null;const 
     if(parseTopic(text).errors.length>t.errors.length){$('#qpv').insertAdjacentHTML('afterbegin','<div class="err">Lưu câu này làm chủ đề phát sinh lỗi, thầy kiểm tra lại.</div>');return}
     saveText(t,text,b?'Đã lưu câu hỏi.':'Đã thêm câu mới.')}}
 
+/* Sửa trạm ngay lúc đang xem (giáo viên, thầy nhờ 04/12/2026): nút ✎ Sửa mở đúng khối \begin{tram}…\end{tram}
+   của trạm đang xem, tự tìm tới chữ của màn đang hiện. Lưu bằng saveText (giữ bản trước, chặn ghi đè khi bài vừa bị sửa nơi khác).
+   Tệp .tex trên máy: scripts/nap-tram.mjs không ghi đè bản sửa trên app (mới hơn tệp); --keo kéo bản app về tệp. */
+function tramBlocks(text){const out=[],re=/\\begin\{tram\}[\s\S]*?\\end\{tram\}/g;let m;while((m=re.exec(text)))out.push({start:m.index,end:m.index+m[0].length,raw:m[0]});return out}
+function gvSuaNut(t,i){const s=$('#theory');if(!s||!tramBlocks(t.raw)[i])return;
+  s.insertAdjacentHTML('beforeend','<button class="gvsua" id="gvSua" aria-label="Sửa trạm này">✎ Sửa</button>');
+  $('#gvSua').onclick=()=>{sfx.tap();editTram(t,i,doanDangXem(t.raw))}}
+// Vài chữ (không công thức) của màn đang hiện mà có trong mã nguồn: đọc từ cuối khung chat lên
+function doanDangXem(raw){const L=($('#thBody')?.innerText||'').split('\n').map(x=>x.trim()).reverse();
+  for(const l of L)for(const w of l.split(/[.,:;!?()]/).map(x=>x.trim()).filter(x=>x.length>=12&&!/[=+−×÷^_\\$]/.test(x)))if(raw.includes(w))return w;return ''}
+function editTram(t,i,hint){const b=tramBlocks(t.raw)[i];if(!b)return toast('Không tìm thấy trạm này trong bài.');
+  overlay(`<h2 style="font-size:24px">Sửa trạm ${i+1}</h2>
+    <div class="gvtim"><input id="txF" placeholder="Tìm chữ trong trạm, Enter để tìm tiếp"></div>
+    <textarea class="code" id="tx" spellcheck="false" style="min-height:52vh">${esc(b.raw)}</textarea><div id="txE"></div>
+    <p class="tnote" style="text-align:left">Lưu xong trạm mở lại từ đầu với bản mới; học sinh thấy bản mới ở lần mở trạm sau.</p>
+    <button class="btn" id="txS">Lưu trạm</button><button class="btn alt" id="txC">Hủy</button>`);
+  const ta=$('#tx'),chon=(s,tu=0)=>{const v=ta.value;let k=v.indexOf(s,tu);if(k<0&&tu)k=v.indexOf(s);if(k<0)return false;
+    ta.focus();ta.setSelectionRange(k,k+s.length);const lh=parseFloat(getComputedStyle(ta).lineHeight)||20;ta.scrollTop=Math.max(0,(v.slice(0,k).split('\n').length-4)*lh);return true};
+  if(hint)setTimeout(()=>chon(hint),60);
+  $('#txF').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const s=e.target.value.trim();if(s&&!chon(s,ta.selectionEnd))toast('Không thấy chữ này trong trạm.');e.target.focus()};
+  const moi=()=>t.raw.slice(0,b.start)+ta.value.trim()+t.raw.slice(b.end);
+  const kt=()=>{const P=parseTopic(moi()),ok=P.errors.length<=t.errors.length;$('#txE').innerHTML=ok?'':`<div class="err">${P.errors.map(esc).join('<br>')}</div>`;return {P,ok}};
+  let tm=null;ta.oninput=()=>{clearTimeout(tm);tm=setTimeout(kt,500)};
+  $('#txC').onclick=closeOvl;
+  $('#txS').onclick=async()=>{if(ta.value.trim()===b.raw.trim())return closeOvl();const {P,ok}=kt();if(!ok)return;
+    if(await saveText(t,moi(),'Đã lưu trạm.')){t.levels=P.levels;t.errors=P.errors;t.warnings=P.warnings;t.trams=P.trams;startTram(t,i)}}}
+
 /* ---------- Elo câu hỏi (chỉ giáo viên, lib/elo.js) ----------
    r = [elo, lượt, % đúng, mức lúc làm]. Đủ ELO_DU lượt mới so với mức thầy gắn: Elo 800/1000/1200/1400 ứng với mức 1/2/3/4. */
 const ELO_DU=15,mucElo=e=>Math.min(4,Math.max(1,Math.round((e-600)/200))),KEYC=new Map();
