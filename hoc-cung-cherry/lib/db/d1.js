@@ -21,6 +21,7 @@ export const BANG = {
   ltt_reports: { pk: 'id', json: ['snap'], bool: [], sinh: { id: uuid } },
   ltt_settings: { pk: 'key', json: ['value'], bool: [] },
   ltt_push_subs: { pk: 'endpoint', json: ['sub'], bool: [] },
+  ltt_tran: { pk: 'id', json: ['qs', 'result'], bool: [], sinh: { id: uuid } },
 };
 // Bảng liên kết dùng trong select('ten:bang(cot,…)'): bảng chính → bảng liên kết → cột khoá ngoại
 const LIEN_KET = { ltt_assignments: { ltt_topics: 'topic_id' } };

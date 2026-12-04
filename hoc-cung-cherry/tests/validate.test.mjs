@@ -24,12 +24,10 @@ test('mua đồ phải đủ Quả Cherry vàng, đồ đặc biệt cần đi�
   const c = sanitize(b, { ...b, st: { best_streak: 20 }, own: { ...b.own, 'hat-cherry': 'x' } }, acc, 120000);
   assert.ok(c.own['hat-cherry']);
 });
-test('điểm thi đấu: tối đa +30 mỗi trận', () => {
-  const a = sanitize(null, { lp: 0, matches: 0 }, acc, 0);
-  const b = sanitize(a, { ...a, lp: 500, matches: 1 }, acc, 60000);
-  assert.equal(b.lp, 30);
-  const c = sanitize(b, { ...b, lp: 500, matches: 1 }, acc, 120000);
-  assert.equal(c.lp, 30);
+test('điểm thi đấu: máy học sinh gửi lên thì bỏ, giữ điểm máy chủ', () => {
+  const a = { ...sanitize(null, { lp: 0, matches: 0 }, acc, 0), lp: 40, matches: 2 };
+  const b = sanitize(a, { ...a, lp: 500, matches: 9 }, acc, 60000);
+  assert.equal(b.lp, 40); assert.equal(b.matches, 2);
 });
 test('không xoá được đồ đã mua để lấy lại quả', () => {
   const a = sanitize(null, {}, acc, 0);
@@ -87,11 +85,9 @@ test('mua đồ: ngày mua do máy chủ ghi', () => {
 });
 test('thưởng cuối mùa: máy chủ cộng khi sang mùa, cần đủ 10 trận', () => {
   const a = sanitize(null, {}, acc, Date.parse('2026-11-25T03:00:00Z'));
-  const b = sanitize(a, { ...a, matches: 6 }, acc, Date.parse('2026-11-26T03:00:00Z'));
-  const c = sanitize(b, { ...b, matches: 12 }, acc, Date.parse('2026-11-27T03:00:00Z'));
-  assert.equal(c.matches, 12);
+  const c = { ...a, matches: 12 }; // số trận do máy chủ ghi (lib/thi-dau.js)
   const d = sanitize(c, { ...c }, acc, Date.parse('2026-12-24T03:00:00Z')); // sang mùa 2
   assert.equal(d.gcm, CV_MUA[0]);
-  const e = sanitize(d, { ...d, matches: 15 }, acc, Date.parse('2027-01-23T03:00:00Z')); // mùa 2 chỉ 3 trận
+  const e = sanitize({ ...d, matches: 15 }, { ...d }, acc, Date.parse('2027-01-23T03:00:00Z')); // mùa 2 chỉ 3 trận
   assert.equal(e.gcm, CV_MUA[0]);
 });

@@ -1,0 +1,177 @@
+// Thi đấu chấm trên máy chủ (thầy chọn "Mức 1", 04/12/2026): lib/thi-dau.js, app/api/tran/*, lib/rank.js (chamCau, tinhTran, tinhPromo),
+// lib/validate.js (máy học sinh không tự sửa điểm), client/app.js (gửi đáp án, nhận kết quả).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { moSqlite, dbSqlite } from '../lib/db/may.mjs';
+import { parseBank } from '../lib/latex.js';
+import { instantiate, seeded } from '../lib/params.js';
+import { chamCau, tinhTran, RANK_PTS, RANK_BY_TIER, TIER_LP, PROMO_N, wrongPenalty } from '../lib/rank.js';
+import { batDau, nopBai, TRE } from '../lib/thi-dau.js';
+import { sanitize } from '../lib/validate.js';
+
+const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+// Bài mẫu: mức 1 có đủ 4 dạng (+ câu có tham số), mức 2 thêm câu, mức 4 có câu tự luận (không vào Thi đấu)
+const cauEx = i => `\\begin{ex}\nCâu ${i}: chọn $${i}$.\n\\choice{$${i + 1}$}{\\True $${i}$}{$0$}{$-1$}\n\\end{ex}`;
+const SRC = [
+  '\\chude{Thử}', '\\man{1}{Một}',
+  '\\begin{extf}', 'Xét.', '\\choiceTF{\\True $2>1$}{$1>2$}', '\\end{extf}',
+  '\\begin{exfb}', '%@ a = ngaunhien(2, 9)', 'Tính ${{a}}+1$.', '\\shortans{{{a+1}}}', '\\end{exfb}',
+  '\\begin{exmatch}', 'Nối', '\\pair{$1$}{một}\\pair{$2$}{hai}\\pair{$3$}{ba}', '\\end{exmatch}',
+  ...Array.from({ length: 9 }, (_, i) => cauEx(i + 1)),
+  '\\man{2}{Hai}', ...Array.from({ length: 6 }, (_, i) => cauEx(i + 20)),
+  '\\man{3}{Ba}', ...Array.from({ length: 6 }, (_, i) => cauEx(i + 40))
+].join('\n');
+
+const B = parseBank(SRC);
+const Q = B.levels.flatMap((l, li) => l.qs.map(q => ({ q, li })));
+const theo = t => Q.find(x => x.q.type === t).q;
+
+async function coSo({ tier = 0, lp = 0, pr } = {}) {
+  const sq = moSqlite(), db = dbSqlite(sq);
+  await db.from('ltt_accounts').insert({ id: 'hs', role: 'student', name: 'An', secret_hash: 'x', khoi: '8' });
+  await db.from('ltt_accounts').insert({ id: 'gv', role: 'teacher', name: 'Thầy', secret_hash: 'x' });
+  await db.from('ltt_topics').insert({ id: 'u1', slug: 'k8-thu', title: 'Thử', grade: '8', status: 'published', source: SRC });
+  await db.from('ltt_topics').insert({ id: 'u2', slug: 'k9-thu', title: 'Thử 9', grade: '9', status: 'published', source: SRC });
+  const acc = { id: 'hs', role: 'student', name: 'An', khoi: '8' };
+  const data = { ...sanitize(null, {}, acc, T0), tier, lp, ...(pr ? { pr } : {}) };
+  await db.from('ltt_players').upsert({ account_id: 'hs', data });
+  return { db, acc };
+}
+const T0 = Date.parse('2026-12-04T03:00:00Z');
+// 10 câu cho bậc Đồng (8 mức 1 + 2 mức 2): tf, fb, match + 5 trắc nghiệm mức 1, 2 trắc nghiệm mức 2
+const de10 = () => [...Q.filter(x => x.li === 0).slice(0, 8), ...Q.filter(x => x.li === 1).slice(0, 2)].map(x => ({ tid: 'k8-thu', key: x.q.key }));
+// Đáp án đúng của câu đã dựng từ mầm
+const dung = q => q.type === 'ex' ? q.opts.findIndex(o => o.ok) : q.type === 'extf' ? q.items.map(x => !!x.ok) : q.type === 'exfb' ? q.ans[0] : Object.fromEntries(q.pairs.map((_, i) => [i, i]));
+const deTu = (st, ds) => ds.map((x, i) => instantiate(Q.find(y => y.q.key === x.key).q, seeded(st.seeds[i] >>> 0)));
+
+test('chấm 4 dạng câu: trắc nghiệm, đúng/sai, trả lời ngắn (số viết kiểu khác), nối ý; chưa trả lời / sai dạng là null', () => {
+  const ex = theo('ex'), tf = theo('extf'), fb = instantiate(theo('exfb'), seeded(7)), mt = theo('exmatch');
+  assert.equal(chamCau(ex, ex.opts.findIndex(o => o.ok)), true);
+  assert.equal(chamCau(ex, 0), false);
+  assert.equal(chamCau(ex, 9), null); assert.equal(chamCau(ex, '1'), null);
+  assert.equal(chamCau(tf, [true, false]), true); assert.equal(chamCau(tf, [true, true]), false); assert.equal(chamCau(tf, [true]), null);
+  assert.equal(chamCau(fb, ' ' + fb.ans[0] + ' '), true); assert.equal(chamCau(fb, fb.ans[0] + '.0'), true);
+  assert.equal(chamCau(fb, '999'), false); assert.equal(chamCau(fb, ''), null);
+  assert.equal(chamCau(mt, { 0: 0, 1: 1, 2: 2 }), true); assert.equal(chamCau(mt, { 0: 1, 1: 0, 2: 2 }), false); assert.equal(chamCau(mt, { 0: 0 }), null);
+  assert.equal(chamCau(ex, null), null);
+});
+
+test('mầm số: máy chủ và máy học sinh dựng ra đúng cùng một đề', () => {
+  const q = theo('exfb');
+  assert.equal(instantiate(q, seeded(12345)).stem, instantiate(q, seeded(12345)).stem);
+  const de = new Set(Array.from({ length: 30 }, (_, i) => instantiate(q, seeded(i)).stem));
+  assert.ok(de.size > 3, 'mầm khác cho số khác');
+});
+
+test('điểm trận khớp cách chấm cũ của máy học sinh', () => {
+  const qs = [{ level: 0 }, { level: 0 }, { level: 1 }, { level: 3 }];
+  const r = tinhTran({ qs, kq: [true, false, null, true], leftFrac: 0.5, P: { tier: 0, lp: 50 } });
+  const tho = RANK_PTS[0] - wrongPenalty(RANK_PTS[0]) + RANK_PTS[3];
+  assert.equal(r.sb, Math.round(tho * 0.15 * 0.5)); assert.equal(r.score, tho + r.sb); assert.equal(r.nOk, 2);
+  assert.equal(r.lp, 50 + r.d);
+  assert.equal(tinhTran({ qs, kq: [false, false, false, false], leftFrac: 1, P: { tier: 0, lp: 0 } }).score, 0, 'điểm trận không âm');
+});
+
+test('trận thật: bắt đầu → nộp đúng hết → máy chủ ghi điểm, số trận, lịch sử; nộp lại không cộng lần nữa', async () => {
+  const { db, acc } = await coSo();
+  const ds = de10(), st = await batDau(db, acc, { kind: 'rank', qs: ds }, T0);
+  assert.equal(st.seeds.length, 10); assert.ok(st.tot >= 10 * 30);
+  const de = deTu(st, ds);
+  const r = await nopBai(db, acc, { id: st.id, ans: de.map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
+  assert.deepEqual(r.ok, Array(10).fill(true)); assert.equal(r.nOk, 10);
+  assert.ok(r.d > 0 && r.sb > 0, 'đúng hết, nhanh: cộng điểm + thưởng thời gian');
+  const { data } = await db.from('ltt_players').select('data,lp,tran').eq('account_id', 'hs').maybeSingle();
+  assert.equal(data.data.lp, r.lp); assert.equal(data.lp, r.lp); assert.equal(data.data.matches, 1); assert.equal(data.tran, 1);
+  assert.equal(data.data.hist.at(-1).d, r.d);
+  const r2 = await nopBai(db, acc, { id: st.id, ans: [] }, T0 + 70000);
+  assert.equal(r2.lp, r.lp);
+  assert.equal((await db.from('ltt_players').select('data').eq('account_id', 'hs').maybeSingle()).data.data.matches, 1);
+});
+
+test('đổi số (k) để tránh đề cũ: máy chủ dựng lại đúng lần đổi đó', async () => {
+  const { db, acc } = await coSo();
+  const ds = de10(), st = await batDau(db, acc, { kind: 'rank', qs: ds }, T0);
+  const i = ds.findIndex(x => x.key === theo('exfb').key);
+  const ans = deTu(st, ds).map(q => ({ k: 0, a: dung(q) }));
+  const q3 = instantiate(theo('exfb'), seeded((st.seeds[i] + 3) >>> 0));
+  ans[i] = { k: 3, a: q3.ans[0] };
+  const r = await nopBai(db, acc, { id: st.id, ans }, T0 + 60000);
+  assert.equal(r.ok[i], true);
+});
+
+test('máy học sinh không tự sửa được điểm/bậc/số trận qua lưu tiến độ', async () => {
+  const { db, acc } = await coSo();
+  const st = await batDau(db, acc, { kind: 'rank', qs: de10() }, T0);
+  const r = await nopBai(db, acc, { id: st.id, ans: [] }, T0 + 60000);
+  const { data } = await db.from('ltt_players').select('data').eq('account_id', 'hs').maybeSingle();
+  const n = sanitize(data.data, { ...data.data, lp: 999, tier: 7, matches: 50, shield: 5, hist: [], gct: { a: 7 } }, acc, T0 + 120000);
+  assert.equal(n.lp, r.lp); assert.equal(n.tier, r.tier); assert.equal(n.matches, 1); assert.equal(n.hist.length, 1);
+});
+
+test('kiểm tra đề lúc bắt đầu: sai số câu, trùng câu, câu khối khác, đề quá dễ', async () => {
+  const { db, acc } = await coSo({ tier: 5, lp: TIER_LP[5] });
+  const ds = de10();
+  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: ds.slice(0, 4) }, T0), /Số câu/);
+  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: [...ds.slice(0, 9), ds[0]] }, T0), /không hợp lệ/);
+  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: ds.map(x => ({ ...x, tid: 'k9-thu' })) }, T0), /không thuộc kho/);
+  // Kim Cương cần 5 câu mức 2 + 5 câu mức 3: gửi toàn câu mức 1 là quá dễ
+  assert.equal(RANK_BY_TIER[5].reduce((a, b) => a + b), 10);
+  await assert.rejects(batDau(db, acc, { kind: 'rank', qs: ds }, T0), /quá dễ/);
+});
+
+test('hết giờ quá lâu thì bỏ đáp án; trận bỏ dở được chấm như không trả lời khi bắt đầu trận mới', async () => {
+  const { db, acc } = await coSo({ lp: 50 });
+  const ds = de10(), st = await batDau(db, acc, { kind: 'rank', qs: ds }, T0);
+  const ans = deTu(st, ds).map(q => ({ k: 0, a: dung(q) }));
+  const r = await nopBai(db, acc, { id: st.id, ans }, T0 + (st.tot + TRE + 5) * 1000);
+  assert.equal(r.tre, true); assert.equal(r.nOk, 0); assert.ok(r.d < 0);
+  const st2 = await batDau(db, acc, { kind: 'rank', qs: ds }, T0 + 1e7);
+  await batDau(db, acc, { kind: 'rank', qs: ds }, T0 + 2e7); // bỏ trận st2 giữa chừng, bắt đầu trận khác
+  const { data } = await db.from('ltt_tran').select('done,result').eq('id', st2.id).maybeSingle();
+  assert.equal(data.done, 1); assert.equal(data.result.nOk, 0);
+  assert.equal((await db.from('ltt_players').select('data').eq('account_id', 'hs').maybeSingle()).data.data.matches, 2);
+});
+
+test('bài kiểm tra thăng hạng: cần đầy thanh; đạt thì lên bậc, có khiên; thoát giữa chừng là chưa đạt; tối đa 2 lần/ngày', async () => {
+  const { db, acc } = await coSo({ tier: 0, lp: 50 });
+  const p12 = Q.filter(x => x.li <= 2).slice(0, PROMO_N).map(x => ({ tid: 'k8-thu', key: x.q.key }));
+  await assert.rejects(batDau(db, acc, { kind: 'promo', qs: p12 }, T0), /điều kiện/);
+  const c2 = await coSo({ tier: 0, lp: TIER_LP[1] });
+  const st = await batDau(c2.db, c2.acc, { kind: 'promo', qs: p12 }, T0);
+  const r = await nopBai(c2.db, c2.acc, { id: st.id, ans: deTu(st, p12).map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
+  assert.equal(r.pass, true); assert.equal(r.tier, 1); assert.equal(r.shield, 5); assert.equal(r.moiBac, true);
+  const c3 = await coSo({ tier: 0, lp: TIER_LP[1] + 10 });
+  const s3 = await batDau(c3.db, c3.acc, { kind: 'promo', qs: p12 }, T0);
+  const r3 = await nopBai(c3.db, c3.acc, { id: s3.id, ans: deTu(s3, p12).map(q => ({ k: 0, a: dung(q) })), quit: true }, T0 + 60000);
+  assert.equal(r3.pass, false); assert.equal(r3.lp, TIER_LP[1] - 20); // thanh đầy (tối đa mốc bậc trên) lùi 20
+  const c4 = await coSo({ tier: 0, lp: TIER_LP[1], pr: { d: '2026-12-04', n: 2 } });
+  await assert.rejects(batDau(c4.db, c4.acc, { kind: 'promo', qs: p12 }, T0), /đủ số lần/);
+});
+
+test('giáo viên chơi thử: chấm như thật, không ghi hồ sơ', async () => {
+  const { db } = await coSo();
+  const gv = { id: 'gv', role: 'teacher', name: 'Thầy', khoi: null };
+  const ds = de10(), st = await batDau(db, gv, { kind: 'rank', qs: ds, khoi: '8', P: { tier: 0, lp: 0 } }, T0);
+  const r = await nopBai(db, gv, { id: st.id, ans: deTu(st, ds).map(q => ({ k: 0, a: dung(q) })) }, T0 + 60000);
+  assert.equal(r.nOk, 10);
+  assert.equal((await db.from('ltt_players').select('account_id').eq('account_id', 'gv').maybeSingle()).data, null);
+});
+
+test('máy học sinh: bấm Bắt đầu mới lấy mầm số, nộp bài gửi đáp án và dùng kết quả máy chủ', () => {
+  const app = R('client/app.js');
+  assert.match(app, /api\('\/api\/tran\/start'/);
+  assert.match(app, /api\('\/api\/tran\/submit'/);
+  assert.match(app, /seeded\(\(seed\+k\)>>>0\)/);
+  assert.match(app, /if\(G\.mode==='rank'&&TRAN_MC\(\)&&!G\.sv\)\{pauseTimer\(\);return tranKetQua\(\)\}/);
+  // api khai báo sau (client/real.js): chỉ hỏi lúc dùng, không hỏi lúc tải app (lỗi 04/12: "Cannot access 'api' before initialization")
+  assert.match(app, /const TRAN_MC=\(\)=>\{try\{return typeof api==='function'\}catch\(e\)\{return false\}\};/);
+  assert.ok(!/const RANK_TIME=/.test(app), 'hằng số Thi đấu nằm ở lib/rank.js (dùng chung máy chủ)');
+});
+
+test('đang xem lại bài làm Thi đấu: tự làm mới (đồng bộ 60 giây) không nhảy sang Làm lại câu sai', () => {
+  const app = R('client/app.js');
+  assert.match(app, /function rankReview\(\)\{const L=rankLast\(\);if\(!L\)return ranked\(\);redoRv=true;show\('redo'\);/);
+  assert.match(app, /function redo\(\)\{redoRv=false;show\('redo'\);/);
+  assert.match(app, /else if\(on==='redo'&&!redoRv\)redo\(\);/);
+});
