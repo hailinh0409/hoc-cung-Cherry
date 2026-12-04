@@ -467,3 +467,16 @@ function bindDe(){const des=bankDes(BK.k);$('#bkNew').onclick=()=>{sfx.tap();ban
   $$('#trk [data-dl]').forEach(b=>b.onclick=()=>{sfx.tap();BK.tab='all';BK.bai=des[+b.dataset.dl].id;BK.man='';BK.lim=25;bank()});
   $$('#trk [data-ds]').forEach(b=>b.onclick=()=>{sfx.tap();tOpts(des[+b.dataset.ds])})}
 
+/* Trang chủ của thầy: lúc này bao nhiêu em đang thi đấu, bao nhiêu cặp đang đối kháng (lib/dang-thi.js). Hỏi lại 20 giây một lần khi trang còn mở. */
+let GVLIVE=null,GVK=null; // GVK: lần đếm gần nhất (trang chủ vẽ lại thì hiện ngay, không hỏi máy chủ thêm)
+function gvLiveVe(k){const el=$('#gvLive');if(!el||!k)return;
+  const kh=Object.entries(k.khoi||{}).sort((a,b)=>String(a[0]).localeCompare(String(b[0]),'vi',{numeric:true}))
+    .map(([x,v])=>`<span class="chip">Khối ${esc(x)}: ${v.em} em${v.cap?` · ${v.cap} cặp`:''}${v.cho?` · ${v.cho} phòng chờ`:''}</span>`).join(' ');
+  el.innerHTML=`<div class="tbox"><b>Đang thi đấu: ${k.em} em · Đối kháng: ${k.cap} cặp</b>
+    <p class="tnote" style="margin:4px 0 0">Thi đấu đơn ${k.don} · Thăng hạng ${k.promo} · Trong trận đối kháng ${k.dk} · Phòng đang chờ bạn ${k.cho}</p>
+    ${kh?`<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">${kh}</div>`:''}
+    <p class="tnote" style="margin:4px 0 0;font-size:12px">Cập nhật ${new Date(k.at).toLocaleTimeString('vi-VN')}, tự làm mới 20 giây một lần.</p></div>`}
+async function gvLive(){clearTimeout(GVLIVE);const on=()=>$('#gvLive')&&$('#subj').classList.contains('on');if(!on())return;
+  gvLiveVe(GVK);
+  if(document.visibilityState!=='hidden'&&(!GVK||Date.now()-GVK.nhan>15000)){try{GVK=await api('/api/admin/dang-thi');GVK.nhan=Date.now();gvLiveVe(GVK)}catch(e){}}
+  if(on())GVLIVE=setTimeout(gvLive,20000)}

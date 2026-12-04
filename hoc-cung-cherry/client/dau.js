@@ -5,7 +5,8 @@
    Điểm bậc, Quả Cherry vàng theo bài của riêng em; thắng/thua/hòa chỉ để vui (P.dk, trang cá nhân).
    Không có Realtime: hỏi máy chủ khoảng 2 giây một lần, chỉ khi đang ở màn đấu. */
 let DAU=null; // {id, st, lech: giờ máy chủ − giờ máy, tm: hẹn giờ hỏi phòng, dem, cho: id chủ phòng muốn vào lại (Đấu lại)}
-const DAU_HOI=2000;
+const DAU_HOI=2000,DAU_HOI_TRAN=5000; // đang làm bài thì 5 giây hỏi một lần (chỉ để biết bạn đã nộp chưa): đỡ lượt gọi máy chủ
+const dauNhip=id=>G&&G.phong===id&&!G.over&&G.started?DAU_HOI_TRAN:DAU_HOI;
 const dauOn=()=>$('#dau')&&$('#dau').classList.contains('on');
 function dauDung(){if(DAU){clearTimeout(DAU.tm);clearInterval(DAU.dem)}}
 const dauAva=(t,sz,cls)=>`<span class="dava ${cls||''}" style="width:${sz}px;height:${sz}px">${avatarOf(t||{},sz)}</span>`;
@@ -51,7 +52,7 @@ async function dauHoi(){if(!DAU||!DAU.id)return;const id=DAU.id;let s;
       if(s.tran&&!DAU.nopLai){DAU.nopLai=1;api('/api/tran/submit',{id:s.tran,ans:[],quit:true}).catch(()=>{DAU.nopLai=0})}
       dauVeChoNop(s)}
     else if(s.tt==='xong'){if(dauOn())return dauVeKetQua(s)}}
-  if(DAU&&DAU.id===id&&DAU.st&&DAU.st.tt!=='xong')DAU.tm=setTimeout(dauHoi,DAU_HOI)}
+  if(DAU&&DAU.id===id&&DAU.st&&DAU.st.tt!=='xong')DAU.tm=setTimeout(dauHoi,dauNhip(id))}
 function dauVeCho(s){const ta=s.la,ban=ta==='chu'?'khach':'chu',T=s[ta]&&s[ta].the,B=s[ban]&&s[ban].the,chu=ta==='chu',n=(s.mix||[]).reduce((a,b)=>a+b,0);
   const k=JSON.stringify([s.tt,B&&B.id,chu]);if(DAU.ve===k)return;DAU.ve=k;
   const ben=(t,cls,nhan,tre)=>`<div class="dben">${t?dauAva(t,92,cls+' nhip'+(tre?' tre':'')):`<span class="dava trong" style="width:92px;height:92px">?</span>`}<b>${t?dauTen(t):'Đang chờ…'}</b><small>${t?TIERS[t.tier||0].n:'&nbsp;'}</small>${nhan?`<span class="dchip">${nhan}</span>`:''}</div>`;
@@ -90,7 +91,7 @@ async function dauChuanBi(s,tai){const by=rankKho(ACC.khoi); // câu do máy ch�
 function dauVaoTran(s){if(!G||G.phong!==s.id)return;
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';G.started=true;
   G.used=Math.min(G.tot-1000,Math.max(0,Date.now()+DAU.lech-Date.parse(s.bat_dau)-1000)); // vào trễ thì đồng hồ đã chạy phần trễ (cho 1 giây)
-  rankSeen(G.qs);save();dauDoiVe(s);renderQ();clearTimeout(DAU.tm);DAU.tm=setTimeout(dauHoi,DAU_HOI)}
+  rankSeen(G.qs);save();dauDoiVe(s);renderQ();clearTimeout(DAU.tm);DAU.tm=setTimeout(dauHoi,DAU_HOI_TRAN)}
 // Dải nhỏ trong màn làm bài: bạn đang làm / đã nộp (không lộ đúng sai)
 function dauDoiVe(s){const ban=s.la==='chu'?'khach':'chu',b=s[ban]||{},t=b.the;let el=$('#dauDoi');
   if(!el){$('#play .meta').insertAdjacentHTML('beforebegin','<div id="dauDoi" class="ddoi"></div>');el=$('#dauDoi')}

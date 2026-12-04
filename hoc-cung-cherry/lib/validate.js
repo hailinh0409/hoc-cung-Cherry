@@ -51,7 +51,7 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // tụt 2 bậc, thanh về đầu bậc, bỏ khiên và phong độ; Quả Cherry vàng thưởng cuối mùa theo bậc + số trận của mùa đó.
   const om = num(o.matches), oLp = num(o.lp);
   const day = vnDay(now), ses = seasonName(day), t0 = tierOfP(o);
-  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
+  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk', 'rseen']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
   n.matches = om;
   n.gcm = num(o.gcm); n._ms = num(o._ms);
   if (o.season !== ses) {
