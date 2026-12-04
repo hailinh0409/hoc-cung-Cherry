@@ -1,6 +1,6 @@
 # Tiến độ: Đề ôn tự luận dạng chat cùng Cherry (bản thử TL1 Câu 1)
 
-- Nhánh: `claude/on-tu-luan-chat` · PR: (điền khi mở)
+- Nhánh: `claude/on-tu-luan-chat` · PR: #114
 - Người đang làm: Claude · Cập nhật lần cuối: 04/12/2026
 - Trạng thái: bản thử xong, chờ thầy xem
 
