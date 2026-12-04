@@ -869,7 +869,7 @@ const deXep=list=>{const g=list.filter(t=>t.status==='giao').sort((a,b)=>(a.tao|
 const deNhan=(t,list,pre)=>t.status==='giao'?pre+(list.filter(x=>x.status==='giao').indexOf(t)+1):({nhap:'Nháp',an:'Ẩn'})[t.status]||'Nháp';
 function deTile(t,lab,i){const a=asgFor(t),as=a&&asgStatus(a,myPt),tl=isTL(t),done=deDone(t),sc=P.score[key(t,0)],so=t.status==='giao';
   const dau=tl?(done?'✓':''):(sc!=null?sc+'%':'');
-  return `<button class="dcir${tl?' tl':''}${(tl?done:sc!=null)?' xong':''}${so?'':' nhap'}" data-de="${t.id}" style="animation-delay:${i*.03}s" aria-label="${lab}">
+  return `<button class="dcir${tl?' dtl':''}${(tl?done:sc!=null)?' xong':''}${so?'':' nhap'}" data-de="${t.id}" style="animation-delay:${i*.03}s" aria-label="${lab}">
     <b>${lab}</b>${dau?`<small>${dau}</small>`:''}${a&&!as.complete?`<i class="ddot${as.overdue?' late':''}"></i>`:''}${GV()&&t.errors.length?'<i class="derr">!</i>':''}</button>`}
 function onTap(){
   const special=curK===CHUYEN_TOAN;

@@ -28,6 +28,9 @@ test('lưới nút tròn: chạm mới hiện tên đề; thầy có Cài đặt
   assert.match(app, /<button class="dcir/);
   assert.match(app, /id="dSet">Cài đặt đề/);
   assert.match(R('client/app2.css'), /\.dcir\{/);
+  // không dùng class "tl": trùng .tl của màn tự luận (tuluan.css: cao 100%, nền trắng) làm nút TL bẹp
+  assert.match(app, /dcir\$\{tl\?' dtl'/);
+  assert.match(R('client/app2.css'), /\.dcir\.dtl\{/);
   assert.match(R('lib/topics.js'), /tao: t\.created_at/);
 });
 
