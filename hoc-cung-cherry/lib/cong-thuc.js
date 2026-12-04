@@ -61,10 +61,10 @@ function moi() {
   if (doc) return;
   adaptor = liteAdaptor();
   RegisterHTMLHandler(adaptor);
-  // Cùng cấu hình MathJax 4 trước đây chạy trên máy (client/head.html): cỡ 115%, công thức dài tự xuống dòng
+  // Cùng cấu hình MathJax 4 trước đây chạy trên máy (client/head.html): cỡ 92% (04/12/2026: 115% làm công thức to ~1,3 lần chữ Be Vietnam Pro; 92% chỉ nhỉnh hơn chữ ~4%), công thức dài tự xuống dòng
   doc = mathjax.document('', {
     InputJax: new TeX({ packages: ['base', 'ams', 'newcommand', 'cancel', 'color', 'boldsymbol', 'mathtools', 'textmacros'] }),
-    OutputJax: new SVG({ fontData: MathJaxNewcmFont, fontCache: 'global', scale: 1.15, displayOverflow: 'linebreak', linebreaks: { inline: true } }),
+    OutputJax: new SVG({ fontData: MathJaxNewcmFont, fontCache: 'global', scale: 0.92, displayOverflow: 'linebreak', linebreaks: { inline: true } }),
   });
 }
 const gon = h => h.replace(/ data-(mml-node|latex|latex-item|c|semantic-[a-z-]+)="[^"]*"/g, '');
