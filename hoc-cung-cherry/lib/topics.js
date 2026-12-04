@@ -40,7 +40,7 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
   const topicVersion = rows && rows.length < 1000 && visibleRows.every(r => r.updated_at)
     ? sha1(JSON.stringify([teacher, specialAccess, ownGrade, figStamp, visibleRows.map(r => [r.id, r.updated_at]).sort()])) : '';
   if (topicVersion && topicVersion === knownVersion) return { topicVersion };
-  let q = admin().from('ltt_topics').select('id,slug,title,grade,status,source,sort,nguon,phan,chuong,updated_at' + (teacher ? ',ban_truoc' : ''));
+  let q = admin().from('ltt_topics').select('id,slug,title,grade,status,source,sort,nguon,phan,chuong,created_at,updated_at' + (teacher ? ',ban_truoc' : ''));
   if (!teacher) q = q.eq('status', 'published');
   const { data, error: readError } = await q;
   if (readError) throw readError;
@@ -48,7 +48,7 @@ export async function loadTopics(teacher, knownVersion = '', specialAccess = tea
     const capnhat = t.updated_at || '', co = !!(daCo && capnhat && daCo.has(dauBai(t.slug, capnhat)));
     return { id: t.slug, uid: t.id, khoi: t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : t.grade, phan: t.phan || 'dai-so', chuong: t.chuong || '', title: t.title,
       ...(co ? { daCo: 1 } : { text: t.source }), tom: tomCua(t),
-      trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', capnhat, ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) };
+      trangthai: ST[t.status] || 'nhap', thutu: t.sort || 0, nguon: t.nguon || '', tao: t.created_at || '', capnhat, ...(teacher ? { banTruoc: t.ban_truoc || '' } : {}) };
   });
   const cannho = cannhoRefs((data || []).filter(allowed).map(t => ({ text: t.source })), data || []);
   const blocks = [...new Set([...(data || []).filter(allowed).flatMap(t => figBlocks(t.source)), ...Object.values(cannho).flatMap(r => figBlocks(r.tex))])];

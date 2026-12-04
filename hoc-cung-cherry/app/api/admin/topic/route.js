@@ -50,8 +50,16 @@ export async function POST(req) {
     return error ? fail('Chưa tạo được', 500) : json({ ok: true, id: slug });
   }
 
-  const { data: t } = await db.from('ltt_topics').select('id,source,updated_at,chuong,status').eq('slug', String(b.id || '')).maybeSingle();
+  const { data: t } = await db.from('ltt_topics').select('id,source,updated_at,chuong,status,phan').eq('slug', String(b.id || '')).maybeSingle();
   if (!t) return fail('Không tìm thấy chủ đề', 404);
+  // Xóa hẳn đề ôn tập (04/12/2026): chỉ đề nháp/đã ẩn, đề đang giao phải ẩn trước để tránh bấm nhầm. Bài giao của đề cũng xóa theo.
+  if (b.action === 'delete') {
+    if (t.phan !== 'on-tap') return fail('Chỉ xóa được đề ôn tập');
+    if (t.status === 'published') return fail('Đề đang giao cho học sinh. Thầy ẩn đề trước rồi mới xóa.');
+    await db.from('ltt_assignments').delete().eq('topic_id', t.id);
+    const { error } = await db.from('ltt_topics').delete().eq('id', t.id);
+    return error ? fail('Chưa xóa được', 500) : json({ ok: true });
+  }
   const editingChat = b.action === 'replace-chat';
   if (editingChat && typeof b.chatSource !== 'string') return fail('Thiếu khối baichat');
   if ((editingChat || (typeof b.text === 'string' && b.base && t.updated_at)) && !sameTime(b.base, t.updated_at))
