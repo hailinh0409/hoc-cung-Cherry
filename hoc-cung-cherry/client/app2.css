@@ -537,3 +537,9 @@ textarea.code.light{background:#fff;color:#12313a;font:14px/1.5 "Be Vietnam Pro"
 
 /* biểu thức, phương trình xuống dòng riêng (noiCT): căn giữa, cách chữ vừa phải */
 .stem mjx-container[display="true"]{margin:.45em 0!important;text-align:center}
+/* Thi đấu: luật thu gọn dưới các nút, em nào cần thì bấm mở (thầy chốt 04/12/2026) */
+#rankedBody details.rules{margin-top:14px}
+.rules summary{display:flex;align-items:center;gap:6px;min-height:40px;font-weight:700;cursor:pointer;list-style:none}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::before{content:"▸";color:var(--mute);transition:transform .2s}
+.rules[open] summary::before{transform:rotate(90deg)}
