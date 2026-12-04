@@ -837,6 +837,53 @@ function onTap(){
 /* ---------- đề tự luận: đề bài + gợi ý (mua bằng XP), học sinh làm vào vở ---------- */
 let tlT=null,tlLab='';const TLQ={};
 function tlQs(t){return t.levels.flatMap(l=>l.qs).map(q=>{if(!q.params)return q;if(!TLQ[q.key])try{TLQ[q.key]=instantiate(q)}catch(e){TLQ[q.key]=q}return {...TLQ[q.key],key:q.key}})}
+/* Đề tự luận bày theo tầng (thầy chốt 04/12/2026: "trang quá nhiều chữ"). Giữ nguyên từng chữ của đề, chỉ bày lại:
+   "(7,0 điểm)" → nhãn cạnh "Câu n"; "1." "2." → mỗi phần một khối; "a)" "b)" → mỗi ý một khối thụt lề, nhãn đậm;
+   câu hỏi ("Chứng minh…", "Tính…", "Tìm…") xuống dòng riêng sau phần giả thiết. Không nhận ra phần/ý nào thì giữ như cũ. */
+const TL_MATH=/(\\\$|\$\$[\s\S]*?\$\$|\$(?:\\[\s\S]|[^$\\])*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/;
+const TL_ASK=/^(Chứng minh|Chứng tỏ|Tính(?! chất)|Tìm|Hỏi|Xác định|Giải|Rút gọn|So sánh|Vẽ|Hãy)\b/;
+// Tách chữ (ngoài công thức) thành dòng theo \\ hoặc xuống dòng; trả [{t, br}] (br: dòng trước kết thúc bằng \\)
+function tlDong(s){
+  const out=[];let cur='',br=false;
+  s.split(TL_MATH).forEach((p,i)=>{
+    if(i%2){cur+=p;return}
+    const seg=p.split(/(\\\\|\n)/);
+    seg.forEach((x,j)=>{if(j%2){out.push({t:cur,br});cur='';br=x==='\\\\'}else cur+=x});
+  });
+  out.push({t:cur,br});return out.map(l=>({t:l.t.trim(),br:l.br})).filter(l=>l.t);
+}
+// Câu hỏi của một khối: từ câu đầu tiên (sau ". ") mở đầu bằng TL_ASK đến hết; chỉ xét chữ ngoài công thức
+function tlAsk(s){
+  const ps=s.split(TL_MATH);let pos=0;
+  for(let i=0;i<ps.length;i++){
+    if(!(i%2)){const re=/([.;:?])\s+(?=\S)/g;let m;
+      while((m=re.exec(ps[i]))){const at=pos+m.index+m[0].length;if(TL_ASK.test(s.slice(at)))return [s.slice(0,pos+m.index+1),s.slice(at)]}}
+    pos+=ps[i].length}
+  return [s,''];
+}
+function tlStem(raw){
+  let s=String(raw||'').trim(),pts='';
+  const pm=s.match(/^\(\s*(\d+(?:[,.]\d+)?)\s*điểm\s*\)\.?\s*(\\\\)?\s*/i);
+  if(pm){pts=pm[1].replace('.',',')+' điểm';s=s.slice(pm[0].length)}
+  const lines=tlDong(s),bl=[];
+  for(const l of lines){
+    const p=l.t.match(/^(\d{1,2})\.\s+/),y=l.t.match(/^([a-hA-H])\)\s+/);
+    if(p)bl.push({k:'p',lab:p[1]+'.',t:l.t.slice(p[0].length)});
+    else if(y)bl.push({k:'y',lab:y[1]+')',t:l.t.slice(y[0].length)});
+    else if(bl.length)bl[bl.length-1].t+=(l.br?'\\\\':' ')+l.t;
+    else bl.push({k:'',t:l.t});
+  }
+  const body=t=>{const [a,b]=tlAsk(t);return tex(a)+(b?`<span class="tl-ask">${tex(b)}</span>`:'')};
+  if(!bl.some(b=>b.k))return {pts,html:body(s)};
+  let h='',open=false;
+  for(const b of bl){
+    if(b.k==='p'){if(open)h+='</div>';h+=`<div class="tl-p"><div class="tl-pt"><b class="tl-lab">${b.lab}</b> ${body(b.t)}</div>`;open=true}
+    else if(b.k==='y')h+=`<div class="tl-y"><b class="tl-lab">${b.lab}</b> ${body(b.t)}</div>`;
+    else h+=`<div class="tl-pt">${body(b.t)}</div>`;
+  }
+  if(open)h+='</div>';
+  return {pts,html:h};
+}
 function tlDe(t,lab){
   if(t.khoi===CHUYEN_TOAN&&!canOpenSpecial())return grades();
   const body=$('#tlBody');
@@ -857,10 +904,10 @@ function tlDe(t,lab){
    ${a?`<aside class="tl-assignment"><b>Thầy giao · ${dueLabel(a,as)}</b>${a.note?`<span>${esc(a.note)}</span>`:''}</aside>`:''}
    <div class="tl-exam-paper">${qs.map((q,i)=>{
      const hints=steps(q),opened=gv?hints.length:Math.min(hints.length,P.tlh[q.key]||0);
-     const report=canReport({...q,tid:t.id});
+     const report=canReport({...q,tid:t.id}),st=tlStem(q.stem);
      return `<section class="tl-question" aria-labelledby="tl-question-${i}">
-       <h2 id="tl-question-${i}">Câu ${i+1}</h2>
-       <div class="stem tl-question-text">${tex(q.stem)}</div>
+       <h2 id="tl-question-${i}">Câu ${i+1}</h2>${st.pts?`<span class="tl-pts">${st.pts}</span>`:''}
+       <div class="stem tl-question-text">${st.html}</div>
        ${hints.slice(0,opened).map((x,n)=>stepHTML(x,n,hints.length)).join('')}
        ${gv&&q.sol?`<div class="tl-annotation tl-solution"><b>Lời giải giáo viên</b><div>${tex(q.sol)}</div></div>`:''}
        ${opened<hints.length||report?`<div class="tl-question-actions">
