@@ -1057,7 +1057,7 @@ function answerHTML(q){
   if(q.type==='extl')return `<div class="va">Tự luận: học sinh làm vào vở${q.hints?` · ${q.hints.length} gợi ý`:' · chưa có gợi ý'}</div>`;
   if(q.type==='exfb')return `<div class="va y">Đáp số: ${tex(q.ans.join(' hoặc '))}</div>`+(q.traps||[]).map(x=>`<div class="va">Nếu ghi ${tex(x.a)}${w(x.why)}</div>`).join('');
   return q.pairs.map((p,i)=>`<div class="va"><span class="mdot" style="background:${MPC[i%MPC.length][1]}"></span>${tex(p[0])} ⟶ ${tex(p[1])}</div>`).join('')}
-function viewSaved(id){const s=P.saved[id];if(!s)return;if(s.td)return viewTd(id);
+function viewSaved(id){const s=P.saved[id];if(!s)return;if(s.td)return loadXL().then(()=>xemTd(id)).catch(xlLoi);
   overlay(`<div class="viewq"><span class="tag tt">${esc(s.title)}</span><div class="stem">${tex(noiCT(s.q.stem))}</div><div class="vans">${answerHTML(s.q)}</div>
     ${s.q.hints?s.q.hints.map((h,i)=>`<div class="vh"><b>Gợi ý ${i+1}.</b> ${tex(h)}</div>`).join(''):''}${s.q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(s.q.sol)}</div>`:''}</div>
     <button class="btn" id="vT">Làm thử lại</button><button class="btn alt" id="vD">Bỏ lưu</button><button class="btn alt" id="vC">Đóng</button>`);
@@ -1090,7 +1090,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
     <div>• Bài kiểm tra thăng hạng: ${PROMO_N} câu khó hơn bậc hiện tại, ít nhất một nửa không phải trắc nghiệm chọn đáp án. Lên ${N?N.n:'bậc trên'} cần đạt ${Math.round(promoPass(Math.min(TOP,t+1))*100)}% điểm bài${promoNeed3(Math.min(TOP,t+1))?' và đúng ít nhất 2 câu mức 3':''} (bậc càng cao càng khó). Mỗi ngày thi tối đa ${PROMO_PER_DAY} lần. Trượt: thanh lùi ${PROMO_FAIL} điểm.</div>
     <div>• Thách Đấu: xếp hạng bằng <b>điểm phong độ</b> = trung bình ${PD_N} trận gần nhất, đánh nhiều không tăng điểm, chỉ đánh tốt mới tăng.</div>
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
-    <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được câu nào đúng, câu nào sai (không có đáp án), lưu câu và bấm <b>Hỏi thầy</b> nếu cần thầy giải thích. Câu sai trong Thi đấu không vào Làm lại câu sai.</div>
+    <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được từng câu kèm <b>đáp án đúng và lời giải</b> (Đấu 1–1: khi cả hai đã nộp). Vẫn chưa hiểu thì lưu câu và bấm <b>Hỏi thầy</b>. Câu sai trong Thi đấu không vào Làm lại câu sai.</div><div>• Câu em đã gặp ở trận trước chỉ ra lại khi em đã làm hết kho câu, và <b>không tính điểm</b>.</div>
     <div>• Có hơn ${NB_LOCK} câu sai (ở Hành trình, Ôn tập) chưa làm lại thì tạm khóa Thi đấu; làm lại đến khi còn không quá ${NB_UNLOCK} câu là mở lại.</div>
     <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi),ACC.khoi)} (đến ${TEN[ACC.khoi]?'chủ đề':'chương'} ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc ${TEN[ACC.khoi]?'chủ đề':'chương'} mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Dạng câu: trắc nghiệm, trả lời ngắn, đúng/sai, nối ý.</div></details>
    ${(P.prh||[]).length?`<h2 class="sect">Bài kiểm tra thăng hạng</h2><div class="tbox">${P.prh.slice(-4).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · lên ${TIERS[h.to].n} · ${h.pc}%</span><b class="${h.ok?'y':'n'}">${h.ok?'Đạt':'Chưa đạt'}</b></div>`).join('')}</div>`:''}
@@ -1100,50 +1100,21 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
   $('#rPromo')&&($('#rPromo').onclick=()=>{sfx.tap();startPromo()});
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
   $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()})}
-/* ---------- Thi đấu: xem lại bài làm sau khi nộp (thầy chốt 28/11/2026) ----------
-   Chỉ hiện câu nào đúng, câu nào sai và em đã chọn gì; KHÔNG hiện đáp án đúng, KHÔNG hiện lời giải.
-   Câu đúng/sai nhiều ý chấm cả câu (đúng hết mới ✅), không chấm từng ý. Bài làm gần nhất lưu trên máy (không gửi lên máy chủ). */
+/* ---------- Thi đấu: xem lại bài làm sau khi nộp ----------
+   Thầy chốt 04/12/2026 (thay quy định 28/11): nộp bài xong hiện câu đúng/sai, em đã chọn gì, ĐÁP ÁN ĐÚNG và LỜI GIẢI.
+   Đấu 1–1: chỉ hiện đáp án khi cả hai em đã nộp (phòng 'xong'), để em nộp trước không nhắn đáp án cho bạn.
+   Câu em đã gặp ở trận trước (máy chủ trả cu[i]) không tính điểm. Bài làm gần nhất lưu trên máy (không gửi lên máy chủ). */
 const RLK=()=>'ltt:rlast:'+(ACC&&ACC.id||'');
-function rankKeep(name){if(!G.log)return;store.set(RLK(),{name,at:new Date().toISOString(),log:G.log})}
+function rankKeep(name){if(!G.log)return;const cu=G.sv&&Array.isArray(G.sv.cu)?G.sv.cu:[];
+  store.set(RLK(),{name,at:new Date().toISOString(),log:G.log.map((x,i)=>cu[i]?{...x,cu:1}:x),phong:G.phong||null,mo:!G.phong})}
+function rankMo(id){const L=store.get(RLK(),null);if(L&&L.phong===id&&!L.mo){L.mo=true;store.set(RLK(),L)}} // client/dau.js: cả hai đã nộp
 const rankLast=()=>{const v=store.get(RLK(),null);return v&&Array.isArray(v.log)&&v.log.length?v:null};
-let rvOnlyWrong=false;
-// Phần em đã trả lời, không lộ đáp án: trắc nghiệm hiện các phương án và tô phương án em chọn; dạng khác hiện câu trả lời của em
-function myAnsHTML(q,ans){if(ans==null)return '<div class="va">Em chưa trả lời câu này.</div>';
-  if(q.type==='ex')return (q.opts||[]).map((o,i)=>`<div class="va${o.t===ans?' me':''}">${'ABCDEF'[i]}. ${tex(o.t)}${o.t===ans?' <b>← em chọn</b>':''}</div>`).join('');
-  if(q.type==='extf'){const a=String(ans).split('; ');return (q.items||[]).map((o,i)=>`<div class="va">${'abcdef'[i]}) ${tex(o.t)} — em chọn <b>${esc((a[i]||'').replace(/^[a-f]\) /,''))}</b></div>`).join('')}
-  if(q.type==='exfb')return `<div class="va me">Em ghi: <b>${tex(String(ans))}</b></div>`;
-  return `<div class="va me">Em trả lời: ${String(ans).split('; ').map(x=>tex(x)).join('<br>')}</div>`}
-const okMark=x=>x.ok?'<b class="y">✅ Đúng</b>':x.part?'<b class="n">❌ Đúng một phần</b>':x.ans==null?'<b class="n">❌ Chưa làm</b>':'<b class="n">❌ Sai</b>';
-function rankReview(){const L=rankLast();if(!L)return ranked();redoRv=true;show('redo');const nOk=L.log.filter(x=>x.ok).length;
-  const no=({x,i})=>x.q._no||i+1,rows=L.log.map((x,i)=>({x,i})).sort((a,b)=>no(a)-no(b)).filter(({x})=>!rvOnlyWrong||!x.ok); // số câu như thanh số câu trong trận (qNav)
-  $('#redoBody').innerHTML=`<div class="phead" style="--c:#7c5cff;--d:#5a3fd6"><b>Xem lại bài làm</b><span>${esc(L.name)} · ${new Date(L.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${nOk}/${L.log.length} câu đúng. Thi đấu không hiện đáp án: câu nào chưa hiểu, em lưu lại rồi bấm Hỏi thầy.</span></div>
-   <div class="seg"><button data-rw="0" class="${rvOnlyWrong?'':'on'}">Tất cả (${L.log.length})</button><button data-rw="1" class="${rvOnlyWrong?'on':''}">Chỉ câu sai (${L.log.length-nOk})</button></div>
-   ${rows.length?rows.map(({x,i})=>`<div class="tbox rvq"><div class="row2"><b>Câu ${no({x,i})}</b>${okMark(x)}</div><span class="tag tt">${esc(x.q.title||'')}</span>
-     <div class="stem">${tex(noiCT(x.q.stem))}</div><div class="vans">${myAnsHTML(x.q,x.ans)}</div>
-     <div class="srow"><button class="btn alt sv" data-rs="${i}">${bookmark(tdSaved(x.q))} ${tdSaved(x.q)?'Đã lưu':'Lưu câu này'}</button></div></div>`).join('')
-     :'<div class="empty"><p>Em đúng hết, không có câu sai nào. Giỏi lắm!</p></div>'}
-   <button class="btn" id="rvB">Về thi đấu</button>`;
-  typeset($('#redoBody'));
-  $$('#redoBody [data-rw]').forEach(b=>b.onclick=()=>{sfx.tap();rvOnlyWrong=b.dataset.rw==='1';rankReview()});
-  $$('#redoBody [data-rs]').forEach(b=>b.onclick=()=>{sfx.tap();const x=L.log[+b.dataset.rs];tdToggle(x);b.innerHTML=bookmark(tdSaved(x.q))+' '+(tdSaved(x.q)?'Đã lưu':'Lưu câu này')});
-  $('#rvB').onclick=()=>{sfx.tap();ranked()}}
-// Câu Thi đấu đã lưu: giữ cả câu (để gửi thầy khi Hỏi thầy) nhưng giao diện học sinh không bao giờ hiện đáp án, lời giải.
-const tdEntry=q=>Object.entries(P.saved||{}).find(([,s])=>s.td&&s.k===q.key&&s.q.stem===q.stem);
-const tdSaved=q=>!!tdEntry(q);
-function tdToggle(x){const ex=tdEntry(x.q);if(ex){delete P.saved[ex[0]];save();syncMine();return}
-  if(Object.keys(P.saved||{}).length>=60)return toast('Đã lưu tối đa 60 câu. Em bỏ bớt câu cũ nhé.');
-  P.saved[(x.q.key||'q')+'-'+Date.now().toString(36)]={k:x.q.key,title:x.q.title||'',q:x.q,td:1,ok:x.ok,part:x.part,ans:x.ans,at:new Date().toISOString()};
-  save();syncMine();toast(`${bookmark(true)}<span>Đã lưu vào <b>Làm lại câu sai › Đã lưu</b>. Mở câu đó để bấm <b>Hỏi thầy</b>.</span>`)}
-function viewTd(id){const s=P.saved[id];if(!s)return;
-  overlay(`<div class="viewq"><span class="tag tt">Thi đấu · ${esc(s.title)}</span><div class="row2" style="margin-top:6px"><span></span>${okMark(s)}</div><div class="stem">${tex(noiCT(s.q.stem))}</div><div class="vans">${myAnsHTML(s.q,s.ans)}</div>
-    <p class="tnote">Câu Thi đấu không kèm đáp án. ${s.asked?'Em đã hỏi thầy câu này, thầy sẽ chữa trên lớp.':'Chưa hiểu thì bấm <b>Hỏi thầy</b>, thầy sẽ giải thích.'}</p>
-    ${s.asked?'':`<textarea class="name ta" id="hqN" maxlength="300" placeholder="Em vướng ở đâu? (không bắt buộc)"></textarea>`}</div>
-    ${s.asked?'':'<button class="btn" id="hqS">Hỏi thầy</button>'}<button class="btn alt" id="vD">Bỏ lưu</button><button class="btn alt" id="vC">Đóng</button>`);
-  $('#vC').onclick=closeOvl;$('#vD').onclick=()=>{delete P.saved[id];save();syncMine();closeOvl();redo()};
-  $('#hqS')&&($('#hqS').onclick=async()=>{const b=$('#hqS');if(b.disabled)return;sfx.tap();b.disabled=true;b.textContent='Đang gửi…';
-    const {raw,...q}=s.q,snap={...q,my:s.ans,ok:s.ok,thidau:1}; // my: câu trả lời của em (ans là đáp số đúng của câu điền số)
-    try{await DB.collection('reports').doc().set({tid:q.tid,qkey:q.key,kind:'khac',hoi:true,note:$('#hqN').value,snap});s.asked=new Date().toISOString();save();syncMine();closeOvl();sfx.ok();toast('Đã gửi câu hỏi cho thầy. Thầy sẽ giải thích cho em!');redo()}
-    catch(e){b.disabled=false;b.textContent='Hỏi thầy';toast(esc(e.message||'Chưa gửi được, em thử lại.'))}})}
+// Xem lại bài làm Thi đấu, câu Thi đấu đã lưu: client/xem-lai.js gói thành public/xem-lai.js, chỉ tải khi em bấm xem (giữ app nhẹ)
+let XL_P=null;
+function loadXL(){if(window.__xlOK)return Promise.resolve();
+  return XL_P||(XL_P=fetch('/xem-lai.js?v=@@XLV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được bài làm');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=xem-lai.js')}).catch(e=>{XL_P=null;throw e}))}
+const xlLoi=e=>msgBox('Chưa mở được',esc(e.message||'Lỗi kết nối'));
+function rankReview(){if(!rankLast())return ranked();loadXL().then(()=>rvXem()).catch(xlLoi)}
 /* Thi đấu: không lặp câu với cùng một người chơi.
    P.rseen[key] = "số trận|mã đề đã ra" — ưu tiên câu chưa gặp; câu có tham số gặp lại thì bắt buộc đổi số;
    câu cố định đã gặp chỉ dùng khi kho cạn, và lấy câu gặp lâu nhất. */
@@ -1237,11 +1208,12 @@ function promoFinish(nOk,tm){const {from,to}=G.promo,T=TIERS[to];let r;
     P.tier=to;P.lp=Math.max(P.lp||0,TIER_LP[to]);P.shield=SHIELD;P.prw=[];if(to===TOP)P.tdh=[]}
   else P.lp=Math.max(TIER_LP[from],(P.lp||0)-PROMO_FAIL)}
   const s=bumpStreak();save();syncMine();checkAch();if(r.pass){sfx.win();confetti(200,.3)}
-  overlay(`${emblem(r.pass?to:from,90)}<h2>${r.pass?'Lên '+T.n+'!':'Chưa đạt'}</h2>
-    <div class="lpd ${r.pass?'up':'down'}">${r.pc}%</div><p>Cần ${Math.round(promoPass(to)*100)}%${r.need3?` và ${r.need3} câu mức 3 đúng (em đúng ${G.ok3||0})`:''}</p>
-    <div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>
-    <p style="font-size:14px">${r.pass?`Chúc mừng em! 5 trận tới em được bảo vệ, không bị tụt bậc.`:`Thanh tiến trình lùi ${PROMO_FAIL} điểm. Xem lại câu sai, đánh thêm trận cho đầy thanh rồi thi lại nhé.`}</p>${streakLine(s)}
-    <button class="btn alt" id="rRv">Xem lại bài làm (${nOk} đúng · ${G.qs.length-nOk} sai)</button><button class="btn" id="r3">Về thi đấu</button>${r.pass?'<button class="btn alt" id="r2">Bảng xếp hạng</button>':''}`);
+  const kt=r.khongTinh,nD=G.log.filter(x=>x.ok).length;
+  overlay(`${emblem(r.pass?to:from,90)}<h2>${kt?'Bài không tính':r.pass?'Lên '+T.n+'!':'Chưa đạt'}</h2>
+    ${kt?'':`<div class="lpd ${r.pass?'up':'down'}">${r.pc}%</div><p>Cần ${Math.round(promoPass(to)*100)}%${r.need3?` và ${r.need3} câu mức 3 đúng (em đúng ${G.ok3||0})`:''}</p>`}
+    <div class="stat"><div><b>${nOk}/${G.sv?G.sv.n:G.qs.length}</b>câu đúng</div>${tm}</div>
+    <p style="font-size:14px">${kt?'Em đã gặp hết các câu của bài này nên bài không tính, thanh tiến trình giữ nguyên. Chờ thầy thêm câu mới rồi thi lại nhé.':r.pass?`Chúc mừng em! 5 trận tới em được bảo vệ, không bị tụt bậc.`:`Thanh tiến trình lùi ${PROMO_FAIL} điểm. Xem lại câu sai, đánh thêm trận cho đầy thanh rồi thi lại nhé.`}</p>${streakLine(s)}
+    <button class="btn alt" id="rRv">Xem lại bài làm (${nD} đúng · ${G.qs.length-nD} sai)</button><button class="btn" id="r3">Về thi đấu</button>${r.pass?'<button class="btn alt" id="r2">Bảng xếp hạng</button>':''}`);
   rankKeep('Bài kiểm tra lên '+T.n);$('#rRv').onclick=()=>{closeOvl();rankReview()};
   $('#r3').onclick=()=>{closeOvl();ranked()};$('#r2')&&($('#r2').onclick=()=>{closeOvl();boardT=null;board()})}
 let boardT=null,boardTab='rank',boardK='mine';
@@ -1796,15 +1768,16 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
     t0=tierMe();const mx=G.qs.reduce((s,q)=>s+RANK_PTS[Math.min(3,q.level||0)]*(1+RANK_SPEED),0);RD=rankDelta({score:G.score,max:mx,correct:nOk,n:G.qs.length,tier:t0});
     const A=applyMatch({tier:t0,lp:before,shield:P.shield||0},RD.d);P.tier=A.tier;P.lp=A.lp;P.shield=A.shield;d=P.lp-before;
     if(t0>=TOP&&!A.down)P.tdh=[...(P.tdh||[]),Math.round(1000*Math.min(1,G.score/mx))/1000].slice(-PD_N);
-    P.matches=(P.matches||0)+1;P.hist=[...(P.hist||[]),{at:new Date().toISOString(),s:G.score,c:nOk,n:G.qs.length,d}].slice(-20)}const cvN=addCV(cvTran(nOk,G.qs.length),1);
+    P.matches=(P.matches||0)+1;P.hist=[...(P.hist||[]),{at:new Date().toISOString(),s:G.score,c:nOk,n:G.qs.length,d}].slice(-20)}const cvN=addCV(cvTran(nOk,G.sv?G.sv.n:G.qs.length),1);
     const s=bumpStreak();save();syncMine();checkAch();const t1=P.tier,full=barFull(t1,P.lp);if(full&&!barFull(t0,before)){sfx.win();confetti(120,.3)}
     if(G.phong)return dauSauNop({d,cv:cvN}); // Đấu 1–1 (client/dau.js): chờ bạn nộp rồi công bố
-    overlay(`${emblem(t1,90)}<h2>${t1<t0?'Xuống '+TIERS[t1].n:full?'Đầy thanh!':d>0?'Thắng điểm!':'Cố lên!'}</h2>
+    const kt=G.sv&&G.sv.khongTinh,nCu=G.sv&&Array.isArray(G.sv.cu)?G.sv.cu.filter(Boolean).length:0;
+    overlay(`${emblem(t1,90)}<h2>${kt?'Trận không tính điểm':t1<t0?'Xuống '+TIERS[t1].n:full?'Đầy thanh!':d>0?'Thắng điểm!':'Cố lên!'}</h2>${kt?'<p class="tnote">Em đã làm hết kho câu, các câu trận này em đều gặp rồi nên không tính điểm. Chờ thầy thêm câu mới nhé.</p>':nCu?`<p class="tnote">${nCu} câu em đã gặp trước đây không tính điểm.</p>`:''}
       <div class="lpd ${d>=0?'up':'down'}">${d>=0?'+':''}${d} điểm</div><p>${TIERS[t1].n} · ${t1>=TOP?'Phong độ '+pdOf(P.tdh):'thanh tiến trình '+barPct(t1,P.lp)+'%'}</p>
       ${full?`<p class="tnote">Thanh tiến trình đã đầy: làm bài kiểm tra để lên <b>${TIERS[t1+1].n}</b>.</p>`:''}${t1<t0?`<p class="tnote">Thanh tiến trình tụt dưới mốc ${TIERS[t0].n}. Đầy thanh lại thì thi để lên lại nhé.</p>`:''}
-      <div class="stat"><div><b>${G.score}</b>điểm trận</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>
+      <div class="stat"><div><b>${G.score}</b>điểm trận</div><div><b>${nOk}/${G.sv?G.sv.n:G.qs.length}</b>câu ${nCu?'tính điểm ':''}đúng</div>${tm}</div>
       <p style="font-size:14px">${sb?`Xong sớm, thưởng thời gian <b>+${sb}</b> điểm trận. `:''}${RD.bonus?`Thưởng chính xác <b>+${RD.bonus}</b>. `:''}</p>${streakLine(s)}
-      ${rankLock()?`<p class="tnote">Em đang có hơn ${NB_LOCK} câu sai chưa làm lại. Làm lại đến khi còn không quá ${NB_UNLOCK} câu để mở lại Thi đấu.</p><button class="btn" id="r4">Làm lại câu sai</button>`:full?'<button class="btn" id="r3b">Làm bài kiểm tra</button>':'<button class="btn" id="r1">Trận nữa</button>'}<button class="btn alt" id="rRv">Xem lại bài làm (${nOk} đúng · ${G.qs.length-nOk} sai)</button><button class="btn alt" id="r2">Bảng xếp hạng</button><button class="btn alt" id="r3">Về thi đấu</button>`);
+      ${rankLock()?`<p class="tnote">Em đang có hơn ${NB_LOCK} câu sai chưa làm lại. Làm lại đến khi còn không quá ${NB_UNLOCK} câu để mở lại Thi đấu.</p><button class="btn" id="r4">Làm lại câu sai</button>`:full?'<button class="btn" id="r3b">Làm bài kiểm tra</button>':'<button class="btn" id="r1">Trận nữa</button>'}<button class="btn alt" id="rRv">Xem lại bài làm và đáp án</button><button class="btn alt" id="r2">Bảng xếp hạng</button><button class="btn alt" id="r3">Về thi đấu</button>`);
     rankKeep('Trận đấu');$('#rRv').onclick=()=>{closeOvl();rankReview()};
     $('#r1')&&($('#r1').onclick=()=>{closeOvl();startRank()});$('#r3b')&&($('#r3b').onclick=()=>{closeOvl();ranked()});$('#r4')&&($('#r4').onclick=()=>{closeOvl();redoTab='sai';redo()});$('#r2').onclick=()=>{closeOvl();boardT=null;board()};$('#r3').onclick=()=>{closeOvl();ranked()};return}
   if(G.mode==='de'){qev('de');const t=G.t,k=key(t,0),pc=Math.round(nOk/G.qs.length*100),st=pc>=90?3:pc>=70?2:pc>=50?1:0;

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { RANK_TYPES } from '../lib/rank.js';
 
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const app = R('client/app.js'), q2 = R('client/q2.js');
+const app = R('client/app.js') + R('client/xem-lai.js'), q2 = R('client/q2.js'); // xem lại bài làm tách ra client/xem-lai.js
 
 test('thanh số câu: ba trạng thái, bấm được mọi câu trừ câu đang làm', () => {
   assert.match(app, /if\(G\.mode==='rank'\)qNav\(\);else/);

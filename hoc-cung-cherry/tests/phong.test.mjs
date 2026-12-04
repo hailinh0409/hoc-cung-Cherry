@@ -331,3 +331,36 @@ test('trận kẹt "đang chấm": quá hạn thì chấm lại, không cộng h
   await nopBai(db, hs.an, { id: sa.id, ans: [] }, T0 + DEM + 31000);
   assert.ok((await db.from('ltt_phong').select('kq_chu').eq('id', id).maybeSingle()).data.kq_chu, 'phòng có lại kết quả');
 });
+
+test('câu đã gặp (kho đã cạn) không tính điểm; Đấu 1–1 vẫn so điểm trên cả bộ câu', async () => {
+  const { db, hs } = await coSo();
+  const daGap = keys => ghiHoSo(db, 'an', d => ({ ...d, rseen: Object.fromEntries(keys.map(k => [k, '0|x'])) }), T0);
+  const lp = async () => (await db.from('ltt_players').select('data').eq('account_id', 'an').maybeSingle()).data.data.lp || 0;
+  const dsOf = st => st.qs.map(x => ({ tid: x.tid, key: x.key }));
+  // em đã gặp cả kho: trận vẫn ra nhưng không cộng, không trừ
+  await daGap(Q.map(x => x.q.key));
+  const st = await batDau(db, hs.an, { kind: 'rank' }, T0);
+  const lp0 = await lp();
+  const r = await nopBai(db, hs.an, { id: st.id, ans: dapAn(st, dsOf(st), true) }, T0 + 60000);
+  assert.equal(r.khongTinh, true); assert.equal(r.d, 0); assert.equal(r.n, 0); assert.ok(r.cu.every(Boolean));
+  assert.ok(r.ok.every(x => x === true), 'vẫn chấm từng câu để em xem lại');
+  assert.equal(await lp(), lp0);
+  // gặp một phần: chỉ câu mới tính điểm
+  const st2 = await batDau(db, hs.an, { kind: 'rank' }, T0 + 100000);
+  const t2 = (await db.from('ltt_tran').select('qs').eq('id', st2.id).maybeSingle()).data.qs;
+  await db.from('ltt_tran').update({ qs: t2.map((x, i) => i < 4 ? { ...x, cu: undefined } : x) }).eq('id', st2.id);
+  const r2 = await nopBai(db, hs.an, { id: st2.id, ans: dapAn(st2, dsOf(st2), true) }, T0 + 160000);
+  assert.equal(r2.n, 4); assert.equal(r2.nOk, 4); assert.ok(r2.d > 0); assert.equal(r2.cu.filter(Boolean).length, 6);
+  // Đấu 1–1: An đã gặp hết, Bình chưa gặp; cả hai đúng hết thì so điểm cả bộ (An không thua vì câu không tính)
+  const { id } = await tao(db, hs.an, T0 + 200000);
+  await vao(db, hs.binh, id, T0 + 200000);
+  await batDauPhong(db, hs.an, id, T0 + 200000);
+  const s = await trangThai(db, hs.an, id, T0 + 200100);
+  const sa = await batDau(db, hs.an, { kind: 'rank', phong: id, qs: s.qs }, T0 + 200000 + DEM);
+  const sb = await batDau(db, hs.binh, { kind: 'rank', phong: id, qs: s.qs }, T0 + 200000 + DEM);
+  const ra = await nopBai(db, hs.an, { id: sa.id, ans: dapAn(sa, s.qs, true) }, T0 + 200000 + DEM + 60000);
+  await nopBai(db, hs.binh, { id: sb.id, ans: dapAn(sb, s.qs, true) }, T0 + 200000 + DEM + 60000);
+  assert.equal(ra.khongTinh, true);
+  const kq = await trangThai(db, hs.an, id, T0 + 200000 + DEM + 61000);
+  assert.equal(kq.chu.kq.score, kq.khach.kq.score); assert.equal(kq.chu.kq.nOk, 10); assert.equal(kq.thang, 'hoa');
+});

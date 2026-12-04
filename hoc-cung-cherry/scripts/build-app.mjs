@@ -75,6 +75,13 @@ Object.assign(window,{${topNames(dauJs).join(',')}});window.__dauOK=1;
 `, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@DAUV@@', createHash('sha1').update(dau).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/dau.js', import.meta.url), dau);
+// Xem lại bài làm Thi đấu (client/xem-lai.js): file riêng public/xem-lai.js, chỉ tải khi em bấm xem (client/app.js loadXL)
+const xlJs = R('client/xem-lai.js');
+const xl = transformSync(xlJs + `
+Object.assign(window,{${topNames(xlJs).join(',')}});window.__xlOK=1;
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@XLV@@', createHash('sha1').update(xl).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/xem-lai.js', import.meta.url), xl);
 const hmDir = new URL('../public/hm/', import.meta.url);
 rmSync(hmDir, { recursive: true, force: true }); mkdirSync(hmDir, { recursive: true });
 for (const [f, code] of Object.entries(HM.tep)) writeFileSync(new URL(f + '.js', hmDir), code);

@@ -126,10 +126,12 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
     keys.add(x.key);
   }
   const bai = await taiBai(db, [...new Set(ds.map(x => x.tid))], khoi);
+  // Câu em đã gặp ở trận trước (đã xem đáp án sau khi nộp): vẫn ra khi kho đã cạn nhưng không tính điểm (thầy chốt 04/12/2026)
+  const rs = acc.role === 'student' && P.rseen && typeof P.rseen === 'object' ? P.rseen : {};
   const qs = ds.map(x => {
     const c = bai.get(x.tid)?.get(x.key);
     if (!c) throw loi('Có câu không thuộc kho Thi đấu của khối em. Em tải lại app rồi thử lại nhé.');
-    return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type };
+    return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...(rs[x.key] != null ? { cu: 1 } : {}) };
   });
   // Đề không được dễ hơn cơ cấu của bậc quá nhiều (máy được mượn câu mức liền kề khi kho mỏng)
   const pts = a => a.reduce((s, q) => s + RANK_PTS[q.level], 0), muon = want.reduce((s, k, i) => s + k * RANK_PTS[i], 0);
@@ -171,8 +173,9 @@ async function cham(db, acc, body, T, gv, hs, now) {
   const qs = T.qs.map((x, i) => { const a = ans[i] || {}, k = Number.isInteger(a.k) && a.k >= 0 && a.k < SO_LAN_DOI ? a.k : 0; return { x, k, a: tre ? null : a.a }; });
   const bai = await taiBai(db, [...new Set(T.qs.map(x => x.tid))], hs ? acc.khoi : gv.khoi);
   const de = qs.map(({ x, k }) => { const c = bai.get(x.tid)?.get(x.key); return c ? dung({ ...c, seed: x.seed }, k) : { level: x.level, type: x.type, bo: true }; });
-  // Câu thầy vừa xoá/sửa mất trong lúc trận đang diễn ra: không tính (không cộng, không trừ)
-  const giu = de.map((q, i) => !q.bo ? i : -1).filter(i => i >= 0);
+  // Không tính (không cộng, không trừ): câu thầy vừa xoá/sửa mất trong lúc trận đang diễn ra; câu em đã gặp ở trận trước
+  const conLai = de.map((q, i) => !q.bo ? i : -1).filter(i => i >= 0), giu = conLai.filter(i => !T.qs[i].cu);
+  const cu = T.qs.map((x, i) => !!x.cu && !de[i].bo);
   const kq = qs.map(({ a }, i) => de[i].bo ? null : chamCau(de[i], a));
   // Tính kết quả từ hồ sơ P0. Học sinh: tính ngay trong lượt ghi hồ sơ (lib/ho-so.js), có lượt ghi khác chen vào thì
   // tính lại trên bản hồ sơ mới nhất, không đè mất phần vừa lưu.
@@ -180,7 +183,10 @@ async function cham(db, acc, body, T, gv, hs, now) {
   const tinh = P0 => {
     const dsQ = giu.map(i => de[i]), dsKq = giu.map(i => kq[i]);
     const at = new Date(now).toISOString();
-    if (T.kind === 'promo') {
+    if (!giu.length) { // cả trận toàn câu đã gặp: không cộng, không trừ, không tính lượt thi thăng hạng
+      r = { score: 0, sb: 0, bonus: 0, nOk: 0, n: 0, d: 0, t0: T.tier, tier: tierOfP(P0), lp: P0.lp || 0, shield: P0.shield || 0, tdh: P0.tdh || [], pass: false, khongTinh: true };
+      doi = { matches: (P0.matches || 0) + 1, hist: P0.hist || [], prh: P0.prh || [], gct: P0.gct || {}, ...(P0.pr ? { pr: P0.pr } : {}) };
+    } else if (T.kind === 'promo') {
       r = tinhPromo({ qs: dsQ, kq: dsKq, P: { ...P0, tier: T.tier }, to: T.promo_to, quit: !!body.quit });
       const today = vnDay(now), ses = seasonName(vnDay(now)), gct = { ...(P0.gct || {}) };
       r.moiBac = r.pass && T.promo_to > (gct[ses] || 0);
@@ -205,7 +211,12 @@ async function cham(db, acc, body, T, gv, hs, now) {
     return { ...P0, ...doi, rseen: ghiDaGap(P0.rseen, P0.matches || 0, gap), trx: [...trx, T.id].slice(-10) };
   }, now);
   else tinh(gv.P || {});
-  const result = { ...r, kind: T.kind, ok: kq, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
+  const result = { ...r, kind: T.kind, ok: kq, cu, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
+  // Đấu 1–1: hai em làm cùng bộ câu nên so điểm trên cả bộ (kể cả câu đã gặp), thắng/thua chỉ để thống kê
+  if (T.phong) {
+    const t = tinhTran({ qs: conLai.map(i => de[i]), kq: conLai.map(i => kq[i]), leftFrac: tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot), P: { tier: T.tier } });
+    result.dau = { score: t.score, nOk: t.nOk, n: t.n };
+  }
   await db.from('ltt_tran').update({ done: 1, result }).eq('id', T.id);
   if (T.phong) await phongNop(db, T.phong, T.id, result, now); // trận Đấu 1–1: ghi kết quả vào phòng
   return result;

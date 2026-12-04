@@ -206,7 +206,8 @@ export async function phongNop(db, phongId, tranId, result, now = Date.now()) {
   const { data: R } = await db.from('ltt_phong').select('*').eq('id', phongId).maybeSingle();
   const v = R && R.tt === 'dang' ? (R.tran_chu === tranId ? 'chu' : R.tran_khach === tranId ? 'khach' : null) : null;
   if (!v) return;
-  const kq = { score: result.score || 0, nOk: result.nOk || 0, n: result.n || 0, giay: result.giay ?? null, bo: !!result.tre };
+  const d = result.dau || result; // điểm trên cả bộ câu (lib/thi-dau.js cham)
+  const kq = { score: d.score || 0, nOk: d.nOk || 0, n: d.n || 0, giay: result.giay ?? null, bo: !!result.tre };
   await db.from('ltt_phong').update({ ['kq_' + v]: kq }).eq('id', R.id);
   await chot(db, { ...R, ['kq_' + v]: kq }, now);
 }
