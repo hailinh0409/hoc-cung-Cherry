@@ -27,8 +27,8 @@ function avatarAnh(n,sz,eq,vip){eq=eq||{};const it=k=>eq[k]&&ITEM[eq[k]];
  const nenSvg=!mb&&bg?`<svg viewBox="0 0 100 100">${bg.svg()}</svg>`:'';
  const khung=mf?`<img class="k" src="${AVA_DIR}khung/${mf[0][0]}.webp" style="${avaF(avaLoc(mf[0],mf[1])).slice(1)}" alt="">`:fr?`<svg class="k0" viewBox="0 0 100 100">${fr.svg()}</svg>`:'';
  return `<span class="ava avx" style="width:${sz}px;height:${sz}px"><span class="c" style="${nen}">${nenSvg}<span class="i">${h}</span></span>${khung}${vip?avaVip(sz):''}</span>`}
-/* huy hiệu học sinh CLB (tài khoản miễn phí không có): to thì ★ CLB, nhỏ thì ngôi sao vàng ở góc trên phải */
-const avaVip=sz=>sz>=56?`<i class="vip" style="font-size:${Math.round(sz*.13)}px">★ CLB</i>`:`<i class="vip vs" style="width:${Math.round(sz*.36)}px;height:${Math.round(sz*.36)}px;font-size:${Math.round(sz*.24)}px">★</i>`;
+/* huy hiệu học sinh CLB (tài khoản miễn phí không có): ngôi sao vàng ở góc trên phải, không che trang phục */
+const avaVip=sz=>{const d=Math.max(14,Math.round(sz*.3));return `<i class="vip" style="width:${d}px;height:${d}px;font-size:${Math.round(d*.66)}px">★</i>`};
 /* chặn avatar() cũ: số >= 12 là bạn mới. Thầy bỏ avatar con vật (01/12/2026, con vật để dành làm pet):
    em nào còn số 0..11 (con vật cũ, kể cả tài khoản mới mặc định 0) thì hiện một bạn mới tương ứng. avatarConVat giữ cho pet sau này. */
 const avatarConVat=avatar,AVA_SO=8;/* số 0..11 cũ đổi sang a1..a8 như trước, thêm bạn mới cũng không đổi */
@@ -39,7 +39,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>.avx{position:relative;disp
 .avx .c>svg{position:absolute;top:0;left:0;width:100%;height:100%}.avx .i{position:absolute;left:5%;top:10%;width:90%;height:90%}
 .avx img{position:absolute;display:block;pointer-events:none}.avx .b{left:0;top:0;width:100%;height:100%}
 .avx .k{left:-4%;top:-4%;width:108%;height:108%}.avx .k0{position:absolute;top:0;left:0;width:100%;height:100%}
-.avx .vip{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);font-style:normal;font-weight:800;line-height:1;white-space:nowrap;letter-spacing:.03em;color:#5a3a00;background:linear-gradient(#ffe27a,#f5b324);border:1.5px solid #fff;border-radius:999px;padding:.28em .6em;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.avx .vs{left:auto;right:-4%;top:-4%;bottom:auto;transform:none;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;border-width:1.5px}</style>`);
+.avx .vip{position:absolute;right:-3%;top:-3%;display:flex;align-items:center;justify-content:center;font-style:normal;line-height:1;color:#fff;background:linear-gradient(#ffe27a,#f5b324);border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.3)}</style>`);
 /* học sinh CLB: chính em thì theo ACC, bạn khác thì theo hồ sơ (tài khoản tự đăng ký có ngoaiClb) */
 const laCLB=p=>!!p&&(p===P||(ACC&&p.id===ACC.id)?avaCLB():!p.ngoaiClb);
