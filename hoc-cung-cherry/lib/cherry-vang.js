@@ -46,5 +46,8 @@ export const cvRaMat = best => Math.min(90, 3 * Math.max(0, Math.floor(best || 0
 export const cvKhoiMuc = soBan => Math.max(CV_KHOI_MIN, CV_KHOI_CAU * soBan);
 // Đề ôn tập lần đầu
 export const cvDe = pc => CV.de + (pc >= 80 ? CV.de80 : 0);
+// Đề ôn tự luận dạng chat, lần đầu làm trọn (thầy chốt 04/12/2026): theo tỉ lệ ⭐ của chính em (⭐ đạt / ⭐ tối đa),
+// không xếp hạng giữa các em. Từ 90% được 3, từ 70% được 2, làm trọn đề được 1.
+export const cvTL = pc => (pc >= 90 ? 3 : pc >= 70 ? 2 : 1);
 // Tổng số gợi ý tự luận đã mở (P.tlh: {mã câu: số gợi ý})
 export const cvSoGoiY = tlh => Object.values(tlh || {}).reduce((s, c) => s + (Number(c) || 0), 0);

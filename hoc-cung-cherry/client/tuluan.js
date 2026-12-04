@@ -60,7 +60,7 @@ export function renderTuLuan(root, topic, options = {}) {
     <div class="tl-foot"></div></div>`;
   const $q = s => root.querySelector(s);
   const feed = $q('.tl-feed'), foot = $q('.tl-foot'), pin = $q('.tl-pin'), pinFig = $q('.tl-pinfig');
-  let xp = 0, last = '', curFig = '', first = 0, nGuess = 0;
+  let xp = 0, last = '', curFig = '', first = 0, nGuess = 0, figOn = false, deNow = null;
   const lines = [];
   const typeset = node => {
     if (options.typeset) return Promise.resolve(options.typeset(node)).then(scroll);
@@ -107,7 +107,8 @@ export function renderTuLuan(root, topic, options = {}) {
       foot.appendChild(btn);
     });
   }
-  function askNum() {
+  // alt: chữ của nút phụ (vd. "Tớ bí rồi"); bấm nút phụ trả về { bi: true }
+  function askNum(alt) {
     return new Promise(res => {
       const col = turn('c'), w = document.createElement('div'); w.className = 'tl-num';
       w.innerHTML = '<input inputmode="decimal" autocomplete="off" placeholder="Nhập đáp số, ví dụ 3/2" aria-label="Đáp số">'; col.appendChild(w); scroll();
@@ -115,6 +116,8 @@ export function renderTuLuan(root, topic, options = {}) {
       inp.oninput = () => { btn.disabled = !inp.value.trim(); };
       const go = () => { if (root._tlRun !== run || !inp.value.trim()) return; inp.disabled = true; foot.innerHTML = ''; res({ raw: inp.value.trim(), v: tlNum(inp.value) }); };
       btn.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); }; foot.appendChild(btn);
+      if (alt) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tl-go alt'; b.innerHTML = alt;
+        b.onclick = () => { if (root._tlRun !== run) return; sfx.tap?.(); inp.disabled = true; foot.innerHTML = ''; res({ bi: true }); }; foot.appendChild(b); }
       setTimeout(() => inp.focus({ preventScroll: true }), 60);
     });
   }
@@ -140,7 +143,7 @@ export function renderTuLuan(root, topic, options = {}) {
     return false;
   }
   function setFig(code) {
-    if (!g.tikz || !code || code === curFig) return; curFig = code; pinFig.innerHTML = figOf(code);
+    if (!(g.tikz || figOn) || !code || code === curFig) return; curFig = code; pinFig.innerHTML = figOf(code);
     if (!pin.hidden) { pin.classList.remove('flash'); void pin.offsetWidth; pin.classList.add('flash'); }
   }
   const solCard = (body, why) => `<div class="tl-sol"><span class="tl-lb">✍️ Trình bày trong vở</span>${tlPara(body)}${why ? `<details><summary>Vì sao?</summary><p>${tlText(why)}</p></details>` : ''}</div>`;
@@ -153,7 +156,7 @@ export function renderTuLuan(root, topic, options = {}) {
     s.onclick = e => { if (e.target === s || e.target.closest('.tl-close')) s.remove(); }; root.querySelector('.tl').appendChild(s); typeset(s);
   }
   $q('.tl-x').onclick = () => { root._tlRun++; options.onClose?.(); };
-  $q('[data-de]').onclick = () => sheet('Đề bài', `<div>${tlText(g.de)}</div>${g.full ? `<div class="tl-figcard">${figOf(g.full)}</div>` : ''}`);
+  $q('[data-de]').onclick = () => sheet('Đề bài', deNow ?? `<div>${tlText(g.de)}</div>${g.full ? `<div class="tl-figcard">${figOf(g.full)}</div>` : ''}`);
   $q('[data-sol]').onclick = () => sheet('Tờ lời giải', sheetSol());
   $q('[data-small]').onclick = e => { const s = pin.classList.toggle('small'); e.target.textContent = s ? 'Phóng vừa' : 'Thu nhỏ'; };
   $q('[data-big]').onclick = () => { const d = document.createElement('div'); d.className = 'tl-big'; d.innerHTML = `<button type="button" class="tl-close" aria-label="Đóng">×</button>${figOf(curFig)}`;
@@ -235,6 +238,36 @@ export function renderTuLuan(root, topic, options = {}) {
     if (k === 0) { root._tlRun++; options.onClose?.(); } else renderTuLuan(root, topic, { ...options, start: 0, firstTime: false, mode: 'buoc' });
   }
 
+  // Một bước giải: Cherry nêu mục tiêu, hướng → học sinh viết vở (bí thì gợi ý) → câu kiểm tra → so với trình bày mẫu.
+  // cfg: gain [đúng lần 1, lần 2] của \kiemtra, free = ⭐ khi bước không có câu hỏi, hint = ⭐ trừ mỗi gợi ý
+  const STEP_MAU = { gain: [10, 4], free: 3, hint: 2 };
+  async function step(it, label, cauName, cfg) {
+    setFig(it.frame);
+    if ((g.tikz || figOn) && pin.hidden) pin.hidden = false;
+    await cherry(`<span class="tl-step">${label}</span><br><b>${tlText(it.goal)}</b>${it.lead ? `<p>${tlText(it.lead)}</p>` : ''}`);
+    await cherry('Cậu viết bước này vào vở nhé. Xong thì bấm <b>Tớ viết xong</b>.');
+    const ladder = it.hints && it.hints.length ? it.hints : (it.why ? [it.why] : []);
+    let h = 0, shown = false;
+    for (;;) {
+      const opts = [{ t: 'Tớ viết xong ✍️' }];
+      if (h < ladder.length) opts.push({ t: `${h ? 'Vẫn bí' : 'Tớ bí rồi'} · −${cfg.hint}⭐`, alt: 1 }); else opts.push({ t: 'Cho tớ xem bước này', alt: 1 });
+      const k = await buttons(opts);
+      if (k === 0) { me('Tớ viết xong rồi!'); break; }
+      if (h >= ladder.length) { me('Cho tớ xem bước này'); shown = true; break; }
+      me(h ? 'Vẫn bí…' : 'Tớ bí rồi…'); setXP(-cfg.hint);
+      await cherry(`💡 <b>Gợi ý ${h + 1}:</b> ${tlText(ladder[h])}`, 'hint'); h++;
+    }
+    lines.push({ cau: cauName, body: it.body });
+    if (shown) {
+      await cherry('Không sao, bước này trình bày thế này nhé. Cậu chép vào vở rồi đọc lại xem vì sao lại viết như vậy:');
+      block(solCard(it.body, it.why)); await buttons([{ t: 'Tớ chép xong rồi' }]); me('Tớ chép xong rồi!'); return;
+    }
+    if (it.check) await check(it.check, cfg.gain);
+    else { setXP(cfg.free); await cherry(`Bước này không có câu hỏi, cậu được +${cfg.free}⭐ vì đã tự viết.`); }
+    await cherry('Cậu so vở của mình với cách trình bày này nhé:');
+    block(solCard(it.body, it.why)); await buttons([{ t: 'Tiếp tục' }]);
+  }
+
   async function play(start) {
     const bar = $q('.tl-prog b');
     await cherry(`Chào ${tlEsc(name)}! Hôm nay tụi mình giải bài này cùng nhau nhé. Cậu đọc kỹ đề trước đã.`);
@@ -273,30 +306,7 @@ export function renderTuLuan(root, topic, options = {}) {
       } else if (it.k === 'nhanxet') {
         await cherry(`<b>Nhận xét.</b> ${tlPara(it.body)}`);
       } else if (it.k === 'buocgiai') {
-        no++; setFig(it.frame);
-        if (g.tikz && pin.hidden) pin.hidden = false;
-        await cherry(`<span class="tl-step">Bước ${no}${totStep[c] ? '/' + totStep[c] : ''}</span><br><b>${tlText(it.goal)}</b>${it.lead ? `<p>${tlText(it.lead)}</p>` : ''}`);
-        await cherry('Cậu viết bước này vào vở nhé. Xong thì bấm <b>Tớ viết xong</b>.');
-        const ladder = it.hints && it.hints.length ? it.hints : (it.why ? [it.why] : []);
-        let h = 0, shown = false;
-        for (;;) {
-          const opts = [{ t: 'Tớ viết xong ✍️' }];
-          if (h < ladder.length) opts.push({ t: h ? 'Vẫn bí · −2⭐' : 'Tớ bí rồi · −2⭐', alt: 1 }); else opts.push({ t: 'Cho tớ xem bước này', alt: 1 });
-          const k = await buttons(opts);
-          if (k === 0) { me('Tớ viết xong rồi!'); break; }
-          if (h >= ladder.length) { me('Cho tớ xem bước này'); shown = true; break; }
-          me(h ? 'Vẫn bí…' : 'Tớ bí rồi…'); setXP(-2);
-          await cherry(`💡 <b>Gợi ý ${h + 1}:</b> ${tlText(ladder[h])}`, 'hint'); h++;
-        }
-        lines.push({ cau: cauName, body: it.body });
-        if (shown) {
-          await cherry('Không sao, bước này trình bày thế này nhé. Cậu chép vào vở rồi đọc lại xem vì sao lại viết như vậy:');
-          block(solCard(it.body, it.why)); await buttons([{ t: 'Tớ chép xong rồi' }]); me('Tớ chép xong rồi!'); continue;
-        }
-        if (it.check) await check(it.check, [10, 4]);
-        else { setXP(3); await cherry('Bước này không có câu hỏi, cậu được +3⭐ vì đã tự viết.'); }
-        await cherry('Cậu so vở của mình với cách trình bày này nhé:');
-        block(solCard(it.body, it.why)); await buttons([{ t: 'Tiếp tục' }]);
+        no++; await step(it, `Bước ${no}${totStep[c] ? '/' + totStep[c] : ''}`, cauName, STEP_MAU);
       }
     }
     bar.style.width = '100%'; divider('Hoàn thành'); if (g.full) setFig(g.full);
@@ -311,6 +321,92 @@ export function renderTuLuan(root, topic, options = {}) {
     const k = await buttons([{ t: 'Luyện xếp lời giải' }, { t: options.doneLabel || 'Về chặng Tự luận', alt: 1 }]);
     if (k === 1) { root._tlRun++; options.onClose?.(); } else renderTuLuan(root, topic, { ...options, start: 0, firstTime: false, mode: 'xep' });
   }
-  play(Math.max(0, Math.min(Number(options.start) || 0, nCau))).catch(e => { if (e !== 'tl-abort') console.error(e); });
+  // ---- Đề ôn tự luận dạng chat (thầy chốt 04/12/2026): "thử trước, bí mới dắt".
+  // Mỗi câu của đề là một extl; \begin{huongdan} của câu là kịch bản (\cau{a)}{…}\dapso{…} rồi các \buocgiai của ý đó).
+  // Ý có \dapso: học sinh làm vở, nhập kết quả. Đúng lần 1 +10⭐, lần 2 +6⭐, rồi so với trình bày mẫu cả ý.
+  // Sai 2 lần hoặc bí: Cherry dắt từng bước, ⭐ ít (STEP_ON), để tự giải luôn lợi hơn xin dắt.
+  // Ý không có \dapso (chứng minh): đi thẳng từng bước. ⭐ tối đa (max) dùng để tính tỉ lệ thưởng Quả Cherry vàng ở app.
+  const STEP_ON = { gain: [2, 1], free: 1, hint: 1 }, ON_OK = [10, 6];
+  async function tryAns(A) {
+    await cherry('Cậu làm vào vở, rồi nhập <b>kết quả</b> nhé.');
+    for (let a = 0; a < 2; a++) {
+      const r = await askNum(a ? 'Dắt tớ từng bước' : 'Tớ bí rồi');
+      if (r.bi) { me(a ? 'Dắt tớ từng bước nhé!' : 'Tớ bí rồi…'); return false; }
+      me(tlEsc(r.raw));
+      if (tlSame(r.v, A.ans)) { sfx.ok?.(); setXP(ON_OK[a]); await cherry(`✔ ${TL_PRAISE[(xp >> 1) % 4]} +${ON_OK[a]}⭐`, 'ok'); return true; }
+      sfx.no?.(); const w = A.wrong.find(x => tlSame(r.v, x.v));
+      await cherry('✘ ' + (w ? tlText(w.ex) : 'Chưa đúng.'), 'no');
+      if (a === 0) await cherry('Cậu soát lại vở rồi nhập lại nhé.');
+    }
+    return false;
+  }
+  async function playOn(qs, start) {
+    const bar = $q('.tl-prog b'), N = qs.length;
+    let max = Number(options.max0) || 0;
+    if (start > 0) setXP(Number(options.xp0) || 0);
+    await cherry(`Chào ${tlEsc(name)}! Đề có <b>${N} câu</b>. Mỗi ý cậu tự làm vào vở rồi nhập kết quả. Sai hay bí thì tớ dắt từng bước.`);
+    if (start > 0 && start < N) {
+      await cherry(`Lần trước cậu đã làm xong ${start}/${N} câu. Làm tiếp nhé?`);
+      if (await buttons([{ t: `Làm tiếp Câu ${start + 1}` }, { t: 'Làm lại từ đầu', alt: 1 }])) { start = 0; max = 0; setXP(-xp); }
+      me(start ? 'Làm tiếp thôi!' : 'Làm lại từ đầu!');
+    } else { start = 0; await buttons([{ t: 'Bắt đầu' }]); me('Bắt đầu thôi!'); }
+    for (let i = 0; i < N; i++) {
+      const q = qs[i], G = parseGiaiMau(q.guide || '', true), cau = `Câu ${i + 1}`;
+      // nhóm theo ý: mỗi \cau mở một nhóm; phần trước \cau đầu tiên là nhóm không tên
+      const groups = []; let cur = null;
+      for (const it of G.items) { if (it.k === 'cau' || !cur) groups.push(cur = { cau: it.k === 'cau' ? it : null, items: [] }); if (it.k !== 'cau') cur.items.push(it); }
+      if (i < start) { for (const it of G.items) if (it.k === 'buocgiai') lines.push({ cau, body: it.body }); continue; }
+      bar.style.width = (i / N * 100) + '%';
+      const stem = options.stemHTML ? options.stemHTML(q) : `<div>${tlText(q.stem)}</div>`;
+      deNow = `<h4>${cau}</h4>${stem}`;
+      divider(cau); $q('.tl-part').innerHTML = tlEsc(topic.title || '') + ' · ' + cau;
+      block(`<div class="tl-card"><span class="tl-kind">${cau}</span>${stem}</div>`);
+      figOn = !!G.tikz; curFig = ''; pin.hidden = true; pinFig.innerHTML = '';
+      if (!G.items.length) { // câu chưa có kịch bản: chỉ có \goiy cũ (hoặc không có gì)
+        await cherry('Câu này cậu làm vào vở nhé.');
+        let h = 0; const hints = q.hints || [];
+        for (;;) {
+          const k = await buttons(h < hints.length ? [{ t: 'Tớ làm xong ✍️' }, { t: 'Cho tớ gợi ý', alt: 1 }] : [{ t: 'Tớ làm xong ✍️' }]);
+          if (k === 0) { me('Tớ làm xong rồi!'); break; }
+          me('Cho tớ gợi ý…'); await cherry(`💡 <b>Gợi ý ${h + 1}:</b> ${tlText(hints[h])}`, 'hint'); h++;
+        }
+        options.onProgress?.(i + 1, N, xp, max); continue;
+      }
+      for (const gr of groups) {
+        const steps = gr.items.filter(x => x.k === 'buocgiai'), name2 = gr.cau ? `${cau} ${gr.cau.title}` : cau;
+        if (gr.cau) await cherry(`<b>${tlText(gr.cau.title)}</b> ${tlText(gr.cau.body)}`);
+        if (gr.cau && gr.cau.ans) {
+          max += ON_OK[0];
+          if (await tryAns(gr.cau.ans)) {
+            steps.forEach(s => lines.push({ cau: name2, body: s.body }));
+            await cherry('So vở của cậu với trình bày mẫu nhé:');
+            block(`<div class="tl-sol"><span class="tl-lb">✍️ Trình bày trong vở</span>${steps.map(s => tlPara(s.body)).join('')}</div>`);
+            await buttons([{ t: 'Tiếp tục' }]); continue;
+          }
+          await cherry('Không sao, mình đi từng bước nhé.');
+        }
+        let no = 0;
+        for (const it of gr.items) {
+          if (it.k === 'buocgiai') { no++; if (!gr.cau?.ans) max += it.check ? STEP_ON.gain[0] : STEP_ON.free; await step(it, `Bước ${no}/${steps.length}`, name2, STEP_ON); }
+          else if (it.k === 'doan') { setFig(it.frame); if (!gr.cau?.ans) max += STEP_ON.gain[0]; await check({ type: 'mc', q: it.q, opts: it.opts }, STEP_ON.gain, '🤔 <b>Đoán thử:</b> '); }
+          else if (it.k === 'nhanxet') await cherry(`<b>Nhận xét.</b> ${tlPara(it.body)}`);
+        }
+      }
+      options.onProgress?.(i + 1, N, xp, max);
+    }
+    bar.style.width = '100%'; divider('Hoàn thành'); deNow = null;
+    const firstTime = options.firstTime !== false && !options.teacher, pc = max ? Math.round(Math.min(xp, max) / max * 100) : 100;
+    const gold = options.onFinish?.({ xp: firstTime ? xp : 0, max, pc }) || 0;
+    await cherry(firstTime ? `Xong cả đề rồi, ${tlEsc(name)}! <b>⭐ ${xp}/${max}</b>${gold ? ` · <b>+${gold} Quả Cherry vàng</b>` : ''}.` : `Xong cả đề rồi, ${tlEsc(name)}! ⭐ ${xp}/${max}. Đề này cậu đã làm trọn trước đây nên lần này không cộng thêm thưởng nhé.`);
+    await cherry('Lời giải cả đề đây, cậu so từng dòng với vở nhé:');
+    block(`<div class="tl-card"><span class="tl-kind">Lời giải</span>${sheetSol()}</div>`);
+    const k = await buttons([{ t: options.doneLabel || 'Về Ôn tập' }, { t: 'Làm lại từ đầu', alt: 1 }]);
+    if (k === 0) { root._tlRun++; options.onClose?.(); } else renderTuLuan(root, topic, { ...options, start: 0, firstTime: false });
+  }
+  (options.on ? playOn(options.on, Math.max(0, Math.min(Number(options.start) || 0, options.on.length)))
+    : play(Math.max(0, Math.min(Number(options.start) || 0, nCau)))).catch(e => { if (e !== 'tl-abort') console.error(e); });
   return { dispose() { root._tlRun++; } };
 }
+// Đề ôn tự luận dạng chat: qs = các câu extl của đề ({ stem, guide, hints, key }). options thêm: stemHTML(q)→html,
+// xp0/max0 (⭐ đã có khi làm tiếp), onProgress(soCauXong, tongSoCau, xp, max), onFinish({xp, max, pc})→ số Quả Cherry vàng đã thưởng
+export function renderOnTL(root, topic, qs, options = {}) { return renderTuLuan(root, topic, { ...options, on: qs }); }
