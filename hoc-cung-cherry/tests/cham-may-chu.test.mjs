@@ -221,7 +221,7 @@ test('câu sai có tham số: trận sau ra lại (Làm lại), tránh đề đ�
   assert.equal(g[2], '0'); assert.equal(g[3], g[1]);
   const st2 = await batDau(db, acc, { kind: 'rank' }, T0 + 100000);
   const j = st2.qs.findIndex(x => x.key === fb.key);
-  assert.ok(j >= 0, 'câu sai ra lại ở trận sau'); assert.equal(st2.qs[j].lai, 1); assert.ok(st2.qs[j].cuH.includes(g[1]));
+  assert.ok(j >= 0, 'câu sai ra lại ở trận sau'); assert.equal(st2.qs[j].lai, 1, "câu có tham số: Làm lại"); assert.ok(st2.qs[j].cuH.includes(g[1]));
   // trận không tính (toàn câu đã gặp) vẫn cộng lượt
   const r2 = await nopBai(db, acc, { id: st2.id, ans: [] }, T0 + 160000);
   assert.equal(r2.tl, r.tl + 1);

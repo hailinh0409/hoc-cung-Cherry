@@ -161,8 +161,8 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   const gv = acc.role === 'student' ? null : { gv: { khoi, P: { tier, lp: P.lp || 0, shield: P.shield || 0 } } };
   const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(t0).toISOString(), done: 0, result: gv, phong: ph && !ph.lop ? ph.R.id : null, ...(ph && ph.lop ? { phong_lop: ph.R.id } : {}) });
   if (error) throw error;
-  // cuH: mã đề máy phải tránh khi đổi số; lai: câu "Làm lại"; lap: câu cố định đã gặp (chỉ tính XP)
-  return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key, ...(q.cuH ? { cuH: q.cuH } : {}), ...(q.lai ? { lai: 1 } : {}), ...(q.cu ? { lap: 1 } : {}) })) };
+  // cuH: mã đề máy phải tránh khi đổi số; lai: 1 câu "Làm lại" (đổi số), 2 câu tương tự thay cho câu cố định đã sai; lap: câu cố định đã gặp (chỉ tính XP)
+  return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key, ...(q.cuH ? { cuH: q.cuH } : {}), ...(q.lai ? { lai: q.of ? 2 : 1 } : {}), ...(q.cu ? { lap: 1 } : {}) })) };
 }
 
 export async function nopBai(db, acc, body, now = Date.now()) {

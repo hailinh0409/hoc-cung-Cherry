@@ -1185,7 +1185,7 @@ function rankKho(k){const by=new Map();for(const t of TOPICS){if(t.khoi!==k||t.s
 async function tranBatDau(picks,kind,tai){if(!TRAN_MC())return;const r=await api('/api/tran/start',{kind,khoi:ACC.khoi,P:{tier:tierMe(),lp:P.lp||0,shield:P.shield||0,pr:P.pr}});
   const by=rankKho(ACC.khoi),pk=(r.qs||[]).map(x=>by.get(x.tid+'|'+x.key));
   if(!pk.length||pk.some(x=>!x))throw new Error('Máy em chưa có đủ bài của trận này. Em tải lại app rồi thử lại nhé.');
-  G.picks=pk;G.tranId=r.id;G.qs=pk.map((x,i)=>{const s=r.qs[i]||{},q=rankInst(x,r.seeds[i],s.cuH);if(s.lai)q._lai=1;if(s.lap)q._lap=1;return q});G.tot=G.qs.reduce((a,q)=>a+qLim(q),0);
+  G.picks=pk;G.tranId=r.id;G.qs=pk.map((x,i)=>{const s=r.qs[i]||{},q=rankInst(x,r.seeds[i],s.cuH);if(s.lai)q._lai=s.lai;if(s.lap)q._lap=1;return q});G.tot=G.qs.reduce((a,q)=>a+qLim(q),0);
   const ds=G.qs.map(({raw,...q})=>q);let r2=await taiTruoc(ds,{han:20000,tienDo:tai});
   if(!r2.du)r2=await taiTruoc(ds,{han:20000,tienDo:tai}); // mạng chậm (04/12/2026: học sinh vào trận khi công thức chưa vẽ)
 }
@@ -1597,7 +1597,7 @@ function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
-  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?'<span class="tag tt lai">Làm lại</span>':''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
+  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
     <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
