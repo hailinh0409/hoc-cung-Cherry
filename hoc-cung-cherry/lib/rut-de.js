@@ -96,7 +96,13 @@ function chon(pools, want, used, hang) {
 }
 
 // seen: các bảng rseen của các em cùng làm đề ({mã câu: "số trận|mã đề"}). Trả về [{tid, key}].
-export const rutDe = (R, want, seen = []) => rut(R, want, seen).map(x => ({ tid: x.tid, key: x.q.key }));
+// dem: phòng lớp (lib/phong-lop.js, tới 40 em): câu đã gặp xếp theo số em đã gặp (ít em gặp lên trước) thay vì theo trận gần nhất
+export const rutDe = (R, want, seen = [], dem = false) => rut(R, want, seen, dem ? hangDem(seen) : hangCua(seen)).map(x => ({ tid: x.tid, key: x.q.key }));
+const hangDem = seen => x => {
+  let n = 0;
+  for (const s of seen) if (s && s[x.q.key] != null) n++;
+  return n ? (x.q.params ? 1e6 : 2e6) + n : 0;
+};
 const hangCua = seen => x => {
   let h = 0;
   for (const s of seen) { const v = s && s[x.q.key]; if (v != null) h = Math.max(h, (x.q.params ? 1e6 : 2e6) + (+String(v).split('|')[0] || 0)); }
@@ -104,7 +110,7 @@ const hangCua = seen => x => {
 };
 // Bài kiểm tra thăng hạng (như promoPicks trên máy): ít nhất một nửa không phải trắc nghiệm chọn đáp án
 export function rutPromo(R, want, seen = []) {
-  const picks = rut(R, want, seen), used = new Set(picks.map(x => x.q.key)), khac = x => x.q.type !== 'ex', can = Math.ceil(picks.length / 2), hang = hangCua(seen);
+  const picks = rut(R, want, seen, hangCua(seen)), used = new Set(picks.map(x => x.q.key)), khac = x => x.q.type !== 'ex', can = Math.ceil(picks.length / 2), hang = hangCua(seen);
   for (let i = 0; i < picks.length && picks.filter(khac).length < can; i++) {
     if (khac(picks[i])) continue;
     const c = tron((R.all[picks[i].li] || []).filter(x => khac(x) && !used.has(x.q.key))).sort((a, b) => hang(a) - hang(b))[0];
@@ -112,8 +118,7 @@ export function rutPromo(R, want, seen = []) {
   }
   return picks.map(x => ({ tid: x.tid, key: x.q.key }));
 }
-function rut(R, want, seen) {
-  const hang = hangCua(seen);
+function rut(R, want, seen, hang) {
   const used = new Set(), tot = want.reduce((a, b) => a + b, 0);
   let got;
   if (!R.m) got = chon(R.all, want, used, hang);
