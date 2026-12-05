@@ -49,6 +49,21 @@ Mỗi bài SGK là một chặng nhỏ, chia thành **4–6 trạm**. Mỗi tr�
   Ảnh không nhúng vào app, tải khi tới lượt. Bản artifact thì tự nhúng.
 - Ảnh không có chữ, số hay nhãn; tên điểm A, B, C để hình toán `\hinhmau` lo. Chỉ dùng khi ảnh giúp hiểu tình huống, không dùng để trang trí.
 
+## Chọn loại hình: hình mẫu hay TikZ (thầy chốt 05/12/2026)
+
+Hai loại hình mạnh ở hai chỗ khác nhau:
+
+| | Hình mẫu `\hinhmau{…}` | Hình TikZ (`tikzpicture`) |
+|---|---|---|
+| Vẽ ở đâu | App vẽ ngay trên máy học sinh, vẽ lại được theo từng lượt | Máy chủ dịch sẵn thành ảnh, **luôn đứng yên** |
+| Dùng cho | **Phần học lý thuyết** (phần chat của trạm): khám phá, thẻ, ví dụ, dựng hình qua từng bước, chạm/kéo trên hình | **Đề bài và câu hỏi**: câu lấy sao chỉ cần nhìn hình, đề ôn tập, câu Thi đấu, lời giải |
+| Vì sao | Tô sáng đúng chỗ đang nói, hiện dần, cho học sinh thao tác | Giống hình SGK và đề in; vẽ được mọi hình (hình không gian, đồ thị phức tạp…) |
+
+- **Phần chat của trạm chỉ dùng hình mẫu** (và ảnh `\anh`). Không dùng `tikzpicture` hay `hinhbuoc` ở đây: ảnh tĩnh không tô sáng, không hiện dần, không chạm được. Hình mẫu chưa vẽ được hình cần dùng thì ghi vào *Ghi chú cho thầy* để thêm loại hình mới, đừng chữa cháy bằng TikZ.
+- **Câu có thao tác trên hình** (`\lamhinh`, chạm góc, kéo thẻ) bắt buộc dùng hình mẫu, kể cả khi là câu hỏi.
+- **Câu chỉ cần nhìn hình** (câu lấy sao, đề ôn tập, Thi đấu): dùng TikZ được; hình đơn giản mà hình mẫu vẽ được thì dùng hình mẫu cũng được.
+- **Dựng hình qua từng bước trong lý thuyết** (kẻ thêm đường phụ, ghép hình, dựng bằng compa): hiện chưa có lệnh hiện dần cho hình mẫu, nên tạm đặt nhiều `\hinhrieng` liền nhau, mỗi màn thêm vài nét, **giữ nguyên tọa độ các điểm cũ** để hình không nhảy (ví dụ `ngan-hang/tram/lop6/k6-b18.tex`, màn dựng tam giác đều bằng compa). Khi app có hiện dần cho `hinh-hoc`, cú pháp sẽ ghi ở mục hình học phẳng.
+
 ## Hình mẫu tập hợp (vẽ trong app, không cần TikZ)
 
 Thầy duyệt 30/11/2026. Hình hiện ngay, nhẹ, học sinh kéo hoặc chạm thẻ. Bài mẫu: [k6-b1-tram.tex](k6-b1-tram.tex).
