@@ -91,7 +91,7 @@ async function onTuLuanPlay(A, qs, start) {
   if (k === 0) A.close(); else A.again({ ...options, start: 0, firstTime: false });
 }
 
-/* ---------- Đề Chuyên Toán: xé lẻ từng ý (thầy chốt 05/12/2026) ----------
+/* ---------- Đề tự luận xé lẻ từng ý (Chuyên Toán 05/12/2026, mọi đề có kịch bản 06/12/2026) ----------
    Mở đề → màn mục lục (onTuLuanML): các câu, mỗi câu các ý; em bấm ý nào thì mở chat riêng ý đó (onTuLuanY), làm xong quay về mục lục.
    Ý có \dapso: nhập kết quả như đề ôn thường. Ý không có \dapso (chứng minh): em tự làm vở trước rồi bấm "Tớ làm xong";
    nếu ý có \kiemtra thì Cherry hỏi câu chốt (\kiemtra của bước cuối có câu hỏi), đúng ngay lần đầu thì so trình bày mẫu; không có thì em tự đối chiếu.

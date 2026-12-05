@@ -41,3 +41,13 @@ test('câu chưa có kịch bản vẫn là một ý (Cherry đưa đề, em xin
   const ys = otl.otlYs([{ stem: 'a', hints: ['h'] }, { stem: 'b', guide: '\\cau{a)}{x}\\buocgiai{m}{n}{p}\\cau{b)}{y}\\buocgiai{m}{n}{p}' }], parseGiaiMau);
   assert.deepEqual(ys.map(y => y.key + ' ' + y.lab), ['0.0 1', '1.0 a', '1.1 b']);
 });
+
+test('đề ôn tự luận thường có kịch bản cũng xé lẻ từng ý (thầy chốt 06/12/2026)', () => {
+  const seed = JSON.parse(fs.readFileSync(new URL('./seed.json', import.meta.url), 'utf8'));
+  const t = seed.ltt_topics.find(x => x.slug === 'lop6-de-on-hk1-tl1');
+  const qs = parseBank(t.source).levels.flatMap(l => l.qs);
+  assert.ok(qs.some(q => q.guide));
+  const ys = otl.otlYs(qs, parseGiaiMau);
+  assert.ok(ys.length >= qs.length);
+  assert.deepEqual([...new Set(ys.map(y => y.i))], qs.map((_, i) => i)); // câu nào cũng có ít nhất một ý
+});
