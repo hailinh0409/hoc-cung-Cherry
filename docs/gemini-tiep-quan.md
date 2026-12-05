@@ -5,7 +5,7 @@ Dành cho thầy Linh. Áp dụng khi Claude hết lượt dùng, hết bộ nh�
 ## Gemini trên web làm được gì, không làm được gì
 
 - **Làm được:** đọc các file thầy đính kèm, viết mã, chỉ chính xác chỗ cần sửa, soạn câu hỏi và lý thuyết, đọc lỗi kiểm tra và sửa.
-- **Không làm được:** tự mở GitHub (kể cả đường link), tự lưu mã lên GitHub, tự ghi vào Supabase. Thầy là người chuyển file qua lại.
+- **Không làm được:** tự mở GitHub (kể cả đường link), tự lưu mã lên GitHub, tự ghi vào cơ sở dữ liệu của app (Cloudflare D1). Thầy là người chuyển file qua lại.
 - **Nên giao:** việc nhỏ và vừa (sửa giao diện, sửa lỗi đã rõ chỗ, thêm một màn hình đơn giản), soạn câu hỏi và lý thuyết.
 - **Nên chờ Claude:** việc chạm nhiều file lõi (chấm bài, tài khoản, cấu trúc dữ liệu), mọi việc ghi thẳng lên dữ liệu thật.
 
@@ -42,7 +42,7 @@ Chỗ nào không rõ ý tôi thì hỏi lại, đừng đoán.
 
 **5. Xem kết quả kiểm tra.** Quay lại PR: sau vài phút có dấu ✓ (đạt) hoặc ✗ (lỗi). Nếu ✗: bấm *Details*, chép phần chữ đỏ, dán cho Gemini và nhờ sửa, rồi lặp lại bước 4.
 
-Khi PR có ✓ và thầy đã thử trên app (nếu Vercel có tạo bản xem trước cho PR, đường link nằm trong PR), thầy bấm Merge. Hoặc chờ Claude quay lại xem trước khi gộp.
+Khi PR có ✓, thầy bấm Merge; GitHub tự đưa bản mới lên app (Cloudflare) sau vài phút. PR không có bản xem trước, nên thử trên app sau khi gộp. Hoặc chờ Claude quay lại xem trước khi gộp.
 
 ## Soạn câu hỏi, lý thuyết (không cần GitHub)
 
@@ -56,5 +56,5 @@ Nhắn Claude: "xem PR #<số>, Gemini đã làm tiếp". Claude đọc file ti�
 
 ## Không giao cho Gemini
 
-- Ghi trực tiếp vào dữ liệu thật trên Supabase (tài khoản, tiến độ học sinh, cấu trúc bảng).
+- Ghi trực tiếp vào dữ liệu thật trên D1 (tài khoản, tiến độ học sinh, cấu trúc bảng).
 - Đưa Gemini vào bên trong app cho học sinh dùng: điều khoản Gemini API không cho phép với người dưới 18 tuổi (AGENTS.md mục 6).
