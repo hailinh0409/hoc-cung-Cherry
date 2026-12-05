@@ -170,7 +170,7 @@ Mỗi việc là một issue trên GitHub, một nhánh, một PR. Các mũi tê
 ### F. Hướng dẫn soạn
 
 - Cập nhật `docs/soan-bai.md`, `docs/gemini-skill-soan-bai.md`, `docs/soan-man-tuong-tac.txt` theo mục 5 của `cu-phap.md`. Chép `k7-b9-bai-giang.tex` làm bài mẫu tham khảo.
-- Skill `nap-bai-leo-thap` trong tài khoản Claude của thầy cập nhật qua Claude (không nằm trong repo).
+- Skill `nap-bai-cho-cherry` (bản lưu trong repo: `docs/skill/nap-bai-cho-cherry/`) cập nhật cùng `docs/soan-bai.md`.
 
 ## 5. Không làm trong đợt này
 

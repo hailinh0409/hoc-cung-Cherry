@@ -2,7 +2,7 @@
 
 > **Lý thuyết kiểu chat với Cherry (từ 27/11/2026, khối 7 trước):** với khối đang chuyển, lý thuyết viết bằng khối `\begin{baichat}…\end{baichat}` theo [`docs/bai-chat/cu-phap.md`](bai-chat/cu-phap.md), không viết `lythuyet`. Mọi bài của khối đều cần bản chat, kể cả bài chưa từng có lý thuyết. Phân công: Codex viết mã, Gemini soạn, Claude chỉ đạo và duyệt. Chi tiết đầu ra cho Gemini: `docs/gemini-skill-soan-bai.md` mục 0b.
 
-Bản này chép từ quy trình soạn bài của Claude (skill `nap-bai-leo-thap`), để trợ lý nào cũng soạn đúng định dạng app. Nếu skill đổi, cập nhật file này theo.
+Bản này là cú pháp chung cho mọi trợ lý; skill *Nạp bài cho Cherry* (`nap-bai-cho-cherry`, bản lưu trong repo: [`docs/skill/nap-bai-cho-cherry/`](skill/nap-bai-cho-cherry/SKILL.md)) chép lại file này vào `references/cu-phap.md`. Sửa cú pháp ở đây trước, rồi chép sang skill.
 
 ## Ghi bài vào app khi KHÔNG có quyền vào cơ sở dữ liệu D1 (ví dụ Gemini)
 
@@ -61,9 +61,9 @@ Thi đấu rút câu Mức 1–4 của mọi bài **đã duyệt** của khối,
 
 ## Định dạng và kiểm tra
 
-**Bài thường soạn lý thuyết tương tác theo mặc định, trong cùng một khối mã với bài tập (dán một lần bằng + Dán bài):** dùng [mẫu lệnh chung cho Gemini/Claude](soan-man-tuong-tac.txt), skill `nap-bai-leo-thap` (Claude) và [skill soạn bài của Gemini](gemini-skill-soan-bai.md). Mỗi bài 2–4 mục học, mỗi mục gồm `\loidan` → giải thích → minh họa (`\minhhoa` nếu có mẫu đúng, nếu không thì TikZ hoặc ví dụ) → `\vidu` → `\thungay`; các lệnh này đặt bên trong khối `lythuyet`. Mỗi `\loidan` mở một mục học mới. App tự chia lý thuyết thành từng màn ngắn (xem *Viết cho màn học từng màn* bên dưới). Giữ nguyên phần `\man` khi bổ sung tương tác cho bài đã có.
+**Bài thường soạn lý thuyết tương tác theo mặc định, trong cùng một khối mã với bài tập (dán một lần bằng + Dán bài):** dùng [mẫu lệnh chung cho Gemini/Claude](soan-man-tuong-tac.txt), skill `nap-bai-cho-cherry` (Claude) và [skill soạn bài của Gemini](gemini-skill-soan-bai.md). Mỗi bài 2–4 mục học, mỗi mục gồm `\loidan` → giải thích → minh họa (`\minhhoa` nếu có mẫu đúng, nếu không thì TikZ hoặc ví dụ) → `\vidu` → `\thungay`; các lệnh này đặt bên trong khối `lythuyet`. Mỗi `\loidan` mở một mục học mới. App tự chia lý thuyết thành từng màn ngắn (xem *Viết cho màn học từng màn* bên dưới). Giữ nguyên phần `\man` khi bổ sung tương tác cho bài đã có.
 
-### Quy trình một lần (Claude và Gemini dùng chung skill `nap-bai-leo-thap`)
+### Quy trình một lần (Claude và Gemini dùng chung skill `nap-bai-cho-cherry`)
 
 - **Bài mới:** thầy chỉ nói "soạn bài …". Trợ lý soạn **một khối mã duy nhất** gồm `\chude`, khối `lythuyet` tương tác, rồi `\man{1}`…`\man{4}`. Có quyền D1 thì ghi thẳng (nháp); không có thì trả khối mã (kèm các dòng `%%%`) để thầy dán một lần bằng **+ Dán bài**. Không soạn lý thuyết riêng rồi bài tập sau.
 - **Bài đã có chỉ có tóm tắt hoặc hình tĩnh (lớp 6 hiện tại):** trợ lý chỉ thay khối `lythuyet` bằng bản tương tác, giữ nguyên từ `\man{1}` đến hết bài. Thầy dán vào **Học lý thuyết → Sửa lý thuyết** (hoặc trợ lý có quyền D1 thì ghi lại `source`).

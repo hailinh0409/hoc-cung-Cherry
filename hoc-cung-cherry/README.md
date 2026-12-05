@@ -27,7 +27,7 @@ npm run preview           # dựng bản Cloudflare rồi chạy ở http://loca
 - `lib/db/` — cơ sở dữ liệu: `d1.js` dịch cách gọi kiểu supabase-js (`db.from('ltt_…').select().eq()…`) sang SQL của D1; `admin.js` cho app; `script.mjs` cho script node (D1 qua API hoặc `--may`).
 
 ## Câu hỏi
-Câu hỏi soạn bằng LaTeX, lưu ở bảng `ltt_topics` (cột `source`). Claude soạn bằng skill *nap-bai-leo-thap* rồi thầy duyệt trong app (bấm vào tấm biển chủ đề trên bản đồ ở chế độ giáo viên). Sửa từng câu: nút ✎ hoặc **Sửa câu hỏi**.
+Câu hỏi soạn bằng LaTeX, lưu ở bảng `ltt_topics` (cột `source`). Claude soạn và đẩy bài bằng skill *Nạp bài cho Cherry* (`nap-bai-cho-cherry`, xem `docs/skill/`) rồi thầy duyệt trong app (bấm vào tấm biển chủ đề trên bản đồ ở chế độ giáo viên). Sửa từng câu: nút ✎ hoặc **Sửa câu hỏi**.
 
 **Ngân hàng câu hỏi** (chỉ giáo viên, nút ở màn chọn môn): xem mọi câu của một khối, lọc theo bài/mức/dạng/trạng thái, tìm theo chữ; thẻ *Thi đấu* xem kho câu Thi đấu (mọi mức của các bài đã duyệt) và thêm câu Mức 4; thẻ *Ôn tập* tạo đề mới (nháp) và ghép đề bằng nút *Chép vào đề…*. Khi lưu, máy chủ từ chối nếu bài vừa bị sửa ở nơi khác (tránh ghi đè). Làm việc hàng loạt trên máy: `scripts/ngan-hang.mjs` (xem `ngan-hang/HUONG-DAN.md`).
 

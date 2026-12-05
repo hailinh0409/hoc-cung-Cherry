@@ -83,7 +83,7 @@ Luật:
 Lý do: câu kiểu cũ là phần lớn kho Thi đấu hiện nay; câu em chưa xem đáp án trong trạm hợp để thi.
 
 Việc soạn (không phải mã):
-- Skill soạn trạm (`nap-bai-leo-thap`, `docs/soan-bai.md`, hướng dẫn Gemini): khi chuyển một bài sang trạm, tách câu cũ còn lại thành một đợt `phan='thi-dau'`, `chuong='k<khối>-c<chương>'`. Câu trùng với câu lấy sao thì bỏ khỏi đợt Kho.
+- Skill soạn trạm (`nap-bai-cho-cherry`, `docs/soan-bai.md`, hướng dẫn Gemini): khi chuyển một bài sang trạm, tách câu cũ còn lại thành một đợt `phan='thi-dau'`, `chuong='k<khối>-c<chương>'`. Câu trùng với câu lấy sao thì bỏ khỏi đợt Kho.
 - Ưu tiên soạn thêm **câu mức 3–4 có tham số** (mức 4 hiện gần như không có): với luật 1, em bậc cao sẽ hết câu mức 4 mới sau vài chục trận.
 - Soạn Kho Thi đấu cho khối 7, 8.
 
