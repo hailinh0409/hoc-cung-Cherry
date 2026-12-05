@@ -1107,6 +1107,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
      ${P.shield>0&&t>0?`<small>Bảo vệ bậc: còn ${P.shield} trận không bị tụt</small>`:''}</div>
    ${act}
    ${!lk&&ACC&&!ACC.teacher&&TRAN_MC()?`<button class="btn big dau1" id="rDau">Thi đấu đối kháng</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
+   ${GV()?`<button class="btn big dau1" id="rLop">Phòng thi đấu cả lớp</button><p class="tnote2">Thầy mở phòng, cả lớp cùng làm một đề.</p>`:''}
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
    <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.</p>
    <details class="tbox rules"><summary>Luật thi đấu</summary>
@@ -1123,6 +1124,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
   $('#rHw')&&($('#rHw').onclick=()=>{sfx.tap();curK=ACC.khoi;journey()});
   $('#rPromo')&&($('#rPromo').onclick=()=>{sfx.tap();startPromo()});
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
+  $('#rLop')&&($('#rLop').onclick=()=>{if(typeof lopGv==='function')lopGv();else msgBox('Chưa sẵn sàng','Công cụ giáo viên đang tải, thầy thử lại sau vài giây.')});
   $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()})}
 /* ---------- Thi đấu: xem lại bài làm sau khi nộp ----------
    Thầy chốt 04/12/2026 (thay quy định 28/11): nộp bài xong hiện câu đúng/sai, em đã chọn gì, ĐÁP ÁN ĐÚNG và LỜI GIẢI.

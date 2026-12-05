@@ -124,6 +124,6 @@ Một phòng 40 em, trận khoảng 10 phút (tổng giờ 10 câu ở bậc Đ�
 ## 8. Thứ tự làm đề xuất (mỗi bước một PR)
 
 1. ✅ Cơ sở dữ liệu + `lib/phong-lop.js` + API `app/api/phong-lop` + test `tests/phong-lop.test.mjs` (chưa có giao diện) — PR #117.
-2. Màn thầy: mở phòng, danh sách, bắt đầu, kết thúc, bảng kết quả.
+2. ✅ Màn thầy (`client/gv.js`, nút "Phòng thi đấu cả lớp" ở màn Thi đấu của tài khoản thầy): mở phòng, danh sách, mời ra, chọn số câu + mức đề, bắt đầu, theo dõi, kết thúc ngay, bảng kết quả — PR #117.
 3. Màn học sinh: thẻ trên màn Thi đấu, phòng chờ, làm bài, chờ nộp, xếp hạng; ẩn đáp án tới khi xong; lưu đáp án tạm.
 4. Thông báo điện thoại, chế độ chiếu, tỉ lệ đúng từng câu, thống kê trên trang cá nhân.

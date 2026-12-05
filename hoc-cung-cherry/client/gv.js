@@ -491,3 +491,91 @@ async function gvLive(){clearTimeout(GVLIVE);const on=()=>$('#gvLive')&&$('#subj
 {const _enter=enter,_area=area;
 enter=function(a,...r){if(a&&a.teacher){try{a.khoi=localStorage.getItem('gv_khoi')||a.khoi}catch(e){}}return _enter(a,...r)};
 area=function(){if(ACC&&ACC.teacher&&curK&&curK!==CHUYEN_TOAN&&curK!==ACC.khoi){ACC.khoi=curK;try{localStorage.setItem('gv_khoi',curK)}catch(e){}}return _area()}}
+
+/* ---------- Phòng thi đấu cả lớp: màn thầy (thầy chốt 05/12/2026; máy chủ lib/phong-lop.js, app/api/phong-lop) ----------
+   Thầy mở phòng cho một khối (tuỳ chọn mật khẩu, mức đề), xem các em vào (tên thật), mời em lạ ra, chọn số câu rồi Bắt đầu.
+   Trong trận: ai chưa vào / đang làm / đã nộp (điểm). Kết thúc ngay: máy các em tự nộp, 20 giây sau chốt. Xong: bảng xếp hạng.
+   Dùng màn #track (thanh trên có nút quay lại) để khỏi thêm khung vào app.html của học sinh. Hỏi máy chủ 3 giây một lần. */
+let LGV=null; // {id, s: trạng thái, lech: giờ máy chủ − giờ máy, tm, dh: đồng hồ 1 giây, so, muc}
+const LGV_HOI=3000,LGV_TT='Phòng thi đấu lớp';
+const lgvOn=()=>$('#track').classList.contains('on')&&$('#trTitle').dataset.lgv==='1'&&$('#trTitle').textContent===LGV_TT;
+function lgvDung(){if(LGV){clearTimeout(LGV.tm);clearInterval(LGV.dh)}}
+const lgvMuc=m=>m==null?'Tự động theo lớp':TIERS[m].n;
+const lgvGio=g=>{g=Math.max(0,Math.round(g||0));return Math.floor(g/60)+':'+String(g%60).padStart(2,'0')};
+const lgvLoi=e=>msgBox('Chưa được',esc((e&&e.message)||'Lỗi kết nối'));
+function lgvCss(){if($('#lgvCss'))return;const s=document.createElement('style');s.id='lgvCss';s.textContent=`
+.lgv-hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.lgv-mk{font-size:28px;font-weight:900;letter-spacing:4px}
+.lgv-so{font-size:40px;font-weight:900;text-align:center;margin:6px 0}.lgv-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed #d4e3e3}
+.lgv-row:last-child{border-bottom:0}.lgv-row .tx{flex:1;min-width:0;display:flex;flex-direction:column}.lgv-row .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgv-row .tx small{color:#7a9399}.lgv-h{width:28px;flex-shrink:0;text-align:center;font-weight:900;font-size:18px}
+.lgv-st{font-weight:800;font-size:13px;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}.lgv-st small{font-weight:600;color:#7a9399}
+.lgv-form label{display:block;margin:8px 0}.lgv-form select,.lgv-form input{width:100%;min-height:44px;font-size:16px;border-radius:12px;border:2px solid #cfe0e0;padding:0 10px;background:#fff;color:#12313a}`;document.head.appendChild(s)}
+
+// Nút ở màn Thi đấu (client/app.js ranked): thầy đang có phòng thì vào lại, chưa có thì mở phòng mới
+async function lopGv(){sfx.tap();lgvCss();let r=null;try{r=await api('/api/phong-lop')}catch(e){}
+  if(r&&r.cua)return lgvPhong(r.cua);lgvMo()}
+function lgvMo(){const k=String(ACC.khoi||curK||'8');
+  overlay(`<h2 style="font-size:24px">Mở phòng thi đấu cho lớp</h2><p class="tnote">Học sinh khối đã chọn mở Thi đấu là thấy phòng (tối đa 40 em). Điểm bậc và Quả Cherry vàng tính như trận Thi đấu thường.</p>
+   <div class="lgv-form"><label>Khối<select id="lgK">${GRADES.map(g=>`<option value="${g.k}"${g.k===k?' selected':''}>Khối ${g.k}</option>`).join('')}</select></label>
+   <label>Mật khẩu phòng (không bắt buộc)<input id="lgMk" maxlength="20" autocomplete="off" placeholder="Để trống: không cần mật khẩu"></label>
+   <label>Mức đề<select id="lgM"><option value="">Tự động theo lớp</option>${TIERS.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('')}</select></label></div>
+   <button class="btn" id="lgOk">Mở phòng</button><button class="btn alt" id="lgX">Hủy</button>`);
+  $('#lgX').onclick=closeOvl;
+  $('#lgOk').onclick=async()=>{const b=$('#lgOk');if(b.disabled)return;b.disabled=true;const m=$('#lgM').value;
+    try{const r=await api('/api/phong-lop',{act:'mo',khoi:$('#lgK').value,mk:$('#lgMk').value,muc:m===''?null:+m});closeOvl();lgvPhong(r.id)}
+    catch(e){b.disabled=false;lgvLoi(e)}}}
+
+function lgvPhong(id){lgvDung();lgvCss();LGV={id,s:null,lech:0,so:10,muc:undefined};show('track');
+  const t=$('#trTitle');t.textContent=LGV_TT;t.dataset.lgv='1';
+  $('#trBack').onclick=()=>{sfx.tap();lgvDung();LGV=null;t.dataset.lgv='';ranked()};
+  $('#trk').innerHTML='<div class="tbox"><p>Đang mở phòng…</p></div>';lgvHoi()}
+async function lgvHoi(){if(!LGV)return;const id=LGV.id;if(!lgvOn()){lgvDung();return}
+  let s=null;if(document.visibilityState!=='hidden'){try{s=await api('/api/phong-lop?id='+encodeURIComponent(id))}catch(e){}}
+  if(!LGV||LGV.id!==id||!lgvOn())return;
+  if(s){LGV.lech=s.now-Date.now();LGV.s=s;lgvVe(s)}
+  if(!s||(s.tt!=='xong'&&s.tt!=='huy'&&s.tt!=='mat'))LGV.tm=setTimeout(lgvHoi,LGV_HOI)}
+const lgvGiay=t=>(Date.parse(t)-(Date.now()+(LGV?LGV.lech:0)))/1000;
+function lgvVe(s){if(s.tt==='huy'||s.tt==='mat'){$('#trk').innerHTML=`<div class="tbox"><b>Phòng đã đóng</b></div><button class="btn big" id="lgMoi">Mở phòng mới</button>`;$('#lgMoi').onclick=()=>{sfx.tap();lgvMo()};return}
+  const hd=`<div class="lgv-hd"><span class="chip">Khối ${esc(s.khoi)}</span><span class="chip">Mức đề: ${lgvMuc(s.muc)}</span>${s.mix?`<span class="chip">${s.mix.reduce((a,b)=>a+b,0)} câu · làm trong ${lgvGio(s.tot)}</span>`:''}</div>`;
+  const ava=x=>`<span>${avatarOf(x.the||{},40)}</span>`,tenEm=x=>`<span class="tx"><b>${esc(x.ten||'?')}</b><small>${esc((x.the&&x.the.name)||'')} · ${TIERS[(x.the&&x.the.tier)||0].n}</small></span>`;
+  if(s.tt==='cho')return lgvCho(s,hd,ava,tenEm);
+  clearInterval(LGV.dh);
+  if(s.tt==='dang'){
+    const em=s.ds.map(x=>{const st=x.kq?`<span class="lgv-st y">✓ ${x.kq.score} điểm<small>${x.kq.nOk}/${x.kq.n} câu đúng</small></span>`:x.vao?'<span class="lgv-st">Đang làm</span>':'<span class="lgv-st n">Chưa vào trận</span>';return `<div class="lgv-row">${ava(x)}${tenEm(x)}${st}</div>`}).join('');
+    $('#trk').innerHTML=`${hd}<div class="tbox" style="text-align:center"><div id="lgDh" class="lgv-so"></div><small id="lgDhT"></small>
+       <p style="margin:6px 0 0"><b>Đã vào trận ${s.n_vao}/${s.n} · Đã nộp ${s.n_nop}/${s.n}</b></p></div>
+     <div class="tbox">${em||'<p>Không có em nào.</p>'}</div>${lgvGiay(s.han)>0?'<button class="btn del" id="lgKt">Kết thúc ngay</button>':''}`;
+    const dh=()=>{const a=lgvGiay(s.bat_dau),b=lgvGiay(s.han),el=$('#lgDh');if(!el)return clearInterval(LGV.dh);
+      if(a>0){el.textContent=Math.ceil(a);$('#lgDhT').textContent='Đếm ngược, các em đang tải đề'}
+      else if(b>0){el.textContent=lgvGio(b);$('#lgDhT').textContent='Thời gian còn lại'}
+      else{el.textContent='Hết giờ';$('#lgDhT').textContent='Đang chờ máy các em nộp bài…';$('#lgKt')&&$('#lgKt').remove()}};
+    dh();LGV.dh=setInterval(dh,1000);
+    $('#lgKt')&&($('#lgKt').onclick=()=>{sfx.tap();overlay(`<h2>Kết thúc ngay?</h2><p>Máy các em sẽ tự nộp phần đã làm. Khoảng 20 giây sau, cả lớp thấy bảng xếp hạng.</p><button class="btn del" id="lgKtOk">Kết thúc</button><button class="btn alt" id="lgKtX">Tiếp tục thi</button>`);
+      $('#lgKtX').onclick=closeOvl;
+      $('#lgKtOk').onclick=async()=>{closeOvl();try{await api('/api/phong-lop',{act:'ket-thuc',id:s.id});clearTimeout(LGV.tm);lgvHoi()}catch(e){lgvLoi(e)}}});
+    return}
+  // xong: bảng xếp hạng cả lớp
+  const nop=s.ds.filter(x=>x.hang!=null).length;
+  $('#trk').innerHTML=`${hd}<div class="tbox"><b>Kết quả: ${nop}/${s.n} em nộp bài</b>
+     ${s.ds.map(x=>`<div class="lgv-row"><span class="lgv-h">${x.hang??'–'}</span>${ava(x)}${tenEm(x)}<span class="lgv-st${x.hang==null?' n':''}">${x.hang==null?(x.kq?'Nộp quá giờ':x.vao?'Bỏ trận':'Không vào trận'):`${x.kq.score} điểm<small>${x.kq.nOk}/${x.kq.n} câu · ${lgvGio(x.kq.giay)}</small>`}</span></div>`).join('')||'<p>Không có em nào.</p>'}</div>
+   <button class="btn big" id="lgMoi">Mở phòng mới</button>`;
+  $('#lgMoi').onclick=()=>{sfx.tap();lgvMo()}}
+// Phòng chờ: danh sách em (vẽ lại chỉ khi danh sách đổi, để không mất lựa chọn số câu / mức đề thầy đang chọn)
+function lgvCho(s,hd,ava,tenEm){
+  const k=JSON.stringify([s.ds.map(x=>x.id),s.mk,s.muc]);
+  if(LGV.ve===k&&$('#lgDs'))return;LGV.ve=k;
+  const so=$('#lgSo')?+$('#lgSo').value:LGV.so,mu=$('#lgMu')?$('#lgMu').value:(s.muc==null?'':String(s.muc));
+  const ds=s.ds.map(x=>`<div class="lgv-row">${ava(x)}${tenEm(x)}<button class="btn sm alt" data-ra="${esc(x.id)}">Mời ra</button></div>`).join('');
+  $('#trk').innerHTML=`${hd}<div class="tbox" style="text-align:center">${s.mk?`<small>Mật khẩu phòng</small><div class="lgv-mk">${esc(s.mk)}</div>`:'<small>Phòng không cần mật khẩu</small>'}
+     <p style="margin:6px 0 0">Học sinh khối ${esc(s.khoi)} mở <b>Thi đấu</b> là thấy phòng.</p></div>
+   <div class="tbox"><b>${s.n}/${s.toi_da} em đã vào phòng</b><div id="lgDs">${ds||'<p class="tnote">Chưa có em nào. Phòng tự làm mới 3 giây một lần.</p>'}</div></div>
+   <div class="tbox lgv-form"><label>Số câu<select id="lgSo">${[5,10,15,20,25,30].map(n=>`<option value="${n}"${n===so?' selected':''}>${n} câu</option>`).join('')}</select></label>
+     <label>Mức đề<select id="lgMu"><option value="">Tự động theo lớp</option>${TIERS.map((t,i)=>`<option value="${i}"${String(i)===mu?' selected':''}>${t.n}</option>`).join('')}</select></label></div>
+   <button class="btn big" id="lgGo"${s.n?'':' disabled'}>Bắt đầu</button><button class="btn alt" id="lgHuy">Đóng phòng</button>`;
+  $('#lgSo').onchange=e=>{LGV.so=+e.target.value};
+  $$('#trk [data-ra]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;sfx.tap();
+    try{await api('/api/phong-lop',{act:'moi-ra',id:s.id,hs:b.dataset.ra});b.closest('.lgv-row').remove()}catch(e){b.disabled=false;lgvLoi(e)}});
+  $('#lgHuy').onclick=async()=>{sfx.tap();try{await api('/api/phong-lop',{act:'huy',id:s.id});clearTimeout(LGV.tm);lgvHoi()}catch(e){lgvLoi(e)}};
+  $('#lgGo').onclick=async()=>{const b=$('#lgGo');if(b.disabled)return;b.disabled=true;sfx.tap();const m=$('#lgMu').value;
+    try{await api('/api/phong-lop',{act:'bat-dau',id:s.id,so:+$('#lgSo').value,muc:m===''?null:+m});clearTimeout(LGV.tm);LGV.ve=null;lgvHoi()}
+    catch(e){b.disabled=false;lgvLoi(e)}}}
