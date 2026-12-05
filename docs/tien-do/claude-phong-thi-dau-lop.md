@@ -1,46 +1,70 @@
-# Tiến độ: Phòng thi đấu cả lớp do thầy mở (nghiên cứu)
+# Tiến độ: Phòng thi đấu cả lớp do thầy mở
 
-- Nhánh: `claude/phong-thi-dau-lop` · PR: (xem PR nháp cùng tên nhánh)
+- Nhánh: `claude/phong-thi-dau-lop` · PR: #117
 - Người đang làm: Claude · Cập nhật lần cuối: 05/12/2026
-- Trạng thái: xong bản nghiên cứu, chờ thầy chốt các câu ở mục 7 của tài liệu
+- Trạng thái: xong bước 1 (máy chủ), chưa có giao diện; bước 2–4 còn lại
 
 ## Bắt đầu từ đâu
-Đọc `docs/thi-dau/phong-lop.md` (thiết kế đầy đủ). Chưa có dòng mã nào. Khi thầy chốt mục 7, làm theo thứ tự mục 8, mỗi bước một PR, dựa trên khuôn `hoc-cung-cherry/lib/phong.js` (Đấu 1–1).
+Thiết kế + quyết định của thầy: `docs/thi-dau/phong-lop.md` (mục 7 là bản chốt). Máy chủ đã xong: `hoc-cung-cherry/lib/phong-lop.js`, API `app/api/phong-lop/route.js`, test `tests/phong-lop.test.mjs` (`node --test tests/phong-lop.test.mjs`). Việc tiếp theo là màn thầy trong `client/gv.js`.
 
 ## Mục tiêu
 Thầy (05/12/2026): "Thầy giáo sẽ mở phòng thi đấu cho cả lớp, cả lớp vào cùng một phòng thi chung. Tương tự như thi đấu 1-1, khác ở chỗ sẽ tăng số học sinh trong mỗi phòng (tối đa 40). Cách tính điểm tương tự, các em sẽ nộp bài khi hết thời gian hoặc làm xong."
 
-## Quyết định đã chốt với thầy
-- Tối đa 40 em một phòng; giáo viên mở phòng; tính điểm như Thi đấu 1–1; nộp khi xong hoặc hết giờ.
-- Các câu A–F (mục 7 tài liệu) chưa chốt.
+## Quyết định đã chốt với thầy (05/12/2026)
+- A. Thầy mở phòng khối nào thì chỉ khối đó vào được; thầy mời em lạ ra; tuỳ chọn mật khẩu phòng.
+- B. Tính điểm xếp hạng (điểm bậc) và Quả Cherry vàng bình thường.
+- C. Thầy có mục tuỳ chọn mức đề (bậc 0..7); để trống thì tự động theo Elo trung vị của lớp.
+- D. Thầy chọn số câu lúc bấm Bắt đầu (5–30, mặc định 10).
+- E. Vào muộn trong 2 phút đầu, hạn nộp chung.
+- F. Học sinh thấy cả bảng xếp hạng dạng danh sách, cuộn được.
+- Tối đa 40 em một phòng; nộp khi xong hoặc hết giờ.
 
 ## Đã xong (đã commit)
-- [x] Tài liệu nghiên cứu — `docs/thi-dau/phong-lop.md`
+- [x] Tài liệu thiết kế — `docs/thi-dau/phong-lop.md`
+- [x] Bảng dữ liệu — `hoc-cung-cherry/migrations/0010_phong_lop.sql`, khai báo bảng trong `lib/db/d1.js`
+- [x] Máy chủ phòng lớp — `lib/phong-lop.js` (mo, vao, ra, moiRa, huy, batDauLop, ketThuc, sanhLop, trangThai, xepHang…)
+- [x] Nối vào trận Thi đấu — `lib/thi-dau.js` (`body.lop`, cột `ltt_tran.phong_lop`, hạn chung cho em vào muộn)
+- [x] Rút đề ưu tiên câu ít em đã gặp — `lib/rut-de.js` (`rutDe(…, dem=true)`)
+- [x] API — `app/api/phong-lop/route.js`
+- [x] Test — `tests/phong-lop.test.mjs` (7 test); `npm test` 351/351 đạt; `next build` đạt
 
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
-Thầy trả lời mục 7 (A–F) trong tài liệu; sau đó làm bước 1 của mục 8 (cơ sở dữ liệu `migrations/0010_phong_lop.sql`, `lib/phong-lop.js`, `app/api/phong-lop/route.js`, test).
+Bước 2: màn thầy trong `client/gv.js` — nút "Mở phòng cho lớp" ở màn Thi đấu (chọn khối, mật khẩu, mức đề), danh sách em (tên thật, mời ra), chọn số câu + Bắt đầu, theo dõi ai đã vào / đã nộp, Kết thúc ngay, bảng xếp hạng. Hỏi `GET /api/phong-lop?id=` 3 giây một lần.
 
 ## Còn lại
-- [ ] Bước 1–4 ở mục 8 tài liệu
-- [ ] Chạy kiểm tra (AGENTS.md mục 3) ở mỗi PR mã
+- [ ] Bước 2: màn thầy (`client/gv.js`)
+- [ ] Bước 3: màn học sinh (`client/dau-lop.js`): thẻ phòng trên màn Thi đấu (`GET /api/phong-lop`), gõ mật khẩu, phòng chờ, đếm ngược 10 giây, vào trận (`/api/tran/start` với `lop: id`), hạn chung dời sớm (thầy Kết thúc ngay) thì tự nộp, chờ cả lớp, bảng xếp hạng cuộn; **ẩn đáp án/lời giải tới khi phòng `xong`**; lưu đáp án tạm để vào lại giữa trận
+- [ ] Bước 4: thông báo điện thoại khi thầy mở phòng, chế độ chiếu, tỉ lệ đúng từng câu, thống kê trên trang cá nhân
+- [ ] Chạy kiểm tra (AGENTS.md mục 3) mỗi bước, thử trên điện thoại 390×844
 
 ## File liên quan
 - `AGENTS.md`
 - `docs/thi-dau/phong-lop.md`
-- `hoc-cung-cherry/lib/phong.js`
+- `hoc-cung-cherry/lib/phong-lop.js`
+- `hoc-cung-cherry/app/api/phong-lop/route.js`
+- `hoc-cung-cherry/migrations/0010_phong_lop.sql`
 - `hoc-cung-cherry/lib/thi-dau.js`
 - `hoc-cung-cherry/lib/rut-de.js`
-- `hoc-cung-cherry/client/dau.js`
-- `hoc-cung-cherry/migrations/0005_phong.sql`
-- `hoc-cung-cherry/lib/gioi-han.js`
+- `hoc-cung-cherry/lib/phong.js` (khuôn Đấu 1–1)
+- `hoc-cung-cherry/client/dau.js` (khuôn giao diện Đấu 1–1)
+- `hoc-cung-cherry/client/gv.js`
+- `hoc-cung-cherry/tests/phong-lop.test.mjs`
 
 ## Cách kiểm tra
-Chưa có mã. Bản nghiên cứu chỉ cần thầy đọc.
+```bash
+cd hoc-cung-cherry
+npm ci
+node --test tests/phong-lop.test.mjs
+npm test
+FAKE_DB=1 SESSION_SECRET=<chuỗi ≥32 kí tự> npx next build
+```
 
 ## Lưu ý cho người tiếp quản
-- Không nhét 40 em vào một dòng JSON của `ltt_phong`: nhiều máy cùng ghi sẽ đè nhau. Dùng bảng riêng mỗi em một dòng (mục 4.1).
-- Đáp án/lời giải sau khi nộp (PR #110) phải ẩn cho tới khi phòng lớp kết thúc.
+- Migration `0010_phong_lop.sql` tự chạy lên D1 thật khi thầy gộp vào `main` (`.github/workflows/kiem-tra.yml`). Chỉ thêm bảng/cột, không đụng dữ liệu cũ.
+- `ltt_phong_lop_hs` có khoá chính hai cột (phong, account_id): chỉ dùng insert/update/delete, không dùng upsert của lớp `lib/db/d1.js`.
+- Trạng thái cho học sinh không chứa tên thật hay mật khẩu (test kiểm tra); chỉ thầy thấy.
+- `ketThuc` dời `han` về lúc bấm và chờ `KET_NGAY` (20 giây) cho máy các em tự nộp rồi mới chốt; giao diện học sinh phải theo `han` từ trạng thái phòng, không chỉ đồng hồ trận.
 - Chưa ghi gì lên cơ sở dữ liệu thật.
