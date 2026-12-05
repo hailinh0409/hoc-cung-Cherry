@@ -18,6 +18,9 @@ from scipy import ndimage
 
 G = 'assets/avatar'; OUT = 'public/avatar/tp'; os.makedirs(OUT, exist_ok=True)
 H = 1800; TREN = 160; CAT9 = 712
+# Đường cắt dưới cằm từng nhân vật (đặt bằng mắt, xem bảng xem-tp/cam.png): ngay dưới đường hàm ở giữa, không chạm cổ áo cũ.
+# Không nhỏ hơn 702 vì bộ đồ vẽ trên đầu a9 có nét cằm a9 đến dòng 701.
+CAT = {1: 736, 2: 703, 3: 703, 4: 712, 5: 752, 6: 718, 7: 708, 8: 702, 9: 706, 10: 742, 11: 714, 12: 716}
 VIEN = np.array([58, 26, 16])
 
 
@@ -34,7 +37,11 @@ def nen_trong(im, y0):
     for x in range(0, 1024, 24):
         if sum(m.getpixel((x, H - 1))) > 690: ImageDraw.floodfill(m, (x, H - 1), KEY, thresh=40)
     d = np.asarray(ImageChops.difference(m, Image.new('RGB', m.size, KEY)).convert('L'))
-    return np.where(d > 0, 255, 0).astype(np.uint8)
+    m = d > 0
+    lab, n = ndimage.label(m)          # bỏ đốm lẻ trên nền: chỉ giữ hình lớn nhất
+    if n > 1:
+        sz = ndimage.sum(m, lab, range(1, n + 1)); m = lab == (1 + int(np.argmax(sz)))
+    return np.where(m, 255, 0).astype(np.uint8)
 
 
 def nv(i):
@@ -42,13 +49,9 @@ def nv(i):
     goc = np.asarray(Image.open(f'{G}/a{i}.webp').convert('RGBA')).astype(int)
     da = mode(goc[600:640, 440:584, :3])
     toc = goc[230:330, 430:594]; toc = toc[toc[:, :, 3] > 250][:, :3]
-    tocs = [np.array(c, dtype=float) for c, _ in Counter(map(tuple, toc)).most_common(6)]
-    lum = lambda p: (p[0] * 3 + p[1] * 6 + p[2]) / 10
-    y = 670
-    while y < 790 and lum(goc[y, 512, :3]) > lum(da) - 40: y += 1
-    while y < 790 and lum(goc[y, 512, :3]) <= lum(da) - 40: y += 1
-    cat = max(y + 3, 704)
-    return dict(goc=goc, da=da, toc=tocs, cat=cat)
+    # màu tóc: bỏ màu gần nét viền (nếu không, vùng tóc lan theo nét viền khắp người)
+    tocs = [np.array(c, dtype=float) for c, _ in Counter(map(tuple, toc)).most_common(8) if np.sqrt(((np.array(c) - VIEN) ** 2).sum()) > 40][:5]
+    return dict(goc=goc, da=da, toc=tocs, cat=CAT[i])
 
 
 def gan(px, mau, nguong):
@@ -59,10 +62,19 @@ def ghep(k, i, bo, bo_a, da9, bong9, N):
     cat = N['cat']; da = N['da']
     out = np.dstack([bo.copy().astype(float), bo_a.astype(float)])
     # 1. da a9 -> da nhân vật (da chính và bóng da), chỉ phần bộ đồ dưới đường cắt
-    bong = np.clip(da * bong9 / da9, 0, 255)
-    for a, b in ((da9, da), (bong9, bong)):
-        m = gan(bo, a, 30); m[:cat] = False
-        out[m, :3] = np.clip(b + (bo[m].astype(float) - a), 0, 255)
+    bong = np.clip(da * bong9 / da9, 0, 255)   # chỉ dùng để giữ dải da ở đường cắt
+    # vùng da: lan từ lõi gần da a9 sang các điểm cùng sắc da nối liền (không bắt vải màu vàng, kaki...)
+    # đổi màu theo tỉ lệ từng kênh da nhân vật / da a9: giữ đủ các mức bóng (bóng cằm, bóng tay)
+    p = bo.astype(float); r_g = p[..., 0] - p[..., 1]; g_b = p[..., 1] - p[..., 2]
+    sac = (r_g > 25) & (r_g < 100) & (g_b > 10) & (g_b < 55)
+    ung = sac & gan(bo, da9, 90); ung[:cat] = False
+    loi = gan(bo, da9, 18); loi[:cat] = False
+    lab, _ = ndimage.label(loi); sz = ndimage.sum(loi, lab, range(1, lab.max() + 1))
+    loi = np.isin(lab, 1 + np.nonzero(sz > 300)[0])
+    y1 = min(cat + 30, 745)                      # cổ a9 (dưới 745 là cổ áo / thân áo)
+    if y1 > cat: loi[cat:y1, 400:624] |= ung[cat:y1, 400:624]
+    vung = ndimage.binary_propagation(loi, mask=ung)
+    out[vung, :3] = np.clip(p[vung] * (da / da9), 0, 255)
     out[:cat, 3] = 0
     # 2. đầu nhân vật: dòng trên đường cắt
     g = N['goc'].astype(float)
@@ -70,13 +82,15 @@ def ghep(k, i, bo, bo_a, da9, bong9, N):
     dau[cat:] = 0
     y0 = cat - 60
     band = dau[y0:cat]
-    giu = gan(band, da, 70) | gan(band, bong, 60) | gan(band, VIEN, 90)
+    rg = band[..., 0] - band[..., 1]; gb = band[..., 1] - band[..., 2]
+    giu = gan(band, da, 70) | gan(band, bong, 60) | gan(band, VIEN, 45) | ((rg > 25) & (rg < 110) & (gb > 5) & (gb < 60) & (band[..., 0] < 255))
     for c in N['toc']: giu |= gan(band, c, 30)
     band[~giu] = 0
     # 3. tóc dài dưới đường cắt (lấy từ thân của nhân vật)
     than = np.asarray(Image.open(f'{G}/than/a{i}.webp').convert('RGB')).astype(int)
     mt = np.zeros((H, 1024), bool)
-    for c in N['toc']: mt |= gan(than, c, 24)
+    for c in N['toc']: mt |= gan(than, c, 34)
+    mt &= ~gan(than, VIEN, 30)
     mt[:cat - 2] = False; mt[1500:] = False
     lab, n = ndimage.label(mt, structure=np.ones((3, 3)))
     hat = set(np.unique(lab[cat - 2:cat + 2])) - {0}
@@ -105,7 +119,11 @@ def main():
         bo = np.asarray(bo_im).astype(int); bo_a = nen_trong(bo_im, CAT9)
         da9 = NV[9]['da']
         # bóng da của bộ đồ: màu hay gặp nhất trong các điểm hơi tối hơn da a9, cùng sắc da
-        d = np.sqrt(((bo[CAT9:] - da9) ** 2).sum(-1)); px = bo[CAT9:][(d > 18) & (d < 75) & (bo[CAT9:, :, 0] > bo[CAT9:, :, 1] + 30) & (bo[CAT9:, :, 1] > bo[CAT9:, :, 2] + 10)]
+        # chỉ xét các điểm sát vùng da (tay, chân), để không lấy nhầm màu vải (vd quần kaki)
+        b = bo[CAT9:]; d = np.sqrt(((b - da9) ** 2).sum(-1)); r_g = b[..., 0] - b[..., 1]; g_b = b[..., 1] - b[..., 2]
+        loi = d < 18; lab, _ = ndimage.label(loi); sz = ndimage.sum(loi, lab, range(1, lab.max() + 1)); loi = np.isin(lab, 1 + np.nonzero(sz > 300)[0])
+        vien = ndimage.binary_dilation(loi, iterations=8) & ~loi
+        px = b[vien & (d > 18) & (d < 75) & (r_g > 40) & (r_g < 100) & (g_b > 15) & (g_b < 50)]
         bong9 = mode(px) if len(px) > 200 else da9 * np.array([.86, .74, .72])
         bang = []
         for i in range(1, 13):
