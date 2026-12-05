@@ -114,7 +114,11 @@ const SVG0=()=>'';
  {id:'dc-duoc',name:'Ngọn đuốc',txt:'Chuỗi 7 ngày học',cond:p=>(p.st.best_streak||0)>=7},
  {id:'dc-quacau',name:'Quả cầu tri thức',txt:'100 câu đúng',cond:p=>(p.stats.correct||0)>=100}]
  .forEach(x=>addI({...x,slot:'dc',rar:3,price:0,special:true,svg:SVG0}));
-const SLOTS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['frame','Khung'],['bg','Nền'],['canh','Sân khấu'],['dc','Đạo cụ'],['title','Danh hiệu'],['special','Đặc biệt']];
+/* Trang phục (05/12/2026): bộ đồ trọn (áo + quần/váy + giày) mặc lên nhân vật cả người trên sân khấu (client/ca-nhan.js skNguoi).
+   Codex vẽ mỗi bộ một lần; assets/avatar/xuat-trang-phuc.py ghép đầu, màu da, tóc từng nhân vật ra public/avatar/tp/<k>-aN.webp. Avatar tròn không đổi. Giá thang cũ, addI chia 10. */
+const TP=[['thethao','Đồng phục thể thao',500],['hoodie','Hoodie và quần jean',500],['yem','Yếm jean áo sọc',600],['vayhoa','Váy hoa mùa hè',600],['caro','Sơ mi và chân váy caro',600],['bongchay','Áo bóng chày',700],['aodai','Áo dài trắng',900],['phuthuy','Áo choàng phù thủy',1200],['sieunhan','Bộ siêu nhân',1200],['phihanh','Bộ phi hành gia',1400],['congchua','Váy công chúa',1400]];
+TP.forEach(([k,n,p])=>addI({id:'tp-'+k,slot:'tp',name:n,price:p,svg:SVG0}));
+const SLOTS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['tp','Trang phục'],['frame','Khung'],['bg','Nền'],['canh','Sân khấu'],['dc','Đạo cụ'],['title','Danh hiệu'],['special','Đặc biệt']];
 /* vị trí mắt / đỉnh đầu theo từng con vật */
 const POSE=[{ey:56},{ey:56},{ey:57},{ey:55},{ey:56.5},{ey:54},{ey:38,gs:1.45,hy:-9},{ey:57,hy:-3},{ey:55},{ey:54},{ey:54},{ey:55}];
 function avatar(i,sz=44,eq){const a=ANIMALS[(i||0)%ANIMALS.length],e=eq||{},po=POSE[(i||0)%POSE.length]||{},it=k=>e[k]&&ITEM[e[k]];
