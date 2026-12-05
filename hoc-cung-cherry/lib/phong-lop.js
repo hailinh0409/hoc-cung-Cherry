@@ -150,12 +150,12 @@ export async function sanhLop(db, acc, now = Date.now()) {
     ten = new Map((gv || []).map(g => [g.id, g.name]));
   }
   const ds = song.sort((a, b) => ms(b.tao) - ms(a.tao)).map(R => ({ id: R.id, gv: ten.get(R.gv) || 'Thầy cô', mk: !!R.mk, tt: R.tt }));
-  // phòng em đang ở: chưa kết thúc, hoặc vừa kết thúc trong 10 phút (xem bảng xếp hạng)
+  // phòng em đang ở (chưa kết thúc): mở lại app giữa chừng thì vào lại đúng phòng
   const { data: toi } = await db.from('ltt_phong_lop_hs').select('phong,vao').eq('account_id', acc.id).order('vao', { ascending: false }).limit(3);
   let cua = null;
   for (const m of toi || []) {
     const R = await phong(db, m.phong);
-    if (R && (R.tt === 'cho' || R.tt === 'dang' || (R.tt === 'xong' && now - ms(R.dong) < GV_VANG))) { cua = R.id; break; }
+    if (R && (R.tt === 'cho' || (R.tt === 'dang' && now < ms(R.dong)))) { cua = R.id; break; }
   }
   return { ds, cua };
 }

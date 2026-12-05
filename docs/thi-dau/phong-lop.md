@@ -125,5 +125,5 @@ Một phòng 40 em, trận khoảng 10 phút (tổng giờ 10 câu ở bậc Đ�
 
 1. ✅ Cơ sở dữ liệu + `lib/phong-lop.js` + API `app/api/phong-lop` + test `tests/phong-lop.test.mjs` (chưa có giao diện) — PR #117.
 2. ✅ Màn thầy (`client/gv.js`, nút "Phòng thi đấu cả lớp" ở màn Thi đấu của tài khoản thầy): mở phòng, danh sách, mời ra, chọn số câu + mức đề, bắt đầu, theo dõi, kết thúc ngay, bảng kết quả — PR #117.
-3. Màn học sinh: thẻ trên màn Thi đấu, phòng chờ, làm bài, chờ nộp, xếp hạng; ẩn đáp án tới khi xong; lưu đáp án tạm.
+3. ✅ Màn học sinh (cuối `client/dau.js` + `dau.css`, thẻ `lopThe` trong `client/app.js`): thẻ trên màn Thi đấu, mật khẩu, phòng chờ, đếm ngược 10 giây, làm bài tối giản, tự nộp khi thầy Kết thúc ngay, màn chờ, tổng kết + bảng xếp hạng cuộn; đáp án mở khi phòng xong — PR #117. **Chưa làm:** lưu đáp án tạm trên máy (mở lại app giữa trận thì vào lại đúng trận, đồng hồ đúng, nhưng các câu đã chọn mất).
 4. Thông báo điện thoại, chế độ chiếu, tỉ lệ đúng từng câu, thống kê trên trang cá nhân.

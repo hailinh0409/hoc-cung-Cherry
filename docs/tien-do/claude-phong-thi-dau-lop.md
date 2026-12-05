@@ -2,10 +2,10 @@
 
 - Nhánh: `claude/phong-thi-dau-lop` · PR: #117
 - Người đang làm: Claude · Cập nhật lần cuối: 05/12/2026
-- Trạng thái: xong bước 1 (máy chủ) và bước 2 (màn thầy); bước 3–4 còn lại
+- Trạng thái: xong bước 1 (máy chủ), 2 (màn thầy), 3 (màn học sinh); còn bước 4 và lưu đáp án tạm
 
 ## Bắt đầu từ đâu
-Thiết kế + quyết định của thầy: `docs/thi-dau/phong-lop.md` (mục 7 là bản chốt). Máy chủ đã xong: `hoc-cung-cherry/lib/phong-lop.js`, API `app/api/phong-lop/route.js`, test `tests/phong-lop.test.mjs` (`node --test tests/phong-lop.test.mjs`). Màn thầy đã xong ở cuối `client/gv.js` (hàm `lopGv`, `lgv…`). Việc tiếp theo là màn học sinh (bước 3).
+Thiết kế + quyết định của thầy: `docs/thi-dau/phong-lop.md` (mục 7 là bản chốt). Máy chủ đã xong: `hoc-cung-cherry/lib/phong-lop.js`, API `app/api/phong-lop/route.js`, test `tests/phong-lop.test.mjs` (`node --test tests/phong-lop.test.mjs`). Màn thầy ở cuối `client/gv.js` (`lopGv`, `lgv…`); màn học sinh ở cuối `client/dau.js` (`lop…`) + thẻ `lopThe` trong `client/app.js`. Việc tiếp theo: bước 4 và lưu đáp án tạm.
 
 ## Mục tiêu
 Thầy (05/12/2026): "Thầy giáo sẽ mở phòng thi đấu cho cả lớp, cả lớp vào cùng một phòng thi chung. Tương tự như thi đấu 1-1, khác ở chỗ sẽ tăng số học sinh trong mỗi phòng (tối đa 40). Cách tính điểm tương tự, các em sẽ nộp bài khi hết thời gian hoặc làm xong."
@@ -30,14 +30,16 @@ Thầy (05/12/2026): "Thầy giáo sẽ mở phòng thi đấu cho cả lớp, c
 - [x] Test — `tests/phong-lop.test.mjs` (7 test); `npm test` 351/351 đạt; `next build` đạt
 - [x] Bước 2, màn thầy — cuối `client/gv.js` (`lopGv`, `lgvMo`, `lgvPhong`, `lgvVe`, `lgvCho`); nút "Phòng thi đấu cả lớp" trong `ranked()` của `client/app.js` (chỉ hiện với giáo viên). Dùng màn `#track` (đổi tiêu đề, cờ `data-lgv`). Đã chạy thử trên máy (wrangler dev, D1 trên máy, 390×844): mở phòng có mật khẩu, 6 em mẫu, mời ra, chọn 15 câu, bắt đầu, theo dõi đã vào/đã nộp, Kết thúc ngay → 20 giây sau ra bảng xếp hạng (đồng hạng đúng), nút quay lại về màn Thi đấu.
 
+- [x] Bước 3, màn học sinh — cuối `client/dau.js` (`lopVao`, `lopPhong`, `lopHoi`, `lopVeCho`, `lopDem`, `lopChuanBi`, `lopVaoTran`, `lopHan`, `lopSauNop`, `lopVeChoNop`, `lopVeTongKet`), CSS cuối `client/dau.css`; `client/app.js`: thẻ `lopThe` ở màn Thi đấu, `finish()` gọi `lopSauNop` khi `G.lop`, `rankKeep` khoá đáp án tới khi phòng xong; `client/xem-lai.js` hỏi `/api/phong-lop` để mở đáp án. Máy chủ: thẻ chỉ báo phòng đang mở (`sanhLop.cua`). Đã chạy thử trên máy (390×844): học sinh mẫu thấy thẻ, gõ sai mật khẩu bị báo, gõ đúng vào phòng chờ, thầy (gọi API) bắt đầu 5 câu, đếm ngược, làm bài (không có dải bạn đã nộp), thầy Kết thúc ngay → máy em tự nộp trong 10 giây → màn chờ → 20 giây sau màn tổng kết (Hạng 1/4, bảng cả lớp) → Xem lại có đáp án, lời giải.
+
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
-Bước 3: màn học sinh (`client/dau-lop.js`, tải khi cần như `client/dau.js`) theo mục "Còn lại". Thầy nên bấm thử màn thầy trên điện thoại sau khi gộp.
+Thầy gộp PR rồi thử với vài em thật (một máy thầy, vài máy học sinh). Sau đó: lưu đáp án tạm trên máy để mở lại app giữa trận không mất câu đã chọn; bước 4.
 
 ## Còn lại
-- [ ] Bước 3: màn học sinh (`client/dau-lop.js`): thẻ phòng trên màn Thi đấu (`GET /api/phong-lop`), gõ mật khẩu, phòng chờ, đếm ngược 10 giây, vào trận (`/api/tran/start` với `lop: id`), hạn chung dời sớm (thầy Kết thúc ngay) thì tự nộp, chờ cả lớp, bảng xếp hạng cuộn; **ẩn đáp án/lời giải tới khi phòng `xong`**; lưu đáp án tạm để vào lại giữa trận
+- [ ] Lưu đáp án tạm trên máy (localStorage) để mở lại app giữa trận không mất câu đã chọn (hiện vào lại được đúng trận, đồng hồ đúng, nhưng câu đã chọn mất)
 - [ ] Bước 4: thông báo điện thoại khi thầy mở phòng, chế độ chiếu, tỉ lệ đúng từng câu, thống kê trên trang cá nhân
 - [ ] Chạy kiểm tra (AGENTS.md mục 3) mỗi bước, thử trên điện thoại 390×844
 
@@ -50,7 +52,10 @@ Bước 3: màn học sinh (`client/dau-lop.js`, tải khi cần như `client/da
 - `hoc-cung-cherry/lib/thi-dau.js`
 - `hoc-cung-cherry/lib/rut-de.js`
 - `hoc-cung-cherry/lib/phong.js` (khuôn Đấu 1–1)
-- `hoc-cung-cherry/client/dau.js` (khuôn giao diện Đấu 1–1)
+- `hoc-cung-cherry/client/dau.js` (Đấu 1–1 + màn học sinh phòng lớp ở cuối file)
+- `hoc-cung-cherry/client/dau.css`
+- `hoc-cung-cherry/client/app.js` (`lopThe`, `finish`, `rankKeep`)
+- `hoc-cung-cherry/client/xem-lai.js`
 - `hoc-cung-cherry/client/gv.js`
 - `hoc-cung-cherry/tests/phong-lop.test.mjs`
 
