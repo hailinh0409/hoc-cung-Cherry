@@ -28,12 +28,15 @@ const skAnh=id=>SK_DIR+(id.slice(0,5)==='canh-'?'c-'+id.slice(5):'p-'+id.slice(3
 const skNho=id=>SK_DIR+'c-'+id.slice(5)+'-n.webp';
 const skMienPhi=x=>x&&!x.special&&!x.price;
 // Nhân vật không khung tròn: ảnh lớn public/avatar/lon/, đồ đặt như avatarAnh (client/avatar-anh.js). Khung, nền tròn không dùng ở sân khấu.
+// Ảnh cả người: mặc trang phục (slot tp) thì dùng ảnh đã ghép sẵn cho nhân vật đó
+const skAva=p=>{let i=(p&&p.avatar)|0;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;const n='a'+(i-AVA_MOI+1);return AVA_NEO[n]?n:'a1'};
+const skThan=(n,tp)=>tp&&ITEM[tp]&&ITEM[tp].slot==='tp'?`/avatar/tp/${tp.slice(3)}-${n}.webp`:`/avatar/than/${n}.webp`;
 function skNguoi(p){let i=(p&&p.avatar)|0;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;const n='a'+(i-AVA_MOI+1);if(!AVA_NEO[n])return avatarOf(p,200);const eq=p.eq||{};
   let h='';
   // Đồ đeo trên thân (mèo trên vai, huy hiệu): thân vẽ lại hẹp hơn ảnh nửa người nên kéo vào giữa 30%
   const thu=d=>d[1]!=='than'?d:(d=d.slice(),d[3]=50+(d[3]+d[5]/2-50)*.7-d[5]/2,d);
   ['acc','glass','hat'].forEach(k=>{const m=avaMon(eq[k]);if(m&&m[0][3]!=null)h+=`<img src="${AVA_DIR}do/${m[0][0]}.webp" style="${avaDat(thu(m[0]),n)+avaF(avaLoc(m[0],m[1]))}" alt="">`});
-  return `<span class="avx sk-than"><img class="b" src="/avatar/than/${n}.webp" alt=""><span class="sk-vg">${h}</span></span>`}
+  return `<span class="avx sk-than"><img class="b" src="${skThan(n,eq.tp)}" alt=""><span class="sk-vg">${h}</span></span>`}
 // Nhân vật trên sân khấu là ảnh cả người /avatar/than/aN.webp (assets/avatar/xuat-than.py): giữ đầu và cổ của ảnh gốc, Codex vẽ lại
 // từ cổ xuống cho cân đối (cao ~3 đầu). Ảnh 1024x1640 = khung 1024x1800 bỏ 160px trên, nên đồ đeo đặt theo AVA_NEO trong ô vuông .sk-vg lùi lên 160/1024 = 15,625%.
 // Mép sân khấu (mep.webp, Codex vẽ): dải đèn chân + viền rèm mỏng (~9% chiều cao) đứng trước chân nhân vật. Thẻ tên nằm dưới sân khấu.
@@ -126,7 +129,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sk-chao button,.sk-chon button{border:0;border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px;background:#eef3f5;color:var(--cink)}
 .sk-chao button.on,.sk-chon button.on{background:var(--sun);color:#3a2a00}
 .sk-nut{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:-1px;padding:8px 0 2px;background:inherit}.sk-nut .btn{margin:0}
-.shcanh{display:block;width:62px;height:62px;border-radius:12px;background:center/cover}.shdc{width:60px;height:60px;object-fit:contain}
+.shcanh{display:block;width:62px;height:62px;border-radius:12px;background:center/cover}.shdc{width:60px;height:60px;object-fit:contain}.shtp{width:62px;height:84px;object-fit:cover;object-position:50% 12%}
 .shsk{width:150px}.shsk .sk.nho{margin:0}
 @media (prefers-reduced-motion:reduce){.sk-in,.sk-dc{animation:none!important}}
 </style>`);
@@ -164,12 +167,12 @@ function shDung(x,on){if(x.slot==='dc'){const k=skOf(P);k.dc=k.dc.filter(i=>i!==
 function shop_(){show('shop');meHead('shop');if(!tryEq)tryEq={...(P.eq||{})};const own=P.own||{},nOwn=Object.keys(own).length;
   const list=ITEMS.filter(x=>shopTab==='special'?x.special:x.slot===shopTab&&!x.special).filter(x=>shopF==='all'||(shopF==='own')===!!own[x.id]);
   const sel=shopSel&&ITEM[shopSel];
-  $('#shopBody').innerHTML=`<div class="shhead">${shopTab==='canh'||shopTab==='dc'?`<div class="shsk">${skStage({...P,eq:{...P.eq,canh:tryEq.canh||skCanh(P)},sk:{...skOf(P),dc:sel&&sel.slot==='dc'?[sel.id,...skOf(P).dc.filter(i=>i!==sel.id)].slice(0,2):skOf(P).dc}},{t:tierMe(),nho:1})}</div>`:`<div class="shprev">${avatar(P.avatar,112,tryEq)}</div>`}<div class="shinfo"><b>${esc(P.nick||ACC.name)}</b>${tryEq.title&&ITEM[tryEq.title]?`<em class="ttl">${esc(ITEM[tryEq.title].name)}</em>`:''}
+  $('#shopBody').innerHTML=`<div class="shhead">${shopTab==='canh'||shopTab==='dc'||shopTab==='tp'?`<div class="shsk">${skStage({...P,eq:{...tryEq,canh:tryEq.canh||skCanh(P)},sk:{...skOf(P),dc:sel&&sel.slot==='dc'?[sel.id,...skOf(P).dc.filter(i=>i!==sel.id)].slice(0,2):skOf(P).dc}},{t:tierMe(),nho:1})}</div>`:`<div class="shprev">${avatar(P.avatar,112,tryEq)}</div>`}<div class="shinfo"><b>${esc(P.nick||ACC.name)}</b>${tryEq.title&&ITEM[tryEq.title]?`<em class="ttl">${esc(ITEM[tryEq.title].name)}</em>`:''}
       <div class="wallet"><span>Ví</span><b>${cvIco(22)} ${fmtXP(bal())}</b></div><small>Đã sưu tầm ${nOwn}/${ITEMS.length}</small><i class="hbar"><i style="width:${nOwn/ITEMS.length*100}%"></i></i></div></div>
    <div class="shtabs">${SLOTS.map(([k,n])=>`<button data-st="${k}" class="${k===shopTab?'on':''}">${n}</button>`).join('')}</div>
    <div class="seg sm">${[['all','Tất cả'],['no','Chưa có'],['own','Đã có']].map(([k,n])=>`<button data-sf="${k}" class="${k===shopF?'on':''}">${n}</button>`).join('')}</div>
    <div class="shgrid">${list.map(x=>{const o=!!own[x.id],on=shOn(x),R=RAR[x.rar||0],ok=x.special&&x.cond&&x.cond(P);
-     return `<button class="shit${x.id===shopSel?' sel':''}${o?' own':''}" data-it="${x.id}" style="--r:${R.c}">${x.slot==='title'?`<span class="shtt">${esc(x.name)}</span>`:x.slot==='canh'?`<span class="shcanh" style="background-image:url(${skNho(x.id)})"></span>`:x.slot==='dc'?`<img class="shdc" src="${skAnh(x.id)}" alt="">`:avatar(P.avatar,62,{[x.slot]:x.id})}
+     return `<button class="shit${x.id===shopSel?' sel':''}${o?' own':''}" data-it="${x.id}" style="--r:${R.c}">${x.slot==='title'?`<span class="shtt">${esc(x.name)}</span>`:x.slot==='canh'?`<span class="shcanh" style="background-image:url(${skNho(x.id)})"></span>`:x.slot==='dc'?`<img class="shdc" src="${skAnh(x.id)}" alt="">`:x.slot==='tp'?`<img class="shtp" src="${skThan(skAva(P),x.id)}" alt="" loading="lazy">`:avatar(P.avatar,62,{[x.slot]:x.id})}
        <span class="shn">${esc(x.name)}</span><span class="shp">${on?'Đang dùng':o?'Đã có':x.special?(ok?'Nhận được!':'🔒 '+esc(x.txt)):skMienPhi(x)?'Miễn phí':fmtXP(x.price)+' '+cvIco(14)}</span><i class="rdot">${R.n}</i></button>`}).join('')||'<div class="tempty">Chưa có món nào ở mục này.</div>'}</div>
    <div style="height:120px"></div>`;
   const bar=$('#shopBar');
