@@ -33,6 +33,7 @@ Thầy thấy mục Lý thuyết và Luyện tập kém hấp dẫn so với Thi
 - [x] Bảng Luyện tập tách ra `public/luyen-tap.js` (tải sẵn 1,5 giây sau khi bản đồ hiện) để app.html không vượt ngân sách dung lượng gốc 1005 KB — `scripts/build-app.mjs`
 - [x] Gộp main (#117, phòng thi đấu lớp), 05/12/2026: app.html vượt 1,2 KB nên chuyển thêm `ltAsg`, `ltTL`, `ltWeak`, `ltInfo` sang `luyen-tap.js` (số thông báo trên nút Luyện tập hiện sau khi file tải xong, khoảng 1,5 giây) và xoá mã cũ không còn dùng (`ICO_TN`, `ICO_TL`, `tenMoi`, `MAN_NAME`, `lvlOpen`); app.html nay 1004,3 KB
 - [x] Kiểm thử `tests/luyen-tap.test.mjs`
+- [x] Trần mềm mỗi ngày (thầy chốt 05/12/2026): quá 12 quả/ngày từ Thi đấu vẫn được 1 quả mỗi trận tốt, thêm tối đa 12; Sửa sai bỏ khỏi trần; Cherry báo khi chạm 12 và 24 — `lib/cherry-vang.js` (`cvNgay`), `client/app.js` (`addCV`), `tests/cherry-vang.test.mjs`. Chạy thử: 6 lần +2, sau đó +1 đến 24 rồi 0, hiện đúng hai lời báo
 
 ## Đang làm dở
 - Không có.
@@ -56,7 +57,7 @@ Thầy thấy mục Lý thuyết và Luyện tập kém hấp dẫn so với Thi
 - `docs/tien-do/tien-te-golden-cherry.md`
 
 ## Cách kiểm tra
-- `npm test`: 354/354 (sau khi gộp main). `npm run build:cf`: qua. `next build`: qua.
+- `npm test`: 355/355 (sau khi gộp main, thêm trần mềm). `npm run build:cf`: qua. `next build`: qua.
 - Chạy thử 375×812 bằng `wrangler dev` trên dữ liệu giả:
   - Học sinh lớp bảy: hướng dẫn lần đầu hiện 3 nút; thanh dưới Nhiệm vụ · Luyện tập · Thi đấu; bảng Luyện tập giống bản thử; Rèn trình bày khi khối chưa có bài báo "Khối này chưa có bài Rèn trình bày."; chạm dải "Số hữu tỉ" mở Lý thuyết lớp 7 đúng Chương I; cho xong nhiệm vụ (gọi `ltEv` trong bảng điều khiển) → thông báo "Xong nhiệm vụ Luyện tập!", hiện "Đã nhận", quả tăng; đủ 5/5 → nút "Mở +5", mở rương tuần nhận quả.
   - Giáo viên thaylinh: thanh Luyện tập · Thi đấu · Giao bài · Theo dõi; bảng Luyện tập chỉ có danh sách, không có nhiệm vụ.

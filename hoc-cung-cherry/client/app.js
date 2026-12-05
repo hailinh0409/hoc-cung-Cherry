@@ -1407,8 +1407,9 @@ function cvInit(){if(!P||ACC.teacher)return;if(!P.cvt)P.cvt=new Date().toISOStri
 function cvHello(){if(!P||$('#ovl').classList.contains('on'))return;P.cvh=1;save();syncMine();const b=(P.st||{}).best_streak||0;
   overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('y-tuong')}</div><h2>${cvIco(34)} Quả Cherry vàng</h2><p>XP để lên cấp.<br>Quả Cherry vàng để mua đồ.</p>${P.gc0?`<div class="cvbig">+${P.gc0} ${cvIco(30)}</div><p>Thưởng chuỗi ${b} ngày học.</p>`:''}<button class="btn" id="cvOk">Tuyệt!</button>`);
   $('#cvOk').onclick=()=>{closeOvl();refresh()}}
-// Nhận quả. lap: nguồn lặp lại mỗi ngày (trận, câu sai, rương nhiệm vụ) chung trần CV_NGAY. Trả về số quả thật nhận.
-function addCV(n,lap,el){if(!P||!ACC||ACC.teacher||!(n>0))return 0;if(lap){const d=vnDay();if(!P.gcd||P.gcd.d!==d)P.gcd={d,n:0};n=Math.min(n,CV_NGAY-P.gcd.n);if(n<=0)return 0;P.gcd.n+=n}
+// Nhận quả. lap: nguồn lặp lại mỗi ngày (trận, rương nhiệm vụ) theo trần mềm cvNgay (thầy chốt 05/12/2026). Trả về số quả thật nhận.
+function addCV(n,lap,el){if(!P||!ACC||ACC.teacher||!(n>0))return 0;if(lap){const d=vnDay();if(!P.gcd||P.gcd.d!==d)P.gcd={d,n:0};const o=P.gcd.n;n=cvNgay(n,o);if(n<=0)return 0;P.gcd.n+=n;
+  const m=o<CV_NGAY&&P.gcd.n>=CV_NGAY?'Hôm nay em chăm quá!</b><br>Từ giờ mỗi trận tốt được 1 quả.':o<CV_NGAY+CV_NGAY_THEM&&P.gcd.n>=CV_NGAY+CV_NGAY_THEM?'Hôm nay em đã nhận đủ quả Thi đấu.</b><br>Mai nhận tiếp nhé!':'';if(m)setTimeout(()=>toastSau(`${cvIco(30)}<span><b>${m}</span>`),1500)}
   P.gc=(P.gc||0)+n;if(el!==false)cvFly(n,el);return n}
 function cvFly(n,el){const a=$('#app');if(!a)return;const f=document.createElement('div');f.className='cvfly';f.innerHTML=`+${n} ${cvIco(22)}`;
   if(el&&el.getBoundingClientRect){const r=el.getBoundingClientRect(),b=a.getBoundingClientRect();f.style.left=(r.left-b.left+r.width/2-24)+'px';f.style.top=(r.top-b.top)+'px'}else{f.style.right='16px';f.style.top='58px'}
@@ -1726,7 +1727,7 @@ function lamAdd(q,ok){if(!ACC||ACC.teacher||!/^[0-9a-f]{16}$/.test(q.key||''))re
   L.push({i:Date.now().toString(36)+(LAMN++),k:q.key,t:q.tid||'',m:G.mode==='cc'||(G.t&&typeof hasTram==='function'&&hasTram(G.t))?0:(q.level||0)+1,y:q.type||'',s:ok?1:Math.round(100*f)/100,g:q.type==='ex'&&q.opts&&q.opts.length>1?Math.round(100/q.opts.length)/100:0});
   store.set(LAMK(ACC.id),L.slice(-300))}
 function recordQ(q,ok){if(!q.key)return;const today=vnDay();if(!P.wst[q.key]&&LAM_MODE[G.mode]&&!G.twin)lamAdd(q,ok);
-  if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua,1);ltEv('sua')}P.rev[q._of]=r}}
+  if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua);ltEv('sua')}P.rev[q._of]=r}}
   else if(G.mode!=='rank'){const prev=P.rev[q.key],nx=nextReview(prev||null,ok,today);if(nx)P.rev[q.key]={...nx,tid:q.tid,level:q.level}}
   const w=P.wst[q.key]||{n:0,w:0,tid:q.tid};w.n++;if(!ok)w.w++;w.d=today;P.wst[q.key]=w;
   if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}

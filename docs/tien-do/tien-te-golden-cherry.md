@@ -65,6 +65,8 @@ Trong app chỉ hiện **biểu tượng + số** (ví dụ `[quả] 126`), khô
 
 **✱ Trần ngày chung: 12 quả/ngày** cho các nguồn lặp lại được mỗi ngày (Thi đấu theo trận, câu sai, rương nhiệm vụ). Ví dụ: 5 trận đạt 80% (10) + rương (2) là chạm trần. Các nguồn chỉ có một lần (sao mới, rương bài, bài giao, mốc chuỗi, lên bậc) không bị trần ngày vì tự hết.
 
+**Cập nhật 05/12/2026 (thầy chốt): trần mềm.** Thầy thấy trần cứng "trói các em chăm chỉ". 12 quả đầu mỗi ngày nhận đủ như cũ; quá 12, mỗi trận tốt (từ 50%) vẫn được **1 quả**, thêm tối đa **12 quả** (cả ngày tối đa 24 quả từ nguồn lặp lại). **Sửa sai bỏ khỏi trần** (số câu sai có hạn, là việc học thật). Cherry báo khi chạm 12 ("Hôm nay em chăm quá! Từ giờ mỗi trận tốt được 1 quả.") và khi chạm 24 ("Mai nhận tiếp nhé!"). Mã: `cvNgay`, `CV_NGAY_THEM` trong `lib/cherry-vang.js`; `addCV` trong `client/app.js`.
+
 **Thử thách cả khối nâng yêu cầu** (thầy duyệt 01/12):
 
 | | Cũ | Mới |

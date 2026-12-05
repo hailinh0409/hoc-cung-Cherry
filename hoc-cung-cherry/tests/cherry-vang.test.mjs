@@ -75,3 +75,15 @@ test('thành tích: thưởng 1 lần qua addCV, ghi P.achcv, đồng bộ và g
   run(); run(); assert.equal(P.gc, cvAch('c100'), 'mở lại không thưởng trùng');
   delete P.ach.c100; run(); assert.equal(P.gc, cvAch('c100'), 'máy khác mất P.ach nhưng có P.achcv: không thưởng lại');
 });
+
+// Trần mềm mỗi ngày (thầy chốt 05/12/2026): 12 quả đầu nhận đủ, quá mức mỗi lần 1 quả, thêm tối đa 12
+test('trần mềm mỗi ngày: em chăm vẫn được quả sau 12 quả đầu', async () => {
+  const { cvNgay, CV_NGAY, CV_NGAY_THEM } = await import('../lib/cherry-vang.js');
+  assert.equal(CV_NGAY, 12); assert.equal(CV_NGAY_THEM, 12);
+  assert.equal(cvNgay(2, 0), 2); assert.equal(cvNgay(2, 10), 2);
+  assert.equal(cvNgay(2, 11), 2); // 1 quả trong trần + 1 quả quá mức
+  assert.equal(cvNgay(2, 12), 1); assert.equal(cvNgay(1, 12), 1); assert.equal(cvNgay(2, 23), 1);
+  assert.equal(cvNgay(2, 24), 0); assert.equal(cvNgay(0, 5), 0);
+  let da = 0; for (let i = 0; i < 30; i++) da += cvNgay(2, da); // 30 trận đạt 80% trong một ngày
+  assert.equal(da, 24);
+});

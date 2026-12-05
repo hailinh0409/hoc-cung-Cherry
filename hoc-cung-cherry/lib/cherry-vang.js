@@ -27,7 +27,15 @@ export const cvAch = id => CV_ACH[id] || 0;
 // Bài thầy giao không có thưởng riêng ở đây (đã có CV.giao, CV.giao3); xong khi không còn bài nào chưa làm.
 export const CV_LT = { sua: 3, tl: 5, sao: 3, de: 2, ruong: 5 };
 export const CV_LT_MUC = { sua: 5, tl: 1, sao: 2, de: 1 }; // sửa 5 câu · làm trọn 1 bài tự luận · nâng 2 bài lên 3★ · làm 1 đề ôn
-export const CV_NGAY = 12;         // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ
+// Trần mềm mỗi ngày cho nguồn lặp lại (trận Thi đấu, rương nhiệm vụ), thầy chốt 05/12/2026: 12 quả đầu nhận đủ;
+// quá mức mỗi lần nhận tối đa 1 quả, thêm tối đa CV_NGAY_THEM. Sửa sai không còn tính trần (số câu sai có hạn).
+export const CV_NGAY = 12, CV_NGAY_THEM = 12;
+// Số quả thật nhận khi nguồn lặp lại cho n quả, hôm nay đã nhận da quả từ các nguồn này
+export const cvNgay = (n, da) => {
+  n = Math.max(0, Math.floor(n || 0)); da = Math.max(0, Math.floor(da || 0));
+  const a = Math.max(0, Math.min(n, CV_NGAY - da));
+  return a + (n > a ? Math.max(0, Math.min(1, CV_NGAY + CV_NGAY_THEM - da - a)) : 0);
+};
 export const CV_HINT = 0;           // gợi ý miễn phí (thầy chốt 01/12/2026: gợi ý không mất Quả Cherry vàng)
 export const CV_GIAO_NGAY = 7;      // bài giao không có hạn: xong trong 7 ngày kể từ lúc giao là đúng hạn
 export const CV_KHOI_CAU = 40, CV_KHOI_MIN = 200, CV_KHOI_GOP = 15; // thử thách cả khối
