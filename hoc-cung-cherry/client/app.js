@@ -896,7 +896,8 @@ function onTap(){
     const gv=GV()?`<button class="btn alt" id="dSet">Cài đặt đề</button>`:'';
     if(isTL(t)){
       const nq=t.levels.reduce((s,l)=>s+l.qs.length,0),otl=(P.otl||{})[t.id],dang=!deDone(t)&&otl&&otl.c>0&&!special;
-      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${special?'Đề tự luận, làm vào vở.':`${nq} câu tự luận, giải cùng Cherry. Em làm vào vở rồi nhập kết quả.`}${deDone(t)?' Em đã làm đề này ✓':dang?` Đã xong ${otl.c}/${nq} câu.`:''}</p><button class="btn" id="dGo">${special?'Mở đề':dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      const yc=special&&tlQs(t).some(q=>q.guide);
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${yc?'Đề xé lẻ từng ý: em chọn ý nào làm trước cũng được, mỗi ý là một đoạn chat ngắn với Cherry.':special?'Đề tự luận, làm vào vở.':`${nq} câu tự luận, giải cùng Cherry. Em làm vào vở rồi nhập kết quả.`}${deDone(t)?' Em đã làm đề này ✓':dang?` Đã xong ${otl.c}/${nq} câu.`:''}</p><button class="btn" id="dGo">${special?'Mở đề':dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
       $('#dGo').onclick=()=>{closeOvl();tlDe(t,L)};
       $('#dEd')&&($('#dEd').onclick=()=>{closeOvl();qedit(t)});
     }else{
@@ -975,13 +976,15 @@ function tlStem(raw){
 }
 /* Đề ôn tự luận dạng chat cùng Cherry (thầy chốt 04/12/2026, bỏ trang đề giấy): "thử trước, bí mới dắt" (client/tuluan.js renderOnTL).
    Tiến độ P.otl[id] = {c: số câu đã xong, xp, max} để làm tiếp. Lần đầu làm trọn: XP = ⭐, Quả Cherry vàng theo tỉ lệ ⭐ (cvTL).
-   Chuyên Toán (đề HSG, chưa có kịch bản chat) vẫn dùng trang đề giấy tlDeGiay. */
+   Chuyên Toán: có kịch bản thì xé lẻ từng ý (tlY), chưa có thì trang đề giấy tlDeGiay. */
 let OTL_P=null; // luồng chat đề ôn ở public/on-tu-luan.js, chỉ tải khi mở đề (giữ app nhẹ)
 function loadOTL(){if(window.__otlOK)return Promise.resolve();
   return OTL_P||(OTL_P=fetch('/on-tu-luan.js?v=@@OTLV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được đề');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=on-tu-luan.js')}).catch(e=>{OTL_P=null;throw e}))}
 function tlDe(t,lab){
-  if(t.khoi===CHUYEN_TOAN)return tlDeGiay(t,lab);
+  const sp=t.khoi===CHUYEN_TOAN;
+  if(sp&&(!canOpenSpecial()||!tlQs(t).some(q=>q.guide)))return tlDeGiay(t,lab); // Chuyên Toán chưa có kịch bản: trang đề giấy
   if(!window.__otlOK)return loadOTL().then(()=>tlDe(t,lab),e=>msgBox('Chưa mở được',esc(e.message||'Lỗi kết nối')));
+  if(sp)return tlY(t,lab);
   const body=$('#tlBody');tlT=t;if(lab)tlLab=lab;show('tlde');
   body._tlChat?.dispose();body.classList.add('chat-host');body.scrollTop=0;
   const qs=tlQs(t),k=key(t,0),done=P.pt&&P.pt[k];P.otl=P.otl||{};const e=P.otl[t.id];
@@ -994,6 +997,27 @@ function tlDe(t,lab){
     onFinish:st=>{if(GV()||done)return 0;P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;if(st.xp>0)addXP(st.xp);
       const g=cvTL(st.pc);addCV(g);ltEv('de');P.otl[t.id]={c:0,pc:st.pc,xp:st.xp,max:st.max};save();syncMine();return g},
     onClose:()=>{body._tlChat?.dispose();onTap()}});
+}
+/* Đề Chuyên Toán xé lẻ từng ý (thầy chốt 05/12/2026): mục lục ý (onTuLuanML) → chat riêng từng ý (onTuLuanY), ở public/on-tu-luan.js.
+   Tiến độ P.otl[id].y = {"câu.ý": {xp, max}}; ⭐ của ý thành XP ngay lần đầu xong ý; xong mọi ý lần đầu: đề hoàn thành + Quả Cherry vàng (cvTL). */
+function tlY(t,lab,y){
+  const body=$('#tlBody'),qs=tlQs(t),k=key(t,0),gv=GV();tlT=t;if(lab)tlLab=lab;show('tlde');
+  body._tlChat?.dispose();body._tlChat=null;body.scrollTop=0;P.otl=P.otl||{};
+  const st=q=>{const s=tlStem(q.stem);return {pts:s.pts,html:`<div class="stem tl-question-text">${s.html}</div>`}};
+  const ys=otlYs(qs,parseGiaiMau),dn=()=>(P.otl[t.id]||{}).y||{};
+  if(!y){body.classList.remove('chat-host');onTuLuanML(body,{t,title:(tlLab?tlLab+' · ':'')+t.title,qs,parse:parseGiaiMau,stem:st,done:gv?{}:dn(),teacher:gv,
+    open:v=>{sfx.tap();tlY(t,lab,v)},back:()=>{sfx.tap();onTap()},typeset:n=>typeset(n)});typeset(body);return}
+  body.classList.add('chat-host');
+  body._tlChat=renderOnTL(body,{title:(tlLab?tlLab+' · ':'')+t.title,raw:''},qs,{studentName:gv?'An':ACC?.name,teacher:gv,figImg:gmImg,y,
+    stemHTML:q=>{const s=st(q);return (s.pts?`<span class="tl-pts">${s.pts}</span>`:'')+s.html},
+    sfx:{tap:()=>sfx.tap(),ok:()=>sfx.ok(),no:()=>sfx.no()},
+    onY:r=>{const d=dn(),again=gv||!!d[r.key],i=ys.findIndex(v=>v.key===r.key),nx=a=>[...ys.slice(i+1),...ys.slice(0,i)].find(v=>a||!d[v.key]);
+      if(again)return {again:!gv,next:nx(gv)};
+      const e=P.otl[t.id]=P.otl[t.id]||{};e.y={...d,[r.key]:{xp:r.xp,max:r.max}};if(r.xp>0)addXP(r.xp);
+      let all=null;if(ys.every(v=>e.y[v.key])&&!(P.pt&&P.pt[k])){const xp=ys.reduce((s,v)=>s+e.y[v.key].xp,0),max=ys.reduce((s,v)=>s+e.y[v.key].max,0),pc=max?Math.round(xp/max*100):100;
+        P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;const g=cvTL(pc);addCV(g);ltEv('de');e.pc=pc;all={xp,max,gold:g}}
+      save();syncMine();return {all,next:nx(false)}},
+    onClose:()=>{body._tlChat?.dispose();tlY(t,lab)}});
 }
 function tlDeGiay(t,lab){
   if(t.khoi===CHUYEN_TOAN&&!canOpenSpecial())return grades();
@@ -1856,6 +1880,7 @@ function mergeP(d){const m0=P.matches||0;
   // Tự luận (gộp hai máy): mỗi bài lấy bản tiến xa hơn (đã làm trọn > nhiều câu hơn); rương đã mở giữ lại
   if(d.bm){P.bm=P.bm||{};const lv=e=>e?(tlDone(e)?1e3:0)+(Number(e.c)||0):-1;for(const [k,v] of Object.entries(d.bm))if(lv(v)>lv(P.bm[k]))P.bm[k]=v}
   if(d.tlr)P.tlr={...d.tlr,...(P.tlr||{})};
+  if(d.otl){P.otl=P.otl||{};for(const [k,v] of Object.entries(d.otl)){const c=P.otl[k];if(!c)P.otl[k]=v;else if(v&&v.y)c.y={...v.y,...(c.y||{})}}} // đề ôn tự luận: ý đã làm ở máy kia
   if(d.rev&&Object.keys(d.rev).length>Object.keys(P.rev||{}).length)P.rev=d.rev;
   if(d.saved&&Object.keys(d.saved).length>Object.keys(P.saved||{}).length)P.saved=d.saved;
   if(d.st&&(d.st.last_day||'')>(P.st.last_day||''))P.st=d.st;
