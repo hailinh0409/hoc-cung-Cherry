@@ -64,3 +64,14 @@ test('máy chủ gửi tóm tắt kèm mỗi bài, bỏ chữ bài máy đã có
   const html = R('public/app.html');
   assert.ok(html.includes('function ghepKho') && !html.includes('@@KHO-BAI@@'), 'build đã chèn client/kho-bai.js');
 });
+
+test('iPhone cũ: IndexedDB mở mãi không trả lời thì khoDoc vẫn xong (không kẹt màn mở đầu)', async () => {
+  const { khoDoc } = await import('../client/kho-bai.js');
+  const cu = globalThis.indexedDB;
+  globalThis.indexedDB = { open: () => ({}) }; // không bao giờ gọi onsuccess/onerror
+  try {
+    const t0 = Date.now();
+    assert.equal(await khoDoc('acc'), null);
+    assert.ok(Date.now() - t0 < 6000);
+  } finally { globalThis.indexedDB = cu; }
+});
