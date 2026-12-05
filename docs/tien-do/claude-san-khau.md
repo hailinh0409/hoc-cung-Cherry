@@ -11,6 +11,7 @@
 Thầy (05/12/2026): "Tôi muốn trang cá nhân của học sinh là một nơi để các em thể hiện cá tính… Có ý tưởng nào đột phá để làm nổi bật cá tính ở trang cá nhân không?" Claude và Codex đưa 3 hướng (ảnh mô phỏng: `docs/trang-ca-nhan/y-tuong-ca-tinh/tong-quan.jpg`). Thầy chọn **hướng 1: Sân khấu của em** (`1-san-khau.jpg`).
 
 ## Quyết định đã chốt với thầy
+- Thẻ tên không được che thân nhân vật; không để lộ phần thân dưới không được vẽ (05/12).
 - Làm hướng 1 (Sân khấu). Hướng 2 (Chòm sao) và 3 (Câu đố chào khách, sticker cổ vũ) chưa làm.
 - Hình vẽ do Codex vẽ.
 
@@ -29,6 +30,8 @@ Thầy (05/12/2026): "Tôi muốn trang cá nhân của học sinh là một nơ
 - [x] Sân khấu (`skStage`), thẻ tính cách, màn Chỉnh sân khấu (`skSua`: Nhân vật · Cảnh · Đạo cụ · Chào · Thẻ, có xem trước, món chưa có thì sang Cửa hàng). Đổi avatar giờ nằm trong màn này (thẻ Nhân vật).
 - [x] Máy chủ: `lib/validate.js` lọc `sk`, `publicOf()` trả `sk`; app gửi `sk` trong `myDoc()`, gộp ở `mergeP()`.
 - [x] Bài kiểm tra `tests/san-khau.test.mjs`; sửa 3 bài cũ (đọc thêm `ca-nhan.js`; 2 cảnh miễn phí giá 0).
+
+- [x] Sửa theo góp ý thầy (05/12): thẻ tên dời xuống dưới sân khấu (không che người); thêm **mép sân khấu** Codex vẽ (`public/san-khau/mep.webp`) đứng trước nhân vật, che đường cắt ngang ngực của ảnh, kể cả lúc nhân vật nhún/bay/bật cao (nhân vật đặt cao 8%, nhảy tối đa 30px). Ảnh: `docs/trang-ca-nhan/y-tuong-ca-tinh/san-khau-mep.jpg`.
 
 ## Đang làm dở
 Không có.
