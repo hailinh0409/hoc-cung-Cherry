@@ -31,7 +31,8 @@ test('giá đồ: chia 10, màu Kim ×2 (đắt nhất 520 quả)', () => {
   assert.equal(ITEM['hat-vuongmien-9'].price, 520);
   const max = Math.max(...ITEMS.filter(x => !x.special).map(x => x.price));
   assert.equal(max, 520);
-  assert.ok(ITEMS.filter(x => !x.special).every(x => x.price >= 1));
+  // 2 cảnh sân khấu miễn phí (05/12/2026): Sân thượng đêm sao, Lớp học buổi sáng
+  assert.ok(ITEMS.filter(x => !x.special && x.id !== 'canh-dem' && x.id !== 'canh-lop').every(x => x.price >= 1));
 });
 
 test('thành tích: thưởng ít 5–20 quả, đủ 18 thành tích, tổng 200', async () => {

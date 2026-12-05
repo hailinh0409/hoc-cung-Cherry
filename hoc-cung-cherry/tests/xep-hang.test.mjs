@@ -94,7 +94,7 @@ test('sang mùa mới: bậc tụt như máy (tierP), xếp vào đúng bậc', 
 test('app: hồ sơ, tìm bạn tải từ máy chủ; trang Theo dõi khối tự vẽ lại khi tải xong', async () => {
   const { readFileSync } = await import('node:fs');
   const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-  const app = R('client/app.js'), real = R('client/real.js'), gv = R('client/gv.js');
+  const app = R('client/app.js') + R('client/ca-nhan.js'), real = R('client/real.js'), gv = R('client/gv.js');
   assert.match(real, /api\('\/api\/player\?id='/);
   assert.match(real, /api\('\/api\/players\?q='/);
   assert.match(real, /api\('\/api\/admin\/players\?khoi='/);
