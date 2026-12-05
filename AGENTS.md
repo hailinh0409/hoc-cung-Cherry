@@ -28,32 +28,33 @@ Chủ dự án: **thầy Phan Hải Linh** (GitHub `hailinh0409`). Thầy là ng
   **Công cụ chỉ giáo viên dùng** (Ngân hàng câu hỏi, sửa câu, tài khoản, giao bài, Theo dõi…) nằm ở `client/gv.js`, ghép thành `public/gv.js`, chỉ tải khi thầy đăng nhập (thầy chốt 02/12/2026, để máy học sinh nhẹ). Tính năng mới chỉ cho giáo viên thì viết vào đây, không viết vào `app.js`.
   **Học tới đâu tải tới đó** (thầy chốt 02/12/2026): hình mẫu có thao tác (`client/taphop.js`, `trucso.js`, `luoi.js`…) không gói vào `app.html`; mỗi file thành `public/hm/<tên>.js`, tải trong lúc màn giới thiệu bài/trạm đang hiện (nút Bắt đầu chờ). Thêm loại hình mới: viết file riêng, thêm một dòng import và một dòng trong bảng `KEO_THA` của `client/hinh-mau-bang.js`; `scripts/hinh-mau-tach.mjs` tự làm phần còn lại.
   **Không sửa trực tiếp `public/app.html` và `lib/items.js`**: hai file này được sinh bằng `node scripts/build-app.mjs`. Sửa `client/` xong phải chạy lệnh này và commit cả file sinh ra.
-- `app/api/` — máy chủ Next.js (đăng nhập, đồng bộ, lưu tiến độ, chức năng giáo viên).
-- `lib/` — dùng chung: `latex.js` (bộ đọc câu hỏi LaTeX, dùng cả ở máy chủ, giao diện và script), `params.js` (câu có tham số), `srs.js` (lịch ôn), `validate.js` (chống gian lận), `topics.js`, `figcode.js` (hình TikZ).
-- `scripts/` — `build-app.mjs`, `ngan-hang.mjs` (kéo/đẩy ngân hàng câu hỏi), `dung-hinh.mjs` và `dich_hinh.py` (dịch TikZ sang SVG; GitHub Actions `tu-dich-hinh.yml` tự chạy `dung-hinh.mjs` mỗi 15 phút, nên trợ lý **không cần tự dịch hình**), `create-teacher.mjs`.
-- `tests/` — `npm test`; `fakedb.cjs` + `seed.json` là cơ sở dữ liệu giả để chạy thử.
+- `app/api/` — máy chủ Next.js (đăng nhập, đồng bộ, lưu tiến độ, chức năng giáo viên), chạy trên **Cloudflare Workers** qua OpenNext (từ 03/12/2026, thay cho Vercel).
+- `lib/` — dùng chung: `latex.js` (bộ đọc câu hỏi LaTeX, dùng cả ở máy chủ, giao diện và script), `params.js` (câu có tham số), `srs.js` (lịch ôn), `validate.js` (chống gian lận), `topics.js`, `figcode.js` (hình TikZ), `db/` (cơ sở dữ liệu D1: `d1.js` dịch cách gọi kiểu supabase-js sang SQL).
+- `scripts/` — `build-app.mjs`, `ngan-hang.mjs` (kéo/đẩy ngân hàng câu hỏi), `nap-tram.mjs` (nạp bài trạm), `dung-hinh.mjs` và `dich_hinh.py` (dịch TikZ sang SVG; GitHub Actions `tu-dich-hinh.yml` tự chạy `dung-hinh.mjs` mỗi 15 phút, nên trợ lý **không cần tự dịch hình**), `create-teacher.mjs`.
+- `migrations/` — cấu trúc bảng D1 (`0001_…sql`, `0002_…sql`…).
+- `tests/` — `npm test` (cần Node ≥ 22.13).
 
 ## 3. Kiểm tra bắt buộc trước khi mở PR
 
-GitHub tự chạy các bước dưới đây cho mọi lần đẩy mã và mọi PR (`.github/workflows/kiem-tra.yml`); dấu ✓ hoặc ✗ hiện ngay trên PR. Vercel tự chạy `scripts/build-app.mjs` khi triển khai (`npm run build`), nên người sửa trên web không cần tự ghép `public/app.html`.
+GitHub tự chạy các bước dưới đây cho mọi lần đẩy mã và mọi PR (`.github/workflows/kiem-tra.yml`); dấu ✓ hoặc ✗ hiện ngay trên PR. **Triển khai:** khi thầy gộp PR vào `main`, cũng file đó tự chạy migration D1 mới rồi đưa app lên Cloudflare (`wrangler deploy`); bản dựng tự ghép `public/app.html`, nên người sửa trên web không cần tự ghép. PR không có bản xem trước; dự án không còn dùng Vercel.
 
 ```bash
 cd hoc-cung-cherry
 npm ci
 node scripts/build-app.mjs          # nếu có sửa client/
 npm test
-FAKE_DB=1 SESSION_SECRET=<chuỗi ≥32 kí tự> npx next build
+SESSION_SECRET=<chuỗi ≥32 kí tự> npm run build:cf   # dựng bản Cloudflare
 ```
 
-Có sửa giao diện thì chạy thử bằng dữ liệu giả (`FAKE_DB=1 … npx next start`, tài khoản giáo viên mẫu `thaylinh` / `matkhau123`) ở cỡ màn hình điện thoại (khoảng 390×844), cả tài khoản học sinh lẫn giáo viên, và ghi kết quả vào PR.
+Có sửa giao diện thì chạy thử trên máy với D1 cục bộ (`npm run db:local` một lần, đặt `SESSION_SECRET` trong `.dev.vars`, rồi `npm run preview`, mở http://localhost:8787; tài khoản giáo viên mẫu `thaylinh` / `matkhau123`, xem `hoc-cung-cherry/README.md`) ở cỡ màn hình điện thoại (khoảng 390×844), cả tài khoản học sinh lẫn giáo viên, và ghi kết quả vào PR.
 
-## 4. Dữ liệu (Supabase, project `bmfysidpeyzxkgmfzdcl`)
+## 4. Dữ liệu (Cloudflare D1, cơ sở dữ liệu `cherry`)
 
 - Bảng `ltt_topics` (câu hỏi, lý thuyết) và `ltt_figures` (hình đã dịch): được đọc/ghi khi soạn bài.
 - Bảng tài khoản và tiến độ (`ltt_accounts`, `ltt_players`, `ltt_assignments`, …): **chỉ đụng khi thầy yêu cầu rõ ràng**, và không bao giờ xóa dữ liệu học sinh.
-- Thay đổi cấu trúc bảng (thêm bảng, thêm cột): viết thành file SQL trong PR để thầy duyệt, không tự chạy trên Supabase thật.
-- **Không đụng** project `pknuqhniararjldazhbi` (app bài tập cũ).
-- **Không bao giờ commit khóa bí mật** (`SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`, khóa API AI). Khóa đặt trong Vercel và `.env.local` (đã có trong `.gitignore`).
+- Thay đổi cấu trúc bảng (thêm bảng, thêm cột): viết thành file mới trong `hoc-cung-cherry/migrations/` (số tiếp theo) trong PR để thầy duyệt; khi gộp vào `main` GitHub tự chạy. Không tự chạy lên D1 thật (`--remote`).
+- Supabase (project `bmfysidpeyzxkgmfzdcl`) chỉ còn là bản sao lưu cũ: không đọc/ghi nữa. **Không đụng** project `pknuqhniararjldazhbi` (app bài tập cũ).
+- **Không bao giờ commit khóa bí mật** (`SESSION_SECRET`, `CF_API_TOKEN`, khóa API AI). Khóa đặt trên Cloudflare (`wrangler secret put`), GitHub Secrets (`CF_ACCOUNT_ID`, `CF_D1_ID`, `CF_API_TOKEN`), `.env.local` và `.dev.vars` (đã có trong `.gitignore`).
 
 ## 5. Câu hỏi và lý thuyết (LaTeX trong `ltt_topics.source`)
 
@@ -80,14 +81,14 @@ Trợ lý nào cũng có thể dừng đột ngột (hết lượt dùng, hết 
 - **Ngay khi bắt đầu một việc nhiều bước:** tạo nhánh, chép `docs/tien-do/MAU.md` thành `docs/tien-do/<tên-nhánh>.md` (thay `/` bằng `-`), điền mục tiêu và các bước dự kiến, commit, đẩy lên, mở **pull request nháp (Draft)**.
 - **Sau mỗi bước nhỏ:** commit, đẩy lên, cập nhật file tiến độ (đã xong, đang làm dở chỗ nào, còn lại gì). Không để thay đổi chưa commit quá lâu.
 - **Quyết định thầy đã chốt trong chat** (ví dụ "không mở lý thuyết lúc làm bài") phải ghi vào mục *Quyết định đã chốt* của file tiến độ, vì trợ lý tiếp quản không đọc được cuộc trò chuyện.
-- **Dữ liệu đã ghi lên Supabase** trong lúc làm (bảng, slug) phải ghi vào file tiến độ.
+- **Dữ liệu đã ghi lên D1 thật** trong lúc làm (bảng, slug) phải ghi vào file tiến độ.
 - **File liên quan:** liệt kê các file người tiếp quản cần đọc hoặc sửa, vì Gemini trên web chỉ đọc được file thầy đính kèm.
 - **Tiếp quản:** khi thầy giao, trợ lý kia làm tiếp trên **cùng nhánh, cùng PR**, đọc file tiến độ trước, ghi "Người đang làm" là mình, và tiếp tục cập nhật file đó. Không làm lại phần đã xong nếu không thấy lỗi.
 - **Xong việc:** đánh dấu trạng thái "xong, chờ thầy duyệt", chuyển PR từ Draft sang Ready. File bàn giao **giữ lại sau khi gộp, không xóa**: đó là nhật ký để trợ lý sau biết việc đã làm, lý do, và chỗ còn dở.
 - **Trước khi đẩy thêm commit vào một PR, kiểm tra PR đó còn mở.** Nếu thầy đã gộp, tạo nhánh mới từ `main` và mở PR mới cho phần thêm (bài học 25/11/2026: bản sửa lỗi Chuyên Toán bị đẩy vào PR #28 đã gộp nên không lên app).
 - **Bắt đầu một việc mới:** đọc các file mới nhất trong `docs/tien-do/` (sắp theo ngày cập nhật) để biết việc gần đây và chỗ còn dở.
 
-Hướng dẫn cho thầy: `docs/gemini-tiep-quan.md`. Hướng dẫn soạn câu hỏi, lý thuyết cho trợ lý không có quyền vào Supabase: `docs/soan-bai.md`.
+Hướng dẫn cho thầy: `docs/gemini-tiep-quan.md`. Hướng dẫn soạn câu hỏi, lý thuyết cho trợ lý không có quyền vào cơ sở dữ liệu: `docs/soan-bai.md`.
 
 ## 8. Viết cho thầy
 

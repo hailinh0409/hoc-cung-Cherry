@@ -94,7 +94,7 @@ Vào repo → **Settings → Secrets and variables → Actions**:
 - xoá hai khoá Supabase cũ khi đã chuyển xong.
 
 ## 8. Tắt Vercel và Supabase
-Khi app trên Cloudflare đã chạy ổn khoảng một tuần, xoá project trên Vercel. Có thể giữ Supabase (gói miễn phí) một thời gian làm bản sao lưu.
+Khi app trên Cloudflare đã chạy ổn khoảng một tuần, xoá project trên Vercel. Gỡ cả ứng dụng Vercel khỏi GitHub để PR không còn dấu ✗ Vercel: github.com/settings/installations → Vercel → Configure → bỏ kho `hoc-cung-Cherry` (hoặc Uninstall). Có thể giữ Supabase (gói miễn phí) một thời gian làm bản sao lưu.
 
 ## Chạy thử trên máy
 Ghi trong `hoc-cung-cherry/README.md`, mục *Chạy thử trên máy*: `npm run db:local`, `.dev.vars`, `npm run preview`, mở http://localhost:8787.
