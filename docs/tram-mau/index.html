@@ -4,305 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trạm mẫu: Số hữu tỉ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE  Cherry là bạn cùng bàn: ít chữ, nói từng ý, luôn chờ em làm.
-   IDEA   Một cuộc trò chuyện liền mạch đi qua 4 nhịp: Tình huống → Thử → Hiểu → Tự làm.
-   PICTURE Câu chuyện bản tin nhiệt độ hai đỉnh núi; mọi con số là chữ có chân như SGK, to rõ.
-   COLOUR and TYPE  Giấy kem ấm, mực xanh đêm, đỏ Cherry cho nút, vàng cho "lượt của cậu", xanh lá cho kiến thức. Nunito cho lời, STIX Two cho công thức.
-   LAYOUT Một cột điện thoại; thanh 4 nhịp trên cùng; một nút duy nhất ở đáy. */
-:root{color-scheme:light;--bg:#fbf6ec;--ink:#14323a;--mu:#5b7077;--line:#ebe1cd;--night:#123c46;--red:#e0394c;--redd:#b82536;
-  --yel:#ffd23f;--yeld:#d9a800;--yelbg:#fff6d6;--grn:#0e7a5a;--grnbg:#e6f5ee;--bad:#c2410c;--badbg:#fff1e8;--card:#fff}
+/* VOICE  Trang chọn ngắn gọn cho thầy: hai bản cùng nội dung, khác cách trình bày.
+   IDEA   Hai tấm vé vào trạm, mỗi tấm một kiểu.
+   PICTURE Cherry chào ở đầu trang.
+   COLOUR and TYPE  Như trạm: kem, xanh đêm, đỏ Cherry; Nunito.
+   LAYOUT Một cột: Cherry, tiêu đề, hai thẻ chọn, ghi chú. */
+:root{color-scheme:light;--bg:#fbf6ec;--ink:#14323a;--mu:#5b7077;--night:#123c46;--red:#e0394c;--yel:#ffd23f}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:#e9e1cf;color:var(--ink);font:600 18px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow:hidden}
-.app{max-width:480px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 40px #0002}
-/* thanh trên */
-.top{background:var(--night);color:#fff;padding:10px 14px 12px}
-.top h1{margin:0;font:800 17px/1.25 Nunito,sans-serif;display:flex;gap:10px;align-items:center}
-.top h1 small{font-weight:700;opacity:.7;font-size:14px}
-.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.ph div{font:800 12.5px/1 Nunito,sans-serif;color:#ffffff80;text-align:center}
-.ph div::before{content:"";display:block;height:6px;border-radius:9px;background:#ffffff26;margin-bottom:6px;transition:background .4s}
-.ph .on{color:#fff}.ph .on::before{background:var(--yel)}
-.ph .xong{color:#ffffffb0}.ph .xong::before{background:#ffd23fa0}
-/* dòng trò chuyện */
-.feed{flex:1;overflow-y:auto;padding:14px 14px 24px;scroll-behavior:smooth;scrollbar-width:none}
-.feed::-webkit-scrollbar{display:none}
-.row{display:flex;gap:10px;align-items:flex-end;margin:10px 0;animation:in .35s ease both}
-.av{width:46px;height:46px;border-radius:50%;flex:none;background:#fde2e4 center 8%/112% no-repeat;border:2px solid #fff;box-shadow:0 2px 6px #0002}
-.bub{background:var(--card);border-radius:20px 20px 20px 6px;padding:10px 15px;box-shadow:0 2px 8px #3a2c0d14;max-width:calc(100% - 56px)}
-.bub.cont{margin-left:56px;border-radius:20px}
-.row.me{justify-content:flex-end}.row.me .bub{background:var(--night);color:#fff;border-radius:20px 20px 6px 20px}
-.dots .bub{padding:14px 18px}.dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#b9ad95;animation:dot 1s infinite}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-.mark{display:flex;align-items:center;gap:10px;margin:22px 0 6px;color:var(--mu);font:800 14px Nunito,sans-serif}
-.mark::before,.mark::after{content:"";flex:1;height:2px;background:var(--line)}
-.mark b{background:var(--night);color:#fff;border-radius:99px;padding:3px 12px}
-.pic{margin:10px 0;border-radius:20px;overflow:hidden;box-shadow:0 2px 10px #3a2c0d1c;animation:in .4s both}
-.pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-/* thẻ */
-.card{background:var(--card);border-radius:20px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 10px #3a2c0d14;animation:in .35s both}
-.tag{display:inline-block;font:800 13px/1 Nunito,sans-serif;padding:6px 11px;border-radius:99px;margin-bottom:10px}
-.know{background:var(--grnbg)}.know .tag{background:var(--grn);color:#fff}
-.know h3{margin:0 0 6px;font:900 21px/1.2 Nunito,sans-serif;color:var(--grn)}
-.know p{margin:6px 0}.know .alt{color:var(--mu);font-size:17px}
-.turn{background:var(--card);outline:3px solid var(--yel);outline-offset:-3px}.turn .tag{background:var(--yel);color:#4a3a00}
-.turn .q{margin:0 0 12px;font-weight:800}
-.news{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
-.news div{background:#eef4f6;border-radius:16px;padding:10px 6px}
-.news small{display:block;color:var(--mu);font:800 14px Nunito,sans-serif}
-.news .m{font-size:30px;line-height:1.3}
-.eq{text-align:center;font-size:30px;line-height:1.4;padding:6px 0}
-.eq .new{color:var(--grn);animation:pop .5s both}
-.hole{display:inline-block;min-width:1.6em;border:2px dashed #c9b98f;border-radius:8px;color:#c9b98f}
-/* công thức */
-.m{font-family:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;font-weight:500;font-size:1.14em;white-space:nowrap;letter-spacing:.01em}
-.m i{font-style:italic}
-.bub .fr,.q .fr,.hint .fr,.card p .fr,.card li .fr{font-size:1.12em;margin:.1em .12em}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .1em;font-size:.95em}
-.fr>span:first-child{border-bottom:.07em solid currentColor;padding:0 .18em .06em}
-.fr>span:last-child{padding:.06em .18em 0}
-/* lựa chọn */
-.opts{display:grid;gap:10px}
-.opts.cot2{grid-template-columns:1fr 1fr}
-.opt{font:700 19px/1.3 Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px;min-height:58px;cursor:pointer;text-align:center;transition:transform .1s}
-.opt .m{font-size:26px}
-.opt:active{transform:translateY(2px)}
-.opt.sel{border-color:var(--night);background:#e9f1f3}
-.opt.ok{border-color:var(--grn);background:var(--grnbg);color:var(--grn)}
-.opt.no{border-color:#e9b9a0;background:var(--badbg);color:#9a5a3c;text-decoration:line-through;text-decoration-thickness:2px}
-.opt:disabled{cursor:default}
-.hint{margin-top:12px;background:var(--badbg);color:#7a3410;border-radius:14px;padding:10px 13px;font-size:16.5px}
-.hint.good{background:var(--grnbg);color:#0b5a43}
-.shake{animation:shake .35s}
-/* nối ý và hai vòng */
-.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pairs .col{display:grid;gap:10px}
-.p0{border-color:#2f7de1!important;background:#e6f0fd!important}.p1{border-color:#8b5cf6!important;background:#f1ebfe!important}
-.p2{border-color:#e48a10!important;background:#fdf0dd!important}.p3{border-color:#0e9a6b!important;background:#e3f6ee!important}
-.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px;margin-bottom:12px}
-.chip{font:700 18px Nunito,sans-serif;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:6px 14px;min-height:52px;min-width:64px;cursor:pointer;color:var(--ink)}
-.chip .m{font-size:23px}.chip.sel{border-color:var(--night);background:#e9f1f3;transform:translateY(-3px)}
-.vQ{position:relative;border:3px solid #2f7de1;background:#eef5fe;border-radius:28px;padding:34px 12px 12px;cursor:pointer;min-height:220px}
-.vZ{border:3px solid #e48a10;background:#fff4e2;border-radius:22px;padding:34px 10px 10px;min-height:110px;width:72%;margin:0 auto 10px;position:relative}
-.vQ>b,.vZ>b{position:absolute;top:6px;left:14px;font:500 24px "STIX Two Text",serif}
-.vQ>b{color:#1f5fb3}.vZ>b{color:#a35f00}
-.in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.in .chip{cursor:default;min-height:44px;padding:3px 10px}
-/* nút đáy */
-.dock{padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line)}
-#go{width:100%;min-height:56px;border:0;border-radius:18px;font:900 19px Nunito,sans-serif;cursor:pointer;color:#fff;background:var(--red);box-shadow:0 4px 0 var(--redd)}
-#go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--redd)}
-#go.chk{background:var(--yel);color:#3f3200;box-shadow:0 4px 0 var(--yeld)}
-#go:disabled{background:#e4dccb;color:#8c826c;box-shadow:none;cursor:default}
-#go:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
-.recap ul{margin:6px 0 0;padding-left:20px}.recap li{margin:6px 0}
-.note{font-size:14px;color:var(--mu);text-align:center;margin:18px 6px 0}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
-@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.feed{scroll-behavior:auto}}
+body{margin:0;background:#e9e1cf;color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif}
+.app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);padding:24px 16px 32px}
+.hi{display:flex;gap:14px;align-items:center}
+.hi img{width:84px;height:84px;border-radius:50%;background:#fde2e4;border:3px solid #fff;box-shadow:0 2px 8px #0002}
+h1{margin:0;font:900 28px/1.1 Nunito,sans-serif;text-wrap:balance}
+.sub{color:var(--mu);margin:14px 0 18px}
+a.v{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 4px 0 #0000001a,0 2px 10px #3a2c0d14}
+a.v:active{transform:translateY(2px)}
+a.v b{display:flex;justify-content:space-between;align-items:center;font:900 20px Nunito,sans-serif}
+a.v b span{font-size:15px;background:var(--red);color:#fff;border-radius:99px;padding:5px 12px}
+a.v.lai b span{background:var(--yel);color:#3f3200}
+a.v p{margin:6px 0 0;color:var(--mu)}
+.n{font-size:15px;color:var(--mu);margin-top:20px}
+a:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top">
-    <h1>Trạm 1 · Nhận ra số hữu tỉ <small>Toán 7 · Bài 1</small></h1>
-    <nav class="ph" id="ph"><div>Tình huống</div><div>Thử</div><div>Hiểu</div><div>Tự làm</div></nav>
-  </header>
-  <main class="feed" id="feed" aria-live="polite"></main>
-  <footer class="dock"><button id="go" disabled>Đang tải…</button></footer>
+  <div class="hi"><img src="anh/chao.webp" alt="Cherry"><h1>Trạm 1 · Nhận ra số hữu tỉ</h1></div>
+  <p class="sub">Cùng một nội dung theo khuôn 4 nhịp (Tình huống → Thử → Hiểu → Tự làm), hai cách trình bày. Thầy học thử cả hai rồi chọn một.</p>
+  <a class="v lai" href="lai.html"><b>Kiểu lai <span>Mở</span></b>
+    <p>Mỗi màn một việc, không cuộn. Dải “Bản tin” trên cùng luôn giữ tình huống và kết quả vừa làm. Thẻ kiến thức bay vào Sổ tay. Nút ‹ để xem lại màn trước.</p></a>
+  <a class="v" href="chat.html"><b>Kiểu chat <span>Mở</span></b>
+    <p>Một dòng trò chuyện liền, cuộn lên xem lại được mọi bước.</p></a>
+  <p class="n">Mở trên điện thoại cho đúng cỡ. Bản mẫu dừng trước 4 câu lấy sao.</p>
 </div>
-<script>
-{
-/* ---------- công thức ---------- */
-const f=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const m=s=>`<span class="m">${s}</span>`;
-const hs=(n,a,b)=>`${n}${f(a,b)}`; // hỗn số
-const Q='ℚ',Z='ℤ';
-
-/* ---------- kịch bản trạm: 4 nhịp ---------- */
-const S=[
- {t:'phase',n:0},
- {t:'pic'},
- {t:'cherry',e:'chao',h:`Chào cậu! Sáng nay bản tin thời tiết báo nhiệt độ ở hai đỉnh núi.`},
- {t:'card',pause:1,h:`<div class="news"><div><small>Đỉnh A</small>${m('−1,5 °C')}</div><div><small>Đỉnh B</small>${m(`−${f(7,4)} °C`)}</div></div>`},
- {t:'cherry',e:'suy-nghi',h:`Muốn biết nơi nào lạnh hơn, trước hết phải viết hai số về <b>cùng một kiểu</b>.`},
- {t:'cherry',e:'suy-nghi',h:`Một số là số thập phân, một số là phân số. Theo cậu, ${m('−1,5')} có viết được thành phân số không?`},
- {t:'guess',opts:['Được','Không được','Tớ chưa chắc'],
-   rep:['Cậu đoán thế. Mình cùng thử nhé!','Hừm, để mình cùng thử xem nhé!','Không sao, mình cùng thử nhé!']},
-
- {t:'phase',n:1},
- {t:'cherry',e:'chi-tay',h:`${m('−1,5')} có <b>một</b> chữ số sau dấu phẩy, nên ta viết thành phân số có mẫu là ${m('10')}.`},
- {t:'mcq',eq:`−1,5 = ${f('<span class="hole">?</span>','10')}`,q:'Tử số là bao nhiêu?',cot2:0,opts:[
-   {h:m('−15'),ok:1,why:`Đúng rồi! Bỏ dấu phẩy: ${m('−1,5')} thành ${m('−15')} phần mười.`},
-   {h:m('−150'),why:`Mẫu là ${m('10')} thì chỉ cần bỏ dấu phẩy, không thêm chữ số ${m('0')}.`},
-   {h:m('15'),why:`${m('−1,5')} là số âm, nên tử số phải mang dấu trừ.`}],
-  sol:`${m(`−1,5 = ${f('−15','10')}`)}: bỏ dấu phẩy được tử ${m('−15')}, mẫu ${m('10')}.`,
-  eqOk:`−1,5 = <span class="new">${f('−15','10')}</span>`},
- {t:'cherry',e:'y-tuong',h:`Phân số này rút gọn được. ${m('−15')} và ${m('10')} cùng chia hết cho số nào?`},
- {t:'mcq',eq:`${f('−15','10')} = ${f('−15 : <span class="hole">?</span>','10 : <span class="hole">?</span>')}`,q:'Chia cả tử và mẫu cho',cot2:1,opts:[
-   {h:m('5'),ok:1,why:`Chuẩn! ${m(`−15 : 5 = −3`)} và ${m(`10 : 5 = 2`)}.`},
-   {h:m('2'),why:`${m('15')} là số lẻ nên không chia hết cho ${m('2')}.`},
-   {h:m('3'),why:`${m('10')} không chia hết cho ${m('3')}.`},
-   {h:m('10'),why:`${m('15')} không chia hết cho ${m('10')}.`}],
-  sol:`Cả ${m('−15')} và ${m('10')} cùng chia hết cho ${m('5')}.`,
-  eqOk:`−1,5 = ${f('−15','10')} = <span class="new">${f('−3','2')}</span>`},
- {t:'cherry',e:'an-mung',h:`Đấy! ${m('−1,5')} viết được thành phân số ${m(f('−3','2'))}. Giờ hai đỉnh núi cùng một kiểu rồi.`},
- {t:'card',pause:1,h:`<div class="news"><div><small>Đỉnh A</small>${m(`${f('−3',2)} °C`)}</div><div><small>Đỉnh B</small>${m(`${f('−7',4)} °C`)}</div></div>`},
- {t:'cherry',e:'thi-tham',h:`Thế còn số nguyên, số thập phân, hỗn số khác thì sao? Cậu nối mỗi số với phân số bằng nó nhé.`},
- {t:'match',L:[m('−2'),m('0,5'),m('1,25'),m(hs(2,1,3))],R:[2,0,3,1],
-   RR:[m(f('−2',1)),m(f(1,2)),m(f(5,4)),m(f(7,3))],
-   nhac:[`Số nguyên ${m('<i>a</i>')} viết được thành ${m(f('<i>a</i>',1))}.`,
-     `${m('0,5')} là ${m(f(5,10))}, rút gọn cho ${m('5')}.`,
-     `${m('1,25')} là ${m(f(125,100))}, rút gọn cho ${m('25')}.`,
-     `Hỗn số như lớp 6: ${m(`2·3 + 1 = 7`)} là tử, mẫu giữ nguyên ${m('3')}.`],
-   khen:`Cả số nguyên, số thập phân lẫn hỗn số đều viết được thành phân số!`},
-
- {t:'phase',n:2},
- {t:'cherry',e:'y-tuong',h:`Những số viết được thành phân số như thế có chung một tên: <b>số hữu tỉ</b>.`},
- {t:'card',cls:'know',pause:1,h:`<span class="tag">Thẻ kiến thức</span><h3>Số hữu tỉ</h3>
-   <p>Là số viết được dưới dạng phân số ${m(f('<i>a</i>','<i>b</i>'))}, với ${m('<i>a</i>, <i>b</i>')} là số nguyên và ${m('<i>b</i> ≠ 0')}.</p>
-   <p>Tập hợp các số hữu tỉ kí hiệu là ${m(Q)}.</p>
-   <p class="alt">Viết gọn: ${m(`${f('<i>a</i>','<i>b</i>')}, <i>a</i>, <i>b</i> ∈ ${Z}, <i>b</i> ≠ 0`)}</p>`},
- {t:'cherry',e:'chi-tay',h:`Vì sao mẫu phải khác ${m('0')}? Vì không chia được cho ${m('0')}, nên ${m(f('−5',0))} chẳng phải là số nào cả.`},
- {t:'cherry',e:'suy-nghi',h:`Số nguyên nào cũng là số hữu tỉ, nên vòng ${m(Z)} nằm gọn trong vòng ${m(Q)}. Cậu xếp thử nhé!`},
- {t:'rings',items:[['−4',1],['0',1],['3',1],[f('−1',2),0],[f(2,5),0],['−0,75',0]],
-   nhacZ:'là số nguyên, nên vào vòng ℤ bên trong.',nhacQ:'không phải số nguyên, nên chỉ nằm ở vòng ℚ, bên ngoài vòng ℤ.',
-   khen:`Chuẩn! Số nguyên nằm trong ${m(Z)}; phân số không nguyên chỉ nằm ở phần ngoài của ${m(Q)}.`},
- {t:'card',cls:'know',pause:1,h:`<span class="tag">Cách viết</span>
-   <p>${m(`−0,75 ∈ ${Q}`)} &nbsp;đọc là “${m('−0,75')} thuộc ${m(Q)}”.</p>
-   <p>${m(`−0,75 ∉ ${Z}`)} &nbsp;đọc là “${m('−0,75')} không thuộc ${m(Z)}”.</p>`},
-
- {t:'phase',n:3},
- {t:'cherry',e:'vui',h:`Giờ đến lượt cậu tự làm. Ba câu thôi!`},
- {t:'mcq',q:'Cách viết nào đúng?',opts:[
-   {h:m(`−0,75 ∈ ${Z}`),why:`${m('−0,75')} không phải số nguyên, nên không thuộc ${m(Z)}.`},
-   {h:m(`−0,75 ∈ ${Q}`),ok:1,why:`Đúng! ${m(`−0,75 = ${f('−3',4)}`)} viết được thành phân số.`},
-   {h:m(`−0,75 ∉ ${Q}`),why:`${m('−0,75')} viết được thành ${m(f('−3',4))}, nên nó thuộc ${m(Q)}.`}],
-  sol:`${m(`−0,75 = ${f('−75',100)} = ${f('−3',4)}`)}, nên ${m(`−0,75 ∈ ${Q}`)}.`},
- {t:'cherry',e:'thi-tham',h:`Mẹo với hỗn số âm: giữ dấu trừ ở ngoài, đổi phần còn lại như lớp 6.`},
- {t:'mcq',q:`Hỗn số ${m(`−${hs(1,2,5)}`)} viết thành phân số là`,cot2:1,opts:[
-   {h:m(f('−7',5)),ok:1,why:`Chuẩn! ${m(`${hs(1,2,5)} = ${f(7,5)}`)}, thêm dấu trừ được ${m(f('−7',5))}.`},
-   {h:m(f('−3',5)),why:`Đừng tính ${m('(−1)·5 + 2')}. Đổi ${m(hs(1,2,5))} trước: ${m('1·5 + 2 = 7')}.`},
-   {h:m(f(7,5)),why:`Quên dấu trừ rồi. Số này âm.`},
-   {h:m(f('−2',5)),why:`Phần nguyên ${m('1')} cũng phải đổi vào tử: ${m('1·5 + 2')}.`}],
-  sol:`${m(`${hs(1,2,5)} = ${f('1·5 + 2',5)} = ${f(7,5)}`)}, nên ${m(`−${hs(1,2,5)} = ${f('−7',5)}`)}.`},
- {t:'mcq',q:`Cách viết nào <u>không</u> biểu diễn số hữu tỉ?`,cot2:1,opts:[
-   {h:m(f(0,'−5')),why:`Mẫu ${m('−5 ≠ 0')}, nên đây là số hữu tỉ (bằng ${m('0')}).`},
-   {h:m(f('−5',0)),ok:1,why:`Đúng! Mẫu bằng ${m('0')} thì không phải phân số.`},
-   {h:m('−3,25'),why:`${m(`−3,25 = ${f('−13',4)}`)} là số hữu tỉ.`},
-   {h:m(`−${hs(2,1,3)}`),why:`Hỗn số này bằng ${m(f('−7',3))}, là số hữu tỉ.`}],
-  sol:`Phân số phải có mẫu khác ${m('0')}, nên ${m(f('−5',0))} không biểu diễn số hữu tỉ nào.`},
- {t:'cherry',e:'an-mung',h:`Quay lại bản tin nhé! Cả hai nhiệt độ đều là số hữu tỉ. Nhân cả tử và mẫu của ${m(f('−3',2))} với ${m('2')}, hai số có cùng mẫu ${m('4')}:`},
- {t:'card',pause:1,h:`<div class="news"><div><small>Đỉnh A</small>${m(`${f('−6',4)} °C`)}</div><div><small>Đỉnh B</small>${m(`${f('−7',4)} °C`)}</div></div>`},
- {t:'cherry',e:'thi-tham',h:`Cùng mẫu rồi, so sánh dễ hơn hẳn. Nơi nào lạnh hơn? Tới Trạm 4 mình sẽ trả lời chắc chắn nhé!`},
- {t:'card',cls:'know recap',pause:1,h:`<span class="tag">Nhớ sau Trạm 1</span><ul>
-   <li>Số hữu tỉ là số viết được thành ${m(f('<i>a</i>','<i>b</i>'))}, ${m('<i>a</i>, <i>b</i>')} nguyên, ${m('<i>b</i> ≠ 0')}.</li>
-   <li>Số nguyên, số thập phân, hỗn số đều là số hữu tỉ.</li>
-   <li>Vòng ${m(Z)} nằm trong vòng ${m(Q)}. Dùng ${m('∈')}, ${m('∉')} để nói số có thuộc tập hay không.</li></ul>`},
- {t:'end'}
-];
-
-/* ---------- máy chạy ---------- */
-const feed=document.getElementById('feed'),go=document.getElementById('go'),ph=[...document.querySelectorAll('#ph div')];
-const sleep=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms));
-let onGo=null;
-go.onclick=()=>{const h=onGo;if(h)h()};
-const dock=(label,{chk=0,dis=0}={},fn=null)=>{go.textContent=label;go.className=chk?'chk':'';go.disabled=!!dis;onGo=fn};
-const waitGo=label=>new Promise(r=>dock(label,{},()=>{dock('…',{dis:1});r()}));
-const add=(html,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;feed.appendChild(d);
-  requestAnimationFrame(()=>feed.scrollTop=feed.scrollHeight);return d};
-const scrollTo=el=>requestAnimationFrame(()=>el.scrollIntoView({block:'nearest',behavior:'smooth'}));
-const img=e=>`anh/${e}.webp`;
-let lastFace='';
-async function say(e,h){
-  const prev=feed.lastElementChild;if(prev&&prev.classList.contains('row')&&!prev.classList.contains('me'))prev.querySelector('.av').style.visibility='hidden';
-  const t=add(`<div class="av" style="background-image:url(${img(e)})"></div><div class="bub"><i></i><i></i><i></i></div>`,'row dots');
-  await sleep(Math.min(1100,350+h.replace(/<[^>]+>/g,'').length*9));
-  t.className='row';t.querySelector('.bub').innerHTML=h;lastFace=e;
-  feed.scrollTop=feed.scrollHeight;await sleep(250)}
-const me=h=>add(`<div class="bub">${h}</div>`,'row me');
-
-function guess(s){return new Promise(res=>{
-  const c=add(`<span class="tag">Cậu đoán xem</span><div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`,'card turn');
-  let sel=-1;dock('Chọn một ý',{dis:1});
-  c.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
-    c.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));sel=+b.dataset.i;
-    dock('Chốt',{chk:1},async()=>{c.querySelectorAll('.opt').forEach(x=>x.disabled=true);dock('…',{dis:1});
-      me(s.opts[sel]);await say('khen',s.rep[sel]);res()})};
-  scrollTo(c)})}
-
-function mcq(s){return new Promise(res=>{
-  const c=add(`<span class="tag">Lượt của cậu</span>${s.eq?`<div class="eq">${m(s.eq)}</div>`:''}<p class="q">${s.q}</p><div class="opts${s.cot2?' cot2':''}">${s.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.h}</button>`).join('')}</div><div class="fb"></div>`,'card turn');
-  const bs=[...c.querySelectorAll('.opt')],fb=c.querySelector('.fb');let sel=-1,tries=0;
-  const idle=()=>dock('Chọn một đáp án',{dis:1});idle();
-  c.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
-    bs.forEach(x=>x.classList.toggle('sel',x===b));sel=+b.dataset.i;dock('Kiểm tra',{chk:1},check)};
-  function check(){const o=s.opts[sel],b=bs[sel];b.classList.remove('sel');
-    if(o.ok){b.classList.add('ok');end(`<div class="hint good">${o.why}</div>`);return}
-    b.classList.add('no','shake');b.disabled=true;tries++;
-    if(tries<2){fb.innerHTML=`<div class="hint">${o.why} Thử lại nhé!</div>`;sel=-1;idle();scrollTo(fb);return}
-    const k=s.opts.findIndex(x=>x.ok);bs[k].classList.add('ok');
-    end(`<div class="hint">${o.why}</div><div class="hint good">Đáp án: ${s.opts[k].h}. ${s.sol}</div>`)}
-  function end(h){bs.forEach(x=>x.disabled=true);fb.innerHTML=h;if(s.eqOk)c.querySelector('.eq').innerHTML=m(s.eqOk);scrollTo(fb);
-    dock('Tiếp tục',{},()=>{dock('…',{dis:1});res()})}
-  scrollTo(c)})}
-
-function match(s){return new Promise(res=>{
-  const c=add(`<span class="tag">Lượt của cậu</span><p class="q">Chạm một số bên trái, rồi chạm phân số bằng nó.</p>
-    <div class="pairs"><div class="col">${s.L.map((h,i)=>`<button class="opt" data-l="${i}">${h}</button>`).join('')}</div>
-    <div class="col">${s.R.map(k=>`<button class="opt" data-r="${k}">${s.RR[k]}</button>`).join('')}</div></div><div class="fb"></div>`,'card turn');
-  const fb=c.querySelector('.fb');let L=-1,n=0;dock('Nối đủ 4 cặp',{dis:1});
-  c.onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
-    if(b.dataset.l!=null){c.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('sel',x===b));L=+b.dataset.l;return}
-    if(L<0){fb.innerHTML=`<div class="hint">Chạm một số bên trái trước nhé.</div>`;return}
-    const lb=c.querySelector(`[data-l="${L}"]`);lb.classList.remove('sel');
-    if(+b.dataset.r===L){lb.classList.add('p'+n);b.classList.add('p'+n);lb.disabled=b.disabled=true;n++;fb.innerHTML='';L=-1;
-      if(n===4){fb.innerHTML=`<div class="hint good">${s.khen}</div>`;scrollTo(fb);dock('Tiếp tục',{},()=>{dock('…',{dis:1});res()})}
-    }else{[lb,b].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')});
-      fb.innerHTML=`<div class="hint">${s.nhac[L]}</div>`;L=-1;scrollTo(fb)}};
-  scrollTo(c)})}
-
-function rings(s){return new Promise(res=>{
-  const c=add(`<span class="tag">Lượt của cậu</span><p class="q">Chạm một số, rồi chạm vào vòng đúng của nó.</p>
-    <div class="pool">${s.items.map((it,i)=>`<button class="chip" data-i="${i}">${m(it[0])}</button>`).join('')}</div>
-    <div class="vQ" data-v="0"><b>ℚ</b><div class="vZ" data-v="1"><b>ℤ</b><div class="in"></div></div><div class="in"></div></div><div class="fb"></div>`,'card turn');
-  const fb=c.querySelector('.fb');let sel=-1,n=0;dock('Xếp đủ 6 số',{dis:1});
-  c.onclick=e=>{const ch=e.target.closest('.pool .chip');
-    if(ch){c.querySelectorAll('.pool .chip').forEach(x=>x.classList.toggle('sel',x===ch));sel=+ch.dataset.i;return}
-    const v=e.target.closest('[data-v]');if(!v)return;
-    if(sel<0){fb.innerHTML=`<div class="hint">Chạm một số ở trên trước nhé.</div>`;return}
-    const it=s.items[sel],want=it[1],got=+v.dataset.v,chip=c.querySelector(`.pool [data-i="${sel}"]`);
-    if(want===got){chip.classList.remove('sel');v.querySelector(':scope>.in').appendChild(chip);chip.disabled=true;sel=-1;n++;fb.innerHTML='';
-      if(n===s.items.length){fb.innerHTML=`<div class="hint good">${s.khen}</div>`;scrollTo(fb);dock('Tiếp tục',{},()=>{dock('…',{dis:1});res()})}}
-    else{v.classList.remove('shake');void v.offsetWidth;v.classList.add('shake');
-      fb.innerHTML=`<div class="hint">${m(it[0])} ${want?s.nhacZ:s.nhacQ}</div>`;scrollTo(fb)}};
-  scrollTo(c)})}
-
-async function run(){
-  for(const s of S){
-    if(s.t==='phase'){ph.forEach((d,i)=>{d.className=i<s.n?'xong':i===s.n?'on':''});
-      if(s.n)add(`<b>${['','Thử','Hiểu','Tự làm'][s.n]}</b>`,'mark');continue}
-    if(s.t==='pic'){add(`<img src="${img('canh')}" alt="Hai đỉnh núi phủ sương giá, mỗi đỉnh có trạm đo nhiệt độ">`,'pic');await sleep(400);continue}
-    if(s.t==='cherry'){await say(s.e,s.h);continue}
-    if(s.t==='card'){const d=add(s.h,'card '+(s.cls||''));if(s.id)d.id=s.id;await sleep(300);if(s.pause)await waitGo('Tiếp');continue}
-    if(s.t==='guess'){await guess(s);continue}
-    if(s.t==='mcq'){await mcq(s);continue}
-    if(s.t==='match'){await match(s);continue}
-    if(s.t==='rings'){await rings(s);continue}
-    if(s.t==='end'){ph.forEach(d=>d.className='xong');
-      await say('tam-biet'===lastFace?'vui':'khen','Xong Trạm 1 rồi! Tiếp theo là 4 câu lấy sao.');
-      scrollTo(add('Hết trạm mẫu. Trong app, bước tiếp theo là 4 câu lấy sao như hiện nay.','note'));
-      dock('Học lại từ đầu',{},()=>location.reload())}
-  }
-}
-dock('…',{dis:1});run();
-}
-</script>
 </body>
 </html>
