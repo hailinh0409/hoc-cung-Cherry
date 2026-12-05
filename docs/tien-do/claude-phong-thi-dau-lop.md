@@ -18,6 +18,7 @@ Thầy (05/12/2026): "Thầy giáo sẽ mở phòng thi đấu cho cả lớp, c
 - E. Vào muộn trong 2 phút đầu, hạn nộp chung.
 - F. Học sinh thấy cả bảng xếp hạng dạng danh sách, cuộn được.
 - Tối đa 40 em một phòng; nộp khi xong hoặc hết giờ.
+- Màn làm bài của học sinh tối giản; học sinh không biết bạn nào đã nộp (máy chủ không gửi số đếm cho học sinh). Nộp xong chỉ hiện màn chờ; cả lớp nộp xong thì máy mỗi em tự hiện màn tổng kết (điểm, hạng, bảng xếp hạng).
 
 ## Đã xong (đã commit)
 - [x] Tài liệu thiết kế — `docs/thi-dau/phong-lop.md`

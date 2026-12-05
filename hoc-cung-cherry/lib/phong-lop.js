@@ -232,7 +232,8 @@ async function chot(db, R, now = Date.now(), ds = null) {
 }
 
 // Trạng thái phòng. Thầy: đủ danh sách (tên thật), tiến độ từng em. Học sinh: số bạn, thẻ (biệt danh) các bạn lúc chờ,
-// việc của em; khi xong: bảng xếp hạng cả lớp (biệt danh). Kèm giờ máy chủ để các máy đếm ngược khớp nhau.
+// việc của em; lúc làm bài không biết bạn nào đã nộp (thầy chốt 05/12/2026: màn làm bài tối giản);
+// khi xong: bảng xếp hạng cả lớp (biệt danh) để máy hiện màn tổng kết. Kèm giờ máy chủ để các máy đếm ngược khớp nhau.
 export async function trangThai(db, acc, id, now = Date.now()) {
   let R = await phong(db, id);
   if (!R) return { tt: 'mat' };
@@ -256,12 +257,13 @@ export async function trangThai(db, acc, id, now = Date.now()) {
   }
   const xong = R.tt === 'xong';
   const chung = { id: R.id, tt: R.tt, now, khoi: R.khoi, n: ds.length, toi_da: TOI_DA, mix: R.mix || null, tot: R.tot || null, bat_dau: R.bat_dau || null, han: R.han || null,
-    n_vao: ds.filter(x => x.tran).length, n_nop: ds.filter(x => x.kq).length };
+  };
+  const tienDo = { n_vao: ds.filter(x => x.tran).length, n_nop: ds.filter(x => x.kq).length }; // chỉ thầy thấy
   const bang = () => xepHang(ds.map(x => ({ ...x }))).map(x => ({ hang: x.hang, the: x.the, kq: x.kq || null, id: x.account_id }));
   if (gv) {
     const { data: tk } = await db.from('ltt_accounts').select('id,name').in('id', ds.map(x => x.account_id));
     const ten = new Map((tk || []).map(t => [t.id, t.name]));
-    return { ...chung, la: 'gv', mk: R.mk || '', muc: R.muc,
+    return { ...chung, ...tienDo, la: 'gv', mk: R.mk || '', muc: R.muc,
       ds: (xong ? bang() : ds.map(x => ({ id: x.account_id, the: x.the, kq: x.kq || null }))).map(x => ({ ...x, ten: ten.get(x.id) || '',
         vao: !!(ds.find(y => y.account_id === x.id) || {}).tran })) };
   }

@@ -129,7 +129,7 @@ test('trận đầy đủ: thầy chọn mức + số câu → cả lớp làm b
   const r1 = await nopBai(db, hs[1], { id: st[1].id, ans: dapAn(st[1], false) }, T0 + DEM_LOP + 120000);
   assert.ok(r0.d > 0 && r1.d <= 0, 'điểm bậc theo bài riêng như trận thường');
   const giua = await trangThai(db, hs[0], id, T0 + DEM_LOP + 121000);
-  assert.equal(giua.tt, 'dang'); assert.equal(giua.n_nop, 2); assert.equal(giua.qs, null); assert.equal(giua.bang, undefined);
+  assert.equal(giua.tt, 'dang'); assert.equal(giua.n_nop, undefined, 'học sinh không biết bạn nào đã nộp'); assert.equal(giua.toi.nop, true); assert.equal(giua.qs, null); assert.equal(giua.bang, undefined);
   await nopBai(db, hs[2], { id: st[2].id, ans: dapAn(st[2], st[2].qs.map((_, i) => i < 7)) }, T0 + DEM_LOP + 150000);
   const kq = await trangThai(db, hs[1], id, T0 + DEM_LOP + 151000);
   assert.equal(kq.tt, 'xong');

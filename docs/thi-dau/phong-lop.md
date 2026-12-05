@@ -1,6 +1,6 @@
 # Phòng thi đấu cả lớp do thầy mở (thầy đã chốt 05/12/2026)
 
-> **Thầy chốt 05/12/2026 (mục 7).** Chỗ nào bên dưới khác mục 7 thì theo mục 7: vào phòng theo khối, có thể đặt mật khẩu phòng; tính điểm bậc và Quả Cherry vàng bình thường; thầy chọn mức đề; thầy chọn số câu lúc bấm Bắt đầu; cả lớp thấy **cả bảng xếp hạng dạng danh sách cuộn** (không chỉ bục 3 bạn đầu).
+> **Thầy chốt 05/12/2026 (mục 7, và mục 3.4: màn làm bài tối giản, không biết bạn nào đã nộp; cả lớp nộp xong thì mỗi máy hiện màn tổng kết).** Chỗ nào bên dưới khác mục 7 thì theo mục 7: vào phòng theo khối, có thể đặt mật khẩu phòng; tính điểm bậc và Quả Cherry vàng bình thường; thầy chọn mức đề; thầy chọn số câu lúc bấm Bắt đầu; cả lớp thấy **cả bảng xếp hạng dạng danh sách cuộn** (không chỉ bục 3 bạn đầu).
 
 Yêu cầu của thầy (05/12/2026): *thầy mở phòng thi đấu cho cả lớp, cả lớp vào cùng một phòng thi chung. Giống thi đấu 1–1, khác ở chỗ mỗi phòng có nhiều học sinh hơn (tối đa 40). Cách tính điểm như cũ, các em nộp bài khi hết giờ hoặc làm xong.*
 
@@ -53,7 +53,9 @@ Tài liệu này mô tả cách làm dựa trên mã Đấu 1–1 đang chạy (
 ### 3.4 Làm bài, nộp bài
 - Mỗi em làm như trận Thi đấu thường; thời gian cả trận = tổng giờ các câu (`qGiay`), như hiện nay.
 - Nộp khi làm xong, hoặc máy tự nộp khi hết giờ. Máy chủ vẫn nhận nộp trễ 2 phút (mạng chậm).
-- Nộp xong: em thấy điểm của mình và màn "Chờ các bạn nộp… (25/32)". **Chưa** hiện đáp án, lời giải.
+- **Màn làm bài tối giản** (thầy chốt 05/12/2026): chỉ câu hỏi, đồng hồ, nút nộp; không có dải "bạn nào đã nộp", không đếm số bạn đã nộp.
+- Nộp xong: màn chờ đơn giản ("Em đã nộp bài, chờ cả lớp nộp xong nhé"), không số đếm, **chưa** hiện điểm hay đáp án, lời giải.
+- **Cả lớp nộp xong (hoặc hết hạn / thầy kết thúc): máy mỗi em tự chuyển sang màn tổng kết** — điểm của em, hạng, bảng xếp hạng cả lớp (danh sách cuộn), rồi nút Xem lại bài.
 
 ### 3.5 Kết thúc, xếp hạng
 - Phòng kết thúc khi: mọi em đã vào trận đều nộp; hoặc quá hạn chung (giờ phát câu + giờ cả trận + 2 phút); hoặc thầy bấm **Kết thúc ngay** (em chưa nộp bị chấm phần đã làm như hết giờ — máy em nhận lệnh thì tự nộp; máy mất mạng thì tính bỏ trận).
