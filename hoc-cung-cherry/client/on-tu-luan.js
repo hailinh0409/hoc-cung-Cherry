@@ -94,7 +94,7 @@ async function onTuLuanPlay(A, qs, start) {
 /* ---------- Đề Chuyên Toán: xé lẻ từng ý (thầy chốt 05/12/2026) ----------
    Mở đề → màn mục lục (onTuLuanML): các câu, mỗi câu các ý; em bấm ý nào thì mở chat riêng ý đó (onTuLuanY), làm xong quay về mục lục.
    Ý có \dapso: nhập kết quả như đề ôn thường. Ý không có \dapso (chứng minh): em tự làm vở trước rồi bấm "Tớ làm xong";
-   nếu ý có \kiemtra thì Cherry hỏi câu chốt (\kiemtra của bước cuối có câu hỏi), đúng thì so trình bày mẫu; không có thì em tự đối chiếu.
+   nếu ý có \kiemtra thì Cherry hỏi câu chốt (\kiemtra của bước cuối có câu hỏi), đúng ngay lần đầu thì so trình bày mẫu; không có thì em tự đối chiếu.
    Bí hoặc sai: Cherry dắt từng \buocgiai (⭐ ít hơn, tối đa OTL_Y_DAT). Mỗi ý tối đa OTL_OK[0] ⭐.
    Hình của huongdan chỉ ghim ở ý có bước được tô trên hình (\hien, \sang, \phu trỏ tới bước của ý đó). */
 const OTL_Y_DAT = 6;
@@ -153,7 +153,7 @@ async function onTuLuanY(A, qs, y) {
     }
   } else if (gr.cau && gr.cau.ans) {
     await cherry('Cần xem lại giả thiết thì bấm nút <b>Đề</b> ở trên nhé.');
-    if (await tryY(gr.cau.ans)) { await cherry('So vở của cậu với trình bày mẫu nhé:'); mau(); await buttons([{ t: 'Tiếp tục' }]); }
+    if (await tryY(gr.cau.ans)) { await cherry('So vở của cậu với trình bày mẫu nhé:'); showFig(); mau(); await buttons([{ t: 'Tiếp tục' }]); }
     else { await cherry('Không sao, mình đi từng bước nhé.'); showFig(); await dat(); }
   } else {
     const chot = [...steps].reverse().find(s => s.check);
@@ -162,16 +162,16 @@ async function onTuLuanY(A, qs, y) {
     else {
       me('Tớ làm xong rồi!');
       let ok;
-      if (chot) { const x0 = A.xp; await check(chot.check, OTL_OK, '🎯 <b>Câu chốt:</b> '); ok = A.xp > x0; }
+      if (chot) ok = await check(chot.check, [OTL_OK[0], 0], '🎯 <b>Câu chốt:</b> '); // câu chốt chỉ tính lần đầu: sai thì dắt từng bước
       else {
-        await cherry('Cậu đối chiếu vở với trình bày mẫu nhé. Ý chính có khớp không?'); mau();
+        await cherry('Cậu đối chiếu vở với trình bày mẫu nhé. Ý chính có khớp không?'); showFig(); mau();
         ok = !(await buttons([{ t: 'Vở tớ khớp ý chính' }, { t: 'Tớ còn thiếu, dắt tớ', alt: 1 }]));
         if (ok) { setXP(OTL_OK[1]); await cherry(`Tuyệt! +${OTL_OK[1]}⭐`, 'ok'); }
         else { me('Tớ còn thiếu, dắt tớ nhé.'); lines.length = 0; showFig(); await dat(); }
         ok = null;
       }
-      if (ok === true) { await cherry('So vở của cậu với trình bày mẫu nhé:'); mau(); await buttons([{ t: 'Tiếp tục' }]); }
-      else if (ok === false) { await cherry('Chưa khớp rồi. Mình đi lại từng bước để tìm chỗ lệch nhé.'); showFig(); await dat(); }
+      if (ok === true) { await cherry('So vở của cậu với trình bày mẫu nhé:'); showFig(); mau(); await buttons([{ t: 'Tiếp tục' }]); }
+      else if (ok === false) { await cherry('Câu chốt chưa đúng ngay lần đầu. Mình đi lại từng bước để tìm chỗ lệch nhé.'); showFig(); await dat(); }
     }
   }
   async function tryY(ans) {
@@ -195,13 +195,12 @@ async function onTuLuanY(A, qs, y) {
   if (next && k === 0) A.again({ ...options, y: next }); else A.close();
 }
 
-// Màn mục lục ý. ctx: { t, title, qs, parse, stem(q)→{pts, html}, done (P.otl[id].y), teacher, open(y), back(), typeset(node) }
+// Màn mục lục ý (nút quay lại là nút ‹ của thanh trên app). ctx: { t, title, qs, parse, stem(q)→{pts, html}, done (P.otl[id].y), teacher, open(y), typeset(node) }
 function onTuLuanML(body, ctx) {
   if (!document.getElementById('oy-css')) {
     const s = document.createElement('style'); s.id = 'oy-css';
-    s.textContent = `.oy{max-width:640px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px 28px;color:#14323a;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;text-align:left}
-.oy-top{display:flex;align-items:center;gap:6px}.oy-top button{border:0;background:none;font-size:26px;color:#8aa;width:38px;height:42px;cursor:pointer}
-.oy h1{font:800 19px/1.3 "Baloo 2",sans-serif;margin:0;flex:1}
+    s.textContent = `.oy{max-width:640px;margin:4px auto 0;padding:14px 14px 28px;background:#fffaf2;border-radius:22px 22px 0 0;min-height:100%;box-sizing:border-box;color:#14323a;font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;text-align:left}
+.oy h1{font:800 19px/1.3 "Baloo 2",sans-serif;margin:0}
 .oy-sum{margin:8px 0 4px;font-weight:700;color:#0b6e63}.oy-bar{height:10px;border-radius:9px;background:#ece4d4;overflow:hidden}.oy-bar b{display:block;height:100%;background:linear-gradient(90deg,#14a08f,#2bc48a)}
 .oy-tip{color:#5d747a;font-size:14px;margin:8px 0 12px}
 .oy-cau{background:#fff;border:2px solid #ece3d1;border-radius:16px;padding:10px 12px;margin:0 0 12px}
@@ -216,13 +215,12 @@ function onTuLuanML(body, ctx) {
   }
   const ys = otlYs(ctx.qs, ctx.parse), done = ctx.done || {}, esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nDone = ys.filter(y => done[y.key]).length, xp = ys.reduce((s, y) => s + (done[y.key]?.xp || 0), 0), max = ys.length * OTL_OK[0];
-  body.innerHTML = `<div class="oy"><div class="oy-top"><button type="button" class="oy-x" aria-label="Về Ôn tập">‹</button><h1>${esc(ctx.title)}</h1></div>
+  body.innerHTML = `<div class="oy"><h1>${esc(ctx.title)}</h1>
     <div class="oy-sum">${ctx.teacher ? `${ys.length} ý · thầy cô bấm ý nào để xem thử` : `Đã xong ${nDone}/${ys.length} ý · ⭐ ${xp}/${max}`}</div><div class="oy-bar"><b style="width:${nDone / Math.max(1, ys.length) * 100}%"></b></div>
     <p class="oy-tip">Chọn ý nào làm trước cũng được. Mỗi ý là một đoạn chat ngắn với Cherry: cậu tự làm vào vở, bí thì Cherry dắt.</p>
     ${ctx.qs.map((q, i) => { const st = ctx.stem(q); return `<section class="oy-cau"><h2>Câu ${i + 1}${st.pts ? `<span>${esc(st.pts)}</span>` : ''}</h2>
       <details><summary>Xem đề câu ${i + 1}</summary>${st.html}</details>
       <div class="oy-ys">${ys.filter(y => y.i === i).map(y => { const d = done[y.key]; return `<button type="button" class="oy-y${d ? ' ok' : ''}" data-y="${y.key}"><b>${esc(y.lab)}</b><small>${d ? `✓ ⭐${d.xp}` : 'Chưa làm'}</small></button>`; }).join('')}</div></section>`; }).join('')}</div>`;
-  body.querySelector('.oy-x').onclick = () => ctx.back();
   body.querySelectorAll('[data-y]').forEach(b => b.onclick = () => ctx.open(ys.find(y => y.key === b.dataset.y)));
   body.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => d.open && ctx.typeset?.(d), { once: true }));
   return ys;

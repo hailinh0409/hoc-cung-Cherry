@@ -339,7 +339,7 @@ function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   el.dataset.lastMarkup = markup;
   el.innerHTML = markup;
   const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shop()};
-  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?onTap():journey()}}
+  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?(tlT?.khoi===CHUYEN_TOAN&&$('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
 
 /* ---------- Trang cá nhân: một mục, các thẻ Hồ sơ · Cửa hàng · Bạn bè · Thành tích (thầy dặn 01/12/2026).
    Lối vào: thanh Học | Cá nhân chỉ ở trang chủ và các thẻ cá nhân (thầy chốt 01/12/2026); chip Quả Cherry vàng mở thẻ Cửa hàng. Đăng xuất chỉ trong Hồ sơ.
@@ -896,8 +896,8 @@ function onTap(){
     const gv=GV()?`<button class="btn alt" id="dSet">Cài đặt đề</button>`:'';
     if(isTL(t)){
       const nq=t.levels.reduce((s,l)=>s+l.qs.length,0),otl=(P.otl||{})[t.id],dang=!deDone(t)&&otl&&otl.c>0&&!special;
-      const yc=special&&tlQs(t).some(q=>q.guide);
-      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${yc?'Đề xé lẻ từng ý: em chọn ý nào làm trước cũng được, mỗi ý là một đoạn chat ngắn với Cherry.':special?'Đề tự luận, làm vào vở.':`${nq} câu tự luận, giải cùng Cherry. Em làm vào vở rồi nhập kết quả.`}${deDone(t)?' Em đã làm đề này ✓':dang?` Đã xong ${otl.c}/${nq} câu.`:''}</p><button class="btn" id="dGo">${special?'Mở đề':dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      const yc=special&&tlQs(t).some(q=>q.guide),yd=yc&&otl&&otl.y?Object.keys(otl.y).length:0;
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${yc?`Đề xé lẻ từng ý: em chọn ý nào làm trước cũng được, mỗi ý là một đoạn chat ngắn với Cherry.${yd&&!deDone(t)?` Em đã xong ${yd} ý.`:''}`:special?'Đề tự luận, làm vào vở.':`${nq} câu tự luận, giải cùng Cherry. Em làm vào vở rồi nhập kết quả.`}${deDone(t)?' Em đã làm đề này ✓':dang?` Đã xong ${otl.c}/${nq} câu.`:''}</p><button class="btn" id="dGo">${special?'Mở đề':dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
       $('#dGo').onclick=()=>{closeOvl();tlDe(t,L)};
       $('#dEd')&&($('#dEd').onclick=()=>{closeOvl();qedit(t)});
     }else{
@@ -1006,7 +1006,7 @@ function tlY(t,lab,y){
   const st=q=>{const s=tlStem(q.stem);return {pts:s.pts,html:`<div class="stem tl-question-text">${s.html}</div>`}};
   const ys=otlYs(qs,parseGiaiMau),dn=()=>(P.otl[t.id]||{}).y||{};
   if(!y){body.classList.remove('chat-host');onTuLuanML(body,{t,title:(tlLab?tlLab+' · ':'')+t.title,qs,parse:parseGiaiMau,stem:st,done:gv?{}:dn(),teacher:gv,
-    open:v=>{sfx.tap();tlY(t,lab,v)},back:()=>{sfx.tap();onTap()},typeset:n=>typeset(n)});typeset(body);return}
+    open:v=>{sfx.tap();tlY(t,lab,v)},typeset:n=>typeset(n)});typeset(body);return}
   body.classList.add('chat-host');
   body._tlChat=renderOnTL(body,{title:(tlLab?tlLab+' · ':'')+t.title,raw:''},qs,{studentName:gv?'An':ACC?.name,teacher:gv,figImg:gmImg,y,
     stemHTML:q=>{const s=st(q);return (s.pts?`<span class="tl-pts">${s.pts}</span>`:'')+s.html},
