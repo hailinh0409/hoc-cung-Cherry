@@ -47,7 +47,7 @@ Trung bình một chương có 4 bài, 14 trạm và khoảng 70 câu. Số tr�
    - Cách viết tham số `%@`.
 4. **Viết bộ kiểm tự động** (`scripts/kiem-tram.mjs`). Bộ này bắt lỗi trước khi thầy phải đọc (chi tiết ở mục 4).
 5. **Cho bản thử artifact đọc thư mục bài.** `build-artifact.mjs` nhận thêm thư mục `ngan-hang/lopN/`, để thầy thử cả chương trên điện thoại trước khi ghi lên Supabase.
-6. **Cập nhật skill `nap-bai-leo-thap`:** thêm chế độ "soạn chương có trạm", trỏ tới cú pháp, hai bài chuẩn và bảng kiểm.
+6. **Cập nhật skill `nap-bai-cho-cherry`:** thêm chế độ "soạn chương có trạm", trỏ tới cú pháp, hai bài chuẩn và bảng kiểm.
 
 ## 3. Quy trình một chương
 
