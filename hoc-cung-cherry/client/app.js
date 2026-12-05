@@ -1401,6 +1401,8 @@ function cvFly(n,el){const a=$('#app');if(!a)return;const f=document.createEleme
   a.appendChild(f);setTimeout(()=>f.remove(),1500);const c=$('.cvc');if(c){c.querySelector('b').textContent=fmtXP(bal());c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 const titleOf=p=>{const id=p&&p.eq&&p.eq.title;return id&&ITEM[id]?ITEM[id].name:''};
 function checkSeason(){const s=seasonName();if(!P.season){P.season=s;return}if(P.season===s)return;
+  if(SEASON_THU.includes(P.season)){P.seasons=(P.seasons||[]).filter(x=>!SEASON_THU.includes(x&&x.s));P.tier=0;P.lp=0;P.shield=0;P.tdh=[];P.prw=[];P.season=s;
+    setTimeout(()=>msgBox(`${s} bắt đầu!`,`Mùa chơi thử đã xong. Mọi người bắt đầu lại từ <b>${TIERS[0].n}</b>. Mỗi mùa kéo dài ${SEASON_DAYS} ngày.`),800);return}
   const old=tierMe();P.seasons=[...(P.seasons||[]),{s:P.season,lp:P.lp||0,t:old}].slice(-12);const S=seasonStart(old);P.tier=S.tier;P.lp=S.lp;P.shield=0;P.tdh=[];P.prw=[];P.season=s;
   setTimeout(()=>msgBox(`${s} bắt đầu!`,`Mùa trước em đạt <b>${TIERS[old].n}</b>, đã lưu vào trang cá nhân. Sang mùa mới mọi người tụt ${SEASON_DROP} bậc: em bắt đầu ở <b>${TIERS[S.tier].n}</b>. Mỗi mùa kéo dài ${SEASON_DAYS} ngày.`),800)}
 /* Thi đấu: số câu đang ở Câu sai (chỉ câu Bản đồ và Ôn tập). Quá NB_LOCK câu thì khóa; khóa rồi làm lại đến khi còn ≤ NB_UNLOCK câu mới mở lại. */

@@ -2,7 +2,10 @@
 // Dùng chung cho giao diện (scripts/build-app.mjs ghép vào app) và máy chủ (lib/validate.js).
 import { vnDay, addDays, dayDiff } from './srs.js';
 
-export const SEASON0 = '2026-11-23';  // ngày bắt đầu Mùa 1
+export const SEASON0 = '2026-12-05';  // ngày bắt đầu Mùa 1 (thầy chốt 05/12/2026: tính lại từ hôm nay)
+// Mùa chơi thử (23/11–04/12/2026, thầy chốt 05/12/2026): sang mùa mới thì mọi người về Đồng từ đầu,
+// không lưu vào lịch sử các mùa, không thưởng Quả Cherry vàng cuối mùa.
+export const SEASON_THU = ['Mùa 1 (23/11–22/12)'];
 export const SEASON_DAYS = 30;        // mỗi mùa 30 ngày; sang mùa mới tụt SEASON_DROP bậc
 export const SEASON_DROP = 2;
 export const RANK_UP = 30, RANK_DOWN = 20; // mỗi trận cộng tối đa / trừ tối đa

@@ -84,10 +84,10 @@ test('mua đồ: ngày mua do máy chủ ghi', () => {
   assert.equal(b.own['hat-len-0'], new Date(60000).toISOString());
 });
 test('thưởng cuối mùa: máy chủ cộng khi sang mùa, cần đủ 10 trận', () => {
-  const a = sanitize(null, {}, acc, Date.parse('2026-11-25T03:00:00Z'));
+  const a = sanitize(null, {}, acc, Date.parse('2026-12-06T03:00:00Z'));
   const c = { ...a, matches: 12 }; // số trận do máy chủ ghi (lib/thi-dau.js)
-  const d = sanitize(c, { ...c }, acc, Date.parse('2026-12-24T03:00:00Z')); // sang mùa 2
+  const d = sanitize(c, { ...c }, acc, Date.parse('2027-01-05T03:00:00Z')); // sang mùa 2
   assert.equal(d.gcm, CV_MUA[0]);
-  const e = sanitize({ ...d, matches: 15 }, { ...d }, acc, Date.parse('2027-01-23T03:00:00Z')); // mùa 2 chỉ 3 trận
+  const e = sanitize({ ...d, matches: 15 }, { ...d }, acc, Date.parse('2027-02-04T03:00:00Z')); // mùa 2 chỉ 3 trận
   assert.equal(e.gcm, CV_MUA[0]);
 });
