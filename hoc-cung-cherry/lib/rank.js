@@ -41,6 +41,7 @@ export const seasonStart = tier => { const t = Math.max(0, (tier || 0) - SEASON_
 // Bài kiểm tra thăng hạng
 export const PROMO_N = 12;            // số câu
 export const PROMO_PER_DAY = 2;       // mỗi ngày thi tối đa 2 lần
+export const PROMO_MOI = 8;           // cần ít nhất 8/12 câu em chưa gặp (thầy chốt 05/12/2026), thiếu thì chờ thầy thêm câu
 export const PROMO_FAIL = 20;         // trượt: thanh tiến trình lùi 20 điểm
 export const promoPass = to => 0.55 + 0.05 * to;          // lên Bạc 60%, mỗi bậc +5%, lên Thách Đấu 90%
 export const promoNeed3 = to => (to >= 3 ? 2 : 0);         // từ Bạch Kim: đúng ít nhất 2 câu mức 3 trở lên
@@ -110,14 +111,15 @@ export function chamCau(q, a) {
 }
 // Điểm một trận (thi đấu thường) như client trước đây: đúng +RANK_PTS, sai −1/3, chưa làm 0; điểm trận không âm;
 // thưởng thời gian theo thời gian còn dư; rồi điểm thi đấu cộng/trừ (rankDelta) và bậc mới (applyMatch).
-export function tinhTran({ qs, kq, leftFrac, P }) {
+// he: phần câu tính điểm trong trận (câu mới / cả trận, thầy chốt 05/12/2026): trận ít câu mới thì cộng/trừ ít đi theo tỉ lệ
+export function tinhTran({ qs, kq, leftFrac, P, he = 1 }) {
   let score = 0, nOk = 0;
   qs.forEach((q, i) => { const lv = Math.min(3, q.level || 0), g = kq[i]; if (g === true) { nOk++; score += RANK_PTS[lv]; } else if (g === false) score -= wrongPenalty(RANK_PTS[lv]); });
   score = Math.max(0, score);
   const sb = speedBonus(score, leftFrac); score += sb;
   const t0 = tierOfP(P), mx = qs.reduce((s, q) => s + RANK_PTS[Math.min(3, q.level || 0)] * (1 + RANK_SPEED), 0);
   const RD = rankDelta({ score, max: mx, correct: nOk, n: qs.length, tier: t0 });
-  const before = P.lp || 0, A = applyMatch({ tier: t0, lp: before, shield: P.shield || 0 }, RD.d);
+  const before = P.lp || 0, A = applyMatch({ tier: t0, lp: before, shield: P.shield || 0 }, Math.round(RD.d * Math.max(0, Math.min(1, he))));
   const tdh = t0 >= TOP && !A.down ? [...(P.tdh || []), Math.round(1000 * Math.min(1, score / mx)) / 1000].slice(-PD_N) : (P.tdh || []);
   return { score, sb, bonus: RD.bonus, nOk, n: qs.length, d: A.lp - before, t0, tier: A.tier, lp: A.lp, shield: A.shield, tdh };
 }

@@ -13,7 +13,7 @@ import { phongVaoTran, phongGiuCho, phongTraCho, phongNop } from './phong.js';
 import { khoKhoi, rutDe, rutPromo } from './rut-de.js';
 import { ghiHoSo } from './ho-so.js';
 import {
-  RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, PROMO_PER_DAY, TOP, tierOfP, barFull, seasonName,
+  RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, PROMO_PER_DAY, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
   promoMix, qGiay, chamCau, tinhTran, tinhPromo
 } from './rank.js';
 
@@ -126,13 +126,19 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
     keys.add(x.key);
   }
   const bai = await taiBai(db, [...new Set(ds.map(x => x.tid))], khoi);
-  // Câu em đã gặp ở trận trước (đã xem đáp án sau khi nộp): vẫn ra khi kho đã cạn nhưng không tính điểm (thầy chốt 04/12/2026)
+  // Câu em đã gặp ở trận trước (đã xem đáp án sau khi nộp): vẫn ra khi kho đã cạn nhưng không tính điểm (thầy chốt 04/12/2026).
+  // Câu có tham số đã gặp (thầy chốt 05/12/2026): máy đổi số nên vẫn tính là câu mới; ghi mã đề cũ (cuH) để lúc chấm,
+  // nếu đổi mãi vẫn ra đúng đề cũ (ít bộ số) thì câu đó không tính.
   const rs = acc.role === 'student' && P.rseen && typeof P.rseen === 'object' ? P.rseen : {};
   const qs = ds.map(x => {
     const c = bai.get(x.tid)?.get(x.key);
     if (!c) throw loi('Có câu không thuộc kho Thi đấu của khối em. Em tải lại app rồi thử lại nhé.');
-    return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...(rs[x.key] != null ? { cu: 1 } : {}) };
+    const v = rs[x.key], cu = v == null ? {} : c.q.params ? { cuH: String(v).split('|')[1] || '' } : { cu: 1 };
+    return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...cu };
   });
+  // Bài kiểm tra thăng hạng chỉ chấm câu mới: quá ít câu mới thì kết quả thành may rủi, nên chưa cho thi
+  if (kind === 'promo' && qs.filter(q => !q.cu).length < PROMO_MOI)
+    throw loi(`Kho câu của khối chưa còn đủ ${PROMO_MOI} câu mới để em làm bài kiểm tra. Em chờ thầy thêm câu rồi thi nhé.`);
   // Đề không được dễ hơn cơ cấu của bậc quá nhiều (máy được mượn câu mức liền kề khi kho mỏng)
   const pts = a => a.reduce((s, q) => s + RANK_PTS[q.level], 0), muon = want.reduce((s, k, i) => s + k * RANK_PTS[i], 0);
   if (pts(qs) < 0.8 * muon) throw loi('Đề quá dễ so với bậc của em.');
@@ -174,8 +180,9 @@ async function cham(db, acc, body, T, gv, hs, now) {
   const bai = await taiBai(db, [...new Set(T.qs.map(x => x.tid))], hs ? acc.khoi : gv.khoi);
   const de = qs.map(({ x, k }) => { const c = bai.get(x.tid)?.get(x.key); return c ? dung({ ...c, seed: x.seed }, k) : { level: x.level, type: x.type, bo: true }; });
   // Không tính (không cộng, không trừ): câu thầy vừa xoá/sửa mất trong lúc trận đang diễn ra; câu em đã gặp ở trận trước
-  const conLai = de.map((q, i) => !q.bo ? i : -1).filter(i => i >= 0), giu = conLai.filter(i => !T.qs[i].cu);
-  const cu = T.qs.map((x, i) => !!x.cu && !de[i].bo);
+  const daGap = (x, i) => !!x.cu || (x.cuH != null && hashS(String(de[i].stem || '')) === x.cuH); // câu có tham số ra đúng đề cũ
+  const conLai = de.map((q, i) => !q.bo ? i : -1).filter(i => i >= 0), giu = conLai.filter(i => !daGap(T.qs[i], i));
+  const cu = T.qs.map((x, i) => !de[i].bo && daGap(x, i));
   const kq = qs.map(({ a }, i) => de[i].bo ? null : chamCau(de[i], a));
   // Tính kết quả từ hồ sơ P0. Học sinh: tính ngay trong lượt ghi hồ sơ (lib/ho-so.js), có lượt ghi khác chen vào thì
   // tính lại trên bản hồ sơ mới nhất, không đè mất phần vừa lưu.
@@ -183,9 +190,10 @@ async function cham(db, acc, body, T, gv, hs, now) {
   const tinh = P0 => {
     const dsQ = giu.map(i => de[i]), dsKq = giu.map(i => kq[i]);
     const at = new Date(now).toISOString();
-    if (!giu.length) { // cả trận toàn câu đã gặp: không cộng, không trừ, không tính lượt thi thăng hạng
+    if (!giu.length) { // cả trận toàn câu đã gặp: không cộng, không trừ, không tính lượt thi thăng hạng,
+      // không tính vào số trận (thầy chốt 05/12/2026: thưởng cuối mùa cần 10 trận, không cho cày bằng trận không tính)
       r = { score: 0, sb: 0, bonus: 0, nOk: 0, n: 0, d: 0, t0: T.tier, tier: tierOfP(P0), lp: P0.lp || 0, shield: P0.shield || 0, tdh: P0.tdh || [], pass: false, khongTinh: true };
-      doi = { matches: (P0.matches || 0) + 1, hist: P0.hist || [], prh: P0.prh || [], gct: P0.gct || {}, ...(P0.pr ? { pr: P0.pr } : {}) };
+      doi = { matches: P0.matches || 0, hist: P0.hist || [], prh: P0.prh || [], gct: P0.gct || {}, ...(P0.pr ? { pr: P0.pr } : {}) };
     } else if (T.kind === 'promo') {
       r = tinhPromo({ qs: dsQ, kq: dsKq, P: { ...P0, tier: T.tier }, to: T.promo_to, quit: !!body.quit });
       const today = vnDay(now), ses = seasonName(vnDay(now)), gct = { ...(P0.gct || {}) };
@@ -197,7 +205,8 @@ async function cham(db, acc, body, T, gv, hs, now) {
         ...(r.pass ? { prw: [] } : {}) };
     } else {
       const leftFrac = tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot);
-      r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier } });
+      r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier }, he: giu.length / conLai.length });
+      if (giu.length < conLai.length) r.he = [giu.length, conLai.length];
       doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1,
         hist: [...(P0.hist || []), { at, s: r.score, c: r.nOk, n: r.n, d: r.d }].slice(-20) };
     }

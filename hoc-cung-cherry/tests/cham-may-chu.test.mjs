@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { moSqlite, dbSqlite } from '../lib/db/may.mjs';
 import { parseBank } from '../lib/latex.js';
 import { instantiate, seeded } from '../lib/params.js';
-import { chamCau, tinhTran, RANK_PTS, RANK_BY_TIER, TIER_LP, PROMO_N, wrongPenalty } from '../lib/rank.js';
+import { chamCau, tinhTran, RANK_PTS, RANK_BY_TIER, TIER_LP, PROMO_N, PROMO_MOI, RANK_DOWN, wrongPenalty } from '../lib/rank.js';
 import { batDau, nopBai, TRE } from '../lib/thi-dau.js';
 import { sanitize } from '../lib/validate.js';
 
@@ -180,4 +180,59 @@ test('đang xem lại bài làm Thi đấu: tự làm mới (đồng bộ 60 gi�
   assert.match(R('client/xem-lai.js'), /async function rvXem\(\)\{const L=rankLast\(\);if\(!L\)return ranked\(\);redoRv=true;show\('redo'\);/);
   assert.match(app, /function redo\(\)\{redoRv=false;show\('redo'\);/);
   assert.match(app, /else if\(on==='redo'&&!redoRv\)redo\(\);/);
+});
+
+// Kho cạn (thầy chốt 05/12/2026): câu tham số đã gặp mà đổi số thì vẫn tính; trận ít câu mới cộng/trừ theo tỉ lệ;
+// trận toàn câu cũ không tính vào số trận; bài kiểm tra thăng hạng cần ít nhất PROMO_MOI câu mới.
+const daGapHet = (tru = []) => Object.fromEntries(Q.filter(x => !tru.includes(x.q.key)).map(x => [x.q.key, '1|' + 'a']));
+const hs1 = async db => (await db.from('ltt_players').select('data').eq('account_id', 'hs').maybeSingle()).data.data;
+
+test('câu có tham số đã gặp, đổi số rồi: vẫn tính điểm; ra đúng đề cũ thì không tính', async () => {
+  const fb = theo('exfb');
+  const { db, acc } = await coSo({ rseen: daGapHet() });
+  const st = await batDau(db, acc, { kind: 'rank' }, T0);
+  const i = st.qs.findIndex(x => x.key === fb.key);
+  assert.ok(i >= 0, 'câu tham số được ưu tiên rút trước câu cố định đã gặp');
+  const de = deTu(st, st.qs), ans = de.map(q => ({ k: 0, a: dung(q) }));
+  const r = await nopBai(db, acc, { id: st.id, ans }, T0 + 60000);
+  assert.equal(r.n, 1); assert.equal(r.cu[i], false); assert.equal(r.cu.filter(Boolean).length, 9);
+  assert.deepEqual(r.he, [1, 10]);
+  // lần sau: máy chủ ghi mã đề của lần này; nếu máy ra lại đúng đề đó (k = 0 với cùng mầm) thì không tính
+  const st2 = await batDau(db, acc, { kind: 'rank' }, T0 + 100000);
+  const j = st2.qs.findIndex(x => x.key === fb.key);
+  const T = (await db.from('ltt_tran').select('qs').eq('id', st2.id).maybeSingle()).data.qs;
+  const P = await hs1(db), cuH = String(P.rseen[fb.key]).split('|')[1];
+  assert.equal(T[j].cuH, cuH); assert.ok(!T[j].cu);
+  await db.from('ltt_tran').update({ qs: T.map((x, n) => n === j ? { ...x, seed: st.seeds[i] } : x) }).eq('id', st2.id);
+  const r2 = await nopBai(db, acc, { id: st2.id, ans: [] }, T0 + 160000);
+  assert.equal(r2.khongTinh, true); assert.equal(r2.cu[j], true);
+});
+
+test('trận ít câu mới: điểm cộng/trừ theo tỉ lệ câu mới', () => {
+  const qs = Array.from({ length: 10 }, () => ({ level: 0 })), kq = Array(10).fill(true);
+  const du = tinhTran({ qs, kq, leftFrac: 0.5, P: { tier: 0, lp: 50 } });
+  const it = tinhTran({ qs, kq, leftFrac: 0.5, P: { tier: 0, lp: 50 }, he: 0.2 });
+  assert.equal(it.d, Math.round(du.d * 0.2)); assert.ok(it.d < du.d);
+  const sai = tinhTran({ qs, kq: Array(10).fill(false), leftFrac: 0, P: { tier: 0, lp: 50 }, he: 0.2 });
+  assert.equal(sai.d, -Math.round(RANK_DOWN * 0.2));
+});
+
+test('trận toàn câu đã gặp không tính vào số trận', async () => {
+  const { db, acc } = await coSo({ rseen: daGapHet() });
+  const st = await batDau(db, acc, { kind: 'rank' }, T0);
+  // câu tham số (nếu có) cho ra đúng đề cũ: giả bằng cách ghi mã đề cũ = đề của trận
+  const T = (await db.from('ltt_tran').select('qs').eq('id', st.id).maybeSingle()).data.qs;
+  await db.from('ltt_tran').update({ qs: T.map(x => x.cuH != null ? { ...x, cuH: undefined, cu: 1 } : x) }).eq('id', st.id);
+  const r = await nopBai(db, acc, { id: st.id, ans: [] }, T0 + 60000);
+  assert.equal(r.khongTinh, true); assert.equal(r.matches, 0);
+  assert.equal((await hs1(db)).matches, 0);
+});
+
+test('bài kiểm tra thăng hạng cần đủ câu mới', async () => {
+  const { db, acc } = await coSo({ lp: TIER_LP[1], rseen: daGapHet() });
+  await assert.rejects(batDau(db, acc, { kind: 'promo' }, T0), new RegExp(`đủ ${PROMO_MOI} câu mới`));
+  assert.equal((await db.from('ltt_tran').select('id')).data.length, 0, 'không ghi trận, không tính lượt thi');
+  const { db: db2, acc: a2 } = await coSo({ lp: TIER_LP[1] });
+  const st = await batDau(db2, a2, { kind: 'promo' }, T0);
+  assert.equal(st.qs.length, PROMO_N);
 });
