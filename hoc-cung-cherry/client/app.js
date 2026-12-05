@@ -253,7 +253,6 @@ const TEN_GON={
   'Hình trụ, hình nón, hình cầu||']};
 /* TEN[k][tên SGK] = tên mới, dựng từ TEN_GON theo đúng thứ tự CURR */
 const TEN={};for(const k in TEN_GON){const m=TEN[k]={};CURR[k].filter(c=>c!=='HK1').forEach((c,i)=>{const s=TEN_GON[k][i].split('|');if(s[0])m[c[0]]=s[0];c[2].filter(b=>b!=='LT'&&b!=='CC').forEach((b,j)=>{if(s[j+1])m[b]=s[j+1]})})}
-const tenMoi=k=>!!TEN[k];
 /* danh sách phẳng: {hk} | {ch:{n,title,sgk,phan,moi}} | {id,num,sgkNum,title,sgk,lt,ch}; num: số bài hiển thị (khối có tên mới: đếm lại trong chủ đề) */
 const currOf=k=>{const out=[],T=TEN[k],ten=s=>T&&T[s]||s;let num=0,cn=0;for(const c of CURR[k]||[]){if(c==='HK1'){out.push({hk:1});continue}
   cn++;const ch={n:cn,title:ten(c[0]),sgk:c[0],phan:c[1],moi:!!T};out.push({ch});let lt=0,bn=0;
@@ -296,7 +295,6 @@ const isTL=t=>{const m=tomOf(t);return m?!!m.tl:isTLBank(t.levels)}; // đề t�
 // Mỗi bài (hoặc đề) là một chặng; bài có trạm kỹ năng thì mỗi trạm là một chặng nhỏ (P.best[mã bài|số thứ tự trạm])
 const hasTram=t=>{const m=tomOf(t);return m?m.tram>0:!!(t&&t.trams&&t.trams.length)};
 const nMan=t=>{const m=tomOf(t);return m?Math.max(1,m.tram):hasTram(t)?t.trams.length:1};
-const MAN_NAME=['Nhận biết','Thông hiểu','Vận dụng'];
 const LESSON_PLAN=[3,3,2]; // số câu mức 1, 2, 3 trong một bài (khoảng 10 phút)
 const topicStars=t=>{let s=0;for(let i=0;i<nMan(t);i++)s+=bestOf(t,i);return s};
 const topicPassed=t=>{let s=0;for(let i=0;i<nMan(t);i++)if(bestOf(t,i)>0)s++;return s};
@@ -317,7 +315,6 @@ const deDone=t=>!!(P.pt&&P.pt[key(t,0)]);
 function topicOpen(ts,j){const t=ts[j];return j===0||GV()||!!asgFor(t)||topicQua(t)>0||topicQua(ts[j-1])>=nMan(ts[j-1])}
 // Trạm thứ i mở khi bài đã mở và đã đi qua trạm trước (kể cả 0 sao)
 const tramOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||quaOf(ts[j],i-1));
-const lvlOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||bestOf(ts[j],i-1)>0);
 const G0=k=>k===CHUYEN_TOAN?SPECIAL_GRADE:GRADES.find(g=>g.k===k)||GRADES[0];
 const level=xp=>Math.floor(Math.sqrt((xp||0)/60))+1;
 const lvBounds=l=>[60*(l-1)**2,60*l**2];
@@ -522,7 +519,7 @@ const JICO={
   track:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 19V11M10 19V6M15 19v-6M20 19V9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
   luyen:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 20l1.2-4.4L15.8 5a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.4 18.8z" fill="#fff"/><path d="M13.5 7.5l3 3" stroke="#6a57e0" stroke-width="1.8"/></svg>'};
 function jdock(){const el=$('#jdock');if(!el)return;const g=G0(curK),T=TIERS[tierMe()],mine=g.k===ACC.khoi&&!ACC.teacher;
-  const LT=ltInfo(mine),q=mine?dq():null,qleft=q?q.ids.filter(id=>!q.c[id]).length+(q.ids.every(id=>q.c[id])&&!q.chest?1:0):0;
+  const LT=window.__ltOK?ltInfo(mine):{badge:0},q=mine?dq():null,qleft=q?q.ids.filter(id=>!q.c[id]).length+(q.ids.every(id=>q.c[id])&&!q.chest?1:0):0;
   const items=[
     mine&&{k:'quest',n:'Nhiệm vụ',ico:chestSVG(q.chest,34),c:'#ffb703',d:'#d98e00',badge:qleft,
       big:()=>questCard()+classCard()},
@@ -549,17 +546,6 @@ function ltEv(id,n=1){if(!P||!ACC||ACC.teacher||!CV_LT_MUC[id])return;const L=lt
   if(L.p[id]>=t&&!L.c[id]){L.c[id]=1;const g=addCV(CV_LT[id]);save();
     setTimeout(()=>toastSau(`${cvIco(30)}<span><b>Xong nhiệm vụ Luyện tập!</b><br>${esc(LT_TEN[id])}${g?` · +${g} quả`:''}</span>`),1300)}}
 const LT_TEN={giao:'Bài thầy giao',sua:'Sửa sai',tl:'Rèn trình bày',sao:'Luyện lại kỹ năng',de:'Ôn tập'};
-// Bài thầy giao em chưa làm xong (khối của em)
-const ltAsg=k=>ASG.filter(a=>a.khoi===k&&TOPICS.some(t=>t.id===a.topicId)&&!asgStatus(a,myPt).complete).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
-// Bài tự luận cuối chương đã mở mà em chưa làm trọn
-function ltTL(k){const out=[];for(const c of chapsOf(k)){const n=c.ch&&c.ch.n;if(!n)continue;for(const t of tlLive(k,n))if(bmOpen(t)&&!tlDone((P.bm||{})[t.id]))out.push({n,t})}return out}
-// Trạm/màn đã qua mà chưa 3★, và trạm đã trượt mà chưa qua
-function ltWeak(k){const out=[];for(const t of routeTopics(k)){if(!hasQ(t))continue;const tr=hasTram(t);for(let i=0;i<nMan(t);i++){const kk=key(t,i),b=P.best[kk]||0,f=(P.fails||{})[kk]||0;
-  if((b>0&&b<3)||(tr&&!b&&f>0))out.push({t,i,b})}}return out}
-function ltInfo(mine){const k=curK,W=ltw(),asg=mine?ltAsg(k):[],nb=counts().nb,tl=mine?ltTL(k):[],weak=mine?ltWeak(k):[];
-  const p=id=>Math.min(CV_LT_MUC[id],W.p[id]||0),xong=id=>id==='giao'?!asg.length:p(id)>=CV_LT_MUC[id];
-  const ids=['giao','sua','tl','sao','de'],nDone=ids.filter(xong).length;
-  return {mine,W,asg,nb,tl,weak,p,xong,nDone,ids,badge:asg.length+nb+tl.length+weak.length}}
 let LT_P=null; // bảng Luyện tập ở public/luyen-tap.js: tải sẵn khi bản đồ hiện, giữ app nhẹ (ngân sách dung lượng)
 function loadLT(){if(window.__ltOK)return Promise.resolve();
   return LT_P||(LT_P=fetch('/luyen-tap.js?v=@@LTV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=luyen-tap.js')}).catch(e=>{LT_P=null;throw e}))}
@@ -577,7 +563,7 @@ const palm=(x,y,f)=>`<svg class="deco" style="left:${x};top:${y}px${f?';transfor
 const xmark=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="26" height="26" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const wave=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="44" height="14" viewBox="0 0 44 14"><path d="M2 8q5-6 10 0t10 0 10 0 10 0" stroke="#5aa6b8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 const flag=(y,txt)=>`<div class="hkflag" style="top:${y}px"><svg width="40" height="52" viewBox="0 0 40 52"><path d="M6 50V4" stroke="#6e3c16" stroke-width="3.5" stroke-linecap="round"/><path d="M7 5h26l-6 8 6 8H7z" fill="#ef3b55"/></svg><b>${txt}</b></div>`;
-function journey(){show('journey');jdock();setTimeout(()=>loadLT().catch(()=>{}),1500);if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
+function journey(){show('journey');jdock();setTimeout(()=>{if(!window.__ltOK)loadLT().then(jdock).catch(()=>{})},1500);if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
   if(!items.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bản đồ.</p></div>`;return}
   // Dùng phần trăm chiều ngang để đường đi và các nút cùng co giãn khi xoay máy.
   const W=100,BAN=86,STEP=112,TOP=210,BOT=90,HKH=96;
@@ -881,8 +867,6 @@ function editChatTheory(t,drafts){
 }
 
 /* ---------- ôn tập: lưới đề, Phần 1 trắc nghiệm (TN), Phần 2 tự luận (TL) ---------- */
-const ICO_TN='<svg viewBox="0 0 24 24" width="34" height="34"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><circle cx="8.5" cy="8.5" r="1.8" fill="#8d7bff"/><circle cx="8.5" cy="13" r="1.8" fill="none" stroke="#8d7bff" stroke-width="1.4"/><circle cx="8.5" cy="17.5" r="1.8" fill="none" stroke="#8d7bff" stroke-width="1.4"/><path d="M12 8.5h5M12 13h5M12 17.5h4" stroke="#b9aefc" stroke-width="1.8" stroke-linecap="round"/></svg>';
-const ICO_TL='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 4.5c3-1 5.5-.6 8 1v15c-2.5-1.6-5-2-8-1z" fill="#fff"/><path d="M20 4.5c-3-1-5.5-.6-8 1v15c2.5-1.6 5-2 8-1z" fill="#ffe7c2"/><path d="M6.3 9h3.6M6.3 12h3.6M14 9h3.6" stroke="#f08a24" stroke-width="1.4" stroke-linecap="round"/><path d="M13.5 17.5l5.8-7.3 1.8 1.4-5.8 7.3-2.3.9z" fill="#f08a24"/></svg>';
 /* Ôn tập gọn (04/12/2026): mỗi đề một nút tròn xếp lưới, chạm mới hiện tên đề.
    Chỉ đề đã giao có số TN1/TL1…, đếm từ đề cũ nhất (ngày tạo); đề nháp/ẩn (chỉ thầy thấy) xếp sau, ghi Nháp/Ẩn. */
 const deXep=list=>{const g=list.filter(t=>t.status==='giao').sort((a,b)=>(a.tao||'').localeCompare(b.tao||'')||a.order-b.order||a.title.localeCompare(b.title,'vi'));
@@ -1128,6 +1112,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
      ${P.shield>0&&t>0?`<small>Bảo vệ bậc: còn ${P.shield} trận không bị tụt</small>`:''}</div>
    ${act}
    ${!lk&&ACC&&!ACC.teacher&&TRAN_MC()?`<button class="btn big dau1" id="rDau">Thi đấu đối kháng</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
+   ${GV()?`<button class="btn big dau1" id="rLop">Phòng thi đấu cả lớp</button><p class="tnote2">Thầy mở phòng, cả lớp cùng làm một đề.</p>`:''}
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
    <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.</p>
    <details class="tbox rules"><summary>Luật thi đấu</summary>
@@ -1144,15 +1129,23 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
   $('#rHw')&&($('#rHw').onclick=()=>{sfx.tap();curK=ACC.khoi;journey()});
   $('#rPromo')&&($('#rPromo').onclick=()=>{sfx.tap();startPromo()});
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
-  $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()})}
+  $('#rLop')&&($('#rLop').onclick=()=>{if(typeof lopGv==='function')lopGv();else msgBox('Chưa sẵn sàng','Công cụ giáo viên đang tải, thầy thử lại sau vài giây.')});
+  $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()});lopThe()}
+// Phòng thi đấu cả lớp (thầy mở, lib/phong-lop.js): khối em có phòng thì hiện thẻ ở đầu màn Thi đấu; chạm thì tải client/dau.js.
+// Vào phòng lớp không xét khoá Thi đấu / thanh đầy: thầy cho cả lớp cùng thi.
+async function lopThe(){if(!TRAN_MC()||!ACC||ACC.teacher)return;let r=null;try{r=await api('/api/phong-lop')}catch(e){}
+  const el=$('#rankedBody');if(!r||!el||!$('#ranked').classList.contains('on')||$('#rLopThe'))return;
+  const R=r.cua?{id:r.cua,lai:1}:r.ds[0];if(!R)return;
+  el.insertAdjacentHTML('afterbegin',`<button class="tbox" id="rLopThe" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:3px solid #ffd23f;cursor:pointer"><span style="font-size:34px">🏫</span><span style="flex:1"><b>${R.lai?'Em đang ở phòng thi đấu lớp':esc(R.gv)+' đang mở phòng thi đấu'}</b><br><small>${R.lai?'Chạm để vào lại.':'Cả lớp cùng làm một đề. Chạm để vào phòng.'}</small></span><b style="font-size:22px">›</b></button>`);
+  $('#rLopThe').onclick=()=>{sfx.tap();loadDau().then(()=>R.lai?lopPhong(R.id):lopVao(R.id,R.mk,R.gv)).catch(e=>msgBox('Chưa mở được phòng',esc(e.message||'Lỗi kết nối')))}}
 /* ---------- Thi đấu: xem lại bài làm sau khi nộp ----------
    Thầy chốt 04/12/2026 (thay quy định 28/11): nộp bài xong hiện câu đúng/sai, em đã chọn gì, ĐÁP ÁN ĐÚNG và LỜI GIẢI.
    Đấu 1–1: chỉ hiện đáp án khi cả hai em đã nộp (phòng 'xong'), để em nộp trước không nhắn đáp án cho bạn.
    Câu em đã gặp ở trận trước (máy chủ trả cu[i]) không tính điểm. Bài làm gần nhất lưu trên máy (không gửi lên máy chủ). */
 const RLK=()=>'ltt:rlast:'+(ACC&&ACC.id||'');
 function rankKeep(name){if(!G.log)return;const cu=G.sv&&Array.isArray(G.sv.cu)?G.sv.cu:[];
-  store.set(RLK(),{name,at:new Date().toISOString(),log:G.log.map((x,i)=>cu[i]?{...x,cu:1}:x),phong:G.phong||null,mo:!G.phong})}
-function rankMo(id){const L=store.get(RLK(),null);if(L&&L.phong===id&&!L.mo){L.mo=true;store.set(RLK(),L)}} // client/dau.js: cả hai đã nộp
+  store.set(RLK(),{name,at:new Date().toISOString(),log:G.log.map((x,i)=>cu[i]?{...x,cu:1}:x),phong:G.phong||G.lop||null,lop:G.lop?1:0,mo:!(G.phong||G.lop)})}
+function rankMo(id){const L=store.get(RLK(),null);if(L&&L.phong===id&&!L.mo){L.mo=true;store.set(RLK(),L)}} // client/dau.js: cả hai (cả lớp) đã nộp
 const rankLast=()=>{const v=store.get(RLK(),null);return v&&Array.isArray(v.log)&&v.log.length?v:null};
 // Xem lại bài làm Thi đấu, câu Thi đấu đã lưu: client/xem-lai.js gói thành public/xem-lai.js, chỉ tải khi em bấm xem (giữ app nhẹ)
 let XL_P=null;
@@ -1818,6 +1811,7 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
     P.matches=(P.matches||0)+1;P.hist=[...(P.hist||[]),{at:new Date().toISOString(),s:G.score,c:nOk,n:G.qs.length,d}].slice(-20)}const cvN=addCV(cvTran(nOk,G.sv?G.sv.n:G.qs.length),1);
     const s=bumpStreak();save();syncMine();checkAch();const t1=P.tier,full=barFull(t1,P.lp);if(full&&!barFull(t0,before)){sfx.win();confetti(120,.3)}
     if(G.phong)return dauSauNop({d,cv:cvN}); // Đấu 1–1 (client/dau.js): chờ bạn nộp rồi công bố
+    if(G.lop)return lopSauNop({d,cv:cvN}); // phòng thi đấu lớp (client/dau.js): chờ cả lớp nộp rồi hiện tổng kết
     const kt=G.sv&&G.sv.khongTinh,nCu=G.sv&&Array.isArray(G.sv.cu)?G.sv.cu.filter(Boolean).length:0;
     overlay(`${emblem(t1,90)}<h2>${kt?'Trận không tính điểm':t1<t0?'Xuống '+TIERS[t1].n:full?'Đầy thanh!':d>0?'Thắng điểm!':'Cố lên!'}</h2>${kt?'<p class="tnote">Em đã làm hết kho câu, các câu trận này em đều gặp rồi nên không tính điểm và không tính vào số trận. Chờ thầy thêm câu mới nhé.</p>':nCu?`<p class="tnote">${nCu} câu em đã gặp trước đây không tính điểm${G.sv.he?`, nên điểm cộng/trừ chỉ tính ${G.sv.he[0]}/${G.sv.he[1]} so với trận đủ câu mới`:''}.</p>`:''}
       <div class="lpd ${d>=0?'up':'down'}">${d>=0?'+':''}${d} điểm</div><p>${TIERS[t1].n} · ${t1>=TOP?'Phong độ '+pdOf(P.tdh):'thanh tiến trình '+barPct(t1,P.lp)+'%'}</p>

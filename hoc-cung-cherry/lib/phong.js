@@ -78,7 +78,7 @@ export function aiThang(kc, kk) {
   return gc < gk ? 'chu' : 'khach';
 }
 
-async function theCua(db, id) {
+export async function theCua(db, id) {
   const { data } = await db.from('ltt_players').select('the,data').eq('account_id', id).maybeSingle();
   const t = data?.the || {}, d = data?.data || {};
   // chỉ biệt danh (lib/xep-hang.js anTen): tên thật không xuống máy bạn khác

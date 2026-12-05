@@ -10,6 +10,7 @@ import { vnDay } from './srs.js';
 import { sanitize } from './validate.js';
 import { cotXepHang } from './xep-hang.js';
 import { phongVaoTran, phongGiuCho, phongTraCho, phongNop } from './phong.js';
+import { lopVaoTran, lopGiuCho, lopTraCho, lopNop } from './phong-lop.js';
 import { khoKhoi, rutDe, rutPromo } from './rut-de.js';
 import { ghiHoSo } from './ho-so.js';
 import {
@@ -86,17 +87,20 @@ export async function batDau(db, acc, body, now = Date.now()) {
   let ds = Array.isArray(body && body.qs) ? body.qs : []; // chỉ Đấu 1–1 gửi (để đối chiếu bộ câu của phòng)
   // Đấu 1–1 (lib/phong.js): bộ câu chung của phòng, độ khó theo bậc trung bình của hai em.
   // Kiểm tra trước khi đóng trận dở: bấm vào trận lần nữa (mạng chập chờn) không làm mất trận đang làm.
-  const ph = kind === 'rank' && body.phong ? await phongVaoTran(db, acc, body.phong, ds, now) : null;
+  // Phòng thi đấu lớp (lib/phong-lop.js): như Đấu 1–1, bộ câu chung của phòng, hạn nộp chung
+  const lop = kind === 'rank' && !body.phong && body.lop;
+  const vaoP = () => (lop ? lopVaoTran(db, acc, body.lop, ds, now) : phongVaoTran(db, acc, body.phong, ds, now));
+  const ph = kind === 'rank' && (body.phong || lop) ? await vaoP() : null;
   if (ph && ph.lai) return ph.lai;
   const id = randomUUID();
-  if (ph && !(await phongGiuCho(db, ph.R, ph.v, id))) {
+  if (ph && !(await (lop ? lopGiuCho(db, ph.R, acc.id, id) : phongGiuCho(db, ph.R, ph.v, id)))) {
     // lượt bấm khác vừa giữ chỗ trước: trả lại đúng trận đó (nếu còn trong lúc đếm ngược)
-    const lai = await phongVaoTran(db, acc, body.phong, ds, now);
+    const lai = await vaoP();
     if (lai && lai.lai) return lai.lai;
     throw loi('Em đã vào trận này rồi.');
   }
   try { return await taoTran(db, acc, body, now, kind, ds, ph, id); }
-  catch (e) { if (ph) await phongTraCho(db, ph.R, ph.v, id).catch(() => {}); throw e; }
+  catch (e) { if (ph) await (lop ? lopTraCho(db, ph.R, acc.id, id) : phongTraCho(db, ph.R, ph.v, id)).catch(() => {}); throw e; }
 }
 async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   if (acc.role === 'student') await dongTranCu(db, acc, now);
@@ -142,10 +146,12 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   // Đề không được dễ hơn cơ cấu của bậc quá nhiều (máy được mượn câu mức liền kề khi kho mỏng)
   const pts = a => a.reduce((s, q) => s + RANK_PTS[q.level], 0), muon = want.reduce((s, k, i) => s + k * RANK_PTS[i], 0);
   if (pts(qs) < 0.8 * muon) throw loi('Đề quá dễ so với bậc của em.');
-  const tot = qs.reduce((s, q) => s + qGiay(q), 0);
+  let tot = qs.reduce((s, q) => s + qGiay(q), 0);
+  const t0 = ph ? Math.max(now, ph.batDau) : now;
+  if (ph && ph.han) tot = Math.max(30, Math.min(tot, Math.floor((ph.han - t0) / 1000))); // phòng lớp: vào muộn thì ít giờ hơn, hạn chung
   // Giáo viên chơi thử: ghi trận (để máy chủ nào nhận lượt nộp cũng tìm thấy) kèm khối + hồ sơ tạm; không ghi hồ sơ thật
   const gv = acc.role === 'student' ? null : { gv: { khoi, P: { tier, lp: P.lp || 0, shield: P.shield || 0 } } };
-  const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(ph ? Math.max(now, ph.batDau) : now).toISOString(), done: 0, result: gv, phong: ph ? ph.R.id : null });
+  const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(t0).toISOString(), done: 0, result: gv, phong: ph && !ph.lop ? ph.R.id : null, ...(ph && ph.lop ? { phong_lop: ph.R.id } : {}) });
   if (error) throw error;
   return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key })) };
 }
@@ -158,7 +164,11 @@ export async function nopBai(db, acc, body, now = Date.now()) {
   const gv = !hs && T.result && T.result.gv || {};
   // gửi lại (mạng chập chờn): trả kết quả đã chấm. Trận Đấu 1–1 thì ghi lại kết quả vào phòng (lần trước có thể lỗi giữa chừng;
   // ghi hai lần không sao), để em không bị tính bỏ trận.
-  const daCham = async r => { if (T.phong) await phongNop(db, T.phong, T.id, r, now).catch(e => console.error('phongNop', e)); return r; };
+  const daCham = async r => {
+    if (T.phong) await phongNop(db, T.phong, T.id, r, now).catch(e => console.error('phongNop', e));
+    if (T.phong_lop) await lopNop(db, T.phong_lop, T.id, acc.id, r, now).catch(e => console.error('lopNop', e));
+    return r;
+  };
   if (T.done === 1) return daCham(T.result);
   // Kẹt "đang chấm" (máy chủ bị cắt ngang lúc chấm): quá hạn nộp 1 phút thì trả trận về để chấm lại.
   // Hồ sơ ghi mã trận đã tính (data.trx) nên chấm lại không cộng điểm hai lần.
@@ -222,11 +232,12 @@ async function cham(db, acc, body, T, gv, hs, now) {
   else tinh(gv.P || {});
   const result = { ...r, kind: T.kind, ok: kq, cu, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
   // Đấu 1–1: hai em làm cùng bộ câu nên so điểm trên cả bộ (kể cả câu đã gặp), thắng/thua chỉ để thống kê
-  if (T.phong) {
+  if (T.phong || T.phong_lop) {
     const t = tinhTran({ qs: conLai.map(i => de[i]), kq: conLai.map(i => kq[i]), leftFrac: tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot), P: { tier: T.tier } });
     result.dau = { score: t.score, nOk: t.nOk, n: t.n };
   }
   await db.from('ltt_tran').update({ done: 1, result }).eq('id', T.id);
   if (T.phong) await phongNop(db, T.phong, T.id, result, now); // trận Đấu 1–1: ghi kết quả vào phòng
+  if (T.phong_lop) await lopNop(db, T.phong_lop, T.id, acc.id, result, now); // trận phòng lớp
   return result;
 }

@@ -18,11 +18,11 @@ function myAnsHTML(q,ans){if(ans==null)return '<div class="va">Em chưa trả l�
 const okMark=x=>x.ok?'<b class="y">✅ Đúng</b>':x.part?'<b class="n">❌ Đúng một phần</b>':x.ans==null?'<b class="n">❌ Chưa làm</b>':'<b class="n">❌ Sai</b>';
 async function rvXem(){const L=rankLast();if(!L)return ranked();redoRv=true;show('redo');
   if(L.phong&&!L.mo){$('#redoBody').innerHTML='<div class="empty"><p>Đang mở bài làm…</p></div>'; // Đấu 1–1: hỏi phòng xem bạn đã nộp chưa
-    try{const s=await api('/api/phong?id='+encodeURIComponent(L.phong));if(s&&(s.tt==='xong'||s.tt==='mat')){rankMo(L.phong);L.mo=true}}catch(e){}
+    try{const s=await api((L.lop?'/api/phong-lop?id=':'/api/phong?id=')+encodeURIComponent(L.phong)); /* phòng lớp: cả lớp đã nộp */if(s&&(s.tt==='xong'||s.tt==='mat')){rankMo(L.phong);L.mo=true}}catch(e){}
     if(!redoRv||!$('#redo').classList.contains('on'))return}
   const nOk=L.log.filter(x=>x.ok).length,nCu=L.log.filter(x=>x.cu).length;
   const no=({x,i})=>x.q._no||i+1,rows=L.log.map((x,i)=>({x,i})).sort((a,b)=>no(a)-no(b)).filter(({x})=>!rvOnlyWrong||!x.ok); // số câu như thanh số câu trong trận (qNav)
-  $('#redoBody').innerHTML=`<div class="phead" style="--c:#7c5cff;--d:#5a3fd6"><b>Xem lại bài làm</b><span>${esc(L.name)} · ${new Date(L.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${nOk}/${L.log.length} câu đúng.${nCu?` ${nCu} câu đã gặp trước đây, không tính điểm.`:''} ${L.mo?'Xem đáp án và lời giải từng câu; vẫn chưa hiểu thì lưu câu rồi bấm Hỏi thầy.':'Đáp án hiện khi bạn đấu cùng cũng đã nộp bài.'}</span></div>
+  $('#redoBody').innerHTML=`<div class="phead" style="--c:#7c5cff;--d:#5a3fd6"><b>Xem lại bài làm</b><span>${esc(L.name)} · ${new Date(L.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${nOk}/${L.log.length} câu đúng.${nCu?` ${nCu} câu đã gặp trước đây, không tính điểm.`:''} ${L.mo?'Xem đáp án và lời giải từng câu; vẫn chưa hiểu thì lưu câu rồi bấm Hỏi thầy.':(L.lop?'Đáp án hiện khi cả lớp đã nộp bài.':'Đáp án hiện khi bạn đấu cùng cũng đã nộp bài.')}</span></div>
    <div class="seg"><button data-rw="0" class="${rvOnlyWrong?'':'on'}">Tất cả (${L.log.length})</button><button data-rw="1" class="${rvOnlyWrong?'on':''}">Chỉ câu sai (${L.log.length-nOk})</button></div>
    ${rows.length?rows.map(({x,i})=>`<div class="tbox rvq"><div class="row2"><b>Câu ${no({x,i})}</b>${okMark(x)}</div><span class="tag tt">${esc(x.q.title||'')}</span>${x.cu?' <span class="tag">Đã gặp · không tính điểm</span>':''}
      <div class="stem">${tex(noiCT(x.q.stem))}</div><div class="vans">${myAnsHTML(x.q,x.ans)}</div>${L.mo?rightAnsHTML(x.q):''}

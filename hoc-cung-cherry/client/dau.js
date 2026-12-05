@@ -143,3 +143,93 @@ function dauVeKetQua(s){dauDung();rankMo(s.id);const ta=s.la,ban=ta==='chu'?'kha
   const chuId=s.chu.the&&s.chu.the.id;
   $('#dLai').onclick=async()=>{sfx.tap();if(ta==='chu'){try{const r=await api('/api/phong',{act:'tao'});dauPhong(r.id)}catch(e){dauLoi(e)}}else dauSanh(chuId)};
   $('#dRv').onclick=()=>{sfx.tap();DAU=null;rankReview()};$('#dVe').onclick=()=>{DAU=null;dauSanh()}}
+
+/* ---------- Phòng thi đấu cả lớp: máy học sinh (thầy chốt 05/12/2026; máy chủ lib/phong-lop.js, màn thầy client/gv.js) ----------
+   Thẻ ở đầu màn Thi đấu (client/app.js lopThe) → gõ mật khẩu nếu có → phòng chờ (các bạn đã vào) → thầy bấm Bắt đầu →
+   đếm ngược 10 giây, lấy đề trong lúc đếm → làm bài như trận Thi đấu (màn tối giản: không biết bạn nào đã nộp) →
+   nộp xong chỉ hiện "chờ cả lớp" → cả lớp xong thì máy tự hiện màn tổng kết (hạng, bảng xếp hạng cả lớp cuộn được).
+   Đáp án, lời giải chỉ mở khi phòng đã xong (rankKeep / rankMo, client/xem-lai.js).
+   Thầy bấm Kết thúc ngay: hạn chung dời về lúc đó, máy em thấy (hỏi 10 giây một lần lúc làm bài) thì tự nộp. */
+let LOP=null; // {id, s, lech, tm, dem, ve}
+const LOP_HOI=3000,LOP_HOI_TRAN=10000;
+const lopChoi=id=>G&&G.lop===id&&G.started&&!G.sent;
+function lopDung(){if(LOP){clearTimeout(LOP.tm);clearInterval(LOP.dem)}}
+const lopLoi=e=>msgBox('Chưa được',esc((e&&e.message)||'Lỗi kết nối'));
+function lopVe(){lopDung();LOP=null;ranked()}
+// Chạm thẻ phòng: có mật khẩu thì hỏi trước
+function lopVao(id,mk,gv){if(!mk)return lopVao2(id,'');
+  overlay(`<h2>Phòng thi đấu lớp</h2><p class="tnote">${esc(gv||'Thầy')} đang mở phòng. Em gõ mật khẩu thầy đọc nhé.</p>
+   <input class="name" id="lMk" maxlength="20" autocomplete="off" placeholder="Mật khẩu phòng" style="text-align:center;font-size:22px;font-weight:900">
+   <button class="btn" id="lMkOk">Vào phòng</button><button class="btn alt" id="lMkX">Thôi</button>`);
+  $('#lMkX').onclick=closeOvl;const go=()=>{const v=$('#lMk').value;if(!v.trim())return;closeOvl();lopVao2(id,v)};
+  $('#lMkOk').onclick=go;$('#lMk').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#lMk')&&$('#lMk').focus(),50)}
+async function lopVao2(id,mk){try{await api('/api/phong-lop',{act:'vao',id,mk});lopPhong(id)}catch(e){lopLoi(e)}}
+function lopPhong(id){dauDung();DAU=null;lopDung();LOP={id,s:null,lech:0};show('dau');sfx.tap();
+  $('#dauBody').innerHTML='<div class="dphongw"><div class="dtrong" style="margin-top:40vh">Đang vào phòng…</div></div>';lopHoi()}
+async function lopHoi(){if(!LOP)return;const id=LOP.id;
+  if(!dauOn()&&!(G&&G.lop===id&&$('#play').classList.contains('on'))){lopDung();return} // rời màn: thôi hỏi
+  let s=null;try{s=await api('/api/phong-lop?id='+encodeURIComponent(id))}catch(e){}
+  if(!LOP||LOP.id!==id)return;
+  if(s){LOP.lech=s.now-Date.now();LOP.s=s;
+    if(s.tt==='mat'||s.tt==='huy'){if(lopChoi(id))return;lopDung();LOP=null;if(dauOn()){msgBox('Phòng đã đóng',s.tt==='huy'?'Thầy đã đóng phòng này.':'Em không còn ở trong phòng này.');ranked()}return}
+    if(lopChoi(id)){lopHan(s);if(s.tt==='xong'){G.timeUp=true;rkSubmit()}}
+    else if(s.tt==='cho'){if(dauOn())lopVeCho(s)}
+    else if(s.tt==='dang'&&s.toi.nop){if(dauOn())lopVeChoNop()}
+    else if(s.tt==='dang'&&s.qs){if(dauOn()&&!LOP.dem)lopDem(s)}
+    else if(s.tt==='dang'&&dauOn()){ // không lấy đề được nữa: đã vào trận (mở lại app quá hạn) thì nộp phần trống; chưa vào thì đã quá giờ vào muộn
+      if(s.toi.tran){if(!LOP.nopLai){LOP.nopLai=1;api('/api/tran/submit',{id:s.toi.tran,ans:[],quit:true}).catch(()=>{LOP&&(LOP.nopLai=0)})}lopVeChoNop()}
+      else{lopDung();LOP=null;msgBox('Không vào được nữa','Trận đã bắt đầu quá 2 phút. Lần sau em vào phòng sớm hơn nhé.');ranked();return}}
+    else if(s.tt==='xong'){if(dauOn())return lopVeTongKet(s)}}
+  if(LOP&&LOP.id===id&&!(LOP.s&&LOP.s.tt==='xong'&&!lopChoi(id)))LOP.tm=setTimeout(lopHoi,lopChoi(id)?LOP_HOI_TRAN:LOP_HOI)}
+// Phòng chờ: các bạn đã vào (biệt danh), chờ thầy bấm Bắt đầu
+function lopVeCho(s){const k=JSON.stringify([s.n,(s.ban||[]).map(t=>t&&t.id)]);if(LOP.ve===k)return;LOP.ve=k;
+  $('#dauBody').innerHTML=`<div class="dphongw"><div class="dtop"><button class="ico" id="lX" aria-label="Rời phòng">✕</button><b>Phòng thi đấu lớp · Khối ${esc(s.khoi)}</b><span></span></div>
+   <h2 class="dcho" style="margin-top:14px">${s.n} bạn đã vào phòng</h2>
+   <div class="lban">${(s.ban||[]).map(t=>`<span class="lbi${t&&t.id===ACC.id?' em':''}">${dauAva(t,44,t&&t.id===ACC.id?'cam':'')}<small>${t&&t.id===ACC.id?'Em':dauTen(t)}</small></span>`).join('')}</div>
+   <p class="dnote">Chờ thầy bấm Bắt đầu… Cả lớp làm chung một đề, điểm bậc tính như trận Thi đấu.</p>
+   <div class="dday"><button class="btn dphu" id="lRa">Rời phòng</button></div></div>`;
+  const ra=()=>{sfx.tap();const id=s.id;api('/api/phong-lop',{act:'ra',id}).catch(()=>{});lopVe()};$('#lX').onclick=ra;$('#lRa').onclick=ra}
+// Đếm ngược tới giờ phát câu; lấy đề ngay từ đầu để tải sẵn hình, công thức
+function lopDem(s){const t0=Date.parse(s.bat_dau);LOP.ve=null;
+  $('#dauBody').innerHTML=`<div class="dphongw"><div class="dvong"><b id="lSo"></b></div><p class="dchuan" id="lTai">Đang tải đề…</p></div>`;
+  const tai=p=>{const e=$('#lTai');if(e)e.textContent=p>=1?'Đề đã sẵn sàng ✓':'Đang tải đề… '+Math.round(p*100)+'%'};
+  const san=lopChuanBi(s,tai);let cu=null;
+  const tick=()=>{const con=t0-(Date.now()+LOP.lech),so=Math.max(1,Math.ceil(con/1000)),e=$('#lSo');
+    if(con>0&&so!==cu&&e){cu=so;e.textContent=so;e.classList.remove('nay');void e.offsetWidth;e.classList.add('nay');sfx.tap()}
+    if(con<=0){clearInterval(LOP.dem);if(e)e.textContent='▶';san.then(ok=>{if(ok&&LOP&&LOP.id===s.id)lopVaoTran(s)})}};
+  LOP.dem=setInterval(tick,100);tick()}
+async function lopChuanBi(s,tai){const by=rankKho(ACC.khoi),picks=shuffle(s.qs.map(x=>by.get(x.tid+'|'+x.key)));
+  const thoi=(t,m)=>{lopDung();LOP=null;msgBox(t,m);ranked();return false};
+  if(picks.some(x=>!x))return thoi('Chưa vào được trận','Máy em chưa có đủ bài của trận này. Em tải lại app rồi vào lại nhé.');
+  newG('rank',[],{used:0,picks,lop:s.id});
+  try{const r=await api('/api/tran/start',{kind:'rank',lop:s.id,qs:picks.map(x=>({tid:x.t.id,key:x.q.key}))});
+    let pk=picks;if(r.qs){pk=r.qs.map(x=>by.get(x.tid+'|'+x.key));if(pk.some(x=>!x))throw new Error('Máy em chưa có đủ bài của trận này.');G.picks=pk} // vào lại: đúng thứ tự cũ
+    G.tranId=r.id;G.qs=pk.map((x,i)=>rankInst(x,r.seeds[i]));G.tot=G.qs.reduce((a,q)=>a+qLim(q),0)}
+  catch(e){G=null;return thoi('Chưa vào được trận',esc(e.message||'Lỗi kết nối'))}
+  await taiTruoc(G.qs.map(({raw,...q})=>q),{han:20000,tienDo:tai});tai(1);return true}
+// Vào trận: đồng hồ theo hạn chung của phòng (vào muộn / vào lại thì đã chạy phần trễ). Không có dải "bạn đã nộp".
+function lopVaoTran(s){if(!G||G.lop!==s.id)return;show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';G.started=true;
+  G.used=Math.min(G.tot-1000,Math.max(0,Date.now()+LOP.lech-Date.parse(s.bat_dau)-1000));lopHan(s);
+  rankSeen(G.qs);save();renderQ();clearTimeout(LOP.tm);LOP.tm=setTimeout(lopHoi,LOP_HOI_TRAN)}
+// Hạn chung sớm hơn đồng hồ trên máy (thầy bấm Kết thúc ngay): rút đồng hồ lại, hết giờ thì máy tự nộp (startTimer)
+function lopHan(s){if(!G||!G.tot||!s.han)return;const con=Date.parse(s.han)-(Date.now()+LOP.lech),left=timeLeft();
+  if(con<left-1500){G.used+=left-Math.max(0,con);if(con<=0&&!G.sent){G.timeUp=true;rkSubmit()}}}
+
+/* Sau khi em nộp: client/app.js finish() (trận có G.lop) gọi; điểm bậc, quả đã cộng như trận thường nhưng chưa hiện */
+function lopSauNop(o){rankKeep('Thi đấu lớp');G.lopKq=o;show('dau');if(!LOP||LOP.id!==G.lop)LOP={id:G.lop,s:null,lech:0};
+  LOP.ve=null;lopVeChoNop();clearTimeout(LOP.tm);lopHoi()}
+function lopVeChoNop(){if(LOP.ve==='nop')return;LOP.ve='nop';
+  $('#dauBody').innerHTML=`<div class="dphongw"><div class="dvong"><b style="font-size:96px">✓</b></div>
+   <h2 class="dcho">Em đã nộp bài</h2><p class="dnote">Chờ cả lớp nộp xong nhé. Kết quả hiện ngay khi xong.</p></div>`}
+// Màn tổng kết: hạng của em, điểm, rồi bảng xếp hạng cả lớp (biệt danh), cuộn được; dòng của em tô nổi
+function lopVeTongKet(s){lopDung();rankMo(s.id);const bang=s.bang||[],me=bang.find(x=>x.la_em)||{},o=(G&&G.lop===s.id&&G.lopKq)||null,n=bang.length;
+  if(me.hang&&me.hang<=3){sfx.win();confetti(140,.3)}
+  const k=me.kq;
+  $('#dauBody').innerHTML=`<div class="dphongw"><div class="dtop"><span></span><b>Kết quả cả lớp · Khối ${esc(s.khoi)}</b><span></span></div>
+   <h1 class="dtieu ${me.hang===1?'thang':me.hang?'hoa':'thua'}">${me.hang?`HẠNG ${me.hang}/${n}`:'EM CHƯA NỘP BÀI'}</h1>
+   ${k&&!k.bo?`<div class="dthuong"><span>${k.score} điểm trận</span><span>${k.nOk}/${k.n} câu đúng</span>${k.giay!=null?`<span>${fmtT(k.giay*1000)}</span>`:''}</div>`:''}
+   ${o?`<div class="dthuong"><span>${o.d>=0?'+':''}${o.d} thanh bậc</span>${o.cv?`<span class="cvp">+${o.cv}${cvIco(16)}</span>`:''}</div>`:''}
+   <div class="lds" id="lDs">${bang.map(x=>`<div class="lrow${x.la_em?' em':''}"><span class="lh">${x.hang??'–'}</span>${dauAva(x.the,36,x.la_em?'cam':'')}<span class="dtx"><b>${x.la_em?'Em':dauTen(x.the)}</b><small>${x.kq&&!x.kq.bo?`${x.kq.nOk}/${x.kq.n} câu đúng${x.kq.giay!=null?' · '+fmtT(x.kq.giay*1000):''}`:'Không nộp bài'}</small></span><b class="ld">${x.kq&&!x.kq.bo?x.kq.score:''}</b></div>`).join('')}</div>
+   <div class="dday" style="margin-top:16px"><button class="btn big" id="lRv">Xem lại bài làm và đáp án</button><button class="btn dphu" id="lVe">Về Thi đấu</button></div></div>`;
+  const em=$('#lDs .lrow.em');if(em)em.scrollIntoView({block:'center'});
+  $('#lRv').onclick=()=>{sfx.tap();LOP=null;rankReview()};$('#lVe').onclick=()=>{sfx.tap();lopVe()}}

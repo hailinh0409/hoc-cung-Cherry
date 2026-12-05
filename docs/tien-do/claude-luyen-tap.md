@@ -30,7 +30,8 @@ Thầy thấy mục Lý thuyết và Luyện tập kém hấp dẫn so với Thi
 - [x] Bù quả: `CV.nv = 0`, `CV.ruongTL = 0` — `lib/cherry-vang.js`; ghi trong `docs/tien-do/tien-te-golden-cherry.md`
 - [x] Sổ tay chương trên dải tên chương — `client/app.js` (`journey`, `soTay`), `client/jbar.css`
 - [x] Màn hướng dẫn lần đầu vẽ 3 nút mới — `client/app.js` (`tutFig`)
-- [x] Bảng Luyện tập tách ra `public/luyen-tap.js` (tải sẵn 1,5 giây sau khi bản đồ hiện) để app.html không vượt ngân sách dung lượng gốc 1005 KB (nay 1004,6 KB) — `scripts/build-app.mjs`
+- [x] Bảng Luyện tập tách ra `public/luyen-tap.js` (tải sẵn 1,5 giây sau khi bản đồ hiện) để app.html không vượt ngân sách dung lượng gốc 1005 KB — `scripts/build-app.mjs`
+- [x] Gộp main (#117, phòng thi đấu lớp), 05/12/2026: app.html vượt 1,2 KB nên chuyển thêm `ltAsg`, `ltTL`, `ltWeak`, `ltInfo` sang `luyen-tap.js` (số thông báo trên nút Luyện tập hiện sau khi file tải xong, khoảng 1,5 giây) và xoá mã cũ không còn dùng (`ICO_TN`, `ICO_TL`, `tenMoi`, `MAN_NAME`, `lvlOpen`); app.html nay 1004,3 KB
 - [x] Kiểm thử `tests/luyen-tap.test.mjs`
 
 ## Đang làm dở
@@ -38,7 +39,7 @@ Thầy thấy mục Lý thuyết và Luyện tập kém hấp dẫn so với Thi
 
 ## Việc tiếp theo
 - Thầy thử trên điện thoại sau khi gộp: bấm Luyện tập, từng mục, dải chương (Sổ tay).
-- app.html chỉ còn dư khoảng 0,4 KB so với ngân sách gốc 1005 KB: tính năng sau nên tách file riêng như `luyen-tap.js` hoặc gọt mã cũ.
+- app.html chỉ còn dư khoảng 0,7 KB so với ngân sách gốc 1005 KB: tính năng sau nên tách file riêng như `luyen-tap.js` hoặc gọt mã cũ.
 - Ý đã bàn chưa làm: thử thách giữa Luyện tập và Thi đấu (ví dụ thua câu ở chương nào thì gợi ý trạm kỹ năng đó).
 
 ## Còn lại
@@ -55,7 +56,7 @@ Thầy thấy mục Lý thuyết và Luyện tập kém hấp dẫn so với Thi
 - `docs/tien-do/tien-te-golden-cherry.md`
 
 ## Cách kiểm tra
-- `npm test`: 347/347. `npm run build:cf`: qua. `next build`: qua.
+- `npm test`: 354/354 (sau khi gộp main). `npm run build:cf`: qua. `next build`: qua.
 - Chạy thử 375×812 bằng `wrangler dev` trên dữ liệu giả:
   - Học sinh lớp bảy: hướng dẫn lần đầu hiện 3 nút; thanh dưới Nhiệm vụ · Luyện tập · Thi đấu; bảng Luyện tập giống bản thử; Rèn trình bày khi khối chưa có bài báo "Khối này chưa có bài Rèn trình bày."; chạm dải "Số hữu tỉ" mở Lý thuyết lớp 7 đúng Chương I; cho xong nhiệm vụ (gọi `ltEv` trong bảng điều khiển) → thông báo "Xong nhiệm vụ Luyện tập!", hiện "Đã nhận", quả tăng; đủ 5/5 → nút "Mở +5", mở rương tuần nhận quả.
   - Giáo viên thaylinh: thanh Luyện tập · Thi đấu · Giao bài · Theo dõi; bảng Luyện tập chỉ có danh sách, không có nhiệm vụ.
