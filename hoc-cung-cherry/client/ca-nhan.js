@@ -32,13 +32,16 @@ function skNguoi(p){let i=(p&&p.avatar)|0;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;const 
   let h=`<img class="b" src="/avatar/lon/${n}.webp" alt="">`;
   ['acc','glass','hat'].forEach(k=>{const m=avaMon(eq[k]);if(m&&m[0][3]!=null)h+=`<img src="${AVA_DIR}do/${m[0][0]}.webp" style="${avaDat(m[0],n)+avaF(avaLoc(m[0],m[1]))}" alt="">`});
   return `<span class="avx">${h}</span>`}
+// Mép sân khấu (mep.webp, Codex vẽ) đứng trước nhân vật, che đường cắt ngang ngực của ảnh, kể cả khi nhân vật nhún, bay, bật cao
+// (nhân vật đặt cao 8%, nhảy tối đa 30px; mép che ~20% chiều cao sân khấu ở giữa). Thẻ tên nằm dưới sân khấu, không che người.
 // o: {t: bậc thi đấu, sua: hiện nút Chỉnh sân khấu, nho: bản xem trước nhỏ}
 function skStage(p,o){o=o||{};const k=skOf(p),t=o.t|0,T=TIERS[t]||TIERS[0],tt=titleOf(p);
   return `<div class="sk${o.nho?' nho':''}" style="background-image:url(${skAnh(skCanh(p))})">
     <div class="sk-hang" style="--c:${T.c}">${emblem(t,22)}<b>${T.n}</b></div>${o.sua?'<button type="button" class="sk-sua" id="skSua">✏️ Chỉnh sân khấu</button>':''}
     <button type="button" class="sk-nv" aria-label="Chạm để nhân vật chào"><span class="sk-in chao-${SK_CHAO[k.chao][0]}">${skNguoi(p)}</span></button>
-    ${k.dc.map((id,i)=>`<button type="button" class="sk-dc d${i}" aria-label="${esc(ITEM[id].name)}"><img src="${skAnh(id)}" alt=""></button>`).join('')}
-    ${o.nho?'':`<div class="sk-ten"><b>${esc(p.nick||p.name||'')}</b>${tt?`<em>${esc(tt)}</em>`:''}</div>`}</div>`}
+    <img class="sk-mep" src="${SK_DIR}mep.webp" alt="">
+    ${k.dc.map((id,i)=>`<button type="button" class="sk-dc d${i}" aria-label="${esc(ITEM[id].name)}"><img src="${skAnh(id)}" alt=""></button>`).join('')}</div>
+    ${o.nho?'':`<div class="sk-ten"><b>${esc(p.nick||p.name||'')}</b>${tt?`<em>${esc(tt)}</em>`:''}</div>`}`}
 const skTags=(p,own)=>{const k=skOf(p);return k.tag.length||own?`<div class="sk-tags">${k.tag.map(i=>`<span>${SK_TAG[i][0]} ${SK_TAG[i][1]}</span>`).join('')}${own&&k.tag.length<3?'<button type="button" class="sk-them" id="skThem">+ Thẻ tính cách</button>':''}</div>`:''};
 const skEm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function skChao(root){const e=root&&root.querySelector('.sk-in');if(!e||skEm())return;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');e.onanimationend=()=>e.classList.remove('go')}
@@ -83,13 +86,14 @@ function skSua(tab){if(tab)skTab=tab;const k=skOf(P),d={avatar:P.avatar,canh:skC
 document.head.insertAdjacentHTML('beforeend',`<style>
 .sk{position:relative;aspect-ratio:10/9;border-radius:24px;overflow:hidden;background:#17394a center/cover no-repeat;margin-top:8px;box-shadow:0 6px 0 #0003;isolation:isolate}
 .sk::before{content:'';position:absolute;left:10%;right:10%;top:18%;bottom:-10%;background:radial-gradient(closest-side,#fff7,#fff0);pointer-events:none}
-.sk-nv{position:absolute;left:12%;width:76%;bottom:0;padding:0;margin:0;background:none;border:0;z-index:2;-webkit-tap-highlight-color:transparent}
+.sk-nv{position:absolute;left:12%;width:76%;bottom:8%;padding:0;margin:0;background:none;border:0;z-index:2;-webkit-tap-highlight-color:transparent}
 .sk-nv .avx{width:100%;height:auto;aspect-ratio:1}
 .sk-in{display:block;transform-origin:50% 100%;animation:skTho 3.4s ease-in-out infinite}
-.sk-dc{position:absolute;width:23%;aspect-ratio:1;padding:0;margin:0;background:none;border:0;z-index:3;animation:skBay 3.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.sk-mep{position:absolute;left:0;bottom:0;width:100%;z-index:3;pointer-events:none;display:block}
+.sk-dc{position:absolute;width:23%;aspect-ratio:1;padding:0;margin:0;background:none;border:0;z-index:4;animation:skBay 3.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
 .sk-dc img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 3px #0005)}
-.sk-dc.d0{left:3%;top:40%}.sk-dc.d1{right:3%;top:17%;animation-delay:-1.8s}
-.sk-ten{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:4;background:#fff8ec;color:var(--cink);border-radius:14px;padding:2px 16px 5px;text-align:center;box-shadow:0 4px 0 #0003;max-width:88%}
+.sk-dc.d0{left:3%;top:36%}.sk-dc.d1{right:3%;top:17%;animation-delay:-1.8s}
+.sk-ten{position:relative;display:table;margin:-16px auto 0;z-index:5;background:#fff8ec;color:var(--cink);border-radius:14px;padding:2px 16px 5px;text-align:center;box-shadow:0 4px 0 #0003;max-width:88%}
 .sk-ten b{display:block;font:800 23px/1.15 "Baloo 2";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sk-ten em{display:inline-block;font-style:normal;font-size:12px;font-weight:800;background:var(--sun);color:#3a2a00;border-radius:99px;padding:0 10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
 .sk-hang{position:absolute;left:8px;top:8px;z-index:4;display:flex;align-items:center;gap:4px;background:#0009;color:#fff;border-radius:99px;padding:3px 10px 3px 4px;font-size:13px;box-shadow:inset 0 0 0 2px var(--c)}
@@ -99,10 +103,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes skBay{50%{transform:translateY(-8px) rotate(4deg)}}
 .sk-in.go.chao-nhun{animation:cNhun .45s ease-in-out 3}@keyframes cNhun{40%{transform:translateY(-14px) scale(.97,1.04)}80%{transform:scale(1.04,.95)}}
 .sk-in.go.chao-lac{animation:cLac .7s ease-in-out 2}@keyframes cLac{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-.sk-in.go.chao-bay{animation:cBay 1.6s ease-in-out}@keyframes cBay{35%,65%{transform:translateY(-26px) rotate(-2deg)}}
+.sk-in.go.chao-bay{animation:cBay 1.6s ease-in-out}@keyframes cBay{35%,65%{transform:translateY(-22px) rotate(-2deg)}}
 .sk-in.go.chao-xoay{animation:cXoay .9s ease-in-out}@keyframes cXoay{to{transform:rotateY(360deg)}}
 .sk-in.go.chao-rung{animation:cRung .8s}@keyframes cRung{20%{transform:scale(1.1,.9)}40%{transform:scale(.92,1.08)}60%{transform:scale(1.05,.95)}80%{transform:scale(.98,1.02)}}
-.sk-in.go.chao-cao{animation:cCao .8s cubic-bezier(.3,0,.3,1)}@keyframes cCao{15%{transform:scale(1.06,.9)}45%{transform:translateY(-40px) scale(.96,1.05)}75%{transform:scale(1.05,.94)}}
+.sk-in.go.chao-cao{animation:cCao .8s cubic-bezier(.3,0,.3,1)}@keyframes cCao{15%{transform:scale(1.06,.9)}45%{transform:translateY(-30px) scale(.96,1.05)}75%{transform:scale(1.05,.94)}}
 .sk-dc.bam{animation:skBam .6s}@keyframes skBam{30%{transform:scale(1.35) rotate(-15deg)}60%{transform:scale(.9) rotate(10deg)}}
 .sk-sao{position:absolute;z-index:5;pointer-events:none;font-style:normal;animation:skSao .75s ease-out forwards}
 .sk-sao::before{content:'✦';position:absolute;left:-8px;top:-10px;color:#ffe066;font-size:17px;text-shadow:0 0 6px #fff}
