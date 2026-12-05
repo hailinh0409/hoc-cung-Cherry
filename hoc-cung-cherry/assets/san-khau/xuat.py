@@ -1,6 +1,7 @@
 # Xuất ảnh Sân khấu (Codex vẽ, 05/12/2026): python xuat.py <thư mục ảnh png gốc>
 #  c-*.png (cảnh 1024x1024)  -> public/san-khau/c-*.webp (720) + c-*-n.webp (160, ô nhỏ cửa hàng)
 #  p-*.png (đạo cụ, nền trong suốt) -> cắt sát, vuông, public/san-khau/p-*.webp (256)
+#  mep.png (mép sân khấu 1536x512, che đường cắt ảnh nhân vật): xuất tay 05/12 thành public/san-khau/mep.webp (bỏ 222px trên trong suốt, rộng 900)
 #  a*.webp nhân vật 1024 (assets/avatar) -> public/avatar/lon/a*.webp (640) cho sân khấu
 #  Bản gốc nén lưu ở assets/san-khau/ để vẽ lại cỡ khác khi cần.
 import sys, os, glob
