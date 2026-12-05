@@ -30,10 +30,12 @@ const skMienPhi=x=>x&&!x.special&&!x.price;
 // Nhân vật không khung tròn: ảnh lớn public/avatar/lon/, đồ đặt như avatarAnh (client/avatar-anh.js). Khung, nền tròn không dùng ở sân khấu.
 function skNguoi(p){let i=(p&&p.avatar)|0;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;const n='a'+(i-AVA_MOI+1);if(!AVA_NEO[n])return avatarOf(p,200);const eq=p.eq||{};
   let h='';
-  ['acc','glass','hat'].forEach(k=>{const m=avaMon(eq[k]);if(m&&m[0][3]!=null)h+=`<img src="${AVA_DIR}do/${m[0][0]}.webp" style="${avaDat(m[0],n)+avaF(avaLoc(m[0],m[1]))}" alt="">`});
+  // Đồ đeo trên thân (mèo trên vai, huy hiệu): thân vẽ lại hẹp hơn ảnh nửa người nên kéo vào giữa 30%
+  const thu=d=>d[1]!=='than'?d:(d=d.slice(),d[3]=50+(d[3]+d[5]/2-50)*.7-d[5]/2,d);
+  ['acc','glass','hat'].forEach(k=>{const m=avaMon(eq[k]);if(m&&m[0][3]!=null)h+=`<img src="${AVA_DIR}do/${m[0][0]}.webp" style="${avaDat(thu(m[0]),n)+avaF(avaLoc(m[0],m[1]))}" alt="">`});
   return `<span class="avx sk-than"><img class="b" src="/avatar/than/${n}.webp" alt=""><span class="sk-vg">${h}</span></span>`}
-// Nhân vật trên sân khấu là ảnh cả người /avatar/than/aN.webp (Codex vẽ thêm thân dưới, 05/12): 1024x1344, là ảnh gốc 1024x1536
-// bỏ 192px trên cùng (vùng trống). Phần trên trùng ảnh gốc từng điểm ảnh nên mũ, kính, phụ kiện đặt theo AVA_NEO trong ô vuông .sk-vg (lùi lên 192/1024 = 18,75%).
+// Nhân vật trên sân khấu là ảnh cả người /avatar/than/aN.webp (assets/avatar/xuat-than.py): giữ đầu và cổ của ảnh gốc, Codex vẽ lại
+// từ cổ xuống cho cân đối (cao ~3 đầu). Ảnh 1024x1640 = khung 1024x1800 bỏ 160px trên, nên đồ đeo đặt theo AVA_NEO trong ô vuông .sk-vg lùi lên 160/1024 = 15,625%.
 // Mép sân khấu (mep.webp, Codex vẽ): dải đèn chân + viền rèm mỏng (~9% chiều cao) đứng trước chân nhân vật. Thẻ tên nằm dưới sân khấu.
 // o: {t: bậc thi đấu, sua: hiện nút Chỉnh sân khấu, nho: bản xem trước nhỏ}
 function skStage(p,o){o=o||{};const k=skOf(p),t=o.t|0,T=TIERS[t]||TIERS[0],tt=titleOf(p);
@@ -87,8 +89,8 @@ function skSua(tab){if(tab)skTab=tab;const k=skOf(P),d={avatar:P.avatar,canh:skC
 document.head.insertAdjacentHTML('beforeend',`<style>
 .sk{position:relative;aspect-ratio:10/9;border-radius:24px;overflow:hidden;background:#17394a center/cover no-repeat;margin-top:8px;box-shadow:0 6px 0 #0003;isolation:isolate}
 .sk::before{content:'';position:absolute;left:10%;right:10%;top:18%;bottom:-10%;background:radial-gradient(closest-side,#fff7,#fff0);pointer-events:none}
-.sk-nv{position:absolute;left:21%;width:58%;bottom:5%;padding:0;margin:0;background:none;border:0;z-index:2;-webkit-tap-highlight-color:transparent}
-.sk-nv .avx{width:100%;height:auto;aspect-ratio:1024/1344}.sk-vg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;margin-top:-18.75%}
+.sk-nv{position:absolute;left:27.5%;width:45%;bottom:5%;padding:0;margin:0;background:none;border:0;z-index:2;-webkit-tap-highlight-color:transparent}
+.sk-nv .avx{width:100%;height:auto;aspect-ratio:1024/1640}.sk-vg{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;margin-top:-15.625%}
 .sk-in{display:block;transform-origin:50% 100%;animation:skTho 3.4s ease-in-out infinite}
 .sk-mep{position:absolute;left:0;bottom:0;width:100%;z-index:3;pointer-events:none;display:block}
 .sk-dc{position:absolute;width:23%;aspect-ratio:1;padding:0;margin:0;background:none;border:0;z-index:4;animation:skBay 3.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
