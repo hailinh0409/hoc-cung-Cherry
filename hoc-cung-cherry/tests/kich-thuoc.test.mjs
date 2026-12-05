@@ -23,7 +23,8 @@ test('không nhúng ảnh lớn vào trang (ảnh để ở public/, máy tải 
 // 02/12/2026: 965 KB (sau khi bỏ MathJax khỏi máy học sinh, client/ct-gia.js).
 // 04/12/2026: 1000,0 KB sau Đấu 1–1; +0,2 KB (chờ tải đủ công thức trước trận) → nâng 1005 KB, thầy được báo.
 // 04/12/2026: đề ôn tự luận dạng chat: thầy chọn không nâng ngân sách, luồng chat tách ra public/on-tu-luan.js (tải khi mở đề).
-const NGAN_SACH_GOC_KB = 1005;
+// 05/12/2026: câu sai Thi đấu vào Làm lại câu sai (thầy chốt) +1,2 KB sau khi đã thu gọn → nâng 1006 KB, thầy được báo.
+const NGAN_SACH_GOC_KB = 1006;
 test('app.html nằm trong ngân sách dung lượng gốc (máy yếu đọc mã theo cỡ này)', () => {
   const kb = html.length / 1024;
   assert.ok(kb <= NGAN_SACH_GOC_KB, `public/app.html gốc ${kb.toFixed(0)} KB, vượt ngân sách ${NGAN_SACH_GOC_KB} KB`);

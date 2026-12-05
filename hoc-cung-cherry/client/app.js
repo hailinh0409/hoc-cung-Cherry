@@ -1048,12 +1048,21 @@ let redoTab='sai';
 const qKeysOf=t=>{const m=tomOf(t);return m&&m.k?m.k:t.levels.flatMap(l=>l.qs.map(q=>q.key))};
 function qNhe(){const ix={};for(const t of TOPICS){if(!visible(t)||t.khoi!==(ACC?.khoi||curK))continue;qKeysOf(t).forEach(k=>{ix[k]={t}})}return ix}
 function qIndex(can){const ix={};for(const t of TOPICS){if(!visible(t)||t.khoi!==(ACC?.khoi||curK))continue;if(can&&!qKeysOf(t).some(k=>can.has(k)))continue;t.levels.forEach((l,li)=>l.qs.forEach(q=>{ix[q.key]={q,t,li}}))}return ix}
-// Sổ Câu sai: chỉ câu của Bản đồ kho báu và Ôn tập (câu Kho Thi đấu không vào, để không lộ đáp án kho Thi đấu)
-function nbList(ix=qNhe()){return Object.entries(P.rev||{}).filter(([k,r])=>ix[k]&&r.in_notebook&&!isKho(ix[k].t))}
+// Sổ Câu sai: câu của Bản đồ kho báu, Ôn tập, và câu sai Thi đấu (r.td, thầy chốt 05/12/2026: làm lại bằng câu Bản đồ cùng chương r.ch,
+// không đưa câu kho Thi đấu để không lộ đáp án). Câu kho Thi đấu làm ở chỗ khác (Câu đã lưu) không vào sổ.
+function nbList(ix=qNhe()){const co={};return Object.entries(P.rev||{}).filter(([k,r])=>r.in_notebook&&(r.td?(r.ch in co?co[r.ch]:co[r.ch]=tdBai(r.ch).length):ix[k]&&!isKho(ix[k].t)))}
+// Bài Bản đồ của chương ch (khối em) có câu hỏi: nguồn câu thay thế cho câu sai Thi đấu
+const tdBai=ch=>TOPICS.filter(t=>ch!=null&&chapOf(t)===ch&&t.khoi===(ACC?ACC.khoi:curK)&&visible(t)&&!isKho(t)&&!isDe(t)&&!isBM(t)&&!isTL(t)&&hasQ(t));
+function tdTwin(k,r,used){const c=[];
+  for(const t of tdBai(r.ch))t.levels.forEach((l,li)=>l.qs.forEach(q=>{const v=P.rev[q.key],w=P.wst[q.key];
+    if(q.key!==k&&!used.has(q.key)&&q.type!=='extl'&&!(v&&v.in_notebook))c.push({q,t,li,h:!v&&!w?0:v&&v.last_ok||w&&w.w<w.n?2:1,twin:true})}));
+  return tdChon(c,r.level||0)}
+// Sau một trận Thi đấu: đưa câu sai và câu bỏ trống vào sổ (tối đa TD_MOI_TRAN câu, lib/srs.js tdSai)
+function tdGhi(ws){if(ACC&&!ACC.teacher)Object.assign(P.rev,tdSai(ws,P.rev,q=>{const t=TOPICS.find(x=>x.id===q.tid),ch=t&&chapOf(t);return tdBai(ch).length?ch:null}))}
 /* Làm lại câu sai bằng câu thay thế (thầy chốt 28/11/2026): không đưa lại đúng câu đã sai.
    Thứ tự: câu khác cùng bài, cùng mức em chưa gặp → cùng mức em chưa làm đúng → cùng bài ở mức cao hơn, rồi mức thấp hơn (cũng chưa gặp / chưa đúng)
    → câu gốc nếu có tham số (đổi số) → đường cùng: câu gốc (đảo phương án), chỉ mở lại sau 1 ngày. */
-function pickTwin(k,ix,used,today=vnDay()){const {q,t,li}=ix[k],r=P.rev[k]||{},n=t.levels.length;
+function pickTwin(k,ix,used,today=vnDay()){if(P.rev[k]&&P.rev[k].td)return tdTwin(k,P.rev[k],used);const {q,t,li}=ix[k],r=P.rev[k]||{},n=t.levels.length;
   // 0: em chưa gặp; 1: đã gặp nhưng chưa làm đúng lần nào (và không đang nằm trong Câu sai); -1: không dùng
   const rk=x=>{if(x.key===k||used.has(x.key)||x.type==='extl')return -1;const v=P.rev[x.key],w=P.wst[x.key];if(!v&&!w)return 0;
     if(v&&(v.in_notebook||v.last_ok))return -1;return w&&w.n>0&&w.w<w.n?-1:1};
@@ -1063,7 +1072,7 @@ function pickTwin(k,ix,used,today=vnDay()){const {q,t,li}=ix[k],r=P.rev[k]||{},n
   return null}
 let redoRv=false; // màn 'redo' đang là Xem lại bài làm Thi đấu (rankReview) hay Làm lại câu sai (redo)
 function redo(){redoRv=false;show('redo');const ix=qIndex(new Set([...Object.keys(P.rev||{}),...Object.keys(P.saved||{})])),wr=nbList(ix),sv=Object.entries(P.saved||{}).sort((a,b)=>b[1].at.localeCompare(a[1].at));
-  const byT={};wr.forEach(([k])=>{const t=ix[k].t.title;byT[t]=(byT[t]||0)+1});const used=new Set(),wait=wr.filter(([k])=>{const x=pickTwin(k,ix,used);if(x)used.add(x.q.key);return !x}).length,ready=wr.length-wait;
+  const byT={};wr.forEach(([k,r])=>{const t=r.td?'Thi đấu · Chương '+r.ch:ix[k].t.title;byT[t]=(byT[t]||0)+1});const used=new Set(),wait=wr.filter(([k])=>{const x=pickTwin(k,ix,used);if(x)used.add(x.q.key);return !x}).length,ready=wr.length-wait;
   $('#redoBody').innerHTML=`<div class="phead" style="--c:#ff7a59;--d:#e85a3a"><b>Làm lại câu sai</b><span>Mỗi câu sai được thay bằng một câu khác cùng bài để em luyện cách làm, không phải nhớ đáp án. Làm đúng 1 lần là câu được gạch khỏi danh sách.${ACC&&!ACC.teacher&&P.rlock?` Thi đấu đang khóa đến khi còn không quá ${NB_UNLOCK} câu.`:''}</span></div>
    <div class="seg"><button data-tab="sai" class="${redoTab==='sai'?'on':''}">Câu sai (${wr.length})</button><button data-tab="luu" class="${redoTab==='luu'?'on':''}">Đã lưu (${sv.length})</button></div>
    ${redoTab==='sai'&&hlList().length?`<div class="tbox"><b>Kĩ năng cần học lại</b>${hlList().map(([ma,h])=>`<div class="row2"><span>${esc(h.nhan)}${h.bai?` <small>· ${esc(h.bai)}</small>`:''}</span><button class="btn sm" data-hl="${esc(ma)}">Học lại</button></div>`).join('')}</div>`:''}
@@ -1120,8 +1129,8 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
     <div>• Bài kiểm tra thăng hạng: ${PROMO_N} câu khó hơn bậc hiện tại, ít nhất một nửa không phải trắc nghiệm chọn đáp án. Lên ${N?N.n:'bậc trên'} cần đạt ${Math.round(promoPass(Math.min(TOP,t+1))*100)}% điểm bài${promoNeed3(Math.min(TOP,t+1))?' và đúng ít nhất 2 câu mức 3':''} (bậc càng cao càng khó). Mỗi ngày thi tối đa ${PROMO_PER_DAY} lần. Trượt: thanh lùi ${PROMO_FAIL} điểm.</div>
     <div>• Thách Đấu: xếp hạng bằng <b>điểm phong độ</b> = trung bình ${PD_N} trận gần nhất, đánh nhiều không tăng điểm, chỉ đánh tốt mới tăng.</div>
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
-    <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được từng câu kèm <b>đáp án đúng và lời giải</b> (Đấu 1–1: khi cả hai đã nộp). Vẫn chưa hiểu thì lưu câu và bấm <b>Hỏi thầy</b>. Câu sai trong Thi đấu không vào Làm lại câu sai.</div><div>• Câu em đã gặp ở trận trước chỉ ra lại khi em đã làm hết kho câu, và <b>không tính điểm</b>.</div>
-    <div>• Có hơn ${NB_LOCK} câu sai (ở Hành trình, Ôn tập) chưa làm lại thì tạm khóa Thi đấu; làm lại đến khi còn không quá ${NB_UNLOCK} câu là mở lại.</div>
+    <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được từng câu kèm <b>đáp án đúng và lời giải</b> (Đấu 1–1: khi cả hai đã nộp). Vẫn chưa hiểu thì lưu câu và bấm <b>Hỏi thầy</b>. Mỗi trận tối đa ${TD_MOI_TRAN} câu sai (kể cả bỏ trống) vào Làm lại câu sai.</div><div>• Câu em đã gặp ở trận trước chỉ ra lại khi em đã làm hết kho câu, và <b>không tính điểm</b>.</div>
+    <div>• Có hơn ${NB_LOCK} câu sai (ở Hành trình, Ôn tập, Thi đấu) chưa làm lại thì tạm khóa Thi đấu; làm lại đến khi còn không quá ${NB_UNLOCK} câu là mở lại.</div>
     <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi),ACC.khoi)} (đến ${TEN[ACC.khoi]?'chủ đề':'chương'} ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc ${TEN[ACC.khoi]?'chủ đề':'chương'} mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Dạng câu: trắc nghiệm, trả lời ngắn, đúng/sai, nối ý.</div></details>
    ${(P.prh||[]).length?`<h2 class="sect">Bài kiểm tra thăng hạng</h2><div class="tbox">${P.prh.slice(-4).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · lên ${TIERS[h.to].n} · ${h.pc}%</span><b class="${h.ok?'y':'n'}">${h.ok?'Đạt':'Chưa đạt'}</b></div>`).join('')}</div>`:''}
    ${(P.hist||[]).length?`<h2 class="sect">Trận gần đây</h2><div class="tbox">${P.hist.slice(-6).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${h.c}/${h.n} câu · ${h.s} điểm trận</span><b class="${h.d>=0?'y':'n'}">${h.d>=0?'+':''}${h.d}</b></div>`).join('')}</div>`:''}`;
@@ -1389,7 +1398,7 @@ function checkSeason(){const s=seasonName();if(!P.season){P.season=s;return}if(P
     setTimeout(()=>msgBox(`${s} bắt đầu!`,`Mùa chơi thử đã xong. Mọi người bắt đầu lại từ <b>${TIERS[0].n}</b>. Mỗi mùa kéo dài ${SEASON_DAYS} ngày.`),800);return}
   const old=tierMe();P.seasons=[...(P.seasons||[]),{s:P.season,lp:P.lp||0,t:old}].slice(-12);const S=seasonStart(old);P.tier=S.tier;P.lp=S.lp;P.shield=0;P.tdh=[];P.prw=[];P.season=s;
   setTimeout(()=>msgBox(`${s} bắt đầu!`,`Mùa trước em đạt <b>${TIERS[old].n}</b>, đã lưu vào trang cá nhân. Sang mùa mới mọi người tụt ${SEASON_DROP} bậc: em bắt đầu ở <b>${TIERS[S.tier].n}</b>. Mỗi mùa kéo dài ${SEASON_DAYS} ngày.`),800)}
-/* Thi đấu: số câu đang ở Câu sai (chỉ câu Bản đồ và Ôn tập). Quá NB_LOCK câu thì khóa; khóa rồi làm lại đến khi còn ≤ NB_UNLOCK câu mới mở lại. */
+/* Thi đấu: số câu đang ở Câu sai (Bản đồ, Ôn tập, câu sai Thi đấu). Quá NB_LOCK câu thì khóa; khóa rồi làm lại đến khi còn ≤ NB_UNLOCK câu mới mở lại. */
 function nbOpen(){return nbList().length}
 function rankLock(){if(!ACC||ACC.teacher)return 0;const n=nbOpen();if(n>NB_LOCK)P.rlock=1;else if(n<=NB_UNLOCK&&P.rlock){P.rlock=0;save()}return P.rlock?n:0}
 
@@ -1574,14 +1583,14 @@ function rkGrade(q){if(!rkDone(q))return null;const s=q._s;
   if(q.type==='exmatch')return {ok:s.L.every((x,l)=>s.link[l]!=null&&x.i===s.R[s.link[l]].i),frac:0,ans:s.L.map((x,l)=>x.t+' ⟶ '+(s.link[l]!=null?s.R[s.link[l]].t:'?')).join('; ')};
   const r=q2Score(q,s.q2);return {ok:r.ok===r.tot,frac:r.tot?r.ok/r.tot:0,ans:r.ans}}
 // Nộp bài (bấm Nộp, hết giờ, hoặc Thoát): chấm lần lượt theo số câu; câu chưa làm tính sai, không trừ điểm
-function rkSubmit(){if(!G||G.sent)return;G.sent=1;pauseTimer();clearInterval(TM);rkSave();G.done=true;G.log=[];G.miss=0;G.combo=0;
-  G.qs.forEach(q=>{const g=rkGrade(q),lv=Math.min(3,q.level||0);G.frac=g?g.frac:0;
+function rkSubmit(){if(!G||G.sent)return;G.sent=1;pauseTimer();clearInterval(TM);rkSave();G.done=true;G.log=[];G.miss=0;G.combo=0;const ws=[];
+  G.qs.forEach(q=>{const g=rkGrade(q),lv=Math.min(3,q.level||0);G.frac=g?g.frac:0;if(!g||!g.ok)ws.push(q);
     if(!g){G.miss++;G.combo=0;G.log.push(rankLogOf(q,false,null));return}
     recordQ(q,g.ok);if(G.promo){if(g.ok&&(q.level||0)>=2)G.ok3++;if(!g.ok&&q.key)G.wk.push(q.key)}let pts;
     if(g.ok){G.combo++;P.stats.maxCombo=Math.max(P.stats.maxCombo,G.combo);qev('chuoi5',G.combo,true);pts=RANK_PTS[lv]}
     else{G.combo=0;G.miss++;pts=G.frac>0?Math.round(RANK_PTS[lv]*G.frac):-wrongPenalty(RANK_PTS[lv])}
     G.score+=pts;G.log.push(rankLogOf(q,g.ok,g.ans))});
-  G.k=G.qs.length;G.over=true;$('#dock').innerHTML='';checkAch();finish()}
+  tdGhi(ws);save();G.k=G.qs.length;G.over=true;$('#dock').innerHTML='';checkAch();finish()}
 function isSaved(q){return Object.values(P.saved||{}).some(s=>s.k===q.key&&s.q.stem===q.stem)}
 function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k===q.key&&s.q.stem===q.stem);
   if(ex)delete P.saved[ex[0]];else{if(Object.keys(P.saved).length>=60)return toast('Đã lưu tối đa 60 câu. Em bỏ bớt câu cũ nhé.');
@@ -1593,7 +1602,7 @@ function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
-  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}
+  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?`<span class="tag tt">Câu mới cùng ${(P.rev[q._of]||{}).td?'chương':'bài'}</span>`:''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
     <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
@@ -1663,7 +1672,7 @@ function checkMatch(){G.done=true;G.ansTxt=G.L.map((x,l)=>x.t+' ⟶ '+(G.link[l]
 
 @@Q2@@
 // Ghi nhận: lịch ôn / câu sai / thống kê / XP
-// Thi đấu: không ghi vào lịch ôn / Câu sai (câu sai Thi đấu không vào Làm lại câu sai).
+// Thi đấu: không ghi vào lịch ôn từng câu; câu sai vào Câu sai sau khi nộp cả trận (rkSubmit → tdGhi, tối đa TD_MOI_TRAN câu).
 // Làm lại câu sai: q._of là câu sai gốc, q là câu thay thế; kết quả ghi cho câu gốc (đúng 1 lần là ra khỏi Câu sai).
 /* Elo ngầm (lib/elo.js, chỉ giáo viên xem): ghi lần làm ĐẦU mỗi câu ở Hành trình, Thi đấu, Ôn tập, Bài tập cuối chương; gửi kèm lần lưu (pushMine).
    m: mức 1–4 (q.level đếm từ 0); câu trạm, cuối chương không gắn mức thì gửi 0. */
