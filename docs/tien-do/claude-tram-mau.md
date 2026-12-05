@@ -6,7 +6,7 @@
 - Bản xem thử (riêng tư, thầy mở bằng tài khoản Claude): https://claude.ai/artifact/WEKoAMYdsaV9NJakYAF3PW
 
 ## Bắt đầu từ đâu
-Trang trạm mẫu đứng riêng, chưa đụng mã app: `docs/tram-mau/index.html` (+ ảnh trong `docs/tram-mau/anh/`) (mở thẳng bằng trình duyệt, khung điện thoại 390×844). Nội dung gốc của trạm hiện có: `hoc-cung-cherry/ngan-hang/tram/lop7/k7-b1.tex` (trạm đầu tiên).
+Trang trạm mẫu đứng riêng, chưa đụng mã app: `docs/tram-mau/index.html` (+ ảnh trong `docs/tram-mau/anh/`). Nội dung gốc của trạm hiện có: `hoc-cung-cherry/ngan-hang/tram/lop7/k7-b1.tex` (trạm đầu tiên).
 
 ## Mục tiêu
 Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùng Cherry) ở cả 4 mặt: mạch dạy rời rạc, chữ và công thức khó đọc, giao diện và cảm giác, nội dung soạn. Thầy đồng ý (06/12/2026): làm trọn **một trạm mẫu** (Toán 7 Bài 1 Trạm 1 "Nhận ra số hữu tỉ") thành trang riêng để thầy học thử trên điện thoại, trước khi sửa app và 296 trạm.
@@ -46,4 +46,4 @@ Thầy học thử trạm mẫu trên điện thoại, góp ý. Ưng thì: (1) s
 Chạy `python -m http.server 3480 -d docs/tram-mau`, mở http://localhost:3480, chế độ điện thoại 390×844, đi hết trạm.
 
 ## Lưu ý cho người tiếp quản
-Không ghi gì lên Supabase. Trạm mẫu viết thẳng bằng JS (mảng `S` trong `index.html`), chưa đi qua bộ đọc `egin{tram}`; khi đưa vào app cần thêm cú pháp cho: câu đoán không chấm, thẻ câu hỏi có dòng phép tính đổi theo bước (`eq`/`eqOk`), dấu chia nhịp.
+Không ghi gì lên Supabase. Trạm mẫu viết thẳng bằng JS (mảng `S` trong `index.html`), chưa đi qua bộ đọc `begin{tram}`; khi đưa vào app cần thêm cú pháp cho: câu đoán không chấm, thẻ câu hỏi có dòng phép tính đổi theo bước (`eq`/`eqOk`), dấu chia nhịp.
