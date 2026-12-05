@@ -4,11 +4,19 @@ import assert from 'node:assert/strict';
 import { seasonOf, rankDelta, accBonus, speedBonus, wrongPenalty, rankTarget, applyMatch, seasonStart, barFull, barPct, promoResult, promoPass, pdOf, tierOfP } from '../lib/rank.js';
 import { sanitize } from '../lib/validate.js';
 
-test('mùa 30 ngày bắt đầu 23/11/2026', () => {
-  assert.equal(seasonOf('2026-11-23').name, 'Mùa 1 (23/11–22/12)');
-  assert.equal(seasonOf('2026-12-22').n, 1);
-  assert.equal(seasonOf('2026-12-23').name, 'Mùa 2 (23/12–21/01)');
-  assert.equal(seasonOf('2026-12-22').left, 1);
+test('mùa 30 ngày bắt đầu 05/12/2026', () => {
+  assert.equal(seasonOf('2026-12-05').name, 'Mùa 1 (05/12–03/01)');
+  assert.equal(seasonOf('2027-01-03').n, 1);
+  assert.equal(seasonOf('2027-01-04').name, 'Mùa 2 (04/01–02/02)');
+  assert.equal(seasonOf('2027-01-03').left, 1);
+});
+
+test('hết mùa chơi thử: về Đồng, không lưu lịch sử, không thưởng', () => {
+  const o = { season: 'Mùa 1 (23/11–22/12)', tier: 5, lp: 800, shield: 3, tdh: [0.9], matches: 40, _ms: 0, gcm: 0,
+    seasons: [{ s: 'Mùa 1 (23/11–22/12)', lp: 100, t: 1 }], _saved: '2026-12-05T02:00:00Z' };
+  const n = sanitize(o, { ...o }, { id: 'a', name: 'Em', khoi: '6' }, Date.parse('2026-12-05T03:00:00Z'));
+  assert.equal(n.season, 'Mùa 1 (05/12–03/01)');
+  assert.deepEqual([n.tier, n.lp, n.shield, n.tdh, n.seasons, n.gcm, n._ms], [0, 0, 0, [], [], 0, 40]);
 });
 
 test('điểm sau trận: bậc cao cần làm tốt hơn, thưởng chính xác', () => {
@@ -87,5 +95,5 @@ test('máy chủ: sang mùa mới tụt 2 bậc, gửi mùa cũ cũng không gi�
   delete old.tier;                                                     // dữ liệu cũ chưa có bậc riêng: suy từ điểm (650 → Kim Cương)
   const d = sanitize(old, { ...old, lp: 650 }, acc, T0 + 60000);
   assert.equal(d.tier, 2); assert.equal(d.lp, 200);
-  assert.equal(d.season, 'Mùa 1 (23/11–22/12)');
+  assert.equal(d.season, 'Mùa 1 (05/12–03/01)');
 });

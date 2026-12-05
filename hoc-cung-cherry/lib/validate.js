@@ -2,7 +2,7 @@
 // tự thêm đồ không trả tiền, hay tự nâng điểm thi đấu.
 import { ITEMS, ITEM } from './items.js';
 import { vnDay } from './srs.js';
-import { seasonName, RANK_UP, RANK_DOWN, TOP, TIER_LP, capOf, tierOfP, seasonStart, PD_N } from './rank.js';
+import { seasonName, RANK_UP, RANK_DOWN, TOP, TIER_LP, capOf, tierOfP, seasonStart, PD_N, SEASON_THU } from './rank.js';
 import { CV_HINT, CV_TOK, CV_TOK_GIO, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
 
 const MAX_BYTES = 450000;
@@ -55,7 +55,11 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   n.matches = om;
   n.gcm = num(o.gcm); n._ms = num(o._ms);
   if (o.season !== ses) {
-    if (o.season) {
+    if (SEASON_THU.includes(o.season)) {
+      // Hết mùa chơi thử: về Đồng từ đầu, bỏ mùa thử khỏi lịch sử, không thưởng cuối mùa
+      n.seasons = (Array.isArray(o.seasons) ? o.seasons : []).filter(x => !SEASON_THU.includes(x && x.s));
+      n.tier = 0; n.lp = 0; n.shield = 0; n.tdh = []; n.prw = [];
+    } else if (o.season) {
       n.gcm += cvMua(t0, om - num(o._ms));
       const S = seasonStart(t0);
       n.seasons = [...(Array.isArray(o.seasons) ? o.seasons : []), { s: o.season, lp: oLp, t: t0 }].slice(-12);
