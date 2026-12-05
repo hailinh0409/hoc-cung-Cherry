@@ -4,31 +4,33 @@ Thầy chốt bộ luật ngày 30/11/2026 và giao phiên chính làm mã. Các
 
 Thứ tự làm mã nên theo: 2 → 3 → 1 → 6 (cập nhật 05/12/2026: mục 1 và 3 viết lại) (mục 4 là việc soạn câu, mục 5 không có mã). Để sau (chưa bàn): độ khó câu tự điều chỉnh theo số liệu (kiểu Elo), phần thưởng cuối mùa. Luật cũ vẫn chạy trong mã (`lib/rank.js`, `lib/validate.js`, `client/app.js`: `ranked`, `startRank`, `rankPick`, `rankPools`, `startPromo`, `promoPicks`, `finish`) trừ những điều ghi dưới đây.
 
-## 1. Câu trong Thi đấu: sai thì gặp lại với số mới, đúng thì không lặp (chốt 05/12/2026, thay bản 30/11/2026)
+## 1. Câu trong Thi đấu: sai thì làm lại với số mới, đúng thì nghỉ (chốt 05/12/2026, thay bản 30/11/2026)
 
-Mục tiêu thầy: em chăm đánh nhiều không chán, câu sai được làm lại thật (đổi số) chứ không bị phạt, còn cày để thuộc đáp án thì không có lợi.
+Mục tiêu thầy: em chăm đánh nhiều không chán, câu sai được làm lại thật (đổi số) chứ không bị phạt, cày để thuộc đáp án thì không có lợi. Thầy duyệt "bản tối ưu": sửa ít nhất trên luật chống cạn kho đang chạy (#116).
 
-- **Câu sai có tham số**: ra lại ở các trận sau với **số mới**, tính điểm bình thường. Câu với đúng bộ số em đã sai không ra lại nữa. Ưu tiên ra ở trận ngay sau, tối đa 3 câu như vậy mỗi trận, đúng mức câu của bậc em. Sai tiếp thì lại quay về; đúng thì xong.
-- **Câu sai cố định (không tham số)**: câu đó không ra lại; trận sau ưu tiên **một câu khác cùng bài, cùng mức** em chưa gặp. Không còn câu như vậy thì thôi.
-- **Câu đúng có tham số**: quay lại sau **20 lượt trận** (đếm mọi trận em đánh, kể cả trận luyện), với số mới, tính điểm bình thường. Đếm theo lượt trận chứ không theo ngày (thầy chốt 05/12/2026): em đánh nhiều thì câu quay lại sớm, kho không cạn, vẫn không thuộc được đáp án vì số khác.
-- **Câu đúng cố định**: không ra lại nữa trong mùa, trừ khi cạn kho.
-- **Cạn kho**: được ra lại câu cố định đã làm đúng, hoặc câu có tham số chưa đủ 20 lượt trận (gặp lâu nhất trước), gọi là **câu lặp**. Câu lặp **chỉ được XP**: không tính vào điểm trận, thanh tiến trình, phong độ Thách Đấu, Quả Cherry vàng.
-- **Trận vừa có câu mới vừa có câu lặp**: tính theo từng câu. Điểm trận (cả điểm đạt và điểm tối đa để so mức chuẩn của bậc) chỉ tính trên câu mới; câu lặp chỉ cho XP. **Dưới 5 câu mới** thì cả trận là **trận luyện**: chỉ được XP (giảm dần theo số trận luyện trong ngày), không đổi thanh, không tính phong độ, không tính nhiệm vụ tuần thưởng quả. App báo "Còn n câu mới" và khi hết: "Hết câu mới, chờ thầy nạp thêm".
-- **Bài kiểm tra thăng hạng** chỉ dùng câu chưa gặp hoặc câu sai có tham số (số mới), ưu tiên câu có tham số; không đủ thì báo thiếu câu, không thi bằng câu lặp.
-- Câu sai trong Thi đấu **không vào mục Câu sai** (giữ như cũ).
+Mỗi câu với mỗi em có 3 trạng thái: **chưa gặp**, **đang sai**, **đã đúng** (máy chủ ghi sau mỗi trận, trong `rseen`). Câu bỏ trống, hết giờ, thoát giữa trận tính là sai.
+
+Rút đề trận đơn, trong từng mức câu của bậc, theo thứ tự:
+1. **Câu đang sai** (tối đa 3 câu mỗi trận, nhãn "Làm lại", tính điểm):
+   - có tham số: ra số mới, không trùng bộ số đã sai;
+   - cố định (hoặc có tham số mà đã sai hết các bộ số): thay bằng câu chưa gặp cùng bài, cùng mức; không có thì bỏ.
+2. **Câu chưa gặp.**
+3. **Câu có tham số đã đúng và đã nghỉ đủ 20 lượt trận**: đổi số, tính điểm.
+4. Thiếu câu: câu có tham số đã đúng nhưng chưa nghỉ đủ (gặp lâu nhất trước), đổi số, **vẫn tính điểm** (số khác nên không nhớ được đáp án; kho mỏng không phải lỗi của em). Còn thiếu nữa mới tới **câu cố định đã đúng: chỉ được XP** (nhãn "Ôn, chỉ tính XP").
+
+- **Lượt trận** đếm mọi trận em đánh (kể cả trận không tính điểm), bộ đếm riêng của máy chủ, để không em nào kẹt.
+- Giữ như đang chạy (#116): trận có câu cố định lặp thì chỉ tính điểm trên câu còn lại và cộng/trừ theo tỉ lệ câu được tính; trận toàn câu lặp thì không tính, không vào số trận; Quả Cherry vàng chỉ tính trên câu được tính điểm. Bài kiểm tra thăng hạng cần ít nhất 8/12 câu được tính.
+- Câu sai trong Thi đấu **không vào mục Câu sai** (gỡ phần đưa vào của #120).
 - Sang mùa mới: xóa dấu đã gặp, mọi câu lại là câu mới.
+- Đối kháng và phòng thi cả lớp: rút đề như cũ (ưu tiên câu cả nhóm chưa gặp), vẫn ghi đúng/sai của từng em.
 - **Không giới hạn số trận mỗi ngày** (giữ quyết định bỏ trần ngày 25/11/2026).
 
-Lý do: câu sai đổi số là ôn đúng chỗ hổng mà không nhớ được đáp án; câu đúng không lặp nên đánh nhiều chỉ có lợi khi giải đúng câu mới; câu lặp vẫn cho XP để em chăm không bị chặn ngang.
-
-Việc mã cần làm (máy chủ rút đề và chấm từ 04/12/2026, nên phần chính ở máy chủ):
-- `rseen` (`lib/thi-dau.js` `ghiDaGap`): ghi thêm kết quả từng câu và các mã đề (bộ số) đã sai, ví dụ `"số trận|mã đề|0 hoặc 1|các mã đề đã sai"`; giữ đọc được dạng cũ (coi như đã đúng). Gộp ở máy (`client/app.js` chỗ nhận `d.rseen`) và `validate.js` giữ trường này theo máy chủ như hiện nay.
-- `lib/rut-de.js` và `rankPick`/`rankRank` (bản xem thử): thứ tự ưu tiên câu chưa gặp → câu sai có tham số (tối đa 3, đúng mức) và câu cùng bài thay cho câu cố định đã sai → câu đúng có tham số đã qua 20 lượt trận (tính điểm) → câu lặp (chỉ khi cạn, đánh dấu `lap`). Đổi số tránh mọi mã đề đã sai (`rankInst`, `dung`).
-- Chấm (`lib/thi-dau.js`, `lib/rank.js`): bỏ câu lặp khỏi điểm trận và mức chuẩn; dưới 5 câu mới thì trận luyện (không đổi `lp`, `tdh`, `shield`; đếm số trận luyện trong ngày riêng để giảm XP). Bộ đếm lượt trận cho khoảng nghỉ 20 trận tính cả trận luyện; số trận ghi trong `rseen` phải theo bộ đếm này.
-- Đối kháng và phòng thi cả lớp (`lib/phong.js`, `lib/phong-lop.js`) dùng chung `rut-de.js`: vẫn ưu tiên câu cả hai em chưa gặp; câu lặp ở đối kháng không tính kết quả đối kháng.
-- `promoPicks` / bài kiểm tra thăng hạng: như luật trên.
-- Màn Thi đấu: "Còn n câu mới", nhãn "Ôn, chỉ tính XP" trên câu lặp, sửa đoạn luật cho học sinh trong `ranked`.
-- Kiểm thử `tests/rank.test.mjs`: sai có tham số → trận sau ra lại khác mã đề; đúng → không ra khi còn câu mới; trận 3 câu mới + 7 câu lặp → trận luyện; trận 7 mới + 3 lặp → chỉ tính 7 câu; câu đúng có tham số không ra ở trận thứ 19 sau đó, được ra (số mới, tính điểm) từ trận thứ 20.
+Việc mã cần làm:
+- `rseen` (`lib/thi-dau.js` `ghiDaGap`): mỗi câu `"lượt|mã đề|1 đúng hoặc 0 sai|các mã đề đã sai (tối đa 3, cách nhau bằng dấu phẩy)"`; dạng cũ `"lượt|mã đề"` coi như đã đúng. Bộ đếm lượt `tl` do máy chủ giữ (`validate.js`), sang mùa mới xóa `rseen`.
+- `lib/rut-de.js`: thứ tự ưu tiên như trên cho trận đơn và bài kiểm tra thăng hạng; trả thêm cho mỗi câu cờ `lai` (câu làm lại).
+- Đổi số tránh mọi mã đề đã sai (`client/app.js` `rankInst`, máy chủ chấm `daGap`).
+- Màn Thi đấu: "Còn n câu mới", nhãn "Làm lại" / "Ôn, chỉ tính XP"; sửa đoạn luật cho học sinh.
+- Kiểm thử: câu sai → trận sau ra lại số khác; câu đúng → không ra trong 20 lượt khi còn câu mới; kho cạn → câu có tham số vẫn tính, câu cố định chỉ XP; sang mùa → xóa dấu.
 
 ## 2. Câu trạm không vào Thi đấu (chốt 30/11/2026)
 
