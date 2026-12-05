@@ -2,10 +2,12 @@
 // Cùng cách rút với trận Thi đấu riêng trên máy (client/app.js rankPools / rankPick / rankMix):
 // - kho: chủ đề đã giao của khối, bỏ đề Ôn tập, bỏ chủ đề lỗi; khối có mốc chương Thi đấu thì chỉ lấy chương ≤ mốc;
 // - có mốc: nửa trận lấy chương đang học (chương = mốc), nửa còn lại các chương trước, thiếu thì bù toàn kho;
-// - ưu tiên câu cả hai em chưa gặp (data.rseen), rồi câu có tham số (đổi số), cuối cùng mới tới câu cố định đã gặp;
+// - Đấu 1–1, phòng lớp: ưu tiên câu cả nhóm chưa gặp (data.rseen), rồi câu có tham số (đổi số), cuối cùng mới tới câu cố định đã gặp;
+// - trận đơn, bài kiểm tra thăng hạng (rutDon, thầy chốt 05/12/2026): câu đang sai ("Làm lại", tối đa LAI_MOI_TRAN) → chưa gặp
+//   → có tham số đã đúng nghỉ đủ LUOT_NGHI lượt → (thiếu) có tham số chưa nghỉ đủ → cố định đã đúng (chỉ XP), xem hangDon (lib/rank.js);
 // - thiếu câu ở một mức thì mượn mức liền kề, không mượn câu khó hơn mức cao nhất của cơ cấu (trừ khi kho quá mỏng).
 import { parseBank } from './latex.js';
-import { RANK_TYPES } from './rank.js';
+import { RANK_TYPES, LAI_MOI_TRAN, docGap, hangDon } from './rank.js';
 import { CURR, ALIAS } from './chuong-trinh.js';
 
 // Chương của một chủ đề (như chapOf trên máy): Kho Thi đấu / bài tự luận ghi thẳng mã chương; bài học ghi mã bài trên bản đồ
@@ -79,18 +81,29 @@ export async function khoKhoi(db, khoi) {
 const tron = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dem = (ps, i) => ps.filter(x => x.li === i).length;
 
-// hang(x): 0 chưa ai gặp; câu đã gặp: có tham số (đổi số được) xếp trước câu cố định; gặp càng lâu càng trước
-function chon(pools, want, used, hang) {
+// hang(x): nhỏ ra trước. Nhóm: 0 chưa ai gặp; câu đã gặp: có tham số (đổi số được) xếp trước câu cố định; gặp càng lâu càng trước.
+// moi: hạng dưới bao nhiêu thì là câu dùng ngay (lượt đầu, chỉ mượn mức liền kề); lượt sau (thiếu câu) lấy mọi câu.
+// lai (trận đơn): câu hạng âm là câu "Làm lại", lấy tối đa lai.n câu; câu thay cho cùng một câu cố định chỉ lấy 1;
+// quá số đó thì câu thay (chưa gặp) coi như câu chưa gặp thường, câu đang sai có tham số để trận sau.
+function chon(pools, want, used, hang, lai = null, nguong = 2e6) {
   const picks = [];
-  const take = (li, n, ok) => {
+  const take = (li, n, ok, dauLuot) => {
     const c = tron(pools[li].filter(x => !used.has(x.q.key) && ok(x))).sort((a, b) => hang(a) - hang(b));
-    for (const x of c) { if (n <= 0) break; used.add(x.q.key); picks.push(x); n--; }
+    for (const x of c) {
+      if (n <= 0) break;
+      if (lai && dauLuot && hang(x) < 0) {
+        const o = lai.of.get(x.q.key), con = lai.n > 0 && !(o && lai.goc.has(o));
+        if (con) { lai.n--; lai.keys.add(x.q.key); if (o) lai.goc.add(o); }
+        else if (!o) continue;
+      }
+      used.add(x.q.key); picks.push(x); n--;
+    }
     return n;
   };
-  const moi = x => hang(x) < 2e6, bat = () => true, gan = [0, -1, 1, -2, 2, -3, 3], top = want.reduce((m, n, i) => (n ? i : m), 0);
+  const moi = x => hang(x) < nguong, bat = () => true, gan = [0, -1, 1, -2, 2, -3, 3], top = want.reduce((m, n, i) => (n ? i : m), 0);
   want.forEach((n, i) => {
     let left = n;
-    for (const [ok, ds] of [[moi, [0, -1, 1]], [bat, gan]]) for (const d of ds) { if (left <= 0) break; const j = i + d; if (j >= 0 && j <= top) left = take(j, left, ok); }
+    for (const [ok, ds, dau] of [[moi, [0, -1, 1], true], [bat, gan, false]]) for (const d of ds) { if (left <= 0) break; const j = i + d; if (j >= 0 && j <= top) left = take(j, left, ok, dau); }
   });
   return picks;
 }
@@ -110,26 +123,49 @@ const hangCua = seen => x => {
 };
 // Bài kiểm tra thăng hạng (như promoPicks trên máy): ít nhất một nửa không phải trắc nghiệm chọn đáp án
 export function rutPromo(R, want, seen = []) {
-  const picks = rut(R, want, seen, hangCua(seen)), used = new Set(picks.map(x => x.q.key)), khac = x => x.q.type !== 'ex', can = Math.ceil(picks.length / 2), hang = hangCua(seen);
+  return doiPromo(R, rut(R, want, seen, hangCua(seen)), hangCua(seen)).map(x => ({ tid: x.tid, key: x.q.key }));
+}
+function doiPromo(R, picks, hang) {
+  const used = new Set(picks.map(x => x.q.key)), khac = x => x.q.type !== 'ex', can = Math.ceil(picks.length / 2);
   for (let i = 0; i < picks.length && picks.filter(khac).length < can; i++) {
     if (khac(picks[i])) continue;
     const c = tron((R.all[picks[i].li] || []).filter(x => khac(x) && !used.has(x.q.key))).sort((a, b) => hang(a) - hang(b))[0];
     if (c) { used.add(c.q.key); picks[i] = c; }
   }
-  return picks.map(x => ({ tid: x.tid, key: x.q.key }));
+  return picks;
 }
-function rut(R, want, seen, hang) {
+// Trận đơn / bài kiểm tra thăng hạng của một em (thầy chốt 05/12/2026). rs: data.rseen của em; L: lượt hiện tại (tlOf).
+// Câu cố định đang sai: câu chưa gặp cùng bài, cùng mức được ưu tiên như câu "Làm lại" (of: mã câu gốc, để ghi là đã thay).
+// Trả về [{tid, key, lai?, of?}].
+export function rutDon(R, want, rs, L, promo = false) {
+  rs = rs && typeof rs === 'object' && !Array.isArray(rs) ? rs : {};
+  const thay = new Map(), of = new Map();
+  for (const ps of R.all) for (const x of ps) {
+    const v = rs[x.q.key];
+    if (v != null && !x.q.params && !docGap(v).ok && !thay.has(x.tid + '|' + x.li)) thay.set(x.tid + '|' + x.li, x.q.key);
+  }
+  const hang = x => {
+    const v = rs[x.q.key];
+    if (v == null) { const o = thay.get(x.tid + '|' + x.li); if (o) { of.set(x.q.key, o); return -0.5; } return 0; }
+    return hangDon(x.q.params, v, L);
+  };
+  const lai = { n: LAI_MOI_TRAN, of, goc: new Set(), keys: new Set() };
+  let picks = rut(R, want, [], hang, lai, 1e6);
+  if (promo) picks = doiPromo(R, picks, hang);
+  return picks.map(x => ({ tid: x.tid, key: x.q.key, ...(lai.keys.has(x.q.key) ? { lai: 1, ...(of.has(x.q.key) ? { of: of.get(x.q.key) } : {}) } : {}) }));
+}
+function rut(R, want, seen, hang, lai = null, nguong = 2e6) {
   const used = new Set(), tot = want.reduce((a, b) => a + b, 0);
   let got;
-  if (!R.m) got = chon(R.all, want, used, hang);
+  if (!R.m) got = chon(R.all, want, used, hang, lai, nguong);
   else {
     const wr = want.map(n => Math.floor(n / 2));
     let more = Math.round(tot / 2) - wr.reduce((a, b) => a + b, 0);
     want.forEach((n, i) => { if (more > 0 && n % 2) { wr[i]++; more--; } });
-    const pr = chon(R.rec, wr, used, hang), po = chon(R.old, want.map((n, i) => Math.max(0, n - dem(pr, i))), used, hang).slice(0, tot - pr.length);
+    const pr = chon(R.rec, wr, used, hang, lai, nguong), po = chon(R.old, want.map((n, i) => Math.max(0, n - dem(pr, i))), used, hang, lai, nguong).slice(0, tot - pr.length);
     got = [...pr, ...po];
   }
-  const bu = w => { const need = tot - got.length; if (need > 0) got.push(...chon(R.all, w, used, hang).slice(0, need)); };
+  const bu = w => { const need = tot - got.length; if (need > 0) got.push(...chon(R.all, w, used, hang, lai, nguong).slice(0, need)); };
   bu(want.map((n, i) => Math.max(0, n - dem(got, i))));
   bu([0, 0, 0, tot - got.length]);
   return got.sort((a, b) => a.li - b.li);

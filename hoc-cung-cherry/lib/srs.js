@@ -45,30 +45,3 @@ export function liveStreak(p, today = vnDay()) {
   const gap = dayDiff(String(p.last_day).slice(0, 10), today);
   return gap <= 1 || (gap === 2 && (p.shields || 0) > 0) ? p.streak || 0 : 0;
 }
-
-// Câu sai Thi đấu (thầy chốt 05/12/2026): trận đơn, Đấu 1–1, phòng lớp, thi thăng hạng. Câu sai và câu bỏ trống
-// vào Làm lại câu sai (tính khóa Thi đấu), mỗi trận tối đa TD_MOI_TRAN câu, ưu tiên mức cao. Làm lại bằng câu Bản đồ
-// cùng chương (không đưa câu kho Thi đấu). ws: câu sai {key, level, tid}; rev: P.rev; chOf(q): số chương, hoặc null
-// khi chương không có bài Bản đồ để làm lại (khi đó không đưa vào, kẻo em không gạch được). Trả về các dòng mới của P.rev.
-export const TD_MOI_TRAN = 3;
-export function tdSai(ws, rev, chOf, today = vnDay()) {
-  const out = {};
-  let n = 0;
-  for (const q of ws.slice().sort((a, b) => (b.level || 0) - (a.level || 0))) {
-    const r = rev[q.key] || {}, ch = n < TD_MOI_TRAN && q.key && !out[q.key] && !r.in_notebook ? chOf(q) : null;
-    if (ch == null) continue;
-    out[q.key] = { ...r, due: today, in_notebook: true, wrong_count: (r.wrong_count || 0) + 1, td: 1, ch, level: q.level || 0 };
-    n++;
-  }
-  return out;
-}
-// Chọn câu thay thế cho câu sai Thi đấu. c: [{li, h, …}], h: 0 em chưa gặp, 1 gặp mà chưa làm đúng, 2 đã làm đúng.
-// Ưu tiên h nhỏ, rồi mức gần lv nhất (mức cao hơn trước mức thấp hơn); bằng nhau thì chọn ngẫu nhiên.
-export function tdChon(c, lv, rnd = Math.random) {
-  let b = null, bs = 1e9, nb = 0;
-  for (const y of c) {
-    const s = y.h * 100 + (y.li >= lv ? y.li - lv : lv - y.li + 0.5);
-    if (s < bs) { bs = s; b = y; nb = 1; } else if (s === bs && rnd() * ++nb < 1) b = y;
-  }
-  return b;
-}

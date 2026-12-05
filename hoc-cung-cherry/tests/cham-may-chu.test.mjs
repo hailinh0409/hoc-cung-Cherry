@@ -202,10 +202,29 @@ test('câu có tham số đã gặp, đổi số rồi: vẫn tính điểm; ra 
   const j = st2.qs.findIndex(x => x.key === fb.key);
   const T = (await db.from('ltt_tran').select('qs').eq('id', st2.id).maybeSingle()).data.qs;
   const P = await hs1(db), cuH = String(P.rseen[fb.key]).split('|')[1];
-  assert.equal(T[j].cuH, cuH); assert.ok(!T[j].cu);
+  assert.ok(Array.isArray(T[j].cuH) && T[j].cuH.includes(cuH)); assert.ok(!T[j].cu);
   await db.from('ltt_tran').update({ qs: T.map((x, n) => n === j ? { ...x, seed: st.seeds[i] } : x) }).eq('id', st2.id);
   const r2 = await nopBai(db, acc, { id: st2.id, ans: [] }, T0 + 160000);
   assert.equal(r2.khongTinh, true); assert.equal(r2.cu[j], true);
+});
+
+test('câu sai có tham số: trận sau ra lại (Làm lại), tránh đề đã sai; mọi trận cộng lượt (thầy chốt 05/12/2026)', async () => {
+  const fb = theo('exfb');
+  const { db, acc } = await coSo({ rseen: daGapHet([theo('exfb').key]) }); // câu tham số là câu duy nhất chưa gặp: chắc chắn được rút
+  const st = await batDau(db, acc, { kind: 'rank' }, T0);
+  const i = st.qs.findIndex(x => x.key === fb.key);
+  assert.ok(i >= 0);
+  const de = deTu(st, st.qs), ans = de.map((q, n) => ({ k: 0, a: n === i ? '-12345' : dung(q) }));
+  const r = await nopBai(db, acc, { id: st.id, ans }, T0 + 60000);
+  assert.equal(r.tl, 1); assert.ok(r.rs && r.rs[fb.key], 'trả về dòng câu đã gặp vừa đổi');
+  const P = await hs1(db), g = String(P.rseen[fb.key]).split('|');
+  assert.equal(g[2], '0'); assert.equal(g[3], g[1]);
+  const st2 = await batDau(db, acc, { kind: 'rank' }, T0 + 100000);
+  const j = st2.qs.findIndex(x => x.key === fb.key);
+  assert.ok(j >= 0, 'câu sai ra lại ở trận sau'); assert.equal(st2.qs[j].lai, 1, "câu có tham số: Làm lại"); assert.ok(st2.qs[j].cuH.includes(g[1]));
+  // trận không tính (toàn câu đã gặp) vẫn cộng lượt
+  const r2 = await nopBai(db, acc, { id: st2.id, ans: [] }, T0 + 160000);
+  assert.equal(r2.tl, r.tl + 1);
 });
 
 test('trận ít câu mới: điểm cộng/trừ theo tỉ lệ câu mới', () => {
