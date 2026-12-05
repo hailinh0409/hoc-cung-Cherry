@@ -1,4 +1,6 @@
-# Phòng thi đấu cả lớp do thầy mở (bản nghiên cứu, chờ thầy duyệt)
+# Phòng thi đấu cả lớp do thầy mở (thầy đã chốt 05/12/2026)
+
+> **Thầy chốt 05/12/2026 (mục 7).** Chỗ nào bên dưới khác mục 7 thì theo mục 7: vào phòng theo khối, có thể đặt mật khẩu phòng; tính điểm bậc và Quả Cherry vàng bình thường; thầy chọn mức đề; thầy chọn số câu lúc bấm Bắt đầu; cả lớp thấy **cả bảng xếp hạng dạng danh sách cuộn** (không chỉ bục 3 bạn đầu).
 
 Yêu cầu của thầy (05/12/2026): *thầy mở phòng thi đấu cho cả lớp, cả lớp vào cùng một phòng thi chung. Giống thi đấu 1–1, khác ở chỗ mỗi phòng có nhiều học sinh hơn (tối đa 40). Cách tính điểm như cũ, các em nộp bài khi hết giờ hoặc làm xong.*
 
@@ -65,37 +67,7 @@ Tài liệu này mô tả cách làm dựa trên mã Đấu 1–1 đang chạy (
 ### 4.1 Cơ sở dữ liệu (migration mới, `migrations/0010_phong_lop.sql`)
 Không nhét 40 em vào một dòng JSON như phòng 1–1 (`chu`/`khach`): 40 máy cùng ghi một dòng sẽ đè mất lượt ghi của nhau. Tách mỗi em một dòng:
 
-```sql
-CREATE TABLE ltt_phong_lop (
-  id TEXT PRIMARY KEY,
-  khoi TEXT NOT NULL,
-  gv TEXT NOT NULL REFERENCES ltt_accounts (id) ON DELETE CASCADE,  -- giáo viên mở phòng
-  tt TEXT NOT NULL DEFAULT 'cho',      -- cho | dang | xong | huy
-  cai TEXT,                            -- JSON: mức đề thầy chọn, chương
-  mix TEXT, qs TEXT,                   -- cơ cấu mức, bộ câu chung [{tid,key}]
-  bat_dau TEXT, han TEXT,              -- giờ phát câu, hạn nộp chung
-  n_vao INTEGER NOT NULL DEFAULT 0, n_nop INTEGER NOT NULL DEFAULT 0,  -- đếm sẵn cho màn học sinh khỏi đọc cả danh sách
-  ping_gv TEXT,
-  tao TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-);
-CREATE INDEX ltt_phong_lop_khoi ON ltt_phong_lop (khoi, tt);
-CREATE INDEX ltt_phong_lop_gv ON ltt_phong_lop (gv, tt);
-
-CREATE TABLE ltt_phong_lop_hs (
-  phong TEXT NOT NULL REFERENCES ltt_phong_lop (id) ON DELETE CASCADE,
-  account_id TEXT NOT NULL REFERENCES ltt_accounts (id) ON DELETE CASCADE,
-  the TEXT,                            -- JSON thẻ gọn (biệt danh, ảnh, bậc)
-  elo REAL,
-  vao TEXT, ping TEXT,
-  tran TEXT,                           -- ltt_tran của em
-  kq TEXT,                             -- JSON {score, nOk, n, giay, bo}
-  hang INTEGER,                        -- ghi khi chốt
-  PRIMARY KEY (phong, account_id)
-);
-CREATE INDEX ltt_phong_lop_hs_em ON ltt_phong_lop_hs (account_id);
-
-ALTER TABLE ltt_tran ADD COLUMN phong_lop TEXT;
-```
+Đã làm (bước 1): `hoc-cung-cherry/migrations/0010_phong_lop.sql` — bảng `ltt_phong_lop` (phòng: khối, giáo viên, mật khẩu, mức đề, bộ câu, giờ phát câu, hạn chung, mốc chốt) và `ltt_phong_lop_hs` (mỗi em một dòng: thẻ, Elo, trận, kết quả, hạng); thêm cột `ltt_tran.phong_lop`. Số em đã vào trận / đã nộp đếm thẳng từ `ltt_phong_lop_hs` (40 dòng, rẻ), không cần cột đếm riêng.
 
 ### 4.2 Máy chủ
 - `lib/phong-lop.js` (mới), theo khuôn `lib/phong.js`: `mo` (thầy mở), `sanhLop` (khối em có phòng không), `vao`, `ra`, `moiRa`, `batDau`, `ketThuc`, `trangThai` (hai bản: cho thầy đủ danh sách, cho học sinh chỉ số đếm + thẻ của mình), `vaoTran`/`giuCho`/`nop`/`chot`.
@@ -126,8 +98,8 @@ Một phòng 40 em, trận khoảng 10 phút (tổng giờ 10 câu ở bậc Đ�
 
 - Giới hạn chống gọi dồn (`lib/gioi-han.js`: 100 lượt / 10 giây) đếm theo **phiên đăng nhập**, nên 40 em chung wifi trường không chặn lẫn nhau.
 - Màn thầy hỏi 3 giây một lần, đọc cả danh sách 40 dòng — chỉ một máy nên không đáng kể.
-- Học sinh chỉ đọc số đếm `n_vao`, `n_nop` trên dòng phòng (không đọc 40 dòng mỗi lần).
-- Lúc bắt đầu, 40 lượt "vào trận" và cuối giờ 40 lượt "nộp bài" dồn trong vài giây: mỗi lượt ghi dòng riêng của em (trận, hồ sơ, dòng phòng của em), không tranh nhau một dòng, D1 xử lý được. Đếm `n_nop` dùng `UPDATE … SET n_nop = n_nop + 1` (một câu lệnh, không đọc-rồi-ghi).
+- Số em đã vào trận / đã nộp đếm từ 40 dòng của phòng: một truy vấn có chỉ mục, rẻ.
+- Lúc bắt đầu, 40 lượt "vào trận" và cuối giờ 40 lượt "nộp bài" dồn trong vài giây: mỗi lượt ghi dòng riêng của em (trận, hồ sơ, dòng phòng của em), không tranh nhau một dòng, D1 xử lý được. Không có cột đếm chung nên không có chỗ tranh ghi.
 - Cần thầy xem gói Cloudflare đang dùng: gói miễn phí giới hạn 100 000 lượt gọi Workers mỗi ngày; một phòng lớp ~4 000 lượt là ổn, nhưng nhiều lớp mỗi ngày cộng với học bình thường thì nên theo dõi.
 
 ## 6. Rủi ro và cách xử lý
@@ -138,18 +110,18 @@ Một phòng 40 em, trận khoảng 10 phút (tổng giờ 10 câu ở bậc Đ�
 - **Mạng trường yếu**: đếm ngược 10 giây + lấy đề trong lúc đếm; vào lại giữa trận không mất đáp án.
 - **Em vào nhầm lớp cùng khối** (thầy dạy nhiều lớp cùng khối giờ khác nhau): thầy mời ra; nếu hay xảy ra thì thêm mã phòng 4 số (câu hỏi A).
 
-## 7. Câu thầy cần chốt
+## 7. Thầy đã chốt (05/12/2026)
 
-- **A. Ai vào được phòng?** (đề xuất: mọi em cùng khối thấy phòng, thầy mời ra em lạ) / có mã phòng 4 số thầy đọc cho lớp / thầy chọn sẵn danh sách em.
-- **B. Phòng lớp có tính điểm bậc và Quả Cherry vàng không?** (đề xuất: có, như 1–1 và như thầy nói "cách tính điểm tương tự") / không, chỉ xếp hạng trong lớp.
-- **C. Độ khó đề:** (đề xuất: mặc định tự động theo trung vị lớp, thầy đổi được) / luôn do thầy chọn.
-- **D. Số câu:** (đề xuất: 10 câu như trận thường) / thầy chọn 10, 15 hoặc 20.
-- **E. Vào muộn:** (đề xuất: cho vào trong 2 phút đầu, hạn nộp chung) / không cho vào sau khi bắt đầu.
-- **F. Học sinh thấy bảng xếp hạng thế nào:** (đề xuất: bục 3 bạn đầu + hạng của mình) / thấy cả bảng (biệt danh) / chỉ thấy hạng của mình.
+- **A. Ai vào được:** thầy mở phòng khối nào thì chỉ học sinh khối đó vào được; khối khác không bấm vào được. Thầy mời em lạ ra. **Tuỳ chọn mật khẩu phòng**: thầy đặt thì em phải gõ đúng mới vào.
+- **B. Điểm:** tính điểm xếp hạng (điểm bậc) và Quả Cherry vàng bình thường, như trận Thi đấu.
+- **C. Độ khó:** có mục tuỳ chọn để thầy chọn mức đề (bậc Đồng → Thách Đấu); để "Tự động" thì máy chọn theo sức học ở giữa lớp.
+- **D. Số câu:** thầy chọn số câu lúc bấm Bắt đầu (5–30 câu, mặc định 10). Tỉ lệ câu các mức giữ như cơ cấu của mức đề, giờ cả trận = tổng giờ các câu.
+- **E. Vào muộn:** cho vào trong 2 phút đầu sau khi bắt đầu, hạn nộp vẫn chung cả lớp.
+- **F. Bảng xếp hạng:** học sinh thấy cả lớp dạng danh sách (biệt danh, hạng, điểm, số câu đúng), cuộn được nếu dài; dòng của em được tô nổi. Thầy thấy tên thật.
 
 ## 8. Thứ tự làm đề xuất (mỗi bước một PR)
 
-1. Cơ sở dữ liệu + `lib/phong-lop.js` + API + test (chưa có giao diện).
+1. ✅ Cơ sở dữ liệu + `lib/phong-lop.js` + API `app/api/phong-lop` + test `tests/phong-lop.test.mjs` (chưa có giao diện) — PR #117.
 2. Màn thầy: mở phòng, danh sách, bắt đầu, kết thúc, bảng kết quả.
 3. Màn học sinh: thẻ trên màn Thi đấu, phòng chờ, làm bài, chờ nộp, xếp hạng; ẩn đáp án tới khi xong; lưu đáp án tạm.
 4. Thông báo điện thoại, chế độ chiếu, tỉ lệ đúng từng câu, thống kê trên trang cá nhân.
