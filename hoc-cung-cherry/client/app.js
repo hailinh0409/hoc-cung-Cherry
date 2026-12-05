@@ -253,7 +253,6 @@ const TEN_GON={
   'Hình trụ, hình nón, hình cầu||']};
 /* TEN[k][tên SGK] = tên mới, dựng từ TEN_GON theo đúng thứ tự CURR */
 const TEN={};for(const k in TEN_GON){const m=TEN[k]={};CURR[k].filter(c=>c!=='HK1').forEach((c,i)=>{const s=TEN_GON[k][i].split('|');if(s[0])m[c[0]]=s[0];c[2].filter(b=>b!=='LT'&&b!=='CC').forEach((b,j)=>{if(s[j+1])m[b]=s[j+1]})})}
-const tenMoi=k=>!!TEN[k];
 /* danh sách phẳng: {hk} | {ch:{n,title,sgk,phan,moi}} | {id,num,sgkNum,title,sgk,lt,ch}; num: số bài hiển thị (khối có tên mới: đếm lại trong chủ đề) */
 const currOf=k=>{const out=[],T=TEN[k],ten=s=>T&&T[s]||s;let num=0,cn=0;for(const c of CURR[k]||[]){if(c==='HK1'){out.push({hk:1});continue}
   cn++;const ch={n:cn,title:ten(c[0]),sgk:c[0],phan:c[1],moi:!!T};out.push({ch});let lt=0,bn=0;
@@ -296,7 +295,6 @@ const isTL=t=>{const m=tomOf(t);return m?!!m.tl:isTLBank(t.levels)}; // đề t�
 // Mỗi bài (hoặc đề) là một chặng; bài có trạm kỹ năng thì mỗi trạm là một chặng nhỏ (P.best[mã bài|số thứ tự trạm])
 const hasTram=t=>{const m=tomOf(t);return m?m.tram>0:!!(t&&t.trams&&t.trams.length)};
 const nMan=t=>{const m=tomOf(t);return m?Math.max(1,m.tram):hasTram(t)?t.trams.length:1};
-const MAN_NAME=['Nhận biết','Thông hiểu','Vận dụng'];
 const LESSON_PLAN=[3,3,2]; // số câu mức 1, 2, 3 trong một bài (khoảng 10 phút)
 const topicStars=t=>{let s=0;for(let i=0;i<nMan(t);i++)s+=bestOf(t,i);return s};
 const topicPassed=t=>{let s=0;for(let i=0;i<nMan(t);i++)if(bestOf(t,i)>0)s++;return s};
@@ -317,7 +315,6 @@ const deDone=t=>!!(P.pt&&P.pt[key(t,0)]);
 function topicOpen(ts,j){const t=ts[j];return j===0||GV()||!!asgFor(t)||topicQua(t)>0||topicQua(ts[j-1])>=nMan(ts[j-1])}
 // Trạm thứ i mở khi bài đã mở và đã đi qua trạm trước (kể cả 0 sao)
 const tramOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||quaOf(ts[j],i-1));
-const lvlOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||bestOf(ts[j],i-1)>0);
 const G0=k=>k===CHUYEN_TOAN?SPECIAL_GRADE:GRADES.find(g=>g.k===k)||GRADES[0];
 const level=xp=>Math.floor(Math.sqrt((xp||0)/60))+1;
 const lvBounds=l=>[60*(l-1)**2,60*l**2];
@@ -518,21 +515,15 @@ function counts(){return {nb:nbList().length,saved:Object.keys(P.saved||{}).leng
 function area(){if(gradeLocked(curK))curK=ACC.khoi;if(curK===CHUYEN_TOAN)return onTap();journey()}
 let JOPEN='';
 const JICO={
-  ontap:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 4h10l4 4v12H5z" fill="#fff"/><path d="M15 4v4h4" fill="#d9d2ff"/><path d="M8 11h8M8 14h8M8 17h5" stroke="#6a57e0" stroke-width="1.8" stroke-linecap="round"/></svg>',
-  redo:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 12a7 7 0 11-2.05-4.95" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M19 4v5h-5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   asg:'<svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="4" width="14" height="17" rx="2" fill="#fff"/><rect x="9" y="2.5" width="6" height="3.5" rx="1" fill="#ffd23f"/><path d="M8.5 13l2.3 2.3 4.7-5" stroke="#2584b8" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
-  track:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 19V11M10 19V6M15 19v-6M20 19V9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'};
-function jdock(){const el=$('#jdock');if(!el)return;const g=G0(curK),c=counts(),T=TIERS[tierMe()],de=deTopics(curK),mine=g.k===ACC.khoi&&!ACC.teacher;
-  const pend=x=>x.filter(t=>{const a=asgFor(t);return a&&!asgStatus(a,myPt).complete}).length,pd=pend(de);
-  const q=mine?dq():null,qleft=q?q.ids.filter(id=>!q.c[id]).length+(q.ids.every(id=>q.c[id])&&!q.chest?1:0):0;
+  track:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 19V11M10 19V6M15 19v-6M20 19V9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  luyen:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 20l1.2-4.4L15.8 5a2 2 0 012.8 0l.4.4a2 2 0 010 2.8L8.4 18.8z" fill="#fff"/><path d="M13.5 7.5l3 3" stroke="#6a57e0" stroke-width="1.8"/></svg>'};
+function jdock(){const el=$('#jdock');if(!el)return;const g=G0(curK),T=TIERS[tierMe()],mine=g.k===ACC.khoi&&!ACC.teacher;
+  const LT=window.__ltOK?ltInfo(mine):{badge:0},q=mine?dq():null,qleft=q?q.ids.filter(id=>!q.c[id]).length+(q.ids.every(id=>q.c[id])&&!q.chest?1:0):0;
   const items=[
     mine&&{k:'quest',n:'Nhiệm vụ',ico:chestSVG(q.chest,34),c:'#ffb703',d:'#d98e00',badge:qleft,
       big:()=>questCard()+classCard()},
-    theoryTopics(curK).length&&{k:'theory',n:'Lý thuyết',ico:bookSVG,c:'#2c91a5',d:'#1a697b',act:theoryIndex},
-    {k:'ontap',n:'Ôn tập',ico:JICO.ontap,c:'#8d7bff',d:'#6a57e0',badge:pd,
-      big:()=>`<button class="ptile wide" data-go="ontap" style="--c:#8d7bff;--d:#6a57e0">${JICO.ontap.replace(/28/g,'56')}<div><b>Ôn tập</b><span>${de.length} đề · đã làm ${de.filter(deDone).length}${pd?` · ${pd} đề thầy giao`:''}</span></div><i class="go">Vào ›</i></button>`},
-    {k:'redo',n:'Câu sai',ico:JICO.redo,c:'#ff7a59',d:'#e85a3a',badge:c.nb,
-      big:()=>`<button class="ptile wide" data-go="redo" style="--c:#ff7a59;--d:#e85a3a">${JICO.redo.replace(/28/g,'56')}<div><b>Làm lại câu sai</b><span>${c.nb} câu sai · ${c.saved} câu đã lưu</span></div><i class="go">Vào ›</i></button>`},
+    {k:'luyen',n:'Luyện tập',ico:JICO.luyen,c:'#8d7bff',d:'#6a57e0',badge:LT.badge,big:()=>window.__ltOK?ltPanel(LT):'<div class="tbox">Đang tải…</div>'},
     {k:'ranked',n:'Thi đấu',ico:emblem(tierMe(),38),c:'#20374a',d:'#120f24',bd:T.c,
       big:()=>`<button class="ptile wide rk" data-go="ranked" style="--c:${T.c};--d:${T.d}">${emblem(tierMe(),56)}<div><b>Thi đấu</b><span>${T.n} · ${progTxt(tierMe(),P)}</span></div><i class="go">Vào trận ›</i></button>`},
     GV()&&{k:'asg',n:'Giao bài',ico:JICO.asg,c:'#3aa8e0',d:'#2584b8',act:asgForm},
@@ -544,8 +535,22 @@ function jdock(){const el=$('#jdock');if(!el)return;const g=G0(curK),c=counts(),
   $$('#jdock [data-j]').forEach(b=>b.onclick=()=>{sfx.tap();const x=items.find(y=>y.k===b.dataset.j);if(x.act){JOPEN='';x.act();return}JOPEN=JOPEN===x.k?'':x.k;jdock()});
   $$('#jdock [data-close]').forEach(b=>b.onclick=()=>{sfx.tap();JOPEN='';jdock()});
   $$('#jdock [data-go]').forEach(b=>b.onclick=()=>{sfx.tap();JOPEN='';({ontap:onTap,redo,ranked})[b.dataset.go]()});
-  if(op&&op.k==='quest')bindQuest();
+  if(op&&op.k==='quest')bindQuest();if(op&&op.k==='luyen'){if(window.__ltOK)bindLuyen(LT);else loadLT().then(()=>{if(JOPEN==='luyen')jdock()}).catch(()=>toast('Chưa tải được, em thử lại nhé.'))}
   typeset(el)}
+/* ---------- Luyện tập (thầy chốt 05/12/2026): gộp Bài thầy giao, Sửa sai, Rèn trình bày, Luyện lại kỹ năng, Ôn tập vào một nút.
+   Mỗi mục một nhiệm vụ tuần (đặt lại thứ Hai) thưởng Quả Cherry vàng (CV_LT); xong cả 5 mở rương tuần. Bản thử: docs/tien-do/claude-luyen-tap.md
+   P.ltw = {w: thứ Hai của tuần, p: {mục: tiến độ}, c: {mục: 1 đã thưởng}, r: 1 đã mở rương tuần} ---------- */
+function ltw(){const w=weekId();if(!P.ltw||P.ltw.w!==w)P.ltw={w,p:{},c:{},r:0};P.ltw.p=P.ltw.p||{};P.ltw.c=P.ltw.c||{};return P.ltw}
+// Cộng tiến độ một nhiệm vụ tuần; đủ mức lần đầu trong tuần thì thưởng quả
+function ltEv(id,n=1){if(!P||!ACC||ACC.teacher||!CV_LT_MUC[id])return;const L=ltw(),t=CV_LT_MUC[id],old=L.p[id]||0;L.p[id]=Math.min(t,old+n);
+  if(L.p[id]>=t&&!L.c[id]){L.c[id]=1;const g=addCV(CV_LT[id]);save();
+    setTimeout(()=>toastSau(`${cvIco(30)}<span><b>Xong nhiệm vụ Luyện tập!</b><br>${esc(LT_TEN[id])}${g?` · +${g} quả`:''}</span>`),1300)}}
+const LT_TEN={giao:'Bài thầy giao',sua:'Sửa sai',tl:'Rèn trình bày',sao:'Luyện lại kỹ năng',de:'Ôn tập'};
+let LT_P=null; // bảng Luyện tập ở public/luyen-tap.js: tải sẵn khi bản đồ hiện, giữ app nhẹ (ngân sách dung lượng)
+function loadLT(){if(window.__ltOK)return Promise.resolve();
+  return LT_P||(LT_P=fetch('/luyen-tap.js?v=@@LTV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=luyen-tap.js')}).catch(e=>{LT_P=null;throw e}))}
+// Sổ tay chương: chạm dải tên chương trên bản đồ (thay nút Lý thuyết ở thanh dưới)
+function soTay(n){const chs=mapItems(curK).filter(x=>x.ch&&x.ch.n).map(x=>x.ch),i=chs.findIndex(c=>c.n===n);if(i>=0)thChap[curK]=i;thIdx()}
 
 /* ---------- bản đồ kho báu: Đại số + Hình học xen kẽ ---------- */
 const chestSVG=(open,sz=60)=>`<svg viewBox="0 0 64 56" width="${sz}" height="${sz*56/64}" class="chest">${open?'<path d="M10 20L32 4 54 20" fill="#ffd23f" opacity=".5"/><circle cx="32" cy="14" r="9" fill="#ffe98a"/>':''}
@@ -558,7 +563,7 @@ const palm=(x,y,f)=>`<svg class="deco" style="left:${x};top:${y}px${f?';transfor
 const xmark=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="26" height="26" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const wave=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="44" height="14" viewBox="0 0 44 14"><path d="M2 8q5-6 10 0t10 0 10 0 10 0" stroke="#5aa6b8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 const flag=(y,txt)=>`<div class="hkflag" style="top:${y}px"><svg width="40" height="52" viewBox="0 0 40 52"><path d="M6 50V4" stroke="#6e3c16" stroke-width="3.5" stroke-linecap="round"/><path d="M7 5h26l-6 8 6 8H7z" fill="#ef3b55"/></svg><b>${txt}</b></div>`;
-function journey(){show('journey');jdock();if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
+function journey(){show('journey');jdock();setTimeout(()=>{if(!window.__ltOK)loadLT().then(jdock).catch(()=>{})},1500);if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
   if(!items.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bản đồ.</p></div>`;return}
   // Dùng phần trăm chiều ngang để đường đi và các nút cùng co giãn khi xoay máy.
   const W=100,BAN=86,STEP=112,TOP=210,BOT=90,HKH=96;
@@ -569,8 +574,9 @@ function journey(){show('journey');jdock();if(curK===ACC.khoi&&!ACC.teacher&&!P.
     if(x.hk){const fy=y-HKH/2;pts.push([W/2,fy]);html+=flag(fy,'Hết học kì I · Sang học kì II');y-=HKH;return}
     if(x.ch&&!x.L){const c=x.ch,by=y-BAN/2,odd=k++%2,ph=PHAN[c.phan]||PHAN['dai-so'],S=chStat(c);pts.push([W/2,by]);
       deco+=(odd?palm('calc(100% - 60px)',by-80,1):palm('8px',by-84))+wave(odd?'20px':'calc(100% - 70px)',by+34);
-      html+=`<div class="plank${S.has?'':' wait'}" style="top:${by}px;--c:${ph.c}"><span class="ptag">${ph.name}</span>${c.n?`<span class="cno">${chNo(c)}</span>`:''}<b>${esc(c.title)}</b>
-        <span class="pinfo">${S.has?`${star(1)} ${S.st}/${S.mx} · đã qua ${S.done}/${S.n} bài`:'Sắp mở · đang chờ câu hỏi'}</span></div>`;
+      const st=items.some(x=>x.L&&x.L.ch===c&&x.t&&hasTheory(x.t));
+      html+=`<div class="plank${S.has?'':' wait'}${st?' sotay':''}" style="top:${by}px;--c:${ph.c}"${st?` data-sotay="${c.n}" role="button" tabindex="0" aria-label="Sổ tay ${esc(c.title)}"`:''}><span class="ptag">${ph.name}</span>${c.n?`<span class="cno">${chNo(c)}</span>`:''}<b>${esc(c.title)}</b>
+        <span class="pinfo">${S.has?`${star(1)} ${S.st}/${S.mx} · đã qua ${S.done}/${S.n} bài`:'Sắp mở · đang chờ câu hỏi'}</span>${st?'<span class="psotay">'+bookSVG+' Sổ tay</span>':''}</div>`;
       y-=BAN+30;return}
     if(x.tl){const n=x.tl.n,side=[.3,.7,.62,.38][ni++%4],x2=side*W,ny=y-STEP/2,S=tlStat(curK,n);pts.push([x2,ny]);
       html+=`<button class="tnode tlnode ${S.full?'done':'open'}${x2<W/2?' l':' r'}" data-tl="${n}" style="left:${x2}%;top:${ny}px"><span class="coin">${pencilSVG}</span><span class="tlab"><b>Tự luận</b><i>${S.total?`Đã làm trọn ${S.done}/${S.total} bài`:'Thầy đang soạn bài'}</i></span>${GV()&&S.draft?`<em class="hwn st">${S.draft} nháp</em>`:''}</button>`;
@@ -610,6 +616,7 @@ function journey(){show('journey');jdock();if(curK===ACC.khoi&&!ACC.teacher&&!P.
       return toast('Qua bài trước để mở bài này nhé.')}
     curT=t;startLevel()});
   $$('#tmap .tnode[data-tl]').forEach(b=>b.onclick=()=>{sfx.tap();bmList(+b.dataset.tl)});
+  $$('#tmap [data-sotay]').forEach(b=>{b.onclick=()=>{sfx.tap();soTay(+b.dataset.sotay)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick()}}});
   $$('#tmap .tnode[data-cc]').forEach(b=>b.onclick=()=>{sfx.tap();ccMo(+b.dataset.cc)});
   $$('#tmap .tnode.thy').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.th);if(!t)return;
     if(GV()){overlay(`<h2 style="font-size:24px">${esc(t.title)}</h2><p>Bài này mới có lý thuyết, chưa có câu hỏi.</p><button class="btn" id="g1">Xem lý thuyết</button><button class="btn alt" id="g2">Cài đặt & sửa</button><button class="btn alt" id="g3">Đóng</button>`);
@@ -682,8 +689,8 @@ function tlStat(k,n,p=P){const all=bmOf(k,n),live=tlLive(k,n),bm=(p&&p.bm)||{},d
 // Chèn chặng Tự luận sau bài cuối của mỗi chương (trước cờ hết học kì hoặc chương sau); học sinh chỉ thấy khi chương có bài đã duyệt
 function withTL(k,items){const out=[];let ch=null;const flush=()=>{if(ch&&ch.n&&(GV()||tlLive(k,ch.n).length))out.push({tl:ch});if(ch&&ch.n&&ccCo(k,ch.n))out.push({cc:ch});ch=null}; // cc: Bài tập cuối chương
   for(const x of items){if(x.hk||(x.ch&&!x.L)){flush();if(x.ch&&!x.L)ch=x.ch}out.push(x)}flush();return out}
-function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);addCV(CV.ruong);save();syncMine();sfx.win();
-  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của ${esc(chLab(chOf(curK,n)))}. Em nhận được <b>+${TL_CHEST_XP} XP</b> và <b>+${CV.ruong}</b> ${cvIco(20)}</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
+function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);const cvR=addCV(CV.ruongTL);save();syncMine();sfx.win();
+  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của ${esc(chLab(chOf(curK,n)))}. Em nhận được <b>+${TL_CHEST_XP} XP</b>${cvR?` và <b>+${cvR}</b> ${cvIco(20)}`:""}.</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
   $('#tlOk').onclick=()=>{closeOvl();journey();setTimeout(()=>bmList(n),50)}}
 function bmList(n){const k=curK,ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch,list=bmOf(k,n),S=tlStat(k,n);P.bm=P.bm||{};
   const row=(t,i)=>{const open=bmOpen(t),e=P.bm[t.id],ok=tlDone(e),c=tuLuanInfo(t.raw).cau,part=e&&!ok&&e.c?`Đang làm · xong ${e.c}/${c} câu`:'';
@@ -708,7 +715,7 @@ function bmShow(t,n){thT=null;curT=t;show('theory');const body=$('#thBody');body
   renderTuLuan(body,t,{studentName:GV()?'An':ACC?.name,teacher:GV(),figImg:gmImg,start:done?0:(e&&e.c)||0,firstTime:!done,
     sfx:{tap:()=>sfx.tap(),ok:()=>sfx.ok(),no:()=>sfx.no()},
     onProgress:(c,tot)=>keep(c,c>=tot),
-    onFinish:st=>{if(GV())return;const o=P.bm[t.id]||{};P.bm[t.id]={...o,f:st.first,n:st.n,c:tuLuanInfo(t.raw).cau,x:true};if(st.xp>0)addXP(st.xp);save();syncMine()},
+    onFinish:st=>{if(GV())return;const o=P.bm[t.id]||{};if(!tlDone(o))ltEv('tl');P.bm[t.id]={...o,f:st.first,n:st.n,c:tuLuanInfo(t.raw).cau,x:true};if(st.xp>0)addXP(st.xp);save();syncMine()},
     // Mức Xếp dòng: ⭐ chỉ cộng lần đầu xếp trọn bài; s = số câu xếp đúng ngay lần đầu (giữ kết quả tốt nhất)
     onXep:st=>{if(GV()||!st.n)return;const o=P.bm[t.id]||{};if(o.s==null&&st.xp>0)addXP(st.xp);P.bm[t.id]={...o,s:Math.max(Number(o.s)||0,st.ok)};save();syncMine()},
     onClose:back})}
@@ -860,8 +867,6 @@ function editChatTheory(t,drafts){
 }
 
 /* ---------- ôn tập: lưới đề, Phần 1 trắc nghiệm (TN), Phần 2 tự luận (TL) ---------- */
-const ICO_TN='<svg viewBox="0 0 24 24" width="34" height="34"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><circle cx="8.5" cy="8.5" r="1.8" fill="#8d7bff"/><circle cx="8.5" cy="13" r="1.8" fill="none" stroke="#8d7bff" stroke-width="1.4"/><circle cx="8.5" cy="17.5" r="1.8" fill="none" stroke="#8d7bff" stroke-width="1.4"/><path d="M12 8.5h5M12 13h5M12 17.5h4" stroke="#b9aefc" stroke-width="1.8" stroke-linecap="round"/></svg>';
-const ICO_TL='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 4.5c3-1 5.5-.6 8 1v15c-2.5-1.6-5-2-8-1z" fill="#fff"/><path d="M20 4.5c-3-1-5.5-.6-8 1v15c2.5-1.6 5-2 8-1z" fill="#ffe7c2"/><path d="M6.3 9h3.6M6.3 12h3.6M14 9h3.6" stroke="#f08a24" stroke-width="1.4" stroke-linecap="round"/><path d="M13.5 17.5l5.8-7.3 1.8 1.4-5.8 7.3-2.3.9z" fill="#f08a24"/></svg>';
 /* Ôn tập gọn (04/12/2026): mỗi đề một nút tròn xếp lưới, chạm mới hiện tên đề.
    Chỉ đề đã giao có số TN1/TL1…, đếm từ đề cũ nhất (ngày tạo); đề nháp/ẩn (chỉ thầy thấy) xếp sau, ghi Nháp/Ẩn. */
 const deXep=list=>{const g=list.filter(t=>t.status==='giao').sort((a,b)=>(a.tao||'').localeCompare(b.tao||'')||a.order-b.order||a.title.localeCompare(b.title,'vi'));
@@ -987,7 +992,7 @@ function tlDe(t,lab){
     sfx:{tap:()=>sfx.tap(),ok:()=>sfx.ok(),no:()=>sfx.no()},
     onProgress:(c,n,xp,max)=>keep(c>=n?0:c,xp,max),
     onFinish:st=>{if(GV()||done)return 0;P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;if(st.xp>0)addXP(st.xp);
-      const g=cvTL(st.pc);addCV(g);P.otl[t.id]={c:0,pc:st.pc,xp:st.xp,max:st.max};save();syncMine();return g},
+      const g=cvTL(st.pc);addCV(g);ltEv('de');P.otl[t.id]={c:0,pc:st.pc,xp:st.xp,max:st.max};save();syncMine();return g},
     onClose:()=>{body._tlChat?.dispose();onTap()}});
 }
 function tlDeGiay(t,lab){
@@ -1459,7 +1464,7 @@ function tutFig(i){
       ${tr.map(([x,y,n,on])=>`<circle cx="${x}" cy="${y}" r="20" fill="${on?'#ff7a59':'#fff'}" stroke="${on?'#e85a3a':'#c9a46a'}" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="900" fill="${on?'#fff':'#a8875a'}">${n}</text>`).join('')}
       ${chestSVG(false,64).replace('<svg ','<svg x="226" y="2" ')}</svg>`}
   if(i===2)return `<div class="tut-row">${stars(3)}<span class="tut-to">›</span>${chestSVG(true,56)}<span class="tut-to">›</span>${cvIco(44)}</div>`;
-  const nut=[[chestSVG(false,26),'#ffb703','#d98e00','Nhiệm vụ'],[bookSVG.replace(/18/g,'26'),'#2c91a5','#1a697b','Lý thuyết'],[JICO.ontap,'#8d7bff','#6a57e0','Ôn tập'],[JICO.redo,'#ff7a59','#e85a3a','Câu sai'],[emblem(tierMe(),30),'#20374a','#120f24','Thi đấu']];
+  const nut=[[chestSVG(false,26),'#ffb703','#d98e00','Nhiệm vụ'],[JICO.luyen,'#8d7bff','#6a57e0','Luyện tập'],[emblem(tierMe(),30),'#20374a','#120f24','Thi đấu']];
   return `<div class="tut-dock">${nut.map(([ico,c,d,n])=>`<span><i style="--c:${c};--d:${d}">${ico}</i><small>${n}</small></span>`).join('')}</div>`}
 function tutorial(){const ten=esc(String(P.nick||ACC.name||'').trim().split(' ').slice(-1)[0]);
   const S=[[`Chào ${ten}!`,'Tớ là Cherry. Mình cùng học Toán nhé!'],
@@ -1721,7 +1726,7 @@ function lamAdd(q,ok){if(!ACC||ACC.teacher||!/^[0-9a-f]{16}$/.test(q.key||''))re
   L.push({i:Date.now().toString(36)+(LAMN++),k:q.key,t:q.tid||'',m:G.mode==='cc'||(G.t&&typeof hasTram==='function'&&hasTram(G.t))?0:(q.level||0)+1,y:q.type||'',s:ok?1:Math.round(100*f)/100,g:q.type==='ex'&&q.opts&&q.opts.length>1?Math.round(100/q.opts.length)/100:0});
   store.set(LAMK(ACC.id),L.slice(-300))}
 function recordQ(q,ok){if(!q.key)return;const today=vnDay();if(!P.wst[q.key]&&LAM_MODE[G.mode]&&!G.twin)lamAdd(q,ok);
-  if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua,1)}P.rev[q._of]=r}}
+  if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua,1);ltEv('sua')}P.rev[q._of]=r}}
   else if(G.mode!=='rank'){const prev=P.rev[q.key],nx=nextReview(prev||null,ok,today);if(nx)P.rev[q.key]={...nx,tid:q.tid,level:q.level}}
   const w=P.wst[q.key]||{n:0,w:0,tid:q.tid};w.n++;if(!ok)w.w++;w.d=today;P.wst[q.key]=w;
   if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
@@ -1791,7 +1796,7 @@ function passLevel(t,i,pass,st,score,sec,noHint,quiet){const k=key(t,i);let s=nu
   const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
   if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
   if(pass){const first=!(P.best[k]>0),ob=P.best[k]||0;if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
-    if(first){P.stats.levels++;addXP(20*st)}addCV(cvSao(ob,st));hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
+    if(first){P.stats.levels++;addXP(20*st)}addCV(cvSao(ob,st));if(st>=3&&ob>0&&ob<3)ltEv('sao');hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
     save();if(!quiet){sfx.win();confetti(140,.3)}s=bumpStreak();syncMine();checkAch()}else save();
   return s}
 function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.cv?` <b class="cvp">+${s.cv}${cvIco(18)}</b>`:''}${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
@@ -1816,7 +1821,7 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
       ${rankLock()?`<p class="tnote">Em đang có hơn ${NB_LOCK} câu sai chưa làm lại. Làm lại đến khi còn không quá ${NB_UNLOCK} câu để mở lại Thi đấu.</p><button class="btn" id="r4">Làm lại câu sai</button>`:full?'<button class="btn" id="r3b">Làm bài kiểm tra</button>':'<button class="btn" id="r1">Trận nữa</button>'}<button class="btn alt" id="rRv">Xem lại bài làm và đáp án</button><button class="btn alt" id="r2">Bảng xếp hạng</button><button class="btn alt" id="r3">Về thi đấu</button>`);
     rankKeep('Trận đấu');$('#rRv').onclick=()=>{closeOvl();rankReview()};
     $('#r1')&&($('#r1').onclick=()=>{closeOvl();startRank()});$('#r3b')&&($('#r3b').onclick=()=>{closeOvl();ranked()});$('#r4')&&($('#r4').onclick=()=>{closeOvl();redoTab='sai';redo()});$('#r2').onclick=()=>{closeOvl();boardT=null;board()};$('#r3').onclick=()=>{closeOvl();ranked()};return}
-  if(G.mode==='de'){qev('de');const t=G.t,k=key(t,0),pc=Math.round(nOk/G.qs.length*100),st=pc>=90?3:pc>=70?2:pc>=50?1:0;
+  if(G.mode==='de'){qev('de');ltEv('de');const t=G.t,k=key(t,0),pc=Math.round(nOk/G.qs.length*100),st=pc>=90?3:pc>=70?2:pc>=50?1:0;
     if(st>(P.best[k]||0)||P.best[k]==null)P.best[k]=Math.max(st,P.best[k]||0);if(pc>(P.score[k]??-1))P.score[k]=pc;P.pt[k]=P.pt[k]||new Date().toISOString();
     P.deh=P.deh||{};if(!(P.deh[k]||[]).length)addCV(cvDe(pc));P.deh[k]=[...(P.deh[k]||[]),{at:new Date().toISOString(),pc,c:nOk,n:G.qs.length,sec}].slice(-10); // lịch sử làm đề: giáo viên xem ở Theo dõi khối
     const s=bumpStreak();save();syncMine();checkAch();if(st>=2){sfx.win();confetti(120,.3)}
@@ -1878,7 +1883,7 @@ function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=D
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
   return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,achcv:P.achcv||{},
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
 // Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
 // lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
 function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)return;const id=ACC.id;
@@ -1908,6 +1913,7 @@ function mergeP(d){const m0=P.matches||0;
   for(const f of ['gc0','gcm','gcL','gcH'])if(d[f]!=null)P[f]=d[f]; // Quả Cherry vàng: phần máy chủ tính, lấy của máy chủ
   if(d.gcd&&d.gcd.d===vnDay()&&(!P.gcd||P.gcd.d!==d.gcd.d||d.gcd.n>P.gcd.n))P.gcd=d.gcd;
   if(d.hwg)P.hwg={...d.hwg,...(P.hwg||{})};if(d.gct){P.gct=P.gct||{};for(const [k,v] of Object.entries(d.gct))if(v>(P.gct[k]||0))P.gct[k]=v}
+  if(d.ltw&&d.ltw.w){const a=d.ltw,b=P.ltw;if(!b||a.w>b.w)P.ltw=a;else if(a.w===b.w){b.p=b.p||{};for(const k in a.p||{})b.p[k]=Math.max(b.p[k]||0,a.p[k]||0);b.c={...(a.c||{}),...(b.c||{})};b.r=b.r||a.r}} // nhiệm vụ tuần Luyện tập
   if(d.cvh)P.cvh=1;if(d.cvt&&(!P.cvt||d.cvt<P.cvt))P.cvt=d.cvt;
   // bậc + thanh tiến trình đi cùng nhau: lấy bản ghi của máy có nhiều trận hơn (cùng mùa)
   if(!(d.season&&P.season&&d.season!==P.season)&&((d.matches||0)>m0||!Number.isInteger(P.tier))&&(Number.isInteger(d.tier)||d.lp!=null)){P.tier=tierOfP(d);P.lp=d.lp||0;if(d.shield!=null)P.shield=d.shield}

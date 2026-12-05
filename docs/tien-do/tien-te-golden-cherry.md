@@ -54,13 +54,13 @@ Trong app chỉ hiện **biểu tượng + số** (ví dụ `[quả] 126`), khô
 | | Đúng hạn và mọi trạm/màn được giao đạt 3★ | +3 | |
 | | Xong **sau hạn** | 0 (chỉ XP như thường) | Thầy chốt Q8 |
 | **Bản đồ** | Mỗi **sao mới** ở trạm/màn (lần đầu, hoặc nâng 1★ → 3★) | +1/sao | Làm lại trạm đã 3★: 0 |
-| | Rương bài (qua hết trạm lần đầu), rương tự luận | +2 | 1 lần mỗi bài |
+| | Rương bài (qua hết trạm lần đầu) | +2 | 1 lần mỗi bài. Rương tự luận chương: 0 từ 05/12/2026 (thay bằng nhiệm vụ tuần Rèn trình bày) |
 | | Đề ôn tập lần đầu nộp / đạt từ 80% | +2 / +1 | Chỉ lần đầu mỗi đề |
 | | Gạch 1 câu khỏi Làm lại câu sai | +1 | ✱ |
 | **Thi đấu** | Trận tính điểm, đúng từ 50% / từ 80% | +1 / +2 | ✱ Dưới 50%: 0 (đoán bừa ≈ 25%, lại bị trừ ⅓ điểm). Trận luyện: 0 |
 | | Lên bậc mới lần đầu trong mùa | +5 × bậc (Bạc 5 … Thách Đấu 35) | 1 lần mỗi bậc mỗi mùa (`P.gct[mùa]`) |
 | | **Thưởng cuối mùa** (theo bậc lúc hết mùa) | Đồng 5 · Bạc 10 · Vàng 15 · Bạch Kim 25 · Kim Cương 35 · Cao Thủ 50 · Đại Cao Thủ 70 · Thách Đấu 100 | Phải có từ 10 trận tính điểm trong mùa. Máy chủ tự cộng khi sang mùa (bậc lấy từ dữ liệu máy chủ), máy khách không gửi được |
-| **Nhiệm vụ ngày** | Mở rương nhiệm vụ (đủ 3 nhiệm vụ) | +2 | ✱ 1 lần/ngày. Từng nhiệm vụ lẻ: chỉ XP. **Bỏ món tặng ngẫu nhiên** |
+| **Nhiệm vụ ngày** | Mở rương nhiệm vụ (đủ 3 nhiệm vụ) | 0 (từ 05/12/2026; trước +2) | ✱ 1 lần/ngày. Từng nhiệm vụ lẻ: chỉ XP. **Bỏ món tặng ngẫu nhiên** |
 | **Thử thách cả khối** | Cả khối đạt mục tiêu tuần **và** em góp từ 15 câu đúng | +10 (không XP) | 1 lần/tuần. Chỉ đếm câu đúng ở trạm/màn chưa 3★, đề ôn tập, câu sai, trận tính điểm; không đếm làm lại bài đã 3★ hay trận luyện |
 
 **✱ Trần ngày chung: 12 quả/ngày** cho các nguồn lặp lại được mỗi ngày (Thi đấu theo trận, câu sai, rương nhiệm vụ). Ví dụ: 5 trận đạt 80% (10) + rương (2) là chạm trần. Các nguồn chỉ có một lần (sao mới, rương bài, bài giao, mốc chuỗi, lên bậc) không bị trần ngày vì tự hết.
@@ -276,3 +276,8 @@ Không còn. Bước tiếp theo: thầy cho bắt đầu làm mã theo mục 6 
 - Trận luyện (luật Thi đấu mục 1) chưa có trong mã, nên mọi trận hiện đều là trận tính điểm.
 - Chưa sửa `docs/thi-dau/luat.md` (thêm phần quả Thi đấu).
 - Cùng sửa `client/items.js`, `lib/validate.js`, `scripts/build-app.mjs` với phần chưa commit của avatar-codex: khi commit cần tách hoặc gộp chung một PR.
+
+## Cập nhật 05/12/2026: nhiệm vụ tuần ở trang Luyện tập (thầy chốt)
+Mỗi mục của trang Luyện tập có một nhiệm vụ tuần (đặt lại thứ Hai), thưởng 1 lần/tuần (`CV_LT` trong `lib/cherry-vang.js`):
+Sửa sai (sửa 5 câu) +3 · Rèn trình bày (làm trọn 1 bài tự luận) +5 · Luyện lại kỹ năng (nâng 2 bài lên 3★) +3 · Ôn tập (làm 1 đề) +2 · Bài thầy giao: thưởng như cũ (+6, +3) · xong cả 5: rương tuần +5.
+Bù để tổng mỗi tuần gần như cũ: rương nhiệm vụ ngày bỏ 2 quả (em chăm ≈ −12/tuần), rương tự luận chương bỏ 2 quả. Em chăm làm đủ: ≈ +18 − 12 − 2 ≈ +4 quả/tuần so với bảng trên. Chi tiết: `docs/tien-do/claude-luyen-tap.md`.
