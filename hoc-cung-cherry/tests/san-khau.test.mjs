@@ -56,3 +56,22 @@ test('dữ liệu cũ không có sk vẫn hợp lệ', () => {
   assert.deepEqual(n.sk, { dc: [], chao: 0, tag: [] });
   assert.equal(publicOf('hs', {}).sk, null);
 });
+
+// Trang phục (slot tp): mỗi bộ có ảnh ghép sẵn cho đủ 12 nhân vật (assets/avatar/xuat-trang-phuc.py)
+test('trang phục có trong cửa hàng và có ảnh cho cả 12 nhân vật', () => {
+  const tp = ITEMS.filter(x => x.slot === 'tp');
+  assert.equal(tp.length, 11);
+  assert.ok(SLOTS.some(s => s[0] === 'tp'));
+  for (const x of tp) {
+    assert.ok(x.price >= 1 && !x.special, x.id);
+    for (let i = 1; i <= 12; i++) assert.ok(existsSync(new URL(`../public/avatar/tp/${x.id.slice(3)}-a${i}.webp`, import.meta.url)), `${x.id} a${i}`);
+  }
+  for (let i = 1; i <= 12; i++) assert.ok(existsSync(new URL(`../public/avatar/than/a${i}.webp`, import.meta.url)), `than a${i}`);
+});
+
+test('máy chủ: trang phục phải trả quả mới mặc được', () => {
+  const ok = sanitize(coQua(200), { own: { 'tp-aodai': t }, eq: { tp: 'tp-aodai' } }, acc, T0 + 60000);
+  assert.ok(ok.own['tp-aodai']); assert.equal(ok.eq.tp, 'tp-aodai');
+  const ngheo = sanitize(coQua(0), { own: { 'tp-aodai': t }, eq: { tp: 'tp-aodai' } }, acc, T0 + 60000);
+  assert.ok(!ngheo.own['tp-aodai']); assert.equal(ngheo.eq.tp, undefined);
+});
