@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const body = R('client/body.html'), app = R('client/app.js');
+const body = R('client/body.html'), app = R('client/app.js') + R('client/ca-nhan.js'); // trang cá nhân, cửa hàng tách ra client/ca-nhan.js (05/12/2026)
 const sec = id => body.slice(body.indexOf(`id="${id}"`), body.indexOf('</section>', body.indexOf(`id="${id}"`)));
 
 test('bốn màn cá nhân dùng chung đầu trang có thẻ và có thanh đáy', () => {

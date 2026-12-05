@@ -105,6 +105,13 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   const eq = {};
   for (const [slot, id] of Object.entries(n.eq || {})) if (id && own[id] && ITEM[id].slot === slot) eq[slot] = id;
   n.eq = eq;
+  // Sân khấu trang cá nhân (client/ca-nhan.js): tối đa 2 đạo cụ em đã có, kiểu chào 0..9, tối đa 3 thẻ tính cách (số thứ tự trong danh sách có sẵn, không chữ tự do)
+  const sk = n.sk && typeof n.sk === 'object' ? n.sk : {}, arr = x => (Array.isArray(x) ? x : []);
+  n.sk = {
+    dc: [...new Set(arr(sk.dc).filter(id => typeof id === 'string' && own[id] && ITEM[id] && ITEM[id].slot === 'dc'))].slice(0, 2),
+    chao: Math.max(0, Math.min(9, Math.floor(num(sk.chao)))),
+    tag: [...new Set(arr(sk.tag).map(x => Math.floor(num(x))).filter(x => x >= 0 && x < 64))].slice(0, 3),
+  };
 
   if (typeof n.nick === 'string') n.nick = n.nick.slice(0, 20); else n.nick = '';
   n.avatar = Math.max(0, Math.min(23, Math.floor(num(n.avatar)))); // 0..11 con vật cũ, 12..23 nhân vật ảnh a1..a12 (12, 13 = a1, a2 mặc định) (client/avatar-anh.js)
@@ -120,7 +127,7 @@ export function sanitize(old, doc, acc, now = Date.now()) {
 export function publicOf(id, d, mau) {
   d = d || {};
   return {
-    id, mau: !!mau, name: d.name, khoi: d.khoi, nick: d.nick || '', avatar: d.avatar || 0, eq: d.eq || {},
+    id, mau: !!mau, name: d.name, khoi: d.khoi, nick: d.nick || '', avatar: d.avatar || 0, eq: d.eq || {}, sk: d.sk || null,
     xp: d.xp || 0, lp: d.lp || 0, tier: tierOfP(d), tdh: Array.isArray(d.tdh) ? d.tdh.slice(-PD_N) : [], matches: d.matches || 0, season: d.season || '', seasons: d.seasons || [],
     wk: d.wk || {}, st: d.st || {}, stats: d.stats || {}, ach: d.ach || {}, own: d.own || {}, follow: d.follow || {},
     best: Object.fromEntries(Object.entries(d.best || {}).map(([k, b]) => [k, { st: b && b.st || 0, t: b && b.t || null }])), hist: (d.hist || []).slice(-5), dk: d.dk || null,

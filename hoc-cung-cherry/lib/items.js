@@ -104,7 +104,17 @@ const SVG0=()=>'';
  {id:'frame-thap',slot:'frame',name:'Khung về đích',txt:'Qua trạm cuối của 5 bài',cond:p=>(p.stats.top||0)>=5},
  {id:'bg-bangden',slot:'bg',name:'Nền bảng đen',txt:'30 màn không sai câu nào',cond:p=>(p.stats.perfect||0)>=30}]
  .forEach(x=>addI({...x,rar:3,price:0,special:true,svg:SVG0}));
-const SLOTS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['frame','Khung'],['bg','Nền'],['title','Danh hiệu'],['special','Đặc biệt']];
+/* Sân khấu trang cá nhân (05/12/2026, client/ca-nhan.js): cảnh nền (slot canh, P.eq.canh) và đạo cụ (slot dc, đặt tối đa 2 món ở P.sk.dc).
+   Ảnh Codex vẽ: public/san-khau/c-*.webp, p-*.webp. 2 cảnh đầu miễn phí. Giá thang cũ, addI chia 10. */
+[['dem','Sân thượng đêm sao',0],['lop','Lớp học buổi sáng',0],['thuvien','Thư viện ấm áp',600],['bien','Biển hoàng hôn',800],['rung','Rừng đom đóm',800],['sanbong','Sân bóng trường',800],['denlong','Phố đèn lồng',1200],['vutru','Trạm vũ trụ',1600]]
+ .forEach(([k,n,p])=>addI({id:'canh-'+k,slot:'canh',name:n,price:p,svg:SVG0}));
+[['eke','Ê-ke vàng',300],['compa','Com-pa',300],['butchi','Bút chì khổng lồ',300],['kinhlup','Kính lúp',400],['maytinh','Máy tính bỏ túi',400],['sach','Sách phép Toán',500],['bong','Quả bóng đá',500],['tenlua','Tên lửa giấy',600],['guitar','Đàn ghi-ta',700],['meo','Mèo cam',900]]
+ .forEach(([k,n,p])=>addI({id:'dc-'+k,slot:'dc',name:n,price:p,svg:SVG0}));
+[{id:'dc-cup',name:'Cúp vàng',txt:'Đạt bậc Vàng trong thi đấu',cond:p=>(p.tier||0)>=2||(p.seasons||[]).some(s=>(s.t||0)>=2)},
+ {id:'dc-duoc',name:'Ngọn đuốc',txt:'Chuỗi 7 ngày học',cond:p=>(p.st.best_streak||0)>=7},
+ {id:'dc-quacau',name:'Quả cầu tri thức',txt:'100 câu đúng',cond:p=>(p.stats.correct||0)>=100}]
+ .forEach(x=>addI({...x,slot:'dc',rar:3,price:0,special:true,svg:SVG0}));
+const SLOTS=[['hat','Mũ'],['glass','Kính'],['acc','Phụ kiện'],['frame','Khung'],['bg','Nền'],['canh','Sân khấu'],['dc','Đạo cụ'],['title','Danh hiệu'],['special','Đặc biệt']];
 /* vị trí mắt / đỉnh đầu theo từng con vật */
 const POSE=[{ey:56},{ey:56},{ey:57},{ey:55},{ey:56.5},{ey:54},{ey:38,gs:1.45,hy:-9},{ey:57,hy:-3},{ey:55},{ey:54},{ey:54},{ey:55}];
 function avatar(i,sz=44,eq){const a=ANIMALS[(i||0)%ANIMALS.length],e=eq||{},po=POSE[(i||0)%POSE.length]||{},it=k=>e[k]&&ITEM[e[k]];

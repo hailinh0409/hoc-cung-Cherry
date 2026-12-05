@@ -96,6 +96,13 @@ Object.assign(window,{${topNames(ltJs).join(',')}});window.__ltOK=1;
 `, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@LTV@@', createHash('sha1').update(ltOut).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/luyen-tap.js', import.meta.url), ltOut);
+// Trang cá nhân, Thành tích, Cửa hàng, Sân khấu (client/ca-nhan.js, 05/12/2026): file riêng public/ca-nhan.js, app tải sẵn khi bản đồ hiện (client/app.js loadCN)
+const cnJs = R('client/ca-nhan.js');
+const cnOut = transformSync(cnJs + `
+Object.assign(window,{${topNames(cnJs).join(',')}});window.__cnOK=1;
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@CNV@@', createHash('sha1').update(cnOut).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/ca-nhan.js', import.meta.url), cnOut);
 const hmDir = new URL('../public/hm/', import.meta.url);
 rmSync(hmDir, { recursive: true, force: true }); mkdirSync(hmDir, { recursive: true });
 for (const [f, code] of Object.entries(HM.tep)) writeFileSync(new URL(f + '.js', hmDir), code);
