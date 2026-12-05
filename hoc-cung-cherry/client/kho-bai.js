@@ -34,22 +34,32 @@ export function ghepKho(moi, cu) {
 }
 
 // IndexedDB: một bản ghi 'kho' = { acc, v, at, topics, figs, cannho }. Không có IndexedDB (chế độ riêng tư…) thì bỏ qua.
+// Safari iOS cũ (iPhone 8…) có lúc mở IndexedDB không bao giờ trả lời: không chờ quá KHO_CHO, coi như không có kho
+// (05/12/2026: em đã đăng nhập sẵn kẹt ở màn mở đầu vì onLogin chờ khoDoc mãi).
+const KHO_CHO = 2500;
+const henGio = (p, ms, du) => new Promise(ok => {
+  const t = setTimeout(() => ok(du), ms);
+  p.then(v => { clearTimeout(t); ok(v); }, () => { clearTimeout(t); ok(du); });
+});
 function khoMo() {
   return new Promise((ok, no) => {
+    let het = false;
+    const t = setTimeout(() => { het = true; no(new Error('kho: hết giờ')); }, KHO_CHO);
     try {
       const r = indexedDB.open('cherry-kho', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kho');
-      r.onsuccess = () => ok(r.result);
-      r.onerror = () => no(r.error);
-    } catch (e) { no(e); }
+      r.onsuccess = () => { clearTimeout(t); if (het) { try { r.result.close(); } catch (e) {} return; } ok(r.result); };
+      r.onerror = () => { clearTimeout(t); no(r.error); };
+      r.onblocked = () => { clearTimeout(t); no(new Error('kho: bị chặn')); };
+    } catch (e) { clearTimeout(t); no(e); }
   });
 }
 export function khoDoc(acc) {
-  return khoMo().then(db => new Promise(ok => {
+  return henGio(khoMo().then(db => new Promise(ok => {
     const r = db.transaction('kho').objectStore('kho').get('kho');
     r.onsuccess = () => { const v = r.result; db.close(); ok(v && v.acc === acc && Array.isArray(v.topics) && Date.now() - v.at < KHO_HAN ? v : null); };
     r.onerror = () => { db.close(); ok(null); };
-  })).catch(() => null);
+  })), 2 * KHO_CHO, null);
 }
 export function khoGhi(v) {
   return khoMo().then(db => new Promise(ok => {
