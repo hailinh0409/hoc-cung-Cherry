@@ -14,7 +14,10 @@ Nhánh này nối tiếp claude/san-khau-ca-nguoi (PR #124: nhân vật cả ng�
 - Slot mới `tp` (Trang phục) trong `client/items.js`. Cửa hàng: thử đồ trên sân khấu.
 
 ## Việc
-- [ ] Codex vẽ 11 bộ
-- [ ] Script ghép + kiểm tra 12 nhân vật
-- [ ] Slot tp, cửa hàng thử đồ, sân khấu dùng ảnh trang phục
-- [ ] Test, xem thử 390x844, PR
+- [x] Codex vẽ 11 bộ (ảnh gốc `assets/avatar/tp/<bộ>.webp`)
+- [x] Script ghép và kiểm tra 12 nhân vật (132 ảnh, khoảng 6,9 MB, tải riêng từng ảnh khi cần)
+  - Đường cắt dưới cằm đặt tay theo từng nhân vật (`CAT`).
+  - Da đổi theo tỉ lệ kênh màu, chỉ vùng cùng sắc da nối liền tay chân, để không bắt vải vàng hay kaki.
+- [x] Slot tp, cửa hàng thử đồ trên sân khấu. Thiếu ảnh thì hiện thân thường (onerror).
+- [x] Test: đủ ảnh 11 bộ x 12 nhân vật; máy chủ chỉ giữ trang phục đã trả quả.
+- [ ] Thầy xem trên điện thoại

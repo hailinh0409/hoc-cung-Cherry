@@ -36,7 +36,7 @@ function skNguoi(p){let i=(p&&p.avatar)|0;if(i<AVA_MOI)i=AVA_MOI+i%AVA_SO;const 
   // Đồ đeo trên thân (mèo trên vai, huy hiệu): thân vẽ lại hẹp hơn ảnh nửa người nên kéo vào giữa 30%
   const thu=d=>d[1]!=='than'?d:(d=d.slice(),d[3]=50+(d[3]+d[5]/2-50)*.7-d[5]/2,d);
   ['acc','glass','hat'].forEach(k=>{const m=avaMon(eq[k]);if(m&&m[0][3]!=null)h+=`<img src="${AVA_DIR}do/${m[0][0]}.webp" style="${avaDat(thu(m[0]),n)+avaF(avaLoc(m[0],m[1]))}" alt="">`});
-  return `<span class="avx sk-than"><img class="b" src="${skThan(n,eq.tp)}" alt=""><span class="sk-vg">${h}</span></span>`}
+  return `<span class="avx sk-than"><img class="b" src="${skThan(n,eq.tp)}" alt=""${eq.tp?` onerror="this.onerror=null;this.src='/avatar/than/${n}.webp'"`:''}><span class="sk-vg">${h}</span></span>`}
 // Nhân vật trên sân khấu là ảnh cả người /avatar/than/aN.webp (assets/avatar/xuat-than.py): giữ đầu và cổ của ảnh gốc, Codex vẽ lại
 // từ cổ xuống cho cân đối (cao ~3 đầu). Ảnh 1024x1640 = khung 1024x1800 bỏ 160px trên, nên đồ đeo đặt theo AVA_NEO trong ô vuông .sk-vg lùi lên 160/1024 = 15,625%.
 // Mép sân khấu (mep.webp, Codex vẽ): dải đèn chân + viền rèm mỏng (~9% chiều cao) đứng trước chân nhân vật. Thẻ tên nằm dưới sân khấu.
@@ -172,7 +172,7 @@ function shop_(){show('shop');meHead('shop');if(!tryEq)tryEq={...(P.eq||{})};con
    <div class="shtabs">${SLOTS.map(([k,n])=>`<button data-st="${k}" class="${k===shopTab?'on':''}">${n}</button>`).join('')}</div>
    <div class="seg sm">${[['all','Tất cả'],['no','Chưa có'],['own','Đã có']].map(([k,n])=>`<button data-sf="${k}" class="${k===shopF?'on':''}">${n}</button>`).join('')}</div>
    <div class="shgrid">${list.map(x=>{const o=!!own[x.id],on=shOn(x),R=RAR[x.rar||0],ok=x.special&&x.cond&&x.cond(P);
-     return `<button class="shit${x.id===shopSel?' sel':''}${o?' own':''}" data-it="${x.id}" style="--r:${R.c}">${x.slot==='title'?`<span class="shtt">${esc(x.name)}</span>`:x.slot==='canh'?`<span class="shcanh" style="background-image:url(${skNho(x.id)})"></span>`:x.slot==='dc'?`<img class="shdc" src="${skAnh(x.id)}" alt="">`:x.slot==='tp'?`<img class="shtp" src="${skThan(skAva(P),x.id)}" alt="" loading="lazy">`:avatar(P.avatar,62,{[x.slot]:x.id})}
+     return `<button class="shit${x.id===shopSel?' sel':''}${o?' own':''}" data-it="${x.id}" style="--r:${R.c}">${x.slot==='title'?`<span class="shtt">${esc(x.name)}</span>`:x.slot==='canh'?`<span class="shcanh" style="background-image:url(${skNho(x.id)})"></span>`:x.slot==='dc'?`<img class="shdc" src="${skAnh(x.id)}" alt="">`:x.slot==='tp'?`<img class="shtp" src="${skThan(skAva(P),x.id)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='/avatar/than/${skAva(P)}.webp'">`:avatar(P.avatar,62,{[x.slot]:x.id})}
        <span class="shn">${esc(x.name)}</span><span class="shp">${on?'Đang dùng':o?'Đã có':x.special?(ok?'Nhận được!':'🔒 '+esc(x.txt)):skMienPhi(x)?'Miễn phí':fmtXP(x.price)+' '+cvIco(14)}</span><i class="rdot">${R.n}</i></button>`}).join('')||'<div class="tempty">Chưa có món nào ở mục này.</div>'}</div>
    <div style="height:120px"></div>`;
   const bar=$('#shopBar');
