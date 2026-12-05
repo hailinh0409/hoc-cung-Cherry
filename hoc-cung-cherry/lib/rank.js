@@ -24,7 +24,31 @@ export const capOf = t => (t >= TOP ? TOP_CAP : TIER_LP[t + 1]);
 export const barFull = (t, lp) => t < TOP && (lp || 0) >= TIER_LP[t + 1];
 export const barPct = (t, lp) => t >= TOP ? Math.round(100 * Math.max(0, Math.min(1, ((lp || 0) - TIER_LP[TOP]) / (TOP_CAP - TIER_LP[TOP]))))
   : Math.round(100 * Math.max(0, Math.min(1, ((lp || 0) - TIER_LP[t]) / (TIER_LP[t + 1] - TIER_LP[t]))));
-export const SHIELD = 5;              // vừa lên bậc: 5 trận đầu không bị tụt bậc
+export const SHIELD = 5;
+/* Câu đã gặp trong Thi đấu (thầy chốt 05/12/2026, docs/thi-dau/luat.md mục 1). rseen[mã câu] = "lượt|mã đề|1 đúng / 0 sai|mã đề đã sai,…"
+   (dạng cũ "lượt|mã đề" coi như đã đúng). Lượt = bộ đếm lượt trận tl của máy chủ (đếm mọi trận, kể cả trận không tính). */
+export const LUOT_NGHI = 20;          // câu có tham số đã đúng: nghỉ 20 lượt trận rồi mới ra lại (đổi số, tính điểm)
+export const LAI_MOI_TRAN = 3;        // mỗi trận tối đa 3 câu "Làm lại" (câu đang sai)
+export const SAI_GIU = 3;             // giữ tối đa 3 mã đề đã sai mỗi câu (đổi số tránh các đề này)
+export function docGap(v) {
+  const a = String(v == null ? '' : v).split('|');
+  return { m: +a[0] || 0, h: a[1] || '', ok: a.length < 3 || a[2] !== '0', sai: a[3] ? a[3].split(',').filter(Boolean) : [] };
+}
+export const viGap = g => `${g.m}|${g.h || ''}|${g.ok ? 1 : 0}${g.sai && g.sai.length ? '|' + g.sai.slice(-SAI_GIU).join(',') : ''}`;
+export const tlOf = P => (P && Number.isInteger(P.tl) ? P.tl : Math.max(0, Math.floor(Number(P && P.matches) || 0)));
+// Mã đề phải tránh khi đổi số một câu có tham số: đề lần trước và các đề đã sai
+export const deTranh = v => { if (v == null) return []; const g = docGap(v); return [g.h, ...g.sai].filter(Boolean); };
+/* Hạng của một câu với một em khi rút đề trận đơn / bài kiểm tra (nhỏ ra trước):
+   < 0 câu đang sai có tham số ("Làm lại", đổi số); 0 chưa gặp; 1e5+ có tham số đã đúng, nghỉ đủ LUOT_NGHI lượt;
+   1e6+ có tham số đã đúng chưa nghỉ đủ (chỉ dùng khi thiếu, vẫn tính điểm); 2e6+ cố định đã đúng (chỉ XP);
+   3e6+ cố định đang sai (câu thay là câu khác cùng bài, chính câu này chỉ dùng khi cạn hẳn, chỉ XP). */
+export function hangDon(params, v, L) {
+  if (v == null) return 0;
+  const g = docGap(v);
+  if (params) return !g.ok ? -1 : (L - g.m >= LUOT_NGHI ? 1e5 : 1e6) + g.m;
+  return (g.ok ? 2e6 : 3e6) + g.m;
+}
+              // vừa lên bậc: 5 trận đầu không bị tụt bậc
 
 // Sau một trận được d điểm: thanh không vượt mốc bậc trên; tụt dưới mốc bậc mình thì xuống bậc (trừ khi đang được bảo vệ).
 export function applyMatch({ tier, lp, shield = 0 }, d) {

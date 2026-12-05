@@ -11,11 +11,11 @@ import { sanitize } from './validate.js';
 import { cotXepHang } from './xep-hang.js';
 import { phongVaoTran, phongGiuCho, phongTraCho, phongNop } from './phong.js';
 import { lopVaoTran, lopGiuCho, lopTraCho, lopNop } from './phong-lop.js';
-import { khoKhoi, rutDe, rutPromo } from './rut-de.js';
+import { khoKhoi, rutDon } from './rut-de.js';
 import { ghiHoSo } from './ho-so.js';
 import {
   RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, PROMO_PER_DAY, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
-  promoMix, qGiay, chamCau, tinhTran, tinhPromo
+  promoMix, qGiay, chamCau, tinhTran, tinhPromo, tlOf, deTranh, docGap, viGap, SAI_GIU
 } from './rank.js';
 
 export const TRE = 120;   // giây: nộp trễ hơn hết giờ chừng này (mạng chậm) vẫn nhận; trễ hơn nữa thì bỏ đáp án
@@ -58,12 +58,19 @@ async function taiBai(db, slugs, khoi) {
   }
   return out;
 }
-// Câu đã gặp (data.rseen, chỉ máy chủ ghi từ 04/12/2026): {mã câu: "số trận|mã đề"}; mã đề như hashS trên máy (client/app.js)
-// để lần sau câu có tham số được đổi số. Giữ 1500 câu gần nhất.
+// Câu đã gặp (data.rseen, chỉ máy chủ ghi từ 04/12/2026): {mã câu: "lượt|mã đề|1 đúng / 0 sai|mã đề đã sai,…"} (lib/rank.js docGap);
+// mã đề như hashS trên máy (client/app.js) để lần sau câu có tham số được đổi số, tránh các đề đã sai. Giữ 1500 câu gần nhất.
+// ds: [{key, stem, ok, of}]; ok: em làm đúng (bỏ trống, hết giờ tính sai); of: câu này thay cho câu cố định đang sai of → of coi như xong.
 const hashS = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 export function ghiDaGap(cu, m, ds) {
   const r = { ...(cu && typeof cu === 'object' && !Array.isArray(cu) ? cu : {}) };
-  for (const x of ds) if (x.key) r[x.key] = m + '|' + hashS(String(x.stem || ''));
+  for (const x of ds) {
+    if (!x.key) continue;
+    const h = hashS(String(x.stem || '')), sai = r[x.key] != null ? docGap(r[x.key]).sai : [];
+    if (!x.ok && x.stem && !sai.includes(h)) sai.push(h);
+    r[x.key] = viGap({ m, h, ok: !!x.ok, sai: sai.slice(-SAI_GIU) });
+    if (x.of && r[x.of] != null) r[x.of] = viGap({ ...docGap(r[x.of]), ok: true });
+  }
   const ks = Object.keys(r);
   if (ks.length > 1500) ks.sort((a, b) => (+String(r[a]).split('|')[0]) - (+String(r[b]).split('|')[0])).slice(0, ks.length - 1500).forEach(k => delete r[k]);
   return r;
@@ -119,8 +126,8 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   const khoi = acc.role === 'student' ? acc.khoi : String(body.khoi || ''); // giáo viên chơi thử: khối đang xem
   // Máy chủ rút đề (thầy chốt 04/12/2026, lib/rut-de.js): máy học sinh không được chọn câu. Đấu 1–1 dùng bộ câu chung của phòng.
   if (!ph) {
-    const R = await khoKhoi(db, khoi), seen = [P.rseen];
-    ds = kind === 'promo' ? rutPromo(R, want, seen) : rutDe(R, want, seen);
+    const R = await khoKhoi(db, khoi);
+    ds = rutDon(R, want, acc.role === 'student' ? P.rseen : null, tlOf(P), kind === 'promo');
     if (ds.length < n) throw loi('Khối này cần thêm chủ đề đã giao để mở thi đấu.');
   }
   if (ds.length !== n) throw loi('Số câu của trận không đúng.');
@@ -131,14 +138,15 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   }
   const bai = await taiBai(db, [...new Set(ds.map(x => x.tid))], khoi);
   // Câu em đã gặp ở trận trước (đã xem đáp án sau khi nộp): vẫn ra khi kho đã cạn nhưng không tính điểm (thầy chốt 04/12/2026).
-  // Câu có tham số đã gặp (thầy chốt 05/12/2026): máy đổi số nên vẫn tính là câu mới; ghi mã đề cũ (cuH) để lúc chấm,
-  // nếu đổi mãi vẫn ra đúng đề cũ (ít bộ số) thì câu đó không tính.
+  // Câu có tham số đã gặp (thầy chốt 05/12/2026): máy đổi số nên vẫn tính là câu mới; ghi các mã đề phải tránh (cuH: đề lần trước
+  // và các đề đã sai) để lúc chấm, nếu đổi mãi vẫn ra một đề đó (ít bộ số) thì câu đó không tính.
   const rs = acc.role === 'student' && P.rseen && typeof P.rseen === 'object' ? P.rseen : {};
   const qs = ds.map(x => {
     const c = bai.get(x.tid)?.get(x.key);
     if (!c) throw loi('Có câu không thuộc kho Thi đấu của khối em. Em tải lại app rồi thử lại nhé.');
-    const v = rs[x.key], cu = v == null ? {} : c.q.params ? { cuH: String(v).split('|')[1] || '' } : { cu: 1 };
-    return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...cu };
+    const v = rs[x.key], cu = v == null ? {} : c.q.params ? { cuH: deTranh(v) } : { cu: 1 };
+    const lai = !ph && x.lai ? { lai: 1, ...(typeof x.of === 'string' ? { of: x.of } : {}) } : {};
+    return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...cu, ...lai };
   });
   // Bài kiểm tra thăng hạng chỉ chấm câu mới: quá ít câu mới thì kết quả thành may rủi, nên chưa cho thi
   if (kind === 'promo' && qs.filter(q => !q.cu).length < PROMO_MOI)
@@ -153,7 +161,8 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   const gv = acc.role === 'student' ? null : { gv: { khoi, P: { tier, lp: P.lp || 0, shield: P.shield || 0 } } };
   const { error } = await db.from('ltt_tran').insert({ id, account_id: acc.id, kind, tier, promo_to: to, qs, tot, started_at: new Date(t0).toISOString(), done: 0, result: gv, phong: ph && !ph.lop ? ph.R.id : null, ...(ph && ph.lop ? { phong_lop: ph.R.id } : {}) });
   if (error) throw error;
-  return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key })) };
+  // cuH: mã đề máy phải tránh khi đổi số; lai: câu "Làm lại"; lap: câu cố định đã gặp (chỉ tính XP)
+  return { id, seeds: qs.map(q => q.seed), tot, qs: qs.map(q => ({ tid: q.tid, key: q.key, ...(q.cuH ? { cuH: q.cuH } : {}), ...(q.lai ? { lai: 1 } : {}), ...(q.cu ? { lap: 1 } : {}) })) };
 }
 
 export async function nopBai(db, acc, body, now = Date.now()) {
@@ -190,7 +199,8 @@ async function cham(db, acc, body, T, gv, hs, now) {
   const bai = await taiBai(db, [...new Set(T.qs.map(x => x.tid))], hs ? acc.khoi : gv.khoi);
   const de = qs.map(({ x, k }) => { const c = bai.get(x.tid)?.get(x.key); return c ? dung({ ...c, seed: x.seed }, k) : { level: x.level, type: x.type, bo: true }; });
   // Không tính (không cộng, không trừ): câu thầy vừa xoá/sửa mất trong lúc trận đang diễn ra; câu em đã gặp ở trận trước
-  const daGap = (x, i) => !!x.cu || (x.cuH != null && hashS(String(de[i].stem || '')) === x.cuH); // câu có tham số ra đúng đề cũ
+  const tranh = x => (Array.isArray(x.cuH) ? x.cuH : x.cuH != null ? [x.cuH] : []); // trận ghi trước 05/12/2026: cuH là một chuỗi
+  const daGap = (x, i) => !!x.cu || tranh(x).includes(hashS(String(de[i].stem || ''))); // câu có tham số ra đúng đề phải tránh
   const conLai = de.map((q, i) => !q.bo ? i : -1).filter(i => i >= 0), giu = conLai.filter(i => !daGap(T.qs[i], i));
   const cu = T.qs.map((x, i) => !de[i].bo && daGap(x, i));
   const kq = qs.map(({ a }, i) => de[i].bo ? null : chamCau(de[i], a));
@@ -203,13 +213,13 @@ async function cham(db, acc, body, T, gv, hs, now) {
     if (!giu.length) { // cả trận toàn câu đã gặp: không cộng, không trừ, không tính lượt thi thăng hạng,
       // không tính vào số trận (thầy chốt 05/12/2026: thưởng cuối mùa cần 10 trận, không cho cày bằng trận không tính)
       r = { score: 0, sb: 0, bonus: 0, nOk: 0, n: 0, d: 0, t0: T.tier, tier: tierOfP(P0), lp: P0.lp || 0, shield: P0.shield || 0, tdh: P0.tdh || [], pass: false, khongTinh: true };
-      doi = { matches: P0.matches || 0, hist: P0.hist || [], prh: P0.prh || [], gct: P0.gct || {}, ...(P0.pr ? { pr: P0.pr } : {}) };
+      doi = { matches: P0.matches || 0, hist: P0.hist || [], prh: P0.prh || [], gct: P0.gct || {}, ...(P0.pr ? { pr: P0.pr } : {}), tl: tlOf(P0) + 1 };
     } else if (T.kind === 'promo') {
       r = tinhPromo({ qs: dsQ, kq: dsKq, P: { ...P0, tier: T.tier }, to: T.promo_to, quit: !!body.quit });
       const today = vnDay(now), ses = seasonName(vnDay(now)), gct = { ...(P0.gct || {}) };
       r.moiBac = r.pass && T.promo_to > (gct[ses] || 0);
       if (r.moiBac) gct[ses] = T.promo_to;
-      doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1, gct,
+      doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1, gct, tl: tlOf(P0) + 1,
         pr: { d: today, n: (P0.pr && P0.pr.d === today ? P0.pr.n || 0 : 0) + 1 },
         prh: [...(P0.prh || []), { at, from: r.from, to: r.to, pc: r.pc, ok: r.pass, c: r.nOk, n: r.n, ok3: r.ok3, n3: r.n3 }].slice(-20),
         ...(r.pass ? { prw: [] } : {}) };
@@ -217,20 +227,25 @@ async function cham(db, acc, body, T, gv, hs, now) {
       const leftFrac = tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot);
       r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier }, he: giu.length / conLai.length });
       if (giu.length < conLai.length) r.he = [giu.length, conLai.length];
-      doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1,
+      doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1, tl: tlOf(P0) + 1,
         hist: [...(P0.hist || []), { at, s: r.score, c: r.nOk, n: r.n, d: r.d }].slice(-20) };
     }
   };
   // trận bỏ dở cũng tính là đã gặp các câu của trận (không lấy lại đề cũ bằng cách thoát giữa chừng)
-  const gap = T.qs.map((x, i) => ({ key: x.key, stem: de[i].bo ? '' : de[i].stem }));
+  // câu bỏ trống, hết giờ, thoát giữa trận tính là sai (thầy chốt 05/12/2026); câu thầy vừa xoá (bo) không ghi là sai
+  const gap = T.qs.map((x, i) => ({ key: x.key, stem: de[i].bo ? '' : de[i].stem, ok: de[i].bo || kq[i] === true, of: x.of }));
+  let rsMoi = null; // các dòng rseen vừa đổi: trả về cho máy (đổi số tránh đề đã sai, đếm câu mới) mà không gửi cả bảng
   if (hs) await ghiHoSo(db, acc.id, old => {
     const P0 = sanitize(old || {}, {}, acc, now), trx = Array.isArray(P0.trx) ? P0.trx : [];
     tinh(P0);
     if (trx.includes(T.id)) return P0; // trận này đã cộng vào hồ sơ ở lượt chấm trước (bị cắt ngang sau khi ghi hồ sơ)
-    return { ...P0, ...doi, rseen: ghiDaGap(P0.rseen, P0.matches || 0, gap), trx: [...trx, T.id].slice(-10) };
+    const rs = ghiDaGap(P0.rseen, tlOf(P0), gap);
+    rsMoi = {};
+    for (const x of gap) for (const k of [x.key, x.of]) if (k && rs[k] != null) rsMoi[k] = rs[k];
+    return { ...P0, ...doi, rseen: rs, trx: [...trx, T.id].slice(-10) };
   }, now);
   else tinh(gv.P || {});
-  const result = { ...r, kind: T.kind, ok: kq, cu, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi };
+  const result = { ...r, kind: T.kind, ok: kq, cu, tre: !!tre, giay: Math.round(Math.min(giay, T.tot + TRE)), ...doi, ...(rsMoi ? { rs: rsMoi } : {}) };
   // Đấu 1–1: hai em làm cùng bộ câu nên so điểm trên cả bộ (kể cả câu đã gặp), thắng/thua chỉ để thống kê
   if (T.phong || T.phong_lop) {
     const t = tinhTran({ qs: conLai.map(i => de[i]), kq: conLai.map(i => kq[i]), leftFrac: tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot), P: { tier: T.tier } });

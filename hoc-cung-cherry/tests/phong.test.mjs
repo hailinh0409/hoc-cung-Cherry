@@ -268,7 +268,8 @@ test('máy chủ tự ghi câu đã gặp (máy em không sửa được); trậ
   const st = await batDau(db, hs.an, { kind: 'rank' }, T0);
   await batDau(db, hs.an, { kind: 'rank' }, T0 + 1000);   // bỏ trận đầu: máy chủ đóng trận cũ
   const d = (await db.from('ltt_players').select('data').eq('account_id', 'an').maybeSingle()).data.data;
-  for (const q of st.qs) assert.match(String(d.rseen[q.key]), /^0\|[0-9a-z]+$/);
+  // trận bỏ dở: mọi câu tính là sai ("lượt|mã đề|0|mã đề đã sai")
+  for (const q of st.qs) assert.match(String(d.rseen[q.key]), /^0\|([0-9a-z]+)\|0\|\1$/);
   assert.deepEqual(sanitize(d, { ...d, rseen: {} }, hs.an, T0 + 2000).rseen, d.rseen, 'máy gửi rseen rỗng không xoá được');
 });
 

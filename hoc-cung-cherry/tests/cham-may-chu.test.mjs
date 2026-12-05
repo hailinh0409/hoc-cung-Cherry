@@ -202,7 +202,7 @@ test('câu có tham số đã gặp, đổi số rồi: vẫn tính điểm; ra 
   const j = st2.qs.findIndex(x => x.key === fb.key);
   const T = (await db.from('ltt_tran').select('qs').eq('id', st2.id).maybeSingle()).data.qs;
   const P = await hs1(db), cuH = String(P.rseen[fb.key]).split('|')[1];
-  assert.equal(T[j].cuH, cuH); assert.ok(!T[j].cu);
+  assert.ok(Array.isArray(T[j].cuH) && T[j].cuH.includes(cuH)); assert.ok(!T[j].cu);
   await db.from('ltt_tran').update({ qs: T.map((x, n) => n === j ? { ...x, seed: st.seeds[i] } : x) }).eq('id', st2.id);
   const r2 = await nopBai(db, acc, { id: st2.id, ans: [] }, T0 + 160000);
   assert.equal(r2.khongTinh, true); assert.equal(r2.cu[j], true);

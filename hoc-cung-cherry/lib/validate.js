@@ -51,7 +51,7 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // tụt 2 bậc, thanh về đầu bậc, bỏ khiên và phong độ; Quả Cherry vàng thưởng cuối mùa theo bậc + số trận của mùa đó.
   const om = num(o.matches), oLp = num(o.lp);
   const day = vnDay(now), ses = seasonName(day), t0 = tierOfP(o);
-  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk', 'rseen', 'trx']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
+  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk', 'rseen', 'tl', 'trx']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
   n.matches = om;
   n.gcm = num(o.gcm); n._ms = num(o._ms);
   if (o.season !== ses) {
@@ -66,6 +66,8 @@ export function sanitize(old, doc, acc, now = Date.now()) {
       n.tier = S.tier; n.lp = S.lp; n.shield = 0; n.tdh = []; n.prw = [];
     }
     n._ms = om;
+    // Sang mùa mới mọi câu Thi đấu lại là câu mới (thầy chốt 05/12/2026, docs/thi-dau/luat.md mục 1)
+    if (o.season) delete n.rseen;
   }
   n.tier = Math.max(0, Math.min(TOP, Number.isInteger(n.tier) ? n.tier : tierOfP(o)));
   n.lp = Math.max(0, Math.min(num(n.lp), capOf(n.tier)));
