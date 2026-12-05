@@ -6,10 +6,11 @@
 export const CV = {
   chuoi: 1, moc7: 5, moc30: 20,   // chuỗi ngày: mỗi ngày học, mốc mỗi 7 ngày, mốc mỗi 30 ngày (cộng thêm)
   giao: 6, giao3: 3,              // bài thầy giao xong đúng hạn; thêm nếu mọi màn được giao đạt 3★
-  ruong: 2,                       // rương bài trạm, rương tự luận (lần đầu)
+  ruong: 2,                       // rương bài trạm (lần đầu)
+  ruongTL: 0,                     // rương tự luận chương: bỏ quả (05/12/2026), thay bằng nhiệm vụ tuần Rèn trình bày
   de: 2, de80: 1,                 // đề ôn tập lần đầu nộp; thêm nếu từ 80%
   sua: 1,                         // gạch 1 câu khỏi Làm lại câu sai
-  nv: 2,                          // rương nhiệm vụ ngày
+  nv: 0,                          // rương nhiệm vụ ngày: bỏ quả (05/12/2026, bù cho nhiệm vụ tuần Luyện tập), vẫn có XP
   khoi: 10,                       // thử thách cả khối (tuần)
 };
 // Thành tích (thầy chốt 01/12/2026): thưởng ít, 1 lần, theo độ khó. Dễ 5 · vừa 10 · khó 15 · rất khó 20 (18 thành tích, tổng 200).
@@ -22,6 +23,10 @@ export const CV_ACH = {
   s30: 20, chal: 20, col150: 20,
 };
 export const cvAch = id => CV_ACH[id] || 0;
+// Nhiệm vụ tuần ở trang Luyện tập (thầy chốt 05/12/2026), đặt lại mỗi thứ Hai. Mỗi mục thưởng 1 lần/tuần khi đủ mức.
+// Bài thầy giao không có thưởng riêng ở đây (đã có CV.giao, CV.giao3); xong khi không còn bài nào chưa làm.
+export const CV_LT = { sua: 3, tl: 5, sao: 3, de: 2, ruong: 5 };
+export const CV_LT_MUC = { sua: 5, tl: 1, sao: 2, de: 1 }; // sửa 5 câu · làm trọn 1 bài tự luận · nâng 2 bài lên 3★ · làm 1 đề ôn
 export const CV_NGAY = 12;         // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ
 export const CV_HINT = 0;           // gợi ý miễn phí (thầy chốt 01/12/2026: gợi ý không mất Quả Cherry vàng)
 export const CV_GIAO_NGAY = 7;      // bài giao không có hạn: xong trong 7 ngày kể từ lúc giao là đúng hạn
