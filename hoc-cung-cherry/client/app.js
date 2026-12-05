@@ -1114,14 +1114,14 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
    ${ACC&&!ACC.teacher&&TRAN_MC()?`<button class="btn big dau1" id="rDau">Thi đấu đối kháng</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
    ${GV()?`<button class="btn big dau1" id="rLop">Phòng thi đấu cả lớp</button><p class="tnote2">Thầy mở phòng, cả lớp cùng làm một đề.</p>`:''}
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
-   <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.</p>
+   <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.${ACC&&!ACC.teacher?` Còn <b>${conMoi()}</b> câu mới cho em.`:''}</p>
    <details class="tbox rules"><summary>Luật thi đấu</summary>
     <div>• Dưới Thách Đấu: thắng trận thì thanh tiến trình tăng, thua thì giảm. <b>Đầy thanh thì phải làm bài kiểm tra thăng hạng</b> mới được đánh tiếp; còn bài thầy giao chưa xong thì làm trước. Tụt dưới đầu thanh thì xuống bậc dưới (5 trận đầu sau khi lên bậc được bảo vệ).</div>
     <div>• Bài kiểm tra thăng hạng: ${PROMO_N} câu khó hơn bậc hiện tại, ít nhất một nửa không phải trắc nghiệm chọn đáp án. Lên ${N?N.n:'bậc trên'} cần đạt ${Math.round(promoPass(Math.min(TOP,t+1))*100)}% điểm bài${promoNeed3(Math.min(TOP,t+1))?' và đúng ít nhất 2 câu mức 3':''} (bậc càng cao càng khó). Mỗi ngày thi tối đa ${PROMO_PER_DAY} lần. Trượt: thanh lùi ${PROMO_FAIL} điểm.</div>
     <div>• Thách Đấu: xếp hạng bằng <b>điểm phong độ</b> = trung bình ${PD_N} trận gần nhất, đánh nhiều không tăng điểm, chỉ đánh tốt mới tăng.</div>
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
-    <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được từng câu kèm <b>đáp án đúng và lời giải</b> (Đấu 1–1: khi cả hai đã nộp). Vẫn chưa hiểu thì lưu câu và bấm <b>Hỏi thầy</b>. Câu sai trong Thi đấu không vào Làm lại câu sai.</div><div>• Câu em đã gặp ở trận trước chỉ ra lại khi em đã làm hết kho câu, và <b>không tính điểm</b>.</div>
-    <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi),ACC.khoi)} (đến ${TEN[ACC.khoi]?'chủ đề':'chương'} ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc ${TEN[ACC.khoi]?'chủ đề':'chương'} mới học nhất.</div>`:''}<div>• Câu đã gặp ở trận trước sẽ không ra lại; câu cùng dạng thì được đổi số.</div><div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Dạng câu: trắc nghiệm, trả lời ngắn, đúng/sai, nối ý.</div></details>
+    <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được từng câu kèm <b>đáp án đúng và lời giải</b> (Đấu 1–1: khi cả hai đã nộp). Vẫn chưa hiểu thì lưu câu và bấm <b>Hỏi thầy</b>. Câu sai trong Thi đấu không vào Làm lại câu sai.</div><div>• <b>Câu em làm sai sẽ quay lại</b> ở các trận sau (nhãn <b>Làm lại</b>, tối đa ${LAI_MOI_TRAN} câu mỗi trận): câu có số thì đổi số khác, câu không đổi số được thì thay bằng câu khác cùng bài. Vẫn tính điểm như câu mới.</div><div>• <b>Câu em làm đúng không ra lại</b> trong ${LUOT_NGHI} trận tiếp theo; sau đó câu có số mới quay lại với số khác. Kho hết câu mới thì câu đã làm đúng mà không đổi số được có thể ra lại (nhãn <b>Ôn, chỉ tính XP</b>): chỉ được XP, không cộng điểm thi đấu, không cộng Quả Cherry vàng.</div>
+    <div>• Mỗi trận 10 câu của khối ${ACC.khoi}, không có gợi ý. Bậc ${T.n}: ${(RANK_BY_TIER[t]||RANK_PICK).map((n,i)=>n?n+' câu mức '+(i+1):'').filter(Boolean).join(', ')}. Bậc càng cao câu càng khó.</div>${mocOf(ACC.khoi)?`<div>• Đang thi kiến thức ${chRange(mocOf(ACC.khoi),ACC.khoi)} (đến ${TEN[ACC.khoi]?'chủ đề':'chương'} ${esc(chapTitle(ACC.khoi,mocOf(ACC.khoi)))}). Khoảng một nửa số câu thuộc ${TEN[ACC.khoi]?'chủ đề':'chương'} mới học nhất.</div>`:''}<div>• Thời gian tính cho cả trận (khoảng 30 giây mỗi câu mức 1, 45 giây mức 2, 60 giây mức 3, 90 giây mức 4, cộng lại). Em tự chia thời gian: câu dễ làm nhanh, câu khó nghĩ lâu hơn.</div><div>• Hàng số câu trên cùng: ô vàng là câu đang làm, ô có dấu ✓ là câu đã trả lời, ô trống là câu chưa làm; bấm ô nào thì chuyển sang câu đó. Muốn làm lần lượt thì bấm Câu tiếp theo; trả lời hết thì nút đổi thành Nộp bài. Trước khi nộp, em sửa đáp án được. Hết giờ thì các câu chưa làm tính là sai.</div><div>• Điểm trận chủ yếu tính theo số câu đúng (câu càng khó càng nhiều điểm). <b>Trả lời sai bị trừ 1/3 điểm câu đó</b>, nên chọn bừa không có lợi; chưa chắc thì để đó, làm câu khác trước. Hết giờ mà chưa trả lời thì không bị trừ. Xong sớm được thưởng thêm tối đa ${Math.round(RANK_SPEED*100)}% điểm trận. Bậc ${T.n} cần đạt ${Math.round(rankTarget(t)*100)}% điểm trận tối đa thì thanh mới tăng; bậc càng cao mức chuẩn càng cao.</div><div>• Thưởng chính xác: đúng 10/10 câu +6, 9/10 +4, 8/10 +2.</div><div>• Dạng câu: trắc nghiệm, trả lời ngắn, đúng/sai, nối ý.</div></details>
    ${(P.prh||[]).length?`<h2 class="sect">Bài kiểm tra thăng hạng</h2><div class="tbox">${P.prh.slice(-4).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · lên ${TIERS[h.to].n} · ${h.pc}%</span><b class="${h.ok?'y':'n'}">${h.ok?'Đạt':'Chưa đạt'}</b></div>`).join('')}</div>`:''}
    ${(P.hist||[]).length?`<h2 class="sect">Trận gần đây</h2><div class="tbox">${P.hist.slice(-6).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${h.c}/${h.n} câu · ${h.s} điểm trận</span><b class="${h.d>=0?'y':'n'}">${h.d>=0?'+':''}${h.d}</b></div>`).join('')}</div>`:''}`;
   $('#rPlay')&&($('#rPlay').onclick=()=>{sfx.tap();startRank()});
@@ -1152,23 +1152,27 @@ function loadXL(){if(window.__xlOK)return Promise.resolve();
   return XL_P||(XL_P=fetch('/xem-lai.js?v=@@XLV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được bài làm');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=xem-lai.js')}).catch(e=>{XL_P=null;throw e}))}
 const xlLoi=e=>msgBox('Chưa mở được',esc(e.message||'Lỗi kết nối'));
 function rankReview(){if(!rankLast())return ranked();loadXL().then(()=>rvXem()).catch(xlLoi)}
-/* Thi đấu: không lặp câu với cùng một người chơi.
-   P.rseen[key] = "số trận|mã đề đã ra" — ưu tiên câu chưa gặp; câu có tham số gặp lại thì bắt buộc đổi số;
-   câu cố định đã gặp chỉ dùng khi kho cạn, và lấy câu gặp lâu nhất. */
+/* Thi đấu: câu đã gặp (thầy chốt 05/12/2026, docs/thi-dau/luat.md mục 1). P.rseen[key] = "lượt|mã đề|1 đúng / 0 sai|mã đề đã sai"
+   (lib/rank.js docGap), chỉ máy chủ ghi; máy nhận lại phần vừa đổi sau mỗi trận (r.rs). Câu sai có tham số ra lại với số mới,
+   câu đúng nghỉ LUOT_NGHI lượt, câu cố định đã gặp chỉ dùng khi kho cạn (chỉ tính XP). Rút đề thật ở máy chủ (lib/rut-de.js rutDon);
+   rankPick ở đây chỉ để hiện màn "Sẵn sàng?" và cho bản xem thử không có máy chủ. */
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
-function rankRank(x){const v=(P.rseen||{})[x.q.key];if(v==null)return 0;const m=+String(v).split('|')[0]||0;return (x.q.params?1e6:2e6)+m}
+function rankRank(x){return hangDon(x.q.params,(P.rseen||{})[x.q.key],tlOf(P))}
+// Số câu còn tính điểm ngay cho em (chưa gặp, đang sai có tham số, có tham số đã nghỉ đủ lượt) trong kho Thi đấu đang thi
+const conMoi=()=>{let n=0;for(const ps of rankPools(ACC.khoi).all)for(const x of ps)if(rankRank(x)<1e6)n++;return n};
 function rankPick(pools,want,used=new Set()){const picks=[];
   // ok(x): được phép lấy ở lượt này; lần 1 chỉ câu chưa gặp hoặc câu có tham số (đổi số), lần 2 mới tới câu cố định đã gặp
   const take=(li,n,ok)=>{const c=shuffle(pools[li].filter(x=>!used.has(x.q.key)&&ok(x))).sort((a,b)=>rankRank(a)-rankRank(b));
     for(const x of c){if(n<=0)break;used.add(x.q.key);picks.push(x);n--}return n};
-  const fresh=x=>rankRank(x)<2e6,any=()=>true,near=[0,-1,1,-2,2,-3,3],top=want.reduce((m,n,i)=>n?i:m,0);
+  const fresh=x=>rankRank(x)<1e6,any=()=>true,near=[0,-1,1,-2,2,-3,3],top=want.reduce((m,n,i)=>n?i:m,0);
   want.forEach((n,i)=>{let left=n;
     // chỉ mượn câu chưa gặp ở mức liền kề để trận không bị dễ/khó bất thường; kho cạn hẳn mới lặp câu gặp lâu nhất
     for(const [ok,ds] of [[fresh,[0,-1,1]],[any,near]])for(const d of ds){if(left<=0)break;const j=i+d;if(j>=0&&j<=top)left=take(j,left,ok)}}); // không mượn câu khó hơn mức cao nhất của bậc
   return picks.sort((a,b)=>a.li-b.li)}
-function rankInst(x,seed){const old=String((P.rseen||{})[x.q.key]||'').split('|')[1];let q;
-  // seed: mầm số máy chủ cấp (lib/thi-dau.js); máy chủ dựng lại đúng đề này từ mầm + lần đổi số k để tự chấm
-  for(let k=0;k<8;k++){q=inst(x.q,{tid:x.t.id,level:x.li,title:x.t.title},seed==null?undefined:seeded((seed+k)>>>0));q._k=k;if(!x.q.params||!old||hashS(q.stem)!==old)break}
+function rankInst(x,seed,tranh){const tr=tranh||deTranh((P.rseen||{})[x.q.key]);let q;
+  // seed: mầm số máy chủ cấp (lib/thi-dau.js); máy chủ dựng lại đúng đề này từ mầm + lần đổi số k để tự chấm.
+  // tranh: mã đề phải tránh (đề lần trước và các đề em đã sai), máy chủ gửi kèm (cuH)
+  for(let k=0;k<8;k++){q=inst(x.q,{tid:x.t.id,level:x.li,title:x.t.title},seed==null?undefined:seeded((seed+k)>>>0));q._k=k;if(!x.q.params||!tr.includes(hashS(q.stem)))break}
   delete q.hints;q.raw=null;q.rh=hashS(q.stem);return q}
 /* Thi đấu chấm trên máy chủ (04/12/2026): bấm Bắt đầu thì máy chủ cấp mầm số và ghi giờ; nộp bài chỉ gửi đáp án, máy chủ tự chấm,
    tính điểm thi đấu, bậc rồi trả về. Bản không có máy chủ (bản xem thử) vẫn chấm trên máy như cũ. */
@@ -1181,7 +1185,7 @@ function rankKho(k){const by=new Map();for(const t of TOPICS){if(t.khoi!==k||t.s
 async function tranBatDau(picks,kind,tai){if(!TRAN_MC())return;const r=await api('/api/tran/start',{kind,khoi:ACC.khoi,P:{tier:tierMe(),lp:P.lp||0,shield:P.shield||0,pr:P.pr}});
   const by=rankKho(ACC.khoi),pk=(r.qs||[]).map(x=>by.get(x.tid+'|'+x.key));
   if(!pk.length||pk.some(x=>!x))throw new Error('Máy em chưa có đủ bài của trận này. Em tải lại app rồi thử lại nhé.');
-  G.picks=pk;G.tranId=r.id;G.qs=pk.map((x,i)=>rankInst(x,r.seeds[i]));G.tot=G.qs.reduce((a,q)=>a+qLim(q),0);
+  G.picks=pk;G.tranId=r.id;G.qs=pk.map((x,i)=>{const s=r.qs[i]||{},q=rankInst(x,r.seeds[i],s.cuH);if(s.lai)q._lai=1;if(s.lap)q._lap=1;return q});G.tot=G.qs.reduce((a,q)=>a+qLim(q),0);
   const ds=G.qs.map(({raw,...q})=>q);let r2=await taiTruoc(ds,{han:20000,tienDo:tai});
   if(!r2.du)r2=await taiTruoc(ds,{han:20000,tienDo:tai}); // mạng chậm (04/12/2026: học sinh vào trận khi công thức chưa vẽ)
 }
@@ -1192,8 +1196,11 @@ async function tranNop(){const body={id:G.tranId,ans:G.qs.map(q=>({k:q._k||0,a:r
   for(let i=0;;i++){try{return await api('/api/tran/submit',body)}catch(e){if(i>=3||(e.status&&e.status<500))throw e;await new Promise(r=>setTimeout(r,1500*(i+1)))}}}
 // Nộp lên máy chủ rồi mới hiện kết quả; lỗi mạng thì cho thử lại (trận vẫn nằm trên máy chủ, nộp trễ quá 2 phút sau hết giờ thì không tính đáp án)
 function tranKetQua(){overlay('<h2>Đang chấm bài…</h2><p>Máy chủ đang chấm, em chờ chút nhé.</p>');
-  tranNop().then(r=>{closeOvl();G.sv=r;finish()}).catch(e=>{overlay(`<h2>Chưa gửi được bài</h2><p>${esc(e.message||'Lỗi kết nối')}</p><button class="btn" id="tnr">Gửi lại</button>`);$('#tnr').onclick=tranKetQua})}
-function rankSeen(qs){const r=P.rseen||(P.rseen={}),m=P.matches||0;qs.forEach(q=>{if(q.key)r[q.key]=m+'|'+q.rh});
+  tranNop().then(r=>{closeOvl();G.sv=r;tranNhan(r);finish()}).catch(e=>{overlay(`<h2>Chưa gửi được bài</h2><p>${esc(e.message||'Lỗi kết nối')}</p><button class="btn" id="tnr">Gửi lại</button>`);$('#tnr').onclick=tranKetQua})}
+// Kết quả trận từ máy chủ: nhận các dòng câu đã gặp vừa đổi (r.rs) và lượt trận (r.tl)
+function tranNhan(r){if(!r)return;if(r.rs){P.rseen=P.rseen||{};Object.assign(P.rseen,r.rs)}if(Number.isInteger(r.tl))P.tl=r.tl}
+// Bản xem thử (không máy chủ) tự ghi câu đã gặp; có máy chủ thì máy chủ ghi (kèm đúng/sai), máy chỉ nhận lại (tranNhan)
+function rankSeen(qs){if(TRAN_MC())return;const r=P.rseen||(P.rseen={}),m=tlOf(P);qs.forEach(q=>{if(q.key)r[q.key]=m+'|'+q.rh});
   const ks=Object.keys(r);if(ks.length>1500)ks.sort((a,b)=>(+String(r[a]).split('|')[0])-(+String(r[b]).split('|')[0])).slice(0,ks.length-1500).forEach(k=>delete r[k])}
 /* Mốc chương: chỉ rút câu của chương 1..N (bài chưa gắn chương luôn được dùng);
    có mốc thì khoảng một nửa số câu thuộc chương N, phần còn lại từ các chương trước; thiếu thì bù từ toàn kho. */
@@ -1590,7 +1597,7 @@ function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
-  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}
+  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?'<span class="tag tt lai">Làm lại</span>':''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
     <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
@@ -1826,7 +1833,7 @@ function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=D
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
   return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,achcv:P.achcv||{},
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},sk:P.sk||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',rseen:P.rseen||{},tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},sk:P.sk||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
 // Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
 // lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
 function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)return;const id=ACC.id;
@@ -1877,7 +1884,7 @@ function mergeP(d){const m0=P.matches||0;
   for(const f of ['fails','lvt','ccl'])if(d[f])for(const [k,v] of Object.entries(d[f]))if(!P[f][k])P[f][k]=v;
   if(d.tut)P.tut=1;if(d.follow&&!Object.keys(P.follow||{}).length)P.follow=d.follow;if((d.fseen||'')>(P.fseen||''))P.fseen=d.fseen;
   if(d.tlh){P.tlh=P.tlh||{};for(const [k,v] of Object.entries(d.tlh))if((v||0)>(P.tlh[k]||0))P.tlh[k]=v}
-  if(d.rseen){P.rseen=P.rseen||{};for(const [k,v] of Object.entries(d.rseen)){const a=+String(v).split('|')[0],b=+String(P.rseen[k]||'').split('|')[0];if(P.rseen[k]==null||a>b)P.rseen[k]=v}}
+  if(d.rseen&&typeof d.rseen==='object')P.rseen=d.rseen;if(Number.isInteger(d.tl))P.tl=d.tl; // câu đã gặp: máy chủ ghi, máy chỉ nhận
   save()}
 
 /* ---------- mở đầu ---------- */
