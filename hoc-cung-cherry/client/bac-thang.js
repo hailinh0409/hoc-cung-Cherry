@@ -48,7 +48,7 @@ const BT_CSS=`
 .bt-cc{display:none;background:var(--viobg);color:var(--vio);border-radius:12px;padding:6px 10px;font:700 13.5px/1.35 Nunito,system-ui,sans-serif}
 .bt.show-cc .bt-cc{display:block}
 .bt-say{display:flex;gap:10px;align-items:flex-start}
-.bt-av{width:50px;height:50px;border-radius:50%;flex:none;background:#fde2e4 center 8%/112% no-repeat;border:2px solid #fff;box-shadow:0 2px 6px #0002}
+.bt-av{width:44px;height:44px;border-radius:50%;flex:none;background:#fff3e8;border:3px solid #fff;box-shadow:0 3px 8px #12313a22;overflow:hidden}.bt-av svg{display:block;width:100%;height:100%}
 .bt-bs{flex:1;display:flex;flex-direction:column;gap:6px}
 .bt-bub{background:#fff;border-radius:6px 20px 20px 20px;padding:8px 14px;box-shadow:0 2px 8px #3a2c0d14;animation:bt-in .3s both}
 .bt-bub.dots i{display:inline-block;width:8px;height:8px;margin:4px 3px;border-radius:50%;background:#b9ad95;animation:bt-dot 1s infinite}
@@ -206,14 +206,15 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   const noteHTML=k=>{const n=T.the[k];return `<span class="bt-tag">${BT_ESC(n.nhan||'Thẻ')}</span><h3>${F(n.tieu)}</h3>${(n.loi||[]).map(p=>`<p>${F(p)}</p>`).join('')}${n.sgk?`<p class="bt-sgk">SGK: ${F(n.sgk)}</p>`:''}`};
   function open(){const old=stage.querySelector('.bt-scr:not(.out):not(.view)');if(old){old.classList.add('out');setTimeout(()=>old.remove(),300)}
     const d=document.createElement('section');d.className='bt-scr';stage.appendChild(d);return d}
-  const face=e=>`url(/cherry/${e}.webp)`;
+  // Mặt Cherry giống khung chat màn câu lấy sao (client/chat.js chatFace): cùng ảnh, khung SVG cắt vùng mặt
+  const face=e=>typeof CHERRY_IMG==='object'&&CHERRY_IMG[e]||`/cherry/${e}.webp`;
   async function play(i){if(dead)return;
     const s=SC[i];cur=i;setPh(s.nhip==null?NH.length:s.nhip);if(s.dai)setStrip(s.dai);back.disabled=i===0;
     VU[i]={ten:s.ten,sai:0,t0:Date.now()};
     const d=open();busy();
-    d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}<div class="bt-say"><div class="bt-av"></div><div class="bt-bs"></div></div><div class="bt-body"></div>`;
+    d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}<div class="bt-say"><div class="bt-av"><svg viewBox="9.6 18.3 71 71"><image width="100" height="100"/></svg></div><div class="bt-bs"></div></div><div class="bt-body"></div>`;
     const av=d.querySelector('.bt-av'),bs=d.querySelector('.bt-bs'),body=d.querySelector('.bt-body');
-    for(const [e,h] of s.noi||[]){if(dead)return;av.style.backgroundImage=face(e);
+    for(const [e,h] of s.noi||[]){if(dead)return;av.querySelector('image').setAttribute('href',face(e));
       const b=document.createElement('div');b.className='bt-bub dots';b.innerHTML='<i></i><i></i><i></i>';bs.appendChild(b);
       await sleep(Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);await sleep(200)}
     if(dead)return;
