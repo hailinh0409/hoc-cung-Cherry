@@ -65,6 +65,10 @@ js = js.slice(0, a) + js.slice(b + 5);
 // Công cụ giáo viên: file riêng public/gv.js, chỉ tải khi thầy đăng nhập (client/app.js loadGV). Máy học sinh không tải.
 const gv = transformSync(gvSource(), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '/*@@GV@@*/', '');
+// iPhone 8 iOS 16 (06/12/2026): mã app nằm trong khối { … } có eval (nạp gv.js, luyen-tap.js, hm…) thì Safari 16 tra sai
+// phạm vi biến ("Can't find variable: SESS") và kẹt ở màn chào. Bọc bằng hàm (function(){ … })() thay cho khối trần.
+js = must(js, '<script>\n{\n', '<script>\n(function(){\n');
+{ const e = js.lastIndexOf('}\n</script>'); if (e < 0) throw new Error('Không tìm thấy cuối khối mã app'); js = js.slice(0, e) + '})();\n</script>' + js.slice(e + 11); }
 js = must(js, '@@GVV@@', createHash('sha1').update(gv).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/gv.js', import.meta.url), gv);
 // Đấu 1–1 (client/dau.js + dau.css): file riêng public/dau.js, chỉ tải khi em mở Đấu 1–1 (client/app.js loadDau)
