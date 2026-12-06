@@ -41,3 +41,13 @@ test('câu chưa có kịch bản vẫn là một ý (Cherry đưa đề, em xin
   const ys = otl.otlYs([{ stem: 'a', hints: ['h'] }, { stem: 'b', guide: '\\cau{a)}{x}\\buocgiai{m}{n}{p}\\cau{b)}{y}\\buocgiai{m}{n}{p}' }], parseGiaiMau);
   assert.deepEqual(ys.map(y => y.key + ' ' + y.lab), ['0.0 1', '1.0 a', '1.1 b']);
 });
+
+test('mọi đề tự luận (không riêng Chuyên Toán) mở mục lục ý; đề đã làm trọn kiểu cũ không cộng XP lần nữa (thầy chốt 06/12/2026)', () => {
+  const app = fs.readFileSync(new URL('../client/app.js', import.meta.url), 'utf8');
+  const de = app.slice(app.indexOf('function tlDe('), app.indexOf('function tlY('));
+  assert.match(de, /return tlY\(t,lab\);\s*\}/);
+  assert.doesNotMatch(de, /renderOnTL/);
+  const y = app.slice(app.indexOf('function tlY('), app.indexOf('function tlDeGiay('));
+  assert.match(y, /cu:1/);
+  assert.match(y, /again=gv\|\|!!d\[r\.key\]\|\|!!\(P\.otl\[t\.id\]\|\|\{\}\)\.cu/);
+});
