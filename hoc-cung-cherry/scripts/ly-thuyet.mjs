@@ -1,0 +1,128 @@
+// Lý thuyết bậc thang (thầy chốt 06/12/2026, PR #134): đọc và soát các file ly-thuyet/<mã bài>.js.
+// Dùng cho scripts/build-app.mjs (build dừng nếu file có lỗi), scripts/kiem-ly-thuyet.mjs và tests/ly-thuyet.test.mjs.
+// Cú pháp: docs/ly-thuyet-bac-thang/cu-phap.md. Bộ máy chạy: client/bac-thang.js.
+import { readdirSync } from 'node:fs';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+export const LY_DIR = fileURLToPath(new URL('../ly-thuyet/', import.meta.url));
+export const QUA = ['tao', 'dau', 'cherry', 'chuoi', 'cam', 'nho', 'le', 'dua'];
+export const MAT = ['chao', 'khen', 'y-tuong', 'suy-nghi', 'dong-vien', 'vui', 'ngac-nhien', 'buon-tiec', 'co-len', 'an-mung', 'chi-tay', 'thi-tham', 'doc-sach', 'hoi-hop', 'tam-biet'];
+export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'xong'];
+
+// Soát chữ: $ phải chẵn, không dùng lệnh LaTeX (dấu \), biểu tượng :…: phải có thật
+function chu(s, noi, loi) {
+  if (typeof s !== 'string') { loi.push(`${noi}: phải là chữ`); return; }
+  if ((s.match(/\$/g) || []).length % 2) loi.push(`${noi}: số dấu $ lẻ (thiếu dấu đóng chữ toán): ${s}`);
+  if (s.includes('\\')) loi.push(`${noi}: có dấu \\ (file lý thuyết không dùng lệnh LaTeX, gõ thẳng kí hiệu ∈ ∉ ℕ …): ${s}`);
+  for (const m of s.matchAll(/:([a-z]+):/g)) if (!QUA.includes(m[1]) && !/^\d/.test(m[1])) loi.push(`${noi}: không có biểu tượng :${m[1]}: (có: ${QUA.join(', ')})`);
+  if ((s.match(/\[\[/g) || []).length !== (s.match(/\]\]/g) || []).length) loi.push(`${noi}: [[ và ]] không khớp`);
+}
+const viTri = (k, n) => Number.isInteger(k) && k >= 0 && k < n;
+const ptV = p => { const m = /^:(\w+):$/.exec(p); return m ? m[1] : String(p); };
+
+function soatMan(T, s, noi, loi, laDe = false) {
+  if (!s || typeof s !== 'object') { loi.push(`${noi}: không phải màn`); return; }
+  if (!s.ten) loi.push(`${noi}: thiếu ten (tên màn, hiện trong bảng chỗ vướng)`);
+  if (s.nhip != null && !viTri(s.nhip, (T.nhip || []).length)) loi.push(`${noi}: nhip ${s.nhip} ngoài khoảng 0…${(T.nhip || []).length - 1}`);
+  if (s.can && !(T.can && T.can[s.can])) loi.push(`${noi}: căn cứ "${s.can}" chưa có trong can`);
+  if (s.soTay && !(T.the && T.the[s.soTay])) loi.push(`${noi}: soTay "${s.soTay}" chưa có trong the`);
+  for (const k of ['dai', 'daiSau']) if (s[k]) for (const [kk, v] of Object.entries(s[k])) {
+    if (!(T.dai || []).some(d => d[0] === kk)) loi.push(`${noi}: ${k}.${kk} không có trong dai`);
+    chu(v, `${noi} ${k}.${kk}`, loi);
+  }
+  (s.noi || []).forEach(([mat, h], j) => { if (!MAT.includes(mat)) loi.push(`${noi} noi[${j}]: không có nét mặt "${mat}"`); chu(h, `${noi} noi[${j}]`, loi); });
+  const B = s.lam || { loai: 'the' }, tap = k => { if (!(T.tap && T.tap[k])) { loi.push(`${noi}: tập "${k}" chưa có trong tap`); return null; } return T.tap[k].pt.map(ptV); };
+  if (!LOAI.includes(B.loai)) { loi.push(`${noi}: loại màn "${B.loai}" không có (có: ${LOAI.join(', ')})`); return; }
+  if (B.bac != null && ![1, 2, 3].includes(B.bac)) loi.push(`${noi}: bac phải là 1, 2 hoặc 3`);
+  for (const k of ['xong', 'hoi', 'giai', 'nut']) if (B[k] != null) chu(B[k], `${noi} ${k}`, loi);
+  const L = B.loai;
+  if (L === 'the') { if (!(T.the && T.the[B.the])) loi.push(`${noi}: thẻ "${B.the}" chưa có trong the`); if (B.hop) tap(B.hop); }
+  if (L === 'gio') {
+    for (const k of [...(B.qua || []), ...(B.dung || [])]) if (!QUA.includes(k)) loi.push(`${noi}: "${k}" không phải biểu tượng quả`);
+    if (!(B.dung || []).length || (B.dung || []).some(k => !(B.qua || []).includes(k))) loi.push(`${noi}: dung phải là các thứ có trong qua`);
+    for (const k of (B.qua || []).filter(k => !(B.dung || []).includes(k))) if (!(B.nhac && B.nhac[k])) loi.push(`${noi}: thiếu nhac cho "${k}" (thứ nhặt nhầm)`);
+  }
+  if (L === 'lac') (B.nhom || []).forEach((g, j) => {
+    if (!viTri(g.la, (g.pt || []).length)) loi.push(`${noi} nhom[${j}]: la ngoài khoảng`);
+    chu(g.tieu, `${noi} nhom[${j}].tieu`, loi); chu(g.vi, `${noi} nhom[${j}].vi`, loi); (g.pt || []).forEach(p => chu(String(p), `${noi} nhom[${j}].pt`, loi));
+  });
+  if (L === 'mau') {
+    const pt = B.tap ? tap(B.tap) : null;
+    if (!(B.buoc || []).length) loi.push(`${noi}: thiếu buoc`);
+    (B.buoc || []).forEach((b, j) => {
+      chu(b.loi, `${noi} buoc[${j}].loi`, loi);
+      if (b.soi != null) { if (!pt) loi.push(`${noi} buoc[${j}]: soi cần lam.tap`); }
+      else chu(b.hien || '', `${noi} buoc[${j}].hien`, loi);
+    });
+  }
+  if (L === 'ghep') {
+    if (!(B.can || []).length || B.can.some(x => !(B.kho || []).includes(x))) loi.push(`${noi}: can phải là các thứ có trong kho`);
+    for (const x of (B.kho || []).filter(x => !(B.can || []).includes(x))) if (!(B.nhac && B.nhac[x])) loi.push(`${noi}: thiếu nhac cho "${x}"`);
+  }
+  if (L === 'dong') {
+    const pt = B.tap ? tap(B.tap) : null;
+    if (!(B.dong || []).length) loi.push(`${noi}: thiếu dong`);
+    (B.dong || []).forEach((r, j) => {
+      const n = `${noi} dong[${j}]`;
+      if (!viTri(r.dung, (r.chon || []).length)) loi.push(`${n}: dung ngoài khoảng`);
+      [r.trai, r.vi, ...(r.chon || [])].forEach(x => chu(x, n, loi)); if (r.phai) chu(r.phai, n, loi);
+      if (r.soi != null && !pt) loi.push(`${n}: soi cần lam.tap`);
+    });
+    if (B.mau) { chu(B.mau.hien, `${noi} mau.hien`, loi); chu(B.mau.loi, `${noi} mau.loi`, loi); if (B.mau.nut) chu(B.mau.nut, `${noi} mau.nut`, loi); if (pt && !pt.includes(String(B.mau.v))) loi.push(`${noi}: mau.v "${B.mau.v}" không có trong tập`); }
+  }
+  if (L === 'chon') {
+    const pa = B.pa || [];
+    if (pa.length < 2) loi.push(`${noi}: cần ít nhất 2 phương án`);
+    if (pa.filter(x => x.dung).length !== 1) loi.push(`${noi}: phải có đúng một phương án dung: true`);
+    pa.forEach((x, j) => { chu(x.h, `${noi} pa[${j}].h`, loi); chu(x.vi, `${noi} pa[${j}].vi`, loi); });
+    if (!B.giai) loi.push(`${noi}: thiếu giai (lời giải khi em sai 2 lần)`);
+    if (B.de) { if (laDe) loi.push(`${noi}: câu dễ hơn không được có câu dễ hơn nữa`); else soatMan(T, B.de, `${noi} (câu dễ hơn)`, loi, true); }
+  }
+  if (L === 'up') {
+    if (B.mat && !(T.the && T.the[B.mat])) loi.push(`${noi}: mat "${B.mat}" chưa có trong the`);
+    let n = 0;
+    (B.doan || []).forEach((p, j) => { if (typeof p === 'string') chu(p, `${noi} doan[${j}]`, loi); else { n++; if (!viTri(p.dung, (p.chon || []).length)) loi.push(`${noi} doan[${j}]: dung ngoài khoảng`); (p.chon || []).forEach(x => chu(x, `${noi} doan[${j}]`, loi)); } });
+    if (!n) loi.push(`${noi}: thẻ úp cần ít nhất một chỗ trống`);
+  }
+  if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
+}
+
+// Soát một file đã nạp. ten: tên file không đuôi (phải trùng mã bài). Trả về danh sách lỗi (rỗng là đạt).
+export function soatLy(d, ten) {
+  const loi = [];
+  if (!d || typeof d !== 'object') return [`${ten}: không có export default`];
+  if (d.bai !== ten) loi.push(`${ten}: bai "${d.bai}" phải trùng tên file`);
+  if (typeof d.hocsinh !== 'boolean') loi.push(`${ten}: thiếu hocsinh (true: học sinh thấy; false: chỉ thầy thấy)`);
+  const ks = Object.keys(d.trams || {});
+  if (!ks.length) loi.push(`${ten}: chưa có trạm nào trong trams`);
+  for (const k of ks) {
+    const T = d.trams[k], noi = `${ten} trạm ${k}`;
+    if (!/^[1-9]\d*$/.test(k)) { loi.push(`${noi}: số trạm phải là 1, 2, 3…`); continue; }
+    if (!T.ten) loi.push(`${noi}: thiếu ten`);
+    if (!Array.isArray(T.nhip) || !T.nhip.length) loi.push(`${noi}: thiếu nhip (tên các nhịp trên thanh trên)`);
+    for (const [kk, n] of Object.entries(T.the || {})) { chu(n.tieu, `${noi} the.${kk}.tieu`, loi); (n.loi || []).forEach(p => chu(p, `${noi} the.${kk}.loi`, loi)); if (n.sgk) chu(n.sgk, `${noi} the.${kk}.sgk`, loi); }
+    for (const [kk, s] of Object.entries(T.tap || {})) if (!s.ten || !(s.pt || []).length) loi.push(`${noi} tap.${kk}: cần ten và pt`);
+    for (const [kk, c] of Object.entries(T.can || {})) chu(c, `${noi} can.${kk}`, loi);
+    const man = T.man || [];
+    if (!man.length) loi.push(`${noi}: chưa có màn nào`);
+    man.forEach((s, j) => soatMan(T, s, `${noi} màn ${j + 1}`, loi));
+    if (man.length && (man.at(-1).lam || {}).loai !== 'xong') loi.push(`${noi}: màn cuối phải là loai: 'xong' (nút vào câu lấy sao)`);
+    if (man.slice(0, -1).some(s => (s.lam || {}).loai === 'xong')) loi.push(`${noi}: chỉ màn cuối là loai: 'xong'`);
+  }
+  return loi;
+}
+
+// Nạp mọi file ly-thuyet/*.js; có lỗi thì ném lỗi (build dừng). Trả về [{bai, hocsinh, trams}]
+export async function docLyThuyet({ nem = true } = {}) {
+  let tep = [];
+  try { tep = readdirSync(LY_DIR).filter(f => /^[\w-]+\.js$/.test(f)).sort(); } catch { return []; }
+  const ra = [], loi = [];
+  for (const f of tep) {
+    const ten = f.slice(0, -3), d = (await import(pathToFileURL(LY_DIR + f).href)).default;
+    const l = soatLy(d, ten);
+    loi.push(...l);
+    if (!l.length) ra.push(d);
+  }
+  if (loi.length && nem) throw new Error('File lý thuyết có lỗi:\n- ' + loi.join('\n- '));
+  return nem ? ra : { ra, loi };
+}

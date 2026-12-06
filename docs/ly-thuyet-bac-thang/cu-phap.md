@@ -1,0 +1,107 @@
+# Soạn lý thuyết bậc thang (file lý thuyết riêng, không dùng LaTeX)
+
+Thầy chốt 06/12/2026 (PR #134): phần **học lý thuyết** của trạm viết thành file dữ liệu riêng cho mỗi bài. **Câu lấy sao và bài tập vẫn ở file `.tex`** (`hoc-cung-cherry/ngan-hang/tram/lop<N>/<mã bài>.tex`) như cũ.
+
+- File: `hoc-cung-cherry/ly-thuyet/<mã bài>.js`, ví dụ `k6-b1.js`. Mẫu đầy đủ: [k6-b1.js](../../hoc-cung-cherry/ly-thuyet/k6-b1.js).
+- Bài có file này: trạm nào có trong file thì phần học chạy kiểu bậc thang. Học xong, em làm câu lấy sao của trạm như cũ.
+- Trạm không có trong file vẫn học kiểu cũ từ `.tex`.
+- Soát trước khi đẩy: `cd hoc-cung-cherry && node scripts/kiem-ly-thuyet.mjs`. Lệnh in từng lỗi kèm trạm, màn. Build cũng dừng nếu file có lỗi.
+
+## Cách dạy: bậc thang có lưới đỡ
+
+Mục tiêu: **học sinh trung bình cũng hiểu**. Mỗi ý mới đi ba bậc:
+
+1. **① Cherry làm mẫu** (`mau`, hoặc `dong` có `mau`): em xem từng bước, chỉ bấm "Bước tiếp".
+2. **② Làm cùng** (`ghep`, `dong` có `bac: 2`): Cherry làm sẵn một phần, em làm phần còn lại; sai thì Cherry soi giúp.
+3. **③ Tự làm** (`chon`, `dong` có `bac: 3`). Sai lần 1 thì có gợi ý. Sai lần 2 thì hiện lời giải, rồi thêm ngay **một câu dễ hơn** (`de`).
+
+Thứ tự trong một trạm:
+- **Tình huống**: việc thật, đồ vật quen.
+- **Làm quen**: nhiều ví dụ khác loại, có "thứ lạc".
+- **Gọi tên**: thẻ kiến thức, lời thường trước, lời SGK sau.
+- Các bậc ① ② ③ cho từng ý.
+- **Thẻ úp** cuối trạm: tự nhớ lại.
+- Màn `xong`.
+
+**Hình và lời thường đi trước, kí hiệu đi sau.** Mỗi màn chỉ một việc, đủ gọn để không phải cuộn trên điện thoại 390×844.
+
+## Khung file
+
+```js
+export default {
+  bai: 'k6-b1',          // trùng tên file
+  hocsinh: false,        // false: chỉ tài khoản giáo viên thấy bản mới; thầy duyệt xong mới đổi thành true
+  trams: {
+    1: {                 // số trạm như trên bản đồ (1, 2, 3…)
+      ten: 'Nhận ra phần tử của tập hợp',
+      nhip: ['Tình huống', 'Làm quen', 'Cách viết', 'Kí hiệu', 'Tự làm'],  // thanh tiến độ trên cùng (3–5 nhịp, chữ ngắn)
+      dai: [['g', 'Giỏ A'], ['v', 'Cách viết'], ['k', 'Kí hiệu']],          // dải giữ mạch (không bắt buộc), ô lấp dần
+      tap: { A: { ten: 'A', pt: [':tao:', ':dau:', ':cherry:'] } },         // tập hợp để Cherry "soi" từng phần tử
+      the: { th: { nhan: 'Tập hợp', tieu: 'Tập hợp, phần tử', loi: ['…'], sgk: '…' } }, // thẻ kiến thức (Sổ tay)
+      can: { mo: '**Cụ thể trước, kí hiệu sau** (Fyfe 2014)…' },             // căn cứ khoa học, chỉ thầy thấy
+      man: [ /* các màn, màn cuối là { ten, lam: { loai: 'xong' } } */ ],
+    },
+  },
+};
+```
+
+## Chữ trong file
+
+Không dùng lệnh LaTeX (không có dấu `\`). Gõ thẳng kí hiệu: `∈ ∉ ℕ ℕ* ≤ ≥ ≠ × · √ π`.
+
+| Viết | Hiện |
+|---|---|
+| `$A = {1; 3; 5}$` | chữ toán: chữ cái đứng riêng nghiêng (A), số và dấu đứng |
+| `:tao:` | biểu tượng quả. Có: `tao dau cherry chuoi cam nho le dua` |
+| `**thuộc**` | in đậm |
+| `[[…]]` | phần vừa thêm, bật lên (dùng trong các bước làm mẫu) |
+| `@ten` | tên em (bản thầy xem hiện "An") |
+
+Phân số, căn phức tạp chưa có trong bản đầu; cần thì báo Claude thêm.
+
+## Một màn
+
+```js
+{ nhip: 2, can: 'mau', ten: 'Xem mẫu: viết giỏ A', soTay: 'viet',
+  noi: [['chi-tay', 'Giờ tớ viết giỏ **A** ra giấy. Cậu xem tớ làm từng bước nhé!']],
+  lam: { loai: 'mau', buoc: [ … ] },
+  dai: { … }, daiSau: { v: '$A={$:tao:;:dau:;:cherry:$}$' } }
+```
+
+- `ten`: tên màn. Tên này hiện trong bảng "chỗ vướng" của thầy.
+- `nhip`: vị trí nhịp, đếm từ 0.
+- `can`: khóa căn cứ.
+- `noi`: lời Cherry, mỗi lời một cặp `[nét mặt, lời]`.
+  - Nét mặt có: `chao khen y-tuong suy-nghi dong-vien vui ngac-nhien buon-tiec co-len an-mung chi-tay thi-tham doc-sach hoi-hop tam-biet`.
+  - Lời ngắn, tối đa khoảng 2 dòng.
+- `soTay`: thẻ bay vào Sổ tay khi xong màn.
+- `dai` / `daiSau`: lấp ô trên dải giữ mạch. `dai` lấp khi vào màn, `daiSau` khi xong màn.
+
+## Các loại màn (`lam.loai`)
+
+| loai | Dùng khi | Trường |
+|---|---|---|
+| `gio` | Tình huống: nhặt đúng thứ vào giỏ | `ten`, `qua` (mọi quả trên bàn), `dung` (quả phải nhặt), `nhac` {quả nhặt nhầm: lời nhắc}, `nut`, `xong` |
+| `lac` | Tìm thứ lạc nhóm | `nhom` [{`tieu`, `pt`, `la` (vị trí thứ lạc, từ 0), `vi`}], `xong` |
+| `the` | Thẻ kiến thức | `the` (khóa thẻ), `moi` (nhãn "Thẻ mới"), `hop` (khóa tập: vẽ hộp có nhãn "phần tử") |
+| `mau` | ① Cherry làm mẫu | `tap` (nếu cần soi), `buoc` [{`hien`, `loi`} hoặc {`soi`: giá trị, `loi`}] |
+| `ghep` | ② Ghép phần tử vào ngoặc | `ten`, `can` (thứ phải chọn, theo thứ tự), `kho` (các ô), `nhac` {ô sai: lời}, `xong` |
+| `dong` | Chọn trên từng dòng, chấm ngay | `bac`, `tap`, `dong` [{`trai`, `phai`, `chon`, `dung`, `soi`, `vi`}], `mau` {`v`, `hien`, `loi`} |
+| `chon` | Trắc nghiệm | `bac`, `hoi`, `pa` [{`h`, `dung`, `vi`}], `cot2`, `chac`, `giai`, `nhan`, `de` |
+| `up` | Thẻ úp cuối trạm | `tieu`, `doan` (chữ và chỗ trống {`chon`, `dung`}), `mat` (thẻ hiện khi lật) |
+| `xong` | Màn cuối | `nut` (mặc định "Làm câu lấy sao ›") |
+
+Chi tiết một số trường:
+- **`dong`, `phai`:** có `phai` thì nút chọn đứng giữa `trai` và `phai` (ví dụ `:dau: [∈ | ∉] A`). Không có `phai` thì nút đứng cuối dòng, dùng cho kiểu "Ai nói sai?": An: $4 ∈ C$ [Đúng | Sai].
+- **`dong`, `soi`:** khi em chọn sai, Cherry soi từng phần tử của `tap` tới giá trị này.
+- **`chon`, `chac`:** thêm bước hỏi em "Chắc chắn / Đoán thôi".
+- **`chon`, `vi`:** mỗi phương án sai phải có `vi` nói rõ vì sao sai.
+- **`chon`, `de`:** một màn `chon` dễ hơn cùng ý, chỉ chèn vào khi em có lần sai. Câu dễ hơn không có `de` nữa.
+
+## Quy tắc soạn
+
+- Bám SGK Kết nối tri thức: đúng bài, đúng phạm vi. Câu chữ của mình, không chép nguyên văn; lời SGK để ở `sgk` của thẻ.
+- Mỗi ý mới phải đủ ba bậc trước khi em tự làm. Ý khó thì bậc ② làm hai lượt.
+- Mỗi màn `chon` tự làm có `nhan` (tên ý), để màn cuối nhắc em ôn đúng ý còn sai.
+- Không đụng câu lấy sao trong `.tex`, trừ khi thầy yêu cầu.
+- Thử trên khung 390×844: không màn nào phải cuộn, kể cả khi em chọn sai và hiện lời nhắc.
