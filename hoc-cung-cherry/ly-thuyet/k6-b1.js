@@ -209,7 +209,12 @@ export default {
             { h: '$D = {1; 3; 5}$', dung: true, vi: 'Chuẩn! Bỏ phần viết lặp, mỗi số giữ một lần.' },
             { h: '$D = {5}$', vi: 'Chỉ bỏ phần viết lặp, không bỏ cả phần tử. 1 và 3 vẫn thuộc D.' },
             { h: '$D = {1; 3; 3; 5; 1}$', vi: 'Đây là cách viết sai của Mai mà.' }],
-            giai: 'Mỗi số giữ một lần: $D = {1; 3; 5}$.' } },
+            giai: 'Mỗi số giữ một lần: $D = {1; 3; 5}$.',
+            de: { can: 'tu', ten: 'Câu dễ hơn: bỏ số viết lặp',
+              noi: [['dong-vien', 'Thử tập nhỏ này trước nhé.']],
+              lam: { loai: 'chon', bac: 2, cot2: true, hoi: 'Viết lại cho đúng: ${2; 7; 2}$ là', pa: [
+                { h: '${2; 7}$', dung: true, vi: 'Đúng! Số 2 viết lặp, chỉ giữ một lần.' },
+                { h: '${7}$', vi: 'Số 2 vẫn là phần tử, chỉ bỏ phần viết lặp thôi.' }], giai: 'Số 2 chỉ viết một lần: ${2; 7}$.' } } } },
         { nhip: 4, can: 'cuoi', ten: 'Thẻ úp cuối phần học',
           noi: [['thi-tham', 'Điền lại quy tắc, không nhìn sổ tay nhé!']],
           lam: { loai: 'up', tieu: 'Liệt kê', mat: 'lk', doan: [
@@ -379,7 +384,12 @@ export default {
           lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Số nào thuộc $ℕ$ nhưng **không thuộc** $ℕ*$?', nhan: 'Số 0 và ℕ*', pa: [
             { h: '$0$', dung: true, vi: 'Chuẩn! $0 ∈ ℕ$ nhưng $0 ∉ ℕ*$.' },
             { h: '$1$', vi: '1 khác 0, nên 1 ∈ ℕ*.' }, { h: '$5$', vi: '5 khác 0, nên 5 ∈ ℕ*.' }, { h: '$10$', vi: '10 khác 0, nên 10 ∈ ℕ*.' }],
-            giai: 'Chỉ có số 0: $0 ∈ ℕ$ nhưng $0 ∉ ℕ*$.' } },
+            giai: 'Chỉ có số 0: $0 ∈ ℕ$ nhưng $0 ∉ ℕ*$.',
+            de: { can: 'tu', ten: 'Câu dễ hơn: số 0 và ℕ*',
+              noi: [['dong-vien', 'Nhớ lại: ℕ* là ℕ bỏ đi một số. Số nào nhỉ?']],
+              lam: { loai: 'chon', bac: 2, cot2: true, hoi: '$ℕ* = {1; 2; 3; …}$. Vậy', pa: [
+                { h: '$0 ∉ ℕ*$', dung: true, vi: 'Đúng! Trong ngoặc của ℕ* không có số 0.' },
+                { h: '$0 ∈ ℕ*$', vi: 'Nhìn ngoặc: ℕ* bắt đầu từ 1, không có 0.' }], giai: 'ℕ* bắt đầu từ 1 nên $0 ∉ ℕ*$.' } } } },
         { nhip: 4, can: 'cuoi', ten: 'Thẻ úp cuối bài',
           noi: [['thi-tham', 'Thẻ úp cuối bài, không nhìn sổ tay nhé!']],
           lam: { loai: 'up', tieu: 'ℕ và ℕ*', mat: 's', doan: [
