@@ -16,6 +16,7 @@ Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùn
 - App đang có hai kiểu học lý thuyết: **kiểu chat** (cuộn liền, bật theo khối ở Ngân hàng câu hỏi → Lý thuyết kiểu chat) và **màn theo bước** (thầy duyệt 01/12/2026, luật mỗi màn vừa 390×844 không cuộn; 43 bài trạm trong `MAN_BUOC`, `client/tram.js`). Bản chat của trạm mẫu đi ngược luật 01/12, Claude đã báo thầy (06/12/2026).
 - Thầy yêu cầu dựng **kiểu lai** (06/12/2026) để so với bản chat: màn theo bước nhưng giữ mạch (dải Bản tin, Sổ tay, nút xem lại).
 - Thầy hỏi cách học lý thuyết Toán có căn cứ khoa học, rồi giao làm thử trên Bài 1 Toán 7 (06/12/2026): Claude làm Trạm 2 "Biểu diễn số hữu tỉ trên trục số", mỗi màn một cách, có dòng "Căn cứ" bật tắt được.
+- Thầy nhận xét (06/12/2026): "Cách học lý thuyết cũ toàn đọc chữ, cách học mới có vẻ ổn" — đồng ý hướng Trạm 2 (lai + các cách học có căn cứ); chưa chốt riêng bỏ kiểu chat.
 - Khuôn 4 nhịp cho mỗi trạm (đề xuất, chờ thầy duyệt qua trạm mẫu): **Tình huống** (hỏi một câu) → **Em thử** (đoán, làm có dẫn dắt) → **Hiểu** (Cherry giải thích vì sao, rồi thẻ kiến thức ngắn) → **Tự làm** (rồi quay lại trả lời câu mở bài). Cherry không hỏi điều chưa dạy; câu đã hỏi phải có lời đáp.
 
 ## Đã xong (đã commit)
