@@ -107,7 +107,7 @@ Máy chủ chỉ cho `tier` tăng khi gói gửi lên có một bản ghi mới 
 - `n` = `PROMO_N` (12), `pc` ≥ `promoPass(to)` × 100, từ Bạch Kim `ok3` ≥ 2 (hoặc bằng `n3` nếu đề ít câu mức 3);
 - thời gian làm `sec` ≥ 12 câu × 15 giây (3 phút) và ≤ thời gian cả bài;
 - thanh tiến trình đã đầy trước đó (`barFull` với dữ liệu cũ của máy chủ);
-- số lần thi trong ngày (máy chủ tự đếm, không tin `P.pr`) ≤ `PROMO_PER_DAY`.
+- em không đang phải nghỉ thi (`promoNghi`, mục 7).
 
 Không thỏa thì giữ bậc cũ (như hiện nay máy chủ đã giữ khi vượt mốc).
 
@@ -116,3 +116,11 @@ Lý do: chặn được việc sửa bừa dữ liệu để lên bậc mà khô
 Việc mã cần làm:
 - `promoFinish` (`client/app.js`): ghi thêm `sec` (thời gian làm) vào bản ghi `P.prh`.
 - `sanitize` (`lib/validate.js`): kiểm tra như trên trước khi chấp nhận `tier` mới; đếm lượt thi trong ngày ở trường riêng của máy chủ (ví dụ `_prd = {d, n}`); kiểm thử trong `tests/rank.test.mjs` (gửi `tier` cao hơn không kèm bản ghi → giữ bậc; bản ghi `pc` thấp → giữ bậc; 3 lần thi một ngày → lần 3 không được).
+
+## 7. Bỏ trần 2 lần thi thăng hạng mỗi ngày, chặn em cày (chốt 07/12/2026)
+
+- Thi bài kiểm tra thăng hạng **không giới hạn số lần mỗi ngày**.
+- Chặn em cày (trượt mãi mà vẫn thi tiếp, dùng hết câu mới của kho): **trượt 2 lần liên tiếp** khi thi lên cùng một bậc, hoặc **trượt nặng** (điểm bài thiếu mức đạt từ 20 điểm % trở lên, vd lên Bạc cần 60% mà được ≤ 40%), thì **nghỉ thi thăng hạng đến hôm sau**.
+- Chuỗi trượt tính qua các ngày: đã trượt 2 lần liên tiếp thì từ đó mỗi ngày chỉ thi được 1 lần, đến khi đạt. Thi đạt (lên bậc) là xoá chuỗi; thi lên bậc mới đếm lại từ đầu.
+- Giữ như cũ: trượt thì thanh lùi 20 điểm, làm lại câu sai của bài, đánh cho đầy thanh mới thi lại; bài cần ≥ 8/12 câu mới.
+- Mã: `promoNghi` trong `hoc-cung-cherry/lib/rank.js` (đọc lịch sử thi `P.prh`), máy chủ chặn ở `lib/thi-dau.js` (`taoTran`), màn Thi đấu hiện hộp "Hôm nay em nghỉ thi, mai thi tiếp nhé".

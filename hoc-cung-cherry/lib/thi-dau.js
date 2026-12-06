@@ -14,7 +14,7 @@ import { lopVaoTran, lopGiuCho, lopTraCho, lopNop } from './phong-lop.js';
 import { khoKhoi, rutDon } from './rut-de.js';
 import { ghiHoSo } from './ho-so.js';
 import {
-  RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, PROMO_PER_DAY, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
+  RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, promoNghi, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
   promoMix, qGiay, chamCau, tinhTran, tinhPromo, tlOf, deTranh, docGap, viGap, SAI_GIU
 } from './rank.js';
 
@@ -117,8 +117,9 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   if (kind === 'promo') {
     to = tier + 1;
     if (to > TOP || !barFull(tier, P.lp)) throw loi('Chưa đủ điều kiện làm bài kiểm tra thăng hạng.');
-    const pr = P.pr || {};
-    if (acc.role === 'student' && pr.d === vnDay(now) && (pr.n || 0) >= PROMO_PER_DAY) throw loi('Hôm nay em đã thi thăng hạng đủ số lần rồi.');
+    // Không giới hạn số lần mỗi ngày; trượt liên tiếp hoặc trượt nặng thì nghỉ đến hôm sau (lib/rank.js promoNghi)
+    const nghi = acc.role === 'student' && promoNghi(P.prh, to, vnDay(now));
+    if (nghi) throw loi(nghi.ly === 'lien' ? `Em đã trượt ${nghi.n} lần liên tiếp. Hôm nay em ôn lại câu sai, mai thi tiếp nhé.` : 'Bài vừa rồi em còn thiếu nhiều so với mức đạt. Hôm nay em ôn lại câu sai, mai thi tiếp nhé.');
     want = promoMix(to);
   } else want = RANK_BY_TIER[tier] || RANK_PICK;
   if (ph) want = ph.mix;
