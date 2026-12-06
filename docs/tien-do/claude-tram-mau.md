@@ -18,6 +18,8 @@ Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùn
 - Thầy hỏi cách học lý thuyết Toán có căn cứ khoa học, rồi giao làm thử trên Bài 1 Toán 7 (06/12/2026): Claude làm Trạm 2 "Biểu diễn số hữu tỉ trên trục số", mỗi màn một cách, có dòng "Căn cứ" bật tắt được.
 - Thầy nhận xét (06/12/2026): "Cách học lý thuyết cũ toàn đọc chữ, cách học mới có vẻ ổn" — đồng ý hướng Trạm 2 (lai + các cách học có căn cứ); chưa chốt riêng bỏ kiểu chat.
 - Thầy giao (06/12/2026): bài toàn lý thuyết và bài hình học phẳng cần cách tiếp cận khác nhau; làm thử trên artifact màn "Vị trí tương đối của đường thẳng và đường tròn" (Toán 9 Bài 16 Trạm 1).
+- Thầy đặt mục tiêu (06/12/2026): tìm cách học lý thuyết mà **cả học sinh trung bình cũng hiểu**. Claude đề xuất "bậc thang có lưới đỡ": làm mẫu → làm cùng → tự làm, bước nhỏ, sai thì xuống bậc (gợi ý → câu dễ hơn → ôn kiến thức nền), hình và lời thường trước kí hiệu, bớt chữ, qua ý khi thành thạo; thử với học sinh trung bình thật.
+- Thầy chốt hướng (06/12/2026): làm chuẩn thì **bắt đầu lý thuyết từ lớp 6**.
 - Khuôn 4 nhịp cho mỗi trạm (đề xuất, chờ thầy duyệt qua trạm mẫu): **Tình huống** (hỏi một câu) → **Em thử** (đoán, làm có dẫn dắt) → **Hiểu** (Cherry giải thích vì sao, rồi thẻ kiến thức ngắn) → **Tự làm** (rồi quay lại trả lời câu mở bài). Cherry không hỏi điều chưa dạy; câu đã hỏi phải có lời đáp.
 
 ## Đã xong (đã commit)
