@@ -97,8 +97,9 @@ const BT_CSS=`
 .bt-sbox>b{position:absolute;left:12px;top:-15px;background:var(--blu);color:#fff;border-radius:10px;padding:1px 10px;font:800 14px Nunito,system-ui,sans-serif}
 .bt-sbox .el{display:flex;flex-direction:column;align-items:center;font:800 12.5px Nunito,system-ui,sans-serif;color:#1f5fb3}
 .bt-sbox .bt-ic{width:42px;height:42px}
-.bt-big{font:400 30px/1.3 "NewCM Toan","STIX Two Math",serif;text-align:center;padding:12px 4px;min-height:66px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px}
-.bt-big .bt-m{font-size:1em}
+.bt-big{font:400 23px/1.4 var(--nd-phong,system-ui),system-ui,sans-serif;text-align:center;padding:12px 4px;min-height:66px;box-sizing:border-box;align-content:center}
+.bt-big .bt-m{font-size:1.3em}
+.bt-big .bt-fill{font-family:"NewCM Toan","STIX Two Math","Cambria Math",serif;font-size:1.3em}.bt-big .bt-fill .bt-m{font-size:1em}
 .bt-big .bt-ic{width:34px;height:34px;vertical-align:-.3em}
 .bt-nw{display:inline-block;animation:bt-pop .45s both}
 .bt-cap{text-align:center;background:var(--blubg);color:#1f5fb3;border-radius:14px;padding:8px 10px;font-size:17px;min-height:46px}
@@ -115,8 +116,8 @@ const BT_CSS=`
 .bt-pool button.gone{visibility:hidden}.bt-pool button.no{border-color:#e9b9a0;background:var(--badbg);color:#9a5a3c;text-decoration:line-through}
 .bt-rows{display:flex;flex-direction:column;gap:7px}
 .bt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:14px;padding:4px 6px 4px 10px;background:#faf6ee}
-.bt-row .lf{font-size:20px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.bt-row .lf .bt-ic{width:28px;height:28px;vertical-align:0}
+.bt-row .lf{font-size:20px;line-height:1.5;flex:1;min-width:0}.bt-row .lf .bt-gb{display:inline-flex;vertical-align:middle;margin:2px 0}
+.bt-row .lf .bt-ic{width:28px;height:28px;vertical-align:-7px}
 .bt-row.ok{background:var(--grnbg)}
 .bt-gb{display:flex;gap:6px}
 .bt-gb button{font:800 16px Nunito,system-ui,sans-serif;border:2px solid var(--line);border-bottom-width:3px;background:#fff;border-radius:12px;padding:2px 10px;min-height:44px;min-width:52px;cursor:pointer;color:var(--ink)}

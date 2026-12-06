@@ -126,3 +126,34 @@ export async function docLyThuyet({ nem = true } = {}) {
   if (loi.length && nem) throw new Error('File lý thuyết có lỗi:\n- ' + loi.join('\n- '));
   return nem ? ra : { ra, loi };
 }
+
+// Cảnh báo (không chặn build): các chỗ hay sót khi soạn, rút từ Bài 1 Toán 6 (06/12/2026).
+// Dùng trong scripts/kiem-ly-thuyet.mjs để soát bài Gemini soạn (docs/ly-thuyet-bac-thang/ke-hoach-gemini.md).
+const tron = s => String(s || '').replace(/\$|\*\*|\[\[|\]\]|:[a-z]+:/g, '').replace(/@ten/g, 'Bình');
+export const LOI_DAI = 110; // lời Cherry dài hơn: dễ quá 2 dòng trên điện thoại
+export function canhBaoLy(d, ten, texTram = null) {
+  const cb = [];
+  if (!d || !d.trams) return cb;
+  for (const [k, T] of Object.entries(d.trams)) {
+    const noi = `${ten} trạm ${k}`, man = T.man || [], cuoi = (T.nhip || []).length - 1;
+    if (texTram && texTram[k - 1] && T.ten !== texTram[k - 1]) cb.push(`${noi}: tên "${T.ten}" khác tên trạm trong .tex "${texTram[k - 1]}"`);
+    if (man.length > 16) cb.push(`${noi}: ${man.length} màn, dài quá (nên 10–15)`);
+    if (man.length && man.length < 8) cb.push(`${noi}: ${man.length} màn, có thể thiếu bậc (nên 10–15)`);
+    const tuLam = man.filter(s => s.nhip === cuoi && (s.lam || {}).loai === 'chon');
+    if (tuLam.length > 1) cb.push(`${noi}: nhịp cuối có ${tuLam.length} câu tự làm, thầy chốt chỉ 1 câu (câu lấy sao làm phần còn lại)`);
+    if (!man.some(s => (s.lam || {}).loai === 'up')) cb.push(`${noi}: chưa có thẻ úp cuối trạm (loai: 'up')`);
+    man.forEach((s, j) => {
+      const m = `${noi} màn ${j + 1} (${s.ten || '?'})`, L = s.lam || {};
+      for (const [, h] of s.noi || []) if (tron(h).length > LOI_DAI) cb.push(`${m}: lời Cherry ${tron(h).length} kí tự, nên ≤ ${LOI_DAI} (≤ 2 dòng)`);
+      if (L.loai === 'chon' && L.chac) {
+        if (!L.nhan) cb.push(`${m}: câu tự làm thiếu nhan (tên ý, để màn cuối nhắc ôn)`);
+        if (!L.de) cb.push(`${m}: câu tự làm chưa có de (câu dễ hơn khi em sai)`);
+      }
+    });
+  }
+  return cb;
+}
+// Tên các trạm trong file .tex của bài (theo thứ tự), để đối chiếu với file lý thuyết
+export function tenTramTex(texSrc) {
+  return [...String(texSrc).matchAll(/\\begin\{tram\}\{([^}]*)\}/g)].map(m => m[1].trim());
+}

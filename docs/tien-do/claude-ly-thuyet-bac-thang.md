@@ -42,12 +42,20 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
 - [x] Cherry nguyên người 84px, bóng chat viền xám có đuôi, giống `.mb-talk` ở màn câu lấy sao.
   - Bộ máy: chữ toán in nghiêng đúng cả sát chữ Việt, ℕ* có dấu sao trên; khay nhiều quả tự xuống dòng; dải giữ mạch hiện ngay từ màn đầu.
 
+- [x] Chuẩn bị cho Gemini soạn hàng loạt (06/12/2026):
+  - Kế hoạch `docs/ly-thuyet-bac-thang/ke-hoach-gemini.md`.
+  - Lời nhắn gửi Gemini `docs/ly-thuyet-bac-thang/loi-nhan-gemini.md`.
+  - Lệnh tạo gói đính kèm `scripts/goi-gemini.mjs <mã bài>`, ghi ra `goi-gemini/<mã bài>.md` (không đưa lên GitHub).
+  - Bộ soát có thêm cảnh báo (`canhBaoLy` trong `scripts/ly-thuyet.mjs`): nhịp cuối quá 1 câu tự làm, thiếu `nhan` hoặc `de`, lời Cherry quá 110 kí tự, tên trạm lệch `.tex`, số màn, thiếu thẻ úp.
+  - Bài 1: thêm câu dễ hơn cho câu tự làm Trạm 2 và Trạm 4, do cảnh báo mới bắt được.
+
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
 - Thầy thử Trạm 1 Bài 1 trên điện thoại thật, bằng tài khoản giáo viên. Thử với vài em trung bình thì cần bật `hocsinh: true` trong `ly-thuyet/k6-b1.js`.
-- Soạn tiếp Bài 2 Toán 6 theo cùng khuôn.
+- Soạn hàng loạt với Gemini theo [kế hoạch](../ly-thuyet-bac-thang/ke-hoach-gemini.md): đợt 0 thử Bài 2 (k6-b2), chờ thầy duyệt kế hoạch và gộp PR này trước.
+- Bộ máy cho các đợt sau (Claude): số mũ và tia số (đợt 2), trục số có số âm (đợt 3), màn có hình vẽ (đợt 4), phân số chồng (đợt 5).
 - Nối "Chắc mà sai" với lịch ôn `lib/srs.js`. Hiện mới ghi vào nhật ký trên máy em.
 
 ## Còn lại
@@ -56,6 +64,8 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
 - [ ] Em thoát giữa chừng thì lần sau học lại từ đầu trạm (khoảng 5–7 phút), chưa nhớ chỗ dừng.
 
 ## File liên quan
+- `docs/ly-thuyet-bac-thang/ke-hoach-gemini.md`, `docs/ly-thuyet-bac-thang/loi-nhan-gemini.md`
+- `hoc-cung-cherry/scripts/goi-gemini.mjs`
 - `AGENTS.md`
 - `docs/ly-thuyet-bac-thang/cu-phap.md`
 - `hoc-cung-cherry/ly-thuyet/k6-b1.js`
@@ -67,7 +77,7 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
 
 ## Cách kiểm tra
 - `node scripts/kiem-ly-thuyet.mjs` → "Không có lỗi".
-- `npm test` → 378/378 đạt (06/12/2026).
+- `npm test` → 379/379 đạt (06/12/2026). Thỉnh thoảng có 1 kiểm thử hỏng ngẫu nhiên, chạy lại thì đạt; chưa tìm ra kiểm thử nào.
 - `public/app.html` 1.000,8 KB, dưới ngân sách 1.006 KB. Bộ máy (34 KB) và nội dung (11 KB) là file riêng, tải khi cần.
 - Chạy thử trên máy:
   - `npm run db:local` nạp D1 cục bộ, rồi `next dev`. Từ 03/12 app dùng Cloudflare D1, `FAKE_DB` trong AGENTS.md mục 3 đã cũ.
