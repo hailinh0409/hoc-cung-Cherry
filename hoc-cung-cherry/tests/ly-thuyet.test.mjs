@@ -1,0 +1,54 @@
+// Lý thuyết bậc thang (PR #134): mọi file ly-thuyet/<mã bài>.js soát đạt; bộ soát bắt được lỗi soạn thường gặp;
+// trạm trong file có thật trong bài .tex (để phần học xong còn câu lấy sao); chữ $…$, :tao: hiện đúng.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { docLyThuyet, soatLy } from '../scripts/ly-thuyet.mjs';
+
+const ds = await docLyThuyet();
+
+test('mọi file lý thuyết soát đạt', () => {
+  assert.ok(ds.length >= 1);
+});
+
+test('trạm có lý thuyết mới có trong bài .tex và có câu lấy sao', () => {
+  const tex = {};
+  const walk = p => statSync(p).isDirectory() ? readdirSync(p).forEach(f => walk(join(p, f))) : /\.tex$/.test(p) && (tex[p.match(/([\w-]+)\.tex$/)[1]] = readFileSync(p, 'utf8'));
+  walk(new URL('../ngan-hang/tram/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'));
+  for (const d of ds) {
+    const src = tex[d.bai];
+    assert.ok(src, `${d.bai}: không thấy ngan-hang/tram/…/${d.bai}.tex`);
+    const n = (src.match(/\\begin\{tram\}/g) || []).length;
+    for (const k of Object.keys(d.trams)) assert.ok(+k <= n, `${d.bai}: trạm ${k} nhưng bài .tex chỉ có ${n} trạm`);
+  }
+});
+
+const mau = () => ({ bai: 'x', hocsinh: false, trams: { 1: { ten: 'T', nhip: ['A'], the: { a: { tieu: 'a' } }, tap: { A: { ten: 'A', pt: ['1', '2'] } },
+  man: [{ ten: 'm', lam: { loai: 'chon', hoi: 'h', giai: 'g', pa: [{ h: '$1 ∈ A$', dung: true, vi: 'v' }, { h: '2', vi: 'v' }] } }, { ten: 'x', lam: { loai: 'xong' } }] } } });
+
+test('file mẫu tối thiểu đạt', () => assert.deepEqual(soatLy(mau(), 'x'), []));
+
+test('bộ soát bắt lỗi soạn thường gặp', () => {
+  const bat = (sua, chu) => { const d = mau(); sua(d.trams[1]); const l = soatLy(d, 'x').join('\n'); assert.match(l, chu); };
+  bat(T => { T.man[0].lam.pa[0].h = '$1 \\in A$'; }, /dấu \\/);              // còn lệnh LaTeX
+  bat(T => { T.man[0].lam.pa[0].h = '$1 ∈ A'; }, /số dấu \$ lẻ/);            // thiếu $ đóng
+  bat(T => { T.man[0].lam.pa[1].dung = true; }, /đúng một phương án/);       // hai đáp án đúng
+  bat(T => { T.man[0].lam.pa[0].h = ':oi:'; }, /không có biểu tượng :oi:/);  // biểu tượng không có
+  bat(T => { T.man[0].noi = [['cuoi-to', 'x']]; }, /nét mặt/);               // nét mặt không có
+  bat(T => { T.man[0].lam.loai = 'keo'; }, /loại màn "keo"/);
+  bat(T => { T.man.pop(); }, /màn cuối phải là loai: 'xong'/);
+  bat(T => { T.man[0].lam = { loai: 'dong', tap: 'B', dong: [{ trai: '1', chon: ['Đúng', 'Sai'], dung: 2, vi: 'v' }] }; }, /tập "B"|dung ngoài khoảng/);
+  bat(T => { T.man[0].lam = { loai: 'gio', ten: 'A', qua: ['tao', 'chuoi'], dung: ['tao'] }; }, /thiếu nhac cho "chuoi"/);
+});
+
+test('bộ máy hiện chữ toán, biểu tượng, in đậm', async () => {
+  globalThis.thIcon = k => `[${k}]`;
+  const src = readFileSync(new URL('../client/bac-thang.js', import.meta.url), 'utf8');
+  const btF = new Function(src + '\nreturn btF;')();
+  assert.equal(btF('$A = {1; x}$'), '<span class="bt-m"><i>A</i> = {1; <i>x</i>}</span>');
+  assert.equal(btF(':dau: $∈ A$'), '[dau] <span class="bt-m">∈ <i>A</i></span>');
+  assert.equal(btF('**thuộc** <b>'), '<b>thuộc</b> &lt;b&gt;');
+  assert.equal(btF('Chào @ten!', 'An'), 'Chào An!');
+  assert.equal(btF('[[$;$]]'), '<span class="bt-nw"><span class="bt-m">;</span></span>');
+});

@@ -119,7 +119,23 @@ function saoPick(t,i){const tr=t.trams[i],all=tr.qs.map((_,k)=>k);let seen=[];tr
 // Học lại trạm (thầy chốt 02/12/2026): trạm chưa qua mà đã trượt từ 2 lượt, vào từ bản đồ thì học lại phần chat từ đầu
 // (mode 'lai'), trừ khi em đã bắt đầu học lại sau lần trượt gần nhất (P.hlt[mã|i] = số lượt trượt lúc bắt đầu học lại): khi đó học tiếp.
 const canHocLaiTram=(t,i)=>{if(GV()||quaOf(t,i))return false;const k=key(t,i),f=(P.fails&&P.fails[k])||0;return f>=2&&((P.hlt&&P.hlt[k])||0)<f};
+/* Lý thuyết bậc thang (thầy chốt 06/12/2026, PR #134): bài có file hoc-cung-cherry/ly-thuyet/<mã bài>.js thì phần học của trạm chạy
+   bộ máy client/bac-thang.js (public/bac-thang.js, tải khi cần), nội dung public/ly/<mã>.json; học xong vào câu lấy sao như cũ (mode 'sao').
+   LY_CO do scripts/build-app.mjs điền: {mã bài: {v: mã băm, t: [trạm có bài mới, đếm từ 0], hs: học sinh thấy}}. hs false: chỉ thầy thấy.
+   Tải lỗi thì chạy phần học kiểu cũ (mode 'cu'). */
+const LY_CO=/*@@LY@@*/{},LY_D={};let BT_P=null;
+const lyCo=(t,i)=>{const c=LY_CO[t.chuong||ALIAS[t.id]];return !!(c&&c.t.indexOf(i)>=0&&(c.hs||GV()))};
+function loadBT(){if(window.__btOK)return Promise.resolve();
+  return BT_P||(BT_P=fetch('/bac-thang.js?v=@@BTV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=bac-thang.js')}).catch(e=>{BT_P=null;throw e}))}
+function batLy(t,i){const ma=t.chuong||ALIAS[t.id],c=LY_CO[ma],body=$('#thBody'),L=lessonOf(t);
+  body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');
+  body.innerHTML='<p style="text-align:center;padding:40px 0;color:#5b7077">Đang tải bài…</p>';
+  Promise.all([loadBT(),LY_D[ma]||(LY_D[ma]=fetch('/ly/'+ma+'.json?v='+c.v).then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.json()}))])
+    .then(([,d])=>{const h=bacThang(body,{tram:d.trams[i+1],bai:ma,i,kick:`${soBai(L)?soBai(L)+' · ':''}Trạm ${i+1}/${nMan(t)}`,ten:GV()?'An':ACC&&ACC.name,acc:ACC&&ACC.id,gv:GV(),
+      onClose:()=>{sfx.tap();journey()},onXong:()=>startTram(t,i,'sao')});body._lectureDispose=()=>{h.huy();body._lectureDispose=null}})
+    .catch(()=>{LY_D[ma]=null;startTram(t,i,'cu')})}
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
+  if(mode==='cu')mode=false;else if(mode!=='sao'&&lyCo(t,i))return batLy(t,i);
   if(mode===false&&canHocLaiTram(t,i))mode='lai';
   if(mode==='lai'&&!GV()){P.hlt=P.hlt||{};P.hlt[key(t,i)]=(P.fails&&P.fails[key(t,i)])||0;save()}
   body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');if(GV())gvSuaNut(t,i);

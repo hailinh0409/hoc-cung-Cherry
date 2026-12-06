@@ -107,6 +107,22 @@ Object.assign(window,{${topNames(cnJs).join(',')}});window.__cnOK=1;
 `, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@CNV@@', createHash('sha1').update(cnOut).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/ca-nhan.js', import.meta.url), cnOut);
+// Lý thuyết bậc thang (06/12/2026, PR #134): bộ máy client/bac-thang.js → public/bac-thang.js (tải khi vào trạm có bài mới, client/tram.js loadBT);
+// nội dung ly-thuyet/<mã bài>.js → public/ly/<mã>.json; bảng LY_CO trong app chỉ ghi bài nào, trạm nào có bài mới (scripts/ly-thuyet.mjs).
+const btJs = R('client/bac-thang.js');
+const btOut = transformSync(btJs + `
+Object.assign(window,{${topNames(btJs).join(',')}});window.__btOK=1;
+`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@BTV@@', createHash('sha1').update(btOut).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/bac-thang.js', import.meta.url), btOut);
+{ const { docLyThuyet } = await import('./ly-thuyet.mjs'), lyDir = new URL('../public/ly/', import.meta.url), co = {};
+  rmSync(lyDir, { recursive: true, force: true }); mkdirSync(lyDir, { recursive: true });
+  for (const d of await docLyThuyet()) {
+    const json = JSON.stringify(d);
+    writeFileSync(new URL(d.bai + '.json', lyDir), json);
+    co[d.bai] = { v: createHash('sha1').update(json).digest('hex').slice(0, 10), t: Object.keys(d.trams).map(k => +k - 1).sort((a, b) => a - b), hs: !!d.hocsinh };
+  }
+  js = must(js, '/*@@LY@@*/{}', JSON.stringify(co)); }
 const hmDir = new URL('../public/hm/', import.meta.url);
 rmSync(hmDir, { recursive: true, force: true }); mkdirSync(hmDir, { recursive: true });
 for (const [f, code] of Object.entries(HM.tep)) writeFileSync(new URL(f + '.js', hmDir), code);
