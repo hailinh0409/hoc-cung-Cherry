@@ -1,6 +1,6 @@
 # Tiến độ: Mọi đề tự luận mở mục lục ý, chat riêng từng ý
 
-- Nhánh: `claude/muc-luc-y-moi-de-tu-luan` · PR: xem PR của nhánh này
+- Nhánh: `claude/muc-luc-y-moi-de-tu-luan` · PR: #135
 - Người đang làm: Claude · Cập nhật lần cuối: 06/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
