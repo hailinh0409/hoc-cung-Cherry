@@ -10,7 +10,7 @@ const btIc=k=>typeof thIcon==='function'?thIcon(k,'bt-ic'):`<i class="bt-ic">${k
 /* Chữ trong file lý thuyết: $…$ là chữ toán (chữ cái đứng riêng thì nghiêng), :tao: là biểu tượng quả, **…** in đậm,
    [[…]] là phần vừa thêm (bật lên, dùng trong các bước làm mẫu), @ten là tên em. Mọi dấu < > & khác hiện đúng như gõ. */
 function btF(s,ten){s=BT_ESC(s).replace(/@ten/g,BT_ESC(ten||'cậu'));
-  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>')+'</span>');
+  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/ℕ\*/g,'ℕ<sup>∗</sup>')+'</span>');
   return s.replace(/\[\[([\s\S]*?)\]\]/g,'<span class="bt-nw">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(BT_QUA,(_,k)=>btIc(k))}
 const btTxt=s=>String(s||'').replace(BT_QUA,'$1').replace(/[$*[\]]/g,''); // chữ trơn (độ dài lời, nhãn đọc màn hình)
 const BT_BAC={1:['① Cherry làm mẫu','bt-b1'],2:['② Làm cùng Cherry','bt-b2'],3:['③ Cậu tự làm','bt-b3']};
@@ -107,7 +107,9 @@ const BT_CSS=`
 .bt-sd .bt-ic{width:30px;height:30px}
 .bt-sd .el{display:inline-block;padding:0 3px;border-radius:8px;transition:background .2s}
 .bt-sd .el.scan{background:#e3eef1}.bt-sd .el.hit{background:#fff3a6;box-shadow:0 0 0 3px #ffd23f}
-.bt-pool{display:flex;justify-content:center;gap:9px;margin-top:10px}
+.bt-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:10px}
+.bt-pool.nhieu button{width:50px;height:50px;font-size:23px}
+.bt-m sup{font-size:.7em;line-height:0}
 .bt-pool button{width:56px;height:56px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;font:400 26px "NewCM Toan","STIX Two Math",serif;color:var(--ink);cursor:pointer}
 .bt-pool button.gone{visibility:hidden}.bt-pool button.no{border-color:#e9b9a0;background:var(--badbg);color:#9a5a3c;text-decoration:line-through}
 .bt-rows{display:flex;flex-direction:column;gap:7px}
@@ -278,7 +280,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   // ② Ghép: Cherry viết sẵn "ten = { }", em chạm lần lượt các phần tử can trong kho; nhac {thứ sai: lời nhắc}
   ghep(body,s){return new Promise(res=>{
     body.innerHTML=`${cardOpen(s.bac||2)}<div class="bt-big"><span class="bt-m"><i>${BT_ESC(s.ten)}</i> = {</span><span class="bt-fill"></span><span class="bt-m">}</span></div>
-     <div class="bt-pool">${s.kho.map(x=>`<button data-x="${BT_ESC(x)}">${F(x)}</button>`).join('')}</div><div class="bt-fb"></div></div>`;
+     <div class="bt-pool${s.kho.length>5?' nhieu':''}">${s.kho.map(x=>`<button data-x="${BT_ESC(x)}">${F(x)}</button>`).join('')}</div><div class="bt-fb"></div></div>`;
     const fill=body.querySelector('.bt-fill'),fb=body.querySelector('.bt-fb'),got=[];dock(s.nut||'Chạm từng phần tử',{dis:1});
     body.onclick=e=>{const b=e.target.closest('.bt-pool button');if(!b||b.disabled||b.classList.contains('gone'))return;const x=b.dataset.x;
       if(s.can.includes(x)&&!got.includes(x)){b.classList.add('gone');got.push(x);am('tap');
@@ -295,7 +297,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     const start=()=>{rows.insertAdjacentHTML('beforeend',s.dong.map(rowH).join(''));
       if(s.mau){body.querySelector('.bt-tag').textContent=BT_BAC[2][0];body.querySelector('.bt-card').className='bt-card '+BT_BAC[2][1]}
       dock(s.nut||`Chọn ở cả ${s.dong.length} dòng`,{dis:1})};
-    if(s.mau){const m=s.mau;dock(`Xem Cherry soi ${btTxt(m.v)}`,{mau:1},async()=>{busy();await scan(body,m.v);if(dead)return;
+    if(s.mau){const m=s.mau;dock(m.nut||(s.tap?`Xem Cherry soi ${btTxt(m.v)}`:'Xem Cherry làm mẫu'),{mau:1},async()=>{busy();if(s.tap)await scan(body,m.v);if(dead)return;
         rows.innerHTML=`<div class="bt-row ok"><span class="lf">${F(m.hien)}</span><span class="rh">${F(m.loi)}</span></div>`;await sleep(500);clearScan(body);start()})}
     else start();
     rows.onclick=async e=>{const b=e.target.closest('.bt-gb button');if(!b||b.disabled||lock)return;const row=b.closest('.bt-row'),r=s.dong[+row.dataset.r];
@@ -346,5 +348,5 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
        <table class="bt-vt">${(hard.length?hard.slice().sort((a,b)=>b.sai-a.sai):vu.slice().sort((a,b)=>b.giay-a.giay).slice(0,3)).slice(0,4).map(v=>`<tr><td>${BT_ESC(v.ten)}</td><td>${v.sai} lần sai</td><td>${v.giay}s</td></tr>`).join('')}</table></div>`:''}`;
     am('ok');dock(s.nut||'Làm câu lấy sao ›',{},()=>{huy();o.onXong&&o.onXong()})}
   function huy(){dead=true;onGo=onGo2=null}
-  play(0);
+  setStrip();play(0);
   return {huy}}

@@ -68,7 +68,7 @@ function soatMan(T, s, noi, loi, laDe = false) {
       [r.trai, r.vi, ...(r.chon || [])].forEach(x => chu(x, n, loi)); if (r.phai) chu(r.phai, n, loi);
       if (r.soi != null && !pt) loi.push(`${n}: soi cần lam.tap`);
     });
-    if (B.mau) { chu(B.mau.hien, `${noi} mau.hien`, loi); chu(B.mau.loi, `${noi} mau.loi`, loi); if (pt && !pt.includes(String(B.mau.v))) loi.push(`${noi}: mau.v "${B.mau.v}" không có trong tập`); }
+    if (B.mau) { chu(B.mau.hien, `${noi} mau.hien`, loi); chu(B.mau.loi, `${noi} mau.loi`, loi); if (B.mau.nut) chu(B.mau.nut, `${noi} mau.nut`, loi); if (pt && !pt.includes(String(B.mau.v))) loi.push(`${noi}: mau.v "${B.mau.v}" không có trong tập`); }
   }
   if (L === 'chon') {
     const pa = B.pa || [];

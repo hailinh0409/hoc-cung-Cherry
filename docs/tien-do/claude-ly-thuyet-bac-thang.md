@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/ly-thuyet-bac-thang` · PR: #134
 - Người đang làm: Claude · Cập nhật lần cuối: 06/12/2026
-- Trạng thái: bản đầu chạy được (Toán 6 Bài 1 Trạm 1, chỉ tài khoản giáo viên thấy), chờ thầy thử trên điện thoại
+- Trạng thái: Toán 6 Bài 1 đủ 4 trạm chạy được (chỉ tài khoản giáo viên thấy), chờ thầy thử trên điện thoại
 
 ## Bắt đầu từ đâu
 Bộ máy bậc thang: `hoc-cung-cherry/client/bac-thang.js`. File này build thành `public/bac-thang.js`, chỉ tải khi em vào trạm có lý thuyết kiểu mới.
@@ -31,13 +31,18 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
   - Tải lỗi thì quay về học kiểu cũ.
 - [x] Bộ soát `scripts/ly-thuyet.mjs`: build dừng nếu file sai. Lệnh `scripts/kiem-ly-thuyet.mjs`, kiểm thử `tests/ly-thuyet.test.mjs`.
 - [x] Hướng dẫn soạn cho Gemini: `docs/ly-thuyet-bac-thang/cu-phap.md`. AGENTS.md mục 5 có dòng trỏ tới.
+- [x] Trạm 2–4 Bài 1 (06/12/2026), tổng 54 màn cho cả bài:
+  - Trạm 2 liệt kê: mẫu chữ số 2026, ghép K từ 1213, soi thứ tự, đếm phần tử, tìm lỗi bạn Mai.
+  - Trạm 3 tính chất: thêm bậc đỡ cho dấu "∣" và đầu mút (4 < x < 8 không lấy 4, 8), làm ngược từ liệt kê sang tính chất.
+  - Trạm 4 ℕ, ℕ*: tách thành 2 thẻ (ℕ rồi ℕ*), mẫu số 0, viết gọn x ∈ ℕ*, câu khép vòng về giỏ A Trạm 1.
+  - Bộ máy: chữ toán in nghiêng đúng cả sát chữ Việt, ℕ* có dấu sao trên; khay nhiều quả tự xuống dòng; dải giữ mạch hiện ngay từ màn đầu.
 
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
 - Thầy thử Trạm 1 Bài 1 trên điện thoại thật, bằng tài khoản giáo viên. Thử với vài em trung bình thì cần bật `hocsinh: true` trong `ly-thuyet/k6-b1.js`.
-- Soạn tiếp Trạm 2–4 Bài 1. Chỗ yếu đã thấy khi soát k6-b1 cũ: trạm 3 (x, dấu "|") ít bậc đỡ, trạm 4 dồn nhiều ý.
+- Soạn tiếp Bài 2 Toán 6 theo cùng khuôn.
 - Nối "Chắc mà sai" với lịch ôn `lib/srs.js`. Hiện mới ghi vào nhật ký trên máy em.
 
 ## Còn lại
@@ -63,9 +68,9 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
   - `npm run db:local` nạp D1 cục bộ, rồi `next dev`. Từ 03/12 app dùng Cloudflare D1, `FAKE_DB` trong AGENTS.md mục 3 đã cũ.
   - Đăng nhập giáo viên `thaylinh`, vào Toán → Khối 6 → Bài 1 → Trạm 1, khung 390×844.
   - Đã cho máy tự bấm qua hết, cố ý chọn sai trước:
-    - 17 màn, gồm 2 câu dễ hơn được chèn;
+    - Trạm 1: 17 màn, gồm 2 câu dễ hơn được chèn; Trạm 2: 23 bước bấm; Trạm 3: 25; Trạm 4: 22;
     - không màn nào phải cuộn;
-    - màn cuối vào đúng 4 câu lấy sao của `.tex`;
+    - màn cuối vào đúng câu lấy sao của `.tex`;
     - không có lỗi console.
 
 ## Lưu ý cho người tiếp quản
