@@ -124,12 +124,6 @@ export default {
               lam: { loai: 'chon', bac: 2, cot2: true, hoi: 'Cho $K = {2; 5}$. Số 5 có trong ngoặc. Vậy', pa: [
                 { h: '$5 ∈ K$', dung: true, vi: 'Đúng! Có trong ngoặc thì dùng ∈.' },
                 { h: '$5 ∉ K$', vi: '∉ là “không thuộc”. Số 5 có trong K mà.' }], giai: 'Có trong ngoặc thì dùng ∈.' } } } },
-        { nhip: 4, can: 'chac', ten: 'Tự làm: chữ cái của HOA',
-          noi: [['suy-nghi', 'Câu cuối nhé!']],
-          lam: { loai: 'chon', chac: true, cot2: true, hoi: '$H$ là tập hợp các chữ cái của từ “HOA”. Chữ nào **không thuộc** $H$?', nhan: 'Chữ cái không thuộc tập hợp', pa: [
-            { h: 'H', vi: 'Chữ H có trong từ “HOA”.' }, { h: 'O', vi: 'Chữ O có trong từ “HOA”.' },
-            { h: 'N', dung: true, vi: 'Chuẩn! Từ “HOA” không có chữ N, nên N ∉ H.' }, { h: 'A', vi: 'Chữ A có trong từ “HOA”.' }],
-            giai: 'Từ “HOA” không có chữ N, nên N ∉ H.' } },
         { nhip: 4, can: 'cuoi', ten: 'Thẻ úp cuối phần học',
           noi: [['thi-tham', 'Nhớ giỏ quả lúc đầu không? Điền lại, không nhìn sổ tay nhé!']],
           lam: { loai: 'up', tieu: 'Tập hợp', mat: 'thuoc', doan: [
@@ -209,21 +203,8 @@ export default {
             { trai: '${2; 4} = {4; 2}$', chon: ['Đúng', 'Sai'], dung: 0, vi: 'Cùng hai phần tử 2 và 4, chỉ khác thứ tự.' },
             { trai: '${1; 2; 3} = {3; 2}$', chon: ['Đúng', 'Sai'], dung: 1, vi: 'Tập thứ hai thiếu số 1.' },
             { trai: '${6; 9} = {9; 6}$', chon: ['Đúng', 'Sai'], dung: 0, vi: 'Cùng hai phần tử 6 và 9.' }] } },
-        { nhip: 4, can: 'chac', ten: 'Tự làm: đếm phần tử',
-          noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
-          lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Tập hợp các chữ số của số $5005$ có mấy phần tử?', nhan: 'Đếm phần tử, chữ số lặp chỉ tính một lần', pa: [
-            { h: '$2$', dung: true, vi: 'Chuẩn! Tập là ${5; 0}$, có 2 phần tử.' },
-            { h: '$4$', vi: 'Số 5005 có 4 chữ số, nhưng 5 và 0 lặp lại. Liệt kê rồi đếm.' },
-            { h: '$1$', vi: 'Còn chữ số 0 nữa đấy.' },
-            { h: '$3$', vi: 'Liệt kê thử: chỉ có 5 và 0.' }],
-            giai: 'Liệt kê: ${5; 0}$, có 2 phần tử.',
-            de: { can: 'tu', ten: 'Câu dễ hơn: liệt kê trước',
-              noi: [['dong-vien', 'Liệt kê ra trước rồi mới đếm nhé.']],
-              lam: { loai: 'chon', bac: 2, cot2: true, hoi: 'Tập các chữ số của $88$ là ${8}$. Tập này có mấy phần tử?', pa: [
-                { h: '$1$', dung: true, vi: 'Đúng! Chỉ có một phần tử là 8.' },
-                { h: '$2$', vi: 'Trong ngoặc chỉ có một số 8 thôi.' }], giai: 'Trong ngoặc có một phần tử: 8.' } } } },
         { nhip: 4, can: 'chac', ten: 'Tự làm: sửa bài của Mai',
-          noi: [['suy-nghi', 'Câu cuối nhé!']],
+          noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
           lam: { loai: 'chon', chac: true, hoi: 'Mai viết $D = {1; 3; 3; 5; 1}$. Bạn ấy viết sai. Viết đúng thì $D$ là', nhan: 'Bỏ phần tử viết lặp', pa: [
             { h: '$D = {1; 3; 5}$', dung: true, vi: 'Chuẩn! Bỏ phần viết lặp, mỗi số giữ một lần.' },
             { h: '$D = {5}$', vi: 'Chỉ bỏ phần viết lặp, không bỏ cả phần tử. 1 và 3 vẫn thuộc D.' },
@@ -326,14 +307,6 @@ export default {
               lam: { loai: 'chon', bac: 2, cot2: true, hoi: '${2; 3} = {x ∣$ $x$ là số tự nhiên, …$}$. Chỗ trống là', pa: [
                 { h: '$1 < x < 4$', dung: true, vi: 'Đúng! Liền trước 2 là 1, liền sau 3 là 4.' },
                 { h: '$2 < x < 3$', vi: 'Dấu < bỏ cả 2 và 3, không còn số nào.' }], giai: 'Liền trước 2 là 1, liền sau 3 là 4.' } } } },
-        { nhip: 4, can: 'chac', ten: 'Tự làm: liệt kê từ tính chất',
-          noi: [['suy-nghi', 'Câu cuối nhé!']],
-          lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Cho $E = {x ∣$ $x$ là số tự nhiên, $6 < x < 10}$. Liệt kê $E$:', nhan: 'Đầu mút của dấu <', pa: [
-            { h: '${7; 8; 9}$', dung: true, vi: 'Chuẩn! Bỏ cả 6 và 10.' },
-            { h: '${6; 7; 8; 9; 10}$', vi: 'Dấu < không lấy hai đầu 6 và 10.' },
-            { h: '${6; 7; 8; 9}$', vi: '$6 < x$ nên không lấy số 6.' },
-            { h: '${7; 8; 9; 10}$', vi: '$x < 10$ nên không lấy số 10.' }],
-            giai: 'Bỏ hai đầu mút: $E = {7; 8; 9}$.' } },
         { nhip: 4, can: 'cuoi', ten: 'Thẻ úp cuối phần học',
           noi: [['thi-tham', 'Nhớ tập B lúc đầu không? Điền lại nhé!']],
           lam: { loai: 'up', tieu: 'Tính chất đặc trưng', mat: 'tc', doan: [
@@ -401,31 +374,12 @@ export default {
           noi: [['vui', 'Tập $E = {x ∈ ℕ* ∣ x < 4}$. Để ý dấu sao! Cậu chạm các phần tử của **E**.']],
           lam: { loai: 'ghep', ten: 'E', kho: ['0', '1', '2', '3', '4'], can: ['1', '2', '3'], nut: 'Chạm các phần tử',
             xong: 'Chuẩn! $E = {1; 2; 3}$.', nhac: { 0: 'ℕ* không có số 0 (để ý dấu sao).', 4: '$x < 4$ thì không lấy số 4.' } } },
-        { nhip: 4, can: 'chac', ten: 'Tự làm: đếm phần tử',
-          noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
-          lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Tập ${x ∈ ℕ ∣ x < 3}$ có mấy phần tử?', nhan: 'ℕ có số 0', pa: [
-            { h: '$3$', dung: true, vi: 'Chuẩn! Tập là ${0; 1; 2}$.' },
-            { h: '$2$', vi: 'ℕ có số 0 đấy, đừng quên!' },
-            { h: '$4$', vi: '$x < 3$ thì không lấy số 3.' }],
-            giai: 'Liệt kê: ${0; 1; 2}$, có 3 phần tử.',
-            de: { can: 'tu', ten: 'Câu dễ hơn: liệt kê trước',
-              noi: [['dong-vien', 'Liệt kê ra trước nhé.']],
-              lam: { loai: 'chon', bac: 2, cot2: true, hoi: 'Tập ${x ∈ ℕ ∣ x < 2}$ là', pa: [
-                { h: '${0; 1}$', dung: true, vi: 'Đúng! Có cả số 0.' },
-                { h: '${1}$', vi: 'ℕ có số 0, mà 0 < 2.' }], giai: 'Số tự nhiên nhỏ hơn 2 là 0 và 1.' } } } },
         { nhip: 4, can: 'chac', ten: 'Tự làm: thuộc ℕ, không thuộc ℕ*',
-          noi: [['suy-nghi', 'Thêm một câu nhé!']],
+          noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
           lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Số nào thuộc $ℕ$ nhưng **không thuộc** $ℕ*$?', nhan: 'Số 0 và ℕ*', pa: [
             { h: '$0$', dung: true, vi: 'Chuẩn! $0 ∈ ℕ$ nhưng $0 ∉ ℕ*$.' },
             { h: '$1$', vi: '1 khác 0, nên 1 ∈ ℕ*.' }, { h: '$5$', vi: '5 khác 0, nên 5 ∈ ℕ*.' }, { h: '$10$', vi: '10 khác 0, nên 10 ∈ ℕ*.' }],
             giai: 'Chỉ có số 0: $0 ∈ ℕ$ nhưng $0 ∉ ℕ*$.' } },
-        { nhip: 4, can: 'cuoi', ten: 'Khép vòng: giỏ A',
-          noi: [['thi-tham', 'Nhớ giỏ quả đỏ $A$ ở Trạm 1 không? Giờ viết nó bằng **tính chất** nhé!']],
-          lam: { loai: 'chon', hoi: 'Viết giỏ $A = {$:tao:$;$ :dau:$;$ :cherry:$}$ bằng cách nêu tính chất đặc trưng:', nhan: 'Tính chất phải chỉ đúng các phần tử', pa: [
-            { h: '$A = {x ∣$ $x$ là quả màu đỏ$}$', dung: true, vi: 'Đúng! Hai cách viết cho cùng một giỏ A.' },
-            { h: '$A = {x ∣$ $x$ là quả$}$', vi: 'Chuối, nho cũng là quả. Tính chất phải chỉ đúng các quả trong giỏ A.' },
-            { h: '$A = {x ∣$ $x$ là táo$}$', vi: 'Dâu và cherry cũng thuộc A mà!' }],
-            giai: 'Điểm chung của táo, dâu, cherry là màu đỏ: $A = {x ∣$ $x$ là quả màu đỏ$}$.' } },
         { nhip: 4, can: 'cuoi', ten: 'Thẻ úp cuối bài',
           noi: [['thi-tham', 'Thẻ úp cuối bài, không nhìn sổ tay nhé!']],
           lam: { loai: 'up', tieu: 'ℕ và ℕ*', mat: 's', doan: [

@@ -17,6 +17,8 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
 - 06/12/2026: lý thuyết kiểu mới viết thành **file dữ liệu riêng** cho mỗi bài (`ly-thuyet/<mã bài>.js`), không dùng LaTeX. **Câu lấy sao và bài tập vẫn ở `.tex`** như cũ.
 - Mục tiêu: học sinh trung bình cũng hiểu. Làm chuẩn từ lớp 6 trước (xem PR #131, `docs/tien-do/claude-tram-mau.md`).
 - Bài chưa có file lý thuyết mới vẫn chạy kiểu cũ từ `.tex`.
+- 06/12/2026, thầy chọn cách A: **giữ câu lấy sao** (cả app tính theo sao: qua trạm, giao bài, XP, Quả Cherry, nhiệm vụ tuần), bậc ③ "Tự làm" của phần học **chỉ còn 1 câu** để không trùng với câu lấy sao. Thẻ úp cuối trạm vẫn giữ.
+- Cherry trong phần học dùng ảnh nguyên người và bóng chat có đuôi như màn câu lấy sao (thầy yêu cầu 06/12/2026).
 - (Claude tự đặt, chờ thầy xác nhận) Mỗi file có cờ `hocsinh`. Đặt `false` thì chỉ tài khoản giáo viên thấy bản mới, học sinh vẫn học kiểu cũ. Thầy thử xong mới đổi sang `true`.
 
 ## Đã xong (đã commit)
@@ -31,10 +33,12 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
   - Tải lỗi thì quay về học kiểu cũ.
 - [x] Bộ soát `scripts/ly-thuyet.mjs`: build dừng nếu file sai. Lệnh `scripts/kiem-ly-thuyet.mjs`, kiểm thử `tests/ly-thuyet.test.mjs`.
 - [x] Hướng dẫn soạn cho Gemini: `docs/ly-thuyet-bac-thang/cu-phap.md`. AGENTS.md mục 5 có dòng trỏ tới.
-- [x] Trạm 2–4 Bài 1 (06/12/2026), tổng 54 màn cho cả bài:
+- [x] Trạm 2–4 Bài 1 (06/12/2026). Sau khi rút bậc ③ còn 1 câu mỗi trạm, cả bài 49 màn:
   - Trạm 2 liệt kê: mẫu chữ số 2026, ghép K từ 1213, soi thứ tự, đếm phần tử, tìm lỗi bạn Mai.
   - Trạm 3 tính chất: thêm bậc đỡ cho dấu "∣" và đầu mút (4 < x < 8 không lấy 4, 8), làm ngược từ liệt kê sang tính chất.
-  - Trạm 4 ℕ, ℕ*: tách thành 2 thẻ (ℕ rồi ℕ*), mẫu số 0, viết gọn x ∈ ℕ*, câu khép vòng về giỏ A Trạm 1.
+  - Trạm 4 ℕ, ℕ*: tách thành 2 thẻ (ℕ rồi ℕ*), mẫu số 0, viết gọn x ∈ ℕ*.
+  - Câu tự làm giữ lại ở bậc ③: Trạm 1 "∈, ∉ với M", Trạm 2 "sửa bài của Mai", Trạm 3 "tìm tính chất", Trạm 4 "thuộc ℕ, không thuộc ℕ*".
+- [x] Cherry nguyên người 84px, bóng chat viền xám có đuôi, giống `.mb-talk` ở màn câu lấy sao.
   - Bộ máy: chữ toán in nghiêng đúng cả sát chữ Việt, ℕ* có dấu sao trên; khay nhiều quả tự xuống dòng; dải giữ mạch hiện ngay từ màn đầu.
 
 ## Đang làm dở
