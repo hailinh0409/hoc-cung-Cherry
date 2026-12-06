@@ -56,10 +56,11 @@ Không dùng lệnh LaTeX (không có dấu `\`). Gõ thẳng kí hiệu: `∈ �
 | `$A = {1; 3; 5}$` | chữ toán: chữ cái đứng riêng nghiêng (A), số và dấu đứng |
 | `:tao:` | biểu tượng quả. Có: `tao dau cherry chuoi cam nho le dua` |
 | `**thuộc**` | in đậm |
+| `$‾ab‾$`, `$‾abc‾$` | số có chữ số viết bằng chữ, có gạch trên (chữ nghiêng) |
 | `[[…]]` | phần vừa thêm, bật lên (dùng trong các bước làm mẫu) |
 | `@ten` | tên em (bản thầy xem hiện "An") |
 
-Phân số, căn phức tạp chưa có trong bản đầu; cần thì báo Claude thêm.
+Phân số, căn phức tạp, số mũ chưa có trong bản đầu; cần thì báo Claude thêm.
 
 ## Một màn
 

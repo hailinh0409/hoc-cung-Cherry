@@ -8,9 +8,10 @@ const BT_ESC=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 const BT_QUA=/:(tao|dau|cherry|chuoi|cam|nho|le|dua):/g;
 const btIc=k=>typeof thIcon==='function'?thIcon(k,'bt-ic'):`<i class="bt-ic">${k}</i>`;
 /* Chữ trong file lý thuyết: $…$ là chữ toán (chữ cái đứng riêng thì nghiêng), :tao: là biểu tượng quả, **…** in đậm,
+   ‾ab‾ trong chữ toán là số có gạch trên (số $\overline{ab}$),
    [[…]] là phần vừa thêm (bật lên, dùng trong các bước làm mẫu), @ten là tên em. Mọi dấu < > & khác hiện đúng như gõ. */
 function btF(s,ten){s=BT_ESC(s).replace(/@ten/g,BT_ESC(ten||'cậu'));
-  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/ℕ\*/g,'ℕ<sup>∗</sup>')+'</span>');
+  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/ℕ\*/g,'ℕ<sup>∗</sup>').replace(/‾([^‾]+)‾/g,(_,y)=>'<span class="bt-ol">'+y.replace(/<i>[^<]*<\/i>|<[^>]+>|([A-Za-z])/g,(t,c)=>c?'<i>'+c+'</i>':t)+'</span>')+'</span>');
   return s.replace(/\[\[([\s\S]*?)\]\]/g,'<span class="bt-nw">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(BT_QUA,(_,k)=>btIc(k))}
 const btTxt=s=>String(s||'').replace(BT_QUA,'$1').replace(/[$*[\]]/g,''); // chữ trơn (độ dài lời, nhãn đọc màn hình)
 const BT_BAC={1:['① Cherry làm mẫu','bt-b1'],2:['② Làm cùng Cherry','bt-b2'],3:['③ Cậu tự làm','bt-b3']};
@@ -22,6 +23,7 @@ const BT_CSS=`
 .bt *{box-sizing:border-box;min-width:0}
 .bt button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .bt b{font-weight:700}
+.bt-ol{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:0}
 .bt-top{background:var(--night);color:#fff;padding:8px 10px 9px}
 .bt-tr{display:flex;align-items:center;gap:6px}
 .bt-top h1{flex:1;margin:0;font:800 15.5px/1.2 Nunito,system-ui,sans-serif}

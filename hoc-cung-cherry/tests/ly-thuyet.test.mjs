@@ -59,5 +59,6 @@ test('bộ máy hiện chữ toán, biểu tượng, in đậm', async () => {
   assert.equal(btF(':dau: $∈ A$'), '[dau] <span class="bt-m">∈ <i>A</i></span>');
   assert.equal(btF('**thuộc** <b>'), '<b>thuộc</b> &lt;b&gt;');
   assert.equal(btF('Chào @ten!', 'An'), 'Chào An!');
+  assert.equal(btF('$‾a0b‾$'), '<span class="bt-m"><span class="bt-ol"><i>a</i>0<i>b</i></span></span>'); // số có gạch trên
   assert.equal(btF('[[$;$]]'), '<span class="bt-nw"><span class="bt-m">;</span></span>');
 });

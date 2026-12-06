@@ -31,7 +31,10 @@ Soạn file `hoc-cung-cherry/ly-thuyet/<mã bài>.js` cho **mọi trạm** trong
 - `hocsinh: false` (thầy thử xong mới bật).
 - Mỗi trạm 10–15 màn. **Lời Cherry tối đa khoảng 110 kí tự** (2 dòng trên điện thoại). Mỗi màn một việc.
 - Không dùng dấu `\` (lệnh LaTeX). Gõ thẳng kí hiệu: `∈ ∉ ℕ ℕ* ℤ ≤ ≥ ≠ × · ÷ √ π ∣`. Chữ toán đặt trong `$…$`.
-- Chép nguyên khối `const CAN = {…}` của file mẫu lên đầu file, thêm khóa mới nếu cần (mỗi khóa ghi rõ căn cứ khoa học).
+- Khối `const CAN = {…}` đặt đầu file: **giữ các khóa** của file mẫu nhưng **viết lại phần ví dụ cho đúng bài này** (file mẫu nói "giỏ quả", "tập hợp", đó là của Bài 1). Thêm khóa mới nếu cần, mỗi khóa ghi rõ căn cứ khoa học.
+- Màn `xong` cuối trạm nói "Giờ cậu làm **4** câu lấy sao nhé" (app mỗi lượt lấy 4 câu, dù `.tex` có 8 câu).
+- Số có chữ số viết bằng chữ, có gạch trên (như $ab$ có gạch trên trong SGK): gõ `$‾ab‾$` (dấu ‾ ở hai đầu).
+- Dòng của màn `dong` (trường `trai`) ngắn, tối đa khoảng 26 kí tự, để không bị nút che trên điện thoại.
 - Mỗi phương án sai của câu `chon` có `vi` nói rõ **vì sao sai** bằng lời của học sinh.
 - Gọi học sinh là "cậu", Cherry xưng "tớ". Tên bạn trong bài: An, Bình, Chi, Dũng, Mai…
 
@@ -52,7 +55,13 @@ Phân số dạng chồng, căn nhiều tầng, số mũ (lũy thừa), hình v�
 
 ## Cách trả lời
 
-1. Toàn bộ file trong **một khối mã duy nhất**, bắt đầu bằng dòng `// FILE: hoc-cung-cherry/ly-thuyet/<mã bài>.js`. Không cắt ngang; nếu quá dài, dừng ở cuối một trạm và ghi "CÒN TIẾP: trạm …", thầy sẽ nhắn "tiếp".
+1. **Mỗi lượt trả lời đúng một phần**, mỗi phần một khối mã:
+   - lượt 1: dòng `// FILE: hoc-cung-cherry/ly-thuyet/<mã bài>.js`, phiếu thiết kế, khối `CAN`, phần đầu `export default {` và **trọn Trạm 1**;
+   - mỗi lượt sau: **trọn một trạm** (`2: { … },`), thầy nhắn "tiếp" thì làm trạm kế;
+   - lượt có trạm cuối: đóng file bằng `  },
+};`.
+
+   Đầu mỗi khối ghi `// PHẦN k/n: Trạm …`. Không bao giờ dừng giữa một trạm. (Đợt thử Bài 2: trả lời một lượt dài bị đứt giữa Trạm 2, mất hơn nửa bài.)
 2. Sau khối mã, mục **"Cần thêm"**: chỗ nào bộ máy chưa hiển thị được (xem phần trên), hoặc chỗ bạn chưa chắc về SGK.
 
 Chỗ nào không rõ thì hỏi lại, đừng đoán.

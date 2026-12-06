@@ -13,7 +13,7 @@ Lập ngày 06/12/2026, sau khi thầy duyệt Toán 6 Bài 1 (PR #134). Phân c
 
 Luyện tập chung (`k6-c1-lt1`…) không có phần học lý thuyết, không soạn.
 
-Mỗi bài Gemini soạn khoảng 1 lượt trả lời (một file 400–500 dòng). Claude soát và chạy thử một bài trong khoảng 15–20 phút.
+Mỗi bài Gemini soạn 4–5 lượt trả lời, mỗi lượt một trạm (cả bài khoảng 1 000 dòng). Claude soát và chạy thử một bài trong khoảng 15–20 phút.
 
 ## 2. Chia đợt theo việc bộ máy cần có
 
@@ -44,7 +44,7 @@ Gemini dùng trên web, không tự mở được kho mã, nên mọi file đi q
 
    Thầy cũng tự chạy lệnh được, hoặc nhắn Claude "tạo gói cho k6-b4, k6-b5".
 2. **Thầy kéo file gói vào Gemini**, gửi một câu: `Soạn theo lời nhắn ở đầu file.` Nếu Gemini dừng giữa chừng và ghi "CÒN TIẾP", thầy nhắn `tiếp`.
-3. **Thầy lưu câu trả lời của Gemini** thành file `k6-b2.js` (chép khối mã), đặt vào thư mục `D:\hoc-cung-cherry-moi\gemini-ly-thuyet\`, rồi nhắn Claude: `Soát bài Gemini k6-b2`.
+3. **Thầy lưu câu trả lời của Gemini**: Gemini trả lời mỗi lượt một trạm. Thầy chép **mọi lượt, đúng thứ tự** vào một file `k6-b2.txt` (không cần bỏ chữ thừa), đặt vào thư mục `D:\hoc-cung-cherry-moi\gemini-ly-thuyet\`, rồi nhắn Claude: `Soát bài Gemini k6-b2`. Claude tự ghép.
 4. **Claude soát và chạy thử**:
    - chạy `node scripts/kiem-ly-thuyet.mjs`: lỗi thì chặn, cảnh báo thì sửa (bảng kiểm mục 4);
    - đọc nội dung theo bảng kiểm, sửa trực tiếp những chỗ nhỏ;
@@ -88,6 +88,13 @@ Có lỗi lớn về nội dung (sai SGK, thiếu bậc) thì Claude gửi lại
 - 06/12/2026: **giữ câu lấy sao**; bậc ③ "Tự làm" của phần học chỉ **1 câu**, rồi thẻ úp.
 - 06/12/2026: dòng SGK của thẻ chỉ hiện trong Sổ tay với học sinh.
 - 06/12/2026: Cherry trong phần học dùng ảnh nguyên người và bóng chat như màn câu lấy sao (bộ máy lo, người soạn không cần làm gì).
+
+## 6. Kết quả đợt 0 (Bài 2, 06/12/2026)
+
+- Gemini soạn phiếu thiết kế tốt (chỗ hay nhầm sát thực tế), Trạm 1 đúng khuôn.
+- **Câu trả lời bị đứt giữa Trạm 2**: mất nửa sau Trạm 2, cả Trạm 3, gần hết Trạm 4. Claude soạn bù phần mất. Lời nhắn nay bắt **mỗi lượt một trạm**.
+- Lỗi lặp ở mọi trạm: "làm **8** câu lấy sao" (app lấy 4). Khối căn cứ chép nguyên Bài 1 ("giỏ quả"). Đã sửa lời nhắn.
+- Bộ máy thêm kí hiệu số có gạch trên `$‾ab‾$` (Trạm 3).
 
 ## 6. Việc cần thầy quyết
 
