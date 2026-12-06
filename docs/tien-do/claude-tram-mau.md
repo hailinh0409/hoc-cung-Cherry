@@ -2,11 +2,11 @@
 
 - Nhánh: `claude/tram-mau` · PR: #131
 - Người đang làm: Claude · Cập nhật lần cuối: 06/12/2026
-- Trạng thái: hai bản trạm mẫu (chat, lai) xong, chờ thầy học thử và chọn một kiểu
+- Trạng thái: Trạm 1 hai bản (chat, lai) + Trạm 2 bản có căn cứ khoa học xong, chờ thầy học thử, chọn kiểu và chọn cách học đưa vào app
 - Bản xem thử (riêng tư, thầy mở bằng tài khoản Claude): https://claude.ai/artifact/WEKoAMYdsaV9NJakYAF3PW
 
 ## Bắt đầu từ đâu
-Trang trạm mẫu đứng riêng, chưa đụng mã app: `docs/tram-mau/index.html` là trang chọn, dẫn tới `chat.html` (kiểu chat cuộn liền) và `lai.html` (kiểu lai); ảnh trong `docs/tram-mau/anh/`. Nội dung gốc của trạm hiện có: `hoc-cung-cherry/ngan-hang/tram/lop7/k7-b1.tex` (trạm đầu tiên).
+Trang trạm mẫu đứng riêng, chưa đụng mã app: `docs/tram-mau/index.html` là trang chọn, dẫn tới `chat.html` (Trạm 1 kiểu chat cuộn liền), `lai.html` (Trạm 1 kiểu lai) và `tram2.html` (Trạm 2 trục số, kiểu lai, áp dụng các cách học có căn cứ); ảnh trong `docs/tram-mau/anh/`. Nội dung gốc của trạm hiện có: `hoc-cung-cherry/ngan-hang/tram/lop7/k7-b1.tex` (trạm đầu tiên).
 
 ## Mục tiêu
 Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùng Cherry) ở cả 4 mặt: mạch dạy rời rạc, chữ và công thức khó đọc, giao diện và cảm giác, nội dung soạn. Thầy đồng ý (06/12/2026): làm trọn **một trạm mẫu** (Toán 7 Bài 1 Trạm 1 "Nhận ra số hữu tỉ") thành trang riêng để thầy học thử trên điện thoại, trước khi sửa app và 296 trạm.
@@ -15,6 +15,7 @@ Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùn
 - Làm trạm mẫu trước, chưa sửa mã app, chưa soạn lại trạm nào khác (06/12/2026).
 - App đang có hai kiểu học lý thuyết: **kiểu chat** (cuộn liền, bật theo khối ở Ngân hàng câu hỏi → Lý thuyết kiểu chat) và **màn theo bước** (thầy duyệt 01/12/2026, luật mỗi màn vừa 390×844 không cuộn; 43 bài trạm trong `MAN_BUOC`, `client/tram.js`). Bản chat của trạm mẫu đi ngược luật 01/12, Claude đã báo thầy (06/12/2026).
 - Thầy yêu cầu dựng **kiểu lai** (06/12/2026) để so với bản chat: màn theo bước nhưng giữ mạch (dải Bản tin, Sổ tay, nút xem lại).
+- Thầy hỏi cách học lý thuyết Toán có căn cứ khoa học, rồi giao làm thử trên Bài 1 Toán 7 (06/12/2026): Claude làm Trạm 2 "Biểu diễn số hữu tỉ trên trục số", mỗi màn một cách, có dòng "Căn cứ" bật tắt được.
 - Khuôn 4 nhịp cho mỗi trạm (đề xuất, chờ thầy duyệt qua trạm mẫu): **Tình huống** (hỏi một câu) → **Em thử** (đoán, làm có dẫn dắt) → **Hiểu** (Cherry giải thích vì sao, rồi thẻ kiến thức ngắn) → **Tự làm** (rồi quay lại trả lời câu mở bài). Cherry không hỏi điều chưa dạy; câu đã hỏi phải có lời đáp.
 
 ## Đã xong (đã commit)
@@ -24,6 +25,7 @@ Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùn
 - [x] Đăng bản xem thử (artifact)
 - [x] Bản lai `docs/tram-mau/lai.html`: 13 màn, mỗi màn một việc; dải **Bản tin** dưới thanh trên luôn hiện tình huống và kết quả vừa làm (−1,5 → −3/2 → −6/4), nháy xanh khi đổi; thẻ kiến thức **bay vào Sổ tay** (nút trên cùng, có số đếm, chạm mở xem); nút **‹ xem lại** màn trước (chỉ xem); làm xong câu thì ẩn đáp án không chọn cho vừa màn. Đã đo ở 390×844: mọi màn, kể cả khi hiện lời nhắc và khi lộ đáp án, không phải cuộn; không lỗi trên bảng điều khiển
 - [x] Trang chọn `index.html` để thầy mở hai bản; bản chat đổi tên thành `chat.html`
+- [x] Trạm 2 có căn cứ `docs/tram-mau/tram2.html` (15 màn, kiểu lai, nhịp mới "Ôn" ở đầu). Mỗi màn một cách: ôn giãn cách câu Trạm 1 (Cepeda 2006) · thẻ úp tự nhớ lại (Roediger & Karpicke 2006) · đoán trước trên nhiệt kế (Richland, Kornell & Kao 2009; Fyfe 2014) · nhiệt kế nằm ngang thành trục số · ví dụ mẫu từng bước 3/4 (Sweller; Renkl & Atkinson 2003) · rút dần −5/4 (Cherry bước 1, em bước 2) · tự giải thích "vì sao sang trái" (Chi 1989; Aleven & Koedinger 2002) · tự làm cả hai bước 2/3 · thẻ quy tắc sau khi làm, bay vào Sổ tay · so sánh hai cách 6/−4 (Rittle-Johnson & Star 2007) · trộn dạng 0,75 với nút Chắc chắn / Đoán thôi (Rohrer 2015; Butterfield & Metcalfe 2001) · khép vòng: đặt Đỉnh A, B trên một trục · thẻ úp quy tắc cuối trạm · lịch ôn 1–3–7 ngày, câu "chắc mà sai" ôn sớm nhất. Trục số SVG chạm được (chọn vạch rồi Kiểm tra, nhắc theo lỗi: sai bên, sai số vạch). Đo ở 390×844, làm sai mọi câu, có dòng căn cứ: không màn nào cuộn (màn rút dần dư 1 px)
 
 ## Trạm mẫu làm gì khác trạm cũ
 - **Mạch dạy:** câu mở bài là câu trạm này trả lời được ("−1,5 có viết được thành phân số không?"); câu "nơi nào lạnh hơn" chỉ nêu làm đích, cuối trạm đưa hai số về cùng mẫu 4 và hẹn Trạm 4. Em đoán (không chấm) → em làm có dẫn dắt từng bước (tử số, rút gọn) → nối ý mở rộng → mới đến tên gọi và thẻ kiến thức → xếp hai vòng ℤ ⊂ ℚ → 3 câu tự làm → quay lại bản tin → thẻ "Nhớ sau Trạm 1".
@@ -39,10 +41,11 @@ Thầy học thử hai bản trên điện thoại và chọn một kiểu. Ki�
 
 ## Còn lại
 - [ ] Thầy học thử hai bản, chọn một kiểu chung cho mọi bài lý thuyết; sửa trạm mẫu theo góp ý
+- [ ] Thầy học thử Trạm 2, chọn các cách học đưa vào app (luật soạn + mã: thẻ úp, ôn nhanh đầu trạm, rút dần, tự giải thích, Chắc/Đoán nối với `lib/srs.js`)
 
 ## File liên quan
 - `AGENTS.md`
-- `docs/tram-mau/index.html`, `chat.html`, `lai.html`
+- `docs/tram-mau/index.html`, `chat.html`, `lai.html`, `tram2.html`
 - `hoc-cung-cherry/client/tram.js` (`MAN_BUOC`), `hoc-cung-cherry/client/chat.js` (màn theo bước: `chatGroups`, `buoc`)
 - `hoc-cung-cherry/ngan-hang/tram/lop7/k7-b1.tex`
 - `docs/ban-do-tram/quy-tac-gemini.md`
