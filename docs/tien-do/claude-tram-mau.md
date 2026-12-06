@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/tram-mau` · PR: #131
 - Người đang làm: Claude · Cập nhật lần cuối: 06/12/2026
-- Trạng thái: Trạm 1 hai bản (chat, lai) + Trạm 2 bản có căn cứ khoa học + bài hình Toán 9 Bài 16 Trạm 1 xong, chờ thầy học thử, chọn kiểu và chọn cách học đưa vào app
+- Trạng thái: Trạm 1 hai bản (chat, lai) + Trạm 2 bản có căn cứ khoa học + bài hình Toán 9 Bài 16 Trạm 1 + bản bậc thang Toán 6 Tập hợp Trạm 1 xong, chờ thầy học thử, chọn kiểu và chọn cách học đưa vào app
 - Bản xem thử (riêng tư, thầy mở bằng tài khoản Claude): https://claude.ai/artifact/WEKoAMYdsaV9NJakYAF3PW
 
 ## Bắt đầu từ đâu
@@ -32,6 +32,9 @@ Thầy chưa ưng phần học lý thuyết trên bản đồ (trạm học cùn
 - [x] Trạm 2 có căn cứ `docs/tram-mau/tram2.html` (15 màn, kiểu lai, nhịp mới "Ôn" ở đầu). Mỗi màn một cách: ôn giãn cách câu Trạm 1 (Cepeda 2006) · thẻ úp tự nhớ lại (Roediger & Karpicke 2006) · đoán trước trên nhiệt kế (Richland, Kornell & Kao 2009; Fyfe 2014) · nhiệt kế nằm ngang thành trục số · ví dụ mẫu từng bước 3/4 (Sweller; Renkl & Atkinson 2003) · rút dần −5/4 (Cherry bước 1, em bước 2) · tự giải thích "vì sao sang trái" (Chi 1989; Aleven & Koedinger 2002) · tự làm cả hai bước 2/3 · thẻ quy tắc sau khi làm, bay vào Sổ tay · so sánh hai cách 6/−4 (Rittle-Johnson & Star 2007) · trộn dạng 0,75 với nút Chắc chắn / Đoán thôi (Rohrer 2015; Butterfield & Metcalfe 2001) · khép vòng: đặt Đỉnh A, B trên một trục · thẻ úp quy tắc cuối trạm · lịch ôn 1–3–7 ngày, câu "chắc mà sai" ôn sớm nhất. Trục số SVG chạm được (chọn vạch rồi Kiểm tra, nhắc theo lỗi: sai bên, sai số vạch). Đo ở 390×844, làm sai mọi câu, có dòng căn cứ: không màn nào cuộn (màn rút dần dư 1 px)
 - [x] Bài hình `docs/tram-mau/hinh.html` (Toán 9 Bài 16 Trạm 1, 15 màn, kiểu lai, 5 nhịp Ôn · Tình huống · Khám phá · Hiểu · Tự làm). Cách tiếp cận riêng cho hình học phẳng: **Thấy (kéo hình) → Đổi từng đại lượng → Tự phát biểu → Thẻ → Áp dụng**. Màn: ôn khoảng cách từ điểm đến đường thẳng (Ausubel) · đoán số điểm chung nhiều nhất · kéo mặt trời mọc qua chân trời, đếm điểm chung · kéo đường thẳng a qua (O; 3 cm), số đo d chạy theo, phải tạo đủ 3 vị trí (Chan & Leung 2014; Alfieri 2011) · giữ d = 4, kéo R đến khi vừa chạm (biến thiên, Marton 2015) · em tự chọn dấu <, =, > cho 3 dòng trước khi xem thẻ (Slamecka & Graf 1978) · thẻ SGK có 3 hình nhỏ, tiếp tuyến, tiếp điểm, bay vào Sổ tay · tự giải thích vì sao d < R thì cắt · "đừng tin mắt": hình trông như chạm nhưng d = 2,9 < 3 (van Hiele) · tự làm R = 5, d = √20 (trộn với căn bậc hai) · hỏi ngược: tiếp tuyến của (O; 6) thì d = ? · trường hợp d = 0 · khép vòng mặt trời mọc nửa chừng · thẻ úp cuối · lịch ôn. Dải trên cùng là bảng quy tắc tự lấp dần (? → 2/1/0 điểm → d < R, d = R, d > R). Đo ở 390×844, làm sai mọi câu, có dòng căn cứ: không màn nào cuộn
 
+- [x] Rà bài Tập hợp lớp 6 hiện tại (`ngan-hang/tram/lop6/k6-b1.tex`, 06/12/2026): câu lấy sao trạm 1 hỏi điều chưa dạy (biến x, tập hợp cho bằng tính chất), định nghĩa SGK đến sau một ví dụ, cách viết { } chỉ là thẻ đọc, thẻ ∈ ∉ dùng chữ a, b, A, nhảy từ quả sang số quá nhanh, ít lượt làm có dẫn dắt, sai thì lộ đáp án, trạm 3 (x, dấu "|") dẫn dắt mỏng, trạm 4 quá dày, chưa có thẻ úp, Chắc/Đoán
+- [x] Bản bậc thang `docs/tram-mau/tap-hop.html` (Toán 6 Bài 1 Trạm 1, cho học sinh trung bình, 15 màn + câu dễ hơn tự chèn): nhặt quả đỏ vào giỏ · tìm thứ lạc ở 3 nhóm (quả, chữ cái, số) · tên gọi lời thường rồi lời SGK · ① Cherry làm mẫu viết A = {…} từng bước · ② viết cùng B (chữ cái của HOA) · ③ tự chọn cách viết đĩa D, sai thì chèn câu dễ hơn · ① Cherry soi tìm dâu, nho → ∈, ∉ (dùng hình quả) · thẻ ∈ ∉ · ② ∈/∉ với quả, sai thì Cherry soi từng phần tử · ①→② tập số B = {1; 3; 5; 7} · ③ Ai nói sai (tập C) · ③ tự làm có Chắc/Đoán (M = {2; 5; 9}, chữ cái của HOA), sai thì chèn câu dễ hơn · thẻ úp quay lại giỏ quả · lịch ôn + bảng "chỗ vướng" cho thầy (số lần sai, thời gian từng màn, chỉ lưu trên máy). Không hỏi x, không hỏi tính chất. Dòng căn cứ mặc định ẩn. Đo ở 390×844, làm sai mọi chỗ, có dòng căn cứ: không màn nào cuộn
+
 ## Trạm mẫu làm gì khác trạm cũ
 - **Mạch dạy:** câu mở bài là câu trạm này trả lời được ("−1,5 có viết được thành phân số không?"); câu "nơi nào lạnh hơn" chỉ nêu làm đích, cuối trạm đưa hai số về cùng mẫu 4 và hẹn Trạm 4. Em đoán (không chấm) → em làm có dẫn dắt từng bước (tử số, rút gọn) → nối ý mở rộng → mới đến tên gọi và thẻ kiến thức → xếp hai vòng ℤ ⊂ ℚ → 3 câu tự làm → quay lại bản tin → thẻ "Nhớ sau Trạm 1".
 - **Chữ, công thức:** công thức phông có chân STIX Two, chữ Nunito 18 px; phân số dựng bằng HTML, trong ô chọn 26 px, trong dòng chữ phóng 1,12 lần; phép đổi số nằm ngay trong thẻ câu hỏi và đổi màu khi làm đúng.
@@ -46,12 +49,13 @@ Thầy học thử hai bản trên điện thoại và chọn một kiểu. Ki�
 
 ## Còn lại
 - [ ] Thầy học thử hai bản, chọn một kiểu chung cho mọi bài lý thuyết; sửa trạm mẫu theo góp ý
+- [ ] Thầy học thử bản bậc thang Tập hợp và cho 3–4 em trung bình học thử, xem bảng chỗ vướng
 - [ ] Thầy học thử bài hình, chốt khuôn riêng cho bài hình học phẳng (hình kéo được cần cú pháp mới trong `begin{tram}`)
 - [ ] Thầy học thử Trạm 2, chọn các cách học đưa vào app (luật soạn + mã: thẻ úp, ôn nhanh đầu trạm, rút dần, tự giải thích, Chắc/Đoán nối với `lib/srs.js`)
 
 ## File liên quan
 - `AGENTS.md`
-- `docs/tram-mau/index.html`, `chat.html`, `lai.html`, `tram2.html`, `hinh.html`
+- `docs/tram-mau/index.html`, `chat.html`, `lai.html`, `tram2.html`, `hinh.html`, `tap-hop.html`
 - `hoc-cung-cherry/ngan-hang/tram/lop9/k9-b16.tex`, `docs/ban-do-tram/khung-tram/k9.md` (nội dung gốc bài hình)
 - `hoc-cung-cherry/client/tram.js` (`MAN_BUOC`), `hoc-cung-cherry/client/chat.js` (màn theo bước: `chatGroups`, `buoc`)
 - `hoc-cung-cherry/ngan-hang/tram/lop7/k7-b1.tex`
