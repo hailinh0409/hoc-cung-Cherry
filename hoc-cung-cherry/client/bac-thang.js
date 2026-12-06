@@ -47,10 +47,11 @@ const BT_CSS=`
 .bt-scr.out{animation:bt-sout .3s both}
 .bt-cc{display:none;background:var(--viobg);color:var(--vio);border-radius:12px;padding:6px 10px;font:700 13.5px/1.35 Nunito,system-ui,sans-serif}
 .bt.show-cc .bt-cc{display:block}
-.bt-say{display:flex;gap:10px;align-items:flex-start}
-.bt-av{width:44px;height:44px;border-radius:50%;flex:none;background:#fff3e8;border:3px solid #fff;box-shadow:0 3px 8px #12313a22;overflow:hidden}.bt-av svg{display:block;width:100%;height:100%}
-.bt-bs{flex:1;display:flex;flex-direction:column;gap:6px}
-.bt-bub{background:#fff;border-radius:6px 20px 20px 20px;padding:8px 14px;box-shadow:0 2px 8px #3a2c0d14;animation:bt-in .3s both}
+.bt-say{display:flex;gap:6px;align-items:flex-start}
+.bt-av{width:84px;height:84px;flex:none;object-fit:contain}
+.bt-bs{position:relative;flex:1;min-width:0;min-height:60px;margin-top:12px;box-sizing:border-box;padding:9px 13px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:2px solid #e3e8ea;border-radius:18px;background:#fff}
+.bt-bs::before{content:"";position:absolute;left:-11px;top:19px;width:18px;height:18px;background:#fff;border-left:2px solid #e3e8ea;border-bottom:2px solid #e3e8ea;transform:rotate(45deg)}
+.bt-bub{position:relative;animation:bt-in .3s both}
 .bt-bub.dots i{display:inline-block;width:8px;height:8px;margin:4px 3px;border-radius:50%;background:#b9ad95;animation:bt-dot 1s infinite}
 .bt-bub.dots i:nth-child(2){animation-delay:.15s}.bt-bub.dots i:nth-child(3){animation-delay:.3s}
 .bt-card{background:#fff;border-radius:20px;padding:11px 13px;box-shadow:0 2px 10px #3a2c0d14;animation:bt-in .35s both}
@@ -206,15 +207,15 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   const noteHTML=k=>{const n=T.the[k];return `<span class="bt-tag">${BT_ESC(n.nhan||'Thẻ')}</span><h3>${F(n.tieu)}</h3>${(n.loi||[]).map(p=>`<p>${F(p)}</p>`).join('')}${n.sgk?`<p class="bt-sgk">SGK: ${F(n.sgk)}</p>`:''}`};
   function open(){const old=stage.querySelector('.bt-scr:not(.out):not(.view)');if(old){old.classList.add('out');setTimeout(()=>old.remove(),300)}
     const d=document.createElement('section');d.className='bt-scr';stage.appendChild(d);return d}
-  // Mặt Cherry giống khung chat màn câu lấy sao (client/chat.js chatFace): cùng ảnh, khung SVG cắt vùng mặt
+  // Cherry và bóng chat giống màn câu lấy sao (client/chat.js .mb-talk, .mb-face, .mb-say): ảnh nguyên người 84px, bóng viền xám có đuôi chỉ vào Cherry
   const face=e=>typeof CHERRY_IMG==='object'&&CHERRY_IMG[e]||`/cherry/${e}.webp`;
   async function play(i){if(dead)return;
     const s=SC[i];cur=i;setPh(s.nhip==null?NH.length:s.nhip);if(s.dai)setStrip(s.dai);back.disabled=i===0;
     VU[i]={ten:s.ten,sai:0,t0:Date.now()};
     const d=open();busy();
-    d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}<div class="bt-say"><div class="bt-av"><svg viewBox="9.6 18.3 71 71"><image width="100" height="100"/></svg></div><div class="bt-bs"></div></div><div class="bt-body"></div>`;
+    d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84"><div class="bt-bs"></div></div><div class="bt-body"></div>`;
     const av=d.querySelector('.bt-av'),bs=d.querySelector('.bt-bs'),body=d.querySelector('.bt-body');
-    for(const [e,h] of s.noi||[]){if(dead)return;av.querySelector('image').setAttribute('href',face(e));
+    for(const [e,h] of s.noi||[]){if(dead)return;av.src=face(e);
       const b=document.createElement('div');b.className='bt-bub dots';b.innerHTML='<i></i><i></i><i></i>';bs.appendChild(b);
       await sleep(Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);await sleep(200)}
     if(dead)return;
