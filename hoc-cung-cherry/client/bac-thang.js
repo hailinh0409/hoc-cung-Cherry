@@ -204,7 +204,8 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   function setStrip(v,flash){if(!T.dai)return;if(v)SV={...SV,...v};
     strip.innerHTML=T.dai.map(([k,l])=>`<div class="${flash&&v&&k in v?'new':''}">${BT_ESC(l)}<b class="${SV[k]?'':'q'}">${SV[k]?F(SV[k]):'?'}</b></div>`).join('');strip.classList.remove('off')}
   const setPh=n=>ph.forEach((d,i)=>d.className=i<n?'xong':i===n?'on':'');
-  const noteHTML=k=>{const n=T.the[k];return `<span class="bt-tag">${BT_ESC(n.nhan||'Thẻ')}</span><h3>${F(n.tieu)}</h3>${(n.loi||[]).map(p=>`<p>${F(p)}</p>`).join('')}${n.sgk?`<p class="bt-sgk">SGK: ${F(n.sgk)}</p>`:''}`};
+  // sgk: lời SGK chỉ hiện trong Sổ tay; ở màn học chỉ thầy thấy (thầy chốt 06/12/2026: em đọc lời dễ hiểu trước, lời SGK để ôn)
+  const noteHTML=(k,sgk=true)=>{const n=T.the[k];return `<span class="bt-tag">${BT_ESC(n.nhan||'Thẻ')}</span><h3>${F(n.tieu)}</h3>${(n.loi||[]).map(p=>`<p>${F(p)}</p>`).join('')}${sgk&&n.sgk?`<p class="bt-sgk">SGK: ${F(n.sgk)}</p>`:''}`};
   function open(){const old=stage.querySelector('.bt-scr:not(.out):not(.view)');if(old){old.classList.add('out');setTimeout(()=>old.remove(),300)}
     const d=document.createElement('section');d.className='bt-scr';stage.appendChild(d);return d}
   // Cherry và bóng chat giống màn câu lấy sao (client/chat.js .mb-talk, .mb-face, .mb-say): ảnh nguyên người 84px, bóng viền xám có đuôi chỉ vào Cherry
@@ -251,7 +252,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   /* Các loại màn (lam.loai). Mỗi loại trả về Promise, xong khi em bấm Tiếp tục. */
   const K={
   // Thẻ kiến thức (bóng đèn): lam.the = khóa trong T.the; moi: nhãn "Thẻ mới"; hop: khóa tập hợp, vẽ hộp có nhãn "phần tử"
-  the(body,s){return new Promise(res=>{let h=noteHTML(s.the);if(s.moi)h=h.replace(/^<span class="bt-tag">[^<]*<\/span>/,'<span class="bt-tag">Thẻ mới</span>');
+  the(body,s){return new Promise(res=>{let h=noteHTML(s.the,!!o.gv);if(s.moi)h=h.replace(/^<span class="bt-tag">[^<]*<\/span>/,'<span class="bt-tag">Thẻ mới</span>');
     if(s.hop){const st=T.tap[s.hop];h+=`<div class="bt-sbox"><b>Tập hợp ${BT_ESC(st.ten)}</b>${st.pt.map(p=>`<span class="el">${F(String(p))}phần tử</span>`).join('')}</div>`}
     body.innerHTML=`<div class="bt-card bt-know">${h}</div>`;setTimeout(()=>dock('Tiếp',{},res),250)})},
   // Nhặt đồ vật đúng vào giỏ: qua (mọi thứ trên bàn), dung (thứ phải nhặt), nhac {thứ sai: lời nhắc}, xong (lời khen)
@@ -335,7 +336,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       if(Object.keys(pick).length===gaps.length)dock('Lật thẻ',{chk:1},flip)};
     function flip(){let n=0;const nham=[];gaps.forEach(g=>{const k=+g.dataset.k,p=pick[g.dataset.g],bt=g.querySelectorAll('button');if(p===k)n++;else nham.push(`${bt[p].innerHTML} → <b>${bt[k].innerHTML}</b>`)});
       const all=n===gaps.length,card=body.querySelector('.bt-card');if(!all){VU[cur].sai+=gaps.length-n;am('no')}else am('ok');
-      card.className='bt-card bt-know bt-flip';card.innerHTML=`<div class="bt-hint ${all?'good':''}" style="margin:0 0 8px">${all?'Nhớ đủ cả!':`Cậu nhớ đúng ${n}/${gaps.length} chỗ. Nhầm: ${nham.join('; ')}.`}</div>${s.mat?noteHTML(s.mat):''}`;
+      card.className='bt-card bt-know bt-flip';card.innerHTML=`<div class="bt-hint ${all?'good':''}" style="margin:0 0 8px">${all?'Nhớ đủ cả!':`Cậu nhớ đúng ${n}/${gaps.length} chỗ. Nhầm: ${nham.join('; ')}.`}</div>${s.mat?noteHTML(s.mat,!!o.gv):''}`;
       log.push({nhan:'Thẻ úp '+(s.tieu||''),ok1:all});dock('Tiếp tục',{},res)}})}
   };
   // Màn cuối: nhắc các thẻ vừa học, câu cần ôn; thầy thấy thêm bảng "chỗ vướng". Nút chính vào câu lấy sao của trạm.

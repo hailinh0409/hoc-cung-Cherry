@@ -18,6 +18,7 @@ Thầy viết: "Mã latex nằm chủ yếu trong phần bài tập, phần lý 
 - Mục tiêu: học sinh trung bình cũng hiểu. Làm chuẩn từ lớp 6 trước (xem PR #131, `docs/tien-do/claude-tram-mau.md`).
 - Bài chưa có file lý thuyết mới vẫn chạy kiểu cũ từ `.tex`.
 - 06/12/2026, thầy chọn cách A: **giữ câu lấy sao** (cả app tính theo sao: qua trạm, giao bài, XP, Quả Cherry, nhiệm vụ tuần), bậc ③ "Tự làm" của phần học **chỉ còn 1 câu** để không trùng với câu lấy sao. Thẻ úp cuối trạm vẫn giữ.
+- Dòng "SGK: …" của thẻ: học sinh không thấy ở màn học, chỉ thấy trong Sổ tay; thầy thấy cả hai chỗ (thầy đồng ý 06/12/2026). Lý do: thẻ đã nói ý đó bằng lời dễ hiểu, lời SGK để em đối chiếu lúc ôn.
 - Cherry trong phần học dùng ảnh nguyên người và bóng chat có đuôi như màn câu lấy sao (thầy yêu cầu 06/12/2026).
 - (Claude tự đặt, chờ thầy xác nhận) Mỗi file có cờ `hocsinh`. Đặt `false` thì chỉ tài khoản giáo viên thấy bản mới, học sinh vẫn học kiểu cũ. Thầy thử xong mới đổi sang `true`.
 
