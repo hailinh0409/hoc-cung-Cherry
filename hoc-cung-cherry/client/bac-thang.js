@@ -8,9 +8,10 @@ const BT_ESC=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 const BT_QUA=/:(tao|dau|cherry|chuoi|cam|nho|le|dua):/g;
 const btIc=k=>typeof thIcon==='function'?thIcon(k,'bt-ic'):`<i class="bt-ic">${k}</i>`;
 /* Chữ trong file lý thuyết: $…$ là chữ toán (chữ cái đứng riêng thì nghiêng), :tao: là biểu tượng quả, **…** in đậm,
+   ‾ab‾ trong chữ toán là số có gạch trên (số $\overline{ab}$),
    [[…]] là phần vừa thêm (bật lên, dùng trong các bước làm mẫu), @ten là tên em. Mọi dấu < > & khác hiện đúng như gõ. */
 function btF(s,ten){s=BT_ESC(s).replace(/@ten/g,BT_ESC(ten||'cậu'));
-  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/ℕ\*/g,'ℕ<sup>∗</sup>')+'</span>');
+  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/ℕ\*/g,'ℕ<sup>∗</sup>').replace(/‾([^‾]+)‾/g,(_,y)=>'<span class="bt-ol">'+y.replace(/<i>[^<]*<\/i>|<[^>]+>|([A-Za-z])/g,(t,c)=>c?'<i>'+c+'</i>':t)+'</span>')+'</span>');
   return s.replace(/\[\[([\s\S]*?)\]\]/g,'<span class="bt-nw">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(BT_QUA,(_,k)=>btIc(k))}
 const btTxt=s=>String(s||'').replace(BT_QUA,'$1').replace(/[$*[\]]/g,''); // chữ trơn (độ dài lời, nhãn đọc màn hình)
 const BT_BAC={1:['① Cherry làm mẫu','bt-b1'],2:['② Làm cùng Cherry','bt-b2'],3:['③ Cậu tự làm','bt-b3']};
@@ -22,6 +23,7 @@ const BT_CSS=`
 .bt *{box-sizing:border-box;min-width:0}
 .bt button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .bt b{font-weight:700}
+.bt-ol{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:0}
 .bt-top{background:var(--night);color:#fff;padding:8px 10px 9px}
 .bt-tr{display:flex;align-items:center;gap:6px}
 .bt-top h1{flex:1;margin:0;font:800 15.5px/1.2 Nunito,system-ui,sans-serif}
@@ -97,8 +99,9 @@ const BT_CSS=`
 .bt-sbox>b{position:absolute;left:12px;top:-15px;background:var(--blu);color:#fff;border-radius:10px;padding:1px 10px;font:800 14px Nunito,system-ui,sans-serif}
 .bt-sbox .el{display:flex;flex-direction:column;align-items:center;font:800 12.5px Nunito,system-ui,sans-serif;color:#1f5fb3}
 .bt-sbox .bt-ic{width:42px;height:42px}
-.bt-big{font:400 30px/1.3 "NewCM Toan","STIX Two Math",serif;text-align:center;padding:12px 4px;min-height:66px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px}
-.bt-big .bt-m{font-size:1em}
+.bt-big{font:400 23px/1.4 var(--nd-phong,system-ui),system-ui,sans-serif;text-align:center;padding:12px 4px;min-height:66px;box-sizing:border-box;align-content:center}
+.bt-big .bt-m{font-size:1.3em}
+.bt-big .bt-fill{font-family:"NewCM Toan","STIX Two Math","Cambria Math",serif;font-size:1.3em}.bt-big .bt-fill .bt-m{font-size:1em}
 .bt-big .bt-ic{width:34px;height:34px;vertical-align:-.3em}
 .bt-nw{display:inline-block;animation:bt-pop .45s both}
 .bt-cap{text-align:center;background:var(--blubg);color:#1f5fb3;border-radius:14px;padding:8px 10px;font-size:17px;min-height:46px}
@@ -115,8 +118,8 @@ const BT_CSS=`
 .bt-pool button.gone{visibility:hidden}.bt-pool button.no{border-color:#e9b9a0;background:var(--badbg);color:#9a5a3c;text-decoration:line-through}
 .bt-rows{display:flex;flex-direction:column;gap:7px}
 .bt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:14px;padding:4px 6px 4px 10px;background:#faf6ee}
-.bt-row .lf{font-size:20px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.bt-row .lf .bt-ic{width:28px;height:28px;vertical-align:0}
+.bt-row .lf{font-size:20px;line-height:1.5;flex:1;min-width:0}.bt-row .lf .bt-gb{display:inline-flex;vertical-align:middle;margin:2px 0}
+.bt-row .lf .bt-ic{width:28px;height:28px;vertical-align:-7px}
 .bt-row.ok{background:var(--grnbg)}
 .bt-gb{display:flex;gap:6px}
 .bt-gb button{font:800 16px Nunito,system-ui,sans-serif;border:2px solid var(--line);border-bottom-width:3px;background:#fff;border-radius:12px;padding:2px 10px;min-height:44px;min-width:52px;cursor:pointer;color:var(--ink)}

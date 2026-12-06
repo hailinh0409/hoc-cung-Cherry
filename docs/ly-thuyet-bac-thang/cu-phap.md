@@ -5,7 +5,8 @@ Thầy chốt 06/12/2026 (PR #134): phần **học lý thuyết** của trạm v
 - File: `hoc-cung-cherry/ly-thuyet/<mã bài>.js`, ví dụ `k6-b1.js`. Mẫu đầy đủ: [k6-b1.js](../../hoc-cung-cherry/ly-thuyet/k6-b1.js).
 - Bài có file này: trạm nào có trong file thì phần học chạy kiểu bậc thang. Học xong, em làm câu lấy sao của trạm như cũ.
 - Trạm không có trong file vẫn học kiểu cũ từ `.tex`.
-- Soát trước khi đẩy: `cd hoc-cung-cherry && node scripts/kiem-ly-thuyet.mjs`. Lệnh in từng lỗi kèm trạm, màn. Build cũng dừng nếu file có lỗi.
+- Soát trước khi đẩy: `cd hoc-cung-cherry && node scripts/kiem-ly-thuyet.mjs`. Lệnh in từng lỗi kèm trạm, màn (build cũng dừng nếu file có lỗi), và các cảnh báo nên sửa.
+- Soạn hàng loạt với Gemini: [ke-hoach-gemini.md](ke-hoach-gemini.md); lời nhắn gửi Gemini: [loi-nhan-gemini.md](loi-nhan-gemini.md).
 
 ## Cách dạy: bậc thang có lưới đỡ
 
@@ -18,8 +19,9 @@ Mục tiêu: **học sinh trung bình cũng hiểu**. Mỗi ý mới đi ba bậ
 Thứ tự trong một trạm:
 - **Tình huống**: việc thật, đồ vật quen.
 - **Làm quen**: nhiều ví dụ khác loại, có "thứ lạc".
-- **Gọi tên**: thẻ kiến thức, lời thường trước, lời SGK sau.
+- **Gọi tên**: thẻ kiến thức, lời thường trước, lời SGK sau (trường `sgk`: học sinh chỉ thấy trong Sổ tay, thầy chốt 06/12/2026).
 - Các bậc ① ② ③ cho từng ý.
+- Nhịp cuối "Tự làm": **đúng 1 câu** `chon` có `chac`, `nhan`, `de` (thầy chốt 06/12/2026: câu lấy sao lo phần luyện còn lại).
 - **Thẻ úp** cuối trạm: tự nhớ lại.
 - Màn `xong`.
 
@@ -54,10 +56,11 @@ Không dùng lệnh LaTeX (không có dấu `\`). Gõ thẳng kí hiệu: `∈ �
 | `$A = {1; 3; 5}$` | chữ toán: chữ cái đứng riêng nghiêng (A), số và dấu đứng |
 | `:tao:` | biểu tượng quả. Có: `tao dau cherry chuoi cam nho le dua` |
 | `**thuộc**` | in đậm |
+| `$‾ab‾$`, `$‾abc‾$` | số có chữ số viết bằng chữ, có gạch trên (chữ nghiêng) |
 | `[[…]]` | phần vừa thêm, bật lên (dùng trong các bước làm mẫu) |
 | `@ten` | tên em (bản thầy xem hiện "An") |
 
-Phân số, căn phức tạp chưa có trong bản đầu; cần thì báo Claude thêm.
+Phân số, căn phức tạp, số mũ chưa có trong bản đầu; cần thì báo Claude thêm.
 
 ## Một màn
 
@@ -73,7 +76,7 @@ Phân số, căn phức tạp chưa có trong bản đầu; cần thì báo Clau
 - `can`: khóa căn cứ.
 - `noi`: lời Cherry, mỗi lời một cặp `[nét mặt, lời]`.
   - Nét mặt có: `chao khen y-tuong suy-nghi dong-vien vui ngac-nhien buon-tiec co-len an-mung chi-tay thi-tham doc-sach hoi-hop tam-biet`.
-  - Lời ngắn, tối đa khoảng 2 dòng.
+  - Lời ngắn, tối đa khoảng 2 dòng (≤ 110 kí tự).
 - `soTay`: thẻ bay vào Sổ tay khi xong màn.
 - `dai` / `daiSau`: lấp ô trên dải giữ mạch. `dai` lấp khi vào màn, `daiSau` khi xong màn.
 

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { docLyThuyet, soatLy } from '../scripts/ly-thuyet.mjs';
+import { docLyThuyet, soatLy, canhBaoLy, tenTramTex } from '../scripts/ly-thuyet.mjs';
 
 const ds = await docLyThuyet();
 
@@ -42,6 +42,15 @@ test('bộ soát bắt lỗi soạn thường gặp', () => {
   bat(T => { T.man[0].lam = { loai: 'gio', ten: 'A', qua: ['tao', 'chuoi'], dung: ['tao'] }; }, /thiếu nhac cho "chuoi"/);
 });
 
+test('cảnh báo soạn bài (soát bài Gemini): tự làm quá 1 câu, thiếu de, lời dài, tên trạm lệch .tex', () => {
+  const d = mau(), T = d.trams[1], c1 = () => ({ ten: 't', nhip: 0, lam: { loai: 'chon', chac: true, hoi: 'h', giai: 'g', pa: [{ h: '1', dung: true }, { h: '2', vi: 'v' }] } });
+  T.man = [c1(), c1(), { ten: 'x', noi: [['vui', 'a'.repeat(130)]], lam: { loai: 'xong' } }];
+  const cb = canhBaoLy(d, 'x', ['Tên khác']).join('\n');
+  assert.match(cb, /chỉ 1 câu/); assert.match(cb, /thiếu nhan/); assert.match(cb, /chưa có de/);
+  assert.match(cb, /130 kí tự/); assert.match(cb, /khác tên trạm/); assert.match(cb, /thẻ úp/);
+  assert.deepEqual(tenTramTex('x\\begin{tram}{Một}\n\\begin{tram}{ Hai }'), ['Một', 'Hai']);
+});
+
 test('bộ máy hiện chữ toán, biểu tượng, in đậm', async () => {
   globalThis.thIcon = k => `[${k}]`;
   const src = readFileSync(new URL('../client/bac-thang.js', import.meta.url), 'utf8');
@@ -50,5 +59,6 @@ test('bộ máy hiện chữ toán, biểu tượng, in đậm', async () => {
   assert.equal(btF(':dau: $∈ A$'), '[dau] <span class="bt-m">∈ <i>A</i></span>');
   assert.equal(btF('**thuộc** <b>'), '<b>thuộc</b> &lt;b&gt;');
   assert.equal(btF('Chào @ten!', 'An'), 'Chào An!');
+  assert.equal(btF('$‾a0b‾$'), '<span class="bt-m"><span class="bt-ol"><i>a</i>0<i>b</i></span></span>'); // số có gạch trên
   assert.equal(btF('[[$;$]]'), '<span class="bt-nw"><span class="bt-m">;</span></span>');
 });
