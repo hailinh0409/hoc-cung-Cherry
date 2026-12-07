@@ -25,6 +25,11 @@ function soatMan(T, s, noi, loi, laDe = false) {
   if (!s.ten) loi.push(`${noi}: thiếu ten (tên màn, hiện trong bảng chỗ vướng)`);
   if (s.nhip != null && !viTri(s.nhip, (T.nhip || []).length)) loi.push(`${noi}: nhip ${s.nhip} ngoài khoảng 0…${(T.nhip || []).length - 1}`);
   if (s.can && !(T.can && T.can[s.can])) loi.push(`${noi}: căn cứ "${s.can}" chưa có trong can`);
+  if (s.luot != null) {
+    if (typeof s.luot !== 'string' || !s.luot.trim()) loi.push(`${noi}: luot phải là tên lượt (chữ ngắn)`);
+    if (laDe) loi.push(`${noi}: câu dễ hơn không mở lượt mới`);
+    if ((s.lam || {}).loai === 'xong') loi.push(`${noi}: màn xong không mở lượt`);
+  }
   if (s.soTay && !(T.the && T.the[s.soTay])) loi.push(`${noi}: soTay "${s.soTay}" chưa có trong the`);
   for (const k of ['dai', 'daiSau']) if (s[k]) for (const [kk, v] of Object.entries(s[k])) {
     if (!(T.dai || []).some(d => d[0] === kk)) loi.push(`${noi}: ${k}.${kk} không có trong dai`);
@@ -97,6 +102,13 @@ function soatMan(T, s, noi, loi, laDe = false) {
   if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
 }
 
+// Các lượt của một trạm: [{ten, n (số màn, không tính màn xong)}]
+export function cacLuot(man) {
+  const ra = [];
+  for (const s of man) { if ((s.lam || {}).loai === 'xong') break; if (s.luot) ra.push({ ten: s.luot, n: 0 }); if (ra.length) ra.at(-1).n++; }
+  return ra;
+}
+
 // Soát một file đã nạp. ten: tên file không đuôi (phải trùng mã bài). Trả về danh sách lỗi (rỗng là đạt).
 export function soatLy(d, ten) {
   const loi = [];
@@ -118,6 +130,11 @@ export function soatLy(d, ten) {
     man.forEach((s, j) => soatMan(T, s, `${noi} màn ${j + 1}`, loi));
     if (man.length && (man.at(-1).lam || {}).loai !== 'xong') loi.push(`${noi}: màn cuối phải là loai: 'xong' (nút vào câu lấy sao)`);
     if (man.slice(0, -1).some(s => (s.lam || {}).loai === 'xong')) loi.push(`${noi}: chỉ màn cuối là loai: 'xong'`);
+    // Lượt ngắn (07/12/2026): có lượt thì màn đầu phải mở lượt; mỗi lượt ít nhất 2 màn
+    if (man.some(s => s.luot)) {
+      if (!man[0].luot) loi.push(`${noi}: trạm có lượt thì màn 1 phải có luot (tên lượt đầu)`);
+      cacLuot(man).forEach(l => { if (l.n < 2) loi.push(`${noi}: lượt "${l.ten}" chỉ có ${l.n} màn (cần ít nhất 2)`); });
+    }
   }
   return loi;
 }
@@ -147,8 +164,16 @@ export function canhBaoLy(d, ten, texTram = null) {
   for (const [k, T] of Object.entries(d.trams)) {
     const noi = `${ten} trạm ${k}`, man = T.man || [], cuoi = (T.nhip || []).length - 1;
     if (texTram && texTram[k - 1] && T.ten !== texTram[k - 1]) cb.push(`${noi}: tên "${T.ten}" khác tên trạm trong .tex "${texTram[k - 1]}"`);
-    if (man.length > 16) cb.push(`${noi}: ${man.length} màn, dài quá (nên 10–15)`);
-    if (man.length && man.length < 8) cb.push(`${noi}: ${man.length} màn, có thể thiếu bậc (nên 10–15)`);
+    const lu = cacLuot(man);
+    if (lu.length) {
+      for (const l of lu) {
+        if (l.n > 5) cb.push(`${noi}: lượt "${l.ten}" có ${l.n} màn, dài quá (lượt 2–3 phút: nên 3–5 màn)`);
+        if (l.ten.length > 14) cb.push(`${noi}: tên lượt "${l.ten}" dài, thanh trên cùng có thể bị cắt (nên ≤ 14 kí tự)`);
+      }
+    } else {
+      if (man.length > 16) cb.push(`${noi}: ${man.length} màn, dài quá (nên 10–15)`);
+      if (man.length && man.length < 8) cb.push(`${noi}: ${man.length} màn, có thể thiếu bậc (nên 10–15)`);
+    }
     const tuLam = man.filter(s => s.nhip === cuoi && (s.lam || {}).loai === 'chon');
     if (tuLam.length > 1) cb.push(`${noi}: nhịp cuối có ${tuLam.length} câu tự làm, thầy chốt chỉ 1 câu (câu lấy sao làm phần còn lại)`);
     if (!man.some(s => (s.lam || {}).loai === 'up')) cb.push(`${noi}: chưa có thẻ úp cuối trạm (loai: 'up')`);

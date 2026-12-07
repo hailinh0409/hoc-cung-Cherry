@@ -27,6 +27,15 @@ Thứ tự trong một trạm:
 
 **Hình và lời thường đi trước, kí hiệu đi sau.** Mỗi màn chỉ một việc, đủ gọn để không phải cuộn trên điện thoại 390×844.
 
+## Lượt ngắn (thầy duyệt làm thử 07/12/2026, Toán 6 Bài 1 Trạm 1)
+
+Chia phần học của trạm thành **3–4 lượt, mỗi lượt một ý, 2–3 phút (3–5 màn)**, để em không bỏ app giữa chừng. Màn mở một lượt có thêm `luot: 'Tên lượt'` (≤ 14 kí tự; màn 1 phải có). Khi trạm có lượt:
+- Thanh trên cùng hiện các lượt thay cho nhịp; ô lượt đang học đầy dần theo màn.
+- Xong lượt: màn mừng (+5 XP lần đầu xong mỗi lượt), nút "Học lượt N ›" hoặc "Nghỉ đã" (về bản đồ). Lượt cuối mừng chung ở màn `xong`.
+- Em bỏ giữa trạm thì lần sau học tiếp từ lượt đang dở (lưu ở `P.btl`); màn `xong` có nút "Học lại" (học lại từ lượt 1).
+- Cherry nói ngay (không chờ hiệu ứng gõ chữ). Màn mẫu nên ≤ 3 bước.
+- 4 câu lấy sao vẫn ở cuối trạm (lượt lấy sao).
+
 ## Khung file
 
 ```js

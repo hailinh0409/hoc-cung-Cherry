@@ -37,6 +37,15 @@ const BT_CSS=`
 .bt-ph div{font:800 11.5px/1 Nunito,system-ui,sans-serif;color:#ffffff80;text-align:center;white-space:nowrap;overflow:hidden}
 .bt-ph div::before{content:"";display:block;height:6px;border-radius:9px;background:#ffffff26;margin-bottom:5px;transition:background .4s}
 .bt-ph .on{color:#fff}.bt-ph .on::before{background:var(--yel)}.bt-ph .xong::before{background:#ffd23fa0}
+.bt-ph.lu .on::before{background:linear-gradient(90deg,var(--yel) var(--p,6%),#ffffff40 var(--p,6%));transition:none}
+.bt-mung{text-align:left}.bt-lu{display:flex;flex-direction:column;gap:7px}
+.bt-lu div{display:flex;align-items:center;gap:10px;font:800 16.5px/1.2 Nunito,system-ui,sans-serif;color:var(--mu)}
+.bt-lu b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eee6d6;color:var(--mu);font-size:15px}
+.bt-lu .ok{color:var(--grn)}.bt-lu .ok b{background:var(--grn);color:#fff}.bt-lu .ok.moi b{animation:bt-pop .5s both}
+.bt-lu .next{color:var(--ink)}.bt-lu .next b{background:var(--yel);color:#3f3200}
+.bt-lu.gon{flex-direction:row;justify-content:center;gap:10px}.bt-lu.gon span{display:none}
+.bt-mung .bt-lu.gon+.bt-xp{margin-top:4px;font-size:19px}
+.bt-xp{margin:10px 0 0;text-align:center;font:900 24px Nunito,system-ui,sans-serif;color:#b88400;animation:bt-pop .5s .2s both}
 .bt-strip{display:grid;grid-auto-flow:column;gap:6px;margin:7px 12px 0;transition:all .4s;max-height:80px;overflow:hidden}
 .bt-strip.off{max-height:0;opacity:0;margin-top:0}
 .bt-strip div{background:#e3eef1;border-radius:13px;padding:5px 4px;text-align:center;font:800 12px/1.2 Nunito,system-ui,sans-serif;color:var(--mu)}
@@ -185,14 +194,22 @@ function btCss(){if(document.getElementById('bt-css'))return;const s=document.cr
 /* Chạy phần lý thuyết một trạm trong root (#thBody). o: {tram (dữ liệu trạm trong file ly-thuyet), bai, i, kick (dòng nhỏ trên thanh),
    ten (tên em), gv (thầy: hiện nút Căn cứ và bảng chỗ vướng), onClose, onXong (vào câu lấy sao)}.
    Trả về {huy} để dừng (đóng trạm giữa chừng). */
-function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slice(),NH=T.nhip||[];
+function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slice();
+  /* Lượt ngắn (thầy duyệt làm thử 07/12/2026): màn có luot: 'tên lượt' mở một lượt mới, mỗi lượt 2–3 phút một ý. Khi trạm có lượt:
+     thanh trên cùng hiện các lượt (thay cho nhịp), xong lượt có màn mừng (o.onLuot(k) lưu "đã xong k lượt", trả về XP vừa cộng),
+     o.luot: số lượt đã xong (vào lại học tiếp từ lượt đó; bằng số lượt thì vào thẳng màn xong), Cherry nói ngay (bớt chờ). */
+  const LU=SC.filter(s=>s.luot).map(s=>s.luot),NL=LU.length,NH=NL?LU:(T.nhip||[]),laXong=s=>!!s&&(s.lam||{}).loai==='xong';
+  const luotOf=i=>{if(laXong(SC[i]))return NL;let k=-1;for(let j=0;j<=i&&j<SC.length;j++)if(SC[j].luot)k++;return Math.max(0,k)};
+  const k0=NL?Math.max(0,Math.min(NL,Math.floor(+o.luot||0))):0;
+  let start=0;if(k0>=NL&&NL)start=SC.findIndex(laXong);else if(k0){let c=-1;start=SC.findIndex(s=>s.luot&&++c===k0)}
+  if(start<0)start=0;const MG={};let XPL=0;
   const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;let dead=false;
   const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
   const am=k=>{try{typeof sfx==='object'&&sfx&&sfx[k]&&sfx[k]()}catch(e){}};
   const noteBtn=`<button class="bt-tb bt-nb" aria-label="Mở sổ tay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg><b class="bt-nbn">0</b></button>`;
   root.innerHTML=`<div class="bt" role="region" aria-label="${BT_ESC(T.ten)}"><header class="bt-top"><div class="bt-tr"><button class="bt-tb bt-close" aria-label="Đóng, về bản đồ">✕</button>
     <h1>${BT_ESC(T.ten)}<small>${BT_ESC(o.kick||'')}</small></h1>${o.gv?'<button class="bt-tb bt-cb" aria-pressed="false" title="Lý do của từng màn, chỉ thầy thấy">Căn cứ</button>':''}${noteBtn}</div>
-    <nav class="bt-ph">${NH.map(n=>`<div>${BT_ESC(n)}</div>`).join('')}</nav></header>
+    <nav class="bt-ph${NL?' lu':''}">${NH.map(n=>`<div>${BT_ESC(n)}</div>`).join('')}</nav></header>
     <div class="bt-strip off"></div><main class="bt-stage"></main>
     <footer class="bt-dock"><button class="bt-back" aria-label="Xem lại màn trước" disabled>‹</button><button class="bt-go2" hidden>Đoán thôi</button><button class="bt-go" disabled>…</button></footer>
     <div class="bt-sheet" hidden><div class="bt-sh" role="dialog" aria-label="Sổ tay"><header><h2>Sổ tay</h2><button class="bt-x" aria-label="Đóng">✕</button></header><div class="bt-shl"></div></div></div></div>`;
@@ -201,7 +218,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   go.onclick=()=>{const h=onGo;if(h){am('tap');h()}};go2.onclick=()=>{const h=onGo2;if(h){am('tap');h()}};
   q('.bt-close').onclick=()=>{huy();o.onClose&&o.onClose()};
   const dock=(label,{chk=0,dis=0,mau=0}={},fn=null)=>{go2.hidden=true;onGo2=null;go.textContent=label;go.className='bt-go'+(chk?' chk':mau?' mau':'');go.disabled=!!dis;onGo=fn};
-  const dock2=fn=>{go.textContent='Chắc chắn';go.className='bt-go chk';go.disabled=false;go2.hidden=false;onGo=()=>fn('chac');onGo2=()=>fn('doan')};
+  const dock2=fn=>{go.textContent='Chắc chắn';go.className='bt-go chk';go.disabled=false;go2.textContent='Đoán thôi';go2.hidden=false;onGo=()=>fn('chac');onGo2=()=>fn('doan')};
   const busy=()=>dock('…',{dis:1});
   const sai=()=>{if(VU[cur])VU[cur].sai++;am('no');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}};
   const cardOpen=(bac,extra='')=>`<div class="bt-card ${BT_BAC[bac||3][1]}"><span class="bt-tag">${BT_BAC[bac||3][0]}</span>${extra}`;
@@ -226,14 +243,20 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   // Cherry và bóng chat giống màn câu lấy sao (client/chat.js .mb-talk, .mb-face, .mb-say): ảnh nguyên người 84px, bóng viền xám có đuôi chỉ vào Cherry
   const face=e=>typeof CHERRY_IMG==='object'&&CHERRY_IMG[e]||`/cherry/${e}.webp`;
   async function play(i){if(dead)return;
-    const s=SC[i];cur=i;setPh(s.nhip==null?NH.length:s.nhip);if(s.dai)setStrip(s.dai);back.disabled=i===0;
+    const s=SC[i];
+    // xong một lượt: màn mừng trước khi sang lượt kế (lượt cuối: mừng chung với màn xong)
+    if(NL&&i>start&&!MG[i]&&(s.luot||laXong(s))){MG[i]=1;const k=luotOf(i-1),xp=o.onLuot?(o.onLuot(k+1)||0):0;
+      if(s.luot){await mung(k,xp);if(dead)return}else XPL=xp}
+    cur=i;const kL=NL?luotOf(i):0;setPh(NL?kL:(s.nhip==null?NH.length:s.nhip));if(s.dai)setStrip(s.dai);back.disabled=i===start;
+    if(NL&&kL<NL){let a=i,b=i+1;while(a>0&&!SC[a].luot)a--;while(b<SC.length&&!SC[b].luot&&!laXong(SC[b]))b++;
+      ph[kL].style.setProperty('--p',Math.max(6,Math.round(100*(i-a)/(b-a)))+'%');q('.bt-top h1 small').textContent=`${o.kick?o.kick+' · ':''}Lượt ${kL+1}/${NL}`}
     VU[i]={ten:s.ten,sai:0,t0:Date.now()};
     const d=open();busy();
     d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84"><div class="bt-bs"></div></div><div class="bt-body"></div>`;
     const av=d.querySelector('.bt-av'),bs=d.querySelector('.bt-bs'),body=d.querySelector('.bt-body');
     for(const [e,h] of s.noi||[]){if(dead)return;av.src=face(e);
       const b=document.createElement('div');b.className='bt-bub dots';b.innerHTML='<i></i><i></i><i></i>';bs.appendChild(b);
-      await sleep(Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);await sleep(200)}
+      await sleep(NL?250:Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);await sleep(NL?80:200)}
     if(dead)return;
     const B=s.lam||{loai:'the'};
     if(B.loai==='xong'){xong(body,B);return}
@@ -381,16 +404,27 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       else{sai();shake(b);fb.innerHTML=`<div class="bt-hint">${F(m.vi||`Chữ số này ở hàng ${ten(i)}. Tìm hàng ${ten(m.o)} nhé!`)}</div>`}}})}
   };
   // Màn cuối: nhắc các thẻ vừa học, câu cần ôn; thầy thấy thêm bảng "chỗ vướng". Nút chính vào câu lấy sao của trạm.
+  const luHTML=(k,moi,gon)=>`<div class="bt-lu${gon?' gon':''}">${LU.map((n,j)=>`<div class="${j<=k?'ok'+(j===moi?' moi':''):j===k+1?'next':''}"><b>${j<=k?'✓':j+1}</b><span>${BT_ESC(n)}</span></div>`).join('')}<div class="${k+1>=NL?'next':''}"><b>★</b><span>Câu lấy sao</span></div></div>`;
+  function mung(k,xp){return new Promise(res=>{setPh(k+1);back.disabled=true;const d=open();
+    d.innerHTML=`<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84" src="${face('an-mung')}"><div class="bt-bs"><div class="bt-bub">${F(`Xong lượt ${k+1}/${NL}: **${LU[k]}**! Giỏi lắm, @ten!`)}</div></div></div>
+      <div class="bt-card bt-mung">${luHTML(k,k)}${xp?`<p class="bt-xp">+${xp} XP</p>`:''}</div>`;
+    am('ok');try{typeof confetti==='function'&&confetti(50,.35)}catch(e){}
+    dock(`Học lượt ${k+2} ›`,{},res);go2.textContent='Nghỉ đã';go2.hidden=false;onGo2=()=>{huy();o.onClose&&o.onClose()}})}
   function xong(body,s){setPh(NH.length);
     const vu=VU.map((v,i)=>v&&{...v,i}).filter(v=>v&&v.giay!=null),tong=vu.reduce((a,v)=>a+(v.giay||0),0),hard=vu.filter(v=>v.sai>0);
     const can=log.filter(x=>!x.ok1||x.conf==='doan').map(x=>x.nhan);
     try{localStorage.setItem('ltt-bt:'+(o.acc||'gv')+':'+o.bai+':'+o.i,JSON.stringify({at:Date.now(),giay:tong,vu:vu.map(v=>[v.ten,v.sai,v.giay]),log}))}catch(e){}
-    body.innerHTML=`<div class="bt-card bt-know"><span class="bt-tag">Cậu vừa học</span><ul class="bt-ul">${notes.map(k=>`<li>${F(T.the[k].tieu)}</li>`).join('')}</ul>
+    if(NL)q('.bt-top h1 small').textContent=`${o.kick?o.kick+' · ':''}Lượt lấy sao`;
+    body.innerHTML=`${NL?`<div class="bt-card bt-mung">${luHTML(NL-1,cur>start?NL-1:-1,1)}${XPL?`<p class="bt-xp">+${XPL} XP</p>`:''}</div>`:''}<div class="bt-card bt-know"><span class="bt-tag">Cậu vừa học</span><ul class="bt-ul">${notes.map(k=>`<li>${F(T.the[k].tieu)}</li>`).join('')}</ul>
       ${can.length?`<div class="bt-hint" style="margin-top:6px">Ôn thêm: ${can.map(BT_ESC).join('; ')}.</div>`:''}</div>
       ${o.gv?`<div class="bt-card"><span class="bt-tag" style="background:#e3eef1;color:var(--night)">Cho thầy · chỗ vướng</span>
        <div style="font-size:14.5px;color:var(--mu)">Cả phần học: ${Math.floor(tong/60)} phút ${tong%60} giây · ${hard.length} màn có lần sai</div>
        <table class="bt-vt">${(hard.length?hard.slice().sort((a,b)=>b.sai-a.sai):vu.slice().sort((a,b)=>b.giay-a.giay).slice(0,3)).slice(0,4).map(v=>`<tr><td>${BT_ESC(v.ten)}</td><td>${v.sai} lần sai</td><td>${v.giay}s</td></tr>`).join('')}</table></div>`:''}`;
-    am('ok');dock(s.nut||'Làm câu lấy sao ›',{},()=>{huy();o.onXong&&o.onXong()})}
+    am('ok');dock(s.nut||'Làm câu lấy sao ›',{},()=>{huy();o.onXong&&o.onXong()});
+    if(NL&&o.onHocLai){go2.textContent='Học lại';go2.hidden=false;onGo2=()=>{huy();o.onHocLai()}}}
   function huy(){dead=true;onGo=onGo2=null}
-  setStrip();play(0);
+  // vào giữa trạm (học tiếp lượt đang dở): dải giữ mạch và Sổ tay có sẵn phần của các lượt đã xong
+  for(let j=0;j<start;j++){const s=SC[j];if(s.dai)SV={...SV,...s.dai};if(s.daiSau)SV={...SV,...s.daiSau};if(s.soTay&&!notes.includes(s.soTay))notes.push(s.soTay)}
+  q('.bt-nbn').textContent=notes.length;
+  setStrip();play(start);
   return {huy}}

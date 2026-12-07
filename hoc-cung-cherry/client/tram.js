@@ -124,6 +124,7 @@ const canHocLaiTram=(t,i)=>{if(GV()||quaOf(t,i))return false;const k=key(t,i),f=
    LY_CO do scripts/build-app.mjs điền: {mã bài: {v: mã băm, t: [trạm có bài mới, đếm từ 0], hs: học sinh thấy}}. hs false: chỉ thầy thấy.
    Tải lỗi thì chạy phần học kiểu cũ (mode 'cu'). */
 const LY_CO=/*@@LY@@*/{},LY_D={};let BT_P=null;
+const LUOT_XP=5; // XP mỗi lượt lý thuyết xong lần đầu (lượt ngắn, 07/12/2026)
 const lyCo=(t,i)=>{const c=LY_CO[t.chuong||ALIAS[t.id]];return !!(c&&c.t.indexOf(i)>=0&&(c.hs||GV()))};
 function loadBT(){if(window.__btOK)return Promise.resolve();
   return BT_P||(BT_P=fetch('/bac-thang.js?v=@@BTV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=bac-thang.js')}).catch(e=>{BT_P=null;throw e}))}
@@ -132,6 +133,12 @@ function batLy(t,i){const ma=t.chuong||ALIAS[t.id],c=LY_CO[ma],body=$('#thBody')
   body.innerHTML='<p style="text-align:center;padding:40px 0;color:#5b7077">Đang tải bài…</p>';
   Promise.all([loadBT(),LY_D[ma]||(LY_D[ma]=fetch('/ly/'+ma+'.json?v='+c.v).then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.json()}))])
     .then(([,d])=>{const h=bacThang(body,{tram:d.trams[i+1],bai:ma,i,kick:`${soBai(L)?soBai(L)+' · ':''}Trạm ${i+1}/${nMan(t)}`,ten:GV()?'An':ACC&&ACC.name,acc:ACC&&ACC.id,gv:GV(),
+      // Lượt ngắn (thầy duyệt làm thử 07/12/2026): P.btl[trạm] = số lượt đã xong (vào lại học tiếp), P.btx[trạm] = số lượt cao nhất đã
+      // xong (XP chỉ cộng lần đầu xong mỗi lượt, học lại không cộng nữa). Thầy: không cộng XP, vẫn hiện để xem thử.
+      luot:(P.btl&&P.btl[key(t,i)])||0,
+      onLuot:k=>{const kk=key(t,i);P.btl=P.btl||{};P.btx=P.btx||{};P.btl[kk]=k;let xp=0;
+        if(k>(P.btx[kk]||0)){P.btx[kk]=k;xp=LUOT_XP;if(!GV())addXP(xp)}save();return xp},
+      onHocLai:()=>{P.btl=P.btl||{};P.btl[key(t,i)]=0;save();batLy(t,i)},
       onClose:()=>{sfx.tap();journey()},onXong:()=>startTram(t,i,'sao')});body._lectureDispose=()=>{h.huy();body._lectureDispose=null}})
     .catch(()=>{LY_D[ma]=null;startTram(t,i,'cu')})}
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
