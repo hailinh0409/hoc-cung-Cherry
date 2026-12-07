@@ -1,6 +1,7 @@
 /* Thanh nút dưới đáy bản đồ (thầy chê cột nút to bên phải che bản đồ, 30/11): một hàng, nền biển đậm, nhãn dưới nút.
    Thanh Học | Cá nhân (.bnav) chỉ ở trang chủ và Trang cá nhân dùng cùng kiểu nút (01/12/2026). */
-#journey .tmap{margin-bottom:calc(74px + env(safe-area-inset-bottom))}
+/* .scr đã chừa đáy máy (safe-area) rồi: chỉ chừa đúng chiều cao thanh (8 + 44 + 20 = 72px), cộng thêm safe-area là hở một khoảng trên iPhone (07/12/2026). */
+#journey .tmap{margin-bottom:72px}
 #journey .jbtns{position:absolute;left:0;right:0;bottom:0;top:auto;flex-direction:row;flex-wrap:nowrap;justify-content:space-around;align-items:flex-start;gap:0}
 #journey .jbtns,.bnav{padding:8px 6px calc(20px + env(safe-area-inset-bottom));background:#0a3d4a;border-top:1px solid #ffffff22;box-shadow:0 -6px 16px #0003}
 .bnav{flex:none;display:flex;justify-content:space-evenly;z-index:3;margin-bottom:calc(-1 * env(safe-area-inset-bottom))}
