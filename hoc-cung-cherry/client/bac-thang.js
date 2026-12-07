@@ -128,6 +128,18 @@ const BT_CSS=`
 .bt-gb button.no{border-color:#e9b9a0;background:var(--badbg);color:#9a5a3c;text-decoration:line-through}
 .bt-gb button:disabled{cursor:default}
 .bt-row .rh{font-size:15px;color:#0b5a43}
+.bt-bso{display:flex;justify-content:center;gap:2px;font:400 30px/1.2 "NewCM Toan","STIX Two Math",serif;margin:0 0 8px}
+.bt-bso span{padding:0 3px;border-radius:6px;transition:all .3s}.bt-bso span.used{color:#c8bda6}
+.bt-bang{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center}
+.bt-bang th{font:800 11px/1.15 Nunito,system-ui,sans-serif;color:var(--mu);padding:3px 1px;border-bottom:1px solid var(--line)}
+.bt-bang tr:first-child th{font-size:12px;color:var(--night);border-radius:10px 10px 0 0}
+.bt-bang .l0{background:#e8f1fd}.bt-bang .l1{background:#fff3c4}
+.bt-bang td{padding:4px 2px;border-radius:0 0 10px 10px}
+.bt-bang td button{width:100%;max-width:40px;height:46px;border-radius:10px;border:2px solid var(--line);border-bottom-width:3px;background:#fff;font:400 24px "NewCM Toan","STIX Two Math",serif;color:var(--ink);cursor:pointer;padding:0}
+.bt-bang td button.x{background:transparent;border:2px dashed #d8ccb1;cursor:default}
+.bt-bang td button.ok{border-color:var(--grn);background:var(--grnbg);color:var(--grn);box-shadow:0 0 0 3px #9fd9bf}
+.bt-bang td button:disabled{cursor:default}
+.bt-bq{margin:8px 0 0;text-align:center}.bt-bq:empty{display:none}
 .bt-blk{line-height:2.15;margin:0}
 .bt-gap{display:inline-flex;gap:5px;vertical-align:middle;margin:0 2px}
 .bt-gap button{font:800 16px Nunito,system-ui,sans-serif;border:2px solid var(--line);border-bottom-width:3px;background:#fff;border-radius:12px;padding:2px 9px;min-height:40px;min-width:44px;cursor:pointer;color:var(--ink)}
@@ -340,7 +352,33 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     function flip(){let n=0;const nham=[];gaps.forEach(g=>{const k=+g.dataset.k,p=pick[g.dataset.g],bt=g.querySelectorAll('button');if(p===k)n++;else nham.push(`${bt[p].innerHTML} → <b>${bt[k].innerHTML}</b>`)});
       const all=n===gaps.length,card=body.querySelector('.bt-card');if(!all){VU[cur].sai+=gaps.length-n;am('no')}else am('ok');
       card.className='bt-card bt-know bt-flip';card.innerHTML=`<div class="bt-hint ${all?'good':''}" style="margin:0 0 8px">${all?'Nhớ đủ cả!':`Cậu nhớ đúng ${n}/${gaps.length} chỗ. Nhầm: ${nham.join('; ')}.`}</div>${s.mat?noteHTML(s.mat,!!o.gv):''}`;
-      log.push({nhan:'Thẻ úp '+(s.tieu||''),ok1:all});dock('Tiếp tục',{},res)}})}
+      log.push({nhan:'Thẻ úp '+(s.tieu||''),ok1:all});dock('Tiếp tục',{},res)}})},
+  /* Bảng hàng – lớp (07/12/2026): so (chuỗi chữ số). xep: em chạm các ô từ phải sang trái để xếp chữ số (không có xep: bảng điền sẵn).
+     tim [{o (vị trí hàng, 0 là hàng đơn vị), hoi (câu hỏi riêng, không bắt buộc), vi (lời nhắc khi chạm nhầm; không có thì nói tên hàng vừa chạm)}]:
+     em chạm chữ số ở hàng được hỏi. nhac: lời nhắc khi xếp nhầm ô; xepXong: lời khi xếp xong (trước phần tim); xong: lời khen cuối màn.
+     Hàng ở lớp nghìn, triệu gọi theo cột: cột "chục" của lớp nghìn là hàng chục nghìn. */
+  bang(body,s){return new Promise(res=>{
+    const d=String(s.so),n=d.length,nc=Math.ceil(n/3)*3,LOP=['đơn vị','nghìn','triệu','tỉ'],HG=['đơn vị','chục','trăm'];
+    const ten=i=>i%3===0?LOP[i/3|0]:HG[i%3]+(i<3?'':' '+LOP[i/3|0]),cols=[...Array(nc)].map((_,c)=>nc-1-c);
+    const lopTh=[...Array(nc/3)].map((_,l)=>`<th colspan="3" class="l${(nc/3-1-l)%2}">Lớp ${LOP[nc/3-1-l]}</th>`).join('');
+    body.innerHTML=`${cardOpen(s.bac||2)}${s.xep?`<div class="bt-bso">${[...d].map((c,j)=>`<span data-j="${j}">${c}</span>`).join('')}</div>`:''}
+      <table class="bt-bang"><tr>${lopTh}</tr><tr>${cols.map(i=>`<th class="l${(i/3|0)%2}">${HG[i%3]}</th>`).join('')}</tr>
+      <tr>${cols.map(i=>`<td class="l${(i/3|0)%2}"><button data-i="${i}"${i>=n?' disabled class="x"':''} aria-label="Hàng ${ten(i)}">${i<n&&!s.xep?d[n-1-i]:''}</button></td>`).join('')}</tr></table>
+      <p class="bt-q bt-bq"></p><div class="bt-fb"></div></div>`;
+    const tb=body.querySelector('.bt-bang'),fb=body.querySelector('.bt-fb'),bq=body.querySelector('.bt-bq');
+    let k=s.xep?0:n,t=0;const tim=s.tim||[];
+    const ask=()=>{if(t<tim.length){bq.innerHTML=F(tim[t].hoi||`Chạm vào chữ số ở **hàng ${ten(tim[t].o)}**.`);dock(`Chạm vào bảng (${t+1}/${tim.length})`,{dis:1})}
+      else{bq.innerHTML='';good(fb,F(s.xong||'Chuẩn!'));dock('Tiếp tục',{},res)}};
+    if(s.xep)dock(s.nut||'Chạm ô để xếp chữ số',{dis:1});else ask();
+    tb.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;
+      if(k<n){
+        if(i===k){b.textContent=d[n-1-k];b.classList.add('bt-nw','f');const sp=body.querySelector(`.bt-bso span[data-j="${n-1-k}"]`);if(sp)sp.classList.add('used');k++;fb.innerHTML='';am('tap');
+          if(k===n){tb.classList.add('xong');if(tim.length)fb.innerHTML=`<div class="bt-hint good">${F(s.xepXong||'Xếp xong! Mỗi lớp có ba hàng.')}</div>`;ask()}}
+        else{sai();shake(b);fb.innerHTML=`<div class="bt-hint">${F(i<k?'Ô này đã có chữ số rồi.':(s.nhac||'Xếp từ ô **bên phải** trước: chữ số cuối cùng của số đứng ở hàng đơn vị.'))}</div>`}
+        return}
+      if(t>=tim.length)return;const m=tim[t];
+      if(i===m.o){b.classList.add('ok');fb.innerHTML='';am('tap');t++;ask()}
+      else{sai();shake(b);fb.innerHTML=`<div class="bt-hint">${F(m.vi||`Chữ số này ở hàng ${ten(i)}. Tìm hàng ${ten(m.o)} nhé!`)}</div>`}}})}
   };
   // Màn cuối: nhắc các thẻ vừa học, câu cần ôn; thầy thấy thêm bảng "chỗ vướng". Nút chính vào câu lấy sao của trạm.
   function xong(body,s){setPh(NH.length);
