@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/hinh-theo-tham-so` · PR: #138
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
-- Trạng thái: xong, chờ thầy duyệt; **sau khi gộp mới đẩy 5 file bài lên D1**
+- Trạng thái: xong (PR #138 đã gộp 07/12/2026; 5 kho đã đưa lên D1)
 
 ## Bắt đầu từ đâu
 Mã đã xong và có test (`tests/hinh-tham-so.test.mjs`). 5 file Kho Thi đấu Chương 5 lớp 9 đã sửa hình nằm ở `hoc-cung-cherry/ngan-hang/thi-dau/lop9/`, **chưa đẩy lên D1**. Việc còn lại: sau khi thầy gộp PR và Cloudflare đã triển khai, đẩy 5 file này (mục *Việc tiếp theo*).
@@ -22,6 +22,8 @@ Câu có tham số đổi số liệu mỗi lần ra đề nhưng hình TikZ c�
 - [x] `scripts/xem-hinh-tham-so.mjs`: dịch thử mọi bản hình của một file .tex thành trang HTML để soát bằng mắt (không ghi D1).
 
 ## Việc tiếp theo
+**Đã làm 07/12/2026 sau khi gộp:** chờ app tự triển khai (01:46), dịch trước và ghi 172 hình mới vào ltt_figures, rồi đẩy 5 kho k9-c5-dot3..7 (giữ trạng thái published). Đọc lại từ D1: không thiếu hình nào, ra đề thử 980 lần đều trúng hình đã dịch. Việc 1, 2 dưới đây đã xong; còn việc 3.
+
 1. Sau khi gộp và Cloudflare triển khai xong: đẩy 5 file lên D1
    `cd hoc-cung-cherry && node --env-file=.env.local scripts/ngan-hang.mjs day ngan-hang/thi-dau/lop9 --thu` rồi bỏ `--thu`.
    (Không đẩy trước khi mã lên: app cũ không có bản hình đã điền số nên sẽ hiện "Hình chưa dịch".)
@@ -41,6 +43,6 @@ Câu có tham số đổi số liệu mỗi lần ra đề nhưng hình TikZ c�
 `npm test`; `node scripts/ngan-hang.mjs kiemtra ngan-hang/thi-dau/lop9`; `node scripts/xem-hinh-tham-so.mjs ngan-hang/thi-dau/lop9 --ra xem.html` rồi mở `xem.html`.
 
 ## Lưu ý cho người tiếp quản
-- Dữ liệu D1: **chưa ghi gì**. 5 file kéo về từ D1 ngày 07/12/2026 (updated_at ghi ở đầu file; `day` sẽ cảnh báo nếu có người sửa trên app sau mốc này).
+- Dữ liệu D1 (07/12/2026): ltt_topics k9-c5-dot3, k9-c5-dot4, k9-c5-dot5, k9-c5-dot6, k9-c5-dot7 đã cập nhật (bản cũ lưu ở cột ban_truoc); ltt_figures thêm 172 hình. Máy không có .env.local: lấy khóa tạm bằng `npx wrangler auth token` (CF_ACCOUNT_ID, CF_D1_ID xem wrangler.jsonc / wrangler whoami). 5 file kéo về từ D1 ngày 07/12/2026 (updated_at ghi ở đầu file; `day` sẽ cảnh báo nếu có người sửa trên app sau mốc này).
 - Trong TikZ dùng hàm lượng giác của TikZ quanh số tham số: `({acos({{a/b}})}:1.6)`, `({4*cos({{a}})},0)`.
 - Mỗi giá trị tham số dùng trong hình là một hình dịch riêng: giữ ít giá trị, dùng `tron(x, 2)` để gộp.
