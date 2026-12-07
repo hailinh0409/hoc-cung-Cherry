@@ -1903,7 +1903,7 @@ function mergeP(d){const m0=P.matches||0;
 
 /* ---------- mở đầu ---------- */
 if(window.__TEST)window.__T={get G(){return G},cur};
-$('#imas').innerHTML=owlSVG;$('#brand').innerHTML=[...$('#brand').textContent].map((c,i)=>c==='|'?'<br>':`<span style="animation-delay:${.3+i*.04}s">${c===' '?'&nbsp;':c}</span>`).join('');
+$('#imas').innerHTML=introSVG;$('#brand').innerHTML=[...$('#brand').textContent].map((c,i)=>c==='|'?'<br>':`<span style="animation-delay:${.3+i*.04}s">${c===' '?'&nbsp;':c}</span>`).join('');
 let started=false;
 function start(){started=true;const a=store.get('ltt:acc',null);
   if(a&&(a.teacher?TEACHER:ACCS.some(x=>x.id===a.id))){enter(ACCS.find(x=>x.id===a.id)||a,false)}else if(DBSTATE==='ok'||DBSTATE==='off')login();else login()}
