@@ -1,6 +1,6 @@
 # Tiến độ: Hình đổi theo tham số (hình học lớp 9)
 
-- Nhánh: `claude/hinh-theo-tham-so` · PR: (điền khi mở)
+- Nhánh: `claude/hinh-theo-tham-so` · PR: #138
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
 - Trạng thái: xong phần mã và file bài, chờ thầy duyệt; **sau khi gộp mới đẩy 5 file bài lên D1**
 
