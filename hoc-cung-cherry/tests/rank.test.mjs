@@ -1,7 +1,7 @@
 // Thi đấu: mùa 30 ngày, điểm sau trận, trần điểm mỗi ngày (máy chủ)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seasonOf, rankDelta, accBonus, speedBonus, wrongPenalty, rankTarget, applyMatch, seasonStart, barFull, barPct, promoResult, promoPass, pdOf, tierOfP } from '../lib/rank.js';
+import { seasonOf, rankDelta, accBonus, speedBonus, wrongPenalty, rankTarget, applyMatch, seasonStart, barFull, barPct, promoResult, promoPass, promoNghi, pdOf, tierOfP } from '../lib/rank.js';
 import { sanitize } from '../lib/validate.js';
 
 test('mùa 30 ngày bắt đầu 05/12/2026', () => {
@@ -60,6 +60,19 @@ test('bài kiểm tra thăng hạng: mức đạt tăng dần, từ Bạch Kim c
   assert.ok(!promoResult({ score: 90, max: 100, ok3: 1, n3: 4, to: 3 }).pass);   // thiếu câu mức 3
   assert.ok(promoResult({ score: 90, max: 100, ok3: 1, n3: 1, to: 3 }).pass);    // đề chỉ có 1 câu mức 3
   assert.equal(promoResult({ score: -10, max: 100, ok3: 0, n3: 0, to: 1 }).pc, 0);
+});
+
+test('thi thăng hạng: không trần ngày, trượt 2 lần liên tiếp hoặc trượt nặng thì nghỉ đến mai', () => {
+  const d = '2026-12-07', h = (day, to, pc, ok) => ({ at: day + 'T03:00:00Z', to, pc, ok });
+  assert.equal(promoNghi([], 1, d), null);
+  assert.equal(promoNghi([h(d, 1, 59, false)], 1, d), null);                       // trượt sát nút 1 lần: thi tiếp được
+  assert.deepEqual(promoNghi([h('2026-12-06', 1, 59, false), h(d, 1, 59, false)], 1, d), { ly: 'lien', n: 2 });
+  assert.equal(promoNghi([h(d, 1, 59, false), h(d, 1, 61, true)], 1, d), null);     // đạt thì xoá chuỗi
+  assert.equal(promoNghi([h(d, 1, 59, false), h(d, 1, 61, true), h(d, 2, 60, false)], 2, d), null); // bậc mới: đếm lại
+  assert.deepEqual(promoNghi([h(d, 1, 40, false)], 1, d), { ly: 'nang', pc: 40 });   // thiếu 20%
+  assert.equal(promoNghi([h(d, 1, 41, false)], 1, d), null);
+  assert.equal(promoNghi([h('2026-12-05', 1, 10, false), h('2026-12-06', 1, 10, false)], 1, d), null); // sang ngày mới thi được
+  assert.deepEqual(promoNghi([h('2026-12-05', 1, 59, false), h('2026-12-06', 1, 59, false), h(d, 1, 59, false)], 1, d), { ly: 'lien', n: 3 }); // vẫn trượt: mỗi ngày 1 lần
 });
 
 test('điểm phong độ Thách Đấu: trung bình 10 trận gần nhất', () => {

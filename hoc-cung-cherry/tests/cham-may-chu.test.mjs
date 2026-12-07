@@ -27,14 +27,14 @@ const B = parseBank(SRC);
 const Q = B.levels.flatMap((l, li) => l.qs.map(q => ({ q, li })));
 const theo = t => Q.find(x => x.q.type === t).q;
 
-async function coSo({ tier = 0, lp = 0, pr, rseen } = {}) {
+async function coSo({ tier = 0, lp = 0, pr, prh, rseen } = {}) {
   const sq = moSqlite(), db = dbSqlite(sq);
   await db.from('ltt_accounts').insert({ id: 'hs', role: 'student', name: 'An', secret_hash: 'x', khoi: '8' });
   await db.from('ltt_accounts').insert({ id: 'gv', role: 'teacher', name: 'Thầy', secret_hash: 'x' });
   await db.from('ltt_topics').insert({ id: 'u1', slug: 'k8-thu', title: 'Thử', grade: '8', status: 'published', source: SRC });
   await db.from('ltt_topics').insert({ id: 'u2', slug: 'k9-thu', title: 'Thử 9', grade: '9', status: 'published', source: SRC });
   const acc = { id: 'hs', role: 'student', name: 'An', khoi: '8' };
-  const data = { ...sanitize(null, {}, acc, T0), tier, lp, ...(pr ? { pr } : {}), ...(rseen ? { rseen } : {}) };
+  const data = { ...sanitize(null, {}, acc, T0), tier, lp, ...(pr ? { pr } : {}), ...(prh ? { prh } : {}), ...(rseen ? { rseen } : {}) };
   await db.from('ltt_players').upsert({ account_id: 'hs', data });
   return { db, acc };
 }
@@ -139,7 +139,7 @@ test('hết giờ quá lâu thì bỏ đáp án; trận bỏ dở được chấ
   assert.equal((await db.from('ltt_players').select('data').eq('account_id', 'hs').maybeSingle()).data.data.matches, 2);
 });
 
-test('bài kiểm tra thăng hạng: cần đầy thanh; đạt thì lên bậc, có khiên; thoát giữa chừng là chưa đạt; tối đa 2 lần/ngày', async () => {
+test('bài kiểm tra thăng hạng: cần đầy thanh; đạt thì lên bậc, có khiên; thoát giữa chừng là chưa đạt; trượt liên tiếp/trượt nặng thì nghỉ đến mai', async () => {
   const { db, acc } = await coSo({ tier: 0, lp: 50 });
   const p12 = Q.filter(x => x.li <= 2).slice(0, PROMO_N).map(x => ({ tid: 'k8-thu', key: x.q.key }));
   await assert.rejects(batDau(db, acc, { kind: 'promo', qs: p12 }, T0), /điều kiện/);
@@ -151,8 +151,16 @@ test('bài kiểm tra thăng hạng: cần đầy thanh; đạt thì lên bậc,
   const s3 = await batDau(c3.db, c3.acc, { kind: 'promo', qs: p12 }, T0);
   const r3 = await nopBai(c3.db, c3.acc, { id: s3.id, ans: deTu(s3, s3.qs).map(q => ({ k: 0, a: dung(q) })), quit: true }, T0 + 60000);
   assert.equal(r3.pass, false); assert.equal(r3.lp, TIER_LP[1] - 20); // thanh đầy (tối đa mốc bậc trên) lùi 20
-  const c4 = await coSo({ tier: 0, lp: TIER_LP[1], pr: { d: '2026-12-04', n: 2 } });
-  await assert.rejects(batDau(c4.db, c4.acc, { kind: 'promo', qs: p12 }, T0), /đủ số lần/);
+  // bỏ trần 2 lần/ngày: đã thi 2 lần hôm nay vẫn được thi; trượt 2 lần liên tiếp hoặc trượt nặng thì nghỉ đến mai
+  const hom = '2026-12-04T01:00:00Z', qua = '2026-12-03T01:00:00Z';
+  const c4 = await coSo({ tier: 0, lp: TIER_LP[1], pr: { d: '2026-12-04', n: 2 }, prh: [{ at: hom, to: 1, pc: 50, ok: false }] });
+  await batDau(c4.db, c4.acc, { kind: 'promo', qs: p12 }, T0);
+  const c5 = await coSo({ tier: 0, lp: TIER_LP[1], prh: [{ at: qua, to: 1, pc: 55, ok: false }, { at: hom, to: 1, pc: 55, ok: false }] });
+  await assert.rejects(batDau(c5.db, c5.acc, { kind: 'promo', qs: p12 }, T0), /trượt 2 lần liên tiếp/);
+  const c6 = await coSo({ tier: 0, lp: TIER_LP[1], prh: [{ at: hom, to: 1, pc: 40, ok: false }] });
+  await assert.rejects(batDau(c6.db, c6.acc, { kind: 'promo', qs: p12 }, T0), /thiếu nhiều/);
+  const c7 = await coSo({ tier: 0, lp: TIER_LP[1], prh: [{ at: qua, to: 1, pc: 40, ok: false }] }); // trượt nặng hôm qua: hôm nay thi được
+  await batDau(c7.db, c7.acc, { kind: 'promo', qs: p12 }, T0);
 });
 
 test('giáo viên chơi thử: chấm như thật, không ghi hồ sơ', async () => {

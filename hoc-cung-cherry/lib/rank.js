@@ -62,7 +62,11 @@ export const seasonStart = tier => { const t = Math.max(0, (tier || 0) - SEASON_
 
 // Bài kiểm tra thăng hạng
 export const PROMO_N = 12;            // số câu
-export const PROMO_PER_DAY = 2;       // mỗi ngày thi tối đa 2 lần
+// Không giới hạn số lần thi mỗi ngày (thầy chốt 07/12/2026), nhưng chặn em cày (trượt mãi, ăn hết câu mới của kho):
+// trượt PROMO_NGHI lần liên tiếp lên cùng một bậc, hoặc trượt nặng (thiếu mức đạt từ PROMO_NANG điểm % trở lên),
+// thì nghỉ thi thăng hạng đến hôm sau. Thi đạt là xoá chuỗi trượt.
+export const PROMO_NGHI = 2;
+export const PROMO_NANG = 20;
 export const PROMO_MOI = 8;           // cần ít nhất 8/12 câu em chưa gặp (thầy chốt 05/12/2026), thiếu thì chờ thầy thêm câu
 export const PROMO_FAIL = 20;         // trượt: thanh tiến trình lùi 20 điểm
 export const promoPass = to => 0.55 + 0.05 * to;          // lên Bạc 60%, mỗi bậc +5%, lên Thách Đấu 90%
@@ -71,6 +75,18 @@ export const promoNeed3 = to => (to >= 3 ? 2 : 0);         // từ Bạch Kim: �
 export function promoResult({ score, max, ok3, n3, to }) {
   const pc = max > 0 ? Math.max(0, score) / max : 0, need3 = Math.min(promoNeed3(to), n3);
   return { pc: Math.round(pc * 100), pass: pc >= promoPass(to) - 1e-9 && ok3 >= need3, need3 };
+}
+
+// Em có đang phải nghỉ thi lên bậc `to` hôm nay (ngày `day`) không. prh: lịch sử thi ({at, to, pc, ok}).
+// Trả null nếu được thi; { ly: 'lien', n } trượt n lần liên tiếp; { ly: 'nang', pc } vừa trượt nặng.
+export function promoNghi(prh, to, day = vnDay()) {
+  const h = Array.isArray(prh) ? prh.filter(x => x && x.at) : [], last = h[h.length - 1];
+  if (!last || last.ok || last.to !== to || vnDay(Date.parse(last.at)) !== day) return null;
+  let n = 0;
+  for (let i = h.length - 1; i >= 0 && !h[i].ok && h[i].to === to; i--) n++;
+  if (n >= PROMO_NGHI) return { ly: 'lien', n };
+  if ((last.pc || 0) <= Math.round(promoPass(to) * 100) - PROMO_NANG) return { ly: 'nang', pc: last.pc || 0 };
+  return null;
 }
 
 // Thách Đấu: điểm phong độ = trung bình tỉ lệ điểm trận của PD_N trận gần nhất × 1000 (đánh nhiều không tăng điểm)

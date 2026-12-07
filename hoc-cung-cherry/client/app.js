@@ -1110,14 +1110,15 @@ function viewSaved(id){const s=P.saved[id];if(!s)return;if(s.td)return loadXL().
 /* Thi đấu: dưới Thách Đấu chỉ có thanh tiến trình; đầy thanh thì bắt buộc làm bài kiểm tra thăng hạng
    (còn bài thầy giao chưa xong thì làm trước). Thách Đấu xếp hạng bằng điểm phong độ. */
 const hwLeft=()=>ACC&&!ACC.teacher?ASG.filter(a=>a.khoi===ACC.khoi&&TOPICS.some(t=>t.id===a.topicId)&&!asgStatus(a,myPt).complete):[];
-const promoLeft=()=>PROMO_PER_DAY-(P.pr&&P.pr.d===vnDay()?P.pr.n||0:0);
+const promoNghiMe=()=>ACC&&!ACC.teacher?promoNghi(P.prh,tierMe()+1,vnDay()):null; // trượt liên tiếp/trượt nặng: nghỉ đến mai (lib/rank.js)
+const nghiTxt=x=>x.ly==='lien'?`Em đã trượt ${x.n} lần liên tiếp khi thi lên bậc này.`:`Bài vừa rồi em được ${x.pc}%, còn thiếu nhiều so với mức đạt.`;
 const dkTxt=dk=>{dk=dk||{};return `${dk.w||0} thắng · ${dk.d||0} hòa · ${dk.l||0} thua`}; // thống kê Đấu 1–1 (client/dau.js)
 function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.lp||0,SO=seasonOf(),full=barFull(t,lp),pc=barPct(t,lp);
-  const hw=full?hwLeft():[],left=promoLeft();
+  const hw=full?hwLeft():[],nghi=full?promoNghiMe():null;
   const act=!full?`<button class="btn big" id="rPlay">Thi đấu đơn</button>`
     :hw.length?`<div class="tbox rlock"><b>Làm xong bài thầy giao trước nhé</b><div>Thanh tiến trình đã đầy! Em còn <b>${hw.length} bài</b> thầy giao chưa xong: ${hw.slice(0,3).map(a=>esc((TOPICS.find(x=>x.id===a.topicId)||{}).title||'?')).join(', ')}${hw.length>3?'…':''}. Làm xong là được thi lên ${N.n}.</div></div><button class="btn big co" id="rHw">Đến Hành trình</button>`
-    :left<=0?`<div class="tbox rlock"><b>Hết lượt thi hôm nay</b><div>Mỗi ngày được thi thăng hạng ${PROMO_PER_DAY} lần. Mai em thi tiếp nhé!</div></div>`
-    :`<button class="btn big" id="rPromo">Làm bài kiểm tra lên ${N.n}</button><p class="tnote2">Còn ${left} lượt thi hôm nay.</p>`;
+    :nghi?`<div class="tbox rlock"><b>Hôm nay em nghỉ thi, mai thi tiếp nhé</b><div>${nghiTxt(nghi)} Thi tiếp ngay thường chỉ trượt thêm và dùng hết câu mới của kho. Hôm nay em xem lại câu sai, ôn chỗ còn yếu ở Hành trình và Ôn tập; mai vào thi với đề mới.</div></div>`
+    :`<button class="btn big" id="rPromo">Làm bài kiểm tra lên ${N.n}</button>`;
   $('#rankedBody').innerHTML=`<div class="rcard" style="--c:${T.c};--d:${T.d}">${emblem(t,110)}<h2>${T.n}</h2>
      ${N?`<div class="rnext"><i style="width:${pc}%"></i></div><small>${full?`Thanh đã đầy! Làm bài kiểm tra để lên <b>${N.n}</b>`:`Thanh tiến trình ${pc}% · đầy thanh thì được thi lên ${N.n}`}</small>`
        :`<div class="rlp">${pdOf(P.tdh)} điểm phong độ</div><small>Trung bình ${Math.min(PD_N,(P.tdh||[]).length)} trận gần nhất</small><div class="rnext"><i style="width:${pc}%"></i></div><small>Độ vững bậc ${pc}%: thua nhiều về 0% sẽ tụt Đại Cao Thủ</small>`}
@@ -1129,7 +1130,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
    <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.${ACC&&!ACC.teacher?` Còn <b>${conMoi()}</b> câu mới cho em.`:''}</p>
    <details class="tbox rules"><summary>Luật thi đấu</summary>
     <div>• Dưới Thách Đấu: thắng trận thì thanh tiến trình tăng, thua thì giảm. <b>Đầy thanh thì phải làm bài kiểm tra thăng hạng</b> mới được đánh tiếp; còn bài thầy giao chưa xong thì làm trước. Tụt dưới đầu thanh thì xuống bậc dưới (5 trận đầu sau khi lên bậc được bảo vệ).</div>
-    <div>• Bài kiểm tra thăng hạng: ${PROMO_N} câu khó hơn bậc hiện tại, ít nhất một nửa không phải trắc nghiệm chọn đáp án. Lên ${N?N.n:'bậc trên'} cần đạt ${Math.round(promoPass(Math.min(TOP,t+1))*100)}% điểm bài${promoNeed3(Math.min(TOP,t+1))?' và đúng ít nhất 2 câu mức 3':''} (bậc càng cao càng khó). Mỗi ngày thi tối đa ${PROMO_PER_DAY} lần. Trượt: thanh lùi ${PROMO_FAIL} điểm.</div>
+    <div>• Bài kiểm tra thăng hạng: ${PROMO_N} câu khó hơn bậc hiện tại, ít nhất một nửa không phải trắc nghiệm chọn đáp án. Lên ${N?N.n:'bậc trên'} cần đạt ${Math.round(promoPass(Math.min(TOP,t+1))*100)}% điểm bài${promoNeed3(Math.min(TOP,t+1))?' và đúng ít nhất 2 câu mức 3':''} (bậc càng cao càng khó). Thi bao nhiêu lần cũng được, nhưng trượt ${PROMO_NGHI} lần liên tiếp hoặc thiếu mức đạt từ ${PROMO_NANG}% trở lên thì nghỉ thi đến hôm sau. Trượt: thanh lùi ${PROMO_FAIL} điểm.</div>
     <div>• Thách Đấu: xếp hạng bằng <b>điểm phong độ</b> = trung bình ${PD_N} trận gần nhất, đánh nhiều không tăng điểm, chỉ đánh tốt mới tăng.</div>
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
     <div>• <b>Trong trận không hiện đúng/sai và đáp án.</b> Nộp bài xong em xem lại được từng câu kèm <b>đáp án đúng và lời giải</b> (Đấu 1–1: khi cả hai đã nộp). Vẫn chưa hiểu thì lưu câu và bấm <b>Hỏi thầy</b>. Câu sai trong Thi đấu không vào Làm lại câu sai.</div><div>• <b>Câu em làm sai sẽ quay lại</b> ở các trận sau (nhãn <b>Làm lại</b>, tối đa ${LAI_MOI_TRAN} câu mỗi trận): câu có số thì đổi số khác, câu không đổi số được thì thay bằng câu khác cùng bài. Vẫn tính điểm như câu mới.</div><div>• <b>Câu em làm đúng không ra lại</b> trong ${LUOT_NGHI} trận tiếp theo; sau đó câu có số mới quay lại với số khác. Kho hết câu mới thì câu đã làm đúng mà không đổi số được có thể ra lại (nhãn <b>Ôn, chỉ tính XP</b>): chỉ được XP, không cộng điểm thi đấu, không cộng Quả Cherry vàng.</div>
@@ -1245,7 +1246,7 @@ function promoPicks(to){const R=rankPools(ACC.khoi),picks=rankMix(R,promoMix(to)
   for(let i=0;i<picks.length&&picks.filter(nonMC).length<need;i++){if(nonMC(picks[i]))continue;const li=picks[i].li;
     const c=(R.all[li]||[]).filter(x=>nonMC(x)&&!used.has(x.q.key)).sort((a,b)=>rankRank(a)-rankRank(b))[0];if(c){used.add(c.q.key);picks[i]=c}}
   return {R,picks:picks.sort((a,b)=>a.li-b.li)}}
-function startPromo(){const t=tierMe(),to=t+1;if(to>TOP||!barFull(t,P.lp)||hwLeft().length||promoLeft()<=0)return ranked();
+function startPromo(){const t=tierMe(),to=t+1;if(to>TOP||!barFull(t,P.lp)||hwLeft().length||promoNghiMe())return ranked();
   const {R,picks}=promoPicks(to);if(R.all.reduce((s,p)=>s+p.length,0)<4)return msgBox('Chưa đủ câu hỏi','Khối này cần thêm chủ đề đã giao để làm bài kiểm tra.');
   let qs;try{qs=picks.map(x=>rankInst(x))}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   newG('rank',qs,{used:0,picks,promo:{from:t,to},ok3:0,wk:[]});G.tot=qs.reduce((a,q)=>a+qLim(q),0);hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';$('#modeLbl').textContent='Thăng hạng';
@@ -1268,7 +1269,7 @@ function promoFinish(nOk,tm){const {from,to}=G.promo,T=TIERS[to];let r;
   overlay(`${emblem(r.pass?to:from,90)}<h2>${kt?'Bài không tính':r.pass?'Lên '+T.n+'!':'Chưa đạt'}</h2>
     ${kt?'':`<div class="lpd ${r.pass?'up':'down'}">${r.pc}%</div><p>Cần ${Math.round(promoPass(to)*100)}%${r.need3?` và ${r.need3} câu mức 3 đúng (em đúng ${G.ok3||0})`:''}</p>`}
     <div class="stat"><div><b>${nOk}/${G.sv?G.sv.n:G.qs.length}</b>câu đúng</div>${tm}</div>
-    <p style="font-size:14px">${kt?'Em đã gặp hết các câu của bài này nên bài không tính, thanh tiến trình giữ nguyên. Chờ thầy thêm câu mới rồi thi lại nhé.':r.pass?`Chúc mừng em! 5 trận tới em được bảo vệ, không bị tụt bậc.`:`Thanh tiến trình lùi ${PROMO_FAIL} điểm. Xem lại câu sai, đánh thêm trận cho đầy thanh rồi thi lại nhé.`}</p>${streakLine(s)}
+    <p style="font-size:14px">${kt?'Em đã gặp hết các câu của bài này nên bài không tính, thanh tiến trình giữ nguyên. Chờ thầy thêm câu mới rồi thi lại nhé.':r.pass?`Chúc mừng em! 5 trận tới em được bảo vệ, không bị tụt bậc.`:`Thanh tiến trình lùi ${PROMO_FAIL} điểm. ${promoNghi(P.prh,to,vnDay())?'Hôm nay em nghỉ thi thăng hạng: xem lại câu sai, ôn chỗ còn yếu, mai thi tiếp nhé.':'Xem lại câu sai, đánh thêm trận cho đầy thanh rồi thi lại nhé.'}`}</p>${streakLine(s)}
     <button class="btn alt" id="rRv">Xem lại bài làm (${nD} đúng · ${G.qs.length-nD} sai)</button><button class="btn" id="r3">Về thi đấu</button>${r.pass?'<button class="btn alt" id="r2">Bảng xếp hạng</button>':''}`);
   rankKeep('Bài kiểm tra lên '+T.n);$('#rRv').onclick=()=>{closeOvl();rankReview()};
   $('#r3').onclick=()=>{closeOvl();ranked()};$('#r2')&&($('#r2').onclick=()=>{closeOvl();boardT=null;board()})}
