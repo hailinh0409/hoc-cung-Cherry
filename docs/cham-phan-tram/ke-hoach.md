@@ -100,7 +100,7 @@ không tính điểm. Làm sau, khi đã đo được hai cách trên.
 **Bản thử** đã có: thẻ "Tập hợp, phần tử" và thẻ "Thuộc ∈, không thuộc ∉" dạng điền; câu
 "Nhớ lại thẻ" là thẻ úp tính điểm (nên trạm thử có 7 câu được tính).
 
-## Thưởng ngay mỗi câu đúng: thanh sao (thầy hỏi 07/12/2026, đang thử A và B)
+## Thưởng ngay mỗi câu đúng: thanh sao (thầy chốt kiểu A, 07/12/2026)
 
 Thưởng bằng tiến độ nhìn thấy được, **không phát quả từng câu** (phát quả từng câu khiến em
 làm nhanh để gom quả, phải tính lại kho quả và trần quả mỗi ngày, và em sai sớm thấy "mất quả").
@@ -113,7 +113,7 @@ làm nhanh để gom quả, phải tính lại kho quả và trần quả mỗi 
 - Câu sửa được ở phần Sửa lại: lời khen, không nhích thanh.
 - Quả vẫn trao ở màn kết theo số sao.
 
-Hai kiểu đang thử trên bản thử (nút đổi kiểu ở sổ chấm):
+**Thầy chọn kiểu A.** Hai kiểu đã thử trên bản thử (nút đổi kiểu ở sổ chấm):
 - **A · Ba vạch sao:** thấy cả ba mốc từ đầu. Rõ đích, nhưng em sai sớm vẫn thấy vạch ★★★
   mà mình không còn chạm được.
 - **B · Chỉ mốc kế tiếp:** chỉ một vạch và dòng "Còn N câu nữa là ★★". Chỉ hiện mốc **còn với
@@ -124,7 +124,7 @@ Hai kiểu đang thử trên bản thử (nút đổi kiểu ở sổ chấm):
 1. ~~Ngưỡng sao 90/75/50 có hợp không?~~ **Thầy chốt 07/12: hợp.**
 2. (Thầy 07/12: các trạm trên bản đồ hiện mỗi trạm một kiểu, chưa thống nhất; chờ bàn.) Bài chat kiểu cũ (chưa có bậc thang) có tính câu `\thu` vào phần trăm không? Tính thì lý
    thuyết cũ hết bị lướt ngay, nhưng câu `\thu` ở đó nhiều câu là "làm cùng", nên dễ hơn.
-3. (Đang bàn. Thưởng ngay mỗi câu đúng: đang thử thanh sao A/B, mục trên.) Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
+3. (Đang bàn. Thưởng ngay mỗi câu đúng: đã chốt thanh sao kiểu A, mục trên.) Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
 4. Thẻ điền và thẻ úp tính điểm: làm trong giai đoạn 1 luôn không? (Cần Gemini thêm trường
    `dien` cho 8 thẻ của `k6-b1` và các thẻ của `k6-b2`.)
 

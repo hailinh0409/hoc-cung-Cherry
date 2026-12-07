@@ -20,7 +20,8 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - Thầy lo em lướt màn chốt định nghĩa/công thức vì chỉ để đọc: đề xuất thẻ điền (một chỗ trống, 3 chip, không tính điểm) + thẻ úp cuối trạm tính điểm (kế hoạch, mục "Không màn nào chỉ để đọc"). Chờ thầy chốt.
 
 - Ngưỡng sao: ≥ 90% ★★★, ≥ 75% ★★, ≥ 50% ★ (qua trạm), dưới 50% chưa qua (thầy chốt 07/12/2026).
-- Đang bàn: các trạm trên bản đồ mỗi trạm một kiểu; thưởng ngay mỗi câu đúng; thẻ điền/thẻ úp.
+- Thưởng ngay mỗi câu đúng bằng thanh sao kiểu A (thấy cả ba vạch ★, ★★, ★★★); câu sai thanh không tụt; không phát quả từng câu (thầy chốt 07/12/2026).
+- Đang bàn: các trạm trên bản đồ mỗi trạm một kiểu; thẻ điền/thẻ úp; câu lấy sao ở cuối hay rải sau từng ý.
 
 ## Đã xong (đã commit)
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
@@ -33,7 +34,6 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - Không có. Chờ thầy chốt 3 câu ở mục "Câu thầy cần chốt thêm" của kế hoạch.
 
 ## Việc tiếp theo
-Thầy bấm thử thanh sao A và B, chọn một kiểu (hoặc thử với học sinh).
 Thầy bấm thử bản thử trên điện thoại, chốt ngưỡng sao, có tính `\thu` của bài chat cũ không, và giai đoạn 1 hay 2. Sau đó làm các bước 1–9 của kế hoạch.
 
 ## Còn lại
