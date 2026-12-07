@@ -21,7 +21,7 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 ## Đã xong (đã commit)
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
-- [x] Rút gọn chữ trong bản thử (30–69 → 5–26 chữ mỗi màn), thêm bộ đếm chữ màn đang xem ở sổ chấm
+- [x] Rút gọn chữ trong bản thử (cả màn: 22–69 → 7–39 chữ), thêm bộ đếm chữ màn đang xem ở sổ chấm
 
 ## Đang làm dở
 - Không có. Chờ thầy chốt 3 câu ở mục "Câu thầy cần chốt thêm" của kế hoạch.

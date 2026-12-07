@@ -62,8 +62,9 @@ Phần chấm điểm không được làm màn nhiều chữ hơn:
 - **Màn kết:** vòng phần trăm, sao, quả, ba nhãn đếm (đúng ngay · sửa được · cần ôn).
   Danh sách từng câu để ở Theo dõi cho thầy, không đặt trên máy học sinh.
 
-Bản thử trước khi rút gọn: 30–49 chữ mỗi màn, màn kết 69 chữ. Sau khi rút gọn: 5–13 chữ
-mỗi màn, màn sai 23–26 chữ, màn kết 9 chữ. Bài bậc thang thật `k6-b1` (49 màn) có trung vị
+Bản thử, đếm cả màn kể cả phương án: trước khi rút gọn 22–49 chữ, màn kết 69 chữ; sau khi
+rút gọn 7–39 chữ, màn kết 15 chữ (màn nhiều nhất còn lại là do bốn phương án). Đếm theo
+ngân sách (không tính phương án): 5–13 chữ mỗi màn, màn sai 23–26 chữ. Bài bậc thang thật `k6-b1` (49 màn) có trung vị
 16 chữ, màn dài nhất 41 chữ ("Tự làm: sửa bài của Mai").
 
 **Thêm vào các bước:** `scripts/kiem-tram.mjs` cảnh báo màn vượt 25 chữ (cả bài chat lẫn file
