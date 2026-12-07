@@ -102,10 +102,26 @@ function soatMan(T, s, noi, loi, laDe = false) {
   if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
 }
 
-// Các lượt của một trạm: [{ten, n (số màn, không tính màn xong)}]
+// Số lần em trả lời trong một màn (chọn, ghép, điền một chỗ trống); bấm "Bước tiếp" ở màn mẫu không tính.
+// Thầy chốt 07/12/2026: mỗi lượt khoảng 10 lần trả lời. Câu dễ hơn (de) chỉ hiện khi em sai nên không tính.
+export function soTraLoi(s) {
+  const l = (s && s.lam) || {};
+  switch (l.loai) {
+    case 'gio': return (l.dung || []).length;
+    case 'lac': return (l.nhom || []).length;
+    case 'ghep': return (l.can || []).length;
+    case 'dong': return (l.dong || []).length;
+    case 'chon': return 1;
+    case 'up': return (l.doan || []).filter(x => x && typeof x === 'object').length;
+    case 'bang': return (l.xep ? String(l.so || '').length : 0) + (l.tim || []).length;
+    default: return 0;
+  }
+}
+
+// Các lượt của một trạm: [{ten, n (số màn, không tính màn xong), tl (số lần trả lời)}]
 export function cacLuot(man) {
   const ra = [];
-  for (const s of man) { if ((s.lam || {}).loai === 'xong') break; if (s.luot) ra.push({ ten: s.luot, n: 0 }); if (ra.length) ra.at(-1).n++; }
+  for (const s of man) { if ((s.lam || {}).loai === 'xong') break; if (s.luot) ra.push({ ten: s.luot, n: 0, tl: 0 }); if (ra.length) { ra.at(-1).n++; ra.at(-1).tl += soTraLoi(s); } }
   return ra;
 }
 
@@ -168,6 +184,8 @@ export function canhBaoLy(d, ten, texTram = null) {
     if (lu.length) {
       for (const l of lu) {
         if (l.n > 5) cb.push(`${noi}: lượt "${l.ten}" có ${l.n} màn, dài quá (lượt 2–3 phút: nên 3–5 màn)`);
+        if (l.tl < 8) cb.push(`${noi}: lượt "${l.ten}" em chỉ trả lời ${l.tl} lần, ngắn quá (thầy chốt khoảng 10 lần mỗi lượt)`);
+        if (l.tl > 14) cb.push(`${noi}: lượt "${l.ten}" em trả lời ${l.tl} lần, dài quá (thầy chốt khoảng 10 lần mỗi lượt)`);
         if (l.ten.length > 14) cb.push(`${noi}: tên lượt "${l.ten}" dài, thanh trên cùng có thể bị cắt (nên ≤ 14 kí tự)`);
       }
     } else {

@@ -44,7 +44,7 @@ export default {
       },
       can: CAN,
       man: [
-        // Lượt ngắn (thầy duyệt làm thử 07/12/2026): 4 lượt, mỗi lượt một ý, 2–3 phút; xong lượt có màn mừng. Câu lấy sao giữ cuối trạm.
+        // Lượt ngắn (thầy duyệt làm thử 07/12/2026): 4 lượt, mỗi lượt một ý, khoảng 10 lần em trả lời; xong lượt có màn mừng. Câu lấy sao giữ cuối trạm.
         { luot: 'Tập hợp', nhip: 0, can: 'mo', ten: 'Nhặt quả đỏ vào giỏ', dai: {},
           noi: [['chao', 'Chào @ten! Giỏ **A** chỉ đựng quả màu đỏ. Cậu nhặt giúp tớ nhé!']],
           lam: { loai: 'gio', ten: 'A', qua: ['tao', 'chuoi', 'dau', 'nho', 'cherry', 'cam'], dung: ['tao', 'dau', 'cherry'],
@@ -60,6 +60,14 @@ export default {
         { nhip: 1, can: 'ten', ten: 'Tên gọi: tập hợp, phần tử', soTay: 'th',
           noi: [['y-tuong', 'Mỗi nhóm như thế gọi là một **tập hợp**. Mỗi thứ trong nhóm là một **phần tử**.']],
           lam: { loai: 'the', the: 'th', moi: true, hop: 'A' } },
+        // Mỗi lượt khoảng 10 lần em trả lời (thầy chốt 07/12/2026): lượt 1 thêm màn phân biệt tập hợp / phần tử
+        { nhip: 1, can: 'cung', ten: 'Làm cùng: tập hợp hay phần tử?',
+          noi: [['vui', 'Cả **nhóm** là tập hợp, **một thứ** trong nhóm là phần tử. Cậu chọn thử nhé!']],
+          lam: { loai: 'dong', bac: 2, xong: 'Giỏi! Cả nhóm là **tập hợp**, từng thứ trong nhóm là **phần tử**.', dong: [
+            { trai: 'Các ngày trong tuần', chon: ['Tập hợp', 'Phần tử'], dung: 0, vi: 'Đây là cả một nhóm 7 ngày, nên là tập hợp.' },
+            { trai: 'Thứ Hai', chon: ['Tập hợp', 'Phần tử'], dung: 1, vi: 'Thứ Hai là một ngày trong nhóm các ngày trong tuần: một phần tử.' },
+            { trai: 'Cả lớp 6A', chon: ['Tập hợp', 'Phần tử'], dung: 0, vi: 'Đây là cả nhóm học sinh của lớp, nên là tập hợp.' },
+            { trai: 'Bạn An lớp 6A', chon: ['Tập hợp', 'Phần tử'], dung: 1, vi: 'An là một bạn trong nhóm các bạn lớp 6A: một phần tử.' }] } },
         { luot: 'Cách viết', nhip: 2, can: 'mau', ten: 'Xem mẫu: viết giỏ A', soTay: 'viet',
           noi: [['chi-tay', 'Giờ tớ viết giỏ **A** ra giấy. Cậu xem tớ làm từng bước nhé!']],
           lam: { loai: 'mau', buoc: [
@@ -71,6 +79,10 @@ export default {
           noi: [['vui', 'Đến lượt cậu, có tớ đỡ! Tớ viết sẵn **B** = { }, cậu chạm từng chữ cái của từ “HOA”.']],
           lam: { loai: 'ghep', ten: 'B', can: ['H', 'O', 'A'], kho: ['O', 'N', 'H', 'A'], nut: 'Chạm từng chữ cái',
             xong: 'Cậu tự viết được rồi! Dấu ; tớ điền giúp, lần sau cậu tự điền nhé.', nhac: { N: 'Từ “HOA” không có chữ N.' } } },
+        { nhip: 2, can: 'cung', ten: 'Viết cùng: mặt xúc xắc',
+          noi: [['suy-nghi', '**X** là tập hợp các số trên mặt xúc xắc. Cậu chạm **đủ** các phần tử của **X** nhé!']],
+          lam: { loai: 'ghep', ten: 'X', kho: ['0', '1', '2', '3', '4', '5', '6', '7'], can: ['1', '2', '3', '4', '5', '6'], nut: 'Chạm đủ các số trên mặt xúc xắc',
+            xong: 'Đủ cả 6 phần tử! $X = {1; 2; 3; 4; 5; 6}$.', nhac: { 0: 'Xúc xắc không có mặt số 0.', 7: 'Xúc xắc chỉ có 6 mặt, từ 1 đến 6.' } } },
         { nhip: 2, can: 'tu', ten: 'Tự viết: đĩa D',
           noi: [['suy-nghi', 'Đĩa **D** có cam, nho và lê. Cậu tự chọn nhé!']],
           lam: { loai: 'chon', hoi: 'Cách viết nào đúng?', cot2: true, nhan: 'Viết tập hợp đúng dấu ngoặc', pa: [
