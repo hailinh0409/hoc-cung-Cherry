@@ -95,12 +95,19 @@ Mặt đồng hồ có các số từ $1$ đến $12$ xếp đều quanh tâm $O
 %@ dieukien: a != b && b != 3*a && a != 3*b
 Tứ giác $ABCD$ (hình vẽ) có trục đối xứng là đường thẳng $AC$; gấp theo $AC$ thì $B$ trùng $D$. Biết $AB={{a}}$ cm, $BC={{b}}$ cm. Chu vi tứ giác $ABCD$ là
 \begin{tikzpicture}
-\draw[thick] (0,0)--(1.6,1.2)--(5,0)--(1.6,-1.2)--cycle;
-\draw[dashed] (0,0)--(5,0);
-\node[left] at (0,0) {$A$};
-\node[above] at (1.6,1.2) {$B$};
-\node[right] at (5,0) {$C$};
-\node[below] at (1.6,-1.2) {$D$};
+\pgfmathsetmacro{\tsr}{{{tron(b/a, 1)}}}
+\pgfmathsetmacro{\tss}{5/sqrt(1 + \tsr*\tsr + \tsr)}
+\pgfmathsetmacro{\tsg}{atan2(0.866*\tsr, 1 - 0.5*\tsr)}
+\coordinate (A) at (0,0);
+\coordinate (B) at ({\tss*cos(\tsg)},{\tss*sin(\tsg)});
+\coordinate (C) at (5,0);
+\coordinate (D) at ({\tss*cos(\tsg)},{-\tss*sin(\tsg)});
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[dashed] (A)--(C);
+\node[left] at (A) {$A$};
+\node[above] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (D) {$D$};
 \end{tikzpicture}
 \choice{\True ${{2*a+2*b}}$ cm}
 {${{a+b}}$ cm \sai{Đó mới là nửa đường bao. Gấp theo $AC$ thì $AD$ trùng $AB$, $CD$ trùng $CB$.}}

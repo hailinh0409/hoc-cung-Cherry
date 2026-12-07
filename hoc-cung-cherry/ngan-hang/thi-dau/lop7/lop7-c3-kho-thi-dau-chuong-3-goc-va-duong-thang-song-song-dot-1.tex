@@ -151,7 +151,9 @@ Cho hình vẽ, $Ax\parallel By$, điểm $O$ nằm giữa hai đường thẳng
 \begin{tikzpicture}
 \coordinate (A) at (0,2);
 \coordinate (B) at (0,0);
-\coordinate (O) at (2.2,1);
+\coordinate (pA) at ($(A)+(-{{10*tron(a/10, 0)}}:1)$);
+\coordinate (pB) at ($(B)+({{10*tron(b/10, 0)}}:1)$);
+\tkzInterLL(A,pA)(B,pB) \tkzGetPoint{O}
 \draw (A)--(4.6,2) node[right]{$x$};
 \draw (B)--(4.6,0) node[right]{$y$};
 \draw (A)--(O)--(B);

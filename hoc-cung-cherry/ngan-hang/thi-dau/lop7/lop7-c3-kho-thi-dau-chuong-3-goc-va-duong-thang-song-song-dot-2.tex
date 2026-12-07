@@ -147,9 +147,9 @@ Cho hình vẽ, $a\parallel b$, đường thẳng $c$ vuông góc với $a$ tạ
 \begin{tikzpicture}
 \coordinate (A) at (1,2);
 \coordinate (B) at (1,0);
-\coordinate (C) at (4,0);
-\draw (-0.3,2)--(4.8,2) node[right]{$a$};
-\draw (-0.3,0)--(4.8,0) node[right]{$b$};
+\coordinate (C) at ({1 + 2*tan({{t}})},0);
+\draw (-0.3,2)--({max(4.8, 1.8 + 2*tan({{t}}))},2) node[right]{$a$};
+\draw (-0.3,0)--({max(4.8, 1.8 + 2*tan({{t}}))},0) node[right]{$b$};
 \draw (1,2.6)--(1,-0.6) node[below left]{$c$};
 \draw (A)--(C);
 \draw (1,1.75)--(1.25,1.75)--(1.25,2);
@@ -215,11 +215,11 @@ Hai góc $\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy}={{2*k}}^\c
 Cho $\widehat{xOy}={{a}}^\circ$ và điểm $A$ nằm trong góc đó. Vẽ $AB\parallel Ox$ ($B$ thuộc tia $Oy$) và $AC\parallel Oy$ ($C$ thuộc tia $Ox$) như hình. Mỗi khẳng định sau đúng hay sai?
 \begin{tikzpicture}
 \coordinate (O) at (0,0);
-\coordinate (B) at (1.1,1.3);
+\coordinate (B) at ({1.7*cos({{a}})},{1.7*sin({{a}})});
 \coordinate (C) at (2.5,0);
-\coordinate (A) at (3.6,1.3);
+\coordinate (A) at ({2.5 + 1.7*cos({{a}})},{1.7*sin({{a}})});
 \draw (O)--(5,0) node[right]{$x$};
-\draw (O)--(2.1,2.48) node[above]{$y$};
+\draw (O)--({3.2*cos({{a}})},{3.2*sin({{a}})}) node[above]{$y$};
 \draw (B)--(A)--(C);
 \fill (O) circle (1.5pt) node[below left]{$O$};
 \fill (B) circle (1.5pt) node[left]{$B$};

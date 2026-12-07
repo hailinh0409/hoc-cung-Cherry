@@ -468,8 +468,8 @@ Cho hình chữ nhật $ABCD$ có $AB = {{k}}BC$. Gọi $N$ là điểm nằm tr
 
 \coordinate (D) at (0,0);
 \coordinate (C) at (5.2,0);
-\coordinate (B) at (5.2,2.8);
-\coordinate (A) at (0,2.8);
+\coordinate (B) at (5.2,{{tron(5.2/k, 2)}});
+\coordinate (A) at (0,{{tron(5.2/k, 2)}});
 \coordinate (p) at ($(A)!(B)!(C)$);
 \tkzInterLL(B,p)(C,D) \tkzGetPoint{N}
 
@@ -523,8 +523,8 @@ Hai người cùng kéo một con thuyền với hai lực $\vec{F}_1 = \overrig
 \tkzSetUpArc[color=gray, line width=.4pt]
 
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](30:3.2){A}
-\tkzDefShiftPoint[O](-30:2.4){B}
+\tkzDefShiftPoint[O](30:2.2){A}
+\tkzDefShiftPoint[O](-30:3.3){B}
 \coordinate (C) at ($(A)+(B)-(O)$);
 
 \draw[-{Stealth[length=2.2mm]}, line width=.8pt] (O) -- (A);
@@ -669,7 +669,9 @@ Cho tam giác $ABC$ có $AB = {{p}}$ và $AC = {{q}}$. Đường phân giác tro
 
 \coordinate (B) at (0,0);
 \coordinate (C) at (5.8,0);
-\coordinate (A) at (1.6,3.4);
+\pgfmathsetmacro{\tsa}{sqrt({{p*p + q*q - p*q}})}
+\pgfmathsetmacro{\tsb}{acos(({{p*p - q*q}} + \tsa*\tsa)/(2*{{p}}*\tsa))}
+\coordinate (A) at ({{{p}}*5.8/\tsa*cos(\tsb)},{{{p}}*5.8/\tsa*sin(\tsb)});
 \tkzDefCircle[in](A,B,C) \tkzGetPoint{i}
 \tkzInterLL(A,i)(B,C) \tkzGetPoint{D}
 \coordinate (M) at ($(A)!0.5!(C)$);

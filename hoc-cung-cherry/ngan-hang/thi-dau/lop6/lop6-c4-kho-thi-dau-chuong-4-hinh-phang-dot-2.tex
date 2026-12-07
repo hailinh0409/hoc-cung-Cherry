@@ -218,9 +218,10 @@ Một mảnh vườn hình chữ nhật có chu vi ${{2*(k+1)*w}}$ m, chiều d�
 %@ dieukien: r < d
 Một mảnh vườn hình chữ nhật dài ${{d}}$ m, rộng ${{r}}$ m. Người ta làm hai lối đi rộng $1$ m, một lối chạy dọc theo chiều dài, một lối chạy dọc theo chiều rộng, cắt nhau ở giữa vườn (phần tô đậm trên hình). Diện tích phần đất còn lại là
 \begin{tikzpicture}
-\fill[gray!50] (2.7,0) rectangle (3.3,3.5);
-\fill[gray!50] (0,1.45) rectangle (6,2.05);
-\draw[thick] (0,0) rectangle (6,3.5);
+\pgfmathsetmacro{\tsh}{{{tron(6*r/d, 1)}}}
+\fill[gray!50] (2.85,0) rectangle (3.15,\tsh);
+\fill[gray!50] (0,{\tsh/2 - 0.15}) rectangle (6,{\tsh/2 + 0.15});
+\draw[thick] (0,0) rectangle (6,\tsh);
 \end{tikzpicture}
 \goiy{Chỗ hai lối đi cắt nhau là một hình vuông cạnh $1$ m. Đừng trừ nó hai lần.}
 \choice{\True ${{(d-1)*(r-1)}}\ \mathrm{m}^2$}

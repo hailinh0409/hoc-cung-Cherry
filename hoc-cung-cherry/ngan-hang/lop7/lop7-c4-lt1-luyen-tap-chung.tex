@@ -86,7 +86,9 @@ Quan sát hình vẽ tam giác $ABC$ có tia $Cx$ là tia đối của tia $CB$.
 \coordinate (B) at (0,0);
 \coordinate (C) at (3.6,0);
 \coordinate (x) at (5.4,0);
-\coordinate (A) at (1.9,2.6);
+\coordinate (pB) at ($(B)+({{10*tron(b/10, 0)}}:1)$);
+\coordinate (pC) at ($(C)+({{{10*tron(a/10, 0)}} + {{10*tron(b/10, 0)}}}:1)$);
+\tkzInterLL(B,pB)(C,pC) \tkzGetPoint{A}
 
 \tkzDrawPolygon(A,B,C)
 \tkzDrawSegments(C,x)
@@ -168,10 +170,12 @@ Quan sát hình vẽ tứ giác $ABCD$ có $AB = CD$ và $AD = CB$. Biết $\wid
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 
-\coordinate (D) at (0,0);
-\coordinate (C) at (3.8,0);
 \coordinate (A) at (1.1,2.2);
 \coordinate (B) at (4.9,2.2);
+\coordinate (pA) at ($(A)+({{{10*tron(a/10, 0)}} + {{10*tron(b/10, 0)}} - 180}:1)$);
+\coordinate (pB) at ($(B)+({180 + {{10*tron(a/10, 0)}}}:1)$);
+\tkzInterLL(A,pA)(B,pB) \tkzGetPoint{D}
+\coordinate (C) at ($(D)+(3.8,0)$);
 
 \tkzDrawPolygon(A,B,C,D)
 \tkzDrawSegments(B,D)
@@ -286,8 +290,12 @@ Quan sát hình vẽ tứ giác $ABCD$ có $AB = AD$ và $CB = CD$. Biết $\wid
 
 \coordinate (A) at (0,1.5);
 \coordinate (C) at (4.8,1.5);
-\coordinate (B) at (1.7,2.9);
-\coordinate (D) at (1.7,0.1);
+\coordinate (pA) at ($(A)+({180 - {{10*tron(a/10, 0)}} - {{10*tron(b/10, 0)}}}:1)$);
+\coordinate (pC) at ($(C)+({180 - {{10*tron(b/10, 0)}}}:1)$);
+\tkzInterLL(A,pA)(C,pC) \tkzGetPoint{B}
+\coordinate (qA) at ($(A)+({{{10*tron(a/10, 0)}} + {{10*tron(b/10, 0)}} - 180}:1)$);
+\coordinate (qC) at ($(C)+({180 + {{10*tron(b/10, 0)}}}:1)$);
+\tkzInterLL(A,qA)(C,qC) \tkzGetPoint{D}
 
 \tkzDrawPolygon(A,B,C,D)
 \tkzDrawSegments(A,C)

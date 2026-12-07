@@ -47,8 +47,8 @@ Cho hình thang cân $MNPQ$ ($MN \parallel PQ$, hình vẽ minh họa) có $\wid
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (Q) at (0,0);
 \coordinate (P) at (4.6,0);
-\coordinate (M) at (1.0,2.2);
-\coordinate (N) at (3.6,2.2);
+\coordinate (M) at ({2.2/tan({{a}})},2.2);
+\coordinate (N) at ({4.6 - 2.2/tan({{a}})},2.2);
 \tkzDrawPolygon(M,N,P,Q)
 \tkzMarkAngle[size=0.45](P,Q,M)
 \foreach \x/\g in {M/135, N/45, P/-45, Q/-135}
@@ -89,9 +89,9 @@ Mỗi khẳng định sau đúng hay sai?
 \end{extf}
 
 \begin{exfb}
-%@ a = ngaunhien(75, 115)
-%@ b = ngaunhien(80, 110)
-%@ c = ngaunhien(60, 95)
+%@ a = chon(75, 80, 85, 90, 95, 100, 105, 110, 115)
+%@ b = chon(80, 85, 90, 95, 100, 105, 110)
+%@ c = chon(60, 65, 70, 75, 80, 85, 90, 95)
 %@ dieukien: a + b + c >= 230 && a + b + c <= 310 && a + b + c != 270
 Cho tứ giác $ABCD$ (hình vẽ minh họa) có $\widehat{A} = {{a}}^\circ$, $\widehat{B} = {{b}}^\circ$, $\widehat{C} = {{c}}^\circ$ và $Dx$ là tia đối của tia $DA$.
 \begin{tikzpicture}
@@ -100,10 +100,12 @@ Cho tứ giác $ABCD$ (hình vẽ minh họa) có $\widehat{A} = {{a}}^\circ$, $
 \tkzSetUpColors[background=white, text=black]
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
-\coordinate (A) at (0.5,2.4);
+\coordinate (A) at ({{15*tron(b/15, 0)}}:3);
 \coordinate (B) at (0,0);
-\coordinate (C) at (3.9,0);
-\coordinate (D) at (3.2,2.2);
+\coordinate (D) at ($(A)+({{{15*tron(b/15, 0)}} + 180 + {{15*tron(a/15, 0)}}}:2.8)$);
+\coordinate (pD) at ($(D)+({-{{15*tron(c/15, 0)}}}:1)$);
+\coordinate (pB) at (1,0);
+\tkzInterLL(B,pB)(D,pD) \tkzGetPoint{C}
 \coordinate (X) at ($(A)!1.45!(D)$);
 \tkzDrawPolygon(A,B,C,D)
 \tkzDrawSegments(D,X)
@@ -122,7 +124,7 @@ Tính số đo góc ngoài $\widehat{CDx}$ (đơn vị độ, chỉ điền số
 %@ a = ngaunhien(6, 12)
 %@ b = ngaunhien(14, 22)
 %@ c = ngaunhien(5, 11)
-%@ dieukien: b - a < 2*c
+%@ dieukien: b - a <= c
 Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có chu vi bằng ${{a + b + 2*c}}\text{ cm}$, đáy nhỏ $AB = {{a}}\text{ cm}$ và đáy lớn $CD = {{b}}\text{ cm}$.
 \begin{tikzpicture}
 \tkzSetUpLabel[font=\footnotesize]
@@ -132,8 +134,8 @@ Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có chu v
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (D) at (0,0);
 \coordinate (C) at (4.6,0);
-\coordinate (A) at (1.0,2.2);
-\coordinate (B) at (3.6,2.2);
+\coordinate (A) at ({{tron(6.9*(b - a)/b, 0)/3}},{{tron(13.8*sqrt(c*c - (b - a)*(b - a)/4)/b, 0)/3}});
+\coordinate (B) at ({{4.6 - tron(6.9*(b - a)/b, 0)/3}},{{tron(13.8*sqrt(c*c - (b - a)*(b - a)/4)/b, 0)/3}});
 \tkzDrawPolygon(A,B,C,D)
 \tkzMarkSegments[mark=|](A,D B,C)
 \foreach \x/\g in {A/135, B/45, C/-45, D/-135}
@@ -207,8 +209,8 @@ Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có $\wid
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (D) at (0,0);
 \coordinate (C) at (4.8,0);
-\tkzDefShiftPoint[D](65:2.2){A}
-\tkzDefShiftPoint[C](115:2.2){B}
+\tkzDefShiftPoint[D]({{a}}:{4.8/(1 + 2*cos({{a}}))}){A}
+\tkzDefShiftPoint[C]({{180 - a}}:{4.8/(1 + 2*cos({{a}}))}){B}
 \tkzDrawPolygon(A,B,C,D)
 \tkzDrawSegments(B,D)
 \tkzMarkSegments[mark=|](A,B A,D)
@@ -264,8 +266,8 @@ Cho hình thang $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có $\widehat{
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (D) at (0,0);
 \coordinate (C) at (4.6,0);
-\coordinate (A) at (0.8,2.2);
-\coordinate (B) at (3.3,2.2);
+\coordinate (A) at ({2.2/tan({{a}})},2.2);
+\coordinate (B) at (3.33,2.2);
 \tkzDrawPolygon(A,B,C,D)
 \tkzMarkAngle[size=0.45](C,D,A)
 \tkzMarkAngle[size=0.45](B,C,D)
@@ -390,8 +392,8 @@ Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có đáy
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (D) at (0,0);
 \coordinate (C) at (4.8,0);
-\tkzDefShiftPoint[D](60:2.2){A}
-\tkzDefShiftPoint[C](120:2.2){B}
+\tkzDefShiftPoint[D](60:{{tron(4.8*(b - a)/b, 2)}}){A}
+\tkzDefShiftPoint[C](120:{{tron(4.8*(b - a)/b, 2)}}){B}
 \tkzDrawPolygon(A,B,C,D)
 \tkzMarkAngle[size=0.45](C,D,A)
 \foreach \x/\g in {A/135, B/45, C/-45, D/-135}
@@ -417,10 +419,12 @@ Cho tứ giác $ABCD$ (hình vẽ minh họa) có $\widehat{A} = {{a}}^\circ$, $
 \tkzSetUpColors[background=white, text=black]
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
-\coordinate (A) at (0.6,2.4);
+\coordinate (A) at ({{10*tron(b/10, 0)}}:3);
 \coordinate (B) at (0,0);
-\coordinate (C) at (4.1,0);
-\coordinate (D) at (3.4,2.5);
+\coordinate (D) at ($(A)+({{{10*tron(b/10, 0)}} + 180 + {{10*tron(a/10, 0)}}}:2.8)$);
+\coordinate (pD) at ($(D)+({-(190 - ({{10*tron(a/10, 0)}} + {{10*tron(b/10, 0)}})/2)}:1)$);
+\coordinate (pB) at (1,0);
+\tkzInterLL(B,pB)(D,pD) \tkzGetPoint{C}
 \tkzDrawPolygon(A,B,C,D)
 \foreach \x/\g in {A/135, B/-135, C/-45, D/45}
   \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};

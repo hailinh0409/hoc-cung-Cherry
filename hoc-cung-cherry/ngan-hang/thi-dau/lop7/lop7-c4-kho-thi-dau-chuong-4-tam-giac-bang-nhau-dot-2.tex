@@ -95,12 +95,14 @@ Tam giác $ABC$ có $AC={{2*h}}$ cm, $M$ là trung điểm của $BC$. Tia $AM$ 
 %@ dieukien: p + r <= 150 && 2*p + r != 180 && p + r != 90 && 2*r + p != 180
 Cho hình vẽ, đường thẳng $MN$ đi qua đỉnh $A$ của tam giác $ABC$ và song song với $BC$. Biết $\widehat{MAB}={{p}}^\circ$, $\widehat{BAC}={{r}}^\circ$. Số đo $\widehat{ACB}$ là
 \begin{tikzpicture}
-\coordinate (M) at (0.2,2);
-\coordinate (A) at (1.6,2);
-\coordinate (N) at (4.2,2);
 \coordinate (B) at (0.6,0);
-\coordinate (C) at (3.8,0);
-\draw (-0.3,2)--(4.6,2);
+\coordinate (C) at (4.2,0);
+\coordinate (pB) at ($(B)+({{10*tron(p/10, 0)}}:1)$);
+\coordinate (pC) at ($(C)+({{{10*tron(p/10, 0)}} + {{10*tron(r/10, 0)}}}:1)$);
+\tkzInterLL(B,pB)(C,pC) \tkzGetPoint{A}
+\coordinate (M) at ($(A)+(-1.4,0)$);
+\coordinate (N) at ($(A)+(2.6,0)$);
+\draw ($(A)+(-1.9,0)$)--($(A)+(3,0)$);
 \draw (A)--(B)--(C)--cycle;
 \fill (M) circle (1.5pt) node[above]{$M$};
 \fill (A) circle (1.5pt) node[above]{$A$};
@@ -203,8 +205,8 @@ Tứ giác $ABCD$ (hình) có $AB=CD$, $AD=CB$ và $\widehat{ABD}={{x}}^\circ$. 
 \begin{tikzpicture}
 \coordinate (A) at (0,0);
 \coordinate (B) at (3.6,0);
-\coordinate (C) at (4.6,2);
-\coordinate (D) at (1,2);
+\coordinate (C) at ({7.2 - 2/tan({{x}})},2);
+\coordinate (D) at ({3.6 - 2/tan({{x}})},2);
 \draw (A)--(B)--(C)--(D)--cycle;
 \draw (B)--(D);
 \fill (A) circle (1.5pt) node[below left]{$A$};

@@ -205,13 +205,14 @@ function cacGiaTri(expr, env) {
   if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo > hi) throw new Error('ngaunhien(a, b) cần a ≤ b nguyên');
   return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
 }
-export function allEnvs(spec, cap = 20000) {
+// Giới hạn số bộ tham số khi dựng hình: máy chủ liệt kê lại mỗi lần dựng kho bài, nên giữ nhỏ (5000 bộ ≈ 40 ms).
+export function allEnvs(spec, cap = 5000) {
   let envs = [{}];
   for (const v of spec.vars) {
     const next = [];
     for (const env of envs) for (const x of cacGiaTri(v.expr, env)) {
       next.push({ ...env, [v.name]: x });
-      if (next.length > cap) throw new Error(`quá nhiều bộ tham số (trên ${cap}) để dựng sẵn hình`);
+      if (next.length > cap) throw new Error(`quá nhiều bộ tham số (trên ${cap}) để dựng sẵn hình: dùng chon(...) với ít giá trị cho các tham số có trong hình`);
     }
     envs = next;
   }
