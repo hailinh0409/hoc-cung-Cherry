@@ -1,6 +1,6 @@
 # Tiến độ: Màn chào dùng Cherry toàn thân ôm sách
 
-- Nhánh: `claude/cherry-man-chao` · PR: (xem PR của nhánh này)
+- Nhánh: `claude/cherry-man-chao` · PR: #146
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
