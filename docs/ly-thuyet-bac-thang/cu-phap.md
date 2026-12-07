@@ -92,6 +92,7 @@ Phân số, căn phức tạp, số mũ chưa có trong bản đầu; cần thì
 | `dong` | Chọn trên từng dòng, chấm ngay | `bac`, `tap`, `dong` [{`trai`, `phai`, `chon`, `dung`, `soi`, `vi`}], `mau` {`v`, `hien`, `loi`} |
 | `chon` | Trắc nghiệm | `bac`, `hoi`, `pa` [{`h`, `dung`, `vi`}], `cot2`, `chac`, `giai`, `nhan`, `de` |
 | `up` | Thẻ úp cuối trạm | `tieu`, `doan` (chữ và chỗ trống {`chon`, `dung`}), `mat` (thẻ hiện khi lật) |
+| `bang` | Bảng hàng – lớp: em xếp chữ số vào bảng, chạm tìm hàng | `so` (dãy chữ số liền, ví dụ `'2036500'`), `xep` (em chạm ô từ phải sang trái để xếp), `tim` [{`o` (vị trí hàng, 0 là hàng đơn vị), `hoi`, `vi`}], `nhac`, `xepXong`, `xong`, `bac` |
 | `xong` | Màn cuối | `nut` (mặc định "Làm câu lấy sao ›") |
 
 Chi tiết một số trường:
@@ -100,6 +101,7 @@ Chi tiết một số trường:
 - **`chon`, `chac`:** thêm bước hỏi em "Chắc chắn / Đoán thôi".
 - **`chon`, `vi`:** mỗi phương án sai phải có `vi` nói rõ vì sao sai.
 - **`chon`, `de`:** một màn `chon` dễ hơn cùng ý, chỉ chèn vào khi em có lần sai. Câu dễ hơn không có `de` nữa.
+- **`bang`:** bảng tự chia lớp (lớp đơn vị, nghìn, triệu, tỉ), mỗi lớp ba cột trăm, chục, đơn vị; ô thừa bên trái lớp ngoài cùng để trống. Có `xep` thì bảng trống, em chạm ô từ phải sang trái, mỗi lần chạm điền chữ số tiếp theo; chạm sai ô thì hiện `nhac`. Có `tim` thì sau đó (hoặc ngay từ đầu nếu không có `xep`) em chạm chữ số ở hàng được hỏi, ví dụ `{ o: 4 }` là hàng chục nghìn.
 
 ## Quy tắc soạn
 

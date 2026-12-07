@@ -7,7 +7,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 export const LY_DIR = fileURLToPath(new URL('../ly-thuyet/', import.meta.url));
 export const QUA = ['tao', 'dau', 'cherry', 'chuoi', 'cam', 'nho', 'le', 'dua'];
 export const MAT = ['chao', 'khen', 'y-tuong', 'suy-nghi', 'dong-vien', 'vui', 'ngac-nhien', 'buon-tiec', 'co-len', 'an-mung', 'chi-tay', 'thi-tham', 'doc-sach', 'hoi-hop', 'tam-biet'];
-export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'xong'];
+export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'xong'];
 
 // Soát chữ: $ phải chẵn, không dùng lệnh LaTeX (dấu \), biểu tượng :…: phải có thật
 function chu(s, noi, loi) {
@@ -83,6 +83,16 @@ function soatMan(T, s, noi, loi, laDe = false) {
     let n = 0;
     (B.doan || []).forEach((p, j) => { if (typeof p === 'string') chu(p, `${noi} doan[${j}]`, loi); else { n++; if (!viTri(p.dung, (p.chon || []).length)) loi.push(`${noi} doan[${j}]: dung ngoài khoảng`); (p.chon || []).forEach(x => chu(x, `${noi} doan[${j}]`, loi)); } });
     if (!n) loi.push(`${noi}: thẻ úp cần ít nhất một chỗ trống`);
+  }
+  if (L === 'bang') {
+    const so = String(B.so ?? '');
+    if (!/^\d{1,12}$/.test(so)) loi.push(`${noi}: so phải là dãy chữ số liền (1–12 chữ số), ví dụ '2036500'`);
+    if (!B.xep && !(B.tim || []).length) loi.push(`${noi}: bảng cần xep: true hoặc tim (để em có việc làm)`);
+    (B.tim || []).forEach((m, j) => {
+      if (!viTri(m.o, so.length)) loi.push(`${noi} tim[${j}]: o phải là vị trí hàng có chữ số (0 là hàng đơn vị, nhỏ hơn ${so.length})`);
+      for (const k of ['hoi', 'vi']) if (m[k] != null) chu(m[k], `${noi} tim[${j}].${k}`, loi);
+    });
+    for (const k of ['nhac', 'xepXong']) if (B[k] != null) chu(B[k], `${noi} ${k}`, loi);
   }
   if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
 }
