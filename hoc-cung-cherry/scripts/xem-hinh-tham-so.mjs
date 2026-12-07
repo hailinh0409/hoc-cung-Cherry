@@ -9,6 +9,7 @@ import { compileTikz } from './dich-tikz.mjs';
 
 const args = process.argv.slice(2);
 const ra = args.includes('--ra') ? args[args.indexOf('--ra') + 1] : 'xem-hinh-tham-so.html';
+// Cần TeX Live có gói tkz-euclide (TinyTeX thường thiếu).
 const files = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--ra')
   .flatMap(p => (statSync(p).isDirectory() ? readdirSync(p).filter(f => f.endsWith('.tex')).map(f => join(p, f)) : [p]));
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

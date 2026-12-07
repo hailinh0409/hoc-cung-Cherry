@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/hinh-theo-tham-so` · PR: #138
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
-- Trạng thái: xong phần mã và file bài, chờ thầy duyệt; **sau khi gộp mới đẩy 5 file bài lên D1**
+- Trạng thái: xong, chờ thầy duyệt; **sau khi gộp mới đẩy 5 file bài lên D1**
 
 ## Bắt đầu từ đâu
 Mã đã xong và có test (`tests/hinh-tham-so.test.mjs`). 5 file Kho Thi đấu Chương 5 lớp 9 đã sửa hình nằm ở `hoc-cung-cherry/ngan-hang/thi-dau/lop9/`, **chưa đẩy lên D1**. Việc còn lại: sau khi thầy gộp PR và Cloudflare đã triển khai, đẩy 5 file này (mục *Việc tiếp theo*).
@@ -36,6 +36,8 @@ Câu có tham số đổi số liệu mỗi lần ra đề nhưng hình TikZ c�
 - `hoc-cung-cherry/ngan-hang/thi-dau/lop9/k9-c5-dot3.tex` … `k9-c5-dot7.tex`
 
 ## Cách kiểm tra
+Đã làm 07/12/2026: npm test 385/385 qua; kiemtra 5 file hợp lệ; dịch thử 180/180 bản hình không lỗi (cần TeX Live có tkz-euclide: trên máy thầy TinyTeX thiếu gói này, dùng PATH=/c/texlive/2023/bin/windows); soát bằng mắt bản nhỏ nhất, giữa, lớn nhất của cả 15 hình. Riêng câu BF (k9-c5-dot6, m = 4) hình rộng vì OF = 4R, đúng tỉ lệ.
+
 `npm test`; `node scripts/ngan-hang.mjs kiemtra ngan-hang/thi-dau/lop9`; `node scripts/xem-hinh-tham-so.mjs ngan-hang/thi-dau/lop9 --ra xem.html` rồi mở `xem.html`.
 
 ## Lưu ý cho người tiếp quản
