@@ -1,0 +1,85 @@
+# Chấm phần trăm theo trạm (thầy chốt 07/12/2026)
+
+Bản thử để bấm: [ban-thu.html](ban-thu.html), hoặc bản đăng sẵn: https://claude.ai/artifact/PtSqjUQANWN3PqM8jXnQWq
+
+## Vì sao đổi
+
+- Học sinh bấm rất nhanh để qua lý thuyết. Theo luật hiện nay, bấm nhanh là cách "thắng":
+  lý thuyết không cho gì (sao, quả, qua trạm đều nằm ở 4 câu lấy sao cuối trạm), đoán bừa
+  trong lý thuyết không mất gì (sai thì thử lại không giới hạn), và quy tắc chống bấm vội
+  3 giây chỉ có ở câu lấy sao.
+- Sao hiện đã là phần trăm, nhưng trên 4 câu: mỗi câu nặng 25%, một lần bấm nhầm mất một sao.
+- Duolingo chấm phần trăm đúng của cả bài, câu sai quay lại cuối bài. Lấy cách đó, giữ những
+  gì Cherry cần (ngưỡng qua trạm, "Em cần giúp", rương).
+
+## Quyết định đã chốt
+
+1. **Chấm phần trăm đúng ngay lần đầu** trên **mọi câu em tự làm** trong trạm: bậc ③ của lý
+   thuyết và các câu lấy sao. Khoảng 8–12 câu mỗi trạm.
+2. **Bậc ① (xem mẫu) và bậc ② (làm cùng) không tính.** Câu dễ hơn mà Cherry chèn sau khi em
+   sai cũng không tính: đó là lúc đang học lại.
+3. **Câu sai quay lại ở cuối trạm** (phần "Sửa lại"). Lần sửa không tính điểm, nhưng phải
+   làm đúng mới xong trạm.
+4. **Học sinh thấy phần trăm; bản đồ vẫn hiện sao.** Quả đi theo sao như cũ (`cvSao` chỉ trả
+   phần sao mới tăng), nên không cày quả được.
+
+## Luật chi tiết (đề xuất, thầy xem trên bản thử rồi chốt từng dòng)
+
+| Việc | Luật |
+|---|---|
+| Câu được tính | Màn bậc ③ của lý thuyết bậc thang; câu lấy sao; với bài chat kiểu cũ: câu `\thu` (trừ `\thu[Nhắc nhanh]`) |
+| Không tính | Bậc ①, bậc ②, câu dễ hơn chèn sau khi sai, màn chỉ đọc, phần Sửa lại |
+| Chống bấm vội | Mọi câu được tính: bấm Kiểm tra dưới 3 giây thì chưa chấm, nhắc "Đọc kĩ đề đã nhé" (giữ `SAO_NHANH_MS`) |
+| Khi sai lần đầu | Bong bóng cam: lời `\sai` của phương án đã chọn, **không lộ đáp án**; tiếng `sfx.sai` (nhẹ), không rung. Câu vào hàng Sửa lại |
+| Sửa lại (cuối trạm) | Cùng câu, xáo phương án; câu có tham số thì sinh số mới. Đúng: xong câu. Sai lần nữa: Cherry giải từng dòng, đánh dấu "cần ôn" (lịch ôn), cho đi tiếp, **không kẹt** |
+| Phần trăm | số câu đúng ngay lần đầu ÷ số câu được tính |
+| Sao | ≥ 90%: ★★★ · ≥ 75%: ★★ · ≥ 50%: ★ (qua trạm) · dưới 50%: chưa qua |
+| Chưa qua | Giữ luật 02/12: "Làm lượt mới" / "Học lại trạm", cộng `P.fails`, từ lượt 3 vào "Em cần giúp" |
+| Quả | Theo sao (`cvSao`), không đổi |
+| Màn kết | Vòng phần trăm lớn, sao, quả; danh sách câu: đúng ngay / sửa được / cần ôn |
+
+Thang 90/75/50 với 10 câu: sai 1 câu vẫn ★★★, sai 2 câu ★★, sai 5 câu vẫn qua.
+Đoán bừa (4 phương án, 25%/câu) đạt 50% trên 10 câu chỉ khoảng 8%, thấp hơn mức 15–25%
+của thang 4 câu hiện nay.
+
+## Câu thầy cần chốt thêm
+
+1. Ngưỡng sao 90/75/50 có hợp không?
+2. Bài chat kiểu cũ (chưa có bậc thang) có tính câu `\thu` vào phần trăm không? Tính thì lý
+   thuyết cũ hết bị lướt ngay, nhưng câu `\thu` ở đó nhiều câu là "làm cùng", nên dễ hơn.
+3. Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
+
+## Các bước làm (mỗi bước một commit, chạy `npm test`)
+
+### Giai đoạn 1: chấm chung, câu lấy sao vẫn ở cuối
+
+1. **`client/chat.js`: hàm chấm chung.** Tách `saoThang` thành `phanTram(nOk, n)` và
+   `saoTuPhanTram(pc)` (thang 90/75/50). Viết test trong `tests/` cho các mốc
+   (6, 8, 10, 12 câu).
+2. **Sổ chấm của trạm.** Một đối tượng `SO = {cau: [{key, nguon: 'ly'|'sao', dau: true|false, sua: null|true|false}]}`
+   đi theo lượt trạm, `client/tram.js` tạo trong `startTram` và truyền vào lý thuyết và chat.
+3. **`client/bac-thang.js`: ghi câu bậc ③.** Ở chỗ chấm (đang tăng `VU[cur].sai`), màn có
+   bậc 3 và không phải câu `de` chèn thêm thì ghi `dau` vào sổ. Gắn chống bấm vội 3 giây.
+   Đổi `am('no')` + rung thành `am('sai')`, bỏ rung.
+4. **`client/chat.js`: câu lấy sao bỏ lượt thử lại ngay.** Sai lần đầu: nhắc không lộ đáp
+   án, ghi vào sổ, cho đi tiếp. `tram.js:161` đổi `sfx.no()` + rung thành `sfx.sai()`.
+5. **Phần Sửa lại.** Sau câu lấy sao cuối, nếu sổ có câu sai thì Cherry nói "Sửa lại N câu
+   nhé!" và hỏi lại từng câu (dùng `variant` có sẵn để sinh số mới). Ghi `sua` vào sổ.
+6. **`saoDone` đọc sổ.** Phần trăm từ sổ, sao từ `saoTuPhanTram`, phần còn lại giữ nguyên
+   (`passLevel`, `P.fails`, rương).
+7. **Màn kết trạm.** Thêm vòng phần trăm và danh sách câu (ba trạng thái). Lưu phần trăm
+   theo trạm (`P.pc[key]`) để Theo dõi hiện được.
+8. **Theo dõi (giáo viên, `client/gv.js`).** Cột phần trăm trạm; dòng "Lướt lý thuyết":
+   phần lý thuyết dưới N giây và câu bậc ③ sai nhiều.
+9. **Chạy thử** bằng dữ liệu giả ở cỡ 390×844, cả học sinh và giáo viên (AGENTS.md mục 3).
+
+### Giai đoạn 2 (sau khi thầy xem số liệu giai đoạn 1)
+
+- Gắn nhãn ý cho câu lấy sao trong ngân hàng (`\y{1}`) để rải câu lấy sao ngay sau ý đó.
+- Mở lý thuyết bậc thang cho học sinh (`hocsinh: true`) ở `k6-b1`, `k6-b2`.
+
+## Không đổi
+
+- Câu trong ngân hàng (`ngan-hang/tram/...`), file lý thuyết (`ly-thuyet/*.js`): không phải soạn lại.
+- Thi đấu, Ôn tập, đề tự luận: giữ cách chấm riêng.
+- Bài chưa có trạm (luồng `startLevel` cũ có tim): để nguyên, tự hết khi bài chuyển sang trạm.

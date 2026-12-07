@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chấm phần trăm trạm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE everyday: một trạm học thật của app Học cùng Cherry, chơi được ngay
+   IDEA chiếc điện thoại của học sinh đang mở trạm, bên cạnh là sổ chấm thầy nhìn thấy
+   PICTURE màn trạm trong khung điện thoại (bậc ①②③, câu lấy sao, Sửa lại, màn kết có vòng phần trăm)
+   COLOUR nền xanh đêm của app #0b4654, thẻ kem #fbf6ec, cam san hô #ff7a59 cho nút, vàng #ffd23f cho sao, cam nhạt khi sai
+   TYPE Baloo 2 cho tiêu đề và số lớn, Nunito cho chữ
+   LAYOUT laptop: điện thoại trái, sổ chấm phải; dưới 760px: tiêu đề, điện thoại, sổ chấm */
+:root{color-scheme:dark;--bg:#0b4654;--bg2:#06303a;--ink:#fffaf2;--mute:#a9d3d6;--card:#fbf6ec;--cink:#14323a;--cmu:#5b7077;--line:#ebe1cd;--coral:#ff7a59;--coral2:#e85a3a;--sun:#ffd23f;--ok:#0e7a5a;--okbg:#e6f5ee;--warnbg:#fff4dc;--warn:#7a4b00;--warnln:#ffd88c;--b1:#2f7de1;--b2:#5b3fa8;--b3:#e85a3a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+.top h1{font:800 clamp(30px,4.4vw,44px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.top p{margin:0;color:var(--mute);max-width:64ch}
+.wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:20px max(5vw,16px) 48px;max-width:1240px;margin:0 auto;align-items:start}
+.phone{background:var(--bg2);border-radius:34px;padding:12px;box-shadow:0 0 0 2px #ffffff14,0 24px 50px #0006}
+.scr{background:var(--card);color:var(--cink);border-radius:24px;height:min(760px,calc(100svh - 60px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.bar{background:#123c46;color:#fff;padding:10px 14px 12px}
+.bar h2{margin:0;font:800 15px/1.2 Nunito,sans-serif}.bar small{opacity:.65;font-weight:700;font-size:13px}
+.ph{display:grid;grid-template-columns:3fr 4fr 1.4fr;gap:5px;margin-top:9px}
+.ph div{font:800 12px/1 Nunito,sans-serif;color:#ffffff80;white-space:nowrap;overflow:hidden}
+.ph div::before{content:"";display:block;height:6px;border-radius:9px;background:#ffffff26;margin-bottom:5px}
+.ph .on{color:#fff}.ph .on::before{background:var(--sun)}.ph .xong::before{background:#ffd23fa0}
+.st{flex:1;overflow-y:auto;padding:16px 16px 8px}
+.who{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.who svg{flex:none;width:42px;height:42px}
+.bub{background:#fff;border:1.5px solid var(--line);border-radius:4px 18px 18px 18px;padding:10px 13px;font-weight:600}
+.tag{display:inline-flex;gap:6px;align-items:center;font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;margin:0 6px 10px 0;color:#fff}
+.t1{background:var(--b1)}.t2{background:var(--b2)}.t3{background:var(--b3)}.tsao{background:#c98a00}.tsua{background:#7a4b00}
+.tk{background:#e9e4d8;color:var(--cmu)}.tt{background:var(--cink);color:var(--sun)}
+.q{font-weight:700;font-size:18px;margin:4px 0 12px}
+.m{font-family:"Baloo 2",Nunito,sans-serif;font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 9px;font-size:17px;font-weight:700;color:var(--cink);min-height:48px;box-shadow:0 3px 0 var(--line)}
+.opt[aria-pressed=true]{border-color:var(--b1);box-shadow:0 3px 0 var(--b1);background:#eef5ff}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 3px 0 var(--ok)}
+.opt.cross{opacity:.5;text-decoration:line-through;pointer-events:none}
+.opt:disabled{cursor:default}
+.fb{border-radius:16px;padding:11px 14px;margin:6px 0 10px;font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--warnbg);color:var(--warn);box-shadow:inset 0 0 0 2px var(--warnln)}
+.fb.sol{background:#fff;color:var(--cink);border:1.5px dashed var(--line)}
+.box{font:800 30px/1 "Baloo 2",sans-serif;text-align:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;min-height:58px;margin-bottom:10px}
+.box i{font:600 16px Nunito,sans-serif;color:var(--cmu)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.pad button{min-height:48px;border:0;border-radius:13px;background:#fff;box-shadow:0 3px 0 var(--line);font:800 20px "Baloo 2",sans-serif;color:var(--cink)}
+.big{font:800 30px/1.3 "Baloo 2",sans-serif;background:#fff;border-radius:16px;padding:14px;text-align:center;border:2px solid var(--line);margin:8px 0}
+.nw{background:#ffe9a8;border-radius:6px;padding:0 3px;animation:pop .4s}
+@keyframes pop{from{background:var(--sun)}}
+.lets{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.lets button{width:54px;height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;font:800 24px "Baloo 2",sans-serif;color:var(--cink);box-shadow:0 3px 0 var(--line)}
+.lets button:disabled{opacity:.35}
+.dock{padding:10px 14px 14px;border-top:1.5px solid var(--line);background:var(--card)}
+.go{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--coral);color:#fff;font:800 18px Nunito,sans-serif;box-shadow:0 4px 0 var(--coral2)}
+.go:disabled{background:#d8d1c3;box-shadow:0 4px 0 #c2baa9;cursor:default}
+.go.alt{background:#fff;color:var(--cink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line);margin-top:9px}
+.ket{text-align:center}
+.ring{width:170px;height:170px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#e9e4d8 0)}
+.ring div{width:132px;height:132px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 44px/1 "Baloo 2",sans-serif}
+.ring small{display:block;font:700 13px Nunito,sans-serif;color:var(--cmu)}
+.stars{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.stars svg{width:44px;height:44px}
+.qua{font-weight:800;color:#8a5a00;margin-bottom:12px}
+.ls{list-style:none;padding:0;margin:0;text-align:left}
+.ls li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+.ls b{white-space:nowrap;font-size:13px;padding:3px 8px;border-radius:99px}
+.s-ok{background:var(--okbg);color:var(--ok)}.s-sua{background:#eef5ff;color:#1d5bb0}.s-on{background:var(--warnbg);color:var(--warn)}.s-wait{background:#eee;color:#777}
+.side h2{font:800 26px/1.1 "Baloo 2",sans-serif;margin:4px 0 4px}
+.side>p{color:var(--mute);margin:0 0 16px}
+.pnl{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:16px;margin-bottom:14px}
+.pnl h3{margin:0 0 10px;font:800 16px Nunito,sans-serif}
+.pc{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pc strong{font:800 clamp(40px,6vw,56px)/1 "Baloo 2",sans-serif;color:var(--sun)}
+.pc span{color:var(--mute);font-weight:700}
+.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0 4px}
+.segs i{height:12px;border-radius:6px;background:#ffffff26}
+.segs i.ok{background:#2fd18b}.segs i.no{background:#ffb347}
+.rows{width:100%;border-collapse:collapse;font-size:15px}
+.rows td{padding:8px 4px;border-top:1px solid #ffffff1a;vertical-align:top}
+.rows td:last-child{text-align:right;white-space:nowrap;font-weight:800}
+.rows small{display:block;color:var(--mute);font-weight:600}
+.v-ok{color:#2fd18b}.v-no{color:#ffb347}.v-wait{color:#ffffff70}
+.thang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.thang div{border-radius:12px;padding:8px 6px;background:#ffffff0f;text-align:center;font-weight:800;font-size:14px}
+.thang div.cur{background:var(--sun);color:#3f3200}
+.thang small{display:block;font-weight:600;opacity:.8}
+.nk{list-style:none;padding:0;margin:0;font-size:14px;max-height:180px;overflow:auto}
+.nk li{padding:5px 0;border-top:1px solid #ffffff14;color:#dfeeee}
+.mut{color:var(--mute);font-size:14px}
+.reset{background:transparent;border:2px solid #ffffff40;color:var(--ink);border-radius:14px;padding:10px 16px;font-weight:800;min-height:44px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.phone{max-width:430px;margin:0 auto;width:100%}}
+@media(max-width:420px){.phone{padding:6px;border-radius:26px}.scr{border-radius:20px;height:calc(100svh - 40px)}}
+@media(prefers-reduced-motion:reduce){.nw{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Chấm phần trăm theo trạm</h1>
+<p>Bản thử một trạm: Toán 6, Bài 1, Trạm 1 (Nhận ra phần tử của tập hợp). Học sinh làm trong khung điện thoại; bên phải là sổ chấm thầy sẽ thấy. Thử ba lượt: làm đúng hết, sai một vài câu, rồi bấm bừa thật nhanh.</p>
+</header>
+<main class="wrap">
+<section class="phone" aria-label="Màn học sinh"><div class="scr">
+<div class="bar"><h2>Nhận ra phần tử của tập hợp</h2><small>Bài 1 · Trạm 1/4</small><div class="ph" id="ph"><div>Lý thuyết</div><div>Câu lấy sao</div><div>Sửa lại</div></div></div>
+<div class="st" id="st" aria-live="polite"></div>
+<div class="dock" id="dock"></div>
+</div></section>
+<aside class="side">
+<h2>Sổ chấm của trạm</h2>
+<p>Chỉ câu em tự làm mới tính, và chỉ tính lần làm đầu. Câu sai quay lại ở phần Sửa lại cuối trạm.</p>
+<div class="pnl"><div class="pc"><strong id="pcNum">0%</strong><span id="pcTxt">0/6 câu đúng ngay</span></div><div class="segs" id="segs"></div><span class="mut">Xanh: đúng ngay · cam: sai lần đầu · xám: chưa làm</span></div>
+<div class="pnl"><h3>Câu được tính</h3><table class="rows" id="rows"></table>
+<p class="mut" style="margin:10px 0 0">Không tính: bậc ① xem mẫu, bậc ② làm cùng, câu dễ hơn Cherry chèn sau khi sai, phần Sửa lại.</p></div>
+<div class="pnl"><h3>Thang sao</h3><div class="thang" id="thang"></div></div>
+<div class="pnl"><h3>Nhật ký lượt này</h3><ul class="nk" id="nk"></ul></div>
+<button class="reset" id="reset" type="button">Làm lại từ đầu</button>
+<p class="mut">Bản thử không có âm thanh. Trên app: sai dùng tiếng nhẹ, không rung; bấm Kiểm tra dưới 3 giây ở câu được tính thì chưa chấm.</p>
+</aside>
+</main>
+<script>
+{
+const CH='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-3 8-9 13-14 18M24 6c2 9 6 14 12 17" fill="none" stroke="#2f7d3a" stroke-width="2.6" stroke-linecap="round"/><path d="M24 6c5-3 10-2 13 1-4 2-9 2-13-1z" fill="#3fa34d"/><circle cx="12" cy="31" r="10" fill="#d7263d"/><circle cx="36" cy="30" r="10" fill="#e23a4f"/><circle cx="9" cy="28" r="2.6" fill="#fff9"/><circle cx="33" cy="27" r="2.6" fill="#fff9"/></svg>';
+const STAR=(on)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z" fill="${on?'#ffd23f':'#e2dccf'}" stroke="${on?'#d9a800':'#cfc7b6'}" stroke-width="1.2"/></svg>`;
+const Q={
+ T1:{ten:'Viết tập hợp D',nguon:'Lý thuyết · bậc ③',bac:3,hoi:'Đĩa D có cam, nho và lê. Cách viết nào đúng?',pa:[
+  {h:'D = (cam; nho; lê)',vi:'Tập hợp dùng ngoặc nhọn { }, không dùng ngoặc tròn.'},{h:'D = {cam; nho; lê}',dung:1},
+  {h:'D = {cam; nho}',vi:'Còn thiếu một quả. Phải ghi đủ các phần tử.'},{h:'D = cam; nho; lê',vi:'Thiếu cặp ngoặc bao quanh các phần tử.'}],
+  giai:'D = {cam; nho; lê}: đủ ba phần tử, trong ngoặc nhọn, cách nhau dấu chấm phẩy.',
+  de:{ten:'Câu dễ hơn: dấu ngoặc',hoi:'Các phần tử của tập hợp được viết trong loại ngoặc nào?',pa:[{h:'( )',vi:'Đây là ngoặc tròn.'},{h:'{ }',dung:1},{h:'[ ]',vi:'Đây là ngoặc vuông.'}]}},
+ T2:{ten:'Kí hiệu thuộc, không thuộc',nguon:'Lý thuyết · bậc ③',bac:3,hoi:'Giỏ A = {táo; dâu; cherry}. Khẳng định nào đúng?',pa:[
+  {h:'nho ∈ A',vi:'Nho không có trong giỏ A.'},{h:'dâu ∉ A',vi:'Dâu có trong giỏ A mà!'},{h:'táo ∈ A',dung:1},{h:'cherry ∉ A',vi:'Cherry có trong giỏ A, nên phải dùng ∈.'}],
+  giai:'Táo có trong giỏ A nên táo ∈ A.'},
+ S1:{ten:'Phần tử của M',nguon:'Câu lấy sao 1/4',hoi:'Cho M = {2; 4; 6; 8}. Khẳng định nào đúng?',pa:[
+  {h:'5 ∈ M',vi:'Số 5 không có trong M.'},{h:'4 ∈ M',dung:1},{h:'6 ∉ M',vi:'Số 6 có trong M mà!'},{h:'8 ∉ M',vi:'Số 8 có trong M mà!'}],
+  giai:'4 có trong M nên 4 ∈ M.'},
+ S2:{ten:'Đếm chữ cái khác nhau',nguon:'Câu lấy sao 2/4',hoi:'Tập hợp các chữ cái trong từ “NHA TRANG” có bao nhiêu phần tử?',dap:'6',
+  sai:{'8':'Chữ N và chữ A xuất hiện hai lần; mỗi phần tử chỉ kể một lần.','7':'Còn một chữ cái lặp lại chưa bỏ. Liệt kê ra rồi đếm.'},vi:'Liệt kê từng chữ cái khác nhau rồi đếm.',
+  giai:'Các chữ cái khác nhau: N, H, A, T, R, G. Có 6 phần tử.'},
+ S3:{ten:'Số tự nhiên nhỏ hơn 5',nguon:'Câu lấy sao 3/4',hoi:'Tập hợp B các số tự nhiên nhỏ hơn 5 là:',pa:[
+  {h:'B = {1; 2; 3; 4}',vi:'Số 0 cũng là số tự nhiên, và 0 nhỏ hơn 5.'},{h:'B = {0; 1; 2; 3; 4}',dung:1},
+  {h:'B = {0; 1; 2; 3; 4; 5}',vi:'5 không nhỏ hơn 5.'},{h:'B = (0; 1; 2; 3; 4)',vi:'Tập hợp viết trong ngoặc nhọn.'}],
+  giai:'Các số tự nhiên nhỏ hơn 5: 0, 1, 2, 3, 4. B = {0; 1; 2; 3; 4}.'},
+ S4:{ten:'Số phần tử của C',nguon:'Câu lấy sao 4/4',hoi:'Cho C = {3; 5; 7; 9; 11}. Tập hợp C có bao nhiêu phần tử?',dap:'5',
+  sai:{'11':'11 là một phần tử của C, không phải số phần tử.','4':'Đếm lại, nhớ kể cả số 11.'},vi:'Đếm từng số trong ngoặc nhọn.',
+  giai:'C có các phần tử 3, 5, 7, 9, 11. Có 5 phần tử.'}};
+const TINH=['T1','T2','S1','S2','S3','S4'];
+const NHANH=3000;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const st=$('#st'),dock=$('#dock');
+let S;
+function moi(){S={i:0,seq:[{t:'mau',k:0},{t:'ghep'},{t:'q',id:'T1'},{t:'q',id:'T2'},{t:'vao'},{t:'q',id:'S1'},{t:'q',id:'S2'},{t:'q',id:'S3'},{t:'q',id:'S4'}],
+  so:Object.fromEntries(TINH.map(k=>[k,{dau:null,sua:null,chon:null}])),nk:[],cur:null};log('Bắt đầu trạm.');ve()}
+function log(s){S.nk.unshift(s);}
+const pha=()=>{const t=S.seq[S.i];if(!t)return 3;if(t.t==='sua'||t.t==='vaosua')return 2;return S.i>=4?1:0};
+function so(){const d=TINH.filter(k=>S.so[k].dau===true).length;return{d,pc:Math.round(100*d/TINH.length)}}
+const sao=pc=>pc>=90?3:pc>=75?2:pc>=50?1:0;
+function veSo(){const {d,pc}=so(),xong=TINH.filter(k=>S.so[k].dau!==null).length;
+ $('#pcNum').textContent=pc+'%';$('#pcTxt').textContent=`${d}/${TINH.length} câu đúng ngay · đã chấm ${xong}/${TINH.length}`;
+ $('#segs').innerHTML=TINH.map(k=>`<i class="${S.so[k].dau===true?'ok':S.so[k].dau===false?'no':''}"></i>`).join('');
+ $('#rows').innerHTML=TINH.map(k=>{const o=S.so[k];const v=o.dau===null?['v-wait','Chưa làm']:o.dau?['v-ok','Đúng ngay']:o.sua===true?['v-no','Sai → sửa được']:o.sua===false?['v-no','Sai → cần ôn']:['v-no','Sai → chờ sửa'];
+  return `<tr><td>${Q[k].ten}<small>${Q[k].nguon}</small></td><td class="${v[0]}">${v[1]}</td></tr>`}).join('');
+ const cur=xong===TINH.length?sao(pc):-1;
+ $('#thang').innerHTML=[[3,'≥ 90%'],[2,'≥ 75%'],[1,'≥ 50%'],[0,'dưới 50%']].map(([n,t])=>`<div class="${cur===n?'cur':''}">${n?'★'.repeat(n):'Chưa qua'}<small>${t}</small></div>`).join('');
+ $('#nk').innerHTML=S.nk.map(s=>`<li>${s}</li>`).join('');
+ [...$('#ph').children].forEach((el,j)=>{const p=pha();el.className=j===p?'on':j<p?'xong':''})}
+const noi=(s)=>`<div class="who">${CH}<div class="bub">${s}</div></div>`;
+const tagB=b=>b===1?'<span class="tag t1">① Cherry làm mẫu</span>':b===2?'<span class="tag t2">② Làm cùng Cherry</span>':'<span class="tag t3">③ Cậu tự làm</span>';
+const tagT=on=>on?'<span class="tag tt">Tính điểm</span>':'<span class="tag tk">Không tính</span>';
+function nut(label,fn,{dis=false,alt=null}={}){dock.innerHTML=`<button class="go" id="g1" type="button"${dis?' disabled':''}>${label}</button>${alt?`<button class="go alt" id="g2" type="button">${alt[0]}</button>`:''}`;
+ $('#g1').onclick=fn;if(alt)$('#g2').onclick=alt[1]}
+function tiep(){const t=S.seq[S.i];
+ if(t&&t.t==='q'&&t.id==='S4'){const sai=TINH.filter(k=>S.so[k].dau===false);if(sai.length)S.seq.push({t:'vaosua',n:sai.length},...sai.map(id=>({t:'sua',id})))} // sau câu lấy sao cuối: thêm phần Sửa lại
+ S.i++;ve()}
+function ve(){veSo();const t=S.seq[S.i];st.scrollTop=0;if(!t)return ket();
+ ({mau,ghep,q:cauHoi,vao,vaosua,sua:cauHoi,de:cauHoi})[t.t](t)}
+const MAU=['<span class="nw">A</span>','A = <span class="nw">{ }</span>','A = {<span class="nw">táo</span>}','A = {táo<span class="nw">; dâu; cherry</span>}'];
+const MAU_L=['Đặt tên tập hợp bằng một chữ in hoa.','Viết một cặp ngoặc nhọn.','Ghi phần tử vào trong ngoặc.','Giữa hai phần tử là dấu chấm phẩy. Xong!'];
+function mau(t){st.innerHTML=`${tagB(1)}${tagT(false)}${noi('Tớ viết giỏ A (táo, dâu, cherry) ra giấy. Cậu xem tớ làm từng bước nhé!')}<div class="big">${MAU[t.k]}</div><div class="fb sol">${MAU_L[t.k]}</div>`;
+ nut(t.k<3?'Bước tiếp':'Đến lượt cậu ›',()=>{if(t.k<3){t.k++;ve()}else tiep()})}
+function ghep(){const can=['H','O','A'];let got=[],fb='';
+ const draw=()=>{st.innerHTML=`${tagB(2)}${tagT(false)}${noi('Tớ viết sẵn B = { }. Cậu chạm từng chữ cái của từ “HOA” nhé.')}<div class="big">B = {${got.join('; ')||'&nbsp;'}}</div>${fb}<div class="lets">${['O','N','H','A'].map(x=>`<button type="button" data-x="${x}"${got.includes(x)?' disabled':''}>${x}</button>`).join('')}</div>`;
+  st.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(can.includes(x)){got.push(x);fb=got.length===3?'<div class="fb ok">Cậu tự viết được rồi! Dấu ; tớ điền giúp.</div>':''}else{fb='<div class="fb no">Từ “HOA” không có chữ N. Thử chữ khác nhé.</div>';log('Bậc ②: chọn N (không tính, chỉ nhắc).')}draw()});
+  nut('Tiếp tục',tiep,{dis:got.length<3})};draw()}
+function vao(){st.innerHTML=`<span class="tag tsao">Câu lấy sao</span>${tagT(true)}${noi('Giờ đến 4 câu lấy sao. Cùng với 2 câu cậu vừa tự làm, tất cả được tính phần trăm nhé!')}`;nut('Bắt đầu',tiep)}
+function vaosua(t){st.innerHTML=`<span class="tag tsua">Sửa lại</span>${tagT(false)}${noi(`Còn ${t.n} câu cậu làm sai lúc nãy. Sửa lại cho đúng rồi mới xong trạm nhé!`)}<div class="fb sol">Phần này không tính điểm. Sai lần nữa thì Cherry giải cho cậu xem.</div>`;nut('Sửa lại',tiep)}
+function cauHoi(t){const isDe=t.t==='de',isSua=t.t==='sua',q=isDe?Q[t.id].de:Q[t.id],o=S.so[t.id],tinh=t.t==='q';
+ const L={sel:null,typed:'',t0:Date.now(),fb:'',done:false,order:shuf(q.pa?q.pa.map((_,i)=>i):[])};
+ const head=()=>{if(isDe)return `<span class="tag t2">Câu dễ hơn</span>${tagT(false)}`;if(isSua)return `<span class="tag tsua">Sửa lại</span>${tagT(false)}`;return (q.bac?tagB(3):'<span class="tag tsao">'+q.nguon+'</span>')+tagT(true)};
+ const draw=()=>{let h=head()+(isDe?noi('Mình xem lại một ý nhỏ trước nhé.'):'')+`<div class="q">${q.hoi}</div>`;
+  if(q.pa)h+=L.order.map(i=>{const p=q.pa[i],cross=isSua&&o.chon===i&&!L.done,right=L.done&&p.dung;
+   return `<button type="button" class="opt${right?' right':''}${cross?' cross':''}" data-i="${i}" aria-pressed="${L.sel===i}"${L.done?' disabled':''}><span class="m">${p.h}</span></button>`}).join('');
+  else{h+=`<div class="box">${L.typed?L.typed:'<i>Nhập đáp số</i>'}</div>`;if(!L.done)h+=`<div class="pad">${['7','8','9','⌫','4','5','6','0','1','2','3'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`}
+  st.innerHTML=h+L.fb;
+  st.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{L.sel=+b.dataset.i;L.fb='';draw()});
+  st.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;L.typed=k==='⌫'?L.typed.slice(0,-1):(L.typed+k).slice(0,3);L.fb='';draw()});
+  if(L.done)return;
+  nut('Kiểm tra',cham,{dis:q.pa?L.sel===null:!L.typed})};
+ const cham=()=>{if(tinh&&Date.now()-L.t0<NHANH){L.fb='<div class="fb no">Đọc kĩ đề đã nhé!</div>';log(`${q.ten}: bấm Kiểm tra dưới 3 giây, chưa chấm.`);return draw()}
+  const ok=q.pa?!!q.pa[L.sel].dung:L.typed===q.dap,why=q.pa?(q.pa[L.sel].vi||''):(q.sai[L.typed]||q.vi);
+  if(isDe){if(ok){L.done=true;L.fb='<div class="fb ok">Đúng rồi! Giờ cậu nhớ ngoặc nhọn rồi nhé.</div>';draw();nut('Tiếp tục',tiep)}else{L.fb=`<div class="fb no">${why} Thử lại nhé!</div>`;draw()}return}
+  if(tinh){o.dau=ok;o.chon=q.pa?L.sel:L.typed;L.done=true;
+   if(ok){L.fb=`<div class="fb ok">Chuẩn luôn!</div>`;log(`${q.ten}: đúng ngay.`)}
+   else{L.fb=`<div class="fb no">${why} Câu này sẽ quay lại ở phần Sửa lại.</div>`;log(`${q.ten}: sai lần đầu → vào hàng Sửa lại.`);
+    if(q.de){S.seq.splice(S.i+1,0,{t:'de',id:t.id});log('Cherry chèn câu dễ hơn (không tính).')}}
+   if(q.pa&&!ok)L.done=false; // giữ lựa chọn, không lộ đáp án
+   draw();if(!ok){st.querySelectorAll('.opt').forEach(b=>b.disabled=true)}nut('Tiếp tục',tiep);veSo();return}
+  // Sửa lại
+  L.done=true;
+  if(ok){o.sua=true;L.fb='<div class="fb ok">Sửa được rồi! Giỏi lắm.</div>';log(`${q.ten}: sửa được.`)}
+  else{o.sua=false;L.fb=`<div class="fb no">${why}</div><div class="fb sol"><b>Cherry giải:</b> ${q.giai}</div>`;log(`${q.ten}: sai lần nữa → Cherry giải, đánh dấu cần ôn.`)}
+  draw();nut('Tiếp tục',tiep);veSo()};
+ draw()}
+function ket(){const {d,pc}=so(),sv=sao(pc),qua=sv;
+ log(`Hết trạm: ${pc}% → ${sv?sv+' sao':'chưa qua'}.`);veSo();
+ const li=TINH.map(k=>{const o=S.so[k],c=o.dau?['s-ok','Đúng ngay']:o.sua?['s-sua','Sửa được']:['s-on','Cần ôn'];return `<li>${Q[k].ten}<b class="${c[0]}">${c[1]}</b></li>`}).join('');
+ st.innerHTML=`<div class="ket"><div class="ring" style="--p:${pc};--c:${sv?'#ffb000':'#ff9f6b'}"><div>${pc}%<small>${d}/${TINH.length} đúng ngay</small></div></div>
+  <div class="stars">${[1,2,3].map(n=>STAR(n<=sv)).join('')}</div>
+  ${sv?`<div class="qua">+${qua} quả Cherry vàng <span style="font-weight:600;color:var(--cmu)">(1 quả mỗi sao mới)</span></div>`:'<div class="qua">Chưa đủ 50% để qua trạm. Làm lượt mới với câu khác nhé!</div>'}
+  ${noi(sv===3?'Quá đỉnh! Cậu nắm chắc trạm này rồi.':sv?'Cậu qua trạm rồi! Mấy câu "Cần ôn" Cherry sẽ hỏi lại vào hôm khác.':'Không sao, mình học lại chỗ chưa chắc rồi thử lượt mới nhé.')}
+  <ul class="ls">${li}</ul></div>`;
+ sv?nut('Về bản đồ (bản thử: làm lại)',moi):nut('Làm lượt mới',moi,{alt:['Học lại trạm',moi]})}
+$('#reset').onclick=moi;
+moi();
+}
+</script>
+</body>
+</html>
