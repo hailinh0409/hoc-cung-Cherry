@@ -26,12 +26,14 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
 - [x] Rút gọn chữ trong bản thử (cả màn: 22–69 → 7–39 chữ), thêm bộ đếm chữ màn đang xem ở sổ chấm
+- [x] Bản thử: thanh sao thưởng ngay mỗi câu đúng, hai kiểu A (ba vạch) và B (chỉ mốc kế tiếp), đổi kiểu ở sổ chấm
 - [x] Bản thử: thẻ điền (2 thẻ) và thẻ úp tính điểm (trạm thử thành 7 câu được tính)
 
 ## Đang làm dở
 - Không có. Chờ thầy chốt 3 câu ở mục "Câu thầy cần chốt thêm" của kế hoạch.
 
 ## Việc tiếp theo
+Thầy bấm thử thanh sao A và B, chọn một kiểu (hoặc thử với học sinh).
 Thầy bấm thử bản thử trên điện thoại, chốt ngưỡng sao, có tính `\thu` của bài chat cũ không, và giai đoạn 1 hay 2. Sau đó làm các bước 1–9 của kế hoạch.
 
 ## Còn lại

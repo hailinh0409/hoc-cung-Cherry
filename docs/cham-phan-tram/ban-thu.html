@@ -24,7 +24,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .top p{margin:0;color:var(--mute);max-width:64ch}
 .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:20px max(5vw,16px) 48px;max-width:1240px;margin:0 auto;align-items:start}
 .phone{background:var(--bg2);border-radius:34px;padding:12px;box-shadow:0 0 0 2px #ffffff14,0 24px 50px #0006}
-.scr{background:var(--card);color:var(--cink);border-radius:24px;height:min(760px,calc(100svh - 60px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.scr{position:relative;background:var(--card);color:var(--cink);border-radius:24px;height:min(760px,calc(100svh - 60px));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
 .bar{background:#123c46;color:#fff;padding:10px 14px 12px}
 .bar h2{margin:0;font:800 15px/1.2 Nunito,sans-serif}.bar small{opacity:.65;font-weight:700;font-size:13px}
 .ph{display:grid;grid-template-columns:3fr 4fr 1.4fr;gap:5px;margin-top:9px}
@@ -80,6 +80,20 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .chipq .shake{animation:lac .35s;border-color:var(--warnln)}
 @keyframes lac{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){.blank.ok,.chipq .shake{animation:none}}
+.sb{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:26px}
+.sbt{position:relative;flex:1;height:12px;border-radius:9px;background:#ffffff26}
+.sbt>i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#ffd23f,#ffb000);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.mk{position:absolute;top:50%;width:24px;height:24px;transform:translate(-50%,-50%)}
+.mk svg{width:24px;height:24px;display:block;filter:drop-shadow(0 1px 0 #0006)}
+.mk.on svg{animation:sao .5s}
+@keyframes sao{40%{transform:scale(1.5) rotate(-12deg)}}
+.sbl{font:800 13px/1.2 Nunito,sans-serif;color:#fff;white-space:nowrap;min-width:0}
+.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,10px);background:var(--cink);color:var(--sun);font:800 17px Nunito,sans-serif;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5;white-space:nowrap;box-shadow:0 6px 16px #0004}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:44px;border-radius:12px;border:2px solid #ffffff40;background:transparent;color:var(--ink);font-weight:800}
+.seg button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#3f3200}
+@media(prefers-reduced-motion:reduce){.sbt>i{transition:none}.mk.on svg{animation:none}.toast{transition:none}}
 .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.chips b{font-size:14px;padding:5px 10px;border-radius:99px}
 .ve{display:inline-block;margin-left:8px;font-size:13px;padding:2px 8px;border-radius:99px;background:#fff;color:var(--warn);white-space:nowrap}
 .ts{width:15px;height:15px;vertical-align:-2px}
@@ -123,11 +137,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </header>
 <main class="wrap">
 <section class="phone" aria-label="Màn học sinh"><div class="scr">
-<div class="bar"><h2>Nhận ra phần tử của tập hợp</h2><small>Bài 1 · Trạm 1/4</small><div class="ph" id="ph"><div>Lý thuyết</div><div>Câu lấy sao</div><div>Sửa lại</div></div></div>
+<div class="bar"><h2>Nhận ra phần tử của tập hợp</h2><small>Bài 1 · Trạm 1/4</small><div class="ph" id="ph"><div>Lý thuyết</div><div>Câu lấy sao</div><div>Sửa lại</div></div><div class="sb" id="sb"><div class="sbt"><i id="sbf"></i><span id="sbm"></span></div><span class="sbl" id="sbl"></span></div></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="st" id="st" aria-live="polite"></div>
 <div class="dock" id="dock"></div>
 </div></section>
 <aside class="side">
+<div class="pnl"><h3>Thanh sao trên màn học sinh</h3><div class="seg" id="seg"><button type="button" data-k="A" aria-pressed="true">A · Ba vạch sao</button><button type="button" data-k="B" aria-pressed="false">B · Chỉ mốc kế tiếp</button></div><p class="mut" style="margin:8px 0 0">Câu đúng ngay làm thanh nhích lên; câu sai thanh đứng yên, không tụt. Đổi kiểu lúc nào cũng được, lượt đang làm giữ nguyên.</p></div>
 <h2>Sổ chấm của trạm</h2>
 <p>Chỉ câu em tự làm mới tính, và chỉ tính lần làm đầu. Câu sai quay lại ở phần Sửa lại cuối trạm.</p>
 <div class="pnl"><div class="pc"><strong id="pcNum">0%</strong><span id="pcTxt">0/6 câu đúng ngay</span></div><div class="segs" id="segs"></div><span class="mut">Xanh: đúng ngay · cam: sai lần đầu · xám: chưa làm</span></div>
@@ -178,12 +194,24 @@ const $=s=>document.querySelector(s);
 const st=$('#st'),dock=$('#dock');
 let S;
 function moi(){S={i:0,seq:[{t:'the',id:'th'},{t:'mau',k:0},{t:'ghep'},{t:'q',id:'T1'},{t:'the',id:'thuoc'},{t:'q',id:'T2'},{t:'q',id:'T3'},{t:'vao'},{t:'q',id:'S1'},{t:'q',id:'S2'},{t:'q',id:'S3'},{t:'q',id:'S4'}],
-  so:Object.fromEntries(TINH.map(k=>[k,{dau:null,sua:null,chon:null}])),nk:[],cur:null};log('Bắt đầu trạm.');ve()}
+  so:Object.fromEntries(TINH.map(k=>[k,{dau:null,sua:null,chon:null}])),nk:[],cur:null,chuoi:0,sang:0};log('Bắt đầu trạm.');ve()}
 function log(s){S.nk.unshift(s);}
 const pha=()=>{const t=S.seq[S.i];if(!t)return 3;if(t.t==='sua'||t.t==='vaosua')return 2;return S.seq.slice(0,S.i+1).some(x=>x.t==='vao')?1:0};
 function so(){const d=TINH.filter(k=>S.so[k].dau===true).length;return{d,pc:Math.round(100*d/TINH.length)}}
 const sao=pc=>pc>=90?3:pc>=75?2:pc>=50?1:0;
-function veSo(){const {d,pc}=so(),xong=TINH.filter(k=>S.so[k].dau!==null).length;
+let KIEU='A';
+const canCau=k=>{for(let n=0;n<=TINH.length;n++)if(sao(Math.round(100*n/TINH.length))>=k)return n;return 99};
+const saoNho=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z" fill="${on?'#ffd23f':'#2a5560'}" stroke="${on?'#fff3b0':'#6d9aa3'}" stroke-width="1.4"/></svg>`;
+function veThanh(){const T=TINH.length,{d}=so(),con=TINH.filter(k=>S.so[k].dau===null).length,co=sao(Math.round(100*d/T));
+ $('#sbf').style.width=(100*d/T)+'%';let mk=[],lb='';
+ if(KIEU==='A'){mk=[1,2,3].map(k=>({k,at:canCau(k)}))}
+ else{const ke=[1,2,3].find(k=>k>co&&canCau(k)-d<=con);
+  if(ke){mk=[{k:ke,at:canCau(ke)}];const n=canCau(ke)-d;lb=`Còn ${n} câu nữa là ${'★'.repeat(ke)}`}
+  else lb=co?`Đã có ${'★'.repeat(co)}`:'Cố lên!'}
+ $('#sbm').innerHTML=mk.map(m=>`<span class="mk${d>=m.at?' on':''}" style="left:${Math.min(100,100*m.at/T)}%" title="${m.k} sao">${saoNho(d>=m.at)}</span>`).join('');
+ $('#sbl').textContent=lb;$('#sb').setAttribute('aria-label',`Đúng ngay ${d}/${T} câu, ${co} sao`)}
+let toT;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>t.classList.remove('on'),1600)}
+function veSo(){veThanh();const {d,pc}=so(),xong=TINH.filter(k=>S.so[k].dau!==null).length;
  $('#pcNum').textContent=pc+'%';$('#pcTxt').textContent=`${d}/${TINH.length} câu đúng ngay · đã chấm ${xong}/${TINH.length}`;
  $('#segs').innerHTML=TINH.map(k=>`<i class="${S.so[k].dau===true?'ok':S.so[k].dau===false?'no':''}"></i>`).join('');
  $('#rows').innerHTML=TINH.map(k=>{const o=S.so[k];const v=o.dau===null?['v-wait','Chưa làm']:o.dau?['v-ok','Đúng ngay']:o.sua===true?['v-no','Sai → sửa được']:o.sua===false?['v-no','Sai → cần ôn']:['v-no','Sai → chờ sửa'];
@@ -233,8 +261,10 @@ function cauHoi(t){const isDe=t.t==='de',isSua=t.t==='sua',q=isDe?Q[t.id].de:Q[t
   const ok=q.pa?!!q.pa[L.sel].dung:L.typed===q.dap,why=q.pa?(q.pa[L.sel].vi||''):(q.sai[L.typed]||q.vi);
   if(isDe){if(ok){L.done=true;L.fb='<div class="fb ok">Đúng rồi!</div>';draw();nut('Tiếp tục',tiep)}else{L.fb=`<div class="fb no">${why} Thử lại nhé!</div>`;draw()}return}
   if(tinh){o.dau=ok;o.chon=q.pa?L.sel:L.typed;L.done=true;
-   if(ok){L.fb=`<div class="fb ok">Chuẩn luôn!</div>`;log(`${q.ten}: đúng ngay.`)}
-   else{L.fb=`<div class="fb no">${why}<span class="ve">↻ sửa sau</span></div>`;log(`${q.ten}: sai lần đầu → vào hàng Sửa lại.`);
+   if(ok){L.fb=`<div class="fb ok">Chuẩn luôn!</div>`;log(`${q.ten}: đúng ngay.`);S.chuoi++;const co=sao(so().pc);
+    if(co>S.sang){S.sang=co;setTimeout(()=>toast(co===1?'★ Được sao đầu tiên!':co===2?'★★ rồi!':'★★★ Tuyệt đối!'),350);log(`Thanh sao chạm mốc ${co} sao giữa trạm.`)}
+    else if(S.chuoi>=3&&S.chuoi%3===0)setTimeout(()=>toast(`Đúng liền ${S.chuoi} câu!`),350)}
+   else{S.chuoi=0;L.fb=`<div class="fb no">${why}<span class="ve">↻ sửa sau</span></div>`;log(`${q.ten}: sai lần đầu → vào hàng Sửa lại.`);
     if(q.de){S.seq.splice(S.i+1,0,{t:'de',id:t.id});log('Cherry chèn câu dễ hơn (không tính).')}}
    if(q.pa&&!ok)L.done=false; // giữ lựa chọn, không lộ đáp án
    draw();if(!ok){st.querySelectorAll('.opt').forEach(b=>b.disabled=true)}nut('Tiếp tục',tiep);veSo();return}
@@ -255,6 +285,7 @@ function ket(){const {d,pc}=so(),sv=sao(pc),qua=sv;
 const demW=t=>t.split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
 const dem=new MutationObserver(()=>{const c=st.cloneNode(true);c.querySelectorAll('.opt,.chipq,.pad,.lets,.big,.box,.m,svg,.ring,.stars').forEach(e=>e.remove());const n=demW(c.textContent.replace(/[{}=;∈∉]/g,' '));$('#demN').textContent=n;$('#dem').classList.toggle('qua-tai',n>25)});
 dem.observe(st,{childList:true,subtree:true});
+$('#seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{KIEU=b.dataset.k;$('#seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));log(`Đổi thanh sao sang kiểu ${KIEU}.`);veSo()});
 $('#reset').onclick=moi;
 moi();
 }
