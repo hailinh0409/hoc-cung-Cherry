@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/hinh-ts-cac-khoi` · PR: #140
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
-- Trạng thái: xong, chờ thầy duyệt; **chưa đẩy bài lên D1**
+- Trạng thái: xong; **đã đẩy 10 kho lên D1** (07/12/2026, thầy: "Đẩy lên ngay"), chờ thầy gộp PR
 
 ## Bắt đầu từ đâu
 Tiếp nối PR #138 (lớp 9). Mã `{{...}}` trong TikZ đã có trên main. Nhánh này chỉ sửa dữ liệu bài (10 file .tex) và hạ trần liệt kê tham số khi dựng hình (`lib/params.js`, `allEnvs` 20000 → 5000 bộ). Việc còn lại: đẩy 10 file lên D1 (mục *Việc tiếp theo*).
@@ -16,11 +16,12 @@ Thầy (07/12/2026): "Rà tiếp các khối" — làm cho các khối khác gi�
 - [x] Đổi khoảng tham số vài câu lớp 8 để hình đúng và gọn: tứ giác góc A, B, C dùng `chon(...)` bước 5°; hình thang cân cạnh bên `c` thêm điều kiện `b - a <= c` (tránh hình dẹt gần như thẳng).
 - [x] 4 kho còn lại (lớp 7 Chương 4 luyện tập 2, lớp 6 Chương 4 đợt 1, Chương 5 đợt 1, lớp 10 đợt 3) có hình không phụ thuộc số liệu: giữ nguyên.
 
+## Đã đẩy lên D1 (07/12/2026)
+- Dịch trước 724 bản hình vào `ltt_figures` (lỗi 0), rồi `ngan-hang.mjs day` 5 thư mục: 10 kho cập nhật (giữ `published`), 4 kho bỏ qua vì không đổi.
+- Kiểm tra lại trên D1: 14 kho thiếu 0 hình; ra đề thử 660 lần có hình, trượt 0.
+
 ## Việc tiếp theo
-1. Thầy duyệt thì đẩy 10 file lên D1 (mã đã có trên main nên không cần chờ gộp):
-   dịch trước hình vào `ltt_figures` (`node scripts/dung-hinh.mjs <slug>` sau khi đẩy, hoặc chờ `tu-dich-hinh.yml`), rồi
-   `cd hoc-cung-cherry && node --env-file=.env.local scripts/ngan-hang.mjs day <thư mục> --thu`, bỏ `--thu` khi đúng.
-2. Kiểm tra lại trên D1: mọi bản hình có trong `ltt_figures`, ra đề thử không trượt hình.
+- Thầy gộp PR (mã chỉ hạ trần `allEnvs`; dữ liệu đã lên app rồi).
 
 ## File liên quan
 - `hoc-cung-cherry/lib/params.js`
