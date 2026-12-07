@@ -44,7 +44,8 @@ export default {
       },
       can: CAN,
       man: [
-        { nhip: 0, can: 'mo', ten: 'Nhặt quả đỏ vào giỏ', dai: {},
+        // Lượt ngắn (thầy duyệt làm thử 07/12/2026): 4 lượt, mỗi lượt một ý, 2–3 phút; xong lượt có màn mừng. Câu lấy sao giữ cuối trạm.
+        { luot: 'Tập hợp', nhip: 0, can: 'mo', ten: 'Nhặt quả đỏ vào giỏ', dai: {},
           noi: [['chao', 'Chào @ten! Giỏ **A** chỉ đựng quả màu đỏ. Cậu nhặt giúp tớ nhé!']],
           lam: { loai: 'gio', ten: 'A', qua: ['tao', 'chuoi', 'dau', 'nho', 'cherry', 'cam'], dung: ['tao', 'dau', 'cherry'],
             nut: 'Chạm quả màu đỏ', xong: 'Chuẩn! Giỏ A có 3 quả: táo, dâu, cherry.',
@@ -59,12 +60,11 @@ export default {
         { nhip: 1, can: 'ten', ten: 'Tên gọi: tập hợp, phần tử', soTay: 'th',
           noi: [['y-tuong', 'Mỗi nhóm như thế gọi là một **tập hợp**. Mỗi thứ trong nhóm là một **phần tử**.']],
           lam: { loai: 'the', the: 'th', moi: true, hop: 'A' } },
-        { nhip: 2, can: 'mau', ten: 'Xem mẫu: viết giỏ A', soTay: 'viet',
+        { luot: 'Cách viết', nhip: 2, can: 'mau', ten: 'Xem mẫu: viết giỏ A', soTay: 'viet',
           noi: [['chi-tay', 'Giờ tớ viết giỏ **A** ra giấy. Cậu xem tớ làm từng bước nhé!']],
           lam: { loai: 'mau', buoc: [
             { hien: '[[$A$]]', loi: 'Đặt tên tập hợp bằng một chữ in hoa.' },
-            { hien: '$A =$ [[${ }$]]', loi: 'Viết một cặp **ngoặc nhọn**.' },
-            { hien: '$A = {$[[:tao:]]$}$', loi: 'Ghi phần tử vào **trong** ngoặc.' },
+            { hien: '$A = {$[[:tao:]]$}$', loi: 'Viết cặp **ngoặc nhọn**, ghi phần tử vào **trong** ngoặc.' },
             { hien: '$A = {$:tao:[[$;$ :dau:$;$ :cherry:]]$}$', loi: 'Giữa hai phần tử là dấu **chấm phẩy**. Xong!' }] },
           daiSau: { v: '$A={$:tao:;:dau:;:cherry:$}$' } },
         { nhip: 2, can: 'cung', ten: 'Viết cùng: chữ cái của HOA',
@@ -84,7 +84,7 @@ export default {
               lam: { loai: 'chon', bac: 2, hoi: 'Tập hợp **E** có táo và dâu. Cách viết nào đúng?', cot2: true, pa: [
                 { h: '$E={$:tao:;:dau:$}$', dung: true, vi: 'Đúng rồi! Ngoặc nhọn { }.' },
                 { h: '$E=($:tao:;:dau:$)$', vi: 'Đây là ngoặc tròn. Tập hợp dùng ngoặc nhọn.' }], giai: 'Tập hợp dùng ngoặc nhọn { }.' } } } },
-        { nhip: 3, can: 'mau', ten: 'Xem mẫu: kí hiệu ∈, ∉', soTay: 'thuoc',
+        { luot: 'Kí hiệu ∈, ∉', nhip: 3, can: 'mau', ten: 'Xem mẫu: kí hiệu ∈, ∉', soTay: 'thuoc',
           noi: [['chi-tay', 'Có cách viết gọn câu “dâu có trong giỏ A”. Xem tớ nhé!']],
           lam: { loai: 'mau', tap: 'A', buoc: [
             { soi: 'dau', loi: 'Tớ tìm dâu trong ngoặc của **A**.' },
@@ -110,12 +110,24 @@ export default {
             { trai: 'Bình: $5 ∈ C$', chon: ['Đúng', 'Sai'], dung: 1, soi: '5', vi: 'Không có số 5 trong C, Bình nói sai.' },
             { trai: 'Chi: $7 ∉ C$', chon: ['Đúng', 'Sai'], dung: 0, soi: '7', vi: 'Không có số 7 trong C, nên 7 ∉ C là đúng.' },
             { trai: 'Dũng: $8 ∉ C$', chon: ['Đúng', 'Sai'], dung: 1, soi: '8', vi: 'Số 8 có trong C, nên “8 ∉ C” là sai.' }] } },
+        { nhip: 3, can: 'chac', ten: 'Tự làm: ∈, ∉ với M',
+          noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
+          lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Cho $M = {2; 5; 9}$. Cách viết nào đúng?', nhan: 'Dùng ∈, ∉ với tập hợp số', pa: [
+            { h: '$6 ∈ M$', vi: 'Số 6 có trong ngoặc của M không?' },
+            { h: '$5 ∈ M$', dung: true, vi: 'Chuẩn! Số 5 có trong M.' },
+            { h: '$2 ∉ M$', vi: 'Số 2 có trong M, nên phải là 2 ∈ M.' },
+            { h: '$9 ∉ M$', vi: 'Số 9 có trong M, nên phải là 9 ∈ M.' }],
+            giai: 'Số 5 có trong $M$ nên $5 ∈ M$.',
+            de: { can: 'tu', ten: 'Câu dễ hơn: ∈ hay ∉',
+              noi: [['dong-vien', 'Thử câu ngắn này trước nhé!']],
+              lam: { loai: 'chon', bac: 2, cot2: true, hoi: 'Cho $K = {2; 5}$. Số 5 có trong ngoặc. Vậy', pa: [
+                { h: '$5 ∈ K$', dung: true, vi: 'Đúng! Có trong ngoặc thì dùng ∈.' },
+                { h: '$5 ∉ K$', vi: '∉ là “không thuộc”. Số 5 có trong K mà.' }], giai: 'Có trong ngoặc thì dùng ∈.' } } } },
         // Cầu nối tới câu lấy sao (07/12/2026): tập hợp kể bằng lời, hai điều kiện cùng lúc
-        { nhip: 3, can: 'mau', ten: 'Xem mẫu: tập hợp kể bằng lời',
+        { luot: 'Kể bằng lời', nhip: 3, can: 'mau', ten: 'Xem mẫu: tập hợp kể bằng lời',
           noi: [['chi-tay', 'Có khi tập hợp được **kể bằng lời**: “$H$ là tập hợp các số chẵn nhỏ hơn 10”. Xem tớ viết ra nhé!']],
           lam: { loai: 'mau', buoc: [
-            { hien: '$0; 2; 4; 6; 8; 10; 12; …$', loi: 'Các số chẵn là $0; 2; 4; 6; 8; 10; …$ (số $0$ cũng là số chẵn).' },
-            { hien: '$0; 2; 4; 6; 8$', loi: '“Nhỏ hơn $10$” thì dừng trước $10$: **không lấy** số $10$.' },
+            { hien: '$0; 2; 4; 6; 8$', loi: 'Số chẵn: $0; 2; 4; …$ ($0$ cũng là số chẵn). “Nhỏ hơn $10$” thì dừng trước $10$.' },
             { hien: '$H = {$[[$0; 2; 4; 6; 8$]]$}$', loi: 'Ghi vào ngoặc nhọn. Đếm được: $H$ có $5$ phần tử.' },
             { hien: '$6 ∈ H$  [[$10 ∉ H$]]', loi: 'Viết ra rồi thì soi như cũ: $6$ có trong $H$, còn $10$ thì không.' }] } },
         { nhip: 3, can: 'cung', ten: 'Làm cùng: số lẻ nhỏ hơn 8',
@@ -130,19 +142,6 @@ export default {
             { trai: '$x = 6$', chon: ['Được', 'Không'], dung: 0, soi: '6', vi: '$6 ∈ Q$ và $6 > 5$: đủ cả hai điều kiện.' },
             { trai: '$x = 7$', chon: ['Được', 'Không'], dung: 1, soi: '7', vi: '$7 > 5$ nhưng tớ soi rồi: $7 ∉ Q$.' },
             { trai: '$x = 8$', chon: ['Được', 'Không'], dung: 0, soi: '8', vi: '$8 ∈ Q$ và $8 > 5$: được!' }] } },
-        { nhip: 4, can: 'chac', ten: 'Tự làm: ∈, ∉ với M',
-          noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
-          lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Cho $M = {2; 5; 9}$. Cách viết nào đúng?', nhan: 'Dùng ∈, ∉ với tập hợp số', pa: [
-            { h: '$6 ∈ M$', vi: 'Số 6 có trong ngoặc của M không?' },
-            { h: '$5 ∈ M$', dung: true, vi: 'Chuẩn! Số 5 có trong M.' },
-            { h: '$2 ∉ M$', vi: 'Số 2 có trong M, nên phải là 2 ∈ M.' },
-            { h: '$9 ∉ M$', vi: 'Số 9 có trong M, nên phải là 9 ∈ M.' }],
-            giai: 'Số 5 có trong $M$ nên $5 ∈ M$.',
-            de: { can: 'tu', ten: 'Câu dễ hơn: ∈ hay ∉',
-              noi: [['dong-vien', 'Thử câu ngắn này trước nhé!']],
-              lam: { loai: 'chon', bac: 2, cot2: true, hoi: 'Cho $K = {2; 5}$. Số 5 có trong ngoặc. Vậy', pa: [
-                { h: '$5 ∈ K$', dung: true, vi: 'Đúng! Có trong ngoặc thì dùng ∈.' },
-                { h: '$5 ∉ K$', vi: '∉ là “không thuộc”. Số 5 có trong K mà.' }], giai: 'Có trong ngoặc thì dùng ∈.' } } } },
         { nhip: 4, can: 'cuoi', ten: 'Thẻ úp cuối phần học',
           noi: [['thi-tham', 'Nhớ giỏ quả lúc đầu không? Điền lại, không nhìn sổ tay nhé!']],
           lam: { loai: 'up', tieu: 'Tập hợp', mat: 'thuoc', doan: [
