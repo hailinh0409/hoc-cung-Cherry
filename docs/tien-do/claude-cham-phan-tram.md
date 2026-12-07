@@ -16,10 +16,12 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - Bậc ① (xem mẫu), bậc ② (làm cùng) không tính.
 - Câu sai quay lại cuối trạm; làm lại không tính điểm, phải đúng mới xong.
 - Học sinh thấy phần trăm, bản đồ vẫn hiện sao; quả theo sao.
+- Thầy lo học sinh ngại màn nhiều chữ: giữ ngân sách chữ mỗi màn (kế hoạch, mục "Ngân sách chữ mỗi màn"); phần chấm điểm chỉ thêm một nhãn, còn lại dùng biểu tượng.
 
 ## Đã xong (đã commit)
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
+- [x] Rút gọn chữ trong bản thử (30–69 → 5–26 chữ mỗi màn), thêm bộ đếm chữ màn đang xem ở sổ chấm
 
 ## Đang làm dở
 - Không có. Chờ thầy chốt 3 câu ở mục "Câu thầy cần chốt thêm" của kế hoạch.
@@ -29,6 +31,7 @@ Thầy bấm thử bản thử trên điện thoại, chốt ngưỡng sao, có 
 
 ## Còn lại
 - [ ] Bước 1–9 giai đoạn 1 (kế hoạch)
+- [ ] `scripts/kiem-tram.mjs`: cảnh báo màn vượt 25 chữ, bong bóng Cherry vượt 12 chữ
 - [ ] Chạy kiểm tra (AGENTS.md mục 3) và ghi kết quả vào PR
 
 ## File liên quan

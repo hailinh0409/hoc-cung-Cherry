@@ -42,6 +42,33 @@ Thang 90/75/50 với 10 câu: sai 1 câu vẫn ★★★, sai 2 câu ★★, sai
 Đoán bừa (4 phương án, 25%/câu) đạt 50% trên 10 câu chỉ khoảng 8%, thấp hơn mức 15–25%
 của thang 4 câu hiện nay.
 
+## Ngân sách chữ mỗi màn (thầy lo 07/12/2026: học sinh ngại màn nhiều chữ)
+
+Đếm bằng âm tiết, không tính phương án, nút, bàn phím số và công thức.
+
+| Phần | Tối đa |
+|---|---|
+| Cả màn | 25 chữ |
+| Một bong bóng Cherry | 12 chữ (kiem-tram đang cho 15) |
+| Đề câu hỏi | 15 chữ |
+| Lời nhắc khi sai (`\sai`, `vi`) | 12 chữ |
+| Phần chấm điểm thêm vào màn (nhãn, thông báo) | 3 chữ, còn lại dùng biểu tượng |
+
+Phần chấm điểm không được làm màn nhiều chữ hơn:
+- **Mỗi màn một nhãn.** "③ Tự làm ★", "★ Câu 1/4", "↻ Sửa lại". Ngôi sao ★ nghĩa là câu tính
+  điểm; Cherry nói điều này **một lần** ở màn vào câu lấy sao, không lặp lại trên từng màn.
+- **Sai lần đầu:** chỉ lời nhắc `\sai` cộng dấu nhỏ "↻ sửa sau", không viết câu giải thích luật.
+- **Sửa lại sai lần nữa:** chỉ một dòng lời giải, không kèm lời nhắc cũ.
+- **Màn kết:** vòng phần trăm, sao, quả, ba nhãn đếm (đúng ngay · sửa được · cần ôn).
+  Danh sách từng câu để ở Theo dõi cho thầy, không đặt trên máy học sinh.
+
+Bản thử trước khi rút gọn: 30–49 chữ mỗi màn, màn kết 69 chữ. Sau khi rút gọn: 5–13 chữ
+mỗi màn, màn sai 23–26 chữ, màn kết 9 chữ. Bài bậc thang thật `k6-b1` (49 màn) có trung vị
+16 chữ, màn dài nhất 41 chữ ("Tự làm: sửa bài của Mai").
+
+**Thêm vào các bước:** `scripts/kiem-tram.mjs` cảnh báo màn vượt 25 chữ (cả bài chat lẫn file
+`ly-thuyet/*.js`), hạ ngưỡng bong bóng Cherry từ 15 xuống 12.
+
 ## Câu thầy cần chốt thêm
 
 1. Ngưỡng sao 90/75/50 có hợp không?
