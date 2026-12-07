@@ -102,10 +102,10 @@ không tính điểm. Làm sau, khi đã đo được hai cách trên.
 
 ## Câu thầy cần chốt thêm
 
-1. Ngưỡng sao 90/75/50 có hợp không?
-2. Bài chat kiểu cũ (chưa có bậc thang) có tính câu `\thu` vào phần trăm không? Tính thì lý
+1. ~~Ngưỡng sao 90/75/50 có hợp không?~~ **Thầy chốt 07/12: hợp.**
+2. (Thầy 07/12: các trạm trên bản đồ hiện mỗi trạm một kiểu, chưa thống nhất; chờ bàn.) Bài chat kiểu cũ (chưa có bậc thang) có tính câu `\thu` vào phần trăm không? Tính thì lý
    thuyết cũ hết bị lướt ngay, nhưng câu `\thu` ở đó nhiều câu là "làm cùng", nên dễ hơn.
-3. Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
+3. (Đang bàn, kèm câu hỏi thầy nêu: mỗi câu đúng có nên thưởng ngay không?) Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
 4. Thẻ điền và thẻ úp tính điểm: làm trong giai đoạn 1 luôn không? (Cần Gemini thêm trường
    `dien` cho 8 thẻ của `k6-b1` và các thẻ của `k6-b2`.)
 

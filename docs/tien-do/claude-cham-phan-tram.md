@@ -19,6 +19,9 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - Thầy lo học sinh ngại màn nhiều chữ: giữ ngân sách chữ mỗi màn (kế hoạch, mục "Ngân sách chữ mỗi màn"); phần chấm điểm chỉ thêm một nhãn, còn lại dùng biểu tượng.
 - Thầy lo em lướt màn chốt định nghĩa/công thức vì chỉ để đọc: đề xuất thẻ điền (một chỗ trống, 3 chip, không tính điểm) + thẻ úp cuối trạm tính điểm (kế hoạch, mục "Không màn nào chỉ để đọc"). Chờ thầy chốt.
 
+- Ngưỡng sao: ≥ 90% ★★★, ≥ 75% ★★, ≥ 50% ★ (qua trạm), dưới 50% chưa qua (thầy chốt 07/12/2026).
+- Đang bàn: các trạm trên bản đồ mỗi trạm một kiểu; thưởng ngay mỗi câu đúng; thẻ điền/thẻ úp.
+
 ## Đã xong (đã commit)
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
