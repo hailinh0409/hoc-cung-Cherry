@@ -70,12 +70,44 @@ ngân sách (không tính phương án): 5–13 chữ mỗi màn, màn sai 23–
 **Thêm vào các bước:** `scripts/kiem-tram.mjs` cảnh báo màn vượt 25 chữ (cả bài chat lẫn file
 `ly-thuyet/*.js`), hạ ngưỡng bong bóng Cherry từ 15 xuống 12.
 
+## Không màn nào chỉ để đọc (thầy lo 07/12/2026: em lướt trang chốt định nghĩa, công thức)
+
+Bài `k6-b1` có 49 màn: 8 màn thẻ kiến thức (`loai: 'the'`) chỉ để đọc, nút "Tiếp" hiện sau
+0,25 giây (`bac-thang.js:258`); 9 màn Cherry làm mẫu (`mau`) chỉ để xem. Khoảng 1/3 số màn
+bấm qua được mà không cần đọc.
+
+Hai cách sửa, dùng cùng nhau:
+
+1. **Thẻ điền** (thay thẻ chỉ đọc). Thẻ hiện với **một** chỗ trống ở đúng từ khóa (tên gọi
+   mới, kí hiệu, vế công thức). Em chọn từ đúng trong 3 chip thì thẻ mới "vào Sổ tay" và nút
+   Tiếp tục mới mở. Chọn sai thì Cherry nhắc một câu, chọn lại. **Không tính điểm.** Vì em vừa
+   làm việc với ví dụ cụ thể ngay trước đó, nên em tự điền được: đây là lúc em tự nói ra
+   định nghĩa, không phải đọc lại. Ví dụ:
+   - "Mỗi thứ trong nhóm là một ___" [tập hợp · phần tử · con số]
+   - "dâu ∈ A đọc là: dâu ___ A" [thuộc · không thuộc · bằng]
+   - Công thức (lớp trên): "(a + b)² = a² + ___ + b²" [2ab · ab · 2a + 2b]
+2. **Thẻ úp tính điểm.** Màn thẻ úp cuối trạm (`loai: 'up'`, đã có) thành câu **bậc ③ có ★**:
+   nhớ lại thẻ mà không được xem. Lướt thẻ lúc đầu thì mất điểm ở đây, nên đọc thẻ có lợi
+   ngay trong trạm.
+
+Màn Cherry làm mẫu: thêm một bước "đoán bước tiếp" (chọn trong 2) ở giữa các bước mẫu,
+không tính điểm. Làm sau, khi đã đo được hai cách trên.
+
+**Cú pháp đề xuất** (file `ly-thuyet/*.js`): thẻ có thêm trường `dien: { cho: 'phần tử', chon: ['tập hợp', 'phần tử', 'con số'], nhac: '…' }`;
+`cho` phải nằm nguyên văn trong `loi` của thẻ, bộ đọc thay nó bằng chỗ trống. Thẻ không có
+`dien` thì `kiem-tram.mjs` cảnh báo "thẻ chỉ để đọc".
+
+**Bản thử** đã có: thẻ "Tập hợp, phần tử" và thẻ "Thuộc ∈, không thuộc ∉" dạng điền; câu
+"Nhớ lại thẻ" là thẻ úp tính điểm (nên trạm thử có 7 câu được tính).
+
 ## Câu thầy cần chốt thêm
 
 1. Ngưỡng sao 90/75/50 có hợp không?
 2. Bài chat kiểu cũ (chưa có bậc thang) có tính câu `\thu` vào phần trăm không? Tính thì lý
    thuyết cũ hết bị lướt ngay, nhưng câu `\thu` ở đó nhiều câu là "làm cùng", nên dễ hơn.
 3. Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
+4. Thẻ điền và thẻ úp tính điểm: làm trong giai đoạn 1 luôn không? (Cần Gemini thêm trường
+   `dien` cho 8 thẻ của `k6-b1` và các thẻ của `k6-b2`.)
 
 ## Các bước làm (mỗi bước một commit, chạy `npm test`)
 

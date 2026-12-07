@@ -70,6 +70,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .stars{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
 .stars svg{width:44px;height:44px}
 .qua{font-weight:800;color:#8a5a00;margin-bottom:12px}
+.know{position:relative;background:#fffbe8;border:2px solid #f3d55b;border-radius:18px;padding:14px 14px 14px 54px;margin:6px 0 12px;box-shadow:0 3px 0 #f3d55b}
+.know .den{position:absolute;left:12px;top:14px;width:30px;height:30px}
+.know h4{margin:0 0 4px;font:800 17px Nunito,sans-serif}.know p{margin:0;font-size:18px;font-weight:600;line-height:1.7}
+.blank{display:inline-block;min-width:92px;border-bottom:3px dashed #d9a800;text-align:center;font-weight:800;padding:0 4px}
+.blank.ok{border-bottom-style:solid;border-color:var(--ok);color:var(--ok);animation:pop .4s}
+.chipq{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.chipq button{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:#fff;font:800 18px Nunito,sans-serif;color:var(--cink);box-shadow:0 3px 0 var(--line)}
+.chipq .shake{animation:lac .35s;border-color:var(--warnln)}
+@keyframes lac{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.blank.ok,.chipq .shake{animation:none}}
 .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.chips b{font-size:14px;padding:5px 10px;border-radius:99px}
 .ve{display:inline-block;margin-left:8px;font-size:13px;padding:2px 8px;border-radius:99px;background:#fff;color:var(--warn);white-space:nowrap}
 .ts{width:15px;height:15px;vertical-align:-2px}
@@ -85,7 +95,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .pc{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .pc strong{font:800 clamp(40px,6vw,56px)/1 "Baloo 2",sans-serif;color:var(--sun)}
 .pc span{color:var(--mute);font-weight:700}
-.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0 4px}
+.segs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:12px 0 4px}
 .segs i{height:12px;border-radius:6px;background:#ffffff26}
 .segs i.ok{background:#2fd18b}.segs i.no{background:#ffb347}
 .rows{width:100%;border-collapse:collapse;font-size:15px}
@@ -122,7 +132,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <p>Chỉ câu em tự làm mới tính, và chỉ tính lần làm đầu. Câu sai quay lại ở phần Sửa lại cuối trạm.</p>
 <div class="pnl"><div class="pc"><strong id="pcNum">0%</strong><span id="pcTxt">0/6 câu đúng ngay</span></div><div class="segs" id="segs"></div><span class="mut">Xanh: đúng ngay · cam: sai lần đầu · xám: chưa làm</span></div>
 <div class="pnl"><h3>Câu được tính</h3><table class="rows" id="rows"></table>
-<p class="mut" style="margin:10px 0 0">Không tính: bậc ① xem mẫu, bậc ② làm cùng, câu dễ hơn Cherry chèn sau khi sai, phần Sửa lại.</p></div>
+<p class="mut" style="margin:10px 0 0">Không tính: thẻ điền (điền từ vào thẻ kiến thức), bậc ① xem mẫu, bậc ② làm cùng, câu dễ hơn Cherry chèn sau khi sai, phần Sửa lại.</p></div>
 <div class="pnl dem" id="dem"><h3>Chữ trên màn đang xem</h3><span><b id="demN">0</b> chữ · ngân sách 25 (không tính phương án, nút, công thức)</span></div>
 <div class="pnl"><h3>Thang sao</h3><div class="thang" id="thang"></div></div>
 <div class="pnl"><h3>Nhật ký lượt này</h3><ul class="nk" id="nk"></ul></div>
@@ -156,16 +166,21 @@ const Q={
  S4:{ten:'Số phần tử của C',nguon:'Câu lấy sao 4/4',hoi:'C = {3; 5; 7; 9; 11} có mấy phần tử?',dap:'5',
   sai:{'11':'11 là một phần tử, không phải số phần tử.','4':'Đếm lại, nhớ kể cả số 11.'},vi:'Đếm từng số trong ngoặc nhọn.',
   giai:'C có các phần tử 3, 5, 7, 9, 11. Có 5 phần tử.'}};
-const TINH=['T1','T2','S1','S2','S3','S4'];
+Q.T3={ten:'Nhớ lại thẻ',nguon:'Thẻ úp · bậc ③',bac:3,hoi:'Nhớ lại thẻ: mỗi thứ trong tập hợp gọi là gì?',pa:[
+  {h:'phần tử',dung:1},{h:'tập hợp',vi:'Tập hợp là cả nhóm.'},{h:'kí hiệu',vi:'Kí hiệu là ∈ và ∉.'},{h:'con số',vi:'Phần tử có thể là đồ vật, không chỉ là số.'}],
+  giai:'Mỗi thứ trong tập hợp là một phần tử.',up:1};
+const THE={th:{tieu:'Tập hợp, phần tử',truoc:'Một nhóm đồ vật, con số… là một <b>tập hợp</b>. Mỗi thứ trong nhóm là một',sau:'.',chon:['tập hợp','phần tử','con số'],dung:'phần tử',nhac:'Tập hợp là cả nhóm. Còn từng thứ?'},
+ thuoc:{tieu:'Thuộc ∈, không thuộc ∉',truoc:'<span class="m">dâu ∈ A</span> đọc là: dâu',sau:'A.',chon:['thuộc','không thuộc','bằng'],dung:'thuộc',nhac:'Dâu có trong giỏ A mà!'}};
+const TINH=['T1','T2','T3','S1','S2','S3','S4'];
 const NHANH=3000;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=s=>document.querySelector(s);
 const st=$('#st'),dock=$('#dock');
 let S;
-function moi(){S={i:0,seq:[{t:'mau',k:0},{t:'ghep'},{t:'q',id:'T1'},{t:'q',id:'T2'},{t:'vao'},{t:'q',id:'S1'},{t:'q',id:'S2'},{t:'q',id:'S3'},{t:'q',id:'S4'}],
+function moi(){S={i:0,seq:[{t:'the',id:'th'},{t:'mau',k:0},{t:'ghep'},{t:'q',id:'T1'},{t:'the',id:'thuoc'},{t:'q',id:'T2'},{t:'q',id:'T3'},{t:'vao'},{t:'q',id:'S1'},{t:'q',id:'S2'},{t:'q',id:'S3'},{t:'q',id:'S4'}],
   so:Object.fromEntries(TINH.map(k=>[k,{dau:null,sua:null,chon:null}])),nk:[],cur:null};log('Bắt đầu trạm.');ve()}
 function log(s){S.nk.unshift(s);}
-const pha=()=>{const t=S.seq[S.i];if(!t)return 3;if(t.t==='sua'||t.t==='vaosua')return 2;return S.i>=4?1:0};
+const pha=()=>{const t=S.seq[S.i];if(!t)return 3;if(t.t==='sua'||t.t==='vaosua')return 2;return S.seq.slice(0,S.i+1).some(x=>x.t==='vao')?1:0};
 function so(){const d=TINH.filter(k=>S.so[k].dau===true).length;return{d,pc:Math.round(100*d/TINH.length)}}
 const sao=pc=>pc>=90?3:pc>=75?2:pc>=50?1:0;
 function veSo(){const {d,pc}=so(),xong=TINH.filter(k=>S.so[k].dau!==null).length;
@@ -186,7 +201,12 @@ function tiep(){const t=S.seq[S.i];
  if(t&&t.t==='q'&&t.id==='S4'){const sai=TINH.filter(k=>S.so[k].dau===false);if(sai.length)S.seq.push({t:'vaosua',n:sai.length},...sai.map(id=>({t:'sua',id})))} // sau câu lấy sao cuối: thêm phần Sửa lại
  S.i++;ve()}
 function ve(){veSo();const t=S.seq[S.i];st.scrollTop=0;if(!t)return ket();
- ({mau,ghep,q:cauHoi,vao,vaosua,sua:cauHoi,de:cauHoi})[t.t](t)}
+ ({the:theDien,mau,ghep,q:cauHoi,vao,vaosua,sua:cauHoi,de:cauHoi})[t.t](t)}
+const DEN='<svg class="den" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#ffd23f" stroke="#d9a800"/><path d="M9 19h6M10 21.5h4" stroke="#8a6d00" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function theDien(t){const c=THE[t.id];let got=null,fb='',sai='';const ord=shuf(c.chon);
+ const draw=()=>{st.innerHTML=`<span class="tag t2">Thẻ mới</span><div class="know">${DEN}<h4>${c.tieu}</h4><p>${c.truoc} <span class="blank${got?' ok':''}">${got||'&nbsp;'}</span> ${c.sau}</p></div>${fb}${got?'':`<div class="chipq">${ord.map(x=>`<button type="button" data-c="${x}"${x===sai?' class="shake"':''}>${x}</button>`).join('')}</div>`}`;
+  st.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=b.dataset.c;if(x===c.dung){got=x;fb='<div class="fb ok">Đã vào Sổ tay!</div>';log(`Thẻ “${c.tieu}”: điền đúng (không tính).`)}else{sai=x;fb=`<div class="fb no">${c.nhac}</div>`;log(`Thẻ “${c.tieu}”: chọn “${x}”, Cherry nhắc (không tính).`)}draw()});
+  nut('Tiếp tục',tiep,{dis:!got})};draw()}
 const MAU=['<span class="nw">A</span>','A = <span class="nw">{ }</span>','A = {<span class="nw">táo</span>}','A = {táo<span class="nw">; dâu; cherry</span>}'];
 const MAU_L=['Tên: một chữ in hoa.','Thêm ngoặc nhọn.','Ghi phần tử vào trong.','Ngăn bằng dấu chấm phẩy.'];
 function mau(t){st.innerHTML=`${tagB(1)}${noi('Xem tớ viết giỏ A nhé!')}<div class="big">${MAU[t.k]}</div><div class="fb sol">${MAU_L[t.k]}</div>`;
@@ -195,11 +215,11 @@ function ghep(){const can=['H','O','A'];let got=[],fb='';
  const draw=()=>{st.innerHTML=`${tagB(2)}${noi('Chạm các chữ cái của “HOA”.')}<div class="big">B = {${got.join('; ')||'&nbsp;'}}</div>${fb}<div class="lets">${['O','N','H','A'].map(x=>`<button type="button" data-x="${x}"${got.includes(x)?' disabled':''}>${x}</button>`).join('')}</div>`;
   st.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(can.includes(x)){got.push(x);fb=got.length===3?'<div class="fb ok">Giỏi! Dấu ; tớ điền giúp.</div>':''}else{fb='<div class="fb no">“HOA” không có chữ N.</div>';log('Bậc ②: chọn N (không tính, chỉ nhắc).')}draw()});
   nut('Tiếp tục',tiep,{dis:got.length<3})};draw()}
-function vao(){st.innerHTML=`<span class="tag tsao">${SAO1} Câu lấy sao</span>${noi(`4 câu lấy sao. Câu có ${SAO1} được tính điểm.`)}`;nut('Bắt đầu',tiep)}
+function vao(){st.innerHTML=`<span class="tag tsao">${SAO1} Câu lấy sao</span>${noi(`Thêm 4 câu lấy sao. Câu có ${SAO1} được tính điểm.`)}`;nut('Bắt đầu',tiep)}
 function vaosua(t){st.innerHTML=`<span class="tag tsua">↻ Sửa lại</span>${noi(`Sửa lại ${t.n} câu nhé!`)}`;nut('Sửa lại',tiep)}
 function cauHoi(t){const isDe=t.t==='de',isSua=t.t==='sua',q=isDe?Q[t.id].de:Q[t.id],o=S.so[t.id],tinh=t.t==='q';
  const L={sel:null,typed:'',t0:Date.now(),fb:'',done:false,order:shuf(q.pa?q.pa.map((_,i)=>i):[])};
- const head=()=>{if(isDe)return '<span class="tag t2">Câu dễ hơn</span>';if(isSua)return '<span class="tag tsua">↻ Sửa lại</span>';return q.bac?tagB(3):`<span class="tag tsao">${SAO1} Câu ${q.nguon.slice(-3)}</span>`};
+ const head=()=>{if(isDe)return '<span class="tag t2">Câu dễ hơn</span>';if(isSua)return '<span class="tag tsua">↻ Sửa lại</span>';return q.up?`<span class="tag t3">③ Tự nhớ ${SAO1}</span>`:q.bac?tagB(3):`<span class="tag tsao">${SAO1} Câu ${q.nguon.slice(-3)}</span>`};
  const draw=()=>{let h=head()+`<div class="q">${q.hoi}</div>`;
   if(q.pa)h+=L.order.map(i=>{const p=q.pa[i],cross=isSua&&o.chon===i&&!L.done,right=L.done&&p.dung;
    return `<button type="button" class="opt${right?' right':''}${cross?' cross':''}" data-i="${i}" aria-pressed="${L.sel===i}"${L.done?' disabled':''}><span class="m">${p.h}</span></button>`}).join('');
@@ -233,7 +253,7 @@ function ket(){const {d,pc}=so(),sv=sao(pc),qua=sv;
   <div class="chips"><b class="s-ok">${dn} đúng ngay</b>${sn?`<b class="s-sua">${sn} sửa được</b>`:''}${on?`<b class="s-on">${on} cần ôn</b>`:''}</div></div>`;
  sv?nut('Về bản đồ (bản thử: làm lại)',moi):nut('Làm lượt mới',moi,{alt:['Học lại trạm',moi]})}
 const demW=t=>t.split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
-const dem=new MutationObserver(()=>{const c=st.cloneNode(true);c.querySelectorAll('.opt,.pad,.lets,.big,.box,.m,svg,.ring,.stars').forEach(e=>e.remove());const n=demW(c.textContent.replace(/[{}=;∈∉]/g,' '));$('#demN').textContent=n;$('#dem').classList.toggle('qua-tai',n>25)});
+const dem=new MutationObserver(()=>{const c=st.cloneNode(true);c.querySelectorAll('.opt,.chipq,.pad,.lets,.big,.box,.m,svg,.ring,.stars').forEach(e=>e.remove());const n=demW(c.textContent.replace(/[{}=;∈∉]/g,' '));$('#demN').textContent=n;$('#dem').classList.toggle('qua-tai',n>25)});
 dem.observe(st,{childList:true,subtree:true});
 $('#reset').onclick=moi;
 moi();

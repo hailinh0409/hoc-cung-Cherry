@@ -17,11 +17,13 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - Câu sai quay lại cuối trạm; làm lại không tính điểm, phải đúng mới xong.
 - Học sinh thấy phần trăm, bản đồ vẫn hiện sao; quả theo sao.
 - Thầy lo học sinh ngại màn nhiều chữ: giữ ngân sách chữ mỗi màn (kế hoạch, mục "Ngân sách chữ mỗi màn"); phần chấm điểm chỉ thêm một nhãn, còn lại dùng biểu tượng.
+- Thầy lo em lướt màn chốt định nghĩa/công thức vì chỉ để đọc: đề xuất thẻ điền (một chỗ trống, 3 chip, không tính điểm) + thẻ úp cuối trạm tính điểm (kế hoạch, mục "Không màn nào chỉ để đọc"). Chờ thầy chốt.
 
 ## Đã xong (đã commit)
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
 - [x] Rút gọn chữ trong bản thử (cả màn: 22–69 → 7–39 chữ), thêm bộ đếm chữ màn đang xem ở sổ chấm
+- [x] Bản thử: thẻ điền (2 thẻ) và thẻ úp tính điểm (trạm thử thành 7 câu được tính)
 
 ## Đang làm dở
 - Không có. Chờ thầy chốt 3 câu ở mục "Câu thầy cần chốt thêm" của kế hoạch.
