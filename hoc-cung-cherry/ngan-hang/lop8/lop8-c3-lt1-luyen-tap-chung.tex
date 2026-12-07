@@ -1,0 +1,603 @@
+%%% slug: lop8-c3-lt1-luyen-tap-chung
+%%% grade: 8
+%%% status: published
+%%% phan: hinh-hoc
+%%% chuong: k8-c3-lt1
+%%% sort: 160
+%%% nguon: Dán bài mới (giáo viên)
+%%% updated_at: 2026-11-24T09:19:38.404Z
+
+\chude{Luyện tập chung}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Cho hình thang $ABCD$ ($AB \parallel CD$) có $\widehat{D} = 75^\circ$ (hình vẽ minh họa).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.5,0);
+\coordinate (A) at (0.7,2.2);
+\coordinate (B) at (3.3,2.2);
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=0.45](C,D,A)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Để tứ giác $ABCD$ là hình thang cân đáy $AB, CD$ thì số đo góc $\widehat{C}$ phải bằng
+\choice{\True $75^\circ$}
+{$105^\circ$ \sai{Đây là số đo góc $\widehat{A}$ và $\widehat{B}$; để $ABCD$ là hình thang cân đáy $AB, CD$ thì hai góc kề đáy $CD$ phải bằng nhau: $\widehat{C} = \widehat{D} = 75^\circ$.}}
+{$90^\circ$ \sai{Nếu $\widehat{C} = 90^\circ$ thì $\widehat{C} \ne \widehat{D}$, không thỏa mãn dấu hiệu hình thang cân.}}
+{$150^\circ$ \sai{Hai góc kề một đáy của hình thang cân bằng nhau, không phải gấp đôi nhau.}}
+\loigiai{Hình thang $ABCD$ ($AB \parallel CD$) là hình thang cân khi hai góc kề một đáy bằng nhau, tức là $\widehat{C} = \widehat{D} = 75^\circ$.}
+\end{ex}
+
+\begin{ex}
+%@ a = ngaunhien(50, 80)
+Cho hình thang cân $MNPQ$ ($MN \parallel PQ$, hình vẽ minh họa) có $\widehat{Q} = {{a}}^\circ$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (Q) at (0,0);
+\coordinate (P) at (4.6,0);
+\coordinate (M) at ({2.2/tan({{a}})},2.2);
+\coordinate (N) at ({4.6 - 2.2/tan({{a}})},2.2);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzMarkAngle[size=0.45](P,Q,M)
+\foreach \x/\g in {M/135, N/45, P/-45, Q/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Số đo góc $\widehat{N}$ bằng
+\choice{${{a}}^\circ$ \sai{$\widehat{N}$ và $\widehat{Q}$ là hai góc đối của hình thang cân nên bù nhau, không bằng nhau; góc bằng $\widehat{Q}$ là $\widehat{P}$.}}
+{\True ${{180 - a}}^\circ$}
+{${{90 - a}}^\circ$ \sai{Hai góc trong cùng phía bù nhau có tổng bằng $180^\circ$, không phải $90^\circ$.}}
+{${{360 - a}}^\circ$ \sai{Tổng hai góc đối của hình thang cân bằng $180^\circ$, không phải $360^\circ$.}}
+\loigiai{Vì $MNPQ$ là hình thang cân ($MN \parallel PQ$) nên $\widehat{P} = \widehat{Q} = {{a}}^\circ$ và $\widehat{N} + \widehat{P} = 180^\circ$, suy ra $\widehat{N} = 180^\circ - {{a}}^\circ = {{180 - a}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, như hình vẽ) có $\widehat{A} = 110^\circ$, $BC = 6\text{ cm}$, $BD = 9\text{ cm}$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.6,0);
+\coordinate (A) at (1.0,2.2);
+\coordinate (B) at (3.6,2.2);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzMarkAngle[size=0.45](D,A,B)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D} = 360^\circ$. \sai{Đúng theo định lí tổng các góc của một tứ giác.}}
+{\True $\widehat{B} = 110^\circ$ và $\widehat{C} = 70^\circ$. \sai{Đúng: hai góc kề đáy $AB$ bằng nhau nên $\widehat{B} = \widehat{A} = 110^\circ$, còn $\widehat{C} = 180^\circ - \widehat{B} = 70^\circ$.}}
+{$AD = 9\text{ cm}$. \sai{Sai: hai cạnh bên bằng nhau nên $AD = BC = 6\text{ cm}$; còn $9\text{ cm}$ là độ dài đường chéo $AC = BD$.}}
+{$\widehat{B} + \widehat{D} = 220^\circ$. \sai{Sai: vì $\widehat{D} = \widehat{C} = 70^\circ$ nên $\widehat{B} + \widehat{D} = 110^\circ + 70^\circ = 180^\circ$.}}
+\loigiai{Ý 1 đúng, ý 2 đúng, ý 3 sai, ý 4 sai.}
+\end{extf}
+
+\begin{exfb}
+%@ a = chon(75, 80, 85, 90, 95, 100, 105, 110, 115)
+%@ b = chon(80, 85, 90, 95, 100, 105, 110)
+%@ c = chon(60, 65, 70, 75, 80, 85, 90, 95)
+%@ dieukien: a + b + c >= 230 && a + b + c <= 310 && a + b + c != 270
+Cho tứ giác $ABCD$ (hình vẽ minh họa) có $\widehat{A} = {{a}}^\circ$, $\widehat{B} = {{b}}^\circ$, $\widehat{C} = {{c}}^\circ$ và $Dx$ là tia đối của tia $DA$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (A) at ({{15*tron(b/15, 0)}}:3);
+\coordinate (B) at (0,0);
+\coordinate (D) at ($(A)+({{{15*tron(b/15, 0)}} + 180 + {{15*tron(a/15, 0)}}}:2.8)$);
+\coordinate (pD) at ($(D)+({-{{15*tron(c/15, 0)}}}:1)$);
+\coordinate (pB) at (1,0);
+\tkzInterLL(B,pB)(D,pD) \tkzGetPoint{C}
+\coordinate (X) at ($(A)!1.45!(D)$);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(D,X)
+\tkzMarkAngle[size=0.45](C,D,X)
+\foreach \x/\g in {A/135, B/-135, C/-45, D/75}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\node[font=\footnotesize] at ($(X)+(0.2,0.05)$) {$x$};
+\end{tikzpicture}
+Tính số đo góc ngoài $\widehat{CDx}$ (đơn vị độ, chỉ điền số).
+\shortans{{{a + b + c - 180}}}
+\saithuong{{{360 - a - b - c}}}{Đây là số đo góc trong $\widehat{ADC}$; góc ngoài $\widehat{CDx}$ kề bù với $\widehat{ADC}$ nên bằng $180^\circ - \widehat{ADC}$.}
+\loigiai{Trong tứ giác $ABCD$, ta có $\widehat{ADC} = 360^\circ - ({{a}}^\circ + {{b}}^\circ + {{c}}^\circ) = {{360 - a - b - c}}^\circ$.\\ Do $\widehat{CDx}$ kề bù với $\widehat{ADC}$ nên $\widehat{CDx} = 180^\circ - {{360 - a - b - c}}^\circ = {{a + b + c - 180}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(6, 12)
+%@ b = ngaunhien(14, 22)
+%@ c = ngaunhien(5, 11)
+%@ dieukien: b - a <= c
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có chu vi bằng ${{a + b + 2*c}}\text{ cm}$, đáy nhỏ $AB = {{a}}\text{ cm}$ và đáy lớn $CD = {{b}}\text{ cm}$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.6,0);
+\coordinate (A) at ({{tron(6.9*(b - a)/b, 0)/3}},{{tron(13.8*sqrt(c*c - (b - a)*(b - a)/4)/b, 0)/3}});
+\coordinate (B) at ({{4.6 - tron(6.9*(b - a)/b, 0)/3}},{{tron(13.8*sqrt(c*c - (b - a)*(b - a)/4)/b, 0)/3}});
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkSegments[mark=|](A,D B,C)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Tính độ dài cạnh bên $AD$ (đơn vị $\text{cm}$, chỉ điền số).
+\shortans{{{c}}}
+\saithuong{{{2*c}}}{Đây là tổng độ dài hai cạnh bên $AD + BC$, quên chia đôi để tìm một cạnh bên $AD$.}
+\loigiai{Vì $ABCD$ là hình thang cân nên $AD = BC$. Tổng hai cạnh bên là $AD + BC = {{a + b + 2*c}} - ({{a}} + {{b}}) = {{2*c}}\text{ cm}$, suy ra $AD = {{2*c}} : 2 = {{c}}\text{ cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+Quan sát tứ giác $ABCD$ trong hình vẽ minh họa và nối mỗi giả thiết ở cột trái với kết luận tương ứng ở cột phải.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.6,0);
+\coordinate (A) at (1.0,2.2);
+\coordinate (B) at (3.6,2.2);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\pair{Tứ giác $ABCD$ lồi}{$\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D} = 360^\circ$}
+\pair{Hình thang $ABCD$ ($AB \parallel CD$)}{$\widehat{A} + \widehat{D} = 180^\circ$}
+\pair{Hình thang $ABCD$ ($AB \parallel CD$) có $AC = BD$}{$ABCD$ là hình thang cân}
+\pair{Hình thang cân $ABCD$ ($AB \parallel CD$)}{$AD = BC$ và $\widehat{C} = \widehat{D}$}
+\end{exmatch}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+Cho tứ giác $ABCD$ (hình vẽ minh họa) có số đo các góc $\widehat{A}, \widehat{B}, \widehat{C}, \widehat{D}$ lần lượt tỉ lệ với $2; 3; 4; 6$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4.4,0);
+\tkzDefShiftPoint[A](48:2.8){a1}
+\tkzDefShiftPoint[B](108:2.1){C}
+\tkzDefShiftPoint[C](192:2){c1}
+\tkzInterLL(A,a1)(C,c1) \tkzGetPoint{D}
+\tkzDrawPolygon(A,B,C,D)
+\foreach \x/\g in {A/-135, B/-45, C/45, D/135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Số đo góc lớn nhất của tứ giác $ABCD$ bằng
+\choice{\True $144^\circ$}
+{$72^\circ$ \sai{Nhầm tổng các góc của tứ giác bằng $180^\circ$ thay vì $360^\circ$.}}
+{$96^\circ$ \sai{Đây là số đo góc $\widehat{C}$ (ứng với $4$ phần), chưa phải góc lớn nhất $\widehat{D}$ (ứng với $6$ phần).}}
+{$120^\circ$ \sai{Tính sai tổng số phần $2 + 3 + 4 + 6 = 15$; mỗi phần ứng với $360^\circ : 15 = 24^\circ$ nên $\widehat{D} = 6\cdot 24^\circ = 144^\circ$.}}
+\loigiai{Ta có $\dfrac{\widehat{A}}{2} = \dfrac{\widehat{B}}{3} = \dfrac{\widehat{C}}{4} = \dfrac{\widehat{D}}{6} = \dfrac{\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D}}{2 + 3 + 4 + 6} = \dfrac{360^\circ}{15} = 24^\circ$.\\ Vậy góc lớn nhất là $\widehat{D} = 6\cdot 24^\circ = 144^\circ$.}
+\end{ex}
+
+\begin{ex}
+%@ a = chon(40, 50, 70, 80)
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có $\widehat{D} = {{a}}^\circ$ và $AB = AD$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.8,0);
+\tkzDefShiftPoint[D]({{a}}:{4.8/(1 + 2*cos({{a}}))}){A}
+\tkzDefShiftPoint[C]({{180 - a}}:{4.8/(1 + 2*cos({{a}}))}){B}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,D)
+\tkzMarkSegments[mark=|](A,B A,D)
+\tkzMarkAngle[size=0.45](A,B,D)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Số đo góc $\widehat{ABD}$ bằng
+\choice{\True ${{a/2}}^\circ$}
+{${{a}}^\circ$ \sai{Nhầm $\widehat{ABD} = \widehat{D}$; thực tế $\triangle ABD$ cân tại $A$ có $\widehat{A} = 180^\circ - {{a}}^\circ$ nên $\widehat{ABD} = \dfrac{{{a}}^\circ}{2}$.}}
+{${{90 - a/2}}^\circ$ \sai{Nhầm góc ở đỉnh $\widehat{A} = {{a}}^\circ$ nên tính $(180^\circ - {{a}}^\circ) : 2$; thực tế $\widehat{A} = 180^\circ - {{a}}^\circ$.}}
+{${{180 - a}}^\circ$ \sai{Đây là số đo góc $\widehat{A}$, chưa tính góc ở đáy $\widehat{ABD}$ của $\triangle ABD$ cân tại $A$.}}
+\loigiai{Vì $AB \parallel CD$ nên $\widehat{A} = 180^\circ - \widehat{D} = 180^\circ - {{a}}^\circ$.\\ Do $AB = AD$ nên $\triangle ABD$ cân tại $A$, suy ra $\widehat{ABD} = \dfrac{180^\circ - \widehat{A}}{2} = \dfrac{{{a}}^\circ}{2} = {{a/2}}^\circ$.}
+\end{ex}
+
+\begin{extf}
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, $AB < CD$) có $AB = 6\text{ cm}$, $CD = 12\text{ cm}$, $AD = 5\text{ cm}$. Kẻ các đường cao $AH, BK$ xuống $CD$ ($H, K \in CD$) sao cho $HK = AB$ (như hình vẽ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.8,0);
+\coordinate (A) at (1.2,2.1);
+\coordinate (B) at (3.6,2.1);
+\coordinate (H) at ($(C)!(A)!(D)$);
+\coordinate (K) at ($(C)!(B)!(D)$);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,H B,K)
+\tkzMarkRightAngles[size=.2](A,H,D B,K,C)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135, H/-90, K/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $DH = CK = 3\text{ cm}$. \sai{Đúng: vì $\triangle AHD = \triangle BKC$ nên $DH = CK = \dfrac{CD - AB}{2} = \dfrac{12 - 6}{2} = 3\text{ cm}$.}}
+{\True Chu vi của hình thang cân $ABCD$ bằng $28\text{ cm}$. \sai{Đúng: $AB + BC + CD + DA = 6 + 5 + 12 + 5 = 28\text{ cm}$.}}
+{$DK = 10\text{ cm}$. \sai{Sai: ta có $DK = DH + HK = 3 + 6 = 9\text{ cm}$, không phải $10\text{ cm}$.}}
+{\True $\widehat{DAH} = \widehat{CBK}$. \sai{Đúng: do $\triangle AHD = \triangle BKC$ (cạnh huyền – góc nhọn) nên hai góc tương ứng $\widehat{DAH} = \widehat{CBK}$.}}
+\loigiai{Ý 1 đúng, ý 2 đúng, ý 3 sai, ý 4 đúng.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(45, 85)
+%@ dieukien: a != 60
+Cho hình thang $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có $\widehat{D} = {{a}}^\circ$ và $\widehat{B} = 2\widehat{C}$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.6,0);
+\coordinate (A) at ({2.2/tan({{a}})},2.2);
+\coordinate (B) at (3.33,2.2);
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=0.45](C,D,A)
+\tkzMarkAngle[size=0.45](B,C,D)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Tính tổng $\widehat{A} + \widehat{C}$ (đơn vị độ, chỉ điền số).
+\shortans{{{240 - a}}}
+\saithuong{{{300 - a}}}{Nhầm $\widehat{C} = 120^\circ$; vì $\widehat{B} = 2\widehat{C}$ và $\widehat{B} + \widehat{C} = 180^\circ$ nên $\widehat{C} = 60^\circ$ và $\widehat{B} = 120^\circ$.}
+\saithuong{{{180 - a}}}{Mới tính góc $\widehat{A} = {{180 - a}}^\circ$, quên cộng thêm $\widehat{C} = 60^\circ$.}
+\loigiai{Vì $AB \parallel CD$ nên $\widehat{A} = 180^\circ - \widehat{D} = {{180 - a}}^\circ$ và $\widehat{B} + \widehat{C} = 180^\circ$.\\ Thay $\widehat{B} = 2\widehat{C}$ ta được $3\widehat{C} = 180^\circ$, suy ra $\widehat{C} = 60^\circ$.\\ Vậy $\widehat{A} + \widehat{C} = {{180 - a}}^\circ + 60^\circ = {{240 - a}}^\circ$.}
+\end{exfb}
+
+\begin{exsx}
+Cho tứ giác $ABCD$ có $\widehat{C} = 70^\circ$, $\widehat{D} = 90^\circ$. Hai tia phân giác của góc $\widehat{A}$ và góc $\widehat{B}$ cắt nhau tại $I$ (như hình vẽ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.4,0);
+\coordinate (A) at (0,2.4);
+\tkzDefShiftPoint[C](110:2.5){B}
+\tkzInterLL(A,D)(B,C) \tkzGetPoint{e}
+\tkzDefCircle[in](e,A,B) \tkzGetPoint{I}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,I B,I)
+\tkzMarkRightAngles[size=.2](A,D,C)
+\tkzMarkAngle[size=0.4](D,A,I)
+\tkzMarkAngle[size=0.47](I,A,B)
+\tkzMarkAngle[size=0.4](A,B,I)
+\tkzMarkAngle[size=0.47](I,B,C)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135, I/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Sắp xếp các bước để tính số đo góc $\widehat{AIB}$.
+\buoc{Xét tứ giác $ABCD$, ta có $\widehat{A} + \widehat{B} = 360^\circ - (\widehat{C} + \widehat{D}) = 200^\circ$}
+\buoc{Vì $AI, BI$ là các tia phân giác nên $\widehat{IAB} + \widehat{IBA} = \dfrac{\widehat{A} + \widehat{B}}{2} = 100^\circ$}
+\buoc{Xét $\triangle IAB$, ta có $\widehat{AIB} = 180^\circ - (\widehat{IAB} + \widehat{IBA})$}
+\buoc{Suy ra $\widehat{AIB} = 180^\circ - 100^\circ = 80^\circ$}
+\nhieu{$\widehat{A} + \widehat{B} = 180^\circ - (\widehat{C} + \widehat{D}) = 20^\circ$}{Nhầm tổng các góc của tứ giác bằng $180^\circ$ (của tam giác) thay vì $360^\circ$.}
+\nhieu{$\widehat{AIB} = 180^\circ - 200^\circ$}{Quên chia đôi tổng $\widehat{A} + \widehat{B}$ khi dùng tính chất hai tia phân giác.}
+\loigiai{Vậy $\widehat{AIB} = 80^\circ$.}
+\end{exsx}
+
+\begin{exsd}
+Cho hình thang $ABCD$ ($AB \parallel CD$) có hai đường chéo $AC, BD$ cắt nhau tại $O$ sao cho $OA = OB$ và $OC = OD$ (như hình vẽ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.6,0);
+\coordinate (A) at (1.0,2.3);
+\coordinate (B) at (3.6,2.3);
+\tkzInterLL(A,C)(B,D) \tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzMarkSegments[mark=|](O,A O,B)
+\tkzMarkSegments[mark=||](O,C O,D)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135, O/90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Hoàn thành sơ đồ chứng minh $ABCD$ là hình thang cân.
+\nut{1}{$ABCD$ là hình thang cân}{hình thang có hai đường chéo bằng nhau}
+\nut{2}[1]{$ABCD$ là hình thang}{$AB \parallel CD$ (giả thiết)}
+\nut{3}[1]{$AC = BD$}{cộng vế với vế hai đẳng thức}
+\nut{4}[3]{$OA = OB$}{giả thiết}
+\nut{5}[3]{$OC = OD$}{giả thiết}
+\an{3,5}
+\anly{1,3}
+\nhieu{$AD = BC$}{Hình thang có hai cạnh bên bằng nhau chưa đủ điều kiện để kết luận là hình thang cân.}
+\nhieu{$OA = OC$}{Đề bài cho $OA = OB$ và $OC = OD$, không cho $OA = OC$.}
+\nhieuly{hình thang có hai cạnh bên bằng nhau}{Hai cạnh bên bằng nhau không phải dấu hiệu nhận biết hình thang cân.}
+\nhieuly{hai cạnh tương ứng}{Từ $OA = OB$ và $OC = OD$, ta cộng vế với vế để có $OA + OC = OB + OD$ hay $AC = BD$.}
+\end{exsd}
+
+\man{3}{Vận dụng}
+
+\begin{ex}
+Một khung cửa sổ có dạng hình thang cân $ABCD$ ($AB \parallel CD$, như hình vẽ) với đáy nhỏ $AB = 60\text{ cm}$, cạnh bên $AD = 60\text{ cm}$ và góc $\widehat{D} = 60^\circ$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.8,0);
+\tkzDefShiftPoint[D](60:2.4){A}
+\tkzDefShiftPoint[C](120:2.4){B}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkSegments[mark=|](A,B A,D B,C)
+\tkzMarkAngle[size=0.45](C,D,A)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Độ dài đáy lớn $CD$ của khung cửa sổ bằng
+\choice{\True $120\text{ cm}$}
+{$90\text{ cm}$ \sai{Chỉ cộng thêm một đoạn $30\text{ cm}$ vào đáy nhỏ $AB = 60\text{ cm}$, quên phần đối xứng bên kia.}}
+{$150\text{ cm}$ \sai{Tính sai độ dài cạnh của tam giác đều khi kẻ đường thẳng qua $B$ song song với $AD$.}}
+{$180\text{ cm}$ \sai{Cộng nhầm ba cạnh $AB + AD + BC = 180\text{ cm}$ thay vì $CD = DE + EC = 60 + 60 = 120\text{ cm}$.}}
+\goiy{Kẻ đường thẳng qua $B$ song song với $AD$ cắt $CD$ tại $E$.}
+\goiy{Chứng minh $DE = AB$, $BE = AD$ và $\triangle BEC$ là tam giác đều để tính $EC$, từ đó suy ra $CD = DE + EC$.}
+\loigiai{Kẻ $BE \parallel AD$ ($E \in CD$). Nối $BD$, ta có $\triangle ABD = \triangle EDB$ (g.c.g) nên $DE = AB = 60\text{ cm}$ và $BE = AD = 60\text{ cm}$.\\ Vì $ABCD$ là hình thang cân nên $BC = AD = 60\text{ cm}$ và $\widehat{C} = \widehat{D} = 60^\circ$. Do đó $\triangle BEC$ cân tại $B$ có $\widehat{C} = 60^\circ$ nên $\triangle BEC$ là tam giác đều, suy ra $EC = 60\text{ cm}$.\\ Vậy $CD = DE + EC = 60 + 60 = 120\text{ cm}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(11, 17)
+%@ dieukien: (b - a) % 2 == 0 && b - a >= 4 && b != 3*a
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, hình vẽ minh họa) có đáy nhỏ $AB = {{a}}\text{ cm}$, đáy lớn $CD = {{b}}\text{ cm}$ và $\widehat{D} = 60^\circ$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.8,0);
+\tkzDefShiftPoint[D](60:{{tron(4.8*(b - a)/b, 2)}}){A}
+\tkzDefShiftPoint[C](120:{{tron(4.8*(b - a)/b, 2)}}){B}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=0.45](C,D,A)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Tính độ dài cạnh bên $AD$ (đơn vị $\text{cm}$, chỉ điền số).
+\goiy{Kẻ đường thẳng qua $B$ song song với $AD$ cắt $CD$ tại $E$ (hoặc kẻ hai đường cao $AH, BK$).}
+\goiy{Chứng minh $\triangle BEC$ là tam giác đều có cạnh $EC = CD - AB$, từ đó suy ra $AD = BC = EC$.}
+\shortans{{{b - a}}}
+\saithuong{{{(b - a)/2}}}{Đây mới là độ dài đoạn hình chiếu $DH = \dfrac{CD - AB}{2}$, chưa nhân đôi để ra cạnh bên $AD$.}
+\saithuong{{{(a + b)/2}}}{Nhầm công thức lấy nửa tổng hai đáy thay vì hiệu hai đáy $CD - AB$.}
+\loigiai{Kẻ $BE \parallel AD$ ($E \in CD$). Tương tự bài toán kẻ đường song song, ta có $DE = AB = {{a}}\text{ cm}$ và $BE = AD = BC$, nên $EC = CD - DE = {{b}} - {{a}} = {{b - a}}\text{ cm}$.\\ Vì $\triangle BEC$ cân tại $B$ có $\widehat{C} = \widehat{D} = 60^\circ$ nên $\triangle BEC$ đều, suy ra $AD = BC = EC = {{b - a}}\text{ cm}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(60, 100)
+%@ b = ngaunhien(70, 110)
+%@ dieukien: (a + b) % 2 == 0 && a + b >= 140 && a + b <= 200
+Cho tứ giác $ABCD$ (hình vẽ minh họa) có $\widehat{A} = {{a}}^\circ$, $\widehat{B} = {{b}}^\circ$ và $\widehat{C} - \widehat{D} = 20^\circ$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (A) at ({{10*tron(b/10, 0)}}:3);
+\coordinate (B) at (0,0);
+\coordinate (D) at ($(A)+({{{10*tron(b/10, 0)}} + 180 + {{10*tron(a/10, 0)}}}:2.8)$);
+\coordinate (pD) at ($(D)+({-(190 - ({{10*tron(a/10, 0)}} + {{10*tron(b/10, 0)}})/2)}:1)$);
+\coordinate (pB) at (1,0);
+\tkzInterLL(B,pB)(D,pD) \tkzGetPoint{C}
+\tkzDrawPolygon(A,B,C,D)
+\foreach \x/\g in {A/135, B/-135, C/-45, D/45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Tính số đo góc $\widehat{C}$ (đơn vị độ, chỉ điền số).
+\goiy{Dùng định lí tổng các góc của tứ giác để tính tổng $\widehat{C} + \widehat{D}$.}
+\goiy{Kết hợp tổng $\widehat{C} + \widehat{D}$ với hiệu $\widehat{C} - \widehat{D} = 20^\circ$ để tìm số lớn $\widehat{C}$.}
+\shortans{{{190 - (a + b)/2}}}
+\saithuong{{{170 - (a + b)/2}}}{Đây là số đo góc $\widehat{D}$; cần cộng thêm $20^\circ$ để tìm góc $\widehat{C}$.}
+\saithuong{{{180 - (a + b)/2}}}{Quên hiệu $\widehat{C} - \widehat{D} = 20^\circ$, đã chia đều tổng $\widehat{C} + \widehat{D}$ cho $2$.}
+\loigiai{Trong tứ giác $ABCD$, ta có $\widehat{C} + \widehat{D} = 360^\circ - ({{a}}^\circ + {{b}}^\circ) = {{360 - a - b}}^\circ$.\\ Kết hợp với $\widehat{C} - \widehat{D} = 20^\circ$, ta được $\widehat{C} = \dfrac{{{360 - a - b}}^\circ + 20^\circ}{2} = {{190 - (a + b)/2}}^\circ$.}
+\end{exfb}
+
+\begin{exsd}
+Cho $\triangle ABC$ cân tại $A$. Kẻ hai đường phân giác $BD$ ($D \in AC$) và $CE$ ($E \in AB$) của $\triangle ABC$ (như hình vẽ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (A) at (2.2,3.6);
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.4,0);
+\tkzDefCircle[in](A,B,C) \tkzGetPoint{i}
+\tkzInterLL(B,i)(A,C) \tkzGetPoint{D}
+\tkzInterLL(C,i)(A,B) \tkzGetPoint{E}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,D C,E E,D)
+\tkzMarkAngle[size=0.45](C,B,D)
+\tkzMarkAngle[size=0.52](D,B,A)
+\tkzMarkAngle[size=0.45](E,C,B)
+\tkzMarkAngle[size=0.52](A,C,E)
+\foreach \x/\g in {A/90, B/-135, C/-45, D/30, E/150}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Hoàn thành sơ đồ chứng minh tứ giác $BEDC$ là hình thang cân.
+\goiy{Chứng minh $\triangle ABD = \triangle ACE$ để suy ra $AE = AD$, từ đó chứng minh $ED \parallel BC$.}
+\nut{1}{$BEDC$ là hình thang cân}{hình thang có hai góc kề đáy bằng nhau}
+\nut{2}[1]{$\widehat{ABC} = \widehat{ACB}$}{$\triangle ABC$ cân tại $A$}
+\nut{3}[1]{$ED \parallel BC$}{hai góc đồng vị bằng nhau}
+\nut{4}[3]{$\widehat{AED} = \widehat{ABC}$}{$\triangle AED, \triangle ABC$ cùng cân tại $A$}
+\nut{5}[4]{$AE = AD$}{hai cạnh tương ứng}
+\nut{6}[5]{$\triangle ABD = \triangle ACE$}{g.c.g}
+\nut{7}[6]{$\widehat{ABD} = \widehat{ACE}$}{$BD, CE$ là phân giác của hai góc bằng nhau}
+\nut{8}[6]{$AB = AC$ và $\widehat{A}$ chung}{giả thiết}
+\an{3,5,6}
+\anly{1,6}
+\nhieu{$\triangle ABD = \triangle AEC$}{Viết sai thứ tự đỉnh tương ứng: $A \leftrightarrow A, B \leftrightarrow C, D \leftrightarrow E$ nên phải viết $\triangle ABD = \triangle ACE$.}
+\nhieu{$BD = BC$}{Đề bài không cho $BD = BC$; từ $\triangle ABD = \triangle ACE$ chỉ suy ra $AE = AD$ và $BD = CE$.}
+\nhieuly{c.g.c}{Ta dùng $\widehat{A}$ chung, $AB = AC$ và $\widehat{ABD} = \widehat{ACE}$ nên đây là trường hợp góc – cạnh – góc (g.c.g).}
+\nhieuly{hình thang có hai cạnh bên bằng nhau}{Hai cạnh bên bằng nhau không phải dấu hiệu nhận biết hình thang cân.}
+\end{exsd}
+
+\man{4}{Vận dụng cao}
+
+\begin{exfb}
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, như hình vẽ) có $AB = AD = 6\text{ cm}$ và $AC \perp AD$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.8,0);
+\tkzDefShiftPoint[D](60:2.4){A}
+\tkzDefShiftPoint[C](120:2.4){B}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkRightAngles[size=.2](D,A,C)
+\tkzMarkSegments[mark=|](A,B A,D B,C)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Tính chu vi của hình thang cân $ABCD$ (đơn vị $\text{cm}$, chỉ điền số).
+\goiy{Chứng minh $CA$ là tia phân giác của góc $\widehat{C}$, rồi xét $\triangle ADC$ vuông tại $A$ để tìm $\widehat{D}$ và $\widehat{ACD}$.}
+\goiy{Tính được $\widehat{D} = 60^\circ$, $\widehat{ACD} = 30^\circ$, từ đó suy ra $CD = 2AD$ rồi cộng bốn cạnh.}
+\shortans{30}
+\saithuong{24}{Nhầm $CD = AD = 6\text{ cm}$; trong tam giác vuông $ADC$ có $\widehat{ACD} = 30^\circ$ nên $CD = 2AD = 12\text{ cm}$.}
+\saithuong{36}{Tính nhầm độ dài đáy lớn $CD = 3AD = 18\text{ cm}$.}
+\loigiai{Vì $ABCD$ là hình thang cân nên $BC = AD = AB = 6\text{ cm}$, suy ra $\triangle ABC$ cân tại $B$, do đó $\widehat{BAC} = \widehat{BCA}$.\\ Mặt khác $\widehat{BAC} = \widehat{ACD}$ (so le trong do $AB \parallel CD$), nên $\widehat{BCA} = \widehat{ACD} = \dfrac{1}{2}\widehat{C} = \dfrac{1}{2}\widehat{D}$.\\ Trong $\triangle ADC$ vuông tại $A$: $\widehat{D} + \widehat{ACD} = 90^\circ \Rightarrow \dfrac{3}{2}\widehat{D} = 90^\circ \Rightarrow \widehat{D} = 60^\circ$ và $\widehat{ACD} = 30^\circ$.\\ Do đó $CD = 2AD = 12\text{ cm}$. Chu vi hình thang cân $ABCD$ là $6 + 6 + 12 + 6 = 30\text{ cm}$.}
+\end{exfb}
+
+\begin{exfb}
+Cho tứ giác $ABCD$ có $\widehat{A} = 115^\circ$, $\widehat{B} = 105^\circ$. Các tia phân giác của góc ngoài tại đỉnh $C$ và đỉnh $D$ cắt nhau tại $K$ (như hình vẽ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (D) at (0,0);
+\coordinate (C) at (3.8,0);
+\tkzDefShiftPoint[D](80:2.1){A}
+\tkzDefShiftPoint[C](120:1.9){B}
+\tkzDefShiftPoint[D](-100:1.5){d1}
+\tkzDefShiftPoint[C](-60:1.5){c1}
+\tkzDefShiftPoint[D](-50:3){dk}
+\tkzDefShiftPoint[C](-120:3){ck}
+\tkzInterLL(D,dk)(C,ck) \tkzGetPoint{K}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(D,d1 C,c1 D,K C,K)
+\tkzMarkAngle[size=0.4](d1,D,K)
+\tkzMarkAngle[size=0.47](K,D,C)
+\tkzMarkAngle[size=0.4](D,C,K)
+\tkzMarkAngle[size=0.47](K,C,c1)
+\foreach \x/\g in {A/135, B/45, C/25, D/155, K/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Tính số đo góc $\widehat{CKD}$ (đơn vị độ, chỉ điền số).
+\goiy{Tính tổng hai góc trong $\widehat{C} + \widehat{D}$, từ đó suy ra tổng hai góc ngoài tại đỉnh $C$ và đỉnh $D$.}
+\goiy{Chia đôi tổng hai góc ngoài để được $\widehat{KCD} + \widehat{KDC}$, rồi xét tổng ba góc trong $\triangle KCD$.}
+\shortans{70}
+\saithuong{110}{Đây là tổng $\widehat{KCD} + \widehat{KDC} = 110^\circ$ (cũng là góc giữa hai phân giác trong); cần lấy $180^\circ - 110^\circ = 70^\circ$.}
+\saithuong{140}{Đây là tổng $\widehat{C} + \widehat{D}$, quên chia đôi.}
+\loigiai{Trong tứ giác $ABCD$, ta có $\widehat{C} + \widehat{D} = 360^\circ - (115^\circ + 105^\circ) = 140^\circ$.\\ Tổng hai góc ngoài tại $C$ và $D$ bằng $(180^\circ - \widehat{C}) + (180^\circ - \widehat{D}) = 360^\circ - 140^\circ = 220^\circ$.\\ Vì $CK, DK$ là hai tia phân giác ngoài nên $\widehat{KCD} + \widehat{KDC} = 220^\circ : 2 = 110^\circ$.\\ Trong $\triangle KCD$, ta được $\widehat{CKD} = 180^\circ - 110^\circ = 70^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Cho hình thang cân $ABCD$ ($AB \parallel CD$, như hình vẽ) có hai đường chéo $AC, BD$ vuông góc với nhau tại $O$ và đường cao $AH = 7\text{ cm}$ ($H \in CD$).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-1.0,1.0);
+\coordinate (B) at (1.0,1.0);
+\coordinate (C) at (1.8,-1.8);
+\coordinate (D) at (-1.8,-1.8);
+\coordinate (H) at ($(C)!(A)!(D)$);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D A,H)
+\tkzMarkRightAngles[size=.2](A,O,B A,H,D)
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135, O/0, H/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Diện tích của hình thang cân $ABCD$ bằng
+\choice{\True $49\text{ cm}^2$}
+{$24{,}5\text{ cm}^2$ \sai{Chia đôi hai lần: đã có $\dfrac{AB + CD}{2} = AH = 7\text{ cm}$ nên $S_{ABCD} = \dfrac{AB + CD}{2}\cdot AH = 7\cdot 7 = 49\text{ cm}^2$.}}
+{$98\text{ cm}^2$ \sai{Quên chia $2$ trong công thức diện tích hình thang $S_{ABCD} = \dfrac{(AB + CD)\cdot AH}{2}$.}}
+{Không đủ dữ kiện để tính. \sai{Khi hình thang cân có $AC \perp BD$ thì đường cao $AH$ luôn bằng nửa tổng hai đáy, nên $S_{ABCD} = AH^2 = 49\text{ cm}^2$ hoàn toàn xác định.}}
+\goiy{Chứng minh $\triangle OAB$ và $\triangle ODC$ là hai tam giác vuông cân tại $O$.}
+\goiy{Kẻ đường thẳng qua $O$ vuông góc với hai đáy cắt $AB, CD$ tại $M, N$ để chứng minh $AH = MN = \dfrac{AB + CD}{2}$, rồi thay vào công thức diện tích hình thang.}
+\loigiai{Vì $ABCD$ là hình thang cân có $AC \perp BD$ tại $O$ nên $\triangle OAB$ và $\triangle ODC$ vuông cân tại $O$.\\ Kẻ $MN$ qua $O$ vuông góc với hai đáy ($M \in AB, N \in CD$), ta có $OM = \dfrac{AB}{2}$, $ON = \dfrac{CD}{2}$, suy ra $AH = MN = \dfrac{AB + CD}{2} = 7\text{ cm}$.\\ Vậy diện tích hình thang cân $ABCD$ là $S_{ABCD} = \dfrac{AB + CD}{2}\cdot AH = 7\cdot 7 = 49\text{ cm}^2$.}
+\end{ex}
+
+\begin{extf}
+Cho tứ giác lồi $ABCD$ có độ dài bốn cạnh $AB = 5\text{ cm}$, $BC = 6\text{ cm}$, $CD = 7\text{ cm}$, $DA = 8\text{ cm}$ và hai đường chéo $AC, BD$ cắt nhau tại $O$ (hình vẽ minh họa).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (A) at (0.7,2.4);
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.2,0);
+\coordinate (D) at (3.6,2.6);
+\tkzInterLL(A,C)(B,D) \tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\foreach \x/\g in {A/135, B/-135, C/-45, D/45, O/90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $AC + BD > 13\text{ cm}$. \sai{Đúng: áp dụng bất đẳng thức tam giác cho bốn tam giác $OAB, OBC, OCD, ODA$ rồi cộng lại, ta được $AC + BD > \dfrac{5 + 6 + 7 + 8}{2} = 13\text{ cm}$.}}
+{\True $AC + BD < 26\text{ cm}$. \sai{Đúng: tổng độ dài hai đường chéo của tứ giác luôn nhỏ hơn chu vi của nó ($5 + 6 + 7 + 8 = 26\text{ cm}$).}}
+{Đường chéo $AC$ có thể có độ dài bằng $12\text{ cm}$. \sai{Sai: trong $\triangle ABC$, theo bất đẳng thức tam giác ta có $AC < AB + BC = 5 + 6 = 11\text{ cm}$, nên $AC$ không thể bằng $12\text{ cm}$.}}
+{Tứ giác $ABCD$ có thể là hình thang cân. \sai{Sai: hình thang cân phải có hai cạnh bên bằng nhau, còn ở đây độ dài bốn cạnh $5, 6, 7, 8$ đôi một khác nhau.}}
+\goiy{Dùng bất đẳng thức tam giác cho bốn tam giác có chung đỉnh $O$ và cho các tam giác $ABC, ADC, ABD, CBD$.}
+\goiy{Kiểm tra điều kiện hai cạnh bên bằng nhau của hình thang cân để xét ý 4.}
+\loigiai{Ý 1 đúng, ý 2 đúng, ý 3 sai, ý 4 sai.}
+\end{extf}

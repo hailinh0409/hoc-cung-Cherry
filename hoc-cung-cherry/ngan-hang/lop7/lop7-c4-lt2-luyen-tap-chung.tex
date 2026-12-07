@@ -1,0 +1,509 @@
+%%% slug: lop7-c4-lt2-luyen-tap-chung
+%%% grade: 7
+%%% status: published
+%%% phan: hinh-hoc
+%%% chuong: k7-c4-lt2
+%%% sort: 200
+%%% nguon: Dán bài mới (giáo viên)
+%%% updated_at: 2026-11-25T07:28:21.275Z
+
+\chude{Luyện tập chung}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+%@ a = ngaunhien(35, 75)
+%@ b = ngaunhien(40, 80)
+%@ dieukien: a + b <= 155 && a + b != 90 && a != b && 180 - a - b != a && 180 - a - b != b
+Cho $\triangle ABC$ có $\widehat{A} = {{a}}^\circ$, $\widehat{B} = {{b}}^\circ$. Số đo góc $C$ bằng
+\choice{\True ${{180-a-b}}^\circ$}
+{${{a+b}}^\circ$ \sai{Đây là tổng $\widehat{A}+\widehat{B}$, cần lấy $180^\circ$ trừ đi tổng này để tìm $\widehat{C}$.}}
+{${{abs(a-b)}}^\circ$ \sai{Tổng ba góc trong tam giác bằng $180^\circ$, không lấy hiệu hai góc đã biết.}}
+{${{360-a-b}}^\circ$ \sai{Tổng ba góc trong một tam giác bằng $180^\circ$, không phải $360^\circ$.}}
+\loigiai{Trong $\triangle ABC$ có $\widehat{A}+\widehat{B}+\widehat{C}=180^\circ$ nên $\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+Quan sát hình vẽ dưới đây. Hai tam giác $ABC$ và $DEF$ bằng nhau theo trường hợp nào?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (2.8,0);
+\coordinate (A) at (0.8,2.2);
+\coordinate (E) at (3.6,0);
+\coordinate (F) at (6.4,0);
+\coordinate (D) at (4.4,2.2);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+
+\tkzMarkSegments[mark=|](A,B D,E)
+\tkzMarkSegments[mark=||](A,C D,F)
+\tkzMarkAngle[size=0.45](B,A,C)
+\tkzMarkAngle[size=0.45](E,D,F)
+
+\foreach \x/\g in {A/90, B/-135, C/-45, D/90, E/-135, F/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\choice{\True Cạnh – góc – cạnh (c.g.c)}
+{Cạnh – cạnh – cạnh (c.c.c) \sai{Hình vẽ chỉ đánh dấu hai cặp cạnh bằng nhau, chưa có cặp cạnh thứ ba $BC=EF$.}}
+{Góc – cạnh – góc (g.c.g) \sai{Hình vẽ chỉ đánh dấu một cặp góc bằng nhau, không đủ hai cặp góc để dùng g.c.g.}}
+{Chưa đủ điều kiện kết luận bằng nhau \sai{Đã có $AB=DE$, $AC=DF$ và góc xen giữa $\widehat{A}=\widehat{D}$ nên hai tam giác bằng nhau theo c.g.c.}}
+\loigiai{Xét $\triangle ABC$ và $\triangle DEF$ có $AB=DE$, $\widehat{A}=\widehat{D}$, $AC=DF$ nên $\triangle ABC=\triangle DEF$ (c.g.c).}
+\end{ex}
+
+\begin{ex}
+Cho hai tam giác $MNP$ và $IKH$ có các cạnh và góc bằng nhau được đánh dấu như hình vẽ. Khẳng định nào sau đây đúng?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (M) at (0,0);
+\coordinate (N) at (2.6,0);
+\coordinate (P) at (1.8,2.1);
+\coordinate (I) at (3.6,0);
+\coordinate (K) at (6.2,0);
+\coordinate (H) at (5.4,2.1);
+
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(I,K,H)
+
+\tkzMarkSegments[mark=|](M,N I,K)
+\tkzMarkAngle[size=0.45](N,M,P)
+\tkzMarkAngle[size=0.45](K,I,H)
+\tkzMarkAngle[size=0.38](P,N,M)
+\tkzMarkAngle[size=0.48](P,N,M)
+\tkzMarkAngle[size=0.38](H,K,I)
+\tkzMarkAngle[size=0.48](H,K,I)
+
+\foreach \x/\g in {M/-135, N/-45, P/90, I/-135, K/-45, H/90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\choice{\True $\triangle MNP = \triangle IKH$ (g.c.g)}
+{$\triangle MNP = \triangle KIH$ (g.c.g) \sai{Viết sai thứ tự đỉnh tương ứng: $\widehat{M}=\widehat{I}$ và $\widehat{N}=\widehat{K}$ nên $M$ tương ứng với $I$, $N$ tương ứng với $K$.}}
+{$\triangle MNP = \triangle IKH$ (c.g.c) \sai{Hình vẽ cho hai cặp góc và cạnh xen giữa $MN=IK$, đó là trường hợp g.c.g chứ không phải c.g.c.}}
+{$\triangle MNP = \triangle IHK$ (g.c.g) \sai{Viết sai thứ tự đỉnh tương ứng: $N$ tương ứng với $K$, $P$ tương ứng với $H$.}}
+\loigiai{Hai tam giác có $\widehat{M}=\widehat{I}$, $MN=IK$, $\widehat{N}=\widehat{K}$ nên $\triangle MNP=\triangle IKH$ (g.c.g).}
+\end{ex}
+
+\begin{extf}
+Cho $\triangle ABC = \triangle MNP$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $AB = MN$. \sai{Đỉnh $A, B$ tương ứng với $M, N$ nên cạnh $AB$ bằng cạnh $MN$.}}
+{$AC = NP$. \sai{Đỉnh $A, C$ tương ứng với $M, P$ nên $AC = MP$, không phải $NP$.}}
+{\True $\widehat{B} = \widehat{N}$. \sai{Đỉnh $B$ tương ứng với đỉnh $N$ nên $\widehat{B} = \widehat{N}$.}}
+{$\triangle ACB = \triangle MNP$. \sai{Đổi chỗ $B$ và $C$ ở vế trái thì phải đổi tương ứng $N$ và $P$ ở vế phải thành $\triangle ACB = \triangle MPN$.}}
+\loigiai{Ý 1 đúng, ý 2 sai, ý 3 đúng, ý 4 sai.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(5, 10)
+%@ c = ngaunhien(6, 11)
+%@ dieukien: a + b > c && a + c > b && b + c > a && a != b && b != c && a != c
+Cho $\triangle ABC = \triangle DEF$ có $AB = {{a}}\text{ cm}$, $BC = {{b}}\text{ cm}$, $DF = {{c}}\text{ cm}$. Tính chu vi $\triangle DEF$ (đơn vị: cm).
+\shortans{{{a+b+c}}}
+\saithuong{{{a+b}}}{Chu vi tam giác bằng tổng độ dài cả ba cạnh $DE+EF+DF$, quên cộng cạnh $DF$.}
+\loigiai{Vì $\triangle ABC = \triangle DEF$ nên $DE = AB = {{a}}\text{ cm}$ và $EF = BC = {{b}}\text{ cm}$. Chu vi $\triangle DEF$ là ${{a}}+{{b}}+{{c}}={{a+b+c}}\text{ cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+Cho $\triangle ABC$ và $\triangle DEF$ đã có $AB = DE$. Nối mỗi bộ điều kiện bổ sung với trường hợp bằng nhau tương ứng để kết luận $\triangle ABC = \triangle DEF$.
+\pair{$BC = EF$ và $AC = DF$}{Cạnh – cạnh – cạnh (c.c.c)}
+\pair{$AC = DF$ và $\widehat{A} = \widehat{D}$}{Cạnh – góc – cạnh (c.g.c)}
+\pair{$\widehat{A} = \widehat{D}$ và $\widehat{B} = \widehat{E}$}{Góc – cạnh – góc (g.c.g)}
+\end{exmatch}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+Quan sát hình vẽ dưới đây, biết $AB = AD$. Cần thêm điều kiện nào sau đây để $\triangle ABC = \triangle ADC$ theo trường hợp cạnh – góc – cạnh?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,1.5);
+\coordinate (C) at (5,1.5);
+\coordinate (B) at (2,3.1);
+\coordinate (D) at (2,-0.1);
+
+\tkzDrawSegments(A,B B,C C,D D,A A,C)
+\tkzMarkSegments[mark=|](A,B A,D)
+
+\foreach \x/\g in {A/180, C/0, B/90, D/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\choice{\True $\widehat{BAC} = \widehat{DAC}$}
+{$\widehat{BCA} = \widehat{DCA}$ \sai{Góc $\widehat{BCA}$ và $\widehat{DCA}$ không xen giữa hai cặp cạnh $AB=AD$ và $AC$ chung.}}
+{$\widehat{B} = \widehat{D}$ \sai{Góc $\widehat{B}$ và $\widehat{D}$ không xen giữa hai cặp cạnh $AB=AD$ và $AC$ chung.}}
+{$BC = DC$ \sai{Thêm $BC=DC$ sẽ cho hai tam giác bằng nhau theo trường hợp c.c.c, không phải c.g.c.}}
+\loigiai{Hai tam giác $ABC$ và $ADC$ đã có $AB=AD$ và $AC$ là cạnh chung. Góc xen giữa là $\widehat{BAC}$ và $\widehat{DAC}$, nên cần thêm $\widehat{BAC}=\widehat{DAC}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(42, 72)
+%@ b = ngaunhien(38, 68)
+%@ dieukien: a + b <= 145 && a != b
+Cho $\triangle ABC = \triangle MNP$. Biết $\widehat{A} = {{a}}^\circ$ và $\widehat{N} = {{b}}^\circ$. Tính số đo góc $P$ (chỉ ghi số đo độ).
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Đây là tổng $\widehat{M}+\widehat{N}$, cần lấy $180^\circ$ trừ đi tổng này để tìm $\widehat{P}$.}
+\loigiai{Vì $\triangle ABC = \triangle MNP$ nên $\widehat{M} = \widehat{A} = {{a}}^\circ$. Trong $\triangle MNP$ có $\widehat{P} = 180^\circ - \widehat{M} - \widehat{N} = 180^\circ - {{a}}^\circ - {{b}}^\circ = {{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Cho hai đoạn thẳng $AB$ và $CD$ cắt nhau tại trung điểm $O$ của mỗi đoạn như hình vẽ. Mỗi khẳng định sau đúng hay sai?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (O) at (2.5,1.5);
+\coordinate (A) at (0.5,2.6);
+\coordinate (B) at (4.5,0.4);
+\coordinate (C) at (1.2,0.2);
+\coordinate (D) at (3.8,2.8);
+
+\tkzDrawSegments(A,B C,D A,C B,D)
+\tkzMarkSegments[mark=|](O,A O,B)
+\tkzMarkSegments[mark=||](O,C O,D)
+
+\foreach \x/\g in {A/135, B/-45, C/-135, D/45, O/95}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.34) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\choiceTF{\True $\widehat{AOC} = \widehat{BOD}$ vì là hai góc đối đỉnh. \sai{Hai đường thẳng $AB$ và $CD$ cắt nhau tại $O$ tạo thành cặp góc đối đỉnh $\widehat{AOC}=\widehat{BOD}$.}}
+{\True $\triangle AOC = \triangle BOD$ theo trường hợp c.g.c. \sai{Có $OA=OB$, $\widehat{AOC}=\widehat{BOD}$ và $OC=OD$ nên $\triangle AOC=\triangle BOD$ (c.g.c).}}
+{$AC = BD$ và $AC \perp BD$. \sai{Từ $\triangle AOC=\triangle BOD$ suy ra $AC=BD$ và $\widehat{OAC}=\widehat{OBD}$ (so le trong) nên $AC \parallel BD$, không phải vuông góc.}}
+{$\triangle AOC = \triangle BDO$ theo trường hợp c.g.c. \sai{Sai thứ tự đỉnh tương ứng: $O$ tương ứng với $O$, $C$ tương ứng với $D$, phải viết $\triangle AOC = \triangle BOD$.}}
+\loigiai{Ý 1 đúng, ý 2 đúng, ý 3 sai, ý 4 sai.}
+\end{extf}
+
+\begin{ex}
+Quan sát hình vẽ dưới đây biết $AB \perp BC$, $DC \perp BC$ và $AB = DC$. Hai tam giác $ABC$ và $DCB$ bằng nhau theo trường hợp nào?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (4,0);
+\coordinate (A) at (0,2.5);
+\coordinate (D) at (4,2.5);
+
+\tkzDrawSegments(B,C A,B D,C A,C B,D)
+\tkzMarkRightAngles[size=.2](A,B,C D,C,B)
+\tkzMarkSegments[mark=|](A,B D,C)
+
+\foreach \x/\g in {A/135, B/-135, C/-45, D/45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\choice{\True Cạnh – góc – cạnh (c.g.c)}
+{Góc – cạnh – góc (g.c.g) \sai{Mới chỉ có một cặp góc vuông $\widehat{ABC}=\widehat{DCB}=90^\circ$, chưa có cặp góc thứ hai.}}
+{Cạnh – cạnh – cạnh (c.c.c) \sai{Chưa biết $AC = DB$, đây là hệ quả sau khi đã chứng minh hai tam giác bằng nhau.}}
+{Không thể kết luận bằng nhau vì thiếu độ dài $BC$ \sai{Hai tam giác có cạnh chung $BC$ nên không cần biết số đo cụ thể của $BC$.}}
+\loigiai{Xét $\triangle ABC$ và $\triangle DCB$ có $AB=DC$, $\widehat{ABC}=\widehat{DCB}=90^\circ$ và $BC$ là cạnh chung nên $\triangle ABC = \triangle DCB$ (c.g.c).}
+\end{ex}
+
+\begin{exsx}
+Cho tứ giác $ABCD$ có $AB = AD$ và $CB = CD$. Sắp xếp các bước sau thành lời giải đúng để chứng minh $\widehat{B} = \widehat{D}$.
+\buoc{Xét $\triangle ABC$ và $\triangle ADC$ có:}
+\buoc[1]{$AB = AD$ (giả thiết)}
+\buoc[1]{$CB = CD$ (giả thiết)}
+\buoc[1]{$AC$ là cạnh chung}
+\buoc{Suy ra $\triangle ABC = \triangle ADC$ (c.c.c)}
+\buoc{Do đó $\widehat{B} = \widehat{D}$ (hai góc tương ứng)}
+\nhieu{Suy ra $\triangle ABC = \triangle ADC$ (c.g.c)}{Chưa có giả thiết về góc bằng nhau, ở đây dùng ba cặp cạnh nên phải là c.c.c.}
+\nhieu{Suy ra $\triangle ABC = \triangle CDA$ (c.c.c)}{Sai thứ tự đỉnh tương ứng: $A$ tương ứng với $A$, $C$ tương ứng với $C$.}
+\loigiai{Xét $\triangle ABC$ và $\triangle ADC$ có $AB=AD$, $CB=CD$, $AC$ chung nên $\triangle ABC = \triangle ADC$ (c.c.c), suy ra $\widehat{B}=\widehat{D}$.}
+\end{exsx}
+
+\begin{exsd}
+Cho đoạn thẳng $AB$ có $M$ là trung điểm. Vẽ hai đoạn thẳng $AC$ và $BD$ nằm ở hai phía của $AB$ sao cho $\widehat{MAC} = \widehat{MBD}$ và ba điểm $C, M, D$ thẳng hàng (như hình vẽ). Chứng minh $MC = MD$.
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,0);
+\coordinate (B) at (4.4,0);
+\coordinate (M) at ($(A)!0.5!(B)$);
+\coordinate (C) at (0.8,2.1);
+\coordinate (D) at ($(C)!2!(M)$);
+
+\tkzDrawSegments(A,B A,C B,D C,D)
+\tkzMarkSegments[mark=|](A,M M,B)
+\tkzMarkAngle[size=0.45](B,A,C)
+\tkzMarkAngle[size=0.45](A,B,D)
+
+\foreach \x/\g in {A/180, B/0, C/135, D/-45, M/55}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.34) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\nut{1}{$MC = MD$}{hai cạnh tương ứng}
+\nut{2}[1]{$\triangle AMC = \triangle BMD$}{g.c.g}
+\nut{3}[2]{$\widehat{MAC} = \widehat{MBD}$}{giả thiết}
+\nut{4}[2]{$MA = MB$}{$M$ là trung điểm $AB$}
+\nut{5}[2]{$\widehat{AMC} = \widehat{BMD}$}{hai góc đối đỉnh}
+\an{2,5}
+\anly{2,5}
+\nhieu{$\triangle AMC = \triangle BDM$}{Sai thứ tự đỉnh tương ứng: $M$ tương ứng với $M$, $C$ tương ứng với $D$.}
+\nhieu{$\widehat{ACM} = \widehat{BDM}$}{Hai góc này chưa biết bằng nhau, đây là hệ quả sau khi chứng minh hai tam giác bằng nhau.}
+\nhieuly{c.g.c}{Ta mới có một cặp cạnh $MA=MB$ và hai cặp góc kề cạnh đó nên phải dùng g.c.g.}
+\nhieuly{hai góc so le trong}{$\widehat{AMC}$ và $\widehat{BMD}$ có chung đỉnh $M$, tạo bởi hai đường thẳng cắt nhau nên là hai góc đối đỉnh.}
+\loigiai{Xét $\triangle AMC$ và $\triangle BMD$ có $\widehat{MAC}=\widehat{MBD}$, $MA=MB$, $\widehat{AMC}=\widehat{BMD}$ (đối đỉnh) nên $\triangle AMC=\triangle BMD$ (g.c.g), suy ra $MC=MD$.}
+\end{exsd}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ a = ngaunhien(25, 45)
+%@ b = ngaunhien(30, 50)
+%@ d = ngaunhien(35, 55)
+%@ dieukien: a + b > d + 5 && a + d > b && b + d > a
+Để đo khoảng cách giữa hai điểm $A$ và $B$ bị ngăn cách bởi một hồ nước, người ta chọn điểm $O$ ở ngoài hồ rồi lấy các điểm $C, D$ sao cho $O$ là trung điểm của $AC$ và $BD$ (như hình vẽ). Biết đo được $OC = {{a}}\text{ m}$, $OD = {{b}}\text{ m}$ và $CD = {{d}}\text{ m}$. Hỏi quãng đường đi vòng từ $A$ qua $O$ rồi đến $B$ dài hơn khoảng cách thẳng $AB$ bao nhiêu mét?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (O) at (2.6,1.6);
+\coordinate (A) at (0.4,2.5);
+\coordinate (C) at (4.8,0.7);
+\coordinate (B) at (1.2,0.3);
+\coordinate (D) at (4.0,2.9);
+
+\tkzDrawSegments(A,C B,D A,B C,D)
+\tkzMarkSegments[mark=|](O,A O,C)
+\tkzMarkSegments[mark=||](O,B O,D)
+
+\foreach \x/\g in {A/135, B/-135, C/-45, D/45, O/95}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.34) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\goiy{Chứng minh $\triangle OAB = \triangle OCD$ theo trường hợp c.g.c để suy ra $AB = CD$.}
+\goiy{Tính độ dài đường đi vòng $OA + OB = OC + OD$, sau đó lấy tổng này trừ đi $AB$.}
+\shortans{{{a+b-d}}}
+\saithuong{{{d}}}{Đây mới là khoảng cách thẳng $AB$, đề hỏi đường đi vòng $AO+OB$ dài hơn $AB$ bao nhiêu mét.}
+\saithuong{{{a+b}}}{Đây là độ dài quãng đường đi vòng $AO+OB$, cần trừ đi khoảng cách $AB$.}
+\loigiai{Xét $\triangle OAB$ và $\triangle OCD$ có $OA=OC$, $\widehat{AOB}=\widehat{COD}$ (đối đỉnh), $OB=OD$ nên $\triangle OAB=\triangle OCD$ (c.g.c). Suy ra $AB=CD={{d}}\text{ m}$. Đường đi vòng dài $OA+OB=OC+OD={{a}}+{{b}}={{a+b}}\text{ m}$, dài hơn $AB$ là ${{a+b}}-{{d}}={{a+b-d}}\text{ m}$.}
+\end{exfb}
+
+\begin{ex}
+Cho $\triangle ABC$, gọi $M$ là trung điểm của $BC$. Trên tia đối của tia $MA$ lấy điểm $D$ sao cho $MD = MA$ (như hình vẽ). Khẳng định nào sau đây sai?
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (1.0,2.7);
+\coordinate (B) at (0,0.8);
+\coordinate (C) at (3.8,0.8);
+\coordinate (M) at ($(B)!0.5!(C)$);
+\coordinate (D) at ($(A)!2!(M)$);
+
+\tkzDrawSegments(A,B B,C C,A A,D B,D C,D)
+\tkzMarkSegments[mark=|](M,B M,C)
+\tkzMarkSegments[mark=||](M,A M,D)
+
+\foreach \x/\g in {A/90, B/180, C/0, D/-90, M/55}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.34) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\goiy{Xét các cặp tam giác có chung đỉnh $M$: $\triangle MAB$ với $\triangle MDC$, và $\triangle MAC$ với $\triangle MDB$.}
+\goiy{Từ các cặp góc tương ứng ở vị trí so le trong bằng nhau suy ra các cặp cạnh song song.}
+\choice{$\triangle MAB = \triangle MDC$ (c.g.c) \sai{Khẳng định này đúng vì $MA=MD$, $\widehat{AMB}=\widehat{DMC}$ (đối đỉnh) và $MB=MC$.}}
+{$AB = CD$ và $AB \parallel CD$ \sai{Khẳng định này đúng vì từ $\triangle MAB=\triangle MDC$ suy ra $AB=CD$ và $\widehat{MAB}=\widehat{MDC}$ (so le trong) nên $AB \parallel CD$.}}
+{$AC = BD$ và $AC \parallel BD$ \sai{Khẳng định này đúng vì tương tự ta chứng minh được $\triangle MAC=\triangle MDB$ (c.g.c).}}
+{\True $AD = BC$}
+\loigiai{Ta có $\triangle MAB = \triangle MDC$ (c.g.c) nên $AB=CD$ và $\widehat{MAB}=\widehat{MDC}$, suy ra $AB \parallel CD$. Tương tự $\triangle MAC = \triangle MDB$ (c.g.c) nên $AC=BD$ và $AC \parallel BD$. Không thể kết luận $AD=BC$ với mọi tam giác $ABC$.}
+\end{ex}
+
+\begin{exsd}
+Cho góc nhọn $xOy$. Trên tia $Ox$ lấy điểm $A$, trên tia $Oy$ lấy điểm $B$ sao cho $OA = OB$. Lấy điểm $M$ nằm trong góc $xOy$ sao cho $MA = MB$ (như hình vẽ). Chứng minh $OM$ là tia phân giác của $\widehat{xOy}$.
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](50:4.2){x}
+\tkzDefShiftPoint[O](0:4.2){y}
+\tkzDefShiftPoint[O](50:2.6){A}
+\tkzDefShiftPoint[O](0:2.6){B}
+\tkzDefShiftPoint[O](25:3.5){M}
+
+\tkzDrawSegments(O,x O,y O,M A,M B,M)
+\tkzMarkSegments[mark=|](O,A O,B)
+\tkzMarkSegments[mark=||](M,A M,B)
+
+\foreach \x/\g in {O/-135, A/135, B/-90, M/25}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\node[above right, font=\footnotesize] at (x) {$x$};
+\node[right, font=\footnotesize] at (y) {$y$};
+\end{tikzpicture}
+
+\goiy{Để chứng minh $OM$ là tia phân giác của $\widehat{xOy}$, cần chứng minh $\widehat{AOM} = \widehat{BOM}$.}
+\goiy{Gắn hai góc $\widehat{AOM}$ và $\widehat{BOM}$ vào hai tam giác $OAM$ và $OBM$.}
+\nut{1}{$OM$ là tia phân giác của $\widehat{xOy}$}{$M$ nằm trong $\widehat{xOy}$ và chia thành hai góc bằng nhau}
+\nut{2}[1]{$\widehat{AOM} = \widehat{BOM}$}{hai góc tương ứng}
+\nut{3}[2]{$\triangle OAM = \triangle OBM$}{c.c.c}
+\nut{4}[3]{$OA = OB$}{giả thiết}
+\nut{5}[3]{$MA = MB$}{giả thiết}
+\nut{6}[3]{$OM$ là cạnh chung}{}
+\an{2,3}
+\anly{2,3}
+\nhieu{$\triangle OAM = \triangle OMB$}{Sai thứ tự đỉnh tương ứng: $A$ tương ứng với $B$, $M$ tương ứng với $M$.}
+\nhieu{$\widehat{AMO} = \widehat{BMO}$}{Cặp góc này chứng minh $MO$ là phân giác của $\widehat{AMB}$, không phải của $\widehat{xOy}$.}
+\nhieuly{c.g.c}{Đề chưa cho cặp góc nào bằng nhau nên không thể áp dụng c.g.c.}
+\nhieuly{hai góc so le trong}{$\widehat{AOM}$ và $\widehat{BOM}$ có chung đỉnh $O$, là hai góc tương ứng của hai tam giác bằng nhau.}
+\loigiai{Xét $\triangle OAM$ và $\triangle OBM$ có $OA=OB$, $MA=MB$, $OM$ chung nên $\triangle OAM=\triangle OBM$ (c.c.c). Suy ra $\widehat{AOM}=\widehat{BOM}$. Vì $M$ nằm trong $\widehat{xOy}$ nên $OM$ là tia phân giác của $\widehat{xOy}$.}
+\end{exsd}
+
+\begin{exsx}
+Cho $\triangle ABC$, tia phân giác của góc $A$ cắt $BC$ tại $D$. Biết $AD \perp BC$. Sắp xếp các bước sau thành lời giải đúng để chứng minh $AB = AC$.
+\goiy{Xét hai tam giác $ADB$ và $ADC$ bằng cách khai thác giả thiết tia phân giác và vuông góc.}
+\buoc{Xét $\triangle ADB$ và $\triangle ADC$ có:}
+\buoc[1]{$\widehat{BAD} = \widehat{CAD}$ ($AD$ là tia phân giác của $\widehat{BAC}$)}
+\buoc[1]{$AD$ là cạnh chung}
+\buoc[1]{$\widehat{ADB} = \widehat{ADC} = 90^\circ$ ($AD \perp BC$)}
+\buoc{Suy ra $\triangle ADB = \triangle ADC$ (g.c.g)}
+\buoc{Do đó $AB = AC$ (hai cạnh tương ứng)}
+\nhieu{Suy ra $\triangle ADB = \triangle ADC$ (c.g.c)}{Ta có hai cặp góc và cạnh xen giữa $AD$ nên phải dùng trường hợp g.c.g.}
+\nhieu{$DB = DC$ (giả thiết)}{Đề bài không cho $D$ là trung điểm của $BC$, không được dùng làm giả thiết.}
+\loigiai{Xét $\triangle ADB$ và $\triangle ADC$ có $\widehat{BAD}=\widehat{CAD}$, $AD$ chung và $\widehat{ADB}=\widehat{ADC}=90^\circ$ nên $\triangle ADB=\triangle ADC$ (g.c.g), suy ra $AB=AC$.}
+\end{exsx}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Bạn An lập luận như sau: "Xét $\triangle ABC$ và $\triangle DEF$ có $AB = DE = 5\text{ cm}$, $AC = DF = 4\text{ cm}$ và $\widehat{B} = \widehat{E} = 40^\circ$. Suy ra $\triangle ABC = \triangle DEF$ (c.g.c)." Nhận xét nào sau đây về lời giải của bạn An là đúng?
+\goiy{Kiểm tra xem góc $\widehat{B}$ có nằm xen giữa hai cạnh $AB$ và $AC$ hay không.}
+\choice{\True Lập luận sai vì $\widehat{B}$ và $\widehat{E}$ không phải là góc xen giữa hai cạnh đã cho.}
+{Lập luận đúng vì đã có đủ hai cặp cạnh và một cặp góc bằng nhau. \sai{Trường hợp c.g.c bắt buộc cặp góc bằng nhau phải xen giữa hai cặp cạnh bằng nhau; hai cạnh và một góc không xen giữa không đảm bảo hai tam giác bằng nhau.}}
+{Lập luận sai vì $4\text{ cm} < 5\text{ cm}$ nên không dựng được tam giác. \sai{Với $AB=5\text{ cm}$, $AC=4\text{ cm}$ và $\widehat{B}=40^\circ$, vẫn dựng được tam giác (thậm chí dựng được hai tam giác không bằng nhau).}}
+{Lập luận đúng nhưng phải sửa căn cứ từ c.g.c thành g.c.g. \sai{Chỉ có một cặp góc bằng nhau nên không thể áp dụng g.c.g.}}
+\loigiai{Góc xen giữa hai cạnh $AB$ và $AC$ là $\widehat{A}$, không phải $\widehat{B}$. Vì hai cạnh và một góc không xen giữa không đủ để kết luận hai tam giác bằng nhau, lập luận của bạn An là sai.}
+\end{ex}
+
+\begin{exfb}
+Cho $\triangle ABC$ có $AB = AC$. Trên cạnh $AB$ lấy điểm $D$, trên cạnh $AC$ lấy điểm $E$ sao cho $AD = AE$. Gọi $I$ là giao điểm của $BE$ và $CD$ (như hình vẽ). Biết $\widehat{BAC} = 40^\circ$ và $\widehat{ABE} = 25^\circ$. Tính số đo $\widehat{AIC}$ (chỉ ghi số đo độ).
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (2.2,4.2);
+\tkzDefShiftPoint[A](-110:4.2){B}
+\tkzDefShiftPoint[A](-70:4.2){C}
+\tkzDefShiftPoint[B](45:3){e}
+\tkzInterLL(B,e)(A,C) \tkzGetPoint{E}
+\tkzDefShiftPoint[C](135:3){d}
+\tkzInterLL(C,d)(A,B) \tkzGetPoint{D}
+\tkzInterLL(B,E)(C,D) \tkzGetPoint{I}
+
+\tkzDrawSegments(A,B B,C C,A B,E C,D A,I)
+\tkzMarkSegments[mark=|](A,D A,E)
+
+\foreach \x/\g in {A/90, B/-135, C/-45, D/155, E/25, I/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\goiy{Chứng minh $\triangle ABE = \triangle ACD$ (c.g.c), từ đó suy ra $\triangle BDI = \triangle CEI$ (g.c.g).}
+\goiy{Từ $IB = IC$, chứng minh $\triangle AIB = \triangle AIC$ (c.c.c) để tìm $\widehat{CAI}$, rồi tính $\widehat{AIC}$ trong $\triangle AIC$.}
+\shortans{135}
+\saithuong{115}{Đây là số đo góc $\widehat{AEB}$, chưa phải $\widehat{AIC}$.}
+\saithuong{140}{Nhầm $\widehat{CAI}=40^\circ$; vì $AI$ là phân giác của $\widehat{BAC}$ nên $\widehat{CAI}=20^\circ$.}
+\loigiai{Xét $\triangle ABE$ và $\triangle ACD$ có $AB=AC$, $\widehat{A}$ chung, $AE=AD$ nên $\triangle ABE=\triangle ACD$ (c.g.c). Suy ra $\widehat{ACD}=\widehat{ABE}=25^\circ$ và $\widehat{AEB}=\widehat{ADC}$. Ta có $BD=AB-AD=AC-AE=CE$ và $\widehat{BDI}=180^\circ-\widehat{ADC}=180^\circ-\widehat{AEB}=\widehat{CEI}$. Do đó $\triangle BDI=\triangle CEI$ (g.c.g), suy ra $IB=IC$. Xét $\triangle AIB$ và $\triangle AIC$ có $AB=AC$, $IB=IC$, $AI$ chung nên $\triangle AIB=\triangle AIC$ (c.c.c), suy ra $\widehat{BAI}=\widehat{CAI}=\dfrac{40^\circ}{2}=20^\circ$. Trong $\triangle AIC$ có $\widehat{AIC}=180^\circ-20^\circ-25^\circ=135^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Cho $\triangle ABC$ có $AB < AC$. Gọi $M$ là trung điểm của $BC$. Trên tia đối của tia $MA$ lấy điểm $D$ sao cho $MD = MA$. Mỗi khẳng định sau đúng hay sai?
+\goiy{Chứng minh hai cặp tam giác bằng nhau $\triangle ABM = \triangle DCM$ và $\triangle ACM = \triangle DBM$, rồi suy ra các cặp cạnh song song.}
+\choiceTF{\True $\triangle ABM = \triangle DCM$ theo trường hợp c.g.c. \sai{Có $MA=MD$, $\widehat{AMB}=\widehat{DMC}$ (đối đỉnh) và $MB=MC$ nên $\triangle ABM=\triangle DCM$ (c.g.c).}}
+{\True $BD = AC$ và $CD = AB$. \sai{Từ $\triangle ABM=\triangle DCM$ suy ra $CD=AB$; từ $\triangle ACM=\triangle DBM$ suy ra $BD=AC$.}}
+{$\widehat{BAM} = \widehat{CAM}$. \sai{Ta có $\widehat{BAM}=\widehat{CDM}$; vì $CD=AB<AC$ nên hai góc $\widehat{BAM}$ và $\widehat{CAM}$ không bằng nhau.}}
+{\True $\widehat{BAC} + \widehat{ABD} = 180^\circ$. \sai{Vì $\triangle ACM=\triangle DBM$ nên $\widehat{MAC}=\widehat{MDB}$, suy ra $AC \parallel BD$, do đó hai góc trong cùng phía $\widehat{BAC}$ và $\widehat{ABD}$ bù nhau.}}
+\loigiai{Ý 1 đúng, ý 2 đúng, ý 3 sai, ý 4 đúng.}
+\end{extf}
+
+\begin{exsd}
+Cho $\triangle ABC$ có $AB = AC$, gọi $M$ là trung điểm của $BC$. Trên tia đối của tia $BC$ lấy điểm $D$, trên tia đối của tia $CB$ lấy điểm $E$ sao cho $BD = CE$ (như hình vẽ). Chứng minh $AD = AE$.
+
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (D) at (0,0);
+\coordinate (B) at (1.5,0);
+\coordinate (M) at (3.0,0);
+\coordinate (C) at (4.5,0);
+\coordinate (E) at (6.0,0);
+\coordinate (A) at (3.0,2.8);
+
+\tkzDrawSegments(D,E A,D A,B A,M A,C A,E)
+\tkzMarkSegments[mark=|](A,B A,C)
+\tkzMarkSegments[mark=||](M,B M,C)
+\tkzMarkSegments[mark=|||](B,D C,E)
+
+\foreach \x/\g in {A/90, D/-135, B/-90, M/-90, C/-90, E/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+
+\goiy{Chứng minh $\triangle ABM = \triangle ACM$ (c.c.c) để suy ra $\widehat{ABM} = \widehat{ACM}$.}
+\goiy{Từ hai góc kề bù, suy ra $\widehat{ABD} = \widehat{ACE}$ rồi chứng minh $\triangle ABD = \triangle ACE$.}
+\nut{1}{$AD = AE$}{hai cạnh tương ứng}
+\nut{2}[1]{$\triangle ABD = \triangle ACE$}{c.g.c}
+\nut{3}[2]{$AB = AC$ và $BD = CE$}{giả thiết}
+\nut{4}[2]{$\widehat{ABD} = \widehat{ACE}$}{cùng kề bù với hai góc bằng nhau}
+\nut{5}[4]{$\widehat{ABM} = \widehat{ACM}$}{hai góc tương ứng}
+\nut{6}[5]{$\triangle ABM = \triangle ACM$}{c.c.c}
+\nut{7}[6]{$AB=AC$, $MB=MC$, $AM$ chung}{giả thiết và cạnh chung}
+\an{2,4,6}
+\anly{2,4,6}
+\nhieu{$\triangle ABD = \triangle AEC$}{Sai thứ tự đỉnh tương ứng: $B$ tương ứng với $C$, $D$ tương ứng với $E$.}
+\nhieu{$\widehat{ADB} = \widehat{AEC}$}{Đây là hệ quả sau khi đã chứng minh được $\triangle ABD = \triangle ACE$, không thể dùng làm điều kiện ban đầu.}
+\nhieuly{g.c.g}{Ta mới biết hai cặp cạnh $AB=AC$, $BD=CE$ và cặp góc xen giữa nên phải dùng c.g.c.}
+\nhieuly{hai góc đối đỉnh}{$\widehat{ABD}$ và $\widehat{ACE}$ có đỉnh khác nhau ($B$ và $C$), không phải hai góc đối đỉnh.}
+\loigiai{Xét $\triangle ABM$ và $\triangle ACM$ có $AB=AC$, $MB=MC$, $AM$ chung nên $\triangle ABM=\triangle ACM$ (c.c.c), suy ra $\widehat{ABM}=\widehat{ACM}$. Do đó $\widehat{ABD}=180^\circ-\widehat{ABM}=180^\circ-\widehat{ACM}=\widehat{ACE}$. Xét $\triangle ABD$ và $\triangle ACE$ có $AB=AC$, $\widehat{ABD}=\widehat{ACE}$, $BD=CE$ nên $\triangle ABD=\triangle ACE$ (c.g.c), suy ra $AD=AE$.}
+\end{exsd}
