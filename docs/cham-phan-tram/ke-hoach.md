@@ -100,6 +100,29 @@ không tính điểm. Làm sau, khi đã đo được hai cách trên.
 **Bản thử** đã có: thẻ "Tập hợp, phần tử" và thẻ "Thuộc ∈, không thuộc ∉" dạng điền; câu
 "Nhớ lại thẻ" là thẻ úp tính điểm (nên trạm thử có 7 câu được tính).
 
+## Màn học tối giản (thầy chốt 07/12/2026)
+
+Trên màn học lý thuyết của học sinh chỉ có:
+1. **Trên cùng:** nút thoát (hỏi lại "Thoát trạm? Lượt này chưa được tính.") và **một thanh tiến độ** có ba vạch sao.
+2. **Giữa:** Cherry và bóng chat; câu hỏi; chỗ trả lời (phương án, thẻ điền, hình kéo thả, bàn phím số).
+3. **Dưới cùng:** một nút (Kiểm tra / Tiếp tục).
+
+Bỏ khỏi màn học: tên trạm, "Bài 1 · Trạm 1/4" (chuyển sang màn giới thiệu trạm), nhãn giai đoạn,
+nhãn từng màn, khung khen và khung nhắc lỗi riêng, nút Sổ tay (có thẻ úp tính điểm thì không
+cho mở Sổ tay giữa trạm; Sổ tay ở màn kết và ngoài bản đồ), nút quay lại màn trước.
+**Mọi lời** (hướng dẫn, khen, nhắc lỗi, "Đọc kĩ đề đã nhé", lời giải khi sửa vẫn sai) đi qua
+bóng chat của Cherry: bóng xanh khi đúng, cam nhạt khi sai.
+
+**Thanh tiến độ, cách 1 (thầy chọn thử 07/12/2026):**
+- Phần màu đi theo **vị trí trong trạm**: màn nào cũng nhích (cả thẻ, xem mẫu, làm cùng).
+  Câu dễ hơn chèn thêm và phần sửa lại không cộng màn; trong lúc sửa lại thanh đã đầy.
+- Ba vạch sao đặt ngay sau câu được tính **sớm nhất có thể** đạt sao đó (nếu đúng hết);
+  vạch **sáng theo số câu đúng ngay** (trạm 7 câu: ★ 4 câu, ★★ 6 câu, ★★★ 7 câu).
+- Đi qua vạch mà chưa đủ câu đúng: vạch là sao xám viền nét đứt; đủ câu thì sáng và Cherry
+  nói "Được ★ đầu tiên rồi!" trong bóng chat.
+- Vạch quá sát nhau (câu lấy sao dồn cuối trạm) thì đẩy vạch trước sang trái, cách ít nhất 32px.
+  Nếu câu lấy sao được rải sau từng ý (câu hỏi số 3) thì các vạch tự giãn ra.
+
 ## Thưởng ngay mỗi câu đúng: thanh sao (thầy chốt kiểu A, 07/12/2026)
 
 Thưởng bằng tiến độ nhìn thấy được, **không phát quả từng câu** (phát quả từng câu khiến em
