@@ -2,7 +2,8 @@
 // và lưu ở bảng ltt_figures, nhận diện bằng sha1 của nguyên văn khối (sau khi bỏ chú thích %).
 export const TIKZ = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 
-import { HINHBUOC, parseHinhBuoc, GIAIMAU, HUONGDAN, parseGiaiMau } from './latex.js';
+import { HINHBUOC, parseHinhBuoc, GIAIMAU, HUONGDAN, parseGiaiMau, QTYPES } from './latex.js';
+import { tikzVariants } from './params.js';
 
 export const normalizeSource = s => String(s || '').replace(/\r/g, '').replace(/(^|[^\\])%.*$/gm, '$1');
 // Hình thường: mỗi tikzpicture là một khối. Hình từng bước (\begin{hinhbuoc}): mỗi bước là một khối riêng
@@ -13,8 +14,29 @@ export function figBlocks(src) {
   // Bài giải mẫu: mỗi màn một khung (gmFrame), hình gốc bên trong không dịch riêng
   for (const m of s.matchAll(GIAIMAU)) out.push(...parseGiaiMau(m[1]).frames);
   for (const m of s.matchAll(HUONGDAN)) out.push(...parseGiaiMau(m[1], true).frames);
-  out.push(...(s.replace(HINHBUOC, '').replace(GIAIMAU, '').replace(HUONGDAN, '').match(TIKZ) || []));
+  // Hình theo tham số (có {{...}}): khuôn không dịch, thay bằng mọi bản đã điền số (lib/params.js tikzVariants)
+  const khuon = new Set();
+  for (const v of hinhTheoThamSo(src)) { khuon.add(v.khuon); out.push(...v.ban); }
+  out.push(...(s.replace(HINHBUOC, '').replace(GIAIMAU, '').replace(HUONGDAN, '').match(TIKZ) || []).filter(b => !khuon.has(b)));
   return [...new Set(out)];
+}
+
+// Các hình TikZ có {{...}} trong câu hỏi có tham số: { khuon: mã khuôn (đã bỏ chú thích), ban: [mã từng bản], loi }
+const QBLOCK = new RegExp('\\\\begin\\{(' + QTYPES + ')\\}([\\s\\S]*?)\\\\end\\{\\1\\}', 'g');
+export function hinhTheoThamSo(src) {
+  const raw = String(src || '').replace(/\r/g, ''), out = [];
+  if (!raw.includes('{{')) return out;
+  for (const m of raw.matchAll(QBLOCK)) {
+    const lines = [...m[2].matchAll(/^[ \t]*%@(.*)$/gm)].map(x => x[1].replace(/[{}]/g, ''));
+    for (const t of m[2].match(TIKZ) || []) {
+      if (!t.includes('{{')) continue;
+      const khuon = normalizeSource(t);
+      let ban = [], loi = null;
+      try { ban = lines.length ? tikzVariants(t, lines).map(normalizeSource) : []; } catch (e) { loi = e.message; }
+      out.push({ khuon, ban: [...new Set(ban)], loi });
+    }
+  }
+  return out;
 }
 
 // Hỏi bảng ltt_figures theo từng nhóm mã hình. Không gửi cả danh sách một lần: từ khoảng 700 mã trở lên

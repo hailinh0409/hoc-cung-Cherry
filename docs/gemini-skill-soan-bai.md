@@ -286,7 +286,7 @@ Tính $({{a}}{{+b}})^2$.
 - Hàm: `ngaunhien(a,b)` (số nguyên trong [a;b]), `chon(...)`, `ps(p,q)` (phân số tối giản, in ra `\dfrac`), `abs`, `min`, `max`, `ucln`, `bcnn`, `sqrt`, `tron(x, d)`. Toán tử `+ - * / % ^`, so sánh `== != < > <= >=`, `&&`, `||`. Số thập phân trong biểu thức viết dấu chấm (`0.5`).
 - Trong đề viết `{{biểu thức}}`; `{{+b}}` luôn in kèm dấu (dùng khi viết `x{{+b}}`). `\shortans{{{...}}}` tự in dạng app chấm được. Tham số dùng được cả trong `\buoc`, `\nhieu`.
 - Dùng `dieukien` để loại bộ số xấu: mẫu bằng 0, hai phương án trùng nhau, đáp số quá lớn, đáp số không gõ được. Trắc nghiệm có tham số: **mọi phương án luôn khác nhau** với mọi bộ số hợp lệ.
-- Có `{{…}}` thì bắt buộc có dòng `%@`. **Không dùng tham số trong hình TikZ.**
+- Có `{{…}}` thì bắt buộc có dòng `%@`. **Hình TikZ phải khớp số liệu:** số nào làm hình đổi dạng (góc, tỉ số bán kính, tỉ số cạnh) thì viết luôn `{{...}}` vào toạ độ trong hình, ví dụ `({{n/2}}:1.8)`, `circle ({{tron(2*r/R, 2)}})`, `({acos({{a/b}})}:1.6)`; trong hình số in dạng dấu chấm. Mỗi bộ số có một bản hình dịch sẵn, nên tham số dùng trong hình chỉ lấy từ `ngaunhien`/`chon` và tối đa 60 bản hình mỗi câu (làm tròn bằng `tron` để gộp bản gần nhau). Số chỉ phóng to cả hình (nhân cùng `k`) thì để hình cố định nhưng vẽ đúng tỉ lệ. Soát hình: `node scripts/xem-hinh-tham-so.mjs <file.tex>`.
 
 ### 3.7 Hình vẽ TikZ
 

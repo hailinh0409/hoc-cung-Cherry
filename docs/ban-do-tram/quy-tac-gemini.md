@@ -181,7 +181,7 @@ Mỗi khẳng định sau đúng hay sai?
 \loigiai{…}
 \end{ex}
 ```
-Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm `abs min max ucln bcnn sqrt tron ps`. Trong đề: `{{a}}`, `{{2*a+b}}`, `{{+b}}` (luôn có dấu), `{{~b}}` (âm thì có ngoặc), `{{ps(p, q)}}` (phân số tối giản). Không dùng tham số trong hình.
+Tham số: `ngaunhien(lo, hi)`, `chon(v1, v2, …)`, biểu thức `a*b+1`, hàm `abs min max ucln bcnn sqrt tron ps`. Trong đề: `{{a}}`, `{{2*a+b}}`, `{{+b}}` (luôn có dấu), `{{~b}}` (âm thì có ngoặc), `{{ps(p, q)}}` (phân số tối giản). **Hình TikZ phải khớp số liệu:** số nào làm hình đổi dạng (góc, tỉ số bán kính, tỉ số cạnh) thì viết luôn `{{...}}` vào toạ độ trong hình, ví dụ `({{n/2}}:1.8)`, `circle ({{tron(2*r/R, 2)}})`, `({acos({{a/b}})}:1.6)`; trong hình số in dạng dấu chấm. Mỗi bộ số có một bản hình dịch sẵn, nên tham số dùng trong hình chỉ lấy từ `ngaunhien`/`chon` và tối đa 60 bản hình mỗi câu (làm tròn bằng `tron` để gộp bản gần nhau). Số chỉ phóng to cả hình (nhân cùng `k`) thì để hình cố định nhưng vẽ đúng tỉ lệ. Soát hình: `node scripts/xem-hinh-tham-so.mjs <file.tex>`.
 
 ## 7. Trình bày
 

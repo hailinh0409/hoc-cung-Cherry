@@ -19,7 +19,7 @@
 //   \begin{exsd} đề \nut{số}[ô cha]{mệnh đề}{căn cứ} … (ô kết luận không có [ô cha])
 //     \an{2,3} ẩn mệnh đề, \anly{3} ẩn căn cứ, \nhieu{mệnh đề sai}{vì sao}, \nhieuly{căn cứ sai}{vì sao} \end{exsd}
 
-import { instantiate } from './params.js';
+import { instantiate, tikzVariants, HINH_TOI_DA } from './params.js';
 import { btCheck } from './bieu-thuc.js';
 import { hinhHocFields, hhKhoa } from './hinhhoc.js';
 import { bieuDoFields } from './bieudo.js';
@@ -528,6 +528,19 @@ function readQuestions(body, where, errors) {
       if (!q.stem) { err('Câu hỏi chưa có đề bài'); continue; }
       if (q.params) {
         try { for (let t = 0; t < 5; t++) instantiate(q); } catch (ex) { err('tham số: ' + ex.message); continue; }
+        // Hình có {{...}}: mỗi bộ số một bản hình dịch sẵn (lib/figcode.js), nên số bản phải ít
+        const chu = [q.stem, q.sol, ...(q.opts || []).map(o => o.t), ...(q.items || []).map(o => o.t)].filter(x => typeof x === 'string').join('\n');
+        const hinhTs = (chu.match(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g) || []).filter(t => t.includes('{{'));
+        if (hinhTs.length) {
+          let loi = null;
+          try {
+            for (const t of hinhTs) {
+              const n = tikzVariants(t, q.params).length;
+              if (n > HINH_TOI_DA) loi = `hình theo tham số có ${n} bản, tối đa ${HINH_TOI_DA}: thu hẹp chon/ngaunhien hoặc làm tròn bằng tron()`;
+            }
+          } catch (ex) { loi = 'hình theo tham số: ' + ex.message; }
+          if (loi) { err(loi); continue; }
+        }
       } else if (/\{\{[^{}]+\}\}/.test(JSON.stringify([q.stem, q.opts, q.items, q.ans, q.pairs, q.sol, q.traps, q.steps, q.nodes, q.bad, q.badc]))) {
         err('có {{...}} nhưng chưa khai báo tham số %@'); continue;
       }
