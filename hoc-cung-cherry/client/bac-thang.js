@@ -43,6 +43,8 @@ const BT_CSS=`
 .bt-lu b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#eee6d6;color:var(--mu);font-size:15px}
 .bt-lu .ok{color:var(--grn)}.bt-lu .ok b{background:var(--grn);color:#fff}.bt-lu .ok.moi b{animation:bt-pop .5s both}
 .bt-lu .next{color:var(--ink)}.bt-lu .next b{background:var(--yel);color:#3f3200}
+.bt-lu.gon{flex-direction:row;justify-content:center;gap:10px}.bt-lu.gon span{display:none}
+.bt-mung .bt-lu.gon+.bt-xp{margin-top:4px;font-size:19px}
 .bt-xp{margin:10px 0 0;text-align:center;font:900 24px Nunito,system-ui,sans-serif;color:#b88400;animation:bt-pop .5s .2s both}
 .bt-strip{display:grid;grid-auto-flow:column;gap:6px;margin:7px 12px 0;transition:all .4s;max-height:80px;overflow:hidden}
 .bt-strip.off{max-height:0;opacity:0;margin-top:0}
@@ -402,24 +404,24 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       else{sai();shake(b);fb.innerHTML=`<div class="bt-hint">${F(m.vi||`Chữ số này ở hàng ${ten(i)}. Tìm hàng ${ten(m.o)} nhé!`)}</div>`}}})}
   };
   // Màn cuối: nhắc các thẻ vừa học, câu cần ôn; thầy thấy thêm bảng "chỗ vướng". Nút chính vào câu lấy sao của trạm.
-  const luHTML=(k,moi)=>`<div class="bt-lu">${LU.map((n,j)=>`<div class="${j<=k?'ok'+(j===moi?' moi':''):j===k+1?'next':''}"><b>${j<=k?'✓':j+1}</b><span>${BT_ESC(n)}</span></div>`).join('')}<div class="${k+1>=NL?'next':''}"><b>★</b><span>Câu lấy sao</span></div></div>`;
+  const luHTML=(k,moi,gon)=>`<div class="bt-lu${gon?' gon':''}">${LU.map((n,j)=>`<div class="${j<=k?'ok'+(j===moi?' moi':''):j===k+1?'next':''}"><b>${j<=k?'✓':j+1}</b><span>${BT_ESC(n)}</span></div>`).join('')}<div class="${k+1>=NL?'next':''}"><b>★</b><span>Câu lấy sao</span></div></div>`;
   function mung(k,xp){return new Promise(res=>{setPh(k+1);back.disabled=true;const d=open();
     d.innerHTML=`<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84" src="${face('an-mung')}"><div class="bt-bs"><div class="bt-bub">${F(`Xong lượt ${k+1}/${NL}: **${LU[k]}**! Giỏi lắm, @ten!`)}</div></div></div>
       <div class="bt-card bt-mung">${luHTML(k,k)}${xp?`<p class="bt-xp">+${xp} XP</p>`:''}</div>`;
     am('ok');try{typeof confetti==='function'&&confetti(50,.35)}catch(e){}
-    dock(`Lượt ${k+2}: ${LU[k+1]} ›`,{},res);go2.textContent='Nghỉ, về bản đồ';go2.hidden=false;onGo2=()=>{huy();o.onClose&&o.onClose()}})}
+    dock(`Học lượt ${k+2} ›`,{},res);go2.textContent='Nghỉ đã';go2.hidden=false;onGo2=()=>{huy();o.onClose&&o.onClose()}})}
   function xong(body,s){setPh(NH.length);
     const vu=VU.map((v,i)=>v&&{...v,i}).filter(v=>v&&v.giay!=null),tong=vu.reduce((a,v)=>a+(v.giay||0),0),hard=vu.filter(v=>v.sai>0);
     const can=log.filter(x=>!x.ok1||x.conf==='doan').map(x=>x.nhan);
     try{localStorage.setItem('ltt-bt:'+(o.acc||'gv')+':'+o.bai+':'+o.i,JSON.stringify({at:Date.now(),giay:tong,vu:vu.map(v=>[v.ten,v.sai,v.giay]),log}))}catch(e){}
     if(NL)q('.bt-top h1 small').textContent=`${o.kick?o.kick+' · ':''}Lượt lấy sao`;
-    body.innerHTML=`${NL?`<div class="bt-card bt-mung">${luHTML(NL-1,cur>start?NL-1:-1)}${XPL?`<p class="bt-xp">+${XPL} XP</p>`:''}</div>`:''}<div class="bt-card bt-know"><span class="bt-tag">Cậu vừa học</span><ul class="bt-ul">${notes.map(k=>`<li>${F(T.the[k].tieu)}</li>`).join('')}</ul>
+    body.innerHTML=`${NL?`<div class="bt-card bt-mung">${luHTML(NL-1,cur>start?NL-1:-1,1)}${XPL?`<p class="bt-xp">+${XPL} XP</p>`:''}</div>`:''}<div class="bt-card bt-know"><span class="bt-tag">Cậu vừa học</span><ul class="bt-ul">${notes.map(k=>`<li>${F(T.the[k].tieu)}</li>`).join('')}</ul>
       ${can.length?`<div class="bt-hint" style="margin-top:6px">Ôn thêm: ${can.map(BT_ESC).join('; ')}.</div>`:''}</div>
       ${o.gv?`<div class="bt-card"><span class="bt-tag" style="background:#e3eef1;color:var(--night)">Cho thầy · chỗ vướng</span>
        <div style="font-size:14.5px;color:var(--mu)">Cả phần học: ${Math.floor(tong/60)} phút ${tong%60} giây · ${hard.length} màn có lần sai</div>
        <table class="bt-vt">${(hard.length?hard.slice().sort((a,b)=>b.sai-a.sai):vu.slice().sort((a,b)=>b.giay-a.giay).slice(0,3)).slice(0,4).map(v=>`<tr><td>${BT_ESC(v.ten)}</td><td>${v.sai} lần sai</td><td>${v.giay}s</td></tr>`).join('')}</table></div>`:''}`;
     am('ok');dock(s.nut||'Làm câu lấy sao ›',{},()=>{huy();o.onXong&&o.onXong()});
-    if(NL&&o.onHocLai){go2.textContent='Học lại từ đầu';go2.hidden=false;onGo2=()=>{huy();o.onHocLai()}}}
+    if(NL&&o.onHocLai){go2.textContent='Học lại';go2.hidden=false;onGo2=()=>{huy();o.onHocLai()}}}
   function huy(){dead=true;onGo=onGo2=null}
   // vào giữa trạm (học tiếp lượt đang dở): dải giữ mạch và Sổ tay có sẵn phần của các lượt đã xong
   for(let j=0;j<start;j++){const s=SC[j];if(s.dai)SV={...SV,...s.dai};if(s.daiSau)SV={...SV,...s.daiSau};if(s.soTay&&!notes.includes(s.soTay))notes.push(s.soTay)}
