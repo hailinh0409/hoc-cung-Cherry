@@ -1,0 +1,605 @@
+%%% slug: k9-c5-dot4
+%%% grade: 9
+%%% status: published
+%%% phan: thi-dau
+%%% chuong: k9-c5
+%%% sort: 504
+%%% nguon: 
+%%% updated_at: 2026-12-04T16:36:17.943Z
+
+\chude{Kho Thi đấu · Chương 5. Đường tròn · đợt 4}
+
+\man{1}{Nhận biết}
+
+% Nguồn: HK1 Toán 9 Phòng GD&ĐT Hóc Môn (TP.HCM) 2024–2025 | đề 3 câu 5
+% Dạng: tâm đối xứng của đường tròn
+% Đáp án gốc: không có
+% Ý: nhận biết đường tròn có duy nhất một tâm đối xứng là tâm của đường tròn đó. Lỗi: nhầm có vô số tâm đối xứng như trục đối xứng; nhầm điểm bất kì trên đường tròn là tâm đối xứng.
+% CẦN XEM: đề tham khảo trong nguồn không kèm bảng đáp án, em tự giải ra Đường tròn có một tâm đối xứng, tâm đối xứng của đường tròn là tâm đường tròn.
+\begin{ex}
+Khẳng định nào sau đây là đúng về tâm đối xứng của đường tròn?
+\choice{\True Đường tròn có một tâm đối xứng, tâm đối xứng của đường tròn là tâm đường tròn.}
+{Đường tròn có vô số tâm đối xứng, tâm đối xứng của đường tròn là tâm đường tròn. \sai{Đường tròn có vô số trục đối xứng, nhưng chỉ có duy nhất một tâm đối xứng.}}
+{Đường tròn có một tâm đối xứng, tâm đối xứng của đường tròn là điểm bất kì thuộc đường tròn. \sai{Điểm nằm trên đường tròn không phải là tâm đối xứng của đường tròn.}}
+{Đường tròn không có tâm đối xứng. \sai{Mọi điểm trên đường tròn đều có điểm đối xứng qua tâm cũng nằm trên đường tròn nên đường tròn có tâm đối xứng.}}
+\loigiai{Đường tròn là hình có tâm đối xứng; tâm của đường tròn là tâm đối xứng duy nhất của đường tròn đó.}
+\end{ex}
+
+% Nguồn: HK1 Toán 9 THCS Nguyễn Trãi (Quảng Nam) 2024–2025 | câu 12
+% Dạng: số trục đối xứng của đường tròn
+% Đáp án gốc: không có
+% Ý: nhận biết đường tròn có vô số trục đối xứng. Lỗi: nhầm số trục đối xứng với số tâm đối xứng; nhầm chỉ có $2$ trục vuông góc.
+% CẦN XEM: đề trong nguồn không kèm bảng đáp án, em tự giải ra vô số trục.
+\begin{ex}
+Số trục đối xứng của một đường tròn là
+\choice{\True vô số trục.}
+{$1$ trục. \sai{Đường tròn chỉ có $1$ tâm đối xứng, nhưng có rất nhiều đường thẳng đi qua tâm.}}
+{$2$ trục. \sai{Không chỉ có hai đường kính vuông góc, mọi đường thẳng đi qua tâm đều là trục đối xứng của đường tròn.}}
+{không có trục nào. \sai{Mỗi đường thẳng đi qua tâm đều chia đường tròn thành hai nửa đối xứng nhau.}}
+\loigiai{Mọi đường thẳng đi qua tâm đều là trục đối xứng của đường tròn nên đường tròn có vô số trục đối xứng.}
+\end{ex}
+
+% Nguồn: HK1 Toán 9 Phòng GD&ĐT Bình Thạnh (TP.HCM) 2024–2025 | câu 11
+% Dạng: dấu hiệu nhận biết tiếp tuyến
+% Đáp án gốc: không có
+% Ý: nhận biết đầy đủ hai điều kiện của tiếp tuyến tại điểm $A$: $A \in (O)$ và $d \perp OA$ tại $A$. Lỗi: thiếu điều kiện $A \in (O)$; thiếu điều kiện vuông góc; nhầm sang song song.
+% CẦN XEM: đề tham khảo trong nguồn không kèm bảng đáp án, em tự giải ra $d \perp OA$ tại $A$ và $A \in (O)$.
+\begin{ex}
+Cho đường tròn $(O; R)$. Đường thẳng $d$ là tiếp tuyến của đường tròn $(O; R)$ tại tiếp điểm $A$ (xem hình minh họa) khi
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](35:1.6){A}
+\tkzDefTangent[at=A](O) \tkzGetPoint{t1}
+\coordinate (t2) at ($(A)!-1.6!(t1)$);
+\coordinate (t3) at ($(A)!1.6!(t1)$);
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A t2,t3)
+\tkzMarkRightAngles[size=.2](O,A,t3)
+\foreach \x/\g in {O/-135, A/35}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\node[font=\footnotesize] at ($(t3)+(.25,.1)$) {$d$};
+\end{tikzpicture}
+\choice{\True $d \perp OA$ tại $A$ và $A \in (O)$.}
+{$d \perp OA$. \sai{Chưa đủ điều kiện vì đường thẳng vuông góc với $OA$ tại điểm không thuộc $(O)$ có thể cắt hoặc không cắt $(O)$.}}
+{$A \in (O)$. \sai{Đường thẳng đi qua một điểm trên đường tròn chưa chắc là tiếp tuyến, nó có thể cắt đường tròn tại hai điểm.}}
+{$d \parallel OA$. \sai{Tiếp tuyến tại tiếp điểm phải vuông góc với bán kính đi qua tiếp điểm, không phải song song.}}
+\loigiai{Theo dấu hiệu nhận biết tiếp tuyến, đường thẳng $d$ là tiếp tuyến của đường tròn $(O; R)$ tại $A$ khi $A \in (O)$ và $d \perp OA$ tại $A$.}
+\end{ex}
+
+% Nguồn: Đề cương HK1 Toán 9 THCS Everest Schools (Hà Nội) 2024–2025 | câu 17
+% Dạng: vị trí tương đối đường thẳng và đường tròn
+% Gốc: R=5
+% Đáp án gốc: không có
+% Ý: nhận biết điều kiện để đường thẳng và đường tròn cắt nhau (có 2 điểm chung) là $OH < R$. Lỗi: lấy cả dấu bằng $OH \le R$; nhầm sang tiếp xúc $OH = R$; nhầm sang không giao nhau $OH > R$.
+% CẦN XEM: đề cương trong nguồn không kèm bảng đáp án, em tự giải ra $OH < 5\text{ cm}$.
+\begin{ex}
+%@ R = ngaunhien(3, 15)
+Cho đường tròn $(O; {{R}}\text{ cm})$ và đường thẳng $d$. Gọi $OH$ là khoảng cách từ tâm $O$ đến đường thẳng $d$ (xem hình minh họa). Điều kiện để đường thẳng $d$ và đường tròn $(O)$ có $2$ điểm chung là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](0:1.7){p}
+\coordinate (d1) at (-2.4,-0.9);
+\coordinate (d2) at (2.4,-0.9);
+\coordinate (H) at ($(d1)!(O)!(d2)$);
+\tkzDrawCircle(O,p)
+\tkzDrawSegments(d1,d2 O,H)
+\tkzMarkRightAngles[size=.2](O,H,d2)
+\foreach \x/\g in {O/90, H/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\node[font=\footnotesize] at (2.2,-0.6) {$d$};
+\end{tikzpicture}
+\choice{\True $OH < {{R}}\text{ cm}$}
+{$OH \le {{R}}\text{ cm}$ \sai{Khi $OH = {{R}}\text{ cm}$ thì đường thẳng $d$ tiếp xúc với đường tròn và chỉ có $1$ điểm chung.}}
+{$OH = {{R}}\text{ cm}$ \sai{Đó là điều kiện để đường thẳng và đường tròn tiếp xúc nhau, chỉ có $1$ điểm chung.}}
+{$OH > {{R}}\text{ cm}$ \sai{Đó là điều kiện để đường thẳng và đường tròn không giao nhau.}}
+\loigiai{Đường thẳng $d$ và đường tròn $(O; R)$ có $2$ điểm chung khi và chỉ khi chúng cắt nhau, tức là $OH < R = {{R}}\text{ cm}$.}
+\end{ex}
+
+% Nguồn: Đề cương HK1 Toán 9 THCS Everest Schools (Hà Nội) 2024–2025 | câu 18
+% Dạng: nối vị trí tương đối hai đường tròn
+% Đáp án gốc: không có
+% Ý: củng cố chính xác 4 hệ thức liên hệ giữa đoạn nối tâm $OO'$ và hai bán kính $R, r$ ($R > r$). Lỗi: nhầm tiếp xúc ngoài với tiếp xúc trong; nhầm ở ngoài nhau với cắt nhau.
+% CẦN XEM: chuyển câu trắc nghiệm nhận biết phát biểu sai (không kèm bảng đáp án) sang dạng nối ý 4 cặp, em tự giải ra 1-a; 2-b; 3-c; 4-d.
+\begin{exmatch}
+Cho hai đường tròn $(O; R)$ và $(O'; r)$ với $R > r$. Nối mỗi hệ thức về đoạn nối tâm $OO'$ ở cột trái với vị trí tương đối đúng của hai đường tròn ở cột phải.
+\pair{$OO' > R + r$}{Hai đường tròn ở ngoài nhau}
+\pair{$OO' = R + r$}{Hai đường tròn tiếp xúc ngoài}
+\pair{$R - r < OO' < R + r$}{Hai đường tròn cắt nhau}
+\pair{$OO' = R - r$}{Hai đường tròn tiếp xúc trong}
+\loigiai{Với $R > r$: hai đường tròn ở ngoài nhau khi $OO' > R + r$, tiếp xúc ngoài khi $OO' = R + r$, cắt nhau khi $R - r < OO' < R + r$, và tiếp xúc trong khi $OO' = R - r$.}
+\end{exmatch}
+
+% Nguồn: HK1 Toán 9 THCS Thái Niên (Lào Cai) 2025–2026 | câu 5
+% Dạng: khoảng cách đường thẳng ngoài đường tròn
+% Gốc: r=3; k=3
+% Đáp án gốc: không có
+% Ý: đọc đúng bán kính và khoảng cách từ tâm đến đường thẳng ngoài đường tròn rồi tính hiệu $d - r$. Lỗi: cộng hai độ dài thay vì trừ; trừ ngược dấu.
+% CẦN XEM: đề trong nguồn không kèm bảng đáp án, em tự giải ra 3.
+\begin{exfb}
+%@ r = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 8)
+Cho đường tròn tâm $O$ bán kính ${{r}}\text{ cm}$ và đường thẳng $d$ cách tâm $O$ một khoảng ${{r + k}}\text{ cm}$ (xem hình minh họa). Hiệu giữa khoảng cách từ tâm $O$ đến đường thẳng $d$ và bán kính của đường tròn bằng bao nhiêu $\text{cm}$?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](0:1.3){p}
+\coordinate (d1) at (-2.2,-2.1);
+\coordinate (d2) at (2.2,-2.1);
+\coordinate (H) at ($(d1)!(O)!(d2)$);
+\tkzDrawCircle(O,p)
+\tkzDrawSegments(d1,d2 O,H)
+\tkzMarkRightAngles[size=.2](O,H,d2)
+\foreach \x/\g in {O/90, H/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\node[font=\footnotesize] at (2.0,-1.8) {$d$};
+\end{tikzpicture}
+\shortans{{{k}}}
+\saithuong{{{2*r + k}}}{Đề yêu cầu tính hiệu giữa khoảng cách từ tâm đến đường thẳng và bán kính, không phải tổng.}
+\saithuong{{{-k}}}{Cần lấy khoảng cách từ tâm đến đường thẳng trừ đi bán kính, không trừ ngược lại.}
+\loigiai{Hiệu giữa khoảng cách từ tâm $O$ đến đường thẳng $d$ và bán kính đường tròn là ${{r + k}} - {{r}} = {{k}}\text{ cm}$.}
+\end{exfb}
+
+\man{2}{Thông hiểu}
+
+% Nguồn: HK1 Toán 9 Phòng GD&ĐT Ba Đồn (Quảng Bình) 2024–2025 | câu 20
+% Dạng: tính độ dài đoạn tiếp tuyến
+% Gốc: R=3
+% Đáp án gốc: không có
+% Ý: dùng tính chất tiếp tuyến $OA \perp MA$ và định lí Pythagore trong tam giác vuông $OAM$ để tính $MA = \sqrt{MO^2 - OA^2}$. Lỗi: cộng thay vì trừ bình phương; lấy hiệu $MO - OA$; quên lấy căn bậc hai.
+% CẦN XEM: đề trong nguồn không kèm bảng đáp án câu 20, em tự giải ra $3\sqrt{3}\text{ cm}$.
+\begin{ex}
+%@ R = ngaunhien(2, 9)
+Cho hai tiếp tuyến $MA$ và $MB$ của đường tròn $(O; {{R}}\text{ cm})$ ($A$ và $B$ là hai tiếp điểm) như hình minh họa. Biết $MO = {{2*R}}\text{ cm}$, độ dài đoạn thẳng $MA$ bằng
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](120:1.6){A}
+\tkzDefShiftPoint[O](-120:1.6){B}
+\tkzDefTangent[at=A](O) \tkzGetPoint{a}
+\tkzDefTangent[at=B](O) \tkzGetPoint{b}
+\tkzInterLL(A,a)(B,b) \tkzGetPoint{M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(M,A M,B O,A O,B O,M)
+\tkzMarkRightAngles[size=.2](O,A,M O,B,M)
+\foreach \x/\g in {O/0, M/180, A/110, B/-110}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True ${{R}}\sqrt{3}\text{ cm}$}
+{${{R}}\sqrt{5}\text{ cm}$ \sai{Trong tam giác vuông $OAM$, $MO$ là cạnh huyền nên $MA^2 = MO^2 - OA^2$, không phải cộng.}}
+{${{R}}\text{ cm}$ \sai{Không thể lấy hiệu $MO - OA$ để tính cạnh góc vuông $MA$ của tam giác vuông $OAM$.}}
+{${{3*R*R}}\text{ cm}$ \sai{Sau khi tính được $MA^2 = {{3*R*R}}$ cần lấy căn bậc hai để tìm độ dài $MA$.}}
+\loigiai{Vì $MA$ là tiếp tuyến của $(O)$ tại $A$ nên tam giác $OAM$ vuông tại $A$. Áp dụng định lí Pythagore ta có $MA = \sqrt{MO^2 - OA^2} = \sqrt{({{2*R}})^2 - {{R}}^2} = \sqrt{{{3*R*R}}} = {{R}}\sqrt{3}\text{ cm}$.}
+\end{ex}
+
+% Nguồn: Đề HK1 Toán 9 (trong Notebook) | câu 16a
+% Dạng: tính góc ở tâm tạo bởi hai tiếp tuyến
+% Gốc: m=60
+% Đáp án gốc: 120
+% Ý: dùng tổng bốn góc của tứ giác $MAOB$ bằng $360^\circ$ với $\widehat{OAM} = \widehat{OBM} = 90^\circ$ để tính $\widehat{AOB} = 180^\circ - \widehat{AMB}$. Lỗi: chỉ tính nửa góc $\widehat{AOM}$; quên trừ hai góc vuông.
+\begin{exfb}
+%@ m = chon(40, 50, 60, 70, 80, 100, 110)
+Từ điểm $M$ nằm ngoài đường tròn $(O)$, vẽ hai tiếp tuyến $MA, MB$ của đường tròn $(O)$ ($A, B$ là hai tiếp điểm) như hình minh họa. Biết $\widehat{AMB} = {{m}}^\circ$, số đo góc ở tâm $\widehat{AOB}$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](120:1.6){A}
+\tkzDefShiftPoint[O](-120:1.6){B}
+\tkzDefTangent[at=A](O) \tkzGetPoint{a}
+\tkzDefTangent[at=B](O) \tkzGetPoint{b}
+\tkzInterLL(A,a)(B,b) \tkzGetPoint{M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(M,A M,B O,A O,B)
+\tkzMarkRightAngles[size=.2](O,A,M O,B,M)
+\tkzMarkAngle[size=0.45](A,O,B)
+\foreach \x/\g in {O/0, M/180, A/110, B/-110}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{180 - m}}}
+\saithuong{{{90 - m / 2}}}{Đó mới là số đo góc $\widehat{AOM}$, cần nhân đôi để được số đo góc $\widehat{AOB}$.}
+\saithuong{{{360 - m}}}{Trong tứ giác $MAOB$, ngoài góc $\widehat{AMB}$ còn phải trừ đi hai góc vuông tại $A$ và $B$.}
+\loigiai{Vì $MA, MB$ là hai tiếp tuyến của $(O)$ nên $\widehat{OAM} = \widehat{OBM} = 90^\circ$. Xét tứ giác $MAOB$ có $\widehat{AOB} = 360^\circ - 90^\circ - 90^\circ - {{m}}^\circ = {{180 - m}}^\circ$.}
+\end{exfb}
+
+% Nguồn: HK1 Toán 9 Phòng GD&ĐT Xuân Trường (Nam Định) 2024–2025 | câu 9
+% Dạng: bài toán tổng hợp đường kính và cung tròn
+% Gốc: k=2
+% Đáp án gốc: Đ S Đ Đ
+% Ý: kiểm tra tổng hợp trục đối xứng, tính chất tam giác nội tiếp đường tròn đường kính $AB$ (bằng đường trung tuyến lớp 8), độ dài cung $60^\circ$ và tam giác đều $AOM$. Lỗi: tưởng $\triangle AMB$ luôn cân; tính sai độ dài cung.
+\begin{extf}
+%@ k = ngaunhien(2, 6)
+Cho đường tròn $(O; {{3*k}}\text{ cm})$, đường kính $AB$. Gọi $M$ là một điểm thuộc đường tròn $(O)$ ($M$ khác $A, B$) như hình minh họa. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](180:1.8){A}
+\tkzDefShiftPoint[O](0:1.8){B}
+\tkzDefShiftPoint[O](120:1.8){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,B O,M A,M B,M)
+\foreach \x/\g in {O/-90, A/180, B/0, M/120}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choiceTF{\True Đường thẳng $AB$ là một trục đối xứng của đường tròn $(O)$. \sai{Đường thẳng $AB$ đi qua tâm $O$ nên là một trục đối xứng của đường tròn $(O)$.}}
+{Tam giác $AMB$ là tam giác cân. \sai{Điểm $M$ bất kì trên đường tròn nên $MA$ không nhất thiết bằng $MB$; tam giác $AMB$ chỉ luôn vuông tại $M$.}}
+{\True Nếu $\widehat{AOM} = 60^\circ$ thì cung nhỏ $AM$ có độ dài bằng ${{k}}\pi\text{ cm}$. \sai{Độ dài cung nhỏ $AM$ là $l = \dfrac{60}{180}\pi \cdot {{3*k}} = {{k}}\pi\text{ cm}$.}}
+{\True Nếu $MB = {{3*k}}\sqrt{3}\text{ cm}$ thì $\triangle AOM$ đều. \sai{Tam giác $AMB$ có trung tuyến $MO = \dfrac{AB}{2}$ nên vuông tại $M$, suy ra $MA = \sqrt{({{6*k}})^2 - ({{3*k}}\sqrt{3})^2} = {{3*k}}\text{ cm} = OA = OM$.}}
+\loigiai{Đường thẳng $AB$ đi qua tâm nên là trục đối xứng; $\triangle AMB$ không nhất thiết cân; cung $AM$ số đo $60^\circ$ dài ${{k}}\pi\text{ cm}$; khi $MB = {{3*k}}\sqrt{3}\text{ cm}$ thì $MA = OA = OM = {{3*k}}\text{ cm}$ nên $\triangle AOM$ đều. Do đó ý 1 đúng, ý 2 sai, ý 3 đúng, ý 4 đúng.}
+\end{extf}
+
+% Nguồn: Đề HK1 Toán 9 (trong Notebook) | câu 12
+% Dạng: độ dài dây cung chung hai đường tròn
+% Gốc: k=1
+% Đáp án gốc: không có
+% Ý: dùng tính chất hình thoi $OAO'B$ suy ra $OH = \dfrac{OO'}{2}$, $AH = \dfrac{AB}{2}$ rồi áp dụng định lí Pythagore tìm $R$. Lỗi: quên chia đôi $OO'$ và $AB$; cộng thẳng nửa hai đường chéo.
+% CẦN XEM: đề trong nguồn (mã Toán 9 TN-2) không kèm bảng đáp án, em chuyển sang trả lời ngắn và tự giải ra 13.
+\begin{exfb}
+%@ k = ngaunhien(1, 4)
+Cho hai đường tròn $(O; R)$ và $(O'; R)$ cắt nhau tại hai điểm $A$ và $B$ với $OO' = {{24*k}}\text{ cm}$ và $AB = {{10*k}}\text{ cm}$ (xem hình minh họa). Bán kính $R$ bằng bao nhiêu $\text{cm}$?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O1) at (-1.5,0);
+\coordinate (O2) at (1.5,0);
+\tkzDefShiftPoint[O1](0:1.75){p}
+\tkzDefShiftPoint[O2](180:1.75){q}
+\tkzInterCC(O1,p)(O2,q) \tkzGetPoints{A}{B}
+\tkzInterLL(O1,O2)(A,B) \tkzGetPoint{H}
+\tkzDrawCircle(O1,p)
+\tkzDrawCircle(O2,q)
+\tkzDrawSegments(O1,O2 A,B O1,A O2,A)
+\tkzMarkRightAngles[size=.2](O1,H,A)
+\draw[color=black, fill=black] (O1) circle (.05) +(180:.32) node[font=\footnotesize]{$O$};
+\draw[color=black, fill=black] (O2) circle (.05) +(0:.32) node[font=\footnotesize]{$O'$};
+\foreach \x/\g in {A/90, B/-90, H/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{13*k}}}
+\saithuong{{{26*k}}}{Cần chia đôi cả $OO'$ và $AB$ trước khi áp dụng định lí Pythagore trong tam giác vuông $OHA$.}
+\saithuong{{{17*k}}}{Bán kính $R$ là cạnh huyền của tam giác vuông $OHA$, không phải tổng hai cạnh góc vuông $OH + HA$.}
+\loigiai{Gọi $H$ là giao điểm của $OO'$ và $AB$. Vì $OAO'B$ là hình thoi nên $OO' \perp AB$ tại trung điểm $H$ của mỗi đường, suy ra $OH = {{12*k}}\text{ cm}$ và $AH = {{5*k}}\text{ cm}$. Áp dụng định lí Pythagore trong tam giác vuông $OHA$ ta được $R = \sqrt{OH^2 + AH^2} = \sqrt{({{12*k}})^2 + ({{5*k}})^2} = {{13*k}}\text{ cm}$.}
+\end{exfb}
+
+% Nguồn: HK1 Toán 9 THCS Nguyễn Công Trứ (Đà Nẵng) 2024–2025 | đề 1 câu 4
+% Dạng: diện tích hình quạt tròn
+% Gốc: k=2
+% Đáp án gốc: không có
+% Ý: tính diện tích hình quạt tròn bán kính $R = 2k\text{ cm}$ ứng với góc ở tâm $70^\circ$. Lỗi: dùng mẫu số $180$; quên bình phương bán kính; lấy nhầm góc bù $110^\circ$.
+% CẦN XEM: tách ý tính diện tích hình quạt từ câu 4 Đúng/Sai (đề 2 trong nguồn không kèm bảng đáp án), em tự giải ra $\dfrac{28}{9}\pi\text{ cm}^2$.
+\begin{ex}
+%@ k = chon(2, 4, 5, 7)
+Cho đường tròn $(O; {{2*k}}\text{ cm})$ và hai điểm $A, B$ thuộc đường tròn sao cho góc ở tâm $\widehat{AOB} = 70^\circ$ (xem hình minh họa). Diện tích hình quạt tròn tạo bởi hai bán kính $OA, OB$ và cung nhỏ $AmB$ (phần tô màu) là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](-35:1.8){B}
+\tkzDefShiftPoint[O](35:1.8){A}
+\fill[gray!22] (O) -- (B) arc (-35:35:1.8) -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(O,A O,B)
+\tkzMarkAngle[size=0.45](B,O,A)
+\foreach \x/\g in {O/180, A/35, B/-35}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\node[font=\footnotesize] at (0:2.12) {$m$};
+\end{tikzpicture}
+\choice{\True ${{ps(7*k*k, 9)}}\pi\text{ cm}^2$}
+{${{ps(14*k*k, 9)}}\pi\text{ cm}^2$ \sai{Áp dụng sai mẫu số $180$ thay vì $360$ trong công thức tính diện tích hình quạt tròn.}}
+{${{ps(7*k, 18)}}\pi\text{ cm}^2$ \sai{Quên bình phương bán kính $R$ trong công thức tính diện tích hình quạt tròn.}}
+{${{ps(11*k*k, 9)}}\pi\text{ cm}^2$ \sai{Lấy nhầm góc bù $110^\circ$ thay vì góc ở tâm $70^\circ$.}}
+\loigiai{Diện tích hình quạt tròn bán kính $R = {{2*k}}\text{ cm}$ ứng với cung $70^\circ$ là $S = \dfrac{70}{360}\pi \cdot ({{2*k}})^2 = \dfrac{7}{36}\pi \cdot {{4*k*k}} = {{ps(7*k*k, 9)}}\pi\text{ cm}^2$.}
+\end{ex}
+
+% Nguồn: HK1 Toán 9 THCS Phú An (TP.HCM) 2025–2026 | câu 11
+% Dạng: độ dài cung tròn
+% Đáp án gốc: không có
+% Ý: tính độ dài cung $60^\circ$ khi đề cho đường kính $d = 5\text{ cm}$ (phải chia đôi tìm $R = 2,5\text{ cm}$) và làm tròn đúng đến hàng phần trăm. Lỗi: quên làm tròn lên; thay nhầm đường kính vào vị trí bán kính.
+% CẦN XEM: đề trong nguồn không kèm bảng đáp án câu 11, em tự giải ra $2,62\text{ cm}$.
+\begin{ex}
+Độ dài cung tròn $60^\circ$ của một đường tròn có đường kính bằng $5\text{ cm}$ (lấy $\pi \approx 3,14$ và làm tròn kết quả đến chữ số thập phân thứ hai) là
+\choice{\True $2,62\text{ cm}$}
+{$2,61\text{ cm}$ \sai{Chữ số thập phân thứ ba là $6 \ge 5$ nên cần làm tròn lên, không cắt bỏ phần sau.}}
+{$5,23\text{ cm}$ \sai{Đề bài cho đường kính bằng $5\text{ cm}$ nên phải chia đôi để tìm bán kính trước khi thay vào công thức.}}
+{$5,24\text{ cm}$ \sai{Thay nhầm đường kính vào vị trí của bán kính và làm tròn sai ở hàng phần trăm.}}
+\loigiai{Bán kính đường tròn là $R = \dfrac{5}{2} = 2,5\text{ cm}$. Độ dài cung tròn $60^\circ$ là $l = \dfrac{60}{180}\pi R \approx \dfrac{1}{3} \cdot 3,14 \cdot 2,5 \approx 2,6167 \approx 2,62\text{ cm}$.}
+\end{ex}
+
+\man{3}{Vận dụng}
+
+% Nguồn: HK1 Toán 9 THPT Chuyên Hà Nội - Amsterdam 2025–2026 | bài hình học ý b
+% Dạng: diện tích hình quạt từ hai tiếp tuyến
+% Gốc: R=4
+% Đáp án gốc: $\dfrac{16}{3}\pi\text{ cm}^2$
+% Ý: từ hai tiếp tuyến $MA, MB$ có $\widehat{AMB} = 60^\circ$ tính góc ở tâm $\widehat{AOB} = 120^\circ$, rồi tính diện tích hình quạt ứng cung nhỏ $AB$. Lỗi: lấy nhầm góc $60^\circ$; tính sang cung lớn $240^\circ$; quên bình phương bán kính.
+\begin{ex}
+%@ R = chon(4, 5, 7, 8, 10)
+Từ điểm $M$ nằm ngoài đường tròn $(O; {{R}}\text{ cm})$, kẻ hai tiếp tuyến $MA, MB$ tới đường tròn $(O)$ ($A, B$ là hai tiếp điểm) sao cho $\widehat{AMB} = 60^\circ$ (xem hình minh họa). Diện tích hình quạt tròn ứng với cung nhỏ $AB$ (phần tô màu) là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](120:1.6){A}
+\tkzDefShiftPoint[O](-120:1.6){B}
+\tkzDefTangent[at=A](O) \tkzGetPoint{a}
+\tkzDefTangent[at=B](O) \tkzGetPoint{b}
+\tkzInterLL(A,a)(B,b) \tkzGetPoint{M}
+\fill[gray!22] (O) -- (A) arc (120:240:1.6) -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(M,A M,B O,A O,B)
+\tkzMarkRightAngles[size=.2](O,A,M O,B,M)
+\foreach \x/\g in {O/0, M/180, A/110, B/-110}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True ${{ps(R*R, 3)}}\pi\text{ cm}^2$}
+{${{ps(R*R, 6)}}\pi\text{ cm}^2$ \sai{Góc ở tâm $\widehat{AOB}$ bù với góc $\widehat{AMB}$ nên bằng $120^\circ$, không phải $60^\circ$.}}
+{${{ps(2*R*R, 3)}}\pi\text{ cm}^2$ \sai{Đó là diện tích hình quạt tròn ứng với cung lớn $AB$, không phải cung nhỏ $AB$.}}
+{${{ps(R, 3)}}\pi\text{ cm}^2$ \sai{Quên bình phương bán kính $R$ trong công thức tính diện tích hình quạt tròn.}}
+\loigiai{Vì $\widehat{OAM} = \widehat{OBM} = 90^\circ$ và $\widehat{AMB} = 60^\circ$ nên trong tứ giác $MAOB$ ta có $\widehat{AOB} = 180^\circ - 60^\circ = 120^\circ$. Do đó diện tích hình quạt tròn ứng với cung nhỏ $AB$ là $S = \dfrac{120}{360}\pi \cdot {{R}}^2 = {{ps(R*R, 3)}}\pi\text{ cm}^2$.}
+\end{ex}
+
+% Nguồn: HK1 Toán 9 THCS Lương Thế Vinh (Đà Nẵng) 2024–2025 | bài 3b
+% Dạng: hình thoi nội tiếp và diện tích hình quạt
+% Gốc: R=5
+% Đáp án gốc: không có
+% Ý: dùng tính chất đường trung trực của $OC$ suy ra $OA = AC = OC = BC = OB$, từ đó $OACB$ là hình thoi và $\widehat{AOB} = 120^\circ$ để tính diện tích hình quạt. Lỗi: chỉ tính nửa hình quạt $\widehat{AOC} = 60^\circ$; nhầm góc ở tâm bằng $90^\circ$; tính sang cung lớn.
+% CẦN XEM: hướng dẫn chấm trong nguồn chỉ ghi mục điểm cho bài 3b mà không ghi con số cuối, em tự giải ra $\dfrac{25}{3}\pi\text{ cm}^2$.
+\begin{ex}
+%@ R = chon(4, 5, 7, 8, 10)
+Cho điểm $C$ nằm trên đường tròn $(O; {{R}}\text{ cm})$. Đường trung trực của đoạn thẳng $OC$ cắt đường tròn $(O)$ tại $A$ và $B$ (xem hình minh họa). Diện tích hình quạt tròn ứng với cung nhỏ $ACB$ (phần tô màu) là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](0:1.8){C}
+\tkzDefShiftPoint[O](60:1.8){A}
+\tkzDefShiftPoint[O](-60:1.8){B}
+\coordinate (H) at ($(O)!0.5!(C)$);
+\fill[gray!22] (O) -- (B) arc (-60:60:1.8) -- cycle;
+\tkzDrawCircle(O,C)
+\tkzDrawSegments(O,A O,B O,C A,B A,C B,C)
+\tkzMarkRightAngles[size=.2](A,H,C)
+\foreach \x/\g in {O/180, C/0, A/60, B/-60}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True ${{ps(R*R, 3)}}\pi\text{ cm}^2$}
+{${{ps(R*R, 6)}}\pi\text{ cm}^2$ \sai{Đó mới là diện tích hình quạt tròn ứng với cung nhỏ $AC$, còn góc ở tâm $\widehat{AOB}$ lớn gấp đôi.}}
+{${{ps(R*R, 4)}}\pi\text{ cm}^2$ \sai{Vì các tam giác $OAC$ và $OBC$ đều nên $\widehat{AOB} = 120^\circ$, không phải $90^\circ$.}}
+{${{ps(2*R*R, 3)}}\pi\text{ cm}^2$ \sai{Đó là diện tích hình quạt tròn ứng với cung lớn $AB$, không phải cung nhỏ $ACB$.}}
+\loigiai{Vì $A, B$ thuộc đường trung trực của $OC$ nên $OA = AC$ và $OB = BC$. Mà $OA = OB = OC = {{R}}\text{ cm}$ nên các tam giác $OAC$ và $OBC$ đều, suy ra $\widehat{AOC} = \widehat{BOC} = 60^\circ$ và $\widehat{AOB} = 120^\circ$. Vậy diện tích hình quạt tròn ứng với cung nhỏ $ACB$ là $S = \dfrac{120}{360}\pi \cdot {{R}}^2 = {{ps(R*R, 3)}}\pi\text{ cm}^2$.}
+\end{ex}
+
+% Nguồn: HK1 Toán 9 THCS Nguyễn Trãi (Quảng Nam) 2024–2025 | câu 19
+% Dạng: dây cung cắt đường tròn đường kính bán kính
+% Gốc: k=4
+% Đáp án gốc: không có
+% Ý: dùng trung tuyến $IB = \dfrac{OA}{2}$ suy ra $\triangle OBA$ vuông tại $B$ ($OB \perp AC$), kết hợp tam giác cân $OAC$ để suy ra $B$ là trung điểm $AC$. Lỗi: tưởng $AB = AC$; nhầm $AB$ lớn gấp đôi $AC$.
+% CẦN XEM: đề trong nguồn không kèm bảng đáp án, em tự giải ra 4.
+\begin{exfb}
+%@ k = ngaunhien(3, 12)
+Cho đường tròn $(O)$ bán kính $OA$ và đường tròn tâm $I$ đường kính $OA$. Dây $AC$ khác đường kính của đường tròn $(O)$ cắt đường tròn $(I)$ tại điểm $B$ khác $A$ (xem hình minh họa). Biết $AC = {{2*k}}\text{ cm}$, độ dài đoạn thẳng $AB$ bằng bao nhiêu $\text{cm}$?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](180:2.0){A}
+\coordinate (I) at ($(O)!0.5!(A)$);
+\tkzDefShiftPoint[O](55:2.0){C}
+\coordinate (B) at ($(A)!0.5!(C)$);
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(I,A)
+\tkzDrawSegments(O,A A,C O,B)
+\tkzMarkRightAngles[size=.2](O,B,A)
+\foreach \x/\g in {O/-45, A/180, I/-90, C/55, B/125}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{Điểm $B$ là trung điểm của dây $AC$ nên độ dài $AB$ bằng một nửa $AC$, không bằng $AC$.}
+\saithuong{{{4*k}}}{Điểm $B$ nằm giữa $A$ và $C$ nên đoạn $AB$ ngắn hơn dây $AC$.}
+\loigiai{Vì $B$ thuộc đường tròn $(I)$ đường kính $OA$ nên $IB = \dfrac{1}{2}OA$, suy ra $\triangle OBA$ vuông tại $B$, hay $OB \perp AC$. Mà $\triangle OAC$ cân tại $O$ ($OA = OC$) nên $B$ là trung điểm của $AC$, do đó $AB = \dfrac{AC}{2} = {{k}}\text{ cm}$.}
+\end{exfb}
+
+% Nguồn: HK1 Toán 9 Phòng GD&ĐT Bình Thạnh (TP.HCM) 2024–2025 | bài 5
+% Dạng: diện tích phần hình vành khuyên
+% Gốc: R=10; r=6
+% Đáp án gốc: không có
+% Ý: tính diện tích phần hình vành khuyên ứng với góc ở tâm $120^\circ$ bằng $\dfrac{120}{360}\pi(R^2 - r^2)$. Lỗi: quên nhân tỉ số góc ở tâm; nhầm $R^2 - r^2$ thành $(R - r)^2$; nhầm tỉ số $120/360$ thành $2/3$.
+% CẦN XEM: đề tham khảo trong nguồn không kèm bảng đáp án và yêu cầu làm tròn đến hàng đơn vị ($67\text{ cm}^2$), em giữ dạng chính xác theo $\pi$ để đổi số được (với $R=10, r=6$ kết quả là $\dfrac{64}{3}\pi\text{ cm}^2$).
+\begin{ex}
+%@ R = chon(8, 10, 11, 13)
+%@ r = chon(3, 5, 6, 9)
+%@ dieukien: R > r + 1 && (R*R - r*r) % 3 != 0
+Cho hai đường tròn đồng tâm $(O; {{R}}\text{ cm})$ và $(O; {{r}}\text{ cm})$. Hai bán kính $OA, OB$ của đường tròn lớn lần lượt cắt đường tròn nhỏ tại $C, D$ sao cho $\widehat{AOB} = 120^\circ$ (xem hình minh họa). Diện tích phần hình vành khuyên giới hạn bởi hai cung nhỏ $AB$ và $CD$ (phần tô màu) là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](30:2.1){A}
+\tkzDefShiftPoint[O](150:2.1){B}
+\tkzDefShiftPoint[O](30:1.25){C}
+\tkzDefShiftPoint[O](150:1.25){D}
+\fill[gray!22] (A) arc (30:150:2.1) -- (D) arc (150:30:1.25) -- cycle;
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(O,C)
+\tkzDrawSegments(O,A O,B)
+\tkzMarkAngle[size=0.45](A,O,B)
+\foreach \x/\g in {O/-90, A/30, B/150, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True ${{ps(R*R - r*r, 3)}}\pi\text{ cm}^2$}
+{${{R*R - r*r}}\pi\text{ cm}^2$ \sai{Đó là diện tích cả hình vành khuyên, cần nhân thêm tỉ số $\dfrac{120}{360}$ của góc ở tâm.}}
+{${{ps((R - r)*(R - r), 3)}}\pi\text{ cm}^2$ \sai{Hiệu hai diện tích hình quạt tỉ lệ với $R^2 - r^2$, không phải $(R - r)^2$.}}
+{${{ps(2*(R*R - r*r), 3)}}\pi\text{ cm}^2$ \sai{Cung $120^\circ$ chiếm một phần ba đường tròn, không phải hai phần ba đường tròn.}}
+\loigiai{Diện tích phần tô màu là hiệu diện tích hai hình quạt tròn ứng với cung $120^\circ$ của hai đường tròn đồng tâm: $S = \dfrac{120}{360}\pi({{R}}^2 - {{r}}^2) = {{ps(R*R - r*r, 3)}}\pi\text{ cm}^2$.}
+\end{ex}
+
+% Nguồn: Đề cương HK1 Toán 9 THCS Thăng Long (Hà Nội) 2024–2025 | bài 2
+% Dạng: ứng dụng diện tích hình vành khuyên
+% Đáp án gốc: không có
+% Ý: tính bán kính vòng ngoài $R = 50 + 5 = 55\text{ m}$ rồi áp dụng công thức diện tích hình vành khuyên $S = \pi(R^2 - r^2)$. Lỗi: tính nhầm $\pi \cdot 5^2$; tính nhầm diện tích hồ nước.
+% CẦN XEM: đề cương trong nguồn không kèm bảng đáp án, em tự giải ra 1649.
+\begin{exfb}
+Một công viên có hồ nước hình tròn với bán kính $50\text{ m}$. Xung quanh hồ, người ta xây một lối đi hình vành khuyên có chiều rộng $5\text{ m}$ (phần tô màu ở hình minh họa). Tính diện tích lối đi theo đơn vị $\text{m}^2$ (lấy $\pi \approx 3,14$ và làm tròn kết quả đến hàng đơn vị).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](0:1.6){A}
+\tkzDefShiftPoint[O](0:2.1){B}
+\fill[gray!22, even odd rule] (O) circle (2.1) (O) circle (1.6);
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(O,B)
+\tkzDrawSegments(O,B)
+\foreach \x/\g in {O/180, A/90, B/0}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{1649}
+\saithuong{79}{Diện tích lối đi là hiệu diện tích hai hình tròn bán kính $55\text{ m}$ và $50\text{ m}$, không phải diện tích hình tròn bán kính $5\text{ m}$.}
+\saithuong{7850}{Đó là diện tích của hồ nước, còn đề bài yêu cầu tính diện tích của lối đi xung quanh hồ.}
+\loigiai{Bán kính đường tròn ngoài của lối đi là $R = 50 + 5 = 55\text{ m}$. Diện tích lối đi là $S = \pi(R^2 - r^2) \approx 3,14 \cdot (55^2 - 50^2) = 3,14 \cdot 525 = 1648,5 \approx 1649\text{ m}^2$.}
+\end{exfb}
+
+\man{4}{Vận dụng cao}
+
+% Nguồn: Đề HK1 Toán 9 (trong Notebook) | câu 17.1
+% Dạng: ứng dụng diện tích hình quạt quạt giấy
+% Đáp án gốc: 2519,8
+% Ý: tính hiệu hai hình quạt góc $150^\circ$ bán kính $30\text{ cm}$ và $5\text{ cm}$, nhân đôi cho hai mặt rồi nhân $1,1$ cho phần dư $10\%$. Lỗi: quên dán hai mặt; quên cộng $10\%$ phần dư.
+\begin{exfb}
+Một chiếc quạt giấy khi xòe ra có dạng một phần hình vành khuyên ứng với góc ở tâm $150^\circ$, bán kính ngoài $30\text{ cm}$ và bán kính trong $5\text{ cm}$ (phần tô màu ở hình minh họa). Người ta dán giấy cả hai mặt của chiếc quạt và tính thêm $10\%$ diện tích phần giấy dư. Tính tổng diện tích giấy cần dùng theo đơn vị $\text{cm}^2$ (sử dụng phím $\pi$ trên máy tính cầm tay và làm tròn kết quả đến hàng phần mười).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](15:2.4){A}
+\tkzDefShiftPoint[O](165:2.4){B}
+\tkzDefShiftPoint[O](15:0.7){C}
+\tkzDefShiftPoint[O](165:0.7){D}
+\fill[gray!22] (A) arc (15:165:2.4) -- (D) arc (165:15:0.7) -- cycle;
+\draw[line width=.8pt] (A) arc (15:165:2.4);
+\draw[line width=.8pt] (C) arc (15:165:0.7);
+\tkzDrawSegments(O,A O,B)
+\tkzMarkAngle[size=0.45](A,O,B)
+\foreach \x/\g in {O/-90, A/15, B/165, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{2519,8}
+\saithuong{1259,9}{Quên nhân đôi diện tích vì chiếc quạt được dán giấy ở cả hai mặt.}
+\saithuong{2290,7}{Quên cộng thêm $10\%$ diện tích phần giấy dư vào diện tích dán hai mặt.}
+\loigiai{Diện tích cần dán giấy một mặt là $\dfrac{150}{360}\pi(30^2 - 5^2) = \dfrac{4375\pi}{12}\text{ cm}^2$. Diện tích dán hai mặt là $\dfrac{4375\pi}{6}\text{ cm}^2$. Tính thêm $10\%$ phần dư, tổng diện tích giấy cần dùng là $1,1 \cdot \dfrac{4375\pi}{6} \approx 2519,8\text{ cm}^2$.}
+\end{exfb}
+
+% Nguồn: Đề HK1 Toán 9 (trong Notebook) | bài 7c
+% Dạng: diện tích hình viên phân
+% Đáp án gốc: không có
+% Ý: dùng tam giác cân $OCD$ có $\widehat{ODC} = 60^\circ$ suy ra $\triangle OCD$ đều và góc ở tâm $\widehat{BOC} = 120^\circ$, từ đó tính diện tích hình viên phân $S_q - S_{\triangle OBC}$. Lỗi: quên trừ diện tích tam giác; cộng nhầm diện tích tam giác với hình quạt.
+% CẦN XEM: đề trong nguồn không ghi tên trường và không kèm bảng đáp án, em tự giải ra 5,5.
+\begin{exfb}
+Từ điểm $A$ nằm ngoài đường tròn $(O; 3\text{ cm})$, vẽ hai tiếp tuyến $AB$ và $AC$ của đường tròn ($B, C$ là hai tiếp điểm). Vẽ đường kính $BD$ của đường tròn $(O)$ (xem hình minh họa). Biết $\widehat{CDB} = 60^\circ$, tính diện tích hình viên phân giới hạn bởi dây $BC$ và cung nhỏ $BC$ theo đơn vị $\text{cm}^2$ (phần tô màu, làm tròn kết quả đến hàng phần mười).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](120:1.7){B}
+\tkzDefShiftPoint[O](-60:1.7){D}
+\tkzDefShiftPoint[O](-120:1.7){C}
+\tkzDefTangent[at=B](O) \tkzGetPoint{b}
+\tkzDefTangent[at=C](O) \tkzGetPoint{c}
+\tkzInterLL(B,b)(C,c) \tkzGetPoint{A}
+\fill[gray!22] (B) arc (120:240:1.7) -- cycle;
+\tkzDrawCircle(O,B)
+\tkzDrawSegments(A,B A,C B,D B,C C,D O,C)
+\tkzMarkRightAngles[size=.2](O,B,A O,C,A)
+\foreach \x/\g in {O/30, A/180, B/110, C/-110, D/-60}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{5,5}
+\saithuong{9,4}{Đó mới là diện tích hình quạt tròn $OBC$, cần trừ đi diện tích tam giác $OBC$.}
+\saithuong{13,3}{Diện tích hình viên phân bằng diện tích hình quạt tròn trừ đi diện tích tam giác $OBC$, không phải cộng.}
+\loigiai{Tam giác $OCD$ cân tại $O$ có $\widehat{ODC} = 60^\circ$ nên đều, suy ra $\widehat{COD} = 60^\circ$ và $\widehat{BOC} = 180^\circ - 60^\circ = 120^\circ$. Diện tích hình quạt tròn $OBC$ là $\dfrac{120}{360}\pi \cdot 3^2 = 3\pi\text{ cm}^2$. Diện tích tam giác $OBC$ là $\dfrac{1}{2} \cdot \left(3\cos 60^\circ\right) \cdot \left(6\sin 60^\circ\right) = \dfrac{9\sqrt{3}}{4}\text{ cm}^2$. Vậy diện tích hình viên phân là $3\pi - \dfrac{9\sqrt{3}}{4} \approx 5,5\text{ cm}^2$.}
+\end{exfb}
+
+% Nguồn: Đề HK1 Toán 9 (trong Notebook) | câu 6c
+% Dạng: tính độ dài đoạn thẳng trong đường tròn
+% Đáp án gốc: không có
+% Ý: chứng minh $BE \parallel OA$ (cùng vuông góc $BC$) và $\triangle OBE$ đều ($BE = R$), từ đó áp dụng hệ quả định lí Thalès $\dfrac{IB}{IO} = \dfrac{IE}{IA} = \dfrac{BE}{OA} = \dfrac{1}{2}$ và Pythagore cho $\triangle ACE$ để tính $OI, AI$. Lỗi: áp dụng ngược tỉ số đồng dạng; nhầm $I$ là trung điểm; tính sai $AE$.
+% CẦN XEM: đề trong nguồn không ghi tên trường và không kèm bảng đáp án, em tự giải ra $OI = \dfrac{2}{3}R$ và $AI = \dfrac{2\sqrt{7}}{3}R$.
+\begin{ex}
+Cho đường tròn $(O; R)$. Từ điểm $A$ nằm ngoài đường tròn sao cho $OA = 2R$, vẽ hai tiếp tuyến $AB$ và $AC$ với $(O)$ ($B, C$ là hai tiếp điểm). Kẻ đường kính $CE$ của đường tròn $(O)$, gọi $I$ là giao điểm của $AE$ và $OB$ (xem hình minh họa). Độ dài các đoạn thẳng $OI$ và $AI$ theo $R$ lần lượt là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+\coordinate (O) at (0,0);
+\tkzDefShiftPoint[O](-90:1.6){C}
+\tkzDefShiftPoint[O](90:1.6){E}
+\tkzDefShiftPoint[O](30:1.6){B}
+\tkzDefTangent[at=B](O) \tkzGetPoint{b}
+\tkzDefTangent[at=C](O) \tkzGetPoint{c}
+\tkzInterLL(B,b)(C,c) \tkzGetPoint{A}
+\tkzInterLL(A,E)(O,B) \tkzGetPoint{I}
+\tkzDrawCircle(O,C)
+\tkzDrawSegments(A,B A,C O,A O,B C,E A,E B,E)
+\tkzMarkRightAngles[size=.2](O,B,A O,C,A)
+\foreach \x/\g in {O/180, C/-90, E/90, B/40, A/-30, I/-80}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $OI = \dfrac{2}{3}R$ và $AI = \dfrac{2\sqrt{7}}{3}R$}
+{$OI = \dfrac{1}{3}R$ và $AI = \dfrac{\sqrt{7}}{3}R$ \sai{Áp dụng ngược tỉ số $\dfrac{IB}{IO} = \dfrac{IE}{IA} = \dfrac{BE}{OA} = \dfrac{1}{2}$ nên nhầm $OI$ với $IB$ và $AI$ với $IE$.}}
+{$OI = \dfrac{1}{2}R$ và $AI = \dfrac{\sqrt{7}}{2}R$ \sai{Vì $BE = \dfrac{1}{2}OA$ nên $I$ không phải là trung điểm của $OB$ và $AE$.}}
+{$OI = \dfrac{2}{3}R$ và $AI = \dfrac{2\sqrt{5}}{3}R$ \sai{Trong tam giác vuông $ACE$, ta có $AC = R\sqrt{3}$ và $CE = 2R$ nên $AE^2 = 3R^2 + 4R^2$, không phải $5R^2$.}}
+\loigiai{Trong tam giác vuông $OAC$ có $OA = 2R$, $OC = R$ nên $AC = R\sqrt{3}$ và $\widehat{AOC} = 60^\circ$, suy ra $\widehat{AOB} = 60^\circ$ và $\widehat{BOE} = 60^\circ$. Do đó $\triangle OBE$ đều ($BE = R$). Mặt khác $OA \perp BC$ và $BE \perp BC$ (vì $OB = \dfrac{1}{2}CE$) nên $BE \parallel OA$. Theo hệ quả định lí Thalès ta có $\dfrac{IB}{IO} = \dfrac{IE}{IA} = \dfrac{BE}{OA} = \dfrac{1}{2}$, suy ra $OI = \dfrac{2}{3}R$ và $AI = \dfrac{2}{3}AE$. Do $AE = \sqrt{AC^2 + CE^2} = R\sqrt{7}$ nên $AI = \dfrac{2\sqrt{7}}{3}R$.}
+\end{ex}
