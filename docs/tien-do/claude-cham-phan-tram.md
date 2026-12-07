@@ -1,6 +1,6 @@
 # Tiến độ: Chấm phần trăm theo trạm
 
-- Nhánh: `claude/cham-phan-tram` · PR: (điền sau khi mở)
+- Nhánh: `claude/cham-phan-tram` · PR: #141
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
 - Trạng thái: đang làm (xong kế hoạch và bản thử, chờ thầy chốt luật trước khi viết mã app)
 
