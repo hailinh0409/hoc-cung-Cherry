@@ -29,6 +29,7 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
 - [x] Rút gọn chữ trong bản thử (cả màn: 22–69 → 7–39 chữ), thêm bộ đếm chữ màn đang xem ở sổ chấm
+- [x] Bản thử dựng lại từ đúng nội dung k6-b1 trên main (ea717a4), đủ 4 trạm: màn lấy nguyên từ `ly-thuyet/k6-b1.js`, 32 câu lấy sao chép từ `ngan-hang/tram/lop6/k6-b1.tex` (số đổi mỗi lượt), mỗi lượt 4 câu rải theo ý (nhãn ý do Claude gán tạm, bảng `THU`/`SAO` trong file). Thẻ đọc thành thẻ điền (bảng `DIEN`). Màn tính điểm: chọn đáp án tự làm/ôn, "Ai nói sai?" bậc ③, thẻ úp, câu lấy sao; màn mở bài không tính. Màn nhiều chỗ (nối, thẻ úp) sai thì sửa tại chỗ, không vào phần sửa lại. Trạm 2, 4 đưa màn tự làm cuối lên đúng ý của nó; bỏ màn "Xong phần học".
 - [x] Bản thử: rải câu lấy sao sau từng ý (3 ý), thêm màn làm cùng "đếm phần tử", vạch sao 67% / 85% / 100%
 - [x] Bản thử làm lại theo màn học tối giản, thanh cách 1 (vị trí + vạch sao theo câu đúng ngay)
 - [x] Bản thử: thanh sao thưởng ngay mỗi câu đúng, hai kiểu A (ba vạch) và B (chỉ mốc kế tiếp), đổi kiểu ở sổ chấm
@@ -59,5 +60,5 @@ Thầy bấm thử bản thử trên điện thoại, chốt ngưỡng sao, có 
 Bản thử: mở `docs/cham-phan-tram/ban-thu.html` bằng trình duyệt, cỡ 390×844. Thử ba lượt: làm đúng hết; sai 1–2 câu; bấm bừa.
 
 ## Lưu ý cho người tiếp quản
-- Bản thử là trang riêng, không dùng mã app; số câu được tính trong bản thử là 6 (trạm thật sẽ 8–12).
+- Bản thử là trang riêng, không chạy mã app. Dữ liệu màn được chép vào file lúc dựng (JSON từ `ly-thuyet/k6-b1.js`); sửa nội dung trên app thì phải dựng lại bản thử. Mỗi trạm có 7–8 câu được tính.
 - Không ghi gì lên cơ sở dữ liệu.
