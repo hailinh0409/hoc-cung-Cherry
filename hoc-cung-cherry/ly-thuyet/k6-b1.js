@@ -125,8 +125,8 @@ export default {
             nhac: { 0: 'Số 0 là số chẵn.', 2: 'Số 2 là số chẵn.', 8: 'Số 8 là số chẵn, lại không nhỏ hơn 8.', 9: 'Số 9 lẻ nhưng không nhỏ hơn 8.' } } },
         { nhip: 3, can: 'cung', ten: 'Làm cùng: hai điều kiện cùng lúc',
           noi: [['suy-nghi', 'Tìm $x$ vừa **thuộc Q**, vừa **lớn hơn 5**. Đúng **cả hai** điều kiện mới được chọn!']],
-          lam: { loai: 'dong', tap: 'Q', mau: { v: '4', hien: '$x = 4$: không được', loi: '$4 ∈ Q$ nhưng $4$ không lớn hơn $5$: chưa đủ.' },
-            xong: 'Chuẩn! $x$ là $6$ hoặc $8$. Câu “thuộc A nhưng không thuộc B” cũng xét **cả hai** điều kiện như vậy.', dong: [
+          lam: { loai: 'dong', tap: 'Q', mau: { v: '4', hien: '$x = 4$: không được', loi: '$4 ∈ Q$ nhưng $4 < 5$: chưa đủ.' },
+            xong: 'Chuẩn! $x$ là $6$ hoặc $8$: đúng **cả hai** điều kiện.', dong: [
             { trai: '$x = 6$', chon: ['Được', 'Không'], dung: 0, soi: '6', vi: '$6 ∈ Q$ và $6 > 5$: đủ cả hai điều kiện.' },
             { trai: '$x = 7$', chon: ['Được', 'Không'], dung: 1, soi: '7', vi: '$7 > 5$ nhưng tớ soi rồi: $7 ∉ Q$.' },
             { trai: '$x = 8$', chon: ['Được', 'Không'], dung: 0, soi: '8', vi: '$8 ∈ Q$ và $8 > 5$: được!' }] } },
