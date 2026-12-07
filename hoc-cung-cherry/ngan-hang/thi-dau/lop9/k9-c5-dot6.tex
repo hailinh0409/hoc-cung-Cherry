@@ -41,12 +41,12 @@ Trên đường tròn tâm $O$ lấy hai điểm $A, B$ sao cho số đo cung nh
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](55:1.7){A}
-\tkzDefShiftPoint[O](-55:1.7){B}
+\tkzDefShiftPoint[O]({{n/2}}:1.7){A}
+\tkzDefShiftPoint[O]({{-n/2}}:1.7){B}
 \tkzDrawCircle(O,A)
 \tkzDrawSegments(O,A O,B)
 \tkzMarkAngle[size=0.45](B,O,A)
-\foreach \x/\g in {O/180, A/55, B/-55}
+\foreach \x/\g in {O/180, A/{{n/2}}, B/{{-n/2}}}
   \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
 \end{tikzpicture}
 \shortans{{{n}}}
@@ -566,7 +566,7 @@ Cho đường tròn $(O)$ đường kính $AB$ và điểm $C$ thuộc đường
 \coordinate (O) at (0,0);
 \tkzDefShiftPoint[O](180:1.6){A}
 \tkzDefShiftPoint[O](0:1.6){B}
-\tkzDefShiftPoint[O](55:1.6){C}
+\tkzDefShiftPoint[O]({acos({{1/m}})}:1.6){C}
 \coordinate (H) at ($(A)!(C)!(B)$);
 \tkzDefTangent[at=C](O) \tkzGetPoint{c}
 \tkzInterLL(C,c)(A,B) \tkzGetPoint{F}

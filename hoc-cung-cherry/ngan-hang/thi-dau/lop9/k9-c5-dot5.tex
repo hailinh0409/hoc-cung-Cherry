@@ -239,12 +239,12 @@ Cho đường tròn $(O)$ và hai điểm $A, B$ thuộc đường tròn sao cho
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](35:1.7){A}
-\tkzDefShiftPoint[O](-35:1.7){B}
+\tkzDefShiftPoint[O]({{n/2}}:1.7){A}
+\tkzDefShiftPoint[O]({{-n/2}}:1.7){B}
 \tkzDrawCircle(O,A)
 \tkzDrawSegments(O,A O,B)
 \tkzMarkAngle[size=0.45](B,O,A)
-\foreach \x/\g in {O/180, A/35, B/-35}
+\foreach \x/\g in {O/180, A/{{n/2}}, B/{{-n/2}}}
   \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
 \end{tikzpicture}
 \shortans{{{360 - n}}}
@@ -271,11 +271,11 @@ Kim phút của một đồng hồ treo tường có độ dài ${{R}}\text{ cm}
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
 \tkzDefShiftPoint[O](90:1.7){A}
-\tkzDefShiftPoint[O](-30:1.7){B}
+\tkzDefShiftPoint[O]({{90 - 6*t}}:1.7){B}
 \tkzDrawCircle(O,A)
 \tkzDrawSegments(O,A O,B)
 \tkzMarkAngle[size=0.45](B,O,A)
-\foreach \x/\g in {O/-135, A/90, B/-30}
+\foreach \x/\g in {O/-135, A/90, B/{{90 - 6*t}}}
   \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
 \end{tikzpicture}
 \choice{\True ${{ps(t*R, 30)}}\pi\text{ cm}$}
@@ -337,9 +337,9 @@ Người ta muốn may một chiếc khăn trải bàn hình tròn để phủ k
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](0:1.2){A}
+\tkzDefShiftPoint[O](0:{{tron(2*a/(a + b), 2)}}){A}
 \tkzDefShiftPoint[O](0:2.0){B}
-\fill[gray!22, even odd rule] (O) circle (2.0) (O) circle (1.2);
+\fill[gray!22, even odd rule] (O) circle (2.0) (O) circle ({{tron(2*a/(a + b), 2)}});
 \tkzDrawCircle(O,A)
 \tkzDrawCircle(O,B)
 \tkzDrawSegments(O,B)
@@ -399,8 +399,8 @@ Từ điểm $C$ nằm ngoài đường tròn $(O; {{a*b}}\text{ cm})$, kẻ hai
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](120:1.6){A}
-\tkzDefShiftPoint[O](-120:1.6){B}
+\tkzDefShiftPoint[O]({180 - acos({{a/b}})}:1.6){A}
+\tkzDefShiftPoint[O]({acos({{a/b}}) - 180}:1.6){B}
 \tkzDefTangent[at=A](O) \tkzGetPoint{a}
 \tkzDefTangent[at=B](O) \tkzGetPoint{b}
 \tkzInterLL(A,a)(B,b) \tkzGetPoint{C}
@@ -433,8 +433,8 @@ Từ điểm $A$ nằm ngoài đường tròn $(O; {{3*k}}\text{ cm})$ sao cho $
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](120:1.6){B}
-\tkzDefShiftPoint[O](-120:1.6){C}
+\tkzDefShiftPoint[O](126.87:1.6){B}
+\tkzDefShiftPoint[O](-126.87:1.6){C}
 \tkzDefTangent[at=B](O) \tkzGetPoint{b}
 \tkzDefTangent[at=C](O) \tkzGetPoint{c}
 \tkzInterLL(B,b)(C,c) \tkzGetPoint{A}
@@ -569,8 +569,8 @@ Cho đường tròn $(O; {{15*m}}\text{ cm})$. Từ điểm $A$ nằm ngoài đ�
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](125:1.8){B}
-\tkzDefShiftPoint[O](-125:1.8){C}
+\tkzDefShiftPoint[O](126.87:1.8){B}
+\tkzDefShiftPoint[O](-126.87:1.8){C}
 \tkzDefTangent[at=B](O) \tkzGetPoint{b}
 \tkzDefTangent[at=C](O) \tkzGetPoint{c}
 \tkzInterLL(B,b)(C,c) \tkzGetPoint{A}

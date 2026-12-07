@@ -136,7 +136,7 @@ Cho đường tròn tâm $O$ bán kính ${{r}}\text{ cm}$ và đường thẳng 
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](0:1.3){p}
+\tkzDefShiftPoint[O](0:{{tron(2.1*r/(r + k), 2)}}){p}
 \coordinate (d1) at (-2.2,-2.1);
 \coordinate (d2) at (2.2,-2.1);
 \coordinate (H) at ($(d1)!(O)!(d2)$);
@@ -204,8 +204,8 @@ Từ điểm $M$ nằm ngoài đường tròn $(O)$, vẽ hai tiếp tuyến $MA
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](120:1.6){A}
-\tkzDefShiftPoint[O](-120:1.6){B}
+\tkzDefShiftPoint[O]({{90 + m/2}}:1.6){A}
+\tkzDefShiftPoint[O]({{-90 - m/2}}:1.6){B}
 \tkzDefTangent[at=A](O) \tkzGetPoint{a}
 \tkzDefTangent[at=B](O) \tkzGetPoint{b}
 \tkzInterLL(A,a)(B,b) \tkzGetPoint{M}
@@ -267,10 +267,10 @@ Cho hai đường tròn $(O; R)$ và $(O'; R)$ cắt nhau tại hai điểm $A$ 
 \tkzSetUpColors[background=white, text=black]
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
-\coordinate (O1) at (-1.5,0);
-\coordinate (O2) at (1.5,0);
-\tkzDefShiftPoint[O1](0:1.75){p}
-\tkzDefShiftPoint[O2](180:1.75){q}
+\coordinate (O1) at (-1.8,0);
+\coordinate (O2) at (1.8,0);
+\tkzDefShiftPoint[O1](0:1.95){p}
+\tkzDefShiftPoint[O2](180:1.95){q}
 \tkzInterCC(O1,p)(O2,q) \tkzGetPoints{A}{B}
 \tkzInterLL(O1,O2)(A,B) \tkzGetPoint{H}
 \tkzDrawCircle(O1,p)
@@ -458,9 +458,9 @@ Cho hai đường tròn đồng tâm $(O; {{R}}\text{ cm})$ và $(O; {{r}}\text{
 \coordinate (O) at (0,0);
 \tkzDefShiftPoint[O](30:2.1){A}
 \tkzDefShiftPoint[O](150:2.1){B}
-\tkzDefShiftPoint[O](30:1.25){C}
-\tkzDefShiftPoint[O](150:1.25){D}
-\fill[gray!22] (A) arc (30:150:2.1) -- (D) arc (150:30:1.25) -- cycle;
+\tkzDefShiftPoint[O](30:{{tron(2.1*r/R, 2)}}){C}
+\tkzDefShiftPoint[O](150:{{tron(2.1*r/R, 2)}}){D}
+\fill[gray!22] (A) arc (30:150:2.1) -- (D) arc (150:30:{{tron(2.1*r/R, 2)}}) -- cycle;
 \tkzDrawCircle(O,A)
 \tkzDrawCircle(O,C)
 \tkzDrawSegments(O,A O,B)

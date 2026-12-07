@@ -196,8 +196,8 @@ Cho tam giác $ABC$ vuông tại $C$ có $\widehat{ABC} = {{a}}^\circ$ và đư�
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (C) at (0,0);
-\coordinate (B) at (2.2,0);
-\coordinate (A) at (0,3.5);
+\coordinate (B) at ({4*cos({{a}})},0);
+\coordinate (A) at (0,{4*sin({{a}})});
 \coordinate (H) at ($(A)!(C)!(B)$);
 \tkzInterLC(C,B)(C,H) \tkzGetPoints{Q2}{Q}
 \tkzDrawCircle(C,H)
@@ -233,11 +233,11 @@ Một mảnh vải có dạng một phần tư hình vành khuyên giới hạn 
 \coordinate (O) at (0,0);
 \tkzDefShiftPoint[O](0:2.2){A}
 \tkzDefShiftPoint[O](90:2.2){B}
-\tkzDefShiftPoint[O](0:1.25){C}
-\tkzDefShiftPoint[O](90:1.25){D}
-\fill[gray!22] (A) arc (0:90:2.2) -- (D) arc (90:0:1.25) -- cycle;
+\tkzDefShiftPoint[O](0:{{tron(2.2*r/R, 2)}}){C}
+\tkzDefShiftPoint[O](90:{{tron(2.2*r/R, 2)}}){D}
+\fill[gray!22] (A) arc (0:90:2.2) -- (D) arc (90:0:{{tron(2.2*r/R, 2)}}) -- cycle;
 \draw[line width=.8pt] (A) arc (0:90:2.2);
-\draw[line width=.8pt] (C) arc (0:90:1.25);
+\draw[line width=.8pt] (C) arc (0:90:{{tron(2.2*r/R, 2)}});
 \tkzDrawSegments(O,A O,B)
 \tkzMarkRightAngles[size=.2](A,O,B)
 \foreach \x/\g in {O/-135, A/-45, B/135, C/-90, D/180}
@@ -267,9 +267,9 @@ Miệng giếng là một hình tròn có đường kính ${{2*r}}\text{ cm}$. N
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](0:1.2){A}
+\tkzDefShiftPoint[O](0:{{tron(2*r/(r + w), 2)}}){A}
 \tkzDefShiftPoint[O](0:2.0){B}
-\fill[gray!22, even odd rule] (O) circle (2.0) (O) circle (1.2);
+\fill[gray!22, even odd rule] (O) circle (2.0) (O) circle ({{tron(2*r/(r + w), 2)}});
 \tkzDrawCircle(O,A)
 \tkzDrawCircle(O,B)
 \tkzDrawSegments(O,B)
@@ -402,9 +402,9 @@ Cho đường tròn $(O; {{3*k}}\text{ cm})$ và điểm $A$ nằm ngoài đư�
 \tkzSetUpLine[line width=.8pt, color=black]
 \tkzSetUpArc[color=gray, line width=.4pt]
 \coordinate (O) at (0,0);
-\tkzDefShiftPoint[O](125:1.6){B}
-\tkzDefShiftPoint[O](-125:1.6){C}
-\tkzDefShiftPoint[O](-55:1.6){D}
+\tkzDefShiftPoint[O](126.87:1.6){B}
+\tkzDefShiftPoint[O](-126.87:1.6){C}
+\tkzDefShiftPoint[O](-53.13:1.6){D}
 \tkzDefTangent[at=B](O) \tkzGetPoint{b}
 \tkzDefTangent[at=C](O) \tkzGetPoint{c}
 \tkzInterLL(B,b)(C,c) \tkzGetPoint{A}
