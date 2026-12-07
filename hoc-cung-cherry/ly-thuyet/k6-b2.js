@@ -2,6 +2,7 @@
 // Câu lấy sao vẫn ở ngan-hang/tram/lop6/k6-b2.tex.
 // Gemini soạn phiếu thiết kế, Trạm 1, nửa đầu Trạm 2 và màn tự làm, thẻ úp Trạm 4; Claude soạn phần còn lại (bản Gemini bị đứt) và soát.
 // $‾ab‾$: số có gạch trên.
+// 07/12/2026 (PR #143): Claude thêm bảng hàng – lớp (loai: 'bang'), đổi Trạm 1 thành làm mẫu trước – tìm thứ lạc sau, thêm màn cầu nối tới câu lấy sao.
 //
 // ======================== PHIẾU THIẾT KẾ ========================
 //
@@ -110,17 +111,18 @@ export default {
         {
           nhip: 0,
           can: 'mo',
-          ten: 'Làm quen: chữ số và nhóm 3 chữ số',
+          ten: 'Xếp số bước chân vào bảng hàng – lớp',
           dai: {},
-          noi: [['chao', 'Chào @ten! Đồng hồ đi bộ của khối 6 ghi **$2 036 500$** bước. Trước hết tìm thứ lạc nhé!']],
+          noi: [['chao', 'Chào @ten! Đồng hồ đi bộ của khối 6 ghi $2036500$ bước. Cậu xếp từng chữ số vào bảng nhé!']],
           lam: {
-            loai: 'lac',
-            xong: 'Chuẩn! Số tự nhiên dùng $10$ chữ số $0$ đến $9$ và tách nhóm $3$ chữ số từ bên phải.',
-            nhom: [
-              { tieu: 'Các chữ số từ 0 đến 9', pt: ['0', '5', 'X', '9'], la: 2, vi: 'Đây là chữ số quen thuộc của số tự nhiên mà!' },
-              { tieu: 'Các nhóm có đúng 3 chữ số', pt: ['108', '450', '25', '900'], la: 2, vi: 'Số này có đủ 3 chữ số đấy!' },
-              { tieu: 'Cách tách 3 chữ số từ bên phải', pt: ['1 250', '34 600', '123 4', '2 036 500'], la: 2, vi: 'Số này tách đúng 3 chữ số từ phải sang trái mà!' },
-            ],
+            loai: 'bang',
+            so: '2036500',
+            xep: true,
+            nut: 'Chạm ô, bắt đầu từ bên phải',
+            nhac: 'Chữ số cuối cùng đứng ở **hàng đơn vị**, ô ngoài cùng bên phải. Xếp từ phải sang trái nhé!',
+            xepXong: 'Xếp xong! Cứ **3 hàng** thành **1 lớp**.',
+            tim: [{ o: 4, vi: 'Hàng chục nghìn là cột “chục” của **lớp nghìn**.' }, { o: 6 }],
+            xong: 'Chuẩn! Mỗi chữ số đứng ở một hàng, ba hàng liền nhau làm thành một lớp.',
           },
         },
         {
@@ -146,6 +148,21 @@ export default {
             ],
           },
           daiSau: { l: 'Phải → trái' },
+        },
+        {
+          nhip: 1,
+          can: 'lac',
+          ten: 'Làm quen: chữ số và nhóm 3 chữ số',
+          noi: [['suy-nghi', 'Mỗi nhóm lẫn **một** thứ sai. Tìm thứ lạc nhé!']],
+          lam: {
+            loai: 'lac',
+            xong: 'Chuẩn! Số tự nhiên dùng $10$ chữ số $0$ đến $9$ và tách nhóm $3$ chữ số từ bên phải.',
+            nhom: [
+              { tieu: 'Các chữ số từ 0 đến 9', pt: ['0', '5', 'X', '9'], la: 2, vi: 'Đây là chữ số quen thuộc của số tự nhiên mà!' },
+              { tieu: 'Các nhóm có đúng 3 chữ số', pt: ['108', '450', '25', '900'], la: 2, vi: 'Số này có đủ 3 chữ số đấy!' },
+              { tieu: 'Cách tách 3 chữ số từ bên phải', pt: ['1 250', '34 600', '123 4', '2 036 500'], la: 2, vi: 'Số này tách đúng 3 chữ số từ phải sang trái mà!' },
+            ],
+          },
         },
         {
           nhip: 1,
@@ -175,6 +192,22 @@ export default {
               { trai: 'Nhóm $425$ ở cuối', chon: ['Đơn vị', 'Nghìn'], dung: 0, vi: 'Ba chữ số ngoài cùng bên phải là lớp đơn vị.' },
               { trai: 'Nhóm $190$ ở giữa', chon: ['Triệu', 'Nghìn'], dung: 1, vi: 'Ngay bên trái lớp đơn vị là lớp nghìn.' },
               { trai: 'Chữ số $8$ ở đầu', chon: ['Nghìn', 'Triệu'], dung: 1, vi: 'Bên trái lớp nghìn là lớp triệu.' },
+            ],
+          },
+        },
+        {
+          nhip: 1,
+          can: 'cung',
+          ten: 'Mẫu rồi làm cùng: số lớp và số chữ số',
+          noi: [['suy-nghi', 'Biết số lớp thì đếm được số chữ số. Tớ làm mẫu một số, cậu làm tiếp nhé!']],
+          lam: {
+            loai: 'dong',
+            bac: 2,
+            mau: { v: '45 120 300', hien: '$45 120 300$: $2 + 3 + 3 = 8$ chữ số', loi: 'Các lớp bên phải luôn đủ $3$ chữ số; chỉ lớp ngoài cùng bên trái có thể ít hơn.' },
+            dong: [
+              { trai: '3 lớp, lớp ngoài cùng bên trái có $1$ chữ số', chon: ['$7$', '$9$'], dung: 0, vi: 'Hai lớp bên phải đủ $3$ chữ số: $1 + 3 + 3 = 7$.' },
+              { trai: '2 lớp, lớp ngoài cùng bên trái có $3$ chữ số', chon: ['$5$', '$6$'], dung: 1, vi: 'Cả hai lớp đủ $3$ chữ số: $3 + 3 = 6$.' },
+              { trai: '4 lớp, lớp ngoài cùng bên trái có $2$ chữ số', chon: ['$11$', '$12$'], dung: 0, vi: 'Ba lớp bên phải đủ $3$ chữ số: $2 + 3 + 3 + 3 = 11$.' },
             ],
           },
         },
@@ -425,6 +458,18 @@ export default {
           },
         },
         {
+          nhip: 1,
+          can: 'cung',
+          ten: 'Làm cùng: tìm hàng trong bảng (60 418)',
+          noi: [['vui', 'Số lớn hơn thì nhìn bảng hàng – lớp. Tìm từng hàng trong số **$60 418$** nhé!']],
+          lam: {
+            loai: 'bang',
+            so: '60418',
+            tim: [{ o: 4, vi: 'Hàng chục nghìn là cột “chục” của **lớp nghìn**.' }, { o: 3 }, { o: 1 }],
+            xong: 'Chuẩn! Tên hàng ở lớp nghìn là tên cột ghép với “nghìn”: chục nghìn, trăm nghìn.',
+          },
+        },
+        {
           nhip: 2,
           can: 'mau',
           ten: 'Xem mẫu: giá trị theo hàng',
@@ -501,6 +546,36 @@ export default {
               { trai: '$10$ đơn vị $=$', chon: ['$1$ chục', '$1$ trăm'], dung: 0, vi: 'Bên trái hàng đơn vị là hàng chục.' },
               { trai: '$10$ trăm $=$', chon: ['$1$ triệu', '$1$ nghìn'], dung: 1, vi: 'Bên trái hàng trăm là hàng nghìn.' },
               { trai: '$10$ chục $=$', chon: ['$1$ trăm', '$1$ nghìn'], dung: 0, vi: 'Bên trái hàng chục là hàng trăm.' },
+            ],
+          },
+        },
+        {
+          nhip: 3,
+          can: 'mau',
+          ten: 'Xem mẫu: đổi nhiều đơn vị, gấp mấy lần',
+          noi: [['chi-tay', '$1$ trăm $= 10$ chục. Vậy $3$ trăm bằng bao nhiêu chục? Xem tớ nhé!']],
+          lam: {
+            loai: 'mau',
+            buoc: [
+              { hien: '$1$ trăm $= 10$ chục', loi: 'Mỗi trăm là $10$ chục.' },
+              { hien: '$3$ trăm $= 3 × 10 =$ [[$30$ chục]]', loi: '$3$ trăm là $3$ lần $10$ chục: $30$ chục.' },
+              { hien: '$2 222$: [[$20$]] và [[$2$]]', loi: 'Chữ số $2$ ở hàng chục có giá trị $20$, ở hàng đơn vị có giá trị $2$.' },
+              { hien: '$20 : 2 =$ [[$10$]]', loi: 'Sang trái một hàng, giá trị gấp $10$ lần. Sang trái hai hàng thì gấp $100$ lần.' },
+            ],
+          },
+        },
+        {
+          nhip: 3,
+          can: 'cung',
+          ten: 'Làm cùng: đổi nhiều đơn vị, gấp mấy lần',
+          noi: [['vui', 'Cậu thử nhé. Nhớ: mỗi lần sang trái một hàng là gấp $10$ lần!']],
+          lam: {
+            loai: 'dong',
+            bac: 2,
+            dong: [
+              { trai: '$4$ trăm $=$', chon: ['$40$ chục', '$4$ chục'], dung: 0, vi: 'Mỗi trăm là $10$ chục: $4 × 10 = 40$ chục.' },
+              { trai: '$6$ nghìn $=$', chon: ['$600$ trăm', '$60$ trăm'], dung: 1, vi: 'Mỗi nghìn là $10$ trăm: $6 × 10 = 60$ trăm.' },
+              { trai: 'Trong $7 777$, chữ số $7$ hàng trăm gấp chữ số $7$ hàng đơn vị', chon: ['$100$ lần', '$10$ lần'], dung: 0, vi: '$700 : 7 = 100$. Sang trái hai hàng là gấp $100$ lần.' },
             ],
           },
         },
@@ -588,7 +663,7 @@ export default {
             '$‾ab‾$ là số có hai chữ số: $a$ chục, $b$ đơn vị ($a ≠ 0$). $‾ab‾ = a × 10 + b$.',
             '$‾abc‾ = a × 100 + b × 10 + c$ ($a ≠ 0$). Gạch trên để không nhầm với phép nhân $a × b$.',
           ],
-          sgk: 'Kí hiệu ab (có gạch trên) chỉ số tự nhiên có hai chữ số, chữ số hàng chục là a, chữ số hàng đơn vị là b (a ≠ 0): ab = (a × 10) + b. Kí hiệu abc (có gạch trên) chỉ số có ba chữ số: abc = (a × 100) + (b × 10) + c, a ≠ 0.',
+          sgk: '$‾ab‾$ là số tự nhiên có chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$ ($a ≠ 0$): $‾ab‾ = a × 10 + b$. $‾abc‾$ là số có chữ số hàng trăm là $a$, hàng chục là $b$, hàng đơn vị là $c$ ($a ≠ 0$): $‾abc‾ = a × 100 + b × 10 + c$.',
         },
       },
       can: CAN,
@@ -737,6 +812,22 @@ export default {
           },
         },
         {
+          nhip: 3,
+          can: 'cung',
+          ten: 'Mẫu rồi làm cùng: kí hiệu có chữ số 0, thay số',
+          noi: [['suy-nghi', 'Kí hiệu cũng có thể có chữ số $0$, hoặc thay chữ bằng số. Tớ làm mẫu một dòng nhé!']],
+          lam: {
+            loai: 'dong',
+            bac: 2,
+            mau: { v: 'a0b', hien: '$‾a0b‾ = a × 100 + b$', loi: 'Hàng chục là $0$ nên bỏ qua, giống $905 = 9 × 100 + 5$.' },
+            dong: [
+              { trai: '$a = 2$, $b = 7$: $‾a0b‾ =$', chon: ['$207$', '$27$'], dung: 0, vi: 'Giữ chữ số $0$ ở hàng chục: $207$.' },
+              { trai: '$‾ab0‾ =$', chon: ['$a × 100 + b × 10$', '$a × 10 + b$'], dung: 0, vi: '$a$ ở hàng trăm, $b$ ở hàng chục, hàng đơn vị là $0$.' },
+              { trai: '$a = 3$, $b = 5$: $‾ab‾ + ‾ba‾ =$', chon: ['$35 + 53 = 88$', '$3 + 5 + 5 + 3 = 16$'], dung: 0, vi: '$‾ab‾ = 35$, $‾ba‾ = 53$: thay chữ số vào rồi mới cộng.' },
+            ],
+          },
+        },
+        {
           nhip: 4,
           can: 'chac',
           ten: 'Tự làm: tách số 5 009',
@@ -810,7 +901,7 @@ export default {
             'Năm mảnh: **I** là $1$, **V** là $5$, **X** là $10$, **IV** là $4$, **IX** là $9$.',
             'Giá trị số La Mã là **tổng** giá trị các mảnh. Chữ I và X không viết liền nhau quá $3$ lần.',
           ],
-          sgk: 'Số La Mã dùng các kí tự I, V, X (có giá trị 1, 5, 10) và hai thành phần IV, IX (có giá trị 4, 9). Mỗi số La Mã biểu diễn một số tự nhiên bằng tổng giá trị của các thành phần viết nên số đó. Các chữ số I, X không được viết liền nhau quá ba lần.',
+          sgk: 'Các số La Mã từ 1 đến 30 được ghép từ các thành phần I, V, X, IV, IX, có giá trị lần lượt là 1, 5, 10, 4, 9. Giá trị của một số La Mã bằng tổng giá trị các thành phần của nó. Mỗi chữ I, X không được viết liền nhau quá ba lần.',
         },
         vlm: {
           nhan: 'Quy tắc',
@@ -819,7 +910,6 @@ export default {
             'Tách số thành chục và phần lẻ: $24 = 20 + 4$ → XX và IV → **XXIV**.',
             'Mảnh lớn viết trước, mảnh nhỏ viết sau.',
           ],
-          sgk: 'Viết số La Mã từ 1 đến 30: tách số thành tổng các giá trị 10, 9, 5, 4, 1 rồi viết các thành phần tương ứng X, IX, V, IV, I từ trái sang phải.',
         },
       },
       can: CAN,

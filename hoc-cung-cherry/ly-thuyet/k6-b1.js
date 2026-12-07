@@ -2,6 +2,7 @@
 // Soạn lại từ bản mẫu docs/tram-mau/tap-hop.html (PR #131) cho học sinh trung bình. Câu lấy sao vẫn ở ngan-hang/tram/lop6/k6-b1.tex.
 // Cách viết: docs/ly-thuyet-bac-thang/cu-phap.md. Trong chữ: $…$ chữ toán, :tao: biểu tượng quả, **…** in đậm, [[…]] phần vừa thêm, @ten tên em.
 // Căn cứ của từng màn: chỉ thầy thấy (nút Căn cứ). Dùng chung cho cả 4 trạm.
+// 07/12/2026 (PR #143): thêm màn cầu nối tới câu lấy sao (tập kể bằng lời, hai điều kiện, liệt kê từ lời, tính chất số lẻ/chẵn), bậc ② cho ý liệt kê → tính chất.
 const CAN = {
   mo: '**Cụ thể trước, kí hiệu sau** (Fyfe và cộng sự 2014). Em làm việc thật với giỏ quả trước khi gặp chữ “tập hợp”.',
   lac: '**Nhiều ví dụ khác loại, có cả “thứ lạc”** (Marton 2015): thấy cái chung là “nhóm”, thứ lạc cho thấy ranh giới.',
@@ -29,6 +30,7 @@ export default {
         A: { ten: 'A', pt: [':tao:', ':dau:', ':cherry:'] },
         B: { ten: 'B', pt: ['1', '3', '5', '7'] },
         C: { ten: 'C', pt: ['2', '4', '6', '8'] },
+        Q: { ten: 'Q', pt: ['1', '4', '6', '8'] },
       },
       the: {
         th: { nhan: 'Tập hợp', tieu: 'Tập hợp, phần tử',
@@ -82,7 +84,7 @@ export default {
               lam: { loai: 'chon', bac: 2, hoi: 'Tập hợp **E** có táo và dâu. Cách viết nào đúng?', cot2: true, pa: [
                 { h: '$E={$:tao:;:dau:$}$', dung: true, vi: 'Đúng rồi! Ngoặc nhọn { }.' },
                 { h: '$E=($:tao:;:dau:$)$', vi: 'Đây là ngoặc tròn. Tập hợp dùng ngoặc nhọn.' }], giai: 'Tập hợp dùng ngoặc nhọn { }.' } } } },
-        { nhip: 3, can: 'mau', ten: 'Xem mẫu: kí hiệu ∈, ∉',
+        { nhip: 3, can: 'mau', ten: 'Xem mẫu: kí hiệu ∈, ∉', soTay: 'thuoc',
           noi: [['chi-tay', 'Có cách viết gọn câu “dâu có trong giỏ A”. Xem tớ nhé!']],
           lam: { loai: 'mau', tap: 'A', buoc: [
             { soi: 'dau', loi: 'Tớ tìm dâu trong ngoặc của **A**.' },
@@ -90,9 +92,6 @@ export default {
             { soi: 'nho', loi: 'Giờ tìm nho trong ngoặc của **A**…' },
             { hien: ':dau:$∈ A$  [[:nho:$∉ A$]]', loi: 'Không có! Ta viết nho $∉$ A, đọc là “nho **không thuộc** A”. Nét gạch chéo nghĩa là “không”.' }] },
           daiSau: { k: ':dau:$∈A$ :nho:$∉A$' } },
-        { nhip: 3, can: 'ten', ten: 'Thẻ: ∈, ∉', soTay: 'thuoc',
-          noi: [['khen', 'Ghi vào sổ tay nhé!']],
-          lam: { loai: 'the', the: 'thuoc' } },
         { nhip: 3, can: 'cung', ten: 'Làm cùng: ∈, ∉ với quả',
           noi: [['vui', 'Cậu thử nhé, tớ để giỏ **A** ngay đây. Sai thì tớ soi giúp.']],
           lam: { loai: 'dong', bac: 2, tap: 'A', dong: [
@@ -111,6 +110,26 @@ export default {
             { trai: 'Bình: $5 ∈ C$', chon: ['Đúng', 'Sai'], dung: 1, soi: '5', vi: 'Không có số 5 trong C, Bình nói sai.' },
             { trai: 'Chi: $7 ∉ C$', chon: ['Đúng', 'Sai'], dung: 0, soi: '7', vi: 'Không có số 7 trong C, nên 7 ∉ C là đúng.' },
             { trai: 'Dũng: $8 ∉ C$', chon: ['Đúng', 'Sai'], dung: 1, soi: '8', vi: 'Số 8 có trong C, nên “8 ∉ C” là sai.' }] } },
+        // Cầu nối tới câu lấy sao (07/12/2026): tập hợp kể bằng lời, hai điều kiện cùng lúc
+        { nhip: 3, can: 'mau', ten: 'Xem mẫu: tập hợp kể bằng lời',
+          noi: [['chi-tay', 'Có khi tập hợp được **kể bằng lời**: “$H$ là tập hợp các số chẵn nhỏ hơn 10”. Xem tớ viết ra nhé!']],
+          lam: { loai: 'mau', buoc: [
+            { hien: '$0; 2; 4; 6; 8; 10; 12; …$', loi: 'Các số chẵn là $0; 2; 4; 6; 8; 10; …$ (số $0$ cũng là số chẵn).' },
+            { hien: '$0; 2; 4; 6; 8$', loi: '“Nhỏ hơn $10$” thì dừng trước $10$: **không lấy** số $10$.' },
+            { hien: '$H = {$[[$0; 2; 4; 6; 8$]]$}$', loi: 'Ghi vào ngoặc nhọn. Đếm được: $H$ có $5$ phần tử.' },
+            { hien: '$6 ∈ H$  [[$10 ∉ H$]]', loi: 'Viết ra rồi thì soi như cũ: $6$ có trong $H$, còn $10$ thì không.' }] } },
+        { nhip: 3, can: 'cung', ten: 'Làm cùng: số lẻ nhỏ hơn 8',
+          noi: [['vui', 'Đến lượt cậu! **L** là tập hợp các số lẻ nhỏ hơn 8. Chạm từng phần tử của **L** nhé.']],
+          lam: { loai: 'ghep', ten: 'L', kho: ['0', '1', '2', '3', '5', '7', '8', '9'], can: ['1', '3', '5', '7'], nut: 'Chạm các số lẻ nhỏ hơn 8',
+            xong: 'Chuẩn! $L = {1; 3; 5; 7}$, vậy $L$ có $4$ phần tử.',
+            nhac: { 0: 'Số 0 là số chẵn.', 2: 'Số 2 là số chẵn.', 8: 'Số 8 là số chẵn, lại không nhỏ hơn 8.', 9: 'Số 9 lẻ nhưng không nhỏ hơn 8.' } } },
+        { nhip: 3, can: 'cung', ten: 'Làm cùng: hai điều kiện cùng lúc',
+          noi: [['suy-nghi', 'Tìm $x$ vừa **thuộc Q**, vừa **lớn hơn 5**. Đúng **cả hai** điều kiện mới được chọn!']],
+          lam: { loai: 'dong', tap: 'Q', mau: { v: '4', hien: '$x = 4$: không được', loi: '$4 ∈ Q$ nhưng $4$ không lớn hơn $5$: chưa đủ.' },
+            xong: 'Chuẩn! $x$ là $6$ hoặc $8$. Câu “thuộc A nhưng không thuộc B” cũng xét **cả hai** điều kiện như vậy.', dong: [
+            { trai: '$x = 6$', chon: ['Được', 'Không'], dung: 0, soi: '6', vi: '$6 ∈ Q$ và $6 > 5$: đủ cả hai điều kiện.' },
+            { trai: '$x = 7$', chon: ['Được', 'Không'], dung: 1, soi: '7', vi: '$7 > 5$ nhưng tớ soi rồi: $7 ∉ Q$.' },
+            { trai: '$x = 8$', chon: ['Được', 'Không'], dung: 0, soi: '8', vi: '$8 ∈ Q$ và $8 > 5$: được!' }] } },
         { nhip: 4, can: 'chac', ten: 'Tự làm: ∈, ∉ với M',
           noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
           lam: { loai: 'chon', chac: true, cot2: true, hoi: 'Cho $M = {2; 5; 9}$. Cách viết nào đúng?', nhan: 'Dùng ∈, ∉ với tập hợp số', pa: [
@@ -168,6 +187,23 @@ export default {
         { nhip: 1, can: 'ten', ten: 'Thẻ: liệt kê',
           noi: [['y-tuong', 'Ghi vào sổ tay quy tắc này nhé!']],
           lam: { loai: 'the', the: 'lk', moi: true }, daiSau: { q: 'Viết 1 lần' } },
+        // Cầu nối tới câu lấy sao (07/12/2026): liệt kê từ lời mô tả (lớn hơn…, nhỏ hơn…; số có hai chữ số)
+        { nhip: 1, can: 'mau', ten: 'Xem mẫu: liệt kê từ lời',
+          noi: [['chi-tay', 'Liệt kê tập **E** các số tự nhiên **lớn hơn 3** và **nhỏ hơn 7**. Xem tớ chọn từng số nhé!']],
+          lam: { loai: 'mau', buoc: [
+            { hien: '$E = {$[[$4$]]$}$', loi: '“Lớn hơn $3$”: số $3$ không lớn hơn chính nó, nên bắt đầu từ $4$.' },
+            { hien: '$E = {4;$ [[$5$]]$}$', loi: 'Tiếp theo là $5$.' },
+            { hien: '$E = {4; 5;$ [[$6$]]$}$', loi: '“Nhỏ hơn $7$”: dừng ở $6$, **không lấy** $7$. Vậy $E$ có $3$ phần tử.' }] } },
+        { nhip: 1, can: 'cung', ten: 'Làm cùng: lớn hơn 5, nhỏ hơn 9',
+          noi: [['vui', 'Tập **G** gồm các số tự nhiên lớn hơn 5 và nhỏ hơn 9. Chạm các phần tử của **G** nhé!']],
+          lam: { loai: 'ghep', ten: 'G', kho: ['4', '5', '6', '7', '8', '9'], can: ['6', '7', '8'], nut: 'Chạm các phần tử của G',
+            xong: 'Chuẩn! $G = {6; 7; 8}$.',
+            nhac: { 4: 'Số 4 nhỏ hơn 5 mà.', 5: 'Số 5 không lớn hơn 5, nó **bằng** 5.', 9: 'Số 9 không nhỏ hơn 9, nó **bằng** 9.' } } },
+        { nhip: 1, can: 'cung', ten: 'Làm cùng: số có hai chữ số',
+          noi: [['suy-nghi', 'Tập **S**: các số có hai chữ số, hàng chục là **4**, hàng đơn vị **nhỏ hơn 3**. Chạm nhé!']],
+          lam: { loai: 'ghep', ten: 'S', kho: ['34', '40', '41', '42', '43', '4'], can: ['40', '41', '42'], nut: 'Chạm các phần tử của S',
+            xong: 'Chuẩn! Hàng đơn vị là $0$, $1$, $2$: $S = {40; 41; 42}$ có $3$ phần tử.',
+            nhac: { 34: 'Số 34 có chữ số hàng chục là 3.', 43: 'Hàng đơn vị là 3, không nhỏ hơn 3.', 4: 'Số 4 chỉ có một chữ số.' } } },
         { nhip: 2, can: 'cung', ten: 'Làm cùng: chữ số của 1213',
           noi: [['vui', 'Đến lượt cậu! Tớ viết sẵn **K** = { }. Chạm các chữ số của **1213** để ghi vào.']],
           lam: { loai: 'ghep', ten: 'K', kho: ['1', '2', '1', '3'], can: ['1', '2', '3'], nut: 'Chạm từng chữ số',
@@ -299,6 +335,27 @@ export default {
             { hien: '$3 < x$ [[$< 7$]]', loi: 'Bên phải là số **liền sau** $6$: số $7$.' },
             { hien: '${x ∣$ $x$ là số tự nhiên, $3 < x < 7}$', loi: 'Kiểm tra lại: bỏ $3$ và $7$, còn đúng $4; 5; 6$.' }] },
           daiSau: { n: '$3<x<7$' } },
+        // Bậc ② cho ý "từ liệt kê sang tính chất" (07/12/2026), rồi tính chất kiểu khác (số lẻ, số chẵn) cho câu lấy sao
+        { nhip: 3, can: 'cung', ten: 'Làm cùng: từ liệt kê sang tính chất',
+          noi: [['vui', 'Giờ cậu làm với ${6; 7; 8}$ nhé. Tớ hỏi từng chỗ, cậu chọn.']],
+          lam: { loai: 'dong', bac: 2, xong: 'Chuẩn! ${6; 7; 8} = {x ∣$ $x$ là số tự nhiên, $5 < x < 9}$.', dong: [
+            { trai: 'Nhỏ nhất là $6$. Bên trái dấu $<$ ghi', chon: ['$5$', '$6$'], dung: 0, vi: 'Dấu $<$ bỏ đầu mút, nên ghi số liền trước $6$: số $5$.' },
+            { trai: 'Lớn nhất là $8$. Bên phải dấu $<$ ghi', chon: ['$8$', '$9$'], dung: 1, vi: 'Ghi số liền sau $8$: số $9$.' },
+            { trai: 'Kiểm tra: $5 < x < 9$ cho các số', chon: ['$6; 7; 8$', '$5; 6; 7; 8; 9$'], dung: 0, vi: 'Dấu $<$ bỏ cả $5$ và $9$.' }] } },
+        { nhip: 3, can: 'mau', ten: 'Xem mẫu: tính chất là số lẻ',
+          noi: [['thi-tham', 'Tính chất không chỉ là “lớn hơn, nhỏ hơn”. Xem ${1; 3; 5; 7; 9}$ có điểm chung gì nhé!']],
+          lam: { loai: 'mau', buoc: [
+            { hien: '$P = {1; 3; 5; 7; 9}$', loi: 'Tớ nhìn từng số: $1$, $3$, $5$, $7$, $9$.' },
+            { hien: '[[số lẻ]]', loi: 'Điểm chung thứ nhất: đều là **số lẻ**.' },
+            { hien: 'số lẻ, [[$x < 10$]]', loi: 'Điểm chung thứ hai: đều **nhỏ hơn 10** (số lẻ tiếp theo là $11$ thì không có).' },
+            { hien: '$P = {x ∣$ $x$ là số lẻ, $x < 10}$', loi: 'Ghép lại là xong. Kiểm tra: các số lẻ nhỏ hơn $10$ đúng là $1; 3; 5; 7; 9$.' }] } },
+        { nhip: 3, can: 'cung', ten: 'Làm cùng: số chẵn và 3 < x < 11',
+          noi: [['vui', 'Tập $S = {x ∣$ $x$ là số chẵn, $3 < x < 11}$. Số nào thuộc **S**? Xét **cả hai** điều kiện!']],
+          lam: { loai: 'dong', bac: 2, xong: 'Chuẩn! $S = {4; 6; 8; 10}$.', dong: [
+            { trai: '$4$', phai: '$S$', chon: ['$∈$', '$∉$'], dung: 0, vi: '$4$ là số chẵn và $3 < 4 < 11$.' },
+            { trai: '$7$', phai: '$S$', chon: ['$∈$', '$∉$'], dung: 1, vi: '$7$ nằm giữa $3$ và $11$ nhưng là số lẻ.' },
+            { trai: '$10$', phai: '$S$', chon: ['$∈$', '$∉$'], dung: 0, vi: '$10$ là số chẵn và $10 < 11$.' },
+            { trai: '$12$', phai: '$S$', chon: ['$∈$', '$∉$'], dung: 1, vi: '$12$ chẵn nhưng không nhỏ hơn $11$.' }] } },
         { nhip: 4, can: 'chac', ten: 'Tự làm: tìm tính chất',
           noi: [['vui', 'Tự làm nhé! Chọn xong, cho tớ biết cậu chắc hay đoán.']],
           lam: { loai: 'chon', chac: true, cot2: true, hoi: '${5; 6; 7; 8} = {x ∣$ $x$ là số tự nhiên, …$}$. Chỗ trống là', nhan: 'Từ liệt kê sang tính chất', pa: [
@@ -328,7 +385,8 @@ export default {
       dai: [['n', 'ℕ'], ['s', 'ℕ*'], ['g', 'Viết gọn']],
       the: {
         n: { nhan: 'Kí hiệu', tieu: 'Tập hợp $ℕ$',
-          loi: ['Các số $0; 1; 2; 3; …$ là **số tự nhiên**. Tập hợp các số tự nhiên kí hiệu là $ℕ$:', '$ℕ = {0; 1; 2; 3; …}$'],
+          loi: ['Các số $0; 1; 2; 3; …$ là **số tự nhiên**. Tập hợp các số tự nhiên kí hiệu là $ℕ$:', '$ℕ = {0; 1; 2; 3; …}$',
+            'Dấu “…” nghĩa là **còn mãi, không hết**: viết bao nhiêu số tự nhiên thì vẫn còn số lớn hơn.'],
           sgk: 'Tập hợp các số tự nhiên được kí hiệu là ℕ.' },
         s: { nhan: 'Kí hiệu', tieu: 'Tập hợp $ℕ*$',
           loi: ['Bỏ số $0$ khỏi $ℕ$: tập hợp các số tự nhiên khác 0, kí hiệu $ℕ*$ (có dấu sao):', '$ℕ* = {1; 2; 3; …}$', '$0 ∈ ℕ$ nhưng $0 ∉ ℕ*$.'],
@@ -355,7 +413,7 @@ export default {
         { nhip: 2, can: 'mau', ten: 'Xem mẫu: từ ℕ sang ℕ*',
           noi: [['chi-tay', 'Bỏ số 0 khỏi ℕ thì còn gì? Xem tớ nhé.']],
           lam: { loai: 'mau', buoc: [
-            { hien: '$ℕ = {0; 1; 2; 3; …}$', loi: 'Đây là $ℕ$, có cả số $0$.' },
+            { hien: '$ℕ = {0; 1; 2; 3; …}$', loi: 'Đây là $ℕ$, có cả số $0$. Dấu “…” nghĩa là các số cứ tiếp tục mãi, không hết.' },
             { hien: '[[$ℕ* = {1; 2; 3; …}$]]', loi: 'Bỏ số $0$, còn các số tự nhiên **khác 0**. Tập này kí hiệu $ℕ*$, có dấu sao.' },
             { hien: '$0 ∈ ℕ$  [[$0 ∉ ℕ*$]]', loi: 'Số $0$ thuộc $ℕ$ nhưng **không thuộc** $ℕ*$.' }] },
           daiSau: { s: '${1;2;3;…}$' } },
@@ -373,7 +431,7 @@ export default {
           lam: { loai: 'mau', buoc: [
             { hien: '${x ∣$ $x$ là số tự nhiên, $x < 4}$', loi: 'Cách viết ở Trạm 3.' },
             { hien: '${x$ [[$∈ ℕ$]] $∣ x < 4}$', loi: '“$x$ là số tự nhiên” chính là $x ∈ ℕ$. Viết vào **trước** dấu $∣$.' },
-            { hien: '${x ∈ ℕ ∣ x < 4} = {0; 1; 2; 3}$', loi: 'Liệt kê: **có** số $0$, **không lấy** số $4$.' }] },
+            { hien: '${x ∈ ℕ ∣ x < 4} = {0; 1; 2; 3}$', loi: 'Liệt kê: **có** số $0$, **không lấy** số $4$. Đếm được $4$ phần tử (nhớ đếm cả số $0$).' }] },
           daiSau: { g: '$x∈ℕ$' } },
         { nhip: 3, can: 'cung', ten: 'Làm cùng: x ∈ ℕ*, x < 4',
           noi: [['vui', 'Tập $E = {x ∈ ℕ* ∣ x < 4}$. Để ý dấu sao! Cậu chạm các phần tử của **E**.']],
