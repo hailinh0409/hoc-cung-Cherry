@@ -1,0 +1,443 @@
+%%% slug: k10-c4-dot1
+%%% grade: 10
+%%% status: published
+%%% phan: thi-dau
+%%% chuong: k10-c4
+%%% sort: 401
+%%% nguon: 
+%%% updated_at: 2026-12-05T16:45:30.290Z
+
+\chude{Kho Thi đấu · Chương 4. Vectơ · đợt 1}
+
+\man{1}{Nhận biết}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | câu 3
+% Dạng: hai vectơ bằng nhau trong hình bình hành
+% Đáp án gốc: không có
+% Ý: nhận biết hai vectơ cùng hướng và cùng độ dài trong hình bình hành. Lỗi: nhầm hai vectơ đối nhau hoặc hai đường chéo là bằng nhau.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra $\overrightarrow{AD} = \overrightarrow{BC}$.
+\begin{ex}
+Cho hình bình hành $ABCD$ như hình vẽ. Khẳng định nào sau đây đúng?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (D) at (0,0);
+\coordinate (C) at (4.5,0);
+\coordinate (A) at (1.2,2.4);
+\coordinate (B) at ($(A)+(C)-(D)$);
+
+\tkzDrawPolygon(A,B,C,D)
+
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $\overrightarrow{AD} = \overrightarrow{BC}$}
+{$\overrightarrow{AC} = \overrightarrow{BD}$ \sai{Hai vectơ này không cùng phương vì nằm trên hai đường chéo cắt nhau.}}
+{$\overrightarrow{AB} = \overrightarrow{CD}$ \sai{Hai vectơ này có cùng độ dài nhưng ngược hướng nhau.}}
+{$\overrightarrow{BA} = \overrightarrow{DC}$ \sai{Hai vectơ này có cùng độ dài nhưng ngược hướng nhau.}}
+\loigiai{Vì $ABCD$ là hình bình hành nên $AD \parallel BC$, $AD = BC$ và hai vectơ $\overrightarrow{AD}$, $\overrightarrow{BC}$ cùng hướng. Suy ra $\overrightarrow{AD} = \overrightarrow{BC}$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | câu 4
+% Dạng: tích vô hướng theo định nghĩa
+% Gốc: a=8; b=9
+% Đáp án gốc: không có
+% Ý: tính tích vô hướng theo công thức $\vec{a}\cdot\vec{b}=|\vec{a}|\cdot|\vec{b}|\cdot\cos(\vec{a},\vec{b})$. Lỗi: quên dấu âm của $\cos 150^\circ$; nhầm $\cos 150^\circ$ với $-\dfrac{\sqrt{2}}{2}$.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra $-36\sqrt{3}$.
+\begin{ex}
+%@ a = chon(4, 6, 8, 10, 12)
+%@ b = ngaunhien(3, 9)
+%@ dieukien: a != b
+Cho hai vectơ $\vec{a}$ và $\vec{b}$ thỏa mãn $|\vec{a}| = {{a}}$, $|\vec{b}| = {{b}}$ và $(\vec{a}, \vec{b}) = 150^\circ$. Tích vô hướng $\vec{a}\cdot\vec{b}$ bằng
+\choice{\True $-{{a*b/2}}\sqrt{3}$}
+{${{a*b/2}}\sqrt{3}$ \sai{Vì góc giữa hai vectơ là góc tù nên côsin của góc đó mang dấu âm.}}
+{$-{{a*b/2}}\sqrt{2}$ \sai{Nhầm giá trị lượng giác của $\cos 150^\circ$ với góc $135^\circ$.}}
+{${{a*b/2}}\sqrt{2}$ \sai{Nhầm cả dấu và giá trị lượng giác của $\cos 150^\circ$.}}
+\loigiai{Ta có $\vec{a}\cdot\vec{b} = |\vec{a}|\cdot|\vec{b}|\cdot\cos 150^\circ = {{a}}\cdot{{b}}\cdot\left(-\dfrac{\sqrt{3}}{2}\right) = -{{a*b/2}}\sqrt{3}$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | câu 5
+% Dạng: độ dài vectơ trong hình chữ nhật
+% Gốc: k=2
+% Đáp án gốc: không có
+% Ý: độ dài vectơ $\overrightarrow{AC}$ bằng độ dài đường chéo $AC$ tính bằng định lí Pythagore. Lỗi: cộng thẳng $AB+AD$; quên lấy căn bậc hai.
+% CẦN XEM: đề không có đáp án kèm theo, chuyển từ trắc nghiệm sang trả lời ngắn; em tự giải ra 10.
+\begin{exfb}
+%@ k = ngaunhien(1, 6)
+Cho hình chữ nhật $ABCD$ có cạnh $AB = {{4*k}}$ và $AD = {{3*k}}$. Tính độ dài của vectơ $\overrightarrow{AC}$.
+\shortans{{{5*k}}}
+\saithuong{{{7*k}}}{Không thể cộng trực tiếp độ dài hai cạnh $AB$ và $AD$ để ra đường chéo $AC$.}
+\saithuong{{{25*k*k}}}{Quên khai căn bậc hai sau khi tính $AB^2 + AD^2$.}
+\loigiai{Trong tam giác $ADC$ vuông tại $D$ có $CD = AB = {{4*k}}$ và $AD = {{3*k}}$. Theo định lí Pythagore, $|\overrightarrow{AC}| = AC = \sqrt{{{4*k}}^2 + {{3*k}}^2} = {{5*k}}$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 THPT Triệu Sơn 4 2024–2025 (mã đề 102) | câu 1
+% Dạng: tìm đỉnh thứ tư hình bình hành
+% Gốc: xA=0; yA=-3; xB=2; yB=1; xD=5; yD=5
+% Đáp án gốc: $C(7; 9)$
+% Ý: dùng $\overrightarrow{AB} = \overrightarrow{DC}$ để tìm tọa độ $C$. Lỗi: nhầm thứ tự đỉnh thành hình bình hành $ABDC$ hoặc $ACBD$; ngược dấu cả hai tọa độ.
+\begin{ex}
+%@ xA = ngaunhien(-4, 4)
+%@ yA = ngaunhien(-4, 4)
+%@ xB = ngaunhien(-4, 5)
+%@ yB = ngaunhien(-4, 5)
+%@ xD = ngaunhien(-4, 6)
+%@ yD = ngaunhien(-4, 6)
+%@ dieukien: (xB - xA)*(yD - yA) != (yB - yA)*(xD - xA) && (xB + xD - xA != 0 || yB + yD - yA != 0) && (xB != 0 || yB != 0) && (xD != 0 || yD != 0)
+Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A({{xA}}; {{yA}})$, $B({{xB}}; {{yB}})$, $D({{xD}}; {{yD}})$. Tọa độ điểm $C$ để tứ giác $ABCD$ là hình bình hành là
+\choice{\True $C({{xB+xD-xA}}; {{yB+yD-yA}})$}
+{$C({{xA+xD-xB}}; {{yA+yD-yB}})$ \sai{Nhầm đẳng thức thành $\overrightarrow{BA} = \overrightarrow{DC}$, ứng với hình bình hành $ABDC$.}}
+{$C({{-(xB+xD-xA)}}; {{-(yB+yD-yA)}})$ \sai{Nhầm dấu khi chuyển vế tìm tọa độ điểm $C$.}}
+{$C({{xA+xB-xD}}; {{yA+yB-yD}})$ \sai{Nhầm đẳng thức thành $\overrightarrow{AD} = \overrightarrow{CB}$, ứng với hình bình hành $ACBD$.}}
+\loigiai{Để $ABCD$ là hình bình hành thì $\overrightarrow{AB} = \overrightarrow{DC}$, suy ra $x_C = x_B + x_D - x_A = {{xB+xD-xA}}$ và $y_C = y_B + y_D - y_A = {{yB+yD-yA}}$. Vậy $C({{xB+xD-xA}}; {{yB+yD-yA}})$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 THPT Triệu Sơn 4 2024–2025 (mã đề 103) | câu 1
+% Dạng: biểu thức tọa độ tích vô hướng
+% Gốc: a1=5; a2=-6; b1=3; b2=-4
+% Đáp án gốc: không có
+% Ý: áp dụng trực tiếp công thức $\vec{a}\cdot\vec{b}=x_1x_2+y_1y_2$. Lỗi: đổi dấu cộng thành dấu trừ; nhân chéo hoành độ với tung độ.
+% CẦN XEM: bản trích đề gốc thiếu 4 phương án chọn nên chuyển sang trả lời ngắn; em tự giải ra 39.
+\begin{exfb}
+%@ a1 = ngaunhien(-7, 7)
+%@ a2 = ngaunhien(-7, 7)
+%@ b1 = ngaunhien(-7, 7)
+%@ b2 = ngaunhien(-7, 7)
+%@ dieukien: a1 != 0 && a2 != 0 && b1 != 0 && b2 != 0 && a1*b1 + a2*b2 != a1*b1 - a2*b2 && a1*b1 + a2*b2 != a1*b2 + a2*b1 && a1*b1 - a2*b2 != a1*b2 + a2*b1
+Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\vec{a} = ({{a1}}; {{a2}})$ và $\vec{b} = ({{b1}}; {{b2}})$. Tính tích vô hướng $\vec{a}\cdot\vec{b}$.
+\shortans{{{a1*b1+a2*b2}}}
+\saithuong{{{a1*b1-a2*b2}}}{Nhầm dấu cộng thành dấu trừ trong biểu thức tọa độ của tích vô hướng.}
+\saithuong{{{a1*b2+a2*b1}}}{Nhân chéo hoành độ vectơ này với tung độ vectơ kia thay vì nhân các tọa độ tương ứng.}
+\loigiai{Ta có $\vec{a}\cdot\vec{b} = {{a1}}\cdot{{~b1}} + {{~a2}}\cdot{{~b2}} = {{a1*b1+a2*b2}}$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1, đề 2) | câu 3
+% Dạng: tọa độ trọng tâm tam giác
+% Gốc: a=-2; b=3; xA=-3; yA=-6; xB=-3; yB=9; m=2; n=3
+% Đáp án gốc: không có
+% Ý: tính tọa độ trọng tâm $G$ rồi thế vào biểu thức bậc nhất. Lỗi: quên chia cho 3 khi tính tọa độ trọng tâm; đổi chỗ hoành độ và tung độ.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra 5.
+\begin{exfb}
+%@ a = ngaunhien(-4, 4)
+%@ b = ngaunhien(-4, 4)
+%@ xA = ngaunhien(-6, 6)
+%@ yA = ngaunhien(-6, 6)
+%@ xB = ngaunhien(-6, 6)
+%@ yB = ngaunhien(-6, 9)
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(2, 4)
+%@ dieukien: a != b && m != n && m*a + n*b != 0 && m*a + n*b != m*b + n*a && abs(3*a - xA - xB) <= 9 && abs(3*b - yA - yB) <= 9 && (xB - xA)*(3*b - yA - yB - yA) != (yB - yA)*(3*a - xA - xB - xA)
+Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A({{xA}}; {{yA}})$, $B({{xB}}; {{yB}})$ và $C({{3*a-xA-xB}}; {{3*b-yA-yB}})$. Gọi $G(a; b)$ là trọng tâm tam giác $ABC$. Tính giá trị biểu thức $T = {{m}}a + {{n}}b$.
+\shortans{{{m*a+n*b}}}
+\saithuong{{{3*(m*a+n*b)}}}{Quên chia tổng tọa độ ba đỉnh cho $3$ khi tính tọa độ trọng tâm.}
+\saithuong{{{m*b+n*a}}}{Thay nhầm hoành độ và tung độ của trọng tâm vào biểu thức $T$.}
+\loigiai{Tọa độ trọng tâm $G$ là $a = \dfrac{{{xA}} + {{~xB}} + {{~(3*a-xA-xB)}}}{3} = {{a}}$ và $b = \dfrac{{{yA}} + {{~yB}} + {{~(3*b-yA-yB)}}}{3} = {{b}}$. Suy ra $T = {{m}}\cdot{{~a}} + {{n}}\cdot{{~b}} = {{m*a+n*b}}$.}
+\end{exfb}
+
+\man{2}{Thông hiểu}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | phần 4 câu 1
+% Dạng: quy tắc cộng và quy tắc hiệu vectơ
+% Đáp án gốc: không có
+% Ý: kiểm tra quy tắc ba điểm, quy tắc hiệu và chèn điểm với bốn điểm bất kì. Lỗi: viết ngược thứ tự điểm của quy tắc hiệu; nhầm vòng khép kín với vectơ có cùng điểm đầu cuối.
+% CẦN XEM: đề không có đáp án kèm theo, chuyển từ tự luận chứng minh đẳng thức sang dạng đúng/sai 4 ý; đáp án tự giải là Đ S Đ S.
+\begin{extf}
+Cho bốn điểm $M$, $N$, $P$, $K$ bất kì. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True $\overrightarrow{MN} + \overrightarrow{KM} + \overrightarrow{NP} = \overrightarrow{KP}$. \sai{Đúng, vì $\overrightarrow{KM} + \overrightarrow{MN} + \overrightarrow{NP} = \overrightarrow{KN} + \overrightarrow{NP} = \overrightarrow{KP}$.}}
+{$\overrightarrow{MN} - \overrightarrow{MP} = \overrightarrow{NP}$. \sai{Sai, theo quy tắc hiệu hai vectơ chung gốc thì $\overrightarrow{MN} - \overrightarrow{MP} = \overrightarrow{PN}$.}}
+{\True $\overrightarrow{MN} + \overrightarrow{PK} = \overrightarrow{MK} + \overrightarrow{PN}$. \sai{Đúng, vì $\overrightarrow{MN} + \overrightarrow{PK} = (\overrightarrow{MK} + \overrightarrow{KN}) + (\overrightarrow{PN} + \overrightarrow{NK}) = \overrightarrow{MK} + \overrightarrow{PN}$.}}
+{$\overrightarrow{MN} + \overrightarrow{NP} + \overrightarrow{PK} + \overrightarrow{MK} = \overrightarrow{0}$. \sai{Sai, vì $\overrightarrow{MN} + \overrightarrow{NP} + \overrightarrow{PK} = \overrightarrow{MK}$ nên tổng bằng $2\overrightarrow{MK}$.}}
+\loigiai{Ý 1 đúng theo quy tắc ba điểm, ý 2 sai vì ngược hướng quy tắc hiệu, ý 3 đúng nhờ chèn điểm, ý 4 sai vì thiếu dấu trừ ở $\overrightarrow{MK}$.}
+\end{extf}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 2025–2026 (đề số 9) | câu 20
+% Dạng: góc giữa hai vectơ trong tam giác vuông
+% Gốc: u=2; v=1
+% Đáp án gốc: không có
+% Ý: nhận biết góc $(\overrightarrow{AB}, \overrightarrow{BC}) = 180^\circ - \widehat{ABC}$ vì hai vectơ không chung gốc. Lỗi: quên dấu trừ; lấy nhầm cạnh đối chia cạnh huyền.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra -3/5.
+\begin{exfb}
+%@ u = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+%@ dieukien: u > v && ucln(u, v) == 1 && (u + v) % 2 == 1
+Cho tam giác $ABC$ vuông tại $A$ có $AB = {{u*u-v*v}}a$ và $AC = {{2*u*v}}a$ (với $a > 0$). Tính $\cos(\overrightarrow{AB}, \overrightarrow{BC})$ (viết dạng phân số a/b).
+\shortans{-{{u*u-v*v}}/{{u*u+v*v}}}
+\saithuong{{{u*u-v*v}}/{{u*u+v*v}}}{Hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{BC}$ chưa chung gốc nên góc giữa chúng là góc bù với $\widehat{ABC}$.}
+\saithuong{-{{2*u*v}}/{{u*u+v*v}}}{Nhầm cạnh kề của góc $B$ là $AC$ thay vì $AB$.}
+\loigiai{Theo định lí Pythagore, $BC = \sqrt{AB^2 + AC^2} = {{u*u+v*v}}a$. Vì $(\overrightarrow{AB}, \overrightarrow{BC}) = 180^\circ - (\overrightarrow{BA}, \overrightarrow{BC}) = 180^\circ - \widehat{ABC}$ nên $\cos(\overrightarrow{AB}, \overrightarrow{BC}) = -\cos\widehat{ABC} = -\dfrac{AB}{BC} = -\dfrac{{{u*u-v*v}}}{{{u*u+v*v}}}$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 (mã đề 101, 103) | phần 2 câu 2
+% Dạng: tìm tọa độ điểm từ đẳng thức vectơ
+% Gốc: xA=1; yA=1; xB=2; yB=-2; k=-2
+% Đáp án gốc: $M(-1; 7)$
+% Ý: giải hệ tìm tọa độ điểm $M$ từ $\overrightarrow{AM} = k\overrightarrow{AB}$. Lỗi: quên cộng tọa độ điểm $A$; nhầm dấu khi chuyển vế; nhầm gốc thành $B$.
+\begin{ex}
+%@ xA = ngaunhien(-3, 4)
+%@ yA = ngaunhien(-3, 4)
+%@ xB = ngaunhien(-3, 4)
+%@ yB = ngaunhien(-3, 4)
+%@ k = chon(-3, -2, 2, 3)
+%@ dieukien: (xA != xB || yA != yB) && (xA != 0 || yA != 0) && (xB != 0 || yB != 0) && (xA != 2*k*(xB - xA) || yA != 2*k*(yB - yA))
+Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A({{xA}}; {{yA}})$ và $B({{xB}}; {{yB}})$. Tọa độ điểm $M$ thỏa mãn $\overrightarrow{AM} = {{k}}\overrightarrow{AB}$ là
+\choice{\True $M({{xA+k*(xB-xA)}}; {{yA+k*(yB-yA)}})$}
+{$M({{k*(xB-xA)}}; {{k*(yB-yA)}})$ \sai{Đây mới là tọa độ của vectơ $\overrightarrow{AM}$, chưa cộng tọa độ điểm $A$.}}
+{$M({{xA-k*(xB-xA)}}; {{yA-k*(yB-yA)}})$ \sai{Nhầm dấu khi chuyển vế hoặc lấy ngược hiệu tọa độ.}}
+{$M({{xB+k*(xB-xA)}}; {{yB+k*(yB-yA)}})$ \sai{Nhầm điểm gốc của vectơ $\overrightarrow{AM}$ thành điểm $B$.}}
+\loigiai{Ta có $\overrightarrow{AB} = ({{xB-xA}}; {{yB-yA}})$ nên ${{k}}\overrightarrow{AB} = ({{k*(xB-xA)}}; {{k*(yB-yA)}})$. Từ $\overrightarrow{AM} = {{k}}\overrightarrow{AB}$ suy ra $x_M = {{xA}} + {{~(k*(xB-xA))}} = {{xA+k*(xB-xA)}}$ và $y_M = {{yA}} + {{~(k*(yB-yA))}} = {{yA+k*(yB-yA)}}$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | phần 4 câu 1
+% Dạng: tích vô hướng bằng cách phân tích vectơ
+% Gốc: a=3; b=4
+% Đáp án gốc: không có
+% Ý: tách $\overrightarrow{BC} = \overrightarrow{AC} - \overrightarrow{AB}$ rồi khai triển tích vô hướng. Lỗi: chỉ tính $\overrightarrow{AB}\cdot\overrightarrow{AC}$; tách ngược thành $\overrightarrow{AB} - \overrightarrow{AC}$.
+% CẦN XEM: đề không có đáp án kèm theo, tách riêng ý tính $\overrightarrow{AB}\cdot\overrightarrow{BC}$ từ câu tự luận; em tự giải ra -3.
+\begin{exfb}
+%@ a = chon(2, 3, 4, 5, 6)
+%@ b = chon(2, 4, 6, 8)
+%@ dieukien: a != b && a*b/2 != a*a
+Cho tam giác $ABC$ có $AB = {{a}}$, $AC = {{b}}$ và $\widehat{BAC} = 60^\circ$. Tính tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{BC}$.
+\shortans{{{a*b/2-a*a}}}
+\saithuong{{{a*b/2}}}{Đây là giá trị của $\overrightarrow{AB}\cdot\overrightarrow{AC}$, chưa tính $\overrightarrow{AB}\cdot\overrightarrow{BC}$.}
+\saithuong{{{a*a-a*b/2}}}{Phân tích ngược $\overrightarrow{BC} = \overrightarrow{AB} - \overrightarrow{AC}$ nên kết quả bị đổi dấu.}
+\loigiai{Ta có $\overrightarrow{AB}\cdot\overrightarrow{BC} = \overrightarrow{AB}\cdot(\overrightarrow{AC} - \overrightarrow{AB}) = \overrightarrow{AB}\cdot\overrightarrow{AC} - AB^2 = {{a}}\cdot{{b}}\cdot\cos 60^\circ - {{a}}^2 = {{a*b/2}} - {{a*a}} = {{a*b/2-a*a}}$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | câu 6
+% Dạng: độ dài tổ hợp hai vectơ vuông góc
+% Gốc: a=5
+% Đáp án gốc: không có
+% Ý: bình phương vô hướng $|2\overrightarrow{AD}+\overrightarrow{AB}|^2 = 4AD^2 + AB^2$ nhờ $AD \perp AB$. Lỗi: cộng thẳng $2AD+AB$; quên khai căn bậc hai; trừ thay vì cộng bình phương.
+% CẦN XEM: đề không có đáp án kèm theo, chuyển từ tự luận sang trắc nghiệm vì kết quả chứa căn; em tự giải ra $5\sqrt{5}$.
+\begin{ex}
+%@ a = ngaunhien(2, 8)
+Cho hình vuông $ABCD$ có cạnh $AD = {{a}}$. Độ dài của vectơ $2\overrightarrow{AD} + \overrightarrow{AB}$ bằng
+\choice{\True ${{a}}\sqrt{5}$}
+{${{3*a}}$ \sai{Không được cộng trực tiếp hai độ dài $2AD$ và $AB$ vì hai vectơ không cùng hướng.}}
+{${{a}}\sqrt{3}$ \sai{Nhầm dấu cộng thành dấu trừ khi tính bình phương độ dài hai vectơ vuông góc.}}
+{${{5*a*a}}$ \sai{Đây mới là bình phương độ dài, quên khai căn bậc hai.}}
+\loigiai{Vì $ABCD$ là hình vuông cạnh ${{a}}$ nên $\overrightarrow{AD}\cdot\overrightarrow{AB} = 0$ và $AD = AB = {{a}}$. Suy ra $|2\overrightarrow{AD} + \overrightarrow{AB}| = \sqrt{4AD^2 + AB^2} = \sqrt{5\cdot{{a}}^2} = {{a}}\sqrt{5}$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | câu 4
+% Dạng: độ dài tổng hai vectơ biết góc xen giữa
+% Gốc: m=2; n=1
+% Đáp án gốc: không có
+% Ý: tính $|\vec{a}+\vec{b}| = \sqrt{|\vec{a}|^2 + |\vec{b}|^2 + 2|\vec{a}||\vec{b}|\cos 60^\circ}$. Lỗi: cộng thẳng $|\vec{a}|+|\vec{b}|$; quên khai căn bậc hai.
+% CẦN XEM: đề không có đáp án kèm theo, lược bỏ ghi chú làm tròn vì kết quả đúng là số nguyên; em tự giải ra 7.
+\begin{exfb}
+%@ m = ngaunhien(2, 4)
+%@ n = ngaunhien(1, 3)
+%@ dieukien: m > n
+Cho hai vectơ $\vec{a}$ và $\vec{b}$ biết $|\vec{a}| = {{m*m-n*n}}$, $|\vec{b}| = {{2*m*n+n*n}}$ và $(\vec{a}, \vec{b}) = 60^\circ$. Tính $|\vec{a} + \vec{b}|$.
+\shortans{{{m*m+m*n+n*n}}}
+\saithuong{{{m*m+2*m*n}}}{Không được lấy tổng $|\vec{a}| + |\vec{b}|$ khi hai vectơ không cùng hướng.}
+\saithuong{{{(m*m+m*n+n*n)*(m*m+m*n+n*n)}}}{Đây mới là $|\vec{a} + \vec{b}|^2$, quên khai căn bậc hai.}
+\loigiai{Ta có $|\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + 2|\vec{a}|\cdot|\vec{b}|\cdot\cos 60^\circ = {{m*m-n*n}}^2 + {{2*m*n+n*n}}^2 + {{m*m-n*n}}\cdot{{2*m*n+n*n}} = {{(m*m+m*n+n*n)*(m*m+m*n+n*n)}}$. Suy ra $|\vec{a} + \vec{b}| = {{m*m+m*n+n*n}}$.}
+\end{exfb}
+
+\man{3}{Vận dụng}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 2025–2026 | câu 22
+% Dạng: phân tích vectơ theo hai vectơ cho trước
+% Đáp án gốc: không có
+% Ý: dùng tính chất trọng tâm, trung điểm và điểm đối xứng để phân tích $\overrightarrow{MD}$ theo $\overrightarrow{AB}$, $\overrightarrow{AC}$. Lỗi: tính ngược thành $\overrightarrow{DM}$; dừng ở $\overrightarrow{AD}$; nhầm điểm đối xứng của $C$ qua $G$.
+% CẦN XEM: đề không có đáp án kèm theo, chuyển từ tự luận sang trắc nghiệm; em tự giải ra $\overrightarrow{MD} = -\dfrac{5}{6}\overrightarrow{AB} + \dfrac{1}{6}\overrightarrow{AC}$.
+\begin{ex}
+Cho tam giác $ABC$ có $G$ là trọng tâm. Gọi $D$ là điểm đối xứng của $B$ qua $G$ và $M$ là trung điểm của cạnh $BC$. Biểu diễn vectơ $\overrightarrow{MD}$ theo hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AC}$ ta được
+\choice{\True $\overrightarrow{MD} = -\dfrac{5}{6}\overrightarrow{AB} + \dfrac{1}{6}\overrightarrow{AC}$}
+{$\overrightarrow{MD} = \dfrac{5}{6}\overrightarrow{AB} - \dfrac{1}{6}\overrightarrow{AC}$ \sai{Tính nhầm theo hiệu $\overrightarrow{AM} - \overrightarrow{AD}$ tức là vectơ $\overrightarrow{DM}$.}}
+{$\overrightarrow{MD} = -\dfrac{1}{3}\overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AC}$ \sai{Đây mới là biểu diễn của vectơ $\overrightarrow{AD}$, chưa trừ đi vectơ $\overrightarrow{AM}$.}}
+{$\overrightarrow{MD} = \dfrac{1}{6}\overrightarrow{AB} - \dfrac{5}{6}\overrightarrow{AC}$ \sai{Nhầm giả thiết thành $D$ đối xứng với $C$ qua $G$.}}
+\loigiai{Vì $G$ là trung điểm của $BD$ nên $\overrightarrow{AD} = 2\overrightarrow{AG} - \overrightarrow{AB} = \dfrac{2}{3}(\overrightarrow{AB} + \overrightarrow{AC}) - \overrightarrow{AB} = -\dfrac{1}{3}\overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AC}$. Lại có $\overrightarrow{AM} = \dfrac{1}{2}(\overrightarrow{AB} + \overrightarrow{AC})$, suy ra $\overrightarrow{MD} = \overrightarrow{AD} - \overrightarrow{AM} = -\dfrac{5}{6}\overrightarrow{AB} + \dfrac{1}{6}\overrightarrow{AC}$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | câu 3
+% Dạng: ứng dụng tổng hợp lực cân bằng
+% Gốc: f1=20; f2=30
+% Đáp án gốc: không có
+% Ý: điều kiện cân bằng $\vec{F}_1+\vec{F}_2+\vec{F}=\vec{0}$ suy ra $|\vec{F}|=|\vec{F}_1+\vec{F}_2|$. Lỗi: nhầm $\cos 120^\circ = \dfrac{1}{2}$; cộng thẳng cường độ hai lực.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra 26,5.
+\begin{exfb}
+%@ f1 = chon(10, 20, 30)
+%@ f2 = chon(20, 30, 40)
+%@ dieukien: f1 < f2
+Cho ba lực $\vec{F}_1$, $\vec{F}_2$, $\vec{F}$ cùng tác động đến một vật tại vị trí $M$. Biết cường độ của hai lực $\vec{F}_1$, $\vec{F}_2$ lần lượt là ${{f1}}\text{ N}$ và ${{f2}}\text{ N}$, góc giữa hai vectơ lực $\vec{F}_1$ và $\vec{F}_2$ bằng $120^\circ$, và vật ở trạng thái cân bằng. Tính cường độ của lực $\vec{F}$ theo đơn vị N (làm tròn kết quả đến hàng phần chục).
+\shortans{{{tron(sqrt(f1*f1+f2*f2-f1*f2), 1)}}}
+\saithuong{{{tron(sqrt(f1*f1+f2*f2+f1*f2), 1)}}}{Nhầm giá trị $\cos 120^\circ$ là số dương thay vì $-\dfrac{1}{2}$.}
+\saithuong{{{f1+f2}}}{Không thể cộng trực tiếp cường độ hai lực không cùng hướng.}
+\loigiai{Vì vật cân bằng nên $\vec{F}_1 + \vec{F}_2 + \vec{F} = \vec{0}$, suy ra $|\vec{F}| = |\vec{F}_1 + \vec{F}_2| = \sqrt{{{f1}}^2 + {{f2}}^2 + 2\cdot{{f1}}\cdot{{f2}}\cdot\cos 120^\circ} = \sqrt{{{f1*f1+f2*f2-f1*f2}}} \approx {{tron(sqrt(f1*f1+f2*f2-f1*f2), 1)}}\text{ (N)}$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | phần 4 câu 1
+% Dạng: ứng dụng vectơ tọa độ vào chuyển động
+% Gốc: xA=4; yA=8; vx=-3; vy=1
+% Đáp án gốc: không có
+% Ý: chuyển động thẳng đều nên $\overrightarrow{AB} = 4\overrightarrow{BC}$, suy ra $\overrightarrow{AB} = \dfrac{4}{5}\overrightarrow{AC}$. Lỗi: nhầm tỉ số $\dfrac{1}{5}$; quên cộng tọa độ điểm $A$; ngược hướng vectơ $\overrightarrow{AC}$.
+% CẦN XEM: đề không có đáp án kèm theo, chuyển từ tự luận sang trắc nghiệm; em tự giải ra $B(-8; 12)$.
+\begin{ex}
+%@ xA = ngaunhien(-6, 8)
+%@ yA = ngaunhien(-6, 8)
+%@ vx = ngaunhien(-4, 4)
+%@ vy = ngaunhien(-4, 4)
+%@ dieukien: (vx != 0 || vy != 0) && (xA != 0 || yA != 0) && (xA != 8*vx || yA != 8*vy) && (xA != 3*vx || yA != 3*vy)
+Sự chuyển động của một máy bay được biểu diễn trên mặt phẳng tọa độ $Oxy$. Máy bay khởi hành với vận tốc và hướng không đổi từ điểm $A({{xA}}; {{yA}})$ đến điểm $B$ trong $2$ giờ. Biết rằng sau $30$ phút tiếp theo máy bay ở vị trí điểm $C({{xA+5*vx}}; {{yA+5*vy}})$. Tọa độ điểm $B$ là
+\choice{\True $B({{xA+4*vx}}; {{yA+4*vy}})$}
+{$B({{xA+vx}}; {{yA+vy}})$ \sai{Nhầm tỉ lệ thời gian thành $\overrightarrow{AB} = \dfrac{1}{5}\overrightarrow{AC}$ thay vì $\dfrac{4}{5}\overrightarrow{AC}$.}}
+{$B({{4*vx}}; {{4*vy}})$ \sai{Đây mới là tọa độ của vectơ $\overrightarrow{AB}$, chưa cộng tọa độ điểm $A$.}}
+{$B({{xA-4*vx}}; {{yA-4*vy}})$ \sai{Xác định ngược hướng chuyển động của máy bay trên đoạn $AC$.}}
+\loigiai{Đổi $30$ phút bằng $0{,}5$ giờ. Vì máy bay chuyển động thẳng đều nên $\overrightarrow{AB} = 4\overrightarrow{BC}$, suy ra $\overrightarrow{AB} = \dfrac{4}{5}\overrightarrow{AC} = \dfrac{4}{5}({{5*vx}}; {{5*vy}}) = ({{4*vx}}; {{4*vy}})$. Do đó $B({{xA+4*vx}}; {{yA+4*vy}})$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | phần 4 câu 01
+% Dạng: tích vô hướng trong hình chữ nhật
+% Gốc: p=5; q=3
+% Đáp án gốc: không có
+% Ý: phân tích $\overrightarrow{BK} = -\overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AD}$ và $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}$ rồi nhân vô hướng. Lỗi: nhầm dấu của $\overrightarrow{BA}$; nhầm tỉ lệ $\dfrac{1}{3}$; sai dấu toàn bộ kết quả.
+% CẦN XEM: đề không có đáp án kèm theo, chuyển từ tự luận sang trắc nghiệm; em tự giải ra $-23a^2$.
+\begin{ex}
+%@ p = ngaunhien(3, 7)
+%@ q = chon(3, 6, 15)
+%@ dieukien: 3*p*p > 2*q
+Cho hình chữ nhật $ABCD$ có $AB = {{p}}a$ và $AD = a\sqrt{{{q}}}$ (với $a > 0$). Gọi $K$ là điểm thuộc đoạn $AD$ sao cho $AK = 2KD$ (như hình vẽ). Tích vô hướng $\overrightarrow{BK}\cdot\overrightarrow{AC}$ bằng
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,0);
+\coordinate (B) at (5,0);
+\coordinate (C) at (5,2.7);
+\coordinate (D) at (0,2.7);
+\coordinate (K) at ($(A)!2/3!(D)$);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,K)
+
+\tkzMarkRightAngles[size=.2](B,A,D A,B,C B,C,D C,D,A)
+
+\foreach \x/\g in {A/-135, B/-45, C/45, D/135, K/180}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $-{{p*p-2*q/3}}a^2$}
+{${{p*p+2*q/3}}a^2$ \sai{Phân tích nhầm $\overrightarrow{BK} = \overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AD}$ nên bị sai dấu hạng tử $AB^2$.}}
+{$-{{p*p-q/3}}a^2$ \sai{Nhầm tỉ số $\overrightarrow{AK} = \dfrac{1}{3}\overrightarrow{AD}$ thay vì $\dfrac{2}{3}\overrightarrow{AD}$.}}
+{${{p*p-2*q/3}}a^2$ \sai{Tính ngược dấu của tích vô hướng.}}
+\loigiai{Ta có $\overrightarrow{BK} = \overrightarrow{BA} + \overrightarrow{AK} = -\overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AD}$ và $\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{AD}$. Vì $\overrightarrow{AB}\cdot\overrightarrow{AD} = 0$ nên $\overrightarrow{BK}\cdot\overrightarrow{AC} = -AB^2 + \dfrac{2}{3}AD^2 = -{{p*p}}a^2 + {{2*q/3}}a^2 = -{{p*p-2*q/3}}a^2$.}
+\end{ex}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | phần 4 câu 4
+% Dạng: tính độ dài đoạn thẳng bằng vectơ
+% Đáp án gốc: không có
+% Ý: biểu diễn $\overrightarrow{CI} = -\dfrac{1}{3}\overrightarrow{AB} - \dfrac{5}{6}\overrightarrow{AD}$ rồi bình phương vô hướng với $\widehat{BAD} = 60^\circ$. Lỗi: nhầm dấu tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AD}$; nhầm tỉ lệ điểm $I$; quên chia căn bậc hai.
+% CẦN XEM: đề không có đáp án kèm theo, tách riêng ý tính $CI$ từ câu tự luận và chuyển sang trắc nghiệm; em tự giải ra $\dfrac{a\sqrt{39}}{6}$.
+\begin{ex}
+Cho hình thoi $ABCD$ cạnh $a$ (với $a > 0$) có $\widehat{BCD} = 60^\circ$. Gọi $K$ là trung điểm của $AD$ và $I$ là điểm thỏa mãn $\overrightarrow{IK} + 2\overrightarrow{IB} = \overrightarrow{0}$ (như hình vẽ). Độ dài đoạn thẳng $CI$ bằng
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (C) at (0,0);
+\coordinate (D) at (3.6,0);
+\tkzDefShiftPoint[C](60:3.6){B}
+\coordinate (A) at ($(B)+(D)-(C)$);
+\coordinate (K) at ($(A)!0.5!(D)$);
+\coordinate (I) at ($(B)!1/3!(K)$);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,K C,I)
+
+\tkzMarkSegments[mark=|](A,K K,D)
+
+\foreach \x/\g in {A/45, B/135, C/-135, D/-45, K/-30, I/60}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $\dfrac{a\sqrt{39}}{6}$}
+{$\dfrac{a\sqrt{19}}{6}$ \sai{Nhầm dấu của tích vô hướng $2\cdot\dfrac{1}{3}\cdot\dfrac{5}{6}\overrightarrow{AB}\cdot\overrightarrow{AD}$ thành dấu trừ.}}
+{$\dfrac{a\sqrt{29}}{6}$ \sai{Bỏ sót hạng tử tích vô hướng $2\cdot\dfrac{1}{3}\cdot\dfrac{5}{6}\overrightarrow{AB}\cdot\overrightarrow{AD}$ khi khai triển bình phương.}}
+{$\dfrac{a\sqrt{21}}{6}$ \sai{Nhầm hệ thức $\overrightarrow{IK} + 2\overrightarrow{IB} = \overrightarrow{0}$ thành $\overrightarrow{AI} = \dfrac{1}{3}\overrightarrow{AB} + \dfrac{2}{3}\overrightarrow{AK}$.}}
+\loigiai{Từ $\overrightarrow{IK} + 2\overrightarrow{IB} = \overrightarrow{0}$ suy ra $\overrightarrow{AI} = \dfrac{2}{3}\overrightarrow{AB} + \dfrac{1}{3}\overrightarrow{AK} = \dfrac{2}{3}\overrightarrow{AB} + \dfrac{1}{6}\overrightarrow{AD}$, do đó $\overrightarrow{CI} = \overrightarrow{AI} - \overrightarrow{AC} = -\dfrac{1}{3}\overrightarrow{AB} - \dfrac{5}{6}\overrightarrow{AD}$. Vì $\widehat{BAD} = \widehat{BCD} = 60^\circ$ nên $\overrightarrow{AB}\cdot\overrightarrow{AD} = \dfrac{a^2}{2}$, suy ra $CI^2 = \left(\dfrac{1}{9} + \dfrac{25}{36} + \dfrac{10}{36}\right)a^2 = \dfrac{39}{36}a^2$, hay $CI = \dfrac{a\sqrt{39}}{6}$.}
+\end{ex}
+
+\man{4}{Vận dụng cao}
+
+% Nguồn: Đề kiểm tra HK1 Toán 10 (Toán 10 - HK1) | phần 3 câu 4
+% Dạng: chứng minh vuông góc bằng tích vô hướng
+% Đáp án gốc: không có
+% Ý: dùng trung điểm viết $2\overrightarrow{BM} = \overrightarrow{BA}+\overrightarrow{BK}$ và $2\overrightarrow{MN} = \overrightarrow{AD}+\overrightarrow{KC}$ rồi tính tích vô hướng bằng $0$. Lỗi: ước lượng sai bằng mắt ra góc $60^\circ$ hoặc $120^\circ$.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra 90.
+\begin{exfb}
+Cho hình chữ nhật $ABCD$. Kẻ $BK \perp AC$ ($K \in AC$). Gọi $M$, $N$ lần lượt là trung điểm của $AK$ và $CD$ (như hình vẽ). Số đo góc $\widehat{BMN}$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,3.2);
+\coordinate (B) at (0,0);
+\coordinate (C) at (5.4,0);
+\coordinate (D) at (5.4,3.2);
+\coordinate (K) at ($(A)!(B)!(C)$);
+\coordinate (M) at ($(A)!0.5!(K)$);
+\coordinate (N) at ($(C)!0.5!(D)$);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,K B,M M,N)
+
+\tkzMarkRightAngles[size=.2](B,A,D A,B,C B,C,D C,D,A B,K,C)
+\tkzMarkSegments[mark=|](A,M M,K)
+\tkzMarkSegments[mark=||](C,N N,D)
+
+\foreach \x/\g in {A/135, B/-135, C/-45, D/45, K/55, M/70, N/0}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{90}
+\saithuong{60}{Cần tính tích vô hướng $\overrightarrow{BM}\cdot\overrightarrow{MN}$ bằng cách biểu diễn theo các vectơ vuông góc thay vì ước lượng.}
+\saithuong{45}{Số đo góc $\widehat{BMN}$ không phụ thuộc tỉ lệ cạnh hình chữ nhật; hãy kiểm tra dấu hiệu vuông góc qua tích vô hướng.}
+\loigiai{Vì $M$, $N$ là trung điểm $AK$, $CD$ nên $2\overrightarrow{BM} = \overrightarrow{BA} + \overrightarrow{BK}$ và $2\overrightarrow{MN} = \overrightarrow{AD} + \overrightarrow{KC}$. Ta có $4\overrightarrow{BM}\cdot\overrightarrow{MN} = \overrightarrow{BA}\cdot\overrightarrow{KC} + \overrightarrow{BK}\cdot\overrightarrow{AD} = (\overrightarrow{BK}+\overrightarrow{KA})\cdot\overrightarrow{KC} + \overrightarrow{BK}\cdot(\overrightarrow{BK}+\overrightarrow{KC}) = \overrightarrow{KA}\cdot\overrightarrow{KC} + BK^2 = -KA\cdot KC + BK^2 = 0$, suy ra $\widehat{BMN} = 90^\circ$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 2025–2026 | câu 21
+% Dạng: tập hợp điểm theo đẳng thức tích vô hướng
+% Gốc: R=15; a=21
+% Đáp án gốc: không có
+% Ý: chèn tâm $O$ hình vuông biến đổi $\overrightarrow{MA}\cdot\overrightarrow{MC}+\overrightarrow{MB}\cdot\overrightarrow{MD} = 2MO^2 - a^2$. Lỗi: quên khai căn bậc hai; nhầm đường kính với bán kính.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra 15.
+\begin{exfb}
+%@ R = ngaunhien(5, 18)
+%@ a = ngaunhien(6, 24)
+%@ dieukien: 2*R*R > a*a && 2*R*R - a*a <= 100 && R != a
+Cho hình vuông $ABCD$ có cạnh bằng ${{a}}$. Tập hợp các điểm $M$ thỏa mãn $\overrightarrow{MA}\cdot\overrightarrow{MC} + \overrightarrow{MB}\cdot\overrightarrow{MD} = {{2*R*R-a*a}}$ là một đường tròn có bán kính bằng bao nhiêu?
+\shortans{{{R}}}
+\saithuong{{{R*R}}}{Đây là bình phương bán kính $MO^2$, quên khai căn bậc hai.}
+\saithuong{{{2*R}}}{Nhầm đường kính với bán kính của đường tròn.}
+\loigiai{Gọi $O$ là tâm hình vuông $ABCD$, ta có $OA^2 = OB^2 = \dfrac{{{a}}^2}{2}$ và $\overrightarrow{OA} + \overrightarrow{OC} = \overrightarrow{OB} + \overrightarrow{OD} = \overrightarrow{0}$. Chèn điểm $O$ ta được $2MO^2 - (OA^2 + OB^2) = {{2*R*R-a*a}}$, suy ra $2MO^2 = {{a}}^2 + {{2*R*R-a*a}} = {{2*R*R}}$, hay $MO = {{R}}$.}
+\end{exfb}
+
+% Nguồn: Đề kiểm tra cuối HK1 Toán 10 2025–2026 | câu 20
+% Dạng: giá trị nhỏ nhất độ dài tổng vectơ
+% Gốc: a=4; u=2
+% Đáp án gốc: không có
+% Ý: gọi tâm tỉ cự $I$ thỏa mãn $u\overrightarrow{IA}+\overrightarrow{IB}+\overrightarrow{IC}=\overrightarrow{0}$ để đưa về $(u+2)MI$ và tính khoảng cách từ $I$ đến $CD$. Lỗi: tính nhầm khoảng cách từ $C$ đến $CD$ bằng $a$; quên đóng góp của điểm $B$.
+% CẦN XEM: đề không có đáp án kèm theo, em tự giải ra 12.
+\begin{exfb}
+%@ a = ngaunhien(2, 8)
+%@ u = ngaunhien(2, 5)
+Cho hình vuông $ABCD$ có cạnh bằng ${{a}}$, điểm $M$ bất kì thuộc đường thẳng $CD$. Tìm giá trị nhỏ nhất của biểu thức $P = |{{u}}\overrightarrow{MA} + \overrightarrow{MB} + \overrightarrow{MC}|$.
+\shortans{{{(u+1)*a}}}
+\saithuong{{{(u+2)*a}}}{Điểm $C$ nằm trên đường thẳng $CD$ nên khoảng cách từ $C$ đến $CD$ bằng $0$, không bằng ${{a}}$.}
+\saithuong{{{u*a}}}{Bỏ sót khoảng cách từ điểm $B$ đến đường thẳng $CD$ khi tính khoảng cách từ tâm tỉ cự đến $CD$.}
+\loigiai{Gọi $I$ là điểm thỏa mãn ${{u}}\overrightarrow{IA} + \overrightarrow{IB} + \overrightarrow{IC} = \overrightarrow{0}$, khi đó $P = {{u+2}}MI$ nhỏ nhất khi $MI$ bằng khoảng cách từ $I$ đến đường thẳng $CD$. Vì $A$, $B$ cùng phía so với $CD$ và cách $CD$ một khoảng ${{a}}$, còn $C \in CD$, nên $d(I, CD) = \dfrac{{{u+1}}\cdot{{a}}}{{{u+2}}}$, suy ra $P_{\min} = {{(u+1)*a}}$.}
+\end{exfb}

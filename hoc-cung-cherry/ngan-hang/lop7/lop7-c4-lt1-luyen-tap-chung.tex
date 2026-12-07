@@ -1,0 +1,534 @@
+%%% slug: lop7-c4-lt1-luyen-tap-chung
+%%% grade: 7
+%%% status: published
+%%% phan: hinh-hoc
+%%% chuong: k7-c4-lt1
+%%% sort: 180
+%%% nguon: Dán bài mới (giáo viên)
+%%% updated_at: 2026-11-23T06:43:05.978Z
+
+\chude{Luyện tập chung}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Cho tam giác $ABC$ có $\widehat{A} = 32^\circ$ và $\widehat{B} = 58^\circ$. Tam giác $ABC$ là loại tam giác nào?
+\choice{\True Tam giác vuông}
+{Tam giác nhọn \sai{Cần tính góc còn lại: $\widehat{C} = 180^\circ - 32^\circ - 58^\circ = 90^\circ$, nên tam giác $ABC$ có một góc vuông.}}
+{Tam giác tù \sai{Tổng hai góc đã cho bằng $90^\circ$ nên góc thứ ba bằng $90^\circ$, không lớn hơn $90^\circ$.}}
+{Không tồn tại tam giác như vậy \sai{Tổng hai góc đã cho bằng $90^\circ < 180^\circ$ nên hoàn toàn tồn tại tam giác với góc còn lại bằng $90^\circ$.}}
+\loigiai{Trong tam giác $ABC$, ta có $\widehat{C} = 180^\circ - 32^\circ - 58^\circ = 90^\circ$. Vậy tam giác $ABC$ là tam giác vuông (vuông tại $C$).}
+\end{ex}
+
+\begin{ex}
+Cho $\triangle MNP = \triangle QRS$. Khẳng định nào sau đây là đúng?
+\choice{\True $MP = QS$ và $\widehat{N} = \widehat{R}$}
+{$MN = RS$ và $\widehat{P} = \widehat{S}$ \sai{Đỉnh $M$ tương ứng $Q$, $N$ tương ứng $R$ nên cạnh tương ứng với $MN$ là $QR$, không phải $RS$.}}
+{$NP = QR$ và $\widehat{M} = \widehat{Q}$ \sai{Cạnh tương ứng với $NP$ là $RS$, còn $QR$ tương ứng với $MN$.}}
+{$MP = QR$ và $\widehat{N} = \widehat{S}$ \sai{Sai thứ tự đỉnh tương ứng: $M \leftrightarrow Q$, $N \leftrightarrow R$, $P \leftrightarrow S$ nên $MP = QS$ và $\widehat{N} = \widehat{R}$.}}
+\loigiai{Vì $\triangle MNP = \triangle QRS$ nên các đỉnh tương ứng là $M \leftrightarrow Q$, $N \leftrightarrow R$, $P \leftrightarrow S$. Do đó $MP = QS$ và $\widehat{N} = \widehat{R}$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(40, 70)
+%@ b = ngaunhien(35, 65)
+%@ dieukien: a != b && a + b != 90 && a + b < 145
+Cho $\triangle ABC = \triangle DEF$, biết $\widehat{D} = {{a}}^\circ$ và $\widehat{B} = {{b}}^\circ$. Tính số đo góc $\widehat{C}$ (đơn vị: độ).
+\shortans{{{180 - a - b}}}
+\saithuong{{{a + b}}}{Mới tính tổng $\widehat{A} + \widehat{B}$ mà quên lấy $180^\circ$ trừ đi để tìm $\widehat{C}$.}
+\saithuong{{{180 - a}}}{Quên trừ đi số đo góc $\widehat{B} = {{b}}^\circ$; tổng ba góc của tam giác $ABC$ bằng $180^\circ$.}
+\loigiai{Vì $\triangle ABC = \triangle DEF$ nên $\widehat{A} = \widehat{D} = {{a}}^\circ$. \\ Trong tam giác $ABC$, ta có $\widehat{C} = 180^\circ - {{a}}^\circ - {{b}}^\circ = {{180 - a - b}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Quan sát hình vẽ tứ giác $ABCD$ có $AB = AD$ và $CB = CD$. Biết $\widehat{BAC} = 35^\circ$ và $\widehat{BCA} = 45^\circ$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,1.5);
+\coordinate (C) at (4.6,1.5);
+\coordinate (B) at (1.9,2.8);
+\coordinate (D) at (1.9,0.2);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkSegments[mark=|, size=3pt](A,B A,D)
+\tkzMarkSegments[mark=||, size=3pt](C,B C,D)
+\tkzMarkAngle[size=0.50](C,A,B)
+\tkzMarkAngle[size=0.50](B,C,A)
+
+\foreach \x/\g in {A/180, B/90, C/0, D/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choiceTF{\True $\triangle ABC = \triangle ADC$ (c.c.c). \sai{Hai tam giác có $AB = AD$, $CB = CD$ và $AC$ là cạnh chung nên bằng nhau theo trường hợp c.c.c.}}
+{\True $\widehat{DAC} = 35^\circ$. \sai{Từ $\triangle ABC = \triangle ADC$ suy ra hai góc tương ứng $\widehat{DAC} = \widehat{BAC} = 35^\circ$.}}
+{\True $\widehat{ABC} = 100^\circ$. \sai{Trong tam giác $ABC$, ta có $\widehat{ABC} = 180^\circ - 35^\circ - 45^\circ = 100^\circ$.}}
+{$\widehat{ADC} = 80^\circ$. \sai{Từ $\triangle ABC = \triangle ADC$ suy ra $\widehat{ADC} = \widehat{ABC} = 100^\circ$, không phải $80^\circ$.}}
+\loigiai{Xét $\triangle ABC$ và $\triangle ADC$ có $AB = AD$, $CB = CD$, $AC$ chung nên $\triangle ABC = \triangle ADC$ (c.c.c, ý 1 đúng). Suy ra $\widehat{DAC} = \widehat{BAC} = 35^\circ$ (ý 2 đúng). Trong $\triangle ABC$, $\widehat{ABC} = 180^\circ - 35^\circ - 45^\circ = 100^\circ$ (ý 3 đúng), suy ra $\widehat{ADC} = \widehat{ABC} = 100^\circ \ne 80^\circ$ (ý 4 sai).}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(42, 72)
+%@ b = ngaunhien(35, 65)
+%@ dieukien: a != b && a + b != 90 && a + b < 140
+Quan sát hình vẽ tam giác $ABC$ có tia $Cx$ là tia đối của tia $CB$. Biết $\widehat{A} = {{a}}^\circ$ và $\widehat{B} = {{b}}^\circ$, tính số đo góc ngoài $\widehat{ACx}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (3.6,0);
+\coordinate (x) at (5.4,0);
+\coordinate (A) at (1.9,2.6);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(C,x)
+\tkzMarkAngle[size=0.45](B,A,C)
+\tkzMarkAngle[size=0.45](C,B,A)
+\tkzMarkAngle[size=0.45](x,C,A)
+
+\node[right, font=\footnotesize] at (x) {$x$};
+\foreach \x/\g in {A/90, B/-135, C/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{a + b}}}
+\saithuong{{{180 - a - b}}}{Đây là số đo góc trong $\widehat{ACB}$; đề bài hỏi góc ngoài $\widehat{ACx} = \widehat{A} + \widehat{B}$.}
+\saithuong{{{abs(a - b)}}}{Góc ngoài của tam giác bằng tổng hai góc trong không kề với nó, không phải hiệu hai góc.}
+\loigiai{Vì $\widehat{ACx}$ là góc ngoài tại đỉnh $C$ của tam giác $ABC$ nên $\widehat{ACx} = \widehat{A} + \widehat{B} = {{a}}^\circ + {{b}}^\circ = {{a + b}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+Nối mỗi nội dung ở cột trái với kết luận đúng ở cột phải.
+\pair{$\triangle ABC = \triangle MNP$}{$BC = NP$ và $\widehat{A} = \widehat{M}$}
+\pair{Tam giác vuông có một góc nhọn $35^\circ$}{Góc nhọn còn lại bằng $55^\circ$}
+\pair{Hai tam giác có ba cặp cạnh bằng nhau}{Bằng nhau theo trường hợp c.c.c}
+\pair{Góc ngoài của một tam giác}{Bằng tổng hai góc trong không kề với nó}
+\loigiai{Mỗi cặp nối ứng với một kiến thức cơ bản trong Bài 12 và Bài 13.}
+\end{exmatch}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+Quan sát hình vẽ tam giác $ABC$ có $AB = AC$ và $M$ là trung điểm của cạnh $BC$. Biết $\widehat{BAC} = 70^\circ$, số đo góc $\widehat{B}$ là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.4,0);
+\coordinate (M) at (2.2,0);
+\coordinate (A) at (2.2,3.0);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||, size=3pt](B,M M,C)
+\tkzMarkAngle[size=0.45](B,A,C)
+
+\foreach \x/\g in {A/90, B/-135, C/-45, M/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $55^\circ$}
+{$110^\circ$ \sai{Đây là tổng $\widehat{B} + \widehat{C}$; vì $\widehat{B} = \widehat{C}$ nên phải chia $2$.}}
+{$70^\circ$ \sai{Nhầm $\widehat{B} = \widehat{BAC}$; từ $\triangle ABM = \triangle ACM$ suy ra $\widehat{B} = \widehat{C} = \dfrac{180^\circ - 70^\circ}{2} = 55^\circ$.}}
+{$35^\circ$ \sai{Đây là số đo góc $\widehat{BAM} = \dfrac{70^\circ}{2}$; còn $\widehat{B} = 90^\circ - 35^\circ = 55^\circ$.}}
+\loigiai{Xét $\triangle ABM$ và $\triangle ACM$ có $AB = AC$, $BM = CM$, $AM$ chung nên $\triangle ABM = \triangle ACM$ (c.c.c). \\ Suy ra $\widehat{B} = \widehat{C}$. Trong tam giác $ABC$, $\widehat{B} + \widehat{C} = 180^\circ - 70^\circ = 110^\circ$, nên $\widehat{B} = \dfrac{110^\circ}{2} = 55^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(6, 10)
+%@ c = ngaunhien(7, 11)
+%@ dieukien: a != b && b != c && a != c && a + b > c && a + c > b && b + c > a
+Cho $\triangle ABC$ và $\triangle DEF$ có $AB = DE = {{a}}\text{ cm}$, $BC = EF = {{b}}\text{ cm}$ và $AC = DF$. Biết chu vi tam giác $DEF$ bằng ${{a + b + c}}\text{ cm}$, tính độ dài cạnh $AC$ (đơn vị: cm).
+\shortans{{{c}}}
+\saithuong{{{a + b}}}{Đây là tổng hai cạnh $DE + EF$; cần lấy chu vi tam giác $DEF$ trừ đi tổng này để tìm $DF = AC$.}
+\loigiai{Chu vi tam giác $DEF$ là $DE + EF + DF = {{a + b + c}}\text{ cm}$. \\ Suy ra $DF = {{a + b + c}} - {{a}} - {{b}} = {{c}}\text{ cm}$. Vì $AC = DF$ nên $AC = {{c}}\text{ cm}$.}
+\end{exfb}
+
+\begin{exfb}
+%@ a = ngaunhien(30, 60)
+%@ b = ngaunhien(25, 55)
+%@ dieukien: a != b && a + b != 90 && 2*a + b != 180 && a + b < 130
+Quan sát hình vẽ tứ giác $ABCD$ có $AB = CD$ và $AD = CB$. Biết $\widehat{ABD} = {{a}}^\circ$ và $\widehat{ADB} = {{b}}^\circ$, tính số đo góc $\widehat{C}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (D) at (0,0);
+\coordinate (C) at (3.8,0);
+\coordinate (A) at (1.1,2.2);
+\coordinate (B) at (4.9,2.2);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,D)
+\tkzMarkSegments[mark=|, size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||, size=3pt](A,D C,B)
+\tkzMarkAngle[size=0.50](A,B,D)
+\tkzMarkAngle[size=0.50](B,D,A)
+
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{180 - a - b}}}
+\saithuong{{{a + b}}}{Mới tính tổng $\widehat{ABD} + \widehat{ADB}$ mà quên lấy $180^\circ$ trừ đi để tìm $\widehat{A} = \widehat{C}$.}
+\saithuong{{{a}}}{Đây là số đo góc $\widehat{CDB} = \widehat{ABD}$, không phải số đo góc $\widehat{C}$.}
+\loigiai{Xét $\triangle ABD$ và $\triangle CDB$ có $AB = CD$, $AD = CB$, $BD$ chung nên $\triangle ABD = \triangle CDB$ (c.c.c). \\ Suy ra $\widehat{C} = \widehat{A}$. Trong tam giác $ABD$, $\widehat{A} = 180^\circ - {{a}}^\circ - {{b}}^\circ = {{180 - a - b}}^\circ$, vậy $\widehat{C} = {{180 - a - b}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Quan sát hình vẽ tam giác $ABC$ có $AB = AC$, $M$ là trung điểm của cạnh $BC$, tia $Cx$ là tia đối của tia $CB$ và $\widehat{ACx} = 115^\circ$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (3.8,0);
+\coordinate (M) at (1.9,0);
+\coordinate (x) at (5.4,0);
+\coordinate (A) at (1.9,2.8);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M C,x)
+\tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||, size=3pt](B,M M,C)
+\tkzMarkAngle[size=0.45](x,C,A)
+
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[font=\footnotesize] at ($(C)+(52:0.90)$) {$115^\circ$};
+\foreach \x/\g in {A/90, B/-135, C/-90, M/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choiceTF{\True $\widehat{ACB} = 65^\circ$. \sai{Vì $\widehat{ACB}$ và $\widehat{ACx}$ là hai góc kề bù nên $\widehat{ACB} = 180^\circ - 115^\circ = 65^\circ$.}}
+{\True $\triangle ABM = \triangle ACM$ (c.c.c). \sai{Hai tam giác có $AB = AC$, $BM = CM$ và $AM$ chung nên bằng nhau theo c.c.c.}}
+{\True $\widehat{ABC} = 65^\circ$. \sai{Từ $\triangle ABM = \triangle ACM$ suy ra $\widehat{ABC} = \widehat{ACB} = 65^\circ$ (hai góc tương ứng).}}
+{$\widehat{BAC} = 60^\circ$. \sai{Trong tam giác $ABC$, $\widehat{BAC} = 180^\circ - 65^\circ - 65^\circ = 50^\circ$, không phải $60^\circ$.}}
+\loigiai{Ta có $\widehat{ACB} = 180^\circ - 115^\circ = 65^\circ$ (ý 1 đúng). Do $\triangle ABM = \triangle ACM$ (c.c.c, ý 2 đúng) nên $\widehat{ABC} = \widehat{ACB} = 65^\circ$ (ý 3 đúng). Trong $\triangle ABC$, $\widehat{BAC} = 180^\circ - 65^\circ - 65^\circ = 50^\circ \ne 60^\circ$ (ý 4 sai).}
+\end{extf}
+
+\begin{exsx}
+Cho $\triangle ABC = \triangle MNP$, biết $\widehat{M} = 52^\circ$ và $\widehat{B} = 68^\circ$. Gọi $\widehat{ACx}$ là góc ngoài tại đỉnh $C$ của tam giác $ABC$. Sắp xếp các bước thành lời giải đúng để tính số đo $\widehat{ACx}$.
+\buoc{Vì $\triangle ABC = \triangle MNP$ nên $\widehat{A} = \widehat{M} = 52^\circ$}
+\buoc{Vì $\widehat{ACx}$ là góc ngoài tại đỉnh $C$ của $\triangle ABC$ nên $\widehat{ACx} = \widehat{A} + \widehat{B}$}
+\buoc{$\widehat{ACx} = 52^\circ + 68^\circ$}
+\buoc{$\widehat{ACx} = 120^\circ$}
+\nhieu{Vì $\triangle ABC = \triangle MNP$ nên $\widehat{C} = \widehat{M} = 52^\circ$}{Sai thứ tự đỉnh tương ứng: đỉnh $M$ tương ứng với đỉnh $A$, không phải đỉnh $C$.}
+\nhieu{$\widehat{ACx} = 180^\circ - (52^\circ + 68^\circ) = 60^\circ$}{Đây là cách tính góc trong $\widehat{ACB}$; góc ngoài $\widehat{ACx}$ bằng tổng $\widehat{A} + \widehat{B}$.}
+\loigiai{Vì $\triangle ABC = \triangle MNP$ nên $\widehat{A} = \widehat{M} = 52^\circ$. Theo tính chất góc ngoài của tam giác, $\widehat{ACx} = \widehat{A} + \widehat{B} = 52^\circ + 68^\circ = 120^\circ$.}
+\end{exsx}
+
+\begin{exsd}
+Quan sát hình vẽ tam giác $ABC$ có $AB = AC$ và $M$ là trung điểm của $BC$. Chứng minh $AM \perp BC$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.4,0);
+\coordinate (M) at (2.2,0);
+\coordinate (A) at (2.2,2.8);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M)
+\tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||, size=3pt](B,M M,C)
+
+\foreach \x/\g in {A/90, B/-135, C/-45, M/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\nut{1}{$AM \perp BC$}{hai góc kề bù bằng nhau nên mỗi góc bằng $90^\circ$}
+\nut{2}[1]{$\widehat{AMB} = \widehat{AMC}$}{hai góc tương ứng}
+\nut{3}[2]{$\triangle ABM = \triangle ACM$}{c.c.c}
+\nut{4}[3]{$AB = AC$}{giả thiết}
+\nut{5}[3]{$BM = CM$}{$M$ là trung điểm $BC$}
+\nut{6}[3]{$AM$ là cạnh chung}{}
+\an{2,3}
+\anly{2,3}
+\nhieu{$\triangle ABM = \triangle AMC$}{Sai thứ tự đỉnh tương ứng: $B \leftrightarrow C$ và $M \leftrightarrow M$, phải viết $\triangle ABM = \triangle ACM$.}
+\nhieu{$\widehat{BAM} = \widehat{CAM}$}{Cặp góc này chứng minh $AM$ là tia phân giác của $\widehat{BAC}$, không dùng trực tiếp để suy ra $AM \perp BC$.}
+\nhieuly{hai góc đối đỉnh}{$\widehat{AMB}$ và $\widehat{AMC}$ có chung cạnh $AM$ nên là hai góc kề bù, không phải đối đỉnh.}
+\nhieuly{hai góc so le trong}{$\widehat{AMB}$ và $\widehat{AMC}$ chung đỉnh $M$ và là hai góc tương ứng của hai tam giác bằng nhau.}
+\loigiai{Xét $\triangle ABM$ và $\triangle ACM$ có $AB = AC$, $BM = CM$ và $AM$ chung nên $\triangle ABM = \triangle ACM$ (c.c.c). Suy ra $\widehat{AMB} = \widehat{AMC}$ (hai góc tương ứng). Mà hai góc này kề bù nên $\widehat{AMB} = \widehat{AMC} = 90^\circ$, vậy $AM \perp BC$.}
+\end{exsd}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ a = ngaunhien(75, 115)
+%@ b = ngaunhien(20, 40)
+%@ dieukien: a + 2*b < 165 && a + b != 90
+Quan sát hình vẽ tứ giác $ABCD$ có $AB = AD$ và $CB = CD$. Biết $\widehat{D} = {{a}}^\circ$ và $\widehat{BCD} = {{2*b}}^\circ$, tính số đo góc $\widehat{BAC}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,1.5);
+\coordinate (C) at (4.8,1.5);
+\coordinate (B) at (1.7,2.9);
+\coordinate (D) at (1.7,0.1);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkSegments[mark=|, size=3pt](A,B A,D)
+\tkzMarkSegments[mark=||, size=3pt](C,B C,D)
+\tkzMarkAngle[size=0.45](C,D,A)
+\tkzMarkAngle[size=0.50](B,C,D)
+
+\foreach \x/\g in {A/180, B/90, C/0, D/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Chứng minh $\triangle ABC = \triangle ADC$ (c.c.c) để tìm số đo $\widehat{B}$ và $\widehat{BCA}$.}
+\goiy{Áp dụng định lí tổng ba góc trong tam giác $ABC$ để tính $\widehat{BAC}$.}
+\shortans{{{180 - a - b}}}
+\saithuong{{{180 - a - 2*b}}}{Quên chia đôi $\widehat{BCD}$ để tìm $\widehat{BCA}$; vì $\widehat{BCA} = \widehat{DCA}$ nên $\widehat{BCA} = \dfrac{1}{2}\widehat{BCD} = {{b}}^\circ$.}
+\saithuong{{{a + b}}}{Mới tính tổng $\widehat{B} + \widehat{BCA}$ mà quên lấy $180^\circ$ trừ đi.}
+\loigiai{Xét $\triangle ABC$ và $\triangle ADC$ có $AB = AD$, $CB = CD$ và $AC$ chung nên $\triangle ABC = \triangle ADC$ (c.c.c). \\ Suy ra $\widehat{B} = \widehat{D} = {{a}}^\circ$ và $\widehat{BCA} = \widehat{DCA} = \dfrac{1}{2}\widehat{BCD} = {{b}}^\circ$. \\ Trong tam giác $ABC$, ta có $\widehat{BAC} = 180^\circ - {{a}}^\circ - {{b}}^\circ = {{180 - a - b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Quan sát hình vẽ tứ giác $ABCD$ có $AB = CD$ và $AD = CB$. Biết $\widehat{BAC} = 42^\circ$ và $\widehat{ACB} = 33^\circ$, số đo góc $\widehat{ADC}$ là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (D) at (0,0);
+\coordinate (C) at (3.8,0);
+\coordinate (A) at (1.1,2.2);
+\coordinate (B) at (4.9,2.2);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkSegments[mark=|, size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||, size=3pt](A,D C,B)
+\tkzMarkAngle[size=0.50](C,A,B)
+\tkzMarkAngle[size=0.50](B,C,A)
+
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Chứng minh $\triangle ABC = \triangle CDA$ (c.c.c) để so sánh $\widehat{ADC}$ với $\widehat{ABC}$.}
+\goiy{Tính góc $\widehat{ABC}$ trong tam giác $ABC$ bằng định lí tổng ba góc của một tam giác.}
+\choice{\True $105^\circ$}
+{$75^\circ$ \sai{Đây là tổng $\widehat{BAC} + \widehat{ACB} = 75^\circ$; cần lấy $180^\circ - 75^\circ = 105^\circ$.}}
+{$115^\circ$ \sai{Tính nhầm phép trừ: $180^\circ - 75^\circ = 105^\circ$, không phải $115^\circ$.}}
+{$42^\circ$ \sai{Đây là số đo góc $\widehat{ACD}$ (tương ứng với $\widehat{BAC}$), không phải $\widehat{ADC}$.}}
+\loigiai{Xét $\triangle ABC$ và $\triangle CDA$ có $AB = CD$, $BC = DA$ và $AC$ chung nên $\triangle ABC = \triangle CDA$ (c.c.c). \\ Suy ra $\widehat{ADC} = \widehat{ABC} = 180^\circ - 42^\circ - 33^\circ = 105^\circ$.}
+\end{ex}
+
+\begin{exsd}
+Quan sát hình vẽ tứ giác $ABCD$ có $AB = CD$ và $AD = CB$. Chứng minh $AB \parallel CD$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (D) at (0,0);
+\coordinate (C) at (3.8,0);
+\coordinate (A) at (1.1,2.2);
+\coordinate (B) at (4.9,2.2);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkSegments[mark=|, size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||, size=3pt](A,D C,B)
+
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Tìm một cặp góc so le trong tạo bởi hai đường thẳng $AB, CD$ và đường cắt $AC$.}
+\goiy{Chứng minh $\triangle ABC = \triangle CDA$ theo trường hợp cạnh - cạnh - cạnh, chú ý đúng thứ tự đỉnh tương ứng.}
+\nut{1}{$AB \parallel CD$}{hai góc so le trong bằng nhau}
+\nut{2}[1]{$\widehat{BAC} = \widehat{DCA}$}{hai góc tương ứng}
+\nut{3}[2]{$\triangle ABC = \triangle CDA$}{c.c.c}
+\nut{4}[3]{$AB = CD$}{giả thiết}
+\nut{5}[3]{$BC = DA$}{giả thiết}
+\nut{6}[3]{$AC$ là cạnh chung}{}
+\an{2,3}
+\anly{1,2,3}
+\nhieu{$\triangle ABC = \triangle ADC$}{Sai thứ tự đỉnh tương ứng: $AB = CD$ và $BC = DA$ nên $A \leftrightarrow C$, $B \leftrightarrow D$, $C \leftrightarrow A$; phải viết $\triangle ABC = \triangle CDA$.}
+\nhieu{$\widehat{ACB} = \widehat{CAD}$}{Cặp góc so le trong này chứng minh $AD \parallel BC$, không chứng minh $AB \parallel CD$.}
+\nhieuly{hai góc đồng vị bằng nhau}{$\widehat{BAC}$ và $\widehat{DCA}$ nằm ở hai phía của đường cắt $AC$ nên là hai góc so le trong, không phải đồng vị.}
+\nhieuly{tính chất hai đường thẳng song song}{Đang cần chứng minh $AB \parallel CD$, không được dùng điều cần chứng minh làm căn cứ.}
+\loigiai{Xét $\triangle ABC$ và $\triangle CDA$ có $AB = CD$, $BC = DA$ và $AC$ chung nên $\triangle ABC = \triangle CDA$ (c.c.c). Suy ra $\widehat{BAC} = \widehat{DCA}$ (hai góc tương ứng). Hai góc này ở vị trí so le trong nên $AB \parallel CD$.}
+\end{exsd}
+
+\begin{extf}
+Quan sát hình vẽ có hai điểm $C$ và $D$ nằm ở hai phía khác nhau của đường thẳng $AB$ sao cho $AC = BD$ và $AD = BC$. Biết $\widehat{CAB} = 50^\circ$ và $\widehat{CBA} = 60^\circ$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (0,1.7);
+\coordinate (B) at (4.4,1.7);
+\tkzDefShiftPoint[A](50:3.2){c1}
+\tkzDefShiftPoint[B](120:3.2){c2}
+\tkzInterLL(A,c1)(B,c2) \tkzGetPoint{C}
+\tkzDefShiftPoint[A](-60:3.2){d1}
+\tkzDefShiftPoint[B](-130:3.2){d2}
+\tkzInterLL(A,d1)(B,d2) \tkzGetPoint{D}
+
+\tkzDrawPolygon(A,C,B,D)
+\tkzDrawSegments(A,B)
+\tkzMarkSegments[mark=|, size=3pt](A,C B,D)
+\tkzMarkSegments[mark=||, size=3pt](A,D B,C)
+
+\foreach \x/\g in {A/180, B/0, C/90, D/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Xét $\triangle ABC$ và $\triangle BAD$ theo trường hợp cạnh - cạnh - cạnh.}
+\goiy{Dùng các góc tương ứng để tính $\widehat{ADB}$, $\widehat{DBA}$ và $\widehat{DAB}$.}
+\choiceTF{\True $\triangle ABC = \triangle BAD$ (c.c.c). \sai{Hai tam giác có $AC = BD$, $BC = AD$ và $AB$ là cạnh chung nên bằng nhau theo trường hợp c.c.c.}}
+{\True $\widehat{ADB} = 70^\circ$. \sai{Từ $\triangle ABC = \triangle BAD$ suy ra $\widehat{ADB} = \widehat{ACB} = 180^\circ - 50^\circ - 60^\circ = 70^\circ$.}}
+{\True $AC \parallel BD$. \sai{Từ $\triangle ABC = \triangle BAD$ suy ra $\widehat{CAB} = \widehat{DBA} = 50^\circ$, mà hai góc này ở vị trí so le trong nên $AC \parallel BD$.}}
+{$\widehat{CAD} = 100^\circ$. \sai{Ta có $\widehat{DAB} = \widehat{CBA} = 60^\circ$, suy ra $\widehat{CAD} = \widehat{CAB} + \widehat{DAB} = 50^\circ + 60^\circ = 110^\circ$.}}
+\loigiai{Ta có $\triangle ABC = \triangle BAD$ (c.c.c, ý 1 đúng). Suy ra $\widehat{ADB} = \widehat{ACB} = 180^\circ - 50^\circ - 60^\circ = 70^\circ$ (ý 2 đúng); $\widehat{DBA} = \widehat{CAB} = 50^\circ$ ở vị trí so le trong nên $AC \parallel BD$ (ý 3 đúng); $\widehat{DAB} = \widehat{CBA} = 60^\circ$ nên $\widehat{CAD} = 50^\circ + 60^\circ = 110^\circ \ne 100^\circ$ (ý 4 sai).}
+\end{extf}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Cho tứ giác $ABCD$ có $AB = CD$ và $AD = CB$. Để chứng minh $\widehat{A} = \widehat{C}$, bạn Duy lập luận như sau: \\ (1) Kẻ đường chéo $BD$, xét $\triangle ABD$ và $\triangle CBD$. \\ (2) Ta có $AB = CD$ (giả thiết), $AD = CB$ (giả thiết) và $BD$ là cạnh chung. \\ (3) Suy ra $\triangle ABD = \triangle CBD$ (c.c.c). \\ (4) Do đó $\widehat{A} = \widehat{C}$ (hai góc tương ứng). \\ Nhận xét nào sau đây đúng về bài làm của bạn Duy?
+\goiy{Kiểm tra xem kí hiệu $\triangle ABD = \triangle CBD$ kéo theo những cặp cạnh tương ứng nào bằng nhau.}
+\goiy{So sánh các cặp cạnh đó với giả thiết $AB = CD$ và $AD = CB$.}
+\choice{\True Sai thứ tự đỉnh ở bước (1) và bước (3): phải viết $\triangle ABD = \triangle CDB$.}
+{Hoàn toàn đúng vì từ $\triangle ABD = \triangle CBD$ vẫn suy ra được $\widehat{A} = \widehat{C}$. \sai{Kí hiệu $\triangle ABD = \triangle CBD$ kéo theo $AB = CB$ và $AD = CD$, trái với giả thiết $AB = CD$ và $AD = CB$.}}
+{Sai ở bước (2) vì $BD$ không phải là cạnh chung của hai tam giác. \sai{$BD$ là cạnh chung của hai tam giác tạo bởi đường chéo $BD$; lỗi sai nằm ở việc viết sai thứ tự đỉnh tương ứng.}}
+{Sai vì với giả thiết trên không thể chứng minh được $\widehat{A} = \widehat{C}$. \sai{Vẫn chứng minh được $\widehat{A} = \widehat{C}$ bằng cách viết đúng $\triangle ABD = \triangle CDB$ (c.c.c).}}
+\loigiai{Vì $AB = CD$ và $AD = CB$ nên các đỉnh tương ứng của hai tam giác phải là $A \leftrightarrow C$, $B \leftrightarrow D$ và $D \leftrightarrow B$. Do đó bạn Duy viết sai thứ tự đỉnh ở bước (1) và bước (3); cách viết đúng là $\triangle ABD = \triangle CDB$ (c.c.c).}
+\end{ex}
+
+\begin{exfb}
+Quan sát hình vẽ tam giác $ABC$ có $AB = AC$. Lấy điểm $M$ nằm bên trong tam giác sao cho $MB = MC$. Biết $\widehat{BAC} = 50^\circ$ và $\widehat{BMC} = 110^\circ$, tính số đo góc $\widehat{ABM}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.6,0);
+\coordinate (A) at (2.3,3.6);
+\coordinate (M) at (2.3,1.5);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(B,M C,M A,M)
+\tkzMarkSegments[mark=|, size=3pt](A,B A,C)
+\tkzMarkSegments[mark=||, size=3pt](M,B M,C)
+\tkzMarkAngle[size=0.45](B,A,C)
+\tkzMarkAngle[size=0.45](B,M,C)
+
+\foreach \x/\g in {A/90, B/-135, C/-45, M/15}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Chứng minh $\triangle ABM = \triangle ACM$ (c.c.c) để suy ra $\widehat{ABM} = \widehat{ACM}$.}
+\goiy{Tính tổng $\widehat{ABC} + \widehat{ACB}$ trong $\triangle ABC$ và tổng $\widehat{MBC} + \widehat{MCB}$ trong $\triangle MBC$, rồi lấy hiệu hai tổng đó.}
+\shortans{30}
+\saithuong{60}{Đây mới là tổng $\widehat{ABM} + \widehat{ACM} = 60^\circ$; vì $\widehat{ABM} = \widehat{ACM}$ nên phải chia $2$.}
+\saithuong{35}{Đây là số đo góc $\widehat{MBC}$; đề bài hỏi góc $\widehat{ABM} = 30^\circ$.}
+\loigiai{Xét $\triangle ABM$ và $\triangle ACM$ có $AB = AC$, $MB = MC$ và $AM$ chung nên $\triangle ABM = \triangle ACM$ (c.c.c), suy ra $\widehat{ABM} = \widehat{ACM}$. \\ Trong $\triangle ABC$, ta có $\widehat{ABC} + \widehat{ACB} = 180^\circ - 50^\circ = 130^\circ$. \\ Trong $\triangle MBC$, ta có $\widehat{MBC} + \widehat{MCB} = 180^\circ - 110^\circ = 70^\circ$. \\ Suy ra $\widehat{ABM} + \widehat{ACM} = (\widehat{ABC} + \widehat{ACB}) - (\widehat{MBC} + \widehat{MCB}) = 130^\circ - 70^\circ = 60^\circ$. \\ Vì $\widehat{ABM} = \widehat{ACM}$ nên $\widehat{ABM} = \dfrac{60^\circ}{2} = 30^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Quan sát hình vẽ tam giác $ABC$ có $AB = AC$, $M$ là trung điểm của cạnh $BC$. Lấy điểm $D$ trên cạnh $AB$ và điểm $E$ trên cạnh $AC$ sao cho $AD = AE$ và $MD = ME$. Biết $\widehat{BAC} = 64^\circ$ và $\widehat{ADM} = 108^\circ$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.8,0);
+\coordinate (M) at (2.4,0);
+\coordinate (A) at (2.4,3.6);
+\coordinate (D) at ($(A)!0.55!(B)$);
+\coordinate (E) at ($(A)!0.55!(C)$);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,M M,D M,E)
+\tkzMarkSegments[mark=|, size=3pt](A,D A,E)
+\tkzMarkSegments[mark=||, size=3pt](M,D M,E)
+\tkzMarkSegments[mark=|||, size=3pt](B,M M,C)
+
+\foreach \x/\g in {A/90, B/-135, C/-45, M/-90, D/150, E/30}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Chứng minh $\triangle ABM = \triangle ACM$ (c.c.c) để tìm $\widehat{BAM}$ và $\widehat{AMB}$.}
+\goiy{Chứng minh $\triangle ADM = \triangle AEM$ (c.c.c) rồi tính $\widehat{AMD}$ trong tam giác $ADM$.}
+\choiceTF{\True $\triangle ADM = \triangle AEM$ (c.c.c). \sai{Hai tam giác có $AD = AE$, $MD = ME$ và $AM$ chung nên bằng nhau theo trường hợp c.c.c.}}
+{\True $\widehat{BAM} = 32^\circ$. \sai{Từ $\triangle ABM = \triangle ACM$ (c.c.c) suy ra $\widehat{BAM} = \widehat{CAM} = \dfrac{64^\circ}{2} = 32^\circ$.}}
+{$\widehat{DME} = 40^\circ$. \sai{Trong $\triangle ADM$, $\widehat{AMD} = 180^\circ - 32^\circ - 108^\circ = 40^\circ$; cần nhân đôi để được $\widehat{DME} = 80^\circ$.}}
+{\True $\widehat{BMD} = 50^\circ$. \sai{Từ $\triangle ABM = \triangle ACM$ suy ra $\widehat{AMB} = 90^\circ$, do đó $\widehat{BMD} = 90^\circ - 40^\circ = 50^\circ$.}}
+\loigiai{Xét $\triangle ABM$ và $\triangle ACM$ (c.c.c) suy ra $\widehat{BAM} = \dfrac{64^\circ}{2} = 32^\circ$ (ý 2 đúng) và $\widehat{AMB} = 90^\circ$. Xét $\triangle ADM$ và $\triangle AEM$ (c.c.c, ý 1 đúng) suy ra $\widehat{AMD} = \widehat{AME}$. Trong $\triangle ADM$, $\widehat{AMD} = 180^\circ - 32^\circ - 108^\circ = 40^\circ$, nên $\widehat{DME} = 80^\circ \ne 40^\circ$ (ý 3 sai) và $\widehat{BMD} = 90^\circ - 40^\circ = 50^\circ$ (ý 4 đúng).}
+\end{extf}
+
+\begin{exsd}
+Quan sát hình vẽ tứ giác $ABCD$ có $AB = CD$ và $AD = CB$. Chứng minh $\widehat{BAD} + \widehat{ADC} = 180^\circ$.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (D) at (0,0);
+\coordinate (C) at (3.8,0);
+\coordinate (A) at (1.1,2.2);
+\coordinate (B) at (4.9,2.2);
+
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,D)
+\tkzMarkSegments[mark=|, size=3pt](A,B C,D)
+\tkzMarkSegments[mark=||, size=3pt](A,D C,B)
+
+\foreach \x/\g in {A/135, B/45, C/-45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Để có tổng hai góc trong cùng phía $\widehat{BAD} + \widehat{ADC} = 180^\circ$, cần chứng minh hai cạnh nào song song với nhau?}
+\goiy{Dùng trường hợp bằng nhau c.c.c cho $\triangle ABD$ và $\triangle CDB$ để chỉ ra một cặp góc so le trong bằng nhau.}
+\nut{1}{$\widehat{BAD} + \widehat{ADC} = 180^\circ$}{hai góc trong cùng phía của $AB \parallel CD$}
+\nut{2}[1]{$AB \parallel CD$}{hai góc so le trong bằng nhau}
+\nut{3}[2]{$\widehat{ABD} = \widehat{CDB}$}{hai góc tương ứng}
+\nut{4}[3]{$\triangle ABD = \triangle CDB$}{c.c.c}
+\nut{5}[4]{$AB = CD$}{giả thiết}
+\nut{6}[4]{$AD = CB$}{giả thiết}
+\nut{7}[4]{$BD$ là cạnh chung}{}
+\an{2,3,4}
+\anly{1,2,4}
+\nhieu{$\triangle ABD = \triangle CBD$}{Viết sai thứ tự đỉnh tương ứng: $A \leftrightarrow C$, $B \leftrightarrow D$, $D \leftrightarrow B$, phải viết $\triangle ABD = \triangle CDB$.}
+\nhieu{$\widehat{ADB} = \widehat{CBD}$}{Cặp góc so le trong này suy ra $AD \parallel BC$, không suy ra $AB \parallel CD$.}
+\nhieuly{hai góc đối đỉnh}{$\widehat{BAD}$ và $\widehat{ADC}$ không có chung đỉnh nên không phải hai góc đối đỉnh.}
+\nhieuly{hai góc đồng vị bằng nhau}{$\widehat{ABD}$ và $\widehat{CDB}$ nằm ở hai phía của đường cắt $BD$ nên là hai góc so le trong, không phải đồng vị.}
+\loigiai{Xét $\triangle ABD$ và $\triangle CDB$ có $AB = CD$, $AD = CB$ và $BD$ chung nên $\triangle ABD = \triangle CDB$ (c.c.c). Suy ra $\widehat{ABD} = \widehat{CDB}$ (hai góc tương ứng). Hai góc này ở vị trí so le trong nên $AB \parallel CD$. Do đó $\widehat{BAD} + \widehat{ADC} = 180^\circ$ (hai góc trong cùng phía).}
+\end{exsd}

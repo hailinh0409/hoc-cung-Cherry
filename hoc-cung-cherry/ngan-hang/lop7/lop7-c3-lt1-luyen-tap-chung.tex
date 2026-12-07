@@ -1,0 +1,747 @@
+%%% slug: lop7-c3-lt1-luyen-tap-chung
+%%% grade: 7
+%%% status: published
+%%% phan: hinh-hoc
+%%% chuong: k7-c3-lt1
+%%% sort: 150
+%%% nguon: Dán bài mới (giáo viên)
+%%% updated_at: 2026-11-21T14:49:13.913Z
+
+\chude{Luyện tập chung}
+
+\man{1}{Nhận biết}
+
+\begin{ex}
+Theo tiên đề Euclid, qua một điểm $M$ nằm ngoài đường thẳng $a$, có bao nhiêu đường thẳng song song với đường thẳng $a$?
+\choice{\True Chỉ có một đường thẳng.}
+{Có hai đường thẳng. \sai{Tiên đề Euclid khẳng định qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với đường thẳng đó.}}
+{Có vô số đường thẳng. \sai{Nhầm với số đường thẳng đi qua $M$; nếu có thêm điều kiện song song với $a$ thì chỉ có duy nhất một đường thẳng.}}
+{Không có đường thẳng nào. \sai{Luôn tồn tại đúng một đường thẳng đi qua $M$ và song song với $a$.}}
+\loigiai{Theo tiên đề Euclid: Qua một điểm ở ngoài một đường thẳng chỉ có một đường thẳng song song với đường thẳng đó.}
+\end{ex}
+
+\begin{ex}
+Quan sát hình vẽ biết $a \parallel b$ và đường thẳng $c$ cắt $a, b$ lần lượt tại $A, B$. Khẳng định nào sau đây đúng?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.2);
+\coordinate (a2) at (5.0,2.2);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.0,0);
+\coordinate (B) at (1.9,0);
+\coordinate (A) at (3.2,2.2);
+\coordinate (c1) at ($(B)!-0.3!(A)$);
+\coordinate (c2) at ($(A)!-0.3!(B)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkAngle[size=0.45](a2,A,c2)
+\tkzMarkAngle[size=0.45](b2,B,A)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[right, font=\footnotesize] at (c2) {$c$};
+\node[font=\footnotesize] at ($(A)+(28:0.72)$) {$1$};
+\node[font=\footnotesize] at ($(A)+(-152:0.72)$) {$2$};
+\node[font=\footnotesize] at ($(B)+(28:0.72)$) {$1$};
+
+\foreach \x/\g in {A/135, B/135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $\widehat{A_1} = \widehat{B_1}$ vì là hai góc đồng vị.}
+{$\widehat{A_1} + \widehat{B_1} = 180^\circ$ vì là hai góc đồng vị. \sai{Khi $a \parallel b$, hai góc đồng vị bằng nhau, không phải có tổng bằng $180^\circ$.}}
+{$\widehat{A_2} + \widehat{B_1} = 180^\circ$ vì là hai góc so le trong. \sai{Khi $a \parallel b$, hai góc so le trong $\widehat{A_2}$ và $\widehat{B_1}$ bằng nhau, không phải bù nhau.}}
+{$\widehat{A_1} = \widehat{B_1}$ vì là hai góc đối đỉnh. \sai{Hai góc $\widehat{A_1}$ và $\widehat{B_1}$ không có chung đỉnh nên không phải hai góc đối đỉnh; chúng là hai góc đồng vị.}}
+\loigiai{Vì $a \parallel b$ và đường thẳng $c$ cắt $a, b$ tại $A, B$ nên cặp góc đồng vị $\widehat{A_1}$ và $\widehat{B_1}$ bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(40, 75)
+%@ dieukien: a != 45
+Quan sát hình vẽ biết $a \parallel b$, đường thẳng $c$ cắt $a, b$ lần lượt tại $A, B$ và $\widehat{A_1} = {{a}}^\circ$. Tính số đo $\widehat{B_1}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.2);
+\coordinate (a2) at (5.0,2.2);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.0,0);
+\coordinate (B) at (1.9,0);
+\coordinate (A) at (3.2,2.2);
+\coordinate (c1) at ($(B)!-0.3!(A)$);
+\coordinate (c2) at ($(A)!-0.3!(B)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkAngle[size=0.45](a1,A,B)
+\tkzMarkAngle[size=0.45](b2,B,A)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[right, font=\footnotesize] at (c2) {$c$};
+\node[font=\footnotesize] at ($(A)+(-152:0.72)$) {$1$};
+\node[font=\footnotesize] at ($(B)+(28:0.72)$) {$1$};
+
+\foreach \x/\g in {A/135, B/135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{180 - a}}}{Nhầm hai góc so le trong có tổng bằng $180^\circ$; vì $a \parallel b$ nên hai góc so le trong bằng nhau.}
+\saithuong{{{90 - a}}}{Nhầm hai góc phụ nhau; vì $a \parallel b$ nên hai góc so le trong bằng nhau.}
+\loigiai{Vì $a \parallel b$ nên $\widehat{B_1} = \widehat{A_1} = {{a}}^\circ$ (hai góc so le trong).}
+\end{exfb}
+
+\begin{extf}
+Xét các khẳng định về đường thẳng song song và định lí. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\True Nếu một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau. \sai{Đây là tính chất cơ bản của hai đường thẳng song song.}}
+{\True Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau. \sai{Đây là định lí đúng về quan hệ giữa tính vuông góc và tính song song.}}
+{Nếu đường thẳng $c$ cắt hai đường thẳng $a, b$ và có một cặp góc đồng vị bằng nhau thì $a \perp b$. \sai{Có một cặp góc đồng vị bằng nhau thì suy ra $a \parallel b$, không phải $a \perp b$.}}
+{Trong định lí "Nếu $a \parallel c$ và $b \parallel c$ ($a, b$ phân biệt) thì $a \parallel b$", kết luận là $a \parallel c$ và $b \parallel c$. \sai{Phần sau từ "thì" mới là kết luận ($a \parallel b$); còn $a \parallel c$ và $b \parallel c$ là giả thiết.}}
+\loigiai{Ý 1 và ý 2 đúng; ý 3 sai vì kết luận phải là $a \parallel b$; ý 4 sai vì $a \parallel c$ và $b \parallel c$ là giả thiết.}
+\end{extf}
+
+\begin{exfb}
+%@ a = ngaunhien(50, 80)
+%@ dieukien: a != 60
+Quan sát hình vẽ biết $m \parallel n$, đường thẳng $d$ cắt $m, n$ lần lượt tại $M, N$ và $\widehat{M_1} = {{a}}^\circ$. Tính số đo $\widehat{N_1}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (m1) at (0,2.2);
+\coordinate (m2) at (5.0,2.2);
+\coordinate (n1) at (0,0);
+\coordinate (n2) at (5.0,0);
+\coordinate (N) at (2.0,0);
+\coordinate (M) at (3.1,2.2);
+\coordinate (d1) at ($(N)!-0.3!(M)$);
+\coordinate (d2) at ($(M)!-0.3!(N)$);
+
+\tkzDrawSegments(m1,m2 n1,n2 d1,d2)
+\tkzMarkAngle[size=0.45](m1,M,N)
+\tkzMarkAngle[size=0.45](M,N,n1)
+
+\node[left, font=\footnotesize] at (m1) {$m$};
+\node[left, font=\footnotesize] at (n1) {$n$};
+\node[right, font=\footnotesize] at (d2) {$d$};
+\node[font=\footnotesize] at ($(M)+(-148:0.72)$) {$1$};
+\node[font=\footnotesize] at ($(N)+(122:0.72)$) {$1$};
+
+\foreach \x/\g in {M/45, N/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{180 - a}}}
+\saithuong{{{a}}}{Nhầm hai góc trong cùng phía thì bằng nhau; vì $m \parallel n$ nên hai góc trong cùng phía có tổng bằng $180^\circ$.}
+\saithuong{{{90 - a}}}{Nhầm tổng hai góc trong cùng phía bằng $90^\circ$; đúng phải bằng $180^\circ$.}
+\loigiai{Vì $m \parallel n$ nên hai góc trong cùng phía $\widehat{M_1}$ và $\widehat{N_1}$ bù nhau. \\ Suy ra $\widehat{N_1} = 180^\circ - {{a}}^\circ = {{180 - a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+Nối mỗi nội dung ở cột trái với mô tả đúng ở cột phải.
+\pair{Tiên đề Euclid}{Qua điểm ngoài đường thẳng có duy nhất một đường song song}
+\pair{Hai góc so le trong của hai đường thẳng song song}{Bằng nhau}
+\pair{Hai góc trong cùng phía của hai đường thẳng song song}{Có tổng bằng $180^\circ$}
+\pair{Phần nằm sau từ "thì" trong định lí}{Kết luận của định lí}
+\loigiai{Mỗi cặp nối tương ứng với một kiến thức trọng tâm của Chương III.}
+\end{exmatch}
+
+\man{2}{Thông hiểu}
+
+\begin{ex}
+Quan sát hình vẽ biết $\widehat{A_1} = \widehat{B_1} = 62^\circ$ và $\widehat{C_1} = 110^\circ$. Số đo $\widehat{D_1}$ là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.3);
+\coordinate (a2) at (5.4,2.3);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.4,0);
+\coordinate (B) at (1.1,0);
+\coordinate (A) at (2.2,2.3);
+\coordinate (c1) at ($(B)!-0.28!(A)$);
+\coordinate (c2) at ($(A)!-0.28!(B)$);
+\coordinate (C) at (3.5,2.3);
+\coordinate (D) at (4.3,0);
+\coordinate (d1) at ($(C)!-0.28!(D)$);
+\coordinate (d2) at ($(D)!-0.28!(C)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2 d1,d2)
+\tkzMarkAngle[size=0.42](a1,A,B)
+\tkzMarkAngle[size=0.42](b2,B,A)
+\tkzMarkAngle[size=0.42](C,D,b1)
+\tkzMarkAngle[size=0.42](a1,C,D)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[font=\footnotesize] at ($(A)+(-148:0.7)$) {$1$};
+\node[font=\footnotesize] at ($(B)+(32:0.7)$) {$1$};
+\node[font=\footnotesize] at ($(C)+(-128:0.72)$) {$1$};
+\node[font=\footnotesize] at ($(D)+(142:0.7)$) {$1$};
+
+\foreach \x/\g in {A/135, B/135, C/45, D/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choice{\True $70^\circ$}
+{$110^\circ$ \sai{Nhầm hai góc trong cùng phía thì bằng nhau; vì $a \parallel b$ nên $\widehat{D_1} = 180^\circ - 110^\circ = 70^\circ$.}}
+{$62^\circ$ \sai{Nhầm $\widehat{D_1} = \widehat{B_1}$; hai đường thẳng cát tuyến không song song với nhau nên phải tính $\widehat{D_1}$ từ $\widehat{C_1}$.}}
+{$118^\circ$ \sai{Lấy nhầm $180^\circ - 62^\circ = 118^\circ$; $\widehat{D_1}$ là góc trong cùng phía với $\widehat{C_1} = 110^\circ$, không phải với $\widehat{A_1}$.}}
+\loigiai{Vì $\widehat{A_1} = \widehat{B_1} = 62^\circ$ ở vị trí so le trong nên $a \parallel b$. \\ Suy ra $\widehat{C_1} + \widehat{D_1} = 180^\circ$ (hai góc trong cùng phía), do đó $\widehat{D_1} = 180^\circ - 110^\circ = 70^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(35, 75)
+%@ dieukien: a != 45
+Quan sát hình vẽ biết $a \perp c$ tại $A$, $b \perp c$ tại $B$ ($a, b$ phân biệt) và đường thẳng $d$ cắt $a, b$ lần lượt tại $C, D$ sao cho $\widehat{C_1} = {{a}}^\circ$. Tính số đo $\widehat{D_1}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.3);
+\coordinate (a2) at (5.2,2.3);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.2,0);
+\coordinate (c1) at (0.9,-0.6);
+\coordinate (c2) at (0.9,2.9);
+\tkzInterLL(a1,a2)(c1,c2) \tkzGetPoint{A}
+\tkzInterLL(b1,b2)(c1,c2) \tkzGetPoint{B}
+\coordinate (D) at (2.4,0);
+\coordinate (C) at (3.7,2.3);
+\coordinate (d1) at ($(D)!-0.28!(C)$);
+\coordinate (d2) at ($(C)!-0.28!(D)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2 d1,d2)
+\tkzMarkRightAngles[size=.2](a2,A,c2 b2,B,c2)
+\tkzMarkAngle[size=0.45](A,C,D)
+\tkzMarkAngle[size=0.45](C,D,B)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[above, font=\footnotesize] at (c2) {$c$};
+\node[right, font=\footnotesize] at (d2) {$d$};
+\node[font=\footnotesize] at ($(C)+(-150:0.72)$) {$1$};
+\node[font=\footnotesize] at ($(D)+(120:0.72)$) {$1$};
+
+\foreach \x/\g in {A/135, B/-135, C/135, D/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{180 - a}}}
+\saithuong{{{a}}}{Nhầm hai góc trong cùng phía thì bằng nhau; vì $a \parallel b$ nên $\widehat{C_1} + \widehat{D_1} = 180^\circ$.}
+\saithuong{{{90 - a}}}{Nhầm tổng hai góc trong cùng phía bằng $90^\circ$; đúng phải là $180^\circ$.}
+\loigiai{Vì $a, b$ phân biệt cùng vuông góc với $c$ nên $a \parallel b$. \\ Vì $\widehat{C_1}$ và $\widehat{D_1}$ là hai góc trong cùng phía nên $\widehat{D_1} = 180^\circ - \widehat{C_1} = 180^\circ - {{a}}^\circ = {{180 - a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Cho định lí: "Nếu hai góc cùng bù với một góc thứ ba thì hai góc đó bằng nhau." Cách ghi giả thiết (GT) và kết luận (KL) đúng của định lí này là
+\choice{\True GT: $\widehat{A} + \widehat{C} = 180^\circ$, $\widehat{B} + \widehat{C} = 180^\circ$; KL: $\widehat{A} = \widehat{B}$.}
+{GT: $\widehat{A} + \widehat{C} = 90^\circ$, $\widehat{B} + \widehat{C} = 90^\circ$; KL: $\widehat{A} = \widehat{B}$. \sai{Tổng bằng $90^\circ$ là hai góc phụ nhau, còn "bù nhau" là có tổng bằng $180^\circ$.}}
+{GT: $\widehat{A} = \widehat{B}$; KL: $\widehat{A} + \widehat{C} = 180^\circ$, $\widehat{B} + \widehat{C} = 180^\circ$. \sai{Đảo ngược giả thiết và kết luận; "hai góc đó bằng nhau" nằm sau từ "thì" nên là kết luận.}}
+{GT: $\widehat{A} + \widehat{B} = 180^\circ$; KL: $\widehat{A} = \widehat{B}$. \sai{Định lí nói hai góc cùng bù với một góc thứ ba $\widehat{C}$, không phải hai góc $\widehat{A}, \widehat{B}$ bù nhau.}}
+\loigiai{Hai góc $\widehat{A}$ và $\widehat{B}$ cùng bù với góc thứ ba $\widehat{C}$ nghĩa là $\widehat{A} + \widehat{C} = 180^\circ$ và $\widehat{B} + \widehat{C} = 180^\circ$ (GT), từ đó suy ra $\widehat{A} = \widehat{B}$ (KL).}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(25, 65)
+%@ dieukien: a != 45
+Quan sát hình vẽ biết $Ax \parallel By$, $\widehat{xAB} = {{2*a}}^\circ$ và tia $At$ là tia phân giác của $\widehat{xAB}$, tia $At$ cắt tia $By$ tại $C$. Tính số đo $\widehat{ACB}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (1.5,2.4);
+\coordinate (x) at (5.2,2.4);
+\coordinate (B) at (0.6,0);
+\coordinate (y) at (5.2,0);
+\coordinate (u1) at ($(A)!1cm!(x)$);
+\coordinate (u2) at ($(A)!1cm!(B)$);
+\coordinate (t0) at ($(u1)!0.5!(u2)$);
+\tkzInterLL(A,t0)(B,y) \tkzGetPoint{C}
+\coordinate (t) at ($(A)!1.28!(C)$);
+
+\tkzDrawSegments(A,x B,y A,B A,t)
+\tkzMarkAngle[size=0.45](C,A,x)
+\tkzMarkAngle[size=0.55](B,A,C)
+
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[right, font=\footnotesize] at (y) {$y$};
+\node[below right, font=\footnotesize] at (t) {$t$};
+
+\foreach \x/\g in {A/135, B/-135, C/-115}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Quên chia đôi góc $\widehat{xAB}$; tia $At$ là tia phân giác nên $\widehat{xAC} = \dfrac{1}{2}\widehat{xAB}$.}
+\saithuong{{{180 - a}}}{Nhầm hai góc so le trong có tổng bằng $180^\circ$; vì $Ax \parallel By$ nên $\widehat{ACB} = \widehat{xAC}$.}
+\saithuong{{{90 - a}}}{Nhầm lấy $90^\circ$ trừ đi $\widehat{xAC}$; đúng phải là $\widehat{ACB} = \widehat{xAC} = {{a}}^\circ$.}
+\loigiai{Vì $At$ là tia phân giác của $\widehat{xAB}$ nên $\widehat{xAC} = \dfrac{1}{2}\widehat{xAB} = \dfrac{{{2*a}}^\circ}{2} = {{a}}^\circ$. \\ Vì $Ax \parallel By$ nên $\widehat{ACB} = \widehat{xAC} = {{a}}^\circ$ (hai góc so le trong).}
+\end{exfb}
+
+\begin{extf}
+Quan sát hình vẽ biết $DE \parallel BC$, $\widehat{ADE} = 58^\circ$ và $\widehat{AED} = 64^\circ$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (B) at (0,0);
+\coordinate (C) at (5.0,0);
+\coordinate (A) at (2.3,3.2);
+\coordinate (D) at ($(A)!0.55!(B)$);
+\coordinate (E) at ($(A)!0.55!(C)$);
+
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(D,E)
+\tkzMarkAngle[size=0.45](E,D,A)
+\tkzMarkAngle[size=0.45](A,E,D)
+
+\node[font=\footnotesize] at ($(D)+(32:0.82)$) {$58^\circ$};
+\node[font=\footnotesize] at ($(E)+(148:0.82)$) {$64^\circ$};
+
+\foreach \x/\g in {A/90, B/-135, C/-45, D/150, E/30}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\choiceTF{\True $\widehat{ABC} = 58^\circ$. \sai{Vì $DE \parallel BC$ nên $\widehat{ABC} = \widehat{ADE} = 58^\circ$ (hai góc đồng vị).}}
+{\True $\widehat{ACB} = 64^\circ$. \sai{Vì $DE \parallel BC$ nên $\widehat{ACB} = \widehat{AED} = 64^\circ$ (hai góc đồng vị).}}
+{$\widehat{BDE} = 112^\circ$. \sai{Tính nhầm phép trừ: $\widehat{BDE}$ kề bù với $\widehat{ADE}$ nên $\widehat{BDE} = 180^\circ - 58^\circ = 122^\circ$.}}
+{\True $\widehat{DEC} = 116^\circ$. \sai{$\widehat{DEC}$ kề bù với $\widehat{AED}$ nên $\widehat{DEC} = 180^\circ - 64^\circ = 116^\circ$.}}
+\loigiai{Vì $DE \parallel BC$ nên $\widehat{ABC} = \widehat{ADE} = 58^\circ$ và $\widehat{ACB} = \widehat{AED} = 64^\circ$ (đồng vị, ý 1 và 2 đúng). Hai góc kề bù: $\widehat{BDE} = 180^\circ - 58^\circ = 122^\circ$ (ý 3 sai), $\widehat{DEC} = 180^\circ - 64^\circ = 116^\circ$ (ý 4 đúng).}
+\end{extf}
+
+\begin{exmatch}
+Quan sát hình vẽ biết $a \parallel b$, $c \perp a$ tại $A$, $c$ cắt $b$ tại $B$, và đường thẳng $d$ cắt $a, b$ tại $C, D$ sao cho $\widehat{C_1} = 55^\circ$. Nối mỗi biểu thức ở cột trái với số đo đúng ở cột phải.
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.3);
+\coordinate (a2) at (5.2,2.3);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.2,0);
+\coordinate (c1) at (1.0,-0.6);
+\coordinate (c2) at (1.0,2.9);
+\tkzInterLL(a1,a2)(c1,c2) \tkzGetPoint{A}
+\tkzInterLL(b1,b2)(c1,c2) \tkzGetPoint{B}
+\coordinate (C) at (2.8,2.3);
+\coordinate (D) at (4.0,0);
+\coordinate (d1) at ($(C)!-0.3!(D)$);
+\coordinate (d2) at ($(D)!-0.3!(C)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2 d1,d2)
+\tkzMarkRightAngles[size=.2](a2,A,c2)
+\tkzMarkAngle[size=0.45](D,C,a2)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[above, font=\footnotesize] at (c2) {$c$};
+\node[right, font=\footnotesize] at (d1) {$d$};
+\node[font=\footnotesize] at ($(C)+(-32:0.72)$) {$1$};
+
+\foreach \x/\g in {A/135, B/-135, C/45, D/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\pair{$\widehat{ABD}$}{$90^\circ$}
+\pair{$\widehat{BDC}$}{$55^\circ$}
+\pair{$\widehat{ACD}$}{$125^\circ$}
+\pair{$\widehat{C_1} + \widehat{BDC}$}{$110^\circ$}
+\loigiai{Vì $a \parallel b$ và $c \perp a$ nên $c \perp b$, suy ra $\widehat{ABD} = 90^\circ$. Ta có $\widehat{BDC} = \widehat{C_1} = 55^\circ$ (so le trong), $\widehat{ACD} = 180^\circ - 55^\circ = 125^\circ$ (kề bù với $\widehat{C_1}$), và $\widehat{C_1} + \widehat{BDC} = 55^\circ + 55^\circ = 110^\circ$.}
+\end{exmatch}
+
+\man{3}{Vận dụng}
+
+\begin{exfb}
+%@ a = ngaunhien(110, 140)
+%@ b = ngaunhien(115, 145)
+%@ dieukien: a != b && a + b != 270
+Quan sát hình vẽ biết $Ax \parallel Cy$, $\widehat{xAB} = {{a}}^\circ$ và $\widehat{yCB} = {{b}}^\circ$. Tính số đo $\widehat{ABC}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (2.2,2.7);
+\coordinate (x) at (5.0,2.7);
+\coordinate (C) at (2.5,0);
+\coordinate (y) at (5.0,0);
+\coordinate (B) at (0.8,1.35);
+
+\tkzDrawSegments(A,x C,y A,B C,B)
+\tkzMarkAngle[size=0.45](B,A,x)
+\tkzMarkAngle[size=0.45](y,C,B)
+
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[right, font=\footnotesize] at (y) {$y$};
+
+\foreach \x/\g in {A/135, B/180, C/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Qua $B$ kẻ tia $Bz \parallel Ax$ sao cho tia $Bz$ nằm giữa hai tia $BA$ và $BC$.}
+\goiy{Suy ra $Bz \parallel Cy$, rồi tính $\widehat{ABz}$ và $\widehat{CBz}$ nhờ hai cặp góc trong cùng phía.}
+\shortans{{{360 - a - b}}}
+\saithuong{{{a + b - 180}}}{Tính sai tổng hai góc trong cùng phía: đúng phải là $\widehat{ABC} = (180^\circ - \widehat{xAB}) + (180^\circ - \widehat{yCB}) = 360^\circ - \widehat{xAB} - \widehat{yCB}$.}
+\saithuong{{{abs(a - b)}}}{Không lấy hiệu hai góc; cần kẻ tia phụ song song qua $B$ để tính tổng hai góc trong cùng phía tương ứng.}
+\loigiai{Qua $B$ kẻ tia $Bz \parallel Ax$ nằm giữa hai tia $BA$ và $BC$. Vì $Bz \parallel Ax$ và $Ax \parallel Cy$ nên $Bz \parallel Cy$. \\ Ta có $\widehat{ABz} = 180^\circ - {{a}}^\circ = {{180 - a}}^\circ$ và $\widehat{CBz} = 180^\circ - {{b}}^\circ = {{180 - b}}^\circ$ (các cặp góc trong cùng phía). \\ Vậy $\widehat{ABC} = \widehat{ABz} + \widehat{CBz} = {{180 - a}}^\circ + {{180 - b}}^\circ = {{360 - a - b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+Quan sát hình vẽ biết $\widehat{A_1} = \widehat{B_1} = 68^\circ$, $\widehat{C_1} = 112^\circ$ và tia $Dm$ là tia phân giác của $\widehat{BDC}$. Số đo $\widehat{BDm}$ là
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.4);
+\coordinate (a2) at (5.4,2.4);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.4,0);
+\coordinate (B) at (1.1,0);
+\coordinate (A) at (2.1,2.4);
+\coordinate (c1) at ($(B)!-0.25!(A)$);
+\coordinate (c2) at ($(A)!-0.25!(B)$);
+\coordinate (C) at (3.6,2.4);
+\coordinate (D) at (4.5,0);
+\coordinate (d1) at ($(C)!-0.25!(D)$);
+\coordinate (d2) at ($(D)!-0.25!(C)$);
+\coordinate (u1) at ($(D)!1cm!(B)$);
+\coordinate (u2) at ($(D)!1cm!(C)$);
+\coordinate (m0) at ($(u1)!0.5!(u2)$);
+\coordinate (m) at ($(D)!2.1!(m0)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2 d1,d2 D,m)
+\tkzMarkAngle[size=0.42](a2,A,c2)
+\tkzMarkAngle[size=0.42](b2,B,A)
+\tkzMarkAngle[size=0.42](a1,C,D)
+\tkzMarkAngle[size=0.45](C,D,m)
+\tkzMarkAngle[size=0.55](m,D,B)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[above left, font=\footnotesize] at (m) {$m$};
+\node[font=\footnotesize] at ($(A)+(32:0.7)$) {$1$};
+\node[font=\footnotesize] at ($(B)+(32:0.7)$) {$1$};
+\node[font=\footnotesize] at ($(C)+(-128:0.72)$) {$1$};
+
+\foreach \x/\g in {A/135, B/135, C/45, D/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Từ $\widehat{A_1} = \widehat{B_1} = 68^\circ$, áp dụng dấu hiệu nhận biết hai đường thẳng song song để suy ra $a \parallel b$.}
+\goiy{Tính $\widehat{BDC}$ nhờ quan hệ trong cùng phía với $\widehat{C_1}$, rồi dùng tính chất tia phân giác $Dm$.}
+\choice{\True $34^\circ$}
+{$68^\circ$ \sai{Đây là số đo $\widehat{BDC}$; cần chia $2$ vì $Dm$ là tia phân giác của $\widehat{BDC}$.}}
+{$56^\circ$ \sai{Nhầm lấy một nửa $\widehat{C_1} = 112^\circ$; cần tính $\widehat{BDC} = 180^\circ - 112^\circ = 68^\circ$ trước rồi mới chia $2$.}}
+{$112^\circ$ \sai{Nhầm $\widehat{BDm} = \widehat{C_1}$; đúng phải là $\widehat{BDC} = 68^\circ$ và $\widehat{BDm} = 34^\circ$.}}
+\loigiai{Vì $\widehat{A_1} = \widehat{B_1} = 68^\circ$ ở vị trí đồng vị nên $a \parallel b$. \\ Suy ra $\widehat{BDC} = 180^\circ - \widehat{C_1} = 180^\circ - 112^\circ = 68^\circ$ (hai góc trong cùng phía). \\ Vì $Dm$ là tia phân giác của $\widehat{BDC}$ nên $\widehat{BDm} = \dfrac{68^\circ}{2} = 34^\circ$.}
+\end{ex}
+
+\begin{exfb}
+%@ a = ngaunhien(25, 42)
+%@ dieukien: a != 30
+Quan sát hình vẽ biết $xx' \parallel yy'$, đường thẳng $d$ cắt $xx'$ tại $A$ và cắt $yy'$ tại $B$. Tia $At$ là tia phân giác của $\widehat{x'AB}$ và $\widehat{x'At} = {{a}}^\circ$. Tính số đo $\widehat{ABy'}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (x1) at (0,2.4);
+\coordinate (x) at (5.2,2.4);
+\coordinate (y1) at (0,0);
+\coordinate (y) at (5.2,0);
+\coordinate (B) at (2.0,0);
+\coordinate (A) at (3.4,2.4);
+\coordinate (d1) at ($(B)!-0.25!(A)$);
+\coordinate (d2) at ($(A)!-0.25!(B)$);
+\coordinate (u1) at ($(A)!1cm!(x1)$);
+\coordinate (u2) at ($(A)!1cm!(B)$);
+\coordinate (t0) at ($(u1)!0.5!(u2)$);
+\coordinate (t) at ($(A)!2.2!(t0)$);
+
+\tkzDrawSegments(x1,x y1,y d1,d2 A,t)
+\tkzMarkAngle[size=0.45](x1,A,t)
+\tkzMarkAngle[size=0.55](t,A,B)
+
+\node[left, font=\footnotesize] at (x1) {$x'$};
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[left, font=\footnotesize] at (y1) {$y'$};
+\node[right, font=\footnotesize] at (y) {$y$};
+\node[right, font=\footnotesize] at (d2) {$d$};
+\node[below left, font=\footnotesize] at (t) {$t$};
+
+\foreach \x/\g in {A/135, B/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Dùng tính chất tia phân giác $At$ để tính số đo $\widehat{x'AB}$ trước.}
+\goiy{Xác định quan hệ giữa hai góc $\widehat{x'AB}$ và $\widehat{ABy'}$ khi $xx' \parallel yy'$.}
+\shortans{{{180 - 2*a}}}
+\saithuong{{{180 - a}}}{Quên nhân đôi $\widehat{x'At}$ để tính $\widehat{x'AB}$ trước khi lấy $180^\circ$ trừ đi.}
+\saithuong{{{2*a}}}{Đây là số đo $\widehat{x'AB}$; vì $\widehat{x'AB}$ và $\widehat{ABy'}$ là hai góc trong cùng phía nên $\widehat{ABy'} = 180^\circ - \widehat{x'AB}$.}
+\loigiai{Vì $At$ là tia phân giác của $\widehat{x'AB}$ nên $\widehat{x'AB} = 2\widehat{x'At} = 2 \cdot {{a}}^\circ = {{2*a}}^\circ$. \\ Vì $xx' \parallel yy'$ nên $\widehat{x'AB} + \widehat{ABy'} = 180^\circ$ (hai góc trong cùng phía). \\ Suy ra $\widehat{ABy'} = 180^\circ - {{2*a}}^\circ = {{180 - 2*a}}^\circ$.}
+\end{exfb}
+
+\begin{extf}
+Quan sát hình vẽ biết $\widehat{xOy} = 120^\circ$, điểm $A$ nằm trên tia $Ox$, tia $Az \parallel Oy$ (cùng phía với $Oy$ so với bờ $Ox$). Các tia $Om, An$ lần lượt là tia phân giác của $\widehat{xOy}$ và $\widehat{xAz}$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (O) at (1.5,0);
+\coordinate (x) at (5.4,0);
+\coordinate (A) at (3.6,0);
+\tkzDefShiftPoint[O](120:2.5){y}
+\tkzDefShiftPoint[O](60:2.5){m}
+\tkzDefShiftPoint[A](120:2.5){z}
+\tkzDefShiftPoint[A](60:2.5){n}
+
+\tkzDrawSegments(O,x O,y O,m A,z A,n)
+\tkzMarkAngle[size=0.45](x,O,m)
+\tkzMarkAngle[size=0.55](m,O,y)
+\tkzMarkAngle[size=0.45](x,A,n)
+\tkzMarkAngle[size=0.55](n,A,z)
+
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[above left, font=\footnotesize] at (y) {$y$};
+\node[above right, font=\footnotesize] at (m) {$m$};
+\node[above left, font=\footnotesize] at (z) {$z$};
+\node[above right, font=\footnotesize] at (n) {$n$};
+
+\foreach \x/\g in {O/-90, A/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Dùng tính chất hai đường thẳng song song $Az \parallel Oy$ để tìm $\widehat{xAz}$ (đồng vị với $\widehat{xOy}$).}
+\goiy{Tính $\widehat{xOm}$ và $\widehat{xAn}$, rồi so sánh vị trí của chúng để kết luận về $Om$ và $An$.}
+\choiceTF{\True $\widehat{xAz} = 120^\circ$. \sai{Vì $Az \parallel Oy$ nên $\widehat{xAz} = \widehat{xOy} = 120^\circ$ (hai góc đồng vị).}}
+{\True $\widehat{xOm} = \widehat{xAn} = 60^\circ$. \sai{Vì $Om, An$ là các tia phân giác nên $\widehat{xOm} = \dfrac{120^\circ}{2} = 60^\circ$ và $\widehat{xAn} = \dfrac{120^\circ}{2} = 60^\circ$.}}
+{\True $Om \parallel An$. \sai{Hai góc đồng vị $\widehat{xOm}$ và $\widehat{xAn}$ cùng bằng $60^\circ$ nên $Om \parallel An$.}}
+{$\widehat{OAz} = 120^\circ$. \sai{Hai góc $\widehat{OAz}$ và $\widehat{xAz}$ kề bù nhau nên $\widehat{OAz} = 180^\circ - 120^\circ = 60^\circ$.}}
+\loigiai{Vì $Az \parallel Oy$ nên $\widehat{xAz} = \widehat{xOy} = 120^\circ$ (đồng vị, ý 1 đúng). Suy ra $\widehat{xOm} = \widehat{xAn} = 60^\circ$ (ý 2 đúng), mà hai góc này ở vị trí đồng vị nên $Om \parallel An$ (ý 3 đúng). Do $\widehat{OAz}$ kề bù với $\widehat{xAz}$ nên $\widehat{OAz} = 180^\circ - 120^\circ = 60^\circ$ (ý 4 sai).}
+\end{extf}
+
+\man{4}{Vận dụng cao}
+
+\begin{ex}
+Đường thẳng $c$ cắt hai đường thẳng $a, b$ tại $A, B$. Để chứng minh định lí "Nếu hai góc trong cùng phía $\widehat{A_1}$ và $\widehat{B_1}$ có tổng bằng $180^\circ$ thì $a \parallel b$", bạn Nam viết lời giải như sau: \\ (1) Ta có $\widehat{A_1} + \widehat{A_2} = 180^\circ$ (hai góc kề bù). \\ (2) Vì $a \parallel b$ nên $\widehat{A_2} = \widehat{B_1}$ (hai góc so le trong). \\ (3) Suy ra $\widehat{A_1} + \widehat{B_1} = 180^\circ$. \\ (4) Vậy $a \parallel b$. \\ Lỗi sai cốt lõi trong bài chứng minh của bạn Nam là gì?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.2);
+\coordinate (a2) at (5.0,2.2);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.0,0);
+\coordinate (B) at (1.9,0);
+\coordinate (A) at (3.2,2.2);
+\coordinate (c1) at ($(B)!-0.3!(A)$);
+\coordinate (c2) at ($(A)!-0.3!(B)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2)
+\tkzMarkAngle[size=0.42](a1,A,B)
+\tkzMarkAngle[size=0.48](B,A,a2)
+\tkzMarkAngle[size=0.42](A,B,b1)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[right, font=\footnotesize] at (c2) {$c$};
+\node[font=\footnotesize] at ($(A)+(-150:0.72)$) {$1$};
+\node[font=\footnotesize] at ($(A)+(-45:0.75)$) {$2$};
+\node[font=\footnotesize] at ($(B)+(122:0.72)$) {$1$};
+
+\foreach \x/\g in {A/135, B/-45}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Xác định đâu là giả thiết (điều đã biết) và đâu là kết luận (điều cần chứng minh) của định lí.}
+\goiy{Kiểm tra xem ở bước (2) bạn Nam đã sử dụng điều gì làm căn cứ.}
+\choice{\True Đã dùng ngay kết luận $a \parallel b$ làm căn cứ ở bước (2) (lỗi chứng minh vòng tròn).}
+{Bước (1) sai vì $\widehat{A_1}$ và $\widehat{A_2}$ là hai góc đối đỉnh chứ không phải kề bù. \sai{Trên hình $\widehat{A_1}$ và $\widehat{A_2}$ có chung cạnh $AB$ và hai cạnh còn lại là hai tia đối nhau nên bước (1) đúng.}}
+{Bước (2) sai vì $\widehat{A_2}$ và $\widehat{B_1}$ là hai góc đồng vị chứ không phải so le trong. \sai{$\widehat{A_2}$ và $\widehat{B_1}$ nằm giữa $a, b$ và ở hai phía của $c$ nên đúng là hai góc so le trong; cái sai là chưa có $a \parallel b$.}}
+{Bài chứng minh của bạn Nam đúng vì mọi bước đều có căn cứ. \sai{Không được phép dùng điều đang cần chứng minh ($a \parallel b$) làm căn cứ trong quá trình chứng minh.}}
+\loigiai{Giả thiết là $\widehat{A_1} + \widehat{B_1} = 180^\circ$ và kết luận cần chứng minh là $a \parallel b$. Bạn Nam lại dùng ngay $a \parallel b$ ở bước (2) để suy ra giả thiết, đây là lỗi chứng minh vòng tròn. Cách đúng: từ $\widehat{A_1} + \widehat{A_2} = 180^\circ$ (kề bù) và $\widehat{A_1} + \widehat{B_1} = 180^\circ$ (GT) suy ra $\widehat{A_2} = \widehat{B_1}$, mà hai góc này ở vị trí so le trong nên $a \parallel b$.}
+\end{ex}
+
+\begin{exfb}
+Quan sát hình vẽ biết $xx' \parallel yy'$, $\widehat{xAB} = 40^\circ$, $\widehat{ABC} = 115^\circ$ và $\widehat{BCD} = 125^\circ$. Tính số đo góc nhọn $\widehat{CDy'}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (A) at (1.5,3.4);
+\coordinate (x1) at (0.2,3.4);
+\coordinate (x) at (4.8,3.4);
+\tkzDefShiftPoint[A](-40:1.7){B}
+\tkzDefShiftPoint[B](-105:1.4){C}
+\tkzDefShiftPoint[C](-50:1.25){D}
+\coordinate (y1) at (0.2,0);
+\coordinate (y) at (4.8,0);
+\coordinate (D0) at ($(y1)!(D)!(y)$);
+\coordinate (y1) at (0.2,0);
+\coordinate (y) at (4.8,0);
+\coordinate (yL) at (0.2,0);
+\coordinate (yR) at (4.8,0);
+\tkzDefShiftPoint[D](180:3.0){yl}
+\tkzDefShiftPoint[D](0:1.5){yr}
+
+\tkzDrawSegments(x1,x yl,yr A,B B,C C,D)
+\tkzMarkAngle[size=0.45](B,A,x)
+\tkzMarkAngle[size=0.42](A,B,C)
+\tkzMarkAngle[size=0.42](D,C,B)
+
+\node[left, font=\footnotesize] at (x1) {$x'$};
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[left, font=\footnotesize] at (yl) {$y'$};
+\node[right, font=\footnotesize] at (yr) {$y$};
+\node[font=\footnotesize] at ($(A)+(-18:0.95)$) {$40^\circ$};
+\node[font=\footnotesize] at ($(B)+(195:0.85)$) {$115^\circ$};
+\node[font=\footnotesize] at ($(C)+(12:0.88)$) {$125^\circ$};
+
+\foreach \x/\g in {A/90, B/25, C/180, D/-90}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Qua $B$ kẻ tia $Bm \parallel xx'$ hướng sang trái (nằm trong $\widehat{ABC}$) và qua $C$ kẻ tia $Cn \parallel xx'$ hướng sang phải (nằm trong $\widehat{BCD}$).}
+\goiy{Tính lần lượt $\widehat{ABm}$, $\widehat{mBC}$, $\widehat{BCn}$, $\widehat{nCD}$ bằng các cặp góc so le trong.}
+\shortans{50}
+\saithuong{130}{Đây là số đo góc tù $\widehat{CDy}$; đề bài hỏi góc nhọn $\widehat{CDy'} = 180^\circ - 130^\circ = 50^\circ$.}
+\saithuong{75}{Mới tính đến $\widehat{mBC} = \widehat{BCn} = 75^\circ$; cần lấy $\widehat{BCD} - \widehat{BCn} = 125^\circ - 75^\circ = 50^\circ$.}
+\saithuong{10}{Không lấy $\widehat{BCD} - \widehat{ABC}$; cần kẻ hai đường phụ song song với $xx'$ qua $B$ và $C$ để tính từng góc so le trong.}
+\loigiai{Qua $B$ kẻ tia $Bm \parallel xx'$ nằm giữa $BA, BC$; qua $C$ kẻ tia $Cn \parallel xx'$ nằm giữa $CB, CD$. Khi đó $xx' \parallel Bm \parallel Cn \parallel yy'$. \\ Ta có $\widehat{ABm} = \widehat{xAB} = 40^\circ$ (so le trong), suy ra $\widehat{mBC} = 115^\circ - 40^\circ = 75^\circ$. \\ Suy ra $\widehat{BCn} = \widehat{mBC} = 75^\circ$ (so le trong), do đó $\widehat{nCD} = 125^\circ - 75^\circ = 50^\circ$. \\ Vậy $\widehat{CDy'} = \widehat{nCD} = 50^\circ$ (so le trong).}
+\end{exfb}
+
+\begin{extf}
+Quan sát hình vẽ biết $xx' \parallel yy'$ và đường thẳng $d$ cắt $xx'$ tại $A$, cắt $yy'$ tại $B$. Các tia $Am, Bn, At$ lần lượt là tia phân giác của $\widehat{x'AB}$, $\widehat{ABy}$ và $\widehat{xAB}$. Mỗi khẳng định sau đúng hay sai?
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (x1) at (0,2.5);
+\coordinate (x) at (5.4,2.5);
+\coordinate (y1) at (0,0);
+\coordinate (y) at (5.4,0);
+\coordinate (B) at (2.0,0);
+\coordinate (A) at (3.4,2.5);
+\coordinate (d1) at ($(B)!-0.25!(A)$);
+\coordinate (d2) at ($(A)!-0.25!(B)$);
+
+\coordinate (u1) at ($(A)!1cm!(x1)$);
+\coordinate (u2) at ($(A)!1cm!(B)$);
+\coordinate (m0) at ($(u1)!0.5!(u2)$);
+\coordinate (m) at ($(A)!2.2!(m0)$);
+
+\coordinate (v1) at ($(B)!1cm!(y)$);
+\coordinate (v2) at ($(B)!1cm!(A)$);
+\coordinate (n0) at ($(v1)!0.5!(v2)$);
+\coordinate (n) at ($(B)!2.2!(n0)$);
+
+\coordinate (w1) at ($(A)!1cm!(x)$);
+\coordinate (w2) at ($(A)!1cm!(B)$);
+\coordinate (t0) at ($(w1)!0.5!(w2)$);
+\coordinate (t) at ($(A)!2.1!(t0)$);
+
+\tkzDrawSegments(x1,x y1,y d1,d2 A,m B,n A,t)
+\tkzMarkAngle[size=0.45](x1,A,m)
+\tkzMarkAngle[size=0.45](m,A,B)
+\tkzMarkAngle[size=0.45](y,B,n)
+\tkzMarkAngle[size=0.45](n,B,A)
+
+\node[left, font=\footnotesize] at (x1) {$x'$};
+\node[right, font=\footnotesize] at (x) {$x$};
+\node[left, font=\footnotesize] at (y1) {$y'$};
+\node[right, font=\footnotesize] at (y) {$y$};
+\node[right, font=\footnotesize] at (d2) {$d$};
+\node[below left, font=\footnotesize] at (m) {$m$};
+\node[above right, font=\footnotesize] at (n) {$n$};
+\node[below right, font=\footnotesize] at (t) {$t$};
+
+\foreach \x/\g in {A/135, B/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{So sánh $\widehat{mAB}$ và $\widehat{nBA}$ dựa vào tính chất hai góc so le trong của $xx' \parallel yy'$.}
+\goiy{Nhớ định lí về góc tạo bởi hai tia phân giác của hai góc kề bù để suy ra quan hệ giữa $At$ với $Am$ và $Bn$.}
+\choiceTF{\True $Am \parallel Bn$. \sai{Vì $xx' \parallel yy'$ nên $\widehat{x'AB} = \widehat{ABy}$ (so le trong), suy ra $\widehat{mAB} = \widehat{nBA}$ ở vị trí so le trong nên $Am \parallel Bn$.}}
+{\True $At \perp Am$. \sai{Hai tia $At$ và $Am$ là hai tia phân giác của hai góc kề bù $\widehat{xAB}$ và $\widehat{x'AB}$ nên $\widehat{tAm} = 90^\circ$.}}
+{\True Đường thẳng chứa tia $At$ vuông góc với đường thẳng chứa tia $Bn$. \sai{Vì $Am \parallel Bn$ và $At \perp Am$ nên theo định lí quan hệ vuông góc và song song, $At \perp Bn$.}}
+{Nếu $\widehat{x'AB} = 70^\circ$ thì $\widehat{tAB} = 35^\circ$. \sai{Nhầm $At$ là tia phân giác của $\widehat{x'AB}$; vì $\widehat{xAB} = 180^\circ - 70^\circ = 110^\circ$ nên $\widehat{tAB} = 55^\circ$.}}
+\loigiai{Vì $xx' \parallel yy'$ nên $\widehat{x'AB} = \widehat{ABy}$ (so le trong), suy ra $\widehat{mAB} = \widehat{nBA}$ (so le trong), do đó $Am \parallel Bn$ (ý 1 đúng). Hai tia $At, Am$ là phân giác của hai góc kề bù nên $At \perp Am$ (ý 2 đúng), kết hợp $Am \parallel Bn$ suy ra $At \perp Bn$ (ý 3 đúng). Nếu $\widehat{x'AB} = 70^\circ$ thì $\widehat{xAB} = 110^\circ$, nên $\widehat{tAB} = 55^\circ \ne 35^\circ$ (ý 4 sai).}
+\end{extf}
+
+\begin{exfb}
+Quan sát hình vẽ biết $a \parallel b$ và đường thẳng $c$ cắt $a, b$ lần lượt tại $A, B$ sao cho hai góc trong cùng phía thỏa mãn $\widehat{A_1} - \widehat{B_1} = 36^\circ$. Gọi $Am$ là tia phân giác của $\widehat{A_1}$. Tính số đo $\widehat{mAB}$ (đơn vị: độ).
+\begin{tikzpicture}
+\tkzSetUpLabel[font=\footnotesize]
+\tkzSetUpPoint[size=2.5, color=black, fill=white]
+\tkzSetUpColors[background=white, text=black]
+\tkzSetUpLine[line width=.8pt, color=black]
+\tkzSetUpArc[color=gray, line width=.4pt]
+
+\coordinate (a1) at (0,2.4);
+\coordinate (a2) at (5.2,2.4);
+\coordinate (b1) at (0,0);
+\coordinate (b2) at (5.2,0);
+\coordinate (B) at (2.8,0);
+\coordinate (A) at (1.9,2.4);
+\coordinate (c1) at ($(B)!-0.25!(A)$);
+\coordinate (c2) at ($(A)!-0.25!(B)$);
+\coordinate (u1) at ($(A)!1cm!(a2)$);
+\coordinate (u2) at ($(A)!1cm!(B)$);
+\coordinate (m0) at ($(u1)!0.5!(u2)$);
+\coordinate (m) at ($(A)!2.2!(m0)$);
+
+\tkzDrawSegments(a1,a2 b1,b2 c1,c2 A,m)
+\tkzMarkAngle[size=0.45](m,A,a2)
+\tkzMarkAngle[size=0.55](B,A,m)
+\tkzMarkAngle[size=0.45](b2,B,A)
+
+\node[left, font=\footnotesize] at (a1) {$a$};
+\node[left, font=\footnotesize] at (b1) {$b$};
+\node[right, font=\footnotesize] at (c2) {$c$};
+\node[below right, font=\footnotesize] at (m) {$m$};
+\node[font=\footnotesize] at ($(B)+(50:0.75)$) {$1$};
+
+\foreach \x/\g in {A/135, B/-135}
+  \draw[color=black, fill=black] (\x) circle (.05) +(\g:.32) node[font=\footnotesize]{$\x$};
+\end{tikzpicture}
+\goiy{Dùng tính chất hai góc trong cùng phía của $a \parallel b$ để có tổng $\widehat{A_1} + \widehat{B_1} = 180^\circ$.}
+\goiy{Từ tổng $\widehat{A_1} + \widehat{B_1} = 180^\circ$ và hiệu $\widehat{A_1} - \widehat{B_1} = 36^\circ$, tìm $\widehat{A_1}$ rồi chia đôi để được $\widehat{mAB}$.}
+\shortans{54}
+\saithuong{108}{Đây là số đo $\widehat{A_1}$; cần chia $2$ vì $Am$ là tia phân giác của $\widehat{A_1}$.}
+\saithuong{72}{Đây là số đo góc nhọn $\widehat{B_1}$; đề bài hỏi $\widehat{mAB} = \dfrac{1}{2}\widehat{A_1} = 54^\circ$.}
+\saithuong{36}{Nhầm lấy một nửa $\widehat{B_1}$ (hoặc lấy luôn hiệu $36^\circ$); $Am$ là tia phân giác của góc tù $\widehat{A_1} = 108^\circ$.}
+\loigiai{Vì $a \parallel b$ nên hai góc trong cùng phía $\widehat{A_1}$ và $\widehat{B_1}$ có tổng bằng $180^\circ$. \\ Kết hợp với $\widehat{A_1} - \widehat{B_1} = 36^\circ$, ta tính được $\widehat{A_1} = \dfrac{180^\circ + 36^\circ}{2} = 108^\circ$. \\ Vì $Am$ là tia phân giác của $\widehat{A_1}$ nên $\widehat{mAB} = \dfrac{108^\circ}{2} = 54^\circ$.}
+\end{exfb}
