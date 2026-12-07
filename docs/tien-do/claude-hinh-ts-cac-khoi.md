@@ -1,6 +1,6 @@
 # Tiến độ: Hình đổi theo tham số, các khối 6, 7, 8, 10
 
-- Nhánh: `claude/hinh-ts-cac-khoi` · PR: (điền khi mở)
+- Nhánh: `claude/hinh-ts-cac-khoi` · PR: #140
 - Người đang làm: Claude · Cập nhật lần cuối: 07/12/2026
 - Trạng thái: xong, chờ thầy duyệt; **chưa đẩy bài lên D1**
 
@@ -31,4 +31,4 @@ Thầy (07/12/2026): "Rà tiếp các khối" — làm cho các khối khác gi�
 - `hoc-cung-cherry/ngan-hang/thi-dau/lop10/k10-c4-dot1.tex`, `k10-c4-dot2.tex`
 
 ## Cách kiểm tra
-Đã làm 07/12/2026: `npm test` 385/385 qua; `ngan-hang.mjs kiemtra` 14 file hợp lệ; soát bằng mắt 6 bản trải đều của mỗi hình (26 hình); dịch thử mọi bản hình của 10 file (kết quả ghi bên dưới).
+Đã làm 07/12/2026: `npm test` 385/385 qua; `ngan-hang.mjs kiemtra` 14 file hợp lệ; soát bằng mắt 6 bản trải đều của mỗi hình (26 hình); dịch thử mọi bản hình của 10 file: 723 bản, lỗi 0 (TeX Live 2023, khoảng 35 phút).
