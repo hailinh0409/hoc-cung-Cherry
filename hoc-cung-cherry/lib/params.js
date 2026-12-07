@@ -4,7 +4,9 @@
 //   %@ c = a*b + 1                biểu thức từ các tham số trước
 //   %@ dieukien: a != b           điều kiện phải thỏa (thử lại tối đa 300 lần)
 // Trong đề viết {{a}}, {{2*a+b}}, {{+b}} (luôn có dấu), {{~b}} (thay số: âm thì có ngoặc, dương để trần), {{ps(p, q)}} (phân số tối giản).
-// Không dùng tham số bên trong hình TikZ.
+// Hình TikZ cũng dùng được {{...}} (toạ độ, góc, bán kính) để hình đổi theo số liệu: trong hình, số in dạng thập phân dấu chấm.
+// Mỗi bộ tham số cho một bản hình riêng, dịch sẵn từ trước (lib/figcode.js figBlocks liệt kê mọi bản bằng tikzVariants),
+// nên tham số có mặt trong hình phải lấy từ ngaunhien/chon với ít giá trị: tối đa HINH_TOI_DA bản hình mỗi câu.
 
 const FUNCS = new Set(['ngaunhien', 'chon', 'ps', 'abs', 'min', 'max', 'ucln', 'bcnn', 'sqrt', 'tron']);
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
@@ -142,6 +144,7 @@ export function sampleEnv(spec, rng = Math.random) {
 // ---- in giá trị ----
 function fmt(v, mode) {
   if (typeof v === 'boolean') return v ? 'đúng' : 'sai';
+  if (mode === 'tikz') return String(Math.round(num(v) * 1e4) / 1e4);
   if (isF(v)) {
     if (v.q === 1) return String(v.p);
     if (mode === 'ans') return `${v.p}/${v.q}`;
@@ -151,8 +154,15 @@ function fmt(v, mode) {
   if (s.includes('.')) s = mode === 'ans' ? s.replace('.', ',') : s.replace('.', '{,}');
   return s;
 }
+const TIKZ_TS = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 export function fill(str, env, mode = 'text') {
   if (typeof str !== 'string') return str;
+  // Trong hình TikZ: số in kiểu toạ độ (1.25), không kiểu chữ (1{,}25)
+  if (mode !== 'tikz' && str.includes('\\begin{tikzpicture}')) {
+    let out = '', i = 0;
+    for (const m of str.matchAll(TIKZ_TS)) { out += fill(str.slice(i, m.index), env, mode) + fill(m[0], env, 'tikz'); i = m.index + m[0].length; }
+    return out + fill(str.slice(i), env, mode);
+  }
   // {{+e}}: luôn có dấu; {{~e}}: số âm thì đặt trong ngoặc, số dương để trần (thay số vào biểu thức: 3\cdot{{~b}})
   return str.replace(/\{\{([+~]?)([^{}]+)\}\}/g, (_, sign, e) => {
     const v = evaluate(e, env);
@@ -177,6 +187,41 @@ export function fillQ(q, env) {
     ...(q.badc && { badc: q.badc.map(x => ({ ...x, t: f(x.t), ...(x.why && { why: f(x.why) }) })) }),
   };
 }
+// ---- hình theo tham số: liệt kê mọi bộ tham số ----
+export const HINH_TOI_DA = 60;
+const khongNgauNhien = () => { throw new Error('hàm ngaunhien/chon chỉ đặt ở ngoài cùng: x = ngaunhien(a, b) hoặc x = chon(...)'); };
+function tachDoiSo(s) { // tách đối số ở cấp ngoài cùng: "1, ps(1, 2), 3" -> 3 phần
+  const out = []; let d = 0, cur = '';
+  for (const c of s) { if (c === ',' && !d) { out.push(cur); cur = ''; continue; } if (c === '(') d++; if (c === ')') d--; cur += c; }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+function cacGiaTri(expr, env) {
+  const m = expr.trim().match(/^(ngaunhien|chon)\s*\(([\s\S]*)\)$/);
+  if (!m) return [evaluate(expr, env, khongNgauNhien)];
+  const a = tachDoiSo(m[2]).map(x => evaluate(x, env, khongNgauNhien));
+  if (m[1] === 'chon') { if (!a.length) throw new Error('chon() cần ít nhất 1 giá trị'); return a; }
+  const [lo, hi] = a.map(num);
+  if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo > hi) throw new Error('ngaunhien(a, b) cần a ≤ b nguyên');
+  return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+}
+export function allEnvs(spec, cap = 20000) {
+  let envs = [{}];
+  for (const v of spec.vars) {
+    const next = [];
+    for (const env of envs) for (const x of cacGiaTri(v.expr, env)) {
+      next.push({ ...env, [v.name]: x });
+      if (next.length > cap) throw new Error(`quá nhiều bộ tham số (trên ${cap}) để dựng sẵn hình`);
+    }
+    envs = next;
+  }
+  return envs.filter(env => spec.conds.every(c => evaluate(c, env, khongNgauNhien)));
+}
+// Mọi bản của một hình TikZ có {{...}} (đã bỏ trùng). lines: các dòng %@ của câu.
+export function tikzVariants(tikz, lines) {
+  return [...new Set(allEnvs(parseSpec(lines)).map(env => fill(tikz, env, 'tikz')))];
+}
+
 // Sinh một bản cụ thể của câu hỏi (câu không có tham số giữ nguyên)
 export function instantiate(q, rng = Math.random) {
   if (!q.params) return q;
