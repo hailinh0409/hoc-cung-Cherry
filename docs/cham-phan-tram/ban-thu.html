@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <aside class="side">
 <h2>Sổ chấm của trạm</h2>
 <p>Chỉ câu em tự làm mới tính, và chỉ tính lần làm đầu. Câu sai quay lại ở cuối trạm.</p>
-<div class="pnl"><h3>Thanh tiến độ (cách 1)</h3><p class="mut" style="margin:0">Phần cam đi theo vị trí trong trạm, màn nào cũng nhích. Ba vạch sao đặt ở câu sớm nhất có thể được sao đó; vạch chỉ sáng khi đủ số câu đúng ngay (★ 4 câu, ★★ 6 câu, ★★★ 7 câu). Đi qua vạch mà chưa đủ thì vạch vẫn xám, sáng lên khi đủ. Trong lúc sửa lại câu sai, thanh đã đầy.</p></div>
+<div class="pnl"><h3>Thanh tiến độ (cách 1)</h3><p class="mut" style="margin:0">Phần cam đi theo vị trí trong trạm, màn nào cũng nhích. Câu lấy sao rải sau từng ý. Ba vạch sao đặt ở câu sớm nhất có thể được sao đó (★ sau câu tính điểm thứ 4, ★★ sau câu thứ 6, ★★★ ở cuối); hai vạch cách nhau ít nhất 14% thanh. Vạch chỉ sáng khi đủ số câu đúng ngay (★ 4 câu, ★★ 6 câu, ★★★ 7 câu). Đi qua vạch mà chưa đủ thì vạch vẫn xám, sáng lên khi đủ. Trong lúc sửa lại câu sai, thanh đã đầy.</p></div>
 <div class="pnl"><div class="pc"><strong id="pcNum">0%</strong><span id="pcTxt">0/7 câu đúng ngay</span></div><div class="segs" id="segs"></div><span class="mut">Xanh: đúng ngay · cam: sai lần đầu · xám: chưa làm</span></div>
 <div class="pnl"><h3>Câu được tính</h3><table class="rows" id="rows"></table>
 <p class="mut" style="margin:10px 0 0">Không tính: thẻ điền, xem mẫu, làm cùng, câu dễ hơn Cherry chèn sau khi sai, phần sửa lại.</p></div>
@@ -148,39 +148,41 @@ const STAR=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SAOP}" fi
 const SAOV=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SAOP}" fill="${on?'#ffd23f':'#f1ece1'}" stroke="${on?'#d9a800':'#a9a08c'}" stroke-width="1.5"${on?'':' stroke-dasharray="2.2 2"'}/></svg>`;
 const DEN='<svg class="den" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#ffd23f" stroke="#d9a800"/><path d="M9 19h6M10 21.5h4" stroke="#8a6d00" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const Q={
- T1:{ten:'Viết tập hợp D',nguon:'Lý thuyết · tự làm',loi:'Đến lượt cậu tự viết!',hoi:'Đĩa D có cam, nho, lê. Viết D thế nào?',pa:[
+ T1:{ten:'Viết tập hợp D',nguon:'Tự làm · ý 1',loi:'Đến lượt cậu tự viết!',hoi:'Đĩa D có cam, nho, lê. Viết D thế nào?',pa:[
   {h:'D = (cam; nho; lê)',vi:'Tập hợp dùng ngoặc nhọn { }, không dùng ngoặc tròn.'},{h:'D = {cam; nho; lê}',dung:1},
   {h:'D = {cam; nho}',vi:'Còn thiếu một quả. Phải ghi đủ các phần tử.'},{h:'D = cam; nho; lê',vi:'Thiếu cặp ngoặc bao quanh.'}],
   giai:'D = {cam; nho; lê}: đủ ba phần tử, trong ngoặc nhọn.',
   de:{loi:'Xem lại ý nhỏ này nhé.',hoi:'Tập hợp viết trong ngoặc nào?',pa:[{h:'( )',vi:'Đây là ngoặc tròn.'},{h:'{ }',dung:1},{h:'[ ]',vi:'Đây là ngoặc vuông.'}]}},
- T2:{ten:'Kí hiệu thuộc, không thuộc',nguon:'Lý thuyết · tự làm',loi:'Thử kí hiệu nào!',hoi:'A = {táo; dâu; cherry}. Chọn câu đúng.',pa:[
+ T2:{ten:'Kí hiệu thuộc, không thuộc',nguon:'Tự làm · ý 2',loi:'Thử kí hiệu nào!',hoi:'A = {táo; dâu; cherry}. Chọn câu đúng.',pa:[
   {h:'nho ∈ A',vi:'Nho không có trong giỏ A.'},{h:'dâu ∉ A',vi:'Dâu có trong giỏ A mà!'},{h:'táo ∈ A',dung:1},{h:'cherry ∉ A',vi:'Cherry có trong giỏ A, nên phải dùng ∈.'}],
   giai:'Táo có trong giỏ A nên táo ∈ A.'},
- T3:{ten:'Nhớ lại thẻ',nguon:'Thẻ úp · tự nhớ',loi:'Nhớ lại thẻ lúc nãy nhé!',hoi:'Mỗi thứ trong tập hợp gọi là gì?',pa:[
+ T3:{ten:'Nhớ lại thẻ',nguon:'Thẻ úp · tự nhớ (cuối trạm)',loi:'Câu cuối: nhớ lại thẻ nhé!',hoi:'Mỗi thứ trong tập hợp gọi là gì?',pa:[
   {h:'phần tử',dung:1},{h:'tập hợp',vi:'Tập hợp là cả nhóm.'},{h:'kí hiệu',vi:'Kí hiệu là ∈ và ∉.'},{h:'con số',vi:'Phần tử có thể là đồ vật, không chỉ là số.'}],
   giai:'Mỗi thứ trong tập hợp là một phần tử.'},
- S1:{ten:'Phần tử của M',nguon:'Câu lấy sao 1/4',loi:'Câu lấy sao đây!',hoi:'M = {2; 4; 6; 8}. Chọn câu đúng.',pa:[
+ S1:{ten:'Phần tử của M',nguon:'Câu lấy sao · ý 2',loi:'Thêm một câu lấy sao!',hoi:'M = {2; 4; 6; 8}. Chọn câu đúng.',pa:[
   {h:'5 ∈ M',vi:'Số 5 không có trong M.'},{h:'4 ∈ M',dung:1},{h:'6 ∉ M',vi:'Số 6 có trong M mà!'},{h:'8 ∉ M',vi:'Số 8 có trong M mà!'}],
   giai:'4 có trong M nên 4 ∈ M.'},
- S2:{ten:'Đếm chữ cái khác nhau',nguon:'Câu lấy sao 2/4',loi:'Đếm cẩn thận nhé!',hoi:'Tập hợp các chữ cái của “NHA TRANG” có mấy phần tử?',dap:'6',
+ S2:{ten:'Đếm chữ cái khác nhau',nguon:'Câu lấy sao · ý 3',loi:'Đếm cẩn thận nhé!',hoi:'Tập hợp các chữ cái của “NHA TRANG” có mấy phần tử?',dap:'6',
   sai:{'8':'N và A lặp lại. Mỗi chữ chỉ kể một lần.','7':'Còn một chữ lặp lại chưa bỏ.'},vi:'Liệt kê các chữ cái khác nhau rồi đếm.',
   giai:'Có 6 chữ khác nhau: N, H, A, T, R, G.'},
- S3:{ten:'Số tự nhiên nhỏ hơn 5',nguon:'Câu lấy sao 3/4',loi:'Tiếp nào!',hoi:'Tập hợp B các số tự nhiên nhỏ hơn 5:',pa:[
+ S3:{ten:'Số tự nhiên nhỏ hơn 5',nguon:'Câu lấy sao · ý 1',loi:'Câu lấy sao đây!',hoi:'Tập hợp B các số tự nhiên nhỏ hơn 5:',pa:[
   {h:'B = {1; 2; 3; 4}',vi:'Còn thiếu số 0.'},{h:'B = {0; 1; 2; 3; 4}',dung:1},
   {h:'B = {0; 1; 2; 3; 4; 5}',vi:'5 không nhỏ hơn 5.'},{h:'B = (0; 1; 2; 3; 4)',vi:'Tập hợp viết trong ngoặc nhọn.'}],
   giai:'Các số tự nhiên nhỏ hơn 5: 0, 1, 2, 3, 4.'},
- S4:{ten:'Số phần tử của C',nguon:'Câu lấy sao 4/4',loi:'Câu cuối rồi!',hoi:'C = {3; 5; 7; 9; 11} có mấy phần tử?',dap:'5',
+ S4:{ten:'Số phần tử của C',nguon:'Câu lấy sao · ý 3',loi:'Thêm câu nữa!',hoi:'C = {3; 5; 7; 9; 11} có mấy phần tử?',dap:'5',
   sai:{'11':'11 là một phần tử, không phải số phần tử.','4':'Đếm lại, nhớ kể cả số 11.'},vi:'Đếm từng số trong ngoặc nhọn.',
   giai:'C có các phần tử 3, 5, 7, 9, 11. Có 5 phần tử.'}};
 const THE={th:{tieu:'Tập hợp, phần tử',truoc:'Một nhóm đồ vật, con số… là một <b>tập hợp</b>. Mỗi thứ trong nhóm là một',sau:'.',chon:['tập hợp','phần tử','con số'],dung:'phần tử',nhac:'Tập hợp là cả nhóm. Còn từng thứ?'},
  thuoc:{tieu:'Thuộc ∈, không thuộc ∉',truoc:'<span class="m">dâu ∈ A</span> đọc là: dâu',sau:'A.',chon:['thuộc','không thuộc','bằng'],dung:'thuộc',nhac:'Dâu có trong giỏ A mà!'}};
-const TINH=['T1','T2','T3','S1','S2','S3','S4'];
+const TINH=['T1','S3','T2','S1','S2','S4','T3'];
+const CUNG={dem:{loi:'Giỏ A có táo, dâu, cherry. A có mấy phần tử?',big:'A = {táo; dâu; cherry}',chon:['2','3','4'],dung:'3',nhac:'Đếm lại từng thứ trong ngoặc nhọn nhé.',khen:'Đúng! A có 3 phần tử.'}};
 const NHANH=3000;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const $=s=>document.querySelector(s);
 const st=$('#st'),dock=$('#dock');
 let S;
-const CHINH=()=>[{t:'the',id:'th'},{t:'mau',k:0},{t:'ghep'},{t:'q',id:'T1'},{t:'the',id:'thuoc'},{t:'q',id:'T2'},{t:'q',id:'T3'},{t:'q',id:'S1'},{t:'q',id:'S2'},{t:'q',id:'S3'},{t:'q',id:'S4'}];
+// Rải câu lấy sao sau từng ý (thầy chốt 07/12/2026): ý 1 viết tập hợp, ý 2 thuộc/không thuộc, ý 3 số phần tử; thẻ úp cuối trạm
+const CHINH=()=>[{t:'the',id:'th'},{t:'mau',k:0},{t:'ghep'},{t:'q',id:'T1'},{t:'q',id:'S3'},{t:'the',id:'thuoc'},{t:'q',id:'T2'},{t:'q',id:'S1'},{t:'cung',id:'dem'},{t:'q',id:'S2'},{t:'q',id:'S4'},{t:'q',id:'T3'}];
 function moi(){$('#hoiThoat').hidden=true;S={i:0,seq:CHINH(),so:Object.fromEntries(TINH.map(k=>[k,{dau:null,sua:null,chon:null}])),nk:[],chuoi:0,sang:0,suaThem:false};log('Bắt đầu trạm.');ve()}
 function log(s){S.nk.unshift(s)}
 function so(){const d=TINH.filter(k=>S.so[k].dau===true).length;return{d,pc:Math.round(100*d/TINH.length)}}
@@ -191,8 +193,8 @@ const canCau=k=>{for(let n=0;n<=TINH.length;n++)if(sao(Math.round(100*n/TINH.len
 function veThanh(){const ch=S.seq.filter(x=>!x.phu),N=ch.length,xong=S.seq.slice(0,S.i).filter(x=>!x.phu).length,{d}=so();
  const w=S.i>=S.seq.length||S.seq[S.i]?.t==='sua'?100:100*xong/N;$('#sbf').style.width=w+'%';$('#sb').setAttribute('aria-valuenow',Math.round(w));
  const viTri=[];ch.forEach((x,j)=>{if(x.t==='q')viTri.push(j+1)});
- // vạch quá sát nhau (câu lấy sao dồn cuối trạm) thì đẩy vạch trước sang trái, cách nhau ít nhất 32px
- const W=$('#sb').clientWidth||300,gap=100*32/W,at=[1,2,3].map(k=>Math.min(100,100*viTri[canCau(k)-1]/N));
+ // vạch đặt ở câu sớm nhất có thể đạt sao đó; hai vạch cách nhau ít nhất 14% thanh (và ít nhất 34px), vạch sau giữ chỗ, vạch trước lùi sang trái
+ const W=$('#sb').clientWidth||300,gap=Math.max(14,100*34/W),at=[1,2,3].map(k=>Math.min(100,100*viTri[canCau(k)-1]/N));
  for(let k=1;k>=0;k--)at[k]=Math.min(at[k],at[k+1]-gap);
  $('#sbm').innerHTML=[1,2,3].map((k,j)=>{const n=canCau(k),on=d>=n;return `<span class="mk${on?' on':''}" style="left:${at[j]}%" title="${k} sao: cần ${n} câu đúng ngay">${SAOV(on)}</span>`}).join('');
  $('#sb').setAttribute('aria-label',`Tiến độ trạm; đúng ngay ${d}/${TINH.length} câu`)}
@@ -208,9 +210,13 @@ const che=(loi,ton='')=>`<div class="who">${CH}<div class="bub${ton?' '+ton:''}"
 function nut(label,fn,{dis=false,alt=null}={}){dock.innerHTML=`<button class="go" id="g1" type="button"${dis?' disabled':''}>${label}</button>${alt?`<button class="go alt" id="g2" type="button">${alt[0]}</button>`:''}`;
  $('#g1').onclick=fn;if(alt)$('#g2').onclick=alt[1]}
 function tiep(){const t=S.seq[S.i];
- if(t&&t.t==='q'&&t.id==='S4'&&!S.suaThem){S.suaThem=true;const sai=TINH.filter(k=>S.so[k].dau===false);sai.forEach((id,j)=>S.seq.push({t:'sua',id,phu:true,dau:j===0,n:sai.length}))}
+ if(t&&!t.phu&&!S.seq.slice(S.i+1).some(x=>!x.phu)&&!S.suaThem){S.suaThem=true;const sai=TINH.filter(k=>S.so[k].dau===false);sai.forEach((id,j)=>S.seq.push({t:'sua',id,phu:true,dau:j===0,n:sai.length}))}
  S.i++;ve()}
-function ve(){veSo();const t=S.seq[S.i];st.scrollTop=0;if(!t)return ket();({the:theDien,mau,ghep,q:cauHoi,sua:cauHoi,de:cauHoi})[t.t](t)}
+function ve(){veSo();const t=S.seq[S.i];st.scrollTop=0;if(!t)return ket();({the:theDien,mau,ghep,cung:lamCung,q:cauHoi,sua:cauHoi,de:cauHoi})[t.t](t)}
+function lamCung(t){const c=CUNG[t.id];let got=null,loi=c.loi,ton='',sai='';
+ const draw=()=>{st.innerHTML=che(loi,ton)+`<div class="big">${c.big}</div>${got?'':`<div class="chipq">${c.chon.map(x=>`<button type="button" data-c="${x}"${x===sai?' class="shake"':''}>${x}</button>`).join('')}</div>`}`;
+  st.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=b.dataset.c;if(x===c.dung){got=x;loi=c.khen;ton='ok'}else{sai=x;loi=c.nhac;ton='no';log('Làm cùng: đếm sai (không tính, chỉ nhắc).')}draw()});
+  nut('Tiếp tục',tiep,{dis:!got})};draw()}
 function theDien(t){const c=THE[t.id];let got=null,loi='Điền từ còn thiếu vào thẻ.',ton='',sai='';const ord=shuf(c.chon);
  const draw=()=>{st.innerHTML=che(loi,ton)+`<div class="know">${DEN}<h4>${c.tieu}</h4><p>${c.truoc} <span class="blank${got?' ok':''}">${got||'&nbsp;'}</span> ${c.sau}</p></div>${got?'':`<div class="chipq">${ord.map(x=>`<button type="button" data-c="${x}"${x===sai?' class="shake"':''}>${x}</button>`).join('')}</div>`}`;
   st.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const x=b.dataset.c;if(x===c.dung){got=x;loi='Đúng rồi! Thẻ vào Sổ tay.';ton='ok';log(`Thẻ “${c.tieu}”: điền đúng (không tính).`)}else{sai=x;loi=c.nhac;ton='no';log(`Thẻ “${c.tieu}”: chọn “${x}”, Cherry nhắc (không tính).`)}draw()});

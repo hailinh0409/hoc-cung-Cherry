@@ -120,8 +120,10 @@ bóng chat của Cherry: bóng xanh khi đúng, cam nhạt khi sai.
   vạch **sáng theo số câu đúng ngay** (trạm 7 câu: ★ 4 câu, ★★ 6 câu, ★★★ 7 câu).
 - Đi qua vạch mà chưa đủ câu đúng: vạch là sao xám viền nét đứt; đủ câu thì sáng và Cherry
   nói "Được ★ đầu tiên rồi!" trong bóng chat.
-- Vạch quá sát nhau (câu lấy sao dồn cuối trạm) thì đẩy vạch trước sang trái, cách ít nhất 32px.
-  Nếu câu lấy sao được rải sau từng ý (câu hỏi số 3) thì các vạch tự giãn ra.
+- **Câu lấy sao rải sau từng ý** (thầy chốt 07/12/2026), nên các vạch giãn ra theo bài: trạm thử
+  12 màn, 7 câu tính, vạch ★ ở 67%, ★★ ở 85%, ★★★ ở cuối.
+- Hai vạch cách nhau **ít nhất 14% thanh** (và ít nhất 34px); vạch sau giữ chỗ, vạch trước lùi
+  sang trái. (★★ và ★★★ chỉ cách nhau một câu tính điểm nên hay sát nhau; luật này tách chúng ra.)
 
 ## Thưởng ngay mỗi câu đúng: thanh sao (thầy chốt kiểu A, 07/12/2026)
 
@@ -147,17 +149,22 @@ làm nhanh để gom quả, phải tính lại kho quả và trần quả mỗi 
 1. ~~Ngưỡng sao 90/75/50 có hợp không?~~ **Thầy chốt 07/12: hợp.**
 2. (Thầy 07/12: các trạm trên bản đồ hiện mỗi trạm một kiểu, chưa thống nhất; chờ bàn.) Bài chat kiểu cũ (chưa có bậc thang) có tính câu `\thu` vào phần trăm không? Tính thì lý
    thuyết cũ hết bị lướt ngay, nhưng câu `\thu` ở đó nhiều câu là "làm cùng", nên dễ hơn.
-3. (Đang bàn. Thưởng ngay mỗi câu đúng: đã chốt thanh sao kiểu A, mục trên.) Câu lấy sao giữ ở cuối (giai đoạn 1) hay rải sau từng ý (giai đoạn 2, cần gắn nhãn ý)?
+3. ~~Câu lấy sao giữ ở cuối hay rải sau từng ý?~~ **Thầy chốt 07/12: rải sau từng ý.** (Thưởng ngay mỗi câu đúng: đã chốt thanh sao.)
 4. Thẻ điền và thẻ úp tính điểm: làm trong giai đoạn 1 luôn không? (Cần Gemini thêm trường
    `dien` cho 8 thẻ của `k6-b1` và các thẻ của `k6-b2`.)
 
 ## Các bước làm (mỗi bước một commit, chạy `npm test`)
 
-### Giai đoạn 1: chấm chung, câu lấy sao vẫn ở cuối
+### Giai đoạn 1: chấm chung, câu lấy sao rải sau từng ý
 
 1. **`client/chat.js`: hàm chấm chung.** Tách `saoThang` thành `phanTram(nOk, n)` và
    `saoTuPhanTram(pc)` (thang 90/75/50). Viết test trong `tests/` cho các mốc
    (6, 8, 10, 12 câu).
+1b. **Rải câu lấy sao theo ý.** Ngân hàng trạm (`ngan-hang/tram/...`): mỗi câu lấy sao có nhãn
+   ý `\y{n}`. Lý thuyết bậc thang: mỗi màn có `y` (số ý, thường trùng `nhip`); bài chat cũ: mỗi
+   `\phan` là một ý. `saoPick` chọn ít nhất 1 câu cho mỗi ý (đủ 4 câu thì chia đều), câu ý n hiện
+   ngay sau màn cuối của ý n; thẻ úp ở cuối trạm. Câu chưa có nhãn ý: dồn cuối như cũ, để trạm
+   chưa gắn nhãn vẫn chạy. Gemini gắn nhãn ý cho câu lấy sao (mỗi trạm 1–3 ý).
 2. **Sổ chấm của trạm.** Một đối tượng `SO = {cau: [{key, nguon: 'ly'|'sao', dau: true|false, sua: null|true|false}]}`
    đi theo lượt trạm, `client/tram.js` tạo trong `startTram` và truyền vào lý thuyết và chat.
 3. **`client/bac-thang.js`: ghi câu bậc ③.** Ở chỗ chấm (đang tăng `VU[cur].sai`), màn có
@@ -165,7 +172,7 @@ làm nhanh để gom quả, phải tính lại kho quả và trần quả mỗi 
    Đổi `am('no')` + rung thành `am('sai')`, bỏ rung.
 4. **`client/chat.js`: câu lấy sao bỏ lượt thử lại ngay.** Sai lần đầu: nhắc không lộ đáp
    án, ghi vào sổ, cho đi tiếp. `tram.js:161` đổi `sfx.no()` + rung thành `sfx.sai()`.
-5. **Phần Sửa lại.** Sau câu lấy sao cuối, nếu sổ có câu sai thì Cherry nói "Sửa lại N câu
+5. **Phần Sửa lại.** Sau câu được tính cuối cùng của trạm, nếu sổ có câu sai thì Cherry nói "Sửa lại N câu
    nhé!" và hỏi lại từng câu (dùng `variant` có sẵn để sinh số mới). Ghi `sua` vào sổ.
 6. **`saoDone` đọc sổ.** Phần trăm từ sổ, sao từ `saoTuPhanTram`, phần còn lại giữ nguyên
    (`passLevel`, `P.fails`, rương).
@@ -177,7 +184,6 @@ làm nhanh để gom quả, phải tính lại kho quả và trần quả mỗi 
 
 ### Giai đoạn 2 (sau khi thầy xem số liệu giai đoạn 1)
 
-- Gắn nhãn ý cho câu lấy sao trong ngân hàng (`\y{1}`) để rải câu lấy sao ngay sau ý đó.
 - Mở lý thuyết bậc thang cho học sinh (`hocsinh: true`) ở `k6-b1`, `k6-b2`.
 
 ## Không đổi

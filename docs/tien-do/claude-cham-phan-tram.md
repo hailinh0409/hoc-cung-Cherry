@@ -22,12 +22,14 @@ Thầy (07/12/2026): học sinh bấm rất nhanh để qua trạm lý thuyết;
 - Ngưỡng sao: ≥ 90% ★★★, ≥ 75% ★★, ≥ 50% ★ (qua trạm), dưới 50% chưa qua (thầy chốt 07/12/2026).
 - Thưởng ngay mỗi câu đúng bằng thanh sao kiểu A (thấy cả ba vạch ★, ★★, ★★★); câu sai thanh không tụt; không phát quả từng câu (thầy chốt 07/12/2026).
 - Màn học tối giản: trên cùng nút thoát + một thanh tiến độ có vạch sao; giữa Cherry + bóng chat, câu hỏi; dưới cùng một nút. Mọi lời đi qua bóng chat (thầy chốt 07/12/2026). Thanh thử cách 1: đi theo vị trí, vạch sao sáng theo số câu đúng ngay.
-- Đang bàn: các trạm trên bản đồ mỗi trạm một kiểu; thẻ điền/thẻ úp; câu lấy sao ở cuối hay rải sau từng ý.
+- Câu lấy sao rải sau từng ý (thầy chốt 07/12/2026); vạch sao trên thanh cách nhau ít nhất 14%.
+- Đang bàn: các trạm trên bản đồ mỗi trạm một kiểu; thẻ điền/thẻ úp.
 
 ## Đã xong (đã commit)
 - [x] Kế hoạch — `docs/cham-phan-tram/ke-hoach.md`
 - [x] Bản thử một trạm (Toán 6 Bài 1, trạm 1) — `docs/cham-phan-tram/ban-thu.html`
 - [x] Rút gọn chữ trong bản thử (cả màn: 22–69 → 7–39 chữ), thêm bộ đếm chữ màn đang xem ở sổ chấm
+- [x] Bản thử: rải câu lấy sao sau từng ý (3 ý), thêm màn làm cùng "đếm phần tử", vạch sao 67% / 85% / 100%
 - [x] Bản thử làm lại theo màn học tối giản, thanh cách 1 (vị trí + vạch sao theo câu đúng ngay)
 - [x] Bản thử: thanh sao thưởng ngay mỗi câu đúng, hai kiểu A (ba vạch) và B (chỉ mốc kế tiếp), đổi kiểu ở sổ chấm
 - [x] Bản thử: thẻ điền (2 thẻ) và thẻ úp tính điểm (trạm thử thành 7 câu được tính)
