@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cherry · Thử hoạt ảnh cả người</title>
+  <link rel="stylesheet" href="xem-thu.css">
+  <script type="module" src="xem-thu.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cherry trên sân khấu</h1>
+      <p>Thử năm kiểu chào và so với ảnh tĩnh trong app.</p>
+    </header>
+    <section class="controls" aria-label="Điều khiển sân khấu">
+      <div class="control-group" role="group" aria-label="Trang phục">
+        <button data-bo="dong-phuc" aria-pressed="true">Đồng phục</button>
+        <button data-bo="ao-dai" aria-pressed="false">Áo dài</button>
+      </div>
+      <div class="control-group greetings" role="group" aria-label="Kiểu chào">
+        <button data-chao="vay">Vẫy tay</button>
+        <button data-chao="gat">Gật đầu cười</button>
+        <button data-chao="reo">Giơ tay reo</button>
+        <button data-chao="nhay">Nghiêng đầu nháy mắt</button>
+        <button data-chao="nhun">Nhún người</button>
+      </div>
+      <p class="reduced-note">Đang bật tùy chọn giảm chuyển động.</p>
+    </section>
+    <div class="comparisons">
+      <section class="comparison">
+        <h2>Bờ biển</h2>
+        <div class="pair" data-canh="c-bien"></div>
+      </section>
+      <section class="comparison">
+        <h2>Đêm sao</h2>
+        <div class="pair" data-canh="c-dem"></div>
+      </section>
+    </div>
+    <p id="loi" role="alert" hidden>Không tải được các lớp ảnh. Mở trang qua máy chủ tĩnh tại gốc kho.</p>
+  </main>
+  <template id="san-khau">
+    <figure>
+      <div class="sk">
+        <div class="sk-nv"></div>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+  </template>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/avatar-tach-lop` · PR: (nháp)
 - Người đang làm: Claude (chỉ đạo, duyệt) · Codex (viết mã, tách ảnh) · Cập nhật lần cuối: 07/12/2026
-- Trạng thái: xong bản thử a1, chờ thầy xem
+- Trạng thái: xong bản thử cả người a1, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Bản thử nằm trọn trong `hoc-cung-cherry/assets/avatar/tach/`, chưa đụng vào app. Mở `xem-thu.html` qua máy chủ tĩnh (`python -m http.server -d hoc-cung-cherry/assets/avatar/tach`) để xem. Chạy lại việc tách: `python tach-lop.py` (Pillow, NumPy, SciPy).
@@ -37,3 +37,15 @@ Thầy: "Avatar trong trang cá nhân đang vẽ nguyên khối. Muốn tách nh
 ## Lưu ý cho người tiếp quản
 - Ảnh gốc 1024 ở `assets/avatar/a1.webp`; ảnh trong app là `public/avatar/a1.webp` 300×300.
 - Lớp `dau` có phần trán bị cắt theo tóc mái: chỉ xoay nhỏ (±2–8°) thì không lộ; xoay lớn cần vẽ bù trán.
+
+## Cập nhật 07/12/2026: thầy chọn giữ CẢ NGƯỜI (trang phục cần cả người)
+- [x] Codex tách thân cả người a1 cho 2 bộ: đồng phục và áo dài (`assets/avatar/tach/ca-nguoi/`): mình, chân, tay trái, bắp tay phải + cẳng tay phải, tà trước (áo dài). Đầu dùng lại lớp đầu a1.
+- [x] Trang thử `ca-nguoi/xem-thu.html` trên sân khấu thật (bờ biển, đêm sao): thở, đung đưa tay, chớp mắt; 5 kiểu chào Vẫy tay, Gật đầu cười, Giơ tay reo, Nghiêng đầu nháy mắt, Nhún người. Dừng hình: `?bo=ao-dai&pose=vay&ms=489`.
+- [x] Claude soi lúc tay giơ cao nhất/đầu nghiêng nhất cả 2 bộ: không hở vai, khuỷu, cổ. Ảnh: `docs/trang-ca-nhan/y-tuong-ca-tinh/a1-ca-nguoi-hoat-anh.jpg`.
+- Thân mỗi bộ ~51–54 KB WebP (ảnh cả người tĩnh hiện tại ~ 30–40 KB).
+- Phương án nửa người (`docs/trang-ca-nhan/phuong-an-san-khau.md`) BỎ.
+
+### Việc tiếp theo
+- Thầy duyệt bản thử cả người.
+- Mở rộng: tách thân mỗi bộ trang phục MỘT lần trên mẫu a9, đổi màu da + ghép đầu cho 12 bạn như `xuat-trang-phuc.py` (cách làm ở `ca-nguoi/ket-qua.md`). Tóc dài (a5, a7…) cần tách phần tóc sau vai.
+- Rồi sửa `skNguoi`/CSS trong `client/ca-nhan.js`, đổi 6 kiểu chào cũ (giữ số 0..5 của `P.sk.chao`), bỏ Xoay vòng.
