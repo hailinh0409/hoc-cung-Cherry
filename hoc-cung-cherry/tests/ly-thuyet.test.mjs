@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { docLyThuyet, soatLy, canhBaoLy, tenTramTex } from '../scripts/ly-thuyet.mjs';
+import { docLyThuyet, soatLy, canhBaoLy, tenTramTex, moRongGon, cacLuot } from '../scripts/ly-thuyet.mjs';
 
 const ds = await docLyThuyet();
 
@@ -61,4 +61,25 @@ test('bộ máy hiện chữ toán, biểu tượng, in đậm', async () => {
   assert.equal(btF('Chào @ten!', 'An'), 'Chào An!');
   assert.equal(btF('$‾a0b‾$'), '<span class="bt-m"><span class="bt-ol"><i>a</i>0<i>b</i></span></span>'); // số có gạch trên
   assert.equal(btF('[[$;$]]'), '<span class="bt-nw"><span class="bt-m">;</span></span>');
+});
+
+test('kiểu gọn: mở rộng gon thành màn, soát đáp án', () => {
+  const T = moRongGon({ ten: 'X', gon: [
+    { luot: 'Một', meo: 'Mẹo **một**', vd: '$A = {1}$', cau: [
+      ['Câu chọn', ['đúng', 'sai']],
+      ['Câu xếp', { xep: ['1', '2'], kho: ['1', '2', '3'] }, 'lý do'],
+      ['Câu nối', { cap: [['a', '1'], ['b', '2']] }]] },
+    { luot: 'Hai', meo: 'Mẹo hai', cau: [['Câu', ['x', 'y', 'z']], ['Câu 2', ['x', 'y']]] }] });
+  assert.equal(T.kieu, 'gon');
+  assert.deepEqual(T.nhip, ['Một', 'Hai']);
+  assert.deepEqual(T.man.map(m => m.lam.loai), ['meo', 'cau', 'xep', 'cap', 'meo', 'cau', 'cau', 'xong']);
+  assert.deepEqual(cacLuot(T.man).map(l => l.tl), [5, 2]);
+  assert.equal(T.man[0].soTay, 'meo1');
+  const d = { bai: 'x', hocsinh: false, trams: { 1: T } };
+  assert.deepEqual(soatLy(d, 'x'), []);
+  T.man[2].lam.xep = ['1', '4'];
+  T.man[1].lam.pa = ['một'];
+  const l = soatLy(d, 'x').join(' | ');
+  assert.match(l, /"4" trong đáp án không có/);
+  assert.match(l, /cần 2–4 đáp án/);
 });

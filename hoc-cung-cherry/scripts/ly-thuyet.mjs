@@ -7,7 +7,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 export const LY_DIR = fileURLToPath(new URL('../ly-thuyet/', import.meta.url));
 export const QUA = ['tao', 'dau', 'cherry', 'chuoi', 'cam', 'nho', 'le', 'dua'];
 export const MAT = ['chao', 'khen', 'y-tuong', 'suy-nghi', 'dong-vien', 'vui', 'ngac-nhien', 'buon-tiec', 'co-len', 'an-mung', 'chi-tay', 'thi-tham', 'doc-sach', 'hoi-hop', 'tam-biet'];
-export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'xong'];
+export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'meo', 'cau', 'xep', 'cap', 'xong'];
 
 // Soát chữ: $ phải chẵn, không dùng lệnh LaTeX (dấu \), biểu tượng :…: phải có thật
 function chu(s, noi, loi) {
@@ -100,6 +100,50 @@ function soatMan(T, s, noi, loi, laDe = false) {
     for (const k of ['nhac', 'xepXong']) if (B[k] != null) chu(B[k], `${noi} ${k}`, loi);
   }
   if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
+  // Kiểu gọn (thầy chốt 08/12/2026)
+  if (L === 'meo') { chu(B.meo, `${noi} meo`, loi); if (B.vd != null) chu(B.vd, `${noi} vd`, loi); }
+  if (['cau', 'xep', 'cap'].includes(L)) { if (!B.hoi) loi.push(`${noi}: thiếu câu hỏi`); if (B.vi != null) chu(B.vi, `${noi} lý do`, loi); }
+  if (L === 'cau') {
+    if (!Array.isArray(B.pa) || B.pa.length < 2 || B.pa.length > 4) loi.push(`${noi}: cần 2–4 đáp án (đáp án đúng ghi đầu tiên)`);
+    (B.pa || []).forEach(h => chu(h, `${noi} đáp án`, loi));
+    if (new Set(B.pa || []).size !== (B.pa || []).length) loi.push(`${noi}: có hai đáp án giống nhau`);
+  }
+  if (L === 'xep') {
+    const kho = (B.kho || []).map(String), dap = (B.xep || []).map(String);
+    if (kho.length < 2) loi.push(`${noi}: kho cần ít nhất 2 thẻ`);
+    if (!dap.length) loi.push(`${noi}: thiếu xep (đáp án)`);
+    const con = kho.slice(); for (const x of dap) { const j = con.indexOf(x); if (j < 0) loi.push(`${noi}: "${x}" trong đáp án không có (đủ) trong kho`); else con.splice(j, 1); }
+    kho.forEach(x => chu(x, `${noi} kho`, loi));
+  }
+  if (L === 'cap') {
+    if (!Array.isArray(B.cap) || B.cap.length < 2 || B.cap.length > 5) loi.push(`${noi}: nối cặp cần 2–5 cặp`);
+    (B.cap || []).forEach((c, j) => { if (!Array.isArray(c) || c.length !== 2) loi.push(`${noi} cặp ${j + 1}: phải là [trái, phải]`); else c.forEach(x => chu(String(x), `${noi} cặp ${j + 1}`, loi)); });
+  }
+}
+
+/* Kiểu gọn (thầy chốt 08/12/2026, tối giản như Duolingo): trạm viết gọn
+   gon: [{ luot: 'Tên lượt', meo: 'một câu mẹo', vd: 'một ví dụ', cau: [[câu hỏi, đáp án, lý do], …] }, …]
+   đáp án: mảng 2–4 phương án (đúng ghi đầu, máy tự đảo) | { xep: [đáp án], kho: [các thẻ], ten, thuTu } | { cap: [[trái, phải], …] }.
+   Mở rộng thành man (màn Mẹo mở lượt, mỗi câu một màn, màn xong), nhip là tên các lượt, Mẹo vào Sổ tay. */
+const ngan = s => { const t = String(s || '').replace(/\$|\*\*|:[a-z]+:/g, ''); return t.length > 42 ? t.slice(0, 40) + '…' : t; };
+export function moRongGon(T) {
+  if (!T || !Array.isArray(T.gon)) return T;
+  const the = { ...(T.the || {}) }, man = [];
+  T.gon.forEach((l, k) => {
+    const kk = 'meo' + (k + 1);
+    the[kk] = { nhan: 'Mẹo', tieu: l.luot, loi: [l.meo, ...(l.vd ? [l.vd] : [])] };
+    man.push({ luot: l.luot, ten: 'Mẹo: ' + l.luot, soTay: kk, lam: { loai: 'meo', meo: l.meo, vd: l.vd } });
+    (l.cau || []).forEach((c, j) => {
+      const [hoi, dap, vi] = Array.isArray(c) ? c : [], ten = `Câu ${k + 1}.${j + 1}: ${ngan(hoi)}`;
+      const lam = Array.isArray(dap) ? { loai: 'cau', hoi, pa: dap, vi }
+        : dap && dap.cap ? { loai: 'cap', hoi, cap: dap.cap, vi }
+        : dap && dap.xep ? { loai: 'xep', hoi, ...dap, vi } : { loai: 'cau', hoi, pa: [], vi };
+      man.push({ ten, lam });
+    });
+  });
+  man.push({ ten: 'Xong phần học', noi: [['khen', T.xong || 'Xong phần học rồi! Giờ cậu làm câu lấy sao nhé.']], lam: { loai: 'xong' } });
+  const { gon, xong, ...r } = T;
+  return { ...r, kieu: 'gon', nhip: T.gon.map(l => l.luot), the, man };
 }
 
 // Số lần em trả lời trong một màn (chọn, ghép, điền một chỗ trống); bấm "Bước tiếp" ở màn mẫu không tính.
@@ -113,6 +157,9 @@ export function soTraLoi(s) {
     case 'dong': return (l.dong || []).length;
     case 'chon': return 1;
     case 'up': return (l.doan || []).filter(x => x && typeof x === 'object').length;
+    case 'cau': return 1;
+    case 'xep': return (l.xep || []).length;
+    case 'cap': return (l.cap || []).length;
     case 'bang': return (l.xep ? String(l.so || '').length : 0) + (l.tim || []).length;
     default: return 0;
   }
@@ -162,6 +209,7 @@ export async function docLyThuyet({ nem = true } = {}) {
   const ra = [], loi = [];
   for (const f of tep) {
     const ten = f.slice(0, -3), d = (await import(pathToFileURL(LY_DIR + f).href)).default;
+    if (d && d.trams) for (const k of Object.keys(d.trams)) d.trams[k] = moRongGon(d.trams[k]);
     const l = soatLy(d, ten);
     loi.push(...l);
     if (!l.length) ra.push(d);
@@ -183,7 +231,7 @@ export function canhBaoLy(d, ten, texTram = null) {
     const lu = cacLuot(man);
     if (lu.length) {
       for (const l of lu) {
-        if (l.n > 5) cb.push(`${noi}: lượt "${l.ten}" có ${l.n} màn, dài quá (lượt 2–3 phút: nên 3–5 màn)`);
+        if (l.n > 5 && T.kieu !== 'gon') cb.push(`${noi}: lượt "${l.ten}" có ${l.n} màn, dài quá (lượt 2–3 phút: nên 3–5 màn)`);
         if (l.tl < 8) cb.push(`${noi}: lượt "${l.ten}" em chỉ trả lời ${l.tl} lần, ngắn quá (thầy chốt khoảng 10 lần mỗi lượt)`);
         if (l.tl > 14) cb.push(`${noi}: lượt "${l.ten}" em trả lời ${l.tl} lần, dài quá (thầy chốt khoảng 10 lần mỗi lượt)`);
         if (l.ten.length > 14) cb.push(`${noi}: tên lượt "${l.ten}" dài, thanh trên cùng có thể bị cắt (nên ≤ 14 kí tự)`);
@@ -194,7 +242,7 @@ export function canhBaoLy(d, ten, texTram = null) {
     }
     const tuLam = man.filter(s => s.nhip === cuoi && (s.lam || {}).loai === 'chon');
     if (tuLam.length > 1) cb.push(`${noi}: nhịp cuối có ${tuLam.length} câu tự làm, thầy chốt chỉ 1 câu (câu lấy sao làm phần còn lại)`);
-    if (!man.some(s => (s.lam || {}).loai === 'up')) cb.push(`${noi}: chưa có thẻ úp cuối trạm (loai: 'up')`);
+    if (T.kieu !== 'gon' && !man.some(s => (s.lam || {}).loai === 'up')) cb.push(`${noi}: chưa có thẻ úp cuối trạm (loai: 'up')`);
     man.forEach((s, j) => {
       const m = `${noi} màn ${j + 1} (${s.ten || '?'})`, L = s.lam || {};
       for (const [, h] of s.noi || []) if (tron(h).length > LOI_DAI) cb.push(`${m}: lời Cherry ${tron(h).length} kí tự, nên ≤ ${LOI_DAI} (≤ 2 dòng)`);
