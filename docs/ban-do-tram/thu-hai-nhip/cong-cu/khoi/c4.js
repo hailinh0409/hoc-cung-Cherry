@@ -1,0 +1,25 @@
+const QT='**Cạnh – cạnh – cạnh (c.c.c):** nếu ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau. Hai tam giác có **cạnh chung** thì cạnh chung là một cặp cạnh bằng nhau.';
+const boBa=()=>{for(;;){const a=R(3,9),b=R(3,9),c=R(3,9);if(a!==b&&b!==c&&a!==c&&a+b>c+2&&b+c>a+2&&a+c>b+2)return{AB:a,BC:b,CA:c}}};
+const xep=(s,tu)=>{const t={};const m={AB:[tu.A,tu.B],BC:[tu.B,tu.C],CA:[tu.C,tu.A]};return s};
+const sinhCo=()=>{const s1=boBa(),co=Math.random()<.55;let s2={...s1};if(!co){const k=pick(['AB','BC','CA']);s2[k]=s1[k]+pick([1,-1]);if(s2.AB+s2.BC<=s2.CA||s2.BC+s2.CA<=s2.AB||s2.AB+s2.CA<=s2.BC)s2[k]=s1[k]+1}
+ const h=haiTGso(s1,s2),hoi='Hai tam giác có độ dài các cạnh (cm) như hình. Chúng có bằng nhau theo trường hợp c.c.c không?';
+ return co?{loai:'chon',hinh:h.hinh,hoi,opts:['Có: ba cặp cạnh bằng nhau','Không: các cạnh nằm ở vị trí khác nhau','Chưa biết: còn phải đo góc'],sai:['','Hình xoay, lật không quan trọng; ghép theo độ dài.','Đủ ba cặp cạnh thì không cần góc.'],khen:'Đúng!',ly:QT}
+ :{loai:'chon',hinh:h.hinh,hoi,opts:['Không: có một cặp cạnh không bằng nhau','Có: ba cặp cạnh bằng nhau','Có: chỉ cần hai cặp cạnh bằng nhau'],sai:['','Ghép từng độ dài, sẽ thấy một cạnh lệch 1 cm.','Hai cặp chưa đủ.'],khen:'Đúng! Ghép độ dài thì lệch một cặp.',ly:QT}};
+const sinhKH=()=>{const s1=boBa(),h=haiTGso(s1,s1),v=[h.tu.A,h.tu.B,h.tu.C],sai=[[1,0,2],[0,2,1],[2,1,0],[1,2,0],[2,0,1]].map(p=>'Δ'+p.map(i=>v[i]).join(''));
+ return{loai:'chon',hinh:h.hinh,hoi:'Hai tam giác có các cạnh (cm) như hình. Ghép cạnh bằng nhau rồi viết: ΔABC = ?',opts:[h.kh,...mix(sai).slice(0,2)],sai:['','Đỉnh A nằm giữa hai cạnh '+s1.AB+' và '+s1.CA+'. Tìm đỉnh nằm giữa hai cạnh như vậy.','Đỉnh A nằm giữa hai cạnh '+s1.AB+' và '+s1.CA+'. Tìm đỉnh nằm giữa hai cạnh như vậy.'],khen:'Đúng!',ly:`Đỉnh nằm giữa hai cạnh ${s1.AB} cm và ${s1.CA} cm ứng với A, nên ΔABC = ${h.kh} (c.c.c).`}};
+const sinhThieu=()=>{const k=pick([0,1]),hinh=veDieu(k?{canh:{AB:1},canh2:{AB:1}}:{canh:{CB:2},canh2:{CB:2}});
+ return{loai:'chon',hinh,hoi:'Cần thêm điều kiện nào để ΔABC = ΔADC theo c.c.c?',opts:[k?'CB = CD':'AB = AD','AC = AC','«BAC» = «DAC»'],sai:['','AC là cạnh chung, đã có rồi.','c.c.c chỉ cần cạnh, không dùng góc.'],khen:'Đúng!',ly:`Đã có ${k?'AB = AD':'CB = CD'} và cạnh chung AC; thiếu ${k?'CB = CD':'AB = AD'}.`}};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: hai tam giác bằng nhau thì có mấy cặp cạnh bằng nhau?',opts:['3','2','1'],sai:['','Ba cặp cạnh tương ứng.','Ba cặp cạnh tương ứng.'],khen:'Đúng! Hôm nay đi ngược lại: biết 3 cặp cạnh bằng nhau thì sao?',ly:'3 cặp cạnh và 3 cặp góc.'})},
+ {pha:1,f:()=>{const s={AB:5,BC:7,CA:6},h=haiTGso(s,s);return{loai:'chon',hinh:h.hinh,hoi:'Hai bạn cùng cắt que dài 5 cm, 6 cm, 7 cm và ghép thành tam giác. Hai tam giác ghép được thế nào?',opts:['Chồng khít lên nhau','Khác hình nhau','Có thể khác nhau tùy cách ghép'],sai:['','Ba que cố định thì tam giác không "xô lệch" được.','Lật hoặc xoay thì vẫn chồng khít.'],khen:'Đúng! Ba cạnh đã cố định thì tam giác cố định.',ly:QT}}},
+ {pha:1,f:()=>({loai:'chon',hinh:veDieu(),hoi:'Trong hình, AB = AD, CB = CD (cùng số gạch). Hai tam giác ABC và ADC còn cặp cạnh nào bằng nhau?',opts:['AC: cạnh chung','BD','Không còn cặp nào'],sai:['','BD không phải cạnh của hai tam giác này.','Nhìn cạnh mà cả hai tam giác cùng dùng.'],khen:'Đúng! **Cạnh chung** bằng chính nó.',ly:QT})},
+ {pha:1,f:()=>dien([['Số cặp cạnh bằng nhau: [0]']],[3],{hinh:veDieu(),hoi:'Đếm số cặp cạnh bằng nhau của ΔABC và ΔADC.',kiem:kSo(3,[[2,'Đừng quên cạnh chung AC.']]),khen:'Đúng! Đủ 3 cặp nên ΔABC = ΔADC (c.c.c).',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác',' (c.c.c).'],hoi:'Gọi tên. Điền chỗ trống.',opts:['bằng nhau','đồng dạng','vuông'],sai:['','Ở đây là bằng nhau.','Không liên quan góc vuông.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>({loai:'chon',hinh:veDieu(),hoi:'Cherry viết: "Xét ΔABC và ΔADC có AB = AD, CB = CD, AC chung. Suy ra …". Chọn dòng cuối.',opts:['ΔABC = ΔADC (c.c.c)','ΔABC = ΔACD (c.c.c)','ΔABC = ΔADC (vì có hình giống nhau)'],sai:['','B ứng D nên đỉnh thứ hai bên phải phải là D.','Phải ghi tên trường hợp, không ghi "giống nhau".'],khen:'Đúng!',ly:QT})},
+ {pha:4,f:sinhCo},
+ {pha:4,f:sinhThieu},
+ {pha:4,f:sinhKH},
+ {pha:4,f:()=>({loai:'chon',hoi:'Bạn Minh thấy hai tam giác có ba cặp góc bằng nhau nên kết luận hai tam giác bằng nhau. Minh sai ở đâu?',opts:['Ba góc bằng nhau nhưng tam giác có thể to nhỏ khác nhau','Minh đúng','Phải có bốn cặp góc'],sai:['','Một tam giác nhỏ và một tam giác phóng to có góc giống nhau.','Tam giác chỉ có ba góc.'],khen:'Đúng! c.c.c cần **cạnh**.',ly:QT})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Hai tam giác dùng chung một cạnh: nhớ ghi "cạnh',' " vào chứng minh.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['chung','dài nhất','đối'],sai:['','Không cần dài nhất.','Không phải.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhCo},{pha:5,f:sinhThieu}];
+const SAO=[{pha:6,f:sinhCo},{pha:6,f:sinhKH},{pha:6,f:sinhThieu},{pha:6,f:sinhKH}];

@@ -1,0 +1,26 @@
+const QT='Muốn chứng minh hai góc (hoặc hai đoạn) bằng nhau: tìm hai tam giác chứa chúng, chứng minh hai tam giác bằng nhau, rồi suy ra **góc tương ứng** (hoặc **cạnh tương ứng**) bằng nhau.';
+// hình tam giác ABC có AB = AC, M là trung điểm BC: ΔABM và ΔACM
+const veCan=(o={})=>{const A=[150,28],B=[62,178],C=[238,178],M=[150,178],t1={P:{A,B,C:M},ten:{A:'A',B:'B',C:'M'},canh:{AB:1,BC:2},goc:o.goc||{}},t2={P:{A,B:C,C:M},ten:{A:'A',B:'C',C:'M'},canh:{AB:1,BC:2},goc:o.goc2||{},an:['A','C']};
+ return veTGs([t1,t2],205).replace('</svg>',chu([150,196],'M')+'</svg>')};
+const DONG=['ΔABC và ΔADC có: AB = AD, CB = CD, AC chung','Nên ΔABC = ΔADC (c.c.c)','Suy ra «BAC» = «DAC» (hai góc tương ứng)'];
+const sinhSai=()=>{const L=DONG.slice(),i=R(0,2),S=['ΔABC và ΔADC có: AB = CD, CB = AD, AC chung','Nên ΔABC = ΔACD (c.c.c)','Suy ra «BAC» = «DCA» (hai góc tương ứng)'];L[i]=S[i];
+ return{loai:'chu',hinh:veDieu(),chu:L,dung:i,sai:L.map((x,j)=>j===i?'':'Dòng này đúng. Tìm dòng sai.'),hoi:'Chứng minh «BAC» = «DAC». Bạn An viết sai một dòng. Chạm vào dòng sai.',khen:'Đúng!',ly:DONG.join('; ')+'.'}};
+const sinhTinh=()=>{const k=pick([0,1,2]);if(k===0){const x=R(46,70)*2;return dien([['«BAC» = [0]°']],[x/2],{hinh:veDieu({goc:{A:{mau:'do',r:28}},goc2:{A:{mau:'do',r:28}}}),hoi:`AB = AD, CB = CD và «BAD» = ${x}°. Tính «BAC».`,kiem:kSo(x/2,[[x,'«BAD» gồm hai góc bằng nhau «BAC» và «DAC».']]),khen:'Đúng!',ly:`ΔABC = ΔADC nên «BAC» = «DAC» = ${x}° : 2 = ${x/2}°.`})}
+ if(k===1){const x=R(95,125);return dien([['«ADC» = [0]°']],[x],{hinh:veDieu({goc:{B:{mau:'lam'}},goc2:{B:{mau:'lam'}}}),hoi:`AB = AD, CB = CD và «ABC» = ${x}°. Tính «ADC».`,kiem:kSo(x,[[180-x,'Không phải bù nhau: hai góc tương ứng thì bằng nhau.']]),khen:'Đúng!',ly:`ΔABC = ΔADC nên «ADC» = «ABC» = ${x}°.`})}
+ return dien([['«AMB» = [0]°']],[90],{hinh:veCan({goc:{C:{mau:'lam'}},goc2:{C:{mau:'lam'}}}),hoi:'AB = AC, M là trung điểm BC. Vì ΔABM = ΔACM nên «AMB» = «AMC». Hai góc này kề bù. Tính «AMB».',kiem:kSo(90,[[180,'Tổng hai góc là 180°, mỗi góc bằng nửa.']]),khen:'Đúng! Vậy AM ⊥ BC.',ly:'«AMB» = «AMC» và «AMB» + «AMC» = 180° nên mỗi góc 90°.'})};
+const sinhTGcap=()=>{const k=pick([0,1]);return k?{loai:'chon',hinh:veCan(),hoi:'AB = AC, M là trung điểm BC. Để chứng minh «BAM» = «CAM», ta dùng hai tam giác nào?',opts:['ΔABM và ΔACM','ΔABC và ΔACB','ΔABM và ΔAMC đã bằng nhau sẵn, không cần chứng minh'],sai:['','Mỗi góc cần nằm trong một tam giác.','Phải chứng minh: AB = AC, BM = CM, AM chung.'],khen:'Đúng! ΔABM = ΔACM (c.c.c).',ly:QT}
+ :{loai:'chon',hinh:veDieu(),hoi:'AB = AD, CB = CD. Để chứng minh «ABC» = «ADC», dùng hai tam giác nào?',opts:['ΔABC và ΔADC','ΔABD và ΔCBD','Không cần tam giác, nhìn hình là thấy'],sai:['','Hai tam giác này không chứa cả hai góc.','Nhìn hình không phải chứng minh.'],khen:'Đúng!',ly:QT}};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hinh:veDieu(),hoi:'Nhớ lại: AB = AD, CB = CD. Vì sao ΔABC = ΔADC?',opts:['c.c.c: thêm cạnh chung AC','Vì hình đối xứng đẹp','Vì có một góc chung'],sai:['','Phải nêu đủ ba cặp cạnh.','Trường hợp c.c.c không dùng góc.'],khen:'Đúng!',ly:'AB = AD, CB = CD, AC chung.'})},
+ {pha:1,f:()=>({loai:'chon',hinh:veDieu({goc:{A:{mau:'do',r:28}}}),hoi:'ΔABC = ΔADC. Góc «BAC» (đỏ) tương ứng với góc nào của ΔADC?',opts:['«DAC»','«DCA»','«ADC»'],sai:['','A ứng A, B ứng D, C ứng C: «BAC» ứng «DAC».','Đó là góc ở đỉnh D.'],khen:'Đúng! Hai góc tương ứng nên «BAC» = «DAC».',ly:QT})},
+ {pha:1,f:()=>dien([['«BAC» = [0]°']],[35],{hinh:veDieu({goc:{A:{mau:'do',r:28}},goc2:{A:{mau:'do',r:28}}}),hoi:'Biết «BAD» = 70°. Vì «BAC» = «DAC», tính «BAC».',kiem:kSo(35,[[70,'Chia đôi «BAD».']]),khen:'Đúng! AC chia đôi góc BAD.',ly:'70° : 2 = 35°.'})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Để chứng minh hai góc bằng nhau, cách hay dùng là gì?',opts:['Đưa hai góc vào hai tam giác bằng nhau','Đo bằng thước đo góc','Vẽ lại hình cho to'],sai:['','Đo chỉ là kiểm tra.','Vẽ to không chứng minh được.'],khen:'Đúng!',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Hai tam giác bằng nhau thì hai góc ở đỉnh tương ứng bằng nhau; ta gọi là hai góc',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['tương ứng','đối đỉnh','kề bù'],sai:['','Không phải đối đỉnh.','Không phải kề bù.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>({loai:'chon',hinh:veDieu(),hoi:'Cherry chứng minh «BAC» = «DAC» theo ba bước. Chọn thứ tự đúng.',opts:[DONG.join(' → '),[DONG[2],DONG[0],DONG[1]].join(' → '),[DONG[1],DONG[0],DONG[2]].join(' → ')],sai:['','Kết luận về góc đến **sau** khi có hai tam giác bằng nhau.','Phải nêu ba cặp cạnh trước khi kết luận c.c.c.'],khen:'Đúng!',ly:QT})},
+ {pha:4,f:sinhSai},
+ {pha:4,f:sinhTinh},
+ {pha:4,f:sinhTGcap},
+ {pha:4,f:()=>({loai:'chon',hinh:veDieu(),hoi:'ΔABC = ΔADC. Bạn Minh viết «BCA» = «DAC». Minh sai ở đâu?',opts:['Nhầm đỉnh: «BCA» ứng với «DCA»','Minh đúng','Phải viết «BCA» = «ABC»'],sai:['','Góc ở đỉnh C ứng với góc ở đỉnh C.','Hai góc này cùng một tam giác.'],khen:'Đúng!',ly:QT})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Viết góc tương ứng: giữ','của đỉnh theo kí hiệu hai tam giác.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['vị trí','màu','độ lớn'],sai:['','Không phải màu.','Chưa biết độ lớn.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhSai},{pha:5,f:sinhTinh}];
+const SAO=[{pha:6,f:sinhTinh},{pha:6,f:sinhSai},{pha:6,f:sinhTGcap},{pha:6,f:sinhTinh}];

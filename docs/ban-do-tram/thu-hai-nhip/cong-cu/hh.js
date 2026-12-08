@@ -35,3 +35,17 @@ function veTG(P,o={}){const ten=o.ten||{A:'A',B:'B',C:'C'};let s=`<path class="l
  for(const [K,v] of Object.entries(o.goc||{})){const [X,Y]=['A','B','C'].filter(x=>x!==K);s+=v.vuong?(()=>{const d1=huong(P[K],P[X]),d2=huong(P[K],P[Y]),dd=(d2-d1+360)%360;return vuong(P[K],dd<180?d1:d2,12)})():cungDinh(P[K],P[X],P[Y],{mau:v.mau||'do',t:v.t,xa:14})}
  const G=[(P.A[0]+P.B[0]+P.C[0])/3,(P.A[1]+P.B[1]+P.C[1])/3];for(const K of ['A','B','C']){const d=huong(G,P[K]);s+=chuO(P[K],15,d,ten[K])}
  return svgH(s,200)}
+// tam giác co vào ô bx = [x, y, rộng, cao]; lat: lật ngang
+function tgO(gB,gC,bx,lat){const gA=180-gB-gC,t=Math.sin(rad(gC))/Math.sin(rad(gA));let P={B:[0,0],C:[1,0],A:[t*Math.cos(rad(gB)),-t*Math.sin(rad(gB))]};
+ if(lat)for(const K in P)P[K]=[1-P[K][0],P[K][1]];const V=Object.values(P),xs=V.map(p=>p[0]),ys=V.map(p=>p[1]),W=Math.max(...xs)-Math.min(...xs),H=Math.max(...ys)-Math.min(...ys),k=Math.min(bx[2]/W,bx[3]/H);
+ const x0=bx[0]+(bx[2]-k*W)/2-k*Math.min(...xs),y0=bx[1]+(bx[3]-k*H)/2-k*Math.min(...ys);for(const K in P)P[K]=[+(x0+k*P[K][0]).toFixed(1),+(y0+k*P[K][1]).toFixed(1)];return P}
+// n gạch nhỏ ở giữa đoạn pq (đánh dấu cạnh bằng nhau)
+function gach(p,q,n,mau){const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=huong(p,q),s=[];for(let i=0;i<n;i++){const c=Pt(m,(i-(n-1)/2)*5,d);s.push(doan(Pt(c,6,d+90),Pt(c,6,d-90)))}return s.join('').replace(/class="ln"/g,`class="ln" style="stroke:${mau||'var(--red)'};stroke-width:2.2"`)}
+// vẽ nhiều tam giác; mỗi cái {P, ten:{A,B,C}, canh:{AB:1,BC:2}, goc:{A:{mau,t,vuong}}}
+function veTGs(L,h=200){let s='';for(const T of L){const P=T.P,ten=T.ten||{A:'A',B:'B',C:'C'};s+=`<path class="ln" d="M${P.A}L${P.B}L${P.C}Z" stroke-linejoin="round"/>`;
+ for(const [k,n] of Object.entries(T.canh||{}))s+=gach(P[k[0]],P[k[1]],n);
+ for(const [K,v] of Object.entries(T.goc||{})){const [X,Y]=['A','B','C'].filter(x=>x!==K);if(v.vuong){const d1=huong(P[K],P[X]),d2=huong(P[K],P[Y]),dd=(d2-d1+360)%360;s+=vuong(P[K],dd<180?d1:d2,10)}else s+=cungDinh(P[K],P[X],P[Y],{mau:v.mau||'do',t:v.t,r:v.r||16,xa:12})}
+ const G=[(P.A[0]+P.B[0]+P.C[0])/3,(P.A[1]+P.B[1]+P.C[1])/3];for(const [k,t] of Object.entries(T.so||{})){const p=P[k[0]],q=P[k[1]],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=huong(p,q),o=Pt(m,1,d+90),out=((o[0]-m[0])*(m[0]-G[0])+(o[1]-m[1])*(m[1]-G[1]))>=0?d+90:d-90;s+=chuO(m,12,out,t,{cls:'sd'})}
+ for(const K of ['A','B','C'])if(!(T.an||[]).includes(K))s+=chuO(P[K],13,huong(G,P[K]),ten[K])}return svgH(s,h)}
+// tam giác theo ba cạnh: a=BC, b=CA, c=AB -> góc B, C
+const gocTuCanh=(a,b,c)=>[Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI,Math.acos((a*a+b*b-c*c)/(2*a*b))*180/Math.PI];

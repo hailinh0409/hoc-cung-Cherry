@@ -1,0 +1,14 @@
+// hai tam giác bằng nhau: ΔABC và tam giác thứ hai (tên ngẫu nhiên, đỉnh tương ứng theo thứ tự A, B, C)
+function haiTG(o={}){const gB=o.gB||R(45,75),gC=o.gC||R(35,60),T2=o.t2||pick(['MNP','DEF','HIK','XYZ']),ds=mix([0,1,2]),ten2={A:T2[ds[0]],B:T2[ds[1]],C:T2[ds[2]]};
+ const tg1={P:tgO(gB,gC,[26,24,104,140]),ten:{A:'A',B:'B',C:'C'},canh:o.canh||{},goc:o.goc||{}},tg2={P:tgO(gB,gC,[170,24,104,140],o.lat!==0),ten:ten2,canh:o.canh2||o.canh||{},goc:o.goc2||o.goc||{}};
+ const tu={A:ten2.A,B:ten2.B,C:ten2.C},kh=`Δ${tu.A}${tu.B}${tu.C}`;const y0=Math.min(...Object.values(tg1.P).map(p=>p[1]))-26;for(const T of [tg1,tg2])for(const K in T.P)T.P[K]=[T.P[K][0],+(T.P[K][1]-y0).toFixed(1)];const yM=Math.max(...Object.values(tg1.P).map(p=>p[1]));return{hinh:veTGs([tg1,tg2],Math.round(yM+28)),tu,kh,ten2,gB,gC}}
+const doiCanh=(tu,s)=>s.split('').map(c=>tu[c]).join('');
+// hai tam giác cho bằng ba cạnh (số đo), tam giác 2 tên T2 (mặc định đỉnh tương ứng xáo)
+function haiTGso(s1,s2,o={}){const [b1,c1]=gocTuCanh(s1.BC,s1.CA,s1.AB),[b2,c2]=gocTuCanh(s2.BC,s2.CA,s2.AB),T2=o.t2||pick(['MNP','DEF','HIK','XYZ']),ds=o.giu?[0,1,2]:mix([0,1,2]),ten2={A:T2[ds[0]],B:T2[ds[1]],C:T2[ds[2]]};
+ const t1={P:tgO(b1,c1,[26,24,104,130]),ten:{A:'A',B:'B',C:'C'},so:{AB:s1.AB,BC:s1.BC,CA:s1.CA}},t2={P:tgO(b2,c2,[170,24,104,130],true),ten:ten2,so:{AB:s2.AB,BC:s2.BC,CA:s2.CA}};
+ const y0=Math.min(...[t1,t2].flatMap(T=>Object.values(T.P).map(p=>p[1])))-30;let yM=0;for(const T of [t1,t2])for(const K in T.P){T.P[K]=[T.P[K][0],+(T.P[K][1]-y0).toFixed(1)];yM=Math.max(yM,T.P[K][1])}
+ return{hinh:veTGs([t1,t2],Math.round(yM+30)),tu:ten2,kh:'Δ'+ten2.A+ten2.B+ten2.C}}
+// tứ giác ABCD đối xứng qua AC (hình "cánh diều"): ΔABC và ΔADC
+function veDieu(o={}){const A=[40,110],C=[262,110],xb=o.xb||R(105,150),hb=o.hb||R(62,80),B=[xb,110-hb],D=[xb,110+hb],cnh=o.canh===undefined?{AB:1,CB:2}:o.canh,cnh2=o.canh2===undefined?{AB:1,CB:2}:o.canh2;
+ const t1={P:{A,B,C},ten:{A:'A',B:'B',C:'C'},canh:cnh,goc:o.goc||{}},t2={P:{A,B:D,C},ten:{A:'A',B:'D',C:'C'},canh:cnh2,goc:o.goc2||{},an:['A','C']};
+ return veTGs([t1,t2],220).replace('</svg>',(o.them||'')+'</svg>')}
