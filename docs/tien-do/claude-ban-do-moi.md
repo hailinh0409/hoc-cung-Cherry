@@ -121,4 +121,10 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
 - Cách dựng trang mới: khối màn trong /tmp không còn; chép một trang cùng loại rồi thay đoạn từ `/* ---------- các màn ---------- */` đến dòng `const SAO=`.
 - [x] Hình học Phần 2 (tam giác), 23 trạm `hoc-7-h2-*.html`: tổng ba góc (`g3`, `gv`, `pl`); c.c.c (`c1`–`c5`); c.g.c, g.c.g (`cg1`–`cg5`); tam giác vuông (`v1`–`v5`); tam giác cân, đường trung trực (`n1`–`n5`). Hình vẽ mới trong `cong-cu/hh.js`: `tgO` (tam giác theo hai góc, vừa khung), `gach` (gạch cạnh bằng nhau), `veTGs` (nhiều tam giác, có `so` ghi độ dài cạnh, `an` ẩn tên đỉnh trùng). Hình chung trong `cong-cu/khoi/chung.js`: hai tam giác bằng nhau, hình cánh diều, hình nơ, tam giác cân có đường cao, đường trung trực.
 - Cách dựng lại một trang: `cat khoi/chung.js khoi/<trạm>.js > _x.js` rồi `python3 build2.py <trang> "<tên trạm>" "<mô tả>" "<kịch bản>" _x.js` (build2.py đọc base-hh.html, pre.js, hh.js trong /tmp/p2; chép từ cong-cu/ sang trước).
-- [ ] Phần còn lại của Toán 7 (Thống kê, Biểu thức đại số, Hình học Phần 3…).
+- [x] Phần còn lại của Toán 7 (09/12/2026), mỗi trạm qua tt (đúng/sai) và gen:
+  - Thống kê `tk1`–`tk9` (biểu đồ quạt `quat`, đoạn thẳng `duong` trong hh.js); Tỉ lệ thức, tỉ lệ thuận/nghịch `tl1`–`tl12`; Đa thức `dt1`–`dt16`; Xác suất `xs1`–`xs5`.
+  - Hình học Phần 3: góc–cạnh đối diện `h3a1`–`a3`; đường vuông góc, đường xiên `h3b1`–`b3` (hình `veVX`); bất đẳng thức tam giác `h3c1`–`c3`; trung tuyến, trọng tâm, phân giác, điểm cách đều ba cạnh `h3d1`–`d4`; trung trực, điểm cách đều ba đỉnh, đường cao, bốn đường `h3e1`–`e4` (hình `veDB` vẽ trung tuyến/phân giác/đường cao/trung trực; `trongT`, `tamNoi`, `tamNg`, `trucT`).
+  - Hình khối: hình hộp `hk1`–`hk3` (thể tích hình hộp dùng trang cũ `hoc-k8`), lăng trụ đứng `lt1`–`lt4`. Hình `veHop`, `veLT`, hình khai triển `baNet` (NETD gấp được, NETS không), `baNetLT`.
+  - Hàm dùng chung nằm ở `cong-cu/khoi/chung2.js`. Dựng trang: `python3 mk.py <id> "<tên trạm>" "<mô tả>" "<kịch bản>" [bài]` (cong-cu/mk.py; tên trạm trùng thì truyền tên bài để khóa MAN là `bài|tên`).
+  - Lưu ý: khối màn phải có `const QT` (máy chạy dùng ở màn lấy sao); `ls` trước khi đặt tên file mới.
+  - Bỏ qua các ô Ôn tập (trộn trạm, máy chạy làm sau).
