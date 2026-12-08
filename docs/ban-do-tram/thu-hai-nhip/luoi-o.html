@@ -152,6 +152,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .o .ket{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:12.5px;font-weight:900;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--page)}
 .o .nh{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:900;background:var(--card);color:var(--mute);border-radius:99px;padding:0 6px;white-space:nowrap}
 .gvm .mach .cham{display:none}
+.o .that{position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:var(--gold);color:#4a3200;font:900 10px/1.5 Nunito,sans-serif;border-radius:8px;padding:0 6px;white-space:nowrap;z-index:2;pointer-events:none}
 .chu i.kd{background:var(--red);border-radius:50%}
 .vc.gvc{white-space:nowrap;background:#ffffff;color:var(--hd);border-radius:99px;padding:2px 10px;font-size:12.5px}
 .tk{display:flex;gap:10px}.tk span{flex:1;background:var(--page);border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:13px;color:var(--mute)}.tk b{display:block;font-size:24px;color:var(--ink)}
@@ -225,12 +226,12 @@ let mach='hh',trang=0,moi=null;   // trang = vị trí trong mạch
 const ds=()=>MACH[mach].ds,iCur=()=>ds()[trang];
 function oGV(i,j,k){const h=CH[i].h[j],L=lop(i,j,k),key=[i,j,k].join(),nh=NHAP.has(key),an=AN.has(key),tr=trongCau(i,j),pct=Math.round(100*L.d/SISO);
  const lab=`${h.lt?'Ôn tập':'Trạm'} ${k+1}: ${h.tram[k][0]}. ${tr?'Chưa có câu':nh?'Nháp':an?'Đã ẩn':`${L.d} trên ${SISO} em đã xong`}${L.ket&&!tr&&!nh?`, ${L.ket} em đang kẹt`:''}`;
- return `<button class="o gv${tr?' trong':nh||an?' nhap':''}${h.lt?' lt':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k" style="--p:${tr||nh?0:pct}%">${k+1}</span>${L.ket&&!tr&&!nh?`<span class="ket">${L.ket}</span>`:''}${tr?'<span class="nh">Trống</span>':nh?'<span class="nh">Nháp</span>':an?'<span class="nh">Ẩn</span>':''}<span class="sl">${tr||nh?'&nbsp;':`${L.d}/${SISO}`}</span></button>`}
+ return `<button class="o gv${tr?' trong':nh||an?' nhap':''}${h.lt?' lt':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k" style="--p:${tr||nh?0:pct}%">${k+1}</span>${MAN[CH[i].h[j].tram[k][0]]?'<span class="that">Học thử</span>':''}${L.ket&&!tr&&!nh?`<span class="ket">${L.ket}</span>`:''}${tr?'<span class="nh">Trống</span>':nh?'<span class="nh">Nháp</span>':an?'<span class="nh">Ẩn</span>':''}<span class="sl">${tr||nh?'&nbsp;':`${L.d}/${SISO}`}</span></button>`}
 function o(i,j,k,kt){if(GV)return oGV(i,j,k);const v=P[i][j][k],nay=kt&&kt.join()===[i,j,k].join(),lt=CH[i].h[j].lt;
  let c='khoa';if(nay)c='nay';else if(v==='v')c='vuot';else if(xong(v))c='xong';
  const st=[0,1,2].map(n=>sao(typeof v==='number'&&n<v)).join('');
  const lab=`${lt?'Ôn tập':'Trạm'} ${k+1}: ${CH[i].h[j].tram[k][0]}. `+(c==='khoa'?'Chưa mở':c==='nay'?'Học tiếp ở đây':c==='vuot'?'Đã học vượt':`${v} sao`);
- return `<button class="o ${c}${lt?' lt':''}${moi&&moi.join()===[i,j,k].join()?' moi':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k">${c==='khoa'?KHOA:k+1}</span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${c==='vuot'?`<span class="vt">${SET}</span>`:''}<span class="st">${st}</span></button>`}
+ return `<button class="o ${c}${lt?' lt':''}${moi&&moi.join()===[i,j,k].join()?' moi':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k">${c==='khoa'?KHOA:k+1}</span>${MAN[CH[i].h[j].tram[k][0]]?'<span class="that">Học thử</span>':''}${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${c==='vuot'?`<span class="vt">${SET}</span>`:''}<span class="st">${st}</span></button>`}
 function veTrang(i){const c=CH[i],kt=keTiep(c.mach),px=phanXong(i);
  return `<section class="pg" data-p="${i}" aria-label="${MACH[c.mach].ten} phần ${c.so}">`+c.h.map((h,j)=>{const hx=hangXong(i,j),daVuot=P[i][j].every(v=>v==='v');
   const phai=GV?`<button class="vb" data-gb="${i},${j}">Giao</button>`:h.lt?'':hx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+h.tram.length}</span>`:`<button class="vb" data-vb="${i},${j}">${SET} Vượt</button>`;
