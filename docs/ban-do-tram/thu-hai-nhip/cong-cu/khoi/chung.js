@@ -14,8 +14,16 @@ function veDieu(o={}){const A=[40,110],C=[262,110],xb=o.xb||R(105,150),hb=o.hb||
  return veTGs([t1,t2],220).replace('</svg>',(o.them||'')+'</svg>')}
 // một tam giác, tên ngẫu nhiên
 const TENS=['ABC','MNP','DEF','HIK','XYZ','PQR'];
-function motTG(o={}){const T=o.ten||pick(TENS),ten={A:T[0],B:T[1],C:T[2]},gB=o.gB||R(48,72),gC=o.gC||R(40,62);const t={P:tgO(gB,gC,[80,26,140,140],o.lat),ten,canh:o.canh||{},goc:o.goc||{},so:o.so};const yM=Math.max(...Object.values(t.P).map(p=>p[1]));return{hinh:veTGs([t],Math.round(yM+30)),ten,T}}
+function motTG(o={}){const T=o.ten||pick(TENS),ten={A:T[0],B:T[1],C:T[2]},gB=o.gB||R(48,72),gC=o.gC||R(40,62);const t={P:tgO(gB,gC,[80,26,140,140],o.lat),ten,canh:o.canh||{},goc:o.goc||{},so:o.so};{const y0=Math.min(...Object.values(t.P).map(p=>p[1]))-26;for(const K in t.P)t.P[K]=[t.P[K][0],+(t.P[K][1]-y0).toFixed(1)]}const yM=Math.max(...Object.values(t.P).map(p=>p[1]));return{hinh:veTGs([t],Math.round(yM+30)),ten,T}}
 // hai tam giác chung đỉnh O, O là trung điểm AD và BC ("hình nơ")
 function veNo(o={}){const A=[46,36],B=[46,176],O=[150,106],D=[254,176],C=[254,36];const t1={P:{A:O,B:A,C:B},ten:{A:'O',B:'A',C:'B'},canh:o.canh||{AB:1,CA:2},goc:o.goc||{},an:['A']},t2={P:{A:O,B:D,C:C},ten:{A:'O',B:'D',C:'C'},canh:o.canh||{AB:1,CA:2},goc:o.goc2||o.goc||{},an:['A']};
  return veTGs([t1,t2],210).replace('</svg>',chu([150,78],'O')+'</svg>')}
 const g=(X,Y,Z)=>`«${X}${Y}${Z}»`;
+const keyC=(p,q)=>['AB','BC','CA'].find(s=>s.includes(p)&&s.includes(q));
+// tam giác vuông tại A (một hoặc hai hình)
+const vg=()=>R(32,58);
+const motV=(o={})=>{const b=o.gB||vg();return motTG({...o,gB:b,gC:90-b,goc:{A:{vuong:true},...(o.goc||{})}})};
+const haiV=(o={})=>{const b=o.gB||vg();return haiTG({...o,gB:b,gC:90-b,goc:{A:{vuong:true},...(o.goc||{})}})};
+// tam giác cân tại A có đường cao AH
+const veCanH=(o={})=>{const A=[150,28],B=[62,178],C=[238,178],H=[150,178],t1={P:{A,B,C:H},ten:{A:'A',B:'B',C:'H'},canh:o.canh||{AB:1},goc:{C:{vuong:true},...(o.goc||{})},an:['C']},t2={P:{A,B:C,C:H},ten:{A:'A',B:'C',C:'H'},canh:o.canh2||o.canh||{AB:1},goc:o.goc2||{},an:['A','C']};
+ return veTGs([t1,t2],205).replace('</svg>',chu([150,196],'H')+'</svg>')};

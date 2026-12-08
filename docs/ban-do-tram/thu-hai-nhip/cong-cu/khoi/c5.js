@@ -1,6 +1,6 @@
 const QT='Muốn chứng minh hai góc (hoặc hai đoạn) bằng nhau: tìm hai tam giác chứa chúng, chứng minh hai tam giác bằng nhau, rồi suy ra **góc tương ứng** (hoặc **cạnh tương ứng**) bằng nhau.';
 // hình tam giác ABC có AB = AC, M là trung điểm BC: ΔABM và ΔACM
-const veCan=(o={})=>{const A=[150,28],B=[62,178],C=[238,178],M=[150,178],t1={P:{A,B,C:M},ten:{A:'A',B:'B',C:'M'},canh:{AB:1,BC:2},goc:o.goc||{}},t2={P:{A,B:C,C:M},ten:{A:'A',B:'C',C:'M'},canh:{AB:1,BC:2},goc:o.goc2||{},an:['A','C']};
+const veCan=(o={})=>{const A=[150,28],B=[62,178],C=[238,178],M=[150,178],t1={P:{A,B,C:M},ten:{A:'A',B:'B',C:'M'},canh:{AB:1,BC:2},goc:o.goc||{},an:['C']},t2={P:{A,B:C,C:M},ten:{A:'A',B:'C',C:'M'},canh:{AB:1,BC:2},goc:o.goc2||{},an:['A','C']};
  return veTGs([t1,t2],205).replace('</svg>',chu([150,196],'M')+'</svg>')};
 const DONG=['ΔABC và ΔADC có: AB = AD, CB = CD, AC chung','Nên ΔABC = ΔADC (c.c.c)','Suy ra «BAC» = «DAC» (hai góc tương ứng)'];
 const sinhSai=()=>{const L=DONG.slice(),i=R(0,2),S=['ΔABC và ΔADC có: AB = CD, CB = AD, AC chung','Nên ΔABC = ΔACD (c.c.c)','Suy ra «BAC» = «DCA» (hai góc tương ứng)'];L[i]=S[i];
