@@ -775,6 +775,14 @@ Nhận xét:
 
 ## 5. Câu thầy cần chốt
 
+> **Thầy trả lời 08/12/2026:**
+> 1. Giữ 11 khuôn.
+> 2. Thầy cần xem cái được, cái mất của gắn khuôn theo trạm và theo bài (đang phân tích).
+> 3. Mỗi bài hoặc mỗi chương có một phần **học vượt**; em không học vượt thì học lần lượt.
+> 4. Ô điền biểu thức **chỉ điền số**.
+> 5. Thầy hỏi lại câu này nghĩa là gì (Claude giải thích lại).
+> 6. **Tạm bỏ phần đọc thành tiếng**: Cherry chỉ hiện chữ, nên lời phải thật ngắn.
+
 **1. Bao nhiêu khuôn?**
 - (a) 11 khuôn như trên.
 - (b) Gộp còn 9: K2 với K3 (tính với số và biến đổi biểu thức), K10 với K11 (dữ liệu và xác suất).
