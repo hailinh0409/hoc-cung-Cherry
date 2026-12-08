@@ -176,6 +176,28 @@ const BT_CSS=`
 .bt-go2{background:#fff3c4;color:#3f3200;box-shadow:0 4px 0 #e5cf7a}
 .bt-go2[hidden]{display:none}
 .bt-go:disabled{background:#e4dccb;color:#8c826c;box-shadow:none;cursor:default}
+/* Kiểu gọn (thầy chốt 08/12/2026, tối giản như Duolingo): một màn một câu, dải kết quả ở đáy */
+.bt-hoi{margin:10px 2px 6px;font:800 21px/1.35 Nunito,system-ui,sans-serif;color:var(--ink)}
+.bt-hoi .bt-m{font-weight:400}
+.bt-pa{display:flex;flex-direction:column;gap:11px;margin-top:10px}
+.bt-pa button,.bt-noi button{min-height:58px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;color:var(--ink);font-size:21px;line-height:1.3;padding:8px 12px;cursor:pointer;transition:background .15s,border-color .15s}
+.bt-pa button.on,.bt-noi button.on{border-color:var(--blu);background:var(--blubg)}
+.bt-pa button.ok,.bt-noi button.ok{border-color:var(--grn);background:var(--grnbg)}
+.bt-pa button.no,.bt-noi button.no{border-color:var(--red);background:#fdeaec}
+.bt-pa button.dung{border-color:var(--grn);border-style:dashed}
+.bt-pa button:disabled,.bt-noi button:disabled{cursor:default;color:var(--ink)}
+.bt-noi{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:10px}.bt-noi>div{display:flex;flex-direction:column;gap:11px}
+.bt-noi button.ok{opacity:.5}
+.bt-meo{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:8px;animation:bt-in .35s both}
+.bt-meo h3{margin:8px 0 12px;font:800 21px/1.4 Nunito,system-ui,sans-serif}.bt-meo h3 .bt-m{font-weight:400}
+.bt-vd{background:var(--grnbg);color:#0b5a43;border-radius:14px;padding:12px 14px;font-size:19px}
+.bt-xo{margin-top:6px;border-bottom:2px dashed var(--line)}
+.bt-xo .bt-fill button{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;color:var(--ink);font:inherit;padding:0 10px;margin:2px 0;cursor:pointer}
+.bt-kq{padding:12px 16px 0;font:700 16.5px/1.4 Nunito,system-ui,sans-serif;animation:bt-in .25s both}
+.bt-kq[hidden]{display:none}.bt-kq b{display:block;font-size:20px;font-weight:900}.bt-kq b .bt-m{font-weight:400}.bt-kq p{margin:3px 0 0}
+.bt-kq.ok{background:#d9f3e5;color:var(--grn)}.bt-kq.sai{background:#fde3e6;color:var(--redd)}
+.bt-dock.ok{background:#d9f3e5;border-top-color:transparent}.bt-dock.sai{background:#fde3e6;border-top-color:transparent}
+.bt-dock.ok .bt-go{background:var(--grn);box-shadow:0 4px 0 #095740}
 .bt button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 .bt-ro{position:absolute;top:8px;right:12px;font:800 12px Nunito,system-ui,sans-serif;background:var(--night);color:#fff;border-radius:99px;padding:4px 10px;z-index:2}
 @keyframes bt-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -210,14 +232,14 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   root.innerHTML=`<div class="bt" role="region" aria-label="${BT_ESC(T.ten)}"><header class="bt-top"><div class="bt-tr"><button class="bt-tb bt-close" aria-label="Đóng, về bản đồ">✕</button>
     <h1>${BT_ESC(T.ten)}<small>${BT_ESC(o.kick||'')}</small></h1>${o.gv?'<button class="bt-tb bt-cb" aria-pressed="false" title="Lý do của từng màn, chỉ thầy thấy">Căn cứ</button>':''}${noteBtn}</div>
     <nav class="bt-ph${NL?' lu':''}">${NH.map(n=>`<div>${BT_ESC(n)}</div>`).join('')}</nav></header>
-    <div class="bt-strip off"></div><main class="bt-stage"></main>
+    <div class="bt-strip off"></div><main class="bt-stage"></main><div class="bt-kq" role="status" hidden></div>
     <footer class="bt-dock"><button class="bt-back" aria-label="Xem lại màn trước" disabled>‹</button><button class="bt-go2" hidden>Đoán thôi</button><button class="bt-go" disabled>…</button></footer>
     <div class="bt-sheet" hidden><div class="bt-sh" role="dialog" aria-label="Sổ tay"><header><h2>Sổ tay</h2><button class="bt-x" aria-label="Đóng">✕</button></header><div class="bt-shl"></div></div></div></div>`;
-  const app=root.querySelector('.bt'),q=s=>app.querySelector(s),stage=q('.bt-stage'),go=q('.bt-go'),go2=q('.bt-go2'),back=q('.bt-back'),strip=q('.bt-strip'),ph=[...app.querySelectorAll('.bt-ph div')],nb=q('.bt-nb');
+  const app=root.querySelector('.bt'),q=s=>app.querySelector(s),kqEl=q('.bt-kq'),dk=q('.bt-dock'),stage=q('.bt-stage'),go=q('.bt-go'),go2=q('.bt-go2'),back=q('.bt-back'),strip=q('.bt-strip'),ph=[...app.querySelectorAll('.bt-ph div')],nb=q('.bt-nb');
   let onGo=null,onGo2=null,cur=0,peek=null;const done=[],notes=[],log=[],VU=[];
   go.onclick=()=>{const h=onGo;if(h){am('tap');h()}};go2.onclick=()=>{const h=onGo2;if(h){am('tap');h()}};
   q('.bt-close').onclick=()=>{huy();o.onClose&&o.onClose()};
-  const dock=(label,{chk=0,dis=0,mau=0}={},fn=null)=>{go2.hidden=true;onGo2=null;go.textContent=label;go.className='bt-go'+(chk?' chk':mau?' mau':'');go.disabled=!!dis;onGo=fn};
+  const dock=(label,{chk=0,dis=0,mau=0}={},fn=null)=>{kqEl.hidden=true;dk.classList.remove('ok','sai');go2.hidden=true;onGo2=null;go.textContent=label;go.className='bt-go'+(chk?' chk':mau?' mau':'');go.disabled=!!dis;onGo=fn};
   const dock2=fn=>{go.textContent='Chắc chắn';go.className='bt-go chk';go.disabled=false;go2.textContent='Đoán thôi';go2.hidden=false;onGo=()=>fn('chac');onGo2=()=>fn('doan')};
   const busy=()=>dock('…',{dis:1});
   const sai=()=>{if(VU[cur])VU[cur].sai++;am('no');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}};
@@ -252,7 +274,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       ph[kL].style.setProperty('--p',Math.max(6,Math.round(100*(i-a)/(b-a)))+'%');q('.bt-top h1 small').textContent=`${o.kick?o.kick+' · ':''}Lượt ${kL+1}/${NL}`}
     VU[i]={ten:s.ten,sai:0,t0:Date.now()};
     const d=open();busy();
-    d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84"><div class="bt-bs"></div></div><div class="bt-body"></div>`;
+    d.innerHTML=`${s.can&&T.can&&T.can[s.can]?`<div class="bt-cc">${F(T.can[s.can])}</div>`:''}${(s.noi||[]).length?'<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84"><div class="bt-bs"></div></div>':''}<div class="bt-body"></div>`;
     const av=d.querySelector('.bt-av'),bs=d.querySelector('.bt-bs'),body=d.querySelector('.bt-body');
     for(const [e,h] of s.noi||[]){if(dead)return;av.src=face(e);
       const b=document.createElement('div');b.className='bt-bub dots';b.innerHTML='<i></i><i></i><i></i>';bs.appendChild(b);
@@ -260,7 +282,9 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     if(dead)return;
     const B=s.lam||{loai:'the'};
     if(B.loai==='xong'){xong(body,B);return}
-    await K[B.loai](body,B,s);if(dead)return;
+    const kq=await K[B.loai](body,B,s);if(dead)return;
+    // Kiểu gọn: câu sai quay lại cuối lượt (tối đa hai lần), như Duolingo
+    if(kq&&kq.lai&&(s.lai||0)<2){let e=i+1;while(e<SC.length&&!SC[e].luot&&!laXong(SC[e]))e++;SC.splice(e,0,{...s,luot:undefined,lai:(s.lai||0)+1})}
     VU[i].giay=Math.round((Date.now()-VU[i].t0)/1000);
     done[i]=d.innerHTML;busy();
     if(s.soTay)await toNote(s.soTay,body.querySelector('.bt-card'));
@@ -286,9 +310,48 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   q('.bt-x').onclick=()=>sheet.hidden=true;sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true};
   const confMsg=(ok1,conf)=>conf==='chac'&&!ok1?'<div class="bt-hint hot">Cậu chắc mà sai: câu này cần ôn lại sớm.</div>':conf==='doan'&&ok1?'<div class="bt-hint good">Cậu đoán mà đúng: ôn thêm cho chắc nhé.</div>':'';
   const good=(fb,h)=>{fb.innerHTML=`<div class="bt-hint good">${h}</div>`;am('ok')};
+  // Kiểu gọn: dải kết quả ở đáy (gọi sau dock); đảo thứ tự phương án; lời khen ngắn
+  const ketQua=(ok,h)=>{kqEl.innerHTML=h;kqEl.className='bt-kq '+(ok?'ok':'sai');kqEl.hidden=false;dk.classList.add(ok?'ok':'sai');if(ok)am('ok')};
+  const mix=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+  const KHEN=['Chuẩn!','Giỏi lắm!','Đúng rồi!','Tuyệt!'],khen=()=>KHEN[Math.floor(Math.random()*KHEN.length)];
 
   /* Các loại màn (lam.loai). Mỗi loại trả về Promise, xong khi em bấm Tiếp tục. */
   const K={
+  /* Kiểu gọn (thầy chốt 08/12/2026). meo: thẻ Mẹo đầu lượt {meo, vd}. cau: một câu {hoi, pa (pa[0] là đáp án đúng, máy tự đảo), vi (lý do, hiện khi sai)}.
+     xep: chạm thẻ thành tập hợp {hoi, ten, xep (đáp án), kho (các thẻ), thuTu (phải đúng thứ tự), vi}. cap: nối cặp {hoi, cap [[trái, phải]…], vi}.
+     cau, xep trả {lai:1} khi sai để câu quay lại cuối lượt. */
+  meo(body,s){return new Promise(res=>{body.innerHTML=`<div class="bt-meo"><span class="bt-tag">Mẹo</span><h3>${F(s.meo)}</h3>${s.vd?`<div class="bt-vd">${F(s.vd)}</div>`:''}</div>`;
+    setTimeout(()=>dock(s.nut||'Bắt đầu',{},res),250)})},
+  cau(body,s){return new Promise(res=>{const pa=mix(s.pa.map((h,j)=>({h,j})));let chon=null;
+    body.innerHTML=`<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-pa">${pa.map(p=>`<button data-j="${p.j}">${F(p.h)}</button>`).join('')}</div>`;
+    const bs=[...body.querySelectorAll('.bt-pa button')];dock('Kiểm tra',{dis:1});
+    body.querySelector('.bt-pa').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bs.forEach(x=>x.classList.toggle('on',x===b));chon=+b.dataset.j;am('tap');go.disabled=false};
+    onGo=()=>{if(chon==null)return;bs.forEach(x=>{x.disabled=true;x.classList.remove('on')});const b=bs.find(x=>+x.dataset.j===chon);
+      if(chon===0){b.classList.add('ok');dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>`)}
+      else{sai();b.classList.add('no');bs.find(x=>x.dataset.j==='0').classList.add('dung');dock('Tiếp tục',{},()=>res({lai:1}));
+        ketQua(0,`<b>Đáp án: ${F(s.pa[0])}</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
+  xep(body,s){return new Promise(res=>{const kho=mix(s.kho.map((x,j)=>({x,j}))),got=[];
+    body.innerHTML=`<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-big bt-xo">${s.ten?`<span class="bt-m"><i>${BT_ESC(s.ten)}</i> = </span>`:''}<span class="bt-m">{</span><span class="bt-fill"></span><span class="bt-m">}</span></div>
+      <div class="bt-pool${kho.length>5?' nhieu':''}">${kho.map(p=>`<button data-j="${p.j}">${F(p.x)}</button>`).join('')}</div>`;
+    const fill=body.querySelector('.bt-fill'),pool=body.querySelector('.bt-pool');let khoa=false;
+    const ve=()=>{fill.innerHTML=got.map(j=>`<button data-j="${j}">${F(s.kho[j])}</button>`).join('<span class="bt-m">; </span>');go.disabled=!got.length;
+      pool.querySelectorAll('button').forEach(b=>b.classList.toggle('gone',got.includes(+b.dataset.j)))};
+    dock('Kiểm tra',{dis:1});
+    pool.onclick=e=>{const b=e.target.closest('button');if(!b||khoa||got.includes(+b.dataset.j))return;got.push(+b.dataset.j);am('tap');ve()};
+    fill.onclick=e=>{const b=e.target.closest('button');if(!b||khoa)return;got.splice(got.indexOf(+b.dataset.j),1);am('tap');ve()};
+    onGo=()=>{if(!got.length)return;khoa=true;const a=got.map(j=>String(s.kho[j])),d=s.xep.map(String),k=x=>x.slice().sort().join('|');
+      const ok=s.thuTu?a.join('|')===d.join('|'):k(a)===k(d);fill.querySelectorAll('button').forEach(b=>b.disabled=true);
+      if(ok){dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>`)}
+      else{sai();dock('Tiếp tục',{},()=>res({lai:1}));ketQua(0,`<b>Đáp án: ${F('$'+(s.ten?s.ten+' = ':'')+'{'+d.join('; ')+'}$')}</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
+  cap(body,s){return new Promise(res=>{const L=mix(s.cap.map((p,j)=>({h:p[0],j}))),R=mix(s.cap.map((p,j)=>({h:p[1],j})));let a=null,con=s.cap.length,saiN=0;
+    body.innerHTML=`<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-noi"><div>${L.map(p=>`<button data-s="l" data-j="${p.j}">${F(p.h)}</button>`).join('')}</div><div>${R.map(p=>`<button data-s="r" data-j="${p.j}">${F(p.h)}</button>`).join('')}</div></div>`;
+    dock('Nối từng cặp',{dis:1});
+    body.querySelector('.bt-noi').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+      if(!a||a.dataset.s===b.dataset.s){if(a)a.classList.remove('on');a=b;b.classList.add('on');am('tap');return}
+      const x=a;a=null;x.classList.remove('on');
+      if(x.dataset.j===b.dataset.j){[x,b].forEach(y=>{y.classList.add('ok');y.disabled=true});am('tap');
+        if(!--con){dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>${saiN&&s.vi?`<p>${F(s.vi)}</p>`:''}`)}}
+      else{sai();saiN++;[x,b].forEach(y=>{y.classList.add('no');shake(y);setTimeout(()=>y.classList.remove('no','bt-shake'),700)})}}})},
   // Thẻ kiến thức (bóng đèn): lam.the = khóa trong T.the; moi: nhãn "Thẻ mới"; hop: khóa tập hợp, vẽ hộp có nhãn "phần tử"
   the(body,s){return new Promise(res=>{let h=noteHTML(s.the,!!o.gv);if(s.moi)h=h.replace(/^<span class="bt-tag">[^<]*<\/span>/,'<span class="bt-tag">Thẻ mới</span>');
     if(s.hop){const st=T.tap[s.hop];h+=`<div class="bt-sbox"><b>Tập hợp ${BT_ESC(st.ten)}</b>${st.pt.map(p=>`<span class="el">${F(String(p))}phần tử</span>`).join('')}</div>`}
@@ -312,8 +375,8 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       else{sai();shake(b);fb.innerHTML=`<div class="bt-hint">${F(g.vi)}</div>`}}})},
   // ① Cherry làm mẫu từng bước: buoc [{hien (dòng lớn sau bước này; [[…]] là phần vừa thêm), loi (lời giải thích)} hoặc {soi (giá trị cần tìm trong tập lam.tap), loi}]
   mau(body,s){return new Promise(res=>{
-    body.innerHTML=`${cardOpen(1)}${s.tap?setD(s.tap):''}<div class="bt-big"></div><div class="bt-cap"></div><div class="bt-dots3">${s.buoc.map(()=>'<i></i>').join('')}</div></div>`;
-    const big=body.querySelector('.bt-big'),cap=body.querySelector('.bt-cap'),dots=[...body.querySelectorAll('.bt-dots3 i')];let k=0;
+    body.innerHTML=`${cardOpen(1)}${s.tap?setD(s.tap):''}<div class="bt-big"></div><div class="bt-noi"></div><div class="bt-dots3">${s.buoc.map(()=>'<i></i>').join('')}</div></div>`;
+    const big=body.querySelector('.bt-big'),cap=body.querySelector('.bt-noi'),dots=[...body.querySelectorAll('.bt-dots3 i')];let k=0;
     const show=async()=>{const st=s.buoc[k];dots.forEach((d,i)=>d.classList.toggle('on',i<=k));cap.innerHTML=F(st.loi);busy();
       if(st.soi!=null){clearScan(body);await scan(body,st.soi)}else big.innerHTML=F(st.hien||'');
       if(dead)return;k++;if(k<s.buoc.length)dock(`Bước tiếp (${k}/${s.buoc.length})`,{mau:1},show);else dock('Tiếp tục',{},res)};

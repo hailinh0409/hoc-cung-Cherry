@@ -36,6 +36,34 @@ Chia phần học của trạm thành **3–4 lượt, mỗi lượt một ý, 3
 - Cherry nói ngay (không chờ hiệu ứng gõ chữ). Màn mẫu nên ≤ 3 bước.
 - 4 câu lấy sao vẫn ở cuối trạm (lượt lấy sao).
 
+## Kiểu gọn (thầy chốt 08/12/2026, tối giản như Duolingo; làm thử Toán 6 Bài 1 Trạm 2)
+
+Thầy: "Chúng ta cần thật tối giản, như vậy nhân rộng mới khả thi." Trạm viết kiểu gọn thì **không có** `man`, `nhip`, `dai`, `tap`, `can`; chỉ có `gon`:
+
+```js
+2: {
+  ten: 'Viết tập hợp bằng cách liệt kê',
+  xong: 'Xong phần học Trạm 2 rồi! Giờ cậu làm 4 câu lấy sao nhé.',   // không bắt buộc
+  gon: [
+    { luot: 'Liệt kê', meo: 'Liệt kê là kể **đủ** các phần tử, mỗi phần tử chỉ viết **một lần**.', vd: 'Các chữ số của $2026$: $H = {2; 0; 6}$', cau: [
+      ['Tập hợp các chữ số của $55$ là', ['${5}$', '${5; 5}$'], 'Chữ số $5$ chỉ viết một lần.'],
+      ['Chạm các chữ số của $1213$', { ten: 'K', xep: ['1', '2', '3'], kho: ['1', '2', '1', '3'] }, 'Chữ số $1$ lặp lại, chỉ viết một lần.'],
+      ['Nối mỗi số với số phần tử của tập chữ số', { cap: [['$8888$', '$1$'], ['$5005$', '$2$']] }],
+    ] },
+    // … 3 lượt
+  ],
+},
+```
+
+- Mỗi lượt: `luot` (tên ≤ 14 kí tự), `meo` (một câu mẹo), `vd` (một ví dụ, không bắt buộc), `cau` (các câu).
+- Mỗi câu một dòng: `[câu hỏi, đáp án, lý do]`. Lý do hiện khi em sai.
+  - **Chọn:** đáp án là mảng 2–4 phương án, **đúng ghi đầu tiên** (máy tự đảo).
+  - **Xếp thẻ:** `{ xep: [đáp án], kho: [các thẻ], ten: 'K' }`. Em chạm thẻ vào ngoặc nhọn; máy so như tập hợp (thứ tự tùy ý). Cần đúng thứ tự thì thêm `thuTu: true`. Thẻ viết chữ trơn, không có `$`.
+  - **Nối cặp:** `{ cap: [[trái, phải], …] }`, 2–5 cặp.
+- Mỗi lượt khoảng 10 lần trả lời (chọn: 1; xếp: số thẻ trong đáp án; nối: số cặp). Một trạm 3 lượt.
+
+Em thấy: đầu lượt thẻ **Mẹo** (vào Sổ tay), rồi mỗi màn một câu: chọn, bấm **Kiểm tra**, dải đáy xanh "Chuẩn!" hoặc đỏ "Đáp án: …" kèm lý do. **Câu sai quay lại cuối lượt** (tối đa hai lần). Không có lời Cherry ở từng câu, dải giữ mạch, thẻ úp, câu dễ hơn. Xong lượt vẫn có màn mừng, +XP, học tiếp lượt dở như kiểu lượt ngắn.
+
 ## Khung file
 
 ```js
