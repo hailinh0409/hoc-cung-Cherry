@@ -1,0 +1,20 @@
+const QT='Giá trị tuyệt đối của số thực x, kí hiệu |x|, là **khoảng cách** từ điểm x đến điểm 0 trên trục số. |x| = x nếu x ≥ 0; |x| = −x nếu x < 0. |x| luôn ≥ 0. Nếu |x| = a (a > 0) thì x = a hoặc x = −a; |x| = 0 thì x = 0; không có x nào để |x| âm.';
+const sinhGT=()=>{const t=pick([0,1,2]);if(t===0){const x=sach(pick([1,-1])*R(1,99)/10);return dien([[`|${tps(x)}| = [0]`]],[Math.abs(x)],{phay:1,hoi:'Tính giá trị tuyệt đối.',kiem:kSo(Math.abs(x),[[-Math.abs(x),'|x| luôn **không âm**.']]),khen:'Đúng!',ly:`|${tps(x)}| = ${tps(Math.abs(x))}.`})}
+ if(t===1){const f=F(pick([1,-1])*R(1,9),R(2,9));if(f.q===1)return sinhGT();const r=F(Math.abs(f.p),f.q);return dien([[`|${vt(f)}| = {[0]/[1]}`]],[r.p,r.q],{hoi:'Tính giá trị tuyệt đối.',kiem:kHai(r,'|x| luôn **không âm**: bỏ dấu trừ.'),khen:'Đúng!',ly:`|${vt(f)}| = ${vt(r)}.`})}
+ const n=pick([2,3,5,7,11]);return{loai:'chon',hoi:`|−√${n}| = ?`,opts:[`√${n}`,`−√${n}`,String(n)],sai:['','|x| không âm.','Giá trị tuyệt đối không bỏ dấu căn.'],khen:'Đúng!',ly:`|−√${n}| = √${n}.`}};
+const sinhTimX=()=>{const a=sach(R(1,99)/10);return dien([[`|x| = ${tps(a)}`],['x = [0] hoặc x = [1]']],[a,-a],{phay:1,hoi:'Có **hai** số cách 0 một khoảng '+tps(a)+'. Ghi số dương trước.',kiem:v=>gan1(v[0],a)&&gan1(v[1],-a)?'':gan1(v[0],-a)&&gan1(v[1],a)?'Ghi số **dương** ở ô đầu nhé.':'Hai số đối nhau: '+tps(a)+' và '+MINUS+tps(a)+'.',khen:'Đúng!',ly:`x = ${tps(a)} hoặc x = ${MINUS}${tps(a)}.`})};
+const sinhVN=()=>{const a=sach(R(1,50)/10),t=pick([0,1,2]);const de=t===0?`|x| = ${MINUS}${tps(a)}`:t===1?'|x| = 0':`|x| = ${tps(a)}`;
+ return{loai:'chon',hoi:`${de}. Có bao nhiêu số x?`,opts:t===0?['Không có x nào','Một số','Hai số']:t===1?['Một số: x = 0','Không có x nào','Hai số']:['Hai số','Một số','Không có x nào'],sai:t===0?['','|x| không bao giờ âm.','|x| không bao giờ âm.']:t===1?['','x = 0 thỏa mãn.','Chỉ có 0 cách 0 một khoảng 0.']:['',`Còn số ${MINUS}${tps(a)} nữa.`,`${tps(a)} > 0 nên có hai số.`],khen:'Đúng!',ly:QT}};
+const DAY=[
+ {pha:0,f:()=>dien([['|−7| = [0]'],['|7| = [1]']],[7,7],{hoi:'Nhớ lại giá trị tuyệt đối của số nguyên.',kiem:v=>v[0]!==7?'|−7| là khoảng cách từ −7 đến 0.':v[1]!==7?'|7| = 7.':'',khen:'Đúng! Với số thực cũng vậy.',ly:'|−7| = |7| = 7.'})},
+ {pha:1,f:()=>dien([['|−2,5| = [0]']],[2.5],{phay:1,hoi:'Điểm −2,5 cách điểm 0 bao xa trên trục số?',kiem:kSo(2.5,[[-2.5,'Khoảng cách không âm.']]),khen:'Đúng! |−2,5| = 2,5.',ly:'|−2,5| = 2,5.'})},
+ {pha:1,f:()=>({loai:'chon',hoi:'|1 − √2| = ? (biết √2 = 1,414…)',opts:['√2 − 1','1 − √2','1 + √2'],sai:['','1 − √2 < 0 vì √2 > 1, mà |x| không âm.','Không có phép cộng ở đây.'],khen:'Đúng! Số bên trong âm nên |x| = −x = √2 − 1.',ly:'1 − √2 < 0 nên |1 − √2| = √2 − 1.'})},
+ {pha:1,f:()=>dien([['|x| = 3,6'],['x = [0] hoặc x = [1]']],[3.6,-3.6],{phay:1,hoi:'Có hai điểm cách 0 một khoảng 3,6. Ghi số dương trước.',kiem:v=>gan1(v[0],3.6)&&gan1(v[1],-3.6)?'':'Một điểm bên phải 0, một điểm bên trái 0.',khen:'Đúng! x = 3,6 hoặc x = −3,6.',ly:'x = ±3,6.'})},
+ {pha:2,f:()=>({loai:'meo',mau:['|x| là','từ điểm x đến điểm 0 trên trục số.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['khoảng cách','số đối','số nghịch đảo'],sai:['','Số đối của 3 là −3, nhưng |3| = 3.','Không liên quan nghịch đảo.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>dien([['|x| = √7'],['x = √7 hoặc x = −√7',1],['Có [0] giá trị của x']],[2],{hoi:'Cherry tìm ra hai số. Cậu đếm.',kiem:kSo(2,[[1,'Còn −√7 nữa.']]),khen:'Đúng!',ly:'x = ±√7: 2 giá trị.'})},
+ {pha:4,f:sinhGT},
+ {pha:4,f:sinhTimX},
+ {pha:4,f:()=>({loai:'chon',hoi:'Bạn Minh giải |x| = 4,2 được x = 4,2. Minh sai ở đâu?',opts:['Thiếu x = −4,2','Phải là x = −4,2 thôi','Minh làm đúng'],sai:['','4,2 cũng đúng: |4,2| = 4,2.','|−4,2| = 4,2 nên còn nghiệm −4,2.'],khen:'Đúng! x = 4,2 hoặc x = −4,2.',ly:'Hai số đối nhau.'})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['|x| = a với a > 0 luôn có','giá trị của x, là hai số đối nhau.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['hai','một','không có'],sai:['','Còn số đối nữa.','a > 0 thì có.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhGT},{pha:5,f:sinhTimX}];
+const SAO=[{pha:6,f:sinhGT},{pha:6,f:sinhTimX},{pha:6,f:sinhVN},{pha:6,f:sinhGT}];

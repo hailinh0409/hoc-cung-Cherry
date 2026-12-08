@@ -1,0 +1,20 @@
+const QT='Phân loại tam giác theo góc: **tam giác nhọn** có ba góc nhọn; **tam giác vuông** có một góc vuông; **tam giác tù** có một góc tù. Chỉ cần xem **góc lớn nhất**.';
+const LOAI=g=>{const m=Math.max(...g);return m<90?'Tam giác nhọn':m===90?'Tam giác vuông':'Tam giác tù'};
+const LS=['Tam giác nhọn','Tam giác vuông','Tam giác tù'];
+const sinhPL=()=>{const t=R(0,2);let b,c;for(;;){b=R(15,110);c=R(15,110);const a=180-b-c;if(a<10)continue;const m=Math.max(a,b,c);if(t===0&&m<90||t===1&&a===90||t===2&&m>90)break;if(t===1){b=R(20,70);c=90-b;break}}const a=180-b-c,g=[a,b,c];
+ return{loai:'chon',hinh:veTG(tgGoc(b,c),{goc:{A:a===90?{vuong:1}:{t:a+'°',mau:'do'},B:{t:b+'°',mau:'lam'},C:{t:c+'°',mau:'vang'}}}),hoi:'Tam giác này là loại nào?',opts:[LOAI(g),...LS.filter(x=>x!==LOAI(g))],sai:['',`Góc lớn nhất là ${Math.max(...g)}°.`,`Góc lớn nhất là ${Math.max(...g)}°.`],khen:'Đúng!',ly:QT}};
+const sinhTinhPL=()=>{for(;;){const b=R(20,80),c=R(20,80),a=180-b-c;if(a<10)continue;const L=LOAI([a,b,c]);return dien([['«A» = [0]°']],[a],{hoi:`Tam giác ABC có «B» = ${b}°, «C» = ${c}°. Tính «A» (rồi xem tam giác loại gì).`,kiem:kSo(a,[],`180 − ${b} − ${c} = ?`),khen:`Đúng! «A» = ${a}°: ${L.toLowerCase()}.`,ly:`«A» = ${a}°: ${L.toLowerCase()}.`})}};
+const sinhCo=()=>{const t=pick([0,1,2]);return t===0?{loai:'chon',hoi:'Một tam giác có thể có **hai** góc tù không?',opts:['Không','Có'],sai:['','Hai góc tù đã lớn hơn 180°.'],khen:'Đúng!',ly:QT}:t===1?{loai:'chon',hoi:'Một tam giác có thể có hai góc vuông không?',opts:['Không','Có'],sai:['','90° + 90° = 180°, góc thứ ba bằng 0°.'],khen:'Đúng!',ly:QT}:{loai:'chon',hoi:'Mỗi tam giác có ít nhất mấy góc nhọn?',opts:['Hai','Một','Ba'],sai:['','Nếu chỉ một góc nhọn thì hai góc kia ≥ 90°, tổng vượt 180°.','Tam giác vuông chỉ có hai góc nhọn.'],khen:'Đúng!',ly:QT}};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: góc 100° là góc gì?',opts:['Góc tù','Góc nhọn','Góc vuông'],sai:['','Góc nhọn nhỏ hơn 90°.','Góc vuông đúng 90°.'],khen:'Đúng! Góc nhọn < 90°, góc vuông = 90°, góc tù > 90° (và < 180°).',ly:'100° > 90°: góc tù.'})},
+ {pha:1,f:()=>({loai:'chon',hinh:veTG(tgGoc(60,55),{goc:{A:{t:'65°'},B:{t:'60°',mau:'lam'},C:{t:'55°',mau:'vang'}}}),hoi:'Ba góc 65°, 60°, 55°. Có góc nào ≥ 90° không?',opts:['Không: cả ba đều nhọn','Có'],sai:['','Cả ba đều nhỏ hơn 90°.'],khen:'Đúng! Đây là **tam giác nhọn**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:veTG(tgGoc(30,25),{goc:{A:{t:'125°'},B:{t:'30°',mau:'lam'},C:{t:'25°',mau:'vang'}}}),hoi:'Ba góc 125°, 30°, 25°. Tam giác này có gì khác?',opts:['Có một góc tù','Có một góc vuông','Ba góc nhọn'],sai:['','Không có góc 90°.','125° không nhọn.'],khen:'Đúng! Đây là **tam giác tù**.',ly:QT})},
+ {pha:1,f:sinhCo},
+ {pha:2,f:()=>({loai:'meo',mau:['Tam giác có một góc tù gọi là tam giác',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['tù','nhọn','vuông'],sai:['','Nhọn là cả ba góc nhọn.','Vuông là có góc 90°.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>dien([['«A» = 180° − 40° − 45° = [0]°'],['Góc lớn nhất là «A» > 90°: tam giác tù',1]],[95],{hinh:veTG(tgGoc(40,45),{goc:{A:{t:'?'},B:{t:'40°',mau:'lam'},C:{t:'45°',mau:'vang'}}}),hoi:'Cherry cần biết góc lớn nhất. Cậu tính «A».',kiem:kSo(95,[]),khen:'Đúng! 95° > 90° nên tam giác tù.',ly:'95°.'})},
+ {pha:4,f:sinhPL},
+ {pha:4,f:sinhTinhPL},
+ {pha:4,f:()=>({loai:'chon',hinh:veTG(tgGoc(80,30),{goc:{A:{t:'70°'},B:{t:'80°',mau:'lam'},C:{t:'30°',mau:'vang'}}}),hoi:'Bạn Minh nói tam giác 70°, 80°, 30° là tam giác tù vì "trông dẹt". Minh sai ở đâu?',opts:['Phải xem số đo: cả ba góc đều nhọn nên là tam giác nhọn','Minh đúng','Đó là tam giác vuông'],sai:['','Nhìn hình dễ nhầm.','Không có góc 90°.'],khen:'Đúng!',ly:QT})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Phân loại tam giác theo góc: chỉ cần xem góc',' .'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['lớn nhất','nhỏ nhất','ở đỉnh A'],sai:['','Góc nhỏ nhất luôn nhọn.','Góc lớn nhất có thể ở đỉnh nào cũng được.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhPL},{pha:5,f:sinhTinhPL}];
+const SAO=[{pha:6,f:sinhPL},{pha:6,f:sinhTinhPL},{pha:6,f:sinhCo},{pha:6,f:sinhPL}];
