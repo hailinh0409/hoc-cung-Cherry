@@ -22,6 +22,7 @@ Rút đề trận đơn, trong từng mức câu của bậc, theo thứ tự:
 - Giữ như đang chạy (#116): trận có câu cố định lặp thì chỉ tính điểm trên câu còn lại và cộng/trừ theo tỉ lệ câu được tính; trận toàn câu lặp thì không tính, không vào số trận; Quả Cherry vàng chỉ tính trên câu được tính điểm. Bài kiểm tra thăng hạng cần ít nhất 8/12 câu được tính.
 - Câu sai trong Thi đấu **không vào mục Câu sai** (gỡ phần đưa vào của #120).
 - Sang mùa mới: xóa dấu đã gặp, mọi câu lại là câu mới.
+- **Câu đã làm ở phần luyện tập (chốt 08/12/2026):** câu cố định em đã làm ở Hành trình, Ôn tập, Bài tập cuối chương (có trong lịch ôn `P.rev`) tính là đã gặp: xếp như câu cố định đã đúng (chỉ XP, không tính điểm), không làm câu thay. Câu có tham số đã luyện vẫn là câu mới (đổi số). Trong nhóm câu chưa gặp, rút theo thứ tự: Kho Thi đấu có tham số → Kho Thi đấu cố định → bài học có tham số → bài học cố định (cả Đấu 1–1, phòng lớp).
 - Đối kháng và phòng thi cả lớp: rút đề như cũ (ưu tiên câu cả nhóm chưa gặp), vẫn ghi đúng/sai của từng em.
 - **Không giới hạn số trận mỗi ngày** (giữ quyết định bỏ trần ngày 25/11/2026).
 

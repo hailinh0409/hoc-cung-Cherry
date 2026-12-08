@@ -128,7 +128,7 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   // Máy chủ rút đề (thầy chốt 04/12/2026, lib/rut-de.js): máy học sinh không được chọn câu. Đấu 1–1 dùng bộ câu chung của phòng.
   if (!ph) {
     const R = await khoKhoi(db, khoi);
-    ds = rutDon(R, want, acc.role === 'student' ? P.rseen : null, tlOf(P), kind === 'promo');
+    ds = rutDon(R, want, acc.role === 'student' ? P.rseen : null, tlOf(P), kind === 'promo', acc.role === 'student' ? P.rev : null);
     if (ds.length < n) throw loi('Khối này cần thêm chủ đề đã giao để mở thi đấu.');
   }
   if (ds.length !== n) throw loi('Số câu của trận không đúng.');
@@ -141,11 +141,14 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   // Câu em đã gặp ở trận trước (đã xem đáp án sau khi nộp): vẫn ra khi kho đã cạn nhưng không tính điểm (thầy chốt 04/12/2026).
   // Câu có tham số đã gặp (thầy chốt 05/12/2026): máy đổi số nên vẫn tính là câu mới; ghi các mã đề phải tránh (cuH: đề lần trước
   // và các đề đã sai) để lúc chấm, nếu đổi mãi vẫn ra một đề đó (ít bộ số) thì câu đó không tính.
+  // Câu cố định em đã làm ở phần luyện tập (P.rev: đã thấy đáp án, lời giải) cũng tính là đã gặp (thầy chốt 08/12/2026);
+  // câu có tham số đã luyện vẫn tính là câu mới vì máy đổi số.
   const rs = acc.role === 'student' && P.rseen && typeof P.rseen === 'object' ? P.rseen : {};
+  const lv = acc.role === 'student' && P.rev && typeof P.rev === 'object' ? P.rev : {};
   const qs = ds.map(x => {
     const c = bai.get(x.tid)?.get(x.key);
     if (!c) throw loi('Có câu không thuộc kho Thi đấu của khối em. Em tải lại app rồi thử lại nhé.');
-    const v = rs[x.key], cu = v == null ? {} : c.q.params ? { cuH: deTranh(v) } : { cu: 1 };
+    const v = rs[x.key], cu = v == null ? (!c.q.params && lv[x.key] ? { cu: 1 } : {}) : c.q.params ? { cuH: deTranh(v) } : { cu: 1 };
     const lai = !ph && x.lai ? { lai: 1, ...(typeof x.of === 'string' ? { of: x.of } : {}) } : {};
     return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...cu, ...lai };
   });
