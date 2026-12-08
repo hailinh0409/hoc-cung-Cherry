@@ -89,6 +89,12 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 .truc .vn{stroke:var(--mute);stroke-width:1.8;stroke-linecap:round}
 .truc .nhay{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round}
 .truc [data-n]{fill:transparent;cursor:pointer}
+.truc .tu{font:800 11px Nunito,sans-serif;fill:var(--mute)}.truc .tu.on{fill:var(--red2);font-size:14px;font-weight:900}
+.truc .nhay.moi{stroke-dasharray:60;animation:ve .35s ease-out}@keyframes ve{from{stroke-dashoffset:60}}
+.nrow{display:flex;align-items:center;justify-content:center;gap:14px}
+.go.nbt{width:auto;padding:0 24px;height:48px;background:var(--gold);box-shadow:0 4px 0 #c99a08;color:#4a3200}
+.go.nbt:disabled{background:var(--line);box-shadow:none;color:var(--mute)}
+.nrow span{font-size:16px;color:var(--mute)}.nrow b{color:var(--ink);font-size:20px}
 .gt{text-align:center;font-size:17px;min-height:38px;color:var(--mute)}.gt b{color:var(--ink);font-size:21px}
 .nav{padding:10px 14px calc(14px + env(safe-area-inset-bottom));transition:background .2s}
 .nav.ok{background:var(--okbg)}.nav.no{background:var(--redbg)}
@@ -160,17 +166,26 @@ const loiGiai=c=>`${c.de} = ${vq(c.a,c.m)} ${c.op} ${vqp(c.b,c.m)} = {${am(c.ts)
 
 /* ---------- trục số: Cherry đứng ở bd, nhảy tới kt; mỗi vạch 1/q ---------- */
 function manTruc(o){const {q,bd,kt}=o,ds=[kt,bd||F(0,1)].map(f=>f.p/f.q);let lo=Math.floor(Math.min(...ds,0)),hi=Math.ceil(Math.max(...ds,0));
- while(hi-lo<2)hi>0?hi++:lo--;if(hi===Math.max(...ds)&&hi-lo<3)hi++;if(lo===Math.min(...ds)&&lo<0&&hi-lo<3)lo--;
+ while(hi-lo<2)hi>0?hi++:lo--;const rong=()=>(hi-lo+1)*q<=14;if(hi===Math.max(...ds)&&hi-lo<3&&rong())hi++;if(lo===Math.min(...ds)&&lo<0&&hi-lo<3&&rong())lo--;
  return{loai:'truc',lo,hi,...o}}
 function sinhNhay(q,qa,qb,op){for(let n=0;n<200;n++){const a=F(pick([1,-1])*R(1,2*qa-1),qa),b=F(R(1,Math.min(2*qb-1,qb+2)),qb);
   if(a.q!==qa||b.q!==qb)continue;const kt=op==='+'?cong(a,b):tru(a,b);if(kt.p===0)continue;
-  const lo=Math.floor(Math.min(a.p/a.q,kt.p/kt.q,0)),hi=Math.ceil(Math.max(a.p/a.q,kt.p/kt.q,0));if(hi-lo>3)continue;return{a,b,kt}}}
-function manNhay(q,qa,qb,op,thapPhan){const {a,b,kt}=sinhNhay(q,qa,qb,op),buoc=tu(b,q);const bv=b.q===q?vt(b)+' là':`${vt(b)} = ${vq(b,q)}:`;const viA=thapPhan?tp(a):vt(a);
- const hang=`${viA} ${op} ${vt(b)} = ${vq(a,q)} ${op} ${vq(b,q)} = ${vt(kt)}`;
- return manTruc({q,bd:a,kt,buoc,dau:op==='+'?1:-1,hang,
-  hoi:`Cherry ở **${viA}**, nhảy **${op==='+'?'tới':'lùi'}** ${vt(b)}. Chạm chỗ Cherry dừng.`,
-  khen:`Đúng! ${hang}.`,ly:`${bv} ${buoc} vạch. ${hang}.`,
-  sai:x=>bang(x,op==='+'?tru(a,b):cong(a,b))?`Nhảy **${op==='+'?'tới (sang phải)':'lùi (sang trái)'}** nhé.`:`${bv} **${buoc} vạch**. Đếm lại nhé.`})}
+  const lo=Math.floor(Math.min(a.p/a.q,kt.p/kt.q,0)),hi=Math.ceil(Math.max(a.p/a.q,kt.p/kt.q,0));if(hi-lo>3||(hi-lo)*q>12)continue;return{a,b,kt}}}
+function manNhay(q,qa,qb,op,thapPhan){const {a,b,kt}=sinhNhay(q,qa,qb,op),k=tu(b,q),dd=op==='+'?1:-1,n0=tu(a,q),n1=tu(kt,q),viA=thapPhan?tp(a):vt(a);
+ const hang=`${viA} ${op} ${vt(b)} = ${vq(a,q)} ${op} ${vq(b,q)} = ${vt(kt)}`,{lo,hi}=manTruc({q,bd:a,kt});
+ return dien([[`${viA} ${op} ${vt(b)}`],[`= ${vq(a,q)} ${op} ${vq(b,q)}`,1],[`= {[0]/${q}}`,0,1]],[n1],{nhay:1,q,lo,hi,bd:a,kt,k,dd,n0,n1,hang,
+  hoi:`Mỗi vạch là {1/${q}}. Cherry ở ${viA} = ${vq(a,q)}: **vạch ${am(n0)}**. Bấm **Nhảy** ${k} lần${b.q===q?'':` (vì ${vt(b)} = ${vq(b,q)})`}.`,
+  hoi2:`Cherry dừng ở **vạch số mấy**? Điền tử.`,
+  kiem:v=>v[0]===n1?'':v[0]===n0-dd*k?`Nhảy ${dd>0?'tới là **cộng**':'lùi là **trừ**'}: ${am(n0)} ${op} ${k}.`:'Đọc **số nhỏ** dưới vạch Cherry đứng.',
+  khen:`Đúng! ${am(n0)} ${op} ${k} = ${am(n1)}, nên ${hang}.`,ly:`${am(n0)} ${op} ${k} = ${am(n1)}. ${hang}.`})}
+function veNhay(m,a,d){const W=320,P=16,N=(m.hi-m.lo)*m.q,sp=(W-2*P)/N,X=n=>P+(n-m.lo*m.q)*sp,Y=58,xong=xongHan();
+ const hop=d&&(S.ok||xong)?m.k:a.hop,pos=m.n0+m.dd*hop;
+ let s=`<svg viewBox="0 0 ${W} 108" role="group" aria-label="Trục số, Cherry ở vạch ${pos}"><path class="tr" d="M${P-12} ${Y}H${W-P+12}M${W-P+6} ${Y-5}L${W-P+12} ${Y}L${W-P+6} ${Y+5}"/>`;
+ for(let n=m.lo*m.q;n<=m.hi*m.q;n++){const lon=n%m.q===0;s+=`<path class="${lon?'tr':'vn'}" d="M${X(n)} ${Y-(lon?9:5)}V${Y+(lon?9:5)}"/><text class="tu${n===pos?' on':''}" x="${X(n)}" y="${Y+22}" text-anchor="middle">${am(n)}</text>`;
+  if(lon)s+=`<text x="${X(n)}" y="${Y+45}" text-anchor="middle">${am(n/m.q)}</text>`}
+ for(let i=0;i<hop;i++){const x0=X(m.n0+m.dd*i),x1=X(m.n0+m.dd*(i+1));s+=`<path class="nhay${i===hop-1&&!d?' moi':''}" d="M${x0} ${Y-3}Q${(x0+x1)/2} ${Y-24} ${x1} ${Y-3}"/>`}
+ s+=`<circle cx="${X(m.n0)}" cy="${Y}" r="5" fill="var(--red)"/><image href="cherry/chi-tay.webp" x="${X(pos)-15}" y="0" width="30" height="30"/></svg>`;
+ return `<div class="truc">${s}</div><div class="nrow"><button class="go nbt" id="nh" ${hop>=m.k||d?'disabled':''}>${m.dd>0?'Nhảy →':'← Nhảy lùi'}</button><span>Đã nhảy <b>${hop}</b>/${m.k} vạch</span></div>`}
 
 /* ---------- các màn ---------- */
 const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Tự làm','Khép vòng','Lấy sao'];
@@ -246,7 +261,7 @@ const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(locatio
 let S;
 function batDau(){S={q:DAY.map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],hang:[],mau:null};vao()}
 function vao(){const it=S.q[S.i];S.m={...it.f(it.lai),pha:it.pha,ten:it.ten,lai:it.lai};S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
- const m=S.m;S.st={sel:null,v:m.n?Array(m.n).fill(''):[],act:0,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
+ const m=S.m;S.st={hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
 function pose(n){const s='cherry/'+n+'.webp';if(!$('#cimg').src.endsWith(s))$('#cimg').src=s}
 function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.q[k].pha===p);if(!ds.length)return 0;
   const xong=ds.filter(k=>k<S.i||(k===S.i&&S.done)).length;return Math.round(100*xong/ds.length)});
@@ -254,7 +269,7 @@ function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.
  $('#bx').onclick=()=>veBanDo()}
 const xongHan=()=>S.done&&(S.ok||S.lan>=2||S.m.pha===6);
 const soNhap=s=>+(s.replace(MINUS,'-'));
-function ready(){const m=S.m,a=S.st;if(m.loai==='dien')return a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
+function ready(){const m=S.m,a=S.st;if(m.loai==='dien')return (!m.nhay||a.hop>=m.k)&&a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
 function kiemTra(){const m=S.m,a=S.st;
  if(m.loai==='dien'){const l=m.kiem(a.v.map(soNhap));return l?{ok:false,msg:l}:{ok:true}}
  if(m.loai==='truc'){const x=F(a.sel,m.q);return bang(x,m.kt)?{ok:true}:{ok:false,msg:m.sai(x)}}
@@ -273,19 +288,20 @@ function veTruc(m,a,d){const W=320,P=18,N=(m.hi-m.lo)*m.q,sp=(W-2*P)/N,X=n=>P+(n
  return `<div class="truc">${s}</div><div class="gt">${g}</div>`}
 function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';
  if(m.loai==='truc')h+=veTruc(m,a,d);
+ if(m.nhay)h+=veNhay(m,a,d);const chuaNhay=m.nhay&&a.hop<m.k&&!d;
  if(m.xemHang)h+=`<div class="card">${S.hang.map(x=>`<div class="hang">${md(x)}</div>`).join('')}</div>`;
  if(m.loai==='dien'){const val=k=>xong&&!S.ok?am(m.dap[k]):a.v[k];const cls=k=>d?(S.ok||xong?' good':' bad'):a.act===k?' act':'';
-  h+=`<div class="bt">${m.dong.map(([t,mau])=>`<div class="dg${mau?' mau':''}">${md(t).replace(/\[(\d+)\]/g,(_,k)=>`<button class="blank${cls(+k)}" data-b="${k}" aria-label="Ô trống ${+k+1}" ${d?'disabled':''}>${esc(val(+k))||'&nbsp;'}</button>`)}</div>`).join('')}</div>`;
-  if(!d)h+=`<div class="pad">${'1234567890'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')}<button data-k="${MINUS}" aria-label="Dấu trừ">${MINUS}</button><button data-k="del" aria-label="Xóa">⌫</button>${m.n>1?'<button class="rong" data-k="nx">Ô sau →</button>':''}</div>`}
+  h+=`<div class="bt">${m.dong.filter(x=>!(x[2]&&chuaNhay)).map(([t,mau])=>`<div class="dg${mau?' mau':''}">${md(t).replace(/\[(\d+)\]/g,(_,k)=>`<button class="blank${cls(+k)}" data-b="${k}" aria-label="Ô trống ${+k+1}" ${d?'disabled':''}>${esc(val(+k))||'&nbsp;'}</button>`)}</div>`).join('')}</div>`;
+  if(!d&&!chuaNhay)h+=`<div class="pad">${'1234567890'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')}<button data-k="${MINUS}" aria-label="Dấu trừ">${MINUS}</button><button data-k="del" aria-label="Xóa">⌫</button>${m.n>1?'<button class="rong" data-k="nx">Ô sau →</button>':''}</div>`}
  if(m.loai==='chu')h+=`<div class="chu${m.bai?' bai':''}">${m.chu.map((t,i)=>{let c='';if(d){if(i===m.dung&&(S.ok||xong))c='good';else if(i===a.sel)c='bad'}else if(i===a.sel)c='sel';return `<button class="${c}" data-c="${i}" ${d?'disabled':''}>${md(t)}</button>`}).join('')}</div>`;
  if(m.loai==='meo'){const k=a.sel==null?null:a.ord[a.sel];h+=`<div class="meo">${md(m.mau[0])} <u>${xong?md(m.opts[0]):k==null?'&nbsp;':md(m.opts[k])}</u> ${md(m.mau[1])}</div>`}
  if(m.loai==='chon'||m.loai==='meo')h+=`<div class="opts${m.so?' so':''}">${a.ord.map((k,i)=>{let c='';if(d){if(k===0&&(S.ok||xong))c=' good';else if(i===a.sel)c=' bad'}else if(i===a.sel)c=' sel';return `<button class="opt${c}" data-o="${i}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
  if(m.pha===6&&!d)h+=`<p class="note">Câu lấy sao: làm một lần, không có gợi ý.</p>`;
  return h}
 function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date.now()<S.khoa,xong=xongHan();
- if(S.done){goChu(b,S.ok?md(m.khen):xong?md(m.ly):md(S.msg));b.className='bub '+(S.ok?'ok':'no');pose(S.ok?(m.loai==='truc'?'an-mung':'khen'):'dong-vien')}
+ if(S.done){goChu(b,S.ok?md(m.khen):xong?md(m.ly):md(S.msg));b.className='bub '+(S.ok?'ok':'no');pose(S.ok?(m.nhay?'an-mung':'khen'):'dong-vien')}
  else if(locked){goChu(b,md('Chậm lại nhé! **Đọc kĩ** rồi hãy chọn.'));b.className='bub no';pose('dong-vien')}
- else{goChu(b,md(m.hoi));b.className='bub';pose(m.loai==='truc'?'chi-tay':m.loai==='meo'?'y-tuong':'suy-nghi')}
+ else{goChu(b,md(m.nhay&&S.st.hop>=m.k?m.hoi2:m.hoi));b.className='bub';pose(m.loai==='truc'||m.nhay?'chi-tay':m.loai==='meo'?'y-tuong':'suy-nghi')}
  $('#main').innerHTML=`<div class="in">${noiDung()}</div>`;
  const nav=$('#nav');nav.className='nav'+(S.done?(S.ok?' ok':' no'):'');
  if(S.done)nav.innerHTML=`<button class="go" id="go">${xong?'Tiếp tục':'Thử lại'}</button>`;
@@ -295,6 +311,7 @@ function gan(){const a=S.st,M=$('#main');if(S.done)return;
  M.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const k=e.dataset.k,v=a.v[a.act];
   if(k==='del')a.v[a.act]=v.slice(0,-1);else if(k==='nx')a.act=(a.act+1)%S.m.n;else if(k===MINUS){if(!v)a.v[a.act]=MINUS}else if(v.replace(MINUS,'').length<3)a.v[a.act]=(v==='0'?'':v===MINUS+'0'?MINUS:v)+k;ve()});
  M.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{a.act=+e.dataset.b;ve()});
+ const nh=$('#nh');if(nh)nh.onclick=()=>{if(a.hop<S.m.k){a.hop++;ve();if(a.hop===S.m.k){const M=$('#main');M.scrollTo({top:M.scrollHeight,behavior:'smooth'})}}};
  M.querySelectorAll('[data-n]').forEach(e=>e.addEventListener('click',()=>{a.sel=+e.dataset.n;ve()}));
  M.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.o;ve()});
  M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()})}
@@ -302,7 +319,7 @@ function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.show
  if(S.lan===1){S.tong++;if(kq.ok)S.dung1++}
  if(m.pha===6)S.sao.push(kq.ok);
  if(!kq.ok){S.msg=kq.msg;if(dt<4000){if(++S.quick>=3){S.quick=0;S.voi++;S.cham=true}}else S.quick=0}else S.quick=0;
- if(m.hang&&m.loai==='truc'&&(kq.ok||S.lan>=2))S.hang.push(m.hang);
+ if(m.hang&&m.nhay&&(kq.ok||S.lan>=2))S.hang.push(m.hang);
  if(!kq.ok&&S.lan>=2&&m.pha<6&&!S.q[S.i].lai)S.q.push({...S.q[S.i],lai:1});
  ve()}
 function thuLai(){const a=S.st,m=S.m;S.done=false;S.ok=null;S.shown=Date.now();
