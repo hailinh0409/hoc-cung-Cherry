@@ -2,7 +2,7 @@
    mỗi màn phải đọc hết không cần cuộn; ít chữ hơn quan trọng hơn ít lần chạm.
    Dùng chung cho client/chat.js (chatGroups: chỉ gộp thẻ/ví dụ vào bước làm kế tiếp khi cả màn vừa)
    và scripts/kiem-tram.mjs (cảnh báo thẻ hoặc \luuy quá dài để vừa một màn).
-   Đơn vị px, theo thang chữ màn theo bước trong client/chat.css (--mb-chu 20px, phông nội dung Nunito 600, dòng 1,45;
+   Đơn vị px, theo thang chữ màn theo bước trong client/chat.css (--mb-chu 20px, phông nội dung Nunito 600 (màn bản đồ), dòng 1,45;
    thầy chốt Nunito 08/12/2026, trước là LM Sans 400 rồi Be Vietnam Pro 18px/1,5).
    Ước rộng tay: chữ thường ~9,9 px (Nunito 600 đo trong trình duyệt 9,17 px, cộng dư 8%; LM Sans trước đo 8,7 px, cộng dư 8% như khi đo Be Vietnam Pro 8,9 → 9,6); công thức theo số kí tự hiện ra (phân số lấy vế dài hơn, số mũ nhỏ hơn). */
 export const VUA_MAN = {

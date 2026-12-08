@@ -319,7 +319,8 @@ const G0=k=>k===CHUYEN_TOAN?SPECIAL_GRADE:GRADES.find(g=>g.k===k)||GRADES[0];
 const level=xp=>Math.floor(Math.sqrt((xp||0)/60))+1;
 const lvBounds=l=>[60*(l-1)**2,60*l**2];
 
-function show(id){const gs=document.getElementById('gvSua');if(gs)gs.outerHTML=''; // nút Sửa trạm (client/gv.js gvSuaNut) chỉ có trong trạm đang xem
+function show(id){$('#theory')?.classList.remove('nd-latex'); // bmShow gắn lại: tự luận giữ phông LaTeX (client/head.html)
+  const gs=document.getElementById('gvSua');if(gs)gs.outerHTML=''; // nút Sửa trạm (client/gv.js gvSuaNut) chỉ có trong trạm đang xem
   $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
   const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700)}
@@ -708,7 +709,7 @@ function bmList(n){const k=curK,ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch
     if(GV()){overlay(`<h2 style="font-size:22px">${esc(t.title)}</h2>${t.errors.length?`<div class="err">${t.errors.map(esc).join('<br>')}</div>`:''}<button class="btn" id="bm1">Xem thử</button><button class="btn alt" id="bm2">Sửa nội dung</button><button class="btn alt" id="bm3">Duyệt, ẩn, đổi chương</button><button class="btn alt" id="bm4">Quay lại</button>`);
       $('#bm1').onclick=()=>{closeOvl();bmShow(t,n)};$('#bm2').onclick=()=>bmPaste(n,t);$('#bm3').onclick=()=>tOpts(t);$('#bm4').onclick=()=>bmList(n);return}
     closeOvl();bmShow(t,n)})}
-function bmShow(t,n){thT=null;curT=t;show('theory');const body=$('#thBody');body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');
+function bmShow(t,n){thT=null;curT=t;show('theory');$('#theory').classList.add('nd-latex');const body=$('#thBody');body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');
   const back=()=>{sfx.tap();journey();setTimeout(()=>bmList(n),50)};
   P.bm=P.bm||{};const e=P.bm[t.id],done=tlDone(e);
   const keep=(c,x)=>{if(GV())return;const o=P.bm[t.id]||{};P.bm[t.id]={...o,d:new Date().toISOString(),c:Math.max(Number(o.c)||0,c),x:!!(x||tlDone(o))};save();syncMine()};
@@ -1528,7 +1529,8 @@ function pinForm(){overlay(`<h2>Đổi mật khẩu</h2><form id="pf" class="for
 let G=null,TM=null;
 const cur=()=>G.twin||G.qs[G.k];
 function inst(q,meta,rng){const x=instantiate(q,rng);return {...x,key:q.key,raw:q.params?q:null,...meta}}
-function newG(mode,qs,extra){clearInterval(TM);G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};
+function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.toggle('bd-choi',mode==='man'); // màn bản đồ: chữ Nunito (client/head.html)
+  G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};
   $('#playTheory').hidden=true;
   $('#hearts').style.display=mode==='man'?'':'none';$('#modeLbl').style.display=mode==='man'?'none':'';$('#modeLbl').textContent=MODE[mode]||'';$('#timer').style.display=mode==='rank'?'':'none'}
 function buildMan(t){const out=[],used=new Set();

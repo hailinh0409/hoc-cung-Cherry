@@ -19,7 +19,7 @@ const BT_CSS=`
 .bt{--bg:#fbf6ec;--ink:#14323a;--mu:#5b7077;--line:#ebe1cd;--night:#123c46;--red:#e0394c;--redd:#b82536;--yel:#ffd23f;--yeld:#d9a800;
  --grn:#0e7a5a;--grnbg:#e6f5ee;--badbg:#fff1e8;--vio:#5b3fa8;--viobg:#f0ebfb;--blu:#2f7de1;--blubg:#e8f1fd;
  position:relative;height:100%;min-height:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:hidden;
- font:600 19px/1.45 var(--nd-phong,system-ui),system-ui,sans-serif}
+ font:var(--nd-net,400) 19px/1.45 var(--nd-phong,system-ui),system-ui,sans-serif}
 .bt *{box-sizing:border-box;min-width:0}
 .bt button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .bt b{font-weight:700}
@@ -79,7 +79,7 @@ const BT_CSS=`
 .bt-m i{font-style:italic}
 .bt-ic{width:1.5em;height:1.5em;vertical-align:-.42em;display:inline-block}
 .bt-opts{display:grid;gap:9px}.bt-opts.cot2{grid-template-columns:1fr 1fr}
-.bt-opt{font:600 19px/1.3 var(--nd-phong,system-ui),system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:8px 10px;min-height:54px;cursor:pointer;text-align:center}
+.bt-opt{font:var(--nd-net,400) 19px/1.3 var(--nd-phong,system-ui),system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:8px 10px;min-height:54px;cursor:pointer;text-align:center}
 .bt-opt .bt-m{font-size:21px}
 .bt-opt.sel{border-color:var(--night);background:#e9f1f3}
 .bt-opt.ok{border-color:var(--grn);background:var(--grnbg);color:var(--grn)}
@@ -108,7 +108,7 @@ const BT_CSS=`
 .bt-sbox>b{position:absolute;left:12px;top:-15px;background:var(--blu);color:#fff;border-radius:10px;padding:1px 10px;font:800 14px Nunito,system-ui,sans-serif}
 .bt-sbox .el{display:flex;flex-direction:column;align-items:center;font:800 12.5px Nunito,system-ui,sans-serif;color:#1f5fb3}
 .bt-sbox .bt-ic{width:42px;height:42px}
-.bt-big{font:600 23px/1.4 var(--nd-phong,system-ui),system-ui,sans-serif;text-align:center;padding:12px 4px;min-height:66px;box-sizing:border-box;align-content:center}
+.bt-big{font:var(--nd-net,400) 23px/1.4 var(--nd-phong,system-ui),system-ui,sans-serif;text-align:center;padding:12px 4px;min-height:66px;box-sizing:border-box;align-content:center}
 .bt-big .bt-m{font-size:1.3em}
 .bt-big .bt-fill{font-family:"NewCM Toan","STIX Two Math","Cambria Math",serif;font-size:1.3em}.bt-big .bt-fill .bt-m{font-size:1em}
 .bt-big .bt-ic{width:34px;height:34px;vertical-align:-.3em}
@@ -208,7 +208,7 @@ const BT_CSS=`
 .bt-cm em{font-style:normal;color:var(--mu);font-size:15.5px}.bt-cm .thieu span,.bt-cm em.thieu{background:#fff3c4;border-radius:8px;padding:0 10px;color:#8a6d00}
 .bt-cm li.moi{animation:bt-in .3s both}
 .bt-q .bt-hoi{margin-top:6px;font-size:19px}.bt-q .bt-pa{gap:8px;margin-top:6px}.bt-q .bt-pa button{min-height:48px;font-size:18px;padding:6px 10px}
-.bt-pool.dong{flex-direction:column;align-items:stretch;gap:7px}.bt-pool.dong button{width:auto;height:auto;min-height:44px;font:600 17px/1.35 var(--nd-phong,system-ui),system-ui,sans-serif;padding:6px 10px;text-align:left}
+.bt-pool.dong{flex-direction:column;align-items:stretch;gap:7px}.bt-pool.dong button{width:auto;height:auto;min-height:44px;font:var(--nd-net,400) 17px/1.35 var(--nd-phong,system-ui),system-ui,sans-serif;padding:6px 10px;text-align:left}
 .bt-xd{margin:4px 0 0;padding:6px 10px 6px 32px;background:#fff;border-radius:14px;min-height:44px;font-size:17px;line-height:1.35}
 .bt-xd li button{all:unset;cursor:pointer;display:block;padding:2px 0}.bt-xd:empty::before{content:"Chạm các dòng bên dưới theo thứ tự";color:#b9ad95;font:700 14px Nunito,system-ui,sans-serif;margin-left:-22px}
 .bt button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}

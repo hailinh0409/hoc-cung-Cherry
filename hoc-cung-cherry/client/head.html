@@ -7,10 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Phông NỘI DUNG bài học: Nunito nét 600, chữ đậm 800 (thầy chốt 08/12/2026, thay LM Sans chốt 01/12/2026:
-   LM Sans là phông slide LaTeX nên bài đọc như sách giáo khoa; Nunito tròn, như lời nói, em thấy đang chơi. docs/choi-ma-hoc/phuong-an.md).
-   Chỉ dùng cho chữ đọc (lời Cherry, thân thẻ kiến thức, đề, phương án, phản hồi, lời giải, tóm tắt, nhãn hình mẫu);
-   Nunito đã tải từ Google Fonts cho giao diện (600–900) nên không tốn thêm file. Công thức vẫn MathJax mathjax-newcm. Dùng qua biến --nd-phong. */
+/* Phông NỘI DUNG (chữ đọc: lời Cherry, thẻ kiến thức, đề, phương án, phản hồi, lời giải, tóm tắt, nhãn hình mẫu).
+   Mặc định Latin Modern Sans, phông LaTeX Beamer (thầy chốt 01/12/2026): giữ cho Ôn tập, Tự luận, Thi đấu, Ôn cuối chủ đề…
+   vì câu hỏi ở đó soạn bằng LaTeX. Đã cắt gọn chỉ giữ chữ Latin + chữ Việt (public/phong/), nét 400 và 700.
+   RIÊNG MÀN ĐI TỪ BẢN ĐỒ (lý thuyết trạm #theory, câu lấy sao #play.bd-choi, newG mode 'man';
+   bài tự luận Bài mẫu cũng mở trong #theory nhưng giữ LM Sans: bmShow gắn .nd-latex): Nunito nét 600, đậm 800
+   (thầy chốt 08/12/2026: em thấy đang chơi chứ không đọc sách; docs/choi-ma-hoc/phuong-an.md). Nunito đã tải cho giao diện.
+   Dùng qua biến: --nd-phong (họ phông), --nd-net (nét chữ thường), --nd-dam (nét chữ đậm). */
+@font-face{font-family:"LM Sans";src:url(/phong/lmsans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"LM Sans";src:url(/phong/lmsans-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 /* Chữ toán trong hình mẫu (đẳng thức, thẻ kéo thả, lũy thừa…): New Computer Modern Book, cùng họ với phông MathJax mathjax-newcm
    (thầy góp 02/12/2026: hình mẫu dùng Times New Roman nên khác hẳn công thức). Cắt gọn chữ Latin, số, dấu toán, chữ Hy Lạp (public/phong/newcm-*.woff2, giấy phép GUST). */
 @font-face{font-family:"NewCM Toan";src:url(/phong/newcm-thuong.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -18,7 +23,8 @@
 /* ℕ ℤ ℚ ℝ ℂ và dấu sao ∗ (ℕ^*): hai phông thường không có, cắt từ phông MathJax NewCM để thẻ trùng nét với công thức MathJax (03/12/2026) */
 @font-face{font-family:"NewCM Toan";src:url(/phong/newcm-tap-so.woff2) format("woff2");font-weight:400;unicode-range:U+2102,U+2115,U+211A,U+211D,U+2124;font-display:swap}
 @font-face{font-family:"NewCM Toan";src:url(/phong/newcm-sao.woff2) format("woff2");font-weight:400;unicode-range:U+2217;font-display:swap}
-:root{--nd-phong:"Nunito",system-ui,sans-serif}
+:root{--nd-phong:"LM Sans",system-ui,sans-serif;--nd-net:400;--nd-dam:700}
+#theory:not(.nd-latex),#play.bd-choi{--nd-phong:"Nunito",system-ui,sans-serif;--nd-net:600;--nd-dam:800}
 /* Nunito Toán (thầy chốt 02/12/2026): ký hiệu Toán cho phần GIAO DIỆN (số, nút, Góc đố, đáp số ngắn) — ≤ ≥ ≠ √ π ∈ ℤ ∥ ⊥ ∠ △ ⇒ α…
    Cùng họ "Nunito" nên mọi chỗ đang dùng Nunito tự có ký hiệu; unicode-range chỉ gồm ký hiệu Google Fonts không gửi,
    nên chỉ tải (~4,7 KB) khi trang có ký hiệu đó. Độ đậm khai đúng từng mức 600/700/800/900 như link Google (khai dạng khoảng thì Chrome tách nhóm, mất chữ Latin). Công thức trong bài và chữ trong hình vẫn MathJax. Tạo bằng scripts/nunito-toan.py. */

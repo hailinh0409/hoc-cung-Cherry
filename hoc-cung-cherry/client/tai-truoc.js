@@ -3,7 +3,7 @@
    tải xong mới cho bắt đầu, để hình và công thức hiện ngay, không khựng giữa chừng.
    - gomNguon: gom hình TikZ đã dịch (/hinh/<hash>, cả khung hình từng bước), ảnh đời sống \anh, công thức $…$ \[…\].
    - taiTruoc: tải hình/ảnh (new Image → sw.js nhớ đệm), làm ấm MathJax (typeset ngầm một lần trong phần tử ẩn để
-     MathJax tải đủ phần phông cần dùng), chờ phông Nunito 600/800. Có hạn giờ (TT_HAN): hết giờ hay lỗi mạng
+     MathJax tải đủ phần phông cần dùng), chờ phông LM Sans 400/700 và Nunito 600/800 (màn bản đồ). Có hạn giờ (TT_HAN): hết giờ hay lỗi mạng
      vẫn cho bắt đầu, không bao giờ khóa học sinh. Thứ đã tải trong phiên thì bỏ qua, nên vào lần hai gần như tức thì.
    - Bản artifact: hình, ảnh, phông đã nhúng (data:) nên chỉ còn làm ấm MathJax; không fetch gì nên không treo. */
 import { HINHBUOC, parseHinhBuoc } from '../lib/latex.js';
@@ -121,7 +121,8 @@ function ttLamAm(ct) {
 function ttPhong() {
   if (typeof document === 'undefined' || !document.fonts || !document.fonts.load) return Promise.resolve();
   // + phông chữ toán của hình mẫu (NewCM Toan, client/head.html): đứng và nghiêng
-  return Promise.all(['600', '800'].map(w => document.fonts.load(w + ' 16px "Nunito"', 'Aă'))
+  return Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 16px "LM Sans"', 'Aă'))
+    .concat(['600', '800'].map(w => document.fonts.load(w + ' 16px "Nunito"', 'Aă')))
     .concat(['16px', 'italic 16px'].map(f => document.fonts.load(f + ' "NewCM Toan"', 'x2='))));
 }
 

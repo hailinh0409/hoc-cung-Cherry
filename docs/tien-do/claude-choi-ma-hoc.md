@@ -5,25 +5,27 @@
 - Trạng thái: đã đổi phông chữ đọc sang Nunito; chờ thầy chốt 2 câu còn lại (Cherry líu lo, âm thu sẵn)
 
 ## Bắt đầu từ đâu
-Đã đổi phông chữ đọc trong bài sang Nunito (mã app). Bộ âm mới chưa làm. Đọc `docs/choi-ma-hoc/phuong-an.md`, mở `docs/choi-ma-hoc/thu/index.html` (cần máy chủ tĩnh, ví dụ `python -m http.server -d docs/choi-ma-hoc/thu`) để nghe âm.
+Chữ đọc ở màn bản đồ đã là Nunito; Ôn tập, Tự luận, Thi đấu giữ LM Sans. Bộ âm mới chưa làm. Đọc `docs/choi-ma-hoc/phuong-an.md`, mở `docs/choi-ma-hoc/thu/index.html` (cần máy chủ tĩnh, ví dụ `python -m http.server -d docs/choi-ma-hoc/thu`) để nghe âm.
 
 ## Mục tiêu
 Thầy (08/12/2026): "Phải để học sinh thấy rằng mình đang vừa học vừa chơi chứ không phải đang ngồi học. Phần chữ, phần công thức, phần hình ảnh đều khiến các em nghĩ rằng mình đang chơi và kiến thức sẽ ngấm dần, chứ không phải đang đọc một cuốn sách giáo khoa được số hóa." Nghiên cứu: 1. Âm thanh; 2. Phông chữ + ảnh minh họa; 3. Tối giản để triển khai cho lớp 6–9.
 
 ## Quyết định đã chốt với thầy
-- 08/12/2026: thầy chốt **đổi chữ đọc trong bài sang Nunito** (thay LM Sans chốt 01/12/2026). Nét thường 600, chữ đậm 800 ở màn theo bước.
+- 08/12/2026: thầy chốt **đổi chữ đọc sang Nunito** (thay LM Sans chốt 01/12/2026). Nét thường 600, chữ đậm 800.
+- 08/12/2026: thầy chốt **mọi thay đổi hiệu ứng, âm thanh, phông chỉ áp dụng cho màn bản đồ**. Câu hỏi Ôn tập, Tự luận, Thi đấu giữ nguyên phông cũ (LM Sans) vì soạn bằng LaTeX. Áp dụng cả cho bộ âm mới sau này.
 
 ## Đã xong (đã commit)
 - [x] Tài liệu phương án — `docs/choi-ma-hoc/phuong-an.md`
 - [x] Trang nghe-nhìn thử (âm cũ/mới, âm đúng leo thang, Cherry líu lo, phông trước/sau, thẻ chuyển vế, bánh phân số) — `docs/choi-ma-hoc/thu/index.html`; bản trên mạng https://claude.ai/artifact/XbZoft6BFoNREDm4S6GacZ
 
-- [x] Đổi phông chữ đọc sang Nunito 600: `client/head.html` (`--nd-phong`, bỏ @font-face LM Sans), `client/chat.css`, `client/app2.css`, `client/bac-thang.js` (400 → 600), `client/hinhmau.js` (nhãn hình), `client/tai-truoc.js` (chờ Nunito), `scripts/build-artifact.mjs`, `lib/vua-man.js` (kiTu 9,4 → 9,9: Nunito 600 20px đo 9,17 px + 8%); xóa `public/phong/lmsans-*.woff2`
+- [x] Phông theo màn: mặc định LM Sans 400 (`--nd-phong`, `--nd-net`, `--nd-dam` trong `client/head.html`); Nunito 600/800 chỉ ở `#theory` (trừ bài tự luận Bài mẫu: `bmShow` gắn `.nd-latex`) và `#play.bd-choi` (`newG` gắn khi mode `'man'` = câu lấy sao trong trạm). Ôn tập (`de`), Thi đấu (`rank`), Ôn cuối chủ đề (`cc`), Làm lại câu sai (`so`), Câu đã lưu (`one`) giữ LM Sans.
+- [x] (bản đầu, đã thu hẹp như trên) Đổi phông chữ đọc sang Nunito 600: `client/head.html` (`--nd-phong`, bỏ @font-face LM Sans), `client/chat.css`, `client/app2.css`, `client/bac-thang.js` (400 → 600), `client/hinhmau.js` (nhãn hình), `client/tai-truoc.js` (chờ Nunito), `scripts/build-artifact.mjs`, `lib/vua-man.js` (kiTu 9,4 → 9,9: Nunito 600 20px đo 9,17 px + 8%); (file LM Sans đã khôi phục, vẫn cần cho Ôn tập/Thi đấu)
 
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
-Chờ thầy trả lời 3 câu cuối `phuong-an.md`. Sau đó Bước mã 1: thay bộ âm trong `hoc-cung-cherry/client/fx.js` bằng hàm `note`/`noise` và bảng `NEW` của trang thử (giữ tên `sfx.*` cũ để không phải sửa nơi gọi; thêm `sfx.dung(chuoi)`), thêm Cherry líu lo khi bóng thoại hiện.
+Chờ thầy trả lời 3 câu cuối `phuong-an.md`. Sau đó Bước mã 1 (chỉ cho màn bản đồ: lý thuyết trạm và mode `'man'`): thay bộ âm trong `hoc-cung-cherry/client/fx.js` bằng hàm `note`/`noise` và bảng `NEW` của trang thử (giữ tên `sfx.*` cũ để không phải sửa nơi gọi; thêm `sfx.dung(chuoi)`), thêm Cherry líu lo khi bóng thoại hiện.
 
 ## Còn lại
 - [ ] Bước mã 1: bộ âm mới (0 KB thêm); phông đã xong
@@ -39,7 +41,8 @@ Chờ thầy trả lời 3 câu cuối `phuong-an.md`. Sau đó Bước mã 1: t
 - `hoc-cung-cherry/client/chat.css` (chỗ dùng `--nd-phong`)
 
 ## Cách kiểm tra
-Đổi phông: `node scripts/build-app.mjs` + `npm test` (387 đạt); app.html 1 027 356 byte (dưới 1005 KB); dựng màn bài mẫu trong app ở 390×844: bong bóng, phương án, phản hồi, thẻ hiện Nunito 600, đủ dấu. Chưa đăng nhập được bằng tài khoản thử trên `next dev` FAKE_DB nên chưa xem bài thật; thầy xem trên bản xem trước Vercel của PR.
+Phông theo màn: đo trong app (390×844): lý thuyết trạm Nunito 600, câu lấy sao (bd-choi) Nunito, Ôn tập/Thi đấu/Bài mẫu tự luận LM Sans 400.
+Đổi phông: `node scripts/build-app.mjs` + `npm test` (387 đạt); app.html 1 028 262 byte, còn dư ~0,8 KB, sát ngân sách (dưới 1005 KB); dựng màn bài mẫu trong app ở 390×844: bong bóng, phương án, phản hồi, thẻ hiện Nunito 600, đủ dấu. Chưa đăng nhập được bằng tài khoản thử trên `next dev` FAKE_DB nên chưa xem bài thật; thầy xem trên bản xem trước Vercel của PR.
 Mở trang thử trên điện thoại, bật loa, bấm từng nút Cũ/Mới. Đã chạy thử ở cỡ 375×812, sáng và tối: không tràn ngang, không lỗi, thẻ chuyển vế và bánh 3/8 chạy đúng.
 
 ## Lưu ý cho người tiếp quản
