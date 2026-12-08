@@ -149,6 +149,19 @@ Cách trình bày trong bản thử:
 - **Phần thao tác** chỉ có thứ để chạm: hình, thẻ, ô trống với bàn phím số riêng (không bật bàn phím điện thoại che màn), phương án. Mẹo là một dải vàng một dòng, chỉ hiện ở câu cần.
 - **Một nút duy nhất** ở đáy: Kiểm tra → Tiếp tục (xanh khi đúng, đỏ khi sai). Màn quyết định sau Thử sức có thêm một nút chữ "Vẫn muốn học".
 
+## 9c. Lượt dạy lần đầu (thầy chốt hướng 08/12/2026)
+
+Thầy: trước đây mỗi trạm chỉ có bài tập, chỉ hợp với em **ôn lại**; điểm mấu chốt là em **học lần đầu**. Bài tập chỉ bắt em nhớ lại điều đã biết, nên em học lần đầu chỉ biết đoán. Người mới học cần được chỉ cho thấy (Sweller & Cooper, 1985; Mayer, 2004; Alfieri và cộng sự, 2011), nhưng không bằng cách bắt đọc chữ. Vì vậy trạm có hai phần: **lượt dạy** cho em học lần đầu, **lượt ôn** (bài tập) cho em ôn lại; Thử sức quyết định em vào lượt nào.
+
+Khuôn lượt dạy: **Nhớ lại → Khám phá → Gọi tên → Xem mẫu → Tự làm**, mỗi màn một việc:
+- Cherry **đọc thành tiếng**, em không phải đọc (nguyên tắc kênh: Mousavi, Low & Sweller, 1995). Chạm bóng thoại để nghe lại.
+- **Khám phá** trên hình trước khi gọi tên; **đặt hai trường hợp cạnh nhau** (Schwartz & Bransford, 1998).
+- **Gọi tên** rồi chạm ngay vào phần trên hình ứng với tên.
+- **Xem mẫu và đoán bước tiếp**: Cherry giải ví dụ từng bước, trước mỗi bước em đoán; sai thì Cherry giải thích ngay, không tính sao (Chi, 1994; Renkl, 1997).
+- **Rút dần**: em làm dòng cuối, rồi cả bài, rồi chọn lý do (Renkl & Atkinson, 2003).
+
+Bản thử Toán 7, Hai góc đối đỉnh, 13 màn: [thu-hai-nhip/day-lan-dau.html](thu-hai-nhip/day-lan-dau.html), artifact https://claude.ai/artifact/5quX3LK2YJvwoMSxz5n5a7 . Giọng đọc trong bản thử là giọng tiếng Việt có sẵn trên máy (máy nào không có thì Cherry im); bản thật dùng giọng thu sẵn (`docs/tien-do/tts-nghien-cuu.md`).
+
 ## 10. Đo xem có hiệu quả không
 
 Thử trên 1–2 lớp trong 2 tuần, chỉ bật cho lớp 6 Chương 1. So với trước khi đổi:
