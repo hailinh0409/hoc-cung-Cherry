@@ -79,7 +79,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes nay{from{transform:scale(0)}60%{transform:scale(1.25)}}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:0}
 .w{cursor:pointer}
-.ss{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-weight:400}
+/* kí hiệu toán Nunito không có: vẽ bằng nét tròn cùng độ đậm với chữ, để công thức liền một phông */
+.kh{display:inline-block;height:1em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 /* 4. nút */
 .nav{padding:10px 14px calc(14px + env(safe-area-inset-bottom));transition:background .2s}
 .nav.ok{background:var(--okbg)}.nav.no{background:var(--redbg)}
@@ -108,7 +110,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Nunito không có kí hiệu ∥: hiện bằng phông có sẵn của máy
-const ss=h=>h.replace(/∥/g,'<span class="ss">∥</span>');
+// Bộ kí hiệu tự vẽ (khung cao 20, chân chữ ở y=16): [bề rộng, nét, tên đọc]
+const KH={'∥':[11,'M3.5 2.5V17.5M7.5 2.5V17.5','song song'],'⊥':[14,'M7 3V15.5M2 15.5H12','vuông góc'],'∠':[14,'M12 3L2 15.5H13','góc'],
+ '≠':[14,'M2.5 7.5H11.5M2.5 12.5H11.5M9.5 3.5L4.5 16.5','khác'],'≤':[14,'M11 3L3 7.5L11 12M3 15.5H11','nhỏ hơn hoặc bằng'],'≥':[14,'M3 3L11 7.5L3 12M3 15.5H11','lớn hơn hoặc bằng'],
+ '⇒':[18,'M2 7.5H12M2 12.5H12M10 4L15.5 10L10 16','suy ra'],'Δ':[14,'M7 3L12.5 15.5H1.5Z','tam giác'],'π':[14,'M2 6.5H12M5 6.5V15.5M9.5 6.5V13.5Q9.5 15.5 11.5 15.5','pi'],
+ '∈':[12,'M10.5 5.5H7.5A4.75 4.75 0 0 0 7.5 15H10.5M3 10.25H10','thuộc']};
+const RKH=new RegExp('['+Object.keys(KH).join('')+']','g');
+const ss=h=>h.replace(RKH,c=>{const [w,d,t]=KH[c];return `<svg class="kh" viewBox="0 0 ${w} 20" style="width:${w/20}em" role="img"><title>${t}</title><path d="${d}"/></svg>`});
 const md=s=>ss(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'));
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const dau=()=>Math.random()<.5?-1:1;
@@ -225,11 +233,13 @@ const tatHieuUng=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function goChu(b,html){if(html===GO.html)return;GO.html=html;clearInterval(GO.t);b.innerHTML=html;
  const tmp=document.createElement('div');tmp.innerHTML=html;b.setAttribute('aria-label',tmp.textContent);
  if(tatHieuUng){GO.done=true;return}
- const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
- const full=nodes.map(n=>n.data);nodes.forEach(n=>n.data='');let i=0,j=0;GO.done=false;
- GO.ket=()=>{clearInterval(GO.t);nodes.forEach((n,k)=>n.data=full[k]);GO.done=true;const g=$('#go');if(g&&g.dataset.cho)g.disabled=false};
+ // chữ và kí hiệu tự vẽ (svg.kh, tính như một chữ) hiện lần lượt
+ const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1?(n.matches('svg.kh')?1:n.closest('svg')?2:3):(n.parentNode.closest('svg')?2:1)}),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ const la=n=>n.nodeType===1,full=nodes.map(n=>la(n)?'·':n.data),put=(k,j)=>{const n=nodes[k];if(la(n))n.style.visibility=j?'':'hidden';else n.data=full[k].slice(0,j)};
+ nodes.forEach((_,k)=>put(k,0));let i=0,j=0;GO.done=false;
+ GO.ket=()=>{clearInterval(GO.t);nodes.forEach((_,k)=>put(k,full[k].length));GO.done=true;const g=$('#go');if(g&&g.dataset.cho)g.disabled=false};
  GO.t=setInterval(()=>{while(i<nodes.length&&j>=full[i].length){i++;j=0}if(i>=nodes.length)return GO.ket();
-  j=Math.min(full[i].length,j+1);nodes[i].data=full[i].slice(0,j)},30)}
+  j=Math.min(full[i].length,j+1);put(i,j)},30)}
 $('#bub').onclick=()=>{if(!GO.done&&GO.ket)GO.ket()};
 
 /* ---------- máy chạy ---------- */
@@ -258,7 +268,7 @@ function noiDung(){const m=S.m,a=S.st,d=S.done;let h='';
  if(m.loai==='hinh')h+=`<div class="hinhs">${m.H.map((x,i)=>{let c='';if(d&&(S.ok||S.lan>=2)){if(x.dung)c='good';else if(i===a.sel)c='bad'}else if(d&&i===a.sel)c='bad';else if(i===a.sel)c='sel';
   return `<button class="${c}" data-h="${i}" ${d?'disabled':''} aria-label="Hình ${i+1}">${khung({...x.o,ss:d&&x.dung&&(S.ok||S.lan>=2)},1)}<span>Hình ${i+1}</span></button>`}).join('')}</div>`;
  if(m.loai==='chu')h+=`<div class="chu">${m.chu.map((t,i)=>{let c='';if(d){if(i===m.dung&&(S.ok||S.lan>=2))c='good';else if(i===a.sel)c='bad'}else if(i===a.sel)c='sel';return `<button class="${c}" data-c="${i}" ${d?'disabled':''}>${md(t)}</button>`}).join('')}</div>`;
- if(m.loai==='dien'){const p=m.mau.split('[]'),xong=d&&(S.ok||S.lan>=2);h+=`<div class="bt">${esc(p[0])}<button class="blank${d?(S.ok?' good':' bad'):''}" aria-label="Ô trống">${esc(xong&&!S.ok?m.dap:a.v)||'&nbsp;'}</button>${esc(p[1])}</div>`;
+ if(m.loai==='dien'){const p=m.mau.split('[]'),xong=d&&(S.ok||S.lan>=2);h+=`<div class="bt">${md(p[0])}<button class="blank${d?(S.ok?' good':' bad'):''}" aria-label="Ô trống">${esc(xong&&!S.ok?m.dap:a.v)||'&nbsp;'}</button>${md(p[1])}</div>`;
   if(!d)h+=`<div class="pad">${'1234567890'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')}<button data-k="del" aria-label="Xóa" style="grid-column:span 2">⌫</button></div>`}
  if(m.loai==='meo'){const k=a.sel==null?null:a.ord[a.sel],xong=d&&(S.ok||S.lan>=2);h+=`<div class="meo">Một cặp so le trong hoặc đồng vị <u>${xong?'bằng nhau':k==null?'&nbsp;':esc(m.opts[k])}</u> thì a ${ss('∥')} b.</div>`}
  if(m.loai==='chon'||m.loai==='meo')h+=`<div class="opts">${a.ord.map((k,i)=>{let c='';if(d){if(k===0&&(S.ok||S.lan>=2))c=' good';else if(i===a.sel)c=' bad'}else if(i===a.sel)c=' sel';return `<button class="opt${c}" data-o="${i}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
@@ -305,12 +315,12 @@ function moSao(){S.q=S.q.concat(SAO.map(f=>({f,lai:0})));top();const b=$('#bub')
  $('#nav').className='nav';$('#nav').innerHTML='<button class="go" id="go" data-cho="1">Lấy sao</button>';$('#go').disabled=!GO.done;$('#go').onclick=vao}
 const SAO_SVG=(on,moi)=>`<svg class="${moi?'moi':''}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on?'#f2b705':'var(--line)'}" stroke="${on?'#c99a08':'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 function soSao(){const d=S.sao.filter(Boolean).length;return d>=4?3:d===3?2:1}
-function ketQua(){S.m={pha:6};top();const n=soSao(),b=$('#bub');goChu(b,n===3?'Tuyệt vời! **3 sao**!':`Được **${n} sao**. Học lại để lấy thêm nhé!`);b.className='bub ok';pose('an-mung');
+function ketQua(){S.m={pha:6};top();const n=soSao(),b=$('#bub');goChu(b,md(n===3?'Tuyệt vời! **3 sao**!':`Được **${n} sao**. Học lại để lấy thêm nhé!`));b.className='bub ok';pose('an-mung');
  $('#main').innerHTML=`<div class="in"><div class="saos">${[0,1,2].map(k=>SAO_SVG(k<n,1)).join('')}</div><div class="card"><div class="sum"><span>Câu lấy sao đúng</span><b>${S.sao.filter(Boolean).length}/4</b></div><div class="sum"><span>Đúng ngay lần đầu (cả lượt)</span><b>${S.dung1}/${S.tong}</b></div><div class="sum"><span>Lần bị nhắc làm chậm lại</span><b>${S.voi}</b></div></div>
   <div class="the">${md(DH)}</div><p class="note">${GV?'Thầy đang chơi thử: không tính sao, không vào lịch ôn.':'Thẻ dấu hiệu và mẹo đã vào Sổ tay. Trạm này vào lịch ôn sau 1, 3, 7, 21 ngày.'}</p></div>`;
  $('#nav').className='nav ok';$('#nav').innerHTML='<button class="go" id="go">Về bản đồ</button>';$('#go').onclick=()=>veBanDo(n)}
 function veBanDo(n){location.href='index.html'+(GV?'#gv=1':TRAM&&n?`#xong=${TRAM},${n}`:'')}
-window.HOC={get S(){return S},vao,sinhTinh,sinhHinh,sinhKetLuan,doLon,ve,kiem,tiep};
+window.HOC={get S(){return S},vao,md,sinhTinh,sinhHinh,sinhKetLuan,doLon,ve,kiem,tiep};
 batDau();
 }
 </script>
