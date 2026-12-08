@@ -20,7 +20,7 @@ test('mã trong trang đã hạ cấp cho máy cũ (Chrome 64 / Safari 12)', asy
   const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   assert.ok(blocks.length >= 3);
   for (const c of blocks) {
-    const again = transformSync(c, { loader: 'js', target: ['chrome64', 'safari12'], minifyWhitespace: true }).code;
+    const again = transformSync(c, { loader: 'js', target: ['chrome64', 'safari12'], minifyWhitespace: true, charset: 'utf8' }).code;
     assert.equal(again.trim(), c.trim(), 'Còn cú pháp mới trong public/app.html — chạy lại node scripts/build-app.mjs');
   }
   assert.ok(!/[;{]inset:/.test(html), 'CSS còn thuộc tính inset (Safari < 14.1 không hiểu)');

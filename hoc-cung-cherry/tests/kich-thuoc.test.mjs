@@ -24,6 +24,7 @@ test('không nhúng ảnh lớn vào trang (ảnh để ở public/, máy tải 
 // 04/12/2026: 1000,0 KB sau Đấu 1–1; +0,2 KB (chờ tải đủ công thức trước trận) → nâng 1005 KB, thầy được báo.
 // 04/12/2026: đề ôn tự luận dạng chat: thầy chọn không nâng ngân sách, luồng chat tách ra public/on-tu-luan.js (tải khi mở đề).
 // 05/12/2026: câu sai Thi đấu vào Làm lại câu sai (thầy chốt) +1,2 KB sau khi đã thu gọn → nâng 1006 KB, thầy được báo.
+// 08/12/2026: build giữ chữ Việt nguyên dạng (esbuild charset utf8, scripts/build-app.mjs): 1006,6 → 902 KB. Giữ ngân sách 1006 KB.
 const NGAN_SACH_GOC_KB = 1006;
 test('app.html nằm trong ngân sách dung lượng gốc (máy yếu đọc mã theo cỡ này)', () => {
   const kb = html.length / 1024;

@@ -24,15 +24,21 @@ Thầy (08/12/2026): "Phải để học sinh thấy rằng mình đang vừa h�
 
 - [x] Bộ âm màn bản đồ: `client/am-ban-do.js` → `public/am-ban-do.js` (3,7 KB, tải khi bản đồ hiện: `loadAM` trong `client/fx.js`, gọi ở `journey`). `fx.js` bọc mọi `sfx.*`: ở `#theory` (không `.nd-latex`) hoặc `#play.bd-choi` thì gọi `AMBD.p`, nơi khác âm cũ. Có: đúng cao dần theo chuỗi, sai mềm, rung Android, nhạc xong lượt/trạm, Cherry líu lo (MutationObserver theo `.mb-sayin`, `.bt-bub`, `.chat-bubble`).
 
+- [x] Thẻ chuyển vế (hình mẫu `chuyen-ve`, thầy đồng ý làm trong PR này 08/12/2026): `client/chuyenve.js` (→ `public/hm/chuyenve.js`, tải khi bài cần), đọc tham số `chuyenVeFields` + `cvHangTu` trong `lib/latex.js`, dòng trong `client/hinh-mau-bang.js`, `tests/chuyen-ve.test.mjs`, dòng trong bảng trò của `docs/ban-do-tram/quy-tac-gemini.md`. Cú pháp: `\hinhrieng{\hinhmau{chuyen-ve}{pt=2x-7=x+5}}` + `\lamhinh{…}{…}{…}` + `
+hac{dung-cho}{…}`. Thẻ ẩn xanh, thẻ số cam; kéo/chạm qua dấu = thì đổi dấu; chuyển thẻ đã đúng vế thì rung + nhắc; xong hiện dòng thu gọn và nghiệm.
+- [x] Build giữ chữ Việt nguyên dạng (esbuild `charset: 'utf8'` trong `scripts/build-app.mjs`, `tests/may-cu.test.mjs` hạ cấp lại cũng utf8): app.html 1006,6 → 902 KB. Lý do: thẻ chuyển vế làm app vượt ngân sách 1006 KB; cách này giảm hơn 100 KB, không đổi gì cho học sinh (trang đã khai utf-8).
+- [x] Sửa trang xem thử (`scripts/build-xem-thu.mjs`): thiếu `client/noiy.js` nên khung chạy thử trắng trơn (lỗi có từ trước); thêm cả `client/chuyenve.js`.
+
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
-Thầy nghe thử trên bản xem trước Vercel (vào một trạm, bật loa). Sau đó Bước mã 2: thẻ công thức một dòng kéo được (chỉ màn bản đồ), âm nhấc/khớp thẻ đã có sẵn trong trang thử.
+Thầy xem trên bản xem trước Vercel: vào một trạm nghe âm mới. Thẻ chuyển vế chưa có trong bài nào: cần Gemini/Claude thêm vào bài Toán 7 Bài 4 (chuyển vế) hoặc Toán 8 phương trình bậc nhất, theo dòng `chuyen-ve` trong `docs/ban-do-tram/quy-tac-gemini.md`. Sau đó: âm nhấc/khớp riêng cho thẻ (hiện dùng âm chạm chung), bảng màu khái niệm trong cú pháp soạn, bộ đồ vật SVG.
 
 ## Còn lại
 - [x] Bước mã 1: bộ âm mới + phông (màn bản đồ)
-- [ ] Bước mã 2: thẻ công thức một dòng kéo được, bảng màu khái niệm trong cú pháp soạn
+- [x] Bước mã 2a: thẻ chuyển vế kéo được
+- [ ] Bước mã 2b: đưa thẻ chuyển vế vào bài thật; bảng màu khái niệm trong cú pháp soạn
 - [ ] Bước mã 3: bộ ~30 đồ vật SVG (`public/vat/`)
 - [ ] Học thử một trạm mỗi khối
 
@@ -44,6 +50,7 @@ Thầy nghe thử trên bản xem trước Vercel (vào một trạm, bật loa)
 - `hoc-cung-cherry/client/chat.css` (chỗ dùng `--nd-phong`)
 
 ## Cách kiểm tra
+Thẻ chuyển vế: `node scripts/build-xem-thu.mjs`, mở `xem-thu/index.html` qua máy chủ tĩnh, dán khối `egin{baichat}…\hinhrieng{\hinhmau{chuyen-ve}{pt=2x-7=x+5}}\lamhinh{…}{…}{…}…\end{baichat}`, Chạy thử. Đã thử ở 390 px: chạm +2x thì nhắc, kéo −7 sang phải thành +7, kéo +x sang trái thành −x, Kiểm tra hiện Nghiệm: x = 12. `npm test` 392 đạt; app.html 901,9 KB.
 Bộ âm: trong app nạp `/am-ban-do.js`: `AMBD.on()` sai ở màn đăng nhập và bài Bài mẫu tự luận, đúng ở `#theory`; bóng thoại 9 chữ kêu 9 âm tiết; tên âm lạ thì kêu âm cũ.
 Phông theo màn: đo trong app (390×844): lý thuyết trạm Nunito 600, câu lấy sao (bd-choi) Nunito, Ôn tập/Thi đấu/Bài mẫu tự luận LM Sans 400.
 Đổi phông: `node scripts/build-app.mjs` + `npm test` (387 đạt); app.html 1 029 501 byte (1005,4 KB; ngân sách test 1006 KB): còn ~0,6 KB, tính năng mới phải tách file riêng (dưới 1005 KB); dựng màn bài mẫu trong app ở 390×844: bong bóng, phương án, phản hồi, thẻ hiện Nunito 600, đủ dấu. Chưa đăng nhập được bằng tài khoản thử trên `next dev` FAKE_DB nên chưa xem bài thật; thầy xem trên bản xem trước Vercel của PR.

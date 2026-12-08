@@ -1289,6 +1289,28 @@ function theGopFields(source, error) {
 }
 HINH_B.set('phan-loai', phanLoaiFields).set('dien-tich', dienTichFields); // nhóm E: \lamhinh + chọn → Kiểm tra như nhóm B
 HINH_B.set('the-gop', theGopFields); // trò Thẻ gộp trong trạm (client/thegop.js)
+// Chuyển vế (client/chuyenve.js, 08/12/2026, thầy chốt "Chơi mà học": công thức thành đồ chơi, chỉ ở màn bản đồ).
+//   \hinhmau{chuyen-ve}{pt=2x-7=x+5}   — phương trình bậc nhất một ẩn, mỗi vế 1–4 hạng tử hệ số nguyên, nghiệm nguyên.
+//   Em kéo (hoặc chạm) thẻ sang vế kia, thẻ tự đổi dấu; xong khi hạng tử có ẩn ở vế trái, số ở vế phải; máy hiện gộp và nghiệm.
+//   \nhac{dung-cho}{…}: lời nhắc khi em chuyển thẻ đã ở đúng vế.
+export function cvHangTu(ve) {
+  const t = String(ve ?? '').replace(/\s+/g, '').replace(/−/g, '-'), ms = [...t.matchAll(/([+-]?)(\d*)([a-z]?)/g)].filter(m => m[0]);
+  if (!t || ms.map(m => m[0]).join('') !== t || ms.some(m => !m[2] && !m[3] || m[0] === m[1] || ms.indexOf(m) && !m[1])) return null;
+  const out = ms.map(m => ({ c: (m[1] === '-' ? -1 : 1) * (m[2] ? +m[2] : 1), v: m[3] }));
+  return out.some(h => !h.c) ? null : out;
+}
+function chuyenVeFields(source, error) {
+  const p = { the: [], c: [], v: [], ve: [], nhacKhoa: ['dung-cho'] }, m = /^pt\s*=\s*\$?([^$]*)\$?$/.exec(source.trim());
+  const ves = m ? m[1].split('=').map(cvHangTu) : [];
+  if (ves.length === 2 && ves.every(h => h && h.length < 5)) ves.forEach((hs, k) => hs.forEach(h => { p.c.push(h.c); p.v.push(h.v); p.ve.push(k); p.the.push(String(p.the.length)); }));
+  const bien = [...new Set(p.v.filter(Boolean))], sg = i => (p.ve[i] ? -1 : 1);
+  p.bien = bien[0];
+  p.a = p.c.reduce((s, c, i) => s + (p.v[i] ? c * sg(i) : 0), 0); p.b = p.c.reduce((s, c, i) => s - (p.v[i] ? 0 : c * sg(i)), 0);
+  if (bien.length !== 1 || !p.a || p.b % p.a || p.c.every((c, i) => !p.v[i] === !!p.ve[i]))
+    error('Hình chuyen-ve: pt= là phương trình bậc nhất một ẩn, nghiệm nguyên, mỗi vế ≤ 4 hạng tử (vd pt=2x-7=x+5)');
+  return p;
+}
+HINH_B.set('chuyen-ve', chuyenVeFields); // thẻ chuyển vế (client/chuyenve.js)
 // Ba trò trong trạm (02/12/2026, k8-b1): lật thẻ tìm cặp, ai nói sai, két sắt tiếp sức.
 const troFields = (ten, keys, source, error) => {
   const out = [];

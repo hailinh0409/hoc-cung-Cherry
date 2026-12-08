@@ -117,6 +117,8 @@ hac{thẻ trái}{…}`. **Dùng cho dạng tính rồi ghép** (điều kiện �
 | `ket-sat` Két sắt | `cau=câu hỏi|đáp số|nhiễu, nhiễu; cau=…` | 2–4 câu; mỗi câu ≤ 34 kí tự; hai số nhiễu là lỗi thật |
 | `phan-loai` Phân loại | `o=Nhãn: thẻ, thẻ; o=Nhãn ô bẫy:` | 2–7 ô; 1–8 thẻ; nhãn ≤ 16, thẻ ≤ 12 kí tự; số thập phân thì ngăn thẻ bằng `|` |
 | `the-gop` Thẻ gộp | `the=3x^2y, 2xy^2, 5x^2y` | đơn thức đồng dạng (lớp 7–8) |
+| `chuyen-ve` Chuyển vế | `pt=2x-7=x+5` | phương trình bậc nhất một ẩn, mỗi vế ≤ 4 hạng tử hệ số nguyên, nghiệm nguyên (lớp 7–8); em kéo/chạm thẻ qua dấu =, thẻ tự đổi dấu; `
+hac{dung-cho}{…}` khi em chuyển thẻ đã đúng vế. Chỉ dùng trong bài trên bản đồ |
 | `tinh-buoc` Tính từng bước | `bt=12+3*(8-2)^2` | 1–8 phép; nhân `*`, chia `:`; `\nhac{ngoac|mu|nhan|trai}` |
 | `luy-thua`, `tap-hop`, `tia-so`, `truc-so`, `luoi`, `doi-xung`, `hinh-hoc`, `dien-tich`, `cot-doc`, `hang-lop`, `chon-chu`, `dang-thuc`, `bieu-do`, `toa-do`, `tap-nghiem` | **xem cu-phap.md**, chép đúng tham số | Không bịa tham số không có trong cu-phap.md |
 

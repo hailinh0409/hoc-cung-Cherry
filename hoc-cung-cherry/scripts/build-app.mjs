@@ -13,13 +13,15 @@ const strip = s => s.replace(/^import .*$\n?/gm, '').replace(/^export (default )
 // JS chỉ bỏ khoảng trắng: nén cú pháp đổi "function f" trong khối thành "let f=function" (mất tên toàn cục) nên không dùng. CSS nén đầy đủ.
 const TARGET = ['chrome64', 'safari12'];
 const SIDES = (v) => { const p = v.trim().split(/\s+/); const [t, r = t, b = t, l = r] = p; return `top:${t};right:${r};bottom:${b};left:${l}`; };
+// charset utf8 (08/12/2026): giữ chữ Việt nguyên dạng thay vì \uXXXX: app.html gốc 1006,6 → 902 KB, máy yếu đọc nhanh hơn
+// (trang đã khai <meta charset="utf-8">; tests/may-cu.test.mjs hạ cấp lại cũng với charset utf8).
 function oldPhones(html) {
   html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => {
     let out = transformSync(c, { loader: 'css', target: TARGET, minify: true }).code;
     out = out.replace(/(^|[;{\s])inset\s*:\s*([^;}!]+)(!important)?/g, (_, pre, v, imp) => pre + SIDES(v).split(';').map(x => x + (imp || '')).join(';'));
     return `<style>${out}</style>`;
   });
-  return html.replace(/<script>([\s\S]*?)<\/script>/g, (_, c) => `<script>${transformSync(c, { loader: 'js', target: TARGET, minifyWhitespace: true }).code}</script>`);
+  return html.replace(/<script>([\s\S]*?)<\/script>/g, (_, c) => `<script>${transformSync(c, { loader: 'js', target: TARGET, minifyWhitespace: true, charset: 'utf8' }).code}</script>`);
 }
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('Không tìm thấy đoạn cần thay: ' + a.slice(0, 60)); return s.replace(a, () => b); };
 
