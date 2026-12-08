@@ -61,3 +61,5 @@ Mở trang thử trên điện thoại, bật loa, bấm từng nút Cũ/Mới. 
 - iPhone: AudioContext chỉ mở sau lần chạm đầu; rung (`navigator.vibrate`) không có trên iPhone.
 
 08/12/2026, xem trên bản Cloudflare chạy ở máy (`npm run db:local`, `npm run build:cf`, `wrangler dev`): đăng nhập Học sinh thử, Toán khối 6, trạm 1: lời Cherry hiện Nunito 600, âm bản đồ đã tải và đang bật (AMBD.on() = true). `npm run build:cf` chạy được.
+
+08/12/2026, bản chạy thử cho thầy trên artifact: https://claude.ai/artifact/MMBPJjR7M94cWVtej5wF8Y (dựng bằng `node scripts/build-app.mjs && node scripts/build-artifact.mjs <thư mục bài thử>`; khối 7 Bài 1 thay bằng bài thử "Chơi thử: thẻ chuyển vế", chỉ có trong artifact, không vào ngân hàng bài). Sửa scripts/build-artifact.mjs cho chạy lại được (thiếu hình mẫu tách, avatar, lib/cherry-vang.js).
