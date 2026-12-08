@@ -527,9 +527,11 @@ export function renderChatLesson(root, topic, options = {}) {
   const buoc = !!options.buoc; // màn theo bước thay cho chat cuộn
   const saved = storage.read();
   let visits = saved?.visits.slice(0, screens.length) || [];
-  // Câu lấy sao không lưu lại: mở lại trạm thì làm lại từ câu đầu (phần học vẫn giữ)
+  // Câu lấy sao: mở lại trạm thì làm lại từ câu đầu (phần học vẫn giữ), trừ khi đúng lượt câu đang làm dở
+  // (options.saoId: client/tram.js giữ nguyên bộ câu của lượt; sửa 08/12/2026, Back/tắt app giữa lúc làm câu lấy sao không mất bài)
   const firstSao = screens.findIndex(sc => sc.type === 'sao');
-  if (firstSao >= 0 && visits.length > firstSao) visits = visits.slice(0, firstSao);
+  const cungLuot = !!options.saoId && saved?.saoId === options.saoId;
+  if (firstSao >= 0 && visits.length > firstSao && !cungLuot) visits = visits.slice(0, firstSao);
   if (options.fresh) { visits = []; storage.write(null); } // học lại từ đầu (sai hết câu lấy sao)
   let complete = Boolean(saved?.complete && visits.length === screens.length);
   // màn giới thiệu: chỉ khi vào trạm từ đầu (đang học dở thì vào thẳng màn đang học)
@@ -607,7 +609,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const backAction = (id, label) => `<button type="button" class="chat-action chat-back" data-${id}>‹ ${text(label)}</button>`;
   const activeScreen = () => screens[visits.length - 1];
   const setTitle = p => { focusedPart = p; if (!buoc) current.textContent = partLabel(p); };
-  const save = () => storage.write({ visits, complete });
+  const save = () => storage.write({ visits, complete, saoId: options.saoId || '' });
   const scrollNow = (node, animation = true) => {
     // vạch chia phần bị ẩn trong trạm (display:none, không có vị trí): cuộn tới lượt ngay sau nó
     while (node && node !== 'end' && !node.getClientRects().length) node = node.nextElementSibling || 'end';

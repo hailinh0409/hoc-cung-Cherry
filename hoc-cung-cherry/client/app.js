@@ -319,12 +319,13 @@ const G0=k=>k===CHUYEN_TOAN?SPECIAL_GRADE:GRADES.find(g=>g.k===k)||GRADES[0];
 const level=xp=>Math.floor(Math.sqrt((xp||0)/60))+1;
 const lvBounds=l=>[60*(l-1)**2,60*l**2];
 
+const BK_NHA=['intro','login','subj']; // màn "nhà": nút Back thoát app như thường (bkChan, gần flushMine)
 function show(id){$('#theory')?.classList.remove('nd-latex'); // bmShow gắn lại: tự luận giữ phông LaTeX (client/head.html)
   const gs=document.getElementById('gvSua');if(gs)gs.outerHTML=''; // nút Sửa trạm (client/gv.js gvSuaNut) chỉ có trong trạm đang xem
-  $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const g=curK?G0(curK):GRADES[0];
+  $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(!BK_NHA.includes(id))bkChan();const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
   const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700)}
-function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');typeset($('#panel'))}
+function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');bkChan();typeset($('#panel'))}
 const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}
 
@@ -1862,6 +1863,29 @@ function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)retur
 function flushMine(keepalive){if(syncT){clearTimeout(syncT);syncT=null;pushMine(keepalive)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushMine(true)});
 window.addEventListener('pagehide',()=>flushMine(true));
+/* ---------- Nút Back của điện thoại (sửa 08/12/2026: học sinh Android bấm Back là thoát app, mất bài đang làm) ----------
+   App một trang nên trình duyệt không biết các màn bên trong: Back rời trang luôn. Nay giữ một mục "chặn" trong lịch sử
+   (history.pushState {cherry:1}) khi em đang ở màn trong hoặc có hộp thoại. Bấm Back thì trình duyệt bỏ mục chặn (popstate),
+   app tự bấm nút quay lại/đóng của màn đang hiện rồi đặt lại mục chặn. Ở trang chủ (subj) không chặn: Back thoát app như thường.
+   Làm bài (màn play): Back mở hộp "Thoát?" như nút ✕; Back lần nữa = "Làm tiếp". iPhone vuốt quay lại cũng đi qua đây. */
+const bkHien=el=>!!el&&el.getClientRects().length>0;
+function bkChan(){try{if(!(history.state||{}).cherry)history.pushState({cherry:1},'')}catch(e){}}
+function bkLam(){let b;
+  if($('#ovl').classList.contains('on')){
+    // nút thoát hộp thoại; hộp chỉ có một nút (Tuyệt!, Đã hiểu…) thì bấm nút đó
+    const bs=$$('#panel button').filter(bkHien);
+    b=bs.find(x=>/^(Làm tiếp|Đóng|Hủy|Huỷ|Quay lại|Để sau|Bỏ qua|Về)/.test(x.textContent.trim()+x.getAttribute('aria-label')))||!$('#go')&&bs.length<2&&bs[0];
+    if(b)return b.click();
+    // màn giới thiệu lượt làm bài (nút Bắt đầu): thoát như nút ✕, chưa làm câu nào
+    if($('#go')){closeOvl();$('#quit').click();b=$('#q1');if(b)b.click()}
+    return}
+  const scr=$('.scr.on');if(!scr||BK_NHA.includes(scr.id))return;
+  // nút trong màn, theo thứ tự ưu tiên; [data-bn]: thẻ Cá nhân, Cửa hàng… không có nút quay lại thì về màn Học vừa rời
+  for(const s of['.bt-sheet:not([hidden]) .bt-x','#quit','[aria-label^="Đóng"]','[aria-label="Quay lại"]','[data-bn]'])
+    if(b=[...scr.querySelectorAll(s)].find(x=>bkHien(x)&&x.dataset.bn!==scr.id))return b.click();
+  if(ACC)subjects()}
+window.addEventListener('popstate',e=>{if((e.state||{}).cherry)return; // đi tới (Forward): không làm gì
+  try{bkLam()}catch(e){}if($('#ovl').classList.contains('on')||!BK_NHA.includes(($('.scr.on')||{}).id))bkChan()});
 function mergeP(d){const m0=P.matches||0;
   if(d.thd)P.thd={...d.thd,...(P.thd||{})}; // bài đã học lý thuyết cùng Cherry (gộp hai máy)
   if(d.tq)P.tq={...d.tq,...(P.tq||{})}; // trạm đã đi qua với 0 sao
