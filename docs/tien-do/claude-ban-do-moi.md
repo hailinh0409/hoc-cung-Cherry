@@ -104,4 +104,8 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
      - [x] Tính hợp lí với số hữu tỉ — `hoc-7-1-hl.html` (SGK trang 10–12: Ví dụ 1, Luyện tập 4)
      - [x] Giải bài toán thực tiễn với số hữu tỉ — `hoc-7-1-tt.html` (SGK trang 10–13: Ví dụ 4, Vận dụng 1, bài 1.11)
      - [x] Tính lũy thừa của số hữu tỉ — `hoc-7-1-lt1.html` (SGK trang 16–17: HĐ1–3, Ví dụ 1)
-     - [ ] 3 trạm lũy thừa còn lại · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
+     - [x] Nhân, chia hai lũy thừa cùng cơ số — `hoc-7-1-lt2.html`
+    - [x] Tính lũy thừa của lũy thừa — `hoc-7-1-lt3.html`
+    - [x] Rút gọn biểu thức có lũy thừa — `hoc-7-1-lt4.html`
+    - [ ] 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
+    - Quy tắc thầy chốt 09/12/2026: màn học không nhắc SGK, không ghi nhãn kiểu "Ví dụ 2", "HĐ", "Luyện tập", không dùng nguyên số liệu của sách; đã gỡ hết ở các màn cũ.
