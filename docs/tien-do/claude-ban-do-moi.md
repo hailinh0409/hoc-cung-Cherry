@@ -12,6 +12,7 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 
 ## Quyết định đã chốt với thầy
 - 08/12/2026: mỗi khối chọn 1 kiểu bài, làm thử trên artifact trước khi chạy trên app. Màn tối giản, từ trên xuống: 1. thanh tiến trình · 2. Cherry + bóng thoại · 3. phần thao tác · 4. nút điều hướng.
+- Phông kí hiệu Toán và dấu căn kiểu SGK: thầy để sau (08/12/2026). Đã có trang so sánh https://claude.ai/artifact/JSby7XciRivCRjmFrdbV76 (đề xuất M PLUS Rounded 1c; dấu căn vẽ bằng SVG, cú pháp dự kiến `√{…}`); chưa đưa vào app hay bản thử.
 - Còn chờ 3 câu ở mục 11 của bản thiết kế.
 
 ## Đã xong (đã commit)
