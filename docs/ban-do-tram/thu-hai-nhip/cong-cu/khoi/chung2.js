@@ -40,3 +40,32 @@ const trucT=P=>r1(giao(P.A,chanVG(P.A,P.B,P.C),P.B,chanVG(P.B,P.A,P.C)));
 // ba dáng tam giác cho các bài đường đặc biệt; tenTG(): tên đỉnh ngẫu nhiên và chữ cho điểm phụ không trùng
 const TAS=[TA,{A:[176,28],B:[36,182],C:[266,182]},{A:[132,30],B:[40,180],C:[262,166]}];
 const tenTG=()=>{const T=pick(['ABC','MNP','DEF','PQR','ABC']),con='MHDEKINPQFGO'.split('').filter(c=>!T.includes(c));return{T,ten:{A:T[0],B:T[1],C:T[2]},con}};
+// ---------- hình khối (phối cảnh xiên) ----------
+const NET=(c,dx=0,dy=0,k=22)=>c.map(([x,y])=>`<rect x="${dx+x*k}" y="${dy+y*k}" width="${k}" height="${k}" fill="#eaf3fb" stroke="var(--ink)" stroke-width="1.8"/>`).join('');
+const NETD=[[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],[[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]],[[0,0],[0,1],[1,1],[2,1],[3,1],[1,2]],[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[2,0],[0,1],[1,1],[2,1],[3,1],[0,2]]];
+const NETS=[[[0,1],[1,1],[2,1],[3,1],[1,0],[2,0]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[2,0],[3,0],[1,1],[3,1]],[[0,1],[1,1],[2,1],[1,0],[1,2],[2,2]]];
+// ba hình khai triển (1)(2)(3) cạnh nhau
+const baNet=L=>svgH(L.map((c,i)=>{const W=Math.max(...c.map(p=>p[0]))+1,H=Math.max(...c.map(p=>p[1]))+1,k=Math.min(22,88/W),dx=i*100+(100-W*k)/2,dy=30+(88-H*k)/2;return NET(c,dx,dy,k)+chu([i*100+50,150],'('+(i+1)+')')}).join(''),165);
+// hình hộp: o.dinh = true ghi tên đỉnh; o.so = {dai, rong, cao}; o.lp = lập phương
+function veHop(o={}){const w=o.lp?110:150,h=o.lp?110:85,ex=o.lp?55:60,ey=o.lp?-40:-38,x0=o.lp?65:45,y0=180;
+ const A=[x0,y0],B=[x0+w,y0],C=[x0+w+ex,y0+ey],D=[x0+ex,y0+ey],up=p=>[p[0],p[1]-h],[A1,B1,C1,D1]=[A,B,C,D].map(up);
+ let s=`<path class="ln" d="M${A}L${B}L${C}L${C1}L${D1}L${A1}Z M${A1}L${B1}L${C1} M${B}L${B1}" stroke-linejoin="round" fill="#eaf3fb" fill-opacity=".5"/>`+`<path class="ln" d="M${D}L${A} M${D}L${C} M${D}L${D1}" stroke-dasharray="5 4"/>`;
+ if(o.cheo)s+=`<path class="ln" d="M${A}L${C1}" style="stroke:${MAU.do}"/>`;
+ if(o.dinh){const t=o.ten||['A','B','C','D'];s+=chuO(A,14,225,t[0])+chuO(B,14,315,t[1])+chuO(C,14,330,t[2])+chuO(D,13,135,t[3])+chuO(A1,14,135,t[0]+"'")+chuO(B1,14,150,t[1]+"'")+chuO(C1,14,45,t[2]+"'")+chuO(D1,14,100,t[3]+"'")}
+ const so=o.so||{};if(so.dai!=null)s+=chu([(A[0]+B[0])/2,y0+16],so.dai,{cls:'sd'});if(so.rong!=null)s+=chu([(B[0]+C[0])/2+16,(B[1]+C[1])/2+8],so.rong,{cls:'sd'});if(so.cao!=null)s+=chu([A[0]-16,y0-h/2],so.cao,{cls:'sd'});
+ return svgH(s,200)}
+// lăng trụ đứng đáy tam giác (o.tu = đáy tứ giác)
+function veLT(o={}){const h=o.h||95,y0=182;let Bd=o.tu?[[45,y0],[175,y0],[250,y0-45],[140,y0-45]]:[[55,y0],[195,y0],[228,y0-58]];const up=p=>[p[0],p[1]-h],T=Bd.map(up);
+ let s=`<path class="ln" d="M${T.join('L')}Z" fill="#eaf3fb" fill-opacity=".6" stroke-linejoin="round"/>`;
+ if(o.tu)s+=`<path class="ln" d="M${Bd[0]}L${Bd[1]}L${Bd[2]} M${Bd[0]}L${T[0]} M${Bd[1]}L${T[1]} M${Bd[2]}L${T[2]}"/><path class="ln" d="M${Bd[2]}L${Bd[3]}L${Bd[0]} M${Bd[3]}L${T[3]}" stroke-dasharray="5 4"/>`;
+ else s+=`<path class="ln" d="M${Bd[0]}L${Bd[1]}L${Bd[2]} M${Bd[0]}L${T[0]} M${Bd[1]}L${T[1]} M${Bd[2]}L${T[2]}"/><path class="ln" d="M${Bd[2]}L${Bd[0]}" stroke-dasharray="5 4"/>`;
+ if(o.toDay)s=`<path d="M${T.join('L')}Z" fill="${MAU.vang}" fill-opacity=".35"/><path d="M${Bd.join('L')}Z" fill="${MAU.vang}" fill-opacity=".25"/>`+s;
+ if(o.toBen)s=`<path d="M${Bd[0]}L${Bd[1]}L${T[1]}L${T[0]}Z" fill="${MAU.lam}" fill-opacity=".25"/>`+s;
+ const so=o.so||{};if(so.h!=null)s+=chu([Bd[0][0]-16,y0-h/2],so.h,{cls:'sd'});if(so.a!=null)s+=chu([(Bd[0][0]+Bd[1][0])/2,y0+15],so.a,{cls:'sd'});if(so.b!=null)s+=chu([(Bd[1][0]+Bd[2][0])/2+16,(Bd[1][1]+Bd[2][1])/2+6],so.b,{cls:'sd'});if(so.c!=null)s+=chu([(T[0][0]+T[2][0])/2-4,(T[0][1]+T[2][1])/2-10],so.c,{cls:'sd'});
+ if(o.dinh){const t=o.tu?['A','B','C','D']:['A','B','C'];Bd.forEach((p,i)=>{s+=chuO(p,14,[225,315,330,135][i],t[i])+chuO(T[i],14,[135,150,45,100][i],t[i]+"'")})}
+ return svgH(s,200)}
+// khai triển lăng trụ tam giác: ba hình chữ nhật thành hàng, hai tam giác. kieu: 0 đúng (hai phía), 1 sai (cùng phía), 2 sai (thiếu một mặt bên)
+function netLT(kieu,dx=0){const k=26,y=60,h=40,n=kieu===2?2:3;let s='';for(let i=0;i<n;i++)s+=`<rect x="${dx+i*k}" y="${y}" width="${k}" height="${h}" fill="#eaf3fb" stroke="var(--ink)" stroke-width="1.8"/>`;
+ const tr=(x,up)=>`<path d="M${dx+x} ${up?y:y+h}l${k/2} ${up?-22:22}l${k/2} ${up?22:-22}Z" fill="#fbecc9" stroke="var(--ink)" stroke-width="1.8"/>`;
+ s+=kieu===1?tr(0,1)+tr(2*k,1):tr(k,1)+tr(k,0);return s}
+const baNetLT=ord=>svgH(ord.map((kk,i)=>netLT(kk,i*100+11)+chu([i*100+50,150],'('+(i+1)+')')).join(''),165);
