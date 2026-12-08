@@ -12,3 +12,10 @@ function haiTGso(s1,s2,o={}){const [b1,c1]=gocTuCanh(s1.BC,s1.CA,s1.AB),[b2,c2]=
 function veDieu(o={}){const A=[40,110],C=[262,110],xb=o.xb||R(105,150),hb=o.hb||R(62,80),B=[xb,110-hb],D=[xb,110+hb],cnh=o.canh===undefined?{AB:1,CB:2}:o.canh,cnh2=o.canh2===undefined?{AB:1,CB:2}:o.canh2;
  const t1={P:{A,B,C},ten:{A:'A',B:'B',C:'C'},canh:cnh,goc:o.goc||{}},t2={P:{A,B:D,C},ten:{A:'A',B:'D',C:'C'},canh:cnh2,goc:o.goc2||{},an:['A','C']};
  return veTGs([t1,t2],220).replace('</svg>',(o.them||'')+'</svg>')}
+// một tam giác, tên ngẫu nhiên
+const TENS=['ABC','MNP','DEF','HIK','XYZ','PQR'];
+function motTG(o={}){const T=o.ten||pick(TENS),ten={A:T[0],B:T[1],C:T[2]},gB=o.gB||R(48,72),gC=o.gC||R(40,62);const t={P:tgO(gB,gC,[80,26,140,140],o.lat),ten,canh:o.canh||{},goc:o.goc||{},so:o.so};const yM=Math.max(...Object.values(t.P).map(p=>p[1]));return{hinh:veTGs([t],Math.round(yM+30)),ten,T}}
+// hai tam giác chung đỉnh O, O là trung điểm AD và BC ("hình nơ")
+function veNo(o={}){const A=[46,36],B=[46,176],O=[150,106],D=[254,176],C=[254,36];const t1={P:{A:O,B:A,C:B},ten:{A:'O',B:'A',C:'B'},canh:o.canh||{AB:1,CA:2},goc:o.goc||{},an:['A']},t2={P:{A:O,B:D,C:C},ten:{A:'O',B:'D',C:'C'},canh:o.canh||{AB:1,CA:2},goc:o.goc2||o.goc||{},an:['A']};
+ return veTGs([t1,t2],210).replace('</svg>',chu([150,78],'O')+'</svg>')}
+const g=(X,Y,Z)=>`«${X}${Y}${Z}»`;

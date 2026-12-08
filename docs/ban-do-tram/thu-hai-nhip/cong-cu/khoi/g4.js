@@ -1,0 +1,27 @@
+const QT='**Góc – cạnh – góc (g.c.g):** nếu một cạnh và **hai góc kề** của tam giác này bằng một cạnh và hai góc kề của tam giác kia thì hai tam giác đó bằng nhau.';
+const key=(p,q)=>['AB','BC','CA'].find(s=>s.includes(p)&&s.includes(q));
+const sinhDu=()=>{const co=Math.random()<.55,K=pick(['A','B','C']),[X,Y]=['A','B','C'].filter(x=>x!==K),canh={[key(X,Y)]:1},goc=co?{[X]:{mau:'do'},[Y]:{mau:'lam'}}:{[pick([X,Y])]:{mau:'do'}},h=haiTG({canh,goc});
+ return{loai:'chon',hinh:h.hinh,hoi:'Cạnh cùng số gạch bằng nhau, góc cùng màu bằng nhau. Hai tam giác có bằng nhau theo g.c.g không?',opts:co?['Có: một cạnh và hai góc kề','Không: thiếu một cạnh','Không: phải có ba góc']:['Chưa đủ: mới có một góc kề','Có: theo g.c.g','Có: theo c.g.c'],sai:co?['','g.c.g chỉ cần một cạnh.','Hai góc kề là đủ.']:['','g.c.g cần **hai** góc kề.','c.g.c cần hai cạnh.'],khen:'Đúng!',ly:QT}};
+const sinhThieu=()=>{const T=pick(['DEF','MNP','HIK']),tu={A:T[0],B:T[1],C:T[2]},c=pick(['AB','BC','CA']),[X,Y]=c.split(''),Z=['A','B','C'].find(x=>!c.includes(x)),d=s=>s.split('').map(x=>tu[x]).join('');
+ return{loai:'chon',hoi:`ΔABC và Δ${T} có ${c} = ${d(c)}, «${X}» = «${tu[X]}». Thêm điều kiện nào để ΔABC = Δ${T} theo g.c.g?`,opts:[`«${Y}» = «${tu[Y]}»`,`«${Z}» = «${tu[Z]}»`,`${X}${Z} = ${d(X+Z)}`],sai:['',`«${Z}» không kề cạnh ${c}.`,'Thêm cạnh là trường hợp c.g.c, không phải g.c.g.'],khen:'Đúng!',ly:`Hai góc kề ${c} là «${X}», «${Y}».`}};
+const DONG=['«BAC» = «DAC», «BCA» = «DCA» (giả thiết)','AC là cạnh chung','Nên ΔABC = ΔADC (g.c.g), suy ra AB = AD'];
+const HD=()=>veDieu({canh:{},canh2:{},goc:{A:{mau:'do',r:30},C:{mau:'lam',r:30}},goc2:{A:{mau:'do',r:30},C:{mau:'lam',r:30}}});
+const sinhSai=()=>{const L=DONG.slice(),i=R(0,2),S=['«BAC» = «DCA», «BCA» = «DAC» (giả thiết)','AB là cạnh chung','Nên ΔABC = ΔADC (c.g.c), suy ra AB = AD'];L[i]=S[i];
+ return{loai:'chu',hinh:HD(),chu:L,dung:i,sai:L.map((x,j)=>j===i?'':'Dòng này đúng. Tìm dòng sai.'),hoi:'Góc cùng màu bằng nhau. Chứng minh AB = AD. Chạm vào dòng sai.',khen:'Đúng!',ly:DONG.join('; ')+'.'}};
+const sinhTinh=()=>{const k=pick([0,1]),v=R(4,11);return k?dien([['AD = [0] cm']],[v],{hinh:HD(),hoi:`Góc cùng màu bằng nhau, AB = ${v} cm. Tính AD.`,kiem:kSo(v,[],'ΔABC = ΔADC (g.c.g).'),khen:'Đúng!',ly:`ΔABC = ΔADC (g.c.g) nên AD = AB = ${v} cm.`})
+ :dien([['CD = [0] cm']],[v],{hinh:veNo({canh:{AB:1},goc:{B:{mau:'lam'}},goc2:{B:{mau:'lam'}}}),hoi:`O là trung điểm AD, AB ∥ CD (nên «OAB» = «ODC» so le trong), AB = ${v} cm. Tính CD.`,kiem:kSo(v,[],'ΔOAB = ΔODC (g.c.g): OA = OD, hai góc kề bằng nhau.'),khen:'Đúng!',ly:`«OAB» = «ODC», OA = OD, «AOB» = «DOC» (đối đỉnh) nên ΔOAB = ΔODC (g.c.g), CD = AB = ${v} cm.`})};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: trong ΔABC, hai góc kề cạnh AB là?',opts:['«A» và «B»','«A» và «C»','«B» và «C»'],sai:['','C không nằm trên AB.','C không nằm trên AB.'],khen:'Đúng!',ly:'«A», «B».'})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Hai bạn cùng vẽ: đoạn BC = 5 cm, ở B dựng góc 50°, ở C dựng góc 60°; hai tia cắt nhau tại A. Hai tam giác vẽ được thế nào?',opts:['Chồng khít lên nhau','Có thể khác nhau','Không cắt nhau được'],sai:['','Hai tia đã cố định nên giao điểm A cố định.','Tổng hai góc nhỏ hơn 180° nên hai tia cắt nhau.'],khen:'Đúng! Một cạnh và **hai góc kề** là đủ.',ly:QT})},
+ {pha:1,f:()=>{const h=haiTG({canh:{BC:1},goc:{B:{mau:'do'},C:{mau:'lam'}},t2:'MNP'});return{loai:'chon',hinh:h.hinh,hoi:'Hai tam giác có một cặp cạnh bằng nhau và hai cặp góc bằng nhau. Hai góc màu nằm ở đâu?',opts:['Ở hai đầu cạnh có gạch','Đối diện cạnh có gạch','Một góc ở đầu, một góc đối diện'],sai:['','Cả hai góc chạm cạnh có gạch.','Cả hai góc chạm cạnh có gạch.'],khen:'Đúng! Vậy hai tam giác bằng nhau (g.c.g).',ly:QT}}},
+ {pha:1,f:()=>({loai:'chon',hinh:HD(),hoi:'Trong hình, góc cùng màu bằng nhau. ΔABC và ΔADC có cạnh nào bằng nhau sẵn?',opts:['AC: cạnh chung','AB và AD','BC và DC'],sai:['','Chưa biết, đó là điều cần chứng minh.','Chưa biết, đó là điều cần chứng minh.'],khen:'Đúng! Cạnh chung AC kề hai góc màu: g.c.g.',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Một cạnh và hai góc',' bằng nhau thì hai tam giác bằng nhau (g.c.g).'],hoi:'Gọi tên. Điền chỗ trống.',opts:['kề','đối','bất kì'],sai:['','Góc đối không dùng trong g.c.g.','Phải là hai góc kề.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>({loai:'chon',hinh:HD(),hoi:'Cherry chứng minh AB = AD theo ba bước. Chọn thứ tự đúng.',opts:[DONG.join(' → '),[DONG[2],DONG[0],DONG[1]].join(' → '),[DONG[1],DONG[2],DONG[0]].join(' → ')],sai:['','Kết luận để **cuối**.','Nêu đủ góc, cạnh trước khi kết luận.'],khen:'Đúng!',ly:QT})},
+ {pha:4,f:sinhDu},
+ {pha:4,f:sinhThieu},
+ {pha:4,f:sinhSai},
+ {pha:4,f:sinhTinh},
+ {pha:4,f:()=>({loai:'chon',hoi:'Minh viết: "ΔABC và ΔDEF có BC = EF, «B» = «E», «A» = «D» nên bằng nhau (g.c.g)". Bạn Lan sửa thế nào là chuẩn nhất?',opts:['Tính «C» = «F» (tổng ba góc) rồi dùng g.c.g với cạnh BC','Minh đúng, không cần sửa','Phải dùng c.c.c'],sai:['','«A» không kề BC, phải đổi sang góc kề trước.','Không có đủ ba cạnh.'],khen:'Đúng! «C» = 180° − «A» − «B» = «F».',ly:QT})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Có hai góc bằng nhau mà góc không kề cạnh: dùng tổng ba góc','tính góc kề còn lại.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['180° để','90° để','360° để'],sai:['','Tổng ba góc tam giác là 180°.','Tổng ba góc tam giác là 180°.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhDu},{pha:5,f:sinhThieu}];
+const SAO=[{pha:6,f:sinhDu},{pha:6,f:sinhSai},{pha:6,f:sinhTinh},{pha:6,f:sinhThieu}];
