@@ -26,6 +26,8 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 
 - [x] Khuôn học 6–9: 151 bài gom vào 11 khuôn, mỗi khuôn một kịch bản trạm, bảng tra từng bài, 6 câu thầy cần chốt — `docs/ban-do-tram/khuon-hoc.md`, `khuon-hoc-bang-tra.md`; báo cáo artifact https://claude.ai/artifact/K7pr7wWmkikZnGVdM29sN8
 
+- [x] Bản thử bản đồ dạng lưới ô (Toán 7 chương II–IV, mỗi chương một trang vuốt ngang, mỗi bài một hàng ô + rương, ô đỏ học tiếp, ô khóa, Vượt bài / Vượt chương giả lập) — `docs/ban-do-tram/thu-hai-nhip/luoi-o.html`; artifact https://claude.ai/artifact/2nUKFYyviqZAbgeQsmHskC
+
 ## Đang làm dở
 - Không có.
 

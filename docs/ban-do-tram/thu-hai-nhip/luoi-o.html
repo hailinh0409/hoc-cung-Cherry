@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ lưới ô</title>
+<meta name="claude:search" content="Bản thử màn bản đồ học Toán 7 dạng lưới ô như màn chọn màn của game: mỗi chương một trang vuốt ngang, mỗi bài một hàng ô trạm có sao và rương, ô kế tiếp nổi bật, ô chưa tới bị khóa, có nút Vượt bài và Vượt chương.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: màn chọn màn của một game, Cherry chỉ đường.
+   IDEA: thấy cả chương trên một màn mà vẫn biết bước tiếp theo.
+   PICTURE: lưới ô bo tròn như viên kẹo, sao vàng dưới mỗi ô, rương cuối mỗi hàng.
+   COLOUR and TYPE: xanh lá bản đồ, đỏ cherry cho ô đang học, vàng cho ô xong; Nunito như màn bản đồ hiện nay.
+   LAYOUT: một cột cỡ điện thoại; mỗi chương một trang vuốt ngang; mỗi bài một hàng. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eaf6ef,#0f2a24);--page:light-dark(#f6fbf8,#133229);--card:light-dark(#ffffff,#1b3d33);--ink:light-dark(#12313a,#eef7f3);--mute:light-dark(#5b7680,#9dbbb1);
+--line:light-dark(#d5e9dd,#2a5246);--green:#2fb787;--green2:#1f8a63;--red:#ef3b55;--red2:#b81a37;--gold:#f2b705;--gold2:#c99a08;--lock:light-dark(#e9e1cd,#2c3f38);--lock2:light-dark(#d2c49f,#22332d);--out:light-dark(#d4e6dc,#081813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 15px/1.4 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+@media(min-width:600px){body{background:var(--out);min-height:100vh;display:grid;place-items:center}.app{width:410px;height:min(860px,96vh);border-radius:30px;box-shadow:0 24px 60px #0b455533}}
+/* đầu trang: tên chương, sao, vượt chương */
+.head{padding:12px 14px 6px;background:var(--green);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--green2)}
+.hrow{display:flex;align-items:center;gap:8px}
+.nb{width:38px;height:38px;border:0;border-radius:12px;background:#ffffff2e;color:#fff;display:grid;place-items:center;flex:none;font-size:22px;line-height:1}
+.nb:disabled{opacity:.35;cursor:default}
+.ht{flex:1;text-align:center}
+.ht small{display:block;font-size:12px;opacity:.9;letter-spacing:.04em}
+.ht b{display:block;font-size:17px;font-weight:900;line-height:1.2}
+.hsub{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sum{background:#ffffff2e;border-radius:99px;padding:3px 10px;font-size:14px}
+.vc{border:0;border-radius:99px;background:#fff;color:var(--green2);font-weight:900;font-size:14px;padding:6px 12px;box-shadow:0 3px 0 #0002;display:flex;align-items:center;gap:5px}
+.vc svg{width:15px;height:15px}
+.vc.xong{background:#ffffff40;color:#fff;box-shadow:none;cursor:default}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff66}.dots i.on{background:#fff;width:18px;border-radius:5px}
+/* các trang chương vuốt ngang */
+.pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:none;width:100%;scroll-snap-align:start;overflow-y:auto;padding:12px 12px 90px;display:flex;flex-direction:column;gap:14px}
+/* một bài = một hàng */
+.bai{background:var(--page);border:2px solid var(--line);border-radius:22px;padding:10px 10px 12px}
+.bh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bh .so{flex:none;background:var(--green);color:#fff;border-radius:99px;padding:1px 9px;font-weight:900;font-size:13px}
+.bh .tn{flex:1;font-size:14.5px;line-height:1.25;font-weight:800}
+.vb{flex:none;border:2px solid var(--green);background:var(--card);color:var(--green2);border-radius:99px;font-weight:900;font-size:12.5px;padding:3px 9px;display:flex;align-items:center;gap:3px}
+.vb svg{width:13px;height:13px}
+.vb.xong{border-color:transparent;background:none;color:var(--mute);cursor:default}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 7px}
+/* ô trạm */
+.o{position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.o .k{width:100%;aspect-ratio:1;border-radius:17px;display:grid;place-items:center;font-weight:900;font-size:23px;color:#fff;background:var(--green);box-shadow:inset 0 -6px 0 var(--green2),0 4px 0 #0001;transition:transform .15s}
+.o:active .k{transform:translateY(2px)}
+.o.xong .k{background:radial-gradient(circle at 35% 28%,#ffe98a,var(--gold));color:#7a5200;box-shadow:inset 0 -6px 0 var(--gold2),0 4px 0 #0001}
+.o.vuot .k{background:radial-gradient(circle at 35% 28%,#d9f5ff,#7cc8ea);color:#0d4a66;box-shadow:inset 0 -6px 0 #4a9ec4,0 4px 0 #0001}
+.o.nay .k{background:var(--red);box-shadow:inset 0 -6px 0 var(--red2),0 0 0 4px #ef3b5544;animation:tho 1.6s ease-in-out infinite}
+.o.khoa .k{background:var(--lock);color:var(--lock2);box-shadow:inset 0 -5px 0 var(--lock2)}
+.o.khoa .k svg{width:22px;height:22px}
+.o .vt{position:absolute;top:-5px;right:-3px;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b87b3;display:grid;place-items:center;box-shadow:0 2px 4px #0002}
+.o .vt svg{width:14px;height:14px}
+.o .cher{position:absolute;left:-9px;top:-15px;width:38px;height:38px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #0003)}
+.st{display:flex;gap:1px;height:14px}
+.st svg{width:12px;height:12px}
+.st .on{fill:var(--gold);stroke:var(--gold2)}.st .off{fill:var(--line);stroke:none}
+.o.moi .k{animation:noi .7s}
+.o.rung .k{animation:rung .4s}
+/* rương */
+.o.ruong .k{background:none;box-shadow:none}
+.o.ruong svg.ch{width:78%;height:78%}
+.o.ruong small{font-size:11px;color:var(--mute);font-weight:800}
+/* chú giải */
+.chu{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:12px;color:var(--mute);padding:2px 6px}
+.chu span{display:flex;align-items:center;gap:5px}.chu i{width:14px;height:14px;border-radius:5px;display:inline-block}
+/* tấm trượt dưới */
+.mo{position:absolute;inset:0;background:#0006;display:none;z-index:9}
+.mo.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;transform:translateY(100%);transition:transform .25s;z-index:10;box-shadow:0 -6px 24px #0003}
+.sheet.on{transform:none}
+.sheet .tag{align-self:flex-start;font-size:12px;font-weight:900;color:var(--green2);background:light-dark(#e1f5ea,#1f4a3c);border-radius:99px;padding:2px 10px}
+.sheet h3{margin:0;font-size:21px;font-weight:900;line-height:1.2}
+.sheet p{margin:0;font-weight:700;color:var(--mute);font-size:15px}
+.sheet .big{display:flex;justify-content:center;gap:4px}.sheet .big svg{width:30px;height:30px}
+.go{height:52px;border:0;border-radius:16px;background:var(--red);color:#fff;font:900 19px Nunito,sans-serif;box-shadow:0 4px 0 var(--red2)}
+.go.xanh{background:var(--green);box-shadow:0 4px 0 var(--green2)}
+.go.nhe{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;height:46px;font-size:16px}
+.gl{font-size:12.5px;color:var(--mute);text-align:center;margin:0}
+.toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#12313a;color:#fff;border-radius:14px;padding:9px 14px;font-size:14px;transition:.25s;z-index:20;max-width:88%;text-align:center;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@keyframes tho{50%{box-shadow:inset 0 -6px 0 var(--red2),0 0 0 9px #ef3b5522}}
+@keyframes noi{30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.96)}}
+@keyframes rung{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.o.nay .k,.o.moi .k,.o.rung .k{animation:none}.sheet,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="head" id="head"></div>
+ <div class="pages" id="pages"></div>
+ <div class="mo" id="mo"></div>
+ <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+ <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+{
+/* ---------- dữ liệu thật: Toán 7, khung trạm (docs/ban-do-tram/khung-tram/k7.md) ---------- */
+const CH=[
+ {ten:'Số thực',so:'II',bai:[
+  {so:5,ten:'Làm quen với số thập phân vô hạn tuần hoàn',k:'K2',tram:[['Viết phân số thành số thập phân','Chia tử cho mẫu, nhận ra hữu hạn hay vô hạn'],['Nhận ra chu kì','Tìm chu kì và viết gọn bằng dấu ngoặc'],['Làm tròn số thập phân vô hạn','Làm tròn đến hàng cho trước']]},
+  {so:6,ten:'Số vô tỉ. Căn bậc hai số học',k:'K1',tram:[['Nhận ra số vô tỉ','Phân biệt thập phân vô hạn tuần hoàn và không tuần hoàn'],['Tìm căn bậc hai số học','Tìm √a của số chính phương, biết √a ≥ 0'],['Tính căn bậc hai bằng máy tính','Bấm máy và làm tròn kết quả'],['Ước lượng căn bậc hai','Kẹp √a giữa hai số nguyên liên tiếp']]},
+  {so:7,ten:'Tập hợp các số thực',k:'K1',tram:[['Phân loại số thực','Xếp số vào ℕ, ℤ, ℚ, số vô tỉ, ℝ'],['So sánh và sắp xếp số thực','So sánh số hữu tỉ với số vô tỉ'],['Tìm giá trị tuyệt đối','Tính |x| và tìm x khi biết |x|'],['Làm tròn theo độ chính xác','Làm tròn với độ chính xác cho trước']]}]},
+ {ten:'Góc và đường thẳng song song',so:'III',bai:[
+  {so:8,ten:'Góc ở vị trí đặc biệt. Tia phân giác',k:'K6',tram:[['Nhận ra hai góc kề bù','Dùng tổng 180° để tính góc còn lại'],['Nhận ra hai góc đối đỉnh','Dùng tính chất hai góc đối đỉnh bằng nhau'],['Nhận ra tia phân giác','Kiểm tra tia nằm giữa và chia đôi góc'],['Vẽ tia phân giác','Sắp đúng các bước vẽ']]},
+  {so:9,ten:'Hai đường thẳng song song và dấu hiệu nhận biết',k:'K6',tram:[['Gọi tên các cặp góc','Chỉ ra cặp góc so le trong, đồng vị'],['Dùng dấu hiệu so le trong, đồng vị','Kết luận hai đường thẳng song song'],['Vẽ đường thẳng song song','Sắp đúng các bước vẽ bằng ê ke']]},
+  {so:10,ten:'Tiên đề Euclid. Tính chất hai đường thẳng song song',k:'K6',tram:[['Hiểu tiên đề Euclid','Qua một điểm chỉ có một đường song song'],['Dùng tính chất góc khi có song song','Suy ra góc so le trong, đồng vị bằng nhau'],['Tính góc khi có hai đường song song','Kết hợp với kề bù, đối đỉnh'],['Song song, vuông góc bắc cầu','Cùng song song hoặc cùng vuông góc với đường thứ ba']]},
+  {so:11,ten:'Định lí và chứng minh định lí',k:'K7',tram:[['Tách giả thiết và kết luận','Viết định lí dạng "Nếu… thì…"'],['Viết GT, KL bằng kí hiệu','Ghi GT, KL cho hình vẽ'],['Sắp xếp các bước chứng minh','Xếp lập luận có căn cứ']]}]},
+ {ten:'Tam giác bằng nhau',so:'IV',bai:[
+  {so:12,ten:'Tổng các góc trong một tam giác',k:'K6',tram:[['Tính góc thứ ba khi biết hai góc','Dùng tổng ba góc bằng 180°'],['Tính góc nhọn trong tam giác vuông','Hai góc nhọn cộng lại 90°'],['Phân loại tam giác theo góc','Nhọn, vuông, tù từ số đo góc']]},
+  {so:13,ten:'Hai tam giác bằng nhau. Trường hợp c.c.c',k:'K7',tram:[['Tìm phần tương ứng','Cặp đỉnh, cạnh, góc tương ứng'],['Viết kí hiệu đúng thứ tự','ΔABC = ΔMNP, đỉnh tương ứng cùng vị trí'],['Suy ra cạnh, góc từ kí hiệu','Không cần hình'],['Nhận đủ 3 cặp cạnh bằng nhau','Kể cả cạnh chung'],['Trình bày chứng minh c.c.c','"Xét… có… Do đó…"'],['Suy ra hai góc bằng nhau','Từ hai tam giác bằng nhau']]},
+  {so:14,ten:'Trường hợp c.g.c và g.c.g',k:'K7',tram:[['Nhận ra góc xen giữa','Góc tạo bởi hai cạnh đã cho'],['Dùng trường hợp c.g.c','Đủ hai cạnh và góc xen giữa'],['Nhận ra cạnh và hai góc kề','Hai góc kề với một cạnh'],['Dùng trường hợp g.c.g','Đủ một cạnh và hai góc kề'],['Chọn đúng trường hợp','c.c.c, c.g.c hay g.c.g']]},
+  {so:15,ten:'Các trường hợp bằng nhau của tam giác vuông',k:'K7',tram:[['Cạnh huyền, cạnh góc vuông','Chỉ đúng các cạnh'],['Dùng hai cạnh góc vuông','Chứng minh hai tam giác vuông bằng nhau'],['Cạnh góc vuông và góc nhọn kề','Chứng minh'],['Cạnh huyền – góc nhọn','Chứng minh'],['Cạnh huyền – cạnh góc vuông','Chứng minh']]},
+  {so:16,ten:'Tam giác cân. Đường trung trực',k:'K6',tram:[['Nhận biết tam giác cân','Cạnh bên, cạnh đáy, góc ở đỉnh, góc ở đáy'],['Tính góc trong tam giác cân','Hai góc ở đáy bằng nhau'],['Chứng minh tam giác cân','Hai cạnh hoặc hai góc bằng nhau'],['Nhận ra đường trung trực','Vuông góc tại trung điểm'],['Dùng tính chất đường trung trực','Cách đều hai đầu mút']]}]}];
+const KTEN={K1:'Khái niệm – nhận dạng',K2:'Tính với số',K6:'Tính chất hình',K7:'Chứng minh hình'};
+
+/* ---------- tiến độ giả lập: chương II xong (bài 6 học vượt), chương III đang học ---------- */
+// mỗi trạm: null = chưa học; số 1–3 = sao; 'v' = tính xong nhờ học vượt (chưa có sao)
+let P;
+function datLai(){P=CH.map(c=>c.bai.map(b=>b.tram.map(()=>null)));
+ P[0][0]=[3,3,2];P[0][1]=['v','v','v','v'];P[0][2]=[3,2,3,3];P[1][0]=[3,2,3,1];P[1][1][0]=2}
+datLai();
+const xong=v=>v!==null;
+const thuTu=[];CH.forEach((c,i)=>c.bai.forEach((b,j)=>b.tram.forEach((_,k)=>thuTu.push([i,j,k]))));
+function keTiep(){return thuTu.find(([i,j,k])=>!xong(P[i][j][k]))}
+const baiXong=(i,j)=>P[i][j].every(xong),chuongXong=i=>P[i].every((_,j)=>baiXong(i,j));
+const saoBai=(i,j)=>P[i][j].reduce((a,v)=>a+(typeof v==='number'?v:0),0);
+
+/* ---------- hình nhỏ ---------- */
+const sao=on=>`<svg viewBox="0 0 24 24"><path class="${on?'on':'off'}" stroke-width="1.5" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>`;
+const SET='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+const KHOA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
+const ruong=mo=>`<svg class="ch" viewBox="0 0 64 56" aria-hidden="true">${mo?'<path d="M8 20 14 4h36l6 16z" fill="#f2b705" stroke="#8a5a14" stroke-width="2.5"/><circle cx="32" cy="12" r="5" fill="#fff3a6"/>':'<path d="M8 22q0-14 24-14t24 14z" fill="#c98a3d" stroke="#8a5a14" stroke-width="2.5"/>'}<rect x="6" y="22" width="52" height="30" rx="4" fill="${mo?'#e0a24c':'#d99a4a'}" stroke="#8a5a14" stroke-width="2.5"/><rect x="27" y="22" width="10" height="14" rx="2" fill="#f2b705" stroke="#8a5a14" stroke-width="2"/></svg>`;
+
+/* ---------- vẽ ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let trang=1,moi=null;
+function o(i,j,k,kt){const v=P[i][j][k],nay=kt&&kt[0]===i&&kt[1]===j&&kt[2]===k;
+ let c='khoa',ben='',st='';
+ if(nay)c='nay';else if(v==='v')c='vuot';else if(xong(v))c='xong';
+ if(typeof v==='number')st=[0,1,2].map(n=>sao(n<v)).join('');else st=[0,1,2].map(()=>sao(false)).join('');
+ if(c==='vuot')ben=`<span class="vt" title="Học vượt">${SET}</span>`;
+ const lab=`Trạm ${k+1}: ${CH[i].bai[j].tram[k][0]}. `+(c==='khoa'?'Chưa mở':c==='nay'?'Học tiếp ở đây':c==='vuot'?'Đã học vượt':`${v} sao`);
+ const m=moi&&moi.join()===[i,j,k].join()?' moi':'';
+ return `<button class="o ${c}${m}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k">${c==='khoa'?KHOA:k+1}</span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${ben}<span class="st">${st}</span></button>`}
+function veTrang(i){const c=CH[i],kt=keTiep();
+ return `<section class="pg" data-p="${i}" aria-label="Chương ${c.so}">`+c.bai.map((b,j)=>{const bx=baiXong(i,j),n=b.tram.length;
+  const daVuot=P[i][j].every(v=>v==='v');
+  return `<div class="bai"><div class="bh"><span class="so">Bài ${b.so}</span><span class="tn">${esc(b.ten)}</span>${bx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+n}</span>`:`<button class="vb" data-vb="${i},${j}">${SET} Vượt bài</button>`}</div>
+   <div class="grid">${b.tram.map((_,k)=>o(i,j,k,kt)).join('')}<button class="o ruong" data-r="${i},${j}" aria-label="Rương bài ${b.so}${bx?', đã mở':''}"><span class="k">${ruong(bx)}</span><small>${bx?'Đã mở':'Rương'}</small></button></div></div>`}).join('')+
+  `<div class="chu"><span><i style="background:var(--red)"></i>Học tiếp</span><span><i style="background:var(--gold)"></i>Đã xong</span><span><i style="background:#7cc8ea"></i>Học vượt</span><span><i style="background:var(--lock)"></i>Chưa mở</span></div></section>`}
+function veDau(){const c=CH[trang],tong=P[trang].flat().reduce((a,v)=>a+(typeof v==='number'?v:0),0),toi=P[trang].flat().length*3,cx=chuongXong(trang);
+ $('#head').innerHTML=`<div class="hrow"><button class="nb" id="lui" aria-label="Chương trước" ${trang?'':'disabled'}>‹</button><div class="ht"><small>TOÁN 7 · CHƯƠNG ${c.so}</small><b>${esc(c.ten)}</b></div><button class="nb" id="toi" aria-label="Chương sau" ${trang<CH.length-1?'':'disabled'}>›</button></div>
+ <div class="hsub"><span class="sum">★ ${tong}/${toi}</span><div class="dots">${CH.map((_,k)=>`<i class="${k===trang?'on':''}"></i>`).join('')}</div>${cx?`<span class="vc xong">Xong chương</span>`:`<button class="vc" id="vc">${SET} Vượt chương</button>`}</div>`;
+ $('#lui').onclick=()=>sang(trang-1);$('#toi').onclick=()=>sang(trang+1);const vc=$('#vc');if(vc)vc.onclick=()=>moVuot('chuong',trang)}
+function ve(){const pg=$('#pages'),cu=pg.querySelector(`[data-p="${trang}"]`),cuon=cu?cu.scrollTop:null;
+ pg.innerHTML=CH.map((_,i)=>veTrang(i)).join('');veDau();
+ pg.scrollLeft=trang*pg.clientWidth;if(cuon!=null)pg.children[trang].scrollTop=cuon;moi=null;
+ pg.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>chamO(...e.dataset.o.split(',').map(Number),e));
+ pg.querySelectorAll('[data-vb]').forEach(e=>e.onclick=()=>moVuot('bai',...e.dataset.vb.split(',').map(Number)));
+ pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(baiXong(i,j)?`Rương bài ${CH[i].bai[j].so} đã mở.`:'Xong mọi ô của bài thì rương mở.')})}
+function sang(i,muot=true){if(i<0||i>=CH.length)return;trang=i;const pg=$('#pages');pg.scrollTo({left:i*pg.clientWidth,behavior:muot?'smooth':'auto'});veDau()}
+$('#pages').addEventListener('scroll',()=>{const pg=$('#pages'),i=Math.round(pg.scrollLeft/pg.clientWidth);if(i!==trang){trang=i;veDau()}},{passive:true});
+function cuonToiNay(){const kt=keTiep();if(!kt)return;sang(kt[0],false);const e=document.querySelector(`[data-o="${kt.join(',')}"]`),pg=$('#pages').children[kt[0]];if(e&&pg){const r=e.getBoundingClientRect(),q=pg.getBoundingClientRect();pg.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
+
+/* ---------- chạm ô, tấm trượt ---------- */
+let tm=null;function bao(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2200)}
+function mo(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#mo').classList.add('on');$('#toast').classList.remove('on');const b=$('#sheet button');if(b)b.focus({preventScroll:true});$('.app').scrollTop=0}
+function dong(){$('#sheet').classList.remove('on');$('#mo').classList.remove('on')}
+$('#mo').onclick=dong;document.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
+function chamO(i,j,k,el){const v=P[i][j][k],kt=keTiep(),nay=kt&&kt.join()===[i,j,k].join(),b=CH[i].bai[j],t=b.tram[k];
+ if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao('Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt bài.');return}
+ const nut=nay?'Học':typeof v==='number'?(v<3?'Học lại lấy thêm sao':'Học lại'):'Học để lấy sao';
+ mo(`<span class="tag">Bài ${b.so} · Trạm ${k+1} · ${b.k} ${esc(KTEN[b.k])}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
+  ${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:v==='v'?'<p>Cậu đã học vượt ô này. Học để lấy sao nhé.</p>':''}
+  <button class="go" id="hoc">${nut}</button><p class="gl">Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên.</p>`);
+ $('#hoc').onclick=()=>{const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
+  bao(`Xong trạm! +${'★'.repeat(P[i][j][k])}`+(baiXong(i,j)&&cu===null?` · Rương bài ${b.so} mở!`:''));setTimeout(cuonToiNay,350)}}
+function moVuot(loai,i,j){const ten=loai==='bai'?`Vượt bài ${CH[i].bai[j].so}`:`Vượt chương ${CH[i].so}`;
+ const ds=loai==='bai'?[[i,j]]:CH[i].bai.map((_,jj)=>[i,jj]);const nTram=ds.reduce((a,[x,y])=>a+CH[x].bai[y].tram.length,0);
+ const nCau=loai==='bai'?Math.min(8,Math.max(6,nTram*2)):Math.min(15,ds.length*3+3),dat=Math.ceil(nCau*.8);
+ mo(`<span class="tag">${SET} Học vượt</span><h3>${ten}</h3><p>${nCau} câu, máy chọn từ câu vượt của ${nTram} trạm. Đúng từ ${dat} câu là đạt. Không đạt cũng không mất gì: ô nào cậu làm đúng được tính xong.</p>
+  <button class="go xanh" id="dat">Giả lập: đạt</button><button class="go nhe" id="khong">Giả lập: chưa đạt</button><p class="gl">Bản thử chưa có câu hỏi thật, chỉ xem bản đồ đổi ra sao.</p>`);
+ $('#dat').onclick=()=>{ds.forEach(([x,y])=>P[x][y]=P[x][y].map(v=>xong(v)?v:'v'));dong();ve();bao(`Đạt! ${ten.replace('Vượt','Cả')} tính xong. Ô xanh là ô học vượt: học thêm để lấy sao.`);setTimeout(cuonToiNay,400)};
+ $('#khong').onclick=()=>{let n=0;ds.forEach(([x,y])=>P[x][y]=P[x][y].map((v,k)=>!xong(v)&&k%2===0?(n++,'v'):v));dong();ve();bao(n?`Chưa đạt, nhưng ${n} ô cậu làm đúng đã tính xong. Học lần lượt các ô còn lại nhé.`:'Chưa đạt. Học lần lượt từ ô đỏ nhé.');setTimeout(cuonToiNay,400)}}
+window.LUOI={get P(){return P},datLai:()=>{datLai();ve();cuonToiNay()},keTiep};
+ve();requestAnimationFrame(cuonToiNay);
+window.addEventListener('resize',()=>{$('#pages').scrollLeft=trang*$('#pages').clientWidth});
+}
+</script>
+</body>
+</html>
