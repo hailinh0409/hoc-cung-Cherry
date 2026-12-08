@@ -27,3 +27,10 @@ const haiV=(o={})=>{const b=o.gB||vg();return haiTG({...o,gB:b,gC:90-b,goc:{A:{v
 // tam giác cân tại A có đường cao AH
 const veCanH=(o={})=>{const A=[150,28],B=[62,178],C=[238,178],H=[150,178],t1={P:{A,B,C:H},ten:{A:'A',B:'B',C:'H'},canh:o.canh||{AB:1},goc:{C:{vuong:true},...(o.goc||{})},an:['C']},t2={P:{A,B:C,C:H},ten:{A:'A',B:'C',C:'H'},canh:o.canh2||o.canh||{AB:1},goc:o.goc2||{},an:['A','C']};
  return veTGs([t1,t2],205).replace('</svg>',chu([150,196],'H')+'</svg>')};
+// tam giác cân tại đỉnh A (khóa A ở trên)
+const motCan=(o={})=>{const g=o.g||R(50,72);return motTG({...o,gB:g,gC:g,canh:o.canh||{AB:1,CA:1}})};
+// đường trung trực d của AB, điểm M trên d (o.lech: M lệch khỏi d)
+const veTT=(o={})=>{const A=[60,170],B=[240,170],I=[150,170],M=o.lech?[182,o.my||60]:[150,o.my||60];let s=doan(A,B)+tia(I,90,155)+tia(I,270,22)+(o.vuong===false?'':vuong(I,0,10))+(o.gach===false?'':gach(A,I,1)+gach(I,B,1))+cham(A)+cham(B)+cham(I)+chu([48,182],'A')+chu([252,182],'B')+chu([162,186],'I')+chu([164,22],'d');
+ if(o.M!==false)s+=doan(M,A)+doan(M,B)+cham(M)+chuO(M,13,o.lech?45:135,'M');return svgH(s,205)};
+const veCan=(o={})=>{const A=[150,28],B=[62,178],C=[238,178],M=[150,178],t1={P:{A,B,C:M},ten:{A:'A',B:'B',C:'M'},canh:{AB:1,BC:2},goc:o.goc||{},an:['C']},t2={P:{A,B:C,C:M},ten:{A:'A',B:'C',C:'M'},canh:{AB:1,BC:2},goc:o.goc2||{},an:['A','C']};
+ return veTGs([t1,t2],205).replace('</svg>',chu([150,196],'M')+'</svg>')};
