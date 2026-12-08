@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Màn học · Trình bày chứng minh c.c.c</title>
+<meta name="claude:search" content="Bản thử màn học lý thuyết Toán 7 khuôn K7 (chứng minh hình), mở từ bản đồ lưới ô: trạm Trình bày chứng minh c.c.c. Em lật tam giác qua đường chéo để thấy hai tam giác chồng khít, viết kí hiệu đúng thứ tự đỉnh, chọn đủ ba cặp cạnh, chọn lý do từng dòng, tìm dòng thiếu, dòng sai, rồi xếp mắt xích thành bài chứng minh. Máy đổi tên điểm và đổi hình mỗi lần.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Cherry là bạn kèm bài, nói thật ngắn, chỉ ra đúng chỗ nhầm.
+   IDEA: hai tam giác chồng khít khi lật; ba cặp cạnh bằng nhau là đủ (c.c.c); bài chứng minh là một xích mắt nối từ đề tới kết luận.
+   PICTURE: tứ giác hình cánh diều, hai tam giác tô hai màu, lật được qua đường chéo.
+   COLOUR and TYPE: màu bản đồ lưới ô; Nunito, kí hiệu Δ ∠ vẽ cùng nét Nunito.
+   LAYOUT: bốn tầng cố định: tiến trình, Cherry, việc để làm, một nút. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4fbf6,#0f231d);--card:light-dark(#fff,#183229);--ink:light-dark(#173b2f,#eaf6ef);--mute:light-dark(#6b8a7d,#9dbcae);
+--line:light-dark(#d5e9dd,#2a5246);--green:#2fb787;--green2:#1f8a63;--red:#ef3b55;--red2:#b81a37;--redbg:light-dark(#fde8eb,#4a2129);
+--ok:#23a565;--okbg:light-dark(#e3f6ea,#173f2c);--gold:#f2b705;--yelbg:light-dark(#fff4d4,#43391a);--out:light-dark(#d4e6dc,#081813);--tim:#8d7bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+@media(min-width:600px){body{background:var(--out);min-height:100vh;display:grid;place-items:center}
+ .app{width:410px;height:min(860px,96vh);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px #0b453322}}
+.top{padding:10px 14px 0;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;align-items:center;gap:8px}
+.ib{width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:var(--mute);display:grid;place-items:center;flex:none}
+.ib svg{width:24px;height:24px}
+.bar{flex:1;display:flex;gap:4px}
+.bar i{flex:1;height:12px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.bar i.sao b{background:var(--red)}
+.pha{font-size:13px;color:var(--mute);text-align:center;font-weight:800}
+.cher{display:flex;align-items:flex-end;gap:8px;padding:4px 14px}
+.cher img{width:70px;height:70px;flex:none;object-fit:contain}
+.bub{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 13px;font-weight:700;font-size:17px;line-height:1.45;min-height:56px;text-align:left}
+.bub::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bub.ok,.bub.ok::before{border-color:var(--ok)}.bub.no,.bub.no::before{border-color:var(--red)}
+.bub b{color:var(--green2);font-weight:900}.bub.no b{color:var(--red2)}
+@media(prefers-color-scheme:dark){.bub b{color:#7fe0b8}.bub.no b{color:#ff8a9b}}
+.main{flex:1;overflow-y:auto;padding:6px 14px 10px}
+.in{display:flex;flex-direction:column;gap:10px}
+.de{font-size:15px;color:var(--mute);text-align:center}
+.de b{color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;padding:10px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);font-weight:800;font-size:17px;min-height:48px}
+.opt.sel{border-color:var(--gold);background:var(--yelbg)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--redbg)}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.meo{font-size:19px;text-align:center;background:var(--yelbg);border-radius:16px;padding:14px}
+.meo u{text-decoration:none;display:inline-block;min-width:54px;border-bottom:3px solid var(--gold);color:var(--green2)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.sum{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.sum:last-child{border:0}
+.saos{display:flex;justify-content:center;gap:8px}.saos svg{width:58px;height:58px}
+.saos .moi{animation:nay .5s backwards}.saos .moi:nth-child(2){animation-delay:.25s}.saos .moi:nth-child(3){animation-delay:.5s}
+@keyframes nay{from{transform:scale(0)}60%{transform:scale(1.25)}}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+.the{background:var(--yelbg);border-radius:14px;padding:9px 12px;font-size:15.5px}
+.the::before{content:"Thẻ  ";color:#b07d00;font-weight:900}
+.kh{display:inline-block;height:1em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+b .kh,.meo .kh{stroke-width:2.8}
+/* hình */
+.hinh{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:2px}
+.hinh svg{display:block;width:100%;height:auto;max-height:190px}
+.hinh .c{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;fill:none}
+.hinh .g{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.hinh .t1{fill:color-mix(in srgb,var(--green) 22%,transparent)}
+.hinh .t2{fill:color-mix(in srgb,var(--tim) 26%,transparent)}
+.hinh text{font:900 17px Nunito,sans-serif;fill:var(--ink)}
+.hinh .lat{transition:transform 1.1s cubic-bezier(.5,0,.3,1);transform-box:view-box}
+.hinh .lat .lb{transition:opacity .3s}.hinh .lat.da .lb{opacity:0}
+.hinh [data-canh]{stroke:transparent;stroke-width:22;stroke-linecap:round;pointer-events:none}
+.hinh svg.cham{cursor:pointer}
+.hinh .sel{stroke:var(--gold);stroke-width:7;stroke-linecap:round;opacity:.85}
+.hinh .bad{stroke:var(--red)}.hinh .ok{stroke:var(--ok)}
+.nbt{display:block;margin:0 auto;padding:0 26px;height:48px;border:0;border-radius:16px;background:var(--gold);box-shadow:0 4px 0 #c99a08;color:#4a3200;font:900 18px Nunito,sans-serif}
+.nbt:disabled{background:var(--line);box-shadow:none;color:var(--mute)}
+/* bài chứng minh */
+.cm{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:17px}
+.cm .d{padding:3px 0}.cm .d.vao{padding-left:14px}
+.cm .hoi{background:var(--yelbg);border-radius:8px;padding:0 6px;color:#b07d00;font-weight:900}
+.cm .an{display:inline-block;min-width:120px;border-bottom:3px dashed var(--gold);color:transparent}
+.chu{display:flex;flex-direction:column;gap:6px}
+.chu button{text-align:left;border:2px dashed var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:17px}
+.chu button.sel{border-style:solid;border-color:var(--gold);background:var(--yelbg)}
+.chu .good{border:2px solid var(--ok);background:var(--okbg)}.chu .bad{border:2px solid var(--red);background:var(--redbg)}
+/* xếp xích */
+.xich{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;min-height:60px}
+.xich:empty::after{content:"Chạm các mắt xích bên dưới theo thứ tự";color:var(--mute);font-size:14px;text-align:center;padding:8px}
+.mx{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);padding:7px 10px;font-size:16px;font-weight:800;width:100%}
+.mx i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#4a3200;display:grid;place-items:center;font-size:13px;font-weight:900}
+.mx.good{border-color:var(--ok);background:var(--okbg)}.mx.bad{border-color:var(--red);background:var(--redbg)}
+.kho{display:flex;flex-direction:column;gap:6px}
+.kho .mx{border-style:dashed;border-bottom-width:2px}
+.nav{padding:10px 14px calc(14px + env(safe-area-inset-bottom));transition:background .2s}
+.nav.ok{background:var(--okbg)}.nav.no{background:var(--redbg)}
+.go{width:100%;height:54px;border:0;border-radius:16px;background:var(--red);color:#fff;font:900 20px Nunito,sans-serif;box-shadow:0 4px 0 var(--red2)}
+.go:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
+.nav.ok .go{background:var(--ok);box-shadow:0 4px 0 #17804c}
+@media(prefers-reduced-motion:reduce){.bar i b,.hinh .lat{transition:none}.saos .moi{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top" id="top"></div>
+ <div class="cher"><img id="cimg" src="cherry/chi-tay.webp" alt="Cherry"><button class="bub" id="bub">…</button></div>
+ <div class="main" id="main"></div>
+ <div class="nav" id="nav"></div>
+</div>
+<script>
+{
+/* =====================================================================
+   KỊCH BẢN (khuôn K7, Toán 7, Bài 13, trạm 5 "Trình bày chứng minh c.c.c")
+   Dữ liệu người soạn (khuôn K7): hinh tứ giác cánh diều ABCD, AB = AD, CB = CD, đường chéo AC;
+   cm [AB = AD, giả thiết] [CB = CD, giả thiết] [AC là cạnh chung] [ΔABC = ΔADC, c.c.c]; nhieu [∠ABC = ∠ADC] [AB = CB];
+   doiten có (ABCD, MNPQ, EFGH, RSTU); hinhkhac: hình nằm, hình đứng, hình quay ngược.
+   Lượt dạy: Nhớ lại 1 · Khám phá 2 (lật tam giác, viết kí hiệu đúng thứ tự) · Gọi tên 1 (đủ ba cặp cạnh)
+             · Xem mẫu 2 (lý do dòng 1, dòng kết luận) · Tự làm 3 (dòng thiếu, dòng sai, xếp cả bài) · Mẹo 1 → 10 lần trả lời
+   Khép vòng: xếp cả bài và viết kí hiệu, đổi tên điểm, đổi hình.  Lấy sao: xếp; thiếu; sai; suy ra góc tương ứng.
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KH={'∠':[14,'M12 3L2 15.5H13','góc'],'Δ':[14,'M7 3L12.5 15.5H1.5Z','tam giác'],'≠':[14,'M2.5 7.5H11.5M2.5 12.5H11.5M9.5 3.5L4.5 16.5','khác'],
+ '⇒':[18,'M2 7.5H12M2 12.5H12M10 4L15.5 10L10 16','suy ra']};
+const RKH=new RegExp('['+Object.keys(KH).join('')+']','g');
+const ss=h=>h.replace(RKH,c=>{const [w,d,t]=KH[c];return `<svg class="kh" viewBox="0 0 ${w} 20" style="width:${w/20}em" role="img"><title>${t}</title><path d="${d}"/></svg>`});
+const md=s=>ss(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'));
+const mix=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}return r};
+const pick=a=>a[Math.random()*a.length|0];
+
+/* ---------- đổi tên điểm, hình khác ---------- */
+const TEN=['ABCD','MNPQ','EFGH','RSTU'];
+const tenMoi=cu=>{const t=pick(TEN.filter(x=>x!==cu));return t};
+const N4=t=>({A:t[0],B:t[1],C:t[2],D:t[3]});
+const g=(s,N)=>s.replace(/@([ABCD])/g,(_,c)=>N[c]);          // @A → tên thật
+// ba hình cùng cấu hình: AB = AD (một gạch), CB = CD (hai gạch), đường chéo AC
+const HINH=[{A:[42,100],B:[160,24],C:[288,100],D:[160,176],truc:100},
+ {A:[165,14],B:[78,84],C:[165,186],D:[252,84]},
+ {A:[288,100],B:[175,172],C:[42,100],D:[175,28]}];
+function veHinh(m,a,d){const P=HINH[m.h],N=m.N,cx=(P.A[0]+P.B[0]+P.C[0]+P.D[0])/4,cy=(P.A[1]+P.B[1]+P.C[1]+P.D[1])/4;
+ const L=(u,v,c='c',x='')=>`<path class="${c}" d="M${P[u][0]} ${P[u][1]}L${P[v][0]} ${P[v][1]}" ${x}/>`;
+ const gach=(u,v,k)=>{const [x1,y1]=P[u],[x2,y2]=P[v],mx=(x1+x2)/2,my=(y1+y2)/2,l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l,nx=-uy,ny=ux;let s='';
+  for(let i=0;i<k;i++){const o=(i-(k-1)/2)*6;s+=`<path class="g" d="M${mx+ux*o-nx*7} ${my+uy*o-ny*7}L${mx+ux*o+nx*7} ${my+uy*o+ny*7}"/>`}return s};
+ const nhan=c=>{const [x,y]=P[c],dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1;return `<text class="lb" x="${x+dx/l*17}" y="${y+dy/l*17+6}" text-anchor="middle">${N[c]}</text>`};
+ const poly=(a1,b1,c1,cl)=>`<path class="${cl}" d="M${P[a1]}L${P[b1]}L${P[c1]}Z"/>`;
+ const lat=m.lat?`class="lat${a.lat?' da':''}" style="transform-origin:0 ${P.truc}px;transform:scaleY(${a.lat?-1:1})"`:'';
+ let s=`<svg viewBox="0 0 330 200" role="img" aria-label="Tứ giác ${N.A}${N.B}${N.C}${N.D}, ${N.A}${N.B} = ${N.A}${N.D}, ${N.C}${N.B} = ${N.C}${N.D}, đường chéo ${N.A}${N.C}">`;
+ s+=poly('A','B','C','t1')+L('A','B')+L('B','C')+gach('A','B',1)+gach('C','B',2)+nhan('B');
+ s+=`<g ${lat}>${poly('A','D','C','t2')}${L('A','D')}${L('D','C')}${gach('A','D',1)}${gach('C','D',2)}${nhan('D')}</g>`;
+ s+=L('A','C')+nhan('A')+nhan('C');
+ if(m.loai==='canh'){const xong=xongHan();if(a.sel)s+=L(a.sel[0],a.sel[1],'sel'+(d?(S.ok?' ok':' bad'):''));if(xong&&!S.ok)s+=L(m.dung[0],m.dung[1],'sel ok');
+  if(!d)for(const c of ['AB','BC','AD','DC','AC'])s+=L(c[0],c[1],'',`data-canh="${c}" role="button" aria-label="Cạnh ${N[c[0]]}${N[c[1]]}"`)}
+ return `<div class="hinh">${s}</svg></div>`}
+
+/* ---------- bài chứng minh từ dữ liệu ---------- */
+function bai(N){const G=s=>g(s,N);return{
+ de:G('Cho @A@B = @A@D, @C@B = @C@D. Chứng minh Δ@A@B@C = Δ@A@D@C.'),
+ xet:G('Xét Δ@A@B@C và Δ@A@D@C có:'),
+ p:[[G('@A@B = @A@D'),'(giả thiết)'],[G('@C@B = @C@D'),'(giả thiết)'],[G('@A@C là cạnh chung'),'']],
+ ket:[G('Do đó Δ@A@B@C = Δ@A@D@C'),'(c.c.c).'],
+ thua:[G('∠@A@B@C = ∠@A@D@C (giả thiết)'),G('@A@B = @C@B (giả thiết)')],
+ nhieu:[G('@A@B = @C@B'),G('∠@A@B@C = ∠@A@D@C'),G('@A@B = @A@C')]}}
+const dong=x=>(x[0]+' '+x[1]).trim();
+
+/* ---------- các màn ---------- */
+const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Tự làm','Khép vòng','Lấy sao'];
+const MEO='c.c.c cần **ba** cặp cạnh bằng nhau; cạnh chung cũng là một cặp.';
+const man=(N,h,o)=>({N,h,B:bai(N),...o});
+function manXep(N,h,hoi){const B=bai(N),the=mix([{t:B.xet,k:'xet'},...B.p.map(x=>({t:dong(x),k:'p'})),{t:dong(B.ket),k:'ket'},{t:pick(B.thua),k:'thua'}]);
+ return man(N,h,{loai:'xep',the,hoi:hoi||'Xếp các mắt xích thành **bài chứng minh**. Có một mắt xích **thừa**.',khen:'Xích nối liền! Bài chứng minh đúng.',ly:'Xét… có: ba cặp cạnh; cuối cùng Do đó… (c.c.c). Dòng nói về góc là thừa.'})}
+function manThieu(N,h){const B=bai(N),k=Math.random()*3|0,opts=[B.p[k][0],...B.nhieu.filter(x=>x!==B.p[k][0]).slice(0,2)];
+ return man(N,h,{loai:'chon',an:k,hoi:'Một dòng bị che. Dòng nào **đúng chỗ đó**?',opts,
+  sai:['',...opts.slice(1).map(x=>x.includes('∠')?'Đề không cho góc. c.c.c chỉ dùng **cạnh**.':'Đề **không cho** điều đó.')],khen:'Đúng! Đủ ba cặp cạnh rồi.',ly:`Dòng bị che: ${B.p[k][0]}.`})}
+function manSai(N,h){const B=bai(N),k=pick([1,2,4]),L=[B.xet,dong(B.p[0]),dong(B.p[1]),dong(B.p[2]),dong(B.ket)];
+ const doi={1:[B.p[0][0]+' (cạnh chung)','@A@B không phải cạnh của **cả hai** tam giác: đề cho, ghi **giả thiết**.'],2:[B.p[1][0]+' (c.c.c)','c.c.c dùng cho **hai tam giác**, không cho một cặp cạnh.'],4:[B.ket[0]+' (giả thiết).','Kết luận phải **suy ra** từ ba cặp cạnh: ghi **(c.c.c)**.']}[k];
+ L[k]=doi[0];return man(N,h,{loai:'chu',chu:L,dung:k,hoi:'Bạn Minh viết thế này. Một **lý do** bị đánh tráo. Chạm dòng sai.',
+  sai:L.map((_,i)=>i===0?'Dòng mở đầu đúng rồi.':'Dòng này đúng. Đọc kĩ **lý do** trong ngoặc.'),khen:`Đúng! ${g(doi[1],N)}`,ly:g(doi[1],N)})}
+function manKiHieu(N,h){const G=s=>g(s,N),v=pick([['@A@B@C','@A@D@C',['@A@C@D','@D@A@C']],['@C@B@A','@C@D@A',['@A@D@C','@D@C@A']],['@B@A@C','@D@A@C',['@A@D@C','@D@C@A']]]);
+ return man(N,h,{loai:'chon',hoi:G(`@B ứng với @D, @A và @C đứng yên. Viết đúng thứ tự: Δ${v[0]} = ?`),opts:[G('Δ'+v[1]),...v[2].map(x=>G('Δ'+x))],
+  sai:['',G('Đỉnh tương ứng phải **cùng vị trí**: chỗ của @B là @D.'),G('Đỉnh tương ứng phải **cùng vị trí**: chỗ của @B là @D.')],khen:'Đúng thứ tự!',ly:G(`Δ${v[0]} = Δ${v[1]}: thay @B bằng @D, giữ nguyên chỗ.`)})}
+function manGoc(N,h){const G=s=>g(s,N);
+ return man(N,h,{loai:'chon',hoi:G('Δ@A@B@C = Δ@A@D@C. Góc nào bằng ∠@A@B@C?'),opts:[G('∠@A@D@C'),G('∠@A@C@D'),G('∠@D@A@C'),G('∠@B@C@A')],
+  sai:['',...Array(3).fill(G('∠@A@B@C có đỉnh @B ở **giữa**; @B ứng với @D, nên lấy ∠@A@D@C.'))],khen:'Đúng! Hai góc **tương ứng** bằng nhau.',ly:G('@B ứng với @D: ∠@A@B@C = ∠@A@D@C.')})}
+const DAY=[
+ {pha:0,f:()=>man(S.N,0,{loai:'canh',dung:'AD',hoi:g('Nhớ lại: chạm cạnh **cùng số gạch** với @A@B.',S.N),khen:'Đúng! Cùng số gạch là **bằng nhau**.',ly:g('@A@D cũng một gạch: @A@B = @A@D.',S.N),
+  sai:c=>c==='AC'?g('@A@C không có gạch nào.',S.N):c==='AB'?'Đó chính là cạnh đề hỏi.':'Cạnh đó có **hai** gạch.'})},
+ {pha:1,f:()=>man(S.N,0,{loai:'lat',lat:1,hoi:g('Lật Δ@A@D@C qua @A@C xem. Bấm **Lật**.',S.N),hoi2:g('Lật xong, @D trùng với đỉnh nào?',S.N),opts:[S.N.B,S.N.A,S.N.C],
+  sai:['',g('@A nằm trên trục lật nên **đứng yên**.',S.N),g('@C nằm trên trục lật nên **đứng yên**.',S.N)],khen:g('Đúng! Hai tam giác **chồng khít**: @B ứng với @D.',S.N),ly:g('Lật qua @A@C: @D rơi đúng vào @B.',S.N)})},
+ {pha:1,f:()=>manKiHieu(S.N,0)},
+ {pha:2,f:()=>{const G=s=>g(s,S.N);const opts=[G('@A@B = @A@D'),G('@C@B = @C@D'),G('@A@C = @A@C (cạnh chung)'),G('@A@B = @C@B'),G('∠@A@B@C = ∠@A@D@C')];
+  return man(S.N,0,{loai:'nhieu',opts,dung:[0,1,2],hoi:'Ba cặp cạnh bằng nhau thì hai tam giác bằng nhau: **c.c.c**. Chọn đủ **3 cặp**.',khen:'Đủ ba cặp! Cạnh chung cũng là một cặp.',ly:G('Ba cặp: @A@B = @A@D, @C@B = @C@D, @A@C chung.'),
+   sai:(chon,thieu)=>chon.includes(4)?'c.c.c chỉ cần **cạnh**, không cần góc.':chon.includes(3)?G('@A@B và @C@B **không** cùng số gạch.'):thieu.includes(2)?G('Còn cạnh **chung** @A@C!'):'Chọn đủ **ba** cặp nhé.'})}},
+ {pha:3,f:()=>man(S.N,0,{loai:'chon',cm:1,hoiDong:1,hoi:g('Cherry chứng minh. Vì sao @A@B = @A@D?',S.N),opts:['Đề bài cho (giả thiết)','Vì là cạnh chung','Vì hai tam giác bằng nhau'],
+  sai:['',g('Cạnh chung là cạnh của **cả hai** tam giác, như @A@C.',S.N),'Đó là điều **cần chứng minh**, chưa dùng được.'],khen:'Đúng! Đề cho thì ghi **(giả thiết)**.',ly:'Đề cho sẵn: ghi (giả thiết).'})},
+ {pha:3,f:()=>man(S.N,0,{loai:'chon',cm:1,hoiDong:4,hoi:g('Vì sao kết luận được Δ@A@B@C = Δ@A@D@C?',S.N),opts:['Đủ ba cặp cạnh bằng nhau (c.c.c)',g('Hai tam giác có chung cạnh @A@C',S.N),'Hai tam giác trông giống nhau'],
+  sai:['','Một cạnh chung **chưa đủ**: cần ba cặp.','Trông giống chưa phải là **chứng minh**.'],khen:'Đúng! Ghi **(c.c.c)** cuối dòng.',ly:'Đủ ba cặp cạnh: (c.c.c).'})},
+ {pha:4,f:()=>manThieu(S.N,0)},
+ {pha:4,f:()=>manSai(S.N,0)},
+ {pha:4,f:()=>manXep(S.N,0)},
+ {pha:4,ten:'Mẹo',f:()=>man(S.N,0,{loai:'meo',mau:['c.c.c cần','cặp cạnh bằng nhau.'],opts:['ba','hai','một'],hoi:'Điền chỗ trống trong **mẹo**.',
+  sai:['','Hai cặp cạnh **chưa đủ**.','Một cặp thì chưa nói được gì.'],khen:'Nhớ mẹo này nhé! Nó đã vào **Sổ tay**.',ly:MEO})}];
+// khép vòng, lấy sao: đổi tên điểm, đổi hình
+const moi=()=>[N4(tenMoi(S.N.A+S.N.B+S.N.C+S.N.D)),pick([1,2])];
+const KHEP=[{pha:5,f:()=>manXep(...moi())},{pha:5,f:()=>manKiHieu(...moi())}];
+const SAO=[{pha:6,f:()=>manXep(...moi())},{pha:6,f:()=>manThieu(...moi())},{pha:6,f:()=>manSai(...moi())},{pha:6,f:()=>manGoc(...moi())}];
+
+/* ---------- lời Cherry hiện dần từng chữ ---------- */
+const GO={html:null,t:null,done:true,ket:null};
+const tatHieuUng=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function goChu(b,html){if(html===GO.html)return;GO.html=html;clearInterval(GO.t);b.innerHTML=html;
+ const tmp=document.createElement('div');tmp.innerHTML=html;b.setAttribute('aria-label',tmp.textContent);
+ if(tatHieuUng){GO.done=true;return}
+ const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1?(n.matches('svg.kh')?1:n.closest('svg')?2:3):(n.parentNode.closest('svg')?2:1)}),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ const la=n=>n.nodeType===1,full=nodes.map(n=>la(n)?'·':n.data),put=(k,j)=>{const n=nodes[k];if(la(n))n.style.visibility=j?'':'hidden';else n.data=full[k].slice(0,j)};
+ nodes.forEach((_,k)=>put(k,0));let i=0,j=0;GO.done=false;
+ GO.ket=()=>{clearInterval(GO.t);nodes.forEach((_,k)=>put(k,full[k].length));GO.done=true;const g=$('#go');if(g&&g.dataset.cho)g.disabled=false};
+ GO.t=setInterval(()=>{while(i<nodes.length&&j>=full[i].length){i++;j=0}if(i>=nodes.length)return GO.ket();
+  j=Math.min(full[i].length,j+1);put(i,j)},30)}
+$('#bub').onclick=()=>{if(!GO.done&&GO.ket)GO.ket()};
+
+/* ---------- máy chạy ---------- */
+const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(location.hash);
+let S;
+function batDau(){S={q:DAY.map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],N:N4(pick(TEN))};vao()}
+function vao(){const it=S.q[S.i];S.m={...it.f(it.lai),pha:it.pha,ten:it.ten,lai:it.lai};S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
+ const m=S.m;S.st={sel:null,lat:0,chon:new Set(),xep:[],ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
+function pose(n){const s='cherry/'+n+'.webp';if(!$('#cimg').src.endsWith(s))$('#cimg').src=s}
+function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.q[k].pha===p);if(!ds.length)return 0;
+  const xong=ds.filter(k=>k<S.i||(k===S.i&&S.done)).length;return Math.round(100*xong/ds.length)});
+ const m=S.m;$('#top').innerHTML=`<div class="row"><button class="ib" id="bx" aria-label="Về bản đồ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar">${per.map((p,k)=>`<i class="${k===6?'sao':''}"><b style="width:${S.ket?100:p}%"></b></i>`).join('')}</div></div><div class="pha">${S.ket?'Xong trạm':(m.ten||PHA[m.pha])+(m.lai?' · làm lại với hình mới':'')}</div>`;
+ $('#bx').onclick=()=>veBanDo()}
+const xongHan=()=>S.done&&(S.ok||S.lan>=2||S.m.pha===6);
+function ready(){const m=S.m,a=S.st;if(m.loai==='lat')return a.lat&&a.sel!=null;if(m.loai==='nhieu')return a.chon.size>0;if(m.loai==='xep')return a.xep.length===m.the.length-1;return a.sel!=null}
+function kiemTra(){const m=S.m,a=S.st;
+ if(m.loai==='canh')return a.sel===m.dung?{ok:true}:{ok:false,msg:m.sai(a.sel)};
+ if(m.loai==='nhieu'){const chon=[...a.chon],thieu=m.dung.filter(i=>!a.chon.has(i)),sai=chon.filter(i=>!m.dung.includes(i));return sai.length||thieu.length?{ok:false,msg:m.sai(sai,thieu)}:{ok:true}}
+ if(m.loai==='xep'){const k=a.xep.map(i=>m.the[i].k),N=m.N;
+  if(k.includes('thua'))return{ok:false,msg:'Có mắt xích **thừa**: đề không cho điều đó.',bad:a.xep.filter(i=>m.the[i].k==='thua')};
+  if(k[0]!=='xet')return{ok:false,msg:'Mở đầu bằng **Xét** hai tam giác.',bad:[a.xep[0]]};
+  if(k[k.length-1]!=='ket')return{ok:false,msg:'Kết luận **Do đó…** đặt cuối cùng.',bad:[a.xep[a.xep.length-1]]};return{ok:true}}
+ if(m.loai==='chu')return a.sel===m.dung?{ok:true}:{ok:false,msg:m.sai[a.sel]};
+ const k=a.ord[a.sel];return k===0?{ok:true}:{ok:false,msg:(m.sai&&m.sai[k])||'Chưa đúng, nghĩ lại nhé.'}}
+function veCM(m){const B=m.B,L=[[B.xet,0],...B.p.map(x=>[x,1]),[B.ket,0]];
+ return `<div class="cm">${L.map((x,i)=>{const t=Array.isArray(x[0])?x[0]:[x[0],''];let h;
+  if(m.an===i-1)h=`<span class="an">……</span> ${md(t[1])}`;else if(m.hoiDong===i&&!S.ok)h=`${md(t[0])} <span class="hoi">(?)</span>`;else h=md(dong(t));
+  return `<div class="d${x[1]?' vao':''}">${h}</div>`}).join('')}</div>`}
+function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';
+ if(m.loai!=='xep'&&m.loai!=='chu')h+=veHinh(m,a,d);else h+=`<div class="de">${md(m.B.de)}</div>`;
+ if(m.loai==='lat')h+=`<button class="nbt" id="lat" ${a.lat?'disabled':''}>${a.lat?'Đã lật':'Lật qua '+m.N.A+m.N.C}</button>`;
+ if(m.cm||m.an!=null)h+=veCM(m);
+ if(m.loai==='nhieu')h+=`<div class="opts">${a.ord.map((k,i)=>{let c=a.chon.has(k)?' sel':'';if(d){const dg=m.dung.includes(k);c=a.chon.has(k)?(dg?' good':' bad'):dg&&xong?' miss':''}return `<button class="opt${c}" data-m="${k}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
+ if(m.loai==='chu')h+=`<div class="chu">${m.chu.map((t,i)=>{let c='';if(d){if(i===m.dung&&(S.ok||xong))c='good';else if(i===a.sel)c='bad'}else if(i===a.sel)c='sel';return `<button class="${c}" data-c="${i}" ${d?'disabled':''}>${md(t)}</button>`}).join('')}</div>`;
+ if(m.loai==='xep'){const bad=S.kq&&S.kq.bad||[];let xep=a.xep;
+  if(xong&&!S.ok){const by=k=>m.the.map((x,i)=>[x,i]).filter(([x])=>x.k===k).map(([,i])=>i);xep=[...by('xet'),...by('p'),...by('ket')]}
+  h+=`<div class="xich">${xep.map((i,n)=>`<button class="mx${d?(S.ok||xong?' good':bad.includes(i)?' bad':''):''}" data-x="${i}" ${d?'disabled':''}><i>${n+1}</i><span>${md(m.the[i].t)}</span></button>`).join('')}</div>`;
+  if(!d)h+=`<div class="kho">${m.the.map((x,i)=>xep.includes(i)?'':`<button class="mx" data-t="${i}"><span>${md(x.t)}</span></button>`).join('')}</div>`}
+ if(m.loai==='meo'){const k=a.sel==null?null:a.ord[a.sel];h+=`<div class="meo">${md(m.mau[0])} <u>${xong?md(m.opts[0]):k==null?'&nbsp;':md(m.opts[k])}</u> ${md(m.mau[1])}</div>`}
+ if((m.loai==='chon'||m.loai==='meo'||m.loai==='lat'&&a.lat))h+=`<div class="opts">${a.ord.map((k,i)=>{let c='';if(d){if(k===0&&(S.ok||xong))c=' good';else if(i===a.sel)c=' bad'}else if(i===a.sel)c=' sel';return `<button class="opt" data-o="${i}" ${d?'disabled':''}>${md(m.opts[k])}</button>`.replace('class="opt"',`class="opt${c}"`)}).join('')}</div>`;
+ if(m.pha===6&&!d)h+=`<p class="note">Câu lấy sao: làm một lần, không có gợi ý.</p>`;
+ return h}
+function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date.now()<S.khoa,xong=xongHan();
+ if(S.done){goChu(b,S.ok?md(m.khen):xong?md(m.ly):md(S.msg));b.className='bub '+(S.ok?'ok':'no');pose(S.ok?(m.loai==='xep'?'an-mung':'khen'):'dong-vien')}
+ else if(locked){goChu(b,md('Chậm lại nhé! **Đọc kĩ** rồi hãy chọn.'));b.className='bub no';pose('dong-vien')}
+ else{goChu(b,md(m.loai==='lat'&&S.st.lat?m.hoi2:m.hoi));b.className='bub';pose(m.loai==='canh'||m.loai==='lat'?'chi-tay':m.loai==='meo'?'y-tuong':'suy-nghi')}
+ $('#main').innerHTML=`<div class="in">${noiDung()}</div>`;
+ const nav=$('#nav');nav.className='nav'+(S.done?(S.ok?' ok':' no'):'');
+ if(S.done)nav.innerHTML=`<button class="go" id="go">${xong?'Tiếp tục':'Thử lại'}</button>`;
+ else nav.innerHTML=`<button class="go" id="go" ${!ready()||locked||!GO.done?'disabled':''} ${ready()&&!locked?'data-cho="1"':''}>${locked?'Đọc kĩ đã…':'Kiểm tra'}</button>`;
+ $('#go').onclick=S.done?(xong?tiep:thuLai):kiem;gan()}
+function gan(){const a=S.st,M=$('#main');if(S.done)return;
+ const l=$('#lat');if(l)l.onclick=()=>{const gr=M.querySelector('.lat');gr.classList.add('da');gr.style.transform='scaleY(-1)';l.disabled=true;setTimeout(()=>{a.lat=1;ve()},tatHieuUng?0:1200)};
+ // chạm gần cạnh nào thì chọn cạnh đó (cạnh gần nhất trong 30 đơn vị hình)
+ const sv=M.querySelector('.hinh svg');if(S.m.loai==='canh'&&sv)sv.addEventListener('click',ev=>{const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(sv.getScreenCTM().inverse()),P=HINH[S.m.h];
+  let tot=null,min=30;for(const c of ['AB','BC','AD','DC','AC']){const [x1,y1]=P[c[0]],[x2,y2]=P[c[1]],dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((pt.x-x1)*dx+(pt.y-y1)*dy)/(dx*dx+dy*dy))),d=Math.hypot(pt.x-x1-t*dx,pt.y-y1-t*dy);if(d<min){min=d;tot=c}}
+  if(tot){a.sel=tot;ve()}});
+ M.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.o;ve()});
+ M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()});
+ M.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{const k=+e.dataset.m;a.chon.has(k)?a.chon.delete(k):a.chon.add(k);ve()});
+ M.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{a.xep.push(+e.dataset.t);ve()});
+ M.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{a.xep=a.xep.filter(i=>i!==+e.dataset.x);ve()})}
+function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.shown;S.done=true;S.ok=kq.ok;S.kq=kq;S.lan++;
+ if(S.lan===1){S.tong++;if(kq.ok)S.dung1++}
+ if(m.pha===6)S.sao.push(kq.ok);
+ if(!kq.ok){S.msg=kq.msg;if(dt<4000){if(++S.quick>=3){S.quick=0;S.voi++;S.cham=true}}else S.quick=0}else S.quick=0;
+ if(!kq.ok&&S.lan>=2&&m.pha<6&&!S.q[S.i].lai)S.q.push({...S.q[S.i],lai:1});
+ ve()}
+function thuLai(){const a=S.st,m=S.m;S.done=false;S.ok=null;S.shown=Date.now();
+ if(m.loai==='nhieu')a.chon.clear();else if(m.loai==='xep')a.xep=a.xep.filter(i=>!(S.kq.bad||[]).includes(i));else a.sel=null;S.kq=null;
+ if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}ve()}
+function tiep(){if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}S.kq=null;
+ S.i++;if(S.i===S.q.length){if(!S.vaoSao){S.vaoSao=1;return moSao()}S.ket=1;return ve()}vao()}
+function moSao(){S.q=S.q.concat(SAO.map(x=>({...x,lai:0})));top();const b=$('#bub');goChu(b,md('Học xong rồi! Giờ **4 câu lấy sao**: mỗi câu làm một lần.'));b.className='bub ok';pose('khen');
+ $('#main').innerHTML=`<div class="in"><div class="the">${md(MEO)}</div><div class="card"><div class="sum"><span>Đúng 4 câu</span><b>★★★</b></div><div class="sum"><span>Đúng 3 câu</span><b>★★</b></div><div class="sum"><span>Đúng 1–2 câu</span><b>★</b></div></div></div>`;
+ $('#nav').className='nav';$('#nav').innerHTML='<button class="go" id="go" data-cho="1">Lấy sao</button>';$('#go').disabled=!GO.done;$('#go').onclick=vao}
+const SAO_SVG=(on,moi)=>`<svg class="${moi?'moi':''}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on?'#f2b705':'var(--line)'}" stroke="${on?'#c99a08':'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+function soSao(){const d=S.sao.filter(Boolean).length;return d>=4?3:d===3?2:1}
+function ketQua(){S.m={pha:6};top();const n=soSao(),b=$('#bub');goChu(b,md(n===3?'Tuyệt vời! **3 sao**!':`Được **${n} sao**. Học lại để lấy thêm nhé!`));b.className='bub ok';pose('an-mung');
+ $('#main').innerHTML=`<div class="in"><div class="saos">${[0,1,2].map(k=>SAO_SVG(k<n,1)).join('')}</div><div class="card"><div class="sum"><span>Câu lấy sao đúng</span><b>${S.sao.filter(Boolean).length}/4</b></div><div class="sum"><span>Đúng ngay lần đầu (cả lượt)</span><b>${S.dung1}/${S.tong}</b></div><div class="sum"><span>Lần bị nhắc làm chậm lại</span><b>${S.voi}</b></div></div>
+  <div class="the">${md(MEO)}</div><p class="note">${GV?'Thầy đang chơi thử: không tính sao, không vào lịch ôn.':'Mẹo đã vào Sổ tay. Trạm này vào lịch ôn sau 1, 3, 7, 21 ngày.'}</p></div>`;
+ $('#nav').className='nav ok';$('#nav').innerHTML='<button class="go" id="go">Về bản đồ</button>';$('#go').onclick=()=>veBanDo(n)}
+function veBanDo(n){location.href='index.html'+(GV?'#gv=1':TRAM&&n?`#xong=${TRAM},${n}`:'')}
+window.HOC={get S(){return S},vao,ve,kiem,tiep,md,DAY,SAO,KHEP};
+batDau();
+}
+</script>
+</body>
+</html>
