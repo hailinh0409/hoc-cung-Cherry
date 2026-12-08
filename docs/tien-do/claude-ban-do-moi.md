@@ -24,10 +24,14 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 
 - [x] Bản thử câu đố Két góc (Lớp 7, 7 két, kéo xoay đường thẳng, gợi ý trừ sao, két cuối là bài chữ) — `docs/ban-do-tram/thu-hai-nhip/ket-goc.html`; artifact https://claude.ai/artifact/JXGrmLkcfURFt18g9qYwzQ ; thiết kế ở mục 9d
 
+- [x] Khuôn học 6–9: 151 bài gom vào 11 khuôn, mỗi khuôn một kịch bản trạm, bảng tra từng bài, 6 câu thầy cần chốt — `docs/ban-do-tram/khuon-hoc.md`, `khuon-hoc-bang-tra.md`; báo cáo artifact https://claude.ai/artifact/K7pr7wWmkikZnGVdM29sN8
+
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
+Thầy chốt 6 câu ở mục 5 của `khuon-hoc.md`, rồi lên phương án game hóa toàn chương trình 6–9 dựa trên 11 khuôn.
+
 Thầy bấm thử artifact (mỗi lớp hai lượt: làm đúng hết, cố tình làm sai) và chốt mục 11. Sau đó làm bước 1–2 ở mục 12 trên Toán 6 Bài 1 (dựa trên kiểu gọn PR #148), rồi học thử ba kiểu em.
 
 ## Còn lại
