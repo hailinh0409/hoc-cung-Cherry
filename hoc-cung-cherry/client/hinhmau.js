@@ -106,14 +106,14 @@ export function catTuyen(params={},state={}, {tap=false,region=false,slide=false
     }
   }
   return `<svg viewBox="0 0 395 325" role="${tap||region?'group':'img'}" aria-label="${catEsc('Đường thẳng '+c+' cắt '+a+' và '+b+' tại '+A+' và '+B)}">
-    <style>.cat-label{font:italic 19px "NewCM Toan","Times New Roman",serif}.cat-number{font:16px "NewCM Toan","Times New Roman",serif}.cat-value{font:700 14px "LM Sans",system-ui,sans-serif}</style>${out}</svg>`;
+    <style>.cat-label{font:italic 19px "NewCM Toan","Times New Roman",serif}.cat-number{font:16px "NewCM Toan","Times New Roman",serif}.cat-value{font:700 14px Nunito,system-ui,sans-serif}</style>${out}</svg>`;
 }
 
 const CHAT_FIG_INK='#14323a';
 function scaleItem(it,x,y,w,h){
-  if(it.k==='w')return `<circle cx="${x}" cy="${y}" r="11" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label||'1')}</text>`;
-  if(it.k==='big')return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label)}</text>`;
-  if(it.k==='pom')return `<circle cx="${x}" cy="${y}" r="22" fill="#d7e87a" stroke="#8aa536" stroke-width="2"/><path d="M${x} ${y-22}q6 -10 14 -8q-4 8 -14 8" fill="#4fa34a"/><text x="${x}" y="${y+2}" dy=".35em" text-anchor="middle" font-size="22" font-weight="700" fill="${CHAT_FIG_INK}" font-family="LM Sans,system-ui,sans-serif">${catEsc(it.label||'?')}</text>`;
+  if(it.k==='w')return `<circle cx="${x}" cy="${y}" r="11" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Nunito,system-ui,sans-serif">${catEsc(it.label||'1')}</text>`;
+  if(it.k==='big')return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" fill="#9fb4c2" stroke="#4d6372" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Nunito,system-ui,sans-serif">${catEsc(it.label)}</text>`;
+  if(it.k==='pom')return `<circle cx="${x}" cy="${y}" r="22" fill="#d7e87a" stroke="#8aa536" stroke-width="2"/><path d="M${x} ${y-22}q6 -10 14 -8q-4 8 -14 8" fill="#4fa34a"/><text x="${x}" y="${y+2}" dy=".35em" text-anchor="middle" font-size="22" font-weight="700" fill="${CHAT_FIG_INK}" font-family="Nunito,system-ui,sans-serif">${catEsc(it.label||'?')}</text>`;
   return `<path d="M${x-18} ${y+20}q-6 -22 8 -30l-2 -8h24l-2 8q14 8 8 30z" fill="#f2b14a" stroke="#b9770e" stroke-width="2"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" font-style="italic" font-family="NewCM Toan,Times New Roman,serif" fill="${CHAT_FIG_INK}">${catEsc(it.label||'x')}</text>`;
 }
 function drawScale(o={}){
@@ -130,7 +130,7 @@ function drawScale(o={}){
   let s=`<polygon points="140,238 280,238 258,216 162,216" fill="#d9c7a0" stroke="#9a7b4f" stroke-width="2"/><rect x="203" y="${py}" width="14" height="${216-py}" fill="#b08d5a"/>`;
   s+=pan(Lx,Ly,o.L||[])+pan(Rx,Ry,o.R||[]);
   s+=`<line x1="${Lx}" y1="${Ly}" x2="${Rx}" y2="${Ry}" stroke="#7a5a2f" stroke-width="9" stroke-linecap="round"/><circle cx="${cx}" cy="${py}" r="10" fill="#b08d5a" stroke="#7a5a2f" stroke-width="2"/>`;
-  if(o.note)s+=`<text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${(o.tilt||'bal')==='bal'?'#1f8a57':'#c2410c'}" font-family="LM Sans,system-ui,sans-serif">${catEsc(o.note)}</text>`;
+  if(o.note)s+=`<text x="210" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="${(o.tilt||'bal')==='bal'?'#1f8a57':'#c2410c'}" font-family="Nunito,system-ui,sans-serif">${catEsc(o.note)}</text>`;
   return `<svg viewBox="0 0 420 250" role="img" aria-label="${catEsc(o.label||'Cân đĩa')}">${s}</svg>`;
 }
 /* Hạng tử có số mũ (30/11/2026): 3x^2y, -x^3, x^{10}. Sau ^ lấy {…}, hoặc cả dãy chữ số, hoặc một kí tự.
@@ -283,7 +283,7 @@ function drawEquation(o={}){
     if(i<rows.length-1){const ya=y+3,yb=ya+AG-6;
       if(!o.noArrows){
         s+=`<path d="M${cx} ${ya}V${yb}" stroke="#149c8c" stroke-width="2.5" fill="none"/><path d="M${cx-6} ${yb-6}L${cx} ${yb}L${cx+6} ${yb-6}" stroke="#149c8c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-        if((o.arrows||[])[i])s+=`<text x="${cx+14}" y="${ya+AG/2-1}" dy=".35em" font-size="13" font-weight="700" fill="#0f7a6e" font-family="LM Sans,system-ui,sans-serif">${catEsc(o.arrows[i])}</text>`}
+        if((o.arrows||[])[i])s+=`<text x="${cx+14}" y="${ya+AG/2-1}" dy=".35em" font-size="13" font-weight="700" fill="#0f7a6e" font-family="Nunito,system-ui,sans-serif">${catEsc(o.arrows[i])}</text>`}
       y+=AG}
   });
   return `<svg viewBox="0 0 420 ${H}" role="${o.tap?'group':'img'}" aria-label="${catEsc(o.label||'Đẳng thức')}">${s}</svg>`;
