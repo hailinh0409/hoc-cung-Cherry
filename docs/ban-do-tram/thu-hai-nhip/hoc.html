@@ -233,7 +233,7 @@ function goChu(b,html){if(html===GO.html)return;GO.html=html;clearInterval(GO.t)
 $('#bub').onclick=()=>{if(!GO.done&&GO.ket)GO.ket()};
 
 /* ---------- máy chạy ---------- */
-const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'';
+const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(location.hash);  // giáo viên chơi thử: không tính sao
 let S;
 function batDau(){S={q:DAY.map(f=>({f,lai:0})).concat(KHEP.map(f=>({f,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[]};vao()}
 function vao(){const it=S.q[S.i];S.m=it.f();S.m.lai=it.lai;S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
@@ -307,9 +307,9 @@ const SAO_SVG=(on,moi)=>`<svg class="${moi?'moi':''}" viewBox="0 0 24 24"><path 
 function soSao(){const d=S.sao.filter(Boolean).length;return d>=4?3:d===3?2:1}
 function ketQua(){S.m={pha:6};top();const n=soSao(),b=$('#bub');goChu(b,n===3?'Tuyệt vời! **3 sao**!':`Được **${n} sao**. Học lại để lấy thêm nhé!`);b.className='bub ok';pose('an-mung');
  $('#main').innerHTML=`<div class="in"><div class="saos">${[0,1,2].map(k=>SAO_SVG(k<n,1)).join('')}</div><div class="card"><div class="sum"><span>Câu lấy sao đúng</span><b>${S.sao.filter(Boolean).length}/4</b></div><div class="sum"><span>Đúng ngay lần đầu (cả lượt)</span><b>${S.dung1}/${S.tong}</b></div><div class="sum"><span>Lần bị nhắc làm chậm lại</span><b>${S.voi}</b></div></div>
-  <div class="the">${md(DH)}</div><p class="note">Thẻ dấu hiệu và mẹo đã vào Sổ tay. Trạm này vào lịch ôn sau 1, 3, 7, 21 ngày.</p></div>`;
+  <div class="the">${md(DH)}</div><p class="note">${GV?'Thầy đang chơi thử: không tính sao, không vào lịch ôn.':'Thẻ dấu hiệu và mẹo đã vào Sổ tay. Trạm này vào lịch ôn sau 1, 3, 7, 21 ngày.'}</p></div>`;
  $('#nav').className='nav ok';$('#nav').innerHTML='<button class="go" id="go">Về bản đồ</button>';$('#go').onclick=()=>veBanDo(n)}
-function veBanDo(n){location.href='index.html'+(TRAM&&n?`#xong=${TRAM},${n}`:'')}
+function veBanDo(n){location.href='index.html'+(GV?'#gv=1':TRAM&&n?`#xong=${TRAM},${n}`:'')}
 window.HOC={get S(){return S},vao,sinhTinh,sinhHinh,sinhKetLuan,doLon,ve,kiem,tiep};
 batDau();
 }
