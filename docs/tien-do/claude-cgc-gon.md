@@ -24,6 +24,8 @@ Thầy (08/12/2026): "Dạng Toán suy luận đa bước như hình học lớp
 - Xem thử 390×844: mọi màn vừa một màn hình, không cuộn; xếp dòng, giải mẫu, dải sai đúng.
 - Kiểm thử `tests/ly-thuyet.test.mjs` (sinh câu, mũ góc); tài liệu `docs/ly-thuyet-bac-thang/cu-phap.md` mục "Bài chứng minh".
 
+- Thầy góp ý lần 2 ("Tôi vẫn chưa ưng": màn nặng chữ, câu dễ đoán, em chỉ chọn, thiếu dạy cách nghĩ): thêm câu `tg`, `cap`, `th`, màn `viet` (em tự viết từng dòng), dải Biết · Cần thay đề, lý do nhiễu lấy từ cùng bài; soạn lại 3 lượt: Xem mẫu (9) · Tìm đường (10) · Tự viết (11).
+
 ## Còn lại
 - Thầy xem thử bằng tài khoản giáo viên rồi quyết định có đổi `hocsinh: true` và nhân rộng sang g.c.g, c.c.c không.
 

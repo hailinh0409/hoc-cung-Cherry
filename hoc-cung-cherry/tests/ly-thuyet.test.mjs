@@ -96,12 +96,30 @@ test('bài chứng minh: máy tự sinh câu từ các dòng cm', () => {
   assert.match(T.hinh.h1, /<svg/);
   assert.equal(m[0].hinh, 'h1');
   assert.deepEqual(m[1].pa, ['giả thiết', 'cạnh chung', 'hai góc đối đỉnh']);
-  assert.equal(m[1].cm.length, 1); assert.equal(m[1].cm[0][2], 'hoi');
+  assert.equal(m[1].cm, undefined, 'màn Vì sao chỉ hiện hình và câu hỏi');
   assert.equal(m[2].pa[0], 'c.g.c'); assert.ok(m[2].pa.includes('c.c.c'));
   assert.equal(m[3].pa[0], '$AD$ là cạnh chung'); assert.equal(m[3].cm[1][2], 'thieu');
   assert.equal(m[4].pa[0], 'Dòng 1'); assert.equal(m[4].cm[0][1], 'cạnh chung');
   assert.deepEqual(m[5].xep, ['$AB = AC$ (giả thiết)', '$AD$ là cạnh chung', '$△ABD = △ACD$ (c.g.c)']);
   assert.ok(m[5].kho.includes('$AB = BC$'));
   assert.equal(m[6].hinh, 'h1'); assert.equal(m[6].de, undefined);
+  assert.deepEqual(soatLy({ bai: 'x', hocsinh: false, trams: { 1: T } }, 'x'), []);
+});
+
+test('bài chứng minh: dạy cách nghĩ (tg, cap, th) và tự viết (viet)', () => {
+  const T = moRongGon({ ten: 'X', gon: [{ luot: 'Một', biet: ['$OA = OB$'], can: '$MA = MB$',
+    tg: ['$△OAM$', '$△OBM$'], tgNhieu: ['$△OAM$ và $△OAB$'], nhieu: ['$MA = OA$'],
+    cm: [['$OA = OB$', 'giả thiết'], ['$∠AOM = ∠BOM$', 'tia phân giác'], ['$OM$ là cạnh chung', ''], ['$△OAM = △OBM$', 'c.g.c'], ['$MA = MB$', 'hai cạnh tương ứng']],
+    cau: ['tg', 'cap', 'th', 'lydo:1', 'viet'] }] });
+  const m = T.man.map(x => x.lam);
+  assert.deepEqual(m.map(x => x.loai), ['cau', 'xep', 'cau', 'cau', 'viet', 'xong']);
+  assert.deepEqual(m[0].bc, { biet: ['$OA = OB$'], can: '$MA = MB$' });
+  assert.equal(m[0].pa[0], '$△OAM$ và $△OBM$');
+  assert.ok(m[1].tapHop); assert.equal(m[1].xep.length, 3); assert.ok(m[1].kho.includes('$MA = MB$'), 'điều cần chứng minh là bẫy');
+  assert.deepEqual(m[2].pa, ['c.g.c', 'c.c.c', 'g.c.g']);
+  assert.ok(m[3].pa.includes('tia phân giác'), 'lý do nhiễu lấy từ dòng khác cùng bài');
+  assert.equal(m[4].dong.length, 5); assert.equal(m[4].dong[2].l, undefined);
+  assert.ok(!m[4].dong[0].kn.includes('$OA = OB$'));
+  assert.deepEqual(cacLuot(T.man).map(l => l.tl), [1 + 3 + 1 + 1 + 9]);
   assert.deepEqual(soatLy({ bai: 'x', hocsinh: false, trams: { 1: T } }, 'x'), []);
 });

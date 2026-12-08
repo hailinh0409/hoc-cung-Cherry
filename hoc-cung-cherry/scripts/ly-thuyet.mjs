@@ -9,7 +9,7 @@ import { hinhHoc } from '../client/hinhhoc.js';
 export const LY_DIR = fileURLToPath(new URL('../ly-thuyet/', import.meta.url));
 export const QUA = ['tao', 'dau', 'cherry', 'chuoi', 'cam', 'nho', 'le', 'dua'];
 export const MAT = ['chao', 'khen', 'y-tuong', 'suy-nghi', 'dong-vien', 'vui', 'ngac-nhien', 'buon-tiec', 'co-len', 'an-mung', 'chi-tay', 'thi-tham', 'doc-sach', 'hoi-hop', 'tam-biet'];
-export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'meo', 'cau', 'xep', 'cap', 'cmxem', 'xong'];
+export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'meo', 'cau', 'xep', 'cap', 'cmxem', 'viet', 'xong'];
 
 // Soát chữ: $ phải chẵn, không dùng lệnh LaTeX (dấu \), biểu tượng :…: phải có thật
 function chu(s, noi, loi) {
@@ -104,7 +104,9 @@ function soatMan(T, s, noi, loi, laDe = false) {
   if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
   // Kiểu gọn (thầy chốt 08/12/2026)
   if (L === 'meo') { chu(B.meo, `${noi} meo`, loi); if (B.vd != null) chu(B.vd, `${noi} vd`, loi); }
-  const gonCtx = ['cau', 'xep', 'cmxem'].includes(L);
+  const gonCtx = ['cau', 'xep', 'cmxem', 'viet'].includes(L);
+  if (gonCtx && B.bc) { (B.bc.biet || []).forEach(x => chu(x, `${noi} biết`, loi)); if (B.bc.can) chu(B.bc.can, `${noi} cần`, loi); }
+  if (L === 'viet') (B.dong || []).forEach((d, j) => { if (!d.k || (d.kn || []).length < 1 || (d.l && (d.ln || []).length < 1)) loi.push(`${noi} dòng ${j + 1}: thiếu khẳng định/lý do nhiễu`); [d.k, d.l, ...(d.kn || []), ...(d.ln || [])].filter(Boolean).forEach(x => chu(x, `${noi} dòng ${j + 1}`, loi)); });
   if (gonCtx && B.hinh != null && !(T.hinh && T.hinh[B.hinh])) loi.push(`${noi}: hình "${B.hinh}" chưa vẽ được`);
   if (gonCtx && B.de != null) chu(B.de, `${noi} đề`, loi);
   if (gonCtx && B.cm != null) (B.cm || []).forEach((d, j) => { if (!Array.isArray(d) || typeof d[0] !== 'string') loi.push(`${noi} dòng ${j + 1}: phải là [khẳng định, lý do]`); else { chu(d[0], `${noi} dòng ${j + 1}`, loi); if (d[1]) chu(d[1], `${noi} dòng ${j + 1} lý do`, loi); } });
@@ -141,26 +143,58 @@ const ngan = s => { const t = String(s || '').replace(/\$|\*\*|:[a-z]+:/g, ''); 
 const TRUONG_HOP = ['c.g.c', 'c.c.c', 'g.c.g'];
 const LY_DO_CHUNG = ['cạnh chung', 'hai góc đối đỉnh', 'hai cạnh tương ứng', 'hai góc tương ứng', 'tia phân giác', 'trung điểm'];
 const dongCm = d => d[1] ? `${d[0]} (${d[1]})` : d[0];
-function lyDoNhieu(d, k) {
+const laTH = x => TRUONG_HOP.includes(String(x || '').toLowerCase());
+const duyNhat = a => [...new Set(a.filter(Boolean))];
+// Lý do nhiễu: ưu tiên lý do của các dòng khác trong cùng bài (cùng ngữ cảnh, em phải nhìn hình mới loại được)
+function lyDoNhieu(cm, k) {
+  const d = cm[k];
   if (Array.isArray(d[2]) && d[2].length) return d[2].slice(0, 2);
-  const dung = String(d[1] || '').toLowerCase();
-  const kho = TRUONG_HOP.includes(dung) ? TRUONG_HOP.filter(x => x !== dung) : LY_DO_CHUNG.filter(x => !dung.includes(x) && !x.includes(dung));
-  return [0, 1].map(i => kho[(k + i) % kho.length]);
+  if (laTH(d[1])) return TRUONG_HOP.filter(x => x !== String(d[1]).toLowerCase()).slice(0, 2);
+  const cung = duyNhat(cm.map(x => x[1]).filter(x => x && !laTH(x) && x !== d[1]));
+  const chung = LY_DO_CHUNG.filter(x => x !== d[1] && !cung.includes(x) && !String(d[1]).includes(x));
+  return [...cung, ...chung.slice(k % 2)].slice(0, 2);
+}
+// Khẳng định nhiễu cho dòng k khi ghép bài: điều chưa biết (nhieu), điều cần chứng minh, các dòng chưa tới lượt
+function khNhieu(l, cm, k, t) {
+  const sau = cm.slice(Math.max(k + 1, t)).map(x => x[0]);
+  const can = l.can && l.can !== cm[k][0] && k < cm.length - 1 ? [l.can] : [];
+  const ds = duyNhat([...(l.nhieu || []), ...can, ...sau]).filter(x => x !== cm[k][0]);
+  return [0, 1].map(i => ds[(k + i) % ds.length]).filter((x, i, a) => x && a.indexOf(x) === i);
 }
 function cauCm(l, spec, ctx, loi) {
   const cm = l.cm || [], [kieu, so] = String(spec).split(':'), k = +so - 1, d = cm[k];
+  const t = cm.findIndex(x => laTH(x[1])), cap = t > 0 ? cm.slice(0, t) : [];
   const can = (dk, m) => { if (!dk) loi.push(`lượt "${l.luot}": ${m}`); return dk; };
-  if (kieu === 'mau') return can(cm.length, "'mau' cần cm") && { loai: 'cmxem', ...ctx, cm };
+  if (kieu === 'mau') return can(cm.length, "'mau' cần cm") && { loai: 'cmxem', ...ctx, de: l.de, nghi: l.nghi, cm };
   if (kieu === 'xep') return can(cm.length, "'xep' cần cm") && { loai: 'xep', dong: true, ...ctx, hoi: 'Xếp các dòng chứng minh theo đúng thứ tự', xep: cm.map(dongCm), kho: [...cm.map(dongCm), ...(l.nhieu || []).slice(0, 1)], vi: (l.nhieu || [])[0] ? `Dòng “${l.nhieu[0]}” chưa có lý do, không dùng.` : undefined };
+  if (kieu === 'tg') {
+    if (!can(l.can && Array.isArray(l.tg) && (l.tgNhieu || []).length, "'tg' cần can, tg [tam giác 1, tam giác 2], tgNhieu")) return null;
+    return { loai: 'cau', ...ctx, hoi: `Muốn có ${l.can}, ta xét hai tam giác nào?`, pa: [l.tg.join(' và '), ...l.tgNhieu.slice(0, 2)], vi: l.tgVi || `Hai tam giác chứa hai vế của ${l.can}: ${l.tg.join(' và ')}.` };
+  }
+  if (kieu === 'cap') {
+    if (!can(cap.length >= 2 && (l.nhieu || []).length, "'cap' cần cm có dòng lý do c.g.c (c.c.c, g.c.g) và nhieu")) return null;
+    const bay = l.can && l.can !== cm[t][0] ? [l.can] : [];
+    const kho = duyNhat([...cap.map(x => x[0]), ...l.nhieu.slice(0, 2), ...bay]);
+    return { loai: 'xep', dong: true, tapHop: true, ...ctx, hoi: `Chọn ${cap.length} cặp bằng nhau đã biết`, xep: cap.map(x => x[0]), kho,
+      vi: [bay.length ? `${l.can} là điều cần chứng minh, chưa được dùng.` : '', `${l.nhieu.slice(0, 2).join(', ')}: chưa biết.`].filter(Boolean).join(' ') };
+  }
+  if (kieu === 'th') {
+    if (!can(t > 0, "'th' cần dòng lý do c.g.c (c.c.c, g.c.g)")) return null;
+    return { loai: 'cau', ...ctx, cm: cap, hoi: `Vậy ${cm[t][0]} theo trường hợp nào?`, pa: [cm[t][1], ...lyDoNhieu(cm, t)], vi: cm[t][3] };
+  }
+  if (kieu === 'viet') {
+    if (!can(cm.length >= 2, "'viet' cần cm")) return null;
+    return { loai: 'viet', ...ctx, hoi: 'Tự viết bài chứng minh', dong: cm.map((x, j) => ({ k: x[0], kn: khNhieu(l, cm, j, t), ...(x[1] ? { l: x[1], ln: lyDoNhieu(cm, j) } : {}) })) };
+  }
   if (!can(d, `'${spec}': không có dòng ${so}`)) return null;
-  if (kieu === 'lydo') return can(d[1], `'${spec}': dòng ${so} không có lý do`) && { loai: 'cau', ...ctx, cm: cm.slice(0, k + 1).map((x, j) => j === k ? [x[0], x[1], 'hoi'] : x), hoi: `Vì sao ${d[0]}?`, pa: [d[1], ...lyDoNhieu(d, k)], vi: d[3] };
+  if (kieu === 'lydo') return can(d[1], `'${spec}': dòng ${so} không có lý do`) && { loai: 'cau', ...ctx, hoi: `Vì sao ${d[0]}?`, pa: [d[1], ...lyDoNhieu(cm, k)], vi: d[3] };
   if (kieu === 'thieu') return can((l.nhieu || []).length, `'${spec}': cần nhieu (dòng nhiễu)`) && { loai: 'cau', ...ctx, cm: cm.map((x, j) => j === k ? [x[0], x[1], 'thieu'] : x), hoi: `Dòng ${so} là`, pa: [d[0], ...l.nhieu.slice(0, 2)], vi: d[3] || (d[1] ? `${d[0]} (${d[1]}).` : undefined) };
   if (kieu === 'sai') {
     if (!can(d[1], `'${spec}': dòng ${so} không có lý do để thay`)) return null;
-    const r = lyDoNhieu(d, k)[0], khac = cm.map((_, j) => j).filter(j => j !== k).slice(0, 2);
+    const r = lyDoNhieu(cm, k)[0], khac = cm.map((_, j) => j).filter(j => j !== k).slice(0, 2);
     return { loai: 'cau', ...ctx, cm: cm.map((x, j) => j === k ? [x[0], r] : x), hoi: 'Dòng nào sai?', pa: [`Dòng ${so}`, ...khac.map(j => `Dòng ${j + 1}`)], vi: `${d[0]} vì ${d[1]}, không phải vì ${r}.` };
   }
-  loi.push(`lượt "${l.luot}": không hiểu câu '${spec}' (có: mau, lydo:k, thieu:k, sai:k, xep)`);
+  loi.push(`lượt "${l.luot}": không hiểu câu '${spec}' (có: mau, tg, cap, lydo:k, th, thieu:k, viet, sai:k, xep)`);
   return null;
 }
 function veHinh(src, loi, noi) {
@@ -174,7 +208,8 @@ export function moRongGon(T) {
   T.gon.forEach((l, k) => {
     const kk = 'meo' + (k + 1), dau = man.length;
     if (l.hinh) { const v = veHinh(l.hinh, loi, `lượt "${l.luot}" hình`); if (v) hinh['h' + (k + 1)] = v; }
-    const ctx = { hinh: l.hinh ? 'h' + (k + 1) : undefined, de: l.de };
+    const bc = l.biet || l.can ? { biet: l.biet || [], can: l.can } : undefined;
+    const ctx = { hinh: l.hinh ? 'h' + (k + 1) : undefined, ...(bc ? { bc } : { de: l.de }) };
     if (l.meo) {
       the[kk] = { nhan: 'Mẹo', tieu: l.luot, loi: [l.meo, ...(l.vd ? [l.vd] : [])] };
       man.push({ ten: 'Mẹo: ' + l.luot, soTay: kk, lam: { loai: 'meo', meo: l.meo, vd: l.vd } });
@@ -186,7 +221,7 @@ export function moRongGon(T) {
         : dap && dap.cap ? { loai: 'cap', hoi, cap: dap.cap, vi }
         : dap && dap.xep ? { loai: 'xep', hoi, ...dap, vi } : { loai: 'cau', hoi, pa: [], vi };
       if (them && them.hinh) lam.hinh = ctx.hinh;
-      if (them && them.de) lam.de = ctx.de;
+      if (them && them.de) { if (ctx.bc) lam.bc = ctx.bc; else lam.de = ctx.de; }
       man.push({ ten, lam });
     });
     if (man.length > dau) man[dau].luot = l.luot; else loi.push(`lượt "${l.luot}": chưa có màn nào`);
@@ -212,6 +247,7 @@ export function soTraLoi(s) {
     case 'cau': return 1;
     case 'xep': return (l.xep || []).length;
     case 'cap': return (l.cap || []).length;
+    case 'viet': return (l.dong || []).reduce((n, d) => n + 1 + (d.l ? 1 : 0), 0);
     case 'bang': return (l.xep ? String(l.so || '').length : 0) + (l.tim || []).length;
     default: return 0;
   }

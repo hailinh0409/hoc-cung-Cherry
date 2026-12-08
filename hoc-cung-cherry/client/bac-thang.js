@@ -210,6 +210,11 @@ const BT_CSS=`
 .bt-q .bt-hoi{margin-top:6px;font-size:19px}.bt-q .bt-pa{gap:8px;margin-top:6px}.bt-q .bt-pa button{min-height:48px;font-size:18px;padding:6px 10px}
 .bt-pool.dong{flex-direction:column;align-items:stretch;gap:7px}.bt-pool.dong button{width:auto;height:auto;min-height:44px;font:400 17px/1.35 var(--nd-phong,system-ui),system-ui,sans-serif;padding:6px 10px;text-align:left}
 .bt-xd{margin:4px 0 0;padding:6px 10px 6px 32px;background:#fff;border-radius:14px;min-height:44px;font-size:17px;line-height:1.35}
+.bt-bc{display:flex;flex-direction:column;gap:3px;margin:6px 2px 0;font-size:16.5px;line-height:1.35;color:#14323a}.bt-bc b{display:inline-block;min-width:38px;font:800 12.5px Nunito,system-ui,sans-serif;color:var(--mu);text-transform:uppercase}
+.bt-nghi{margin:6px 0 0;padding:8px 12px;border-radius:14px;background:var(--blubg);color:#1f4f8f;font-size:16px;line-height:1.4}
+.bt-xd.tap:empty::before{content:"Chạm để chọn"!important}
+.bt-vh{margin:10px 2px 6px;font:800 17px Nunito,system-ui,sans-serif}.bt-vp{gap:7px!important}.bt-vp button{min-height:46px!important;font-size:17px!important}
+.bt-cm .o{display:inline-block;min-width:60px;background:#fff3c4;border-radius:8px;height:1.2em;vertical-align:middle}
 .bt-xd li button{all:unset;cursor:pointer;display:block;padding:2px 0}.bt-xd:empty::before{content:"Chạm các dòng bên dưới theo thứ tự";color:#b9ad95;font:700 14px Nunito,system-ui,sans-serif;margin-left:-22px}
 .bt button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 .bt-ro{position:absolute;top:8px;right:12px;font:800 12px Nunito,system-ui,sans-serif;background:var(--night);color:#fff;border-radius:99px;padding:4px 10px;z-index:2}
@@ -329,7 +334,8 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   const KHEN=['Chuẩn!','Giỏi lắm!','Đúng rồi!','Tuyệt!'],khen=()=>KHEN[Math.floor(Math.random()*KHEN.length)];
   // Bài chứng minh (kiểu gọn): hình vẽ sẵn lúc build (T.hinh), đề, các dòng chứng minh [khẳng định, lý do, dấu] (dấu 'thieu': dòng che, 'hoi': lý do che)
   const cmHTML=(cm,moi)=>`<ol class="bt-cm">${cm.map(([k,l,d],j)=>`<li${moi===j?' class="moi"':''}>${d==='thieu'?'<span>…?</span>':F(k)} ${d==='hoi'?'<em class="thieu">(…?)</em>':l?`<em>(${F(l)})</em>`:''}</li>`).join('')}</ol>`;
-  const ctxHTML=s=>`${s.hinh&&T.hinh&&T.hinh[s.hinh]?`<div class="bt-hinh">${T.hinh[s.hinh]}</div>`:''}${s.de?`<p class="bt-de">${F(s.de)}</p>`:''}${s.cm?cmHTML(s.cm):''}`;
+  const bcHTML=b=>b?`<div class="bt-bc">${b.biet&&b.biet.length?`<span><b>Biết</b> ${b.biet.map(F).join('; ')}</span>`:''}${b.can?`<span><b>Cần</b> ${F(b.can)}</span>`:''}</div>`:'';
+  const ctxHTML=s=>`${s.hinh&&T.hinh&&T.hinh[s.hinh]?`<div class="bt-hinh">${T.hinh[s.hinh]}</div>`:''}${s.de?`<p class="bt-de">${F(s.de)}</p>`:bcHTML(s.bc)}${s.cm?cmHTML(s.cm):''}`;
 
   /* Các loại màn (lam.loai). Mỗi loại trả về Promise, xong khi em bấm Tiếp tục. */
   const K={
@@ -361,19 +367,30 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       else{sai();dock('Tiếp tục',{},()=>res({lai:1}));ketQua(0,`<b>Đáp án: ${F('$'+(s.ten?s.ten+' = ':'')+'{'+d.join('; ')+'}$')}</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
   // Xếp các dòng chứng minh theo thứ tự (bài kiểu Parsons): kho có thể có dòng nhiễu; chạm dòng đã xếp để bỏ ra
   xepDong(body,s){return new Promise(res=>{const kho=mix(s.kho.map((x,j)=>({x,j}))),got=[];let khoa=false;
-    body.innerHTML=`<div class="bt-q">${ctxHTML(s)}<h2 class="bt-hoi">${F(s.hoi)}</h2><ol class="bt-xd"></ol><div class="bt-pool dong">${kho.map(p=>`<button data-j="${p.j}">${F(p.x)}</button>`).join('')}</div></div>`;
+    body.innerHTML=`<div class="bt-q">${ctxHTML(s)}<h2 class="bt-hoi">${F(s.hoi)}</h2><ol class="bt-xd${s.tapHop?' tap':''}"></ol><div class="bt-pool dong">${kho.map(p=>`<button data-j="${p.j}">${F(p.x)}</button>`).join('')}</div></div>`;
     const xd=body.querySelector('.bt-xd'),pool=body.querySelector('.bt-pool');
     const ve=()=>{xd.innerHTML=got.map(j=>`<li><button data-j="${j}">${F(s.kho[j])}</button></li>`).join('');go.disabled=!got.length;
       pool.querySelectorAll('button').forEach(b=>{b.hidden=got.includes(+b.dataset.j)})};
     dock('Kiểm tra',{dis:1});
     pool.onclick=e=>{const b=e.target.closest('button');if(!b||khoa)return;got.push(+b.dataset.j);am('tap');ve()};
     xd.onclick=e=>{const b=e.target.closest('button');if(!b||khoa)return;got.splice(got.indexOf(+b.dataset.j),1);am('tap');ve()};
-    onGo=()=>{if(!got.length)return;khoa=true;const a=got.map(j=>String(s.kho[j])),d=s.xep.map(String),ok=a.join('|')===d.join('|');
+    onGo=()=>{if(!got.length)return;khoa=true;const a=got.map(j=>String(s.kho[j])),d=s.xep.map(String),so=x=>s.tapHop?x.slice().sort().join('|'):x.join('|'),ok=so(a)===so(d);
       if(ok){dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>`)}
       else{sai();dock('Tiếp tục',{},()=>res({lai:1}));const p=body.querySelector('.bt-pool');if(p)p.remove();
-        xd.innerHTML=d.map(x=>`<li>${F(x)}</li>`).join('');ketQua(0,`<b>Chưa đúng. Thứ tự đúng ở trên.</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
+        xd.innerHTML=d.map(x=>`<li>${F(x)}</li>`).join('');ketQua(0,`<b>${s.tapHop?'Chưa đúng. Các cặp đúng ở trên.':'Chưa đúng. Thứ tự đúng ở trên.'}</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
+  // Tự viết bài chứng minh: từng dòng chọn khẳng định rồi chọn lý do (dong [{k, kn, l, ln}]); chạm nhầm 2 lần trở lên thì quay lại cuối lượt
+  viet(body,s){return new Promise(res=>{const D=s.dong;let k=0,b='k',nham=0;
+    body.innerHTML=`<div class="bt-q">${ctxHTML(s)}<ol class="bt-cm"></ol><p class="bt-vh"></p><div class="bt-pa bt-vp"></div></div>`;
+    const ol=body.querySelector('.bt-cm'),vh=body.querySelector('.bt-vh'),vp=body.querySelector('.bt-vp');dock('Viết từng dòng',{dis:1});
+    const ve=()=>{ol.innerHTML=D.slice(0,k).map(d=>`<li>${F(d.k)}${d.l?` <em>(${F(d.l)})</em>`:''}</li>`).join('')+(k<D.length?`<li class="moi">${b==='l'?`${F(D[k].k)} <em class="thieu">(…?)</em>`:'<span class="o"></span>'}</li>`:'');
+      if(k>=D.length){vh.remove();vp.remove();dock('Tiếp tục',{},()=>res(nham>=2?{lai:1}:{}));ketQua(!nham,nham?`<b>Xong bài! ${nham} lần chạm nhầm.</b>`:`<b>${khen()} Tự viết trọn bài.</b>`);return}
+      const d=D[k],pa=mix((b==='k'?[d.k,...d.kn]:[d.l,...d.ln]).map((h,j)=>({h,j})));
+      vh.textContent=b==='k'?`Dòng ${k+1}: viết gì?`:'Vì sao?';vp.innerHTML=pa.map(p=>`<button data-j="${p.j}">${F(p.h)}</button>`).join('')};
+    vp.onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;
+      if(x.dataset.j==='0'){am('tap');if(b==='k'&&D[k].l)b='l';else{k++;b='k'}ve()}else{sai();nham++;x.classList.add('no');x.disabled=true}};
+    ve()})},
   // Mẫu chứng minh: hình, đề, từng dòng hiện dần (khẳng định và lý do)
-  cmxem(body,s){return new Promise(res=>{let n=0;const vd=()=>{body.innerHTML=`<div class="bt-q"><span class="bt-tag">Cherry giải mẫu</span>${ctxHTML({hinh:s.hinh,de:s.de})}${cmHTML(s.cm.slice(0,n),n-1)}</div>`};
+  cmxem(body,s){return new Promise(res=>{let n=0;const vd=()=>{body.innerHTML=`<div class="bt-q"><span class="bt-tag">Cherry giải mẫu</span>${ctxHTML({hinh:s.hinh,de:s.de,bc:s.bc})}${s.nghi&&n>0?`<p class="bt-nghi">${F(s.nghi)}</p>`:''}${cmHTML(s.cm.slice(0,n),n-1)}</div>`};
     const tiep=()=>{n++;vd();if(n<s.cm.length)dock(`Dòng tiếp (${n}/${s.cm.length})`,{mau:1},tiep);else dock('Tiếp tục',{},res)};
     vd();dock('Xem dòng đầu',{mau:1},tiep)})},
   cap(body,s){return new Promise(res=>{const L=mix(s.cap.map((p,j)=>({h:p[0],j}))),R=mix(s.cap.map((p,j)=>({h:p[1],j})));let a=null,con=s.cap.length,saiN=0;

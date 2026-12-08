@@ -66,6 +66,43 @@ Em thấy: đầu lượt thẻ **Mẹo** (vào Sổ tay), rồi mỗi màn mộ
 
 ### Bài chứng minh (hình học lớp 7–9)
 
+Làm thử ở Toán 7 Bài 14 Trạm 2 "Dùng trường hợp c.g.c" (`ly-thuyet/k7-b14.js`). Thầy góp ý lần 2 (08/12/2026): màn ít chữ, câu khó đoán, em tự viết bài, dạy **cách nghĩ** trước cách trình bày. Thầy soạn **một bài chứng minh** cho mỗi lượt, máy tự sinh câu.
+
+```js
+{ luot: 'Tìm đường',
+  hinh: 'diem=A(0,2.4),B(4,0),C(0,0),D(4,2.4),O(giao:AB,CD); doan=OA,OB,OC,OD,AC,BD; canh=OA:1,OB:1,OC:2,OD:2; goc=AOC:1,BOD:1',
+  biet: ['$O$ là trung điểm của $AB$ và của $CD$'], can: '$BD = AC$',   // dải Biết · Cần thay cho đề dài
+  tg: ['$△OAC$', '$△OBD$'], tgNhieu: ['$△ABD$ và $△ABC$', '$△OBD$ và $△OAD$'],
+  cm: [                                   // mỗi dòng: [khẳng định, lý do, [lý do nhiễu], giải thích khi sai]
+    ['$OA = OB$', '$O$ là trung điểm $AB$'],
+    ['$∠AOC = ∠BOD$', 'hai góc đối đỉnh'],
+    ['$OC = OD$', '$O$ là trung điểm $CD$'],
+    ['$△OAC = △OBD$', 'c.g.c'],
+    ['$AC = BD$', 'hai cạnh tương ứng'],
+  ],
+  nhieu: ['$OA = OC$', '$∠OAC = ∠OCA$'],  // điều chưa biết: bẫy khi chọn cặp, khi viết bài
+  cau: ['tg', 'cap', 'lydo:1', 'lydo:2', 'thieu:3', 'th', 'lydo:5'] }
+```
+
+- `hinh`: tham số hình mẫu `hinh-hoc`, máy vẽ sẵn lúc build. `biet`, `can`: hiện thành dải ngắn **Biết · Cần** trên mọi màn. `de` (đề đầy đủ) chỉ hiện ở màn giải mẫu. `nghi`: một câu Cherry nói cách nghĩ trong màn giải mẫu.
+- Góc viết `$∠BAD$` (hiện mũ), tam giác `$△ABC$`. Chữ `c.g.c` để ngoài `$…$`.
+- Câu máy tự sinh (k đếm từ 1). **Cách nghĩ:**
+  - `'tg'`: "Muốn có $BD = AC$, ta xét hai tam giác nào?" (cần `tg`, `tgNhieu`).
+  - `'cap'`: chọn đủ các cặp bằng nhau đã biết (các dòng trước dòng c.g.c) giữa điều chưa biết (`nhieu`) và điều cần chứng minh (bẫy).
+  - `'lydo:k'`: "Vì sao …?". Lý do nhiễu lấy từ lý do các dòng khác **cùng bài**, em phải nhìn hình mới loại được. Ghi `[lý do nhiễu]` ở dòng nếu muốn tự chọn.
+  - `'th'`: hiện các cặp vừa tìm, hỏi trường hợp nào (c.g.c / c.c.c / g.c.g).
+- **Trình bày:**
+  - `'mau'`: Cherry giải mẫu, em bấm hiện từng dòng (không tính lần trả lời).
+  - `'thieu:k'`: dòng k để trống, chọn khẳng định đúng.
+  - `'viet'`: **em tự viết cả bài**: mỗi dòng chọn khẳng định (giữa điều chưa biết, điều cần chứng minh, dòng chưa tới lượt) rồi chọn lý do. Chạm nhầm 2 lần trở lên thì bài quay lại cuối lượt.
+  - Còn dùng được: `'sai:k'` (tìm dòng sai), `'xep'` (xếp dòng có sẵn).
+- Câu viết tay như kiểu gọn; thêm `{ hinh: true, de: true }` ở cuối nếu cần hiện hình, dải Biết · Cần.
+- Nhịp nên dùng: lượt 1 **Xem mẫu** (mau, cap, lydo, th), lượt 2 **Tìm đường** (tg, cap, lydo, th), lượt 3 **Tự viết** (tg, viet). Mỗi lượt vẫn khoảng 10 lần trả lời.
+
+Em thấy: đầu lượt thẻ **Mẹo** (vào Sổ tay), rồi mỗi màn một câu: chọn, bấm **Kiểm tra**, dải đáy xanh "Chuẩn!" hoặc đỏ "Đáp án: …" kèm lý do. **Câu sai quay lại cuối lượt** (tối đa hai lần). Không có lời Cherry ở từng câu, dải giữ mạch, thẻ úp, câu dễ hơn. Xong lượt vẫn có màn mừng, +XP, học tiếp lượt dở như kiểu lượt ngắn.
+
+### Bài chứng minh (hình học lớp 7–9)
+
 Làm thử ở Toán 7 Bài 14 Trạm 2 "Dùng trường hợp c.g.c" (`ly-thuyet/k7-b14.js`). Thầy soạn **một bài chứng minh** cho mỗi lượt, máy tự sinh câu hỏi.
 
 ```js
