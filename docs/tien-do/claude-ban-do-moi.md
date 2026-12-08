@@ -36,7 +36,8 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 - Thầy chốt (08/12/2026): **thay luôn màn bản đồ của giáo viên** bằng lưới ô. Bản thử (`luoi-o.html`, chuyển vai ở màn chọn khối): mọi ô mở; dưới ô là số em đã xong / sĩ số, vạch sáng trong ô theo tỉ lệ; chấm đỏ là số em đang kẹt; ô Nháp/Ẩn màu khóa; hàng Ôn tập chưa có câu hiện ô viền đứt "Trống". Chạm ô: Chơi thử (không tính sao), Sửa trạm, Duyệt/Ẩn, Xem các em kẹt. Nút Giao ở mỗi hàng; ô lớn cuối phần hiện số em đã đạt; mục lục hiện % lớp đã xong; thanh dưới thêm Giao bài · Theo dõi như app. Số liệu lớp là giả lập.
 - Thầy muốn (08/12/2026) **công thức đồng nhất với phông chữ**. Màn học: chữ số, °, −, +, =, ×, ÷ dùng thẳng Nunito; các kí hiệu Nunito không có (∥ ⊥ ∠ ≠ ≤ ≥ ⇒ Δ π ∈) vẽ bằng SVG nét tròn cùng độ đậm (`KH` trong `hoc.html`), hiện dần cùng chữ, máy đọc màn hình đọc thành lời ("song song"). Chưa vẽ ℕ ℤ ℚ ℝ, √, phân số: cần cho mạch Đại số.
 - Thầy chốt (08/12/2026): **công thức theo nét Nunito chỉ ở màn lý thuyết**; Luyện tập và Thi đấu giữ nguyên MathJax 4 + New Computer Modern, chữ LM Sans. Đã đếm lệnh công thức trong 157 file .tex trên main: nhiều nhất `^` `widehat` `ot` `	rc` `dfrac/rac` `sqrt` `	riangle` `	ext` `overrightarrow/ec` `_` `parallel` `in` `{ }` `pi` `mathbb` `
-e ge le` `dots` `left ight` `perp`; ít hơn: `pprox 	imes sin s 	an overline mid Leftrightarrow Rightarrow equiv pmod lpha sim subset pm cases`. Bộ kí hiệu nét Nunito làm dần trong màn học; mạch Đại số cần thêm phân số, căn, mũ, ℕ ℤ ℚ ℝ.
+e ge le` `dots` `left 
+ight` `perp`; ít hơn: `pprox 	imes sin s 	an overline mid Leftrightarrow Rightarrow equiv pmod lpha sim subset pm cases`. Bộ kí hiệu nét Nunito làm dần trong màn học; mạch Đại số cần thêm phân số, căn, mũ, ℕ ℤ ℚ ℝ.
 
 ## Đang làm dở
 - Không có.
@@ -64,3 +65,22 @@ Bản thử: mở `thu-hai-nhip/index.html` qua máy chủ tĩnh (cần thư m�
 ## Lưu ý cho người tiếp quản
 - Không thêm loại màn mới; chỉ thêm trường `thu`, `meoTrong` và kiểu điền `{ dien }` vào kiểu gọn.
 - Phần chấm sao không làm ở đây (PR #141).
+
+## Kế hoạch làm trọn Toán 7 (thầy chốt 08/12/2026: làm trọn khối 7 trước, chưa làm theo khuôn cho cả 6–9)
+
+Toán 7 có 37 bài, dùng đủ 11 khuôn: K6 10 bài, K3 5, K1 4, K7 4, K10 3, K2 2, K4 2, K8 2, K9 2, K11 2, K5 1.
+Mỗi khuôn: bài mẫu → kịch bản khoảng 11 lần trả lời → đồ chơi Khám phá → máy sinh → thầy duyệt bản thử → chốt bảng dữ liệu khuôn.
+Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một bản thử mở từ ô trên lưới ô):
+
+1. K1 · Bài 1 Tập hợp các số hữu tỉ (kèm phân số, ℚ nét Nunito) · đồ chơi: kéo thẻ vào 2 giỏ, đoán luật
+2. K2 · Bài 2 Cộng, trừ, nhân, chia số hữu tỉ · nhảy trên trục số
+3. K7 · Bài 13 Trường hợp c.c.c · nối mắt xích suy luận
+4. K4 · Bài 4 Quy tắc chuyển vế · cân thăng bằng
+5. K10 · Bài 18 Biểu đồ quạt tròn · kéo phần quạt, cột cho khớp bảng
+6. K5 · Bài 21 Dãy tỉ số bằng nhau · sơ đồ đoạn thẳng
+7. K9 · Bài 22 Đại lượng tỉ lệ thuận · hộp đen số vào số ra
+8. K3 · Bài 26 Cộng, trừ đa thức · thẻ đơn thức, ghép mảnh
+9. K11 · Bài 30 Xác suất của biến cố · rút bi, quay vòng
+10. K8 · Bài 36 Hình hộp chữ nhật · trải hình, đếm khối
+(K6 đã có bài mẫu: Bài 9 dấu hiệu song song.)
+11. Đổ dữ liệu cả 37 bài: Claude soạn nháp dữ liệu mọi trạm theo khuôn, máy kiểm, thầy duyệt theo từng phần ngay trên lưới ô (mọi ô mở màn học thật).
