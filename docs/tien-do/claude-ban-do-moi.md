@@ -101,4 +101,5 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
      - [x] Tìm số đối của số hữu tỉ — `hoc-7-1-doi.html` (SGK trang 6–7: Chú ý, Nhận xét Hình 1.5; bẫy nhầm số nghịch đảo)
      - [x] So sánh hai số hữu tỉ — `hoc-7-1-ss.html` (SGK trang 8: HĐ3, HĐ4, Ví dụ 2, Luyện tập 3)
      - [x] Nhân, chia số hữu tỉ — `hoc-7-1-nc.html` (SGK trang 12: HĐ3, Ví dụ 3)
-     - [ ] Tính hợp lí · Bài toán thực tiễn · 4 trạm lũy thừa · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
+     - [x] Tính hợp lí với số hữu tỉ — `hoc-7-1-hl.html` (SGK trang 10–12: Ví dụ 1, Luyện tập 4)
+     - [ ] Bài toán thực tiễn · 4 trạm lũy thừa · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
