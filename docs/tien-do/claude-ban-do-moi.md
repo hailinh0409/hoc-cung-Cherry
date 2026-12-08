@@ -1,7 +1,7 @@
 # Tiến độ: Thiết kế lại trạm trên bản đồ (một đường đi, hai nhịp độ)
 
 - Nhánh: `claude/ban-do-moi` · PR: xem PR nháp cùng tên nhánh
-- Người đang làm: Claude · Cập nhật lần cuối: 08/12/2026
+- Người đang làm: Claude · Cập nhật lần cuối: 08/12/2026 (thêm bản thử Bài 30)
 - Trạng thái: xong bản thiết kế và bản thử artifact, chờ thầy duyệt (chưa sửa mã app)
 
 ## Bắt đầu từ đâu
@@ -90,6 +90,7 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
 8. K3 · Bài 26 Cộng, trừ đa thức · thẻ đơn thức, ghép mảnh
    - **Xong bản thử 08/12/2026:** `thu-hai-nhip/hoc-k3.html`, trạm 1 "Cộng hai đa thức" (Đại số, chương "Đa thức một biến", hàng "Cộng, trừ đa thức"). Theo SGK KNTT Bài 26 mục 1: nhớ lại cộng hai hạng tử cùng bậc → mở đầu bằng số (coi 7 như x, gom các số hạng có 7²) → bỏ dấu ngoặc (chọn dòng đúng; luật sai đổi dấu Q) → **xếp thẻ vào khay cùng bậc**: thẻ mỗi bậc một màu (x³ tím, x² xanh dương, x xanh lá, số cam), chạm thẻ rồi chạm khay, nhầm khay thì Cherry nói vì sao → cộng hệ số trong từng khay, hạng tử lẻ giữ nguyên (Cách 1) → gọi tên → Xem mẫu Cách 2 đặt tính cột (Cherry làm hai cột đầu) → tự đặt tính cột → dòng sai của Minh (bỏ sót hạng tử không có bạn cùng bậc) → mẹo bậc khuyết để khoảng trống. Khép vòng: đặt tính cột, chọn tổng đúng. Lấy sao: thêm hệ số của một bậc, cộng ba đa thức (Vận dụng 1). Số mũ viết bằng kí tự ² ³ của phông (thẻ là ô flex nên chỉ số trên bị vỡ). Máy sinh 300 lượt mỗi màn không lỗi; chạy trọn lượt không lỗi. Trạm 2 (trừ hai đa thức) và trạm 3 (cột dọc) dùng lại thẻ, khay, bảng cột. Chờ thầy xem.
 9. K11 · Bài 30 Xác suất của biến cố · rút bi, quay vòng
+   - **Xong bản thử 08/12/2026:** `thu-hai-nhip/hoc-k11.html`, trạm 2 "Tính xác suất khi các kết quả đồng khả năng" (Đại số, chương "Biến cố và xác suất", hàng "Xác suất của biến cố"). Theo SGK KNTT Bài 30 (soạn theo nội dung sách đã biết, không mở được `D:\sgk`): nhớ lại biến cố chắc chắn, không thể, ngẫu nhiên (Bài 29) → ba hộp bi: hộp nào "rút được bi đỏ" là chắc chắn (xác suất 1) → điền xác suất 1 và 0 cho hộp toàn đỏ, hộp không có đỏ; hộp trộn "ở giữa 0 và 1" → **rút bi có hoàn lại**: bấm **Rút 10 lần** đủ 60 lần, bảng đếm từng màu, thấy ba màu ra gần bằng nhau (đồng khả năng) → **vòng quay** k phần bằng nhau: bấm **Quay** 3 lần (kim quay thật, có bảng đếm), điền xác suất 1/k → gọi tên: k biến cố đồng khả năng, luôn xảy ra đúng một thì mỗi biến cố 1/k → Xem mẫu xúc xắc chẵn/lẻ (Cherry viết hai dòng đầu) → tự làm: rút thẻ 1..n; xúc xắc "chia hết cho 3" chia 3 nhóm, mỗi nhóm 2 mặt; Minh dùng 1/2 cho hộp 2–3 bi đỏ, 1 bi xanh (thiên kiến đồng khả năng) → mẹo "chỉ dùng 1/k khi các biến cố đồng khả năng". Khép vòng: rút thẻ hoặc chọn 1 bạn trong tổ; vòng quay. Lấy sao: xác suất 0 hoặc 1; hộp k bi khác màu; thẻ chẵn/lẻ hoặc đồng xu; chọn tình huống đồng khả năng. Không dùng "thuận lợi / có thể" (của Toán 8 Bài 31); ô phân số nhận mọi phân số bằng đáp án. Rút bi mô phỏng có giảm dao động (70% rút theo lượt xáo, 30% ngẫu nhiên) để 60 lần đã thấy gần bằng nhau. Máy sinh 300 lượt mỗi màn không lỗi; chạy trọn lượt (đúng hết và cố tình sai) không lỗi. Chờ thầy xem.
 10. K8 · Bài 36 Hình hộp chữ nhật · trải hình, đếm khối
 (K6 đã có bài mẫu: Bài 9 dấu hiệu song song.)
 11. Đổ dữ liệu cả 37 bài: Claude soạn nháp dữ liệu mọi trạm theo khuôn, máy kiểm, thầy duyệt theo từng phần ngay trên lưới ô (mọi ô mở màn học thật).
