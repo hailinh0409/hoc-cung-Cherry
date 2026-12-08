@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Màn học · Nhận ra đại lượng tỉ lệ thuận</title>
+<meta name="claude:search" content="Bản thử màn học lý thuyết Toán 7 khuôn K9 (đại lượng tỉ lệ), mở từ bản đồ lưới ô: trạm Nhận ra hai đại lượng tỉ lệ thuận (SGK Kết nối tri thức Bài 22 phần 1). Hộp đen máy nhân: thả số x vào, ra y = ax; tìm hệ số tỉ lệ a = y/x; thương y/x không đổi; ô tô đi đều; tìm y khi biết x, tìm x khi biết y; nhận ra bảng tỉ lệ thuận; lỗi lấy x/y.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Cherry là bạn kèm bài, nói thật ngắn, chỉ ra đúng chỗ nhầm.
+   IDEA: y tỉ lệ thuận với x khi y = ax: một cái máy luôn nhân với cùng một số a; nên thương y/x luôn bằng a.
+   PICTURE: hộp đen máy nhân, số x thả vào bên trái, số y ra bên phải; bảng giá trị tương ứng bên dưới.
+   COLOUR and TYPE: màu bản đồ lưới ô; Nunito, phân số vẽ cùng nét Nunito.
+   LAYOUT: bốn tầng cố định: tiến trình, Cherry, việc để làm, một nút. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4fbf6,#0f231d);--card:light-dark(#fff,#183229);--ink:light-dark(#173b2f,#eaf6ef);--mute:light-dark(#6b8a7d,#9dbcae);
+--line:light-dark(#d5e9dd,#2a5246);--green:#2fb787;--green2:#1f8a63;--red:#ef3b55;--red2:#b81a37;--redbg:light-dark(#fde8eb,#4a2129);
+--ok:#23a565;--okbg:light-dark(#e3f6ea,#173f2c);--gold:#f2b705;--yelbg:light-dark(#fff4d4,#43391a);--out:light-dark(#d4e6dc,#081813)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+@media(min-width:600px){body{background:var(--out);min-height:100vh;display:grid;place-items:center}
+ .app{width:410px;height:min(860px,96vh);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px #0b453322}}
+.top{padding:10px 14px 0;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;align-items:center;gap:8px}
+.ib{width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:var(--mute);display:grid;place-items:center;flex:none}
+.ib svg{width:24px;height:24px}
+.bar{flex:1;display:flex;gap:4px}
+.bar i{flex:1;height:12px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.bar i.sao b{background:var(--red)}
+.pha{font-size:13px;color:var(--mute);text-align:center;font-weight:800}
+.cher{display:flex;align-items:flex-end;gap:8px;padding:4px 14px}
+.cher img{width:74px;height:74px;flex:none;object-fit:contain}
+.bub{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 13px;font-weight:700;font-size:17px;line-height:1.5;min-height:56px;text-align:left}
+.bub::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bub.ok,.bub.ok::before{border-color:var(--ok)}.bub.no,.bub.no::before{border-color:var(--red)}
+.bub b{color:var(--green2);font-weight:900}.bub.no b{color:var(--red2)}
+@media(prefers-color-scheme:dark){.bub b{color:#7fe0b8}.bub.no b{color:#ff8a9b}}
+.main{flex:1;overflow-y:auto;padding:6px 14px 10px}
+.in{display:flex;flex-direction:column;gap:10px}
+.the{background:var(--yelbg);border-radius:14px;padding:9px 12px;font-size:15.5px}
+.the::before{content:"Thẻ  ";color:#b07d00;font-weight:900}
+.chu{display:flex;flex-direction:column;gap:8px;background:var(--yelbg);border-radius:16px;padding:12px}
+.chu button{text-align:left;border:2px dashed #d9b44a;border-radius:12px;background:transparent;padding:9px 12px;font-size:17px}
+.chu.bai button{font-size:21px;font-weight:900}
+.chu button.sel{border-style:solid;border-color:var(--gold);background:var(--card)}
+.chu .good{border:2px solid var(--ok);background:var(--okbg)}.chu .bad{border:2px solid var(--red);background:var(--redbg)}
+.bt{font-size:23px;font-weight:900;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.bt .dg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:46px}
+.bt .dg.mau{color:var(--mute)}
+.blank{min-width:48px;height:42px;border:2px dashed var(--gold);border-radius:11px;background:var(--card);font:900 21px Nunito,sans-serif;padding:0 6px;color:var(--ink)}
+.blank.act{border-style:solid;background:var(--yelbg)}
+.ps .blank{height:36px;min-width:42px;font-size:19px}
+.blank.good{border:2px solid var(--ok);background:var(--okbg)}.blank.bad{border:2px solid var(--red);background:var(--redbg)}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pad button{height:46px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);font:900 21px Nunito,sans-serif}
+.pad .rong{grid-column:span 2;font-size:16px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;padding:11px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);font-weight:800;font-size:17px;min-height:50px}
+.opts.so{display:grid;grid-template-columns:1fr 1fr}.opts.so .opt{text-align:center;font-size:22px;font-weight:900}
+.opt.sel{border-color:var(--gold);background:var(--yelbg)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--redbg)}
+.meo{font-size:18px;text-align:center;background:var(--yelbg);border-radius:16px;padding:14px}
+.meo u{text-decoration:none;display:inline-block;min-width:70px;border-bottom:3px solid var(--gold);color:var(--green2)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.hang{font-size:19px;font-weight:900;padding:4px 0;border-bottom:1px dashed var(--line)}.hang:last-child{border:0}
+.sum{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.sum:last-child{border:0}
+.saos{display:flex;justify-content:center;gap:8px}.saos svg{width:58px;height:58px}
+.saos .moi{animation:nay .5s backwards}.saos .moi:nth-child(2){animation-delay:.25s}.saos .moi:nth-child(3){animation-delay:.5s}
+@keyframes nay{from{transform:scale(0)}60%{transform:scale(1.25)}}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+.kh{display:inline-block;height:1em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
+/* phân số nét Nunito */
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-size:.86em}
+.ps>span{padding:0 .14em;display:block;text-align:center}
+.ps>span+span{border-top:.12em solid currentColor;border-radius:1px}
+.bt .ps,.hang .ps,.chu.bai .ps,.opts.so .ps{font-size:.92em}
+.bt .ps{gap:3px}.bt .ps>span+span{padding-top:3px}
+/* hộp đen máy nhân, bảng giá trị */
+.may{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 2px}
+.may svg{display:block;width:100%;height:auto}
+.may text{font:900 18px Nunito,sans-serif;text-anchor:middle;fill:var(--ink)}
+.may .vo{fill:light-dark(#e7f0ff,#1d3350);stroke:#4a8fe0;stroke-width:3}
+.may .bi{fill:var(--yelbg);stroke:var(--gold);stroke-width:2.5}
+.may .ra{fill:var(--okbg);stroke:var(--ok);stroke-width:2.5}
+.may .mui{fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.may .rang{fill:#4a8fe0}
+.may .lon{font-size:26px}.may .nho{font-size:12px;fill:var(--mute)}
+.may .bay{animation:bay .9s cubic-bezier(.4,0,.3,1) backwards}@keyframes bay{0%{transform:translateX(-224px);opacity:1}45%{transform:translateX(-112px);opacity:0}55%{opacity:0}}
+.may .quay{transform-origin:160px 48px;animation:qr .9s}@keyframes qr{to{transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.may .bay,.may .quay{animation:none}}
+.bang2{display:grid;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;font-size:20px;font-weight:900}
+.bang2>div{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bang2>.dau{background:var(--yelbg);font-size:16px;min-width:64px;white-space:nowrap}
+.bang2>.moi{animation:nay .5s backwards}
+.bang2 .blank{min-width:44px;height:38px;font-size:19px}
+.blank.hoi{display:inline-grid;place-items:center;color:var(--gold)}
+.nrow .go.nbt{padding:0 14px;font-size:17px}
+.nrow{display:flex;align-items:center;justify-content:center;gap:14px}
+.go.nbt{width:auto;padding:0 24px;height:48px;background:var(--gold);box-shadow:0 4px 0 #c99a08;color:#4a3200}
+.go.nbt:disabled{background:var(--line);box-shadow:none;color:var(--mute)}
+.nrow span{font-size:16px;color:var(--mute)}.nrow b{color:var(--ink);font-size:20px}
+.gt{text-align:center;font-size:17px;min-height:38px;color:var(--mute)}.gt b{color:var(--ink);font-size:21px}
+.nav{padding:10px 14px calc(14px + env(safe-area-inset-bottom));transition:background .2s}
+.nav.ok{background:var(--okbg)}.nav.no{background:var(--redbg)}
+.go{width:100%;height:54px;border:0;border-radius:16px;background:var(--red);color:#fff;font:900 20px Nunito,sans-serif;box-shadow:0 4px 0 var(--red2)}
+.go:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
+.nav.ok .go{background:var(--ok);box-shadow:0 4px 0 #17804c}
+@media(prefers-reduced-motion:reduce){.bar i b{transition:none}.saos .moi{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top" id="top"></div>
+ <div class="cher"><img id="cimg" src="cherry/chi-tay.webp" alt="Cherry"><button class="bub" id="bub">…</button></div>
+ <div class="main" id="main"></div>
+ <div class="nav" id="nav"></div>
+</div>
+<script>
+{
+/* =====================================================================
+   KỊCH BẢN (khuôn K9, Toán 7, Bài 22 phần 1, trạm "Nhận ra hai đại lượng tỉ lệ thuận"; theo thứ tự SGK Kết nối tri thức)
+   Lượt dạy: Nhớ lại (quãng đường đi đều)
+             · Khám phá 4 (HĐ1: bảng t, s của ô tô đi đều; HĐ2: công thức s = vt; hộp đen: một cặp x, y tìm a;
+               ba cặp, tính ba thương y/x thấy bằng a như Ví dụ 2)
+             · Gọi tên 1 (định nghĩa, hệ số tỉ lệ) · Xem mẫu 1 (Ví dụ 1: tìm a, rồi y khi biết x)
+             · Tự làm 3 (tìm a và x khi biết y; bảng nào tỉ lệ thuận; dòng sai của Minh: a = x/y) · Mẹo 1 (x tỉ lệ thuận với y theo hệ số 1/a)
+   Khép vòng: tìm a rồi y; tìm a rồi x.  Lấy sao: tìm a rồi y; bảng nào tỉ lệ thuận; tìm a rồi x; bài chữ mua hàng.
+   Dữ liệu khuôn K9: a nguyên khác 0, có thể âm (như Ví dụ 1 SGK); x nguyên khác 0; luatsai: a = x/y, x = a·y, y = x + a.
+   ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KH={'≠':[14,'M2.5 7.5H11.5M2.5 12.5H11.5M9.5 3.5L4.5 16.5','khác'],'⇒':[18,'M2 7.5H12M2 12.5H12M10 4L15.5 10L10 16','suy ra'],
+ 'ℚ':[16,'M8 3.2A5.4 6.4 0 1 0 8.01 3.2ZM5.2 5.6V14.4M9.6 13.2L13.6 17.6','Q']};
+const RKH=new RegExp('['+Object.keys(KH).join('')+']','g');
+const ss=h=>h.replace(RKH,c=>{const [w,d,t]=KH[c];return `<svg class="kh" viewBox="0 0 ${w} 20" style="width:${w/20}em" role="img"><title>${t}</title><path d="${d}"/></svg>`});
+const PSO=/\{([^{}\/]+)\/([^{}\/]+)\}/g;
+const ps=h=>h.replace(PSO,(_,t,m)=>`<span class="ps" role="img" aria-label="${t.replace(/\[\d+\]/g,'ô trống')} phần ${m.replace(/\[\d+\]/g,'ô trống')}"><span>${t}</span><span>${m}</span></span>`);
+const md=s=>ss(ps(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const mix=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}return r};
+const pick=a=>a[Math.random()*a.length|0];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+
+/* ---------- số ---------- */
+const MINUS='−';
+const am=n=>n<0?MINUS+Math.abs(n):String(n);
+const F=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q);return{p:p/g,q:q/g}};
+const vt=f=>f.q===1?am(f.p):`{${am(f.p)}/${f.q}}`;
+const ax=a=>(a===1?'':a===-1?MINUS:am(a))+'x';                 // viết a·x gọn: −2x
+
+/* ---------- hộp đen máy nhân ---------- */
+// m.may = {a, xs, ys, tha (số lần phải bấm Thả số), lo: hiện a}; st.lo: số lần đã thả
+function veMay(m,st,d){const o=m.may,lo=d?o.xs.length:Math.min(st.lo,o.xs.length),moi=st.vuaTha,k=lo-1;st.vuaTha=0;
+ const x=lo?o.xs[k]:o.xs[0],y=lo?o.ys[k]:null,nhan=o.lo||d&&xongHan()?'× '+am(o.a):'× ?';
+ const rang=[0,60,120,180,240,300].map(g=>`<rect class="rang" x="156.5" y="31" width="7" height="7" transform="rotate(${g} 160 48)"/>`).join('');
+ let h=`<path class="mui" d="M66 60H104M216 60H254M96 52l8 8-8 8M246 52l8 8-8 8"/>`+
+  `<rect class="vo" x="106" y="18" width="108" height="84" rx="16"/><g class="${moi?'quay':''}">${rang}<circle cx="160" cy="48" r="13" fill="#4a8fe0"/></g>`+
+  `<text class="lon" x="160" y="93" style="font-size:20px">${nhan}</text><text class="nho" x="160" y="14">máy</text>`+
+  `<circle class="bi" cx="36" cy="60" r="28"/><text x="36" y="66">${am(x)}</text><text class="nho" x="36" y="108">số vào x</text>`+
+  `<g class="${moi?'bay':''}"><circle class="ra" cx="284" cy="60" r="28"/><text x="284" y="66">${y==null?'?':am(y)}</text></g><text class="nho" x="284" y="108">số ra y</text>`;
+ let r=`<div class="may"><svg viewBox="0 0 320 116" role="img" aria-label="Máy nhân ${o.lo?'với '+am(o.a):'với một số chưa biết'}: số vào ${am(x)}, số ra ${y==null?'chưa có':am(y)}">${h}</svg></div>`;
+ if(!d&&st.lo<o.tha)r+=`<div class="nrow"><button class="go nbt" id="tha">Thả số ${am(o.xs[st.lo])} vào máy</button></div>`;
+ return r}
+// bảng giá trị: {tx, ty, x:[], y:[]}; ô có thể chứa [k] (ô trống)
+function veBang(b,f,moi){const n=b.x.length;return `<div class="bang2" style="grid-template-columns:auto repeat(${n},1fr)"><div class="dau">${md(b.tx)}</div>${b.x.map(v=>`<div>${f(String(v))}</div>`).join('')}`+
+ `<div class="dau">${md(b.ty)}</div>${b.y.map((v,k)=>`<div class="${k===moi?'moi':''}">${f(String(v))}</div>`).join('')}`+(b.z?`<div class="dau">${md(b.tz)}</div>${b.z.map(v=>`<div>${f(String(v))}</div>`).join('')}`:'')+'</div>'}
+const bangMay=(m,st,d)=>{const o=m.may,lo=d?o.xs.length:st.lo;const b={tx:'x',ty:'y',x:o.xs.map(am),y:o.ys.map((v,k)=>k<lo?am(v):'?')};if(o.thuong){b.tz='y : x';b.z=o.xs.map((_,k)=>lo>=o.tha?`[${k}]`:'')}return b};
+
+/* ---------- bài toán ---------- */
+const heSo=()=>pick([-5,-4,-3,-2,2,3,4,5]);
+const xKhac=(n,lo=1,hi=6)=>{const r=[];while(r.length<n){const v=pick([1,-1])*R(lo,hi);if(!r.includes(v))r.push(v)}return r};
+// một cặp x0, y0 = a·x0 cho biết; hỏi y khi x = x1 hoặc x khi y = y1
+function sinhCap(){const a=heSo(),[x0,x1]=xKhac(2,1,9);return{a,x0,y0:a*x0,x1,y1:a*x1,de:`x = ${am(x0)} thì y = ${am(x0*a)}`}}
+const loiA=c=>`a = {y/x} = {${am(c.y0)}/${am(c.x0)}} = ${am(c.a)}, nên y = ${ax(c.a)}.`;
+const chamA=(c,k)=>v=>{if(v[k]===c.a)return '';const f=F(c.x0,c.y0);if(f.q===1&&v[k]===f.p)return 'Lấy **y chia x**, không phải x chia y.';if(v[k]===-c.a)return 'Xem lại **dấu**.';return `a = {y/x}: lấy ${am(c.y0)} chia ${am(c.x0)}.`};
+// bảng tỉ lệ thuận và hai bảng "giống mà không phải"
+function sinhBangs(){const a=R(2,5);let xs;do xs=[R(1,6),R(1,6),R(1,6)];while(new Set(xs).size<3);xs.sort((p,q)=>p-q);
+ const viet=(X,Y)=>`x: ${X.join('; ')} → y: ${Y.join('; ')}`,dung=viet(xs,xs.map(v=>a*v)),cong=viet(xs,xs.map(v=>v+a*xs[0]-xs[0])),lech=viet(xs,xs.map((v,i)=>a*v+(i===2?1:0)));
+ return{a,xs,dung,sai:[cong,lech]}}
+
+/* ---------- các màn ---------- */
+const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Tự làm','Khép vòng','Lấy sao'];
+const QT='Nếu y = ax (a là hằng số khác 0) thì y **tỉ lệ thuận** với x theo **hệ số tỉ lệ a**. Khi đó thương {y/x} của hai giá trị tương ứng luôn bằng a.';
+const dien=(dong,dap,o)=>({loai:'dien',dong,dap,n:dap.length,...o});
+const xe=lai=>{if(lai||!S.xe)S.xe={v:pick([40,60,80])};return S.xe};
+const hop=lai=>{if(lai||!S.hop){const a=heSo();S.hop={a,xs:xKhac(3,1,5)}}return S.hop};
+const T=['1','1,5','2','3'],TV=[1,1.5,2,3];
+const DAY=[
+ {pha:0,f:()=>{const v=pick([30,40,50,60]),t=R(2,4);return dien([[`Mỗi giờ đi ${v} km. ${t} giờ đi được [0] km.`]],[v*t],{hoi:'Nhớ lại: đi **đều**, mỗi giờ đi được như nhau.',
+  kiem:x=>x[0]===v*t?'':`Mỗi giờ ${v} km, ${t} giờ là ${v} · ${t}.`,khen:`Đúng! ${v} · ${t} = ${v*t} km. Quãng đường = vận tốc · thời gian.`,ly:`${v} · ${t} = ${v*t} km.`})}},
+ {pha:1,f:lai=>{const {v}=xe(lai);return dien([],TV.map(t=>v*t),{bang:{tx:'t (h)',ty:'s (km)',x:T,y:['[0]','[1]','[2]','[3]']},hoi:`Ô tô đi đều **${v} km/h**. Điền quãng đường **s** đi được sau **t** giờ.`,
+  kiem:x=>{const k=TV.findIndex((t,i)=>x[i]!==v*t);return k<0?'':`Sau ${T[k]} giờ: s = ${v} · ${T[k]}.`},khen:'Đúng! Thời gian **gấp đôi** thì quãng đường cũng **gấp đôi**.',ly:TV.map(t=>`${v} · ${String(t).replace('.',',')} = ${v*t}`).join('; ')+'.'})}},
+ {pha:1,f:lai=>{const {v}=xe(lai);return{loai:'chon',bang:{tx:'t (h)',ty:'s (km)',x:T,y:TV.map(t=>v*t)},hoi:'Viết **công thức** tính s theo t.',opts:[`s = ${v}t`,`s = t + ${v}`,`t = ${v}s`],
+  sai:['',`Thử t = 2: 2 + ${v} = ${2+v}, không phải ${2*v}.`,'Thử t = 1: s phải bằng '+v+', nhưng t = '+v+'s thì s rất nhỏ.'],khen:`Đúng! s = ${v}t. Ta nói s **tỉ lệ thuận** với t, **hệ số tỉ lệ** là ${v}.`,ly:`s = ${v} · t, tức là s = ${v}t.`}}},
+ {pha:1,f:lai=>{const o=hop(lai),x=o.xs[0],y=o.a*x;return dien([[`a = {${am(y)}/${am(x)}} = [0]`,0,1]],[o.a],{may:{a:o.a,xs:[x],ys:[y],tha:1},
+  hoi:'Đây là **máy nhân**: số **x** vào, máy nhân với một số **a** giấu kín, ra số **y**. Bấm **Thả số**.',hoi2:`Vào ${am(x)}, ra ${am(y)}. Máy nhân với số **a** nào?`,
+  kiem:v=>v[0]===o.a?'':v[0]===-o.a?'Xem lại **dấu**.':`Số nào nhân ${am(x)} được ${am(y)}? Lấy ${am(y)} chia ${am(x)}.`,khen:`Đúng! a = {y/x} = ${am(o.a)}. Máy này là **y = ${ax(o.a)}**.`,ly:`a = {${am(y)}/${am(x)}} = ${am(o.a)}.`})}},
+ {pha:1,f:lai=>{const o=hop(lai),ys=o.xs.map(x=>o.a*x);return dien([],[o.a,o.a,o.a],{may:{a:o.a,xs:o.xs,ys,tha:3,lo:1,thuong:1},
+  hoi:`Vẫn máy **× ${am(o.a)}**. Thả **ba số** vào máy.`,hoi2:'Tính thương **y : x** của từng cặp, điền vào hàng cuối. Thấy gì?',kiem:v=>{const k=v.findIndex(x=>x!==o.a);return k<0?'':`Tính {${am(ys[k])}/${am(o.xs[k])}}.`},
+  khen:`Cả ba thương **bằng nhau** và bằng ${am(o.a)}: {y/x} luôn bằng **a**.`,ly:`Mỗi thương đều bằng ${am(o.a)}.`})}},
+ {pha:2,f:()=>({loai:'meo',mau:['Nếu y = ax (a là hằng số khác 0) thì y','với x theo hệ số tỉ lệ a.'],hoi:'Gọi tên điều vừa thấy. Điền chỗ trống.',opts:['tỉ lệ thuận','bằng','lớn hơn'],
+  sai:['','y = ax, không phải y = x.','Với a âm, y có thể **nhỏ hơn** x.'],khen:'Đúng! Số **a** gọi là **hệ số tỉ lệ**.',ly:QT})},
+ {pha:3,f:()=>{const c=sinhCap();return dien([[`y tỉ lệ thuận với x; ${c.de}.`,1],[`a = {${am(c.y0)}/${am(c.x0)}} = ${am(c.a)} ⇒ y = ${ax(c.a)}`,1],[`x = ${am(c.x1)} ⇒ y = ${am(c.a)} · ${am(c.x1)} = [0]`]],[c.y1],{hoi:'Ví dụ: Cherry tìm **hệ số a**, viết công thức. Cậu tính **y**.',
+  kiem:v=>v[0]===c.y1?'':v[0]===-c.y1?'Xem lại **dấu** khi nhân.':`Nhân ${am(c.a)} với ${am(c.x1)}.`,khen:'Đúng! Làm y như Ví dụ 1 trong sách.',ly:`${loiA(c)} y = ${am(c.a)} · ${am(c.x1)} = ${am(c.y1)}.`})}},
+ {pha:4,f:()=>{const c=sinhCap();return dien([[`y tỉ lệ thuận với x; ${c.de}.`,1],['a = [0]'],[`y = ${am(c.y1)} ⇒ x = [1]`]],[c.a,c.x1],{hoi:'Cậu tự làm: tìm **a**, rồi tìm **x** khi biết y.',
+  kiem:v=>{const l=chamA(c,0)(v);if(l)return l;if(v[1]===c.x1)return '';if(v[1]===c.a*c.y1)return `y = ${ax(c.a)} nên x = y **chia** ${am(c.a)}.`;return `Số nào nhân ${am(c.a)} được ${am(c.y1)}?`},khen:'Giỏi!',ly:`${loiA(c)} x = ${am(c.y1)} : ${am(c.a)} = ${am(c.x1)}.`})}},
+ {pha:4,f:()=>{const b=sinhBangs();return{loai:'chon',hoi:'Bảng nào cho **y tỉ lệ thuận** với x?',opts:[b.dung,...b.sai],sai:['','Thử tính {y/x} từng cặp: các thương **không bằng nhau**.','Hai cặp đầu ổn, nhưng cặp **cuối** có thương khác.'],
+  khen:`Đúng! Mọi thương {y/x} đều bằng ${b.a}.`,ly:`${b.dung}: mọi thương bằng ${b.a}.`}}},
+ {pha:4,f:()=>{let c;do c=sinhCap();while(F(c.x0,c.y0).q===1);const f=F(c.x0,c.y0),L=[`${c.de}. Tìm a.`,`a = {x/y} = ${vt(f)}`,`y = ${vt(f)}x`];
+  return{loai:'chu',bai:1,chu:L,dung:1,hoi:'Bạn Minh làm thế này. Chạm **dòng sai**.',sai:['Đề bài chép đúng mà.','','Dòng này viết đúng theo dòng trên. Lỗi ở **trước** đó.'],
+   khen:`Đúng! Minh lấy x chia y. Phải là a = {y/x} = ${am(c.a)}.`,ly:loiA(c)}}},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',so:1,mau:['Nếu y = ax thì x tỉ lệ thuận với y theo hệ số tỉ lệ',''],opts:['{1/a}','a','−a'],hoi:'Điền chỗ trống trong **mẹo**.',
+  sai:['','Chia hai vế của y = ax cho a: x = {1/a}y.','Chia hai vế của y = ax cho a: x = {1/a}y.'],khen:'Nên ta nói x và y là **hai đại lượng tỉ lệ thuận**. Mẹo đã vào **Sổ tay**.',ly:'y = ax ⇒ x = {1/a}y.'})}];
+// câu của trạm (khép vòng, lấy sao)
+const sinhY=()=>{const c=sinhCap();return dien([[`y tỉ lệ thuận với x; ${c.de}.`,1],['a = [0]'],[`x = ${am(c.x1)} ⇒ y = [1]`]],[c.a,c.y1],{hoi:'Tìm **hệ số tỉ lệ a**, rồi tìm **y**.',
+ kiem:v=>{const l=chamA(c,0)(v);if(l)return l;return v[1]===c.y1?'':`y = ${am(c.a)} · ${am(c.x1)}.`},khen:'Đúng!',ly:`${loiA(c)} y = ${am(c.y1)}.`})};
+const sinhX=()=>{const c=sinhCap();return dien([[`y tỉ lệ thuận với x; ${c.de}.`,1],['a = [0]'],[`y = ${am(c.y1)} ⇒ x = [1]`]],[c.a,c.x1],{hoi:'Tìm **a**, rồi tìm **x**.',
+ kiem:v=>{const l=chamA(c,0)(v);if(l)return l;return v[1]===c.x1?'':v[1]===c.a*c.y1?'x = y **chia** a.':`Số nào nhân ${am(c.a)} được ${am(c.y1)}?`},khen:'Đúng!',ly:`${loiA(c)} x = ${am(c.y1)} : ${am(c.a)} = ${am(c.x1)}.`})};
+const sinhBang=()=>{const b=sinhBangs();return{loai:'chon',hoi:'Bảng nào cho **y tỉ lệ thuận** với x?',opts:[b.dung,...b.sai],sai:['','Các thương {y/x} không bằng nhau.','Các thương {y/x} không bằng nhau.'],khen:'Đúng!',ly:`${b.dung}: mọi thương bằng ${b.a}.`}};
+const sinhLoi=()=>{const [ten,dv,gia]=pick([['táo','kg',pick([30,40,50])],['bút','cái',pick([4,5,6])],['vở','quyển',pick([8,9,12])]]),n0=R(2,4),n1=R(5,9);
+ return dien([[`Mua ${n0} ${dv} ${ten} hết ${n0*gia} nghìn đồng. Số tiền tỉ lệ thuận với số ${dv}.`,1],['Hệ số tỉ lệ: [0]'],[`Mua ${n1} ${dv} hết [1] nghìn đồng`]],[gia,n1*gia],{hoi:'Bài toán thực tế. Tìm **hệ số tỉ lệ** trước.',
+  kiem:v=>v[0]!==gia?`Hệ số = số tiền : số ${dv} = ${n0*gia} : ${n0}.`:v[1]===n1*gia?'':`${n1} ${dv}: ${gia} · ${n1}.`,khen:'Đúng!',ly:`Hệ số ${n0*gia} : ${n0} = ${gia}; ${n1} ${dv} hết ${gia} · ${n1} = ${n1*gia} nghìn đồng.`})};
+const KHEP=[{pha:5,f:sinhY},{pha:5,f:sinhX}];
+const SAO=[{pha:6,f:sinhY},{pha:6,f:sinhBang},{pha:6,f:sinhX},{pha:6,f:sinhLoi}];
+
+/* ---------- lời Cherry hiện dần từng chữ ---------- */
+const GO={html:null,t:null,done:true,ket:null};
+const tatHieuUng=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function goChu(b,html){if(html===GO.html)return;GO.html=html;clearInterval(GO.t);b.innerHTML=html;
+ const tmp=document.createElement('div');tmp.innerHTML=html;tmp.querySelectorAll('.ps').forEach(e=>e.textContent=' '+e.getAttribute('aria-label')+' ');b.setAttribute('aria-label',tmp.textContent);
+ if(tatHieuUng){GO.done=true;return}
+ const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1?(n.matches('svg.kh')?1:n.closest('svg')?2:3):(n.parentNode.closest('svg')?2:1)}),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ const la=n=>n.nodeType===1,full=nodes.map(n=>la(n)?'·':n.data),put=(k,j)=>{const n=nodes[k];if(la(n))n.style.visibility=j?'':'hidden';else n.data=full[k].slice(0,j)};
+ nodes.forEach((_,k)=>put(k,0));let i=0,j=0;GO.done=false;
+ GO.ket=()=>{clearInterval(GO.t);nodes.forEach((_,k)=>put(k,full[k].length));GO.done=true;const g=$('#go');if(g&&g.dataset.cho)g.disabled=false};
+ GO.t=setInterval(()=>{while(i<nodes.length&&j>=full[i].length){i++;j=0}if(i>=nodes.length)return GO.ket();
+  j=Math.min(full[i].length,j+1);put(i,j)},30)}
+$('#bub').onclick=()=>{if(!GO.done&&GO.ket)GO.ket()};
+
+/* ---------- máy chạy ---------- */
+const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(location.hash);
+let S;
+function batDau(){S={q:DAY.map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],hang:[],mau:null,xe:null,hop:null};vao()}
+function vao(){const it=S.q[S.i];S.m={...it.f(it.lai),pha:it.pha,ten:it.ten,lai:it.lai};S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
+ const m=S.m;S.st={lo:0,vuaTha:0,moi:null,hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
+function pose(n){const s='cherry/'+n+'.webp';if(!$('#cimg').src.endsWith(s))$('#cimg').src=s}
+function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.q[k].pha===p);if(!ds.length)return 0;
+  const xong=ds.filter(k=>k<S.i||(k===S.i&&S.done)).length;return Math.round(100*xong/ds.length)});
+ const m=S.m;$('#top').innerHTML=`<div class="row"><button class="ib" id="bx" aria-label="Về bản đồ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar">${per.map((p,k)=>`<i class="${k===6?'sao':''}"><b style="width:${S.ket?100:p}%"></b></i>`).join('')}</div></div><div class="pha">${S.ket?'Xong trạm':(m.ten||PHA[m.pha])+(m.lai?' · làm lại với số mới':'')}</div>`;
+ $('#bx').onclick=()=>veBanDo()}
+const xongHan=()=>S.done&&(S.ok||S.lan>=2||S.m.pha===6);
+const soNhap=s=>+(s.replace(MINUS,'-'));
+function ready(){const m=S.m,a=S.st;if(m.loai==='dien')return (!m.may||a.lo>=m.may.tha)&&a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
+function kiemTra(){const m=S.m,a=S.st;
+ if(m.loai==='dien'){const l=m.kiem(a.v.map(soNhap));return l?{ok:false,msg:l}:{ok:true}}
+ if(m.loai==='chu')return a.sel===m.dung?{ok:true}:{ok:false,msg:m.sai[a.sel]};
+ const k=a.ord[a.sel];return k===0?{ok:true}:{ok:false,msg:(m.sai&&m.sai[k])||'Chưa đúng, nghĩ lại nhé.'}}
+function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';
+ if(m.may){h+=veMay(m,a,d);m.bang=bangMay(m,a,d)}const chuaNhay=m.may&&a.lo<m.may.tha&&!d;if(m.bang&&m.loai!=='dien')h+=veBang(m.bang,md,m.may&&a.moi);
+ if(m.hien)h+=`<div class="bt">${m.hien.map(t=>`<div class="dg">${md(t).replace('[?]','<span class="blank hoi">?</span>')}</div>`).join('')}</div>`;
+ if(m.loai==='dien'){const val=k=>xong&&!S.ok?am(m.dap[k]):a.v[k];const cls=k=>d?(S.ok||xong?' good':' bad'):a.act===k?' act':'';
+  if(m.bang)h+=veBang(m.bang,t=>md(t).replace(/\[(\d+)\]/g,(_,k)=>`<button class="blank${cls(+k)}" data-b="${k}" aria-label="Ô trống ${+k+1}" ${d?'disabled':''}>${esc(val(+k))||'&nbsp;'}</button>`),m.may&&a.moi);
+  const dg=m.dong.filter(x=>!(x[2]&&chuaNhay));if(dg.length)h+=`<div class="bt">${dg.map(([t,mau])=>`<div class="dg${mau?' mau':''}">${md(t).replace(/\[(\d+)\]/g,(_,k)=>`<button class="blank${cls(+k)}" data-b="${k}" aria-label="Ô trống ${+k+1}" ${d?'disabled':''}>${esc(val(+k))||'&nbsp;'}</button>`)}</div>`).join('')}</div>`;
+  if(!d&&!chuaNhay)h+=`<div class="pad">${'1234567890'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')}<button data-k="${MINUS}" aria-label="Dấu trừ">${MINUS}</button><button data-k="del" aria-label="Xóa">⌫</button>${m.n>1?'<button class="rong" data-k="nx">Ô sau →</button>':''}</div>`}
+ if(m.loai==='chu')h+=`<div class="chu${m.bai?' bai':''}">${m.chu.map((t,i)=>{let c='';if(d){if(i===m.dung&&(S.ok||xong))c='good';else if(i===a.sel)c='bad'}else if(i===a.sel)c='sel';return `<button class="${c}" data-c="${i}" ${d?'disabled':''}>${md(t)}</button>`}).join('')}</div>`;
+ if(m.loai==='meo'){const k=a.sel==null?null:a.ord[a.sel];h+=`<div class="meo">${md(m.mau[0])} <u>${xong?md(m.opts[0]):k==null?'&nbsp;':md(m.opts[k])}</u> ${md(m.mau[1])}</div>`}
+ if(m.loai==='chon'||m.loai==='meo')h+=`<div class="opts${m.so?' so':''}">${a.ord.map((k,i)=>{let c='';if(d){if(k===0&&(S.ok||xong))c=' good';else if(i===a.sel)c=' bad'}else if(i===a.sel)c=' sel';return `<button class="opt${c}" data-o="${i}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
+ if(m.pha===6&&!d)h+=`<p class="note">Câu lấy sao: làm một lần, không có gợi ý.</p>`;
+ return h}
+function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date.now()<S.khoa,xong=xongHan();
+ if(S.done){goChu(b,S.ok?md(m.khen):xong?md(m.ly):md(S.msg));b.className='bub '+(S.ok?'ok':'no');pose(S.ok?(m.may?'an-mung':'khen'):'dong-vien')}
+ else if(locked){goChu(b,md('Chậm lại nhé! **Đọc kĩ** rồi hãy chọn.'));b.className='bub no';pose('dong-vien')}
+ else{goChu(b,md(m.may&&S.st.lo>=m.may.tha&&m.hoi2?m.hoi2:m.hoi));b.className='bub';pose(m.may||m.bang?'chi-tay':m.loai==='meo'?'y-tuong':'suy-nghi')}
+ $('#main').innerHTML=`<div class="in">${noiDung()}</div>`;
+ const nav=$('#nav');nav.className='nav'+(S.done?(S.ok?' ok':' no'):'');
+ if(S.done)nav.innerHTML=`<button class="go" id="go">${xong?'Tiếp tục':'Thử lại'}</button>`;
+ else nav.innerHTML=`<button class="go" id="go" ${!ready()||locked||!GO.done?'disabled':''} ${ready()&&!locked?'data-cho="1"':''}>${locked?'Đọc kĩ đã…':'Kiểm tra'}</button>`;
+ $('#go').onclick=S.done?(xong?tiep:thuLai):kiem;gan()}
+function gan(){const a=S.st,M=$('#main');if(S.done)return;
+ M.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const k=e.dataset.k,v=a.v[a.act];
+  if(k==='del')a.v[a.act]=v.slice(0,-1);else if(k==='nx')a.act=(a.act+1)%S.m.n;else if(k===MINUS){if(!v)a.v[a.act]=MINUS}else if(v.replace(MINUS,'').length<3)a.v[a.act]=(v==='0'?'':v===MINUS+'0'?MINUS:v)+k;ve()});
+ M.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{a.act=+e.dataset.b;ve()});
+ {const e=$('#tha');if(e)e.onclick=()=>{a.moi=a.lo;a.lo++;a.vuaTha=1;ve();a.moi=null}}
+ M.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.o;ve()});
+ M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()})}
+function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.shown;S.done=true;S.ok=kq.ok;S.lan++;
+ if(S.lan===1){S.tong++;if(kq.ok)S.dung1++}
+ if(m.pha===6)S.sao.push(kq.ok);
+ if(!kq.ok){S.msg=kq.msg;if(dt<4000){if(++S.quick>=3){S.quick=0;S.voi++;S.cham=true}}else S.quick=0}else S.quick=0;
+ if(!kq.ok&&S.lan>=2&&m.pha<6&&!S.q[S.i].lai)S.q.push({...S.q[S.i],lai:1});
+ ve()}
+function thuLai(){const a=S.st,m=S.m;S.done=false;S.ok=null;S.shown=Date.now();
+ if(m.loai==='dien'){a.v=a.v.map(()=>'');a.act=0}else a.sel=null;
+ if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}ve()}
+function tiep(){if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}
+ S.i++;if(S.i===S.q.length){if(!S.vaoSao){S.vaoSao=1;return moSao()}S.ket=1;return ve()}vao()}
+function moSao(){S.q=S.q.concat(SAO.map(x=>({...x,lai:0})));top();const b=$('#bub');goChu(b,md('Học xong rồi! Giờ **4 câu lấy sao**: mỗi câu làm một lần.'));b.className='bub ok';pose('khen');
+ $('#main').innerHTML=`<div class="in"><div class="the">${md(QT)}</div><div class="card"><div class="sum"><span>Đúng 4 câu</span><b>★★★</b></div><div class="sum"><span>Đúng 3 câu</span><b>★★</b></div><div class="sum"><span>Đúng 1–2 câu</span><b>★</b></div></div></div>`;
+ $('#nav').className='nav';$('#nav').innerHTML='<button class="go" id="go" data-cho="1">Lấy sao</button>';$('#go').disabled=!GO.done;$('#go').onclick=vao}
+const SAO_SVG=(on,moi)=>`<svg class="${moi?'moi':''}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${on?'#f2b705':'var(--line)'}" stroke="${on?'#c99a08':'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+function soSao(){const d=S.sao.filter(Boolean).length;return d>=4?3:d===3?2:1}
+function ketQua(){S.m={pha:6};top();const n=soSao(),b=$('#bub');goChu(b,md(n===3?'Tuyệt vời! **3 sao**!':`Được **${n} sao**. Học lại để lấy thêm nhé!`));b.className='bub ok';pose('an-mung');
+ $('#main').innerHTML=`<div class="in"><div class="saos">${[0,1,2].map(k=>SAO_SVG(k<n,1)).join('')}</div><div class="card"><div class="sum"><span>Câu lấy sao đúng</span><b>${S.sao.filter(Boolean).length}/4</b></div><div class="sum"><span>Đúng ngay lần đầu (cả lượt)</span><b>${S.dung1}/${S.tong}</b></div><div class="sum"><span>Lần bị nhắc làm chậm lại</span><b>${S.voi}</b></div></div>
+  <div class="the">${md(QT)}</div><p class="note">${GV?'Thầy đang chơi thử: không tính sao, không vào lịch ôn.':'Quy tắc và mẹo đã vào Sổ tay. Trạm này vào lịch ôn sau 1, 3, 7, 21 ngày.'}</p></div>`;
+ $('#nav').className='nav ok';$('#nav').innerHTML='<button class="go" id="go">Về bản đồ</button>';$('#go').onclick=()=>veBanDo(n)}
+function veBanDo(n){location.href='index.html'+(GV?'#gv=1':TRAM&&n?`#xong=${TRAM},${n}`:'')}
+window.HOC={get S(){return S},vao,ve,kiem,tiep,md,sinhCap,sinhBangs,veMay,DAY,SAO,KHEP};
+batDau();
+}
+</script>
+</body>
+</html>
