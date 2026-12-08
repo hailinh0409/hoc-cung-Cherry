@@ -113,3 +113,10 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
     - [x] Tìm x bằng quy tắc chuyển vế — `hoc-7-1-tx.html` ("Chuyển vế, đổi dấu" là `hoc-k4.html`)
     - **Phần 1 xong 08/12/2026, chờ thầy duyệt.** Mỗi trang: chạy trọn lượt (đúng và sai), máy sinh 300 lượt, không lỗi trang. Tiếp theo: Phần 2 (Số thực) khi thầy duyệt.
     - Quy tắc thầy chốt 09/12/2026: màn học không nhắc SGK, không ghi nhãn kiểu "Ví dụ 2", "HĐ", "Luyện tập", không dùng nguyên số liệu của sách; đã gỡ hết ở các màn cũ.
+
+### 12. Phần 2 Số thực và Hình học Phần 1 (08–09/12/2026, thầy đi ngủ, dặn làm tiếp)
+- [x] Phần 2 Số thực: 11 trạm `hoc-7-2-*.html`. Ô điền có phím dấu phẩy (`phay:1`) để nhập số thập phân.
+- [x] Làm đẹp công thức (thầy nhắc 09/12): hàm `cthuc` trong `md()`: số mũ thành `<sup>`, ngoặc cao quanh phân số, căn có gạch ngang, `x mũ [0]` thành ô số mũ nhỏ, `«xOy»` thành kí hiệu góc có mũ. Đã áp cho mọi trang hoc-7-* và hoc-k1, k2, k4, k5, k8, k9, k10, k11.
+- [x] Hình học Phần 1: 12 trạm `hoc-7-h1-*.html`. Máy chạy có thêm `m.hinh` (chuỗi SVG hoặc hàm), thư viện vẽ: `dt`, `tia`, `cung`, `vuong`, `veSS` (hai đường thẳng bị cắt, đánh số góc 1 trên phải, 2 trên trái, 3 dưới trái, 4 dưới phải).
+- Cách dựng trang mới: khối màn trong /tmp không còn; chép một trang cùng loại rồi thay đoạn từ `/* ---------- các màn ---------- */` đến dòng `const SAO=`.
+- [ ] Hình học Phần 2 trở đi (tam giác).
