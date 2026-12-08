@@ -30,7 +30,7 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 - Không có.
 
 ## Việc tiếp theo
-Thầy chốt 6 câu ở mục 5 của `khuon-hoc.md`, rồi lên phương án game hóa toàn chương trình 6–9 dựa trên 11 khuôn.
+Thầy đã chốt 6 câu (08/12/2026, mục 5 `khuon-hoc.md`): giữ 11 khuôn; khuôn mặc định theo bài, trạm ghi đè; vượt bài + vượt chương thay Thử sức từng trạm; ô điền chỉ nhận số; hình kéo xoay được; không đọc thành tiếng, lời hiện dần từng chữ. Việc tiếp: phương án game hóa toàn chương trình 6–9 dựa trên 11 khuôn.
 
 Thầy bấm thử artifact (mỗi lớp hai lượt: làm đúng hết, cố tình làm sai) và chốt mục 11. Sau đó làm bước 1–2 ở mục 12 trên Toán 6 Bài 1 (dựa trên kiểu gọn PR #148), rồi học thử ba kiểu em.
 

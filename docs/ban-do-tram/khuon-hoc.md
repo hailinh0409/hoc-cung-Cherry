@@ -2,7 +2,7 @@
 
 Claude soạn ngày 08/12/2026, **chờ thầy duyệt**. Chưa sửa mã app. Bảng tra từng bài: [khuon-hoc-bang-tra.md](khuon-hoc-bang-tra.md).
 
-Tài liệu này xây tiếp trên [thiet-ke-tram-hai-nhip.md](thiet-ke-tram-hai-nhip.md) (Thử sức đầu trạm, lượt dạy lần đầu mục 9c, câu đố mục 9d) và [chuan-su-pham.md](chuan-su-pham.md) (năm nguyên mẫu A–E). Không thay hai tài liệu đó, chỉ cụ thể hóa thành **khuôn**: thầy hoặc người soạn chỉ khai báo dữ liệu cho từng bài, máy sinh phần còn lại.
+Tài liệu này xây tiếp trên [thiet-ke-tram-hai-nhip.md](thiet-ke-tram-hai-nhip.md) (Thử sức đầu trạm — nay thay bằng vượt bài, lượt dạy lần đầu mục 9c, câu đố mục 9d) và [chuan-su-pham.md](chuan-su-pham.md) (năm nguyên mẫu A–E). Không thay hai tài liệu đó, chỉ cụ thể hóa thành **khuôn**: thầy hoặc người soạn chỉ khai báo dữ liệu cho từng bài, máy sinh phần còn lại.
 
 ---
 
@@ -48,32 +48,32 @@ Mỗi kiểu có một nghiên cứu sư phạm riêng nói nên dạy thế nà
 
 ## 2. Phần chung của mọi khuôn
 
-### 2.1. Luồng một trạm (giữ đúng thiết kế hai nhịp)
+### 2.1. Luồng một bài và một trạm (thầy chốt 08/12/2026)
 
 ```
-Chạm trạm
+Mở bài trên bản đồ
   ▼
-THỬ SỨC: 2 câu điền hoặc xếp (không đoán được), máy sinh số
-  ├─ đúng cả 2 ──► "Em nắm rồi!" ──► LẤY SAO (4 câu)      [em khá, ~3 phút]
-  └─ sai ──┬─ trạm chưa từng qua ──► LƯỢT DẠY (5 pha) ─┐
-           └─ trạm đã qua, nay quên ─► LƯỢT ÔN (ngắn) ──┤
-                                                        ▼
-                                  KHÉP VÒNG: làm lại 2 câu Thử sức (đổi số)
-                                                        ▼
-                                                LẤY SAO (4 câu)
-Sau đó: trạm mờ dần khi đến hạn ôn (1–3–7–21 ngày) → ÔN NHANH 5 câu trộn nhiều trạm
+VƯỢT BÀI (tự chọn): 6–8 câu máy sinh, lấy "câu vượt" của mọi trạm trong bài
+  ├─ đạt ──► cả bài tính xong, các trạm vào lịch ôn                  [em khá]
+  └─ không đạt / không vượt ──► HỌC LẦN LƯỢT từng trạm
+                                 (trạm nào đã đúng trong bài vượt thì tính xong luôn)
+Một trạm:  LƯỢT DẠY (5 pha) ──► KHÉP VÒNG: 2 câu vượt của trạm (đổi số) ──► LẤY SAO (4 câu)
+Sau đó: trạm mờ dần khi đến hạn ôn (1–3–7–21 ngày) ──► ÔN NHANH 5 câu trộn
+         sai ở Ôn nhanh ──► LƯỢT ÔN ngắn của trạm đó
+Đầu chương: VƯỢT CHƯƠNG (tự chọn) cho em giỏi, gộp câu vượt của các bài trong chương.
 ```
 
+- **Không còn Thử sức ở đầu từng trạm.** Mỗi trạm vẫn có **2 câu vượt** (điền hoặc xếp, không đoán được). Máy dùng chúng ở ba chỗ: ghép bài vượt bài, ghép bài vượt chương, và làm câu Khép vòng cuối lượt dạy.
 - **Lượt dạy** (em học lần đầu) đi năm pha của mục 9c: **Nhớ lại → Khám phá → Gọi tên → Xem mẫu → Tự làm**, cuối lượt là **Mẹo có ô trống**. Khoảng 10–14 màn, mỗi màn một việc.
-- **Lượt ôn** (em đã học, nay quên; điều này là đề xuất mới, xem Câu chốt 3): bỏ Nhớ lại và Khám phá. Gồm: Mẹo (một dòng, có ô trống) → 1 màn Xem mẫu đoán bước → 3–4 màn Tự làm. Khoảng 6 màn.
+- **Lượt ôn** (em đã học, nay sai ở Ôn nhanh): bỏ Nhớ lại và Khám phá. Gồm: Mẹo (một dòng, có ô trống) → 1 màn Xem mẫu đoán bước → 3–4 màn Tự làm. Khoảng 6 màn.
 - **Lấy sao**: 4 câu máy sinh từ chính dữ liệu của khuôn, chấm như PR #141 (chờ 3 giây, chỉ tính đúng lần đầu, ít nhất một câu điền).
-- **Ôn nhanh**: 5 câu trộn từ các trạm đến hạn (luyện xen kẽ, Rohrer & Taylor, 2007). Câu lấy từ phần "Lấy sao" của từng khuôn, đổi số.
+- **Ôn nhanh**: 5 câu trộn từ các trạm đến hạn (luyện xen kẽ, Rohrer & Taylor, 2007).
 
 ### 2.2. Bốn tầng màn và quy ước trong bảng kịch bản
 
-Mỗi màn: thanh tiến trình · Cherry + bóng thoại (đọc thành tiếng) · phần thao tác · một nút. Bảng kịch bản ở mỗi khuôn có năm cột:
+Mỗi màn: thanh tiến trình · Cherry + bóng thoại (lời **hiện dần từng chữ**, không đọc thành tiếng; mỗi lần không quá khoảng 15 chữ, việc cần làm in đậm; chạm bóng thoại để hiện hết, nút chỉ bấm được khi lời đã hiện xong) · phần thao tác · một nút. Bảng kịch bản ở mỗi khuôn có năm cột:
 
-- **Pha**: tên pha. Thử sức, Nhớ lại, Khám phá, Gọi tên, Xem mẫu, Tự làm, Mẹo, Khép vòng, Lấy sao, Lượt ôn.
+- **Pha**: tên pha. Câu vượt, Nhớ lại, Khám phá, Gọi tên, Xem mẫu, Tự làm, Mẹo, Khép vòng, Lấy sao, Lượt ôn.
 - **Cherry nói**: lời mẫu, chữ trong `{…}` là chỗ máy điền (số, tên, biểu thức).
 - **Em làm**: một động từ: **Chạm, Kéo, Xoay, Điền, Xếp, Nối, Chọn**. Không màn nào chỉ đọc. Màn "Gọi tên" cũng bắt em chạm phần ứng với tên trên hình hoặc trên biểu thức.
 - **Em sai thì sao**: luật chung (áp cho mọi khuôn, bảng chỉ ghi phần riêng):
@@ -110,6 +110,15 @@ Mỗi trạm, bất kể khuôn nào, có:
 
 Phần riêng của từng khuôn ghi ở mục "Dữ liệu người soạn khai báo" bên dưới.
 
+### 2.6. Khuôn gắn với bài và trạm (thầy chốt)
+
+Mỗi bài chọn **một khuôn mặc định** (cột "Khuôn chính" ở bảng tra). Trạm nào khác kiểu thì **ghi đè** bằng trường `khuon` của trạm (cột "Khuôn phụ"; khoảng 46 bài). Máy gợi ý khuôn ghi đè từ tên trạm (ví dụ "Giải bài toán thực tiễn" → K5, "Chứng minh…" → K7), thầy chỉ duyệt.
+
+### 2.7. Ô điền và hình (thầy chốt)
+
+- **Ô điền chỉ nhận số** (có dấu −, và ô tử/mẫu khi là phân số). Đáp án là biểu thức thì em điền **hệ số** vào khuôn có sẵn hoặc **xếp thẻ**; không có bàn phím biểu thức.
+- **Hình kéo, xoay được** ở pha Khám phá (K6, K7, K8, một phần K9): viết khoảng 5 kiểu dùng chung (xoay tia quanh điểm, kéo đỉnh tam giác, trượt điểm trên đường, lật/chồng hình, cắt ghép mảnh trên lưới). Bài chưa có kiểu hợp thì dùng 3 hình vẽ sẵn cạnh nhau.
+
 ### 2.5. Chỗ có thể thành câu đố (cho bước game hóa sau)
 
 Mỗi khuôn có mục "Chỗ thành câu đố". Quy ước theo năm luật câu đố ở mục 9d của thiết kế hai nhịp: **Toán là luật chơi** (Habgood & Ainsworth, 2011), không phải câu hỏi bọc vỏ game. Câu đố thường thay cho pha **Khám phá** (màn dạy luật) và cho **Lấy sao** (màn khó dần, đổi số mỗi lần chơi). Mỗi kiểu câu đố viết mã một lần, dùng cho mọi bài cùng khuôn.
@@ -131,8 +140,8 @@ Mỗi khuôn có mục "Chỗ thành câu đố". Quy ước theo năm luật c�
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "Chạm **mọi** {tên khái niệm} trong các thẻ." | Chạm 2–3 thẻ đúng trong 6 thẻ (không đoán trúng được vì nhiều đáp án) | Không giải thích ở đây, chỉ ghi nhận rồi chia nhịp | 6 thẻ từ kho đối tượng: 2–3 đúng, 1–2 bẫy theo luật sai, còn lại sai rõ |
-| Thử sức 2 | "{Câu điền}" ví dụ "Có mấy số {khái niệm} từ 10 đến 20?" | Điền số | như trên | Khoảng số, máy đếm đáp án |
+| Câu vượt 1 | "Chạm **mọi** {tên khái niệm} trong các thẻ." | Chạm 2–3 thẻ đúng trong 6 thẻ (không đoán trúng được vì nhiều đáp án) | Không giải thích ở đây, chỉ ghi nhận rồi chia nhịp | 6 thẻ từ kho đối tượng: 2–3 đúng, 1–2 bẫy theo luật sai, còn lại sai rõ |
+| Câu vượt 2 | "{Câu điền}" ví dụ "Có mấy số {khái niệm} từ 10 đến 20?" | Điền số | như trên | Khoảng số, máy đếm đáp án |
 | Nhớ lại | "Nhớ không: {kiến thức nền}?" | Điền hoặc chạm (ví dụ chạm hết ước của 6) | Chip Cần nhớ nếu sai 2 lần | Số mới mỗi lần |
 | Khám phá 1 | "Cherry chia hai giỏ. Cậu đếm {đặc điểm} của từng thứ nhé." | Điền đặc điểm của 4 đối tượng (số ước của 2, 9, 7, 12); máy thả từng thứ vào giỏ trái hoặc phải theo đặc điểm | Máy hiện cách đếm (liệt kê ước) rồi cho điền lại | Đối tượng, đặc điểm, giỏ |
 | Khám phá 2 | "Hai giỏ khác nhau ở đâu?" | Chọn 1 trong 3 câu mô tả (câu chọn duy nhất của pha) | Máy tô đặc điểm trên từng thẻ | 2 câu mô tả sai từ luật sai |
@@ -142,7 +151,7 @@ Mỗi khuôn có mục "Chỗ thành câu đố". Quy ước theo năm luật c�
 | Tự làm 1 | "Kéo các thẻ vào đúng giỏ." | Kéo 6 thẻ vào hai giỏ, có gợi ý đếm sẵn trên thẻ | Thẻ sai bật về, Cherry nói lời luật sai | 6 thẻ mới |
 | Tự làm 2 | như trên, **không** còn gợi ý | Kéo 6 thẻ | như trên | 6 thẻ mới, nhiều bẫy hơn |
 | Mẹo | "{Mẹo có ô trống}" | Điền hoặc chọn từ bị che | Hiện mẹo đủ, điền lại | Che từ in đậm |
-| Khép vòng | "Lúc đầu cậu làm câu này, giờ thử lại nhé." | Làm lại 2 câu Thử sức | Luật chung | Đổi số |
+| Khép vòng | "Lúc đầu cậu làm câu này, giờ thử lại nhé." | Làm 2 câu vượt của trạm | Luật chung | Đổi số |
 | Lấy sao | 4 câu: chạm mọi thẻ đúng; điền đếm; ví dụ–phản ví dụ; "Bạn Minh nói {bẫy} là {tên}, đúng không? Vì sao?" | Chạm, điền, chọn | Luật chung | Thẻ và số mới |
 | Lượt ôn | Mẹo có ô trống → Xem mẫu một đối tượng → Kéo thẻ vào giỏ ×2 | | | |
 
@@ -166,8 +175,8 @@ Mỗi khuôn có mục "Chỗ thành câu đố". Quy ước theo năm luật c�
 Dữ liệu: `khuon` K1; `nen` k6-b8 trạm 2 (tìm ước); `ten` số nguyên tố; `dn` "Số lớn hơn 1, chỉ có đúng hai ước là 1 và chính nó"; `la` hàm "số nguyên tố" của thư viện; `kho` số từ 2 đến 50; `dacdiem` số ước; `bien` 0 (không phải, vì có vô số ước), 1 (không phải, chỉ có một ước); `luatsai` "số lẻ là số nguyên tố" (bẫy 9, 15, 21, 25, 27), "số 2 là hợp số vì chẵn" (bẫy 2); `meo` "Số nguyên tố có **đúng hai** ước: 1 và chính nó."
 
 Các màn em gặp (số do máy sinh, đây là một lần chạy):
-1. Thử sức 1: "Chạm mọi số nguyên tố": thẻ 7, 9, 13, 15, 2, 21. Em đúng nếu chạm đủ 2, 7, 13 và không chạm bẫy.
-2. Thử sức 2: "Có mấy số nguyên tố từ 10 đến 20?" Em điền 4.
+1. Câu vượt 1: "Chạm mọi số nguyên tố": thẻ 7, 9, 13, 15, 2, 21. Em đúng nếu chạm đủ 2, 7, 13 và không chạm bẫy.
+2. Câu vượt 2: "Có mấy số nguyên tố từ 10 đến 20?" Em điền 4.
 3. (Em sai) Nhớ lại: "Chạm hết các ước của 6": thẻ 1…6. Đúng: 1, 2, 3, 6.
 4. Khám phá 1: Em điền số ước của 2, 9, 7, 12 (2; 3; 2; 6). Máy thả 2 và 7 vào giỏ trái, 9 và 12 vào giỏ phải.
 5. Khám phá 2: "Hai giỏ khác nhau ở đâu?" Chọn: "Giỏ trái chỉ có đúng hai ước" (sai: "Giỏ trái là số lẻ", "Giỏ trái là số nhỏ").
@@ -177,7 +186,7 @@ Các màn em gặp (số do máy sinh, đây là một lần chạy):
 9. Tự làm 1: Kéo 11, 21, 17, 4, 23, 27 vào hai giỏ, mỗi thẻ hiện sẵn nút "đếm ước".
 10. Tự làm 2: Kéo 19, 25, 2, 33, 29, 1 vào ba ô: Số nguyên tố, Hợp số, Không phải cả hai. Nếu em đưa 25 vào giỏ trái, Cherry nói "25 chia hết cho 5, có ba ước."
 11. Mẹo: "Số nguyên tố có ___ ước: 1 và chính nó." Em điền "đúng hai" (chọn trong: đúng hai / ít nhất hai / một).
-12. Khép vòng: làm lại hai câu Thử sức với số mới (thẻ 3, 27, 31, 49, 5, 39; đếm số nguyên tố từ 20 đến 30).
+12. Khép vòng: làm hai câu vượt của trạm với số mới (thẻ 3, 27, 31, 49, 5, 39; đếm số nguyên tố từ 20 đến 30).
 13. Lấy sao: 4 câu như bảng.
 
 ---
@@ -196,7 +205,7 @@ Các màn em gặp (số do máy sinh, đây là một lần chạy):
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1, 2 | "Tính {biểu thức}." | Điền kết quả (bàn phím số riêng, có dấu −) | Ghi nhận, chia nhịp | Hai bộ số ở hai mức khó |
+| Câu vượt 1, 2 | "Tính {biểu thức}." | Điền kết quả (bàn phím số riêng, có dấu −) | Ghi nhận, chia nhịp | Hai bộ số ở hai mức khó |
 | Nhớ lại | "{Phép tính nền}" ví dụ "Trên trục số, từ 0 đi lùi 7 bước là số mấy?" | Chạm vạch trên trục số hoặc điền | Chip Cần nhớ | Số mới |
 | Khám phá 1 | "Cherry đi trên trục số: {a} rồi {b}. Cậu chạm chỗ Cherry dừng." | Chạm vạch (2–3 lần với bộ số khác nhau) | Máy chạy lại từng bước nhảy | Bộ số; mô hình vẽ theo số |
 | Khám phá 2 | "Nhìn ba phép tính vừa làm. Kết quả mang dấu của số nào?" | Chạm số quyết định dấu ở cả ba dòng | Tô hai trị tuyệt đối để so | Bảng ba dòng từ Khám phá 1 |
@@ -206,7 +215,7 @@ Các màn em gặp (số do máy sinh, đây là một lần chạy):
 | Tự làm 2 | "Cậu tự làm cả bài." | Điền mọi chỗ trống của các bước | như trên | Bộ số mới |
 | Tự làm 3 | "Bạn Minh làm thế này. Chạm dòng sai." | Chạm dòng sai, rồi điền số đúng | Tô dòng sai, đọc lời luật sai | Bài giải sai dựng từ một luật sai |
 | Mẹo | "{Mẹo có ô trống}" | Điền từ bị che | Hiện mẹo đủ | Che từ in đậm |
-| Khép vòng | Làm lại 2 câu Thử sức | Điền | Luật chung | Đổi số |
+| Khép vòng | Làm 2 câu vượt của trạm | Điền | Luật chung | Đổi số |
 | Lấy sao | 4 câu: tính (điền); chọn trong 4 phương án sinh từ luật sai; tìm số chưa biết ($? + {b} = {c}$); một câu tính hợp lí hoặc bài chữ một bước | | | |
 | Lượt ôn | Mẹo ô trống → Xem mẫu đoán bước → Tự làm 1, 2, 3 | | | |
 
@@ -230,7 +239,7 @@ Các màn em gặp (số do máy sinh, đây là một lần chạy):
 Dữ liệu: `nen` k6-b13 trạm 2 (biểu diễn số nguyên trên trục số); `bieuthuc` `{a} + {b}`; `so` a từ −9 đến −2, b từ 2 đến 9, |a| ≠ |b|, đổi chỗ a và b ngẫu nhiên; `buoc` (1) "Trị tuyệt đối: |{a}| = [ ], |{b}| = [ ]", (2) "Số lớn hơn trừ số nhỏ hơn: [ ] − [ ] = [ ]", (3) "Lấy dấu của số có trị tuyệt đối lớn hơn: kết quả [ ]"; `mohinh` trục số từ −10 đến 10; `luatsai` (i) cộng hai trị tuyệt đối "Khác dấu thì **trừ**, không cộng." (ii) lấy dấu của số đứng trước "Dấu theo số **xa 0 hơn**." (iii) luôn ra số âm "Số dương xa 0 hơn thì kết quả dương."; `meo` "Khác dấu: **trừ** hai trị tuyệt đối, lấy dấu số xa 0 hơn."
 
 Các màn:
-1. Thử sức: "(−7) + 3 = ?" (điền −4); "5 + (−8) = ?" (điền −3).
+1. Câu vượt: "(−7) + 3 = ?" (điền −4); "5 + (−8) = ?" (điền −3).
 2. Nhớ lại: "Từ 0 đi lùi 6 bước là số mấy?" Em chạm −6 trên trục số.
 3. Khám phá 1: "Cherry đứng ở −7, đi tới 3 bước. Chạm chỗ Cherry dừng." Em chạm −4. Lặp với 6 + (−2) → 4 và (−3) + 8 → 5.
 4. Khám phá 2: Ba dòng $(−7) + 3 = −4$; $6 + (−2) = 4$; $(−3) + 8 = 5$. "Kết quả mang dấu của số nào?" Em chạm −7, 6, 8 (số xa 0 hơn).
@@ -261,8 +270,8 @@ Tách khỏi K2 vì: đáp án là một **biểu thức**, máy phải chấm b
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "Điền vào chỗ trống." | Điền hệ số vào khuôn có sẵn: $({a} + {b})^2 = □x^2 + □x + □$ | Ghi nhận | $a$, $b$ từ kho |
-| Thử sức 2 | "Xếp thẻ thành {biểu thức đích}." | Xếp thẻ (có 1–2 thẻ nhiễu) | Ghi nhận | Thẻ và nhiễu từ luật sai |
+| Câu vượt 1 | "Điền vào chỗ trống." | Điền hệ số vào khuôn có sẵn: $({a} + {b})^2 = □x^2 + □x + □$ | Ghi nhận | $a$, $b$ từ kho |
+| Câu vượt 2 | "Xếp thẻ thành {biểu thức đích}." | Xếp thẻ (có 1–2 thẻ nhiễu) | Ghi nhận | Thẻ và nhiễu từ luật sai |
 | Nhớ lại | "Nhân phá ngoặc: $({p})({q}) = ?$" (kĩ năng bài trước) | Điền hệ số | Chip Cần nhớ | Số mới |
 | Khám phá 1 | "Hình vuông cạnh {3 + 2} được chia bốn mảnh. Điền diện tích từng mảnh." | Điền 4 diện tích (9, 6, 6, 4), rồi tổng | Máy đếm ô trên mảnh | Hình chia ô theo số |
 | Khám phá 2 | "Giờ cạnh là $a + b$." | Kéo nhãn $a^2$, $ab$, $ab$, $b^2$ vào bốn mảnh | Mảnh sai bật về | Hình chữ |
@@ -273,7 +282,7 @@ Tách khỏi K2 vì: đáp án là một **biểu thức**, máy phải chấm b
 | Tự làm 2 | Cả bài | Xếp thẻ hoặc điền hệ số | như trên | Mới |
 | Tự làm 3 | "Chiều ngược: viết {đa thức} thành bình phương." hoặc "Bạn Minh sai ở đâu?" | Xếp thẻ $(□ + □)^2$ hoặc chạm dòng sai | Chấm bằng thay số | Đa thức dựng từ $a$, $b$ |
 | Mẹo | "{Mẹo có ô trống}" ví dụ "Bình phương một tổng có **ba** hạng tử." | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đổi $a$, $b$ |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đổi $a$, $b$ |
 | Lấy sao | 4 câu: khai triển (điền hệ số); chiều ngược (xếp); chọn biểu thức đúng trong 4 (3 sinh từ luật sai); tính nhanh $101^2$ | | | |
 | Lượt ôn | Mẹo → Khớp khuôn → Xem mẫu → Tự làm 2, 3 | | | |
 
@@ -296,7 +305,7 @@ Tách khỏi K2 vì: đáp án là một **biểu thức**, máy phải chấm b
 Dữ liệu: `nen` k8-b4 trạm 2 (nhân đa thức với đa thức); `khuon` `(A + B)^2 = A^2 + 2AB + B^2`; `kho` A ∈ {x, 2x, 3x, y}, B ∈ số 1..9; `chieu` cả hai; `hinh` hình vuông chia bốn mảnh; `luatsai` ba lỗi ở trên; `meo` "$(A + B)^2$ có **ba** hạng tử: $A^2$, $2AB$, $B^2$."
 
 Các màn:
-1. Thử sức: "$(x + 3)^2 = □x^2 + □x + □$" (1, 6, 9); "Xếp thành $(2x + 1)^2$ khai triển" (thẻ $4x^2$, $+$, $4x$, $+$, $1$, nhiễu $2x^2$).
+1. Câu vượt: "$(x + 3)^2 = □x^2 + □x + □$" (1, 6, 9); "Xếp thành $(2x + 1)^2$ khai triển" (thẻ $4x^2$, $+$, $4x$, $+$, $1$, nhiễu $2x^2$).
 2. Nhớ lại: "$(x + 2)(x + 2) = x^2 + □x + □$" (4, 4).
 3. Khám phá 1: Hình vuông cạnh $3 + 2$ chia bốn mảnh; em điền 9, 6, 6, 4 và tổng 25; Cherry: "Đúng bằng $5^2$!"
 4. Khám phá 2: cạnh $a + b$; em kéo $a^2$, $ab$, $ab$, $b^2$ vào mảnh.
@@ -325,7 +334,7 @@ Các màn:
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1, 2 | "Giải {phương trình}. $x = ?$" | Điền nghiệm (bất phương trình: điền số và chọn dấu, hoặc tô tập nghiệm trên trục số) | Ghi nhận | Chọn nghiệm trước, dựng phương trình sau |
+| Câu vượt 1, 2 | "Giải {phương trình}. $x = ?$" | Điền nghiệm (bất phương trình: điền số và chọn dấu, hoặc tô tập nghiệm trên trục số) | Ghi nhận | Chọn nghiệm trước, dựng phương trình sau |
 | Nhớ lại | "$x = {m}$ có làm {phương trình} đúng không? Thay vào xem." | Điền giá trị hai vế, rồi chạm Đúng/Sai | Máy thay từng bước | Một $m$ đúng, một $m$ sai |
 | Khám phá 1 | "Cân đang thăng bằng. Bớt gì ở hai đĩa để còn mỗi hộp $x$?" | Chạm/kéo bớt quả cân ở **cả hai** đĩa | Bớt một bên thì cân lệch, Cherry: "Hai bên phải như nhau." | Cân dựng từ hệ số dương |
 | Khám phá 2 | "Hai bạn làm cạnh nhau, bạn nào giữ được cân thăng bằng?" | Chạm bạn đúng | Cân bạn sai nghiêng | Một bài đúng, một bài theo luật sai |
@@ -336,7 +345,7 @@ Các màn:
 | Tự làm 3 | "Bạn Minh làm thế này. Chạm dòng sai." | Chạm dòng sai, điền đúng | Lời luật sai | Bài sai dựng từ luật sai |
 | Kiểm tra | "Thay nghiệm vào xem đúng chưa." | Điền giá trị hai vế | | |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đổi số |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đổi số |
 | Lấy sao | 4 câu: giải (điền); chọn bước đúng tiếp theo; tìm dòng sai; với BPT: tô tập nghiệm trên trục số | | | |
 | Lượt ôn | Mẹo → Xem mẫu → Tự làm 2, 3 → Kiểm tra | | | |
 
@@ -360,7 +369,7 @@ Các màn:
 Dữ liệu: `nen` k7-b4 trạm 5 (tìm $x$ bằng chuyển vế); `dang` $ax + b = cx + d$ với $a > c > 0$; `nghiem` nguyên từ −6 đến 9; `heso` 1..9; `thaotac` chuyển vế, thu gọn, chia hai vế; `luatsai` "chuyển vế không đổi dấu", "chia sai: $2x = 12 ⇒ x = 10$" "Chia hai vế cho 2, không trừ."; `meo` "Chuyển hạng tử sang vế kia thì **đổi dấu**."
 
 Các màn:
-1. Thử sức: "$3x − 5 = x + 7$" ($x = 6$); "$5x + 2 = 2x − 7$" ($x = −3$).
+1. Câu vượt: "$3x − 5 = x + 7$" ($x = 6$); "$5x + 2 = 2x − 7$" ($x = −3$).
 2. Nhớ lại: "$x = 6$ có làm $3x − 5 = x + 7$ đúng không?" Em điền 13 và 13, chạm Đúng.
 3. Khám phá 1: Cân: trái 3 hộp $x$ và 1 quả 2 kg; phải 1 hộp $x$ và 8 kg. Em bớt 1 hộp ở hai đĩa, rồi bớt 2 kg ở hai đĩa, còn 2 hộp = 6 kg; điền $x = 3$.
 4. Khám phá 2: Bạn An bớt 2 kg chỉ ở đĩa trái (cân nghiêng), bạn Bình bớt ở cả hai. Em chạm Bình.
@@ -389,8 +398,8 @@ Các màn:
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "Câu nào trong đề cho biết {đại lượng}? Chạm nó." | Chạm cụm chữ trong đề (hình `chon-chu`) | Ghi nhận | Đề từ mẫu đề + bộ số |
-| Thử sức 2 | "Gọi {ẩn} là $x$. Xếp thẻ thành phương trình." | Xếp thẻ | Ghi nhận | Thẻ và thẻ nhiễu |
+| Câu vượt 1 | "Câu nào trong đề cho biết {đại lượng}? Chạm nó." | Chạm cụm chữ trong đề (hình `chon-chu`) | Ghi nhận | Đề từ mẫu đề + bộ số |
+| Câu vượt 2 | "Gọi {ẩn} là $x$. Xếp thẻ thành phương trình." | Xếp thẻ | Ghi nhận | Thẻ và thẻ nhiễu |
 | Nhớ lại | "Nếu {đại lượng 1} là {20} thì {đại lượng 2} là bao nhiêu?" | Điền | Chip Cần nhớ | Số đoán |
 | Khám phá 1 | "Mình đoán thử nhé. Đoán {20}: tổng ra bao nhiêu? Đúng chưa?" | Điền hai dòng của bảng đoán–thử (đoán, tính, so với đề) | Máy tính hộ một ô | Bảng đoán–thử |
 | Khám phá 2 | "Đoán mãi mệt quá. Thay số đoán bằng $x$." | Điền vào bảng cột $x$: các ô là biểu thức (chọn thẻ $x + 6$, $x − 6$, $6x$) | Lời luật sai | Biểu thức đúng, nhiễu |
@@ -400,7 +409,7 @@ Các màn:
 | Tự làm 2 | Em làm từ chọn ẩn đến trả lời | Chạm, điền, xếp | | Mới |
 | Tự làm 3 | "Có hai nghiệm $x = {m}$ và $x = {n}$. Nghiệm nào hợp đề?" | Chọn và chạm điều kiện trong đề | "Số người phải là số tự nhiên." | Nghiệm loại (âm, lẻ) |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đề mới |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đề mới |
 | Lấy sao | 4 câu: chạm dữ kiện; xếp phương trình; điền đáp số; chọn câu trả lời có đơn vị đúng | | | |
 | Lượt ôn | Mẹo → Xem mẫu → Tự làm 1, 2 | | | |
 
@@ -424,8 +433,8 @@ Các màn:
 Dữ liệu: `de` như trên; `ngucanh` (vở; An, Bình), (cây; lớp 8A, 8B), (nghìn đồng; anh, em); `an` Bình từ 12 đến 30, hiệu từ 4 đến 10, tổng = 2·Bình + hiệu; `pt` $x + (x + hieu) = tong$ với $x$ là số của Bình; `dk` $x$ nguyên dương; `luatsai` như trên; `meo` "Ai **nhiều hơn** thì biểu thức của bạn ấy có dấu cộng."
 
 Các màn:
-1. Thử sức 1: Đề "An và Bình có 40 quyển. An nhiều hơn Bình 6 quyển." "Chạm câu cho biết An nhiều hơn." Em chạm cụm thứ hai.
-2. Thử sức 2: "Gọi số vở của Bình là $x$. Xếp phương trình." Thẻ $x$, $+$, $(x + 6)$, $=$, $40$, nhiễu $(x − 6)$.
+1. Câu vượt 1: Đề "An và Bình có 40 quyển. An nhiều hơn Bình 6 quyển." "Chạm câu cho biết An nhiều hơn." Em chạm cụm thứ hai.
+2. Câu vượt 2: "Gọi số vở của Bình là $x$. Xếp phương trình." Thẻ $x$, $+$, $(x + 6)$, $=$, $40$, nhiễu $(x − 6)$.
 3. Nhớ lại: "Nếu Bình có 15 quyển thì An có bao nhiêu?" Em điền 21.
 4. Khám phá 1: Bảng đoán: Bình 15 → An 21 → tổng 36 (ít hơn 40); Bình 20 → An 26 → tổng 46 (nhiều hơn). Em điền các ô.
 5. Khám phá 2: Cột $x$: An = ? Em chọn $x + 6$. Tổng = ? Em chọn $x + (x + 6)$. "Tổng phải bằng?" Em điền 40.
@@ -452,7 +461,7 @@ Các màn:
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1, 2 | "Tính {góc/đoạn} trên hình." | Điền số đo | Ghi nhận | Hình vẽ theo bộ số thỏa tính chất |
+| Câu vượt 1, 2 | "Tính {góc/đoạn} trên hình." | Điền số đo | Ghi nhận | Hình vẽ theo bộ số thỏa tính chất |
 | Nhớ lại | "{Kiến thức nền}: ví dụ hai góc kề bù cộng lại bằng mấy độ?" | Điền | Chip Cần nhớ | |
 | Khám phá 1 | "Cậu kéo đỉnh {A} đi chỗ khác. Ghi số đo ba góc vào bảng." | Kéo/xoay hình 3 lần, mỗi lần điền tổng | Máy hiện số đo sẵn ở lần đầu | Số đo thật từ hình |
 | Khám phá 2 | "Ba lần kéo, cái gì không đổi?" | Chạm cột không đổi trong bảng, điền giá trị | Tô cột | |
@@ -463,7 +472,7 @@ Các màn:
 | Tự làm 2 | Em làm cả bài | Điền từng dòng, chọn lý do | | Mới |
 | Tự làm 3 | "Bài chữ không có hình. Cherry vẽ hình giúp nếu cậu cần." | Điền | Gợi ý đầu là vẽ hình (không mất sao) | Đề chữ từ cùng dữ liệu |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đổi số |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đổi số |
 | Lấy sao | 4 câu: tính trên hình; chọn hình dùng được tính chất; điền lý do; bài chữ | | | |
 | Lượt ôn | Mẹo → Đọc hiểu → Xem mẫu → Tự làm 2, 3 | | | |
 
@@ -488,7 +497,7 @@ Các màn:
 Dữ liệu: `nen` k6-b37 (số đo góc), k7-b8 (kề bù); `tinhchat` "Tổng ba góc của một tam giác bằng $180°$", dạng tính `A + B + C = 180`; `hinh` tam giác ABC, cho hai góc từ $25°$ đến $110°$ (tổng dưới $160°$), tìm góc còn lại; `keo` kéo đỉnh; `dieukien` (không có bẫy thiếu điều kiện; thay bằng bẫy "tứ giác" để em không dùng 180 cho tứ giác); `luatsai` "180 trừ một góc" "Phải trừ **cả hai** góc."; "cộng ba góc ra 360" "Tổng ba góc tam giác là **180°**."; `meo` "Ba góc của tam giác cộng lại bằng **180°**."
 
 Các màn:
-1. Thử sức: tam giác có $∠A = 50°$, $∠B = 70°$, tìm $∠C$ (60); tam giác vuông có một góc $35°$, tìm góc nhọn còn lại (55).
+1. Câu vượt: tam giác có $∠A = 50°$, $∠B = 70°$, tìm $∠C$ (60); tam giác vuông có một góc $35°$, tìm góc nhọn còn lại (55).
 2. Nhớ lại: "Góc bẹt bằng mấy độ?" Em điền 180.
 3. Khám phá 1: Em kéo đỉnh A ba lần; mỗi lần máy hiện ba số đo (ví dụ 50, 70, 60; 95, 40, 45; 30, 30, 120), em điền tổng.
 4. Khám phá 2: "Cái gì không đổi?" Em chạm cột Tổng, điền 180.
@@ -507,7 +516,7 @@ Các màn:
 
 **Dùng cho:** trạm mà em phải viết **chuỗi suy luận có lý do**: định lí và chứng minh, các trường hợp bằng nhau, đồng dạng, chứng minh tam giác cân, hình thang cân, hình bình hành, tứ giác nội tiếp. Ví dụ: Toán 7 Bài 13 *Trường hợp c.c.c*; Toán 7 Bài 14 *c.g.c, g.c.g*; Toán 8 Bài 34 *Ba trường hợp đồng dạng*.
 
-Khuôn này **đã có cú pháp** (kiểu gọn, mục "Bài chứng minh" trong `docs/ly-thuyet-bac-thang/cu-phap.md`, làm thử ở `k7-b14.js`): người soạn viết **một** bài chứng minh, máy sinh năm loại câu `mau`, `lydo`, `thieu`, `sai`, `xep`. Khuôn dưới đây chỉ thêm Thử sức, Khám phá, Gọi tên và đổi tên điểm.
+Khuôn này **đã có cú pháp** (kiểu gọn, mục "Bài chứng minh" trong `docs/ly-thuyet-bac-thang/cu-phap.md`, làm thử ở `k7-b14.js`): người soạn viết **một** bài chứng minh, máy sinh năm loại câu `mau`, `lydo`, `thieu`, `sai`, `xep`. Khuôn dưới đây chỉ thêm Câu vượt, Khám phá, Gọi tên và đổi tên điểm.
 
 **Căn cứ sư phạm:**
 - Lời giải mẫu rút dần từng bước (Renkl & Atkinson, 2003); tự giải thích từng dòng ("vì sao dòng này đúng?") giúp hiểu sâu (Chi, de Leeuw, Chiu & LaVancher, 1994).
@@ -519,8 +528,8 @@ Khuôn này **đã có cú pháp** (kiểu gọn, mục "Bài chứng minh" tron
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "Xếp các dòng thành bài chứng minh." | Xếp 4 dòng (có 1 dòng thừa) | Ghi nhận | Đổi tên điểm |
-| Thử sức 2 | "Viết $△{ABC} = △{…}$ đúng thứ tự đỉnh." | Xếp thẻ đỉnh | Ghi nhận | |
+| Câu vượt 1 | "Xếp các dòng thành bài chứng minh." | Xếp 4 dòng (có 1 dòng thừa) | Ghi nhận | Đổi tên điểm |
+| Câu vượt 2 | "Viết $△{ABC} = △{…}$ đúng thứ tự đỉnh." | Xếp thẻ đỉnh | Ghi nhận | |
 | Nhớ lại | "Chạm các cặp cạnh có cùng số gạch." | Chạm cặp trên hình | Chip Cần nhớ | |
 | Khám phá | "Hai tam giác que có ba cạnh dài bằng nhau. Kéo, xoay, lật tam giác này chồng lên tam giác kia." | Kéo/xoay cho khít | Máy gợi ý xoay | Hình theo số |
 | Gọi tên | "Đó là trường hợp **c.c.c**." | Chạm ba cặp cạnh trên hình, mỗi lần một cặp | Tô cặp | |
@@ -529,7 +538,7 @@ Khuôn này **đã có cú pháp** (kiểu gọn, mục "Bài chứng minh" tron
 | Tự làm 2 (`sai`) | "Một lý do bị đánh tráo. Chạm dòng sai." | Chạm | | Lý do nhiễu |
 | Tự làm 3 (`xep`) | "Xếp cả bài." | Xếp | | Dòng thừa |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đổi tên điểm, đổi hình |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đổi tên điểm, đổi hình |
 | Lấy sao | 4 câu: xếp; thiếu; sai; suy ra cạnh/góc tương ứng | | | |
 | Lượt ôn | Mẹo → `lydo` → `sai` → `xep` | | | |
 
@@ -548,7 +557,7 @@ Khuôn này **đã có cú pháp** (kiểu gọn, mục "Bài chứng minh" tron
 
 Dữ liệu: `hinh` tứ giác $ABCD$ với $AB = AD$, $CB = CD$, đường chéo $AC$; `de` "Cho $AB = AD$, $CB = CD$. Chứng minh $△ABC = △ADC$."; `cm` [$AB = AD$, giả thiết], [$CB = CD$, giả thiết], [$AC$ chung, cạnh chung], [$△ABC = △ADC$, c.c.c]; `nhieu` [$∠B = ∠D$], [$AB = CB$]; `doiten` có; `meo` "c.c.c cần **ba** cặp cạnh bằng nhau."
 
-Các màn: Thử sức (xếp 4 dòng có dòng thừa "$∠B = ∠D$"; xếp $△ABC = △AD□$) → Nhớ lại (chạm cặp cạnh cùng gạch) → Khám phá (chồng $△ADC$ lên $△ABC$ bằng cách lật qua $AC$) → Gọi tên (chạm ba cặp cạnh, cặp thứ ba là cạnh chung $AC$) → `mau` + `lydo:3` ("Vì sao $AC = AC$?" chọn "cạnh chung") → `thieu:2` → `sai:4` (lý do bị tráo thành "c.g.c") → `xep` → Mẹo "c.c.c cần ___ cặp cạnh bằng nhau" → Khép vòng (hình đổi tên thành $MNPQ$) → Lấy sao.
+Các màn: Câu vượt (xếp 4 dòng có dòng thừa "$∠B = ∠D$"; xếp $△ABC = △AD□$) → Nhớ lại (chạm cặp cạnh cùng gạch) → Khám phá (chồng $△ADC$ lên $△ABC$ bằng cách lật qua $AC$) → Gọi tên (chạm ba cặp cạnh, cặp thứ ba là cạnh chung $AC$) → `mau` + `lydo:3` ("Vì sao $AC = AC$?" chọn "cạnh chung") → `thieu:2` → `sai:4` (lý do bị tráo thành "c.g.c") → `xep` → Mẹo "c.c.c cần ___ cặp cạnh bằng nhau" → Khép vòng (hình đổi tên thành $MNPQ$) → Lấy sao.
 
 ---
 
@@ -565,7 +574,7 @@ Các màn: Thử sức (xếp 4 dòng có dòng thừa "$∠B = ∠D$"; xếp $�
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1, 2 | "Tính {đại lượng} của hình." | Điền số (và chọn đơn vị ở câu 2) | Ghi nhận | Kích thước, hình vẽ theo tỉ lệ |
+| Câu vượt 1, 2 | "Tính {đại lượng} của hình." | Điền số (và chọn đơn vị ở câu 2) | Ghi nhận | Kích thước, hình vẽ theo tỉ lệ |
 | Nhớ lại | "{Công thức nền}" ví dụ "Hình chữ nhật 5 × 3 có bao nhiêu ô?" | Điền | Chip Cần nhớ | |
 | Khám phá 1 | "Cắt miếng tam giác này, dán sang bên kia." (hoặc gấp hình khai triển, đổ nước vào hộp) | Kéo mảnh | Mảnh bật về, Cherry chỉ chỗ | Hình trên lưới ô |
 | Khám phá 2 | "Hình mới là hình gì? Đếm cạnh dài và cạnh cao." | Điền hai số, rồi diện tích | Máy đếm ô | |
@@ -574,7 +583,7 @@ Các màn: Thử sức (xếp 4 dòng có dòng thừa "$∠B = ∠D$"; xếp $�
 | Tự làm 1, 2 | Rút dần: dòng cuối → cả bài | Điền | Lời luật sai | Mới |
 | Tự làm 3 | "Ngược lại: biết {diện tích}, tìm {chiều cao}." hoặc bài thực tế (lát nền, sơn tường) | Điền | | Đảo vai đáp án |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đổi số |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đổi số |
 | Lấy sao | 4 câu: tính; tính ngược; chọn đơn vị; bài thực tế | | | |
 | Lượt ôn | Mẹo → Gọi tên (chạm đoạn) → Xem mẫu → Tự làm 2, 3 | | | |
 
@@ -597,7 +606,7 @@ Các màn: Thử sức (xếp 4 dòng có dòng thừa "$∠B = ∠D$"; xếp $�
 
 Dữ liệu: `nen` diện tích hình chữ nhật (lớp 5, trạm 2 của bài này); `congthuc` `S = a*h`; `hinh` hình bình hành trên lưới, đáy $a$ từ 4 đến 9 ô, chiều cao $h$ từ 2 đến 6 ô, cạnh bên ghi số (bẫy); `donvi` cm, cm²; `mohinh` cắt ghép; `luatsai` "nhân đáy với cạnh bên" "Dùng **chiều cao**, không dùng cạnh bên."; "chia 2 như tam giác" "Hình bình hành **không** chia 2."; `meo` "Diện tích hình bình hành = **đáy × chiều cao**."
 
-Các màn: Thử sức (đáy 7, cao 4, cạnh bên 5 → 28; đổi đơn vị) → Nhớ lại (hình chữ nhật 5 × 3) → Khám phá 1 (kéo miếng tam giác bên trái sang phải, được hình chữ nhật) → Khám phá 2 (điền dài 6, rộng 3, diện tích 18) → Gọi tên (chạm đáy, chạm chiều cao; chạm cạnh bên thì Cherry nhắc) → Xem mẫu (đáy 8, cao 5, cạnh bên 6: em chọn $8 × 5$ chứ không $8 × 6$) → Tự làm 1, 2 → Tự làm 3 ("Diện tích 36 cm², đáy 9 cm. Chiều cao?") → Mẹo "Diện tích hình bình hành = đáy × ___" → Khép vòng → Lấy sao.
+Các màn: Câu vượt (đáy 7, cao 4, cạnh bên 5 → 28; đổi đơn vị) → Nhớ lại (hình chữ nhật 5 × 3) → Khám phá 1 (kéo miếng tam giác bên trái sang phải, được hình chữ nhật) → Khám phá 2 (điền dài 6, rộng 3, diện tích 18) → Gọi tên (chạm đáy, chạm chiều cao; chạm cạnh bên thì Cherry nhắc) → Xem mẫu (đáy 8, cao 5, cạnh bên 6: em chọn $8 × 5$ chứ không $8 × 6$) → Tự làm 1, 2 → Tự làm 3 ("Diện tích 36 cm², đáy 9 cm. Chiều cao?") → Mẹo "Diện tích hình bình hành = đáy × ___" → Khép vòng → Lấy sao.
 
 ---
 
@@ -614,8 +623,8 @@ Các màn: Thử sức (đáy 7, cao 4, cạnh bên 5 → 28; đổi đơn vị)
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "Điền bảng giá trị của {hàm số}." | Điền 2–3 ô $y$ | Ghi nhận | Hệ số, các $x$ |
-| Thử sức 2 | "Chạm điểm thuộc đồ thị." | Chạm điểm trên lưới tọa độ (hình `toa-do`) | Ghi nhận | |
+| Câu vượt 1 | "Điền bảng giá trị của {hàm số}." | Điền 2–3 ô $y$ | Ghi nhận | Hệ số, các $x$ |
+| Câu vượt 2 | "Chạm điểm thuộc đồ thị." | Chạm điểm trên lưới tọa độ (hình `toa-do`) | Ghi nhận | |
 | Nhớ lại | "Chạm điểm $({m}; {n})$." | Chạm trên lưới | "Đi ngang trước, lên xuống sau." | |
 | Khám phá 1 | "Taxi: mở cửa {b} nghìn, mỗi km {a} nghìn. Kéo thanh km, điền tiền." | Kéo thanh trượt $x$, điền $y$ cho 3 giá trị | Máy tính hộ một ô | Tình huống, hệ số |
 | Khám phá 2 | "Chấm ba điểm lên lưới. Thấy gì?" | Chạm ba điểm; chọn "thẳng hàng" | | |
@@ -624,7 +633,7 @@ Các màn: Thử sức (đáy 7, cao 4, cạnh bên 5 → 28; đổi đơn vị)
 | Tự làm 1, 2 | Rút dần | Điền bảng, chạm điểm | Lời luật sai | Hệ số mới |
 | Tự làm 3 | "Nối mỗi công thức với đồ thị của nó." | Nối 3 cặp | | Đồ thị nhiễu theo luật sai (đảo dấu $b$, đảo $a$) |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | |
+| Khép vòng | Làm 2 câu vượt của trạm | | | |
 | Lấy sao | 4 câu: điền bảng; chạm điểm thuộc đồ thị; nối công thức–đồ thị; bài thực tế | | | |
 | Lượt ôn | Mẹo → Xem mẫu → Tự làm 2, 3 | | | |
 
@@ -646,7 +655,7 @@ Các màn: Thử sức (đáy 7, cao 4, cạnh bên 5 → 28; đổi đơn vị)
 
 Dữ liệu: `nen` k8-b27 trạm 3 (đọc, xác định tọa độ điểm); `ham` $y = ax + b$; `heso` $a$ ∈ {−2, −1, 1, 2, 3}, $b$ từ −3 đến 3, $b ≠ 0$; `khung` $x$, $y$ từ −5 đến 5; `tinhhuong` taxi; `luatsai` "chấm $(y; x)$" "Hoành độ $x$ đi **ngang** trước."; "đổi dấu $b$"; `meo` "Vẽ đường thẳng chỉ cần **hai** điểm."
 
-Các màn: Thử sức (điền bảng $y = 2x − 1$ tại $x = 0, 1, 2$; chạm điểm thuộc đồ thị $y = x + 2$) → Nhớ lại (chạm $(2; −1)$) → Khám phá 1 (taxi 10 nghìn mở cửa, 5 nghìn/km: kéo 1, 2, 3 km, điền 15, 20, 25) → Khám phá 2 (chấm ba điểm, thấy thẳng hàng) → Gọi tên (chạm $a = 5$, $b = 10$) → Xem mẫu $y = 2x + 1$ (chọn $x = 0$ và $x = 1$, điền 1 và 3, chạm hai điểm, máy nối) → Tự làm 1, 2 → Tự làm 3 (nối 3 công thức với 3 đồ thị) → Mẹo "Vẽ đường thẳng cần ___ điểm" → Khép vòng → Lấy sao.
+Các màn: Câu vượt (điền bảng $y = 2x − 1$ tại $x = 0, 1, 2$; chạm điểm thuộc đồ thị $y = x + 2$) → Nhớ lại (chạm $(2; −1)$) → Khám phá 1 (taxi 10 nghìn mở cửa, 5 nghìn/km: kéo 1, 2, 3 km, điền 15, 20, 25) → Khám phá 2 (chấm ba điểm, thấy thẳng hàng) → Gọi tên (chạm $a = 5$, $b = 10$) → Xem mẫu $y = 2x + 1$ (chọn $x = 0$ và $x = 1$, điền 1 và 3, chạm hai điểm, máy nối) → Tự làm 1, 2 → Tự làm 3 (nối 3 công thức với 3 đồ thị) → Mẹo "Vẽ đường thẳng cần ___ điểm" → Khép vòng → Lấy sao.
 
 ---
 
@@ -662,8 +671,8 @@ Các màn: Thử sức (điền bảng $y = 2x − 1$ tại $x = 0, 1, 2$; chạ
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "{Nhãn} có bao nhiêu {đơn vị}?" | Điền số đọc từ biểu đồ | Ghi nhận | Dữ liệu, biểu đồ |
-| Thử sức 2 | "Vẽ nốt cột {nhãn}." | Chạm chiều cao cột (hình `bieu-do`, chế độ vẽ) | Ghi nhận | |
+| Câu vượt 1 | "{Nhãn} có bao nhiêu {đơn vị}?" | Điền số đọc từ biểu đồ | Ghi nhận | Dữ liệu, biểu đồ |
+| Câu vượt 2 | "Vẽ nốt cột {nhãn}." | Chạm chiều cao cột (hình `bieu-do`, chế độ vẽ) | Ghi nhận | |
 | Nhớ lại | "Đếm số phiếu ghi {Toán}." | Điền | Chip Cần nhớ | Danh sách phiếu |
 | Khám phá 1 | "Lớp mình bỏ phiếu môn thích. Cậu kiểm đếm vào bảng." | Chạm từng phiếu, máy gạch kiểm; điền tổng mỗi dòng | Máy đếm lại một dòng | Danh sách lộn xộn |
 | Khám phá 2 | "Cherry dựng cột từ bảng của cậu. Cột nào cao nhất?" | Chạm cột | | Biểu đồ từ bảng em lập |
@@ -672,7 +681,7 @@ Các màn: Thử sức (điền bảng $y = 2x − 1$ tại $x = 0, 1, 2$; chạ
 | Tự làm 1, 2 | Ba mức câu với dữ liệu mới; vẽ cột còn thiếu | Điền, chạm, chọn | Lời luật sai | |
 | Tự làm 3 | "Biểu đồ này có chỗ sai. Chạm cột sai." | Chạm | | Biểu đồ lệch một cột |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Dữ liệu mới |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Dữ liệu mới |
 | Lấy sao | 4 câu: đọc một giá trị; so sánh/tính; nhận xét; vẽ hoặc chuyển bảng ↔ biểu đồ | | | |
 | Lượt ôn | Mẹo → Xem mẫu → Tự làm 1, 3 | | | |
 
@@ -694,7 +703,7 @@ Các màn: Thử sức (điền bảng $y = 2x − 1$ tại $x = 0, 1, 2$; chạ
 
 Dữ liệu: `loai` cột; `ngucanh` "Số bạn thích môn | Toán, Văn, Anh, KHTN | bạn | 4..15", "Số cây lớp trồng | 6A, 6B, 6C, 6D | cây | 10..40"; `vach` 1 hoặc 2 (ngẫu nhiên), 5 với cây; `muc` 1 và 2; `luatsai` "đọc nhầm vạch" "Mỗi vạch là **2** bạn."; `meo` "Đọc cột: dóng **ngang** từ đỉnh cột sang trục đứng."
 
-Các màn: Thử sức ("Môn Anh có bao nhiêu bạn thích?" điền 10; vẽ cột KHTN cao 6) → Nhớ lại (đếm phiếu ghi Toán) → Khám phá 1 (kiểm đếm 20 phiếu vào bảng) → Khám phá 2 (máy dựng cột, em chạm cột cao nhất) → Gọi tên (chạm trục ngang, trục đứng, một vạch chia) → Xem mẫu (dóng cột Văn: em điền 8; hiệu Toán − Văn: điền 4; nhận xét: chọn "Toán được thích nhất") → Tự làm 1, 2 (dữ liệu cây với vạch 5) → Tự làm 3 (biểu đồ có cột 6B không khớp bảng, em chạm) → Mẹo → Khép vòng → Lấy sao.
+Các màn: Câu vượt ("Môn Anh có bao nhiêu bạn thích?" điền 10; vẽ cột KHTN cao 6) → Nhớ lại (đếm phiếu ghi Toán) → Khám phá 1 (kiểm đếm 20 phiếu vào bảng) → Khám phá 2 (máy dựng cột, em chạm cột cao nhất) → Gọi tên (chạm trục ngang, trục đứng, một vạch chia) → Xem mẫu (dóng cột Văn: em điền 8; hiệu Toán − Văn: điền 4; nhận xét: chọn "Toán được thích nhất") → Tự làm 1, 2 (dữ liệu cây với vạch 5) → Tự làm 3 (biểu đồ có cột 6B không khớp bảng, em chạm) → Mẹo → Khép vòng → Lấy sao.
 
 ---
 
@@ -711,8 +720,8 @@ Các màn: Thử sức ("Môn Anh có bao nhiêu bạn thích?" điền 10; vẽ
 
 | Pha | Cherry nói | Em làm | Em sai thì sao | Máy tự sinh gì |
 |---|---|---|---|---|
-| Thử sức 1 | "Có bao nhiêu kết quả có thể khi {thí nghiệm}?" | Điền | Ghi nhận | Thí nghiệm, số lượng |
-| Thử sức 2 | "Xác suất {sự kiện} là bao nhiêu?" | Điền phân số (hai ô tử, mẫu) | Ghi nhận | Đáp án tối giản |
+| Câu vượt 1 | "Có bao nhiêu kết quả có thể khi {thí nghiệm}?" | Điền | Ghi nhận | Thí nghiệm, số lượng |
+| Câu vượt 2 | "Xác suất {sự kiện} là bao nhiêu?" | Điền phân số (hai ô tử, mẫu) | Ghi nhận | Đáp án tối giản |
 | Nhớ lại | "Viết phân số: {3} phần trên {8} phần." | Điền | Chip Cần nhớ | |
 | Khám phá 1 | "Túi A có {3} bi đỏ, {1} bi xanh; túi B {2} đỏ, {2} xanh. Bấm rút 20 lần mỗi túi." | Bấm rút (máy rút thật ngẫu nhiên), điền số lần ra đỏ | | Mô phỏng |
 | Khám phá 2 | "Túi nào hay ra đỏ hơn? Vì sao?" | Chạm túi và chạm lý do (số bi đỏ trên tổng số bi) | Máy rút thêm 100 lần | |
@@ -721,7 +730,7 @@ Các màn: Thử sức ("Môn Anh có bao nhiêu bạn thích?" điền 10; vẽ
 | Tự làm 1, 2 | Rút dần | Chạm, điền | Lời luật sai | Mới |
 | Tự làm 3 | "So sánh: rút được {A} hay {B} dễ hơn?" | Điền hai xác suất, chọn | | |
 | Mẹo | "{Mẹo ô trống}" | Điền | | |
-| Khép vòng | Làm lại 2 câu Thử sức | | | Đổi số |
+| Khép vòng | Làm 2 câu vượt của trạm | | | Đổi số |
 | Lấy sao | 4 câu: đếm kết quả; tính xác suất; so sánh; xác suất thực nghiệm từ bảng | | | |
 | Lượt ôn | Mẹo → Xem mẫu → Tự làm 2, 3 | | | |
 
@@ -742,7 +751,7 @@ Các màn: Thử sức ("Môn Anh có bao nhiêu bạn thích?" điền 10; vẽ
 
 Dữ liệu: `nen` k8-b30 trạm 3 (liệt kê kết quả thuận lợi); `thinghiem` thẻ số và túi bi; `soluong` thẻ 1..n với n từ 8 đến 20, bi 2..8 mỗi màu; `sukien` "số chẵn", "chia hết cho 3", "màu đỏ"; `luatsai` "chia số thuận lợi cho số không thuận lợi" "Mẫu là **tất cả** kết quả có thể."; `meo` "Xác suất = thuận lợi **chia tất cả**."
 
-Các màn: Thử sức (hộp thẻ 1–12, rút một thẻ: có mấy kết quả? điền 12; xác suất thẻ chia hết cho 3? điền $\frac{4}{12}$ hoặc $\frac{1}{3}$) → Nhớ lại → Khám phá 1, 2 (hai túi, rút 20 lần) → Gọi tên (chạm bi đỏ, chạm tất cả bi) → Xem mẫu (thẻ 1–10, sự kiện "số chẵn": chạm 10 thẻ, chạm 5 thẻ chẵn, điền $\frac{5}{10}$) → Tự làm 1, 2 → Tự làm 3 (túi 3 đỏ 5 xanh: đỏ hay xanh dễ hơn?) → Mẹo "Xác suất = thuận lợi chia ___" → Khép vòng → Lấy sao.
+Các màn: Câu vượt (hộp thẻ 1–12, rút một thẻ: có mấy kết quả? điền 12; xác suất thẻ chia hết cho 3? điền $\frac{4}{12}$ hoặc $\frac{1}{3}$) → Nhớ lại → Khám phá 1, 2 (hai túi, rút 20 lần) → Gọi tên (chạm bi đỏ, chạm tất cả bi) → Xem mẫu (thẻ 1–10, sự kiện "số chẵn": chạm 10 thẻ, chạm 5 thẻ chẵn, điền $\frac{5}{10}$) → Tự làm 1, 2 → Tự làm 3 (túi 3 đỏ 5 xanh: đỏ hay xanh dễ hơn?) → Mẹo "Xác suất = thuận lợi chia ___" → Khép vòng → Lấy sao.
 
 ---
 
@@ -769,52 +778,18 @@ Nhận xét:
 - **Lớp 6 dồn vào K1 và K2** (31/43 bài): làm hai khuôn này trước là đủ cho gần hết lớp 6.
 - **Lớp 7–8 dồn vào K3 và K6** (36/76 bài).
 - **K5 ít bài chính nhưng nhiều trạm**: khoảng 32 trạm "giải bài toán thực tiễn" nằm cuối các bài khác. Làm K5 một lần là phủ được trạm cuối của rất nhiều bài.
-- **K7 đã có cú pháp** (bài chứng minh kiểu gọn), chỉ cần thêm Thử sức, Khám phá và đổi tên điểm.
+- **K7 đã có cú pháp** (bài chứng minh kiểu gọn), chỉ cần thêm Câu vượt, Khám phá và đổi tên điểm.
 
 ---
 
-## 5. Câu thầy cần chốt
+## 5. Thầy đã chốt (08/12/2026)
 
-> **Thầy trả lời 08/12/2026:**
-> 1. Giữ 11 khuôn.
-> 2. Thầy cần xem cái được, cái mất của gắn khuôn theo trạm và theo bài (đang phân tích).
-> 3. Mỗi bài hoặc mỗi chương có một phần **học vượt**; em không học vượt thì học lần lượt.
-> 4. Ô điền biểu thức **chỉ điền số**.
-> 5. Thầy hỏi lại câu này nghĩa là gì (Claude giải thích lại).
-> 6. **Tạm bỏ phần đọc thành tiếng**: Cherry chỉ hiện chữ, nên lời phải thật ngắn.
-
-**1. Bao nhiêu khuôn?**
-- (a) 11 khuôn như trên.
-- (b) Gộp còn 9: K2 với K3 (tính với số và biến đổi biểu thức), K10 với K11 (dữ liệu và xác suất).
-- (c) Gộp còn 6 theo năm nguyên mẫu A–E cộng chứng minh.
-- **Đề xuất: (a).** Gộp thì một khuôn phải mang hai kiểu máy chấm và hai kiểu Khám phá; người soạn lại phải chọn "nhánh" trong khuôn, phức tạp hơn. Phần mã chung (số ngẫu nhiên, luật sai, lời Cherry) vẫn dùng chung cho cả 11.
-
-**2. Khuôn gắn theo bài hay theo trạm?**
-- (a) Theo trạm: mỗi trạm ghi `khuon` riêng.
-- (b) Theo bài: cả bài một khuôn.
-- **Đề xuất: (a).** Nhiều bài có trạm đầu K1, trạm giữa K2, trạm cuối K5 (46 bài có khuôn phụ). Bảng tra theo bài chỉ để ước khối lượng.
-
-**3. Em đã học trạm rồi, nay Thử sức sai: cho học lại thế nào?**
-- (a) Học lại cả lượt dạy (5 pha, 10–14 màn).
-- (b) Lượt ôn ngắn (Mẹo, Xem mẫu, Tự làm; khoảng 6 màn); sai tiếp ở Khép vòng thì mới vào lượt dạy.
-- **Đề xuất: (b).** Em đã thấy Khám phá rồi, xem lại làm em chán và bấm cho qua (hiệu ứng đảo ngược do trình độ, Kalyuga và cộng sự, 2003).
-
-**4. Ô điền biểu thức (K3, K4, K5, K9) làm thế nào?**
-- (a) Chỉ điền **hệ số** vào khuôn có sẵn ($□x^2 + □x + □$) và **xếp thẻ**.
-- (b) Thêm bàn phím biểu thức (có $x$, $y$, mũ, ngoặc, phân số).
-- **Đề xuất: (a) trước.** Đủ cho gần hết bài lớp 6–9, không bật bàn phím điện thoại, chấm bằng thay số. Bàn phím biểu thức để sau nếu thấy thiếu.
-
-**5. Hình kéo, xoay được ở pha Khám phá (K6, K7, K8) làm thế nào?**
-- (a) Viết một ít **kiểu hình động dùng chung**: xoay tia quanh điểm, kéo đỉnh tam giác, trượt điểm trên đường, lật/chồng hình, cắt ghép mảnh trên lưới. Người soạn chỉ chọn kiểu và ghi số.
-- (b) Mỗi bài vẽ hình động riêng.
-- (c) Không có hình động; Khám phá bằng 3 hình tĩnh cạnh nhau với số đo khác nhau.
-- **Đề xuất: (a), dùng (c) cho bài chưa có kiểu hợp.** Năm kiểu trên ước phủ phần lớn bài hình lớp 6–9 (chưa đếm từng bài). Bản thử Két góc đã có xoay tia.
-
-**6. Cherry đọc lời có số do máy sinh thế nào?**
-- (a) Giọng có sẵn của trình duyệt (miễn phí, đọc được mọi số, nhưng có máy không có giọng Việt và giọng kém tự nhiên).
-- (b) Thu sẵn phần lời cố định, **ghép** với tiếng đọc số thu sẵn (0–100, "âm", "phần", "độ"…).
-- (c) Chỉ đọc lời không có số; màn có số thì Cherry im, em đọc.
-- **Đề xuất: (b), dự phòng (a).** Nghiên cứu TTS ngày 01/12 đã ghi câu có tham số là 80% câu lấy sao và bản đầu chưa đọc được; ghép đoạn giải quyết phần lớn chỗ đó mà không gửi dữ liệu gì lúc em học. Cần thầy nghe thử độ liền mạch khi ghép.
+1. **Giữ 11 khuôn.**
+2. **Khuôn mặc định theo bài, trạm khác kiểu thì ghi đè** (mục 2.6).
+3. **Vượt bài và vượt chương thay cho Thử sức từng trạm**; em không vượt thì học lần lượt, trạm đã đúng trong bài vượt thì tính xong (mục 2.1).
+4. **Ô điền chỉ nhận số** (mục 2.7).
+5. **Hình kéo, xoay được**, bài chưa có kiểu hợp thì dùng hình vẽ sẵn (mục 2.7).
+6. **Tạm không đọc thành tiếng**: lời Cherry hiện dần từng chữ, thật ngắn (mục 2.2). Đã làm thử trong Két góc.
 
 ---
 
@@ -823,6 +798,7 @@ Nhận xét:
 - **Danh sách bài**: lấy từ repo (`docs/ban-do-tram/khung-tram/k6.md`…`k9.md`, khớp `CURR` trên `origin/main`), đúng sách Kết nối tri thức. Chưa đối chiếu lại với SGK in. Không tính Luyện tập chung, Bài tập cuối chương, hoạt động trải nghiệm.
 - **Xếp bài vào khuôn**: 15 bài nằm giữa hai khuôn, đánh dấu \* ở bảng tra (ví dụ Toán 7 Bài 4, Bài 20, Bài 22; Toán 8 Bài 35 Pythagore; Toán 9 Bài 5, Bài 20 Viète). Số đếm trạm K5, K7 ước bằng từ khóa trong tên trạm, chưa soát tay.
 - **Trích dẫn**: chỉ ghi tác giả và năm của các nghiên cứu Claude biết rõ. Hai chỗ chưa kiểm chi tiết: Arzarello và cộng sự (2002) về kéo hình trong phần mềm hình động (chưa kiểm tạp chí, số trang); Lecoutre (1992) về thiên kiến đồng khả năng (chưa kiểm số trang). Nghiên cứu của Hodds, Alcock & Inglis (2014) làm trên sinh viên đại học, chưa có bằng chứng trực tiếp cho học sinh THCS. Jitendra, Star và cộng sự (2009) làm trên lớp 7 ở Mỹ.
-- **Lượt ôn** (mục 2.1) là đề xuất mới, chưa có trong thiết kế hai nhịp đã duyệt.
+- **Lượt ôn** (mục 2.1) nay mở khi em sai ở Ôn nhanh; cách này chưa làm thử.
+- **Vượt bài, vượt chương** chưa có số câu và mức đạt chính thức; tạm đề xuất 6–8 câu, đúng từ 80% là đạt.
 - Các "chỗ thành câu đố" mới là ý; chưa làm thử, chưa thử với học sinh.
 - Bài mẫu là kịch bản bằng chữ; số trong bài mẫu là một lần chạy ví dụ, chưa chạy máy sinh thật.
