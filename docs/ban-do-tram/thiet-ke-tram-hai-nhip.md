@@ -162,6 +162,31 @@ Khuôn lượt dạy: **Nhớ lại → Khám phá → Gọi tên → Xem mẫu 
 
 Bản thử Toán 7, Hai góc đối đỉnh, 13 màn: [thu-hai-nhip/day-lan-dau.html](thu-hai-nhip/day-lan-dau.html), artifact https://claude.ai/artifact/5quX3LK2YJvwoMSxz5n5a7 . Giọng đọc trong bản thử là giọng tiếng Việt có sẵn trên máy (máy nào không có thì Cherry im); bản thật dùng giọng thu sẵn (`docs/tien-do/tts-nghien-cuu.md`).
 
+## 9d. Trạm thành câu đố (thầy đồng ý làm thử 08/12/2026)
+
+Thầy hỏi: làm sao màn học trên bản đồ giống game giải đố. Điểm mấu chốt: **Toán chính là luật chơi**, không phải bọc câu trắc nghiệm trong vỏ game. Khi Toán nằm trong luật chơi, trẻ học được nhiều hơn và tự chơi lâu hơn hẳn (Habgood & Ainsworth, 2011). Game có giàn giáo đỡ người chơi hiệu quả hơn game chỉ thêm điểm thưởng (Clark, Tanner-Smith & Killingsworth, 2016).
+
+Năm luật cho một câu đố:
+1. Đích rõ, luật ít ("mở két"), không cần đọc đề dài.
+2. Màn dạy luật: màn đầu ai cũng qua, mỗi màn sau thêm đúng một điều mới.
+3. Thử thoải mái, sai không mất gì; nhưng thử vội 3 lần liền thì khóa nút 3 giây.
+4. Gợi ý từng nấc thay cho đáp án; sao tính theo số gợi ý (3 sao, mỗi gợi ý bớt 1, sai từ 3 lần bớt 1, ít nhất 1 sao).
+5. Màn cuối bỏ hình, thành bài chữ như SGK; gợi ý đầu là "Cherry vẽ hình giúp", không mất sao.
+
+Bản thử **Két góc** (Toán 7, hai góc đối đỉnh), 7 két: [thu-hai-nhip/ket-goc.html](thu-hai-nhip/ket-goc.html), artifact https://claude.ai/artifact/JXGrmLkcfURFt18g9qYwzQ .
+
+| Két | Việc của em | Em dùng điều gì |
+|---|---|---|
+| 1. Làm quen | Kéo xoay yy' cho ∠xOy = ∠yOx' | Kề bù cộng lại 180° (thấy số trực tiếp) |
+| 2. Tìm luật | Xoay nhiều lần, chạm hai góc luôn bằng nhau | Tự tìm ra: đối đỉnh thì bằng nhau |
+| 3. Số bị che | Chỉ thấy ∠xOy, xoay cho ∠x'Oy' = 115° | Đối đỉnh |
+| 4. Che kĩ hơn | Chỉ thấy ∠xOy, xoay cho ∠y'Ox = 40° | Kề bù |
+| 5. Két ba ổ | Hình khóa, biết một góc, điền ba góc | Cả hai luật |
+| 6. Ba đường thẳng | Biết hai góc, điền ba góc | Hai luật + ba góc ghép thành góc bẹt |
+| 7. Trên giấy | Bài chữ không hình: ∠AOC + ∠BOD = 140° | Như bài SGK |
+
+Gắn vào bản đồ: mỗi bài một vùng câu đố, mỗi trạm một màn. Két 1–2 thay cho phần Khám phá của lượt dạy; két 3–7 thay cho lượt ôn và câu lấy sao (đổi số mỗi lần chơi). Mỗi kiểu câu đố phải viết mã riêng, nhưng dùng lại được cho nhiều bài; người soạn chỉ viết số liệu cho từng két.
+
 ## 10. Đo xem có hiệu quả không
 
 Thử trên 1–2 lớp trong 2 tuần, chỉ bật cho lớp 6 Chương 1. So với trước khi đổi:

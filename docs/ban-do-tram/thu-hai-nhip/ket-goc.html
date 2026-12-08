@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Két góc</title>
+<meta name="claude:search" content="Bản thử câu đố Toán 7 trên điện thoại: Két góc. Học sinh xoay một đường thẳng quanh điểm O, tự tìm ra hai góc đối đỉnh luôn bằng nhau, rồi dùng tính chất đó để mở 7 két từ dễ đến khó. Có gợi ý từng nấc, sao tính theo số gợi ý, màn cuối là bài toán chữ như sách giáo khoa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Cherry là bạn chơi cùng, nói ngắn, gợi ý chứ không giải hộ.
+   IDEA: Toán là luật chơi: muốn mở két phải dùng đúng tính chất góc.
+   PICTURE: hai đường thẳng cắt nhau, kéo được; két có ổ khóa bật mở.
+   COLOUR and TYPE: kem ấm, xanh két, đỏ cherry, vàng cho thứ đang chọn; Baloo 2 và Be Vietnam Pro.
+   LAYOUT: một cột cỡ điện thoại, bốn tầng: tiến trình, Cherry, việc để làm, một nút. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f3ea,#10262d);--card:light-dark(#ffffff,#183740);--ink:light-dark(#12323b,#eef5f4);--mute:light-dark(#6b7f84,#9fb6b9);
+--line:light-dark(#e6dccb,#2b4f59);--teal:light-dark(#0b4555,#7fd3d9);--red:#e5354f;--redbg:light-dark(#fde8eb,#4a2129);--blue:#2f8fd6;
+--ok:#23a565;--okbg:light-dark(#e3f6ea,#173f2c);--yel:#f6c343;--yelbg:light-dark(#fff4d4,#43391a);--out:light-dark(#dfe9e6,#091a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.app{height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+@media(min-width:600px){body{background:var(--out);min-height:100vh;display:grid;place-items:center}
+ .app{width:410px;height:min(860px,96vh);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px #0b455533}}
+/* 1. tiến trình */
+.top{padding:12px 16px 2px;display:flex;flex-direction:column;gap:3px}
+.row{display:flex;align-items:center;gap:8px}
+.ib{position:relative;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:var(--mute);display:grid;place-items:center;flex:none}
+.ib svg{width:24px;height:24px}
+.ib.on{color:var(--teal)}
+.ib.den{color:#b07d00}.ib.den:disabled{color:var(--line);cursor:default}
+.ib.den.nhay{animation:nhay 1s 3}
+.ib em{position:absolute;right:2px;top:2px;min-width:17px;height:17px;border-radius:9px;background:var(--yel);color:#3b2a00;font:800 12px/17px "Baloo 2",sans-serif;font-style:normal}
+.ib.den:disabled em{display:none}
+.bar{flex:1;display:flex;gap:4px}
+.bar i{flex:1;height:12px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--yel);transition:width .35s}
+.pha{font-size:13px;color:var(--mute);text-align:center;font-weight:700}
+.pha .s{color:#d99a00;letter-spacing:1px}
+/* 2. Cherry + bóng thoại */
+.cher{display:flex;align-items:flex-end;gap:8px;padding:6px 16px 4px}
+.cher img{width:78px;height:78px;flex:none;object-fit:contain}
+.bub{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:11px 14px;font-weight:600;font-size:17px;line-height:1.4;min-height:58px;text-align:left}
+.bub::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bub.ok{border-color:var(--ok)}.bub.ok::before{border-color:var(--ok)}
+.bub.no{border-color:var(--red)}.bub.no::before{border-color:var(--red)}
+.bub.goi{border-color:var(--yel)}.bub.goi::before{border-color:var(--yel)}
+.bub.noi{box-shadow:0 0 0 3px var(--yelbg)}
+.bub b{color:var(--teal)}
+/* 3. thao tác */
+.main{flex:1;overflow-y:auto;padding:8px 16px 12px}
+.in{display:flex;flex-direction:column;gap:10px}
+.ket{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ket.mo{border-color:var(--ok);background:var(--okbg)}
+.ket.rung{animation:rung .4s}
+.kh{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.kh svg{width:34px;height:40px;flex:none;color:var(--teal)}
+.kh .cang{transition:transform .5s}
+.ket.mo .kh svg{color:var(--ok)}.ket.mo .cang{transform:translateY(-6px) rotate(-25deg);transform-origin:22px 14px}
+.de{font-size:16px;font-weight:600;line-height:1.45}
+.sao{font:800 26px "Baloo 2",sans-serif;color:#d99a00;letter-spacing:4px;text-align:center;line-height:1}
+.sao span{color:var(--line)}
+.fig{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px;position:relative}
+.fig svg{display:block;width:100%;height:auto;max-height:240px;touch-action:none;user-select:none;-webkit-user-select:none}
+.fig .ve{stroke-dasharray:110;stroke-dashoffset:110;animation:ve .9s forwards}
+.xoay{display:flex;gap:8px;justify-content:center}
+.xoay button{flex:1;max-width:150px;height:44px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.xoay svg{width:20px;height:20px}
+.oc{display:grid;gap:8px}
+.oc label{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700;font-size:15px}
+.blank{width:100%;height:46px;border:2px dashed var(--teal);border-radius:12px;background:var(--card);font:800 21px "Baloo 2",sans-serif;padding:0 6px}
+.blank.act{border-style:solid;border-color:var(--yel);background:var(--yelbg)}
+.blank.good{border:2px solid var(--ok);background:var(--okbg)}.blank.bad{border:2px solid var(--red);background:var(--redbg)}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pad button{height:44px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);font:800 21px "Baloo 2",sans-serif}
+.pad .wide{grid-column:span 2;font-size:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font:800 20px/1.2 "Baloo 2",sans-serif}
+.the{background:var(--yelbg);border-radius:14px;padding:9px 12px;font-size:15px;font-weight:600}
+.the::before{content:"Thẻ  ";color:#b07d00;font-weight:800}
+.sum{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.sum:last-child{border:0}.sum b{white-space:nowrap;color:#d99a00}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+/* 4. nút */
+.nav{padding:12px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;transition:background .2s}
+.nav.ok{background:var(--okbg)}.nav.no{background:var(--redbg)}
+.go{height:54px;border:0;border-radius:16px;background:var(--red);color:#fff;font:800 20px "Baloo 2",sans-serif;box-shadow:0 4px 0 #b3203a}
+.go:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
+.nav.ok .go{background:var(--ok);box-shadow:0 4px 0 #17804c}
+@keyframes ve{to{stroke-dashoffset:0}}
+@keyframes rung{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes nhay{50%{background:var(--yelbg);transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.fig .ve{animation:none;stroke-dashoffset:0}.ket.rung,.ib.den.nhay{animation:none}.bar i b,.kh .cang{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top" id="top"></div>
+ <div class="cher"><img id="cimg" src="cherry/chao.webp" alt="Cherry"><button class="bub" id="bub" aria-label="Nghe Cherry nói lại">Đang tải…</button></div>
+ <div class="main" id="main"></div>
+ <div class="nav" id="nav"></div>
+</div>
+<script>
+{
+/* ---------- hình ---------- */
+const CX=150,CY=122,COL={r:'#e5354f',b:'#2f8fd6',y:'#f6c343',g:'#23a565'};
+const pt=(r,d)=>[+(CX+r*Math.cos(d*Math.PI/180)).toFixed(1),+(CY-r*Math.sin(d*Math.PI/180)).toFixed(1)];
+const wedge=(r,a1,a2)=>{const p=pt(r,a1),q=pt(r,a2);return `M${CX} ${CY} L${p} A${r} ${r} 0 0 0 ${q} Z`};
+// hai đường thẳng xx' (nằm ngang) và yy' (xoay được): Oy hợp với Ox' một góc th
+const TEN={a:'∠xOy',b:"∠yOx'",c:"∠x'Oy'",d:"∠y'Ox"};
+const val=(k,th)=>k==='a'||k==='c'?180-th:th;
+function hai(th){return{rays:[[180,'x'],[0,"x'"],[th,'y'],[th+180,"y'"]],goc:{a:[th,180],b:[0,th],c:[th+180,360],d:[180,th+180]}}}
+
+/* ---------- 7 két, từ dễ đến khó ---------- */
+const TC="Hai góc **đối đỉnh** thì bằng nhau.",KB="Hai góc **kề bù** cộng lại bằng 180°.";
+const KET=[
+ {ten:'Làm quen',kieu:'xoay',th0:130,hien:'abcd',dk:th=>th===90,dieu:"∠xOy = ∠yOx'",
+  hoi:"Kéo chấm vàng để xoay đường thẳng yy'. Két mở khi **∠xOy bằng ∠yOx'**.",
+  goi:[{t:'Hai góc nằm hai bên tia Oy. Góc nào to hơn thì kéo Oy về phía góc đó.',to:{a:'r',b:'b'}},{t:'Hai góc này cộng lại luôn bằng 180°. Muốn bằng nhau thì mỗi góc là 180° : 2.'}],
+  khen:'Két mở! Mỗi góc 90°. Hai góc **kề bù** luôn cộng lại 180°, nên bằng nhau thì mỗi góc 90°.'},
+ {ten:'Tìm luật',kieu:'cham',th0:60,hien:'abcd',
+  hoi:'Xoay qua lại thật nhiều. Có **hai góc luôn bằng nhau** dù cậu xoay thế nào. Chạm vào hai góc đó.',
+  goi:[{t:'Xoay chậm và nhìn các cặp số. Cặp nào lúc nào cũng giống nhau?'},{t:'Thử nhìn hai góc nằm **đối diện nhau** qua O.',to:{a:'r',c:'r'}}],
+  khen:'Cậu tìm ra luật rồi! Hai góc nằm đối diện qua O gọi là **hai góc đối đỉnh**. Chúng **luôn bằng nhau**. Cặp còn lại cũng là đối đỉnh.'},
+ {ten:'Số bị che',kieu:'xoay',th0:120,hien:'a',dich:['c',115],
+  hoi:"Số của ∠x'Oy' bị che rồi. Xoay sao cho **∠x'Oy' = 115°** thì két mở.",
+  goi:[{t:"∠x'Oy' và ∠xOy là hai góc gì của nhau?",to:{a:'r',c:'r'}},{t:'Hai góc đối đỉnh thì bằng nhau. Vậy cần ∠xOy bằng bao nhiêu?'}],
+  khen:"Két mở! ∠x'Oy' đối đỉnh với ∠xOy, nên chỉ cần ∠xOy = 115°."},
+ {ten:'Che kĩ hơn',kieu:'xoay',th0:100,hien:'a',dich:['d',40],
+  hoi:"Lần này két cần **∠y'Ox = 40°**. Cậu chỉ nhìn được số của ∠xOy.",
+  goi:[{t:"∠y'Ox và ∠xOy chung cạnh Ox: hai góc kề bù.",to:{a:'r',d:'b'}},{t:'Kề bù thì cộng lại 180°. Vậy ∠xOy = 180° − 40° = ?'}],
+  khen:"Két mở! ∠xOy = 180° − 40° = 140°, vì hai góc kề bù."},
+ {ten:'Két ba ổ',kieu:'khoa',hinh:hai(115),so:{a:'65°'},ten2:TEN,o:[['b',115],['c',65],['d',115]],
+  hoi:'Hình này khóa rồi, không xoay được. Biết ∠xOy = 65°. Điền ba số để mở két.',
+  goi:[{t:'Tìm góc đối đỉnh với ∠xOy trước: nó bằng luôn 65°.',to:{a:'r',c:'r'}},{t:"∠yOx' kề bù với ∠xOy: 180° − 65°. Góc còn lại đối đỉnh với ∠yOx'.",to:{b:'b',d:'b'}}],
+  khen:'Két mở! Chỉ cần biết **một góc** là tính được cả bốn góc.'},
+ {ten:'Ba đường thẳng',kieu:'khoa',
+  hinh:{rays:[[180,'x'],[0,"x'"],[130,'y'],[310,"y'"],[70,'z'],[250,"z'"]],goc:{p:[130,180],q:[70,130],r:[0,70],s:[310,360],t:[250,310],u:[180,250]}},
+  ten2:{p:'∠xOy',q:'∠yOz',r:"∠zOx'",s:"∠x'Oy'",t:"∠y'Oz'",u:"∠z'Ox"},so:{p:'50°',q:'60°'},o:[['s',50],['r',70],['u',70]],
+  hoi:'Ba đường thẳng cùng đi qua O. Biết ∠xOy = 50°, ∠yOz = 60°. Điền ba số để mở két.',
+  goi:[{t:"∠x'Oy' đối đỉnh với ∠xOy.",to:{p:'r',s:'r'}},{t:"Ba góc ∠xOy, ∠yOz, ∠zOx' ghép thành góc bẹt xOx': cộng lại 180°.",to:{p:'b',q:'b',r:'b'}},{t:"∠z'Ox đối đỉnh với ∠zOx'.",to:{r:'r',u:'r'}}],
+  khen:'Két mở! Nhiều đường thẳng cũng chỉ cần hai luật: đối đỉnh thì bằng nhau, ghép thành góc bẹt thì cộng lại 180°.'},
+ {ten:'Trên giấy',kieu:'khoa',giay:true,
+  hinh:{rays:[[180,'A'],[0,'B'],[110,'C'],[290,'D']],goc:{k:[110,180],l:[0,110],m:[290,360]}},
+  ten2:{k:'∠AOC',l:'∠BOC',m:'∠BOD'},so:{},o:[['k',70],['l',110]],
+  de:'Hai đường thẳng AB và CD cắt nhau tại O. Biết ∠AOC + ∠BOD = 140°. Tính ∠AOC và ∠BOC.',
+  hoi:'Két cuối không có hình sẵn, giống bài trong sách. Đọc đề rồi điền hai số.',
+  goi:[{t:'Vẽ hình ra nháp trước. Cherry vẽ giúp cậu, gợi ý này không mất sao.',ve:true,mien:true},{t:'∠AOC và ∠BOD đối đỉnh nên bằng nhau. Hai góc bằng nhau cộng lại 140°, mỗi góc là 140° : 2.',ve:true,to:{k:'r',m:'r'}},{t:'∠BOC kề bù với ∠AOC: lấy 180° trừ đi ∠AOC.',ve:true,to:{k:'r',l:'b'}}],
+  khen:'Két cuối cùng mở! Cậu giải được bài như trong sách, không cần hình có sẵn.'}];
+
+/* ---------- giọng Cherry ---------- */
+const VS=window.speechSynthesis;let VOICE=null,tieng=true;
+function chonGiong(){if(!VS)return;const v=VS.getVoices().filter(v=>/^vi/i.test(v.lang));VOICE=v.find(v=>/female|nữ|HoaiMy|Linh|An/i.test(v.name))||v[0]||null}
+if(VS){chonGiong();VS.onvoiceschanged=()=>{chonGiong();if(S.i<0)ve()}}
+const docRa=s=>String(s).replace(/<[^>]+>/g,'').replace(/\*\*/g,'').replace(/∠/g,'góc ').replace(/:\s*2/g,' chia 2')
+ .replace(/(^|[^\p{L}])((?:[xyzOABCD]'?){2,3})(?![\p{L}])/gu,(_,a,w)=>a+w.replace(/[xyzOABCD']/g,c=>c==="'"?' phẩy ':' '+c+' ').replace(/\s+/g,' ').trim())
+ .replace(/°/g,' độ').replace(/−/g,' trừ ').replace(/=/g,' bằng ').replace(/\+/g,' cộng ').replace(/\s+/g,' ');
+function noi(html){if(!VS||!tieng||!VOICE)return;VS.cancel();const u=new SpeechSynthesisUtterance(docRa(html));u.lang='vi-VN';u.voice=VOICE;
+ u.onstart=()=>$('#bub').classList.add('noi');u.onend=u.onerror=()=>$('#bub').classList.remove('noi');VS.speak(u)}
+// tiếng két mở / két kẹt
+let AC=null;function keu(ok){if(!tieng)return;try{AC=AC||new AudioContext();const t=AC.currentTime;(ok?[523,659,784]:[196,165]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(ok?.18:.06,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.22);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.25)})}catch(e){}}
+
+/* ---------- máy chạy ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const IC={loa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ tat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+ den:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ trai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M18 2v5h-5"/></svg>',
+ phai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M6 2v5h5"/></svg>',
+ khoa:'<svg viewBox="0 0 34 40" aria-hidden="true"><path class="cang" d="M9 18v-6a8 8 0 0 1 16 0v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="3" y="17" width="28" height="21" rx="5" fill="currentColor"/><circle cx="17" cy="26" r="3" fill="var(--card)"/><path d="M17 27v5" stroke="var(--card)" stroke-width="3" stroke-linecap="round"/></svg>'};
+let S={i:-1};
+const cur=()=>KET[S.i];
+function batDau(){S={i:0,sao:[],voi:0};vao()}
+function vao(){const k=cur();Object.assign(S,{th:k.th0||90,moved:0,sel:[],hint:0,mat:0,to:{},sai:0,quick:0,khoa:0,done:false,msg:null,ve:false,lanVe:0,
+  vals:(k.o||[]).map(()=>''),bad:[],act:0,last:Date.now(),rung:false});ve();noi(k.hoi)}
+function pose(n){$('#cimg').src='cherry/'+n+'.webp'}
+const saoCua=()=>Math.max(1,3-S.mat-(S.sai>=3?1:0));
+const hienSao=n=>'★'.repeat(n)+'<span>'+'★'.repeat(3-n)+'</span>';
+function top(){const n=KET.length,fin=S.i>=n,k=cur(),tong=S.sao.reduce((a,b)=>a+b,0),con=k?k.goi.length-S.hint:0;
+ $('#top').innerHTML=`<div class="row"><button class="ib" id="bx" aria-label="Chơi lại từ đầu">${IC.x}</button><div class="bar">${KET.map((_,j)=>`<i><b style="width:${j<S.i||fin||(j===S.i&&S.done)?100:0}%"></b></i>`).join('')}</div>`+
+  (fin?'':`<button class="ib den${S.sai>=2&&con&&!S.done?' nhay':''}" id="bg" ${!con||S.done?'disabled':''} aria-label="Xin gợi ý, còn ${con}">${IC.den}<em>${con}</em></button>`)+
+  `<button class="ib${tieng?' on':''}" id="bl" aria-pressed="${tieng}" aria-label="${tieng?'Tắt':'Bật'} tiếng">${tieng?IC.loa:IC.tat}</button></div>`+
+  `<div class="pha">${fin?'Mở hết 7 két':`Két ${S.i+1}/${n} · ${esc(k.ten)}`} · <span class="s">★ ${tong}</span></div>`;
+ $('#bx').onclick=()=>{VS&&VS.cancel();S={i:-1};ve()};
+ $('#bl').onclick=()=>{tieng=!tieng;if(!tieng&&VS)VS.cancel();top()};
+ const bg=$('#bg');if(bg)bg.onclick=goiY}
+function geom(){const k=cur();return k.hinh||hai(S.th)}
+function nhan(key){const k=cur();if(k.hinh){const o=k.o.find(o=>o[0]===key);if(o)return S.done?o[1]+'°':'?';return k.so[key]||null}
+ if(S.done||k.hien.includes(key))return val(key,S.th)+'°';return '?'}
+function figInner(){const k=cur(),g=geom(),moi=S.lanVe===0;let s='';
+ for(const key in g.goc){const [a1,a2]=g.goc[key];let c=null,op=.45;
+  if(S.sel.includes(key))c=COL.y,op=.75;else if(S.to[key])c=COL[S.to[key]];else if(k.dich&&k.dich[0]===key&&!S.done)c=COL.y,op=.4;
+  if(c)s+=`<path d="${wedge(40,a1,a2)}" fill="${c}" fill-opacity="${op}"/>`}
+ for(const [d,n] of g.rays){const e=pt(100,d),t=pt(114,d);
+  s+=`<line class="${k.giay&&moi?'ve':''}" x1="${CX}" y1="${CY}" x2="${e[0]}" y2="${e[1]}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="${t[0]}" y="${t[1]+6}" text-anchor="middle" font-size="18" font-weight="700" font-style="${/[A-D]/.test(n)?'normal':'italic'}" fill="currentColor">${n}</text>`}
+ for(const key in g.goc){const l=nhan(key);if(!l)continue;const [a1,a2]=g.goc[key],m=pt(a2-a1<40?80:58,(a1+a2)/2),an=l==='?';
+  s+=`<text x="${m[0]}" y="${m[1]+6}" text-anchor="middle" font-size="${an?20:17}" font-weight="800" fill="${an?'var(--mute)':S.to[key]?COL[S.to[key]]:'currentColor'}">${l}</text>`}
+ s+=`<circle cx="${CX}" cy="${CY}" r="4" fill="currentColor"/><text x="${CX-14}" y="${CY+26}" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">O</text>`;
+ if(!S.done&&k.kieu==='cham')for(const key in g.goc){const [a1,a2]=g.goc[key];s+=`<path data-w="${key}" d="${wedge(58,a1,a2)}" fill="transparent" style="cursor:pointer"><title>${TEN[key]}</title></path>`}
+ if(!S.done&&(k.kieu==='xoay'||k.kieu==='cham')){const h=pt(84,S.th);s+=`<circle cx="${h[0]}" cy="${h[1]}" r="12" fill="${COL.y}" stroke="var(--card)" stroke-width="3" style="cursor:grab"/>`}
+ return s}
+function figure(){const k=cur();if(k.giay&&!S.ve)return '';
+ const aria=k.hinh?'Hình các đường thẳng cắt nhau tại O':`Hai đường thẳng xx' và yy' cắt nhau tại O. Kéo để xoay yy'.`;
+ return `<div class="fig"><svg id="hinh" viewBox="0 0 300 244" role="img" aria-label="${aria}">${figInner()}</svg></div>`+
+  ((k.kieu==='xoay'||k.kieu==='cham')&&!S.done?`<div class="xoay"><button data-rot="5" aria-label="Xoay ngược chiều kim đồng hồ 5 độ">${IC.trai} Xoay</button><button data-rot="-5" aria-label="Xoay theo chiều kim đồng hồ 5 độ">Xoay ${IC.phai}</button></div>`:'')}
+function ketCard(){const k=cur();let h=`<div class="ket${S.done?' mo':''}${S.rung?' rung':''}" id="ket"><div class="kh">${IC.khoa}<span>`;
+ if(k.kieu==='xoay')h+=`Mở khi ${esc(k.dich?TEN[k.dich[0]]+' = '+k.dich[1]+'°':k.dieu)}`;
+ else if(k.kieu==='cham')h+=`Mở khi chạm đúng 2 góc luôn bằng nhau <span style="color:var(--mute)">(${S.sel.length}/2)</span>`;
+ else h+=k.giay?'Két cuối':'Điền số để mở';
+ h+='</span></div>';
+ if(k.de)h+=`<div class="de">${esc(k.de)}</div>`;
+ if(k.o){h+=`<div class="oc" style="grid-template-columns:repeat(${k.o.length},1fr)">`+k.o.map(([key,d],i)=>{let c='';if(S.done)c=' good';else if(S.bad[i])c=' bad';else if(S.act===i)c=' act';
+   return `<label>${esc(k.ten2[key])}<button class="blank${c}" data-b="${i}" ${S.done?'disabled':''} aria-label="${esc(k.ten2[key])} bằng">${esc(S.vals[i])}${S.vals[i]?'°':''}</button></label>`}).join('')+'</div>'}
+ if(S.done)h+=`<div class="sao" aria-label="${S.sao[S.i]} sao">${hienSao(S.sao[S.i])}</div>`;
+ return h+'</div>'}
+function ve(){if(S.i<0)return chao();if(S.i>=KET.length)return xong();top();const k=cur(),b=$('#bub'),locked=Date.now()<S.khoa;
+ if(S.done){b.innerHTML=md(k.khen);b.className='bub ok';pose(S.i===KET.length-1?'an-mung':'khen')}
+ else if(locked&&!(S.msg&&S.msg.c==='goi')){b.innerHTML='Chậm lại nhé! Nghĩ kĩ rồi hãy thử.';b.className='bub no';pose('dong-vien')}
+ else if(S.msg){b.innerHTML=md(S.msg.t)+(S.msg.tru?' <span style="color:var(--mute);font-weight:500">(−1 ★)</span>':'');b.className='bub '+S.msg.c;pose(S.msg.c==='goi'?'y-tuong':'dong-vien')}
+ else{b.innerHTML=md(k.hoi);b.className='bub';pose(k.kieu==='khoa'?'suy-nghi':'chi-tay')}
+ let h=ketCard()+figure();
+ if(k.kieu==='khoa'&&!S.done)h+=`<div class="pad">${'1234567890'.split('').map(c=>`<button data-k="${c}">${c}</button>`).join('')}<button data-k="del" aria-label="Xóa">⌫</button><button class="wide" data-k="next">Ô sau ›</button></div>`;
+ $('#main').innerHTML=`<div class="in">${h}</div>`;S.rung=false;
+ const nav=$('#nav');nav.className='nav'+(S.done?' ok':'');
+ const chua=k.kieu==='cham'&&S.sel.length<2||k.kieu==='khoa'&&S.vals.some(v=>v==='');
+ nav.innerHTML=S.done?`<button class="go" id="go">${S.i===KET.length-1?'Xem kết quả':'Két tiếp theo'}</button>`:`<button class="go" id="go" ${chua||locked?'disabled':''}>${locked?'Nghĩ kĩ đã…':'Mở két'}</button>`;
+ $('#go').onclick=S.done?tiep:kiem;S.lanVe++;gan()}
+function gan(){const k=cur(),M=$('#main');if(S.done)return;S.last=S.last||Date.now();
+ const dong=()=>{S.last=Date.now()};
+ M.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{S.act=+e.dataset.b;ve()});
+ M.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const c=e.dataset.k,v=S.vals[S.act];S.bad[S.act]=false;dong();
+  if(c==='del')S.vals[S.act]=v.slice(0,-1);else if(c==='next')S.act=(S.act+1)%S.vals.length;else if(v.length<3)S.vals[S.act]=v+c;ve()});
+ M.querySelectorAll('[data-rot]').forEach(e=>e.onclick=()=>{datTh(S.th+ +e.dataset.rot);dong();ve()});
+ const svg=$('#hinh');if(!svg||k.kieu==='khoa')return;
+ let keo=false,cham=null;
+ const toa=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return[q.x-CX,CY-q.y]};
+ svg.onpointerdown=e=>{const [dx,dy]=toa(e),r=Math.hypot(dx,dy),w=e.target.closest&&e.target.closest('[data-w]');
+  if(w&&r<=60){cham=w.dataset.w;return}
+  if(r>20){keo=true;svg.setPointerCapture(e.pointerId);theo(dx,dy)}};
+ svg.onpointermove=e=>{if(keo){const [dx,dy]=toa(e);theo(dx,dy)}};
+ svg.onpointerup=svg.onpointercancel=e=>{if(keo){keo=false;dong();ve()}else if(cham){const i=S.sel.indexOf(cham);if(i>=0)S.sel.splice(i,1);else{S.sel.push(cham);if(S.sel.length>2)S.sel.shift()}cham=null;S.msg=null;dong();ve()}};
+ function theo(dx,dy){let a=Math.atan2(dy,dx)*180/Math.PI;if(a<0)a+=180;if(datTh(Math.round(a/5)*5))svg.innerHTML=figInner()}}
+function datTh(t){t=Math.min(165,Math.max(15,t));if(t===S.th)return false;S.moved+=Math.abs(t-S.th);S.th=t;return true}
+function dung(){const k=cur();
+ if(k.kieu==='xoay')return k.dk?k.dk(S.th):val(k.dich[0],S.th)===k.dich[1];
+ if(k.kieu==='cham'){const p=S.sel.slice().sort().join('');return p==='ac'||p==='bd'}
+ S.bad=k.o.map(([,d],i)=>+S.vals[i]!==d);return !S.bad.some(Boolean)}
+function kiem(){const k=cur();
+ if(k.kieu==='cham'&&S.moved<40){S.msg={t:'Xoay thử thêm vài lần đã, rồi mới chắc được hai góc nào **luôn** bằng nhau.',c:'goi'};ve();noi(S.msg.t);return}
+ const ok=dung(),nhanh=Date.now()-S.last<4000;
+ if(ok){S.done=true;S.sao[S.i]=saoCua();S.msg=null;keu(true);ve();noi(k.khen);return}
+ S.sai++;keu(false);S.rung=true;
+ // chống thử bừa: 3 lần sai liền, mỗi lần chưa tới 4 giây sau thao tác cuối, thì khóa nút 3 giây
+ if(nhanh){if(++S.quick>=3){S.quick=0;S.voi++;S.khoa=Date.now()+3000;setTimeout(ve,3050)}}else S.quick=0;
+ let t=k.kieu==='cham'?'Hai góc này chưa phải lúc nào cũng bằng nhau. Xoay thử sẽ thấy.':k.kieu==='khoa'?'Ô đỏ chưa đúng. Sửa lại ô đó nhé.':k.hien==='abcd'?'Két chưa mở. Nhìn kĩ hai số rồi xoay tiếp.':'Két chưa mở. Số cần đặt bị che, phải suy ra từ số cậu nhìn thấy.';
+ if(S.sai>=2&&S.hint<k.goi.length)t+=' Bấm **bóng đèn** để xin gợi ý.';
+ S.msg={t,c:'no'};S.last=Date.now();ve();noi(Date.now()<S.khoa?'Chậm lại nhé! Nghĩ kĩ rồi hãy thử.':t)}
+function goiY(){const k=cur();if(S.done||S.hint>=k.goi.length)return;const g=k.goi[S.hint++];if(!g.mien)S.mat++;
+ if(g.to)S.to=g.to;if(g.ve&&!S.ve){S.ve=true;S.lanVe=0}
+ S.msg={t:g.t,c:'goi',tru:!g.mien};ve();noi(g.t)}
+function tiep(){S.i++;if(S.i<KET.length)vao();else{ve();noi('Cậu mở hết 7 két rồi! Nhớ hai luật: hai góc đối đỉnh thì bằng nhau, hai góc kề bù cộng lại 180 độ.')}}
+function chao(){$('#top').innerHTML=`<div class="row"><div class="bar"><i><b></b></i></div></div><div class="pha">Bản thử câu đố</div>`;
+ $('#bub').innerHTML='Có <b>7 cái két</b> khóa bằng góc. Cậu xoay, nghĩ, rồi mở. Kẹt thì xin Cherry gợi ý.';$('#bub').className='bub';pose('chao');
+ $('#main').innerHTML=`<div class="in"><div class="card"><h3>Toán 7 · Két góc</h3><span>Câu đố về hai góc đối đỉnh: 7 két từ dễ đến khó, khoảng 5 phút.</span>
+  <span style="color:var(--mute);font-size:15px">Mỗi két 3 sao. Mỗi lần xin gợi ý bớt 1 sao; sai nhiều lần (từ 3 lần) cũng bớt 1 sao. Thử sai không sao cả.</span></div>
+  <p class="note">${VS?VOICE?'Máy này có giọng tiếng Việt: Cherry sẽ đọc thành tiếng. Chạm bóng thoại để nghe lại.':'Máy này chưa có giọng tiếng Việt nên Cherry chưa đọc được. Bản thật sẽ dùng giọng thu sẵn.':'Trình duyệt này không đọc thành tiếng được.'}</p></div>`;
+ $('#nav').className='nav';$('#nav').innerHTML='<button class="go" id="go">Chơi</button>';$('#go').onclick=batDau}
+function xong(){top();const tong=S.sao.reduce((a,b)=>a+b,0),b=$('#bub');b.innerHTML=`Cậu mở hết 7 két, được <b>${tong}/21 sao</b>!`;b.className='bub ok';pose('an-mung');
+ $('#main').innerHTML=`<div class="in"><div class="the">${md(TC)}</div><div class="the">${md(KB)}</div><div class="card">${KET.map((k,j)=>`<div class="sum"><span>${j+1}. ${esc(k.ten)}</span><b>${'★'.repeat(S.sao[j])}${'☆'.repeat(3-S.sao[j])}</b></div>`).join('')}<div class="sum"><span>Lần bị nhắc thử vội</span><b style="color:inherit">${S.voi}</b></div></div>
+  <p class="note">Hai luật cậu vừa tự tìm ra đã vào Sổ tay. Két nào chưa đủ 3 sao thì chơi lại để lấy thêm.</p></div>`;
+ $('#nav').className='nav ok';$('#nav').innerHTML='<button class="go" id="go">Chơi lại</button>';$('#go').onclick=batDau}
+$('#bub').onclick=()=>noi($('#bub').innerHTML);window.docRa=docRa;window.KG={get S(){return S},KET,ve,kiem,goiY,datTh};
+ve();
+}
+</script>
+</body>
+</html>

@@ -22,6 +22,8 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 
 - [x] Bản thử lượt dạy lần đầu (Lớp 7, hai góc đối đỉnh, 13 màn, Cherry đọc thành tiếng) — `docs/ban-do-tram/thu-hai-nhip/day-lan-dau.html`; artifact https://claude.ai/artifact/5quX3LK2YJvwoMSxz5n5a7
 
+- [x] Bản thử câu đố Két góc (Lớp 7, 7 két, kéo xoay đường thẳng, gợi ý trừ sao, két cuối là bài chữ) — `docs/ban-do-tram/thu-hai-nhip/ket-goc.html`; artifact https://claude.ai/artifact/JXGrmLkcfURFt18g9qYwzQ ; thiết kế ở mục 9d
+
 ## Đang làm dở
 - Không có.
 
