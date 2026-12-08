@@ -107,6 +107,11 @@ Object.assign(window,{${topNames(cnJs).join(',')}});window.__cnOK=1;
 `, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
 js = must(js, '@@CNV@@', createHash('sha1').update(cnOut).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/ca-nhan.js', import.meta.url), cnOut);
+// Âm màn bản đồ (client/am-ban-do.js, 08/12/2026): file riêng public/am-ban-do.js, app tải khi bản đồ hiện (client/fx.js loadAM)
+const amJs = R('client/am-ban-do.js');
+const amOut = transformSync(amJs + '\nwindow.AMBD=AMBD;\n', { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@AMV@@', createHash('sha1').update(amOut).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/am-ban-do.js', import.meta.url), amOut);
 // Lý thuyết bậc thang (06/12/2026, PR #134): bộ máy client/bac-thang.js → public/bac-thang.js (tải khi vào trạm có bài mới, client/tram.js loadBT);
 // nội dung ly-thuyet/<mã bài>.js → public/ly/<mã>.json; bảng LY_CO trong app chỉ ghi bài nào, trạm nào có bài mới (scripts/ly-thuyet.mjs).
 const btJs = R('client/bac-thang.js');

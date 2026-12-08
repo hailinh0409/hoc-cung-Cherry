@@ -9,6 +9,10 @@ const sfx={ok:()=>tone([660,880,1175]),no:()=>tone([220,165],.18,'sawtooth'),tap
   hien:()=>tone([880,1175],.07,'sine',.06),tiep:()=>tone([560],.035,'sine',.05),
   ket0:()=>tone([392,523,659],.13,'sine',.11),ket:()=>tone([523,659,784,1047],.12),
   ket3:()=>{tone([523,659,784,1047,1319,1568],.11);setTimeout(()=>tone([1047,1319,1568],.09,'triangle',.12),700)}};
+/* Âm màn bản đồ (thầy chốt 08/12/2026): client/am-ban-do.js → public/am-ban-do.js, tải khi bản đồ hiện (journey).
+   Đang ở lý thuyết trạm hay câu lấy sao thì kêu âm mới (đúng cao dần theo chuỗi, Cherry líu lo); Ôn tập, Tự luận, Thi đấu giữ âm cũ. */
+let AM_P=null;function loadAM(){return window.AMBD?Promise.resolve():AM_P||(AM_P=fetch('/am-ban-do.js?v=@@AMV@@').then(r=>{if(!r.ok)throw 0;return r.text()}).then(s=>{eval(s+'\n//# sourceURL=am-ban-do.js');AMBD.tat=()=>muted}).catch(()=>{AM_P=null}))}
+for(const k in sfx){const f=sfx[k];sfx[k]=(...a)=>{const B=window.AMBD;if(B&&B.on()){if(!muted)try{B.p(k,f,a)}catch(e){}}else f(...a)}}
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(n=70,y=.4){if(calm)return;if(window.__nhe)n=Math.ceil(n/3);// máy yếu: ít hạt hơn (chế độ nhẹ, client/head.html)
