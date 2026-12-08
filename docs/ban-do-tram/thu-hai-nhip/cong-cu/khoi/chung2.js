@@ -26,3 +26,9 @@ function veDB(o={}){const P=o.P||TA,ten=o.ten||{A:'A',B:'B',C:'C'};let s=`<path 
   if(loai==='trt'){const M=r1(trungD(P[X],P[Y])),d=huong(P[X],P[Y])+90,a=Pt(M,o.dai||70,d),b=Pt(M,o.dai2||40,d+180);s+=`<path class="ln" d="M${a}L${b}"${cl}/>`+gach(P[X],M,1,mau)+gach(M,P[Y],1,mau)+vuong(M,d,9);if(nhan)nh+=chuO(M,13,huong(G,M),nhan)}}
  for(const [Q,t] of (o.diem||[]))s+=cham(r1(Q))+chuO(r1(Q),12,o.dhuong||200,t);
  for(const K of ['A','B','C'])s+=chuO(P[K],13,huong(G,P[K]),ten[K]);return svgH(s+nh+(o.them||''),o.h||205)}
+// điểm A ngoài đường thẳng d, AH ⊥ d, các đường xiên tới điểm trên d. o.diem: [[tên, x]]; o.so: {H:'4', B:'5'} ghi độ dài; o.ten: {A, H}; o.d: tên đường thẳng
+function veVX(o={}){const ax=o.ax||120,y=168,A=[ax,38],H=[ax,y],tA=(o.ten||{}).A||'A',tH=(o.ten||{}).H||'H',so=o.so||{};
+ let s=doan([15,y],[285,y])+chu([278,y-12],o.d||'d')+doan(A,H)+vuong(H,(o.diem||[]).some(p=>p[1]>ax)?90:0,10);
+ for(const [t,x,mau] of (o.diem||[])){const P=[x,y];s+=`<path class="ln" d="M${A}L${P}"${mau?` style="stroke:${mau}"`:''}/>`+cham(P)+chu([x,y+17],t);if(so[t]!=null)s+=chu([(ax+x)/2+(x>ax?14:-14),(38+y)/2-8],so[t],{cls:'sd'})}
+ if(so.H!=null)s+=chu([ax+((o.diem||[]).some(p=>p[1]>ax)&&!(o.diem||[]).some(p=>p[1]<ax)?-14:14),(38+y)/2+18],so.H,{cls:'sd'});
+ s+=cham(A)+cham(H)+chu([ax,22],tA)+chu([ax,y+17],tH);return svgH(s+(o.them||''),195)}
