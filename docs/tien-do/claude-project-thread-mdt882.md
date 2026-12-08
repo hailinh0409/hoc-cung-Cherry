@@ -16,12 +16,12 @@ Thầy: "Học sinh sử dụng điện thoại Android nói rằng khi bấm n�
 ## Đã xong (đã commit)
 - [x] Nút Back trong app: giữ một mục "chặn" trong lịch sử trình duyệt (`history.pushState({cherry:1})`) khi em ở màn trong hoặc có hộp thoại. Back → app bấm hộ nút đóng/quay lại của màn đang hiện, rồi đặt lại mục chặn. Thứ tự: hộp thoại (nút Làm tiếp/Đóng/Hủy/Quay lại/Để sau/Bỏ qua/Về…, hộp một nút thì bấm nút đó) → Sổ tay bậc thang → nút ✕ màn làm bài (`#quit`, mở hộp "Thoát?") → nút có nhãn "Đóng…" → nút "Quay lại" → thanh Học (thẻ Cá nhân) → trang chủ. Ở trang chủ/đăng nhập (`BK_NHA`) không chặn: Back thoát app như thường. — `client/app.js`
 - [x] Câu lấy sao làm dở không mất: bộ câu đã sinh số của lượt lưu trên máy (`localStorage` khoá `ltt-saodo:<tài khoản>:<bài>:<trạm>`), chat giữ các câu đã trả lời khi cùng `saoId`. Chấm xong lượt hoặc "Học lại trạm" thì xoá. Thầy (GV) không lưu. — `client/tram.js`, `client/chat.js`
-- [x] Ngân sách dung lượng `app.html` gốc 1006 KB: vẫn trong ngân sách (1030133 / 1030144 byte), không nâng.
+- [x] Ngân sách dung lượng `app.html` gốc 1006 KB: vẫn trong ngân sách (sau khi gộp main #152: 1030127 / 1030144 byte), không nâng.
 
 ## Việc tiếp theo
 - Thầy thử trên một máy Android thật: vào trạm, bấm Back (về bản đồ), vào lại trạm (học tiếp đúng chỗ); đang làm câu lấy sao, vuốt tắt app rồi mở lại (câu đã làm còn nguyên).
 - Chưa làm: lượt lý thuyết bậc thang (`client/bac-thang.js`) đang dở giữa lượt vẫn học lại từ đầu lượt đó (lượt ngắn khoảng 10 câu; các lượt đã xong vẫn giữ). Màn làm bài kiểu cũ (`play`) và Thi đấu không lưu giữa chừng; Back ở đó mở hộp "Thoát?" để em không lỡ tay thoát.
-- Ngân sách dung lượng gốc gần chạm trần (còn 11 byte): việc sau thêm mã vào `app.html` sẽ phải thu gọn hoặc xin thầy nâng.
+- Ngân sách dung lượng gốc gần chạm trần (còn khoảng 17 byte): việc sau thêm mã vào `app.html` sẽ phải thu gọn hoặc xin thầy nâng.
 
 ## File liên quan
 - `AGENTS.md`

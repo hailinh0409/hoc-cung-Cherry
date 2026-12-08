@@ -38,6 +38,10 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   n.name = acc.name; n.khoi = acc.khoi;
   // Trạm thầy mở hộ (P.mo): chỉ giáo viên ghi qua app/api/admin/accounts (action 'motram'), học sinh gửi lên thì bỏ
   if (o.mo) n.mo = o.mo; else delete n.mo;
+  // Câu đã làm ở phần luyện tập (P.rev): máy chủ dùng để biết câu cố định nào em đã thấy đáp án (Thi đấu không tính điểm câu đó,
+  // lib/thi-dau.js). Máy không bao giờ xoá dòng của P.rev, nên giữ mọi dòng cũ: gửi thiếu không làm câu đã luyện thành câu mới.
+  const ob = x => x && typeof x === 'object' && !Array.isArray(x);
+  if (ob(o.rev)) n.rev = { ...o.rev, ...(ob(n.rev) ? n.rev : {}) };
   delete n.mau;
 
   // XP và số trận: "xô token" nạp lại theo thời gian, gửi nhiều lần cũng không vượt được

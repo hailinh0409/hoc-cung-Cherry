@@ -1172,7 +1172,8 @@ function rankReview(){if(!rankLast())return ranked();loadXL().then(()=>rvXem()).
    câu đúng nghỉ LUOT_NGHI lượt, câu cố định đã gặp chỉ dùng khi kho cạn (chỉ tính XP). Rút đề thật ở máy chủ (lib/rut-de.js rutDon);
    rankPick ở đây chỉ để hiện màn "Sẵn sàng?" và cho bản xem thử không có máy chủ. */
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
-function rankRank(x){return hangDon(x.q.params,(P.rseen||{})[x.q.key],tlOf(P))}
+// câu cố định đã làm ở luyện tập (P.rev) tính như đã gặp, chỉ XP (thầy chốt 08/12/2026)
+function rankRank(x){return hangDon(x.q.params,(P.rseen||{})[x.q.key],tlOf(P),!!(P.rev||{})[x.q.key])}
 // Số câu còn tính điểm ngay cho em (chưa gặp, đang sai có tham số, có tham số đã nghỉ đủ lượt) trong kho Thi đấu đang thi
 const conMoi=()=>{let n=0;for(const ps of rankPools(ACC.khoi).all)for(const x of ps)if(rankRank(x)<1e6)n++;return n};
 function rankPick(pools,want,used=new Set()){const picks=[];
@@ -1868,7 +1869,7 @@ window.addEventListener('pagehide',()=>flushMine(true));
    app tự bấm nút quay lại/đóng của màn đang hiện rồi đặt lại mục chặn. Ở trang chủ (subj) không chặn: Back thoát app như thường.
    Làm bài (màn play): Back mở hộp "Thoát?" như nút ✕; Back lần nữa = "Làm tiếp". iPhone vuốt quay lại cũng đi qua đây. */
 const bkHien=el=>!!el&&el.getClientRects().length>0;
-function bkChan(){try{if(!(history.state&&history.state.cherry===1))history.pushState({cherry:1},'')}catch(e){}}
+function bkChan(){try{if(!(history.state||{}).cherry)history.pushState({cherry:1},'')}catch(e){}}
 function bkLam(){let b;
   if($('#ovl').classList.contains('on')){
     // nút thoát hộp thoại; hộp chỉ có một nút (Tuyệt!, Đã hiểu…) thì bấm nút đó
@@ -1876,14 +1877,14 @@ function bkLam(){let b;
     b=bs.find(x=>/^(Làm tiếp|Đóng|Hủy|Huỷ|Quay lại|Để sau|Bỏ qua|Về)/.test(x.textContent.trim()+x.getAttribute('aria-label')))||!$('#go')&&bs.length<2&&bs[0];
     if(b)return b.click();
     // màn giới thiệu lượt làm bài (nút Bắt đầu): thoát như nút ✕, chưa làm câu nào
-    if($('#go')&&$('#play').classList.contains('on')){closeOvl();$('#quit').click();b=$('#q1');if(b)b.click()}
+    if($('#go')){closeOvl();$('#quit').click();b=$('#q1');if(b)b.click()}
     return}
   const scr=$('.scr.on');if(!scr||BK_NHA.includes(scr.id))return;
   // nút trong màn, theo thứ tự ưu tiên; [data-bn]: thẻ Cá nhân, Cửa hàng… không có nút quay lại thì về màn Học vừa rời
   for(const s of['.bt-sheet:not([hidden]) .bt-x','#quit','[aria-label^="Đóng"]','[aria-label="Quay lại"]','[data-bn]'])
     if(b=[...scr.querySelectorAll(s)].find(x=>bkHien(x)&&x.dataset.bn!==scr.id))return b.click();
   if(ACC)subjects()}
-window.addEventListener('popstate',e=>{if(e.state&&e.state.cherry===1)return; // đi tới (Forward): không làm gì
+window.addEventListener('popstate',e=>{if((e.state||{}).cherry)return; // đi tới (Forward): không làm gì
   try{bkLam()}catch(e){}if($('#ovl').classList.contains('on')||!BK_NHA.includes(($('.scr.on')||{}).id))bkChan()});
 function mergeP(d){const m0=P.matches||0;
   if(d.thd)P.thd={...d.thd,...(P.thd||{})}; // bài đã học lý thuyết cùng Cherry (gộp hai máy)
