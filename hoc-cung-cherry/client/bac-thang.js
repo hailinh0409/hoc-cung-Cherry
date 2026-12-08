@@ -8,10 +8,10 @@ const BT_ESC=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 const BT_QUA=/:(tao|dau|cherry|chuoi|cam|nho|le|dua):/g;
 const btIc=k=>typeof thIcon==='function'?thIcon(k,'bt-ic'):`<i class="bt-ic">${k}</i>`;
 /* Chữ trong file lý thuyết: $…$ là chữ toán (chữ cái đứng riêng thì nghiêng), :tao: là biểu tượng quả, **…** in đậm,
-   ‾ab‾ trong chữ toán là số có gạch trên (số $\overline{ab}$),
+   ‾ab‾ trong chữ toán là số có gạch trên (số $\overline{ab}$), tên điểm, đoạn, góc (AB, ABC, xOy) nghiêng từng chữ, ∠BAD là góc có mũ trên như SGK,
    [[…]] là phần vừa thêm (bật lên, dùng trong các bước làm mẫu), @ten là tên em. Mọi dấu < > & khác hiện đúng như gõ. */
 function btF(s,ten){s=BT_ESC(s).replace(/@ten/g,BT_ESC(ten||'cậu'));
-  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/ℕ\*/g,'ℕ<sup>∗</sup>').replace(/‾([^‾]+)‾/g,(_,y)=>'<span class="bt-ol">'+y.replace(/<i>[^<]*<\/i>|<[^>]+>|([A-Za-z])/g,(t,c)=>c?'<i>'+c+'</i>':t)+'</span>')+'</span>');
+  s=s.replace(/\$([^$]+)\$/g,(_,x)=>'<span class="bt-m">'+x.replace(/(^|[^\p{L}])([A-Za-z])(?!\p{L})/gu,'$1<i>$2</i>').replace(/(^|[^\p{L}<\/])([A-Za-z]{2,4})(?!\p{L})/gu,(t,a,w)=>/[A-Z]/.test(w)?a+w.replace(/./g,'<i>$&</i>'):t).replace(/ℕ\*/g,'ℕ<sup>∗</sup>').replace(/‾([^‾]+)‾/g,(_,y)=>'<span class="bt-ol">'+y.replace(/<i>[^<]*<\/i>|<[^>]+>|([A-Za-z])/g,(t,c)=>c?'<i>'+c+'</i>':t)+'</span>').replace(/∠((?:<i>[A-Za-z]<\/i>){1,3})/g,'<span class="bt-hat">$1</span>')+'</span>');
   return s.replace(/\[\[([\s\S]*?)\]\]/g,'<span class="bt-nw">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(BT_QUA,(_,k)=>btIc(k))}
 const btTxt=s=>String(s||'').replace(BT_QUA,'$1').replace(/[$*[\]]/g,''); // chữ trơn (độ dài lời, nhãn đọc màn hình)
 const BT_BAC={1:['① Cherry làm mẫu','bt-b1'],2:['② Làm cùng Cherry','bt-b2'],3:['③ Cậu tự làm','bt-b3']};
@@ -198,6 +198,19 @@ const BT_CSS=`
 .bt-kq.ok{background:#d9f3e5;color:var(--grn)}.bt-kq.sai{background:#fde3e6;color:var(--redd)}
 .bt-dock.ok{background:#d9f3e5;border-top-color:transparent}.bt-dock.sai{background:#fde3e6;border-top-color:transparent}
 .bt-dock.ok .bt-go{background:var(--grn);box-shadow:0 4px 0 #095740}
+/* Kiểu gọn cho bài chứng minh (08/12/2026): hình vẽ sẵn, đề, các dòng chứng minh, xếp dòng */
+.bt-hat{position:relative;display:inline-block}
+.bt-hat::before{content:"";position:absolute;left:6%;right:6%;top:-.16em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6' preserveAspectRatio='none'%3E%3Cpath d='M0 6L10 .8L20 6' fill='none' stroke='%2314323a' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.bt-hinh{background:#fff;border-radius:16px;padding:4px;text-align:center}.bt-hinh svg{display:block;width:100%;max-height:var(--hh,150px);margin:0 auto}
+.bt-de{margin:2px 2px 0;font-size:16.5px;line-height:1.4;color:var(--mu)}
+.bt-cm{margin:4px 0 0;padding:6px 10px 6px 32px;background:#fff;border-radius:14px;font-size:18px;line-height:1.45}
+.bt-cm li{padding:1px 0}.bt-cm li::marker{color:var(--mu);font:800 14px Nunito,system-ui,sans-serif}
+.bt-cm em{font-style:normal;color:var(--mu);font-size:15.5px}.bt-cm .thieu span,.bt-cm em.thieu{background:#fff3c4;border-radius:8px;padding:0 10px;color:#8a6d00}
+.bt-cm li.moi{animation:bt-in .3s both}
+.bt-q .bt-hoi{margin-top:6px;font-size:19px}.bt-q .bt-pa{gap:8px;margin-top:6px}.bt-q .bt-pa button{min-height:48px;font-size:18px;padding:6px 10px}
+.bt-pool.dong{flex-direction:column;align-items:stretch;gap:7px}.bt-pool.dong button{width:auto;height:auto;min-height:44px;font:400 17px/1.35 var(--nd-phong,system-ui),system-ui,sans-serif;padding:6px 10px;text-align:left}
+.bt-xd{margin:4px 0 0;padding:6px 10px 6px 32px;background:#fff;border-radius:14px;min-height:44px;font-size:17px;line-height:1.35}
+.bt-xd li button{all:unset;cursor:pointer;display:block;padding:2px 0}.bt-xd:empty::before{content:"Chạm các dòng bên dưới theo thứ tự";color:#b9ad95;font:700 14px Nunito,system-ui,sans-serif;margin-left:-22px}
 .bt button:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 .bt-ro{position:absolute;top:8px;right:12px;font:800 12px Nunito,system-ui,sans-serif;background:var(--night);color:#fff;border-radius:99px;padding:4px 10px;z-index:2}
 @keyframes bt-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -289,7 +302,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     done[i]=d.innerHTML;busy();
     if(s.soTay)await toNote(s.soTay,body.querySelector('.bt-card'));
     if(s.daiSau)setStrip(s.daiSau,true);
-    if(B.de&&VU[i].sai>0)SC.splice(i+1,0,{...B.de,nhip:s.nhip}); // xuống bậc: thêm câu dễ hơn cùng ý ngay sau
+    if(B.de&&typeof B.de==='object'&&VU[i].sai>0)SC.splice(i+1,0,{...B.de,nhip:s.nhip}); // xuống bậc: thêm câu dễ hơn cùng ý ngay sau
     play(i+1)}
   back.onclick=()=>{const j=(peek==null?cur:peek)-1;if(j<0||done[j]==null)return;
     stage.querySelectorAll('.bt-scr.view').forEach(x=>x.remove());
@@ -314,6 +327,9 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   const ketQua=(ok,h)=>{kqEl.innerHTML=h;kqEl.className='bt-kq '+(ok?'ok':'sai');kqEl.hidden=false;dk.classList.add(ok?'ok':'sai');if(ok)am('ok')};
   const mix=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
   const KHEN=['Chuẩn!','Giỏi lắm!','Đúng rồi!','Tuyệt!'],khen=()=>KHEN[Math.floor(Math.random()*KHEN.length)];
+  // Bài chứng minh (kiểu gọn): hình vẽ sẵn lúc build (T.hinh), đề, các dòng chứng minh [khẳng định, lý do, dấu] (dấu 'thieu': dòng che, 'hoi': lý do che)
+  const cmHTML=(cm,moi)=>`<ol class="bt-cm">${cm.map(([k,l,d],j)=>`<li${moi===j?' class="moi"':''}>${d==='thieu'?'<span>…?</span>':F(k)} ${d==='hoi'?'<em class="thieu">(…?)</em>':l?`<em>(${F(l)})</em>`:''}</li>`).join('')}</ol>`;
+  const ctxHTML=s=>`${s.hinh&&T.hinh&&T.hinh[s.hinh]?`<div class="bt-hinh">${T.hinh[s.hinh]}</div>`:''}${s.de?`<p class="bt-de">${F(s.de)}</p>`:''}${s.cm?cmHTML(s.cm):''}`;
 
   /* Các loại màn (lam.loai). Mỗi loại trả về Promise, xong khi em bấm Tiếp tục. */
   const K={
@@ -323,14 +339,14 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   meo(body,s){return new Promise(res=>{body.innerHTML=`<div class="bt-meo"><span class="bt-tag">Mẹo</span><h3>${F(s.meo)}</h3>${s.vd?`<div class="bt-vd">${F(s.vd)}</div>`:''}</div>`;
     setTimeout(()=>dock(s.nut||'Bắt đầu',{},res),250)})},
   cau(body,s){return new Promise(res=>{const pa=mix(s.pa.map((h,j)=>({h,j})));let chon=null;
-    body.innerHTML=`<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-pa">${pa.map(p=>`<button data-j="${p.j}">${F(p.h)}</button>`).join('')}</div>`;
+    const cx=ctxHTML(s);body.innerHTML=`<div class="${cx?'bt-q':''}">${cx}<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-pa">${pa.map(p=>`<button data-j="${p.j}">${F(p.h)}</button>`).join('')}</div></div>`;
     const bs=[...body.querySelectorAll('.bt-pa button')];dock('Kiểm tra',{dis:1});
     body.querySelector('.bt-pa').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bs.forEach(x=>x.classList.toggle('on',x===b));chon=+b.dataset.j;am('tap');go.disabled=false};
     onGo=()=>{if(chon==null)return;bs.forEach(x=>{x.disabled=true;x.classList.remove('on')});const b=bs.find(x=>+x.dataset.j===chon);
       if(chon===0){b.classList.add('ok');dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>`)}
       else{sai();b.classList.add('no');bs.find(x=>x.dataset.j==='0').classList.add('dung');dock('Tiếp tục',{},()=>res({lai:1}));
         ketQua(0,`<b>Đáp án: ${F(s.pa[0])}</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
-  xep(body,s){return new Promise(res=>{const kho=mix(s.kho.map((x,j)=>({x,j}))),got=[];
+  xep(body,s){if(s.dong)return K.xepDong(body,s);return new Promise(res=>{const kho=mix(s.kho.map((x,j)=>({x,j}))),got=[];
     body.innerHTML=`<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-big bt-xo">${s.ten?`<span class="bt-m"><i>${BT_ESC(s.ten)}</i> = </span>`:''}<span class="bt-m">{</span><span class="bt-fill"></span><span class="bt-m">}</span></div>
       <div class="bt-pool${kho.length>5?' nhieu':''}">${kho.map(p=>`<button data-j="${p.j}">${F(p.x)}</button>`).join('')}</div>`;
     const fill=body.querySelector('.bt-fill'),pool=body.querySelector('.bt-pool');let khoa=false;
@@ -343,6 +359,23 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       const ok=s.thuTu?a.join('|')===d.join('|'):k(a)===k(d);fill.querySelectorAll('button').forEach(b=>b.disabled=true);
       if(ok){dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>`)}
       else{sai();dock('Tiếp tục',{},()=>res({lai:1}));ketQua(0,`<b>Đáp án: ${F('$'+(s.ten?s.ten+' = ':'')+'{'+d.join('; ')+'}$')}</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
+  // Xếp các dòng chứng minh theo thứ tự (bài kiểu Parsons): kho có thể có dòng nhiễu; chạm dòng đã xếp để bỏ ra
+  xepDong(body,s){return new Promise(res=>{const kho=mix(s.kho.map((x,j)=>({x,j}))),got=[];let khoa=false;
+    body.innerHTML=`<div class="bt-q">${ctxHTML(s)}<h2 class="bt-hoi">${F(s.hoi)}</h2><ol class="bt-xd"></ol><div class="bt-pool dong">${kho.map(p=>`<button data-j="${p.j}">${F(p.x)}</button>`).join('')}</div></div>`;
+    const xd=body.querySelector('.bt-xd'),pool=body.querySelector('.bt-pool');
+    const ve=()=>{xd.innerHTML=got.map(j=>`<li><button data-j="${j}">${F(s.kho[j])}</button></li>`).join('');go.disabled=!got.length;
+      pool.querySelectorAll('button').forEach(b=>{b.hidden=got.includes(+b.dataset.j)})};
+    dock('Kiểm tra',{dis:1});
+    pool.onclick=e=>{const b=e.target.closest('button');if(!b||khoa)return;got.push(+b.dataset.j);am('tap');ve()};
+    xd.onclick=e=>{const b=e.target.closest('button');if(!b||khoa)return;got.splice(got.indexOf(+b.dataset.j),1);am('tap');ve()};
+    onGo=()=>{if(!got.length)return;khoa=true;const a=got.map(j=>String(s.kho[j])),d=s.xep.map(String),ok=a.join('|')===d.join('|');
+      if(ok){dock('Tiếp tục',{},()=>res({}));ketQua(1,`<b>${khen()}</b>`)}
+      else{sai();dock('Tiếp tục',{},()=>res({lai:1}));const p=body.querySelector('.bt-pool');if(p)p.remove();
+        xd.innerHTML=d.map(x=>`<li>${F(x)}</li>`).join('');ketQua(0,`<b>Chưa đúng. Thứ tự đúng ở trên.</b>${s.vi?`<p>${F(s.vi)}</p>`:''}`)}}})},
+  // Mẫu chứng minh: hình, đề, từng dòng hiện dần (khẳng định và lý do)
+  cmxem(body,s){return new Promise(res=>{let n=0;const vd=()=>{body.innerHTML=`<div class="bt-q"><span class="bt-tag">Cherry giải mẫu</span>${ctxHTML({hinh:s.hinh,de:s.de})}${cmHTML(s.cm.slice(0,n),n-1)}</div>`};
+    const tiep=()=>{n++;vd();if(n<s.cm.length)dock(`Dòng tiếp (${n}/${s.cm.length})`,{mau:1},tiep);else dock('Tiếp tục',{},res)};
+    vd();dock('Xem dòng đầu',{mau:1},tiep)})},
   cap(body,s){return new Promise(res=>{const L=mix(s.cap.map((p,j)=>({h:p[0],j}))),R=mix(s.cap.map((p,j)=>({h:p[1],j})));let a=null,con=s.cap.length,saiN=0;
     body.innerHTML=`<h2 class="bt-hoi">${F(s.hoi)}</h2><div class="bt-noi"><div>${L.map(p=>`<button data-s="l" data-j="${p.j}">${F(p.h)}</button>`).join('')}</div><div>${R.map(p=>`<button data-s="r" data-j="${p.j}">${F(p.h)}</button>`).join('')}</div></div>`;
     dock('Nối từng cặp',{dis:1});

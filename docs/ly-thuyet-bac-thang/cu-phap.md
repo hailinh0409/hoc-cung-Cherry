@@ -64,6 +64,36 @@ Thầy: "Chúng ta cần thật tối giản, như vậy nhân rộng mới kh�
 
 Em thấy: đầu lượt thẻ **Mẹo** (vào Sổ tay), rồi mỗi màn một câu: chọn, bấm **Kiểm tra**, dải đáy xanh "Chuẩn!" hoặc đỏ "Đáp án: …" kèm lý do. **Câu sai quay lại cuối lượt** (tối đa hai lần). Không có lời Cherry ở từng câu, dải giữ mạch, thẻ úp, câu dễ hơn. Xong lượt vẫn có màn mừng, +XP, học tiếp lượt dở như kiểu lượt ngắn.
 
+### Bài chứng minh (hình học lớp 7–9)
+
+Làm thử ở Toán 7 Bài 14 Trạm 2 "Dùng trường hợp c.g.c" (`ly-thuyet/k7-b14.js`). Thầy soạn **một bài chứng minh** cho mỗi lượt, máy tự sinh câu hỏi.
+
+```js
+{ luot: 'Làm cùng',
+  hinh: 'diem=A(0,2.4),B(4,0),C(0,0),D(4,2.4),O(giao:AB,CD); doan=OA,OB,OC,OD,AC,BD; canh=OA:1,OB:1,OC:2,OD:2; goc=AOC:1,BOD:1',
+  de: '$AB$ cắt $CD$ tại $O$, $O$ là trung điểm của $AB$ và của $CD$. Chứng minh $△OAC = △OBD$.',
+  cm: [                                   // mỗi dòng: [khẳng định, lý do, [lý do nhiễu], giải thích khi sai]
+    ['$OA = OB$', '$O$ là trung điểm $AB$', ['hai góc đối đỉnh', 'cạnh chung']],
+    ['$∠AOC = ∠BOD$', 'hai góc đối đỉnh'],
+    ['$OC = OD$', '$O$ là trung điểm $CD$'],
+    ['$△OAC = △OBD$', 'c.g.c'],
+  ],
+  nhieu: ['$AC = BD$', '$OA = OC$'],     // khẳng định nhiễu: phương án sai cho "thiếu", dòng thừa khi xếp
+  cau: ['lydo:2', 'thieu:3', 'sai:1', 'xep',
+    ['Từ $△OAC = △OBD$ suy ra $BD$ bằng', ['$AC$', '$AD$', '$OD$'], 'Hai cạnh tương ứng.', { hinh: true }]] }
+```
+
+- `hinh`: tham số hình mẫu `hinh-hoc` (như câu hỏi có hình). Máy vẽ sẵn lúc build. `de`: đề bài.
+- Góc viết `$∠BAD$` (hiện mũ trên ba chữ), tam giác `$△ABC$`. Chữ `c.g.c` để ngoài `$…$`.
+- Câu chuỗi máy tự sinh (k đếm từ 1):
+  - `'mau'`: Cherry giải mẫu, em bấm hiện từng dòng (không tính lần trả lời).
+  - `'lydo:k'`: hiện các dòng 1..k, hỏi "Vì sao …?". Phương án: lý do đúng + lý do nhiễu (không ghi thì máy lấy từ c.g.c/c.c.c/g.c.g hay các lý do hay gặp).
+  - `'thieu:k'`: dòng k để trống, chọn khẳng định đúng trong khẳng định nhiễu.
+  - `'sai:k'`: lý do dòng k bị thay bằng lý do nhiễu, em tìm dòng sai.
+  - `'xep'`: xếp cả bài theo thứ tự, có một dòng thừa trong `nhieu`.
+- Câu viết tay như kiểu gọn; thêm `{ hinh: true, de: true }` ở cuối nếu cần hiện hình, đề.
+- Nhịp nên dùng: lượt 1 **Xem mẫu** (mau, lydo), lượt 2 **Làm cùng** (thieu, sai), lượt 3 **Tự làm** (xep trước, rồi sai, thieu). Mỗi lượt vẫn khoảng 10 lần trả lời.
+
 ## Khung file
 
 ```js

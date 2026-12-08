@@ -1,8 +1,8 @@
 # Tiến độ: Kiểu gọn cho bài chứng minh hình học, làm thử Toán 7 Bài 14 Trạm 2 (c.g.c)
 
-- Nhánh: `claude/cgc-gon` · PR: (điền sau)
+- Nhánh: `claude/cgc-gon` · PR: #149
 - Người đang làm: Claude · Cập nhật lần cuối: 08/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Kiểu gọn đã có (PR #148): `hoc-cung-cherry/client/bac-thang.js` (meo, cau, xep, cap), `hoc-cung-cherry/scripts/ly-thuyet.mjs` (`moRongGon`). Bài mới: `hoc-cung-cherry/ly-thuyet/k7-b14.js` trạm 2 "Dùng trường hợp c.g.c".
@@ -18,13 +18,14 @@ Thầy (08/12/2026): "Dạng Toán suy luận đa bước như hình học lớp
 - Mỗi lượt khoảng 10 lần trả lời; 3 lượt: Xem mẫu · Làm cùng · Tự làm.
 
 ## Đã xong (đã commit)
-- (chưa)
+- Bộ máy (`client/bac-thang.js`): màn `cmxem` (Cherry giải mẫu, hiện từng dòng); câu `cau` kèm hình, đề, các dòng chứng minh; `xep` có `dong: true` xếp dòng theo thứ tự; `∠BAD` hiện mũ, chữ hoa 2–4 kí tự in nghiêng.
+- `scripts/ly-thuyet.mjs`: `cauCm` sinh `mau`, `lydo:k`, `thieu:k`, `sai:k`, `xep` từ `cm`; hình vẽ sẵn lúc build vào `T.hinh`; soát hình, đề, cm.
+- `ly-thuyet/k7-b14.js` trạm 2: 3 lượt (10, 10, 9 lần trả lời), hình lượt 2, 3 trùng câu lấy sao.
+- Xem thử 390×844: mọi màn vừa một màn hình, không cuộn; xếp dòng, giải mẫu, dải sai đúng.
+- Kiểm thử `tests/ly-thuyet.test.mjs` (sinh câu, mũ góc); tài liệu `docs/ly-thuyet-bac-thang/cu-phap.md` mục "Bài chứng minh".
 
 ## Còn lại
-- [ ] Bộ máy: màn mẫu chứng minh, câu có hình/đề/chứng minh, xếp dòng
-- [ ] Sinh câu từ `cm`, vẽ hình lúc build, soát
-- [ ] Soạn k7-b14 trạm 2
-- [ ] Xem thử 390×844, kiểm tra, tài liệu
+- Thầy xem thử bằng tài khoản giáo viên rồi quyết định có đổi `hocsinh: true` và nhân rộng sang g.c.g, c.c.c không.
 
 ## File liên quan
 - `hoc-cung-cherry/client/bac-thang.js`, `hoc-cung-cherry/scripts/ly-thuyet.mjs`, `hoc-cung-cherry/ly-thuyet/k7-b14.js`
