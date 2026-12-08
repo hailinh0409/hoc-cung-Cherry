@@ -107,5 +107,9 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
      - [x] Nhân, chia hai lũy thừa cùng cơ số — `hoc-7-1-lt2.html`
     - [x] Tính lũy thừa của lũy thừa — `hoc-7-1-lt3.html`
     - [x] Rút gọn biểu thức có lũy thừa — `hoc-7-1-lt4.html`
-    - [ ] 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
+    - [x] Tính đúng thứ tự trong ℚ — `hoc-7-1-tt2.html`
+    - [x] Bỏ dấu ngoặc với số hữu tỉ — `hoc-7-1-bn.html`
+    - [x] Hiểu tính chất của đẳng thức — `hoc-7-1-dt.html`
+    - [x] Tìm x bằng quy tắc chuyển vế — `hoc-7-1-tx.html` ("Chuyển vế, đổi dấu" là `hoc-k4.html`)
+    - **Phần 1 xong 08/12/2026, chờ thầy duyệt.** Mỗi trang: chạy trọn lượt (đúng và sai), máy sinh 300 lượt, không lỗi trang. Tiếp theo: Phần 2 (Số thực) khi thầy duyệt.
     - Quy tắc thầy chốt 09/12/2026: màn học không nhắc SGK, không ghi nhãn kiểu "Ví dụ 2", "HĐ", "Luyện tập", không dùng nguyên số liệu của sách; đã gỡ hết ở các màn cũ.
