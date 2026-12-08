@@ -1,9 +1,11 @@
-// Bản chạy thử trong artifact của Claude (không cần Vercel/Supabase):
-//   node scripts/build-artifact.mjs  ->  xem-thu/artifact.html
+// Bản chạy thử trong artifact của Claude (không cần máy chủ):
+//   node scripts/build-app.mjs && node scripts/build-artifact.mjs  ->  xem-thu/artifact.html
+// Cần chạy build-app trước: các file app tải sau (public/am-ban-do.js, public/hm/*.js, public/bac-thang.js…) lấy từ public/.
 // Dữ liệu là bài trong tests/seed.json; tài khoản thử "Học sinh 6/7/8/9", mật khẩu 1234.
 // Tiến độ lưu trong trình duyệt của từng máy (localStorage). Không gọi máy chủ nào.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { gvSource } from './gv-nguon.mjs';
+import { hinhMauTach } from './hinh-mau-tach.mjs';
 import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { transformSync } from 'esbuild';
@@ -67,11 +69,12 @@ return{use:function(n){return Promise.resolve(n==='user'?{canEdit:function(){ret
 </script>`;
 
 // ---- ghép trang như scripts/build-app.mjs, nhưng giữ đường khởi động kiểu artifact
-const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/loi-chao.js', 'lib/online.js'].map(f => strip(R(f))).join('\n');
+const lib = ['lib/params.js', 'lib/bieu-thuc.js', 'lib/hinhhoc.js', 'lib/luoi.js', 'lib/bieudo.js', 'lib/latex.js', 'lib/chat-source.js', 'lib/vua-man.js', 'lib/srs.js', 'lib/rank.js', 'lib/cherry-vang.js', 'lib/loi-chao.js', 'lib/online.js'].map(f => strip(R(f))).join('\n');
 const head0 = R('client/head.html');
 let head = head0.slice(0, head0.indexOf('</style>'));
 // Phông nội dung LM Sans: bản thật tải file riêng (public/phong/), artifact không có máy chủ nên nhúng data URI
 for (const w of ['400', '700']) head = must(head, `url(/phong/lmsans-${w}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/lmsans-${w}.woff2`, import.meta.url)).toString('base64')})`);
+for (const k of ['nunito-toan-700', 'nunito-toan-800', 'nunito-toan-900', 'newcm-sao', 'newcm-tap-so']) head = must(head, `url(/phong/${k}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/${k}.woff2`, import.meta.url)).toString('base64')})`);
 for (const k of ['thuong', 'nghieng']) head = must(head, `url(/phong/newcm-${k}.woff2)`, `url(data:font/woff2;base64,${readFileSync(new URL(`../public/phong/newcm-${k}.woff2`, import.meta.url)).toString('base64')})`);
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- =====')).replace('/*@@CT-GIA@@*/', () => 'window.__ctKhongMayChu=1;' + strip(R('client/ct-gia.js'))); // công thức dựng sẵn trên máy chủ (client/ct-gia.js)
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/jbar.css') + `
@@ -88,20 +91,30 @@ js = must(js, '/*@@LIB@@*/', lib);
 js = must(js, '@@FX@@', R('client/fx.js'));
 js = must(js, '@@SVG@@', R('client/svg.js'));
 js = must(js, '@@Q2@@', R('client/q2.js'));
-// Hình mẫu nhóm B (trục số chia phần, hàng – lớp, tọa độ): chèn trước phần bài học, cùng một khối mã
-js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/hinhhoc.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-// Hình mẫu nhóm D (tập nghiệm trên trục số, phân tích ra thừa số theo cột dọc): sau nhóm B (dùng client/chonkiem.js)
-js = must(js, '/*@@LESSON@@*/', ['client/tapnghiem.js', 'client/cotdoc.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-// Hình mẫu nhóm E (công thức SVG, phân loại thẻ, diện tích chia ô)
-js = must(js, '/*@@LESSON@@*/', ['client/ctsvg.js', 'client/phanloai.js', 'client/dientich.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-// Hình mẫu biểu đồ thống kê (tranh, cột, cột kép, đoạn thẳng, quạt tròn)
-js = must(js, '/*@@LESSON@@*/', strip(R('client/bieudo.js')) + '\n/*@@LESSON@@*/');
-// Hình mẫu nhóm G (lưới ô vuông, thẻ hình đối xứng, chọn cụm chữ)
-js = must(js, '/*@@LESSON@@*/', ['client/luoi.js', 'client/doixung.js', 'client/chonchu.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
-js = must(js, '/*@@LESSON@@*/', strip(R('client/hinhmau.js')) + '\n' + strip(R('client/th-icon.js')) + '\n' + strip(R('client/taphop.js')) + '\n' + strip(R('client/tiaso.js')) + '\n' + strip(R('client/tinhbuoc.js')) + '\n' + strip(R('client/luythua.js')) + '\n' + strip(R('client/hinh-mau-bang.js')) + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js'));
+// Hình mẫu có thao tác: như scripts/build-app.mjs, trang chỉ giữ phần dùng chung, mỗi hình một file app tải khi bài cần
+// (artifact một trang nên các file đó nằm trong bảng LAZY bên dưới, xem đoạn "File app tải sau").
+const HM = hinhMauTach(c => c);
+js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/ctsvg.js', 'client/hinhmau.js', 'client/th-icon.js'].map(f => strip(R(f))).join('\n') + '\n' + HM.bang + '\n' + R('client/lesson.js') + '\n' + strip(R('client/chat.js')) + '\n' + strip(R('client/tai-truoc.js')) + '\n' + strip(R('client/tuluan.js')) + '\n' + R('client/khung-tram.js') + '\n' + R('client/tram.js') + '\n' + R('client/cuoi-chuong.js'));
+// File app tải sau (fetch rồi chạy): âm bản đồ, lý thuyết bậc thang, Luyện tập, Thi đấu… lấy bản build-app đã dựng ở public/;
+// hình mẫu (public/hm/), bài lý thuyết mới (public/ly/). Artifact không có máy chủ: trang trả các file này từ bảng LAZY.
+const LAZY = {};
+for (const f of ['am-ban-do', 'bac-thang', 'ca-nhan', 'dau', 'luyen-tap', 'on-tu-luan', 'xem-lai']) {
+  try { LAZY['/' + f + '.js'] = readFileSync(new URL(`../public/${f}.js`, import.meta.url), 'utf8'); } catch { throw new Error(`Thiếu public/${f}.js: chạy node scripts/build-app.mjs trước`); }
+}
+for (const [f, code] of Object.entries(HM.tep)) LAZY['/hm/' + f + '.js'] = code;
+{ const { docLyThuyet } = await import('./ly-thuyet.mjs'), co = {};
+  for (const d of await docLyThuyet()) {
+    LAZY['/ly/' + d.bai + '.json'] = JSON.stringify(d);
+    co[d.bai] = { v: '1', t: Object.keys(d.trams).map(k => +k - 1).sort((a, b) => a - b), hs: !!d.hocsinh };
+  }
+  js = must(js, '/*@@LY@@*/{}', JSON.stringify(co)); }
+const lazyShim = `<script>(function(){var L=${JSON.stringify(LAZY).replace(/</g, '\u003c')},f=window.fetch;
+window.fetch=function(u){var p=typeof u==='string'?u.split('?')[0]:'';if(Object.prototype.hasOwnProperty.call(L,p))
+return Promise.resolve(new Response(L[p],{status:200,headers:{'Content-Type':/\.json$/.test(p)?'application/json':'text/javascript'}}));
+return f.apply(this,arguments)}})();</script>`;
 // Artifact chỉ có một trang: chép thẳng công cụ giáo viên vào (bản thật tải riêng public/gv.js)
 js = must(js, '/*@@GV@@*/', gvSource());
-js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js'));
+js = must(js, '@@ART@@', R('client/art.js') + R('client/items.js') + R('client/avatar-du-lieu.js') + R('client/avatar-anh.js')); // như build-app (avatar ảnh)
 // Artifact chỉ có một trang: nhúng ảnh Cherry (public/cherry/*.webp) thay cho đường dẫn tải riêng của bản thật
 js = must(js, "CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V", "CHERRY_IMG[n]=CHERRY_DATA[n]");
 // Hình TikZ đã dịch trên máy (ngan-hang/hinh/<sha1>.svgz, danh-muc.json): nhúng vào bản artifact (không có máy chủ /hinh/)
@@ -113,7 +126,7 @@ js = must(js, "CHERRY_IMG[n]='/cherry/'+n+'.webp?v='+CHERRY_V", "CHERRY_IMG[n]=C
   for (const [h, v] of Object.entries(dm)) {
     try { data[h] = 'data:image/svg+xml;base64,' + gunzipSync(readFileSync(new URL(h + '.svgz', dir))).toString('base64'); figs[v.tikz] = h; } catch {}
   }
-  js = 'var FIGS=' + JSON.stringify(figs) + ',FIGDATA=' + JSON.stringify(data) + ';\n' + js;
+  js = must(js, '<script>\n{', '<script>\nvar FIGS=' + JSON.stringify(figs) + ',FIGDATA=' + JSON.stringify(data) + ';\n{'); // trong thẻ script (đặt trước thẻ thì hiện thành chữ trên trang)
   js = must(js, 'src="/hinh/${hash}"', 'src="${FIGDATA[hash]||\'/hinh/\'+hash}"');
 }
 js = must(js, 'const CHERRY_V=1,', 'const CHERRY_DATA=' + JSON.stringify(Object.fromEntries(readdirSync(new URL('../public/cherry/', import.meta.url)).filter(f => f.endsWith('.webp')).map(f => [f.slice(0, -5), 'data:image/webp;base64,' + readFileSync(new URL('../public/cherry/' + f, import.meta.url)).toString('base64')]))) + ';const CHERRY_V=1,');
@@ -122,15 +135,18 @@ const ANH_DIR = new URL('../public/tinh-huong/', import.meta.url);
 const anhData = (() => { try { return readdirSync(ANH_DIR).filter(f => f.endsWith('.webp')); } catch { return []; } })()
   .map(f => ['tinh-huong/' + f, 'data:image/webp;base64,' + readFileSync(new URL(f, ANH_DIR)).toString('base64')]);
 js = must(js, 'const CHAT_ANH_DATA = null;', 'const CHAT_ANH_DATA = ' + JSON.stringify(Object.fromEntries(anhData)) + ';');
+// Ảnh nhân vật tròn (public/avatar/a*.webp): artifact đăng từ file thì kèm thư mục avatar/ cạnh trang, gọi theo đường tương đối
+js = must(js, "AVA_DIR='/avatar/'", "AVA_DIR='avatar/'");
 js = must(js, 'if(!window.claude||!claude.use)', 'if(!window.DEMO)');
 js = must(js, 'claude.use(', 'DEMO.use(');
 js = must(js, "$('#intro').onclick=()=>{sfx.win();start()};", "$('#intro').onclick=()=>{sfx.win();start()};window.__cherryUp=1;");
 
-let html = head + css + mj + R('client/body.html') + shim + js;
-html = html.replace('</style>', () => R('client/hinh-so.css') + R('client/hinh-hoc.css') + R('client/luoi.css') + R('client/bieu-do.css') + '</style>'); // CSS hình mẫu nhóm B
+let html = head + css + mj + R('client/body.html') + shim + '<!--@@LAZY@@-->' + js;
+html = html.replace('</style>', () => R('client/mathjax-svg.css') + R('client/hinh-so.css') + R('client/hinh-hoc.css') + R('client/luoi.css') + R('client/bieu-do.css') + '</style>'); // CSS hình mẫu nhóm B
 html = html.replace(/<!DOCTYPE[^>]*>\s*/i, '').replace(/<\/?html[^>]*>\s*/g, '').replace(/<\/?head>\s*/g, '').replace(/<\/?body[^>]*>\s*/g, '')
   .replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '');
 html = low(html);
+html = must(html, '<!--@@LAZY@@-->', lazyShim); // sau low(): mã trong LAZY đã gọn sẵn, esbuild đọc lại sẽ gỡ lối thoát của dấu nhỏ hơn
 mkdirSync(new URL('../xem-thu/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../xem-thu/artifact.html', import.meta.url), html);
 console.log('Đã tạo xem-thu/artifact.html', (html.length / 1024).toFixed(0) + ' KB');
