@@ -1171,7 +1171,8 @@ function rankReview(){if(!rankLast())return ranked();loadXL().then(()=>rvXem()).
    câu đúng nghỉ LUOT_NGHI lượt, câu cố định đã gặp chỉ dùng khi kho cạn (chỉ tính XP). Rút đề thật ở máy chủ (lib/rut-de.js rutDon);
    rankPick ở đây chỉ để hiện màn "Sẵn sàng?" và cho bản xem thử không có máy chủ. */
 const hashS=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
-function rankRank(x){return hangDon(x.q.params,(P.rseen||{})[x.q.key],tlOf(P))}
+// câu cố định đã làm ở luyện tập (P.rev) tính như đã gặp, chỉ XP (thầy chốt 08/12/2026)
+function rankRank(x){return hangDon(x.q.params,(P.rseen||{})[x.q.key],tlOf(P),!!(P.rev||{})[x.q.key])}
 // Số câu còn tính điểm ngay cho em (chưa gặp, đang sai có tham số, có tham số đã nghỉ đủ lượt) trong kho Thi đấu đang thi
 const conMoi=()=>{let n=0;for(const ps of rankPools(ACC.khoi).all)for(const x of ps)if(rankRank(x)<1e6)n++;return n};
 function rankPick(pools,want,used=new Set()){const picks=[];

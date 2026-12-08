@@ -41,9 +41,11 @@ export const deTranh = v => { if (v == null) return []; const g = docGap(v); ret
 /* Hạng của một câu với một em khi rút đề trận đơn / bài kiểm tra (nhỏ ra trước):
    < 0 câu đang sai có tham số ("Làm lại", đổi số); 0 chưa gặp; 1e5+ có tham số đã đúng, nghỉ đủ LUOT_NGHI lượt;
    1e6+ có tham số đã đúng chưa nghỉ đủ (chỉ dùng khi thiếu, vẫn tính điểm); 2e6+ cố định đã đúng (chỉ XP);
-   3e6+ cố định đang sai (câu thay là câu khác cùng bài, chính câu này chỉ dùng khi cạn hẳn, chỉ XP). */
-export function hangDon(params, v, L) {
-  if (v == null) return 0;
+   3e6+ cố định đang sai (câu thay là câu khác cùng bài, chính câu này chỉ dùng khi cạn hẳn, chỉ XP).
+   luyen: em đã làm câu này ở phần luyện tập (P.rev, thầy chốt 08/12/2026): câu cố định đã thấy đáp án, lời giải nên tính như
+   cố định đã đúng (chỉ XP); câu có tham số vẫn là câu mới vì máy đổi số. */
+export function hangDon(params, v, L, luyen = false) {
+  if (v == null) return !params && luyen ? 2e6 : 0;
   const g = docGap(v);
   if (params) return !g.ok ? -1 : (L - g.m >= LUOT_NGHI ? 1e5 : 1e6) + g.m;
   return (g.ok ? 2e6 : 3e6) + g.m;

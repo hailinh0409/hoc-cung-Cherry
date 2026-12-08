@@ -2,6 +2,8 @@
 // Cùng cách rút với trận Thi đấu riêng trên máy (client/app.js rankPools / rankPick / rankMix):
 // - kho: chủ đề đã giao của khối, bỏ đề Ôn tập, bỏ chủ đề lỗi; khối có mốc chương Thi đấu thì chỉ lấy chương ≤ mốc;
 // - có mốc: nửa trận lấy chương đang học (chương = mốc), nửa còn lại các chương trước, thiếu thì bù toàn kho;
+// - câu chưa gặp: câu Kho Thi đấu riêng trước câu bài học, câu có tham số trước câu cố định (uuTien, thầy chốt 08/12/2026);
+//   câu cố định em đã làm ở luyện tập tính là đã gặp (rutDon, tham số luyen);
 // - Đấu 1–1, phòng lớp: ưu tiên câu cả nhóm chưa gặp (data.rseen), rồi câu có tham số (đổi số), cuối cùng mới tới câu cố định đã gặp;
 // - trận đơn, bài kiểm tra thăng hạng (rutDon, thầy chốt 05/12/2026): câu đang sai ("Làm lại", tối đa LAI_MOI_TRAN) → chưa gặp
 //   → có tham số đã đúng nghỉ đủ LUOT_NGHI lượt → (thiếu) có tham số chưa nghỉ đủ → cố định đã đúng (chỉ XP), xem hangDon (lib/rank.js);
@@ -73,11 +75,17 @@ export async function khoKhoi(db, khoi) {
     if (t.phan === 'on-tap') continue;
     const c = chuongCua(k, t);
     if (m && c != null && c > m) continue;
-    for (const x of cauCua(t)) { all[x.li].push(x); (m && c === m ? rec : old)[x.li].push(x); }
+    const kho = t.phan === 'thi-dau';
+    for (const x of cauCua(t)) { x.kho = kho; all[x.li].push(x); (m && c === m ? rec : old)[x.li].push(x); }
   }
   return { m, all, rec, old };
 }
 
+// Trong nhóm câu chưa gặp (thầy chốt 08/12/2026): câu Kho Thi đấu riêng (phan='thi-dau', em chưa thấy ở đâu) trước câu lấy từ
+// bài học; trong mỗi bên, câu có tham số (đổi số, khó học thuộc) trước câu cố định. Câu có tham số em đã làm ở luyện tập vẫn là câu
+// mới nhưng xếp sau câu có tham số chưa làm. Trả về số nhỏ trong [0, 0.4), cộng vào hạng 0.
+export const uuTien = (x, luyen) => (x.kho ? 0 : 0.2) + (x.q.params ? (luyen && luyen[x.q.key] ? 0.05 : 0) : 0.1);
+const coLuyen = l => (l && typeof l === 'object' && !Array.isArray(l) ? l : null);
 const tron = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const dem = (ps, i) => ps.filter(x => x.li === i).length;
 
@@ -114,12 +122,12 @@ export const rutDe = (R, want, seen = [], dem = false) => rut(R, want, seen, dem
 const hangDem = seen => x => {
   let n = 0;
   for (const s of seen) if (s && s[x.q.key] != null) n++;
-  return n ? (x.q.params ? 1e6 : 2e6) + n : 0;
+  return n ? (x.q.params ? 1e6 : 2e6) + n : uuTien(x);
 };
 const hangCua = seen => x => {
   let h = 0;
   for (const s of seen) { const v = s && s[x.q.key]; if (v != null) h = Math.max(h, (x.q.params ? 1e6 : 2e6) + (+String(v).split('|')[0] || 0)); }
-  return h;
+  return h || uuTien(x);
 };
 // Bài kiểm tra thăng hạng (như promoPicks trên máy): ít nhất một nửa không phải trắc nghiệm chọn đáp án
 export function rutPromo(R, want, seen = []) {
@@ -136,9 +144,13 @@ function doiPromo(R, picks, hang) {
 }
 // Trận đơn / bài kiểm tra thăng hạng của một em (thầy chốt 05/12/2026). rs: data.rseen của em; L: lượt hiện tại (tlOf).
 // Câu cố định đang sai: câu chưa gặp cùng bài, cùng mức được ưu tiên như câu "Làm lại" (of: mã câu gốc, để ghi là đã thay).
+// luyen: P.rev của em (câu đã làm ở phần luyện tập: Hành trình, Ôn tập, Bài tập cuối chương). Câu cố định đã luyện coi như
+// đã gặp (chỉ dùng khi cạn kho, chỉ XP) và không được làm câu thay; câu có tham số đã luyện vẫn là câu mới (thầy chốt 08/12/2026).
 // Trả về [{tid, key, lai?, of?}].
-export function rutDon(R, want, rs, L, promo = false) {
+export function rutDon(R, want, rs, L, promo = false, luyen = null) {
   rs = rs && typeof rs === 'object' && !Array.isArray(rs) ? rs : {};
+  luyen = coLuyen(luyen);
+  const daLuyen = x => !!(luyen && !x.q.params && luyen[x.q.key]);
   const thay = new Map(), of = new Map();
   for (const ps of R.all) for (const x of ps) {
     const v = rs[x.q.key];
@@ -146,7 +158,10 @@ export function rutDon(R, want, rs, L, promo = false) {
   }
   const hang = x => {
     const v = rs[x.q.key];
-    if (v == null) { const o = thay.get(x.tid + '|' + x.li); if (o) { of.set(x.q.key, o); return -0.5; } return 0; }
+    if (v == null) {
+      if (daLuyen(x)) return hangDon(false, null, L, true);
+      const o = thay.get(x.tid + '|' + x.li); if (o) { of.set(x.q.key, o); return -0.5; } return uuTien(x, luyen);
+    }
     return hangDon(x.q.params, v, L);
   };
   const lai = { n: LAI_MOI_TRAN, of, goc: new Set(), keys: new Set() };
