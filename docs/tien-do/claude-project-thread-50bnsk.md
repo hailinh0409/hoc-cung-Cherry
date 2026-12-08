@@ -1,6 +1,6 @@
 # Tiến độ: Chặn học thuộc đáp án trong Thi đấu
 
-- Nhánh: `claude/project-thread-50bnsk` · PR: (xem PR nháp của nhánh này)
+- Nhánh: `claude/project-thread-50bnsk` · PR: #152
 - Người đang làm: Claude · Cập nhật lần cuối: 08/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
