@@ -3,11 +3,13 @@
 // Cú pháp: docs/ly-thuyet-bac-thang/cu-phap.md. Bộ máy chạy: client/bac-thang.js.
 import { readdirSync } from 'node:fs';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { hinhHocFields } from '../lib/hinhhoc.js';
+import { hinhHoc } from '../client/hinhhoc.js';
 
 export const LY_DIR = fileURLToPath(new URL('../ly-thuyet/', import.meta.url));
 export const QUA = ['tao', 'dau', 'cherry', 'chuoi', 'cam', 'nho', 'le', 'dua'];
 export const MAT = ['chao', 'khen', 'y-tuong', 'suy-nghi', 'dong-vien', 'vui', 'ngac-nhien', 'buon-tiec', 'co-len', 'an-mung', 'chi-tay', 'thi-tham', 'doc-sach', 'hoi-hop', 'tam-biet'];
-export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'meo', 'cau', 'xep', 'cap', 'xong'];
+export const LOAI = ['the', 'gio', 'lac', 'mau', 'ghep', 'dong', 'chon', 'up', 'bang', 'meo', 'cau', 'xep', 'cap', 'cmxem', 'xong'];
 
 // Soát chữ: $ phải chẵn, không dùng lệnh LaTeX (dấu \), biểu tượng :…: phải có thật
 function chu(s, noi, loi) {
@@ -102,6 +104,11 @@ function soatMan(T, s, noi, loi, laDe = false) {
   if (L === 'xong' && laDe) loi.push(`${noi}: câu dễ hơn không là màn xong`);
   // Kiểu gọn (thầy chốt 08/12/2026)
   if (L === 'meo') { chu(B.meo, `${noi} meo`, loi); if (B.vd != null) chu(B.vd, `${noi} vd`, loi); }
+  const gonCtx = ['cau', 'xep', 'cmxem'].includes(L);
+  if (gonCtx && B.hinh != null && !(T.hinh && T.hinh[B.hinh])) loi.push(`${noi}: hình "${B.hinh}" chưa vẽ được`);
+  if (gonCtx && B.de != null) chu(B.de, `${noi} đề`, loi);
+  if (gonCtx && B.cm != null) (B.cm || []).forEach((d, j) => { if (!Array.isArray(d) || typeof d[0] !== 'string') loi.push(`${noi} dòng ${j + 1}: phải là [khẳng định, lý do]`); else { chu(d[0], `${noi} dòng ${j + 1}`, loi); if (d[1]) chu(d[1], `${noi} dòng ${j + 1} lý do`, loi); } });
+  if (L === 'cmxem' && !(B.cm || []).length) loi.push(`${noi}: mẫu chứng minh chưa có dòng nào`);
   if (['cau', 'xep', 'cap'].includes(L)) { if (!B.hoi) loi.push(`${noi}: thiếu câu hỏi`); if (B.vi != null) chu(B.vi, `${noi} lý do`, loi); }
   if (L === 'cau') {
     if (!Array.isArray(B.pa) || B.pa.length < 2 || B.pa.length > 4) loi.push(`${noi}: cần 2–4 đáp án (đáp án đúng ghi đầu tiên)`);
@@ -126,24 +133,69 @@ function soatMan(T, s, noi, loi, laDe = false) {
    đáp án: mảng 2–4 phương án (đúng ghi đầu, máy tự đảo) | { xep: [đáp án], kho: [các thẻ], ten, thuTu } | { cap: [[trái, phải], …] }.
    Mở rộng thành man (màn Mẹo mở lượt, mỗi câu một màn, màn xong), nhip là tên các lượt, Mẹo vào Sổ tay. */
 const ngan = s => { const t = String(s || '').replace(/\$|\*\*|:[a-z]+:/g, ''); return t.length > 42 ? t.slice(0, 40) + '…' : t; };
+/* Bài chứng minh (thầy duyệt làm thử 08/12/2026, Toán 7 Bài 14 c.g.c): lượt có hinh (tham số hình mẫu hinh-hoc), de (đề),
+   cm: [[khẳng định, lý do, [lý do nhiễu], giải thích khi sai], …] (dòng không có lý do như "AD là cạnh chung" thì để ''), nhieu: [dòng nhiễu].
+   Trong cau, chuỗi là câu máy tự sinh từ cm: 'mau' (Cherry giải mẫu từng dòng), 'lydo:k' (vì sao dòng k), 'thieu:k' (dòng k bị che),
+   'sai:k' (dòng k bị thay lý do sai, em tìm dòng sai), 'xep' (xếp cả bài, thêm một dòng nhiễu). k đếm từ 1.
+   Câu tự soạn [hỏi, đáp án, lý do, { hinh: true, de: true }] thì thêm hình, đề của lượt nếu cần. */
+const TRUONG_HOP = ['c.g.c', 'c.c.c', 'g.c.g'];
+const LY_DO_CHUNG = ['cạnh chung', 'hai góc đối đỉnh', 'hai cạnh tương ứng', 'hai góc tương ứng', 'tia phân giác', 'trung điểm'];
+const dongCm = d => d[1] ? `${d[0]} (${d[1]})` : d[0];
+function lyDoNhieu(d, k) {
+  if (Array.isArray(d[2]) && d[2].length) return d[2].slice(0, 2);
+  const dung = String(d[1] || '').toLowerCase();
+  const kho = TRUONG_HOP.includes(dung) ? TRUONG_HOP.filter(x => x !== dung) : LY_DO_CHUNG.filter(x => !dung.includes(x) && !x.includes(dung));
+  return [0, 1].map(i => kho[(k + i) % kho.length]);
+}
+function cauCm(l, spec, ctx, loi) {
+  const cm = l.cm || [], [kieu, so] = String(spec).split(':'), k = +so - 1, d = cm[k];
+  const can = (dk, m) => { if (!dk) loi.push(`lượt "${l.luot}": ${m}`); return dk; };
+  if (kieu === 'mau') return can(cm.length, "'mau' cần cm") && { loai: 'cmxem', ...ctx, cm };
+  if (kieu === 'xep') return can(cm.length, "'xep' cần cm") && { loai: 'xep', dong: true, ...ctx, hoi: 'Xếp các dòng chứng minh theo đúng thứ tự', xep: cm.map(dongCm), kho: [...cm.map(dongCm), ...(l.nhieu || []).slice(0, 1)], vi: (l.nhieu || [])[0] ? `Dòng “${l.nhieu[0]}” chưa có lý do, không dùng.` : undefined };
+  if (!can(d, `'${spec}': không có dòng ${so}`)) return null;
+  if (kieu === 'lydo') return can(d[1], `'${spec}': dòng ${so} không có lý do`) && { loai: 'cau', ...ctx, cm: cm.slice(0, k + 1).map((x, j) => j === k ? [x[0], x[1], 'hoi'] : x), hoi: `Vì sao ${d[0]}?`, pa: [d[1], ...lyDoNhieu(d, k)], vi: d[3] };
+  if (kieu === 'thieu') return can((l.nhieu || []).length, `'${spec}': cần nhieu (dòng nhiễu)`) && { loai: 'cau', ...ctx, cm: cm.map((x, j) => j === k ? [x[0], x[1], 'thieu'] : x), hoi: `Dòng ${so} là`, pa: [d[0], ...l.nhieu.slice(0, 2)], vi: d[3] || (d[1] ? `${d[0]} (${d[1]}).` : undefined) };
+  if (kieu === 'sai') {
+    if (!can(d[1], `'${spec}': dòng ${so} không có lý do để thay`)) return null;
+    const r = lyDoNhieu(d, k)[0], khac = cm.map((_, j) => j).filter(j => j !== k).slice(0, 2);
+    return { loai: 'cau', ...ctx, cm: cm.map((x, j) => j === k ? [x[0], r] : x), hoi: 'Dòng nào sai?', pa: [`Dòng ${so}`, ...khac.map(j => `Dòng ${j + 1}`)], vi: `${d[0]} vì ${d[1]}, không phải vì ${r}.` };
+  }
+  loi.push(`lượt "${l.luot}": không hiểu câu '${spec}' (có: mau, lydo:k, thieu:k, sai:k, xep)`);
+  return null;
+}
+function veHinh(src, loi, noi) {
+  const e = [], p = hinhHocFields(src, m => e.push(m));
+  if (e.length) { loi.push(...e.map(m => `${noi}: ${m}`)); return ''; }
+  return hinhHoc(p);
+}
 export function moRongGon(T) {
   if (!T || !Array.isArray(T.gon)) return T;
-  const the = { ...(T.the || {}) }, man = [];
+  const the = { ...(T.the || {}) }, man = [], hinh = {}, loi = [];
   T.gon.forEach((l, k) => {
-    const kk = 'meo' + (k + 1);
-    the[kk] = { nhan: 'Mẹo', tieu: l.luot, loi: [l.meo, ...(l.vd ? [l.vd] : [])] };
-    man.push({ luot: l.luot, ten: 'Mẹo: ' + l.luot, soTay: kk, lam: { loai: 'meo', meo: l.meo, vd: l.vd } });
+    const kk = 'meo' + (k + 1), dau = man.length;
+    if (l.hinh) { const v = veHinh(l.hinh, loi, `lượt "${l.luot}" hình`); if (v) hinh['h' + (k + 1)] = v; }
+    const ctx = { hinh: l.hinh ? 'h' + (k + 1) : undefined, de: l.de };
+    if (l.meo) {
+      the[kk] = { nhan: 'Mẹo', tieu: l.luot, loi: [l.meo, ...(l.vd ? [l.vd] : [])] };
+      man.push({ ten: 'Mẹo: ' + l.luot, soTay: kk, lam: { loai: 'meo', meo: l.meo, vd: l.vd } });
+    }
     (l.cau || []).forEach((c, j) => {
-      const [hoi, dap, vi] = Array.isArray(c) ? c : [], ten = `Câu ${k + 1}.${j + 1}: ${ngan(hoi)}`;
+      if (typeof c === 'string') { const lam = cauCm(l, c, ctx, loi); if (lam) man.push({ ten: `Câu ${k + 1}.${j + 1}: ${c}`, lam }); return; }
+      const [hoi, dap, vi, them] = Array.isArray(c) ? c : [], ten = `Câu ${k + 1}.${j + 1}: ${ngan(hoi)}`;
       const lam = Array.isArray(dap) ? { loai: 'cau', hoi, pa: dap, vi }
         : dap && dap.cap ? { loai: 'cap', hoi, cap: dap.cap, vi }
         : dap && dap.xep ? { loai: 'xep', hoi, ...dap, vi } : { loai: 'cau', hoi, pa: [], vi };
+      if (them && them.hinh) lam.hinh = ctx.hinh;
+      if (them && them.de) lam.de = ctx.de;
       man.push({ ten, lam });
     });
+    if (man.length > dau) man[dau].luot = l.luot; else loi.push(`lượt "${l.luot}": chưa có màn nào`);
   });
   man.push({ ten: 'Xong phần học', noi: [['khen', T.xong || 'Xong phần học rồi! Giờ cậu làm câu lấy sao nhé.']], lam: { loai: 'xong' } });
-  const { gon, xong, ...r } = T;
-  return { ...r, kieu: 'gon', nhip: T.gon.map(l => l.luot), the, man };
+  const { gon, xong, ...r } = T, ra = { ...r, kieu: 'gon', nhip: T.gon.map(l => l.luot), the, man };
+  if (Object.keys(hinh).length) ra.hinh = hinh;
+  Object.defineProperty(ra, 'loiGon', { value: loi, enumerable: false });
+  return ra;
 }
 
 // Số lần em trả lời trong một màn (chọn, ghép, điền một chỗ trống); bấm "Bước tiếp" ở màn mẫu không tính.
@@ -188,6 +240,7 @@ export function soatLy(d, ten) {
     for (const [kk, n] of Object.entries(T.the || {})) { chu(n.tieu, `${noi} the.${kk}.tieu`, loi); (n.loi || []).forEach(p => chu(p, `${noi} the.${kk}.loi`, loi)); if (n.sgk) chu(n.sgk, `${noi} the.${kk}.sgk`, loi); }
     for (const [kk, s] of Object.entries(T.tap || {})) if (!s.ten || !(s.pt || []).length) loi.push(`${noi} tap.${kk}: cần ten và pt`);
     for (const [kk, c] of Object.entries(T.can || {})) chu(c, `${noi} can.${kk}`, loi);
+    (T.loiGon || []).forEach(m => loi.push(`${noi} ${m}`));
     const man = T.man || [];
     if (!man.length) loi.push(`${noi}: chưa có màn nào`);
     man.forEach((s, j) => soatMan(T, s, `${noi} màn ${j + 1}`, loi));

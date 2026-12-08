@@ -59,6 +59,8 @@ test('bộ máy hiện chữ toán, biểu tượng, in đậm', async () => {
   assert.equal(btF(':dau: $∈ A$'), '[dau] <span class="bt-m">∈ <i>A</i></span>');
   assert.equal(btF('**thuộc** <b>'), '<b>thuộc</b> &lt;b&gt;');
   assert.equal(btF('Chào @ten!', 'An'), 'Chào An!');
+  assert.match(btF('$∠BAD = ∠CAD$'), /<span class="bt-hat"><i>B<\/i><i>A<\/i><i>D<\/i><\/span>/);
+  assert.match(btF('$△OAM$'), /△<i>O<\/i><i>A<\/i><i>M<\/i>/);
   assert.equal(btF('$‾a0b‾$'), '<span class="bt-m"><span class="bt-ol"><i>a</i>0<i>b</i></span></span>'); // số có gạch trên
   assert.equal(btF('[[$;$]]'), '<span class="bt-nw"><span class="bt-m">;</span></span>');
 });
@@ -82,4 +84,24 @@ test('kiểu gọn: mở rộng gon thành màn, soát đáp án', () => {
   const l = soatLy(d, 'x').join(' | ');
   assert.match(l, /"4" trong đáp án không có/);
   assert.match(l, /cần 2–4 đáp án/);
+});
+
+test('bài chứng minh: máy tự sinh câu từ các dòng cm', () => {
+  const T = moRongGon({ ten: 'X', gon: [{ luot: 'Một', hinh: 'diem=A(0,0),B(4,0),C(2,3); doan=AB,BC,CA',
+    de: 'Cho $△ABC$.', nhieu: ['$AB = BC$'],
+    cm: [['$AB = AC$', 'giả thiết', ['cạnh chung', 'hai góc đối đỉnh']], ['$AD$ là cạnh chung', ''], ['$△ABD = △ACD$', 'c.g.c']],
+    cau: ['mau', 'lydo:1', 'lydo:3', 'thieu:2', 'sai:1', 'xep', ['Câu tay', ['a', 'b'], 'vì', { hinh: true }]] }] });
+  const m = T.man.map(x => x.lam);
+  assert.deepEqual(m.map(x => x.loai), ['cmxem', 'cau', 'cau', 'cau', 'cau', 'xep', 'cau', 'xong']);
+  assert.match(T.hinh.h1, /<svg/);
+  assert.equal(m[0].hinh, 'h1');
+  assert.deepEqual(m[1].pa, ['giả thiết', 'cạnh chung', 'hai góc đối đỉnh']);
+  assert.equal(m[1].cm.length, 1); assert.equal(m[1].cm[0][2], 'hoi');
+  assert.equal(m[2].pa[0], 'c.g.c'); assert.ok(m[2].pa.includes('c.c.c'));
+  assert.equal(m[3].pa[0], '$AD$ là cạnh chung'); assert.equal(m[3].cm[1][2], 'thieu');
+  assert.equal(m[4].pa[0], 'Dòng 1'); assert.equal(m[4].cm[0][1], 'cạnh chung');
+  assert.deepEqual(m[5].xep, ['$AB = AC$ (giả thiết)', '$AD$ là cạnh chung', '$△ABD = △ACD$ (c.g.c)']);
+  assert.ok(m[5].kho.includes('$AB = BC$'));
+  assert.equal(m[6].hinh, 'h1'); assert.equal(m[6].de, undefined);
+  assert.deepEqual(soatLy({ bai: 'x', hocsinh: false, trams: { 1: T } }, 'x'), []);
 });
