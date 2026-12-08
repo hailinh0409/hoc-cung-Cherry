@@ -64,6 +64,7 @@ b .kh,.meo .kh{stroke-width:2.8}
 /* hình */
 .hinh{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:2px}
 .hinh svg{display:block;width:100%;height:auto;max-height:190px}
+.hinh.nho svg{max-height:130px}
 .hinh .c{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;fill:none}
 .hinh .g{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
 .hinh .t1{fill:color-mix(in srgb,var(--green) 22%,transparent)}
@@ -139,7 +140,7 @@ const g=(s,N)=>s.replace(/@([ABCD])/g,(_,c)=>N[c]);          // @A → tên th�
 const HINH=[{A:[42,100],B:[160,24],C:[288,100],D:[160,176],truc:100},
  {A:[165,14],B:[78,84],C:[165,186],D:[252,84]},
  {A:[288,100],B:[175,172],C:[42,100],D:[175,28]}];
-function veHinh(m,a,d){const P=HINH[m.h],N=m.N,cx=(P.A[0]+P.B[0]+P.C[0]+P.D[0])/4,cy=(P.A[1]+P.B[1]+P.C[1]+P.D[1])/4;
+function veHinh(m,a,d,nho){const P=HINH[m.h],N=m.N,cx=(P.A[0]+P.B[0]+P.C[0]+P.D[0])/4,cy=(P.A[1]+P.B[1]+P.C[1]+P.D[1])/4;
  const L=(u,v,c='c',x='')=>`<path class="${c}" d="M${P[u][0]} ${P[u][1]}L${P[v][0]} ${P[v][1]}" ${x}/>`;
  const gach=(u,v,k)=>{const [x1,y1]=P[u],[x2,y2]=P[v],mx=(x1+x2)/2,my=(y1+y2)/2,l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l,nx=-uy,ny=ux;let s='';
   for(let i=0;i<k;i++){const o=(i-(k-1)/2)*6;s+=`<path class="g" d="M${mx+ux*o-nx*7} ${my+uy*o-ny*7}L${mx+ux*o+nx*7} ${my+uy*o+ny*7}"/>`}return s};
@@ -152,7 +153,7 @@ function veHinh(m,a,d){const P=HINH[m.h],N=m.N,cx=(P.A[0]+P.B[0]+P.C[0]+P.D[0])/
  s+=L('A','C')+nhan('A')+nhan('C');
  if(m.loai==='canh'){const xong=xongHan();if(a.sel)s+=L(a.sel[0],a.sel[1],'sel'+(d?(S.ok?' ok':' bad'):''));if(xong&&!S.ok)s+=L(m.dung[0],m.dung[1],'sel ok');
   if(!d)for(const c of ['AB','BC','AD','DC','AC'])s+=L(c[0],c[1],'',`data-canh="${c}" role="button" aria-label="Cạnh ${N[c[0]]}${N[c[1]]}"`)}
- return `<div class="hinh">${s}</svg></div>`}
+ return `<div class="hinh${nho?' nho':''}">${s}</svg></div>`}
 
 /* ---------- bài chứng minh từ dữ liệu ---------- */
 function bai(N){const G=s=>g(s,N);return{
@@ -247,7 +248,8 @@ function veCM(m){const B=m.B,L=[[B.xet,0],...B.p.map(x=>[x,1]),[B.ket,0]];
   if(m.an===i-1)h=`<span class="an">……</span> ${md(t[1])}`;else if(m.hoiDong===i&&!S.ok)h=`${md(t[0])} <span class="hoi">(?)</span>`;else h=md(dong(t));
   return `<div class="d${x[1]?' vao':''}">${h}</div>`}).join('')}</div>`}
 function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';
- if(m.loai!=='xep'&&m.loai!=='chu')h+=veHinh(m,a,d);else h+=`<div class="de">${md(m.B.de)}</div>`;
+ if(m.loai==='xep'||m.loai==='chu')h+=`<div class="de">${md(m.B.de)}</div>`;
+ h+=veHinh(m,a,d,m.loai==='xep'||m.loai==='chu');
  if(m.loai==='lat')h+=`<button class="nbt" id="lat" ${a.lat?'disabled':''}>${a.lat?'Đã lật':'Lật qua '+m.N.A+m.N.C}</button>`;
  if(m.cm||m.an!=null)h+=veCM(m);
  if(m.loai==='nhieu')h+=`<div class="opts">${a.ord.map((k,i)=>{let c=a.chon.has(k)?' sel':'';if(d){const dg=m.dung.includes(k);c=a.chon.has(k)?(dg?' good':' bad'):dg&&xong?' miss':''}return `<button class="opt${c}" data-m="${k}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
