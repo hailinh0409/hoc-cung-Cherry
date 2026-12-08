@@ -132,6 +132,23 @@ Lấy Toán 6 Bài 1 Trạm 2 (đang làm thử kiểu gọn) làm ví dụ:
 - `meoTrong`: Mẹo viết lại với một chỗ `___`; chữ bị che phải có trong `meo`. Không ghi thì máy tự che từ in đậm đầu tiên.
 - Kiểu điền `{ dien: '2' }` hiện chưa có trong kiểu gọn; cần thêm (đã có ở câu `exfb`, chỉ cần nối vào).
 
+## 9b. Bản thử: mỗi khối một kiểu bài (thầy giao 08/12/2026)
+
+Thầy yêu cầu làm thử trên artifact trước khi đưa vào app, giao diện tối giản, mỗi màn từ trên xuống: **1. thanh tiến trình · 2. Cherry và bóng thoại · 3. phần thao tác · 4. nút điều hướng.** Bản thử: [thu-hai-nhip/index.html](thu-hai-nhip/index.html) (ảnh Cherry lấy từ `hoc-cung-cherry/public/cherry/`).
+
+| Lớp | Kiểu bài (nguyên mẫu) | Trạm | Việc em làm |
+|---|---|---|---|
+| 6 | Khái niệm (D) | Bài 1: Viết tập hợp bằng cách liệt kê | Xếp thẻ vào ngoặc nhọn, điền số phần tử |
+| 7 | Hình học (C) | Bài 8: Hai góc đối đỉnh | Chạm góc trên hình, tính góc |
+| 8 | Quy tắc biến đổi (B) | Bài 6: Bình phương của một tổng | Điền hệ số, xếp các bước khai triển |
+| 9 | Bài toán thực tế (A) | Bài 3: Lập hệ phương trình từ đề bài | Chạm câu trong đề, ghép thẻ thành phương trình |
+
+Cách trình bày trong bản thử:
+- **Thanh tiến trình** chia ba đoạn: Thử sức · Học · Làm lại. Em qua Thử sức thì hai đoạn sau gạch chéo (bỏ qua).
+- **Bóng thoại của Cherry là chỗ duy nhất có lời**: câu hỏi, lời khen, đáp án kèm lý do khi sai. Không có dải kết quả riêng; Cherry đổi nét mặt theo đúng, sai.
+- **Phần thao tác** chỉ có thứ để chạm: hình, thẻ, ô trống với bàn phím số riêng (không bật bàn phím điện thoại che màn), phương án. Mẹo là một dải vàng một dòng, chỉ hiện ở câu cần.
+- **Một nút duy nhất** ở đáy: Kiểm tra → Tiếp tục (xanh khi đúng, đỏ khi sai). Màn quyết định sau Thử sức có thêm một nút chữ "Vẫn muốn học".
+
 ## 10. Đo xem có hiệu quả không
 
 Thử trên 1–2 lớp trong 2 tuần, chỉ bật cho lớp 6 Chương 1. So với trước khi đổi:

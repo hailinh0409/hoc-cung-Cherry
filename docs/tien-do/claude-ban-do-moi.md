@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/ban-do-moi` · PR: xem PR nháp cùng tên nhánh
 - Người đang làm: Claude · Cập nhật lần cuối: 08/12/2026
-- Trạng thái: xong bản thiết kế, chờ thầy duyệt (chưa sửa mã app)
+- Trạng thái: xong bản thiết kế và bản thử artifact, chờ thầy duyệt (chưa sửa mã app)
 
 ## Bắt đầu từ đâu
 Đọc `docs/ban-do-tram/thiet-ke-tram-hai-nhip.md`. Mới có bản thiết kế; thầy chốt 3 câu ở mục 11 rồi mới làm các bước ở mục 12.
@@ -11,16 +11,18 @@
 Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao cho vừa có thể giúp các em học khá ôn lại bài, vừa có thể giúp các em học lực yếu và trung bình hiểu bài và tự làm được bài. Nguyên tắc thiết kế bài phải ngắn gọn và tối giản, mỗi màn học phải cho học sinh một việc cụ thể để làm, không để học sinh bấm bừa cho qua. Thiết kế phải dựa trên các căn cứ khoa học sư phạm. Nhớ rằng dạy lý thuyết trên app là một điều cực kỳ chán, các em thường có xu hướng lười đọc và lướt cho qua."
 
 ## Quyết định đã chốt với thầy
-- (chưa có; chờ 3 câu ở mục 11 của bản thiết kế)
+- 08/12/2026: mỗi khối chọn 1 kiểu bài, làm thử trên artifact trước khi chạy trên app. Màn tối giản, từ trên xuống: 1. thanh tiến trình · 2. Cherry + bóng thoại · 3. phần thao tác · 4. nút điều hướng.
+- Còn chờ 3 câu ở mục 11 của bản thiết kế.
 
 ## Đã xong (đã commit)
 - [x] Bản thiết kế — `docs/ban-do-tram/thiet-ke-tram-hai-nhip.md`
+- [x] Bản thử 4 khối (lớp 6 khái niệm, 7 hình học, 8 quy tắc biến đổi, 9 bài toán thực tế) — `docs/ban-do-tram/thu-hai-nhip/index.html`; đã đăng artifact https://claude.ai/artifact/1xL5AM3QTWw6kqSAu325MX (ảnh Cherry đăng kèm ở `cherry/*.webp`, lấy từ `hoc-cung-cherry/public/cherry/`)
 
 ## Đang làm dở
 - Không có.
 
 ## Việc tiếp theo
-Thầy chốt mục 11. Sau đó làm bước 1–2 ở mục 12 trên Toán 6 Bài 1 (dựa trên kiểu gọn PR #148), rồi học thử ba kiểu em.
+Thầy bấm thử artifact (mỗi lớp hai lượt: làm đúng hết, cố tình làm sai) và chốt mục 11. Sau đó làm bước 1–2 ở mục 12 trên Toán 6 Bài 1 (dựa trên kiểu gọn PR #148), rồi học thử ba kiểu em.
 
 ## Còn lại
 - [ ] Các bước 1–6 ở mục 12 của bản thiết kế
@@ -35,7 +37,7 @@ Thầy chốt mục 11. Sau đó làm bước 1–2 ở mục 12 trên Toán 6 B
 - `docs/cham-phan-tram/ke-hoach.md` (PR #141, chấm sao theo phần trăm)
 
 ## Cách kiểm tra
-Chưa có mã. Khi làm: chạy thử cỡ 390×844, ba lượt: làm đúng hết (phải bỏ qua phần học), sai vài câu (phải học rồi khép vòng), bấm bừa thật nhanh (phải bị dừng lại).
+Bản thử: mở `thu-hai-nhip/index.html` qua máy chủ tĩnh (cần thư mục `cherry/` cạnh trang). Đã chạy cả 4 lớp theo đường làm sai (có nhắc bấm vội, câu sai quay lại, làm lại cuối trạm) và đường làm đúng hết (bỏ qua phần học); không lỗi. Khi làm: chạy thử cỡ 390×844, ba lượt: làm đúng hết (phải bỏ qua phần học), sai vài câu (phải học rồi khép vòng), bấm bừa thật nhanh (phải bị dừng lại).
 
 ## Lưu ý cho người tiếp quản
 - Không thêm loại màn mới; chỉ thêm trường `thu`, `meoTrong` và kiểu điền `{ dien }` vào kiểu gọn.
