@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bản đồ lưới ô</title>
-<meta name="claude:search" content="Bản thử màn bản đồ học Toán 7 dạng lưới ô như màn chọn màn của game: mỗi phần một trang vuốt ngang, mỗi nhóm trạm một hàng ô có sao và rương, ô kế tiếp nổi bật, ô chưa tới bị khóa, có nút Vượt và Vượt phần.">
+<meta name="claude:search" content="Bản thử màn bản đồ học Toán 7 dạng lưới ô như màn chọn màn của game: mỗi phần một trang vuốt ngang tô màu theo phân môn, mỗi bài một hàng ô có sao và rương, hàng Ôn tập, ô Thử thách cuối phần, mục lục cả năm chia học kì, ô kế tiếp nổi bật, ô chưa tới bị khóa, có nút Vượt và Vượt phần.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +94,30 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes noi{30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.96)}}
 @keyframes rung{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){.o.nay .k,.o.moi .k,.o.rung .k{animation:none}.sheet,.toast{transition:none}}
+/* đầu trang theo màu phân môn */
+.head{background:var(--hc,var(--green));box-shadow:0 4px 0 var(--hd,var(--green2))}
+.ht{border:0;background:#ffffff1f;border-radius:14px;color:#fff;padding:3px 8px}
+.nb.nho{width:34px;height:30px;border-radius:10px}.nb.nho svg{width:18px;height:18px}
+.sp{flex:1}
+.vc{color:var(--hd,var(--green2))}
+/* hàng Ôn tập (Luyện tập chung) */
+.bai.lt{background:light-dark(#f3f0ff,#251f45);border-color:light-dark(#d9d2ff,#3b3370)}
+.o.lt.xong .k,.o.lt.vuot .k{background:radial-gradient(circle at 35% 28%,#d8d0ff,#8d7bff);color:#2a1f73;box-shadow:inset 0 -6px 0 #6a57e0,0 4px 0 #0001}
+/* Thử thách cuối phần */
+.boss{display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:14px 16px;text-align:left;color:#fff;background:linear-gradient(135deg,#8d7bff,#6a57e0);box-shadow:inset 0 -6px 0 #4c3bc0,0 5px 0 #0002}
+.boss.on{background:linear-gradient(135deg,#ffd24d,#f2b705);color:#5a3a00;box-shadow:inset 0 -6px 0 #c99a08,0 5px 0 #0002}
+.boss .bi{width:46px;height:46px;border-radius:14px;background:#ffffff33;display:grid;place-items:center;flex:none}.boss .bi svg{width:28px;height:28px}
+.boss b{display:block;font-size:18px;font-weight:900}.boss small{font-size:13px;opacity:.9}
+/* mục lục */
+.sheet.cao{max-height:86%;overflow-y:auto;gap:8px}
+.hk{font-size:13px;font-weight:900;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+.ml{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-left:6px solid var(--hc);background:var(--page);border-radius:14px;padding:8px 10px;text-align:left}
+.ml.nay{border-color:var(--red);border-left-color:var(--hc);box-shadow:0 0 0 3px #ef3b5522}
+.ml.khoa{opacity:.6}
+.mn{width:30px;height:30px;border-radius:10px;background:var(--hc);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.mt{flex:1;display:flex;flex-direction:column;gap:3px}.mt b{font-size:15px;line-height:1.2}.mt small{font-size:12px;color:var(--mute)}
+.mt .bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.mt .bar i{display:block;height:100%;background:var(--gold)}
+.ms{font-weight:900;color:var(--gold2);white-space:nowrap}.ms small{color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
@@ -106,96 +130,100 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </div>
 <script>
 {
-/* ---------- dữ liệu thật: Toán 7, khung trạm (docs/ban-do-tram/khung-tram/k7.md) ---------- */
-const CH=[
- {ten:'Số thực',so:'2',bai:[
-  {so:5,ten:'Làm quen với số thập phân vô hạn tuần hoàn',k:'K2',tram:[['Viết phân số thành số thập phân','Chia tử cho mẫu, nhận ra hữu hạn hay vô hạn'],['Nhận ra chu kì','Tìm chu kì và viết gọn bằng dấu ngoặc'],['Làm tròn số thập phân vô hạn','Làm tròn đến hàng cho trước']]},
-  {so:6,ten:'Số vô tỉ. Căn bậc hai số học',k:'K1',tram:[['Nhận ra số vô tỉ','Phân biệt thập phân vô hạn tuần hoàn và không tuần hoàn'],['Tìm căn bậc hai số học','Tìm √a của số chính phương, biết √a ≥ 0'],['Tính căn bậc hai bằng máy tính','Bấm máy và làm tròn kết quả'],['Ước lượng căn bậc hai','Kẹp √a giữa hai số nguyên liên tiếp']]},
-  {so:7,ten:'Tập hợp các số thực',k:'K1',tram:[['Phân loại số thực','Xếp số vào ℕ, ℤ, ℚ, số vô tỉ, ℝ'],['So sánh và sắp xếp số thực','So sánh số hữu tỉ với số vô tỉ'],['Tìm giá trị tuyệt đối','Tính |x| và tìm x khi biết |x|'],['Làm tròn theo độ chính xác','Làm tròn với độ chính xác cho trước']]}]},
- {ten:'Góc và đường thẳng song song',so:'3',bai:[
-  {so:8,ten:'Góc ở vị trí đặc biệt. Tia phân giác',k:'K6',tram:[['Nhận ra hai góc kề bù','Dùng tổng 180° để tính góc còn lại'],['Nhận ra hai góc đối đỉnh','Dùng tính chất hai góc đối đỉnh bằng nhau'],['Nhận ra tia phân giác','Kiểm tra tia nằm giữa và chia đôi góc'],['Vẽ tia phân giác','Sắp đúng các bước vẽ']]},
-  {so:9,ten:'Hai đường thẳng song song và dấu hiệu nhận biết',k:'K6',tram:[['Gọi tên các cặp góc','Chỉ ra cặp góc so le trong, đồng vị'],['Dùng dấu hiệu so le trong, đồng vị','Kết luận hai đường thẳng song song'],['Vẽ đường thẳng song song','Sắp đúng các bước vẽ bằng ê ke']]},
-  {so:10,ten:'Tiên đề Euclid. Tính chất hai đường thẳng song song',k:'K6',tram:[['Hiểu tiên đề Euclid','Qua một điểm chỉ có một đường song song'],['Dùng tính chất góc khi có song song','Suy ra góc so le trong, đồng vị bằng nhau'],['Tính góc khi có hai đường song song','Kết hợp với kề bù, đối đỉnh'],['Song song, vuông góc bắc cầu','Cùng song song hoặc cùng vuông góc với đường thứ ba']]},
-  {so:11,ten:'Định lí và chứng minh định lí',k:'K7',tram:[['Tách giả thiết và kết luận','Viết định lí dạng "Nếu… thì…"'],['Viết GT, KL bằng kí hiệu','Ghi GT, KL cho hình vẽ'],['Sắp xếp các bước chứng minh','Xếp lập luận có căn cứ']]}]},
- {ten:'Tam giác bằng nhau',so:'4',bai:[
-  {so:12,ten:'Tổng các góc trong một tam giác',k:'K6',tram:[['Tính góc thứ ba khi biết hai góc','Dùng tổng ba góc bằng 180°'],['Tính góc nhọn trong tam giác vuông','Hai góc nhọn cộng lại 90°'],['Phân loại tam giác theo góc','Nhọn, vuông, tù từ số đo góc']]},
-  {so:13,ten:'Hai tam giác bằng nhau. Trường hợp c.c.c',k:'K7',tram:[['Tìm phần tương ứng','Cặp đỉnh, cạnh, góc tương ứng'],['Viết kí hiệu đúng thứ tự','ΔABC = ΔMNP, đỉnh tương ứng cùng vị trí'],['Suy ra cạnh, góc từ kí hiệu','Không cần hình'],['Nhận đủ 3 cặp cạnh bằng nhau','Kể cả cạnh chung'],['Trình bày chứng minh c.c.c','"Xét… có… Do đó…"'],['Suy ra hai góc bằng nhau','Từ hai tam giác bằng nhau']]},
-  {so:14,ten:'Trường hợp c.g.c và g.c.g',k:'K7',tram:[['Nhận ra góc xen giữa','Góc tạo bởi hai cạnh đã cho'],['Dùng trường hợp c.g.c','Đủ hai cạnh và góc xen giữa'],['Nhận ra cạnh và hai góc kề','Hai góc kề với một cạnh'],['Dùng trường hợp g.c.g','Đủ một cạnh và hai góc kề'],['Chọn đúng trường hợp','c.c.c, c.g.c hay g.c.g']]},
-  {so:15,ten:'Các trường hợp bằng nhau của tam giác vuông',k:'K7',tram:[['Cạnh huyền, cạnh góc vuông','Chỉ đúng các cạnh'],['Dùng hai cạnh góc vuông','Chứng minh hai tam giác vuông bằng nhau'],['Cạnh góc vuông và góc nhọn kề','Chứng minh'],['Cạnh huyền – góc nhọn','Chứng minh'],['Cạnh huyền – cạnh góc vuông','Chứng minh']]},
-  {so:16,ten:'Tam giác cân. Đường trung trực',k:'K6',tram:[['Nhận biết tam giác cân','Cạnh bên, cạnh đáy, góc ở đỉnh, góc ở đáy'],['Tính góc trong tam giác cân','Hai góc ở đáy bằng nhau'],['Chứng minh tam giác cân','Hai cạnh hoặc hai góc bằng nhau'],['Nhận ra đường trung trực','Vuông góc tại trung điểm'],['Dùng tính chất đường trung trực','Cách đều hai đầu mút']]}]}];
-const KTEN={K1:'Khái niệm – nhận dạng',K2:'Tính với số',K6:'Tính chất hình',K7:'Chứng minh hình'};
+/* ---------- dữ liệu thật Toán 7: tên gọn của app (TEN_GON), thứ tự CURR, trạm theo khung trạm k7.md ----------
+   Hàng "Ôn tập" là Luyện tập chung; khung trạm chưa có trạm riêng cho hàng này nên bản thử tạm đặt 2 ô. */
+const CH=[{"ten": "Số hữu tỉ", "m": "dai-so", "hk": 1, "h": [{"ten": "Số hữu tỉ và trục số", "tram": [["Nhận ra số hữu tỉ", "Nhận ra số viết được dạng a/b, dùng kí hiệu ℚ"], ["Biểu diễn số hữu tỉ trên trục số", "Chia đơn vị đúng phần và đặt điểm"], ["Tìm số đối của số hữu tỉ", "Viết số đối, kể cả số thập phân và phân số âm"], ["So sánh hai số hữu tỉ", "Đưa về cùng dạng rồi so sánh"]]}, {"ten": "Bốn phép tính với số hữu tỉ", "tram": [["Cộng, trừ số hữu tỉ", "Đưa về phân số cùng mẫu hoặc số thập phân rồi tính"], ["Nhân, chia số hữu tỉ", "Nhân với nghịch đảo, xác định dấu kết quả"], ["Tính hợp lí với số hữu tỉ", "Dùng giao hoán, kết hợp, phân phối"], ["Giải bài toán thực tiễn với số hữu tỉ", "Lập phép tính từ tình huống"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}, {"ten": "Lũy thừa của số hữu tỉ", "tram": [["Tính lũy thừa của số hữu tỉ", "Chú ý dấu khi cơ số âm, số mũ chẵn lẻ"], ["Nhân, chia hai lũy thừa cùng cơ số", "Cộng, trừ số mũ"], ["Tính lũy thừa của lũy thừa", "Nhân hai số mũ"], ["Rút gọn biểu thức có lũy thừa", "Đưa về cùng cơ số rồi tính"]]}, {"ten": "Thứ tự phép tính và chuyển vế", "tram": [["Tính đúng thứ tự trong ℚ", "Lũy thừa, nhân chia, cộng trừ, ngoặc"], ["Bỏ dấu ngoặc với số hữu tỉ", "Đổi dấu khi trước ngoặc có dấu trừ"], ["Hiểu tính chất của đẳng thức", "Thêm, bớt cùng một số ở hai vế"], ["Chuyển vế, đổi dấu", "Chuyển một số hạng sang vế kia và đổi dấu"], ["Tìm x bằng quy tắc chuyển vế", "Tìm x với số thập phân, phân số, số âm"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Số thực", "m": "dai-so", "hk": 1, "h": [{"ten": "Số thập phân vô hạn tuần hoàn", "tram": [["Viết phân số thành số thập phân", "Chia tử cho mẫu, nhận ra hữu hạn hay vô hạn"], ["Nhận ra chu kì", "Tìm chu kì và viết gọn bằng dấu ngoặc"], ["Làm tròn số thập phân vô hạn", "Làm tròn đến hàng cho trước"]]}, {"ten": "Số vô tỉ và căn bậc hai", "tram": [["Nhận ra số vô tỉ", "Phân biệt số thập phân vô hạn tuần hoàn và không tuần hoàn"], ["Tìm căn bậc hai số học", "Tìm √a của số chính phương, biết √a ≥ 0"], ["Tính căn bậc hai bằng máy tính", "Bấm máy và làm tròn kết quả"], ["Ước lượng căn bậc hai", "Kẹp √a giữa hai số nguyên liên tiếp"]]}, {"ten": "Số thực và trục số", "tram": [["Phân loại số thực", "Xếp số vào ℕ, ℤ, ℚ, số vô tỉ, ℝ"], ["So sánh và sắp xếp số thực", "So sánh số hữu tỉ với số vô tỉ"], ["Tìm giá trị tuyệt đối", "Tính |x| và tìm x khi biết |x|"], ["Làm tròn theo độ chính xác", "Làm tròn số thực với độ chính xác cho trước"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Đường thẳng song song", "m": "hinh-hoc", "hk": 1, "h": [{"ten": "Góc kề bù, đối đỉnh, tia phân giác", "tram": [["Nhận ra hai góc kề bù", "Dùng tổng 180° để tính góc còn lại"], ["Nhận ra hai góc đối đỉnh", "Dùng tính chất hai góc đối đỉnh bằng nhau"], ["Nhận ra tia phân giác", "Kiểm tra tia nằm giữa và chia đôi góc"], ["Vẽ tia phân giác", "Sắp đúng các bước vẽ bằng thước đo góc hoặc gấp giấy"]]}, {"ten": "Nhận biết hai đường thẳng song song", "tram": [["Gọi tên các cặp góc", "Chỉ ra cặp góc so le trong, đồng vị"], ["Dùng dấu hiệu so le trong, đồng vị", "Kết luận hai đường thẳng song song"], ["Vẽ đường thẳng song song", "Sắp đúng các bước vẽ bằng ê ke"]]}, {"ten": "Tiên đề Euclid và tính chất song song", "tram": [["Hiểu tiên đề Euclid", "Qua một điểm ngoài đường thẳng chỉ có một đường song song"], ["Dùng tính chất góc khi có song song", "Suy ra góc so le trong, đồng vị bằng nhau"], ["Tính góc khi có hai đường song song", "Kết hợp với kề bù, đối đỉnh"], ["Nhận ra song song, vuông góc bắc cầu", "Hai đường cùng song song hoặc cùng vuông góc với đường thứ ba"]]}, {"ten": "Định lí và chứng minh", "tram": [["Tách giả thiết và kết luận", "Viết định lí dạng \"Nếu… thì…\""], ["Viết giả thiết, kết luận bằng kí hiệu", "Ghi GT, KL cho hình vẽ"], ["Sắp xếp các bước chứng minh", "Xếp lập luận có căn cứ thành lời chứng minh"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Tam giác bằng nhau", "m": "hinh-hoc", "hk": 1, "h": [{"ten": "Tổng ba góc của tam giác", "tram": [["Tính góc thứ ba khi biết hai góc", "Dùng tổng ba góc bằng 180°"], ["Tính góc nhọn trong tam giác vuông", "Dùng tổng hai góc nhọn bằng 90°"], ["Phân loại tam giác theo góc", "Nhận ra tam giác nhọn, vuông, tù từ số đo góc"]]}, {"ten": "Bằng nhau: cạnh – cạnh – cạnh", "tram": [["Tìm phần tương ứng", "Chỉ ra cặp đỉnh, cạnh, góc tương ứng của hai tam giác chồng khít"], ["Viết kí hiệu đúng thứ tự", "Viết ΔABC = ΔMNP với các đỉnh tương ứng đứng cùng vị trí"], ["Suy ra cạnh, góc từ kí hiệu", "Từ ΔABC = ΔDEF suy ra cạnh, góc bằng nhau mà không cần hình"], ["Nhận đủ 3 cặp cạnh bằng nhau", "Tìm đủ 3 cặp cạnh, kể cả cạnh chung, để dùng c.c.c"], ["Trình bày chứng minh c.c.c", "Viết \"Xét… có… Do đó… (c.c.c)\" đúng thứ tự"], ["Suy ra hai góc bằng nhau", "Từ hai tam giác bằng nhau suy ra hai góc tương ứng bằng nhau"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}, {"ten": "Cạnh – góc – cạnh, góc – cạnh – góc", "tram": [["Nhận ra góc xen giữa hai cạnh", "Chỉ ra góc tạo bởi hai cạnh đã cho"], ["Dùng trường hợp c.g.c", "Kiểm tra đủ hai cạnh và góc xen giữa"], ["Nhận ra cạnh và hai góc kề", "Chỉ ra hai góc kề với một cạnh"], ["Dùng trường hợp g.c.g", "Kiểm tra đủ một cạnh và hai góc kề"], ["Chọn đúng trường hợp bằng nhau", "Chọn c.c.c, c.g.c hay g.c.g theo dữ kiện và trình bày"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}, {"ten": "Tam giác vuông bằng nhau", "tram": [["Gọi tên cạnh huyền, cạnh góc vuông", "Chỉ đúng các cạnh của tam giác vuông"], ["Dùng hai cạnh góc vuông", "Chứng minh hai tam giác vuông bằng nhau từ hai cạnh góc vuông"], ["Dùng cạnh góc vuông và góc nhọn kề", "Chứng minh từ một cạnh góc vuông và góc nhọn kề"], ["Dùng cạnh huyền – góc nhọn", "Chứng minh từ cạnh huyền và một góc nhọn"], ["Dùng cạnh huyền – cạnh góc vuông", "Chứng minh từ cạnh huyền và một cạnh góc vuông"]]}, {"ten": "Tam giác cân và đường trung trực", "tram": [["Nhận biết tam giác cân", "Chỉ ra cạnh bên, cạnh đáy, góc ở đỉnh, góc ở đáy"], ["Tính góc trong tam giác cân", "Dùng hai góc ở đáy bằng nhau"], ["Chứng minh tam giác cân", "Chỉ ra hai cạnh hoặc hai góc bằng nhau"], ["Nhận ra đường trung trực", "Kiểm tra vuông góc tại trung điểm"], ["Dùng tính chất đường trung trực", "Điểm trên trung trực cách đều hai đầu mút"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Đọc và vẽ biểu đồ", "m": "thong-ke", "hk": 1, "h": [{"ten": "Thu thập, phân loại dữ liệu", "tram": [["Phân loại dữ liệu", "Phân biệt dữ liệu định tính, định lượng"], ["Chọn cách thu thập dữ liệu", "Chọn nguồn và cách thu thập phù hợp"], ["Đánh giá tính đại diện", "Nhận ra mẫu khảo sát có đại diện cho cả nhóm không"]]}, {"ten": "Biểu đồ quạt tròn", "tram": [["Đọc biểu đồ hình quạt tròn", "Đọc tỉ lệ phần trăm của từng phần"], ["Tính số lượng từ tỉ lệ phần trăm", "Đổi phần trăm thành số lượng"], ["Hoàn thiện biểu đồ hình quạt", "Điền số liệu còn thiếu cho biểu đồ"], ["Rút ra nhận xét từ biểu đồ", "So sánh các phần, tìm phần lớn nhất"]]}, {"ten": "Biểu đồ đoạn thẳng", "tram": [["Đọc biểu đồ đoạn thẳng", "Đọc giá trị ở từng mốc"], ["Vẽ biểu đồ đoạn thẳng", "Sắp đúng các bước vẽ từ bảng số liệu"], ["Nhận ra xu hướng tăng, giảm", "Mô tả thay đổi theo thời gian"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Tỉ lệ thức, tỉ lệ thuận – nghịch", "m": "dai-so", "hk": 2, "h": [{"ten": "Tỉ lệ thức", "tram": [["Nhận ra tỉ lệ thức", "Kiểm tra hai tỉ số có bằng nhau không"], ["Dùng tính chất tích chéo", "Từ a/b = c/d suy ra a·d = b·c"], ["Lập tỉ lệ thức từ đẳng thức tích", "Lập các tỉ lệ thức từ a·d = b·c"], ["Tìm số hạng chưa biết", "Tìm x trong tỉ lệ thức"]]}, {"ten": "Dãy tỉ số bằng nhau", "tram": [["Dùng tính chất dãy tỉ số bằng nhau", "Cộng, trừ tử và mẫu của các tỉ số bằng nhau"], ["Tìm hai số biết tổng và tỉ số", "Đặt dãy tỉ số và giải"], ["Chia một số thành các phần tỉ lệ", "Chia tiền, chia việc theo tỉ lệ"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}, {"ten": "Tỉ lệ thuận", "tram": [["Nhận ra hai đại lượng tỉ lệ thuận", "Kiểm tra thương không đổi, tìm hệ số tỉ lệ"], ["Tính giá trị tương ứng", "Dùng y = kx để tìm giá trị còn thiếu"], ["Giải bài toán tỉ lệ thuận", "Giải bài toán mua hàng, chia theo tỉ lệ thuận"]]}, {"ten": "Tỉ lệ nghịch", "tram": [["Nhận ra hai đại lượng tỉ lệ nghịch", "Kiểm tra tích không đổi, tìm hệ số tỉ lệ"], ["Tính giá trị tương ứng", "Dùng x·y = a để tìm giá trị còn thiếu"], ["Phân biệt tỉ lệ thuận và tỉ lệ nghịch", "Chọn đúng loại trong tình huống"], ["Giải bài toán tỉ lệ nghịch", "Giải bài toán năng suất, vận tốc, thời gian"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Đa thức một biến", "m": "dai-so", "hk": 2, "h": [{"ten": "Biểu thức đại số", "tram": [["Nhận ra biểu thức số, biểu thức đại số", "Chỉ ra biến trong biểu thức"], ["Viết biểu thức từ lời", "Viết biểu thức cho chu vi, giá tiền, quãng đường"], ["Tính giá trị biểu thức đại số", "Thay số đúng chỗ, chú ý dấu và ngoặc"]]}, {"ten": "Đa thức một biến", "tram": [["Nhận ra đơn thức, đa thức một biến", "Chỉ ra các hạng tử"], ["Thu gọn và sắp xếp đa thức", "Cộng hạng tử cùng bậc, sắp theo lũy thừa giảm dần"], ["Tìm bậc và các hệ số", "Xác định bậc, hệ số cao nhất, hệ số tự do"], ["Kiểm tra nghiệm của đa thức", "Thay số và xem giá trị có bằng 0 không"]]}, {"ten": "Cộng, trừ đa thức", "tram": [["Cộng hai đa thức", "Cộng các hạng tử cùng bậc"], ["Trừ hai đa thức", "Đổi dấu mọi hạng tử của đa thức trừ"], ["Cộng, trừ theo cột dọc", "Đặt các hạng tử cùng bậc thẳng cột"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}, {"ten": "Nhân đa thức", "tram": [["Nhân đơn thức với đa thức", "Nhân với từng hạng tử, cộng số mũ"], ["Nhân đa thức với đa thức", "Nhân từng hạng tử rồi thu gọn"], ["Rút gọn biểu thức có phép nhân", "Nhân rồi thu gọn, tính giá trị"]]}, {"ten": "Chia đa thức", "tram": [["Chia đơn thức cho đơn thức", "Chia hệ số, trừ số mũ"], ["Chia đa thức cho đơn thức", "Chia từng hạng tử"], ["Chia đa thức cho đa thức theo cột", "Sắp đúng các bước đặt phép chia"], ["Tìm thương và dư", "Viết A = B·Q + R"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Biến cố và xác suất", "m": "thong-ke", "hk": 2, "h": [{"ten": "Biến cố", "tram": [["Nhận ra biến cố", "Chỉ ra biến cố gắn với một phép thử đơn giản"], ["Phân loại biến cố", "Nhận ra biến cố chắc chắn, không thể, ngẫu nhiên"], ["So sánh khả năng xảy ra", "Biến cố nào dễ xảy ra hơn"]]}, {"ten": "Xác suất của biến cố", "tram": [["Hiểu xác suất là số từ 0 đến 1", "Gán 0, 1 cho biến cố không thể, chắc chắn"], ["Tính xác suất khi các kết quả đồng khả năng", "Đồng xu, xúc xắc, rút thẻ"], ["So sánh xác suất của các biến cố", "Xếp biến cố theo khả năng xảy ra"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Cạnh, góc và các đường trong tam giác", "m": "hinh-hoc", "hk": 2, "h": [{"ten": "Góc và cạnh đối diện", "tram": [["Chỉ ra cạnh đối diện, góc đối diện", "Ghép đúng góc với cạnh đối diện"], ["So sánh góc từ cạnh", "Cạnh lớn hơn thì góc đối diện lớn hơn"], ["So sánh cạnh từ góc", "Góc lớn hơn thì cạnh đối diện lớn hơn"]]}, {"ten": "Đường vuông góc, đường xiên", "tram": [["Nhận ra đường vuông góc, đường xiên", "Chỉ ra chân đường vuông góc, hình chiếu"], ["So sánh đường vuông góc và đường xiên", "Đường vuông góc ngắn nhất"], ["Tìm khoảng cách từ điểm đến đường thẳng", "Chọn đúng đoạn vuông góc"]]}, {"ten": "Bất đẳng thức tam giác", "tram": [["Dùng bất đẳng thức tam giác", "Kiểm tra ba độ dài có lập được tam giác"], ["Tìm khoảng của cạnh thứ ba", "Hiệu < cạnh thứ ba < tổng"], ["Giải bài toán khoảng cách", "Vận dụng bất đẳng thức tam giác trong thực tiễn"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}, {"ten": "Trung tuyến, phân giác đồng quy", "tram": [["Nhận ra đường trung tuyến", "Nối đỉnh với trung điểm cạnh đối diện"], ["Dùng tính chất trọng tâm", "Trọng tâm cách đỉnh 2/3 trung tuyến"], ["Nhận ra đường phân giác của tam giác", "Phân giác của một góc trong tam giác"], ["Dùng điểm cách đều ba cạnh", "Giao ba phân giác cách đều ba cạnh"]]}, {"ten": "Trung trực, đường cao đồng quy", "tram": [["Nhận ra đường trung trực của tam giác", "Trung trực của các cạnh"], ["Dùng điểm cách đều ba đỉnh", "Giao ba trung trực cách đều ba đỉnh"], ["Nhận ra đường cao, trực tâm", "Vẽ đường cao, xác định trực tâm"], ["Phân biệt bốn đường đặc biệt", "Chọn đúng tên đường và điểm đồng quy"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}, {"ten": "Hình hộp và lăng trụ đứng", "m": "hinh-hoc", "hk": 2, "h": [{"ten": "Hình hộp chữ nhật và hình lập phương", "tram": [["Mô tả hình hộp chữ nhật, hình lập phương", "Đếm đỉnh, cạnh, mặt; chỉ ra đường chéo"], ["Gấp hình từ hình khai triển", "Nhận ra hình khai triển gấp được thành hình hộp"], ["Tính diện tích xung quanh", "Chu vi đáy nhân chiều cao"], ["Tính thể tích", "Dài × rộng × cao; giải bài toán bể nước, thùng hàng"]]}, {"ten": "Lăng trụ đứng tam giác, tứ giác", "tram": [["Mô tả hình lăng trụ đứng", "Chỉ ra đáy, mặt bên, cạnh bên, chiều cao"], ["Gấp lăng trụ từ hình khai triển", "Nhận ra hình khai triển đúng"], ["Tính diện tích xung quanh", "Chu vi đáy nhân chiều cao"], ["Tính thể tích", "Diện tích đáy nhân chiều cao; giải bài toán thực tiễn"]]}, {"lt": 1, "ten": "Ôn tập", "tram": [["Ôn tập", "Trộn các trạm vừa học"], ["Ôn tập", "Trộn các trạm vừa học"]]}]}];
+const MON={'dai-so':['Đại số','#3aa8e0','#2584b8'],'hinh-hoc':['Hình học','#2fb787','#1f8a63'],'thong-ke':['Thống kê & Xác suất','#ff9f1c','#d97f00']};
 
-/* ---------- tiến độ giả lập: chương II xong (bài 6 học vượt), chương III đang học ---------- */
-// mỗi trạm: null = chưa học; số 1–3 = sao; 'v' = tính xong nhờ học vượt (chưa có sao)
-let P;
-function datLai(){P=CH.map(c=>c.bai.map(b=>b.tram.map(()=>null)));
- P[0][0]=[3,3,2];P[0][1]=['v','v','v','v'];P[0][2]=[3,2,3,3];P[1][0]=[3,2,3,1];P[1][1][0]=2}
+/* ---------- tiến độ giả lập: xong phần 1, 2 (một hàng học vượt), đang học phần 3 ---------- */
+// mỗi trạm: null = chưa học; 1–3 = sao; 'v' = tính xong nhờ học vượt (chưa có sao)
+let P,LUOT={};
+function datLai(){P=CH.map(c=>c.h.map(h=>h.tram.map(()=>null)));LUOT={};
+ P[0]=P[0].map(h=>h.map((_,k)=>[3,2,3,3][k%4]));P[1]=P[1].map(h=>h.map((_,k)=>[3,3,2,1][k%4]));P[1][1]=P[1][1].map(()=>'v');
+ P[2][0]=[3,2,3,1];P[2][1][0]=2}
 datLai();
 const xong=v=>v!==null;
-const thuTu=[];CH.forEach((c,i)=>c.bai.forEach((b,j)=>b.tram.forEach((_,k)=>thuTu.push([i,j,k]))));
-function keTiep(){return thuTu.find(([i,j,k])=>!xong(P[i][j][k]))}
-const baiXong=(i,j)=>P[i][j].every(xong),chuongXong=i=>P[i].every((_,j)=>baiXong(i,j));
-const saoBai=(i,j)=>P[i][j].reduce((a,v)=>a+(typeof v==='number'?v:0),0);
+const thuTu=[];CH.forEach((c,i)=>c.h.forEach((h,j)=>h.tram.forEach((_,k)=>thuTu.push([i,j,k]))));
+const keTiep=()=>thuTu.find(([i,j,k])=>!xong(P[i][j][k]));
+const hangXong=(i,j)=>P[i][j].every(xong),phanXong=i=>P[i].every((_,j)=>hangXong(i,j));
+const phanMo=i=>i===0||phanXong(i-1)||P[i].flat().some(xong);
+const saoPhan=i=>P[i].flat().reduce((a,v)=>a+(typeof v==='number'?v:0),0),toiPhan=i=>P[i].flat().length*3;
 
 /* ---------- hình nhỏ ---------- */
 const sao=on=>`<svg viewBox="0 0 24 24"><path class="${on?'on':'off'}" stroke-width="1.5" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>`;
 const SET='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
 const KHOA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
+const SO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>';
+const CUP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm-1 4v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8.6V7zm12 0h-1v1.6a5 5 0 0 1-.2 1.2A2 2 0 0 0 18 8z"/></svg>';
 const ruong=mo=>`<svg class="ch" viewBox="0 0 64 56" aria-hidden="true">${mo?'<path d="M8 20 14 4h36l6 16z" fill="#f2b705" stroke="#8a5a14" stroke-width="2.5"/><circle cx="32" cy="12" r="5" fill="#fff3a6"/>':'<path d="M8 22q0-14 24-14t24 14z" fill="#c98a3d" stroke="#8a5a14" stroke-width="2.5"/>'}<rect x="6" y="22" width="52" height="30" rx="4" fill="${mo?'#e0a24c':'#d99a4a'}" stroke="#8a5a14" stroke-width="2.5"/><rect x="27" y="22" width="10" height="14" rx="2" fill="#f2b705" stroke="#8a5a14" stroke-width="2"/></svg>`;
 
 /* ---------- vẽ ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let trang=1,moi=null;
-function o(i,j,k,kt){const v=P[i][j][k],nay=kt&&kt[0]===i&&kt[1]===j&&kt[2]===k;
- let c='khoa',ben='',st='';
- if(nay)c='nay';else if(v==='v')c='vuot';else if(xong(v))c='xong';
- if(typeof v==='number')st=[0,1,2].map(n=>sao(n<v)).join('');else st=[0,1,2].map(()=>sao(false)).join('');
- if(c==='vuot')ben=`<span class="vt" title="Học vượt">${SET}</span>`;
- const lab=`Trạm ${k+1}: ${CH[i].bai[j].tram[k][0]}. `+(c==='khoa'?'Chưa mở':c==='nay'?'Học tiếp ở đây':c==='vuot'?'Đã học vượt':`${v} sao`);
- const m=moi&&moi.join()===[i,j,k].join()?' moi':'';
- return `<button class="o ${c}${m}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k">${c==='khoa'?KHOA:k+1}</span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${ben}<span class="st">${st}</span></button>`}
-function veTrang(i){const c=CH[i],kt=keTiep();
- return `<section class="pg" data-p="${i}" aria-label="Phần ${c.so}">`+c.bai.map((b,j)=>{const bx=baiXong(i,j),n=b.tram.length;
-  const daVuot=P[i][j].every(v=>v==='v');
-  return `<div class="bai"><div class="bh"><span class="tn">${esc(b.ten)}</span>${bx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+n}</span>`:`<button class="vb" data-vb="${i},${j}">${SET} Vượt</button>`}</div>
-   <div class="grid">${b.tram.map((_,k)=>o(i,j,k,kt)).join('')}<button class="o ruong" data-r="${i},${j}" aria-label="Rương ${esc(b.ten)}${bx?', đã mở':''}"><span class="k">${ruong(bx)}</span><small>${bx?'Đã mở':'Rương'}</small></button></div></div>`}).join('')+
-  `<div class="chu"><span><i style="background:var(--red)"></i>Học tiếp</span><span><i style="background:var(--gold)"></i>Đã xong</span><span><i style="background:#7cc8ea"></i>Học vượt</span><span><i style="background:var(--lock)"></i>Chưa mở</span></div></section>`}
-function veDau(){const c=CH[trang],tong=P[trang].flat().reduce((a,v)=>a+(typeof v==='number'?v:0),0),toi=P[trang].flat().length*3,cx=chuongXong(trang);
- $('#head').innerHTML=`<div class="hrow"><button class="nb" id="lui" aria-label="Phần trước" ${trang?'':'disabled'}>‹</button><div class="ht"><small>TOÁN 7 · PHẦN ${c.so}</small><b>${esc(c.ten)}</b></div><button class="nb" id="toi" aria-label="Phần sau" ${trang<CH.length-1?'':'disabled'}>›</button></div>
- <div class="hsub"><span class="sum">★ ${tong}/${toi}</span><div class="dots">${CH.map((_,k)=>`<i class="${k===trang?'on':''}"></i>`).join('')}</div>${cx?`<span class="vc xong">Xong phần</span>`:`<button class="vc" id="vc">${SET} Vượt phần</button>`}</div>`;
- $('#lui').onclick=()=>sang(trang-1);$('#toi').onclick=()=>sang(trang+1);const vc=$('#vc');if(vc)vc.onclick=()=>moVuot('chuong',trang)}
-function ve(){const pg=$('#pages'),cu=pg.querySelector(`[data-p="${trang}"]`),cuon=cu?cu.scrollTop:null;
+let trang=2,moi=null;
+function o(i,j,k,kt){const v=P[i][j][k],nay=kt&&kt.join()===[i,j,k].join(),lt=CH[i].h[j].lt;
+ let c='khoa';if(nay)c='nay';else if(v==='v')c='vuot';else if(xong(v))c='xong';
+ const st=[0,1,2].map(n=>sao(typeof v==='number'&&n<v)).join('');
+ const lab=`${lt?'Ôn tập':'Trạm'} ${k+1}: ${CH[i].h[j].tram[k][0]}. `+(c==='khoa'?'Chưa mở':c==='nay'?'Học tiếp ở đây':c==='vuot'?'Đã học vượt':`${v} sao`);
+ return `<button class="o ${c}${lt?' lt':''}${moi&&moi.join()===[i,j,k].join()?' moi':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k">${c==='khoa'?KHOA:k+1}</span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${c==='vuot'?`<span class="vt">${SET}</span>`:''}<span class="st">${st}</span></button>`}
+function veTrang(i){const c=CH[i],kt=keTiep(),px=phanXong(i);
+ return `<section class="pg" data-p="${i}" aria-label="Phần ${i+1}">`+c.h.map((h,j)=>{const hx=hangXong(i,j),daVuot=P[i][j].every(v=>v==='v');
+  const phai=h.lt?'':hx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+h.tram.length}</span>`:`<button class="vb" data-vb="${i},${j}">${SET} Vượt</button>`;
+  return `<div class="bai${h.lt?' lt':''}"><div class="bh"><span class="tn">${esc(h.ten)}</span>${phai}</div><div class="grid">${h.tram.map((_,k)=>o(i,j,k,kt)).join('')}${h.lt?'':`<button class="o ruong" data-r="${i},${j}" aria-label="Rương ${esc(h.ten)}${hx?', đã mở':''}"><span class="k">${ruong(hx)}</span><small>${hx?'Đã mở':'Rương'}</small></button>`}</div></div>`}).join('')+
+  `<button class="boss${px?' on':''}" data-cc="${i}"><span class="bi">${CUP}</span><span><b>${px?'Ôn tập cuối phần':'Thử thách cuối phần'}</b><small>${px?'Trộn câu của mọi trạm trong phần':'Luôn mở · làm đạt thì vượt cả phần'}</small></span></button>`+
+  `<div class="chu"><span><i style="background:var(--red)"></i>Học tiếp</span><span><i style="background:var(--gold)"></i>Đã xong</span><span><i style="background:#7cc8ea"></i>Học vượt</span><span><i style="background:#8d7bff"></i>Ôn tập</span><span><i style="background:var(--lock)"></i>Chưa mở</span></div></section>`}
+function veDau(){const c=CH[trang],m=MON[c.m],px=phanXong(trang),hd=$('#head');
+ hd.style.setProperty('--hc',m[1]);hd.style.setProperty('--hd',m[2]);
+ hd.innerHTML=`<div class="hrow"><button class="nb" id="lui" aria-label="Phần trước" ${trang?'':'disabled'}>‹</button><button class="ht" id="ml" aria-label="Mở mục lục các phần"><small>TOÁN 7 · PHẦN ${trang+1} ▾</small><b>${esc(c.ten)}</b></button><button class="nb" id="toi" aria-label="Phần sau" ${trang<CH.length-1?'':'disabled'}>›</button></div>
+ <div class="hsub"><span class="sum">★ ${saoPhan(trang)}/${toiPhan(trang)}</span><button class="nb nho" id="so" aria-label="Sổ tay phần này">${SO}</button><span class="sp"></span>${px?`<span class="vc xong">Xong phần</span>`:`<button class="vc" id="vc">${SET} Vượt phần</button>`}</div>`;
+ $('#lui').onclick=()=>sang(trang-1);$('#toi').onclick=()=>sang(trang+1);$('#ml').onclick=mucLuc;
+ $('#so').onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này (như chạm biển chương hiện nay).');
+ const vc=$('#vc');if(vc)vc.onclick=()=>cuoiPhan(trang)}
+function ve(){const pg=$('#pages'),cu=pg.children[trang],cuon=cu?cu.scrollTop:null;
  pg.innerHTML=CH.map((_,i)=>veTrang(i)).join('');veDau();
  pg.scrollLeft=trang*pg.clientWidth;if(cuon!=null)pg.children[trang].scrollTop=cuon;moi=null;
  pg.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>chamO(...e.dataset.o.split(',').map(Number),e));
- pg.querySelectorAll('[data-vb]').forEach(e=>e.onclick=()=>moVuot('bai',...e.dataset.vb.split(',').map(Number)));
- pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(baiXong(i,j)?'Rương này đã mở.':'Xong mọi ô trong hàng thì rương mở.')})}
+ pg.querySelectorAll('[data-vb]').forEach(e=>e.onclick=()=>vuotHang(...e.dataset.vb.split(',').map(Number)));
+ pg.querySelectorAll('[data-cc]').forEach(e=>e.onclick=()=>cuoiPhan(+e.dataset.cc));
+ pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(hangXong(i,j)?'Rương này đã mở.':'Xong mọi ô trong hàng thì rương mở.')})}
 function sang(i,muot=true){if(i<0||i>=CH.length)return;trang=i;const pg=$('#pages');pg.scrollTo({left:i*pg.clientWidth,behavior:muot?'smooth':'auto'});veDau()}
 $('#pages').addEventListener('scroll',()=>{const pg=$('#pages'),i=Math.round(pg.scrollLeft/pg.clientWidth);if(i!==trang){trang=i;veDau()}},{passive:true});
-function cuonToiNay(){const kt=keTiep();if(!kt)return;sang(kt[0],false);const e=document.querySelector(`[data-o="${kt.join(',')}"]`),pg=$('#pages').children[kt[0]];if(e&&pg){const r=e.getBoundingClientRect(),q=pg.getBoundingClientRect();pg.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
+function cuonToiNay(){const kt=keTiep();if(!kt)return;sang(kt[0],false);const e=document.querySelector(`[data-o="${kt.join(',')}"]`),pg=$('#pages').children[kt[0]];
+ if(e&&pg){const r=e.getBoundingClientRect(),q=pg.getBoundingClientRect();pg.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
 
-/* ---------- chạm ô, tấm trượt ---------- */
-let tm=null;function bao(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2200)}
-function mo(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#mo').classList.add('on');$('#toast').classList.remove('on');const b=$('#sheet button');if(b)b.focus({preventScroll:true});$('.app').scrollTop=0}
+/* ---------- tấm trượt, thông báo ---------- */
+let tm=null;function bao(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2400)}
+function mo(h,cao){const s=$('#sheet');s.innerHTML=h;s.classList.toggle('cao',!!cao);s.classList.add('on');$('#mo').classList.add('on');$('#toast').classList.remove('on');const b=s.querySelector('button');if(b)b.focus({preventScroll:true});$('.app').scrollTop=0}
 function dong(){$('#sheet').classList.remove('on');$('#mo').classList.remove('on')}
 $('#mo').onclick=dong;document.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
-function chamO(i,j,k,el){const v=P[i][j][k],kt=keTiep(),nay=kt&&kt.join()===[i,j,k].join(),b=CH[i].bai[j],t=b.tram[k];
- if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao('Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.');return}
- const nut=nay?'Học':typeof v==='number'?(v<3?'Học lại lấy thêm sao':'Học lại'):'Học để lấy sao';
- mo(`<span class="tag">Trạm ${k+1} · ${b.k} ${esc(KTEN[b.k])}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
+function chamO(i,j,k,el){const v=P[i][j][k],kt=keTiep(),nay=kt&&kt.join()===[i,j,k].join(),h=CH[i].h[j],t=h.tram[k];
+ if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao(phanMo(i)?'Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.':'Phần này chưa mở. Làm Thử thách cuối phần để vượt.');return}
+ mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:v==='v'?'<p>Cậu đã học vượt ô này. Học để lấy sao nhé.</p>':''}
-  <button class="go" id="hoc">${nut}</button><p class="gl">Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên.</p>`);
+  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên.</p>`);
  $('#hoc').onclick=()=>{const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
-  bao(`Xong trạm! +${'★'.repeat(P[i][j][k])}`+(baiXong(i,j)&&cu===null?' · Rương mở!':''));setTimeout(cuonToiNay,350)}}
-function moVuot(loai,i,j){const ten=loai==='bai'?`Vượt: ${CH[i].bai[j].ten}`:`Vượt phần ${CH[i].so}`;
- const ds=loai==='bai'?[[i,j]]:CH[i].bai.map((_,jj)=>[i,jj]);const nTram=ds.reduce((a,[x,y])=>a+CH[x].bai[y].tram.length,0);
- const nCau=loai==='bai'?Math.min(8,Math.max(6,nTram*2)):Math.min(15,ds.length*3+3),dat=Math.ceil(nCau*.8);
- mo(`<span class="tag">${SET} Học vượt</span><h3>${ten}</h3><p>${nCau} câu, máy chọn từ câu vượt của ${nTram} trạm. Đúng từ ${dat} câu là đạt. Không đạt cũng không mất gì: ô nào cậu làm đúng được tính xong.</p>
-  <button class="go xanh" id="dat">Giả lập: đạt</button><button class="go nhe" id="khong">Giả lập: chưa đạt</button><p class="gl">Bản thử chưa có câu hỏi thật, chỉ xem bản đồ đổi ra sao.</p>`);
- $('#dat').onclick=()=>{ds.forEach(([x,y])=>P[x][y]=P[x][y].map(v=>xong(v)?v:'v'));dong();ve();bao(`Đạt! ${loai==='bai'?'Cả hàng':'Cả phần'} tính xong. Ô xanh là ô học vượt: học thêm để lấy sao.`);setTimeout(cuonToiNay,400)};
- $('#khong').onclick=()=>{let n=0;ds.forEach(([x,y])=>P[x][y]=P[x][y].map((v,k)=>!xong(v)&&k%2===0?(n++,'v'):v));dong();ve();bao(n?`Chưa đạt, nhưng ${n} ô cậu làm đúng đã tính xong. Học lần lượt các ô còn lại nhé.`:'Chưa đạt. Học lần lượt từ ô đỏ nhé.');setTimeout(cuonToiNay,400)}}
-window.LUOI={get P(){return P},datLai:()=>{datLai();ve();cuonToiNay()},keTiep};
+  let t=`Xong ${h.lt?'ô ôn tập':'trạm'}! +${'★'.repeat(P[i][j][k])}`;if(cu===null&&hangXong(i,j)&&!h.lt)t+=' · Rương mở!';if(cu===null&&phanXong(i))t+=` · Xong phần ${i+1}!`;bao(t);setTimeout(cuonToiNay,350)}}
+function vuotHang(i,j){const h=CH[i].h[j],n=h.tram.length,nc=Math.min(8,Math.max(6,n*2));
+ mo(`<span class="tag">${SET} Học vượt</span><h3>Vượt: ${esc(h.ten)}</h3><p>${nc} câu từ câu vượt của ${n} trạm. Đúng từ ${Math.ceil(nc*.8)} câu là đạt. Chưa đạt thì ô nào làm đúng vẫn được tính xong.</p>
+  <button class="go xanh" id="dat">Giả lập: đạt</button><button class="go nhe" id="khong">Giả lập: chưa đạt</button>`);
+ $('#dat').onclick=()=>{P[i][j]=P[i][j].map(v=>xong(v)?v:'v');dong();ve();bao('Đạt! Cả hàng tính xong. Ô xanh là ô học vượt: học thêm để lấy sao.');setTimeout(cuonToiNay,400)};
+ $('#khong').onclick=()=>{let d=0;P[i][j]=P[i][j].map((v,k)=>!xong(v)&&k%2===0?(d++,'v'):v);dong();ve();bao(d?`Chưa đạt, nhưng ${d} ô làm đúng đã tính xong.`:'Chưa đạt. Học lần lượt từ ô đỏ nhé.');setTimeout(cuonToiNay,400)}}
+// Thử thách cuối phần = Bài tập cuối chương đang có (client/cuoi-chuong.js): luôn mở, tự là ôn tập hay học vượt, 80%, 2 lần mỗi ngày, không cho sao
+function cuoiPhan(i){const ds=P[i].flat(),chua=ds.filter(v=>!xong(v)).length,lan=LUOT[i]||0,het=lan>=2;
+ mo(`<span class="tag">${CUP} Phần ${i+1} · ${esc(CH[i].ten)}</span><h3>${chua?'Thử thách cuối phần':'Ôn tập cuối phần'}</h3>
+  <p>${chua?`<b>Học vượt.</b> Cậu còn ${chua} ô chưa qua. Đúng từ 80% và mỗi hàng đúng ít nhất một nửa thì các ô ấy được mở, phần sau cũng mở. Không có sao, không mở rương.`:'<b>Ôn tập.</b> Cậu đã qua mọi ô của phần. Làm để ôn cả phần.'}</p>
+  <p>${ds.length} câu, mỗi ô một câu, không có gợi ý. Mỗi ngày làm tối đa 2 lần${lan?` (hôm nay đã làm ${lan})`:''}.</p>
+  ${het?'<p><b>Hôm nay cậu đã làm 2 lần. Mai quay lại nhé!</b></p>':`<button class="go xanh" id="dat">Giả lập: đạt</button><button class="go nhe" id="khong">Giả lập: chưa đạt</button>`}`);
+ if(het)return;
+ $('#dat').onclick=()=>{LUOT[i]=lan+1;if(chua)P[i]=P[i].map(h=>h.map(v=>xong(v)?v:'v'));dong();ve();bao(chua?`Đạt! Mở cả phần ${i+1}${i<CH.length-1?`, phần ${i+2} cũng mở`:''}.`:'Ôn xong cả phần!');setTimeout(cuonToiNay,400)};
+ $('#khong').onclick=()=>{LUOT[i]=lan+1;dong();ve();bao(`Chưa đạt. Còn ${1-lan} lần hôm nay, hoặc học lần lượt từ ô đỏ.`)}}
+function mucLuc(){const kt=keTiep();let h='<h3>Toán 7 · Các phần</h3>',hk=0;
+ CH.forEach((c,i)=>{if(c.hk!==hk){hk=c.hk;h+=`<div class="hk">Học kì ${hk===1?'I':'II'}</div>`}
+  const s=saoPhan(i),t=toiPhan(i),n=P[i].flat(),d=n.filter(xong).length,px=d===n.length,nay=kt&&kt[0]===i,m=MON[c.m];
+  const tt=px?'Đã xong':nay?'Đang học':phanMo(i)?'Đang học':'Chưa mở';
+  h+=`<button class="ml${nay?' nay':''}${!px&&!nay&&!phanMo(i)?' khoa':''}" data-ml="${i}" style="--hc:${m[1]}"><span class="mn">${i+1}</span><span class="mt"><b>${esc(c.ten)}</b><span class="bar"><i style="width:${Math.round(100*d/n.length)}%"></i></span><small>${m[0]} · ${tt}</small></span><span class="ms">★ ${s}<small>/${t}</small></span></button>`});
+ mo(h,true);$('#sheet').querySelectorAll('[data-ml]').forEach(e=>e.onclick=()=>{dong();sang(+e.dataset.ml)})}
+window.LUOI={get P(){return P},datLai:()=>{datLai();ve();cuonToiNay()},keTiep,mucLuc,cuoiPhan};
 ve();requestAnimationFrame(cuonToiNay);
 window.addEventListener('resize',()=>{$('#pages').scrollLeft=trang*$('#pages').clientWidth});
 }

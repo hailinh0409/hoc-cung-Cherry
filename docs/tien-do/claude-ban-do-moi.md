@@ -28,7 +28,7 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 
 - [x] Bản thử bản đồ dạng lưới ô (Toán 7 chương II–IV, mỗi chương một trang vuốt ngang, mỗi bài một hàng ô + rương, ô đỏ học tiếp, ô khóa, Vượt bài / Vượt chương giả lập) — `docs/ban-do-tram/thu-hai-nhip/luoi-o.html`; artifact https://claude.ai/artifact/2nUKFYyviqZAbgeQsmHskC
 
-- Thầy chốt bản đồ lưới ô (08/12/2026): không hiện chữ "Bài" và số bài; "Chương" gọi là **Phần**, đánh số thường; **giữ tên bài, tên chương theo SGK** làm tên hàng và tên phần.
+- Thầy chốt bản đồ lưới ô (08/12/2026): không hiện chữ "Bài" và số bài; "Chương" gọi là **Phần**, đánh số thường; tên hàng và tên phần dùng **tên gọn của app** (`TEN_GON`), thầy đổi lại sau khi xem bảng so sánh. Thiết kế Phần: mở khối vào thẳng phần đang học; đầu trang màu phân môn, có Sổ tay và Vượt phần; hàng Ôn tập (Luyện tập chung) màu tím; ô lớn Thử thách cuối phần = Bài tập cuối chương đang có (`client/cuoi-chuong.js`); chạm tên phần mở mục lục cả năm chia Học kì I/II.
 
 ## Đang làm dở
 - Không có.
