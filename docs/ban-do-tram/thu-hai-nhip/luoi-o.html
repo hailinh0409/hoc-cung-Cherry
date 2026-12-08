@@ -185,7 +185,7 @@ CH.forEach((c,i)=>{c.mach=c.m==='hinh-hoc'?'hh':'ds';c.so=MACH[c.mach].ds.push(i
 let P,LUOT={};
 function datLai(){P=CH.map(c=>c.h.map(h=>h.tram.map(()=>null)));LUOT={};
  P[0]=P[0].map(h=>h.map((_,k)=>[3,2,3,3][k%4]));P[1]=P[1].map(h=>h.map((_,k)=>[3,3,2,1][k%4]));P[1][1]=P[1][1].map(()=>'v');
- P[4][0]=[3,2];                       // Đại số: đang học Phần 3 (Đọc và vẽ biểu đồ)
+ P[4][0]=P[4][0].map((_,k)=>[3,2][k]??null);                       // Đại số: đang học Phần 3 (Đọc và vẽ biểu đồ)
  P[2][0]=[3,2,3,1];P[2][1][0]=2}      // Hình học: đang học Phần 1 (Đường thẳng song song)
 datLai();
 const xong=v=>v!==null;
@@ -267,13 +267,15 @@ let tm=null;function bao(t){const e=$('#toast');e.textContent=t;e.classList.add(
 function mo(h,cao){const s=$('#sheet');s.innerHTML=h;s.classList.toggle('cao',!!cao);s.classList.add('on');$('#mo').classList.add('on');$('#toast').classList.remove('on');const b=s.querySelector('button');if(b)b.focus({preventScroll:true});$('.app').scrollTop=0}
 function dong(){$('#sheet').classList.remove('on');$('#mo').classList.remove('on')}
 $('#mo').onclick=dong;document.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
-function chamGV(i,j,k){const h=CH[i].h[j],t=h.tram[k],key=[i,j,k].join(),L=lop(i,j,k),nh=NHAP.has(key),an=AN.has(key),tr=trongCau(i,j),that=t[0]==='Dùng dấu hiệu so le trong, đồng vị';
+// trạm đã có màn học thật (bản thử): tên trạm → trang
+const MAN={'Dùng dấu hiệu so le trong, đồng vị':'hoc.html','Nhận ra số hữu tỉ':'hoc-k1.html'};
+function chamGV(i,j,k){const h=CH[i].h[j],t=h.tram[k],key=[i,j,k].join(),L=lop(i,j,k),nh=NHAP.has(key),an=AN.has(key),tr=trongCau(i,j),that=MAN[t[0]];
  mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${tr?'<p><b>Hàng này chưa có câu.</b> Thầy nạp câu cho Luyện tập chung, máy xếp vào ô.</p>':nh?'<p><b>Nháp.</b> Học sinh chưa thấy trạm này.</p>':`<div class="tk"><span><b>${L.d}</b>/${SISO} em đã xong</span><span><b>${L.ket}</b> em đang kẹt</span></div>`}
   <button class="go" id="g1">Chơi thử</button>
   ${tr?'<button class="go nhe" id="g4">Nạp câu</button>':`<button class="go nhe" id="g2">Sửa trạm</button><button class="go nhe" id="g3">${nh||an?'Duyệt cho học sinh':'Ẩn khỏi học sinh'}</button>${L.ket?'<button class="go nhe" id="g5">Xem các em đang kẹt</button>':''}`}
   <p class="gl">${that?'Chơi thử mở màn học thật (bản thử), không tính sao.':'Bản thử: các nút giữ việc như app hiện nay.'}</p>`);
- $('#g1').onclick=()=>{if(that){location.href='hoc.html#t='+key+'&gv=1';return}dong();bao('Chơi thử như học sinh, không tính sao.')};
+ $('#g1').onclick=()=>{if(that){location.href=that+'#t='+key+'&gv=1';return}dong();bao('Chơi thử như học sinh, không tính sao.')};
  const g2=$('#g2');if(g2)g2.onclick=()=>{dong();bao('Mở trình sửa trạm như hiện nay (nút Sửa trạm).')};
  const g3=$('#g3');if(g3)g3.onclick=()=>{if(nh||an){NHAP.delete(key);AN.delete(key)}else AN.add(key);dong();ve();bao(nh||an?'Đã duyệt: học sinh thấy trạm này.':'Đã ẩn khỏi học sinh.')};
  const g4=$('#g4');if(g4)g4.onclick=()=>{dong();bao('Mở ô dán câu như Nạp bài hiện nay.')};
@@ -286,8 +288,8 @@ function chamO(i,j,k,el){if(GV)return chamGV(i,j,k);const v=P[i][j][k],kt=keTiep
  if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao(phanMo(i)?'Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.':'Phần này chưa mở. Làm Thử thách cuối phần để vượt.');return}
  mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:v==='v'?'<p>Cậu đã học vượt ô này. Học để lấy sao nhé.</p>':''}
-  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">${t[0]==='Dùng dấu hiệu so le trong, đồng vị'?'Trạm này có màn học thật (bản thử).':'Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên. Màn học thật có ở ô đỏ Hình học.'}</p>`);
- $('#hoc').onclick=()=>{if(h.tram[k][0]==='Dùng dấu hiệu so le trong, đồng vị'){location.href='hoc.html#t='+[i,j,k].join(',');return}const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
+  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">${MAN[t[0]]?'Trạm này có màn học thật (bản thử).':'Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên. Màn học thật có ở ô đỏ Hình học và trạm Nhận ra số hữu tỉ.'}</p>`);
+ $('#hoc').onclick=()=>{if(MAN[h.tram[k][0]]){location.href=MAN[h.tram[k][0]]+'#t='+[i,j,k].join(',');return}const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
   let t=`Xong ${h.lt?'ô ôn tập':'trạm'}! +${'★'.repeat(P[i][j][k])}`;if(cu===null&&hangXong(i,j)&&!h.lt)t+=' · Rương mở!';if(cu===null&&phanXong(i))t+=` · Xong phần ${CH[i].so}!`;bao(t);setTimeout(cuonToiNay,350)}}
 function vuotHang(i,j){const h=CH[i].h[j],n=h.tram.length,nc=Math.min(8,Math.max(6,n*2));
  mo(`<span class="tag">${SET} Học vượt</span><h3>Vượt: ${esc(h.ten)}</h3><p>${nc} câu từ câu vượt của ${n} trạm. Đúng từ ${Math.ceil(nc*.8)} câu là đạt. Chưa đạt thì ô nào làm đúng vẫn được tính xong.</p>
@@ -327,7 +329,7 @@ window.LUOI={get P(){return P},datLai:()=>{datLai();doiMach(mach)},keTiep,mucLuc
 dauLop();doiMach('hh');if(GV){veDock();history.replaceState(null,'',location.pathname+location.search)}
 // quay về từ màn học: index.html#xong=i,j,k,sao
 {const m=location.hash.match(/xong=(\d+),(\d+),(\d+),(\d)/);if(m){const [i,j,k,s]=m.slice(1).map(Number),cu=P[i]&&P[i][j]&&P[i][j][k];
- if(cu!==undefined){P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;moi=[i,j,k];doiMach(CH[i].mach);let t=`Xong trạm! +${'★'.repeat(s)}`;if(cu===null&&hangXong(i,j))t+=' · Rương mở!';bao(t)}
+ if(cu!==undefined){P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;moi=[i,j,k];doiMach(CH[i].mach,i);let t=`Xong trạm! +${'★'.repeat(s)}`;if(cu===null&&hangXong(i,j))t+=' · Rương mở!';bao(t)}
  history.replaceState(null,'',location.pathname+location.search)}}
 window.addEventListener('resize',()=>{$('#pages').scrollLeft=trang*$('#pages').clientWidth});
 }

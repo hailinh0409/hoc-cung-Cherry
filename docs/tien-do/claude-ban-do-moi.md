@@ -73,6 +73,7 @@ Mỗi khuôn: bài mẫu → kịch bản khoảng 11 lần trả lời → đ�
 Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một bản thử mở từ ô trên lưới ô):
 
 1. K1 · Bài 1 Tập hợp các số hữu tỉ (kèm phân số, ℚ nét Nunito) · đồ chơi: kéo thẻ vào 2 giỏ, đoán luật
+   - **Xong bản thử 08/12/2026:** `thu-hai-nhip/hoc-k1.html`, mở từ ô Đại số Phần 1 · trạm "Nhận ra số hữu tỉ" (bảng `MAN` tên trạm → trang trong `luoi-o.html`). Giỏ ℚ: viết số thành phân số để thả vào giỏ; ba vòng lồng nhau ℕ ⊂ ℤ ⊂ ℚ kéo thẻ (hoặc chạm thẻ rồi chạm vòng); chọn ∈/∉. Phân số `{a/b}` và ℕ ℤ ℚ ℝ ∉ ⊂ vẽ nét Nunito. Máy sinh 11 loại thẻ, có bẫy {12/4}, {0/5}. Chạy máy giải trọn lượt + 4 câu lấy sao: không lỗi. Chờ thầy xem.
 2. K2 · Bài 2 Cộng, trừ, nhân, chia số hữu tỉ · nhảy trên trục số
 3. K7 · Bài 13 Trường hợp c.c.c · nối mắt xích suy luận
 4. K4 · Bài 4 Quy tắc chuyển vế · cân thăng bằng
