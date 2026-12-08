@@ -268,7 +268,7 @@ function mo(h,cao){const s=$('#sheet');s.innerHTML=h;s.classList.toggle('cao',!!
 function dong(){$('#sheet').classList.remove('on');$('#mo').classList.remove('on')}
 $('#mo').onclick=dong;document.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
 // trạm đã có màn học thật (bản thử): tên trạm → trang
-const MAN={'Dùng dấu hiệu so le trong, đồng vị':'hoc.html','Nhận ra số hữu tỉ':'hoc-k1.html'};
+const MAN={'Dùng dấu hiệu so le trong, đồng vị':'hoc.html','Nhận ra số hữu tỉ':'hoc-k1.html','Cộng, trừ số hữu tỉ':'hoc-k2.html'};
 function chamGV(i,j,k){const h=CH[i].h[j],t=h.tram[k],key=[i,j,k].join(),L=lop(i,j,k),nh=NHAP.has(key),an=AN.has(key),tr=trongCau(i,j),that=MAN[t[0]];
  mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${tr?'<p><b>Hàng này chưa có câu.</b> Thầy nạp câu cho Luyện tập chung, máy xếp vào ô.</p>':nh?'<p><b>Nháp.</b> Học sinh chưa thấy trạm này.</p>':`<div class="tk"><span><b>${L.d}</b>/${SISO} em đã xong</span><span><b>${L.ket}</b> em đang kẹt</span></div>`}
@@ -288,7 +288,7 @@ function chamO(i,j,k,el){if(GV)return chamGV(i,j,k);const v=P[i][j][k],kt=keTiep
  if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao(phanMo(i)?'Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.':'Phần này chưa mở. Làm Thử thách cuối phần để vượt.');return}
  mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:v==='v'?'<p>Cậu đã học vượt ô này. Học để lấy sao nhé.</p>':''}
-  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">${MAN[t[0]]?'Trạm này có màn học thật (bản thử).':'Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên. Màn học thật có ở ô đỏ Hình học và trạm Nhận ra số hữu tỉ.'}</p>`);
+  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">${MAN[t[0]]?'Trạm này có màn học thật (bản thử).':'Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên. Màn học thật có ở ô đỏ Hình học và hai trạm đầu Đại số Phần 1.'}</p>`);
  $('#hoc').onclick=()=>{if(MAN[h.tram[k][0]]){location.href=MAN[h.tram[k][0]]+'#t='+[i,j,k].join(',');return}const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
   let t=`Xong ${h.lt?'ô ôn tập':'trạm'}! +${'★'.repeat(P[i][j][k])}`;if(cu===null&&hangXong(i,j)&&!h.lt)t+=' · Rương mở!';if(cu===null&&phanXong(i))t+=` · Xong phần ${CH[i].so}!`;bao(t);setTimeout(cuonToiNay,350)}}
 function vuotHang(i,j){const h=CH[i].h[j],n=h.tram.length,nc=Math.min(8,Math.max(6,n*2));
