@@ -1,6 +1,6 @@
 # Tiến độ: Nút Back trên Android không thoát app, giữ bài đang làm
 
-- Nhánh: `claude/project-thread-mdt882` · PR: xem PR mở từ nhánh này
+- Nhánh: `claude/project-thread-mdt882` · PR: #153
 - Người đang làm: Claude · Cập nhật lần cuối: 08/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
