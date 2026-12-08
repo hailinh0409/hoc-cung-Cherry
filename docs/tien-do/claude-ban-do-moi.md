@@ -103,4 +103,5 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
      - [x] Nhân, chia số hữu tỉ — `hoc-7-1-nc.html` (SGK trang 12: HĐ3, Ví dụ 3)
      - [x] Tính hợp lí với số hữu tỉ — `hoc-7-1-hl.html` (SGK trang 10–12: Ví dụ 1, Luyện tập 4)
      - [x] Giải bài toán thực tiễn với số hữu tỉ — `hoc-7-1-tt.html` (SGK trang 10–13: Ví dụ 4, Vận dụng 1, bài 1.11)
-     - [ ] 4 trạm lũy thừa · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
+     - [x] Tính lũy thừa của số hữu tỉ — `hoc-7-1-lt1.html` (SGK trang 16–17: HĐ1–3, Ví dụ 1)
+     - [ ] 3 trạm lũy thừa còn lại · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
