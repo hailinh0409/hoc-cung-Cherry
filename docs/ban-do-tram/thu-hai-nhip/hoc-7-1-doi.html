@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn học · Tìm số đối của số hữu tỉ</title>
-<meta name="claude:search" content="Bản thử màn học Toán 7 Bài 1 (SGK Kết nối tri thức), trạm Tìm số đối của số hữu tỉ: a và −a hai phía 0 cách đều, số đối của số thập phân, hỗn số, số âm, lỗi nhầm số nghịch đảo.">
+<meta name="claude:search" content="Bản thử màn học Toán 7, trạm Tìm số đối của số hữu tỉ: a và −a hai phía 0 cách đều, số đối của số thập phân, hỗn số, số âm, lỗi nhầm số nghịch đảo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -114,10 +114,10 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 <script>
 {
 /* =====================================================================
-   KỊCH BẢN (khuôn K2, Toán 7, Bài 1 mục 1–2, trạm "Tìm số đối của số hữu tỉ"; theo SGK trang 6–7: Chú ý số đối a/b và −a/b, Nhận xét Hình 1.5, Luyện tập 1)
+   KỊCH BẢN (khuôn K2, Toán 7, Bài 1 mục 1–2, trạm "Tìm số đối của số hữu tỉ")
    Lượt dạy: Nhớ lại 1 (số đối số nguyên) · Khám phá 3 (chạm điểm đối xứng qua 0, Cherry ở số dương rồi số âm; viết số đối bằng phân số)
              · Gọi tên 1 (hai phía, cách đều) · Xem mẫu 1 (số thập phân) · Tự làm 3 (hỗn số; số âm; Minh nhầm nghịch đảo) · Mẹo 1
-   Khép vòng: viết số đối; chạm trên trục.  Lấy sao: viết; chạm; số thập phân; chọn cặp số đối.
+   Khép vòng: viết số đối; chạm trên trục. Lấy sao: viết; chạm; số thập phân; chọn cặp số đối.
    luatsai: giữ nguyên dấu, đảo tử mẫu (nghịch đảo), đếm sai khoảng cách.
    ===================================================================== */
 const $=s=>document.querySelector(s);
@@ -201,7 +201,7 @@ const DAY=[
  {pha:1,f:()=>{const q=pick([2,3,4]),v=soQ(q,{am:1,gioi:2});return manTruc({q,bd:v,kt:doi(v),hoi:`Giờ Cherry ở điểm ${vt(v)} (bên trái 0). Chạm điểm **số đối** của ${vt(v)}.`,khen:`Đúng! Số đối của ${vt(v)} là ${vt(doi(v))}: số đối của số âm là số **dương**.`,ly:`Số đối của ${vt(v)} là ${vt(doi(v))}.`,sai:x=>bang(x,v)?'Đó là chỗ Cherry đứng. Sang **phía bên kia** 0.':`Đếm ${Math.abs(v.p)} vạch ở **bên phải** 0.`})}},
  {pha:1,f:()=>{const q=pick([5,7,9]),v=F(R(1,q-1),q);return dien([[`Số đối của ${vt(v)} là {[0]/${v.q}}`]],[-v.p],{hoi:'Không cần trục nữa. Viết số đối bằng phân số.',kiem:x=>x[0]===-v.p?'':x[0]===v.p?'Số đối phải **đổi dấu**.':'Giữ nguyên **số** ở tử, chỉ đổi dấu.',khen:`Đúng! Số đối của {a/b} là {−a/b}.`,ly:`Số đối của ${vt(v)} là ${vt(doi(v))}.`})}},
  {pha:2,f:()=>({loai:'chon',hoi:'Gọi tên điều vừa thấy: trên trục số, hai điểm biểu diễn hai số đối a và −a…',opts:['nằm về hai phía điểm 0 và cách đều 0','nằm cùng một phía điểm 0','luôn cách nhau 1 đơn vị'],
-  sai:['','Một số ở bên phải thì số kia ở **bên trái** 0.','Khoảng cách giữa chúng gấp đôi khoảng cách tới 0, không phải luôn bằng 1.'],khen:'Đúng! Đó là **nhận xét** trong SGK.',ly:QT})},
+  sai:['','Một số ở bên phải thì số kia ở **bên trái** 0.','Khoảng cách giữa chúng gấp đôi khoảng cách tới 0, không phải luôn bằng 1.'],khen:'Đúng! Nhớ hình ảnh này: a và −a đối xứng qua 0.',ly:QT})},
  {pha:3,f:()=>{const [s,v]=pick(TPD.filter(x=>x[1].q<=5));return dien([[`${s} = ${vt(v)}`,1],[`Số đối của ${s} là {[0]/${v.q}}`]],[-v.p],{hoi:`Tìm số đối của **${s}**. Cherry viết ${s} thành phân số, cậu làm tiếp.`,
   kiem:x=>x[0]===-v.p?'':x[0]===v.p?'Số đối phải **đổi dấu**.':`Tử của ${vt(v)} là ${am(v.p)}; số đối đổi dấu tử.`,khen:`Đúng! Số đối của ${s} là ${vt(doi(v))}, tức là ${s.startsWith('−')?s.slice(1):'−'+s}.`,ly:`Số đối của ${s} là ${s.startsWith('−')?s.slice(1):'−'+s}.`})}},
  {pha:4,f:()=>{const [n,t,m]=pick(HON),v=F(n*m+t,m);return dien([[`${n}{${t}/${m}} = {${v.p}/${m}}`,1],[`Số đối là {[0]/${m}}`]],[-v.p],{hoi:`Tìm số đối của hỗn số ${n}{${t}/${m}}.`,

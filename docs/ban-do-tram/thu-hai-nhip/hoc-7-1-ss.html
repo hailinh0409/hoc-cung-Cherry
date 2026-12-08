@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn học · So sánh hai số hữu tỉ</title>
-<meta name="claude:search" content="Bản thử màn học Toán 7 Bài 1 mục 2 (SGK Kết nối tri thức), trạm So sánh hai số hữu tỉ: HĐ3, HĐ4, Ví dụ 2 (0,7 và 6/5), Luyện tập 3 sắp xếp, số âm, lỗi so tử bỏ dấu.">
+<meta name="claude:search" content="Bản thử màn học Toán 7, trạm So sánh hai số hữu tỉ: đưa về cùng mẫu dương, so số thập phân, sắp xếp, số âm, lỗi so tử bỏ dấu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -114,10 +114,10 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 <script>
 {
 /* =====================================================================
-   KỊCH BẢN (khuôn K2, Toán 7, Bài 1 mục 2, trạm "So sánh hai số hữu tỉ"; theo SGK trang 8: HĐ3, HĐ4, khung kiến thức, Ví dụ 2, Luyện tập 3)
-   Lượt dạy: Nhớ lại 1 (cùng mẫu dương) · Khám phá 3 (HĐ4 trên trục; HĐ3 −0,375 = −3/8; so −3/8 và −5/8)
-             · Gọi tên 1 (a < b thì a nằm trước) · Xem mẫu 1 (Ví dụ 2) · Tự làm 3 (chọn dấu; sắp xếp Luyện tập 3; Minh so tử bỏ dấu) · Mẹo 1
-   Khép vòng: chọn dấu; số thập phân.  Lấy sao: chọn dấu; hai số âm; số thập phân; điểm nào nằm trước.
+   KỊCH BẢN (khuôn K2, Toán 7, Bài 1 mục 2, trạm "So sánh hai số hữu tỉ")
+   Lượt dạy: Nhớ lại 1 (cùng mẫu dương) · Khám phá 3 (trên trục; đổi số thập phân ra phân số rồi so)
+             · Gọi tên 1 (a < b thì a nằm trước) · Xem mẫu 1 · Tự làm 3 (chọn dấu; sắp xếp; Minh so tử bỏ dấu) · Mẹo 1
+   Khép vòng: chọn dấu; số thập phân. Lấy sao: chọn dấu; hai số âm; số thập phân; điểm nào nằm trước.
    ===================================================================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -192,7 +192,7 @@ const dien=(dong,dap,o)=>({loai:'dien',dong,dap,n:dap.length,...o});
 const soQ=(q,o={})=>{for(;;){const p=(o.duong?1:o.am?-1:pick([1,-1]))*R(1,Math.floor((o.gioi||2)*q-1));const f=F(p,q);if(f.q===q)return f}};
 const ssv=(a,b)=>{const d=a.p*b.q-b.p*a.q;return d<0?'<':d>0?'>':'='};
 const DAU=['<','>','='];
-const TPS=[['0,5',F(1,2)],['−0,5',F(-1,2)],['1,5',F(3,2)],['−1,5',F(-3,2)],['0,25',F(1,4)],['−0,75',F(-3,4)],['0,7',F(7,10)],['−0,375',F(-3,8)],['1,2',F(6,5)],['−0,6',F(-3,5)],['2,5',F(5,2)],['−1,25',F(-5,4)]];
+const TPS=[['0,5',F(1,2)],['−0,5',F(-1,2)],['1,5',F(3,2)],['−1,5',F(-3,2)],['0,25',F(1,4)],['−0,75',F(-3,4)],['0,9',F(9,10)],['−0,125',F(-1,8)],['1,2',F(6,5)],['−0,6',F(-3,5)],['2,5',F(5,2)],['−1,25',F(-5,4)]];
 // câu chọn dấu: hai số a, b (viết sa, sb), lời luật sai
 function cauDau(a,b,sa,sb,o={}){const d=ssv(a,b),L=[d,...DAU.filter(x=>x!==d)],m=lcm(a.q,b.q);
  return{loai:'chon',so:1,hoi:o.hoi||`Điền dấu: ${sa} ☐ ${sb}`,opts:L.map(x=>`${sa} ${x} ${sb}`),
@@ -201,19 +201,19 @@ function cauDau(a,b,sa,sb,o={}){const d=ssv(a,b),L=[d,...DAU.filter(x=>x!==d)],m
 function capKhac(o={}){for(;;){const a=soQ(pick([2,3,4,5,6]),o),b=soQ(pick([2,3,4,5,6,8]),o);if(a.q!==b.q&&!bang(a,b))return [a,b]}}
 const DAY=[
  {pha:0,f:()=>{const q=pick([7,9,11]),x=R(1,q-1);let y;do y=R(1,q-1);while(y===x);return cauDau(F(x,q),F(y,q),`{${x}/${q}}`,`{${y}/${q}}`,{hoi:`Nhớ lại lớp 6: hai phân số **cùng mẫu dương**. Chọn dòng đúng.`,khen:'Đúng! Cùng mẫu dương thì phân số nào có **tử lớn hơn** thì lớn hơn.'})}},
- {pha:1,f:()=>{const a=F(-3,2),b=F(5,2);return manTruc({q:2,bd:a,kt:b,hoi:'Cherry đứng ở điểm −1,5. Chạm điểm {5/2}.',khen:'Đúng! Điểm −1,5 nằm **trước** (bên trái) điểm {5/2}, và −1,5 < {5/2}.',ly:'{5/2}: từ 0 đếm 5 vạch sang phải.',sai:()=>'{5/2}: mỗi vạch là {1/2}, từ 0 đếm **5 vạch sang phải**.'})}},
- {pha:1,f:()=>dien([['−0,375 = {[0]/8}']],[-3],{hoi:'Muốn so sánh −0,375 và {−5/8}, trước hết viết −0,375 thành phân số mẫu 8.',kiem:v=>v[0]===-3?'':v[0]===3?'Giữ dấu **trừ** nhé.':'−0,375 = {−375/1000} = {−3/8}.',khen:'Đúng! −0,375 = {−3/8}. Giờ hai số **cùng mẫu**.',ly:'−0,375 = {−375/1000} = {−3/8}.'})},
- {pha:1,f:()=>cauDau(F(-3,8),F(-5,8),'{−3/8}','{−5/8}',{hoi:'So sánh {−3/8} và {−5/8}. Cẩn thận: tử là số **âm**.',khen:'Đúng! −3 > −5 nên {−3/8} > {−5/8}, tức −0,375 > {−5/8}.'})},
+ {pha:1,f:()=>{const a=F(-5,2),b=F(3,2);return manTruc({q:2,bd:a,kt:b,hoi:'Cherry đứng ở điểm −2,5. Chạm điểm {3/2}.',khen:'Đúng! Điểm −2,5 nằm **trước** (bên trái) điểm {3/2}, và −2,5 < {3/2}.',ly:'{3/2}: từ 0 đếm 3 vạch sang phải.',sai:()=>'{3/2}: mỗi vạch là {1/2}, từ 0 đếm **3 vạch sang phải**.'})}},
+ {pha:1,f:()=>dien([['−0,125 = {[0]/8}']],[-1],{hoi:'Muốn so sánh −0,125 và {−3/8}, trước hết viết −0,125 thành phân số mẫu 8.',kiem:v=>v[0]===-1?'':v[0]===1?'Giữ dấu **trừ** nhé.':'−0,125 = {−125/1000} = {−1/8}.',khen:'Đúng! −0,125 = {−1/8}. Giờ hai số **cùng mẫu**.',ly:'−0,125 = {−125/1000} = {−1/8}.'})},
+ {pha:1,f:()=>cauDau(F(-1,8),F(-3,8),'{−1/8}','{−3/8}',{hoi:'So sánh {−1/8} và {−3/8}. Cẩn thận: tử là số **âm**.',khen:'Đúng! −1 > −3 nên {−1/8} > {−3/8}, tức −0,125 > {−3/8}.'})},
  {pha:2,f:()=>({loai:'meo',mau:['Trên trục số, nếu a < b thì điểm a nằm','điểm b.'],hoi:'Gọi tên điều vừa thấy. Điền chỗ trống.',opts:['trước','sau','trùng với'],
   sai:['','Số nhỏ hơn nằm **bên trái**, tức là trước.','Hai điểm trùng nhau khi a = b.'],khen:'Đúng! Số nhỏ hơn nằm trước. Số âm nằm trước 0, số dương nằm sau 0.',ly:QT})},
- {pha:3,f:()=>{const [s,a]=pick([['0,7',F(7,10)],['0,9',F(9,10)],['0,3',F(3,10)]]),b=pick([F(6,5),F(4,5),F(3,2)]),m=lcm(a.q,b.q);
-  return dien([[`${s} = ${vt(a)}`,1],[`${vt(b)} = {[0]/${m}}`]],[tu(b,m)],{hoi:`So sánh ${s} và ${vt(b)} như Ví dụ 2. Cherry viết ${s} thành phân số; cậu viết ${vt(b)} với mẫu ${m}.`,
+ {pha:3,f:()=>{const [s,a]=pick([['0,9',F(9,10)],['0,3',F(3,10)],['0,1',F(1,10)]]),b=pick([F(7,5),F(4,5),F(5,4)]),m=lcm(a.q,b.q);
+  return dien([[`${s} = ${vt(a)}`,1],[`${vt(b)} = {[0]/${m}}`]],[tu(b,m)],{hoi:`So sánh ${s} và ${vt(b)}. Cherry viết ${s} thành phân số; cậu viết ${vt(b)} với mẫu ${m}.`,
    kiem:v=>v[0]===tu(b,m)?'':`Mẫu ${b.q} nhân ${m/b.q} thì tử cũng nhân ${m/b.q}.`,khen:`Đúng! ${vq(a,m)} ${ssv(a,b)} ${vq(b,m)} nên ${s} ${ssv(a,b)} ${vt(b)}.`,ly:`${vt(b)} = ${vq(b,m)}.`})}},
  {pha:4,f:()=>{const [s,a]=pick(TPS),b=soQ(pick([3,4,5,6]),{gioi:2});return bang(a,b)?cauDau(a,F(b.p+1,b.q),s,vt(F(b.p+1,b.q))):cauDau(a,b,s,vt(b))}},
- {pha:4,f:()=>{const L=mix([[F(21,4),'5{1/4}'],[F(-2,1),'−2'],[F(25,8),'3,125'],[F(-3,2),'{−3/2}']]),dung=[...L].sort((x,y)=>x[0].p*y[0].q-y[0].p*x[0].q).map(x=>x[1]);
+ {pha:4,f:()=>{const L=mix([[F(9,2),'4{1/2}'],[F(-3,1),'−3'],[F(19,8),'2,375'],[F(-5,2),'{−5/2}']]),dung=[...L].sort((x,y)=>x[0].p*y[0].q-y[0].p*x[0].q).map(x=>x[1]);
   const s1=[dung[1],dung[0],dung[2],dung[3]],s2=[dung[0],dung[1],dung[3],dung[2]];
   return{loai:'chon',hoi:`Sắp xếp từ **bé đến lớn**: ${L.map(x=>x[1]).join('; ')}.`,opts:[dung,s1,s2].map(x=>x.join(' < ')),
-   sai:['','So hai số âm: −2 = {−4/2} và {−3/2}: số nào nhỏ hơn?','3,125 và 5{1/4}: số nào lớn hơn?'],khen:'Đúng! Số âm trước, rồi đến số dương.',ly:dung.join(' < ')}}},
+   sai:['','So hai số âm: −3 = {−6/2} và {−5/2}: số nào nhỏ hơn?','2,375 và 4{1/2}: số nào lớn hơn?'],khen:'Đúng! Số âm trước, rồi đến số dương.',ly:dung.join(' < ')}}},
  {pha:4,f:()=>{const q=pick([3,5,7]),x=R(1,q-2),y=R(x+1,q-1);return{loai:'chon',hoi:`Bạn Minh viết: "{−${y}/${q}} > {−${x}/${q}} vì ${y} > ${x}." Minh đúng không?`,
   opts:[`Sai: −${y} < −${x} nên {−${y}/${q}} < {−${x}/${q}}`,'Đúng: tử lớn hơn thì phân số lớn hơn','Đúng: hai phân số cùng mẫu'],
   sai:['',`So **tử có dấu**: −${y} và −${x}.`,'Cùng mẫu thì so tử, nhưng tử là số **âm**.'],khen:`Đúng! Trên trục số, {−${y}/${q}} nằm **trước** {−${x}/${q}}.`,ly:`−${y} < −${x} nên {−${y}/${q}} < {−${x}/${q}}.`}}},

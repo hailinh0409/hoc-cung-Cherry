@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn học · Cộng hai đa thức</title>
-<meta name="claude:search" content="Bản thử màn học lý thuyết Toán 7 khuôn K3 (đa thức), mở từ bản đồ lưới ô: trạm Cộng hai đa thức (SGK Kết nối tri thức Bài 26 phần 1). Thẻ đơn thức mỗi bậc một màu; bỏ dấu ngoặc; xếp thẻ vào khay cùng bậc; cộng hệ số; đặt tính cột, bậc khuyết để trống; bạn Minh bỏ sót hạng tử không có bạn cùng bậc.">
+<meta name="claude:search" content="Bản thử màn học lý thuyết Toán 7 khuôn K3 (đa thức), mở từ bản đồ lưới ô: trạm Cộng hai đa thức. Thẻ đơn thức mỗi bậc một màu; bỏ dấu ngoặc; xếp thẻ vào khay cùng bậc; cộng hệ số; đặt tính cột, bậc khuyết để trống; bạn Minh bỏ sót hạng tử không có bạn cùng bậc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -123,12 +123,12 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 <script>
 {
 /* =====================================================================
-   KỊCH BẢN (khuôn K3, Toán 7, Bài 26 phần 1, trạm "Cộng hai đa thức"; theo thứ tự SGK Kết nối tri thức)
+   KỊCH BẢN (khuôn K3, Toán 7, Bài 26 phần 1, trạm "Cộng hai đa thức")
    Lượt dạy: Nhớ lại (cộng hai đơn thức cùng bậc)
              · Khám phá 4 (mở đầu bằng số: coi 7 như x; bỏ dấu ngoặc; xếp thẻ vào khay cùng bậc; cộng trong từng khay = Cách 1)
              · Gọi tên 1 (bỏ ngoặc, nhóm hạng tử cùng bậc) · Xem mẫu 1 (Cách 2 đặt tính cột: Cherry làm các cột đầu)
              · Tự làm 2 (đặt tính cột cả bài; dòng sai của Minh: bỏ sót hạng tử không có bạn cùng bậc) · Mẹo 1 (bậc khuyết để trống)
-   Khép vòng: đặt tính cột; chọn tổng đúng.  Lấy sao: đặt tính cột; chọn tổng đúng; hệ số của một bậc; cộng ba đa thức (Vận dụng 1).
+   Khép vòng: đặt tính cột; chọn tổng đúng.  Lấy sao: đặt tính cột; chọn tổng đúng; hệ số của một bậc; cộng ba đa thức.
    Dữ liệu khuôn K3: đa thức bậc ≤ 3, hệ số nguyên ±1..7; luôn có một bậc chỉ một đa thức có (bậc khuyết); tổng không triệt tiêu bậc nào;
    luatsai: bỏ ngoặc đổi dấu, bỏ sót hạng tử lẻ, cộng thành hiệu.
    ===== */
@@ -208,7 +208,7 @@ const DAY=[
  {pha:1,f:lai=>{const o=pq(lai),bacs=[3,2,1,0].filter(d=>o.P[d]||o.Q[d]);let k=0;const dap=[];
   const dong=bacs.map(d=>{if(o.P[d]&&o.Q[d]){dap.push(o.S[d]);return[`${ds([[o.P[d],d],[o.Q[d],d]])} = ${oTrong(k++,d)}`]}return[`${hd(o.P[d]||o.Q[d],d)}: giữ nguyên`,1]});
   return dien(dong,dap,{hoi:'Bước 3: **cộng** trong từng khay. Hạng tử lẻ loi thì **giữ nguyên**.',kiem:v=>{const i=v.findIndex((x,j)=>x!==dap[j]);if(i<0)return '';const d=bacs.filter(b=>o.P[b]&&o.Q[b])[i];return v[i]===o.P[d]-o.Q[d]?'Cộng, không trừ nhé.':`Cộng ${am(o.P[d])} với ${am(o.Q[d])}.`},
-   khen:`Đúng! P + Q = ${viet(o.S)}. Đó là **Cách 1** trong sách.`,ly:`P + Q = ${nhom(o)} = ${viet(o.S)}.`})}},
+   khen:`Đúng! P + Q = ${viet(o.S)}. Đó là cách gom các hạng tử cùng bậc.`,ly:`P + Q = ${nhom(o)} = ${viet(o.S)}.`})}},
  {pha:2,f:()=>({loai:'meo',mau:['Cộng hai đa thức: bỏ dấu ngoặc, rồi nhóm các hạng tử','.'],hoi:'Gọi tên cách vừa làm. Điền chỗ trống.',opts:['cùng bậc','cùng dấu','đứng cạnh nhau'],
   sai:['','x^2 và x cùng dấu nhưng **không** cộng được với nhau.','Hạng tử cùng bậc có thể đứng **xa** nhau.'],khen:'Đúng! Chỉ hạng tử **cùng bậc** mới gộp được.',ly:QT})},
  {pha:3,f:()=>{const o=sinhDT(),bacs=[3,2,1,0].filter(d=>o.P[d]||o.Q[d]),m=2,kq={},dap=[];bacs.forEach((d,i)=>{if(i<m)kq[d]=i?(o.S[d]<0?'− ':'+ ')+than(o.S[d],d):hd(o.S[d],d);else{kq[d]=oTrong(dap.length,d);dap.push(o.S[d])}});

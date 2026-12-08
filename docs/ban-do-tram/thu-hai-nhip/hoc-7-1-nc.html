@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn học · Nhân, chia số hữu tỉ</title>
-<meta name="claude:search" content="Bản thử màn học Toán 7 Bài 2 mục 2 (SGK Kết nối tri thức), trạm Nhân, chia số hữu tỉ: HĐ3 (0,36 · −5/9; −7/6 : 1 5/7), Ví dụ 3 (−2,4 : 6/5), dấu của tích, số nghịch đảo, lỗi quên đảo số chia.">
+<meta name="claude:search" content="Bản thử màn học Toán 7, trạm Nhân, chia số hữu tỉ: dấu của tích, số nghịch đảo, chia là nhân nghịch đảo, lỗi quên đảo số chia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -114,10 +114,10 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 <script>
 {
 /* =====================================================================
-   KỊCH BẢN (khuôn K2, Toán 7, Bài 2 mục 2, trạm "Nhân, chia số hữu tỉ"; theo SGK trang 12: HĐ3, khung quy tắc, Ví dụ 3, Luyện tập 3)
-   Lượt dạy: Nhớ lại 1 (nhân phân số dương) · Khám phá 4 (tích khác dấu; HĐ3a hai bước; nghịch đảo cho HĐ3b)
-             · Gọi tên 1 (chia là nhân nghịch đảo) · Xem mẫu 1 (Ví dụ 3b) · Tự làm 3 (nhân; chia; Minh quên đảo số chia) · Mẹo 1 (dấu)
-   Khép vòng: nhân; chia.  Lấy sao: nhân; số thập phân; chọn trong 4 phương án sinh từ luật sai; chia đều thực tế.
+   KỊCH BẢN (khuôn K2, Toán 7, Bài 2 mục 2, trạm "Nhân, chia số hữu tỉ")
+   Lượt dạy: Nhớ lại 1 (nhân phân số dương) · Khám phá 4 (tích khác dấu; hai bước; nghịch đảo cho)
+             · Gọi tên 1 (chia là nhân nghịch đảo) · Xem mẫu 1 · Tự làm 3 (nhân; chia; Minh quên đảo số chia) · Mẹo 1 (dấu)
+   Khép vòng: nhân; chia. Lấy sao: nhân; số thập phân; chọn trong 4 phương án sinh từ luật sai; chia đều thực tế.
    luatsai: sai dấu, chia mà không đảo, đảo nhầm số bị chia, cộng mẫu.
    ===================================================================== */
 const $=s=>document.querySelector(s);
@@ -201,13 +201,13 @@ const TP=[['0,25',F(1,4)],['−0,25',F(-1,4)],['0,36',F(9,25)],['−2,4',F(-12,5
 const DAY=[
  {pha:0,f:()=>{const a=soP({duong:1}),b=soP({duong:1}),r=nhan(a,b);return dien([[`${vt(a)} · ${vt(b)} = {[0]/[1]}`]],[r.p,r.q],{hoi:'Nhớ lại lớp 6: nhân hai phân số.',kiem:kq(r,a,b,'·'),khen:'Đúng! Tử nhân tử, mẫu nhân mẫu.',ly:lg(a,b,'·')})}},
  {pha:1,f:()=>{const a=soP({am:1}),b=soP({duong:1}),r=nhan(a,b),m=a.q*b.q;return dien([[`${vt(a)} · ${vt(b)} = {[0]/${m}}`]],[a.p*b.p],{hoi:'Giờ một số **âm**. Tính tử của tích.',kiem:v=>v[0]===a.p*b.p?'':v[0]===-a.p*b.p?'Âm nhân dương ra **âm**.':`Tử nhân tử: ${am(a.p)} · ${b.p}.`,khen:'Đúng! Hai số **khác dấu** thì tích **âm**, như với số nguyên.',ly:lg(a,b,'·')})}},
- {pha:1,f:()=>dien([['0,36 = {36/100} = {[0]/25}']],[9],{hoi:'HĐ3: tính 0,36 · {−5/9}. Trước hết viết 0,36 thành **phân số tối giản**.',kiem:v=>v[0]===9?'':'Chia cả tử và mẫu của {36/100} cho 4.',khen:'Đúng! 0,36 = {9/25}.',ly:'{36/100} = {9/25}.'})},
- {pha:1,f:()=>{const a=F(9,25),b=F(-5,9),r=nhan(a,b);return dien([['0,36 · {−5/9} = {9/25} · {−5/9} = {[0]/[1]}']],[r.p,r.q],{hoi:'Giờ nhân hai phân số.',kiem:kq(r,a,b,'·'),khen:'Đúng! {9/25} · {−5/9} = {−45/225} = {−1/5}. Số thập phân cũng nhân được: viết thành phân số trước.',ly:'{9/25} · {−5/9} = {−1/5}.'})}},
- {pha:1,f:()=>dien([['1{5/7} = {12/7}',1],['Số nghịch đảo của {12/7} là {[0]/[1]}']],[7,12],{hoi:'HĐ3b: tính {−7/6} : 1{5/7}. Chia thì nhân với **số nghịch đảo**. Tìm số nghịch đảo của {12/7}.',
-  kiem:v=>v[0]*12===v[1]*7&&v[1]?'':v[0]===-12||v[0]===-7?'Số nghịch đảo giữ **dấu**, chỉ đảo tử và mẫu.':'Đảo tử và mẫu: {12/7} thành {7/12}.',khen:'Đúng! {−7/6} : {12/7} = {−7/6} · {7/12} = {−49/72}.',ly:'Nghịch đảo của {12/7} là {7/12}.'})},
+ {pha:1,f:()=>dien([['0,48 = {48/100} = {[0]/25}']],[12],{hoi:'Tính 0,48 · {−5/12}. Trước hết viết 0,48 thành **phân số tối giản**.',kiem:v=>v[0]===12?'':'Chia cả tử và mẫu của {48/100} cho 4.',khen:'Đúng! 0,48 = {12/25}.',ly:'{48/100} = {12/25}.'})},
+ {pha:1,f:()=>{const a=F(12,25),b=F(-5,12),r=nhan(a,b);return dien([['0,48 · {−5/12} = {12/25} · {−5/12} = {[0]/[1]}']],[r.p,r.q],{hoi:'Giờ nhân hai phân số.',kiem:kq(r,a,b,'·'),khen:'Đúng! {12/25} · {−5/12} = {−60/300} = {−1/5}. Số thập phân cũng nhân được: viết thành phân số trước.',ly:'{12/25} · {−5/12} = {−1/5}.'})}},
+ {pha:1,f:()=>dien([['2{1/3} = {7/3}',1],['Số nghịch đảo của {7/3} là {[0]/[1]}']],[3,7],{hoi:'Tính {−5/4} : 2{1/3}. Chia thì nhân với **số nghịch đảo**. Tìm số nghịch đảo của {7/3}.',
+  kiem:v=>v[0]*7===v[1]*3&&v[1]?'':v[0]===-7||v[0]===-3?'Số nghịch đảo giữ **dấu**, chỉ đảo tử và mẫu.':'Đảo tử và mẫu: {7/3} thành {3/7}.',khen:'Đúng! {−5/4} : {7/3} = {−5/4} · {3/7} = {−15/28}.',ly:'Nghịch đảo của {7/3} là {3/7}.'})},
  {pha:2,f:()=>({loai:'meo',mau:['Chia cho một số hữu tỉ khác 0 là nhân với','của số đó.'],hoi:'Gọi tên điều vừa thấy. Điền chỗ trống.',opts:['số nghịch đảo','số đối','chính nó'],
   sai:['','Số đối dùng khi **trừ**, không phải khi chia.','Nhân với chính nó là bình phương.'],khen:'Đúng! Như quy tắc chia phân số lớp 6.',ly:QT})},
- {pha:3,f:()=>{const [s,a]=pick(TP.filter(x=>x[1].p<0)),b=pick([F(6,5),F(3,4),F(2,3),F(4,5)]),r=chia(a,b);return dien([[`${s} : ${vt(b)} = ${vt(a)} : ${vt(b)}`,1],[`= ${vt(a)} · {[0]/[1]}`],[`= ${vt(r)}`,1]],[b.q,b.p],{hoi:`Như Ví dụ 3b: tính ${s} : ${vt(b)}. Cherry đã đổi ${s} ra phân số. Cậu viết **số nghịch đảo** của ${vt(b)}.`,
+ {pha:3,f:()=>{const [s,a]=pick(TP.filter(x=>x[1].p<0)),b=pick([F(6,5),F(3,4),F(2,3),F(4,5)]),r=chia(a,b);return dien([[`${s} : ${vt(b)} = ${vt(a)} : ${vt(b)}`,1],[`= ${vt(a)} · {[0]/[1]}`],[`= ${vt(r)}`,1]],[b.q,b.p],{hoi:`Tính ${s} : ${vt(b)}. Cherry đã đổi ${s} ra phân số. Cậu viết **số nghịch đảo** của ${vt(b)}.`,
   kiem:v=>v[0]===b.q&&v[1]===b.p?'':v[0]===b.p?'Đảo **tử và mẫu** của số chia.':'Số nghịch đảo của '+vt(b)+' là {'+b.q+'/'+b.p+'}.',khen:`Đúng! Kết quả: ${vt(r)}.`,ly:lg(a,b,':')})}},
  {pha:4,f:()=>{const a=soP(),b=soP(),r=nhan(a,b);return dien([[`${vt(a)} · ${vp(b)} = {[0]/[1]}`]],[r.p,r.q],{hoi:'Tính (rút gọn nếu được).',kiem:kq(r,a,b,'·'),khen:'Giỏi!',ly:lg(a,b,'·')})}},
  {pha:4,f:()=>{const a=soP(),b=soP(),r=chia(a,b);return dien([[`${vt(a)} : ${vp(b)} = {[0]/[1]}`]],[r.p,r.q],{hoi:'Tính.',kiem:kq(r,a,b,':'),khen:'Giỏi!',ly:lg(a,b,':')})}},

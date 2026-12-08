@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn học · Tính chất dãy tỉ số bằng nhau</title>
-<meta name="claude:search" content="Bản thử màn học lý thuyết Toán 7 khuôn K5 (dãy tỉ số bằng nhau), mở từ bản đồ lưới ô: trạm Dùng tính chất dãy tỉ số bằng nhau (SGK Kết nối tri thức Bài 21). Sơ đồ đoạn thẳng: x gồm a ô, y gồm b ô bằng nhau; gộp hai đoạn để tìm một ô; cộng, trừ tử và mẫu; tìm hai số biết tổng hoặc hiệu; nhận ra lỗi cộng mẫu khi tử trừ.">
+<meta name="claude:search" content="Bản thử màn học lý thuyết Toán 7 khuôn K5 (dãy tỉ số bằng nhau), mở từ bản đồ lưới ô: trạm Dùng tính chất dãy tỉ số bằng nhau. Sơ đồ đoạn thẳng: x gồm a ô, y gồm b ô bằng nhau; gộp hai đoạn để tìm một ô; cộng, trừ tử và mẫu; tìm hai số biết tổng hoặc hiệu; nhận ra lỗi cộng mẫu khi tử trừ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -116,13 +116,13 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 <script>
 {
 /* =====================================================================
-   KỊCH BẢN (khuôn K5, Toán 7, Bài 21, trạm "Dùng tính chất dãy tỉ số bằng nhau"; theo thứ tự SGK Kết nối tri thức)
+   KỊCH BẢN (khuôn K5, Toán 7, Bài 21, trạm "Dùng tính chất dãy tỉ số bằng nhau")
    Lượt dạy: Nhớ lại (x/a = k thì x = k · a)
-             · Khám phá 4 (HĐ1: tính (a + c)/(b + d) và (a − c)/(b − d) từ một tỉ lệ thức, thấy bằng tỉ số cũ;
+             · Khám phá 4 (tính (a + c)/(b + d) và (a − c)/(b − d) từ một tỉ lệ thức, thấy bằng tỉ số cũ;
                sơ đồ đoạn thẳng: x gồm a ô, y gồm b ô, bấm Gộp, tìm một ô; tính x, y)
-             · Gọi tên 1 (tính chất) · Xem mẫu 1 (Ví dụ 1: x/a = y/b, x + y = s; em tính x, y)
+             · Gọi tên 1 (tính chất) · Xem mẫu 1 (x/a = y/b, x + y = s; em tính x, y)
              · Tự làm 2 (cả bài có tổng; dòng sai của Minh: tử trừ mà mẫu cộng) · Mẹo 1
-   Khép vòng: biết tổng; biết hiệu.  Lấy sao: biết tổng; biết hiệu (có thể ra số âm như Luyện tập SGK); ba tỉ số; bài chữ chia theo tỉ lệ.
+   Khép vòng: biết tổng; biết hiệu.  Lấy sao: biết tổng; biết hiệu (có thể ra số âm); ba tỉ số; bài chữ chia theo tỉ lệ.
    Dữ liệu khuôn K5: a, b nguyên dương khác nhau, một ô k nguyên; luatsai: nhân nhầm mẫu (x = k · b), quên nhân (x = k), tử trừ mà mẫu cộng.
    ===== */
 const $=s=>document.querySelector(s);
@@ -182,7 +182,7 @@ const loiHai=p=>`${p.dong}. Vậy x = ${am(p.k)} · ${p.a} = ${am(p.x)}, y = ${a
 const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Tự làm','Khép vòng','Lấy sao'];
 const QT='Từ {a/b} = {c/d} suy ra {a/b} = {c/d} = {a + c/b + d} = {a − c/b − d}. Dãy nhiều tỉ số cũng thế: tử **cộng** thì mẫu **cộng**, tử **trừ** thì mẫu **trừ**.';
 const dien=(dong,dap,o)=>({loai:'dien',dong,dap,n:dap.length,...o});
-// tỉ lệ thức của HĐ1, dùng chung hai màn: {a/b} = {c/d}, a > c
+// tỉ lệ thức mở đầu, dùng chung hai màn: {a/b} = {c/d}, a > c
 const tl=lai=>{if(lai||!S.tl){const [p,q]=pick([[1,2],[2,3],[3,4],[2,5],[3,5],[1,3],[3,2],[5,4],[4,3]]),m=R(2,4);S.tl={a:p*m,b:q*m,c:p,d:q,p,q}}return S.tl};
 const chamPS=(t,u,goi)=>v=>{if(v[1]===0)return 'Mẫu phải **khác 0**.';if(v[0]===t&&v[1]===u||bang(F(v[0],v[1]),F(t,u)))return '';return goi};
 const sd=lai=>{if(lai||!S.sd){let a,b;do{a=R(2,6);b=R(2,6)}while(a===b);const k=R(2,6);S.sd={a,b,k,tong:k*(a+b)}}return S.sd};
@@ -202,7 +202,7 @@ const DAY=[
   khen:`Đúng! x = ${o.a*o.k}, y = ${o.b*o.k}. Thử lại: ${o.a*o.k} + ${o.b*o.k} = ${o.tong}.`,ly:`x = ${o.k} · ${o.a} = ${o.a*o.k}; y = ${o.k} · ${o.b} = ${o.b*o.k}.`})}},
  {pha:2,f:()=>({loai:'meo',so:1,mau:['Từ {a/b} = {c/d} suy ra {a/b} = {c/d} = {a + c/b + d} =',''],hoi:'Đó là **tính chất của dãy tỉ số bằng nhau**. Chọn phần còn thiếu.',
   opts:['{a − c/b − d}','{a − c/b + d}','{a + c/b − d}'],sai:['','Tử **trừ** thì mẫu cũng phải **trừ**.','Tử **trừ** thì mẫu cũng phải **trừ**.'],khen:'Đúng! Tử cộng thì mẫu cộng, tử trừ thì mẫu trừ.',ly:QT})},
- {pha:3,f:()=>{const p=sinhHai({dau:'+',lon:1});return dien([[p.de,1],[p.dong,1],[`x = ${p.k} · ${p.a} = [0]`],[`y = ${p.k} · ${p.b} = [1]`]],[p.x,p.y],{hoi:'Ví dụ: Cherry dùng tính chất để tìm **một tỉ số**. Cậu tính **x** và **y**.',kiem:chamXY(p),khen:'Đúng! Làm y như Ví dụ 1 trong sách.',ly:loiHai(p)})}},
+ {pha:3,f:()=>{const p=sinhHai({dau:'+',lon:1});return dien([[p.de,1],[p.dong,1],[`x = ${p.k} · ${p.a} = [0]`],[`y = ${p.k} · ${p.b} = [1]`]],[p.x,p.y],{hoi:'Ví dụ: Cherry dùng tính chất để tìm **một tỉ số**. Cậu tính **x** và **y**.',kiem:chamXY(p),khen:'Đúng! Một phần bằng nhau, rồi nhân lên.',ly:loiHai(p)})}},
  {pha:4,f:()=>{const p=sinhHai({dau:'+',lon:1});return dien([[p.de,1],['x = [0]'],['y = [1]']],[p.x,p.y],{hoi:'Cậu tự làm: tìm **x** và **y**.',kiem:chamXY(p),khen:'Giỏi!',ly:loiHai(p)})}},
  {pha:4,f:()=>{const p=sinhHai({dau:'−'}),L=[p.de,`{x/${p.a}} = {y/${p.b}} = {x − y/${p.a} + ${p.b}}`,`= ${vt(F(p.s,p.a+p.b))}`];
   return{loai:'chu',bai:1,chu:L,dung:1,hoi:'Bạn Minh làm thế này. Chạm **dòng sai**.',sai:['Đề bài chép đúng mà.','','Dòng này tính đúng theo dòng trên. Lỗi ở **trước** đó.'],
