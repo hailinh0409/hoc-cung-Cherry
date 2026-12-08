@@ -32,6 +32,7 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 
 - Thầy chốt (08/12/2026): **hai mạch song song cả năm**, Đại số (gồm Thống kê & Xác suất) và Hình học; mỗi mạch tự mở lần lượt, có ô đỏ riêng, Thử thách cuối phần mở phần sau cùng mạch. Giữ thanh dưới Nhiệm vụ · Luyện tập · Thi đấu; đề ôn ở Luyện tập › Ôn tập; mục lục có dòng Ôn thi học kì I/II. Đã cập nhật bản thử lưới ô.
 - Thêm nút **‹ Khối 7** ở góc trái đầu trang lưới ô: chạm mở màn chọn khối (giả lập 6–9, bản thử chỉ có khối 7), chọn lại khối thì về đúng ô đỏ đang học.
+- Thầy ưng cách tổ chức lưới ô (08/12/2026), bắt tay làm **màn lý thuyết**. Bản thử đầu: `docs/ban-do-tram/thu-hai-nhip/hoc.html`, mở từ ô đỏ Hình học trên lưới (Toán 7 Bài 9, trạm 2 *Dùng dấu hiệu so le trong, đồng vị*, khuôn K6), học xong quay về lưới với số sao. Gồm lượt dạy 11 lần trả lời (Nhớ lại 1 · Khám phá 3 có **xoay đường b** · Gọi tên 1 · Đọc hiểu 1 · Xem mẫu 2 · Tự làm 2 · Mẹo 1), Khép vòng 2 câu, Lấy sao 4 câu. Mọi số đo máy sinh từ hình (góc φ của c, độ nghiêng θ của b); sai lần 2 thì câu quay lại cuối lượt với số mới; chép số ở A khi a không song song b là bẫy có lời riêng. Cùng artifact lưới ô (file `hoc.html`).
 
 ## Đang làm dở
 - Không có.

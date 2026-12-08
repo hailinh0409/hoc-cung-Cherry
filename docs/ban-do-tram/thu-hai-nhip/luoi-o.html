@@ -238,8 +238,8 @@ function chamO(i,j,k,el){const v=P[i][j][k],kt=keTiep(CH[i].mach),nay=kt&&kt.joi
  if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao(phanMo(i)?'Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.':'Phần này chưa mở. Làm Thử thách cuối phần để vượt.');return}
  mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:v==='v'?'<p>Cậu đã học vượt ô này. Học để lấy sao nhé.</p>':''}
-  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên.</p>`);
- $('#hoc').onclick=()=>{const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
+  <button class="go" id="hoc">${nay?'Học':typeof v==='number'&&v<3?'Học lại lấy thêm sao':'Học'}</button><p class="gl">${t[0]==='Dùng dấu hiệu so le trong, đồng vị'?'Trạm này có màn học thật (bản thử).':'Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên. Màn học thật có ở ô đỏ Hình học.'}</p>`);
+ $('#hoc').onclick=()=>{if(h.tram[k][0]==='Dùng dấu hiệu so le trong, đồng vị'){location.href='hoc.html#t='+[i,j,k].join(',');return}const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
   let t=`Xong ${h.lt?'ô ôn tập':'trạm'}! +${'★'.repeat(P[i][j][k])}`;if(cu===null&&hangXong(i,j)&&!h.lt)t+=' · Rương mở!';if(cu===null&&phanXong(i))t+=` · Xong phần ${CH[i].so}!`;bao(t);setTimeout(cuonToiNay,350)}}
 function vuotHang(i,j){const h=CH[i].h[j],n=h.tram.length,nc=Math.min(8,Math.max(6,n*2));
  mo(`<span class="tag">${SET} Học vượt</span><h3>Vượt: ${esc(h.ten)}</h3><p>${nc} câu từ câu vượt của ${n} trạm. Đúng từ ${Math.ceil(nc*.8)} câu là đạt. Chưa đạt thì ô nào làm đúng vẫn được tính xong.</p>
@@ -272,6 +272,10 @@ function chonKhoi(){const k=$('#khoi');k.innerHTML=`<h2>Chọn khối</h2><div c
  k.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k!=='7')return bao('Bản thử chỉ có khối 7.');k.classList.remove('on');cuonToiNay()});k.querySelector('.on').focus({preventScroll:true})}
 window.LUOI={get P(){return P},datLai:()=>{datLai();doiMach(mach)},keTiep,mucLuc,cuoiPhan,doiMach};
 doiMach('hh');
+// quay về từ màn học: index.html#xong=i,j,k,sao
+{const m=location.hash.match(/xong=(\d+),(\d+),(\d+),(\d)/);if(m){const [i,j,k,s]=m.slice(1).map(Number),cu=P[i]&&P[i][j]&&P[i][j][k];
+ if(cu!==undefined){P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;moi=[i,j,k];doiMach(CH[i].mach);let t=`Xong trạm! +${'★'.repeat(s)}`;if(cu===null&&hangXong(i,j))t+=' · Rương mở!';bao(t)}
+ history.replaceState(null,'',location.pathname+location.search)}}
 window.addEventListener('resize',()=>{$('#pages').scrollLeft=trang*$('#pages').clientWidth});
 }
 </script>
