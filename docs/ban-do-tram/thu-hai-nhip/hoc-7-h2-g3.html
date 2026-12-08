@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Màn học · Nhận ra cạnh và hai góc kề</title>
-<meta name="claude:search" content="Bản thử màn học Toán 7 Hình học, trạm Nhận ra cạnh và hai góc kề: hai góc kề một cạnh của tam giác, góc đối diện, nhận trên hình.">
+<title>Màn học · Tính góc thứ ba khi biết hai góc</title>
+<meta name="claude:search" content="Bản thử màn học Toán 7 Hình học, trạm Tính góc thứ ba khi biết hai góc: tổng ba góc tam giác 180°, đo và ghép ba góc thành góc bẹt, kẻ đường song song chứng minh, có tam giác với ba góc cho trước không, lỗi quên trừ một góc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -110,7 +110,7 @@ sup.mb{vertical-align:.95em}sup .blank,sup.mb .blank{height:28px;min-width:30px;
 .hinh{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px;margin-bottom:10px;display:flex;justify-content:center}
 .hinh svg{width:100%;max-width:340px;height:auto;max-height:230px;font-family:Nunito,sans-serif}
 .hinh .ln{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;fill:none}.hinh .ln2{stroke:var(--mute,#7a8a86);stroke-width:2;stroke-dasharray:5 5;fill:none}
-.hinh text{font-weight:800;font-size:15px;fill:var(--ink)}.hinh text.nh{font-size:14px}.nw{white-space:nowrap}.hinh text.sd{font-size:13px;font-weight:700;fill:#3b7dd8}
+.hinh text{font-weight:800;font-size:15px;fill:var(--ink)}.hinh text.nh{font-size:14px}
 .gh{position:relative;display:inline-block;padding-top:.12em;line-height:1.15}.gh.g1::before{left:-12%;right:-12%;height:.26em;top:.02em}.gh::before{content:'';position:absolute;left:8%;right:8%;top:-.02em;height:.32em;border:.085em solid currentColor;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
 </style>
 </head>
@@ -124,8 +124,8 @@ sup.mb{vertical-align:.95em}sup .blank,sup.mb .blank{height:28px;min-width:30px;
 <script>
 {
 /* =====================================================================
-   KỊCH BẢN (khuôn K2 có hình vẽ, Toán 7 Hình học, trạm "Nhận ra cạnh và hai góc kề")
-   Tìm hai góc kề một cạnh: hai góc ở hai đầu mút của cạnh.
+   KỊCH BẢN (khuôn K2 có hình vẽ, Toán 7 Hình học, trạm "Tính góc thứ ba khi biết hai góc")
+   Lượt dạy: Nhớ lại 1 · Khám phá 3 (cộng ba góc; tam giác khác; kẻ song song) · Gọi tên 1 · Xem mẫu 1 · Tự làm 3 · Mẹo 1.
    ===================================================================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,7 +142,7 @@ const PSO=/\{([^{}\/]+)\/([^{}\/]+)\}/g;
 const ps=h=>h.replace(PSO,(_,t,m)=>`<span class="ps" role="img" aria-label="${t.replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'ô trống')} phần ${m.replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'ô trống')}"><span>${t}</span><span>${m}</span></span>`);
 const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ᵐ':'m','ⁿ':'n','·':' · '};
 // công thức: căn có gạch ngang, ngoặc cao quanh phân số, số mũ bằng <sup>, "mũ [ô]" thành ô số mũ
-const cthuc=h=>h.replace(/«([^»]+)»/g,(_,x)=>`<span class="gh${x.length===1?' g1':''}">${x}</span>`).replace(/Δ([A-Z]+)/g,'<span class="nw">Δ$1</span>').replace(/ mũ (\[\d+\])/g,'<sup class="mb">$1</sup>').replace(/ mũ \(([^()]*)\)/g,'<sup>$1</sup>')
+const cthuc=h=>h.replace(/«([^»]+)»/g,(_,x)=>`<span class="gh${x.length===1?' g1':''}">${x}</span>`).replace(/ mũ (\[\d+\])/g,'<sup class="mb">$1</sup>').replace(/ mũ \(([^()]*)\)/g,'<sup>$1</sup>')
  .replace(/√(\{[^{}]*\/[^{}]*\}|\([^()]*\)|[0-9]+(?:,[0-9]+)?)/g,(_,x)=>`<span class="can${x[0]==='{'?' cao':''}"><span class="cd">√</span><span class="cb">${x}</span></span>`)
  .replace(/\((\{[^{}]*\/[^{}]*\})\)/g,'<span class="ngl">(</span>$1<span class="ngl">)</span>')
  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐⁿ]+(?:·[⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿ]+)?/g,m=>'<sup>'+[...m].map(c=>SUPM[c]).join('')+'</sup>')
@@ -264,61 +264,24 @@ function veTG(P,o={}){const ten=o.ten||{A:'A',B:'B',C:'C'};let s=`<path class="l
  for(const [K,v] of Object.entries(o.goc||{})){const [X,Y]=['A','B','C'].filter(x=>x!==K);s+=v.vuong?(()=>{const d1=huong(P[K],P[X]),d2=huong(P[K],P[Y]),dd=(d2-d1+360)%360;return vuong(P[K],dd<180?d1:d2,12)})():cungDinh(P[K],P[X],P[Y],{mau:v.mau||'do',t:v.t,xa:14})}
  const G=[(P.A[0]+P.B[0]+P.C[0])/3,(P.A[1]+P.B[1]+P.C[1])/3];for(const K of ['A','B','C']){const d=huong(G,P[K]);s+=chuO(P[K],15,d,ten[K])}
  return svgH(s,200)}
-// tam giác co vào ô bx = [x, y, rộng, cao]; lat: lật ngang
-function tgO(gB,gC,bx,lat){const gA=180-gB-gC,t=Math.sin(rad(gC))/Math.sin(rad(gA));let P={B:[0,0],C:[1,0],A:[t*Math.cos(rad(gB)),-t*Math.sin(rad(gB))]};
- if(lat)for(const K in P)P[K]=[1-P[K][0],P[K][1]];const V=Object.values(P),xs=V.map(p=>p[0]),ys=V.map(p=>p[1]),W=Math.max(...xs)-Math.min(...xs),H=Math.max(...ys)-Math.min(...ys),k=Math.min(bx[2]/W,bx[3]/H);
- const x0=bx[0]+(bx[2]-k*W)/2-k*Math.min(...xs),y0=bx[1]+(bx[3]-k*H)/2-k*Math.min(...ys);for(const K in P)P[K]=[+(x0+k*P[K][0]).toFixed(1),+(y0+k*P[K][1]).toFixed(1)];return P}
-// n gạch nhỏ ở giữa đoạn pq (đánh dấu cạnh bằng nhau)
-function gach(p,q,n,mau){const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=huong(p,q),s=[];for(let i=0;i<n;i++){const c=Pt(m,(i-(n-1)/2)*5,d);s.push(doan(Pt(c,6,d+90),Pt(c,6,d-90)))}return s.join('').replace(/class="ln"/g,`class="ln" style="stroke:${mau||'var(--red)'};stroke-width:2.2"`)}
-// vẽ nhiều tam giác; mỗi cái {P, ten:{A,B,C}, canh:{AB:1,BC:2}, goc:{A:{mau,t,vuong}}}
-function veTGs(L,h=200){let s='';for(const T of L){const P=T.P,ten=T.ten||{A:'A',B:'B',C:'C'};s+=`<path class="ln" d="M${P.A}L${P.B}L${P.C}Z" stroke-linejoin="round"/>`;
- for(const [k,n] of Object.entries(T.canh||{}))s+=gach(P[k[0]],P[k[1]],n);
- for(const [K,v] of Object.entries(T.goc||{})){const [X,Y]=['A','B','C'].filter(x=>x!==K);if(v.vuong){const d1=huong(P[K],P[X]),d2=huong(P[K],P[Y]),dd=(d2-d1+360)%360;s+=vuong(P[K],dd<180?d1:d2,10)}else s+=cungDinh(P[K],P[X],P[Y],{mau:v.mau||'do',t:v.t,r:v.r||16,xa:12})}
- const G=[(P.A[0]+P.B[0]+P.C[0])/3,(P.A[1]+P.B[1]+P.C[1])/3];for(const [k,t] of Object.entries(T.so||{})){const p=P[k[0]],q=P[k[1]],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],d=huong(p,q),o=Pt(m,1,d+90),out=((o[0]-m[0])*(m[0]-G[0])+(o[1]-m[1])*(m[1]-G[1]))>=0?d+90:d-90;s+=chuO(m,12,out,t,{cls:'sd'})}
- for(const K of ['A','B','C'])if(!(T.an||[]).includes(K))s+=chuO(P[K],13,huong(G,P[K]),ten[K])}return svgH(s,h)}
-// tam giác theo ba cạnh: a=BC, b=CA, c=AB -> góc B, C
-const gocTuCanh=(a,b,c)=>[Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI,Math.acos((a*a+b*b-c*c)/(2*a*b))*180/Math.PI];
-// hai tam giác bằng nhau: ΔABC và tam giác thứ hai (tên ngẫu nhiên, đỉnh tương ứng theo thứ tự A, B, C)
-function haiTG(o={}){const gB=o.gB||R(45,75),gC=o.gC||R(35,60),T2=o.t2||pick(['MNP','DEF','HIK','XYZ']),ds=mix([0,1,2]),ten2={A:T2[ds[0]],B:T2[ds[1]],C:T2[ds[2]]};
- const tg1={P:tgO(gB,gC,[26,24,104,140]),ten:{A:'A',B:'B',C:'C'},canh:o.canh||{},goc:o.goc||{}},tg2={P:tgO(gB,gC,[170,24,104,140],o.lat!==0),ten:ten2,canh:o.canh2||o.canh||{},goc:o.goc2||o.goc||{}};
- const tu={A:ten2.A,B:ten2.B,C:ten2.C},kh=`Δ${tu.A}${tu.B}${tu.C}`;const y0=Math.min(...Object.values(tg1.P).map(p=>p[1]))-26;for(const T of [tg1,tg2])for(const K in T.P)T.P[K]=[T.P[K][0],+(T.P[K][1]-y0).toFixed(1)];const yM=Math.max(...Object.values(tg1.P).map(p=>p[1]));return{hinh:veTGs([tg1,tg2],Math.round(yM+28)),tu,kh,ten2,gB,gC}}
-const doiCanh=(tu,s)=>s.split('').map(c=>tu[c]).join('');
-// hai tam giác cho bằng ba cạnh (số đo), tam giác 2 tên T2 (mặc định đỉnh tương ứng xáo)
-function haiTGso(s1,s2,o={}){const [b1,c1]=gocTuCanh(s1.BC,s1.CA,s1.AB),[b2,c2]=gocTuCanh(s2.BC,s2.CA,s2.AB),T2=o.t2||pick(['MNP','DEF','HIK','XYZ']),ds=o.giu?[0,1,2]:mix([0,1,2]),ten2={A:T2[ds[0]],B:T2[ds[1]],C:T2[ds[2]]};
- const t1={P:tgO(b1,c1,[26,24,104,130]),ten:{A:'A',B:'B',C:'C'},so:{AB:s1.AB,BC:s1.BC,CA:s1.CA}},t2={P:tgO(b2,c2,[170,24,104,130],true),ten:ten2,so:{AB:s2.AB,BC:s2.BC,CA:s2.CA}};
- const y0=Math.min(...[t1,t2].flatMap(T=>Object.values(T.P).map(p=>p[1])))-30;let yM=0;for(const T of [t1,t2])for(const K in T.P){T.P[K]=[T.P[K][0],+(T.P[K][1]-y0).toFixed(1)];yM=Math.max(yM,T.P[K][1])}
- return{hinh:veTGs([t1,t2],Math.round(yM+30)),tu:ten2,kh:'Δ'+ten2.A+ten2.B+ten2.C}}
-// tứ giác ABCD đối xứng qua AC (hình "cánh diều"): ΔABC và ΔADC
-function veDieu(o={}){const A=[40,110],C=[262,110],xb=o.xb||R(105,150),hb=o.hb||R(62,80),B=[xb,110-hb],D=[xb,110+hb],cnh=o.canh===undefined?{AB:1,CB:2}:o.canh,cnh2=o.canh2===undefined?{AB:1,CB:2}:o.canh2;
- const t1={P:{A,B,C},ten:{A:'A',B:'B',C:'C'},canh:cnh,goc:o.goc||{}},t2={P:{A,B:D,C},ten:{A:'A',B:'D',C:'C'},canh:cnh2,goc:o.goc2||{},an:['A','C']};
- return veTGs([t1,t2],220).replace('</svg>',(o.them||'')+'</svg>')}
-// một tam giác, tên ngẫu nhiên
-const TENS=['ABC','MNP','DEF','HIK','XYZ','PQR'];
-function motTG(o={}){const T=o.ten||pick(TENS),ten={A:T[0],B:T[1],C:T[2]},gB=o.gB||R(48,72),gC=o.gC||R(40,62);const t={P:tgO(gB,gC,[80,26,140,140],o.lat),ten,canh:o.canh||{},goc:o.goc||{},so:o.so};const yM=Math.max(...Object.values(t.P).map(p=>p[1]));return{hinh:veTGs([t],Math.round(yM+30)),ten,T}}
-// hai tam giác chung đỉnh O, O là trung điểm AD và BC ("hình nơ")
-function veNo(o={}){const A=[46,36],B=[46,176],O=[150,106],D=[254,176],C=[254,36];const t1={P:{A:O,B:A,C:B},ten:{A:'O',B:'A',C:'B'},canh:o.canh||{AB:1,CA:2},goc:o.goc||{},an:['A']},t2={P:{A:O,B:D,C:C},ten:{A:'O',B:'D',C:'C'},canh:o.canh||{AB:1,CA:2},goc:o.goc2||o.goc||{},an:['A']};
- return veTGs([t1,t2],210).replace('</svg>',chu([150,78],'O')+'</svg>')}
-const g=(X,Y,Z)=>`«${X}${Y}${Z}»`;
-const QT='Trong một tam giác, mỗi cạnh có **hai góc kề**: hai góc ở hai đầu mút của cạnh đó. Trong ΔABC, cạnh BC kề «B» và «C»; góc còn lại «A» là góc **đối diện** cạnh BC.';
-const key=(p,q)=>['AB','BC','CA'].find(s=>s.includes(p)&&s.includes(q));
-const sinhKe=()=>{const T=pick(TENS),i=R(0,2),c=T[i]+T[(i+1)%3],d=T[(i+2)%3];return{loai:'chon',hoi:`Trong Δ${T}, hai góc kề cạnh ${c} là?`,opts:[`«${c[0]}» và «${c[1]}»`,`«${c[0]}» và «${d}»`,`«${c[1]}» và «${d}»`],sai:['',`«${d}» đối diện cạnh ${c}, không kề.`,`«${d}» đối diện cạnh ${c}, không kề.`],khen:'Đúng!',ly:`Hai đầu mút của ${c}: ${c[0]}, ${c[1]}.`}};
-const sinhCanh=()=>{const T=pick(TENS),i=R(0,2),c=T[i]+T[(i+1)%3],d=T[(i+2)%3];return{loai:'chon',hoi:`Trong Δ${T}, cạnh nào kề cả hai góc «${c[0]}» và «${c[1]}»?`,opts:[c,c[0]+d,c[1]+d],sai:['',`Cạnh này không đi qua ${c[1]}.`,`Cạnh này không đi qua ${c[0]}.`],khen:'Đúng!',ly:`Cạnh nối hai đỉnh ${c[0]}, ${c[1]}.`}};
-const sinhHinh=()=>{const co=Math.random()<.5,K=pick(['A','B','C']),[X,Y]=['A','B','C'].filter(x=>x!==K),canh={[key(X,Y)]:1},goc=co?{[X]:{mau:'do'},[Y]:{mau:'lam'}}:{[K]:{mau:'do'},[pick([X,Y])]:{mau:'lam'}},h=motTG({canh,goc});
- return{loai:'chon',hinh:h.hinh,hoi:'Hai góc tô màu có phải hai góc kề cạnh có gạch không?',opts:co?['Có','Không']:['Không','Có'],sai:['',co?'Hai góc nằm ở hai đầu cạnh có gạch.':`Góc ở ${h.ten[K]} đối diện cạnh có gạch.`],khen:'Đúng!',ly:`Hai góc kề cạnh ${h.ten[X]}${h.ten[Y]} là «${h.ten[X]}», «${h.ten[Y]}».`}};
+const QT='Tổng ba góc của một tam giác bằng **180°**: «A» + «B» + «C» = 180°. Biết hai góc thì tính được góc thứ ba: lấy 180° trừ tổng hai góc đã biết.';
+const sinhG3=()=>{for(;;){const b=R(25,100),c=R(25,100),a=180-b-c;if(a<20)continue;const hoi=pick(['A','B','C']),v={A:a,B:b,C:c},P=tgGoc(b,c),g={};for(const K of ['A','B','C'])g[K]={mau:K===hoi?'lam':'do',t:K===hoi?'?':v[K]+'°'};const [X,Y]=['A','B','C'].filter(x=>x!==hoi);
+ return dien([[`«${hoi}» = 180° − (${v[X]}° + ${v[Y]}°) = [0]°`]],[v[hoi]],{hinh:veTG(P,{goc:g}),hoi:`Tam giác ABC có «${X}» = ${v[X]}°, «${Y}» = ${v[Y]}°. Tính «${hoi}».`,kiem:kSo(v[hoi],[[180-v[X],'Phải trừ **cả hai** góc đã biết.'],[360-v[X]-v[Y],'Tổng ba góc là 180°, không phải 360°.']],`${v[X]} + ${v[Y]} = ${v[X]+v[Y]}; 180 − ${v[X]+v[Y]} = ?`),khen:'Đúng!',ly:`«${hoi}» = 180° − ${v[X]+v[Y]}° = ${v[hoi]}°.`})}};
+const sinhDeu=()=>{const b=R(35,70);return dien([['«B» = «C» = [0]°']],[b],{hinh:veTG(tgGoc(b,b),{goc:{A:{t:(180-2*b)+'°'},B:{mau:'lam',t:'?'},C:{mau:'lam',t:'?'}}}),hoi:`Tam giác ABC có «A» = ${180-2*b}° và «B» = «C». Tính «B».`,kiem:kSo(b,[[180-2*b,'Hai góc B, C chia đều phần còn lại.'],[2*b,'Chia đôi phần còn lại.']],`180 − ${180-2*b} = ${2*b}; chia 2.`),khen:'Đúng!',ly:`«B» = (180° − ${180-2*b}°) : 2 = ${b}°.`})};
+const sinhCo=()=>{const a=R(30,100),b=R(30,100),c=pick([180-a-b,180-a-b+pick([-10,10,20])]),ok=a+b+c===180;if(c<10)return sinhCo();return{loai:'chon',hoi:`Có tam giác nào có ba góc ${a}°, ${b}°, ${c}° không?`,opts:ok?['Có','Không']:['Không','Có'],sai:['',`${a} + ${b} + ${c} = ${a+b+c}${ok?' = 180.':' ≠ 180.'}`],khen:'Đúng!',ly:`Tổng ${a+b+c}°${ok?' = 180°: có.':' ≠ 180°: không có.'}`}};
 const DAY=[
- {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: trong ΔABC, góc xen giữa AB và AC là?',opts:['«A»','«B»','«C»'],sai:['','A là đỉnh chung.','A là đỉnh chung.'],khen:'Đúng! Hôm nay ta đổi vai: một **cạnh** và hai **góc**.',ly:'«A».'})},
- {pha:1,f:()=>{const h=motTG({ten:'ABC',canh:{BC:1},goc:{B:{mau:'do'},C:{mau:'lam'}}});return{loai:'chon',hinh:h.hinh,hoi:'Cạnh BC có gạch. Hai góc tô màu nằm ở đâu?',opts:['Ở hai đầu mút của BC','Đối diện BC','Một góc ở A'],sai:['','Hai góc chạm cạnh BC.','Không có góc nào ở A.'],khen:'Đúng! «B» và «C» là hai **góc kề** cạnh BC.',ly:QT}}},
- {pha:1,f:()=>{const h=motTG({ten:'ABC',canh:{BC:1},goc:{A:{mau:'vang'}}});return{loai:'chon',hinh:h.hinh,hoi:'Góc «A» (vàng) với cạnh BC thì sao?',opts:['«A» đối diện BC, không kề BC','«A» kề BC','«A» xen giữa BC'],sai:['','A không nằm trên BC.','Xen giữa dùng cho góc giữa hai cạnh.'],khen:'Đúng!',ly:QT}}},
- {pha:1,f:()=>({loai:'chon',hoi:'Mỗi cạnh của tam giác có mấy góc kề?',opts:['2','1','3'],sai:['','Cạnh có hai đầu mút.','Góc đối diện không kề.'],khen:'Đúng!',ly:QT})},
- {pha:2,f:()=>({loai:'meo',mau:['Hai góc ở hai đầu mút của một cạnh gọi là hai góc',' cạnh đó.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['kề','đối','xen giữa'],sai:['','Góc đối ở đỉnh còn lại.','"Xen giữa" là góc giữa hai cạnh.'],khen:'Đúng!',ly:QT})},
- {pha:3,f:()=>({loai:'chon',hoi:'Cherry tìm hai góc kề cạnh PQ của ΔPQR: lấy hai chữ của tên cạnh. Kết quả?',opts:['«P» và «Q»','«Q» và «R»','«P» và «R»'],sai:['','R không nằm trên PQ.','R không nằm trên PQ.'],khen:'Đúng!',ly:QT})},
- {pha:4,f:sinhKe},
- {pha:4,f:sinhHinh},
- {pha:4,f:sinhCanh},
- {pha:4,f:()=>({loai:'chon',hoi:'Minh nói: "Trong ΔMNP, hai góc kề cạnh NP là «M» và «N»". Minh sai ở đâu?',opts:['«M» đối diện NP; phải là «N» và «P»','Minh đúng','Phải là «M» và «P»'],sai:['','M không nằm trên NP.','M không nằm trên NP.'],khen:'Đúng!',ly:QT})},
- {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Hai góc kề cạnh XY là «X» và «Y»: đọc ngay từ',' của cạnh.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['tên','độ dài','màu'],sai:['','Không cần độ dài.','Không cần màu.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
-const KHEP=[{pha:5,f:sinhKe},{pha:5,f:sinhHinh}];
-const SAO=[{pha:6,f:sinhKe},{pha:6,f:sinhCanh},{pha:6,f:sinhHinh},{pha:6,f:sinhKe}];
+ {pha:0,f:()=>dien([['Góc bẹt = [0]°']],[180],{hoi:'Nhớ lại: góc bẹt bằng bao nhiêu độ?',kiem:kSo(180,[[90,'90° là góc vuông.']]),khen:'Đúng! Ba góc tam giác ghép lại sẽ thành… xem nhé.',ly:'180°.'})},
+ {pha:1,f:()=>dien([['70° + 50° + 60° = [0]°']],[180],{hinh:veTG(tgGoc(50,60),{goc:{A:{t:'70°',mau:'do'},B:{t:'50°',mau:'lam'},C:{t:'60°',mau:'vang'}}}),hoi:'Đo ba góc tam giác được 70°, 50°, 60°. Cộng lại.',kiem:kSo(180,[],'70 + 50 = 120; 120 + 60 = ?'),khen:'Đúng! Đúng bằng góc bẹt.',ly:'180°.'})},
+ {pha:1,f:()=>({loai:'chon',hinh:veTG(tgGoc(35,25),{goc:{A:{t:'120°',mau:'do'},B:{t:'35°',mau:'lam'},C:{t:'25°',mau:'vang'}}}),hoi:'Tam giác khác hẳn: 120°, 35°, 25°. Tổng?',opts:['Vẫn 180°','Lớn hơn 180°','Nhỏ hơn 180°'],sai:['','120 + 35 + 25 = 180.','120 + 35 + 25 = 180.'],khen:'Đúng! Cắt ba góc tam giác bằng giấy ghép lại luôn được một góc bẹt.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Qua A kẻ đường thẳng xy song song BC. Khi đó «xAB» = «B», «yAC» = «C» (so le trong). Ba góc «xAB», «BAC», «CAy» ghép thành gì?',opts:['Góc bẹt 180°','Góc vuông','Cả vòng 360°'],sai:['','Ba góc nằm dọc đường thẳng xy.','Chỉ nửa vòng.'],khen:'Đúng! Nên «A» + «B» + «C» = 180°.',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Tổng ba góc của một tam giác bằng',' .'],hoi:'Gọi tên định lí. Điền chỗ trống.',opts:['180°','360°','90°'],sai:['','360° là tổng bốn góc tứ giác.','90° nhỏ quá.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>{const b=R(40,70),c=R(40,70),a=180-b-c;return dien([[`«A» + «B» + «C» = 180°`,1],[`«A» = 180° − ${b}° − ${c}°`,1],['«A» = [0]°']],[a],{hinh:veTG(tgGoc(b,c),{goc:{A:{mau:'lam',t:'?'},B:{t:b+'°'},C:{t:c+'°'}}}),hoi:'Cherry viết tổng 180° rồi chuyển vế. Cậu tính.',kiem:kSo(a,[],`180 − ${b} − ${c} = ?`),khen:'Đúng!',ly:`«A» = ${a}°.`})}},
+ {pha:4,f:sinhG3},
+ {pha:4,f:sinhCo},
+ {pha:4,f:()=>({loai:'chon',hoi:'Tam giác có «A» = 75°, «B» = 45°. Bạn Minh tính «C» = 180° − 75° = 105°. Minh sai ở đâu?',opts:['Minh quên trừ «B»: «C» = 180° − 75° − 45° = 60°','Phải lấy 360° trừ','Minh đúng'],sai:['','Tổng ba góc là 180°.','Thiếu một góc.'],khen:'Đúng!',ly:'«C» = 60°.'})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Tính xong góc thứ ba, cộng lại cả ba góc: phải ra đúng',' .'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['180°','360°','90°'],sai:['','Không phải 360°.','Không phải 90°.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhG3},{pha:5,f:sinhCo}];
+const SAO=[{pha:6,f:sinhG3},{pha:6,f:sinhDeu},{pha:6,f:sinhCo},{pha:6,f:sinhG3}];
 
 /* ---------- lời Cherry hiện dần từng chữ ---------- */
 const GO={html:null,t:null,done:true,ket:null};
