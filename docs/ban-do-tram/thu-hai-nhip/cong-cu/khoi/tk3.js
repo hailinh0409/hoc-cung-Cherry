@@ -1,0 +1,17 @@
+const QT='Muốn biết về **cả nhóm** mà chỉ hỏi **một phần**, phần được hỏi (mẫu) phải **đại diện**: đủ nhiều và có đủ các thành phần của nhóm. Hỏi lệch về một kiểu người thì kết luận không đáng tin.';
+const TH=[['Muốn biết môn thể thao yêu thích của học sinh cả trường, chỉ hỏi các bạn trong đội bóng đá.',0,'Đội bóng đá chắc chắn thích bóng đá hơn.'],['Muốn biết học sinh cả trường ngủ mấy giờ, hỏi ngẫu nhiên 5 bạn mỗi lớp, đủ các khối.',1,''],['Muốn biết người dân phường thích công viên không, chỉ hỏi 3 người.',0,'Quá ít người.'],['Muốn biết học sinh lớp 7 đọc sách bao lâu, hỏi các bạn ở thư viện giờ ra chơi.',0,'Bạn ở thư viện thường đọc nhiều hơn.'],['Muốn biết cân nặng học sinh khối 7, cân mỗi lớp 7 khoảng 10 bạn chọn theo danh sách cách quãng.',1,''],['Muốn biết học sinh có thích ăn rau không, chỉ hỏi các bạn nữ.',0,'Thiếu các bạn nam.']];
+const sinhDD=()=>{const x=pick(TH);return{loai:'chon',hoi:x[0]+' Mẫu này có đại diện không?',opts:x[1]?['Có','Không']:['Không','Có'],sai:['',x[1]?'Mẫu đủ nhiều, có đủ các nhóm.':x[2]],khen:'Đúng!',ly:x[1]?'Đủ nhiều, đủ thành phần.':x[2]}};
+const sinhSua=()=>{const k=pick([0,1]);return k?{loai:'chon',hoi:'Muốn biết học sinh khối 7 (4 lớp) thích tham quan ở đâu, Lan chỉ hỏi lớp 7A. Sửa thế nào tốt nhất?',opts:['Hỏi một số bạn ở cả 4 lớp','Hỏi kĩ hơn lớp 7A','Hỏi các thầy cô'],sai:['','Vẫn thiếu 3 lớp kia.','Thầy cô không phải học sinh khối 7.'],khen:'Đúng!',ly:QT}
+ :{loai:'chon',hoi:'Muốn biết khách hàng có hài lòng với một cửa hàng không, chỉ đọc những lời khen trên trang của cửa hàng. Sai ở đâu?',opts:['Chỉ chọn lời khen, bỏ qua lời chê','Không sai','Đọc quá nhiều'],sai:['','Mẫu bị lệch.','Không phải.'],khen:'Đúng!',ly:QT}};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: muốn biết ý thích của các bạn, ta thường dùng cách nào?',opts:['Phiếu hỏi','Thí nghiệm','Đo'],sai:['','Không phải.','Không phải.'],khen:'Đúng! Nhưng hỏi **ai** cũng rất quan trọng.',ly:'Phiếu hỏi.'})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Muốn biết học sinh cả trường thích môn gì, Nam hỏi 10 bạn trong CLB Toán: 9 bạn thích Toán. Kết luận "cả trường thích Toán nhất" có đáng tin không?',opts:['Không: các bạn CLB Toán vốn thích Toán','Có: 9/10 là rất nhiều','Có: vì hỏi đúng 10 bạn'],sai:['','Nhiều nhưng lệch.','Số lượng không cứu được mẫu lệch.'],khen:'Đúng! Mẫu này **không đại diện**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Nếu Nam hỏi mỗi lớp vài bạn, chọn ngẫu nhiên theo danh sách, thì sao?',opts:['Đáng tin hơn: có đủ các nhóm','Kém tin hơn','Như cũ'],sai:['','Có đủ các lớp, nhiều kiểu bạn.','Khác hẳn.'],khen:'Đúng!',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Mẫu khảo sát phải',' cho cả nhóm.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['đại diện','đẹp','ngắn'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>({loai:'chon',hoi:'Cherry kiểm tra một mẫu bằng hai câu: "Đủ nhiều chưa? Có đủ các thành phần không?" Mẫu "hỏi 40 bạn, mỗi khối 10 bạn" để biết ý kiến cả trường (4 khối):',opts:['Đạt cả hai','Thiếu thành phần','Quá ít'],sai:['','Có đủ 4 khối.','40 bạn là khá đủ.'],khen:'Đúng!',ly:QT})},
+ {pha:4,f:sinhDD},
+ {pha:4,f:sinhSua},
+ {pha:4,f:sinhDD},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Mẫu đại diện: đủ nhiều và đủ',' của nhóm.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['các thành phần','người giỏi','bạn thân'],sai:['','Chỉ chọn người giỏi là lệch.','Chỉ chọn bạn thân là lệch.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhDD},{pha:5,f:sinhSua}];
+const SAO=[{pha:6,f:sinhDD},{pha:6,f:sinhSua},{pha:6,f:sinhDD},{pha:6,f:sinhDD}];

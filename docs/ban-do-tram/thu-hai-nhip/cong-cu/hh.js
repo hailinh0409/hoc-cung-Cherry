@@ -49,3 +49,18 @@ function veTGs(L,h=200){let s='';for(const T of L){const P=T.P,ten=T.ten||{A:'A'
  for(const K of ['A','B','C'])if(!(T.an||[]).includes(K))s+=chuO(P[K],13,huong(G,P[K]),ten[K])}return svgH(s,h)}
 // tam giác theo ba cạnh: a=BC, b=CA, c=AB -> góc B, C
 const gocTuCanh=(a,b,c)=>[Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI,Math.acos((a*a+b*b-c*c)/(2*a*b))*180/Math.PI];
+// biểu đồ hình quạt: L=[[nhãn, phần trăm (số hoặc '?')], ...]
+const MQ=['#e5484d','#3b7dd8','#e0a400','#2f9e6e','#8e5bd0','#f08c3c'];
+function quat(L,o={}){const c=[95,105],r=82;let a=90,s='';const tong=L.reduce((t,x)=>t+(typeof x[1]==='number'?x[1]:0),0),con=100-tong,nh=L.filter(x=>typeof x[1]!=='number').length;
+ L.forEach((x,i)=>{const p=typeof x[1]==='number'?x[1]:con/nh,b=a-p*3.6,P=Pt(c,r,a),Q=Pt(c,r,b),lon=p>50?1:0;s+=`<path d="M${c}L${P}A${r} ${r} 0 ${lon} 1 ${Q}Z" fill="${MQ[i]}" stroke="#fff" stroke-width="2"/>`;
+  const m=Pt(c,r*0.62,(a+b)/2);s+=chu(m,typeof x[1]==='number'?x[1]+'%':x[1],{mau:'#fff'});a=b;
+  s+=`<rect x="196" y="${30+i*26}" width="14" height="14" rx="3" fill="${MQ[i]}"/>`+`<text x="216" y="${38+i*26}" dominant-baseline="middle" class="nh">${x[0]}</text>`});
+ return svgH(s,210)}
+// biểu đồ đoạn thẳng: nhãn trục ngang X, giá trị Y (null = chưa vẽ), o.max, o.buoc, o.dv
+function duong(X,Y,o={}){const x0=40,x1=285,y0=175,y1=22,mx=o.max||Math.max(...Y.filter(v=>v!=null))*1.15,bu=o.buoc||Math.ceil(mx/5),M=Math.ceil(mx/bu)*bu,px=i=>x0+18+i*(x1-x0-30)/(X.length-1||1),py=v=>y0-(v/M)*(y0-y1);let s='';
+ for(let v=0;v<=M;v+=bu){s+=`<path d="M${x0} ${py(v)}H${x1}" stroke="#d9e6df" stroke-width="1"/>`+`<text x="${x0-6}" y="${py(v)}" text-anchor="end" dominant-baseline="middle" class="sd" style="fill:#5b6b63">${v}</text>`}
+ s+=`<path d="M${x0} ${y1-8}V${y0}H${x1+6}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+ X.forEach((t,i)=>s+=`<text x="${px(i)}" y="${y0+16}" text-anchor="middle" class="sd" style="fill:#3d4a44">${t}</text>`);
+ const P=Y.map((v,i)=>v==null?null:[px(i),py(v)]);for(let i=1;i<P.length;i++)if(P[i]&&P[i-1])s+=`<path d="M${P[i-1]}L${P[i]}" stroke="#3b7dd8" stroke-width="2.6"/>`;
+ P.forEach((p,i)=>{if(p){s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#3b7dd8"/>`;if(o.so!==false)s+=`<text x="${p[0]}" y="${p[1]-11}" text-anchor="middle" class="sd">${Y[i]}</text>`}});
+ if(o.dv)s+=`<text x="${x0-4}" y="${y1-14}" class="sd" style="fill:#5b6b63">${o.dv}</text>`;return svgH(s,200)}

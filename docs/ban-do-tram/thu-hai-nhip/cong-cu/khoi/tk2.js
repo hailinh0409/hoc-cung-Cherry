@@ -1,0 +1,19 @@
+const QT='Có nhiều cách thu thập dữ liệu: **quan sát**, **làm thí nghiệm**, **lập phiếu hỏi (khảo sát)**, **phỏng vấn**, hoặc **lấy từ nguồn có sẵn** (sách báo, internet, sổ sách). Chọn cách phù hợp với điều cần biết.';
+const TH=[['Nhiệt độ ngoài trời lúc 7 giờ sáng mỗi ngày trong tuần','Đo và ghi lại (quan sát, đo đạc)'],['Món ăn sáng yêu thích của các bạn trong lớp','Lập phiếu hỏi'],['Dân số các tỉnh năm vừa qua','Lấy từ nguồn có sẵn (số liệu thống kê)'],['Hạt đậu nảy mầm sau mấy ngày khi tưới đủ nước','Làm thí nghiệm'],['Số xe máy đi qua cổng trường từ 6 giờ 30 đến 7 giờ','Quan sát, đếm'],['Ý kiến của cô hiệu trưởng về giờ ra chơi','Phỏng vấn']];
+const CACH=['Đo và ghi lại (quan sát, đo đạc)','Lập phiếu hỏi','Lấy từ nguồn có sẵn (số liệu thống kê)','Làm thí nghiệm','Quan sát, đếm','Phỏng vấn'];
+const sinhChon=()=>{const x=pick(TH),k=mix(CACH.filter(c=>c!==x[1])).slice(0,2);return{loai:'chon',hoi:`Muốn biết: **${x[0]}**. Cách thu thập nào phù hợp nhất?`,opts:[x[1],...k],sai:['','Cách này khó hoặc không cho đúng dữ liệu cần.','Cách này khó hoặc không cho đúng dữ liệu cần.'],khen:'Đúng!',ly:QT}};
+const sinhPhieu=()=>{const k=pick([0,1,2]),L=[['Bạn thích môn thể thao nào nhất? (chọn một)','Chân thực, dễ tổng hợp'],['Bạn có thấy môn Toán rất hay và rất cần không?','Hỏi hai ý một lúc, lại gợi ý câu trả lời'],['Bạn ngủ mấy giờ một ngày? (ghi số giờ)','Rõ ràng, ra dữ liệu số']],x=L[k];
+ return{loai:'chon',hoi:`Câu hỏi trong phiếu khảo sát: "${x[0]}". Câu hỏi này có tốt không?`,opts:k===1?['Chưa tốt: gộp hai ý và gợi ý câu trả lời','Tốt']:['Tốt','Chưa tốt: gợi ý câu trả lời'],sai:['',k===1?'Câu hỏi nên ngắn, một ý, không gợi ý.':'Câu hỏi này rõ ràng, một ý.'],khen:'Đúng!',ly:x[1]+'.'}};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: "chiều cao các bạn" là dữ liệu gì?',opts:['Định lượng','Định tính'],sai:['','Chiều cao là số đo.'],khen:'Đúng! Hôm nay ta học cách **lấy** dữ liệu.',ly:'Định lượng.'})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Muốn biết mỗi bạn trong lớp đi học bằng phương tiện gì. Cách nhanh nhất?',opts:['Phát phiếu hỏi cho cả lớp','Tra trên internet','Làm thí nghiệm'],sai:['','Internet không có dữ liệu riêng của lớp.','Không có gì để thí nghiệm.'],khen:'Đúng! Đó là **lập phiếu hỏi**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Muốn biết lượng mưa ở thành phố mình 10 năm qua. Cách nào?',opts:['Lấy từ nguồn có sẵn của đài khí tượng','Phát phiếu hỏi','Tự đo hôm nay'],sai:['','Không ai nhớ lượng mưa 10 năm.','Đo hôm nay không biết được quá khứ.'],khen:'Đúng!',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Muốn biết ý thích của nhiều người, ta lập',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['phiếu hỏi','thí nghiệm','biểu đồ'],sai:['','Ý thích không thí nghiệm được.','Biểu đồ dùng để trình bày.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>({loai:'chon',hoi:'Cherry tự hỏi: "Dữ liệu này đã có ai ghi sẵn chưa? Có cần hỏi người khác không? Có đo được không?" Muốn biết số bước chân của mình mỗi ngày, Cherry chọn?',opts:['Tự đếm, đo bằng máy đếm bước','Phát phiếu hỏi cả lớp','Tra sách'],sai:['','Đây là dữ liệu của riêng Cherry.','Sách không có.'],khen:'Đúng!',ly:QT})},
+ {pha:4,f:sinhChon},
+ {pha:4,f:sinhPhieu},
+ {pha:4,f:sinhChon},
+ {pha:4,f:()=>({loai:'chon',hoi:'Minh muốn biết món ăn yêu thích của các bạn lớp 7A, nên hỏi bố mẹ của Minh. Minh sai ở đâu?',opts:['Hỏi nhầm người: phải hỏi chính các bạn lớp 7A','Không sai','Phải tra internet'],sai:['','Bố mẹ Minh không biết ý thích của các bạn.','Internet không có dữ liệu lớp 7A.'],khen:'Đúng!',ly:QT})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Câu hỏi khảo sát tốt: ngắn, rõ,',' ý, không gợi ý trả lời.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['một','hai','nhiều'],sai:['','Mỗi câu chỉ một ý.','Mỗi câu chỉ một ý.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhChon},{pha:5,f:sinhPhieu}];
+const SAO=[{pha:6,f:sinhChon},{pha:6,f:sinhPhieu},{pha:6,f:sinhChon},{pha:6,f:sinhPhieu}];

@@ -1,0 +1,18 @@
+const QT='Dữ liệu là **số** (đo, đếm được: chiều cao, số anh chị em, điểm thi) gọi là **dữ liệu định lượng**. Dữ liệu là **chữ, tên, loại** (màu yêu thích, môn học, nơi sinh) gọi là **dữ liệu định tính**.';
+const DL=[['Chiều cao của các bạn trong lớp (cm)',0],['Số quyển sách mỗi bạn đọc trong tháng',0],['Cân nặng của các bạn (kg)',0],['Thời gian đi từ nhà đến trường (phút)',0],['Số anh chị em ruột',0],['Nhiệt độ buổi trưa mỗi ngày (°C)',0],['Môn thể thao yêu thích',1],['Màu áo yêu thích',1],['Phương tiện đi học (xe đạp, xe buýt, đi bộ)',1],['Tên loài hoa trồng trong vườn trường',1],['Xếp loại học lực (tốt, khá, đạt)',1],['Nơi sinh của các bạn',1]];
+const sinhLoai=()=>{const x=pick(DL);return{loai:'chon',hoi:`"${x[0]}" là dữ liệu gì?`,opts:x[1]?['Định tính','Định lượng']:['Định lượng','Định tính'],sai:['',x[1]?'Đây là tên, loại, không phải số đo.':'Đây là số đo, số đếm.'],khen:'Đúng!',ly:QT}};
+const sinhTim=()=>{const L=mix(DL),q=pick([0,1]),d=L.find(x=>x[1]===q),k=L.filter(x=>x[1]!==q).slice(0,2);return{loai:'chon',hoi:`Dữ liệu nào là dữ liệu **${q?'định tính':'định lượng'}**?`,opts:[d[0],...k.map(x=>x[0])],sai:['','Dữ liệu này thuộc loại kia.','Dữ liệu này thuộc loại kia.'],khen:'Đúng!',ly:QT}};
+const sinhDem=()=>{const L=mix(DL).slice(0,5),n=L.filter(x=>!x[1]).length;return dien([['Số dãy dữ liệu định lượng: [0]']],[n],{hoi:'Lớp 7A khảo sát: '+L.map(x=>x[0].toLowerCase()).join('; ')+'. Có bao nhiêu dãy dữ liệu là số (định lượng)?',kiem:kSo(n,[]),khen:'Đúng!',ly:'Định lượng: '+L.filter(x=>!x[1]).map(x=>x[0].toLowerCase()).join('; ')+'.'})};
+const DAY=[
+ {pha:0,f:()=>({loai:'chon',hoi:'Lớp trưởng ghi lại "số bạn đi học muộn mỗi ngày". Kết quả ghi lại là gì?',opts:['Các con số','Các tên gọi','Các màu sắc'],sai:['','Đếm số bạn thì ra số.','Không phải.'],khen:'Đúng! Đó là **dữ liệu**.',ly:'Các con số.'})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Hai bạn cùng khảo sát lớp. An ghi chiều cao: 148, 152, 155… Bình ghi môn yêu thích: Toán, Văn, Vẽ… Dữ liệu của ai là các con số?',opts:['An','Bình','Cả hai'],sai:['','Môn học là tên gọi.','Môn học là tên gọi.'],khen:'Đúng! Dữ liệu số gọi là **định lượng**; dữ liệu của Bình là **định tính**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Với dữ liệu của Bình (Toán, Văn, Vẽ…), có tính được "trung bình môn yêu thích" không?',opts:['Không: đó là tên, không cộng được','Có','Có, nếu đổi thành số trang sách'],sai:['','Không cộng được tên môn học.','Đó là dữ liệu khác rồi.'],khen:'Đúng!',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Dữ liệu là số đo, số đếm gọi là dữ liệu',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['định lượng','định tính','ngẫu nhiên'],sai:['','Định tính là chữ, loại.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:3,f:()=>({loai:'chon',hoi:'Cherry hỏi: "Có đo hay đếm ra số được không?" với dữ liệu "cỡ giày (35, 36, 37…)". Kết luận?',opts:['Định lượng','Định tính'],sai:['','Cỡ giày là số đo.'],khen:'Đúng!',ly:QT})},
+ {pha:4,f:sinhLoai},
+ {pha:4,f:sinhTim},
+ {pha:4,f:sinhDem},
+ {pha:4,f:()=>({loai:'chon',hoi:'Minh nói: "Số áo cầu thủ (7, 10, 23) là dữ liệu định lượng vì là số". Minh có đúng không?',opts:['Chưa đúng: số áo chỉ là tên gọi, cộng hay so sánh không có nghĩa','Đúng: có số là định lượng','Đúng: vì đếm được'],sai:['','Số áo không phải số đo, số đếm.','Số áo không phải số đếm.'],khen:'Đúng! Hãy hỏi: con số đó có đo, đếm gì không?',ly:QT})},
+ {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Phân loại dữ liệu: hỏi "có',' được không?"'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['đo hoặc đếm','đọc','viết'],sai:['','Đọc được thì chưa nói gì.','Viết được thì chưa nói gì.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
+const KHEP=[{pha:5,f:sinhLoai},{pha:5,f:sinhTim}];
+const SAO=[{pha:6,f:sinhLoai},{pha:6,f:sinhDem},{pha:6,f:sinhTim},{pha:6,f:sinhLoai}];
