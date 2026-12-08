@@ -96,7 +96,8 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
    - Lưới ô: hai hàng đều có trạm "Tính thể tích" nên bảng `MAN` nhận thêm khoá `tên hàng|tên trạm` (hàm `manO`).
 (K6 đã có bài mẫu: Bài 9 dấu hiệu song song.)
 11. Đổ dữ liệu cả 37 bài: Claude soạn nháp dữ liệu mọi trạm theo khuôn, máy kiểm, thầy duyệt theo từng phần ngay trên lưới ô (mọi ô mở màn học thật).
-   - **Bắt đầu 08/12/2026 (thầy: "ok làm đi"), làm theo từng Phần, Phần 1 Số hữu tỉ trước.** Mỗi trạm một trang `thu-hai-nhip/hoc-7-<số phần>-<tên>.html`, chép máy chạy của trang khuôn gần nhất rồi thay DAY/KHEP/SAO; thêm một dòng vào `MAN` của `luoi-o.html`. SGK PDF (bản quét, không có chữ) ở máy thầy `D:\SGK` (Toán 7 tập 1, tập 2); trang PDF = trang sách + 1 ở tập 1.
+   - **Bắt đầu 08/12/2026 (thầy: "ok làm đi"), làm theo từng Phần, Phần 1 Số hữu tỉ trước.** Mỗi trạm một trang `thu-hai-nhip/hoc-7-<số phần>-<tên>.html`, chép máy chạy của trang khuôn gần nhất rồi thay DAY/KHEP/SAO; thêm một dòng vào `MAN` của `luoi-o.html`. SGK PDF (bản quét, không có chữ) ở thư mục chung của project `/mnt/project-files/` và máy thầy `D:\SGK` (Toán 7 tập 1, tập 2); trang PDF = trang sách + 1 ở tập 1.
      - [x] Biểu diễn số hữu tỉ trên trục số — `hoc-7-1-truc.html` (khuôn K2 'truc', theo SGK Bài 1 trang 6–7: đơn vị mới, −3/2, số bằng nhau cùng một điểm)
      - [x] Tìm số đối của số hữu tỉ — `hoc-7-1-doi.html` (SGK trang 6–7: Chú ý, Nhận xét Hình 1.5; bẫy nhầm số nghịch đảo)
-     - [ ] So sánh hai số hữu tỉ · Nhân, chia · Tính hợp lí · Bài toán thực tiễn · 4 trạm lũy thừa · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
+     - [x] So sánh hai số hữu tỉ — `hoc-7-1-ss.html` (SGK trang 8: HĐ3, HĐ4, Ví dụ 2, Luyện tập 3)
+     - [ ]  hai số hữu tỉ · Nhân, chia · Tính hợp lí · Bài toán thực tiễn · 4 trạm lũy thừa · 4 trạm thứ tự phép tính / chuyển vế (trừ "Chuyển vế, đổi dấu" đã có)
