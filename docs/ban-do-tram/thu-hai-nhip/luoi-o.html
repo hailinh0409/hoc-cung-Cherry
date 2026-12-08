@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bản đồ lưới ô</title>
-<meta name="claude:search" content="Bản thử màn bản đồ học Toán 7 dạng lưới ô như màn chọn màn của game: mỗi chương một trang vuốt ngang, mỗi bài một hàng ô trạm có sao và rương, ô kế tiếp nổi bật, ô chưa tới bị khóa, có nút Vượt bài và Vượt chương.">
+<meta name="claude:search" content="Bản thử màn bản đồ học Toán 7 dạng lưới ô như màn chọn màn của game: mỗi phần một trang vuốt ngang, mỗi nhóm trạm một hàng ô có sao và rương, ô kế tiếp nổi bật, ô chưa tới bị khóa, có nút Vượt và Vượt phần.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -108,16 +108,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 {
 /* ---------- dữ liệu thật: Toán 7, khung trạm (docs/ban-do-tram/khung-tram/k7.md) ---------- */
 const CH=[
- {ten:'Số thực',so:'II',bai:[
+ {ten:'Số thực',so:'2',bai:[
   {so:5,ten:'Làm quen với số thập phân vô hạn tuần hoàn',k:'K2',tram:[['Viết phân số thành số thập phân','Chia tử cho mẫu, nhận ra hữu hạn hay vô hạn'],['Nhận ra chu kì','Tìm chu kì và viết gọn bằng dấu ngoặc'],['Làm tròn số thập phân vô hạn','Làm tròn đến hàng cho trước']]},
   {so:6,ten:'Số vô tỉ. Căn bậc hai số học',k:'K1',tram:[['Nhận ra số vô tỉ','Phân biệt thập phân vô hạn tuần hoàn và không tuần hoàn'],['Tìm căn bậc hai số học','Tìm √a của số chính phương, biết √a ≥ 0'],['Tính căn bậc hai bằng máy tính','Bấm máy và làm tròn kết quả'],['Ước lượng căn bậc hai','Kẹp √a giữa hai số nguyên liên tiếp']]},
   {so:7,ten:'Tập hợp các số thực',k:'K1',tram:[['Phân loại số thực','Xếp số vào ℕ, ℤ, ℚ, số vô tỉ, ℝ'],['So sánh và sắp xếp số thực','So sánh số hữu tỉ với số vô tỉ'],['Tìm giá trị tuyệt đối','Tính |x| và tìm x khi biết |x|'],['Làm tròn theo độ chính xác','Làm tròn với độ chính xác cho trước']]}]},
- {ten:'Góc và đường thẳng song song',so:'III',bai:[
+ {ten:'Góc và đường thẳng song song',so:'3',bai:[
   {so:8,ten:'Góc ở vị trí đặc biệt. Tia phân giác',k:'K6',tram:[['Nhận ra hai góc kề bù','Dùng tổng 180° để tính góc còn lại'],['Nhận ra hai góc đối đỉnh','Dùng tính chất hai góc đối đỉnh bằng nhau'],['Nhận ra tia phân giác','Kiểm tra tia nằm giữa và chia đôi góc'],['Vẽ tia phân giác','Sắp đúng các bước vẽ']]},
   {so:9,ten:'Hai đường thẳng song song và dấu hiệu nhận biết',k:'K6',tram:[['Gọi tên các cặp góc','Chỉ ra cặp góc so le trong, đồng vị'],['Dùng dấu hiệu so le trong, đồng vị','Kết luận hai đường thẳng song song'],['Vẽ đường thẳng song song','Sắp đúng các bước vẽ bằng ê ke']]},
   {so:10,ten:'Tiên đề Euclid. Tính chất hai đường thẳng song song',k:'K6',tram:[['Hiểu tiên đề Euclid','Qua một điểm chỉ có một đường song song'],['Dùng tính chất góc khi có song song','Suy ra góc so le trong, đồng vị bằng nhau'],['Tính góc khi có hai đường song song','Kết hợp với kề bù, đối đỉnh'],['Song song, vuông góc bắc cầu','Cùng song song hoặc cùng vuông góc với đường thứ ba']]},
   {so:11,ten:'Định lí và chứng minh định lí',k:'K7',tram:[['Tách giả thiết và kết luận','Viết định lí dạng "Nếu… thì…"'],['Viết GT, KL bằng kí hiệu','Ghi GT, KL cho hình vẽ'],['Sắp xếp các bước chứng minh','Xếp lập luận có căn cứ']]}]},
- {ten:'Tam giác bằng nhau',so:'IV',bai:[
+ {ten:'Tam giác bằng nhau',so:'4',bai:[
   {so:12,ten:'Tổng các góc trong một tam giác',k:'K6',tram:[['Tính góc thứ ba khi biết hai góc','Dùng tổng ba góc bằng 180°'],['Tính góc nhọn trong tam giác vuông','Hai góc nhọn cộng lại 90°'],['Phân loại tam giác theo góc','Nhọn, vuông, tù từ số đo góc']]},
   {so:13,ten:'Hai tam giác bằng nhau. Trường hợp c.c.c',k:'K7',tram:[['Tìm phần tương ứng','Cặp đỉnh, cạnh, góc tương ứng'],['Viết kí hiệu đúng thứ tự','ΔABC = ΔMNP, đỉnh tương ứng cùng vị trí'],['Suy ra cạnh, góc từ kí hiệu','Không cần hình'],['Nhận đủ 3 cặp cạnh bằng nhau','Kể cả cạnh chung'],['Trình bày chứng minh c.c.c','"Xét… có… Do đó…"'],['Suy ra hai góc bằng nhau','Từ hai tam giác bằng nhau']]},
   {so:14,ten:'Trường hợp c.g.c và g.c.g',k:'K7',tram:[['Nhận ra góc xen giữa','Góc tạo bởi hai cạnh đã cho'],['Dùng trường hợp c.g.c','Đủ hai cạnh và góc xen giữa'],['Nhận ra cạnh và hai góc kề','Hai góc kề với một cạnh'],['Dùng trường hợp g.c.g','Đủ một cạnh và hai góc kề'],['Chọn đúng trường hợp','c.c.c, c.g.c hay g.c.g']]},
@@ -156,21 +156,21 @@ function o(i,j,k,kt){const v=P[i][j][k],nay=kt&&kt[0]===i&&kt[1]===j&&kt[2]===k;
  const m=moi&&moi.join()===[i,j,k].join()?' moi':'';
  return `<button class="o ${c}${m}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k">${c==='khoa'?KHOA:k+1}</span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${ben}<span class="st">${st}</span></button>`}
 function veTrang(i){const c=CH[i],kt=keTiep();
- return `<section class="pg" data-p="${i}" aria-label="Chương ${c.so}">`+c.bai.map((b,j)=>{const bx=baiXong(i,j),n=b.tram.length;
+ return `<section class="pg" data-p="${i}" aria-label="Phần ${c.so}">`+c.bai.map((b,j)=>{const bx=baiXong(i,j),n=b.tram.length;
   const daVuot=P[i][j].every(v=>v==='v');
-  return `<div class="bai"><div class="bh"><span class="so">Bài ${b.so}</span><span class="tn">${esc(b.ten)}</span>${bx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+n}</span>`:`<button class="vb" data-vb="${i},${j}">${SET} Vượt bài</button>`}</div>
-   <div class="grid">${b.tram.map((_,k)=>o(i,j,k,kt)).join('')}<button class="o ruong" data-r="${i},${j}" aria-label="Rương bài ${b.so}${bx?', đã mở':''}"><span class="k">${ruong(bx)}</span><small>${bx?'Đã mở':'Rương'}</small></button></div></div>`}).join('')+
+  return `<div class="bai"><div class="bh"><span class="tn">${esc(b.ten)}</span>${bx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+n}</span>`:`<button class="vb" data-vb="${i},${j}">${SET} Vượt</button>`}</div>
+   <div class="grid">${b.tram.map((_,k)=>o(i,j,k,kt)).join('')}<button class="o ruong" data-r="${i},${j}" aria-label="Rương ${esc(b.ten)}${bx?', đã mở':''}"><span class="k">${ruong(bx)}</span><small>${bx?'Đã mở':'Rương'}</small></button></div></div>`}).join('')+
   `<div class="chu"><span><i style="background:var(--red)"></i>Học tiếp</span><span><i style="background:var(--gold)"></i>Đã xong</span><span><i style="background:#7cc8ea"></i>Học vượt</span><span><i style="background:var(--lock)"></i>Chưa mở</span></div></section>`}
 function veDau(){const c=CH[trang],tong=P[trang].flat().reduce((a,v)=>a+(typeof v==='number'?v:0),0),toi=P[trang].flat().length*3,cx=chuongXong(trang);
- $('#head').innerHTML=`<div class="hrow"><button class="nb" id="lui" aria-label="Chương trước" ${trang?'':'disabled'}>‹</button><div class="ht"><small>TOÁN 7 · CHƯƠNG ${c.so}</small><b>${esc(c.ten)}</b></div><button class="nb" id="toi" aria-label="Chương sau" ${trang<CH.length-1?'':'disabled'}>›</button></div>
- <div class="hsub"><span class="sum">★ ${tong}/${toi}</span><div class="dots">${CH.map((_,k)=>`<i class="${k===trang?'on':''}"></i>`).join('')}</div>${cx?`<span class="vc xong">Xong chương</span>`:`<button class="vc" id="vc">${SET} Vượt chương</button>`}</div>`;
+ $('#head').innerHTML=`<div class="hrow"><button class="nb" id="lui" aria-label="Phần trước" ${trang?'':'disabled'}>‹</button><div class="ht"><small>TOÁN 7 · PHẦN ${c.so}</small><b>${esc(c.ten)}</b></div><button class="nb" id="toi" aria-label="Phần sau" ${trang<CH.length-1?'':'disabled'}>›</button></div>
+ <div class="hsub"><span class="sum">★ ${tong}/${toi}</span><div class="dots">${CH.map((_,k)=>`<i class="${k===trang?'on':''}"></i>`).join('')}</div>${cx?`<span class="vc xong">Xong phần</span>`:`<button class="vc" id="vc">${SET} Vượt phần</button>`}</div>`;
  $('#lui').onclick=()=>sang(trang-1);$('#toi').onclick=()=>sang(trang+1);const vc=$('#vc');if(vc)vc.onclick=()=>moVuot('chuong',trang)}
 function ve(){const pg=$('#pages'),cu=pg.querySelector(`[data-p="${trang}"]`),cuon=cu?cu.scrollTop:null;
  pg.innerHTML=CH.map((_,i)=>veTrang(i)).join('');veDau();
  pg.scrollLeft=trang*pg.clientWidth;if(cuon!=null)pg.children[trang].scrollTop=cuon;moi=null;
  pg.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>chamO(...e.dataset.o.split(',').map(Number),e));
  pg.querySelectorAll('[data-vb]').forEach(e=>e.onclick=()=>moVuot('bai',...e.dataset.vb.split(',').map(Number)));
- pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(baiXong(i,j)?`Rương bài ${CH[i].bai[j].so} đã mở.`:'Xong mọi ô của bài thì rương mở.')})}
+ pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(baiXong(i,j)?'Rương này đã mở.':'Xong mọi ô trong hàng thì rương mở.')})}
 function sang(i,muot=true){if(i<0||i>=CH.length)return;trang=i;const pg=$('#pages');pg.scrollTo({left:i*pg.clientWidth,behavior:muot?'smooth':'auto'});veDau()}
 $('#pages').addEventListener('scroll',()=>{const pg=$('#pages'),i=Math.round(pg.scrollLeft/pg.clientWidth);if(i!==trang){trang=i;veDau()}},{passive:true});
 function cuonToiNay(){const kt=keTiep();if(!kt)return;sang(kt[0],false);const e=document.querySelector(`[data-o="${kt.join(',')}"]`),pg=$('#pages').children[kt[0]];if(e&&pg){const r=e.getBoundingClientRect(),q=pg.getBoundingClientRect();pg.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
@@ -181,19 +181,19 @@ function mo(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#mo').
 function dong(){$('#sheet').classList.remove('on');$('#mo').classList.remove('on')}
 $('#mo').onclick=dong;document.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
 function chamO(i,j,k,el){const v=P[i][j][k],kt=keTiep(),nay=kt&&kt.join()===[i,j,k].join(),b=CH[i].bai[j],t=b.tram[k];
- if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao('Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt bài.');return}
+ if(!xong(v)&&!nay){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao('Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.');return}
  const nut=nay?'Học':typeof v==='number'?(v<3?'Học lại lấy thêm sao':'Học lại'):'Học để lấy sao';
- mo(`<span class="tag">Bài ${b.so} · Trạm ${k+1} · ${b.k} ${esc(KTEN[b.k])}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
+ mo(`<span class="tag">Trạm ${k+1} · ${b.k} ${esc(KTEN[b.k])}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
   ${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:v==='v'?'<p>Cậu đã học vượt ô này. Học để lấy sao nhé.</p>':''}
   <button class="go" id="hoc">${nut}</button><p class="gl">Bản thử: bấm Học là coi như học xong, máy cho sao ngẫu nhiên.</p>`);
  $('#hoc').onclick=()=>{const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
-  bao(`Xong trạm! +${'★'.repeat(P[i][j][k])}`+(baiXong(i,j)&&cu===null?` · Rương bài ${b.so} mở!`:''));setTimeout(cuonToiNay,350)}}
-function moVuot(loai,i,j){const ten=loai==='bai'?`Vượt bài ${CH[i].bai[j].so}`:`Vượt chương ${CH[i].so}`;
+  bao(`Xong trạm! +${'★'.repeat(P[i][j][k])}`+(baiXong(i,j)&&cu===null?' · Rương mở!':''));setTimeout(cuonToiNay,350)}}
+function moVuot(loai,i,j){const ten=loai==='bai'?`Vượt: ${CH[i].bai[j].ten}`:`Vượt phần ${CH[i].so}`;
  const ds=loai==='bai'?[[i,j]]:CH[i].bai.map((_,jj)=>[i,jj]);const nTram=ds.reduce((a,[x,y])=>a+CH[x].bai[y].tram.length,0);
  const nCau=loai==='bai'?Math.min(8,Math.max(6,nTram*2)):Math.min(15,ds.length*3+3),dat=Math.ceil(nCau*.8);
  mo(`<span class="tag">${SET} Học vượt</span><h3>${ten}</h3><p>${nCau} câu, máy chọn từ câu vượt của ${nTram} trạm. Đúng từ ${dat} câu là đạt. Không đạt cũng không mất gì: ô nào cậu làm đúng được tính xong.</p>
   <button class="go xanh" id="dat">Giả lập: đạt</button><button class="go nhe" id="khong">Giả lập: chưa đạt</button><p class="gl">Bản thử chưa có câu hỏi thật, chỉ xem bản đồ đổi ra sao.</p>`);
- $('#dat').onclick=()=>{ds.forEach(([x,y])=>P[x][y]=P[x][y].map(v=>xong(v)?v:'v'));dong();ve();bao(`Đạt! ${ten.replace('Vượt','Cả')} tính xong. Ô xanh là ô học vượt: học thêm để lấy sao.`);setTimeout(cuonToiNay,400)};
+ $('#dat').onclick=()=>{ds.forEach(([x,y])=>P[x][y]=P[x][y].map(v=>xong(v)?v:'v'));dong();ve();bao(`Đạt! ${loai==='bai'?'Cả hàng':'Cả phần'} tính xong. Ô xanh là ô học vượt: học thêm để lấy sao.`);setTimeout(cuonToiNay,400)};
  $('#khong').onclick=()=>{let n=0;ds.forEach(([x,y])=>P[x][y]=P[x][y].map((v,k)=>!xong(v)&&k%2===0?(n++,'v'):v));dong();ve();bao(n?`Chưa đạt, nhưng ${n} ô cậu làm đúng đã tính xong. Học lần lượt các ô còn lại nhé.`:'Chưa đạt. Học lần lượt từ ô đỏ nhé.');setTimeout(cuonToiNay,400)}}
 window.LUOI={get P(){return P},datLai:()=>{datLai();ve();cuonToiNay()},keTiep};
 ve();requestAnimationFrame(cuonToiNay);
