@@ -111,6 +111,11 @@ b .kh,.bt .kh,.meo .kh{stroke-width:2.8}
 .go:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
 .nav.ok .go{background:var(--ok);box-shadow:0 4px 0 #17804c}
 @media(prefers-reduced-motion:reduce){.bar i b{transition:none}.saos .moi{animation:none}}
+sup{font-size:.6em;vertical-align:.8em;line-height:0;margin-left:.04em}sup.hi{vertical-align:1.35em}
+sup.mb{vertical-align:.95em}sup .blank,sup.mb .blank{height:28px;min-width:30px;font-size:15px;border-radius:8px;padding:0 3px}
+.ngl{display:inline-block;transform:scaleY(1.9);font-weight:500;margin:0 .03em}
+.can{white-space:nowrap}.can.cao{display:inline-flex;align-items:stretch;vertical-align:middle}.can.cao .cd{display:inline-flex;align-items:flex-end}.can:not(.cao) .cb{line-height:1;padding-top:.08em}.can.cao .cd{font-size:1.9em;line-height:1;font-weight:500;margin-right:-.06em}.can .cb{display:inline-block;border-top:.08em solid currentColor;padding:.06em .12em 0;margin-left:.02em;line-height:1.15}
+.bt .dg{display:block!important;line-height:2.3}.bt .dg>.blank,.bt .dg .ps,.bt .dg .blank{vertical-align:middle}
 </style>
 </head>
 <body>
@@ -139,8 +144,15 @@ const KH={'≠':[14,'M2.5 7.5H11.5M2.5 12.5H11.5M9.5 3.5L4.5 16.5','khác'],'⇒
 const RKH=new RegExp('['+Object.keys(KH).join('')+']','g');
 const ss=h=>h.replace(RKH,c=>{const [w,d,t]=KH[c];return `<svg class="kh" viewBox="0 0 ${w} 20" style="width:${w/20}em" role="img"><title>${t}</title><path d="${d}"/></svg>`});
 const PSO=/\{([^{}\/]+)\/([^{}\/]+)\}/g;
-const ps=h=>h.replace(PSO,(_,t,m)=>`<span class="ps" role="img" aria-label="${t.replace(/\[\d+\]/g,'ô trống')} phần ${m.replace(/\[\d+\]/g,'ô trống')}"><span>${t}</span><span>${m}</span></span>`);
-const md=s=>ss(ps(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')));
+const ps=h=>h.replace(PSO,(_,t,m)=>`<span class="ps" role="img" aria-label="${t.replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'ô trống')} phần ${m.replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'ô trống')}"><span>${t}</span><span>${m}</span></span>`);
+const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ᵐ':'m','ⁿ':'n','·':' · '};
+// công thức: căn có gạch ngang, ngoặc cao quanh phân số, số mũ bằng <sup>, "mũ [ô]" thành ô số mũ
+const cthuc=h=>h.replace(/ mũ (\[\d+\])/g,'<sup class="mb">$1</sup>').replace(/ mũ \(([^()]*)\)/g,'<sup>$1</sup>')
+ .replace(/√(\{[^{}]*\/[^{}]*\}|\([^()]*\)|[0-9]+(?:,[0-9]+)?)/g,(_,x)=>`<span class="can${x[0]==='{'?' cao':''}"><span class="cd">√</span><span class="cb">${x}</span></span>`)
+ .replace(/\((\{[^{}]*\/[^{}]*\})\)/g,'<span class="ngl">(</span>$1<span class="ngl">)</span>')
+ .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐⁿ]+(?:·[⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿ]+)?/g,m=>'<sup>'+[...m].map(c=>SUPM[c]).join('')+'</sup>')
+ .replace(/<span class="ngl">\)<\/span><sup/g,'<span class="ngl">)</span><sup class="hi"');
+const md=s=>ss(ps(cthuc(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'))));
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const mix=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}return r};
 const pick=a=>a[Math.random()*a.length|0];
