@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chơi mà học</title>
+<meta name="claude:search" content="Trang nghe-nhìn thử cho app học Toán: so sánh âm thanh cũ và mới, phông chữ kiểu sách với phông kiểu trò chơi, thẻ công thức kéo được và hình đồ vật chạm được. Bấm từng nút để nghe, chạm thẻ để chơi thử. Giao diện tươi sáng có linh vật quả cherry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vui, thân, như sân chơi của Cherry; nói với thầy ngắn gọn
+   IDEA: một "bảng điều khiển đồ chơi": mỗi mục là một món bấm thử được
+   PICTURE: Cherry + bóng thoại ở đầu, các thẻ nổi 3D có gờ dưới
+   COLOUR and TYPE: đỏ cherry, xanh lá cuống, vàng sao; Baloo 2 tiêu đề, Nunito chữ
+   LAYOUT: một cột rộng 760px, mỗi mục một dải; dưới 600px xếp dọc */
+@font-face{font-family:"LM Sans";src:url(phong/lmsans-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"NewCM";src:url(phong/newcm-thuong.woff2) format("woff2");font-style:normal}
+@font-face{font-family:"NewCM";src:url(phong/newcm-nghieng.woff2) format("woff2");font-style:italic}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7ef,#1c1216);--card:light-dark(#ffffff,#2a1c21);--ink:light-dark(#2b2024,#fbefe9);--mute:light-dark(#7a6a6f,#b9a7ab);
+--red:#e0303f;--redd:#a8182a;--leaf:#2fa35a;--leafd:#1d7a40;--sun:#ffc21a;--sund:#d89a00;--sky:#2f8fe0;--skyd:#1c66a8;--line:light-dark(#efe2da,#3d2a31);
+--o:#ff7a1a;--b:#2f8fe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px);font-weight:800}
+h2{font-size:30px;font-weight:800;margin-bottom:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:36px 0;border-bottom:2px dashed var(--line)}
+.lead{color:var(--mute);margin:4px 0 18px;max-width:60ch}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:end;padding-top:32px}
+.hero img{width:150px;height:auto;display:block}
+.bub{background:var(--card);border-radius:22px;padding:16px 20px;position:relative;box-shadow:0 4px 0 var(--line)}
+.bub:after{content:"";position:absolute;left:-12px;bottom:24px;border:12px solid transparent;border-right-color:var(--card);border-left:0}
+.btn{appearance:none;border:0;font:800 16px/1 Nunito,sans-serif;color:#fff;background:var(--c,var(--sky));border-radius:16px;min-height:46px;padding:0 16px;cursor:pointer;box-shadow:0 4px 0 var(--cd,var(--skyd));transition:transform .06s,box-shadow .06s}
+.btn:active,.btn.on{transform:translateY(4px);box-shadow:0 0 0 var(--cd,var(--skyd))}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.old{--c:#8e8a8c;--cd:#5f5b5d}.red{--c:var(--red);--cd:var(--redd)}.grn{--c:var(--leaf);--cd:var(--leafd)}.yel{--c:var(--sun);--cd:var(--sund);color:#3a2a00}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px 12px 10px 16px;box-shadow:0 3px 0 var(--line)}
+.row small{display:block;color:var(--mute);font-weight:600;font-size:14px}
+.streak{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--card);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 4px 0 var(--line)}
+.fire{font:800 52px/1 "Baloo 2",sans-serif;color:var(--o);min-width:70px;text-align:center}
+.fire small{display:block;font:700 13px Nunito;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.phone{background:var(--card);border-radius:24px;padding:16px;box-shadow:0 4px 0 var(--line)}
+.tag{display:inline-block;font:800 13px Nunito;padding:3px 10px;border-radius:99px;background:var(--line);margin-bottom:10px}
+.sach{font:400 20px/1.45 "LM Sans",sans-serif}
+.sach .ct{font-family:NewCM,serif;font-size:22px;display:block;text-align:center;margin:10px 0}
+.sach .ct i{font-style:italic}
+.choi{font:700 19px/1.45 Nunito,sans-serif}
+.o{color:var(--o)}.b{color:var(--b)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:12px 0}
+.t{font:800 28px/1 "Baloo 2",sans-serif;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px 4px;box-shadow:0 4px 0 var(--line);color:var(--ink)}
+.t.o{color:#fff;background:var(--o);border-color:#d35d06;box-shadow:0 4px 0 #b44c00}
+.t.b{color:#fff;background:var(--b);border-color:var(--skyd);box-shadow:0 4px 0 var(--skyd)}
+.t i{font-style:italic}
+.eq{color:var(--mute);font:800 30px "Baloo 2"}
+button.t{cursor:pointer}
+.stage{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 4px 0 var(--line);text-align:center}
+.stage .say{display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:6px}
+.stage .say img{width:64px;flex:none}
+.fly{animation:fly .45s cubic-bezier(.3,1.4,.6,1)}
+@keyframes fly{0%{transform:translate(var(--dx,-120px),-40px) rotate(-20deg) scale(.8);opacity:.3}100%{transform:none;opacity:1}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.18)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pizza{width:min(260px,70vw);height:auto;cursor:pointer;touch-action:manipulation}
+.pizza path{transition:fill .15s,transform .15s;transform-origin:130px 130px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.note{font:600 14px Nunito;color:var(--mute);margin-top:10px}
+.ask ol{padding-left:22px;margin:8px 0}.ask li{margin:6px 0}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.fly,.pop,.shake{animation:none}}
+@media(max-width:600px){.hero{grid-template-columns:96px 1fr}.hero img{width:96px}.pair{grid-template-columns:1fr}.row{grid-template-columns:1fr auto auto;padding:10px}.btn{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img id="ch0" src="anh/vui.webp" alt="Cherry">
+  <div class="bub"><h1>Chơi mà học</h1><p style="margin:6px 0 0">Thầy bấm thử từng món bên dưới. Nhớ <b>bật loa</b> điện thoại nhé!</p></div>
+</header>
+
+<section class="band" id="nghe">
+  <h2>1. Nghe: âm cũ và âm mới</h2>
+  <p class="lead">Âm cũ lấy nguyên từ app hiện giờ. Âm mới vẫn sinh bằng mã (không thêm dung lượng), nhưng dày tiếng và mềm hơn.</p>
+  <div class="rows" id="rows"></div>
+
+  <div class="streak">
+    <div class="fire"><span id="sn">0</span><small>chuỗi đúng</small></div>
+    <div>
+      <b>Âm đúng leo thang.</b> Bấm Đúng liên tục: nốt cao dần. Bấm Sai: chuỗi về 0, âm mềm.
+      <div class="ctrl" style="justify-content:flex-start"><button class="btn grn" id="bd">Đúng</button><button class="btn red" id="bs">Sai</button></div>
+    </div>
+  </div>
+
+  <div class="streak">
+    <img id="ch1" src="anh/suy-nghi.webp" alt="" style="width:72px">
+    <div>
+      <b>Cherry có giọng.</b> Bóng thoại hiện dần kèm tiếng "líu lo".
+      <div class="bub" style="margin-top:10px;min-height:56px" id="cb">…</div>
+      <div class="ctrl" style="justify-content:flex-start"><button class="btn yel" id="bc">Cherry nói</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="doc">
+  <h2>2. Đọc: kiểu sách và kiểu chơi</h2>
+  <p class="lead">Cùng một ý Toán 6. Trái là phông đang dùng trong bài (LM Sans + công thức NewCM). Phải là Nunito, số trong thẻ, mỗi khái niệm một màu.</p>
+  <div class="pair">
+    <div class="phone sach"><span class="tag">Đang dùng</span>
+      <div>Phép chia hết: cho hai số tự nhiên <i style="font-family:NewCM">a</i> và <i style="font-family:NewCM">b</i> với <i style="font-family:NewCM">b</i> ≠ 0, nếu có số tự nhiên <i style="font-family:NewCM">q</i> sao cho</div>
+      <span class="ct"><i>a</i> = <i>b</i> · <i>q</i></span>
+      <div>thì ta nói <i style="font-family:NewCM">a</i> chia hết cho <i style="font-family:NewCM">b</i>.</div>
+    </div>
+    <div class="phone choi"><span class="tag">Đề xuất</span>
+      <div>12 cái kẹo chia đều cho 3 bạn, mỗi bạn được 4 cái, không thừa cái nào.</div>
+      <div class="tiles"><span class="t o">12</span><span class="eq">=</span><span class="t b">3</span><span class="eq">·</span><span class="t">4</span></div>
+      <div>Vậy <span class="o">12</span> chia hết cho <span class="b">3</span>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="the">
+  <h2>3. Công thức thành đồ chơi</h2>
+  <p class="lead">Lớp 7, chuyển vế. Chạm thẻ <b>+3</b> để đưa nó sang bên kia dấu bằng.</p>
+  <div class="stage">
+    <div class="say"><img id="ch2" src="anh/suy-nghi.webp" alt=""><div class="bub" id="sy">Tìm <i>x</i>. Chạm thẻ +3 nhé!</div></div>
+    <div class="tiles" id="pt"></div>
+    <div class="ctrl"><button class="btn old" id="rs">Làm lại</button></div>
+  </div>
+</section>
+
+<section class="band" id="hinh">
+  <h2>4. Hình: đồ vật chạm được</h2>
+  <p class="lead">Phân số lớp 6. Chạm từng miếng bánh để lấy; thẻ phân số đổi theo. Hình vẽ phẳng, nét dày, ~2 KB, dùng lại cho mọi khối.</p>
+  <div class="stage">
+    <div class="say"><img id="ch3" src="anh/vui.webp" alt=""><div class="bub" id="py">Lấy <b>3 phần 8</b> cái bánh giúp Cherry!</div></div>
+    <svg class="pizza" id="pz" viewBox="0 0 260 260" role="img" aria-label="Bánh pizza 8 miếng"></svg>
+    <div class="tiles"><span class="t o" id="fr" style="line-height:1.1;padding:6px 16px">0<br><span style="border-top:3px solid #fff;display:block">8</span></span></div>
+  </div>
+</section>
+
+<section class="band ask">
+  <h2>Ba câu cần thầy chốt</h2>
+  <ol>
+    <li>Đổi chữ đọc trong bài từ LM Sans sang Nunito (đảo lại quyết định 01/12)?</li>
+    <li>Cherry "líu lo" khi nói: giữ hay bỏ?</li>
+    <li>Âm sinh bằng mã là đủ, hay thử thêm vài âm thu sẵn miễn phí bản quyền?</li>
+  </ol>
+  <p class="note">Bản thử, chưa chạy trên app. Chi tiết: docs/choi-ma-hoc/phuong-an.md.</p>
+</section>
+</div>
+
+<script>
+{
+let ac=null;
+const A=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+
+/* ÂM CŨ: chép nguyên client/fx.js */
+function toneOld(fs,d=.12,type='triangle',v=.18){const c=A();fs.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;const t=c.currentTime+i*d;
+g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d*1.7)})}
+
+/* ÂM MỚI: 2 sóng lệch nhau, bật/tắt mềm, lọc bớt tiếng chói, vang ngắn */
+let bus=null;
+function out(){const c=A();if(bus)return bus;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
+  const dl=c.createDelay();dl.delayTime.value=.085;const fb=c.createGain();fb.gain.value=.22;const wet=c.createGain();wet.gain.value=.18;
+  lp.connect(c.destination);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(c.destination);return bus=lp}
+function note(f,t0,d=.12,v=.16,type='triangle',glide=0){const c=A(),t=c.currentTime+t0,g=c.createGain();
+  [0,7].forEach((det,k)=>{const o=c.createOscillator();o.type=k?'sine':type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(f*glide,t+d);o.detune.value=det;o.connect(g);o.start(t);o.stop(t+d+.25)});
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d+.2);g.connect(out())}
+let nb=null;
+function noise(t0,d,f1,f2,v=.12,q=1.5){const c=A(),t=c.currentTime+t0;if(!nb){nb=c.createBuffer(1,c.sampleRate*.5,c.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const s=c.createBufferSource();s.buffer=nb;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,t);bp.frequency.exponentialRampToValueAtTime(f2,t+d);
+  const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(bp).connect(g).connect(out());s.start(t);s.stop(t+d+.05)}
+const st=n=>Math.pow(2,n/12);
+const NEW={
+  cham:()=>note(880,0,.04,.12,'sine',.6),
+  nhac:()=>note(420,0,.08,.08,'sine',1.9),
+  khop:()=>{noise(0,.04,3000,2000,.2,4);note(1320,.005,.05,.12,'triangle')},
+  truot:()=>note(330,0,.14,.1,'sine',.55),
+  dung:(n=0)=>{const k=st(Math.min(n,8));note(659*k,0,.07,.15);note(988*k,.075,.12,.15)},
+  sai:()=>{note(392,0,.09,.07,'sine');note(330,.1,.14,.07,'sine')},
+  lat:()=>noise(0,.22,600,3500,.09,.8),
+  sao:(i=0)=>note(1568*st(i*3),0,.1,.12,'triangle'),
+  vang:()=>{NEW.khop();[2093,2637,3136,4186].forEach((f,i)=>note(f,.08+i*.045,.05,.05,'sine'))},
+  luot:()=>[523,659,784].forEach((f,i)=>note(f,i*.09,.1,.13)) || note(1047,.3,.35,.13),
+  tram:()=>{[523,659,784,1047].forEach((f,i)=>note(f,i*.1,.1,.13));[784,1047,1319].forEach(f=>note(f,.45,.6,.08));[0,1,2].forEach(i=>setTimeout(()=>NEW.sao(i),1100+i*220))}
+};
+const OLD={
+  cham:()=>toneOld([620],.04,'sine',.07),nhac:null,khop:null,truot:null,
+  dung:()=>toneOld([660,880,1175]),sai:()=>toneOld([220,165],.18,'sawtooth'),lat:null,sao:null,vang:null,
+  luot:()=>toneOld([523,659,784,1047],.12),tram:()=>{toneOld([523,659,784,1047,1319,1568],.11);setTimeout(()=>toneOld([1047,1319,1568],.09,'triangle',.12),700)}
+};
+const EV=[['cham','Chạm nút, chạm thẻ'],['nhac','Nhấc thẻ khi kéo'],['khop','Thả thẻ khớp vào ô'],['truot','Thả trượt ra ngoài'],['dung','Trả lời đúng'],['sai','Trả lời sai'],
+  ['lat','Mở thẻ Mẹo, lật thẻ'],['sao','Nhận một sao'],['vang','Nhận quả cherry vàng'],['luot','Xong một lượt'],['tram','Xong trạm 3 sao']];
+document.getElementById('rows').innerHTML=EV.map(([k,t])=>`<div class="row"><div>${t}${OLD[k]?'':'<small>App chưa có âm này</small>'}</div>
+  <button class="btn old" data-o="${k}" ${OLD[k]?'':'disabled style="opacity:.35"'}>Cũ</button><button class="btn red" data-n="${k}">Mới</button></div>`).join('');
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.o)OLD[b.dataset.o]();else NEW[b.dataset.n]();b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),350)});
+
+/* Chuỗi đúng */
+let sk=0;const sn=document.getElementById('sn');
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+document.getElementById('bd').onclick=()=>{NEW.dung(sk);sk++;sn.textContent=sk;sn.parentElement.classList.remove('pop');void sn.offsetWidth;sn.parentElement.classList.add('pop');buzz(15)};
+document.getElementById('bs').onclick=()=>{NEW.sai();sk=0;sn.textContent=0;sn.parentElement.classList.remove('shake');void sn.offsetWidth;sn.parentElement.classList.add('shake');buzz([20,60,20])};
+
+/* Cherry líu lo */
+function babble(words,step){const c=A();words.forEach((w,i)=>{const base=620+((w.length*37+i*53)%220),t=i*step/1000;
+  note(base,t,.045,.05,'sine',1+(i%3-1)*.12);noise(t,.04,base*2.2,base*1.8,.025,6)})}
+const LINES=['Chào em! Hôm nay mình chơi phép chia nha.','Ơ, gần đúng rồi! Thử lại một lần nữa xem.','Tuyệt! Em vừa tự tìm ra quy tắc đấy!'];let li=0,typing=0;
+document.getElementById('bc').onclick=()=>{const s=LINES[li++%LINES.length],w=s.split(' '),cb=document.getElementById('cb'),img=document.getElementById('ch1');
+  img.src=['anh/vui.webp','anh/dong-vien.webp','anh/khen.webp'][(li-1)%3];clearInterval(typing);let k=0;cb.textContent='';
+  babble(w.slice(0,10),95);typing=setInterval(()=>{k++;cb.textContent=w.slice(0,k).join(' ');if(k>=w.length)clearInterval(typing)},95)};
+
+/* Thẻ chuyển vế */
+const pt=document.getElementById('pt'),sy=document.getElementById('sy'),ch2=document.getElementById('ch2');let ph=0;
+function drawEq(){ph=0;ch2.src='anh/suy-nghi.webp';sy.innerHTML='Tìm <i>x</i>. Chạm thẻ +3 nhé!';
+  pt.innerHTML='<span class="t b"><i>x</i></span><button class="t o" id="m3">+ 3</button><span class="eq">=</span><span class="t">5</span>'}
+pt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='m3'&&ph===0){NEW.nhac();ph=1;setTimeout(()=>{pt.innerHTML='<span class="t b"><i>x</i></span><span class="eq">=</span><span class="t">5</span><span class="t o fly" style="--dx:-110px">− 3</span>';NEW.khop();buzz(15);
+    sy.innerHTML='Qua dấu bằng, <b class="o">+3</b> đổi thành <b class="o">−3</b>. Giờ chạm <b>5 − 3</b> để tính!';
+    setTimeout(()=>{pt.innerHTML='<span class="t b"><i>x</i></span><span class="eq">=</span><button class="t" id="tinh">5 − 3</button>'},700)},120)}
+  else if(b.id==='tinh'&&ph===1){ph=2;NEW.dung(2);pt.innerHTML='<span class="t b"><i>x</i></span><span class="eq">=</span><span class="t grn pop" style="background:var(--leaf);color:#fff;border-color:var(--leafd);box-shadow:0 4px 0 var(--leafd)">2</span>';
+    ch2.src='anh/an-mung.webp';sy.innerHTML='Đúng rồi! <b>x = 2</b>. Em vừa <b>chuyển vế</b> đấy.';setTimeout(NEW.luot,350)}});
+document.getElementById('rs').onclick=()=>{NEW.cham();drawEq()};drawEq();
+
+/* Bánh pizza 8 miếng */
+const pz=document.getElementById('pz'),fr=document.getElementById('fr'),py=document.getElementById('py'),ch3=document.getElementById('ch3');const on=new Set();
+const R=112,C=130,P=a=>[C+R*Math.cos(a),C+R*Math.sin(a)];
+pz.innerHTML='<circle cx="130" cy="134" r="118" fill="#000" opacity=".12"/><circle cx="130" cy="130" r="120" fill="#d98b3a"/>'+
+  Array.from({length:8},(_,i)=>{const a0=-Math.PI/2+i*Math.PI/4,a1=a0+Math.PI/4,[x0,y0]=P(a0),[x1,y1]=P(a1),m=(a0+a1)/2,px=C+70*Math.cos(m),py2=C+70*Math.sin(m);
+    return `<g data-i="${i}"><path d="M130 130L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="#ffd166" stroke="#d98b3a" stroke-width="5"/><circle cx="${px}" cy="${py2}" r="10" fill="#e0303f" pointer-events="none"/><circle cx="${C+42*Math.cos(m+.2)}" cy="${C+42*Math.sin(m+.2)}" r="5" fill="#2fa35a" pointer-events="none"/></g>`}).join('');
+pz.addEventListener('click',e=>{const g=e.target.closest('g');if(!g)return;const i=+g.dataset.i,p=g.querySelector('path'),m=-Math.PI/2+(i+.5)*Math.PI/4;
+  if(on.has(i)){on.delete(i);p.style.transform='';p.style.fill='#ffd166';NEW.truot()}else{on.add(i);p.style.transform=`translate(${10*Math.cos(m)}px,${10*Math.sin(m)}px)`;p.style.fill='#ffb703';NEW.khop()}
+  fr.firstChild.textContent=on.size;fr.classList.remove('pop');void fr.offsetWidth;fr.classList.add('pop');
+  if(on.size===3){ch3.src='anh/khen.webp';py.innerHTML='Chuẩn! <b>3/8</b> cái bánh. Cherry cảm ơn!';NEW.dung(3);setTimeout(NEW.vang,250)}
+  else{ch3.src='anh/vui.webp';py.innerHTML='Lấy <b>3 phần 8</b> cái bánh giúp Cherry!'}});
+}
+</script>
+</body>
+</html>

@@ -2,9 +2,9 @@
    mỗi màn phải đọc hết không cần cuộn; ít chữ hơn quan trọng hơn ít lần chạm.
    Dùng chung cho client/chat.js (chatGroups: chỉ gộp thẻ/ví dụ vào bước làm kế tiếp khi cả màn vừa)
    và scripts/kiem-tram.mjs (cảnh báo thẻ hoặc \luuy quá dài để vừa một màn).
-   Đơn vị px, theo thang chữ màn theo bước trong client/chat.css (--mb-chu 20px, phông nội dung LM Sans 400, dòng 1,45;
-   thầy chốt LM Sans 01/12/2026, trước là Be Vietnam Pro 18px/1,5).
-   Ước rộng tay: chữ thường ~9,4 px (đo trong trình duyệt 8,7 px, cộng dư 8% như khi đo Be Vietnam Pro 8,9 → 9,6); công thức theo số kí tự hiện ra (phân số lấy vế dài hơn, số mũ nhỏ hơn). */
+   Đơn vị px, theo thang chữ màn theo bước trong client/chat.css (--mb-chu 20px, phông nội dung Nunito 600 (màn bản đồ), dòng 1,45;
+   thầy chốt Nunito 08/12/2026, trước là LM Sans 400 rồi Be Vietnam Pro 18px/1,5).
+   Ước rộng tay: chữ thường ~9,9 px (Nunito 600 đo trong trình duyệt 9,17 px, cộng dư 8%; LM Sans trước đo 8,7 px, cộng dư 8% như khi đo Be Vietnam Pro 8,9 → 9,6); công thức theo số kí tự hiện ra (phân số lấy vế dài hơn, số mũ nhỏ hơn). */
 export const VUA_MAN = {
   // chiều cao vùng giữa (giữa bong bóng Cherry và nút đáy), trừ lề dưới. Bong bóng cao tối thiểu 3 dòng (thầy góp 01/12/2026:
   // Cherry cùng cỡ, cùng chỗ ở mọi màn): 3 × 29 + 20 lề + 4 viền = 111 px, không lề dưới; trước là 2 dòng + lề 12 = 94 px,
@@ -16,7 +16,7 @@ export const VUA_MAN = {
   phanSoDong: 12, // \dfrac trong dòng chữ (thẻ, phương án) chỉ làm dòng đó cao thêm ~10–12 px (đo thật học thử k8-b1 01/12/2026:
                   // thẻ Lưu ý 2 dòng có -1/2 cao 112 px, phương án có phân số 57–66 px). Trước tính 20 px × 2 dòng nên ước dư,
                   // thẻ Lưu ý bị tách thành màn gần trống.
-  kiTu: 9.4,    // bề rộng trung bình một kí tự (LM Sans 20px)
+  kiTu: 9.9,    // bề rộng trung bình một kí tự (Nunito 600 20px)
   toan: 1.13,   // công thức: một đơn vị của rongCongThuc rộng gấp ngần này một chữ thường (MathJax theo cỡ 20px; hệ số đo khi 18px/9,6)
   rongThe: 330, rongHoi: 330, rongNoi: 242, rongPhanHoi: 360,
   // sân khấu hình: một mình 38vh, có câu hỏi 19vh, có cả thẻ 18vh (+ viền, lề ~32). Trước là 21vh, 20vh; bớt 2vh (17 px)

@@ -239,15 +239,15 @@
    Thanh trên (đóng, tiến độ, sao) · Cherry + bong bóng · sân khấu hình trọn bề ngang · thẻ vàng cuộn trong khung · nút to ở đáy */
 .is-buoc{background:#fff;
   /* Thang chữ màn theo bước (thầy góp 01/12/2026: chữ hơi nhỏ, cỡ chữ và công thức thiếu nhất quán, chữ hơi đậm).
-     Mọi chữ đọc (bong bóng, thẻ, câu hỏi, phương án, phản hồi, ví dụ) cùng một cỡ, nét thường 400, phông nội dung LM Sans
-     (thầy chốt 01/12/2026; thân chữ thường thấp hơn Be Vietnam Pro nên cỡ 20px thay 18px). Đậm (700) chỉ ở chữ in đậm;
+     Mọi chữ đọc (bong bóng, thẻ, câu hỏi, phương án, phản hồi, ví dụ) cùng một cỡ, nét --nd-net, phông nội dung --nd-phong
+     (màn bản đồ: Nunito 600, thầy chốt 08/12/2026; nơi khác LM Sans 400, client/head.html). Đậm (--nd-dam) chỉ ở chữ in đậm;
      tiêu đề, tên thẻ, nút giữ phông giao diện (Baloo 2, Nunito).
      Nhãn nhỏ (13px) và tiêu đề thẻ (21px) giữ cỡ cũ. lib/vua-man.js ước chiều cao theo đúng thang này. */
   --mb-chu:20px;--mb-dong:1.45;--mb-nho:13px;--mb-tieude:21px;
   --mb-phong:var(--nd-phong)}
 .is-buoc .mb-sayin,.is-buoc .mb-cards .chat-knowledge,.is-buoc .mb-body,.is-buoc .mb-body .chat-bubble,.is-buoc .mb-body .chat-choice,
-.is-buoc .mb-body .chat-feedback,.is-buoc .mb-fb .chat-feedback{font:400 var(--mb-chu)/var(--mb-dong) var(--mb-phong);letter-spacing:0}
-.is-buoc strong{font-weight:700}
+.is-buoc .mb-body .chat-feedback,.is-buoc .mb-fb .chat-feedback{font:var(--nd-net,400) var(--mb-chu)/var(--mb-dong) var(--mb-phong);letter-spacing:0}
+.is-buoc strong{font-weight:var(--nd-dam,700)}
 /* công thức trong dòng: chiều cao chữ x bằng chữ thường (MathJax SVG khớp ex của chữ quanh nó, scale 1.15 chung thì bỏ ở đây);
    công thức hiển thị (dòng riêng) to hơn một chút, giống nhau ở mọi vùng */
 .is-buoc mjx-container:not([display="true"]){font-size:92%!important}
@@ -367,7 +367,7 @@ button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-rad
 .mb-khead b{font:800 13px Nunito,system-ui,sans-serif;color:#b7791f;letter-spacing:.06em;text-transform:uppercase}
 .cherry-chat .mb-khead button{border:0;background:none;padding:2px 0;min-height:0;box-shadow:none;color:#c2410c;font:800 14px Nunito,system-ui,sans-serif;text-transform:none;letter-spacing:0}
 .mb-khoc ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
-.mb-khoc li{position:relative;padding-left:22px;font:400 20px/1.35 var(--nd-phong);color:#37464d}
+.mb-khoc li{position:relative;padding-left:22px;font:var(--nd-net,400) 20px/1.35 var(--nd-phong);color:#37464d}
 .mb-khoc li::before{content:"✓";position:absolute;left:0;top:0;color:#2f9e44;font:800 17px/1.5 Nunito,system-ui,sans-serif}
 .mb-khoc li small{font:800 12px Nunito,system-ui,sans-serif;color:#b7791f;text-transform:uppercase;letter-spacing:.04em}
 .mb-kdots{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
@@ -416,13 +416,13 @@ button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-rad
 @keyframes mb-nhun{0%,100%{transform:none}30%{transform:translateY(-12px)}55%{transform:translateY(0) scaleY(.96)}75%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.mb-ket .mb-iface,.mb-kstars svg,.mb-kqua,.mb-khoc{animation:none}.mb-kfx{display:none}}
 
-/* ---- Phông NỘI DUNG bài học: LM Sans (thầy chốt 01/12/2026) ----
+/* ---- Phông NỘI DUNG: biến --nd-phong/--nd-net (client/head.html): Nunito 600 ở màn bản đồ, LM Sans 400 ở Ôn tập, Tự luận, Thi đấu ----
    Chỉ chữ đọc của bài: lời Cherry, thân thẻ kiến thức, đề, phương án, phản hồi đúng/sai, lời giải, tóm tắt.
    Tiêu đề (tên bài, tên trạm, tên thẻ), nhãn kiểu "QUY TẮC", nút, thanh trên giữ phông giao diện.
-   LM Sans chỉ có nét 400 và 700; thân chữ thường thấp nên cỡ chữ đọc tăng 1–2 px so với trước. */
+   Nét chữ theo --nd-net (Nunito 600 / LM Sans 400). */
 /* chat cũ, Tóm tắt, câu lấy sao */
 .cherry-chat .chat-bubble,.cherry-chat .chat-knowledge,.cherry-chat .chat-choice,.cherry-chat .chat-feedback,.cherry-chat .chat-answer,
-.cherry-chat .sao-row,.cherry-chat .chat-summary-inner section{font-family:var(--nd-phong);font-weight:400}
+.cherry-chat .sao-row,.cherry-chat .chat-summary-inner section{font-family:var(--nd-phong);font-weight:var(--nd-net,400)}
 .cherry-chat .chat-bubble{font-size:19px;line-height:1.45}
 .cherry-chat .chat-knowledge,.cherry-chat .chat-summary-inner section{font-size:18px;line-height:1.5}
 .cherry-chat .chat-choice,.cherry-chat .chat-choice[data-mark]{font-size:19px;font-weight:400}
@@ -432,7 +432,7 @@ button .tt-bar b{display:block;height:100%;width:0;background:#ff8a3d;border-rad
 .cherry-chat .chat-label,.cherry-chat .chat-summary-inner h3{font-family:"Nunito","Baloo 2",system-ui,sans-serif}
 .cherry-chat .chat-summary-inner h3{font-weight:800}
 /* màn giới thiệu bài/trạm: chữ trong bong bóng */
-.cherry-chat .mb-ibub{font:400 20px/1.45 var(--nd-phong)}
+.cherry-chat .mb-ibub{font:var(--nd-net,400) 20px/1.45 var(--nd-phong)}
 .cherry-chat .mb-ibub strong,.cherry-chat .mb-ibub b{font-weight:700}
 /* Cỡ chữ nội dung: mọi phần (trạm, câu hỏi, lời giải, tự luận, đề) cùng 20px như màn theo bước — thầy chốt 04/12/2026 */
 :root{--nd-co:20px}
