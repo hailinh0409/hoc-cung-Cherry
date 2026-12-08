@@ -57,7 +57,7 @@ function quat(L,o={}){const c=[95,105],r=82;let a=90,s='';const tong=L.reduce((t
   s+=`<rect x="196" y="${30+i*26}" width="14" height="14" rx="3" fill="${MQ[i]}"/>`+`<text x="216" y="${38+i*26}" dominant-baseline="middle" class="nh">${x[0]}</text>`});
  return svgH(s,210)}
 // biểu đồ đoạn thẳng: nhãn trục ngang X, giá trị Y (null = chưa vẽ), o.max, o.buoc, o.dv
-function duong(X,Y,o={}){const x0=40,x1=285,y0=175,y1=22,mx=o.max||Math.max(...Y.filter(v=>v!=null))*1.15,bu=o.buoc||Math.ceil(mx/5),M=Math.ceil(mx/bu)*bu,px=i=>x0+18+i*(x1-x0-30)/(X.length-1||1),py=v=>y0-(v/M)*(y0-y1);let s='';
+function duong(X,Y,o={}){const x0=40,x1=285,y0=175,y1=30,mx=o.max||Math.max(...Y.filter(v=>v!=null))*1.15,bu=o.buoc||[1,2,5,10,20,25,50,100,200,250,500].find(b=>b>=mx/5),M=Math.ceil(mx/bu)*bu,px=i=>x0+18+i*(x1-x0-30)/(X.length-1||1),py=v=>y0-(v/M)*(y0-y1);let s='';
  for(let v=0;v<=M;v+=bu){s+=`<path d="M${x0} ${py(v)}H${x1}" stroke="#d9e6df" stroke-width="1"/>`+`<text x="${x0-6}" y="${py(v)}" text-anchor="end" dominant-baseline="middle" class="sd" style="fill:#5b6b63">${v}</text>`}
  s+=`<path d="M${x0} ${y1-8}V${y0}H${x1+6}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
  X.forEach((t,i)=>s+=`<text x="${px(i)}" y="${y0+16}" text-anchor="middle" class="sd" style="fill:#3d4a44">${t}</text>`);
