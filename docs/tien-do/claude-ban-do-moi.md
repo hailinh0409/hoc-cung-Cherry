@@ -31,6 +31,7 @@ Thầy (08/12/2026): "Nghiên cứu lại màn bản đồ của app Cherry sao 
 - Thầy chốt bản đồ lưới ô (08/12/2026): không hiện chữ "Bài" và số bài; "Chương" gọi là **Phần**, đánh số thường; tên hàng và tên phần dùng **tên gọn của app** (`TEN_GON`), thầy chốt giữ tên gọn. Thiết kế Phần: mở khối vào thẳng phần đang học; đầu trang màu phân môn, có Sổ tay và Vượt phần; hàng Ôn tập (Luyện tập chung) màu tím; ô lớn Thử thách cuối phần = Bài tập cuối chương đang có (`client/cuoi-chuong.js`); chạm tên phần mở mục lục cả năm chia Học kì I/II.
 
 - Thầy chốt (08/12/2026): **hai mạch song song cả năm**, Đại số (gồm Thống kê & Xác suất) và Hình học; mỗi mạch tự mở lần lượt, có ô đỏ riêng, Thử thách cuối phần mở phần sau cùng mạch. Giữ thanh dưới Nhiệm vụ · Luyện tập · Thi đấu; đề ôn ở Luyện tập › Ôn tập; mục lục có dòng Ôn thi học kì I/II. Đã cập nhật bản thử lưới ô.
+- Thêm nút **‹ Khối 7** ở góc trái đầu trang lưới ô: chạm mở màn chọn khối (giả lập 6–9, bản thử chỉ có khối 7), chọn lại khối thì về đúng ô đỏ đang học.
 
 ## Đang làm dở
 - Không có.

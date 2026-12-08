@@ -132,6 +132,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .jb i svg{width:28px;height:28px}
 .toast{bottom:92px}
 .pg{padding-bottom:24px}
+.trow{display:flex;align-items:center;gap:8px}
+.trow .mach{flex:1}
+.ve{flex:none;border:0;border-radius:12px;background:#ffffff2e;color:#fff;font-weight:900;font-size:14px;height:36px;padding:0 10px 0 4px;display:flex;align-items:center;gap:2px}
+.ve svg{width:20px;height:20px}
+/* màn chọn khối (giả lập) */
+.khoi{position:absolute;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.khoi.on{display:flex}.khoi h2{margin:0;font-size:26px;font-weight:900}
+.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:300px}
+.kt{border:0;border-radius:22px;aspect-ratio:1;background:var(--lock);color:var(--lock2);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 var(--lock2)}
+.kt b{font-size:44px;font-weight:900;line-height:1}.kt small{font-weight:900}
+.kt.on{background:var(--green);color:#fff;box-shadow:inset 0 -6px 0 var(--green2)}
 </style>
 </head>
 <body>
@@ -141,6 +152,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
  <nav class="dock" id="dock" aria-label="Thanh dưới"></nav>
  <div class="mo" id="mo"></div>
  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+ <div class="khoi" id="khoi" role="dialog" aria-label="Chọn khối"></div>
  <div class="toast" id="toast" role="status"></div>
 </div>
 <script>
@@ -197,10 +209,10 @@ function veTrang(i){const c=CH[i],kt=keTiep(c.mach),px=phanXong(i);
   `<div class="chu"><span><i style="background:var(--red)"></i>Học tiếp</span><span><i style="background:var(--gold)"></i>Đã xong</span><span><i style="background:#7cc8ea"></i>Học vượt</span><span><i style="background:#8d7bff"></i>Ôn tập</span><span><i style="background:var(--lock)"></i>Chưa mở</span></div></section>`}
 function veDau(){const i=iCur(),c=CH[i],m=MON[c.m],px=phanXong(i),hd=$('#head'),n=ds().length;
  hd.style.setProperty('--hc',m[0]);hd.style.setProperty('--hd',m[1]);
- hd.innerHTML=`<div class="mach" role="tablist">${Object.entries(MACH).map(([k,x])=>{const kt=keTiep(k);return `<button role="tab" aria-selected="${k===mach}" class="${k===mach?'on':''}" data-m="${k}">${x.ten}${kt&&k!==mach?'<i class="cham" aria-label="có ô đang học"></i>':''}</button>`}).join('')}</div>
+ hd.innerHTML=`<div class="trow"><button class="ve" id="ve" aria-label="Quay về chọn khối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Khối 7</button><div class="mach" role="tablist">${Object.entries(MACH).map(([k,x])=>{const kt=keTiep(k);return `<button role="tab" aria-selected="${k===mach}" class="${k===mach?'on':''}" data-m="${k}">${x.ten}${kt&&k!==mach?'<i class="cham" aria-label="có ô đang học"></i>':''}</button>`}).join('')}</div></div>
  <div class="hrow"><button class="nb" id="lui" aria-label="Phần trước" ${trang?'':'disabled'}>‹</button><button class="ht" id="ml" aria-label="Mở mục lục các phần"><small>TOÁN 7 · ${MACH[mach].ten.toUpperCase()} · PHẦN ${c.so} ▾</small><b>${esc(c.ten)}</b></button><button class="nb" id="toi" aria-label="Phần sau" ${trang<n-1?'':'disabled'}>›</button></div>
  <div class="hsub"><span class="sum">★ ${saoPhan(i)}/${toiPhan(i)}</span><button class="nb nho" id="so" aria-label="Sổ tay phần này">${SO}</button><span class="sp"></span>${px?`<span class="vc xong">Xong phần</span>`:`<button class="vc" id="vc">${SET} Vượt phần</button>`}</div>`;
- $('#lui').onclick=()=>sang(trang-1);$('#toi').onclick=()=>sang(trang+1);$('#ml').onclick=mucLuc;
+ $('#lui').onclick=()=>sang(trang-1);$('#toi').onclick=()=>sang(trang+1);$('#ml').onclick=mucLuc;$('#ve').onclick=chonKhoi;
  hd.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>doiMach(b.dataset.m));
  $('#so').onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này (như chạm biển chương hiện nay).');
  const vc=$('#vc');if(vc)vc.onclick=()=>cuoiPhan(i)}
@@ -255,6 +267,9 @@ function mucLuc(){let h='<h3>Toán 7 · Các phần</h3>';
  $('#sheet').querySelectorAll('[data-ot]').forEach(e=>e.onclick=()=>{dong();bao(`Mở Luyện tập › Ôn tập, lọc sẵn đề học kì ${e.dataset.ot==='1'?'I':'II'}.`)})}
 $('#dock').innerHTML=DOCK.map(([n,c,d,ic])=>`<button class="jb" style="--c:${c};--d:${d}" data-d="${n}"><i>${ic}</i><small>${n}</small></button>`).join('');
 $('#dock').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>bao(`${b.dataset.d}: giữ nguyên như app hiện nay.`));
+// màn chọn khối (giả lập): bản thử chỉ có khối 7
+function chonKhoi(){const k=$('#khoi');k.innerHTML=`<h2>Chọn khối</h2><div class="kg">${[6,7,8,9].map(n=>`<button class="kt${n===7?' on':''}" data-k="${n}"><b>${n}</b><small>Toán ${n}</small></button>`).join('')}</div><p class="gl">Bản thử chỉ có khối 7.</p>`;k.classList.add('on');
+ k.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k!=='7')return bao('Bản thử chỉ có khối 7.');k.classList.remove('on');cuonToiNay()});k.querySelector('.on').focus({preventScroll:true})}
 window.LUOI={get P(){return P},datLai:()=>{datLai();doiMach(mach)},keTiep,mucLuc,cuoiPhan,doiMach};
 doiMach('hh');
 window.addEventListener('resize',()=>{$('#pages').scrollLeft=trang*$('#pages').clientWidth});
