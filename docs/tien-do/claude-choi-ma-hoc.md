@@ -33,7 +33,7 @@ hac{dung-cho}{…}`. Thẻ ẩn xanh, thẻ số cam; kéo/chạm qua dấu = th
 - Không có.
 
 ## Việc tiếp theo
-Thầy xem trên bản xem trước Vercel: vào một trạm nghe âm mới. Thẻ chuyển vế chưa có trong bài nào: cần Gemini/Claude thêm vào bài Toán 7 Bài 4 (chuyển vế) hoặc Toán 8 phương trình bậc nhất, theo dòng `chuyen-ve` trong `docs/ban-do-tram/quy-tac-gemini.md`. Sau đó: âm nhấc/khớp riêng cho thẻ (hiện dùng âm chạm chung), bảng màu khái niệm trong cú pháp soạn, bộ đồ vật SVG.
+PR không có bản xem trước (app chạy trên Cloudflare, thầy gộp vào main thì GitHub Actions tự đưa lên). Muốn xem trước khi gộp: chạy trên máy `npm run db:local`, `npm run preview` (localhost:8787), vào một trạm nghe âm mới. Thẻ chuyển vế chưa có trong bài nào: cần Gemini/Claude thêm vào bài Toán 7 Bài 4 (chuyển vế) hoặc Toán 8 phương trình bậc nhất, theo dòng `chuyen-ve` trong `docs/ban-do-tram/quy-tac-gemini.md`. Sau đó: âm nhấc/khớp riêng cho thẻ (hiện dùng âm chạm chung), bảng màu khái niệm trong cú pháp soạn, bộ đồ vật SVG.
 
 ## Còn lại
 - [x] Bước mã 1: bộ âm mới + phông (màn bản đồ)
@@ -53,9 +53,11 @@ Thầy xem trên bản xem trước Vercel: vào một trạm nghe âm mới. Th
 Thẻ chuyển vế: `node scripts/build-xem-thu.mjs`, mở `xem-thu/index.html` qua máy chủ tĩnh, dán khối `egin{baichat}…\hinhrieng{\hinhmau{chuyen-ve}{pt=2x-7=x+5}}\lamhinh{…}{…}{…}…\end{baichat}`, Chạy thử. Đã thử ở 390 px: chạm +2x thì nhắc, kéo −7 sang phải thành +7, kéo +x sang trái thành −x, Kiểm tra hiện Nghiệm: x = 12. `npm test` 392 đạt; app.html 901,9 KB.
 Bộ âm: trong app nạp `/am-ban-do.js`: `AMBD.on()` sai ở màn đăng nhập và bài Bài mẫu tự luận, đúng ở `#theory`; bóng thoại 9 chữ kêu 9 âm tiết; tên âm lạ thì kêu âm cũ.
 Phông theo màn: đo trong app (390×844): lý thuyết trạm Nunito 600, câu lấy sao (bd-choi) Nunito, Ôn tập/Thi đấu/Bài mẫu tự luận LM Sans 400.
-Đổi phông: `node scripts/build-app.mjs` + `npm test` (387 đạt); app.html 1 029 501 byte (1005,4 KB; ngân sách test 1006 KB): còn ~0,6 KB, tính năng mới phải tách file riêng (dưới 1005 KB); dựng màn bài mẫu trong app ở 390×844: bong bóng, phương án, phản hồi, thẻ hiện Nunito 600, đủ dấu. Chưa đăng nhập được bằng tài khoản thử trên `next dev` FAKE_DB nên chưa xem bài thật; thầy xem trên bản xem trước Vercel của PR.
+Đổi phông: `node scripts/build-app.mjs` + `npm test` (387 đạt); app.html 1 029 501 byte (1005,4 KB; ngân sách test 1006 KB): còn ~0,6 KB, tính năng mới phải tách file riêng (dưới 1005 KB); dựng màn bài mẫu trong app ở 390×844: bong bóng, phương án, phản hồi, thẻ hiện Nunito 600, đủ dấu. Chưa đăng nhập được bằng tài khoản thử trên `next dev` FAKE_DB nên chưa xem bài thật.
 Mở trang thử trên điện thoại, bật loa, bấm từng nút Cũ/Mới. Đã chạy thử ở cỡ 375×812, sáng và tối: không tràn ngang, không lỗi, thẻ chuyển vế và bánh 3/8 chạy đúng.
 
 ## Lưu ý cho người tiếp quản
 - `app.html` phải dưới 1005 KB: âm sinh bằng mã, không gói file âm vào `app.html`.
 - iPhone: AudioContext chỉ mở sau lần chạm đầu; rung (`navigator.vibrate`) không có trên iPhone.
+
+08/12/2026, xem trên bản Cloudflare chạy ở máy (`npm run db:local`, `npm run build:cf`, `wrangler dev`): đăng nhập Học sinh thử, Toán khối 6, trạm 1: lời Cherry hiện Nunito 600, âm bản đồ đã tải và đang bật (AMBD.on() = true). `npm run build:cf` chạy được.
