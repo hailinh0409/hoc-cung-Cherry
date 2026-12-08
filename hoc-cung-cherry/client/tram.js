@@ -141,12 +141,25 @@ function batLy(t,i){const ma=t.chuong||ALIAS[t.id],c=LY_CO[ma],body=$('#thBody')
       onHocLai:()=>{P.btl=P.btl||{};P.btl[key(t,i)]=0;save();batLy(t,i)},
       onClose:()=>{sfx.tap();journey()},onXong:()=>startTram(t,i,'sao')});body._lectureDispose=()=>{h.huy();body._lectureDispose=null}})
     .catch(()=>{LY_D[ma]=null;startTram(t,i,'cu')})}
+/* Lượt câu lấy sao đang làm dở (sửa 08/12/2026: học sinh Android bấm Back/tắt app giữa lúc làm thì mất bài).
+   Bộ câu đã sinh số của lượt lưu trên máy (ltt-saodo:…); mở lại trạm thì dùng lại đúng bộ câu đó, client/chat.js giữ các câu
+   đã trả lời (cùng saoId). Chấm xong lượt (saoDone) hoặc "Học lại trạm" (lai) thì xoá, lượt sau bốc câu mới như cũ.
+   Thầy (GV) không lưu. raw (câu gốc để sinh câu tương tự) không lưu, lấy lại từ tr.qs. */
+const saoDoKey=(t,i)=>'ltt-saodo:'+(ACC&&ACC.id||'gv')+':'+t.id+':'+i;
+function saoLuot(t,i,moi){const tr=t.trams[i],k=saoDoKey(t,i),meta={tid:t.id,level:0,title:t.title};
+  if(moi||GV())store.del(k);
+  else{const d=store.get(k,null);
+    if(d&&d.q&&d.q.length&&d.q.every((q,j)=>(j=tr.qs[d.pick[j]])&&j.key===q.key))
+      return {S:{canFresh:d.cf},saoId:d.id,qs:d.q.map((q,j)=>(j=tr.qs[d.pick[j]],{...q,raw:j.params?j:null}))}}
+  const S=saoPick(t,i),saoId=GV()?'':Math.random().toString(36).slice(2);let qs=[];try{qs=S.pick.map(p=>inst(tr.qs[p],meta))}catch(e){}
+  if(saoId)store.set(k,{id:saoId,pick:S.pick,cf:S.canFresh,q:qs.map(({raw,...q})=>q)});
+  return {S,qs,saoId}}
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
   if(mode==='cu')mode=false;else if(mode!=='sao'&&lyCo(t,i))return batLy(t,i);
   if(mode===false&&canHocLaiTram(t,i))mode='lai';
   if(mode==='lai'&&!GV()){P.hlt=P.hlt||{};P.hlt[key(t,i)]=(P.fails&&P.fails[key(t,i)])||0;save()}
   body._lectureDispose?.();body.classList.remove('lstep-host');body.classList.add('chat-host');thT=null;curT=t;show('theory');if(GV())gvSuaNut(t,i);
-  const S=saoPick(t,i);let qs=[];try{qs=S.pick.map(k=>inst(tr.qs[k],{tid:t.id,level:0,title:t.title}))}catch(e){qs=[]}
+  const {S,qs,saoId}=saoLuot(t,i,mode==='lai');
   G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0}; // recordQ đọc G.mode
   let go=null,retryGo=null; // nút chính (finish) và nút phụ (retry) của màn kết trạm
   // Tải trước (client/tai-truoc.js): màn giới thiệu chờ tải xong trạm này (mọi màn, câu lấy sao đã sinh số) mới cho Bắt đầu;
@@ -154,7 +167,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
   const TN=nguonTram(t,i,qs.map(({raw,...q})=>q));
   // Xong phần trạm này thì tải ngầm phần trạm kế: hình, ảnh (taiNgam) và hình mẫu có thao tác (client/hinh-mau-bang.js)
   const chuanBi=btn=>choNut(btn,TN.chinh,btn?{}:{han:0}).then(()=>{if(TN.ke.length)taiNgam(TN.ke,1500,true);if(t.trams[i+1])taiHinhMau(hmCan(t.trams[i+1].chat)).catch(()=>{})});
-  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${soBai(L)?soBai(L)+' · ':''}Trạm ${i+1}/${n}`,sao:qs,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
+  renderChatInApp(body,{id:t.id+'~tram'+i,title:tr.name,chat:tr.chat},{title:`${soBai(L)?soBai(L)+' · ':''}Trạm ${i+1}/${n}`,sao:qs,saoId,startAtSao:mode==='sao',fresh:mode==='lai',buoc:manBuoc(t),
     intro:manBuoc(t)?chatIntro(t.trams,i,L,mode):null, // màn giới thiệu bài (trạm 1) / trạm (trạm 2+), không có khi "Làm lại lấy 3 sao"
     chuanBi,
     // "Cần nhớ" (thầy chốt 01/12/2026): kĩ năng nền ở trạm cũ, mở Ôn nhanh; sai hết thì vào danh sách cần học lại (P.hl)
@@ -171,7 +184,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
     /* Thang sao (thầy chốt 02/12/2026, chống bấm bừa; thay thang 30/11): chỉ tính câu đúng ngay lần đầu (saoThang).
        Lần làm lại sau lời nhắc vẫn có để em học, không tính sao. Chưa đủ ★: chưa qua, nút chính là "Làm lượt mới" (câu khác/số khác);
        mỗi lượt chưa qua cộng P.fails, từ lượt thứ 3 thầy thấy em trong "Em cần giúp". Rương bài cần mọi trạm ≥ 1 sao. res: [{ok, fixed}]. */
-    saoDone:res=>{const nOk=res.filter(r=>r.ok).length,sec=Math.round((Date.now()-t0)/1000),k=key(t,i);
+    saoDone:res=>{store.del(saoDoKey(t,i));const nOk=res.filter(r=>r.ok).length,sec=Math.round((Date.now()-t0)/1000),k=key(t,i);
       const st=saoThang(nOk,res.length),mb=manBuoc(t),gc0=P.gc||0;
       let lan=0;const daQua=quaOf(t,i); // đã qua từ trước (sao cũ, thầy mở hộ): lượt này chưa đạt vẫn đi tiếp được
       if(st)passLevel(t,i,true,st,100*nOk,sec,true,mb); // màn theo bước: âm mừng do màn tổng kết phát (to hơn khi 3 sao)
