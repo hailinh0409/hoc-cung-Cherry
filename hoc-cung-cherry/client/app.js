@@ -1109,29 +1109,29 @@ function viewSaved(id){const s=P.saved[id];if(!s)return;if(s.td)return loadXL().
   $('#vT').onclick=()=>{closeOvl();const q=JSON.parse(JSON.stringify(s.q));newG('one',[{...q,title:s.title}],{});hud();show('play');renderQ()}}
 
 /* ---------- thi đấu ---------- */
-/* Thi đấu: dưới Thách Đấu chỉ có thanh tiến trình; đầy thanh thì bắt buộc làm bài kiểm tra thăng hạng
-   (còn bài thầy giao chưa xong thì làm trước). Thách Đấu xếp hạng bằng điểm phong độ. */
-const hwLeft=()=>ACC&&!ACC.teacher?ASG.filter(a=>a.khoi===ACC.khoi&&TOPICS.some(t=>t.id===a.topicId)&&!asgStatus(a,myPt).complete):[];
+/* Thi đấu: dưới Thách Đấu chỉ có thanh tiến trình; đầy thanh thì bắt buộc làm bài kiểm tra thăng hạng. Thách Đấu xếp hạng bằng điểm phong độ.
+   Còn bài thầy giao chưa làm (lib/bai-giao.js) thì khoá cả Thi đấu, máy chủ cũng chặn (lib/khoa-thi-dau.js; thầy chốt 09/12/2026). */
+const hwLeft=()=>ACC&&!ACC.teacher?ASG.filter(a=>a.khoi===ACC.khoi&&giaoKhoa(a,Date.now())&&TOPICS.some(t=>t.id===a.topicId)&&!asgStatus(a,myPt).complete):[];
 const promoNghiMe=()=>ACC&&!ACC.teacher?promoNghi(P.prh,tierMe()+1,vnDay()):null; // trượt liên tiếp/trượt nặng: nghỉ đến mai (lib/rank.js)
 const nghiTxt=x=>x.ly==='lien'?`Em đã trượt ${x.n} lần liên tiếp khi thi lên bậc này.`:`Bài vừa rồi em được ${x.pc}%, còn thiếu nhiều so với mức đạt.`;
 const dkTxt=dk=>{dk=dk||{};return `${dk.w||0} thắng · ${dk.d||0} hòa · ${dk.l||0} thua`}; // thống kê Đấu 1–1 (client/dau.js)
 function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.lp||0,SO=seasonOf(),full=barFull(t,lp),pc=barPct(t,lp);
-  const hw=full?hwLeft():[],nghi=full?promoNghiMe():null;
-  const act=!full?`<button class="btn big" id="rPlay">Thi đấu đơn</button>`
-    :hw.length?`<div class="tbox rlock"><b>Làm xong bài thầy giao trước nhé</b><div>Thanh tiến trình đã đầy! Em còn <b>${hw.length} bài</b> thầy giao chưa xong: ${hw.slice(0,3).map(a=>esc((TOPICS.find(x=>x.id===a.topicId)||{}).title||'?')).join(', ')}${hw.length>3?'…':''}. Làm xong là được thi lên ${N.n}.</div></div><button class="btn big co" id="rHw">Đến Hành trình</button>`
-    :nghi?`<div class="tbox rlock"><b>Hôm nay em nghỉ thi, mai thi tiếp nhé</b><div>${nghiTxt(nghi)} Thi tiếp ngay thường chỉ trượt thêm và dùng hết câu mới của kho. Hôm nay em xem lại câu sai, ôn chỗ còn yếu ở Hành trình và Ôn tập; mai vào thi với đề mới.</div></div>`
+  const hw=hwLeft(),nghi=full?promoNghiMe():null;
+  const act=hw.length?`<div class="tbox rlock"><b>Còn ${hw.length} bài thầy giao</b><div>Làm xong rồi vào thi nhé!</div></div><button class="btn big co" id="rHw">Làm bài</button>`
+    :!full?`<button class="btn big" id="rPlay">Thi đấu đơn</button>`
+    :nghi?`<div class="tbox rlock"><b>Hôm nay em nghỉ thi, mai thi tiếp nhé</b><div>${nghiTxt(nghi)} Hôm nay em xem lại câu sai, mai thi với đề mới.</div></div>`
     :`<button class="btn big" id="rPromo">Làm bài kiểm tra lên ${N.n}</button>`;
   $('#rankedBody').innerHTML=`<div class="rcard" style="--c:${T.c};--d:${T.d}">${emblem(t,110)}<h2>${T.n}</h2>
      ${N?`<div class="rnext"><i style="width:${pc}%"></i></div><small>${full?`Thanh đã đầy! Làm bài kiểm tra để lên <b>${N.n}</b>`:`Thanh tiến trình ${pc}% · đầy thanh thì được thi lên ${N.n}`}</small>`
        :`<div class="rlp">${pdOf(P.tdh)} điểm phong độ</div><small>Trung bình ${Math.min(PD_N,(P.tdh||[]).length)} trận gần nhất</small><div class="rnext"><i style="width:${pc}%"></i></div><small>Độ vững bậc ${pc}%: thua nhiều về 0% sẽ tụt Đại Cao Thủ</small>`}
      ${P.shield>0&&t>0?`<small>Bảo vệ bậc: còn ${P.shield} trận không bị tụt</small>`:''}</div>
    ${act}
-   ${ACC&&!ACC.teacher&&TRAN_MC()?`<button class="btn big dau1" id="rDau">Thi đấu đối kháng</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
+   ${ACC&&!ACC.teacher&&TRAN_MC()&&!hw.length?`<button class="btn big dau1" id="rDau">Thi đấu đối kháng</button><p class="tnote2">Đối kháng: ${dkTxt(P.dk)}</p>`:''}
    ${GV()?`<button class="btn big dau1" id="rLop">Phòng thi đấu cả lớp</button><p class="tnote2">Thầy mở phòng, cả lớp cùng làm một đề.</p>`:''}
    <button class="btn alt" id="rBoard">Bảng xếp hạng</button>${rankLast()?`<button class="btn alt" id="rLast">Xem lại bài làm gần nhất</button>`:''}
    <p class="tnote2">${esc(SO.name)}, còn ${SO.left} ngày.${ACC&&!ACC.teacher?` Còn <b>${conMoi()}</b> câu mới cho em.`:''}</p>
    <details class="tbox rules"><summary>Luật thi đấu</summary>
-    <div>• Dưới Thách Đấu: thắng trận thì thanh tiến trình tăng, thua thì giảm. <b>Đầy thanh thì phải làm bài kiểm tra thăng hạng</b> mới được đánh tiếp; còn bài thầy giao chưa xong thì làm trước. Tụt dưới đầu thanh thì xuống bậc dưới (5 trận đầu sau khi lên bậc được bảo vệ).</div>
+    <div>• Dưới Thách Đấu: thắng trận thì thanh tiến trình tăng, thua thì giảm. <b>Đầy thanh thì phải làm bài kiểm tra thăng hạng</b> mới được đánh tiếp. Còn bài thầy giao chưa làm thì chưa được thi. Tụt dưới đầu thanh thì xuống bậc dưới (5 trận đầu sau khi lên bậc được bảo vệ).</div>
     <div>• Bài kiểm tra thăng hạng: ${PROMO_N} câu khó hơn bậc hiện tại, ít nhất một nửa không phải trắc nghiệm chọn đáp án. Lên ${N?N.n:'bậc trên'} cần đạt ${Math.round(promoPass(Math.min(TOP,t+1))*100)}% điểm bài${promoNeed3(Math.min(TOP,t+1))?' và đúng ít nhất 2 câu mức 3':''} (bậc càng cao càng khó). Thi bao nhiêu lần cũng được, nhưng trượt ${PROMO_NGHI} lần liên tiếp hoặc thiếu mức đạt từ ${PROMO_NANG}% trở lên thì nghỉ thi đến hôm sau. Trượt: thanh lùi ${PROMO_FAIL} điểm.</div>
     <div>• Thách Đấu: xếp hạng bằng <b>điểm phong độ</b> = trung bình ${PD_N} trận gần nhất, đánh nhiều không tăng điểm, chỉ đánh tốt mới tăng.</div>
     <div>• Mỗi mùa ${SEASON_DAYS} ngày. Sang mùa mới mọi người <b>tụt ${SEASON_DROP} bậc</b>, thành tích mùa cũ lưu ở trang cá nhân.</div>
@@ -1140,7 +1140,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
    ${(P.prh||[]).length?`<h2 class="sect">Bài kiểm tra thăng hạng</h2><div class="tbox">${P.prh.slice(-4).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · lên ${TIERS[h.to].n} · ${h.pc}%</span><b class="${h.ok?'y':'n'}">${h.ok?'Đạt':'Chưa đạt'}</b></div>`).join('')}</div>`:''}
    ${(P.hist||[]).length?`<h2 class="sect">Trận gần đây</h2><div class="tbox">${P.hist.slice(-6).reverse().map(h=>`<div class="row2"><span>${new Date(h.at).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${h.c}/${h.n} câu · ${h.s} điểm trận</span><b class="${h.d>=0?'y':'n'}">${h.d>=0?'+':''}${h.d}</b></div>`).join('')}</div>`:''}`;
   $('#rPlay')&&($('#rPlay').onclick=()=>{sfx.tap();startRank()});
-  $('#rHw')&&($('#rHw').onclick=()=>{sfx.tap();curK=ACC.khoi;journey()});
+  $('#rHw')&&($('#rHw').onclick=()=>{sfx.tap();curK=ACC.khoi;journey();loadLT().then(ltGiao)});
   $('#rPromo')&&($('#rPromo').onclick=()=>{sfx.tap();startPromo()});
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
   $('#rLop')&&($('#rLop').onclick=()=>{if(typeof lopGv==='function')lopGv();else msgBox('Chưa sẵn sàng','Công cụ giáo viên đang tải, thầy thử lại sau vài giây.')});
@@ -1198,7 +1198,7 @@ const TRAN_MC=()=>{try{return typeof api==='function'}catch(e){return false}};
    công thức rồi mới vào trận. Câu rút trên máy (picks) chỉ để hiện số câu, thời gian ở màn "Sẵn sàng?" và cho bản không có máy chủ. */
 function rankKho(k){const by=new Map();for(const t of TOPICS){if(t.khoi!==k||t.status!=='giao'||t.errors.length)continue;
   t.levels.forEach((l,i)=>{const li=Math.min(3,Math.max(0,(Number(l.n)||i+1)-1));l.qs.forEach(q=>{if(RANK_TYPES[q.type])by.set(t.id+'|'+q.key,{q,t,li})})})}return by}
-async function tranBatDau(picks,kind,tai){if(!TRAN_MC())return;const r=await api('/api/tran/start',{kind,khoi:ACC.khoi,P:{tier:tierMe(),lp:P.lp||0,shield:P.shield||0,pr:P.pr}});
+async function tranBatDau(picks,kind,tai){if(!TRAN_MC())return;await guiNgay();const r=await api('/api/tran/start',{kind,khoi:ACC.khoi,P:{tier:tierMe(),lp:P.lp||0,shield:P.shield||0,pr:P.pr}});
   const by=rankKho(ACC.khoi),pk=(r.qs||[]).map(x=>by.get(x.tid+'|'+x.key));
   if(!pk.length||pk.some(x=>!x))throw new Error('Máy em chưa có đủ bài của trận này. Em tải lại app rồi thử lại nhé.');
   G.picks=pk;G.tranId=r.id;G.qs=pk.map((x,i)=>{const s=r.qs[i]||{},q=rankInst(x,r.seeds[i],s.cuH);if(s.lai)q._lai=s.lai;if(s.lap)q._lap=1;return q});G.tot=G.qs.reduce((a,q)=>a+qLim(q),0);
@@ -1234,7 +1234,7 @@ function rankMix(R,want){if(!R.m)return rankPick(R.all,want);
   const fill=w=>{const need=tot-got.length;if(need>0)got.push(...rankPick(R.all,w,used).slice(0,need))};
   fill(want.map((n,i)=>Math.max(0,n-cntLv(got,i))));fill([0,0,0,tot-got.length]);
   return got.sort((a,b)=>a.li-b.li)}
-function startRank(){if(ACC.teacher&&!TEACHER)return;if(!ACC.teacher&&barFull(tierMe(),P.lp))return ranked();const R=rankPools(ACC.khoi);
+function startRank(){if(ACC.teacher&&!TEACHER)return;if(!ACC.teacher&&(barFull(tierMe(),P.lp)||hwLeft().length))return ranked();const R=rankPools(ACC.khoi);
   const total=R.all.reduce((s,p)=>s+p.length,0);if(total<4)return msgBox('Chưa đủ câu hỏi','Khối này cần thêm chủ đề đã giao để mở thi đấu.');
   const picks=rankMix(R,RANK_BY_TIER[tierMe()]||RANK_PICK);
   let qs;try{qs=picks.map(x=>rankInst(x))}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
@@ -1832,7 +1832,7 @@ function loadGV(){if(window.__gvOK)return Promise.resolve();
 let DAU_P=null;
 function loadDau(){if(window.__dauOK)return Promise.resolve();
   return DAU_P||(DAU_P=fetch('/dau.js?v=@@DAUV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được Đấu 1–1');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=dau.js')}).catch(e=>{DAU_P=null;throw e}))}
-function dauMo(cho){sfx.tap();loadDau().then(()=>dauSanh(cho)).catch(e=>msgBox('Chưa mở được Đấu 1–1',esc(e.message||'Lỗi kết nối')))}
+function dauMo(cho){if(hwLeft().length)return ranked();sfx.tap();loadDau().then(()=>dauSanh(cho)).catch(e=>msgBox('Chưa mở được Đấu 1–1',esc(e.message||'Lỗi kết nối')))}
 // Lời mời Đấu 1–1 từ thông báo điện thoại (/?dau=<phòng>, lib/phong.js moiBan): về màn chính thì mở sảnh, phòng mời em nằm đầu danh sách
 let DAU_MOI=new URLSearchParams(location.search).get('dau');if(DAU_MOI)history.replaceState(null,'',location.pathname);
 function dauMoiMo(){if(!DAU_MOI||!ACC||ACC.teacher||(G&&!G.over))return;DAU_MOI=null;dauMo()}
@@ -1846,6 +1846,8 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
    - App bị ẩn, đóng hay đăng xuất thì gửi ngay phần còn chờ (keepalive để vẫn đi khi trang đóng). */
 const SYNC_QUIET=20000,SYNC_MAX=120000;
 let syncT=null,syncFirst=0,wq=Promise.resolve(),lastSent={};
+// Gửi tiến độ ngay (vừa làm xong bài thầy giao rồi vào thi: máy chủ phải thấy bài đã xong, lib/khoa-thi-dau.js)
+const guiNgay=()=>{if(syncT){clearTimeout(syncT);syncT=null;pushMine()}return wq};
 function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=Date.now();if(!syncT)syncFirst=now;clearTimeout(syncT);
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
