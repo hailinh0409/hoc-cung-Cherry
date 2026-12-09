@@ -1,0 +1,8 @@
+them=r"""const sinhGhepVQ=()=>{const V=pick([[5,3,2],[6,3,1],[4,5,1],[7,2,1],[3,6,1]]),C=['đỏ','xanh','vàng'],B=mix(V.map(v=>`{${v}/10}`));
+ return{loai:'khay',ghep:1,hoi:`Vòng quay 10 ô bằng nhau: ${V[0]} ô đỏ, ${V[1]} ô xanh, ${V[2]} ô vàng. Kéo mỗi màu tới xác suất kim dừng ở màu đó.`,nhom:B,the:V.map((v,i)=>['Ô '+C[i],B.indexOf(`{${v}/10}`)]),meo:'Xác suất = số ô màu đó : 10.',khen:'Đúng hết!',ly:QT}};
+const sinhSxSS=()=>{const P=pick([[['A','{1/2}'],['B','{1/3}'],['C','{1/4}'],['D','{1/6}']],[['A','0,7'],['B','{1/2}'],['C','0,3'],['D','{1/10}']]]),M=mix(P.slice());
+ return{loai:'sx',hoi:`Xác suất: ${M.map(p=>'biến cố '+p[0]+': '+p[1]).join('; ')}. Sắp xếp từ **dễ xảy ra nhất** đến **khó nhất**.`,the:P.map(p=>'Biến cố '+p[0]+' ('+p[1]+')'),meo:'Xác suất lớn hơn thì dễ xảy ra hơn. Cùng tử số 1: mẫu càng lớn, phân số càng nhỏ.',khen:'Đúng thứ tự!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Xác suất của biến cố chắc chắn là ',' .'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['1','0','{1/2}'],sai:['','0 là của biến cố không thể.','Chắc chắn thì luôn xảy ra.'],khen:'Đúng!',ly:'Chắc chắn: 1.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'So sánh xác suất',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Xác suất **lớn hơn** thì **dễ xảy ra hơn**.\\n• Đổi về cùng dạng (phân số cùng mẫu, hoặc số thập phân) rồi so.\\n• Cùng tử số 1: mẫu càng lớn, phân số càng nhỏ. Chẳng hạn: {1/3} > {1/4}.'})}"
+lam('xs5',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepVQ}',5,6,'{pha:4,f:sinhSxSS}',7,8,9],'{pha:5,f:sinhXep},{pha:5,f:sinhGhepVQ}','{pha:6,f:sinhXep},{pha:6,f:sinhGhepVQ},{pha:6,f:sinhSoSanh},{pha:6,f:sinhSxSS}')

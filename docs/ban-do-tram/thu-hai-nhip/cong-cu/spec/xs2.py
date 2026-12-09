@@ -1,0 +1,7 @@
+them=r"""const sinhKhayBC=()=>{const T=[0,1,2].flatMap(k=>mix(BC.filter(x=>x[1]===k)).slice(0,2));
+ return{loai:'khay',hoi:'Mỗi biến cố thuộc loại nào? Kéo vào đúng ô.',nhom:TEN.slice(),the:mix(T.map(x=>[x[0],x[1]])),meo:'Luôn xảy ra: chắc chắn. Không bao giờ: không thể. Lúc có lúc không: ngẫu nhiên.',khen:'Đúng hết!',ly:QT}};
+const sinhSxBC=()=>({loai:'sx',hoi:'Cherry phân loại một biến cố. Sắp xếp các bước đúng thứ tự.',the:['Liệt kê các kết quả có thể của phép thử','Hỏi: có kết quả nào làm biến cố xảy ra không?','Hỏi: có kết quả nào làm biến cố không xảy ra không?','Kết luận: chắc chắn, không thể hay ngẫu nhiên'],meo:'Biết hết các kết quả trước, rồi mới hỏi hai câu.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Gieo xúc xắc, “gieo được số chẵn” là một ',' .'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['biến cố','phép thử'],sai:['','Phép thử là hành động gieo; “được số chẵn” là sự kiện về kết quả.'],khen:'Đúng!',ly:'Đó là một biến cố.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Ba loại biến cố',hoi:'Đọc kĩ thẻ này nhé.',noi:'• **Chắc chắn**: luôn xảy ra. Chẳng hạn: gieo xúc xắc được số nhỏ hơn 7.\\n• **Không thể**: không bao giờ xảy ra. Chẳng hạn: gieo được 8 chấm.\\n• **Ngẫu nhiên**: có thể xảy ra, có thể không. Chẳng hạn: gieo được số 5.\\n• Lần trước ra gì không làm lần sau chắc chắn.'})}"
+lam('xs2',them,[re0,1,2,3,the,4,'{pha:3,f:sinhKhayBC}',5,6,'{pha:4,f:sinhSxBC}',7,8,9],'{pha:5,f:sinhLoai},{pha:5,f:sinhKhayBC}','{pha:6,f:sinhLoai},{pha:6,f:sinhKhayBC},{pha:6,f:sinhTim},{pha:6,f:sinhSxBC}')

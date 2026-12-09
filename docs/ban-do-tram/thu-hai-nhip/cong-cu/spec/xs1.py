@@ -1,0 +1,8 @@
+them=r"""const sinhKhayGan=()=>{const p=pick(PT.filter(x=>x[1].length>=2));const A=mix(p[1].slice()).slice(0,3),C=mix(p[2].slice()).slice(0,2);
+ return{loai:'khay',hoi:`Phép thử: **${p[0]}**. Sự kiện nào là biến cố của phép thử này? Kéo vào đúng ô.`,nhom:['Gắn với phép thử này','Không liên quan'],the:mix(A.map(x=>[x,0]).concat(C.map(x=>[x,1]))),meo:'Biến cố phải nói về **kết quả** của chính phép thử đó.',khen:'Đúng hết!',ly:QT}};
+const sinhKhayXR=()=>{const E=pick([['số chẵn',n=>n%2===0],['số lớn hơn 4',n=>n>4],['số lẻ',n=>n%2===1],['số nhỏ hơn 3',n=>n<3],['số chia hết cho 3',n=>n%3===0]]),N=mix([1,2,3,4,5,6]).slice(0,5);
+ return{loai:'khay',hoi:`Biến cố: "Gieo được **${E[0]}**". Với mỗi kết quả gieo, biến cố có xảy ra không? Kéo vào đúng ô.`,nhom:['Xảy ra','Không xảy ra'],the:N.map(n=>['Gieo được '+n+' chấm',E[1](n)?0:1]),meo:`Kiểm tra số chấm có phải ${E[0]} không.`,khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Gieo một con xúc xắc 6 mặt, có thể ra ',' kết quả.'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['6','1','12'],sai:['','Mỗi lần gieo ra một mặt, nhưng có thể là mặt nào trong 6 mặt.','Xúc xắc chỉ có 6 mặt.'],khen:'Đúng!',ly:'1, 2, 3, 4, 5 hoặc 6 chấm.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Phép thử và biến cố',hoi:'Đọc kĩ thẻ này nhé.',noi:'• **Phép thử**: hành động có nhiều kết quả có thể (gieo xúc xắc, tung đồng xu, rút thẻ).\\n• **Biến cố**: một sự kiện về kết quả của phép thử, có thể xảy ra hoặc không.\\n• Chẳng hạn: gieo xúc xắc, biến cố “được số chẵn” xảy ra khi ra 2, 4 hoặc 6 chấm.'})}"
+lam('xs1',them,[re0,1,2,3,the,4,'{pha:3,f:sinhKhayGan}',5,6,'{pha:4,f:sinhKhayXR}',7,8,9],'{pha:5,f:sinhGan},{pha:5,f:sinhKhayXR}','{pha:6,f:sinhGan},{pha:6,f:sinhKhayGan},{pha:6,f:sinhDem},{pha:6,f:sinhKhayXR}')
