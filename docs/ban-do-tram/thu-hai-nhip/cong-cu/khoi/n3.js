@@ -1,3 +1,6 @@
+const sinhKhay=()=>{const T=[];const b=R(3,8)*10,b2=b===40?50:40;T.push([`${180-2*b}° và ${b}°`,1]);T.push([`${b2}° và ${b2}°`,1]);T.push(['60° và 60°',0]);
+ let a=R(3,6)*10,c=R(2,5)*10+5;if(a===c||180-a-c===a||180-a-c===c)c+=10;T.push([`${a}° và ${c}°`,2]);const d=R(9,12)*10;T.push([`${d}° và 30°`,2]);
+ return{loai:'khay',hoi:'Mỗi thẻ cho **hai góc** của một tam giác. Kéo thẻ vào đúng ô.',nhom:['Tam giác đều','Cân, không đều','Không cân'],the:T,meo:'Tính góc thứ ba = 180° trừ hai góc đã cho, rồi xem có hai góc nào bằng nhau.',khen:'Đúng hết!',ly:QT}};
 const QT='Muốn chứng minh một tam giác cân, có hai cách: chỉ ra **hai cạnh bằng nhau**, hoặc chỉ ra **hai góc bằng nhau** (tam giác có hai góc bằng nhau là tam giác cân). Tam giác cân có một góc 60° là tam giác đều.';
 const sinhGoc=()=>{const T=pick(TENS),b=R(40,75),c=pick([b,b,R(30,80)]),a=180-b-c,can=b===c;
  return{loai:'chon',hoi:`Δ${T} có «${T[0]}» = ${a}°, «${T[1]}» = ${b}°. Δ${T} có phải tam giác cân không?`,opts:can?[`Có: «${T[2]}» = ${c}° = «${T[1]}», cân tại ${T[0]}`,'Không','Chưa đủ dữ kiện']:[`Không: ba góc ${a}°, ${b}°, ${c}° khác nhau`,'Có, cân tại '+T[0],'Chưa đủ dữ kiện'],sai:['',`Tính «${T[2]}» trước rồi so sánh.`,'Đủ: tính được góc thứ ba.'],khen:'Đúng!',ly:`«${T[2]}» = 180° − ${a}° − ${b}° = ${c}°.`}};
@@ -9,17 +12,19 @@ const vePG=()=>{const A=[150,26],B=[50,180],C=[250,180],O=[150,125.7],D=[197.9,9
 const sinhSai=()=>{const L=DONG.slice(),i=R(0,2),S=['«ABC» = «BAC» (tam giác cân tại A)','Nên «DBC» = «ECB» (đối đỉnh)','Suy ra ΔOBC có hai góc bằng nhau nên cân tại B'];L[i]=S[i];
  return{loai:'chu',hinh:vePG(),chu:L,dung:i,sai:L.map((x,j)=>j===i?'':'Dòng này đúng. Tìm dòng sai.'),hoi:'ΔABC cân tại A, BD, CE là tia phân giác của «B», «C», cắt nhau tại O. Chứng minh ΔOBC cân. Chạm vào dòng sai.',khen:'Đúng!',ly:DONG.join('; ')+'.'}};
 const DAY=[
- {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: tam giác cân thì hai góc nào bằng nhau?',opts:['Hai góc ở đáy','Góc ở đỉnh và một góc ở đáy','Không có'],sai:['','Chỉ hai góc ở đáy.','Có hai góc bằng nhau.'],khen:'Đúng! Hôm nay đi ngược lại.',ly:'Hai góc ở đáy.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Bạn vẽ đoạn BC rồi dựng ở B và C hai góc cùng 55°, hai tia cắt nhau tại A. Đo AB và AC thấy?',opts:['AB = AC','AB > AC','AB < AC'],sai:['','Hình đối xứng, hai bên như nhau.','Hình đối xứng, hai bên như nhau.'],khen:'Đúng! Tam giác có **hai góc bằng nhau** là tam giác cân.',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hoi:'ΔPQR có «Q» = «R». Đỉnh cân là?',opts:['P','Q','R'],sai:['','Q là đỉnh góc ở đáy.','R là đỉnh góc ở đáy.'],khen:'Đúng! PQ = PR.',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hoi:'Tam giác cân có góc ở đỉnh 60°. Hai góc ở đáy bằng bao nhiêu?',opts:['60°','30°','120°'],sai:['','(180° − 60°) : 2 = 60°.','Đó là tổng hai góc.'],khen:'Đúng! Ba góc 60°: đó là **tam giác đều**.',ly:QT})},
- {pha:2,f:()=>({loai:'meo',mau:['Tam giác có hai',' bằng nhau là tam giác cân.'],hoi:'Gọi tên dấu hiệu. Điền chỗ trống.',opts:['góc','đỉnh','đường cao'],sai:['','Không phải.','Không phải.'],khen:'Đúng! (hoặc hai cạnh bằng nhau)',ly:QT})},
- {pha:3,f:()=>({loai:'chon',hinh:vePG(),hoi:'Cherry chứng minh ΔOBC cân. Chọn thứ tự các bước.',opts:[DONG.join(' → '),[DONG[1],DONG[0],DONG[2]].join(' → '),[DONG[2],DONG[0],DONG[1]].join(' → ')],sai:['','Cần biết «ABC» = «ACB» trước.','Kết luận để cuối.'],khen:'Đúng!',ly:QT})},
+ {pha:0,f:()=>{const h=motCan({ten:'ABC',g:55});return dien([['«C» = [0]°']],[55],{hinh:h.hinh,hoi:'Nhớ lại: ΔABC cân tại A, «B» = 55°. Tính «C».',kiem:kSo(55,[[70,'Đó là góc ở đỉnh. Hai góc ở đáy bằng nhau.']]),khen:'Đúng! Tam giác cân thì hai góc ở đáy bằng nhau. Hôm nay ta đi chiều ngược lại.',ly:'«C» = «B» = 55°.'})}},
+ {pha:1,f:()=>({loai:'chon',hinh:motTG({ten:'ABC',gB:55,gC:55,goc:{B:{mau:'lam',t:'55°'},C:{mau:'lam',t:'55°'}}}).hinh,hoi:'Lan vẽ BC, dựng ở B và C hai góc cùng 55°, hai tia cắt nhau tại A. Đo AB và AC thấy gì?',opts:['AB = AC','AB > AC','AB < AC'],sai:['','Hình hai bên giống hệt nhau, đo lại nhé.','Hình hai bên giống hệt nhau, đo lại nhé.'],khen:'Đúng! Tam giác có **hai góc bằng nhau** thì có hai cạnh bằng nhau, nên là **tam giác cân**.',ly:QT})},
+ {pha:1,f:()=>dien([['PR = [0] cm']],[6],{hinh:motTG({ten:'PQR',gB:50,gC:50,goc:{B:{mau:'lam'},C:{mau:'lam'}},so:{AB:'6 cm',CA:'?'}}).hinh,hoi:'ΔPQR có «Q» = «R» = 50°. Đo được PQ = 6 cm. Theo điều vừa thấy, PR dài bao nhiêu?',kiem:kSo(6,[]),khen:'Đúng! PQ = PR nên ΔPQR cân tại P.',ly:'PR = PQ = 6 cm.'})},
+ {pha:2,f:()=>({loai:'the',tieu:'Dấu hiệu nhận biết',hoi:'Đọc kĩ thẻ này nhé.',noi:'Muốn chỉ ra một tam giác là **tam giác cân**, ta chỉ ra một trong hai điều:\n• Tam giác có **hai cạnh bằng nhau**, hoặc\n• Tam giác có **hai góc bằng nhau**.\nĐỉnh cân là **đỉnh còn lại**, không nằm ở hai góc bằng nhau.\nTam giác cân có một góc 60° là **tam giác đều**.'})},
+ {pha:2,f:()=>({loai:'chon',hoi:'Đọc lại thẻ: ΔPQR có «Q» = «R». Tam giác cân tại đỉnh nào?',opts:['P','Q','R'],sai:['','Q là đỉnh một góc bằng nhau; đỉnh cân là đỉnh còn lại.','R là đỉnh một góc bằng nhau; đỉnh cân là đỉnh còn lại.'],khen:'Đúng! PQ = PR.',ly:QT})},
+ {pha:2,f:sinhKhay},
+ {pha:3,f:()=>({loai:'sx',hinh:vePG().replace('<svg','<svg style="max-height:150px"'),hoi:'Xem mẫu: BD, CE là hai tia phân giác. Chứng minh ΔOBC cân. Xếp các bước.',the:DONG,meo:'Bắt đầu từ điều đã biết về ΔABC.',khen:'Đúng! Đó là cách chứng minh bằng hai góc bằng nhau.',ly:DONG.join('; ')+'.'})},
  {pha:4,f:sinhGoc},
  {pha:4,f:sinhDinhCan},
+ {pha:4,f:sinhKhay},
+ {pha:4,f:()=>({loai:'chon',hoi:'Minh nói: "ΔABC có «A» = «B» nên cân tại A". Minh sai ở đâu?',opts:['Hai góc bằng nhau là góc ở đáy, nên cân tại C','Minh đúng','Phải cân tại B'],sai:['','Đỉnh cân là đỉnh còn lại.','Đỉnh cân là đỉnh còn lại.'],khen:'Đúng! CA = CB.',ly:QT})},
  {pha:4,f:sinhSai},
  {pha:4,f:sinhDeu},
- {pha:4,f:()=>({loai:'chon',hoi:'Minh nói: "ΔABC có «A» = «B» nên cân tại A". Minh sai ở đâu?',opts:['Hai góc bằng nhau là góc ở đáy, nên cân tại C','Minh đúng','Phải cân tại B'],sai:['','Đỉnh cân là đỉnh còn lại.','Đỉnh cân là đỉnh còn lại.'],khen:'Đúng! CA = CB.',ly:QT})},
  {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Hai góc «B» = «C» thì tam giác cân tại đỉnh',' .'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['còn lại (A)','B','C'],sai:['','B là đỉnh góc ở đáy.','C là đỉnh góc ở đáy.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
-const KHEP=[{pha:5,f:sinhGoc},{pha:5,f:sinhDinhCan}];
-const SAO=[{pha:6,f:sinhGoc},{pha:6,f:sinhSai},{pha:6,f:sinhDeu},{pha:6,f:sinhDinhCan}];
+const KHEP=[{pha:5,f:sinhKhay},{pha:5,f:sinhDinhCan}];
+const SAO=[{pha:6,f:sinhGoc},{pha:6,f:sinhSai},{pha:6,f:sinhKhay},{pha:6,f:sinhDeu}];

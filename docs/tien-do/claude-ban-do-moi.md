@@ -128,3 +128,14 @@ Thứ tự theo Học kì I trước, xen hai mạch (mỗi bước là một b�
   - Hàm dùng chung nằm ở `cong-cu/khoi/chung2.js`. Dựng trang: `python3 mk.py <id> "<tên trạm>" "<mô tả>" "<kịch bản>" [bài]` (cong-cu/mk.py; tên trạm trùng thì truyền tên bài để khóa MAN là `bài|tên`).
   - Lưu ý: khối màn phải có `const QT` (máy chạy dùng ở màn lấy sao); `ls` trước khi đặt tên file mới.
   - Bỏ qua các ô Ôn tập (trộn trạm, máy chạy làm sau).
+
+### 13. Bài mẫu theo chuẩn sư phạm: Tam giác cân và đường trung trực (09/12/2026)
+Thầy nhắc: Khám phá không bắt đoán tên chưa học; tình huống thực tế phải có hình vector; mỗi trạm cần kéo thả; học sinh yếu cũng hiểu. Theo `docs/ban-do-tram/chuan-su-pham.md` (mục 5 bổ sung 09/12).
+- [x] Máy chạy (`cong-cu/base-hh.html`) có 3 loại màn mới, thêm bằng `cong-cu/keo-tha-patch.py` (dấu `/* keo-tha */`, chạy lại không sao):
+  - `khay`: phân loại / ghép, `{loai:'khay',nhom:[ô...],the:[[chữ,số ô],...],meo,ghep?:1}`; kéo thả bằng pointer hoặc chạm thẻ rồi chạm ô.
+  - `sx`: sắp xếp bước, `{loai:'sx',the:[các bước theo đúng thứ tự],meo}`.
+  - `the`: thẻ kiến thức, `{loai:'the',tieu,noi,hinh2?}`, nút "Đã hiểu"; `\n` xuống dòng.
+- [x] Thư viện hình minh họa thực tế `cong-cu/khoi/minh.js` (`MH.nha({gA,hoiB})`, `MH.haiNha({kc,tt,gy,noi})`, hộp bánh, xúc xắc, cốc…), mk.py tự gộp.
+- [x] Viết lại n1–n5 theo khung: Nhớ lại → Khám phá (chỉ hỏi điều quan sát/đo được, tên giới thiệu trong lời khen) → Thẻ kiến thức → Đọc hiểu → kéo thả → Xem mẫu bằng `sx` → Tự làm xen kẽ (không quá 2 câu chọn liền nhau) → Khép vòng giải lại tình huống mở bài (n1 đặt câu hỏi mái nhà, n2 khép vòng 110° → 35°; n5 mở bằng hai nhà và giếng, khép vòng ở cuối trạm).
+- Dựng: `OUT=hoc-7-h2-n2.html python3 mk.py n2 "Tính góc trong tam giác cân" ...` (dùng đúng tên trạm cũ để không thêm khóa MAN thừa).
+- [ ] Chờ thầy duyệt bài mẫu, rồi sửa hàng loạt các trạm khác theo cùng khung.

@@ -11,7 +11,7 @@ s=re.sub(r'<title>[^<]*</title>','<title>Màn học · %s</title>'%title,s,count
 s=re.sub(r'<meta name="claude:search" content="[^"]*">','<meta name="claude:search" content="Bản thử màn học Toán 7, trạm %s: %s">'%(title,meta),s,count=1)
 a=s.index('KỊCH BẢN');c=s.index('=====',a)
 s=s[:a]+'KỊCH BẢN (khuôn K2, Toán 7, trạm "%s")\n   %s\n   '%(title,kb)+s[c:]
-out='hoc-7-%s.html'%fid
+out=os.environ.get('OUT') or 'hoc-7-%s.html'%fid
 open(D+out,'w').write(s)
 L=open(D+'luoi-o.html').read();key=(bai+'|'+title) if bai else title
 if "'%s':"%key not in L:
