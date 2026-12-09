@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cherry ghép hình trùng khít</title>
+<style>
+:root{--ink:#17324d;--green:#2fb787;--red:#ef3b55;--gold:#f2b705;--panel:#fffdf7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#eef3ff;overflow:hidden;user-select:none}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+#scene{position:relative;flex:0 0 56%;min-height:330px;background:radial-gradient(circle at 70% 40%,#fff 0,#e6efff 70%);overflow:hidden}
+#bub{position:absolute;left:10px;right:10px;top:8px;z-index:4;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14.5px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+#bub.ok{background:#e3f8ee}#bub.no{background:#ffe9ec}
+#lv{position:absolute;right:12px;top:62px;z-index:4;display:flex;gap:4px}
+#lv i{width:16px;height:6px;border-radius:3px;background:#c9d4e6}#lv i.on{background:var(--green)}#lv i.cur{background:var(--gold)}
+#bd{position:absolute;left:0;right:0;bottom:0;top:70px}
+#bd svg{width:100%;height:100%;touch-action:none}
+#t2{cursor:grab}
+#t2.khit polygon{fill:rgba(47,183,135,.35);stroke:#2fb787}
+.x{position:absolute;left:8px;bottom:8px;z-index:5;width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-weight:900;color:var(--ink)}
+#hoa{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:10px;background:#ffb7cf;border-radius:60% 0 60% 0;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translate(40px,360px) rotate(400deg);opacity:0}}
+#panel{flex:1;background:var(--panel);border-top:4px solid #e3d8bd;padding:10px 12px 14px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.ctl{display:flex;gap:8px;justify-content:center}
+.b{border:none;border-radius:14px;padding:11px 14px;font:900 16px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:0 3px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset;cursor:pointer}
+.b:active{transform:translateY(2px)}
+.b.no{animation:sh .45s;background:#ffe9ec}
+.b.kk{background:#f3f0ff}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.hoi{font-weight:800;font-size:16px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cap{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-weight:900}
+.cap span{padding:4px 10px;border-radius:10px;color:#fff}
+.goi{text-align:center;font-size:13px;color:#7a8794;font-weight:700}
+.over{position:absolute;inset:0;z-index:30;background:rgba(23,50,77,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:22px;padding:18px;max-width:360px;width:100%;text-align:center}
+.card h3{margin:4px 0 8px;font-size:20px}.card p{font-weight:700}
+.card .big{border:none;margin-top:12px;width:100%;border-radius:16px;padding:13px;font:900 18px Nunito,system-ui,sans-serif;background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a63}
+.stars{font-size:44px;letter-spacing:6px}.stars i{font-style:normal;color:#d9d9d9}.stars i.on{color:var(--gold)}
+</style></head><body>
+<div id="app">
+ <div id="scene"><div id="bub"></div><div id="lv"></div><div id="bd"></div><button class="x" aria-label="Về bản đồ" onclick="history.back()">✕</button><div id="hoa"></div></div>
+ <div id="panel"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MAU=['#ef3b55','#2f7fe0','#e0a400'];
+/* Các hình tam giác lệch (ba cạnh khác nhau) để chỉ có một cách khít */
+const HINH=[[[0,0],[130,0],[30,-100]],[[0,0],[120,0],[95,-90]],[[0,0],[140,0],[50,-70]],[[0,0],[110,0],[-20,-95]],[[0,0],[135,0],[100,-60]]];
+const TEN1=['ABC','MNP','ABC','HIK','ABC'],TEN2=['DEF','QRS','DEF','XYZ','DEF'];
+/* bậc: chỉ kéo; xoay; lật; lật + xoay; không khít (một cạnh dài hơn) */
+const BAC=[{xoay:0,lat:0},{xoay:pick([90,180,270]),lat:0},{xoay:0,lat:1},{xoay:pick([135,225,90]),lat:1},{xoay:pick([45,90]),lat:0,lech:1}];
+const LOI=['Kéo hình tô màu chồng lên hình viền đứt. Khít là được!','Hình này bị quay. Bấm nút xoay cho đúng chiều rồi kéo vào.','Hình này bị lật như soi gương. Bấm nút lật thử xem!','Vừa phải xoay, vừa phải lật. Bình tĩnh thử từng nút nhé.','Hình này có ghép khít được không? Thử đi, nếu không được thì bấm "Không khít được".'];
+let S={b:0,loi:0,sao:0},T;
+const W=360,H=300;
+function cen(p){return[(p[0][0]+p[1][0]+p[2][0])/3,(p[0][1]+p[1][1]+p[2][1])/3]}
+function batDau(){const k=S.b,sh=HINH[k],c=cen(sh),loc=sh.map(p=>[p[0]-c[0],p[1]-c[1]]);
+ const p1=loc.map(p=>[p[0]+245,p[1]+150]);const perm=mix([0,1,2]);const ten2=TEN2[k];
+ let loc2=loc.map(p=>p.slice());if(BAC[k].lech)loc2=loc2.map((p,i)=>i===1?[p[0]+26,p[1]]:p);
+ /* nhãn của hình 2: đỉnh i của hình 2 ứng với đỉnh i hình 1, nhưng tên chữ xáo trộn */
+ T={p1,loc2,ten1:TEN1[k],nh2:perm.map(i=>ten2[i]),x:85,y:200,th:BAC[k].xoay,lat:BAC[k].lat,khit:false,keo:false,lech:!!BAC[k].lech};
+ S.loi0=S.loi;lv();ve();noi(LOI[k]);dieuKhien()}
+function the2(){const r=T.th*Math.PI/180;return T.loc2.map(([x,y])=>{if(T.lat)x=-x;return[T.x+x*Math.cos(r)-y*Math.sin(r),T.y+x*Math.sin(r)+y*Math.cos(r)]})}
+function nhan(p,c,t,col){const dx=p[0]-c[0],dy=p[1]-c[1],L=Math.hypot(dx,dy)||1;return`<text x="${p[0]+dx/L*15}" y="${p[1]+dy/L*15+5}" text-anchor="middle" font-weight="900" font-size="16" fill="${col}">${t}</text>`}
+function ve(){const q=the2(),c1=cen(T.p1),c2=cen(q);let h=`<svg viewBox="0 0 ${W} ${H}" id="sv">`;
+ h+=`<polygon points="${T.p1.map(p=>p.join(',')).join(' ')}" fill="#fff" stroke="#17324d" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+ T.p1.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${T.khit?7:3.5}" fill="${T.khit?MAU[i]:'#17324d'}"/>`+nhan(p,c1,T.ten1[i],T.khit?MAU[i]:'#17324d'));
+ h+=`<g id="t2" class="${T.khit?'khit':''}"><polygon points="${q.map(p=>p.join(',')).join(' ')}" fill="rgba(239,59,85,.22)" stroke="#ef3b55" stroke-width="2.5"/>`;
+ if(!T.khit)q.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#ef3b55"/>`+nhan(p,c2,T.nh2[i],'#c2185b'));
+ h+=`</g></svg>`;$('#bd').innerHTML=h;keoTha()}
+function keoTha(){const sv=$('#sv'),g=$('#t2');if(T.khit)return;
+ const toSvg=e=>{const m=sv.getScreenCTM().inverse(),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(m);return[r.x,r.y]};
+ g.onpointerdown=e=>{e.preventDefault();const s=toSvg(e),o=[T.x,T.y];g.setPointerCapture(e.pointerId);
+  g.onpointermove=ev=>{const p=toSvg(ev);T.x=Math.max(10,Math.min(W-10,o[0]+p[0]-s[0]));T.y=Math.max(10,Math.min(H-10,o[1]+p[1]-s[1]));capNhat()};
+  g.onpointerup=()=>{g.onpointermove=null;thuKhit()}}}
+function capNhat(){const q=the2();$('#t2 polygon').setAttribute('points',q.map(p=>p.join(',')).join(' '));const c2=cen(q);$('#t2').querySelectorAll('circle').forEach((el,i)=>{el.setAttribute('cx',q[i][0]);el.setAttribute('cy',q[i][1])});$('#t2').querySelectorAll('text').forEach((el,i)=>{const p=q[i],dx=p[0]-c2[0],dy=p[1]-c2[1],L=Math.hypot(dx,dy)||1;el.setAttribute('x',p[0]+dx/L*15);el.setAttribute('y',p[1]+dy/L*15+5)})}
+function thuKhit(){if(T.lech)return gan();const q=the2(),d=q.reduce((s,p,i)=>Math.max(s,Math.hypot(p[0]-T.p1[i][0],p[1]-T.p1[i][1])),0);const tt=((T.th%360)+360)%360;
+ if(d<22&&tt===0&&!T.lat){const c=cen(T.p1),c2=cen(q);T.x+=c[0]-c2[0];T.y+=c[1]-c2[1];T.khit=true;ve();hoa(16);noi('Khít rồi! Hai hình trùng nhau hoàn toàn. Các đỉnh cùng màu là các đỉnh <b>tương ứng</b>.','ok');hoiTen()}
+ else if(Math.hypot(cen(q)[0]-cen(T.p1)[0],cen(q)[1]-cen(T.p1)[1])<40){noi(tt!==0||T.lat?(T.lat&&tt===0?'Gần rồi! Nhưng hình đang bị lật, thử nút lật.':'Gần rồi! Nhưng chiều hình chưa đúng. Thử xoay'+(T.lat?' hoặc lật':'')+'.'):'Gần rồi, kéo thêm chút nữa cho khít!','no')}}
+function gan(){const q=the2();if(Math.hypot(cen(q)[0]-cen(T.p1)[0],cen(q)[1]-cen(T.p1)[1])<40){const tt=((T.th%360)+360)%360;noi(tt===0&&!T.lat?'Xoay đúng chiều rồi mà vẫn hở một cạnh… Hình này có khít được không?':'Thử xoay, lật cho đúng chiều xem có khít không.','no')}}
+function dieuKhien(){$('#panel').innerHTML=`<div class="ctl"><button class="b" id="bl">↺ Xoay</button><button class="b" id="br">↻ Xoay</button><button class="b" id="bf">⇋ Lật</button></div><div class="goi">Kéo hình màu hồng. Dùng nút để xoay, lật.</div><div class="ctl"><button class="b kk" id="bk">Không khít được</button></div>`;
+ $('#bl').onclick=()=>{T.th-=45;capNhat();thuKhit()};$('#br').onclick=()=>{T.th+=45;capNhat();thuKhit()};$('#bf').onclick=()=>{T.lat=1-T.lat;capNhat();thuKhit()};
+ $('#bk').onclick=()=>{if(T.lech){noi('Đúng! Có một cạnh dài hơn nên không thể chồng khít. <b>Hai tam giác này không bằng nhau.</b>','ok');hoa(10);$('#panel').innerHTML='';setTimeout(xong,2200)}else{S.loi++;const b=$('#bk');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');noi('Hình này khít được đó! Thử xoay hoặc lật thêm xem.','no')}}}
+function hoiTen(){const dung=T.nh2.join(''),sai=mix(['012','021','102','120','201','210'].map(s=>s.split('').map(i=>T.nh2[+i]).join('')).filter(s=>s!==dung)).slice(0,2);
+ $('#panel').innerHTML=`<div class="cap">${[0,1,2].map(i=>`<span style="background:${MAU[i]}">${T.ten1[i]} ↔ ${T.nh2[i]}</span>`).join('')}</div><div class="hoi">Viết cho đúng thứ tự đỉnh tương ứng:<br>Δ${T.ten1} = Δ…</div><div class="chips">${mix([dung,...sai]).map(s=>`<button class="b" data-s="${s}">Δ${s}</button>`).join('')}</div>`;
+ $('#panel').querySelectorAll('.b').forEach(b=>b.onclick=()=>{if(b.dataset.s===dung){noi(`Đúng! Δ${T.ten1} = Δ${dung}: đỉnh thứ nhất ứng với đỉnh thứ nhất…`,'ok');hoiCanh()}else{S.loi++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');noi('Nhìn màu: '+T.ten1[0]+' cùng màu với đỉnh nào? Viết đỉnh đó trước.','no')}})}
+function hoiCanh(){const i=pick([0,1,2]),j=(i+1)%3,c1=T.ten1[i]+T.ten1[j],dung=T.nh2[i]+T.nh2[j],k=3-i-j,sai=[T.nh2[i]+T.nh2[k],T.nh2[j]+T.nh2[k]];
+ $('#panel').innerHTML=`<div class="hoi">Vậy cạnh ${c1} bằng cạnh nào?</div><div class="chips">${mix([dung,...sai]).map(s=>`<button class="b" data-s="${s}">${s}</button>`).join('')}</div>`;
+ $('#panel').querySelectorAll('.b').forEach(b=>b.onclick=()=>{if(b.dataset.s===dung){noi(`Chuẩn! ${c1} = ${dung} vì chúng trùng nhau khi ghép khít.`,'ok');hoa(14);$('#panel').innerHTML='';setTimeout(xong,1800)}else{S.loi++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');noi(`${T.ten1[i]} ứng với ${T.nh2[i]}, ${T.ten1[j]} ứng với ${T.nh2[j]}.`,'no')}})}
+function xong(){if(S.loi===S.loi0)S.sao++;S.b++;S.b<5?batDau():ket()}
+function noi(t,c=''){$('#bub').className=c;$('#bub').innerHTML=t}
+function hoa(n){for(let k=0;k<n;k++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*.6+'s';$('#hoa').appendChild(p);setTimeout(()=>p.remove(),2600)}}
+function lv(){$('#lv').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<S.b?'on':k===S.b?'cur':''}"></i>`).join('')}
+function ket(){lv();hoa(30);const sao=S.sao>=5?3:S.sao>=3?2:1;noi('Xong cả 5 hình!','ok');$('#panel').innerHTML='';const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="card"><div class="stars">${[0,1,2].map(k=>`<i class="${k<sao?'on':''}">★</i>`).join('')}</div><h3>${sao===3?'Tuyệt vời!':'Làm tốt lắm!'}</h3><p>Hai tam giác <b>bằng nhau</b> khi chồng khít được lên nhau. Đỉnh tương ứng viết theo cùng thứ tự.</p><button class="big" onclick="location.reload()">Chơi lại</button></div>`;$('#app').appendChild(o)}
+batDau();
+</script></body></html>
