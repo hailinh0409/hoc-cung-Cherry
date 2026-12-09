@@ -1,0 +1,6 @@
+them=r"""const sinhGhepGT=()=>{const a=R(2,5),b=R(-6,6);const X=[];while(X.length<3){const x=R(-4,5);if(!X.includes(x))X.push(x)}const V=X.map(x=>a*x+b),B=mix(V.slice());const am2=n=>n<0?'−'+(-n):String(n),bt=`${a}x ${b<0?'−':'+'} ${Math.abs(b)}`;
+ return{loai:'khay',ghep:1,hoi:`Biểu thức ${bt}. Kéo mỗi giá trị của x tới giá trị của biểu thức.`,nhom:B.map(am2),the:mix(X.map((x,i)=>['x = '+am2(x),B.indexOf(V[i])])),meo:'Thay x vào, số âm đặt trong ngoặc, rồi tính.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const k=R(1,4),c=R(1,5),r=k*k+3*k+c;return{loai:'sx',hoi:`Tính x² − 3x + ${c} tại x = −${k}. Xếp các bước.`,the:[`(−${k})² − 3 · (−${k}) + ${c}`,`= ${k*k} + ${3*k} + ${c}`,`= ${r}`],meo:'Thay x bằng (−'+k+'), rồi lũy thừa trước, nhân sau, cộng cuối.',khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Tính giá trị biểu thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'**Bước 1.** Thay biến bằng số (số âm đặt trong **ngoặc**).\\n**Bước 2.** Tính đúng thứ tự: lũy thừa → nhân, chia → cộng, trừ.\\nChẳng hạn: 2x + 3 tại x = −4: 2 · (−4) + 3 = −5.'})}"
+lam('dt3',them,[0,1,2,3,the,4,5,'{pha:4,f:sinhGhepGT}',6,7,'{pha:4,f:sinhSx}',8,9],'{pha:5,f:sinhGhepGT},{pha:5,f:sinh1}','{pha:6,f:sinh1},{pha:6,f:sinhSx},{pha:6,f:sinh2},{pha:6,f:sinhGhepGT}')
