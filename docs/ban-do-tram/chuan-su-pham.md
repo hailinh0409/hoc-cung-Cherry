@@ -76,3 +76,12 @@ câu lấy sao …
 6. `node scripts/kiem-tram.mjs <file>` có ra 0 lỗi không? Không có dấu ":" đứng sát số hoặc công thức.
 7. Màn nào cũng có lời Cherry riêng chưa? Có trạm nào quá 2 câu chọn phương án liền nhau không? (`kiem-tram.mjs` cảnh báo cả hai.)
 8. Câu lấy sao giữ nguyên, trừ khi chúng hỏi thứ chat chưa dạy.
+
+## 5. Bổ sung (thầy nhắc 09/12/2026)
+
+1. **Luôn giữ chuẩn sư phạm; học sinh yếu cũng phải hiểu được bài.** Câu tự kiểm số 1 ở mục 4 là tiêu chí đầu tiên cho mọi màn.
+2. **Tình huống thực tế có hình minh họa vector của chính vật đó.** Ví dụ: bài mái nhà thì vẽ ngôi nhà, không chỉ vẽ tam giác trơn. Áp cho mọi bài có tình huống mở đầu.
+3. Áp chuẩn này cho cả **màn học trên bản đồ lưới ô** (`docs/ban-do-tram/thu-hai-nhip/`), không chỉ trạm `.tex`. Ở đó:
+   - Bước "Khám phá" chỉ hỏi điều quan sát, đo, đếm được. Tên gọi đặt trong lời khen.
+   - Luật "không quá 2 câu chọn liền nhau" áp như trạm chat: xen kéo thả (`khay` phân loại hoặc ghép cặp, `sx` sắp xếp), điền số, chạm hình.
+   - Thư viện hình minh họa nằm ở `thu-hai-nhip/cong-cu/khoi/minh.js`.
