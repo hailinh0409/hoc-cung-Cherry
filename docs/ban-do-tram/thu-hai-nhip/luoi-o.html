@@ -83,6 +83,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .nd.rg{background:none;box-shadow:none;width:76px}.nd.rg svg{width:64px;height:56px}
 .nd.cup{align-self:center;width:84px;height:78px;background:#8d7bff;box-shadow:0 7px 0 #6a57e0;color:#fff;margin-top:10px}.nd.cup svg{width:38px;height:38px}.nd.cup.xong{background:var(--gold);box-shadow:0 7px 0 var(--gold2)}
 .cupt{text-align:center;font-weight:900;color:var(--mute);margin:14px 0 10px}
+.mot{gap:12px}.mot>*{flex:none}
+.pban{flex:none;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;background:var(--hc);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 var(--hd);margin-top:8px}
+.pban>div{flex:1;position:relative}.pban small{display:block;font-size:13px;font-weight:800;opacity:.85}.pban b{font-size:19px;line-height:1.2}
+.pban .ps{position:relative;font-weight:900;background:#ffffff2e;border-radius:99px;padding:3px 10px;font-size:14px}
+.pban .wm{position:absolute;right:70px;top:-6px;width:76px;height:76px;fill:#fff;stroke:#fff;opacity:.16}
 .dtr{display:flex;flex-direction:column;gap:10px}
 .trm{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
 .trm .o{width:52px;flex:none}.trm .o .k{font-size:19px;border-radius:14px}.trm{padding:8px 12px}.trm .tx{flex:1;display:flex;flex-direction:column;gap:2px}.trm .tx b{font-size:15.5px;line-height:1.25}.trm .tx small{font-size:13px;color:var(--mute)}
@@ -290,10 +295,10 @@ function veTrang(i){const c=CH[i],kt=keTiep(c.mach),px=phanXong(i);
 const datBoss=i=>Math.round(SISO*Math.min(1,Math.max(0,CH[i].h.flat?CH[i].h.reduce((a,h,j)=>a+h.tram.reduce((b,_,k)=>b+lop(i,j,k).d,0),0)/(CH[i].h.reduce((a,h)=>a+h.tram.length,0)*SISO)-.15:0)))
 function veDau(){const i=iCur(),c=CH[i],m=MON[c.m],px=phanXong(i),hd=$('#head'),n=ds().length;
  hd.style.setProperty('--hc',m[0]);hd.style.setProperty('--hd',m[1]);hd.classList.toggle('gvm',GV);hd.classList.toggle('gon',true);
- hd.innerHTML=`<div class="trow"><button class="ve" id="ve" aria-label="${moP<0?'Quay về chọn khối':'Quay lại'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${moP<0?'Khối 7':'Các phần'}</button><div class="mach" role="tablist">${Object.entries(MACH).map(([k,x])=>{const kt=keTiep(k);return `<button role="tab" aria-selected="${k===mach}" class="${k===mach?'on':''}" data-m="${k}">${x.ten}${kt&&k!==mach?'<i class="cham" aria-label="có ô đang học"></i>':''}</button>`}).join('')}</div></div>
+ hd.innerHTML=`<div class="trow"><button class="ve" id="ve" aria-label="Quay về chọn khối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Khối 7</button><div class="mach" role="tablist">${Object.entries(MACH).map(([k,x])=>{const kt=keTiep(k);return `<button role="tab" aria-selected="${k===mach}" class="${k===mach?'on':''}" data-m="${k}">${x.ten}${kt&&k!==mach?'<i class="cham" aria-label="có ô đang học"></i>':''}</button>`}).join('')}</div></div>
  <div class="hrow"><button class="ht" id="ml" aria-label="Mở mục lục các phần"><small>TOÁN 7 · ${MACH[mach].ten.toUpperCase()} · PHẦN ${c.so} ▾</small><b>${esc(c.ten)}</b></button></div>
  <div class="hsub">${GV?`<span class="sum">Lớp 7A · ${SISO} em</span>`:`<span class="sum">★ ${saoPhan(i)}/${toiPhan(i)}</span>`}<button class="nb nho" id="so" aria-label="Sổ tay phần này">${SO}</button><span class="sp"></span>${GV?`<span class="vc gvc">Giáo viên</span>`:px?`<span class="vc xong">Xong phần</span>`:`<button class="vc" id="vc">${SET} Vượt phần</button>`}</div>`;
- $('#ml').onclick=()=>{moP=-1;moB=-1;ve()};$('#ve').onclick=()=>{if(moP<0)return chonKhoi();moP=-1;moB=-1;ve();$('#pages').children[0].scrollTop=0};
+ $('#ml').onclick=()=>{moP=-1;moB=-1;ve()};$('#ve').onclick=()=>{chonKhoi()};
  hd.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>doiMach(b.dataset.m));
  $('#so').onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này (như chạm biển chương hiện nay).');
  const vc=$('#vc');if(vc)vc.onclick=()=>cuoiPhan(i)}
@@ -313,10 +318,13 @@ function veDuong(i){const c=CH[i],m=MON[c.m],kt=keTiep(c.mach),px=phanXong(i);le
   const ns=b.tram.map((_,k)=>nut(i,j,k,kt));if(!b.lt)ns.push(`<button class="nd rg" data-r="${i},${j}" aria-label="Rương${hx?', đã mở':''}">${ruong(hx)}</button>`);
   h+=ns.map((x,n)=>`<div class="nw" style="--x:${LECH[n%8]}px">${x}</div>`).join('')+'</div>'});
  return h+`<button class="nd cup${px?' xong':''}" data-cc="${i}" aria-label="${px?'Ôn tập cuối phần':'Thử thách cuối phần'}">${CUP}</button><div class="cupt">${px?'Ôn tập cuối phần':'Thử thách cuối phần'}</div></section>`}
+/* một trang cuộn dọc cho cả mạch: mọi phần, bài, trạm hiện ra luôn (thầy chốt 09/12/2026) */
+function veMach(){let hk=0;return `<section class="pg mot" aria-label="${MACH[mach].ten}">`+ds().map(i=>{const c=CH[i],m=MON[c.m],px=phanXong(i);
+  const tk=c.hk!==hk?`<div class="hk">${MACH[mach].ten} · Học kì ${c.hk===1?'I':'II'}</div>`:'';hk=c.hk;
+  const ban=`<div class="pban" id="p-${i}" style="--hc:${m[0]};--hd:${m[1]}"><svg class="wm" viewBox="0 0 100 100" aria-hidden="true">${HINH_M[c.m]||''}</svg><div><small>Phần ${c.so}</small><b>${esc(c.ten)}</b></div>${GV?'':`<span class="ps">★ ${saoPhan(i)}/${toiPhan(i)}</span>`}</div>`;
+  return tk+ban+veTrang(i).replace(/^<section[^>]*>/,'').replace(/<div class="chu">[\s\S]*?<\/div><\/section>$/,'').replace(/<\/section>$/,'')}).join('')+'</section>'}
 function ve(){const pg=$('#pages'),cu=pg.children[0],cuon=cu&&pg.dataset.m===mach?cu.scrollTop:null;let hk=0;
- if(moP<0)pg.innerHTML=`<section class="pg" aria-label="${MACH[mach].ten}: các phần">`+[1,2].map(hk=>{const ps=ds().filter(i=>CH[i].hk===hk);return ps.length?`<div class="hk">${MACH[mach].ten} · Học kì ${hk===1?'I':'II'}</div><div class="pgrid">${ps.map(thuMuc).join('')}</div>`:''}).join('')+'</section>';
- else if(GV){const c=CH[moP];pg.innerHTML=veTrang(moP).replace(/^(<section[^>]*>)/,`$1<div class="tde"><h2><small>Phần ${c.so}</small>${esc(c.ten)}</h2></div>`)}
- else pg.innerHTML=veDuong(moP);
+ pg.innerHTML=veMach();
  pg.dataset.m=mach;veDau();
  if(cuon!=null)pg.children[0].scrollTop=cuon;moi=null;
  pg.querySelectorAll('[data-ph]').forEach(e=>e.onclick=()=>sang(ds().indexOf(+e.dataset.ph)));pg.querySelectorAll('[data-bc]').forEach(e=>e.onclick=()=>{if(e.dataset.bc==='0')moP=-1;moB=-1;ve();pg.children[0].scrollTop=0});pg.querySelectorAll('[data-so]').forEach(e=>e.onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này.'));pg.querySelectorAll('[data-bt]').forEach(e=>e.onclick=()=>{moB=+e.dataset.bt;ve();pg.children[0].scrollTop=0});
@@ -325,7 +333,7 @@ function ve(){const pg=$('#pages'),cu=pg.children[0],cuon=cu&&pg.dataset.m===mac
  pg.querySelectorAll('[data-vb]').forEach(e=>e.onclick=()=>vuotHang(...e.dataset.vb.split(',').map(Number)));
  pg.querySelectorAll('[data-cc]').forEach(e=>e.onclick=()=>GV?bossGV(+e.dataset.cc):cuoiPhan(+e.dataset.cc));
  pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(hangXong(i,j)?'Rương này đã mở.':'Xong mọi ô trong hàng thì rương mở.')})}
-function sang(t,muot=true){if(t<0||t>=ds().length)return;trang=t;moP=ds()[t];moB=-1;ve();$('#pages').children[0].scrollTop=0}
+function sang(t,muot=true){if(t<0||t>=ds().length)return;trang=t;moP=ds()[t];moB=-1;ve();const e=document.getElementById(`p-${moP}`),pg=$('#pages').children[0];if(e&&pg)pg.scrollTo({top:pg.scrollTop+e.getBoundingClientRect().top-pg.getBoundingClientRect().top-6,behavior:muot?'smooth':'auto'})}
 function doiMach(m,toiI){mach=m;const kt=keTiep(m);trang=toiI!=null?ds().indexOf(toiI):kt?ds().indexOf(kt[0]):0;moP=toiI!=null?toiI:ds()[trang];moB=-1;ve();if(toiI==null)cuonToiNay()}
 function cuonToiNay(){const kt=keTiep(mach);if(!kt)return;sang(ds().indexOf(kt[0]),false);const e=document.querySelector(`[data-o="${kt.join(',')}"]`),pg=$('#pages').children[0];
  if(e&&pg){const r=e.getBoundingClientRect(),q=pg.getBoundingClientRect();pg.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
