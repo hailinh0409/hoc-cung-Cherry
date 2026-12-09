@@ -1,5 +1,5 @@
 /* ---------- các màn ---------- */
-const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Tự làm','Khép vòng','Lấy sao'];
+const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Luyện tập','Ôn lại','Lấy sao'];
 const dien=(dong,dap,o)=>({loai:'dien',dong,dap,n:dap.length,...o});
 const SUP=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
 const sach=x=>+(+x).toFixed(8);

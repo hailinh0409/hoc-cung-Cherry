@@ -124,7 +124,7 @@ sup.mb{vertical-align:.95em}sup .blank,sup.mb .blank{height:28px;min-width:30px;
 .tk{padding:8px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;font-weight:800;font-size:15.5px;touch-action:none;user-select:none;cursor:grab}
 .tk.sel{border-color:var(--gold);background:var(--yelbg)}.tk.good{border-color:var(--ok);background:var(--okbg)}.tk.bad{border-color:var(--red);background:var(--redbg)}
 .tk.keo{position:relative;z-index:9;box-shadow:0 8px 18px rgba(0,0,0,.18);cursor:grabbing}
-.slots{display:flex;flex-direction:column;gap:6px}.slot{display:flex;align-items:center;gap:8px;min-height:50px;border:2px dashed var(--line);border-radius:14px;padding:4px 8px}
+.slots{display:flex;flex-direction:column;gap:6px}.lenkl{align-self:center;background:#8e5bd0;color:#fff;font-weight:900;border-radius:12px;padding:6px 14px}.lenmui{align-self:center;font-weight:900;font-size:13px;color:#8e5bd0;margin:-3px 0}.slot{display:flex;align-items:center;gap:8px;min-height:50px;border:2px dashed var(--line);border-radius:14px;padding:4px 8px}
 .slot .so2{flex:0 0 26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:900;font-size:14px}.slot .tk{flex:1;text-align:left}
 .goiy2{font-size:13px;color:var(--mute);text-align:center}
 </style>
@@ -221,7 +221,8 @@ function veNhay(m,a,d){const W=320,P=16,N=(m.hi-m.lo)*m.q,sp=(W-2*P)/N,X=n=>P+(n
  return `<div class="truc">${s}</div><div class="nrow"><button class="go nbt" id="nh" ${hop>=m.k||d?'disabled':''}>${m.dd>0?'Nhảy →':'← Nhảy lùi'}</button><span>Đã nhảy <b>${hop}</b>/${m.k} vạch</span></div>`}
 
 /* ---------- các màn ---------- */
-const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Tự làm','Khép vòng','Lấy sao'];
+const PHA=['Nhớ lại','Khám phá','Gọi tên','Xem mẫu','Luyện tập','Ôn lại','Lấy sao'];
+/* Chế độ LUYỆN (thầy chốt 09/12): trạm chỉ gồm câu hỏi; bỏ Khám phá, Gọi tên, thẻ lí thuyết, Mẹo */
 const dien=(dong,dap,o)=>({loai:'dien',dong,dap,n:dap.length,...o});
 const SUP=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
 const sach=x=>+(+x).toFixed(8);
@@ -280,13 +281,14 @@ $('#bub').onclick=()=>{if(!GO.done&&GO.ket)GO.ket()};
 /* ---------- máy chạy ---------- */
 const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(location.hash);
 let S;
-function batDau(){S={q:DAY.map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],hang:[],mau:null};vao()}
+const LUYEN=1;function locLuyen(D){if(!LUYEN)return D;return D.filter(x=>{if(x.pha===1||x.ten==='Mẹo')return false;try{const m=x.f();return m.loai!=='the'&&m.loai!=='meo'}catch(e){return true}}).map(x=>({...x,pha:x.pha<5?4:x.pha,ten:undefined}))}
+function batDau(){S={q:locLuyen(DAY).map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],hang:[],mau:null};vao()}
 function vao(){const it=S.q[S.i];S.m={...it.f(it.lai),pha:it.pha,ten:it.ten,lai:it.lai};S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
  const m=S.m;S.st={hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,dat:{},xep:[],keo:null,ordT:m.the?mix(m.the.map((_,k)=>k)):null,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
 function pose(n){const s='cherry/'+n+'.webp';if(!$('#cimg').src.endsWith(s))$('#cimg').src=s}
 function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.q[k].pha===p);if(!ds.length)return 0;
   const xong=ds.filter(k=>k<S.i||(k===S.i&&S.done)).length;return Math.round(100*xong/ds.length)});
- const m=S.m;$('#top').innerHTML=`<div class="row"><button class="ib" id="bx" aria-label="Về bản đồ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar">${per.map((p,k)=>`<i class="${k===6?'sao':''}"><b style="width:${S.ket?100:p}%"></b></i>`).join('')}</div></div><div class="pha">${S.ket?'Xong trạm':(m.ten||PHA[m.pha])+(m.lai?' · làm lại với số mới':'')}</div>`;
+ const m=S.m;$('#top').innerHTML=`<div class="row"><button class="ib" id="bx" aria-label="Về bản đồ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bar">${per.map((p,k)=>k===6||S.q.some(x=>x.pha===k)?`<i class="${k===6?'sao':''}"><b style="width:${S.ket?100:p}%"></b></i>`:'').join('')}</div></div><div class="pha">${S.ket?'Xong trạm':(m.ten||PHA[m.pha])+(m.lai?' · làm lại với số mới':'')}</div>`;
  $('#bx').onclick=()=>veBanDo()}
 const xongHan=()=>S.done&&(S.ok||S.lan>=2||S.m.pha===6);
 const soNhap=s=>+(s.replace(MINUS,'-'));
@@ -314,9 +316,9 @@ function theK(m,a,i,cls){return `<button class="tk${cls?' '+cls:''}" data-th="${
 function veKhay(m,a,d,xong){const lo=i=>xong&&!S.ok?m.the[i][1]:a.dat[i],sai=(S.kq&&S.kq.sai)||[],cl=i=>d?((S.ok||xong||!sai.includes(i))?'good':'bad'):a.keo===i?'sel':'';
  const tr=a.ordT.filter(i=>lo(i)==null).map(i=>theK(m,a,i,cl(i))).join('');
  return `<div class="kt">${d?'':`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Kéo thẻ vào ô, hoặc chạm thẻ rồi chạm ô.</div>`}<div class="bins${m.ghep?' doc':m.nhom.length>2?' ba':''}">${m.nhom.map((t,k)=>`<div class="bin" data-bin="${k}"><div class="bin-t">${md(t)}</div>${a.ordT.filter(i=>lo(i)===k).map(i=>theK(m,a,i,cl(i))).join('')}</div>`).join('')}</div></div>`}
-function veSx(m,a,d,xong){const n=m.the.length,dau=S.kq&&S.kq.dau!=null?S.kq.dau:n,o=j=>xong&&!S.ok?j:a.xep[j];let h='<div class="kt"><div class="slots">';
- for(let j=0;j<n;j++){const i=o(j);h+=`<div class="slot" data-slot="${j}"><span class="so2">${j+1}</span>${i==null?'':theK(m,a,i,d?((S.ok||xong||j<dau)?'good':'bad'):'')}</div>`}
- h+='</div>';if(!d){const tr=a.ordT.filter(i=>!a.xep.includes(i)).map(i=>theK(m,a,i,'')).join('');h+=`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Chạm lần lượt từng thẻ theo đúng thứ tự. Chạm thẻ đã xếp để lấy ra.</div>`}
+function veSx(m,a,d,xong){const n=m.the.length,dau=S.kq&&S.kq.dau!=null?S.kq.dau:n,o=j=>xong&&!S.ok?j:a.xep[j];let h='<div class="kt"><div class="slots">'+(m.len?`<div class="lenkl">${md(m.kl)}</div>`:'');
+ for(let j=0;j<n;j++){const i=o(j);if(m.len)h+=`<div class="lenmui">⇧ cần có</div>`;h+=`<div class="slot" data-slot="${j}"><span class="so2">${j+1}</span>${i==null?'':theK(m,a,i,d?((S.ok||xong||j<dau)?'good':'bad'):'')}</div>`}
+ h+=(m.len?`<div class="lenmui">⇧ từ giả thiết</div>`:'')+'</div>';if(!d){const tr=a.ordT.filter(i=>!a.xep.includes(i)).map(i=>theK(m,a,i,'')).join('');h+=`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Chạm lần lượt từng thẻ theo đúng thứ tự. Chạm thẻ đã xếp để lấy ra.</div>`}
  return h+'</div>'}
 function ganKeo(a,M){const m=S.m;if(m.loai!=='khay'&&m.loai!=='sx')return;
  const cham=i=>{if(m.loai==='khay')a.keo=a.keo===i?null:i;else a.xep=a.xep.includes(i)?a.xep.filter(x=>x!==i):a.xep.concat(i);ve()};

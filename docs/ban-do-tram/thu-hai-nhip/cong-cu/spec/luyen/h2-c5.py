@@ -1,0 +1,4 @@
+EX=r"""const lenVG=()=>({loai:'sx',len:1,kl:'AM ⊥ BC',hinh:hvTG(HV.can,['AB','AC','BC','AM'],[['AB',0],['AC',0],['MB',1],['MC',1],['AM',2]]),hoi:'ΔABC có AB = AC, M là trung điểm BC. Lập **sơ đồ đi lên**: muốn có AM ⊥ BC thì cần gì? Xếp từ trên xuống.',the:['«AMB» = 90°','«AMB» = «AMC» (mà hai góc kề bù)','ΔABM = ΔACM (c.c.c)','AB = AC, MB = MC, AM là cạnh chung'],meo:'Đi ngược từ điều cần chứng minh: muốn có cái này thì cần cái gì trước?',khen:'Sơ đồ đúng! Viết lời giải theo chiều ngược lại là xong.',ly:'AB = AC, MB = MC, AM chung ⇒ ΔABM = ΔACM ⇒ «AMB» = «AMC», kề bù ⇒ mỗi góc 90° ⇒ AM ⊥ BC.'});
+const dsGoc=()=>{const T=pick(['MNP','DEF','HIK']),[m,n,p]=T;return dsKhay(`Đã chứng minh được ΔABC = Δ${T}.`,[[`«A» = «${m}»`,0],[`«BCA» = «${n}${p}${m}»`,0],[`«B» = «${p}»`,1],[`«BAC» = «${n}${m}${p}»`,1]],'')};
+"""
+ITEMS=['{pha:4,f:lenVG}','{pha:4,f:dsGoc}']

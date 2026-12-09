@@ -150,3 +150,12 @@ Thầy nhắc: Khám phá không bắt đoán tên chưa học; tình huống th
 - XONG cả 126 trạm Toán 7 (09/12): Hình học h1/h2/h3/hk/lt, Số hữu tỉ 1-*, Số thực 2-*, đa thức dt1–16, thống kê tk1–9, tỉ lệ thức tl1–12, xác suất xs1–5. `cau.js` trên mọi trang: 0 trang quá 2 câu chọn liền, mọi trang có ≥2 màn kéo thả và thẻ kiến thức.
 - Trang Đại số/TK/XS dùng `chay2.sh` + `in2.py` (giữ trợ giúp riêng của trang ở `<fid>.mid.js`) và `rb2.py` (đọc được dòng DAY nhiều dòng, trợ giúp khai báo sau DAY).
 - Còn lại (nhẹ): đổi xưng hô "cậu" ở một số trang; chờ thầy duyệt rồi mới đưa lên app.
+
+## 15. Thử chế độ LUYỆN (chỉ câu hỏi), 09/12 tối
+
+Thầy chốt: trạm kĩ năng chỉ gồm câu hỏi (trắc nghiệm, nối ý, điền, đúng/sai, sơ đồ đi lên, sắp xếp lời giải), không lý thuyết, không màn game riêng.
+
+- `cong-cu/base-hh.html`: cờ `LUYEN=1` + `locLuyen(DAY)` trong `batDau`: bỏ màn Khám phá, mọi thẻ/mẹo, gộp các pha còn lại thành "Luyện tập"; thanh tiến độ chỉ hiện pha có mặt (Luyện tập, Ôn lại, Lấy sao). `veSx` có kiểu `len:1` (sơ đồ đi lên: kết luận ở trên, "⇧ cần có" giữa các ô).
+- Làm thử chương Tam giác bằng nhau: h2-c1..c5, h2-cg1..cg5. Phần thêm ở `cong-cu/spec/luyen/<fid>.py` (EX, ITEMS) + `chung.js` (hvTG, dsKhay Đúng/Sai); dựng bằng `spec/luyen/chay4.sh`.
+- Kết quả: 11–12 câu/trạm, không thẻ lý thuyết, tối đa 2 câu chọn liền, 5–6 câu kéo thả; tt/gen sạch.
+- Chưa đổi hàng loạt các trạm khác: chờ thầy duyệt. Lưu ý: dựng lại trang nào bằng base-hh mới cũng sẽ ở chế độ LUYỆN.
