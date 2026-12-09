@@ -27,7 +27,7 @@ const tierOf=lp=>{let t=0;TIERS.forEach((x,i)=>{if((lp||0)>=x.lp)t=i});return t}
 const tierP=p=>{let t=tierOfP(p);if(p&&p.season&&p.season!==seasonName())t=seasonStart(t).tier;return t};
 const tierMe=()=>Number.isInteger(P&&P.tier)?P.tier:tierOfP(P);
 const progTxt=(t,p)=>t>=TOP?`Phong độ ${pdOf(p.tdh)}`:barFull(t,p.lp)?'Chờ thi thăng hạng':barPct(t,p.lp)+'%';
-const TYPE={ex:'Trắc nghiệm',extf:'Đúng / Sai',exfb:'Điền đáp số',exmatch:'Nối ý',exsx:'Sắp xếp lời giải',exsd:'Sơ đồ đi lên',extl:'Tự luận'};
+const TYPE={ex:'Trắc nghiệm',extf:'Đúng / Sai',exfb:'Điền đáp số',exmatch:'Nối ý',exsx:'Sắp xếp lời giải',exsd:'Sơ đồ đi lên',expl:'Phân loại',exld:'Luôn đúng?',exloi:'Tìm chỗ sai',exdien:'Điền vào chỗ trống',exfbs:'Điền đáp số',exuoc:'Ước lượng',extl:'Tự luận'};
 const MODE={so:'Làm lại câu sai',one:'Câu đã lưu',rank:'Thi đấu',de:'Ôn tập',cc:'Ôn cuối chủ đề'};
 
 const MPC=[['#ffe1d6','#ff7a59'],['#d8eeff','#2b9bd6'],['#e8e0ff','#8d7bff'],['#d6f7e6','#1fa86b'],['#fff1c2','#e0a100'],['#ffe0ec','#e84a8a']];
@@ -120,7 +120,7 @@ function mathFit(el){
 }
 const tex=s=>brOut(esc(s)).replace(/\\textbf\{([^}]*)\}/g,'<b>$1</b>').replace(/&quot;/g,'"');
 // Trả về lời hứa để khung chat biết lúc công thức đã vẽ xong (hiện phần mới sau khi vẽ, không nhảy chữ).
-const typeset=el=>{let done;if(window.__mjReady)done=MathJax.typesetPromise([el]).catch(()=>{}).then(()=>{sdLay(el);mathFit(el)});requestAnimationFrame(()=>sdLay(el));if(el&&el.querySelector&&el.querySelector('.sd-tw'))setTimeout(()=>sdLay(el),500);return done};
+const typeset=el=>{let done;if(window.__mjReady)done=MathJax.typesetPromise([el]).catch(()=>{}).then(()=>{window.__q2OK&&sdLay(el);mathFit(el)});requestAnimationFrame(()=>window.__q2OK&&sdLay(el));if(el&&el.querySelector&&el.querySelector('.sd-tw'))setTimeout(()=>window.__q2OK&&sdLay(el),500);return done};
 
 /* ---------- âm thanh & hiệu ứng ---------- */
 @@FX@@
@@ -922,7 +922,7 @@ const TL_ASK=/^(Chứng minh|Chứng tỏ|Tính(?! chất)|Tìm|Hỏi|Xác đị
 // Biểu thức, phương trình đứng sau "biểu thức/phương trình/hàm số…", hoặc công thức lớn có dấu =,<,> (phân số, căn, hệ): đưa xuống dòng riêng, căn giữa (thầy chốt 04/12/2026)
 const CT_KHOA=/(biểu thức|phương trình|hàm số|đa thức|đẳng thức|phân thức|(^|\s)hệ)(\s+sau)?\s*:?\s*$/i,CT_LON=/\\(d?frac|sqrt|begin|sum|int)/,CT_REL=/[=<>]|\\(le|ge|leq|geq|ne|neq)(?![a-z])/;
 function noiCT(s){
-  const ps=String(s||'').split(TL_MATH);
+  const ps=String(s||'').replace(/\[\[\d+\]\]/g,'___').split(TL_MATH);
   for(let i=1;i<ps.length;i+=2){
     if(!/^\$[^$]/.test(ps[i]))continue;
     const x=ps[i].slice(1,-1).trim(),n=x.replace(/\s/g,'').length;
@@ -1101,7 +1101,7 @@ function answerHTML(q){
   if(q.type==='extl')return `<div class="va">Tự luận: học sinh làm vào vở${q.hints?` · ${q.hints.length} gợi ý`:' · chưa có gợi ý'}</div>`;
   if(q.type==='exfb')return `<div class="va y">Đáp số: ${tex(q.ans.join(' hoặc '))}</div>`+(q.traps||[]).map(x=>`<div class="va">Nếu ghi ${tex(x.a)}${w(x.why)}</div>`).join('');
   return q.pairs.map((p,i)=>`<div class="va"><span class="mdot" style="background:${MPC[i%MPC.length][1]}"></span>${tex(p[0])} ⟶ ${tex(p[1])}</div>`).join('')}
-function viewSaved(id){const s=P.saved[id];if(!s)return;if(s.td)return loadXL().then(()=>xemTd(id)).catch(xlLoi);
+function viewSaved(id){const s=P.saved[id];if(!s)return;if(isQ2(s.q)&&!window.__q2OK)return void loadQ2().then(()=>viewSaved(id),e=>toast(esc(e.message)));if(s.td)return loadXL().then(()=>xemTd(id)).catch(xlLoi);
   overlay(`<div class="viewq"><span class="tag tt">${esc(s.title)}</span><div class="stem">${tex(noiCT(s.q.stem))}</div><div class="vans">${answerHTML(s.q)}</div>
     ${s.q.hints?s.q.hints.map((h,i)=>`<div class="vh"><b>Gợi ý ${i+1}.</b> ${tex(h)}</div>`).join(''):''}${s.q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(s.q.sol)}</div>`:''}</div>
     <button class="btn" id="vT">Làm thử lại</button><button class="btn alt" id="vD">Bỏ lưu</button><button class="btn alt" id="vC">Đóng</button>`);
@@ -1532,6 +1532,7 @@ let G=null,TM=null;
 const cur=()=>G.twin||G.qs[G.k];
 function inst(q,meta,rng){const x=instantiate(q,rng);return {...x,key:q.key,raw:q.params?q:null,...meta}}
 function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.toggle('bd-choi',mode==='man'); // màn bản đồ: chữ Nunito (client/head.html)
+  if(qs.some(isQ2))loadQ2().catch(()=>{});
   G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};
   $('#playTheory').hidden=true;
   $('#hearts').style.display=mode==='man'?'':'none';$('#modeLbl').style.display=mode==='man'?'none':'';$('#modeLbl').textContent=MODE[mode]||'';$('#timer').style.display=mode==='rank'?'':'none'}
@@ -1545,9 +1546,10 @@ function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.
   if(!items.length)return msgBox('Bài trống','Bài này chưa có câu hỏi.');
   try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0});hud()}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
+  // Trạm luyện (chỉ câu hỏi, thầy chốt 09/12/2026): câu theo thứ tự soạn, dễ → khó; không có nút học lại cùng Cherry
   if(tr){overlay(`<div class="lvlcard"><p style="margin:0">${baiTruoc(L)}Trạm ${i+1}/${t.trams.length}</p><div class="num">${i+1}</div><h2 style="font-size:26px">${esc(tr.name)}</h2>
-    <p>${items.length} câu chấm sao. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button><button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button></div>`);
-    $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)};choG();return}
+    <p>${items.length} câu${tr.luyen?', dễ dần lên khó':' chấm sao'}. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button>${tr.luyen?'':`<button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button>`}</div>`);
+    $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)});choG();return}
   const cnt=[0,1,2].map(m=>items.filter(x=>x.m===m).length);
   overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.ch?esc(chLab(L.ch)):esc(t.title)}</p><div class="num">${L?(L.lt?L.coin:L.num):'★'}</div><h2 style="font-size:26px">${esc(L?(L.title):t.title)}</h2>
     <p>${items.length} câu, khó dần: ${cnt[0]} nhận biết · ${cnt[1]} thông hiểu · ${cnt[2]} vận dụng<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button>${hasTheory(t)?`<button class="btn alt thbtn" id="th">${bookSVG} Xem lý thuyết</button>`:''}</div>`);
@@ -1575,7 +1577,7 @@ function qNav(){G.qs.forEach((q,i)=>{if(!q._no)q._no=i+1});const left=G.qs.filte
 const rkDone=q=>{const s=q._s;if(!s)return false;
   if(q.type==='ex')return s.sel!=null;if(q.type==='extf')return !!s.tf&&s.tf.every(x=>x!==null);if(q.type==='exfb')return !!s.typed;
   if(q.type==='exmatch')return !!s.L&&Object.keys(s.link).length>=s.L.length;
-  return isQ2(q)&&!!s.q2&&(q.type==='exsx'?s.q2.place.every(x=>x!=null):s.q2.slots.every(x=>s.q2.fill[x.key]!=null))};
+  return isQ2(q)&&q2Full(q,s.q2)};
 function rkSave(){const q=G&&G.qs[G.k];if(!q||G.mode!=='rank'||G.done)return;q._s={opts:G.opts,sel:G.sel,tf:G.tf,typed:G.typed,L:G.L,R:G.R,link:G.link,q2:G.q2}}
 function goQ(i){if(!G||G.mode!=='rank'||!G.started||G.done||G.over||i===G.k||i<0||i>=G.qs.length)return;sfx.tap();rkSave();pauseTimer();G.k=i;renderQ()}
 // Nút dưới cùng: Câu tiếp theo (câu chưa làm kế tiếp); không còn câu nào khác chưa làm thì thành Nộp bài
@@ -1608,7 +1610,7 @@ function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k
   if(ex)delete P.saved[ex[0]];else{if(Object.keys(P.saved).length>=60)return toast('Đã lưu tối đa 60 câu. Em bỏ bớt câu cũ nhé.');
     const {raw,...q2}=q;P.saved[(q.key||'q')+'-'+Date.now().toString(36)]={k:q.key,title:q.title||(G.t&&G.t.title)||'',q:q2,at:new Date().toISOString()};toast(`${bookmark(true)}<span>Đã lưu câu hỏi và lời giải vào <b>Làm lại câu sai › Đã lưu</b></span>`)}
   save();syncMine();if(btn)btn.innerHTML=bookmark(isSaved(q))+(btn.dataset.lbl?' '+(isSaved(q)?'Đã lưu':'Lưu câu này'):'')}
-function renderQ(){hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
+function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
   const reviewTopic=G.mode==='man'?G.t:['so','one'].includes(G.mode)?TOPICS.find(t=>t.id===q.tid):null;
   const reviewButton=$('#playTheory');reviewButton.hidden=!hasTheory(reviewTopic);
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
@@ -1682,6 +1684,13 @@ function checkMatch(){G.done=true;G.ansTxt=G.L.map((x,l)=>x.t+' ⟶ '+(G.link[l]
   Object.entries(G.link).forEach(([l,r])=>{const ok=G.L[l].i===G.R[r].i;all=all&&ok;if(G.mode!=='rank')[L[l],R[r]].forEach(e=>{e.style.boxShadow='';e.classList.add(ok?'ok':'no')})});
   result(all,$('#mchk'),all?'':'Cách nối đúng:'+G.L.map((x,i)=>`<div class="va"><span class="mdot" style="background:${MPC[i%MPC.length][1]}"></span>${tex(x.t)} ⟶ ${tex(G.R.find(y=>y.i===x.i).t)}</div>`).join(''))}
 
+/* Dạng kéo/chạm thẻ (sắp xếp, sơ đồ, phân loại, tìm dòng sai, điền thẻ, nhiều ô, ước lượng): mã ở client/q2.js, tách ra public/q2.js,
+   tải khi sắp gặp câu dạng này (newG tải sẵn, renderQ chờ nếu chưa xong). Thi đấu: giây cộng thêm mỗi ô sơ đồ / mỗi câu sắp xếp. */
+const SD_SLOT_S=20,SX_EXTRA_S=20,Q2_T=new Set(['exsx','exsd','expl','exld','exloi','exdien','exfbs','exuoc']),isQ2=q=>!!q&&Q2_T.has(q.type);
+const q2Slots=q=>q.type==='exsd'?q.hid.length+q.hidc.length:q.type==='exsx'?q.steps.length:1;
+let Q2_P=null;
+function loadQ2(){if(window.__q2OK)return Promise.resolve();
+  return Q2_P||(Q2_P=fetch('/q2.js?v=@@Q2V@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được câu hỏi');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=q2.js')}).catch(e=>{Q2_P=null;throw e}))}
 @@Q2@@
 // Ghi nhận: lịch ôn / câu sai / thống kê / XP
 // Thi đấu: không ghi vào lịch ôn / Câu sai (câu sai Thi đấu không vào Làm lại câu sai).
@@ -1826,7 +1835,7 @@ $('#snd').onclick=()=>setMute(!muted);
    Các hàm của gv.js được gắn lên window, nên mã ở đây gọi bank(), qedit()… như cũ. Bản artifact (một trang): gv.js được chép thẳng vào chỗ dưới. */
 let QE=null,BANKON=false,GV_P=null;
 function loadGV(){if(window.__gvOK)return Promise.resolve();
-  return GV_P||(GV_P=fetch('/gv.js?v=@@GVV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được công cụ giáo viên');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=gv.js')}).catch(e=>{GV_P=null;throw e}))}
+  return GV_P||(GV_P=fetch('/gv.js?v=@@GVV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được công cụ giáo viên');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=gv.js');loadQ2().catch(()=>{})}).catch(e=>{GV_P=null;throw e}))}
 /*@@GV@@*/
 // Đấu 1–1: client/dau.js gói thành public/dau.js, chỉ tải khi em mở Đấu 1–1 (giữ app nhẹ cho máy yếu); chạy như gv.js
 let DAU_P=null;

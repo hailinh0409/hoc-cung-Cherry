@@ -14,7 +14,7 @@ function tramDots(t){return `<span class="tdots" aria-hidden="true">${Array.from
 const tramTen=t=>{const m=tomOf(t);return m&&m.ten?m.ten.map(name=>({name})):t.trams};
 function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(t);let html='',pts=[],cur=null,curName='';
   const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
-  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${soBai(L)||esc(L&&L.title||t.title)}"><span class="stag">${soBai(L)||'Mục tiêu'}</span>${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
+  html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${soBai(L)||esc(L&&L.title||t.title)}"><span class="stag">${soBai(L)||'Mục tiêu'}</span>${GV()&&t.status!=='giao'?'<span class="tsoon">Bản thử · chỉ thầy thấy</span>':''}${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
   y-=TR_SIGN;
   tramTen(t).forEach((tr,i)=>{const side=[.3,.7,.62,.38][ni++%4],x=side*W,ny=y-TR_STEP/2,b=bestOf(t,i),open=tramOpen(ts,j,i),st=b>0?'done':quaOf(t,i)?'weak':open?'open':'lock';pts.push([x,ny]); // weak: đã đi qua, 0 sao
     if(st==='open'&&!cur){cur={x,y:ny};curName=tr.name}
@@ -155,6 +155,7 @@ function saoLuot(t,i,moi){const tr=t.trams[i],k=saoDoKey(t,i),meta={tid:t.id,lev
   if(saoId)store.set(k,{id:saoId,pick:S.pick,cf:S.canFresh,q:qs.map(({raw,...q})=>q)});
   return {S,qs,saoId}}
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
+  if(tr.luyen){curT=t;return startLevel(i)} // trạm luyện: chỉ câu hỏi, chạy ở màn câu hỏi (client/app.js startLevel)
   if(mode==='cu')mode=false;else if(mode!=='sao'&&lyCo(t,i))return batLy(t,i);
   if(mode===false&&canHocLaiTram(t,i))mode='lai';
   if(mode==='lai'&&!GV()){P.hlt=P.hlt||{};P.hlt[key(t,i)]=(P.fails&&P.fails[key(t,i)])||0;save()}

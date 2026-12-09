@@ -185,6 +185,9 @@ export function fillQ(q, env) {
     ...(q.nodes && { nodes: q.nodes.map(x => ({ ...x, t: f(x.t), c: f(x.c) })) }),
     ...(q.bad && { bad: q.bad.map(x => ({ ...x, t: f(x.t), ...(x.why && { why: f(x.why) }) })) }),
     ...(q.badc && { badc: q.badc.map(x => ({ ...x, t: f(x.t), ...(x.why && { why: f(x.why) }) })) }),
+    ...(q.groups && { groups: q.groups.map(f) }),
+    ...(q.cells && { cells: q.cells.map(c => ({ l: f(c.l), ans: c.ans.map(x => fill(x, env, 'ans')) })) }),
+    ...(q.thanh && { thanh: Object.fromEntries(Object.entries(q.thanh).map(([k, v]) => [k, k === 'dv' ? f(v) : fill(v, env, 'ans')])) }),
   };
 }
 // ---- hình theo tham số: liệt kê mọi bộ tham số ----
