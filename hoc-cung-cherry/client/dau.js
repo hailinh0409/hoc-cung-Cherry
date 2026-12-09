@@ -21,7 +21,7 @@ function dauSanh(cho){if(!ACC||ACC.teacher)return;dauDung();DAU={cho:cho||null};
     <p class="dkline">Đối kháng: ${dkTxt(P.dk)}</p></div>`;
   $('#dBack').onclick=()=>{dauDung();DAU=null;ranked()};
   $('#dTao').onclick=async()=>{const b=$('#dTao');if(b.disabled)return;b.disabled=true;
-    try{const r=await api('/api/phong',{act:'tao'});dauPhong(r.id)}catch(e){b.disabled=false;dauLoi(e)}};
+    try{await guiNgay();const r=await api('/api/phong',{act:'tao'});dauPhong(r.id)}catch(e){b.disabled=false;dauLoi(e)}};
   dauHoiSanh()}
 async function dauHoiSanh(){if(!DAU||!dauOn()||DAU.id)return;let r;
   try{r=await api('/api/phong'+(DAU.lan?'':'?lan=1'))}catch(e){r=null}
@@ -33,7 +33,7 @@ async function dauHoiSanh(){if(!DAU||!dauOn()||DAU.id)return;let r;
       :`<div class="dtrong">Chưa có phòng nào. Em tạo phòng rồi rủ bạn vào nhé!</div>`;
     $$('#dDs [data-ph]').forEach(b=>b.onclick=()=>{sfx.tap();dauVao(b.dataset.ph)})}
   DAU.tm=setTimeout(dauHoiSanh,4000)} // sảnh: 4 giây một lần
-async function dauVao(id){try{await api('/api/phong',{act:'vao',id});dauPhong(id)}catch(e){dauLoi(e);if(DAU)DAU.cho=null}}
+async function dauVao(id){try{await guiNgay();await api('/api/phong',{act:'vao',id});dauPhong(id)}catch(e){dauLoi(e);if(DAU)DAU.cho=null}}
 
 /* Phòng chờ → đếm ngược → vào trận */
 function dauPhong(id){dauDung();DAU={id,st:null,lech:0};show('dau');

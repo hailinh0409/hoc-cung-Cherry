@@ -13,6 +13,7 @@ import { phongVaoTran, phongGiuCho, phongTraCho, phongNop } from './phong.js';
 import { lopVaoTran, lopGiuCho, lopTraCho, lopNop } from './phong-lop.js';
 import { khoKhoi, rutDon } from './rut-de.js';
 import { ghiHoSo } from './ho-so.js';
+import { baiConThieu, KHOA_TXT } from './khoa-thi-dau.js';
 import {
   RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, promoNghi, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
   promoMix, qGiay, chamCau, tinhTran, tinhPromo, tlOf, deTranh, docGap, viGap, SAI_GIU
@@ -112,6 +113,8 @@ export async function batDau(db, acc, body, now = Date.now()) {
 async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   if (acc.role === 'student') await dongTranCu(db, acc, now);
   const P = acc.role === 'student' ? sanitize(await hoSo(db, acc), {}, acc, now) : (body.P || {});
+  // Còn bài thầy giao chưa làm thì chưa được thi (thầy chốt 09/12/2026); phòng cả lớp thầy mở thì vẫn vào được
+  if (acc.role === 'student' && !(ph && ph.lop) && (await baiConThieu(db, acc, P, now)).length) throw loi(KHOA_TXT);
   const tier = tierOfP(P);
   let want, to = null;
   if (kind === 'promo') {
