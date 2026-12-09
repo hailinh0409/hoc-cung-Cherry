@@ -122,20 +122,19 @@ function thIdx(){show('thidx');const k=curK,items=mapItems(k),chs=items.filter(x
   if(!chs.length){$('#thIdxBody').innerHTML='<div class="tbox"><p>Khối này chưa có danh mục bài.</p></div>';return}
   const tOf=id=>{const it=items.find(x=>x.L&&x.L.id===id&&x.t);return it&&it.t};
   // lần đầu mở: chương có bài đã soạn lý thuyết mà em chưa học cùng Cherry
-  let ci=thChap[k];if(ci==null||!chs[ci]){const todo=L=>{const t=L.id&&!L.lt&&tOf(L.id);return t&&hasTheory(t)&&!thDone(t)};
+  let ci=thChap[k];if(ci==null||ci>=chs.length){const todo=L=>{const t=L.id&&!L.lt&&tOf(L.id);return t&&hasTheory(t)&&!thDone(t)};
     ci=Math.max(0,chs.findIndex(x=>currOf(k).some(L=>L.ch&&L.ch.n===x.n&&todo(L))))}
-  thChap[k]=ci;const c=chs[ci],ls=currOf(k).filter(L=>L.id&&!L.lt&&L.ch&&L.ch.n===c.n),hk2=currOf(k).findIndex(x=>x.hk);
+  thChap[k]=ci;const hk2=currOf(k).findIndex(x=>x.hk),nb=x=>currOf(k).filter(L=>L.id&&!L.lt&&L.ch&&L.ch.n===x.n);
   const firstHK2=chs.findIndex(x=>currOf(k).findIndex(y=>y.ch&&y.ch.n===x.n&&!y.id)>hk2&&hk2>=0);
   const PH={'dai-so':'Đại số','hinh-hoc':'Hình học','thong-ke':'Thống kê, xác suất'};
   const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][n]||n;
-  $('#thIdxBody').innerHTML=`<div class="thx-head"><h2>Lý thuyết lớp ${esc(k)}</h2><p>Tóm tắt lý thuyết từng bài. Học cùng Cherry ở các chặng trên bản đồ.</p></div>
-    <div class="thx-chaps" id="thxC">${chs.map((x,i)=>`${i===firstHK2&&i>0?'<span class="thx-hk">Học kì II</span>':''}<button type="button" class="thx-chap${i===ci?' on':''}" data-c="${i}" aria-label="${esc(chLab(x))}"><b>${roman(x.n)}</b><span>${currOf(k).filter(L=>L.id&&!L.lt&&L.ch&&L.ch.n===x.n).length} bài</span></button>`).join('')}</div>
-    <div class="thx-ch"><h3>${c.moi?'':'Chương '+roman(c.n)+'. '}${esc(c.title)}</h3><p>${PH[c.phan]||''} · ${ls.length} bài</p></div>
-    ${ls.map(L=>{const t=tOf(L.id),on=t&&hasTheory(t);
+  const card=L=>{const t=tOf(L.id),on=t&&hasTheory(t);
       return on?`<button type="button" class="thx-card" data-l="${esc(L.id)}">${lessonIco(L)}<span class="thx-t"><small>${soBai(L)}${thDone(t)?(soBai(L)?' · ':'')+'<i class="thx-ok">✓ đã học cùng Cherry</i>':''}</small><b>${esc(L.title)}</b></span><span class="thx-arr">›</span></button>`
-        :`<button type="button" class="thx-card off" data-off="1">${lessonIco(L,true)}<span class="thx-t"><small>${soBai(L)?soBai(L)+' · ':''}<i>Đang soạn</i></small><b>${esc(L.title)}</b></span></button>`}).join('')}`;
-  const cs=$('#thxC'),onb=cs.querySelector('.on');if(onb)cs.scrollLeft=onb.offsetLeft-cs.offsetLeft-(cs.clientWidth-onb.clientWidth)/2;
-  $$('#thIdxBody [data-c]').forEach(b=>b.onclick=()=>{sfx.tap();thChap[k]=+b.dataset.c;thIdx()});
+        :`<button type="button" class="thx-card off" data-off="1">${lessonIco(L,true)}<span class="thx-t"><small>${soBai(L)?soBai(L)+' · ':''}<i>Đang soạn</i></small><b>${esc(L.title)}</b></span></button>`};
+  // mỗi chương là một thư mục xếp dọc: chạm để mở danh sách bài, chạm lại để gập
+  $('#thIdxBody').innerHTML=`<div class="thx-head"><h2>Lý thuyết lớp ${esc(k)}</h2><p>Tóm tắt lý thuyết từng bài. Học cùng Cherry ở các chặng trên bản đồ.</p></div>
+    ${chs.map((x,i)=>{const ls=nb(x),on=i===ci;return `${i===firstHK2&&i>0?'<div class="thx-hk">Học kì II</div>':''}<div class="thx-f${on?' on':''}"><button type="button" class="thx-fh" data-c="${i}" aria-expanded="${on}"><span class="thx-fi">${roman(x.n)}</span><span class="thx-t"><small>${x.moi?'':'Chương '+roman(x.n)+' · '}${PH[x.phan]||''} · ${ls.length} bài</small><b>${esc(x.title)}</b></span><span class="thx-arr">›</span></button>${on?ls.map(card).join(''):''}</div>`}).join('')}`;
+  $$('#thIdxBody [data-c]').forEach(b=>b.onclick=()=>{sfx.tap();const i=+b.dataset.c;thChap[k]=i===ci?-1:i;thIdx();const o=$('#thIdxBody .thx-f.on');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'})});
   $$('#thIdxBody [data-l]').forEach(b=>b.onclick=()=>{sfx.tap();const t=tOf(b.dataset.l);if(t)thSummary(t,'th')});
   $$('#thIdxBody [data-off]').forEach(b=>b.onclick=()=>{sfx.tap();toast('Bài này thầy đang soạn lý thuyết, em quay lại sau nhé.')})}
 
