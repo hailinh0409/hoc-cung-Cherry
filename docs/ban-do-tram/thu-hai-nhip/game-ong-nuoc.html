@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cherry nối ống lập luận</title>
+<style>
+:root{--ink:#17324d;--green:#2fb787;--red:#ef3b55;--gold:#f2b705;--nuoc:#3a9be0;--ong:#b9c4cf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#eef6ff;overflow:hidden;user-select:none}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;background:linear-gradient(#e4f2ff,#f7fbff)}
+#bub{margin:8px 10px 0;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14.5px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.07);min-height:40px}
+#bub.ok{background:#e3f8ee}#bub.no{background:#ffe9ec}
+#de{margin:6px 12px 0;font-weight:800;font-size:14px;line-height:1.4}
+#mid{flex:1;display:flex;gap:6px;padding:4px 8px;min-height:0}
+#fig{flex:0 0 38%;display:flex;align-items:flex-start}#fig svg{width:100%}
+#ong{flex:1;display:flex;flex-direction:column;align-items:stretch;overflow:auto;padding-bottom:6px}
+.be{align-self:center;background:#2f7fe0;color:#fff;border-radius:12px 12px 6px 6px;padding:6px 10px;font-weight:900;font-size:13px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.be small{display:block;font-weight:700;opacity:.9}
+.doan{position:relative;display:flex;flex-direction:column;align-items:center}
+.cot{width:14px;height:14px;background:var(--ong);position:relative;overflow:hidden}
+.cot i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--nuoc);transition:height .35s linear}
+.o{position:relative;width:100%;min-height:42px;border-radius:12px;border:3px solid var(--ong);background:#fff;display:flex;align-items:center;justify-content:center;padding:6px 8px;font-weight:800;font-size:14px;text-align:center;overflow:hidden}
+.o .n{position:absolute;left:0;bottom:0;width:100%;height:0;background:rgba(58,155,224,.25);transition:height .45s linear}
+.o span{position:relative}
+.o.trong{border-style:dashed;color:#9aa;background:#fbfdff}
+.o.dat{cursor:pointer;border-color:#8fb6d9}
+.o.chay{border-color:var(--nuoc)}.o.chay .n{height:100%}
+.o.ri{border-color:var(--red);animation:sh .45s}
+.o .ly{display:block;font-size:11.5px;color:#7a8794;font-weight:800}
+.o .ly.hoi{color:#c2185b}
+.giot{position:absolute;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--nuoc);animation:ro .9s ease-in forwards}
+@keyframes ro{to{transform:translateY(46px);opacity:0}}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.cay{align-self:center;display:flex;flex-direction:column;align-items:center;font-weight:900;font-size:13px}
+.cay svg{width:54px;height:54px;transition:transform .5s}.cay.no svg{transform:scale(1.25)}
+#khay{background:#fffdf7;border-top:4px solid #e3d8bd;padding:8px 10px 12px;display:flex;flex-direction:column;gap:7px}
+.hoi{text-align:center;font-weight:800;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chip{border:none;border-radius:13px;padding:9px 12px;font:800 14px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:0 3px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset;cursor:pointer;touch-action:none}
+.chip.drag{position:fixed;z-index:20;pointer-events:none;transform:scale(1.05)}
+.chip.no{animation:sh .45s;background:#ffe9ec}
+.van{border:none;border-radius:16px;padding:12px;font:900 17px Nunito,system-ui,sans-serif;background:var(--nuoc);color:#fff;box-shadow:0 4px 0 #2a72a8}
+.van:disabled{opacity:.45}
+.gh{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.15}
+.gh i{display:block;width:14px;height:6px;margin-bottom:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7'%3E%3Cpath d='M1.5 6.3L7 1L12.5 6.3' fill='none' stroke='%2317324d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+#lv{display:flex;gap:4px;justify-content:flex-end;margin:5px 14px 0}
+#lv i{width:16px;height:6px;border-radius:3px;background:#c9d4e6}#lv i.on{background:var(--green)}#lv i.cur{background:var(--gold)}
+#hoa{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:10px;background:#ffb7cf;border-radius:60% 0 60% 0;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translate(40px,420px) rotate(400deg);opacity:0}}
+.over{position:absolute;inset:0;z-index:30;background:rgba(23,50,77,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:22px;padding:18px;max-width:360px;width:100%;text-align:center}
+.card h3{margin:4px 0 8px;font-size:20px}.card p{font-weight:700}
+.card .big{border:none;margin-top:12px;width:100%;border-radius:16px;padding:13px;font:900 18px Nunito,system-ui,sans-serif;background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a63}
+.stars{font-size:44px;letter-spacing:6px}.stars i{font-style:normal;color:#d9d9d9}.stars i.on{color:var(--gold)}
+</style></head><body>
+<div id="app">
+ <div id="bub"></div><div id="lv"></div>
+ <div id="de"></div>
+ <div id="mid"><div id="fig"></div><div id="ong"></div></div>
+ <div id="khay"></div>
+ <div id="hoa"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const g=s=>`<span class="gh"><i></i>${s}</span>`,MAU=['#ef3b55','#2f7fe0','#16a37a','#8e5bd0'];
+const HINH={
+ cân:{diem:{A:[110,14],B:[22,150],C:[198,150],M:[110,150]},canh:['AB','AC','BC','AM'],ph:{AB:{s:'AB'},AC:{s:'AC'},MB:{s:'MB'},MC:{s:'MC'},AM:{s:'AM'},AMB:{a:'AMB'},AMC:{a:'AMC'}}},
+ cheo:{diem:{A:[26,30],B:[194,140],C:[26,140],D:[194,30],O:[110,85]},canh:['AB','CD','AC','BD'],ph:{OA:{s:'OA'},OB:{s:'OB'},OC:{s:'OC'},OD:{s:'OD'},AOC:{a:'AOC'},BOD:{a:'BOD'},OAC:{a:'OAC'},OBD:{a:'OBD'},AC:{s:'AC'},BD:{s:'BD'}}},
+ tg:{diem:{A:[50,26],B:[200,26],C:[176,140],D:[26,140]},canh:['AB','BC','CD','DA','BD'],ph:{AB:{s:'AB'},CD:{s:'CD'},AD:{s:'AD'},CB:{s:'CB'},BD:{s:'BD'},ABD:{a:'ABD'},CDB:{a:'CDB'}}}
+};
+/* mỗi bài: be = giả thiết, buoc = các đoạn ống theo thứ tự, kl = kết luận; nhieu = thẻ gây nhiễu kèm lời giải thích */
+const BAI=[
+ {h:'cân',de:'Cho ΔABC có AB = AC, M là trung điểm của BC. Chứng minh AM ⊥ BC.',be:'AB = AC, MB = MC',
+  buoc:[{t:'ΔABM = ΔACM (c.c.c)',p:[['AB','AC'],['MB','MC'],['AM']]},{t:`${g('AMB')} = ${g('AMC')}`,ly:'hai góc tương ứng',p:[['AMB','AMC']]},{t:`${g('AMB')} + ${g('AMC')} = 180°`,ly:'hai góc kề bù'},{t:`${g('AMB')} = ${g('AMC')} = 90°`}],
+  kl:'AM ⊥ BC',trong:[1,2],nhieu:[{t:'ΔABM = ΔACM (g.c.g)',loi:'Ta có ba cặp cạnh bằng nhau, chưa có cặp góc nào: là c.c.c.'}]},
+ {h:'cheo',de:'Hai đoạn AB và CD cắt nhau tại O, O là trung điểm của mỗi đoạn. Chứng minh AC ∥ BD.',be:'OA = OB, OC = OD',
+  buoc:[{t:'ΔAOC = ΔBOD (c.g.c)',p:[['OA','OB'],['AOC','BOD'],['OC','OD']]},{t:`${g('OAC')} = ${g('OBD')}`,ly:'hai góc tương ứng',p:[['OAC','OBD']]},{t:`${g('OAC')}, ${g('OBD')} ở vị trí so le trong`}],
+  kl:'AC ∥ BD',trong:[0,1,2],nhieu:[{t:`${g('OAC')} = ${g('ODB')}`,loi:'A ứng với B, C ứng với D: góc tương ứng của OAC là OBD.'}]},
+ {h:'tg',de:'Cho tứ giác ABCD có AB = CD và AD = BC. Chứng minh AB ∥ CD.',be:'AB = CD, AD = BC',
+  buoc:[{t:'ΔABD = ΔCDB (c.c.c)',p:[['AB','CD'],['AD','CB'],['BD']]},{t:`${g('ABD')} = ${g('CDB')}`,ly:'hai góc tương ứng',p:[['ABD','CDB']]},{t:`${g('ABD')}, ${g('CDB')} ở vị trí so le trong`}],
+  kl:'AB ∥ CD',trong:[0,1,2],nhieu:[{t:'ΔABD = ΔCBD (c.c.c)',loi:'Viết sai thứ tự đỉnh: A ứng với C, B ứng với D, D ứng với B.'},{t:`${g('ABD')} = ${g('CBD')}`,loi:'Hai góc này đều ở đỉnh B, không phải cặp tương ứng.'}]},
+ {h:'cân',de:'Cho ΔABC có AB = AC, M là trung điểm của BC. Chứng minh AM ⊥ BC. Lần này hãy chọn lí do ở mỗi khớp nối.',be:'AB = AC, MB = MC',
+  buoc:[{t:'ΔABM = ΔACM',ly:'c.c.c',p:[['AB','AC'],['MB','MC'],['AM']]},{t:`${g('AMB')} = ${g('AMC')}`,ly:'hai góc tương ứng',p:[['AMB','AMC']]},{t:`${g('AMB')} + ${g('AMC')} = 180°`,ly:'hai góc kề bù'},{t:`${g('AMB')} = ${g('AMC')} = 90°`,ly:'chia đôi 180°'}],
+  kl:'AM ⊥ BC',lydo:1}
+];
+const LYDO=['c.c.c','c.g.c','hai góc tương ứng','hai góc kề bù','hai góc đối đỉnh','chia đôi 180°'];
+let S={b:0,sao:0,loi:0},O;
+/* ---- hình ---- */
+function veHinh(to){const B=BAI[S.b],Hh=HINH[B.h],P=Hh.diem;let h='<svg viewBox="0 0 220 170">';
+ for(const [k,v] of Object.entries(to)){const ph=Hh.ph[k];if(!ph)continue;const c=MAU[v%4];
+  if(ph.s){const [p,q]=[P[ph.s[0]],P[ph.s[1]]];h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="7" stroke-linecap="round" opacity=".4"/>`;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),nx=-dy/L*6,ny=dx/L*6;for(let i=0;i<=v%3;i++){const o=(i-(v%3)/2)*4;h+=`<line x1="${mx+dx/L*o-nx}" y1="${my+dy/L*o-ny}" x2="${mx+dx/L*o+nx}" y2="${my+dy/L*o+ny}" stroke="${c}" stroke-width="2.2"/>`}}
+  if(ph.a){const [p,v0,q]=[P[ph.a[0]],P[ph.a[1]],P[ph.a[2]]],a1=Math.atan2(p[1]-v0[1],p[0]-v0[0]),a2=Math.atan2(q[1]-v0[1],q[0]-v0[0]);let d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;const r=14;h+=`<path d="M${v0[0]} ${v0[1]}L${v0[0]+r*Math.cos(a1)} ${v0[1]+r*Math.sin(a1)}A${r} ${r} 0 0 ${d>0?1:0} ${v0[0]+r*Math.cos(a1+d)} ${v0[1]+r*Math.sin(a1+d)}Z" fill="${c}" opacity=".45"/>`}}
+ for(const s of Hh.canh){const [p,q]=[P[s[0]],P[s[1]]];h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#17324d" stroke-width="1.8"/>`}
+ const ks=Object.keys(P),cx=ks.reduce((a,k)=>a+P[k][0],0)/ks.length,cy=ks.reduce((a,k)=>a+P[k][1],0)/ks.length;
+ for(const k of ks){const p=P[k],dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#17324d"/><text x="${p[0]+dx/L*11}" y="${p[1]+dy/L*11+5}" text-anchor="middle" font-weight="900" font-size="13" fill="#17324d">${k}</text>`}
+ if(O&&O.vuong){const M=P.M;h+=`<path d="M${M[0]-10} ${M[1]}V${M[1]-10}H${M[0]}" fill="none" stroke="#e0a400" stroke-width="2.4"/>`}
+ $('#fig').innerHTML=h+'</svg>'}
+/* ---- ống ---- */
+function batDau(){const B=BAI[S.b];O={dat:B.buoc.map((b,i)=>B.lydo||!B.trong.includes(i)?b:null),ly:B.buoc.map(()=>null),to:{},vuong:false,loi0:S.loi};
+ $('#de').textContent=B.de;veHinh({});lv();veOng();
+ noi(B.lydo?'Các đoạn ống đã đặt sẵn. Mỗi khớp nối cần một lí do đúng thì nước mới qua được.':S.b===0?'Nước chảy từ bể giả thiết. Đặt các đoạn ống còn thiếu theo đúng thứ tự, rồi mở van cho nước chảy tới cây!':'Đặt đoạn ống còn thiếu, rồi mở van nhé.');veKhay()}
+function veOng(){const B=BAI[S.b];let h=`<div class="be">Bể giả thiết<small>${B.be}</small></div>`;
+ B.buoc.forEach((b,i)=>{const d=O.dat[i],ly=B.lydo?(O.ly[i]?`<span class="ly">(${O.ly[i]})</span>`:`<span class="ly hoi">(vì sao?)</span>`):(d&&d.ly?`<span class="ly">(${d.ly})</span>`:'');
+  h+=`<div class="doan"><div class="cot" id="c${i}"><i></i></div></div><div class="o ${d?(B.trong&&B.trong.includes(i)?'dat':''):'trong'}" id="o${i}" data-i="${i}"><div class="n"></div><span>${d?d.t+ly:'Thả đoạn ống vào đây'}</span></div>`});
+ h+=`<div class="doan"><div class="cot" id="c${B.buoc.length}"><i></i></div></div><div class="cay" id="cay"><svg viewBox="0 0 60 60"><rect x="27" y="34" width="6" height="24" fill="#8b5a3c"/><circle cx="30" cy="26" r="${O.xong?22:14}" fill="${O.xong?'#ffb7cf':'#9bd17a'}"/></svg>${B.kl}</div>`;
+ $('#ong').innerHTML=h;
+ $('#ong').querySelectorAll('.o.dat').forEach(el=>el.onclick=()=>{if(O.chay)return;O.dat[+el.dataset.i]=null;veOng();veKhay()})}
+function veKhay(){const B=BAI[S.b];
+ if(B.lydo){const i=O.ly.findIndex(x=>!x);if(i<0)return $('#khay').innerHTML=`<button class="van" id="van">💧 Mở van</button>`,$('#van').onclick=moVan;
+  $('#khay').innerHTML=`<div class="hoi">Khớp nối số ${i+1}: vì sao có “${B.buoc[i].t}”?</div><div class="chips">${mix(LYDO).map(t=>`<button class="chip">${t}</button>`).join('')}</div>`;
+  $('#khay').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.textContent===B.buoc[i].ly){O.ly[i]=c.textContent;veOng();noi(pick(['Khớp nối chắc rồi!','Đúng lí do!','Chuẩn!']),'ok');veKhay()}else{S.loi++;c.classList.remove('no');void c.offsetWidth;c.classList.add('no');noi(['Ba cặp bằng nhau đều là cạnh.','Hai tam giác bằng nhau thì các góc ở vị trí tương ứng bằng nhau.','Hai góc chung một cạnh, hai cạnh còn lại nằm trên một đường thẳng: kề bù.','Hai góc bằng nhau mà cộng lại 180° thì mỗi góc là một nửa.'][i],'no')}});return}
+ const dung=B.buoc.filter((b,i)=>B.trong.includes(i)&&!O.dat.includes(b)),the=mix([...dung,...B.nhieu.filter(n=>!O.dat.includes(n))]);
+ $('#khay').innerHTML=`<div class="hoi">${dung.length?'Kéo đoạn ống vào chỗ trống (hoặc chạm để đặt):':'Đủ ống rồi!'}</div><div class="chips">${the.map((t,k)=>`<div class="chip" data-k="${k}">${t.t}</div>`).join('')}</div><button class="van" id="van" ${O.dat.includes(null)?'disabled':''}>💧 Mở van</button>`;
+ $('#khay').querySelectorAll('.chip').forEach(c=>keo(c,the[+c.dataset.k]));$('#van').onclick=moVan}
+function datVao(i,the){if(i<0||O.dat[i])i=O.dat.indexOf(null);if(i<0)return;O.dat[i]=the;veOng();veKhay();noi('Đặt xong thì mở van để kiểm tra nhé.')}
+function keo(el,the){el.onpointerdown=e=>{e.preventDefault();const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let mv=false;const c=el.cloneNode(true);c.classList.add('drag');c.style.left=r.left+'px';c.style.top=r.top+'px';
+ const m=ev=>{if(!mv&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!mv){mv=true;document.body.appendChild(c);el.style.opacity=.3}c.style.left=ev.clientX-dx+'px';c.style.top=ev.clientY-dy+'px'};
+ const u=ev=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);if(!mv)return datVao(-1,the);c.remove();el.style.opacity=1;let hit=-1;$('#ong').querySelectorAll('.o.trong').forEach(o=>{const q=o.getBoundingClientRect();if(ev.clientX>q.left-10&&ev.clientX<q.right+10&&ev.clientY>q.top-16&&ev.clientY<q.bottom+16)hit=+o.dataset.i});if(hit>=0)datVao(hit,the);else noi('Thả đoạn ống vào ô gạch đứt nhé.')};
+ addEventListener('pointermove',m);addEventListener('pointerup',u)}}
+const ngu=ms=>new Promise(r=>setTimeout(r,ms));
+async function moVan(){const B=BAI[S.b];if(O.chay)return;O.chay=true;$('#van')&&($('#van').disabled=true);let to={},k=0;
+ for(let i=0;i<=B.buoc.length;i++){$('#c'+i+' i').style.height='100%';await ngu(350);if(i===B.buoc.length)break;
+  const o=$('#o'+i),d=O.dat[i];if(d!==B.buoc[i]){o.classList.add('ri');for(let t=0;t<6;t++){const gi=document.createElement('i');gi.className='giot';gi.style.left=(20+Math.random()*60)+'%';gi.style.top='60%';gi.style.animationDelay=t*.12+'s';o.appendChild(gi)}S.loi++;noi('Ống bị rò ở đoạn này! '+(d.loi||'Đoạn này đặt chưa đúng chỗ: thử đổi thứ tự.')+' Chạm vào đoạn sai để lấy ra.','no');await ngu(900);O.chay=false;veOng();$('#o'+i).classList.add('ri');veKhay();return}
+  o.classList.add('chay');(B.buoc[i].p||[]).forEach(cp=>{cp.forEach(x=>to[x]=k);k++});veHinh(to);await ngu(450)}
+ if(B.h==='cân')O.vuong=true;O.xong=true;veHinh(to);veOng();B.buoc.forEach((_,i)=>$('#o'+i).classList.add('chay'));$('#c'+B.buoc.length+' i').style.height='100%';hoa(22);noi('Nước chảy tới cây rồi! Hoa anh đào nở! Lập luận của bạn liền mạch từ giả thiết tới kết luận.','ok');$('#khay').innerHTML='';await ngu(2200);xong()}
+function xong(){if(S.loi===O.loi0)S.sao++;S.b++;S.b<BAI.length?batDau():ket()}
+function noi(t,c=''){$('#bub').className=c;$('#bub').innerHTML=t}
+function hoa(n){for(let k=0;k<n;k++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*.6+'s';$('#hoa').appendChild(p);setTimeout(()=>p.remove(),2600)}}
+function lv(){$('#lv').innerHTML=BAI.map((_,k)=>`<i class="${k<S.b?'on':k===S.b?'cur':''}"></i>`).join('')}
+function ket(){lv();hoa(30);const sao=S.sao>=4?3:S.sao>=2?2:1;noi('Xong cả 4 đường ống!','ok');$('#khay').innerHTML='';const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="card"><div class="stars">${[0,1,2].map(k=>`<i class="${k<sao?'on':''}">★</i>`).join('')}</div><h3>${sao===3?'Tuyệt vời!':'Làm tốt lắm!'}</h3><p>Chứng minh là một đường ống liền: mỗi bước dựa vào bước trước, từ giả thiết chảy tới kết luận.</p><button class="big" onclick="location.reload()">Chơi lại</button></div>`;$('#app').appendChild(o)}
+batDau();
+</script></body></html>
