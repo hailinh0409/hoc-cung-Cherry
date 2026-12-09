@@ -7,7 +7,7 @@ const sinhTim=()=>{const L=[...mix(BS).slice(0,2).map(x=>[x,0]),[pick(BD)[0],1]]
 const DAY=[
  {pha:0,f:()=>dien([['5 + 3 · 2 = [0]']],[11],{hoi:'Nhớ lại: tính đúng thứ tự.',kiem:kSo(11,[[16,'Nhân trước, cộng sau.']]),khen:'Đúng!',ly:'11.'})},
  {pha:1,f:()=>({loai:'chon',hoi:'Chu vi hình chữ nhật dài 5 cm, rộng 3 cm là 2 · (5 + 3). Nếu chiều rộng chưa biết, gọi là a, thì chu vi viết thế nào?',opts:['2 · (5 + a)','2 · (5 + 3)','5 + a'],sai:['','Chiều rộng đã đổi thành a.','Thiếu nhân 2.'],khen:'Đúng! Biểu thức có chữ a gọi là **biểu thức đại số**; a là **biến**.',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hoi:'2 · (5 + 3) là biểu thức gì?',opts:['Biểu thức số','Biểu thức đại số'],sai:['','Không có chữ nào.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Biểu thức 2 · (5 + 3) có chứa chữ nào không, hay chỉ có số và phép tính?',opts:['Chỉ có số và phép tính','Có chứa chữ'],sai:['','Nhìn lại: không có chữ nào.'],khen:'Đúng! Biểu thức chỉ gồm số và phép tính gọi là **biểu thức số**. Biểu thức có chứa chữ (như 2 · (5 + a)) gọi là **biểu thức đại số**.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Chữ trong biểu thức đại số gọi là',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['biến','hằng số','hệ số'],sai:['','Hằng số là số cố định.','Hệ số là số đứng trước biến.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:()=>({loai:'chon',hoi:'Cherry đọc biểu thức 3y² − y + 4: "Có chữ y không? Có." Vậy?',opts:['Biểu thức đại số, biến y','Biểu thức số','Biểu thức đại số, biến 3'],sai:['','Có chữ y.','3 là số.'],khen:'Đúng!',ly:QT})},
  {pha:4,f:sinhLoai},

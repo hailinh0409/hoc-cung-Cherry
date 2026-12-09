@@ -379,8 +379,8 @@ const sinhVT=()=>{const c=R(0,2),Q=[['nhọn','Nằm bên trong tam giác',['N�
  return{loai:'chon',hoi:`ΔABC ${Q[0]}. Trực tâm của tam giác ở đâu?`,opts:[Q[1],...Q[2]],sai:['','Thử hình dung ba đường cao.','Thử hình dung ba đường cao.'],khen:'Đúng!',ly:'Tam giác nhọn: trực tâm ở trong; vuông: trùng đỉnh góc vuông; tù: ở ngoài.'}};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: khoảng cách từ A tới đường thẳng BC là độ dài đoạn nào?',opts:['Đoạn vuông góc từ A tới BC','AB','AC'],sai:['','AB là đường xiên.','AC là đường xiên.'],khen:'Đúng!',ly:'Đoạn vuông góc.'})},
- {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['dc','A','D']]}),hoi:'AD vuông góc với BC tại D. AD gọi là gì của ΔABC?',opts:['Đường cao','Trung tuyến','Phân giác'],sai:['','D không phải trung điểm.','AD không chia đôi góc.'],khen:'Đúng!',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hinh:hinhH(),hoi:'Vẽ đủ ba đường cao: chúng cùng đi qua H. H gọi là?',opts:['Trực tâm','Trọng tâm','Trung điểm'],sai:['','Trọng tâm là giao ba trung tuyến.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['dc','A','D']]}),hoi:'Từ đỉnh A kẻ đoạn AD tới BC. Nhìn kí hiệu tại D: AD và BC thế nào?',opts:['Vuông góc với nhau','Song song','D là trung điểm BC'],sai:['','AD cắt BC.','Không có hai gạch bằng nhau.'],khen:'Đúng! Đoạn vuông góc kẻ từ một đỉnh tới đường thẳng chứa cạnh đối diện gọi là **đường cao** của tam giác.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:hinhH(),hoi:'Vẽ đủ ba đường cao AD, BE, CF. Ba đường này có điểm chung không?',opts:['Có, cùng đi qua một điểm H','Không, cắt nhau tại ba điểm','Chỉ hai đường cắt nhau'],sai:['','Nhìn kĩ hình: cả ba đi qua H.','Nhìn kĩ hình: cả ba đi qua H.'],khen:'Đúng! Điểm H chung của ba đường cao gọi là **trực tâm**.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Giao điểm ba đường cao là',' của tam giác.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['trực tâm','trọng tâm','tâm cách đều ba cạnh'],sai:['','Đó là của trung tuyến.','Đó là của phân giác.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhGoc},
  {pha:4,f:sinhNhan},

@@ -6,7 +6,7 @@ const sinhDai=()=>{const a=R(3,9),b=R(3,9),c=Math.ceil(Math.hypot(a,b))+R(0,2);c
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: tam giác vuông là tam giác có?',opts:['Một góc vuông','Ba góc nhọn','Một góc tù'],sai:['','Đó là tam giác nhọn.','Đó là tam giác tù.'],khen:'Đúng!',ly:'Một góc 90°.'})},
  {pha:1,f:()=>{const h=motV({ten:'ABC',gB:50});return{loai:'chon',hinh:h.hinh,hoi:'ΔABC vuông tại A. Cạnh nào **không** chạm góc vuông?',opts:['BC','AB','AC'],sai:['','AB đi qua A.','AC đi qua A.'],khen:'Đúng! BC đối diện góc vuông: đó là **cạnh huyền**.',ly:QT}}},
- {pha:1,f:()=>{const h=motV({ten:'ABC',gB:50});return{loai:'chon',hinh:h.hinh,hoi:'Hai cạnh AB, AC tạo nên góc vuông. Gọi chúng là gì?',opts:['Hai cạnh góc vuông','Hai cạnh huyền','Hai cạnh đáy'],sai:['','Chỉ có một cạnh huyền.','Không gọi như vậy.'],khen:'Đúng!',ly:QT}}},
+ {pha:1,f:()=>{const h=motV({ten:'ABC',gB:50});return{loai:'chon',hinh:h.hinh,hoi:'Tam giác vuông tại A. Góc vuông «A» được tạo bởi hai cạnh nào?',opts:['AB và AC','AB và BC','BC và AC'],sai:['','BC không đi qua A.','BC không đi qua A.'],khen:'Đúng! AB, AC gọi là **hai cạnh góc vuông**.',ly:QT}}},
  {pha:1,f:()=>({loai:'chon',hoi:'Cạnh huyền so với hai cạnh góc vuông thì sao?',opts:['Dài nhất','Ngắn nhất','Bằng một cạnh góc vuông'],sai:['','Đối diện góc lớn nhất là cạnh lớn nhất.','Luôn dài hơn.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Cạnh đối diện góc vuông gọi là cạnh',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['huyền','đáy','bên'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:()=>({loai:'chon',hoi:'Cherry: "ΔMNP vuông tại N. Bỏ chữ N khỏi tên, còn lại MP". Vậy cạnh huyền là?',opts:['MP','MN','NP'],sai:['','MN đi qua N.','NP đi qua N.'],khen:'Đúng!',ly:QT})},

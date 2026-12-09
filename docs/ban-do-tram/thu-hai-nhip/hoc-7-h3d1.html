@@ -381,7 +381,7 @@ const sinhDS=()=>{const {T,ten,con}=tenTG(),m=con[0],k=pick([0,1]);const D=[`${t
  return{loai:'chon',hinh:veDB({P:TAS[2],ten,duong:[['tt','A',m]]}),hoi:`${ten.A}${m} là trung tuyến của Δ${T}. Điều nào **luôn đúng**?`,opts:[pick(D),...S],sai:['','Không phải lúc nào cũng đúng (nhìn hình).','Không phải lúc nào cũng đúng (nhìn hình).'],khen:'Đúng!',ly:QT}};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: M là trung điểm của đoạn BC dài 10 cm. BM dài bao nhiêu?',opts:['5 cm','10 cm','20 cm'],sai:['','Trung điểm chia đôi.','Chưa đúng.'],khen:'Đúng!',ly:'BM = MC = 5 cm.'})},
- {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['tt','A','M']]}),hoi:'AM nối đỉnh A với trung điểm M của cạnh đối diện BC. AM gọi là?',opts:['Đường trung tuyến','Đường cao','Đường phân giác'],sai:['','AM không vuông góc BC.','AM không chia đôi góc A.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['tt','A','M']]}),hoi:'Nhìn kí hiệu trên BC: điểm M ở vị trí nào?',opts:['Trung điểm của BC','Gần B hơn','Chân đường vuông góc từ A'],sai:['','BM và MC có cùng kí hiệu gạch.','Không có kí hiệu góc vuông.'],khen:'Đúng! Đoạn AM nối đỉnh A với trung điểm cạnh đối diện gọi là **đường trung tuyến**.',ly:QT})},
  {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['tt','A','M'],['tt','B','N'],['tt','C','P']]}),hoi:'Một tam giác có bao nhiêu đường trung tuyến?',opts:['3','1','6'],sai:['','Mỗi đỉnh có một.','Mỗi đỉnh chỉ một.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Đường trung tuyến nối một đỉnh với',' của cạnh đối diện.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['trung điểm','chân đường vuông góc','một điểm bất kì'],sai:['','Đó là đường cao.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhTD},

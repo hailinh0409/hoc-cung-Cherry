@@ -380,7 +380,7 @@ const sinhTiSo=()=>{const c=R(0,2),Q=[['AG : AM','2 : 3',['1 : 3','2 : 1']],['GM
 const sinhGoi=()=>({loai:'chon',hoi:pick(['Giao điểm của ba đường trung tuyến gọi là?','Ba đường trung tuyến của tam giác cắt nhau tại điểm gọi là?']),opts:['Trọng tâm','Trực tâm','Trung điểm'],sai:['','Trực tâm là giao ba đường cao.','Trung điểm là của một đoạn.'],khen:'Đúng!',ly:QT});
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hinh:veDB({duong:[['tt','A','M']]}),hoi:'Nhớ lại: AM là đường gì của ΔABC?',opts:['Trung tuyến','Đường cao','Phân giác'],sai:['','Không vuông góc.','Không chia đôi góc.'],khen:'Đúng!',ly:'M là trung điểm BC.'})},
- {pha:1,f:()=>({loai:'chon',hinh:hinhG({A:'A',B:'B',C:'C'}),hoi:'Vẽ đủ ba trung tuyến: chúng cùng đi qua một điểm G. G gọi là?',opts:['Trọng tâm','Trực tâm','Trung điểm'],sai:['','Đó là giao ba đường cao.','Trung điểm là của một đoạn.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:hinhG({A:'A',B:'B',C:'C'}),hoi:'Vẽ đủ ba trung tuyến của ΔABC. Ba đường này có điểm chung không?',opts:['Có, cùng đi qua một điểm G','Không, cắt nhau tại ba điểm','Chỉ hai đường cắt nhau'],sai:['','Nhìn kĩ hình: cả ba đi qua G.','Nhìn kĩ hình: cả ba đi qua G.'],khen:'Đúng! Điểm G chung của ba trung tuyến gọi là **trọng tâm**.',ly:QT})},
  {pha:1,f:()=>dien([['AG = [0] cm']],[6],{hinh:hinhG({A:'A',B:'B',C:'C'}),hoi:'Đo được AM = 9 cm. Chia AM thành 3 phần bằng nhau, AG chiếm 2 phần. AG = ?',kiem:kSo(6,[[3,'Đó là GM (1 phần).']]),khen:'Đúng! GM = 3 cm.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Trọng tâm cách mỗi đỉnh',' độ dài trung tuyến qua đỉnh đó.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['hai phần ba','một phần ba','một nửa'],sai:['','Đó là GM.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhAG},

@@ -5,7 +5,7 @@ const sinhXayRa=()=>{const k=R(1,6),b=pick([['Gieo được số chẵn',x=>x%2=
 const sinhDem=()=>{const b=pick([['số chẵn',[2,4,6]],['số lớn hơn 4',[5,6]],['số nguyên tố',[2,3,5]],['số chia hết cho 3',[3,6]]]);return dien([['Số kết quả: [0]']],[b[1].length],{hoi:`Gieo xúc xắc. Có bao nhiêu kết quả làm biến cố "Gieo được ${b[0]}" xảy ra?`,kiem:kSo(b[1].length,[]),khen:'Đúng!',ly:b[1].join(', ')+'.'})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Gieo một con xúc xắc 6 mặt. Có thể ra bao nhiêu kết quả?',opts:['6','2','12'],sai:['','Xúc xắc có 6 mặt.','Không phải.'],khen:'Đúng!',ly:'1, 2, 3, 4, 5, 6.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Gieo xúc xắc là một **phép thử**. Sự kiện "gieo được số chẵn" có lúc xảy ra, có lúc không. Gọi sự kiện đó là gì?',opts:['Biến cố','Kết quả chắc chắn','Phép tính'],sai:['','Có lúc không xảy ra.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'Gieo một con xúc xắc. Trước khi gieo, em có biết chắc sự kiện "gieo được số chẵn" sẽ xảy ra không?',opts:['Không biết trước: có lúc xảy ra, có lúc không','Chắc chắn xảy ra','Chắc chắn không xảy ra'],sai:['','Gieo được 3 thì sao?','Gieo được 2 thì sao?'],khen:'Đúng! Việc gieo xúc xắc gọi là một **phép thử**; sự kiện như "gieo được số chẵn" gọi là một **biến cố**.',ly:QT})},
  {pha:1,f:()=>({loai:'chon',hoi:'Gieo được 3 chấm. Biến cố "gieo được số chẵn" có xảy ra không?',opts:['Không','Có'],sai:['','3 là số lẻ.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Sự kiện có thể xảy ra hay không tùy kết quả phép thử gọi là',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['biến cố','phép thử','xác suất'],sai:['','Phép thử là hành động.','Xác suất là con số.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhDem},

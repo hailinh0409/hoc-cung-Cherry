@@ -8,8 +8,8 @@ const sinhDS=()=>{const t=hinhNg(),{A,H,B,C}=t,L=[[`${A}${H} là đường vuôn
  return{loai:'chon',hinh:t.hinh,hoi:`${A}${H} ⊥ d tại ${H}. Câu nào **${k?'đúng':'sai'}**?`,opts:[D[0][0],S[0][0],S[1][0]],sai:['',`Câu này ${k?'sai':'đúng'}.`,`Câu này ${k?'sai':'đúng'}.`],khen:'Đúng!',ly:QT}};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: hai đường thẳng vuông góc tạo thành góc bao nhiêu độ?',opts:['90°','180°','45°'],sai:['','180° là góc bẹt.','Chưa đúng.'],khen:'Đúng!',ly:'Góc vuông 90°.'})},
- {pha:1,f:()=>({loai:'chon',hinh:veVX({ax:120,diem:[['B',230]]}),hoi:'Từ điểm A kẻ AH vuông góc với d. Đoạn AH gọi là gì?',opts:['Đường vuông góc','Đường xiên','Hình chiếu'],sai:['','AH vuông góc với d.','Hình chiếu nằm trên d.'],khen:'Đúng!',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hinh:veVX({ax:120,diem:[['B',230]]}),hoi:'Còn AB (không vuông góc với d) gọi là gì?',opts:['Đường xiên','Đường vuông góc','Đường trung trực'],sai:['','AB không vuông góc với d.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:veVX({ax:120,diem:[['B',230]]}),hoi:'Từ điểm A nối tới d hai đoạn AH và AB. Đoạn nào tạo với d một góc vuông?',opts:['AH','AB','Cả hai'],sai:['','Nhìn kí hiệu góc vuông tại H.','Chỉ có một đoạn có kí hiệu góc vuông.'],khen:'Đúng! AH gọi là **đường vuông góc** kẻ từ A tới d; H là **chân đường vuông góc**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:veVX({ax:120,diem:[['B',230]]}),hoi:'Còn đoạn AB nằm thế nào so với d?',opts:['Nghiêng, không vuông góc với d','Vuông góc với d','Song song với d'],sai:['','Không có kí hiệu góc vuông tại B.','AB cắt d tại B.'],khen:'Đúng! AB gọi là **đường xiên**; đoạn HB trên d gọi là **hình chiếu** của AB.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Đoạn HB nằm trên d gọi là',' của đường xiên AB.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['hình chiếu','đường vuông góc','khoảng cách'],sai:['','AH mới là đường vuông góc.','Chưa đúng.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhGoi},
  {pha:4,f:sinhGoi},

@@ -6,7 +6,7 @@ const sinhBa=()=>{let b,c;do{b=R(35,80);c=R(30,80)}while((180-b-c)%2||180-b-c<30
 const sinhNhan=()=>{const {T,ten,con}=tenTG(),[k1,k2]=mix(['A','B','C']).slice(0,2),[d,m]=con;return{loai:'chon',hinh:veDB({P:pick(TAS),ten,duong:[['pg',k1,d],['tt',k2,m]]}),hoi:`Trên hình Δ${T}, đoạn nào là **đường phân giác**?`,opts:[ten[k1]+d,ten[k2]+m,ten[k1]+ten[k2]],sai:['',ten[k2]+m+' là trung tuyến.','Đó là một cạnh.'],khen:'Đúng!',ly:QT}};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: tia Ot là phân giác của «xOy» = 80°. «xOt» bằng?',opts:['40°','80°','160°'],sai:['','Phải chia đôi.','Chưa đúng.'],khen:'Đúng!',ly:'Chia đôi góc.'})},
- {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['pg','A','D']]}),hoi:'AD chia «BAC» thành hai góc bằng nhau, D nằm trên BC. AD gọi là?',opts:['Đường phân giác','Trung tuyến','Đường cao'],sai:['','D không phải trung điểm.','AD không vuông góc BC.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['pg','A','D']]}),hoi:'Nhìn hai cung đánh dấu ở đỉnh A. Hai góc «BAD» và «DAC» thế nào?',opts:['Bằng nhau','«BAD» lớn hơn','«DAC» lớn hơn'],sai:['','Hai cung có cùng kí hiệu.','Hai cung có cùng kí hiệu.'],khen:'Đúng! AD chia đôi góc A và cắt BC tại D. Đoạn AD gọi là **đường phân giác** của tam giác.',ly:QT})},
  {pha:1,f:()=>({loai:'chon',hinh:veDB({duong:[['pg','A'],['pg','B'],['pg','C']]}),hoi:'Mỗi góc của tam giác có một phân giác. Tam giác có mấy đường phân giác?',opts:['3','2','6'],sai:['','Có ba góc.','Mỗi góc một.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Đường phân giác',' góc ở đỉnh của tam giác.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['chia đôi','vuông góc với','gấp đôi'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhNua},

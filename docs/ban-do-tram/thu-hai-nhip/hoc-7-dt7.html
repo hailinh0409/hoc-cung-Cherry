@@ -347,7 +347,7 @@ const sinhGT=()=>{const c=[1,hs(),hs()],x=pick([-2,-1,1,2,3]);return dien([[`P($
 const sinhTim=()=>{const r=pick([-4,-3,-2,2,3,4,5]),a=pick([1,2,3]),b=-a*r;return dien([['Nghiệm x = [0]']],[r],{hoi:`Tìm nghiệm của ${da([a,b])}.`,kiem:kSo(r,[[-r,'Xem lại dấu: '+a+'x = '+(-b)+'.']]),khen:'Đúng!',ly:`${da([a,b])} = 0 nên x = ${r}.`})};
 const DAY=[
  {pha:0,f:()=>dien([['2 · 3 − 6 = [0]']],[0],{hoi:'Nhớ lại: tính giá trị của 2x − 6 khi x = 3.',kiem:kSo(0,[]),khen:'Đúng! Giá trị bằng 0.',ly:'0.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Thay x = 3 vào P(x) = 2x − 6 được 0. Ta nói 3 là gì của P(x)?',opts:['Một nghiệm','Hệ số','Bậc'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hoi:'P(x) = 2x − 6. Tính P(3): giá trị bằng bao nhiêu?',opts:['0','3','−6'],sai:['','Tính 2 · 3 − 6.','Tính 2 · 3 − 6.'],khen:'Đúng! P(3) = 0. Số làm cho đa thức có giá trị 0 gọi là một **nghiệm** của đa thức: 3 là nghiệm của P(x).',ly:QT})},
  {pha:1,f:()=>dien([['P(1) = [0]']],[-4],{hoi:'Với P(x) = 2x − 6, thay x = 1. 1 có phải nghiệm không?',kiem:kSo(-4,[]),khen:'Đúng! P(1) = −4 ≠ 0 nên 1 không phải nghiệm.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['a là nghiệm của P(x) khi P(a) =',' .'],hoi:'Gọi tên điều kiện. Điền chỗ trống.',opts:['0','1','a'],sai:['','Phải bằng 0.','Phải bằng 0.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:()=>({loai:'chon',hoi:'Cherry kiểm tra x = −1 với P(x) = x² − 1: (−1)² − 1 = 0. Kết luận?',opts:['−1 là nghiệm','−1 không là nghiệm','Chưa biết'],sai:['','P(−1) = 0.','Đã tính xong.'],khen:'Đúng! (1 cũng là nghiệm.)',ly:QT})},
