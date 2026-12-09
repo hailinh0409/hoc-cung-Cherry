@@ -1,0 +1,5 @@
+them=r"""const sinhKhay=()=>{const b=bon();return{loai:'khay',hoi:`Tính ${b.de}. Kéo các số **cùng mẫu** vào cùng một nhóm.`,nhom:['Nhóm mẫu '+b.q,'Nhóm mẫu '+b.r],the:mix([[vt(b.a1),0],[vt(b.a2),0],[vt(b.b1),1],[vt(b.b2),1]]),meo:'Nhìn mẫu số: cùng mẫu thì cộng nhanh.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const b=bon();return{loai:'sx',hoi:'Xếp các bước tính hợp lí theo đúng thứ tự.',the:[b.de,`= (${vt(b.a1)} + ${sp(b.a2)}) + (${vt(b.b1)} + ${sp(b.b2)})`,`= ${am(b.k1)} + ${sp(F(b.k2,1))}`,`= ${am(b.kq)}`],meo:'Nhóm các số cùng mẫu → tính từng nhóm → cộng lại.',khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Tính hợp lí',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Đổi chỗ, nhóm các số **cùng mẫu** hoặc **đối nhau** (tổng bằng 0).\\n• Phân phối: a · b + a · c = a · (b + c).\\nChẳng hạn: {2/3} · 5 + {2/3} · 1 = {2/3} · 6 = 4.'})}"
+lam('1-hl',them,[0,1,2,3,4,5,the,6,'{pha:4,f:sinhKhay}',7,8,'{pha:4,f:sinhSx}',9,10],'{pha:5,f:sinhKhay},{pha:5,f:sinhBon}','{pha:6,f:sinhBon},{pha:6,f:sinhSx},{pha:6,f:sinhPP},{pha:6,f:sinhKhay}')

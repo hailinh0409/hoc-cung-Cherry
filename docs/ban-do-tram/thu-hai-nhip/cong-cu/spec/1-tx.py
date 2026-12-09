@@ -1,0 +1,6 @@
+them=r"""const sinhDoiDau=()=>{const T=[];for(let i=0;i<4;i++){const a=PSD(),c=PSD(),s=i%2?'+':'−';T.push([`x ${s} ${vt(a)} = ${vt(c)}: chuyển ${vt(a)} sang vế phải`,s==='+'?1:0])}
+ return{loai:'khay',hoi:`Chuyển vế thì số đó mang dấu gì ở vế mới? Kéo vào đúng ô.`,nhom:['Thành dấu +','Thành dấu −'],the:mix(T),meo:'Chuyển vế phải **đổi dấu**: + thành −, − thành +.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{for(;;){const a=PSD(),c=PSN(),x=cong(c,a);if(!dep(x)||a.q===c.q)continue;return{loai:'sx',hoi:`Xếp các bước tìm x: x − ${vt(a)} = ${vt(c)}.`,the:[`x − ${vt(a)} = ${vt(c)}`,`x = ${vt(c)} + ${vt(a)}`,`x = ${vt(x)}`],meo:'Chuyển − '+vt(a)+' sang vế phải thành + '+vt(a)+'.',khen:'Đúng!',ly:QT}}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Quy tắc chuyển vế',hoi:'Đọc kĩ thẻ này nhé.',noi:'Chuyển một số hạng sang vế kia thì **đổi dấu** số hạng đó.\\n• + thành −,  − thành +.\\nChẳng hạn: x + {2/7} = {5/7} → x = {5/7} − {2/7} = {3/7}.'})}"
+lam('1-tx',them,[0,1,2,3,4,the,5,'{pha:4,f:sinhDoiDau}',6,7,'{pha:4,f:sinhSx}',8,9],'{pha:5,f:sinhDoiDau},{pha:5,f:()=>lam(sinhA(),{hoi:\'Tìm x.\'})}','{pha:6,f:()=>lam(sinhA(),{hoi:\'Tìm x.\'})},{pha:6,f:sinhSx},{pha:6,f:()=>lam(sinhB(),{hoi:\'Tìm x.\'})},{pha:6,f:sinhDoiDau}')

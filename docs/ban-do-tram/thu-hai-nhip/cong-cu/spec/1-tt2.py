@@ -1,0 +1,7 @@
+them=r"""const sinhTruoc=()=>{const a=pick(['{1/2}','{2/3}','{3/4}','{−1/5}']),b=pick(['3','{4/5}','{−2/7}']),c=pick(['{2/3}','6','{5/9}']);
+ const D=[[`${a} + ${b} · ${c}`,1],[`${a} − ${b} : ${c}`,1],[`(${a} + ${b}) · ${c}`,2],[`${c} · (${a} − ${b})`,2],[`${a} + ${b} · 2²`,0],[`${a} − 3²`,0]];
+ return{loai:'khay',hoi:'Mỗi biểu thức phải làm **phép nào trước**? Kéo vào đúng ô.',nhom:['Lũy thừa','Nhân, chia','Trong ngoặc'],the:mix([...mix(D.slice(0,2)).slice(0,1),...mix(D.slice(2,4)).slice(0,1),...mix(D.slice(4)).slice(0,1),mix(D)[0]]).filter((x,i,A)=>A.indexOf(x)===i),meo:'Ngoặc → lũy thừa → nhân, chia → cộng, trừ.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const a=F(1,pick([2,3,5])),k=R(1,7),b=F(k,4),r=cong(a,F(k,1));return{loai:'sx',hoi:`Xếp các bước tính ${vt(a)} + ${vt(b)} · 2².`,the:['2² = 4',`${vt(b)} · 4 = ${k}`,`${vt(a)} + ${k} = ${vt(r)}`],meo:'Lũy thừa trước, rồi nhân, cuối cùng cộng.',khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Thứ tự thực hiện phép tính',hoi:'Đọc kĩ thẻ này nhé.',noi:'**Có ngoặc:** làm trong ngoặc trước.\\n**Không có ngoặc:** lũy thừa → nhân, chia → cộng, trừ.\\nCùng mức thì làm **từ trái sang phải**.'})}"
+lam('1-tt2',them,[0,1,2,3,4,the,5,'{pha:4,f:sinhTruoc}',6,7,'{pha:4,f:sinhSx}',8,9],'{pha:5,f:sinhTruoc},{pha:5,f:()=>manNC(sinhNC())}','{pha:6,f:()=>manNC(sinhNC())},{pha:6,f:sinhSx},{pha:6,f:()=>manMu(sinhMu())},{pha:6,f:sinhTruoc}')

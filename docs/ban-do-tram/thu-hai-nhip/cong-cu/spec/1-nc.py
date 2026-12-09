@@ -1,0 +1,6 @@
+them=r"""const sinhGhep=()=>{const L=[];while(L.length<3){const a=soP();if(Math.abs(a.p)!==1&&!L.some(x=>bang(x,a)||bang(nd(x),a)))L.push(a)}const B=mix(L.map(nd));
+ return{loai:'khay',ghep:1,hoi:'Kéo mỗi số tới **số nghịch đảo** của nó.',nhom:B.map(vt),the:mix(L.map(a=>[vt(a),B.findIndex(x=>bang(x,nd(a)))])),meo:'Số nghịch đảo: đảo tử và mẫu, **giữ nguyên dấu**.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{for(;;){const a=soP(),b=soP(),r=chia(a,b);if(r.q>40||r.q===1)continue;const bb=b.p<0?'('+vt(b)+')':vt(b);return{loai:'sx',hoi:`Xếp các bước tính ${vt(a)} : ${bb}.`,the:[`${vt(a)} : ${bb}`,`= ${vt(a)} · ${b.p<0?'('+vt(nd(b))+')':vt(nd(b))}`,`= ${vt(r)}`],meo:'Chia cho một số = nhân với số nghịch đảo của nó.',khen:'Đúng!',ly:QT}}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Nhân, chia số hữu tỉ',hoi:'Đọc kĩ thẻ này nhé.',noi:'Viết các số thành **phân số** trước.\\n• Nhân: tử nhân tử, mẫu nhân mẫu.\\n• Chia: nhân với **số nghịch đảo**. a : {c/d} = a · {d/c}.\\nChẳng hạn: {2/3} : {4/5} = {2/3} · {5/4} = {5/6}.'})}"
+lam('1-nc',them,[0,1,2,3,4,5,the,6,'{pha:4,f:sinhGhep}',7,8,'{pha:4,f:sinhSx}',9,10],'{pha:5,f:sinhGhep},{pha:5,f:sinhChia}','{pha:6,f:sinhNhan},{pha:6,f:sinhSx},{pha:6,f:sinhChia},{pha:6,f:sinhGhep}')

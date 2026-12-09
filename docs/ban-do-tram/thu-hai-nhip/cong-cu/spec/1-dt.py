@@ -1,0 +1,6 @@
+them=r"""const sinhKhay=()=>{const a=PSD(),b=PSD();const D=[[`a + ${vt(a)} = b + ${vt(a)}`,0],[`a − ${vt(b)} = b − ${vt(b)}`,0],['b = a',0],[`a + ${vt(a)} = b − ${vt(a)}`,1],[`a − ${vt(b)} = b + ${vt(b)}`,1],['a + 1 = b + 2',1]];
+ return{loai:'khay',hoi:'Biết a = b. Đẳng thức nào **chắc chắn đúng**? Kéo vào đúng ô.',nhom:['Chắc chắn đúng','Chưa chắc'],the:mix(mix(D.slice(0,3)).slice(0,2).concat(mix(D.slice(3)).slice(0,2))),meo:'Hai vế phải được thêm (hoặc bớt) **cùng một số**.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const p=sinhPT();return{loai:'sx',hoi:'Xếp các bước tìm x theo đúng thứ tự.',the:[p.de,p.buoc,`x = ${vt(p.x)}`],meo:`${p.lam[0].toUpperCase()+p.lam.slice(1)} ${vt(p.b)} ở cả hai vế, rồi tính.`,khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Tính chất của đẳng thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'Nếu a = b thì:\\n• a + c = b + c (thêm **cùng một số** vào hai vế)\\n• a − c = b − c (bớt **cùng một số** ở hai vế)\\n• b = a (đổi chỗ hai vế)'})}"
+lam('1-dt',them,[0,1,2,3,4,the,5,6,'{pha:4,f:sinhKhay}',7,'{pha:4,f:sinhSx}',8,9],'{pha:5,f:sinhKhay},{pha:5,f:()=>manPT(sinhPT())}','{pha:6,f:()=>manPT(sinhPT())},{pha:6,f:sinhSx},{pha:6,f:sinhViec},{pha:6,f:sinhKhay}')
