@@ -80,7 +80,9 @@ Luyện tập chung: mã `kK-cC-ltN` (C là số chương, N là thứ tự ô L
 | `\anh{tinh-huong/<mã bài>.webp}{mô tả}` | Ảnh minh họa đời sống (Claude vẽ bằng Codex rồi lưu đúng tên). **Bắt buộc ở màn mở bài trạm 1** (trừ Luyện tập chung). Thêm tối đa 2 ảnh nữa trong bài cho đồ vật được nhắc tới, tên `<mã bài>-2.webp`, `<mã bài>-3.webp`. Mô tả: cảnh, đồ vật, số lượng đếm được; **không chữ, không số, không công thức trong ảnh** |
 | `\tomtat{…}` | Ý phụ chỉ hiện ở trang Tóm tắt |
 
-Không dùng `\phan`, `\man`, `modau`, `ketbai`, TikZ (trừ khi hình mẫu không làm được; khi ấy ghi vào Ghi chú cho thầy).
+Không dùng `\phan`, `\man`, `modau`, `ketbai`.
+
+**Chọn loại hình (thầy chốt 05/12/2026, chi tiết: `cu-phap.md` mục "Chọn loại hình").** Phần chat (lý thuyết) **chỉ dùng hình mẫu `\hinhmau` và ảnh `\anh`, không dùng TikZ hay `hinhbuoc`**: hình TikZ là ảnh tĩnh, không tô sáng, không hiện dần, không chạm được. Hình mẫu chưa vẽ được thì ghi vào Ghi chú cho thầy, không thay bằng TikZ. TikZ chỉ dùng cho câu lấy sao mà hình chỉ để nhìn. Câu có thao tác trên hình luôn dùng hình mẫu.
 
 ### 4.2 Trình tự (chuẩn sư phạm, thầy chốt)
 ```

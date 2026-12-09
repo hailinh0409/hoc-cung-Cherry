@@ -66,6 +66,7 @@ Có sửa giao diện thì chạy thử trên máy với D1 cục bộ (`npm run
 - Khi soạn màn có tương tác, dùng [mẫu soạn màn chung](docs/soan-man-tuong-tac.txt) cho `\loidan`, `\minhhoa` và `\thungay`. Khi nâng cấp một màn đã có, giữ nguyên nội dung từ `\man{1}` đến hết bài.
 - **Bám sát SGK Toán Kết nối tri thức.** Đúng khối, đúng bài, đúng phạm vi kiến thức. Dùng thuật ngữ và ký hiệu quen thuộc trong sách, diễn đạt bằng lời của mình và không chép nguyên văn.
 - **Mỗi bài phải trực quan và tương tác hơn trang SGK thông thường, để học sinh mức trung bình cũng theo kịp.** Dẫn vào bằng ví dụ cụ thể, giải thích từng bước và dùng hình minh họa hoặc thao tác phù hợp để học sinh thấy vì sao. Cho học sinh thử ngay và phản hồi rõ lỗi sai. Kiểm tra bằng một ví dụ mới để xem học sinh có tự áp dụng hoặc giải thích được ý chính hay không.
+- **Chọn loại hình (thầy chốt 05/12/2026):** phần học lý thuyết dùng hình mẫu `\hinhmau` (app vẽ, tô sáng, hiện dần, chạm được); hình TikZ là ảnh tĩnh nên chỉ dùng cho đề bài, câu hỏi chỉ cần nhìn hình và lời giải. Chi tiết: [docs/ban-do-tram/cu-phap.md](docs/ban-do-tram/cu-phap.md) mục "Chọn loại hình".
 - Câu khó phân loại theo **mức độ hiểu bài**, không dùng kiểu "tính mẹo".
 - Chủ đề mới luôn ở trạng thái nháp (`draft`); chỉ thầy duyệt cho học sinh.
 
