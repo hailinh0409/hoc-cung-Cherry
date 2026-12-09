@@ -1,0 +1,4 @@
+const TH=['Hai cạnh góc vuông','Cạnh góc vuông + góc nhọn kề','Cạnh huyền + góc nhọn','Cạnh huyền + cạnh góc vuông','Chưa đủ'];
+const THE=[['AB = DE và AC = DF'],['AB = DE và «B» = «E»','AC = DF và «C» = «F»'],['BC = EF và «B» = «E»','BC = EF và «C» = «F»'],['BC = EF và AB = DE','BC = EF và AC = DF'],['«B» = «E» và «C» = «F»','Chỉ biết AB = DE','Chỉ biết BC = EF']];
+const sinhKhayTH=(L)=>{const T=[];L.forEach((k,j)=>{mix(THE[k]).slice(0,L.length>3?1:2).forEach(t=>T.push([t,j]))});
+ return{loai:'khay',hoi:'ΔABC vuông tại A, ΔDEF vuông tại D. Mỗi thẻ là điều đã biết. Kéo vào đúng trường hợp bằng nhau.',nhom:L.map(k=>TH[k]),the:mix(T),meo:'Trước hết xem cạnh nào là **cạnh huyền** (BC, EF), cạnh nào là **cạnh góc vuông**.',khen:'Đúng hết!',ly:'Góc vuông đã bằng nhau sẵn; chỉ cần thêm hai điều kiện đúng trường hợp.'}};

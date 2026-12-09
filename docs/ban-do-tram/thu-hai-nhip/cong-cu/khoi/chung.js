@@ -1,5 +1,5 @@
 // hai tam giác bằng nhau: ΔABC và tam giác thứ hai (tên ngẫu nhiên, đỉnh tương ứng theo thứ tự A, B, C)
-function haiTG(o={}){const gB=o.gB||R(45,75),gC=o.gC||R(35,60),T2=o.t2||pick(['MNP','DEF','HIK','XYZ']),ds=mix([0,1,2]),ten2={A:T2[ds[0]],B:T2[ds[1]],C:T2[ds[2]]};
+function haiTG(o={}){const gB=o.gB||R(45,75),gC=o.gC||R(35,60),T2=o.t2||pick(['MNP','DEF','HIK','XYZ']),ds=o.giu?[0,1,2]:mix([0,1,2]),ten2={A:T2[ds[0]],B:T2[ds[1]],C:T2[ds[2]]};
  const tg1={P:tgO(gB,gC,[26,24,104,140]),ten:{A:'A',B:'B',C:'C'},canh:o.canh||{},goc:o.goc||{}},tg2={P:tgO(gB,gC,[170,24,104,140],o.lat!==0),ten:ten2,canh:o.canh2||o.canh||{},goc:o.goc2||o.goc||{}};
  const tu={A:ten2.A,B:ten2.B,C:ten2.C},kh=`Δ${tu.A}${tu.B}${tu.C}`;const y0=Math.min(...Object.values(tg1.P).map(p=>p[1]))-26;for(const T of [tg1,tg2])for(const K in T.P)T.P[K]=[T.P[K][0],+(T.P[K][1]-y0).toFixed(1)];const yM=Math.max(...Object.values(tg1.P).map(p=>p[1]));return{hinh:veTGs([tg1,tg2],Math.round(yM+28)),tu,kh,ten2,gB,gC}}
 const doiCanh=(tu,s)=>s.split('').map(c=>tu[c]).join('');

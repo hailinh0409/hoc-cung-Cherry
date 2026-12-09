@@ -139,3 +139,10 @@ Thầy nhắc: Khám phá không bắt đoán tên chưa học; tình huống th
 - [x] Viết lại n1–n5 theo khung: Nhớ lại → Khám phá (chỉ hỏi điều quan sát/đo được, tên giới thiệu trong lời khen) → Thẻ kiến thức → Đọc hiểu → kéo thả → Xem mẫu bằng `sx` → Tự làm xen kẽ (không quá 2 câu chọn liền nhau) → Khép vòng giải lại tình huống mở bài (n1 đặt câu hỏi mái nhà, n2 khép vòng 110° → 35°; n5 mở bằng hai nhà và giếng, khép vòng ở cuối trạm).
 - Dựng: `OUT=hoc-7-h2-n2.html python3 mk.py n2 "Tính góc trong tam giác cân" ...` (dùng đúng tên trạm cũ để không thêm khóa MAN thừa).
 - [ ] Chờ thầy duyệt bài mẫu, rồi sửa hàng loạt các trạm khác theo cùng khung.
+
+## 14. Sửa hàng loạt theo khuôn tam giác cân (09/12/2026)
+- Đã xong theo khuôn (thẻ kiến thức, 2–3 màn kéo thả, không quá 2 câu chọn liền, khép vòng): tam giác vuông v1–v5 (hình thang dựa tường, giá kệ, con dốc mới trong `minh.js`), tam giác bằng nhau c1–c5, cg1–cg5.
+- Cách làm: `ex.py <fid>` tách khối từ HTML vào /tmp/blk; viết spec ở `cong-cu/spec/<fid>.py` (thứ tự dòng DAY cũ + dòng mới, KHEP, SAO); `chay.sh <fid>` dựng lại (in.py dùng base-hh mới nhất) và chạy kiểm tra; `cau.js` đếm câu chọn liền, số màn kéo thả, thẻ.
+- `haiTG({...,giu:1})` giữ nguyên thứ tự đỉnh của tam giác thứ hai (khi lời bài nói ΔDEF vuông tại D).
+- Bản đồ: ô trạm chỉ có số; bấm hiện popup tên trạm + "Vào học" (thầy chốt 09/12).
+- Còn lại: h1-*, h2-g3/gv/pl, h3*, hk*, lt*, rồi Đại số/Thống kê/Xác suất.

@@ -44,5 +44,31 @@ const MH={
  haiSo(){return svgH(MH.so(20,25,'An',['148','152','155','…'])+MH.so(155,25,'Bình',['Toán','Văn','Vẽ','…']),185)},
  phieu(){return svgH(MH.so(88,22,'Phiếu hỏi',['☐ Đi bộ','☐ Xe đạp','☐ Được đưa','☐ Xe buýt']),185)},
  kePhut(){let s=`<rect x="15" y="130" width="270" height="10" fill="#9b6a3f"/><path d="M25 140v40M275 140v40" stroke="#9b6a3f" stroke-width="6"/>`;for(let i=0;i<9;i++)s+=`<rect x="${22+i*14}" y="80" width="12" height="50" rx="2" fill="${[MAU.lam,MAU.xanh,MAU.vang][i%3]}" stroke="var(--ink)" stroke-width="1.2"/>`;
-  return svgH(s+`<path d="M15 160H285" stroke="${MAU.do}" stroke-width="1.6"/>`+chu([150,174],'90 cm',{cls:'sd'})+chu([210,104],'mỗi hộp 1,8 cm',{cls:'sd'}),190)}
+  return svgH(s+`<path d="M15 160H285" stroke="${MAU.do}" stroke-width="1.6"/>`+chu([150,174],'90 cm',{cls:'sd'})+chu([210,104],'mỗi hộp 1,8 cm',{cls:'sd'}),190)},
+ thang1(ox,o={}){const W=ox+(o.w||140),G=175,d=o.d||70,h=o.h||120,F=[W-d,G],T=[W,G-h],L=Math.hypot(d,h),ux=d/L,uy=-h/L,nx=-uy*5,ny=ux*5;
+  let s=`<rect x="${W}" y="18" width="16" height="${G-18}" fill="#e7b98f" stroke="#8a5a2b" stroke-width="1.6"/>`;for(let y=30;y<G;y+=16)s+=`<path d="M${W} ${y}h16" stroke="#c99063" stroke-width="1"/>`;
+  s+=`<rect x="${ox+4}" y="${G}" width="${W-ox+12}" height="12" fill="#cfe8c4"/><path d="M${ox+4} ${G}H${W+16}" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<path d="M${W-12} ${G}v-12h12" fill="none" stroke="${MAU.do}" stroke-width="2"/>`;
+  s+=`<path d="M${F[0]+nx} ${F[1]+ny}L${T[0]+nx} ${T[1]+ny}M${F[0]-nx} ${F[1]-ny}L${T[0]-nx} ${T[1]-ny}" stroke="#b07a3c" stroke-width="3.4" stroke-linecap="round"/>`;
+  for(let k=1;k<Math.floor(L/18);k++){const x=F[0]+ux*k*18,y=F[1]+uy*k*18;s+=`<path d="M${x+nx} ${y+ny}L${x-nx} ${y-ny}" stroke="#b07a3c" stroke-width="2.4"/>`}
+  if(o.mau)s+=`<path d="M${F}L${T}" stroke="${o.mau}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  if(o.goc)s+=`<path d="M${F[0]+24} ${G}A24 24 0 0 0 ${F[0]+24*ux} ${G+24*uy}" fill="none" stroke="${MAU.do}" stroke-width="2.4"/>`+chu([F[0]+40,G-10],o.goc,{cls:'sd'});
+  if(o.thang)s+=chu([(F[0]+T[0])/2-22,(F[1]+T[1])/2-6],o.thang,{cls:'sd'});
+  if(o.cao)s+=chu([W+32,G-h/2],o.cao,{cls:'sd'});
+  if(o.chan)s+=chu([(F[0]+W)/2,G+24],o.chan,{cls:'sd'});
+  return s},
+ thang(o={}){return svgH(MH.thang1(60,{w:150,...o}),205)},
+ haiThang(a={},b={}){return svgH(MH.thang1(-6,{w:110,d:60,h:110,...a})+MH.thang1(144,{w:110,d:60,h:110,...b}),205)},
+ ke1(ox,o={}){const W=ox+20,T=40,G=40+(o.h||100),R2=W+(o.d||96);
+  let s=`<rect x="${ox}" y="20" width="20" height="170" fill="#e7b98f" stroke="#8a5a2b" stroke-width="1.6"/><rect x="${W}" y="${T-14}" width="${(o.d||96)+12}" height="12" rx="2" fill="#c99063" stroke="#8a5a2b" stroke-width="1.6"/>`;
+  s+=`<path d="M${W} ${T}H${R2}L${W} ${G}Z" fill="#9bb7d4" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M${W} ${T+12}h12v-12" fill="none" stroke="${MAU.do}" stroke-width="2"/>`;
+  if(o.a)s+=chu([(W+R2)/2,T+14],o.a,{cls:'sd'});if(o.b)s+=`<text x="${W-10}" y="${(T+G)/2}" text-anchor="middle" dominant-baseline="middle" class="sd" transform="rotate(-90 ${W-10} ${(T+G)/2})">${o.b}</text>`;if(o.c)s+=chu([(W+R2)/2+18,(T+G)/2+16],o.c,{cls:'sd'});
+  s+=`<path d="M${(W+R2)/2-14} ${T-28}h28v14h-28z" fill="#f2c94c" stroke="#b8860b" stroke-width="1.4"/>`;return s},
+ haiKe(a={},b={}){return svgH(MH.ke1(8,a)+MH.ke1(158,b),200)},
+ doc1(ox,o={}){const G=170,d=o.d||110,h=o.h||64,A=[ox+8,G],B=[ox+8+d,G],C=[ox+8+d,G-h];
+  let s=`<rect x="${ox}" y="${G}" width="${d+24}" height="14" fill="#cfe8c4"/><path d="M${A}L${B}L${C}Z" fill="#d9c3a0" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/><path d="M${B[0]-12} ${G}v-12h12" fill="none" stroke="${MAU.do}" stroke-width="2"/>`;
+  const a=Math.atan2(h,d);s+=`<path d="M${A[0]+30} ${G}A30 30 0 0 0 ${A[0]+30*Math.cos(a)} ${G-30*Math.sin(a)}" fill="none" stroke="${MAU.do}" stroke-width="2.4"/>`;
+  if(o.goc)s+=chu([A[0]+48,G-9],o.goc,{cls:'sd'});if(o.chan)s+=chu([(A[0]+B[0])/2,G+26],o.chan,{cls:'sd'});s+=chu([B[0]+16,G-h/2],o.cao||'',{cls:'sd'});
+  s+=`<circle cx="${C[0]-6}" cy="${C[1]-16}" r="7" fill="#f2c7a5"/><path d="M${C[0]-14} ${C[1]}q0-10 8-10q8 0 8 10z" fill="${MAU.lam}"/>`;return s},
+ haiDoc(a={},b={}){return svgH(MH.doc1(4,a)+MH.doc1(152,b),205)},
 };

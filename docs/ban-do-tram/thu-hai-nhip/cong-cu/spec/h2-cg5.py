@@ -1,0 +1,7 @@
+them=r"""const sinhKhay=()=>{const L=[['AB = DE, BC = EF, CA = FD',0],['AB = DE, «B» = «E», BC = EF',1],['AC = DF, «A» = «D», AB = DE',1],['«B» = «E», BC = EF, «C» = «F»',2],['«A» = «D», AC = DF, «C» = «F»',2],['AB = DE, AC = DF, «B» = «E»',3],['«A» = «D», «B» = «E», «C» = «F»',3]];
+ const T=[L[0],...mix([L[1],L[2]]).slice(0,1),...mix([L[3],L[4]]).slice(0,1),...mix([L[5],L[6]])];
+ return{loai:'khay',hoi:'ΔABC và ΔDEF. Mỗi thẻ là điều đã biết. Kéo vào đúng trường hợp.',nhom:['c.c.c','c.g.c','g.c.g','Chưa đủ'],the:mix(T),meo:'Đếm cạnh trước: 3 cạnh → c.c.c; 2 cạnh → xem góc có xen giữa; 1 cạnh → xem hai góc có kề.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Trường hợp c.g.c cần góc nằm',' hai cạnh.'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['xen giữa','kề một trong','đối diện'],sai:['','Đó là kiểu của g.c.g.','Không phải.'],khen:'Đúng!',ly:'Góc xen giữa.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Ba trường hợp bằng nhau',hoi:'Đọc kĩ thẻ này nhé.',noi:'• **c.c.c**: ba cặp cạnh bằng nhau.\\n• **c.g.c**: hai cặp cạnh và góc **xen giữa**.\\n• **g.c.g**: một cặp cạnh và hai góc **kề** cạnh đó.\\n**Chưa đủ**: chỉ có ba góc, hoặc hai cạnh với một góc không xen giữa.\\nCách chọn: đếm số cặp cạnh trước.'})}"
+lam('h2-cg5',them,[re0,1,2,4,the,'{pha:2,f:sinhKhay}',5,6,'{pha:4,f:sinhKhay}',8,9,'{pha:4,f:sinhKhay}',10,11],'{pha:5,f:sinhKhay},{pha:5,f:sinhChon}','{pha:6,f:sinhChon},{pha:6,f:sinhKhay},{pha:6,f:sinhChu},{pha:6,f:sinhHinhLon}')

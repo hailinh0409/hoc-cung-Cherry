@@ -1,0 +1,8 @@
+them=r"""const sinhGhep=()=>{const T=pick(TENS),v=T.split('');const B=mix(v.slice());const ten=K=>{const [a,b]=haiCanh(T,K);return a+' và '+b};
+ return{loai:'khay',ghep:1,hoi:`Trong Δ${T}, kéo mỗi cặp cạnh tới góc xen giữa của nó.`,nhom:B.map(x=>'«'+x+'»'),the:mix(v.map(K=>[ten(K),B.indexOf(K)])),meo:'Chữ có mặt ở cả hai tên cạnh là đỉnh của góc xen giữa.',khen:'Đúng hết!',ly:QT}};
+const sinhKhay=()=>{const T=[];for(let n=0;n<6;n++){const t=pick(TENS),K=pick(t.split('')),[c1,c2]=haiCanh(t,K),co=n%2===0,G=co?K:pick(t.replace(K,'').split(''));T.push([`Δ${t}: ${c1}, ${c2} và «${G}»`,co?0:1])}
+ return{loai:'khay',hoi:'Mỗi thẻ cho hai cạnh và một góc. Góc đó có xen giữa hai cạnh không? Kéo vào đúng ô.',nhom:['Xen giữa','Không xen giữa'],the:mix(T),meo:'Góc xen giữa nằm ở đỉnh chung của hai cạnh.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Góc «xOy» có đỉnh là điểm',' (chữ ở giữa).'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['O','x','y'],sai:['','Chữ ở giữa là đỉnh.','Chữ ở giữa là đỉnh.'],khen:'Đúng!',ly:'Chữ ở giữa là đỉnh.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Góc xen giữa hai cạnh',hoi:'Đọc kĩ thẻ này nhé.',hinh2:motTG({ten:'ABC',canh:{AB:1,CA:2},goc:{A:{mau:'do',r:22}}}).hinh,noi:'Hai cạnh của tam giác gặp nhau ở một đỉnh. Góc ở đỉnh đó gọi là **góc xen giữa** hai cạnh.\\nVí dụ: AB và AC chung đỉnh A, nên góc xen giữa là «A».\\nMẹo: lấy chữ **chung** của hai tên cạnh.'})}"
+lam('h2-cg1',them,[re0,1,2,4,the,'{pha:2,f:sinhGhep}',5,6,'{pha:4,f:sinhKhay}',7,8,'{pha:4,f:sinhGhep}',9,10],'{pha:5,f:sinhKhay},{pha:5,f:sinhXen}','{pha:6,f:sinhXen},{pha:6,f:sinhKhay},{pha:6,f:sinhNguoc},{pha:6,f:sinhGhep}')

@@ -1,0 +1,8 @@
+them=r"""const sinhKhay=()=>{const D=[['BC = EF, «B» = «E», «C» = «F»',0],['AB = DE, «A» = «D», «B» = «E»',0],['CA = FD, «C» = «F», «A» = «D»',0],['BC = EF, «B» = «E»',1],['«A» = «D», «B» = «E»',1],['AB = DE, BC = EF',1]];
+ return{loai:'khay',hoi:'ΔABC và ΔDEF. Mỗi thẻ là điều đã biết. Đủ để bằng nhau theo g.c.g chưa? Kéo vào đúng ô.',nhom:['Đủ g.c.g','Chưa đủ'],the:mix(D),meo:'g.c.g cần **một cạnh** và **hai góc ở hai đầu** cạnh đó.',khen:'Đúng hết!',ly:QT}};
+const BUOC=['Xét ΔABC và ΔADC có «BAC» = «DAC», «BCA» = «DCA»','AC là cạnh chung, kề hai góc đó','Nên ΔABC = ΔADC (g.c.g)','Suy ra AB = AD'];
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Trong ΔABC, hai góc kề cạnh AB là',' .'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['«A» và «B»','«A» và «C»','«B» và «C»'],sai:['','C không nằm trên AB.','C không nằm trên AB.'],khen:'Đúng!',ly:'Hai đầu mút của AB.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Trường hợp góc – cạnh – góc',hoi:'Đọc kĩ thẻ này nhé.',hinh2:haiTG({canh:{BC:1},goc:{B:{mau:'do'},C:{mau:'lam'}},t2:'DEF',giu:1}).hinh,noi:'Nếu **«B» = «E»**, **BC = EF**, **«C» = «F»**\\nthì **ΔABC = ΔDEF** (g.c.g).\\nHai góc phải **kề** cạnh bằng nhau (ở hai đầu cạnh).\\nBiết hai góc mà một góc không kề: tính góc thứ ba bằng 180° trừ hai góc kia.'})}"
+sx="{pha:3,f:()=>({loai:'sx',hinh:HD().replace('<svg','<svg style=\"max-height:130px\"'),hoi:'Xem mẫu: góc cùng màu bằng nhau. Chứng minh AB = AD. Xếp các bước.',the:BUOC,meo:'Xét… → cạnh chung → bằng nhau → suy ra.',khen:'Đúng!',ly:BUOC.join('; ')+'.'})}"
+lam('h2-cg4',them,[re0,1,2,4,the,'{pha:2,f:sinhKhay}',sx,6,7,'{pha:4,f:sinhKhay}',8,9,10,11],'{pha:5,f:sinhKhay},{pha:5,f:sinhThieu}','{pha:6,f:sinhDu},{pha:6,f:sinhKhay},{pha:6,f:sinhTinh},{pha:6,f:sinhSai}')

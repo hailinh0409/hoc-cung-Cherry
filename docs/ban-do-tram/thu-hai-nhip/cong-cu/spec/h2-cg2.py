@@ -1,0 +1,8 @@
+them=r"""const sinhKhay=()=>{const D=[['AB = DE, «A» = «D», AC = DF',0],['BA = ED, «B» = «E», BC = EF',0],['CA = FD, «C» = «F», CB = FE',0],['AB = DE, «B» = «E», AC = DF',1],['AB = DE, AC = DF',1],['AB = DE, «C» = «F», BC = EF',1]];
+ return{loai:'khay',hoi:'ΔABC và ΔDEF. Mỗi thẻ là điều đã biết. Đủ để bằng nhau theo c.g.c chưa? Kéo vào đúng ô.',nhom:['Đủ c.g.c','Chưa đủ'],the:mix(D).slice(0,5).concat([]),meo:'Góc phải nằm ở **đỉnh chung** của hai cạnh.',khen:'Đúng hết!',ly:QT}};
+const BUOC=['Xét ΔOAB và ΔODC có OA = OD, OB = OC','«AOB» = «DOC» (hai góc đối đỉnh)','Nên ΔOAB = ΔODC (c.g.c)','Suy ra AB = DC'];
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Trong ΔABC, góc xen giữa AB và BC là',' .'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['«B»','«A»','«C»'],sai:['','B là đỉnh chung.','B là đỉnh chung.'],khen:'Đúng!',ly:'Đỉnh chung là B.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Trường hợp cạnh – góc – cạnh',hoi:'Đọc kĩ thẻ này nhé.',hinh2:haiTG({canh:{AB:1,CA:2},goc:{A:{mau:'do',r:20}},t2:'DEF',giu:1}).hinh,noi:'Nếu **AB = DE**, **«A» = «D»**, **AC = DF**\\nthì **ΔABC = ΔDEF** (c.g.c).\\nGóc bằng nhau phải **xen giữa** hai cạnh bằng nhau.\\nGóc không xen giữa thì chưa kết luận được.'})}"
+sx="{pha:3,f:()=>({loai:'sx',hoi:'Xem mẫu: O là trung điểm AD và BC. Chứng minh AB = DC. Xếp các bước.',the:BUOC,meo:'Xét… → góc xen giữa → bằng nhau → suy ra.',khen:'Đúng!',ly:BUOC.join('; ')+'.'})}"
+lam('h2-cg2',them,[re0,1,2,4,the,'{pha:2,f:sinhKhay}',5,sx,6,7,'{pha:4,f:sinhKhay}',8,9,10,11],'{pha:5,f:sinhKhay},{pha:5,f:sinhThieu}','{pha:6,f:sinhDu},{pha:6,f:sinhKhay},{pha:6,f:sinhTinh},{pha:6,f:sinhThieu}')
