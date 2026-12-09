@@ -1,0 +1,8 @@
+them=r"""const sinhKhayXH=()=>{const T=[],dung=new Set();const add=(a,b)=>{const k=a+'→'+b;if(!dung.has(k)){dung.add(k);T.push([a+' → '+b,a<b?0:a>b?1:2])}};
+ for(let i=0;i<2;i++){const a=10*R(5,12);add(a,a+5*R(2,6));add(a+40,a+40-5*R(2,6));const c=10*R(4,13);add(c,c)}
+ return{loai:'khay',hoi:'Số học sinh từ năm trước sang năm sau. Đoạn thẳng đi thế nào? Kéo vào đúng ô.',nhom:['Tăng (đi lên)','Giảm (đi xuống)','Không đổi (nằm ngang)'],the:mix(T),meo:'Số sau lớn hơn: đi lên. Nhỏ hơn: đi xuống. Bằng nhau: nằm ngang.',khen:'Đúng hết!',ly:QT}};
+const sinhSxDoc2=()=>({loai:'sx',hoi:'Số cây của vườn trường qua các năm. Sắp xếp các giai đoạn từ **tăng nhiều nhất** đến **tăng ít nhất**.',the:['2015–2016: 40 → 70','2017–2018: 80 → 100','2016–2017: 70 → 80','2018–2019: 100 → 105'],meo:'Tính mỗi giai đoạn tăng bao nhiêu: lấy số sau trừ số trước. Tăng nhiều thì đoạn càng dốc.',khen:'Đúng thứ tự! Tăng 30, 20, 10, 5.',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Trong biểu đồ đoạn thẳng, trục đứng ghi ',' .'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['giá trị (số học sinh, nhiệt độ…)','các năm','tên biểu đồ'],sai:['','Các năm ghi trên trục ngang.','Tên ghi ở trên cùng.'],khen:'Đúng!',ly:'Trục ngang: mốc; trục đứng: giá trị.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Xu hướng tăng, giảm',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Đoạn đi **lên**: tăng.\\n• Đoạn đi **xuống**: giảm.\\n• Đoạn **nằm ngang**: không đổi.\\n• Đoạn càng **dốc** thì thay đổi càng nhiều.\\n• Một lần giảm chưa đủ để nói cả biểu đồ giảm dần: nhìn cả đường.'})}"
+lam('tk9',them,[re0,1,2,4,the,5,'{pha:3,f:sinhKhayXH}',6,7,'{pha:4,f:sinhSxDoc2}',8,9,10],'{pha:5,f:sinhDoan},{pha:5,f:sinhKhayXH}','{pha:6,f:sinhDoan},{pha:6,f:sinhKhayXH},{pha:6,f:sinhXH},{pha:6,f:sinhSxDoc2}')

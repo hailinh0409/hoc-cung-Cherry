@@ -1,0 +1,6 @@
+them=r"""const sinhGhepPT=()=>{const t=pick([40,60,80,120,200]),P=mix([5,10,15,20,25,30,35,40,45,50].filter(p=>t*p%100===0)),Q=[];P.forEach(p=>{if(Q.length<3)Q.push(p)});const B=mix(Q.map(p=>String(t*p/100)));
+ return{loai:'khay',ghep:1,hoi:`Có ${t} bạn được hỏi. Mỗi phần chiếm bao nhiêu bạn? Kéo phần trăm tới số bạn đúng.`,nhom:B,the:Q.map(p=>[p+'%',B.indexOf(String(t*p/100))]),meo:`Số bạn = ${t} × phần trăm : 100.`,khen:'Đúng hết!',ly:QT}};
+const sinhSxPT=()=>({loai:'sx',hoi:'80 bạn được hỏi, Bơi chiếm 15%. Tính số bạn thích Bơi. Sắp xếp các bước đúng thứ tự.',the:['Đọc tổng số: 80 bạn','Đọc phần trăm của Bơi: 15%','Tính 80 × 15 : 100','Kết quả: 12 bạn'],meo:'Đọc tổng số và phần trăm trước, rồi mới tính.',khen:'Đúng thứ tự!',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Từ phần trăm ra số lượng',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Cả hình tròn là **100%** = tổng số người được hỏi.\\n• Số lượng một phần = **tổng số × phần trăm : 100**.\\n• Chẳng hạn: 60 bạn, Cầu lông 20% → 60 × 20 : 100 = 12 bạn.\\n• Số lượng một phần không thể lớn hơn tổng số.'})}"
+lam('tk4',them,[0,1,2,3,the,4,'{pha:3,f:sinhGhepPT}',5,6,'{pha:4,f:sinhSxPT}',7,8,9],'{pha:5,f:sinhTinh},{pha:5,f:sinhGhepPT}','{pha:6,f:sinhTinh},{pha:6,f:sinhGhepPT},{pha:6,f:sinhNguoc},{pha:6,f:sinhSxPT}')

@@ -1,0 +1,7 @@
+them=r"""const sinhSxVe=()=>({loai:'sx',hoi:'Vẽ biểu đồ đoạn thẳng từ bảng số liệu. Sắp xếp các bước đúng thứ tự.',the:BUOC.slice(),meo:'Có trục trước, rồi mới có điểm; có điểm rồi mới nối.',khen:'Đúng thứ tự!',ly:QT});
+const sinhKhayDeu=()=>{const D=[['0, 10, 20, 30, 40',0],['0, 5, 10, 15, 20',0],['0, 20, 40, 60',0],['0, 25, 50, 75',0],['0, 10, 15, 30, 50',1],['0, 5, 15, 20',1],['0, 25, 50, 60',1],['0, 10, 20, 40',1]];
+ return{loai:'khay',hoi:'Các vạch trên trục đứng cách đều nhau. Cách ghi số nào **chia đều**? Kéo vào đúng ô.',nhom:['Chia đều, dùng được','Không đều, sai'],the:mix(mix(D.slice(0,4)).slice(0,3).concat(mix(D.slice(4)).slice(0,3))),meo:'Hai số liền nhau phải cách nhau cùng một khoảng.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Trong biểu đồ đoạn thẳng, trục ngang ghi ',' .'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['các mốc (ngày, tháng, năm)','các giá trị','tên biểu đồ'],sai:['','Giá trị ghi trên trục đứng.','Tên ghi ở trên cùng.'],khen:'Đúng!',ly:'Trục ngang: mốc; trục đứng: giá trị.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Vẽ biểu đồ đoạn thẳng',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Bước 1: vẽ hai trục; trục ngang ghi mốc, trục đứng **chia đều** giá trị.\\n• Bước 2: đánh dấu mỗi điểm theo cặp (mốc, giá trị).\\n• Bước 3: nối các điểm liền nhau.\\n• Bước 4: ghi tên biểu đồ và đơn vị.'})}"
+lam('tk8',them,[re0,1,2,3,the,4,'{pha:3,f:sinhSxVe}',5,6,'{pha:4,f:sinhKhayDeu}',7,8,9],'{pha:5,f:sinhDiem},{pha:5,f:sinhSxVe}','{pha:6,f:sinhDiem},{pha:6,f:sinhKhayDeu},{pha:6,f:sinhChia},{pha:6,f:sinhSxVe}')

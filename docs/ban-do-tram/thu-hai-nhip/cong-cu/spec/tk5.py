@@ -1,0 +1,6 @@
+them=r"""const sinhKhay100=()=>{const D=[['45%, 35%, 20%',0],['50%, 25%, 25%',0],['10%, 60%, 30%',0],['40%, 40%, 20%',0],['45%, 35%, 30%',1],['50%, 20%, 20%',1],['30%, 30%, 30%',1],['60%, 25%, 25%',1]];
+ return{loai:'khay',hoi:'Bộ phần trăm nào vẽ được một biểu đồ hình quạt? Kéo vào đúng ô.',nhom:['Vẽ được (đủ 100%)','Sai (không đủ 100%)'],the:mix(mix(D.slice(0,4)).slice(0,3).concat(mix(D.slice(4)).slice(0,3))),meo:'Cộng các phần: phải được đúng 100%.',khen:'Đúng hết!',ly:QT}};
+const sinhSxThieu=()=>({loai:'sx',hoi:'Biểu đồ có Cam 30%, Táo 25%, Xoài bị mất số. Sắp xếp các bước tìm phần Xoài.',the:['Cộng các phần đã biết: 30% + 25% = 55%','Lấy 100% trừ đi: 100% − 55%','Phần Xoài: 45%','Thử lại: 30% + 25% + 45% = 100%'],meo:'Cộng phần đã biết, lấy 100% trừ đi, cuối cùng thử lại.',khen:'Đúng thứ tự!',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Hoàn thiện biểu đồ hình quạt',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Các phần trăm cộng lại bằng **100%**.\\n• Phần thiếu = **100% − tổng các phần đã biết**.\\n• Biết số lượng: phần trăm = số lượng : tổng số × 100.\\n• Chẳng hạn: 40 bạn, 10 bạn chọn Vẽ → 10 : 40 × 100 = 25%.'})}"
+lam('tk5',them,[0,1,2,3,the,4,'{pha:3,f:sinhKhay100}',5,6,'{pha:4,f:sinhSxThieu}',7,8,9],'{pha:5,f:sinhThieu},{pha:5,f:sinhKhay100}','{pha:6,f:sinhThieu},{pha:6,f:sinhKhay100},{pha:6,f:sinhTuSo},{pha:6,f:sinhSxThieu}')

@@ -1,0 +1,7 @@
+them=r"""const sinhKhayDD=()=>{const A=mix(TH.filter(x=>x[1])).slice(0,2),C=mix(TH.filter(x=>!x[1])).slice(0,2);
+ return{loai:'khay',hoi:'Mẫu nào **đại diện** được cho cả nhóm? Kéo vào đúng ô.',nhom:['Đại diện','Không đại diện'],the:mix(A.map(x=>[x[0],0]).concat(C.map(x=>[x[0],1]))),meo:'Hai câu hỏi: đủ nhiều chưa? Có đủ các thành phần của nhóm không?',khen:'Đúng hết!',ly:QT}};
+const sinhSxMau=()=>({loai:'sx',hoi:'Muốn biết học sinh cả trường thích gì mà không hỏi hết. Sắp xếp các bước đúng thứ tự.',the:['Xác định nhóm cần tìm hiểu: học sinh cả trường','Chia thành các phần: các khối, các lớp','Chọn ngẫu nhiên vài bạn ở mỗi phần','Hỏi và ghi lại kết quả'],meo:'Biết nhóm là ai, chia đủ các phần, rồi mới chọn người để hỏi.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Muốn biết ý thích của các bạn, ta thường ',' .'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['lập phiếu hỏi','làm thí nghiệm','đo và ghi lại'],sai:['','Ý thích không làm thí nghiệm được.','Ý thích không đo được.'],khen:'Đúng!',ly:'Ý thích của ai thì hỏi người đó.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Mẫu đại diện',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Không hỏi hết được thì hỏi **một phần** (gọi là mẫu).\\n• Mẫu **đại diện** khi: **đủ nhiều** và có **đủ các thành phần** của nhóm.\\n• Chỉ hỏi một kiểu người (chẳng hạn chỉ đội bóng) thì kết luận không đáng tin.'})}"
+lam('tk3',them,[re0,1,2,3,the,4,'{pha:3,f:sinhKhayDD}',5,6,'{pha:4,f:sinhSxMau}',7,8],'{pha:5,f:sinhDD},{pha:5,f:sinhKhayDD}','{pha:6,f:sinhDD},{pha:6,f:sinhKhayDD},{pha:6,f:sinhSua},{pha:6,f:sinhSxMau}')
