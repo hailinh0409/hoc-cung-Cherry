@@ -1,0 +1,6 @@
+them=r"""const sinhGhepDay=()=>{const T=[];const U=new Set();while(T.length<3){const a=R(1,6),b=R(2,7),k=R(2,9);if(a===b)continue;const tong=pick([1,0])||a<=b,v=tong?`x + y = ${(a+b)*k}`:`x − y = ${(a-b)*k}`;if(U.has(k))continue;U.add(k);T.push([`{x/${a}} = {y/${b}}, ${v}`,String(k)])}const B=mix(T.map(t=>t[1]));
+ return{loai:'khay',ghep:1,hoi:'Mỗi tỉ số bằng bao nhiêu? Kéo tới kết quả đúng.',nhom:B,the:T.map(t=>[t[0],B.indexOf(t[1])]),meo:'Tổng thì chia cho tổng hai mẫu; hiệu thì chia cho hiệu hai mẫu.',khen:'Đúng hết!',ly:QT}};
+const sinhSxDay=()=>({loai:'sx',hoi:'{x/3} = {y/5} và x + y = 48. Sắp xếp các bước tìm x, y.',the:['Cộng hai mẫu: 3 + 5 = 8','Mỗi tỉ số bằng 48 : 8 = 6','x = 3 · 6 = 18','y = 5 · 6 = 30'],meo:'Tìm giá trị chung của các tỉ số trước, rồi nhân với từng mẫu.',khen:'Đúng thứ tự! Thử lại: 18 + 30 = 48.',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Dãy tỉ số bằng nhau',hoi:'Đọc kĩ thẻ này nhé.',noi:'• {x/a} = {y/b} = {x+y/a+b} = {x−y/a−b}.\\n• Biết tổng x + y: mỗi tỉ số = **tổng : (a + b)**.\\n• Rồi x = a · (tỉ số), y = b · (tỉ số).\\n• Chẳng hạn: {x/2} = {y/3}, x + y = 20 → mỗi tỉ số 4 → x = 8, y = 12.'})}"
+lam('tl5',them,[0,1,2,3,the,4,'{pha:3,f:sinhGhepDay}',5,6,'{pha:4,f:sinhSxDay}',7,8,9],'{pha:5,f:sinhTong},{pha:5,f:sinhGhepDay}','{pha:6,f:sinhTong},{pha:6,f:sinhGhepDay},{pha:6,f:sinhHieu},{pha:6,f:sinhSxDay}')

@@ -1,0 +1,7 @@
+them=r"""const sinhGhepTimX=()=>{const P=mix([['{x/4} = {6/8}','3'],['{4/5} = {12/x}','15'],['{9/x} = {6/4}','6'],['{x/6} = {10/12}','5'],['{2/7} = {x/21}','6'],['{x/9} = {8/12}','6'],['{3/x} = {9/24}','8']]),Q=[];P.forEach(p=>{if(Q.length<3&&!Q.some(q=>q[1]===p[1]))Q.push(p)});const B=mix(Q.map(p=>p[1]));
+ return{loai:'khay',ghep:1,hoi:'Tìm x. Kéo mỗi tỉ lệ thức tới giá trị x đúng.',nhom:B,the:Q.map(p=>[p[0],B.indexOf(p[1])]),meo:'Nhân chéo, rồi chia cho số đứng cùng phía với x.',khen:'Đúng hết!',ly:QT}};
+const sinhSxTimX=()=>({loai:'sx',hoi:'Tìm x trong {4/5} = {12/x}. Sắp xếp các bước đúng thứ tự.',the:['Nhân chéo: 4 · x = 5 · 12','Tính: 4 · x = 60','Chia: x = 60 : 4','Kết quả: x = 15'],meo:'Nhân chéo trước, rồi chia cho số đi cùng x.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Từ {x/4} = {6/8} suy ra ',' .'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['x · 8 = 4 · 6','x · 4 = 6 · 8','x · 6 = 4 · 8'],sai:['','Nhân chéo: x với 8, 4 với 6.','Nhân chéo: x với 8.'],khen:'Đúng!',ly:'Tích chéo: x · 8 = 4 · 6.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Tìm số chưa biết',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Bước 1: **nhân chéo**.\\n• Bước 2: tính tích đã biết.\\n• Bước 3: **chia** cho số nhân với x.\\n• Chẳng hạn: {x/3} = {10/6} → x · 6 = 3 · 10 = 30 → x = 30 : 6 = 5.'})}"
+lam('tl4',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepTimX}',5,6,'{pha:4,f:sinhSxTimX}',7,8,9,10],'{pha:5,f:sinhX},{pha:5,f:sinhGhepTimX}','{pha:6,f:sinhX},{pha:6,f:sinhGhepTimX},{pha:6,f:sinhAm},{pha:6,f:sinhSxTimX}')

@@ -1,0 +1,7 @@
+them=r"""const sinhGhepCheo=()=>{const P=mix([['{x/5} = {6/10}','x · 10 = 5 · 6'],['{x/4} = {3/6}','x · 6 = 4 · 3'],['{2/x} = {8/12}','2 · 12 = x · 8'],['{3/7} = {x/14}','3 · 14 = 7 · x']]).slice(0,3),B=mix(P.map(p=>p[1]));
+ return{loai:'khay',ghep:1,hoi:'Kéo mỗi tỉ lệ thức tới đẳng thức tích chéo đúng.',nhom:B,the:P.map(p=>[p[0],B.indexOf(p[1])]),meo:'Tích hai số ở hai đầu = tích hai số ở giữa. Nhân **chéo**, không nhân ngang.',khen:'Đúng hết!',ly:QT}};
+const sinhSxX=()=>({loai:'sx',hoi:'Tìm x trong {x/5} = {6/10}. Sắp xếp các bước đúng thứ tự.',the:['Viết tích chéo: x · 10 = 5 · 6','Tính: x · 10 = 30','Chia: x = 30 : 10','Kết quả: x = 3'],meo:'Nhân chéo trước, rồi tính, rồi chia.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Rút gọn {9/12} = ',''],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['{3/4}','{4/3}','{1/3}'],sai:['','Tử nhỏ hơn mẫu, không đảo ngược.','Chia cả tử và mẫu cho 3.'],khen:'Đúng! Nên {3/4} = {9/12} là tỉ lệ thức.',ly:'Chia cả tử và mẫu cho 3.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Tính chất tích chéo',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Nếu {a/b} = {c/d} thì **a · d = b · c**.\\n• Hai số ở hai đầu nhân nhau; hai số ở giữa nhân nhau.\\n• Dùng để kiểm tra, hoặc tìm một số chưa biết.\\n• Chẳng hạn: {x/3} = {8/12} → x · 12 = 3 · 8 = 24 → x = 2.'})}"
+lam('tl2',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepCheo}',5,6,7,'{pha:4,f:sinhSxX}',8,9],'{pha:5,f:sinhX},{pha:5,f:sinhGhepCheo}','{pha:6,f:sinhX},{pha:6,f:sinhGhepCheo},{pha:6,f:sinhTich},{pha:6,f:sinhSxX}')
