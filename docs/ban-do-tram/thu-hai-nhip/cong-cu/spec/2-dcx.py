@@ -1,0 +1,7 @@
+them=r"""const sinhGhepH=()=>{const P=mix([['0,5','Hàng đơn vị'],['0,05','Hàng phần mười'],['0,005','Hàng phần trăm'],['5','Hàng chục'],['50','Hàng trăm']]).slice(0,3),B=mix(P.map(x=>x[1]));
+ return{loai:'khay',ghep:1,hoi:'Độ chính xác d thì làm tròn đến hàng nào? Kéo mỗi thẻ tới đúng hàng.',nhom:B,the:mix(P.map(x=>['d = '+x[0],B.indexOf(x[1])])),meo:'Chữ số 5 của d ở hàng nào thì làm tròn đến hàng **liền trước** hàng đó. Chẳng hạn d = 0,05: số 5 ở hàng phần trăm → làm tròn đến hàng phần mười.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const n=R(10,99),d=[R(0,9),R(0,9),R(1,9),R(1,9)],s=`${n},${d.join('')}`,x=+(n+'.'+d.join('')),r=(Math.round(x*10)/10).toFixed(1).replace('.',',');
+ return{loai:'sx',hoi:`Làm tròn ${s} với độ chính xác 0,05. Xếp các bước.`,the:['Độ chính xác 0,05 → làm tròn đến hàng phần mười',`Chữ số bỏ đi đầu tiên là ${d[1]} ${d[1]<5?'< 5: giữ nguyên':'≥ 5: cộng thêm 1'}`,`${s} ≈ ${r}`],meo:'Chọn hàng trước, rồi nhìn chữ số bỏ đi đầu tiên.',khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Độ chính xác',hoi:'Đọc kĩ thẻ này nhé.',noi:'Độ chính xác d: số làm tròn sai khác số đúng **không quá d**.\\n• d = 0,5 → hàng đơn vị\\n• d = 0,05 → hàng phần mười\\n• d = 0,005 → hàng phần trăm'})}"
+lam('2-dcx',them,[0,1,2,3,4,the,5,6,'{pha:4,f:sinhGhepH}',7,'{pha:4,f:sinhSx}',8,9],'{pha:5,f:sinhGhepH},{pha:5,f:()=>sinhDC()}','{pha:6,f:()=>sinhDC()},{pha:6,f:sinhSx},{pha:6,f:sinhHang},{pha:6,f:sinhGhepH}')

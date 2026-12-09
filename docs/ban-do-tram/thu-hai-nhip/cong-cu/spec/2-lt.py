@@ -1,0 +1,7 @@
+them=r"""const sinhHuong=()=>{const T=[];while(T.length<4){const a=R(0,9),d=[R(0,9),R(0,9),R(0,9),R(0,9)];if(T.some(x=>x[2]===d[2]))continue;T.push([`${a},${d.join('')}… → hàng phần trăm`,d[2]<5?0:1,d[2]])}if(T.every(x=>x[1]===T[0][1]))return sinhHuong();
+ return{loai:'khay',hoi:'Làm tròn đến hàng phần trăm: chữ số hàng phần trăm giữ nguyên hay cộng thêm 1?',nhom:['Giữ nguyên','Cộng thêm 1'],the:mix(T.map(x=>[x[0],x[1]])),meo:'Nhìn chữ số **thứ ba** sau dấu phẩy: nhỏ hơn 5 thì giữ, từ 5 trở lên thì cộng 1.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const a=R(0,9),d=[R(0,9),R(0,8),R(0,9),R(0,9)],x=+(a+'.'+d.join('')),r=(Math.round(x*100)/100).toFixed(2).replace('.',',');
+ return{loai:'sx',hoi:`Làm tròn ${a},${d.join('')}… đến hàng phần trăm. Xếp các bước.`,the:[`Giữ hai chữ số sau dấu phẩy: ${a},${d[0]}${d[1]}`,`Chữ số bỏ đi đầu tiên là ${d[2]}`,`Kết quả: ${r}`],meo:'Giữ đến hàng cần làm tròn, rồi xem chữ số bỏ đi đầu tiên.',khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Làm tròn',hoi:'Đọc kĩ thẻ này nhé.',noi:'Nhìn **chữ số bỏ đi đầu tiên** (ngay bên phải hàng làm tròn):\\n• **nhỏ hơn 5**: giữ nguyên.\\n• **từ 5 trở lên**: cộng thêm 1 vào hàng làm tròn.\\nChẳng hạn: 0,3636… ≈ 0,36;  0,8333… ≈ 0,83;  2,666… ≈ 2,67.'})}"
+lam('2-lt',them,[0,1,2,3,4,the,5,'{pha:4,f:sinhHuong}',6,7,'{pha:4,f:sinhSx}',8,9],'{pha:5,f:sinhHuong},{pha:5,f:()=>manLT(sinhLT())}','{pha:6,f:()=>manLT(sinhLT())},{pha:6,f:sinhSx},{pha:6,f:sinhHoi},{pha:6,f:sinhHuong}')

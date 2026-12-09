@@ -1,0 +1,8 @@
+them=r"""const sinhKhayPL=()=>{const D=[['−9',0],['√64',0],['−√25',0],['{3/7}',1],['0,(5)',1],['−1,25',1],['√5',2],['π',2],['√10',2]];
+ return{loai:'khay',hoi:'Mỗi số thuộc nhóm nào? Kéo vào đúng ô.',nhom:['Số nguyên','Hữu tỉ, không nguyên','Vô tỉ'],the:mix([...mix(D.slice(0,3)).slice(0,2),...mix(D.slice(3,6)).slice(0,2),...mix(D.slice(6)).slice(0,2)]),meo:'Căn của số chính phương là số nguyên (√64 = 8). Căn của số không chính phương là vô tỉ.',khen:'Đúng hết!',ly:QT}};
+const sinhDS=()=>{const D=[['Mọi số nguyên đều là số hữu tỉ',0],['π là số thực',0],['Mọi số vô tỉ đều là số thực',0],['√16 là số vô tỉ',1],['0,(3) là số vô tỉ',1],['√2 là số hữu tỉ',1]];
+ return{loai:'khay',hoi:'Câu nào đúng, câu nào sai? Kéo vào đúng ô.',nhom:['Đúng','Sai'],the:mix(mix(D.slice(0,3)).slice(0,2).concat(mix(D.slice(3)).slice(0,2))),meo:'Số thực gồm số hữu tỉ và số vô tỉ.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Mọi số nguyên đều là số',' .'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['hữu tỉ','vô tỉ','tự nhiên'],sai:['','Số nguyên viết được thành phân số.','−3 không là số tự nhiên.'],khen:'Đúng!',ly:'Chẳng hạn −3 = {−3/1}.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Số thực',hoi:'Đọc kĩ thẻ này nhé.',noi:'**Số thực** gồm số **hữu tỉ** và số **vô tỉ**.\\n• Số nguyên cũng là số hữu tỉ (−9 = {−9/1}).\\n• √64 = 8 là số nguyên; √5 là số vô tỉ.\\n• Mọi số ta đã học đều là số thực.'})}"
+lam('2-pl',them,[re0,1,2,4,the,5,'{pha:4,f:sinhKhayPL}',6,7,'{pha:4,f:sinhDS}',8,9],'{pha:5,f:sinhKhayPL},{pha:5,f:sinhThuoc}','{pha:6,f:sinhPL},{pha:6,f:sinhKhayPL},{pha:6,f:sinhThuoc},{pha:6,f:sinhDS}')

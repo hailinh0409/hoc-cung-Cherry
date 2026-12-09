@@ -1,0 +1,6 @@
+them=r"""const sinhKhayVT=()=>{const D=[['0,(7)',0],['√36',0],['{2/3}',0],['−1,5',0],['√2',1],['π',1],['√11',1],['0,1010010001…',1]];
+ return{loai:'khay',hoi:'Số nào hữu tỉ, số nào vô tỉ? Kéo vào đúng ô.',nhom:['Hữu tỉ','Vô tỉ'],the:mix(mix(D.slice(0,4)).slice(0,2).concat(mix(D.slice(4)).slice(0,2))),meo:'Vô tỉ: vô hạn **không** có chu kì. Căn của số chính phương là số nguyên.',khen:'Đúng hết!',ly:QT}};
+const sinhGhepTP=()=>{const B=mix(['Hữu hạn','Vô hạn tuần hoàn','Vô hạn không tuần hoàn']);return{loai:'khay',ghep:1,hoi:'Kéo mỗi số tới loại số thập phân của nó.',nhom:B,the:mix([[pick(['0,375','1,25','0,4']),B.indexOf('Hữu hạn')],[pick(['0,(15)','0,8(3)','2,(6)']),B.indexOf('Vô hạn tuần hoàn')],[pick(['1,41421356…','3,14159265…','2,23606797…']),B.indexOf('Vô hạn không tuần hoàn')]]),meo:'Có chu kì → tuần hoàn. Không có chu kì → vô tỉ.',khen:'Đúng hết!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Số vô tỉ',hoi:'Đọc kĩ thẻ này nhé.',noi:'Số **vô tỉ**: số thập phân **vô hạn không tuần hoàn** (không có chu kì).\\n• √2 = 1,41421356…;  π = 3,14159265…\\n• 0,(15) có chu kì nên là số **hữu tỉ**.\\n• √36 = 6 là số hữu tỉ.'})}"
+lam('2-vt',them,[0,1,2,3,4,the,5,'{pha:4,f:sinhKhayVT}',6,7,'{pha:4,f:sinhGhepTP}',8,9],'{pha:5,f:sinhKhayVT},{pha:5,f:sinhChonVT}','{pha:6,f:sinhChonVT},{pha:6,f:sinhGhepTP},{pha:6,f:sinhLoai},{pha:6,f:sinhKhayVT}')

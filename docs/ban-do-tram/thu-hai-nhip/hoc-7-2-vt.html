@@ -107,6 +107,26 @@ sup.mb{vertical-align:.95em}sup .blank,sup.mb .blank{height:28px;min-width:30px;
 .ngl{display:inline-block;transform:scaleY(1.9);font-weight:500;margin:0 .03em}
 .can{white-space:nowrap;display:inline-flex;align-items:stretch;vertical-align:-.22em}.can.cao{vertical-align:middle}.can .cd{flex:none;width:.6em;height:auto;display:block;overflow:visible}.can.cao .cd{width:.75em}.can .cb{display:inline-block;border-top:1.7px solid currentColor;padding:.1em .1em 0 .04em;line-height:1.1}
 .bt .dg{display:block!important;line-height:2.3}.bt .dg>.blank,.bt .dg .ps,.bt .dg .blank{vertical-align:middle}
+.hinh{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px;margin-bottom:10px;display:flex;justify-content:center}
+.hinh svg{width:100%;max-width:340px;height:auto;max-height:230px;font-family:Nunito,sans-serif}
+.hinh .ln{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;fill:none}.hinh .ln2{stroke:var(--mute,#7a8a86);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.hinh text{font-weight:800;font-size:15px;fill:var(--ink)}.hinh text.nh{font-size:14px}.nw{white-space:nowrap}.hinh text.sd{font-size:13px;font-weight:700;fill:#3b7dd8}
+.gh{position:relative;display:inline-block;padding-top:.26em;line-height:1.15}.gh.g1::before{left:-4%;right:-4%;height:.36em;top:-.08em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 30L50 1L100 30L100 42L50 13L0 42Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 30L50 1L100 30L100 42L50 13L0 42Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat}.gh::before{content:'';position:absolute;left:4%;right:4%;top:-.2em;height:.5em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 33L50 2L100 33L100 41L50 10L0 41Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 33L50 2L100 33L100 41L50 10L0 41Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* keo-tha */
+.the2{background:var(--yelbg);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:8px}.the2-t{font-weight:900;font-size:15px;color:#8a5a14;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}.the2-n{font-size:17px;line-height:1.5;white-space:pre-line}
+.kt{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.khay2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;padding:8px;border:2px dashed var(--line);border-radius:16px}
+.khay2 .rong2{color:var(--mute);font-size:14px;align-self:center}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bins.ba{grid-template-columns:1fr 1fr 1fr}
+.bins.doc{grid-template-columns:1fr}.bins.doc .bin{display:flex;align-items:center;gap:8px;min-height:58px}.bins.doc .bin{flex-wrap:nowrap}.bins.doc .bin-t{width:auto;flex:0 0 40%;text-align:left;margin:0}
+.bin{min-height:74px;border:2px solid var(--line);border-radius:16px;padding:6px;background:var(--card);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center}
+.bin-t{width:100%;font-weight:900;font-size:14.5px;color:var(--mute);text-align:center;margin-bottom:2px}
+.tk{padding:8px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;font-weight:800;font-size:15.5px;touch-action:none;user-select:none;cursor:grab}
+.tk.sel{border-color:var(--gold);background:var(--yelbg)}.tk.good{border-color:var(--ok);background:var(--okbg)}.tk.bad{border-color:var(--red);background:var(--redbg)}
+.tk.keo{position:relative;z-index:9;box-shadow:0 8px 18px rgba(0,0,0,.18);cursor:grabbing}
+.slots{display:flex;flex-direction:column;gap:6px}.slot{display:flex;align-items:center;gap:8px;min-height:50px;border:2px dashed var(--line);border-radius:14px;padding:4px 8px}
+.slot .so2{flex:0 0 26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:900;font-size:14px}.slot .tk{flex:1;text-align:left}
+.goiy2{font-size:13px;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
@@ -137,7 +157,7 @@ const PSO=/\{([^{}\/]+)\/([^{}\/]+)\}/g;
 const ps=h=>h.replace(PSO,(_,t,m)=>`<span class="ps" role="img" aria-label="${t.replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'ô trống')} phần ${m.replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'ô trống')}"><span>${t}</span><span>${m}</span></span>`);
 const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ᵐ':'m','ⁿ':'n','·':' · '};
 // công thức: căn có gạch ngang, ngoặc cao quanh phân số, số mũ bằng <sup>, "mũ [ô]" thành ô số mũ
-const cthuc=h=>h.replace(/ mũ (\[\d+\])/g,'<sup class="mb">$1</sup>').replace(/ mũ \(([^()]*)\)/g,'<sup>$1</sup>')
+const cthuc=h=>h.replace(/«([^»]+)»/g,(_,x)=>`<span class="gh${x.length===1?' g1':''}">${x}</span>`).replace(/Δ([A-Z]+)/g,'<span class="nw">Δ$1</span>').replace(/ mũ (\[\d+\])/g,'<sup class="mb">$1</sup>').replace(/ mũ \(([^()]*)\)/g,'<sup>$1</sup>')
  .replace(/√(\{[^{}]*\/[^{}]*\}|\([^()]*\)|[0-9]+(?:,[0-9]+)?)/g,(_,x)=>`<span class="can${x[0]==='{'?' cao':''}"><svg class="cd" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.4 11.6 2.7 10.3 5.3 19.2 9.6.85H10" fill="none" stroke="currentColor" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="cb">${x[0]==='('?x.slice(1,-1):x}</span></span>`)
  .replace(/\((\{[^{}]*\/[^{}]*\})\)/g,'<span class="ngl">(</span>$1<span class="ngl">)</span>')
  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵐⁿ]+(?:·[⁰¹²³⁴⁵⁶⁷⁸⁹ᵐⁿ]+)?/g,m=>'<sup>'+[...m].map(c=>SUPM[c]).join('')+'</sup>')
@@ -231,19 +251,26 @@ const sinhChonVT=()=>{const a=viTi(),b=huuTi();let c=huuTi();while(c.s===b.s)c=h
 const sinhLoai=()=>{const x=Math.random()<.5?viTi():huuTi();return{loai:'chon',hoi:`${x.s} là số hữu tỉ hay số vô tỉ?`,opts:x.vt?['Số vô tỉ','Số hữu tỉ']:['Số hữu tỉ','Số vô tỉ'],sai:['',x.g+'.'],khen:`Đúng! ${x.g}.`,ly:x.g+'.'}};
 const sinhBP=()=>{const n=pick([2,3,5,7]),a=catBo(Math.sqrt(n),1),b=catBo(Math.sqrt(n),2),k=pick([1,2]),x=k===1?a:b,r=sach(x*x);
  return dien([[`${tps(x)}² = [0]`]],[r],{phay:1,hoi:`Thử xem ${tps(x)} bình phương có bằng ${n} không. Tính ${tps(x)} · ${tps(x)}.`,kiem:kSo(r,[[sach(2*x),'Bình phương là nhân với **chính nó**, không phải nhân 2.']],`Nhân như số tự nhiên rồi đếm ${2*k} chữ số sau dấu phẩy.`),khen:`Đúng! ${tps(r)} gần ${n} nhưng chưa bằng ${n}. Thêm bao nhiêu chữ số cũng không bằng đúng ${n}.`,ly:`${tps(x)}² = ${tps(r)}.`})};
+const sinhKhayVT=()=>{const D=[['0,(7)',0],['√36',0],['{2/3}',0],['−1,5',0],['√2',1],['π',1],['√11',1],['0,1010010001…',1]];
+ return{loai:'khay',hoi:'Số nào hữu tỉ, số nào vô tỉ? Kéo vào đúng ô.',nhom:['Hữu tỉ','Vô tỉ'],the:mix(mix(D.slice(0,4)).slice(0,2).concat(mix(D.slice(4)).slice(0,2))),meo:'Vô tỉ: vô hạn **không** có chu kì. Căn của số chính phương là số nguyên.',khen:'Đúng hết!',ly:QT}};
+const sinhGhepTP=()=>{const B=mix(['Hữu hạn','Vô hạn tuần hoàn','Vô hạn không tuần hoàn']);return{loai:'khay',ghep:1,hoi:'Kéo mỗi số tới loại số thập phân của nó.',nhom:B,the:mix([[pick(['0,375','1,25','0,4']),B.indexOf('Hữu hạn')],[pick(['0,(15)','0,8(3)','2,(6)']),B.indexOf('Vô hạn tuần hoàn')],[pick(['1,41421356…','3,14159265…','2,23606797…']),B.indexOf('Vô hạn không tuần hoàn')]]),meo:'Có chu kì → tuần hoàn. Không có chu kì → vô tỉ.',khen:'Đúng hết!',ly:QT}};
+
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: số hữu tỉ viết thành số thập phân thì ra loại nào?',opts:['Hữu hạn hoặc vô hạn tuần hoàn','Chỉ hữu hạn','Vô hạn không có chu kì'],sai:['','{1/3} = 0,(3) là vô hạn tuần hoàn, vẫn là số hữu tỉ.','Phân số chia ra luôn dừng hoặc có chu kì.'],khen:'Đúng! Vậy có số nào vô hạn mà **không** có chu kì không?',ly:QT})},
  {pha:1,f:()=>dien([['0,1010010001000010…'],['Sau mỗi chữ số 1, số chữ số 0 tăng thêm 1.'],['Chữ số 1 tiếp theo có [0] chữ số 0 đứng trước']],[5],{hoi:'Xem quy luật: 1, rồi một số 0, rồi 1, rồi hai số 0… Đoạn tiếp theo có mấy chữ số 0?',kiem:kSo(5,[[4,'Đoạn cuối đã có 4 chữ số 0.']],'Đếm số 0 trong từng đoạn: 1, 2, 3, 4…'),khen:'Đúng! Đoạn 0 dài mãi ra nên **không có nhóm nào lặp lại** đều đặn: số này vô hạn nhưng **không tuần hoàn**.',ly:'Đoạn sau có 5 chữ số 0.'})},
  {pha:1,f:()=>dien([['Tìm số x mà x² = 2'],['1,4² = [0]'],['1,41² = [1]']],[1.96,1.9881],{phay:1,hoi:'Thử từng số. Tính hai bình phương.',kiem:v=>gan1(v[0],1.96)?gan1(v[1],1.9881)?'':'141 · 141 = 19881, có 4 chữ số sau dấu phẩy.':'14 · 14 = 196, có 2 chữ số sau dấu phẩy.',khen:'Đúng! Càng gần 2 mà chưa bằng 2. Số x đó là **√2** = 1,41421356…, không có chu kì.',ly:'1,4² = 1,96; 1,41² = 1,9881.'})},
  {pha:1,f:()=>({loai:'chon',hoi:'π = 3,14159265358979… (tỉ số chu vi và đường kính hình tròn). Có chu kì không?',opts:['Không có chu kì','Chu kì là 14','Chu kì là 1415'],sai:['','Sau 3,14 là 1, rồi 5, không lặp lại 14.','Sau 1415 là 9265, không lặp lại.'],khen:'Đúng! π cũng là số vô hạn không tuần hoàn.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Số thập phân vô hạn không tuần hoàn gọi là số',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['vô tỉ','hữu tỉ','nguyên'],sai:['','Số hữu tỉ hữu hạn hoặc có chu kì.','Số nguyên không có chữ số sau dấu phẩy.'],khen:'Đúng! Tập hợp các số vô tỉ kí hiệu là I.',ly:QT})},
+ {pha:2,f:()=>({loai:'the',tieu:'Số vô tỉ',hoi:'Đọc kĩ thẻ này nhé.',noi:'Số **vô tỉ**: số thập phân **vô hạn không tuần hoàn** (không có chu kì).\n• √2 = 1,41421356…;  π = 3,14159265…\n• 0,(15) có chu kì nên là số **hữu tỉ**.\n• √36 = 6 là số hữu tỉ.'})},
  {pha:3,f:()=>({loai:'chon',hoi:'Cherry xếp ba số: 0,(7) có chu kì nên **hữu tỉ**; √36 = 6 nên **hữu tỉ**. Còn √11 = 3,31662479…?',opts:['Số vô tỉ','Số hữu tỉ'],sai:['','Không tìm được nhóm chữ số nào lặp lại; 11 cũng không phải số chính phương.'],khen:'Đúng! √ của số không chính phương là số vô tỉ.',ly:'√11 là số vô tỉ.'})},
+ {pha:4,f:sinhKhayVT},
  {pha:4,f:sinhChonVT},
  {pha:4,f:sinhLoai},
+ {pha:4,f:sinhGhepTP},
  {pha:4,f:()=>({loai:'chon',hoi:'Bạn Minh nói: "0,(15) là số vô tỉ vì nó vô hạn". Minh sai ở đâu?',opts:['0,(15) có chu kì 15 nên là số hữu tỉ','Minh đúng: cứ vô hạn là vô tỉ','0,(15) là số nguyên'],sai:['','Vô hạn **tuần hoàn** vẫn là hữu tỉ. Vô tỉ phải vô hạn **không** tuần hoàn.','0,(15) nằm giữa 0 và 1, không phải số nguyên.'],khen:'Đúng! 0,(15) = {5/33} là số hữu tỉ.',ly:'Có chu kì thì là số hữu tỉ.'})},
  {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Căn bậc hai của số tự nhiên không phải số chính phương là số',' .'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['vô tỉ','hữu tỉ','âm'],sai:['','√2, √3, √5… không viết được thành phân số.','Căn bậc hai số học không bao giờ âm.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
-const KHEP=[{pha:5,f:sinhChonVT},{pha:5,f:sinhLoai}];
-const SAO=[{pha:6,f:sinhChonVT},{pha:6,f:sinhLoai},{pha:6,f:sinhBP},{pha:6,f:sinhLoai}];
+const KHEP=[{pha:5,f:sinhKhayVT},{pha:5,f:sinhChonVT}];
+const SAO=[{pha:6,f:sinhChonVT},{pha:6,f:sinhGhepTP},{pha:6,f:sinhLoai},{pha:6,f:sinhKhayVT}];
 
 /* ---------- lời Cherry hiện dần từng chữ ---------- */
 const GO={html:null,t:null,done:true,ket:null};
@@ -264,7 +291,7 @@ const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(locatio
 let S;
 function batDau(){S={q:DAY.map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],hang:[],mau:null};vao()}
 function vao(){const it=S.q[S.i];S.m={...it.f(it.lai),pha:it.pha,ten:it.ten,lai:it.lai};S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
- const m=S.m;S.st={hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
+ const m=S.m;S.st={hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,dat:{},xep:[],keo:null,ordT:m.the?mix(m.the.map((_,k)=>k)):null,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
 function pose(n){const s='cherry/'+n+'.webp';if(!$('#cimg').src.endsWith(s))$('#cimg').src=s}
 function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.q[k].pha===p);if(!ds.length)return 0;
   const xong=ds.filter(k=>k<S.i||(k===S.i&&S.done)).length;return Math.round(100*xong/ds.length)});
@@ -272,8 +299,10 @@ function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.
  $('#bx').onclick=()=>veBanDo()}
 const xongHan=()=>S.done&&(S.ok||S.lan>=2||S.m.pha===6);
 const soNhap=s=>+(s.replace(MINUS,'-'));
-function ready(){const m=S.m,a=S.st;if(m.loai==='dien')return (!m.nhay||a.hop>=m.k)&&a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
+function ready(){const m=S.m,a=S.st;if(m.loai==='the')return true;if(m.loai==='khay')return m.the.every((_,i)=>a.dat[i]!=null);if(m.loai==='sx')return a.xep.length===m.the.length;if(m.loai==='dien')return (!m.nhay||a.hop>=m.k)&&a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
 function kiemTra(){const m=S.m,a=S.st;
+ if(m.loai==='khay'){const sai=m.the.map((_,i)=>i).filter(i=>a.dat[i]!==m.the[i][1]);if(!sai.length)return{ok:true};const t=m.the[sai[0]];return{ok:false,sai,msg:(m.goi&&m.goi(t[0],m.nhom[a.dat[sai[0]]],m.nhom[t[1]]))||`Thẻ **${t[0]}** chưa đúng ô.`+(m.meo?' '+m.meo:'')}}
+ if(m.loai==='sx'){let dau=0;while(dau<m.the.length&&a.xep[dau]===dau)dau++;return dau===m.the.length?{ok:true}:{ok:false,dau,msg:(m.meo?m.meo+' ':'')+`Từ thẻ thứ ${dau+1} chưa đúng thứ tự.`}}
  if(m.loai==='dien'){const l=m.kiem(a.v.map(soNhap));return l?{ok:false,msg:l}:{ok:true}}
  if(m.loai==='truc'){const x=F(a.sel,m.q);return bang(x,m.kt)?{ok:true}:{ok:false,msg:m.sai(x)}}
  if(m.loai==='chu')return a.sel===m.dung?{ok:true}:{ok:false,msg:m.sai[a.sel]};
@@ -289,7 +318,27 @@ function veTruc(m,a,d){const W=320,P=18,N=(m.hi-m.lo)*m.q,sp=(W-2*P)/N,X=n=>P+(n
  if(!d)for(let n=m.lo*m.q;n<=m.hi*m.q;n++)s+=`<rect data-n="${n}" x="${X(n)-sp/2}" y="0" width="${sp}" height="104" role="button" aria-label="${n}/${m.q}"/>`;
  s+='</svg>';const g=a.sel==null?'Chạm một vạch trên trục.':`Cậu chọn: <b>${md(vt(F(a.sel,m.q)))}</b>`;
  return `<div class="truc">${s}</div><div class="gt">${g}</div>`}
-function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';
+/* keo-tha: khay (phân loại, ghép cặp) và sx (sắp xếp) */
+function theK(m,a,i,cls){return `<button class="tk${cls?' '+cls:''}" data-th="${i}">${md(m.loai==='sx'?m.the[i]:m.the[i][0])}</button>`}
+function veKhay(m,a,d,xong){const lo=i=>xong&&!S.ok?m.the[i][1]:a.dat[i],sai=(S.kq&&S.kq.sai)||[],cl=i=>d?((S.ok||xong||!sai.includes(i))?'good':'bad'):a.keo===i?'sel':'';
+ const tr=a.ordT.filter(i=>lo(i)==null).map(i=>theK(m,a,i,cl(i))).join('');
+ return `<div class="kt">${d?'':`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Kéo thẻ vào ô, hoặc chạm thẻ rồi chạm ô.</div>`}<div class="bins${m.ghep?' doc':m.nhom.length>2?' ba':''}">${m.nhom.map((t,k)=>`<div class="bin" data-bin="${k}"><div class="bin-t">${md(t)}</div>${a.ordT.filter(i=>lo(i)===k).map(i=>theK(m,a,i,cl(i))).join('')}</div>`).join('')}</div></div>`}
+function veSx(m,a,d,xong){const n=m.the.length,dau=S.kq&&S.kq.dau!=null?S.kq.dau:n,o=j=>xong&&!S.ok?j:a.xep[j];let h='<div class="kt"><div class="slots">';
+ for(let j=0;j<n;j++){const i=o(j);h+=`<div class="slot" data-slot="${j}"><span class="so2">${j+1}</span>${i==null?'':theK(m,a,i,d?((S.ok||xong||j<dau)?'good':'bad'):'')}</div>`}
+ h+='</div>';if(!d){const tr=a.ordT.filter(i=>!a.xep.includes(i)).map(i=>theK(m,a,i,'')).join('');h+=`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Chạm lần lượt từng thẻ theo đúng thứ tự. Chạm thẻ đã xếp để lấy ra.</div>`}
+ return h+'</div>'}
+function ganKeo(a,M){const m=S.m;if(m.loai!=='khay'&&m.loai!=='sx')return;
+ const cham=i=>{if(m.loai==='khay')a.keo=a.keo===i?null:i;else a.xep=a.xep.includes(i)?a.xep.filter(x=>x!==i):a.xep.concat(i);ve()};
+ const tha=(i,t)=>{const b=t&&t.closest('[data-bin]'),k=t&&t.closest('[data-khay]'),sl=t&&t.closest('[data-slot]');
+  if(m.loai==='khay'){if(b)a.dat[i]=+b.dataset.bin;else if(k)delete a.dat[i];a.keo=null}
+  else{a.xep=a.xep.filter(x=>x!==i);if(sl)a.xep.splice(Math.min(+sl.dataset.slot,a.xep.length),0,i)}ve()};
+ M.querySelectorAll('[data-th]').forEach(e=>{e.onpointerdown=ev=>{const i=+e.dataset.th,x0=ev.clientX,y0=ev.clientY;let mv=false;try{e.setPointerCapture(ev.pointerId)}catch(_){}
+  e.onpointermove=q=>{const dx=q.clientX-x0,dy=q.clientY-y0;if(!mv&&Math.hypot(dx,dy)>8){mv=true;e.classList.add('keo')}if(mv)e.style.transform=`translate(${dx}px,${dy}px)`};
+  e.onpointerup=q=>{e.onpointermove=e.onpointerup=null;if(mv){e.style.visibility='hidden';const t=document.elementFromPoint(q.clientX,q.clientY);e.style.visibility='';tha(i,t)}else cham(i)};
+  e.onpointercancel=()=>{e.onpointermove=e.onpointerup=null;ve()}}});
+ if(m.loai==='khay'){M.querySelectorAll('[data-bin]').forEach(b=>b.onclick=ev=>{if(ev.target.closest('[data-th]')||a.keo==null)return;a.dat[a.keo]=+b.dataset.bin;a.keo=null;ve()});
+  const k=M.querySelector('[data-khay]');if(k)k.onclick=ev=>{if(ev.target.closest('[data-th]')||a.keo==null)return;delete a.dat[a.keo];a.keo=null;ve()}}}
+function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';if(m.hinh)h+=`<div class="hinh">${typeof m.hinh==='function'?m.hinh(d&&(S.ok||xong)):m.hinh}</div>`;
  if(m.loai==='truc')h+=veTruc(m,a,d);
  if(m.nhay)h+=veNhay(m,a,d);const chuaNhay=m.nhay&&a.hop<m.k&&!d;
  if(m.xemHang)h+=`<div class="card">${S.hang.map(x=>`<div class="hang">${md(x)}</div>`).join('')}</div>`;
@@ -299,6 +348,8 @@ function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';
  if(m.loai==='chu')h+=`<div class="chu${m.bai?' bai':''}">${m.chu.map((t,i)=>{let c='';if(d){if(i===m.dung&&(S.ok||xong))c='good';else if(i===a.sel)c='bad'}else if(i===a.sel)c='sel';return `<button class="${c}" data-c="${i}" ${d?'disabled':''}>${md(t)}</button>`}).join('')}</div>`;
  if(m.loai==='meo'){const k=a.sel==null?null:a.ord[a.sel];h+=`<div class="meo">${md(m.mau[0])} <u>${xong?md(m.opts[0]):k==null?'&nbsp;':md(m.opts[k])}</u> ${md(m.mau[1])}</div>`}
  if(m.loai==='chon'||m.loai==='meo')h+=`<div class="opts${m.so?' so':''}">${a.ord.map((k,i)=>{let c='';if(d){if(k===0&&(S.ok||xong))c=' good';else if(i===a.sel)c=' bad'}else if(i===a.sel)c=' sel';return `<button class="opt${c}" data-o="${i}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
+ if(m.loai==='the')h+=`<div class="the2"><div class="the2-t">${md(m.tieu||'Ghi nhớ')}</div><div class="the2-n">${md(m.noi)}</div>${m.hinh2?`<div class="hinh">${m.hinh2}</div>`:''}</div>`;
+ if(m.loai==='khay')h+=veKhay(m,a,d,xong);if(m.loai==='sx')h+=veSx(m,a,d,xong);
  if(m.pha===6&&!d)h+=`<p class="note">Câu lấy sao: làm một lần, không có gợi ý.</p>`;
  return h}
 function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date.now()<S.khoa,xong=xongHan();
@@ -309,7 +360,8 @@ function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date
  const nav=$('#nav');nav.className='nav'+(S.done?(S.ok?' ok':' no'):'');
  if(S.done)nav.innerHTML=`<button class="go" id="go">${xong?'Tiếp tục':'Thử lại'}</button>`;
  else nav.innerHTML=`<button class="go" id="go" ${!ready()||locked||!GO.done?'disabled':''} ${ready()&&!locked?'data-cho="1"':''}>${locked?'Đọc kĩ đã…':'Kiểm tra'}</button>`;
- $('#go').onclick=S.done?(xong?tiep:thuLai):kiem;gan()}
+ if(m.loai==='the'&&!S.done){nav.className='nav';nav.innerHTML=`<button class="go" id="go">Đã hiểu</button>`}
+ $('#go').onclick=m.loai==='the'&&!S.done?tiep:S.done?(xong?tiep:thuLai):kiem;gan()}
 function gan(){const a=S.st,M=$('#main');if(S.done)return;
  M.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const k=e.dataset.k,v=a.v[a.act];
   if(k==='del')a.v[a.act]=v.slice(0,-1);else if(k==='nx')a.act=(a.act+1)%S.m.n;else if(k===MINUS){if(!v)a.v[a.act]=MINUS}else if(k==='.'){if(!v.includes('.'))a.v[a.act]=(v===''||v===MINUS?v+'0':v)+'.'}else if(v.replace(MINUS,'').length<(S.m.phay?8:5))a.v[a.act]=(v==='0'?'':v===MINUS+'0'?MINUS:v)+k;ve()});
@@ -317,8 +369,8 @@ function gan(){const a=S.st,M=$('#main');if(S.done)return;
  const nh=$('#nh');if(nh)nh.onclick=()=>{if(a.hop<S.m.k){a.hop++;ve();if(a.hop===S.m.k){const M=$('#main');M.scrollTo({top:M.scrollHeight,behavior:'smooth'})}}};
  M.querySelectorAll('[data-n]').forEach(e=>e.addEventListener('click',()=>{a.sel=+e.dataset.n;ve()}));
  M.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.o;ve()});
- M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()})}
-function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.shown;S.done=true;S.ok=kq.ok;S.lan++;
+ M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()});ganKeo(a,M)}
+function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.shown;S.kq=kq;S.done=true;S.ok=kq.ok;S.lan++;
  if(S.lan===1){S.tong++;if(kq.ok)S.dung1++}
  if(m.pha===6)S.sao.push(kq.ok);
  if(!kq.ok){S.msg=kq.msg;if(dt<4000){if(++S.quick>=3){S.quick=0;S.voi++;S.cham=true}}else S.quick=0}else S.quick=0;
@@ -326,7 +378,7 @@ function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.show
  if(!kq.ok&&S.lan>=2&&m.pha<6&&!S.q[S.i].lai)S.q.push({...S.q[S.i],lai:1});
  ve()}
 function thuLai(){const a=S.st,m=S.m;S.done=false;S.ok=null;S.shown=Date.now();
- if(m.loai==='dien'){a.v=a.v.map(()=>'');a.act=0}else a.sel=null;
+ if(m.loai==='dien'){a.v=a.v.map(()=>'');a.act=0}else if(m.loai==='khay'){(S.kq&&S.kq.sai||[]).forEach(i=>delete a.dat[i]);a.keo=null}else if(m.loai==='sx'){a.xep=a.xep.slice(0,S.kq&&S.kq.dau||0)}else a.sel=null;
  if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}ve()}
 function tiep(){if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}
  S.i++;if(S.i===S.q.length){if(!S.vaoSao){S.vaoSao=1;return moSao()}S.ket=1;return ve()}vao()}
