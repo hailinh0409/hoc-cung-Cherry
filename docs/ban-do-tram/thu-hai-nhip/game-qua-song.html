@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cherry qua sông · Tìm x trong tỉ lệ thức</title>
+<style>
+:root{--ink:#17324d;--green:#2fb787;--red:#ef3b55;--gold:#f2b705;--sky:#cfeefe;--water:#4aa8e0;--bank:#8fcf6a;--panel:#fffdf7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#e9f6ff;overflow:hidden;user-select:none}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+/* khung cảnh */
+#scene{position:relative;height:46%;min-height:250px;overflow:hidden;background:linear-gradient(#bfe7ff,#e6f7ff 55%)}
+#world{position:absolute;left:0;top:0;height:100%;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.cloud{position:absolute;background:#fff;border-radius:40px;opacity:.9}
+.water{position:absolute;bottom:0;height:42%;background:linear-gradient(#5bb8ec,#3a8fd0)}
+.wave{position:absolute;bottom:34%;height:10px;border-radius:50%;background:rgba(255,255,255,.45);animation:wv 3s ease-in-out infinite}
+@keyframes wv{50%{transform:translateX(14px)}}
+.bank{position:absolute;bottom:0;height:46%;background:var(--bank);border-radius:0 0 0 0}
+.bank.l{border-top-right-radius:40px}.bank.r{border-top-left-radius:40px}
+.tree{position:absolute;bottom:44%;width:60px;height:80px}
+.stone{position:absolute;bottom:30%;width:64px;height:26px;margin-left:-32px;border-radius:50%;background:#9aa7b4;box-shadow:inset 0 -6px 0 #7b8794;transition:transform .4s,opacity .4s}
+.stone.gold{background:#f6d365;box-shadow:inset 0 -6px 0 #d9a92b}
+.stone.ghost{background:transparent;box-shadow:none;border:3px dashed rgba(255,255,255,.85)}
+.stone.pop{animation:pop .45s}
+@keyframes pop{0%{transform:translateY(40px) scale(.6);opacity:0}70%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+.stone.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#cherry{position:absolute;bottom:calc(30% + 14px);width:86px;margin-left:-43px;transition:left .6s cubic-bezier(.3,.8,.3,1);z-index:3;pointer-events:none}
+#cherry img{width:100%;display:block}
+#cherry.jump{animation:jp .6s}
+@keyframes jp{40%{transform:translateY(-46px)}}
+#bub{position:absolute;left:10px;right:10px;top:10px;z-index:4;background:#fff;border-radius:16px;padding:9px 12px;font-weight:700;font-size:15px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.08);transition:background .2s}
+#bub.ok{background:#e3f8ee}#bub.no{background:#ffe9ec}
+#bub .the{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:9px;background:var(--gold);color:#fff;font-size:12px;cursor:pointer}
+/* thanh trên */
+#hud{position:absolute;left:0;right:0;bottom:6px;z-index:4;display:flex;align-items:center;gap:8px;padding:0 10px;pointer-events:none}
+#hud .x{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.85);font-size:18px;font-weight:900;color:var(--ink)}
+#combo{margin-left:auto;background:rgba(255,255,255,.85);border-radius:14px;padding:3px 10px;font-weight:900;font-size:14px}
+#combo.hot{background:#ffd6e4;color:#c2185b;animation:pu .5s}
+@keyframes pu{50%{transform:scale(1.15)}}
+#hoa{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:10px;background:#ffb7cf;border-radius:60% 0 60% 0;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translate(40px,320px) rotate(400deg);opacity:0}}
+/* bảng câu hỏi */
+#panel{flex:1;background:var(--panel);border-top:4px solid #e3d8bd;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+#q{font-weight:800;font-size:17px;line-height:1.45;text-align:center;min-height:26px;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.1}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.x{color:#d81b60}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opt{border:none;border-radius:16px;padding:12px;font:800 17px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:0 4px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset;cursor:pointer}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset}
+.opt.ok{background:#e3f8ee;box-shadow:0 4px 0 #9fdcbf,0 0 0 2px var(--green) inset}
+.opt.no{background:#ffe9ec;box-shadow:0 4px 0 #f4b3bd,0 0 0 2px var(--red) inset;animation:sh .45s}
+/* đá nổi để kéo */
+.float{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.fs{touch-action:none;min-width:74px;padding:10px 12px;border-radius:50%;background:#9aa7b4;color:#fff;font:900 19px Nunito,system-ui,sans-serif;text-align:center;box-shadow:inset 0 -6px 0 #7b8794;cursor:grab;animation:bob 2.4s ease-in-out infinite}
+.fs:nth-child(2){animation-delay:.4s}.fs:nth-child(3){animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.fs.drag{position:fixed;z-index:20;animation:none;pointer-events:none;transform:scale(1.1)}
+.hint{text-align:center;font-size:13px;color:#7a8794;font-weight:700}
+/* ô nhập */
+.ans{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:900;font-size:22px}
+.box{min-width:84px;height:48px;border-radius:12px;border:3px solid #cfc6b0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+.box.on{border-color:var(--water)}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.k{border:none;border-radius:12px;padding:11px 0;font:900 19px Nunito,system-ui,sans-serif;background:#fff;color:var(--ink);box-shadow:0 3px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset}
+.k.go{grid-column:span 2;background:var(--green);color:#fff;box-shadow:0 3px 0 #1f8a63}
+/* xếp bước */
+.steps{display:flex;flex-direction:column;gap:8px}
+.st{border:none;border-radius:14px;padding:10px 12px;text-align:left;font:800 15px Nunito,system-ui,sans-serif;background:#fff;color:var(--ink);box-shadow:0 3px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset}
+.st b{display:inline-block;width:24px;height:24px;border-radius:50%;background:#e8e1d0;color:#fff;text-align:center;line-height:24px;margin-right:8px;font-size:13px}
+.st.done{background:#e3f8ee}.st.done b{background:var(--green)}
+.st.no{animation:sh .45s;background:#ffe9ec}
+/* thẻ + kết thúc */
+.over{position:absolute;inset:0;z-index:30;background:rgba(23,50,77,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:22px;padding:18px;max-width:360px;width:100%;text-align:center;animation:fi .3s}
+.card h3{margin:4px 0 8px;font-size:20px}
+.card p{margin:6px 0;font-weight:700;line-height:1.5}
+.card .big{border:none;margin-top:12px;width:100%;border-radius:16px;padding:13px;font:900 18px Nunito,system-ui,sans-serif;background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a63}
+.stars{font-size:44px;letter-spacing:6px}
+.stars i{font-style:normal;color:#d9d9d9}.stars i.on{color:var(--gold);display:inline-block;animation:pu .6s}
+</style></head><body>
+<div id="app">
+ <div id="scene">
+  <div id="world"></div>
+  <div id="cherry"><img src="cherry/chi-tay.webp" alt="Cherry"></div>
+  <div id="bub"></div>
+  <div id="hud"><button class="x" aria-label="Về bản đồ" onclick="history.back()">✕</button><span id="combo">🌸 0</span></div>
+  <div id="hoa"></div>
+ </div>
+ <div id="panel"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=(t,m)=>`<span class="fr"><span>${t}</span><span>${m}</span></span>`,X='<b class="x">x</b>';
+const THE='Tìm x trong tỉ lệ thức: <b>nhân chéo</b>, rồi <b>chia</b> cho số đứng cùng x.';
+/* ---- bộ sinh câu ---- */
+function tlt(){const x=R(2,9),b=R(2,9),k=R(2,4);let v=[x,b,x*k,b*k];if(v[0]===v[1])return tlt();const p=R(0,3),q=v.map((n,i)=>i===p?X:n);return{v,p,q,x:v[p]}}
+function cheo(t){const [a,b,c,d]=t.q;return[`${a} · ${d} = ${b} · ${c}`,`${a} · ${b} = ${c} · ${d}`,`${a} · ${c} = ${b} · ${d}`]}
+function giai(t){const [a,b,c,d]=t.v,p=t.p,cung=[d,c,b,a][p],kia=p===0||p===3?(p===0?b*c:b*c):a*d;return{cung,tich:(p===0||p===3)?b*c:a*d}}
+const C={
+ chon(){const t=tlt(),o=cheo(t);return{loai:'chon',hoi:`Nhân chéo ${fr(t.q[0],t.q[1])} = ${fr(t.q[2],t.q[3])} được gì?`,opts:o,dung:0,sai:['','Đó là nhân ngang. Nhân chéo: số trên trái với số dưới phải.','Nhân chéo: trên trái × dưới phải, dưới trái × trên phải.']}},
+ dien(){const t=tlt(),g=giai(t);return{loai:'dien',hoi:`Tìm x: ${fr(t.q[0],t.q[1])} = ${fr(t.q[2],t.q[3])}`,dung:t.x,goiY:`Nhân chéo hai số đã biết: ${g.tich}. Rồi chia cho ${g.cung}.`}},
+ keo(){const t=tlt(),g=giai(t),sai=mix([t.x+g.cung,g.tich,t.x*2,t.x+1].filter(n=>n!==t.x&&n>0)).slice(0,2);return{loai:'keo',hoi:`Kéo hòn đá có giá trị x đúng xuống sông: ${fr(t.q[0],t.q[1])} = ${fr(t.q[2],t.q[3])}`,opts:mix([t.x,...sai]),dung:t.x,goiY:`Nhân chéo: ${g.tich}, rồi chia cho ${g.cung}.`}},
+ xep(){const x=R(2,6),b=pick([3,4,5]),k=R(2,3),d=b*k,c=x*k;return{loai:'xep',hoi:`Làm cùng Cherry: tìm x trong ${fr(X,b)} = ${fr(c,d)}. Bấm các bước theo đúng thứ tự.`,buoc:[`Nhân chéo: x · ${d} = ${b} · ${c}`,`Tính: x · ${d} = ${b*c}`,`Chia: x = ${b*c} : ${d}`,`Kết quả: x = ${x}`]}},
+ bay(){return{loai:'chon',hoi:`Tìm x trong ${fr(X,3)} = ${fr(8,12)}, bạn Minh làm: x = 3 · 12 : 8. Minh sai ở đâu?`,opts:['Phải nhân 3 · 8 rồi chia 12','Minh làm đúng rồi','Phải cộng 3 + 8'],dung:0,sai:['','Thử lại: x · 12 = 3 · 8 nên x = 24 : 12 = 2.','Tỉ lệ thức không cộng: nhân chéo.']}}
+};
+/* ---- lượt chơi: 10 hòn đá luyện + 3 hòn vàng lấy sao ---- */
+const KE=['xep','chon','dien','keo','dien','chon','keo','bay','dien','keo'],SAO=['dien','keo','dien'];
+const N=KE.length+SAO.length,GAP=96,X0=70;
+let S={i:0,combo:0,sao:0,lan:0,q:null,hang:[]};
+function dungCanh(){let h='';const W=X0*2+GAP*(N+1);h+=`<div class="cloud" style="left:40px;top:60px;width:90px;height:28px"></div><div class="cloud" style="left:340px;top:90px;width:70px;height:22px"></div><div class="cloud" style="left:760px;top:55px;width:110px;height:30px"></div><div class="cloud" style="left:1180px;top:80px;width:80px;height:24px"></div>`;
+ h+=`<div class="water" style="left:0;width:${W}px"></div>`;for(let k=0;k<W;k+=140)h+=`<div class="wave" style="left:${k+20}px;width:60px"></div>`;
+ h+=`<div class="bank l" style="left:0;width:${X0+10}px"></div><div class="bank r" style="left:${X0+GAP*(N+1)-20}px;width:${X0+40}px"></div>`;
+ h+=`<svg class="tree" style="left:${X0+GAP*(N+1)+10}px" viewBox="0 0 60 80"><rect x="26" y="45" width="8" height="35" fill="#8b5a3c"/><circle cx="30" cy="32" r="26" fill="#ffb7cf"/><circle cx="18" cy="26" r="5" fill="#fff"/><circle cx="40" cy="36" r="5" fill="#fff"/></svg>`;
+ for(let k=1;k<=N;k++)h+=`<div class="stone ${k>KE.length?'gold':''} ghost" id="s${k}" style="left:${X0+GAP*k}px"></div>`;
+ $('#world').style.width=W+'px';const ch=$('#cherry');$('#world').innerHTML=h;$('#world').appendChild(ch)}
+function viTri(){const x=X0+GAP*S.i;$('#cherry').style.left=x+'px';const vw=$('#scene').clientWidth,dx=Math.max(0,x-vw*0.35);$('#world').style.transform=`translateX(${-dx}px)`}
+function noi(t,c='',anh='chi-tay'){$('#bub').className=c;$('#bub').innerHTML=t;$('#cherry img').src='cherry/'+anh+'.webp'}
+function hoa(n=14){for(let k=0;k<n;k++){const p=document.createElement('i');p.className='petal';p.style.left=R(0,100)+'%';p.style.animationDelay=(Math.random()*.6)+'s';$('#hoa').appendChild(p);setTimeout(()=>p.remove(),2600)}}
+function cauTiep(){if(S.i>=N)return ketThuc();const vang=S.i>=KE.length,loai=S.hang.length?null:(vang?SAO[S.i-KE.length]:KE[S.i]);S.q=S.hang.length?S.hang.shift():Object.assign(C[loai](),{gen:loai});S.q.vang=vang;S.lan=0;ve();
+ const nhac=S.i===0?`${THE} <span class="the" onclick="moThe()">xem thẻ</span>`:vang?'Hòn đá vàng! Làm một lần, không có gợi ý nhé.':pick(['Câu tiếp nào!','Cherry tin bạn làm được!','Thêm một hòn đá nữa!','Bình tĩnh, nhân chéo trước nhé.']);noi(nhac,'',vang?'y-tuong':'chi-tay')}
+function ve(){const q=S.q;let h=`<div id="q">${q.hoi}</div>`;
+ if(q.loai==='chon')h+=`<div class="opts">${mix(q.opts.map((o,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${q.opts[k]}</button>`).join('')}</div>`;
+ if(q.loai==='dien'){S.v='';h+=`<div class="ans">x = <div class="box on" id="box"></div></div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="k" data-n="${n}">${n}</button>`).join('')}<button class="k" data-n="del">⌫</button><button class="k go" data-n="go">Đặt đá</button></div>`}
+ if(q.loai==='keo')h+=`<div class="float">${q.opts.map(o=>`<div class="fs" data-v="${o}">${o}</div>`).join('')}</div><div class="hint">Kéo hòn đá vào chỗ trống trên sông (hoặc chạm vào đá).</div>`;
+ if(q.loai==='xep'){S.b=0;h+=`<div class="steps">${mix(q.buoc.map((_,k)=>k)).map(k=>`<button class="st" data-k="${k}"><b></b>${q.buoc[k]}</button>`).join('')}</div>`}
+ $('#panel').innerHTML=h;
+ $('#panel').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===q.dung){b.classList.add('ok');dung()}else{b.classList.add('no');sai(q.sai[k]);setTimeout(()=>b.classList.remove('no'),500)}});
+ $('#panel').querySelectorAll('.k').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n==='del')S.v=S.v.slice(0,-1);else if(n==='go'){if(!S.v)return;+S.v===q.dung?dung():(sai(q.goiY),S.v='')}else if(S.v.length<3)S.v+=n;const bx=$('#box');if(bx)bx.textContent=S.v});
+ $('#panel').querySelectorAll('.st').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;const k=+b.dataset.k;if(k===S.b){b.classList.add('done');b.querySelector('b').textContent=k+1;S.b++;if(S.b===q.buoc.length)dung()}else{b.classList.add('no');noi('Chưa đúng thứ tự. Nhân chéo trước, rồi tính, rồi chia.','no','suy-nghi');setTimeout(()=>b.classList.remove('no'),500)}});
+ $('#panel').querySelectorAll('.fs').forEach(keoDa)}
+function keoDa(el){const thu=()=>{+el.dataset.v===S.q.dung?(el.remove(),dung()):(sai(S.q.goiY),el.animate([{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'none'}],{duration:350}))};
+ el.onpointerdown=e=>{e.preventDefault();const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moved=false;const c=el.cloneNode(true);c.classList.add('drag');c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';
+  const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;document.body.appendChild(c);el.style.opacity=.3;const g=$('#s'+(S.i+1));g&&(g.style.borderColor='#fff59d')}c.style.left=ev.clientX-dx+'px';c.style.top=ev.clientY-dy+'px'};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);const g=$('#s'+(S.i+1));g&&(g.style.borderColor='');if(!moved)return thu();c.remove();el.style.opacity=1;const sc=$('#scene').getBoundingClientRect();if(ev.clientY<sc.bottom)thu();else noi('Kéo hòn đá lên chỗ trống trên sông nhé.','', 'chi-tay')};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)}}
+function dung(){const q=S.q;S.combo++;if(q.vang&&S.lan===0)S.sao++;S.i++;const s=$('#s'+S.i);s.classList.remove('ghost');s.classList.add('pop');
+ $('#cherry').classList.remove('jump');void $('#cherry').offsetWidth;$('#cherry').classList.add('jump');viTri();
+ const cb=$('#combo');cb.textContent='🌸 '+S.combo;if(S.combo>=3){cb.className='hot';hoa(S.combo>=5?24:12)}
+ noi(S.combo>=3?pick(['Combo '+S.combo+'! Hoa anh đào rơi kìa!','Đúng liền '+S.combo+' câu, siêu quá!']):pick(['Đúng rồi!','Chính xác!','Giỏi lắm!']),'ok','khen');
+ $('#panel').querySelectorAll('button,.fs').forEach(b=>b.style.pointerEvents='none');setTimeout(cauTiep,950)}
+function sai(goiY){const q=S.q;S.combo=0;$('#combo').className='';$('#combo').textContent='🌸 0';S.lan++;const g=$('#s'+(S.i+1));g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');
+ if(q.vang){S.i++;g.classList.remove('ghost');g.style.opacity=.45;noi('Hòn đá vàng này chưa được sao. Đáp án: x = '+q.dung+'. Đi tiếp nhé!','no','dong-vien');$('#panel').querySelectorAll('button,.fs').forEach(b=>b.style.pointerEvents='none');viTri();return setTimeout(cauTiep,1800)}
+ if(S.lan>=2&&q.loai!=='xep'){noi(`Đáp án là <b>${q.loai==='chon'?q.opts[q.dung]:'x = '+q.dung}</b>. ${goiY||''} Giờ thử câu giống vậy với số mới nhé.`,'no','dong-vien');$('#panel').querySelectorAll('button,.fs').forEach(b=>b.style.pointerEvents='none');return setTimeout(()=>{S.q=Object.assign(C[q.gen](),{gen:q.gen,vang:false});S.lan=0;ve()},2600)}
+ noi(goiY||'Thử lại nhé!','no','suy-nghi')}
+function moThe(){const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="card"><h3>Thẻ nhắc nhanh</h3><p>Nếu ${fr('a','b')} = ${fr('c','d')} thì <b>a · d = b · c</b>.</p><p>Tìm x: nhân chéo hai số đã biết, rồi chia cho số đứng cùng x.</p><p>Chẳng hạn: ${fr(X,3)} = ${fr(10,6)} → x · 6 = 30 → x = 5.</p><button class="big">Hiểu rồi</button></div>`;o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};$('#app').appendChild(o)}
+function ketThuc(){hoa(30);noi('Qua sông rồi! Cây anh đào ở bên này nè!','ok','an-mung');$('#panel').innerHTML='';const o=document.createElement('div');o.className='over';
+ o.innerHTML=`<div class="card"><div class="stars">${[0,1,2].map(k=>`<i class="${k<S.sao?'on':''}" style="animation-delay:${k*.25}s">★</i>`).join('')}</div><h3>${S.sao===3?'Tuyệt vời!':S.sao?'Làm tốt lắm!':'Cố lên, lần sau sẽ được sao!'}</h3><p>Bạn đã qua sông với kỹ năng <b>tìm x trong tỉ lệ thức</b>.</p><p>Cây anh đào của bạn lớn thêm một chút 🌸</p><button class="big" onclick="location.reload()">Chơi lại</button></div>`;$('#app').appendChild(o)}
+dungCanh();viTri();cauTiep();addEventListener('resize',viTri);
+</script></body></html>
