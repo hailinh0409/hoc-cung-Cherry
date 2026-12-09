@@ -1,6 +1,6 @@
 # Tiến độ: Khoá Thi đấu khi còn bài thầy giao chưa làm
 
-- Nhánh: `claude/project-thread-hatvvh` · PR: (xem PR của nhánh)
+- Nhánh: `claude/project-thread-hatvvh` · PR: #156
 - Người đang làm: Claude · Cập nhật lần cuối: 09/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
