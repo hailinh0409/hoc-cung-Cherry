@@ -212,15 +212,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vai{display:flex;gap:4px;background:var(--lock);border-radius:14px;padding:4px;width:100%;max-width:300px}
 .vai button{flex:1;border:0;border-radius:11px;background:none;font-weight:900;padding:8px 0;color:var(--mute)}
 .vai button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 0 #0001}
-.mot .grid{grid-template-columns:repeat(3,1fr);gap:12px 10px}
-.mot .o{width:auto}.mot .o .k{aspect-ratio:auto;min-height:96px;padding:8px 6px 10px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 -7px 0 var(--green2)}
-.mot .o .k b{font:800 32px/1 'Baloo 2',Nunito,sans-serif}.mot .o .k b svg{width:26px;height:26px}
-.mot .o .k small{font:800 11.5px/1.2 Nunito,sans-serif;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mot .grid{grid-template-columns:repeat(5,1fr);gap:12px 8px}
+.mot .o{width:auto}.mot .o .k{aspect-ratio:1;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -7px 0 var(--green2)}
+.mot .o .k b{font:800 28px/1 'Baloo 2',Nunito,sans-serif}.mot .o .k b svg{width:24px;height:24px}
 .mot .o.xong .k{box-shadow:inset 0 -7px 0 var(--gold2)}.mot .o.nay .k{box-shadow:inset 0 -7px 0 var(--red2),0 0 0 4px #ef3b5544}.mot .o.khoa .k{box-shadow:inset 0 -7px 0 var(--lock2)}.mot .o.vuot .k{box-shadow:inset 0 -7px 0 #4a9ec4}
-.mot .o.ruong .k{min-height:96px;background:none;box-shadow:none}.mot .o.ruong>small{display:none}.mot .o.ruong .k svg{width:54px;height:54px}
+.mot .o.ruong .k{background:none;box-shadow:none}.mot .o.ruong .k svg{width:50px;height:50px}.mot .o.ruong>small{display:none}
 .mot .bai{background:none;border:0;padding:4px 0 6px}.mot .bh .tn{font:800 16px/1.2 'Baloo 2',Nunito,sans-serif}
 .vb.vb1{width:34px;height:34px;padding:0;justify-content:center;border-radius:12px}
 .mot .boss{padding:12px 16px}
+.sheet.pop{left:28px;right:28px;bottom:auto;top:50%;border-radius:26px;text-align:center;align-items:stretch;padding:20px 18px 18px;transform:translateY(-50%) scale(.85);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}.sheet.pop.on{transform:translateY(-50%);opacity:1;pointer-events:auto}.sheet.pop h3{margin:0}.sheet.pop .tag{align-self:center}.big .on{fill:var(--gold);stroke:var(--gold2)}.big .off{fill:var(--line);stroke:none}
 </style>
 </head>
 <body>
@@ -293,7 +293,7 @@ function o(i,j,k,kt){if(GV)return oGV(i,j,k);const v=P[i][j][k],nay=kt&&kt.join(
  let c='khoa';if(nay)c='nay';else if(v==='v')c='vuot';else if(xong(v))c='xong';
  const st=[0,1,2].map(n=>sao(typeof v==='number'&&n<v)).join('');
  const lab=`${lt?'Ôn tập':'Trạm'} ${k+1}: ${CH[i].h[j].tram[k][0]}. `+(c==='khoa'?'Chưa mở':c==='nay'?'Học tiếp ở đây':c==='vuot'?'Đã học vượt':`${v} sao`);
- return `<button class="o ${c}${lt?' lt':''}${moi&&moi.join()===[i,j,k].join()?' moi':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k"><b>${c==='khoa'?KHOA:k+1}</b><small>${esc(CH[i].h[j].tram[k][0])}</small></span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${c==='vuot'?`<span class="vt">${SET}</span>`:''}<span class="st">${st}</span></button>`}
+ return `<button class="o ${c}${lt?' lt':''}${moi&&moi.join()===[i,j,k].join()?' moi':''}" data-o="${i},${j},${k}" aria-label="${esc(lab)}"><span class="k"><b>${c==='khoa'?KHOA:k+1}</b></span>${nay?'<img class="cher" src="cherry/chi-tay.webp" alt="">':''}${c==='vuot'?`<span class="vt">${SET}</span>`:''}<span class="st">${st}</span></button>`}
 function veTrang(i){const c=CH[i],kt=keTiep(c.mach),px=phanXong(i);
  return `<section class="pg" data-p="${i}" aria-label="${MACH[c.mach].ten} phần ${c.so}">`+c.h.map((h,j)=>{const hx=hangXong(i,j),daVuot=P[i][j].every(v=>v==='v');
   const phai=GV?`<button class="vb" data-gb="${i},${j}">Giao</button>`:h.lt?'':hx?`<span class="vb xong">${daVuot?SET+' Đã vượt':P[i][j].filter(xong).length+'/'+h.tram.length}</span>`:`<button class="vb vb1" data-vb="${i},${j}" aria-label="Học vượt bài này">${SET}</button>`;
@@ -349,7 +349,7 @@ function cuonToiNay(){const kt=keTiep(mach);if(!kt)return;sang(ds().indexOf(kt[0
 
 /* ---------- tấm trượt, thông báo ---------- */
 let tm=null;function bao(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2400)}
-function mo(h,cao){const s=$('#sheet');s.innerHTML=h;s.classList.toggle('cao',!!cao);s.classList.add('on');$('#mo').classList.add('on');$('#toast').classList.remove('on');const b=s.querySelector('button');if(b)b.focus({preventScroll:true});$('.app').scrollTop=0}
+function mo(h,cao,pop){const s=$('#sheet');s.classList.toggle('pop',!!pop);s.innerHTML=h;s.classList.toggle('cao',!!cao);s.classList.add('on');$('#mo').classList.add('on');$('#toast').classList.remove('on');const b=s.querySelector('button');if(b)b.focus({preventScroll:true});$('.app').scrollTop=0}
 function dong(){$('#sheet').classList.remove('on');$('#mo').classList.remove('on')}
 $('#mo').onclick=dong;document.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
 // trạm đã có màn học thật (bản thử): tên trạm → trang
@@ -359,8 +359,25 @@ const MAN={'Lăng trụ đứng tam giác, tứ giác|Tính thể tích':'hoc-7-
 /* tên trạm trùng ở hai hàng (vd "Tính thể tích") thì khoá theo "tên hàng|tên trạm" */
 const manO=(i,j,k)=>{const h=CH[i].h[j],t=h.tram[k][0];return MAN[h.ten+'|'+t]||MAN[t]};
 function chamGV(i,j,k){const h=CH[i].h[j],t=h.tram[k],key=[i,j,k].join(),L=lop(i,j,k),nh=NHAP.has(key),an=AN.has(key),tr=trongCau(i,j),that=manO(i,j,k);
-(()=>{if(manO(i,j,k)){location.href=manO(i,j,k)+'#t='+[i,j,k].join(',');return}const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
-  let t=`Xong ${h.lt?'ô ôn tập':'trạm'}! +${'★'.repeat(P[i][j][k])}`;if(cu===null&&hangXong(i,j)&&!h.lt)t+=' · Rương mở!';if(cu===null&&phanXong(i))t+=` · Xong phần ${CH[i].so}!`;bao(t);setTimeout(cuonToiNay,350)})()}
+ mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)} · ${esc(h.ten)}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
+  ${tr?'<p><b>Hàng này chưa có câu.</b> Thầy nạp câu cho Luyện tập chung, máy xếp vào ô.</p>':nh?'<p><b>Nháp.</b> Học sinh chưa thấy trạm này.</p>':`<div class="tk"><span><b>${L.d}</b>/${SISO} em đã xong</span><span><b>${L.ket}</b> em đang kẹt</span></div>`}
+  <button class="go" id="g1">Chơi thử</button>
+  ${tr?'<button class="go nhe" id="g4">Nạp câu</button>':`<button class="go nhe" id="g2">Sửa trạm</button><button class="go nhe" id="g3">${nh||an?'Duyệt cho học sinh':'Ẩn khỏi học sinh'}</button>${L.ket?'<button class="go nhe" id="g5">Xem các em đang kẹt</button>':''}`}
+  <p class="gl">${that?'Chơi thử mở màn học thật (bản thử), không tính sao.':'Bản thử: các nút giữ việc như app hiện nay.'}</p>`);
+ $('#g1').onclick=()=>{if(that){location.href=that+'#t='+key+'&gv=1';return}dong();bao('Chơi thử như học sinh, không tính sao.')};
+ const g2=$('#g2');if(g2)g2.onclick=()=>{dong();bao('Mở trình sửa trạm như hiện nay (nút Sửa trạm).')};
+ const g3=$('#g3');if(g3)g3.onclick=()=>{if(nh||an){NHAP.delete(key);AN.delete(key)}else AN.add(key);dong();ve();bao(nh||an?'Đã duyệt: học sinh thấy trạm này.':'Đã ẩn khỏi học sinh.')};
+ const g4=$('#g4');if(g4)g4.onclick=()=>{dong();bao('Mở ô dán câu như Nạp bài hiện nay.')};
+ const g5=$('#g5');if(g5)g5.onclick=()=>{dong();bao('Mở Theo dõi, lọc sẵn các em kẹt ở trạm này.')}}
+function giaoBai(i,j){const h=CH[i].h[j];mo(`<span class="tag">Giao bài · ${MACH[CH[i].mach].ten} · Phần ${CH[i].so}</span><h3>${esc(h.ten)}</h3><p>Giao cả hàng (${h.tram.length} ${h.lt?'ô':'trạm'}) cho lớp làm ở nhà. Em xong hết thì được thưởng như bài giao hiện nay.</p>
+  <button class="go" id="g1">Giao cho cả lớp</button><button class="go nhe" id="g2">Thôi</button>`);$('#g1').onclick=()=>{dong();bao('Đã giao: '+h.ten)};$('#g2').onclick=dong}
+function bossGV(i){const c=CH[i];mo(`<span class="tag">${CUP} ${MACH[c.mach].ten} · Phần ${c.so}</span><h3>Thử thách cuối phần</h3><div class="tk"><span><b>${datBoss(i)}</b>/${SISO} em đã đạt</span></div><p>Là Bài tập cuối chương hiện nay: mỗi ô một câu, 80% là đạt.</p>
+  <button class="go" id="g1">Chơi thử</button><button class="go nhe" id="g2">Giao làm bài tập</button>`);$('#g1').onclick=()=>{dong();bao('Chơi thử như học sinh, không tính.')};$('#g2').onclick=()=>{dong();bao('Đã giao Thử thách cuối phần '+c.so)}}
+function chamO(i,j,k,el){if(GV)return chamGV(i,j,k);const v=P[i][j][k],kt=keTiep(CH[i].mach),nay=kt&&kt.join()===[i,j,k].join(),h=CH[i].h[j],t=h.tram[k];
+ if(!xong(v)&&!nay&&!manO(i,j,k)){el.classList.remove('rung');void el.offsetWidth;el.classList.add('rung');bao(phanMo(i)?'Ô này chưa mở. Học ô đỏ trước, hoặc bấm Vượt.':'Phần này chưa mở. Làm Thử thách cuối phần để vượt.');return}
+ mo(`<span class="tag">${h.lt?'Ôn tập':'Trạm '+(k+1)}</span><h3>${esc(t[0])}</h3>${typeof v==='number'?`<div class="big">${[0,1,2].map(n=>sao(n<v)).join('')}</div>`:''}<button class="go" id="hoc">Vào học</button>`,0,1);
+ $('#hoc').onclick=()=>{if(manO(i,j,k)){location.href=manO(i,j,k)+'#t='+[i,j,k].join(',');return}const s=1+Math.floor(Math.random()*3),cu=P[i][j][k];P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;dong();moi=[i,j,k];ve();
+  let t=`Xong ${h.lt?'ô ôn tập':'trạm'}! +${'★'.repeat(P[i][j][k])}`;if(cu===null&&hangXong(i,j)&&!h.lt)t+=' · Rương mở!';if(cu===null&&phanXong(i))t+=` · Xong phần ${CH[i].so}!`;bao(t);setTimeout(cuonToiNay,350)}}
 function vuotHang(i,j){const h=CH[i].h[j],n=h.tram.length,nc=Math.min(8,Math.max(6,n*2));
  mo(`<span class="tag">${SET} Học vượt</span><h3>Vượt: ${esc(h.ten)}</h3><p>${nc} câu từ câu vượt của ${n} trạm. Đúng từ ${Math.ceil(nc*.8)} câu là đạt. Chưa đạt thì ô nào làm đúng vẫn được tính xong.</p>
   <button class="go xanh" id="dat">Giả lập: đạt</button><button class="go nhe" id="khong">Giả lập: chưa đạt</button>`);
