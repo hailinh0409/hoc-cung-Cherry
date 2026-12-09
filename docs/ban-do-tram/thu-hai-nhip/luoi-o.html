@@ -47,7 +47,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .phb{display:flex;flex-direction:column;gap:14px;padding:4px 0 10px 10px;border-left:3px solid var(--line);margin-left:16px}
 .pg>.hk{margin:8px 2px 0}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tm{position:relative;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:132px}
+.tm{position:relative;overflow:hidden;border:2px solid color-mix(in srgb,var(--hc) 40%,var(--line));background:color-mix(in srgb,var(--hc) 16%,var(--card));color:var(--ink);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:132px}
+.tm .wm{position:absolute;right:6px;top:8px;width:54px;height:54px;fill:var(--hc);stroke:var(--hc);opacity:.22;pointer-events:none}.tm>*:not(.wm){position:relative}
 .tm .ic{width:44px;height:36px;flex:none}.tm .ic text{font:900 15px Nunito,sans-serif;fill:#fff}
 .tm b{font-size:15px;line-height:1.25;flex:1}
 .tm .bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.tm .bar i{display:block;height:100%;background:var(--hc)}
@@ -272,12 +273,13 @@ function veDau(){const i=iCur(),c=CH[i],m=MON[c.m],px=phanXong(i),hd=$('#head'),
  hd.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>doiMach(b.dataset.m));
  $('#so').onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này (như chạm biển chương hiện nay).');
  const vc=$('#vc');if(vc)vc.onclick=()=>cuoiPhan(i)}
-const thu=(o)=>`<button class="tm${o.nay?' nay':''}${o.khoa?' khoa':''}" ${o.data} style="--hc:${o.mau}" aria-label="${esc(o.nhan+': '+o.ten+', '+o.tt)}"><svg class="ic" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h10l4 5h18a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="${o.mau}"/><text x="22" y="26" text-anchor="middle">${o.so}</text></svg><b>${esc(o.ten)}</b><span class="bar"><i style="width:${o.pc}%"></i></span><small>${o.tt}</small></button>`;
+const HINH_M={'dai-so':'<text x="50" y="72" text-anchor="middle" font-size="64" font-weight="900" font-style="italic" font-family="Georgia,serif">x²</text>','hinh-hoc':'<path d="M14 86 50 18 88 86Z" fill="none" stroke-width="8" stroke-linejoin="round"/><circle cx="50" cy="62" r="14" fill="none" stroke-width="6"/>','thong-ke':'<path d="M14 88h74M22 86V56h14v30M44 86V30h14v56M66 86V46h14v40" stroke-width="7" stroke-linejoin="round" fill="none"/>'};
+const thu=(o)=>`<button class="tm${o.nay?' nay':''}${o.khoa?' khoa':''}" ${o.data} style="--hc:${o.mau}" aria-label="${esc(o.nhan+': '+o.ten+', '+o.tt)}"><svg class="wm" viewBox="0 0 100 100" aria-hidden="true">${HINH_M[o.m]||''}</svg><svg class="ic" viewBox="0 0 44 36" aria-hidden="true"><path d="M2 6a4 4 0 0 1 4-4h10l4 5h18a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="${o.mau}"/><text x="22" y="26" text-anchor="middle">${o.so}</text></svg><b>${esc(o.ten)}</b><span class="bar"><i style="width:${o.pc}%"></i></span><small>${o.tt}</small></button>`;
 function thuMuc(i){const c=CH[i],m=MON[c.m],n=P[i].flat(),d=n.filter(xong).length,px=d===n.length,kt=keTiep(c.mach),nay=kt&&kt[0]===i;
  const tt=GV?`Lớp xong ${Math.round(100*c.h.reduce((a,h,j)=>a+h.tram.reduce((b,_,k)=>b+lop(i,j,k).d,0),0)/(c.h.reduce((a,h)=>a+h.tram.length,0)*SISO))}%`:px?'✓ Đã xong':nay?'Đang học':`${c.h.length} bài`;
- return thu({data:`data-ph="${i}"`,mau:m[0],so:c.so,nhan:'Phần '+c.so,ten:c.ten,pc:Math.round(100*d/n.length),tt,nay:nay&&!GV,khoa:!GV&&!px&&!phanMo(i)})}
+ return thu({m:c.m,data:`data-ph="${i}"`,mau:m[0],so:c.so,nhan:'Phần '+c.so,ten:c.ten,pc:Math.round(100*d/n.length),tt,nay:nay&&!GV,khoa:!GV&&!px&&!phanMo(i)})}
 function ve(){const pg=$('#pages'),cu=pg.children[0],cuon=cu&&pg.dataset.m===mach?cu.scrollTop:null;let hk=0;
- if(moP<0)pg.innerHTML=`<section class="pg" aria-label="${MACH[mach].ten}: các phần">`+[1,2].map(hk=>{const ps=ds().filter(i=>CH[i].hk===hk);return ps.length?`<div class="hk">Học kì ${hk===1?'I':'II'}</div><div class="pgrid">${ps.map(thuMuc).join('')}</div>`:''}).join('')+'</section>';
+ if(moP<0)pg.innerHTML=`<section class="pg" aria-label="${MACH[mach].ten}: các phần">`+[1,2].map(hk=>{const ps=ds().filter(i=>CH[i].hk===hk);return ps.length?`<div class="hk">${MACH[mach].ten} · Học kì ${hk===1?'I':'II'}</div><div class="pgrid">${ps.map(thuMuc).join('')}</div>`:''}).join('')+'</section>';
  else{const c=CH[moP],m=MON[c.m];pg.innerHTML=veTrang(moP).replace(/^(<section[^>]*>)/,`$1<div class="tde">${moB<0?`<h2><small>Phần ${c.so}</small>${esc(c.ten)}</h2>${GV?'':`<div class="sm">★ ${saoPhan(moP)}/${toiPhan(moP)} · <button class="lk" data-so>Sổ tay phần này</button></div>`}`:`<h2><small>${c.h[moB].lt?'Ôn tập':'Bài '+(moB+1)}</small>${esc(c.h[moB].ten)}</h2>`}</div>`);
   const sec=pg.children[0],bais=[...sec.querySelectorAll(':scope>.bai')];
   if(moB>=0){const h=c.h[moB],kt=keTiep(c.mach),hx=hangXong(moP,moB);sec.querySelectorAll(':scope>.bai,:scope>.boss,:scope>.chu').forEach(e=>e.remove());
@@ -287,7 +289,7 @@ function ve(){const pg=$('#pages'),cu=pg.children[0],cuon=cu&&pg.dataset.m===mac
    if(!GV&&!h.lt&&!hx)sec.querySelector('.tde').insertAdjacentHTML('beforeend',`<button class="lk" data-vb="${moP},${moB}">${SET} Làm bài kiểm tra để vượt bài này</button>`)}
   else{const kt=keTiep(c.mach);bais.forEach(e=>e.remove());const g=document.createElement('div');g.className='pgrid';
    g.innerHTML=c.h.map((h,j)=>{const v=P[moP][j],d=v.filter(xong).length,nay=kt&&kt[0]===moP&&kt[1]===j,hx=hangXong(moP,j),mo=hx||nay||v.some(xong);
-    return thu({data:`data-bt="${j}"`,mau:h.lt?'#8d7bff':m[0],so:h.lt?'★':j+1,nhan:h.lt?'Ôn tập':'Bài '+(j+1),ten:h.ten,pc:Math.round(100*d/h.tram.length),tt:GV?`${h.tram.length} trạm`:hx?'✓ Đã xong':nay?`Đang học · ${d}/${h.tram.length}`:mo?`${d}/${h.tram.length} trạm`:`${h.tram.length} trạm`,nay:nay&&!GV,khoa:!GV&&!mo})}).join('');
+    return thu({m:c.m,data:`data-bt="${j}"`,mau:h.lt?'#8d7bff':m[0],so:h.lt?'★':j+1,nhan:h.lt?'Ôn tập':'Bài '+(j+1),ten:h.ten,pc:Math.round(100*d/h.tram.length),tt:GV?`${h.tram.length} trạm`:hx?'✓ Đã xong':nay?`Đang học · ${d}/${h.tram.length}`:mo?`${d}/${h.tram.length} trạm`:`${h.tram.length} trạm`,nay:nay&&!GV,khoa:!GV&&!mo})}).join('');
    sec.querySelector('.tde').after(g);sec.querySelectorAll(':scope>.chu').forEach(e=>e.remove())}}
  pg.dataset.m=mach;veDau();
  if(cuon!=null)pg.children[0].scrollTop=cuon;moi=null;
