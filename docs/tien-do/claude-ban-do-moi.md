@@ -147,4 +147,6 @@ Thầy nhắc: Khám phá không bắt đoán tên chưa học; tình huống th
 - Bản đồ: ô trạm chỉ có số; bấm hiện popup tên trạm + "Vào học" (thầy chốt 09/12).
 - Xong thêm: h2-g3/gv/pl và toàn bộ Hình học Phần 3 (h3a1…h3e4, 16 trạm). Bỏ nhãn "Ví dụ" trong thẻ/lời (đổi thành "Chẳng hạn").
 - Lưu ý: vài khối cũ (h3c1, h3c3) có `const MH={…}` cũ, phải xoá khỏi `.goc.js` vì minh.js đã có MH.
-- Còn lại: h1-*, hk*, lt*, rồi Đại số/Thống kê/Xác suất.
+- XONG cả 126 trạm Toán 7 (09/12): Hình học h1/h2/h3/hk/lt, Số hữu tỉ 1-*, Số thực 2-*, đa thức dt1–16, thống kê tk1–9, tỉ lệ thức tl1–12, xác suất xs1–5. `cau.js` trên mọi trang: 0 trang quá 2 câu chọn liền, mọi trang có ≥2 màn kéo thả và thẻ kiến thức.
+- Trang Đại số/TK/XS dùng `chay2.sh` + `in2.py` (giữ trợ giúp riêng của trang ở `<fid>.mid.js`) và `rb2.py` (đọc được dòng DAY nhiều dòng, trợ giúp khai báo sau DAY).
+- Còn lại (nhẹ): đổi xưng hô "cậu" ở một số trang; chờ thầy duyệt rồi mới đưa lên app.
