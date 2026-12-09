@@ -1,0 +1,8 @@
+them=r"""const sinhGhep=()=>{const T=pick(TENS),v=T.split(''),B=mix([v[1]+v[2],v[0]+v[2],v[0]+v[1]]),op=K=>T.replace(K,'');
+ return{loai:'khay',ghep:1,hoi:`Trong Δ${T}, kéo mỗi góc tới **cạnh đối diện** của nó.`,nhom:B,the:mix(v.map(K=>['«'+K+'»',B.indexOf(op(K))])),meo:'Bỏ chữ của góc khỏi tên tam giác, hai chữ còn lại là cạnh đối diện.',khen:'Đúng hết!',ly:QT}};
+const sinhKhay=()=>{const T=[];for(let n=0;n<6;n++){const t=pick(TENS),K=pick(t.split('')),o=t.replace(K,''),dd=n%2===0,c=dd?o:[K+o[0],K+o[1]][R(0,1)].split('').sort((p,q)=>t.indexOf(p)-t.indexOf(q)).join('');T.push([`Δ${t}: «${K}» và ${c}`,dd?0:1])}
+ return{loai:'khay',hoi:'Mỗi thẻ cho một góc và một cạnh. Cạnh đó đối diện hay kề góc? Kéo vào đúng ô.',nhom:['Đối diện','Kề (đi qua đỉnh)'],the:mix(T),meo:'Cạnh đối diện không chứa chữ của góc.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Hai góc kề cạnh BC của ΔABC là',' .'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['«B» và «C»','«A» và «B»','«A» và «C»'],sai:['','A không nằm trên BC.','A không nằm trên BC.'],khen:'Đúng! Còn «A» thì sao? Xem tiếp nhé.',ly:'Hai đầu cạnh BC.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Cạnh đối diện, góc đối diện',hoi:'Đọc kĩ thẻ này nhé.',hinh2:motTG({ten:'ABC',goc:{A:{mau:'do'}},canh:{BC:1}}).hinh,noi:'Trong ΔABC:\\n• BC **đối diện** «A»; CA đối diện «B»; AB đối diện «C».\\n• Cạnh đối diện một góc **không đi qua** đỉnh của góc đó.\\nMẹo: bỏ chữ của góc khỏi tên tam giác.'})}"
+lam('h3a1',them,[re0,1,2,3,the,'{pha:2,f:sinhGhep}',4,5,'{pha:4,f:sinhKhay}',6,7,'{pha:4,f:sinhGhep}',8,9],'{pha:5,f:sinhKhay},{pha:5,f:sinhCanh}','{pha:6,f:sinhCanh},{pha:6,f:sinhKhay},{pha:6,f:sinhGoc},{pha:6,f:sinhGhep}')

@@ -1,0 +1,6 @@
+them=r"""const sinhKhay=()=>{const D=[['Nối A với trung điểm BC',0],['Nối B với trung điểm CA',0],['Đoạn CM, M là trung điểm AB',0],['Nối A với một điểm bất kì trên BC',1],['Đoạn từ A vuông góc với BC',1],['Nối trung điểm AB với trung điểm AC',1]];
+ return{loai:'khay',hoi:'ΔABC. Đoạn nào là **đường trung tuyến**? Kéo vào đúng ô.',nhom:['Trung tuyến','Không phải'],the:mix(D),meo:'Trung tuyến: một đầu là **đỉnh**, đầu kia là **trung điểm cạnh đối diện**.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>dien([['BM = [0] cm']],[5],{hoi:'Nhớ lại: M là trung điểm của đoạn BC dài 10 cm. BM dài bao nhiêu?',kiem:kSo(5,[[10,'Trung điểm chia đôi đoạn thẳng.']]),khen:'Đúng!',ly:'BM = 10 : 2 = 5 cm.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Đường trung tuyến',hoi:'Đọc kĩ thẻ này nhé.',hinh2:veDB({duong:[['tt','A','M']]}),noi:'**Đường trung tuyến** nối một **đỉnh** với **trung điểm** của cạnh đối diện.\\nChẳng hạn: M là trung điểm BC, AM là trung tuyến.\\nMỗi tam giác có **ba** đường trung tuyến.'})}"
+lam('h3d1',them,[re0,1,2,3,the,'{pha:2,f:sinhKhay}',4,5,6,'{pha:4,f:sinhKhay}',7,8,9],'{pha:5,f:sinhKhay},{pha:5,f:sinhNhan}','{pha:6,f:sinhNhan},{pha:6,f:sinhKhay},{pha:6,f:sinhTD},{pha:6,f:sinhDS}')

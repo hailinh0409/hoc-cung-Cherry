@@ -1,0 +1,8 @@
+them=r"""const sinhSx=()=>{const [A,H,B,C]=pick([['A','H','B','C'],['M','K','P','Q'],['S','I','E','F'],['D','K','E','F']]),h=R(3,7),b=h+R(1,3),c=b+R(1,3),xb=pick([0,1]);
+ return{loai:'sx',hinh:veVX({ax:130,ten:{A,H},diem:[[B,xb?200:210],[C,xb?40:20]]}).replace('<svg','<svg style="max-height:140px"'),hoi:`${A}${H} ⊥ d, ${A}${B} = ${b} cm, ${A}${C} = ${c} cm, ${A}${H} = ${h} cm. Xếp ba đoạn từ **ngắn** đến **dài**.`,the:[A+H,A+B,A+C],meo:'Đường vuông góc luôn ngắn nhất.',khen:`Đúng! ${A}${H} ngắn nhất.`,ly:QT}};
+const sinhKhay=()=>{const D=[['AH < AB',0],['AH < AC',0],['AB > AH',0],['AH > AB',1],['AB < AH',1],['AH = AC',1]];
+ return{loai:'khay',hinh:veVX({ax:130,diem:[['B',240],['C',40]]}),hoi:'AH ⊥ d, B và C trên d. Câu nào luôn đúng? Kéo vào đúng ô.',nhom:['Luôn đúng','Sai'],the:mix(D),meo:'Đường vuông góc AH ngắn hơn mọi đường xiên.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',hinh:veVX({ax:130,diem:[['B',240]]}),mau:['AH ⊥ d nên tam giác AHB vuông tại',' .'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['H','A','B'],sai:['','Góc vuông ở chân đường vuông góc.','Góc vuông ở chân đường vuông góc.'],khen:'Đúng!',ly:'Vuông tại H.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Đường vuông góc ngắn nhất',hoi:'Đọc kĩ thẻ này nhé.',hinh2:veVX({ax:130,diem:[['B',240]],so:{H:'4',B:'5'}}),noi:'Từ một điểm A ngoài d, trong mọi đoạn kẻ tới d:\\n**đường vuông góc AH ngắn nhất**.\\nVì sao? Tam giác AHB vuông tại H, AB là cạnh huyền nên dài nhất.'})}"
+lam('h3b2',them,[re0,1,2,3,the,'{pha:2,f:sinhSx}',4,5,6,'{pha:4,f:sinhKhay}',7,8,'{pha:4,f:sinhSx}',9],'{pha:5,f:sinhKhay},{pha:5,f:sinhNgan}','{pha:6,f:sinhNgan},{pha:6,f:sinhSx},{pha:6,f:sinhSS},{pha:6,f:sinhKhay}')

@@ -1,0 +1,9 @@
+them=r"""const sinhKhay=()=>{const x=R(2,9),c=pick(['IE','IF','IK']);const T=['IE','IF','IK'].filter(t=>t!==c).map(t=>[t,0]).concat(mix(['IA','IB','IC']).slice(0,2).map(t=>[t,1]));
+ return{loai:'khay',hinh:hinhI(),hoi:`I là giao ba phân giác, ${c} = ${x} cm. Đoạn nào chắc chắn dài ${x} cm?`,nhom:[`Bằng ${x} cm`,'Chưa chắc'],the:mix(T),meo:'I cách đều ba **cạnh**: IE, IF, IK là khoảng cách tới cạnh. IA, IB, IC nối tới đỉnh.',khen:'Đúng hết!',ly:QT}};
+const sinhGhep=()=>{const L=mix([30,40,50,60,70,80]).slice(0,3),B=mix(L.map(b=>b/2));return{loai:'khay',ghep:1,hoi:'I là giao các phân giác của ΔABC. Kéo mỗi thẻ «B» tới «IBC» đúng.',nhom:B.map(x=>'«IBC» = '+x+'°'),the:mix(L.map(b=>[`«B» = ${b}°`,B.indexOf(b/2)])),meo:'BI chia đôi góc B.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{let b,c;do{b=R(20,40)*2;c=R(15,40)*2}while(b+c>150);const s=(b+c)/2;
+ return{loai:'sx',hoi:`ΔABC có «B» = ${b}°, «C» = ${c}°, I là giao hai phân giác góc B và C. Xếp các bước tính «BIC».`,the:['BI, CI chia đôi «B» và «C»',`«IBC» + «ICB» = ${b/2}° + ${c/2}° = ${s}°`,`«BIC» = 180° − ${s}° = ${180-s}°`],meo:'Chia đôi trước, rồi dùng tổng ba góc của ΔIBC.',khen:'Đúng!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Điểm nằm trên tia phân giác của một góc thì cách đều hai',' của góc.'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['cạnh','đầu mút','đỉnh'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:'Cách đều hai cạnh của góc.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Điểm cách đều ba cạnh',hoi:'Đọc kĩ thẻ này nhé.',hinh2:hinhI(),noi:'Ba đường phân giác của tam giác **cùng đi qua một điểm I**.\\n• I **cách đều ba cạnh**: IE = IF = IK.\\n• IE, IF, IK vuông góc với các cạnh.\\nChú ý: IA, IB, IC thường **không** bằng nhau.'})}"
+lam('h3d4',them,[re0,1,2,the,3,4,'{pha:4,f:sinhKhay}',5,6,'{pha:4,f:sinhSx}',7,'{pha:4,f:sinhGhep}',8,9],'{pha:5,f:sinhKhay},{pha:5,f:sinhGoc}','{pha:6,f:sinhGoc},{pha:6,f:sinhKhay},{pha:6,f:sinhDeu},{pha:6,f:sinhGhep}')

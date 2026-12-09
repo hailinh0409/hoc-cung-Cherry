@@ -1,0 +1,8 @@
+them=r"""const sinhSx=()=>{const T=pick(TENS);let a,b;do{a=R(30,100);b=R(25,100)}while(a+b>=160||a===b||a===180-a-b||b===180-a-b);const c=180-a-b,g={[T[0]]:a,[T[1]]:b,[T[2]]:c},o=Object.keys(g).sort((p,q)=>g[p]-g[q]);
+ return{loai:'sx',hoi:`Δ${T} có «${T[0]}» = ${a}°, «${T[1]}» = ${b}°. Xếp các cạnh từ **ngắn** đến **dài**.`,the:o.map(K=>T.replace(K,'')),meo:`Tính «${T[2]}» trước. Cạnh ngắn nhất đối diện góc nhỏ nhất.`,khen:`Đúng! «${T[2]}» = ${c}°.`,ly:QT}};
+const sinhKhay=()=>{const t=pick(TENS),v=t.split(''),B=mix(v.map(K=>t.replace(K,''))),T=[];v.forEach(K=>{T.push([`Vuông tại ${K}`,B.indexOf(t.replace(K,''))]);T.push([`«${K}» = ${R(95,140)}°`,B.indexOf(t.replace(K,''))])});
+ return{loai:'khay',hoi:`Mỗi thẻ cho một điều về Δ${t}. Kéo thẻ tới **cạnh dài nhất** khi đó.`,nhom:B,the:mix(T),meo:'Cạnh dài nhất đối diện góc vuông hoặc góc tù.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Trong tam giác, cạnh lớn nhất đối diện góc',' .'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['lớn nhất','nhỏ nhất','vuông'],sai:['','Ngược lại.','Không phải tam giác nào cũng có góc vuông.'],khen:'Đúng! Hôm nay đi chiều ngược lại.',ly:'Cạnh lớn hơn thì góc đối diện lớn hơn.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Góc lớn hơn, cạnh lớn hơn',hoi:'Đọc kĩ thẻ này nhé.',noi:'Trong một tam giác, **góc lớn hơn thì cạnh đối diện lớn hơn**.\\n• Tam giác vuông: **cạnh huyền** dài nhất.\\n• Tam giác tù: cạnh đối diện **góc tù** dài nhất.\\nBiết hai góc: tính góc thứ ba trước (180° trừ hai góc).'})}"
+lam('h3a3',them,[re0,1,2,3,the,'{pha:2,f:sinhKhay}','{pha:3,f:sinhSx}',5,6,'{pha:4,f:sinhSx}',7,8,'{pha:4,f:sinhKhay}',9],'{pha:5,f:sinhKhay},{pha:5,f:sinhLon}','{pha:6,f:sinhLon},{pha:6,f:sinhSx},{pha:6,f:sinhVuong},{pha:6,f:sinhKhay}')
