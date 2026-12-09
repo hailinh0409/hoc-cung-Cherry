@@ -6,8 +6,8 @@ const sinhPhat=()=>{const r=R(3,8)*5,d=R(2,6)*5,T=d+r+R(1,4)*5;return{loai:'chon
 const sinhThang=()=>{const a=R(3,9),b=R(2,9);return{loai:'chon',hoi:`Ba điểm M, N, P có MN = ${a} cm, NP = ${b} cm, MP = ${a+b} cm. Ba điểm này?`,opts:['Thẳng hàng, N nằm giữa M và P','Là ba đỉnh một tam giác','Thẳng hàng, M nằm giữa'],sai:['','MN + NP = MP nên không lập được tam giác.','MP lớn nhất nên N nằm giữa.'],khen:'Đúng!',ly:QT}};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: tam giác có hai cạnh 9 cm và 4 cm, cạnh thứ ba x thỏa mãn?',opts:['5 < x < 13','4 < x < 9','x > 13'],sai:['','Dùng hiệu và tổng.','Ngược lại.'],khen:'Đúng!',ly:'9 − 4 < x < 9 + 4.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Nhà Bình cách trường 3 km, trường cách sân bóng 1 km. Nếu ba nơi thẳng hàng và sân bóng nằm **giữa**, nhà cách sân bóng bao nhiêu?',opts:['2 km','4 km','3 km'],sai:['','4 km là khi sân bóng ở phía bên kia.','Chưa đúng.'],khen:'Đúng! 3 − 1 = 2: gần nhất có thể.',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hoi:'Còn nếu trường nằm giữa nhà và sân bóng?',opts:['4 km','2 km','1 km'],sai:['','Đó là trường hợp trước.','Chưa đúng.'],khen:'Đúng! 3 + 1 = 4: xa nhất có thể.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.baNoi(0),hoi:'Nhà Bình cách trường 3 km, trường cách sân bóng 1 km. Nếu ba nơi thẳng hàng và sân bóng nằm **giữa**, nhà cách sân bóng bao nhiêu?',opts:['2 km','4 km','3 km'],sai:['','4 km là khi sân bóng ở phía bên kia.','Chưa đúng.'],khen:'Đúng! 3 − 1 = 2: gần nhất có thể.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.baNoi(1),hoi:'Còn nếu trường nằm giữa nhà và sân bóng?',opts:['4 km','2 km','1 km'],sai:['','Đó là trường hợp trước.','Chưa đúng.'],khen:'Đúng! 3 + 1 = 4: xa nhất có thể.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Khoảng cách xa nhất là tổng, gần nhất là',', khi ba nơi thẳng hàng.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['hiệu','tích','tổng'],sai:['','Không phải.','Xa nhất mới là tổng.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhMin},
  {pha:4,f:sinhCo},

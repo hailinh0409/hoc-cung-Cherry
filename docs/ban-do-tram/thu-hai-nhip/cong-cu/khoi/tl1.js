@@ -5,7 +5,7 @@ const sinhChon=()=>{const [a,b,c,d]=cap(),sai1=[c,d+1],sai2=[d,c];return{loai:'c
 const sinhTich=()=>{const [a,b,c,d]=cap();return dien([[`${a} · ${d} = [0]`],[`${b} · ${c} = [1]`]],[a*d,b*c],{hoi:`Kiểm tra {${a}/${b}} = {${c}/${d}} bằng tích chéo.`,kiem:v=>v[0]==a*d&&v[1]==b*c?'':'Tính lại từng tích.',khen:'Đúng! Hai tích bằng nhau nên đây là tỉ lệ thức.',ly:QT})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: rút gọn {12/18} được?',opts:['{2/3}','{3/2}','{4/9}'],sai:['','Đảo ngược rồi.','Chia sai.'],khen:'Đúng!',ly:'Chia cả tử và mẫu cho 6.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Pha nước cam: 2 cốc nước cốt với 5 cốc nước, hoặc 4 cốc nước cốt với 10 cốc nước. Hai cách có đậm như nhau không?',opts:['Như nhau: {2/5} = {4/10}','Cách hai đậm hơn','Cách một đậm hơn'],sai:['','Gấp đôi cả hai thứ.','Gấp đôi cả hai thứ.'],khen:'Đúng! Đẳng thức {2/5} = {4/10} gọi là **tỉ lệ thức**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.cocCam(2,5,4,10),hoi:'Pha nước cam: 2 cốc nước cốt với 5 cốc nước, hoặc 4 cốc nước cốt với 10 cốc nước. Hai cách có đậm như nhau không?',opts:['Như nhau: {2/5} = {4/10}','Cách hai đậm hơn','Cách một đậm hơn'],sai:['','Gấp đôi cả hai thứ.','Gấp đôi cả hai thứ.'],khen:'Đúng! Đẳng thức {2/5} = {4/10} gọi là **tỉ lệ thức**.',ly:QT})},
  {pha:1,f:()=>dien([['2 · 10 = [0]'],['5 · 4 = [1]']],[20,20],{hoi:'Với {2/5} = {4/10}, tính hai tích chéo.',kiem:v=>v[0]==20&&v[1]==20?'':'Tính lại.',khen:'Đúng! Tích chéo bằng nhau.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Đẳng thức của hai tỉ số gọi là',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['tỉ lệ thức','phân số','phương trình'],sai:['','Phân số là một tỉ số.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhTich},

@@ -6,7 +6,7 @@ const sinhTen=()=>{const c=R(0,3),Q=[["ABB'A' là?",'Một mặt bên',['Một m
 const sinhCao=()=>{const h=R(4,15),a=R(3,9);return dien([['Chiều cao = [0] cm']],[h],{hinh:veLT({dinh:1,so:{h:h+' cm',a:a+' cm'}}),hoi:`Lăng trụ đứng ABC.A'B'C' có AB = ${a} cm, AA' = ${h} cm. Chiều cao lăng trụ là?`,kiem:kSo(h,[[a,'AB là cạnh đáy.']],'Chiều cao là độ dài cạnh bên.'),khen:'Đúng!',ly:`Chiều cao = AA' = ${h} cm.`})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: hình hộp chữ nhật có các mặt là hình gì?',opts:['Hình chữ nhật','Hình tam giác','Hình tròn'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:'Hình chữ nhật.'})},
- {pha:1,f:()=>({loai:'chon',hinh:veLT({dinh:1,toDay:1}),hoi:"Một miếng phô mai có dạng như hình. Hai mặt tô vàng ABC và A'B'C' là hình gì?",opts:['Tam giác','Hình chữ nhật','Hình vuông'],sai:['','Đếm số đỉnh.','Đếm số đỉnh.'],khen:'Đúng! Đó là hai mặt đáy. Hình này là lăng trụ đứng tam giác.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.phoMai(),hoi:"Một miếng phô mai có dạng như hình. Hai mặt ABC và A'B'C' là hình gì?",opts:['Tam giác','Hình chữ nhật','Hình vuông'],sai:['','Đếm số đỉnh.','Đếm số đỉnh.'],khen:'Đúng! Đó là hai mặt đáy. Hình này là lăng trụ đứng tam giác.',ly:QT})},
  {pha:1,f:()=>({loai:'chon',hinh:veLT({dinh:1,toBen:1}),hoi:"Mặt tô xanh ABB'A' là hình gì?",opts:['Hình chữ nhật','Tam giác','Hình thang'],sai:['','Có bốn góc vuông.','Có bốn góc vuông.'],khen:'Đúng! Đó là một mặt bên.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Các mặt bên của lăng trụ đứng là hình','.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['chữ nhật','tam giác','tròn'],sai:['','Đáy mới là tam giác.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhCao},

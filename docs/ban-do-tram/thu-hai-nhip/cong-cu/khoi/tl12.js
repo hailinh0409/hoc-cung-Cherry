@@ -4,7 +4,7 @@ const sinhVT=()=>{const v1=pick([30,40,45,60]),t1=pick([2,3,4]),S=v1*t1,v2=pick(
 const sinhVoi=()=>{const n=pick([2,3,4]),t=pick([6,12,18]),m=pick([1,2,3,4,6].filter(x=>x!==n&&(n*t)%x===0));return dien([['Thời gian: [0] giờ']],[n*t/m],{hoi:`${n} vòi nước giống nhau bơm đầy bể trong ${t} giờ. ${m} vòi như thế bơm đầy bể trong bao nhiêu giờ?`,kiem:kSo(n*t/m,[]),khen:'Đúng!',ly:`${n} · ${t} = ${m} · x.`})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: số người làm và số ngày làm xong một việc là?',opts:['Tỉ lệ nghịch','Tỉ lệ thuận'],sai:['','Nhiều người thì ít ngày.'],khen:'Đúng!',ly:'Tỉ lệ nghịch.'})},
- {pha:1,f:()=>dien([['Tích: 6 · 10 = [0]']],[60],{hoi:'6 bạn dọn sân trường hết 10 phút. Tính tích số bạn × số phút.',kiem:kSo(60,[]),khen:'Đúng! Tích này không đổi dù số bạn thay đổi.',ly:QT})},
+ {pha:1,f:()=>dien([['Tích: 6 · 10 = [0]']],[60],{hinh:MH.sanTruong(6),hoi:'6 bạn dọn sân trường hết 10 phút. Tính tích số bạn × số phút.',kiem:kSo(60,[]),khen:'Đúng! Tích này không đổi dù số bạn thay đổi.',ly:QT})},
  {pha:1,f:()=>dien([['Số phút: 60 : 12 = [0]']],[5],{hoi:'Nếu có 12 bạn (cùng sức) thì dọn hết bao nhiêu phút?',kiem:kSo(5,[[20,'Nhiều bạn hơn thì nhanh hơn.']]),khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Bài toán tỉ lệ nghịch: x₁ · y₁ =',' .'],hoi:'Gọi tên đẳng thức. Điền chỗ trống.',opts:['x₂ · y₂','x₂ : y₂','x₂ + y₂'],sai:['','Thương là tỉ lệ thuận.','Không phải.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhVT},

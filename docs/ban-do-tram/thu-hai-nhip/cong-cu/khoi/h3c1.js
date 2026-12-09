@@ -8,8 +8,8 @@ const sinhBo=()=>{const t=bo(1),s1=bo(0),s2=bo(0),f=x=>x.join(' cm; ')+' cm';con
 const sinhTong=()=>{const [a,b,c]=bo(1);return dien([[`${a} + ${b} = [0]`],[`Vậy ${a} + ${b} > ${c}: lập được tam giác.`,1]],[a+b],{hoi:`Kiểm tra ba đoạn ${a} cm, ${b} cm, ${c} cm. Cộng hai đoạn nhỏ.`,kiem:kSo(a+b,[]),khen:'Đúng!',ly:QT})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hinh:motTG({ten:'ABC'}).hinh,hoi:'Nhớ lại: đi từ B đến C, đi thẳng hay vòng qua A thì ngắn hơn?',opts:['Đi thẳng BC','Vòng qua A','Bằng nhau'],sai:['','Đoạn thẳng là đường ngắn nhất.','Không bằng.'],khen:'Đúng! BC < BA + AC.',ly:'Đi thẳng ngắn nhất.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Ba que dài 3 cm, 4 cm, 8 cm. Ghép được tam giác không?',opts:['Không, vì 3 + 4 < 8','Có','Có, vì 8 > 4'],sai:['','Hai que ngắn nối lại vẫn không với tới.','Phải so tổng hai que ngắn.'],khen:'Đúng!',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hoi:'Còn 4 cm, 5 cm, 7 cm thì sao?',opts:['Có, vì 4 + 5 > 7','Không, vì 7 > 5','Không, vì 4 < 5'],sai:['','Đủ điều kiện rồi.','Không phải lí do.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.que([3,4,8]),hoi:'Ba que dài 3 cm, 4 cm, 8 cm. Ghép được tam giác không?',opts:['Không, vì 3 + 4 < 8','Có','Có, vì 8 > 4'],sai:['','Hai que ngắn nối lại vẫn không với tới.','Phải so tổng hai que ngắn.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.que([4,5,7]),hoi:'Còn 4 cm, 5 cm, 7 cm thì sao?',opts:['Có, vì 4 + 5 > 7','Không, vì 7 > 5','Không, vì 4 < 5'],sai:['','Đủ điều kiện rồi.','Không phải lí do.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Trong tam giác, mỗi cạnh',' tổng hai cạnh kia.'],hoi:'Gọi tên quan hệ. Điền chỗ trống.',opts:['nhỏ hơn','lớn hơn','bằng'],sai:['','Ngược lại.','Không bằng.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhTong},
  {pha:4,f:sinhKT},

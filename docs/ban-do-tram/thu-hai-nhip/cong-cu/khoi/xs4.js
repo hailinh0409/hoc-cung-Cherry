@@ -5,7 +5,7 @@ const sinhKhoang=()=>{const v=pick(['1,5','−0,2','{7/5}','0,4','{2/3}','0']),o
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: "Gieo xúc xắc được số 0" là biến cố gì?',opts:['Không thể','Chắc chắn','Ngẫu nhiên'],sai:['','Không có mặt 0.','Không có mặt 0.'],khen:'Đúng!',ly:'Không thể.'})},
  {pha:1,f:()=>({loai:'chon',hoi:'Ta đo khả năng xảy ra bằng một số. Biến cố không bao giờ xảy ra nên ứng với số nào?',opts:['0','1','100'],sai:['','1 là chắc chắn.','Thang đo từ 0 đến 1.'],khen:'Đúng! Xác suất **0**.',ly:QT})},
- {pha:1,f:()=>({loai:'chon',hoi:'Tung đồng xu cân đối: hai mặt khả năng như nhau. Xác suất ra mặt ngửa?',opts:['{1/2}','1','0'],sai:['','Không chắc chắn.','Có thể xảy ra.'],khen:'Đúng! Một trong hai kết quả.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.dongXu(),hoi:'Tung đồng xu cân đối: hai mặt khả năng như nhau. Xác suất ra mặt ngửa?',opts:['{1/2}','1','0'],sai:['','Không chắc chắn.','Có thể xảy ra.'],khen:'Đúng! Một trong hai kết quả.',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Xác suất là một số từ 0 đến',' .'],hoi:'Gọi tên. Điền chỗ trống.',opts:['1','10','100'],sai:['','Không phải.','Phần trăm thì đến 100%, nhưng số là 1.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:()=>dien([['Xác suất = {[0]/[1]}']],[1,6],{hoi:'Cherry: gieo xúc xắc, có 6 kết quả như nhau, chỉ 1 kết quả là mặt 4. Xác suất được mặt 4?',kiem:v=>v[0]==1&&v[1]==6?'':'1 kết quả thuận lợi trên 6.',khen:'Đúng!',ly:QT})},
  {pha:4,f:sinhGan},

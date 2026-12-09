@@ -4,7 +4,7 @@ fid,title,meta,kb=sys.argv[1:5];bai=sys.argv[5] if len(sys.argv)>5 else ''
 D='/home/user/hoc-cung-Cherry/docs/ban-do-tram/thu-hai-nhip/'
 s=open('/tmp/p2/base-hh.html').read()
 pre=open('/tmp/p2/pre.js').read()+open('/tmp/p2/hh.js').read()
-blk=open('/tmp/p2/k/chung.js').read()+(open('/tmp/p2/k/chung2.js').read() if os.path.exists('/tmp/p2/k/chung2.js') else '')+open('/tmp/p2/k/%s.js'%fid).read()
+blk=open('/tmp/p2/k/chung.js').read()+(open('/tmp/p2/k/chung2.js').read() if os.path.exists('/tmp/p2/k/chung2.js') else '')+open('/tmp/p2/k/minh.js').read()+open('/tmp/p2/k/%s.js'%fid).read()
 i=s.index('/* ---------- các màn ---------- */');j=s.index('const SAO=');j=s.index('\n',j)+1
 s=s[:i]+pre+blk+s[j:]
 s=re.sub(r'<title>[^<]*</title>','<title>Màn học · %s</title>'%title,s,count=1)

@@ -4,7 +4,7 @@ const sinhHS=()=>{const a=R(2,5),b=R(1,6),c=R(1,6);return dien([[`(${a*2}x³ −
 const sinhGT=()=>{const x=pick([-2,2,3,5]),a=R(1,4),b=R(1,5);return dien([['Giá trị = [0]']],[a*x+b],{hoi:`Tính giá trị của (${a*3}x² + ${b*3}x) : 3x tại x = ${x<0?MINUS+(-x):x}. (Chia trước rồi thay số.)`,kiem:kSo(a*x+b,[]),khen:'Đúng!',ly:`Thương ${a===1?'':a}x + ${b}; thay x = ${x}: ${a*x+b}.`})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: 8x³ : 2x = ?',opts:['4x²','4x³','6x²'],sai:['','Trừ số mũ.','Chia hệ số.'],khen:'Đúng!',ly:'4x².'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Chia 24 cái kẹo và 12 cái bánh cho 6 bạn: mỗi bạn 4 kẹo, 2 bánh. Tương tự (24x² + 12x) : 6x = ?',opts:['4x + 2','4x² + 2x','4x + 12x'],sai:['','Chia cả phần biến.','Hạng tử 12x cũng phải chia.'],khen:'Đúng! Chia **từng hạng tử**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.keoBanh(24,12,6),hoi:'Chia 24 cái kẹo và 12 cái bánh cho 6 bạn: mỗi bạn 4 kẹo, 2 bánh. Tương tự (24x² + 12x) : 6x = ?',opts:['4x + 2','4x² + 2x','4x + 12x'],sai:['','Chia cả phần biến.','Hạng tử 12x cũng phải chia.'],khen:'Đúng! Chia **từng hạng tử**.',ly:QT})},
  {pha:1,f:()=>({loai:'chon',hoi:'(6x³ − 9x²) : (−3x²) = ?',opts:['−2x + 3','2x − 3','−2x − 3'],sai:['','Chia cho số âm thì đổi dấu.','(−9x²) : (−3x²) = +3.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Chia đa thức cho đơn thức: chia',' hạng tử.'],hoi:'Gọi tên quy tắc. Điền chỗ trống.',opts:['từng','hạng tử đầu','hệ số'],sai:['','Chia hết.','Chia cả phần biến.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhHS},

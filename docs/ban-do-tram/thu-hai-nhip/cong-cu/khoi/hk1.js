@@ -7,7 +7,7 @@ const sinhCheo=()=>{const k=pick([0,1]);return{loai:'chon',hinh:veHop({dinh:1,lp
 const sinhLP=()=>{const a=R(2,15);return dien([['Tổng độ dài các cạnh = [0] cm']],[12*a],{hinh:veHop({lp:1}),hoi:`Hình lập phương cạnh ${a} cm. Tổng độ dài tất cả các cạnh là?`,kiem:kSo(12*a,[[8*a,'Có 12 cạnh, không phải 8.'],[6*a,'Có 12 cạnh.']]),khen:'Đúng!',ly:`12 · ${a} = ${12*a} cm.`})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: hình chữ nhật có mấy cạnh?',opts:['4','6','8'],sai:['','Không phải.','Không phải.'],khen:'Đúng!',ly:'4 cạnh.'})},
- {pha:1,f:()=>({loai:'chon',hinh:veHop({dinh:1}),hoi:"Một hộp bánh có dạng như hình. Hai mặt ABCD và A'B'C'D' nằm ở đâu khi đặt hộp trên bàn?",opts:['Một mặt dưới, một mặt trên','Hai mặt đứng hai bên','Cả hai ở phía trước'],sai:['','Đó là các mặt đứng.','Nhìn lại hình.'],khen:'Đúng! Hai mặt đó gọi là **hai mặt đáy**; bốn mặt đứng còn lại gọi là **mặt bên**.',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.hopBanh(),hoi:"Một hộp bánh có dạng như hình. Hai mặt ABCD và A'B'C'D' nằm ở đâu khi đặt hộp trên bàn?",opts:['Một mặt dưới, một mặt trên','Hai mặt đứng hai bên','Cả hai ở phía trước'],sai:['','Đó là các mặt đứng.','Nhìn lại hình.'],khen:'Đúng! Hai mặt đó gọi là **hai mặt đáy**; bốn mặt đứng còn lại gọi là **mặt bên**.',ly:QT})},
  {pha:1,f:()=>dien([['Số cạnh = [0]']],[12],{hinh:veHop({dinh:1}),hoi:'Đếm: 4 cạnh đáy dưới, 4 cạnh đáy trên, 4 cạnh bên. Tổng số cạnh?',kiem:kSo(12,[[8,'Đó là số đỉnh.']]),khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Hình hộp chữ nhật: 8 đỉnh, 12 cạnh,',' mặt.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['6','4','8'],sai:['','Thêm hai mặt đáy.','8 là số đỉnh.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhBang},

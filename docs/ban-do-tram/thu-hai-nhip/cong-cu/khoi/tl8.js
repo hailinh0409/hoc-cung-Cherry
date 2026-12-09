@@ -4,7 +4,7 @@ const sinhKL=()=>{const a=R(10,30),b=R(2,5),c=R(6,12);const v=a*c/b;if(v!==Math.
 const sinhChia=()=>{const a=R(3,5),b=R(4,7),c=R(5,9),k=R(2,6),S=(a+b+c)*k;return dien([['Lớp 7A: [0]'],['Lớp 7B: [1]'],['Lớp 7C: [2]']],[a*k,b*k,c*k],{hoi:`Ba lớp có ${a*10}, ${b*10}, ${c*10} học sinh, được chia ${S} quyển sách tỉ lệ thuận với số học sinh. Mỗi lớp được bao nhiêu quyển?`,kiem:v=>v[0]==a*k&&v[1]==b*k&&v[2]==c*k?'':`Tỉ lệ ${a} : ${b} : ${c}; mỗi phần ${S} : ${a+b+c}.`,khen:'Đúng!',ly:`Mỗi phần ${k}.`})};
 const DAY=[
  {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: y tỉ lệ thuận với x thì?',opts:['y = kx','y = {k/x}','y = x + k'],sai:['','Đó là tỉ lệ nghịch.','Không phải.'],khen:'Đúng!',ly:'y = kx.'})},
- {pha:1,f:()=>({loai:'chon',hoi:'Một máy in in 120 trang trong 4 phút. Số trang và số phút là hai đại lượng?',opts:['Tỉ lệ thuận','Tỉ lệ nghịch','Không liên quan'],sai:['','In lâu hơn thì nhiều trang hơn.','Có liên quan.'],khen:'Đúng!',ly:QT})},
+ {pha:1,f:()=>({loai:'chon',hinh:MH.mayIn(),hoi:'Một máy in in 120 trang trong 4 phút. Số trang và số phút là hai đại lượng?',opts:['Tỉ lệ thuận','Tỉ lệ nghịch','Không liên quan'],sai:['','In lâu hơn thì nhiều trang hơn.','Có liên quan.'],khen:'Đúng!',ly:QT})},
  {pha:1,f:()=>dien([['Trong 1 phút: [0] trang'],['Trong 7 phút: [1] trang']],[30,210],{hoi:'120 trang trong 4 phút. Tính số trang trong 1 phút, rồi trong 7 phút.',kiem:v=>v[0]==30&&v[1]==210?'':'120 : 4 = 30; 30 × 7.',khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['Bài toán tỉ lệ thuận: tìm giá trị ứng với',' đơn vị trước.'],hoi:'Gọi tên cách làm. Điền chỗ trống.',opts:['một','mười','một trăm'],sai:['','Không cần.','Không cần.'],khen:'Đúng!',ly:QT})},
  {pha:3,f:sinhKL},
