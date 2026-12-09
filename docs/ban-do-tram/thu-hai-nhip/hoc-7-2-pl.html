@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn học · Phân loại số thực</title>
-<meta name="claude:search" content="Bản thử màn học Toán 7, trạm Phân loại số thực: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, số thực gồm số hữu tỉ và số vô tỉ, tính căn rồi mới xếp loại, kí hiệu thuộc và không thuộc, đếm số vô tỉ, lỗi cho rằng có dấu căn là vô tỉ.">
+<meta name="claude:search" content="Bản thử màn học Toán 7, trạm Phân loại số thực: số thực gồm số hữu tỉ và số vô tỉ, tính căn rồi mới xếp loại, kí hiệu thuộc và không thuộc, đếm số vô tỉ, lỗi cho rằng có dấu căn là vô tỉ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -222,7 +222,7 @@ const lamTron=(x,k)=>{const s=x<0?-1:1,m=Math.pow(10,k);return sach(s*Math.round
 const catBo=(x,k)=>{const s=x<0?-1:1,m=Math.pow(10,k);return sach(s*Math.floor(Math.abs(x)*m+1e-9)/m)};
 const HANG=['hàng đơn vị','hàng phần mười','hàng phần trăm','hàng phần nghìn'];
 const ngoacS=x=>x<0?`(${tps(x)})`:tps(x);
-const QT='Số hữu tỉ và số vô tỉ gọi chung là **số thực**, tập hợp kí hiệu ℝ. Ta có ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, và tập số vô tỉ I ⊂ ℝ. Mỗi số thực hoặc là số hữu tỉ, hoặc là số vô tỉ.';
+const QT='Số hữu tỉ và số vô tỉ gọi chung là **số thực**, tập hợp kí hiệu ℝ. Mỗi số tự nhiên là số nguyên, mỗi số nguyên là số hữu tỉ, mỗi số hữu tỉ là số thực. Mỗi số thực hoặc là số hữu tỉ, hoặc là số vô tỉ.';
 const LOAI=['ℕ','ℤ nhưng không thuộc ℕ','ℚ nhưng không thuộc ℤ','Số vô tỉ'];
 const SO=[()=>{const n=R(0,30);return[pick([String(n),`√${n*n}`]),0]},
  ()=>{const n=R(1,30);return[pick([am(-n),`−√${n*n}`]),1]},
@@ -234,11 +234,11 @@ const sinhThuoc=()=>{const k=R(0,3),[s]=SO[k](),T=pick(['ℚ','ℤ','I','ℝ']),
 const sinhDem=()=>{const L=[];const ks=[];for(let i=0;i<5;i++){let k=R(0,3),[s]=SO[k]();while(L.includes(s)){k=R(0,3);[s]=SO[k]()}L.push(s);ks.push(k)}const n=ks.filter(k=>k===3).length;
  return dien([[`Các số: ${L.join(';  ')}`],['Số vô tỉ: [0] số']],[n],{hoi:'Đếm xem có **mấy** số vô tỉ.',kiem:kSo(n,[],'Số vô tỉ: căn của số không chính phương, π…; còn √ của số chính phương là số nguyên.'),khen:'Đúng!',ly:`Có ${n} số vô tỉ.`})};
 const DAY=[
- {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: sắp xếp đúng là?',opts:['ℕ ⊂ ℤ ⊂ ℚ','ℚ ⊂ ℤ ⊂ ℕ','ℤ ⊂ ℕ ⊂ ℚ'],sai:['','Ngược rồi: ℕ là tập nhỏ nhất.','−1 thuộc ℤ nhưng không thuộc ℕ.'],khen:'Đúng! Giờ thêm số vô tỉ vào nữa.',ly:'ℕ ⊂ ℤ ⊂ ℚ.'})},
+ {pha:0,f:()=>({loai:'chon',hoi:'Nhớ lại: câu nào đúng?',opts:['Mỗi số tự nhiên đều là số nguyên','Mỗi số nguyên đều là số tự nhiên','Mỗi số hữu tỉ đều là số nguyên'],sai:['','−1 là số nguyên nhưng không là số tự nhiên.','1/2 là số hữu tỉ nhưng không là số nguyên.'],khen:'Đúng! Giờ thêm số vô tỉ vào nữa.',ly:'Số tự nhiên là số nguyên, số nguyên là số hữu tỉ.'})},
  {pha:1,f:()=>({loai:'chon',hoi:'√5 có thuộc ℚ không?',opts:['Không, √5 là số vô tỉ','Có','Có, vì √5 có dấu căn'],sai:['','√5 = 2,2360679…, không có chu kì.','Dấu căn không làm số thành hữu tỉ.'],khen:'Đúng! √5 ∉ ℚ. Nhưng √5 vẫn là một **số thực**.',ly:'√5 ∈ I, √5 ∈ ℝ.'})},
  {pha:1,f:()=>({loai:'chon',hoi:'√64 thuộc nhóm nào?',opts:['ℕ (vì √64 = 8)','Số vô tỉ (vì có dấu căn)','Không thuộc ℚ'],sai:['','√64 = 8 là số tự nhiên.','√64 = 8 là số thực.'],khen:'Đúng! Tính căn ra trước rồi mới xếp.',ly:'√64 = 8 ∈ ℕ.'})},
  {pha:1,f:()=>({loai:'chon',hoi:'Mỗi số {1/2}, −3, √2, π là số hữu tỉ hoặc số vô tỉ. Có số nào **không** thuộc nhóm nào trong hai nhóm đó không?',opts:['Không: mỗi số thuộc đúng một nhóm','Có: √2','Có: π'],sai:['','√2 là số vô tỉ.','π là số vô tỉ.'],khen:'Đúng! Số hữu tỉ và số vô tỉ gọi chung là **số thực**, kí hiệu ℝ.',ly:QT})},
- {pha:2,f:()=>({loai:'meo',mau:['Số hữu tỉ và số vô tỉ gọi chung là số',', kí hiệu ℝ.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['thực','nguyên','tự nhiên'],sai:['','Số nguyên chỉ là một phần nhỏ.','Số tự nhiên là tập nhỏ nhất.'],khen:'Đúng! ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.',ly:QT})},
+ {pha:2,f:()=>({loai:'meo',mau:['Số hữu tỉ và số vô tỉ gọi chung là số',', kí hiệu ℝ.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['thực','nguyên','tự nhiên'],sai:['','Số nguyên chỉ là một phần nhỏ.','Số tự nhiên là tập nhỏ nhất.'],khen:'Đúng! Số tự nhiên, số nguyên, số hữu tỉ, số vô tỉ đều là số thực.',ly:QT})},
  {pha:3,f:()=>({loai:'chon',hoi:'Cherry xếp: −9 ∈ ℤ; {3/7} ∈ ℚ; √10 là số vô tỉ. Còn −√25 thuộc nhóm nào?',opts:[LOAI[1],LOAI[3],LOAI[2],LOAI[0]],sai:['','−√25 = −5, tính ra được số nguyên.','−5 là số nguyên.','−5 âm nên không thuộc ℕ.'],khen:'Đúng! −√25 = −5.',ly:'−√25 = −5 ∈ ℤ.'})},
  {pha:4,f:sinhPL},
  {pha:4,f:sinhThuoc},
