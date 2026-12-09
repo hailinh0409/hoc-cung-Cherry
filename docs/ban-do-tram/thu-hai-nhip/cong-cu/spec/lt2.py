@@ -1,0 +1,6 @@
+them=r"""const sinhNet=()=>{const o=mix([0,1,2]);return{loai:'khay',hinh:baNetLT(o),hoi:'Hình nào gấp được thành lăng trụ đứng tam giác? Kéo vào đúng ô.',nhom:['Gấp được','Không gấp được'],the:o.map((x,i)=>[`Hình (${i+1})`,x===0?0:1]),meo:'Ba hình chữ nhật liền nhau, hai tam giác ở **hai phía** của dải.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>({loai:'sx',hinh:baNetLT([0]),hoi:'Xếp các bước gấp hình khai triển thành lăng trụ.',the:['Gấp ba hình chữ nhật thành ống ba mặt','Gập tam giác thứ nhất đậy một đầu ống','Gập tam giác còn lại đậy đầu kia'],meo:'Dựng các mặt bên trước, đậy hai đáy sau.',khen:'Đúng!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Lăng trụ đứng tam giác có',' mặt bên.'],hoi:'Nhớ lại. Điền chỗ trống.',opts:['3','2','5'],sai:['','Đếm lại.','5 là tổng số mặt.'],khen:'Đúng!',ly:'3 mặt bên.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Khai triển lăng trụ',hoi:'Đọc kĩ thẻ này nhé.',hinh2:baNetLT([0]),noi:'Hình khai triển lăng trụ đứng tam giác gồm:\\n• **3 hình chữ nhật** liền nhau (mặt bên),\\n• **2 tam giác** (mặt đáy) ở **hai phía** của dải.\\nBa cạnh tam giác bằng ba chiều rộng của ba hình chữ nhật.'})}"
+lam('lt2',them,[re0,1,2,3,the,4,'{pha:4,f:sinhNet}',5,6,'{pha:4,f:sinhSx}',7,8,9],'{pha:5,f:sinhNet},{pha:5,f:sinhKhop}','{pha:6,f:sinhChon},{pha:6,f:sinhNet},{pha:6,f:sinhKhop},{pha:6,f:sinhDem}')
