@@ -155,6 +155,7 @@ function saoLuot(t,i,moi){const tr=t.trams[i],k=saoDoKey(t,i),meta={tid:t.id,lev
   if(saoId)store.set(k,{id:saoId,pick:S.pick,cf:S.canFresh,q:qs.map(({raw,...q})=>q)});
   return {S,qs,saoId}}
 function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#thBody'),n=nMan(t),t0=Date.now();
+  if(tr.luyen){curT=t;return startLevel(i)} // trạm luyện: chỉ câu hỏi, chạy ở màn câu hỏi (client/app.js startLevel)
   if(mode==='cu')mode=false;else if(mode!=='sao'&&lyCo(t,i))return batLy(t,i);
   if(mode===false&&canHocLaiTram(t,i))mode='lai';
   if(mode==='lai'&&!GV()){P.hlt=P.hlt||{};P.hlt[key(t,i)]=(P.fails&&P.fails[key(t,i)])||0;save()}

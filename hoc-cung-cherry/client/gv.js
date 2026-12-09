@@ -29,11 +29,14 @@ function tOpts(t){overlay(`<h2 style="font-size:26px">${esc(t.title)}</h2><div c
    ${isKho(t)||isBM(t)?`<label>Chương<select class="name" id="oCh">${chapsOf(t.khoi).filter(c=>c.ch).map(c=>`<option value="k${t.khoi}-c${c.ch.n}" ${t.chuong===`k${t.khoi}-c${c.ch.n}`?'selected':''}>Chương ${c.ch.n}. ${esc(c.ch.title)}</option>`).join('')}</select></label>`:`<label>Bài trên bản đồ<select class="name" id="oCh"><option value="">Chủ đề bổ sung (cuối bản đồ)</option>${currOf(t.khoi).filter(c=>c.ch&&!c.id).map(c=>`<optgroup label="Chương ${c.ch.n}. ${esc(c.ch.title)}">${currOf(t.khoi).filter(x=>x.id&&x.ch===c.ch).map(x=>`<option value="${x.id}" ${(t.chuong||ALIAS[t.id])===x.id?'selected':''}>${esc(x.lt?'Luyện tập chung':'Bài '+(x.sgkNum||x.num)+'. '+(x.sgk||x.title))}</option>`).join('')}</optgroup>`).join('')}</select></label>`}
    `}
    <label>Thứ tự nếu nhiều chủ đề cùng một bài<input class="name" id="oOrd" type="number" value="${t.order}"></label>
-   <button class="btn" id="oSave">Lưu</button>${t.status!=='giao'?`<button class="btn" id="oGiao" ${t.errors.length?'disabled':''}>Duyệt cho học sinh</button>`:''}${t.status!=='an'?`<button class="btn alt" id="oAn">Ẩn khỏi học sinh</button>`:''}${isDe(t)&&t.status!=='giao'?`<button class="btn alt dxoa" id="oXoa">Xóa đề</button>`:''}
+   <button class="btn" id="oSave">Lưu</button>${t.status!=='giao'?`<button class="btn" id="oGiao" ${t.errors.length?'disabled':''}>Duyệt cho học sinh</button>`:''}${t.status!=='an'?`<button class="btn alt" id="oAn">Ẩn khỏi học sinh</button>`:''}${isDe(t)&&t.status!=='giao'?`<button class="btn alt dxoa" id="oXoa">Xóa đề</button>`:''}${thayDuoc(t)?`<button class="btn" id="oThay" ${t.errors.length?'disabled':''}>Cho học sinh dùng bản này</button>`:''}
    <button class="btn" id="oQ">Sửa câu hỏi</button><button class="btn alt" id="oC">Đóng</button></div>`);
   const up=async v=>{try{const r=await DB.doc('topics/'+t.id).update({...v,capnhat:new Date().toISOString()});if(r&&r.updated_at)t.upd=r.updated_at;sfx.ok();closeOvl()}catch(e){msgBox('Chưa lưu được',esc(e&&e.message||'Lỗi kết nối'))}};
   $('#oSave').onclick=()=>up({...($('#oPh')?{phan:$('#oPh').value,chuong:$('#oCh').value}:{}),thutu:Number($('#oOrd').value)||0});
   $('#oGiao')&&($('#oGiao').onclick=()=>up({trangthai:'giao'}));$('#oAn')&&($('#oAn').onclick=()=>up({trangthai:'an'}));$('#oC').onclick=closeOvl;$('#oQ').onclick=()=>{closeOvl();qedit(t)};
+  // Bản thử (nháp cùng bài với chủ đề đang giao): thay nội dung bản đang giao, giữ tiến độ học sinh (máy chủ: action 'thay')
+  $('#oThay')&&($('#oThay').onclick=()=>{overlay(`<h2>Cho học sinh dùng bản này?</h2><p>Nội dung <b>${esc(t.title)}</b> sẽ thay bản học sinh đang học ở bài này. Tiến độ của học sinh giữ nguyên theo số trạm. Bản cũ được lưu lại, thầy hoàn tác được ở Sửa câu hỏi của bài đó.</p><button class="btn" id="tYes">Thay cho học sinh</button><button class="btn alt" id="tNo">Thôi</button>`);
+    $('#tNo').onclick=closeOvl;$('#tYes').onclick=async()=>{try{await DB.doc('topics/'+t.id).update({action:'thay'});const k=TOPICS.indexOf(t);if(k>=0)TOPICS.splice(k,1);sfx.ok();closeOvl();toast('Đã thay. Học sinh thấy bản mới khi mở lại app.');journey()}catch(e){msgBox('Chưa thay được',esc(e&&e.message||'Lỗi kết nối'))}}});
   /* xóa hẳn đề ôn tập nháp/ẩn (máy chủ từ chối đề đang giao); hỏi lại trước */
   $('#oXoa')&&($('#oXoa').onclick=()=>{overlay(`<h2>Xóa đề này?</h2><p><b>${esc(t.title)}</b> sẽ bị xóa hẳn, không lấy lại được. Bài thầy đã giao cho đề này cũng xóa theo.</p><button class="btn dxoa" id="xYes">Xóa hẳn</button><button class="btn alt" id="xNo">Thôi</button>`);
     $('#xNo').onclick=closeOvl;$('#xYes').onclick=async()=>{try{await DB.doc('topics/'+t.id).delete();const k=TOPICS.indexOf(t);if(k>=0)TOPICS.splice(k,1);sfx.ok();closeOvl();if(isDe(t))onTap()}catch(e){msgBox('Chưa xóa được',esc(e&&e.message||'Lỗi kết nối'))}}})}
@@ -168,6 +171,8 @@ function needHelp(kh,st){const by={};
   return `<h2 class="sect">Em cần giúp</h2><div class="tbox">${rows.map(r=>{const L=lessonOf(r.t),tr=(r.t.trams||[])[r.i];
     return `<div class="row2"><span><b>${L&&L.num?'Bài '+L.num+' · ':''}Trạm ${r.i+1}${tr?': '+esc(tr.name):''}</b><br><small>${r.who.map(w=>ghi(w)+(w.lan?` <button class="btn sm alt" data-motram="${esc(w.id)}" data-k="${esc(w.k)}">Mở trạm</button>`:'')).join(' · ')}</small></span><span class="chip nhap">${r.who.length} em</span></div>`}).join('')}
     <p class="tnote">Em làm từ 3 lượt mà chưa qua trạm (cần đúng ngay ít nhất 2/4 câu). Thầy hỏi em rồi bấm Mở trạm để em đi tiếp. Em lấy được sao thì tự hết khỏi danh sách.</p></div>`}
+// Chủ đề nháp cùng bài với đúng một chủ đề đang giao: thay được bản đang giao (bản thử trạm luyện, 09/12/2026)
+const thayDuoc=t=>t.status!=='giao'&&!isDe(t)&&!!t.chuong&&TOPICS.filter(x=>x!==t&&x.khoi===t.khoi&&x.chuong===t.chuong&&x.status==='giao').length===1;
 function bindNeedHelp(){$$('[data-motram]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await DB.doc('accounts/'+b.dataset.motram).update({motram:b.dataset.k});sfx.ok();b.textContent='Đã mở'}catch(e){b.disabled=false;msgBox('Chưa lưu được',esc(e.message))}})}
 function track(){show('track');$('#trTitle').textContent='Theo dõi khối '+curK;const kh=curK,ix={},today=vnDay();
   if(typeof gvDu==='function'&&!gvDu(kh,()=>{if($$('.scr.on')[0]?.id==='track'&&$('#trTitle').textContent==='Theo dõi khối '+kh)track()})){$('#trk').innerHTML='<div class="tbox"><p>Đang tải tiến độ học sinh khối '+esc(kh)+'…</p></div>';$('#trBack').onclick=()=>{sfx.tap();area()};return}
@@ -193,17 +198,23 @@ function track(){show('track');$('#trTitle').textContent='Theo dõi khối '+cur
   $$('#trk [data-eq]').forEach(b=>b.onclick=()=>{const [tid,k]=b.dataset.eq.split('|'),t=TOPICS.find(x=>x.id===tid),bs=qBlocks(t.raw),i=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===k);if(i<0)return toast('Không tìm thấy câu này.');editQ(t,i)})}
 
 /* ---------- giáo viên: sửa câu hỏi ---------- */
-function qBlocks(text){const out=[],re=/\\man\s*\{([^}]*)\}\s*\{([^}]*)\}|\\begin\{(ex|extf|exfb|exmatch|extl|exsx|exsd)\}[\s\S]*?\\end\{\3\}/g;let m,lv=-1;
+function qBlocks(text){const out=[],re=new RegExp('\\\\man\\s*\\{([^}]*)\\}\\s*\\{([^}]*)\\}|\\\\begin\\{('+QTYPES+')\\}[\\s\\S]*?\\\\end\\{\\3\\}','g');let m,lv=-1;
   while((m=re.exec(text))){if(m[1]!==undefined){lv++;out.push({man:true,lv,n:m[1].trim(),name:m[2].trim(),start:m.index,end:m.index+m[0].length})}
     else out.push({lv:Math.max(lv,0),type:m[3],start:m.index,end:m.index+m[0].length,raw:m[0]})}
   return out}
-function parseOne(raw){const P=parseBank('\\chude{x}\n\\man{1}{x}\n'+raw);const n=(raw.match(/\\begin\{(ex|extf|exfb|exmatch|extl|exsx|exsd)\}/g)||[]).length;
+function parseOne(raw){const P=parseBank('\\chude{x}\n\\man{1}{x}\n'+raw);const n=(raw.match(new RegExp('\\\\begin\\{('+QTYPES+')\\}','g'))||[]).length;
   const errs=P.errors.map(e=>e.msg);if(n!==1)errs.push(n?'Mỗi lần chỉ sửa một câu (một cặp \\begin…\\end).':'Chưa có \\begin{ex|extf|exfb|exmatch|extl}…\\end{…}.');
   return {q:P.levels[0]&&P.levels[0].qs[0],errors:errs}}
 const QT={ex:'\\begin{ex}\nĐề bài\n\\choice{$A$ \\sai{Vì sao A sai}}{\\True $B$}{$C$ \\sai{Vì sao C sai}}{$D$ \\sai{Vì sao D sai}}\n\\goiy{Gợi ý}\n\\loigiai{Lời giải}\n\\end{ex}',
   extf:'\\begin{extf}\nĐề bài. Mỗi khẳng định sau đúng hay sai?\n\\choiceTF{\\True Ý a}{Ý b}{\\True Ý c}{Ý d}\n\\loigiai{Lời giải}\n\\end{extf}',
   exfb:'\\begin{exfb}\nĐề bài\n\\shortans{đáp số}\n\\saithuong{đáp số sai hay gặp}{Vì sao sai}\n\\loigiai{Lời giải}\n\\end{exfb}',
   extl:'\\begin{extl}\nĐề bài tự luận (học sinh làm vào vở).\n\\goiy{Gợi ý 1: hướng làm}\n\\goiy{Gợi ý 2: bước tiếp theo}\n\\end{extl}',
+  expl:'\\begin{expl}\nXếp mỗi thẻ vào đúng nhóm.\n\\muc{1}\n\\nhom{Nhóm 1}{thẻ}{thẻ}\n\\nhom{Nhóm 2}{thẻ \\sai{Vì sao không thuộc nhóm 1}}{thẻ}\n\\loigiai{Lời giải}\n\\end{expl}',
+  exld:'\\begin{exld}\nMỗi khẳng định luôn đúng, có khi đúng hay không bao giờ đúng?\n\\luon{khẳng định}\n\\cokhi{khẳng định \\sai{Phản ví dụ}}\n\\khong{khẳng định}\n\\loigiai{Lời giải}\n\\end{exld}',
+  exloi:'\\begin{exloi}\nBạn An giải như sau. Chạm vào dòng sai.\n\\dong{dòng 1}\n\\dongsai{dòng sai}{Vì sao sai}\n\\dong{dòng 3}\n\\lydo{\\True lí do đúng}{lí do khác}\n\\loigiai{Lời giải đúng}\n\\end{exloi}',
+  exdien:'\\begin{exdien}\nHoàn thành lời giải: Xét hai tam giác có \\dien{$AB=DE$}, ... nên bằng nhau (\\dien{c.c.c}).\n\\thenhieu{c.g.c}{g.c.g}\n\\loigiai{Lời giải}\n\\end{exdien}',
+  exfbs:'\\begin{exfbs}\nĐề bài\n\\oso{$x=$}{3}\n\\oso{$y=$}{-2}\n\\loigiai{Lời giải}\n\\end{exfbs}',
+  exuoc:'\\begin{exuoc}\nƯớc lượng số đo góc.\n\\thanh{0}{180}{5}{60}{10}\n\\donvi{°}\n\\loigiai{Lời giải}\n\\end{exuoc}',
   exsx:'\\begin{exsx}\nĐề bài. Sắp xếp các bước thành lời giải đúng.\n\\buoc{Bước 1}\n\\buoc[1]{Bước 2 (đổi chỗ được với bước 3)}\n\\buoc[1]{Bước 3}\n\\buoc{Bước 4}\n\\nhieu{Khối sai}{Vì sao sai}\n\\loigiai{Lời giải}\n\\end{exsx}',
   exsd:'\\begin{exsd}\nĐề bài. Chứng minh ...\n\\nut{1}{Kết luận}{căn cứ của kết luận}\n\\nut{2}[1]{Ô cần có để suy ra ô 1}{căn cứ}\n\\nut{3}[2]{Giả thiết}{giả thiết}\n\\nut{4}[2]{Điều đã biết}{căn cứ}\n\\an{2}\n\\anly{2}\n\\nhieu{Mệnh đề sai}{Vì sao sai}\n\\nhieuly{Căn cứ sai}{Vì sao sai}\n\\end{exsd}',
   exmatch:'\\begin{exmatch}\nNối mỗi ý ở cột trái với ý đúng ở cột phải.\n\\pair{trái 1}{phải 1}\n\\pair{trái 2}{phải 2}\n\\pair{trái 3}{phải 3}\n\\end{exmatch}'};

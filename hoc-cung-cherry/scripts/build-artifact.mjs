@@ -3,7 +3,7 @@
 // Dữ liệu là bài trong tests/seed.json; tài khoản thử "Học sinh 6/7/8/9", mật khẩu 1234.
 // Tiến độ lưu trong trình duyệt của từng máy (localStorage). Không gọi máy chủ nào.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { gvSource } from './gv-nguon.mjs';
+import { gvSource, q2Nguon } from './gv-nguon.mjs';
 import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { transformSync } from 'esbuild';
@@ -87,7 +87,8 @@ let js = R('client/app.js');
 js = must(js, '/*@@LIB@@*/', lib);
 js = must(js, '@@FX@@', R('client/fx.js'));
 js = must(js, '@@SVG@@', R('client/svg.js'));
-js = must(js, '@@Q2@@', R('client/q2.js'));
+js = must(js, '@@Q2@@', q2Nguon(['chrome64', 'safari12']) + '\nwindow.__q2OK=1;');
+js = must(js, '@@Q2V@@', 'x');
 // Hình mẫu nhóm B (trục số chia phần, hàng – lớp, tọa độ): chèn trước phần bài học, cùng một khối mã
 js = must(js, '/*@@LESSON@@*/', ['client/chonkiem.js', 'client/trucso.js', 'client/hanglop.js', 'client/toado.js', 'client/hinhhoc.js'].map(f => strip(R(f))).join('\n') + '\n/*@@LESSON@@*/');
 // Hình mẫu nhóm D (tập nghiệm trên trục số, phân tích ra thừa số theo cột dọc): sau nhóm B (dùng client/chonkiem.js)

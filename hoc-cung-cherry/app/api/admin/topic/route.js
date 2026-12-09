@@ -52,6 +52,25 @@ export async function POST(req) {
 
   const { data: t } = await db.from('ltt_topics').select('id,source,updated_at,chuong,status,phan').eq('slug', String(b.id || '')).maybeSingle();
   if (!t) return fail('Không tìm thấy chủ đề', 404);
+  // Bản thử chỉ thầy thấy → cho học sinh dùng (thầy chốt 09/12/2026): chủ đề nháp cùng mã bài với một chủ đề đang giao.
+  // Nội dung bản nháp ghi đè lên chủ đề đang giao (giữ id, slug nên giữ tiến độ học sinh theo số trạm, bài đã giao), bản cũ lưu ở
+  // ban_truoc để hoàn tác; rồi xóa bản nháp. Chỉ làm khi đúng một chủ đề đang giao cùng mã bài, cùng khối.
+  if (b.action === 'thay') {
+    if (t.status === 'published') return fail('Bản này đang giao cho học sinh rồi');
+    if (!t.chuong || t.phan === 'on-tap') return fail('Bản này chưa gắn với bài nào trên bản đồ');
+    const { data: me } = await db.from('ltt_topics').select('grade').eq('id', t.id).maybeSingle();
+    const { data: ds } = await db.from('ltt_topics').select('id,source,grade').eq('chuong', t.chuong).eq('status', 'published');
+    const cu = (ds || []).filter(x => String(x.grade) === String(me && me.grade));
+    if (cu.length !== 1) return fail(cu.length ? 'Bài này có nhiều chủ đề đang giao, thầy chọn tay giúp nhé' : 'Chưa có chủ đề nào đang giao ở bài này: thầy bấm Duyệt cho học sinh');
+    const P = parseBank(t.source);
+    if (P.errors.length) return fail('Bản này còn lỗi LaTeX, thầy sửa trước khi giao');
+    const now = new Date().toISOString(), m = String(t.source).match(/\\chude\s*\{([^}]*)\}/);
+    const { error } = await db.from('ltt_topics').update({ source: t.source, ban_truoc: cu[0].source, updated_at: now, ...(m && m[1].trim() ? { title: m[1].trim() } : {}) }).eq('id', cu[0].id);
+    if (error) return fail('Chưa thay được', 500);
+    await db.from('ltt_assignments').delete().eq('topic_id', t.id);
+    await db.from('ltt_topics').delete().eq('id', t.id);
+    return json({ ok: true });
+  }
   // Xóa hẳn đề ôn tập (04/12/2026): chỉ đề nháp/đã ẩn, đề đang giao phải ẩn trước để tránh bấm nhầm. Bài giao của đề cũng xóa theo.
   if (b.action === 'delete') {
     if (t.phan !== 'on-tap') return fail('Chỉ xóa được đề ôn tập');

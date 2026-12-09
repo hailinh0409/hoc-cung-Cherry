@@ -1,0 +1,79 @@
+// Trạm luyện (chỉ câu hỏi) và các dạng câu mới (thầy chốt 09/12/2026): docs/ban-do-tram/tram-luyen.md
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { parseBank } from '../lib/latex.js';
+import { instantiate } from '../lib/params.js';
+
+const src = readFileSync(new URL('./tram-luyen.tex', import.meta.url), 'utf8');
+const bank = body => parseBank('\\chude{x}\n\\man{1}{x}\n' + body);
+const loi = body => bank(body).errors.map(e => e.msg).join(' | ');
+
+test('đọc trạm luyện mẫu: đủ dạng, không lỗi, không nhắc', () => {
+  const P = parseBank(src);
+  assert.deepEqual(P.errors, []);
+  assert.deepEqual(P.warnings, []);
+  const tr = P.trams[0];
+  assert.equal(tr.luyen, true);
+  assert.deepEqual(tr.qs.map(q => q.type), ['expl', 'exld', 'exloi', 'exdien', 'exfbs', 'exuoc']);
+  assert.deepEqual(tr.qs.map(q => q.muc), [1, 2, 2, 2, 3, 3]);
+  assert.deepEqual(tr.qs[2].kn, ['thu:1', 'chuyen-ve']);
+  assert.ok(tr.qs.every(q => q.kn.includes('thu:1')));
+  // Thi đấu: câu trạm chia theo \muc
+  assert.deepEqual(P.levels.map(l => [l.n, l.qs.length]), [[1, 1], [2, 3], [3, 2]]);
+});
+
+test('phân loại, luôn đúng: nhóm và thẻ', () => {
+  const [pl, ld] = parseBank(src).trams[0].qs;
+  assert.deepEqual(pl.groups, ['Là ba cạnh của tam giác', 'Không là ba cạnh của tam giác']);
+  assert.deepEqual(pl.items.map(x => x.g), [0, 0, 1, 1]);
+  assert.match(pl.items[2].why, /không lớn hơn/);
+  assert.equal(ld.groups.length, 3);
+  assert.deepEqual(ld.items.map(x => x.g), [0, 1, 2]);
+});
+
+test('tìm dòng sai, điền thẻ, nhiều ô, ước lượng', () => {
+  const [, , loiQ, dien, fbs, uoc] = parseBank(src).trams[0].qs;
+  assert.deepEqual(loiQ.items.map(x => !!x.x), [false, true, false]);
+  assert.equal(loiQ.opts.filter(o => o.ok).length, 1);
+  assert.match(dien.stem, /\[\[0\]\].*\[\[1\]\]/);
+  assert.deepEqual(dien.steps.map(x => x.t), ['$AB=DE$', 'c.c.c']);
+  assert.deepEqual(dien.bad.map(x => x.t), ['c.g.c', 'g.c.g']);
+  const x = instantiate(fbs, () => 0.5);
+  assert.equal(Number(x.cells[1].ans[0]), 2 * Number(x.cells[0].ans[0]));
+  assert.equal(x.key, fbs.key);
+  assert.deepEqual(uoc.thanh, { lo: '0', hi: '180', st: '5', da: '60', ss: '10', dv: '°' });
+});
+
+test('báo lỗi soạn sai các dạng mới', () => {
+  assert.match(loi('\\begin{expl} Đề \\nhom{A}{1}{2}{3} \\end{expl}'), /2–4 \\nhom/);
+  assert.match(loi('\\begin{expl} Đề \\nhom{A}{1} \\nhom{B}{2} \\end{expl}'), /3–12 thẻ/);
+  assert.match(loi('\\begin{exloi} Đề \\dong{a} \\dong{b} \\end{exloi}'), /đúng một \\dongsai/);
+  assert.match(loi('\\begin{exloi} Đề \\dong{a} \\dongsai{b}{c} \\lydo{x}{y} \\end{exloi}'), /đúng một \\True/);
+  assert.match(loi('\\begin{exdien} Đề $a=\\dien{b}$ \\end{exdien}'), /ngoài \$…\$/);
+  assert.match(loi('\\begin{exfbs} Đề \\oso{x}{1} \\end{exfbs}'), /2–6 \\oso/);
+  assert.match(loi('\\begin{exuoc} Đề \\thanh{0}{10}{1}{20}{1} \\end{exuoc}'), /nằm trong khoảng/);
+  assert.match(loi('\\begin{ex} \\muc{4} Đề \\choice{\\True a}{b} \\end{ex}'), /\\muc/);
+});
+
+test('trạm luyện: nhắc khi 3 câu trắc nghiệm liền nhau, thiếu kéo thả, không dễ → khó', () => {
+  const ex = m => `\\begin{ex}\\muc{${m}} Câu \\choice{\\True a}{b \\sai{x}}\\end{ex}\n`;
+  const P = parseBank('\\chude{x}\n\\begin{tram}{A}\n' + ex(2) + ex(1) + ex(1) + '\\end{tram}');
+  assert.deepEqual(P.errors, []);
+  const w = P.warnings.map(x => x.msg).join(' | ');
+  assert.match(w, /3 câu trắc nghiệm liền nhau/);
+  assert.match(w, /chưa có câu kéo thả/);
+  assert.match(w, /dễ → khó/);
+});
+
+test('mọi bài trạm luyện trong ngan-hang/tram-luyen đọc không lỗi', () => {
+  const dir = new URL('../ngan-hang/tram-luyen/lop7/', import.meta.url);
+  let files = [];
+  try { files = readdirSync(dir).filter(f => f.endsWith('.tex')); } catch { return; }
+  for (const f of files) {
+    const P = parseBank(readFileSync(new URL(f, dir), 'utf8'));
+    assert.deepEqual(P.errors.map(e => e.msg), [], f);
+    assert.ok(P.trams.length && P.trams.every(t => t.luyen), f + ': mọi trạm là trạm luyện');
+    for (const t of P.trams) for (const q of t.qs) if (q.params) for (let k = 0; k < 20; k++) instantiate(q);
+  }
+});

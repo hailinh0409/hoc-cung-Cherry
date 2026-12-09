@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { gvSource, topNames } from './gv-nguon.mjs';
+import { gvSource, topNames, q2Nguon } from './gv-nguon.mjs';
 import { hinhMauTach } from './hinh-mau-tach.mjs';
 import { mkdirSync, rmSync } from 'node:fs';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
@@ -40,7 +40,11 @@ let js = R('client/app.js');
 js = must(js, '/*@@LIB@@*/', lib);
 js = must(js, '@@FX@@', R('client/fx.js'));
 js = must(js, '@@SVG@@', R('client/svg.js'));
-js = must(js, '@@Q2@@', R('client/q2.js'));
+// Dạng câu kéo/chạm thẻ (client/q2.js + q2.css, 09/12/2026): file riêng public/q2.js, app tải khi sắp gặp câu dạng này (client/app.js loadQ2)
+js = must(js, '@@Q2@@', '');
+{ const q2 = transformSync(q2Nguon(TARGET) + `\nObject.assign(window,{${topNames(R('client/q2.js')).join(',')}});window.__q2OK=1;\n`, { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+  js = must(js, '@@Q2V@@', createHash('sha1').update(q2).digest('hex').slice(0, 10));
+  writeFileSync(new URL('../public/q2.js', import.meta.url), q2); }
 // Hình mẫu có thao tác (taphop, trucso, luoi…): KHÔNG gói vào trang. Mỗi file thành public/hm/<tên>.js, bài cần mới tải
 // (thầy chốt 02/12/2026: học tới đâu tải tới đó; client/hinh-mau-bang.js, scripts/hinh-mau-tach.mjs). Trong trang chỉ giữ phần dùng chung:
 // chonkiem.js (chọn rồi Kiểm tra), ctsvg.js (công thức SVG), hinhmau.js (căn, hằng đẳng thức, cát tuyến: bài giảng cũ dùng), th-icon.js (biểu tượng trong chữ).

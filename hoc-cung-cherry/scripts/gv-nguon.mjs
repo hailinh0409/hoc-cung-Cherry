@@ -2,6 +2,7 @@
 // Bản thật chạy gv.js bằng eval bên trong hàm loadGV (client/app.js), nên tên khai báo trong đó chỉ sống trong lần eval;
 // gắn lên window thì mã của app gọi bank(), qedit()… như cũ. Dùng chung cho build-app.mjs và build-artifact.mjs.
 import { readFileSync } from 'node:fs';
+import { transformSync } from 'esbuild';
 
 // Tên khai báo ở cấp ngoài cùng: function / async function / const|let (kể cả "const A=…,B=…" ở độ sâu 0)
 export function topNames(src) {
@@ -32,4 +33,11 @@ export function topNames(src) {
 export function gvSource() {
   const src = readFileSync(new URL('../client/gv.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   return src + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
+}
+
+// Dạng câu kéo/chạm thẻ (client/q2.js) kèm CSS của nó (client/q2.css, nén) thay vào chỗ '@@Q2CSS@@' (09/12/2026)
+export function q2Nguon(target) {
+  const R = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const css = transformSync(R('client/q2.css'), { loader: 'css', target, minify: true }).code.trim();
+  return R('client/q2.js').replace("'@@Q2CSS@@'", () => JSON.stringify(css));
 }

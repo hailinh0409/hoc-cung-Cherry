@@ -18,6 +18,14 @@
 // Sơ đồ phân tích đi lên:
 //   \begin{exsd} đề \nut{số}[ô cha]{mệnh đề}{căn cứ} … (ô kết luận không có [ô cha])
 //     \an{2,3} ẩn mệnh đề, \anly{3} ẩn căn cứ, \nhieu{mệnh đề sai}{vì sao}, \nhieuly{căn cứ sai}{vì sao} \end{exsd}
+// Dạng thêm cho trạm kĩ năng chỉ gồm câu hỏi (thầy chốt 09/12/2026, cú pháp đầy đủ: docs/ban-do-tram/tram-luyen.md):
+//   \begin{expl}  đề \nhom{tên nhóm}{thẻ}{thẻ}… (2–4 nhóm)                     phân loại: kéo thẻ vào đúng nhóm
+//   \begin{exld}  đề \luon{…} \cokhi{…} \khong{…}                             luôn đúng / có khi đúng / không bao giờ đúng
+//   \begin{exloi} đề \dong{…} \dongsai{dòng sai}{vì sao} \dong{…} [\lydo{\True lí do}{lí do}…]   tìm dòng sai (và lí do)
+//   \begin{exdien} đề có chỗ trống \dien{đáp án} … \thenhieu{thẻ nhiễu}{…}       điền thẻ vào chỗ trống
+//   \begin{exfbs} đề \oso{nhãn}{đáp số;đáp số khác} \oso{…}{…}                  nhiều ô đáp số, chấm từng ô
+//   \begin{exuoc} đề \thanh{nhỏ nhất}{lớn nhất}{bước}{đáp án}{sai số cho phép} [\donvi{°}]   ước lượng bằng thanh trượt
+//   Mọi câu: \muc{1|2|3} (dễ/vừa/khó, trạm xếp câu theo mức này), \kn{nhãn kĩ năng} (dùng chung kho với Thi đấu)
 
 import { instantiate, tikzVariants, HINH_TOI_DA } from './params.js';
 import { btCheck } from './bieu-thuc.js';
@@ -25,7 +33,9 @@ import { hinhHocFields, hhKhoa } from './hinhhoc.js';
 import { bieuDoFields } from './bieudo.js';
 import { luoiFields, doiXungFields, chonChuFields } from './luoi.js';
 
-export const QTYPES = 'ex|extf|exfb|exmatch|extl|exsx|exsd';
+export const QTYPES = 'ex|extf|exfb|exmatch|extl|exsx|exsd|expl|exld|exloi|exdien|exfbs|exuoc';
+// Tên ba nhóm của dạng exld
+export const LD_NHOM = ['Luôn đúng', 'Có khi đúng', 'Không bao giờ đúng'];
 const ENV = new RegExp('\\\\begin\\{(' + QTYPES + ')\\}([\\s\\S]*?)\\\\end\\{\\1\\}', 'g');
 
 export function group(s, i) {
@@ -236,6 +246,25 @@ function readGroups(b, i) {
   return out;
 }
 
+// Các cặp {…} liền nhau từ vị trí i (tối đa max cặp): { g: [nội dung], end: vị trí sau cặp cuối }
+function readGroupsAt(b, i, max = 99) {
+  const g = []; let x;
+  while (g.length < max && (x = group(b, i))) { g.push(x[0]); i = x[1]; }
+  return { g, end: i };
+}
+// Thanh ước lượng (exuoc): kiểm tra số sau khi đã thay tham số. Trả về lời báo lỗi hoặc ''.
+export function uocSo(t) {
+  const n = x => Number(String(x).replace(',', '.').replace('−', '-').trim());
+  return { lo: n(t.lo), hi: n(t.hi), st: n(t.st), da: n(t.da), ss: n(t.ss) };
+}
+export function uocLoi(t) {
+  const { lo, hi, st, da, ss } = uocSo(t);
+  if ([lo, hi, st, da, ss].some(v => !Number.isFinite(v))) return '\\thanh cần 5 số: nhỏ nhất, lớn nhất, bước, đáp án, sai số';
+  if (!(lo < hi) || !(st > 0) || (hi - lo) / st > 2000) return '\\thanh: cần nhỏ nhất < lớn nhất, bước > 0 và không quá 2000 nấc';
+  if (da < lo || da > hi) return '\\thanh: đáp án phải nằm trong khoảng của thanh';
+  if (ss < 0) return '\\thanh: sai số cho phép không âm';
+  return '';
+}
 function takeAll(body, cmd) {
   const out = []; let r;
   for (;;) { [body, r] = takeCmd(body, cmd); if (r === null) break; out.push(r); }
@@ -248,6 +277,7 @@ export function qkeyOf(q) {
   const base = [q.type, q.stem, strip(q.opts), strip(q.items), q.ans, q.pairs, q.params];
   // Dạng mới (sắp xếp, sơ đồ): thêm trường riêng; dạng cũ giữ nguyên chuỗi băm để không đổi mã câu
   if (q.steps || q.nodes) base.push(q.steps, strip(q.bad), q.nodes, q.hid, q.hidc, strip(q.badc));
+  if (q.groups || q.cells || q.thanh) base.push(q.groups, q.cells, q.thanh);
   const str = JSON.stringify(base);
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
   for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
@@ -380,7 +410,8 @@ export function parseBank(raw) {
     levels.push({ n, title: g2[0].trim(), qs });
   });
   // Bài có trạm: mọi câu của các trạm gộp vào mức 1 (Thi đấu, Câu sai vẫn tìm thấy câu theo mức)
-  if (trams.length) levels.push({ n: 1, title: 'Trạm kỹ năng', qs: trams.flatMap(tr => tr.qs) });
+  // Trạm luyện (chỉ câu hỏi): câu chia theo \muc vào mức 1–3 để Thi đấu biết độ khó
+  if (trams.length) { const tq = trams.flatMap(tr => tr.qs); [1, 2, 3].forEach(n => { const qs = tq.filter(q => (q.muc || 1) === n); if (qs.length || n === 1) levels.push({ n, title: 'Trạm kỹ năng', qs }); }); }
   const all = levels.flatMap(l => l.qs);
   if (all.some(q => q.type === 'extl') && all.some(q => q.type !== 'extl'))
     errors.push({ msg: 'Đề tự luận (\\begin{extl}) không trộn chung với câu trắc nghiệm, đúng/sai, điền số, nối ý. Thầy tách thành hai đề.' });
@@ -396,16 +427,22 @@ export function parseBank(raw) {
 //   \end{tram}
 const TRAM = /\\begin\{tram\}([\s\S]*?)\\end\{tram\}/g;
 const TRAM_QTYPES = new Set(['ex', 'exfb', 'extf']);
+// Trạm luyện: dạng câu có kéo/chạm thẻ (mỗi trạm nên có ít nhất một câu như vậy)
+const KEO_THA_Q = new Set(['exmatch', 'exsx', 'exsd', 'expl', 'exld', 'exloi', 'exdien']);
+const TRAM_TEN = { ex: 'trắc nghiệm', extf: 'đúng/sai' };
 export const CANNHO_MA = /^k\d+-b\d+:\d+$/;
 function parseTram(body, n, line, errors, warnings) {
   const err = msg => errors.push({ line, msg: `Trạm ${n}: ${msg}` });
   const g = group(body, 0);
   const name = g ? g[0].trim() : '';
   if (!name) err('cần tên kỹ năng ngay sau \\begin{tram}{…}');
-  let rest = g ? body.slice(g[1]) : body, goal, yc;
+  let rest = g ? body.slice(g[1]) : body, goal, yc, kinang;
   [rest, goal] = takeCmd(rest, 'muctieu');
   [rest, yc] = takeCmd(rest, 'yccd');
-  if (!goal) err('thiếu \\muctieu{em làm được gì sau trạm}');
+  [rest, kinang] = takeCmd(rest, 'kinang');
+  // Trạm luyện (thầy chốt 09/12/2026): trạm chỉ gồm câu hỏi, không có lượt chat nào
+  const luyen = !rest.replace(ENV, '').replace(/\\cannho\s*\{[^{}]*\}\s*\{[^{}]*\}/g, '').trim();
+  if (!goal && !luyen) err('thiếu \\muctieu{em làm được gì sau trạm}');
   // \cannho{k6-b6:3}{nhãn}: kĩ năng nền ở trạm cũ (thầy chốt 01/12/2026). Màn giới thiệu trạm hiện chip "Cần nhớ",
   // chạm thì mở Ôn nhanh (thẻ + 1–2 câu thử của trạm cũ). Phương án sai trỏ tới được bằng \sai[k6-b6:3]{…}{…}.
   const cannho = [];
@@ -423,6 +460,18 @@ function parseTram(body, n, line, errors, warnings) {
   const before = errors.length;
   const qs = readQuestions(qbody.join('\n'), { tram: n }, errors);
   for (const er of errors.slice(before)) er.msg = `Trạm ${n}: ${er.msg}`;
+  if (kinang) for (const q of qs) q.kn = [...new Set([kinang, ...(q.kn || [])])];
+  if (luyen) {
+    if (qs.some(q => q.type === 'extl')) err('trạm không dùng câu tự luận extl');
+    if (qs.length < 3 || qs.length > 20) err(`trạm chỉ câu hỏi cần 3–20 câu (đang có ${qs.length})`);
+    // Luyện dễ → khó theo thứ tự soạn; nhắc khi trái quy tắc soạn (không chặn)
+    const warn = msg => warnings.push({ line, msg: `Trạm ${n}: ${msg}` });
+    for (let k = 2; k < qs.length; k++) if (['ex', 'extf'].includes(qs[k].type) && qs[k - 1].type === qs[k].type && qs[k - 2].type === qs[k].type) { warn(`câu ${k - 1}–${k + 1} là 3 câu ${TRAM_TEN[qs[k].type]} liền nhau, nên xen dạng khác`); break; }
+    if (!qs.some(q => KEO_THA_Q.has(q.type))) warn('chưa có câu kéo thả (phân loại, nối ý, sắp xếp, điền thẻ, sơ đồ, tìm dòng sai)');
+    for (let k = 1; k < qs.length; k++) if ((qs[k].muc || 1) < (qs[k - 1].muc || 1)) { warn(`câu ${k + 1} dễ hơn câu trước (\\muc), nên xếp dễ → khó`); break; }
+    const chat = { parts: [{ title: name, goal: goal || '', screens: [] }], tram: true };
+    return { n, name, goal: goal || '', yc: yc || '', chat, qs, luyen: true, ...(kinang ? { kinang } : {}), ...(cannho.length ? { cannho } : {}) };
+  }
   if (qs.some(q => !TRAM_QTYPES.has(q.type))) err('câu chấm sao chỉ dùng ex, exfb hoặc extf');
   // Kho câu: mỗi lượt app lấy 2 câu, ưu tiên câu chưa gặp (client/tram.js saoPick), nên soạn 4–6 câu
   if (qs.length < 1 || qs.length > 8) err(`cần 1–8 câu chấm sao (đang có ${qs.length})`);
@@ -439,7 +488,7 @@ function parseTram(body, n, line, errors, warnings) {
   for (const sc of screens) for (const o of sc.quiz?.opts || []) {
     if (o.onlai && !cannho.some(c => c.ma === o.onlai)) err('\\sai[' + o.onlai + '] cần \\cannho{' + o.onlai + '}{…} trong cùng trạm');
   }
-  return { n, name, goal: goal || '', yc: yc || '', chat, qs, ...(cannho.length ? { cannho } : {}) };
+  return { n, name, goal: goal || '', yc: yc || '', chat, qs, ...(kinang ? { kinang } : {}), ...(cannho.length ? { cannho } : {}) };
 }
 
 function readQuestions(body, where, errors) {
@@ -456,6 +505,9 @@ function readQuestions(body, where, errors) {
       // \vuasuc: câu chấm sao vừa sức (cùng dạng "Thử ngay"); trạm luôn lấy một câu như vậy làm câu 1 (client/tram.js saoPick)
       if (/\\vuasuc(?![a-zA-Z])/.test(b)) { q.vuasuc = true; b = b.replace(/\\vuasuc(?![a-zA-Z])\s*/g, ''); }
       if (params.length) q.params = params.map(x => x.replace(/\u0001/g, '%'));
+      { let mu, kn; [b, mu] = takeCmd(b, 'muc'); [b, kn] = takeAll(b, 'kn');
+        if (mu != null) { if (!/^[123]$/.test(mu)) { err('\\muc{…} chỉ nhận 1, 2 hoặc 3 (dễ, vừa, khó)'); continue; } q.muc = +mu; }
+        kn = kn.flatMap(x => x.split(',')).map(x => x.trim()).filter(Boolean); if (kn.length) q.kn = [...new Set(kn)]; }
       if (hints.length) q.hints = hints;
       if (guide != null) q.guide = guide;
       if (q.type === 'ex') {
@@ -511,6 +563,65 @@ function readQuestions(body, where, errors) {
         q.stem = b.trim();
         const e2 = checkTree(q);
         if (e2) { err(e2); continue; }
+      } else if (q.type === 'expl' || q.type === 'exld') {
+        const bad = []; let gs = [];
+        if (q.type === 'expl') {
+          const re = /\\nhom(?![a-zA-Z])/; let m2;
+          while ((m2 = re.exec(b))) { const a = readGroupsAt(b, m2.index + 5); gs.push(a.g.map(x => x.trim())); b = b.slice(0, m2.index) + b.slice(a.end); }
+          q.groups = gs.map(g => g[0]);
+          q.items = gs.flatMap((g, k) => g.slice(1).map(t => ({ ...opt(t), g: k })));
+          if (gs.length < 2 || gs.length > 4) { err('Câu phân loại cần 2–4 \\nhom{tên nhóm}{thẻ}{thẻ}…'); continue; }
+          if (gs.some(g => !g[0])) { err('\\nhom cần tên nhóm ở cặp {…} đầu tiên'); continue; }
+        } else {
+          q.groups = LD_NHOM.slice(); q.items = [];
+          ['luon', 'cokhi', 'khong'].forEach((c, k) => { let xs; [b, xs] = takeArgs(b, c, 1, 1, false, bad); xs.forEach(x => q.items.push({ ...opt(x.a[0]), g: k })); });
+          if (bad.length) { err(bad[0]); continue; }
+        }
+        q.items.forEach(it => delete it.ok);
+        if (q.items.length < 3 || q.items.length > 12) { err(`Câu phân loại cần 3–12 thẻ (đang có ${q.items.length})`); continue; }
+        if (q.items.some(it => !it.t)) { err('Có thẻ trống trong câu phân loại'); continue; }
+        q.stem = b.trim();
+      } else if (q.type === 'exloi') {
+        const bad = [];
+        { const k = b.search(/\\lydo(?![a-zA-Z])/); if (k >= 0) { const a = readGroupsAt(b, k + 5); q.opts = a.g.map(opt); b = b.slice(0, k) + b.slice(a.end);
+          if (q.opts.length < 2 || q.opts.filter(o => o.ok).length !== 1) { err('\\lydo cần ít nhất 2 lí do và đúng một \\True'); continue; } } }
+        // \dong và \dongsai giữ đúng thứ tự trong bài
+        const lines = [], re = /\\dong(sai)?(?![a-zA-Z])/; let m2;
+        while ((m2 = re.exec(b))) { const a = readGroupsAt(b, m2.index + m2[0].length, m2[1] ? 2 : 1); if (!a.g.length) { bad.push('\\dong thiếu {…}'); b = b.slice(0, m2.index) + b.slice(m2.index + m2[0].length); continue; }
+          lines.push(m2[1] ? { t: a.g[0].trim(), x: 1, ...(a.g[1] && a.g[1].trim() ? { why: a.g[1].trim() } : {}) } : { t: a.g[0].trim() }); b = b.slice(0, m2.index) + b.slice(a.end); }
+        if (bad.length) { err(bad[0]); continue; }
+        q.items = lines;
+        if (lines.length < 2) { err('Câu tìm dòng sai cần ít nhất 2 dòng \\dong{…}'); continue; }
+        if (lines.filter(l => l.x).length !== 1) { err('Câu tìm dòng sai cần đúng một \\dongsai{dòng sai}{vì sao sai}'); continue; }
+        q.stem = b.trim();
+      } else if (q.type === 'exdien') {
+        const nh = [];
+        for (let k; (k = b.search(/\\thenhieu(?![a-zA-Z])/)) >= 0;) { const a = readGroupsAt(b, k + 9); nh.push(...a.g); b = b.slice(0, k) + b.slice(a.end); }
+        const blanks = []; const re = /\\dien(?![a-zA-Z])/; let m2, inMath = false;
+        while ((m2 = re.exec(b))) { const g = group(b, m2.index + 5); if (!g || !g[0].trim()) { err('\\dien cần đáp án trong {…}'); blanks.length = 0; b = ''; break; }
+          if ((b.slice(0, m2.index).replace(/\\\$/g, '').match(/\$/g) || []).length % 2) inMath = true;
+          b = b.slice(0, m2.index) + '[[' + blanks.length + ']]' + b.slice(g[1]); blanks.push({ t: g[0].trim() }); }
+        if (!b) continue;
+        if (inMath) { err('\\dien{…} đặt ngoài $…$ (đáp án có công thức thì viết \\dien{$…$})'); continue; }
+        if (blanks.length < 1 || blanks.length > 8) { err('Câu điền thẻ cần 1–8 chỗ trống \\dien{…}'); continue; }
+        q.steps = blanks; q.bad = nh.map(t => ({ t: t.trim() })).filter(x => x.t);
+        q.stem = b.trim();
+      } else if (q.type === 'exfbs') {
+        const bad = []; let os;
+        [b, os] = takeArgs(b, 'oso', 2, 2, false, bad);
+        if (bad.length) { err('\\oso cần hai cặp: \\oso{nhãn}{đáp số}'); continue; }
+        q.cells = os.map(x => ({ l: x.a[0], ans: x.a[1].split(';').map(s => s.trim()).filter(Boolean) }));
+        if (q.cells.length < 2 || q.cells.length > 6) { err('Câu nhiều ô cần 2–6 \\oso{nhãn}{đáp số}'); continue; }
+        if (q.cells.some(c => !c.ans.length)) { err('\\oso thiếu đáp số'); continue; }
+        q.stem = b.trim();
+      } else if (q.type === 'exuoc') {
+        const bad = []; let th, dv;
+        [b, th] = takeArgs(b, 'thanh', 5, 5, false, bad);
+        [b, dv] = takeCmd(b, 'donvi');
+        if (bad.length || th.length !== 1) { err('Câu ước lượng cần đúng một \\thanh{nhỏ nhất}{lớn nhất}{bước}{đáp án}{sai số cho phép}'); continue; }
+        const [lo, hi, st, da, ss] = th[0].a; q.thanh = { lo, hi, st, da, ss }; if (dv) q.thanh.dv = dv;
+        if (!/\{\{/.test(th[0].a.join(''))) { const e2 = uocLoi(q.thanh); if (e2) { err(e2); continue; } }
+        q.stem = b.trim();
       } else {
         const k = b.indexOf('\\pair');
         if (k < 0) { err('Câu nối ý thiếu \\pair{..}{..}'); continue; }
@@ -541,7 +652,7 @@ function readQuestions(body, where, errors) {
           } catch (ex) { loi = 'hình theo tham số: ' + ex.message; }
           if (loi) { err(loi); continue; }
         }
-      } else if (/\{\{[^{}]+\}\}/.test(JSON.stringify([q.stem, q.opts, q.items, q.ans, q.pairs, q.sol, q.traps, q.steps, q.nodes, q.bad, q.badc]))) {
+      } else if (/\{\{[^{}]+\}\}/.test(JSON.stringify([q.stem, q.opts, q.items, q.ans, q.pairs, q.sol, q.traps, q.steps, q.nodes, q.bad, q.badc, q.groups, q.cells, q.thanh]))) {
         err('có {{...}} nhưng chưa khai báo tham số %@'); continue;
       }
       q.key = qkeyOf(q);
