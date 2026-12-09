@@ -1,0 +1,7 @@
+them=r"""const sinhGhepA=()=>{const a=pick([24,36,48,60,72,120]),X=mix([2,3,4,6,8,12].filter(x=>a%x===0)).slice(0,3),B=mix(X.map(x=>String(a/x)));
+ return{loai:'khay',ghep:1,hoi:`x, y tỉ lệ nghịch, x · y = ${a}. Kéo mỗi giá trị x tới y đúng.`,nhom:B,the:X.map(x=>['x = '+x,B.indexOf(String(a/x))]),meo:`y = ${a} : x.`,khen:'Đúng hết!',ly:QT}};
+const sinhSxA=()=>({loai:'sx',hoi:'x, y tỉ lệ nghịch; x = 3 thì y = 12. Tính y khi x = 9. Sắp xếp các bước đúng thứ tự.',the:['Tìm hệ số: a = 3 · 12 = 36','Viết: x · y = 36','Thay x = 9: y = 36 : 9','Kết quả: y = 4'],meo:'Tìm a bằng phép **nhân** trước, rồi chia.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['x, y tỉ lệ nghịch thì ',' không đổi.'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['tích x · y','thương y : x','tổng x + y'],sai:['','Thương không đổi là tỉ lệ thuận.','Tổng thay đổi.'],khen:'Đúng!',ly:'x · y = a không đổi.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Tính giá trị khi tỉ lệ nghịch',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Tìm hệ số: **a = x · y** (nhân một cặp đã biết).\\n• Biết x: **y = a : x**. Biết y: **x = a : y**.\\n• x gấp 3 thì y giảm 3 lần (không phải gấp 3).\\n• Chẳng hạn: x = 4, y = 15 → a = 60; x = 10 → y = 6.'})}"
+lam('tl10',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepA}',5,6,'{pha:4,f:sinhSxA}',7,8,9],'{pha:5,f:sinhY},{pha:5,f:sinhGhepA}','{pha:6,f:sinhY},{pha:6,f:sinhGhepA},{pha:6,f:sinhX},{pha:6,f:sinhSxA}')

@@ -1,0 +1,8 @@
+them=r"""const sinhKhayTN=()=>{const A=mix(TH.filter(x=>!x[1])).slice(0,3),C=mix(TH.filter(x=>x[1])).slice(0,3);
+ return{loai:'khay',hoi:'Tỉ lệ thuận hay tỉ lệ nghịch? Kéo vào đúng ô.',nhom:['Tỉ lệ thuận','Tỉ lệ nghịch'],the:mix(A.map(x=>[x[0],0]).concat(C.map(x=>[x[0],1]))),meo:'Hỏi thử: gấp đôi cái này thì cái kia **gấp đôi** (thuận) hay **giảm một nửa** (nghịch)?',khen:'Đúng hết!',ly:QT}};
+const sinhKhayBang3=()=>{const k=R(2,5),a=pick([12,24,36]),T=[[`x: 1; 2; 4 → y: ${k}; ${2*k}; ${4*k}`,0],[`x: 2; 3; 5 → y: ${2*k}; ${3*k}; ${5*k}`,0],[`x: 2; 3; 4 → y: ${a/2}; ${a/3}; ${a/4}`,1],[`x: 1; 2; 3 → y: ${a}; ${a/2}; ${a/3}`,1],[`x: 1; 2; 3 → y: ${k+1}; ${k+2}; ${k+3}`,2],[`x: 1; 2; 4 → y: 10; 7; 3`,2]];
+ return{loai:'khay',hoi:'Mỗi bảng là loại nào? Kéo vào đúng ô.',nhom:['Thuận (thương không đổi)','Nghịch (tích không đổi)','Không tỉ lệ'],the:mix(T),meo:'Chia y cho x ở từng cột; nếu không đều thì thử nhân x với y.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['Tỉ lệ nghịch thì ',' không đổi.'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['tích','thương','tổng'],sai:['','Thương không đổi là tỉ lệ thuận.','Tổng thay đổi.'],khen:'Đúng!',ly:'Tỉ lệ nghịch: tích x · y không đổi.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Thuận hay nghịch?',hoi:'Đọc kĩ thẻ này nhé.',noi:'• **Tỉ lệ thuận**: cái này gấp đôi thì cái kia **gấp đôi**; **thương** không đổi.\\n• **Tỉ lệ nghịch**: cái này gấp đôi thì cái kia **giảm một nửa**; **tích** không đổi.\\n• Cùng tăng hoặc ngược chiều chưa đủ: phải kiểm tra thương hoặc tích.'})}"
+lam('tl11',them,[re0,1,2,3,the,4,'{pha:3,f:sinhKhayTN}',5,6,'{pha:4,f:sinhKhayBang3}',7,8,9],'{pha:5,f:sinhChon},{pha:5,f:sinhKhayTN}','{pha:6,f:sinhChon},{pha:6,f:sinhKhayTN},{pha:6,f:sinhBang},{pha:6,f:sinhKhayBang3}')

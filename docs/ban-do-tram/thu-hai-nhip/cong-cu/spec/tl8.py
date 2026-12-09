@@ -1,0 +1,8 @@
+them=r"""const sinhGhepBT=()=>{const M=[(u,a,b)=>[`${a} kg gạo giá ${u*a} nghìn. ${b} kg giá?`,u*b+' nghìn'],(u,a,b)=>[`In ${u*a} trang trong ${a} phút. ${b} phút in?`,u*b+' trang'],(u,a,b)=>[`Đi ${u*a} km trong ${a} giờ. ${b} giờ đi?`,u*b+' km']],T=[];
+ M.forEach(f=>{let t;do{const u=pick([12,15,20,25,30,40,45]),a=R(2,5),b=R(2,9);t=a!==b?f(u,a,b):null}while(!t||T.some(x=>x[1]===t[1]));T.push(t)});const B=mix(T.map(t=>t[1]));
+ return{loai:'khay',ghep:1,hoi:'Kéo mỗi bài tới đáp số đúng.',nhom:B,the:mix(T.map(t=>[t[0],B.indexOf(t[1])])),meo:'Tính cho 1 đơn vị trước (1 kg, 1 phút, 1 giờ), rồi nhân lên.',khen:'Đúng hết!',ly:QT}};
+const sinhSxBT=()=>({loai:'sx',hoi:'Sắp xếp các bước giải bài toán tỉ lệ thuận.',the:['Xác định hai đại lượng tỉ lệ thuận','Tìm hệ số k (hoặc lập tỉ lệ thức)','Tính giá trị cần tìm','Trả lời bài toán'],meo:'Nhận ra loại bài trước, tính sau, trả lời cuối.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['y tỉ lệ thuận với x thì y = ',' (k ≠ 0).'],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['k · x','k + x','{k/x}'],sai:['','Không cộng, mà nhân.','Đó là tỉ lệ nghịch.'],khen:'Đúng!',ly:'y = k · x.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Giải bài toán tỉ lệ thuận',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Bước 1: nhận ra hai đại lượng **tỉ lệ thuận**.\\n• Bước 2: tìm k, hoặc tính cho **1 đơn vị**.\\n• Bước 3: tính giá trị cần tìm.\\n• Bước 4: trả lời.\\n• Chẳng hạn: 3 kg giá 60 nghìn → 1 kg 20 nghìn → 5 kg 100 nghìn.'})}"
+lam('tl8',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepBT}',5,6,'{pha:4,f:sinhSxBT}',7,8,9],'{pha:5,f:sinhMua},{pha:5,f:sinhGhepBT}','{pha:6,f:sinhMua},{pha:6,f:sinhGhepBT},{pha:6,f:sinhChia},{pha:6,f:sinhSxBT}')
