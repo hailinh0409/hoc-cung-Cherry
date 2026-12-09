@@ -1,0 +1,6 @@
+them=r"""const sinhSx=()=>{const a=2*R(25,75);return{loai:'sx',hinh:veGPG(a,null,{t2:a+'°'}).replace('<svg','<svg style="max-height:120px"'),hoi:'Xếp các bước vẽ tia phân giác bằng thước đo góc.',the:BUOC(a),meo:'Đo → tính nửa → vẽ.',khen:'Đúng!',ly:QT}};
+const sinhKhay=()=>{const D=[['Gấp giấy sao cho Ox trùng Oy',0],['Đo «xOy» rồi lấy nửa',0],['Vẽ Ot nằm giữa, «xOt» bằng nửa «xOy»',0],['Gấp giấy theo cạnh Ox',1],['Vẽ «xOt» bằng cả «xOy»',1],['Vẽ Ot nằm ngoài «xOy»',1]];
+ return{loai:'khay',hoi:'Muốn được tia phân giác của «xOy». Việc nào làm **đúng**, việc nào **sai**?',nhom:['Làm đúng','Làm sai'],the:mix(mix(D.slice(0,3)).slice(0,2).concat(mix(D.slice(3)).slice(0,2))),meo:'Tia phân giác nằm giữa và chia đôi góc.',khen:'Đúng hết!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Vẽ tia phân giác',hoi:'Đọc kĩ thẻ này nhé.',hinh2:veGPG(100,50,{t1:'50°',t2:'50°'}),noi:'**Cách 1 (thước đo góc):** đo «xOy», tính nửa, vẽ Ot nằm giữa với «xOt» bằng nửa đó.\\n**Cách 2 (gấp giấy):** gấp sao cho Ox **trùng** Oy, nếp gấp là tia phân giác.'})}"
+lam('h1-vpg',them,[0,1,2,'{pha:1,f:sinhSx}',4,the,5,6,'{pha:4,f:sinhKhay}',7,8,9],'{pha:5,f:sinhSx},{pha:5,f:sinhNua}','{pha:6,f:sinhNua},{pha:6,f:sinhKhay},{pha:6,f:sinhChu},{pha:6,f:sinhSx}',thay=[('Cherry đo được góc rồi. Cậu tính góc cần vẽ.','Cherry đo được góc rồi. Giờ tính góc cần vẽ nhé.')])

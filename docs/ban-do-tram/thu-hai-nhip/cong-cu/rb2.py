@@ -7,7 +7,7 @@ def lam(fid,them,thu_tu,khep,sao,thay=()):
     day=[l if l.endswith(',') else l+',' for l in day]
     out=[day[x] if isinstance(x,int) else ' '+x+',' for x in thu_tu]
     out[-1]=out[-1].rstrip(',')
-    for a,b in thay: 
-        assert a in head,a; head=head.replace(a,b)
     t=head+them+'\nconst DAY=[\n'+'\n'.join(out)+'];\nconst KHEP=['+khep+'];\nconst SAO=['+sao+'];\n'
+    for a,b in thay:
+        assert a in t,a; t=t.replace(a,b)
     open('/tmp/blk/%s.js'%fid,'w').write(t)

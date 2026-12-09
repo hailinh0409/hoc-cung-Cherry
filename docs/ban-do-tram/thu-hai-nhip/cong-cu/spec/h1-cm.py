@@ -1,0 +1,7 @@
+them=r"""const veX=p=>{const C=[150,100];return svgH(dt(C,p,88)+dt(C,0,130)+chu([22,C[1]+16],'x')+chu([278,C[1]+16],'y')+chuO(C,94,p,'z')+chuO(C,94,p+180,'t')+cham(C)+chuO(C,18,p/2+270+(p>90?-40:40),'O'),200)};
+const sinhSx=()=>{const p=R(40,75);return{loai:'sx',hinh:veX(p).replace('<svg','<svg style="max-height:130px"'),hoi:`Hai đường thẳng xy, zt cắt nhau tại O, «xOz» = ${180-p}°. Xếp các bước tính «xOt».`,the:[`«zOy» = 180° − ${180-p}° = ${p}° (kề bù)`,'«xOt» = «zOy» (đối đỉnh)',`Vậy «xOt» = ${p}°`],meo:'Bước sau dùng kết quả của bước trước.',khen:'Đúng!',ly:QT}};
+const sinhKhay=()=>{const D=[['«xOz» + «zOy» = 180°',0],['«zOy» + «yOt» = 180°',0],['«yOt» + «tOx» = 180°',0],['«xOz» = «yOt»',1],['«zOy» = «tOx»',1]];
+ return{loai:'khay',hinh:veX(R(50,70)).replace('<svg','<svg style="max-height:130px"'),hoi:'Mỗi bước có căn cứ nào? Kéo vào đúng ô.',nhom:['Vì kề bù','Vì đối đỉnh'],the:mix(mix(D.slice(0,3)).slice(0,2).concat(D.slice(3))),meo:'Tổng 180° → kề bù. Hai góc bằng nhau, nằm đối diện → đối đỉnh.',khen:'Đúng hết!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Chứng minh',hoi:'Đọc kĩ thẻ này nhé.',noi:'Chứng minh: dùng **lập luận** đi từ giả thiết tới kết luận.\\n• Mỗi dòng một điều, kèm **căn cứ** trong ngoặc.\\n• Dòng sau được dùng kết quả của dòng trước.\\n• Đo trên hình **không** phải là chứng minh.'})}"
+lam('h1-cm',them,[0,1,2,3,4,the,5,'{pha:4,f:sinhSx}',6,'{pha:4,f:sinhKhay}',7,8,9],'{pha:5,f:sinhSx},{pha:5,f:sinhCanCu}','{pha:6,f:sinhSai},{pha:6,f:sinhKhay},{pha:6,f:sinhCanCu},{pha:6,f:sinhSx}')

@@ -1,0 +1,6 @@
+them=r"""const sinhKhay=()=>{const p=R(45,135),D=[['«xOz» và «yOt»',0],['«zOy» và «tOx»',0],['«xOz» và «zOy»',1],['«zOy» và «yOt»',1],['«yOt» và «tOx»',1],['«tOx» và «xOz»',1]];
+ return{loai:'khay',hinh:veCat(p),hoi:'Mỗi cặp góc là đối đỉnh hay kề bù? Kéo vào đúng ô.',nhom:['Đối đỉnh','Kề bù'],the:mix(D.slice(0,2).concat(mix(D.slice(2)).slice(0,3))),meo:'Kề bù có chung một cạnh. Đối đỉnh nằm đối diện qua O.',khen:'Đúng hết!',ly:QT}};
+const sinhSo=()=>{const p=R(35,85),a=180-p;return{loai:'khay',hinh:veCat(p,{zOy:[p+'°','do']}),hoi:`«zOy» = ${p}°. Mỗi góc còn lại bằng bao nhiêu? Kéo vào đúng ô.`,nhom:[p+'°',a+'°'],the:mix([['«tOx»',0],['«xOz»',1],['«yOt»',1]]),meo:'Đối đỉnh thì bằng nhau, kề bù thì cộng lại 180°.',khen:'Đúng hết!',ly:`«tOx» = ${p}°, «xOz» = «yOt» = ${a}°.`}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Hai góc đối đỉnh',hoi:'Đọc kĩ thẻ này nhé.',hinh2:veCat(60,{xOz:['120°','lam'],yOt:['120°','lam']}),noi:'Hai đường thẳng cắt nhau tại O tạo ra **hai cặp góc đối đỉnh**.\\n• Hai góc đối đỉnh nằm **đối diện** qua O.\\n• Hai góc đối đỉnh thì **bằng nhau**.\\n• Hai góc nằm cạnh nhau là **kề bù**: tổng 180°.'})}"
+lam('h1-dd',them,[0,1,2,3,4,the,5,6,'{pha:4,f:sinhKhay}',7,'{pha:4,f:sinhSo}',8,9],'{pha:5,f:sinhKhay},{pha:5,f:sinhDD}','{pha:6,f:sinhDD},{pha:6,f:sinhSo},{pha:6,f:sinhKhay},{pha:6,f:sinhBon}',thay=[('Cậu tính «xOz».','Tính «xOz».')])

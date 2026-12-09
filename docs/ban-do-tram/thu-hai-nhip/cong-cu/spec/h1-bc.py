@@ -1,0 +1,6 @@
+them=r"""const sinhKhay=()=>{const D=[['a ⊥ c và b ⊥ c',0],['a ∥ c và b ∥ c',0],['a ∥ c và c ∥ b',0],['a ∥ c và b ⊥ c',1],['a ⊥ c và b ∥ c',1],['c ∥ b và a ⊥ c',1]];
+ return{loai:'khay',hoi:'Biết điều ghi trên thẻ. Kết luận gì về a và b? Kéo vào đúng ô.',nhom:['a ∥ b','a ⊥ b'],the:mix(mix(D.slice(0,3)).slice(0,2).concat(mix(D.slice(3)).slice(0,2))),meo:'Cùng ⊥ hoặc cùng ∥ với c → a ∥ b. Một ∥, một ⊥ → a ⊥ b.',khen:'Đúng hết!',ly:QT}};
+const sinhSx=()=>{const [p,q,r,d]=mix(['a','b','c','d']);return{loai:'sx',hoi:`Biết ${p} ∥ ${q}, ${q} ∥ ${r}, ${d} ⊥ ${p}. Xếp các bước để biết góc giữa ${d} và ${r}.`,the:[`${p} ∥ ${q} và ${q} ∥ ${r} nên ${p} ∥ ${r}`,`${d} ⊥ ${p} và ${p} ∥ ${r} nên ${d} ⊥ ${r}`,`Góc giữa ${d} và ${r} bằng 90°`],meo:'Tìm cặp song song trước, rồi mới dùng vuông góc.',khen:'Đúng!',ly:QT}};
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Song song và vuông góc',hoi:'Đọc kĩ thẻ này nhé.',hinh2:ve3('vv'),noi:'• a ⊥ c và b ⊥ c → **a ∥ b**.\\n• a ∥ c và b ∥ c → **a ∥ b**.\\n• a ∥ b và c ⊥ a → **c ⊥ b**.\\n(a, b là hai đường thẳng phân biệt.)'})}"
+lam('h1-bc',them,[0,1,2,3,4,the,5,'{pha:4,f:sinhKhay}',6,'{pha:4,f:sinhSx}',7,8,9],'{pha:5,f:sinhKhay},{pha:5,f:sinhKL}','{pha:6,f:sinhKL},{pha:6,f:sinhChuoi},{pha:6,f:sinhKhay},{pha:6,f:sinhSx}')
