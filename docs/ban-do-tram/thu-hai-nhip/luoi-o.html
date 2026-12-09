@@ -12,7 +12,7 @@
    IDEA: thấy cả chương trên một màn mà vẫn biết bước tiếp theo.
    PICTURE: lưới ô bo tròn như viên kẹo, sao vàng dưới mỗi ô, rương cuối mỗi hàng.
    COLOUR and TYPE: xanh lá bản đồ, đỏ cherry cho ô đang học, vàng cho ô xong; Nunito như màn bản đồ hiện nay.
-   LAYOUT: một cột cỡ điện thoại; các phần là thư mục xếp lưới, chạm để mở; mỗi bài một hàng. */
+   LAYOUT: một cột cỡ điện thoại; thư mục hai tầng: lưới các phần → lưới các bài → các trạm; mỗi bài một hàng. */
 :root{color-scheme:light dark;
 --bg:light-dark(#eaf6ef,#0f2a24);--page:light-dark(#f6fbf8,#133229);--card:light-dark(#ffffff,#1b3d33);--ink:light-dark(#12313a,#eef7f3);--mute:light-dark(#5b7680,#9dbbb1);
 --line:light-dark(#d5e9dd,#2a5246);--green:#2fb787;--green2:#1f8a63;--red:#ef3b55;--red2:#b81a37;--gold:#f2b705;--gold2:#c99a08;--lock:light-dark(#e9e1cd,#2c3f38);--lock2:light-dark(#d2c49f,#22332d);--out:light-dark(#d4e6dc,#081813)}
@@ -55,7 +55,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tm .tt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800}
 .tm.khoa .th{filter:grayscale(.75) brightness(1.05);opacity:.7}.tm.nay .th{box-shadow:inset 0 -6px 0 var(--hd),0 0 0 4px #ef3b5555}
 .tm .dh{position:absolute;top:-4px;right:6px;background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:9px;padding:1px 7px}
-.ve2{align-self:flex-start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font-weight:900;font-size:14px;padding:6px 14px}
+.bc{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:14px;font-weight:900;color:var(--mute)}
+.bc button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font-weight:900;font-size:13.5px;padding:5px 12px}
+.bc span{color:var(--ink);padding:0 4px}
+.dstr{margin:0;padding:4px 6px 0 26px;display:flex;flex-direction:column;gap:8px}.dstr li{font-size:14.5px}.dstr b{display:block;line-height:1.25}.dstr small{color:var(--mute);font-size:12.5px}
+.tm.bt .th{min-height:104px}.tm.bt.lt{--hc:#8d7bff;--hd:#6a57e0}
+.tm .tr{display:flex;gap:3px;flex-wrap:wrap}.tm .tr i{width:12px;height:12px;border-radius:4px;background:#ffffff4d}.tm .tr i.x{background:#ffe066}.tm .tr i.v{background:#bfe9fb}.tm .tr i.n{background:#fff;box-shadow:0 0 0 2px var(--red)}
 /* một bài = một hàng */
 .bai{background:var(--page);border:2px solid var(--line);border-radius:22px;padding:10px 10px 12px}
 .bh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
@@ -236,7 +241,7 @@ const DOCK=[['Nhiệm vụ','#ffb703','#d98e00','<svg viewBox="0 0 64 56">'+ruon
 /* ---------- vẽ ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let mach='hh',trang=0,moi=null,moP=0;   // trang = vị trí trong mạch; moP = phần đang mở (-1: gập hết)
+let mach='hh',trang=0,moi=null,moP=0,moB=-1;   // trang = vị trí trong mạch; moP = phần đang mở (-1: lưới các phần); moB = bài đang mở (-1: lưới các bài)
 const ds=()=>MACH[mach].ds,iCur=()=>ds()[trang];
 function oGV(i,j,k){const h=CH[i].h[j],L=lop(i,j,k),key=[i,j,k].join(),nh=NHAP.has(key),an=AN.has(key),tr=trongCau(i,j),pct=Math.round(100*L.d/SISO);
  const lab=`${h.lt?'Ôn tập':'Trạm'} ${k+1}: ${h.tram[k][0]}. ${tr?'Chưa có câu':nh?'Nháp':an?'Đã ẩn':`${L.d} trên ${SISO} em đã xong`}${L.ket&&!tr&&!nh?`, ${L.ket} em đang kẹt`:''}`;
@@ -259,7 +264,7 @@ function veDau(){const i=iCur(),c=CH[i],m=MON[c.m],px=phanXong(i),hd=$('#head'),
  hd.innerHTML=`<div class="trow"><button class="ve" id="ve" aria-label="Quay về chọn khối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Khối 7</button><div class="mach" role="tablist">${Object.entries(MACH).map(([k,x])=>{const kt=keTiep(k);return `<button role="tab" aria-selected="${k===mach}" class="${k===mach?'on':''}" data-m="${k}">${x.ten}${kt&&k!==mach?'<i class="cham" aria-label="có ô đang học"></i>':''}</button>`}).join('')}</div></div>
  <div class="hrow"><button class="ht" id="ml" aria-label="Mở mục lục các phần"><small>TOÁN 7 · ${MACH[mach].ten.toUpperCase()} · PHẦN ${c.so} ▾</small><b>${esc(c.ten)}</b></button></div>
  <div class="hsub">${GV?`<span class="sum">Lớp 7A · ${SISO} em</span>`:`<span class="sum">★ ${saoPhan(i)}/${toiPhan(i)}</span>`}<button class="nb nho" id="so" aria-label="Sổ tay phần này">${SO}</button><span class="sp"></span>${GV?`<span class="vc gvc">Giáo viên</span>`:px?`<span class="vc xong">Xong phần</span>`:`<button class="vc" id="vc">${SET} Vượt phần</button>`}</div>`;
- $('#ml').onclick=()=>{moP=-1;ve()};$('#ve').onclick=chonKhoi;
+ $('#ml').onclick=()=>{moP=-1;moB=-1;ve()};$('#ve').onclick=chonKhoi;
  hd.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>doiMach(b.dataset.m));
  $('#so').onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này (như chạm biển chương hiện nay).');
  const vc=$('#vc');if(vc)vc.onclick=()=>cuoiPhan(i)}
@@ -267,17 +272,25 @@ function thuMuc(i){const c=CH[i],m=MON[c.m],n=P[i].flat(),d=n.filter(xong).lengt
  const tt=GV?`Lớp xong ${Math.round(100*c.h.reduce((a,h,j)=>a+h.tram.reduce((b,_,k)=>b+lop(i,j,k).d,0),0)/(c.h.reduce((a,h)=>a+h.tram.length,0)*SISO))}%`:px?'Đã xong':nay?'Đang học':phanMo(i)?'Đã mở':'Chưa mở';
  return `<button class="tm${nay?' nay':''}${!GV&&!px&&!phanMo(i)?' khoa':''}" data-ph="${i}" style="--hc:${m[0]};--hd:${m[1]}" aria-label="Phần ${c.so}: ${esc(c.ten)}, ${tt}">${nay&&!GV?'<span class="dh">Học tiếp</span>':''}<span class="tab"></span><span class="th"><small>Phần ${c.so} · ${c.h.length} bài</small><b>${esc(c.ten)}</b><span class="bar"><i style="width:${Math.round(100*d/n.length)}%"></i></span><span class="tt"><span>${tt}</span>${GV?'':`<span>★ ${saoPhan(i)}/${toiPhan(i)}</span>`}</span></span></button>`}
 function ve(){const pg=$('#pages'),cu=pg.children[0],cuon=cu&&pg.dataset.m===mach?cu.scrollTop:null;let hk=0;
- pg.innerHTML=moP<0?`<section class="pg" aria-label="${MACH[mach].ten}: các phần">`+[1,2].map(hk=>{const ps=ds().filter(i=>CH[i].hk===hk);return ps.length?`<div class="hk">Học kì ${hk===1?'I':'II'}</div><div class="pgrid">${ps.map(thuMuc).join('')}</div>`:''}).join('')+'</section>'
-  :veTrang(moP).replace(/^(<section[^>]*>)/,'$1<button class="ve2" id="ve2">‹ Các phần</button>');pg.dataset.m=mach;veDau();
+ if(moP<0)pg.innerHTML=`<section class="pg" aria-label="${MACH[mach].ten}: các phần">`+[1,2].map(hk=>{const ps=ds().filter(i=>CH[i].hk===hk);return ps.length?`<div class="hk">Học kì ${hk===1?'I':'II'}</div><div class="pgrid">${ps.map(thuMuc).join('')}</div>`:''}).join('')+'</section>';
+ else{const c=CH[moP],m=MON[c.m];pg.innerHTML=veTrang(moP).replace(/^(<section[^>]*>)/,`$1<nav class="bc" aria-label="Đang ở"><button data-bc="0">‹ Các phần</button>›${moB<0?`<span>Phần ${c.so}</span>`:`<button data-bc="1">Phần ${c.so}</button>›<span>${c.h[moB].lt?'Ôn tập':'Bài '+(moB+1)}</span>`}</nav>`);
+  const sec=pg.children[0],bais=[...sec.querySelectorAll(':scope>.bai')];
+  if(moB>=0){bais.forEach((e,j)=>{if(j!==moB)e.remove()});sec.querySelectorAll(':scope>.boss').forEach(e=>e.remove());const l=document.createElement('ol');l.className='dstr';l.innerHTML=c.h[moB].tram.map(t=>`<li><b>${esc(t[0])}</b><small>${esc(t[1]||'')}</small></li>`).join('');bais[moB].after(l)}
+  else{const kt=keTiep(c.mach);bais.forEach(e=>e.remove());const g=document.createElement('div');g.className='pgrid';
+   g.innerHTML=c.h.map((h,j)=>{const v=P[moP][j],d=v.filter(xong).length,nay=kt&&kt[0]===moP&&kt[1]===j,hx=hangXong(moP,j),mo=hx||nay||v.some(xong);
+    const tt=GV?`${h.tram.length} trạm`:hx?'Đã xong':nay?'Đang học':mo?'Đã mở':'Chưa mở';
+    return `<button class="tm bt${h.lt?' lt':''}${nay&&!GV?' nay':''}${!GV&&!mo?' khoa':''}" data-bt="${j}" style="--hc:${m[0]};--hd:${m[1]}">${nay&&!GV?'<span class="dh">Học tiếp</span>':''}<span class="tab"></span><span class="th"><small>${h.lt?'Ôn tập':'Bài '+(j+1)} · ${h.tram.length} trạm</small><b>${esc(h.ten)}</b><span class="tr">${v.map((x,k)=>`<i class="${nay&&kt[2]===k?'n':x==='v'?'v':xong(x)?'x':''}"></i>`).join('')}</span><span class="tt"><span>${tt}</span>${GV?'':`<span>${d}/${h.tram.length}</span>`}</span></span></button>`}).join('');
+   sec.querySelector('.bc').after(g)}}
+ pg.dataset.m=mach;veDau();
  if(cuon!=null)pg.children[0].scrollTop=cuon;moi=null;
- pg.querySelectorAll('[data-ph]').forEach(e=>e.onclick=()=>sang(ds().indexOf(+e.dataset.ph)));const v2=$('#ve2');if(v2)v2.onclick=()=>{moP=-1;ve();pg.children[0].scrollTop=0};
+ pg.querySelectorAll('[data-ph]').forEach(e=>e.onclick=()=>sang(ds().indexOf(+e.dataset.ph)));pg.querySelectorAll('[data-bc]').forEach(e=>e.onclick=()=>{if(e.dataset.bc==='0')moP=-1;moB=-1;ve();pg.children[0].scrollTop=0});pg.querySelectorAll('[data-bt]').forEach(e=>e.onclick=()=>{moB=+e.dataset.bt;ve();pg.children[0].scrollTop=0});
  pg.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>chamO(...e.dataset.o.split(',').map(Number),e));
  pg.querySelectorAll('[data-gb]').forEach(e=>e.onclick=()=>giaoBai(...e.dataset.gb.split(',').map(Number)));
  pg.querySelectorAll('[data-vb]').forEach(e=>e.onclick=()=>vuotHang(...e.dataset.vb.split(',').map(Number)));
  pg.querySelectorAll('[data-cc]').forEach(e=>e.onclick=()=>GV?bossGV(+e.dataset.cc):cuoiPhan(+e.dataset.cc));
  pg.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.r.split(',').map(Number);bao(hangXong(i,j)?'Rương này đã mở.':'Xong mọi ô trong hàng thì rương mở.')})}
-function sang(t,muot=true){if(t<0||t>=ds().length)return;trang=t;moP=ds()[t];ve();$('#pages').children[0].scrollTop=0}
-function doiMach(m,toiI){mach=m;const kt=keTiep(m);trang=toiI!=null?ds().indexOf(toiI):kt?ds().indexOf(kt[0]):0;moP=toiI!=null?toiI:-1;ve()}
+function sang(t,muot=true){if(t<0||t>=ds().length)return;trang=t;moP=ds()[t];moB=-1;ve();$('#pages').children[0].scrollTop=0}
+function doiMach(m,toiI){mach=m;const kt=keTiep(m);trang=toiI!=null?ds().indexOf(toiI):kt?ds().indexOf(kt[0]):0;moP=toiI!=null?toiI:-1;moB=-1;ve()}
 function cuonToiNay(){const kt=keTiep(mach);if(!kt)return;sang(ds().indexOf(kt[0]),false);const e=document.querySelector(`[data-o="${kt.join(',')}"]`),pg=$('#pages').children[0];
  if(e&&pg){const r=e.getBoundingClientRect(),q=pg.getBoundingClientRect();pg.scrollTop+=r.top-q.top-q.height/2+r.height/2}}
 
@@ -352,7 +365,7 @@ window.LUOI={get P(){return P},datLai:()=>{datLai();doiMach(mach)},keTiep,mucLuc
 dauLop();doiMach('hh');if(GV){veDock();history.replaceState(null,'',location.pathname+location.search)}
 // quay về từ màn học: index.html#xong=i,j,k,sao
 {const m=location.hash.match(/xong=(\d+),(\d+),(\d+),(\d)/);if(m){const [i,j,k,s]=m.slice(1).map(Number),cu=P[i]&&P[i][j]&&P[i][j][k];
- if(cu!==undefined){P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;moi=[i,j,k];doiMach(CH[i].mach,i);let t=`Xong trạm! +${'★'.repeat(s)}`;if(cu===null&&hangXong(i,j))t+=' · Rương mở!';bao(t)}
+ if(cu!==undefined){P[i][j][k]=typeof cu==='number'?Math.max(cu,s):s;moi=[i,j,k];doiMach(CH[i].mach,i);moB=j;ve();let t=`Xong trạm! +${'★'.repeat(s)}`;if(cu===null&&hangXong(i,j))t+=' · Rương mở!';bao(t)}
  history.replaceState(null,'',location.pathname+location.search)}}
 }
 </script>
