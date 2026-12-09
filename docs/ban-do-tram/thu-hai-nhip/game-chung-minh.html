@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cherry xây tháp chứng minh</title>
+<style>
+:root{--ink:#17324d;--green:#2fb787;--red:#ef3b55;--gold:#f2b705;--c0:#ef3b55;--c1:#2f7fe0;--c2:#16a37a;--panel:#fffdf7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#eef3ff;overflow:hidden;user-select:none}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+#scene{position:relative;height:44%;min-height:270px;background:linear-gradient(#dbe9ff,#f4f8ff);overflow:hidden}
+#bub{position:absolute;left:10px;right:10px;top:8px;z-index:4;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14.5px;line-height:1.35;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+#bub.ok{background:#e3f8ee}#bub.no{background:#ffe9ec}
+#fig{position:absolute;left:4px;bottom:8px;width:63%;height:calc(100% - 70px)}
+#fig svg{width:100%;height:100%}
+#thap{position:absolute;right:8px;bottom:8px;width:35%;height:calc(100% - 70px);display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.gach{width:100%;padding:5px 4px;border-radius:7px;background:#c96f4a;color:#fff;font-weight:800;font-size:12px;text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);animation:roi .45s cubic-bezier(.3,1.4,.5,1)}
+.gach.k0{background:var(--c0)}.gach.k1{background:var(--c1)}.gach.k2{background:var(--c2)}.gach.ket{background:var(--gold);color:var(--ink)}
+@keyframes roi{from{transform:translateY(-120px);opacity:0}}
+.mai{width:0;height:0;border-left:56px solid transparent;border-right:56px solid transparent;border-bottom:34px solid #8e5bd0;animation:roi .5s}
+.nen{width:100%;height:8px;border-radius:4px;background:#9aa7b4}
+#cherry{position:absolute;left:50%;bottom:4px;width:70px;margin-left:-6px;z-index:2;pointer-events:none;transition:opacity .3s}
+#cherry img{width:100%}
+#hud{position:absolute;left:8px;bottom:6px;z-index:5;display:flex;gap:6px}
+#hud button{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-weight:900;color:var(--ink)}
+#lv{position:absolute;right:10px;top:58px;z-index:4;display:flex;gap:4px}
+#lv i{width:16px;height:6px;border-radius:3px;background:#c9d4e6}#lv i.on{background:var(--green)}#lv i.cur{background:var(--gold)}
+#hoa{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:10px;background:#ffb7cf;border-radius:60% 0 60% 0;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translate(40px,320px) rotate(400deg);opacity:0}}
+#panel{flex:1;background:var(--panel);border-top:4px solid #e3d8bd;padding:10px 12px 14px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#de{font-weight:800;font-size:15px;line-height:1.45;animation:fi .35s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.bai{background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 0 0 2px #ece4d1 inset;display:flex;flex-direction:column;gap:4px}
+.dong{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:9px;font-weight:700;font-size:15px;line-height:1.35;min-height:34px}
+.dong .ly{margin-left:auto;font-size:12.5px;color:#7a8794;font-weight:800;white-space:nowrap}
+.dong.tap{cursor:pointer;background:#f6f2e8}
+.dong.cho{border:2px dashed #e3a5b5;background:#fff6f8;color:#c2185b}
+.dong.no{animation:sh .45s;background:#ffe9ec}
+.dong.ok{background:#e3f8ee}
+.cham{width:10px;height:10px;border-radius:50%;flex:none}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.hoi{font-weight:800;font-size:15px;text-align:center;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:none;border-radius:14px;padding:10px 14px;font:800 15px Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;box-shadow:0 3px 0 #d9d2c2,0 0 0 2px #e8e1d0 inset;cursor:pointer;touch-action:none}
+.chip.no{animation:sh .45s;background:#ffe9ec}
+.chip.drag{position:fixed;z-index:20;pointer-events:none;transform:scale(1.06)}
+.chip.dung{background:#e3f8ee;box-shadow:0 3px 0 #9fdcbf,0 0 0 2px var(--green) inset}
+.gh{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.15}
+.gh i{display:block;width:15px;height:6px;margin-bottom:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 7'%3E%3Cpath d='M1.5 6.3L7 1L12.5 6.3' fill='none' stroke='%2317324d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.over{position:absolute;inset:0;z-index:30;background:rgba(23,50,77,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:22px;padding:18px;max-width:360px;width:100%;text-align:center;animation:fi .3s}
+.card h3{margin:4px 0 8px;font-size:20px}.card p{margin:6px 0;font-weight:700;line-height:1.5;text-align:left}
+.card .big{border:none;margin-top:12px;width:100%;border-radius:16px;padding:13px;font:900 18px Nunito,system-ui,sans-serif;background:var(--green);color:#fff;box-shadow:0 4px 0 #1f8a63}
+.stars{font-size:44px;letter-spacing:6px}.stars i{font-style:normal;color:#d9d9d9}.stars i.on{color:var(--gold)}
+</style></head><body>
+<div id="app">
+ <div id="scene">
+  <div id="bub"></div><div id="lv"></div>
+  <div id="fig"></div>
+  <div id="thap"></div>
+  <div id="hud"><button aria-label="Về bản đồ" onclick="history.back()">✕</button><button aria-label="Thẻ nhắc" onclick="moThe()">?</button></div>
+  <div id="hoa"></div>
+ </div>
+ <div id="panel"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const g=s=>`<span class="gh"><i></i>${s}</span>`,MAU=['#ef3b55','#2f7fe0','#16a37a'];
+/* ---------- 5 bài, khó tăng dần ----------
+ ph: các phần trên hình. s:[P,Q] cạnh; a:[P,V,Q] góc đỉnh V.
+ cap: 3 cặp yếu tố bằng nhau, mỗi cặp: {t, ly, p:[tên phần...], gach} */
+const BAI=[
+{ten:'ABM và ACM',diem:{A:[150,18],B:[52,168],C:[248,168],M:[150,168]},canh:['AB','AC','BC','AM'],
+ de:`Cho ΔABC có AB = AC, AM là tia phân giác của ${g('BAC')} (M thuộc BC). Chứng minh ΔABM = ΔACM, rồi suy ra MB = MC.`,
+ ph:{AB:{s:'AB'},AC:{s:'AC'},AM:{s:'AM'},BAM:{a:'BAM'},CAM:{a:'CAM'},MB:{s:'MB'},MC:{s:'MC'}},
+ cap:[{t:'AB = AC',ly:'giả thiết',p:['AB','AC'],gach:'AB = AC'},{t:`${g('BAM')} = ${g('CAM')}`,ly:'giả thiết',p:['BAM','CAM'],gach:'góc A₁ = A₂'},{t:'AM là cạnh chung',ly:'cạnh chung',p:['AM'],gach:'AM chung'}],
+ kl:'ΔABM = ΔACM',th:'c.g.c',he:{t:'MB = MC',hoi:'Suy ra MB bằng cạnh nào?',dap:'MC',sai:['AM','AB'],p:['MB','MC']},kieu:'lydo'},
+{ten:'AOC và BOD',diem:{A:[52,40],B:[248,170],C:[52,170],D:[248,40],O:[150,105]},canh:['AB','CD','AC','BD'],
+ de:'Hai đoạn thẳng AB và CD cắt nhau tại O, O là trung điểm của mỗi đoạn. Chứng minh ΔAOC = ΔBOD, rồi suy ra AC = BD.',
+ ph:{OA:{s:'OA'},OB:{s:'OB'},OC:{s:'OC'},OD:{s:'OD'},AOC:{a:'AOC'},BOD:{a:'BOD'},AC:{s:'AC'},BD:{s:'BD'}},
+ cap:[{t:'OA = OB',ly:'O là trung điểm AB',p:['OA','OB'],gach:'OA = OB'},{t:`${g('AOC')} = ${g('BOD')}`,ly:'đối đỉnh',p:['AOC','BOD'],gach:'góc đối đỉnh'},{t:'OC = OD',ly:'O là trung điểm CD',p:['OC','OD'],gach:'OC = OD'}],
+ kl:'ΔAOC = ΔBOD',th:'c.g.c',he:{t:'AC = BD',hoi:'Suy ra AC bằng cạnh nào?',dap:'BD',sai:['OD','AD'],p:['AC','BD']},kieu:'xep'},
+{ten:'ABD và CDB',diem:{A:[78,36],B:[252,36],C:[222,168],D:[48,168]},canh:['AB','BC','CD','DA','BD'],
+ de:`Cho tứ giác ABCD có AB = CD và AD = BC. Chứng minh ΔABD = ΔCDB, rồi suy ra ${g('ABD')} = ${g('CDB')}.`,
+ ph:{AB:{s:'AB'},CD:{s:'CD'},AD:{s:'AD'},CB:{s:'CB'},BD:{s:'BD'},ABD:{a:'ABD'},CDB:{a:'CDB'}},
+ cap:[{t:'AB = CD',ly:'giả thiết',p:['AB','CD'],gach:'AB = CD'},{t:'AD = CB',ly:'giả thiết',p:['AD','CB'],gach:'AD = CB'},{t:'BD là cạnh chung',ly:'cạnh chung',p:['BD'],gach:'BD chung'}],
+ kl:'ΔABD = ΔCDB',th:'c.c.c',he:{t:`${g('ABD')} = ${g('CDB')}`,hoi:`Suy ra ${g('ABD')} bằng góc nào?`,dap:g('CDB'),sai:[g('CBD'),g('BDA')],p:['ABD','CDB']},kieu:'dien',thieu:2,nhieu:['AC = BD',`${g('A')} = ${g('C')}`]},
+{ten:'ABC và ABD',diem:{A:[46,105],B:[254,105],C:[128,24],D:[128,186]},canh:['AB','AC','BC','AD','BD'],
+ de:`Cho C và D nằm khác phía đối với AB, ${g('BAC')} = ${g('BAD')} và ${g('ABC')} = ${g('ABD')}. Chứng minh ΔABC = ΔABD, rồi suy ra AC = AD.`,
+ ph:{BAC:{a:'BAC'},BAD:{a:'BAD'},AB:{s:'AB'},ABC:{a:'ABC'},ABD:{a:'ABD'},AC:{s:'AC'},AD:{s:'AD'}},
+ cap:[{t:`${g('BAC')} = ${g('BAD')}`,ly:'giả thiết',p:['BAC','BAD'],gach:'góc A bằng'},{t:'AB là cạnh chung',ly:'cạnh chung',p:['AB'],gach:'AB chung'},{t:`${g('ABC')} = ${g('ABD')}`,ly:'giả thiết',p:['ABC','ABD'],gach:'góc B bằng'}],
+ kl:'ΔABC = ΔABD',th:'g.c.g',he:{t:'AC = AD',hoi:'Suy ra AC bằng cạnh nào?',dap:'AD',sai:['BD','CD'],p:['AC','AD']},kieu:'sai',
+ loi:{o:'th',t:'Do đó ΔABC = ΔABD (c.g.c)',hoi:'Sửa lại: hai tam giác bằng nhau theo trường hợp nào?',sua:'g.c.g',goiY:'Hai cặp góc kề với cạnh AB: góc – cạnh – góc.'}},
+{ten:'ABM và ACM (c.c.c)',diem:{A:[150,18],B:[52,168],C:[248,168],M:[150,168]},canh:['AB','AC','BC','AM'],
+ de:`Cho ΔABC có AB = AC, M là trung điểm của BC. Chứng minh ΔABM = ΔACM, rồi suy ra ${g('AMB')} = ${g('AMC')}.`,
+ ph:{AB:{s:'AB'},AC:{s:'AC'},MB:{s:'MB'},MC:{s:'MC'},AM:{s:'AM'},AMB:{a:'AMB'},AMC:{a:'AMC'}},
+ cap:[{t:'AB = AC',ly:'giả thiết',p:['AB','AC'],gach:'AB = AC'},{t:'MB = MC',ly:'M là trung điểm BC',p:['MB','MC'],gach:'MB = MC'},{t:'AM là cạnh chung',ly:'cạnh chung',p:['AM'],gach:'AM chung'}],
+ kl:'ΔABM = ΔACM',th:'c.c.c',he:{t:`${g('AMB')} = ${g('AMC')}`,hoi:`Suy ra ${g('AMB')} bằng góc nào?`,dap:g('AMC'),sai:[g('BAM'),g('ACM')],p:['AMB','AMC']},kieu:'tudung',nhieu:['AM = BC',`${g('B')} = ${g('C')}`]}
+];
+const LY=['giả thiết','cạnh chung','đối đỉnh','O là trung điểm AB','O là trung điểm CD','M là trung điểm BC'];
+const TH=['c.c.c','c.g.c','g.c.g'];
+let S={b:0,hien:{},sao:0,loi:0,buoc:0};
+/* ---------- hình ---------- */
+function veHinh(){const B=BAI[S.b],P=B.diem;let h='<svg viewBox="0 0 300 200">';
+ for(const [k,v] of Object.entries(S.hien)){const ph=B.ph[k];if(!ph)continue;const c=MAU[v];
+  if(ph.s){const [p,q]=[P[ph.s[0]],P[ph.s[1]]];h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="7" stroke-linecap="round" opacity=".35"/>`;
+   const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),nx=-dy/L*7,ny=dx/L*7,n=v+1;
+   for(let i=0;i<n;i++){const o=(i-(n-1)/2)*5,ox=dx/L*o,oy=dy/L*o;h+=`<line x1="${mx+ox-nx}" y1="${my+oy-ny}" x2="${mx+ox+nx}" y2="${my+oy+ny}" stroke="${c}" stroke-width="2.4"/>`}}
+  if(ph.a){const [p,v0,q]=[P[ph.a[0]],P[ph.a[1]],P[ph.a[2]]],a1=Math.atan2(p[1]-v0[1],p[0]-v0[0]),a2=Math.atan2(q[1]-v0[1],q[0]-v0[0]);let d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+   for(let i=0;i<=v&&i<2;i++){const r=16+i*5,x1=v0[0]+r*Math.cos(a1),y1=v0[1]+r*Math.sin(a1),x2=v0[0]+r*Math.cos(a1+d),y2=v0[1]+r*Math.sin(a1+d);h+=`<path d="M${x1} ${y1}A${r} ${r} 0 0 ${d>0?1:0} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="2.6"/>`}
+   h+=`<path d="M${v0[0]} ${v0[1]}L${v0[0]+15*Math.cos(a1)} ${v0[1]+15*Math.sin(a1)}A15 15 0 0 ${d>0?1:0} ${v0[0]+15*Math.cos(a1+d)} ${v0[1]+15*Math.sin(a1+d)}Z" fill="${c}" opacity=".18"/>`}}
+ for(const s of B.canh){const [p,q]=[P[s[0]],P[s[1]]];h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#17324d" stroke-width="2"/>`}
+ const cx=Object.values(P).reduce((a,p)=>a+p[0],0)/Object.keys(P).length,cy=Object.values(P).reduce((a,p)=>a+p[1],0)/Object.keys(P).length;
+ for(const [k,p] of Object.entries(P)){const dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy)||1;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.8" fill="#17324d"/><text x="${p[0]+dx/L*13}" y="${p[1]+dy/L*13+5}" text-anchor="middle" font-weight="900" font-size="15" fill="#17324d">${k}</text>`}
+ $('#fig').innerHTML=h+'</svg>'}
+function to(ps,mau){ps.forEach(k=>S.hien[k]=mau);veHinh()}
+/* ---------- tháp ---------- */
+function gach(t,k){const d=document.createElement('div');d.className='gach '+k;d.innerHTML=t;$('#thap').appendChild(d)}
+function mai(){const d=document.createElement('div');d.className='mai';$('#thap').appendChild(d);hoa(20)}
+function lamThap(){$('#thap').innerHTML='<div class="nen"></div>'}
+function noi(t,c=''){$('#bub').className=c;$('#bub').innerHTML=t}
+function hoa(n=14){for(let k=0;k<n;k++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*.6+'s';$('#hoa').appendChild(p);setTimeout(()=>p.remove(),2600)}}
+function lv(){$('#lv').innerHTML=BAI.map((_,k)=>`<i class="${k<S.b?'on':k===S.b?'cur':''}"></i>`).join('')}
+/* ---------- khung bài chứng minh ---------- */
+const xet=B=>`Xét ${B.kl.split(' = ').join(' và ')} có:`;
+function dongHtml(c,k,opt={}){return`<div class="dong ${opt.cls||''}" data-i="${k}"><span class="cham" style="background:${opt.mau===undefined?'#ccc':MAU[opt.mau]}"></span><span>${c.t}</span>${opt.ly===false?'':`<span class="ly">${opt.lyT||'('+c.ly+')'}</span>`}</div>`}
+function batDau(){const B=BAI[S.b];S.hien={};S.loi=0;S.buoc=0;lamThap();veHinh();lv();
+ noi(['Bài 1: mỗi dòng cần một lí do. Chọn lí do đúng để đặt gạch.','Bài 2: các dòng bị xáo trộn. Bấm theo đúng thứ tự.','Bài 3: bài chứng minh thiếu một dòng. Kéo thẻ đúng vào chỗ trống.','Bài 4: có một dòng sai. Tìm và sửa nó.','Bài 5: tự xây! Kéo 3 thẻ đúng vào bài chứng minh.'][S.b]);
+ ({lydo,xep,dien,sai:timSai,tudung})[B.kieu]()}
+function khung(B,dongs,them=''){$('#panel').innerHTML=`<div id="de">${B.de}</div><div class="bai"><div class="dong" style="min-height:0;padding:2px 6px;color:#7a8794">${xet(B)}</div>${dongs}</div>${them}`}
+function chips(arr,onPick,hoi=''){return`<div class="hoi">${hoi}</div><div class="chips">${arr.map((t,k)=>`<button class="chip" data-k="${k}">${t}</button>`).join('')}</div>`}
+function ganChip(fn){$('#panel').querySelectorAll('.chip').forEach(b=>b.onclick=()=>fn(+b.dataset.k,b))}
+function rung(el){el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
+function capXong(B,k){const c=B.cap[k];to(c.p,k);gach(c.gach,'k'+k)}
+/* bước chung cuối: chọn trường hợp rồi hệ quả */
+function chonTH(B,sau){const dong=$('#panel .bai');dong.insertAdjacentHTML('beforeend',`<div class="dong cho" id="dth">Do đó ${B.kl} (?)</div>`);
+ $('#panel').insertAdjacentHTML('beforeend',`<div id="z">${chips(mix(TH),0,'Bằng nhau theo trường hợp nào?')}</div>`);const T=[...$('#z').querySelectorAll('.chip')];
+ T.forEach(b=>b.onclick=()=>{if(b.textContent===B.th){$('#dth').className='dong ok';$('#dth').innerHTML=`<span class="cham" style="background:var(--gold)"></span>Do đó ${B.kl} (${B.th})`;gach(B.kl,'ket');noi('Đúng! Hai tam giác bằng nhau rồi. Còn một bước nữa.','ok');$('#z').remove();heQua(B,sau)}else{rung(b);S.loi++;noi(B.th==='c.c.c'?'Đếm lại: ba cặp đều là <b>cạnh</b>.':B.th==='c.g.c'?'Góc nằm <b>giữa</b> hai cạnh: cạnh – góc – cạnh.':'Hai góc kề một cạnh: góc – cạnh – góc.','no')}})}
+function heQua(B,sau){const H=B.he;$('#panel').insertAdjacentHTML('beforeend',`<div id="z">${chips(mix([H.dap,...H.sai]),0,H.hoi)}</div>`);
+ [...$('#z').querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{if(b.innerHTML===H.dap){to(H.p,1);$('#panel .bai').insertAdjacentHTML('beforeend',`<div class="dong ok"><span class="cham" style="background:#8e5bd0"></span>Suy ra ${H.t} <span class="ly">(cặp tương ứng)</span></div>`);$('#z').remove();mai();noi(pick(['Xây xong tháp! Tuyệt quá!','Hoàn thành! Lập luận chắc chắn như tháp này!']),'ok');setTimeout(sau||xongBai,1700)}else{rung(b);S.loi++;noi('Nhìn thứ tự chữ cái: đỉnh thứ nhất ứng với đỉnh thứ nhất, thứ hai ứng với thứ hai… Tìm cạnh (góc) <b>ở đúng vị trí</b> trong tam giác kia.','no')}})}
+/* Bậc 1: chọn lí do */
+function lydo(){const B=BAI[S.b];let k=0;const ve=()=>{khung(B,B.cap.map((c,i)=>i<k?dongHtml(c,i,{mau:i,cls:'ok'}):i===k?dongHtml(c,i,{lyT:'(… ?)',cls:'cho'}):'').join(''));
+  if(k<3){const o=mix([B.cap[k].ly,...mix(LY.filter(x=>x!==B.cap[k].ly&&!x.startsWith('O'))).slice(0,2)]);$('#panel').insertAdjacentHTML('beforeend',`<div id="z">${chips(o,0,'Vì sao?')}</div>`);
+   [...$('#z').querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{if(b.textContent===B.cap[k].ly){capXong(B,k);k++;noi(pick(['Đúng! Đặt gạch.','Chuẩn!','Lí do đúng rồi!']),'ok');ve()}else{rung(b);S.loi++;noi(k===2?'AM thuộc cả hai tam giác, nên nó là cạnh chung.':'Điều này được cho sẵn trong đề bài.','no')}})}else chonTH(B)};ve()}
+/* Bậc 2: sắp xếp */
+function xep(){const B=BAI[S.b],D=[{t:xet(B),r:0},...B.cap.map((c,i)=>({t:c.t+` <span class="ly">(${c.ly})</span>`,r:1,i})),{t:`Do đó ${B.kl} (${B.th})`,r:2},{t:`Suy ra ${B.he.t}`,r:3}],dat=[];
+ const ve=()=>{$('#panel').innerHTML=`<div id="de">${B.de}</div><div class="bai">${dat.map(d=>`<div class="dong ok"><span class="cham" style="background:${d.i!==undefined?MAU[d.i]:d.r===3?'#8e5bd0':'var(--gold)'}"></span><span>${d.t}</span></div>`).join('')||'<div class="dong" style="color:#9aa">Bấm dòng đầu tiên…</div>'}</div><div class="hoi">Bấm dòng tiếp theo:</div><div class="bai">${D.filter(d=>!dat.includes(d)).map(d=>`<div class="dong tap" data-k="${D.indexOf(d)}">${d.t}</div>`).join('')}</div>`;
+  $('#panel').querySelectorAll('.tap').forEach(el=>el.onclick=()=>{const d=D[+el.dataset.k],min=Math.min(...D.filter(x=>!dat.includes(x)).map(x=>x.r));if(d.r===min){dat.push(d);if(d.i!==undefined)capXong(B,d.i);if(d.r===2)gach(B.kl,'ket');if(d.r===3){to(B.he.p,1);mai();noi('Đúng thứ tự! Tháp xong rồi!','ok');return setTimeout(xongBai,1700)}noi(pick(['Đúng!','Tiếp nào!','Chuẩn!']),'ok');ve()}else{rung(el);S.loi++;noi(['Mở đầu bằng “Xét … có:”.','Liệt kê đủ ba cặp bằng nhau trước đã.','Có hai tam giác bằng nhau rồi mới suy ra cạnh bằng nhau.'][min]||'Chưa đúng.','no')}})};ve()}
+/* Bậc 3: điền dòng thiếu (kéo thẻ) */
+function dien(){const B=BAI[S.b],th=B.thieu;B.cap.forEach((c,i)=>{if(i!==th)capXong(B,i)});
+ khung(B,B.cap.map((c,i)=>i===th?`<div class="dong cho" id="o">Kéo thẻ vào đây</div>`:dongHtml(c,i,{mau:i,cls:'ok'})).join(''),`<div class="hoi">Còn thiếu cặp nào?</div><div class="chips">${mix([B.cap[th].t,...B.nhieu]).map(t=>`<div class="chip" data-t="${encodeURIComponent(t)}">${t}</div>`).join('')}</div>`);
+ $('#panel').querySelectorAll('.chip').forEach(el=>keo(el,$('#o'),ok=>{const t=decodeURIComponent(el.dataset.t);if(t===B.cap[th].t){$('#o').outerHTML=dongHtml(B.cap[th],th,{mau:th,cls:'ok'});capXong(B,th);el.remove();$('#panel').querySelectorAll('.chip').forEach(c=>c.remove());$('#panel .hoi').remove();noi('Đúng! Đủ ba cặp rồi.','ok');chonTH(B)}else{rung(el);S.loi++;noi(t.includes('AC')?'AC không phải cạnh của hai tam giác ABD, CDB.':'Ta chưa biết hai góc này bằng nhau. Nhìn xem cạnh nào thuộc cả hai tam giác?','no')}}))}
+/* Bậc 4: tìm dòng sai */
+function timSai(){const B=BAI[S.b];B.cap.forEach((c,i)=>capXong(B,i));
+ const D=[...B.cap.map((c,i)=>dongHtml(c,i,{mau:i})),`<div class="dong" data-i="th"><span class="cham" style="background:var(--gold)"></span>${B.loi.t}</div>`,`<div class="dong" data-i="he"><span class="cham" style="background:#8e5bd0"></span>Suy ra ${B.he.t}</div>`];
+ khung(B,D.join(''),`<div class="hoi">Bấm vào dòng sai.</div>`);$('#panel .bai').querySelectorAll('.dong[data-i]').forEach(el=>{el.classList.add('tap');el.onclick=()=>{if(el.dataset.i==='th'){el.classList.remove('tap');el.classList.add('cho');noi('Tìm đúng rồi! Dòng này ghi sai trường hợp.','ok');$('#panel .hoi').outerHTML=`<div id="z">${chips(mix(TH),0,B.loi.hoi)}</div>`;
+   [...$('#z').querySelectorAll('.chip')].forEach(b=>b.onclick=()=>{if(b.textContent===B.loi.sua){el.className='dong ok';el.innerHTML=`<span class="cham" style="background:var(--gold)"></span>Do đó ${B.kl} (${B.th})`;gach(B.kl,'ket');to(B.he.p,1);mai();noi('Sửa đúng! Tháp vững rồi.','ok');setTimeout(xongBai,1700)}else{rung(b);S.loi++;noi(B.loi.goiY,'no')}})}else{rung(el);S.loi++;noi('Dòng này đúng. Kiểm tra từng cặp với hình bên trên, rồi kiểm tra tên trường hợp.','no')}}})}
+/* Bậc 5: tự dựng */
+function tudung(){const B=BAI[S.b];let n=0;const o=()=>`<div class="dong cho" id="o">Kéo thẻ vào đây (${n}/3)</div>`;
+ khung(B,o(),`<div class="hoi">Kéo ba cặp bằng nhau dùng được:</div><div class="chips">${mix([...B.cap.map(c=>c.t+'|'+c.ly),...B.nhieu.map(t=>t+'|')]).map(t=>`<div class="chip" data-t="${encodeURIComponent(t)}">${t.split('|')[0]}</div>`).join('')}</div>`);
+ const gan=()=>$('#panel').querySelectorAll('.chip').forEach(el=>keo(el,$('#o'),()=>{const [t]=decodeURIComponent(el.dataset.t).split('|'),k=B.cap.findIndex(c=>c.t===t);if(k>=0){$('#o').insertAdjacentHTML('beforebegin',dongHtml(B.cap[k],k,{mau:k,cls:'ok'}));capXong(B,k);el.remove();n++;if(n<3){$('#o').innerHTML=`Kéo thẻ vào đây (${n}/3)`;noi('Đúng! Thêm thẻ nữa.','ok')}else{$('#o').remove();$('#panel .chips').remove();$('#panel .hoi').remove();noi('Đủ ba cặp! Giờ chọn trường hợp.','ok');chonTH(B)}}else{rung(el);S.loi++;noi(t.includes('BC')?'AM và BC không bằng nhau, đề không cho điều này.':'Đề chưa cho hai góc này bằng nhau. Chỉ dùng điều đề cho hoặc nhìn thấy chắc chắn.','no')}}));gan()}
+/* kéo thả: kéo vào ô, hoặc chạm thẻ */
+function keo(el,o,cb){el.onpointerdown=e=>{e.preventDefault();const r=el.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let mv=false;const c=el.cloneNode(true);c.classList.add('drag');c.style.left=r.left+'px';c.style.top=r.top+'px';
+ const m=ev=>{if(!mv&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!mv){mv=true;document.body.appendChild(c);el.style.opacity=.3}c.style.left=ev.clientX-dx+'px';c.style.top=ev.clientY-dy+'px'};
+ const u=ev=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);if(!mv)return cb();c.remove();el.style.opacity=1;const t=$('#o');if(!t)return;const q=t.getBoundingClientRect();if(ev.clientX>q.left-20&&ev.clientX<q.right+20&&ev.clientY>q.top-30&&ev.clientY<q.bottom+30)cb();else noi('Thả thẻ vào ô gạch đứt nhé.')};
+ addEventListener('pointermove',m);addEventListener('pointerup',u)}}
+function xongBai(){if(S.loi===0)S.sao++;S.b++;if(S.b<BAI.length)batDau();else ket()}
+function moThe(){const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="card"><h3>Thẻ nhắc nhanh</h3><p>• <b>c.c.c</b>: ba cặp cạnh bằng nhau.</p><p>• <b>c.g.c</b>: hai cặp cạnh và cặp góc <b>xen giữa</b>.</p><p>• <b>g.c.g</b>: một cặp cạnh và hai cặp góc <b>kề</b> cạnh đó.</p><p>• Hai tam giác bằng nhau thì các cạnh, các góc <b>tương ứng</b> bằng nhau (theo thứ tự chữ cái).</p><button class="big">Hiểu rồi</button></div>`;o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};$('#app').appendChild(o)}
+function ket(){lv();hoa(30);const sao=S.sao>=5?3:S.sao>=3?2:1;noi('Xây xong cả 5 tháp chứng minh!','ok');$('#panel').innerHTML='';const o=document.createElement('div');o.className='over';o.innerHTML=`<div class="card"><div class="stars">${[0,1,2].map(k=>`<i class="${k<sao?'on':''}">★</i>`).join('')}</div><h3>${sao===3?'Tuyệt vời!':'Làm tốt lắm!'}</h3><p style="text-align:center">${S.sao}/5 tháp xây không sai viên nào.</p><button class="big" onclick="location.reload()">Chơi lại</button></div>`;$('#app').appendChild(o)}
+batDau();
+</script></body></html>
