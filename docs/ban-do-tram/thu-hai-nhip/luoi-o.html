@@ -286,13 +286,8 @@ function ve(){const pg=$('#pages'),cu=pg.children[0],cuon=cu&&pg.dataset.m===mac
  if(moP<0)pg.innerHTML=`<section class="pg" aria-label="${MACH[mach].ten}: các phần">`+[1,2].map(hk=>{const ps=ds().filter(i=>CH[i].hk===hk);return ps.length?`<div class="hk">${MACH[mach].ten} · Học kì ${hk===1?'I':'II'}</div><div class="pgrid">${ps.map(thuMuc).join('')}</div>`:''}).join('')+'</section>';
  else{const c=CH[moP],m=MON[c.m];pg.innerHTML=veTrang(moP).replace(/^(<section[^>]*>)/,`$1<div class="tde">${`<h2><small>Phần ${c.so}</small>${esc(c.ten)}</h2>${GV?'':`<div class="sm">★ ${saoPhan(moP)}/${toiPhan(moP)} · <button class="lk" data-so>Sổ tay phần này</button></div>`}`}</div>`);
   const sec=pg.children[0],bais=[...sec.querySelectorAll(':scope>.bai')];
-  {const kt=keTiep(c.mach);sec.querySelectorAll(':scope>.bai,:scope>.chu').forEach(e=>e.remove());const l=document.createElement('div');l.className='dsb';
-   // trang phần: các bài là tiêu đề, trạm là dòng ngay bên dưới (bỏ tầng thư mục Bài, thầy chốt 09/12/2026)
-   l.innerHTML=c.h.map((h,j)=>{const v=P[moP][j],d=v.filter(xong).length,hx=hangXong(moP,j);
-    return `<div class="bai2${h.lt?' lt':''}" id="b-${moP}-${j}"><div class="bt2"><span class="sb" style="--hc:${h.lt?'#8d7bff':m[0]}">${h.lt?'★':j+1}</span><b>${esc(h.ten)}</b><small>${hx?'✓':d+'/'+h.tram.length}</small></div>`+
-     h.tram.map((t,k)=>`<div class="trm">${o(moP,j,k,kt)}<div class="tx"><b>${esc(t[0])}</b><small>${esc(t[1]||'')}</small></div></div>`).join('')+
-     (h.lt||GV?'':`<div class="trm rg"><button class="o ruong" data-r="${moP},${j}" aria-label="Rương ${esc(h.ten)}"><span class="k">${ruong(hx)}</span></button><div class="tx"><b>${hx?'Rương đã mở':'Rương'}</b><small>${hx?'Em đã xong cả bài':'Xong mọi trạm thì mở'}</small></div>${hx?'':`<button class="lk" data-vb="${moP},${j}">${SET} Vượt bài</button>`}</div>`)+'</div>'}).join('');
-   sec.querySelector('.tde').after(l)}}
+  // trang phần: giữ dạng ô màn chơi của game (thầy 09/12/2026: tránh nhiều chữ)
+  sec.querySelectorAll(':scope>.chu').forEach(e=>e.remove())}
  pg.dataset.m=mach;veDau();
  if(cuon!=null)pg.children[0].scrollTop=cuon;moi=null;
  pg.querySelectorAll('[data-ph]').forEach(e=>e.onclick=()=>sang(ds().indexOf(+e.dataset.ph)));pg.querySelectorAll('[data-bc]').forEach(e=>e.onclick=()=>{if(e.dataset.bc==='0')moP=-1;moB=-1;ve();pg.children[0].scrollTop=0});pg.querySelectorAll('[data-so]').forEach(e=>e.onclick=()=>bao('Sổ tay: các thẻ kiến thức của phần này.'));pg.querySelectorAll('[data-bt]').forEach(e=>e.onclick=()=>{moB=+e.dataset.bt;ve();pg.children[0].scrollTop=0});
