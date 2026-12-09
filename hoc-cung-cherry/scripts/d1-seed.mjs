@@ -35,6 +35,12 @@ for (const f of tex) {
   topics.push(mk('soan-' + ma[1], (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1], ma[2], (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so', ma[1], ma[3] ? +ma[3] * 10 : 5, s));
   them++;
 }
+// Bản thử trạm luyện (ngan-hang/tram-luyen, 09/12/2026): chủ đề NHÁP cùng mã bài, chỉ giáo viên thấy (như thầy dán trên app)
+{ const nh = []; const w2 = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(f => w2(join(p, f))) : /\.tex$/.test(p) && nh.push(p);
+  try { w2(join(repo, 'ngan-hang/tram-luyen')); } catch {}
+  for (const f of nh) { const s = readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), ma = basename(f, '.tex').match(/^k(\d+)-b(\d+)$/); if (!ma) continue;
+    for (const b of figBlocks(s)) can.set(sha1(b), [b, basename(f, '.tex')]);
+    topics.push({ ...mk('luyen-' + ma[0], (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[0], ma[1], 'hinh-hoc', ma[0], +ma[2] * 10 + 1, s), status: 'draft', nguon: 'Bản thử trạm luyện' }); them++; } }
 seed.ltt_topics = topics;
 // Hình: dịch phần còn thiếu vào kho, rồi nạp mọi hình cần dùng vào ltt_figures giả (hình lỗi cũng nạp, kèm lỗi)
 const dem = { moi: 0, loi: 0, co: 0 };

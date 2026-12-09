@@ -10,7 +10,7 @@ const sdById=q=>Object.fromEntries(q.nodes.map(n=>[n.id,n]));
 const sdOrder=q=>{const out=[],root=q.nodes.find(n=>!n.p),walk=n=>{out.push(n);q.nodes.filter(c=>c.p===n.id).forEach(walk)};if(root)walk(root);return out};
 
 function q2Init(q){
-  if(Q3[q.type])return void(G.q2=Q3[q.type].init(q));
+  if(Q2X[q.type])return void(G.q2=Q2X[q.type].init(q));
   if(q.type==='exsx'){let id=0;const bl=[...q.steps.map((s,i)=>({t:s.t,k:'s',i})),...(q.bad||[]).filter(b=>!q.steps.some(s=>s.t===b.t)).map(b=>({t:b.t,k:'x',why:b.why||''}))];
     G.q2={blocks:shuffle(bl).map(b=>({...b,id:id++})),place:q.steps.map(()=>null),sel:null};return}
   const order=sdOrder(q),hid=new Set(q.hid),hidc=new Set(q.hidc),slots=[];
@@ -81,14 +81,14 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sdLay(docu
 
 /* ---- màn làm bài ---- */
 function q2Area(q){const S=G.q2,mk=S.mark||{};
-  if(Q3[q.type])return Q3[q.type].area(q,S,mk);
+  if(Q2X[q.type])return Q2X[q.type].area(q,S,mk);
   if(q.type==='exsx')return `<div class="sx-lbl">Lời giải (${S.place.filter(x=>x!=null).length}/${S.place.length} dòng)</div><ol class="sx-sol">${S.place.map((b,i)=>{const B=b!=null?q2Blk(b):null;
     return `<li><button class="sx-ln ${B?'full':'empty'} ${mk[i]||''}${S.sel===i&&!G.done?' sel':''}" data-ln="${i}"><span class="n">${i+1}</span><span class="t">${B?tex(B.t):'Chạm một khối ở kho để điền'}</span></button></li>`}).join('')}</ol>`;
   const by=sdById(q);
   return `<div class="sx-lbl">Sơ đồ: có các ô dưới thì suy ra ô trên</div>`+sdHTML(q,{live:!G.done,cls:k=>mk[k]||'',hl:null,
     txt:k=>S.fill[k]!=null?q2Blk(S.fill[k]).t:null,src:n=>{const F=S.fill['n'+n.id],B=F!=null?q2Blk(F):null;return B&&!B.trap?by[B.nid]:null}})}
 function q2Dock(q){if(G.done)return '';const S=G.q2;
-  if(Q3[q.type])return `<div class="q2kho">${Q3[q.type].dock(q,S)}${G.mode==='rank'?'':`<button class="btn" id="q2chk" ${q2Full(q,S)?'':'disabled'}>Kiểm tra</button>`}</div>`;
+  if(Q2X[q.type])return `<div class="q2kho">${Q2X[q.type].dock(q,S)}${G.mode==='rank'?'':`<button class="btn" id="q2chk" ${q2Full(q,S)?'':'disabled'}>Kiểm tra</button>`}</div>`;
   if(q.type==='exsx'){const used=new Set(S.place.filter(x=>x!=null));
     return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm lại dòng đang sáng để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${G.mode==='rank'?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
   const used=new Set(Object.values(S.fill)),sk=S.sel&&S.sel[0],kind=sk||((S.slots.find(x=>S.fill[x.key]==null)||S.slots[0]||{}).kind);
@@ -101,7 +101,7 @@ function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$
   const fix=()=>{sdLay(a);const w=a.querySelector('.sd-tw');if(w&&sx!=null)w.scrollLeft=sx;st.scrollTop=y};fix();
   Promise.all([tsP(a),tsP(d),dn?tsP(dn):0]).then(fix)}
 function q2Bind(q){const S=G.q2;
-  if(Q3[q.type]){Q3[q.type].bind(q,S);const c=$('#q2chk');if(c)c.onclick=()=>q2Check(q);return}
+  if(Q2X[q.type]){Q2X[q.type].bind(q,S);const c=$('#q2chk');if(c)c.onclick=()=>q2Check(q);return}
   $$('#q2a [data-ln]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const i=+b.dataset.ln;if(S.place[i]!=null&&S.sel===i){S.place[i]=null;S.sel=null}else S.sel=S.sel===i?null:i;q2Draw()});
   $$('#q2a button[data-s]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const k=b.dataset.s;if(S.fill[k]!=null&&S.sel===k)delete S.fill[k];else S.sel=k;q2Draw()});
   $$('#dock [data-b]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const B=q2Blk(+b.dataset.b);
@@ -113,7 +113,7 @@ function q2Bind(q){const S=G.q2;
 
 /* ---- chấm ---- */
 function q2Score(q,S){const wrong=[];let ok=0,tot=0,right='',ans='';S.mark={};
-  if(Q3[q.type])return Q3[q.type].score(q,S);
+  if(Q2X[q.type])return Q2X[q.type].score(q,S);
   if(q.type==='exsx'){const runs=[];q.steps.forEach((s,i)=>{const r=runs[runs.length-1];if(r&&s.g&&r.g===s.g)r.e=i;else runs.push({g:s.g,s:i,e:i})});
     const runOf=i=>runs.findIndex(r=>r.s<=i&&i<=r.e);
     S.place.forEach((id,i)=>{const B=q2Blk(id,S);tot++;const good=B.k==='s'&&runOf(B.i)===runOf(i);S.mark[i]=good?'ok':'no';if(good){ok++;return}
@@ -133,19 +133,19 @@ function q2Score(q,S){const wrong=[];let ok=0,tot=0,right='',ans='';S.mark={};
 function q2Check(q){const S=G.q2,{ok,tot,wrong,right,ans}=q2Score(q,S);G.ansTxt=ans;
   const all=ok===tot;G.done=true;G.frac=tot?ok/tot:0;$('#qc').classList.add('lock');if(G.mode==='rank')S.mark={}; // Thi đấu: không tô đúng/sai trong trận
   q2Draw();
-  const D=Q3[q.type]||{don:q.type==='exsx'?'dòng':'ô',dung:q.type==='exsx'?'Lời giải đúng:':'Sơ đồ đúng:'};
+  const D=Q2X[q.type]||{don:q.type==='exsx'?'dòng':'ô',dung:q.type==='exsx'?'Lời giải đúng:':'Sơ đồ đúng:'};
   result(all,$('#q2a'),all?'':whyBox(wrong)+`<div class="q2r">${tot>1?`Đúng ${ok}/${tot} ${D.don}${G.mode==='rank'&&ok?` · được ${Math.round(100*G.frac)}% điểm câu`:''}. `:''}${D.dung}</div>${right}`)}
 function sxRight(q){const runs={};q.steps.forEach((s,i)=>{if(s.g)(runs[s.g]=runs[s.g]||[]).push(i+1)});
   return `<ol class="sx-sol">${q.steps.map((s,i)=>`<li><div class="sx-ln full"><span class="n">${i+1}</span><span class="t">${tex(s.t)}</span></div></li>`).join('')}</ol>`+
     Object.values(runs).filter(r=>r.length>1).map(r=>`<div class="q2r">Dòng ${r.join(', ')} đổi chỗ cho nhau được.</div>`).join('')}
 // Xem đáp án (câu đã lưu, sửa câu, báo lỗi, hết giờ)
 function q2Answer(q){const w=x=>x?`<div class="vw">↳ ${tex(x)}</div>`:'';
-  if(Q3[q.type])return Q3[q.type].right(q);
+  if(Q2X[q.type])return Q2X[q.type].right(q);
   const bad=(xs,lab)=>(xs||[]).map(b=>`<div class="va">${lab}: ${tex(b.t)}${w(b.why)}</div>`).join('');
   return q.type==='exsx'?sxRight(q)+bad(q.bad,'Khối sai'):sdFull(q,null)+bad(q.bad,'Mệnh đề sai')+bad(q.badc,'Căn cứ sai')}
 
 // Đã làm đủ để bấm Kiểm tra / nộp (Thi đấu: client/app.js rkDone)
-function q2Full(q,S){if(!S)return false;if(Q3[q.type])return Q3[q.type].full(q,S);
+function q2Full(q,S){if(!S)return false;if(Q2X[q.type])return Q2X[q.type].full(q,S);
   return q.type==='exsx'?S.place.every(x=>x!=null):S.slots.every(x=>S.fill[x.key]!=null)}
 
 /* ---- kéo thẻ: thẻ [data-b] kéo được tới chỗ thả [data-drop]; chạm (không kéo) vẫn là chọn như cũ ---- */
@@ -174,7 +174,7 @@ const PL={don:'thẻ',dung:'Xếp đúng:',
     $$('#q2a [data-drop]').forEach(d=>d.onclick=e=>{if(e.target.closest('[data-trong]')||S.sel==null||G.done)return;sfx.tap();dat(S.sel,+d.dataset.drop)});
     q2Keo((i,k)=>dat(+i,+k))},
   score:(q,S)=>{S.mark={};const wrong=[];let ok=0;q.items.forEach((it,i)=>{const good=S.at[i]===it.g;S.mark[i]=good?'ok':'no';if(good)ok++;
-      else wrong.push(`<span class="q2b">${tex(it.t)}</span> thuộc nhóm <b>${tex(q.groups[it.g])}</b>.${it.why?' '+tex(it.why):''}`)});
+      else wrong.push(`<span class="q2b">${tex(it.t)}</span> thuộc nhóm <span class="q2b">${tex(q.groups[it.g])}</span>.${it.why?' '+tex(it.why):''}`)});
     return {ok,tot:q.items.length,wrong,right:plRight(q),ans:q.items.map((it,i)=>it.t+' → '+(S.at[i]!=null?q.groups[S.at[i]]:'?')).join('; ')}},
   right:q=>plRight(q)+q.items.filter(it=>it.why).map(it=>`<div class="va">${tex(it.t)}<div class="vw">↳ ${tex(it.why)}</div></div>`).join('')};
 
@@ -228,7 +228,7 @@ const FBS={don:'ô',dung:'Đáp số đúng:',
   right:q=>`<div class="fbs">${q.cells.map(c=>`<div class="fbs-o ok"><span class="l">${tex(c.l)}</span><span class="v">${tex(c.ans[0])}</span></div>`).join('')}</div>`};
 
 const uocN=x=>Number(String(x).replace(',','.').replace('−','-'));
-const uocF=(x,q)=>String(Math.round(x*1e6)/1e6).replace('.',',')+(q.thanh.dv?' '+q.thanh.dv:'');
+const uocF=(x,q)=>String(Math.round(x*1e6)/1e6).replace('.',',')+(q.thanh.dv?(q.thanh.dv==='°'?'':' ')+q.thanh.dv:'');
 const UOC={don:'',dung:'',
   init:q=>({v:null}),
   full:(q,S)=>S.v!=null,
@@ -240,6 +240,6 @@ const UOC={don:'',dung:'',
     return {ok:good?1:0,tot:1,wrong:good?[]:[`Em chọn ${uocF(S.v,q)}, cách đáp án ${uocF(Math.abs(S.v-d),q)}.`],right:UOC.right(q),ans:uocF(S.v,q)}},
   right:q=>`<div class="va y">Đáp án: ${uocF(uocN(q.thanh.da),q)}${uocN(q.thanh.ss)?` (chấp nhận từ ${uocF(uocN(q.thanh.da)-uocN(q.thanh.ss),q)} đến ${uocF(uocN(q.thanh.da)+uocN(q.thanh.ss),q)})`:''}</div>`};
 
-const Q3={expl:PL,exld:PL,exloi:LOI,exdien:DN,exfbs:FBS,exuoc:UOC};
+const Q2X={expl:PL,exld:PL,exloi:LOI,exdien:DN,exfbs:FBS,exuoc:UOC};
 // CSS các dạng này (client/q2.css): build thay chuỗi dưới bằng nội dung file
 (()=>{if(document.getElementById('q2css'))return;const st=document.createElement('style');st.id='q2css';st.textContent='@@Q2CSS@@';document.head.appendChild(st)})();

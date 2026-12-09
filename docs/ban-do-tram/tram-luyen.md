@@ -1,0 +1,101 @@
+# Trạm luyện: trạm kĩ năng chỉ gồm câu hỏi (LaTeX)
+
+Thầy chốt 09/12/2026: trạm kĩ năng **chỉ gồm câu hỏi**, không lý thuyết, không màn game riêng; soạn bằng LaTeX cùng định dạng với Thi đấu và Ôn tập.
+Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chương Tam giác bằng nhau) và `hoc-cung-cherry/tests/tram-luyen.tex` (đủ 6 dạng mới).
+
+## 1. Khung một trạm
+
+```latex
+\chude{Bài 13. Hai tam giác bằng nhau. Trường hợp c.c.c}
+\begin{tram}{Tên trạm (tên kĩ năng)}
+\kinang{k7-b13:1}          % nhãn kĩ năng, mọi câu trong trạm tự mang nhãn này
+\muctieu{...}               % không bắt buộc với trạm luyện
+\begin{ex} \muc{1} ... \end{ex}
+\begin{expl} \muc{1} ... \end{expl}
+...
+\end{tram}
+```
+
+- Trạm luyện = khối `tram` **chỉ chứa môi trường câu hỏi** (không có lượt chat, màn Khám phá, thẻ). Bộ đọc tự nhận ra.
+- 3–20 câu, thường 9. Không dùng `extl`.
+- `\muc{1|2|3}` ở mỗi câu: dễ, vừa, khó. Xếp tăng dần (bộ đọc cảnh báo nếu giảm). Thi đấu lấy câu trạm theo mức này.
+- `\kn{a,b}`: nhãn kĩ năng thêm cho riêng câu đó (vd `chuyen-ve`), để dùng chung kho với Thi đấu.
+- Cảnh báo (không chặn): 3 câu trắc nghiệm/đúng-sai liền nhau; trạm không có câu kéo thả nào (`exmatch`, `exsx`, `exsd`, `expl`, `exld`, `exloi`, `exdien`).
+- Câu có tham số `%@ a = ngaunhien(2, 9)` và `{{a}}` như Thi đấu, để học sinh không thuộc lòng đáp án.
+
+## 2. Dạng câu
+
+Dạng cũ vẫn dùng nguyên: `ex`, `extf`, `exfb`, `exmatch`, `exsx`, `exsd` (xem `cu-phap.md`). Sáu dạng mới:
+
+### Phân loại `expl` (kéo thẻ vào nhóm)
+```latex
+\begin{expl}
+Xếp mỗi bộ ba độ dài vào đúng nhóm.
+\nhom{Là ba cạnh của tam giác}{$3, 4, 5$}{$2, 3, 4$}
+\nhom{Không là ba cạnh}{$1, 2, 3$ \sai{$1+2=3$, không lớn hơn $3$}}{$1, 1, 5$}
+\end{expl}
+```
+2–4 nhóm, tổng 3–12 thẻ. `\sai{...}` trong thẻ là lời giải thích khi xếp nhầm.
+
+### Luôn đúng / Có khi đúng / Không bao giờ đúng `exld`
+```latex
+\begin{exld}
+Với tam giác $ABC$ bất kì:
+\luon{Tổng ba góc bằng $180^\circ$}
+\cokhi{Tam giác có một góc tù \sai{Tam giác $3,4,5$ không có góc tù}}
+\khong{Tam giác có hai góc tù}
+\end{exld}
+```
+3–12 phát biểu, viết theo thứ tự nào cũng được (app tự trộn).
+
+### Tìm dòng sai `exloi`
+```latex
+\begin{exloi}
+Bạn An giải như sau. Chạm vào dòng sai.
+\dong{$2x+3=7$}
+\dongsai{$2x=7+3$}{Chuyển vế phải đổi dấu.}
+\dong{$x=5$}
+\lydo{\True Chuyển vế quên đổi dấu}{Chia sai}{Viết sai đề}   % không bắt buộc
+\end{exloi}
+```
+Đúng một `\dongsai`. Có `\lydo` thì học sinh chọn thêm lí do sai.
+
+### Điền thẻ vào chỗ trống `exdien`
+```latex
+\begin{exdien}
+Xét hai tam giác có \dien{$AB=DE$}, $BC=EF$, $CA=FD$ nên chúng bằng nhau (\dien{c.c.c}).
+\thenhieu{c.g.c}{g.c.g}
+\end{exdien}
+```
+1–8 chỗ trống. `\dien{...}` không đặt trong `$...$`. `\thenhieu` là thẻ gây nhiễu.
+
+### Nhiều ô đáp số `exfbs`
+```latex
+\begin{exfbs}
+%@ a = ngaunhien(2, 9)
+Biết $x = {{a}}$ và $y = 2x$. Điền $x$, $y$.
+\oso{$x=$}{{{a}}}
+\oso{$y=$}{{{2*a}}}
+\end{exfbs}
+```
+2–6 ô. Nhiều đáp án chấp nhận: `\oso{$x=$}{0,5;1/2}`.
+
+### Ước lượng bằng thanh trượt `exuoc`
+```latex
+\begin{exuoc}
+Ước lượng số đo góc nhọn trong hình.
+\thanh{0}{180}{5}{60}{10}     % {nhỏ nhất}{lớn nhất}{bước}{đáp án}{sai số cho phép}
+\donvi{°}
+\end{exuoc}
+```
+
+Chưa làm: **chọn trên hình** (chạm vào điểm/cạnh trên hình vẽ), sẽ làm sau.
+
+## 3. Đưa lên app: chỉ thầy thấy, chốt rồi mới cho học sinh
+
+1. Trên bản đồ, tài khoản giáo viên bấm **Dán bài mới**, dán cả file `.tex` của bài (cùng mã bài, vd `k7-b13`). Bài vào trạng thái nháp, hiện cạnh bản đang giao với nhãn "Bản thử · chỉ thầy thấy". Học sinh không thấy.
+2. Thầy chơi thử từng trạm, sửa nếu cần.
+3. Khi chốt: mở tuỳ chọn của bản thử, bấm **Cho học sinh dùng bản này**. Nội dung bản thử thay vào bài đang giao (giữ nguyên bài, tiến độ của học sinh theo thứ tự trạm), bản cũ được lưu ở cột `ban_truoc` để khôi phục; bản thử và bài giao của nó bị xoá.
+   Nút chỉ hiện khi đúng một bài đang giao có cùng mã bài và cùng khối, và bản thử không có lỗi cú pháp.
+
+Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-luyen/**/k<khối>-b<n>.tex` thành bản thử (slug `luyen-<mã>`).
