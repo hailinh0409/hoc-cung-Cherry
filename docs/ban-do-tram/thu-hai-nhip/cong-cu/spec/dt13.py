@@ -1,0 +1,8 @@
+them=r"""const sinhGhepThg=()=>{const P=mix([['12x⁵ : 4x²','3x³'],['10x⁴ : 2x','5x³'],['−8x³ : 2x³','−4'],['6x² : 3x','2x'],['x⁶ : x²','x⁴'],['−15x⁴ : (−5x)','3x³']]),Q=[];P.forEach(p=>{if(Q.length<3&&!Q.some(q=>q[1]===p[1]))Q.push(p)});const B=mix(Q.map(p=>p[1]));
+ return{loai:'khay',ghep:1,hoi:'Kéo mỗi phép chia tới kết quả đúng.',nhom:B,the:Q.map(p=>[p[0],B.indexOf(p[1])]),meo:'Chia hệ số cho hệ số, rồi **trừ** số mũ của x.',khen:'Đúng hết!',ly:QT}};
+const sinhKhaySo=()=>{const D=[['5x³ : x³',0],['−8x² : 2x²',0],['6x : 3x',0],['9x⁴ : 3x⁴',0],['6x² : 3x',1],['x⁵ : x²',1],['10x³ : 5x',1],['4x⁴ : x³',1]];
+ return{loai:'khay',hoi:'Kết quả phép chia còn x hay chỉ là một số? Kéo vào đúng ô.',nhom:['Kết quả là một số','Kết quả còn x'],the:mix(mix(D.slice(0,4)).slice(0,3).concat(mix(D.slice(4)).slice(0,3))),meo:'Hai số mũ bằng nhau thì trừ ra 0, x⁰ = 1: chỉ còn số.',khen:'Đúng hết!',ly:QT}};
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['x⁵ : x² = ',''],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['x³','x⁷','x¹⁰'],sai:['','Chia thì **trừ** số mũ, không cộng.','Không nhân số mũ, mà trừ.'],khen:'Đúng!',ly:'x⁵ : x² = x⁵⁻² = x³.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Chia đơn thức cho đơn thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'• **Chia hệ số** cho hệ số.\\n• Phần biến: **trừ số mũ**, xᵐ : xⁿ = xᵐ⁻ⁿ (m ≥ n).\\n• Số mũ bằng nhau: x⁰ = 1, chỉ còn số.\\n• Chẳng hạn: 14x⁵ : 7x³ = 2x².'})}"
+lam('dt13',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepThg}',5,6,7,'{pha:4,f:sinhKhaySo}',8,9],'{pha:5,f:sinhChia},{pha:5,f:sinhGhepThg}','{pha:6,f:sinhChia},{pha:6,f:sinhKhaySo},{pha:6,f:sinhCo},{pha:6,f:sinhGhepThg}')

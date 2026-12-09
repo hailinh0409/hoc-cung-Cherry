@@ -1,0 +1,7 @@
+them=r"""const sinhGhepRG=()=>{const P=mix([['x(x + 2) − x²','2x'],['3(x − 1) − 3x','−3'],['(x + 1)(x − 1) − x²','−1'],['x(x − 4) + 4x','x²'],['2(x + 5) − 2x','10']]).slice(0,3),B=mix(P.map(p=>p[1]));
+ return{loai:'khay',ghep:1,hoi:'Rút gọn. Kéo mỗi biểu thức tới kết quả đúng.',nhom:B,the:P.map(p=>[p[0],B.indexOf(p[1])]),meo:'Nhân bỏ ngoặc trước, rồi gạch các hạng tử đối nhau.',khen:'Đúng hết!',ly:QT}};
+const sinhSxRG=()=>({loai:'sx',hoi:'Tính giá trị x(x + 3) − x² tại x = 20. Sắp xếp các bước đúng thứ tự.',the:['Nhân bỏ ngoặc: x² + 3x − x²','Thu gọn: 3x','Thay x = 20: 3 · 20','Kết quả: 60'],meo:'Rút gọn trước, thay số sau: đỡ tính hơn.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['(x + 1)(x + 2) = ',''],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['x² + 3x + 2','x² + 2','x² + 2x + 2'],sai:['','Thiếu hai tích x · 2 và 1 · x.','x · 2 + 1 · x = 3x.'],khen:'Đúng!',ly:'x² + 2x + x + 2 = x² + 3x + 2.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Rút gọn biểu thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Bước 1: nhân để **bỏ ngoặc**.\\n• Bước 2: **thu gọn** các hạng tử cùng bậc.\\n• Cần tính giá trị: **rút gọn trước**, thay số sau.\\n• Chẳng hạn: x(x + 3) − x² = 3x; tại x = 20 được 60.'})}"
+lam('dt12',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepRG}',5,6,7,'{pha:4,f:sinhSxRG}',8,9],'{pha:5,f:sinhRG},{pha:5,f:sinhGhepRG}','{pha:6,f:sinhRG},{pha:6,f:sinhGhepRG},{pha:6,f:sinhTinh},{pha:6,f:sinhSxRG}')

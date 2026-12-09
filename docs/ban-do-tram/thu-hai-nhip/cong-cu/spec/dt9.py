@@ -1,0 +1,7 @@
+them=r"""const sinhKhayCot=()=>{const T=mix([['2x³',0],['x²',1],['5x',2],['−3x',2],['−1',3],['4',3],['−x³',0],['6x²',1]]).slice(0,6);
+ return{loai:'khay',hoi:'Đặt hai đa thức theo cột dọc. Kéo mỗi hạng tử vào đúng cột.',nhom:['Cột x³','Cột x²','Cột x','Cột số'],the:T,meo:'Nhìn số mũ của x: x³ vào cột x³, x vào cột x, không có x vào cột số.',khen:'Đúng hết!',ly:QT}};
+const sinhSxCot=()=>({loai:'sx',hoi:'Cộng hai đa thức theo cột dọc. Sắp xếp các bước đúng thứ tự.',the:['Sắp xếp mỗi đa thức theo lũy thừa giảm dần','Viết hạng tử cùng bậc thẳng một cột','Cộng hệ số trong từng cột','Viết kết quả, bỏ cột bằng 0'],meo:'Sắp xếp trước, đặt cột sau, rồi mới tính.',khen:'Đúng thứ tự!',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Cộng, trừ theo cột dọc',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Sắp xếp hai đa thức theo lũy thừa **giảm dần**.\\n• Hạng tử **cùng bậc** viết thẳng một cột (như hàng đơn vị thẳng hàng đơn vị).\\n• Bậc nào thiếu thì để trống.\\n• Cộng (hoặc trừ) từng cột.'})}"
+re0="{pha:0,f:()=>({loai:'meo',mau:['Sắp xếp 4 + x³ − 2x theo lũy thừa giảm dần: ',''],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['x³ − 2x + 4','4 − 2x + x³','−2x + x³ + 4'],sai:['','Đó là tăng dần.','Bậc chưa giảm dần.'],khen:'Đúng!',ly:'Bậc 3, rồi bậc 1, rồi số.'})}"
+lam('dt9',them,[re0,1,2,3,the,4,'{pha:3,f:sinhKhayCot}',5,6,'{pha:4,f:sinhSxCot}',7,8,9],'{pha:5,f:sinhCot},{pha:5,f:sinhKhayCot}','{pha:6,f:sinhCot},{pha:6,f:sinhKQ},{pha:6,f:sinhKhayCot},{pha:6,f:sinhSxCot}')

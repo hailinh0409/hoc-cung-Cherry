@@ -112,6 +112,21 @@ sup.mb{vertical-align:.95em}sup .blank,sup.mb .blank{height:28px;min-width:30px;
 .hinh .ln{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;fill:none}.hinh .ln2{stroke:var(--mute,#7a8a86);stroke-width:2;stroke-dasharray:5 5;fill:none}
 .hinh text{font-weight:800;font-size:15px;fill:var(--ink)}.hinh text.nh{font-size:14px}.nw{white-space:nowrap}.hinh text.sd{font-size:13px;font-weight:700;fill:#3b7dd8}
 .gh{position:relative;display:inline-block;padding-top:.26em;line-height:1.15}.gh.g1::before{left:-4%;right:-4%;height:.36em;top:-.08em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 30L50 1L100 30L100 42L50 13L0 42Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 30L50 1L100 30L100 42L50 13L0 42Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat}.gh::before{content:'';position:absolute;left:4%;right:4%;top:-.2em;height:.5em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 33L50 2L100 33L100 41L50 10L0 41Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath d='M0 33L50 2L100 33L100 41L50 10L0 41Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* keo-tha */
+.the2{background:var(--yelbg);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;margin-bottom:8px}.the2-t{font-weight:900;font-size:15px;color:#8a5a14;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}.the2-n{font-size:17px;line-height:1.5;white-space:pre-line}
+.kt{display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
+.khay2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;padding:8px;border:2px dashed var(--line);border-radius:16px}
+.khay2 .rong2{color:var(--mute);font-size:14px;align-self:center}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bins.ba{grid-template-columns:1fr 1fr 1fr}
+.bins.doc{grid-template-columns:1fr}.bins.doc .bin{display:flex;align-items:center;gap:8px;min-height:58px}.bins.doc .bin{flex-wrap:nowrap}.bins.doc .bin-t{width:auto;flex:0 0 40%;text-align:left;margin:0}
+.bin{min-height:74px;border:2px solid var(--line);border-radius:16px;padding:6px;background:var(--card);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center}
+.bin-t{width:100%;font-weight:900;font-size:14.5px;color:var(--mute);text-align:center;margin-bottom:2px}
+.tk{padding:8px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;font-weight:800;font-size:15.5px;touch-action:none;user-select:none;cursor:grab}
+.tk.sel{border-color:var(--gold);background:var(--yelbg)}.tk.good{border-color:var(--ok);background:var(--okbg)}.tk.bad{border-color:var(--red);background:var(--redbg)}
+.tk.keo{position:relative;z-index:9;box-shadow:0 8px 18px rgba(0,0,0,.18);cursor:grabbing}
+.slots{display:flex;flex-direction:column;gap:6px}.slot{display:flex;align-items:center;gap:8px;min-height:50px;border:2px dashed var(--line);border-radius:14px;padding:4px 8px}
+.slot .so2{flex:0 0 26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:900;font-size:14px}.slot .tk{flex:1;text-align:left}
+.goiy2{font-size:13px;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
@@ -344,19 +359,26 @@ const QT='Chia đa thức A cho đa thức B (B ≠ 0) được **thương Q** v
 const sinhDu=()=>{const r=pick([1,2,-1,-2,3]),b=hs(),d=pick([1,2,3,-1,-2,4,5]),A=congDa(nhanDa([1,r],[1,b]),[d]);return dien([['Thương: x + [0]'],['Dư: [1]']],[b,d],{hoi:`Chia (${da(A)}) cho (${da([1,r])}). Tìm thương và dư.`,kiem:v=>v[0]==b&&v[1]==d?'':`Thương x ${b<0?'− '+(-b):'+ '+b}; dư là phần còn lại cuối cùng.`,khen:'Đúng!',ly:`${da(A)} = (${da([1,r])})(${da([1,b])}) ${d<0?'− '+(-d):'+ '+d}.`})};
 const sinhHet=()=>{const r=pick([1,2,-1,-3]),b=hs(),d=pick([0,0,1,-2,3]),A=congDa(nhanDa([1,r],[1,b]),[d]);return{loai:'chon',hoi:`(${da(A)}) có chia hết cho (${da([1,r])}) không?`,opts:d===0?['Có (dư 0)','Không']:['Không (dư '+d+')','Có'],sai:['','Thực hiện phép chia và xem phần dư.'],khen:'Đúng!',ly:QT}};
 const sinhTimA=()=>{const q=[1,hs()],B=[1,hs()],R0=R(1,5),A=congDa(nhanDa(B,q),[R0]);return{loai:'chon',hoi:`Chia A cho ${da(B)} được thương ${da(q)}, dư ${R0}. A = ?`,opts:[da(A),da(nhanDa(B,q)),da(congDa(nhanDa(B,q),[-R0]))],sai:['','Thiếu cộng dư.','Cộng dư, không trừ.'],khen:'Đúng!',ly:QT}};
+const sinhKhayDu=()=>{const D=[['3',0],['−5',0],['0',0],['7',0],['3x + 1',1],['x²',1],['2x − 4',1],['x − 9',1]];
+ return{loai:'khay',hoi:'Chia cho **x − 2** (bậc 1). Phần còn lại nào đã là **dư** (dừng được), phần nào phải chia tiếp? Kéo vào đúng ô.',nhom:['Đã là dư, dừng','Chưa, chia tiếp'],the:mix(mix(D.slice(0,4)).slice(0,3).concat(mix(D.slice(4)).slice(0,3))),meo:'Dư phải có bậc **nhỏ hơn** bậc của x − 2. Bậc nhỏ hơn 1 nghĩa là chỉ còn số.',khen:'Đúng hết!',ly:QT}};
+const sinhSxDu=()=>({loai:'sx',hoi:'Chia (x² + 4x + 7) cho (x + 1). Sắp xếp các bước đúng thứ tự.',the:['x² : x = x, trừ x(x + 1) còn 3x + 7','3x : x = 3, trừ 3(x + 1) còn 4','4 có bậc nhỏ hơn x + 1 nên dừng','Thương x + 3, dư 4'],meo:'Chia tới khi phần còn lại có bậc nhỏ hơn đa thức chia.',khen:'Đúng thứ tự! Kiểm tra: (x + 1)(x + 3) + 4 = x² + 4x + 7.',ly:QT});
+
 const DAY=[
  {pha:0,f:()=>dien([['Thương: [0]'],['Dư: [1]']],[3,2],{hoi:'Nhớ lại: 17 chia 5.',kiem:v=>v[0]==3&&v[1]==2?'':'17 = 5 · 3 + 2.',khen:'Đúng! 17 = 5 · 3 + 2.',ly:'Thương 3, dư 2.'})},
  {pha:1,f:()=>dien([['Dư: [0]']],[4],{hoi:'Chia (x² + 3x + 6) cho (x + 1): x² : x = x; trừ x(x + 1) còn 2x + 6; 2x : x = 2; trừ 2(x + 1) còn 4. Dư bao nhiêu?',kiem:kSo(4,[]),khen:'Đúng! Thương x + 2, dư 4. Dư 4 có bậc 0, nhỏ hơn bậc 1 của x + 1, nên dừng.',ly:QT})},
  {pha:1,f:()=>({loai:'chon',hoi:'Viết lại kết quả trên dưới dạng A = B · Q + R.',opts:['x² + 3x + 6 = (x + 1)(x + 2) + 4','x² + 3x + 6 = (x + 1) + (x + 2) · 4','x² + 3x + 6 = (x + 2) · 4'],sai:['','B nhân Q rồi cộng R.','Thiếu B.'],khen:'Đúng!',ly:QT})},
  {pha:2,f:()=>({loai:'meo',mau:['A = B · Q + R; dư R bằng 0 thì A',' cho B.'],hoi:'Gọi tên. Điền chỗ trống.',opts:['chia hết','không chia hết','bằng'],sai:['','Ngược lại.','Không phải.'],khen:'Đúng!',ly:QT})},
+ {pha:2,f:()=>({loai:'the',tieu:'Thương và dư',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Chia A cho B được thương Q, dư R: **A = B · Q + R**.\n• Dừng chia khi R = 0 hoặc **bậc của R nhỏ hơn bậc của B**.\n• R = 0: A **chia hết** cho B.\n• Giống số: 17 = 5 · 3 + 2.'})},
  {pha:3,f:sinhTimA},
+ {pha:3,f:sinhKhayDu},
  {pha:4,f:sinhDu},
  {pha:4,f:sinhHet},
+ {pha:4,f:sinhSxDu},
  {pha:4,f:sinhDu},
  {pha:4,f:()=>({loai:'chon',hoi:'Chia cho x − 2, Minh dừng khi còn dư 3x + 1. Minh sai ở đâu?',opts:['Dư 3x + 1 có bậc 1 bằng bậc số chia; phải chia tiếp','Không sai','Dư phải là 0'],sai:['','Dừng khi bậc dư nhỏ hơn bậc số chia.','Dư có thể khác 0.'],khen:'Đúng!',ly:QT})},
  {pha:4,ten:'Mẹo',f:()=>({loai:'meo',mau:['Kiểm tra: tính B · Q + R xem có bằng',' không.'],hoi:'Điền chỗ trống trong **mẹo**.',opts:['A','0','B'],sai:['','Không phải.','Không phải.'],khen:'Nhớ nhé! Mẹo đã vào **Sổ tay**.',ly:QT})}];
-const KHEP=[{pha:5,f:sinhDu},{pha:5,f:sinhHet}];
-const SAO=[{pha:6,f:sinhDu},{pha:6,f:sinhTimA},{pha:6,f:sinhHet},{pha:6,f:sinhDu}];
+const KHEP=[{pha:5,f:sinhDu},{pha:5,f:sinhKhayDu}];
+const SAO=[{pha:6,f:sinhDu},{pha:6,f:sinhKhayDu},{pha:6,f:sinhHet},{pha:6,f:sinhSxDu}];
 
 /* ---------- lời Cherry hiện dần từng chữ ---------- */
 const GO={html:null,t:null,done:true,ket:null};
@@ -377,7 +399,7 @@ const TRAM=(location.hash.match(/t=([\d,]+)/)||[])[1]||'',GV=/gv=1/.test(locatio
 let S;
 function batDau(){S={q:DAY.map(x=>({...x,lai:0})).concat(KHEP.map(x=>({...x,lai:0}))),i:0,dung1:0,tong:0,quick:0,khoa:0,voi:0,sao:[],hang:[],mau:null};vao()}
 function vao(){const it=S.q[S.i];S.m={...it.f(it.lai),pha:it.pha,ten:it.ten,lai:it.lai};S.lan=0;S.done=false;S.ok=null;S.msg=null;S.shown=Date.now();
- const m=S.m;S.st={hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
+ const m=S.m;S.st={hop:0,sel:null,v:m.n?Array(m.n).fill(''):[],act:0,dat:{},xep:[],keo:null,ordT:m.the?mix(m.the.map((_,k)=>k)):null,ord:m.opts?mix(m.opts.map((_,k)=>k)):null};ve()}
 function pose(n){const s='cherry/'+n+'.webp';if(!$('#cimg').src.endsWith(s))$('#cimg').src=s}
 function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.q[k].pha===p);if(!ds.length)return 0;
   const xong=ds.filter(k=>k<S.i||(k===S.i&&S.done)).length;return Math.round(100*xong/ds.length)});
@@ -385,8 +407,10 @@ function top(){const per=PHA.map((_,p)=>{const ds=S.q.map((x,k)=>k).filter(k=>S.
  $('#bx').onclick=()=>veBanDo()}
 const xongHan=()=>S.done&&(S.ok||S.lan>=2||S.m.pha===6);
 const soNhap=s=>+(s.replace(MINUS,'-'));
-function ready(){const m=S.m,a=S.st;if(m.loai==='dien')return (!m.nhay||a.hop>=m.k)&&a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
+function ready(){const m=S.m,a=S.st;if(m.loai==='the')return true;if(m.loai==='khay')return m.the.every((_,i)=>a.dat[i]!=null);if(m.loai==='sx')return a.xep.length===m.the.length;if(m.loai==='dien')return (!m.nhay||a.hop>=m.k)&&a.v.every(x=>x!==''&&x!==MINUS);return a.sel!=null}
 function kiemTra(){const m=S.m,a=S.st;
+ if(m.loai==='khay'){const sai=m.the.map((_,i)=>i).filter(i=>a.dat[i]!==m.the[i][1]);if(!sai.length)return{ok:true};const t=m.the[sai[0]];return{ok:false,sai,msg:(m.goi&&m.goi(t[0],m.nhom[a.dat[sai[0]]],m.nhom[t[1]]))||`Thẻ **${t[0]}** chưa đúng ô.`+(m.meo?' '+m.meo:'')}}
+ if(m.loai==='sx'){let dau=0;while(dau<m.the.length&&a.xep[dau]===dau)dau++;return dau===m.the.length?{ok:true}:{ok:false,dau,msg:(m.meo?m.meo+' ':'')+`Từ thẻ thứ ${dau+1} chưa đúng thứ tự.`}}
  if(m.loai==='dien'){const l=m.kiem(a.v.map(soNhap));return l?{ok:false,msg:l}:{ok:true}}
  if(m.loai==='truc'){const x=F(a.sel,m.q);return bang(x,m.kt)?{ok:true}:{ok:false,msg:m.sai(x)}}
  if(m.loai==='chu')return a.sel===m.dung?{ok:true}:{ok:false,msg:m.sai[a.sel]};
@@ -402,6 +426,26 @@ function veTruc(m,a,d){const W=320,P=18,N=(m.hi-m.lo)*m.q,sp=(W-2*P)/N,X=n=>P+(n
  if(!d)for(let n=m.lo*m.q;n<=m.hi*m.q;n++)s+=`<rect data-n="${n}" x="${X(n)-sp/2}" y="0" width="${sp}" height="104" role="button" aria-label="${n}/${m.q}"/>`;
  s+='</svg>';const g=a.sel==null?'Chạm một vạch trên trục.':`Cậu chọn: <b>${md(vt(F(a.sel,m.q)))}</b>`;
  return `<div class="truc">${s}</div><div class="gt">${g}</div>`}
+/* keo-tha: khay (phân loại, ghép cặp) và sx (sắp xếp) */
+function theK(m,a,i,cls){return `<button class="tk${cls?' '+cls:''}" data-th="${i}">${md(m.loai==='sx'?m.the[i]:m.the[i][0])}</button>`}
+function veKhay(m,a,d,xong){const lo=i=>xong&&!S.ok?m.the[i][1]:a.dat[i],sai=(S.kq&&S.kq.sai)||[],cl=i=>d?((S.ok||xong||!sai.includes(i))?'good':'bad'):a.keo===i?'sel':'';
+ const tr=a.ordT.filter(i=>lo(i)==null).map(i=>theK(m,a,i,cl(i))).join('');
+ return `<div class="kt">${d?'':`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Kéo thẻ vào ô, hoặc chạm thẻ rồi chạm ô.</div>`}<div class="bins${m.ghep?' doc':m.nhom.length>2?' ba':''}">${m.nhom.map((t,k)=>`<div class="bin" data-bin="${k}"><div class="bin-t">${md(t)}</div>${a.ordT.filter(i=>lo(i)===k).map(i=>theK(m,a,i,cl(i))).join('')}</div>`).join('')}</div></div>`}
+function veSx(m,a,d,xong){const n=m.the.length,dau=S.kq&&S.kq.dau!=null?S.kq.dau:n,o=j=>xong&&!S.ok?j:a.xep[j];let h='<div class="kt"><div class="slots">';
+ for(let j=0;j<n;j++){const i=o(j);h+=`<div class="slot" data-slot="${j}"><span class="so2">${j+1}</span>${i==null?'':theK(m,a,i,d?((S.ok||xong||j<dau)?'good':'bad'):'')}</div>`}
+ h+='</div>';if(!d){const tr=a.ordT.filter(i=>!a.xep.includes(i)).map(i=>theK(m,a,i,'')).join('');h+=`<div class="khay2" data-khay="1">${tr||'<span class="rong2">Đã xếp hết thẻ</span>'}</div><div class="goiy2">Chạm lần lượt từng thẻ theo đúng thứ tự. Chạm thẻ đã xếp để lấy ra.</div>`}
+ return h+'</div>'}
+function ganKeo(a,M){const m=S.m;if(m.loai!=='khay'&&m.loai!=='sx')return;
+ const cham=i=>{if(m.loai==='khay')a.keo=a.keo===i?null:i;else a.xep=a.xep.includes(i)?a.xep.filter(x=>x!==i):a.xep.concat(i);ve()};
+ const tha=(i,t)=>{const b=t&&t.closest('[data-bin]'),k=t&&t.closest('[data-khay]'),sl=t&&t.closest('[data-slot]');
+  if(m.loai==='khay'){if(b)a.dat[i]=+b.dataset.bin;else if(k)delete a.dat[i];a.keo=null}
+  else{a.xep=a.xep.filter(x=>x!==i);if(sl)a.xep.splice(Math.min(+sl.dataset.slot,a.xep.length),0,i)}ve()};
+ M.querySelectorAll('[data-th]').forEach(e=>{e.onpointerdown=ev=>{const i=+e.dataset.th,x0=ev.clientX,y0=ev.clientY;let mv=false;try{e.setPointerCapture(ev.pointerId)}catch(_){}
+  e.onpointermove=q=>{const dx=q.clientX-x0,dy=q.clientY-y0;if(!mv&&Math.hypot(dx,dy)>8){mv=true;e.classList.add('keo')}if(mv)e.style.transform=`translate(${dx}px,${dy}px)`};
+  e.onpointerup=q=>{e.onpointermove=e.onpointerup=null;if(mv){e.style.visibility='hidden';const t=document.elementFromPoint(q.clientX,q.clientY);e.style.visibility='';tha(i,t)}else cham(i)};
+  e.onpointercancel=()=>{e.onpointermove=e.onpointerup=null;ve()}}});
+ if(m.loai==='khay'){M.querySelectorAll('[data-bin]').forEach(b=>b.onclick=ev=>{if(ev.target.closest('[data-th]')||a.keo==null)return;a.dat[a.keo]=+b.dataset.bin;a.keo=null;ve()});
+  const k=M.querySelector('[data-khay]');if(k)k.onclick=ev=>{if(ev.target.closest('[data-th]')||a.keo==null)return;delete a.dat[a.keo];a.keo=null;ve()}}}
 function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';if(m.hinh)h+=`<div class="hinh">${typeof m.hinh==='function'?m.hinh(d&&(S.ok||xong)):m.hinh}</div>`;
  if(m.loai==='truc')h+=veTruc(m,a,d);
  if(m.nhay)h+=veNhay(m,a,d);const chuaNhay=m.nhay&&a.hop<m.k&&!d;
@@ -412,6 +456,8 @@ function noiDung(){const m=S.m,a=S.st,d=S.done,xong=xongHan();let h='';if(m.hinh
  if(m.loai==='chu')h+=`<div class="chu${m.bai?' bai':''}">${m.chu.map((t,i)=>{let c='';if(d){if(i===m.dung&&(S.ok||xong))c='good';else if(i===a.sel)c='bad'}else if(i===a.sel)c='sel';return `<button class="${c}" data-c="${i}" ${d?'disabled':''}>${md(t)}</button>`}).join('')}</div>`;
  if(m.loai==='meo'){const k=a.sel==null?null:a.ord[a.sel];h+=`<div class="meo">${md(m.mau[0])} <u>${xong?md(m.opts[0]):k==null?'&nbsp;':md(m.opts[k])}</u> ${md(m.mau[1])}</div>`}
  if(m.loai==='chon'||m.loai==='meo')h+=`<div class="opts${m.so?' so':''}">${a.ord.map((k,i)=>{let c='';if(d){if(k===0&&(S.ok||xong))c=' good';else if(i===a.sel)c=' bad'}else if(i===a.sel)c=' sel';return `<button class="opt${c}" data-o="${i}" ${d?'disabled':''}>${md(m.opts[k])}</button>`}).join('')}</div>`;
+ if(m.loai==='the')h+=`<div class="the2"><div class="the2-t">${md(m.tieu||'Ghi nhớ')}</div><div class="the2-n">${md(m.noi)}</div>${m.hinh2?`<div class="hinh">${m.hinh2}</div>`:''}</div>`;
+ if(m.loai==='khay')h+=veKhay(m,a,d,xong);if(m.loai==='sx')h+=veSx(m,a,d,xong);
  if(m.pha===6&&!d)h+=`<p class="note">Câu lấy sao: làm một lần, không có gợi ý.</p>`;
  return h}
 function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date.now()<S.khoa,xong=xongHan();
@@ -422,7 +468,8 @@ function ve(){if(S.ket)return ketQua();top();const m=S.m,b=$('#bub'),locked=Date
  const nav=$('#nav');nav.className='nav'+(S.done?(S.ok?' ok':' no'):'');
  if(S.done)nav.innerHTML=`<button class="go" id="go">${xong?'Tiếp tục':'Thử lại'}</button>`;
  else nav.innerHTML=`<button class="go" id="go" ${!ready()||locked||!GO.done?'disabled':''} ${ready()&&!locked?'data-cho="1"':''}>${locked?'Đọc kĩ đã…':'Kiểm tra'}</button>`;
- $('#go').onclick=S.done?(xong?tiep:thuLai):kiem;gan()}
+ if(m.loai==='the'&&!S.done){nav.className='nav';nav.innerHTML=`<button class="go" id="go">Đã hiểu</button>`}
+ $('#go').onclick=m.loai==='the'&&!S.done?tiep:S.done?(xong?tiep:thuLai):kiem;gan()}
 function gan(){const a=S.st,M=$('#main');if(S.done)return;
  M.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const k=e.dataset.k,v=a.v[a.act];
   if(k==='del')a.v[a.act]=v.slice(0,-1);else if(k==='nx')a.act=(a.act+1)%S.m.n;else if(k===MINUS){if(!v)a.v[a.act]=MINUS}else if(k==='.'){if(!v.includes('.'))a.v[a.act]=(v===''||v===MINUS?v+'0':v)+'.'}else if(v.replace(MINUS,'').length<(S.m.phay?8:5))a.v[a.act]=(v==='0'?'':v===MINUS+'0'?MINUS:v)+k;ve()});
@@ -430,8 +477,8 @@ function gan(){const a=S.st,M=$('#main');if(S.done)return;
  const nh=$('#nh');if(nh)nh.onclick=()=>{if(a.hop<S.m.k){a.hop++;ve();if(a.hop===S.m.k){const M=$('#main');M.scrollTo({top:M.scrollHeight,behavior:'smooth'})}}};
  M.querySelectorAll('[data-n]').forEach(e=>e.addEventListener('click',()=>{a.sel=+e.dataset.n;ve()}));
  M.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.o;ve()});
- M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()})}
-function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.shown;S.done=true;S.ok=kq.ok;S.lan++;
+ M.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{a.sel=+e.dataset.c;ve()});ganKeo(a,M)}
+function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.shown;S.kq=kq;S.done=true;S.ok=kq.ok;S.lan++;
  if(S.lan===1){S.tong++;if(kq.ok)S.dung1++}
  if(m.pha===6)S.sao.push(kq.ok);
  if(!kq.ok){S.msg=kq.msg;if(dt<4000){if(++S.quick>=3){S.quick=0;S.voi++;S.cham=true}}else S.quick=0}else S.quick=0;
@@ -439,7 +486,7 @@ function kiem(){if(!ready())return;const m=S.m,kq=kiemTra(),dt=Date.now()-S.show
  if(!kq.ok&&S.lan>=2&&m.pha<6&&!S.q[S.i].lai)S.q.push({...S.q[S.i],lai:1});
  ve()}
 function thuLai(){const a=S.st,m=S.m;S.done=false;S.ok=null;S.shown=Date.now();
- if(m.loai==='dien'){a.v=a.v.map(()=>'');a.act=0}else a.sel=null;
+ if(m.loai==='dien'){a.v=a.v.map(()=>'');a.act=0}else if(m.loai==='khay'){(S.kq&&S.kq.sai||[]).forEach(i=>delete a.dat[i]);a.keo=null}else if(m.loai==='sx'){a.xep=a.xep.slice(0,S.kq&&S.kq.dau||0)}else a.sel=null;
  if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}ve()}
 function tiep(){if(S.cham){S.cham=false;S.khoa=Date.now()+3000;setTimeout(ve,3050)}
  S.i++;if(S.i===S.q.length){if(!S.vaoSao){S.vaoSao=1;return moSao()}S.ket=1;return ve()}vao()}

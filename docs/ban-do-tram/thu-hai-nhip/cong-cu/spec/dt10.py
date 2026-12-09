@@ -1,0 +1,7 @@
+them=r"""const sinhGhepTich=()=>{const P=mix([['2x · 3x','6x²'],['x · x³','x⁴'],['−x² · 4x','−4x³'],['3 · 5x²','15x²'],['−2x · (−x)','2x²'],['x² · x²','x⁴']]),Q=[];P.forEach(p=>{if(Q.length<3&&!Q.some(q=>q[1]===p[1]))Q.push(p)});const B=mix(Q.map(p=>p[1]));
+ return{loai:'khay',ghep:1,hoi:'Kéo mỗi tích tới kết quả đúng.',nhom:B,the:Q.map(p=>[p[0],B.indexOf(p[1])]),meo:'Nhân hệ số với hệ số; x nhân x thì **cộng số mũ**.',khen:'Đúng hết!',ly:QT}};
+const sinhSxNhan=()=>({loai:'sx',hoi:'Tính 2x(x + 5). Sắp xếp các bước đúng thứ tự.',the:['Nhân 2x với x được 2x²','Nhân 2x với 5 được 10x','Cộng hai tích: 2x² + 10x'],meo:'Nhân lần lượt với từng hạng tử trong ngoặc, rồi cộng lại.',khen:'Đúng thứ tự!',ly:QT});
+"""
+re0="{pha:0,f:()=>({loai:'meo',mau:['x² · x³ = ',''],hoi:'Nhớ lại. Chọn để điền chỗ trống.',opts:['x⁵','x⁶','2x⁵'],sai:['','Nhân lũy thừa cùng cơ số thì **cộng** số mũ, không nhân.','Hệ số vẫn là 1 · 1 = 1.'],khen:'Đúng!',ly:'x² · x³ = x²⁺³ = x⁵.'})}"
+the="{pha:2,f:()=>({loai:'the',tieu:'Nhân đơn thức với đa thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Nhân đơn thức với **từng hạng tử** trong ngoặc, rồi cộng các tích.\\n• Nhân hai lũy thừa của x: **cộng số mũ**, xᵐ · xⁿ = xᵐ⁺ⁿ.\\n• Chẳng hạn: 3x(x − 4) = 3x · x − 3x · 4 = 3x² − 12x.'})}"
+lam('dt10',them,[re0,1,2,3,the,4,'{pha:3,f:sinhGhepTich}',5,6,7,'{pha:4,f:sinhSxNhan}',8,9],'{pha:5,f:sinhNhan},{pha:5,f:sinhGhepTich}','{pha:6,f:sinhNhan},{pha:6,f:sinhGhepTich},{pha:6,f:sinhMu},{pha:6,f:sinhSxNhan}')

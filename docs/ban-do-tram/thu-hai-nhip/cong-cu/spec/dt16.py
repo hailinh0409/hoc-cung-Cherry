@@ -1,0 +1,6 @@
+them=r"""const sinhKhayDu=()=>{const D=[['3',0],['−5',0],['0',0],['7',0],['3x + 1',1],['x²',1],['2x − 4',1],['x − 9',1]];
+ return{loai:'khay',hoi:'Chia cho **x − 2** (bậc 1). Phần còn lại nào đã là **dư** (dừng được), phần nào phải chia tiếp? Kéo vào đúng ô.',nhom:['Đã là dư, dừng','Chưa, chia tiếp'],the:mix(mix(D.slice(0,4)).slice(0,3).concat(mix(D.slice(4)).slice(0,3))),meo:'Dư phải có bậc **nhỏ hơn** bậc của x − 2. Bậc nhỏ hơn 1 nghĩa là chỉ còn số.',khen:'Đúng hết!',ly:QT}};
+const sinhSxDu=()=>({loai:'sx',hoi:'Chia (x² + 4x + 7) cho (x + 1). Sắp xếp các bước đúng thứ tự.',the:['x² : x = x, trừ x(x + 1) còn 3x + 7','3x : x = 3, trừ 3(x + 1) còn 4','4 có bậc nhỏ hơn x + 1 nên dừng','Thương x + 3, dư 4'],meo:'Chia tới khi phần còn lại có bậc nhỏ hơn đa thức chia.',khen:'Đúng thứ tự! Kiểm tra: (x + 1)(x + 3) + 4 = x² + 4x + 7.',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Thương và dư',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Chia A cho B được thương Q, dư R: **A = B · Q + R**.\\n• Dừng chia khi R = 0 hoặc **bậc của R nhỏ hơn bậc của B**.\\n• R = 0: A **chia hết** cho B.\\n• Giống số: 17 = 5 · 3 + 2.'})}"
+lam('dt16',them,[0,1,2,3,the,4,'{pha:3,f:sinhKhayDu}',5,6,'{pha:4,f:sinhSxDu}',7,8,9],'{pha:5,f:sinhDu},{pha:5,f:sinhKhayDu}','{pha:6,f:sinhDu},{pha:6,f:sinhKhayDu},{pha:6,f:sinhHet},{pha:6,f:sinhSxDu}')

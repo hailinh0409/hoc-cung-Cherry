@@ -1,0 +1,6 @@
+them=r"""const sinhGhepBo=()=>{const P=mix([['−(x − 3)','−x + 3'],['−(2x + 5)','−2x − 5'],['−(−x + 4)','x − 4'],['−(3x − 1)','−3x + 1'],['−(x² + x)','−x² − x'],['−(−2x − 7)','2x + 7']]).slice(0,3),B=mix(P.map(p=>p[1]));
+ return{loai:'khay',ghep:1,hoi:'Bỏ ngoặc. Kéo mỗi biểu thức tới kết quả đúng.',nhom:B,the:P.map(p=>[p[0],B.indexOf(p[1])]),meo:'Dấu trừ trước ngoặc: đổi dấu **mọi** hạng tử bên trong.',khen:'Đúng hết!',ly:QT}};
+const sinhSxTru=()=>({loai:'sx',hoi:'Tính P − Q. Sắp xếp các bước đúng thứ tự.',the:['Viết P − (Q), để Q trong ngoặc','Bỏ ngoặc: đổi dấu mọi hạng tử của Q','Nhóm các hạng tử cùng bậc','Cộng hệ số từng nhóm để thu gọn'],meo:'Có ngoặc trước, bỏ ngoặc rồi mới nhóm.',khen:'Đúng thứ tự!',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Trừ hai đa thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'• P − Q: viết Q trong ngoặc, trước ngoặc là dấu trừ.\\n• Bỏ ngoặc: **đổi dấu mọi hạng tử** trong ngoặc.\\n• Rồi thu gọn các hạng tử cùng bậc.\\n• Chẳng hạn: (5x + 2) − (x − 1) = 5x + 2 − x + 1 = 4x + 3.'})}"
+lam('dt8',them,[0,1,2,3,the,4,'{pha:3,f:sinhGhepBo}',5,6,'{pha:4,f:sinhSxTru}',7,8,9],'{pha:5,f:sinhTru},{pha:5,f:sinhGhepBo}','{pha:6,f:sinhTru},{pha:6,f:sinhGhepBo},{pha:6,f:sinhHS},{pha:6,f:sinhSxTru}')

@@ -1,0 +1,6 @@
+them=r"""const sinhKhayNg=()=>{const r=pick([1,2,3]),s=-pick([1,2,3]),c=nhanDa([1,-r],[1,-s]),ng=[r,s],ko=mix([0,r+1,-s+1,r+2,s-1].filter(z=>z!==r&&z!==s).filter((z,i,A)=>A.indexOf(z)===i)).slice(0,3),vs=z=>z<0?MINUS+(-z):String(z);
+ return{loai:'khay',hoi:`P(x) = ${da(c)}. Số nào là **nghiệm** của P(x)? Thay vào thử rồi kéo vào đúng ô.`,nhom:['Là nghiệm','Không là nghiệm'],the:mix(ng.map(z=>[vs(z),0]).concat(ko.map(z=>[vs(z),1]))),meo:'Thay số đó vào x. Ra 0 thì là nghiệm, khác 0 thì không.',khen:'Đúng hết!',ly:QT}};
+const sinhSxNg=()=>({loai:'sx',hoi:'Kiểm tra số a có là nghiệm của P(x) không. Sắp xếp các bước đúng thứ tự.',the:['Thay x = a vào P(x)','Tính ra giá trị P(a)','So sánh P(a) với 0','Kết luận: bằng 0 thì a là nghiệm'],meo:'Thay trước, tính sau, rồi mới so với 0.',khen:'Đúng thứ tự!',ly:QT});
+"""
+the="{pha:2,f:()=>({loai:'the',tieu:'Nghiệm của đa thức',hoi:'Đọc kĩ thẻ này nhé.',noi:'• Số a là **nghiệm** của P(x) khi **P(a) = 0**.\\n• Cách kiểm tra: thay x = a, tính P(a). Ra 0 → là nghiệm; khác 0 → không.\\n• Chẳng hạn: P(x) = x − 4 có nghiệm x = 4 vì 4 − 4 = 0.'})}"
+lam('dt7',them,[0,1,2,3,the,4,'{pha:4,f:sinhKhayNg}',5,6,7,'{pha:4,f:sinhSxNg}',8,9],'{pha:5,f:sinhKhayNg},{pha:5,f:sinhTim}','{pha:6,f:sinhKT},{pha:6,f:sinhKhayNg},{pha:6,f:sinhTim},{pha:6,f:sinhSxNg}')
