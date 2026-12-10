@@ -1533,7 +1533,7 @@ function pinForm(){overlay(`<h2>Đổi mật khẩu</h2><form id="pf" class="for
 let G=null,TM=null;
 const cur=()=>G.twin||G.qs[G.k];
 function inst(q,meta,rng){const x=instantiate(q,rng);return {...x,key:q.key,raw:q.params?q:null,...meta}}
-function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.toggle('bd-choi',mode==='man'); // màn bản đồ: chữ Nunito (client/head.html)
+function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.remove('bd-choi'); // câu hỏi trạm kĩ năng dùng LM Sans như Ôn tập, Thi đấu (thầy chốt 10/12/2026; client/head.html)
   if(qs.some(isQ2))loadQ2().catch(()=>{});
   G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};
   $('#playTheory').hidden=true;
