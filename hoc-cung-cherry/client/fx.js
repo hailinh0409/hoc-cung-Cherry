@@ -33,10 +33,7 @@ Object.assign(sfx,{
   dung:()=>{const k=amSt(Math.min(amChuoi++,8));amNote(659*k,0,.07,.15);amNote(988*k,.075,.12,.15)}, // đúng: cao dần theo chuỗi
   sai:()=>{amChuoi=0;amNote(392,0,.09,.07,'sine');amNote(330,.1,.14,.07,'sine')},                  // sai: trầm, mềm, chuỗi về 0
   chon:()=>sfx.cham(),tiep:()=>amNote(700,0,.035,.07,'sine',.7),
-  // Cherry "líu lo" khi bóng thoại hiện: vài âm tiết nhỏ theo số chữ (tối đa 10), không phải lời
-  noi:(txt='')=>{const w=String(txt).trim().split(/\s+/).filter(Boolean).slice(0,10);w.forEach((x,i)=>{const b=620+((x.length*37+i*53)%220),t=i*.095;
-    amNote(b,t,.045,.05,'sine',1+(i%3-1)*.12);amNoise(t,.04,b*2.2,b*1.8,.025,6)})},
-  hien:()=>sfx.noi('Chào em nhé'),
+  hien:()=>{amNote(880,0,.07,.06,'sine');amNote(1175,.08,.09,.06,'sine')}, // Cherry xuất hiện: hai nốt nhẹ (thầy bỏ tiếng líu lo 10/12/2026)
   ket0:()=>{amChuoi=0;[523,659].forEach((f,i)=>amNote(f,i*.12,.12,.09,'sine'))},
   ket:(n=2)=>{amChuoi=0;sfx.luot();[0,1].slice(0,Math.max(1,Math.min(2,+n||2))).forEach(i=>setTimeout(()=>sfx.sao(i),700+i*220))},
   ket3:()=>{amChuoi=0;sfx.tram()}});

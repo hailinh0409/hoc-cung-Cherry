@@ -159,7 +159,7 @@ test('âm thanh bước không tính điểm: đi qua sfx của app (theo nút t
   for (const k of ['dung', 'sai', 'chon', 'hien', 'tiep', 'ket0', 'ket', 'ket3']) assert.match(fx, new RegExp('\\b' + k + ':\\([^)]*\\)=>'), k);
   assert.match(fx, /function tone\([^)]*\)\{if\(muted\)return;/);
   assert.match(fx, /function amC\(\)\{if\(muted\)return null;/); // bộ âm mới màn bản đồ (09/12/2026) cũng theo nút tắt âm
-  for (const k of ['noi', 'dung', 'sai', 'luot', 'tram', 'sao', 'vang']) assert.match(fx, new RegExp('\\b' + k + ':\\('), k);
+  for (const k of ['dung', 'sai', 'luot', 'tram', 'sao', 'vang']) assert.match(fx, new RegExp('\\b' + k + ':\\('), k);
   const lesson = readFileSync(new URL('../client/lesson.js', import.meta.url), 'utf8');
   assert.match(lesson, /sfx:typeof sfx==='object'\?sfx:null/);
   const chat = readFileSync(new URL('../client/chat.js', import.meta.url), 'utf8');

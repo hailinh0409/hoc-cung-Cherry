@@ -292,7 +292,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     const av=d.querySelector('.bt-av'),bs=d.querySelector('.bt-bs'),body=d.querySelector('.bt-body');
     for(const [e,h] of s.noi||[]){if(dead)return;av.src=face(e);
       const b=document.createElement('div');b.className='bt-bub dots';b.innerHTML='<i></i><i></i><i></i>';bs.appendChild(b);
-      await sleep(NL?250:Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);am('noi',btTxt(h));await sleep(NL?80:200)}
+      await sleep(NL?250:Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);await sleep(NL?80:200)}
     if(dead)return;
     const B=s.lam||{loai:'the'};
     if(B.loai==='xong'){xong(body,B);return}

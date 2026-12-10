@@ -1085,7 +1085,6 @@ export function renderChatLesson(root, topic, options = {}) {
       return added;
     };
     const loi = put(sayIn, say.map(s => `<p>${s}</p>`).join(''));
-    if (loi.length && say.length) am('noi', sayIn.textContent); // Cherry "líu lo" khi bóng thoại đổi lời (client/fx.js)
     const added = [loi, put(stage, photo && fig ? photo.replace('class="chat-photo"', 'class="chat-photo nho"') + fig : photo + fig), put(cardsBox, cards.join('')),
       put(bodyBox, body.map(el => el.outerHTML).join('')), put(fbBox, fb ? fb.outerHTML : '')].flat();
     sayIn.parentNode.toggleAttribute('data-trong', !say.length); // không lời: giữ chỗ bong bóng để Cherry không xê dịch
