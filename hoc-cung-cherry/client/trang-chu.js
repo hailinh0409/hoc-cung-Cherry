@@ -81,7 +81,7 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m],K='b';let html='',cur
           o+=`<button type="button" class="tc-o ${s}" data-o="${esc(t.id)}:${i}" aria-label="${TR?'Trạm':'Màn'} ${i+1}${ten&&ten[i]?': '+esc(ten[i].name):''}"><span>${s==='lock'?lockSVG:K==='b'?++so:i+1}</span>${b>0?`<i class="tc-sao">${stars(b)}</i>`:''}</button>`}
         if(K==='a')o+=`<button type="button" class="tc-o ruong" data-ru="${esc(t.id)}" aria-label="Rương bài">${chestSVG(topicDone(t),40)}</button>`}
       else if(t)o=`<button type="button" class="tc-o ly" data-ly="${esc(t.id)}" aria-label="Lý thuyết ${esc(t.title)}">${bookSVG}</button>`;
-      else{const KH=K==='b'&&GV()&&L.id?[]:khungOf(L)||[0];o=KH.map((k,i)=>`<button type="button" class="tc-o cho" data-cho="${esc(L.id||'')}" aria-label="Trạm ${i+1} (đang soạn)"><span>${i+1}</span></button>`).join('')+(GV()&&L.id?`<button type="button" class="tc-o dan" data-dan="${esc(L.id)}" aria-label="Dán bài">+</button>`:'')}
+      else{const KH=K==='b'&&GV()&&L.id?[]:khungOf(L)||[0];o=KH.map((k,i)=>`<button type="button" class="tc-o cho" data-cho="${esc(L.id||'')}" aria-label="Trạm ${i+1} (đang soạn)"><span>${i+1}</span></button>`).join('')+(GV()&&L.id?`<button type="button" class="tc-o dan" data-dan="${esc(L.id)}" aria-label="Dán bài mới">+</button>`:'')}
       const a=t&&asgFor(t),as=a&&asgStatus(a,myPt);
       if(K==='b'){html+=o;continue}
       html+=`<div class="tc-bai"><div class="tc-bt"><span>${esc(L.lt?L.title:L.title||t&&t.title||'')}</span>${t&&t.status!=='giao'?'<em class="tc-tag">Bản thử</em>':t&&window.banThuTrung&&banThuTrung(t)&&window.thayDuoc&&thayDuoc(t)?'<em class="tc-tag">Bản trùng</em>':''}${a&&!as.complete?`<em class="tc-tag giao${as.overdue?' tre':''}">Thầy giao</em>`:''}</div><div class="tc-row">${o}</div></div>`}
@@ -112,7 +112,7 @@ function tcHop(t,i,ts){const TR=hasTram(t),L=lessonOf(t),ten=TR?(tramTen(t)[i]||
   const J=$('#journey');let h=$('#tcHop');if(h)h.remove();h=document.createElement('div');h.id='tcHop';h.className='tc-hop';
   h.innerHTML=`<div class="tc-hc" style="--c:${TC_MACH[tcMach(L&&L.ch)].c};--d:${TC_MACH[tcMach(L&&L.ch)].d}"><button type="button" class="jx" data-hx aria-label="Đóng">×</button>
     <p class="tc-hk2">${L&&L.title?esc(L.title)+' · ':''}${TR?'Trạm':'Màn'} ${i+1}/${nMan(t)}</p><h2>${esc(ten||'')}</h2><div class="tc-hs">${stars(b)}</div>
-    <button type="button" class="btn" id="tcVao">Vào học</button>${GV()?`<button type="button" class="tc-sua" id="tcSua">Sửa câu hỏi${t.status!=='giao'?' · bản thử':''}</button>`:''}</div>`;
+    <button type="button" class="btn" id="tcVao">Vào học</button>${GV()?`<button type="button" class="tc-sua" id="tcSua">✎ Sửa bài · Dán bản mới${t.status!=='giao'?' (bản thử)':''}</button>`:''}</div>`;
   J.appendChild(h);bkChan();
   const dong=()=>{const x=$('#tcHop');if(x)x.remove()};
   h.onclick=e=>{if(e.target===h){sfx.tap();dong()}};h.querySelector('[data-hx]').onclick=()=>{sfx.tap();dong()};

@@ -34,6 +34,9 @@ Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`
 - Phông Baloo 2 cho Trang chủ, hộp ô và thanh dưới (thầy chốt 10/12: giao diện Baloo 2, chỉ câu hỏi LM Sans; phần còn lại của app đổi ở luồng khác).
 - Ảnh: /mnt/project-files/trang-chu-luoi/lien-mach-*.png.
 
+## Lối dán bài trên Trang chủ (nhánh claude/trang-chu-dan-bai, 10/12)
+- Thầy hỏi dán bài luyện theo trạm ở đâu khi lưới không còn tên bài. Lối vẫn có: bấm một ô bất kì của bài → hộp giữa màn → nút đổi tên thành "✎ Sửa bài · Dán bản mới" → bảng cài đặt bài có "Dán bản mới (thay bài đang học)". Bài chưa có nội dung: ô "+" nét đứt vàng → Dán bài mới.
+
 ## Việc tiếp theo
 - Thầy duyệt trên điện thoại (tài khoản giáo viên). Khi chốt cho học sinh: bỏ điều kiện `GV()` trong `gnavOn` và `trangChu`, chuyển hai file sang gói chung của app (app.html đang sát trần ~999/1006 KB: nên tách thành file tải khi cần như `public/luyen-tap.js`, không nhét vào app.html), trang Nhiệm vụ của học sinh thêm thẻ Thử thách cả khối (đã có sẵn nhánh `mine`).
 - Có thể bỏ bản đồ cũ (`journey` phần vẽ đảo, `tramRows`, `planRows`) sau khi học sinh chuyển hẳn.
