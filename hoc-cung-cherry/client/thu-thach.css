@@ -36,30 +36,28 @@
 /* Nối nhanh */
 .ttnoi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ttcot{display:grid;gap:10px}
-.ttthe{min-height:82px;padding:6px;border-radius:18px;background:var(--card);color:var(--cink);font:800 22px Nunito,sans-serif;box-shadow:inset 0 -6px 0 #c9d6da;transition:transform .12s,opacity .2s}
+.ttthe{min-height:82px;padding:6px;border-radius:18px;background:var(--card);color:var(--cink);font:400 21px "LM Sans",system-ui,sans-serif;box-shadow:inset 0 -6px 0 #c9d6da;overflow:hidden;transition:transform .12s,opacity .2s}
 #ttR .ttthe{background:#e8f4ff;box-shadow:inset 0 -6px 0 #b6d3ea}
 .ttthe.on{background:var(--sun);box-shadow:inset 0 -6px 0 #d6a90b,0 0 0 4px #ffd23f66}
 .ttthe.di{opacity:0;transform:scale(.7)}.ttthe.vao{animation:ttpop .3s}
-/* Nhẩm chớp */
-.ttcau{min-height:110px;display:grid;place-items:center;padding:10px;border-radius:22px;background:var(--card);color:var(--cink);font:900 38px/1.2 Nunito,sans-serif;text-align:center}
-.ttcau small{font:700 18px Nunito,sans-serif;color:#6b878d}
-.ttgo{height:58px;display:grid;place-items:center;border-radius:18px;background:#10343c;color:var(--sun);font:900 32px Nunito,sans-serif;box-shadow:inset 0 0 0 3px #ffd23f55}
-.ttgo .ph{font:600 16px "Be Vietnam Pro",sans-serif;color:#ffffff66}
-.ttphim{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
-.ttphim button{height:56px;border-radius:16px;background:#ffffff1f;color:#fff;font:900 24px Nunito,sans-serif;box-shadow:inset 0 -4px 0 #0004}
-.ttphim button:active{transform:translateY(2px)}
-.ttphim .ttok2{grid-column:span 4;background:var(--sun);color:#3a2a00;box-shadow:inset 0 -5px 0 #d6a90b}
+/* Nhẩm chớp: chọn 1 trong 4 */
+.ttcau{min-height:130px;display:grid;place-items:center;padding:12px;border-radius:22px;background:var(--card);color:var(--cink);font:400 30px/1.3 "LM Sans",system-ui,sans-serif;text-align:center;box-shadow:inset 0 -8px 0 #c9d6da}
+.ttcau>span{display:block;max-width:100%;overflow:hidden}.ttcau.vao{animation:ttpop .3s}
+.ttchon{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.ttchon button{min-height:76px;padding:6px;border-radius:18px;background:#fffaf2;color:#12313a;font:400 26px "LM Sans",system-ui,sans-serif;box-shadow:inset 0 -6px 0 #e3cbbf;overflow:hidden}
+.ttchon button>span{display:block;max-width:100%;overflow:hidden}
+.ttchon button:active{transform:translateY(2px)}.ttchon button.sai{background:#ffd9d9;box-shadow:inset 0 -6px 0 #e9a0a0;opacity:.7}
 /* Phán quyết */
-.ttmd{flex:1;min-height:200px;display:grid;place-items:center;padding:18px;border-radius:26px;background:var(--card);color:var(--cink);font:800 26px/1.4 Nunito,sans-serif;text-align:center;box-shadow:inset 0 -8px 0 #c9d6da}
+.ttmd{flex:1;min-height:200px;display:grid;place-items:center;padding:18px;border-radius:26px;background:var(--card);color:var(--cink);font:400 24px/1.45 "LM Sans",system-ui,sans-serif;text-align:center;box-shadow:inset 0 -8px 0 #c9d6da}
+.ttmd>div{max-width:100%;overflow:hidden}
 .ttmd.vao{animation:ttpop .3s}
 .ttds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ttds button{height:72px;border-radius:20px;color:#fff;font:800 26px "Baloo 2",sans-serif}
 .ttsai{background:var(--bad);box-shadow:inset 0 -6px 0 #c23847}.ttdung{background:var(--ok);box-shadow:inset 0 -6px 0 #1fa86b}
-/* phân số, căn, luỹ thừa trong thẻ */
-.ttf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 2px}
-.ttf b{font:inherit;font-size:.82em;border-bottom:2px solid currentColor;padding:0 3px}.ttf i{font-style:normal;font-size:.82em}
-.ttc{white-space:nowrap}.ttc>span{border-top:2px solid currentColor;padding:0 2px}.ttc sup{font-size:.55em;margin-right:-4px}
-.ttsan sup{font-size:.6em}
+/* công thức: bộ công thức chung; .ttcho = đang vẽ (ẩn để không thấy chữ TeX thô) */
+.ttthe>span{display:block;max-width:100%;overflow:hidden;white-space:nowrap}
+.ttcho{visibility:hidden}
+#ttKho{position:fixed;left:-9999px;top:0;width:600px;visibility:hidden;pointer-events:none}
 /* kết quả */
 .ttket small{font:800 15px Nunito,sans-serif;color:#6b878d}.ttso{font:900 84px/1 "Baloo 2",sans-serif;color:var(--d)}
 .ttket p{margin:0;font-weight:700}.ttq{display:flex;align-items:center;gap:6px;font:900 22px Nunito,sans-serif;color:#9a5d00}.ttq small{font:600 12px Nunito,sans-serif;color:#6b878d}

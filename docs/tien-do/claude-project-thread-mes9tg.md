@@ -1,8 +1,8 @@
 # Tiến độ: Thử thách 60 giây (trò chơi tốc độ) trong trang Thi đấu
 
-- Nhánh: `claude/project-thread-mes9tg` · PR: #168 (nháp)
+- Nhánh: `claude/project-thread-mes9tg` · PR: #168 (đã gộp 10/12), đợt 2: PR mới (góp ý của thầy 10/12)
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
-- Trạng thái: bản thử xong, chờ thầy duyệt
+- Trạng thái: đợt 2 xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Mã chính ở `hoc-cung-cherry/client/thu-thach.js` + `thu-thach.css`, ghép vào `public/gv.js` (chỉ giáo viên tải) qua `scripts/gv-nguon.mjs`.
@@ -43,3 +43,13 @@ Chờ thầy chơi thử và duyệt. Khi thầy chốt cho học sinh: đổi `
 
 ## Cách kiểm tra
 `npm test`, `npm run build:cf`, `npx wrangler dev`, đăng nhập thaylinh/matkhau123 → Thi đấu.
+
+## Đợt 2 (thầy góp ý 10/12 sau khi gộp #168)
+Thầy: "Nhẩm chớp không phù hợp vì học sinh phải bấm"; "chơi đi chơi lại cũng không có lặp câu để thuộc"; "Dấu căn rất xấu";
+"cũng cần có giới hạn giống như thi đấu, học tới đâu thì bài tới đó, không để quá chương trình".
+- [x] Nhẩm chớp: chọn 1 trong 4 đáp án (thầy chọn trên thẻ); đáp án nhiễu từ lỗi hay gặp.
+- [x] Mọi câu sinh từ mẫu có tham số (bỏ câu cố định). Nối nhanh ghép biểu thức ↔ biểu thức. Câu sai của Phán quyết từ lỗi hay gặp.
+- [x] Máy nhớ 300 câu gần nhất (localStorage `tt-gap-<id>`), không ra lại. Đo (/tmp, mô phỏng 5 lượt × 20 câu): lượt 6 lặp 0% mọi khối, mọi mốc; mỗi trò mỗi khối ≥1.300 câu khác nhau. Bản #168 lặp 17–81%.
+- [x] Công thức vẽ bằng bộ công thức chung (MathJax nhẹ, ct-gia.js), vẽ trước câu sắp ra (#ttKho), thu nhỏ khi rộng hơn thẻ. ~45 KB /api/ct cho 3 lượt.
+- [x] Học tới đâu câu tới đó: mỗi mẫu gắn chương SGK `[c, f]`; mốc = mocOf(khối) như Thi đấu (0 = không giới hạn). Khối đang học còn < 3 mẫu hợp lệ thì thêm mẫu khối dưới.
+- Cách kiểm: `node /tmp/tt/lap2.js 0,1,2,3,6` (bản chép trong mô tả PR).
