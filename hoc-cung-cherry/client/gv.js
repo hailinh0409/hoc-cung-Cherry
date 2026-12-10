@@ -21,6 +21,21 @@ function pasteNew(L){const k=curK,name=L.lt?lessonName(L):L.title;
       closeOvl();sfx.ok();toast(`Đã tạo bài nháp: ${nq} câu${P.theory||P.chat?' + lý thuyết':''}${nf?` · ${nf} hình đang chờ dịch`:''}.`);journey()}
     catch(e){$('#pnS').disabled=false;er(esc(e&&e.message||'Lỗi kết nối'))}}}
 
+/* Bản thử cho bài đã có chủ đề đang giao: nháp cùng bài, chỉ giáo viên thấy; chốt thì bấm "Cho học sinh dùng bản này" */
+function pasteThu(t){overlay(`<h2 style="font-size:24px">Dán bản thử</h2><p class="tnote">${esc(t.title)} · Khối ${t.khoi}<br>Dán toàn bộ LaTeX của bản mới. Bản thử chỉ thầy thấy, nằm cạnh bài đang giao; học sinh vẫn học bản cũ đến khi thầy bấm <b>Cho học sinh dùng bản này</b>.</p>
+    <textarea class="code" id="pn" spellcheck="false" placeholder="\\chude{...}"></textarea><div id="pnErr"></div>
+    <button class="btn" id="pnS">Kiểm tra và tạo bản thử</button><button class="btn alt" id="pnC">Hủy</button>`);
+  $('#pnC').onclick=closeOvl;
+  $('#pnS').onclick=async()=>{let text=cleanPaste($('#pn').value);const er=m=>{$('#pnErr').innerHTML=`<div class="err">${m}</div>`};
+    if(!text)return er('Thầy dán nội dung bài vào ô trên.');
+    if(!/\\chude\s*\{/.test(text))text=`\\chude{${t.title.replace(/[{}\\]/g,'')}}\n\n`+text;
+    const P=parseTopic(text);if(P.errors.length)return er(P.errors.map(esc).join('<br>'));
+    if(!P.levels.some(l=>l.qs.length)&&!P.theory&&!P.chat)return er('Chưa thấy câu hỏi nào trong nội dung đã dán.');
+    $('#pnS').disabled=true;
+    try{await DB.collection('topics').doc().set({title:P.title||t.title,khoi:t.khoi,phan:t.phan,chuong:t.chuong,text,thutu:(t.order||0)+1,nguon:'Bản thử (giáo viên)'});
+      closeOvl();sfx.ok();toast('Đã tạo bản thử, chỉ thầy thấy.');journey()}
+    catch(e){$('#pnS').disabled=false;er(esc(e&&e.message||'Lỗi kết nối'))}}}
+
 /* ---------- giáo viên: cài đặt chủ đề / đề ---------- */
 function tOpts(t){overlay(`<h2 style="font-size:26px">${esc(t.title)}</h2><div class="form">
    <div><span class="chip ${t.status}">${({nhap:'Nháp',giao:'Đã duyệt',an:'Đã ẩn'})[t.status]}</span> <small>${t.levels.reduce((a,l)=>a+l.qs.length,0)} câu · ${t.levels.length} mức${t.nguon?' · '+esc(t.nguon):''}</small></div>
@@ -29,11 +44,12 @@ function tOpts(t){overlay(`<h2 style="font-size:26px">${esc(t.title)}</h2><div c
    ${isKho(t)||isBM(t)?`<label>Chương<select class="name" id="oCh">${chapsOf(t.khoi).filter(c=>c.ch).map(c=>`<option value="k${t.khoi}-c${c.ch.n}" ${t.chuong===`k${t.khoi}-c${c.ch.n}`?'selected':''}>Chương ${c.ch.n}. ${esc(c.ch.title)}</option>`).join('')}</select></label>`:`<label>Bài trên bản đồ<select class="name" id="oCh"><option value="">Chủ đề bổ sung (cuối bản đồ)</option>${currOf(t.khoi).filter(c=>c.ch&&!c.id).map(c=>`<optgroup label="Chương ${c.ch.n}. ${esc(c.ch.title)}">${currOf(t.khoi).filter(x=>x.id&&x.ch===c.ch).map(x=>`<option value="${x.id}" ${(t.chuong||ALIAS[t.id])===x.id?'selected':''}>${esc(x.lt?'Luyện tập chung':'Bài '+(x.sgkNum||x.num)+'. '+(x.sgk||x.title))}</option>`).join('')}</optgroup>`).join('')}</select></label>`}
    `}
    <label>Thứ tự nếu nhiều chủ đề cùng một bài<input class="name" id="oOrd" type="number" value="${t.order}"></label>
-   <button class="btn" id="oSave">Lưu</button>${t.status!=='giao'?`<button class="btn" id="oGiao" ${t.errors.length?'disabled':''}>Duyệt cho học sinh</button>`:''}${t.status!=='an'?`<button class="btn alt" id="oAn">Ẩn khỏi học sinh</button>`:''}${isDe(t)&&t.status!=='giao'?`<button class="btn alt dxoa" id="oXoa">Xóa đề</button>`:''}${thayDuoc(t)?`<button class="btn" id="oThay" ${t.errors.length?'disabled':''}>Cho học sinh dùng bản này</button>`:''}
+   <button class="btn" id="oSave">Lưu</button>${t.status!=='giao'?`<button class="btn" id="oGiao" ${t.errors.length?'disabled':''}>Duyệt cho học sinh</button>`:''}${t.status!=='an'?`<button class="btn alt" id="oAn">Ẩn khỏi học sinh</button>`:''}${isDe(t)&&t.status!=='giao'?`<button class="btn alt dxoa" id="oXoa">Xóa đề</button>`:''}${t.status==='giao'&&t.chuong&&!isDe(t)&&!isKho(t)&&!isBM(t)?`<button class="btn alt" id="oThu">Dán bản thử (chỉ thầy thấy)</button>`:''}${thayDuoc(t)?`<button class="btn" id="oThay" ${t.errors.length?'disabled':''}>Cho học sinh dùng bản này</button>`:''}
    <button class="btn" id="oQ">Sửa câu hỏi</button><button class="btn alt" id="oC">Đóng</button></div>`);
   const up=async v=>{try{const r=await DB.doc('topics/'+t.id).update({...v,capnhat:new Date().toISOString()});if(r&&r.updated_at)t.upd=r.updated_at;sfx.ok();closeOvl()}catch(e){msgBox('Chưa lưu được',esc(e&&e.message||'Lỗi kết nối'))}};
   $('#oSave').onclick=()=>up({...($('#oPh')?{phan:$('#oPh').value,chuong:$('#oCh').value}:{}),thutu:Number($('#oOrd').value)||0});
   $('#oGiao')&&($('#oGiao').onclick=()=>up({trangthai:'giao'}));$('#oAn')&&($('#oAn').onclick=()=>up({trangthai:'an'}));$('#oC').onclick=closeOvl;$('#oQ').onclick=()=>{closeOvl();qedit(t)};
+  $('#oThu')&&($('#oThu').onclick=()=>{closeOvl();pasteThu(t)});
   // Bản thử (nháp cùng bài với chủ đề đang giao): thay nội dung bản đang giao, giữ tiến độ học sinh (máy chủ: action 'thay')
   $('#oThay')&&($('#oThay').onclick=()=>{overlay(`<h2>Cho học sinh dùng bản này?</h2><p>Nội dung <b>${esc(t.title)}</b> sẽ thay bản học sinh đang học ở bài này. Tiến độ của học sinh giữ nguyên theo số trạm. Bản cũ được lưu lại, thầy hoàn tác được ở Sửa câu hỏi của bài đó.</p><button class="btn" id="tYes">Thay cho học sinh</button><button class="btn alt" id="tNo">Thôi</button>`);
     $('#tNo').onclick=closeOvl;$('#tYes').onclick=async()=>{try{await DB.doc('topics/'+t.id).update({action:'thay'});const k=TOPICS.indexOf(t);if(k>=0)TOPICS.splice(k,1);sfx.ok();closeOvl();toast('Đã thay. Học sinh thấy bản mới khi mở lại app.');journey()}catch(e){msgBox('Chưa thay được',esc(e&&e.message||'Lỗi kết nối'))}}});

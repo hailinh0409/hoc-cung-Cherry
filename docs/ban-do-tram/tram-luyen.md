@@ -93,7 +93,7 @@ Chưa làm: **chọn trên hình** (chạm vào điểm/cạnh trên hình vẽ)
 
 ## 3. Đưa lên app: chỉ thầy thấy, chốt rồi mới cho học sinh
 
-1. Trên bản đồ, tài khoản giáo viên bấm **Dán bài mới**, dán cả file `.tex` của bài (cùng mã bài, vd `k7-b13`). Bài vào trạng thái nháp, hiện cạnh bản đang giao với nhãn "Bản thử · chỉ thầy thấy". Học sinh không thấy.
+1. Trên bản đồ, tài khoản giáo viên bấm biển "Mục tiêu" của bài → **Cài đặt & sửa câu hỏi** → **Dán bản thử (chỉ thầy thấy)**, dán cả file `.tex`. Bản thử là nháp cùng mã bài, hiện cạnh bản đang giao với nhãn "Bản thử · chỉ thầy thấy". Học sinh không thấy. (Bài chưa có chủ đề nào thì dùng nút **+ Dán bài** trên chặng xám.)
 2. Thầy chơi thử từng trạm, sửa nếu cần.
 3. Khi chốt: mở tuỳ chọn của bản thử, bấm **Cho học sinh dùng bản này**. Nội dung bản thử thay vào bài đang giao (giữ nguyên bài, tiến độ của học sinh theo thứ tự trạm), bản cũ được lưu ở cột `ban_truoc` để khôi phục; bản thử và bài giao của nó bị xoá.
    Nút chỉ hiện khi đúng một bài đang giao có cùng mã bài và cùng khối, và bản thử không có lỗi cú pháp.
