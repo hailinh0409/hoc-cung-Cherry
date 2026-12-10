@@ -19,7 +19,7 @@ const TG_CSS = `
 .tg2-t.an{visibility:hidden}
 .tg2-t em{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:#ffd23f;color:#3a2a00;font:900 13px/24px "Nunito",sans-serif;font-style:normal}
 .tg2-kq{background:#fffaf2;color:#173b43;border-radius:18px;padding:8px 12px;text-align:center;box-shadow:inset 0 -5px 0 #d9cdb3}
-.tg2-kq small{display:block;font:700 12.5px "Be Vietnam Pro",system-ui,sans-serif;color:#6b878d}
+.tg2-kq small{display:block;font:700 12.5px "Nunito",system-ui,sans-serif;color:#6b878d}
 .tg2-kq .ctq{font-size:24px}`;
 
 // Viết một đơn thức từ hệ số và phần biến: 1·x²y → x^2y, −1·x²y → -x^2y, phần biến rỗng → số
