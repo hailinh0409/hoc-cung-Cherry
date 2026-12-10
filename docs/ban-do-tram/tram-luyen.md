@@ -36,6 +36,7 @@ Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chươ
 
 - Đúng một khối, đứng **cuối bài**, sau các trạm kĩ năng (bộ đọc báo lỗi nếu sai chỗ). Không cần `\muctieu`, `\yccd`, `\kinang`.
 - 6–8 câu **trộn các trạm của bài** (xen kẽ, không theo thứ tự trạm) và câu vận dụng: bài toán thực tế, câu tìm tham số khó.
+- **Bài cuối của chủ đề không cần `\ruong`** (thầy chốt 10/12/2026): rương to Ôn chủ đề ở cuối chủ đề đã trộn cả bài này. Nếu bài cuối lỡ có `\ruong`, Trang chủ vẽ nó thành chính rương to cuối chủ đề, không vẽ thêm rương nhỏ.
 - Trên app ô trạm này vẽ hình rương (bản đồ và Trang chủ lưới); rương thưởng cuối bài mở khi qua hết các trạm kể cả rương trộn.
 - Cách chia trạm của bài: [khung-tram/README.md](khung-tram/README.md) mục "Luật chia trạm".
 
