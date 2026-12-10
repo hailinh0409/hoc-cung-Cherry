@@ -1537,7 +1537,7 @@ function pinForm(){overlay(`<h2>Đổi mật khẩu</h2><form id="pf" class="for
 let G=null,TM=null;
 const cur=()=>G.twin||G.qs[G.k];
 function inst(q,meta,rng){const x=instantiate(q,rng);return {...x,key:q.key,raw:q.params?q:null,...meta}}
-function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.remove('bd-choi'); // câu hỏi trạm kĩ năng dùng LM Sans như Ôn tập, Thi đấu (thầy chốt 10/12/2026; client/head.html)
+function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.remove('bd-choi');$('#play').classList.toggle('sang',mode==='man'); // trạm kĩ năng: nền sáng, câu hỏi nằm thẳng trên nền, chỉ phương án có ô (thầy chốt 10/12/2026) // câu hỏi trạm kĩ năng dùng LM Sans như Ôn tập, Thi đấu (thầy chốt 10/12/2026; client/head.html)
   if(qs.some(isQ2))loadQ2().catch(()=>{});
   G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};
   $('#playTheory').hidden=true;
@@ -1577,7 +1577,8 @@ function hud(){$('#progB').style.width=((G.mode==='rank'?G.qs.filter(rkDone).len
   if(G.mode==='rank')qNav();else $('#qnum').textContent=G.luyen?'':`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
   // Thi đấu: trong trận không lộ đúng/sai (điểm, chuỗi đúng chỉ hiện sau khi nộp bài)
   const RK=G.mode==='rank';$('#score').textContent=RK||G.luyen?'':G.score+' điểm';
-  $('#combo').textContent=G.luyen?(G.combo?`🔥 Chuỗi đúng ×${G.combo}`:''):!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:''}
+  // trạm luyện: không có dòng chuỗi đúng thường trực, chỉ báo một lần trên phiếu khi đạt chuỗi 3/5/10 (thầy chốt 10/12/2026)
+  $('#combo').textContent=G.luyen?'':!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:'';$('#play .meta').style.display=G.luyen?'none':''}
 /* Thi đấu (thầy dặn 03/12/2026): thanh số câu thay cho nút bỏ qua cũ. Ô vàng: đang làm; ô ✓: đã làm; ô trống: chưa làm, bấm để làm trước.
    Không lộ đúng/sai. G.qs[0..G.k-1] là các câu đã làm, G.qs[G.k] đang làm; chuyển câu = đưa câu được chọn lên vị trí G.k. */
 function qNav(){G.qs.forEach((q,i)=>{if(!q._no)q._no=i+1});const left=G.qs.filter(q=>!rkDone(q)).length;
@@ -1626,8 +1627,9 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
   const reviewButton=$('#playTheory');reviewButton.hidden=!hasTheory(reviewTopic);
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
-  const RK=G.mode==='rank',SV=RK&&q._s,saveBtn=RK?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
-  let h=`<div class="card${G.twin?' twin':''}" id="qc"><div class="ctop"><span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
+  const RK=G.mode==='rank',SV=RK&&q._s,MN=G.mode==='man',saveBtn=RK||MN?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
+  // trạm kĩ năng (MN): bỏ ô câu hỏi và nhãn loại câu; lưu câu chỉ có trên phiếu sau khi chọn đáp án ("Lưu câu này") (thầy chốt 10/12/2026)
+  let h=`<div class="card${G.twin?' twin':''}${MN?' tron':''}" id="qc"><div class="ctop">${MN&&!G.twin?'':`<span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>`}${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
     <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
