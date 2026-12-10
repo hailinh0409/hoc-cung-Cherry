@@ -1625,7 +1625,7 @@ function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k
 // Hình trong đề tự co giãn theo chỗ trống còn lại của màn (thầy chốt 10/12/2026): rộng tới hết cột đề, cao tới hết phần màn còn trống (ít nhất 30% màn), không phóng quá 3 lần cỡ gốc. Dùng chung Trạm, Ôn tập, Thi đấu.
 function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');if(!sm||!G||G.done||!st.clientHeight)return;const ims=[...sm.querySelectorAll('img.fig')].filter(i=>i.naturalWidth);if(!ims.length)return;
   const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,used=c.offsetHeight+n(cc.marginTop)+n(cc.marginBottom)-ims.reduce((s,i)=>s+i.offsetHeight,0);
-  const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/ims.length;
+  const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6-($('#stage .cbch')?76:0),st.clientHeight*.3)/ims.length;
   ims.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight;i.style.width=Math.max(40,Math.floor(Math.min(sm.clientWidth,w*3,room*w/h)))+'px'})}
 function qFitAll(){qFit();$$('#qc .stem img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
 addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
@@ -1636,9 +1636,11 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,MN=G.mode==='man',saveBtn=RK||MN?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
   // trạm kĩ năng (MN): bỏ ô câu hỏi và nhãn loại câu; lưu câu chỉ có trên phiếu sau khi chọn đáp án ("Lưu câu này") (thầy chốt 10/12/2026)
-  let h=`<div class="card${G.twin?' twin':''}${MN?' tron':''}" id="qc"><div class="ctop">${MN&&!G.twin?'':`<span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>`}${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
+  // Bản thử chỉ giáo viên (thầy hỏi 10/12/2026): trạm luyện đặt đề trong bóng chat, Cherry đứng phía trên tự to/nhỏ theo chỗ trống (.cbch, client/tram.css)
+  const BC=MN&&G.luyen&&GV();$('#play').classList.toggle('bong',!!BC);
+  let h=`${BC?`<div class="cbch"><img src="${CHERRY_IMG[['suy-nghi','chi-tay','hoi-hop','y-tuong'][G.k%4]]}" alt=""></div>`:''}<div class="card${G.twin?' twin':''}${MN?' tron':''}" id="qc"><div class="ctop">${MN&&!G.twin?'':`<span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>`}${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
-    <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
+    ${BC?'<div class="cbub">':''}<div class="stem">${tex(noiCT(q.stem))}</div>${BC?'</div>':''}<div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
   if(q.type==='extf'){G.tf=SV?SV.tf:q.items.map(()=>null);h+=`<div class="tf">${q.items.map((it,i)=>`<div class="tfrow" style="animation-delay:${.07*i}s"><div class="lbl"><b>${'abcdef'[i]})</b> ${tex(it.t)}</div><div class="tfb"><button class="t" data-i="${i}" data-v="1">Đ</button><button class="f" data-i="${i}" data-v="0">S</button></div></div>`).join('')}</div>`}
   if(q.type==='exfb'){G.typed=SV&&SV.typed||'';h+=`<div class="ansbox" id="ab">${esc(G.typed)}</div>`}
