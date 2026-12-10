@@ -123,6 +123,13 @@ const TT_CAP={
        ()=>`(\\sqrt{${x}} - \\sqrt{${y}})(\\sqrt{${x}} + \\sqrt{${y}})`,()=>`${x} - ${y}`,()=>`\\sqrt{${v*v}}`]}}]]};
 // Thầy chốt 10/12: thẻ bên phải chỉ là ĐÁP SỐ CUỐI (số, phân số tối giản, căn đã rút gọn, đa thức đã khai triển);
 // thẻ bên trái là một cách viết khác (có tham số nên không lặp). Khoá k = đáp số (bỏ tên biến: y²+7y+6 và a²+7a+6 coi là trùng), nên trên màn không có hai đáp số trùng nhau.
+// Nối nhanh không lộ cặp (lỗi thầy báo 10/12: cặp mới rơi đúng hai chỗ vừa trống nên em chỉ cần bấm hai ô mới hiện).
+// Thầy chốt: mở màn đủ 4 cặp; từ lần ghép đầu, hai ô trống nhận thẻ của HAI cặp khác nhau (lệch nhịp), nên màn luôn có
+// 3 cặp ghép được + 1 thẻ trái "đang chờ bạn" + 1 thẻ phải "đang chờ bạn". Mỗi lần ghép: ngẫu nhiên hoặc thẻ trái mới là bạn
+// của thẻ phải đang chờ (thẻ phải mới là cặp mới), hoặc ngược lại. Hai thẻ mới hiện không bao giờ ghép với nhau; không xáo lại màn.
+function ttThay(L,R,li,ri,c,c2){const co=(A,x,b)=>A.some((y,j)=>j!==b&&y.k===x.k);
+  const lo=L.find((x,j)=>j!==li&&!co(R,x,ri)),ro=R.find((x,j)=>j!==ri&&!co(L,x,li));
+  if(ro&&(!lo||Math.random()<.5)){L[li]=ro;R[ri]=c}else if(lo){R[ri]=lo;L[li]=c}else{L[li]=c;R[ri]=(c2&&c2())||c}}
 function ttCap(k,tranh){return ttMoi(()=>{const g=ttMau(TT_CAP,k);if(!g)return null;const dap=g.dap!=null?g.dap:g.cach[g.cach.length-1]();
   const trai=ttXao(g.cach.map(f=>f()).filter(x=>x&&x!==dap));if(!trai.length)return null;
   return {k:'d'+dap.replace(/(^|[^\\a-z])[a-z](?![a-z])/g,'$1X'),a:ttM(trai[0]),b:ttM(dap),id:'n'+trai[0]}},tranh)}
@@ -325,8 +332,8 @@ function ttNoi(st){const s=$('#thuthach .ttsan'),N=4,L=[],R=[];
     if(!chon||chon.ben===ben){if(chon)chon.el.classList.remove('on');chon={ben,i,el:b};b.classList.add('on');sfx.chon();return}
     const li=ben==='l'?i:chon.i,ri=ben==='r'?i:chon.i,lb=ben==='l'?b:chon.el,rb=ben==='r'?b:chon.el;chon.el.classList.remove('on');chon=null;
     if(L[li].k===R[ri].k){st.dung();lb.classList.add('di');rb.classList.add('di');L[li]=R[ri]={k:'·'};
-      setTimeout(()=>{if(st.xong)return;const c=lay();if(!c)return;L[li]=c;R[ri]=c;
-        Promise.all([ttCT(lb.firstChild,c.a),ttCT(rb.firstChild,c.b)]).then(()=>{lb.classList.remove('di');rb.classList.remove('di');lb.classList.add('vao');rb.classList.add('vao');
+      setTimeout(()=>{if(st.xong)return;const c=lay();if(!c)return;ttThay(L,R,li,ri,c,()=>lay());
+        Promise.all([ttCT(lb.firstChild,L[li].a),ttCT(rb.firstChild,R[ri].b)]).then(()=>{lb.classList.remove('di');rb.classList.remove('di');lb.classList.add('vao');rb.classList.add('vao');
         setTimeout(()=>{lb.classList.remove('vao');rb.classList.remove('vao')},300)})},220)}
     else{st.loi(lb);rb.classList.remove('ttno');void rb.offsetWidth;rb.classList.add('ttno')}}}
 

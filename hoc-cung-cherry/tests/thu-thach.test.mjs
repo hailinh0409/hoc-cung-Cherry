@@ -18,7 +18,7 @@ const ctx = {
   localStorage: { getItem: () => null, setItem: () => {} },
 };
 vm.createContext(ctx);
-vm.runInContext(code + ';globalThis.__T={ttCap,ttNham,ttPhan,moc:m=>{TT_MOC=m},quen:()=>{TT_GAP=null}};', ctx);
+vm.runInContext(code + ';globalThis.__T={ttThay,ttCap,ttNham,ttPhan,moc:m=>{TT_MOC=m},quen:()=>{TT_GAP=null}};', ctx);
 const T = ctx.__T;
 
 // TeX gọn của các mẫu → biểu thức JS. Chữ biến (x, y, t, a, b, m, n) thay bằng X.
@@ -100,4 +100,27 @@ test('Phán quyết: mệnh đề "A = B" có nhãn Đúng/Sai khớp phép tín
     }
     assert.ok(dung / n > .3 && dung / n < .7, `khối ${k} mốc ${m}: tỉ lệ Đúng ${dung}/${n}`);
   }
+});
+
+// Lỗi thầy báo 10/12: ghép xong một cặp, hai thẻ mới rơi vào đúng hai chỗ trống và luôn là một cặp, em chỉ cần bấm hai ô mới hiện.
+test('Nối nhanh: mở màn 4 cặp, sau đó hai thẻ mới hiện không bao giờ ghép với nhau, luôn còn 3 cặp ghép được', () => {
+  let id = 0; const cap = () => ({ k: 'p' + (id++) });
+  let moiDung = 0, thu = 0, toiDa = 0; const tuoi = {};
+  for (let v = 0; v < 300; v++) {
+    const L = [cap(), cap(), cap(), cap()], R = ctx.shuffle(L.slice());
+    for (let b = 0; b < 40; b++) {
+      const ghep = L.map((x, i) => [i, R.findIndex(y => y.k === x.k)]).filter(([, j]) => j >= 0);
+      assert.equal(ghep.length, b ? 3 : 4, 'mở màn 4 cặp, sau đó luôn đúng 3 cặp ghép được');
+      assert.equal(new Set(L.map(x => x.k)).size, 4); assert.equal(new Set(R.map(x => x.k)).size, 4);
+      const [li, ri] = ghep[Math.floor(Math.random() * ghep.length)];
+      L[li] = R[ri] = { k: '·' };
+      T.ttThay(L, R, li, ri, cap(), cap);
+      thu++; if (L[li].k === R[ri].k) moiDung++;
+      for (const x of [...L, ...R]) tuoi[x.k] = (tuoi[x.k] || 0) + 1;
+      const le = L.filter(x => !R.some(y => y.k === x.k)).concat(R.filter(x => !L.some(y => y.k === x.k)));
+      for (const x of le) toiDa = Math.max(toiDa, tuoi[x.k]);
+    }
+  }
+  assert.equal(moiDung, 0, `bấm hai thẻ mới hiện mà đúng ${moiDung}/${thu} lần`);
+  assert.ok(toiDa < 60, 'thẻ lẻ không nằm mãi trên màn');
 });

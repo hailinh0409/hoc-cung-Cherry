@@ -58,3 +58,4 @@ Thầy: "Nhẩm chớp không phù hợp vì học sinh phải bấm"; "chơi đ
 - Thử thách: công thức vẽ bằng phông trò chơi ngay trên máy (ttTex: phân số, căn có móc SVG, số mũ, hệ), bỏ MathJax; chữ to hơn.
 - Nối nhanh: thẻ phải chỉ là đáp số cuối; không bao giờ hai thẻ cùng giá trị trên màn. Kiểm thử tự động tests/thu-thach.test.mjs (tính số mọi câu sinh ra).
 - Thầy chốt trưa 10/12: giao diện và trò chơi toàn app dùng Baloo 2 (biến --gd trong client/head.html: "Baloo 2",Nunito — Nunito chỉ đỡ ký hiệu Baloo 2 thiếu). LM Sans vẫn chỉ cho nội dung câu hỏi (--nd-phong). Phần lý thuyết màn bản đồ (#theory) giữ Nunito qua --nd-phong.
+- Lỗi thầy báo 10/12: Nối nhanh ghép xong một cặp thì cặp mới rơi đúng hai chỗ trống, em bấm hai ô mới là đúng. Thầy chốt cách sửa: mở màn đủ 4 cặp, sau đó thả lệch nhịp (ttThay): hai thẻ mới luôn thuộc hai cặp khác nhau, màn luôn có 3 cặp ghép được + một thẻ mỗi bên "đang chờ bạn"; không xáo lại màn. Kiểm thử trong tests/thu-thach.test.mjs.
