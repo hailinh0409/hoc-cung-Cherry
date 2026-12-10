@@ -225,7 +225,9 @@ const TT_PHAN={
        return ttPick([ttMd(ttM(`\\sqrt{${p} + ${q}} = \\sqrt{${p}} + \\sqrt{${q}}`),false),ttMd(ttM(`\\sqrt{${p} \\cdot ${q}} = \\sqrt{${p}} \\cdot \\sqrt{${q}}`),true),ttMd(ttM(`\\sqrt{${p*q}} = ${Math.sqrt(p*q)}`),true),ttMd(ttM(`\\sqrt{${p+q}} = ${Math.sqrt(p)+Math.sqrt(q)}`),false)])}],
      [3,()=>{const a=ttRnd(2,9),b=ttPick([2,3,5,6,7,10,11]);return ttDS(ttM(`\\sqrt{${a*a*b}} = ${a}\\sqrt{${b}}`),ttM(`\\sqrt{${a*a*b}} = ${ttPick([`${a*a}\\sqrt{${b}}`,a===b?`${a}\\sqrt{${a+1}}`:`${b}\\sqrt{${a}}`,`${a+1}\\sqrt{${b}}`])}`))}],
      [3,()=>{const a=ttRnd(2,15);return ttDS(ttM(`\\sqrt{(-${a})^{2}} = ${a}`),ttM(`\\sqrt{(-${a})^{2}} = -${a}`))}],
-     [4,()=>{const a=ttRnd(5,85);return a===45?null:ttDS(ttM(`\\sin ${a}^\\circ = \\cos ${90-a}^\\circ`),ttM(ttPick([`\\sin ${a}^\\circ = \\cos ${a}^\\circ`,`\\sin ${a}^\\circ = \\cos ${180-a}^\\circ`])))}],
+     // lớp 9 chỉ có tỉ số lượng giác GÓC NHỌN (thầy 10/12: không ra góc tù, sin 120°… của lớp 10): mọi góc trong mẫu đều từ 5° đến 85°
+     [4,()=>{const a=ttRnd(5,85);if(a===45)return null;const [f,g]=ttPick([['sin','cos'],['cos','sin'],['tan','cot'],['cot','tan']]);
+       return ttDS(ttM(`\\${f} ${a}^\\circ = \\${g} ${90-a}^\\circ`),ttM(`\\${f} ${a}^\\circ = \\${g} ${a}^\\circ`))}],
      [2,()=>{const x=ttRnd(-9,9)||2,a=ttRnd(2,6),b=ttRnd(1,15);return ttDS(`$x = ${ttS(x)}$ là nghiệm của $${a}x - ${b} = ${ttS(a*x-b)}$`,`$x = ${ttS(-x)}$ là nghiệm của $${a}x - ${b} = ${ttS(a*x-b)}$`)}],
      [1,()=>{const x=ttRnd(-6,9),y=ttRnd(-6,9);return ttDS(`$(${x}; ${y})$ là nghiệm của hệ $\\begin{cases} x + y = ${x+y} \\\\ x - y = ${x-y} \\end{cases}$`,`$(${y}; ${x})$ là nghiệm của hệ $\\begin{cases} x + y = ${x+y} \\\\ x - y = ${x-y===0?1:x-y} \\end{cases}$`)}],
      [6,()=>{let u=ttRnd(-9,9)||3,w=ttRnd(-9,9)||-2;if(u+w===0)w++;const pt=ttDa([[1,2],[-(u+w),1],[u*w,0]],'x');return ttDS(`Phương trình $${pt} = 0$ có hai nghiệm $${ttS(u)}$ và $${ttS(w)}$`,`Phương trình $${pt} = 0$ có hai nghiệm $${ttS(-u)}$ và $${ttS(-w)}$`)}],
@@ -281,16 +283,16 @@ function ttTex(s){let i=0,out='',truoc='';// truoc: loại mảnh vừa viết (
   const nhom=()=>{let d=1,j=i;while(j<s.length&&d){if(s[j]==='\\'){j+=2;continue}if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}const t=s.slice(i,j-1);i=j;return t};
   const doi=()=>{while(s[i]===' ')i++;if(s[i]==='{'){i++;return nhom()}if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;return m[0]}return s[i++]||''};
   const viet=(h,loai)=>{out+=h;truoc=loai};
-  const dau=c=>{const mot=(c==='−'||c==='+')&&(truoc===''||truoc==='op'||truoc==='mo');viet(mot?c:`<span class="to">${c}</span>`,mot?'x':'op')};
+  const dau=c=>{const mot=(c==='−'||c==='+')&&(truoc===''||truoc==='op'||truoc==='mo');viet(mot?c:`<span class="txo">${c}</span>`,mot?'x':'op')};
   while(i<s.length){const c=s[i];
     if(c==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;const n=m[1];
-      if(n==='frac'||n==='dfrac'){const a=doi(),b=doi();viet(`<span class="tf"><span>${ttTex(a)}</span><span>${ttTex(b)}</span></span>`,'x')}
+      if(n==='frac'||n==='dfrac'){const a=doi(),b=doi();viet(`<span class="txf"><span>${ttTex(a)}</span><span>${ttTex(b)}</span></span>`,'x')}
       else if(n==='sqrt'){let k='';if(s[i]==='['){const j=s.indexOf(']',i);k=s.slice(i+1,j);i=j+1}const a=doi();
-        viet(`<span class="tr${k?' trk':''}">${TT_CANSVG}${k?`<sup>${ttEsc(k)}</sup>`:''}<span>${ttTex(a)}</span></span>`,'x')}
-      else if(n==='widehat'){viet(`<span class="th">${ttTex(doi())}</span>`,'x')}
-      else if(n==='sin'||n==='cos'||n==='tan'||n==='cot'){viet(`<span class="tn">${n}</span>`,'x')}
+        viet(`<span class="txr${k?' txrk':''}">${TT_CANSVG}${k?`<sup>${ttEsc(k)}</sup>`:''}<span>${ttTex(a)}</span></span>`,'x')}
+      else if(n==='widehat'){viet(`<span class="txh">${ttTex(doi())}</span>`,'x')}
+      else if(n==='sin'||n==='cos'||n==='tan'||n==='cot'){viet(`<span class="txn">${n}</span>`,'x')}
       else if(n==='begin'){const env=doi(),end='\\end{'+env+'}',j=s.indexOf(end,i),body=s.slice(i,j);i=j+end.length;
-        viet(`<span class="tcs"><b>{</b><span>${body.split('\\\\').map(r=>`<span>${ttTex(r.trim())}</span>`).join('')}</span></span>`,'x')}
+        viet(`<span class="txcs"><b>{</b><span>${body.split('\\\\').map(r=>`<span>${ttTex(r.trim())}</span>`).join('')}</span></span>`,'x')}
       else if(n===','||n===' '||n===';'){out+=' '}
       else if(n in TT_KH){const t=TT_KH[n];if(!t)continue;if(TT_OPS.has(t))dau(t);else viet(t,'x')}
       else viet(ttEsc(n),'x');continue}
@@ -299,7 +301,7 @@ function ttTex(s){let i=0,out='',truoc='';// truoc: loại mảnh vừa viết (
     if(c==='}'||c===' '){i++;continue}
     if(c==='-'||c==='−'){i++;dau('−');continue}
     if('+=:<>'.includes(c)){i++;dau(c);continue}
-    if(c==='|'){i++;viet('<span class="tab">|</span>',truoc===''||truoc==='op'||truoc==='mo'?'mo':'x');continue}
+    if(c==='|'){i++;viet('<span class="txab">|</span>',truoc===''||truoc==='op'||truoc==='mo'?'mo':'x');continue}
     if(c==='('||c==='['){i++;viet(c,'mo');continue}
     if(/[A-Za-z]/.test(c)){i++;viet(`<i>${c}</i>`,'x');continue}
     if(c===','){i++;viet(', ','x');continue}
@@ -307,7 +309,12 @@ function ttTex(s){let i=0,out='',truoc='';// truoc: loại mảnh vừa viết (
     i++;viet(ttEsc(c),'x')}
   return out}
 // chuỗi lẫn chữ và $…$: phần trong $ là công thức
-const ttHtml=s=>String(s).split('$').map((t,j)=>j%2?`<span class="tm">${ttTex(t)}</span>`:ttEsc(t)).join('');
+// chỗ được xuống dòng (thầy 10/12: công thức dài bị co nhỏ): trước dấu = và ⇒ ở ngoài cùng, giữa hai ngoặc )( ; còn lại không ngắt
+function ttTach(t){const o=[];let d=0,a=0;for(let i=0;i<t.length;i++){const c=t[i];
+    if(c==='{')d++;else if(c==='}')d--;else if(t.startsWith('\\begin',i))d++;else if(t.startsWith('\\end',i))d--;
+    else if(!d&&i>a&&(c==='='||t.startsWith('\\Rightarrow',i)||(c==='('&&t[i-1]===')'))){o.push(t.slice(a,i));a=i}}
+  o.push(t.slice(a));return o.filter(x=>x.trim())}
+const ttHtml=s=>String(s).split('$').map((t,j)=>j%2?ttTach(t).map(x=>`<span class="txm">${ttTex(x)}</span>`).join('<wbr>'):ttEsc(t)).join('');
 // thu nhỏ chữ khi công thức rộng hơn thẻ
 function ttVua(el){el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<14){f*=.92;el.style.fontSize=f+'px'}}
 function ttCT(el,s){el.innerHTML=ttHtml(s);ttVua(el);return Promise.resolve()}
