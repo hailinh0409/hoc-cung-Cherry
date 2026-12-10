@@ -92,12 +92,10 @@ Biết $x = {{a}}$ và $y = 2x$. Điền $x$, $y$.
 
 Chưa làm: **chọn trên hình** (chạm vào điểm/cạnh trên hình vẽ), sẽ làm sau.
 
-## 3. Đưa lên app: chỉ thầy thấy, chốt rồi mới cho học sinh
+## 3. Đưa lên app: dán là thay luôn bài đang học (thầy chốt 10/12/2026)
 
-1. Trên bản đồ, tài khoản giáo viên bấm biển "Mục tiêu" của bài → **Cài đặt & sửa câu hỏi** → **Dán bản thử (chỉ thầy thấy)**, dán cả file `.tex`. Bản thử là nháp cùng mã bài, hiện cạnh bản đang giao với nhãn "Bản thử · chỉ thầy thấy". Học sinh không thấy. (Bài chưa có chủ đề nào thì dùng nút **+ Dán bài** trên chặng xám.)
-2. Thầy chơi thử từng trạm, sửa nếu cần.
-3. Khi chốt: mở tuỳ chọn của bản thử, bấm **Cho học sinh dùng bản này**. Nội dung bản thử thay vào bài đang giao (giữ nguyên bài, tiến độ của học sinh theo thứ tự trạm), bản cũ được lưu ở cột `ban_truoc` để khôi phục; bản thử và bài giao của nó bị xoá.
-   Nút chỉ hiện khi đúng một bài đang giao có cùng mã bài và cùng khối, và bản thử không có lỗi cú pháp.
+1. Trên bản đồ, tài khoản giáo viên bấm biển "Mục tiêu" của bài → **Cài đặt & sửa câu hỏi** → **Dán bản mới (thay bài đang học)**, dán cả file `.tex`. App kiểm tra cú pháp; không lỗi thì thay ngay nội dung bài học sinh đang học (giữ id, slug nên giữ tiến độ theo số trạm và bài đã giao). Bản cũ lưu ở `ban_truoc`, hoàn tác bằng nút Hoàn tác trong Sửa câu hỏi. (Bài chưa có chủ đề nào thì dùng nút **+ Dán bài** trên chặng xám.)
+2. Bản thử cũ (nháp cùng mã bài, nhãn "Bản thử · chỉ thầy thấy") nếu còn thì vẫn có nút **Cho học sinh dùng bản này** như trước.
 
 Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-luyen/**/k<khối>-b<n>.tex` thành bản thử (slug `luyen-<mã>`).
 
