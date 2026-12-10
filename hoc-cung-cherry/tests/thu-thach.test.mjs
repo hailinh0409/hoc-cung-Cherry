@@ -137,3 +137,14 @@ test('Lượng giác đúng chương trình: chỉ khối 9, chỉ góc nhọn',
     }
   }
 });
+
+// thầy báo 10/12: ∛−729 trong Phán quyết mất số 3 (chỉ số căn nằm trên khung thẻ, bị overflow:hidden cắt).
+// Chỉ số căn phải nằm trong khung .txr (không top âm, line-height khác 0).
+test('chỉ số căn nằm trong khung dấu căn, không bị thẻ cắt', () => {
+  const css = readFileSync(new URL('../client/thu-thach.css', import.meta.url), 'utf8');
+  const m = /\.txr>sup\{([^}]*)\}/.exec(css);
+  assert.ok(m, 'thiếu luật .txr>sup');
+  assert.doesNotMatch(m[1], /top:-/, 'chỉ số căn không được đặt top âm');
+  assert.match(m[1], /line-height:1\b/, 'chỉ số căn cần line-height:1 (đừng kế thừa line-height:0 của .txm sup)');
+  assert.match(m[1], /bottom:/, 'chỉ số căn neo theo đáy');
+});
