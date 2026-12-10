@@ -63,7 +63,13 @@
 /* Cân đối trên điện thoại (thầy góp ý 10/12/2026: câu dồn lên trên, phía dưới trống): câu hỏi căn giữa theo chiều dọc
    phần màn còn lại; phương án, ô điền to hơn; nhóm thả thẻ cao hơn cho gần khay thẻ. Câu dài vẫn cuộn bình thường. */
 #play.sang .stage{display:flex;flex-direction:column}
-#play.sang .card.tron{flex:none;width:100%;margin:auto 0}
+#play.sang .card.tron{flex:none;width:100%;margin:0}
+/* khoảng trống chia 1 trên : 2 dưới (câu hỏi nằm ở khoảng 1/3 màn, không lơ lửng giữa) — thầy góp ý 10/12/2026 */
+#play.sang .stage::before{content:"";flex:1 1 0}#play.sang .stage::after{content:"";flex:2 1 0}
 #play.sang .card.tron .opts{gap:12px}
 #play.sang .card.tron .opt{min-height:64px}
 #play.sang .card.tron .pl-ks:not(.ld) .pl-k{min-height:min(30vh,240px)}
+/* Chữ trên thẻ kéo, dòng lời giải, ô sơ đồ to gần bằng chữ đề (thầy góp ý 10/12/2026: chữ ở thẻ nhỏ quá) */
+#play.sang .q2kho .blk,#play.sang .pl-ks .blk,#play.sang .pl-in .blk{font-size:var(--nd-co,20px);min-height:50px;padding:8px 14px}
+#play.sang .sx-ln{font-size:19px}#play.sang .sd-tb,#play.sang .sd-slot:not(.cc){font-size:18px}
+#play.sang .pl-k h4{font-size:17px}#play.sang .pl-in i{font-size:14px}#play.sang .q2kho .tip{font-size:14px}
