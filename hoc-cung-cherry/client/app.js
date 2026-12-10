@@ -324,7 +324,8 @@ function show(id){$('#theory')?.classList.remove('nd-latex'); // bmShow gắn l�
   const gs=document.getElementById('gvSua');if(gs)gs.outerHTML=''; // nút Sửa trạm (client/gv.js gvSuaNut) chỉ có trong trạm đang xem
   $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(!BK_NHA.includes(id))bkChan();const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
-  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700)}
+  const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700);
+  if(window.gnavOn)gnavOn(id)} // thanh dưới 4 mục, bản thử chỉ giáo viên (client/trang-chu.js)
 function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');bkChan();typeset($('#panel'))}
 const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}
@@ -565,7 +566,8 @@ const palm=(x,y,f)=>`<svg class="deco" style="left:${x};top:${y}px${f?';transfor
 const xmark=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="26" height="26" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const wave=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="44" height="14" viewBox="0 0 44 14"><path d="M2 8q5-6 10 0t10 0 10 0 10 0" stroke="#5aa6b8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 const flag=(y,txt)=>`<div class="hkflag" style="top:${y}px"><svg width="40" height="52" viewBox="0 0 40 52"><path d="M6 50V4" stroke="#6e3c16" stroke-width="3.5" stroke-linecap="round"/><path d="M7 5h26l-6 8 6 8H7z" fill="#ef3b55"/></svg><b>${txt}</b></div>`;
-function journey(){show('journey');jdock();setTimeout(()=>{if(!window.__ltOK)loadLT().then(jdock).catch(()=>{});loadCN().catch(()=>{})},1500);if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
+function journey(){if(window.trangChu&&trangChu())return; // Trang chủ dạng lưới, bản thử chỉ giáo viên (client/trang-chu.js)
+  show('journey');jdock();setTimeout(()=>{if(!window.__ltOK)loadLT().then(jdock).catch(()=>{});loadCN().catch(()=>{})},1500);if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
   if(!items.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bản đồ.</p></div>`;return}
   // Dùng phần trăm chiều ngang để đường đi và các nút cùng co giãn khi xoay máy.
   const W=100,BAN=86,STEP=112,TOP=210,BOT=90,HKH=96;

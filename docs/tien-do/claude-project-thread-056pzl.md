@@ -1,0 +1,53 @@
+# Tiến độ: Thanh dưới 4 mục và Trang chủ dạng lưới (bản thử chỉ giáo viên)
+
+- Nhánh: `claude/project-thread-056pzl` · PR: (xem PR nháp của nhánh)
+- Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
+- Trạng thái: xong bản thử, chờ thầy duyệt trên tài khoản giáo viên
+
+## Bắt đầu từ đâu
+Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`, được ghép vào `public/gv.js` (chỉ tải khi giáo viên đăng nhập) qua `scripts/gv-nguon.mjs`. App học sinh chỉ có 2 dòng móc trong `client/app.js` (`show` gọi `gnavOn`, `journey` gọi `trangChu`), cả hai không làm gì khi chưa tải gv.js. Chạy thử: AGENTS.md mục 3, đăng nhập `thaylinh` / `matkhau123`, Toán → Khối 7.
+
+## Mục tiêu (thầy yêu cầu 10/12/2026)
+1. Thanh công cụ dưới cùng giữ cố định. Chỉ ẩn khi bắt đầu vào bài làm.
+2. Thanh có 4 mục: Trang chủ, Nhiệm vụ, Thi đấu, Luyện tập.
+3. Bấm icon là vào trang tương ứng luôn (không popup). Chỉ Luyện tập hiện popup để chọn mục.
+4. Trang chủ là các trạm kĩ năng, chuyển từ bản đồ sang dạng lưới, phân rõ Hình học và Đại số, hai phần chạy song song.
+5. Mọi thay đổi hiện chỉ ở trang giáo viên.
+
+## Quyết định đã chốt với thầy (từ trước, áp vào bố cục)
+- Game hoá, ít chữ; không lướt ngang, không thư mục; mỗi mạch là một trang cuộn dọc hiện mọi chủ đề, bài, trạm (dải màu đầu chủ đề + hàng ô vuông trạm + rương). Không nhái Duolingo.
+- Ô trạm chỉ có số; bấm ô hiện hộp giữa màn (tên trạm + sao + "Vào học"), bấm ra ngoài thì tắt.
+- Nút đóng/quay lại có `aria-label` "Đóng…"/"Quay lại" để nút Back Android tự nhận (PR #153).
+
+## Đã xong (đã commit)
+- [x] Thanh dưới `#gnav` (Trang chủ · Nhiệm vụ · Thi đấu · Luyện tập): một phần tử, mỗi lần `show()` chuyển vào cuối màn đang mở. Hiện ở các màn trong `GN_HIEN`; ẩn ở màn làm bài (`play`), trạm/lý thuyết (`theory`), tự luận (`tlde`), đấu 1–1 (`dau`).
+- [x] Thanh Học | Cá nhân cũ ẩn với giáo viên; chạm ảnh đại diện ở thanh trên để vào Trang cá nhân (Đăng xuất nằm trong Hồ sơ).
+- [x] Trang chủ: `trangChu()` thay bản đồ khi là giáo viên. Hai thẻ màu Đại số (xanh dương, x²) / Hình học (xanh lá, tam giác + tròn), nhớ thẻ đã chọn theo khối. Thống kê & Xác suất nằm trong mạch Đại số (dải màu cam). Dải "Học kì II" ở chủ đề đầu tiên sau mốc của mỗi mạch.
+- [x] Trạm mở theo thứ tự TRONG từng mạch (danh sách `TC_DS[mạch]` đưa vào `topicOpen`/`tramOpen`), nên hai mạch học song song. Giáo viên thấy mọi trạm mở như cũ.
+- [x] Hộp giữa màn khi bấm ô (`tcHop`): Trạm i/n, tên, sao, "Vào học"; giáo viên có thêm "Sửa câu hỏi" (mở `tOpts`, trong đó có Dán bản thử).
+- [x] Trang Nhiệm vụ (`nhiemVu`, màn mới `#nvu`): giáo viên có ô Giao bài, Theo dõi (trước nằm ở thanh dưới bản đồ) và bản xem "Học sinh thấy" của Nhiệm vụ hôm nay.
+- [x] Luyện tập: bảng chọn bật lên từ thanh dưới (`ltPanel`/`bindLuyen` của `public/luyen-tap.js`; `bindLuyen` nhận thêm `#gnav [data-lt]`).
+
+## Việc tiếp theo
+- Thầy duyệt trên điện thoại (tài khoản giáo viên). Khi chốt cho học sinh: bỏ điều kiện `GV()` trong `gnavOn` và `trangChu`, chuyển hai file sang gói chung của app (app.html đang sát trần ~999/1006 KB: nên tách thành file tải khi cần như `public/luyen-tap.js`, không nhét vào app.html), trang Nhiệm vụ của học sinh thêm thẻ Thử thách cả khối (đã có sẵn nhánh `mine`).
+- Có thể bỏ bản đồ cũ (`journey` phần vẽ đảo, `tramRows`, `planRows`) sau khi học sinh chuyển hẳn.
+
+## Còn lại
+- [x] Chạy kiểm tra (AGENTS.md mục 3): `npm test` 405/405 đạt; dựng `build:cf` được; chạy thử cục bộ 390×844.
+
+## File liên quan
+- `AGENTS.md`
+- `hoc-cung-cherry/client/trang-chu.js`
+- `hoc-cung-cherry/client/trang-chu.css`
+- `hoc-cung-cherry/scripts/gv-nguon.mjs`
+- `hoc-cung-cherry/client/app.js` (hàm `show`, `journey`, `jdock`)
+- `hoc-cung-cherry/client/luyen-tap.js` (`bindLuyen`)
+- `hoc-cung-cherry/client/tram.js` (`tramOpen`, `tramTen`, `startTram`)
+
+## Cách kiểm tra
+Đăng nhập `thaylinh`/`matkhau123` → Toán → Khối 7: thấy thanh 4 mục và lưới Đại số; bấm thẻ Hình học; bấm ô 1 → hộp giữa màn → Vào học (thanh dưới biến mất trong trạm) → Back về lại lưới. Bấm Nhiệm vụ, Thi đấu (vào thẳng trang), Luyện tập (bảng bật lên, × hoặc Back để đóng). Đăng nhập học sinh ("Học sinh lớp bảy"/1234): mọi thứ như cũ (bản đồ, thanh Học | Cá nhân).
+
+## Lưu ý cho người tiếp quản
+- CSS trong `#journey .jpanel` (jbar.css) có độ ưu tiên id: bảng Luyện tập của thanh mới phải dùng `#gnav .jpanel`.
+- Ô trạm dùng `aspect-ratio`; máy cũ không có thì dựa vào `min-height:48px`.
+- Không ghi gì lên D1 thật.
