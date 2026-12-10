@@ -59,6 +59,8 @@
 /* căn: vertical-align baseline để số trong căn cùng đường chân chữ với số bên ngoài (thầy báo lệch dòng 10/12)
    công thức vẽ bằng phông trò chơi Baloo 2 (ttTex): phân số đứng, căn có móc SVG kéo theo chiều cao, hệ có ngoặc nhọn */
 .ttthe>span,.ttchon button>span,.ttcau>span,.ttmd>div{display:block;max-width:100%;overflow:hidden}
+/* overflow:hidden chỉ để chặn tràn ngang; nới khung cắt lên/xuống .2em (bù bằng margin âm, không đổi bố cục) cho số mũ, chỉ số căn, phân số cao không bị xén */
+.ttthe>span,.ttchon button>span,.ttcau>span,.ttmd>div{padding:.2em .04em;margin:-.2em -.04em}
 /* xuống dòng chỉ ở chỗ ttTach cho phép (mỗi khúc công thức .txm không ngắt), để công thức dài không bị co nhỏ (thầy 10/12) */
 .ttthe>span,.ttchon button>span,.ttcau>span{white-space:normal}
 .txm{white-space:nowrap}.txm i{font-style:italic;padding-right:.05em}
@@ -70,8 +72,10 @@
 .txr>svg{position:absolute;left:0;top:0;width:.64em;height:100%;overflow:visible}
 .txr>svg path{fill:none;stroke:currentColor;stroke-width:.085em;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 .txr>span{display:inline-block;border-top:.085em solid currentColor;padding:.1em .1em 0 .06em}
-.txr>sup{position:absolute;left:0;top:-.05em;font-size:.55em;vertical-align:0}
-.txrk{padding-left:.7em}
+/* chỉ số căn (∛, căn bậc n): đặt trên móc nhỏ của dấu căn, nằm TRONG khung .txr (line-height:1, đáy ở 52% chiều cao);
+   trước đây top âm + line-height:0 (kế thừa từ .txm sup) làm số nhô lên trên thẻ và bị overflow cắt mất (thầy báo 10/12: ∛−729 mất số 3) */
+.txr>sup{position:absolute;left:.06em;top:auto;bottom:52%;font-size:.55em;line-height:1;vertical-align:0}
+.txrk{padding-left:.72em}
 .txn{font-style:normal;margin-right:.18em}
 .txh{position:relative;display:inline-block}.txh:before{content:"";position:absolute;left:10%;right:10%;top:-.08em;height:.3em;border:.08em solid currentColor;border-bottom:0;border-right:0;transform:skewX(-30deg) rotate(0);border-radius:0;clip-path:none;border-left:0;border-top:0}
 .txh:after{content:"^";position:absolute;left:0;right:0;top:-.55em;text-align:center;font-size:.9em}
