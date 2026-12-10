@@ -1146,7 +1146,8 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
   $('#rPromo')&&($('#rPromo').onclick=()=>{sfx.tap();startPromo()});
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
   $('#rLop')&&($('#rLop').onclick=()=>{if(typeof lopGv==='function')lopGv();else msgBox('Chưa sẵn sàng','Công cụ giáo viên đang tải, thầy thử lại sau vài giây.')});
-  $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()});lopThe()}
+  $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()});lopThe()
+  if(window.ttDai)ttDai(hw.length>0)} // Thử thách 60 giây dưới nút Thi đấu đơn, bản thử chỉ giáo viên (client/thu-thach.js)
 // Phòng thi đấu cả lớp (thầy mở, lib/phong-lop.js): khối em có phòng thì hiện thẻ ở đầu màn Thi đấu; chạm thì tải client/dau.js.
 // Vào phòng lớp không xét khoá Thi đấu / thanh đầy: thầy cho cả lớp cùng thi.
 async function lopThe(){if(!TRAN_MC()||!ACC||ACC.teacher)return;let r=null;try{r=await api('/api/phong-lop')}catch(e){}
@@ -1422,11 +1423,14 @@ $('#snd').innerHTML=sndIco();
 
 /* ---------- nhiệm vụ hằng ngày ---------- */
 const QUESTS=[{id:'man',n:'Qua 1 bài trên bản đồ',t:1},{id:'sao3',n:'Đạt 3 sao ở một bài',t:1},{id:'dung10',n:'Trả lời đúng 10 câu',t:10},{id:'chuoi5',n:'Đúng liên tiếp 5 câu',t:5},
-  {id:'sua3',n:'Làm đúng 3 câu trong Làm lại câu sai',t:3},{id:'rank',n:'Chơi 1 trận thi đấu',t:1},{id:'kogoiy',n:'Qua 1 bài không dùng gợi ý',t:1},{id:'de',n:'Làm xong 1 đề ôn tập',t:1}];
-function dq(){const d=vnDay();if(!P.dq||P.dq.d!==d){let pool=QUESTS.map(q=>q.id);const k=ACC.khoi;
+  {id:'sua3',n:'Làm đúng 3 câu trong Làm lại câu sai',t:3},{id:'rank',n:'Chơi 1 trận thi đấu',t:1},{id:'kogoiy',n:'Qua 1 bài không dùng gợi ý',t:1},{id:'de',n:'Làm xong 1 đề ôn tập',t:1},
+  {id:'tt',n:'Chơi 1 lượt Thử thách',t:1}]; // tt: Thử thách 60 giây (client/thu-thach.js), chỉ có khi ttMo()
+function dq(){const d=vnDay();if(!P.dq||P.dq.d!==d){let pool=QUESTS.map(q=>q.id).filter(x=>x!=='tt');const k=ACC.khoi;
     if(counts().nb<3)pool=pool.filter(x=>x!=='sua3');if(!deTopics(k).length)pool=pool.filter(x=>x!=='de');if(!routeTopics(k).length)pool=pool.filter(x=>!['man','sao3','kogoiy'].includes(x));
     let h=7;for(const ch of d+ACC.id)h=(h*31+ch.charCodeAt(0))>>>0;const ids=[];while(ids.length<3&&pool.length){ids.push(pool.splice(h%pool.length,1)[0]);h=(Math.floor(h/7)+101)>>>0}
-    P.dq={d,ids,p:{},c:{},chest:false};save()}return P.dq}
+    P.dq={d,ids,p:{},c:{},chest:false};save()}
+  // Thử thách (thầy chốt 10/12/2026): khi có Thử thách thì "Chơi 1 lượt Thử thách" luôn là một trong 3 nhiệm vụ ngày
+  const q=P.dq,tt=!!(window.ttMo&&ttMo());if(tt&&!q.ids.includes('tt')){const j=q.ids.findIndex(x=>!q.c[x]&&!q.p[x]);if(j>=0){q.ids[j]='tt';save()}}return q}
 function qev(id,n=1,max=false){if(!P||!ACC||ACC.teacher)return;const q=dq();if(!q.ids.includes(id))return;const Q=QUESTS.find(x=>x.id===id),old=q.p[id]||0;
   q.p[id]=Math.min(Q.t,max?Math.max(old,n):old+n);if(old<Q.t&&q.p[id]>=Q.t)setTimeout(()=>toastSau(`${chestSVG(false,30)}<span><b>Xong nhiệm vụ!</b><br>${Q.n}. Về khu vực để nhận thưởng.</span>`),1300)}
 function questCard(){const q=dq(),all=q.ids.every(id=>q.c[id]);

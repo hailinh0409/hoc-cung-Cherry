@@ -26,8 +26,16 @@ export function theOf(d) {
   return {
     name: d.name || '', khoi: d.khoi || '', nick: d.nick || '', avatar: d.avatar || 0, eq: d.eq || {},
     xp: d.xp || 0, lp: d.lp || 0, tier: tierOfP(d), tdh: Array.isArray(d.tdh) ? d.tdh.slice(-PD_N) : [], matches: d.matches || 0,
-    season: d.season || '', wk: d.wk || {}, st: d.st || {},
+    season: d.season || '', wk: d.wk || {}, st: d.st || {}, tt: ttOf(d.tt),
   };
+}
+// Thử thách 60 giây (client/thu-thach.js, 10/12/2026): điểm cao nhất tuần của 3 trò, cho bảng xếp hạng top 10 tuần
+export const TT_TRO = ['nn', 'nc', 'pq'], TT_TOP = 10;
+export function ttOf(t) {
+  if (!t || typeof t !== 'object' || typeof t.w !== 'string') return null;
+  const o = { w: t.w.slice(0, 10) };
+  for (const g of TT_TRO) o[g] = Math.max(0, Math.min(200, Math.floor(Number(t[g]) || 0)));
+  return o;
 }
 // Các cột chép từ data (ghi cùng lúc lưu tiến độ)
 export function cotXepHang(d) {
@@ -72,7 +80,7 @@ const the = r => { let t = {}; try { t = typeof r.the === 'string' ? JSON.parse(
 export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
   await buThe(exec);
   const s = seasonName(day), w = weekId(day), k = a.khoi || '', me = a.id;
-  const [rank, dem, tuanK, tuanAll, goiY, kt, fw, mine] = await Promise.all([
+  const [rank, dem, tuanK, tuanAll, goiY, kt, fw, mine, ...ttTop] = await Promise.all([
     exec(C + `SELECT id, the, mau FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY et ORDER BY pd_ok DESC, pd DESC, lp DESC, xp DESC) AS rn
       FROM c WHERE lp > 0 OR tran > 0) WHERE rn <= ${TOP_N}`, [s]),
     exec(C + 'SELECT et, count(*) AS n FROM c WHERE lp > 0 OR tran > 0 GROUP BY et', [s]),
@@ -82,9 +90,12 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
     exec(C + 'SELECT count(*) AS n, sum(CASE WHEN wk_w = ? THEN wk_c ELSE 0 END) AS c FROM c WHERE khoi = ? AND mau = 0 AND id <> ?', [s, w, k, me]),
     exec(C + `SELECT c.id, c.the, c.mau, f.luc FROM ltt_follows f JOIN c ON c.id = f.nguoi WHERE f.theo = ? LIMIT ${THEO_TOI_DA}`, [s, me]),
     exec("SELECT data -> '$.follow' AS follow FROM ltt_players WHERE account_id = ?", [me]),
+     // Thử thách: top 10 tuần của khối em, mỗi trò
+    ...TT_TRO.map(g => exec(C + `SELECT id, the, mau FROM c WHERE khoi = ? AND json_extract(the, '$.tt.w') = ? AND json_extract(the, '$.tt.${g}') > 0
+      ORDER BY json_extract(the, '$.tt.${g}') DESC LIMIT ${TT_TOP}`, [s, k, w])),
   ]);
   const out = new Map();
-  for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY]) if (!out.has(r.id)) out.set(r.id, the(r));
+  for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY, ...ttTop.flat()]) if (!out.has(r.id)) out.set(r.id, the(r));
   // Người theo dõi em: thẻ gọn + đúng một khoá follow (em) để biết "Theo dõi lại", "mới"
   for (const r of fw) { const p = out.get(r.id) || the(r); p.follow = { ...(p.follow || {}), [me]: r.luc || '' }; out.set(r.id, p); }
   // Người em theo dõi: hồ sơ công khai đầy đủ (Bảng tin cần thành tích, bài đã qua, đồ mới…)
