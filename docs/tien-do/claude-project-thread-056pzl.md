@@ -37,6 +37,11 @@ Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`
 ## Lối dán bài trên Trang chủ (nhánh claude/trang-chu-dan-bai, 10/12)
 - Thầy hỏi dán bài luyện theo trạm ở đâu khi lưới không còn tên bài. Lối vẫn có: bấm một ô bất kì của bài → hộp giữa màn → nút đổi tên thành "✎ Sửa bài · Dán bản mới" → bảng cài đặt bài có "Dán bản mới (thay bài đang học)". Bài chưa có nội dung: ô "+" nét đứt vàng → Dán bài mới.
 
+## Đường uốn lượn (nhánh claude/trang-chu-duong, 10/12)
+- Thầy thấy lưới liền mạch "thiếu hấp dẫn"; em làm 3 ảnh thử (/mnt/project-files/trang-chu-luoi/hap-dan-*.png), thầy chọn **2: đường uốn lượn**.
+- Mỗi chủ đề một con đường ngoằn ngoèo 4 ô một hàng (`tcDuong`, toạ độ tính theo bề rộng khung), ô số liên tục; ô xong tô màu + sao, ô đang học sáng + nhún + Cherry đứng cạnh, ô chưa mở mờ + khoá; rương bài nằm ngay sau trạm cuối của bài (giữa đường); cuối đường: Tự luận, Ôn chủ đề.
+- Dòng mục tiêu "Hôm nay: 2 trạm" (`tcHomNay`: đếm P.pt có ngày hôm nay; chưa có thưởng khi đủ). Chưa làm: dấu ⚔ "kĩ năng hay sai trong Thi đấu" (cần nối câu Thi đấu với trạm theo nhãn kn).
+
 ## Việc tiếp theo
 - Thầy duyệt trên điện thoại (tài khoản giáo viên). Khi chốt cho học sinh: bỏ điều kiện `GV()` trong `gnavOn` và `trangChu`, chuyển hai file sang gói chung của app (app.html đang sát trần ~999/1006 KB: nên tách thành file tải khi cần như `public/luyen-tap.js`, không nhét vào app.html), trang Nhiệm vụ của học sinh thêm thẻ Thử thách cả khối (đã có sẵn nhánh `mine`).
 - Có thể bỏ bản đồ cũ (`journey` phần vẽ đảo, `tramRows`, `planRows`) sau khi học sinh chuyển hẳn.
