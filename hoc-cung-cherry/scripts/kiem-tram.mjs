@@ -3,7 +3,7 @@
 // LỖI (đỏ) phải sửa; CẢNH BÁO nên xem lại. Thoát mã 1 nếu còn lỗi.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
-import { parseBank, errorText } from '../lib/latex.js';
+import { parseBank, errorText, congThucLoi } from '../lib/latex.js';
 import { instantiate } from '../lib/params.js';
 import { uocMan } from '../lib/vua-man.js';
 import { chatPlan, chatGroups, chatThieuLoi } from '../client/chat.js';
@@ -92,6 +92,7 @@ for (const f of files) {
   const E = [], W = [];
   const P = parseBank(src);
   P.errors.forEach(e => E.push(errorText(e)));
+  congThucLoi(src).forEach(e => E.push(errorText(e))); // $ lệch: học sinh thấy nguyên mã LaTeX
   const trams = P.trams || [];
   if (!trams.length) E.push('Bài chưa có \\begin{tram}');
   if (/\\man\b/.test(src.replace(/^\s*%.*$/gm, '')) && trams.length) E.push('Bài có trạm không dùng \\man');
