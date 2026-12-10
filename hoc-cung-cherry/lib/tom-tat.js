@@ -9,6 +9,7 @@ export function tomTat(text) {
   // k: mã các câu của bài (Sổ tay đếm câu sai còn trong bài mà không phải đọc bài, client/app.js qNhe)
   return { loi: P.errors.length, tl: isTLBank(P.levels) ? 1 : 0, cau: P.levels.some(l => l.qs.length) ? 1 : 0, tram: (P.trams || []).length,
     ten: (P.trams || []).map(t => t.name), // tên các trạm (bản đồ: client/tram.js tramRows)
+    ...((P.trams || []).some(t => t.ruong) ? { ru: 1 } : {}), // trạm cuối là rương trộn (\ruong, 10/12/2026)
     k: P.levels.flatMap(l => l.qs.map(q => q.key)),
     // nút Lý thuyết (client/lesson.js hasTheory): bài chat hợp lệ, có lý thuyết/bài giảng
     chat: P.chat && !inspectChatSource(text).errors.length ? 1 : 0, ly: (P.lesson && P.lesson.parts.length) || (P.theory && P.theory.length) ? 1 : 0 };
