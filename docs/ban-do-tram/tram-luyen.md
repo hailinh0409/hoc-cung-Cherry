@@ -17,7 +17,8 @@ Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chươ
 ```
 
 - Trạm luyện = khối `tram` **chỉ chứa môi trường câu hỏi** (không có lượt chat, màn Khám phá, thẻ). Bộ đọc tự nhận ra.
-- 3–20 câu, thường 9. Không dùng `extl`.
+- 10–15 câu (thầy chốt 10/12/2026; bộ đọc nhắc nếu ngoài khoảng này, báo lỗi nếu dưới 3 hoặc trên 20). Không dùng `extl`.
+- Bài hình học: nhiều câu nên có hình vẽ (`tikzpicture` ngay sau đề, vẽ bằng `tkz-euclide`, đánh dấu cạnh/góc bằng nhau bằng `\tkzMarkSegments`, `\tkzMarkAngles`). Hình không dùng tham số. Hình tự dịch khoảng 15 phút sau khi lưu.
 - `\muc{1|2|3}` ở mỗi câu: dễ, vừa, khó. Xếp tăng dần (bộ đọc cảnh báo nếu giảm). Thi đấu lấy câu trạm theo mức này.
 - `\kn{a,b}`: nhãn kĩ năng thêm cho riêng câu đó (vd `chuyen-ve`), để dùng chung kho với Thi đấu.
 - Cảnh báo (không chặn): 3 câu trắc nghiệm/đúng-sai liền nhau; trạm không có câu kéo thả nào (`exmatch`, `exsx`, `exsd`, `expl`, `exld`, `exloi`, `exdien`).
@@ -99,3 +100,9 @@ Chưa làm: **chọn trên hình** (chạm vào điểm/cạnh trên hình vẽ)
    Nút chỉ hiện khi đúng một bài đang giao có cùng mã bài và cùng khối, và bản thử không có lỗi cú pháp.
 
 Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-luyen/**/k<khối>-b<n>.tex` thành bản thử (slug `luyen-<mã>`).
+
+## 4. Khi học sinh chơi trạm luyện (thầy chốt 10/12/2026)
+
+- Không đếm số câu, không tính điểm. Đếm **chuỗi đúng liên tiếp** (🔥 trên đầu màn); cuối trạm thưởng sao theo chuỗi dài nhất: đúng liền ≥ 80% số câu được 3 sao, ≥ 50% được 2 sao, còn lại 1 sao.
+- **Tim** chỉ áp dụng cho học sinh ngoài CLB (tài khoản `ngoaiClb`). Học sinh CLB và giáo viên sai bao nhiêu cũng được.
+- **Cherry bạn đồng hành**: không giảng bài. Cherry nói một câu ngắn trên phiếu đúng/sai (khi sai thì kèm lời `\sai`), cổ vũ ở chuỗi 3, 5, 10 và trao thưởng ở màn cuối trạm.
