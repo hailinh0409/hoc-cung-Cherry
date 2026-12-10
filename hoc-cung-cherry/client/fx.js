@@ -2,9 +2,8 @@ let ac=null,muted=store.get('ltt:mute',false);
 function tone(fs,d=.12,type='triangle',v=.18){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
   fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;const t=ac.currentTime+i*d;
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})}catch(e){}}
-const sfx={ok:()=>tone([660,880,1175]),no:()=>tone([220,165],.18,'sawtooth'),tap:()=>tone([520],.05),win:()=>tone([523,659,784,1047,1319],.13),
-  thuong:()=>{tone([523,659,784,1047,1319,1568],.11);setTimeout(()=>tone([1047,1319,1568],.09,'triangle',.12),700)}}; // thành tích (âm cũ)
-/* BỘ ÂM MỚI cho màn bản đồ (thầy nghe thử 08/12/2026 ở docs/choi-ma-hoc/thu, chốt chỉ áp cho màn bản đồ; Ôn tập, Thi đấu, Tự luận giữ âm cũ ở trên).
+const sfx={}; // tone() ở trên chỉ còn để dự phòng; mọi âm của app dùng bộ âm mới bên dưới
+/* BỘ ÂM MỚI cho TOÀN APP (thầy nghe thử 08/12/2026 ở docs/choi-ma-hoc/thu; 10/12/2026 thầy chốt đồng bộ mọi màn, thay quyết định 08/12 chỉ màn bản đồ).
    Sinh bằng mã (0 KB file): 2 sóng lệch nhau, bật/tắt mềm, lọc bớt tiếng chói, vang ngắn. Đúng liên tiếp thì nốt cao dần (chuỗi, tối đa 8 nửa cung), sai thì về 0.
    Tên cũ (dung, sai, chon, hien, tiep, ket0, ket, ket3) giữ nguyên để chat.js, bac-thang.js không phải đổi chỗ gọi. */
 let amBus=null,amNb=null,amChuoi=0;
@@ -36,7 +35,11 @@ Object.assign(sfx,{
   hien:()=>{amNote(880,0,.07,.06,'sine');amNote(1175,.08,.09,.06,'sine')}, // Cherry xuất hiện: hai nốt nhẹ (thầy bỏ tiếng líu lo 10/12/2026)
   ket0:()=>{amChuoi=0;[523,659].forEach((f,i)=>amNote(f,i*.12,.12,.09,'sine'))},
   ket:(n=2)=>{amChuoi=0;sfx.luot();[0,1].slice(0,Math.max(1,Math.min(2,+n||2))).forEach(i=>setTimeout(()=>sfx.sao(i),700+i*220))},
-  ket3:()=>{amChuoi=0;sfx.tram()}});
+  ket3:()=>{amChuoi=0;sfx.tram()},
+  // Tên chung cả app (Ôn tập, Thi đấu, Tự luận, Đấu 1–1, giáo viên…): cùng bộ âm mới
+  ok:()=>sfx.dung(),no:()=>sfx.sai(),tap:()=>sfx.cham(),
+  win:()=>{amChuoi=0;[523,659,784,1047].forEach((f,i)=>amNote(f,i*.1,.1,.13));[784,1047,1319].forEach(f=>amNote(f,.45,.6,.08))},
+  thuong:()=>{sfx.win();setTimeout(()=>sfx.vang(),700)}});
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function confetti(n=70,y=.4){if(calm)return;if(window.__nhe)n=Math.ceil(n/3);// máy yếu: ít hạt hơn (chế độ nhẹ, client/head.html)
