@@ -522,7 +522,7 @@ export function renderChatLesson(root, topic, options = {}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Âm thanh bước không tính điểm (thầy góp 01/12/2026): options.sfx là sfx của app (client/fx.js, đã theo nút tắt âm).
   // Câu lấy sao lần đầu đã có âm ở onSaoAnswer (client/tram.js), ở đây không kêu lại.
-  const am = k => { try { options.sfx?.[k]?.(); } catch (e) { /* không có âm thì thôi */ } };
+  const am = (k, x) => { try { options.sfx?.[k]?.(x); } catch (e) { /* không có âm thì thôi */ } };
   const storage = chatStorage(topic, options);
   const buoc = !!options.buoc; // màn theo bước thay cho chat cuộn
   const saved = storage.read();
@@ -1084,7 +1084,9 @@ export function renderChatLesson(root, topic, options = {}) {
       for (const node of removed) clearMath(node);
       return added;
     };
-    const added = [put(sayIn, say.map(s => `<p>${s}</p>`).join('')), put(stage, photo && fig ? photo.replace('class="chat-photo"', 'class="chat-photo nho"') + fig : photo + fig), put(cardsBox, cards.join('')),
+    const loi = put(sayIn, say.map(s => `<p>${s}</p>`).join(''));
+    if (loi.length && say.length) am('noi', sayIn.textContent); // Cherry "líu lo" khi bóng thoại đổi lời (client/fx.js)
+    const added = [loi, put(stage, photo && fig ? photo.replace('class="chat-photo"', 'class="chat-photo nho"') + fig : photo + fig), put(cardsBox, cards.join('')),
       put(bodyBox, body.map(el => el.outerHTML).join('')), put(fbBox, fb ? fb.outerHTML : '')].flat();
     sayIn.parentNode.toggleAttribute('data-trong', !say.length); // không lời: giữ chỗ bong bóng để Cherry không xê dịch
     chuHinh(stage);
@@ -1129,7 +1131,7 @@ export function renderChatLesson(root, topic, options = {}) {
     shell.classList.add('mb-ket-on');
     const box = shell.querySelector('.mb-ket');
     typeset(box);
-    am(st >= 3 ? 'ket3' : st ? 'ket' : 'ket0');
+    am(st >= 3 ? 'ket3' : st ? 'ket' : 'ket0', st);
     box.querySelector('[data-ket-go]').focus({ preventScroll: true });
   }
   function showCards() {

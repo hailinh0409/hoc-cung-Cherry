@@ -54,9 +54,9 @@ function planGoal(id){const L=currOf(curK).find(x=>x.id===id),K=khungOf(L);if(!K
     <button class="btn alt" id="pgX">Đóng</button>`);
   $('#pgX').onclick=closeOvl}
 function bindPlanMap(){
-  $$('#tmap [data-pl]').forEach(b=>b.onclick=()=>{sfx.tap();const [id,i]=b.dataset.pl.split(':'),L=currOf(curK).find(x=>x.id===id),k=khungOf(L)[+i];
+  $$('#tmap [data-pl]').forEach(b=>b.onclick=()=>{sfx.cham();const [id,i]=b.dataset.pl.split(':'),L=currOf(curK).find(x=>x.id===id),k=khungOf(L)[+i];
     toast(`Trạm ${+i+1} · ${k[0]}: đang soạn, sắp có nhé!`)});
-  $$('#tmap [data-pg]').forEach(b=>b.onclick=()=>{sfx.tap();planGoal(b.dataset.pg)})}
+  $$('#tmap [data-pg]').forEach(b=>b.onclick=()=>{sfx.cham();planGoal(b.dataset.pg)})}
 function tramGoal(t){const L=lessonOf(t);
   overlay(`<p class="tkick">${soBai(L)?soBai(L).toUpperCase()+' · ':''}MỤC TIÊU</p><h2 style="font-size:24px">${esc(L?L.title:t.title)}</h2>
     <ol class="tgoal">${t.trams.map((tr,i)=>`<li class="${bestOf(t,i)>0?'on':''}"><b>${esc(tr.name)}</b><span>${tex(tr.goal)}</span>${bestOf(t,i)>0?stars(bestOf(t,i)):''}</li>`).join('')}</ol>
@@ -64,12 +64,12 @@ function tramGoal(t){const L=lessonOf(t);
     ${GV()?'<button class="btn alt" id="tgE">Cài đặt & sửa câu hỏi</button>':''}<button class="btn alt" id="tgX">Đóng</button>`);
   $('#tgX').onclick=closeOvl;$('#tgE')&&($('#tgE').onclick=()=>{closeOvl();tOpts(t)})}
 function bindTramMap(ts){
-  $$('#tmap [data-tr]').forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.tr.split(':').map(Number),t=ts[j];sfx.tap();
-    if(!tramOpen(ts,j,i)){sfx.no();b.animate([{transform:'translate(-50%,-50%) translateX(-6px)'},{transform:'translate(-50%,-50%) translateX(6px)'},{transform:'translate(-50%,-50%)'}],{duration:300});
+  $$('#tmap [data-tr]').forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.tr.split(':').map(Number),t=ts[j];sfx.cham();
+    if(!tramOpen(ts,j,i)){sfx.truot();b.animate([{transform:'translate(-50%,-50%) translateX(-6px)'},{transform:'translate(-50%,-50%) translateX(6px)'},{transform:'translate(-50%,-50%)'}],{duration:300});
       return toast(topicOpen(ts,j)?'Qua trạm trước để mở trạm này nhé.':'Qua bài trước để mở bài này nhé.')}
     startTram(t,i)});
-  $$('#tmap [data-tg]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tg);if(t)tramGoal(t)});
-  $$('#tmap [data-tc]').forEach(b=>b.onclick=()=>{sfx.tap();const t=TOPICS.find(x=>x.id===b.dataset.tc);if(!t)return;
+  $$('#tmap [data-tg]').forEach(b=>b.onclick=()=>{sfx.cham();const t=TOPICS.find(x=>x.id===b.dataset.tg);if(t)tramGoal(t)});
+  $$('#tmap [data-tc]').forEach(b=>b.onclick=()=>{sfx.cham();const t=TOPICS.find(x=>x.id===b.dataset.tc);if(!t)return;
     toast(topicDone(t)?'Em đã mở rương bài này rồi!':`Mỗi trạm có ít nhất 1 sao là mở được rương nhé.`)})}
 // Vào trạm: chat với Cherry của trạm; câu lấy sao nằm ngay cuối đoạn chat (thầy chốt 30/11/2026), không qua màn câu hỏi riêng.
 // Thang sao: saoThang (client/chat.js). Chưa đủ ★ thì chưa qua trạm, làm lượt mới (thầy chốt 02/12/2026; trước đó 0 sao vẫn qua, P.tq
@@ -179,7 +179,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
     onClose:()=>{sfx.tap();journey()},
     // bấm Kiểm tra quá nhanh (client/chat.js SAO_NHANH_MS): đếm theo trạm để thầy thấy ở Theo dõi
     onNhanh:()=>{if(GV())return;P.nh=P.nh||{};const k=key(t,i);P.nh[k]=(P.nh[k]||0)+1;save()},
-    onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.ok(),confetti(40,.45)):(sfx.no(),navigator.vibrate&&navigator.vibrate(120))},
+    onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.dung(),confetti(40,.45)):(sfx.sai(),navigator.vibrate&&navigator.vibrate(120))},
     // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)
     variant:q=>{try{return q.raw?inst(q.raw,{tid:t.id,level:0,title:t.title}):q}catch(e){return q}},
     /* Thang sao (thầy chốt 02/12/2026, chống bấm bừa; thay thang 30/11): chỉ tính câu đúng ngay lần đầu (saoThang).
@@ -190,7 +190,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       let lan=0;const daQua=quaOf(t,i); // đã qua từ trước (sao cũ, thầy mở hộ): lượt này chưa đạt vẫn đi tiếp được
       if(st)passLevel(t,i,true,st,100*nOk,sec,true,mb); // màn theo bước: âm mừng do màn tổng kết phát (to hơn khi 3 sao)
       else{passLevel(t,i,false,0,0,sec,true);if(!GV()&&!daQua){P.fails=P.fails||{};lan=P.fails[k]=(P.fails[k]||0)+1;save();syncMine()}}
-      const chest=tramChest(t);if(chest){if(!mb)sfx.win();confetti(160,.3)}
+      const chest=tramChest(t);if(chest){if(!mb)sfx.vang();confetti(160,.3)}
       const qua=st>0||daQua;
       // Hết bài (trạm cuối) thì về bản đồ để em tự chọn bài tiếp theo, không nối thẳng sang bài kế (thầy chốt 02/12/2026)
       // Chưa qua (thầy chốt 02/12/2026): lần 1 nút chính "Làm lượt mới", nút phụ "Học lại trạm"; từ lần 2 đổi chỗ hai nút:

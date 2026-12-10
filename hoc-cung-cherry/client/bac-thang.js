@@ -240,7 +240,8 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   if(start<0)start=0;const MG={};let XPL=0;
   const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;let dead=false;
   const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
-  const am=k=>{try{typeof sfx==='object'&&sfx&&sfx[k]&&sfx[k]()}catch(e){}};
+  const AM={tap:'chon',ok:'dung',no:'sai'}; // bộ âm mới của màn bản đồ (client/fx.js): đúng liên tiếp thì cao dần
+  const am=(k,x)=>{k=AM[k]||k;try{typeof sfx==='object'&&sfx&&sfx[k]&&sfx[k](x)}catch(e){}};
   const noteBtn=`<button class="bt-tb bt-nb" aria-label="Mở sổ tay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg><b class="bt-nbn">0</b></button>`;
   root.innerHTML=`<div class="bt" role="region" aria-label="${BT_ESC(T.ten)}"><header class="bt-top"><div class="bt-tr"><button class="bt-tb bt-close" aria-label="Đóng, về bản đồ">✕</button>
     <h1>${BT_ESC(T.ten)}<small>${BT_ESC(o.kick||'')}</small></h1>${o.gv?'<button class="bt-tb bt-cb" aria-pressed="false" title="Lý do của từng màn, chỉ thầy thấy">Căn cứ</button>':''}${noteBtn}</div>
@@ -291,7 +292,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     const av=d.querySelector('.bt-av'),bs=d.querySelector('.bt-bs'),body=d.querySelector('.bt-body');
     for(const [e,h] of s.noi||[]){if(dead)return;av.src=face(e);
       const b=document.createElement('div');b.className='bt-bub dots';b.innerHTML='<i></i><i></i><i></i>';bs.appendChild(b);
-      await sleep(NL?250:Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);await sleep(NL?80:200)}
+      await sleep(NL?250:Math.min(1000,300+btTxt(h).length*8));b.className='bt-bub';b.innerHTML=F(h);am('noi',btTxt(h));await sleep(NL?80:200)}
     if(dead)return;
     const B=s.lam||{loai:'the'};
     if(B.loai==='xong'){xong(body,B);return}
@@ -504,7 +505,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   function mung(k,xp){return new Promise(res=>{setPh(k+1);back.disabled=true;const d=open();
     d.innerHTML=`<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84" src="${face('an-mung')}"><div class="bt-bs"><div class="bt-bub">${F(`Xong lượt ${k+1}/${NL}: **${LU[k]}**! Giỏi lắm, @ten!`)}</div></div></div>
       <div class="bt-card bt-mung">${luHTML(k,k)}${xp?`<p class="bt-xp">+${xp} XP</p>`:''}</div>`;
-    am('ok');try{typeof confetti==='function'&&confetti(50,.35)}catch(e){}
+    am('luot');try{typeof confetti==='function'&&confetti(50,.35)}catch(e){}
     dock(`Học lượt ${k+2} ›`,{},res);go2.textContent='Nghỉ đã';go2.hidden=false;onGo2=()=>{huy();o.onClose&&o.onClose()}})}
   function xong(body,s){setPh(NH.length);
     const vu=VU.map((v,i)=>v&&{...v,i}).filter(v=>v&&v.giay!=null),tong=vu.reduce((a,v)=>a+(v.giay||0),0),hard=vu.filter(v=>v.sai>0);
@@ -516,7 +517,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
       ${o.gv?`<div class="bt-card"><span class="bt-tag" style="background:#e3eef1;color:var(--night)">Cho thầy · chỗ vướng</span>
        <div style="font-size:14.5px;color:var(--mu)">Cả phần học: ${Math.floor(tong/60)} phút ${tong%60} giây · ${hard.length} màn có lần sai</div>
        <table class="bt-vt">${(hard.length?hard.slice().sort((a,b)=>b.sai-a.sai):vu.slice().sort((a,b)=>b.giay-a.giay).slice(0,3)).slice(0,4).map(v=>`<tr><td>${BT_ESC(v.ten)}</td><td>${v.sai} lần sai</td><td>${v.giay}s</td></tr>`).join('')}</table></div>`:''}`;
-    am('ok');dock(s.nut||'Làm câu lấy sao ›',{},()=>{huy();o.onXong&&o.onXong()});
+    am('luot');dock(s.nut||'Làm câu lấy sao ›',{},()=>{huy();o.onXong&&o.onXong()});
     if(NL&&o.onHocLai){go2.textContent='Học lại';go2.hidden=false;onGo2=()=>{huy();o.onHocLai()}}}
   function huy(){dead=true;onGo=onGo2=null}
   // vào giữa trạm (học tiếp lượt đang dở): dải giữ mạch và Sổ tay có sẵn phần của các lượt đã xong
