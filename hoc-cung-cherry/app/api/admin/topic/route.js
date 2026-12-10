@@ -36,9 +36,14 @@ export async function POST(req) {
     if (phan === 'bai-mau' && !new RegExp(`^k${grade}-c\\d+$`).test(chuong || '')) return fail('Bài mẫu cần chọn chương');
     const code = chuong && /^k\d+-[a-z0-9-]+$/.test(chuong) ? chuong.replace(/^k\d+-/, '') + '-' + (phan === 'bai-mau' ? 'mau-' : '') : '';
     const sl = slugify(title), base = `lop${grade}-${code}${phan === 'on-tap' && !/^de-/.test(sl) ? 'de-' : ''}${sl}`.slice(0, 80);
-    const { data: used } = await db.from('ltt_topics').select('slug').like('slug', base + '%');
-    const taken = new Set((used || []).map(r => r.slug));
-    let slug = base; for (let i = 2; taken.has(slug); i++) slug = `${base}-${i}`;
+    // Không dùng LIKE: D1 trên Cloudflare giới hạn mẫu LIKE 50 byte, tên dài thì truy vấn lỗi và slug bị trùng (10/12/2026).
+    let slug = base;
+    for (let i = 2; i < 100; i++) {
+      const { data: dung, error: e } = await db.from('ltt_topics').select('id').eq('slug', slug).maybeSingle();
+      if (e) return fail('Chưa tạo được: ' + e.message, 500);
+      if (!dung) break;
+      slug = `${base}-${i}`;
+    }
     const text = typeof b.text === 'string' && b.text.trim() ? b.text : `\\chude{${title.replace(/[{}\\]/g, '')}}\n\n\\man{1}{${phan === 'on-tap' ? 'Đề' : 'Nhận biết'}}\n`;
     if (chuong === SPECIAL_TOPIC && !special) return fail('Hãy tạo đề từ khu Chuyên Toán.');
     if (special) {
@@ -47,7 +52,7 @@ export async function POST(req) {
     }
     // Dùng mã khu vực ở cột chuong để giữ kiểu và giá trị grade tương thích với cơ sở dữ liệu hiện có.
     const { error } = await db.from('ltt_topics').insert({ slug, title, grade: special ? '9' : grade, status: 'draft', source: text, sort: Math.floor(Number(b.thutu) || 0), nguon: String(b.nguon || '').trim().slice(0, 60) || 'Ngân hàng câu hỏi (giáo viên)', phan, chuong });
-    return error ? fail('Chưa tạo được', 500) : json({ ok: true, id: slug });
+    return error ? fail('Chưa tạo được: ' + error.message, 500) : json({ ok: true, id: slug });
   }
 
   const { data: t } = await db.from('ltt_topics').select('id,source,updated_at,chuong,status,phan').eq('slug', String(b.id || '')).maybeSingle();
