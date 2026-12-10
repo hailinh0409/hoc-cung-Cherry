@@ -6,8 +6,8 @@
      nn  Nối nhanh   — hai cột thẻ, chạm hai thẻ bằng nhau; ghép xong thì thẻ mới vào chỗ trống
      nc  Nhẩm chớp   — phép tính nhẩm, chọn 1 trong 4 đáp án (thầy chốt 10/12: không gõ phím); câu khó dần theo số câu đúng
      pq  Phán quyết  — mệnh đề Toán, chọn Đúng/Sai; câu sai sinh từ lỗi hay gặp
-   Chống học thuộc (thầy 10/12): mọi câu sinh từ mẫu có tham số, không có câu cố định; Nối nhanh ghép biểu thức với biểu thức;
-   máy nhớ 300 câu gần nhất em đã gặp (localStorage tt-gap-<id>) và không ra lại. Công thức vẽ bằng bộ công thức chung của app.
+   Chống học thuộc (thầy 10/12): mọi câu sinh từ mẫu có tham số, không có câu cố định; Nối nhanh: trái là biểu thức có tham số, phải là đáp số cuối (thầy chốt 10/12);
+   máy nhớ 300 câu gần nhất em đã gặp (localStorage tt-gap-<id>) và không ra lại. Công thức vẽ bằng phông Baloo 2 ngay trên máy (ttTex), thầy chốt 10/12; mỗi khoá k của Nối nhanh là GIÁ TRỊ nên trên màn không có hai thẻ cùng giá trị.
    Điểm = số câu đúng trong 60 giây. Thưởng (mỗi trò, mỗi ngày): +1 quả lượt đầu đạt mốc, +2 quả khi phá kỷ lục của chính em
    (lần đầu chơi chỉ ghi kỷ lục). Quả tính chung trần ngày CV_NGAY với trận Thi đấu (addCV(n,1)).
    Dữ liệu: P.tt = {w: tuần, nn/nc/pq: điểm cao nhất tuần, b: {kỷ lục mọi lúc}, dm: {ngày đã nhận quả mốc}, dk: {ngày đã nhận quả kỷ lục}}.
@@ -67,11 +67,9 @@ function ttGapLuu(){try{localStorage.setItem(ttGapKhoa(),JSON.stringify(ttGap().
 function ttMoi(f,tranh){const G=ttGap();let c=null;for(let i=0;i<60;i++){c=f();if(!c)continue;if(tranh&&tranh.has(c.k))continue;if(!G.s.has(c.id))break}
   if(c){G.a.push(c.id);G.s.add(c.id);if(G.a.length>TT_NHO*1.5){G.a=G.a.slice(-TT_NHO);G.s=new Set(G.a)}}return c}
 
-/* ---------- Nối nhanh: hai biểu thức cùng giá trị (không ghép với đáp số, nên thuộc cặp cũng không giúp gì) ----------
-   Mỗi khối: hàm chọn giá trị {k, cach:[các hàm viết giá trị đó]}; cặp = hai cách viết khác nhau. */
-const ttHai=(cach)=>{const ds=ttXao(cach.map(f=>f()).filter(Boolean));const a=ds[0];const b=ds.find(x=>x!==a);return a&&b?[a,b]:null};
+/* ---------- Nối nhanh: mỗi mẫu chọn một giá trị {dap: đáp số cuối, cach: [các cách viết giá trị đó]} ---------- */
 const TT_CAP={
-  6:[[1,()=>{const v=ttRnd(12,99);return {k:'v'+v,cach:[
+  6:[[1,()=>{const v=ttRnd(12,99);return {k:'v'+v,dap:ttS(v),cach:[
        ()=>{const u=ttUoc(v).filter(d=>d<=12);if(!u.length)return null;const d=ttPick(u);return `${d} \\times ${v/d}`},
        ()=>{const a=ttRnd(3,v-3);return `${a} + ${v-a}`},
        ()=>{const b=ttRnd(4,60);return `${v+b} - ${b}`},
@@ -80,12 +78,12 @@ const TT_CAP={
        ()=>{for(const [b,e] of [[2,4],[2,5],[2,6],[3,3],[3,4],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2]])if(b**e===v)return `${b}^{${e}}`;return null}]}}],
      [6,()=>{const q=ttPick([2,3,4,5,6,8,9,10,12]),p=ttPick([...Array(2*q).keys()].filter(x=>x>0&&ttGcd(x,q)===1&&x!==q));
        const tp={2:[5,1],4:[25,2],5:[2,1],8:[125,3],10:[1,1]}[q];
-       return {k:'f'+ttKF(p,q),cach:[
+       return {k:'f'+ttKF(p,q),dap:ttFr(p,q),cach:[
        ()=>ttF(p,q),()=>{const m=ttRnd(2,7);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,5);return ttF(p*m,q*m)},
        ()=>tp&&ttCo(7)?ttS(+(p/q).toFixed(tp[1])):null,
        ()=>p>=2?(a=>`${ttF(a,q)} + ${ttF(p-a,q)}`)(ttRnd(1,p-1)):null,
        ()=>`${p} : ${q}`]}}]],
-  7:[[1,()=>{let v=ttRnd(-60,60);if(Math.abs(v)<4)v=-17;return {k:'v'+v,cach:[
+  7:[[1,()=>{let v=ttRnd(-60,60);if(Math.abs(v)<4)v=-17;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>{const u=ttUoc(Math.abs(v)).filter(d=>d<=12);if(!u.length)return null;const d=ttPick(u),s=ttPick([1,-1]);return `${ttP(s*d)} \\cdot ${ttP(v/d/s)}`},
        ()=>{const a=ttRnd(-40,40)||9;return `${ttS(a)} + ${ttP(v-a)}`},
        ()=>{const b=ttRnd(-30,30)||-7;return `${ttS(v+b)} - ${ttP(b)}`},
@@ -94,8 +92,8 @@ const TT_CAP={
        ()=>v>0&&v<=25&&ttCo(2)?`\\sqrt{${v*v}}`:null,
        ()=>{for(const [b,e] of [[-2,3],[-2,4],[-2,5],[-3,2],[-3,3],[-4,2],[-5,2],[-6,2],[-7,2]])if(b**e===v)return `(${b})^{${e}}`;return null}]}}],
      [1,()=>{const q=ttPick([2,3,4,5,6,8,10]),s=ttPick([1,-1]),p=s*ttPick([...Array(2*q).keys()].filter(x=>x>0&&ttGcd(x,q)===1&&x!==q));
-       const tp={2:1,4:2,5:1,8:3,10:1}[q];return {k:'f'+ttKF(p,q),cach:[
-       ()=>ttF(p,q),()=>{const m=ttRnd(2,6);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,6);return `\\dfrac{${p*m}}{${-q*m}}`},
+       const tp={2:1,4:2,5:1,8:3,10:1}[q];return {k:'f'+ttKF(p,q),dap:ttFr(p,q),cach:[
+       ()=>ttF(p,q),()=>{const m=ttRnd(2,6);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,6);return `\\dfrac{${-p*m}}{${-q*m}}`},
        ()=>tp?ttS(+(p/q).toFixed(tp)):null,
        ()=>{const a=ttRnd(-9,9)||1;return `${ttF(a,q)} + ${ttF(p-a,q).replace(/^-/,'(-')+(p-a<0?')':'')}`},
        ()=>{const m=ttRnd(2,4);return `${ttF(p*m,q)} \\cdot ${ttF(1,m)}`},
@@ -107,24 +105,27 @@ const TT_CAP={
        if(t===2)return {k:`p2${v}${k}_${a}`,cach:[()=>`(${K}${v} - ${a})(${K}${v} + ${a})`,()=>ttDa([[k*k,2],[-a*a,0]],v)]};
        if(t===3)return {k:`p3${v}${a}_${b}`,cach:[()=>`(${v} + ${a})(${v} + ${b})`,()=>ttDa([[1,2],[a+b,1],[a*b,0]],v)]};
        return {k:`p4${v}${a}_${b}`,cach:[()=>`${a===1?'':a}${v}(${v} + ${b})`,()=>ttDa([[a,2],[a*b,1]],v)]}}],
-     [2,()=>{const a=ttPick([20,30,40,50,60,70,80,90,100]),d=ttRnd(1,9),v=a*a-d*d;return {k:'v'+v,cach:[
+     [2,()=>{const a=ttPick([20,30,40,50,60,70,80,90,100]),d=ttRnd(1,9),v=a*a-d*d;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`${a+d} \\cdot ${a-d}`,()=>`${a}^{2} - ${d}^{2}`,()=>ttS(v)]}}],
-     [2,()=>{const a=ttRnd(11,99),b=ttRnd(1,9);const v=(a+b)*(a-b);return {k:'v'+v,cach:[()=>`${a}^{2} - ${b}^{2}`,()=>`${a+b} \\cdot ${a-b}`,()=>ttS(v)]}}]],
-  9:[[3,()=>{const a=ttRnd(2,9),b=ttPick([2,3,5,6,7,10,11]),s=ttPick(ttUoc(a).concat([1]));return {k:`r${a}_${b}`,cach:[
+     [2,()=>{const a=ttRnd(11,99),b=ttRnd(1,9);const v=(a+b)*(a-b);return {k:'v'+v,dap:ttS(v),cach:[()=>`${a}^{2} - ${b}^{2}`,()=>`${a+b} \\cdot ${a-b}`,()=>ttS(v)]}}]],
+  9:[[3,()=>{const a=ttRnd(2,9),b=ttPick([2,3,5,6,7,10,11]),s=ttPick(ttUoc(a).concat([1]));return {k:`r${a}_${b}`,dap:`${a}\\sqrt{${b}}`,cach:[
        ()=>`\\sqrt{${a*a*b}}`,()=>`${a}\\sqrt{${b}}`,
        ()=>{const m=ttRnd(1,a-1);return `${m===1?'':m}\\sqrt{${b}} + ${a-m===1?'':a-m}\\sqrt{${b}}`},
        ()=>{const c=ttPick([2,3,5]);return c===b?null:`\\dfrac{\\sqrt{${a*a*b*c}}}{\\sqrt{${c}}}`},
        ()=>s>1?`\\sqrt{${b*s*s}} \\cdot ${a/s}`:`\\sqrt{${b}} \\cdot ${a}`,
        ()=>{const m=ttRnd(1,4);return `${a+m}\\sqrt{${b}} - ${m===1?'':m}\\sqrt{${b}}`}]}}],
-     [3,()=>{const v=ttRnd(2,15);return {k:'v'+v,cach:[
+     [3,()=>{const v=ttRnd(2,15);return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`\\sqrt{${v*v}}`,()=>v<=6?`\\sqrt[3]{${v**3}}`:null,
        ()=>{const p=ttPick([2,3,5,6,7]);return `\\dfrac{\\sqrt{${p*v*v}}}{\\sqrt{${p}}}`},
        ()=>{const p=ttPick([2,3,5]);return `\\sqrt{${p*v*v}} : \\sqrt{${p}}`},
        ()=>`\\sqrt{${v*v*4}} : 2`,()=>`\\left|${-v}\\right|`]}}],
-     [3,()=>{const [x,y]=ttPick([[3,2],[5,2],[5,3],[6,5],[7,2],[7,3],[7,5],[10,3],[11,2],[11,7],[13,5]]);const v=x-y;return {k:`k${x}_${y}`,cach:[
+     [3,()=>{const [x,y]=ttPick([[3,2],[5,2],[5,3],[6,5],[7,2],[7,3],[7,5],[10,3],[11,2],[11,7],[13,5]]);const v=x-y;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`(\\sqrt{${x}} - \\sqrt{${y}})(\\sqrt{${x}} + \\sqrt{${y}})`,()=>`${x} - ${y}`,()=>`\\sqrt{${v*v}}`]}}]]};
-function ttCap(k,tranh){return ttMoi(()=>{const g=ttMau(TT_CAP,k);if(!g)return null;const h=ttHai(g.cach);if(!h)return null;
-  const [a,b]=Math.random()<.5?h:[h[1],h[0]];return {k:g.k,a:ttM(a),b:ttM(b),id:'n'+a+'|'+b}},tranh)}
+// Thầy chốt 10/12: thẻ bên phải chỉ là ĐÁP SỐ CUỐI (số, phân số tối giản, căn đã rút gọn, đa thức đã khai triển);
+// thẻ bên trái là một cách viết khác (có tham số nên không lặp). Khoá k = đáp số (bỏ tên biến: y²+7y+6 và a²+7a+6 coi là trùng), nên trên màn không có hai đáp số trùng nhau.
+function ttCap(k,tranh){return ttMoi(()=>{const g=ttMau(TT_CAP,k);if(!g)return null;const dap=g.dap!=null?g.dap:g.cach[g.cach.length-1]();
+  const trai=ttXao(g.cach.map(f=>f()).filter(x=>x&&x!==dap));if(!trai.length)return null;
+  return {k:'d'+dap.replace(/(^|[^\\a-z])[a-z](?![a-z])/g,'$1X'),a:ttM(trai[0]),b:ttM(dap),id:'n'+trai[0]}},tranh)}
 
 /* ---------- Nhẩm chớp: câu {q, a, nh} (đáp án đúng a và 3 đáp án nhiễu nh, đều là TeX), chọn 1 trong 4 ----------
    Đáp án nhiễu ưu tiên lỗi hay gặp (sai dấu, quên nhân 2, cộng tử với tử mẫu với mẫu…), rồi mới đến số sát đáp án. */
@@ -262,15 +263,47 @@ function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(
   ({nn:ttNoi,nc:ttNhamChop,pq:ttPhanQuyet})[g](st);tick()}
 function ttBay(t,xau){const s=$('#thuthach .ttsan');if(!s)return;const d=document.createElement('div');d.className='ttbay'+(xau?' xau':'');d.textContent=t;s.appendChild(d);setTimeout(()=>d.remove(),900)}
 
-/* ---------- vẽ công thức: bộ công thức chung của app (MathJax nhẹ, dựng trên máy chủ, nhớ trong máy) ----------
-   Câu sắp ra được vẽ trước trong #ttKho (ẩn) để lúc hiện chỉ lấy lại từ kho, không thấy chữ TeX thô nhấp nháy. */
-function ttKho(){let k=$('#ttKho');if(!k){k=document.createElement('div');k.id='ttKho';k.setAttribute('aria-hidden','true');document.body.appendChild(k)}return k}
-const ttMJ=el=>window.__mjReady&&window.MathJax&&MathJax.typesetPromise?MathJax.typesetPromise([el]).catch(()=>{}):Promise.resolve();
-function ttTruoc(...ds){const d=document.createElement('div');d.innerHTML=ds.join(' ');ttKho().appendChild(d);ttMJ(d).then(()=>d.remove())}
+/* ---------- vẽ công thức bằng phông trò chơi Baloo 2 (thầy chốt 10/12: trò chơi và giao diện dùng Baloo 2, chữ to) ----------
+   Đổi TeX gọn của các mẫu câu thành HTML: phân số đứng, dấu căn vẽ bằng một nét SVG kéo theo chiều cao, số mũ, hệ.
+   Không qua máy chủ, không MathJax: hiện ngay, cùng phông với trò chơi. */
+const TT_KH={cdot:'·',times:'×',gt:'>',lt:'<',Rightarrow:'⇒',circ:'°',left:'',right:''};
+const TT_OPS=new Set(['+','−','=','>','<','⇒','·','×',':']);
+const ttEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TT_CANSVG='<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 60 L2.6 54 L5.4 97 L10 1.5"/></svg>';
+function ttTex(s){let i=0,out='',truoc='';// truoc: loại mảnh vừa viết ('' đầu, 'op' dấu, 'mo' ngoặc mở, 'x' còn lại)
+  const nhom=()=>{let d=1,j=i;while(j<s.length&&d){if(s[j]==='\\'){j+=2;continue}if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}const t=s.slice(i,j-1);i=j;return t};
+  const doi=()=>{while(s[i]===' ')i++;if(s[i]==='{'){i++;return nhom()}if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;return m[0]}return s[i++]||''};
+  const viet=(h,loai)=>{out+=h;truoc=loai};
+  const dau=c=>{const mot=(c==='−'||c==='+')&&(truoc===''||truoc==='op'||truoc==='mo');viet(mot?c:`<span class="to">${c}</span>`,mot?'x':'op')};
+  while(i<s.length){const c=s[i];
+    if(c==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;const n=m[1];
+      if(n==='frac'||n==='dfrac'){const a=doi(),b=doi();viet(`<span class="tf"><span>${ttTex(a)}</span><span>${ttTex(b)}</span></span>`,'x')}
+      else if(n==='sqrt'){let k='';if(s[i]==='['){const j=s.indexOf(']',i);k=s.slice(i+1,j);i=j+1}const a=doi();
+        viet(`<span class="tr${k?' trk':''}">${TT_CANSVG}${k?`<sup>${ttEsc(k)}</sup>`:''}<span>${ttTex(a)}</span></span>`,'x')}
+      else if(n==='widehat'){viet(`<span class="th">${ttTex(doi())}</span>`,'x')}
+      else if(n==='sin'||n==='cos'||n==='tan'||n==='cot'){viet(`<span class="tn">${n}</span>`,'x')}
+      else if(n==='begin'){const env=doi(),end='\\end{'+env+'}',j=s.indexOf(end,i),body=s.slice(i,j);i=j+end.length;
+        viet(`<span class="tcs"><b>{</b><span>${body.split('\\\\').map(r=>`<span>${ttTex(r.trim())}</span>`).join('')}</span></span>`,'x')}
+      else if(n===','||n===' '||n===';'){out+=' '}
+      else if(n in TT_KH){const t=TT_KH[n];if(!t)continue;if(TT_OPS.has(t))dau(t);else viet(t,'x')}
+      else viet(ttEsc(n),'x');continue}
+    if(c==='^'){i++;const a=doi();viet(`<sup>${ttTex(a)}</sup>`,'x');continue}
+    if(c==='{'){i++;const g=nhom();if(g===',')viet(',','x');else viet(ttTex(g),'x');continue}
+    if(c==='}'||c===' '){i++;continue}
+    if(c==='-'||c==='−'){i++;dau('−');continue}
+    if('+=:<>'.includes(c)){i++;dau(c);continue}
+    if(c==='|'){i++;viet('<span class="tab">|</span>',truoc===''||truoc==='op'||truoc==='mo'?'mo':'x');continue}
+    if(c==='('||c==='['){i++;viet(c,'mo');continue}
+    if(/[A-Za-z]/.test(c)){i++;viet(`<i>${c}</i>`,'x');continue}
+    if(c===','){i++;viet(', ','x');continue}
+    if(c===';'){i++;viet('; ','x');continue}
+    i++;viet(ttEsc(c),'x')}
+  return out}
+// chuỗi lẫn chữ và $…$: phần trong $ là công thức
+const ttHtml=s=>String(s).split('$').map((t,j)=>j%2?`<span class="tm">${ttTex(t)}</span>`:ttEsc(t)).join('');
 // thu nhỏ chữ khi công thức rộng hơn thẻ
-function ttVua(el){el.style.fontSize='';const rong=()=>{let t=0;el.querySelectorAll('svg').forEach(v=>{if(!v.closest('svg svg'))t+=v.getBoundingClientRect().width});return t||el.scrollWidth};
-  let f=parseFloat(getComputedStyle(el).fontSize),n=0;while(rong()>el.clientWidth*.92&&f>11&&n++<14){f*=.9;el.style.fontSize=f+'px'}}
-function ttCT(el,html){el.innerHTML=html;el.classList.add('ttcho');return ttMJ(el).then(()=>{el.classList.remove('ttcho');ttVua(el)})}
+function ttVua(el){el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<14){f*=.92;el.style.fontSize=f+'px'}}
+function ttCT(el,s){el.innerHTML=ttHtml(s);ttVua(el);return Promise.resolve()}
 // hàng chờ: luôn có sẵn vài câu đã vẽ trước
 function ttHang(tao,veTruoc,n=3){const h=[];const them=()=>{const c=tao();if(c){h.push(c);veTruoc(c)}};for(let i=0;i<n;i++)them();
   return ()=>{const c=h.shift()||tao();them();return c}}
@@ -282,7 +315,7 @@ function ttNoi(st){const s=$('#thuthach .ttsan'),N=4,L=[],R=[];
   for(let i=0;i<N;i++){const c=moi();L.push(c);R.push(c)}
   const Rv=shuffle(R.map((c,i)=>i)).map(i=>R[i]);R.splice(0,N,...Rv);
   const sau=[];const lay=()=>{let c=null;const t=tranh();while(sau.length&&!c){const x=sau.shift();if(!t.has(x.k))c=x}
-    while(sau.length<3){const x=moi();if(!x)break;sau.push(x);ttTruoc(x.a,x.b)}return c||moi()};
+    while(sau.length<3){const x=moi();if(!x)break;sau.push(x)}return c||moi()};
   lay();
   s.innerHTML=`<div class="ttnoi"><div class="ttcot" id="ttL"></div><div class="ttcot" id="ttR"></div></div>`;
   const ve=(id,A,ben)=>{$(id).innerHTML=A.map((c,i)=>`<button type="button" class="ttthe" data-b="${ben}" data-i="${i}"><span></span></button>`).join('');
@@ -303,7 +336,7 @@ function ttNhamChop(st){const s=$('#thuthach .ttsan');let c=null,khoa=false;
   const mt=x=>x.includes('$')?x:ttM(x);
   const tao=()=>ttNham(st.k,Math.floor(st.diem/5));
   let sau=[];const lay=()=>{const L=Math.floor(st.diem/5);sau=sau.filter(x=>x.L===Math.min(3,L));const x=sau.shift()||tao();
-    while(sau.length<2){const y=tao();if(!y)break;y.L=Math.min(3,L);sau.push(y);ttTruoc(mt(y.q),...[y.a,...y.nh].map(ttM))}return x};
+    while(sau.length<2){const y=tao();if(!y)break;y.L=Math.min(3,L);sau.push(y)}return x};
   const cau=()=>{c=lay();c.ds=ttXao([c.a,...c.nh]);khoa=true;
     Promise.all([ttCT($('#ttCau>span'),mt(c.q)),...[...s.querySelectorAll('[data-c]')].map((b,i)=>{b.classList.remove('ttno','sai');return ttCT(b.firstChild,ttM(c.ds[i]))})])
       .then(()=>{khoa=false;const m=$('#ttCau');m.classList.remove('vao');void m.offsetWidth;m.classList.add('vao')})};
@@ -315,7 +348,7 @@ function ttNhamChop(st){const s=$('#thuthach .ttsan');let c=null,khoa=false;
 // Phán quyết: thẻ mệnh đề, hai nút Sai / Đúng (bàn phím: ← sai, → đúng)
 function ttPhanQuyet(st){const s=$('#thuthach .ttsan');let c=null,khoa=false;
   s.innerHTML=`<div class="ttmd" id="ttMd"><div></div></div><div class="ttds"><button type="button" class="ttsai" data-d="0">Sai</button><button type="button" class="ttdung" data-d="1">Đúng</button></div>`;
-  const sau=[];const lay=()=>{const x=sau.shift()||ttPhan(st.k);while(sau.length<3){const y=ttPhan(st.k);if(!y)break;sau.push(y);ttTruoc(y.s)}return x};
+  const sau=[];const lay=()=>{const x=sau.shift()||ttPhan(st.k);while(sau.length<3){const y=ttPhan(st.k);if(!y)break;sau.push(y)}return x};
   const cau=()=>{c=lay();khoa=true;ttCT($('#ttMd>div'),c.s).then(()=>{khoa=false;const m=$('#ttMd');m.classList.remove('vao');void m.offsetWidth;m.classList.add('vao')})};
   const chon=d=>{if(st.xong||khoa||!c)return;if(d===c.t){st.dung();cau()}else{st.loi($('#ttMd'));cau()}};
   s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>chon(b.dataset.d==='1'));

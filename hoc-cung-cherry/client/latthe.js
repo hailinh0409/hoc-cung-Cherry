@@ -21,11 +21,11 @@ const LT2_CSS = `
 .lt2-bk b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff33}
 .lt2-f{transform:rotateY(180deg);background:#fffaf2;color:#173b43;box-shadow:inset 0 -6px 0 #d9cdb3;font-size:21px;padding:0 6px}
 .lt2-c.ok .lt2-f{background:#dff7e9;color:#14613c;box-shadow:inset 0 -6px 0 #2fd18b}
-.lt2-c.ok .lt2-f::after{content:"✓";position:absolute;top:4px;right:8px;font:900 15px "Nunito",sans-serif;color:#1f8a57}
+.lt2-c.ok .lt2-f::after{content:"✓";position:absolute;top:4px;right:8px;font:900 15px var(--gd);color:#1f8a57}
 .lt2-c.bad .lt2-f{box-shadow:inset 0 0 0 4px #ef4b5f,inset 0 -6px 0 #ef4b5f;background:#fff0f1}
 .lt2-c.bad{animation:tro-rung .45s}
 .lt2-c.ok{cursor:default}
-.lt2-dem{display:flex;justify-content:space-between;padding:0 4px;font:800 13px "Nunito",sans-serif;color:#a9d3d6}
+.lt2-dem{display:flex;justify-content:space-between;padding:0 4px;font:800 13px var(--gd);color:#a9d3d6}
 @media (prefers-reduced-motion:reduce){.lt2-c.moi .lt2-in,.lt2-c.dong .lt2-in,.lt2-c.bad{animation:none}}`;
 
 const lt2Th = state => { const th = ckTh(state); th.open ||= []; th.moi ||= []; th.dong ||= []; return th; };
