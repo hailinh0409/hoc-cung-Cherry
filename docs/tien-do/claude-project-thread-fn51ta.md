@@ -1,4 +1,4 @@
-# Tiến độ: Đưa bộ âm thanh mới vào app (màn bản đồ)
+# Tiến độ: Đưa bộ âm thanh mới vào app (toàn app)
 
 - Nhánh: `claude/project-thread-fn51ta` · PR: (xem PR nháp của nhánh)
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
@@ -11,7 +11,8 @@
 Thầy (10/12/2026): "tôi nhớ đã tạo âm thanh mới rồi mà. Đã thử trên artifact." Bộ âm mới (PR #151) mới chỉ có ở trang thử, chưa vào app.
 
 ## Quyết định đã chốt với thầy
-- 08/12/2026: âm, phông, hiệu ứng mới chỉ áp cho màn bản đồ. Ôn tập, Tự luận, Thi đấu, Đấu 1–1 giữ âm cũ.
+- 08/12/2026: âm, phông, hiệu ứng mới chỉ áp cho màn bản đồ.
+- 10/12/2026: thầy chốt **đồng bộ âm thanh toàn bộ app** ("sao chỉ có mỗi bản đồ"): `ok, no, tap, win, thuong` cũng dùng bộ âm mới. Phông chữ vẫn theo quyết định 08/12 (chỉ màn bản đồ Nunito).
 - 10/12/2026: thầy chốt **không có tiếng líu lo**. Chỉ dùng âm sinh bằng mã, chưa dùng âm thu sẵn CC0.
 
 ## Đã xong
@@ -20,6 +21,8 @@ Thầy (10/12/2026): "tôi nhớ đã tạo âm thanh mới rồi mà. Đã th�
 - [x] `client/bac-thang.js`: tap/ok/no → chon/dung/sai mới; xong lượt → `luot`.
 - [x] `client/tram.js`: câu lấy sao đúng/sai → `dung`/`sai` (leo thang); chạm trên bản đồ → `cham`; trạm khoá → `truot`; rương → `vang`.
 - [x] `client/app.js`: màn câu hỏi mode `'man'` đúng/sai → âm mới; `passLevel` → `ket3`/`ket(st)`; thành tích → `sfx.thuong`.
+- [x] PR #160 (đã gộp 10/12): bộ âm mới ở màn bản đồ, bỏ líu lo.
+- [x] PR thứ hai (10/12): `ok→dung, no→sai, tap→cham`, `win` = nhạc xong trạm không sao, `thuong` (thành tích) = win + cherry vàng. Âm cũ `tone()` chỉ còn dự phòng.
 - [x] `tests/man-buoc.test.mjs` cập nhật; `npm test` 405/405 đạt; app.html 1 021 513 byte.
 
 ## Việc tiếp theo
