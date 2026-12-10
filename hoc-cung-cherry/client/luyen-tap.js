@@ -26,7 +26,7 @@ function ltPanel(L){const muc=CV_LT_MUC,rw=n=>`<span class="ltq">+${n}${cvIco(16
     ${row('sao',JICO.star,'#e09b00',L.weak.length,...nv('sao','Nâng 2 bài lên 3★'))}
     ${row('de',JICO.ontap,'#7a67ef',0,...nv('de','Làm 1 đề'))}</div>`}
 function bindLuyen(L){
-  $$('#jdock [data-lt]').forEach(b=>b.onclick=()=>{sfx.tap();JOPEN='';const id=b.dataset.lt;
+  $$('#jdock [data-lt],#gnav [data-lt]').forEach(b=>b.onclick=()=>{sfx.tap();JOPEN='';const id=b.dataset.lt;
     if(id==='giao')return GV()?asgForm():ltGiao();if(id==='sua')return redo();if(id==='de')return onTap();if(id==='sao')return ltWeakList();
     const x=ltTL(curK)[0];if(x)return bmList(x.n);const ch=chapsOf(curK).filter(c=>c.ch&&c.ch.n&&tlLive(curK,c.ch.n).length).pop();
     if(ch)return bmList(ch.ch.n);jdock();toast('Khối này chưa có bài Rèn trình bày.')});

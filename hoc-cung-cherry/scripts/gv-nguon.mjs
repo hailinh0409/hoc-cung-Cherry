@@ -31,8 +31,12 @@ export function topNames(src) {
 }
 
 export function gvSource() {
-  const src = readFileSync(new URL('../client/gv.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  return src + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
+  const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  // Thanh dưới 4 mục + Trang chủ dạng lưới (client/trang-chu.js, .css): bản thử chỉ giáo viên thấy (10/12/2026)
+  const src = R('gv.js') + '\n' + R('trang-chu.js');
+  const css = transformSync(R('trang-chu.css'), { loader: 'css', target: ['chrome64', 'safari12'], minify: true }).code;
+  return src + `\n(function(){var s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.appendChild(s)})();`
+    + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
 }
 
 // Dạng câu kéo/chạm thẻ (client/q2.js) kèm CSS của nó (client/q2.css, nén) thay vào chỗ '@@Q2CSS@@' (09/12/2026)
