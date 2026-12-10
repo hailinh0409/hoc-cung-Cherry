@@ -12,7 +12,7 @@ Mẫu: `ngan-hang/tram-luyen/lop7/k7-b13.tex`; cú pháp: `docs/ban-do-tram/tram
 Thầy (10/12/2026): "Chúng ta triển khai trạm kĩ năng cho lớp 9. Soạn từ bài 1. Ưu tiên các câu hỏi có tham số để học sinh học lại vẫn ra câu hỏi mới."
 
 ## Quyết định đã chốt với thầy
-- Có bản mới thì đè bản thử cũ luôn (10/12).
+- Dán bản mới là thay luôn bài học sinh đang học, không qua bản thử (10/12, thầy nói rõ: "dán là thay luôn bài học sinh đang học").
 - Bấm Học vào trạm luyện là làm câu 1 ngay, không có nút Bắt đầu (10/12).
 - Trạm chỉ gồm câu hỏi, 10–15 câu/trạm, dễ → khó, có câu hình vẽ, không lý thuyết, không nhắc SGK.
 - Ưu tiên câu có tham số (`%@ ... ngaunhien`).
@@ -21,7 +21,7 @@ Thầy (10/12/2026): "Chúng ta triển khai trạm kĩ năng cho lớp 9. Soạ
 
 ## Đã xong (đã commit)
 - [x] Bài 1 `ngan-hang/tram-luyen/lop9/k9-b1.tex`: 4 trạm (13, 12, 12, 14 câu), 30/51 câu có tham số, 5 hình mặt phẳng tọa độ (1 hình theo tham số, 5 bản). Đủ dạng mới expl, exld, exloi, exdien, exfbs, exsx.
-- [x] Thầy chốt 10/12: dán bản thử khi bài đã có bản thử thì đè lên bản thử cũ (client/gv.js `banThuCu`, `pasteThu`), không tạo thêm bản nháp.
+- [x] Thầy chốt 10/12: nút "Dán bản mới (thay bài đang học)" thay thẳng nội dung bài đang giao (client/gv.js `pasteThu` gọi `saveText`, bản cũ ở ban_truoc, hoàn tác được). Chạy thử cục bộ: dán k9-b1 vào soan-k9-b1 → bài đang giao thành 4 trạm luyện. Sửa docs/ban-do-tram/tram-luyen.md mục 3.
 - [x] Thầy chốt 10/12: trạm luyện bấm Học là vào câu 1 luôn, bỏ màn giới thiệu có nút Bắt đầu (client/app.js `startLevel`; vẫn chờ tải trước, hiện "Đang chuẩn bị…"). Đã chạy thử cục bộ (wrangler dev, tài khoản giáo viên): vào thẳng câu 1.
 - [x] `tests/tram-luyen.test.mjs`: kiểm mọi thư mục `ngan-hang/tram-luyen/lop*/` (trước chỉ lop7).
 
