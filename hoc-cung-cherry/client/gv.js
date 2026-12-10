@@ -23,7 +23,7 @@ function pasteNew(L){const k=curK,name=L.lt?lessonName(L):L.title;
 
 /* Bản thử cho bài đã có chủ đề đang giao: nháp cùng bài, chỉ giáo viên thấy; chốt thì bấm "Cho học sinh dùng bản này" */
 /* Thầy chốt 10/12/2026: dán bản mới khi bài đã có bản thử thì đè lên bản thử cũ (giữ một bản thử mỗi bài), không tạo thêm. */
-const banThuCu=t=>TOPICS.find(x=>x!==t&&x.khoi===t.khoi&&x.chuong===t.chuong&&x.status!=='giao'&&x.nguon==='Bản thử (giáo viên)');
+const banThuCu=t=>TOPICS.find(x=>x!==t&&x.khoi===t.khoi&&x.chuong===t.chuong&&x.status!=='giao'&&/^Bản thử/.test(x.nguon||''));
 function pasteThu(t){overlay(`<h2 style="font-size:24px">Dán bản thử</h2><p class="tnote">${esc(t.title)} · Khối ${t.khoi}<br>Dán toàn bộ LaTeX của bản mới. Bản thử chỉ thầy thấy, nằm cạnh bài đang giao; học sinh vẫn học bản cũ đến khi thầy bấm <b>Cho học sinh dùng bản này</b>.${banThuCu(t)?'<br><b>Bài đã có bản thử: bản mới sẽ đè lên bản thử cũ.</b>':''}</p>
     <textarea class="code" id="pn" spellcheck="false" placeholder="\\chude{...}"></textarea><div id="pnErr"></div>
     <button class="btn" id="pnS">Kiểm tra và tạo bản thử</button><button class="btn alt" id="pnC">Hủy</button>`);
