@@ -1,8 +1,8 @@
 # Tiến độ: Thử thách 60 giây (trò chơi tốc độ) trong trang Thi đấu
 
-- Nhánh: `claude/project-thread-mes9tg` · PR: (nháp)
+- Nhánh: `claude/project-thread-mes9tg` · PR: #168 (nháp)
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
-- Trạng thái: đang làm
+- Trạng thái: bản thử xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Mã chính ở `hoc-cung-cherry/client/thu-thach.js` + `thu-thach.css`, ghép vào `public/gv.js` (chỉ giáo viên tải) qua `scripts/gv-nguon.mjs`.
@@ -25,10 +25,14 @@ Thầy (10/12): "Nghiên cứu đặt thêm phần Thử thách (trò chơi dạ
 - Bảng xếp hạng: theo tuần (điểm cao nhất tuần, làm mới thứ Hai), trong khối của em, mỗi trò một bảng.
 
 ## Đã xong (đã commit)
-- [ ] (đang làm)
+- [x] Dải Thử thách trong trang Thi đấu (dưới Thi đấu đơn), khoá khi còn bài giao.
+- [x] Màn chơi chung 60 giây (đếm 3-2-1, thanh giờ, sai −3 giây) và 3 trò Nối nhanh, Nhẩm chớp, Phán quyết, số tự sinh khối 6–9.
+- [x] Thưởng quả + kỷ lục (P.tt), nhiệm vụ ngày `tt` (chỉ thêm khi ttMo() đúng, tức giáo viên).
+- [x] Bảng xếp hạng top 10 tuần theo khối (the.tt, 3 truy vấn trong danhSachHs), kiểm dữ liệu ở validate.js.
+- [x] npm test 405/405; chạy thử bằng Playwright trên wrangler dev (khối 7, 8): đủ 3 trò, kết quả, bảng top 10, nhiệm vụ ngày, không lỗi trang.
 
 ## Việc tiếp theo
-Hoàn thành 3 trò, móc vào app, bảng xếp hạng, kiểm tra.
+Chờ thầy chơi thử và duyệt. Khi thầy chốt cho học sinh: đổi `ttMo()` (thu-thach.js) và chuyển mã từ gv.js sang app; cân nhắc chống gian lận điểm tt (máy chủ hiện chỉ chặn 0..200).
 
 ## File liên quan
 - `AGENTS.md`

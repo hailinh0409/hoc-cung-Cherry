@@ -33,8 +33,9 @@ export function topNames(src) {
 export function gvSource() {
   const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   // Thanh dưới 4 mục + Trang chủ dạng lưới (client/trang-chu.js, .css): bản thử chỉ giáo viên thấy (10/12/2026)
-  const src = R('gv.js') + '\n' + R('trang-chu.js');
-  const css = transformSync(R('trang-chu.css'), { loader: 'css', target: ['chrome64', 'safari12'], minify: true }).code;
+  // Thử thách 60 giây trong trang Thi đấu (client/thu-thach.js, .css): bản thử chỉ giáo viên thấy (10/12/2026)
+  const src = R('gv.js') + '\n' + R('trang-chu.js') + '\n' + R('thu-thach.js');
+  const css = transformSync(R('trang-chu.css') + '\n' + R('thu-thach.css'), { loader: 'css', target: ['chrome64', 'safari12'], minify: true }).code;
   return src + `\n(function(){var s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.appendChild(s)})();`
     + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
 }
