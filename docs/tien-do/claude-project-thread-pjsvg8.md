@@ -1,6 +1,6 @@
 # Tiến độ: Sửa câu Thi đấu hiện mã LaTeX thô, chặn công thức lệch
 
-- Nhánh: `claude/project-thread-pjsvg8` · PR: (xem PR mở từ nhánh này)
+- Nhánh: `claude/project-thread-pjsvg8` · PR: #192
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
