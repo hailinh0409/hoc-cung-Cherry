@@ -1622,6 +1622,13 @@ function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k
   if(ex)delete P.saved[ex[0]];else{if(Object.keys(P.saved).length>=60)return toast('Đã lưu tối đa 60 câu. Em bỏ bớt câu cũ nhé.');
     const {raw,...q2}=q;P.saved[(q.key||'q')+'-'+Date.now().toString(36)]={k:q.key,title:q.title||(G.t&&G.t.title)||'',q:q2,at:new Date().toISOString()};toast(`${bookmark(true)}<span>Đã lưu câu hỏi và lời giải vào <b>Làm lại câu sai › Đã lưu</b></span>`)}
   save();syncMine();if(btn)btn.innerHTML=bookmark(isSaved(q))+(btn.dataset.lbl?' '+(isSaved(q)?'Đã lưu':'Lưu câu này'):'')}
+// Hình trong đề tự co giãn theo chỗ trống còn lại của màn (thầy chốt 10/12/2026): rộng tới hết cột đề, cao tới hết phần màn còn trống (ít nhất 30% màn), không phóng quá 3 lần cỡ gốc. Dùng chung Trạm, Ôn tập, Thi đấu.
+function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');if(!sm||!G||G.done||!st.clientHeight)return;const ims=[...sm.querySelectorAll('img.fig')].filter(i=>i.naturalWidth);if(!ims.length)return;
+  const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,used=c.offsetHeight+n(cc.marginTop)+n(cc.marginBottom)-ims.reduce((s,i)=>s+i.offsetHeight,0);
+  const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/ims.length;
+  ims.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight;i.style.width=Math.max(40,Math.floor(Math.min(sm.clientWidth,w*3,room*w/h)))+'px'})}
+function qFitAll(){qFit();$$('#qc .stem img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
+addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
 function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
   const reviewTopic=G.mode==='man'?G.t:['so','one'].includes(G.mode)?TOPICS.find(t=>t.id===q.tid):null;
   const reviewButton=$('#playTheory');reviewButton.hidden=!hasTheory(reviewTopic);
@@ -1640,7 +1647,7 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
      <div class="mcol">${G.R.map((x,j)=>`<button class="mi" data-s="R" data-j="${j}" style="animation-delay:${.07*j+.1}s"><span class="tx">${tex(x.t)}</span></button>`).join('')}</div></div>
      <div class="hint">Chạm một ô bên trái, rồi chạm ô bên phải để nối; cặp đã nối cùng màu. Chạm lại để bỏ nối.</div>`}
   if(isQ2(q))h+=`<div id="q2a"></div>`;
-  st.innerHTML=h+'</div>';typeset(st);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
+  st.innerHTML=h+'</div>';st._ts=typeset(st);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
   $('#editB')&&($('#editB').onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const bs=qBlocks(t.raw),b=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong chủ đề (có thể đã được sửa).');editQ(t,b)});
   $('#saveB')&&($('#saveB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)});
   if(nh)$('#hintB').onclick=()=>{if(G.done)return;sfx.tap();G.hu=Math.min(G.hu+1,nh);G.htot=(G.htot||0)+1;const box=$('#hintsBox');box.style.display='';
@@ -1661,7 +1668,8 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
     $$('#dock button').forEach(b=>b.onclick=()=>keyIn(b.dataset.k))}
   if(q.type==='exmatch'){$$('#stage .mi').forEach(b=>b.onclick=()=>tapMatch(b));if(SV)paintMatch();
     if(!RK&&!CN){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="mchk" disabled>Kiểm tra</button></div>`;$('#mchk').onclick=checkMatch}}
-  if(RK){rkBar();startTimer(q)}}
+  if(RK){rkBar();startTimer(q)}
+  qFitAll();const ts=st._ts;ts&&ts.then&&ts.then(qFit)}
 /* Thi đấu: một đồng hồ cho cả trận (tổng thời gian chuẩn của các câu); đồng hồ dừng khi đọc lời giải. */
 const qLim=q=>(RANK_TIME[Math.min(3,q.level||0)]+(q.type==='exmatch'||q.type==='extf'?15:0)+(q.type==='exsd'?SD_SLOT_S*q2Slots(q):q.type==='exsx'?SX_EXTRA_S:0))*1000;
 const fmtT=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
