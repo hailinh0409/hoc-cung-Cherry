@@ -9,7 +9,7 @@ import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, statSy
 import { join, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import { parseBank, errorText } from '../lib/latex.js';
+import { parseBank, errorText, congThucLoi } from '../lib/latex.js';
 import { figBlocks, figRows } from '../lib/figcode.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,7 +94,9 @@ if (cmd === 'kiemtra' || cmd === 'day') {
   let ok = 0, skip = 0, bad = 0;
   for (const f of files) {
     const { meta, source } = readFileTopic(f), P = parseBank(source), name = basename(f);
-    if (P.errors.length) { bad++; console.log(`✗ ${name}`); P.errors.forEach(e => console.log('    ' + errorText(e))); continue; }
+    // Công thức lệch chỉ là cảnh báo trong app (không ẩn bài), nhưng khi soạn/đẩy từ máy thì chặn hẳn (10/12/2026).
+    const loi = [...P.errors, ...congThucLoi(source)];
+    if (loi.length) { bad++; console.log(`✗ ${name}`); loi.forEach(e => console.log('    ' + errorText(e))); continue; }
     if (cmd === 'kiemtra') { ok++; const { c } = count(source); console.log(`✓ ${name}: ${c.tong} câu (M1 ${c.m1}, M2 ${c.m2}, M3 ${c.m3}, M4 ${c.m4})`); continue; }
     if (source.includes('$ltt$')) { bad++; console.log(`✗ ${name}: chứa chuỗi $ltt$`); continue; }
     const { data: cur, error } = await db.from('ltt_topics').select(FIELDS).eq('slug', meta.slug).maybeSingle();

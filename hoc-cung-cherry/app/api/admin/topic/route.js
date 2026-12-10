@@ -1,7 +1,7 @@
 import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 import { toStatus, SPECIAL_TOPIC } from '@/lib/topics';
-import { errorText, parseBank } from '@/lib/latex';
+import { errorText, parseBank, congThucLoi } from '@/lib/latex';
 import { inspectChatSource, replaceChatBlock } from '@/lib/chat-source';
 import { plainName } from '@/lib/names';
 
@@ -14,6 +14,13 @@ function specialExamError(text, publishing = false) {
   if (errors.length) return 'Đề Chuyên Toán có lỗi LaTeX. Thầy kiểm tra lại nội dung.';
   if (publishing && !questions.length) return 'Cần ít nhất một câu tự luận trước khi duyệt.';
   return '';
+}
+// Công thức lệch ($ thiếu/thừa, ngoặc {} không cân) làm học sinh thấy nguyên mã LaTeX (10/12/2026).
+// Chặn khi bản lưu có thêm công thức lệch so với bản cũ (bản cũ đã lệch sẵn vẫn lưu được để sửa dần).
+function congThucMoi(text, cu = '') {
+  const loi = congThucLoi(text);
+  if (loi.length <= congThucLoi(cu).length) return '';
+  return 'Công thức bị lệch, học sinh sẽ thấy nguyên mã LaTeX. Thầy sửa giúp:\n' + loi.slice(0, 5).map(e => `Dòng ${e.line}: ${e.msg}`).join('\n');
 }
 const sameTime = (a, b) => Date.parse(a || 0) === Date.parse(b || 0);
 
@@ -45,6 +52,7 @@ export async function POST(req) {
       slug = `${base}-${i}`;
     }
     const text = typeof b.text === 'string' && b.text.trim() ? b.text : `\\chude{${title.replace(/[{}\\]/g, '')}}\n\n\\man{1}{${phan === 'on-tap' ? 'Đề' : 'Nhận biết'}}\n`;
+    { const m = congThucMoi(text); if (m) return fail(m); }
     if (chuong === SPECIAL_TOPIC && !special) return fail('Hãy tạo đề từ khu Chuyên Toán.');
     if (special) {
       const message = specialExamError(text);
@@ -97,7 +105,9 @@ export async function POST(req) {
     try { up.source = replaceChatBlock(t.source, draft.block); }
     catch (error) { return fail(error.message); }
     up.ban_truoc = t.source;
+    const m = congThucMoi(up.source, t.source); if (m) return fail(m);
   }
+  if (!editingChat && typeof b.text === 'string') { const m = congThucMoi(b.text, t.source); if (m) return fail(m); }
   if (!editingChat && typeof b.text === 'string') { up.source = b.text; up.ban_truoc = t.source; const m = b.text.match(/\\chude\s*\{([^}]*)\}/); if (m && m[1].trim()) up.title = m[1].trim(); }
   if (b.trangthai) { const s = toStatus(b.trangthai); if (!s) return fail('Trạng thái không hợp lệ'); up.status = s; }
   if (b.phan) { if (!PHAN.includes(b.phan)) return fail('Phần không hợp lệ'); up.phan = b.phan; }

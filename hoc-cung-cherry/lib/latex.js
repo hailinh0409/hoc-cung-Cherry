@@ -62,6 +62,31 @@ export const HINHBUOC = /\\begin\{hinhbuoc\}([\s\S]*?)\\end\{hinhbuoc\}/g;
 export const HB_MAX = 8;
 const TIKZ_ONE = /\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 const noComment = s => String(s || '').replace(/\r/g, '').replace(/(^|[^\\])%.*$/gm, '$1');
+// Công thức lệch (10/12/2026): một $ thiếu/thừa hoặc ngoặc {} không cân trong $…$ làm MathJax bỏ qua cả công thức,
+// học sinh thấy nguyên mã LaTeX (vd "$M = \sqrt{30-10\sqrt{5}$" thiếu một "}"). Trả về [{ line, msg }].
+// Bỏ qua chú thích % và hình tikzpicture (nhãn hình có $ riêng, đã có bước dịch hình kiểm).
+export function congThucLoi(raw) {
+  const s = noComment(raw).replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, m => m.replace(/[^\n]/g, ' '));
+  const out = [], lineAt = i => s.slice(0, i).split('\n').length;
+  const doan = (a, b) => s.slice(a, b).replace(/\s+/g, ' ').trim().slice(0, 80);
+  let mode = 0, start = 0, depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '\\') { i++; continue; }  // \$, \{, \}, \\ và lệnh: bỏ qua kí tự sau dấu \
+    if (c === '$') {
+      if (!mode) { mode = s[i + 1] === '$' ? 2 : 1; start = i; if (mode === 2) i++; depth = 0; continue; }
+      if (mode === 2 && s[i + 1] !== '$') { out.push({ line: lineAt(start), msg: `Công thức $$…$$ chỉ đóng bằng một dấu $: ${doan(start, i + 1)}` }); mode = 0; continue; }
+      if (depth) out.push({ line: lineAt(start), msg: `Công thức ${depth > 0 ? 'thiếu ' + depth : 'thừa ' + -depth} dấu "}": ${doan(start, i + 1)}` });
+      if (mode === 2) i++;
+      mode = 0; continue;
+    }
+    if (!mode) continue;
+    if (c === '{') depth++; else if (c === '}') depth--;
+    else if (c === '\n' && /^\n[ \t]*\n/.test(s.slice(i))) { out.push({ line: lineAt(start), msg: `Công thức chưa có dấu $ đóng: ${doan(start, i)}` }); mode = 0; }
+  }
+  if (mode) out.push({ line: lineAt(start), msg: `Công thức chưa có dấu $ đóng: ${doan(start, start + 80)}` });
+  return out;
+}
 export const hbFrame = (tikz, k) => '\\lttbuoc{' + k + '}\n' + tikz;
 export function parseHinhBuoc(body) {
   body = noComment(body);
@@ -419,6 +444,8 @@ export function parseBank(raw) {
   const all = levels.flatMap(l => l.qs);
   if (all.some(q => q.type === 'extl') && all.some(q => q.type !== 'extl'))
     errors.push({ msg: 'Đề tự luận (\\begin{extl}) không trộn chung với câu trắc nghiệm, đúng/sai, điền số, nối ý. Thầy tách thành hai đề.' });
+  // Công thức lệch: chỉ cảnh báo (không ẩn cả bài khỏi học sinh); lưu trên app và các script soạn bài thì chặn.
+  for (const e of congThucLoi(raw)) warnings.push(e);
   return { topic, levels, errors, warnings, theory, lesson, chat, trams };
 }
 

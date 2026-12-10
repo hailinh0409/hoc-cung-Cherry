@@ -220,7 +220,7 @@ function qBlocks(text){const out=[],re=new RegExp('\\\\man\\s*\\{([^}]*)\\}\\s*\
     else out.push({lv:Math.max(lv,0),type:m[3],start:m.index,end:m.index+m[0].length,raw:m[0]})}
   return out}
 function parseOne(raw){const P=parseBank('\\chude{x}\n\\man{1}{x}\n'+raw);const n=(raw.match(new RegExp('\\\\begin\\{('+QTYPES+')\\}','g'))||[]).length;
-  const errs=P.errors.map(e=>e.msg);if(n!==1)errs.push(n?'Mỗi lần chỉ sửa một câu (một cặp \\begin…\\end).':'Chưa có \\begin{ex|extf|exfb|exmatch|extl}…\\end{…}.');
+  const errs=P.errors.map(e=>e.msg);congThucLoi(raw).forEach(e=>errs.push(e.msg));if(n!==1)errs.push(n?'Mỗi lần chỉ sửa một câu (một cặp \\begin…\\end).':'Chưa có \\begin{ex|extf|exfb|exmatch|extl}…\\end{…}.');
   return {q:P.levels[0]&&P.levels[0].qs[0],errors:errs}}
 const QT={ex:'\\begin{ex}\nĐề bài\n\\choice{$A$ \\sai{Vì sao A sai}}{\\True $B$}{$C$ \\sai{Vì sao C sai}}{$D$ \\sai{Vì sao D sai}}\n\\goiy{Gợi ý}\n\\loigiai{Lời giải}\n\\end{ex}',
   extf:'\\begin{extf}\nĐề bài. Mỗi khẳng định sau đúng hay sai?\n\\choiceTF{\\True Ý a}{Ý b}{\\True Ý c}{Ý d}\n\\loigiai{Lời giải}\n\\end{extf}',
@@ -257,7 +257,7 @@ function qedit(t){QE=t.id;t=TOPICS.find(x=>x.id===QE)||t;show('track');$('#trTit
   $('#qUndo')&&($('#qUndo').onclick=()=>saveText(t,t.prev,'Đã hoàn tác.'))}
 function journeyOr(){if(curK===CHUYEN_TOAN)return onTap();const t=TOPICS.find(x=>x.id===curT?.id);if(t&&isDe(t))onTap();else journey()}
 async function saveText(t,text,msg,extra){try{const changes=extra||{text,banTruoc:t.raw,capnhat:new Date().toISOString()};const r=await DB.doc('topics/'+t.id).update({...changes,base:t.upd});if(r&&r.updated_at){t.upd=r.updated_at;t.prev=t.raw;t.raw=text;const P=parseTopic(text);t.theory=P.theory;t.lesson=P.lesson;t.chat=P.chat;t.chatValid=P.chatValid}closeOvl();sfx.ok();toast(msg);const on=$$('.scr.on')[0]?.id;if(QE&&on==='track')qedit(TOPICS.find(x=>x.id===QE)||t);else if(BANKON&&on==='track')bank(true);return true}
-  catch(e){msgBox('Chưa lưu được',esc(e&&e.message||'Lỗi kết nối'));if(e&&e.status===409&&typeof loadAll==='function')loadAll().then(()=>{const on=$$('.scr.on')[0]?.id;if(on!=='track')return;if(QE){const x=TOPICS.find(y=>y.id===QE);if(x)qedit(x)}else if(BANKON)bank(true)}).catch(()=>{})}}
+  catch(e){msgBox('Chưa lưu được',esc(e&&e.message||'Lỗi kết nối').replace(/\n/g,'<br>'));if(e&&e.status===409&&typeof loadAll==='function')loadAll().then(()=>{const on=$$('.scr.on')[0]?.id;if(on!=='track')return;if(QE){const x=TOPICS.find(y=>y.id===QE);if(x)qedit(x)}else if(BANKON)bank(true)}).catch(()=>{})}}
 function editQ(t,bi,lvNew){const bs=qBlocks(t.raw),b=bi!=null?bs[bi]:null;const initialType=t.khoi===CHUYEN_TOAN?'extl':'ex';let raw=b?b.raw:QT[initialType];
   overlay(`<h2 style="font-size:26px">${b?'Sửa câu hỏi':'Thêm câu mới'}</h2>${b?'':`<div class="seg qtype">${Object.entries(TYPE).filter(([k])=>t.khoi!==CHUYEN_TOAN||k==='extl').map(([k,v])=>`<button data-qt="${k}" class="${k===initialType?'on':''}">${v}</button>`).join('')}</div>`}
     <textarea class="code" id="qx" spellcheck="false">${esc(raw)}</textarea>
@@ -376,6 +376,8 @@ function bankList(){const td=BK.tab==='td',qq=plain(BK.q),all=bankItems(BK.k),E=
   // Elo (chỉ giáo viên): bài có \man thì so với mức đang gắn; bài theo trạm thì so với mức lúc học sinh làm
   const mucX=x=>{const r=E[keyRaw(x.b.raw)];return x.cm?x.n:r&&r[3]},lechX=x=>!isDe(x.t)&&eloLech(E[keyRaw(x.b.raw)],mucX(x)),nLech=Object.keys(E).length?all.filter(lechX).length:0;
   if(BK.lech)it=it.filter(lechX);BK.E=E;BK.mucX=mucX;
+  // Câu có công thức lệch ($ thiếu/thừa, ngoặc {} không cân): học sinh thấy nguyên mã LaTeX (10/12/2026)
+  const ctX=x=>congThucLoi(x.b.raw).length>0,nCt=all.filter(ctX).length;if(BK.ct&&!nCt)BK.ct=false;if(BK.ct)it=it.filter(ctX);
   if(td)it=it.filter(x=>!isDe(x.t)&&x.t.status==='giao'&&!x.t.errors.length&&inMoc(x.t));
   if(BK.bai)it=it.filter(x=>x.t.id===BK.bai);
   if(BK.man)it=it.filter(x=>String(x.n)===BK.man);
@@ -384,13 +386,14 @@ function bankList(){const td=BK.tab==='td',qq=plain(BK.q),all=bankItems(BK.k),E=
   if(qq)it=it.filter(x=>plain(x.b.raw).includes(qq));
   const c={},ty={};it.forEach(x=>{c[x.n]=(c[x.n]||0)+1;ty[x.b.type]=(ty[x.b.type]||0)+1});
   const bt=BK.bai&&TOPICS.find(t=>t.id===BK.bai),addN=isDe(bt||{})?1:(Number(BK.man)||(td?4:1));
-  $('#bkSum').innerHTML=(nLech||BK.lech?`<button class="btn sm ${BK.lech?'':'alt'}" id="bkLech">${BK.lech?'✓ ':''}Câu lệch mức theo Elo (${nLech})</button>`:'')+`<p class="bksum"><b>${it.length} câu</b> · M1 ${c[1]||0} · M2 ${c[2]||0} · M3 ${c[3]||0} · M4 ${c[4]||0} · ${Object.entries(TYPE).map(([k,v])=>`${v} ${ty[k]||0}`).join(' · ')}</p>`+
+  $('#bkSum').innerHTML=(nCt?`<button class="btn sm ${BK.ct?'':'co'}" id="bkCt">${BK.ct?'✓ ':'⚠ '}Câu công thức lỗi, học sinh thấy mã LaTeX (${nCt})</button>`:'')+(nLech||BK.lech?`<button class="btn sm ${BK.lech?'':'alt'}" id="bkLech">${BK.lech?'✓ ':''}Câu lệch mức theo Elo (${nLech})</button>`:'')+`<p class="bksum"><b>${it.length} câu</b> · M1 ${c[1]||0} · M2 ${c[2]||0} · M3 ${c[3]||0} · M4 ${c[4]||0} · ${Object.entries(TYPE).map(([k,v])=>`${v} ${ty[k]||0}`).join(' · ')}</p>`+
     (bt?`<button class="btn sm" id="bkAdd">+ Thêm câu ${isDe(bt)?'vào đề':'Mức '+addN} · ${esc(bt.title)}</button>`:'')+(td?bankTdTable(all):'');
   BK.cur=it.slice(0,BK.lim);
   $('#bkList').innerHTML=(BK.cur.length?BK.cur.map(bankCard).join(''):'<div class="tbox"><p>Không có câu nào khớp bộ lọc.</p></div>')+
     (it.length>BK.lim?`<button class="btn alt" id="bkMore">Xem thêm (còn ${it.length-BK.lim} câu)</button>`:'');
   typeset($('#bkList'));
   $('#bkAdd')&&($('#bkAdd').onclick=()=>{sfx.tap();bankAdd(bt,addN)});
+  $('#bkCt')&&($('#bkCt').onclick=()=>{sfx.tap();BK.ct=!BK.ct;BK.lim=25;bankList()});
   $('#bkLech')&&($('#bkLech').onclick=()=>{sfx.tap();BK.lech=!BK.lech;BK.lim=25;bankList()});
   $('#bkMore')&&($('#bkMore').onclick=()=>{BK.lim+=25;bankList()});
   const td0=$('#trk details.bktd');td0&&(td0.ontoggle=()=>{BK.tdOpen=td0.open});
