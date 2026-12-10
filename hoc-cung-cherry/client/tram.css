@@ -73,14 +73,17 @@
 #play.sang .q2kho .blk,#play.sang .pl-ks .blk,#play.sang .pl-in .blk{font-size:var(--nd-pa,20px);min-height:50px;padding:8px 14px}
 #play.sang .sx-ln{font-size:19px}#play.sang .sd-tb,#play.sang .sd-slot:not(.cc){font-size:18px}
 #play.sang .pl-k h4{font-size:17px}#play.sang .pl-in i{font-size:14px}#play.sang .q2kho .tip{font-size:14px}
-/* Bản thử chỉ giáo viên (thầy hỏi 10/12/2026): trạm luyện đặt đề trong bóng chat của Cherry. Cherry đứng phía trên, chiếm phần màn
-   còn trống (to nhất 190px, nhỏ nhất 76px), câu có hình hoặc bàn phím thì tự nhỏ lại; bóng chat có đuôi chỉ lên Cherry. */
-#play.sang.bong .stage::before{display:none}#play.sang.bong .stage::after{flex:1 1 0}
-.cbch{flex:2 1 0;min-height:76px;max-height:190px;display:flex;align-items:flex-end;padding-left:18px;overflow:hidden}
-.cbch img{height:100%;max-height:190px;min-height:70px;width:auto;filter:drop-shadow(0 4px 4px #12313a22);animation:cbIn .35s ease-out}
-@keyframes cbIn{from{transform:translateY(10px);opacity:0}}
-.cbub{position:relative;margin-top:6px;background:#fff;border:2px solid #f2e3d3;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 #12313a14,0 8px 22px #12313a12}
-.cbub::before{content:"";position:absolute;left:52px;top:-10px;width:16px;height:16px;background:#fff;border-left:2px solid #f2e3d3;border-top:2px solid #f2e3d3;transform:rotate(45deg)}
-.cbub .stem{margin:0}
-@media (prefers-reduced-motion:reduce){.cbch img{animation:none}}
-#play.sang.bong .card.tron{position:relative}#play.sang.bong .card.tron .ctop{position:absolute;right:-4px;top:-6px;z-index:1;margin:0;float:none}
+/* Bản thử chỉ giáo viên (thầy chốt 10/12/2026): trạm luyện như màn theo bước (.mb-talk, client/chat.css): Cherry + bóng chat cố định
+   phía trên màn, trong bóng chỉ câu lệnh; hình đặt ngoài bóng, trọn bề ngang để hình được to nhất (qFit). */
+#play.sang.bong .stage::before,#play.sang.bong .stage::after{display:none}
+#play.sang.bong .card.tron{position:relative;padding-top:0}
+#play.sang.bong .card.tron .ctop{position:absolute;right:-8px;top:-10px;transform:scale(.8);z-index:3;margin:0;float:none}
+.cbtalk{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:6px;background:#fffaf2;padding:4px 0 10px}
+.cbface{width:66px;height:66px;flex:none;object-fit:contain;margin-top:calc((3 * 20px * 1.45 + 24px - 66px) / 2);animation:cbIn .35s ease-out}
+@keyframes cbIn{from{transform:translateY(8px);opacity:0}}
+.cbub{position:relative;flex:1;min-width:0;box-sizing:border-box;min-height:calc(3 * 20px * 1.45 + 24px);display:flex;align-items:center;background:#fff;border:2px solid #f2e3d3;border-radius:18px;padding:8px 12px;box-shadow:0 3px 0 #12313a10}
+.cbub::before{content:"";position:absolute;left:-11px;top:calc(1.5 * 20px * 1.45 + 3px);width:18px;height:18px;background:#fff;border-left:2px solid #f2e3d3;border-bottom:2px solid #f2e3d3;transform:rotate(45deg)}
+.cbub .stem{margin:0;width:100%}
+.cbfig{text-align:center;margin:2px 0 4px}.cbfig img.fig{display:block;margin:0 auto;max-width:100%}
+@media (prefers-reduced-motion:reduce){.cbface{animation:none}}
+#play.sang.bong .stage{padding-inline:12px}
