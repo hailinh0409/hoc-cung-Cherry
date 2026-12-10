@@ -26,6 +26,9 @@
 @font-face{font-family:"NewCM Toan";src:url(/phong/newcm-sao.woff2) format("woff2");font-weight:400;unicode-range:U+2217;font-display:swap}
 :root{--nd-phong:"LM Sans",system-ui,sans-serif;--nd-net:400;--nd-dam:700}
 #theory:not(.nd-latex),#play.bd-choi{--nd-phong:"Nunito",system-ui,sans-serif;--nd-net:600;--nd-dam:800}
+/* Thầy chốt 10/12/2026: mọi chữ trong app dùng LM Sans cho đồng bộ (nút, nhãn, tiêu đề, phiếu đúng/sai…),
+   TRỪ trò chơi Thử thách 60 giây (#thuthach, thẻ .ttdai ở trang Thi đấu). Không đụng chữ trong hình vẽ (svg) và công thức (MathJax, .tb/.lt/.ctq: NewCM). */
+body :not(svg,svg *,mjx-container,mjx-container *,.tb,.lt,.ctq,.ctq *,#thuthach,#thuthach *,.ttdai,.ttdai *){font-family:"LM Sans",system-ui,sans-serif!important}
 /* Nunito Toán (thầy chốt 02/12/2026): ký hiệu Toán cho phần GIAO DIỆN (số, nút, Góc đố, đáp số ngắn) — ≤ ≥ ≠ √ π ∈ ℤ ∥ ⊥ ∠ △ ⇒ α…
    Cùng họ "Nunito" nên mọi chỗ đang dùng Nunito tự có ký hiệu; unicode-range chỉ gồm ký hiệu Google Fonts không gửi,
    nên chỉ tải (~4,7 KB) khi trang có ký hiệu đó. Độ đậm khai đúng từng mức 600/700/800/900 như link Google (khai dạng khoảng thì Chrome tách nhóm, mất chữ Latin). Công thức trong bài và chữ trong hình vẫn MathJax. Tạo bằng scripts/nunito-toan.py. */

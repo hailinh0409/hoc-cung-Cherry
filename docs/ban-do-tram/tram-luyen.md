@@ -101,6 +101,8 @@ Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-l
 
 ## 4. Khi học sinh chơi trạm luyện (thầy chốt 10/12/2026)
 
-- Không đếm số câu, không tính điểm. Đếm **chuỗi đúng liên tiếp** (🔥 trên đầu màn); cuối trạm thưởng sao theo chuỗi dài nhất: đúng liền ≥ 80% số câu được 3 sao, ≥ 50% được 2 sao, còn lại 1 sao.
+- Không đếm số câu, không tính điểm. Đếm **chuỗi đúng liên tiếp** (không hiện thường trực, chỉ báo một lần trên phiếu khi đạt chuỗi 3, 5, 10); cuối trạm thưởng sao theo chuỗi dài nhất: đúng liền ≥ 80% số câu được 3 sao, ≥ 50% được 2 sao, còn lại 1 sao.
 - **Tim** chỉ áp dụng cho học sinh ngoài CLB (tài khoản `ngoaiClb`). Học sinh CLB và giáo viên sai bao nhiêu cũng được.
 - **Cherry bạn đồng hành**: không giảng bài. Cherry nói một câu ngắn trên phiếu đúng/sai (khi sai thì kèm lời `\sai`), cổ vũ ở chuỗi 3, 5, 10 và trao thưởng ở màn cuối trạm.
+- **Màn câu hỏi gọn** (thầy chốt 10/12/2026): nền sáng, câu hỏi nằm thẳng trên nền (không có ô bao), chỉ phương án có ô; không có nhãn loại câu ("Trắc nghiệm"…); nút lưu câu chỉ có trên phiếu sau khi chọn đáp án. Làm xong câu là chấm luôn (trừ điền đáp số, nhiều ô số, thanh trượt).
+- **Phông**: mọi chữ trong app dùng LM Sans, trừ trò chơi Thử thách 60 giây (client/head.html).
