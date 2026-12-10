@@ -68,8 +68,8 @@ function trangChu(){const J=$('#journey');if(!GV()){J.classList.remove('tc');ret
   B.innerHTML=`<div class="tc-tabs">${tab('ds')}${tab('hh')}</div><div class="tc-body" id="tcBody"></div>`;
   B.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{if(b.dataset.tm===m)return;sfx.tap();try{localStorage.setItem(tcKey(),b.dataset.tm)}catch(e){}trangChu()});
   tcVe(M[m],TC_DS[m],m);return true}
-const tcKieu=()=>{try{const v=localStorage.getItem('ltt-tck');if(v==='a'||v==='b'||v==='c')return v}catch(e){}return 'a'}; // bản thử bố cục (10/12): a gọn, b liền mạch, c bảng bài
-function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m],K=tcKieu();let html='',cur=false;el.className='tc-body k'+K;
+// Bố cục liền mạch (thầy chọn 10/12, sau khi chê bản cũ rối mắt): cả chủ đề một lưới ô số liên tục, không tên bài (tên bài hiện trong hộp khi bấm ô), một rương cuối chủ đề
+function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m],K='b';let html='',cur=false;el.className='tc-body k'+K;
   if(!chs.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bài ${X.n}.</p></div>`;return}
   for(const C of chs){const c=C.ch,ph=PHAN[c.phan]||PHAN['dai-so'],has=C.bai.filter(x=>x.t&&hasQ(x.t));
     const st=has.reduce((s,x)=>s+topicStars(x.t),0),mx=has.reduce((s,x)=>s+nMan(x.t)*3,0),soTay=C.bai.some(x=>x.t&&hasTheory(x.t));

@@ -29,6 +29,11 @@ Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`
 - [x] Trang Nhiệm vụ (`nhiemVu`, màn mới `#nvu`): giáo viên có ô Giao bài, Theo dõi (trước nằm ở thanh dưới bản đồ) và bản xem "Học sinh thấy" của Nhiệm vụ hôm nay.
 - [x] Luyện tập: bảng chọn bật lên từ thanh dưới (`ltPanel`/`bindLuyen` của `public/luyen-tap.js`; `bindLuyen` nhận thêm `#gnav [data-lt]`).
 
+## Làm gọn (nhánh claude/trang-chu-gon, 10/12)
+- Thầy xem trên điện thoại chê "rối mắt". Em làm 3 bản (A gọn, B liền mạch, C bảng bài), thầy chọn **B liền mạch**: bỏ khung chủ đề; tiêu đề chủ đề là một dòng (ô số màu + tên + sao + Sổ tay); cả chủ đề là một lưới 6 cột ô số đánh LIÊN TỤC, không ghi tên bài (tên bài hiện trong hộp khi bấm ô, dòng "Tên bài · Trạm i/n"); cuối lưới: ô Tự luận, ô Ôn chủ đề, một rương chủ đề. Không còn rương từng bài. Ô "+ Dán bài" của thầy vẫn nằm trong lưới, không chiếm số.
+- Phông Baloo 2 cho Trang chủ, hộp ô và thanh dưới (thầy chốt 10/12: giao diện Baloo 2, chỉ câu hỏi LM Sans; phần còn lại của app đổi ở luồng khác).
+- Ảnh: /mnt/project-files/trang-chu-luoi/lien-mach-*.png.
+
 ## Việc tiếp theo
 - Thầy duyệt trên điện thoại (tài khoản giáo viên). Khi chốt cho học sinh: bỏ điều kiện `GV()` trong `gnavOn` và `trangChu`, chuyển hai file sang gói chung của app (app.html đang sát trần ~999/1006 KB: nên tách thành file tải khi cần như `public/luyen-tap.js`, không nhét vào app.html), trang Nhiệm vụ của học sinh thêm thẻ Thử thách cả khối (đã có sẵn nhánh `mine`).
 - Có thể bỏ bản đồ cũ (`journey` phần vẽ đảo, `tramRows`, `planRows`) sau khi học sinh chuyển hẳn.
