@@ -124,3 +124,16 @@ test('Nối nhanh: mở màn 4 cặp, sau đó hai thẻ mới hiện không bao
   assert.equal(moiDung, 0, `bấm hai thẻ mới hiện mà đúng ${moiDung}/${thu} lần`);
   assert.ok(toiDa < 60, 'thẻ lẻ không nằm mãi trên màn');
 });
+
+// Thầy báo 10/12: phần lượng giác có câu lớp 10. Lớp 9 chỉ có tỉ số lượng giác góc nhọn; lớp 6–8 chưa học lượng giác.
+test('Lượng giác đúng chương trình: chỉ khối 9, chỉ góc nhọn', () => {
+  for (const k of ['6', '7', '8', '9']) for (let i = 0; i < 400; i++) {
+    T.quen();
+    const p = T.ttPhan(k), n = T.ttNham(k, i % 4), c = T.ttCap(k, new Set());
+    const chu = [p && p.s, n && n.q, n && n.a, ...(n ? n.nh : []), c && c.a, c && c.b].filter(Boolean).join(' ');
+    for (const m of chu.matchAll(/\\(sin|cos|tan|cot)\s*\(?\s*(-?\d+)/g)) {
+      assert.equal(k, '9', `khối ${k} có lượng giác: ${chu}`);
+      const g = +m[2]; assert.ok(g > 0 && g < 90, `góc không nhọn: ${chu}`);
+    }
+  }
+});
