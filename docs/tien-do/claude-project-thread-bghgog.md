@@ -1,6 +1,6 @@
 # Tiến độ: Hình minh hoạ trong câu hỏi tự co giãn theo chỗ trống của màn
 
-- Nhánh: `claude/project-thread-bghgog` · PR: (xem PR của nhánh này)
+- Nhánh: `claude/project-thread-bghgog` · PR: #190
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
 - Trạng thái: xong, chờ thầy duyệt
 
