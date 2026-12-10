@@ -10,6 +10,7 @@ import { join, basename, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { figBlocks } from '../lib/figcode.js';
+import { congThucLoi } from '../lib/latex.js';
 import { sha1, svgzMay } from './dich-tikz.mjs';
 import { scriptDb } from '../lib/db/script.mjs';
 
@@ -36,6 +37,9 @@ for (const f of tex) {
   const s0 = readFileSync(f, 'utf8'), s = s0.replace(/\r\n/g, '\n');
   const ma = s.match(new RegExp('Mã bài:\\s*' + MA.source)) || basename(f).match(MA);
   if (!ma || /Mã tự luận:/.test(s)) { console.warn('Bỏ qua (không có mã bài): ' + f); dem.bo++; continue; }
+  // $ lệch / ngoặc {} không cân trong công thức: học sinh thấy nguyên mã LaTeX, không nạp (10/12/2026)
+  const ct = keo ? [] : congThucLoi(s);
+  if (ct.length) { console.log(`✗ ${ma[1]}: công thức lệch, không nạp`); ct.forEach(e => console.log(`    Dòng ${e.line}: ${e.msg}`)); dem.bo++; continue; }
   for (const b of figBlocks(s)) hinh.set(sha1(b), b);
   const title = (s.match(/\\chude\{([^}]*)\}/) || [])[1] || ma[1];
   const phan = (s.match(/phan:\s*([a-z-]+)/) || [])[1] || 'dai-so';
