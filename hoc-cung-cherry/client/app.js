@@ -1418,7 +1418,7 @@ function checkSeason(){const s=seasonName();if(!P.season){P.season=s;return}if(P
 
 /* ---------- âm thanh ---------- */
 const sndIco=()=>muted?`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`:`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
-function setMute(v){muted=v;store.set('ltt:mute',v);$('#snd').innerHTML=sndIco();if(!v)sfx.tap()}
+function setMute(v){muted=v;store.set('ltt:mute',v);$('#snd').innerHTML=sndIco();if(!v)sfx.hien()} // bật lại âm: hai nốt nhẹ để em biết đã có tiếng
 $('#snd').innerHTML=sndIco();
 
 /* ---------- nhiệm vụ hằng ngày ---------- */
