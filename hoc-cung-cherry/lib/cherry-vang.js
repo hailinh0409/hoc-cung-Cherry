@@ -4,7 +4,7 @@
 
 // Thưởng từng nguồn (số quả)
 export const CV = {
-  chuoi: 1, moc7: 5, moc30: 20,   // chuỗi ngày: mỗi ngày học, mốc mỗi 7 ngày, mốc mỗi 30 ngày (cộng thêm)
+  chuoi: 2, moc7: 5, moc30: 20,   // chuỗi ngày: mỗi ngày học (1 → 2 ngày 10/12/2026), mốc mỗi 7 ngày, mốc mỗi 30 ngày (cộng thêm)
   giao: 6, giao3: 3,              // bài thầy giao xong đúng hạn; thêm nếu mọi màn được giao đạt 3★
   ruong: 2,                       // rương bài trạm (lần đầu)
   ruongTL: 0,                     // rương tự luận chương: bỏ quả (05/12/2026), thay bằng nhiệm vụ tuần Rèn trình bày
@@ -27,20 +27,21 @@ export const cvAch = id => CV_ACH[id] || 0;
 // Bài thầy giao không có thưởng riêng ở đây (đã có CV.giao, CV.giao3); xong khi không còn bài nào chưa làm.
 export const CV_LT = { sua: 3, tl: 5, sao: 3, de: 2, ruong: 5 };
 export const CV_LT_MUC = { sua: 5, tl: 1, sao: 2, de: 1 }; // sửa 5 câu · làm trọn 1 bài tự luận · nâng 2 bài lên 3★ · làm 1 đề ôn
-export const CV_NGAY = 12;         // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ
+export const CV_NGAY = 20;         // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ (12 → 20 ngày 10/12/2026)
 export const CV_HINT = 0;           // gợi ý miễn phí (thầy chốt 01/12/2026: gợi ý không mất Quả Cherry vàng)
 export const CV_GIAO_NGAY = 7;      // bài giao không có hạn: xong trong 7 ngày kể từ lúc giao là đúng hạn
 export const CV_KHOI_CAU = 40, CV_KHOI_MIN = 200, CV_KHOI_GOP = 15; // thử thách cả khối
 export const CV_MUA = [5, 10, 15, 25, 35, 50, 70, 100]; // thưởng cuối mùa theo bậc lúc hết mùa
 export const CV_MUA_TRAN = 10;      // cần từ 10 trận tính điểm trong mùa
-export const CV_TOK = 100, CV_TOK_GIO = 4; // máy chủ: "xô quả" chứa tối đa 100, nạp 4 quả mỗi giờ
+export const CV_TOK = 100, CV_TOK_GIO = 6; // máy chủ: "xô quả" chứa tối đa 100, nạp 6 quả mỗi giờ (4 → 6 ngày 10/12/2026, theo mức thưởng mới)
 
-// Sao mới ở một trạm/màn: chỉ phần sao tăng thêm (làm lại trạm đã 3★ không có quả)
-export const cvSao = (cu, moi) => Math.max(0, Math.floor(moi || 0) - Math.floor(cu || 0));
+// Sao mới ở một trạm/màn: 2 quả mỗi sao tăng thêm (1 → 2 ngày 10/12/2026; làm lại trạm đã 3★ không có quả)
+export const CV_SAO = 2;
+export const cvSao = (cu, moi) => CV_SAO * Math.max(0, Math.floor(moi || 0) - Math.floor(cu || 0));
 // Ngày giữ/tăng chuỗi lên s ngày
 export const cvChuoi = s => (s > 0 ? CV.chuoi + (s % 7 === 0 ? CV.moc7 : 0) + (s % 30 === 0 ? CV.moc30 : 0) : 0);
-// Trận tính điểm: đúng từ 80% được 2, từ 50% được 1, dưới 50% (kể cả đoán bừa) không có
-export const cvTran = (dung, n) => (n > 0 && dung / n >= 0.8 ? 2 : n > 0 && dung / n >= 0.5 ? 1 : 0);
+// Trận tính điểm: đúng từ 80% được 3, từ 50% được 2, dưới 50% (kể cả đoán bừa) không có (tăng từ 2/1 ngày 10/12/2026)
+export const cvTran = (dung, n) => (n > 0 && dung / n >= 0.8 ? 3 : n > 0 && dung / n >= 0.5 ? 2 : 0);
 // Lên bậc mới lần đầu trong mùa (bậc 1 = Bạc … 7 = Thách Đấu)
 export const cvBac = t => 5 * Math.max(0, Math.floor(t || 0));
 // Thưởng cuối mùa: bậc lúc hết mùa, cần đủ số trận

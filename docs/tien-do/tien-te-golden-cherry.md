@@ -6,6 +6,8 @@
 
 Trong app chỉ hiện **biểu tượng + số** (ví dụ `[quả] 126`), không cần chữ. Tên đầy đủ chỉ xuất hiện 1 lần, trong lời Cherry ngày ra mắt.
 
+> **10/12/2026, thầy chốt tăng quả** (học sinh kêu ít quả; số thật D1: 44 em còn học kiếm trung vị ~95 quả/tuần, top 10% trên 200): chuỗi ngày +1 → **+2**; trận đúng từ 50%/80%: 1/2 → **2/3**; trần ngày 12 → **20**; sao mới 1 → **2 quả/sao**; xô quả máy chủ nạp 4 → **6 quả/giờ**. Bảng dưới là mức cũ.
+
 **Tóm tắt**
 - Giá mọi món **chia 10**, màu Kim ×2 (Mũ len 12 quả; Vương miện pha lê 320; đắt nhất 520).
 - Chỉ có quả khi **học được cái mới**: sao mới, rương lần đầu, bài giao xong đúng hạn, trận thi đạt từ 50%, nhiệm vụ ngày. Làm lại bài cũ không có quả.
