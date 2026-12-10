@@ -90,7 +90,10 @@ function q2Area(q){const S=G.q2,mk=S.mark||{};
 // Trạm kĩ năng (thầy chốt 10/12/2026): xếp/điền đủ là chấm luôn, không nút Kiểm tra; trừ nhiều ô số và thanh trượt (em còn đang gõ/kéo)
 const q2Ngay=q=>G.mode==='man'&&q.type!=='exfbs'&&q.type!=='exuoc';
 function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q);
-  if(Q2X[q.type])return `<div class="q2kho">${Q2X[q.type].dock(q,S)}${K?'':`<button class="btn" id="q2chk" ${q2Full(q,S)?'':'disabled'}>Kiểm tra</button>`}</div>`;
+  if(Q2X[q.type]){const d=Q2X[q.type].dock(q,S),on=q2Full(q,S)?'':'disabled';
+    // bàn phím số: nút Kiểm tra nằm vào 2 ô trống hàng cuối (cạnh 0 và ","), không thêm hàng riêng (thầy góp ý 10/12/2026)
+    if(!K&&d.startsWith('<div class="pad">'))return `<div class="q2kho">${d.slice(0,-6)}<button class="go" id="q2chk" ${on}>Kiểm tra</button></div></div>`;
+    return `<div class="q2kho">${d}${K?'':`<button class="btn" id="q2chk" ${on}>Kiểm tra</button>`}</div>`}
   if(q.type==='exsx'){const used=new Set(S.place.filter(x=>x!=null));
     return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm lại dòng đang sáng để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${K?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
   const used=new Set(Object.values(S.fill)),sk=S.sel&&S.sel[0],kind=sk||((S.slots.find(x=>S.fill[x.key]==null)||S.slots[0]||{}).kind);
