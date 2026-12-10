@@ -1,0 +1,635 @@
+% =====================================================================
+% Toán 9 · k9-b2 · BẢN TRẠM LUYỆN (khung chia lại 10/12/2026): 3 trạm kĩ năng + rương trộn.
+% Cú pháp: docs/ban-do-tram/tram-luyen.md. Luật chia trạm: docs/ban-do-tram/khung-tram/README.md mục "Luật chia trạm".
+% Mỗi trạm là MỘT việc học sinh làm được; câu \muc{3} chỉ dùng kĩ năng của trạm này và các trạm trước.
+% Rương cuối bài: 7 câu trộn các trạm (mỗi câu mang \kn của trạm gốc) + câu tìm tham số, đường thẳng qua hai điểm.
+% Không lấn Bài 3 (chưa lập hệ từ bài toán thực tế).
+% Ưu tiên câu có tham số (thầy chốt 10/12/2026): hệ dựng từ nghiệm nguyên chọn trước. Hình: mặt phẳng tọa độ vẽ bằng TikZ.
+% Mã bài: k9-b2 · phan: dai-so
+% =====================================================================
+\chude{Giải hệ hai phương trình bậc nhất hai ẩn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải hệ bằng phương pháp thế}
+\muctieu{Rút một ẩn rồi thế vào phương trình còn lại để giải hệ.}
+\yccd{Giải được hệ hai phương trình bậc nhất hai ẩn. Tính được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay.}
+\kinang{k9-b2:1}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(-5, -4, -3, -2, 2, 3, 4, 5)
+%@ c1 = chon(-9, -7, -5, -2, 3, 4, 6, 8)
+%@ a2 = ngaunhien(2, 5)
+%@ b2 = chon(-4, -3, 2, 3)
+%@ c2 = ngaunhien(-9, 9)
+%@ dieukien: abs(b) != abs(c1)
+Xét hệ $\begin{cases}x{{+b}}y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$. Từ phương trình thứ nhất, rút $x$ theo $y$ được
+\choice{\True $x={{c1}}{{+-b}}y$}{$x={{c1}}{{+b}}y$ \sai{Chuyển ${{b}}y$ sang vế phải phải đổi dấu.}}{$x={{-c1}}{{+-b}}y$ \sai{Chỉ chuyển hạng tử chứa $y$; ${{c1}}$ vẫn ở vế phải.}}
+\loigiai{Chuyển ${{b}}y$ sang vế phải và đổi dấu, được $x={{c1}}{{+-b}}y$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+%@ c1 = chon(-8, -5, -3, 4, 7, 9)
+%@ b2 = chon(-4, -3, 2, 3, 5)
+%@ c2 = ngaunhien(-9, 9)
+Xét hệ $\begin{cases}{{a}}x+y={{c1}}\\x{{+b2}}y={{c2}}\end{cases}$. Rút ẩn nào từ phương trình nào thì nhanh nhất, và được gì?
+\choice{\True $y={{c1}}-{{a}}x$}{$y={{c1}}+{{a}}x$ \sai{Chuyển ${{a}}x$ sang vế phải phải đổi dấu.}}{$x={{c1}}-y$ \sai{Rút $x$ từ phương trình thứ nhất phải chia cho ${{a}}$. Rút $y$ thì không phải chia.}}
+\loigiai{Phương trình thứ nhất có $y$ với hệ số $1$, rút $y={{c1}}-{{a}}x$ là nhanh nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Giải hệ bằng phương pháp thế: từ một phương trình, rút \dien{một ẩn} theo ẩn kia, rồi \dien{thế} vào phương trình \dien{còn lại} để được phương trình một ẩn.
+\thenhieu{cả hai ẩn}{cộng}{vừa rút}
+\loigiai{Rút một ẩn, thế vào phương trình còn lại, được phương trình một ẩn. Giải xong thì tìm ẩn kia.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(-3, -2, 2, 3)
+%@ m = chon(-5, -4, -3, -1, 1, 2, 4, 5)
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ x0 = chon(-2, -1, 1, 2, 3)
+%@ c = a*x0 + b*(k*x0 + m)
+%@ dieukien: a + b*k != 0 && a != b
+Xét hệ $\begin{cases}y={{k}}x{{+m}}\\{{a}}x+{{b}}y={{c}}\end{cases}$. Thế $y$ vào phương trình thứ hai được
+\choice{\True ${{a}}x+{{b}}({{k}}x{{+m}})={{c}}$}{${{a}}x{{+b*k}}x{{+m}}={{c}}$ \sai{${{b}}$ phải nhân với cả hai hạng tử trong ngoặc.}}{${{a}}x{{+k}}x{{+m}}={{c}}$ \sai{Thay $y$ nhưng còn hệ số ${{b}}$ đứng trước.}}{${{a}}({{k}}x{{+m}})+{{b}}y={{c}}$ \sai{Biểu thức ${{k}}x{{+m}}$ thay cho $y$, không thay cho $x$.}}
+\loigiai{Thay $y$ bằng $({{k}}x{{+m}})$, giữ hệ số ${{b}}$, được ${{a}}x+{{b}}({{k}}x{{+m}})={{c}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(-3, -2, 2, 3)
+%@ m = chon(-5, -4, -3, -1, 1, 2, 4, 5)
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = k*x0 + m
+%@ c = a*x0 + b*y0
+%@ dieukien: a + b*k != 0 && y0 != x0
+Giải hệ $\begin{cases}y={{k}}x{{+m}}\\{{a}}x+{{b}}y={{c}}\end{cases}$. Tìm $x$.
+\shortans{{{x0}}}
+\saithuong{{{y0}}}{Đó là giá trị của $y$. Đề hỏi $x$.}
+\loigiai{Thế $y$ được ${{a}}x+{{b}}({{k}}x{{+m}})={{c}}$, tức là ${{a+b*k}}x={{c-b*m}}$, nên $x={{x0}}$. Khi đó $y={{y0}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ k = chon(-3, -2, 2, 3, 4)
+%@ m = chon(-4, -3, -1, 1, 2, 5)
+%@ a = ngaunhien(2, 4)
+%@ b = chon(-3, -2, 2, 3, 5)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ x0 = k*y0 + m
+%@ c = a*x0 + b*y0
+%@ dieukien: a*k + b != 0
+Giải hệ $\begin{cases}x={{k}}y{{+m}}\\{{a}}x{{+b}}y={{c}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Thế $x$ được ${{a}}({{k}}y{{+m}}){{+b}}y={{c}}$, tức là ${{a*k+b}}y={{c-a*m}}$, nên $y={{y0}}$, $x={{x0}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+Hai đường thẳng trong hình là $y=x+1$ và $y=-x+3$. Giải hệ $\begin{cases}y=x+1\\y=-x+3\end{cases}$ bằng phương pháp thế, nghiệm là
+\begin{tikzpicture}[scale=.7]
+\draw[gray!30] (-1,-1) grid (4,4);
+\draw[->] (-1,0)--(4.5,0) node[below]{$x$};
+\draw[->] (0,-1)--(0,4.5) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$};
+\draw[thick,blue] (-1,0)--(3,4);
+\draw[thick,red] (-0.5,3.5)--(4,-1);
+\fill (1,2) circle (3pt);
+\end{tikzpicture}
+\choice{\True $(1;2)$}{$(2;1)$ \sai{Thế $y=x+1$ vào được $x+1=-x+3$, nên $x=1$. Số đứng trước là $x$.}}{$(0;3)$ \sai{$(0;3)$ chỉ nằm trên đường $y=-x+3$; với $y=x+1$ thì $0+1=1\ne 3$.}}
+\loigiai{$x+1=-x+3$ nên $2x=2$, $x=1$, $y=2$. Nghiệm $(1;2)$ đúng là giao điểm trong hình.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ b = chon(-3, -2, 2, 3)
+%@ a2 = ngaunhien(2, 4)
+%@ b2 = chon(-3, 2, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3, 4)
+%@ y0 = chon(-2, -1, 1, 2, 3)
+%@ c1 = x0 + b*y0
+%@ c2 = a2*x0 + b2*y0
+%@ dieukien: b2 - a2*b != 0 && c1 != 0
+Giải hệ $\begin{cases}x{{+b}}y={{c1}}\ (1)\\{{a2}}x{{+b2}}y={{c2}}\ (2)\end{cases}$. Sắp xếp các bước.
+\buoc{Từ (1) rút được $x={{c1}}{{+-b}}y$.}
+\buoc{Thế vào (2) được ${{a2}}({{c1}}{{+-b}}y){{+b2}}y={{c2}}$.}
+\buoc{Giải phương trình một ẩn được $y={{y0}}$.}
+\buoc{Thay $y={{y0}}$ vào $x={{c1}}{{+-b}}y$ được $x={{x0}}$.}
+\buoc{Vậy hệ có nghiệm $({{x0}};{{y0}})$.}
+\nhieu{Thế $x={{c1}}{{+-b}}y$ vào chính phương trình (1).}{Thế vào (1) chỉ được đẳng thức luôn đúng. Phải thế vào phương trình còn lại.}
+\loigiai{Rút $x$ từ (1), thế vào (2), giải ra $y={{y0}}$ rồi $x={{x0}}$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ b = ngaunhien(2, 5)
+%@ a2 = ngaunhien(2, 4)
+%@ x0 = chon(-2, -1, 1, 2, 3)
+%@ y0 = chon(-2, -1, 1, 2, 3)
+%@ c1 = x0 - b*y0
+%@ c2 = a2*x0 + y0
+%@ dieukien: c1 != 0
+Bạn Hùng giải hệ $\begin{cases}x-{{b}}y={{c1}}\ (1)\\{{a2}}x+y={{c2}}\ (2)\end{cases}$ như sau. Chạm vào dòng sai đầu tiên.
+\dongsai{Từ (1) rút được $x={{c1}}-{{b}}y$.}{Chuyển $-{{b}}y$ sang vế phải phải đổi dấu, được $x={{c1}}+{{b}}y$.}
+\dong{Thế $x$ vừa rút vào (2) rồi giải tìm $y$.}
+\dong{Thay $y$ vừa tìm để tính $x$, rồi kết luận nghiệm.}
+\loigiai{Đúng là $x={{c1}}+{{b}}y$. Thế vào (2) được $y={{y0}}$, $x={{x0}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+%@ b = chon(-4, -3, -2, 2, 3, 4)
+%@ a2 = ngaunhien(2, 5)
+%@ b2 = chon(-5, -3, -2, 2, 3, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3, 4)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = x0 + b*y0
+%@ c2 = a2*x0 + b2*y0
+%@ dieukien: b2 - a2*b != 0
+Giải hệ $\begin{cases}x{{+b}}y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Rút $x={{c1}}{{+-b}}y$, thế vào phương trình thứ hai được ${{b2-a2*b}}y={{c2-a2*c1}}$, nên $y={{y0}}$, $x={{x0}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{3}
+%@ a1 = ngaunhien(2, 5)
+%@ a2 = chon(-3, -2, 2, 3, 4)
+%@ b2 = chon(-4, -3, -2, 2, 3, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-4, -3, -2, -1, 1, 2, 3, 4)
+%@ c1 = a1*x0 + y0
+%@ c2 = a2*x0 + b2*y0
+%@ dieukien: a1*b2 - a2 != 0 && a1 != a2
+Giải hệ $\begin{cases}{{a1}}x+y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Rút $y={{c1}}-{{a1}}x$, thế vào phương trình thứ hai được ${{a2-a1*b2}}x={{c2-b2*c1}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ k1 = chon(-3, -2, 2, 3, 4)
+%@ k2 = chon(-4, -3, -2, 2, 3)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-4, -3, -2, -1, 1, 2, 3, 5)
+%@ m1 = y0 - k1*x0
+%@ m2 = y0 - k2*x0
+%@ dieukien: k1 != k2 && m1 != 0 && m2 != 0 && x0 + y0 != 0
+Giải hệ $\begin{cases}y={{k1}}x{{+m1}}\\y={{k2}}x{{+m2}}\end{cases}$ rồi tính $x+y$.
+\shortans{{{x0+y0}}}
+\saithuong{{{x0}}}{Đó mới là $x$. Tìm thêm $y$ rồi cộng.}
+\loigiai{${{k1}}x{{+m1}}={{k2}}x{{+m2}}$ nên ${{k1-k2}}x={{m2-m1}}$, $x={{x0}}$, $y={{y0}}$. Vậy $x+y={{x0+y0}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải hệ bằng phương pháp cộng đại số}
+\muctieu{Làm cho hệ số của một ẩn bằng nhau hoặc đối nhau, rồi trừ hoặc cộng từng vế.}
+\yccd{Giải được hệ hai phương trình bậc nhất hai ẩn. Tính được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay.}
+\kinang{k9-b2:2}
+
+\begin{ex}
+\muc{1}
+%@ a1 = chon(6, 7)
+%@ a2 = chon(2, 3)
+%@ b = ngaunhien(2, 5)
+%@ x0 = chon(-2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + b*y0
+%@ c2 = a2*x0 - b*y0
+Cộng từng vế hai phương trình của hệ $\begin{cases}{{a1}}x+{{b}}y={{c1}}\\{{a2}}x-{{b}}y={{c2}}\end{cases}$ được
+\choice{\True ${{a1+a2}}x={{c1+c2}}$}{${{a1+a2}}x+{{2*b}}y={{c1+c2}}$ \sai{${{b}}y$ và $-{{b}}y$ cộng lại bằng $0$.}}{${{a1-a2}}x={{c1-c2}}$ \sai{Đó là trừ từng vế. Đề yêu cầu cộng.}}
+\loigiai{${{b}}y+(-{{b}}y)=0$ nên còn ${{a1+a2}}x={{c1+c2}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Để khử ẩn $x$ trong hệ $\begin{cases}3x+2y=7\\3x-5y=0\end{cases}$, ta làm thế nào?
+\choice{\True Trừ từng vế hai phương trình}{Cộng từng vế hai phương trình \sai{$3x+3x=6x$, ẩn $x$ không mất đi.}}{Nhân hai vế phương trình thứ nhất với $3$ \sai{Hệ số của $x$ đã bằng nhau rồi, chỉ cần trừ.}}
+\loigiai{Hệ số của $x$ bằng nhau ($3$ và $3$) nên trừ từng vế, được $7y=7$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi hệ vào đúng nhóm theo cách khử một ẩn nhanh nhất.
+\nhom{Cộng từng vế}{$x+y=5$ và $2x-y=1$}{$3x-2y=1$ và $x+2y=7$}
+\nhom{Trừ từng vế}{$2x+y=5$ và $2x-3y=1$ \sai{Hệ số của $x$ bằng nhau, trừ là khử được $x$.}}{$x+4y=6$ và $3x+4y=10$}
+\nhom{Nhân trước rồi mới cộng hoặc trừ}{$x+2y=5$ và $3x-y=1$ \sai{Chưa có hệ số nào bằng nhau hay đối nhau.}}{$2x+3y=8$ và $3x+2y=7$}
+\loigiai{Hệ số của một ẩn đối nhau thì cộng, bằng nhau thì trừ; chưa có thì nhân hai vế một phương trình trước.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a1 = ngaunhien(2, 5)
+%@ a2 = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + b*y0
+%@ c2 = a2*x0 - b*y0
+%@ dieukien: x0 != y0
+Giải hệ $\begin{cases}{{a1}}x+{{b}}y={{c1}}\\{{a2}}x-{{b}}y={{c2}}\end{cases}$. Tìm $x$.
+\shortans{{{x0}}}
+\saithuong{{{y0}}}{Đó là giá trị của $y$. Đề hỏi $x$.}
+\loigiai{Cộng từng vế được ${{a1+a2}}x={{c1+c2}}$, nên $x={{x0}}$. Thế vào được $y={{y0}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ b1 = chon(-3, -2, 2, 4, 5)
+%@ b2 = chon(-4, -2, 3)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a*x0 + b1*y0
+%@ c2 = a*x0 + b2*y0
+%@ dieukien: b1 != b2 && b1 + b2 != 0
+Giải hệ $\begin{cases}{{a}}x{{+b1}}y={{c1}}\\{{a}}x{{+b2}}y={{c2}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Trừ từng vế được ${{b1-b2}}y={{c1-c2}}$, nên $y={{y0}}$. Thế vào được $x={{x0}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a1 = ngaunhien(2, 5)
+%@ k = ngaunhien(2, 5)
+%@ a2 = ngaunhien(2, 4)
+%@ c1 = ngaunhien(-9, 9)
+%@ c2 = ngaunhien(-9, 9)
+%@ dieukien: a1 != k
+Hệ $\begin{cases}{{a1}}x+{{k}}y={{c1}}\\{{a2}}x-y={{c2}}\end{cases}$. Nhân hai vế phương trình thứ hai với số nào thì hệ số của $y$ ở hai phương trình đối nhau?
+\choice{\True ${{k}}$}{${{-k}}$ \sai{Nhân với ${{-k}}$ thì $-y$ thành ${{k}}y$, bằng nhau chứ không đối nhau.}}{${{a1}}$ \sai{${{a1}}$ là hệ số của $x$. Ta đang làm cho hệ số của $y$ đối nhau.}}
+\loigiai{Nhân với ${{k}}$ được ${{a2*k}}x-{{k}}y={{c2*k}}$; hệ số của $y$ là ${{k}}$ và $-{{k}}$, đối nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ b1 = ngaunhien(5, 8)
+%@ b2 = ngaunhien(2, 3)
+%@ x0 = chon(-2, -1, 1, 2, 3)
+%@ y0 = chon(-2, -1, 1, 2, 3)
+%@ c1 = a*x0 + b1*y0
+%@ c2 = a*x0 + b2*y0
+%@ dieukien: c2 != 0 && b1 - b2 >= 2
+Bạn Lan giải hệ $\begin{cases}{{a}}x+{{b1}}y={{c1}}\ (1)\\{{a}}x+{{b2}}y={{c2}}\ (2)\end{cases}$. Chạm vào dòng sai đầu tiên.
+\dong{Hệ số của $x$ bằng nhau nên trừ từng vế (1) cho (2).}
+\dongsai{Được ${{b1-b2}}y={{c1+c2}}$.}{Vế phải cũng phải trừ, ${{c1}}-{{~c2}}={{c1-c2}}$.}
+\dong{Giải ra $y$ rồi thế vào (1) để tìm $x$.}
+\loigiai{Trừ từng vế được ${{b1-b2}}y={{c1-c2}}$, nên $y={{y0}}$, $x={{x0}}$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+%@ a1 = ngaunhien(2, 4)
+%@ k = ngaunhien(2, 4)
+%@ a2 = ngaunhien(2, 3)
+%@ x0 = chon(-2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + k*y0
+%@ c2 = a2*x0 - y0
+%@ dieukien: c2 != 0
+Giải hệ $\begin{cases}{{a1}}x+{{k}}y={{c1}}\ (1)\\{{a2}}x-y={{c2}}\ (2)\end{cases}$. Sắp xếp các bước.
+\buoc{Nhân hai vế của (2) với ${{k}}$ được ${{a2*k}}x-{{k}}y={{c2*k}}$.}
+\buoc{Cộng từng vế với (1) được ${{a1+a2*k}}x={{c1+c2*k}}$.}
+\buoc{Giải được $x={{x0}}$.}
+\buoc{Thay $x={{x0}}$ vào (2) được $y={{y0}}$.}
+\buoc{Vậy hệ có nghiệm $({{x0}};{{y0}})$.}
+\nhieu{Nhân hai vế của (2) với ${{k}}$ được ${{a2*k}}x-{{k}}y={{c2}}$.}{Nhân hai vế thì vế phải cũng nhân với ${{k}}$.}
+\loigiai{Nhân (2) với ${{k}}$ cho hệ số của $y$ đối nhau, cộng từng vế, giải ra $x={{x0}}$, $y={{y0}}$.}
+\end{exsx}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hệ với bước khử ẩn nhanh nhất.
+\pair{$\begin{cases}x+y=5\\x-y=1\end{cases}$}{Cộng từng vế}
+\pair{$\begin{cases}2x+y=5\\2x-3y=1\end{cases}$}{Trừ từng vế}
+\pair{$\begin{cases}x+2y=5\\3x-y=1\end{cases}$}{Nhân phương trình thứ hai với $2$ rồi cộng}
+\pair{$\begin{cases}x+y=3\\2x+3y=8\end{cases}$}{Nhân phương trình thứ nhất với $2$ rồi trừ}
+\loigiai{Hệ số đối nhau thì cộng, bằng nhau thì trừ. Hệ thứ ba nhân (2) với $2$ để $y$ có hệ số $2$ và $-2$; hệ thứ tư nhân (1) với $2$ để $x$ có hệ số $2$ và $2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Hai đường thẳng trong hình là $x+y=4$ và $x-y=2$. Giải hệ $\begin{cases}x+y=4\\x-y=2\end{cases}$ bằng phương pháp cộng đại số, nghiệm là
+\begin{tikzpicture}[scale=.7]
+\draw[gray!30] (-1,-2) grid (5,5);
+\draw[->] (-1,0)--(5.5,0) node[below]{$x$};
+\draw[->] (0,-2)--(0,5.5) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$}; \node[below] at (4,0) {$4$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$}; \node[left] at (0,4) {$4$};
+\draw[thick,blue] (-0.5,4.5)--(5,-1);
+\draw[thick,red] (0,-2)--(5,3);
+\fill (3,1) circle (3pt);
+\end{tikzpicture}
+\choice{\True $(3;1)$}{$(1;3)$ \sai{Cộng từng vế được $2x=6$, nên $x=3$. Số đứng trước là $x$.}}{$(4;0)$ \sai{$(4;0)$ chỉ nằm trên đường $x+y=4$; với $x-y$ thì $4-0=4\ne 2$.}}
+\loigiai{Cộng từng vế được $2x=6$, $x=3$, rồi $y=1$. Nghiệm $(3;1)$ đúng là giao điểm trong hình.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+%@ a1 = chon(2, 3, 4, 5)
+%@ b1 = chon(-3, -2, 2, 3)
+%@ a2 = chon(2, 3, 4, 5)
+%@ b2 = chon(-5, -4, 3, 4, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + b1*y0
+%@ c2 = a2*x0 + b2*y0
+%@ dieukien: a1 != a2 && abs(b1) != abs(b2) && a1*b2 - a2*b1 != 0
+Giải hệ $\begin{cases}{{a1}}x{{+b1}}y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Nhân phương trình thứ nhất với ${{a2}}$, phương trình thứ hai với ${{a1}}$ rồi trừ từng vế, được ${{a2*b1-a1*b2}}y={{a2*c1-a1*c2}}$, nên $y={{y0}}$. Thế vào được $x={{x0}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ a1 = chon(2, 3, 4, 5)
+%@ b1 = chon(-3, -2, 2, 3)
+%@ a2 = chon(2, 3, 4, 5)
+%@ b2 = chon(-5, -4, 3, 4, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3, 4)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + b1*y0
+%@ c2 = a2*x0 + b2*y0
+%@ dieukien: a1 != a2 && abs(b1) != abs(b2) && a1*b2 - a2*b1 != 0 && x0 != y0 && x0 - y0 != y0 - x0
+Giải hệ $\begin{cases}{{a1}}x{{+b1}}y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$ rồi tính $x-y$.
+\shortans{{{x0-y0}}}
+\saithuong{{{y0-x0}}}{Đề hỏi $x-y$, không phải $y-x$.}
+\loigiai{Khử một ẩn (nhân rồi trừ), được $x={{x0}}$, $y={{y0}}$. Vậy $x-y={{x0-y0}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn cách giải, kiểm tra bằng máy tính}
+\muctieu{Chọn thế hay cộng theo hệ số; đọc được hệ vô nghiệm, vô số nghiệm; nhập đúng hệ số vào máy tính.}
+\yccd{Giải được hệ hai phương trình bậc nhất hai ẩn. Tính được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay.}
+\kinang{k9-b2:3}
+
+\begin{ex}
+\muc{1}
+Hệ $\begin{cases}y=2x-1\\3x+y=9\end{cases}$ nên giải bằng cách nào cho nhanh?
+\choice{\True Phương pháp thế}{Phương pháp cộng đại số \sai{Phương trình thứ nhất đã cho sẵn $y$ theo $x$, chỉ việc thế.}}{Thử từng cặp số \sai{Thử thì lâu và dễ sót. Hệ đã có sẵn $y$ theo $x$.}}
+\loigiai{$y=2x-1$ đã rút sẵn, thế vào được $3x+2x-1=9$, $x=2$, $y=3$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi hệ theo cách giải nhanh hơn.
+\nhom{Phương pháp thế}{$x=2y$ và $3x+y=14$}{$y=3x+1$ và $2x-y=0$}{$x+5y=7$ và $2x+3y=7$}
+\nhom{Phương pháp cộng đại số}{$2x+3y=7$ và $2x-y=3$}{$5x+2y=1$ và $3x-2y=7$ \sai{Hệ số của $y$ đối nhau, cộng là khử được $y$.}}{$4x+3y=10$ và $4x-3y=2$}
+\loigiai{Có một ẩn rút sẵn hoặc hệ số $1$ thì thế; có hệ số bằng nhau hay đối nhau thì cộng hoặc trừ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a1 = ngaunhien(2, 6)
+%@ b1 = chon(-5, -4, -3, -2)
+%@ c1 = chon(-7, -3, 4, 8)
+%@ a2 = ngaunhien(2, 6)
+%@ b2 = ngaunhien(2, 7)
+%@ c2 = chon(-9, -6, 1, 5)
+%@ dieukien: a1 != a2 && abs(b1) != b2
+Để giải hệ $\begin{cases}{{a1}}x{{+b1}}y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$ bằng máy tính cầm tay, ta nhập lần lượt các hệ số
+\choice{\True ${{a1}};\ {{b1}};\ {{c1}};\ {{a2}};\ {{b2}};\ {{c2}}$}{${{a1}};\ {{-b1}};\ {{c1}};\ {{a2}};\ {{b2}};\ {{c2}}$ \sai{Hệ số của $y$ ở phương trình thứ nhất là ${{b1}}$, lấy cả dấu trừ.}}{${{a1}};\ {{a2}};\ {{b1}};\ {{b2}};\ {{c1}};\ {{c2}}$ \sai{Nhập hết phương trình thứ nhất ($a_1$, $b_1$, $c_1$) rồi mới đến phương trình thứ hai.}}
+\loigiai{Nhập theo thứ tự $a_1$, $b_1$, $c_1$, $a_2$, $b_2$, $c_2$, mỗi hệ số lấy cả dấu.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ c = chon(-7, -5, -2, 3, 4, 8)
+%@ s = ngaunhien(-6, 9)
+%@ dieukien: a != b
+Bạn Mai nhập hệ $\begin{cases}{{a}}x={{b}}y{{+c}}\\x+y={{s}}\end{cases}$ vào máy tính. Chạm vào dòng sai đầu tiên.
+\dong{Đưa phương trình thứ nhất về dạng $ax+by=c$, được ${{a}}x-{{b}}y={{c}}$.}
+\dongsai{Nhập $a_1={{a}}$, $b_1={{b}}$, $c_1={{c}}$.}{Trong ${{a}}x-{{b}}y$, hệ số của $y$ là $-{{b}}$, nên $b_1=-{{b}}$.}
+\dong{Nhập $a_2=1$, $b_2=1$, $c_2={{s}}$.}
+\loigiai{Phương trình thứ nhất là ${{a}}x-{{b}}y={{c}}$ nên $b_1=-{{b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(-3, -2, 2, 3)
+%@ c = chon(-4, -2, 1, 3, 5)
+%@ k = ngaunhien(2, 3)
+%@ e = chon(-3, -2, -1, 1, 2, 3)
+%@ d = k*c + e
+Nhân phương trình thứ nhất của hệ $\begin{cases}x{{+b}}y={{c}}\\{{k}}x{{+k*b}}y={{d}}\end{cases}$ với ${{k}}$ rồi trừ từng vế, ta được
+\choice{\True $0x+0y={{-e}}$, hệ vô nghiệm}{$0x+0y={{-e}}$, hệ vô số nghiệm \sai{$0x+0y={{-e}}$ không có cặp số nào thỏa vì vế trái luôn bằng $0$.}}{$0x+0y={{-e}}$, hệ có nghiệm duy nhất \sai{Không cặp số nào làm $0={{-e}}$ đúng.}}
+\loigiai{${{k*c}}-{{~d}}={{-e}}$. Phương trình $0x+0y={{-e}}$ vô nghiệm nên hệ vô nghiệm.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a1 = ngaunhien(2, 5)
+%@ a2 = ngaunhien(2, 4)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-4, -3, -2, -1, 1, 2, 3, 4)
+%@ c1 = a1*x0 - y0
+%@ c2 = a2*x0 + y0
+Chọn cách nhanh rồi giải hệ $\begin{cases}{{a1}}x-y={{c1}}\\{{a2}}x+y={{c2}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Hệ số của $y$ đối nhau, cộng từng vế được ${{a1+a2}}x={{c1+c2}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(-3, -2, 2, 3)
+%@ c = chon(-4, -2, 1, 3, 5)
+%@ k = chon(-3, -2, 2, 3)
+Giải hệ $\begin{cases}x{{+b}}y={{c}}\\{{k}}x{{+k*b}}y={{k*c}}\end{cases}$ ta được kết luận
+\choice{\True Hệ vô số nghiệm}{Hệ vô nghiệm \sai{Nhân phương trình thứ nhất với ${{k}}$ được đúng phương trình thứ hai, nên được $0x+0y=0$, luôn đúng.}}{Hệ có nghiệm duy nhất \sai{Hai phương trình thực ra là một, mỗi nghiệm của phương trình thứ nhất đều là nghiệm của hệ.}}
+\loigiai{Phương trình thứ hai bằng phương trình thứ nhất nhân ${{k}}$, trừ đi được $0x+0y=0$. Hệ vô số nghiệm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hệ với kết quả giải.
+\pair{$\begin{cases}x+y=2\\x+y=5\end{cases}$}{Vô nghiệm}
+\pair{$\begin{cases}x+y=2\\2x+2y=4\end{cases}$}{Vô số nghiệm}
+\pair{$\begin{cases}x+y=2\\x-y=0\end{cases}$}{Nghiệm duy nhất $(1;1)$}
+\loigiai{Hệ thứ nhất trừ đi được $0=3$, vô nghiệm. Hệ thứ hai, phương trình sau gấp đôi phương trình đầu, vô số nghiệm. Hệ thứ ba cộng được $2x=2$, $x=y=1$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Hai đường thẳng trong hình là $x-y=-2$ và $x-y=1$. Hệ $\begin{cases}x-y=-2\\x-y=1\end{cases}$ có bao nhiêu nghiệm?
+\begin{tikzpicture}[scale=.7]
+\draw[gray!30] (-2,-2) grid (4,4);
+\draw[->] (-2,0)--(4.5,0) node[below]{$x$};
+\draw[->] (0,-2)--(0,4.5) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$};
+\draw[thick,blue] (-2,0)--(2,4);
+\draw[thick,red] (-1,-2)--(4,3);
+\end{tikzpicture}
+\choice{\True Không có nghiệm nào}{Đúng một nghiệm \sai{Hai đường thẳng song song, không có giao điểm.}}{Vô số nghiệm \sai{Hai đường thẳng không trùng nhau; trừ từng vế được $0=-3$.}}
+\loigiai{Trừ từng vế được $0x+0y=-3$, vô nghiệm. Trên hình hai đường thẳng song song, không cắt nhau.}
+\end{ex}
+
+\begin{exld}
+\muc{3}
+Khi giải hệ hai phương trình bậc nhất hai ẩn:
+\luon{Nếu được $0x+0y=5$ thì hệ vô nghiệm}
+\khong{Nếu được $0x+0y=0$ thì hệ vô nghiệm}
+\cokhi{Hệ có nghiệm duy nhất \sai{$x+y=2$, $x-y=0$ có một nghiệm; $x+y=2$, $x+y=5$ thì không có nghiệm nào.}}
+\khong{Hệ có đúng hai nghiệm}
+\loigiai{$0x+0y=c$ với $c\ne 0$ thì vô nghiệm, với $c=0$ thì vô số nghiệm. Hệ có không nghiệm, một nghiệm hoặc vô số nghiệm, không bao giờ đúng hai nghiệm.}
+\end{exld}
+
+\begin{extf}
+\muc{3}
+%@ b = chon(-3, -2, 2, 3)
+%@ c = chon(-4, -2, 1, 3, 5)
+%@ e = chon(-3, -1, 1, 3)
+%@ d = 2*c + e
+Xét hệ $\begin{cases}x{{+b}}y={{c}}\\2x{{+2*b}}y={{d}}\end{cases}$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Nhân phương trình thứ nhất với $2$ được $2x{{+2*b}}y={{2*c}}$}{\True Trừ từng vế được $0x+0y={{e}}$}{Cặp số $({{c}};0)$ là nghiệm của hệ}{Hệ vô số nghiệm}
+\loigiai{Trừ từng vế được $0x+0y={{d}}-{{~2*c}}={{e}}\ne 0$ nên hệ vô nghiệm. Cặp $({{c}};0)$ thỏa phương trình thứ nhất nhưng $2\cdot{{~c}}={{2*c}}\ne{{d}}$.}
+\end{extf}
+
+\begin{exfb}
+\muc{3}
+%@ a1 = chon(2, 3, 5)
+%@ b1 = chon(-2, 2, 3, 4)
+%@ a2 = chon(2, 3, 4)
+%@ b2 = chon(-3, 2, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3, 4)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + b1*y0
+%@ c2 = a2*x0 + b2*y0
+%@ dieukien: a1*b2 - a2*b1 != 0
+%@ dieukien: x0 + y0 != 0
+Chọn cách nhanh rồi giải hệ $\begin{cases}{{a1}}x{{+b1}}y={{c1}}\\{{a2}}x{{+b2}}y={{c2}}\end{cases}$. Tính $x+y$.
+\shortans{{{x0+y0}}}
+\saithuong{{{x0}}}{Đó mới là $x$. Tìm thêm $y$ rồi cộng.}
+\loigiai{Giải được $x={{x0}}$, $y={{y0}}$. Vậy $x+y={{x0+y0}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfbs}
+\muc{2}
+\kn{k9-b2:1}
+%@ k = chon(-3, -2, 2, 3)
+%@ m = chon(-4, -2, -1, 1, 3, 5)
+%@ a = ngaunhien(2, 4)
+%@ b = chon(-3, -2, 2, 3)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = k*x0 + m
+%@ c = a*x0 + b*y0
+%@ dieukien: a + b*k != 0
+Giải hệ $\begin{cases}y{{+-k}}x={{m}}\\{{a}}x{{+b}}y={{c}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Từ phương trình thứ nhất rút $y={{k}}x{{+m}}$, thế vào phương trình thứ hai được ${{a+b*k}}x={{c-b*m}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{2}
+\kn{k9-b2:2}
+%@ a1 = ngaunhien(2, 5)
+%@ a2 = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 6)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c1 = a1*x0 + b*y0
+%@ c2 = a2*x0 - b*y0
+Giải hệ $\begin{cases}{{a1}}x+{{b}}y={{c1}}\\{{a2}}x-{{b}}y={{c2}}\end{cases}$.
+\oso{$x=$}{{{x0}}}
+\oso{$y=$}{{{y0}}}
+\loigiai{Cộng từng vế được ${{a1+a2}}x={{c1+c2}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b2:3}
+Hệ nào sau đây vô nghiệm?
+\choice{\True $\begin{cases}x+2y=3\\2x+4y=5\end{cases}$}{$\begin{cases}x+2y=3\\2x+4y=6\end{cases}$ \sai{Phương trình thứ hai gấp đôi phương trình thứ nhất, hệ vô số nghiệm.}}{$\begin{cases}x+2y=3\\x-2y=1\end{cases}$ \sai{Cộng từng vế được $2x=4$, hệ có nghiệm duy nhất.}}
+\loigiai{Nhân phương trình thứ nhất với $2$ được $2x+4y=6$, trừ đi được $0x+0y=1$, vô nghiệm.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b2:1}
+%@ k = chon(-3, -2, 2, 3)
+%@ m = chon(2, 3, 4, 5)
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ x0 = chon(-2, -1, 1, 2)
+%@ c = a*x0 + b*(k*x0 + m)
+%@ dieukien: a + b*k != 0
+Bạn Tú giải hệ $\begin{cases}y={{k}}x+{{m}}\ (1)\\{{a}}x+{{b}}y={{c}}\ (2)\end{cases}$. Chạm vào dòng sai đầu tiên.
+\dong{Thế (1) vào (2) được ${{a}}x+{{b}}({{k}}x+{{m}})={{c}}$.}
+\dongsai{Bỏ ngoặc được ${{a}}x{{+b*k}}x+{{m}}={{c}}$.}{${{b}}$ nhân cả ${{m}}$, được ${{a}}x{{+b*k}}x+{{b*m}}={{c}}$.}
+\dong{Giải ra $x$ rồi thay vào (1) để tìm $y$.}
+\loigiai{Bỏ ngoặc đúng là ${{a+b*k}}x+{{b*m}}={{c}}$, nên $x={{x0}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{3}
+\kn{k9-b2:2}
+%@ a0 = chon(-3, -2, -1, 1, 2, 3, 4)
+%@ b0 = chon(-3, -2, -1, 1, 2, 3)
+%@ x0 = chon(1, 2, 3)
+%@ y0 = chon(-2, -1, 1, 2)
+%@ c1 = a0*x0 + b0*y0
+%@ c2 = a0*x0 - b0*y0
+%@ dieukien: c1 != 0 && c2 != 0
+Biết hệ $\begin{cases}ax+by={{c1}}\\ax-by={{c2}}\end{cases}$ có nghiệm $({{x0}};{{y0}})$. Tìm $a$ và $b$.
+\oso{$a=$}{{{a0}}}
+\oso{$b=$}{{{b0}}}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$ được hệ ẩn $a$, $b$. Cộng từng vế được ${{2*x0}}a={{c1+c2}}$, nên $a={{a0}}$. Trừ từng vế được ${{2*y0}}b={{c1-c2}}$, nên $b={{b0}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{3}
+\kn{k9-b2:1}
+%@ a0 = chon(-3, -2, 2, 3, 4)
+%@ b0 = chon(-4, -3, -1, 1, 2, 5)
+%@ x1 = chon(-3, -2)
+%@ x2 = chon(2, 3)
+%@ y1 = a0*x1 + b0
+%@ y2 = a0*x2 + b0
+Tìm $a$, $b$ để đường thẳng $y=ax+b$ đi qua hai điểm $A({{x1}};{{y1}})$ và $B({{x2}};{{y2}})$.
+\oso{$a=$}{{{a0}}}
+\oso{$b=$}{{{b0}}}
+\loigiai{Thay tọa độ $A$, $B$ được hệ $\begin{cases}{{x1}}a+b={{y1}}\\{{x2}}a+b={{y2}}\end{cases}$. Trừ từng vế được ${{x2-x1}}a={{y2-y1}}$, nên $a={{a0}}$, $b={{b0}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b2:2}
+%@ x0 = chon(-3, -2, 2, 3, 4)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ m0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c = m0*x0 + y0
+%@ dieukien: x0 != y0 && x0 + y0 != 0
+Tìm $m$ để ba đường thẳng $x+y={{x0+y0}}$, $x-y={{x0-y0}}$ và $mx+y={{c}}$ cùng đi qua một điểm.
+\shortans{{{m0}}}
+\saithuong{{{m0*x0}}}{Đó là giá trị của $m\cdot{{~x0}}$, còn phải chia cho ${{~x0}}$.}
+\loigiai{Giao điểm của hai đường đầu là nghiệm của hệ $\begin{cases}x+y={{x0+y0}}\\x-y={{x0-y0}}\end{cases}$, tức là $({{x0}};{{y0}})$. Đường thứ ba đi qua điểm đó khi $m\cdot{{~x0}}+{{~y0}}={{c}}$, nên $m={{m0}}$.}
+\end{exfb}
+\end{tram}

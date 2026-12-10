@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-tukwuq` · PR: #165
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
-- Trạng thái: Bài 1 xong, chờ thầy duyệt (chưa làm Bài 2)
+- Trạng thái: Bài 1, Bài 2 xong, chờ thầy duyệt Bài 2
 
 ## Bắt đầu từ đâu
 Soạn bản trạm luyện (chỉ câu hỏi LaTeX) cho Toán 9, file `hoc-cung-cherry/ngan-hang/tram-luyen/lop9/k9-b<n>.tex`.
@@ -25,6 +25,8 @@ Thầy (10/12/2026): "Chúng ta triển khai trạm kĩ năng cho lớp 9. Soạ
 - [x] Thầy chốt 10/12: trạm luyện bấm Học là vào câu 1 luôn, bỏ màn giới thiệu có nút Bắt đầu (client/app.js `startLevel`; vẫn chờ tải trước, hiện "Đang chuẩn bị…"). Đã chạy thử cục bộ (wrangler dev, tài khoản giáo viên): vào thẳng câu 1.
 - [x] 10/12: thầy dán Bài 1 trước khi bản mới lên app nên tạo bản thử rồi "Duyệt cho học sinh" → hai bài đang giao trùng mã k9-b1 (hai hàng trên Trang chủ). Sửa: bản thử đã giao mà trùng bài cũ hiện nhãn "Bản trùng" và nút "Gộp vào bài cũ (bỏ bản trùng)" (máy chủ: action `thay` nhận cả bản published có nguon "Bản thử…"); bản nháp trùng bài đang giao thì ẩn nút "Duyệt cho học sinh", chỉ còn "Cho học sinh dùng bản này". Chạy thử cục bộ: gộp xong chỉ còn soan-k9-b1, 4 trạm luyện.
 - [x] `tests/tram-luyen.test.mjs`: kiểm mọi thư mục `ngan-hang/tram-luyen/lop*/` (trước chỉ lop7).
+
+- [x] Bài 2 `ngan-hang/tram-luyen/lop9/k9-b2.tex` (10/12 tối, theo khung chia lại #184): 3 trạm (12, 12, 12 câu) + rương 7 câu; 30/43 câu có tham số; 3 hình mặt phẳng tọa độ.
 
 ## Đang làm dở
 - Không có. Chờ thầy duyệt Bài 1.
