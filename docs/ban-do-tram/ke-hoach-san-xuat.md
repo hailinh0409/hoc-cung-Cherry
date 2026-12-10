@@ -1,5 +1,15 @@
 # Kế hoạch sản xuất nội dung trạm theo chương
 
+> **Cập nhật 10/12/2026 (thầy chốt): thầy KHÔNG soạn tay, chỉ duyệt.** Trạm chỉ gồm câu hỏi (`tram-luyen.md`), khung 440 trạm
+> theo luật chia trạm mới (`khung-tram/README.md`). Quy trình tự động cho mỗi chương:
+> 1. **Soạn** (Claude): mỗi bài một file `hoc-cung-cherry/ngan-hang/tram-luyen/lopN/kN-bM.tex` theo bài mẫu k7-b13, k9-b1; soạn song song cả chương.
+> 2. **Máy kiểm**: `node scripts/kiem-tram.mjs <file>` 0 lỗi, `npm test` (sinh tham số), dịch thử hình.
+> 3. **Giải lại độc lập**: một agent chỉ đọc đề, tự giải mọi câu, so đáp án; kiểm câu có đúng kĩ năng trạm, câu khó không lấn trạm sau.
+> 4. **Lên app không cần thầy dán** (việc tiếp theo): workflow GitHub chạy `scripts/nap-tram.mjs` (Actions đã có khoá D1) khi gộp PR, bài vào app dạng bản thử chỉ thầy thấy.
+> 5. **Thầy duyệt** trên điện thoại, ghi lỗi vào trang Ghi chú duyệt, nhắn "đọc ghi chú"; Claude sửa một lượt.
+>
+> Các mục dưới đây (lập 30/11 cho trạm có chat) giữ để tham khảo.
+
 Lập ngày 30/11/2026. Đơn vị sản xuất là **một chương**: soạn, kiểm, thử và đưa lên app cùng lúc cả chương.
 
 ## 0. Đợt gấp: ôn học kì I (thầy chốt 30/11/2026)

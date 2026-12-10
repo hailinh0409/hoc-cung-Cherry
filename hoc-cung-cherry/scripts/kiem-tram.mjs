@@ -9,7 +9,7 @@ import { uocMan } from '../lib/vua-man.js';
 import { chatPlan, chatGroups, chatThieuLoi } from '../client/chat.js';
 
 const khungSrc = readFileSync(new URL('../client/khung-tram.js', import.meta.url), 'utf8');
-const KHUNG = JSON.parse(khungSrc.slice(khungSrc.indexOf('{'), khungSrc.indexOf('};') + 1));
+const KHUNG = JSON.parse(khungSrc.slice(khungSrc.indexOf('{'), khungSrc.lastIndexOf('};') + 1));
 
 const files = [];
 const walk = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(f => walk(join(p, f))) : /\.tex$/.test(p) && files.push(p);

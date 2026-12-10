@@ -1,8 +1,8 @@
 # Tiến độ: Chia lại trạm kĩ năng (gộp trạm + rương trộn, cả khung)
 
-- Nhánh: `claude/project-thread-4pmo2u` · PR: (điền sau khi mở)
+- Nhánh: `claude/project-thread-4pmo2u` · PR: #184
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Luật chia trạm mới ở `docs/ban-do-tram/khung-tram/README.md` (mục "Luật chia trạm"). Ba bài mẫu đã chia lại:
@@ -22,8 +22,11 @@ Thầy chọn: **gộp trạm + rương trộn, áp cho cả khung**.
 - [x] scripts/kiem-tram.mjs hiểu trạm luyện: bỏ luật phần chat (\vuasuc, Thử ngay…), so khung không tính rương, không báo ":" trong \kinang/\kn.
 - [x] k7-b13: 6 → 4 trạm + rương; k7-b14: 5 → 3 trạm + rương; k9-b1: giữ 4 trạm + rương (câu lập phương trình/hệ từ bài toán thực tế và câu tìm tham số khó chuyển vào rương).
 
+- [x] Khung lớp 6–9 lập lại theo 4 luật: 558 → 440 trạm (lớp 6: 123, 7: 106, 8: 118, 9: 93), mỗi bài 2–4 trạm; client/khung-tram.js sinh lại; README khung có mục "Luật chia trạm".
+- [x] Tài liệu: tram-luyen.md (cú pháp \ruong), ke-hoach-san-xuat.md (quy trình tự động, thầy chỉ duyệt).
+
 ## Đang làm dở
-- Lập lại khung `docs/ban-do-tram/khung-tram/k6.md … k9.md` theo 4 luật, rồi `node scripts/khung-tram.mjs` + `node scripts/build-app.mjs`.
+- Không có.
 
 ## Việc tiếp theo
 - Thầy duyệt khung mới (bảng tên trạm) một lần.
@@ -31,9 +34,7 @@ Thầy chọn: **gộp trạm + rương trộn, áp cho cả khung**.
 - Bổ sung tham số cho các trạm k7-b13/b14 còn < một nửa câu có tham số (kiem-tram cảnh báo).
 
 ## Còn lại
-- [ ] Khung lớp 6–9
-- [ ] Cập nhật tài liệu: tram-luyen.md (cú pháp \ruong), ke-hoach-san-xuat.md (quy trình tự động)
-- [ ] Chạy kiểm tra (AGENTS.md mục 3) và ghi kết quả vào PR
+- [ ] Chạy thử giao diện ô rương trên máy (D1 cục bộ) — chưa làm, đổi giao diện nhỏ (ô trạm cuối vẽ hình rương).
 
 ## File liên quan
 - `AGENTS.md`
@@ -46,5 +47,7 @@ Thầy chọn: **gộp trạm + rương trộn, áp cho cả khung**.
 `cd hoc-cung-cherry && npm test && node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop7/k7-b13.tex`
 
 ## Lưu ý cho người tiếp quản
+- Các bài trạm CHAT cũ ở `ngan-hang/tram/` vẫn theo khung cũ (số trạm khác khung mới): kiem-tram sẽ cảnh báo lệch khung, không sao vì hướng chat đã bỏ.
+- scripts/kiem-tram.mjs đọc khung bằng lastIndexOf('};') vì mô tả trạm gộp có chuỗi "{ };".
 - Số trạm của k7-b13/k7-b14 đổi (6→5, 5→4 tính cả rương): tiến độ học sinh lưu theo số thứ tự trạm (P.best[mã|i]), nên khi dán bản mới thay bài đang học thì sao cũ lệch trạm. Hai bài này mới ở bản thử/giáo viên nên chấp nhận được.
 - Rương trộn là trạm cuối có `\ruong`; rương thưởng cuối bài (P.tch) vẫn như cũ, mở khi qua hết các trạm kể cả rương trộn.
