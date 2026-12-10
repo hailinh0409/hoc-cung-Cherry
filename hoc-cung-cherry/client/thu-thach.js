@@ -112,7 +112,7 @@ const TT_CAP={
        ()=>`\\sqrt{${a*a*b}}`,()=>`${a}\\sqrt{${b}}`,
        ()=>{const m=ttRnd(1,a-1);return `${m===1?'':m}\\sqrt{${b}} + ${a-m===1?'':a-m}\\sqrt{${b}}`},
        ()=>{const c=ttPick([2,3,5]);return c===b?null:`\\dfrac{\\sqrt{${a*a*b*c}}}{\\sqrt{${c}}}`},
-       ()=>s>1?`\\sqrt{${b*s*s}} \\cdot ${a/s}`:`\\sqrt{${b}} \\cdot ${a}`,
+       ()=>s>1?`${a/s===1?'':a/s}\\sqrt{${b*s*s}}`:`\\sqrt{${a*a}} \\cdot \\sqrt{${b}}`, // viết tự nhiên 3√20, không viết √20 · 3 (thầy 10/12)
        ()=>{const m=ttRnd(1,4);return `${a+m}\\sqrt{${b}} - ${m===1?'':m}\\sqrt{${b}}`}]}}],
      [3,()=>{const v=ttRnd(2,15);return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`\\sqrt{${v*v}}`,()=>v<=6?`\\sqrt[3]{${v**3}}`:null,
