@@ -29,7 +29,7 @@ const KS_CSS = `
 .ks2-q{border-radius:18px;background:#fffaf2;color:#173b43;padding:8px 10px 10px;box-shadow:inset 0 -5px 0 #d9cdb3}
 .ks2-q.ok{background:#e3f6ea;box-shadow:inset 0 -5px 0 #2fd18b}
 .ks2-q.bad{box-shadow:inset 0 0 0 3px #ef4b5f,inset 0 -5px 0 #ef4b5f}
-.ks2-de{display:flex;align-items:baseline;gap:8px;font:600 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif}
+.ks2-de{display:flex;align-items:baseline;gap:8px;font:600 15px/1.4 "Nunito",system-ui,sans-serif}
 .ks2-de b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#173b43;color:#fff;font:800 14px "Nunito",sans-serif}
 .ks2-q.ok .ks2-de b{background:#1f8a57}
 .ks2-de .ctq{font-size:17px}

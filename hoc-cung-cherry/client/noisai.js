@@ -10,13 +10,13 @@ const NS_MAU = ['#3aa8e0', '#ff7a59', '#2fb787', '#8d7bff', '#ff5d8f'];
 const NS_CSS = `
 .ns2{display:grid;gap:8px}
 .ns2-de{background:#06262e;color:#ffd23f;border-radius:20px;padding:8px 14px 10px;text-align:center}
-.ns2-de small{display:block;font:700 12.5px "Be Vietnam Pro",system-ui,sans-serif;color:#a9d3d6}
+.ns2-de small{display:block;font:700 12.5px "Nunito",system-ui,sans-serif;color:#a9d3d6}
 .ns2-de .ctq{font-size:30px}
 .ns2-p{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 8px 8px 8px;border-radius:18px;background:#fffaf2;color:#173b43;box-shadow:inset 0 -5px 0 #d9cdb3}
 .ns2-p.dung{background:#e3f6ea;box-shadow:inset 0 0 0 3px #2fd18b,inset 0 -5px 0 #2fd18b}
 .ns2-p.sai{background:#fff0f1;box-shadow:inset 0 0 0 3px #ef4b5f,inset 0 -5px 0 #ef4b5f}
 .ns2-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 22px "Nunito",sans-serif;color:#fff;background:var(--c);box-shadow:inset 0 -4px 0 #0002}
-.ns2-q{flex:1;min-width:0;font:600 15px/1.35 "Be Vietnam Pro",system-ui,sans-serif}
+.ns2-q{flex:1;min-width:0;font:600 15px/1.35 "Nunito",system-ui,sans-serif}
 .ns2-q b{display:block;font:800 13px/1.2 "Baloo 2",system-ui,sans-serif;color:#6b878d}
 .ns2-q .ctq{font-size:17px}
 .ns2-k{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 22px "Nunito",sans-serif;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 2.5px var(--m),inset 0 -4px 0 #0001;color:var(--m)}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Học cùng Cherry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Phông NỘI DUNG (chữ đọc: lời Cherry, thẻ kiến thức, đề, phương án, phản hồi, lời giải, tóm tắt, nhãn hình mẫu).
    Mặc định Latin Modern Sans, phông LaTeX Beamer (thầy chốt 01/12/2026): giữ cho Ôn tập, Tự luận, Thi đấu, Ôn cuối chủ đề…
@@ -26,9 +26,6 @@
 @font-face{font-family:"NewCM Toan";src:url(/phong/newcm-sao.woff2) format("woff2");font-weight:400;unicode-range:U+2217;font-display:swap}
 :root{--nd-phong:"LM Sans",system-ui,sans-serif;--nd-net:400;--nd-dam:700}
 #theory:not(.nd-latex),#play.bd-choi{--nd-phong:"Nunito",system-ui,sans-serif;--nd-net:600;--nd-dam:800}
-/* Thầy chốt 10/12/2026: mọi chữ trong app dùng LM Sans cho đồng bộ (nút, nhãn, tiêu đề, phiếu đúng/sai…),
-   TRỪ trò chơi Thử thách 60 giây (#thuthach, thẻ .ttdai ở trang Thi đấu). Không đụng chữ trong hình vẽ (svg) và công thức (MathJax, .tb/.lt/.ctq: NewCM). */
-body :not(svg,svg *,mjx-container,mjx-container *,.tb,.lt,.ctq,.ctq *,#thuthach,#thuthach *,.ttdai,.ttdai *){font-family:"LM Sans",system-ui,sans-serif!important}
 /* Nunito Toán (thầy chốt 02/12/2026): ký hiệu Toán cho phần GIAO DIỆN (số, nút, Góc đố, đáp số ngắn) — ≤ ≥ ≠ √ π ∈ ℤ ∥ ⊥ ∠ △ ⇒ α…
    Cùng họ "Nunito" nên mọi chỗ đang dùng Nunito tự có ký hiệu; unicode-range chỉ gồm ký hiệu Google Fonts không gửi,
    nên chỉ tải (~4,7 KB) khi trang có ký hiệu đó. Độ đậm khai đúng từng mức 600/700/800/900 như link Google (khai dạng khoảng thì Chrome tách nhóm, mất chữ Latin). Công thức trong bài và chữ trong hình vẫn MathJax. Tạo bằng scripts/nunito-toan.py. */
@@ -42,12 +39,12 @@ dialog:not([open]){display:none}
 /* VOICE: vui, khích lệ, như một trò chơi phiêu lưu trên điện thoại
    IDEA: tháp đảo bay — mỗi màn là một hòn đảo, leo từ Mức 1 lên Mức 4
    PICTURE: bản đồ đảo nối bằng đường chấm, chú cú Toán đứng ở màn hiện tại
-   COLOUR and TYPE: nền xanh biển sâu, đảo san hô cam, nhấn vàng chanh; Baloo 2 + Be Vietnam Pro
+   COLOUR and TYPE: nền xanh biển sâu, đảo san hô cam, nhấn vàng chanh; Baloo 2 + Nunito (thầy chốt 10/12/2026: giao diện Nunito cho thân thiện, LM Sans chỉ cho nội dung câu hỏi)
    LAYOUT: một cột dọc toàn màn hình, nút bấm lớn ở nửa dưới cho ngón cái */
 :root{color-scheme:dark;--bg:#0b4654;--bg2:#06303a;--ink:#fffaf2;--mute:#a9d3d6;--coral:#ff7a59;--coral2:#e85a3a;--sun:#ffd23f;--ok:#2fd18b;--bad:#ff5d6c;--card:#fffaf2;--cink:#12313a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg2);overflow:hidden}
-body{color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+body{color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .app{position:relative;height:100%;height:100dvh;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#127083 0%,var(--bg) 45%,var(--bg2) 100%)}
@@ -116,7 +113,7 @@ h1,h2,.disp{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0
 .ansbox{margin-top:14px;min-height:58px;border-radius:16px;background:#eef6f6;box-shadow:inset 0 0 0 2px #cfe2e2;display:flex;align-items:center;justify-content:center;font:800 30px "Baloo 2";color:var(--cink);letter-spacing:1px}
 .ansbox.ok{background:#dcfbe9;box-shadow:inset 0 0 0 3px var(--ok)}
 .ansbox.no{background:#ffe3e6;box-shadow:inset 0 0 0 3px var(--bad);animation:shake .4s}
-.ansbox:empty::before{content:"Nhập đáp số";font:600 16px "Be Vietnam Pro";color:#8aa7ab;letter-spacing:0}
+.ansbox:empty::before{content:"Nhập đáp số";font:600 16px "Nunito";color:#8aa7ab;letter-spacing:0}
 .pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 14px 14px;background:#04262e}
 .pad button{min-height:52px;border-radius:14px;background:#174d58;font:800 22px "Baloo 2";box-shadow:0 4px 0 #0a3038}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0a3038}
@@ -154,7 +151,7 @@ h1,h2,.disp{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0
 .stat{display:flex;justify-content:space-around;margin:6px 0 4px}
 .stat b{display:block;font:800 26px "Baloo 2";color:var(--coral2)}
 .lvlcard .num{font:800 72px "Baloo 2";color:var(--coral)}
-input.name{width:100%;min-height:52px;border-radius:14px;border:2px solid #cfe2e2;padding:0 14px;font:600 17px "Be Vietnam Pro";color:var(--cink);background:#fff;margin-top:6px}
+input.name{width:100%;min-height:52px;border-radius:14px;border:2px solid #cfe2e2;padding:0 14px;font:600 17px "Nunito";color:var(--cink);background:#fff;margin-top:6px}
 .cert{text-align:left}
 .cert .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #cfe2e2}
 .cert .row .stars svg{width:20px;height:20px}

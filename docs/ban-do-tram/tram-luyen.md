@@ -105,4 +105,4 @@ Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-l
 - **Tim** chỉ áp dụng cho học sinh ngoài CLB (tài khoản `ngoaiClb`). Học sinh CLB và giáo viên sai bao nhiêu cũng được.
 - **Cherry bạn đồng hành**: không giảng bài. Cherry nói một câu ngắn trên phiếu đúng/sai (khi sai thì kèm lời `\sai`), cổ vũ ở chuỗi 3, 5, 10 và trao thưởng ở màn cuối trạm.
 - **Màn câu hỏi gọn** (thầy chốt 10/12/2026): nền sáng, câu hỏi nằm thẳng trên nền (không có ô bao), chỉ phương án có ô; không có nhãn loại câu ("Trắc nghiệm"…); nút lưu câu chỉ có trên phiếu sau khi chọn đáp án. Làm xong câu là chấm luôn (trừ điền đáp số, nhiều ô số, thanh trượt).
-- **Phông**: mọi chữ trong app dùng LM Sans, trừ trò chơi Thử thách 60 giây (client/head.html).
+- **Phông** (thầy chốt lại 10/12/2026): giao diện cả app dùng Nunito cho thân thiện; LM Sans chỉ cho nội dung câu hỏi (đề, phương án, thẻ kéo, lời giải).
