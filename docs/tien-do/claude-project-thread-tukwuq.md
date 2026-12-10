@@ -1,8 +1,8 @@
 # Tiến độ: Trạm kĩ năng (trạm luyện) Toán 9, bắt đầu từ Bài 1
 
-- Nhánh: `claude/project-thread-tukwuq` · PR: (điền sau khi mở)
+- Nhánh: `claude/project-thread-tukwuq` · PR: #165
 - Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
-- Trạng thái: đang làm
+- Trạng thái: Bài 1 xong, chờ thầy duyệt (chưa làm Bài 2)
 
 ## Bắt đầu từ đâu
 Soạn bản trạm luyện (chỉ câu hỏi LaTeX) cho Toán 9, file `hoc-cung-cherry/ngan-hang/tram-luyen/lop9/k9-b<n>.tex`.
@@ -18,10 +18,11 @@ Thầy (10/12/2026): "Chúng ta triển khai trạm kĩ năng cho lớp 9. Soạ
 - Cùng số trạm, cùng thứ tự với bản đang giao `ngan-hang/tram/lop9/k9-b<n>.tex` để giữ tiến độ học sinh.
 
 ## Đã xong (đã commit)
-- [ ] Bài 1 `ngan-hang/tram-luyen/lop9/k9-b1.tex`
+- [x] Bài 1 `ngan-hang/tram-luyen/lop9/k9-b1.tex`: 4 trạm (13, 12, 12, 14 câu), 30/51 câu có tham số, 5 hình mặt phẳng tọa độ (1 hình theo tham số, 5 bản). Đủ dạng mới expl, exld, exloi, exdien, exfbs, exsx.
+- [x] `tests/tram-luyen.test.mjs`: kiểm mọi thư mục `ngan-hang/tram-luyen/lop*/` (trước chỉ lop7).
 
 ## Đang làm dở
-- Bài 1.
+- Không có. Chờ thầy duyệt Bài 1.
 
 ## Việc tiếp theo
 Thầy dán bản thử Bài 1 (Mục tiêu → Cài đặt & sửa câu hỏi → Dán bản thử), duyệt; sau đó soạn Bài 2.
@@ -37,7 +38,11 @@ Thầy dán bản thử Bài 1 (Mục tiêu → Cài đặt & sửa câu hỏi �
 - `hoc-cung-cherry/ngan-hang/tram-luyen/lop9/k9-b1.tex`
 
 ## Cách kiểm tra
-`cd hoc-cung-cherry && node --test tests/tram-luyen.test.mjs && node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop9`
+`cd hoc-cung-cherry && node --test tests/tram-luyen.test.mjs` (6/6 đạt). `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop9` báo lỗi "chưa có câu \vuasuc" và cảnh báo "Thử ngay", "hình minh họa": các mục này dành cho trạm kiểu chat cũ, bản lớp 7 cũng báo y hệt, bỏ qua. Dấu ":" chỉ còn ở `\kinang{k9-b1:1}` (mã, không hiện ra).
+Hình đã dịch thử bằng xelatex với phần đầu của `scripts/dich_hinh.py`: 5 hình đều dịch được.
 
 ## Lưu ý cho người tiếp quản
 Không ghi gì lên D1 thật.
+- Câu điền số: tránh hệ số $\pm 1$ trong tham số (in ra "1x"); tham số dấu dùng `{{+b}}`, thay số âm dùng `{{~x0}}`.
+- Tránh dấu ":" sát công thức (thầy quy định): viết "thì", "được", "nên".
+- exsx kiểm nghiệm hệ: thứ tự (1) rồi (2).
