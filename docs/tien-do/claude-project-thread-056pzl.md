@@ -17,6 +17,7 @@ Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`
 ## Quyết định đã chốt với thầy (từ trước, áp vào bố cục)
 - Game hoá, ít chữ; không lướt ngang, không thư mục; mỗi mạch là một trang cuộn dọc hiện mọi chủ đề, bài, trạm (dải màu đầu chủ đề + hàng ô vuông trạm + rương). Không nhái Duolingo.
 - Ô trạm chỉ có số; bấm ô hiện hộp giữa màn (tên trạm + sao + "Vào học"), bấm ra ngoài thì tắt.
+- Thầy đồng ý (10/12, sau khi xem ảnh): Thống kê & Xác suất nằm trong mạch Đại số; Giao bài và Theo dõi chuyển vào trang Nhiệm vụ; ẩn thanh Học | Cá nhân cũ, vào Trang cá nhân bằng cách chạm ảnh đại diện.
 - Nút đóng/quay lại có `aria-label` "Đóng…"/"Quay lại" để nút Back Android tự nhận (PR #153).
 
 ## Đã xong (đã commit)
