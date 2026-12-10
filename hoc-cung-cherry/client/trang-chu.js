@@ -98,7 +98,8 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m],W=Math.max(280,(el.cl
     for(const x of C.bai){const L=x.L,t=x.t;
       if(t&&hasQ(t)){const n=nMan(t),TR=hasTram(t),ten=TR?tramTen(t):null;
         for(let i=0;i<n;i++){let s=tcO(t,i,ts);const b=bestOf(t,i);if(s==='open'&&!cur){cur=true;s+=' cur';items.cur=items.filter(z=>z.h).length}
-          nut(`<button type="button" class="tc-o ${s}" data-o="${esc(t.id)}:${i}" aria-label="${isRuong(t,i)?'Rương trộn':(TR?'Trạm':'Màn')+' '+(i+1)}${ten&&ten[i]?': '+esc(ten[i].name):''}"><span>${s==='lock'?lockSVG:isRuong(t,i)?chestSVG(b>0,30):++so}</span>${b>0?`<i class="tc-sao">${stars(b)}</i>`:''}</button>`)}}
+          nut(`<button type="button" class="tc-o ${s}" data-o="${esc(t.id)}:${i}" aria-label="${isRuong(t,i)?'Rương trộn':(TR?'Trạm':'Màn')+' '+(i+1)}${ten&&ten[i]?': '+esc(ten[i].name):''}"><span>${s==='lock'?lockSVG:isRuong(t,i)?chestSVG(b>0,30):++so}</span>${b>0?`<i class="tc-sao">${stars(b)}</i>`:''}</button>`)}
+        if(!isRuong(t,n-1))nut(`<button type="button" class="tc-o ruong" data-ru="${esc(t.id)}" aria-label="Rương bài">${chestSVG(topicDone(t),46)}</button>`)}
       else if(t)nut(`<button type="button" class="tc-o ly" data-ly="${esc(t.id)}" aria-label="Lý thuyết ${esc(t.title)}">${bookSVG}</button>`);
       else if(GV()&&L.id)nut(`<button type="button" class="tc-o dan" data-dan="${esc(L.id)}" aria-label="Dán bài mới">+</button>`);
       else(khungOf(L)||[0]).forEach((k,i)=>nut(`<button type="button" class="tc-o cho" data-cho="${esc(L.id||'')}" aria-label="Trạm ${i+1} (đang soạn)"><span>${i+1}</span></button>`))}
