@@ -1624,9 +1624,11 @@ function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k
   save();syncMine();if(btn)btn.innerHTML=bookmark(isSaved(q))+(btn.dataset.lbl?' '+(isSaved(q)?'Đã lưu':'Lưu câu này'):'')}
 // Hình trong đề tự co giãn theo chỗ trống còn lại của màn (thầy chốt 10/12/2026): rộng tới hết cột đề, cao tới hết phần màn còn trống (ít nhất 30% màn), không phóng quá 3 lần cỡ gốc. Dùng chung Trạm, Ôn tập, Thi đấu.
 function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');if(!sm||!G||G.done||!st.clientHeight)return;const ims=[...sm.querySelectorAll('img.fig')].filter(i=>i.naturalWidth);if(!ims.length)return;
-  const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,used=c.offsetHeight+n(cc.marginTop)+n(cc.marginBottom)-ims.reduce((s,i)=>s+i.offsetHeight,0);
-  const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/ims.length;
-  ims.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight;i.style.width=Math.max(40,Math.floor(Math.min(sm.clientWidth,w*3,room*w/h)))+'px'})}
+  // hình từng bước: các khung chồng lên nhau trong một ô (.hb-pic), tính là một hình
+  const U=new Map;ims.forEach(i=>{const k=i.closest('.hb-pic')||i;U.has(k)||U.set(k,[]);U.get(k).push(i)});
+  const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,used=c.offsetHeight+n(cc.marginTop)+n(cc.marginBottom)-[...U.values()].reduce((s,a)=>s+Math.max(...a.map(i=>i.offsetHeight)),0);
+  const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/U.size;
+  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(sm.clientWidth-hb,w*3,(room-(hb?26:0))*w/h)))+'px'}))}
 function qFitAll(){qFit();$$('#qc .stem img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
 addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
 function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
