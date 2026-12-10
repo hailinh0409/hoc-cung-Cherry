@@ -20,7 +20,7 @@ function amNoise(t0,d,f1,f2,v=.12,q=1.5){const c=amC();if(!c)return;try{const t=
   const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(bp).connect(g).connect(amOut(c));s.start(t);s.stop(t+d+.05)}catch(e){}}
 const amSt=n=>Math.pow(2,n/12);
 Object.assign(sfx,{
-  cham:()=>amNote(880,0,.04,.12,'sine',.6),            // chạm nút, chạm thẻ
+  cham:()=>{},  // chạm nút, chạm thẻ, chọn phương án: KHÔNG kêu (thầy chốt 10/12/2026: kêu mỗi lần chạm quá nhiều, khó chịu). Chỉ kết quả mới có âm.
   nhac:()=>amNote(420,0,.08,.08,'sine',1.9),           // nhấc thẻ khi kéo
   khop:()=>{amNoise(0,.04,3000,2000,.2,4);amNote(1320,.005,.05,.12,'triangle')}, // thả thẻ khớp vào ô
   truot:()=>amNote(330,0,.14,.1,'sine',.55),           // thả trượt ra ngoài
@@ -31,13 +31,13 @@ Object.assign(sfx,{
   tram:()=>{[523,659,784,1047].forEach((f,i)=>amNote(f,i*.1,.1,.13));[784,1047,1319].forEach(f=>amNote(f,.45,.6,.08));[0,1,2].forEach(i=>setTimeout(()=>sfx.sao(i),1100+i*220))}, // xong trạm 3 sao
   dung:()=>{const k=amSt(Math.min(amChuoi++,8));amNote(659*k,0,.07,.15);amNote(988*k,.075,.12,.15)}, // đúng: cao dần theo chuỗi
   sai:()=>{amChuoi=0;amNote(392,0,.09,.07,'sine');amNote(330,.1,.14,.07,'sine')},                  // sai: trầm, mềm, chuỗi về 0
-  chon:()=>sfx.cham(),tiep:()=>amNote(700,0,.035,.07,'sine',.7),
+  chon:()=>{},tiep:()=>{},
   hien:()=>{amNote(880,0,.07,.06,'sine');amNote(1175,.08,.09,.06,'sine')}, // Cherry xuất hiện: hai nốt nhẹ (thầy bỏ tiếng líu lo 10/12/2026)
   ket0:()=>{amChuoi=0;[523,659].forEach((f,i)=>amNote(f,i*.12,.12,.09,'sine'))},
   ket:(n=2)=>{amChuoi=0;sfx.luot();[0,1].slice(0,Math.max(1,Math.min(2,+n||2))).forEach(i=>setTimeout(()=>sfx.sao(i),700+i*220))},
   ket3:()=>{amChuoi=0;sfx.tram()},
   // Tên chung cả app (Ôn tập, Thi đấu, Tự luận, Đấu 1–1, giáo viên…): cùng bộ âm mới
-  ok:()=>sfx.dung(),no:()=>sfx.sai(),tap:()=>sfx.cham(),
+  ok:()=>sfx.dung(),no:()=>sfx.sai(),tap:()=>{},
   win:()=>{amChuoi=0;[523,659,784,1047].forEach((f,i)=>amNote(f,i*.1,.1,.13));[784,1047,1319].forEach(f=>amNote(f,.45,.6,.08))},
   thuong:()=>{sfx.win();setTimeout(()=>sfx.vang(),700)}});
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[];
