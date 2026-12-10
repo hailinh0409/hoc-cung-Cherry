@@ -45,7 +45,7 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
   $$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('+30 XP',b);save();syncMine();setTimeout(nhiemVu,500)})}
 
 /* ---------- Trang chủ dạng lưới ---------- */
-const TC_MACH={ds:{n:'Đại số',c:'#3aa8e0',d:'#2584b8',ico:'<svg viewBox="0 0 32 32" width="30" height="30"><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="900" font-family="Nunito,sans-serif" fill="#fff">x²</text></svg>'},
+const TC_MACH={ds:{n:'Đại số',c:'#3aa8e0',d:'#2584b8',ico:'<svg viewBox="0 0 32 32" width="30" height="30"><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="900" font-family="\'Baloo 2\',Nunito,sans-serif" fill="#fff">x²</text></svg>'},
   hh:{n:'Hình học',c:'#2fb787',d:'#1f8a63',ico:'<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 26L14 7l9 19z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><circle cx="23" cy="20" r="6" fill="none" stroke="#fff" stroke-width="2.6"/></svg>'}};
 const tcMach=ch=>ch&&ch.phan==='hinh-hoc'?'hh':'ds';
 let TC_DS=null; // danh sách chủ đề có câu hỏi theo từng mạch (để mở trạm theo thứ tự trong mạch)

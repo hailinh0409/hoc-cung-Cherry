@@ -18,7 +18,7 @@ const NY_CSS = `
 .ny-c.ok{background:#dff7e9;color:#14613c;box-shadow:inset 0 -5px 0 #2fd18b;cursor:default}
 .ny-c.bad{box-shadow:inset 0 0 0 3px #ef4b5f,inset 0 -5px 0 #ef4b5f;background:#fff0f1;animation:tro-rung .45s}
 .ny-svg{width:46px;display:block;overflow:visible}
-.ny-dem{display:flex;justify-content:space-between;padding:0 4px;font:800 13px "Nunito",sans-serif;color:#a9d3d6}
+.ny-dem{display:flex;justify-content:space-between;padding:0 4px;font:800 13px var(--gd);color:#a9d3d6}
 @media (prefers-reduced-motion:reduce){.ny-c.bad{animation:none}}`;
 
 const nyTh = state => { const th = ckTh(state); th.noi ||= []; if (th.chon === undefined) th.chon = -1; return th; };

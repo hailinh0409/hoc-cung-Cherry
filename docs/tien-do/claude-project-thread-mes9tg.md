@@ -53,3 +53,8 @@ Thầy: "Nhẩm chớp không phù hợp vì học sinh phải bấm"; "chơi đ
 - [x] Công thức vẽ bằng bộ công thức chung (MathJax nhẹ, ct-gia.js), vẽ trước câu sắp ra (#ttKho), thu nhỏ khi rộng hơn thẻ. ~45 KB /api/ct cho 3 lượt.
 - [x] Học tới đâu câu tới đó: mỗi mẫu gắn chương SGK `[c, f]`; mốc = mocOf(khối) như Thi đấu (0 = không giới hạn). Khối đang học còn < 3 mẫu hợp lệ thì thêm mẫu khối dưới.
 - Cách kiểm: `node /tmp/tt/lap2.js 0,1,2,3,6` (bản chép trong mô tả PR).
+
+## Đợt 3 (10/12/2026, nhánh claude/thu-thach-nunito-1796876944)
+- Thử thách: công thức vẽ bằng phông trò chơi ngay trên máy (ttTex: phân số, căn có móc SVG, số mũ, hệ), bỏ MathJax; chữ to hơn.
+- Nối nhanh: thẻ phải chỉ là đáp số cuối; không bao giờ hai thẻ cùng giá trị trên màn. Kiểm thử tự động tests/thu-thach.test.mjs (tính số mọi câu sinh ra).
+- Thầy chốt trưa 10/12: giao diện và trò chơi toàn app dùng Baloo 2 (biến --gd trong client/head.html: "Baloo 2",Nunito — Nunito chỉ đỡ ký hiệu Baloo 2 thiếu). LM Sans vẫn chỉ cho nội dung câu hỏi (--nd-phong). Phần lý thuyết màn bản đồ (#theory) giữ Nunito qua --nd-phong.
