@@ -5,14 +5,14 @@ import { CV, CV_MUA, cvSao, cvChuoi, cvTran, cvBac, cvMua, cvRaMat, cvKhoiMuc, c
 import { ITEM, ITEMS } from '../lib/items.js';
 
 test('sao mới: chỉ phần sao tăng thêm; làm lại trạm đã 3 sao không có quả', () => {
-  assert.equal(cvSao(0, 3), 3); assert.equal(cvSao(1, 3), 2); assert.equal(cvSao(3, 3), 0); assert.equal(cvSao(3, 1), 0);
+  assert.equal(cvSao(0, 3), 6); assert.equal(cvSao(1, 3), 4); assert.equal(cvSao(3, 3), 0); assert.equal(cvSao(3, 1), 0);
 });
 test('chuỗi ngày: +1 mỗi ngày, mốc 7 và 30 ngày', () => {
-  assert.equal(cvChuoi(1), 1); assert.equal(cvChuoi(7), 6); assert.equal(cvChuoi(14), 6);
-  assert.equal(cvChuoi(30), 21); assert.equal(cvChuoi(210), 26); assert.equal(cvChuoi(0), 0);
+  assert.equal(cvChuoi(1), 2); assert.equal(cvChuoi(7), 7); assert.equal(cvChuoi(14), 7);
+  assert.equal(cvChuoi(30), 22); assert.equal(cvChuoi(210), 27); assert.equal(cvChuoi(0), 0);
 });
 test('trận thi đấu: dưới 50% (đoán bừa) không có quả', () => {
-  assert.equal(cvTran(4, 10), 0); assert.equal(cvTran(5, 10), 1); assert.equal(cvTran(7, 10), 1); assert.equal(cvTran(8, 10), 2); assert.equal(cvTran(0, 0), 0);
+  assert.equal(cvTran(4, 10), 0); assert.equal(cvTran(5, 10), 2); assert.equal(cvTran(7, 10), 2); assert.equal(cvTran(8, 10), 3); assert.equal(cvTran(0, 0), 0);
 });
 test('lên bậc và thưởng cuối mùa', () => {
   assert.equal(cvBac(1), 5); assert.equal(cvBac(7), 35);
