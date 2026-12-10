@@ -199,12 +199,12 @@ async function onTuLuanY(A, qs, y) {
 function onTuLuanML(body, ctx) {
   if (!document.getElementById('oy-css')) {
     const s = document.createElement('style'); s.id = 'oy-css';
-    s.textContent = `.oy{max-width:640px;margin:4px auto 0;padding:14px 14px 28px;background:#fffaf2;border-radius:22px 22px 0 0;min-height:100%;box-sizing:border-box;color:#14323a;font:16px/1.5 "Nunito",system-ui,sans-serif;text-align:left}
+    s.textContent = `.oy{max-width:640px;margin:4px auto 0;padding:14px 14px 28px;background:#fffaf2;border-radius:22px 22px 0 0;min-height:100%;box-sizing:border-box;color:#14323a;font:16px/1.5 var(--gd);text-align:left}
 .oy h1{font:800 19px/1.3 "Baloo 2",sans-serif;margin:0}
 .oy-sum{margin:8px 0 4px;font-weight:700;color:#0b6e63}.oy-bar{height:10px;border-radius:9px;background:#ece4d4;overflow:hidden}.oy-bar b{display:block;height:100%;background:linear-gradient(90deg,#14a08f,#2bc48a)}
 .oy-tip{color:#5d747a;font-size:14px;margin:8px 0 12px}
 .oy-cau{background:#fff;border:2px solid #ece3d1;border-radius:16px;padding:10px 12px;margin:0 0 12px}
-.oy-cau h2{font:800 17px "Baloo 2",sans-serif;margin:0;display:flex;justify-content:space-between;align-items:baseline}.oy-cau h2 span{font:600 13px "Nunito",sans-serif;color:#b06a00}
+.oy-cau h2{font:800 17px "Baloo 2",sans-serif;margin:0;display:flex;justify-content:space-between;align-items:baseline}.oy-cau h2 span{font:600 13px var(--gd);color:#b06a00}
 .oy-cau details{margin:4px 0 8px;font-size:15px}.oy-cau summary{color:#0b6e63;font-weight:600;cursor:pointer;padding:6px 0;min-height:36px}
 .oy-ys{display:flex;flex-wrap:wrap;gap:8px}
 .oy-y{min-width:76px;min-height:56px;border:2px solid #d9cdb4;border-bottom-width:4px;background:#fffaf2;border-radius:14px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font:inherit;color:inherit}

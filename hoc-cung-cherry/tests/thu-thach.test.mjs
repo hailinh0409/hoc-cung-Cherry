@@ -1,0 +1,103 @@
+// Thử thách 60 giây (client/thu-thach.js): kiểm các mẫu câu tự sinh bằng cách TÍNH giá trị công thức.
+// - Nối nhanh (thầy 10/12): thẻ phải là đáp số cuối, thẻ trái bằng đúng giá trị đó; trên màn (4 hàng, kể cả thẻ mới rơi vào)
+//   không có hai đáp số cùng giá trị (lỗi thầy báo: √16 và 11 − 7 cùng hiện, ghép kiểu nào cũng "đúng").
+// - Nhẩm chớp: đáp án đúng bằng giá trị câu hỏi, 3 đáp án nhiễu khác giá trị.
+// - Phán quyết: mệnh đề "A = B" thuần công thức có nhãn Đúng/Sai khớp với phép tính.
+// Kiểm ở mọi khối 6–9 và nhiều mốc chương (học tới đâu câu tới đó).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const src = readFileSync(new URL('../client/thu-thach.js', import.meta.url), 'utf8');
+const code = src.slice(0, src.indexOf('/* ---------- Dải Thử thách')).replace(/^const TT_BOLT.*$/m, '');
+const ctx = {
+  Math, JSON, Set, Array, Number, String, Object,
+  GV: () => true, curK: '7', ACC: { id: 'thu' }, P: {}, weekId: () => 'w', mocOf: () => 0,
+  shuffle: a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  localStorage: { getItem: () => null, setItem: () => {} },
+};
+vm.createContext(ctx);
+vm.runInContext(code + ';globalThis.__T={ttCap,ttNham,ttPhan,moc:m=>{TT_MOC=m},quen:()=>{TT_GAP=null}};', ctx);
+const T = ctx.__T;
+
+// TeX gọn của các mẫu → biểu thức JS. Chữ biến (x, y, t, a, b, m, n) thay bằng X.
+function js(tex) {
+  let s = tex.replace(/\$/g, '').replace(/\\left\|/g, '§3(').replace(/\\right\|/g, ')').replace(/\{,\}/g, '.')
+    .replace(/\\d?frac/g, '§1').replace(/\\sqrt/g, '§2').replace(/\\cdot|\\times/g, '*').replace(/:/g, '/').replace(/−/g, '-')
+    .replace(/[a-zA-Z]/g, 'X').replace(/\s+/g, '');
+  const conv = t => {
+    let o = '', i = 0;
+    const grp = () => { let d = 0, j = i; do { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; } while (d); const g = t.slice(i + 1, j - 1); i = j; return conv(g); };
+    while (i < t.length) {
+      if (t.startsWith('§1', i)) { i += 2; const a = grp(), b = grp(); o += `((${a})/(${b}))`; continue; }
+      if (t.startsWith('§2[3]', i)) { i += 5; o += `C(${grp()})`; continue; }
+      if (t.startsWith('§2', i)) { i += 2; o += `Q(${grp()})`; continue; }
+      if (t[i] === '^') { i++; o += t[i] === '{' ? `**(${grp()})` : '**' + t[i++]; continue; }
+      if (t[i] === '{') { o += '(' + grp() + ')'; continue; }
+      o += t[i++];
+    }
+    return o;
+  };
+  return conv(s).replace(/§3/g, 'A').replace(/([0-9X)])(?=[(XQCA])/g, '$1*').replace(/(^|[(=,])-/g, '$10-');
+}
+const tinh = (tex, X) => { try { return Function('X', 'Q', 'C', 'A', `return ${js(tex)}`)(X, Math.sqrt, Math.cbrt, Math.abs); } catch (e) { throw new Error(`không tính được: ${tex} → ${js(tex)}`); } };
+const bang = (a, b) => Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(a));
+const MOC = [0, 1, 2, 3, 4, 6, 9];
+
+test('Nối nhanh: thẻ trái bằng đáp số thẻ phải; trên màn không có hai đáp số trùng giá trị', () => {
+  for (const k of [6, 7, 8, 9]) for (const m of MOC) {
+    T.moc(m);
+    const man = [];
+    const moi = () => { T.quen(); return T.ttCap(k, new Set(man.filter(Boolean).map(c => c.k))); };
+    for (let i = 0; i < 4; i++) man.push(moi());
+    for (let luot = 0; luot < 60; luot++) {
+      for (const c of man) {
+        assert.ok(c && c.a && c.b, `khối ${k} mốc ${m}: thiếu thẻ`);
+        if (!/[a-z]/.test(c.b.replace(/\\[a-z]+/g, ''))) // không có chữ biến: đáp số phải là số, phân số tối giản hoặc a√b
+          assert.match(c.b, /^\$-?(\d+(\{,\}\d+)?|\\dfrac\{\d+\}\{\d+\}|\d*\\sqrt\{\d+\})\$$/, `khối ${k}: thẻ phải chưa phải đáp số cuối: ${c.b}`);
+        for (const X of [1.37, -2.11]) assert.ok(bang(tinh(c.a, X), tinh(c.b, X)), `khối ${k} mốc ${m}: ${c.a} ≠ ${c.b}`);
+      }
+      for (const X of [1.37, 2.713]) {
+        const v = man.map(c => tinh(c.b, X));
+        for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++)
+          assert.ok(!bang(v[i], v[j]), `khối ${k} mốc ${m}: hai thẻ cùng giá trị trên màn: ${man[i].b} | ${man[j].b} (trái ${man[i].a} | ${man[j].a})`);
+      }
+      man[luot % 4] = null; man[luot % 4] = moi(); // ghép đúng một cặp: thẻ mới rơi vào chỗ trống
+    }
+  }
+});
+
+test('Nhẩm chớp: đáp án đúng bằng giá trị câu hỏi, đáp án nhiễu khác', () => {
+  for (const k of [6, 7, 8, 9]) for (const m of MOC) {
+    T.moc(m);
+    for (let n = 0; n < 300; n++) {
+      T.quen();
+      const c = T.ttNham(k, n % 4);
+      assert.ok(c && c.nh.length === 3 && !c.nh.includes(c.a) && new Set(c.nh).size === 3, `khối ${k}: đáp án nhiễu hỏng ${c && c.q}`);
+      if (/\?|\$|cases/.test(c.q)) continue; // câu có chữ / tìm x: chỉ kiểm đáp án nhiễu
+      const v = tinh(c.q, 0);
+      assert.ok(bang(v, tinh(c.a, 0)), `khối ${k}: ${c.q} ≠ ${c.a}`);
+      for (const x of c.nh) assert.ok(!bang(v, tinh(x, 0)), `khối ${k}: đáp án nhiễu ${x} cũng đúng cho ${c.q}`);
+    }
+  }
+});
+
+test('Phán quyết: mệnh đề "A = B" có nhãn Đúng/Sai khớp phép tính, khoảng một nửa đúng', () => {
+  for (const k of [6, 7, 8, 9]) for (const m of MOC) {
+    T.moc(m);
+    let dung = 0, n = 0;
+    for (let i = 0; i < 400; i++) {
+      T.quen();
+      const c = T.ttPhan(k);
+      assert.ok(c && typeof c.t === 'boolean', `khối ${k}: thiếu mệnh đề`);
+      n++; if (c.t) dung++;
+      const t = c.s.match(/^\$([^$]*)\$$/);
+      if (!t || /\\gt|\\lt|\\Rightarrow|\\sin|\\cos|\\circ|cases|\|/.test(t[1]) || t[1].split('=').length !== 2) continue;
+      const [a, b] = t[1].split('=');
+      const eq = [1.37, -2.4, 3.1].every(X => bang(tinh(a, X), tinh(b, X)));
+      assert.equal(eq, c.t, `khối ${k} mốc ${m}: "${c.s}" nhãn ${c.t ? 'Đúng' : 'Sai'} nhưng tính ra ${eq ? 'Đúng' : 'Sai'}`);
+    }
+    assert.ok(dung / n > .3 && dung / n < .7, `khối ${k} mốc ${m}: tỉ lệ Đúng ${dung}/${n}`);
+  }
+});
