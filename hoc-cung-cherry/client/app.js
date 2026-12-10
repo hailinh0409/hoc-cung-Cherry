@@ -1544,11 +1544,13 @@ function buildMan(t){const out=[],used=new Set();
 const lessonOf=t=>{const it=mapItems(t.khoi).find(x=>x.t===t||x.t&&x.t.id===t.id);return it&&it.L&&it.L.id?it.L:null};
 function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.qs.map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
   if(!items.length)return msgBox('Bài trống','Bài này chưa có câu hỏi.');
-  try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0});hud()}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
+  try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0});
+    // Trạm luyện (thầy chốt 10/12/2026): tim chỉ cho học sinh ngoài CLB; không đếm câu, không điểm, thưởng theo chuỗi đúng dài nhất
+    if(tr&&tr.luyen){G.luyen=1;G.maxC=0;if(GV()||ACC&&ACC.clb)G.hearts=99}hud()}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
   // Trạm luyện (chỉ câu hỏi, thầy chốt 09/12/2026): câu theo thứ tự soạn, dễ → khó; không có nút học lại cùng Cherry
   if(tr){overlay(`<div class="lvlcard"><p style="margin:0">${baiTruoc(L)}Trạm ${i+1}/${t.trams.length}</p><div class="num">${i+1}</div><h2 style="font-size:26px">${esc(tr.name)}</h2>
-    <p>${items.length} câu${tr.luyen?', dễ dần lên khó':' chấm sao'}. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.</p><button class="btn" id="go">Bắt đầu</button>${tr.luyen?'':`<button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button>`}</div>`);
+    <p>${tr.luyen?`Dễ dần lên khó. Đúng liên tiếp càng dài, thưởng càng lớn!${G.hearts<50?'<br>3 tim, hết tim vẫn được hồi để làm tiếp.':''}`:`${items.length} câu chấm sao. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.`}</p><button class="btn" id="go">Bắt đầu</button>${tr.luyen?'':`<button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button>`}</div>`);
     $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)});choG();return}
   const cnt=[0,1,2].map(m=>items.filter(x=>x.m===m).length);
   overlay(`<div class="lvlcard"><p style="margin:0">${L&&L.ch?esc(chLab(L.ch)):esc(t.title)}</p><div class="num">${L?(L.lt?L.coin:L.num):'★'}</div><h2 style="font-size:26px">${esc(L?(L.title):t.title)}</h2>
@@ -1563,10 +1565,10 @@ function startReview(){const ix=qIndex(new Set(Object.keys(P.rev||{}))),used=new
   newG('so',items,{});hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';renderQ()}
 function hud(){$('#progB').style.width=((G.mode==='rank'?G.qs.filter(rkDone).length:G.k)/G.qs.length*100)+'%';
   $('#hearts').innerHTML=G.hearts>50?'':[0,1,2].map(i=>heart.replace('<svg',`<svg class="${i<G.hearts?'':'lost'}"`)).join('');
-  if(G.mode==='rank')qNav();else $('#qnum').textContent=`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
+  if(G.mode==='rank')qNav();else $('#qnum').textContent=G.luyen?'':`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
   // Thi đấu: trong trận không lộ đúng/sai (điểm, chuỗi đúng chỉ hiện sau khi nộp bài)
-  const RK=G.mode==='rank';$('#score').textContent=RK?'':G.score+' điểm';
-  $('#combo').textContent=!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:''}
+  const RK=G.mode==='rank';$('#score').textContent=RK||G.luyen?'':G.score+' điểm';
+  $('#combo').textContent=G.luyen?(G.combo?`🔥 Chuỗi đúng ×${G.combo}`:''):!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:''}
 /* Thi đấu (thầy dặn 03/12/2026): thanh số câu thay cho nút bỏ qua cũ. Ô vàng: đang làm; ô ✓: đã làm; ô trống: chưa làm, bấm để làm trước.
    Không lộ đúng/sai. G.qs[0..G.k-1] là các câu đã làm, G.qs[G.k] đang làm; chuyển câu = đưa câu được chọn lên vị trí G.k. */
 function qNav(){G.qs.forEach((q,i)=>{if(!q._no)q._no=i+1});const left=G.qs.filter(q=>!rkDone(q)).length;
@@ -1708,7 +1710,9 @@ function recordQ(q,ok){if(!q.key)return;const today=vnDay();if(!P.wst[q.key]&&LA
   if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
 function bumpStreak(){const nx=nextStreak(P.st||{},vnDay());if(!nx)return null;const {shieldUsed,...p}=nx;P.st=p;nx.cv=addCV(cvChuoi(nx.streak));save();syncMine();return nx}
 function sheetOpen(ok,title,why,q,btns){const sh=$('#sheet');sh.className='sheet '+(ok?'ok':'no');
-  sh.innerHTML=`<div class="sbody"><h2>${title}</h2>${why?`<div class="why">${why}</div>`:''}${q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(q.sol)}</div>`:''}</div>
+  // Trạm luyện (thầy chốt 10/12/2026): Cherry bạn đồng hành nói một câu ngắn, không giảng bài
+  const cb=G&&G.luyen?cherrySVG(!ok?'dong-vien':G.combo>=3&&[3,5,10].includes(G.combo)?'an-mung':'khen'):'';
+  sh.innerHTML=`<div class="sbody">${cb?`<div class="chb">${cb}<h2>${title}</h2></div>`:`<h2>${title}</h2>`}${why?`<div class="why">${why}</div>`:''}${q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(q.sol)}</div>`:''}</div>
     <div class="sbtns"><div class="srow"><button class="btn alt sv" id="svB" data-lbl="1">${bookmark(isSaved(q))} ${isSaved(q)?'Đã lưu':'Lưu câu này'}</button>${canReport(q)?repBtn(q):''}</div>${btns}</div>`;
   typeset(sh);requestAnimationFrame(()=>sh.classList.add('on'));$('#svB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)};
   $('#rpB')&&($('#rpB').onclick=e=>reportQ(q,e.currentTarget,{ok,ans:G.ansTxt}));return sh}
@@ -1740,7 +1744,7 @@ function result(ok,el,why,timeout){if(G.mode==='rank')pauseTimer();else clearInt
   if(ok){G.combo++;P.stats.maxCombo=Math.max(P.stats.maxCombo,G.combo);qev('chuoi5',G.combo,true);
     if(G.mode==='rank')pts=RANK_PTS[Math.min(3,q.level||0)];
     else pts=G.mode==='man'?Math.max(40,100+20*Math.min(G.combo-1,5)-30*G.hu):100;
-    G.score+=pts;G.mode==='man'?sfx.dung():sfx.ok();confetti(50,.45);if(el)floatText('+'+pts,el)}
+    G.score+=pts;if(G.luyen)G.maxC=Math.max(G.maxC,G.combo);G.mode==='man'?sfx.dung():sfx.ok();confetti(50,.45);if(el&&!G.luyen)floatText('+'+pts,el)}
   else{// Thi đấu, câu sắp xếp / sơ đồ đúng một phần: được điểm theo tỉ lệ dòng/ô đúng
     if(G.mode==='rank'&&G.frac>0){pts=Math.round(RANK_PTS[Math.min(3,q.level||0)]*G.frac);G.score+=pts;if(pts&&el)floatText('+'+pts,el)}
     else if(G.mode==='rank'&&!timeout){pts=-wrongPenalty(RANK_PTS[Math.min(3,q.level||0)]);G.score+=pts;if(el)floatText(String(pts).replace('-','−'),el)}
@@ -1750,7 +1754,8 @@ function result(ok,el,why,timeout){if(G.mode==='rank')pauseTimer();else clearInt
   const out=!ok&&G.hearts<=0;G.needRevive=out;G.over=G.k>=G.qs.length;if(out){const fk=key(G.t,G.i);P.fails[fk]=(P.fails[fk]||0)+1;save()}
   const canTwin=!ok&&!G.over&&G.mode==='man'&&q.raw&&!G.twinUsed[wi];
   const praise=['Chính xác!','Tuyệt vời!','Quá đỉnh!','Giỏi lắm!'];
-  const sh=sheetOpen(ok,ok?praise[Math.random()*4|0]+(G.mode==='rank'?` +${pts}`:''):timeout?(G.timeUp?'Hết giờ cả trận!':'Hết giờ!'):out?'Hết tim rồi!':pts>0?`Đúng một phần +${pts}`:pts<0?`Chưa đúng rồi −${-pts}`:'Chưa đúng rồi',timeout?why:why,q,
+  const moc={3:'3 câu đúng liền! Cứ thế nhé!',5:'5 câu liền, quá đỉnh!',10:'10 câu liền! Cherry phục em luôn!'}[G.luyen&&ok?G.combo:0];
+  const sh=sheetOpen(ok,ok?moc||praise[Math.random()*4|0]+(G.mode==='rank'?` +${pts}`:''):timeout?(G.timeUp?'Hết giờ cả trận!':'Hết giờ!'):out?'Hết tim rồi!':pts>0?`Đúng một phần +${pts}`:pts<0?`Chưa đúng rồi −${-pts}`:'Chưa đúng rồi',timeout?why:why,q,
     `${canTwin?`<button class="btn" id="tw">Thử câu tương tự${G.hearts<3?' (đúng được hồi 1 tim)':''}</button>`:''}<button class="btn ${ok?'':'co'}" id="nx">${out?'Tiếp tục':G.over?(G.mode==='man'?'Hoàn thành màn':'Xem kết quả'):'Câu tiếp theo'}</button>`);
   if(canTwin)$('#tw').onclick=()=>{sfx.tap();G.twinUsed[wi]=1;try{G.twin=inst(q.raw,{tid:q.tid,level:q.level,title:q.title})}catch(e){return}sh.classList.remove('on');renderQ()};
   $('#nx').onclick=()=>{sfx.tap();sh.classList.remove('on');G.needRevive?revive():G.over?finish():renderQ()}}
@@ -1809,14 +1814,16 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
   if(G.mode!=='man'){const s=G.mode==='so'&&G.qs.length>=3?bumpStreak():null;if(s)sfx.win();
     overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p><div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
      <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
-  const {t,i}=G,pass=G.hearts>0;const st=pass?(G.revived?1:G.miss===0?3:G.miss===1?2:1):0;
+  const {t,i}=G,pass=G.hearts>0,nQ=G.qs.length,LY=G.luyen;
+  // Trạm luyện: sao theo chuỗi đúng dài nhất (đúng liền ≥ 80% số câu: 3 sao, ≥ 50%: 2 sao)
+  const st=!pass?0:LY?(G.maxC>=Math.ceil(nQ*.8)?3:G.maxC>=Math.ceil(nQ/2)?2:1):(G.revived?1:G.miss===0?3:G.miss===1?2:1);
   const s=passLevel(t,i,pass,st,G.score,sec,!G.htot);
   // Hết bài thì về bản đồ để em tự chọn bài tiếp theo, không có nút nối thẳng sang bài kế (thầy chốt 02/12/2026)
   const L0=lessonOf(t);
   const TR=hasTram(t),ntr=TR&&pass&&i+1<nMan(t)?i+1:-1,chest=TR&&pass?tramChest(t):0;
-  overlay(`<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
+  overlay(`${LY?`<div style="width:96px;margin:0 auto">${cherrySVG(st===3?'an-mung':pass?'khen':'co-len')}</div>`:''}<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
    <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
-   <div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
+   ${LY?`<div class="stat"><div><b>🔥 ${G.maxC}</b>chuỗi đúng dài nhất</div>${tm}</div>${st<3&&pass?`<p class="tnote">Đúng liền ${Math.ceil(nQ*(st<2?.5:.8))} câu để được ${st+1} sao.</p>`:''}`:`<div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>`}${streakLine(s)}
    ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(L0)||'bài'}!</b> Em qua hết ${nMan(t)} trạm: <b>+${chest} XP</b></p></div>`:''}
    ${ntr>=0?`<button class="btn" id="r5">Trạm ${ntr+1} ›</button>`:''}
    ${!pass||st<3?`<button class="btn ${pass?'alt':''}" id="r2">${TR?'Làm lại trạm này':'Làm lại bài này'}</button>`:''}${!TR&&hasTheory(t)?`<button class="btn alt thbtn" id="r4">${bookSVG} Xem lại lý thuyết</button>`:''}<button class="btn alt" id="r3">Về bản đồ</button>`);

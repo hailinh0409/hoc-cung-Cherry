@@ -12,7 +12,7 @@ const loi = body => bank(body).errors.map(e => e.msg).join(' | ');
 test('đọc trạm luyện mẫu: đủ dạng, không lỗi, không nhắc', () => {
   const P = parseBank(src);
   assert.deepEqual(P.errors, []);
-  assert.deepEqual(P.warnings, []);
+  assert.deepEqual(P.warnings.map(x => x.msg), ["Trạm 1: nên có 10–15 câu (đang có 6)"]); // bài mẫu đủ dạng, cố ý ngắn
   const tr = P.trams[0];
   assert.equal(tr.luyen, true);
   assert.deepEqual(tr.qs.map(q => q.type), ['expl', 'exld', 'exloi', 'exdien', 'exfbs', 'exuoc']);

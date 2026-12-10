@@ -467,6 +467,7 @@ function parseTram(body, n, line, errors, warnings) {
     // Luyện dễ → khó theo thứ tự soạn; nhắc khi trái quy tắc soạn (không chặn)
     const warn = msg => warnings.push({ line, msg: `Trạm ${n}: ${msg}` });
     for (let k = 2; k < qs.length; k++) if (['ex', 'extf'].includes(qs[k].type) && qs[k - 1].type === qs[k].type && qs[k - 2].type === qs[k].type) { warn(`câu ${k - 1}–${k + 1} là 3 câu ${TRAM_TEN[qs[k].type]} liền nhau, nên xen dạng khác`); break; }
+    if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026
     if (!qs.some(q => KEO_THA_Q.has(q.type))) warn('chưa có câu kéo thả (phân loại, nối ý, sắp xếp, điền thẻ, sơ đồ, tìm dòng sai)');
     for (let k = 1; k < qs.length; k++) if ((qs[k].muc || 1) < (qs[k - 1].muc || 1)) { warn(`câu ${k + 1} dễ hơn câu trước (\\muc), nên xếp dễ → khó`); break; }
     const chat = { parts: [{ title: name, goal: goal || '', screens: [] }], tram: true };
