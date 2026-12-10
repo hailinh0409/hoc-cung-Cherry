@@ -125,6 +125,12 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   const fol = {};
   for (const [k, v] of Object.entries(n.follow || {}).slice(0, 300)) if (typeof k === 'string' && k !== acc.id && k.length < 64) fol[k] = String(v).slice(0, 30);
   n.follow = fol;
+  // Thử thách 60 giây (client/thu-thach.js): chỉ giữ số trong khoảng hợp lí, 60 giây không thể quá 200 câu
+  if (n.tt !== undefined) {
+    const t = n.tt && typeof n.tt === 'object' ? n.tt : {}, so = x => Math.max(0, Math.min(200, Math.floor(num(x))));
+    const g3 = o2 => Object.fromEntries(['nn', 'nc', 'pq'].filter(g => o2 && o2[g] != null).map(g => [g, typeof o2[g] === 'string' ? o2[g].slice(0, 10) : so(o2[g])]));
+    n.tt = { w: typeof t.w === 'string' ? t.w.slice(0, 10) : '', ...g3({ nn: t.nn, nc: t.nc, pq: t.pq }), b: g3(t.b), dm: g3(t.dm), dk: g3(t.dk) };
+  }
   n._saved = new Date(now).toISOString();
   return n;
 }
