@@ -87,17 +87,20 @@ function q2Area(q){const S=G.q2,mk=S.mark||{};
   const by=sdById(q);
   return `<div class="sx-lbl">Sơ đồ: có các ô dưới thì suy ra ô trên</div>`+sdHTML(q,{live:!G.done,cls:k=>mk[k]||'',hl:null,
     txt:k=>S.fill[k]!=null?q2Blk(S.fill[k]).t:null,src:n=>{const F=S.fill['n'+n.id],B=F!=null?q2Blk(F):null;return B&&!B.trap?by[B.nid]:null}})}
-function q2Dock(q){if(G.done)return '';const S=G.q2;
-  if(Q2X[q.type])return `<div class="q2kho">${Q2X[q.type].dock(q,S)}${G.mode==='rank'?'':`<button class="btn" id="q2chk" ${q2Full(q,S)?'':'disabled'}>Kiểm tra</button>`}</div>`;
+// Trạm kĩ năng (thầy chốt 10/12/2026): xếp/điền đủ là chấm luôn, không nút Kiểm tra; trừ nhiều ô số và thanh trượt (em còn đang gõ/kéo)
+const q2Ngay=q=>G.mode==='man'&&q.type!=='exfbs'&&q.type!=='exuoc';
+function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q);
+  if(Q2X[q.type])return `<div class="q2kho">${Q2X[q.type].dock(q,S)}${K?'':`<button class="btn" id="q2chk" ${q2Full(q,S)?'':'disabled'}>Kiểm tra</button>`}</div>`;
   if(q.type==='exsx'){const used=new Set(S.place.filter(x=>x!=null));
-    return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm lại dòng đang sáng để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${G.mode==='rank'?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
+    return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm lại dòng đang sáng để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${K?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
   const used=new Set(Object.values(S.fill)),sk=S.sel&&S.sel[0],kind=sk||((S.slots.find(x=>S.fill[x.key]==null)||S.slots[0]||{}).kind);
   const grp=(arr,k,title)=>arr.length?`<h3>${title}${kind===k?'<span class="need">ô đang sáng cần</span>':''}</h3><div class="blks${kind!==k?' off':''}">${arr.map(b=>`<button class="blk${k==='c'?' cc':''}${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>`:'';
-  return `<div class="q2kho"><p class="tip">Chạm một ô để chọn, chạm lại ô đang sáng để gỡ khối ra.</p>${kind==='c'?grp(S.cblk,'c','Căn cứ')+grp(S.nblk,'n','Mệnh đề'):grp(S.nblk,'n','Mệnh đề')+grp(S.cblk,'c','Căn cứ')}${G.mode==='rank'?'':`<button class="btn" id="q2chk" ${S.slots.every(s=>S.fill[s.key]!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
+  return `<div class="q2kho"><p class="tip">Chạm một ô để chọn, chạm lại ô đang sáng để gỡ khối ra.</p>${kind==='c'?grp(S.cblk,'c','Căn cứ')+grp(S.nblk,'n','Mệnh đề'):grp(S.nblk,'n','Mệnh đề')+grp(S.cblk,'c','Căn cứ')}${K?'':`<button class="btn" id="q2chk" ${S.slots.every(s=>S.fill[s.key]!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
 function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$('#stage'),y=st.scrollTop,sx=G.q2.sx;
   if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([a,d])}catch(e){}
   const dn=q.type==='exdien'&&$('#qc .stem');if(dn){if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([dn])}catch(e){}dnStem(q)}
   a.innerHTML=q2Area(q);d.innerHTML=q2Dock(q);q2Bind(q);if(G.mode==='rank'&&typeof rkBar==='function')rkBar();
+  if(!G.done&&q2Ngay(q)&&q2Full(q,G.q2))setTimeout(()=>{if(!G.done&&cur()===q)q2Check(q)},350);
   const fix=()=>{sdLay(a);const w=a.querySelector('.sd-tw');if(w&&sx!=null)w.scrollLeft=sx;st.scrollTop=y};fix();
   Promise.all([tsP(a),tsP(d),dn?tsP(dn):0]).then(fix)}
 function q2Bind(q){const S=G.q2;

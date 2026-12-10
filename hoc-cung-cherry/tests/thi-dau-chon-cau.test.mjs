@@ -21,9 +21,10 @@ test('giữ đáp án, không có nút Kiểm tra trong trận; Câu tiếp theo
   assert.match(app, /q\._s=\{opts:G\.opts,sel:G\.sel,tf:G\.tf,typed:G\.typed,L:G\.L,R:G\.R,link:G\.link,q2:G\.q2\}/);
   for (const k of ["G.opts=SV?SV.opts:", "G.tf=SV?SV.tf:", "G.typed=SV&&SV.typed||''", "G.link=SV?SV.link:{}", "if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q)"])
     assert.ok(app.includes(k), 'khôi phục: ' + k);
-  assert.match(app, /if\(!RK\)\{\$\('#dock'\)\.innerHTML=`<div class="chk"><button class="btn" id="ochk"/);
+  assert.match(app, /if\(!RK&&!CN\)\{\$\('#dock'\)\.innerHTML=`<div class="chk"><button class="btn" id="ochk"/); // trạm (CN): chấm ngay, cũng không có nút
   assert.match(app, /\.concat\(RK\?\[\]:\['OK'\]\)/, 'bàn phím số: Thi đấu không có phím Kiểm tra');
-  assert.match(q2, /\$\{G\.mode==='rank'\?'':`<button class="btn" id="q2chk"/);
+  assert.match(q2, /K=G\.mode==='rank'\|\|q2Ngay\(q\)/);
+  assert.match(q2, /\$\{K\?'':`<button class="btn" id="q2chk"/);
   assert.match(app, /b\.textContent=sub\?'Nộp bài':'Câu tiếp theo'/);
   assert.match(app, /<h2>Nộp bài\?<\/h2>/);
   assert.match(app, /if\(G\.mode==='rank'\)\{G\.timeUp=true;return rkSubmit\(\)\}/, 'hết giờ: tự nộp');
