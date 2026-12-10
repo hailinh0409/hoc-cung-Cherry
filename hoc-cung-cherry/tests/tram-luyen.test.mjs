@@ -67,10 +67,14 @@ test('trạm luyện: nhắc khi 3 câu trắc nghiệm liền nhau, thiếu ké
 });
 
 test('mọi bài trạm luyện trong ngan-hang/tram-luyen đọc không lỗi', () => {
-  const dir = new URL('../ngan-hang/tram-luyen/lop7/', import.meta.url);
-  let files = [];
-  try { files = readdirSync(dir).filter(f => f.endsWith('.tex')); } catch { return; }
-  for (const f of files) {
+  const goc = new URL('../ngan-hang/tram-luyen/', import.meta.url);
+  const files = [];
+  for (const lop of readdirSync(goc).filter(d => /^lop\d+$/.test(d))) {
+    const dir = new URL(lop + '/', goc);
+    for (const f of readdirSync(dir).filter(f => f.endsWith('.tex'))) files.push([dir, f]);
+  }
+  assert.ok(files.length >= 3, 'có bài trạm luyện lớp 7 và lớp 9');
+  for (const [dir, f] of files) {
     const P = parseBank(readFileSync(new URL(f, dir), 'utf8'));
     assert.deepEqual(P.errors.map(e => e.msg), [], f);
     assert.ok(P.trams.length && P.trams.every(t => t.luyen), f + ': mọi trạm là trạm luyện');

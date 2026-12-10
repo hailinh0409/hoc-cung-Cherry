@@ -1554,7 +1554,10 @@ function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.
     // Trạm luyện (thầy chốt 10/12/2026): tim chỉ cho học sinh ngoài CLB; không đếm câu, không điểm, thưởng theo chuỗi đúng dài nhất
     if(tr&&tr.luyen){G.luyen=1;G.maxC=0;if(GV()||ACC&&ACC.clb)G.hearts=99}hud()}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
-  // Trạm luyện (chỉ câu hỏi, thầy chốt 09/12/2026): câu theo thứ tự soạn, dễ → khó; không có nút học lại cùng Cherry
+  // Trạm luyện (chỉ câu hỏi, thầy chốt 09/12/2026): câu theo thứ tự soạn, dễ → khó; không có nút học lại cùng Cherry.
+  // Thầy chốt 10/12/2026: bấm Học là vào câu 1 luôn, bỏ màn giới thiệu có nút Bắt đầu; vẫn chờ tải trước xong (có hạn giờ).
+  if(tr&&tr.luyen){const g=G;$('#stage').innerHTML='<p class="tt-cho" style="text-align:center;margin-top:30vh">Đang chuẩn bị…</p>';
+    choNut(null,G.qs.map(({raw,...q})=>q)).catch(()=>{}).then(()=>{if(G===g&&!G.k&&$('#play').classList.contains('on'))renderQ()});return}
   if(tr){overlay(`<div class="lvlcard"><p style="margin:0">${baiTruoc(L)}Trạm ${i+1}/${t.trams.length}</p><div class="num">${i+1}</div><h2 style="font-size:26px">${esc(tr.name)}</h2>
     <p>${tr.luyen?`Dễ dần lên khó. Đúng liên tiếp càng dài, thưởng càng lớn!${G.hearts<50?'<br>3 tim, hết tim vẫn được hồi để làm tiếp.':''}`:`${items.length} câu chấm sao. Đúng hết được 3 sao.<br>3 tim, hết tim vẫn được hồi để làm tiếp.`}</p><button class="btn" id="go">Bắt đầu</button>${tr.luyen?'':`<button class="btn alt thbtn" id="th">${bookSVG} Học lại cùng Cherry</button>`}</div>`);
     $('#go').onclick=()=>{sfx.tap();closeOvl();renderQ()};$('#th')&&($('#th').onclick=()=>{sfx.tap();closeOvl();startTram(t,i)});choG();return}
