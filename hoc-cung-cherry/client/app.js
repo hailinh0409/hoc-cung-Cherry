@@ -1637,19 +1637,21 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
   if(nh)$('#hintB').onclick=()=>{if(G.done)return;sfx.tap();G.hu=Math.min(G.hu+1,nh);G.htot=(G.htot||0)+1;const box=$('#hintsBox');box.style.display='';
     box.innerHTML=q.hints.slice(0,G.hu).map((x,i)=>`<div><b>Gợi ý ${i+1}.</b> ${tex(x)}</div>`).join('');typeset(box);
     const left=nh-G.hu;if(left)$('#hintB').textContent=`Gợi ý (${left})${G.mode==='man'?' · −30 điểm':''}`;else $('#hintB').remove()};
-  // Chạm đáp án chỉ để chọn (đổi được), bấm Kiểm tra mới chấm (thầy chốt 30/11/2026: tránh bấm nhầm), cả Thi đấu
+  // Chạm đáp án chỉ để chọn (đổi được), bấm Kiểm tra mới chấm (thầy chốt 30/11/2026: tránh bấm nhầm), cả Thi đấu.
+  // Trạm kĩ năng (mode 'man', thầy chốt 10/12/2026): làm xong là chấm luôn, không có nút Kiểm tra (CN = chấm ngay)
+  const CN=G.mode==='man';
   if(q.type==='ex'){G.sel=SV?SV.sel:null;const paint=()=>$$('#stage .opt').forEach((x,i)=>{x.classList.toggle('sel',i===G.sel);x.setAttribute('aria-pressed',String(i===G.sel))});paint();
-    $$('#stage .opt').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();G.sel=+b.dataset.i;paint();if(RK)return rkBar();$('#ochk').disabled=false});
-    if(!RK){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="ochk" disabled>Kiểm tra</button></div>`;
+    $$('#stage .opt').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();G.sel=+b.dataset.i;paint();if(RK)return rkBar();if(CN)return setTimeout(()=>answerMC(b),250);$('#ochk').disabled=false});
+    if(!RK&&!CN){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="ochk" disabled>Kiểm tra</button></div>`;
     $('#ochk').onclick=()=>{if(G.done||G.sel==null)return;answerMC($$('#stage .opt')[G.sel])}}}
   if(q.type==='extf'){$$('#stage .tfb button').forEach(b=>{const i=+b.dataset.i;if(G.tf[i]!==null&&(b.dataset.v==='1')===G.tf[i])b.classList.add('on');
       b.onclick=()=>{if(G.done)return;sfx.tap();G.tf[i]=b.dataset.v==='1';
-      b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(RK)return rkBar();$('#tchk').disabled=G.tf.some(x=>x===null)}});
-    if(!RK){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="tchk" disabled>Kiểm tra</button></div>`;$('#tchk').onclick=checkTF}}
+      b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(RK)return rkBar();if(CN){if(!G.tf.some(x=>x===null))setTimeout(()=>G.done||checkTF(),300);return}$('#tchk').disabled=G.tf.some(x=>x===null)}});
+    if(!RK&&!CN){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="tchk" disabled>Kiểm tra</button></div>`;$('#tchk').onclick=checkTF}}
   if(q.type==='exfb'){$('#dock').innerHTML=`<div class="pad">${['7','8','9','⌫','4','5','6','−','1','2','3','/','0',','].concat(RK?[]:['OK']).map(k=>`<button data-k="${k}" class="${k==='OK'?'go':''}">${k==='OK'?'Kiểm tra':k}</button>`).join('')}</div>`;
     $$('#dock button').forEach(b=>b.onclick=()=>keyIn(b.dataset.k))}
   if(q.type==='exmatch'){$$('#stage .mi').forEach(b=>b.onclick=()=>tapMatch(b));if(SV)paintMatch();
-    if(!RK){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="mchk" disabled>Kiểm tra</button></div>`;$('#mchk').onclick=checkMatch}}
+    if(!RK&&!CN){$('#dock').innerHTML=`<div class="chk"><button class="btn" id="mchk" disabled>Kiểm tra</button></div>`;$('#mchk').onclick=checkMatch}}
   if(RK){rkBar();startTimer(q)}}
 /* Thi đấu: một đồng hồ cho cả trận (tổng thời gian chuẩn của các câu); đồng hồ dừng khi đọc lời giải. */
 const qLim=q=>(RANK_TIME[Math.min(3,q.level||0)]+(q.type==='exmatch'||q.type==='extf'?15:0)+(q.type==='exsd'?SD_SLOT_S*q2Slots(q):q.type==='exsx'?SX_EXTRA_S:0))*1000;
@@ -1679,7 +1681,7 @@ function keyIn(k){const ab=$('#ab');if(!ab||G.done)return;sfx.tap();
 function tapMatch(b){if(G.done)return;sfx.tap();const s=b.dataset.s,j=+b.dataset.j;
   if(s==='L'){if(G.link[j]!=null){delete G.link[j];G.sel=null}else G.sel=G.sel===j?null:j}
   else{const owner=Object.keys(G.link).find(k=>G.link[k]===j);if(owner!=null)delete G.link[owner];else if(G.sel!=null){G.link[G.sel]=j;G.sel=null}}
-  paintMatch();if(G.mode==='rank')rkBar();else $('#mchk').disabled=Object.keys(G.link).length<G.L.length}
+  paintMatch();const xong=Object.keys(G.link).length>=G.L.length;if(G.mode==='rank')rkBar();else if(G.mode==='man'){if(xong)setTimeout(()=>G.done||checkMatch(),300)}else $('#mchk').disabled=!xong}
 function paintMatch(){const it=$$('#stage .mi');it.forEach(e=>{e.classList.remove('sel');e.style.background='';e.style.boxShadow=''});
   const L=it.filter(e=>e.dataset.s==='L'),R=it.filter(e=>e.dataset.s==='R');
   if(G.sel!=null)L[G.sel].classList.add('sel');
