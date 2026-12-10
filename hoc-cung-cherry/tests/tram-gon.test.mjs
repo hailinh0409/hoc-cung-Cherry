@@ -1,5 +1,5 @@
 // Màn câu hỏi trạm kĩ năng gọn (thầy chốt 10/12/2026): nền sáng, bỏ ô câu hỏi, bỏ nhãn loại câu,
-// không có dòng chuỗi đúng thường trực, lưu câu chỉ trên phiếu sau khi trả lời; giao diện Nunito, chữ câu hỏi LM Sans.
+// không có dòng chuỗi đúng thường trực, lưu câu chỉ trên phiếu sau khi trả lời; giao diện Baloo 2 (biến --gd), chữ câu hỏi LM Sans.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,9 +16,11 @@ test('trạm kĩ năng: không có chuỗi đúng thường trực, lưu câu ch
   assert.match(app, /\$\('#combo'\)\.textContent=G\.luyen\?'':/);
   assert.match(app, /saveBtn=RK\|\|MN\?'':/);
 });
-test('giao diện Nunito, LM Sans chỉ cho nội dung câu hỏi (thầy chốt 10/12/2026)', () => {
+test('giao diện và trò chơi Baloo 2, LM Sans chỉ cho nội dung câu hỏi (thầy chốt lại trưa 10/12/2026)', () => {
   assert.doesNotMatch(head, /font-family:"LM Sans"[^}]*!important/);
-  assert.match(head, /body\{color:var\(--ink\);font:16px\/1\.5 "Nunito"/);
+  assert.match(head, /--gd:"Baloo 2",Nunito,/);
+  assert.match(head, /family=Baloo\+2:wght@400;500;600;700;800/);
+  assert.match(head, /body\{color:var\(--ink\);font:16px\/1\.5 var\(--gd\)\}/);
   const chat = readFileSync(new URL('../client/chat.css', import.meta.url), 'utf8');
   assert.match(chat, /\.stem,\.opt,\.mi,\.tfrow \.lbl,#q2a,\.q2kho \.blk,\.ansbox,[^{]*\{font-family:var\(--nd-phong\)\}/);
 });

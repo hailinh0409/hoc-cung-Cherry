@@ -22,15 +22,15 @@ const KS_CSS = `
 @keyframes ks2-hien{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ks2-l{fill:#33444c}.ks2-l.on{fill:#ffd23f}.ks2-l.ok{fill:#2fd18b}.ks2-l.bad{fill:#ef4b5f}
 .ks2-ma{flex:1;display:flex;gap:6px;justify-content:center}
-.ks2-o{flex:1;max-width:64px;height:54px;border-radius:12px;display:grid;place-items:center;background:#10343c;color:#ffd23f;font:900 24px "Nunito",sans-serif;box-shadow:inset 0 0 0 2.5px #ffd23f66}
+.ks2-o{flex:1;max-width:64px;height:54px;border-radius:12px;display:grid;place-items:center;background:#10343c;color:#ffd23f;font:900 24px var(--gd);box-shadow:inset 0 0 0 2.5px #ffd23f66}
 .ks2-o.ok{box-shadow:inset 0 0 0 3px #2fd18b;color:#9ef0c6}
 .ks2-o.bad{box-shadow:inset 0 0 0 3px #ef4b5f;animation:tro-rung .45s}
-.ks2-o .ctq{font-family:"Nunito",sans-serif;font-weight:900}
+.ks2-o .ctq{font-family:var(--gd);font-weight:900}
 .ks2-q{border-radius:18px;background:#fffaf2;color:#173b43;padding:8px 10px 10px;box-shadow:inset 0 -5px 0 #d9cdb3}
 .ks2-q.ok{background:#e3f6ea;box-shadow:inset 0 -5px 0 #2fd18b}
 .ks2-q.bad{box-shadow:inset 0 0 0 3px #ef4b5f,inset 0 -5px 0 #ef4b5f}
-.ks2-de{display:flex;align-items:baseline;gap:8px;font:600 15px/1.4 "Nunito",system-ui,sans-serif}
-.ks2-de b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#173b43;color:#fff;font:800 14px "Nunito",sans-serif}
+.ks2-de{display:flex;align-items:baseline;gap:8px;font:600 15px/1.4 var(--gd)}
+.ks2-de b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#173b43;color:#fff;font:800 14px var(--gd)}
 .ks2-q.ok .ks2-de b{background:#1f8a57}
 .ks2-de .ctq{font-size:17px}
 .ks2-ch{display:flex;gap:8px;justify-content:center;margin-top:6px}
