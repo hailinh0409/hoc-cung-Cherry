@@ -1,0 +1,52 @@
+# Tiến độ: Trạm kĩ năng (trạm luyện) Toán 9, bắt đầu từ Bài 1
+
+- Nhánh: `claude/project-thread-tukwuq` · PR: #165
+- Người đang làm: Claude · Cập nhật lần cuối: 10/12/2026
+- Trạng thái: Bài 1 xong, chờ thầy duyệt (chưa làm Bài 2)
+
+## Bắt đầu từ đâu
+Soạn bản trạm luyện (chỉ câu hỏi LaTeX) cho Toán 9, file `hoc-cung-cherry/ngan-hang/tram-luyen/lop9/k9-b<n>.tex`.
+Mẫu: `ngan-hang/tram-luyen/lop7/k7-b13.tex`; cú pháp: `docs/ban-do-tram/tram-luyen.md`. Kiểm: `cd hoc-cung-cherry && node --test tests/tram-luyen.test.mjs`.
+
+## Mục tiêu
+Thầy (10/12/2026): "Chúng ta triển khai trạm kĩ năng cho lớp 9. Soạn từ bài 1. Ưu tiên các câu hỏi có tham số để học sinh học lại vẫn ra câu hỏi mới."
+
+## Quyết định đã chốt với thầy
+- Có bản mới thì đè bản thử cũ luôn (10/12).
+- Bấm Học vào trạm luyện là làm câu 1 ngay, không có nút Bắt đầu (10/12).
+- Trạm chỉ gồm câu hỏi, 10–15 câu/trạm, dễ → khó, có câu hình vẽ, không lý thuyết, không nhắc SGK.
+- Ưu tiên câu có tham số (`%@ ... ngaunhien`).
+- Làm xong Bài 1 thì gửi thầy duyệt rồi mới làm tiếp.
+- Cùng số trạm, cùng thứ tự với bản đang giao `ngan-hang/tram/lop9/k9-b<n>.tex` để giữ tiến độ học sinh.
+
+## Đã xong (đã commit)
+- [x] Bài 1 `ngan-hang/tram-luyen/lop9/k9-b1.tex`: 4 trạm (13, 12, 12, 14 câu), 30/51 câu có tham số, 5 hình mặt phẳng tọa độ (1 hình theo tham số, 5 bản). Đủ dạng mới expl, exld, exloi, exdien, exfbs, exsx.
+- [x] Thầy chốt 10/12: dán bản thử khi bài đã có bản thử thì đè lên bản thử cũ (client/gv.js `banThuCu`, `pasteThu`), không tạo thêm bản nháp.
+- [x] Thầy chốt 10/12: trạm luyện bấm Học là vào câu 1 luôn, bỏ màn giới thiệu có nút Bắt đầu (client/app.js `startLevel`; vẫn chờ tải trước, hiện "Đang chuẩn bị…"). Đã chạy thử cục bộ (wrangler dev, tài khoản giáo viên): vào thẳng câu 1.
+- [x] `tests/tram-luyen.test.mjs`: kiểm mọi thư mục `ngan-hang/tram-luyen/lop*/` (trước chỉ lop7).
+
+## Đang làm dở
+- Không có. Chờ thầy duyệt Bài 1.
+
+## Việc tiếp theo
+Thầy dán bản thử Bài 1 (Mục tiêu → Cài đặt & sửa câu hỏi → Dán bản thử), duyệt; sau đó soạn Bài 2.
+
+## Còn lại
+- [ ] Bài 2 trở đi (chờ thầy duyệt Bài 1)
+
+## File liên quan
+- `AGENTS.md`
+- `docs/ban-do-tram/tram-luyen.md`
+- `docs/ban-do-tram/khung-tram/k9.md`
+- `hoc-cung-cherry/ngan-hang/tram/lop9/k9-b1.tex` (bản đang giao)
+- `hoc-cung-cherry/ngan-hang/tram-luyen/lop9/k9-b1.tex`
+
+## Cách kiểm tra
+`cd hoc-cung-cherry && node --test tests/tram-luyen.test.mjs` (6/6 đạt). `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop9` báo lỗi "chưa có câu \vuasuc" và cảnh báo "Thử ngay", "hình minh họa": các mục này dành cho trạm kiểu chat cũ, bản lớp 7 cũng báo y hệt, bỏ qua. Dấu ":" chỉ còn ở `\kinang{k9-b1:1}` (mã, không hiện ra).
+Hình đã dịch thử bằng xelatex với phần đầu của `scripts/dich_hinh.py`: 5 hình đều dịch được.
+
+## Lưu ý cho người tiếp quản
+Không ghi gì lên D1 thật.
+- Câu điền số: tránh hệ số $\pm 1$ trong tham số (in ra "1x"); tham số dấu dùng `{{+b}}`, thay số âm dùng `{{~x0}}`.
+- Tránh dấu ":" sát công thức (thầy quy định): viết "thì", "được", "nên".
+- exsx kiểm nghiệm hệ: thứ tự (1) rồi (2).
