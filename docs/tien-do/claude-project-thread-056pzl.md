@@ -42,6 +42,9 @@ Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`
 - Mỗi chủ đề một con đường ngoằn ngoèo 4 ô một hàng (`tcDuong`, toạ độ tính theo bề rộng khung), ô số liên tục; ô xong tô màu + sao, ô đang học sáng + nhún + Cherry đứng cạnh, ô chưa mở mờ + khoá; rương bài nằm ngay sau trạm cuối của bài (giữa đường); cuối đường: Tự luận, Ôn chủ đề.
 - Dòng mục tiêu "Hôm nay: 2 trạm" (`tcHomNay`: đếm P.pt có ngày hôm nay; chưa có thưởng khi đủ). Chưa làm: dấu ⚔ "kĩ năng hay sai trong Thi đấu" (cần nối câu Thi đấu với trạm theo nhãn kn).
 
+## Một đường liền cả mạch (nhánh claude/trang-chu-lien, 10/12)
+- Thầy: nối liền các trạm của các chủ đề thành một đường; bỏ Tự luận và Ôn chủ đề hoặc để rương to sau phần ôn tập cuối phần. Em làm: cả mạch một con đường (`tcDuong(items)`, tiêu đề chủ đề là dải chen giữa đường, đường chạy ngầm phía sau); bỏ nút Tự luận; bỏ rương từng bài (đã có rương trộn trong trạm); cuối mỗi chủ đề một rương to, bấm vào Ôn chủ đề nếu chủ đề có (ccMo), không có thì nhắc qua hết trạm. Số ô đếm lại từ 1 ở mỗi chủ đề.
+
 ## Việc tiếp theo
 - Thầy duyệt trên điện thoại (tài khoản giáo viên). Khi chốt cho học sinh: bỏ điều kiện `GV()` trong `gnavOn` và `trangChu`, chuyển hai file sang gói chung của app (app.html đang sát trần ~999/1006 KB: nên tách thành file tải khi cần như `public/luyen-tap.js`, không nhét vào app.html), trang Nhiệm vụ của học sinh thêm thẻ Thử thách cả khối (đã có sẵn nhánh `mine`).
 - Có thể bỏ bản đồ cũ (`journey` phần vẽ đảo, `tramRows`, `planRows`) sau khi học sinh chuyển hẳn.
