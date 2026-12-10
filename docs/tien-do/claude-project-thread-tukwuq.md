@@ -23,6 +23,7 @@ Thầy (10/12/2026): "Chúng ta triển khai trạm kĩ năng cho lớp 9. Soạ
 - [x] Bài 1 `ngan-hang/tram-luyen/lop9/k9-b1.tex`: 4 trạm (13, 12, 12, 14 câu), 30/51 câu có tham số, 5 hình mặt phẳng tọa độ (1 hình theo tham số, 5 bản). Đủ dạng mới expl, exld, exloi, exdien, exfbs, exsx.
 - [x] Thầy chốt 10/12: nút "Dán bản mới (thay bài đang học)" thay thẳng nội dung bài đang giao (client/gv.js `pasteThu` gọi `saveText`, bản cũ ở ban_truoc, hoàn tác được). Chạy thử cục bộ: dán k9-b1 vào soan-k9-b1 → bài đang giao thành 4 trạm luyện. Sửa docs/ban-do-tram/tram-luyen.md mục 3.
 - [x] Thầy chốt 10/12: trạm luyện bấm Học là vào câu 1 luôn, bỏ màn giới thiệu có nút Bắt đầu (client/app.js `startLevel`; vẫn chờ tải trước, hiện "Đang chuẩn bị…"). Đã chạy thử cục bộ (wrangler dev, tài khoản giáo viên): vào thẳng câu 1.
+- [x] 10/12: thầy dán Bài 1 trước khi bản mới lên app nên tạo bản thử rồi "Duyệt cho học sinh" → hai bài đang giao trùng mã k9-b1 (hai hàng trên Trang chủ). Sửa: bản thử đã giao mà trùng bài cũ hiện nhãn "Bản trùng" và nút "Gộp vào bài cũ (bỏ bản trùng)" (máy chủ: action `thay` nhận cả bản published có nguon "Bản thử…"); bản nháp trùng bài đang giao thì ẩn nút "Duyệt cho học sinh", chỉ còn "Cho học sinh dùng bản này". Chạy thử cục bộ: gộp xong chỉ còn soan-k9-b1, 4 trạm luyện.
 - [x] `tests/tram-luyen.test.mjs`: kiểm mọi thư mục `ngan-hang/tram-luyen/lop*/` (trước chỉ lop7).
 
 ## Đang làm dở

@@ -55,17 +55,19 @@ export async function POST(req) {
     return error ? fail('Chưa tạo được: ' + error.message, 500) : json({ ok: true, id: slug });
   }
 
-  const { data: t } = await db.from('ltt_topics').select('id,source,updated_at,chuong,status,phan').eq('slug', String(b.id || '')).maybeSingle();
+  const { data: t } = await db.from('ltt_topics').select('id,source,updated_at,chuong,status,phan,nguon').eq('slug', String(b.id || '')).maybeSingle();
   if (!t) return fail('Không tìm thấy chủ đề', 404);
   // Bản thử chỉ thầy thấy → cho học sinh dùng (thầy chốt 09/12/2026): chủ đề nháp cùng mã bài với một chủ đề đang giao.
   // Nội dung bản nháp ghi đè lên chủ đề đang giao (giữ id, slug nên giữ tiến độ học sinh theo số trạm, bài đã giao), bản cũ lưu ở
   // ban_truoc để hoàn tác; rồi xóa bản nháp. Chỉ làm khi đúng một chủ đề đang giao cùng mã bài, cùng khối.
   if (b.action === 'thay') {
-    if (t.status === 'published') return fail('Bản này đang giao cho học sinh rồi');
+    // 10/12/2026: bản thử lỡ "Duyệt cho học sinh" thành hai bài đang giao trùng mã bài: cho gộp vào bài cũ như bản nháp.
+    const trung = t.status === 'published' && /^Bản thử/.test(String(t.nguon || ''));
+    if (t.status === 'published' && !trung) return fail('Bản này đang giao cho học sinh rồi');
     if (!t.chuong || t.phan === 'on-tap') return fail('Bản này chưa gắn với bài nào trên bản đồ');
     const { data: me } = await db.from('ltt_topics').select('grade').eq('id', t.id).maybeSingle();
     const { data: ds } = await db.from('ltt_topics').select('id,source,grade').eq('chuong', t.chuong).eq('status', 'published');
-    const cu = (ds || []).filter(x => String(x.grade) === String(me && me.grade));
+    const cu = (ds || []).filter(x => x.id !== t.id && String(x.grade) === String(me && me.grade));
     if (cu.length !== 1) return fail(cu.length ? 'Bài này có nhiều chủ đề đang giao, thầy chọn tay giúp nhé' : 'Chưa có chủ đề nào đang giao ở bài này: thầy bấm Duyệt cho học sinh');
     const P = parseBank(t.source);
     if (P.errors.length) return fail('Bản này còn lỗi LaTeX, thầy sửa trước khi giao');

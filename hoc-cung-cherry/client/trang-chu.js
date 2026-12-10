@@ -82,7 +82,7 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];let html='',cur=false
       else if(t)o=`<button type="button" class="tc-o ly" data-ly="${esc(t.id)}" aria-label="Lý thuyết ${esc(t.title)}">${bookSVG}</button>`;
       else{const K=khungOf(L)||[0];o=K.map((k,i)=>`<button type="button" class="tc-o cho" data-cho="${esc(L.id||'')}" aria-label="Trạm ${i+1} (đang soạn)"><span>${i+1}</span></button>`).join('')+(GV()&&L.id?`<button type="button" class="tc-o dan" data-dan="${esc(L.id)}" aria-label="Dán bài">+</button>`:'')}
       const a=t&&asgFor(t),as=a&&asgStatus(a,myPt);
-      html+=`<div class="tc-bai"><div class="tc-bt"><span>${esc(L.lt?L.title:L.title||t&&t.title||'')}</span>${t&&t.status!=='giao'?'<em class="tc-tag">Bản thử</em>':''}${a&&!as.complete?`<em class="tc-tag giao${as.overdue?' tre':''}">Thầy giao</em>`:''}</div><div class="tc-row">${o}</div></div>`}
+      html+=`<div class="tc-bai"><div class="tc-bt"><span>${esc(L.lt?L.title:L.title||t&&t.title||'')}</span>${t&&t.status!=='giao'?'<em class="tc-tag">Bản thử</em>':t&&window.banThuTrung&&banThuTrung(t)&&window.thayDuoc&&thayDuoc(t)?'<em class="tc-tag">Bản trùng</em>':''}${a&&!as.complete?`<em class="tc-tag giao${as.overdue?' tre':''}">Thầy giao</em>`:''}</div><div class="tc-row">${o}</div></div>`}
     if(C.tl||C.cc){html+='<div class="tc-them">';
       if(C.tl){const S=tlStat(curK,c.n);html+=`<button type="button" class="tc-x" data-tl="${c.n}"><span class="tc-xi">${pencilSVG}</span><b>Tự luận</b>${S.total?`<small>${S.done}/${S.total}</small>`:''}</button>`}
       if(C.cc){const S=ccTT(curK,c.n);html+=`<button type="button" class="tc-x" data-cc="${c.n}"><span class="tc-xi ot">ÔT</span><b>Ôn chủ đề</b>${S.r.pc!=null?`<small>${S.r.pc}%</small>`:''}</button>`}
