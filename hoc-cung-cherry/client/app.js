@@ -1370,7 +1370,7 @@ function achMung(){if(!ACH_Q.length||$('#achC')||!P||!ACC)return;const on=$$('.s
       <p class="achc-dk">${esc(a.d)}</p>${P.achcv&&P.achcv[a.id]?`<p class="achc-cv">+${P.achcv[a.id]} ${cvIco(26)}</p>`:''}
       <p class="achc-dem">Đã có ${k}/${ACH.length} thành tích</p></div>
     <div class="achc-nut"><button type="button" class="achc-go" id="achGo">${ACH_Q.length?'Tuyệt! ›':'Tuyệt!'}</button></div></div>`);
-  sfx.ket3&&sfx.ket3();const cq=$('#achC .achc-cv');cq&&setTimeout(()=>cvFly(P.achcv[a.id],cq),700);const go=$('#achGo');go.focus({preventScroll:true});
+  sfx.thuong();const cq=$('#achC .achc-cv');cq&&setTimeout(()=>cvFly(P.achcv[a.id],cq),700);const go=$('#achGo');go.focus({preventScroll:true});
   go.onclick=()=>{sfx.tap();$('#achC').remove();if(ACH_Q.length)setTimeout(achMung,250);else if($$('.scr.on')[0]?.id==='profile'||$$('.scr.on')[0]?.id==='achv')profile(ACC.id)}}
 /* Trang thành tích: 6 nhóm × 3 thẻ gọn. Đạt: huy chương màu + ngày đạt. Chưa đạt: mờ, điều kiện ngắn, thanh tiến độ (7/10). */
 let achOf=null;
@@ -1737,18 +1737,18 @@ function reportQ(q,btn,extra){sfx.tap();let kind='';
 function result(ok,el,why,timeout){if(G.mode==='rank')pauseTimer();else clearInterval(TM);const q=cur();recordQ(q,ok);
   if(G.promo){if(ok&&(q.level||0)>=2)G.ok3++;if(!ok&&q.key)G.wk.push(q.key)}
   if(G.mode==='rank')return rankAnswered(q,ok,timeout);
-  if(G.twin){const healed=ok&&G.mode==='man'&&G.hearts<3;if(healed)G.hearts++;hud();ok?(sfx.ok(),confetti(40,.45)):sfx.no();$('#dock').innerHTML='';
+  if(G.twin){const healed=ok&&G.mode==='man'&&G.hearts<3;if(healed)G.hearts++;hud();const bd=G.mode==='man';ok?(bd?sfx.dung():sfx.ok(),confetti(40,.45)):bd?sfx.sai():sfx.no();$('#dock').innerHTML='';
     const sh=sheetOpen(ok,ok?(healed?'Đúng rồi! Hồi 1 tim':'Đúng rồi!'):'Chưa đúng rồi',why,q,`<button class="btn ${ok?'':'co'}" id="nx">${G.over?'Xem kết quả':'Câu tiếp theo'}</button>`);
     $('#nx').onclick=()=>{sfx.tap();sh.classList.remove('on');G.twin=null;G.over?finish():renderQ()};return}
   let pts=0;
   if(ok){G.combo++;P.stats.maxCombo=Math.max(P.stats.maxCombo,G.combo);qev('chuoi5',G.combo,true);
     if(G.mode==='rank')pts=RANK_PTS[Math.min(3,q.level||0)];
     else pts=G.mode==='man'?Math.max(40,100+20*Math.min(G.combo-1,5)-30*G.hu):100;
-    G.score+=pts;if(G.luyen)G.maxC=Math.max(G.maxC,G.combo);sfx.ok();confetti(50,.45);if(el&&!G.luyen)floatText('+'+pts,el)}
+    G.score+=pts;if(G.luyen)G.maxC=Math.max(G.maxC,G.combo);G.mode==='man'?sfx.dung():sfx.ok();confetti(50,.45);if(el&&!G.luyen)floatText('+'+pts,el)}
   else{// Thi đấu, câu sắp xếp / sơ đồ đúng một phần: được điểm theo tỉ lệ dòng/ô đúng
     if(G.mode==='rank'&&G.frac>0){pts=Math.round(RANK_PTS[Math.min(3,q.level||0)]*G.frac);G.score+=pts;if(pts&&el)floatText('+'+pts,el)}
     else if(G.mode==='rank'&&!timeout){pts=-wrongPenalty(RANK_PTS[Math.min(3,q.level||0)]);G.score+=pts;if(el)floatText(String(pts).replace('-','−'),el)}
-    G.combo=0;G.miss++;if(G.mode==='man'&&G.hearts<50)G.hearts--;sfx.no();navigator.vibrate&&navigator.vibrate(120)}
+    G.combo=0;G.miss++;if(G.mode==='man'&&G.hearts<50)G.hearts--;G.mode==='man'?sfx.sai():sfx.no();navigator.vibrate&&navigator.vibrate(120)}
   q._ok=ok; // đúng/sai từng câu (Bài tập cuối chương chấm theo từng bài, client/cuoi-chuong.js)
   $('#dock').innerHTML='';const wi=G.k;G.k++;if(G.timeUp){G.miss+=G.qs.length-G.k;G.k=G.qs.length}hud();checkAch();
   const out=!ok&&G.hearts<=0;G.needRevive=out;G.over=G.k>=G.qs.length;if(out){const fk=key(G.t,G.i);P.fails[fk]=(P.fails[fk]||0)+1;save()}
@@ -1778,7 +1778,7 @@ function passLevel(t,i,pass,st,score,sec,noHint,quiet){const k=key(t,i);let s=nu
   if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
   if(pass){const first=!(P.best[k]>0),ob=P.best[k]||0;if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
     if(first){P.stats.levels++;addXP(20*st)}addCV(cvSao(ob,st));if(st>=3&&ob>0&&ob<3)ltEv('sao');hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
-    save();if(!quiet){sfx.win();confetti(140,.3)}s=bumpStreak();syncMine();checkAch()}else save();
+    save();if(!quiet){st>=3?sfx.ket3():sfx.ket(st);confetti(140,.3)}/* màn bản đồ: bộ âm mới (client/fx.js) */s=bumpStreak();syncMine();checkAch()}else save();
   return s}
 function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.cv?` <b class="cvp">+${s.cv}${cvIco(18)}</b>`:''}${s.shieldUsed?' Lá chắn đã giữ chuỗi cho em.':' Mai nhớ quay lại nhé.'}</div>`:''}
 function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseTimer();return tranKetQua()}const sec=Math.round((Date.now()-G.t0)/1000),tm=`<div><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b>thời gian</div>`,nOk0=G.qs.length-G.miss;let nOk=nOk0;

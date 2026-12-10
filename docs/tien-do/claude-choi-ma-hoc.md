@@ -28,7 +28,7 @@ Thầy (08/12/2026): "Phải để học sinh thấy rằng mình đang vừa h�
 Chờ thầy trả lời 3 câu cuối `phuong-an.md`. Sau đó Bước mã 1 (chỉ cho màn bản đồ: lý thuyết trạm và mode `'man'`): thay bộ âm trong `hoc-cung-cherry/client/fx.js` bằng hàm `note`/`noise` và bảng `NEW` của trang thử (giữ tên `sfx.*` cũ để không phải sửa nơi gọi; thêm `sfx.dung(chuoi)`), thêm Cherry líu lo khi bóng thoại hiện.
 
 ## Còn lại
-- [ ] Bước mã 1: bộ âm mới (0 KB thêm); phông đã xong
+- [x] Bước mã 1: bộ âm mới (10/12/2026, nhánh `claude/project-thread-fn51ta`, xem `docs/tien-do/claude-project-thread-fn51ta.md`); phông đã xong
 - [ ] Bước mã 2: thẻ công thức một dòng kéo được, bảng màu khái niệm trong cú pháp soạn
 - [ ] Bước mã 3: bộ ~30 đồ vật SVG (`public/vat/`)
 - [ ] Học thử một trạm mỗi khối
