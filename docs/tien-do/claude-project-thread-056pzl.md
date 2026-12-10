@@ -68,3 +68,17 @@ Toàn bộ mã mới ở `hoc-cung-cherry/client/trang-chu.js` + `trang-chu.css`
 - CSS trong `#journey .jpanel` (jbar.css) có độ ưu tiên id: bảng Luyện tập của thanh mới phải dùng `#gnav .jpanel`.
 - Ô trạm dùng `aspect-ratio`; máy cũ không có thì dựa vào `min-height:48px`.
 - Không ghi gì lên D1 thật.
+
+## Một rương lớn cuối chủ đề (10/12)
+- Thầy: bài cuối của phần có rương nhỏ rồi lại thêm rương lớn, chỉ cần 1 rương lớn.
+- trang-chu.js: bài cuối chủ đề không vẽ "Rương bài"; nếu bài cuối có `\ruong` thì ô đó vẽ thành rương to (bấm vào trạm) và không vẽ thêm rương to Ôn chủ đề. Bỏ rương `.tc-cuoi` ở cuối cả mạch (đứng ngay sau rương to chủ đề cuối).
+- Luật khung (tram-luyen.md, khung-tram/README.md): bài cuối chương không soạn `\ruong`, Ôn chủ đề thay.
+
+## Trang chủ dạng danh sách (10/12 tối)
+- Thầy gửi ảnh so với Duolingo: Cherry rối mắt; làm 3 ảnh thử (toi-gian-1..4.png ở project files), thầy chọn DẠNG DANH SÁCH, dặn đừng giống Duolingo quá.
+- trang-chu.js: bỏ đường uốn lượn (tcDuong, dòng "Hôm nay: 2 trạm", ô số). Cây Chủ đề → Bài → Trạm:
+  - nút gạt Đại số | Hình học dính trên; mỗi chủ đề một thanh màu dính (sao, Sổ tay, ≡ mở danh sách chủ đề để nhảy tới);
+  - mỗi bài một hàng: "Bài n" + tên, chấm tiến độ từng trạm, rương bài (bài cuối chủ đề không có); bài đang học mở to có nút "Học tiếp" (vào thẳng trạm đang học);
+  - bấm hàng: bảng các trạm (tên, sao), bấm trạm là vào; giáo viên có "✎ Sửa bài · Dán bản mới";
+  - cuối chủ đề hàng "Ôn chủ đề" có cúp (mở Ôn chủ đề nếu có).
+- trang-chu.css viết lại, bỏ quy tắc lưới/đường cũ.
