@@ -41,7 +41,7 @@ Trạm kĩ năng chỉ gồm câu hỏi (thầy chốt 09/12/2026), nên trạm 
 
 1. **Mỗi trạm là MỘT việc học sinh làm được** (tính, viết, chứng minh, chọn, vẽ…). Không tách trạm chỉ để "nhận ra / gọi tên": phần nhận biết là các câu `\muc{1}` đầu trạm dùng nó (ví dụ "chỉ ra góc xen giữa" là câu dễ của trạm "Dùng trường hợp c.g.c").
 2. **Câu `\muc{3}` chỉ dùng kĩ năng của trạm này và các trạm trước**, không chen kĩ năng của trạm sau (ví dụ trạm "tìm đủ 3 cặp cạnh" không bắt viết cả lời chứng minh khi trạm trình bày đứng sau).
-3. **Mỗi bài kết thúc bằng rương trộn** `\ruong` (6–8 câu trộn các trạm của bài + câu vận dụng, bài toán thực tế); mỗi chương có Ôn chủ đề trộn các bài. Câu lập phương trình từ bài toán thực tế, câu "tìm tham số" khó nhất đặt ở rương.
+3. **Mỗi bài kết thúc bằng rương trộn** `\ruong` (6–8 câu trộn các trạm của bài + câu vận dụng, bài toán thực tế); mỗi chương có Ôn chủ đề trộn các bài. Riêng bài cuối của chương không có `\ruong`: Ôn chủ đề (rương to cuối chương) thay luôn, để không có hai rương liền nhau. Câu lập phương trình từ bài toán thực tế, câu "tìm tham số" khó nhất đặt ở rương.
 4. **Mỗi bài 2–4 trạm kĩ năng, mỗi trạm 10–13 câu**, dễ → khó.
 
 Giữ từ trước: tên kĩ năng ngắn, bắt đầu bằng động từ; trạm chỉ dạy đúng phạm vi bài, không lấn sang bài sau; Luyện tập chung không có trạm riêng.

@@ -95,17 +95,20 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m],W=Math.max(280,(el.cl
   for(const C of chs){const c=C.ch,ph=PHAN[c.phan]||PHAN['dai-so'],has=C.bai.filter(x=>x.t&&hasQ(x.t));ph0=ph;so=0;
     const st=has.reduce((s,x)=>s+topicStars(x.t),0),mx=has.reduce((s,x)=>s+nMan(x.t)*3,0),soTay=C.bai.some(x=>x.t&&hasTheory(x.t));
     items.push({head:`${C.hkMoc?'<span class="tc-hkm">HK II</span>':''}<span class="tc-no" style="background:${ph.c}">${c.n||'+'}</span><b>${esc(c.title)}</b>${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}${soTay?`<button type="button" class="tc-book" data-sotay="${c.n}" aria-label="Sổ tay ${esc(c.title)}">${bookSVG}</button>`:''}`});
-    for(const x of C.bai){const L=x.L,t=x.t;
+    // Bài cuối chủ đề không có rương nhỏ: rương to cuối chủ đề thay luôn (thầy dặn 10/12)
+    let gop=false;const cuoi=C.bai[C.bai.length-1];
+    for(const x of C.bai){const L=x.L,t=x.t,laCuoi=x===cuoi;
       if(t&&hasQ(t)){const n=nMan(t),TR=hasTram(t),ten=TR?tramTen(t):null;
-        for(let i=0;i<n;i++){let s=tcO(t,i,ts);const b=bestOf(t,i);if(s==='open'&&!cur){cur=true;s+=' cur';items.cur=items.filter(z=>z.h).length}
-          nut(`<button type="button" class="tc-o ${s}" data-o="${esc(t.id)}:${i}" aria-label="${isRuong(t,i)?'Rương trộn':(TR?'Trạm':'Màn')+' '+(i+1)}${ten&&ten[i]?': '+esc(ten[i].name):''}"><span>${s==='lock'?lockSVG:isRuong(t,i)?chestSVG(b>0,30):++so}</span>${b>0?`<i class="tc-sao">${stars(b)}</i>`:''}</button>`)}
-        if(!isRuong(t,n-1))nut(`<button type="button" class="tc-o ruong" data-ru="${esc(t.id)}" aria-label="Rương bài">${chestSVG(topicDone(t),46)}</button>`)}
+        for(let i=0;i<n;i++){let s=tcO(t,i,ts);const b=bestOf(t,i),ru=isRuong(t,i),to=ru&&laCuoi;if(s==='open'&&!cur){cur=true;s+=' cur';items.cur=items.filter(z=>z.h).length}
+          if(to)gop=true;
+          nut(`<button type="button" class="tc-o ${s}${to?' ruong to':''}" data-o="${esc(t.id)}:${i}" aria-label="${ru?(to?'Rương '+esc(c.title):'Rương trộn'):(TR?'Trạm':'Màn')+' '+(i+1)}${!to&&ten&&ten[i]?': '+esc(ten[i].name):''}"><span>${s==='lock'?lockSVG:ru?chestSVG(b>0,to?70:30):++so}</span>${b>0?`<i class="tc-sao">${stars(b)}</i>`:''}</button>`)}
+        if(!isRuong(t,n-1)&&!laCuoi)nut(`<button type="button" class="tc-o ruong" data-ru="${esc(t.id)}" aria-label="Rương bài">${chestSVG(topicDone(t),46)}</button>`)}
       else if(t)nut(`<button type="button" class="tc-o ly" data-ly="${esc(t.id)}" aria-label="Lý thuyết ${esc(t.title)}">${bookSVG}</button>`);
       else if(GV()&&L.id)nut(`<button type="button" class="tc-o dan" data-dan="${esc(L.id)}" aria-label="Dán bài mới">+</button>`);
       else(khungOf(L)||[0]).forEach((k,i)=>nut(`<button type="button" class="tc-o cho" data-cho="${esc(L.id||'')}" aria-label="Trạm ${i+1} (đang soạn)"><span>${i+1}</span></button>`))}
-    nut(`<button type="button" class="tc-o ruong to" ${C.cc?`data-cc="${c.n}"`:`data-rc="${c.n}"`} aria-label="Rương ${esc(c.title)}">${chestSVG(has.length>0&&has.every(x=>topicDone(x.t)),70)}</button>`)}
+    if(!gop)nut(`<button type="button" class="tc-o ruong to" ${C.cc?`data-cc="${c.n}"`:`data-rc="${c.n}"`} aria-label="Rương ${esc(c.title)}">${chestSVG(has.length>0&&has.every(x=>topicDone(x.t)),70)}</button>`)}
   html+=tcDuong(items,W);
-  el.innerHTML=html+`<div class="tc-cuoi">${chestSVG(ts.length>0&&ts.every(topicDone),72)}</div>`;
+  el.innerHTML=html;
   el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.o.split(':'),t=TOPICS.find(x=>x.id===id);if(!t)return;
     if(b.classList.contains('lock')){sfx.truot();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260});return toast('Qua trạm trước để mở trạm này nhé.')}
     sfx.cham();tcHop(t,+i,ts)});
