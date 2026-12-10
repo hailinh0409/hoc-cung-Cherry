@@ -17,12 +17,27 @@ Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chươ
 ```
 
 - Trạm luyện = khối `tram` **chỉ chứa môi trường câu hỏi** (không có lượt chat, màn Khám phá, thẻ). Bộ đọc tự nhận ra.
-- 10–15 câu (thầy chốt 10/12/2026; bộ đọc nhắc nếu ngoài khoảng này, báo lỗi nếu dưới 3 hoặc trên 20). Không dùng `extl`.
+- 10–13 câu là vừa (thầy chốt 10/12/2026: 10–15; bộ đọc nhắc nếu ngoài khoảng này, báo lỗi nếu dưới 3 hoặc trên 20). Không dùng `extl`.
 - Bài hình học: nhiều câu nên có hình vẽ (`tikzpicture` ngay sau đề, vẽ bằng `tkz-euclide`, đánh dấu cạnh/góc bằng nhau bằng `\tkzMarkSegments`, `\tkzMarkAngles`). Hình không dùng tham số. Hình tự dịch khoảng 15 phút sau khi lưu.
 - `\muc{1|2|3}` ở mỗi câu: dễ, vừa, khó. Xếp tăng dần (bộ đọc cảnh báo nếu giảm). Thi đấu lấy câu trạm theo mức này.
 - `\kn{a,b}`: nhãn kĩ năng thêm cho riêng câu đó (vd `chuyen-ve`), để dùng chung kho với Thi đấu.
 - Cảnh báo (không chặn): 3 câu trắc nghiệm/đúng-sai liền nhau; trạm không có câu kéo thả nào (`exmatch`, `exsx`, `exsd`, `expl`, `exld`, `exloi`, `exdien`).
 - Câu có tham số `%@ a = ngaunhien(2, 9)` và `{{a}}` như Thi đấu, để học sinh không thuộc lòng đáp án.
+
+### Rương trộn cuối bài `\ruong` (thầy chốt 10/12/2026)
+
+```latex
+\begin{tram}{Rương bài}
+\ruong
+\begin{ex} \muc{1} \kn{k7-b13:3} ... \end{ex}      % mỗi câu mang \kn của trạm gốc
+...
+\end{tram}
+```
+
+- Đúng một khối, đứng **cuối bài**, sau các trạm kĩ năng (bộ đọc báo lỗi nếu sai chỗ). Không cần `\muctieu`, `\yccd`, `\kinang`.
+- 6–8 câu **trộn các trạm của bài** (xen kẽ, không theo thứ tự trạm) và câu vận dụng: bài toán thực tế, câu tìm tham số khó.
+- Trên app ô trạm này vẽ hình rương (bản đồ và Trang chủ lưới); rương thưởng cuối bài mở khi qua hết các trạm kể cả rương trộn.
+- Cách chia trạm của bài: [khung-tram/README.md](khung-tram/README.md) mục "Luật chia trạm".
 
 ## 2. Dạng câu
 

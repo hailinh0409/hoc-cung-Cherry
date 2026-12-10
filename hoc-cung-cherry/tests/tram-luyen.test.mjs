@@ -81,3 +81,15 @@ test('mọi bài trạm luyện trong ngan-hang/tram-luyen đọc không lỗi',
     for (const t of P.trams) for (const q of t.qs) if (q.params) for (let k = 0; k < 20; k++) instantiate(q);
   }
 });
+
+test('rương trộn \\ruong: trạm cuối, 6–8 câu, báo lỗi khi đặt sai chỗ (thầy chốt 10/12/2026)', () => {
+  const ex = `\\begin{ex}\\muc{1} Câu \\choice{\\True a}{b \\sai{x}}\\end{ex}\n\\begin{expl}\\muc{2} Xếp \\nhom{A}{$1$}{$2$}\\nhom{B}{$3$}\\end{expl}\n`;
+  const tram = (ten, ru, n = 3) => `\\begin{tram}{${ten}}\n${ru ? '\\ruong\n' : '\\muctieu{m}\n'}` + ex.repeat(n) + '\\end{tram}\n';
+  const P = parseBank('\\chude{x}\n' + tram('A', false, 5) + tram('Rương bài', true, 3));
+  assert.deepEqual(P.errors, []);
+  assert.equal(P.trams[1].ruong, true);
+  assert.equal(P.trams[0].ruong, undefined);
+  assert.ok(!P.warnings.some(w => /Trạm 2: nên có 10–15/.test(w.msg)), 'rương không bị nhắc 10–15 câu');
+  assert.match(parseBank('\\chude{x}\n' + tram('Rương', true) + tram('A', false, 5)).errors.map(e => e.msg).join(), /đứng cuối bài/);
+  assert.match(parseBank('\\chude{x}\n' + tram('A', false, 5) + tram('R1', true) + tram('R2', true)).errors.map(e => e.msg).join(), /chỉ một/);
+});

@@ -12,13 +12,15 @@ function tramDots(t){return `<span class="tdots" aria-hidden="true">${Array.from
 // Vẽ một bài đã xòe ra. y: mép dưới của khối (bản đồ vẽ từ dưới lên). Trả về html, các điểm của đường đi, trạm hiện tại.
 // Bản đồ chỉ cần tên trạm: lấy từ tóm tắt máy chủ khi bài chưa được đọc (client/app.js tomOf)
 const tramTen=t=>{const m=tomOf(t);return m&&m.ten?m.ten.map(name=>({name})):t.trams};
+// Rương trộn (\ruong, thầy chốt 10/12/2026): trạm cuối bài, ô vẽ hình rương thay cho số
+const isRuong=(t,i)=>{const m=tomOf(t);return m&&m.ten?!!m.ru&&i===m.ten.length-1:!!(t.trams&&t.trams[i]&&t.trams[i].ruong)};
 function tramRows(t,L,ts,y,W,ni){const j=ts.indexOf(t),n=nMan(t),done=topicDone(t);let html='',pts=[],cur=null,curName='';
   const bot=y,sy=y-TR_SIGN/2;pts.push([W/2,sy]);
   html+=`<div class="tsign" style="top:${sy}px"><button type="button" class="tsgo" data-tg="${esc(t.id)}" aria-label="Mục tiêu ${soBai(L)||esc(L&&L.title||t.title)}"><span class="stag">${soBai(L)||'Mục tiêu'}</span>${GV()&&t.status!=='giao'?'<span class="tsoon">Bản thử · chỉ thầy thấy</span>':''}${tramDots(t)}<b class="sname">${esc(L&&L.title||t.title)}</b></button></div>`;
   y-=TR_SIGN;
   tramTen(t).forEach((tr,i)=>{const side=[.3,.7,.62,.38][ni++%4],x=side*W,ny=y-TR_STEP/2,b=bestOf(t,i),open=tramOpen(ts,j,i),st=b>0?'done':quaOf(t,i)?'weak':open?'open':'lock';pts.push([x,ny]); // weak: đã đi qua, 0 sao
     if(st==='open'&&!cur){cur={x,y:ny};curName=tr.name}
-    html+=`<button type="button" class="tnode tram ${st}" data-tr="${j}:${i}" style="left:${x}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(tr.name)}"><span class="coin">${st==='lock'?lockSVG:i+1}</span>${b>0?stars(b):''}</button>`;
+    html+=`<button type="button" class="tnode tram ${st}" data-tr="${j}:${i}" style="left:${x}%;top:${ny}px" aria-label="Trạm ${i+1}: ${esc(tr.name)}"><span class="coin">${st==='lock'?lockSVG:isRuong(t,i)?chestSVG(b>0,26):i+1}</span>${b>0?stars(b):''}</button>`;
     y-=TR_STEP});
   const cy=y-TR_CHEST/2;pts.push([W/2,cy]);
   html+=`<button type="button" class="tmchest" data-tc="${esc(t.id)}" style="top:${cy}px">${chestSVG(done,56)}<small>${done?'Đã mở':`${topicPassed(t)}/${n} trạm`}</small></button>`;

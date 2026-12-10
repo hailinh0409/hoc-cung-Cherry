@@ -381,6 +381,10 @@ export function parseBank(raw) {
   }
   const trams = [];
   for (const m of raw.matchAll(TRAM)) trams.push(parseTram(m[1], trams.length + 1, raw.slice(0, m.index).split('\n').length, errors, warnings));
+  // Rương trộn (thầy chốt 10/12/2026): chỉ một, đứng cuối bài, sau ít nhất một trạm thường
+  { const rs = trams.filter(t => t.ruong);
+    if (rs.length > 1) errors.push({ msg: 'Mỗi bài chỉ một trạm \\ruong (rương trộn)' });
+    else if (rs.length && (trams[trams.length - 1] !== rs[0] || trams.length < 2)) errors.push({ msg: 'Trạm \\ruong (rương trộn) phải đứng cuối bài, sau các trạm kĩ năng' }); }
   if (trams.length) raw = raw.replace(TRAM, s => s.replace(/[^\n]/g, ' '));
   if (/\\(begin|end)\{tram\}/.test(raw)) errors.push({ msg: 'Khối trạm chưa đóng: mỗi \\begin{tram} cần một \\end{tram}' });
   const lt = raw.match(/\\begin\{lythuyet\}([\s\S]*?)\\end\{lythuyet\}/);
@@ -440,6 +444,8 @@ function parseTram(body, n, line, errors, warnings) {
   [rest, goal] = takeCmd(rest, 'muctieu');
   [rest, yc] = takeCmd(rest, 'yccd');
   [rest, kinang] = takeCmd(rest, 'kinang');
+  // \ruong: rương trộn cuối bài (thầy chốt 10/12/2026), 6–8 câu trộn các trạm trước + câu vận dụng; ô hiện hình rương
+  const ruong = /\\ruong(?![a-zA-Z])/.test(rest); if (ruong) rest = rest.replace(/\\ruong(?![a-zA-Z])\s*/g, '');
   // Trạm luyện (thầy chốt 09/12/2026): trạm chỉ gồm câu hỏi, không có lượt chat nào
   const luyen = !rest.replace(ENV, '').replace(/\\cannho\s*\{[^{}]*\}\s*\{[^{}]*\}/g, '').trim();
   if (!goal && !luyen) err('thiếu \\muctieu{em làm được gì sau trạm}');
@@ -467,12 +473,14 @@ function parseTram(body, n, line, errors, warnings) {
     // Luyện dễ → khó theo thứ tự soạn; nhắc khi trái quy tắc soạn (không chặn)
     const warn = msg => warnings.push({ line, msg: `Trạm ${n}: ${msg}` });
     for (let k = 2; k < qs.length; k++) if (['ex', 'extf'].includes(qs[k].type) && qs[k - 1].type === qs[k].type && qs[k - 2].type === qs[k].type) { warn(`câu ${k - 1}–${k + 1} là 3 câu ${TRAM_TEN[qs[k].type]} liền nhau, nên xen dạng khác`); break; }
-    if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026
+    if (ruong) { if (qs.length >= 3 && (qs.length < 6 || qs.length > 8)) warn(`rương trộn nên có 6–8 câu (đang có ${qs.length})`); }
+    else if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026
     if (!qs.some(q => KEO_THA_Q.has(q.type))) warn('chưa có câu kéo thả (phân loại, nối ý, sắp xếp, điền thẻ, sơ đồ, tìm dòng sai)');
     for (let k = 1; k < qs.length; k++) if ((qs[k].muc || 1) < (qs[k - 1].muc || 1)) { warn(`câu ${k + 1} dễ hơn câu trước (\\muc), nên xếp dễ → khó`); break; }
     const chat = { parts: [{ title: name, goal: goal || '', screens: [] }], tram: true };
-    return { n, name, goal: goal || '', yc: yc || '', chat, qs, luyen: true, ...(kinang ? { kinang } : {}), ...(cannho.length ? { cannho } : {}) };
+    return { n, name, goal: goal || '', yc: yc || '', chat, qs, luyen: true, ...(ruong ? { ruong: true } : {}), ...(kinang ? { kinang } : {}), ...(cannho.length ? { cannho } : {}) };
   }
+  if (ruong) err('\\ruong chỉ dùng cho trạm chỉ gồm câu hỏi');
   if (qs.some(q => !TRAM_QTYPES.has(q.type))) err('câu chấm sao chỉ dùng ex, exfb hoặc extf');
   // Kho câu: mỗi lượt app lấy 2 câu, ưu tiên câu chưa gặp (client/tram.js saoPick), nên soạn 4–6 câu
   if (qs.length < 1 || qs.length > 8) err(`cần 1–8 câu chấm sao (đang có ${qs.length})`);

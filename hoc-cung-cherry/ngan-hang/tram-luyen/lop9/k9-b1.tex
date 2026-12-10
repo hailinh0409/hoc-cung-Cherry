@@ -1,9 +1,11 @@
 % =====================================================================
-% Toán 9 · k9-b1 · BẢN TRẠM LUYỆN (thầy chốt 09/12/2026): trạm kĩ năng chỉ gồm câu hỏi, không lý thuyết.
-% Cú pháp: docs/ban-do-tram/tram-luyen.md. Cùng số trạm, cùng thứ tự với bản đang giao (ngan-hang/tram/lop9/k9-b1.tex)
-% để khi thầy bấm "Cho học sinh dùng bản này", tiến độ học sinh giữ nguyên theo số trạm.
-% Mỗi trạm 12 câu, dễ → khó (\muc 1–3). Ưu tiên câu có tham số (thầy chốt 10/12/2026): học lại vẫn gặp số mới.
-% Hình: mặt phẳng tọa độ vẽ bằng TikZ (trạm 2, 3, 4).
+% Toán 9 · k9-b1 · BẢN TRẠM LUYỆN, CHIA LẠI 10/12/2026 (thầy chốt: gộp trạm + rương trộn).
+% Cú pháp: docs/ban-do-tram/tram-luyen.md. Luật chia trạm: docs/ban-do-tram/khung-tram/README.md mục "Luật chia trạm".
+% Mỗi trạm là MỘT việc học sinh làm được; câu nhận biết là câu \muc{1} của trạm dùng nó, không tách trạm riêng.
+% Câu \muc{3} chỉ dùng kĩ năng của trạm này và các trạm trước. Trạm cuối \ruong: 6–8 câu trộn các trạm của bài
+% + câu vận dụng (mỗi câu mang nhãn \kn của trạm gốc).
+% Giữ 4 trạm như cũ; câu lập phương trình, lập hệ từ bài toán thực tế và các câu "tìm tham số" khó nhất chuyển sang rương.
+% Ưu tiên câu có tham số (thầy chốt 10/12/2026). Hình: mặt phẳng tọa độ vẽ bằng TikZ.
 % Mã bài: k9-b1 · phan: dai-so
 % =====================================================================
 \chude{Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn}
@@ -92,16 +94,6 @@ Viết ${{a}}x={{c}}-{{b}}y$ về dạng $ax+by=c$ với hệ số của $x$ b�
 \loigiai{Chuyển $-{{b}}y$ sang vế trái, được ${{a}}x+{{b}}y={{c}}$. Vậy $b={{b}}$.}
 \end{exfb}
 
-\begin{ex}
-\muc{2}
-%@ p = chon(5, 6, 7, 8)
-%@ q = chon(2, 3, 4, 9)
-%@ T = ngaunhien(50, 99)
-Mua $x$ quyển vở giá ${{p}}$ nghìn đồng một quyển và $y$ cái bút giá ${{q}}$ nghìn đồng một cái, hết ${{T}}$ nghìn đồng. Phương trình nào mô tả điều đó?
-\choice{\True ${{p}}x+{{q}}y={{T}}$}{${{q}}x+{{p}}y={{T}}$ \sai{$x$ là số vở, mỗi quyển ${{p}}$ nghìn đồng.}}{$x+y={{T}}$ \sai{${{T}}$ là số tiền, không phải số đồ vật.}}{$({{p}}+{{q}})(x+y)={{T}}$ \sai{Tiền vở là ${{p}}x$, tiền bút là ${{q}}y$.}}
-\loigiai{Tiền vở ${{p}}x$, tiền bút ${{q}}y$, tổng ${{T}}$ nên ${{p}}x+{{q}}y={{T}}$.}
-\end{ex}
-
 \begin{exloi}
 \muc{3}
 %@ a = ngaunhien(2, 9)
@@ -115,19 +107,6 @@ Bạn An tìm hệ số của phương trình ${{a}}x={{c}}+{{b}}y$. Chạm vào
 \dong{Hệ số $c={{c}}$.}
 \loigiai{${{a}}x-{{b}}y={{c}}$ nên $a={{a}}$, $b=-{{b}}$, $c={{c}}$.}
 \end{exloi}
-
-\begin{exfbs}
-\muc{3}
-%@ p = ngaunhien(2, 6)
-%@ q = ngaunhien(2, 9)
-%@ r = chon(-9, -7, -5, -3, -1, 1, 3, 5, 7, 9)
-%@ dieukien: p != q
-Viết ${{p}}(x+y)={{q}}x{{+r}}$ về dạng $ax+by=c$ với hệ số của $y$ bằng ${{p}}$. Điền các hệ số.
-\oso{$a=$}{{{p-q}}}
-\oso{$b=$}{{{p}}}
-\oso{$c=$}{{{r}}}
-\loigiai{${{p}}x+{{p}}y={{q}}x{{+r}}$, chuyển ${{q}}x$ sang vế trái, được ${{p-q}}x+{{p}}y={{r}}$.}
-\end{exfbs}
 
 \begin{exfb}
 \muc{3}
@@ -279,19 +258,6 @@ Bạn Minh kiểm tra cặp số $({{x0}};-{{y0}})$ có là nghiệm của ${{a}
 \loigiai{$y={{c}}-{{~a}}x$. Với $x=0$ thì $y={{c}}$, $x=1$ thì $y={{c-a}}$, $x=-1$ thì $y={{c+a}}$.}
 \end{exfbs}
 
-\begin{exfb}
-\muc{3}
-%@ m0 = chon(-4, -3, -2, -1, 1, 2, 3, 4, 5)
-%@ b = ngaunhien(2, 5)
-%@ x0 = chon(-3, -2, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ c = m0*x0 + b*y0
-Tìm $m$ để cặp số $({{x0}};{{y0}})$ là nghiệm của phương trình $mx+{{b}}y={{c}}$.
-\shortans{{{m0}}}
-\saithuong{{{m0*x0}}}{Đó là giá trị của $m\cdot{{~x0}}$, còn phải chia cho ${{~x0}}$.}
-\loigiai{Thay $x={{x0}}$, $y={{y0}}$ được $m\cdot{{~x0}}{{+b*y0}}={{c}}$, nên $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
-\end{exfb}
-
 \begin{exld}
 \muc{3}
 Với phương trình bậc nhất hai ẩn $ax+by=c$ bất kì:
@@ -420,38 +386,6 @@ Bạn Hà tìm hai điểm để vẽ đường thẳng ${{a}}x-y={{a*h}}$. Ch�
 \loigiai{Cho $y=0$ thì ${{a}}x={{a*h}}$, $x={{h}}$. Hai điểm đúng là $(0;{{-a*h}})$ và $({{h}};0)$.}
 \end{exloi}
 
-\begin{exfbs}
-\muc{3}
-Đường thẳng trong hình biểu diễn tập nghiệm của phương trình $ax+y=c$. Tìm $a$ và $c$.
-\begin{tikzpicture}[scale=.7]
-\draw[gray!30] (-1,-2) grid (3,4);
-\draw[->] (-1,0)--(3.5,0) node[below]{$x$};
-\draw[->] (0,-2)--(0,4.5) node[left]{$y$};
-\node[below left] at (0,0) {$O$};
-\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
-\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$};
-\draw[thick,blue] (-0.5,4)--(2.5,-2);
-\fill (0,3) circle (2.5pt) node[right]{$3$};
-\fill (1,1) circle (2.5pt);
-\end{tikzpicture}
-\oso{$a=$}{2}
-\oso{$c=$}{3}
-\loigiai{Đường thẳng qua $(0;3)$ nên $a\cdot 0+3=c$, nên $c=3$. Qua $(1;1)$ nên $a+1=3$, nên $a=2$. Phương trình $2x+y=3$.}
-\end{exfbs}
-
-\begin{exfb}
-\muc{3}
-%@ a = chon(-4, -3, -2, 2, 3, 4, 5)
-%@ b = chon(-4, -3, -2, 2, 3, 4, 5)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ dieukien: a != b && a*x0 + b*y0 != 0
-Tìm $c$ để đường thẳng ${{a}}x{{+b}}y=c$ đi qua điểm $({{x0}};{{y0}})$.
-\shortans{{{a*x0+b*y0}}}
-\saithuong{{{a*x0-b*y0}}}{Xem lại dấu của tích ${{b}}\cdot{{~y0}}$.}
-\loigiai{Đường thẳng đi qua $({{x0}};{{y0}})$ khi cặp số đó là nghiệm, tức là $c={{a}}\cdot{{~x0}}{{+b}}\cdot{{~y0}}={{a*x0+b*y0}}$.}
-\end{exfb}
-
 \begin{exld}
 \muc{3}
 Với phương trình bậc nhất hai ẩn $ax+by=c$ bất kì, đường thẳng biểu diễn tập nghiệm:
@@ -544,25 +478,6 @@ Bạn Nam kiểm tra $({{x0}};{{y0}})$ có là nghiệm của hệ $\begin{cases
 \loigiai{Nghiệm của hệ phải thỏa cả hai phương trình. $({{x0}};{{y0}})$ không thỏa (2) nên không là nghiệm của hệ.}
 \end{exloi}
 
-\begin{ex}
-\muc{2}
-%@ T = chon(36, 38, 40, 42, 44)
-%@ d = chon(2, 4, 6)
-Lớp 9A có ${{T}}$ học sinh, số bạn nam nhiều hơn số bạn nữ ${{d}}$ bạn. Gọi $x$ là số bạn nam, $y$ là số bạn nữ. Hệ phương trình nào mô tả điều đó?
-\choice{\True $\begin{cases}x+y={{T}}\\x-y={{d}}\end{cases}$}{$\begin{cases}x+y={{T}}\\y-x={{d}}\end{cases}$ \sai{Nam nhiều hơn nữ, nên lấy số nam trừ số nữ, tức là $x-y$.}}{$\begin{cases}x-y={{T}}\\x+y={{d}}\end{cases}$ \sai{${{T}}$ là tổng số học sinh, nên $x+y={{T}}$.}}
-\loigiai{Tổng số học sinh là $x+y={{T}}$. Nam hơn nữ ${{d}}$ bạn nên $x-y={{d}}$.}
-\end{ex}
-
-\begin{exmatch}
-\muc{2}
-Nối mỗi hệ với nghiệm của nó.
-\pair{$\begin{cases}x+y=4\\x-y=2\end{cases}$}{$(3;1)$}
-\pair{$\begin{cases}x+y=4\\x-y=0\end{cases}$}{$(2;2)$}
-\pair{$\begin{cases}x+y=4\\x-y=-2\end{cases}$}{$(1;3)$}
-\pair{$\begin{cases}x+y=4\\x-y=4\end{cases}$}{$(4;0)$}
-\loigiai{Cả bốn cặp đều thỏa $x+y=4$. Phương trình thứ hai quyết định, vì $3-1=2$, $2-2=0$, $1-3=-2$, $4-0=4$.}
-\end{exmatch}
-
 \begin{exdien}
 \muc{2}
 Cặp số $(x_0;y_0)$ là nghiệm của hệ nếu nó là nghiệm của \dien{cả hai} phương trình của hệ. Trên mặt phẳng tọa độ, nghiệm của hệ là \dien{giao điểm} của hai đường thẳng.
@@ -611,8 +526,118 @@ Cặp số $({{x0}};y)$ là nghiệm của hệ $\begin{cases}{{a}}x+y={{c1}}\\m
 \loigiai{Thay $x={{x0}}$ vào phương trình thứ nhất được ${{a*x0}}+y={{c1}}$, $y={{y0}}$. Thay vào phương trình thứ hai được $m\cdot{{~x0}}-{{~y0}}={{c2}}$, $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
 \end{exfbs}
 
+\begin{exld}
+\muc{3}
+Với một hệ hai phương trình bậc nhất hai ẩn bất kì:
+\luon{Nghiệm của hệ là nghiệm của phương trình thứ nhất}
+\cokhi{Nghiệm của phương trình thứ nhất là nghiệm của hệ \sai{Chỉ khi nó cũng thỏa phương trình thứ hai.}}
+\khong{Cặp số không thỏa phương trình thứ hai là nghiệm của hệ}
+\cokhi{$(0;0)$ là nghiệm của hệ \sai{Chỉ khi vế phải của cả hai phương trình bằng $0$.}}
+\loigiai{Nghiệm của hệ thỏa cả hai phương trình; nghiệm của một phương trình chưa chắc thỏa phương trình kia.}
+\end{exld}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{2}
+\kn{k9-b1:1}
+%@ p = chon(5, 6, 7, 8)
+%@ q = chon(2, 3, 4, 9)
+%@ T = ngaunhien(50, 99)
+Mua $x$ quyển vở giá ${{p}}$ nghìn đồng một quyển và $y$ cái bút giá ${{q}}$ nghìn đồng một cái, hết ${{T}}$ nghìn đồng. Phương trình nào mô tả điều đó?
+\choice{\True ${{p}}x+{{q}}y={{T}}$}{${{q}}x+{{p}}y={{T}}$ \sai{$x$ là số vở, mỗi quyển ${{p}}$ nghìn đồng.}}{$x+y={{T}}$ \sai{${{T}}$ là số tiền, không phải số đồ vật.}}{$({{p}}+{{q}})(x+y)={{T}}$ \sai{Tiền vở là ${{p}}x$, tiền bút là ${{q}}y$.}}
+\loigiai{Tiền vở ${{p}}x$, tiền bút ${{q}}y$, tổng ${{T}}$ nên ${{p}}x+{{q}}y={{T}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+\kn{k9-b1:4}
+Nối mỗi hệ với nghiệm của nó.
+\pair{$\begin{cases}x+y=4\\x-y=2\end{cases}$}{$(3;1)$}
+\pair{$\begin{cases}x+y=4\\x-y=0\end{cases}$}{$(2;2)$}
+\pair{$\begin{cases}x+y=4\\x-y=-2\end{cases}$}{$(1;3)$}
+\pair{$\begin{cases}x+y=4\\x-y=4\end{cases}$}{$(4;0)$}
+\loigiai{Cả bốn cặp đều thỏa $x+y=4$. Phương trình thứ hai quyết định, vì $3-1=2$, $2-2=0$, $1-3=-2$, $4-0=4$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b1:4}
+%@ T = chon(36, 38, 40, 42, 44)
+%@ d = chon(2, 4, 6)
+Lớp 9A có ${{T}}$ học sinh, số bạn nam nhiều hơn số bạn nữ ${{d}}$ bạn. Gọi $x$ là số bạn nam, $y$ là số bạn nữ. Hệ phương trình nào mô tả điều đó?
+\choice{\True $\begin{cases}x+y={{T}}\\x-y={{d}}\end{cases}$}{$\begin{cases}x+y={{T}}\\y-x={{d}}\end{cases}$ \sai{Nam nhiều hơn nữ, nên lấy số nam trừ số nữ, tức là $x-y$.}}{$\begin{cases}x-y={{T}}\\x+y={{d}}\end{cases}$ \sai{${{T}}$ là tổng số học sinh, nên $x+y={{T}}$.}}
+\loigiai{Tổng số học sinh là $x+y={{T}}$. Nam hơn nữ ${{d}}$ bạn nên $x-y={{d}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+\kn{k9-b1:1}
+%@ p = ngaunhien(2, 6)
+%@ q = ngaunhien(2, 9)
+%@ r = chon(-9, -7, -5, -3, -1, 1, 3, 5, 7, 9)
+%@ dieukien: p != q
+Viết ${{p}}(x+y)={{q}}x{{+r}}$ về dạng $ax+by=c$ với hệ số của $y$ bằng ${{p}}$. Điền các hệ số.
+\oso{$a=$}{{{p-q}}}
+\oso{$b=$}{{{p}}}
+\oso{$c=$}{{{r}}}
+\loigiai{${{p}}x+{{p}}y={{q}}x{{+r}}$, chuyển ${{q}}x$ sang vế trái, được ${{p-q}}x+{{p}}y={{r}}$.}
+\end{exfbs}
+
 \begin{exfb}
 \muc{3}
+\kn{k9-b1:2}
+%@ m0 = chon(-4, -3, -2, -1, 1, 2, 3, 4, 5)
+%@ b = ngaunhien(2, 5)
+%@ x0 = chon(-3, -2, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ c = m0*x0 + b*y0
+Tìm $m$ để cặp số $({{x0}};{{y0}})$ là nghiệm của phương trình $mx+{{b}}y={{c}}$.
+\shortans{{{m0}}}
+\saithuong{{{m0*x0}}}{Đó là giá trị của $m\cdot{{~x0}}$, còn phải chia cho ${{~x0}}$.}
+\loigiai{Thay $x={{x0}}$, $y={{y0}}$ được $m\cdot{{~x0}}{{+b*y0}}={{c}}$, nên $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b1:3}
+%@ a = chon(-4, -3, -2, 2, 3, 4, 5)
+%@ b = chon(-4, -3, -2, 2, 3, 4, 5)
+%@ x0 = chon(-3, -2, -1, 1, 2, 3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3)
+%@ dieukien: a != b && a*x0 + b*y0 != 0
+Tìm $c$ để đường thẳng ${{a}}x{{+b}}y=c$ đi qua điểm $({{x0}};{{y0}})$.
+\shortans{{{a*x0+b*y0}}}
+\saithuong{{{a*x0-b*y0}}}{Xem lại dấu của tích ${{b}}\cdot{{~y0}}$.}
+\loigiai{Đường thẳng đi qua $({{x0}};{{y0}})$ khi cặp số đó là nghiệm, tức là $c={{a}}\cdot{{~x0}}{{+b}}\cdot{{~y0}}={{a*x0+b*y0}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{3}
+\kn{k9-b1:3}
+Đường thẳng trong hình biểu diễn tập nghiệm của phương trình $ax+y=c$. Tìm $a$ và $c$.
+\begin{tikzpicture}[scale=.7]
+\draw[gray!30] (-1,-2) grid (3,4);
+\draw[->] (-1,0)--(3.5,0) node[below]{$x$};
+\draw[->] (0,-2)--(0,4.5) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$};
+\draw[thick,blue] (-0.5,4)--(2.5,-2);
+\fill (0,3) circle (2.5pt) node[right]{$3$};
+\fill (1,1) circle (2.5pt);
+\end{tikzpicture}
+\oso{$a=$}{2}
+\oso{$c=$}{3}
+\loigiai{Đường thẳng qua $(0;3)$ nên $a\cdot 0+3=c$, nên $c=3$. Qua $(1;1)$ nên $a+1=3$, nên $a=2$. Phương trình $2x+y=3$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b1:4}
 %@ x0 = chon(-3, -2, 2, 3)
 %@ y0 = chon(-3, -2, -1, 1, 2, 3)
 %@ m0 = chon(-3, -2, -1, 1, 2, 3, 4)
@@ -623,14 +648,4 @@ Tìm $m$ để cặp số $({{x0}};{{y0}})$ là nghiệm của hệ $\begin{case
 \saithuong{{{m0*x0}}}{Đó là giá trị của $m\cdot{{~x0}}$, còn phải chia cho ${{~x0}}$.}
 \loigiai{Cặp số thỏa phương trình thứ nhất. Thay vào phương trình thứ hai, $m\cdot{{~x0}}{{+b*y0}}={{c}}$, nên $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
 \end{exfb}
-
-\begin{exld}
-\muc{3}
-Với một hệ hai phương trình bậc nhất hai ẩn bất kì:
-\luon{Nghiệm của hệ là nghiệm của phương trình thứ nhất}
-\cokhi{Nghiệm của phương trình thứ nhất là nghiệm của hệ \sai{Chỉ khi nó cũng thỏa phương trình thứ hai.}}
-\khong{Cặp số không thỏa phương trình thứ hai là nghiệm của hệ}
-\cokhi{$(0;0)$ là nghiệm của hệ \sai{Chỉ khi vế phải của cả hai phương trình bằng $0$.}}
-\loigiai{Nghiệm của hệ thỏa cả hai phương trình; nghiệm của một phương trình chưa chắc thỏa phương trình kia.}
-\end{exld}
 \end{tram}
