@@ -137,23 +137,31 @@ Tam giác $ABC$ có $\widehat{A}={{2*k}}^\circ$. Tia phân giác của $\widehat
 \begin{extf}
 %@ x = ngaunhien(20, 70)
 %@ dieukien: x != 45
-Tam giác $ABC$ vuông tại $A$ và tam giác $DEF$ vuông tại $D$ có $BC=EF$, $\widehat{B}={{x}}^\circ$, $\widehat{F}={{90-x}}^\circ$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $\widehat{E}={{x}}^\circ$}
+%@ m = ngaunhien(3, 15)
+%@ d = chon(1, 2, 3)
+%@ s1 = chon(0, 1)
+%@ s3 = chon(0, 1)
+%@ s4 = chon(0, 1)
+Tam giác $ABC$ vuông tại $A$ và tam giác $DEF$ vuông tại $D$ có $BC=EF$, $AB={{m}}$ cm, $\widehat{B}={{x}}^\circ$, $\widehat{F}={{90-x}}^\circ$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\Neu{s1 == 1} $\widehat{E}={{s1*x + (1-s1)*(90-x)}}^\circ$ \sai{$\widehat{E}=90^\circ-{{90-x}}^\circ={{x}}^\circ$.}}
 {\True $\triangle ABC=\triangle DEF$ (cạnh huyền – góc nhọn)}
-{$\triangle ABC=\triangle DFE$ \sai{$\widehat{B}={{x}}^\circ$ ứng với $\widehat{E}={{x}}^\circ$, không ứng với $\widehat{F}={{90-x}}^\circ$.}}
-{\True $AC=DF$}
-\loigiai{Tam giác $DEF$ vuông tại $D$ nên $\widehat{E}=90^\circ-{{90-x}}^\circ={{x}}^\circ=\widehat{B}$. Hai tam giác vuông có cạnh huyền $BC=EF$ và góc nhọn $\widehat{B}=\widehat{E}$ nên $\triangle ABC=\triangle DEF$, suy ra $AC=DF$.}
+{\Neu{s3 == 1} $DE={{m + (1-s3)*d}}$ cm \sai{$B$ ứng với $E$ nên $DE=AB={{m}}$ cm.}}
+{\Neu{s4 == 1} $\widehat{C}={{s4*(90-x) + (1-s4)*x}}^\circ$ \sai{$\widehat{C}=90^\circ-{{x}}^\circ={{90-x}}^\circ$.}}
+\loigiai{Tam giác $DEF$ vuông tại $D$ nên $\widehat{E}=90^\circ-{{90-x}}^\circ={{x}}^\circ=\widehat{B}$. Hai tam giác vuông có cạnh huyền $BC=EF$ và góc nhọn $\widehat{B}=\widehat{E}$ nên $\triangle ABC=\triangle DEF$ (cạnh huyền – góc nhọn), suy ra $DE=AB={{m}}$ cm và $\widehat{C}=\widehat{F}={{90-x}}^\circ$.}
 \end{extf}
 
 \begin{extf}
 %@ k = ngaunhien(15, 70)
-%@ dieukien: k != 45
+%@ dieukien: k != 45 && k != 30
+%@ s2 = chon(0, 1)
+%@ s3 = chon(0, 1)
+%@ s4 = chon(0, 1)
 Tam giác $ABC$ cân tại $A$ có $\widehat{BAC}={{2*k}}^\circ$, $M$ là trung điểm của $BC$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $\triangle ABM=\triangle ACM$}
-{\True $\widehat{BAM}={{k}}^\circ$}
-{\True $AM\perp BC$}
-{$\widehat{ABM}={{k}}^\circ$ \sai{$\widehat{ABM}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$.}}
-\loigiai{$AB=AC$, $MB=MC$, $AM$ chung nên $\triangle ABM=\triangle ACM$ (c.c.c). Suy ra $\widehat{BAM}=\widehat{CAM}={{k}}^\circ$ và $\widehat{AMB}=\widehat{AMC}$; hai góc này kề bù nên mỗi góc $90^\circ$, tức là $AM\perp BC$. $\widehat{ABM}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$.}
+{\Neu{s2 == 1} $\widehat{BAM}={{s2*k + (1-s2)*2*k}}^\circ$ \sai{$AM$ là tia phân giác của $\widehat{BAC}$ nên $\widehat{BAM}=\dfrac{ {{2*k}}^\circ}{2}={{k}}^\circ$.}}
+{\Neu{s3 == 1} $\widehat{AMB}={{s3*90 + (1-s3)*(90-k)}}^\circ$ \sai{$\widehat{AMB}=\widehat{AMC}$ và hai góc này kề bù nên $\widehat{AMB}=90^\circ$.}}
+{\Neu{s4 == 1} $\widehat{ABM}={{s4*(90-k) + (1-s4)*k}}^\circ$ \sai{$\widehat{ABM}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$.}}
+\loigiai{$AB=AC$, $MB=MC$, $AM$ chung nên $\triangle ABM=\triangle ACM$ (c.c.c). Suy ra $\widehat{BAM}=\widehat{CAM}={{k}}^\circ$ và $\widehat{AMB}=\widehat{AMC}$; hai góc này kề bù nên mỗi góc $90^\circ$. $\widehat{ABM}=\dfrac{180^\circ-{{2*k}}^\circ}{2}={{90-k}}^\circ$.}
 \end{extf}
 
 \begin{exsd}

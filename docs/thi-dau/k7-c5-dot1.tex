@@ -114,24 +114,27 @@ Nối mỗi phần của hình tròn với tỉ lệ phần trăm mà nó biểu
 \man{2}{Thông hiểu}
 
 \begin{exfb}
-%@ N = chon(10, 20, 25, 50)
-Lớp có ${{N}}$ học sinh, mỗi bạn chọn đúng một môn thể thao yêu thích. Trên biểu đồ hình quạt tròn biểu diễn kết quả, mỗi bạn ứng với bao nhiêu phần trăm?
-\shortans{{{100/N}}}
-\saithuong{1}{Chỉ khi có $100$ bạn thì mỗi bạn mới ứng với $1\%$.}
-\loigiai{${{N}}$ bạn ứng với cả hình tròn là $100\%$, nên mỗi bạn ứng với $100\%:{{N}}={{100/N}}\%$.}
+%@ N = chon(20, 25, 40, 50)
+%@ k = ngaunhien(2, 12)
+Lớp có ${{N}}$ học sinh, mỗi bạn chọn đúng một môn thể thao yêu thích; có ${{k}}$ bạn chọn bóng đá. Trên biểu đồ hình quạt tròn biểu diễn kết quả, phần "Bóng đá" chiếm bao nhiêu phần trăm?
+\shortans{{{100*k/N}}}
+\saithuong{{{k}}}{Chỉ khi lớp có $100$ bạn thì ${{k}}$ bạn mới ứng với ${{k}}\%$.}
+\loigiai{${{N}}$ bạn ứng với cả hình tròn là $100\%$, nên ${{k}}$ bạn ứng với ${{k}}:{{N}}\cdot 100\%={{100*k/N}}\%$.}
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(20, 26)
-%@ b = a + ngaunhien(3, 7)
-%@ c = b - ngaunhien(2, 9)
+%@ a = ngaunhien(18, 26)
+%@ s1 = chon(0, 1)
+%@ s2 = chon(0, 1)
+%@ b = a + (2*s1 - 1)*ngaunhien(2, 7)
+%@ c = b + (2*s2 - 1)*ngaunhien(2, 7)
 %@ dieukien: c != a
 Nhiệt độ lúc 6 giờ, 12 giờ, 18 giờ của một ngày lần lượt là ${{a}}^\circ$C, ${{b}}^\circ$C, ${{c}}^\circ$C. Trên biểu đồ đoạn thẳng biểu diễn ba số liệu này, đường gấp khúc
-\choice{\True đi lên rồi đi xuống}
-{đi xuống rồi đi lên \sai{${{a}}<{{b}}$ nên đoạn từ 6 giờ đến 12 giờ đi lên.}}
-{đi lên hai lần liên tiếp \sai{${{c}}<{{b}}$ nên đoạn từ 12 giờ đến 18 giờ đi xuống.}}
-{đi xuống hai lần liên tiếp \sai{${{b}}>{{a}}$ nên đoạn đầu đi lên.}}
-\loigiai{${{a}}<{{b}}$ nên đoạn đầu đi lên; ${{b}}>{{c}}$ nên đoạn sau đi xuống.}
+\choice{\Neu{s1 == 1 && s2 == 0} đi lên rồi đi xuống \sai{So sánh từng cặp: lúc 6 giờ với 12 giờ, rồi 12 giờ với 18 giờ.}}
+{\Neu{s1 == 0 && s2 == 1} đi xuống rồi đi lên \sai{So sánh từng cặp: lúc 6 giờ với 12 giờ, rồi 12 giờ với 18 giờ.}}
+{\Neu{s1 == 1 && s2 == 1} đi lên hai lần liên tiếp \sai{So sánh từng cặp: lúc 6 giờ với 12 giờ, rồi 12 giờ với 18 giờ.}}
+{\Neu{s1 == 0 && s2 == 0} đi xuống hai lần liên tiếp \sai{So sánh từng cặp: lúc 6 giờ với 12 giờ, rồi 12 giờ với 18 giờ.}}
+\loigiai{Nhiệt độ tăng thì đoạn thẳng đi lên, giảm thì đi xuống. Từ 6 giờ đến 12 giờ: ${{b}}-{{a}}={{b-a}}$; từ 12 giờ đến 18 giờ: ${{c}}-{{b}}={{c-b}}$. Hiệu dương là tăng (đi lên), hiệu âm là giảm (đi xuống).}
 \end{ex}
 
 \begin{extf}
@@ -144,11 +147,13 @@ Nhiệt độ lúc 6 giờ, 12 giờ, 18 giờ của một ngày lần lượt l
 \end{extf}
 
 \begin{exfb}
-%@ k = ngaunhien(2, 5)
-Trong lớp 7B, $\dfrac{1}{4}$ số học sinh đi bộ, ${{ps(k, 10)}}$ số học sinh đi xe đạp, các bạn còn lại đi xe buýt. Trên biểu đồ hình quạt tròn, phần "Xe buýt" chiếm bao nhiêu phần trăm?
-\shortans{{{75-10*k}}}
-\saithuong{{{25+10*k}}}{Đó là tổng hai phần đi bộ và đi xe đạp. Lấy $100\%$ trừ đi tổng đó.}
-\loigiai{$\dfrac{1}{4}=25\%$ và ${{ps(k, 10)}}={{10*k}}\%$. Phần xe buýt chiếm $100\%-25\%-{{10*k}}\%={{75-10*k}}\%$.}
+%@ p = chon(4, 5, 10, 20, 25)
+%@ k = ngaunhien(1, 6)
+%@ dieukien: 100 - 100/p - 10*k > 0
+Trong lớp 7B, $\dfrac{1}{ {{p}} }$ số học sinh đi bộ, ${{ps(k, 10)}}$ số học sinh đi xe đạp, các bạn còn lại đi xe buýt. Trên biểu đồ hình quạt tròn, phần "Xe buýt" chiếm bao nhiêu phần trăm?
+\shortans{{{100-100/p-10*k}}}
+\saithuong{{{100/p+10*k}}}{Đó là tổng hai phần đi bộ và đi xe đạp. Lấy $100\%$ trừ đi tổng đó.}
+\loigiai{$\dfrac{1}{ {{p}} }={{100/p}}\%$ và ${{ps(k, 10)}}={{10*k}}\%$. Phần xe buýt chiếm $100\%-{{100/p}}\%-{{10*k}}\%={{100-100/p-10*k}}\%$.}
 \end{exfb}
 
 \begin{ex}
@@ -232,16 +237,19 @@ Lớp 7E có ${{N}}$ học sinh. Trên biểu đồ hình quạt tròn biểu di
 \end{exfb}
 
 \begin{extf}
-%@ a = ngaunhien(15, 25)
-%@ u = ngaunhien(6, 10)
-%@ v = ngaunhien(2, 5)
-%@ w = ngaunhien(3, 5)
+%@ a = ngaunhien(15, 40)
+%@ u = ngaunhien(3, 12)
+%@ v = ngaunhien(2, 8)
+%@ w = ngaunhien(3, 12)
+%@ s1 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ dieukien: u != w
 Số khách đến thư viện từ thứ Hai đến thứ Năm lần lượt là ${{a}}$; ${{a+u}}$; ${{a+u-v}}$; ${{a+u-v+w}}$ người và được biểu diễn bằng biểu đồ đoạn thẳng. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Từ thứ Hai đến thứ Năm, số khách tăng tất cả ${{u-v+w}}$ người.}
+\choiceTF{\Neu{s1 == 1} Từ thứ Hai đến thứ Năm, số khách tăng tất cả ${{u-v+w + (1-s1)*2*v}}$ người. \sai{Thứ Năm hơn thứ Hai ${{a+u-v+w}}-{{a}}={{u-v+w}}$ người.}}
 {\True Đoạn thẳng từ thứ Ba đến thứ Tư đi xuống.}
-{\True Đoạn thẳng từ thứ Hai đến thứ Ba dốc hơn đoạn thẳng từ thứ Tư đến thứ Năm.}
-{Số khách thứ Tư nhiều hơn thứ Ba ${{v}}$ người. \sai{${{a+u-v}}<{{a+u}}$ nên thứ Tư ít hơn thứ Ba ${{v}}$ người.}}
-\loigiai{Thứ Năm hơn thứ Hai ${{a+u-v+w}}-{{a}}={{u-v+w}}$ (người). Thứ Tư ít hơn thứ Ba ${{v}}$ người nên đoạn đó đi xuống. Thứ Hai sang thứ Ba tăng ${{u}}$ người, thứ Tư sang thứ Năm chỉ tăng ${{w}}$ người, nên đoạn đầu dốc hơn.}
+{\Neu{u > w} Đoạn thẳng từ thứ Hai đến thứ Ba dốc hơn đoạn thẳng từ thứ Tư đến thứ Năm. \sai{Thứ Hai sang thứ Ba tăng ${{u}}$ người, thứ Tư sang thứ Năm tăng ${{w}}$ người, nên đoạn sau dốc hơn.}}
+{\Neu{s4 == 1} Số khách thứ Tư ít hơn thứ Ba ${{v + (1-s4)*u}}$ người. \sai{${{a+u}}-{{a+u-v}}={{v}}$ nên thứ Tư ít hơn thứ Ba ${{v}}$ người.}}
+\loigiai{Thứ Năm hơn thứ Hai ${{a+u-v+w}}-{{a}}={{u-v+w}}$ (người). Thứ Tư ít hơn thứ Ba ${{v}}$ người nên đoạn đó đi xuống. Thứ Hai sang thứ Ba tăng ${{u}}$ người, thứ Tư sang thứ Năm tăng ${{w}}$ người; đoạn nào ứng với mức tăng lớn hơn thì dốc hơn.}
 \end{extf}
 
 \begin{exsx}
