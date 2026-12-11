@@ -6,6 +6,7 @@ import { seasonName, RANK_UP, RANK_DOWN, TOP, TIER_LP, capOf, tierOfP, seasonSta
 import { CV_HINT, CV_TOK, CV_TOK_GIO, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
 
 const MAX_BYTES = 450000;
+export const RCU_GIU = 3000; // số mã câu Thi đấu các mùa trước được nhớ (data.rcu)
 // Trước khi đổi sang Quả Cherry vàng (01/12/2026): mỗi gợi ý tự luận tốn 10 XP. Chỉ còn dùng ở lần đồng bộ đầu tiên sau khi đổi.
 export const HINT_XP = 10;
 // Gợi ý đã mua: { mã câu: số gợi ý đã mở }. Chỉ tăng, không giảm (gửi thiếu không làm mất gợi ý đã trả tiền).
@@ -55,7 +56,7 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // tụt 2 bậc, thanh về đầu bậc, bỏ khiên và phong độ; Quả Cherry vàng thưởng cuối mùa theo bậc + số trận của mùa đó.
   const om = num(o.matches), oLp = num(o.lp);
   const day = vnDay(now), ses = seasonName(day), t0 = tierOfP(o);
-  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk', 'rseen', 'tl', 'trx']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
+  for (const k of ['tier', 'lp', 'shield', 'tdh', 'matches', 'hist', 'pr', 'prh', 'gct', 'prw', 'seasons', 'dk', 'rseen', 'rcu', 'tl', 'trx']) { if (o[k] !== undefined) n[k] = o[k]; else delete n[k]; }
   n.matches = om;
   n.gcm = num(o.gcm); n._ms = num(o._ms);
   if (o.season !== ses) {
@@ -70,8 +71,16 @@ export function sanitize(old, doc, acc, now = Date.now()) {
       n.tier = S.tier; n.lp = S.lp; n.shield = 0; n.tdh = []; n.prw = [];
     }
     n._ms = om;
-    // Sang mùa mới mọi câu Thi đấu lại là câu mới (thầy chốt 05/12/2026, docs/thi-dau/luat.md mục 1)
-    if (o.season) delete n.rseen;
+    // Sang mùa mới mọi câu Thi đấu lại là câu mới (thầy chốt 05/12/2026, docs/thi-dau/luat.md mục 1), trừ câu em đã thấy đáp án
+    // (thầy chốt 11/12/2026): mã các câu đã gặp chuyển sang rcu (chỉ máy chủ ghi). Câu cố định / có tham số yếu trong rcu chỉ
+    // tính XP như câu đã luyện (lib/thi-dau.js daThay); câu có tham số thật vẫn là câu mới vì máy đổi số. Giữ RCU_GIU mã gần nhất.
+    if (o.season) {
+      const cu = o.rcu && typeof o.rcu === 'object' && !Array.isArray(o.rcu) ? o.rcu : {};
+      const moi = o.rseen && typeof o.rseen === 'object' && !Array.isArray(o.rseen) ? Object.keys(o.rseen) : [];
+      const co = new Set(moi), ks = [...Object.keys(cu).filter(k => !co.has(k)), ...moi].slice(-RCU_GIU);
+      if (ks.length) n.rcu = Object.fromEntries(ks.map(k => [k, 1])); else delete n.rcu;
+      delete n.rseen;
+    }
   }
   n.tier = Math.max(0, Math.min(TOP, Number.isInteger(n.tier) ? n.tier : tierOfP(o)));
   n.lp = Math.max(0, Math.min(num(n.lp), capOf(n.tier)));
