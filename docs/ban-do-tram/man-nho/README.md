@@ -14,6 +14,7 @@ Thầy giao 11/12/2026: trước khi soạn hàng loạt, đề xuất cho mỗi
 - Ưu tiên câu có tham số (đáp án đổi theo số); trạm cần có câu có hình (10/12).
 - Tương tác đa dạng: không quá 2 câu chọn phương án liền nhau; mỗi màn có ít nhất 1 câu kéo thả (01/12, 10/12).
 - Không nhắc SGK; học sinh yếu cũng làm được.
+- **Thuật ngữ chuẩn GDPT 2018, không nói tắt** (thầy chốt 11/12). Đề phải rõ nghĩa khi đọc một mình. Ví dụ: viết "Biết căn bậc hai số học của $9$ là $3$. Tìm căn bậc hai còn lại của $9$.", không viết "Tìm căn bậc hai còn lại của $9$ khi đã biết căn $3$". Không dùng "căn" trống: ghi rõ *căn bậc hai*, *căn bậc hai số học*, *căn bậc ba*, *căn thức (bậc hai)*, *dấu căn*, *biểu thức dưới dấu căn*. Dùng *xác định* (không dùng "có nghĩa"); *khai căn bậc hai*; *đưa thừa số ra ngoài / vào trong dấu căn*; *trục căn thức ở mẫu*; *căn thức đồng dạng*; *thỏa mãn*; *phân tích thành nhân tử*. Không viết tắt (pt, bpt, hpt, đk, VT, VP) và không dùng từ lóng (căn gọn, tách căn, gộp căn, bỏ căn, căn âm/căn dương, trục mẫu, mẫu hết căn). Tên màn, tên nhóm, nhãn ô cũng theo luật này.
 - Câu cần hình minh họa (màn 🖼 và mọi câu hình học, đồ thị, biểu đồ, hình khối) vẽ bằng TikZ + tkz-euclide (thầy nhắc 11/12); hình không dùng tham số.
 
 ## Khuôn một màn 7 câu (đề xuất)

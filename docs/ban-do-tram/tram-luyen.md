@@ -46,6 +46,7 @@ Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chươ
 - Câu giải trọn nhiều bước chỉ dùng khi nhẩm được (mức 3, rương); câu nặng tính toán không đưa vào trạm.
 - **Mỗi trạm chia 3 phần ngắn, khoảng 2 phút một phần**, app tự chia theo `\muc`: Phần 1 Dễ = câu `\muc{1}`, Phần 2 Vừa = câu `\muc{2}`, Phần 3 Trộn nhanh = câu `\muc{3}` + câu có tham số của phần 1–2 lấy lại (đổi số) cho đủ 10 câu.
 - Soạn mỗi trạm khoảng 10 câu `\muc{1}`, 10 câu `\muc{2}`, 3 câu `\muc{3}` (24–36 câu). App chỉ chia khi mức 1 và mức 2 đều có ít nhất 6 câu (`chiaPhan` trong `lib/latex.js`); trạm cũ 10–15 câu chạy một lượt như trước.
+- **Thuật ngữ chuẩn, không nói tắt** (thầy chốt 11/12): đề, tên màn, tên nhóm, nhãn ô dùng đúng thuật ngữ chương trình GDPT 2018, đọc một mình vẫn rõ nghĩa. Ví dụ đúng: "Biết căn bậc hai số học của $9$ là $3$. Tìm căn bậc hai còn lại của $9$." Không viết "căn" trống, "có nghĩa" (dùng *xác định*), "căn gọn", "tách/gộp/bỏ căn", "trục mẫu", hay viết tắt pt, bpt, hpt, đk. Danh sách đầy đủ: `man-nho/README.md`.
 - Rương không chia phần. Mẫu: `ngan-hang/tram-luyen/lop9/k9-b2.tex`.
 
 ## 2. Dạng câu
