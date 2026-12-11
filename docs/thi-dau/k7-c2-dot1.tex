@@ -9,14 +9,17 @@
 \man{1}{Nhận biết}
 
 \begin{ex}
-%@ a = ngaunhien(2, 8)
-%@ dieukien: a != 3
-Biết $0{,}(1)=\dfrac{1}{9}$. Số $0{,}({{a}})$ viết dưới dạng phân số tối giản là
-\choice{\True ${{ps(a, 9)}}$}
-{$\dfrac{ {{a}} }{10}$ \sai{$\dfrac{ {{a}} }{10}=0{,}{{a}}$ là số thập phân hữu hạn, còn $0{,}({{a}})$ có chữ số ${{a}}$ lặp lại mãi.}}
-{$\dfrac{ {{a}} }{99}$ \sai{$\dfrac{ {{a}} }{99}=0{,}(0{{a}})$, chu kì có hai chữ số.}}
-{${{ps(1, a)}}$ \sai{$0{,}({{a}})={{a}}\cdot 0{,}(1)$, tức là nhân với ${{a}}$, không phải lấy $1$ chia cho ${{a}}$.}}
-\loigiai{$0{,}({{a}})={{a}}\cdot 0{,}(1)={{a}}\cdot\dfrac{1}{9}={{ps(a, 9)}}$.}
+%@ t = chon(1, 2)
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ dieukien: t == 1 || a != b
+%@ P = (t == 1)*a + (t == 2)*(10*a + b)
+Biết $0{,}(1)=\dfrac{1}{9}$ và $0{,}(01)=\dfrac{1}{99}$. Số $0{,}({{P}})$ viết dưới dạng phân số tối giản là
+\choice{\Neu{t == 1} ${{ps(P, 9)}}$ \sai{Chu kì có hai chữ số, nên $0{,}({{P}})={{P}}\cdot 0{,}(01)$.}}
+{\Neu{t == 2} ${{ps(P, 99)}}$ \sai{Chu kì chỉ có một chữ số, nên $0{,}({{P}})={{P}}\cdot 0{,}(1)$.}}
+{${{ps(P, 10^t)}}$ \sai{${{ps(P, 10^t)}}$ là số thập phân hữu hạn, còn $0{,}({{P}})$ có chu kì lặp lại mãi.}}
+{${{ps(P, 10^(t+1))}}$ \sai{${{ps(P, 10^(t+1))}}$ là số thập phân hữu hạn, còn $0{,}({{P}})$ có chu kì lặp lại mãi.}}
+\loigiai{Chu kì có một chữ số thì $0{,}(a)=a\cdot 0{,}(1)=\dfrac{a}{9}$; chu kì có hai chữ số thì $0{,}(ab)=\overline{ab}\cdot 0{,}(01)=\dfrac{\overline{ab}}{99}$.}
 \end{ex}
 
 \begin{exfb}
@@ -41,13 +44,15 @@ Số đối của $-\sqrt{{{a}}}$ là
 \end{ex}
 
 \begin{ex}
-%@ a = chon(3, 5, 6, 7, 10, 11, 13)
-Giá trị của $\left(\sqrt{{{a}}}\right)^2$ là
-\choice{\True ${{a}}$}
-{${{a*a}}$ \sai{$\sqrt{ {{a}} }$ là số không âm mà bình phương bằng ${{a}}$, không phải ${{a}}^2$.}}
-{${{2*a}}$ \sai{Bình phương là nhân một số với chính nó, không phải nhân với $2$.}}
-{$\sqrt{{{a}}}$ \sai{Bình phương của $\sqrt{ {{a}} }$ là $\sqrt{ {{a}} }\cdot\sqrt{ {{a}} }$, khác $\sqrt{ {{a}} }$.}}
-\loigiai{Theo định nghĩa, $\sqrt{{{a}}}$ là số không âm có bình phương bằng ${{a}}$. Vậy $\left(\sqrt{{{a}}}\right)^2={{a}}$.}
+%@ a = chon(3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Giá trị của $\left(\sqrt{ {{a}} }\right)^2-\sqrt{ {{b}}^2}$ là
+\choice{\True ${{a-b}}$}
+{${{a*a-b}}$ \sai{$\sqrt{ {{a}} }$ là số không âm mà bình phương bằng ${{a}}$, nên $\left(\sqrt{ {{a}} }\right)^2={{a}}$, không phải ${{a}}^2$.}}
+{${{a-b*b}}$ \sai{$\sqrt{ {{b}}^2}={{b}}$, vì ${{b}}$ là số không âm có bình phương bằng ${{b}}^2$.}}
+{${{2*a-b}}$ \sai{Bình phương là nhân một số với chính nó, không phải nhân với $2$.}}
+\loigiai{Theo định nghĩa, $\sqrt{ {{a}} }$ là số không âm có bình phương bằng ${{a}}$, nên $\left(\sqrt{ {{a}} }\right)^2={{a}}$. Tương tự $\sqrt{ {{b}}^2}={{b}}$. Vậy giá trị là ${{a}}-{{b}}={{a-b}}$.}
 \end{ex}
 
 \begin{extf}
@@ -155,14 +160,17 @@ Số tự nhiên lớn nhất mà khi làm tròn đến hàng chục được ${
 \end{exfb}
 
 \begin{ex}
-%@ m = ngaunhien(2, 6)
-%@ n = ngaunhien(2, 6)
-So sánh $A=\sqrt{{{m*m}}}+\sqrt{{{n*n}}}$ và $B=\sqrt{{{m*m+n*n}}}$.
-\choice{\True $A>B$}
-{$A=B$ \sai{Căn của một tổng không bằng tổng các căn. Thử tính $A^2$ hay so ${{m+n}}$ với $\sqrt{ {{m*m+n*n}} }$.}}
-{$A<B$ \sai{$A={{m+n}}=\sqrt{ {{(m+n)*(m+n)}} }$, mà ${{(m+n)*(m+n)}}>{{m*m+n*n}}$.}}
+%@ m = ngaunhien(2, 9)
+%@ n = ngaunhien(2, 9)
+%@ s = chon(-1, 0, 1)
+%@ d = ngaunhien(1, 5)
+%@ e = 2*m*n + s*d
+So sánh $A=\sqrt{ {{m*m}} }+\sqrt{ {{n*n}} }$ và $B=\sqrt{ {{m*m+n*n+e}} }$.
+\choice{\Neu{s == -1} $A>B$ \sai{$A={{m+n}}=\sqrt{ {{(m+n)*(m+n)}} }$, so ${{(m+n)*(m+n)}}$ với ${{m*m+n*n+e}}$.}}
+{\Neu{s == 0} $A=B$ \sai{$A={{m+n}}=\sqrt{ {{(m+n)*(m+n)}} }$, mà ${{(m+n)*(m+n)}}\ne{{m*m+n*n+e}}$.}}
+{\Neu{s == 1} $A<B$ \sai{$A={{m+n}}=\sqrt{ {{(m+n)*(m+n)}} }$, so ${{(m+n)*(m+n)}}$ với ${{m*m+n*n+e}}$.}}
 {Không so sánh được \sai{Hai số thực bất kì luôn so sánh được. Viết $A$ dưới dạng căn bậc hai rồi so sánh.}}
-\loigiai{$A={{m}}+{{n}}={{m+n}}=\sqrt{{{(m+n)*(m+n)}}}$. Vì ${{(m+n)*(m+n)}}>{{m*m+n*n}}$ nên $\sqrt{{{(m+n)*(m+n)}}}>\sqrt{{{m*m+n*n}}}$, tức là $A>B$.}
+\loigiai{$A={{m}}+{{n}}={{m+n}}=\sqrt{ {{(m+n)*(m+n)}} }$. So sánh ${{(m+n)*(m+n)}}$ với ${{m*m+n*n+e}}$: số dưới căn nào lớn hơn thì căn bậc hai lớn hơn.}
 \end{ex}
 
 \begin{extf}
@@ -199,16 +207,17 @@ Biểu thức $A=|{{k}}x-{{a}}|+{{c}}$ đạt giá trị nhỏ nhất khi $x$ b�
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(4, 9)
-%@ b = ngaunhien(1, 6)
-%@ dieukien: a - b >= 2
+%@ a = ngaunhien(4, 12)
+%@ c = ngaunhien(2, 6)
+%@ s = chon(0, 1)
+%@ b = s*(a + c) + (1 - s)*(a - c)
 Tìm $x$, biết $\sqrt{x}+{{a}}={{b}}$.
 \goiy{Tính $\sqrt{x}$ trước. $\sqrt{x}$ có thể là số âm không?}
-\choice{\True Không có số $x$ nào thỏa mãn}
-{$x={{(a-b)*(a-b)}}$ \sai{Từ đề, $\sqrt{x}={{b-a}}<0$. Căn bậc hai số học không âm, nên không có $x$.}}
-{$x={{-(a-b)*(a-b)}}$ \sai{Số âm không có căn bậc hai số học. Hơn nữa $\sqrt{x}={{b-a}}$ là số âm, vô lí.}}
-{$x={{b-a}}$ \sai{${{b-a}}$ mới là giá trị tìm được của $\sqrt{x}$, mà $\sqrt{x}$ không thể âm.}}
-\loigiai{$\sqrt{x}={{b}}-{{a}}={{b-a}}<0$. Căn bậc hai số học luôn không âm, nên không có số $x$ nào thỏa mãn.}
+\choice{\Neu{s == 0} Không có số $x$ nào thỏa mãn \sai{$\sqrt{x}={{b-a}}$ là số dương, nên có $x$.}}
+{\Neu{s == 1} $x={{c*c}}$ \sai{Từ đề, $\sqrt{x}={{b-a}}<0$. Căn bậc hai số học không âm, nên không có $x$.}}
+{$x={{-c*c}}$ \sai{Số âm không có căn bậc hai số học.}}
+{$x={{b-a}}$ \sai{${{b-a}}$ mới là giá trị tìm được của $\sqrt{x}$, chưa phải $x$.}}
+\loigiai{$\sqrt{x}={{b}}-{{a}}={{b-a}}$. Căn bậc hai số học luôn không âm: nếu ${{b-a}}<0$ thì không có $x$; nếu ${{b-a}}\ge 0$ thì $x=({{b-a}})^2$.}
 \end{ex}
 
 \begin{exfb}
