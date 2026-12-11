@@ -197,16 +197,18 @@ Nếu biểu diễn dữ liệu này bằng biểu đồ hình quạt tròn thì
 \end{exfb}
 
 \begin{ex}
-%@ N = chon(20, 25, 50)
-%@ a = ngaunhien(3, 8)
-%@ b = ngaunhien(2, 7)
-%@ dieukien: a != b && N - a - b > 0 && 100*b/N != b
-Hỏi ${{N}}$ bạn về đồ uống yêu thích, có ${{a}}$ bạn chọn sữa, ${{b}}$ bạn chọn nước cam, các bạn còn lại chọn trà chanh. Bạn An vẽ biểu đồ hình quạt tròn ghi Sữa ${{100*a/N}}\%$, Nước cam ${{b}}\%$, Trà chanh ${{100*(N-a-b)/N}}\%$. Phần nào An ghi sai?
-\choice{\True Nước cam}
-{Sữa \sai{$\dfrac{ {{a}} }{ {{N}} }\cdot 100\%={{100*a/N}}\%$, An ghi đúng.}}
-{Trà chanh \sai{Có ${{N-a-b}}$ bạn chọn trà chanh, $\dfrac{ {{N-a-b}} }{ {{N}} }\cdot 100\%={{100*(N-a-b)/N}}\%$, An ghi đúng.}}
-{Không phần nào sai \sai{Cộng ba tỉ lệ An ghi được ${{100*a/N+b+100*(N-a-b)/N}}\%$, khác $100\%$.}}
-\loigiai{Nước cam có ${{b}}$ bạn nên chiếm $\dfrac{ {{b}} }{ {{N}} }\cdot 100\%={{100*b/N}}\%$. An đã ghi số bạn thay cho tỉ lệ phần trăm.}
+%@ N = chon(20, 25, 40, 50)
+%@ a = ngaunhien(2, 12)
+%@ b = ngaunhien(2, 12)
+%@ c = N - a - b
+%@ m = chon(1, 2, 3)
+%@ dieukien: a != b && c > 1 && c != a && c != b
+Hỏi ${{N}}$ bạn về đồ uống yêu thích, có ${{a}}$ bạn chọn sữa, ${{b}}$ bạn chọn nước cam, các bạn còn lại chọn trà chanh. Bạn An vẽ biểu đồ hình quạt tròn ghi Sữa ${{(m == 1)*a + (m != 1)*100*a/N}}\%$, Nước cam ${{(m == 2)*b + (m != 2)*100*b/N}}\%$, Trà chanh ${{(m == 3)*c + (m != 3)*100*c/N}}\%$. Phần nào An ghi sai?
+\choice{\Neu{m == 2} Nước cam \sai{Nước cam: $\dfrac{ {{b}} }{ {{N}} }\cdot 100\%={{100*b/N}}\%$, An ghi đúng.}}
+{\Neu{m == 1} Sữa \sai{Sữa: $\dfrac{ {{a}} }{ {{N}} }\cdot 100\%={{100*a/N}}\%$, An ghi đúng.}}
+{\Neu{m == 3} Trà chanh \sai{Có ${{c}}$ bạn chọn trà chanh, $\dfrac{ {{c}} }{ {{N}} }\cdot 100\%={{100*c/N}}\%$, An ghi đúng.}}
+{Không phần nào sai \sai{Ba tỉ lệ An ghi cộng lại khác $100\%$.}}
+\loigiai{Tính lại từng phần: Sữa $\dfrac{ {{a}} }{ {{N}} }\cdot 100\%={{100*a/N}}\%$, Nước cam $\dfrac{ {{b}} }{ {{N}} }\cdot 100\%={{100*b/N}}\%$, Trà chanh $\dfrac{ {{c}} }{ {{N}} }\cdot 100\%={{100*c/N}}\%$. Phần An ghi sai là phần ghi số bạn thay cho tỉ lệ phần trăm.}
 \end{ex}
 
 \begin{ex}
@@ -383,16 +385,17 @@ Nhận xét nào đúng?
 \end{ex}
 
 \begin{extf}
-%@ a = ngaunhien(40, 60)
-%@ d = ngaunhien(5, 9)
-%@ e = ngaunhien(12, 18)
+%@ a = ngaunhien(40, 80)
+%@ d = ngaunhien(3, 15)
+%@ e = ngaunhien(3, 15)
+%@ s3 = chon(0, 1)
 Biểu đồ đoạn thẳng biểu diễn số khách (nghìn lượt) của một khu du lịch có ba điểm ứng với năm 2021, 2022, 2023 lần lượt là ${{a}}$; ${{a+d}}$; ${{a+d-e}}$. Mỗi khẳng định sau đúng hay sai?
 \goiy{So sánh mức tăng và mức giảm của hai đoạn thẳng.}
-\choiceTF{\True Từ năm 2021 đến năm 2023, số khách giảm tất cả ${{e-d}}$ nghìn lượt.}
-{Hai đoạn thẳng dốc như nhau. \sai{Đoạn đầu tăng ${{d}}$ nghìn lượt, đoạn sau giảm ${{e}}$ nghìn lượt, nên đoạn sau dốc hơn.}}
-{\True Điểm của năm 2023 thấp hơn điểm của năm 2021.}
-{Năm 2022 là năm có số khách ít nhất. \sai{Năm 2022 có nhiều khách nhất (${{a+d}}$ nghìn lượt); ít nhất là năm 2023.}}
-\loigiai{${{a}}<{{a+d}}$ nên đoạn đầu đi lên; ${{a+d-e}}<{{a+d}}$ nên đoạn sau đi xuống. Giảm ${{e}}$ nhiều hơn tăng ${{d}}$ nên đoạn sau dốc hơn và năm 2023 (${{a+d-e}}$) thấp hơn năm 2021 (${{a}}$).}
+\choiceTF{\Neu{s3 == 1} Số khách năm 2023 ít hơn năm 2022 là ${{e + (1-s3)*d}}$ nghìn lượt. \sai{${{a+d}}-{{a+d-e}}={{e}}$ (nghìn lượt).}}
+{\Neu{e == d} Hai đoạn thẳng dốc như nhau. \sai{Đoạn đầu tăng ${{d}}$ nghìn lượt, đoạn sau giảm ${{e}}$ nghìn lượt, mức thay đổi khác nhau nên độ dốc khác nhau.}}
+{\Neu{e > d} Điểm của năm 2023 thấp hơn điểm của năm 2021. \sai{Năm 2023 có ${{a+d-e}}$ nghìn lượt, năm 2021 có ${{a}}$ nghìn lượt.}}
+{Năm 2022 là năm có số khách ít nhất. \sai{Năm 2022 có nhiều khách nhất (${{a+d}}$ nghìn lượt).}}
+\loigiai{${{a}}<{{a+d}}$ nên đoạn đầu đi lên ${{d}}$ nghìn lượt; ${{a+d-e}}<{{a+d}}$ nên đoạn sau đi xuống ${{e}}$ nghìn lượt. Mức thay đổi lớn hơn thì đoạn thẳng dốc hơn. So sánh năm 2023 (${{a+d-e}}$) với năm 2021 (${{a}}$) để biết điểm nào thấp hơn.}
 \end{extf}
 
 \begin{exfb}
