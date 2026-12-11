@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-n8bea2` · PR: (đang mở)
 - Người đang làm: Claude · Cập nhật lần cuối: 11/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Màn câu hỏi (renderQ trong `hoc-cung-cherry/client/app.js`, chung Trạm/Ôn tập/Thi đấu). CSS bố cục ở `client/tram.css` (cuối file, mục "Một tay").
@@ -15,17 +15,21 @@ Hướng làm: đề ở trên, phương án neo về nửa dưới màn (vùng 
 - Giữ chữ câu 20px, qFit (tối thiểu 30% chiều cao, tối đa 3×), bóng chat Cherry cố định trên, kiểu Thẻ kem.
 
 ## Đã xong (đã commit)
-- [ ] (chưa)
+- [x] renderQ (`client/app.js`): thẻ câu thêm lớp `qtay`, chèn `<i class="qday">` giữa đề và phương án. (Đừng dùng tên lớp `.mt`: app2.css đã có `.mt` là nhãn tròn.)
+- [x] CSS cuối `client/tram.css` (chỉ màn ≤640px): #stage flex cột, thẻ câu giãn hết chiều cao, `.qday` giãn → phương án/ô nối/Đ-S/ô điền/dòng sắp xếp neo đáy. Lề đáy `--tay = clamp(16px, 9vh, 80px)` khi không có nút dưới (trạm chấm ngay); có nút Kiểm tra/bàn phím/khay thẻ thì nhấc chúng lên `0.6 × --tay`. Bỏ 2 khoảng giãn 1:2 cũ của trạm trên điện thoại.
+- [x] qFit trừ phần giãn của `.qday` (giữ tối thiểu 12px) khi tính chỗ cho hình, nên hình vẫn co giãn như cũ.
+- [x] Ngân sách app.html: bỏ CSS chết `.tbub` (tram.css) và `.bmrow…` (lesson.css, không còn mã nào dùng) để bù phần thêm; app.html 1029344 byte (< 1006 KB).
+- [x] Ảnh trước/sau: project files `mot-tay/`.
 
 ## Đang làm dở
-- Bố cục CSS + khoảng đệm `.qday` trong renderQ, sửa qFit trừ khoảng đệm.
+- Không có.
 
 ## Việc tiếp theo
-Không có.
+Thầy thử trên điện thoại thật; nếu thấy phương án vẫn thấp/cao thì chỉnh một số `--tay` trong client/tram.css.
 
 ## Còn lại
-- [ ] Chụp ảnh trước/sau (iPhone SE 375×667, iPhone 11 414×896, Android 360×740)
-- [ ] Chạy kiểm tra (AGENTS.md mục 3) và ghi kết quả vào PR
+- [x] Chụp ảnh trước/sau (iPhone SE 375×667, iPhone 11 414×896, Android 360×740)
+- [x] npm test: 432 đạt, 0 lỗi
 
 ## File liên quan
 - `AGENTS.md`
