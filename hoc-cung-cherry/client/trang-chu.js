@@ -9,7 +9,7 @@
       Thống kê & Xác suất nằm trong mạch Đại số.
  */
 const GN_HIEN=['xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
-const GN_THE={bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt',xhang:'xh'};
+const GN_THE={bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>',
   xh:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M7 3.5h10v5.2a5 5 0 01-10 0z" fill="#fff"/><path d="M7 5H3.8v1.6A3.6 3.6 0 007.6 10.2M17 5h3.2v1.6a3.6 3.6 0 01-3.8 3.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10.6 13.4h2.8l.5 3.6h-3.8z" fill="#fff"/><rect x="7.5" y="17" width="9" height="3.6" rx="1.2" fill="#ffd23f"/><path d="M12 5.2l.8 1.6 1.7.25-1.25 1.2.3 1.7L12 9.1l-1.55.85.3-1.7L9.5 7.05l1.7-.25z" fill="#f0577d"/></svg>'};
@@ -52,6 +52,12 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
    Dữ liệu: thẻ gọn trong PLAYERS (lib/xep-hang.js danhSachHs gửi top 50 tuần theo wk_xp toàn CLB).
    Cân điểm (client/app.js recordQ, thu-thach.js ttHet): câu đúng 10, câu Thi đấu 2× điểm câu (20–60), Thử thách 3 mỗi điểm;
    một câu chỉ tính lần đúng đầu trong ngày; máy chủ chặn điểm tuần tăng nhanh hơn XP (lib/validate.js). Bảng Thi đấu riêng vẫn ở trang Thi đấu. */
+// Hai tab trong mục Xếp hạng (thầy chốt 11/12/2026): Chăm chỉ (mặc định khi bấm Xếp hạng) | Thi đấu (bảng bậc Thi đấu, client/app.js board,
+// chuyển từ trang Thi đấu sang đây). board() gọi xhTab('board') để chèn đầu trang và tab.
+function xhTab(id){const B=id==='board'?$('#boardBody'):$('#xhBody');if(!B)return;
+  if(id==='board'&&!$('#board [data-ubar]')){const u=document.createElement('div');u.className='ubar';u.dataset.ubar='';$('#board').insertBefore(u,B);ubar(u)}
+  B.insertAdjacentHTML('afterbegin',`<h2 class="tc-h">Xếp hạng</h2><div class="seg xh-tab"><button type="button" data-xt="cc" class="${id==='board'?'':'on'}">Chăm chỉ</button><button type="button" data-xt="td" class="${id==='board'?'on':''}">Thi đấu</button></div>`);
+  B.querySelectorAll('[data-xt]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;sfx.tap();if(b.dataset.xt==='cc')xepHang();else{boardT=null;board()}})}
 const XH_TOP=10,XH_QUANH=2,XH_MAX=50; // XH_MAX: máy chủ chỉ gửi top 50 tuần (lib/xep-hang.js TOP_N), dưới đó không đánh số
 function xepHang(){if(!$('#xhang')){const s=document.createElement('section');s.className='scr';s.id='xhang';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="xhBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
@@ -68,9 +74,9 @@ function xepHang(){if(!$('#xhang')){const s=document.createElement('section');s.
   // Học sinh: top 10, rồi ⋯ và 2 bạn trên, 2 bạn dưới mình; thầy: toàn bộ
   const hien=ACC.teacher?rows.map((_,i)=>i):[...new Set([...rows.slice(0,XH_TOP).map((_,i)=>i),...(hang>=0?rows.map((_,i)=>i).slice(Math.max(0,hang-XH_QUANH),hang+XH_QUANH+1):[])])],ds=[];
   hien.forEach((i,n)=>{if(n&&i>hien[n-1]+1)ds.push('<div class="xh-cach">⋯</div>');ds.push(row(rows[i],i))});
-  $('#xhBody').innerHTML=`<h2 class="tc-h">Chăm chỉ tuần</h2><p class="xh-sub">Làm gì cũng có XP. Làm mới sau ${con} ngày.</p>${the}
+  $('#xhBody').innerHTML=`<p class="xh-sub">Làm gì cũng có XP. Làm mới sau ${con} ngày.</p>${the}
     <div class="xh-ds">${rows.length?ds.join(''):'<div class="tempty">Tuần này chưa ai có điểm. Em mở màn đầu tiên nhé!</div>'}</div>`;
-  show('xhang');
+  xhTab('xhang');show('xhang');
   $$('#xhBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='xh';profile(b.dataset.p)})}
 
 /* ---------- Trang chủ dạng lưới ---------- */
