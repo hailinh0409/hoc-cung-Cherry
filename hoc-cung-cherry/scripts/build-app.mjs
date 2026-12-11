@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { gvSource, topNames, q2Nguon } from './gv-nguon.mjs';
+import { gvSource, moiNguon, topNames, q2Nguon } from './gv-nguon.mjs';
 import { hinhMauTach } from './hinh-mau-tach.mjs';
 import { mkdirSync, rmSync } from 'node:fs';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
@@ -75,6 +75,10 @@ js = must(js, '<script>\n{\n', '<script>\n(function(){\n');
 { const e = js.lastIndexOf('}\n</script>'); if (e < 0) throw new Error('Không tìm thấy cuối khối mã app'); js = js.slice(0, e) + '})();\n</script>' + js.slice(e + 11); }
 js = must(js, '@@GVV@@', createHash('sha1').update(gv).digest('hex').slice(0, 10));
 writeFileSync(new URL('../public/gv.js', import.meta.url), gv);
+// Bản mới cho học sinh (trang chủ danh sách, thanh dưới, Thử thách): public/moi.js, mọi tài khoản tải lúc đăng nhập (client/app.js loadMoi)
+const moi = transformSync(moiNguon(), { loader: 'js', target: TARGET, minifyWhitespace: true }).code;
+js = must(js, '@@MOIV@@', createHash('sha1').update(moi).digest('hex').slice(0, 10));
+writeFileSync(new URL('../public/moi.js', import.meta.url), moi);
 // Đấu 1–1 (client/dau.js + dau.css): file riêng public/dau.js, chỉ tải khi em mở Đấu 1–1 (client/app.js loadDau)
 const dauJs = R('client/dau.js'), dauCss = transformSync(R('client/dau.css'), { loader: 'css', target: TARGET, minify: true }).code;
 const dau = transformSync(dauJs + `
