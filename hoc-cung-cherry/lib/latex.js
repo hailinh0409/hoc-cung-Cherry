@@ -512,7 +512,8 @@ function parseTram(body, n, line, errors, warnings) {
     if (!luyen || ruong) err('\\mannho chỉ dùng cho trạm kĩ năng chỉ gồm câu hỏi (không dùng cho rương)');
     else if (manDem.reduce((a, b) => a + b, 0) === qs.length) { let j = 0; manDem.forEach((c, m) => { for (let x = 0; x < c; x++) qs[j++].man = m; });
       mans.forEach((m, k) => { m.n = manDem[k]; if (!m.n) err(`màn nhỏ "${m.ten}" chưa có câu nào`);
-        else if (m.n < 3 || m.n > 8) warnings.push({ line, msg: `Trạm ${n}: màn nhỏ "${m.ten}" nên có 3–8 câu, khoảng 1 phút (đang có ${m.n})` }); }); }
+        else { const cup = qs.filter(q => q.man === k).every(q => (q.muc || 1) === 3), lo = cup ? 3 : 6; // thầy chốt 11/12/2026: màn kĩ năng 7–8 câu (~1 phút)
+          if (m.n < lo || m.n > 8) warnings.push({ line, msg: `Trạm ${n}: màn nhỏ "${m.ten}" nên có ${lo}–8 câu, khoảng 1 phút (đang có ${m.n})` }); } }); }
   }
   if (luyen) {
     if (qs.some(q => q.type === 'extl')) err('trạm không dùng câu tự luận extl');
