@@ -12,9 +12,10 @@ Thầy (11/12): "Duolingo mỗi màn siêu ngắn, chắc chỉ vài giây; tron
 
 ## Quyết định đã chốt với thầy
 - Số nhỏ và đẹp, không nặng tính toán; câu lệnh ngắn gọn (11/12).
+- Không câu (màn) nào phải làm quá 10 giây (11/12).
 
 ## Đề xuất (chờ thầy chọn)
-1. Một câu một bước, khoảng 5–10 giây; cả trạm khoảng 2 phút.
+1. Một câu một bước, tối đa 10 giây (đã chốt); cả trạm khoảng 2 phút.
 2. Hệ số 1–5, nghiệm nguyên nhỏ.
 3. Đề một dòng; 2–3 phương án; sắp xếp tối đa 3 thẻ; nối tối đa 3 cặp.
 4. Câu giải trọn nhiều bước ra khỏi trạm: rương cuối bài và Kho Thi đấu.
