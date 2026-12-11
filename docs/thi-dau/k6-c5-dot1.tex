@@ -207,6 +207,10 @@ Dùng các chữ cái in hoa H, O, S, A, T (mỗi chữ được dùng nhiều l
 
 \begin{extf}
 %@ a = ngaunhien(2, 12)
+%@ s1 = chon(0, 1)
+%@ m = chon(2, 4)
+%@ g = chon(60, 90, 120)
+%@ s4 = chon(0, 1)
 Ghép hai tam giác đều cạnh ${{a}}$ cm có chung cạnh $BD$ (không chồng lên nhau) được tứ giác $ABCD$ như hình vẽ. Mỗi khẳng định sau đúng hay sai?
 \begin{tikzpicture}
 \draw[thick] (0,0)--(2.25,1.3)--(4.5,0)--(2.25,-1.3)--cycle;
@@ -217,9 +221,9 @@ Ghép hai tam giác đều cạnh ${{a}}$ cm có chung cạnh $BD$ (không chồ
 \node[below] at (2.25,-1.3) {$D$};
 \end{tikzpicture}
 \goiy{Đếm xem các cạnh của $ABCD$ bằng cạnh nào của hai tam giác đều; thử gấp theo từng đường chéo.}
-\choiceTF{\True $ABCD$ là hình thoi.}
-{\True Chu vi $ABCD$ là ${{4*a}}$ cm.}
-{$ABCD$ có $4$ trục đối xứng. \sai{Góc $BAD$ là góc của tam giác đều, không phải góc vuông, nên $ABCD$ không phải hình vuông; chỉ có $2$ trục là $AC$, $BD$.}}
-{\True $ABCD$ có tâm đối xứng.}
-\loigiai{Bốn cạnh $AB$, $BC$, $CD$, $DA$ đều là cạnh của tam giác đều nên bằng ${{a}}$ cm; $ABCD$ là hình thoi, chu vi ${{4*a}}$ cm (cạnh chung $BD$ nằm bên trong). Hình thoi này không phải hình vuông nên có đúng $2$ trục đối xứng ($AC$, $BD$) và có tâm đối xứng là giao điểm hai đường chéo.}
+\choiceTF{\Neu{s1 == 1} Chu vi $ABCD$ là ${{s1*4*a + (1-s1)*5*a}}$ cm. \sai{Chu vi chỉ gồm bốn cạnh $AB$, $BC$, $CD$, $DA$ (cạnh chung $BD$ nằm bên trong), bằng ${{4*a}}$ cm.}}
+{\Neu{m == 2} $ABCD$ có ${{m}}$ trục đối xứng. \sai{$ABCD$ là hình thoi nhưng không phải hình vuông, nên chỉ có $2$ trục là $AC$, $BD$.}}
+{\Neu{g == 60} Góc $BAD$ bằng ${{g}}^\circ$. \sai{Góc $BAD$ là góc của tam giác đều $ABD$, bằng $60^\circ$.}}
+{\Neu{s4 == 1} Đường chéo $BD$ dài ${{s4*a + (1-s4)*2*a}}$ cm. \sai{$BD$ là cạnh chung của hai tam giác đều, dài ${{a}}$ cm.}}
+\loigiai{Bốn cạnh $AB$, $BC$, $CD$, $DA$ đều là cạnh của tam giác đều nên bằng ${{a}}$ cm; $ABCD$ là hình thoi, chu vi ${{4*a}}$ cm (cạnh chung $BD$ dài ${{a}}$ cm nằm bên trong). Góc $BAD$ là góc của tam giác đều nên bằng $60^\circ$, không vuông; hình thoi này không phải hình vuông nên có đúng $2$ trục đối xứng ($AC$, $BD$).}
 \end{extf}
