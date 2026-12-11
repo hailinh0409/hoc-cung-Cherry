@@ -103,3 +103,17 @@ test('app: hồ sơ, tìm bạn tải từ máy chủ; trang Theo dõi khối t�
   // lỗi 03/12/2026: $$ bị viết thành $ nên điều kiện vẽ lại không bao giờ đúng
   assert.match(gv, /gvDu\(kh,\(\)=>\{if\(\$\$\('\.scr\.on'\)\[0\]\?\.id==='track'/);
 });
+
+// Thầy chốt 11/12/2026: bảng xếp hạng Thử thách 60 giây là top 10 CHUNG mọi khối (mỗi trò)
+test('Thử thách: máy học sinh nhận top 10 tuần của mọi khối, không chỉ khối em', async () => {
+  const sq = moSqlite(), exec = sqliteExec(sq), db = dbSqlite(sq);
+  const ds = [['a6', '6', 55], ['a7', '7', 40], ['a8', '8', 10], ['a9', '9', 70], ['me', '8', 0]];
+  for (const [id, khoi, nn] of ds) {
+    await db.from('ltt_accounts').insert({ id, role: 'student', name: id, secret_hash: 'x', khoi });
+    const data = { name: id, khoi, xp: 0, lp: 0, tier: 0, season: S, matches: 0, wk: {}, st: {}, tt: nn ? { w: W, nn, nc: 0, pq: 0 } : undefined };
+    await db.from('ltt_players').upsert({ account_id: id, data, ...cotXepHang(data) });
+  }
+  const r = await danhSachHs(exec, { id: 'me', khoi: '8' }, { day: DAY });
+  const co = r.players.filter(p => p.tt && p.tt.nn > 0).map(p => p.id).sort();
+  assert.deepEqual(co, ['a6', 'a7', 'a8', 'a9']);
+});
