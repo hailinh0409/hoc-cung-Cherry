@@ -12,6 +12,7 @@ import { cotXepHang } from './xep-hang.js';
 import { phongVaoTran, phongGiuCho, phongTraCho, phongNop } from './phong.js';
 import { lopVaoTran, lopGiuCho, lopTraCho, lopNop } from './phong-lop.js';
 import { khoKhoi, rutDon } from './rut-de.js';
+import { thamSoYeu } from './tham-so-yeu.js';
 import { ghiHoSo } from './ho-so.js';
 import { baiConThieu, KHOA_TXT } from './khoa-thi-dau.js';
 import {
@@ -110,9 +111,14 @@ export async function batDau(db, acc, body, now = Date.now()) {
   try { return await taoTran(db, acc, body, now, kind, ds, ph, id); }
   catch (e) { if (ph) await (lop ? lopTraCho(db, ph.R, acc.id, id) : phongTraCho(db, ph.R, ph.v, id)).catch(() => {}); throw e; }
 }
+// Câu em đã thấy đáp án ngoài trận đơn mùa này: làm ở phần luyện tập (P.rev, thầy chốt 08/12/2026) hoặc gặp trong Thi đấu
+// các mùa trước (P.rcu, lib/validate.js, thầy chốt 11/12/2026). Câu cố định / có tham số yếu trong đó chỉ tính XP.
+const ob = x => x && typeof x === 'object' && !Array.isArray(x);
+export const daThay = P => ({ ...(ob(P.rcu) ? P.rcu : {}), ...(ob(P.rev) ? P.rev : {}) });
 async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   if (acc.role === 'student') await dongTranCu(db, acc, now);
   const P = acc.role === 'student' ? sanitize(await hoSo(db, acc), {}, acc, now) : (body.P || {});
+  const lv = acc.role === 'student' ? daThay(P) : {};
   // Còn bài thầy giao chưa làm thì chưa được thi (thầy chốt 09/12/2026); phòng cả lớp thầy mở thì vẫn vào được
   if (acc.role === 'student' && !(ph && ph.lop) && (await baiConThieu(db, acc, P, now)).length) throw loi(KHOA_TXT);
   const tier = tierOfP(P);
@@ -131,7 +137,7 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   // Máy chủ rút đề (thầy chốt 04/12/2026, lib/rut-de.js): máy học sinh không được chọn câu. Đấu 1–1 dùng bộ câu chung của phòng.
   if (!ph) {
     const R = await khoKhoi(db, khoi);
-    ds = rutDon(R, want, acc.role === 'student' ? P.rseen : null, tlOf(P), kind === 'promo', acc.role === 'student' ? P.rev : null);
+    ds = rutDon(R, want, acc.role === 'student' ? P.rseen : null, tlOf(P), kind === 'promo', acc.role === 'student' ? lv : null);
     if (ds.length < n) throw loi('Khối này cần thêm chủ đề đã giao để mở thi đấu.');
   }
   if (ds.length !== n) throw loi('Số câu của trận không đúng.');
@@ -147,11 +153,12 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   // Câu cố định em đã làm ở phần luyện tập (P.rev: đã thấy đáp án, lời giải) cũng tính là đã gặp (thầy chốt 08/12/2026);
   // câu có tham số đã luyện vẫn tính là câu mới vì máy đổi số.
   const rs = acc.role === 'student' && P.rseen && typeof P.rseen === 'object' ? P.rseen : {};
-  const lv = acc.role === 'student' && P.rev && typeof P.rev === 'object' ? P.rev : {};
   const qs = ds.map(x => {
     const c = bai.get(x.tid)?.get(x.key);
     if (!c) throw loi('Có câu không thuộc kho Thi đấu của khối em. Em tải lại app rồi thử lại nhé.');
-    const v = rs[x.key], cu = v == null ? (!c.q.params && lv[x.key] ? { cu: 1 } : {}) : c.q.params ? { cuH: deTranh(v) } : { cu: 1 };
+    // câu có tham số yếu (đáp án không đổi theo số, ít bộ số: lib/tham-so-yeu.js, thầy chốt 11/12/2026) tính như câu cố định
+    const ts = !!c.q.params && !thamSoYeu(c.q);
+    const v = rs[x.key], cu = v == null ? (!ts && lv[x.key] ? { cu: 1 } : {}) : ts ? { cuH: deTranh(v) } : { cu: 1 };
     const lai = !ph && x.lai ? { lai: 1, ...(typeof x.of === 'string' ? { of: x.of } : {}) } : {};
     return { tid: x.tid, key: x.key, seed: getRandomValues(new Uint32Array(1))[0], level: c.level, type: c.q.type, ...cu, ...lai };
   });

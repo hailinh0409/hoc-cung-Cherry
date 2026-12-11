@@ -11,6 +11,7 @@
 import { parseBank } from './latex.js';
 import { RANK_TYPES, LAI_MOI_TRAN, docGap, hangDon } from './rank.js';
 import { CURR, ALIAS } from './chuong-trinh.js';
+import { thamSoYeu } from './tham-so-yeu.js';
 
 // Chương của một chủ đề (như chapOf trên máy): Kho Thi đấu / bài tự luận ghi thẳng mã chương; bài học ghi mã bài trên bản đồ
 export function chuongCua(khoi, t) {
@@ -30,19 +31,23 @@ export function chuongCua(khoi, t) {
   return null;
 }
 
-// Mục lục câu của một chủ đề: [[mã câu, mức 0..3, dạng, có tham số 0/1], …] — chỉ những gì cần để rút đề.
+// Mục lục câu của một chủ đề: [[mã câu, mức 0..3, dạng, tham số], …] — chỉ những gì cần để rút đề.
+// Tham số (từ 11/12/2026): 0 cố định, 2 có tham số nhưng "yếu" (đáp án không đổi theo số hoặc ít bộ số, lib/tham-so-yeu.js:
+// rút đề như câu cố định), 3 có tham số thật. Mục lục cũ ghi 1 cho mọi câu có tham số: gặp số 1 thì đọc lại bài (khoKhoi).
 // Ghi ở bảng ltt_kho (migrations/0008) để máy chủ mới khởi động không phải tải toàn văn bài; nhớ trong BO theo lần sửa.
 export function mucLuc(source) {
   const P = parseBank(source || ''), out = [];
   if (!P.errors.length) P.levels.forEach((l, i) => {
     const li = Math.min(3, Math.max(0, (Number(l.n) || i + 1) - 1));
-    l.qs.forEach(q => { if (RANK_TYPES[q.type] && q.key) out.push([q.key, li, q.type, q.params ? 1 : 0]); });
+    l.qs.forEach(q => { if (RANK_TYPES[q.type] && q.key) out.push([q.key, li, q.type, q.params ? (thamSoYeu(q) ? 2 : 3) : 0]); });
   });
   return out;
 }
 const BO = new Map(); // bộ câu đã đọc của từng chủ đề (theo lần sửa: updated_at luôn đổi khi bài đổi)
 const khoa = t => t.slug + '|' + (t.updated_at || '');
-const nap = (t, ml) => { const cau = (Array.isArray(ml) ? ml : []).map(([key, li, type, pr]) => ({ q: { key, type, params: pr ? 1 : null }, tid: t.slug, li })); BO.set(khoa(t), cau); };
+// Câu có tham số yếu (pr 2) nạp như câu cố định: đã gặp / đã luyện thì chỉ tính XP, sai thì thay câu khác cùng bài
+const nap = (t, ml) => { const cau = (Array.isArray(ml) ? ml : []).map(([key, li, type, pr]) => ({ q: { key, type, params: pr === 3 ? 1 : null }, tid: t.slug, li })); BO.set(khoa(t), cau); };
+const mlCu = r => !Array.isArray(r.cau) || r.cau.some(c => Array.isArray(c) && c[3] === 1); // mục lục trước 11/12/2026
 const cauCua = t => BO.get(khoa(t)) || [];
 export const quenKho = () => BO.clear(); // cho test: giả máy chủ mới khởi động
 
@@ -60,7 +65,7 @@ export async function khoKhoi(db, khoi) {
     const { data: ml } = await db.from('ltt_kho').select('slug,updated_at,cau').in('slug', thieu.map(t => t.slug));
     const co = new Map((ml || []).map(r => [r.slug, r]));
     const cu = [];
-    for (const t of thieu) { const r = co.get(t.slug); if (r && r.updated_at === (t.updated_at || null)) nap(t, r.cau); else cu.push(t); }
+    for (const t of thieu) { const r = co.get(t.slug); if (r && r.updated_at === (t.updated_at || null) && !mlCu(r)) nap(t, r.cau); else cu.push(t); }
     if (cu.length) {
       const { data: s, error: e2 } = await db.from('ltt_topics').select('slug,source').in('slug', cu.map(t => t.slug));
       if (e2) throw e2;
