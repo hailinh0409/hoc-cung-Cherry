@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ctTach } from '../client/ct-gia.js';
+import { ctTach, ctKhoa } from '../client/ct-gia.js';
 import { veCongThuc } from '../lib/cong-thuc.js';
 
 test('tách công thức như MathJax: $…$, $$…$$, \\(…\\), \\[…\\], \\$ là đô la thường, ngoặc nhọn cân', () => {
@@ -64,12 +64,19 @@ test('mọi công thức trong các bài trạm (lớp 6–9) máy chủ đều 
   for (const d of readdirSync(R).filter(x => x.startsWith('lop')))
     for (const f of readdirSync(new URL(d + '/', R)))
       for (const m of readFileSync(new URL(d + '/' + f, R), 'utf8').matchAll(/\$([^$]+)\$/g))
-        ds.add('I' + m[1].replace(/\{\{\{[^{}]*\}\}\}/g, '{7}').replace(/\{\{[^{}]*\}\}/g, '7').trim()); // tham số {{a}} thay bằng số mẫu
+        ds.add(ctKhoa({ tex: m[1].replace(/\{\{\{[^{}]*\}\}\}/g, '{7}').replace(/\{\{[^{}]*\}\}/g, '7').trim(), d: false })); // tham số {{a}} thay bằng số mẫu
   const khoa = [...ds], hong = [];
   for (let i = 0; i < khoa.length; i += 400) {
     const r = await veCongThuc(khoa.slice(i, i + 400));
-    for (const k of khoa.slice(i, i + 400)) if (!r.ct[k]) hong.push(k.slice(1));
+    for (const k of khoa.slice(i, i + 400)) if (!r.ct[k]) hong.push(k);
   }
   assert.ok(khoa.length > 5000, 'đủ công thức của các bài');
   assert.deepEqual(hong, [], 'công thức máy chủ không dựng được');
+});
+
+test('phân số trong dòng hiện cỡ \\dfrac (thêm \\displaystyle), công thức khác giữ nguyên', () => {
+  assert.equal(ctKhoa({ tex: '\\frac{t}{10}', d: false }), 'I\\displaystyle \\frac{t}{10}');
+  assert.equal(ctKhoa({ tex: 'x^2+1', d: false }), 'Ix^2+1');
+  assert.equal(ctKhoa({ tex: '\\tfrac12', d: false }), 'I\\tfrac12', '\\tfrac là thầy cố ý để nhỏ');
+  assert.equal(ctKhoa({ tex: '\\frac12', d: true }), 'D\\frac12', 'công thức riêng dòng vốn đã to');
 });
