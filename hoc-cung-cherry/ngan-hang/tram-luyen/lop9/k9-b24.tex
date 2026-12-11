@@ -1,0 +1,1210 @@
+% =====================================================================
+% Toán 9 · Chương VII. Tần số và tần số tương đối · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b24 · phan: thong-ke
+% =====================================================================
+\chude{Bảng tần số, tần số tương đối ghép nhóm và biểu đồ}
+
+\begin{tram}{Lập bảng tần số ghép nhóm}
+\muctieu{Xác định nhóm, đếm tần số và tính độ dài nhóm.}
+\yccd{Xác định được nhóm chứa một giá trị và lập được bảng tần số ghép nhóm.}
+\kinang{k9-b24:1}
+
+\mannho{Thuộc nhóm nào}
+\begin{ex}
+\muc{1}
+Bảng chia chiều cao học sinh theo nhóm. Bạn cao $160$ cm thuộc nhóm nào?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (7.59,0);
+\draw[gray] (0,1) -- (7.59,1);
+\draw[gray] (0,2) -- (7.59,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.65,0) -- (1.65,2);
+\draw[gray] (3.63,0) -- (3.63,2);
+\draw[gray] (5.61,0) -- (5.61,2);
+\draw[gray] (7.59,0) -- (7.59,2);
+\node at (0.82,1.5) {Nhóm};
+\node at (0.82,0.5) {Mã nhóm};
+\node at (2.64,1.5) {$[150;160)$};
+\node at (2.64,0.5) {$A$};
+\node at (4.62,1.5) {$[160;170)$};
+\node at (4.62,0.5) {$B$};
+\node at (6.60,1.5) {$[170;180)$};
+\node at (6.60,0.5) {$C$};
+\end{tikzpicture}
+\choice{\True $B$}{$A$ \sai{Đầu mút trái thuộc nhóm, còn đầu mút phải thuộc nhóm kế tiếp.}}
+\loigiai{Chiều cao $160$ cm bằng đầu mút trái của nhóm $B$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Bảng ghi chiều cao (cm). Kéo mỗi giá trị vào nhóm tương ứng.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (2.77,0);
+\draw[gray] (0,1) -- (2.77,1);
+\draw[gray] (0.00,0) -- (0.00,1);
+\draw[gray] (0.92,0) -- (0.92,1);
+\draw[gray] (1.85,0) -- (1.85,1);
+\draw[gray] (2.77,0) -- (2.77,1);
+\node at (0.46,0.5) {$140$};
+\node at (1.39,0.5) {$149$};
+\node at (2.31,0.5) {$150$};
+\end{tikzpicture}
+\nhom{$[140;150)$}{$140$}{$149$}
+\nhom{$[150;160)$}{$150$ \sai{Đầu mút trái thuộc nhóm, còn đầu mút phải thuộc nhóm kế tiếp.}}
+\loigiai{$140$ và $149$ thuộc nhóm thứ nhất. $150$ thuộc nhóm thứ hai.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(10, 12, 14)
+Bảng cho hai nhóm thời gian chạy (giây). Thời gian ${{a+2}}$ giây thuộc nhóm nào?
+$\begin{array}{l|cc}\text{Nhóm}&[{{a}};{{a+2}})&[{{a+2}};{{a+4}})\end{array}$
+\choice{\True $[{{a+2}};{{a+4}})$}{$[{{a}};{{a+2}})$ \sai{Đầu mút trái thuộc nhóm, còn đầu mút phải thuộc nhóm kế tiếp.}}
+\loigiai{Giá trị ${{a+2}}$ là đầu mút trái của nhóm $[{{a+2}};{{a+4}})$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(30, 33, 36)
+Nối mỗi khối lượng (kg) với nhóm tương ứng trong bảng.
+$\begin{array}{l|ccc}\text{Nhóm}&[{{a}};{{a+3}})&[{{a+3}};{{a+6}})&[{{a+6}};{{a+9}})\end{array}$
+\pair{${{a+4}}$}{$[{{a+3}};{{a+6}})$}
+\pair{${{a+2}}$}{$[{{a}};{{a+3}})$}
+\pair{${{a+6}}$}{$[{{a+6}};{{a+9}})$}
+\loigiai{So sánh từng khối lượng với hai đầu mút của mỗi nhóm.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(20, 25, 30)
+Bảng cho hai nhóm thời gian đọc sách (phút). Điền nhóm chứa thời gian ${{a}}$ phút. \dien{$[{{a}};{{a+5}})$}
+$\begin{array}{l|cc}\text{Nhóm}&[{{a-5}};{{a}})&[{{a}};{{a+5}})\end{array}$
+\thenhieu{$[{{a-5}};{{a}})$}
+\loigiai{${{a}}$ là đầu mút trái của $[{{a}};{{a+5}})$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 8, 12)
+Bảng cho hai nhóm quãng đường (km). Chạm vào dòng xếp sai một quãng đường.
+$\begin{array}{l|cc}\text{Nhóm}&[{{a}};{{a+4}})&[{{a+4}};{{a+8}})\end{array}$
+\dong{${{a+1}}$ thuộc $[{{a}};{{a+4}})$.}
+\dongsai{${{a+4}}$ thuộc $[{{a}};{{a+4}})$.}{Đầu mút trái thuộc nhóm, còn đầu mút phải thuộc nhóm kế tiếp.}
+\dong{${{a+7}}$ thuộc $[{{a+4}};{{a+8}})$.}
+\loigiai{${{a+4}}$ thuộc nhóm $[{{a+4}};{{a+8}})$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Bảng chia nhiệt độ theo nhóm. Nhiệt độ $19{,}5$ °C thuộc nhóm nào?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.53,0);
+\draw[gray] (0,1) -- (6.53,1);
+\draw[gray] (0,2) -- (6.53,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.65,0) -- (1.65,2);
+\draw[gray] (3.28,0) -- (3.28,2);
+\draw[gray] (4.91,0) -- (4.91,2);
+\draw[gray] (6.53,0) -- (6.53,2);
+\node at (0.82,1.5) {Nhóm};
+\node at (0.82,0.5) {Mã nhóm};
+\node at (2.46,1.5) {$[14;16)$};
+\node at (2.46,0.5) {$A$};
+\node at (4.09,1.5) {$[16;18)$};
+\node at (4.09,0.5) {$B$};
+\node at (5.72,1.5) {$[18;20)$};
+\node at (5.72,0.5) {$C$};
+\end{tikzpicture}
+\choice{\True $C$}{$B$ \sai{Giá trị lớn hơn đầu mút phải của nhóm $B$.}}{$A$ \sai{Hãy so sánh nhiệt độ với hai đầu mút của nhóm $A$.}}
+\loigiai{$18\le 19{,}5<20$ nên nhiệt độ đó thuộc nhóm $C$.}
+\end{ex}
+
+\mannho{Đếm trong nhóm}
+\begin{exfb}
+\muc{1}
+Bảng ghi thời gian chờ (phút). Có bao nhiêu giá trị thuộc nhóm $[5;7)$?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (3.45,0);
+\draw[gray] (0,1) -- (3.45,1);
+\draw[gray] (0,2) -- (3.45,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (0.69,0) -- (0.69,2);
+\draw[gray] (1.38,0) -- (1.38,2);
+\draw[gray] (2.07,0) -- (2.07,2);
+\draw[gray] (2.76,0) -- (2.76,2);
+\draw[gray] (3.45,0) -- (3.45,2);
+\node at (0.34,1.5) {$4$};
+\node at (0.34,0.5) {$5$};
+\node at (1.04,1.5) {$5$};
+\node at (1.04,0.5) {$3$};
+\node at (1.73,1.5) {$7$};
+\node at (1.73,0.5) {$7$};
+\node at (2.42,1.5) {$6$};
+\node at (2.42,0.5) {$8$};
+\node at (3.11,1.5) {$8$};
+\node at (3.11,0.5) {$9$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{5}{Tần số đếm số giá trị thuộc nhóm. Đầu mút phải không thuộc nhóm.}
+\loigiai{Các giá trị thuộc nhóm là $5,\ 6,\ 5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Bảng ghi số quả mỗi bạn hái. Điền tần số của nhóm $[8;10)$. \dien{$2$}
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (3.74,0);
+\draw[gray] (0,1) -- (3.74,1);
+\draw[gray] (0,2) -- (3.74,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (0.75,0) -- (0.75,2);
+\draw[gray] (1.50,0) -- (1.50,2);
+\draw[gray] (2.24,0) -- (2.24,2);
+\draw[gray] (2.99,0) -- (2.99,2);
+\draw[gray] (3.74,0) -- (3.74,2);
+\node at (0.37,1.5) {$10$};
+\node at (0.37,0.5) {$10$};
+\node at (1.12,1.5) {$8$};
+\node at (1.12,0.5) {$11$};
+\node at (1.87,1.5) {$12$};
+\node at (1.87,0.5) {$6$};
+\node at (2.62,1.5) {$9$};
+\node at (2.62,0.5) {$7$};
+\node at (3.37,1.5) {$7$};
+\node at (3.37,0.5) {$12$};
+\end{tikzpicture}
+\thenhieu{$4$}{$8$}
+\loigiai{Chỉ hai giá trị $8$ và $9$ thuộc nhóm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(10, 14, 18)
+Bảng ghi số trang mỗi bạn đọc. Tần số của nhóm $[{{a}};{{a+4}})$ bằng bao nhiêu?
+$\begin{array}{l|cccccc}\text{Số trang}&{{a}}&{{a+4}}&{{a+2}}&{{a+3}}&{{a-1}}&{{a+1}}\end{array}$
+\choice{\True $4$}{$5$ \sai{Tần số đếm số giá trị thuộc nhóm. Đầu mút phải không thuộc nhóm.}}
+\loigiai{Trong nhóm có các giá trị ${{a}},\ {{a+2}},\ {{a+3}},\ {{a+1}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 8)
+%@ b = chon(0, 1)
+Bảng ghi số phút khởi động. Tần số của nhóm $[{{a}};{{a+2}})$ bằng bao nhiêu?
+$\begin{array}{l|ccccc}\text{Số phút}&{{a+2}}&{{a-1}}&{{a-1+2*b}}&{{a+3}}&{{a+4}}\end{array}$
+\shortans{{{b}}}
+\saithuong{{{1+b}}}{Tần số đếm số giá trị thuộc nhóm. Đầu mút phải không thuộc nhóm.}
+\loigiai{Chỉ ô thứ ba có thể thuộc nhóm. So sánh giá trị ở ô đó với hai đầu mút được tần số ${{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(10, 15, 20)
+%@ b = chon(0, 1)
+Bảng ghi số phút đi bộ. Tần số của nhóm $[{{a}};{{a+4}})$ bằng bao nhiêu?
+$\begin{array}{l|cccccc}\text{Số phút}&{{a+1}}&{{a+4}}&{{a}}&{{a+2}}&{{a+1}}&{{a+3}}\\\hline &{{a+5}}&{{a+5-2*b}}&{{a-1}}&{{a-2}}&{{a+5}}&{{a+6}}\end{array}$
+\shortans{{{5+b}}}
+\saithuong{{{6+b}}}{Tần số đếm số giá trị thuộc nhóm. Đầu mút phải không thuộc nhóm.}
+\loigiai{Hàng trên có năm giá trị thuộc nhóm. Ở hàng dưới, chỉ ô thứ hai có thể thuộc nhóm. Tần số là ${{5+b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Bảng ghi số vở mỗi bạn mang. Chạm vào dòng đếm sai.
+$\begin{array}{l|cccc}\text{Số vở}&{{a}}&{{a+2}}&{{a+1}}&{{a+3}}\\\hline &{{a+2}}&{{a}}&{{a+1}}&{{a+5}}\end{array}$
+\dong{Tần số của nhóm $[{{a+3}};{{a+6}})$ là $2$.}
+\dong{Tần số của nhóm $[{{a+6}};{{a+9}})$ là $0$.}
+\dongsai{Tần số của nhóm $[{{a}};{{a+3}})$ là $7$.}{Loại giá trị bằng đầu mút phải trước khi đếm.}
+\loigiai{Có $6$ ô thuộc nhóm $[{{a}};{{a+3}})$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Bảng ghi số điểm mỗi bạn nhận được trong một trò chơi. Tần số của nhóm $[6;9)$ bằng bao nhiêu?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (3.68,0);
+\draw[gray] (0,1) -- (3.68,1);
+\draw[gray] (0,2) -- (3.68,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (0.69,0) -- (0.69,2);
+\draw[gray] (1.44,0) -- (1.44,2);
+\draw[gray] (2.19,0) -- (2.19,2);
+\draw[gray] (2.93,0) -- (2.93,2);
+\draw[gray] (3.68,0) -- (3.68,2);
+\node at (0.34,1.5) {$6$};
+\node at (0.34,0.5) {$6$};
+\node at (1.06,1.5) {$7$};
+\node at (1.06,0.5) {$5$};
+\node at (1.81,1.5) {$8$};
+\node at (1.81,0.5) {$8$};
+\node at (2.56,1.5) {$9$};
+\node at (2.56,0.5) {$10$};
+\node at (3.31,1.5) {$7$};
+\node at (3.31,0.5) {$6$};
+\end{tikzpicture}
+\shortans{7}
+\saithuong{8}{Tần số đếm số giá trị thuộc nhóm. Đầu mút phải không thuộc nhóm.}
+\loigiai{Có $7$ giá trị từ $6$ đến dưới $9$.}
+\end{exfb}
+
+\mannho{Độ dài nhóm}
+\begin{exfb}
+\muc{2}
+Các nhóm thời gian đọc sách (phút) được ghi trong bảng. Nhóm $[40;50)$ có độ dài bao nhiêu phút?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (5.98,0);
+\draw[gray] (0,1) -- (5.98,1);
+\draw[gray] (0.00,0) -- (0.00,1);
+\draw[gray] (1.10,0) -- (1.10,1);
+\draw[gray] (2.73,0) -- (2.73,1);
+\draw[gray] (4.36,0) -- (4.36,1);
+\draw[gray] (5.98,0) -- (5.98,1);
+\node at (0.55,0.5) {Nhóm};
+\node at (1.91,0.5) {$[30;40)$};
+\node at (3.54,0.5) {$[40;50)$};
+\node at (5.17,0.5) {$[50;60)$};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{50}{Lấy đầu mút phải trừ đầu mút trái.}
+\loigiai{$50-40=10$ phút.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Bảng chia khối lượng theo nhóm (kg). Nhóm $[35;40)$ có độ dài bao nhiêu kilôgam?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (5.98,0);
+\draw[gray] (0,1) -- (5.98,1);
+\draw[gray] (0.00,0) -- (0.00,1);
+\draw[gray] (1.10,0) -- (1.10,1);
+\draw[gray] (2.73,0) -- (2.73,1);
+\draw[gray] (4.36,0) -- (4.36,1);
+\draw[gray] (5.98,0) -- (5.98,1);
+\node at (0.55,0.5) {Nhóm};
+\node at (1.91,0.5) {$[30;35)$};
+\node at (3.54,0.5) {$[35;40)$};
+\node at (5.17,0.5) {$[40;45)$};
+\end{tikzpicture}
+\choice{\True $5$}{$6$ \sai{Độ dài nhóm là hiệu hai đầu mút. Đếm số nguyên ở cả hai đầu mút cho kết quả khác.}}
+\loigiai{$40-35=5$ kg.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Bảng chia thời gian theo nhóm (phút). Điền độ dài của nhóm đầu tiên. \dien{${{a}}$}
+$\begin{array}{l|cc}\text{Nhóm}&[10;{{10+a}})&[{{10+a}};{{10+2*a}})\end{array}$
+\thenhieu{${{a+1}}$}{${{10+a}}$}
+\loigiai{${{10+a}}-10={{a}}$ phút.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6, 7, 8)
+Bảng chia khối lượng theo nhóm (kg). Nhóm cuối cùng dài bao nhiêu kilôgam?
+$\begin{array}{l|cc}\text{Nhóm}&[20;{{20+a}})&[{{20+a}};{{20+2*a}})\end{array}$
+\shortans{{{a}}}
+\saithuong{{{a+1}}}{Lấy đầu mút phải trừ đầu mút trái.}
+\loigiai{${{20+2*a}}-{{20+a}}={{a}}$ kg.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(12, 14, 16)
+Bảng cho nhóm thời gian (phút) của hai mẫu khác nhau. Nối mỗi mẫu với độ dài nhóm.
+$\begin{array}{l|cc}\text{Mẫu}&A&B\\\hline \text{Nhóm}&[10;{{10+a}})&[20;{{24+a}})\end{array}$
+\pair{Mẫu A}{${{a}}$ phút}
+\pair{Mẫu B}{${{a+4}}$ phút}
+\loigiai{Lấy đầu mút phải trừ đầu mút trái ở từng mẫu.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(15, 17, 19)
+Bảng cho các nhóm độ dài (cm). Chạm vào dòng tính sai độ dài của nhóm đầu tiên.
+$\begin{array}{l|cc}\text{Nhóm}&[30;{{30+a}})&[{{30+a}};{{30+2*a}})\end{array}$
+\dong{$30$ là đầu mút trái.}
+\dong{${{30+a}}$ là đầu mút phải.}
+\dongsai{${{30+a}}+30={{60+a}}$ cm là độ dài nhóm.}{Lấy đầu mút phải trừ đầu mút trái.}
+\loigiai{Nhóm đầu tiên dài ${{a}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Bảng chia chiều cao theo nhóm (cm). Nhóm $[145;160)$ có độ dài bao nhiêu xentimét?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (7.04,0);
+\draw[gray] (0,1) -- (7.04,1);
+\draw[gray] (0.00,0) -- (0.00,1);
+\draw[gray] (1.10,0) -- (1.10,1);
+\draw[gray] (3.08,0) -- (3.08,1);
+\draw[gray] (5.06,0) -- (5.06,1);
+\draw[gray] (7.04,0) -- (7.04,1);
+\node at (0.55,0.5) {Nhóm};
+\node at (2.09,0.5) {$[130;145)$};
+\node at (4.07,0.5) {$[145;160)$};
+\node at (6.05,0.5) {$[160;175)$};
+\end{tikzpicture}
+\shortans{15}
+\saithuong{16}{Lấy đầu mút phải trừ đầu mút trái.}
+\loigiai{$160-145=15$ cm.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Lập bảng tần số tương đối ghép nhóm}
+\muctieu{Tính tần số tương đối, điền bảng và phát hiện cách tính sai.}
+\yccd{Lập được bảng tần số tương đối ghép nhóm từ bảng tần số ghép nhóm.}
+\kinang{k9-b24:2}
+
+\mannho{Tính phần trăm}
+\begin{exfb}
+\muc{1}
+Bảng cho thời gian đọc sách của $40$ bạn. Nhóm $[10;20)$ chiếm bao nhiêu phần trăm? Nhập số phần trăm.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.53,0);
+\draw[gray] (0,1) -- (6.53,1);
+\draw[gray] (0,2) -- (6.53,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.65,0) -- (1.65,2);
+\draw[gray] (3.28,0) -- (3.28,2);
+\draw[gray] (4.91,0) -- (4.91,2);
+\draw[gray] (6.53,0) -- (6.53,2);
+\node at (0.82,1.5) {Số phút};
+\node at (0.82,0.5) {Tần số};
+\node at (2.46,1.5) {$[10;20)$};
+\node at (2.46,0.5) {$8$};
+\node at (4.09,1.5) {$[20;30)$};
+\node at (4.09,0.5) {$14$};
+\node at (5.72,1.5) {$[30;40)$};
+\node at (5.72,0.5) {$18$};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{8}{Chia tần số của nhóm cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}
+\loigiai{$8/40$ bằng $20\%$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Bảng cho khối lượng của $20$ kiện hàng. Tần số tương đối của nhóm $[5;10)$ bằng bao nhiêu?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (7.92,0);
+\draw[gray] (0,1) -- (7.92,1);
+\draw[gray] (0,2) -- (7.92,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (3.04,0) -- (3.04,2);
+\draw[gray] (4.66,0) -- (4.66,2);
+\draw[gray] (6.29,0) -- (6.29,2);
+\draw[gray] (7.92,0) -- (7.92,2);
+\node at (1.52,1.5) {Khối lượng (kg)};
+\node at (1.52,0.5) {Tần số};
+\node at (3.85,1.5) {$[0;5)$};
+\node at (3.85,0.5) {$4$};
+\node at (5.48,1.5) {$[5;10)$};
+\node at (5.48,0.5) {$7$};
+\node at (7.11,1.5) {$[10;15)$};
+\node at (7.11,0.5) {$9$};
+\end{tikzpicture}
+\choice{\True $35\%$}{$7\%$ \sai{Chia tần số của nhóm cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}}{$45\%$ \sai{Hãy đọc tần số ở cột của nhóm được hỏi.}}
+\loigiai{$7/20$ bằng $35\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 6)
+Bảng ghi quãng đường đi bộ của $10$ bạn. Điền tần số tương đối của nhóm $[0;5)$. \dien{${{10*a}}\%$}
+$\begin{array}{l|cc}\text{Số km}&[0;5)&[5;10)\\\hline \text{Tần số}&{{a}}&{{10-a}}\end{array}$
+\thenhieu{${{a}}\%$}{${{10*(10-a)}}\%$}
+\loigiai{${{a}}/10$ bằng ${{10*a}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 7)
+Bảng ghi tuổi của $50$ cây. Nhóm $[10;15)$ chiếm bao nhiêu phần trăm? Nhập số phần trăm.
+$\begin{array}{l|ccc}\text{Số năm}&[0;5)&[5;10)&[10;15)\\\hline \text{Tần số}&18&{{32-a}}&{{a}}\end{array}$
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Chia tần số của nhóm cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}
+\loigiai{${{a}}/50$ bằng ${{2*a}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 6, 7)
+Bảng ghi thời gian của ba nhóm trong mẫu $25$ giá trị. Nối hai nhóm đầu với tần số tương đối.
+$\begin{array}{l|ccc}\text{Số phút}&[10;20)&[20;30)&[30;40)\\\hline \text{Tần số}&{{a}}&{{a+3}}&{{22-2*a}}\end{array}$
+\pair{$[10;20)$}{${{4*a}}\%$}
+\pair{$[20;30)$}{${{4*(a+3)}}\%$}
+\loigiai{Chia tần số của từng nhóm cho $25$ rồi đổi sang phần trăm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(9, 11, 13)
+Bảng ghi số phút di chuyển của $20$ bạn. Nhóm $[30;40)$ chiếm bao nhiêu phần trăm? Nhập số phần trăm.
+$\begin{array}{l|ccc}\text{Số phút}&[10;20)&[20;30)&[30;40)\\\hline \text{Tần số}&4&{{16-a}}&{{a}}\end{array}$
+\shortans{{{5*a}}}
+\saithuong{{{a}}}{Chia tần số của nhóm cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}
+\loigiai{${{a}}/20$ bằng ${{5*a}}\%$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Bảng ghi thời gian tập của $40$ bạn. Nhóm $[20;30)$ chiếm bao nhiêu phần trăm? Nhập số phần trăm.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.53,0);
+\draw[gray] (0,1) -- (6.53,1);
+\draw[gray] (0,2) -- (6.53,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.65,0) -- (1.65,2);
+\draw[gray] (3.28,0) -- (3.28,2);
+\draw[gray] (4.91,0) -- (4.91,2);
+\draw[gray] (6.53,0) -- (6.53,2);
+\node at (0.82,1.5) {Số phút};
+\node at (0.82,0.5) {Tần số};
+\node at (2.46,1.5) {$[10;20)$};
+\node at (2.46,0.5) {$4$};
+\node at (4.09,1.5) {$[20;30)$};
+\node at (4.09,0.5) {$30$};
+\node at (5.72,1.5) {$[30;40)$};
+\node at (5.72,0.5) {$6$};
+\end{tikzpicture}
+\shortans{75}
+\saithuong{30}{Chia tần số của nhóm cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}
+\loigiai{$30/40$ bằng $75\%$.}
+\end{exfb}
+
+\mannho{Điền bảng}
+\begin{exdien}
+\muc{1}
+Điền tần số tương đối còn thiếu trong bảng của mẫu $20$ giá trị. \dien{$35\%$}
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.86,0);
+\draw[gray] (0,1) -- (6.86,1);
+\draw[gray] (0,2) -- (6.86,2);
+\draw[gray] (0,3) -- (6.86,3);
+\draw[gray] (0.00,0) -- (0.00,3);
+\draw[gray] (1.98,0) -- (1.98,3);
+\draw[gray] (3.61,0) -- (3.61,3);
+\draw[gray] (5.24,0) -- (5.24,3);
+\draw[gray] (6.86,0) -- (6.86,3);
+\node at (0.99,2.5) {Số phút};
+\node at (0.99,1.5) {Tần số};
+\node at (0.99,0.5) {Phần trăm};
+\node at (2.79,2.5) {$[10;20)$};
+\node at (2.79,1.5) {$2$};
+\node at (2.79,0.5) {$10\%$};
+\node at (4.42,2.5) {$[20;30)$};
+\node at (4.42,1.5) {$7$};
+\node at (4.42,0.5) {$?$};
+\node at (6.05,2.5) {$[30;40)$};
+\node at (6.05,1.5) {$11$};
+\node at (6.05,0.5) {$55\%$};
+\end{tikzpicture}
+\thenhieu{$7\%$}{$65\%$}
+\loigiai{$7/20$ bằng $35\%$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+Điền hai tần số tương đối còn thiếu. Ghi số phần trăm, ví dụ ghi $25$ cho $25\%$.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.86,0);
+\draw[gray] (0,1) -- (6.86,1);
+\draw[gray] (0,2) -- (6.86,2);
+\draw[gray] (0,3) -- (6.86,3);
+\draw[gray] (0.00,0) -- (0.00,3);
+\draw[gray] (1.98,0) -- (1.98,3);
+\draw[gray] (3.61,0) -- (3.61,3);
+\draw[gray] (5.24,0) -- (5.24,3);
+\draw[gray] (6.86,0) -- (6.86,3);
+\node at (0.99,2.5) {Số năm};
+\node at (0.99,1.5) {Tần số};
+\node at (0.99,0.5) {Phần trăm};
+\node at (2.79,2.5) {$[0;5)$};
+\node at (2.79,1.5) {$2$};
+\node at (2.79,0.5) {$?$};
+\node at (4.42,2.5) {$[5;10)$};
+\node at (4.42,1.5) {$5$};
+\node at (4.42,0.5) {$25\%$};
+\node at (6.05,2.5) {$[10;15)$};
+\node at (6.05,1.5) {$13$};
+\node at (6.05,0.5) {$?$};
+\end{tikzpicture}
+\oso{$[0;5)$}{10}
+\oso{$[10;15)$}{65}
+\loigiai{$2/20$ bằng $10\%$ và $13/20$ bằng $65\%$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(9, 11, 13)
+Điền hai tần số tương đối còn thiếu của mẫu $50$ giá trị. Ghi số phần trăm, ví dụ ghi $25$ cho $25\%$.
+$\begin{array}{l|ccc}\text{Số phút}&[10;20)&[20;30)&[30;40)\\\hline \text{Tần số}&{{a}}&{{a+4}}&{{46-2*a}}\\\text{Phần trăm}&?&?&{{2*(46-2*a)}}\%\end{array}$
+\oso{$[10;20)$}{{{2*a}}}
+\oso{$[20;30)$}{{{2*(a+4)}}}
+\loigiai{Mỗi giá trị trong mẫu $50$ giá trị ứng với $2\%$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Điền tần số tương đối còn thiếu trong bảng của mẫu $10$ giá trị. \dien{${{10*a}}\%$}
+$\begin{array}{l|ccc}\text{Số km}&[0;5)&[5;10)&[10;15)\\\hline \text{Tần số}&{{a}}&{{9-a}}&1\\\text{Phần trăm}&?&{{90-10*a}}\%&10\%\end{array}$
+\thenhieu{${{a}}\%$}{${{90-10*a}}\%$}
+\loigiai{${{a}}/10$ bằng ${{10*a}}\%$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Điền hai tần số tương đối còn thiếu của mẫu $25$ giá trị. Ghi số phần trăm, ví dụ ghi $25$ cho $25\%$.
+$\begin{array}{l|ccc}\text{Số năm}&[0;5)&[5;10)&[10;15)\\\hline \text{Tần số}&11&{{a}}&{{14-a}}\\\text{Phần trăm}&44\%&?&?\end{array}$
+\oso{$[5;10)$}{{{4*a}}}
+\oso{$[10;15)$}{{{4*(14-a)}}}
+\loigiai{Mỗi giá trị trong mẫu $25$ giá trị ứng với $4\%$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Bảng cho tần số tương đối của các nhóm tuổi. Ô còn thiếu là bao nhiêu phần trăm? Nhập số phần trăm.
+$\begin{array}{l|ccc}\text{Tuổi}&[10;20)&[20;30)&[30;40)\\\hline \text{Phần trăm}&{{a}}\%&25\%&?\end{array}$
+\shortans{{{75-a}}}
+\saithuong{{{a+25}}}{Tổng tần số tương đối của tất cả các nhóm bằng $100\%$.}
+\loigiai{$100\%$ trừ ${{a}}\%$ và $25\%$ còn ${{75-a}}\%$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Bảng tần số tương đối ghép nhóm còn thiếu một ô. Điền ô đó.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.86,0);
+\draw[gray] (0,1) -- (6.86,1);
+\draw[gray] (0,2) -- (6.86,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.98,0) -- (1.98,2);
+\draw[gray] (3.61,0) -- (3.61,2);
+\draw[gray] (5.24,0) -- (5.24,2);
+\draw[gray] (6.86,0) -- (6.86,2);
+\node at (0.99,1.5) {Số phút};
+\node at (0.99,0.5) {Phần trăm};
+\node at (2.79,1.5) {$[10;20)$};
+\node at (2.79,0.5) {$15\%$};
+\node at (4.42,1.5) {$[20;30)$};
+\node at (4.42,0.5) {$?$};
+\node at (6.05,1.5) {$[30;40)$};
+\node at (6.05,0.5) {$40\%$};
+\end{tikzpicture}
+\choice{\True $45\%$}{$55\%$ \sai{Tổng hai ô đã biết là phần đã có. Hãy lấy cả mẫu trừ đi phần đó.}}
+\loigiai{$100\%$ trừ $15\%$ và $40\%$ còn $45\%$.}
+\end{ex}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Bảng ghi thời gian đọc sách của $20$ bạn. Chạm vào dòng sai khi tính tần số tương đối của nhóm $[10;20)$.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.53,0);
+\draw[gray] (0,1) -- (6.53,1);
+\draw[gray] (0,2) -- (6.53,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.65,0) -- (1.65,2);
+\draw[gray] (3.28,0) -- (3.28,2);
+\draw[gray] (4.91,0) -- (4.91,2);
+\draw[gray] (6.53,0) -- (6.53,2);
+\node at (0.82,1.5) {Số phút};
+\node at (0.82,0.5) {Tần số};
+\node at (2.46,1.5) {$[10;20)$};
+\node at (2.46,0.5) {$6$};
+\node at (4.09,1.5) {$[20;30)$};
+\node at (4.09,0.5) {$8$};
+\node at (5.72,1.5) {$[30;40)$};
+\node at (5.72,0.5) {$6$};
+\end{tikzpicture}
+\dong{Tần số của nhóm được hỏi là $6$.}
+\dong{Cỡ mẫu bằng $20$.}
+\dongsai{Chia $6$ cho $3$ để tính tần số tương đối.}{Cần chia cho cỡ mẫu, tức tổng tần số của tất cả các nhóm.}
+\loigiai{$6/20$ bằng $30\%$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Bảng ghi tần số tương đối của tất cả các nhóm chiều cao. Dòng nào nêu đúng lỗi của bảng?
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (8.80,0);
+\draw[gray] (0,1) -- (8.80,1);
+\draw[gray] (0,2) -- (8.80,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (2.86,0) -- (2.86,2);
+\draw[gray] (4.84,0) -- (4.84,2);
+\draw[gray] (6.82,0) -- (6.82,2);
+\draw[gray] (8.80,0) -- (8.80,2);
+\node at (1.43,1.5) {Chiều cao (cm)};
+\node at (1.43,0.5) {Phần trăm};
+\node at (3.85,1.5) {$[140;150)$};
+\node at (3.85,0.5) {$20\%$};
+\node at (5.83,1.5) {$[150;160)$};
+\node at (5.83,0.5) {$35\%$};
+\node at (7.81,1.5) {$[160;170)$};
+\node at (7.81,0.5) {$50\%$};
+\end{tikzpicture}
+\choice{\True Tổng tần số tương đối vượt $100\%$.}{Một nhóm có tần số tương đối dưới $50\%$. \sai{Một nhóm có thể chiếm ít hơn nửa mẫu.}}
+\loigiai{$20+35+50=105$ nên tổng vượt $100\%$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 8, 9)
+Bảng ghi tuổi của $25$ cây. Chạm vào dòng sai khi tính tần số tương đối của nhóm $[5;10)$.
+$\begin{array}{l|ccc}\text{Số năm}&[0;5)&[5;10)&[10;15)\\\hline \text{Tần số}&5&{{a}}&{{20-a}}\end{array}$
+\dongsai{$3$ là mẫu số của tỉ số cần tính.}{Cần chia cho cỡ mẫu, tức tổng tần số của tất cả các nhóm.}
+\dong{Tần số của nhóm được hỏi là ${{a}}$.}
+\dong{Phải viết kết quả dưới dạng phần trăm.}
+\loigiai{${{a}}/25$ bằng ${{4*a}}\%$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(13, 17, 21)
+Bảng ghi thời gian đi bộ của $50$ bạn. Để tính tần số tương đối của nhóm $[20;30)$, lấy tần số chia cho số nào? \dien{$50$}
+$\begin{array}{l|ccc}\text{Số phút}&[10;20)&[20;30)&[30;40)\\\hline \text{Tần số}&12&{{a}}&{{38-a}}\end{array}$
+\thenhieu{$3$}{${{a}}$}
+\loigiai{Chia tần số của nhóm cho cỡ mẫu là $50$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(8, 10, 12)
+Bảng ghi thời gian tập của $40$ bạn. Chạm vào dòng sai khi tính tần số tương đối của nhóm $[30;40)$.
+$\begin{array}{l|ccc}\text{Số phút}&[10;20)&[20;30)&[30;40)\\\hline \text{Tần số}&{{36-2*a}}&{{a+4}}&{{a}}\end{array}$
+\dong{Cỡ mẫu bằng $40$.}
+\dongsai{Tử số của tỉ số cần tính là ${{a+4}}$.}{Hãy lấy tần số ở cột của nhóm được hỏi.}
+\dong{Tỉ số cần tính có mẫu số là cỡ mẫu.}
+\loigiai{${{a}}/40$ bằng ${{5*a/2}}\%$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(20, 25, 50)
+Bảng ghi thời gian chờ của ${{a}}$ người. Chạm vào dòng sai khi tính tần số tương đối của nhóm $[0;5)$.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Tần số}&5&7&{{a-12}}\end{array}$
+\dong{Tần số của nhóm được hỏi là $5$.}
+\dongsai{Tần số tương đối của nhóm là $5\%$.}{Chia tần số của nhóm cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}
+\dong{Cỡ mẫu bằng tổng các tần số.}
+\loigiai{$5/{{a}}$ bằng ${{500/a}}\%$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Bảng ghi tần số tương đối của tất cả các nhóm quãng đường. Chạm vào dòng sai.
+\begin{tikzpicture}[x=1cm,y=.54cm, every node/.style={font=\small}]
+\draw[gray] (0,0) -- (6.86,0);
+\draw[gray] (0,1) -- (6.86,1);
+\draw[gray] (0,2) -- (6.86,2);
+\draw[gray] (0.00,0) -- (0.00,2);
+\draw[gray] (1.98,0) -- (1.98,2);
+\draw[gray] (3.61,0) -- (3.61,2);
+\draw[gray] (5.24,0) -- (5.24,2);
+\draw[gray] (6.86,0) -- (6.86,2);
+\node at (0.99,1.5) {Số km};
+\node at (0.99,0.5) {Phần trăm};
+\node at (2.79,1.5) {$[0;5)$};
+\node at (2.79,0.5) {$15\%$};
+\node at (4.42,1.5) {$[5;10)$};
+\node at (4.42,0.5) {$25\%$};
+\node at (6.05,1.5) {$[10;15)$};
+\node at (6.05,0.5) {$50\%$};
+\end{tikzpicture}
+\dongsai{Chỉ cần tổng tần số tương đối nhỏ hơn $100\%$.}{Các nhóm bao phủ cả mẫu nên tổng phải bằng một trăm phần trăm.}
+\dong{Nhóm $[5;10)$ chiếm một phần tư mẫu.}
+\dong{Nhóm $[0;5)$ có tần số tương đối nhỏ nhất.}
+\loigiai{Tổng trong bảng mới bằng $90\%$.}
+\end{exloi}
+\end{tram}
+
+\begin{tram}{Vẽ và đọc biểu đồ ghép nhóm}
+\muctieu{Xác định chiều cao cột, đọc biểu đồ và nhận xét tần số tương đối theo nhóm.}
+\yccd{Vẽ được biểu đồ tần số tương đối ghép nhóm dạng cột và đọc được thông tin từ biểu đồ ghép nhóm.}
+\kinang{k9-b24:3}
+
+\mannho{Đọc cột}
+\begin{exfb}
+\muc{1}
+Biểu đồ ghi quãng đường (m) trong một bài tập. Nhóm $[60;70)$ chiếm bao nhiêu phần trăm? Nhập số phần trăm.
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$50$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,2);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,3);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,5);
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[50;60)$};
+\node[below] at (1.5,0) {$[60;70)$};
+\node[below] at (2.5,0) {$[70;80)$};
+\end{tikzpicture}
+\shortans{30}
+\saithuong{20}{Hãy đọc cột ứng với nhóm được hỏi.}
+\loigiai{Đỉnh cột của nhóm $[60;70)$ ngang vạch $30$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Biểu đồ ghi số phút xếp hàng. Điền tần số của nhóm $[10;15)$. \dien{$4$}
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$2$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$4$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$6$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$8$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$10$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,3);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,5);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,2);
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[0;5)$};
+\node[below] at (1.5,0) {$[5;10)$};
+\node[below] at (2.5,0) {$[10;15)$};
+\end{tikzpicture}
+\thenhieu{$10$}{$15$}
+\loigiai{Đỉnh cột của nhóm cuối ngang vạch $4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 10, 15)
+Bảng ghi tần số tương đối theo nhóm thời gian. Cột của nhóm $[0;5)$ cần cao đến vạch nào trên trục phần trăm?
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&{{a+25}}\%&{{75-2*a}}\%\end{array}$
+\shortans{{{a}}}
+\saithuong{{{a+25}}}{Hãy đọc cột ứng với nhóm được hỏi.}
+\loigiai{Chiều cao cột của nhóm $[0;5)$ biểu diễn ${{a}}\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(35, 39, 41)
+Dựa vào bảng, điền tần số tương đối quyết định chiều cao cột của nhóm $[5;10)$. \dien{${{a}}\%$}
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a-10}}\%&{{a}}\%&{{110-2*a}}\%\end{array}$
+\thenhieu{${{a-10}}\%$}{${{110-2*a}}\%$}
+\loigiai{Đọc tần số tương đối của cột giữa trong bảng.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(16, 18, 22)
+Nối mỗi nhóm thời gian với vạch phần trăm mà đỉnh cột của nhóm đó cần chạm tới.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&30\%&{{70-a}}\%\end{array}$
+\pair{$[0;5)$}{${{a}}$}
+\pair{$[10;15)$}{${{70-a}}$}
+\loigiai{Chiều cao mỗi cột lấy theo tần số tương đối ghi trong bảng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(12, 14, 20)
+Bảng ghi tần số tương đối theo nhóm thời gian. Chạm vào dòng mô tả sai độ cao của cột.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&{{a+10}}\%&{{90-2*a}}\%\end{array}$
+\dong{Cột $[0;5)$ cao đến vạch ${{a}}$.}
+\dongsai{Cột $[10;15)$ cao đến vạch ${{a+10}}$.}{Cần đọc tần số tương đối của nhóm cuối.}
+\dong{Cột $[5;10)$ cao đến vạch ${{a+10}}$.}
+\loigiai{Cột cuối phải cao đến vạch ${{90-2*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Biểu đồ ghi thời gian đọc sách (phút). Nhóm $[0;5)$ chiếm bao nhiêu phần trăm? Nhập số phần trăm.
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$50$};
+\draw[gray!35] (0,6) -- (3,6);
+\node[left] at (0,6) {$60$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,6);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,1);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,3);
+\draw[->] (0,0) -- (0,6.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[0;5)$};
+\node[below] at (1.5,0) {$[5;10)$};
+\node[below] at (2.5,0) {$[10;15)$};
+\end{tikzpicture}
+\shortans{60}
+\saithuong{50}{Hãy đọc cột ứng với nhóm được hỏi.}
+\loigiai{Đỉnh cột của nhóm đầu ngang vạch $60$.}
+\end{exfb}
+
+\mannho{Nhóm nhiều nhất}
+\begin{ex}
+\muc{1}
+Biểu đồ ghi chiều cao (cm) của học sinh. Nhóm nào có tần số tương đối lớn nhất?
+\begin{tikzpicture}[x=1.75cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$50$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,2);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,5);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,3);
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[140;150)$};
+\node[below] at (1.5,0) {$[150;160)$};
+\node[below] at (2.5,0) {$[160;170)$};
+\end{tikzpicture}
+\choice{\True $[150;160)$}{$[140;150)$ \sai{Hãy so sánh các cột theo chiều cao.}}{$[160;170)$ \sai{Hãy so sánh cột cuối với cột ở giữa.}}
+\loigiai{Cột ở giữa cao nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Mỗi điểm trên biểu đồ ứng với trung điểm của một nhóm thời gian (phút). Điền nhóm có tần số tương đối lớn nhất. \dien{$[10;15)$}
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$50$};
+\draw[teal,thick] (0.5,3) -- (1.5,2) -- (2.5,5);
+\fill[teal] (0.5,3) circle[radius=1.6pt];
+\fill[teal] (1.5,2) circle[radius=1.6pt];
+\fill[teal] (2.5,5) circle[radius=1.6pt];
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$2{,}5$};
+\node[below] at (1.5,0) {$7{,}5$};
+\node[below] at (2.5,0) {$12{,}5$};
+\end{tikzpicture}
+\thenhieu{$[0;5)$}{$[5;10)$}
+\loigiai{Điểm có hoành độ $12{,}5$ cao nhất. Đó là trung điểm của nhóm $[10;15)$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(47, 49, 51)
+Bảng ghi thời gian đi bộ. Cột nào sẽ cao nhất khi vẽ biểu đồ tần số tương đối?
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&30\%&{{70-a}}\%\end{array}$
+\choice{\True $[0;5)$}{$[10;15)$ \sai{Hãy tìm tần số tương đối lớn nhất trong bảng.}}{$[5;10)$ \sai{Hãy so sánh tần số tương đối của nhóm giữa với nhóm đầu.}}
+\loigiai{Nhóm đầu có tần số tương đối ${{a}}\%$, lớn nhất bảng.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(42, 44, 48)
+Dựa vào bảng, hãy cho biết cột cao nhất đạt đến vạch nào trên trục phần trăm.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&20\%&{{a}}\%&{{80-a}}\%\end{array}$
+\shortans{{{a}}}
+\saithuong{{{80-a}}}{Cột cao nhất ứng với tần số tương đối lớn nhất.}
+\loigiai{Số phần trăm lớn nhất trong bảng là ${{a}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(16, 18, 21)
+Kéo mỗi nhóm thời gian vào loại cột tương ứng trên biểu đồ sẽ vẽ.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{50-a}}\%&50\%&{{a}}\%\end{array}$
+\nhom{Cao nhất}{$[5;10)$}
+\nhom{Thấp hơn cột cao nhất}{$[0;5)$}{$[10;15)$}
+\loigiai{Nhóm giữa có tần số tương đối lớn hơn hai nhóm còn lại.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10, 12, 15)
+Dựa vào bảng, chạm vào nhận xét sai về các cột trên biểu đồ sẽ vẽ.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&{{a+15}}\%&{{85-2*a}}\%\end{array}$
+\dong{Cột $[10;15)$ cao nhất.}
+\dongsai{Cột $[0;5)$ cao hơn cột $[5;10)$.}{Hãy so sánh tần số tương đối của hai nhóm đầu.}
+\dong{Cột $[5;10)$ thấp hơn cột $[10;15)$.}
+\loigiai{Nhóm đầu có tần số tương đối nhỏ nhất.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Biểu đồ hình quạt tròn ghi thời gian (phút) tập thể dục. Nhóm nào có nhiều bạn nhất?
+\begin{tikzpicture}[every node/.style={font=\small}]
+\filldraw[fill=teal!24,draw=gray] (0,0) -- (1.58,0) arc[start angle=0,end angle=72,radius=1.58] -- cycle;
+\node at (0.8252,0.59954) {$[0;5)$};
+\filldraw[fill=blue!18,draw=gray] (0,0) -- (0.48825,1.50267) arc[start angle=72,end angle=252,radius=1.58] -- cycle;
+\node at (-0.97008,0.3152) {$[5;10)$};
+\filldraw[fill=orange!26,draw=gray] (0,0) -- (-0.48825,-1.50267) arc[start angle=252,end angle=360,radius=1.58] -- cycle;
+\node at (0.59954,-0.8252) {$[10;15)$};
+\end{tikzpicture}
+\choice{\True $[5;10)$}{$[10;15)$ \sai{Hãy so sánh độ lớn các hình quạt.}}{$[0;5)$ \sai{Hãy tìm hình quạt lớn nhất.}}
+\loigiai{Hình quạt của nhóm $[5;10)$ chiếm nửa hình tròn và lớn nhất.}
+\end{ex}
+
+\mannho{Tỉ lệ từ mức trở lên}
+\begin{exfb}
+\muc{2}
+Biểu đồ ghi điểm của các bạn có điểm dưới $10$. Bao nhiêu phần trăm đạt từ $6$ điểm trở lên? Nhập số phần trăm.
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (4,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (4,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (4,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (4,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (4,5);
+\node[left] at (0,5) {$50$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,1);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,2);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,5);
+\draw[teal!70!black,fill=teal!22] (3,0) rectangle (4,2);
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (4.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[2;4)$};
+\node[below] at (1.5,0) {$[4;6)$};
+\node[below] at (2.5,0) {$[6;8)$};
+\node[below] at (3.5,0) {$[8;10)$};
+\end{tikzpicture}
+\shortans{70}
+\saithuong{50}{Cộng các tần số tương đối của mọi nhóm từ ngưỡng được hỏi trở lên.}
+\loigiai{$50\%$ cộng $20\%$ bằng $70\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Biểu đồ ghi thời gian đọc sách (phút). Điền tỉ lệ bạn đọc từ $5$ phút trở lên. \dien{$80\%$}
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$50$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,2);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,3);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,5);
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[0;5)$};
+\node[below] at (1.5,0) {$[5;10)$};
+\node[below] at (2.5,0) {$[10;15)$};
+\end{tikzpicture}
+\thenhieu{$50\%$}{$30\%$}
+\loigiai{$30\%$ cộng $50\%$ bằng $80\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(25, 30, 35)
+Bảng ghi điểm dưới $10$. Bao nhiêu phần trăm đạt từ $6$ điểm trở lên? Nhập số phần trăm.
+$\begin{array}{l|ccc}\text{Điểm}&[4;6)&[6;8)&[8;10)\\\hline \text{Phần trăm}&{{70-a}}\%&{{a}}\%&30\%\end{array}$
+\shortans{{{a+30}}}
+\saithuong{{{a}}}{Cộng các tần số tương đối của mọi nhóm từ ngưỡng được hỏi trở lên.}
+\loigiai{${{a}}\%$ cộng $30\%$ bằng ${{a+30}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(15, 20, 25)
+Nối mỗi mốc thời gian với tỉ lệ bạn đọc từ mốc đó trở lên.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{80-a}}\%&{{a}}\%&20\%\end{array}$
+\pair{Từ $5$ phút}{${{a+20}}\%$}
+\pair{Từ $10$ phút}{$20\%$}
+\loigiai{Với mỗi mốc, tính cả nhóm có đầu mút trái bằng mốc đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(10, 20, 30)
+Bảng ghi chiều cao của học sinh. Chọn phép tính tỉ lệ bạn cao từ $150$ cm trở lên.
+$\begin{array}{l|ccc}\text{Chiều cao (cm)}&[140;150)&[150;160)&[160;170)\\\hline \text{Phần trăm}&{{85-a}}\%&{{a}}\%&15\%\end{array}$
+\choice{\True ${{a}}\%+15\%$}{$15\%$ \sai{Tính cả nhóm có đầu mút trái bằng mức được hỏi.}}{${{85-a}}\%$ \sai{Đây là tỉ lệ của nhóm dưới mức được hỏi.}}
+\loigiai{Cộng tần số tương đối của hai nhóm cuối.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 10, 15)
+Bảng ghi thời gian đi bộ. Bao nhiêu phần trăm số bạn đi bộ từ $5$ phút trở lên? Nhập số phần trăm.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&{{70-a}}\%&30\%\end{array}$
+\shortans{{{100-a}}}
+\saithuong{{{a}}}{Cộng các tần số tương đối của mọi nhóm từ ngưỡng được hỏi trở lên.}
+\loigiai{Tỉ lệ cần tìm bằng $100\%$ trừ ${{a}}\%$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Biểu đồ ghi quãng đường (km). Bao nhiêu phần trăm số bạn đi được từ $4$ km trở lên? Nhập số phần trăm.
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (4,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (4,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (4,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (4,4);
+\node[left] at (0,4) {$40$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,2);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,3);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,4);
+\draw[teal!70!black,fill=teal!22] (3,0) rectangle (4,1);
+\draw[->] (0,0) -- (0,4.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (4.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[0;2)$};
+\node[below] at (1.5,0) {$[2;4)$};
+\node[below] at (2.5,0) {$[4;6)$};
+\node[below] at (3.5,0) {$[6;8)$};
+\end{tikzpicture}
+\shortans{50}
+\saithuong{40}{Cộng các tần số tương đối của mọi nhóm từ ngưỡng được hỏi trở lên.}
+\loigiai{$40\%$ cộng $10\%$ bằng $50\%$.}
+\end{exfb}
+
+\mannho{Nhận xét}
+\begin{ex}
+\muc{2}
+Biểu đồ ghi chiều cao (cm) của học sinh. Hơn nửa số bạn cao từ $160$ cm trở lên. Đúng hay sai?
+\begin{tikzpicture}[x=1.75cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$10$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$20$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$30$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$40$};
+\draw[gray!35] (0,5) -- (3,5);
+\node[left] at (0,5) {$50$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,2);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,3);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,5);
+\draw[->] (0,0) -- (0,5.42) node[above right] {Tần số tương đối (\%)};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[140;150)$};
+\node[below] at (1.5,0) {$[150;160)$};
+\node[below] at (2.5,0) {$[160;170)$};
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{So sánh tỉ lệ của nhóm cuối với một nửa.}}
+\loigiai{Nhóm từ $160$ cm trở lên chiếm đúng $50\%$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Biểu đồ ghi thời gian đọc sách (phút). Kéo mỗi nhận xét vào nhóm Đúng hoặc Sai.
+\begin{tikzpicture}[every node/.style={font=\small}]
+\filldraw[fill=teal!24,draw=gray] (0,0) -- (1.58,0) arc[start angle=0,end angle=180,radius=1.58] -- cycle;
+\node at (0,1.02) {$[0;5)$};
+\filldraw[fill=blue!18,draw=gray] (0,0) -- (-1.58,0) arc[start angle=180,end angle=270,radius=1.58] -- cycle;
+\node at (-0.72125,-0.72125) {$[5;10)$};
+\filldraw[fill=orange!26,draw=gray] (0,0) -- (0,-1.58) arc[start angle=270,end angle=360,radius=1.58] -- cycle;
+\node at (0.72125,-0.72125) {$[10;15)$};
+\end{tikzpicture}
+\nhom{Đúng}{Có đúng nửa số bạn đọc từ $5$ phút trở lên.}
+\nhom{Sai}{Nhóm $[5;10)$ có nhiều bạn nhất.}{Nhóm $[10;15)$ có nhiều bạn hơn nhóm $[0;5)$.}
+\loigiai{Nhóm đầu chiếm nửa vòng tròn nên hai nhóm sau cộng lại cũng chiếm nửa vòng tròn.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(15, 25, 35)
+Bảng ghi thời gian đi bộ. Hơn nửa số bạn đi bộ từ $5$ phút trở lên. Đúng hay sai?
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&{{70-a}}\%&30\%\end{array}$
+\choice{\True Đúng}{Sai \sai{Có thể tìm tỉ lệ từ mốc đó bằng cách lấy cả mẫu trừ nhóm đầu.}}
+\loigiai{Nhóm dưới $5$ phút chiếm ${{a}}\%$, dưới một nửa mẫu.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(12, 16, 20)
+Bảng ghi tần số tương đối theo nhóm chiều cao. Nhận xét nào đúng?
+$\begin{array}{l|ccc}\text{Chiều cao (cm)}&[140;150)&[150;160)&[160;170)\\\hline \text{Phần trăm}&50\%&{{a}}\%&{{50-a}}\%\end{array}$
+\choice{\True Nhóm $[150;160)$ ít bạn nhất.}{Nhóm $[160;170)$ có nhiều bạn nhất. \sai{Hãy đối chiếu với nhóm đầu trong bảng.}}
+\loigiai{Nhóm giữa chiếm ${{a}}\%$, nhỏ nhất trong ba nhóm.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(55, 60, 65)
+Bảng ghi thời gian đọc sách. Chạm vào nhận xét sai.
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&{{a}}\%&{{90-a}}\%&10\%\end{array}$
+\dong{Có hơn nửa số bạn đọc dưới $5$ phút.}
+\dongsai{Nhóm $[10;15)$ có nhiều bạn hơn nhóm $[5;10)$.}{Hãy so sánh hai tần số tương đối ở cuối bảng.}
+\dong{Nhóm $[10;15)$ có ít bạn nhất.}
+\loigiai{Nhóm cuối chiếm $10\%$, ít hơn nhóm giữa.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(15, 18, 22)
+Bảng ghi thời gian chờ xe. Điền nhận xét về tỉ lệ người chờ từ $10$ phút trở lên. \dien{Dưới một phần tư}
+$\begin{array}{l|ccc}\text{Số phút}&[0;5)&[5;10)&[10;15)\\\hline \text{Phần trăm}&35\%&{{65-a}}\%&{{a}}\%\end{array}$
+\thenhieu{Bằng một phần tư}{Trên một nửa}
+\loigiai{Nhóm cuối chiếm ${{a}}\%$, dưới $25\%$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Biểu đồ ghi thời gian tập (phút). Nhóm $[5;10)$ và nhóm $[10;15)$ có tần số chênh nhau $2$. Đúng hay sai?
+\begin{tikzpicture}[x=1.36cm,y=.43cm,every node/.style={font=\small}]
+\draw[gray!35] (0,1) -- (3,1);
+\node[left] at (0,1) {$2$};
+\draw[gray!35] (0,2) -- (3,2);
+\node[left] at (0,2) {$4$};
+\draw[gray!35] (0,3) -- (3,3);
+\node[left] at (0,3) {$6$};
+\draw[gray!35] (0,4) -- (3,4);
+\node[left] at (0,4) {$8$};
+\draw[teal!70!black,fill=teal!22] (0,0) rectangle (1,3);
+\draw[teal!70!black,fill=teal!22] (1,0) rectangle (2,4);
+\draw[teal!70!black,fill=teal!22] (2,0) rectangle (3,3);
+\draw[->] (0,0) -- (0,4.42) node[above right] {Tần số};
+\draw[->] (0,0) -- (3.24,0);
+\node[below left] at (0,0) {$0$};
+\node[below] at (0.5,0) {$[0;5)$};
+\node[below] at (1.5,0) {$[5;10)$};
+\node[below] at (2.5,0) {$[10;15)$};
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Đọc độ cao của hai cột rồi lấy hiệu.}}
+\loigiai{Hai cột có độ cao tương ứng $8$ và $6$.}
+\end{ex}
+\end{tram}
