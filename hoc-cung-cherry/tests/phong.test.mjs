@@ -218,7 +218,9 @@ test('nộp bài trận một mình không đụng bảng phòng; máy chủ ch�
   const t2 = await batDau(db, hs.an, { kind: 'rank', qs: de10() }, T0 + 70000);
   await nopBai(db, hs.an, { id: t2.id, ans: [] }, T0 + 130000);
   assert.ok(!log.some(q => /SELECT[^;]*"?source"?/i.test(q)), 'bài chưa đổi: không tải lại toàn văn');
-  await db.from('ltt_topics').update({ title: 'Thử 2' }).eq('slug', 'k8-thu');   // sửa bài: updated_at đổi
+  // Đặt hẳn updated_at mới: trigger ltt_topics_touch lấy giờ theo mili giây, sửa ngay trong cùng mili giây với lúc tạo bài
+  // thì updated_at không đổi và máy chủ (đúng) coi như chưa sửa; bài kiểm tra từng trượt chập chờn trên CI vì vậy (11/12/2026)
+  await db.from('ltt_topics').update({ title: 'Thử 2', updated_at: '2099-01-01T00:00:00.000Z' }).eq('slug', 'k8-thu');   // sửa bài: updated_at đổi
   log.length = 0;
   await batDau(db, hs.an, { kind: 'rank', qs: de10() }, T0 + 140000);
   assert.ok(log.some(q => /source/i.test(q)), 'bài vừa đổi: tải lại');
@@ -282,7 +284,9 @@ test('mục lục kho: máy chủ mới khởi động đọc ltt_kho, không t�
   const R2 = await khoKhoi(db, '8');
   assert.ok(!log.some(q => /source/i.test(q)), 'không tải toàn văn');
   assert.deepEqual(R2.all.map(a => a.map(x => x.q.key)), R1.all.map(a => a.map(x => x.q.key)));
-  await db.from('ltt_topics').update({ title: 'Thử 2' }).eq('slug', 'k8-thu');
+  // Đặt hẳn updated_at mới: trigger ltt_topics_touch lấy giờ theo mili giây, sửa ngay trong cùng mili giây với lúc tạo bài
+  // thì updated_at không đổi và máy chủ (đúng) coi như chưa sửa; bài kiểm tra từng trượt chập chờn trên CI vì vậy (11/12/2026)
+  await db.from('ltt_topics').update({ title: 'Thử 2', updated_at: '2099-01-01T00:00:00.000Z' }).eq('slug', 'k8-thu');
   quenKho(); log.length = 0;
   await khoKhoi(db, '8');
   assert.ok(log.some(q => /source/i.test(q)), 'bài vừa sửa: đọc lại toàn văn, ghi lại mục lục');
