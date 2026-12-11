@@ -75,6 +75,7 @@ function trangChu(){const J=$('#journey');
 /* Dạng danh sách (thầy chọn 10/12 tối, thay đường uốn lượn vì "rối mắt", dặn đừng giống Duolingo quá):
    cây Chủ đề → Bài → Trạm. Mỗi chủ đề một thanh màu dính trên đầu (nút ≡ mở danh sách chủ đề);
    mỗi bài MỘT KHỐI NỔI (thầy chốt 11/12): ô số bài (không chữ "Bài") + tên bài + đếm sao; bỏ chấm trạm và rương.
+   Ô số theo tiến độ (thầy chốt 11/12): bài xong ô đậm viền vàng có dấu tích, bài đang học sáng nhất, bài chưa tới xám xanh nhạt.
    Bài đang học viền vàng, có nút "Học tiếp"; cuối chủ đề một hàng Ôn chủ đề có cúp. Bấm khối: danh sách trạm của bài. */
 const cupSVG=(on,sz=40)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><path d="M18 8h28v14a14 14 0 01-28 0z" fill="${on?'#ffd23f':'#ffffff40'}"/><path d="M18 12H8a10 10 0 0010 12M46 12h10a10 10 0 01-10 12" stroke="${on?'#ffd23f':'#ffffff40'}" stroke-width="4" fill="none"/><rect x="28" y="36" width="8" height="10" fill="${on?'#e0b020':'#ffffff30'}"/><rect x="18" y="46" width="28" height="8" rx="3" fill="${on?'#c99a08':'#ffffff30'}"/><path d="M32 14l2 4.4 4.8.5-3.6 3.2 1 4.7L32 24.4l-4.2 2.4 1-4.7-3.6-3.2 4.8-.5z" fill="#fff"/></svg>`;
 const tcBaiTen=(L,t,sub)=>{const ten=L&&L.id?L.title:t?t.title:'';return {so:L&&L.num?String(L.num):'',ten:ten+(sub?` (${sub})`:'')}};
@@ -93,7 +94,7 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body
         for(let i=0;i<n;i++){const s=tcO(t,i,ts);if(s!=='lock')mo++;if(s==='open'&&TC_CUR==null&&ci<0){ci=i;TC_CUR=t.id}}
         const sv=topicStars(t),sao=`<span class="tc-sao${sv?'':' k'}">${star(sv>0)}${sv}/${n*3}</span>`;
         if(ci>=0)html+=`<div class="tc-bai cur" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}${sao}<button type="button" class="btn tc-tiep" data-tiep="${esc(t.id)}:${ci}">Học tiếp</button></div>`;
-        else html+=`<div class="tc-bai${mo?'':' khoa'}${topicDone(t)?' xong':''}" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}${sao}</div>`}
+        else html+=`<div class="tc-bai${mo?'':' khoa'}${topicDone(t)?' xong':' chua'}" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}${sao}</div>`}
       else if(t)html+=`<div class="tc-bai" data-ly="${esc(t.id)}" role="button" tabindex="0">${dau}<span class="tc-ic">${bookSVG}</span></div>`;
       else if(GV()&&L.id)html+=`<div class="tc-bai dan" data-dan="${esc(L.id)}" role="button" tabindex="0">${dau}<span class="tc-ic">+ Dán bài</span></div>`;
       else html+=`<div class="tc-bai cho" data-cho="1" role="button" tabindex="0">${dau}<span class="tc-ic">Đang soạn</span></div>`}
