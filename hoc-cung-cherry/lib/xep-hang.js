@@ -90,9 +90,9 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
     exec(C + 'SELECT count(*) AS n, sum(CASE WHEN wk_w = ? THEN wk_c ELSE 0 END) AS c FROM c WHERE khoi = ? AND mau = 0 AND id <> ?', [s, w, k, me]),
     exec(C + `SELECT c.id, c.the, c.mau, f.luc FROM ltt_follows f JOIN c ON c.id = f.nguoi WHERE f.theo = ? LIMIT ${THEO_TOI_DA}`, [s, me]),
     exec("SELECT data -> '$.follow' AS follow FROM ltt_players WHERE account_id = ?", [me]),
-     // Thử thách: top 10 tuần của khối em, mỗi trò
-    ...TT_TRO.map(g => exec(C + `SELECT id, the, mau FROM c WHERE khoi = ? AND json_extract(the, '$.tt.w') = ? AND json_extract(the, '$.tt.${g}') > 0
-      ORDER BY json_extract(the, '$.tt.${g}') DESC LIMIT ${TT_TOP}`, [s, k, w])),
+     // Thử thách: top 10 tuần CHUNG mọi khối (thầy chốt 11/12/2026), mỗi trò
+    ...TT_TRO.map(g => exec(C + `SELECT id, the, mau FROM c WHERE json_extract(the, '$.tt.w') = ? AND json_extract(the, '$.tt.${g}') > 0
+      ORDER BY json_extract(the, '$.tt.${g}') DESC LIMIT ${TT_TOP}`, [s, w])),
   ]);
   const out = new Map();
   for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY, ...ttTop.flat()]) if (!out.has(r.id)) out.set(r.id, the(r));

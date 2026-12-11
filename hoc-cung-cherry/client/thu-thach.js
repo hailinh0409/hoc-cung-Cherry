@@ -380,13 +380,14 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_
   $('#ttLai').onclick=()=>{sfx.tap();ttVao(g)};$('#ttVe').onclick=()=>{sfx.tap();ttVe()};$('#ttBXH').onclick=()=>{sfx.tap();ttBang(g)}}
 
 /* ---------- Bảng xếp hạng Thử thách: top 10 tuần, khối của em, mỗi trò một bảng ---------- */
-function ttBang(g){const w=ttTuan(),k=String(ACC.teacher?curK:ACC.khoi||curK),me=ACC.id,T=ttData();
-  const ds=PLAYERS.filter(p=>p.id!==me&&String(p.khoi)===k&&p.tt&&p.tt.w===w&&(+p.tt[g]||0)>0).map(p=>({p,v:+p.tt[g]}));
+// Top 10 tuần CHUNG mọi khối (thầy chốt 11/12/2026), mỗi trò một bảng; tên kèm khối
+function ttBang(g){const w=ttTuan(),me=ACC.id,T=ttData();
+  const ds=PLAYERS.filter(p=>p.id!==me&&p.tt&&p.tt.w===w&&(+p.tt[g]||0)>0).map(p=>({p,v:+p.tt[g]}));
   if(!ACC.teacher&&(T[g]||0)>0)ds.push({p:{id:me,name:ACC.name,nick:P.nick,avatar:P.avatar,eq:P.eq,khoi:ACC.khoi},v:T[g]});
   ds.sort((a,b)=>b.v-a.v);const top=ds.slice(0,10),toi=ds.findIndex(x=>x.p.id===me);
   overlay(`<h2 class="tth2">🏆 Top 10 tuần này</h2><div class="seg tttab">${Object.entries(TT_TRO).map(([x,X])=>`<button type="button" data-tb="${x}" class="${x===g?'on':''}">${X.n}</button>`).join('')}</div>
-    <p class="tnote2">Khối ${esc(k)} · điểm cao nhất từ thứ Hai, làm mới mỗi tuần</p>
-    <div class="ttbxh">${top.length?top.map((x,i)=>`<div class="brow${x.p.id===me?' me':''}${i<3?' top'+i:''}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(x.p,34)}<span class="bn"><b>${esc(x.p.nick||x.p.name||'?')}</b></span><b class="blp">${x.v}</b></div>`).join('')
+    <p class="tnote2">Mọi khối · điểm cao nhất từ thứ Hai, làm mới mỗi tuần</p>
+    <div class="ttbxh">${top.length?top.map((x,i)=>`<div class="brow${x.p.id===me?' me':''}${i<3?' top'+i:''}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(x.p,34)}<span class="bn"><b>${esc(x.p.nick||x.p.name||'?')}</b>${x.p.khoi?`<small>Lớp ${esc(String(x.p.khoi))}</small>`:''}</span><b class="blp">${x.v}</b></div>`).join('')
       :'<div class="tempty">Tuần này chưa ai chơi. Em mở hàng nhé!</div>'}</div>
     ${toi>=10?`<p class="tnote2">Em đang hạng ${toi+1} với ${ds[toi].v} điểm.</p>`:''}<button class="btn alt" id="ttDong">Đóng</button>`);
   $$('#panel [data-tb]').forEach(b=>b.onclick=()=>{sfx.tap();ttBang(b.dataset.tb)});$('#ttDong').onclick=closeOvl}
