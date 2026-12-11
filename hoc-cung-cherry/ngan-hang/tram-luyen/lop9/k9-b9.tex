@@ -1,0 +1,1207 @@
+% =====================================================================
+% Toán 9 · k9-b9 · TRẠM LUYỆN MÀN NHỎ: 4 trạm kĩ năng + rương trộn.
+% Mỗi màn kĩ năng có 7 câu. Các màn giải trọn có 3 câu \muc{3}; app tự thêm Trộn nhanh.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md. Cú pháp: docs/ban-do-tram/tram-luyen.md.
+% Mã bài: k9-b9 · phan: dai-so
+% =====================================================================
+\chude{Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đưa thừa số ra ngoài, vào trong dấu căn}
+\muctieu{Tách số chính phương và giữ đúng dấu khi đưa thừa số qua dấu căn.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\kinang{k9-b9:1}
+
+\mannho{Tách số chính phương}
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với cách tách có thừa số chính phương lớn nhất.
+\pair{$12$}{$4\cdot 3$}
+\pair{$18$}{$9\cdot 2$}
+\loigiai{Ước chính phương lớn nhất của $12$ là $4$, của $18$ là $9$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Nối mỗi số với cách tách có thừa số chính phương lớn nhất.
+\pair{${{2*a*a}}$}{${{a*a}}\cdot 2$}
+\pair{${{3*a*a}}$}{${{a*a}}\cdot 3$}
+\loigiai{Thừa số còn lại là $2$ hoặc $3$, không chia hết cho số chính phương nào lớn hơn $1$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ b = chon(2, 3, 4)
+Nối mỗi số với cách tách có thừa số chính phương lớn nhất.
+\pair{${{5*b*b}}$}{${{b*b}}\cdot 5$}
+\pair{${{7*b*b}}$}{${{b*b}}\cdot 7$}
+\loigiai{Tách được ${{b*b}}$, còn $5$ và $7$ không có thừa số chính phương lớn hơn $1$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+Số chính phương lớn nhất là ước của ${{2*a*a}}$ là số nào?
+\choice{\True ${{a*a}}$}{${{2*a*a}}$ \sai{Kiểm tra xem chính số đã cho có là số chính phương không.}}
+\loigiai{${{2*a*a}}={{a*a}}\cdot 2$, phần còn lại là $2$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với cách tách có thừa số chính phương lớn nhất.
+\pair{$20$}{$4\cdot 5$}
+\pair{$45$}{$9\cdot 5$}
+\pair{$80$}{$16\cdot 5$}
+\loigiai{Cả ba tích đều còn thừa số $5$ sau khi tách số chính phương lớn nhất.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(2, 3, 4)
+Tách ${{7*b*b}}$ thành \dien{${{b*b}}\cdot 7$} để đưa thừa số ra ngoài dấu căn.
+\thenhieu{$7\cdot {{b}}$}
+\loigiai{Tách ${{b*b}}={{b}}^2$ để khai căn được ngay.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Nối mỗi số với cách tách có thừa số chính phương lớn nhất.
+\pair{${{2*a*a}}$}{${{a*a}}\cdot 2$}
+\pair{${{5*a*a}}$}{${{a*a}}\cdot 5$}
+\pair{${{6*a*a}}$}{${{a*a}}\cdot 6$}
+\loigiai{Các thừa số còn lại $2$, $5$, $6$ đều không có ước chính phương lớn hơn $1$.}
+\end{exmatch}
+
+\mannho{Đưa ra ngoài}
+\begin{exdien}
+\muc{1}
+Điền độ dài cạnh hình vuông dưới dạng căn gọn. \dien{$3\sqrt2\,\mathrm{cm}$}
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\node at (1,1) {$18\,\mathrm{cm}^2$};
+\tkzLabelSegment[below](A,B){$?$}
+\end{tikzpicture}
+\thenhieu{$9\sqrt2\,\mathrm{cm}$}
+\loigiai{Cạnh dài $\sqrt{18}=3\sqrt2$ (cm).}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Điền hệ số trong $\sqrt{{{3*a*a}}}=\square\sqrt3$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Hãy lấy căn bậc hai của thừa số chính phương.}
+\loigiai{$\sqrt{{{a*a}}\cdot 3}={{a}}\sqrt3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Đưa thừa số ra ngoài dấu căn của $\sqrt{{{5*a*a}}}$ được \dien{${{a}}\sqrt5$}.
+\thenhieu{${{a*a}}\sqrt5$}
+\loigiai{Khai căn ${{a*a}}$ rồi giữ $5$ dưới dấu căn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Điền hệ số trong $\sqrt{72}=\square\sqrt2$.
+\shortans{6}
+\saithuong{36}{Em mới tách thừa số chính phương, hãy khai căn thừa số đó.}
+\loigiai{$\sqrt{72}=\sqrt{36\cdot 2}=6\sqrt2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Viết $-\sqrt{{{7*a*a}}}$ dưới dạng căn gọn. \dien{$-{{a}}\sqrt7$}
+\thenhieu{${{a}}\sqrt7$}
+\loigiai{Khai căn rồi giữ dấu trừ ở trước.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Điền hệ số trong $-\sqrt{{{2*a*a}}}=\square\sqrt2$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Giữ dấu trừ ở ngoài căn.}
+\loigiai{$-\sqrt{{{a*a}}\cdot2}=-{{a}}\sqrt2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Rút gọn $\sqrt{48}$ được \dien{$4\sqrt3$}.
+\thenhieu{$2\sqrt3$}
+\loigiai{Tách $48=16\cdot 3$ để đưa hết thừa số chính phương ra ngoài.}
+\end{exdien}
+
+\mannho{Đưa vào trong}
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Điền số dưới căn trong ${{a}}\sqrt2=\sqrt{\square}$.
+\shortans{{{2*a*a}}}
+\saithuong{{{2*a}}}{Bình phương thừa số đứng ngoài trước khi nhân.}
+\loigiai{${{a}}^2\cdot 2={{2*a*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Điền căn thức bằng $3\sqrt5$. \dien{$\sqrt{45}$}
+\thenhieu{$\sqrt{15}$}
+\loigiai{Đưa $3$ vào thành $3^2$, được $\sqrt{9\cdot 5}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Điền số dưới căn trong ${{a}}\sqrt3=\sqrt{\square}$.
+\shortans{{{3*a*a}}}
+\saithuong{{{3*a}}}{Thừa số ở ngoài phải được bình phương.}
+\loigiai{${{a}}^2\cdot 3={{3*a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Điền số dưới căn trong $5\sqrt2=\sqrt{\square}$.
+\shortans{50}
+\saithuong{10}{Nhân $2$ với bình phương của thừa số ngoài căn.}
+\loigiai{$5^2\cdot 2=50$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Đưa thừa số dương trong $-{{a}}\sqrt5$ vào dấu căn được \dien{$-\sqrt{{{5*a*a}}}$}.
+\thenhieu{$\sqrt{{{5*a*a}}}$}
+\loigiai{Đưa ${{a}}$ vào căn, giữ dấu trừ ở ngoài.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Điền số dưới căn trong $-{{a}}\sqrt7=-\sqrt{\square}$.
+\shortans{{{7*a*a}}}
+\saithuong{{{7*a}}}{Bình phương phần số dương đứng ngoài căn.}
+\loigiai{${{a}}^2\cdot 7={{7*a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Điền số dưới căn trong $\frac{1}{2}\sqrt3=\sqrt{\square}$.
+\shortans{3/4}
+\saithuong{3/2}{Hãy bình phương cả mẫu số của thừa số ngoài căn.}
+\loigiai{$\left(\frac12\right)^2\cdot3=\frac34$.}
+\end{exfb}
+
+\mannho{Dấu của thừa số}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$2\sqrt3=\sqrt{12}$}
+\dongsai{$-2\sqrt3=\sqrt{12}$}{Vế trái âm còn căn bậc hai số học không âm.}
+\dong{$-2\sqrt3=-\sqrt{12}$}
+\loigiai{Khi đưa $2$ vào dấu căn, giữ dấu trừ bên ngoài.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chọn cách viết đúng của $-{{a}}\sqrt2$.
+\choice{\True $-\sqrt{{{2*a*a}}}$}{$\sqrt{{{2*a*a}}}$ \sai{Vế ban đầu âm, hãy giữ dấu của nó.}}
+\loigiai{Chỉ đưa phần ${{a}}$ vào trong căn.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$\sqrt{(-{{a}})^2}={{a}}$}
+\dongsai{$\sqrt{(-{{a}})^2}=-{{a}}$}{Căn bậc hai số học luôn không âm.}
+\dong{$(-{{a}})^2={{a*a}}$}
+\loigiai{Lấy giá trị tuyệt đối của số được bình phương.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Điền kết quả của $\sqrt{(-{{a}})^2\cdot 5}$. \dien{${{a}}\sqrt5$}
+\thenhieu{$-{{a}}\sqrt5$}
+\loigiai{$\sqrt{(-{{a}})^2}={{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn cách viết đúng của $-\sqrt{27}$.
+\choice{\True $-3\sqrt3$}{$3\sqrt3$ \sai{Dấu trừ ban đầu đứng ngoài căn nên vẫn giữ nguyên.}}
+\loigiai{$\sqrt{27}=3\sqrt3$, rồi lấy số đối.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$-{{a}}\sqrt3<0$}
+\dong{$\sqrt{{{3*a*a}}}>0$}
+\dongsai{$-{{a}}\sqrt3=\sqrt{{{3*a*a}}}$}{Hai vế trái dấu nên không bằng nhau.}
+\loigiai{Bình phương thừa số rồi đưa vào căn vẫn phải giữ dấu trừ bên ngoài.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi xét $\sqrt{(-2)^2\cdot 7}$.
+\dong{$(-2)^2\cdot 7=4\cdot 7$}
+\dongsai{$\sqrt{4\cdot 7}=-2\sqrt7$}{Khai căn $4$ cho kết quả dương.}
+\dong{$\sqrt{4\cdot 7}=2\sqrt7$}
+\loigiai{Căn ban đầu không âm, nên kết quả là $2\sqrt7$.}
+\end{exloi}
+
+\mannho{Thừa số có biến}
+\begin{ex}
+\muc{2}
+Với $x>0$, đưa $x$ vào dấu căn trong $x\sqrt5$.
+\choice{\True $\sqrt{5x^2}$}{$\sqrt{5x}$ \sai{Cần bình phương thừa số trước khi đưa vào căn.}}
+\loigiai{Vì $x>0$ nên $x=\sqrt{x^2}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\ge 0$, rút gọn $\sqrt{{{a*a}}x^2}$.
+\choice{\True ${{a}}x$}{${{a}}x^2$ \sai{Khai căn $x^2$ bằng giá trị tuyệt đối của $x$.}}
+\loigiai{Vì $x\ge0$ nên $\sqrt{x^2}=x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\le 0$, rút gọn $\sqrt{{{a*a}}x^2}$ được \dien{$-{{a}}x$}.
+\thenhieu{${{a}}x$}
+\loigiai{Với $x\le 0$ thì $\lvert x\rvert=-x$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Với $a\le 0$, rút gọn $\sqrt{49a^2}$.
+\choice{\True $-7a$}{$7a$ \sai{Khi $a<0$, phương án này âm dù căn bậc hai số học không âm.}}
+\loigiai{$\sqrt{49a^2}=7\lvert a\rvert=-7a$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x<0$, đưa phần dương của $x\sqrt{{{a}}}$ vào dấu căn.
+\choice{\True $-\sqrt{{{a}}x^2}$}{$\sqrt{{{a}}x^2}$ \sai{Biểu thức ban đầu âm, hãy giữ dấu trừ.}}
+\loigiai{Vì $x<0$, viết $x=-\sqrt{x^2}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\ge {{a}}$, rút gọn $\sqrt{(x-{{a}})^2}$ được \dien{$x-{{a}}$}.
+\thenhieu{${{a}}-x$}
+\loigiai{Vì $x-{{a}}\ge0$ nên giá trị tuyệt đối giữ nguyên.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Với $x\le 2$, đưa $2-x$ vào dấu căn trong $(2-x)\sqrt3$.
+\choice{\True $\sqrt{3(2-x)^2}$}{$-\sqrt{3(2-x)^2}$ \sai{Xét dấu của $2-x$ theo điều kiện đã cho.}}
+\loigiai{Vì $2-x\ge0$ nên có thể đưa hết vào dấu căn.}
+\end{ex}
+
+\mannho{Cộng căn đồng dạng}
+\begin{exfb}
+\muc{3}
+Điền hệ số trong $\sqrt8+\sqrt{18}=\square\sqrt2$.
+\shortans{5}
+\saithuong{6}{Sau khi đưa ra ngoài dấu căn, hãy cộng hai hệ số.}
+\loigiai{$2\sqrt2+3\sqrt2=5\sqrt2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(3, 4)
+Điền hệ số trong $\sqrt{{{3*a*a}}}+\sqrt{12}=\square\sqrt3$.
+\shortans{{{a+2}}}
+\saithuong{{{2*a}}}{Hai căn đồng dạng được cộng bằng cách cộng hệ số.}
+\loigiai{${{a}}\sqrt3+2\sqrt3={{a+2}}\sqrt3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(3, 5)
+Rút gọn $\sqrt{{{2*a*a}}}-\sqrt8$ được \dien{${{a-2}}\sqrt2$}.
+\thenhieu{${{a+2}}\sqrt2$}
+\loigiai{Hai căn lần lượt là ${{a}}\sqrt2$ và $2\sqrt2$, lấy hiệu hai hệ số.}
+\end{exdien}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Trục căn thức ở mẫu}
+\muctieu{Nhân cả tử và mẫu với căn thức hoặc biểu thức liên hợp để mẫu hết căn.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\kinang{k9-b9:2}
+
+\mannho{Nhân với căn ở mẫu}
+\begin{exdien}
+\muc{1}
+Nhân tử và mẫu của $\frac6{\sqrt3}$ với \dien{$\sqrt3$} để mẫu hết căn.
+\thenhieu{$3$}
+\loigiai{Hai thừa số $\sqrt3$ nhân nhau cho $3$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 5, 7)
+Sau khi nhân với $\sqrt{{{a}}}$, mẫu của $\frac{2}{\sqrt{{{a}}}}$ là \dien{${{a}}$}.
+\thenhieu{${{a*a}}$}
+\loigiai{Mẫu mới là $\sqrt{{{a}}}\cdot\sqrt{{{a}}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 5, 7)
+Nhân với $\sqrt{{{a}}}$, tử mới của $\frac{3}{\sqrt{{{a}}}}$ là \dien{$3\sqrt{{{a}}}$}.
+\thenhieu{${{3*a}}$}
+\loigiai{Tử mới là tích của $3$ với căn ở mẫu.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Mẫu mới của $\frac{5}{2\sqrt5}$ khi nhân với $\sqrt5$ là \dien{$10$}.
+\thenhieu{$5$}
+\loigiai{Nhân $2\sqrt5$ với $\sqrt5$ được $2\cdot 5$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Khi nhân với $\sqrt{{{a}}}$, mẫu mới của $\frac{1}{3\sqrt{{{a}}}}$ là \dien{${{3*a}}$}.
+\thenhieu{${{a}}$}
+\loigiai{Giữ hệ số $3$ rồi tính tích hai căn.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 5, 7)
+Sau khi nhân với $\sqrt{{{a}}}$, tử mới của $\frac{\sqrt{{{a}}}+1}{\sqrt{{{a}}}}$ là \dien{${{a}}+\sqrt{{{a}}}$}.
+\thenhieu{${{a}}+1$}
+\loigiai{Nhân $\sqrt{{{a}}}$ với cả hai số hạng của tử.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 5, 7)
+Sau khi nhân với $\sqrt{{{a}}}$, tử mới của $\frac{\sqrt{{{a}}}-1}{\sqrt{{{a}}}}$ là \dien{${{a}}-\sqrt{{{a}}}$}.
+\thenhieu{${{a}}+\sqrt{{{a}}}$}
+\loigiai{Phân phối phép nhân và giữ dấu trừ.}
+\end{exdien}
+
+\mannho{Kết quả}
+\begin{exdien}
+\muc{1}
+Điền độ dài cạnh còn thiếu dưới dạng căn gọn. \dien{$2\sqrt3\,\mathrm{cm}$}
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\node at (1.5,.75) {$6\,\mathrm{cm}^2$};
+\tkzLabelSegment[below](A,B){$?$}
+\tkzLabelSegment[left](A,D){$\sqrt3\,\mathrm{cm}$}
+\end{tikzpicture}
+\thenhieu{$3\sqrt2\,\mathrm{cm}$}
+\loigiai{Cạnh dài $\frac6{\sqrt3}=\frac{6\sqrt3}{3}=2\sqrt3$ (cm).}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 5, 7)
+Điền hệ số trong $\frac{{{2*a}}}{\sqrt{{{a}}}}=\square\sqrt{{{a}}}$.
+\shortans{2}
+\saithuong{{{2*a}}}{Sau khi nhân, chia hệ số tử cho mẫu mới.}
+\loigiai{Mẫu mới là ${{a}}$, nên hệ số là ${{2*a}}:{{a}}=2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Điền hệ số trong $\frac{{{3*a}}}{\sqrt3}=\square\sqrt3$.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Mẫu mới bằng bình phương của căn ở mẫu cũ.}
+\loigiai{Nhân với $\sqrt3$ rồi chia hệ số ${{3*a}}$ cho $3$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Điền hệ số trong $\frac{10}{\sqrt5}=\square\sqrt5$.
+\shortans{2}
+\saithuong{5}{Hãy lấy tử cũ chia cho mẫu mới.}
+\loigiai{$\frac{10}{\sqrt5}=\frac{10\sqrt5}{5}=2\sqrt5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+Điền hệ số trong $\frac{-{{2*a}}}{\sqrt2}=\square\sqrt2$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Tử số âm nên kết quả âm.}
+\loigiai{Hệ số sau khi trục mẫu là $-{{2*a}}:2=-{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Trục căn ở mẫu của $\frac{{{4*a}}}{2\sqrt2}$ được \dien{${{a}}\sqrt2$}.
+\thenhieu{${{2*a}}\sqrt2$}
+\loigiai{Nhân với $\sqrt2$, mẫu mới là $2\cdot2=4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Điền hệ số trong $\frac{{{6*a}}}{2\sqrt3}=\square\sqrt3$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Khi tính mẫu mới, nhớ giữ cả hệ số đứng trước căn.}
+\loigiai{Mẫu mới là $2\cdot 3=6$, nên chia ${{6*a}}$ cho $6$.}
+\end{exfb}
+
+\mannho{Biểu thức liên hợp}
+\begin{exmatch}
+\muc{2}
+Nối mỗi mẫu với biểu thức liên hợp.
+\pair{$\sqrt3+1$}{$\sqrt3-1$}
+\pair{$\sqrt5-2$}{$\sqrt5+2$}
+\loigiai{Giữ hai số hạng và đổi dấu giữa chúng.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 5, 7)
+Nối mỗi mẫu với biểu thức liên hợp.
+\pair{$\sqrt{{{a}}}+1$}{$\sqrt{{{a}}}-1$}
+\pair{$\sqrt{{{a}}}+2$}{$\sqrt{{{a}}}-2$}
+\loigiai{Đổi dấu cộng thành trừ, giữ nguyên số đứng sau căn.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 5, 7)
+Nối mỗi mẫu với biểu thức liên hợp.
+\pair{$\sqrt{{{a}}}-1$}{$\sqrt{{{a}}}+1$}
+\pair{$3-\sqrt{{{a}}}$}{$3+\sqrt{{{a}}}$}
+\loigiai{Đổi dấu trừ thành dấu cộng, giữ nguyên hai số hạng.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi mẫu với biểu thức liên hợp.
+\pair{$\sqrt5+\sqrt3$}{$\sqrt5-\sqrt3$}
+\pair{$\sqrt7-\sqrt2$}{$\sqrt7+\sqrt2$}
+\loigiai{Đổi dấu giữa hai căn để tích có dạng hiệu hai bình phương.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Điền biểu thức liên hợp của $\sqrt{{{a}}}+\sqrt2$. \dien{$\sqrt{{{a}}}-\sqrt2$}
+\thenhieu{$-\sqrt{{{a}}}-\sqrt2$}
+\loigiai{Giữ nguyên căn đầu và đổi dấu ở giữa.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Nối mỗi mẫu với biểu thức liên hợp.
+\pair{$1+\sqrt{{{a}}}$}{$1-\sqrt{{{a}}}$}
+\pair{$2-\sqrt{{{a}}}$}{$2+\sqrt{{{a}}}$}
+\loigiai{Số hạng đầu giữ nguyên dù căn nằm ở phía sau.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Nối mỗi mẫu với biểu thức liên hợp.
+\pair{$2\sqrt{{{a}}}+1$}{$2\sqrt{{{a}}}-1$}
+\pair{$3\sqrt{{{a}}}-1$}{$3\sqrt{{{a}}}+1$}
+\loigiai{Giữ cả hệ số của căn khi đổi dấu giữa hai số hạng.}
+\end{exmatch}
+
+\mannho{Mẫu sau khi nhân liên hợp}
+\begin{exfb}
+\muc{2}
+Tính $(\sqrt5+2)(\sqrt5-2)$.
+\shortans{1}
+\saithuong{3}{Hãy trừ bình phương của số đứng sau căn.}
+\loigiai{$\left(\sqrt5\right)^2-2^2=5-4=1$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 5, 7)
+Tính $(\sqrt{{{a}}}+1)(\sqrt{{{a}}}-1)$.
+\shortans{{{a-1}}}
+\saithuong{{{a+1}}}{Tích hai biểu thức liên hợp là hiệu hai bình phương.}
+\loigiai{Bình phương căn rồi trừ $1^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Điền mẫu mới của $\frac{1}{\sqrt{{{a}}}-2}$ khi nhân liên hợp. \dien{${{a-4}}$}
+\thenhieu{${{a-2}}$}
+\loigiai{Mẫu mới bằng ${{a}}-2^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tính $(\sqrt7+\sqrt2)(\sqrt7-\sqrt2)$.
+\shortans{5}
+\saithuong{9}{Hai tích chéo triệt tiêu, còn hiệu hai bình phương.}
+\loigiai{$\left(\sqrt7\right)^2-\left(\sqrt2\right)^2=7-2=5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Tính $(3-\sqrt{{{a}}})(3+\sqrt{{{a}}})$.
+\shortans{{{9-a}}}
+\saithuong{{{9+a}}}{Số đứng sau dấu trừ phải có bình phương bị trừ.}
+\loigiai{Tính $3^2-{{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Tính $(2+\sqrt{{{a}}})(2-\sqrt{{{a}}})$.
+\shortans{{{4-a}}}
+\saithuong{{{a-4}}}{Bình phương số hạng đứng đầu rồi trừ bình phương số hạng đứng sau.}
+\loigiai{Tích bằng $2^2-{{a}}={{4-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Điền mẫu mới của $\frac{1}{2\sqrt{{{a}}}+1}$ khi nhân liên hợp. \dien{${{4*a-1}}$}
+\thenhieu{${{2*a-1}}$}
+\loigiai{Bình phương cả hệ số $2$, rồi trừ $1$.}
+\end{exdien}
+
+\mannho{Trục mẫu liên hợp}
+\begin{ex}
+\muc{3}
+Trục căn thức ở mẫu của $\frac{2}{\sqrt3-1}$.
+\choice{\True $\sqrt3+1$}{$\sqrt3-1$ \sai{Nhân tử với biểu thức liên hợp của mẫu.}}
+\loigiai{Mẫu mới bằng $3-1=2$, rút gọn hết hệ số $2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2, 3, 5)
+Trục mẫu của $\frac{{{a-1}}}{\sqrt{{{a}}}+1}$ được \dien{$\sqrt{{{a}}}-1$}.
+\thenhieu{$\sqrt{{{a}}}+1$}
+\loigiai{Mẫu mới là ${{a}}-1={{a-1}}$, triệt tiêu hệ số ở tử.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(5, 6, 7)
+Trục căn thức ở mẫu của $\frac{{{a-4}}}{\sqrt{{{a}}}-2}$.
+\choice{\True $\sqrt{{{a}}}+2$}{$\frac{\sqrt{{{a}}}+2}{{{a-3}}}$ \sai{Mẫu mới là hiệu hai bình phương, hãy tính rồi rút gọn.}}
+\loigiai{Mẫu mới là ${{a}}-4$ nên chỉ còn biểu thức liên hợp.}
+\end{ex}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rút gọn biểu thức chứa căn}
+\muctieu{Chọn bước biến đổi, gộp các căn đồng dạng và phát hiện lỗi rút gọn.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\kinang{k9-b9:3}
+
+\mannho{Chọn bước đầu}
+\begin{ex}
+\muc{1}
+Nên làm gì trước để rút gọn $\sqrt{12}+\sqrt{27}$?
+\choice{\True Tách số chính phương dưới mỗi dấu căn.}{Cộng hai số dưới căn. \sai{Phép cộng hai căn không gộp thành một căn của tổng.}}
+\loigiai{Tách $12=4\cdot3$, $27=9\cdot3$ để thấy hai căn đồng dạng.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Chọn bước đầu để rút gọn $\sqrt{{{3*a*a}}}-\sqrt3$.
+\choice{\True Đưa thừa số ra ngoài căn thứ nhất.}{Trừ hai số dưới căn. \sai{Không gộp hiệu hai căn vào dưới một dấu căn.}}
+\loigiai{Đưa căn thứ nhất về dạng ${{a}}\sqrt3$ rồi mới trừ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+Điền bước đầu để rút gọn $\sqrt{{{2*a*a}}}+\sqrt8$. \dien{${{a}}\sqrt2+2\sqrt2$}
+\thenhieu{$\sqrt{{{2*a*a+8}}}$}
+\loigiai{Đưa ra ngoài dấu căn để hai hạng tử có cùng $\sqrt2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Chọn bước đầu để rút gọn ${{a}}\sqrt5+3\sqrt5$.
+\choice{\True Cộng hai hệ số.}{Cộng hai số dưới căn. \sai{Hai hạng tử đồng dạng nên giữ phần căn.}}
+\loigiai{Hai hạng tử đã có chung $\sqrt5$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Chọn phép tính đầu tiên để tìm $AC$ ở dạng căn gọn. \dien{$AC=\sqrt8+\sqrt{18}$}
+\begin{tikzpicture}[scale=.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(4.5,0){C}
+\tkzDrawSegment(A,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below](A,B,C)
+\tkzLabelSegment[above](A,B){$\sqrt8$}
+\tkzLabelSegment[above](B,C){$\sqrt{18}$}
+\end{tikzpicture}
+\thenhieu{$AC=\sqrt{18}-\sqrt8$}
+\loigiai{Vì $B$ nằm giữa $A$ và $C$, ta có $AC=AB+BC$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Để trục mẫu của $\frac{\sqrt{{{a}}}+\sqrt{{{4*a}}}}{\sqrt{{{a}}}}$ bằng cách rút gọn, nên làm gì trước?
+\choice{\True Đưa thừa số ra ngoài căn thứ hai ở tử.}{Gạch bỏ căn đầu ở tử với mẫu. \sai{Tử là một tổng, chưa thể gạch bỏ một số hạng.}}
+\loigiai{Viết căn thứ hai ở tử thành $2\sqrt{{{a}}}$ để gộp tử.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Chọn phần căn gọn chung của $3\sqrt7-2\sqrt{28}$.
+\choice{\True $\sqrt7$}{$\sqrt{28}$ \sai{Hãy tách số chính phương lớn nhất trước để phần dưới căn gọn nhất.}}
+\loigiai{Vì $\sqrt{28}=2\sqrt7$ nên dùng phần căn gọn chung $\sqrt7$.}
+\end{ex}
+
+\mannho{Xếp các bước}
+\begin{exsx}
+\muc{1}
+Xếp ba dòng rút gọn $\frac{\sqrt8+\sqrt2}{\sqrt3}$.
+\buoc{$\frac{2\sqrt2+\sqrt2}{\sqrt3}$}
+\buoc{$\frac{3\sqrt2}{\sqrt3}$}
+\buoc{$\sqrt6$}
+\loigiai{Đưa $2$ ra ngoài căn, gộp tử rồi nhân với $\sqrt3$ ở cả tử và mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+%@ a = ngaunhien(3, 4)
+Xếp ba dòng rút gọn $\frac{\sqrt{{{2*a*a}}}+\sqrt2}{\sqrt3}$.
+\buoc{$\frac{{{a}}\sqrt2+\sqrt2}{\sqrt3}$}
+\buoc{$\frac{{{a+1}}\sqrt2}{\sqrt3}$}
+\buoc{$\frac{{{a+1}}\sqrt6}{3}$}
+\loigiai{Đưa thừa số ra ngoài căn, gộp tử rồi trục mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2, 4)
+Xếp ba dòng rút gọn $\frac{\sqrt{{{3*a*a}}}+\sqrt3}{\sqrt2}$.
+\buoc{$\frac{{{a}}\sqrt3+\sqrt3}{\sqrt2}$}
+\buoc{$\frac{{{a+1}}\sqrt3}{\sqrt2}$}
+\buoc{$\frac{{{a+1}}\sqrt6}{2}$}
+\loigiai{Đưa thừa số ra ngoài căn, gộp tử rồi trục mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+Xếp ba dòng rút gọn $\frac{\sqrt{20}-\sqrt5}{\sqrt2}$.
+\buoc{$\frac{2\sqrt5-\sqrt5}{\sqrt2}$}
+\buoc{$\frac{\sqrt5}{\sqrt2}$}
+\buoc{$\frac{\sqrt{10}}2$}
+\loigiai{Đưa $2$ ra ngoài căn, rút gọn tử rồi trục căn ở mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(4, 6)
+Xếp ba dòng rút gọn $\frac{\sqrt{{{2*a*a}}}-\sqrt8}{\sqrt3}$.
+\buoc{$\frac{{{a}}\sqrt2-2\sqrt2}{\sqrt3}$}
+\buoc{$\frac{{{a-2}}\sqrt2}{\sqrt3}$}
+\buoc{$\frac{{{a-2}}\sqrt6}{3}$}
+\loigiai{Đưa thừa số ra ngoài căn, trừ hai căn đồng dạng rồi trục mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(3, 5)
+Xếp ba dòng rút gọn $\frac{\sqrt{{{5*a*a}}}-\sqrt5}{\sqrt3}$.
+\buoc{$\frac{{{a}}\sqrt5-\sqrt5}{\sqrt3}$}
+\buoc{$\frac{{{a-1}}\sqrt5}{\sqrt3}$}
+\buoc{$\frac{{{a-1}}\sqrt{15}}{3}$}
+\loigiai{Đưa thừa số ra ngoài căn, gộp tử rồi nhân cả tử và mẫu với $\sqrt3$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+Xếp ba dòng rút gọn $\frac{\sqrt{45}+\sqrt{20}}{\sqrt2}$.
+\buoc{$\frac{3\sqrt5+2\sqrt5}{\sqrt2}$}
+\buoc{$\frac{5\sqrt5}{\sqrt2}$}
+\buoc{$\frac{5\sqrt{10}}2$}
+\loigiai{Đưa thừa số ra ngoài cả hai căn ở tử, gộp tử rồi trục mẫu.}
+\end{exsx}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$\sqrt2\cdot\sqrt3=\sqrt6$}
+\dongsai{$\sqrt2+\sqrt3=\sqrt5$}{Quy tắc gộp dưới một dấu căn dùng cho tích này, không dùng cho tổng.}
+\dong{$2\sqrt3+\sqrt3=3\sqrt3$}
+\loigiai{Chỉ cộng hệ số khi các căn đồng dạng.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$\sqrt{{{2*a*a}}}={{a}}\sqrt2$}
+\dongsai{${{a}}\sqrt2+\sqrt2={{a}}\sqrt4$}{Cộng hệ số và giữ nguyên phần căn.}
+\dong{${{a}}\sqrt2-\sqrt2=({{a}}-1)\sqrt2$}
+\loigiai{Các hạng tử cùng chứa $\sqrt2$, chỉ tính với các hệ số.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai khi rút gọn $\sqrt{{{3*a*a}}}+\sqrt3$.
+\dong{$\sqrt{{{3*a*a}}}=\sqrt{{{a*a}}\cdot 3}$}
+\dongsai{$\sqrt{{{a*a}}\cdot 3}={{a*a}}\sqrt3$}{Hãy khai căn thừa số chính phương trước khi đưa ra ngoài.}
+\dong{${{a}}\sqrt3+\sqrt3={{a+1}}\sqrt3$}
+\loigiai{Đưa ${{a}}$ ra ngoài căn rồi cộng các hệ số.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$\sqrt{12}=2\sqrt3$}
+\dongsai{$2\sqrt3-\sqrt3=2$}{Hiệu hai hệ số bằng $1$, phần căn vẫn giữ nguyên.}
+\dong{$2\sqrt3+\sqrt3=3\sqrt3$}
+\loigiai{Hiệu đúng là $\sqrt3$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$\frac{{{2*a}}}{\sqrt2}=\frac{{{2*a}}\sqrt2}{2}$}
+\dong{$\frac{{{2*a}}\sqrt2}{2}={{a}}\sqrt2$}
+\dongsai{${{a}}\sqrt2+\sqrt2={{a}}\sqrt2$}{Khi cộng, hệ số của $\sqrt2$ đứng riêng là $1$.}
+\loigiai{Tổng đúng là ${{a+1}}\sqrt2$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$\sqrt{{{5*a*a}}}={{a}}\sqrt5$}
+\dongsai{${{a}}\sqrt5-\sqrt5=(1-{{a}})\sqrt5$}{Giữ đúng thứ tự hai hệ số trong phép trừ.}
+\dong{${{a}}\sqrt5+\sqrt5=({{a}}+1)\sqrt5$}
+\loigiai{Hiệu đúng có hệ số ${{a}}-1$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$(\sqrt5+2)(\sqrt5-2)=1$}
+\dongsai{$\frac{1}{\sqrt5-2}=\sqrt5-2$}{Cần nhân cả tử và mẫu với biểu thức liên hợp.}
+\dong{$\sqrt{20}=2\sqrt5$}
+\loigiai{Trục mẫu đúng cho kết quả $\sqrt5+2$.}
+\end{exloi}
+
+\mannho{Rút gọn trọn}
+\begin{exfb}
+\muc{3}
+Điền hệ số trong $\sqrt{50}-\sqrt8+\sqrt2=\square\sqrt2$.
+\shortans{4}
+\saithuong{2}{Hãy cộng lại hệ số của số hạng cuối.}
+\loigiai{Rút gọn các căn được $(5-2+1)\sqrt2=4\sqrt2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(3, 5)
+Rút gọn $\frac{\sqrt{{{2*a*a}}}-\sqrt8}{\sqrt2}$ được \dien{${{a-2}}$}.
+\thenhieu{${{a+2}}$}
+\loigiai{Rút gọn tử thành $({{a}}-2)\sqrt2$ rồi chia cho $\sqrt2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(4, 6)
+Điền hệ số trong $\sqrt{{{3*a*a}}}-\sqrt{12}-\sqrt3=\square\sqrt3$.
+\shortans{{{a-3}}}
+\saithuong{{{a-1}}}{Cả hai số hạng sau đều mang dấu trừ.}
+\loigiai{Hệ số sau khi đưa thừa số ra ngoài là ${{a}}-2-1={{a-3}}$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rút gọn biểu thức chứa căn có biến}
+\muctieu{Thay số, xét điều kiện, tách nhân tử và quy đồng biểu thức chứa căn có biến.}
+\yccd{Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai). Thực hiện được một số phép biến đổi đơn giản về căn thức bậc hai của biểu thức đại số (căn thức bậc hai của một bình phương, căn thức bậc hai của một tích, căn thức bậc hai của một thương, trục căn thức ở mẫu).}
+\kinang{k9-b9:4}
+
+\mannho{Thay x rồi tính}
+\begin{exfb}
+\muc{1}
+Tính $A=\frac{\sqrt x+1}{\sqrt x-2}$ tại $x=9$ ($x\ge0$ và $x\ne4$).
+\shortans{4}
+\saithuong{10/7}{Thay căn bậc hai của giá trị đã cho vào cả tử và mẫu.}
+\loigiai{$\sqrt9=3$ nên $A=\frac{3+1}{3-2}=4$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $A=\sqrt x+1$ tại $x={{a*a}}$ ($x\ge0$).
+\shortans{{{a+1}}}
+\saithuong{{{a*a+1}}}{Khai căn giá trị của $x$ trước khi cộng.}
+\loigiai{Thay $\sqrt x={{a}}$ rồi cộng $1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hình vuông có cạnh $\sqrt x\,\mathrm{cm}$ với $x>0$. Tính $\sqrt x$. \dien{$4$}
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\node at (1,1) {$16\,\mathrm{cm}^2$};
+\tkzLabelSegment[below](A,B){$\sqrt x\,\mathrm{cm}$}
+\end{tikzpicture}
+\thenhieu{$16$}
+\loigiai{Cạnh hình vuông dài $\sqrt{16}=4$ (cm).}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $A=\frac1{\sqrt x+1}$ tại $x={{a*a}}$ ($x\ge0$).
+\shortans{1/{{a+1}}}
+\saithuong{1/{{a*a+1}}}{Ở mẫu, tính căn của giá trị đã cho rồi mới cộng.}
+\loigiai{$\sqrt x={{a}}$ nên mẫu bằng ${{a+1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Tính $A=\frac{\sqrt x+1}{\sqrt x-1}$ tại $x={{a*a}}$ ($x\ge0$ và $x\ne1$).
+\shortans{{{a+1}}/{{a-1}}}
+\saithuong{{{a*a+1}}/{{a*a-1}}}{Thay căn của giá trị đã cho vào cả tử và mẫu.}
+\loigiai{Thay $\sqrt x={{a}}$ cho $A=\frac{{{a+1}}}{{{a-1}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Tính $A=\frac{\sqrt x-1}{\sqrt x+1}$ tại $x={{a*a}}$ ($x\ge0$).
+\shortans{{{a-1}}/{{a+1}}}
+\saithuong{{{a+1}}/{{a-1}}}{Dấu trừ ở tử và dấu cộng ở mẫu.}
+\loigiai{Thay $\sqrt x={{a}}$ cho $A=\frac{{{a-1}}}{{{a+1}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tính $A=\frac{\sqrt x+2}{\sqrt x}$ tại $x=16$ ($x>0$).
+\shortans{3/2}
+\saithuong{6}{Sau khi tính tử vẫn phải chia cho căn ở mẫu.}
+\loigiai{Thay $\sqrt x=4$ được $\frac64=\frac32$.}
+\end{exfb}
+
+\mannho{Điều kiện của biến}
+\begin{expl}
+\muc{1}
+Xếp các giá trị $x$ theo việc $\frac1{\sqrt x-2}$ có xác định hay không.
+\nhom{Xác định}{$x=0$ \sai{Căn của $0$ có nghĩa, mẫu khác $0$.}}{$x=9$ \sai{Căn của $9$ khác $2$.}}
+\nhom{Không xác định}{$x=4$ \sai{Giá trị này làm mẫu bằng $0$.}}
+\loigiai{Cần $x\ge0$ và $x\ne4$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Xếp các giá trị $x$ theo việc $\frac1{\sqrt x-{{a}}}$ có xác định hay không.
+\nhom{Xác định}{$x=0$ \sai{Mẫu khác $0$ khi căn bằng $0$.}}
+\nhom{Không xác định}{$x={{a*a}}$ \sai{Căn của số này làm mẫu bằng $0$.}}{$x=-1$ \sai{Số dưới dấu căn âm.}}
+\loigiai{Cần $x\ge0$ và $x\ne {{a*a}}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Để $\frac1{\sqrt x-{{a}}}$ xác định, cần $x\ge0$ và \dien{$x\ne {{a*a}}$}.
+\thenhieu{$x\ne {{a}}$}
+\loigiai{Loại giá trị có căn bậc hai bằng ${{a}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp các giá trị $x$ theo việc $\frac1{\sqrt x+2}$ có xác định hay không.
+\nhom{Xác định}{$x=0$ \sai{Mẫu vẫn dương khi $\sqrt x=0$.}}{$x=4$ \sai{Mẫu là tổng hai số dương.}}
+\nhom{Không xác định}{$x=-1$ \sai{Không lấy căn bậc hai của số âm.}}
+\loigiai{Chỉ cần $x\ge0$ vì mẫu luôn dương.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Xếp các giá trị $x$ theo việc $\frac1{\sqrt{x-{{a}}}}$ có xác định hay không.
+\nhom{Xác định}{$x={{a+1}}$ \sai{Biểu thức dưới căn dương.}}
+\nhom{Không xác định}{$x={{a}}$ \sai{Giá trị này làm mẫu bằng $0$.}}{$x={{a-1}}$ \sai{Biểu thức dưới căn âm.}}
+\loigiai{Căn đứng ở mẫu nên cần $x-{{a}}>0$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Xếp các giá trị $x$ theo việc $\frac{\sqrt{x-{{a}}}}{\sqrt x}$ có xác định hay không.
+\nhom{Xác định}{$x={{a}}$ \sai{Tử có thể bằng $0$.}}{$x={{a+1}}$ \sai{Hai căn đều có nghĩa và mẫu khác $0$.}}
+\nhom{Không xác định}{$x=1$ \sai{Biểu thức dưới căn ở tử âm.}}
+\loigiai{Cần $x\ge {{a}}$ và $x>0$, nên giữ $x\ge {{a}}$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Xếp các giá trị $x$ theo việc $\frac{\sqrt x}{x-4}$ có xác định hay không.
+\nhom{Xác định}{$x=0$ \sai{Tử bằng $0$ và mẫu khác $0$.}}
+\nhom{Không xác định}{$x=-1$ \sai{Căn ở tử không xác định.}}{$x=4$ \sai{Giá trị này làm mẫu bằng $0$.}}
+\loigiai{Căn ở tử cần $x\ge0$, mẫu cần $x\ne4$.}
+\end{expl}
+
+\mannho{Tách nhân tử có √x}
+\begin{exmatch}
+\muc{2}
+Với $x\ge0$, nối mỗi biểu thức với dạng tích.
+\pair{$x-4$}{$(\sqrt x-2)(\sqrt x+2)$}
+\pair{$x+5\sqrt x$}{$\sqrt x(\sqrt x+5)$}
+\loigiai{Dùng $x=(\sqrt x)^2$ để nhận ra hiệu hai bình phương hoặc nhân tử chung.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\ge0$, phân tích $x-{{a*a}}$ thành \dien{$(\sqrt x-{{a}})(\sqrt x+{{a}})$}.
+\thenhieu{$(\sqrt x-{{a}})^2$}
+\loigiai{Đây là hiệu hai bình phương.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Với $x\ge0$, phân tích $x+{{a}}\sqrt x$ thành \dien{$\sqrt x(\sqrt x+{{a}})$}.
+\thenhieu{$\sqrt x(x+{{a}})$}
+\loigiai{Đặt $\sqrt x$ làm nhân tử chung vì $x=\sqrt x\cdot\sqrt x$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Với $x\ge0$, nối mỗi biểu thức với dạng tích.
+\pair{$x-9$}{$(\sqrt x-3)(\sqrt x+3)$}
+\pair{$x-3\sqrt x$}{$\sqrt x(\sqrt x-3)$}
+\loigiai{Hai tích có cùng nhân tử $\sqrt x-3$ nhưng nhân tử còn lại khác nhau.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\ge0$, nối mỗi biểu thức với dạng tích.
+\pair{$x-{{a}}\sqrt x$}{$\sqrt x(\sqrt x-{{a}})$}
+\pair{$x+{{a}}\sqrt x$}{$\sqrt x(\sqrt x+{{a}})$}
+\loigiai{Đặt nhân tử chung $\sqrt x$ và giữ dấu trong ngoặc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\ge0$, phân tích ${{a*a}}-x$ thành \dien{$({{a}}-\sqrt x)({{a}}+\sqrt x)$}.
+\thenhieu{$(\sqrt x-{{a}})(\sqrt x+{{a}})$}
+\loigiai{Đặt ${{a}}$ trước vì số hạng đầu là ${{a}}^2$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+Với $x\ge0$, phân tích $2x-2\sqrt x$ bằng cách đặt $2\sqrt x$ ra ngoài. \dien{$2\sqrt x(\sqrt x-1)$}
+\thenhieu{$2\sqrt x(\sqrt x-2)$}
+\loigiai{Sau khi đặt $2\sqrt x$ ra ngoài, hệ số còn lại của hạng tử thứ hai là $-1$.}
+\end{exdien}
+
+\mannho{Quy đồng mẫu có √x}
+\begin{exdien}
+\muc{2}
+Với $x>0$, điền mẫu chung của $\frac1{\sqrt x}+\frac1{\sqrt x+2}$. \dien{$\sqrt x(\sqrt x+2)$}
+\thenhieu{$2\sqrt x+2$}
+\loigiai{Dùng tích hai mẫu làm mẫu chung.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x>0$, quy đồng $\frac1{\sqrt x}$ sang mẫu $\sqrt x(\sqrt x+{{a}})$, được tử mới là \dien{$\sqrt x+{{a}}$}.
+\thenhieu{$\sqrt x$}
+\loigiai{Tử mới nhân với đúng thừa số bổ sung vào mẫu.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Với $x\ge0$ và $x\ne {{a*a}}$, điền mẫu chung của $\frac1{\sqrt x-{{a}}}+\frac1{\sqrt x+{{a}}}$. \dien{$x-{{a*a}}$}
+\thenhieu{$x+{{a*a}}$}
+\loigiai{Tích hai mẫu là hiệu $x-{{a}}^2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Với $x>0$, chạm vào dòng sai.
+\dong{$\frac1{\sqrt x}=\frac{\sqrt x+2}{\sqrt x(\sqrt x+2)}$}
+\dongsai{$\frac1{\sqrt x+2}=\frac{\sqrt x+2}{\sqrt x(\sqrt x+2)}$}{Ở đây thừa số bổ sung vào mẫu là $\sqrt x$.}
+\dong{$\frac1{\sqrt x+2}=\frac{\sqrt x}{\sqrt x(\sqrt x+2)}$}
+\loigiai{Khi quy đồng, nhân cả tử và mẫu với cùng thừa số.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x>0$, quy đồng $\frac2{\sqrt x+{{a}}}$ sang mẫu $\sqrt x(\sqrt x+{{a}})$, được tử mới là \dien{$2\sqrt x$}.
+\thenhieu{$2(\sqrt x+{{a}})$}
+\loigiai{Mẫu thiếu thừa số $\sqrt x$, nên nhân tử với $\sqrt x$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với $x\ge0$ và $x\ne {{a*a}}$, chạm vào dòng sai.
+\dong{$(\sqrt x-{{a}})(\sqrt x+{{a}})=x-{{a*a}}$}
+\dongsai{$\frac1{\sqrt x-{{a}}}=\frac{\sqrt x-{{a}}}{x-{{a*a}}}$}{Mẫu được nhân với thừa số có dấu cộng.}
+\dong{$\frac1{\sqrt x+{{a}}}=\frac{\sqrt x-{{a}}}{x-{{a*a}}}$}
+\loigiai{Chọn thừa số còn thiếu của mẫu chung để nhân cả tử và mẫu.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Với $x>0$, điền mẫu chung của $\frac1{\sqrt x}+\frac1x$. \dien{$x$}
+\thenhieu{$x+\sqrt x$}
+\loigiai{Mẫu $x=(\sqrt x)^2$ đã có thừa số $\sqrt x$.}
+\end{exdien}
+
+\mannho{Tìm x để P = k}
+\begin{exfb}
+\muc{3}
+Tìm $x\ge0$ để $\frac{\sqrt x}{\sqrt x+1}=\frac12$.
+\shortans{1}
+\saithuong{4}{Nhân chéo rồi trừ một căn ở hai vế.}
+\loigiai{$2\sqrt x=\sqrt x+1$ nên $\sqrt x=1$, do đó $x=1$ thỏa điều kiện.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Tìm $x\ge0$ để $\frac{\sqrt x}{\sqrt x+{{a}}}=\frac12$. \dien{$x={{a*a}}$}
+\thenhieu{$x={{a}}$}
+\loigiai{Nhân chéo được $\sqrt x={{a}}$. Bình phương cho $x={{a*a}}\ge0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Tìm $x\ge0$ để $\frac1{\sqrt x+1}=\frac1{{{a+1}}}$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Sau khi tìm được giá trị của căn, bình phương để tìm $x$.}
+\loigiai{Hai mẫu bằng nhau, nên $\sqrt x={{a}}$ và $x={{a*a}}\ge0$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b9:2}
+%@ a = ngaunhien(2, 5)
+Điền hệ số trong $\frac{{{5*a}}}{\sqrt5}=\square\sqrt5$.
+\shortans{{{a}}}
+\saithuong{{{5*a}}}{Trục mẫu xong nhớ chia hệ số tử cho mẫu mới.}
+\loigiai{Nhân cả tử và mẫu với $\sqrt5$ rồi lấy ${{5*a}}:5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b9:4}
+%@ a = ngaunhien(2, 4)
+Với $x\ge0$, phân tích $x-{{a}}\sqrt x$ thành \dien{$\sqrt x(\sqrt x-{{a}})$}.
+\thenhieu{$\sqrt x(\sqrt x+{{a}})$}
+\loigiai{Đặt $\sqrt x$ làm nhân tử chung và giữ dấu trừ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b9:1}
+%@ a = ngaunhien(2, 4)
+Điền số dưới căn trong $-{{a}}\sqrt3=-\sqrt{\square}$.
+\shortans{{{3*a*a}}}
+\saithuong{{{3*a}}}{Bình phương thừa số dương khi đưa vào căn.}
+\loigiai{Giữ dấu trừ ở ngoài, đưa ${{a}}^2$ vào căn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b9:3}
+%@ a = ngaunhien(3, 5)
+Rút gọn $\sqrt{{{5*a*a}}}-\sqrt{20}$ được \dien{${{a-2}}\sqrt5$}.
+\thenhieu{${{a+2}}\sqrt5$}
+\loigiai{Đưa thừa số ra ngoài căn rồi lấy ${{a}}-2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+\kn{k9-b9:2}
+%@ a = chon(2, 3, 5)
+Trục căn thức ở mẫu của $\frac{{{a-1}}}{\sqrt{{{a}}}-1}$.
+\choice{\True $\sqrt{{{a}}}+1$}{$\sqrt{{{a}}}-1$ \sai{Nhân cả tử và mẫu với biểu thức liên hợp của mẫu.}}
+\loigiai{Mẫu mới bằng ${{a-1}}$, rút gọn hết hệ số ở tử.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b9:4}
+%@ a = ngaunhien(2, 4)
+Tìm $x>0$ để $\frac{\sqrt x+{{a}}}{\sqrt x}=2$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Em mới tìm được căn bậc hai, hãy bình phương để tìm giá trị của biến.}
+\loigiai{$2\sqrt x=\sqrt x+{{a}}$ nên $x={{a*a}}>0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b9:3}
+%@ a = ngaunhien(3, 5)
+Tính $\frac{\sqrt{{{3*a*a}}}+\sqrt{12}}{\sqrt3}$.
+\shortans{{{a+2}}}
+\saithuong{{{a-2}}}{Hai căn ở tử được cộng, nên cộng hai hệ số.}
+\loigiai{Tử bằng $({{a}}+2)\sqrt3$, chia cho $\sqrt3$ được ${{a+2}}$.}
+\end{exfb}
+
+\end{tram}
