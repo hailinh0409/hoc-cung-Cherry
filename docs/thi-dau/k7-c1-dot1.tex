@@ -87,12 +87,14 @@ Giá trị của $\left({{ps(-1, k)}}\right)^{ {{n}} }\cdot {{k}}^{ {{n}} }$ là
 \end{ex}
 
 \begin{exfb}
-%@ k = ngaunhien(3, 6)
-Tính giá trị của biểu thức $2x^2-x$ tại $x={{ps(-1, k)}}$ (viết dạng a/b).
-\shortans{{{ps(2+k, k*k)}}}
-\saithuong{{{ps(k-2, k*k)}}}{$x^2=\left({{ps(-1, k)}}\right)^2$ là số dương.}
-\saithuong{{{ps(4+k, k*k)}}}{$2x^2$ là $2\cdot x^2$, không phải $(2x)^2$.}
-\loigiai{$2\cdot\left({{ps(-1, k)}}\right)^2-\left({{ps(-1, k)}}\right)=2\cdot{{ps(1, k*k)}}+{{ps(1, k)}}={{ps(2+k, k*k)}}$.}
+%@ m = ngaunhien(1, 3)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: ucln(m, k) == 1 && k != 2*m
+Tính giá trị của biểu thức $2x^2-x$ tại $x={{ps(-m, k)}}$ (viết dạng a/b).
+\shortans{{{ps(2*m*m+m*k, k*k)}}}
+\saithuong{{{ps(m*k-2*m*m, k*k)}}}{$x^2=\left({{ps(-m, k)}}\right)^2$ là số dương.}
+\saithuong{{{ps(4*m*m+m*k, k*k)}}}{$2x^2$ là $2\cdot x^2$, không phải $(2x)^2$.}
+\loigiai{$2\cdot\left({{ps(-m, k)}}\right)^2-\left({{ps(-m, k)}}\right)=2\cdot{{ps(m*m, k*k)}}+{{ps(m, k)}}={{ps(2*m*m+m*k, k*k)}}$.}
 \end{exfb}
 
 \begin{ex}
@@ -151,22 +153,31 @@ Tìm $x$, biết $\dfrac{3}{4}-\left(x+\dfrac{1}{2}\right)=-\dfrac{1}{3}$. Sắp
 \end{exsx}
 
 \begin{exfb}
-%@ t = ngaunhien(2, 8)
-Một mảnh đất hình chữ nhật có chu vi ${{10*t}}$ m, chiều rộng bằng $\dfrac{2}{3}$ chiều dài. Tính diện tích mảnh đất (đơn vị $\mathrm{m}^2$).
-\shortans{{{6*t*t}}}
-\saithuong{{{24*t*t}}}{Tổng chiều dài và chiều rộng bằng nửa chu vi, tức là ${{5*t}}$ m, không phải ${{10*t}}$ m.}
-\saithuong{{{10*t}}}{Đó là chu vi. Đề hỏi diện tích.}
-\loigiai{Nửa chu vi là ${{5*t}}$ m. Chiều dài và chiều rộng ứng với $3$ phần và $2$ phần bằng nhau, tổng $5$ phần, mỗi phần ${{5*t}}:5={{t}}$ m. Chiều dài ${{3*t}}$ m, chiều rộng ${{2*t}}$ m, diện tích ${{3*t}}\cdot{{2*t}}={{6*t*t}}\ \mathrm{m}^2$.}
+%@ q = chon(3, 4, 5)
+%@ p = ngaunhien(1, 4)
+%@ t = ngaunhien(2, 12)
+%@ dieukien: p < q && ucln(p, q) == 1
+Một mảnh đất hình chữ nhật có chu vi ${{2*(p+q)*t}}$ m, chiều rộng bằng ${{ps(p, q)}}$ chiều dài. Tính diện tích mảnh đất (đơn vị $\mathrm{m}^2$).
+\shortans{{{p*q*t*t}}}
+\saithuong{{{4*p*q*t*t}}}{Tổng chiều dài và chiều rộng bằng nửa chu vi, tức là ${{(p+q)*t}}$ m, không phải ${{2*(p+q)*t}}$ m.}
+\saithuong{{{2*(p+q)*t}}}{Đó là chu vi. Đề hỏi diện tích.}
+\loigiai{Nửa chu vi là ${{(p+q)*t}}$ m. Chiều dài và chiều rộng ứng với ${{q}}$ phần và ${{p}}$ phần bằng nhau, tổng ${{p+q}}$ phần, mỗi phần ${{(p+q)*t}}:{{p+q}}={{t}}$ m. Chiều dài ${{q*t}}$ m, chiều rộng ${{p*t}}$ m, diện tích ${{q*t}}\cdot{{p*t}}={{p*q*t*t}}\ \mathrm{m}^2$.}
 \end{exfb}
 
 \begin{ex}
-%@ k = ngaunhien(1, 3)
-Một ô tô đi quãng đường $AB$ trong ba giờ. Giờ thứ nhất đi được $\dfrac{1}{3}$ quãng đường, giờ thứ hai đi được $\dfrac{2}{5}$ quãng đường, giờ thứ ba đi được ${{60*k}}$ km. Quãng đường $AB$ dài
-\choice{\True ${{225*k}}$ km}
-{${{96*k}}$ km \sai{$\dfrac{1}{3}+\dfrac{2}{5}$ phải quy đồng, bằng $\dfrac{11}{15}$, không phải $\dfrac{3}{8}$.}}
-{${{100*k}}$ km \sai{Quên phần đi trong giờ thứ nhất. Giờ thứ ba đi $1-\dfrac{1}{3}-\dfrac{2}{5}$ quãng đường.}}
-{${{90*k}}$ km \sai{Quên phần đi trong giờ thứ hai.}}
-\loigiai{Giờ thứ ba đi được $1-\dfrac{1}{3}-\dfrac{2}{5}=\dfrac{4}{15}$ quãng đường. Quãng đường $AB$ dài ${{60*k}}:\dfrac{4}{15}={{225*k}}$ km.}
+%@ p = chon(3, 4, 5)
+%@ q = chon(5, 6, 7, 8)
+%@ b = ngaunhien(1, 3)
+%@ s = ngaunhien(2, 8)
+%@ dieukien: p != q && ucln(b, q) == 1 && q + b*p < p*q
+%@ D = p*q*s
+%@ c = D - D/p - b*D/q
+Một ô tô đi quãng đường $AB$ trong ba giờ. Giờ thứ nhất đi được ${{ps(1, p)}}$ quãng đường, giờ thứ hai đi được ${{ps(b, q)}}$ quãng đường, giờ thứ ba đi được ${{c}}$ km. Quãng đường $AB$ dài
+\choice{\True ${{D}}$ km}
+{${{D-c}}$ km \sai{Đó là quãng đường đi trong hai giờ đầu. Đề hỏi cả quãng đường $AB$.}}
+{${{3*c}}$ km \sai{Ba giờ không đi được ba quãng bằng nhau. Tính phần quãng đường đi trong giờ thứ ba trước.}}
+{${{D+c}}$ km \sai{${{c}}$ km đã nằm trong quãng đường $AB$. Giờ thứ ba đi $1-{{ps(1, p)}}-{{ps(b, q)}}$ quãng đường.}}
+\loigiai{Giờ thứ ba đi được $1-{{ps(1, p)}}-{{ps(b, q)}}={{ps(p*q-q-b*p, p*q)}}$ quãng đường. Quãng đường $AB$ dài ${{c}}:{{ps(p*q-q-b*p, p*q)}}={{D}}$ km.}
 \end{ex}
 
 \begin{extf}
@@ -205,13 +216,14 @@ Bạn An tính $A=-\dfrac{3}{4}+\dfrac{1}{4}:\dfrac{1}{2}$ qua ba bước. Bư�
 \end{ex}
 
 \begin{exfb}
-%@ k = chon(3, 5, 7)
-Có bao nhiêu số tự nhiên $n$ thỏa mãn $\left(-\dfrac{1}{2}\right)^n\le -{{ps(1, 2^k)}}$?
-\goiy{Với $n$ chẵn thì $\left(-\dfrac{1}{2}\right)^n$ là số âm hay số dương?}
+%@ a = chon(2, 3, 4, 5)
+%@ k = chon(3, 5, 7, 9, 11)
+Có bao nhiêu số tự nhiên $n$ thỏa mãn $\left(-\dfrac{1}{ {{a}} }\right)^n\le -\dfrac{1}{ {{a}}^{ {{k}} } }$?
+\goiy{Với $n$ chẵn thì $\left(-\dfrac{1}{ {{a}} }\right)^n$ là số âm hay số dương?}
 \shortans{{{(k+1)/2}}}
 \saithuong{{{k}}}{Với $n$ chẵn thì lũy thừa là số dương, không nhỏ hơn số âm. Chỉ xét $n$ lẻ.}
 \saithuong{{{(k-1)/2}}}{Dấu $\le$ cho phép bằng, nên $n={{k}}$ cũng thỏa mãn.}
-\loigiai{Với $n$ chẵn (kể cả $n=0$), $\left(-\dfrac{1}{2}\right)^n>0$, không thỏa mãn. Với $n$ lẻ, $\left(-\dfrac{1}{2}\right)^n=-\dfrac{1}{2^n}$, và $-\dfrac{1}{2^n}\le-\dfrac{1}{2^{ {{k}} }}$ khi $2^n\le 2^{ {{k}} }$, tức là $n\le {{k}}$. Các số lẻ từ $1$ đến ${{k}}$ có ${{(k+1)/2}}$ số.}
+\loigiai{Với $n$ chẵn (kể cả $n=0$), $\left(-\dfrac{1}{ {{a}} }\right)^n>0$, không thỏa mãn. Với $n$ lẻ, $\left(-\dfrac{1}{ {{a}} }\right)^n=-\dfrac{1}{ {{a}}^n}$, và $-\dfrac{1}{ {{a}}^n}\le-\dfrac{1}{ {{a}}^{ {{k}} } }$ khi ${{a}}^n\le {{a}}^{ {{k}} }$, tức là $n\le {{k}}$. Các số lẻ từ $1$ đến ${{k}}$ có ${{(k+1)/2}}$ số.}
 \end{exfb}
 
 \begin{exfb}

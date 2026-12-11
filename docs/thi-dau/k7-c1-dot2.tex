@@ -50,12 +50,13 @@ Mỗi khẳng định sau về cách viết và so sánh số hữu tỉ đúng 
 \end{extf}
 
 \begin{exfb}
-%@ a = ngaunhien(1, 4)
-Số nghịch đảo của $-{{a}}{,}5$ là số nào? (viết dạng a/b)
-\shortans{{{ps(-2, 2*a+1)}}}
-\saithuong{{{ps(2*a+1, 2)}}}{Đó là số đối. Số nghịch đảo của $x$ là số $y$ sao cho $x\cdot y=1$.}
-\saithuong{{{ps(2, 2*a+1)}}}{Tích hai số nghịch đảo bằng $1$, nên hai số đó cùng dấu.}
-\loigiai{$-{{a}}{,}5={{ps(-(2*a+1), 2)}}$ nên số nghịch đảo là ${{ps(-2, 2*a+1)}}$.}
+%@ a = ngaunhien(0, 9)
+%@ b = chon(2, 4, 5, 6, 8)
+Số nghịch đảo của $-{{a}}{,}{{b}}$ là số nào? (viết dạng a/b)
+\shortans{{{ps(-10, 10*a+b)}}}
+\saithuong{{{ps(10*a+b, 10)}}}{Đó là số đối. Số nghịch đảo của $x$ là số $y$ sao cho $x\cdot y=1$.}
+\saithuong{{{ps(10, 10*a+b)}}}{Tích hai số nghịch đảo bằng $1$, nên hai số đó cùng dấu.}
+\loigiai{$-{{a}}{,}{{b}}=-\dfrac{ {{10*a+b}} }{10}={{ps(-(10*a+b), 10)}}$ nên số nghịch đảo là ${{ps(-10, 10*a+b)}}$.}
 \end{exfb}
 
 \begin{ex}
@@ -136,13 +137,15 @@ Tìm $x$, biết $x+{{ps(a, b)}}$ bằng số đối của ${{ps(c, d)}}$ (viế
 \man{3}{Vận dụng}
 
 \begin{exfb}
-%@ k = ngaunhien(2, 9)
-%@ dieukien: k != 2 && k != 3 && k != 6
-Tìm $x$, biết $\dfrac{x}{2}-\dfrac{x}{3}={{ps(1, k)}}$ (viết dạng a/b).
-\shortans{{{ps(6, k)}}}
-\saithuong{{{ps(k, 6)}}}{Từ $\dfrac{x}{6}={{ps(1, k)}}$ thì $x=6\cdot{{ps(1, k)}}$, không phải ${{k}}:6$.}
-\saithuong{{{ps(-1, k)}}}{$\dfrac{x}{2}-\dfrac{x}{3}=x\cdot\left(\dfrac{1}{2}-\dfrac{1}{3}\right)$, không phải $\dfrac{x}{2-3}$.}
-\loigiai{$\dfrac{x}{2}-\dfrac{x}{3}=x\cdot\left(\dfrac{1}{2}-\dfrac{1}{3}\right)=\dfrac{x}{6}$. Vậy $\dfrac{x}{6}={{ps(1, k)}}$, nên $x=6\cdot{{ps(1, k)}}={{ps(6, k)}}$.}
+%@ p = chon(2, 3, 4, 5)
+%@ q = chon(3, 4, 5, 6, 7)
+%@ k = ngaunhien(2, 12)
+%@ dieukien: p < q && p*q != (q-p)*k
+Tìm $x$, biết $\dfrac{x}{ {{p}} }-\dfrac{x}{ {{q}} }={{ps(1, k)}}$ (viết dạng a/b).
+\shortans{{{ps(p*q, (q-p)*k)}}}
+\saithuong{{{ps((q-p)*k, p*q)}}}{Từ $x\cdot{{ps(q-p, p*q)}}={{ps(1, k)}}$ thì $x={{ps(1, k)}}:{{ps(q-p, p*q)}}$, phải nhân với số nghịch đảo.}
+\saithuong{{{ps(p-q, k)}}}{$\dfrac{x}{ {{p}} }-\dfrac{x}{ {{q}} }=x\cdot\left(\dfrac{1}{ {{p}} }-\dfrac{1}{ {{q}} }\right)$, không phải $\dfrac{x}{ {{p}}-{{q}} }$.}
+\loigiai{$\dfrac{x}{ {{p}} }-\dfrac{x}{ {{q}} }=x\cdot\left(\dfrac{1}{ {{p}} }-\dfrac{1}{ {{q}} }\right)=x\cdot{{ps(q-p, p*q)}}$. Vậy $x={{ps(1, k)}}:{{ps(q-p, p*q)}}={{ps(p*q, (q-p)*k)}}$.}
 \end{exfb}
 
 \begin{exsx}
