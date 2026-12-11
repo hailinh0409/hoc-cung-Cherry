@@ -8,8 +8,8 @@
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
  */
-const GN_HIEN=['subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
-const GN_THE={subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt'};
+const GN_HIEN=['bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
+const GN_THE={bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>'};
 let GN_LT=false;
@@ -114,14 +114,14 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body
   on('[data-ds]',(b,e)=>{e.stopPropagation();sfx.tap();tcDsCd(chs,ts,X)});
   const c=el.querySelector('.tc-bai.cur');if(c)setTimeout(()=>{const B=$('#tchu');B.scrollTop=Math.max(0,c.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop-B.clientHeight*.35)},0);
   typeset(el)}
-function tcVao(t,i){if(hasTram(t))return startTram(t,i);if(hasTheory(t)&&!GV())return lessonPick(t);curT=t;startLevel(i)}
+function tcVao(t,i){if(window.bmtCo&&bmtCo(t)&&t.trams[i]&&t.trams[i].mans)return bmtMo(t);if(hasTram(t))return startTram(t,i);if(hasTheory(t)&&!GV())return lessonPick(t);curT=t;startLevel(i)}
 // Bảng giữa màn (bấm ra ngoài thì tắt)
 function tcBang(html,c){const J=$('#journey');let h=$('#tcHop');if(h)h.remove();h=document.createElement('div');h.id='tcHop';h.className='tc-hop';
   h.innerHTML=`<div class="tc-hc" style="--c:${c.c};--d:${c.d}"><button type="button" class="jx" data-hx aria-label="Đóng">×</button>${html}</div>`;
   J.appendChild(h);bkChan();const dong=()=>{const x=$('#tcHop');if(x)x.remove()};
   h.onclick=e=>{if(e.target===h){sfx.tap();dong()}};h.querySelector('[data-hx]').onclick=()=>{sfx.tap();dong()};typeset(h);return [h,dong]}
 // Bấm một bài: các trạm của bài (tên, sao), bấm trạm là vào học
-function tcBai(t,ts){const TR=hasTram(t),L=lessonOf(t),n=nMan(t),ten=TR?tramTen(t):null,B=tcBaiTen(L,t,0),X=TC_MACH[tcMach(L&&L.ch)];
+function tcBai(t,ts){if(window.bmtCo&&bmtCo(t))return bmtMo(t);const TR=hasTram(t),L=lessonOf(t),n=nMan(t),ten=TR?tramTen(t):null,B=tcBaiTen(L,t,0),X=TC_MACH[tcMach(L&&L.ch)];
   let li='';for(let i=0;i<n;i++){const s=tcO(t,i,ts),b=bestOf(t,i),nm=ten&&ten[i]?ten[i].name:n>1?`Màn ${i+1}`:t.title;
     li+=`<button type="button" class="tc-tr ${s}" data-tr="${i}"><i>${s==='lock'?lockSVG:i+1}</i><span>${esc(isRuong(t,i)?'Tổng hợp':nm)}</span>${stars(b)}</button>`}
   const [h,dong]=tcBang(`<p class="tc-hk2">${B.so?'Bài '+B.so+' · ':''}${esc(L&&L.ch?L.ch.title:'')}</p><h2>${esc(B.ten||t.title)}</h2><div class="tc-trs">${li}</div>${GV()?`<button type="button" class="tc-sua" id="tcSua">✎ Sửa bài · Dán bản mới${t.status!=='giao'?' (bản thử)':''}</button>`:''}`,X);

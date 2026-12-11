@@ -477,7 +477,7 @@ function parseTram(body, n, line, errors, warnings) {
   // \ruong: rương trộn cuối bài (thầy chốt 10/12/2026), 6–8 câu trộn các trạm trước + câu vận dụng; ô hiện hình rương
   const ruong = /\\ruong(?![a-zA-Z])/.test(rest); if (ruong) rest = rest.replace(/\\ruong(?![a-zA-Z])\s*/g, '');
   // Trạm luyện (thầy chốt 09/12/2026): trạm chỉ gồm câu hỏi, không có lượt chat nào
-  const luyen = !rest.replace(ENV, '').replace(/\\cannho\s*\{[^{}]*\}\s*\{[^{}]*\}/g, '').trim();
+  const luyen = !rest.replace(ENV, '').replace(/\\cannho\s*\{[^{}]*\}\s*\{[^{}]*\}/g, '').replace(/\\mannho(?![a-zA-Z])\s*\{[^{}]*\}/g, '').trim();
   if (!goal && !luyen) err('thiếu \\muctieu{em làm được gì sau trạm}');
   // \cannho{k6-b6:3}{nhãn}: kĩ năng nền ở trạm cũ (thầy chốt 01/12/2026). Màn giới thiệu trạm hiện chip "Cần nhớ",
   // chạm thì mở Ôn nhanh (thẻ + 1–2 câu thử của trạm cũ). Phương án sai trỏ tới được bằng \sai[k6-b6:3]{…}{…}.
@@ -491,12 +491,29 @@ function parseTram(body, n, line, errors, warnings) {
     return '';
   });
   if (cannho.length > 3) err('tối đa 3 \\cannho mỗi trạm');
+  // \mannho{Tên màn}: chia trạm luyện thành các màn nhỏ khoảng 1 phút (micro learning, thầy chốt 11/12/2026).
+  // Câu sau mỗi \mannho thuộc màn đó; app thêm màn ⚡ Trộn nhanh trước màn 🏆 (màn chỉ gồm câu \muc{3}). Xem chiaMan.
+  const mans = [], manDem = [];
+  if (/\\mannho(?![a-zA-Z])/.test(rest)) {
+    const parts = rest.split(/\\mannho(?![a-zA-Z])\s*\{([^{}]*)\}/), dem = x => (x.match(new RegExp(ENV.source, 'g')) || []).length;
+    if (dem(parts[0])) err('câu đầu tiên phải nằm sau \\mannho{tên màn}');
+    for (let k = 1; k < parts.length; k += 2) { const ten = parts[k].trim();
+      if (!ten || [...ten].length > 40) err('\\mannho cần tên ngắn (1–40 kí tự)');
+      mans.push({ ten }); manDem.push(dem(parts[k + 1])); }
+    rest = parts.filter((_, k) => k % 2 === 0).join('\n');
+  }
   const qbody = [];
   rest = rest.replace(ENV, m => { qbody.push(m); return ''; });
   const before = errors.length;
   const qs = readQuestions(qbody.join('\n'), { tram: n }, errors);
   for (const er of errors.slice(before)) er.msg = `Trạm ${n}: ${er.msg}`;
   if (kinang) for (const q of qs) q.kn = [...new Set([kinang, ...(q.kn || [])])];
+  if (mans.length) {
+    if (!luyen || ruong) err('\\mannho chỉ dùng cho trạm kĩ năng chỉ gồm câu hỏi (không dùng cho rương)');
+    else if (manDem.reduce((a, b) => a + b, 0) === qs.length) { let j = 0; manDem.forEach((c, m) => { for (let x = 0; x < c; x++) qs[j++].man = m; });
+      mans.forEach((m, k) => { m.n = manDem[k]; if (!m.n) err(`màn nhỏ "${m.ten}" chưa có câu nào`);
+        else if (m.n < 3 || m.n > 8) warnings.push({ line, msg: `Trạm ${n}: màn nhỏ "${m.ten}" nên có 3–8 câu, khoảng 1 phút (đang có ${m.n})` }); }); }
+  }
   if (luyen) {
     if (qs.some(q => q.type === 'extl')) err('trạm không dùng câu tự luận extl');
     if (qs.length < 3 || qs.length > 40) err(`trạm chỉ câu hỏi cần 3–40 câu (đang có ${qs.length})`);
@@ -504,12 +521,13 @@ function parseTram(body, n, line, errors, warnings) {
     const warn = msg => warnings.push({ line, msg: `Trạm ${n}: ${msg}` });
     for (let k = 2; k < qs.length; k++) if (['ex', 'extf'].includes(qs[k].type) && qs[k - 1].type === qs[k].type && qs[k - 2].type === qs[k].type) { warn(`câu ${k - 1}–${k + 1} là 3 câu ${TRAM_TEN[qs[k].type]} liền nhau, nên xen dạng khác`); break; }
     if (ruong) { if (qs.length >= 3 && (qs.length < 6 || qs.length > 8)) warn(`rương trộn nên có 6–8 câu (đang có ${qs.length})`); }
+    else if (mans.length) { if (qs.length > 40) warn(`trạm có màn nhỏ nên dưới 40 câu (đang có ${qs.length})`); }
     else if (chiaPhan(qs)) { if (qs.length > 36) warn(`trạm 3 phần nên có 24–36 câu (đang có ${qs.length})`); } // thầy chốt 11/12/2026
     else if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026; trạm dài hơn thì chia 3 phần (≥ PHAN_MIN câu mức 1 và mức 2)
     if (!qs.some(q => KEO_THA_Q.has(q.type))) warn('chưa có câu kéo thả (phân loại, nối ý, sắp xếp, điền thẻ, sơ đồ, tìm dòng sai)');
     for (let k = 1; k < qs.length; k++) if ((qs[k].muc || 1) < (qs[k - 1].muc || 1)) { warn(`câu ${k + 1} dễ hơn câu trước (\\muc), nên xếp dễ → khó`); break; }
     const chat = { parts: [{ title: name, goal: goal || '', screens: [] }], tram: true };
-    return { n, name, goal: goal || '', yc: yc || '', chat, qs, luyen: true, ...(ruong ? { ruong: true } : {}), ...(kinang ? { kinang } : {}), ...(cannho.length ? { cannho } : {}) };
+    return { n, name, goal: goal || '', yc: yc || '', chat, qs, luyen: true, ...(ruong ? { ruong: true } : {}), ...(mans.length && !ruong ? { mans } : {}), ...(kinang ? { kinang } : {}), ...(cannho.length ? { cannho } : {}) };
   }
   if (ruong) err('\\ruong chỉ dùng cho trạm chỉ gồm câu hỏi');
   if (qs.some(q => !TRAM_QTYPES.has(q.type))) err('câu chấm sao chỉ dùng ex, exfb hoặc extf');
@@ -2221,4 +2239,23 @@ export function chiaPhan(qs, rnd = Math.random) {
   const p3 = [...c];
   for (const q of tron([...a, ...b].filter(q => q.params))) { if (p3.length >= PHAN_3) break; p3.push(q); }
   return [a, b, tron(p3)];
+}
+
+// Trạm luyện chia màn nhỏ (micro learning, thầy chốt 11/12/2026): mỗi \\mannho{tên} là một màn khoảng 1 phút, một bước kĩ năng.
+// Màn chỉ gồm câu \\muc{3} là màn 🏆 (giải trọn); trước màn 🏆 đầu tiên (hoặc cuối trạm nếu không có) app chèn màn ⚡ Trộn nhanh:
+// MAN_TRON câu lấy lại từ các màn thường, ưu tiên câu có tham số (đổi số). Trả về [{ten, loai: 'kn'|'tron'|'cup', qs}] hoặc null.
+export const MAN_TRON = 6;
+export function chiaMan(tr, rnd = Math.random) {
+  if (!tr || !tr.mans || !tr.mans.length || tr.ruong) return null;
+  const tron = x => x.map(q => [rnd(), q]).sort((u, v) => u[0] - v[0]).map(u => u[1]);
+  const out = tr.mans.map((m, k) => { const qs = tr.qs.filter(q => q.man === k);
+    return { ten: m.ten, loai: qs.length && qs.every(q => (q.muc || 1) === 3) ? 'cup' : 'kn', qs }; }).filter(m => m.qs.length);
+  const thuong = out.filter(m => m.loai === 'kn').flatMap(m => m.qs);
+  if (thuong.length >= 4) {
+    const co = tron(thuong.filter(q => q.params)), khong = tron(thuong.filter(q => !q.params));
+    const qs = tron([...co, ...khong].slice(0, MAN_TRON));
+    const k = out.findIndex(m => m.loai === 'cup');
+    out.splice(k < 0 ? out.length : k, 0, { ten: 'Trộn nhanh', loai: 'tron', qs });
+  }
+  return out;
 }

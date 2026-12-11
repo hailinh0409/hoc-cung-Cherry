@@ -107,3 +107,23 @@ test('chia trạm 3 phần: Dễ = mức 1, Vừa = mức 2, Trộn nhanh = mứ
   assert.equal(chiaPhan([...a.slice(0, PHAN_MIN - 1), ...b, ...c]), null); // trạm cũ: một lượt như trước
   assert.equal(chiaPhan([...a, ...b.slice(0, PHAN_MIN - 1)]), null);
 });
+
+// Màn nhỏ \mannho (micro learning, thầy chốt 11/12/2026)
+import { chiaMan, MAN_TRON, parseBank as docBaiMan } from '../lib/latex.js';
+test('\\mannho chia trạm luyện thành màn nhỏ; app thêm màn ⚡ Trộn nhanh trước màn 🏆', () => {
+  const c = (m, k) => `\\begin{ex}\n\\muc{${m}}\n%@ a = ngaunhien(2, 5)\nCâu ${k}: $x={{a}}$?\n\\choice{\\True $x={{a}}$}{$x={{a+1}}$}\n\\end{ex}\n`;
+  const src = `\\chude{x}\n\\begin{tram}{Thử}\n\\mannho{Bước một}\n${c(1, 1)}${c(1, 2)}${c(1, 3)}\\mannho{Bước hai}\n${c(2, 4)}${c(2, 5)}${c(2, 6)}\\mannho{Giải trọn}\n${c(3, 7)}${c(3, 8)}${c(3, 9)}\\end{tram}`;
+  const r = docBaiMan(src);
+  assert.deepEqual(r.errors, []);
+  const tr = r.trams[0];
+  assert.ok(tr.luyen);
+  assert.deepEqual(tr.mans.map(m => [m.ten, m.n]), [['Bước một', 3], ['Bước hai', 3], ['Giải trọn', 3]]);
+  assert.deepEqual(tr.qs.map(q => q.man), [0, 0, 0, 1, 1, 1, 2, 2, 2]);
+  const M = chiaMan(tr);
+  assert.deepEqual(M.map(m => m.loai), ['kn', 'kn', 'tron', 'cup']);
+  assert.equal(M[2].qs.length, MAN_TRON);
+  assert.ok(M[2].qs.every(q => q.man < 2));
+  // câu nằm trước \mannho đầu tiên là lỗi
+  assert.ok(docBaiMan(`\\chude{x}\n\\begin{tram}{Thử}\n${c(1, 0)}\\mannho{A}\n${c(1, 1)}${c(1, 2)}\\end{tram}`).errors.some(e => /sau \\mannho/.test(e.msg)));
+  assert.equal(chiaMan({ qs: [] }), null); // trạm không có \mannho: như cũ
+});
