@@ -1,7 +1,7 @@
-% Toán 9 · Kết nối tri thức · Chương V. Đường tròn · Bản nháp
+% Toán 9 · Chương V. Đường tròn · Bản nháp
 % Khung màn: docs/ban-do-tram/man-nho/k9.md
 % Mã bài: k9-b17 · phan: hinh-hoc
-\chude{Bài 17. Vị trí tương đối của hai đường tròn}
+\chude{Vị trí tương đối của hai đường tròn}
 
 \begin{tram}{Xét vị trí hai đường tròn}
 \muctieu{Dùng tổng và hiệu hai bán kính để xét vị trí tương đối của hai đường tròn.}
@@ -668,7 +668,7 @@ Hai đường tròn tiếp xúc ngoài tại $T$. Tính $OO'$ theo $OT$ và $O'T
 \begin{exfb}
 \muc{1}
 %@ a = chon(3, 4, 5, 6)
-Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{a}}$, tiếp xúc ngoài tại $T$. Tính $OO'$.
+Hai đường tròn tâm $O$, $O'$ có cùng bán kính ${{a}}$, tiếp xúc ngoài tại $T$. Tính $OO'$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(2,0){B}
@@ -957,7 +957,7 @@ Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và 
 \muc{2}
 %@ a = chon(5, 6, 7, 8)
 %@ b = chon(2, 3, 4)
-Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Bạn An tính $OO'={{a+b}}$. Điền kết quả đúng.
+Hai đường tròn tâm $O$, $O'$ tiếp xúc trong tại $T$. Biết $OT={{a}}$ và $OO'={{a-b}}$. Tính bán kính $O'T$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(0.8,0){B}
@@ -970,10 +970,9 @@ Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và 
 \tkzLabelPoint[below right](B){$O'$}
 \tkzLabelPoint[above](U){$T$}
 \end{tikzpicture}
-\shortans{{{a-b}}}
-\saithuong{{{a+b}}}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
-\saithuong{{{b-a}}}{Hãy lấy bán kính lớn trừ bán kính nhỏ.}
-\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\shortans{{{b}}}
+\saithuong{{{2*a-b}}}{Khi tiếp xúc trong, $O'$ nằm giữa $O$ và $T$, nên $O'T=OT-OO'$.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $O'T=OT-OO'={{a}}-{{a-b}}={{b}}$.}
 \end{exfb}
 
 \begin{exmatch}
@@ -1025,7 +1024,7 @@ Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và 
 \muc{2}
 %@ a = chon(5, 6, 7, 8)
 %@ b = chon(2, 3, 4)
-Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Bạn An lấy tổng hai bán kính để tính $OO'$. Chọn kết quả đúng.
+Hai đường tròn tâm $O$, $O'$ tiếp xúc trong tại $T$. Biết $O'T={{b}}$ và $OO'={{a-b}}$. Chọn bán kính $OT$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(0.8,0){B}
@@ -1038,8 +1037,8 @@ Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và 
 \tkzLabelPoint[below right](B){$O'$}
 \tkzLabelPoint[above](U){$T$}
 \end{tikzpicture}
-\choice{\True ${{a-b}}$}{${{a+b}}$ \sai{Hãy xem điểm tiếp xúc có nằm giữa hai tâm hay không.}}{${{b-a}}$ \sai{Khoảng cách giữa hai tâm phải dương.}}
-\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\choice{\True ${{a}}$}{${{a+b}}$ \sai{Khi tiếp xúc trong, $O'$ nằm giữa $O$ và $T$, nên $OT=OO'+O'T$.}}{${{a-b}}$ \sai{Đó là độ dài $OO'$.}}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OT=OO'+O'T={{a-b}}+{{b}}={{a}}$.}
 \end{ex}
 
 \mannho{Dây chung}
@@ -1153,7 +1152,7 @@ Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $A
 \begin{exfb}
 \muc{3}
 %@ k = chon(1, 2, 3)
-Hai đường tròn có dây chung $AB$. Biết $H$ là trung điểm của $AB$ và $AH^2={{9*k*k}}$. Tính $AB$.
+Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $AB$ tại $H$. Biết $HB={{3*k}}$. Tính $AB$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(2,0){Q}
@@ -1172,8 +1171,8 @@ Hai đường tròn có dây chung $AB$. Biết $H$ là trung điểm của $AB$
 \tkzLabelPoint[above right](H){$H$}
 \end{tikzpicture}
 \shortans{{{6*k}}}
-\saithuong{{{3*k}}}{Khai căn cho độ dài nửa dây. Em cần tính độ dài cả dây.}
-\loigiai{$AH=\sqrt{{{9*k*k}}}={{3*k}}$ nên $AB=2AH={{6*k}}$.}
+\saithuong{{{3*k}}}{Đó là độ dài nửa dây. Em cần tính độ dài cả dây.}
+\loigiai{Đoạn nối tâm đi qua trung điểm $H$ của dây chung, nên $AB=2HB={{6*k}}$.}
 \end{exfb}
 
 \begin{ex}
@@ -1203,7 +1202,7 @@ Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $A
 \begin{exfb}
 \muc{3}
 %@ k = chon(1, 2)
-Hai đường tròn cùng bán kính ${{5*k}}$ có dây chung $AB$. Biết $OH={{3*k}}$ như hình và $AH={{4*k}}$. Tính $AB$.
+Hai đường tròn cùng bán kính ${{5*k}}$ có dây chung $AB$. Biết $OH={{3*k}}$ như hình. Tính $AB$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(1.5,0){Q}
@@ -1223,8 +1222,8 @@ Hai đường tròn cùng bán kính ${{5*k}}$ có dây chung $AB$. Biết $OH={
 \end{tikzpicture}
 \shortans{{{8*k}}}
 \saithuong{{{4*k}}}{Đề hỏi cả dây chung. Hãy cộng độ dài hai nửa dây.}
-\saithuong{{{6*k}}}{Đoạn $OH$ nằm trên đoạn nối tâm. Em cần dùng nửa dây $AH$.}
-\loigiai{Đoạn nối tâm đi qua trung điểm $H$ của dây chung, nên $AB=2AH=2\cdot{{4*k}}={{8*k}}$.}
+\saithuong{{{6*k}}}{Đoạn $OH$ nằm trên đoạn nối tâm. Em cần tính nửa dây $AH$.}
+\loigiai{Tam giác $OAH$ vuông tại $H$, nên $AH=\sqrt{{{5*k}}^2-{{3*k}}^2}={{4*k}}$. Vậy $AB=2AH={{8*k}}$.}
 \end{exfb}
 
 \end{tram}
