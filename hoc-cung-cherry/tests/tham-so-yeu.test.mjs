@@ -110,3 +110,42 @@ test('rút đề mùa mới: câu cố định đã gặp mùa trước chỉ ra
   const lv = daThay({ rcu: { a0: 1, a1: 1, p0: 1 } });
   for (let n = 0; n < 20; n++) assert.deepEqual(rutDon(R(), [3, 0, 0, 0], {}, 1, false, lv).map(x => x.key).sort(), ['b0', 'b1', 'p0']);
 });
+
+// \Neu{biểu thức}: phương án / ý Đúng-Sai đúng khi biểu thức đúng với bộ số (làm dày kho, 11/12/2026)
+test('\\Neu: đáp án đổi theo bộ số, lời "sai" chỉ hiện khi ý sai', () => {
+  const ex = mot(['\\begin{ex}', '%@ n = ngaunhien(2, 60)', 'Số ${{n}}$ là', '\\choice{\\Neu{nguyento(n)} số nguyên tố \\sai{Có ước khác 1 và chính nó.}}',
+    '{\\Neu{nguyento(n) == 0} hợp số \\sai{Chỉ có hai ước.}}{số $0$}{số $1$}', '\\end{ex}'].join('\n'));
+  const tf = mot(['\\begin{extf}', '%@ a = ngaunhien(2, 60)', 'Cho số ${{a}}$.', '\\choiceTF{\\Neu{a \\% 2 == 0} ${{a}}$ chẵn \\sai{${{a}}$ lẻ.}}{\\True ${{a}}>1$}', '\\end{extf}'].join('\n'));
+  assert.equal(ex.opts[0].dk, 'nguyento(n)');
+  assert.equal(tf.items[0].dk, 'a % 2 == 0');
+  for (let s = 1; s <= 40; s++) {
+    const r = instantiate(ex, seeded(s)), n = +r.stem.match(/\d+/)[0];
+    const nt = n > 1 && Array.from({ length: n - 2 }, (_, i) => i + 2).every(d => n % d);
+    assert.deepEqual(r.opts.map(o => o.ok), [nt, !nt, false, false]);
+    assert.equal(!!r.opts[0].why, !nt, 'phương án đúng không mang lời "sai"'); assert.equal(!!r.opts[1].why, nt);
+    const t = instantiate(tf, seeded(s)), a = +t.stem.match(/\d+/)[0];
+    assert.equal(t.items[0].ok, a % 2 === 0);
+    assert.equal(!!t.items[0].why, a % 2 !== 0);
+  }
+  assert.equal(thamSoYeu(ex), false); assert.equal(thamSoYeu(tf), false);
+});
+
+test('\\Neu: báo lỗi khi dùng sai', () => {
+  const loi = src => parseBank('\\chude{T}\n\\man{1}{M}\n' + src).errors.map(e => e.msg).join(' | ');
+  assert.match(loi('\\begin{ex}\nChọn\n\\choice{\\Neu{1} a}{\\True b}{c}{d}\n\\end{ex}'), /Neu/, 'không có tham số');
+  assert.match(loi('\\begin{ex}\n%@ a = ngaunhien(1, 5)\nChọn ${{a}}$\n\\choice{\\True\\Neu{a > 2} a}{b}{c}{d}\n\\end{ex}'), /Neu/, 'vừa \\True vừa \\Neu');
+  // bộ số làm 2 phương án cùng đúng: báo lỗi ngay khi đọc bài
+  assert.match(loi('\\begin{ex}\n%@ a = ngaunhien(1, 5)\nChọn ${{a}}$\n\\choice{\\Neu{a > 0} x}{\\Neu{a > 0} y}{c}{d}\n\\end{ex}'), /phương án đúng/);
+});
+
+test('kho Thi đấu trong docs/thi-dau dựng đề không lỗi', async () => {
+  const fs = await import('node:fs'), path = await import('node:path');
+  const thu = new URL('../../docs/thi-dau/', import.meta.url);
+  if (!fs.existsSync(thu)) return;
+  for (const f of fs.readdirSync(thu).filter(f => /^k\d.*\.tex$/.test(f))) {
+    const P = parseBank(fs.readFileSync(new URL(f, thu), 'utf8'));
+    assert.deepEqual(P.errors, [], f);
+    for (const q of P.levels.flatMap(l => l.qs).filter(q => q.params))
+      for (let s = 1; s <= 30; s++) assert.doesNotThrow(() => instantiate(q, seeded(s * 7919)), `${f}: ${q.stem.slice(0, 60)}`);
+  }
+});

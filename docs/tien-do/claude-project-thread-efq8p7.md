@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-efq8p7` · PR: (điền sau khi mở)
 - Người đang làm: Claude · Cập nhật lần cuối: 11/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ thầy duyệt (chưa gộp)
 
 ## Bắt đầu từ đâu
 Chạy `cd hoc-cung-cherry && node scripts/tham-so-yeu.mjs ../docs/thi-dau/k*.tex` để xem câu còn yếu (file:dòng). Sửa từng câu trong `docs/thi-dau/*.tex`.
@@ -20,8 +20,11 @@ Sau PR #198 (đã gộp 11/12), câu có tham số yếu (đáp án không đổ
 - [x] Cú pháp `\Neu{biểu thức}` trong phương án / ý Đúng-Sai: đúng khi biểu thức đúng theo bộ số (`lib/latex.js` opt, `lib/params.js` fillQ `dung`). Trắc nghiệm: bộ số nào cho khác 1 phương án đúng thì báo lỗi lúc dựng (thêm `dieukien`). Trong `\Neu` viết `\%` cho phép chia lấy dư. Hàm mới `nguyento(n)`.
 - [x] `scripts/tham-so-yeu.mjs`: liệt kê câu yếu, kiểm tra 300 bộ số.
 
+- [x] Sửa 95 câu yếu trong `docs/thi-dau/k*.tex` (lớp 6–9): đáp án đổi theo số bằng `\Neu`, nới miền tham số, thêm tham số. Còn 1 câu (k8-c5-dot1, câu lượng mưa: câu chữ thuần, không đổi theo số được).
+- [x] Kiểm thử: `tests/tham-so-yeu.test.mjs` (\Neu, báo lỗi, toàn kho dựng đề không lỗi); tài liệu `docs/soan-bai.md`, skill cu-phap, `docs/thi-dau/luat.md`.
+
 ## Đang làm dở
-- Sửa câu yếu: lúc bắt đầu có 110/338 câu yếu trong 30 file `docs/thi-dau/k*.tex`.
+- Chờ thầy duyệt PR. Sau khi gộp: nạp lại các file Kho nháp lên app.
 
 ## Lưu ý cho người tiếp quản
 - Các file Kho Thi đấu này trên app đang ở trạng thái nháp (draft). Sau khi thầy duyệt, cần nạp lại lên app (skill nap-bai-cho-cherry).
