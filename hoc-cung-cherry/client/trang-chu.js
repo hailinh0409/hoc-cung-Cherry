@@ -46,33 +46,31 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
   $$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
 
 /* ---------- Bảng xếp hạng Chăm chỉ tuần (thầy chốt 11/12/2026) ----------
-   Nút "Xếp hạng" ở thanh dưới. MỘT bảng xếp theo Điểm chăm chỉ = XP kiếm trong tuần (P.wk.xp, làm mới thứ Hai) từ MỌI hoạt động:
-   trạm, luyện tập, thi đấu, thử thách. Thầy cho hiện số điểm để các em biết cần bao nhiêu điểm vào top (XP ẩn ở mọi chỗ khác).
-   Học sinh thấy top 10 + 2 bạn trên, 2 bạn dưới mình (kèm điểm); thầy thấy toàn bộ danh sách (thầy chốt 11/12/2026). Hai phạm vi: Khối em (mặc định, ít bạn hơn nên dễ có chỗ trong top) và Toàn CLB.
-   Dữ liệu: thẻ gọn trong PLAYERS (lib/xep-hang.js danhSachHs gửi top 50 tuần theo wk_xp của khối em và toàn CLB).
+   Nút "Xếp hạng" ở thanh dưới. MỘT bảng xếp theo XP kiếm trong tuần (P.wk.xp, làm mới thứ Hai) từ MỌI hoạt động:
+   trạm, luyện tập, thi đấu, thử thách. Thầy cho hiện XP tuần trên bảng (ghi là XP, ít số thống kê; XP ẩn ở mọi chỗ khác).
+   Học sinh thấy top 10 + 2 bạn trên, 2 bạn dưới mình (kèm điểm); thầy thấy toàn bộ danh sách (thầy chốt 11/12/2026). Một bảng chung toàn CLB, không chia khối (thầy chốt 11/12).
+   Dữ liệu: thẻ gọn trong PLAYERS (lib/xep-hang.js danhSachHs gửi top 50 tuần theo wk_xp toàn CLB).
    Cân điểm (client/app.js recordQ, thu-thach.js ttHet): câu đúng 10, câu Thi đấu 2× điểm câu (20–60), Thử thách 3 mỗi điểm;
    một câu chỉ tính lần đúng đầu trong ngày; máy chủ chặn điểm tuần tăng nhanh hơn XP (lib/validate.js). Bảng Thi đấu riêng vẫn ở trang Thi đấu. */
-const XH_TOP=10,XH_QUANH=2,XH_MAX=50;let XH_K='khoi'; // XH_MAX: máy chủ chỉ gửi top 50 tuần (lib/xep-hang.js TOP_N), dưới đó không đánh số
+const XH_TOP=10,XH_QUANH=2,XH_MAX=50; // XH_MAX: máy chủ chỉ gửi top 50 tuần (lib/xep-hang.js TOP_N), dưới đó không đánh số
 function xepHang(){if(!$('#xhang')){const s=document.createElement('section');s.className='scr';s.id='xhang';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="xhBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
-  const me=ACC.id,w=weekId(),k=ACC.khoi||curK,diem=p=>p.wk&&p.wk.w===w?Math.floor(p.wk.xp||0):0;
+  const me=ACC.id,w=weekId(),diem=p=>p.wk&&p.wk.w===w?Math.floor(p.wk.xp||0):0;
   const meDoc={...(PLAYERS.find(p=>p.id===me)||{}),id:me,name:ACC.name,khoi:ACC.khoi,nick:P.nick,avatar:P.avatar,eq:P.eq,wk:wkE()};
   const all=[...PLAYERS.filter(p=>p.id!==me),...(ACC.teacher?[]:[meDoc])];
-  const rows=all.filter(p=>diem(p)>0&&(XH_K==='clb'||p.khoi===k)).sort((a,b)=>diem(b)-diem(a)||(a.nick||a.name||'').localeCompare(b.nick||b.name||'','vi'));
-  const hang=rows.findIndex(p=>p.id===me),toi=diem(meDoc),moc=rows.length>=XH_TOP?diem(rows[XH_TOP-1]):0;
-  if(!ACC.teacher&&XH_K==='khoi'&&hang===0&&toi>=300&&!P.stats.weekTop){P.stats.weekTop=1;save();syncMine()}
+  const rows=all.filter(p=>diem(p)>0).sort((a,b)=>diem(b)-diem(a)||(a.nick||a.name||'').localeCompare(b.nick||b.name||'','vi'));
+  const hang=rows.findIndex(p=>p.id===me),toi=diem(meDoc);
+  if(!ACC.teacher&&hang===0&&toi>=300&&!P.stats.weekTop){P.stats.weekTop=1;save();syncMine()}
   const con=Math.max(1,Math.round((Date.parse(addDays(w,7))-Date.parse(vnDay()))/864e5));
-  const row=(p,i)=>`<button type="button" class="brow xhr${p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i<XH_MAX||ACC.teacher?i+1:''}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.id===me?'Em':p.nick||p.name||'?')}</b>${XH_K==='clb'?`<small>Khối ${esc(p.khoi||'?')}</small>`:''}</span><b class="blp">${diem(p)}</b></button>`;
-  const the=ACC.teacher?'':`<div class="xh-em"><div><small>Em</small><b>${hang<0?'Chưa xếp hạng':hang<XH_MAX?'Hạng '+(hang+1):'Ngoài top '+XH_MAX}</b></div><div class="xh-so"><b>${toi}</b><small>điểm</small></div>
-    <p>${!toi?'Làm đúng một câu bất kỳ để vào bảng!':hang===0?'Em đang dẫn đầu, giữ vững nhé!':`Thêm <b>${diem(rows[hang-1])-toi+1}</b> điểm là vượt ${esc(rows[hang-1].nick||rows[hang-1].name||'bạn trên')}.${hang>=XH_TOP?` Còn <b>${Math.max(1,moc-toi+1)}</b> điểm để vào top ${XH_TOP}.`:''}`}</p></div>`;
+  const row=(p,i)=>`<button type="button" class="brow xhr${p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i<XH_MAX||ACC.teacher?i+1:''}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.id===me?'Em':p.nick||p.name||'?')}</b><small>Khối ${esc(p.khoi||'?')}</small></span><b class="blp">${diem(p)}<small> XP</small></b></button>`;
+  // Thầy chốt 11/12: ghi là XP, ít số: chỉ một dòng mục tiêu gần (vượt bạn ngay trên mình)
+  const the=ACC.teacher||hang===0?'':`<p class="xh-muc">${!toi?'Làm đúng một câu để vào bảng!':`Thêm <b>${diem(rows[hang-1])-toi+1} XP</b> là vượt ${esc(rows[hang-1].nick||rows[hang-1].name||'bạn trên')}`}</p>`;
   // Học sinh: top 10, rồi ⋯ và 2 bạn trên, 2 bạn dưới mình; thầy: toàn bộ
   const hien=ACC.teacher?rows.map((_,i)=>i):[...new Set([...rows.slice(0,XH_TOP).map((_,i)=>i),...(hang>=0?rows.map((_,i)=>i).slice(Math.max(0,hang-XH_QUANH),hang+XH_QUANH+1):[])])],ds=[];
   hien.forEach((i,n)=>{if(n&&i>hien[n-1]+1)ds.push('<div class="xh-cach">⋯</div>');ds.push(row(rows[i],i))});
-  $('#xhBody').innerHTML=`<h2 class="tc-h">Chăm chỉ tuần</h2><p class="xh-sub">Làm gì cũng được điểm: trạm, luyện tập, thi đấu, thử thách. Làm mới sau ${con} ngày.</p>
-    <div class="seg xh-seg"><button type="button" data-xk="khoi" class="${XH_K==='khoi'?'on':''}">Khối ${esc(k||'')}</button><button type="button" data-xk="clb" class="${XH_K==='clb'?'on':''}">Toàn CLB</button></div>${the}
+  $('#xhBody').innerHTML=`<h2 class="tc-h">Chăm chỉ tuần</h2><p class="xh-sub">Làm gì cũng có XP. Làm mới sau ${con} ngày.</p>${the}
     <div class="xh-ds">${rows.length?ds.join(''):'<div class="tempty">Tuần này chưa ai có điểm. Em mở màn đầu tiên nhé!</div>'}</div>`;
   show('xhang');
-  $$('#xhBody [data-xk]').forEach(b=>b.onclick=()=>{sfx.tap();XH_K=b.dataset.xk;xepHang()});
   $$('#xhBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='xh';profile(b.dataset.p)})}
 
 /* ---------- Trang chủ dạng lưới ---------- */

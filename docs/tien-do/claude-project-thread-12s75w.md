@@ -17,9 +17,11 @@ Thầy (11/12): "Bảng chăm chỉ xếp hạng theo tuần, reset theo tuần,
 - Học sinh thấy top 10 + 2 bạn trên, 2 bạn dưới mình (kèm điểm) và hạng của mình; thầy thấy toàn bộ danh sách (thầy đồng ý 11/12). Nút ghi "Xếp hạng", biểu tượng cúp; đầu bảng "Chăm chỉ tuần". Bảng Thi đấu riêng giữ trong trang Thi đấu; bảng Thử thách giữ trong Thử thách.
 - Đề xuất đã nêu, thầy chưa phản đối: cân điểm để 1 phút ở hoạt động nào cũng gần bằng; làm lại cùng câu trong ngày chỉ tính lần đầu.
 
+- Thầy chốt thêm (11/12, sau ảnh đầu): ghi là "XP" (không "Điểm chăm chỉ"), bớt số thống kê (bỏ thẻ Em, chỉ một dòng "Thêm N XP là vượt <bạn>"); MỘT bảng toàn CLB, không chia khối.
+
 ## Đã xong (đã commit)
 - [x] Nút Xếp hạng + màn bảng: `client/trang-chu.js` (xepHang), `client/trang-chu.css` (cuối file, thẻ kem)
-- [x] Phạm vi: Khối em (mặc định) / Toàn CLB
+- [x] Một bảng toàn CLB (đã bỏ nút chọn khối)
 - [x] Học sinh: top 10, ⋯, 2 bạn trên/2 bạn dưới; thẻ "Em" ghi hạng, điểm, "Thêm N điểm là vượt <bạn>" và số điểm còn thiếu để vào top 10. Ngoài top 50 không đánh số (máy chủ chỉ gửi top 50).
 - [x] Cân điểm: `client/app.js` recordQ (câu đúng 10; Thi đấu 2× điểm câu = 20/30/40/60; câu đã đúng hôm nay không cộng nữa, `wst[key].dd`), `client/thu-thach.js` ttHet (3 điểm mỗi điểm Thử thách, hiện "+N điểm chăm chỉ")
 - [x] Máy chủ chặn wk.xp tăng quá XP nhận được: `lib/validate.js` sanitize + test `tests/validate.test.mjs`
