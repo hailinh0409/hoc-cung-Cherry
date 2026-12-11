@@ -1,33 +1,27 @@
-# Tiến độ: Bịt kẽ hở học thuộc đáp án trong Thi đấu
+# Tiến độ: Làm dày kho Thi đấu: sửa câu tham số yếu
 
-- Nhánh: `claude/project-thread-efq8p7` · PR: #198
+- Nhánh: `claude/project-thread-efq8p7` · PR: (điền sau khi mở)
 - Người đang làm: Claude · Cập nhật lần cuối: 11/12/2026
-- Trạng thái: xong, chờ kiểm tra
+- Trạng thái: đang làm
 
 ## Bắt đầu từ đâu
-Mã đã xong, `npm test` qua hết (426/426). Đọc `hoc-cung-cherry/lib/tham-so-yeu.js`, rồi `lib/rut-de.js` (`mucLuc`, `nap`, `mlCu`), `lib/thi-dau.js` (`daThay`, `taoTran`), `lib/validate.js` (khối sang mùa, `rcu`). Kiểm thử: `tests/tham-so-yeu.test.mjs`.
+Chạy `cd hoc-cung-cherry && node scripts/tham-so-yeu.mjs ../docs/thi-dau/k*.tex` để xem câu còn yếu (file:dòng). Sửa từng câu trong `docs/thi-dau/*.tex`.
 
 ## Mục tiêu
-Nghiên cứu 09/12 tìm ra các kẽ hở sau PR #152: (1) câu có tham số mà đáp án không đổi theo số, (2) câu có tham số ít bộ số, (3) sang mùa mới xoá dấu đã gặp nên câu cố định đã xem đáp án lại tính điểm, (4) đáp án lan giữa bạn bè / có sẵn trên máy em.
+Sau PR #198 (đã gộp 11/12), câu có tham số yếu (đáp án không đổi theo số hoặc ≤ 6 đề) chỉ tính XP khi gặp lại, nên kho câu tính điểm mỏng đi. Việc này sửa các câu đó cho đạt: đáp án đổi theo số, nhiều tham số hơn.
 
 ## Quyết định đã chốt với thầy
-- 11/12: thầy bảo "Làm nốt" (làm PR bịt kẽ hở), cho Claude tự gộp khi kiểm tra đạt.
-- Câu tham số yếu xử lý như câu cố định; sang mùa giữ dấu câu đã gặp ở `rcu` (docs/thi-dau/luat.md mục 1).
+- 11/12: thầy chọn "cách 1": sửa câu yếu để làm dày kho; thầy không soạn tay, chỉ duyệt; giữ đúng toán và chuẩn sư phạm.
+- 11/12: "Cho nhiều tham số để mỗi câu sinh được nhiều câu hơn".
+- Mở PR, báo số câu đã sửa / còn lại; **chưa gộp khi thầy chưa duyệt**.
+- PR #198 thầy giữ (không gỡ).
 
 ## Đã xong
-- [x] `lib/tham-so-yeu.js`: `thamSoYeu(q)` dựng thử 24 lần; yếu khi đáp án không đổi hoặc ≤ 6 đề khác nhau. Trên các file Kho nháp docs/thi-dau: 110/338 câu tham số bị đánh dấu yếu (10 câu có đúng 7 bộ số cũng bị tính yếu do dựng thử 24 lần).
-- [x] `lib/rut-de.js`: mục lục ghi 0/2/3; câu yếu nạp như câu cố định; mục lục cũ (có số 1) thì đọc lại bài và ghi đè.
-- [x] `lib/thi-dau.js`: câu yếu đã gặp / đã luyện → cờ `cu` (chỉ XP); `daThay(P)` = `P.rcu` ∪ `P.rev` dùng cho rút đề và cờ `cu`.
-- [x] `lib/validate.js`: sang mùa chuyển mã `rseen` sang `rcu` (máy chủ giữ, máy em không sửa được), giữ `RCU_GIU` = 3000 mã.
-- [x] `docs/thi-dau/luat.md` mục 1.
+- [x] Cú pháp `\Neu{biểu thức}` trong phương án / ý Đúng-Sai: đúng khi biểu thức đúng theo bộ số (`lib/latex.js` opt, `lib/params.js` fillQ `dung`). Trắc nghiệm: bộ số nào cho khác 1 phương án đúng thì báo lỗi lúc dựng (thêm `dieukien`). Trong `\Neu` viết `\%` cho phép chia lấy dư. Hàm mới `nguyento(n)`.
+- [x] `scripts/tham-so-yeu.mjs`: liệt kê câu yếu, kiểm tra 300 bộ số.
 
-## Chưa làm (cố ý)
-- Kẽ hở 4 không sửa bằng mã: chặn hẳn cần máy chủ dựng đề và gửi đề không kèm đáp án (việc lớn). Cách giảm: đăng Kho Thi đấu có tham số thật (k6 c1,c2,c4,c5, k7, k8, k9 c1,c5 còn nháp).
-- Máy em (`client/app.js` `rankRank`, "Còn n câu mới") chưa biết câu yếu nên đếm dư; đề thật vẫn do máy chủ rút. Không sửa vì `public/app.html` sát trần dung lượng.
-- Chưa xáo thứ tự ý Đúng/Sai (câu Đ/S luôn cùng mẫu đã bị tính là câu yếu).
-
-## Cách kiểm tra
-`cd hoc-cung-cherry && npm ci && node scripts/build-app.mjs && npm test`.
+## Đang làm dở
+- Sửa câu yếu: lúc bắt đầu có 110/338 câu yếu trong 30 file `docs/thi-dau/k*.tex`.
 
 ## Lưu ý cho người tiếp quản
-- Không đổi cấu trúc bảng. Lần đầu sau khi triển khai, máy chủ đọc lại toàn văn mọi bài có câu tham số (mục lục cũ) rồi ghi mục lục mới vào `ltt_kho`.
+- Các file Kho Thi đấu này trên app đang ở trạng thái nháp (draft). Sau khi thầy duyệt, cần nạp lại lên app (skill nap-bai-cho-cherry).

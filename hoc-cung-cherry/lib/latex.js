@@ -373,7 +373,10 @@ function takeWhy(t) {
   if (!g) return [t, null];
   return [t.slice(0, m.index) + t.slice(g[1]), g[0].trim()];
 }
-const opt = o => { const [t, why] = takeWhy(o); const r = { t: clean(t), ok: isTrue(t) }; if (why) r.why = why; return r; };
+// \Neu{biểu thức}: phương án / ý đúng khi biểu thức theo tham số đúng (thầy chốt 11/12/2026: đáp án đổi theo số, khó học thuộc)
+const opt = o => { let [t, why] = takeWhy(o), dk; const m = /\\Neu(?![a-zA-Z])/.exec(t), g = m && group(t, m.index + 4);
+  if (g) { dk = g[0].trim().replace(/\\%/g, "%"); t = t.slice(0, m.index) + t.slice(g[1]); }
+  const r = { t: clean(t), ok: isTrue(t) }; if (dk) r.dk = dk; if (why) r.why = why; return r; };
 
 export function parseBank(raw) {
   const errors = [], warnings = [];
@@ -551,10 +554,12 @@ function readQuestions(body, where, errors) {
         if (k < 0) { err('Câu trắc nghiệm thiếu \\choice'); continue; }
         q.stem = b.slice(0, k).trim();
         q.opts = readGroups(b, k + 7).map(opt);
-        const nt = q.opts.filter(o => o.ok).length;
+        const nt = q.opts.filter(o => o.ok).length, nd = q.opts.filter(o => o.dk).length;
         if (q.opts.some(o => o.ok && o.why)) { err('\\sai{…} chỉ đặt trong phương án sai, không đặt trong phương án \\True'); continue; }
         if (q.opts.length < 2) { err('Câu trắc nghiệm cần ít nhất 2 phương án'); continue; }
-        if (nt !== 1) { err(nt ? 'Câu trắc nghiệm có nhiều hơn một \\True' : 'Câu trắc nghiệm chưa đánh dấu \\True cho đáp án đúng'); continue; }
+        if (nd && !q.params) { err('\\Neu{…} chỉ dùng trong câu có tham số'); continue; }
+        if (nd && q.opts.some(o => o.ok && o.dk)) { err('Một phương án không vừa có \\True vừa có \\Neu{…}'); continue; }
+        if (!nd && nt !== 1) { err(nt ? 'Câu trắc nghiệm có nhiều hơn một \\True' : 'Câu trắc nghiệm chưa đánh dấu \\True cho đáp án đúng'); continue; }
       } else if (q.type === 'extf') {
         let k = b.indexOf('\\choiceTF'), len = 9;
         if (k < 0) { k = b.indexOf('\\choice'); len = 7; }
@@ -562,6 +567,7 @@ function readQuestions(body, where, errors) {
         q.stem = b.slice(0, k).trim();
         q.items = readGroups(b, k + len).map(opt);
         if (q.items.length < 2) { err('Câu đúng/sai cần ít nhất 2 ý'); continue; }
+        if (q.items.some(o => o.dk) && !q.params) { err('\\Neu{…} chỉ dùng trong câu có tham số'); continue; }
       } else if (q.type === 'exfb') {
         const traps = []; let bad = false;
         for (let m; (m = b.indexOf('\\saithuong')) >= 0;) {
