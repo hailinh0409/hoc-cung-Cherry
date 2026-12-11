@@ -16,7 +16,6 @@
 .tnode .tdots{background:#fff8e6cc;border-radius:99px;padding:3px 6px}
 .tmchest{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:2;border:0;background:none;padding:0;cursor:pointer}
 .tmchest small{font-size:11px;font-weight:800;color:#5a3a12;background:#fff8e6dd;border-radius:99px;padding:0 8px}
-.tbub{position:absolute;transform:translateY(-50%);max-width:120px!important;font-size:12px!important;background:#fff;color:#12313a;font-size:13px;font-weight:700;padding:5px 10px;border-radius:12px;z-index:4;max-width:170px;text-align:center;line-height:1.25;box-shadow:0 3px 8px #0003;pointer-events:none}
 .tkick{margin:0;font-size:12px;font-weight:800;color:#1f8a63;letter-spacing:.02em}
 .tgoal{margin:6px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:8px;text-align:left}
 .tgoal li b{display:block;font-size:15px}.tgoal li span{font-size:13.5px;color:#4a6670}
@@ -60,11 +59,9 @@
 #play.sang .q2kho .tip,#play.sang .q2kho h3{color:#4d666c}
 #play.sang .q2kho .blk{background:#fff}
 #play.sang .pad button:not(.go){background:#fff;color:var(--cink);box-shadow:0 4px 0 #b9c9c9}
-/* Cân đối trên điện thoại (thầy góp ý 10/12/2026: câu dồn lên trên, phía dưới trống): câu hỏi căn giữa theo chiều dọc
-   phần màn còn lại; phương án, ô điền to hơn; nhóm thả thẻ cao hơn cho gần khay thẻ. Câu dài vẫn cuộn bình thường. */
+/* Cân đối màn rộng (10/12/2026); điện thoại xem mục Một tay */
 #play.sang .stage{display:flex;flex-direction:column}
 #play.sang .card.tron{flex:none;width:100%;margin:0}
-/* khoảng trống chia 1 trên : 2 dưới (câu hỏi nằm ở khoảng 1/3 màn, không lơ lửng giữa) — thầy góp ý 10/12/2026 */
 #play.sang .stage::before{content:"";flex:1 1 0}#play.sang .stage::after{content:"";flex:2 1 0}
 #play.sang .card.tron .opts{gap:12px}
 #play.sang .card.tron .opt{min-height:64px}
@@ -73,8 +70,7 @@
 #play.sang .q2kho .blk,#play.sang .pl-ks .blk,#play.sang .pl-in .blk{font-size:var(--nd-pa,20px);min-height:50px;padding:8px 14px}
 #play.sang .sx-ln,#play.sang .sd-tb,#play.sang .sd-slot:not(.cc){font-size:var(--nd-pa,20px)} /* 11/12/2026: dòng lời giải, ô sơ đồ cũng 20px như quy định */
 #play.sang .pl-k h4{font-size:17px}#play.sang .pl-in i{font-size:14px}#play.sang .q2kho .tip{font-size:14px}
-/* Bản thử chỉ giáo viên (thầy chốt 10/12/2026): trạm luyện như màn theo bước (.mb-talk, client/chat.css): Cherry + bóng chat cố định
-   phía trên màn, trong bóng chỉ câu lệnh; hình đặt ngoài bóng, trọn bề ngang để hình được to nhất (qFit). */
+/* Bóng chat Cherry cố định trên, hình ngoài bóng (10/12/2026) */
 #play.sang.bong .stage::before,#play.sang.bong .stage::after{display:none}
 #play.sang.bong .card.tron{position:relative;padding-top:0}
 #play.sang.bong .card.tron .ctop{position:absolute;right:-8px;top:-10px;transform:scale(.8);z-index:3;margin:0;float:none}
@@ -91,3 +87,7 @@
 .phan-cham{display:flex;justify-content:center;gap:8px;margin:4px 0 8px}
 .phan-cham i{width:34px;height:10px;border-radius:6px;background:#e6e0ea}
 .phan-cham i.on{background:#2f9e5b}
+/* Một tay (11/12/2026): phương án neo nửa dưới màn, cách đáy --tay; docs/tien-do/claude-project-thread-n8bea2.md */
+@media (max-width:640px){#play{--tay:clamp(16px,9vh,80px)}#stage{display:flex;flex-direction:column}#stage:before,#stage:after{display:none}
+#play #stage>.qtay{flex:1 0 auto;display:flex;flex-direction:column}.qday{flex:1 1 0;min-height:12px}
+#play:has(#dock:empty) #stage{padding-bottom:var(--tay)}#dock>*{padding-bottom:calc(var(--tay)*.6)}}
