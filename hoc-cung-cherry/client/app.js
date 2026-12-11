@@ -1646,7 +1646,7 @@ if(window.MutationObserver)['#sheet','#redoBody','#panel'].forEach(s=>{const e=$
 addEventListener('resize',()=>{clearTimeout(figFit.t);figFit.t=setTimeout(()=>['#sheet','#redoBody','#panel'].forEach(s=>{const e=$(s);e&&figFitIn(e)}),150)});
 function qFitAll(){qFit();$$('#qc img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
 addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
-function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
+function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.style.paddingBottom='';$('#play').classList.remove('phieu');st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
   const reviewTopic=G.mode==='man'?G.t:['so','one'].includes(G.mode)?TOPICS.find(t=>t.id===q.tid):null;
   const reviewButton=$('#playTheory');reviewButton.hidden=!hasTheory(reviewTopic);
   reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
@@ -1751,12 +1751,16 @@ function recordQ(q,ok){if(!q.key)return;const today=vnDay();if(!P.wst[q.key]&&LA
   const w=P.wst[q.key]||{n:0,w:0,tid:q.tid};w.n++;if(!ok)w.w++;w.d=today;P.wst[q.key]=w;
   if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
 function bumpStreak(){const nx=nextStreak(P.st||{},vnDay());if(!nx)return null;const {shieldUsed,...p}=nx;P.st=p;nx.cv=addCV(cvChuoi(nx.streak));save();syncMine();return nx}
+// Phiếu nhận xét không che phương án (thầy góp ý 11/12/2026): chừa dưới màn câu hỏi đúng chiều cao phiếu, cuộn cho phương án (đã tô đúng/sai) nằm ngay trên phiếu
+function phieuNe(){const sh=$('#sheet'),st=$('#stage'),c=$('#qc');if(!sh.classList.contains('on')||!c||!st.contains(c))return;$('#play').classList.add('phieu');const s=st.getBoundingClientRect(),day=$('#play').getBoundingClientRect().bottom-sh.offsetHeight-8;st.style.paddingBottom=Math.max(0,s.bottom-day)+'px';
+  const a=c.querySelector('.qday')?.nextElementSibling||c.lastElementChild,r=a.getBoundingClientRect();
+  st.scrollTop+=r.height>day-s.top?r.top-s.top:Math.max(0,r.bottom-day)}
 function sheetOpen(ok,title,why,q,btns){const sh=$('#sheet');sh.className='sheet '+(ok?'ok':'no');
   // Trạm luyện (thầy chốt 10/12/2026): Cherry bạn đồng hành nói một câu ngắn, không giảng bài
   const cb=G&&G.luyen?cherrySVG(!ok?'dong-vien':G.combo>=3&&[3,5,10].includes(G.combo)?'an-mung':'khen'):'';
   sh.innerHTML=`<div class="sbody">${cb?`<div class="chb">${cb}<h2>${title}</h2></div>`:`<h2>${title}</h2>`}${why?`<div class="why">${why}</div>`:''}${q.sol?`<div class="sol"><b>Lời giải.</b> ${tex(q.sol)}</div>`:''}</div>
     <div class="sbtns"><div class="srow"><button class="btn alt sv" id="svB" data-lbl="1">${bookmark(isSaved(q))} ${isSaved(q)?'Đã lưu':'Lưu câu này'}</button>${canReport(q)?repBtn(q):''}</div>${btns}</div>`;
-  typeset(sh);requestAnimationFrame(()=>sh.classList.add('on'));$('#svB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)};
+  const ts=typeset(sh);requestAnimationFrame(()=>{sh.classList.add('on');phieuNe()});ts&&ts.then&&ts.then(phieuNe);setTimeout(phieuNe,400);$('#svB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)};
   $('#rpB')&&($('#rpB').onclick=e=>reportQ(q,e.currentTarget,{ok,ans:G.ansTxt}));return sh}
 /* ---------- báo lỗi câu hỏi (học sinh) ---------- */
 const MYREP=new Set();
