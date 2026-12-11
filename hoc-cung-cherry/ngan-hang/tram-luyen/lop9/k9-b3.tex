@@ -1,0 +1,502 @@
+% =====================================================================
+% Toán 9 · k9-b3 · BẢN TRẠM LUYỆN (khung chia lại 10/12/2026): 3 trạm kĩ năng.
+% Cú pháp: docs/ban-do-tram/tram-luyen.md. Luật chia trạm: docs/ban-do-tram/khung-tram/README.md mục "Luật chia trạm".
+% Bài cuối Chương I nên KHÔNG có \ruong: Ôn chủ đề (rương to cuối chương) thay luôn.
+% Mỗi trạm là MỘT việc học sinh làm được; câu \muc{3} chỉ dùng kĩ năng của trạm này và các trạm trước.
+% Ưu tiên câu có tham số (thầy chốt 10/12/2026): bài toán dựng từ đáp số nguyên chọn trước. Hình vẽ bằng TikZ, không tham số.
+% Mã bài: k9-b3 · phan: dai-so
+% =====================================================================
+\chude{Giải bài toán bằng cách lập hệ phương trình}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chọn ẩn, lập hệ phương trình}
+\muctieu{Đặt ẩn, nêu điều kiện, rồi viết hai quan hệ trong đề thành hai phương trình.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.}
+\kinang{k9-b3:1}
+
+\begin{ex}
+\muc{1}
+%@ y0 = ngaunhien(5, 30)
+%@ d = ngaunhien(3, 20)
+%@ S = 2*y0 + d
+Tổng hai số là ${{S}}$, số lớn hơn số bé ${{d}}$ đơn vị. Gọi số lớn là $x$, số bé là $y$. Hệ phương trình nào đúng?
+\choice{\True $\begin{cases}x+y={{S}}\\x-y={{d}}\end{cases}$}{$\begin{cases}x+y={{S}}\\y-x={{d}}\end{cases}$ \sai{Số lớn hơn số bé nên lấy $x-y$.}}{$\begin{cases}x-y={{S}}\\x+y={{d}}\end{cases}$ \sai{Tổng là $x+y$, hiệu là $x-y$. Đừng đảo chỗ.}}
+\loigiai{Tổng hai số là $x+y={{S}}$; số lớn hơn số bé ${{d}}$ nên $x-y={{d}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Giải bài toán bằng cách lập hệ phương trình. Bước 1, \dien{chọn hai ẩn}, nêu đơn vị và \dien{điều kiện} của ẩn, rồi lập hai phương trình. Bước 2, \dien{giải hệ}. Bước 3, \dien{đối chiếu} nghiệm với điều kiện rồi trả lời.
+\thenhieu{vẽ hình}{thử từng số}
+\loigiai{Chọn ẩn và điều kiện, lập hệ, giải hệ, đối chiếu điều kiện rồi trả lời.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = ngaunhien(2, 6)
+Lớp 9A có $x$ bạn nam và $y$ bạn nữ. Số bạn nữ nhiều hơn số bạn nam ${{k}}$ bạn. Phương trình nào đúng?
+\choice{\True $y-x={{k}}$}{$x-y={{k}}$ \sai{Nữ nhiều hơn nam nên lấy số nữ trừ số nam, tức là $y-x$.}}{$x+y={{k}}$ \sai{$x+y$ là cả lớp. Đề nói nữ hơn nam.}}
+\loigiai{Số nữ trừ số nam bằng ${{k}}$, nên $y-x={{k}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Gọi $x$ là số vé người lớn bán được trong một buổi chiếu phim. Điều kiện của $x$ là gì?
+\choice{\True $x$ là số tự nhiên}{$x$ là số bất kì \sai{Số vé không thể âm.}}{$x>0$, có thể là số thập phân \sai{Không bán được nửa vé. Số vé phải là số tự nhiên.}}
+\loigiai{Số vé đếm được từng cái nên $x$ là số tự nhiên.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Gọi số thứ nhất là $x$, số thứ hai là $y$. Nối mỗi câu với phương trình đúng.
+\pair{Số thứ nhất gấp đôi số thứ hai}{$x=2y$}
+\pair{Số thứ hai gấp đôi số thứ nhất}{$y=2x$}
+\pair{Số thứ nhất hơn số thứ hai $2$ đơn vị}{$x-y=2$}
+\pair{Tổng hai số bằng $2$}{$x+y=2$}
+\loigiai{"Gấp đôi số thứ hai" là $2y$; "hơn số thứ hai $2$ đơn vị" là $x-y=2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ x0 = chon(30, 35, 40, 45, 50)
+%@ y0 = chon(15, 20, 25)
+%@ a1 = ngaunhien(2, 4)
+%@ b1 = ngaunhien(2, 4)
+%@ a2 = ngaunhien(2, 5)
+%@ b2 = ngaunhien(2, 5)
+%@ T1 = a1*x0 + b1*y0
+%@ T2 = a2*x0 + b2*y0
+%@ dieukien: a1*b2 != a2*b1 && a1 != a2 && a1 != b1 && a2 != b1
+Mua ${{a1}}$ kg táo và ${{b1}}$ kg cam hết ${{T1}}$ nghìn đồng. Mua ${{a2}}$ kg táo và ${{b2}}$ kg cam hết ${{T2}}$ nghìn đồng. Gọi giá $1$ kg táo là $x$, giá $1$ kg cam là $y$ (nghìn đồng). Hệ nào đúng?
+\choice{\True $\begin{cases}{{a1}}x+{{b1}}y={{T1}}\\{{a2}}x+{{b2}}y={{T2}}\end{cases}$}{$\begin{cases}{{a1}}x+{{a2}}y={{T1}}\\{{b1}}x+{{b2}}y={{T2}}\end{cases}$ \sai{Lần mua thứ nhất có ${{a1}}$ kg táo và ${{b1}}$ kg cam, cùng nằm trong một phương trình.}}{$\begin{cases}{{b1}}x+{{a1}}y={{T1}}\\{{b2}}x+{{a2}}y={{T2}}\end{cases}$ \sai{$x$ là giá táo nên đi với số kg táo.}}
+\loigiai{Tiền táo cộng tiền cam bằng tổng tiền mỗi lần mua, nên ${{a1}}x+{{b1}}y={{T1}}$ và ${{a2}}x+{{b2}}y={{T2}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ y0 = ngaunhien(15, 22)
+%@ k = ngaunhien(2, 6)
+%@ x0 = y0 + k
+%@ N = x0 + y0
+Lớp 9B có ${{N}}$ học sinh, số bạn nam nhiều hơn số bạn nữ ${{k}}$ bạn. Bạn An lập hệ như sau. Chạm vào dòng sai đầu tiên.
+\dong{Gọi số bạn nam là $x$, số bạn nữ là $y$ ($x$, $y$ là số tự nhiên).}
+\dong{Lớp có ${{N}}$ học sinh nên $x+y={{N}}$.}
+\dongsai{Nam nhiều hơn nữ ${{k}}$ bạn nên $y-x={{k}}$.}{Nam nhiều hơn nên lấy số nam trừ số nữ, $x-y={{k}}$.}
+\dong{Giải hệ rồi đối chiếu điều kiện.}
+\loigiai{Đúng là $x-y={{k}}$. Giải hệ được $x={{x0}}$, $y={{y0}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ y0 = ngaunhien(5, 20)
+%@ d = ngaunhien(2, 10)
+%@ x0 = y0 + d
+Mảnh vườn hình chữ nhật trong hình có chu vi ${{2*(x0+y0)}}$ m, chiều dài hơn chiều rộng ${{d}}$ m. Gọi chiều dài là $x$, chiều rộng là $y$ (m). Hệ nào đúng?
+\begin{tikzpicture}[scale=.8]
+\fill[green!12] (0,0) rectangle (5,3);
+\draw[thick] (0,0) rectangle (5,3);
+\node[below] at (2.5,0) {$x$};
+\node[right] at (5,1.5) {$y$};
+\end{tikzpicture}
+\choice{\True $\begin{cases}x+y={{x0+y0}}\\x-y={{d}}\end{cases}$}{$\begin{cases}x+y={{2*(x0+y0)}}\\x-y={{d}}\end{cases}$ \sai{Chu vi bằng $2(x+y)$, nên $x+y$ chỉ bằng nửa chu vi.}}{$\begin{cases}x+y={{x0+y0}}\\y-x={{d}}\end{cases}$ \sai{Chiều dài hơn chiều rộng nên lấy $x-y$.}}
+\loigiai{$2(x+y)={{2*(x0+y0)}}$ nên $x+y={{x0+y0}}$; chiều dài hơn chiều rộng ${{d}}$ m nên $x-y={{d}}$.}
+\end{ex}
+
+\begin{extf}
+\muc{2}
+%@ p = chon(50, 60, 80)
+%@ q = chon(20, 30, 40)
+%@ x0 = ngaunhien(20, 60)
+%@ y0 = ngaunhien(20, 60)
+%@ N = x0 + y0
+%@ T = p*x0 + q*y0
+Một rạp bán được ${{N}}$ vé, giá vé người lớn ${{p}}$ nghìn đồng, vé trẻ em ${{q}}$ nghìn đồng, thu được ${{T}}$ nghìn đồng. Gọi $x$, $y$ lần lượt là số vé người lớn, vé trẻ em. Mỗi ý sau đúng hay sai?
+\choiceTF{\True $x+y={{N}}$}{\True ${{p}}x+{{q}}y={{T}}$}{${{q}}x+{{p}}y={{T}}$}{\True $x$, $y$ là số tự nhiên}
+\loigiai{Tổng số vé $x+y={{N}}$. Tiền vé người lớn là ${{p}}x$, tiền vé trẻ em là ${{q}}y$, nên ${{p}}x+{{q}}y={{T}}$. Số vé là số tự nhiên.}
+\end{extf}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi đại lượng vào đúng điều kiện của ẩn.
+\nhom{Là số tự nhiên}{Số học sinh của một lớp}{Số xe chở hàng}{Số vé bán được}
+\nhom{Là số dương, có thể không nguyên}{Vận tốc của xe (km/h) \sai{Vận tốc có thể là $42{,}5$ km/h.}}{Chiều dài mảnh vườn (m)}{Giá $1$ kg gạo (nghìn đồng)}
+\loigiai{Đếm từng cái (người, xe, vé) thì là số tự nhiên. Đo được (vận tốc, độ dài, giá tiền) thì là số dương.}
+\end{expl}
+
+\begin{ex}
+\muc{3}
+%@ y0 = ngaunhien(30, 40)
+%@ k = ngaunhien(2, 5)
+%@ x0 = y0 + 2*k
+%@ N = x0 + y0
+Hai lớp 9A và 9B có tất cả ${{N}}$ học sinh. Nếu chuyển ${{k}}$ bạn từ lớp 9A sang lớp 9B thì số học sinh hai lớp bằng nhau. Gọi số học sinh lớp 9A, 9B lần lượt là $x$, $y$. Hệ nào đúng?
+\choice{\True $\begin{cases}x+y={{N}}\\x-{{k}}=y+{{k}}\end{cases}$}{$\begin{cases}x+y={{N}}\\x+{{k}}=y-{{k}}\end{cases}$ \sai{Chuyển bạn đi khỏi 9A thì 9A bớt ${{k}}$, 9B thêm ${{k}}$.}}{$\begin{cases}x+y={{N}}\\x-{{k}}=y\end{cases}$ \sai{Lớp 9B nhận thêm ${{k}}$ bạn nên còn là $y+{{k}}$.}}
+\loigiai{Sau khi chuyển, 9A còn $x-{{k}}$ bạn, 9B có $y+{{k}}$ bạn, hai số bằng nhau.}
+\end{ex}
+
+\begin{ex}
+\muc{3}
+%@ x0 = ngaunhien(1, 6)
+%@ k = ngaunhien(1, 3)
+%@ y0 = x0 + k
+%@ s = x0 + y0
+%@ d = 9*k
+%@ dieukien: y0 <= 9
+Một số có hai chữ số, tổng hai chữ số bằng ${{s}}$. Đổi chỗ hai chữ số thì được số mới lớn hơn số ban đầu ${{d}}$ đơn vị. Gọi chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$. Hệ nào đúng?
+\choice{\True $\begin{cases}x+y={{s}}\\(10y+x)-(10x+y)={{d}}\end{cases}$}{$\begin{cases}x+y={{s}}\\(10x+y)-(10y+x)={{d}}\end{cases}$ \sai{Số mới lớn hơn nên lấy số mới $10y+x$ trừ số ban đầu.}}{$\begin{cases}x+y={{s}}\\y-x={{d}}\end{cases}$ \sai{Số ban đầu là $10x+y$, không phải $x$. Hiệu hai số là $9(y-x)$.}}
+\loigiai{Số ban đầu là $10x+y$, số mới là $10y+x$. Số mới lớn hơn số ban đầu ${{d}}$ đơn vị nên $(10y+x)-(10x+y)={{d}}$.}
+\end{ex}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải và trả lời}
+\muctieu{Giải hệ vừa lập, đối chiếu nghiệm với điều kiện rồi trả lời đúng câu hỏi.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.}
+\kinang{k9-b3:2}
+
+\begin{ex}
+\muc{1}
+%@ x0 = ngaunhien(8, 20)
+%@ y0 = ngaunhien(5, 15)
+%@ dieukien: x0 != y0
+Bài toán hỏi có bao nhiêu con gà, bao nhiêu con chó. Gọi số gà là $x$, số chó là $y$, giải hệ được $x={{x0}}$, $y={{y0}}$. Câu trả lời đúng là
+\choice{\True Có ${{x0}}$ con gà và ${{y0}}$ con chó.}{Hệ có nghiệm $({{x0}};{{y0}})$. \sai{Phải trả lời đúng câu hỏi bằng lời, có bao nhiêu con gà, bao nhiêu con chó.}}{Có ${{y0}}$ con gà và ${{x0}}$ con chó. \sai{$x$ là số gà nên có ${{x0}}$ con gà.}}
+\loigiai{$x$ là số gà, $y$ là số chó, nên có ${{x0}}$ con gà và ${{y0}}$ con chó.}
+\end{ex}
+
+\begin{exld}
+\muc{1}
+Khi giải bài toán bằng cách lập hệ phương trình:
+\luon{Phải đối chiếu nghiệm với điều kiện của ẩn rồi mới trả lời}
+\luon{Câu trả lời ghi rõ đơn vị}
+\cokhi{Vận tốc tìm được không phải số nguyên \sai{Vận tốc $42{,}5$ km/h vẫn được.}}
+\cokhi{Nghiệm của hệ là đáp số của bài toán \sai{Nghiệm trái điều kiện (âm, không nguyên khi đếm số người) thì phải loại.}}
+\khong{Số học sinh tìm được là số âm}
+\loigiai{Luôn đối chiếu điều kiện và ghi đơn vị. Số người, số vật không bao giờ âm.}
+\end{exld}
+
+\begin{exfbs}
+\muc{1}
+%@ y0 = ngaunhien(5, 40)
+%@ d = ngaunhien(3, 25)
+%@ x0 = y0 + d
+%@ S = x0 + y0
+Tìm hai số biết tổng của chúng là ${{S}}$ và số lớn hơn số bé ${{d}}$ đơn vị.
+\oso{Số lớn}{{{x0}}}
+\oso{Số bé}{{{y0}}}
+\loigiai{$\begin{cases}x+y={{S}}\\x-y={{d}}\end{cases}$. Cộng từng vế được $2x={{2*x0}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ x0 = ngaunhien(8, 25)
+%@ y0 = ngaunhien(5, 20)
+%@ N = x0 + y0
+%@ M = 2*x0 + 4*y0
+%@ dieukien: x0 != y0 && x0 != 2*y0
+Vừa gà vừa chó có ${{N}}$ con, đếm được ${{M}}$ chân. Có bao nhiêu con chó?
+\shortans{{{y0}}}
+\saithuong{{{x0}}}{Đó là số gà. Đề hỏi số chó.}
+\saithuong{{{2*y0}}}{Số chân thừa ra là ${{2*y0}}$, mỗi con chó thừa $2$ chân nên phải chia $2$.}
+\loigiai{$\begin{cases}x+y={{N}}\\2x+4y={{M}}\end{cases}$ với $x$ là số gà, $y$ là số chó. Giải được $y={{y0}}$, $x={{x0}}$. Có ${{y0}}$ con chó.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ p = chon(50, 60, 80)
+%@ q = chon(20, 30, 40)
+%@ x0 = ngaunhien(20, 60)
+%@ y0 = ngaunhien(20, 60)
+%@ N = x0 + y0
+%@ T = p*x0 + q*y0
+Rạp bán ${{N}}$ vé, vé người lớn ${{p}}$ nghìn đồng, vé trẻ em ${{q}}$ nghìn đồng, thu ${{T}}$ nghìn đồng. Tính số vé mỗi loại. Sắp xếp các bước.
+\buoc{Gọi số vé người lớn là $x$, vé trẻ em là $y$ ($x$, $y$ là số tự nhiên).}
+\buoc{Lập hệ $\begin{cases}x+y={{N}}\\{{p}}x+{{q}}y={{T}}\end{cases}$.}
+\buoc{Giải hệ được $x={{x0}}$, $y={{y0}}$.}
+\buoc{${{x0}}$ và ${{y0}}$ là số tự nhiên, thỏa điều kiện.}
+\buoc{Vậy rạp bán được ${{x0}}$ vé người lớn và ${{y0}}$ vé trẻ em.}
+\nhieu{Vậy hệ có nghiệm $({{x0}};{{y0}})$.}{Câu kết phải trả lời đúng câu hỏi của bài, bằng lời.}
+\loigiai{Chọn ẩn, lập hệ, giải hệ, đối chiếu điều kiện, trả lời.}
+\end{exsx}
+
+\begin{exfbs}
+\muc{2}
+%@ x0 = chon(30, 35, 40, 45, 50, 60)
+%@ y0 = chon(15, 20, 25, 28)
+%@ a1 = ngaunhien(2, 4)
+%@ b1 = ngaunhien(2, 4)
+%@ a2 = ngaunhien(2, 5)
+%@ b2 = ngaunhien(2, 5)
+%@ T1 = a1*x0 + b1*y0
+%@ T2 = a2*x0 + b2*y0
+%@ dieukien: a1*b2 != a2*b1 && a1 != a2
+Mua ${{a1}}$ kg táo và ${{b1}}$ kg cam hết ${{T1}}$ nghìn đồng. Mua ${{a2}}$ kg táo và ${{b2}}$ kg cam hết ${{T2}}$ nghìn đồng. Tìm giá $1$ kg mỗi loại.
+\oso{Táo (nghìn đồng)}{{{x0}}}
+\oso{Cam (nghìn đồng)}{{{y0}}}
+\loigiai{Gọi giá $1$ kg táo, cam là $x$, $y$ (nghìn đồng, $x>0$, $y>0$). Hệ $\begin{cases}{{a1}}x+{{b1}}y={{T1}}\\{{a2}}x+{{b2}}y={{T2}}\end{cases}$ có nghiệm $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ y0 = ngaunhien(5, 20)
+%@ d = ngaunhien(2, 10)
+%@ x0 = y0 + d
+Mảnh vườn hình chữ nhật trong hình có chu vi ${{2*(x0+y0)}}$ m, chiều dài hơn chiều rộng ${{d}}$ m. Tính diện tích mảnh vườn (m$^2$).
+\begin{tikzpicture}[scale=.8]
+\fill[green!12] (0,0) rectangle (5,3);
+\draw[thick] (0,0) rectangle (5,3);
+\node[below] at (2.5,0) {chiều dài};
+\node[right] at (5,1.5) {chiều rộng};
+\end{tikzpicture}
+\shortans{{{x0*y0}}}
+\saithuong{{{x0}}}{Đó mới là chiều dài. Tìm thêm chiều rộng rồi nhân.}
+\loigiai{$\begin{cases}x+y={{x0+y0}}\\x-y={{d}}\end{cases}$ nên $x={{x0}}$, $y={{y0}}$. Diện tích ${{x0}}\cdot{{y0}}={{x0*y0}}$ m$^2$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ y0 = ngaunhien(30, 40)
+%@ k = ngaunhien(2, 5)
+%@ x0 = y0 + 2*k
+%@ N = x0 + y0
+Hai lớp 9A và 9B có tất cả ${{N}}$ học sinh. Nếu chuyển ${{k}}$ bạn từ 9A sang 9B thì hai lớp có số học sinh bằng nhau. Bạn Bình giải như sau. Chạm vào dòng sai đầu tiên.
+\dong{Gọi số học sinh lớp 9A, 9B lần lượt là $x$, $y$ ($x$, $y$ là số tự nhiên).}
+\dong{Có hệ $\begin{cases}x+y={{N}}\\x-{{k}}=y+{{k}}\end{cases}$.}
+\dong{Giải hệ được $x={{x0}}$, $y={{y0}}$.}
+\dongsai{Vậy lớp 9A có ${{y0}}$ học sinh, lớp 9B có ${{x0}}$ học sinh.}{$x$ là số học sinh lớp 9A, nên 9A có ${{x0}}$ bạn.}
+\loigiai{Lớp 9A có ${{x0}}$ học sinh, lớp 9B có ${{y0}}$ học sinh.}
+\end{exloi}
+
+\begin{extf}
+\muc{3}
+%@ x0 = ngaunhien(1, 6)
+%@ k = ngaunhien(1, 3)
+%@ y0 = x0 + k
+%@ s = x0 + y0
+%@ d = 9*k
+%@ dieukien: y0 <= 9
+Một số có hai chữ số, tổng hai chữ số bằng ${{s}}$. Đổi chỗ hai chữ số thì được số mới lớn hơn số ban đầu ${{d}}$ đơn vị. Gọi chữ số hàng chục là $x$, hàng đơn vị là $y$. Mỗi ý sau đúng hay sai?
+\choiceTF{\True Số mới là $10y+x$}{\True Từ phương trình thứ hai được $y-x={{k}}$}{Số ban đầu là ${{10*y0+x0}}$}{\True Số ban đầu là ${{10*x0+y0}}$}
+\loigiai{$(10y+x)-(10x+y)=9(y-x)={{d}}$ nên $y-x={{k}}$. Cùng với $x+y={{s}}$ được $x={{x0}}$, $y={{y0}}$. Số ban đầu là ${{10*x0+y0}}$; ${{10*y0+x0}}$ là số mới.}
+\end{extf}
+
+\begin{exfb}
+\muc{3}
+%@ y0 = ngaunhien(12, 40)
+%@ q = ngaunhien(2, 4)
+%@ r = ngaunhien(1, 9)
+%@ x0 = q*y0 + r
+%@ S = x0 + y0
+Hai số tự nhiên có tổng bằng ${{S}}$. Lấy số lớn chia cho số nhỏ thì được thương ${{q}}$, số dư ${{r}}$. Tìm số lớn.
+\shortans{{{x0}}}
+\saithuong{{{y0}}}{Đó là số nhỏ. Đề hỏi số lớn.}
+\loigiai{$\begin{cases}x+y={{S}}\\x={{q}}y+{{r}}\end{cases}$. Thế được ${{q+1}}y={{S-r}}$, nên $y={{y0}}$, $x={{x0}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{3}
+%@ x0 = ngaunhien(12, 22)
+%@ y0 = ngaunhien(12, 22)
+%@ a = chon(3, 4, 5)
+%@ b = chon(2, 3)
+%@ N = x0 + y0
+%@ T = a*x0 + b*y0
+%@ dieukien: a != b && x0 != y0
+Lớp 9C có ${{N}}$ học sinh đi trồng cây. Mỗi bạn nam trồng ${{a}}$ cây, mỗi bạn nữ trồng ${{b}}$ cây, cả lớp trồng được ${{T}}$ cây. Tìm số bạn nam, số bạn nữ.
+\oso{Số bạn nam}{{{x0}}}
+\oso{Số bạn nữ}{{{y0}}}
+\loigiai{$\begin{cases}x+y={{N}}\\{{a}}x+{{b}}y={{T}}\end{cases}$. Nhân phương trình thứ nhất với ${{b}}$ rồi trừ được ${{a-b}}x={{T-b*N}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ x0 = ngaunhien(30, 60)
+%@ k = ngaunhien(3, 10)
+%@ y0 = 2*x0 - 3*k
+%@ S = x0 + y0
+%@ dieukien: y0 != x0 && y0 != x0 - k
+Hai giá sách có tất cả ${{S}}$ quyển. Nếu chuyển ${{k}}$ quyển từ giá thứ nhất sang giá thứ hai thì số sách ở giá thứ hai gấp đôi số sách ở giá thứ nhất. Lúc đầu giá thứ nhất có bao nhiêu quyển?
+\shortans{{{x0}}}
+\saithuong{{{y0}}}{Đó là giá thứ hai. Đề hỏi giá thứ nhất.}
+\saithuong{{{x0-k}}}{Đó là số sách giá thứ nhất sau khi chuyển. Đề hỏi lúc đầu.}
+\loigiai{$\begin{cases}x+y={{S}}\\y+{{k}}=2(x-{{k}})\end{cases}$. Thế $y={{S}}-x$ được $3x={{S+3*k}}$, nên $x={{x0}}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán năng suất, chuyển động}
+\muctieu{Lập và giải hệ cho bài toán chuyển động, xuôi ngược dòng, làm chung một việc, vượt mức phần trăm.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.}
+\kinang{k9-b3:3}
+
+\begin{ex}
+\muc{1}
+%@ t = chon(2, 3, 4)
+%@ v = ngaunhien(70, 110)
+%@ S = t*v
+Hai xe khởi hành cùng lúc từ A và B cách nhau ${{S}}$ km, đi ngược chiều nhau và gặp nhau tại C sau ${{t}}$ giờ. Gọi vận tốc xe đi từ A là $x$, xe đi từ B là $y$ (km/h). Phương trình nào đúng?
+\begin{tikzpicture}[scale=.9]
+\draw[thick] (0,0)--(7,0);
+\fill (0,0) circle (2pt) node[below]{$A$};
+\fill (7,0) circle (2pt) node[below]{$B$};
+\fill[red] (4,0) circle (2.5pt) node[below]{$C$};
+\draw[->,thick,blue] (0,.35)--(3.8,.35) node[midway,above]{$x$};
+\draw[->,thick,orange] (7,.35)--(4.2,.35) node[midway,above]{$y$};
+\end{tikzpicture}
+\choice{\True ${{t}}x+{{t}}y={{S}}$}{${{t}}x-{{t}}y={{S}}$ \sai{Đi ngược chiều thì quãng đường hai xe cộng lại bằng $AB$.}}{$x+y={{S}}$ \sai{Mỗi xe đi ${{t}}$ giờ, quãng đường là vận tốc nhân thời gian.}}
+\loigiai{$AC={{t}}x$, $CB={{t}}y$ và $AC+CB=AB$, nên ${{t}}x+{{t}}y={{S}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Ca nô có vận tốc thực $x$ km/h, vận tốc dòng nước $y$ km/h. Nối mỗi đại lượng với biểu thức đúng.
+\pair{Vận tốc xuôi dòng}{$x+y$}
+\pair{Vận tốc ngược dòng}{$x-y$}
+\pair{Quãng đường xuôi dòng trong $2$ giờ}{$2(x+y)$}
+\pair{Thời gian xuôi dòng $30$ km}{$\frac{30}{x+y}$}
+\loigiai{Xuôi dòng được nước đẩy nên $x+y$, ngược dòng bị cản nên $x-y$. Quãng đường bằng vận tốc nhân thời gian; thời gian bằng quãng đường chia vận tốc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Đội I làm một mình thì xong việc trong $x$ ngày, nên mỗi ngày làm được \dien{$\frac1x$} công việc. Hai đội làm chung thì xong trong $6$ ngày, nên mỗi ngày cả hai đội làm được \dien{$\frac16$} công việc. Ta có phương trình \dien{$\frac1x+\frac1y=\frac16$}.
+\thenhieu{$6x$}{$x+y=6$}{$\frac x6$}
+\loigiai{Làm xong trong $x$ ngày thì mỗi ngày làm được $\frac1x$ công việc. Phần việc mỗi ngày của hai đội cộng lại bằng $\frac16$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ x0 = ngaunhien(15, 30)
+%@ y0 = ngaunhien(2, 5)
+%@ a = x0 + y0
+%@ b = x0 - y0
+Ca nô xuôi dòng với vận tốc ${{a}}$ km/h, ngược dòng với vận tốc ${{b}}$ km/h. Vận tốc dòng nước là
+\choice{\True ${{y0}}$ km/h}{${{x0}}$ km/h \sai{Đó là vận tốc thực của ca nô.}}{${{2*y0}}$ km/h \sai{$(x+y)-(x-y)=2y$, còn phải chia cho $2$.}}
+\loigiai{$\begin{cases}x+y={{a}}\\x-y={{b}}\end{cases}$. Trừ từng vế được $2y={{2*y0}}$, nên $y={{y0}}$.}
+\end{ex}
+
+\begin{exld}
+\muc{2}
+Hai xe khởi hành cùng lúc từ A và B, đi ngược chiều nhau và gặp nhau tại C.
+\luon{Quãng đường hai xe đi được cộng lại bằng $AB$}
+\luon{Thời gian hai xe đi đến C bằng nhau}
+\cokhi{C nằm chính giữa $AB$ \sai{Chỉ khi hai xe có vận tốc bằng nhau.}}
+\cokhi{Hai xe đi được quãng đường bằng nhau}
+\khong{Xe chạy nhanh hơn đi được quãng đường ngắn hơn}
+\loigiai{Đi cùng lúc đến lúc gặp nên thời gian bằng nhau; xe nhanh hơn đi được xa hơn.}
+\end{exld}
+
+\begin{exfbs}
+\muc{2}
+%@ x0 = ngaunhien(40, 60)
+%@ d = chon(5, 10, 15, 20)
+%@ y0 = x0 - d
+%@ t = chon(2, 3)
+%@ S = t*(x0 + y0)
+Quãng đường AB dài ${{S}}$ km. Hai xe khởi hành cùng lúc từ A và B, đi ngược chiều nhau và gặp nhau sau ${{t}}$ giờ. Vận tốc xe đi từ A lớn hơn vận tốc xe đi từ B ${{d}}$ km/h. Tìm vận tốc mỗi xe.
+\oso{Xe từ A (km/h)}{{{x0}}}
+\oso{Xe từ B (km/h)}{{{y0}}}
+\loigiai{$\begin{cases}{{t}}x+{{t}}y={{S}}\\x-y={{d}}\end{cases}$, tức là $x+y={{x0+y0}}$ và $x-y={{d}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+%@ x0 = ngaunhien(15, 30)
+%@ y0 = ngaunhien(2, 5)
+%@ t1 = chon(2, 3)
+%@ t2 = chon(2, 3, 4)
+%@ s1 = t1*(x0 + y0)
+%@ s2 = t2*(x0 - y0)
+Ca nô xuôi dòng ${{t1}}$ giờ được ${{s1}}$ km, ngược dòng ${{t2}}$ giờ được ${{s2}}$ km. Bạn Hà tìm vận tốc thực của ca nô như sau. Chạm vào dòng sai đầu tiên.
+\dong{Gọi vận tốc thực là $x$, vận tốc dòng nước là $y$ (km/h, $x>y>0$).}
+\dong{Vận tốc xuôi dòng là $\frac{{{s1}}}{{{t1}}}={{x0+y0}}$ nên $x+y={{x0+y0}}$.}
+\dongsai{Vận tốc ngược dòng là $\frac{{{s2}}}{{{t2}}}={{x0-y0}}$ nên $y-x={{x0-y0}}$.}{Ngược dòng bị nước cản nên vận tốc là $x-y$.}
+\dong{Giải hệ rồi đối chiếu điều kiện $x>y>0$.}
+\loigiai{Đúng là $x-y={{x0-y0}}$. Giải được $x={{x0}}$, $y={{y0}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ x0 = 20*ngaunhien(10, 25)
+%@ y0 = 20*ngaunhien(10, 25)
+%@ a = chon(10, 15, 20)
+%@ b = chon(10, 15, 20, 25)
+%@ N = x0 + y0
+%@ M = N + (a*x0 + b*y0)/100
+%@ dieukien: a != b
+Theo kế hoạch hai tổ phải làm ${{N}}$ sản phẩm. Thực tế tổ I vượt mức ${{a}}\%$, tổ II vượt mức ${{b}}\%$, nên cả hai tổ làm được ${{M}}$ sản phẩm. Gọi $x$, $y$ là số sản phẩm theo kế hoạch của tổ I, tổ II. Ngoài $x+y={{N}}$, phương trình còn lại là
+\choice{\True $\frac{{{a}}}{100}x+\frac{{{b}}}{100}y={{M-N}}$}{$\frac{{{a}}}{100}x+\frac{{{b}}}{100}y={{M}}$ \sai{Vế trái chỉ là phần làm vượt, nên bằng ${{M}}-{{N}}={{M-N}}$.}}{$\frac{{{a}}}{100}x+\frac{{{b}}}{100}y={{N}}$ \sai{${{N}}$ là kế hoạch. Phần vượt là ${{M-N}}$ sản phẩm.}}
+\loigiai{Tổ I làm vượt $\frac{{{a}}}{100}x$, tổ II làm vượt $\frac{{{b}}}{100}y$ sản phẩm; cộng lại bằng ${{M}}-{{N}}={{M-N}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+%@ x0 = 20*ngaunhien(10, 25)
+%@ y0 = 20*ngaunhien(10, 25)
+%@ a = chon(10, 15, 20)
+%@ b = chon(10, 15, 20, 25)
+%@ N = x0 + y0
+%@ M = N + (a*x0 + b*y0)/100
+%@ dieukien: a != b && x0 != y0
+Theo kế hoạch hai tổ phải làm ${{N}}$ sản phẩm. Thực tế tổ I vượt mức ${{a}}\%$, tổ II vượt mức ${{b}}\%$, nên cả hai tổ làm được ${{M}}$ sản phẩm. Tìm số sản phẩm mỗi tổ phải làm theo kế hoạch.
+\oso{Tổ I}{{{x0}}}
+\oso{Tổ II}{{{y0}}}
+\loigiai{$\begin{cases}x+y={{N}}\\\frac{{{a}}}{100}x+\frac{{{b}}}{100}y={{M-N}}\end{cases}$. Nhân phương trình thứ hai với $100$ rồi khử một ẩn, được $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{3}
+%@ r = chon(2, 3)
+%@ m = ngaunhien(1, 3)
+%@ j = ngaunhien(1, 4)
+%@ x0 = r*(r + 1)*m
+%@ y0 = (r + 1)*m
+%@ T = r*m
+%@ p = r*j
+%@ q = y0 - j
+%@ dieukien: q >= 2 && p != q
+Hai đội cùng làm một công việc thì xong trong ${{T}}$ ngày. Nếu đội I làm một mình ${{p}}$ ngày rồi đội II làm tiếp ${{q}}$ ngày thì xong việc. Gọi $x$, $y$ là số ngày mỗi đội làm một mình xong việc. Hệ nào đúng?
+\choice{\True $\begin{cases}\frac1x+\frac1y=\frac1{{{T}}}\\\frac{{{p}}}{x}+\frac{{{q}}}{y}=1\end{cases}$}{$\begin{cases}x+y={{T}}\\{{p}}x+{{q}}y=1\end{cases}$ \sai{Mỗi ngày đội I làm được $\frac1x$ công việc, không phải $x$.}}{$\begin{cases}\frac1x+\frac1y=\frac1{{{T}}}\\\frac{{{p}}}{x}+\frac{{{q}}}{y}={{T}}\end{cases}$ \sai{Làm xong việc nghĩa là được trọn $1$ công việc.}}
+\loigiai{Mỗi ngày hai đội làm được $\frac1x+\frac1y=\frac1{{{T}}}$ công việc. Đội I làm ${{p}}$ ngày được $\frac{{{p}}}{x}$, đội II làm ${{q}}$ ngày được $\frac{{{q}}}{y}$, cộng lại bằng $1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ h = ngaunhien(8, 12)
+%@ t1 = chon(1, 2)
+%@ t2 = chon(3, 4, 5, 6)
+%@ x0 = h*(t1 + t2)
+%@ y0 = h*(t2 - t1)
+%@ S = 2*h*t1*t2
+%@ dieukien: t2 - t1 >= 2
+Hai xe khởi hành cùng lúc từ A và B cách nhau ${{S}}$ km. Nếu đi ngược chiều thì sau ${{t1}}$ giờ hai xe gặp nhau. Nếu cùng đi theo hướng từ A đến B thì sau ${{t2}}$ giờ xe đi từ A đuổi kịp xe đi từ B tại C. Tìm vận tốc xe đi từ A (km/h).
+\begin{tikzpicture}[scale=.9]
+\draw[thick] (0,0)--(8,0);
+\fill (0,0) circle (2pt) node[below]{$A$};
+\fill (3,0) circle (2pt) node[below]{$B$};
+\fill[red] (8,0) circle (2.5pt) node[below]{$C$};
+\draw[->,thick,blue] (0,.35)--(7.8,.35) node[pos=.2,above]{$x$};
+\draw[->,thick,orange] (3,-.45)--(7.8,-.45) node[midway,below]{$y$};
+\end{tikzpicture}
+\shortans{{{x0}}}
+\saithuong{{{y0}}}{Đó là vận tốc xe đi từ B.}
+\loigiai{Ngược chiều thì ${{t1}}(x+y)={{S}}$, nên $x+y={{x0+y0}}$. Cùng chiều thì xe A đi hơn xe B đúng đoạn $AB$, nên ${{t2}}(x-y)={{S}}$, $x-y={{x0-y0}}$. Vậy $x={{x0}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{3}
+%@ r = chon(2, 3)
+%@ m = ngaunhien(1, 3)
+%@ j = ngaunhien(1, 4)
+%@ x0 = r*(r + 1)*m
+%@ y0 = (r + 1)*m
+%@ T = r*m
+%@ p = r*j
+%@ q = y0 - j
+%@ dieukien: q >= 2 && p != q
+Hai đội cùng làm một công việc thì xong trong ${{T}}$ ngày. Nếu đội I làm một mình ${{p}}$ ngày rồi đội II làm tiếp ${{q}}$ ngày thì xong việc. Hỏi mỗi đội làm một mình thì bao nhiêu ngày xong việc?
+\oso{Đội I (ngày)}{{{x0}}}
+\oso{Đội II (ngày)}{{{y0}}}
+\loigiai{Đặt $u=\frac1x$, $v=\frac1y$ được $\begin{cases}u+v=\frac1{{{T}}}\\{{p}}u+{{q}}v=1\end{cases}$. Giải được $u=\frac1{{{x0}}}$, $v=\frac1{{{y0}}}$, nên $x={{x0}}$, $y={{y0}}$.}
+\end{exfbs}
+\end{tram}
