@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn nhỏ và dạng câu cho từng trạm</title>
+<meta name="claude:search" content="Bảng đề xuất màn nhỏ và dạng câu hỏi cho từng trạm luyện kĩ năng Toán 6–9, chương mẫu để duyệt trước khi soạn hàng loạt. Mỗi trạm là một thẻ liệt kê các màn, câu mẫu ngắn và nhãn dạng tương tác như trắc nghiệm, nối, sắp xếp, điền số.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: phiếu duyệt bài của thầy, gọn, ít chữ, đọc trên điện thoại
+   IDEA: tờ kế hoạch bài dạy chia ô, mỗi trạm một thẻ như thẻ màn chơi
+   PICTURE: chính danh sách thẻ trạm, màn đánh số tròn, màn 🏆 vàng
+   COLOUR and TYPE: đỏ cherry chủ đạo, xanh lá cuống làm phụ, vàng cúp nhấn; Baloo 2 tiêu đề, Be Vietnam Pro thân
+   LAYOUT: một cột trên điện thoại, hai cột thẻ từ 900px; hàng nút khối dính trên */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--ink:light-dark(#22181a,#f3ecea);--mu:light-dark(#6d6062,#b5a8aa);
+--ch:light-dark(#c4123a,#ff5c7c);--chs:light-dark(#fde8ed,#3a1820);--la:light-dark(#2f7d4f,#6fd39a);--las:light-dark(#e6f4ec,#173324);
+--vg:light-dark(#fff4d6,#3a2f12);--vgv:light-dark(#b07a00,#f2c14e);--ln:light-dark(#eadfe0,#3a2e30);--card:light-dark(#fff,#201816)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+.dau{background:var(--ch);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 22px}
+.dau h1{font-size:clamp(30px,6vw,46px);text-wrap:balance;max-width:20ch}
+.dau p{margin:10px 0 0;max-width:60ch;opacity:.95}
+.so{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
+.so div{font-family:"Baloo 2";font-size:32px;font-weight:800;line-height:1}
+.so small{display:block;font:600 13px "Be Vietnam Pro";opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ch);font-weight:600;border:1.5px solid var(--ch);border-radius:99px;padding:8px 16px;min-height:40px}
+.band{padding:22px max(5vw,16px);max-width:1240px;margin:0 auto}
+.hoi{background:var(--chs);border-radius:14px;padding:16px 18px}
+.hoi h2{font-size:22px;color:var(--ch)}
+.hoi ol{margin:8px 0 0;padding-left:22px}
+details{margin-top:14px;border:1px solid var(--ln);border-radius:14px;padding:12px 16px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details ul{margin:8px 0 0;padding-left:20px}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kh{padding:26px 0 6px;scroll-margin-top:64px}
+.kh h2{font-size:clamp(24px,4vw,32px)}
+.lop{display:inline-block;background:var(--ch);color:#fff;border-radius:8px;padding:0 10px;margin-right:10px;font-size:.8em}
+.bai{margin-top:22px}
+.bai h3{font-size:21px;border-bottom:2px solid var(--ln);padding-bottom:4px}
+.ghi{margin:6px 0 0;color:var(--la);font-weight:600;font-size:14px}
+.lt{display:grid;gap:12px;margin-top:12px}
+@media(min-width:900px){.lt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tr{background:var(--card);border:1.5px solid var(--ln);border-radius:16px;padding:14px 14px 6px}
+.tr h4{font-size:19px;color:var(--ch)}
+.tr ol{list-style:none;margin:10px 0 0;padding:0}
+.m{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px dashed var(--ln)}
+.n{width:28px;height:28px;border-radius:50%;background:var(--las);color:var(--la);display:grid;place-items:center;font:800 15px "Baloo 2"}
+.cup{background:var(--vg);margin:0 -14px;padding:9px 14px;border-top:0;border-radius:0 0 14px 14px}
+.cup .n{background:none;font-size:20px}
+.t{font-weight:600}
+.vd{color:var(--mu);font-size:15px}
+.cs{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.c,.f{font-size:13px;border-radius:99px;padding:1px 9px;background:light-dark(#f1ecec,#2c2324);white-space:nowrap}
+.c.k{background:var(--las);color:var(--la);font-weight:600}
+.f{background:none;border:1px solid var(--ln);color:var(--mu)}
+.f.h{border-color:var(--vgv);color:var(--vgv)}
+.f.d{border-color:var(--ch);color:var(--ch);font-weight:600}
+.cuoi{color:var(--mu);font-size:14px;padding-bottom:40px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="dau">
+<h1>Màn nhỏ và dạng câu cho từng trạm</h1>
+<p>Chương I mỗi khối làm mẫu; Toán 9 đủ cả 10 chương (thầy chọn làm Toán 9 trước). Trạm giữ nguyên khung đã chốt; mỗi màn là một dạng toán, 7–8 câu, mỗi câu dưới 10 giây.</p>
+<div class="so"><div>{{chuong}}<small>chương</small></div><div>{{bai}}<small>bài</small></div><div>{{tram}}<small>trạm</small></div><div>{{man}}<small>màn kĩ năng</small></div></div>
+</header>
+<nav>{{NAV}}</nav>
+<main class="band">
+<div class="hoi">
+<h2>Thầy duyệt giúp ba điều</h2>
+<ol>
+<li>Cách chia mỗi trạm thành 2–4 màn, mỗi màn một dạng toán, có hợp không?</li>
+<li>Trạm nào thiếu dạng hay gặp, hoặc có dạng nên bỏ?</li>
+<li>Màn 🏆 (giải trọn) đặt ở trạm nào là đúng chỗ?</li>
+</ol>
+</div>
+<details open>
+<summary>Bổ sung sát đề thi (11/12)</summary>
+<ul>
+<li>Đọc 6 đề HK1 Toán 9 năm 2025–2026 trong kho đề của thầy (Ngô Sĩ Liên, Trưng Vương, Sở Bắc Ninh, Sở Hưng Yên, Đà Nẵng, TP HCM) và 4 đề thi thử vào 10 thầy soạn, đối chiếu đề vào 10 Hà Nội 2026 (thống kê, xác suất, rút gọn căn có biến, bài toán thực tế, Viète tìm m, hình trụ thực tế, tứ giác nội tiếp).</li>
+<li>Chỉ lấy <b>bước kĩ năng</b> hay gặp trong đề, chuyển thành câu ngắn một bước (màn có nhãn 📝). Không luyện trình bày tự luận: phần đó đã có ở mục Luyện tập.</li>
+<li>Thêm một trạm: <b>Rút gọn biểu thức chứa căn có biến</b> (Toán 9 Bài 9), vì dạng "cho A, B" có trong hầu hết đề HK1 và đề vào 10.</li>
+</ul>
+</details>
+<details>
+<summary>Luật soạn đang theo (thầy đã chốt)</summary>
+<ul>
+<li>Chỉ câu hỏi, không lý thuyết; không nhắc SGK.</li>
+<li>Mỗi câu một bước, dưới 10 giây; số nhỏ, đẹp; lệnh một dòng; 2–3 phương án; nối, xếp tối đa 3.</li>
+<li>Mỗi màn 7–8 câu, dễ → khó; app tự thêm màn ⚡ Trộn nhanh trước 🏆.</li>
+<li>Câu nhiều bước, bài toán thực tế dài: sang 🏆, rương bài, Thi đấu.</li>
+<li>Không quá 2 câu chọn phương án liền nhau; mỗi màn có ít nhất 1 câu kéo thả; ít nhất 4/7 câu có tham số.</li>
+</ul>
+</details>
+<details>
+<summary>Kí hiệu</summary>
+<div class="leg"><span class="c k">Kéo thả / chạm</span><span class="c">Chọn / điền</span><span class="f">🔢 tham số: số đổi mỗi lần làm</span><span class="f h">🖼 hình</span><span class="f d">📝 sát đề HK, vào 10</span></div>
+</details>
+{{NOIDUNG}}
+<p class="cuoi">Mỗi bài còn có rương trộn cuối bài (bài cuối chương thì là Ôn chủ đề). Câu mẫu chỉ để hình dung dạng; khi soạn, số sẽ đổi theo tham số.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>
