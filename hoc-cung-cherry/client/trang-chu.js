@@ -55,7 +55,10 @@ function tcGom(k){const M={ds:[],hh:[]},hk={ds:false,hh:false};let ch=null;
     if(x.hk){hk.ds=hk.hh=true;continue} // dải "Học kì II": ở chủ đề đầu tiên sau mốc của từng mạch
     if(x.ch&&!x.L){const m=tcMach(x.ch);ch={ch:x.ch,hkMoc:hk[m],bai:[]};hk[m]=false;M[m].push(ch);continue}
     if(!ch)continue;if(x.tl)ch.tl=x.tl;else if(x.cc)ch.cc=x.cc;else if(x.L)ch.bai.push(x)}
+  // Hàng "Ôn tập" (Luyện tập chung của khung cũ) xếp cuối chủ đề, sau bài cuối, trước Ôn chủ đề (thầy thấy 11/12 nó chen giữa Bài 2 và Bài 3)
+  for(const k of ['ds','hh'])for(const c of M[k])c.bai=[...c.bai.filter(x=>!tcLT(x)),...c.bai.filter(tcLT)];
   return M}
+const tcLT=x=>!!(x.L&&x.L.lt);
 const tcKey=()=>'ltt-tc:'+(ACC&&ACC.id||'')+':'+curK;
 function tcO(t,i,ts){const j=ts.indexOf(t),b=bestOf(t,i);return b>0?'done':quaOf(t,i)?'weak':(hasTram(t)?tramOpen(ts,j,i):topicOpen(ts,j))?'open':'lock'}
 function trangChu(){const J=$('#journey');if(!GV()){J.classList.remove('tc');return false}
@@ -78,7 +81,7 @@ let TC_CUR=null;
 function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body tc-ds';TC_CUR=null;
   if(!chs.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bài ${X.n}.</p></div>`;return}
   let html='';
-  for(const C of chs){const c=C.ch,has=C.bai.filter(x=>x.t&&hasQ(x.t)),cuoi=C.bai[C.bai.length-1];
+  for(const C of chs){const c=C.ch,has=C.bai.filter(x=>x.t&&hasQ(x.t)),cuoi=C.bai.filter(x=>!tcLT(x)).pop();
     const st=has.reduce((s,x)=>s+topicStars(x.t),0),mx=has.reduce((s,x)=>s+nMan(x.t)*3,0),soTay=C.bai.some(x=>x.t&&hasTheory(x.t));
     html+=`<section class="tc-cd" id="tcc-${c.n}"><div class="tc-cdh" style="--c:${X.c};--d:${X.d}"><div class="tc-cdt"><small>${C.hkMoc?'<i class="tc-hkm">HK II</i>':''}${X.n} · Chủ đề ${c.n}</small><b>${esc(c.title)}</b></div>`+
       `${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}${soTay?`<button type="button" class="tc-ib" data-sotay="${c.n}" aria-label="Sổ tay ${esc(c.title)}">${bookSVG}</button>`:''}`+
@@ -88,7 +91,7 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body
       if(t&&hasQ(t)){const n=nMan(t);let dots='',ci=-1,mo=0;
         for(let i=0;i<n;i++){const s=tcO(t,i,ts);if(s!=='lock')mo++;if(s==='open'&&TC_CUR==null&&ci<0){ci=i;TC_CUR=t.id}
           dots+=isRuong(t,i)?`<i class="ru">${chestSVG(bestOf(t,i)>0,20)}</i>`:`<i class="${s}${i===ci?' cur':''}"></i>`}
-        const ru=!laCuoi&&!isRuong(t,n-1)?`<span class="tc-rb">${chestSVG(topicDone(t),30)}</span>`:'';
+        const ru=!laCuoi&&!tcLT(x)&&!isRuong(t,n-1)?`<span class="tc-rb">${chestSVG(topicDone(t),30)}</span>`:'';
         if(ci>=0)html+=`<div class="tc-bai cur" data-bai="${esc(t.id)}" role="button" tabindex="0"><div class="tc-bt"><small>${B.so}${B.so?' · ':''}${hasTram(t)?'Trạm':'Màn'} ${ci+1}/${n}</small><b>${esc(B.ten)}</b></div><span class="tc-dots">${dots}</span>${ru}<button type="button" class="btn tc-tiep" data-tiep="${esc(t.id)}:${ci}">Học tiếp</button></div>`;
         else html+=`<div class="tc-bai${mo?'':' khoa'}${topicDone(t)?' xong':''}" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}<span class="tc-dots">${dots}</span>${ru}</div>`}
       else if(t)html+=`<div class="tc-bai" data-ly="${esc(t.id)}" role="button" tabindex="0">${dau}<span class="tc-ic">${bookSVG}</span></div>`;
