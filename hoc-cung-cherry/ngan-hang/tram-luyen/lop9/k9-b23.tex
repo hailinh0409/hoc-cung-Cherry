@@ -1,0 +1,778 @@
+% =====================================================================
+% Toán 9 · Chương VII. Tần số và tần số tương đối · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b23 · phan: thong-ke
+% =====================================================================
+\chude{Bảng tần số tương đối và biểu đồ tần số tương đối}
+
+\begin{tram}{Lập bảng tần số tương đối}
+\muctieu{Tính tần số tương đối và điền bảng.}
+\yccd{Lập được bảng tần số tương đối từ bảng tần số hoặc từ các tần số tương đối đã biết.}
+\kinang{k9-b23:1}
+
+\mannho{Tần số chia cỡ mẫu}
+\begin{exfb}
+\muc{1}
+Bảng ghi số bàn thắng trong $20$ trận. Có bao nhiêu phần trăm số trận ghi được $2$ bàn?
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số bàn};
+\node at (1.35,.5) {Tần số};
+\node at (3.083,1.5) {$0$};
+\node at (3.083,.5) {$7$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$1$};
+\node at (3.850,.5) {$8$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$2$};
+\node at (4.617,.5) {$5$};
+\end{tikzpicture}
+\shortans{25}
+\saithuong{5}{Đó là số trận. Hãy chia tần số cho cỡ mẫu.}
+\loigiai{Tần số tương đối là $\dfrac{5}{20}=25\%$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1, 5)
+Bảng ghi số anh chị em của $10$ bạn. Tính tần số tương đối của giá trị $0$.
+$\begin{array}{l|ccc}\text{Số anh chị em}&0&1&2\\\hline \text{Tần số}&{{n}}&2&{{8-n}}\end{array}$
+\choice{\True ${{10*n}}\%$}{${{n}}\%$ \sai{Cần chia tần số cho cỡ mẫu rồi đổi sang phần trăm.}}{$20\%$ \sai{Hãy đọc tần số ở cột ghi số anh chị em bằng không.}}
+\loigiai{Lấy $\dfrac{{{n}}}{10}={{10*n}}\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(8, 12)
+Bảng ghi số quyển sách mỗi bạn đã đọc trong nhóm $40$ bạn. Điền tần số tương đối của giá trị $1$. \dien{${{5*n/2}}\%$}
+$\begin{array}{l|ccc}\text{Số quyển}&1&2&3\\\hline \text{Tần số}&{{n}}&16&{{24-n}}\end{array}$
+\thenhieu{${{n}}\%$}{$40\%$}
+\loigiai{Chia ${{n}}$ cho $40$, được ${{5*n/2}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(9, 11)
+Bảng ghi số lần đến thư viện của $50$ bạn. Có bao nhiêu phần trăm số bạn đến $3$ lần?
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số}&20&{{30-n}}&{{n}}\end{array}$
+\shortans{{{2*n}}}
+\saithuong{{{n}}}{Số bạn là tần số. Hãy chia số bạn ở cột cần tìm cho cỡ mẫu.}
+\loigiai{Lấy $\dfrac{{{n}}}{50}={{2*n}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Trong $10$ ngày, Mai ghi lại số lần tưới cây mỗi ngày. Nối mỗi số lần tưới với tần số tương đối tương ứng.
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số lần tưới};
+\node at (1.35,.5) {Tần số};
+\node at (3.275,1.5) {$0$};
+\node at (3.275,.5) {$4$};
+\draw[gray] (3.850,0) -- (3.850,2);
+\node at (4.425,1.5) {$1$};
+\node at (4.425,.5) {$6$};
+\end{tikzpicture}
+\pair{Không lần nào}{$40\%$}
+\pair{Một lần}{$60\%$}
+\loigiai{Chia $4$ và $6$ cho $10$, lần lượt được $40\%$ và $60\%$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(8, 9)
+Bảng ghi điểm của $25$ bạn. Chạm vào dòng sai khi tính tần số tương đối của điểm $7$.
+$\begin{array}{l|ccc}\text{Điểm}&6&7&8\\\hline \text{Tần số}&6&{{n}}&{{19-n}}\end{array}$
+\dong{Điểm $7$ có tần số bằng ${{n}}$.}
+\dongsai{Tần số tương đối bằng ${{n}}\%$.}{Hãy lấy tần số chia cho cỡ mẫu rồi viết kết quả dưới dạng phần trăm.}
+\dong{Cỡ mẫu bằng $25$.}
+\loigiai{Tần số tương đối của điểm $7$ là $\dfrac{{{n}}}{25}={{4*n}}\%$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Bảng ghi số lần đi bộ đến trường của $50$ bạn trong một tuần. Có bao nhiêu phần trăm số bạn đi bộ $5$ lần?
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số lần};
+\node at (1.35,.5) {Tần số};
+\node at (3.083,1.5) {$3$};
+\node at (3.083,.5) {$4$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$4$};
+\node at (3.850,.5) {$9$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$5$};
+\node at (4.617,.5) {$37$};
+\end{tikzpicture}
+\shortans{74}
+\saithuong{37}{Hãy đổi số bạn đi bộ năm lần thành phần trăm của cả nhóm.}
+\loigiai{Lấy $\dfrac{37}{50}=74\%$.}
+\end{exfb}
+
+\mannho{Điền bảng}
+\begin{exfb}
+\muc{2}
+Điền số vào ô trống của bảng tần số tương đối về số lần tập thể dục mỗi tuần.
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số lần};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$1$};
+\node at (3.083,.5) {$20\%$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$2$};
+\node at (3.850,.5) {$\square$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$3$};
+\node at (4.617,.5) {$45\%$};
+\end{tikzpicture}
+\shortans{35}
+\saithuong{65}{Hãy lấy tổng của cả hàng trừ tổng hai phần trăm đã biết.}
+\loigiai{Ô trống cần điền $100-20-45=35$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(15, 20)
+Điền tần số tương đối còn thiếu trong bảng số lần đến thư viện. \dien{${{40-n}}\%$}
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số tương đối}&{{n}}\%&60\%&\square\end{array}$
+\thenhieu{${{60+n}}\%$}{$40\%$}
+\loigiai{Lấy $100\%-60\%-{{n}}\%={{40-n}}\%$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ n = chon(6, 8)
+Điền hai tần số tương đối còn thiếu trong bảng điểm của $50$ bạn.
+$\begin{array}{l|cccc}\text{Điểm}&6&7&8&9\\\hline \text{Tần số}&{{n}}&10&16&{{24-n}}\\\text{Tần số tương đối}&\square&20\%&32\%&\square\end{array}$
+\oso{Điểm $6$ ($\%$)}{{{2*n}}}
+\oso{Điểm $9$ ($\%$)}{{{48-2*n}}}
+\loigiai{Chia các tần số ở cột điểm $6$ và điểm $9$ cho $50$, được ${{2*n}}\%$ và ${{48-2*n}}\%$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(4, 8)
+Điền số vào ô trống của bảng tần số tương đối về số quyển sách đã đọc.
+$\begin{array}{l|ccc}\text{Số quyển}&\text{0}&1&2\\\hline \text{Tần số tương đối}&{{n}}\%&\square&88\%\end{array}$
+\shortans{{{12-n}}}
+\saithuong{{{88+n}}}{Hãy tìm phần còn lại sau khi cộng hai tần số tương đối đã biết.}
+\loigiai{Ô trống cần điền $100-88-{{n}}={{12-n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Điền tần số tương đối còn thiếu trong bảng số lần tập bơi.
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số lần};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$1$};
+\node at (3.083,.5) {$\square$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$2$};
+\node at (3.850,.5) {$25\%$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$3$};
+\node at (4.617,.5) {$30\%$};
+\end{tikzpicture}
+\choice{\True $45\%$}{$55\%$ \sai{Đây là tổng của hai ô đã biết. Hãy tìm phần còn thiếu.}}{$75\%$ \sai{Cần trừ cả hai tần số tương đối đã biết.}}
+\loigiai{Lấy $100\%-25\%-30\%=45\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(16, 18)
+Điền tần số tương đối còn thiếu trong bảng số buổi chơi cầu lông. \dien{${{70-n}}\%$}
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số tương đối}&30\%&\square&{{n}}\%\end{array}$
+\thenhieu{${{30+n}}\%$}{$70\%$}
+\loigiai{Lấy $100\%-30\%-{{n}}\%={{70-n}}\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Điền số vào ô trống của bảng tần số tương đối về số bàn thắng mỗi trận.
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số bàn};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$0$};
+\node at (3.083,.5) {$6\%$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$1$};
+\node at (3.850,.5) {$\square$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$2$};
+\node at (4.617,.5) {$24\%$};
+\end{tikzpicture}
+\shortans{70}
+\saithuong{30}{Hãy lấy tổng của cả hàng trừ phần trăm của hai giá trị đã biết.}
+\loigiai{Ô trống cần điền $100-6-24=70$.}
+\end{exfb}
+
+\mannho{Tổng bằng 100 phần trăm}
+\begin{ex}
+\muc{2}
+Bảng điểm sau có thể là bảng tần số tương đối của cả lớp không?
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Điểm};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$7$};
+\node at (3.083,.5) {$25\%$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$8$};
+\node at (3.850,.5) {$40\%$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$9$};
+\node at (4.617,.5) {$30\%$};
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Cộng cả ba tần số tương đối rồi so sánh với tổng của cả mẫu.}}
+\loigiai{Tổng chỉ là $95\%$, nên bảng chưa đúng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(30, 40)
+Bảng ghi tần số tương đối về số lần đi bơi mỗi tuần. Tổng trong bảng vượt $100\%$ bao nhiêu điểm phần trăm?
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số tương đối}&{{n}}\%&50\%&25\%\end{array}$
+\shortans{{{n-25}}}
+\saithuong{{{n+75}}}{Hãy lấy tổng trong bảng trừ mốc của cả mẫu.}
+\loigiai{Tổng là ${{n+75}}\%$, vượt $100\%$ đúng ${{n-25}}$ điểm phần trăm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(20, 30)
+Bảng ghi tần số tương đối về số lần đi xe buýt mỗi tuần. Chạm vào dòng sai trong nhận xét.
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số tương đối}&{{n}}\%&40\%&{{45-n}}\%\end{array}$
+\dong{Cộng cả ba tần số tương đối để kiểm tra bảng.}
+\dongsai{Bảng đúng vì tổng dưới $100\%$.}{Tổng tần số tương đối của cả mẫu phải bằng $100\%$.}
+\dong{Tổng các tần số tương đối trong bảng là $85\%$.}
+\loigiai{Tổng chỉ bằng $85\%$ nên bảng chưa đúng.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(35, 45)
+Kiểm tra bảng tần số tương đối về số lần đến thư viện. Kéo nhận xét đúng. \dien{Tổng vượt $100\%$.}
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số tương đối}&50\%&{{n}}\%&{{60-n}}\%\end{array}$
+\thenhieu{Tổng bằng $100\%$.}{Tổng thấp hơn $100\%$.}
+\loigiai{Tổng là $50\%+60\%=110\%$, vượt $100\%$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(30, 40)
+Bảng sau có thể là bảng tần số tương đối về số cây mỗi bạn đã trồng không?
+$\begin{array}{l|ccc}\text{Số cây}&1&2&3\\\hline \text{Tần số tương đối}&{{n}}\%&20\%&{{80-n}}\%\end{array}$
+\choice{\True Có}{Không \sai{Hãy cộng tần số tương đối của cả ba giá trị rồi kiểm tra tổng.}}
+\loigiai{Tổng là $80\%+20\%=100\%$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Bảng tần số tương đối về số bàn thắng bị ghi sai đúng một ô. Kéo mỗi cách thay vào nhóm tương ứng.
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số bàn};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$0$};
+\node at (3.083,.5) {$10\%$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$1$};
+\node at (3.850,.5) {$30\%$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$2$};
+\node at (4.617,.5) {$50\%$};
+\end{tikzpicture}
+\nhom{Đưa tổng về $100\%$}{Thay $50\%$ bằng $60\%$}{Thay $10\%$ bằng $20\%$}
+\nhom{Tổng vẫn khác $100\%$}{Thay $30\%$ bằng $20\%$ \sai{Tổng hiện đang thiếu nên giảm một ô sẽ làm tổng càng nhỏ.}}
+\loigiai{Tổng đang là $90\%$, nên cần tăng một ô đúng $10$ điểm phần trăm.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Bảng tần số tương đối về số buổi tập đang thiếu bao nhiêu điểm phần trăm để đủ $100\%$?
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số buổi};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$1$};
+\node at (3.083,.5) {$32\%$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$2$};
+\node at (3.850,.5) {$40\%$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$3$};
+\node at (4.617,.5) {$20\%$};
+\end{tikzpicture}
+\shortans{8}
+\saithuong{92}{Đó là tổng trong bảng. Hãy tính phần còn thiếu.}
+\loigiai{Tổng là $92\%$, còn thiếu $8$ điểm phần trăm.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Vẽ biểu đồ tần số tương đối}
+\muctieu{Đổi phần trăm sang góc ở tâm, chọn và đọc biểu đồ tần số tương đối.}
+\yccd{Vẽ và đọc được biểu đồ cột hoặc biểu đồ hình quạt tròn biểu diễn tần số tương đối.}
+\kinang{k9-b23:2}
+
+\mannho{Phần trăm và góc quạt}
+\begin{exmatch}
+\muc{1}
+Nối nhóm A và cặp nhóm B, C với số đo góc ở tâm tương ứng trong biểu đồ.
+\begin{tikzpicture}
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (1.17,0) arc[start angle=0,end angle=180,radius=1.17] -- cycle;
+\node at (0,0.7605) {A $50\%$};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (-1.17,0) arc[start angle=180,end angle=270,radius=1.17] -- cycle;
+\node at (-0.53775,-0.53775) {B $25\%$};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0,-1.17) arc[start angle=270,end angle=360,radius=1.17] -- cycle;
+\node at (0.53775,-0.53775) {C $25\%$};
+\end{tikzpicture}
+\pair{Nhóm A}{$180^\circ$}
+\pair{B và C (mỗi nhóm)}{$90^\circ$}
+\loigiai{Nhóm A chiếm nửa hình tròn. Nhóm B và nhóm C mỗi nhóm chiếm một phần tư hình tròn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(4, 8)
+Tính số đo theo độ của góc ở tâm ứng với nhóm A khi vẽ biểu đồ hình quạt tròn.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&{{5*n}}\%&{{50-5*n}}\%&50\%\end{array}$
+\shortans{{{18*n}}}
+\saithuong{{{5*n}}}{Số phần trăm cho biết phần của cả hình tròn. Hãy nhân tỉ lệ đó với số đo một vòng.}
+\loigiai{Góc ở tâm của nhóm A bằng $\dfrac{{{5*n}}}{100}\cdot 360^\circ={{18*n}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(14, 22)
+Điền số đo góc ở tâm của nhóm C trong biểu đồ hình quạt tròn vẽ từ bảng. \dien{${{9*n}}^\circ$}
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&20\%&{{80-5*n/2}}\%&{{5*n/2}}\%\end{array}$
+\thenhieu{${{5*n/2}}^\circ$}{${{9*n/2}}^\circ$}
+\loigiai{Nhóm C ứng với $\dfrac{{{5*n/2}}}{100}\cdot 360^\circ={{9*n}}^\circ$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2, 3)
+Nối nhóm A và B với góc ở tâm tương ứng của biểu đồ hình quạt tròn.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&{{5*n}}\%&{{50+5*n}}\%&{{50-10*n}}\%\end{array}$
+\pair{Nhóm A}{${{18*n}}^\circ$}
+\pair{Nhóm B}{${{180+18*n}}^\circ$}
+\loigiai{Nhân $360^\circ$ với các tỉ lệ trong hai cột A, B để được ${{18*n}}^\circ$ và ${{180+18*n}}^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Phần hình quạt A chiếm bao nhiêu phần trăm hình tròn? Biết góc ở tâm của phần A là $144^\circ$.
+\begin{tikzpicture}
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (1.17,0) arc[start angle=0,end angle=144,radius=1.17] -- cycle;
+\node at (0.24944,0.76769) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (-0.94655,0.68771) arc[start angle=144,end angle=270,radius=1.17] -- cycle;
+\node at (-0.71922,-0.36646) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0,-1.17) arc[start angle=270,end angle=360,radius=1.17] -- cycle;
+\node at (0.57078,-0.57078) {C};
+\end{tikzpicture}
+\shortans{40}
+\saithuong{144}{Số đo góc tính theo độ. Hãy chia cho số đo của cả vòng tròn để đổi sang phần trăm.}
+\loigiai{$144^\circ$ chiếm $\dfrac{144}{360}=40\%$ một vòng.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(28, 32)
+Chạm vào dòng sai khi tính số đo góc ở tâm của nhóm B.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&15\%&{{5*n/2}}\%&{{85-5*n/2}}\%\end{array}$
+\dong{Cả hình tròn ứng với $360^\circ$.}
+\dongsai{Góc ở tâm của nhóm B là ${{5*n/2}}^\circ$.}{Hãy nhân số đo một vòng với tỉ lệ của nhóm B.}
+\dong{Nhóm B chiếm ${{5*n/2}}\%$ của cả mẫu.}
+\loigiai{Góc ở tâm của nhóm B là $\dfrac{{{5*n/2}}}{100}\cdot 360^\circ={{9*n}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Phần hình quạt B chiếm $75\%$ hình tròn. Điền số đo góc ở tâm của phần B. \dien{$270^\circ$}
+\begin{tikzpicture}
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (1.17,0) arc[start angle=0,end angle=90,radius=1.17] -- cycle;
+\node at (0.57078,0.57078) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (0,1.17) arc[start angle=90,end angle=360,radius=1.17] -- cycle;
+\node at (-0.57078,-0.57078) {B};
+\end{tikzpicture}
+\thenhieu{$75^\circ$}{$135^\circ$}
+\loigiai{Ba phần tư của $360^\circ$ là $270^\circ$.}
+\end{exdien}
+
+\mannho{Chọn biểu đồ}
+\begin{ex}
+\muc{2}
+Chọn biểu đồ hình quạt tròn khớp với bảng.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&25\%&50\%&25\%\end{array}$
+\begin{tikzpicture}
+\begin{scope}[xshift=-1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=90,radius=0.99] -- cycle;
+\node at (0.48295,0.48295) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (0,0.99) arc[start angle=90,end angle=270,radius=0.99] -- cycle;
+\node at (-0.683,0) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0,-0.99) arc[start angle=270,end angle=360,radius=0.99] -- cycle;
+\node at (0.48295,-0.48295) {C};
+\node[below] at (0,-1.05) {Hình I};
+\end{scope}
+\begin{scope}[xshift=1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=90,radius=0.99] -- cycle;
+\node at (0.48295,0.48295) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (0,0.99) arc[start angle=90,end angle=180,radius=0.99] -- cycle;
+\node at (-0.48295,0.48295) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (-0.99,0) arc[start angle=180,end angle=360,radius=0.99] -- cycle;
+\node at (0,-0.683) {C};
+\node[below] at (0,-1.05) {Hình II};
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình I}{Hình II \sai{Nhóm B chiếm nửa mẫu. Hãy tìm biểu đồ có phần B là nửa hình tròn.}}
+\loigiai{Trong hình I, B chiếm nửa hình tròn, A và C mỗi nhóm chiếm một phần tư.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(10, 20)
+Dựa vào góc ở tâm của nhóm B, chọn bộ số đo theo thứ tự A, B, C để vẽ biểu đồ hình quạt tròn.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&{{n}}\%&{{50-n}}\%&50\%\end{array}$
+\choice{\True $({{18*n/5}}^\circ;{{180-18*n/5}}^\circ;180^\circ)$}{$({{180-18*n/5}}^\circ;{{18*n/5}}^\circ;180^\circ)$ \sai{Hai góc đầu đang đổi chỗ cho nhau. Hãy giữ thứ tự các cột.}}{$({{n}}^\circ;{{50-n}}^\circ;50^\circ)$ \sai{Cần đổi từ phần trăm sang độ trước khi vẽ.}}
+\loigiai{Nhân các tỉ lệ với $360^\circ$ theo thứ tự A, B, C.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(40, 60)
+Điền thứ tự ba cột từ thấp đến cao để vẽ biểu đồ cột khớp bảng. \dien{C, A, B}
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&{{n/2}}\%&{{90-n/2}}\%&10\%\end{array}$
+\thenhieu{A, C, B}{B, A, C}
+\loigiai{Đọc hàng tần số tương đối từ phần trăm nhỏ nhất đến phần trăm lớn nhất.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn biểu đồ hình quạt tròn khớp với bảng.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&50\%&30\%&20\%\end{array}$
+\begin{tikzpicture}
+\begin{scope}[xshift=-1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=108,radius=0.99] -- cycle;
+\node at (0.40146,0.55256) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (-0.30593,0.94155) arc[start angle=108,end angle=288,radius=0.99] -- cycle;
+\node at (-0.64957,-0.21106) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0.30593,-0.94155) arc[start angle=288,end angle=360,radius=0.99] -- cycle;
+\node at (0.55256,-0.40146) {C};
+\node[below] at (0,-1.05) {Hình I};
+\end{scope}
+\begin{scope}[xshift=1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=180,radius=0.99] -- cycle;
+\node at (0,0.683) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (-0.99,0) arc[start angle=180,end angle=288,radius=0.99] -- cycle;
+\node at (-0.40146,-0.55256) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0.30593,-0.94155) arc[start angle=288,end angle=360,radius=0.99] -- cycle;
+\node at (0.55256,-0.40146) {C};
+\node[below] at (0,-1.05) {Hình II};
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình II}{Hình I \sai{Hãy đối chiếu nhóm nào chiếm nửa mẫu trong bảng với nửa hình tròn tương ứng.}}
+\loigiai{Hình II có A chiếm nửa hình tròn, B lớn hơn C.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(15, 35)
+Bạn Vy chuẩn bị vẽ biểu đồ cột theo bảng. Chạm vào chỉ dẫn sai.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&{{n}}\%&40\%&{{60-n}}\%\end{array}$
+\dong{Vẽ cột B cao $40\%$.}
+\dongsai{Vẽ cột C cao ${{n}}\%$.}{Hãy đọc giá trị ở cột C trước khi vẽ.}
+\dong{Vẽ cột A cao ${{n}}\%$.}
+\loigiai{Cột C cao ${{60-n}}\%$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(20, 40)
+Chọn bộ số đo góc ở tâm theo thứ tự A, B, C để vẽ biểu đồ hình quạt tròn khớp bảng.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&{{n}}\%&25\%&{{75-n}}\%\end{array}$
+\choice{\True $({{18*n/5}}^\circ;90^\circ;{{270-18*n/5}}^\circ)$}{$({{18*n/5}}^\circ;45^\circ;{{315-18*n/5}}^\circ)$ \sai{Nhóm B chiếm một phần tư vòng tròn, không phải một phần tám.}}{$({{18*n/5}}^\circ;{{270-18*n/5}}^\circ;90^\circ)$ \sai{Hai góc cuối đang đổi chỗ cho nhau.}}
+\loigiai{Nhóm B chiếm một phần tư vòng tròn, nên góc của B bằng $90^\circ$. Đổi các tỉ lệ còn lại theo cùng cách.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Chọn biểu đồ hình quạt tròn khớp với bảng.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&35\%&15\%&50\%\end{array}$
+\begin{tikzpicture}
+\begin{scope}[xshift=-1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=54,radius=0.99] -- cycle;
+\node at (0.60856,0.31008) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (0.58191,0.80093) arc[start angle=54,end angle=180,radius=0.99] -- cycle;
+\node at (-0.31008,0.60856) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (-0.99,0) arc[start angle=180,end angle=360,radius=0.99] -- cycle;
+\node at (0,-0.683) {C};
+\node[below] at (0,-1.05) {Hình I};
+\end{scope}
+\begin{scope}[xshift=1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=126,radius=0.99] -- cycle;
+\node at (0.31008,0.60856) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (-0.58191,0.80093) arc[start angle=126,end angle=180,radius=0.99] -- cycle;
+\node at (-0.60856,0.31008) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (-0.99,0) arc[start angle=180,end angle=360,radius=0.99] -- cycle;
+\node at (0,-0.683) {C};
+\node[below] at (0,-1.05) {Hình II};
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình II}{Hình I \sai{Cả hai hình đều có C chiếm nửa mẫu. Hãy kiểm tra xem phần A hay phần B lớn hơn.}}
+\loigiai{Hình II có C chiếm một nửa và A lớn hơn B.}
+\end{ex}
+
+\mannho{Đọc biểu đồ}
+\begin{exfb}
+\muc{2}
+Theo biểu đồ cột về số lần đi bơi mỗi tuần, có bao nhiêu phần trăm số bạn đi bơi $2$ lần?
+\begin{tikzpicture}[x=.92cm,y=0.030cm]
+\foreach \t in {10,20,30,40,50} {
+  \draw[gray!35] (0,\t) -- (3.4,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.55,0);
+\draw[->] (0,0) -- (0,54) node[above right] {Tần số tương đối (\%)};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+\filldraw[fill=teal!30,draw=teal!80!black] (0.76,0) rectangle (1.24,50);
+\filldraw[fill=teal!30,draw=teal!80!black] (1.76,0) rectangle (2.24,40);
+\filldraw[fill=teal!30,draw=teal!80!black] (2.76,0) rectangle (3.24,10);
+\end{tikzpicture}
+\shortans{40}
+\saithuong{2}{Đọc chiều cao của cột nằm trên số lần đi bơi cần tìm.}
+\loigiai{Cột ứng với $2$ lần cao tới vạch $40\%$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(12, 18)
+Bảng ghi các điểm trên biểu đồ đoạn thẳng về số buổi tập. Điểm ứng với $3$ buổi có tung độ bao nhiêu phần trăm?
+$\begin{array}{l|ccc}\text{Số buổi}&1&2&3\\\hline \text{Tần số tương đối}&30\%&{{70-n}}\%&{{n}}\%\end{array}$
+\shortans{{{n}}}
+\saithuong{{{70-n}}}{Hãy đọc tần số tương đối ở cột ba buổi.}
+\loigiai{Điểm ứng với $3$ buổi có tung độ ${{n}}\%$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(14, 16)
+Bảng ghi chiều cao các cột của biểu đồ về số cây mỗi bạn đã trồng. Nối hai mức số cây với tần số tương đối.
+$\begin{array}{l|ccc}\text{Số cây}&1&2&3\\\hline \text{Tần số tương đối}&{{n}}\%&52\%&{{48-n}}\%\end{array}$
+\pair{Trồng $1$ cây}{${{n}}\%$}
+\pair{Trồng $3$ cây}{${{48-n}}\%$}
+\loigiai{Chiều cao cột $1$ cây là ${{n}}\%$ và cột $3$ cây là ${{48-n}}\%$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Trên biểu đồ đoạn thẳng về số bàn thắng mỗi trận, có bao nhiêu phần trăm số trận ghi được $1$ bàn?
+\begin{tikzpicture}[x=.92cm,y=0.030cm]
+\foreach \t in {10,20,30,40,50} {
+  \draw[gray!35] (0,\t) -- (4.4,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (4.55,0);
+\draw[->] (0,0) -- (0,54) node[above right] {Tần số tương đối (\%)};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$0$};
+\node[below] at (2,0) {$1$};
+\node[below] at (3,0) {$2$};
+\node[below] at (4,0) {$3$};
+\draw[teal,thick] (1,10) -- (2,50) -- (3,30) -- (4,10);
+\fill[teal!80!black] (1,10) circle[radius=1.5pt];
+\fill[teal!80!black] (2,50) circle[radius=1.5pt];
+\fill[teal!80!black] (3,30) circle[radius=1.5pt];
+\fill[teal!80!black] (4,10) circle[radius=1.5pt];
+\end{tikzpicture}
+\shortans{50}
+\saithuong{30}{Hãy đọc tung độ của điểm nằm phía trên số một trên trục ngang.}
+\loigiai{Điểm ứng với $1$ bàn nằm ở vạch $50\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(6, 9)
+Bảng ghi số đo góc của các phần trong biểu đồ hình quạt tròn. Điền tần số tương đối của nhóm A. \dien{${{5*n}}\%$}
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Góc ở tâm}&{{18*n}}^\circ&180^\circ&{{180-18*n}}^\circ\end{array}$
+\thenhieu{${{50-5*n}}\%$}{${{n}}\%$}
+\loigiai{Phần A chiếm $\dfrac{{{18*n}}}{360}={{5*n}}\%$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(8, 10)
+Bảng ghi tần số tương đối đọc từ các cột của biểu đồ số lần đi bộ đến trường. Tần số tương đối ứng với $4$ lần bằng bao nhiêu?
+$\begin{array}{l|ccc}\text{Số lần}&3&4&5\\\hline \text{Tần số tương đối}&{{n}}\%&{{60+n}}\%&{{40-2*n}}\%\end{array}$
+\choice{\True ${{60+n}}\%$}{${{40-2*n}}\%$ \sai{Đó là tần số tương đối của cột năm lần.}}{$4\%$ \sai{Số lần đi bộ là nhãn cột. Hãy đọc tần số tương đối của cột đó.}}
+\loigiai{Giá trị ở cột $4$ lần là ${{60+n}}\%$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Theo biểu đồ hình quạt tròn về cách đến trường, có bao nhiêu phần trăm số bạn đi xe buýt?
+\begin{tikzpicture}
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (1.17,0) arc[start angle=0,end angle=108,radius=1.17] -- cycle;
+\node at (0.44701,0.61526) {Xe đạp $30\%$};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (-0.36155,1.11274) arc[start angle=108,end angle=288,radius=1.17] -- cycle;
+\node at (-0.72328,-0.23501) {Đi bộ $50\%$};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0.36155,-1.11274) arc[start angle=288,end angle=360,radius=1.17] -- cycle;
+\node at (0.65304,-0.47446) {Xe buýt};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{30}{Phần xe đạp và phần xe buýt là hai phần khác nhau. Hãy tìm phần còn lại sau khi cộng hai phần đã ghi số.}
+\loigiai{Xe buýt chiếm $100\%-30\%-50\%=20\%$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b23:1}
+%@ n = chon(7, 9)
+Bảng ghi cách đến trường của $50$ bạn. Có bao nhiêu phần trăm số bạn đi xe buýt?
+$\begin{array}{l|ccc}\text{Cách đến trường}&\text{Đi bộ}&\text{Xe đạp}&\text{Xe buýt}\\\hline \text{Tần số}&20&{{30-n}}&{{n}}\end{array}$
+\shortans{{{2*n}}}
+\saithuong{{{n}}}{Số ở ô xe buýt là số bạn. Hãy chia cho cỡ mẫu.}
+\loigiai{Tần số tương đối của nhóm đi xe buýt là $\dfrac{{{n}}}{50}={{2*n}}\%$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b23:2}
+Theo biểu đồ cột về số buổi chơi bóng rổ trong tuần, có bao nhiêu phần trăm số bạn chơi bóng rổ $1$ buổi?
+\begin{tikzpicture}[x=.92cm,y=0.030cm]
+\foreach \t in {10,20,30,40,50,60} {
+  \draw[gray!35] (0,\t) -- (3.4,\t);
+  \draw (-.06,\t) -- (.06,\t) node[pos=0,left] {$\t$};
+}
+\draw[->] (0,0) -- (3.55,0);
+\draw[->] (0,0) -- (0,64) node[above right] {Tần số tương đối (\%)};
+\node[below left] at (0,0) {$0$};
+\node[below] at (1,0) {$0$};
+\node[below] at (2,0) {$1$};
+\node[below] at (3,0) {$2$};
+\filldraw[fill=teal!30,draw=teal!80!black] (0.76,0) rectangle (1.24,60);
+\filldraw[fill=teal!30,draw=teal!80!black] (1.76,0) rectangle (2.24,30);
+\filldraw[fill=teal!30,draw=teal!80!black] (2.76,0) rectangle (3.24,10);
+\end{tikzpicture}
+\shortans{30}
+\saithuong{60}{Hãy đọc cột ở trên số một.}
+\loigiai{Cột trên số $1$ cao tới vạch $30\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b23:1}
+%@ n = chon(12, 16)
+Điền tần số tương đối còn thiếu trong bảng số lần đọc sách tại thư viện. \dien{${{40-n}}\%$}
+$\begin{array}{l|ccc}\text{Số lần}&1&2&3\\\hline \text{Tần số tương đối}&60\%&{{n}}\%&\square\end{array}$
+\thenhieu{${{60+n}}\%$}{$40\%$}
+\loigiai{Lấy $100\%-60\%-{{n}}\%={{40-n}}\%$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+\kn{k9-b23:2}
+%@ n = chon(10, 15)
+Nối cam và ổi với góc ở tâm tương ứng khi vẽ biểu đồ hình quạt tròn từ bảng.
+$\begin{array}{l|ccc}\text{Loại cây}&\text{Cam}&\text{Ổi}&\text{Xoài}\\\hline \text{Tần số tương đối}&{{n}}\%&{{n+15}}\%&{{85-2*n}}\%\end{array}$
+\pair{Cam}{${{18*n/5}}^\circ$}
+\pair{Ổi}{${{18*(n+15)/5}}^\circ$}
+\loigiai{Nhân tỉ lệ của cam và ổi với $360^\circ$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b23:1}
+Bảng ghi tần số tương đối về số buổi trực nhật. Nhận xét nào đúng về tổng các tần số tương đối trong bảng?
+\begin{tikzpicture}[x=1cm,y=.48cm]
+\draw[gray] (0,0) rectangle (5,2);
+\draw[gray] (0,1) -- (5,1);
+\draw[gray] (2.7,0) -- (2.7,2);
+\node at (1.35,1.5) {Số buổi};
+\node at (1.35,.5) {Tần số tương đối};
+\node at (3.083,1.5) {$1$};
+\node at (3.083,.5) {$45\%$};
+\draw[gray] (3.467,0) -- (3.467,2);
+\node at (3.850,1.5) {$2$};
+\node at (3.850,.5) {$30\%$};
+\draw[gray] (4.233,0) -- (4.233,2);
+\node at (4.617,1.5) {$3$};
+\node at (4.617,.5) {$35\%$};
+\end{tikzpicture}
+\choice{\True Tổng vượt $100\%$.}{Tổng bằng $100\%$. \sai{Hãy cộng cả ba ô. Bảng có thể đã ghi sai.}}{Tổng dưới $100\%$. \sai{Hãy cộng hai tần số tương đối đầu rồi cộng tiếp tần số tương đối cuối.}}
+\loigiai{Tổng trong bảng là $110\%$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b23:2}
+Chọn biểu đồ hình quạt tròn khớp với bảng tần số tương đối của ba nhóm.
+$\begin{array}{l|ccc}\text{Nhóm}&\text{A}&\text{B}&\text{C}\\\hline \text{Tần số tương đối}&20\%&20\%&60\%\end{array}$
+\begin{tikzpicture}
+\begin{scope}[xshift=-1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=72,radius=0.99] -- cycle;
+\node at (0.55256,0.40146) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (0.30593,0.94155) arc[start angle=72,end angle=144,radius=0.99] -- cycle;
+\node at (-0.21106,0.64957) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (-0.80093,0.58191) arc[start angle=144,end angle=360,radius=0.99] -- cycle;
+\node at (-0.21106,-0.64957) {C};
+\node[below] at (0,-1.05) {Hình I};
+\end{scope}
+\begin{scope}[xshift=1.14cm]
+\filldraw[fill=teal!30,draw=gray!80] (0,0) -- (0.99,0) arc[start angle=0,end angle=72,radius=0.99] -- cycle;
+\node at (0.55256,0.40146) {A};
+\filldraw[fill=orange!35,draw=gray!80] (0,0) -- (0.30593,0.94155) arc[start angle=72,end angle=288,radius=0.99] -- cycle;
+\node at (-0.683,0) {B};
+\filldraw[fill=blue!20,draw=gray!80] (0,0) -- (0.30593,-0.94155) arc[start angle=288,end angle=360,radius=0.99] -- cycle;
+\node at (0.55256,-0.40146) {C};
+\node[below] at (0,-1.05) {Hình II};
+\end{scope}
+\end{tikzpicture}
+\choice{\True Hình I}{Hình II \sai{Hãy tìm phần lớn nhất rồi kiểm tra tên của nhóm đó.}}
+\loigiai{Ở hình I, C là phần lớn nhất, A và B bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b23:1}
+%@ n = chon(5, 7)
+Bảng ghi tần số học sinh chọn ba môn thể thao. Có bao nhiêu phần trăm số bạn chọn cầu lông hoặc bơi?
+$\begin{array}{l|ccc}\text{Môn}&\text{Cầu lông}&\text{Bơi}&\text{Bóng đá}\\\hline \text{Tần số}&{{n}}&5&{{15-n}}\end{array}$
+\shortans{{{5*(n+5)}}}
+\saithuong{{{n+5}}}{Hãy đổi tổng số bạn chọn hai môn này thành phần trăm của cả nhóm.}
+\loigiai{Có ${{n+5}}$ trong tổng số $20$ bạn chọn cầu lông hoặc bơi, tức ${{5*(n+5)}}\%$.}
+\end{exfb}
+
+\end{tram}
