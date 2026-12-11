@@ -1,0 +1,742 @@
+% =====================================================================
+% Toán 9 · k9-b10 · Trạm luyện màn nhỏ · Bài cuối Chương III.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md.
+% Mã bài: k9-b10 · phan: dai-so
+% =====================================================================
+\chude{Căn bậc ba và căn thức bậc ba}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tìm căn bậc ba}
+\muctieu{Tìm căn bậc ba của một số bằng tính nhẩm hoặc bằng máy tính cầm tay.}
+\yccd{Nhận biết được khái niệm căn bậc ba của một số thực. Tính được giá trị đúng hoặc gần đúng của căn bậc ba của một số hữu tỉ.}
+\kinang{k9-b10:1}
+
+\mannho{Lập phương và căn bậc ba}
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với căn bậc ba của số đó.
+\pair{$27$}{$3$}
+\pair{$-8$}{$-2$}
+\pair{$0$}{$0$}
+\loigiai{$3^3=27$, $(-2)^3=-8$ và $0^3=0$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Nối mỗi số với căn bậc ba của số đó.
+\pair{${{a^3}}$}{${{a}}$}
+\pair{${{-a^3}}$}{${{-a}}$}
+\loigiai{Lập phương của hai số đối nhau cũng là hai số đối nhau.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Nối mỗi số với lập phương của số đó.
+\pair{${{-a}}$}{${{-a^3}}$}
+\pair{${{a+1}}$}{${{(a+1)^3}}$}
+\loigiai{Lập phương của số âm là số âm, lập phương của số dương là số dương.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với căn bậc ba của số đó.
+\pair{$1$}{$1$}
+\pair{$-1$}{$-1$}
+\pair{$64$}{$4$}
+\loigiai{$1^3=1$, $(-1)^3=-1$ và $4^3=64$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Nối mỗi đẳng thức với kết quả tìm căn bậc ba tương ứng.
+\pair{${{a}}^3={{a^3}}$}{$\sqrt[3]{{{a^3}}}={{a}}$}
+\pair{$({{-(a+1)}})^3={{-(a+1)^3}}$}{$\sqrt[3]{{{-(a+1)^3}}}={{-(a+1)}}$}
+\loigiai{Nếu $b^3=c$ thì $\sqrt[3]{c}=b$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+Nối mỗi số với số có căn bậc ba bằng số đó.
+\pair{${{-a}}$}{${{-a^3}}$}
+\pair{${{a-1}}$}{${{(a-1)^3}}$}
+\loigiai{Muốn tìm số có căn bậc ba bằng $b$, tính $b^3$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Nối mỗi số với căn bậc ba của số đó.
+\pair{${{-a^3}}$}{${{-a}}$}
+\pair{${{-(a+1)^3}}$}{${{-(a+1)}}$}
+\loigiai{Căn bậc ba của mỗi số đã cho là số mà lập phương của nó bằng số đó.}
+\end{exmatch}
+
+\mannho{Số âm có căn bậc ba}
+\begin{ex}
+\muc{1}
+Biểu thức $\sqrt[3]{-64}$ có xác định không?
+\choice{\True Có}{Không \sai{Số âm vẫn có căn bậc ba.}}
+\loigiai{Căn bậc ba của $-64$ là $-4$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các phát biểu về căn bậc ba vào đúng nhóm.
+\nhom{Đúng}{$\sqrt[3]{{{-a^3}}}$ xác định.}{Số ${{a^3}}$ có đúng một căn bậc ba.}
+\nhom{Sai}{Số ${{-a^3}}$ không có căn bậc ba.}
+\loigiai{Mỗi số thực có đúng một căn bậc ba.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(-27, -8, -1)
+Căn bậc ba của ${{a}}$ là số âm hay số dương?
+\choice{\True Số âm}{Số dương \sai{Lập phương của số dương là số dương.}}
+\loigiai{Căn bậc ba của số âm là số âm.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các phát biểu về căn bậc ba vào đúng nhóm.
+\nhom{Đúng}{$\sqrt[3]{{{-a^3}}}$ là số âm.}{Số $0$ có căn bậc ba.}
+\nhom{Sai}{$\sqrt[3]{{{a^3}}}$ là số âm.}
+\loigiai{Căn bậc ba cùng dấu với số khác $0$ dưới dấu căn. Căn bậc ba của $0$ bằng $0$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Số $-1$ có bao nhiêu căn bậc ba?
+\choice{\True $1$}{$0$ \sai{Số âm vẫn có căn bậc ba.}}{$2$ \sai{Hai số đối nhau khác $0$ có lập phương trái dấu.}}
+\loigiai{Số $-1$ chỉ có một căn bậc ba là $-1$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Xếp các biểu thức theo dấu của giá trị.
+\nhom{Giá trị âm}{$\sqrt[3]{{{-a^3}}}$}{$\sqrt[3]{{{-(a+1)^3}}}$}
+\nhom{Giá trị dương}{$\sqrt[3]{{{a^3}}}$}
+\loigiai{Căn bậc ba của số âm là số âm, căn bậc ba của số dương là số dương.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 5, 10)
+Xếp các phát biểu về căn bậc ba vào đúng nhóm.
+\nhom{Đúng}{$\sqrt[3]{-{{a}}}$ xác định.}
+\nhom{Sai}{Số $-{{a}}$ có hai căn bậc ba.}{$\sqrt[3]{-{{a}}}$ là số dương.}
+\loigiai{Số âm có đúng một căn bậc ba và căn bậc ba đó là số âm.}
+\end{expl}
+
+\mannho{Tính căn bậc ba}
+\begin{exfb}
+\muc{1}
+Tính $\sqrt[3]{-125}$.
+\shortans{-5}
+\saithuong{5}{Căn bậc ba của số âm là số âm.}
+\loigiai{$(-5)^3=-125$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt[3]{{{a^3}}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Căn bậc ba của số dương là số dương.}
+\loigiai{${{a}}^3={{a^3}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Điền giá trị của $\sqrt[3]{{{-a^3}}}$. \dien{${{-a}}$}
+\thenhieu{${{a}}$}
+\loigiai{$({{-a}})^3={{-a^3}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Tính $\sqrt[3]{0}$.
+\shortans{0}
+\saithuong{1}{Lập phương của $1$ khác số dưới dấu căn.}
+\loigiai{$0^3=0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(-3, -2, 2, 3)
+Tính $\sqrt[3]{\dfrac{{{a^3}}}{8}}$.
+\shortans{{{a/2}}}
+\saithuong{{{a/8}}}{Mẫu của đáp số phải có lập phương bằng $8$ trước khi rút gọn.}
+\loigiai{$\left(\dfrac{{{a}}}{2}\right)^3=\dfrac{{{a^3}}}{8}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt[3]{\dfrac{1}{{{a^3}}}}$.
+\shortans{1/{{a}}}
+\saithuong{{{a}}}{Căn bậc ba của số dương nhỏ hơn $1$ cũng nhỏ hơn $1$.}
+\loigiai{$\left(\dfrac{1}{{{a}}}\right)^3=\dfrac{1}{{{a^3}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tính $\sqrt[3]{-0{,}008}$.
+\shortans{-0,2}
+\saithuong{0,2}{Giữ dấu âm khi tính căn bậc ba của số âm.}
+\loigiai{$(-0{,}2)^3=-0{,}008$.}
+\end{exfb}
+
+\mannho{Dùng máy tính và làm tròn}
+\begin{exfb}
+\muc{2}
+Dùng máy tính cầm tay, tính $\sqrt[3]{10}$ rồi làm tròn đến hàng phần mười.
+\shortans{2,2}
+\saithuong{2,1}{Chữ số hàng phần trăm từ $5$ trở lên, nên tăng chữ số hàng phần mười thêm một đơn vị.}
+\loigiai{$\sqrt[3]{10}\approx 2{,}154$, làm tròn được $2{,}2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4, 5)
+%@ b = tron(a^(1/3), 1)
+Dùng máy tính cầm tay, tính $\sqrt[3]{{{a}}}$ rồi làm tròn đến hàng phần mười.
+\shortans{{{b}}}
+\saithuong{{{tron(a^(1/3))}}}{Cần làm tròn đến hàng phần mười.}
+\loigiai{Máy tính cho kết quả gần bằng ${{tron(a^(1/3), 3)}}$, làm tròn được ${{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(11, 12, 13, 14)
+%@ b = tron(a^(1/3), 1)
+Dùng máy tính cầm tay, tính $\sqrt[3]{{{a}}}$ rồi chọn kết quả làm tròn đến hàng phần mười. \dien{${{b}}$}
+\thenhieu{${{tron(b+0.1, 1)}}$}
+\loigiai{Máy tính cho kết quả gần bằng ${{tron(a^(1/3), 3)}}$, làm tròn được ${{b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 7)
+%@ b = tron(a^(1/3), 1)
+Dùng máy tính cầm tay, tính $\sqrt[3]{-{{a}}}$ rồi làm tròn đến hàng phần mười.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Căn bậc ba của số âm mang dấu âm.}
+\loigiai{Máy tính cho kết quả gần bằng ${{-tron(a^(1/3), 3)}}$, làm tròn được ${{-b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Dùng máy tính cầm tay, tính $\sqrt[3]{6}$ rồi làm tròn đến hàng phần trăm.
+\shortans{1,82}
+\saithuong{1,81}{Xét chữ số hàng phần nghìn khi làm tròn đến hàng phần trăm.}
+\loigiai{$\sqrt[3]{6}\approx 1{,}817$, làm tròn được $1{,}82$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10, 15, 17)
+%@ b = tron(a^(1/3), 2)
+Dùng máy tính cầm tay, tính $\sqrt[3]{{{a}}}$ rồi làm tròn đến hàng phần trăm.
+\shortans{{{b}}}
+\saithuong{{{tron(a^(1/3), 1)}}}{Xét chữ số hàng phần nghìn để làm tròn đến hàng phần trăm.}
+\loigiai{Máy tính cho kết quả gần bằng ${{tron(a^(1/3), 4)}}$, làm tròn được ${{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4, 9)
+%@ b = tron(a^(1/3), 2)
+Dùng máy tính cầm tay, tính $\sqrt[3]{-{{a}}}$ rồi làm tròn đến hàng phần trăm.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Giữ dấu âm khi làm tròn kết quả.}
+\loigiai{Máy tính cho kết quả gần bằng ${{-tron(a^(1/3), 4)}}$, làm tròn được ${{-b}}$.}
+\end{exfb}
+
+\mannho{Tìm cạnh từ thể tích}
+\begin{exfb}
+\muc{2}
+Thùng hình lập phương có thể tích $8\,\mathrm{dm}^3$. Cạnh $a$ dài bao nhiêu đề-xi-mét?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Tìm số có lập phương bằng thể tích.}
+\loigiai{$a=\sqrt[3]{8}=2$ (đề-xi-mét).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Hộp hình lập phương có thể tích ${{a^3}}\,\mathrm{cm}^3$. Cạnh $a$ dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a^3}}}{Thể tích bằng lập phương của độ dài cạnh.}
+\loigiai{$a=\sqrt[3]{{{a^3}}}={{a}}$ (xăng-ti-mét).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Khối gỗ hình lập phương có thể tích ${{a^3}}\,\mathrm{dm}^3$. Điền độ dài cạnh $a$. \dien{${{a}}\,\mathrm{dm}$}
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\thenhieu{${{a^3}}\,\mathrm{dm}$}
+\loigiai{Từ $a^3={{a^3}}$ suy ra $a={{a}}$ (đề-xi-mét).}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Thùng hình lập phương có thể tích $1\,331\,\mathrm{dm}^3$. Biết $11^3=1\,331$, cạnh $a$ dài bao nhiêu đề-xi-mét?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\shortans{11}
+\saithuong{1331}{Muốn tìm cạnh, hãy lấy căn bậc ba của số đo thể tích.}
+\loigiai{$a=\sqrt[3]{1\,331}=11$ (đề-xi-mét).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Khối nhựa hình lập phương có thể tích ${{a^3}}\,\mathrm{mm}^3$. Cạnh $a$ dài bao nhiêu mi-li-mét?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Tìm số mà lập phương của nó bằng thể tích.}
+\loigiai{$a=\sqrt[3]{{{a^3}}}={{a}}$ (mi-li-mét).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Bể hình lập phương chứa đầy ${{a^3}}$ lít nước. Biết $1$ lít bằng $1\,\mathrm{dm}^3$, cạnh $a$ dài bao nhiêu đề-xi-mét?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a^3}}}{Số lít cho biết thể tích. Hãy dùng căn bậc ba để tính cạnh.}
+\loigiai{$a=\sqrt[3]{{{a^3}}}={{a}}$ (đề-xi-mét).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Khối gỗ hình lập phương có thể tích $0{,}125\,\mathrm{m}^3$. Cạnh $a$ dài bao nhiêu mét?
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(.7,.55){E}
+\tkzDefPoint(2.7,.55){F}
+\tkzDefPoint(2.7,2.55){G}
+\tkzDefPoint(.7,2.55){H}
+\tkzDrawSegments[dashed](A,E E,F E,H)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(B,F F,G G,H H,D C,G)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\shortans{0,5}
+\saithuong{5}{Lập phương một số nhỏ hơn $1$ để được thể tích đã cho.}
+\loigiai{$a=\sqrt[3]{0{,}125}=0{,}5$ (mét).}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính với căn thức bậc ba}
+\muctieu{Tính và rút gọn biểu thức bằng tính chất căn bậc ba của một lập phương.}
+\yccd{Nhận biết được căn thức bậc ba của một biểu thức đại số và thực hiện được một số phép tính đơn giản với căn thức bậc ba.}
+\kinang{k9-b10:2}
+
+\mannho{Căn bậc ba của một lập phương}
+\begin{exfb}
+\muc{1}
+Tính $\sqrt[3]{(-4)^3}$.
+\shortans{-4}
+\saithuong{4}{Căn bậc ba của một lập phương giữ nguyên dấu của cơ số.}
+\loigiai{$\sqrt[3]{a^3}=a$ với mọi số thực $a$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(-5, -3, 2, 4)
+Tính $\sqrt[3]{({{a}})^3}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Giữ nguyên dấu của cơ số trong lập phương.}
+\loigiai{$\sqrt[3]{a^3}=a$ với mọi số thực $a$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Rút gọn $\sqrt[3]{(-{{a}}x)^3}$. \dien{$-{{a}}x$}
+\thenhieu{${{a}}x$}
+\loigiai{Căn bậc ba của lập phương bằng đúng biểu thức được nâng lên lũy thừa bậc ba.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt[3]{\left(-\dfrac{1}{{{a}}}\right)^3}$.
+\shortans{-1/{{a}}}
+\saithuong{1/{{a}}}{Giữ dấu âm của cơ số trong lập phương.}
+\loigiai{Lấy căn bậc ba của một lập phương cho lại đúng cơ số.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tính $\sqrt[3]{(-0{,}5)^3}$.
+\shortans{-0,5}
+\saithuong{0,5}{Cơ số trong lập phương là số âm.}
+\loigiai{$\sqrt[3]{(-0{,}5)^3}=-0{,}5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Rút gọn $\sqrt[3]{(x-{{a}})^3}$. \dien{$x-{{a}}$}
+\thenhieu{$x+{{a}}$}
+\loigiai{Giữ nguyên toàn bộ biểu thức trong ngoặc khi lấy căn bậc ba của lập phương.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Tính $\sqrt[3]{0^3}$.
+\shortans{0}
+\saithuong{1}{Căn bậc ba của lập phương bằng cơ số của lũy thừa.}
+\loigiai{$\sqrt[3]{0^3}=0$.}
+\end{exfb}
+
+\mannho{Phân biệt với căn bậc hai}
+\begin{exloi}
+\muc{1}
+Chạm vào đẳng thức sai.
+\dong{$\sqrt{(-2)^2}=2$}
+\dongsai{$\sqrt[3]{(-2)^3}=2$}{Lấy căn bậc ba của lập phương phải giữ dấu của cơ số.}
+\dong{$\sqrt[3]{2^3}=2$}
+\loigiai{$\sqrt[3]{(-2)^3}=-2$, còn $\sqrt{(-2)^2}=|-2|=2$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các biểu thức theo dấu của giá trị.
+\nhom{Giá trị dương}{$\sqrt{(-{{a}})^2}$}{$\sqrt[3]{({{a}})^3}$}
+\nhom{Giá trị âm}{$\sqrt[3]{(-{{a}})^3}$}
+\loigiai{$\sqrt{b^2}=|b|$, còn $\sqrt[3]{b^3}=b$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Chạm vào đẳng thức sai.
+\dong{$\sqrt[3]{(-{{a}})^3}=-{{a}}$}
+\dongsai{$\sqrt{(-{{a}})^2}=-{{a}}$}{Căn bậc hai số học luôn không âm.}
+\dong{$\sqrt{{{a}}^2}={{a}}$}
+\loigiai{$\sqrt{(-{{a}})^2}=|-{{a}}|={{a}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Xếp các biểu thức theo việc chúng có xác định hay không.
+\nhom{Xác định}{$\sqrt[3]{-27}$}{$\sqrt{0}$}
+\nhom{Không xác định}{$\sqrt{-27}$}
+\loigiai{Căn bậc ba xác định với mọi số thực. Căn bậc hai chỉ xác định với số không âm.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các biểu thức theo việc chúng có xác định hay không.
+\nhom{Xác định}{$\sqrt[3]{-{{a}}}$}{$\sqrt{{{a}}}$}
+\nhom{Không xác định}{$\sqrt{-{{a}}}$}
+\loigiai{Biểu thức dưới dấu căn bậc ba có thể âm. Với căn bậc hai, biểu thức dưới dấu căn phải không âm.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Chạm vào đẳng thức sai.
+\dong{$\sqrt{(-{{a}})^2}=|-{{a}}|$}
+\dong{$\sqrt[3]{(-{{a}})^3}=-{{a}}$}
+\dongsai{$\sqrt[3]{(-{{a}})^3}=|-{{a}}|$}{Giá trị tuyệt đối dùng khi lấy căn bậc hai của bình phương.}
+\loigiai{Căn bậc ba của một lập phương bằng chính cơ số của lũy thừa.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Với $x<0$, xếp các đẳng thức vào đúng nhóm.
+\nhom{Đúng}{$\sqrt{x^2}=-x$}{$\sqrt[3]{x^3}=x$}
+\nhom{Sai}{$\sqrt[3]{x^3}=-x$}
+\loigiai{Vì $x<0$ nên $\sqrt{x^2}=|x|=-x$. Với căn bậc ba, $\sqrt[3]{x^3}=x$.}
+\end{expl}
+
+\mannho{Tính biểu thức}
+\begin{exfb}
+\muc{2}
+Tính $\sqrt[3]{8}+\sqrt[3]{-27}$.
+\shortans{-1}
+\saithuong{5}{Căn bậc ba của số âm là số âm.}
+\loigiai{$\sqrt[3]{8}+\sqrt[3]{-27}=2+(-3)=-1$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt[3]{{{a^3}}}+\sqrt[3]{8}$.
+\shortans{{{a+2}}}
+\saithuong{{{a-2}}}{Đây là tổng của hai căn bậc ba dương.}
+\loigiai{Cộng ${{a}}$ với $2$ được ${{a+2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Điền kết quả của $\sqrt[3]{{{-a^3}}}-\sqrt[3]{8}$. \dien{${{-a-2}}$}
+\thenhieu{${{-a+2}}$}
+\loigiai{Lấy ${{-a}}$ trừ $2$ được ${{-a-2}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tính $\sqrt[3]{-64}-\sqrt[3]{-27}$.
+\shortans{-1}
+\saithuong{-7}{Trừ một số âm là cộng với số đối của nó.}
+\loigiai{$-4-(-3)=-1$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt[3]{27}-\sqrt[3]{{{-a^3}}}$.
+\shortans{{{3+a}}}
+\saithuong{{{3-a}}}{Đổi phép trừ số âm thành phép cộng với số đối.}
+\loigiai{$3-({{-a}})=3+{{a}}={{3+a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt[3]{-1}+\sqrt[3]{{{-a^3}}}$.
+\shortans{{{-1-a}}}
+\saithuong{{{a-1}}}{Cả hai căn bậc ba đều là số âm.}
+\loigiai{$-1+({{-a}})={{-1-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tính $\sqrt[3]{64}-\sqrt[3]{125}$.
+\shortans{-1}
+\saithuong{1}{Giữ đúng thứ tự của hai số trong phép trừ.}
+\loigiai{$4-5=-1$.}
+\end{exfb}
+
+\mannho{Công thức thực tế có căn bậc ba}
+\begin{exfb}
+\muc{2}
+Tốc độ gió tại tua-bin được tính theo $v=\sqrt[3]{\dfrac{P}{0{,}5}}$. Tính $v$ khi $P=4$.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,1.8){O}
+\tkzDefPoint(-.11,.1){A}
+\tkzDefPoint(.11,.1){B}
+\tkzDefPoint(0,2.9){C}
+\tkzDefPoint(-.95,1.25){D}
+\tkzDefPoint(.95,1.25){E}
+\tkzDefPoint(-.62,0){F}
+\tkzDefPoint(.62,0){G}
+\tkzDrawSegments[thick](O,A O,B O,C O,D O,E F,G)
+\tkzDrawPoint[size=4](O)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{8}{Thương trong biểu thức vẫn nằm dưới dấu căn.}
+\loigiai{$v=\sqrt[3]{8}=2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Tốc độ gió được tính theo $v=\sqrt[3]{\dfrac{P}{0{,}5}}$. Biết $\dfrac{P}{0{,}5}={{a^3}}$, tính $v$.
+\shortans{{{a}}}
+\saithuong{{{a^3}}}{Cần lấy căn bậc ba của thương đã cho.}
+\loigiai{$v=\sqrt[3]{{{a^3}}}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Cho $v=\sqrt[3]{\dfrac{P}{0{,}5}}$ là tốc độ gió. Khi $P={{a^3/2}}$, giá trị của $v$ là \dien{${{a}}$}.
+\thenhieu{${{a^3}}$}
+\loigiai{Chia $P$ cho $0{,}5$ rồi lấy căn bậc ba.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tốc độ gió được tính theo $v=\sqrt[3]{\dfrac{P}{0{,}5}}$. Tính $v$ khi $P=500$.
+\shortans{10}
+\saithuong{1000}{Thương trong biểu thức vẫn nằm dưới dấu căn.}
+\loigiai{$v=\sqrt[3]{1\,000}=10$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Tốc độ gió được tính theo $v=\sqrt[3]{\dfrac{P}{0{,}5}}$. Tính $v$ khi $P={{a^3/2}}$.
+\shortans{{{a}}}
+\saithuong{{{a^3}}}{Chia $P$ cho $0{,}5$ mới cho số dưới dấu căn.}
+\loigiai{$v=\sqrt[3]{{{a^3}}}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Trong một mô hình thí nghiệm, nồng độ $c$ được tính theo $c=\sqrt[3]{\dfrac{M}{2}}$. Tính $c$ khi $M={{2*a^3}}$.
+\shortans{{{a}}}
+\saithuong{{{a^3}}}{Thương của $M$ và $2$ vẫn nằm dưới dấu căn.}
+\loigiai{$c=\sqrt[3]{{{a^3}}}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Theo mô hình $v=\sqrt[3]{\dfrac{P}{0{,}5}}$, tính tốc độ gió $v$ khi $P=0$.
+\shortans{0}
+\saithuong{0,5}{Dùng giá trị đã cho của $P$ làm tử số.}
+\loigiai{$v=\sqrt[3]{0}=0$.}
+\end{exfb}
+
+\mannho{Rút gọn}
+\begin{exfb}
+\muc{3}
+Với $x<0$, tính giá trị của $\sqrt[3]{x^3}+\sqrt{x^2}$.
+\shortans{0}
+\saithuong{2}{Với $x$ âm, thay $\sqrt{x^2}$ bằng số đối của $x$.}
+\loigiai{$x+|x|=x+(-x)=0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Với $x<0$, rút gọn $\sqrt[3]{x^3}-\sqrt{x^2}$. \dien{$2x$}
+\thenhieu{$0$}
+\loigiai{Do $|x|=-x$, biểu thức bằng $x-(-x)=2x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Với $x<0$, điền hệ số của $x$ sau khi rút gọn $\sqrt[3]{({{a}}x)^3}+\sqrt{x^2}$.
+\shortans{{{a-1}}}
+\saithuong{{{a+1}}}{Với $x<0$, thay $\sqrt{x^2}$ bằng số đối của $x$.}
+\loigiai{Biểu thức bằng ${{a}}x-x={{a-1}}x$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Với $x<0$, điền hệ số của $x$ sau khi rút gọn $\sqrt[3]{({{a}}x)^3}-\sqrt{x^2}$.
+\shortans{{{a+1}}}
+\saithuong{{{a-1}}}{Thay $\sqrt{x^2}$ bằng $-x$, rồi trừ số đối của $x$.}
+\loigiai{Biểu thức bằng ${{a}}x-(-x)={{a+1}}x$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Với $x>0$, rút gọn $\sqrt[3]{(-{{a}}x)^3}+\sqrt{x^2}$. \dien{${{1-a}}x$}
+\thenhieu{${{1+a}}x$}
+\loigiai{Biểu thức bằng $-{{a}}x+x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Với $x<0$, điền hệ số của $x$ sau khi rút gọn $\sqrt[3]{x^3}-\sqrt{({{a}}x)^2}$.
+\shortans{{{1+a}}}
+\saithuong{{{1-a}}}{Do ${{a}}x<0$, căn bậc hai số học của bình phương bằng số đối của ${{a}}x$.}
+\loigiai{Biểu thức bằng $x-(-{{a}}x)={{1+a}}x$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Với $x<0$, rút gọn $\sqrt[3]{(-x)^3}+\sqrt{x^2}$. \dien{$-2x$}
+\thenhieu{$0$}
+\loigiai{Hai số hạng đều bằng $-x$.}
+\end{exdien}
+
+\end{tram}
