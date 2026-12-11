@@ -1,8 +1,8 @@
 # Tiến độ: Trang trí giao diện kiểu C "Thẻ kem dịu mắt"
 
-- Nhánh: `claude/trang-tri-the-kem` · PR: (điền sau)
+- Nhánh: `claude/trang-tri-the-kem` · PR: #210
 - Người đang làm: Claude · Cập nhật lần cuối: 11/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Chỉ sửa CSS (không đổi hành vi). Mở `hoc-cung-cherry/client/trang-chu.css` (Trang chủ, thanh dưới), `client/tram.css` (màn câu hỏi trạm `#play.sang`), `client/app2.css` (Thi đấu `#rankedBody`). Ảnh mẫu phương án: thư mục project `trang-tri/` (p-C.png, mau.html).
@@ -15,10 +15,12 @@ Thầy hỏi trang trí app đẹp hơn, tối giản. Có 4 phương án ảnh 
 - Giữ: Baloo 2 cho giao diện, LM Sans chỉ cho nội dung câu; câu hỏi 20px; tên bài 18px, tên chủ đề 20px; Đại số xanh dương, Hình học xanh lá.
 
 ## Đã xong (đã commit)
-- [ ] (chưa)
+- [x] Trang chủ: tab đang chọn, thẻ bài, hàng Ôn tập màu kem ngà `#fffaf2`, chữ `#12313a`; số bài chưa tới màu be; sao vàng đậm `#b07d00` cho đọc rõ trên nền kem; bỏ mờ (opacity) ở bài khoá — `client/trang-chu.css` (khối cuối file)
+- [x] Thi đấu: thẻ bậc nền kem, viền màu bậc, tên bậc pha màu bậc đậm với xanh than (`color-mix`) — `client/app2.css` (cuối file)
+- [x] Màn câu hỏi: đã là nền kem `#fffaf2`/`#fbf6ec`, chữ xanh than, viền kem ấm nên giữ nguyên (đúng kiểu C).
 
 ## Việc tiếp theo
-Áp CSS cho 3 màn, chạy thử 390×844, chụp ảnh gửi thầy.
+Thầy xem trên điện thoại. Chưa đổi: thanh dưới (nút tròn màu), màn chọn khối, Nhiệm vụ; nền chưa có hoạ tiết ký hiệu Toán mờ như ảnh mẫu (bỏ để đỡ nhiễu mắt). Làm nếu thầy muốn.
 
 ## File liên quan
 - `AGENTS.md`
