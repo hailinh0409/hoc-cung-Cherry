@@ -133,7 +133,7 @@ Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-l
 
 ## Màn nhỏ (micro learning, thầy chốt 11/12/2026)
 
-Trong trạm luyện, đặt `\mannho{Tên màn}` trước nhóm câu của mỗi màn (3–8 câu, khoảng 1 phút, một bước kĩ năng).
+Trong trạm luyện, đặt `\mannho{Tên màn}` trước nhóm câu của mỗi màn (7–8 câu, khoảng 1 phút, một bước kĩ năng; thầy chốt 11/12/2026; màn 🏆 3–8 câu).
 Màn chỉ gồm câu `\muc{3}` là màn 🏆 (giải trọn). App tự chèn màn ⚡ Trộn nhanh (6 câu lấy lại, ưu tiên câu có tham số)
 trước màn 🏆 đầu tiên. Câu đầu tiên phải nằm sau một `\mannho`. Rương (`\ruong`) không chia màn.
 

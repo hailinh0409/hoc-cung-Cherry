@@ -6,4 +6,5 @@
 - [x] client/app.js: startLevel(i, ph, mn), finish() gọi manKet; trang-chu.js: bấm bài mở trang mới khi bài có màn nhỏ.
 - [x] tests/tram-luyen.test.mjs: kiểm \mannho và chiaMan.
 - [ ] Thầy dán k9-b2 mới, chơi thử. Mở cho học sinh: bỏ GV() ở bmtCo (duong-man.js) và manCua (app.js).
+- [x] 11/12 thầy chọn màn kĩ năng 7–8 câu: k9-b2 thêm 31 câu (mỗi màn kĩ năng 7 câu), máy kiểm nhắc 6–8 câu/màn (màn 🏆 3–8).
 - [ ] Còn để sau: quả thưởng cho mỗi màn (hiện chỉ thưởng khi qua trạm).

@@ -133,3 +133,14 @@ function tcDsCd(chs,ts,X){const li=chs.map(C=>{const has=C.bai.filter(x=>x.t&&ha
     return `<button type="button" class="tc-tr${n&&a>=n?' done':''}" data-cd="${C.ch.n}"><i>${C.ch.n}</i><span>${esc(C.ch.title)}</span><small>${n?`${a}/${n}`:''}</small></button>`}).join('');
   const [h,dong]=tcBang(`<p class="tc-hk2">${X.n}</p><h2>Các chủ đề</h2><div class="tc-trs">${li}</div>`,X);
   h.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{sfx.tap();dong();const s=$('#tcc-'+b.dataset.cd),B=$('#tchu');if(s&&B)B.scrollTop=s.offsetTop-$('.tc-tabs').offsetHeight})}
+
+// Đầu màn trên iPhone liền màu (thầy hỏi 11/12/2026: đầu màn câu hỏi bị dải tối mờ). iPhone tô vùng giờ/pin theo nền trang; từ iOS 26 còn phủ lớp mờ dần
+// ~105pt đầu màn, theme-color không tắt được. WebKit chỉ thay lớp mờ bằng màu liền khi có phần tử position:fixed rộng hết màn, cao >10px, nền đặc ở mép trên
+// (github.com/rexdotsh/ios-pwa-top-blur). Nên: html, body, theme-color và dải #dauMan 12px lấy màu đầu màn đang mở; MutationObserver gọi lại khi đổi màn.
+// Đặt ở đây (public/moi.js) vì app.html đã chạm trần dung lượng.
+let nenT;function nenTren(){clearTimeout(nenT);nenT=setTimeout(()=>{const D=document,r=D.documentElement;let e=D.elementFromPoint(innerWidth/2,1),c='',g='none';
+  while(e&&e!==D.body&&e!==r){const S=getComputedStyle(e),b=S.backgroundColor;if(/^rgb\(/.test(b)){c=b;break}if(e.id==='app'){c='#106577';g=S.backgroundImage;break}e=e.parentElement}
+  c=c||getComputedStyle(r).getPropertyValue('--bg2').trim();r.style.backgroundColor=D.body.style.backgroundColor=c;
+  let m=D.querySelector('meta[name=theme-color]'),d=D.getElementById('dauMan');if(!m){m=D.createElement('meta');m.name='theme-color';D.head.append(m)}m.content=c;
+  if(!d){d=D.createElement('div');d.id='dauMan';d.style.cssText='position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none';D.body.append(d)}d.style.background=c;d.style.backgroundImage=g;d.style.backgroundSize='100% 100dvh'},120)}
+new MutationObserver(nenTren).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});nenTren();
