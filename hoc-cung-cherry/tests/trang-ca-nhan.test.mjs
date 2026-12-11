@@ -23,9 +23,10 @@ test('thanh đáy chỉ ở trang chủ và trang cá nhân', () => {
   assert.doesNotMatch(app, /\{k:'me',n:'Cá nhân'/, 'bản đồ không còn nút Cá nhân');
 });
 
-test('thanh trên: avatar, cấp, Quả Cherry vàng, chuỗi; Đăng xuất chỉ trong Hồ sơ', () => {
+test('thanh trên: avatar, Quả Cherry vàng, chuỗi (ẩn cấp/XP, thầy chốt 11/12/2026); Đăng xuất chỉ trong Hồ sơ', () => {
   assert.doesNotMatch(app, /esc\(P\.nick\|\|ACC\.name\)\}<\/b><small>Cấp/);
-  assert.match(app, /<b>Cấp \$\{lv\}<\/b>/);
+  assert.doesNotMatch(app, /<b>Cấp \$\{lv\}<\/b>/);
+  assert.doesNotMatch(app, /\+\d+ XP|\+\$\{[^}]+\} XP/, 'học sinh không thấy XP');
   assert.doesNotMatch(app, /id="sOut"/);
   assert.match(app, /\$\{own\?'<button class="btn alt" id="pOut"/);
 });

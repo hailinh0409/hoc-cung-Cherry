@@ -206,7 +206,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
       // Màn theo bước chỉ nhắc thẻ chính (lưu ý xem ở nút Xem thẻ) để màn kết trạm không phải cuộn (01/12/2026)
       const recap=st?'':(tr.chat.parts[0]?.screens||[]).filter(s=>s.type==='read'&&(!manBuoc(t)||THE_CHINH.includes(s.kind))).map(s=>`<div class="chat-knowledge"><h2>${tex(s.title||'')}</h2><div>${tex(s.body||'')}</div></div>`).join('');
       return {say,html:(st?`<div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>`:'')+ // chưa qua: không hiện ba sao trống
-          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${soBai(L)||'bài'}!</b> +${chest} XP · +${CV.ruong} ${cvIco(18)}</p></div>`:''),
+          (chest?`<div class="tramchest">${chestSVG(true,56)}<p><b>Mở rương ${soBai(L)||'bài'}!</b> +${CV.ruong} ${cvIco(18)}</p></div>`:''),
         after:recap,
         label:!qua?(hocLai?'Học lại trạm':'Làm lượt mới'):i+1<n?`Trạm ${i+2} ›`:'Về bản đồ',
         retry:!qua?(hocLai?'Làm lượt mới':'Học lại trạm'):st&&st<3&&S.canFresh?'Làm lại lấy 3 sao':'',ket:mb?tramKet(t,i,st,(P.gc||0)-gc0,chest):null}},
@@ -220,7 +220,7 @@ function tramKet(t,i,st,cv,chest){const L=lessonOf(t),n=nMan(t),tr=t.trams[i],la
   return {st,kick:`${st?'Hoàn thành ':''}Trạm ${i+1}/${n} · ${tr.name}`,
     sao:st?[1,2,3].map(x=>star(x<=st)).join(''):'',
     qua:(cv>0?`<span class="mb-kcv">+${cv} ${cvIco(22)} <small>Quả Cherry vàng</small></span>`:'')+
-      (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${soBai(L)||'bài'}!</b> +${chest} XP</span>`:''),
+      (chest?`<span class="mb-kchest">${chestSVG(true,44)}<b>Mở rương ${soBai(L)||'bài'}!</b></span>`:''),
     hoc:chatKetHoc(tr),mini:tramMini(t,i,st),dots:t.trams.map((_,k)=>bestOf(t,k)>0?'on':quaOf(t,k)?'weak':''),cur:i,
     dotsLabel:`${topicPassed(t)}/${n} trạm`+(last?` · cả bài ${tong}/${3*n} sao`:''),homeLabel:'Về bản đồ'}}
 /* Bản đồ mini ở màn tổng kết trạm (thầy cho làm thử 03/12/2026): đường đi qua các trạm của bài, rương cuối đường.
