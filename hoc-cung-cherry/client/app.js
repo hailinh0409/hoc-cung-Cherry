@@ -325,7 +325,7 @@ function show(id){$('#theory')?.classList.remove('nd-latex'); // bmShow gắn l�
   $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(!BK_NHA.includes(id))bkChan();const g=curK?G0(curK):GRADES[0];
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
   const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700);
-  if(window.gnavOn)gnavOn(id)} // thanh dưới 4 mục, bản thử chỉ giáo viên (client/trang-chu.js)
+  if(window.gnavOn)gnavOn(id)} // thanh dưới 4 mục (client/trang-chu.js, public/moi.js)
 function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');bkChan();typeset($('#panel'))}
 const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}
@@ -488,12 +488,11 @@ function refreshGrades() {
 }
 function grades(){show('grades');
   $('#gsub').textContent=`Khối của em: ${ACC.khoi}. Chọn khu vực để vào học.`;
-  $('#ggrid').innerHTML=gradeTiles().map(g=>{const lock=gradeLocked(g.k);
-    if(lock)return `<button class="gtile off" data-k="${g.k}" aria-disabled="true" style="--c:${g.c};--d:${g.d};--t:#fff">
-      <span class="gk">Khối</span><span class="gn">${g.k}</span><span class="gm">Đã khoá</span><i class="mlock">${lockSVG}</i></button>`;
+  // Dạng danh sách (thầy chốt 11/12/2026): mỗi khối một hàng: ô số · tên + số chủ đề · sao
+  $('#ggrid').innerHTML=gradeTiles().map(g=>{const lock=gradeLocked(g.k),ct=g.k===CHUYEN_TOAN,ten=ct?'Chuyên Toán':'Khối '+g.k,so=`<span class="gn">${ct?'CT':g.k}</span>`;
+    if(lock)return `<button class="gtile off" data-k="${g.k}" aria-disabled="true" style="--c:${g.c};--d:${g.d};--t:#fff">${so}<span class="gt"><b>${ten}</b><span class="gm">Đã khoá</span></span><i class="mlock">${lockSVG}</i></button>`;
     const counts=gradeCounts(g);
-    return `<button class="gtile${ACC.khoi===g.k?' mine':''}" data-k="${g.k}" style="--c:${g.c};--d:${g.d};--t:${g.dark?'#4a3300':'#fff'}">
-      <span class="gk">Khối</span><span class="gn">${g.k===CHUYEN_TOAN?'Chuyên Toán':g.k}</span><span class="gm">${counts.topics}</span><span class="gs">${g.k===CHUYEN_TOAN?'Đã làm ':star(1)} <span class="grade-stars">${counts.stars}</span></span>${ACC.khoi===g.k?'<span class="gme">Khối của em</span>':''}</button>`}).join('');
+    return `<button class="gtile${ACC.khoi===g.k?' mine':''}" data-k="${g.k}" style="--c:${g.c};--d:${g.d};--t:${g.dark?'#4a3300':'#fff'}">${so}<span class="gt"><b>${ten}${ACC.khoi===g.k?'<span class="gme">Khối của em</span>':''}</b><span class="gm">${counts.topics}</span></span><span class="gs">${ct?'Đã làm ':star(1)} <span class="grade-stars">${counts.stars}</span></span></button>`}).join('');
   $$('#ggrid .gtile').forEach(b=>b.onclick=()=>{if(gradeLocked(b.dataset.k)){sfx.no();return toast('Em chỉ học được khối '+ACC.khoi+' nhé!')}sfx.tap();curK=b.dataset.k;area()});
   $('#gteach').innerHTML=''}
 
@@ -566,7 +565,7 @@ const palm=(x,y,f)=>`<svg class="deco" style="left:${x};top:${y}px${f?';transfor
 const xmark=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="26" height="26" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const wave=(x,y)=>`<svg class="deco" style="left:${x};top:${y}px" width="44" height="14" viewBox="0 0 44 14"><path d="M2 8q5-6 10 0t10 0 10 0 10 0" stroke="#5aa6b8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 const flag=(y,txt)=>`<div class="hkflag" style="top:${y}px"><svg width="40" height="52" viewBox="0 0 40 52"><path d="M6 50V4" stroke="#6e3c16" stroke-width="3.5" stroke-linecap="round"/><path d="M7 5h26l-6 8 6 8H7z" fill="#ef3b55"/></svg><b>${txt}</b></div>`;
-function journey(){if(window.trangChu&&trangChu())return; // Trang chủ dạng lưới, bản thử chỉ giáo viên (client/trang-chu.js)
+function journey(){if(window.trangChu&&trangChu())return; // Trang chủ dạng danh sách (client/trang-chu.js, public/moi.js)
   show('journey');jdock();setTimeout(()=>{if(!window.__ltOK)loadLT().then(jdock).catch(()=>{});loadCN().catch(()=>{})},1500);if(curK===ACC.khoi&&!ACC.teacher&&!P.tut)setTimeout(tutorial,400);const items=withTL(curK,mapItems(curK)),ts=items.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t),el=$('#tmap');
   if(!items.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bản đồ.</p></div>`;return}
   // Dùng phần trăm chiều ngang để đường đi và các nút cùng co giãn khi xoay máy.
@@ -1147,7 +1146,7 @@ function ranked(){show('ranked');const t=tierMe(),T=TIERS[t],N=TIERS[t+1],lp=P.l
   $('#rDau')&&($('#rDau').onclick=()=>dauMo());
   $('#rLop')&&($('#rLop').onclick=()=>{if(typeof lopGv==='function')lopGv();else msgBox('Chưa sẵn sàng','Công cụ giáo viên đang tải, thầy thử lại sau vài giây.')});
   $('#rBoard').onclick=()=>{sfx.tap();boardT=null;board()};$('#rLast')&&($('#rLast').onclick=()=>{sfx.tap();rankReview()});lopThe()
-  if(window.ttDai)ttDai(hw.length>0)} // Thử thách 60 giây dưới nút Thi đấu đơn, bản thử chỉ giáo viên (client/thu-thach.js)
+  if(window.ttDai)ttDai(hw.length>0)} // Thử thách 60 giây dưới nút Thi đấu đơn (client/thu-thach.js, public/moi.js)
 // Phòng thi đấu cả lớp (thầy mở, lib/phong-lop.js): khối em có phòng thì hiện thẻ ở đầu màn Thi đấu; chạm thì tải client/dau.js.
 // Vào phòng lớp không xét khoá Thi đấu / thanh đầy: thầy cho cả lớp cùng thi.
 async function lopThe(){if(!TRAN_MC()||!ACC||ACC.teacher)return;let r=null;try{r=await api('/api/phong-lop')}catch(e){}
@@ -1647,9 +1646,9 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,MN=G.mode==='man',saveBtn=RK||MN?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
   // trạm kĩ năng (MN): bỏ ô câu hỏi và nhãn loại câu; lưu câu chỉ có trên phiếu sau khi chọn đáp án ("Lưu câu này") (thầy chốt 10/12/2026)
-  // Bản thử chỉ giáo viên (thầy chốt 10/12/2026): trạm luyện như màn theo bước: Cherry + bóng chat cố định phía trên, trong bóng chỉ câu lệnh,
+  // Thầy mở cho học sinh 11/12/2026 (chốt kiểu 10/12): trạm luyện như màn theo bước: Cherry + bóng chat cố định phía trên, trong bóng chỉ câu lệnh,
   // hình đặt ngoài bóng, trọn bề ngang (.cbtalk, .cbfig ở client/tram.css)
-  const BC=MN&&G.luyen&&GV();$('#play').classList.toggle('bong',!!BC);
+  const BC=MN&&G.luyen;$('#play').classList.toggle('bong',!!BC);
   let h=`<div class="card${G.twin?' twin':''}${MN?' tron':''}" id="qc"><div class="ctop">${MN&&!G.twin?'':`<span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>`}${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
     ${BC?`<div class="cbtalk"><img class="cbface" src="${CHERRY_IMG[['suy-nghi','chi-tay','hoi-hop','y-tuong'][G.k%4]]}" alt=""><div class="cbub">`:''}<div class="stem">${tex(noiCT(q.stem))}</div>${BC?'</div></div><div class="cbfig"></div>':''}<div class="hints" id="hintsBox" style="display:none"></div>`;
@@ -1880,6 +1879,10 @@ let QE=null,BANKON=false,GV_P=null;
 function loadGV(){if(window.__gvOK)return Promise.resolve();
   return GV_P||(GV_P=fetch('/gv.js?v=@@GVV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được công cụ giáo viên');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=gv.js');loadQ2().catch(()=>{})}).catch(e=>{GV_P=null;throw e}))}
 /*@@GV@@*/
+// Bản mới (thầy mở cho học sinh 11/12/2026): trang chủ danh sách, thanh dưới 4 mục, Thử thách. public/moi.js, tải lúc đăng nhập; chạy như gv.js
+let MOI_P=null;
+function loadMoi(){if(window.__moiOK)return Promise.resolve();
+  return MOI_P||(MOI_P=fetch('/moi.js?v=@@MOIV@@').then(r=>{if(!r.ok)throw new Error('Chưa tải được');return r.text()}).then(src=>{eval(src+'\n//# sourceURL=moi.js')}).catch(e=>{MOI_P=null;throw e}))}
 // Đấu 1–1: client/dau.js gói thành public/dau.js, chỉ tải khi em mở Đấu 1–1 (giữ app nhẹ cho máy yếu); chạy như gv.js
 let DAU_P=null;
 function loadDau(){if(window.__dauOK)return Promise.resolve();

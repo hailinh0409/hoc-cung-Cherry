@@ -143,7 +143,7 @@ function login(view='in',msg='',pre={}){show('login');const w=$('#lwrap');
 async function onLogin(r){TEACHER=r.acc.role==='teacher';SERVERP=r.data||null;
   topicVersion=''; lastCatalog=0; KHO_ID=TEACHER?'':String(r.acc.id||''); KHO_RAW=null; KHO_AT=0;
   if(KHO_ID){const c=await khoDoc(KHO_ID);if(c){KHO_RAW=c.topics;KHO_AT=c.at;FIGS=c.figs||{};CANNHO=c.cannho||{};TOPICS=c.topics.map(t=>fromDoc(wrapDoc(t)));topicVersion=c.v||'';lastCatalog=c.at}}
-  try{await Promise.race([Promise.all([loadAll(true),TEACHER?loadGV():null]),new Promise((_,no)=>setTimeout(()=>no(new Error('Mạng chậm quá, em tải lại trang thử nhé.')),30000))])}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok'; // thầy: tải thêm công cụ giáo viên (public/gv.js)
+  try{await Promise.race([Promise.all([loadAll(true),loadMoi().catch(()=>{}),TEACHER?loadGV():null]),new Promise((_,no)=>setTimeout(()=>no(new Error('Mạng chậm quá, em tải lại trang thử nhé.')),30000))])}catch(e){return msgBox('Chưa tải được dữ liệu',esc(e.message))}DBSTATE='ok'; // thầy: tải thêm công cụ giáo viên (public/gv.js)
   if(TEACHER)enter({id:'gv',name:r.acc.name||'Giáo viên',khoi:'8',teacher:true});else enter(r.acc,r.isDefault)}
 function start(){started=true;if(SESS){const s=SESS;SESS=null;onLogin(s)}else login()}
 (async()=>{try{const me=await henGio(api('/api/me'),10000,null);if(me&&me.acc)SESS=me}catch(e){}DBSTATE='ok';if(!started)start();else if(!ACC&&SESS){const s=SESS;SESS=null;onLogin(s)}})();

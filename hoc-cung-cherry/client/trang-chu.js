@@ -1,5 +1,5 @@
-/* ---------- Thanh dưới 4 mục + Trang chủ dạng lưới (thầy yêu cầu 10/12/2026; bản thử CHỈ TÀI KHOẢN GIÁO VIÊN) ----------
-   File này ghép vào public/gv.js (scripts/gv-nguon.mjs), nên máy học sinh không tải và không thấy gì khác.
+/* ---------- Thanh dưới 4 mục + Trang chủ dạng lưới (thầy yêu cầu 10/12/2026; mở cho học sinh 11/12/2026) ----------
+   File này ghép vào public/moi.js (scripts/gv-nguon.mjs moiNguon), mọi tài khoản tải lúc đăng nhập.
    1. Thanh dưới cố định: Trang chủ · Nhiệm vụ · Thi đấu · Luyện tập. Có ở mọi màn, chỉ ẩn khi vào bài làm (play, trạm, lý thuyết, đấu…).
       Một phần tử #gnav, mỗi lần show() thì chuyển vào cuối màn đang mở (client/app.js show gọi gnavOn).
    2. Bấm là vào thẳng trang; riêng Luyện tập mở bảng chọn (ltPanel của public/luyen-tap.js).
@@ -7,14 +7,14 @@
       chọn bằng nút gạt ở đầu trang). Mỗi chủ đề: thanh màu dính trên + mỗi bài một hàng + hàng Ôn chủ đề.
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
-   Khi thầy chốt cho học sinh: bỏ điều kiện GV() ở gnavOn và trangChu, đưa CSS vào app (xem docs/tien-do/claude-project-thread-056pzl.md). */
+ */
 const GN_HIEN=['subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
 const GN_THE={subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>'};
 let GN_LT=false;
-function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.toggle('gvn',GV());
-  if(!GV()||!GN_HIEN.includes(id)){if(el)el.remove();return}
+function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.add('gvn');
+  if(!GN_HIEN.includes(id)){if(el)el.remove();return}
   if(!el){el=document.createElement('nav');el.id='gnav';el.className='bnav gnav'}
   $('#'+id).appendChild(el);GN_LT=false;gnavVe(id);
   // Thanh Học | Cá nhân cũ ẩn khi có thanh mới: chạm ảnh đại diện ở thanh trên để vào Trang cá nhân (có Đăng xuất)
@@ -28,7 +28,7 @@ function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).
   el.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{sfx.tap();gnavDi(b.dataset.gn,id)});
   el.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{sfx.tap();GN_LT=false;gnavVe(id)});
   if(GN_LT){if(window.__ltOK){bindLuyen(LT);el.querySelectorAll('[data-lt]').forEach(b=>b.addEventListener('click',()=>{GN_LT=false;const p=el.querySelector('.gnlt');if(p)gnavVe()}))}
-    else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, thầy thử lại nhé.'))}}
+    else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, em thử lại nhé.'))}}
 function gnavDi(k,id){if(k==='lt'){GN_LT=!GN_LT;return gnavVe(id)}GN_LT=false;
   if(k==='home'){if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
   if(k==='nv')return nhiemVu();if(k==='rk')return ranked()}
@@ -61,8 +61,9 @@ function tcGom(k){const M={ds:[],hh:[]},hk={ds:false,hh:false};let ch=null;
 const tcLT=x=>!!(x.L&&x.L.lt);
 const tcKey=()=>'ltt-tc:'+(ACC&&ACC.id||'')+':'+curK;
 function tcO(t,i,ts){const j=ts.indexOf(t),b=bestOf(t,i);return b>0?'done':quaOf(t,i)?'weak':(hasTram(t)?tramOpen(ts,j,i):topicOpen(ts,j))?'open':'lock'}
-function trangChu(){const J=$('#journey');if(!GV()){J.classList.remove('tc');return false}
+function trangChu(){const J=$('#journey');
   J.classList.add('tc');show('journey');const oh=$('#tcHop');if(oh)oh.remove();
+  setTimeout(()=>{if(!window.__ltOK)loadLT().then(()=>gnavVe()).catch(()=>{});loadCN().catch(()=>{})},1500); // như journey(): tải sẵn Luyện tập, Trang cá nhân
   let B=$('#tchu');if(!B){B=document.createElement('div');B.id='tchu';B.className='tchu';J.insertBefore(B,$('#tmap'))}
   const M=tcGom(curK),m=(()=>{try{const v=localStorage.getItem(tcKey());if(v==='ds'||v==='hh')return v}catch(e){}return M.ds.length||!M.hh.length?'ds':'hh'})();
   TC_DS={};for(const k of ['ds','hh'])TC_DS[k]=M[k].flatMap(c=>c.bai.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t));
@@ -73,27 +74,26 @@ function trangChu(){const J=$('#journey');if(!GV()){J.classList.remove('tc');ret
   tcVe(M[m],TC_DS[m],m);return true}
 /* Dạng danh sách (thầy chọn 10/12 tối, thay đường uốn lượn vì "rối mắt", dặn đừng giống Duolingo quá):
    cây Chủ đề → Bài → Trạm. Mỗi chủ đề một thanh màu dính trên đầu (nút ≡ mở danh sách chủ đề);
-   mỗi bài MỘT HÀNG: "Bài n" + tên bài, chấm tiến độ từng trạm, rương bài (bài cuối chủ đề không có rương nhỏ);
-   bài đang học mở to với nút "Học tiếp"; cuối chủ đề một hàng Ôn chủ đề có cúp. Bấm hàng: bảng các trạm của bài. */
+   mỗi bài MỘT KHỐI NỔI (thầy chốt 11/12): ô số bài (không chữ "Bài") + tên bài + đếm sao; bỏ chấm trạm và rương.
+   Bài đang học viền vàng, có nút "Học tiếp"; cuối chủ đề một hàng Ôn chủ đề có cúp. Bấm khối: danh sách trạm của bài. */
 const cupSVG=(on,sz=40)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><path d="M18 8h28v14a14 14 0 01-28 0z" fill="${on?'#ffd23f':'#ffffff40'}"/><path d="M18 12H8a10 10 0 0010 12M46 12h10a10 10 0 01-10 12" stroke="${on?'#ffd23f':'#ffffff40'}" stroke-width="4" fill="none"/><rect x="28" y="36" width="8" height="10" fill="${on?'#e0b020':'#ffffff30'}"/><rect x="18" y="46" width="28" height="8" rx="3" fill="${on?'#c99a08':'#ffffff30'}"/><path d="M32 14l2 4.4 4.8.5-3.6 3.2 1 4.7L32 24.4l-4.2 2.4 1-4.7-3.6-3.2 4.8-.5z" fill="#fff"/></svg>`;
-const tcBaiTen=(L,t,sub)=>{const ten=L&&L.id?L.title:t?t.title:'';return {so:L&&L.num?`Bài ${L.num}`:'',ten:ten+(sub?` (${sub})`:'')}};
+const tcBaiTen=(L,t,sub)=>{const ten=L&&L.id?L.title:t?t.title:'';return {so:L&&L.num?String(L.num):'',ten:ten+(sub?` (${sub})`:'')}};
 let TC_CUR=null;
 function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body tc-ds';TC_CUR=null;
   if(!chs.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bài ${X.n}.</p></div>`;return}
   let html='';
   for(const C of chs){const c=C.ch,has=C.bai.filter(x=>x.t&&hasQ(x.t)),cuoi=C.bai.filter(x=>!tcLT(x)).pop();
     const st=has.reduce((s,x)=>s+topicStars(x.t),0),mx=has.reduce((s,x)=>s+nMan(x.t)*3,0),soTay=C.bai.some(x=>x.t&&hasTheory(x.t));
-    html+=`<section class="tc-cd" id="tcc-${c.n}"><div class="tc-cdh" style="--c:${X.c};--d:${X.d}"><div class="tc-cdt"><small>${C.hkMoc?'<i class="tc-hkm">HK II</i>':''}${X.n} · Chủ đề ${c.n}</small><b>${esc(c.title)}</b></div>`+
+    html+=`<section class="tc-cd" id="tcc-${c.n}" style="--c:${X.c};--d:${X.d}"><div class="tc-cdh" style="--c:${X.c};--d:${X.d}"><div class="tc-cdt"><small>${C.hkMoc?'<i class="tc-hkm">HK II</i>':''}${X.n} · Chủ đề ${c.n}</small><b>${esc(c.title)}</b></div>`+
       `${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}${soTay?`<button type="button" class="tc-ib" data-sotay="${c.n}" aria-label="Sổ tay ${esc(c.title)}">${bookSVG}</button>`:''}`+
       `<button type="button" class="tc-ib" data-ds aria-label="Danh sách chủ đề"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>`;
     for(const x of C.bai){const L=x.L,t=x.t,B=tcBaiTen(L,t,x.sub),laCuoi=x===cuoi;
-      const dau=`<div class="tc-bt"><small>${B.so}</small><b>${esc(B.ten)}</b></div>`;
-      if(t&&hasQ(t)){const n=nMan(t);let dots='',ci=-1,mo=0;
-        for(let i=0;i<n;i++){const s=tcO(t,i,ts);if(s!=='lock')mo++;if(s==='open'&&TC_CUR==null&&ci<0){ci=i;TC_CUR=t.id}
-          dots+=isRuong(t,i)?`<i class="ru">${chestSVG(bestOf(t,i)>0,20)}</i>`:`<i class="${s}${i===ci?' cur':''}"></i>`}
-        const ru=!laCuoi&&!tcLT(x)&&!isRuong(t,n-1)?`<span class="tc-rb">${chestSVG(topicDone(t),30)}</span>`:'';
-        if(ci>=0)html+=`<div class="tc-bai cur" data-bai="${esc(t.id)}" role="button" tabindex="0"><div class="tc-bt"><small>${B.so}${B.so?' · ':''}${hasTram(t)?'Trạm':'Màn'} ${ci+1}/${n}</small><b>${esc(B.ten)}</b></div><span class="tc-dots">${dots}</span>${ru}<button type="button" class="btn tc-tiep" data-tiep="${esc(t.id)}:${ci}">Học tiếp</button></div>`;
-        else html+=`<div class="tc-bai${mo?'':' khoa'}${topicDone(t)?' xong':''}" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}<span class="tc-dots">${dots}</span>${ru}</div>`}
+      const dau=`<span class="tc-so${B.so?'':' on'}">${B.so||'Ôn'}</span><div class="tc-bt"><b>${esc(B.ten)}</b></div>`;
+      if(t&&hasQ(t)){const n=nMan(t);let ci=-1,mo=0;
+        for(let i=0;i<n;i++){const s=tcO(t,i,ts);if(s!=='lock')mo++;if(s==='open'&&TC_CUR==null&&ci<0){ci=i;TC_CUR=t.id}}
+        const sv=topicStars(t),sao=`<span class="tc-sao${sv?'':' k'}">${star(sv>0)}${sv}/${n*3}</span>`;
+        if(ci>=0)html+=`<div class="tc-bai cur" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}${sao}<button type="button" class="btn tc-tiep" data-tiep="${esc(t.id)}:${ci}">Học tiếp</button></div>`;
+        else html+=`<div class="tc-bai${mo?'':' khoa'}${topicDone(t)?' xong':''}" data-bai="${esc(t.id)}" role="button" tabindex="0">${dau}${sao}</div>`}
       else if(t)html+=`<div class="tc-bai" data-ly="${esc(t.id)}" role="button" tabindex="0">${dau}<span class="tc-ic">${bookSVG}</span></div>`;
       else if(GV()&&L.id)html+=`<div class="tc-bai dan" data-dan="${esc(L.id)}" role="button" tabindex="0">${dau}<span class="tc-ic">+ Dán bài</span></div>`;
       else html+=`<div class="tc-bai cho" data-cho="1" role="button" tabindex="0">${dau}<span class="tc-ic">Đang soạn</span></div>`}
@@ -122,8 +122,8 @@ function tcBang(html,c){const J=$('#journey');let h=$('#tcHop');if(h)h.remove();
 // Bấm một bài: các trạm của bài (tên, sao), bấm trạm là vào học
 function tcBai(t,ts){const TR=hasTram(t),L=lessonOf(t),n=nMan(t),ten=TR?tramTen(t):null,B=tcBaiTen(L,t,0),X=TC_MACH[tcMach(L&&L.ch)];
   let li='';for(let i=0;i<n;i++){const s=tcO(t,i,ts),b=bestOf(t,i),nm=ten&&ten[i]?ten[i].name:n>1?`Màn ${i+1}`:t.title;
-    li+=`<button type="button" class="tc-tr ${s}" data-tr="${i}"><i>${s==='lock'?lockSVG:isRuong(t,i)?chestSVG(b>0,26):b>0?'✓':i+1}</i><span>${esc(isRuong(t,i)?'Rương trộn':nm)}</span>${b>0?stars(b):''}</button>`}
-  const [h,dong]=tcBang(`<p class="tc-hk2">${B.so?B.so+' · ':''}${esc(L&&L.ch?L.ch.title:'')}</p><h2>${esc(B.ten||t.title)}</h2><div class="tc-trs">${li}</div>${GV()?`<button type="button" class="tc-sua" id="tcSua">✎ Sửa bài · Dán bản mới${t.status!=='giao'?' (bản thử)':''}</button>`:''}`,X);
+    li+=`<button type="button" class="tc-tr ${s}" data-tr="${i}"><i>${s==='lock'?lockSVG:i+1}</i><span>${esc(isRuong(t,i)?'Tổng hợp':nm)}</span>${stars(b)}</button>`}
+  const [h,dong]=tcBang(`<p class="tc-hk2">${B.so?'Bài '+B.so+' · ':''}${esc(L&&L.ch?L.ch.title:'')}</p><h2>${esc(B.ten||t.title)}</h2><div class="tc-trs">${li}</div>${GV()?`<button type="button" class="tc-sua" id="tcSua">✎ Sửa bài · Dán bản mới${t.status!=='giao'?' (bản thử)':''}</button>`:''}`,X);
   h.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tr;
     if(b.classList.contains('lock')){sfx.truot();return toast('Qua trạm trước để mở trạm này nhé.')}sfx.tap();dong();tcVao(t,i)});
   const s=$('#tcSua');if(s)s.onclick=()=>{sfx.tap();dong();tOpts(t)}}
