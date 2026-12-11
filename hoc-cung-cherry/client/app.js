@@ -326,6 +326,12 @@ function show(id){$('#theory')?.classList.remove('nd-latex'); // bmShow gắn l�
   $('#app').style.setProperty('--kc',g.c);$('#app').style.setProperty('--kd',g.d);$('#app').style.setProperty('--kt',g.dark?'#4a3300':'#fff');
   const u=$('#'+id+' [data-ubar]');if(u)ubar(u);const n=$('#'+id+' [data-bnav]');if(n&&P)bnav(n,id);else if(id==='journey')bnFrom=id;window.scrollTo(0,0);if(ACH_Q.length)setTimeout(achMung,450);if(id!=='theory'&&TOAST_Q.length)setTimeout(()=>{if(TOAST_Q.length&&!$('#theory')?.classList.contains('on'))toast(TOAST_Q.shift())},700);
   if(window.gnavOn)gnavOn(id)} // thanh dưới 4 mục (client/trang-chu.js, public/moi.js)
+// Vùng thanh trạng thái (giờ, pin) cùng màu đầu màn: iPhone tô vùng này theo nền trang và theme-color, nền tối cũ làm đầu màn câu hỏi nền kem bị dải tối mờ (thầy hỏi 11/12/2026)
+let nenT;function nenTren(){clearTimeout(nenT);nenT=setTimeout(()=>{let e=document.elementFromPoint(innerWidth/2,1),c='';
+  while(e&&e!==document.body&&e!==document.documentElement){const b=getComputedStyle(e).backgroundColor;if(/^rgb\(/.test(b)){c=b;break}e=e.parentElement}
+  const r=document.documentElement;c=c||getComputedStyle(r).getPropertyValue('--bg2').trim();r.style.backgroundColor=document.body.style.backgroundColor=c;
+  let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=c},120)}
+new MutationObserver(nenTren).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 function overlay(html){$('#panel').innerHTML=html;$('#ovl').classList.add('on');bkChan();typeset($('#panel'))}
 const closeOvl=()=>{$('#ovl').classList.remove('on');if(ACH_Q.length)setTimeout(achMung,450)};
 function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo">Đóng</button>`);$('#eo').onclick=closeOvl}

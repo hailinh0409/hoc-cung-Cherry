@@ -17,6 +17,7 @@ Thầy hỏi trang trí app đẹp hơn, tối giản. Có 4 phương án ảnh 
 ## Đã xong (đã commit)
 - [x] Trang chủ: tab đang chọn, thẻ bài, hàng Ôn tập màu kem ngà `#fffaf2`, chữ `#12313a`; số bài chưa tới màu be; sao vàng đậm `#b07d00` cho đọc rõ trên nền kem; bỏ mờ (opacity) ở bài khoá — `client/trang-chu.css` (khối cuối file)
 - [x] Thi đấu: thẻ bậc nền kem, viền màu bậc, tên bậc pha màu bậc đậm với xanh than (`color-mix`) — `client/app2.css` (cuối file)
+- [x] Đầu màn bị dải tối mờ trên iPhone (thầy hỏi 11/12, ảnh màn câu trạm): iPhone tô vùng thanh trạng thái theo nền trang (`html,body` nền tối `--bg2`) và theme-color, rồi làm mờ dần xuống nội dung. Sửa: `nenTren()` trong `client/app.js` (cạnh `show`) lấy màu nền phần tử ở mép trên màn, gán cho `html`, `body` và `<meta name=theme-color>`; MutationObserver gọi lại khi đổi màn.
 - [x] Màn câu hỏi: đã là nền kem `#fffaf2`/`#fbf6ec`, chữ xanh than, viền kem ấm nên giữ nguyên (đúng kiểu C).
 
 ## Việc tiếp theo
