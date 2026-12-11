@@ -88,7 +88,7 @@ const SPECIAL=[
  {id:'title-ruong',slot:'title',name:'Người mở rương',rar:1,txt:'Mở 7 rương nhiệm vụ',cond:p=>(p.stats.chests||0)>=7},
  {id:'bg-kho-bau',slot:'bg',name:'Nền kho báu',rar:3,txt:'Mở rương kho báu cuối năm',cond:p=>!!p.stats.treasure,svg:()=>`<defs><radialGradient id="rgk"><stop offset="0" stop-color="#fff4b0"/><stop offset="1" stop-color="#f5c542"/></radialGradient></defs><rect width="100" height="100" fill="url(#rgk)"/>${[[18,20],[80,25],[15,75],[85,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ffd23f" stroke="#c99a08"/>`).join('')}`},
  {id:'title-sua100',slot:'title',name:'Kẻ diệt câu sai huyền thoại',rar:3,txt:'Gạch 100 câu khỏi danh sách câu sai',cond:p=>(p.stats.cleared||0)>=100},
- {id:'frame-tuan',slot:'frame',name:'Khung quán quân tuần',rar:3,txt:'Đứng đầu bảng tiến bộ tuần của khối',cond:p=>!!p.stats.weekTop,svg:()=>ITEM['frame-nguyetque'].svg()+`<path d="${starP(50,6,6)}" fill="#ff4d6d"/>`}];
+ {id:'frame-tuan',slot:'frame',name:'Khung quán quân tuần',rar:3,txt:'Đứng đầu bảng chăm chỉ tuần của CLB',cond:p=>!!p.stats.weekTop,svg:()=>ITEM['frame-nguyetque'].svg()+`<path d="${starP(50,6,6)}" fill="#ff4d6d"/>`}];
 SPECIAL.forEach(x=>{const base=ITEM[x.id];if(base){Object.assign(base,x,{special:true,price:0})}else addI({...x,price:0,special:true})});
 /* đồ mới 12/2026: chỉ có ảnh (client/avatar-anh.js), chỉ hiện trên nhân vật mới; con vật cũ không vẽ (svg rỗng). Giá ghi theo thang cũ, addI chia 10 ra quả. */
 const SVG0=()=>'';

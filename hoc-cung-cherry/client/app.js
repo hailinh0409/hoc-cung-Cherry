@@ -1278,27 +1278,19 @@ function promoFinish(nOk,tm){const {from,to}=G.promo,T=TIERS[to];let r;
     <button class="btn alt" id="rRv">Xem lại bài làm (${nD} đúng · ${G.qs.length-nD} sai)</button><button class="btn" id="r3">Về thi đấu</button>${r.pass?'<button class="btn alt" id="r2">Bảng xếp hạng</button>':''}`);
   rankKeep('Bài kiểm tra lên '+T.n);$('#rRv').onclick=()=>{closeOvl();rankReview()};
   $('#r3').onclick=()=>{closeOvl();ranked()};$('#r2')&&($('#r2').onclick=()=>{closeOvl();boardT=null;board()})}
-let boardT=null,boardTab='rank',boardK='mine';
-function board(){show('board');const me=ACC.id,ses=seasonName();
+let boardT=null;
+function board(){show('board');const me=ACC.id;
   const meDoc={...(PLAYERS.find(p=>p.id===me)||{}),id:me,name:ACC.name,khoi:ACC.khoi,nick:P.nick,avatar:P.avatar,eq:P.eq,lp:P.lp||0,tier:tierMe(),tdh:P.tdh||[],wk:P.wk,season:P.season,matches:P.matches};
   const all=[...PLAYERS.filter(p=>p.id!==me),...(ACC.teacher?[]:[meDoc])];
-  const tabs=`<div class="seg"><button data-bt="rank" class="${boardTab==='rank'?'on':''}">Thi đấu · ${esc(ses)}</button><button data-bt="week" class="${boardTab==='week'?'on':''}">Tiến bộ tuần</button></div>`;
-  if(boardTab==='week'){const w=weekId(),rows=all.filter(p=>p.wk&&p.wk.w===w&&(p.wk.c||0)>0&&(boardK==='all'||(boardK==='friends'?(p.id===ACC.id||isFollow(p.id)):p.khoi===(ACC.khoi||curK)))).sort((a,b)=>(b.wk.c||0)-(a.wk.c||0)||(b.wk.xp||0)-(a.wk.xp||0));
-    if(!ACC.teacher&&rows[0]&&rows[0].id===me&&(P.wk.xp||0)>=300&&boardK==='mine'&&!P.stats.weekTop){P.stats.weekTop=1;save();syncMine()}
-    $('#boardBody').innerHTML=tabs+`<div class="seg sm"><button data-bk="mine" class="${boardK==='mine'?'on':''}">Khối ${esc(ACC.khoi||curK)}</button>${ACC.teacher?'':`<button data-bk="friends" class="${boardK==='friends'?'on':''}">Bạn bè</button>`}<button data-bk="all" class="${boardK==='all'?'on':''}">Toàn CLB</button></div>
-      <p class="tnote2">Số câu làm đúng từ thứ Hai tuần này. Ai cũng có cơ hội đứng đầu, làm mới mỗi tuần!</p>`+
-      (rows.length?rows.map((p,i)=>`<button class="brow${p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.nick||p.name||'?')}</b><small>Khối ${esc(p.khoi||'?')}</small></span><b class="blp">${p.wk.c||0} câu</b></button>`).join(''):'<div class="tempty">Tuần này chưa ai làm đúng câu nào. Em mở màn đầu tiên nhé!</div>')}
-  else{const ps=all.filter(p=>p.lp>0||p.id===me||p.matches);const myT=ACC.teacher?0:tierMe();if(boardT==null)boardT=myT;
+  {const ps=all.filter(p=>p.lp>0||p.id===me||p.matches);const myT=ACC.teacher?0:tierMe();if(boardT==null)boardT=myT;
     const cnt=TIERS.map((_,i)=>TIER_DEM&&!ACC.teacher?TIER_DEM[i]||0:ps.filter(p=>tierP(p)===i).length),top=boardT===TOP,T=TIERS[boardT];
     // dưới Thách Đấu không xếp thứ hạng (chỉ có thanh tiến trình); Thách Đấu xếp theo điểm phong độ
     const rows=ps.filter(p=>tierP(p)===boardT).sort(top?(a,b)=>((b.tdh||[]).length>=PD_MIN)-((a.tdh||[]).length>=PD_MIN)||pdOf(b.tdh)-pdOf(a.tdh):(a,b)=>(a.nick||a.name||'').localeCompare(b.nick||b.name||'','vi'));
     const ok=p=>(p.tdh||[]).length>=PD_MIN;
-    $('#boardBody').innerHTML=tabs+`<div class="tgrid">${TIERS.map((x,i)=>i).reverse().map(i=>`<button class="tt${i===boardT?' on':''}" data-t="${i}" style="--c:${TIERS[i].c};--d:${TIERS[i].d}">${emblem(i,36)}<b>${TIERS[i].n}</b><small>${cnt[i]} bạn</small>${i===myT&&!ACC.teacher?'<i>Em</i>':''}</button>`).join('')}</div>
+    $('#boardBody').innerHTML=`<div class="tgrid">${TIERS.map((x,i)=>i).reverse().map(i=>`<button class="tt${i===boardT?' on':''}" data-t="${i}" style="--c:${TIERS[i].c};--d:${TIERS[i].d}">${emblem(i,36)}<b>${TIERS[i].n}</b><small>${cnt[i]} bạn</small>${i===myT&&!ACC.teacher?'<i>Em</i>':''}</button>`).join('')}</div>
      <div class="tier" style="--c:${T.c};--d:${T.d}"><div class="thd">${emblem(boardT,40)}<b>${T.n}</b><small>${top?`Xếp theo điểm phong độ (${PD_N} trận gần nhất)`:'Đầy thanh tiến trình và thi đạt để lên bậc'} · ${cnt[boardT]>rows.length?cnt[boardT]+' bạn, hiện '+rows.length+' bạn đứng đầu':rows.length+' bạn'}</small></div>
       ${rows.map((p,i)=>`<button class="brow${p.id===me?' me':''}" data-p="${p.id}"><span class="bno">${top&&ok(p)?i+1:''}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.nick||p.name||'?')}</b>${titleOf(p)?`<em class="ttl">${esc(titleOf(p))}</em>`:''}<small>${p.nick?esc(p.name)+' · ':''}Khối ${esc(p.khoi||'?')}${p.mau?' · mẫu':''}${top&&!ok(p)?` · chưa đủ ${PD_MIN} trận`:''}</small></span><b class="blp">${top&&ok(p)?pdOf(p.tdh):''}</b></button>`).join('')||'<div class="tempty">Chưa có bạn nào ở bậc này.</div>'}</div>`}
   $('#boardBody').innerHTML+=(GV()&&PLAYERS.some(p=>p.mau)?'<button class="btn sm alt" id="clrMau" style="margin:14px auto">Xóa dữ liệu mẫu</button>':'');
-  $$('#boardBody [data-bt]').forEach(b=>b.onclick=()=>{sfx.tap();boardTab=b.dataset.bt;board()});
-  $$('#boardBody [data-bk]').forEach(b=>b.onclick=()=>{sfx.tap();boardK=b.dataset.bk;board()});
   $$('#boardBody [data-t]').forEach(b=>b.onclick=()=>{sfx.tap();boardT=+b.dataset.t;board()});
   $$('#boardBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='board';profile(b.dataset.p)});
   $('#clrMau')&&($('#clrMau').onclick=async()=>{for(const p of PLAYERS.filter(p=>p.mau)){try{await DB.doc('players/'+p.id).delete()}catch(e){}}})}
@@ -1748,8 +1740,9 @@ function lamAdd(q,ok){if(!ACC||ACC.teacher||!/^[0-9a-f]{16}$/.test(q.key||''))re
 function recordQ(q,ok){if(!q.key)return;const today=vnDay();if(!P.wst[q.key]&&LAM_MODE[G.mode]&&!G.twin)lamAdd(q,ok);
   if(G.mode==='so'&&q._of){const o=P.rev[q._of];if(o&&o.in_notebook){const r=redoResult(o,ok,today);if(!r.in_notebook){P.stats.cleared++;addCV(CV.sua,1);ltEv('sua')}P.rev[q._of]=r}}
   else if(G.mode!=='rank'){const prev=P.rev[q.key],nx=nextReview(prev||null,ok,today);if(nx)P.rev[q.key]={...nx,tid:q.tid,level:q.level}}
-  const w=P.wst[q.key]||{n:0,w:0,tid:q.tid};w.n++;if(!ok)w.w++;w.d=today;P.wst[q.key]=w;
-  if(ok){P.stats.correct++;addXP(G.mode==='rank'?5:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
+  const w=P.wst[q.key]||{n:0,w:0,tid:q.tid},lai=w.dd===today;w.n++;if(!ok)w.w++;w.d=today;if(ok)w.dd=today;P.wst[q.key]=w;
+  // Điểm chăm chỉ (XP, thầy chốt 11/12/2026): một câu chỉ tính lần đúng đầu trong ngày; Thi đấu câu lâu hơn nên 2× điểm câu (20–60)
+  if(ok){P.stats.correct++;if(!lai)addXP(G.mode==='rank'?2*RANK_PTS[Math.min(3,q.level||0)]:10);if(!(G.mode==='man'&&G.t&&(P.best[key(G.t,G.i)]||0)>=3))wkE().c++; /* thử thách khối: không đếm làm lại bài đã 3★ */qev('dung10');if(G.mode==='so')qev('sua3')}save();syncMine()}
 function bumpStreak(){const nx=nextStreak(P.st||{},vnDay());if(!nx)return null;const {shieldUsed,...p}=nx;P.st=p;nx.cv=addCV(cvChuoi(nx.streak));save();syncMine();return nx}
 // Phiếu nhận xét không che phương án (thầy góp ý 11/12/2026): chừa dưới màn câu hỏi đúng chiều cao phiếu, cuộn cho phương án (đã tô đúng/sai) nằm ngay trên phiếu
 function phieuNe(){const sh=$('#sheet'),st=$('#stage'),c=$('#qc');if(!sh.classList.contains('on')||!c||!st.contains(c))return;$('#play').classList.add('phieu');const s=st.getBoundingClientRect(),day=$('#play').getBoundingClientRect().bottom-sh.offsetHeight-8;st.style.paddingBottom=Math.max(0,s.bottom-day)+'px';
@@ -2033,7 +2026,7 @@ function refresh(){const on=$$('.scr.on')[0]?.id;
   let got=0;const ready=()=>{if(++got===3){clearTimeout(tm);DBSTATE='ok';const a=store.get('ltt:acc',null);if(started&&!ACC&&a&&(a.teacher?TEACHER:ACCS.some(x=>x.id===a.id)))enter(ACCS.find(x=>x.id===a.id)||a,false);else refresh()}};
   DB.collection('topics').onSnapshot(s=>{TOPICS=s.docs.filter(d=>d.exists).map(fromDoc);if(got<3)ready();else if(QE&&$$('.scr.on')[0]?.id==='track'&&!$('#ovl').classList.contains('on'))qedit(TOPICS.find(x=>x.id===QE)||{id:QE,raw:'',errors:[],title:''});else refresh()},()=>{DBSTATE='off';refresh()});
   DB.collection('accounts').onSnapshot(s=>{ACCS=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));if(got<3)ready();else{const on=$$('.scr.on')[0]?.id;if(on==='track'&&$('#trTitle').textContent.startsWith('Tài khoản'))accounts();else if(on==='subj')subjects()}},()=>{});
-  let pl0=true;DB.collection('players').onSnapshot(s=>{PLAYERS=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));if(pl0){pl0=false;if(ACC&&!ACC.teacher){const d=PLAYERS.find(x=>x.id===ACC.id);if(d)mergeP(d)}ready();return}const on=$$('.scr.on')[0]?.id;if(on==='board')board();else if(on==='track'&&$('#trTitle').textContent.startsWith('Theo dõi'))track()},()=>{});
+  let pl0=true;DB.collection('players').onSnapshot(s=>{PLAYERS=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));if(pl0){pl0=false;if(ACC&&!ACC.teacher){const d=PLAYERS.find(x=>x.id===ACC.id);if(d)mergeP(d)}ready();return}const on=$$('.scr.on')[0]?.id;if(on==='board')board();else if(on==='xhang')xepHang();else if(on==='track'&&$('#trTitle').textContent.startsWith('Theo dõi'))track()},()=>{});
   DB.collection('assignments').onSnapshot(s=>{ASG=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));const on=$$('.scr.on')[0]?.id;if(['area','journey','ontap'].includes(on))refresh()},()=>{})})();
 }
 </script>

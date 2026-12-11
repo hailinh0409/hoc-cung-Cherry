@@ -136,7 +136,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 
 function profile_(id){show('profile');profId=id;const own=ACC&&id===ACC.id;const p=own?{...P,id:ACC.id,name:ACC.name,khoi:ACC.khoi}:(PLAYERS.find(x=>x.id===id)||{});
   if(!own)xemHoSo(id,()=>{if(profId===id&&$('#profile').classList.contains('on'))profile(id)});
-  own?meHead('profile'):meHead('profile',()=>(({board,friends})[profFrom]||friends)(),'Trang của bạn');
+  own?meHead('profile'):meHead('profile',()=>(({board,friends,xh:window.xepHang})[profFrom]||friends)(),'Trang của bạn');
   const st=p.st||{},t=own?tierMe():tierP(p),T=TIERS[t],lv=level(p.xp),[a,b]=lvBounds(lv),ach=p.ach||{},stats=p.stats||{};
   $('#profBody').innerHTML=`${skStage(p,{t,sua:own})}${skTags(p,own)}<div class="pcard"><div class="preal">${esc(p.name||'')} · Khối ${esc(p.khoi||'?')}</div>${own?'':onlTag(id)}<div class="pfol"><a data-pf="following">${followingOf(p).length} đang theo dõi</a> · <a data-pf="followers">${followersOf(id).length} người theo dõi</a></div>${!own&&ACC&&!ACC.teacher?`<button class="fbtn big${isFollow(id)?' on':''}" id="pFol">${isFollow(id)?'Đang theo dõi':p.follow&&p.follow[ACC.id]?'Theo dõi lại':'Theo dõi'}</button>`:''}${own?'<div class="pbtns"><button class="btn sm alt" id="pNick">Đặt nickname</button></div>':`<small class="pcol">Bộ sưu tập: ${Object.keys(p.own||{}).length} vật phẩm</small>`}</div>
    <div class="pstats"><div>${flame(!st.last_day,26)}<b>${liveStreak(st,vnDay())}</b><small>chuỗi ngày (kỷ lục ${st.best_streak||0})</small></div>
