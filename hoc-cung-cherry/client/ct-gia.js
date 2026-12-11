@@ -46,7 +46,9 @@ export function ctTach(s) {
   return co ? out : null;
 }
 
-const ctKhoa = m => (m.d ? 'D' : 'I') + m.tex;
+// Phân số trong dòng hiện cỡ \dfrac (thầy chốt 11/12/2026: \frac nhỏ quá). Thêm \displaystyle ở đầu công thức có \frac
+// thay vì đổi từng \frac thành \dfrac: phân số trong số mũ, chỉ số, tử/mẫu của phân số khác vẫn nhỏ đúng kiểu TeX.
+export const ctKhoa = m => m.d ? 'D' + m.tex : 'I' + (/\\frac(?![a-zA-Z])/.test(m.tex) ? '\\displaystyle ' : '') + m.tex;
 export const ctNetCua = html => { const o = [], re = /href="#([^"]+)"/g; let m; while ((m = re.exec(html))) if (o.indexOf(m[1]) < 0) o.push(m[1]); return o; };
 
 /* Kho công thức trên máy (03/12/2026, Vercel tạm dừng app vì máy chủ gửi ra quá nhiều dữ liệu): trước đây công thức chỉ nhớ
