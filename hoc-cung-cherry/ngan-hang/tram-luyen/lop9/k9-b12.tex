@@ -1,0 +1,2223 @@
+% =====================================================================
+% Toán 9 · Trạm luyện màn nhỏ · Bản nháp · Bài cuối Chương IV
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b12 · phan: hinh-hoc
+% =====================================================================
+\chude{Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính cạnh góc vuông theo cạnh huyền}
+\muctieu{Tính cạnh góc vuông từ cạnh huyền và một góc nhọn.}
+\yccd{Giải thích được hệ thức giữa cạnh góc vuông, cạnh huyền và tỉ số lượng giác của góc nhọn.}
+\kinang{k9-b12:1}
+
+\mannho{Chọn hệ thức}
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Hệ thức nào tính đúng $AC$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$5$}
+\end{tikzpicture}
+\choice{\True $AC=5\cdot \sin B$}{$AC=5\cdot \cos B$ \sai{Đối với góc $B$, cạnh $AC$ là cạnh đối.}}
+\loigiai{Đối với góc $B$, cạnh $AC$ là cạnh đối. $AC=5\cdot \sin B$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$. Hệ thức nào tính đúng $MN$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(0,2.1){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[above right](N,P){$13$}
+\end{tikzpicture}
+\choice{\True $MN=13\cdot \cos N$}{$MN=13\cdot \sin N$ \sai{Đối với góc $N$, cạnh $MN$ là cạnh kề.}}
+\loigiai{Đối với góc $N$, cạnh $MN$ là cạnh kề. $MN=13\cdot \cos N$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 8)
+%@ g = chon(30, 60)
+Tam giác $DEF$ vuông tại $D$ có $EF={{a}}, \widehat{F}={{g}}^\circ$. Điền biểu thức tính $DE$. \dien{$DE={{a}}\cdot \sin {{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(0,2.1){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{$DE={{a}}\cdot \cos {{g}}^\circ$}
+\loigiai{Đối với góc $F$, cạnh $DE$ là cạnh đối. $DE={{a}}\cdot \sin {{g}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 10)
+%@ g = chon(30, 60)
+Tam giác $HIK$ vuông tại $H$ có $IK={{a}}, \widehat{I}={{g}}^\circ$. Hệ thức nào tính đúng $HK$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.8,0){I}
+\tkzDefPoint(0,2.1){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\choice{\True $HK={{a}}\cdot \sin {{g}}^\circ$}{$HK={{a}}\cdot \cos {{g}}^\circ$ \sai{Đối với góc $I$, cạnh $HK$ là cạnh đối.}}
+\loigiai{Đối với góc $I$, cạnh $HK$ là cạnh đối. $HK={{a}}\cdot \sin {{g}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 8, 12)
+%@ g = chon(30, 60)
+Tam giác $PQR$ vuông tại $P$ có $QR={{a}}, \widehat{Q}={{g}}^\circ$. Hệ thức nào tính đúng $PQ$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2.8,0){Q}
+\tkzDefPoint(0,2.1){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\choice{\True $PQ={{a}}\cdot \cos {{g}}^\circ$}{$PQ={{a}}\cdot \sin {{g}}^\circ$ \sai{Đối với góc $Q$, cạnh $PQ$ là cạnh kề.}}
+\loigiai{Đối với góc $Q$, cạnh $PQ$ là cạnh kề. $PQ={{a}}\cdot \cos {{g}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 9, 12)
+%@ g = chon(30, 60)
+Tam giác $STU$ vuông tại $S$ có $TU={{a}}, \widehat{U}={{g}}^\circ$. Điền biểu thức tính $SU$. \dien{$SU={{a}}\cdot \cos {{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.8,0){T}
+\tkzDefPoint(0,2.1){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\thenhieu{$SU={{a}}\cdot \sin {{g}}^\circ$}
+\loigiai{Đối với góc $U$, cạnh $SU$ là cạnh kề. $SU={{a}}\cdot \cos {{g}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác $XYZ$ vuông tại $X$. Hệ thức nào tính đúng $XY$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.8,0){Y}
+\tkzDefPoint(0,2.1){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[above right](Y,Z){$10$}
+\end{tikzpicture}
+\choice{\True $XY=10\cdot \sin Z$}{$XY=10\cdot \cos Z$ \sai{Đối với góc $Z$, cạnh $XY$ là cạnh đối.}}
+\loigiai{Đối với góc $Z$, cạnh $XY$ là cạnh đối. $XY=10\cdot \sin Z$.}
+\end{ex}
+
+\mannho{Điền hệ thức}
+\begin{exdien}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Điền tên góc vào ô trống trong $AB=5\cdot \cos \square$. \dien{$B$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$5$}
+\end{tikzpicture}
+\thenhieu{$C$}
+\loigiai{Đối với góc $B$, $AB$ là cạnh kề, nên $AB=5\cdot \cos B$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$. Điền tên góc vào ô trống trong $MP=13\cdot \sin \square$. \dien{$N$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(0,2.1){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[above right](N,P){$13$}
+\end{tikzpicture}
+\thenhieu{$P$}
+\loigiai{Đối với góc $N$, $MP$ là cạnh đối, nên $MP=13\cdot \sin N$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Tam giác $DEF$ vuông tại $D$ có $EF={{a}}$. Điền tên góc vào ô trống trong $DF={{a}}\cdot \cos \square$. \dien{$F$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(0,2.1){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{$E$}
+\loigiai{Đối với góc $F$, $DF$ là cạnh kề, nên $DF={{a}}\cdot \cos F$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6, 10, 12)
+Tam giác $HIK$ vuông tại $H$ có $IK={{a}}$. Điền tên góc vào ô trống trong $HI={{a}}\cdot \sin \square$. \dien{$K$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.8,0){I}
+\tkzDefPoint(0,2.1){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\thenhieu{$I$}
+\loigiai{Đối với góc $K$, $HI$ là cạnh đối, nên $HI={{a}}\cdot \sin K$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 7, 9)
+Tam giác $PQR$ vuông tại $P$ có $QR={{a}}$. Điền tên góc vào ô trống trong $PR={{a}}\cdot \sin \square$. \dien{$Q$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2.8,0){Q}
+\tkzDefPoint(0,2.1){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{$R$}
+\loigiai{Đối với góc $Q$, $PR$ là cạnh đối, nên $PR={{a}}\cdot \sin Q$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8, 12, 14)
+Tam giác $STU$ vuông tại $S$ có $TU={{a}}$. Điền tên góc vào ô trống trong $ST={{a}}\cdot \cos \square$. \dien{$T$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.8,0){T}
+\tkzDefPoint(0,2.1){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\thenhieu{$U$}
+\loigiai{Đối với góc $T$, $ST$ là cạnh kề, nên $ST={{a}}\cdot \cos T$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Tam giác $XYZ$ vuông tại $X$. Điền tên góc vào ô trống trong $XZ=10\cdot \cos \square$. \dien{$Z$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.8,0){Y}
+\tkzDefPoint(0,2.1){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[above right](Y,Z){$10$}
+\end{tikzpicture}
+\thenhieu{$Y$}
+\loigiai{Đối với góc $Z$, $XZ$ là cạnh kề, nên $XZ=10\cdot \cos Z$.}
+\end{exdien}
+
+\mannho{Tính nhẩm}
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}=30^\circ$. Tính $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$8$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{8}{Nhân độ dài đã biết với $\sin 30^\circ$.}
+\loigiai{$AC=8\cdot \sin 30^\circ=4$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $MNP$ vuông tại $M$ có $\widehat{N}=60^\circ$. Tính $MN$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.73,0){N}
+\tkzDefPoint(0,3){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[above right](N,P){$6$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Nhân độ dài đã biết với $\cos 60^\circ$.}
+\loigiai{$MN=6\cdot \cos 60^\circ=3$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 5, 6)
+Tam giác $DEF$ vuông tại $D$ có $EF={{2*a}}, \widehat{E}=30^\circ$. Tính $DF$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(3,0){E}
+\tkzDefPoint(0,1.73){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Nhân độ dài đã biết với $\sin 30^\circ$.}
+\loigiai{$DF={{2*a}}\cdot \sin 30^\circ={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4, 5)
+Tam giác $HIK$ vuông tại $H$ có $IK={{2*a}}, \widehat{I}=60^\circ$. Tính $HI$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.73,0){I}
+\tkzDefPoint(0,3){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Nhân độ dài đã biết với $\cos 60^\circ$.}
+\loigiai{$HI={{2*a}}\cdot \cos 60^\circ={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Tam giác $PQR$ vuông tại $P$ có $QR={{2*a}}, \widehat{R}=30^\circ$. Tính $PQ$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.73,0){Q}
+\tkzDefPoint(0,3){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{$PQ={{2*a}}\cdot \sin 30^\circ={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 6, 7)
+Tam giác $STU$ vuông tại $S$ có $TU={{2*a}}, \widehat{U}=60^\circ$. Tính $SU$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(3,0){T}
+\tkzDefPoint(0,1.73){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Nhân độ dài đã biết với $\cos 60^\circ$.}
+\loigiai{$SU={{2*a}}\cdot \cos 60^\circ={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $XYZ$ vuông tại $X$ có $\sin Z=\dfrac{3}{5}$. Tính $XY$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.1,0){Y}
+\tkzDefPoint(0,2.8){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[above right](Y,Z){$10$}
+\end{tikzpicture}
+\shortans{6}
+\saithuong{10}{Nhân cạnh huyền với tỉ số lượng giác đã cho.}
+\loigiai{$XY=YZ\cdot \sin Z=10\cdot\dfrac{3}{5}=6$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính cạnh góc vuông theo cạnh kia}
+\muctieu{Tính một cạnh góc vuông từ cạnh góc vuông kia và một góc nhọn.}
+\yccd{Giải thích được hệ thức giữa hai cạnh góc vuông và tang hoặc côtang của góc nhọn.}
+\kinang{k9-b12:2}
+
+\mannho{Chọn hệ thức}
+\begin{ex}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Hệ thức nào tính đúng $AC$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4$}
+\end{tikzpicture}
+\choice{\True $AC=4\cdot \tan B$}{$AC=4\cdot \cot B$ \sai{Đối với góc $B$, cạnh $AC$ là cạnh đối.}}
+\loigiai{Đối với góc $B$, cạnh $AC$ là cạnh đối. $AC=4\cdot \tan B$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$. Hệ thức nào tính đúng $MN$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(0,2.1){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[left](M,P){$12$}
+\end{tikzpicture}
+\choice{\True $MN=12\cdot \cot N$}{$MN=12\cdot \tan N$ \sai{Đối với góc $N$, cạnh $MN$ là cạnh kề.}}
+\loigiai{Đối với góc $N$, cạnh $MN$ là cạnh kề. $MN=12\cdot \cot N$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 8)
+%@ g = chon(30, 60)
+Tam giác $DEF$ vuông tại $D$ có $DF={{a}}, \widehat{F}={{g}}^\circ$. Điền biểu thức tính $DE$. \dien{$DE={{a}}\cdot \tan {{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(0,2.1){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{$DE={{a}}\cdot \cot {{g}}^\circ$}
+\loigiai{Đối với góc $F$, cạnh $DE$ là cạnh đối. $DE={{a}}\cdot \tan {{g}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 6, 10)
+%@ g = chon(30, 60)
+Tam giác $HIK$ vuông tại $H$ có $HI={{a}}, \widehat{I}={{g}}^\circ$. Hệ thức nào tính đúng $HK$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.8,0){I}
+\tkzDefPoint(0,2.1){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\choice{\True $HK={{a}}\cdot \tan {{g}}^\circ$}{$HK={{a}}\cdot \cot {{g}}^\circ$ \sai{Đối với góc $I$, cạnh $HK$ là cạnh đối.}}
+\loigiai{Đối với góc $I$, cạnh $HK$ là cạnh đối. $HK={{a}}\cdot \tan {{g}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 8, 12)
+%@ g = chon(30, 60)
+Tam giác $PQR$ vuông tại $P$ có $PR={{a}}, \widehat{Q}={{g}}^\circ$. Hệ thức nào tính đúng $PQ$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2.8,0){Q}
+\tkzDefPoint(0,2.1){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\choice{\True $PQ={{a}}\cdot \cot {{g}}^\circ$}{$PQ={{a}}\cdot \tan {{g}}^\circ$ \sai{Đối với góc $Q$, cạnh $PQ$ là cạnh kề.}}
+\loigiai{Đối với góc $Q$, cạnh $PQ$ là cạnh kề. $PQ={{a}}\cdot \cot {{g}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 9, 12)
+%@ g = chon(30, 60)
+Tam giác $STU$ vuông tại $S$ có $ST={{a}}, \widehat{U}={{g}}^\circ$. Điền biểu thức tính $SU$. \dien{$SU={{a}}\cdot \cot {{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.8,0){T}
+\tkzDefPoint(0,2.1){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\thenhieu{$SU={{a}}\cdot \tan {{g}}^\circ$}
+\loigiai{Đối với góc $U$, cạnh $SU$ là cạnh kề. $SU={{a}}\cdot \cot {{g}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác $XYZ$ vuông tại $X$. Hệ thức nào tính đúng $XY$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.8,0){Y}
+\tkzDefPoint(0,2.1){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[left](X,Z){$8$}
+\end{tikzpicture}
+\choice{\True $XY=8\cdot \tan Z$}{$XY=8\cdot \cot Z$ \sai{Đối với góc $Z$, cạnh $XY$ là cạnh đối.}}
+\loigiai{Đối với góc $Z$, cạnh $XY$ là cạnh đối. $XY=8\cdot \tan Z$.}
+\end{ex}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}=30^\circ$. Chạm vào dòng viết sai hệ thức tính $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$3$}
+\end{tikzpicture}
+\dong{$AC=3\cdot \tan 30^\circ$}
+\dongsai{$AC=3\cdot \tan 60^\circ$}{Xác định cạnh đối của góc $B$ trước khi dùng $\tan 30^\circ$.}
+\dong{$AC=3\cdot \cot 60^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $AC=3\cdot \tan 30^\circ$ cũng bằng $3\cdot \cot 60^\circ$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$ có $\widehat{N}=60^\circ$. Chạm vào dòng viết sai hệ thức tính $MN$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.73,0){N}
+\tkzDefPoint(0,3){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[left](M,P){$4$}
+\end{tikzpicture}
+\dong{$MN=4\cdot \cot 60^\circ$}
+\dongsai{$MN=4\cdot \cot 30^\circ$}{Xác định cạnh kề của góc $N$ trước khi dùng $\cot 60^\circ$.}
+\dong{$MN=4\cdot \tan 30^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $MN=4\cdot \cot 60^\circ$ cũng bằng $4\cdot \tan 30^\circ$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Tam giác $DEF$ vuông tại $D$ có $DE={{2*a}}, \widehat{E}=60^\circ$. Chạm vào dòng viết sai hệ thức tính $DF$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(1.73,0){E}
+\tkzDefPoint(0,3){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\dong{$DF={{2*a}}\cdot \tan 60^\circ$}
+\dongsai{$DF={{2*a}}\cdot \tan 30^\circ$}{Xác định cạnh đối của góc $E$ trước khi dùng $\tan 60^\circ$.}
+\dong{$DF={{2*a}}\cdot \cot 30^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $DF={{2*a}}\cdot \tan 60^\circ$ cũng bằng ${{2*a}}\cdot \cot 30^\circ$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Tam giác $HIK$ vuông tại $H$ có $HK={{2*a}}, \widehat{K}=30^\circ$. Chạm vào dòng viết sai hệ thức tính $HI$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.73,0){I}
+\tkzDefPoint(0,3){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\dong{$HI={{2*a}}\cdot \tan 30^\circ$}
+\dongsai{$HI={{2*a}}\cdot \tan 60^\circ$}{Xác định cạnh đối của góc $K$ trước khi dùng $\tan 30^\circ$.}
+\dong{$HI={{2*a}}\cdot \cot 60^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $HI={{2*a}}\cdot \tan 30^\circ$ cũng bằng ${{2*a}}\cdot \cot 60^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 6)
+Tam giác $PQR$ vuông tại $P$ có $PQ={{2*a}}, \widehat{R}=60^\circ$. Sửa hệ thức sai $PR={{2*a}}\cdot \cot 30^\circ$. \dien{$PR={{2*a}}\cdot \cot 60^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(3,0){Q}
+\tkzDefPoint(0,1.73){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{$PR={{2*a}}\cdot \tan 60^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $PR={{2*a}}\cdot \cot 60^\circ$ cũng bằng ${{2*a}}\cdot \tan 30^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 5, 6)
+Tam giác $STU$ vuông tại $S$ có $SU={{2*a}}, \widehat{T}=30^\circ$. Chạm vào dòng viết sai hệ thức tính $ST$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(3,0){T}
+\tkzDefPoint(0,1.73){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\dong{$ST={{2*a}}\cdot \cot 30^\circ$}
+\dongsai{$ST={{2*a}}\cdot \cot 60^\circ$}{Xác định cạnh kề của góc $T$ trước khi dùng $\cot 30^\circ$.}
+\dong{$ST={{2*a}}\cdot \tan 60^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $ST={{2*a}}\cdot \cot 30^\circ$ cũng bằng ${{2*a}}\cdot \tan 60^\circ$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+Tam giác $XYZ$ vuông tại $X$ có $\widehat{Y}=60^\circ$. Chạm vào dòng viết sai hệ thức tính $XZ$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(1.73,0){Y}
+\tkzDefPoint(0,3){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[below](X,Y){$6$}
+\end{tikzpicture}
+\dong{$XZ=6\cdot \tan 60^\circ$}
+\dongsai{$XZ=6\cdot \tan 30^\circ$}{Xác định cạnh đối của góc $Y$ trước khi dùng $\tan 60^\circ$.}
+\dong{$XZ=6\cdot \cot 30^\circ$}
+\loigiai{Hai góc nhọn phụ nhau, nên $XZ=6\cdot \tan 60^\circ$ cũng bằng $6\cdot \cot 30^\circ$.}
+\end{exloi}
+
+\mannho{Tính}
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$ có $\tan B=\dfrac{3}{4}$. Tính $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Nhân cạnh kề với tỉ số lượng giác đã cho.}
+\loigiai{$AC=AB\cdot \tan B=4\cdot\dfrac{3}{4}=3$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $MNP$ vuông tại $M$ có $\cot N=\dfrac{5}{12}$. Tính $MN$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.15,0){N}
+\tkzDefPoint(0,2.76){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[left](M,P){$12$}
+\end{tikzpicture}
+\shortans{5}
+\saithuong{12}{Nhân cạnh đối với tỉ số lượng giác đã cho.}
+\loigiai{$MN=MP\cdot \cot N=12\cdot\dfrac{5}{12}=5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Tam giác $DEF$ vuông tại $D$ có $DE={{2*a}}, \widehat{F}=45^\circ$. Tính $DF$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.2,0){E}
+\tkzDefPoint(0,2.2){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Nhân độ dài đã biết với $\cot 45^\circ$.}
+\loigiai{$DF={{2*a}}\cdot \cot 45^\circ={{2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4, 5)
+Tam giác $HIK$ vuông tại $H$ có $HK={{2*a}}, \widehat{K}=45^\circ$. Tính $HI$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.2,0){I}
+\tkzDefPoint(0,2.2){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Nhân độ dài đã biết với $\tan 45^\circ$.}
+\loigiai{$HI={{2*a}}\cdot \tan 45^\circ={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Tam giác $PQR$ vuông tại $P$ có $PR={{2*a}}, \widehat{Q}=45^\circ$. Tính $PQ$. \dien{${{2*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2.2,0){Q}
+\tkzDefPoint(0,2.2){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{${{a}}$}
+\loigiai{$PQ={{2*a}}\cdot \cot 45^\circ={{2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 6, 7)
+Tam giác $STU$ vuông tại $S$ có $ST={{2*a}}, \widehat{T}=45^\circ$. Tính $SU$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.2,0){T}
+\tkzDefPoint(0,2.2){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Nhân độ dài đã biết với $\tan 45^\circ$.}
+\loigiai{$SU={{2*a}}\cdot \tan 45^\circ={{2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $XYZ$ vuông tại $X$ có $\widehat{Z}=45^\circ$. Tính $XY$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.2,0){Y}
+\tkzDefPoint(0,2.2){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[left](X,Z){$8$}
+\end{tikzpicture}
+\shortans{8}
+\saithuong{4}{Nhân độ dài đã biết với $\tan 45^\circ$.}
+\loigiai{$XY=8\cdot \tan 45^\circ=8$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải tam giác vuông}
+\muctieu{Nhận biết dữ kiện, tìm một góc nhọn hoặc một cạnh chưa biết trong tam giác vuông.}
+\yccd{Tính được cạnh hoặc góc chưa biết trong tam giác vuông khi có đủ dữ kiện.}
+\kinang{k9-b12:3}
+
+\mannho{Biết gì, tìm gì}
+\begin{expl}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$BC=5, \widehat{B}=30^\circ$}{$AB=5, AC=6$}
+\nhom{Chưa đủ dữ kiện}{$\widehat{B}=30^\circ, \widehat{C}=60^\circ$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.1,0){N}
+\tkzDefPoint(0,2.8){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$MN=5, \widehat{P}=30^\circ$}
+\nhom{Chưa đủ dữ kiện}{$\widehat{N}=30^\circ$}{$NP=5$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 4, 5)
+%@ g = chon(30, 45, 60)
+Tam giác $DEF$ vuông tại $D$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.8,0){E}
+\tkzDefPoint(0,2.3){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$EF={{a}}, \widehat{E}={{g}}^\circ$}
+\nhom{Chưa đủ dữ kiện}{$\widehat{E}={{g}}^\circ, \widehat{F}={{90-g}}^\circ$}{$DF={{a}}$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4, 5, 6)
+%@ g = chon(30, 45, 60)
+Tam giác $HIK$ vuông tại $H$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.7,0){I}
+\tkzDefPoint(0,2.1){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$HI={{a}}, HK={{a+1}}$}{$HI={{a}}, \widehat{K}={{g}}^\circ$}
+\nhom{Chưa đủ dữ kiện}{$IK={{a}}$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(5, 6, 7)
+%@ g = chon(30, 45, 60)
+Tam giác $PQR$ vuông tại $P$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2.5,0){Q}
+\tkzDefPoint(0,2.3){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$PQ={{a}}, \widehat{R}={{g}}^\circ$}
+\nhom{Chưa đủ dữ kiện}{$\widehat{Q}={{g}}^\circ, \widehat{R}={{90-g}}^\circ$}{$\widehat{Q}={{g}}^\circ$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4, 6, 7)
+%@ g = chon(30, 45, 60)
+Tam giác $STU$ vuông tại $S$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.8,0){T}
+\tkzDefPoint(0,2.1){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$TU={{a}}, \widehat{T}={{g}}^\circ$}{$ST={{a}}, SU={{a+1}}$}
+\nhom{Chưa đủ dữ kiện}{$SU={{a}}$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Tam giác $XYZ$ vuông tại $X$. Xếp từng thẻ theo việc có đủ dữ kiện để giải tam giác vuông hay chưa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.4,0){Y}
+\tkzDefPoint(0,2.6){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$XY=5, \widehat{Z}=30^\circ$}{$XY=5, XZ=6$}
+\nhom{Chưa đủ dữ kiện}{$\widehat{Y}=30^\circ, \widehat{Z}=60^\circ$}
+\loigiai{Biết hai cạnh, hoặc một cạnh và một góc nhọn, thì đủ dữ kiện. Chỉ biết hai góc nhọn, hoặc chỉ biết một cạnh, thì chưa giải được tam giác vuông.}
+\end{expl}
+
+\mannho{Góc còn lại}
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}=30^\circ$. Tính số đo góc $C$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{60}
+\saithuong{150}{Hai góc nhọn của tam giác vuông có tổng số đo bằng $90^\circ$.}
+\loigiai{$\widehat{C}=90^\circ-30^\circ=60^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tam giác $MNP$ vuông tại $M$ có $\widehat{P}=60^\circ$. Tính số đo góc $N$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3,0){N}
+\tkzDefPoint(0,1.73){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\shortans{30}
+\saithuong{120}{Hai góc nhọn của tam giác vuông có tổng số đo bằng $90^\circ$.}
+\loigiai{$\widehat{N}=90^\circ-60^\circ=30^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(30, 35, 40)
+Tam giác $DEF$ vuông tại $D$ có $\widehat{E}={{g}}^\circ$. Tính số đo góc $F$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.5,0){E}
+\tkzDefPoint(0,2.5){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{180-g}}}{Hai góc nhọn của tam giác vuông có tổng số đo bằng $90^\circ$.}
+\loigiai{$\widehat{F}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(50, 55, 60)
+Tam giác $HIK$ vuông tại $H$ có $\widehat{K}={{g}}^\circ$. Tính số đo góc $I$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.5,0){I}
+\tkzDefPoint(0,2.5){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{180-g}}}{Hai góc nhọn của tam giác vuông có tổng số đo bằng $90^\circ$.}
+\loigiai{$\widehat{I}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(30, 35, 40)
+Tam giác $PQR$ vuông tại $P$ có $\widehat{Q}={{g}}^\circ$. Tính số đo góc $R$. \dien{${{90-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2.5,0){Q}
+\tkzDefPoint(0,2.5){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{${{g}}^\circ$}
+\loigiai{$\widehat{R}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(30, 50, 60)
+Tam giác $STU$ vuông tại $S$ có $\widehat{U}={{g}}^\circ$. Tính số đo góc $T$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(2.5,0){T}
+\tkzDefPoint(0,2.5){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{180-g}}}{Hai góc nhọn của tam giác vuông có tổng số đo bằng $90^\circ$.}
+\loigiai{$\widehat{T}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tam giác $XYZ$ vuông tại $X$ có $\widehat{Z}=45^\circ$. Tính số đo góc $Y$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.2,0){Y}
+\tkzDefPoint(0,2.2){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\end{tikzpicture}
+\shortans{45}
+\saithuong{135}{Hai góc nhọn của tam giác vuông có tổng số đo bằng $90^\circ$.}
+\loigiai{$\widehat{Y}=90^\circ-45^\circ=45^\circ$.}
+\end{exfb}
+
+\mannho{Xếp các bước}
+\begin{exsx}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$ có $\widehat{B}=30^\circ$. Xếp ba bước tìm $AC$ theo góc $C$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$10$}
+\end{tikzpicture}
+\buoc{Tính $\widehat{C}=90^\circ-30^\circ=60^\circ$.}
+\buoc{Tính $AC=10\cdot \cos 60^\circ=5$.}
+\buoc{Kiểm tra $AC=5<10=BC$.}
+\loigiai{Tính góc $C$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Tam giác $MNP$ vuông tại $M$ có $\widehat{N}=60^\circ$. Xếp ba bước tìm $MN$ theo góc $P$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.73,0){N}
+\tkzDefPoint(0,3){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelSegment[above right](N,P){$8$}
+\end{tikzpicture}
+\buoc{Tính $\widehat{P}=90^\circ-60^\circ=30^\circ$.}
+\buoc{Tính $MN=8\cdot \sin 30^\circ=4$.}
+\buoc{Kiểm tra $MN=4<8=NP$.}
+\loigiai{Tính góc $P$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Tam giác $DEF$ vuông tại $D$ có $EF={{2*a}}, \widehat{F}=30^\circ$. Xếp ba bước tìm $DE$ theo góc $E$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(1.73,0){E}
+\tkzDefPoint(0,3){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\buoc{Tính $\widehat{E}=90^\circ-30^\circ=60^\circ$.}
+\buoc{Tính $DE={{2*a}}\cdot \cos 60^\circ={{a}}$.}
+\buoc{Kiểm tra $DE={{a}}<{{2*a}}=EF$.}
+\loigiai{Tính góc $E$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(3, 4, 6)
+Tam giác $HIK$ vuông tại $H$ có $IK={{2*a}}, \widehat{K}=60^\circ$. Xếp ba bước tìm $HK$ theo góc $I$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3,0){I}
+\tkzDefPoint(0,1.73){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\buoc{Tính $\widehat{I}=90^\circ-60^\circ=30^\circ$.}
+\buoc{Tính $HK={{2*a}}\cdot \sin 30^\circ={{a}}$.}
+\buoc{Kiểm tra $HK={{a}}<{{2*a}}=IK$.}
+\loigiai{Tính góc $I$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Tam giác $PQR$ vuông tại $P$ có $QR={{2*a}}, \widehat{Q}=30^\circ$. Xếp ba bước tìm $PR$ theo góc $R$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(3,0){Q}
+\tkzDefPoint(0,1.73){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.18](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\buoc{Tính $\widehat{R}=90^\circ-30^\circ=60^\circ$.}
+\buoc{Tính $PR={{2*a}}\cdot \cos 60^\circ={{a}}$.}
+\buoc{Kiểm tra $PR={{a}}<{{2*a}}=QR$.}
+\loigiai{Tính góc $R$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Tam giác $STU$ vuông tại $S$ có $TU={{2*a}}, \widehat{T}=60^\circ$. Xếp ba bước tìm $ST$ theo góc $U$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(1.73,0){T}
+\tkzDefPoint(0,3){U}
+\tkzDrawPolygon(S,T,U)
+\tkzMarkRightAngle[size=.18](T,S,U)
+\tkzLabelPoints[below left](S)
+\tkzLabelPoints[below right](T)
+\tkzLabelPoints[above](U)
+\end{tikzpicture}
+\buoc{Tính $\widehat{U}=90^\circ-60^\circ=30^\circ$.}
+\buoc{Tính $ST={{2*a}}\cdot \sin 30^\circ={{a}}$.}
+\buoc{Kiểm tra $ST={{a}}<{{2*a}}=TU$.}
+\loigiai{Tính góc $U$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Tam giác $XYZ$ vuông tại $X$ có $\widehat{Z}=30^\circ$. Xếp ba bước tìm $XY$ theo góc $Y$ rồi kiểm tra kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(1.73,0){Y}
+\tkzDefPoint(0,3){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.18](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelSegment[above right](Y,Z){$14$}
+\end{tikzpicture}
+\buoc{Tính $\widehat{Y}=90^\circ-30^\circ=60^\circ$.}
+\buoc{Tính $XY=14\cdot \cos 60^\circ=7$.}
+\buoc{Kiểm tra $XY=7<14=YZ$.}
+\loigiai{Tính góc $Y$ trước để thay vào hệ thức. Kết quả cần nhỏ hơn cạnh huyền.}
+\end{exsx}
+
+\mannho{Giải trọn}
+\begin{exfbs}
+\muc{3}
+%@ a = chon(3, 5, 7)
+Tam giác $ABC$ vuông tại $A$ có $BC={{a}}, \widehat{B}=30^\circ$. Tính $AB$ theo mẫu $\dfrac{\square\cdot \sqrt{3}}{\square}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\oso{Hệ số của $\sqrt{3}$}{{{a}}}
+\oso{Mẫu số}{2}
+\loigiai{$AB=BC\cdot \cos B={{a}}\cdot \dfrac{\sqrt{3}}{2}=\dfrac{{{a}}\cdot \sqrt{3}}{2}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(5, 7, 9)
+Tam giác $MNP$ vuông tại $M$ có $NP={{a}}, \widehat{N}=60^\circ$. Tính $MP$ theo mẫu $\dfrac{\square\cdot \sqrt{3}}{\square}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.73,0){N}
+\tkzDefPoint(0,3){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.18](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\oso{Hệ số của $\sqrt{3}$}{{{a}}}
+\oso{Mẫu số}{2}
+\loigiai{$MP=NP\cdot \sin N={{a}}\cdot \dfrac{\sqrt{3}}{2}=\dfrac{{{a}}\cdot \sqrt{3}}{2}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3, 7, 9)
+Tam giác $DEF$ vuông tại $D$ có $EF={{a}}, \widehat{F}=60^\circ$. Tính $DE$. \dien{$\dfrac{{{a}}\cdot \sqrt{3}}{2}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(3,0){E}
+\tkzDefPoint(0,1.73){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.18](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{$\dfrac{{{a}}}{2}$}
+\loigiai{$DE=EF\cdot \sin F={{a}}\cdot \dfrac{\sqrt{3}}{2}=\dfrac{{{a}}\cdot \sqrt{3}}{2}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(3, 5, 7)
+Tam giác $HIK$ vuông tại $H$ có $IK={{a}}, \widehat{K}=45^\circ$. Tính $HK$ theo mẫu $\dfrac{\square\cdot \sqrt{2}}{\square}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.2,0){I}
+\tkzDefPoint(0,2.2){K}
+\tkzDrawPolygon(H,I,K)
+\tkzMarkRightAngle[size=.18](I,H,K)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\oso{Hệ số của $\sqrt{2}$}{{{a}}}
+\oso{Mẫu số}{2}
+\loigiai{$HK=IK\cdot \cos K={{a}}\cdot \dfrac{\sqrt{2}}{2}=\dfrac{{{a}}\cdot \sqrt{2}}{2}$.}
+\end{exfbs}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đo chiều cao, khoảng cách}
+\muctieu{Nhận biết góc nâng, góc hạ và dùng tam giác vuông để tìm chiều cao, khoảng cách.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hệ thức giữa cạnh và góc trong tam giác vuông.}
+\kinang{k9-b12:4}
+
+\mannho{Góc nâng, góc hạ}
+\begin{exmatch}
+\muc{1}
+Tia $OH$ nằm ngang. Nối mỗi góc với tên gọi đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,1.27){T}
+\tkzDefPoint(2.2,-2.20){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{$\widehat{HOT}$}{góc nâng từ $O$ đến $T$}
+\pair{$\widehat{HOC}$}{góc hạ từ $O$ xuống $C$}
+\loigiai{Tia $OT$ hướng lên từ phương ngang nên tạo góc nâng. Tia $OC$ hướng xuống nên tạo góc hạ.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Tia $OH$ nằm ngang. Nối số đo với tên góc.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,3.81){T}
+\tkzDefPoint(2.2,-1.27){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\tkzLabelAngle[pos=.8](H,O,T){$60^\circ$}
+\tkzLabelAngle[pos=1.03](C,O,H){$30^\circ$}
+\end{tikzpicture}
+\pair{$60^\circ$}{góc nâng từ $O$ đến $T$}
+\pair{$30^\circ$}{góc hạ từ $O$ xuống $C$}
+\loigiai{Tia $OT$ hướng lên từ phương ngang nên tạo góc nâng. Tia $OC$ hướng xuống nên tạo góc hạ.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ g = chon(30, 45)
+Tia $OH$ nằm ngang. Biết $\widehat{HOT}={{g}}^\circ$ và $\widehat{HOC}=60^\circ$. Nối số đo với tên góc.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,1.76){T}
+\tkzDefPoint(2.2,-3.81){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{${{g}}^\circ$}{góc nâng từ $O$ đến $T$}
+\pair{$60^\circ$}{góc hạ từ $O$ xuống $C$}
+\loigiai{Tia $OT$ hướng lên từ phương ngang nên tạo góc nâng. Tia $OC$ hướng xuống nên tạo góc hạ.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ g = chon(45, 60)
+Tia $OH$ nằm ngang. Biết $\widehat{HOT}={{g}}^\circ$ và $\widehat{HOC}=30^\circ$. Nối số đo với tên góc.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,1.76){T}
+\tkzDefPoint(2.2,-1.27){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{${{g}}^\circ$}{góc nâng từ $O$ đến $T$}
+\pair{$30^\circ$}{góc hạ từ $O$ xuống $C$}
+\loigiai{Tia $OT$ hướng lên từ phương ngang nên tạo góc nâng. Tia $OC$ hướng xuống nên tạo góc hạ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ h = chon(45, 60)
+Tia $OH$ nằm ngang. Biết $\widehat{HOT}=30^\circ$ và $\widehat{HOC}={{h}}^\circ$. Góc hạ từ $O$ xuống $C$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,1.27){T}
+\tkzDefPoint(2.2,-1.76){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\choice{\True ${{h}}^\circ$}{$30^\circ$ \sai{$\widehat{HOT}$ tạo bởi tia nhìn lên $OT$, đó là góc nâng.}}
+\loigiai{Tia $OC$ hướng xuống dưới phương ngang $OH$, nên $\widehat{HOC}={{h}}^\circ$ là góc hạ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ h = chon(30, 45)
+Tia $OH$ nằm ngang. Biết $\widehat{HOT}=60^\circ$ và $\widehat{HOC}={{h}}^\circ$. Góc nâng từ $O$ đến $T$ bằng \dien{$60^\circ$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,3.81){T}
+\tkzDefPoint(2.2,-1.76){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\thenhieu{${{h}}^\circ$}
+\loigiai{Tia $OT$ hướng lên trên phương ngang $OH$, nên $\widehat{HOT}=60^\circ$ là góc nâng.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Tia $OH$ nằm ngang. Nối số đo với tên góc.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.2,0){H}
+\tkzDefPoint(2.2,2.20){T}
+\tkzDefPoint(2.2,-3.81){C}
+\tkzDrawSegment(O,T)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(T,C)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.14](O,H,T)
+\tkzMarkAngle[size=.39](H,O,T)
+\tkzMarkAngle[size=.62](C,O,H)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[below](C)
+\tkzLabelAngle[pos=.8](H,O,T){$45^\circ$}
+\tkzLabelAngle[pos=1.03](C,O,H){$60^\circ$}
+\end{tikzpicture}
+\pair{$45^\circ$}{góc nâng từ $O$ đến $T$}
+\pair{$60^\circ$}{góc hạ từ $O$ xuống $C$}
+\loigiai{Tia $OT$ hướng lên từ phương ngang nên tạo góc nâng. Tia $OC$ hướng xuống nên tạo góc hạ.}
+\end{exmatch}
+
+\mannho{Chọn phép tính}
+\begin{ex}
+\muc{1}
+Đoạn $AC$ biểu diễn cây thẳng đứng. Góc $B$ bằng $45^\circ$. Chọn phép tính tìm chiều cao của cây (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$10\,\mathrm{m}$}
+\end{tikzpicture}
+\choice{\True $10\cdot \tan 45^\circ$}{$10\cdot \sin 45^\circ$ \sai{Xác định $AC$ và $AB$ là cạnh nào đối với góc $B$.}}
+\loigiai{$AC=AB\cdot \tan B=10\cdot \tan 45^\circ$ (m).}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Đoạn $AC$ biểu diễn cột cờ thẳng đứng. Góc $B$ bằng $30^\circ$. Chọn phép tính tìm chiều cao của cột cờ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$8\,\mathrm{m}$}
+\end{tikzpicture}
+\choice{\True $8\cdot \sin 30^\circ$}{$8\cdot \cos 30^\circ$ \sai{Xác định $AC$ và $BC$ là cạnh nào đối với góc $B$.}}
+\loigiai{$AC=BC\cdot \sin B=8\cdot \sin 30^\circ$ (m).}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 6, 8)
+Đoạn $AC$ biểu diễn cột đèn thẳng đứng. Biết $AB={{a}}\,\mathrm{m}$. Góc $B$ bằng $45^\circ$. Điền phép tính tìm chiều cao của cột đèn (m). \dien{${{a}}\cdot \tan 45^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{a}}\cdot \sin 45^\circ$}
+\loigiai{$AC=AB\cdot \tan B={{a}}\cdot \tan 45^\circ$ (m).}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 8, 12)
+Đoạn $AC$ biểu diễn cột buồm thẳng đứng. Biết $BC={{a}}\,\mathrm{m}$. Góc $B$ bằng $30^\circ$. Chọn phép tính tìm chiều cao của cột buồm (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True ${{a}}\cdot \sin 30^\circ$}{${{a}}\cdot \cos 30^\circ$ \sai{Xác định $AC$ và $BC$ là cạnh nào đối với góc $B$.}}
+\loigiai{$AC=BC\cdot \sin B={{a}}\cdot \sin 30^\circ$ (m).}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(8, 10, 14)
+Đoạn $AC$ biểu diễn cột cờ thẳng đứng. Biết $BC={{a}}\,\mathrm{m}$. Góc $B$ bằng $60^\circ$. Chọn phép tính tìm khoảng cách ngang $AB$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.73,0){B}
+\tkzDefPoint(0,3){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True ${{a}}\cdot \cos 60^\circ$}{${{a}}\cdot \sin 60^\circ$ \sai{Xác định $AB$ và $BC$ là cạnh nào đối với góc $B$.}}
+\loigiai{$AB=BC\cdot \cos B={{a}}\cdot \cos 60^\circ$ (m).}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6, 8, 10)
+Đoạn $AC$ biểu diễn tháp thẳng đứng. Biết $AC={{a}}\,\mathrm{m}$. Góc $B$ bằng $45^\circ$. Điền phép tính tìm khoảng cách ngang $AB$ (m). \dien{${{a}}\cdot \cot 45^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{a}}\cdot \sin 45^\circ$}
+\loigiai{$AB=AC\cdot \cot B={{a}}\cdot \cot 45^\circ$ (m).}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Đoạn $AC$ biểu diễn cột đèn thẳng đứng. Góc $B$ bằng $30^\circ$. Chọn phép tính tìm chiều cao của cột đèn (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$6\,\mathrm{m}$}
+\end{tikzpicture}
+\choice{\True $6\cdot \sin 30^\circ$}{$6\cdot \cos 30^\circ$ \sai{Xác định $AC$ và $BC$ là cạnh nào đối với góc $B$.}}
+\loigiai{$AC=BC\cdot \sin B=6\cdot \sin 30^\circ$ (m).}
+\end{ex}
+
+\mannho{Cộng chiều cao mắt}
+\begin{exfb}
+\muc{2}
+Mắt ở $O$, đỉnh cột cờ ở $T$. Tính chiều cao $AT$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelSegment[left](B,O){$1{,}5\,\mathrm{m}$}
+\tkzLabelSegment[right](H,T){$4\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{5,5}
+\saithuong{4}{Cần cộng thêm chiều cao của mắt so với mặt đất.}
+\loigiai{$AT=HT+HA=4+1{,}5=5{,}5$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Mắt ở $O$, đỉnh cây ở $T$. Tính chiều cao $AT$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelSegment[left](B,O){$1{,}5\,\mathrm{m}$}
+\tkzLabelSegment[right](H,T){$6\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{7,5}
+\saithuong{6}{Cần cộng thêm chiều cao của mắt so với mặt đất.}
+\loigiai{$AT=HT+HA=6+1{,}5=7{,}5$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Mắt ở $O$, đỉnh cột đèn ở $T$. Biết $HT={{a}}\,\mathrm{m}$ và mắt cao $1{,}5\,\mathrm{m}$ so với mặt đất. Tính chiều cao $AT$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\shortans{{{a+1.5}}}
+\saithuong{{{a}}}{Cần cộng thêm chiều cao của mắt so với mặt đất.}
+\loigiai{$AT=HT+HA={{a}}+1{,}5={{a+1.5}}$ (m).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Mắt ở $O$, đỉnh biển báo ở $T$. Biết $HT={{a}}\,\mathrm{m}$ và mắt cao $1{,}2\,\mathrm{m}$ so với mặt đất. Tính chiều cao $AT$ (m). \dien{${{a+1.2}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\thenhieu{${{a}}$}
+\loigiai{$AT=HT+HA={{a}}+1{,}2={{a+1.2}}$ (m).}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Mắt ở $O$, đỉnh cây ở $T$. Biết $HT={{a}}\,\mathrm{m}$ và mắt cao $1{,}4\,\mathrm{m}$ so với mặt đất. Tính chiều cao $AT$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\shortans{{{a+1.4}}}
+\saithuong{{{a}}}{Cần cộng thêm chiều cao của mắt so với mặt đất.}
+\loigiai{$AT=HT+HA={{a}}+1{,}4={{a+1.4}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Mắt ở $O$, đỉnh tháp ở $T$. Biết $HT={{a}}\,\mathrm{m}$ và mắt cao $1{,}5\,\mathrm{m}$ so với mặt đất. Tính chiều cao $AT$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\shortans{{{a+1.5}}}
+\saithuong{{{a}}}{Cần cộng thêm chiều cao của mắt so với mặt đất.}
+\loigiai{$AT=HT+HA={{a}}+1{,}5={{a+1.5}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Mắt ở $O$, đỉnh cột đèn ở $T$. Tính chiều cao $AT$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){H}
+\tkzDefPoint(2.5,2.0){T}
+\tkzDefPoint(2.5,-.95){A}
+\tkzDefPoint(0,-.95){B}
+\tkzDrawSegment(T,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,O)
+\tkzDrawSegment(O,T)
+\tkzDrawSegment[dashed](O,H)
+\tkzMarkRightAngle[size=.15](O,H,T)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[right](H)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelSegment[left](B,O){$1{,}5\,\mathrm{m}$}
+\tkzLabelSegment[right](H,T){$2\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{3,5}
+\saithuong{2}{Cần cộng thêm chiều cao của mắt so với mặt đất.}
+\loigiai{$AT=HT+HA=2+1{,}5=3{,}5$ (m).}
+\end{exfb}
+
+\mannho{Hai vật cùng phía}
+\begin{ex}
+\muc{2}
+Hai xe đạp ở $P$, $Q$ cùng phía so với chân tháp $A$ trên một đường thẳng. Chọn phép tính $PQ$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\tkzLabelSegment[above](A,P){$3\,\mathrm{m}$}
+\tkzLabelSegment[below=7pt](A,Q){$9\,\mathrm{m}$}
+\end{tikzpicture}
+\choice{\True $9-3$}{$9+3$ \sai{Đoạn $AP$ nằm trong đoạn $AQ$.}}
+\loigiai{$PQ=AQ-AP=9-3$ (m).}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Hai xe đạp ở $P$, $Q$ cùng phía so với chân tháp $A$. Từ các góc hạ, người quan sát tính được $AP={{a}}\,\mathrm{m}$ và $AQ={{3*a}}\,\mathrm{m}$. Chọn phép tính khoảng cách giữa hai xe (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\choice{\True ${{3*a}}-{{a}}$}{${{3*a}}+{{a}}$ \sai{Đoạn $AP$ nằm trong đoạn $AQ$.}}
+\loigiai{$PQ=AQ-AP={{3*a}}-{{a}}$ (m).}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Hai xe máy ở $P$, $Q$ cùng phía so với chân tháp $A$ trên một đường thẳng. Biết $AP={{a}}\,\mathrm{m}$ và $AQ={{3*a}}\,\mathrm{m}$. Điền phép tính $PQ$ (m). \dien{${{3*a}}-{{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\thenhieu{${{3*a}}+{{a}}$}
+\loigiai{$PQ=AQ-AP={{3*a}}-{{a}}$ (m).}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 4, 5)
+Hai ô tô ở $P$, $Q$ cùng phía so với chân tháp $A$. Từ đỉnh $T$, góc hạ đến $Q$ là $30^\circ$. Biết $AT={{a}}\,\mathrm{m}$. Chọn phép tính khoảng cách ngang $AQ$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\choice{\True ${{a}}\cdot\cot 30^\circ$}{${{a}}\cdot\tan 30^\circ$ \sai{Đối với góc ở xe $Q$, cạnh cần tính là cạnh kề.}}
+\loigiai{Góc ở $Q$ bằng góc hạ từ $T$ vì $AQ$ song song với $TH$. Do đó $AQ=AT\cdot\cot 30^\circ={{a}}\cdot\cot 30^\circ$ (m).}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Hai xe đạp ở $P$, $Q$ cùng phía so với chân tháp $A$ trên một đường thẳng. Chọn phép tính $PQ$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\tkzLabelSegment[above](A,P){$4\,\mathrm{m}$}
+\tkzLabelSegment[below=7pt](A,Q){$12\,\mathrm{m}$}
+\end{tikzpicture}
+\choice{\True $12-4$}{$12+4$ \sai{Đoạn $AP$ nằm trong đoạn $AQ$.}}
+\loigiai{$PQ=AQ-AP=12-4$ (m).}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Hai xe máy ở $P$, $Q$ cùng phía so với chân tháp $A$ trên một đường thẳng. Biết $AP={{a}}\,\mathrm{m}$ và $AQ={{3*a}}\,\mathrm{m}$. Điền phép tính $PQ$ (m). \dien{${{3*a}}-{{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\thenhieu{${{3*a}}+{{a}}$}
+\loigiai{$PQ=AQ-AP={{3*a}}-{{a}}$ (m).}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 4, 6)
+Hai ô tô ở $P$, $Q$ cùng phía so với chân tháp $A$ trên một đường thẳng. Biết $AP={{a}}\,\mathrm{m}$ và $AQ={{3*a}}\,\mathrm{m}$. Chọn phép tính $PQ$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,2.2){T}
+\tkzDefPoint(1.27,0){P}
+\tkzDefPoint(3.81,0){Q}
+\tkzDefPoint(3.4,2.2){H}
+\tkzDrawSegment(A,T)
+\tkzDrawSegment(T,P)
+\tkzDrawSegment(T,Q)
+\tkzDrawSegment(A,Q)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzMarkAngle[size=.49](Q,T,H)
+\tkzMarkAngle[size=.79](P,T,H)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above left](T)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\choice{\True ${{3*a}}-{{a}}$}{${{3*a}}+{{a}}$ \sai{Đoạn $AP$ nằm trong đoạn $AQ$.}}
+\loigiai{$PQ=AQ-AP={{3*a}}-{{a}}$ (m).}
+\end{ex}
+
+\mannho{Cây gãy, thang dựa}
+\begin{exfb}
+\muc{2}
+Cây gãy tại $C$, ngọn chạm đất tại $B$. Thân cây gãy tạo với mặt đất góc $45^\circ$. Tính chiều cao phần gốc còn đứng (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{8}{Dùng $\tan 45^\circ$ để tính $AC$ theo $AB$.}
+\loigiai{$AC=AB\cdot \tan 45^\circ=4$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Thang $BC$ tựa vào tường. Thang tạo với mặt đất góc $60^\circ$. Tính khoảng cách từ chân thang đến tường (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.73,0){B}
+\tkzDefPoint(0,3){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$4\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Dùng $\cos 60^\circ$ để tính $AB$ theo $BC$.}
+\loigiai{$AB=BC\cdot \cos 60^\circ=2$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Cây gãy tại $C$, ngọn chạm đất tại $B$. Phần gốc $AC$ còn đứng cao ${{a}}\,\mathrm{m}$. Góc $B$ bằng $45^\circ$. Tính khoảng cách $AB$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Dùng $\cot 45^\circ$ để tính $AB$ theo $AC$.}
+\loigiai{$AB=AC\cdot \cot 45^\circ={{a}}$ (m).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Thang $BC$ tựa vào tường, dài ${{2*a}}\,\mathrm{m}$. Góc giữa thang và mặt đất là $30^\circ$. Tính độ cao $AC$ (m). \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{$AC=BC\cdot \sin 30^\circ={{a}}$ (m).}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Cây gãy tại $C$, ngọn chạm đất tại $B$, cách gốc $A$ ${{a}}\,\mathrm{m}$. Thân cây gãy tạo với mặt đất góc $45^\circ$. Tính chiều cao phần gốc còn đứng (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Dùng $\tan 45^\circ$ để tính $AC$ theo $AB$.}
+\loigiai{$AC=AB\cdot \tan 45^\circ={{a}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Thang $BC$ tựa vào tường, dài ${{2*a}}\,\mathrm{m}$. Thang tạo với mặt đất góc $60^\circ$. Tính khoảng cách từ chân thang đến tường (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.73,0){B}
+\tkzDefPoint(0,3){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Dùng $\cos 60^\circ$ để tính $AB$ theo $BC$.}
+\loigiai{$AB=BC\cdot \cos 60^\circ={{a}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Thang $BC$ tựa vào tường. Góc giữa thang và mặt đất là $30^\circ$. Tính độ cao $AC$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[above right](B,C){$10\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Dùng $\sin 30^\circ$ để tính $AC$ theo $BC$.}
+\loigiai{$AC=BC\cdot \sin 30^\circ=5$ (m).}
+\end{exfb}
+
+\mannho{Bài thực tế}
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Thang $BC$ tựa vào tường, dài ${{2*a}}\,\mathrm{m}$. Thang tạo với mặt đất góc $60^\circ$. Tính khoảng cách từ chân thang đến tường (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.73,0){B}
+\tkzDefPoint(0,3){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Dùng $\cos 60^\circ$ để tính $AB$ theo $BC$.}
+\loigiai{$AB=BC\cdot \cos 60^\circ={{a}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 4, 5)
+Dốc $BC$ dài ${{2*a}}\,\mathrm{m}$ và nghiêng $30^\circ$ so với phương ngang. Tính độ cao $AC$ (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.73){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Dùng $\sin 30^\circ$ để tính $AC$ theo $BC$.}
+\loigiai{$AC=BC\cdot \sin 30^\circ={{a}}$ (m).}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3, 4, 5)
+Dây $BC$ dài ${{2*a}}\,\mathrm{m}$ căng từ đỉnh cột xuống đất và tạo góc $60^\circ$ với mặt đất. Tính khoảng cách $AB$ từ điểm buộc dây dưới đất đến chân cột (m). \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.73,0){B}
+\tkzDefPoint(0,3){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{$AB=BC\cdot \cos 60^\circ={{a}}$ (m).}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 6, 8)
+Bóng bay $C$ ở ngay phía trên điểm $A$ trên mặt đất. Từ $B$ cách $A$ ${{a}}\,\mathrm{m}$ theo phương ngang, góc nâng đến bóng là $45^\circ$. Tính độ cao của bóng (m).
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.18](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Dùng $\tan 45^\circ$ để tính $AC$ theo $AB$.}
+\loigiai{$AC=AB\cdot \tan 45^\circ={{a}}$ (m).}
+\end{exfb}
+
+\end{tram}
