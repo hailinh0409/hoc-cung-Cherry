@@ -49,6 +49,7 @@ Thầy giao 11/12/2026: trước khi soạn hàng loạt, đề xuất cho mỗi
 - Đối chiếu đề HK1 Toán 9 (TN, Đ/S 4 ý, trả lời ngắn, tự luận) và đề vào 10 Hà Nội 2026. Đề 80% tự luận, nên **chỉ lấy bước kĩ năng** hay gặp, chuyển thành câu ngắn một bước. Không luyện trình bày tự luận: đã có mục Luyện tập riêng.
 - Thêm trạm k9-b9 T4 "Rút gọn biểu thức chứa căn có biến" (dạng cho A, B có trong hầu hết đề).
 - Dạng tìm x nguyên để P nguyên, bất phương trình chứa căn, bài tối ưu: để Thi đấu / rương.
+- 11/12 đọc thêm 6 đề HK1 Toán 9 2025–2026 trong kho Drive của thầy (`H:\My Drive\5. Tài liệu\THCS\Lớp 9\de-hk1-toan-9`, ~100 đề): Ngô Sĩ Liên, Trưng Vương (HN), Sở Bắc Ninh, Sở Hưng Yên, NTMK (Đà Nẵng), Chu Văn An (HCM). Đề mới có Đ/S 4 ý và trả lời ngắn (Hưng Yên): hợp với rương / Ôn chủ đề.
 
 ## Cách đọc file khối
 
