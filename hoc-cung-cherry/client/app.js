@@ -1623,13 +1623,16 @@ function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k
     const {raw,...q2}=q;P.saved[(q.key||'q')+'-'+Date.now().toString(36)]={k:q.key,title:q.title||(G.t&&G.t.title)||'',q:q2,at:new Date().toISOString()};toast(`${bookmark(true)}<span>Đã lưu câu hỏi và lời giải vào <b>Làm lại câu sai › Đã lưu</b></span>`)}
   save();syncMine();if(btn)btn.innerHTML=bookmark(isSaved(q))+(btn.dataset.lbl?' '+(isSaved(q)?'Đã lưu':'Lưu câu này'):'')}
 // Hình trong đề tự co giãn theo chỗ trống còn lại của màn (thầy chốt 10/12/2026): rộng tới hết cột đề, cao tới hết phần màn còn trống (ít nhất 30% màn), không phóng quá 3 lần cỡ gốc. Dùng chung Trạm, Ôn tập, Thi đấu.
-function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');if(!sm||!G||G.done||!st.clientHeight)return;const ims=[...sm.querySelectorAll('img.fig')].filter(i=>i.naturalWidth);if(!ims.length)return;
+function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');if(!sm||!G||G.done||!st.clientHeight)return;const fw=c.querySelector('.cbfig')||sm,ims=[...c.querySelectorAll('img.fig')].filter(i=>i.naturalWidth);if(!ims.length)return;
   // hình từng bước: các khung chồng lên nhau trong một ô (.hb-pic), tính là một hình
   const U=new Map;ims.forEach(i=>{const k=i.closest('.hb-pic')||i;U.has(k)||U.set(k,[]);U.get(k).push(i)});
   const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,used=c.offsetHeight+n(cc.marginTop)+n(cc.marginBottom)-[...U.values()].reduce((s,a)=>s+Math.max(...a.map(i=>i.offsetHeight)),0);
   const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/U.size;
-  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(sm.clientWidth-hb,w*3,(room-(hb?26:0))*w/h)))+'px'}))}
-function qFitAll(){qFit();$$('#qc .stem img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
+  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(fw.clientWidth-hb,w*3,(room-(hb?26:0))*w/h)))+'px'}))}
+// trạm luyện bóng chat: đưa hình trong đề ra ngoài bóng (.cbfig), bỏ dòng trống còn lại ở đầu/cuối câu lệnh
+function cbTach(){const fg=$('#qc .cbfig'),sm=$('#qc .stem');sm.querySelectorAll('.hb,img.fig,.figmiss').forEach(e=>{if(!e.parentNode.closest('.hb'))fg.appendChild(e)});
+  sm.querySelectorAll('br').forEach(b=>{if(!b.nextSibling||!b.previousSibling||b.nextSibling.nodeName==='BR')b.replaceWith()});if(!fg.children.length)fg.replaceWith()}
+function qFitAll(){qFit();$$('#qc img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
 addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
 function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
   const reviewTopic=G.mode==='man'?G.t:['so','one'].includes(G.mode)?TOPICS.find(t=>t.id===q.tid):null;
@@ -1638,9 +1641,12 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,MN=G.mode==='man',saveBtn=RK||MN?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
   // trạm kĩ năng (MN): bỏ ô câu hỏi và nhãn loại câu; lưu câu chỉ có trên phiếu sau khi chọn đáp án ("Lưu câu này") (thầy chốt 10/12/2026)
+  // Bản thử chỉ giáo viên (thầy chốt 10/12/2026): trạm luyện như màn theo bước: Cherry + bóng chat cố định phía trên, trong bóng chỉ câu lệnh,
+  // hình đặt ngoài bóng, trọn bề ngang (.cbtalk, .cbfig ở client/tram.css)
+  const BC=MN&&G.luyen&&GV();$('#play').classList.toggle('bong',!!BC);
   let h=`<div class="card${G.twin?' twin':''}${MN?' tron':''}" id="qc"><div class="ctop">${MN&&!G.twin?'':`<span class="tag">${G.twin?'Câu tương tự':TYPE[q.type]}</span>`}${G.mode!=='man'?`<span class="tag tt">${esc(q.title)}</span>`:''}${G.mode==='so'&&q._of&&q.key!==q._of?'<span class="tag tt">Câu mới cùng bài</span>':''}${RK&&q._lai?`<span class="tag tt lai">${q._lai===2?'Câu tương tự câu đã sai':'Làm lại'}</span>`:''}${RK&&q._lap?'<span class="tag tt">Ôn, chỉ tính XP</span>':''}
     ${nh?`<button class="hintbtn" id="hintB">Gợi ý (${nh})${G.mode==='man'?' · −30 điểm':''}</button>`:''}${GV()&&q.tid?`<button class="savebtn" id="editB" aria-label="Sửa câu này">✎</button>`:''}${saveBtn}</div>
-    <div class="stem">${tex(noiCT(q.stem))}</div><div class="hints" id="hintsBox" style="display:none"></div>`;
+    ${BC?`<div class="cbtalk"><img class="cbface" src="${CHERRY_IMG[['suy-nghi','chi-tay','hoi-hop','y-tuong'][G.k%4]]}" alt=""><div class="cbub">`:''}<div class="stem">${tex(noiCT(q.stem))}</div>${BC?'</div></div><div class="cbfig"></div>':''}<div class="hints" id="hintsBox" style="display:none"></div>`;
   if(q.type==='ex'){G.opts=SV?SV.opts:shuffle(q.opts);h+=`<div class="opts">${G.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="animation-delay:${.08*i+.1}s"><span class="k">${'ABCDEF'[i]}</span><span class="ot">${tex(o.t)}</span></button>`).join('')}</div>`}
   if(q.type==='extf'){G.tf=SV?SV.tf:q.items.map(()=>null);h+=`<div class="tf">${q.items.map((it,i)=>`<div class="tfrow" style="animation-delay:${.07*i}s"><div class="lbl"><b>${'abcdef'[i]})</b> ${tex(it.t)}</div><div class="tfb"><button class="t" data-i="${i}" data-v="1">Đ</button><button class="f" data-i="${i}" data-v="0">S</button></div></div>`).join('')}</div>`}
   if(q.type==='exfb'){G.typed=SV&&SV.typed||'';h+=`<div class="ansbox" id="ab">${esc(G.typed)}</div>`}
@@ -1649,7 +1655,8 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
      <div class="mcol">${G.R.map((x,j)=>`<button class="mi" data-s="R" data-j="${j}" style="animation-delay:${.07*j+.1}s"><span class="tx">${tex(x.t)}</span></button>`).join('')}</div></div>
      <div class="hint">Chạm một ô bên trái, rồi chạm ô bên phải để nối; cặp đã nối cùng màu. Chạm lại để bỏ nối.</div>`}
   if(isQ2(q))h+=`<div id="q2a"></div>`;
-  st.innerHTML=h+'</div>';st._ts=typeset(st);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
+  st.innerHTML=h+'</div>';if(BC)cbTach();
+  st._ts=typeset(st);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
   $('#editB')&&($('#editB').onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const bs=qBlocks(t.raw),b=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong chủ đề (có thể đã được sửa).');editQ(t,b)});
   $('#saveB')&&($('#saveB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)});
   if(nh)$('#hintB').onclick=()=>{if(G.done)return;sfx.tap();G.hu=Math.min(G.hu+1,nh);G.htot=(G.htot||0)+1;const box=$('#hintsBox');box.style.display='';

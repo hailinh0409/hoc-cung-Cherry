@@ -220,7 +220,9 @@ const DN={don:'ô',dung:'Điền đúng:',
 // Vẽ lại phần đề của câu điền thẻ (chỗ trống nằm ngay trong đề)
 function dnStem(q){const S=G.q2,st=$('#qc .stem'),mk=S.mark||{};if(!st)return;
   st.innerHTML=`<div class="dn-de">${dnHTML(q,k=>{const B=S.place[k]!=null?S.blocks.find(b=>b.id===S.place[k]):null;
-    return `<button class="dn-o ${B?'full':'empty'} ${mk[k]||''}${!G.done&&S.sel===k?' sel':''}" data-drop="${k}">${B?tex(B.t):'?'}</button>`})}</div>`}
+    return `<button class="dn-o ${B?'full':'empty'} ${mk[k]||''}${!G.done&&S.sel===k?' sel':''}" data-drop="${k}">${B?tex(B.t):'?'}</button>`})}</div>`
+  // trạm luyện bóng chat (client/app.js cbTach): hình đã đặt ngoài bóng, không vẽ lại trong câu lệnh
+  if($('#qc .cbfig'))st.querySelectorAll('.hb,img.fig,.figmiss').forEach(e=>e.parentNode.closest('.hb')||e.replaceWith())}
 
 const FBS={don:'ô',dung:'Đáp số đúng:',
   init:q=>({vals:q.cells.map(()=>''),sel:0}),
