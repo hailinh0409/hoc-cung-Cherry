@@ -42,7 +42,7 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
     <p class="tc-note">Học sinh thấy:</p>`:''}<div class="tc-nv">${questCard()}${mine?classCard():''}</div>`;
   show('nvu');
   $$('#nvBody [data-nv]').forEach(b=>b.onclick=()=>{sfx.tap();b.dataset.nv==='asg'?asgForm():track()});
-  $$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('+30 XP',b);save();syncMine();setTimeout(nhiemVu,500)})}
+  $$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
 
 /* ---------- Trang chủ dạng lưới ---------- */
 const TC_MACH={ds:{n:'Đại số',c:'#3aa8e0',d:'#2584b8',ico:'<svg viewBox="0 0 32 32" width="30" height="30"><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="900" font-family="\'Baloo 2\',Nunito,sans-serif" fill="#fff">x²</text></svg>'},

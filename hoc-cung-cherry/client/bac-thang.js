@@ -504,7 +504,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
   const luHTML=(k,moi,gon)=>`<div class="bt-lu${gon?' gon':''}">${LU.map((n,j)=>`<div class="${j<=k?'ok'+(j===moi?' moi':''):j===k+1?'next':''}"><b>${j<=k?'✓':j+1}</b><span>${BT_ESC(n)}</span></div>`).join('')}<div class="${k+1>=NL?'next':''}"><b>★</b><span>Câu lấy sao</span></div></div>`;
   function mung(k,xp){return new Promise(res=>{setPh(k+1);back.disabled=true;const d=open();
     d.innerHTML=`<div class="bt-say"><img class="bt-av" alt="Cherry" width="84" height="84" src="${face('an-mung')}"><div class="bt-bs"><div class="bt-bub">${F(`Xong lượt ${k+1}/${NL}: **${LU[k]}**! Giỏi lắm, @ten!`)}</div></div></div>
-      <div class="bt-card bt-mung">${luHTML(k,k)}${xp?`<p class="bt-xp">+${xp} XP</p>`:''}</div>`;
+      <div class="bt-card bt-mung">${luHTML(k,k)}</div>`;
     am('luot');try{typeof confetti==='function'&&confetti(50,.35)}catch(e){}
     dock(`Học lượt ${k+2} ›`,{},res);go2.textContent='Nghỉ đã';go2.hidden=false;onGo2=()=>{huy();o.onClose&&o.onClose()}})}
   function xong(body,s){setPh(NH.length);
@@ -512,7 +512,7 @@ function bacThang(root,o){btCss();const T=o.tram,F=s=>btF(s,o.ten),SC=T.man.slic
     const can=log.filter(x=>!x.ok1||x.conf==='doan').map(x=>x.nhan);
     try{localStorage.setItem('ltt-bt:'+(o.acc||'gv')+':'+o.bai+':'+o.i,JSON.stringify({at:Date.now(),giay:tong,vu:vu.map(v=>[v.ten,v.sai,v.giay]),log}))}catch(e){}
     if(NL)q('.bt-top h1 small').textContent=`${o.kick?o.kick+' · ':''}Lượt lấy sao`;
-    body.innerHTML=`${NL?`<div class="bt-card bt-mung">${luHTML(NL-1,cur>start?NL-1:-1,1)}${XPL?`<p class="bt-xp">+${XPL} XP</p>`:''}</div>`:''}<div class="bt-card bt-know"><span class="bt-tag">Cậu vừa học</span><ul class="bt-ul">${notes.map(k=>`<li>${F(T.the[k].tieu)}</li>`).join('')}</ul>
+    body.innerHTML=`${NL?`<div class="bt-card bt-mung">${luHTML(NL-1,cur>start?NL-1:-1,1)}</div>`:''}<div class="bt-card bt-know"><span class="bt-tag">Cậu vừa học</span><ul class="bt-ul">${notes.map(k=>`<li>${F(T.the[k].tieu)}</li>`).join('')}</ul>
       ${can.length?`<div class="bt-hint" style="margin-top:6px">Ôn thêm: ${can.map(BT_ESC).join('; ')}.</div>`:''}</div>
       ${o.gv?`<div class="bt-card"><span class="bt-tag" style="background:#e3eef1;color:var(--night)">Cho thầy · chỗ vướng</span>
        <div style="font-size:14.5px;color:var(--mu)">Cả phần học: ${Math.floor(tong/60)} phút ${tong%60} giây · ${hard.length} màn có lần sai</div>
