@@ -46,15 +46,19 @@ Tam giác $ABC$ có $BC={{2*a}}$ cm, $M$ là trung điểm của $AB$. Đường
 \end{ex}
 
 \begin{extf}
-%@ a = ngaunhien(2, 8)
 %@ b = ngaunhien(5, 15)
-%@ dieukien: b > a && b != 2*a
-Tam giác $ABC$ cân tại $A$ có $AB=AC={{b}}$ cm, $BC={{2*a}}$ cm, $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$). Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $DB=DC={{a}}$ cm.}
-{\True $AD$ vuông góc với $BC$.}
-{$\dfrac{DB}{DC}={{ps(b, 2*a)}}$.}
-{\True $AD$ cũng là đường trung tuyến của tam giác $ABC$.}
-\loigiai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}=1$ nên $DB=DC={{a}}$ cm, $AD$ là đường trung tuyến. Trong tam giác cân, đường phân giác xuất phát từ đỉnh cũng là đường cao nên $AD\perp BC$. Tỉ số ${{ps(b, 2*a)}}$ là $\dfrac{AB}{BC}$, không phải $\dfrac{DB}{DC}$.}
+%@ e = chon(0, 1)
+%@ c = e*b + (1 - e)*ngaunhien(4, 15)
+%@ n = ngaunhien(4, 15)
+%@ s2 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ dieukien: n < b + c && b < n + c && c < n + b && n != b && (e == 1 || c != b)
+Tam giác $ABC$ có $AB={{c}}$ cm, $AC={{b}}$ cm, $BC={{n}}$ cm, $AD$ là đường phân giác của góc $A$ ($D$ thuộc $BC$). Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\Neu{e == 1} $AD$ vuông góc với $BC$. \sai{Nếu $AD$ vừa là phân giác vừa vuông góc với $BC$ thì $\triangle ABD=\triangle ACD$ (g.c.g), suy ra $AB=AC$, trái với đề.}}
+{\Neu{s2 == 1} $\dfrac{DB}{DC}={{ps(c, s2*b + (1-s2)*n)}}$. \sai{Theo tính chất đường phân giác, $\dfrac{DB}{DC}=\dfrac{AB}{AC}={{ps(c, b)}}$.}}
+{\Neu{e == 1} $AD$ cũng là đường trung tuyến của tam giác $ABC$. \sai{$\dfrac{DB}{DC}={{ps(c, b)}}\ne 1$ nên $D$ không là trung điểm của $BC$.}}
+{\Neu{s4 == 1 || e == 1} $DB={{ps(n*(s4*c + (1-s4)*b), b + c)}}$ cm. \sai{$\dfrac{DB}{BC}=\dfrac{AB}{AB+AC}={{ps(c, b+c)}}$ nên $DB={{ps(n*c, b+c)}}$ cm.}}
+\loigiai{Theo tính chất đường phân giác, $\dfrac{DB}{DC}=\dfrac{AB}{AC}={{ps(c, b)}}$, suy ra $\dfrac{DB}{BC}={{ps(c, b+c)}}$ và $DB={{ps(n*c, b+c)}}$ cm. Khi $AB=AC$ thì tam giác cân tại $A$, phân giác $AD$ cũng là đường trung tuyến và đường cao. Khi $AB\ne AC$ thì $D$ không là trung điểm của $BC$, và $AD$ không vuông góc với $BC$.}
 \end{extf}
 
 \begin{extf}
@@ -195,12 +199,15 @@ Hình thang $ABCD$ ($AB\parallel CD$) có $AB={{a}}$ cm, $CD={{b}}$ cm. Gọi $E
 \end{ex}
 
 \begin{extf}
-%@ s = ngaunhien(3, 15)
+%@ s = ngaunhien(3, 25)
+%@ s2 = chon(0, 1)
+%@ s3 = chon(0, 1)
+%@ s4 = chon(0, 1)
 Tam giác $ABC$ có diện tích ${{4*s}}$ cm$^2$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $AC$, $BC$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Bốn tam giác $AMN$, $MBP$, $NPC$, $MNP$ có diện tích bằng nhau.}
-{\True Diện tích tam giác $MNP$ bằng ${{s}}$ cm$^2$.}
-{Diện tích tam giác $AMN$ bằng ${{2*s}}$ cm$^2$.}
-{\True Diện tích tứ giác $BMNC$ bằng ${{3*s}}$ cm$^2$.}
+{\Neu{s2 == 1} Diện tích tam giác $MNP$ bằng ${{s + (1-s2)*s}}$ cm$^2$. \sai{Bốn tam giác bằng nhau chia đều diện tích: ${{4*s}}:4={{s}}$ (cm$^2$).}}
+{\Neu{s3 == 1} Diện tích tam giác $AMN$ bằng ${{s + (1-s3)*s}}$ cm$^2$. \sai{Bốn tam giác bằng nhau chia đều diện tích: ${{4*s}}:4={{s}}$ (cm$^2$).}}
+{\Neu{s4 == 1} Diện tích tứ giác $BMNC$ bằng ${{3*s - (1-s4)*s}}$ cm$^2$. \sai{$BMNC$ gồm ba tam giác $MBP$, $NPC$, $MNP$, có diện tích $3\cdot{{s}}={{3*s}}$ (cm$^2$).}}
 \loigiai{Theo tính chất đường trung bình, mỗi tam giác $AMN$, $MBP$, $NPC$, $MNP$ có ba cạnh lần lượt bằng nửa $AB$, nửa $AC$, nửa $BC$, nên bốn tam giác bằng nhau (c.c.c), mỗi tam giác có diện tích ${{4*s}}:4={{s}}$ (cm$^2$). Tứ giác $BMNC$ gồm ba tam giác $MBP$, $NPC$, $MNP$, có diện tích ${{3*s}}$ cm$^2$.}
 \end{extf}
 

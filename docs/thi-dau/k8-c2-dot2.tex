@@ -8,13 +8,15 @@
 \man{1}{Nhận biết}
 
 \begin{ex}
-%@ a = ngaunhien(2, 5)
-Đa thức $x^3+{{a^3}}$ có nhân tử nào sau đây?
-\choice{\True $x+{{a}}$}
-{$x-{{a}}$ \sai{$x^3+{{a^3}}$ là tổng hai lập phương, $(x+{{a}})(x^2-{{a}}x+{{a*a}})$. Nhân tử $x-{{a}}$ là của hiệu hai lập phương.}}
-{$x^2+{{a}}x+{{a*a}}$ \sai{Thừa số thứ hai là $x^2-{{a}}x+{{a*a}}$, hạng tử giữa mang dấu trừ.}}
-{$x+{{a^3}}$ \sai{${{a^3}}={{a}}^3$, nên $x^3+{{a^3}}$ là tổng lập phương của $x$ và ${{a}}$.}}
-\loigiai{$x^3+{{a^3}}=x^3+{{a}}^3=(x+{{a}})(x^2-{{a}}x+{{a*a}})$, có nhân tử $x+{{a}}$.}
+%@ a = ngaunhien(2, 9)
+%@ s = chon(0, 1)
+%@ r = s*a - (1 - s)*a
+Đa thức $x^3{{+(-r^3)}}$ có nhân tử nào sau đây?
+\choice{\Neu{s == 0} $x+{{a}}$ \sai{$x^3{{+(-r^3)}}=x^3-{{a}}^3$ là hiệu hai lập phương, bằng $(x-{{a}})(x^2+{{a}}x+{{a*a}})$.}}
+{\Neu{s == 1} $x-{{a}}$ \sai{$x^3{{+(-r^3)}}=x^3+{{a}}^3$ là tổng hai lập phương, bằng $(x+{{a}})(x^2-{{a}}x+{{a*a}})$.}}
+{$x{{+(-r^3)}}$ \sai{${{a^3}}={{a}}^3$, nên đây là tổng hoặc hiệu lập phương của $x$ và ${{a}}$, nhân tử bậc nhất là $x{{+(-r)}}$.}}
+{$x^2{{+(-2*r)}}x+{{a*a}}$ \sai{Thừa số bậc hai là $x^2{{+r}}x+{{a*a}}$, hạng tử giữa không có hệ số $2$.}}
+\loigiai{$A^3+B^3=(A+B)(A^2-AB+B^2)$ và $A^3-B^3=(A-B)(A^2+AB+B^2)$. Ở đây $x^3{{+(-r^3)}}=(x{{+(-r)}})(x^2{{+r}}x+{{a*a}})$, có nhân tử $x{{+(-r)}}$.}
 \end{ex}
 
 \begin{ex}
@@ -95,13 +97,15 @@ Với mọi $x$, $y$, mỗi đẳng thức sau đúng hay sai?
 \end{extf}
 
 \begin{ex}
-%@ a = ngaunhien(2, 5)
-Bạn Bình viết $x^3+{{a^3}}=(x+{{a}})(x^2+{{a}}x+{{a*a}})$. Nhận xét nào đúng?
-\choice{\True Bình sai dấu hạng tử giữa của ngoặc thứ hai, phải là $-{{a}}x$.}
+%@ a = ngaunhien(2, 9)
+%@ m = chon(0, 1, 2)
+%@ e = (m == 0)*(-a) + (m == 1)*a + (m == 2)*(-2*a)
+Bạn Bình viết $x^3+{{a^3}}=(x+{{a}})(x^2{{+e}}x+{{a*a}})$. Nhận xét nào đúng?
+\choice{\Neu{m == 1} Bình sai dấu hạng tử giữa của ngoặc thứ hai, phải là $-{{a}}x$. \sai{Đối chiếu với $A^3+B^3=(A+B)(A^2-AB+B^2)$: hạng tử giữa là $-{{a}}x$.}}
 {Bình sai ngoặc thứ nhất, phải là $x-{{a}}$. \sai{Tổng hai lập phương có nhân tử $x+{{a}}$, ngoặc thứ nhất đúng.}}
-{Bình sai hạng tử giữa, phải là $-{{2*a}}x$. \sai{Hạng tử giữa là $-AB=-{{a}}x$, không có hệ số $2$.}}
-{Bình viết đúng. \sai{Khai triển thử, $(x+{{a}})(x^2+{{a}}x+{{a*a}})=x^3+{{2*a}}x^2+{{2*a*a}}x+{{a^3}}$.}}
-\loigiai{$A^3+B^3=(A+B)(A^2-AB+B^2)$, nên $x^3+{{a^3}}=(x+{{a}})(x^2-{{a}}x+{{a*a}})$.}
+{\Neu{m == 2} Bình thừa hệ số $2$ ở hạng tử giữa, phải là $-{{a}}x$. \sai{Đối chiếu với $A^3+B^3=(A+B)(A^2-AB+B^2)$: hạng tử giữa là $-{{a}}x$.}}
+{\Neu{m == 0} Bình viết đúng. \sai{Đối chiếu với $A^3+B^3=(A+B)(A^2-AB+B^2)$: hạng tử giữa là $-{{a}}x$.}}
+\loigiai{$A^3+B^3=(A+B)(A^2-AB+B^2)$, nên $x^3+{{a^3}}=(x+{{a}})(x^2-{{a}}x+{{a*a}})$. So sánh với hạng tử giữa Bình viết: ${{+e}}x$.}
 \end{ex}
 
 \begin{exfb}
@@ -114,13 +118,15 @@ Tìm số tự nhiên $x$, biết $x^2+{{2*a}}x+{{a*a}}={{s*s}}$.
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(3, 9)
-Phân tích $(x-{{a}})^3+(x-{{a}})^2$ thành nhân tử, ta được
-\choice{\True $(x-{{a}})^2(x-{{a-1}})$}
-{$(x-{{a}})^5$ \sai{Cộng hai lũy thừa không được cộng số mũ. Hãy đặt nhân tử chung $(x-{{a}})^2$.}}
-{$(x-{{a}})^2(x-{{a}})$ \sai{Còn hạng tử $1$ vì $(x-{{a}})^2=(x-{{a}})^2\cdot 1$, nên ngoặc sau là $x-{{a}}+1$.}}
-{$(x-{{a}})(x-{{a-1}})$ \sai{Nhân tử chung lớn nhất là $(x-{{a}})^2$, không phải $x-{{a}}$.}}
-\loigiai{$(x-{{a}})^3+(x-{{a}})^2=(x-{{a}})^2\big[(x-{{a}})+1\big]=(x-{{a}})^2(x-{{a-1}})$.}
+%@ a = ngaunhien(2, 9)
+%@ k = ngaunhien(-4, 4)
+%@ dieukien: k*k > 1 && k != a && k != -a
+Phân tích $(x-{{a}})^3{{+k}}(x-{{a}})^2$ thành nhân tử, ta được
+\choice{\True $(x-{{a}})^2(x{{+(k-a)}})$}
+{$(x-{{a}})^2(x{{+(-k-a)}})$ \sai{Đặt $(x-{{a}})^2$ ra ngoài, ngoặc sau là $(x-{{a}}){{+k}}$, giữ nguyên dấu của ${{k}}$.}}
+{$(x-{{a}})(x{{+(k-a)}})$ \sai{Nhân tử chung lớn nhất là $(x-{{a}})^2$, không phải $x-{{a}}$.}}
+{$(x-{{a}})^2(x{{+(1-a)}})$ \sai{Ngoặc sau là $(x-{{a}}){{+k}}$, không phải $(x-{{a}})+1$.}}
+\loigiai{$(x-{{a}})^3{{+k}}(x-{{a}})^2=(x-{{a}})^2\big[(x-{{a}}){{+k}}\big]=(x-{{a}})^2(x{{+(k-a)}})$.}
 \end{ex}
 
 \begin{ex}
@@ -208,10 +214,11 @@ Bạn Nam "chứng minh" $2=1$ như sau. Cho $a=b\ne 0$. Khi đó (1) $a^2-b^2=a
 \end{ex}
 
 \begin{exfb}
-%@ s = ngaunhien(2, 6)
-Biết $x+y={{s}}$. Tính giá trị của $A=x^3+y^3+{{3*s}}xy$.
+%@ s = ngaunhien(-6, 9)
+%@ dieukien: s != 0 && s != 1
+Biết $x+y={{s}}$. Tính giá trị của $A=x^3+y^3{{+3*s}}xy$.
 \goiy{Viết $x^3+y^3$ theo $x+y$ và $xy$.}
 \shortans{{{s^3}}}
 \saithuong{{{s*s}}}{Biểu thức có bậc $3$. Dùng $x^3+y^3=(x+y)^3-3xy(x+y)$.}
-\loigiai{$x^3+y^3=(x+y)^3-3xy(x+y)={{s^3}}-{{3*s}}xy$. Vậy $A={{s^3}}-{{3*s}}xy+{{3*s}}xy={{s^3}}$.}
+\loigiai{$x^3+y^3=(x+y)^3-3xy(x+y)={{~s}}^3-3xy\cdot{{~s}}$. Vậy $A={{s^3}}{{+(-3*s)}}xy{{+3*s}}xy={{s^3}}$.}
 \end{exfb}

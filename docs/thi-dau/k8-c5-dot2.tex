@@ -88,12 +88,14 @@ Số liệu nào sau đây chắc chắn không hợp lí?
 \end{ex}
 
 \begin{exfb}
-%@ p = chon(10, 40, 55, 70)
-Một biểu đồ hình quạt tròn có bốn phần. Phần A chiếm ${{p}}\%$, ba phần B, C, D bằng nhau. Mỗi phần B, C, D chiếm bao nhiêu phần trăm?
-\shortans{{{(100-p)/3}}}
-\saithuong{{{100-p}}}{Đó là tổng ba phần B, C, D. Chia đều cho $3$.}
-\saithuong{25}{Bốn phần không bằng nhau vì phần A chiếm ${{p}}\%$.}
-\loigiai{Ba phần B, C, D chiếm $100\%-{{p}}\%={{100-p}}\%$. Mỗi phần chiếm ${{100-p}}\%:3={{(100-p)/3}}\%$.}
+%@ r = chon(2, 3, 4)
+%@ k = ngaunhien(5, 30)
+%@ p = 100 - r*k
+%@ dieukien: p > 0 && p != k
+Một biểu đồ hình quạt tròn có ${{r+1}}$ phần. Phần A chiếm ${{p}}\%$, ${{r}}$ phần còn lại bằng nhau. Mỗi phần còn lại chiếm bao nhiêu phần trăm?
+\shortans{{{k}}}
+\saithuong{{{100-p}}}{Đó là tổng ${{r}}$ phần còn lại. Chia đều cho ${{r}}$.}
+\loigiai{${{r}}$ phần còn lại chiếm $100\%-{{p}}\%={{100-p}}\%$. Mỗi phần chiếm ${{100-p}}\%:{{r}}={{k}}\%$.}
 \end{exfb}
 
 \man{2}{Thông hiểu}
@@ -189,17 +191,23 @@ Biểu đồ đoạn thẳng biểu diễn nhiệt độ trung bình các tháng
 \man{3}{Vận dụng}
 
 \begin{ex}
-%@ N = chon(120, 140, 160)
-%@ a = ngaunhien(28, 45)
-%@ b = ngaunhien(28, 45)
-%@ d = 3*N/4 - a - b
-%@ dieukien: a != N/4 && b != N/4 && d != N/4 && d >= 25 && d <= 50
-Biểu đồ cột cho biết số học sinh bốn lớp 8A, 8B, 8C, 8D lần lượt là ${{a}}$; ${{b}}$; ${{N/4}}$; ${{d}}$. Chuyển sang biểu đồ hình quạt tròn biểu diễn tỉ lệ học sinh mỗi lớp trong khối. Lớp nào chiếm đúng $25\%$?
-\choice{\True Lớp 8C}
-{Lớp 8A \sai{$25\%$ là một phần tư tổng số. ${{a}}$ khác ${{N}}:4={{N/4}}$.}}
-{Lớp 8B \sai{$25\%$ là một phần tư tổng số. ${{b}}$ khác ${{N}}:4={{N/4}}$.}}
-{Lớp 8D \sai{$25\%$ là một phần tư tổng số. ${{d}}$ khác ${{N}}:4={{N/4}}$.}}
-\loigiai{Tổng số học sinh là ${{a}}+{{b}}+{{N/4}}+{{d}}={{N}}$. $25\%$ của ${{N}}$ là ${{N/4}}$, đúng bằng số học sinh lớp 8C.}
+%@ N = 4*ngaunhien(30, 45)
+%@ Q = N/4
+%@ x = ngaunhien(25, 50)
+%@ y = ngaunhien(25, 50)
+%@ z = 3*N/4 - x - y
+%@ m = chon(1, 2, 3, 4)
+%@ p1 = (m == 1)*Q + (m > 1)*x
+%@ p2 = (m == 2)*Q + (m < 2)*x + (m > 2)*y
+%@ p3 = (m == 3)*Q + (m < 3)*y + (m > 3)*z
+%@ p4 = (m == 4)*Q + (m < 4)*z
+%@ dieukien: x != Q && y != Q && z != Q && z >= 25 && z <= 50
+Biểu đồ cột cho biết số học sinh bốn lớp 8A, 8B, 8C, 8D lần lượt là ${{p1}}$; ${{p2}}$; ${{p3}}$; ${{p4}}$. Chuyển sang biểu đồ hình quạt tròn biểu diễn tỉ lệ học sinh mỗi lớp trong khối. Lớp nào chiếm đúng $25\%$?
+\choice{\Neu{m == 3} Lớp 8C \sai{$25\%$ là một phần tư tổng số. ${{p3}}$ khác ${{N}}:4={{Q}}$.}}
+{\Neu{m == 1} Lớp 8A \sai{$25\%$ là một phần tư tổng số. ${{p1}}$ khác ${{N}}:4={{Q}}$.}}
+{\Neu{m == 2} Lớp 8B \sai{$25\%$ là một phần tư tổng số. ${{p2}}$ khác ${{N}}:4={{Q}}$.}}
+{\Neu{m == 4} Lớp 8D \sai{$25\%$ là một phần tư tổng số. ${{p4}}$ khác ${{N}}:4={{Q}}$.}}
+\loigiai{Tổng số học sinh là ${{p1}}+{{p2}}+{{p3}}+{{p4}}={{N}}$. $25\%$ của ${{N}}$ là ${{N}}:4={{Q}}$; lớp có đúng ${{Q}}$ học sinh chiếm $25\%$.}
 \end{ex}
 
 \begin{exfb}
@@ -212,14 +220,17 @@ Một cửa hàng hỏi ý kiến khách về chất lượng phục vụ rồi 
 \end{exfb}
 
 \begin{extf}
-%@ N = chon(50, 200, 400)
-%@ p = chon(70, 80, 90)
+%@ N = chon(40, 50, 80, 200, 250, 400, 500)
+%@ p = 5*ngaunhien(12, 19)
+%@ s1 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ dieukien: (N*p) % 100 == 0
 Một công ty quảng cáo "${{p}}\%$ khách hàng hài lòng", dựa trên khảo sát ${{N}}$ khách do chính công ty chọn. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Có ${{N*p/100}}$ khách được hỏi trả lời hài lòng.}
+\choiceTF{\Neu{s1 == 1} Có ${{s1*N*p/100 + (1-s1)*N*(100-p)/100}}$ khách được hỏi trả lời hài lòng. \sai{Số khách hài lòng là ${{N}}\cdot{{p}}\%={{N*p/100}}$.}}
 {\True Mẫu do công ty tự chọn nên có thể không đại diện cho mọi khách hàng.}
 {Chắc chắn ${{p}}\%$ khách hàng của công ty hài lòng. \sai{Kết quả chỉ đúng với ${{N}}$ khách được chọn; mẫu chưa chắc đại diện.}}
-{Có ${{100-p}}$ khách được hỏi không hài lòng. \sai{Số khách không hài lòng là ${{N}}\cdot{{100-p}}\%={{N*(100-p)/100}}$.}}
-\loigiai{${{N}}\cdot{{p}}\%={{N*p/100}}$ khách hài lòng, ${{N*(100-p)/100}}$ khách không hài lòng. Công ty tự chọn khách để hỏi nên kết luận cho mọi khách hàng chưa đáng tin.}
+{\Neu{s4 == 1} Có ${{s4*N*(100-p)/100 + (1-s4)*(100-p)}}$ khách được hỏi không hài lòng. \sai{Số khách không hài lòng là ${{N}}\cdot{{100-p}}\%={{N*(100-p)/100}}$.}}
+\loigiai{${{N}}\cdot{{p}}\%={{N*p/100}}$ khách hài lòng, ${{N}}\cdot{{100-p}}\%={{N*(100-p)/100}}$ khách không hài lòng. Công ty tự chọn khách để hỏi nên kết luận cho mọi khách hàng chưa đáng tin.}
 \end{extf}
 
 \begin{exsx}
@@ -239,15 +250,18 @@ Lớp 8A có ${{n1}}$ học sinh, trong đó ${{a}}$ bạn đạt mức Tốt; l
 \end{exsx}
 
 \begin{ex}
-%@ a = ngaunhien(1, 4)
-%@ b = ngaunhien(0, 3)
-%@ d = ngaunhien(1, 5)
-Biểu đồ đoạn thẳng biểu diễn số học sinh vắng mặt của lớp 8C từ thứ Hai đến thứ Năm có các điểm ứng với ${{a}}$; ${{b}}$; $2{,}5$; ${{d}}$. Nhận xét nào đúng?
-\choice{\True Điểm của thứ Tư không hợp lí vì số học sinh vắng là số liệu rời rạc}
-{Biểu đồ hợp lí vì $2{,}5$ không lớn hơn sĩ số lớp \sai{Số học sinh chỉ nhận các giá trị $0; 1; 2; \ldots$, không thể là $2{,}5$.}}
-{Điểm của thứ Hai không hợp lí \sai{${{a}}$ học sinh vắng là có thể xảy ra.}}
-{Không được dùng biểu đồ đoạn thẳng cho số học sinh vắng các ngày \sai{Số học sinh vắng thay đổi theo ngày nên dùng biểu đồ đoạn thẳng được.}}
-\loigiai{Số học sinh vắng là số liệu rời rạc, chỉ nhận giá trị $0; 1; 2; \ldots$ nên điểm ứng với $2{,}5$ (thứ Tư) không hợp lí, có thể đã ghi nhầm.}
+%@ m = chon(1, 2, 3, 4)
+%@ h = ngaunhien(0, 4) + 0.5
+%@ v1 = (m == 1)*h + (m != 1)*ngaunhien(0, 5)
+%@ v2 = (m == 2)*h + (m != 2)*ngaunhien(0, 5)
+%@ v3 = (m == 3)*h + (m != 3)*ngaunhien(0, 5)
+%@ v4 = (m == 4)*h + (m != 4)*ngaunhien(0, 5)
+Biểu đồ đoạn thẳng biểu diễn số học sinh vắng mặt của lớp 8C từ thứ Hai đến thứ Năm có các điểm ứng với ${{v1}}$; ${{v2}}$; ${{v3}}$; ${{v4}}$. Điểm của ngày nào không hợp lí?
+\choice{\Neu{m == 3} Thứ Tư \sai{${{v3}}$ học sinh vắng là có thể xảy ra.}}
+{\Neu{m == 1} Thứ Hai \sai{${{v1}}$ học sinh vắng là có thể xảy ra.}}
+{\Neu{m == 2} Thứ Ba \sai{${{v2}}$ học sinh vắng là có thể xảy ra.}}
+{\Neu{m == 4} Thứ Năm \sai{${{v4}}$ học sinh vắng là có thể xảy ra.}}
+\loigiai{Số học sinh vắng là số liệu rời rạc, chỉ nhận giá trị $0; 1; 2; \ldots$ nên điểm ứng với ${{h}}$ không hợp lí, có thể đã ghi nhầm.}
 \end{ex}
 
 \man{4}{Vận dụng cao}
@@ -263,13 +277,17 @@ Bạn Minh hỏi các bạn "Em thích những môn thể thao nào? (được c
 \end{ex}
 
 \begin{exfb}
-%@ j = ngaunhien(2, 8)
-Lớp 8D có $40$ học sinh, mỗi bạn chọn đúng một môn học yêu thích. Trên biểu đồ hình quạt tròn, phần Toán chiếm ${{5*j}}\%$. Lớp nhận thêm $10$ bạn mới và cả $10$ bạn đều chọn Toán. Vẽ lại biểu đồ cho cả lớp thì phần Toán chiếm bao nhiêu phần trăm?
+%@ n = chon(20, 25, 40)
+%@ M = chon(40, 50)
+%@ k = M - n
+%@ t = ngaunhien(2, 12)
+%@ dieukien: M > n && t < n && 100*t/n + k != 100*(t+k)/M && 100*(t+k)/n != 100*(t+k)/M
+Lớp 8D có ${{n}}$ học sinh, mỗi bạn chọn đúng một môn học yêu thích. Trên biểu đồ hình quạt tròn, phần Toán chiếm ${{100*t/n}}\%$. Lớp nhận thêm ${{k}}$ bạn mới và cả ${{k}}$ bạn đều chọn Toán. Vẽ lại biểu đồ cho cả lớp thì phần Toán chiếm bao nhiêu phần trăm?
 \goiy{Sĩ số mới của lớp là bao nhiêu?}
-\shortans{{{4*j+20}}}
-\saithuong{{{5*j+10}}}{Không cộng thẳng $10$ bạn vào tỉ lệ phần trăm.}
-\saithuong{{{5*j+25}}}{$10$ bạn mới phải so với sĩ số mới là $50$, không phải $40$.}
-\loigiai{Lúc đầu có $40\cdot{{5*j}}\%={{2*j}}$ bạn chọn Toán, lúc sau có ${{2*j+10}}$ bạn trong $50$ bạn. Phần Toán chiếm $\dfrac{ {{2*j+10}} }{50}\cdot 100\%={{4*j+20}}\%$.}
+\shortans{{{100*(t+k)/M}}}
+\saithuong{{{100*t/n+k}}}{Không cộng thẳng số bạn mới vào tỉ lệ phần trăm.}
+\saithuong{{{100*(t+k)/n}}}{Số bạn chọn Toán phải so với sĩ số mới là ${{M}}$, không phải ${{n}}$.}
+\loigiai{Lúc đầu có ${{n}}\cdot{{100*t/n}}\%={{t}}$ bạn chọn Toán, lúc sau có ${{t+k}}$ bạn trong ${{M}}$ bạn. Phần Toán chiếm $\dfrac{ {{t+k}} }{ {{M}} }\cdot 100\%={{100*(t+k)/M}}\%$.}
 \end{exfb}
 
 \begin{extf}

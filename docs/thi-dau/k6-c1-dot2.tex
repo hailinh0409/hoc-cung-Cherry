@@ -27,13 +27,15 @@ Với hai số tự nhiên $a$ và $b$, cách viết $a\le b$ có nghĩa là
 \end{ex}
 
 \begin{ex}
-%@ a = ngaunhien(50, 99)
-%@ b = ngaunhien(11, 49)
-%@ dieukien: a - b != b
-Trong phép tính ${{a}}-{{b}}={{a-b}}$, số ${{b}}$ được gọi là
-\choice{\True số trừ}
-{số bị trừ \sai{Số bị trừ là số đứng trước dấu trừ, ở đây là ${{a}}$.}}
-{hiệu \sai{Hiệu là kết quả của phép trừ, ở đây là ${{a-b}}$.}}
+%@ a = ngaunhien(50, 999)
+%@ b = ngaunhien(11, 499)
+%@ h = chon(1, 2, 3)
+%@ dieukien: a > b && a - b != b
+%@ x = (h == 1)*a + (h == 2)*b + (h == 3)*(a - b)
+Trong phép tính ${{a}}-{{b}}={{a-b}}$, số ${{x}}$ được gọi là
+\choice{\Neu{h == 1} số bị trừ \sai{Số bị trừ là số đứng trước dấu trừ, ở đây là ${{a}}$.}}
+{\Neu{h == 2} số trừ \sai{Số trừ là số đứng sau dấu trừ, ở đây là ${{b}}$.}}
+{\Neu{h == 3} hiệu \sai{Hiệu là kết quả của phép trừ, ở đây là ${{a-b}}$.}}
 {số hạng \sai{Số hạng là tên các số trong phép cộng.}}
 \loigiai{Trong phép trừ ${{a}}-{{b}}={{a-b}}$, ${{a}}$ là số bị trừ, ${{b}}$ là số trừ, ${{a-b}}$ là hiệu.}
 \end{ex}
@@ -77,15 +79,17 @@ Cho $a$, $b$, $c$ là các số tự nhiên. Mỗi khẳng định sau đúng ha
 
 \begin{ex}
 %@ d = ngaunhien(1, 9)
-%@ b = ngaunhien(0, 9)
-%@ c = ngaunhien(0, 9)
-%@ dieukien: b != d && c != d
-Trong số ${{d}}\,{{b}}{{d}}{{c}}$, giá trị của chữ số ${{d}}$ ở hàng nghìn gấp bao nhiêu lần giá trị của chữ số ${{d}}$ ở hàng chục?
-\choice{\True $100$}
-{$10$ \sai{Hàng nghìn cách hàng chục hai hàng, mỗi hàng gấp $10$ lần hàng liền sau, nên gấp $10\cdot 10=100$ lần.}}
-{$1\,000$ \sai{Chữ số ${{d}}$ ở hàng nghìn có giá trị ${{d*1000}}$, ở hàng chục có giá trị ${{d*10}}$. Lấy ${{d*1000}}:{{d*10}}$ để so sánh.}}
-{$1$ \sai{Cùng một chữ số nhưng ở hai hàng khác nhau thì giá trị khác nhau.}}
-\loigiai{Chữ số ${{d}}$ ở hàng nghìn có giá trị ${{d*1000}}$, ở hàng chục có giá trị ${{d*10}}$. Ta có ${{d*1000}}:{{d*10}}=100$.}
+%@ m = ngaunhien(0, 9)
+%@ e = ngaunhien(0, 9)
+%@ g = chon(1, 2, 3, 4)
+%@ dieukien: m != d && e != d
+%@ n = d*10^(g+1) + m*(10^(g+1) - 100)/9 + d*10 + e
+Số ${{n}}$ có hai chữ số ${{d}}$. Giá trị của chữ số ${{d}}$ bên trái gấp bao nhiêu lần giá trị của chữ số ${{d}}$ bên phải?
+\choice{\Neu{g == 1} $10$ \sai{Đếm xem hai chữ số ${{d}}$ cách nhau mấy hàng: mỗi hàng gấp $10$ lần hàng liền sau.}}
+{\Neu{g == 2} $100$ \sai{Đếm xem hai chữ số ${{d}}$ cách nhau mấy hàng: mỗi hàng gấp $10$ lần hàng liền sau.}}
+{\Neu{g == 3} $1\,000$ \sai{Đếm xem hai chữ số ${{d}}$ cách nhau mấy hàng: mỗi hàng gấp $10$ lần hàng liền sau.}}
+{\Neu{g == 4} $10\,000$ \sai{Đếm xem hai chữ số ${{d}}$ cách nhau mấy hàng: mỗi hàng gấp $10$ lần hàng liền sau.}}
+\loigiai{Chữ số ${{d}}$ bên phải ở hàng chục, có giá trị ${{d*10}}$. Chữ số ${{d}}$ bên trái có giá trị ${{d*10^(g+1)}}$. Ta có ${{d*10^(g+1)}}:{{d*10}}={{10^g}}$.}
 \end{ex}
 
 \begin{exfb}
@@ -176,13 +180,16 @@ Tính hợp lí ${{a}}\cdot{{b}}+{{a}}\cdot{{c}}-{{a}}$. Sắp xếp các bướ
 \begin{ex}
 %@ a = ngaunhien(1, 9)
 %@ b = ngaunhien(1, 9)
-%@ dieukien: a != b
-Từ ba chữ số $0$, ${{a}}$, ${{b}}$ viết được bao nhiêu số tự nhiên có ba chữ số khác nhau?
-\choice{\True $4$}
-{$6$ \sai{Chữ số $0$ không đứng ở hàng trăm, nên phải bỏ $2$ cách xếp bắt đầu bằng $0$.}}
-{$3$ \sai{Mỗi chữ số ở hàng trăm (${{a}}$ hoặc ${{b}}$) cho $2$ số, tất cả $4$ số.}}
-{$2$ \sai{Còn đổi chỗ được hai chữ số ở hàng chục và hàng đơn vị.}}
-\loigiai{Hàng trăm là ${{a}}$ hoặc ${{b}}$. Các số là ${{a}}0{{b}}$, ${{a}}{{b}}0$, ${{b}}0{{a}}$, ${{b}}{{a}}0$. Có $4$ số.}
+%@ c = ngaunhien(1, 9)
+%@ z = chon(0, 1)
+%@ dieukien: a != b && c != a && c != b
+%@ x = (1 - z)*c
+Từ ba chữ số ${{x}}$, ${{a}}$, ${{b}}$ viết được bao nhiêu số tự nhiên có ba chữ số khác nhau?
+\choice{\Neu{z == 1} $4$ \sai{Không có chữ số $0$ nên chữ số nào cũng đứng được ở hàng trăm: $3$ cách chọn hàng trăm, mỗi cách cho $2$ số.}}
+{\Neu{z == 0} $6$ \sai{Chữ số $0$ không đứng ở hàng trăm, nên phải bỏ $2$ cách xếp bắt đầu bằng $0$.}}
+{$3$ \sai{Mỗi chữ số được chọn ở hàng trăm cho $2$ số (đổi chỗ hai chữ số còn lại).}}
+{$9$ \sai{Các chữ số phải khác nhau, không được lặp lại.}}
+\loigiai{Chọn chữ số hàng trăm (khác $0$), rồi xếp hai chữ số còn lại vào hàng chục và hàng đơn vị: mỗi cách chọn hàng trăm cho $2$ số. Có chữ số $0$ thì chỉ có $2$ cách chọn hàng trăm, được $4$ số; không có chữ số $0$ thì có $3$ cách, được $6$ số.}
 \end{ex}
 
 \man{4}{Vận dụng cao}
@@ -207,12 +214,14 @@ Viết thêm chữ số ${{d}}$ vào bên phải một số tự nhiên có hai 
 \end{exfb}
 
 \begin{ex}
-%@ k = ngaunhien(3, 5)
-Cho một phép chia hết. Nếu tăng số bị chia lên gấp ${{k}}$ lần và giảm số chia đi ${{k}}$ lần (phép chia mới vẫn là phép chia hết) thì thương
+%@ k = ngaunhien(2, 9)
+%@ t = ngaunhien(2, 9)
+%@ dieukien: k*t != k + t
+Cho một phép chia hết. Nếu tăng số bị chia lên gấp ${{k}}$ lần và giảm số chia đi ${{t}}$ lần (phép chia mới vẫn là phép chia hết) thì thương
 \goiy{Thử với một phép chia cụ thể, rồi xét riêng tác động của từng thay đổi.}
-\choice{\True tăng gấp ${{k*k}}$ lần}
+\choice{\True tăng gấp ${{k*t}}$ lần}
 {không đổi \sai{Cả hai thay đổi đều làm thương tăng, chúng không bù trừ nhau.}}
-{tăng gấp ${{k}}$ lần \sai{Mới tính tác động của số bị chia. Số chia giảm ${{k}}$ lần cũng làm thương tăng ${{k}}$ lần nữa.}}
-{tăng gấp ${{2*k}}$ lần \sai{Hai lần tăng gấp ${{k}}$ lần thì thương gấp ${{k}}\cdot{{k}}$ lần, không phải ${{k}}+{{k}}$ lần.}}
-\loigiai{Gọi phép chia ban đầu là $a:b=q$, tức $a=b\cdot q$. Số chia mới là $c=b:{{k}}$, tức $b={{k}}\cdot c$. Số bị chia mới là ${{k}}\cdot a={{k}}\cdot{{k}}\cdot c\cdot q$, chia cho $c$ được ${{k*k}}\cdot q$. Thương tăng gấp ${{k*k}}$ lần.}
+{tăng gấp ${{k}}$ lần \sai{Mới tính tác động của số bị chia. Số chia giảm ${{t}}$ lần cũng làm thương tăng ${{t}}$ lần nữa.}}
+{tăng gấp ${{k+t}}$ lần \sai{Thương gấp ${{k}}$ lần rồi lại gấp ${{t}}$ lần, tức gấp ${{k}}\cdot{{t}}$ lần, không phải ${{k}}+{{t}}$ lần.}}
+\loigiai{Gọi phép chia ban đầu là $a:b=q$, tức $a=b\cdot q$. Số chia mới là $c=b:{{t}}$, tức $b={{t}}\cdot c$. Số bị chia mới là ${{k}}\cdot a={{k}}\cdot{{t}}\cdot c\cdot q$, chia cho $c$ được ${{k*t}}\cdot q$. Thương tăng gấp ${{k*t}}$ lần.}
 \end{ex}

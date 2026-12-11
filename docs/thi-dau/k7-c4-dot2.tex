@@ -7,17 +7,19 @@
 \man{1}{Nhận biết}
 
 \begin{ex}
-%@ a = ngaunhien(4, 9)
-%@ b = ngaunhien(4, 9)
-%@ c = ngaunhien(4, 9)
-%@ d = ngaunhien(4, 9)
-%@ dieukien: c != d && a + b > c && a + c > b && b + c > a && a + b > d && a + d > b && b + d > a
+%@ a = ngaunhien(4, 12)
+%@ b = ngaunhien(4, 12)
+%@ c = ngaunhien(4, 12)
+%@ e = ngaunhien(4, 12)
+%@ s = chon(0, 1)
+%@ d = s*c + (1 - s)*e
+%@ dieukien: e != c && a + b > c && a + c > b && b + c > a && a + b > e && a + e > b && b + e > a
 Hai tam giác $ABC$ và $DEF$ có $AB=DE={{a}}$ cm, $BC=EF={{b}}$ cm, $CA={{c}}$ cm, $FD={{d}}$ cm. Kết luận nào đúng?
-\choice{\True Hai tam giác đó không bằng nhau}
-{$\triangle ABC=\triangle DEF$ (c.c.c) \sai{Trường hợp c.c.c cần cả ba cặp cạnh bằng nhau, mà $CA\ne FD$.}}
+\choice{\Neu{s == 0} Hai tam giác đó không bằng nhau \sai{Ba cặp cạnh tương ứng đều bằng nhau nên hai tam giác bằng nhau (c.c.c).}}
+{\Neu{s == 1} $\triangle ABC=\triangle DEF$ (c.c.c) \sai{Trường hợp c.c.c cần cả ba cặp cạnh bằng nhau, mà $CA\ne FD$.}}
 {$\triangle ABC=\triangle DEF$ (c.g.c) \sai{Đề không cho cặp góc nào bằng nhau.}}
-{Chưa đủ dữ kiện để kết luận \sai{Hai tam giác bằng nhau thì ba cạnh của tam giác này bằng ba cạnh của tam giác kia. Bộ ba cạnh ở đây khác nhau nên đã kết luận được.}}
-\loigiai{Ba cạnh của hai tam giác là ${{a}}$, ${{b}}$, ${{c}}$ và ${{a}}$, ${{b}}$, ${{d}}$ (cm), với ${{c}}\ne{{d}}$. Không có cách ghép đỉnh nào để ba cặp cạnh tương ứng bằng nhau, nên hai tam giác không bằng nhau.}
+{Chưa đủ dữ kiện để kết luận \sai{Biết đủ ba cạnh của mỗi tam giác là kết luận được.}}
+\loigiai{So sánh từng cặp cạnh: $AB=DE$, $BC=EF$, còn $CA={{c}}$ cm và $FD={{d}}$ cm. Nếu $CA=FD$ thì ba cặp cạnh tương ứng bằng nhau, nên $\triangle ABC=\triangle DEF$ (c.c.c). Nếu $CA\ne FD$ thì bộ ba cạnh của hai tam giác khác nhau, không có cách ghép đỉnh nào để ba cặp cạnh bằng nhau, nên hai tam giác không bằng nhau.}
 \end{ex}
 
 \begin{extf}
@@ -194,6 +196,9 @@ Tam giác $ABC$ có $AB=BC=CA$. Trên tia đối của tia $CB$ lấy điểm $D
 
 \begin{extf}
 %@ x = ngaunhien(25, 70)
+%@ s2 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ dieukien: x != 60
 Tứ giác $ABCD$ (hình) có $AB=CD$, $AD=CB$ và $\widehat{ABD}={{x}}^\circ$. Mỗi khẳng định sau đúng hay sai?
 \begin{tikzpicture}
 \coordinate (A) at (0,0);
@@ -208,10 +213,10 @@ Tứ giác $ABCD$ (hình) có $AB=CD$, $AD=CB$ và $\widehat{ABD}={{x}}^\circ$. 
 \fill (D) circle (1.5pt) node[above left]{$D$};
 \end{tikzpicture}
 \choiceTF{\True $\triangle ABD=\triangle CDB$}
-{\True $\widehat{CDB}={{x}}^\circ$}
+{\Neu{s2 == 1} $\widehat{CDB}={{s2*x + (1-s2)*(180-x)}}^\circ$ \sai{Từ $\triangle ABD=\triangle CDB$ suy ra $\widehat{CDB}=\widehat{ABD}={{x}}^\circ$.}}
 {\True $AB\parallel CD$}
-{$\widehat{ABD}+\widehat{CDB}=180^\circ$ \sai{Hai góc này bằng nhau (cùng bằng ${{x}}^\circ$), tổng là ${{2*x}}^\circ$.}}
-\loigiai{$AB=CD$, $AD=CB$, $BD$ chung nên $\triangle ABD=\triangle CDB$ (c.c.c), suy ra $\widehat{CDB}=\widehat{ABD}={{x}}^\circ$. Hai góc này so le trong tạo bởi $BD$ với $AB$, $CD$ nên $AB\parallel CD$.}
+{\Neu{s4 == 1} $\widehat{ABD}+\widehat{CDB}={{s4*2*x + (1-s4)*180}}^\circ$ \sai{Hai góc này bằng nhau (cùng bằng ${{x}}^\circ$), tổng là ${{2*x}}^\circ$.}}
+\loigiai{$AB=CD$, $AD=CB$, $BD$ chung nên $\triangle ABD=\triangle CDB$ (c.c.c), suy ra $\widehat{CDB}=\widehat{ABD}={{x}}^\circ$ và $\widehat{ABD}+\widehat{CDB}={{2*x}}^\circ$. Hai góc này so le trong tạo bởi $BD$ với $AB$, $CD$ nên $AB\parallel CD$.}
 \end{extf}
 
 \begin{exfb}
@@ -227,15 +232,19 @@ Tam giác $ABC$ cân tại $A$ có $\widehat{B}={{b}}^\circ$. Trên cạnh $BC$ 
 \man{4}{Vận dụng cao}
 
 \begin{ex}
-%@ a = ngaunhien(3, 9)
-%@ c = ngaunhien(10, 15)
-Hai tam giác $ABC$ và $DEF$ có $\widehat{B}=\widehat{E}=90^\circ$, $AB=DE={{a}}$ cm, $AC=DF={{c}}$ cm. Kết luận nào đúng?
+%@ a = ngaunhien(3, 12)
+%@ c = ngaunhien(10, 20)
+%@ t = ngaunhien(1, 4)
+%@ s = chon(0, 1)
+%@ f = c + (1 - s)*t
+%@ dieukien: c > a
+Hai tam giác $ABC$ và $DEF$ có $\widehat{B}=\widehat{E}=90^\circ$, $AB=DE={{a}}$ cm, $AC={{c}}$ cm, $DF={{f}}$ cm. Kết luận nào đúng?
 \goiy{Góc vuông ở đỉnh nào? Cạnh nào là cạnh huyền?}
-\choice{\True $\triangle ABC=\triangle DEF$ (cạnh huyền – cạnh góc vuông)}
-{Chưa kết luận được vì góc bằng nhau không xen giữa hai cạnh \sai{Đây là hai tam giác vuông tại $B$, $E$; $AC$, $DF$ là cạnh huyền, $AB$, $DE$ là cạnh góc vuông, nên dùng được trường hợp cạnh huyền – cạnh góc vuông.}}
+\choice{\Neu{s == 1} $\triangle ABC=\triangle DEF$ (cạnh huyền – cạnh góc vuông) \sai{Hai cạnh huyền $AC={{c}}$ cm và $DF={{f}}$ cm khác nhau nên hai tam giác không bằng nhau.}}
+{\Neu{s == 0} Hai tam giác đó không bằng nhau \sai{Hai tam giác vuông có cạnh huyền $AC=DF$ và cạnh góc vuông $AB=DE$ nên bằng nhau.}}
 {$\triangle ABC=\triangle DEF$ (c.g.c) \sai{Góc vuông $\widehat{B}$ không xen giữa hai cạnh $AB$ và $AC$.}}
-{$\triangle ABC=\triangle EDF$ (cạnh huyền – cạnh góc vuông) \sai{Đỉnh góc vuông $B$ ứng với $E$, $A$ ứng với $D$. Phải viết $\triangle ABC=\triangle DEF$.}}
-\loigiai{$\widehat{B}=\widehat{E}=90^\circ$ nên $AC$, $DF$ là cạnh huyền và $AB$, $DE$ là cạnh góc vuông. Hai tam giác vuông có cạnh huyền và một cạnh góc vuông bằng nhau nên $\triangle ABC=\triangle DEF$.}
+{$\triangle ABC=\triangle EDF$ (cạnh huyền – cạnh góc vuông) \sai{Đỉnh góc vuông $B$ ứng với $E$, $A$ ứng với $D$, nên không viết $\triangle ABC=\triangle EDF$.}}
+\loigiai{$\widehat{B}=\widehat{E}=90^\circ$ nên $AC$, $DF$ là cạnh huyền và $AB$, $DE$ là cạnh góc vuông. Nếu $AC=DF$ thì hai tam giác vuông có cạnh huyền và một cạnh góc vuông bằng nhau nên $\triangle ABC=\triangle DEF$. Nếu $AC\ne DF$ thì hai cạnh huyền khác nhau nên hai tam giác không bằng nhau.}
 \end{ex}
 
 \begin{exfb}

@@ -70,7 +70,7 @@ Tứ giác $ABCD$ có các kí hiệu như hình vẽ. Tên gọi chính xác nh
 \man{2}{Thông hiểu}
 
 \begin{exfb}
-%@ d = chon(20, 30, 40, 50, 60, 70)
+%@ d = 2*ngaunhien(5, 60)
 Hình thang $ABCD$ ($AB\parallel CD$) có $\widehat{A}-\widehat{D}={{d}}^\circ$. Tính số đo góc $A$ (đơn vị độ).
 \shortans{{{(180+d)/2}}}
 \saithuong{{{(180-d)/2}}}{Đó là số đo góc $D$. Góc $A$ lớn hơn góc $D$.}
@@ -144,13 +144,15 @@ Hình bình hành $ABCD$ có $AB={{b+d}}$ cm, $AD={{b}}$ cm. Tia phân giác c�
 \end{exfb}
 
 \begin{extf}
-%@ a = ngaunhien(3, 12)
-Hình thoi $ABCD$ có chu vi ${{4*a}}$ cm và $\widehat{BAD}=60^\circ$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Tam giác $ABD$ là tam giác đều.}
-{\True $BD={{a}}$ cm.}
-{$AC={{2*a}}$ cm.}
-{\True $\widehat{ABC}=120^\circ$.}
-\loigiai{Cạnh hình thoi bằng ${{4*a}}:4={{a}}$ (cm). Tam giác $ABD$ cân tại $A$ ($AB=AD$) có góc $60^\circ$ nên là tam giác đều, $BD=AB={{a}}$ cm. Gọi $O$ là giao điểm hai đường chéo, tam giác $AOB$ vuông tại $O$ nên $AO<AB={{a}}$ cm, do đó $AC=2AO<{{2*a}}$ cm. Hai góc kề một cạnh bù nhau nên $\widehat{ABC}=180^\circ-60^\circ=120^\circ$.}
+%@ a = ngaunhien(3, 15)
+%@ g = chon(60, 120)
+%@ s3 = chon(0, 1)
+Hình thoi $ABCD$ có chu vi ${{4*a}}$ cm và $\widehat{BAD}={{g}}^\circ$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\Neu{g == 60} Tam giác $ABD$ là tam giác đều. \sai{Tam giác $ABD$ cân tại $A$ nhưng có góc ở đỉnh $120^\circ$ nên không đều.}}
+{\Neu{g == 120} $AC={{a}}$ cm. \sai{$\widehat{ABC}=120^\circ$ là góc lớn nhất của tam giác $ABC$ nên $AC$ là cạnh lớn nhất, $AC>AB={{a}}$ cm.}}
+{\Neu{s3 == 1} $\widehat{ABC}={{s3*(180-g) + (1-s3)*g}}^\circ$. \sai{Hai góc kề một cạnh của hình thoi bù nhau nên $\widehat{ABC}=180^\circ-{{g}}^\circ={{180-g}}^\circ$.}}
+{\True $AC\perp BD$.}
+\loigiai{Cạnh hình thoi bằng ${{4*a}}:4={{a}}$ (cm). Hai góc kề một cạnh bù nhau nên $\widehat{ABC}=180^\circ-{{g}}^\circ={{180-g}}^\circ$. Tam giác cân có một góc $60^\circ$ là tam giác đều: nếu $\widehat{BAD}=60^\circ$ thì tam giác $ABD$ đều ($BD={{a}}$ cm); nếu $\widehat{ABC}=60^\circ$ thì tam giác $ABC$ đều ($AC={{a}}$ cm). Hai đường chéo của hình thoi luôn vuông góc.}
 \end{extf}
 
 \begin{extf}

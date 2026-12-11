@@ -44,22 +44,29 @@ Khẳng định nào sau đây đúng?
 \end{ex}
 
 \begin{exfb}
-%@ k = ngaunhien(3, 6)
-Số tự nhiên nhỏ nhất có ${{k}}$ chữ số và chia hết cho $9$ là số nào?
-\shortans{{{10^(k-1)+8}}}
-\saithuong{{{10^(k-1)}}}{Số này có tổng các chữ số bằng $1$, không chia hết cho $9$.}
-\saithuong{{{10^(k-1)+9}}}{Số này có tổng các chữ số bằng $10$, không chia hết cho $9$.}
-\loigiai{Số nhỏ nhất có ${{k}}$ chữ số là ${{10^(k-1)}}$, tổng các chữ số bằng $1$. Cần tổng các chữ số chia hết cho $9$, nên tăng chữ số hàng đơn vị lên $8$. Số cần tìm là ${{10^(k-1)+8}}$.}
+%@ k = ngaunhien(3, 7)
+%@ m = chon(3, 6, 7, 9, 11)
+%@ r = 10^(k-1) % m
+Số tự nhiên nhỏ nhất có ${{k}}$ chữ số và chia hết cho ${{m}}$ là số nào?
+\shortans{{{10^(k-1)+m-r}}}
+\saithuong{{{10^(k-1)}}}{${{10^(k-1)}}$ chia cho ${{m}}$ còn dư ${{r}}$, nên không chia hết cho ${{m}}$.}
+\saithuong{{{10^(k-1)+m}}}{Số này chia cho ${{m}}$ còn dư ${{r}}$. Cần thêm ${{m-r}}$ vào ${{10^(k-1)}}$, không phải thêm ${{m}}$.}
+\loigiai{Số nhỏ nhất có ${{k}}$ chữ số là ${{10^(k-1)}}$. Chia ${{10^(k-1)}}$ cho ${{m}}$ được số dư ${{r}}$, nên phải thêm ${{m}}-{{r}}={{m-r}}$ để được bội của ${{m}}$. Số cần tìm là ${{10^(k-1)+m-r}}$.}
 \end{exfb}
 
 \begin{ex}
-%@ k = ngaunhien(50, 499)
-Số ${{2*k}}$ là
-\choice{\True hợp số}
-{số nguyên tố \sai{${{2*k}}$ chia hết cho $2$, nên ngoài $1$ và chính nó còn có ước $2$.}}
-{không là số nguyên tố, cũng không là hợp số \sai{Chỉ có $0$ và $1$ như vậy.}}
-{chưa đủ dữ kiện để kết luận \sai{Chỉ cần thấy một ước khác $1$ và khác chính nó là kết luận được.}}
-\loigiai{${{2*k}}$ là số chẵn lớn hơn $2$, có ước $2$ khác $1$ và khác chính nó, nên là hợp số.}
+%@ t = chon(1, 1, 1, 2, 2, 2, 3)
+%@ q = chon(2, 3, 5, 7)
+%@ k = ngaunhien(25, 199)
+%@ p = chon(101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199)
+%@ u = chon(0, 1)
+%@ n = (t == 1)*q*k + (t == 2)*p + (t == 3)*u
+Số ${{n}}$ là
+\choice{\Neu{t == 1} hợp số \sai{${{n}}$ chỉ có các ước là $1$ và chính nó (hoặc là $0$, $1$), nên không là hợp số.}}
+{\Neu{t == 2} số nguyên tố \sai{${{n}}$ không phải số tự nhiên lớn hơn $1$ chỉ có hai ước $1$ và chính nó.}}
+{\Neu{t == 3} không là số nguyên tố, cũng không là hợp số \sai{Chỉ có $0$ và $1$ như vậy.}}
+{chưa đủ dữ kiện để kết luận \sai{Tìm các ước của ${{n}}$ là kết luận được.}}
+\loigiai{Số $0$ và số $1$ không là số nguyên tố, cũng không là hợp số. Với số lớn hơn $1$: thử chia cho các số nguyên tố $2$, $3$, $5$, $7$, $11$, $13$. Có ước khác $1$ và khác chính nó thì là hợp số, không có thì là số nguyên tố.}
 \end{ex}
 
 \man{2}{Thông hiểu}
@@ -100,13 +107,15 @@ Nối mỗi biểu thức với giá trị của nó.
 \end{exmatch}
 
 \begin{ex}
-%@ g = chon(12, 18, 30)
+%@ f = chon(2, 3, 4)
+%@ h = ngaunhien(3, 15)
+%@ g = f*h
 Cho $a$, $b$ là các số tự nhiên khác $0$ và $\text{ƯCLN}(a,\,b)={{g}}$. Số nào sau đây chắc chắn là ước chung của $a$ và $b$?
-\choice{\True ${{g/3}}$}
+\choice{\True ${{h}}$}
 {${{2*g}}$ \sai{${{2*g}}$ lớn hơn ƯCLN, mà ước chung không lớn hơn ƯCLN.}}
-{${{g+6}}$ \sai{Ước chung của $a$ và $b$ phải là ước của ${{g}}$, mà ${{g}}$ không chia hết cho ${{g+6}}$.}}
+{${{g+f}}$ \sai{Ước chung của $a$ và $b$ phải là ước của ${{g}}$, mà ${{g}}$ không chia hết cho ${{g+f}}$.}}
 {${{g-1}}$ \sai{Ước chung của $a$ và $b$ phải là ước của ${{g}}$, mà ${{g}}$ không chia hết cho ${{g-1}}$.}}
-\loigiai{Tập hợp các ước chung của $a$ và $b$ bằng tập hợp các ước của $\text{ƯCLN}(a,\,b)={{g}}$. Trong các số đã cho chỉ có ${{g/3}}$ là ước của ${{g}}$.}
+\loigiai{Tập hợp các ước chung của $a$ và $b$ bằng tập hợp các ước của $\text{ƯCLN}(a,\,b)={{g}}$. Trong các số đã cho chỉ có ${{h}}$ là ước của ${{g}}$ (vì ${{g}}={{f}}\cdot{{h}}$).}
 \end{ex}
 
 \begin{extf}
@@ -119,8 +128,8 @@ Cho $a$, $b$ là các số tự nhiên khác $0$. Mỗi khẳng định sau đú
 \end{extf}
 
 \begin{ex}
-%@ a = chon(4, 6, 8, 9, 10)
-%@ b = chon(6, 9, 10, 12, 14, 15)
+%@ a = chon(4, 6, 8, 9, 10, 12, 14, 15)
+%@ b = chon(6, 9, 10, 12, 14, 15, 18, 20, 21, 22, 25, 26, 27, 28)
 %@ L = bcnn(a, b)
 %@ dieukien: a < b && b % a != 0 && ucln(a, b) > 1 && L % (a + b) != 0 && 2*L != a*b
 Một số tự nhiên chia hết cho cả ${{a}}$ và ${{b}}$ thì chắc chắn chia hết cho số nào sau đây?
@@ -158,33 +167,40 @@ Số học sinh của một trường khi xếp hàng $12$, hàng $15$ hay hàng
 \end{exsx}
 
 \begin{ex}
-%@ m = chon(3, 5, 7)
+%@ m = ngaunhien(3, 12)
+%@ c = ngaunhien(1, 11)
+%@ dieukien: c < m
 Bạn An nói: "Với các số tự nhiên $a$, $b$, nếu $(a+b)\,\vdots\,{{m}}$ thì cả $a$ và $b$ đều chia hết cho ${{m}}$." Cặp số nào sau đây cho thấy An nói sai?
-\choice{\True $a=1$, $b={{m-1}}$}
+\choice{\True $a={{c}}$, $b={{m-c}}$}
 {$a={{m}}$, $b={{2*m}}$ \sai{Cả hai số đều chia hết cho ${{m}}$, đúng như lời An, nên chưa chỉ ra An sai.}}
-{$a=1$, $b=1$ \sai{$1+1=2$ không chia hết cho ${{m}}$, nên cặp này không dùng để kiểm tra lời An.}}
+{$a={{c}}$, $b={{m}}$ \sai{$a+b={{c+m}}$ không chia hết cho ${{m}}$, nên cặp này không dùng để kiểm tra lời An.}}
 {$a={{m}}$, $b=1$ \sai{$a+b={{m+1}}$ không chia hết cho ${{m}}$, nên cặp này không dùng để kiểm tra lời An.}}
-\loigiai{Với $a=1$, $b={{m-1}}$ thì $a+b={{m}}$ chia hết cho ${{m}}$, nhưng $1$ không chia hết cho ${{m}}$. Vậy lời An sai.}
+\loigiai{Với $a={{c}}$, $b={{m-c}}$ thì $a+b={{m}}$ chia hết cho ${{m}}$, nhưng ${{c}}$ không chia hết cho ${{m}}$. Vậy lời An sai.}
 \end{ex}
 
 \begin{extf}
-%@ x = ngaunhien(2, 4)
-Cho $n=2^{ {{x}} }\cdot 3\cdot 5$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $n\,\vdots\,30$}
-{$n\,\vdots\,2^{ {{x+1}} }$ \sai{$n={{2^x*15}}$, chia cho $2^{ {{x+1}} }={{2^(x+1)}}$ không hết vì thừa số $2$ chỉ có số mũ ${{x}}$.}}
-{\True $n$ có đúng ba ước nguyên tố.}
-{$n\,\vdots\,9$ \sai{Thừa số $3$ chỉ có số mũ $1$, nên $n$ không chia hết cho $9=3^2$.}}
-\loigiai{$n=2^{ {{x}} }\cdot 3\cdot 5={{2^x*15}}$. Ta có $n=30\cdot 2^{ {{x-1}} }$ nên chia hết cho $30$. Các ước nguyên tố của $n$ là $2$, $3$, $5$.}
+%@ x = ngaunhien(1, 4)
+%@ y = ngaunhien(0, 2)
+%@ z = ngaunhien(0, 2)
+Cho $n={{2^x*3^y*5^z}}$. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\Neu{y >= 1 && z >= 1} $n\,\vdots\,30$ \sai{Phân tích $n$ ra thừa số nguyên tố: thiếu thừa số $3$ hoặc thừa số $5$, nên $n$ không chia hết cho $30=2\cdot 3\cdot 5$.}}
+{\Neu{x >= 2} $n\,\vdots\,4$ \sai{Thừa số $2$ trong $n$ chỉ có số mũ $1$, nên $n$ không chia hết cho $4=2^2$.}}
+{\Neu{(y >= 1) + (z >= 1) == 1} $n$ có đúng hai ước nguyên tố \sai{Phân tích $n$ ra thừa số nguyên tố rồi đếm các thừa số nguyên tố khác nhau: không phải đúng hai.}}
+{\Neu{y >= 2} $n\,\vdots\,9$ \sai{Thừa số $3$ trong $n$ có số mũ nhỏ hơn $2$, nên $n$ không chia hết cho $9=3^2$.}}
+\loigiai{Phân tích ra thừa số nguyên tố: $n={{2^x*3^y*5^z}}=2^{ {{x}} }\cdot 3^{ {{y}} }\cdot 5^{ {{z}} }$ (số mũ $0$ nghĩa là không có thừa số đó). Đọc số mũ của $2$, $3$, $5$ để xét từng khẳng định.}
 \end{extf}
 
 \begin{ex}
-%@ p = chon(3, 5, 7, 11, 13)
-Tìm số tự nhiên $n$ để $n\cdot{{p}}$ là số nguyên tố.
-\choice{\True $n=1$}
-{$n=0$ \sai{$0\cdot{{p}}=0$ không là số nguyên tố.}}
-{$n={{p}}$ \sai{${{p}}\cdot{{p}}={{p*p}}$ có ước ${{p}}$ khác $1$ và khác chính nó, nên là hợp số.}}
-{$n=2$ \sai{$2\cdot{{p}}={{2*p}}$ chia hết cho $2$, nên là hợp số.}}
-\loigiai{Nếu $n\ge 2$ thì $n\cdot{{p}}$ có ước ${{p}}$ khác $1$ và khác $n\cdot{{p}}$, nên là hợp số. Nếu $n=0$ thì tích bằng $0$. Chỉ $n=1$ cho $1\cdot{{p}}={{p}}$ là số nguyên tố.}
+%@ t = chon(1, 2)
+%@ p = chon(3, 5, 7, 11, 13, 17, 19, 23)
+%@ c = chon(4, 6, 8, 9, 10, 12, 14, 15, 21, 25)
+%@ a = (t == 1)*p + (t == 2)*c
+Tìm số tự nhiên $n$ để $n\cdot{{a}}$ là số nguyên tố.
+\choice{\Neu{t == 1} $n=1$ \sai{$1\cdot{{a}}={{a}}$ là hợp số.}}
+{\Neu{t == 2} Không có số $n$ nào \sai{Với $n=1$ thì $1\cdot{{a}}={{a}}$ là số nguyên tố.}}
+{$n=0$ \sai{$0\cdot{{a}}=0$ không là số nguyên tố.}}
+{$n={{a}}$ \sai{${{a}}\cdot{{a}}={{a*a}}$ có ước ${{a}}$ khác $1$ và khác chính nó, nên là hợp số.}}
+\loigiai{Nếu $n=0$ thì tích bằng $0$. Nếu $n\ge 2$ thì $n\cdot{{a}}$ có ước ${{a}}$ khác $1$ và khác $n\cdot{{a}}$, nên là hợp số. Chỉ còn $n=1$, khi đó tích bằng ${{a}}$: được số nguyên tố khi ${{a}}$ là số nguyên tố, còn ${{a}}$ là hợp số thì không có $n$ nào.}
 \end{ex}
 
 \man{4}{Vận dụng cao}

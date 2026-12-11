@@ -9,13 +9,15 @@
 \man{1}{Nhận biết}
 
 \begin{ex}
-%@ a = chon(2, 3, 5, 6, 7, 8, 10)
-Trên trục số, điểm $M$ biểu diễn một số thực âm $x$ và $M$ cách điểm $0$ một khoảng bằng $\sqrt{{{a}}}$. Số $x$ là
-\choice{\True $-\sqrt{{{a}}}$}
-{$\sqrt{{{a}}}$ \sai{$x$ âm nên $M$ nằm bên trái điểm $0$.}}
-{$-{{a}}$ \sai{Khoảng cách là $\sqrt{ {{a}} }$, không phải ${{a}}$.}}
-{${{a}}$ \sai{$x$ là số âm, và khoảng cách đến $0$ là $\sqrt{ {{a}} }$.}}
-\loigiai{$x<0$ nên $M$ nằm bên trái điểm $0$, cách $0$ một khoảng $|x|=\sqrt{{{a}}}$. Vậy $x=-\sqrt{{{a}}}$.}
+%@ a = chon(2, 3, 5, 6, 7, 8, 10, 11, 13, 15)
+%@ p = chon(-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)
+%@ dieukien: p - a != -a
+Trên trục số, điểm $M$ biểu diễn số thực $x$, nằm bên trái điểm biểu diễn số ${{p}}$ và cách điểm đó một khoảng bằng $\sqrt{ {{a}} }$. Số $x$ là
+\choice{\True ${{p}}-\sqrt{ {{a}} }$}
+{${{p}}+\sqrt{ {{a}} }$ \sai{$M$ nằm bên trái điểm ${{p}}$ nên $x$ nhỏ hơn ${{p}}$: phải trừ đi khoảng cách.}}
+{$-\sqrt{ {{a}} }$ \sai{Khoảng cách $\sqrt{ {{a}} }$ tính từ điểm ${{p}}$, không phải từ điểm $0$.}}
+{${{p-a}}$ \sai{Khoảng cách là $\sqrt{ {{a}} }$, không phải ${{a}}$.}}
+\loigiai{$M$ nằm bên trái điểm ${{p}}$ nên $x<{{p}}$, và $x$ cách ${{p}}$ một khoảng $\sqrt{ {{a}} }$. Vậy $x={{p}}-\sqrt{ {{a}} }$.}
 \end{ex}
 
 \begin{exfb}
@@ -146,7 +148,7 @@ Tính $A=\left|-\dfrac{3}{4}\right|\cdot\sqrt{64}-\sqrt{25}$. Sắp xếp các b
 \end{exsx}
 
 \begin{exfb}
-%@ k = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 30)
 Có bao nhiêu số tự nhiên $n$ thỏa mãn $\sqrt{n}<{{k}}$?
 \shortans{{{k*k}}}
 \saithuong{{{k*k-1}}}{Đừng quên $n=0$, vì $\sqrt{0}=0<{{k}}$.}

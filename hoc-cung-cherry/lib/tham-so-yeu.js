@@ -2,7 +2,7 @@
 // máy chủ xử lý như câu cố định (đã gặp hoặc đã luyện thì chỉ tính XP). Hai loại:
 // - đáp án không đổi theo số: Đúng/Sai lúc nào cũng cùng một mẫu (vd Đ Đ S S), chọn đáp án lúc nào cũng cùng một chữ
 //   ("hợp số"), điền lúc nào cũng cùng một số, ghép cặp lúc nào cũng cùng các cặp;
-// - ít bộ số: dựng THU lần chỉ ra không quá IT_BO đề khác nhau (em làm vài lượt là thuộc hết các bộ).
+// - ít bộ số: dựng THU lần chỉ ra không quá IT_BO đề khác nhau (tính cả phương án) (em làm vài lượt là thuộc hết các bộ).
 // Chỉ máy chủ dùng (lib/rut-de.js mucLuc, lib/thi-dau.js taoTran); máy học sinh không tải file này.
 import { instantiate, seeded } from './params.js';
 
@@ -17,13 +17,16 @@ const dapAn = q => {
   return '';
 };
 
+// Cả đề lẫn các phương án / ý / cặp: hai bộ số cùng đề nhưng khác phương án vẫn là hai đề khác nhau
+const deCua = r => [r.stem, ...(r.opts || []).map(o => o.t), ...(r.items || []).map(o => o.t), ...(r.pairs || []).flat()].join('\u0001');
+
 const NHO = new WeakMap();
 export function thamSoYeu(q) {
   if (!q || !q.params) return false;
   if (NHO.has(q)) return NHO.get(q);
   const de = new Set(), da = new Set();
   for (let i = 1; i <= THU; i++) {
-    try { const r = instantiate(q, seeded(Math.imul(i, 2654435761) >>> 0)); de.add(String(r.stem || '')); da.add(dapAn(r)); } catch { /* bộ số lỗi: bỏ qua */ }
+    try { const r = instantiate(q, seeded(Math.imul(i, 2654435761) >>> 0)); de.add(deCua(r)); da.add(dapAn(r)); } catch { /* bộ số lỗi: bỏ qua */ }
   }
   const yeu = de.size > 0 && (da.size <= 1 || de.size <= IT_BO);
   NHO.set(q, yeu);

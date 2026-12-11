@@ -76,13 +76,16 @@ Một hình vẽ gồm các chấm tròn có trục đối xứng $d$. Bên trá
 \end{exfb}
 
 \begin{ex}
-%@ n = chon(1, 2, 4, 5)
+%@ n = chon(1, 2, 4, 5, 7, 8, 10, 11)
+%@ r = (n + 5) % 12 + 1
+%@ c = (n + 2) % 12 + 1
+%@ e = (17 - n) % 12 + 1
 Mặt đồng hồ có các số từ $1$ đến $12$ xếp đều quanh tâm $O$. Quay mặt đồng hồ nửa vòng quanh $O$ thì số ${{n}}$ tới đúng vị trí của số
-\choice{\True ${{n+6}}$}
+\choice{\True ${{r}}$}
 {${{12-n}}$ \sai{Đó là khi gấp theo đường thẳng đi qua số $12$ và số $6$. Quay nửa vòng khác với gấp.}}
-{${{n+3}}$ \sai{Đó là quay một phần tư vòng. Nửa vòng là $6$ khoảng giữa các số.}}
-{${{6-n}}$ \sai{Đó là khi gấp theo đường thẳng đi qua số $3$ và số $9$, không phải quay.}}
-\loigiai{$12$ số chia vòng tròn thành $12$ khoảng bằng nhau. Quay nửa vòng là đi qua $6$ khoảng, nên số ${{n}}$ tới vị trí số ${{n}}+6={{n+6}}$ (hai số này nằm đối diện nhau qua $O$).}
+{${{c}}$ \sai{Đó là quay một phần tư vòng. Nửa vòng là $6$ khoảng giữa các số.}}
+{${{e}}$ \sai{Đó là khi gấp theo đường thẳng đi qua số $3$ và số $9$, không phải quay.}}
+\loigiai{$12$ số chia vòng tròn thành $12$ khoảng bằng nhau. Quay nửa vòng là đi qua $6$ khoảng, nên số ${{n}}$ tới vị trí số ${{r}}$ (hai số này nằm đối diện nhau qua $O$).}
 \end{ex}
 
 \begin{ex}
@@ -115,13 +118,16 @@ Dòng chữ nào sau đây (viết bằng chữ in hoa) có trục đối xứng
 \end{ex}
 
 \begin{extf}
-%@ a = ngaunhien(2, 12)
+%@ a = ngaunhien(2, 15)
+%@ m = chon(3, 6)
+%@ s3 = chon(0, 1)
+%@ s4 = chon(0, 1)
 Lục giác đều $ABCDEF$ có cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True Gấp theo đường thẳng $AD$ thì đỉnh $B$ trùng đỉnh $F$.}
-{\True Gấp theo đường thẳng $CF$ thì đỉnh $A$ trùng đỉnh $E$.}
-{Gấp theo đường thẳng $AD$ thì đỉnh $B$ trùng đỉnh $C$. \sai{$B$ và $C$ nằm cùng một phía của $AD$. Khi gấp, $B$ trùng đỉnh ở phía bên kia là $F$.}}
-{Đường chéo chính $CF$ dài ${{a}}$ cm. \sai{Đường chéo chính gồm hai cạnh của hai tam giác đều ghép lại, dài ${{2*a}}$ cm.}}
-\loigiai{$AD$ là trục đối xứng, $B$ và $F$ là hai đỉnh kề $A$ ở hai phía nên $B$ trùng $F$ (và $C$ trùng $E$). Tương tự, gấp theo $CF$ thì $A$ trùng $E$. Đường chéo chính dài gấp đôi cạnh, bằng ${{2*a}}$ cm.}
+{\Neu{m == 6} Lục giác đều có ${{m}}$ trục đối xứng. \sai{Lục giác đều có $6$ trục: $3$ đường chéo chính và $3$ đường nối trung điểm hai cạnh đối diện.}}
+{\Neu{s3 == 1} Đường chéo chính $CF$ dài ${{s3*2*a + (1-s3)*a}}$ cm. \sai{Đường chéo chính gồm hai cạnh của hai tam giác đều ghép lại, dài ${{2*a}}$ cm.}}
+{\Neu{s4 == 1} Chu vi lục giác là ${{s4*6*a + (1-s4)*4*a}}$ cm. \sai{Lục giác có $6$ cạnh bằng nhau, chu vi là $6\cdot{{a}}={{6*a}}$ cm.}}
+\loigiai{$AD$ là trục đối xứng, $B$ và $F$ là hai đỉnh kề $A$ ở hai phía nên gấp theo $AD$ thì $B$ trùng $F$. Lục giác đều có $6$ trục đối xứng. Đường chéo chính dài gấp đôi cạnh, bằng ${{2*a}}$ cm. Chu vi là $6\cdot{{a}}={{6*a}}$ cm.}
 \end{extf}
 
 \begin{exfb}
@@ -197,13 +203,16 @@ Gấp một tấm bìa theo trục đối xứng $d$ của nó thì hai phần c
 
 \begin{ex}
 %@ k = ngaunhien(3, 15)
-Hình chữ nhật $ABCD$ có chu vi ${{4*k}}$ cm và $AB={{k}}$ cm. Hình chữ nhật này có bao nhiêu trục đối xứng?
+%@ s = chon(0, 1)
+%@ d = ngaunhien(1, 6)
+%@ w = s*k + (1 - s)*(k + d)
+Hình chữ nhật $ABCD$ có chu vi ${{2*(k+w)}}$ cm và $AB={{k}}$ cm. Hình chữ nhật này có bao nhiêu trục đối xứng?
 \goiy{Tính độ dài cạnh $BC$ trước.}
-\choice{\True $4$}
-{$2$ \sai{$BC={{2*k}}-{{k}}={{k}}$ cm bằng $AB$, nên đây là hình vuông.}}
+\choice{\Neu{s == 1} $4$ \sai{$BC={{w}}$ cm khác $AB$, nên đây không phải hình vuông.}}
+{\Neu{s == 0} $2$ \sai{$BC={{k+w}}-{{k}}={{w}}$ cm bằng $AB$, nên đây là hình vuông.}}
 {$1$ \sai{Hình chữ nhật có ít nhất hai trục đi qua trung điểm các cạnh đối.}}
 {$0$ \sai{Hình chữ nhật luôn có trục đối xứng.}}
-\loigiai{Nửa chu vi là ${{2*k}}$ cm nên $BC={{2*k}}-{{k}}={{k}}$ (cm). Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông, có $4$ trục đối xứng.}
+\loigiai{Nửa chu vi là ${{k+w}}$ cm nên $BC={{k+w}}-{{k}}={{w}}$ (cm). Nếu $BC=AB$ thì hình chữ nhật là hình vuông, có $4$ trục đối xứng; nếu $BC\ne AB$ thì chỉ có $2$ trục đi qua trung điểm các cạnh đối.}
 \end{ex}
 
 \begin{exfb}

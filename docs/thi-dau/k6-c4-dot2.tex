@@ -100,7 +100,7 @@ Một mảnh vườn hình chữ nhật có chiều rộng ${{b}}$ m. Nếu tăn
 \end{exfb}
 
 \begin{exfb}
-%@ k = ngaunhien(2, 8)
+%@ k = ngaunhien(2, 25)
 Một sợi dây thép uốn vừa khít thành một tam giác đều cạnh ${{4*k}}$ cm. Uốn lại cả sợi dây đó thành một hình vuông. Cạnh hình vuông dài bao nhiêu xăng-ti-mét?
 \shortans{{{3*k}}}
 \saithuong{{{4*k}}}{Độ dài dây giữ nguyên, không phải cạnh giữ nguyên. Hình vuông có $4$ cạnh nên cạnh ngắn hơn.}
@@ -122,15 +122,19 @@ Một hình chữ nhật và một hình bình hành có cùng cạnh đáy dài
 \end{ex}
 
 \begin{extf}
-%@ a = ngaunhien(8, 20)
-%@ b = ngaunhien(3, 7)
-%@ dieukien: a*b != 2*(a+b)
+%@ a = ngaunhien(8, 30)
+%@ b = ngaunhien(3, 12)
+%@ s1 = chon(0, 1)
+%@ s2 = chon(0, 1)
+%@ s3 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ dieukien: a > b && a*b != 2*(a+b)
 Một mảnh đất hình chữ nhật dài ${{a}}$ m, rộng ${{b}}$ m. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Chu vi mảnh đất là ${{2*(a+b)}}$ m.}
-{Diện tích mảnh đất là ${{2*(a+b)}}\ \mathrm{m}^2$. \sai{Đó là số đo chu vi. Diện tích là chiều dài nhân chiều rộng.}}
-{\True Diện tích mảnh đất là ${{a*b*100}}\ \mathrm{dm}^2$.}
-{Diện tích mảnh đất là ${{a*b*10}}\ \mathrm{dm}^2$. \sai{$1\ \mathrm{m}^2=100\ \mathrm{dm}^2$, không phải $10\ \mathrm{dm}^2$.}}
-\loigiai{Chu vi $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (m). Diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{m}^2)$, mà $1\ \mathrm{m}^2=100\ \mathrm{dm}^2$ nên diện tích là ${{a*b*100}}\ \mathrm{dm}^2$.}
+\choiceTF{\Neu{s1 == 1} Chu vi mảnh đất là ${{s1*2*(a+b) + (1-s1)*(a+b)}}$ m. \sai{Chu vi là $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ m.}}
+{\Neu{s2 == 1} Diện tích mảnh đất là ${{s2*a*b + (1-s2)*2*(a+b)}}\ \mathrm{m}^2$. \sai{Diện tích là chiều dài nhân chiều rộng: ${{a}}\cdot{{b}}={{a*b}}\ \mathrm{m}^2$.}}
+{\Neu{s3 == 1} Diện tích mảnh đất là ${{s3*a*b*100 + (1-s3)*a*b*10}}\ \mathrm{dm}^2$. \sai{$1\ \mathrm{m}^2=100\ \mathrm{dm}^2$, nên diện tích là ${{a*b*100}}\ \mathrm{dm}^2$.}}
+{\Neu{s4 == 1} Diện tích mảnh đất là ${{s4*a*b*10000 + (1-s4)*a*b*100}}\ \mathrm{cm}^2$. \sai{$1\ \mathrm{m}^2=10\,000\ \mathrm{cm}^2$, nên diện tích là ${{a*b*10000}}\ \mathrm{cm}^2$.}}
+\loigiai{Chu vi $2\cdot({{a}}+{{b}})={{2*(a+b)}}$ (m). Diện tích ${{a}}\cdot{{b}}={{a*b}}\ (\mathrm{m}^2)$. Vì $1\ \mathrm{m}^2=100\ \mathrm{dm}^2=10\,000\ \mathrm{cm}^2$ nên diện tích là ${{a*b*100}}\ \mathrm{dm}^2$, hay ${{a*b*10000}}\ \mathrm{cm}^2$.}
 \end{extf}
 
 \begin{ex}
@@ -156,15 +160,19 @@ Một hình thang có diện tích ${{(a+b)*t}}\ \mathrm{cm}^2$, chiều cao ${{
 \end{exfb}
 
 \begin{extf}
-%@ u = ngaunhien(2, 8)
-%@ v = ngaunhien(2, 8)
+%@ u = ngaunhien(2, 12)
+%@ v = ngaunhien(2, 12)
+%@ g = chon(0, 1)
+%@ k = chon(1, 2, 3)
+%@ f = chon(2, 4)
+%@ h = chon(0, 1)
 %@ dieukien: u != v
 Hình chữ nhật $ABCD$ có $AB={{2*u}}$ cm, $BC={{2*v}}$ cm. Gọi $M$, $N$, $P$, $Q$ lần lượt là trung điểm của $AB$, $BC$, $CD$, $DA$. Biết $MNPQ$ là hình thoi. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Hai đường chéo $MP$, $NQ$ của hình thoi dài ${{2*v}}$ cm và ${{2*u}}$ cm.}
-{\True Diện tích hình thoi $MNPQ$ là ${{2*u*v}}\ \mathrm{cm}^2$.}
-{Diện tích hình thoi $MNPQ$ là ${{4*u*v}}\ \mathrm{cm}^2$. \sai{Đó là tích hai đường chéo, còn phải chia $2$. Đó cũng là diện tích hình chữ nhật $ABCD$.}}
-{Diện tích hình thoi $MNPQ$ là ${{u*v}}\ \mathrm{cm}^2$. \sai{Đó là một phần tư diện tích hình chữ nhật. Diện tích hình thoi bằng nửa tích hai đường chéo.}}
-\loigiai{$MP$ nối trung điểm hai cạnh $AB$, $CD$ nên dài bằng $BC={{2*v}}$ cm; $NQ$ dài bằng $AB={{2*u}}$ cm. Diện tích hình thoi là $\dfrac{1}{2}\cdot{{2*v}}\cdot{{2*u}}={{2*u*v}}\ (\mathrm{cm}^2)$, bằng nửa diện tích hình chữ nhật.}
+\choiceTF{\Neu{g == 1} Đường chéo $MP$ dài ${{g*2*v + (1-g)*2*u}}$ cm. \sai{$MP$ nối trung điểm của $AB$ và $CD$ nên dài bằng $BC={{2*v}}$ cm.}}
+{\Neu{k == 1} Diện tích hình thoi $MNPQ$ là ${{(k==1)*2*u*v + (k==2)*4*u*v + (k==3)*u*v}}\ \mathrm{cm}^2$. \sai{Diện tích hình thoi bằng nửa tích hai đường chéo: $\dfrac{1}{2}\cdot{{2*v}}\cdot{{2*u}}={{2*u*v}}\ \mathrm{cm}^2$.}}
+{\Neu{f == 2} Diện tích hình thoi $MNPQ$ bằng $\dfrac{1}{ {{f}} }$ diện tích hình chữ nhật $ABCD$. \sai{Hình thoi có diện tích ${{2*u*v}}\ \mathrm{cm}^2$, bằng nửa diện tích hình chữ nhật ${{4*u*v}}\ \mathrm{cm}^2$.}}
+{\Neu{h == 1} Chu vi hình chữ nhật $ABCD$ là ${{h*4*(u+v) + (1-h)*2*(u+v)}}$ cm. \sai{Chu vi là $2\cdot({{2*u}}+{{2*v}})={{4*(u+v)}}$ cm.}}
+\loigiai{$MP$ nối trung điểm hai cạnh $AB$, $CD$ nên dài bằng $BC={{2*v}}$ cm; $NQ$ dài bằng $AB={{2*u}}$ cm. Diện tích hình thoi là $\dfrac{1}{2}\cdot{{2*v}}\cdot{{2*u}}={{2*u*v}}\ (\mathrm{cm}^2)$, bằng nửa diện tích hình chữ nhật ${{4*u*v}}\ \mathrm{cm}^2$. Chu vi hình chữ nhật là $2\cdot({{2*u}}+{{2*v}})={{4*(u+v)}}$ cm.}
 \end{extf}
 
 \begin{exsx}

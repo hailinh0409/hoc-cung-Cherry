@@ -115,13 +115,15 @@ Ngày 7 cây đậu cao bao nhiêu xăng-ti-mét?
 \end{exfb}
 
 \begin{ex}
-%@ t = ngaunhien(2, 4)
-Hình tròn của một biểu đồ hình quạt tròn được chia thành $20$ hình quạt nhỏ bằng nhau. Biểu đồ biểu diễn kết quả hỏi ${{20*t}}$ bạn, mỗi bạn chọn một ý. Mỗi hình quạt nhỏ ứng với bao nhiêu bạn?
+%@ n = chon(10, 20, 25)
+%@ t = ngaunhien(2, 9)
+%@ dieukien: t != 100/n && 2*t != 100/n && 2*t != n && t != n
+Hình tròn của một biểu đồ hình quạt tròn được chia thành ${{n}}$ hình quạt nhỏ bằng nhau. Biểu đồ biểu diễn kết quả hỏi ${{n*t}}$ bạn, mỗi bạn chọn một ý. Mỗi hình quạt nhỏ ứng với bao nhiêu bạn?
 \choice{\True ${{t}}$ bạn}
-{$5$ bạn \sai{$5\%$ là tỉ lệ của mỗi hình quạt nhỏ, chưa phải số bạn.}}
-{${{4*t}}$ bạn \sai{Mỗi hình quạt nhỏ là một phần hai mươi hình tròn, không phải một phần năm.}}
-{$20$ bạn \sai{$20$ là số hình quạt nhỏ.}}
-\loigiai{${{20*t}}$ bạn chia đều cho $20$ hình quạt nhỏ, mỗi hình quạt ứng với ${{20*t}}:20={{t}}$ (bạn).}
+{${{100/n}}$ bạn \sai{${{100/n}}\%$ là tỉ lệ của mỗi hình quạt nhỏ, chưa phải số bạn.}}
+{${{2*t}}$ bạn \sai{Chia ${{n*t}}$ bạn đều cho ${{n}}$ hình quạt nhỏ: ${{n*t}}:{{n}}={{t}}$.}}
+{${{n}}$ bạn \sai{${{n}}$ là số hình quạt nhỏ.}}
+\loigiai{${{n*t}}$ bạn chia đều cho ${{n}}$ hình quạt nhỏ, mỗi hình quạt ứng với ${{n*t}}:{{n}}={{t}}$ (bạn).}
 \end{ex}
 
 \man{2}{Thông hiểu}
@@ -136,17 +138,19 @@ Lớp 7B có $50$ học sinh. Nối mỗi tỉ lệ trên biểu đồ hình qu�
 \end{exmatch}
 
 \begin{ex}
-%@ a = ngaunhien(20, 30)
-%@ u = ngaunhien(3, 7)
-%@ v = ngaunhien(9, 14)
-%@ w = ngaunhien(3, 7)
-%@ dieukien: u != w
+%@ a = ngaunhien(20, 40)
+%@ m = chon(1, 2, 3)
+%@ B = ngaunhien(9, 15)
+%@ u = (m == 1)*B + (m != 1)*ngaunhien(2, 7)
+%@ v = (m == 2)*B + (m != 2)*ngaunhien(2, 7)
+%@ w = (m == 3)*B + (m != 3)*ngaunhien(2, 7)
+%@ dieukien: u != v && v != w && u != w
 Số khách ghé một cửa hàng sách từ thứ Hai đến thứ Năm lần lượt là ${{a}}$; ${{a+u}}$; ${{a+u-v}}$; ${{a+u-v+w}}$ người. Trên biểu đồ đoạn thẳng biểu diễn các số liệu này, đoạn thẳng nào dốc nhất (số khách thay đổi nhiều nhất)?
-\choice{\True Từ thứ Ba đến thứ Tư}
-{Từ thứ Hai đến thứ Ba \sai{Đoạn này chỉ tăng ${{u}}$ người.}}
-{Từ thứ Tư đến thứ Năm \sai{Đoạn này chỉ tăng ${{w}}$ người.}}
+\choice{\Neu{m == 2} Từ thứ Ba đến thứ Tư \sai{Đoạn này chỉ giảm ${{v}}$ người.}}
+{\Neu{m == 1} Từ thứ Hai đến thứ Ba \sai{Đoạn này chỉ tăng ${{u}}$ người.}}
+{\Neu{m == 3} Từ thứ Tư đến thứ Năm \sai{Đoạn này chỉ tăng ${{w}}$ người.}}
 {Các đoạn dốc như nhau \sai{Mức thay đổi của ba đoạn là ${{u}}$, ${{v}}$, ${{w}}$ người, khác nhau.}}
-\loigiai{Số khách thay đổi ${{u}}$ (tăng), ${{v}}$ (giảm), ${{w}}$ (tăng) người. Thay đổi nhiều nhất là ${{v}}$ người, từ thứ Ba đến thứ Tư. Đoạn đi xuống cũng có thể là đoạn dốc nhất.}
+\loigiai{Số khách thay đổi ${{u}}$ (tăng), ${{v}}$ (giảm), ${{w}}$ (tăng) người. Đoạn ứng với mức thay đổi lớn nhất (${{max(u, max(v, w))}}$ người) là đoạn dốc nhất; đoạn đi xuống cũng có thể là đoạn dốc nhất.}
 \end{ex}
 
 \begin{extf}
@@ -159,12 +163,14 @@ Mỗi khẳng định sau về việc chọn biểu đồ đúng hay sai?
 \end{extf}
 
 \begin{exfb}
-%@ p = 5*ngaunhien(2, 6)
-Một biểu đồ hình quạt tròn có ba phần. Phần "Cam" chiếm ${{p}}\%$, phần "Xoài" gấp đôi phần "Cam", phần còn lại là "Ổi". Phần "Ổi" chiếm bao nhiêu phần trăm?
-\shortans{{{100-3*p}}}
-\saithuong{{{3*p}}}{Đó là tổng hai phần Cam và Xoài. Lấy $100\%$ trừ đi tổng đó.}
-\saithuong{{{100-2*p}}}{Còn phải trừ cả phần Cam.}
-\loigiai{Xoài chiếm $2\cdot{{p}}\%={{2*p}}\%$. Ổi chiếm $100\%-{{p}}\%-{{2*p}}\%={{100-3*p}}\%$.}
+%@ p = ngaunhien(5, 30)
+%@ r = chon(2, 3)
+%@ dieukien: (1 + r)*p < 100
+Một biểu đồ hình quạt tròn có ba phần. Phần "Cam" chiếm ${{p}}\%$, phần "Xoài" gấp ${{r}}$ lần phần "Cam", phần còn lại là "Ổi". Phần "Ổi" chiếm bao nhiêu phần trăm?
+\shortans{{{100-(1+r)*p}}}
+\saithuong{{{(1+r)*p}}}{Đó là tổng hai phần Cam và Xoài. Lấy $100\%$ trừ đi tổng đó.}
+\saithuong{{{100-r*p}}}{Còn phải trừ cả phần Cam.}
+\loigiai{Xoài chiếm ${{r}}\cdot{{p}}\%={{r*p}}\%$. Ổi chiếm $100\%-{{p}}\%-{{r*p}}\%={{100-(1+r)*p}}\%$.}
 \end{exfb}
 
 \begin{ex}
@@ -193,16 +199,23 @@ Từ biểu đồ, ta biết chắc điều nào?
 \end{ex}
 
 \begin{ex}
-%@ a = ngaunhien(3, 6)
-%@ b = a + ngaunhien(3, 6)
-%@ c = ngaunhien(1, 2)
-%@ d = b + ngaunhien(3, 6)
-Bạn Tú đo chiều cao (cm) của một cây đậu đang lớn vào ngày 2, ngày 4, ngày 6, ngày 8, được lần lượt ${{a}}$; ${{b}}$; ${{c}}$; ${{d}}$ để vẽ biểu đồ đoạn thẳng. Số liệu của ngày nào có thể đã ghi nhầm?
-\choice{\True Ngày 6}
-{Ngày 2 \sai{Nếu bỏ ngày 2 thì ngày 6 (${{c}}$ cm) vẫn thấp hơn ngày 4 (${{b}}$ cm).}}
-{Ngày 4 \sai{Nếu bỏ ngày 4 thì ngày 6 (${{c}}$ cm) vẫn thấp hơn ngày 2 (${{a}}$ cm).}}
-{Ngày 8 \sai{${{d}}$ cm cao hơn các ngày trước, hợp lí với cây đang lớn.}}
-\loigiai{Cây đang lớn thì chiều cao không giảm. Ngày 6 ghi ${{c}}$ cm, thấp hơn cả ngày 2 và ngày 4, nên số liệu ngày 6 có thể đã ghi nhầm.}
+%@ h1 = ngaunhien(3, 8)
+%@ h2 = h1 + ngaunhien(2, 6)
+%@ h3 = h2 + ngaunhien(2, 6)
+%@ h4 = h3 + ngaunhien(2, 6)
+%@ hi = h4 + ngaunhien(2, 6)
+%@ lo = ngaunhien(1, h1 - 1)
+%@ w = chon(2, 4, 6, 8)
+%@ a = (w == 2)*hi + (w != 2)*h1
+%@ b = (w == 4)*hi + (w != 4)*h2
+%@ c = (w == 6)*lo + (w != 6)*h3
+%@ d = (w == 8)*lo + (w != 8)*h4
+Bạn Tú đo chiều cao (cm) của một cây đậu đang lớn vào ngày 2, ngày 4, ngày 6, ngày 8, được lần lượt ${{a}}$; ${{b}}$; ${{c}}$; ${{d}}$ để vẽ biểu đồ đoạn thẳng. Số liệu của đúng một ngày đã ghi nhầm. Đó là ngày nào?
+\choice{\Neu{w == 6} Ngày 6 \sai{Bỏ số liệu ngày 6 thì các số còn lại vẫn không tăng dần.}}
+{\Neu{w == 2} Ngày 2 \sai{Bỏ số liệu ngày 2 thì các số còn lại vẫn không tăng dần.}}
+{\Neu{w == 4} Ngày 4 \sai{Bỏ số liệu ngày 4 thì các số còn lại vẫn không tăng dần.}}
+{\Neu{w == 8} Ngày 8 \sai{Bỏ số liệu ngày 8 thì các số còn lại vẫn không tăng dần.}}
+\loigiai{Cây đang lớn thì chiều cao tăng dần theo ngày. Thử bỏ từng ngày: chỉ khi bỏ số liệu ngày ${{w}}$ thì ba số còn lại mới tăng dần, nên ngày ${{w}}$ đã ghi nhầm.}
 \end{ex}
 
 \man{3}{Vận dụng}
@@ -274,9 +287,9 @@ Mỗi khẳng định sau đúng hay sai?
 
 \begin{ex}
 %@ k = ngaunhien(2, 4)
-%@ q = 5*ngaunhien(2, 4)
+%@ q = ngaunhien(3, 25)
 %@ p = k*q
-%@ dieukien: p*k <= 100 && q != 100 - p && p - k != 100 - p && 100 - p != p*k
+%@ dieukien: p*k <= 100 && q != 100 - p && p - k != 100 - p && 100 - p != p*k && p - k != q
 Trên biểu đồ hình quạt tròn về môn thể thao yêu thích, phần Bóng đá chiếm ${{p}}\%$. Số bạn thích Bóng đá gấp ${{k}}$ lần số bạn thích Bơi. Phần Bơi chiếm bao nhiêu phần trăm?
 \choice{\True ${{q}}\%$}
 {${{p-k}}\%$ \sai{"Gấp ${{k}}$ lần" thì chia cho ${{k}}$, không trừ.}}

@@ -116,12 +116,16 @@ Cho $\widehat{xOy}={{a}}^\circ$. Lấy điểm $A$ trên tia $Ox$ ($A\ne O$), v�
 
 \begin{extf}
 %@ t = ngaunhien(30, 80)
+%@ s3 = chon(0, 1)
+%@ d = ngaunhien(5, 15)
+%@ s4 = chon(0, 1)
+%@ dieukien: t + d != 180 - t
 Cho $a\parallel b$. Đường thẳng $c$ cắt $a$ tại $A$ và tạo với $a$ một góc ${{t}}^\circ$. Qua $A$ vẽ đường thẳng $d$ song song với $b$. Mỗi khẳng định sau đúng hay sai?
 \choiceTF{\True $d$ trùng với $a$.}
-{\True $c$ cắt $b$.}
-{\True Trong các góc tạo bởi $c$ và $b$ có góc bằng ${{t}}^\circ$.}
 {Qua $A$ còn vẽ được một đường thẳng khác $a$ song song với $b$. \sai{$A$ nằm ngoài $b$. Theo tiên đề Euclid, qua $A$ chỉ có một đường thẳng song song với $b$, đó là $a$.}}
-\loigiai{Qua $A$ (ở ngoài $b$) chỉ có một đường thẳng song song với $b$ nên $d$ trùng $a$. Nếu $c\parallel b$ thì qua $A$ có hai đường thẳng $a$, $c$ cùng song song với $b$, vô lí; vậy $c$ cắt $b$. Vì $a\parallel b$ nên góc đồng vị với góc ${{t}}^\circ$ tại giao điểm của $c$ và $b$ cũng bằng ${{t}}^\circ$.}
+{\Neu{s3 == 1} Trong các góc tạo bởi $c$ và $b$ có góc bằng ${{s3*t + (1-s3)*(t+d)}}^\circ$. \sai{Vì $a\parallel b$ nên các góc tạo bởi $c$ và $b$ bằng các góc tạo bởi $c$ và $a$: ${{t}}^\circ$ hoặc ${{180-t}}^\circ$.}}
+{\Neu{s4 == 1} Trong các góc tạo bởi $c$ và $d$ có góc bằng ${{s4*t + (1-s4)*90}}^\circ$. \sai{$d$ trùng với $a$, nên các góc tạo bởi $c$ và $d$ là ${{t}}^\circ$ hoặc ${{180-t}}^\circ$.}}
+\loigiai{Qua $A$ (ở ngoài $b$) chỉ có một đường thẳng song song với $b$ nên $d$ trùng $a$, và các góc tạo bởi $c$, $d$ cũng là ${{t}}^\circ$, ${{180-t}}^\circ$. Vì $a\parallel b$ nên góc đồng vị với góc ${{t}}^\circ$ tại giao điểm của $c$ và $b$ cũng bằng ${{t}}^\circ$; các góc tạo bởi $c$ và $b$ là ${{t}}^\circ$ hoặc ${{180-t}}^\circ$.}
 \end{extf}
 
 \begin{exfb}
@@ -207,6 +211,10 @@ Hai góc $\widehat{xOy}$ và $\widehat{yOz}$ kề bù, $\widehat{xOy}={{2*k}}^\c
 
 \begin{extf}
 %@ a = ngaunhien(30, 80)
+%@ s1 = chon(0, 1)
+%@ s2 = chon(0, 1)
+%@ s3 = chon(0, 1)
+%@ s4 = chon(0, 1)
 Cho $\widehat{xOy}={{a}}^\circ$ và điểm $A$ nằm trong góc đó. Vẽ $AB\parallel Ox$ ($B$ thuộc tia $Oy$) và $AC\parallel Oy$ ($C$ thuộc tia $Ox$) như hình. Mỗi khẳng định sau đúng hay sai?
 \begin{tikzpicture}
 \coordinate (O) at (0,0);
@@ -221,10 +229,10 @@ Cho $\widehat{xOy}={{a}}^\circ$ và điểm $A$ nằm trong góc đó. Vẽ $AB\
 \fill (C) circle (1.5pt) node[below]{$C$};
 \fill (A) circle (1.5pt) node[right]{$A$};
 \end{tikzpicture}
-\choiceTF{\True $\widehat{OBA}={{180-a}}^\circ$}
-{\True $\widehat{OCA}={{180-a}}^\circ$}
-{\True $\widehat{BAC}={{a}}^\circ$}
-{$\widehat{ABy}={{180-a}}^\circ$ \sai{$\widehat{ABy}$ đồng vị với $\widehat{xOy}$ (vì $AB\parallel Ox$) nên bằng ${{a}}^\circ$.}}
+\choiceTF{\Neu{s1 == 1} $\widehat{OBA}={{s1*(180-a) + (1-s1)*a}}^\circ$ \sai{$\widehat{OBA}$ kề bù với $\widehat{ABy}={{a}}^\circ$ nên bằng ${{180-a}}^\circ$.}}
+{\Neu{s2 == 1} $\widehat{OCA}={{s2*(180-a) + (1-s2)*a}}^\circ$ \sai{$AC\parallel Oy$ nên góc đồng vị bằng ${{a}}^\circ$, suy ra $\widehat{OCA}$ (kề bù) bằng ${{180-a}}^\circ$.}}
+{\Neu{s3 == 1} $\widehat{BAC}={{s3*a + (1-s3)*(180-a)}}^\circ$ \sai{$\widehat{BAC}$ bù với $\widehat{OBA}={{180-a}}^\circ$ nên bằng ${{a}}^\circ$.}}
+{\Neu{s4 == 1} $\widehat{ABy}={{s4*a + (1-s4)*(180-a)}}^\circ$ \sai{$\widehat{ABy}$ đồng vị với $\widehat{xOy}$ (vì $AB\parallel Ox$) nên bằng ${{a}}^\circ$.}}
 \loigiai{$AB\parallel Ox$ nên $\widehat{ABy}=\widehat{xOy}={{a}}^\circ$ (đồng vị), suy ra $\widehat{OBA}=180^\circ-{{a}}^\circ={{180-a}}^\circ$ (kề bù). Tương tự, $AC\parallel Oy$ nên $\widehat{OCA}={{180-a}}^\circ$. Đường thẳng $AB$ cắt hai đường thẳng song song $AC$, $OB$; hai góc $\widehat{BAC}$, $\widehat{OBA}$ nằm cùng phía đối với $AB$ (giữa hai đường thẳng đó) nên bù nhau, do đó $\widehat{BAC}=180^\circ-{{180-a}}^\circ={{a}}^\circ$.}
 \end{extf}
 
@@ -240,7 +248,7 @@ Tia $Oz$ nằm giữa hai tia $Ox$, $Oy$. Tia $Om$ là tia phân giác của $\w
 \end{exfb}
 
 \begin{exfb}
-%@ n = ngaunhien(3, 6)
+%@ n = ngaunhien(3, 15)
 Có ${{n}}$ đường thẳng đôi một song song. Đường thẳng $c$ cắt cả ${{n}}$ đường thẳng đó. Có bao nhiêu cặp góc so le trong (mỗi góc có đỉnh là giao điểm của $c$ với một trong ${{n}}$ đường thẳng)?
 \goiy{Xét từng cặp hai đường thẳng song song, không chỉ hai đường liền nhau.}
 \shortans{{{n*(n-1)}}}
@@ -251,11 +259,13 @@ Có ${{n}}$ đường thẳng đôi một song song. Đường thẳng $c$ cắt
 
 \begin{ex}
 %@ p = ngaunhien(50, 80)
-Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ tại $A$, $B$; $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}={{p}}^\circ$, $\widehat{ABN}={{180-p}}^\circ$. Bạn Tú kết luận “$a\parallel b$ vì hai góc có tổng $180^\circ$”. Nhận xét nào đúng?
+%@ s = chon(0, 1)
+%@ q = s*p + (1 - s)*(180 - p)
+Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ tại $A$, $B$; $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}={{p}}^\circ$, $\widehat{ABN}={{q}}^\circ$. Bạn Tú kết luận “$a\parallel b$”. Nhận xét nào đúng?
 \goiy{Hai góc này ở vị trí nào? Nếu $a\parallel b$ thì chúng phải thế nào?}
-\choice{\True Tú sai, $a$ và $b$ cắt nhau}
-{Tú đúng \sai{$M$, $N$ khác phía nên đây là cặp góc so le trong; muốn $a\parallel b$ cần chúng bằng nhau, mà ${{p}}^\circ\ne{{180-p}}^\circ$.}}
-{Chưa đủ dữ kiện để biết $a$, $b$ song song hay cắt nhau \sai{Nếu $a\parallel b$ thì cặp góc so le trong này phải bằng nhau. Chúng không bằng nhau nên $a$ cắt $b$.}}
+\choice{\Neu{s == 0} Tú sai, $a$ và $b$ cắt nhau \sai{Cặp góc so le trong bằng nhau nên $a\parallel b$.}}
+{\Neu{s == 1} Tú đúng \sai{$M$, $N$ khác phía nên đây là cặp góc so le trong; muốn $a\parallel b$ cần chúng bằng nhau, mà ${{p}}^\circ\ne{{q}}^\circ$.}}
+{Chưa đủ dữ kiện để biết $a$, $b$ song song hay cắt nhau \sai{So sánh cặp góc so le trong là kết luận được.}}
 {Tú sai, $a\perp b$ \sai{Không có dữ kiện nào cho góc giữa $a$ và $b$ là góc vuông.}}
-\loigiai{$\widehat{MAB}$ và $\widehat{ABN}$ là cặp góc so le trong, ${{p}}^\circ\ne{{180-p}}^\circ$. Nếu $a\parallel b$ thì chúng bằng nhau, vô lí. Vậy $a$ và $b$ cắt nhau; Tú nhầm với trường hợp hai góc nằm cùng phía.}
+\loigiai{$\widehat{MAB}$ và $\widehat{ABN}$ là cặp góc so le trong. Nếu chúng bằng nhau thì $a\parallel b$. Nếu không bằng nhau thì $a$, $b$ cắt nhau (vì nếu $a\parallel b$ thì cặp góc so le trong phải bằng nhau). Chú ý: tổng hai góc bằng $180^\circ$ chỉ dùng cho cặp góc trong cùng phía.}
 \end{ex}

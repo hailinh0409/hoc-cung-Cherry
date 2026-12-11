@@ -76,21 +76,37 @@ $MA$ là tiếp tuyến của đường tròn $(O;\,{{R}}\text{ cm})$ tại $A$,
 \end{ex}
 
 \begin{exfb}
-%@ k = ngaunhien(1, 4)
-Dây $AB$ của đường tròn $(O;\,{{5*k}}\text{ cm})$ dài ${{8*k}}$ cm. Tính khoảng cách từ $O$ đến đường thẳng $AB$ (đơn vị cm).
-\shortans{{{3*k}}}
-\saithuong{{{4*k}}}{Đó là $AH$, nửa dây. Cần tính $OH$.}
-\loigiai{Gọi $H$ là trung điểm của $AB$. $OA=OB$ nên tam giác $OAB$ cân tại $O$, trung tuyến $OH$ cũng là đường cao, $OH\perp AB$. $AH={{4*k}}$ cm, $OH=\sqrt{ {{25*k*k}}-{{16*k*k}} }={{3*k}}$ cm.}
+%@ t = chon(1, 2, 3, 4)
+%@ k = ngaunhien(1, 3)
+%@ s = chon(0, 1)
+%@ a = (t == 1)*3 + (t == 2)*5 + (t == 3)*8 + (t == 4)*7
+%@ b = (t == 1)*4 + (t == 2)*12 + (t == 3)*15 + (t == 4)*24
+%@ c = (t == 1)*5 + (t == 2)*13 + (t == 3)*17 + (t == 4)*25
+%@ h = (s*b + (1 - s)*a)*k
+%@ d = (s*a + (1 - s)*b)*k
+%@ R = c*k
+%@ dieukien: R <= 34
+Dây $AB$ của đường tròn $(O;\,{{R}}\text{ cm})$ dài ${{2*h}}$ cm. Tính khoảng cách từ $O$ đến đường thẳng $AB$ (đơn vị cm).
+\shortans{{{d}}}
+\saithuong{{{h}}}{Đó là $AH$, nửa dây. Cần tính $OH$.}
+\loigiai{Gọi $H$ là trung điểm của $AB$. $OA=OB$ nên tam giác $OAB$ cân tại $O$, trung tuyến $OH$ cũng là đường cao, $OH\perp AB$. $AH={{h}}$ cm, $OH=\sqrt{ {{R*R}}-{{h*h}} }={{d}}$ cm.}
 \end{exfb}
 
 \begin{ex}
+%@ t = chon(1, 2, 3, 4)
 %@ k = ngaunhien(1, 3)
-Hình chữ nhật $ABCD$ có $AB={{6*k}}$ cm, $BC={{8*k}}$ cm. Đường tròn $(A;\,{{10*k}}\text{ cm})$ đi qua đỉnh nào của hình chữ nhật?
-\choice{\True Đỉnh $C$}
-{Đỉnh $B$ \sai{$AB={{6*k}}$ cm nhỏ hơn bán kính nên $B$ nằm trong đường tròn.}}
-{Đỉnh $D$ \sai{$AD=BC={{8*k}}$ cm nhỏ hơn bán kính nên $D$ nằm trong đường tròn.}}
-{Không đỉnh nào \sai{Tính đường chéo $AC$ theo định lí Pythagore.}}
-\loigiai{$AC=\sqrt{AB^2+BC^2}=\sqrt{ {{36*k*k}}+{{64*k*k}} }={{10*k}}$ cm, bằng bán kính, nên đường tròn đi qua $C$. $AB$, $AD$ đều nhỏ hơn bán kính.}
+%@ m = chon(1, 2, 3, 4)
+%@ a = ((t == 1)*3 + (t == 2)*5 + (t == 3)*8 + (t == 4)*7)*k
+%@ b = ((t == 1)*4 + (t == 2)*12 + (t == 3)*15 + (t == 4)*24)*k
+%@ c = ((t == 1)*5 + (t == 2)*13 + (t == 3)*17 + (t == 4)*25)*k
+%@ r = (m == 1)*a + (m == 2)*b + (m == 3)*c + (m == 4)*(c + ngaunhien(1, 3))
+%@ dieukien: c <= 34
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Đường tròn $(A;\,{{r}}\text{ cm})$ đi qua đỉnh nào của hình chữ nhật?
+\choice{\Neu{m == 3} Đỉnh $C$ \sai{$AC={{c}}$ cm, khác bán kính ${{r}}$ cm.}}
+{\Neu{m == 1} Đỉnh $B$ \sai{$AB={{a}}$ cm, khác bán kính ${{r}}$ cm.}}
+{\Neu{m == 2} Đỉnh $D$ \sai{$AD=BC={{b}}$ cm, khác bán kính ${{r}}$ cm.}}
+{\Neu{m == 4} Không đỉnh nào \sai{Một đỉnh có khoảng cách tới $A$ đúng bằng bán kính ${{r}}$ cm.}}
+\loigiai{Đường tròn tâm $A$ đi qua một đỉnh khi khoảng cách từ $A$ đến đỉnh đó bằng bán kính. $AB={{a}}$ cm, $AD=BC={{b}}$ cm, $AC=\sqrt{AB^2+BC^2}=\sqrt{ {{a*a}}+{{b*b}} }={{c}}$ cm; so sánh với bán kính ${{r}}$ cm.}
 \end{ex}
 
 \begin{exfb}
@@ -151,12 +167,14 @@ Cho tam giác $ABC$ có ba góc nhọn, hai đường cao $BD$, $CE$, $M$ là tr
 
 \begin{ex}
 %@ m = ngaunhien(1, 4)
-Tam giác $ABC$ vuông tại $A$ có $AB={{15*m}}$ cm, $AC={{20*m}}$ cm. Đường thẳng $BC$ và đường tròn $(A;\,{{12*m}}\text{ cm})$
-\choice{\True tiếp xúc nhau}
-{cắt nhau tại hai điểm \sai{Khoảng cách từ $A$ đến $BC$ đúng bằng bán kính ${{12*m}}$ cm, không nhỏ hơn.}}
-{không giao nhau \sai{Khoảng cách từ $A$ đến $BC$ là đường cao $AH={{12*m}}$ cm, không lớn hơn bán kính.}}
+%@ s = chon(-1, 0, 1)
+%@ r = 12*m + s*ngaunhien(1, 3)
+Tam giác $ABC$ vuông tại $A$ có $AB={{15*m}}$ cm, $AC={{20*m}}$ cm. Đường thẳng $BC$ và đường tròn $(A;\,{{r}}\text{ cm})$
+\choice{\Neu{s == 0} tiếp xúc nhau \sai{Khoảng cách từ $A$ đến $BC$ là $AH={{12*m}}$ cm, khác bán kính ${{r}}$ cm.}}
+{\Neu{s == 1} cắt nhau tại hai điểm \sai{Cắt nhau khi khoảng cách $AH={{12*m}}$ cm nhỏ hơn bán kính, ở đây không phải vậy.}}
+{\Neu{s == -1} không giao nhau \sai{Không giao nhau khi khoảng cách $AH={{12*m}}$ cm lớn hơn bán kính, ở đây không phải vậy.}}
 {chưa đủ dữ kiện để kết luận \sai{Tính được khoảng cách $AH$ từ $AB$, $AC$, $BC$.}}
-\loigiai{$BC=\sqrt{ {{225*m*m}}+{{400*m*m}} }={{25*m}}$ cm. Kẻ đường cao $AH$. Hai lần diện tích tam giác bằng $AH\cdot BC=AB\cdot AC$, nên $AH=\dfrac{ {{15*m}}\cdot{{20*m}} }{ {{25*m}} }={{12*m}}$ cm, bằng bán kính. Vậy $BC$ tiếp xúc với đường tròn.}
+\loigiai{$BC=\sqrt{ {{225*m*m}}+{{400*m*m}} }={{25*m}}$ cm. Kẻ đường cao $AH$. Hai lần diện tích tam giác bằng $AH\cdot BC=AB\cdot AC$, nên $AH=\dfrac{ {{15*m}}\cdot{{20*m}} }{ {{25*m}} }={{12*m}}$ cm. So sánh $AH$ với bán kính ${{r}}$ cm: bằng thì tiếp xúc, nhỏ hơn thì cắt nhau tại hai điểm, lớn hơn thì không giao nhau.}
 \end{ex}
 
 \begin{exfb}
@@ -171,7 +189,7 @@ Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{r}}\text{ cm})$ cắt n
 \end{exfb}
 
 \begin{ex}
-%@ R = chon(4, 6, 8, 10)
+%@ R = ngaunhien(2, 14)
 Cho đường tròn $(O;\,{{R}}\text{ cm})$ và dây $AB$ với $\widehat{AOB}=90^\circ$. Diện tích phần hình tròn giới hạn bởi dây $AB$ và cung nhỏ $AB$ là
 \choice{\True $({{R*R/4}}\pi-{{R*R/2}})$ cm$^2$}
 {${{R*R/4}}\pi$ cm$^2$ \sai{Đó là diện tích hình quạt $OAB$; còn phải trừ diện tích tam giác $OAB$.}}
@@ -192,8 +210,16 @@ Tam giác $ABC$ vuông tại $A$ có $AB=6$ cm, $AC=8$ cm. Vẽ đường tròn 
 \man{4}{Vận dụng cao}
 
 \begin{exfb}
-%@ k = ngaunhien(1, 4)
-Từ điểm $M$ nằm ngoài đường tròn $(O;\,{{3*k}}\text{ cm})$ với $MO={{5*k}}$ cm, kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là tiếp điểm). Tiếp tuyến tại điểm $C$ thuộc cung nhỏ $AB$ cắt $MA$, $MB$ lần lượt tại $D$, $E$. Tính chu vi tam giác $MDE$ (đơn vị cm).
+%@ t = chon(1, 2, 3, 4)
+%@ k = ngaunhien(1, 3)
+%@ w = chon(0, 1)
+%@ a = (t == 1)*3 + (t == 2)*5 + (t == 3)*8 + (t == 4)*7
+%@ b = (t == 1)*4 + (t == 2)*12 + (t == 3)*15 + (t == 4)*24
+%@ R = (w*a + (1 - w)*b)*k
+%@ T = (w*b + (1 - w)*a)*k
+%@ D = ((t == 1)*5 + (t == 2)*13 + (t == 3)*17 + (t == 4)*25)*k
+%@ dieukien: D <= 34
+Từ điểm $M$ nằm ngoài đường tròn $(O;\,{{R}}\text{ cm})$ với $MO={{D}}$ cm, kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là tiếp điểm). Tiếp tuyến tại điểm $C$ thuộc cung nhỏ $AB$ cắt $MA$, $MB$ lần lượt tại $D$, $E$. Tính chu vi tam giác $MDE$ (đơn vị cm).
 \begin{tikzpicture}
 \coordinate (O) at (0,0); \coordinate (M) at (3.33,0);
 \coordinate (A) at (1.2,1.6); \coordinate (B) at (1.2,-1.6);
@@ -206,9 +232,9 @@ Từ điểm $M$ nằm ngoài đường tròn $(O;\,{{3*k}}\text{ cm})$ với $M
 \node[right] at (M){$M$}; \node[left] at (C){$C$}; \node[above right] at (D){$D$}; \node[below right] at (E){$E$};
 \end{tikzpicture}
 \goiy{Dùng tính chất hai tiếp tuyến cắt nhau tại $D$ và tại $E$.}
-\shortans{{{8*k}}}
-\saithuong{{{4*k}}}{Đó là $MA$. Chu vi tam giác $MDE$ bằng $MA+MB$.}
-\loigiai{$MA=\sqrt{MO^2-OA^2}=\sqrt{ {{25*k*k}}-{{9*k*k}} }={{4*k}}$ cm, $MB=MA$. Theo tính chất hai tiếp tuyến cắt nhau, $DC=DA$ và $EC=EB$. Chu vi tam giác $MDE$ là $MD+DC+CE+EM=MD+DA+EB+EM=MA+MB={{8*k}}$ cm.}
+\shortans{{{2*T}}}
+\saithuong{{{T}}}{Đó là $MA$. Chu vi tam giác $MDE$ bằng $MA+MB$.}
+\loigiai{$MA=\sqrt{MO^2-OA^2}=\sqrt{ {{D*D}}-{{R*R}} }={{T}}$ cm, $MB=MA$. Theo tính chất hai tiếp tuyến cắt nhau, $DC=DA$ và $EC=EB$. Chu vi tam giác $MDE$ là $MD+DC+CE+EM=MD+DA+EB+EM=MA+MB={{2*T}}$ cm.}
 \end{exfb}
 
 \begin{exfb}

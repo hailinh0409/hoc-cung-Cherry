@@ -3,12 +3,13 @@
 //   %@ b = chon(2, 3, 5)          chọn ngẫu nhiên một giá trị
 //   %@ c = a*b + 1                biểu thức từ các tham số trước
 //   %@ dieukien: a != b           điều kiện phải thỏa (thử lại tối đa 300 lần)
+//   \Neu{a \% 2 == 0} đặt trong một phương án / một ý Đúng-Sai: đúng khi biểu thức đúng (đáp án đổi theo số); nguyento(n) = 1 nếu n nguyên tố
 // Trong đề viết {{a}}, {{2*a+b}}, {{+b}} (luôn có dấu), {{~b}} (thay số: âm thì có ngoặc, dương để trần), {{ps(p, q)}} (phân số tối giản).
 // Hình TikZ cũng dùng được {{...}} (toạ độ, góc, bán kính) để hình đổi theo số liệu: trong hình, số in dạng thập phân dấu chấm.
 // Mỗi bộ tham số cho một bản hình riêng, dịch sẵn từ trước (lib/figcode.js figBlocks liệt kê mọi bản bằng tikzVariants),
 // nên tham số có mặt trong hình phải lấy từ ngaunhien/chon với ít giá trị: tối đa HINH_TOI_DA bản hình mỗi câu.
 
-const FUNCS = new Set(['ngaunhien', 'chon', 'ps', 'abs', 'min', 'max', 'ucln', 'bcnn', 'sqrt', 'tron']);
+const FUNCS = new Set(['ngaunhien', 'chon', 'ps', 'abs', 'min', 'max', 'ucln', 'bcnn', 'sqrt', 'tron', 'nguyento']);
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 
 // ---- số hữu tỉ ----
@@ -113,6 +114,7 @@ function call(f, a, rng) {
     case 'ucln': return gcd(n[0], n[1]);
     case 'bcnn': return Math.abs(n[0] * n[1]) / (gcd(n[0], n[1]) || 1);
     case 'sqrt': return Math.sqrt(n[0]);
+    case 'nguyento': { const x = n[0]; if (!Number.isInteger(x) || x < 2) return 0; for (let d = 2; d * d <= x; d++) if (x % d === 0) return 0; return 1; }
     case 'tron': { const d = n[1] ?? 0; return Math.round(n[0] * 10 ** d) / 10 ** d; }
   }
 }
@@ -171,13 +173,22 @@ export function fill(str, env, mode = 'text') {
     return sign === '+' && num(v) >= 0 ? '+' + s : s;
   });
 }
+// Phương án / ý Đúng-Sai: \Neu{…} (dk) tính đúng/sai theo bộ số; phương án hoá đúng thì bỏ lời "vì sao sai"
+function dung(o, env, f) {
+  const { dk, why, ...r } = o; r.t = f(o.t);
+  if (dk) r.ok = !!evaluate(dk, env);
+  if (why && !r.ok) r.why = f(why);
+  return r;
+}
 export function fillQ(q, env) {
   const f = s => fill(s, env);
+  const o = q.opts && q.opts.some(x => x.dk) && q.opts.filter(x => (x.dk ? evaluate(x.dk, env) : x.ok)).length;
+  if (o != null && o !== false && q.type === 'ex' && o !== 1) throw new Error(`bộ số cho ${o} phương án đúng (cần đúng 1): thêm dieukien`);
   return {
     ...q, stem: f(q.stem), sol: f(q.sol),
     ...(q.hints && { hints: q.hints.map(f) }),
-    ...(q.opts && { opts: q.opts.map(o => ({ ...o, t: f(o.t), ...(o.why && { why: f(o.why) }) })) }),
-    ...(q.items && { items: q.items.map(o => ({ ...o, t: f(o.t), ...(o.why && { why: f(o.why) }) })) }),
+    ...(q.opts && { opts: q.opts.map(o => dung(o, env, f)) }),
+    ...(q.items && { items: q.items.map(o => dung(o, env, f)) }),
     ...(q.traps && { traps: q.traps.map(x => ({ a: fill(x.a, env, 'ans'), why: f(x.why) })) }),
     ...(q.pairs && { pairs: q.pairs.map(p => p.map(f)) }),
     ...(q.ans && { ans: q.ans.map(a => fill(a, env, 'ans')) }),
