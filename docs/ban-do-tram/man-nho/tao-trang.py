@@ -27,7 +27,7 @@ def doc(k):
             ten, dang, co, vd = p[:4]
             tram[1].append({'ten': ten.replace('🏆', '').strip(), 'cup': ten.startswith('🏆'),
                             'dang': [d.strip() for d in dang.split(',') if d.strip()],
-                            'so': '🔢' in co, 'hinh': '🖼' in co, 'vd': vd})
+                            'so': '🔢' in co, 'hinh': '🖼' in co, 'de': '📝' in co, 'vd': vd})
         elif ln.strip() and bai and not ln.startswith('#'):
             bai[1] += ln.strip() + ' '
     return chuong
@@ -40,7 +40,8 @@ def e(s):
 def man_html(m, i):
     chips = ''.join(f'<span class="c{" k" if d in KEO else ""}">{e(DANG.get(d, d))}</span>' for d in m['dang'])
     co = ('<span class="f" title="có tham số">🔢 tham số</span>' if m['so'] else '') + \
-         ('<span class="f h" title="có hình">🖼 hình</span>' if m['hinh'] else '')
+         ('<span class="f h" title="có hình">🖼 hình</span>' if m['hinh'] else '') + \
+         ('<span class="f d" title="bổ sung theo đề thi">📝 sát đề</span>' if m['de'] else '')
     so = '🏆' if m['cup'] else str(i)
     return (f'<li class="m{" cup" if m["cup"] else ""}"><b class="n">{so}</b><div><div class="t">{e(m["ten"])}</div>'
             f'<div class="vd">{e(m["vd"])}</div><div class="cs">{chips}{co}</div></div></li>')

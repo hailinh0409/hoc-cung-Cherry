@@ -42,7 +42,13 @@ Thầy giao 11/12/2026: trước khi soạn hàng loạt, đề xuất cho mỗi
 | LCK | `exld` | luôn / có khi / không bao giờ đúng |
 | Ước | `exuoc` | thanh trượt ước lượng |
 
-🔢 = màn có nhiều câu tham số; 🖼 = màn có câu có hình.
+🔢 = màn có nhiều câu tham số; 🖼 = màn có câu có hình; 📝 = màn bổ sung sát đề HK1 / vào 10.
+
+## Sát đề thi (thầy góp ý 11/12)
+
+- Đối chiếu đề HK1 Toán 9 (TN, Đ/S 4 ý, trả lời ngắn, tự luận) và đề vào 10 Hà Nội 2026. Đề 80% tự luận, nên **chỉ lấy bước kĩ năng** hay gặp, chuyển thành câu ngắn một bước. Không luyện trình bày tự luận: đã có mục Luyện tập riêng.
+- Thêm trạm k9-b9 T4 "Rút gọn biểu thức chứa căn có biến" (dạng cho A, B có trong hầu hết đề).
+- Dạng tìm x nguyên để P nguyên, bất phương trình chứa căn, bài tối ưu: để Thi đấu / rương.
 
 ## Cách đọc file khối
 

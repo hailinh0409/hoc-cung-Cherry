@@ -16,6 +16,8 @@ Trước khi Claude soạn hàng loạt trạm luyện, đề xuất cho mỗi t
 - Thầy chọn 11/12: mở rộng Toán 9 trước (đã làm đủ Chương II–X), rồi mới tới khối khác.
 - Dùng khung trạm PR #184 làm gốc, không lập khung mới (coordinator nhắn 11/12).
 
+- Thầy góp ý 11/12: sát đề HK1 và vào 10, nhưng đề 80% tự luận nên chỉ lấy bước kĩ năng thành câu ngắn; app luyện kĩ năng, phản xạ, hiểu bài; trình bày tự luận đã có mục Luyện tập. Đã thêm 19 màn 📝 + trạm k9-b9 T4.
+
 ## Việc tiếp theo
 1. Sửa theo góp ý của thầy.
 2. Mở rộng các chương còn lại của Toán 6–8 (thầy chưa chọn thứ tự giữa 6, 7, 8) (cùng định dạng dòng `- Tên màn | dạng | cờ | câu mẫu`).
