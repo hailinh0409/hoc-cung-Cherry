@@ -3,6 +3,7 @@
 % Mỗi câu một bước, số nhỏ và đẹp, lệnh ngắn, KHÔNG câu nào quá 10 giây.
 % Mỗi trạm chia 3 phần ngắn (app tự chia theo \muc): Phần 1 Dễ = \muc{1}, Phần 2 Vừa = \muc{2},
 % Phần 3 Trộn nhanh = \muc{3} + câu có tham số của phần 1–2 lấy lại (đổi số). Mỗi phần khoảng 2 phút.
+% Màn nhỏ (micro learning, 11/12): \mannho{tên} chia trạm thành màn ~1 phút; app thêm màn ⚡ Trộn nhanh trước màn 🏆 (chỉ câu \muc{3}).
 % Câu giải trọn hệ chỉ dùng số nhẩm được; câu nhiều bước nặng tính toán không đưa vào trạm.
 % Cú pháp: docs/ban-do-tram/tram-luyen.md. Bản 12 câu/trạm trước đó: lịch sử git của file này (PR #194).
 % Mã bài: k9-b2 · phan: dai-so
@@ -16,6 +17,7 @@
 \kinang{k9-b2:1}
 
 % ===== Phần 1 · Dễ =====
+\mannho{Rút một ẩn}
 \begin{ex}
 \muc{1}
 %@ b = chon(-5, -4, -3, -2, 2, 3, 4, 5)
@@ -63,6 +65,7 @@ Từ ${{a}}x-y={{c}}$, rút $y$:
 \loigiai{${{a}}x-{{c}}=y$, tức là $y={{a}}x{{+-c}}$.}
 \end{ex}
 
+\mannho{Rút rồi thế vào đâu}
 \begin{ex}
 \muc{1}
 %@ a = ngaunhien(2, 5)
@@ -105,6 +108,7 @@ Xếp các bước giải hệ bằng phương pháp thế.
 \end{exsx}
 
 % ===== Phần 2 · Vừa =====
+\mannho{Thế, giải phương trình một ẩn}
 \begin{ex}
 \muc{2}
 %@ k = chon(-3, -2, 2, 3)
@@ -158,6 +162,7 @@ Giải $x+{{k}}x={{(k+1)*x0}}$, được $x=$
 \loigiai{${{k+1}}x={{(k+1)*x0}}$, nên $x={{x0}}$.}
 \end{exfb}
 
+\mannho{Tìm ẩn còn lại}
 \begin{ex}
 \muc{2}
 %@ s = ngaunhien(2, 5)
@@ -221,6 +226,7 @@ Biết $x={{x0}}$ và $y={{c}}-{{a}}x$. Tìm $y$.
 \end{exfb}
 
 % ===== Phần 3 · Khó (máy trộn thêm câu phần 1–2, đổi số) =====
+\mannho{Giải trọn hệ}
 \begin{ex}
 \muc{3}
 %@ k = ngaunhien(2, 3)
@@ -260,6 +266,7 @@ Hệ $y=x+{{m}}$ và $y={{2*x0+m}}-x$. Tìm $x$.
 \kinang{k9-b2:2}
 
 % ===== Phần 1 · Dễ =====
+\mannho{Cộng hay trừ từng vế}
 \begin{ex}
 \muc{1}
 %@ s = ngaunhien(3, 9)
@@ -305,6 +312,7 @@ Trừ từng vế $x+{{b1}}y={{c1}}$ cho $x+{{b2}}y={{c2}}$ được
 \loigiai{$x-x=0$, còn lại ${{b1-b2}}y={{c1-c2}}$.}
 \end{ex}
 
+\mannho{Nhân để hệ số đối nhau}
 \begin{exdien}
 \muc{1}
 Hệ số của một ẩn \dien{đối nhau} thì cộng từng vế, \dien{bằng nhau} thì trừ từng vế.
@@ -350,6 +358,7 @@ Xếp các bước giải hệ bằng phương pháp cộng.
 \end{exsx}
 
 % ===== Phần 2 · Vừa =====
+\mannho{Khử ẩn, tìm một ẩn}
 \begin{exfb}
 \muc{2}
 %@ x0 = ngaunhien(1, 5)
@@ -403,6 +412,7 @@ Lan trừ từng vế $x+{{b1}}y={{c1}}$ cho $x+{{b2}}y={{c2}}$. Chạm dòng sa
 \loigiai{Đúng là ${{b1-b2}}y={{c1-c2}}$.}
 \end{exloi}
 
+\mannho{Giải đủ các bước}
 \begin{ex}
 \muc{2}
 Nghiệm của hệ $x+y=4$ và $x-y=2$ là giao điểm trong hình:
@@ -461,6 +471,7 @@ Hệ $x+2y={{x0+2*y0}}$ và $x-2y={{x0-2*y0}}$. Cộng từng vế rồi tìm $x
 \end{exfb}
 
 % ===== Phần 3 · Khó (máy trộn thêm câu phần 1–2, đổi số) =====
+\mannho{Giải trọn hệ}
 \begin{exfbs}
 \muc{3}
 %@ x0 = ngaunhien(1, 5)
@@ -500,6 +511,7 @@ Hệ $3x+y={{3*x0+y0}}$ và $x+y={{x0+y0}}$. Tìm $y$.
 \kinang{k9-b2:3}
 
 % ===== Phần 1 · Dễ =====
+\mannho{Chọn thế hay cộng}
 \begin{ex}
 \muc{1}
 Hệ $y=2x-1$ và $3x+y=9$ nên giải bằng
@@ -522,6 +534,7 @@ Xếp mỗi hệ theo cách giải nhanh hơn.
 \loigiai{Có sẵn một ẩn theo ẩn kia thì thế; hệ số bằng nhau hoặc đối nhau thì cộng, trừ.}
 \end{expl}
 
+\mannho{Vô nghiệm, vô số nghiệm}
 \begin{ex}
 \muc{1}
 Phương trình $0x+0y=5$ có nghiệm không?
@@ -545,6 +558,7 @@ Khử ẩn xong được phương trình nào thì hệ thế nào?
 \loigiai{$0=3$ sai mãi: vô nghiệm. $0=0$ đúng mãi: vô số nghiệm. $2x=6$ cho $x=3$.}
 \end{exmatch}
 
+\mannho{Nhập hệ số vào máy}
 \begin{ex}
 \muc{1}
 %@ a = ngaunhien(2, 5)
@@ -582,6 +596,7 @@ Hệ số $a$, $b$, $c$ của ${{a}}x{{+b}}y={{c}}$ là
 \end{ex}
 
 % ===== Phần 2 · Vừa =====
+\mannho{Số nghiệm, đọc máy tính}
 \begin{exloi}
 \muc{2}
 %@ a = ngaunhien(2, 5)
@@ -631,6 +646,7 @@ Máy tính cho $x={{x0}}$, $y={{y0}}$. Nghiệm của hệ là
 \loigiai{Nghiệm $(x;y)=({{x0}};{{y0}})$.}
 \end{ex}
 
+\mannho{Giải và kiểm tra}
 \begin{exfb}
 \muc{2}
 %@ x0 = ngaunhien(1, 4)
@@ -676,6 +692,7 @@ Hệ $y={{k}}x$ và $y={{k*x0}}$. Tìm $x$.
 \end{exfb}
 
 % ===== Phần 3 · Khó (máy trộn thêm câu phần 1–2, đổi số) =====
+\mannho{Chọn cách nhanh}
 \begin{ex}
 \muc{3}
 %@ s = ngaunhien(2, 5)
