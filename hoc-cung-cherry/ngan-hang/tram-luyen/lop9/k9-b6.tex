@@ -1,0 +1,918 @@
+% =====================================================================
+% Toán 9 · k9-b6 · TRẠM LUYỆN MÀN NHỎ: 3 trạm kĩ năng.
+% Mỗi màn kĩ năng có 7 câu. Mỗi màn giải trọn có 3 câu \muc{3}; app tự thêm Trộn nhanh.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md. Cú pháp: docs/ban-do-tram/tram-luyen.md.
+% Mã bài: k9-b6 · phan: dai-so
+% =====================================================================
+\chude{Bất phương trình bậc nhất một ẩn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bất phương trình bằng chuyển vế}
+\muctieu{Nhận ra bất phương trình bậc nhất, thử nghiệm, chuyển vế và đọc tập nghiệm trên trục số.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\kinang{k9-b6:1}
+
+\mannho{Có phải bpt bậc nhất}
+\begin{expl}
+\muc{1}
+Xếp các bất phương trình vào đúng nhóm.
+\nhom{Bậc nhất một ẩn}{$2x-1>0$ \sai{Hệ số của $x$ khác $0$.}}
+\nhom{Không phải}{$x^2<4$ \sai{Có số hạng $x^2$.}}{$0x+3>1$ \sai{Hệ số của $x$ bằng $0$.}}
+\loigiai{Bậc nhất một ẩn có ẩn bậc một với hệ số khác $0$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các bất phương trình vào đúng nhóm.
+\nhom{Bậc nhất một ẩn}{$-{{a}}x+1\le 0$ \sai{Hệ số âm vẫn khác $0$.}}
+\nhom{Không phải}{${{a}}x^2+1\le 0$ \sai{Ẩn có bậc hai.}}{${{a}}x+y\le 0$ \sai{Có hai ẩn $x$ và $y$.}}
+\loigiai{Xem bất phương trình có mấy ẩn và ẩn có bậc mấy.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Trong ${{a}}-x\ge 0$, hệ số của $x$ là bao nhiêu?
+\choice{\True $-1$}{${{a}}$ \sai{Số đứng riêng là số hạng tự do.}}{$1$ \sai{Chú ý dấu ngay trước $x$.}}
+\loigiai{$-x=(-1)x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Trong $-{{a}}x+1>0$, hệ số của $x$ là \dien{$-{{a}}$}.
+\thenhieu{${{a}}$}{$1$}
+\loigiai{Hệ số gồm cả dấu trừ trước ${{a}}x$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các bất phương trình dạng $ax+b<0$ theo hệ số $a$.
+\nhom{$a\ne 0$}{$x-{{a}}<0$ \sai{Hệ số của $x$ bằng $1$.}}{$-{{a}}x<0$ \sai{Hệ số âm vẫn khác $0$.}}
+\nhom{$a=0$}{$0x-{{a}}<0$ \sai{Số ${{a}}$ thuộc phần đứng riêng.}}
+\loigiai{Hệ số $a$ là số nhân với $x$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Trong ${{a}}x-1<0$, số hạng tự do là số nào?
+\choice{\True $-1$}{$1$ \sai{Giữ cả dấu của số hạng đứng riêng.}}{${{a}}$ \sai{Số này nhân với $x$.}}
+\loigiai{Số hạng đứng riêng là $-1$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các bất phương trình theo dạng sau khi thu gọn vế trái.
+\nhom{Bậc nhất một ẩn}{${{a+1}}x-{{a}}x>0$ \sai{Hiệu hai hệ số bằng $1$.}}
+\nhom{Không phải}{${{a}}x-{{a}}x+1>0$ \sai{Hai hạng tử chứa $x$ triệt tiêu.}}{${{a}}x^2-x>0$ \sai{Thu gọn vẫn còn $x^2$.}}
+\loigiai{Sau khi thu gọn, bất phương trình bậc nhất có hạng tử bậc nhất và có thể có số hạng tự do.}
+\end{expl}
+
+\mannho{Số nào là nghiệm}
+\begin{expl}
+\muc{1}
+Xếp các số theo việc chúng có là nghiệm của $x+2>5$ hay không.
+\nhom{Là nghiệm}{$4$ \sai{$4+2>5$.}}
+\nhom{Không là nghiệm}{$1$ \sai{$1+2<5$.}}{$3$ \sai{Hai vế bằng nhau, đề yêu cầu lớn hơn.}}
+\loigiai{Thay từng số vào $x+2$ rồi so với $5$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Số nào là nghiệm của $x+1>{{a+1}}$?
+\choice{\True ${{a+1}}$}{${{a}}$ \sai{Số này cho hai vế bằng nhau.}}
+\loigiai{Thay $x={{a+1}}$ được ${{a+2}}>{{a+1}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các số theo việc chúng có là nghiệm của $x-1\le {{a-1}}$ hay không.
+\nhom{Là nghiệm}{${{a-1}}$ \sai{Vế trái nhỏ hơn vế phải.}}{${{a}}$ \sai{Dấu $\le$ nhận cả trường hợp bằng.}}
+\nhom{Không là nghiệm}{${{a+1}}$ \sai{Vế trái lớn hơn vế phải.}}
+\loigiai{$x={{a}}$ cho hai vế bằng nhau. Số nhỏ hơn cũng thỏa mãn.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Số nào là nghiệm của $2x<{{2*a}}$?
+\choice{\True ${{a-1}}$}{${{a}}$ \sai{Hai vế bằng nhau, cần nhỏ hơn hẳn.}}
+\loigiai{$2\cdot {{a-1}}={{2*(a-1)}}<{{2*a}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Số nào là nghiệm của $x+1\le {{1-a}}$?
+\choice{\True $-{{a}}$}{${{1-a}}$ \sai{Cộng thêm $1$ làm vế trái vượt vế phải.}}
+\loigiai{Thay $x=-{{a}}$ thì hai vế bằng nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các số theo việc chúng có là nghiệm của $1-x>{{1-a}}$ hay không.
+\nhom{Là nghiệm}{${{a-1}}$ \sai{Trừ đi số nhỏ hơn thì được vế trái lớn hơn.}}
+\nhom{Không là nghiệm}{${{a}}$ \sai{Hai vế bằng nhau.}}{${{a+1}}$ \sai{Vế trái nhỏ hơn vế phải.}}
+\loigiai{Thay số vào vế trái rồi so sánh.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Số nào là nghiệm của $-x\ge {{a}}$?
+\choice{\True $-{{a}}$}{${{a}}$ \sai{Thay số dương thì vế trái âm.}}{$0$ \sai{Vế phải dương nên $0$ không đủ lớn.}}
+\loigiai{Thay $x=-{{a}}$ được hai vế cùng bằng ${{a}}$.}
+\end{ex}
+
+\mannho{Chuyển vế}
+\begin{exdien}
+\muc{1}
+Từ $x-3<4$ được $x<$ \dien{$7$}.
+\thenhieu{$1$}
+\loigiai{Chuyển $-3$ sang phải thành $+3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(5, 8)
+Từ $x+{{a}}\le {{b}}$ được $x\le k$. Tìm $k$.
+\shortans{{{b-a}}}
+\saithuong{{{b+a}}}{Chuyển số hạng sang vế kia thì đổi dấu của số hạng đó.}
+\loigiai{$k={{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Từ $x-{{a}}>0$ được \dien{$x>{{a}}$}.
+\thenhieu{$x<-{{a}}$}{$x>-{{a}}$}
+\loigiai{Chuyển $-{{a}}$ sang phải, giữ chiều của dấu $>$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 3)
+Từ $x+{{a}}\ge -{{b}}$ được $x\ge k$. Tìm $k$.
+\shortans{{{-b-a}}}
+\saithuong{{{a-b}}}{Cần trừ số hạng đang cộng ở vế trái.}
+\loigiai{$k=-{{b}}-{{a}}={{-b-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 3)
+Chuyển $+{{b}}$ về vế trái trong ${{a}}<x+{{b}}$ để được \dien{${{a-b}}<x$}.
+\thenhieu{${{a+b}}<x$}{${{a-b}}>x$}
+\loigiai{Trừ ${{b}}$ ở cả hai vế, giữ dấu $<$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Từ $x-{{a}}\ge {{a}}$ được \dien{$x\ge {{2*a}}$}.
+\thenhieu{$x\ge 0$}{$x\le {{2*a}}$}
+\loigiai{Cộng ${{a}}$ vào hai vế, giữ dấu $\ge$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 3)
+Từ ${{a+1}}x<{{a}}x-{{b}}$ được $x<k$. Tìm $k$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Chỉ chuyển hạng tử chứa $x$, số hạng tự do giữ nguyên.}
+\loigiai{Trừ ${{a}}x$ ở cả hai vế để được $x<-{{b}}$.}
+\end{exfb}
+
+\mannho{Biểu diễn trên trục số}
+\begin{ex}
+\muc{1}
+Hình nào biểu diễn tập nghiệm $x\ge 2$?
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(2,0){MA}
+\tkzDefPoint(3.8,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=blue,thick] (MA) circle (2pt);
+\node[left] at (-3.15,0) {A};
+\node[below] at (2,0) {$2$};
+\node[below right] at (0,0) {$O$};
+\draw[->] (-3.05,-1)--(4.1,-1) node[right] {$x$};
+\tkzDefPoint(2,-1){MB}
+\tkzDefPoint(3.8,-1){PB}
+\tkzDrawSegment[blue,very thick](MB,PB)
+\filldraw[draw=blue,fill=white,thick] (MB) circle (2pt);
+\node[left] at (-3.15,-1) {B};
+\node[below] at (2,-1) {$2$};
+\node[below right] at (0,-1) {$O$};
+\end{tikzpicture}
+\choice{\True Hình A}{Hình B \sai{Dấu $\ge$ có lấy điểm mốc.}}
+\loigiai{Chấm đặc lấy cả $2$, vệt xanh hướng về phía các số lớn hơn.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+Số nào thuộc tập nghiệm biểu diễn trong hình?
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(2,0){MA}
+\tkzDefPoint(3.8,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=white,thick] (MA) circle (2pt);
+\node[below] at (2,0) {$2$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\choice{\True ${{2+a}}$}{${{2-a}}$ \sai{Số này ở bên trái điểm mốc.}}
+\loigiai{Chấm rỗng tại $2$ và vệt xanh bên phải biểu diễn $x>2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+Kéo một số thuộc tập nghiệm biểu diễn trong hình vào ô \dien{${{-1-a}}$}.
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(-1,0){MA}
+\tkzDefPoint(-2.85,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=blue,thick] (MA) circle (2pt);
+\node[below] at (-1,0) {$-1$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\thenhieu{${{-1+a}}$}
+\loigiai{Vệt xanh gồm các số nhỏ hơn hoặc bằng $-1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hình biểu diễn tập nghiệm nào?
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(0,0){MA}
+\tkzDefPoint(-2.85,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=white,thick] (MA) circle (2pt);
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\choice{\True $x<0$}{$x\le 0$ \sai{Chấm rỗng bỏ điểm mốc.}}{$x>0$ \sai{Vệt xanh đi về phía các số nhỏ hơn.}}
+\loigiai{Vệt xanh hướng trái và bỏ $0$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+Số nào nằm ngoài tập nghiệm biểu diễn trong hình?
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(0,0){MA}
+\tkzDefPoint(3.8,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=blue,thick] (MA) circle (2pt);
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\choice{\True ${{-a}}$}{${{a}}$ \sai{Số dương nằm về phía vệt xanh.}}
+\loigiai{Vệt xanh gồm $0$ và các số dương.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+Kéo một số nằm ngoài tập nghiệm biểu diễn trong hình vào ô \dien{${{1+a}}$}.
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(1,0){MA}
+\tkzDefPoint(-2.85,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=white,thick] (MA) circle (2pt);
+\node[below] at (1,0) {$1$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\thenhieu{${{1-a}}$}
+\loigiai{Hình lấy các số nhỏ hơn $1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Trong hai số dưới đây, số nào thuộc tập nghiệm biểu diễn trong hình?
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(-1,0){MA}
+\tkzDefPoint(3.8,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=white,thick] (MA) circle (2pt);
+\node[below] at (-1,0) {$-1$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\choice{\True ${{-1+a}}$}{$-1$ \sai{Chấm rỗng bỏ điểm mốc.}}
+\loigiai{Hình lấy các số lớn hơn $-1$.}
+\end{ex}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chia hai vế cho số âm}
+\muctieu{Đổi chiều khi chia cho số âm và phối hợp với bước chuyển vế.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\kinang{k9-b6:2}
+
+\mannho{Đổi chiều}
+\begin{exdien}
+\muc{1}
+Chia $-2x<6$ cho $-2$ được $x$ \dien{$>$} $-3$.
+\thenhieu{$<$}
+\loigiai{Chia cho số âm thì đổi chiều.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Chia $-{{a}}x>{{a*b}}$ cho $-{{a}}$ được \dien{$x<-{{b}}$}.
+\thenhieu{$x>-{{b}}$}{$x<{{b}}$}
+\loigiai{Đổi chiều và lấy thương âm.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Chia $-{{a}}x\le -{{a*b}}$ cho $-{{a}}$ được \dien{$x\ge {{b}}$}.
+\thenhieu{$x\le {{b}}$}{$x\ge -{{b}}$}
+\loigiai{Thương của hai số âm là số dương, dấu đổi chiều.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Chia $-{{a}}x\ge {{a*b}}$ cho $-{{a}}$ được \dien{$x\le -{{b}}$}.
+\thenhieu{$x\ge -{{b}}$}{$x\le {{b}}$}
+\loigiai{Đổi chiều và giữ trường hợp bằng.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Chia $-{{a}}x<0$ cho $-{{a}}$ được \dien{$x>0$}.
+\thenhieu{$x<0$}{$x\ge 0$}
+\loigiai{Thương ở vế phải vẫn là $0$ và dấu $<$ đảo chiều.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Chia ${{a*b}}<-{{a}}x$ cho $-{{a}}$ được \dien{$-{{b}}>x$}.
+\thenhieu{$-{{b}}<x$}{${{b}}>x$}
+\loigiai{Chia cả hai vế cho số âm, giữ thứ tự hai vế và đổi chiều dấu.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Chia $-{{a*b}}\ge -{{a}}x$ cho $-{{a}}$ được \dien{${{b}}\le x$}.
+\thenhieu{${{b}}\ge x$}{$-{{b}}\le x$}
+\loigiai{Vế trái chia ra số dương, dấu đổi chiều.}
+\end{exdien}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Bạn An giải $-2x>4$. Chạm vào dòng sai.
+\dong{Chia hai vế cho $-2$.}
+\dongsai{Kết quả là $x>-2$.}{Chia cho số âm phải đổi chiều.}
+\loigiai{Đổi chiều dấu $>$ thành $<$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Bạn An giải $-{{a}}x\le {{a*b}}$. Chạm vào dòng sai.
+\dong{Chia hai vế cho $-{{a}}$.}
+\dongsai{Kết quả là $x\le -{{b}}$.}{Bạn giữ nguyên chiều khi chia cho số âm.}
+\loigiai{Kết quả đúng là $x\ge -{{b}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Bạn An giải $-{{a}}x\ge -{{a*b}}$. Chạm vào dòng sai.
+\dong{Chia hai vế cho $-{{a}}$.}
+\dongsai{Kết quả là $x\le -{{b}}$.}{Chia hai số âm cho nhau được thương dương.}
+\loigiai{Bạn đã đổi chiều đúng. Mốc đúng là ${{b}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Bạn An giải $-{{a}}x<-{{a*b}}$. Chạm vào dòng sai.
+\dong{Chia cho $-{{a}}$, mốc mới là ${{b}}$.}
+\dongsai{Kết quả là $x\ge {{b}}$.}{Dấu bất đẳng thức nghiêm ngặt vẫn nghiêm ngặt sau khi chia.}
+\loigiai{Kết quả đúng là $x>{{b}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Bạn An giải ${{a*b}}<-{{a}}x$. Chạm vào dòng sai.
+\dong{Chia cho $-{{a}}$ được $-{{b}}>x$.}
+\dongsai{Viết lại là $x>-{{b}}$.}{Đổi chỗ hai vế thì phải quay dấu về phía số lớn hơn.}
+\loigiai{$-{{b}}>x$ có nghĩa là $x<-{{b}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Bạn An giải $-{{a}}x\ge -{{a*b}}$. Chạm vào dòng sai.
+\dong{Lấy $-{{a*b}}$ chia cho $-{{a}}$ được ${{b}}$.}
+\dongsai{Kết quả là $x\ge {{b}}$.}{Bạn quên đổi chiều sau khi chia cho số âm.}
+\loigiai{Chia cho $-{{a}}$ được $x\le {{b}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Bạn An giải $-{{a}}x>0$. Chạm vào dòng sai.
+\dong{Chia hai vế cho $-{{a}}$, vế phải vẫn bằng $0$.}
+\dongsai{Vì vế phải bằng $0$ nên giữ chiều và được $x>0$.}{Chiều của dấu phụ thuộc vào số chia.}
+\loigiai{Chia cho số âm nên được $x<0$.}
+\end{exloi}
+
+\mannho{Hai bước}
+\begin{ex}
+\muc{2}
+Sau khi chuyển vế trong $3-x>1$ được $-x>-2$. Chọn kết quả khi chia cho $-1$.
+\choice{\True $x<2$}{$x>2$ \sai{Cần đổi chiều khi chia cho số âm.}}
+\loigiai{Chia cho $-1$ được mốc $2$ và đổi dấu $>$ thành $<$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Từ ${{a+b}}-x\le {{b}}$, chuyển ${{a+b}}$ sang phải được dòng nào?
+\choice{\True $-x\le -{{a}}$}{$-x\ge -{{a}}$ \sai{Chuyển vế giữ nguyên chiều.}}
+\loigiai{Vế phải là ${{b}}-{{a+b}}=-{{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Từ ${{a}}-x<{{a+b}}$ đã có $-x<{{b}}$. Kéo kết quả sau khi chia cho $-1$ vào ô \dien{$x>-{{b}}$}.
+\thenhieu{$x<-{{b}}$}{$x>{{b}}$}
+\loigiai{Chia cho $-1$ làm mốc đổi dấu và bất phương trình đổi chiều.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Sau khi chuyển vế trong ${{a}}-x>{{a+b}}$, cần chia hai vế cho số nào để được $x$ ở vế trái?
+\choice{\True $-1$}{$1$ \sai{Chia cho $1$ thì vế trái vẫn là $-x$.}}{$-{{a}}$ \sai{Số đứng riêng đã chuyển sang vế phải.}}
+\loigiai{Hệ số của $x$ ở vế trái là $-1$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Từ $1-x\le 1$ đã có $-x\le 0$. Hình nào biểu diễn tập nghiệm?
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.05,0)--(4.1,0) node[right] {$x$};
+\tkzDefPoint(0,0){MA}
+\tkzDefPoint(3.8,0){PA}
+\tkzDrawSegment[blue,very thick](MA,PA)
+\filldraw[draw=blue,fill=blue,thick] (MA) circle (2pt);
+\node[left] at (-3.15,0) {A};
+\node[below right] at (0,0) {$O$};
+\draw[->] (-3.05,-1)--(4.1,-1) node[right] {$x$};
+\tkzDefPoint(0,-1){MB}
+\tkzDefPoint(-2.85,-1){PB}
+\tkzDrawSegment[blue,very thick](MB,PB)
+\filldraw[draw=blue,fill=blue,thick] (MB) circle (2pt);
+\node[left] at (-3.15,-1) {B};
+\node[below right] at (0,-1) {$O$};
+\end{tikzpicture}
+\choice{\True Hình A}{Hình B \sai{Chia cho $-1$ cần đổi chiều trước khi chọn hướng.}}
+\loigiai{Chia cho $-1$ được $x\ge 0$, vệt xanh hướng phải và lấy điểm mốc.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Bạn An giải ${{a+b}}-x\ge {{b}}$. Chạm vào dòng sai.
+\dong{Chuyển vế được $-x\ge -{{a}}$.}
+\dongsai{Chia cho $-1$ được $x\ge {{a}}$.}{Chia cho số âm thì phải đổi chiều.}
+\loigiai{Kết quả đúng là $x\le {{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Đã chuyển $+{{a}}$ sang phải trong ${{a}}-2x<{{a+2*b}}$. Chia tiếp hai vế cho $-2$ được gì?
+\choice{\True $x>-{{b}}$}{$x<-{{b}}$ \sai{Chia cho số âm cần đổi chiều.}}{$x>{{b}}$ \sai{Chia số dương cho số âm được thương âm.}}
+\loigiai{Sau chuyển vế có $-2x<{{2*b}}$, chia cho $-2$ được $x>-{{b}}$.}
+\end{ex}
+
+\mannho{Giải trọn}
+\begin{ex}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Giải bất phương trình $2x+1\le 5x-{{3*a-1}}$.
+\choice{\True $x\ge {{a}}$}{$x\le {{a}}$ \sai{Nếu gom về $-3x$ ở vế trái, phải đổi chiều khi chia.}}{$x\ge -{{a}}$ \sai{Đưa các số hạng tự do về cùng một vế rồi kiểm tra dấu.}}
+\loigiai{Chuyển vế được ${{3*a}}\le 3x$, chia cho $3$ được $x\ge {{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Giải $4x+1>2x+{{2*a+1}}$ rồi kéo kết quả vào ô \dien{$x>{{a}}$}.
+\thenhieu{$x<{{a}}$}{$x>-{{a}}$}
+\loigiai{Gom về $2x>{{2*a}}$ rồi chia cho $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Giải bất phương trình $x-1\ge 3x+{{2*a-1}}$.
+\choice{\True $x\le -{{a}}$}{$x\ge -{{a}}$ \sai{Chia cho hệ số âm thì phải đổi chiều.}}{$x\le {{a}}$ \sai{Chia vế phải dương cho hệ số âm được thương âm.}}
+\loigiai{Gom về $-2x\ge {{2*a}}$ rồi chia cho $-2$.}
+\end{ex}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải bài toán thực tiễn bằng bất phương trình}
+\muctieu{Viết bất phương trình từ giới hạn thực tế và chọn số nguyên phù hợp.}
+\yccd{Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn. Giải được bất phương trình bậc nhất một ẩn.}
+\kinang{k9-b6:3}
+
+\mannho{Lời ↔ dấu}
+\begin{exmatch}
+\muc{1}
+Nối mỗi cụm từ với dấu tương ứng.
+\pair{Tối đa}{$\le$}
+\pair{Ít nhất}{$\ge$}
+\loigiai{Tối đa là không vượt quá, ít nhất là đạt mốc trở lên.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Nối mỗi giới hạn với điều kiện của số sách $x$.
+\pair{Nhiều nhất ${{a}}$ quyển}{$x\le {{a}}$}
+\pair{Ít nhất ${{a}}$ quyển}{$x\ge {{a}}$}
+\loigiai{Cả hai giới hạn đều cho phép đúng ${{a}}$ quyển.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Nối mỗi giới hạn với điều kiện của số điểm $x$.
+\pair{Trên ${{a}}$ điểm}{$x>{{a}}$}
+\pair{Dưới ${{a}}$ điểm}{$x<{{a}}$}
+\loigiai{Trên và dưới đều loại điểm mốc.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Nối mỗi giới hạn với điều kiện của khối lượng $x$ tính bằng kilôgam.
+\pair{Không vượt quá ${{a}}$ kg}{$x\le {{a}}$}
+\pair{Chưa tới ${{a}}$ kg}{$x<{{a}}$}
+\loigiai{Không vượt quá cho phép bằng mốc, chưa tới thì loại mốc.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cụm từ với dấu tương ứng.
+\pair{Không dưới}{$\ge$}
+\pair{Nhỏ hơn}{$<$}
+\pair{Không hơn}{$\le$}
+\loigiai{Cụm có “không” ở đây cho phép bằng mốc.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Nối mỗi giới hạn với điều kiện của thời gian $x$ tính bằng phút.
+\pair{Không quá ${{10*a}}$ phút}{$x\le {{10*a}}$}
+\pair{Hơn ${{10*a}}$ phút}{$x>{{10*a}}$}
+\pair{Đúng ${{10*a}}$ phút}{$x={{10*a}}$}
+\loigiai{“Không quá” nhận mốc, “hơn” bỏ mốc, “đúng” chỉ lấy mốc.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 4)
+Nối mỗi giới hạn với điều kiện của số hộp $x$.
+\pair{Từ ${{a}}$ hộp trở lên}{$x\ge {{a}}$}
+\pair{Không đến ${{a+b}}$ hộp}{$x<{{a+b}}$}
+\pair{Đúng ${{a+b}}$ hộp}{$x={{a+b}}$}
+\loigiai{“Từ” nhận mốc dưới, “không đến” loại mốc trên.}
+\end{exmatch}
+
+\mannho{Chọn bất phương trình}
+\begin{ex}
+\muc{1}
+Có $100$ nghìn đồng, mỗi quyển vở giá $8$ nghìn đồng. Chọn bất phương trình cho số vở $x$ mua được.
+\choice{\True $8x\le 100$}{$8x\ge 100$ \sai{Tiền vở không được vượt số tiền đang có.}}
+\loigiai{Tiền mua $x$ quyển là $8x$ nghìn đồng và có thể bằng số tiền đang có.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Mỗi khay có ${{a}}$ bánh. Chọn bất phương trình để $x$ khay có ít nhất ${{a*n}}$ bánh.
+\choice{\True ${{a}}x\ge {{a*n}}$}{${{a}}x>{{a*n}}$ \sai{Đúng số bánh yêu cầu cũng đủ.}}
+\loigiai{Ít nhất là ${{a*n}}$ bánh hoặc nhiều hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Một thang máy tải tối đa ${{a*n}}$ kg. Với $x$ hộp, mỗi hộp ${{a}}$ kg, cần \dien{${{a}}x\le {{a*n}}$}.
+\thenhieu{${{a}}x\ge {{a*n}}$}{${{a}}x<{{a*n}}$}
+\loigiai{Tổng khối lượng được phép bằng mức tối đa.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Theo hình, chọn bất phương trình cho số vở $x$ mua được với $30$ nghìn đồng.
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(6,0){D}
+\tkzDrawSegment[blue,very thick](A,B)
+\tkzDrawSegment[gray,thick](B,D)
+\tkzDrawPoints[size=4](A,B,C,D)
+\node[above] at (1,0) {Mỗi vở 10 nghìn};
+\draw[<->] (0,-.3)--(6,-.3) node[midway,below] {Có 30 nghìn};
+\end{tikzpicture}
+\choice{\True $10x\le 30$}{$30x\le 10$ \sai{Lấy giá mỗi vở nhân với số vở.}}
+\loigiai{Tiền mua $x$ quyển là $10x$ nghìn đồng, tối đa $30$ nghìn đồng.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Có ${{a*n}}$ nhãn, dùng ${{a}}$ nhãn cho mỗi hộp. Cần còn ít nhất $1$ nhãn. Chọn bất phương trình cho số hộp $x$.
+\choice{\True ${{a*n}}-{{a}}x\ge 1$}{${{a}}x\ge 1$ \sai{Đây là số nhãn đã dùng.}}
+\loigiai{Số nhãn còn là số có ban đầu trừ số đã dùng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Gửi xe mất ${{a}}$ nghìn đồng mỗi giờ. Để trả dưới ${{a*n}}$ nghìn đồng cho $x$ giờ, cần \dien{${{a}}x<{{a*n}}$}.
+\thenhieu{${{a}}x\le {{a*n}}$}{${{a}}x>{{a*n}}$}
+\loigiai{“Dưới” yêu cầu chi phí nhỏ hơn hẳn mốc.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Có ${{10*n}}$ nghìn đồng, dành riêng $10$ nghìn, bút giá ${{a}}$ nghìn mỗi chiếc. Chọn bất phương trình cho số bút $x$.
+\choice{\True ${{a}}x+10\le {{10*n}}$}{${{a}}x+10\ge {{10*n}}$ \sai{Tiền bút cộng khoản dành riêng phải nằm trong ngân sách.}}
+\loigiai{Tiền bút cộng khoản dành riêng tối đa bằng số tiền đang có.}
+\end{ex}
+
+\mannho{Số nguyên lớn nhất}
+\begin{exfb}
+\muc{2}
+Số vở $x$ thỏa $x\le 12{,}5$. Tối đa mua được bao nhiêu quyển?
+\shortans{12}
+\saithuong{13}{Số này vượt mốc cho phép.}
+\loigiai{$12\le 12{,}5<13$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Số hộp $x$ thỏa $x\le {{n}}{,}5$. Tìm số hộp nhiều nhất.
+\shortans{{{n}}}
+\saithuong{{{n+1}}}{Lấy số nguyên không vượt mốc thập phân.}
+\loigiai{Lấy phần nguyên của mốc dương.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Số vé $x$ thỏa $x<{{n}}$. Kéo số vé nhiều nhất vào ô \dien{${{n-1}}$}.
+\thenhieu{${{n}}$}{${{n+1}}$}
+\loigiai{Dấu $<$ bỏ mốc nguyên nên lùi một đơn vị.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Số kiện $x$ thỏa $x\le {{n}}$. Nhiều nhất có bao nhiêu kiện?
+\shortans{{{n}}}
+\saithuong{{{n-1}}}{Dấu nhỏ hơn hoặc bằng cho phép lấy cả mốc.}
+\loigiai{Dấu $\le$ cho phép lấy $x={{n}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Số lượt $x$ thỏa $x<{{n}}{,}2$. Nhiều nhất có bao nhiêu lượt?
+\shortans{{{n}}}
+\saithuong{{{n-1}}}{Phần nguyên của mốc thập phân vẫn nhỏ hơn mốc.}
+\saithuong{{{n+1}}}{Số này vượt mốc thập phân.}
+\loigiai{${{n}}<{{n}}{,}2<{{n+1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Số quyển truyện nguyên thỏa $x\le {{n}}{,}8$. Kéo số quyển nhiều nhất vào ô \dien{${{n}}$}.
+\thenhieu{${{n+1}}$}
+\loigiai{Dù phần thập phân gần $1$, làm tròn lên sẽ vượt giới hạn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Số nhóm $x$ thỏa $x\le \frac{{{2*n+1}}}{2}$. Tối đa lập được mấy nhóm?
+\shortans{{{n}}}
+\saithuong{{{n+1}}}{Làm tròn lên sẽ vượt mốc.}
+\loigiai{$\frac{{{2*n+1}}}{2}={{n}}{,}5$ nên lấy ${{n}}$.}
+\end{exfb}
+
+\mannho{Phương án nào lợi hơn}
+\begin{ex}
+\muc{2}
+Gói A giá $50$ nghìn đồng cộng $2$ nghìn/GB. Gói B giá $80$ nghìn. Chọn điều kiện để B rẻ hơn với $x$ GB.
+\choice{\True $50+2x>80$}{$50+2x<80$ \sai{Khi A tốn ít hơn B thì A mới rẻ hơn.}}
+\loigiai{B rẻ hơn khi tiền gói A lớn hơn $80$ nghìn đồng.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Gói B rẻ hơn gói A khi $x>{{n}}$, với $x$ là số GB nguyên. Chọn mức dùng nhỏ nhất để B rẻ hơn.
+\choice{\True ${{n+1}}$ GB}{${{n}}$ GB \sai{Dấu lớn hơn bỏ mốc.}}
+\loigiai{Lấy số nguyên ngay sau mốc.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Tốn ${{a}}$ nghìn đồng mỗi lượt nếu mua lẻ, hoặc ${{a*n}}$ nghìn nếu mua vé gói. Với ${{n}}$ lượt, hai cách \dien{bằng tiền}.
+\thenhieu{mua lẻ rẻ hơn}{vé gói rẻ hơn}
+\loigiai{Tiền mua lẻ cũng là ${{a*n}}$ nghìn đồng.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Gói A tốn ${{a}}$ nghìn đồng/lượt, gói B tốn ${{a*n}}$ nghìn. Gói nào rẻ hơn với ${{n-1}}$ lượt?
+\choice{\True Gói A}{Gói B \sai{Mua lẻ còn thiếu một lượt mới chạm giá gói B.}}
+\loigiai{Ở ${{n}}$ lượt hai gói bằng tiền, dùng ít hơn thì A rẻ hơn.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Gói A tốn ${{a}}$ nghìn đồng/GB, gói B tốn ${{a*n}}$ nghìn. Điều kiện để B rẻ hơn A hoặc bằng giá với $x$ GB là gì?
+\choice{\True ${{a}}x\ge {{a*n}}$}{${{a}}x>{{a*n}}$ \sai{Đề tính cả trường hợp bằng giá.}}
+\loigiai{Chi phí A phải lớn hơn hoặc bằng chi phí B.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Gói A giá $10$ nghìn đồng cộng ${{a}}$ nghìn/GB. B giá ${{10+a*n}}$ nghìn. Hai gói bằng tiền khi dùng \dien{${{n}}$ GB}.
+\thenhieu{${{n+1}}$ GB}{${{n-1}}$ GB}
+\loigiai{Phần tiền theo GB là ${{a*n}}$ nghìn đồng, chia cho ${{a}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Gói A giá ${{a}}$ nghìn đồng/lượt, B giá ${{a*n}}$ nghìn. Dùng ${{n+1}}$ lượt thì \dien{gói B rẻ hơn}.
+\thenhieu{gói A rẻ hơn}{hai gói bằng giá}
+\loigiai{Giá A tăng theo lượt, còn giá B giữ nguyên.}
+\end{exdien}
+
+\mannho{Điểm cộng, điểm trừ}
+\begin{ex}
+\muc{2}
+Làm đủ $20$ câu, đúng cộng $5$ điểm, sai trừ $2$ điểm. Chọn điều kiện để đúng $x$ câu được ít nhất $74$ điểm.
+\choice{\True $5x-2(20-x)\ge 74$}{$5x+2(20-x)\ge 74$ \sai{Câu sai làm giảm tổng điểm.}}
+\loigiai{Có $20-x$ câu sai, mỗi câu làm mất $2$ điểm.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Làm đủ ${{2*n}}$ câu, trong đó đúng $x$ câu. Có bao nhiêu câu sai?
+\choice{\True ${{2*n}}-x$}{$x-{{2*n}}$ \sai{Lấy tổng số câu trừ số câu đúng.}}
+\loigiai{Số câu đúng cộng số câu sai bằng tổng số câu đã làm.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Làm đủ ${{2*n}}$ câu, đúng $x$ câu và mỗi câu sai bị trừ $2$ điểm. Kéo số điểm bị trừ vào ô \dien{$2({{2*n}}-x)$}.
+\thenhieu{$2x$}{${{2*n}}-x$}
+\loigiai{Lấy số câu sai nhân với số điểm bị trừ cho mỗi câu.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = ngaunhien(3, 6)
+Đúng được ${{k}}$ điểm, sai bị trừ $2$ điểm. Sửa một câu sai thành đúng thì tổng điểm tăng bao nhiêu?
+\shortans{{{k+2}}}
+\saithuong{{{k-2}}}{So sánh điểm mới với mức điểm âm trước đó.}
+\saithuong{{{k}}}{Còn phải tính phần điểm trừ được bỏ đi.}
+\loigiai{Điểm của câu đó từ $-2$ lên ${{k}}$ nên tăng ${{k+2}}$ điểm.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = ngaunhien(3, 6)
+Điểm đủ để qua vòng khi số câu đúng $x$ thỏa $5x>{{5*k}}$. Chọn số câu đúng ít nhất.
+\choice{\True ${{k+1}}$}{${{k}}$ \sai{Số này chỉ cho hai vế bằng nhau.}}
+\loigiai{Chia cho $5$ được $x>{{k}}$. Lấy số nguyên ngay sau mốc.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Đúng ${{n}}$ câu, sai $1$ câu. Đúng cộng $3$ điểm, sai trừ $2$ điểm. Tính tổng điểm.
+\shortans{{{3*n-2}}}
+\saithuong{{{3*n+2}}}{Câu sai bị trừ điểm.}
+\saithuong{{{3*n}}}{Cần tính cả điểm của câu sai.}
+\loigiai{$3\cdot {{n}}-2={{3*n-2}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(4, 8)
+Làm đủ ${{2*n}}$ câu, đúng cộng $3$ điểm, sai trừ $1$ điểm. Rút gọn $3x-({{2*n}}-x)$.
+\choice{\True $4x-{{2*n}}$}{$2x-{{2*n}}$ \sai{Bỏ ngoặc có dấu trừ trước thì đổi dấu cả hai hạng tử.}}
+\loigiai{Bỏ ngoặc được $3x-{{2*n}}+x$.}
+\end{ex}
+
+\mannho{Lập và giải}
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 5)
+%@ n = ngaunhien(4, 8)
+Có ${{10*n+a}}$ nghìn đồng, mỗi quyển vở giá $10$ nghìn đồng. Mua được nhiều nhất bao nhiêu quyển?
+\shortans{{{n}}}
+\saithuong{{{n+1}}}{Thử tính tiền sau khi mua thêm một quyển.}
+\loigiai{$10x\le {{10*n+a}}$ nên nhiều nhất mua được ${{n}}$ quyển.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 5)
+%@ k = ngaunhien(3, 6)
+Một hộp chứa tối đa ${{a}}$ viên bi. Kéo số hộp ít nhất để đựng hết ${{a*k+1}}$ viên vào ô \dien{${{k+1}}$}.
+\thenhieu{${{k}}$}{${{k+2}}$}
+\loigiai{${{k}}$ hộp chỉ chứa được ${{a*k}}$ viên nên cần thêm một hộp.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = ngaunhien(3, 6)
+Cần ít nhất ${{5*k+1}}$ điểm. Đã có $6$ điểm, mỗi lượt được thêm $5$ điểm. Cần thêm ít nhất mấy lượt?
+\shortans{{{k-1}}}
+\saithuong{{{k}}}{Hãy tính cả số điểm đã có trước khi chơi thêm.}
+\loigiai{$6+5x\ge {{5*k+1}}$ nên cần ít nhất ${{k-1}}$ lượt.}
+\end{exfb}
+
+\end{tram}
