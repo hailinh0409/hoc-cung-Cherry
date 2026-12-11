@@ -1,0 +1,627 @@
+% =====================================================================
+% Toán 9 · k9-b8 · TRẠM LUYỆN MÀN NHỎ: 2 trạm kĩ năng + rương trộn.
+% Mỗi màn kĩ năng có 7 câu. Màn Gộp rồi khai có 3 câu \muc{3}; app tự thêm Trộn nhanh.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md. Cú pháp: docs/ban-do-tram/tram-luyen.md.
+% Mã bài: k9-b8 · phan: dai-so
+% =====================================================================
+\chude{Khai căn bậc hai với phép nhân và phép chia}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai căn một tích, nhân các căn}
+\muctieu{Tách căn của một tích và gộp tích hai căn để tính nhẩm.}
+\yccd{Tính được căn bậc hai của một tích và nhân được các căn bậc hai của số thực không âm.}
+\kinang{k9-b8:1}
+
+\mannho{Tách tích}
+\begin{exdien}
+\muc{1}
+Tách $\sqrt{9\cdot16}$ thành $\sqrt9$ nhân với \dien{$\sqrt{16}$}.
+\thenhieu{$16$}
+\loigiai{Lấy căn bậc hai của từng thừa số rồi nhân.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 5)
+Tách $\sqrt{4\cdot{{a*a}}}$ thành \dien{$\sqrt4$} nhân với $\sqrt{{{a*a}}}$.
+\thenhieu{$4$}
+\loigiai{Thừa số $4$ cũng phải được lấy căn bậc hai.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tách $\sqrt{36\cdot{{a*a}}}$ thành $\sqrt{36}$ nhân với \dien{$\sqrt{{{a*a}}}$}.
+\thenhieu{$\sqrt{{{(a+1)*(a+1)}}}$}
+\loigiai{Giữ nguyên thừa số thứ hai dưới dấu căn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chọn cách tách $\sqrt{25\cdot4}$.
+\choice{\True $\sqrt{25}\cdot\sqrt4$}{$\sqrt{25}+\sqrt4$ \sai{Khi tách căn của một tích, giữ phép nhân.}}
+\loigiai{Căn bậc hai của tích bằng tích hai căn bậc hai.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Với $x\ge0$, tách $\sqrt{{{a*a}}x}$ thành $\sqrt{{{a*a}}}$ nhân với \dien{$\sqrt x$}.
+\thenhieu{$-\sqrt x-1$}
+\loigiai{Cả ${{a*a}}$ và $x$ đều không âm nên có thể lấy căn từng thừa số.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Tách $\sqrt{0\cdot{{a*a}}}$ thành \dien{$\sqrt0$} nhân với $\sqrt{{{a*a}}}$.
+\thenhieu{$\sqrt1$}
+\loigiai{Số $0$ không âm nên vẫn tách được căn của tích.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Với $a\ge0$ và $b\ge0$, tách $\sqrt{ab}$ thành $\sqrt a$ nhân với \dien{$\sqrt b$}.
+\thenhieu{$\sqrt{b+1}$}
+\loigiai{Lấy căn từng thừa số không âm rồi nhân hai kết quả.}
+\end{exdien}
+
+\mannho{Khai nhẩm}
+\begin{exfb}
+\muc{1}
+Tính $\sqrt{4\cdot25}$.
+\shortans{10}
+\saithuong{7}{Nhân hai căn bậc hai thay vì cộng.}
+\loigiai{$\sqrt4\cdot\sqrt{25}=2\cdot5=10$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt{4\cdot{{a*a}}}$.
+\shortans{{{2*a}}}
+\saithuong{{{4*a}}}{Nhớ lấy căn bậc hai của cả thừa số đầu.}
+\loigiai{$\sqrt4\cdot\sqrt{{{a*a}}}=2\cdot{{a}}={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Điền độ dài cạnh hình vuông có diện tích $9\cdot16$.
+\begin{tikzpicture}[scale=.8]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\node at (1,1) {$9\cdot16$};
+\end{tikzpicture}
+\dien{$12$}
+\thenhieu{$7$}
+\loigiai{Cạnh dài $\sqrt{9\cdot16}=3\cdot4=12$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt{9\cdot{{a*a}}}$.
+\shortans{{{3*a}}}
+\saithuong{{{3+a}}}{Hai kết quả khai căn phải được nhân với nhau.}
+\loigiai{$\sqrt9\cdot\sqrt{{{a*a}}}=3\cdot{{a}}={{3*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt{{{a*a}}\cdot36}$.
+\shortans{{{6*a}}}
+\saithuong{{{36*a}}}{Lấy căn bậc hai của thừa số ở bên phải trước khi nhân.}
+\loigiai{$\sqrt{{{a*a}}}\cdot\sqrt{36}={{a}}\cdot6={{6*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Tính $-\sqrt{16\cdot{{a*a}}}$.
+\shortans{{{-4*a}}}
+\saithuong{{{4*a}}}{Giữ dấu trừ đứng ngoài căn.}
+\loigiai{$-\sqrt{16\cdot{{a*a}}}=-4\cdot{{a}}=-{{4*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt{4\cdot9\cdot{{a*a}}}$.
+\shortans{{{6*a}}}
+\saithuong{6}{Còn một thừa số dưới dấu căn cần được tính.}
+\loigiai{Tích các căn là $2\cdot3\cdot{{a}}={{6*a}}$.}
+\end{exfb}
+
+\mannho{Gộp thành một căn}
+\begin{exfb}
+\muc{2}
+Tính $\sqrt2\cdot\sqrt8$.
+\shortans{4}
+\saithuong{16}{Tích hai số dưới căn vẫn nằm dưới dấu căn.}
+\loigiai{$\sqrt2\cdot\sqrt8=\sqrt{16}=4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Gộp $\sqrt2\cdot\sqrt{{{2*a*a}}}$ thành một căn.
+\dien{$\sqrt{{{4*a*a}}}$}
+\thenhieu{$\sqrt{{{a*a}}}$}
+\loigiai{Số dưới căn mới là $2\cdot{{2*a*a}}={{4*a*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt3\cdot\sqrt{{{3*a*a}}}$.
+\shortans{{{3*a}}}
+\saithuong{{{9*a*a}}}{Cần lấy căn bậc hai của tích.}
+\loigiai{$\sqrt3\cdot\sqrt{{{3*a*a}}}=\sqrt{({{3*a}})^2}={{3*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tính $\sqrt6\cdot\sqrt{24}$.
+\shortans{12}
+\saithuong{144}{Tích hai số dưới căn chưa phải kết quả cuối.}
+\loigiai{$\sqrt6\cdot\sqrt{24}=\sqrt{144}=12$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt{{{5*a*a}}}\cdot\sqrt5$.
+\shortans{{{5*a}}}
+\saithuong{{{25*a*a}}}{Sau khi gộp, còn phải khai căn.}
+\loigiai{$\sqrt{{{5*a*a}}}\cdot\sqrt5=\sqrt{({{5*a}})^2}={{5*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tích với giá trị của nó.
+\pair{$\sqrt3\cdot\sqrt{12}$}{$6$}
+\pair{$\sqrt2\cdot\sqrt{32}$}{$8$}
+\loigiai{Hai tích lần lượt là $\sqrt{36}$ và $\sqrt{64}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt7\cdot\sqrt{{{7*a*a}}}$.
+\shortans{{{7*a}}}
+\saithuong{{{49*a*a}}}{Lấy căn bậc hai sau khi nhân hai số dưới căn.}
+\loigiai{$\sqrt7\cdot\sqrt{{{7*a*a}}}=\sqrt{({{7*a}})^2}={{7*a}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$\sqrt{9\cdot16}=3\cdot4$}
+\dongsai{$\sqrt{9+16}=3+4$}{Quy tắc tách căn của tích không áp dụng cho tổng.}
+\loigiai{$\sqrt{9+16}=\sqrt{25}=5$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 5)
+Chạm vào dòng sai.
+\dong{$\sqrt{4\cdot{{a*a}}}=\sqrt4\cdot\sqrt{{{a*a}}}$}
+\dongsai{$\sqrt4\cdot\sqrt{{{a*a}}}=2+{{a}}$}{Giữ phép nhân sau khi khai căn.}
+\loigiai{$\sqrt4\cdot\sqrt{{{a*a}}}=2\cdot{{a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$\sqrt3\cdot\sqrt{{{3*a*a}}}=\sqrt{{{9*a*a}}}$}
+\dongsai{$\sqrt{{{9*a*a}}}={{9*a*a}}$}{Tích vẫn nằm dưới dấu căn và cần được khai căn.}
+\loigiai{$\sqrt{{{9*a*a}}}={{3*a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$\sqrt{(-4)(-9)}=\sqrt{36}$}
+\dongsai{$\sqrt{(-4)(-9)}=\sqrt{-4}\cdot\sqrt{-9}$}{Chỉ tách căn của tích khi các thừa số đều không âm.}
+\loigiai{Tích bằng $36$ nhưng từng thừa số là số âm.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai.
+\dong{$\sqrt{9\cdot{{a*a}}}=3\cdot{{a}}$}
+\dongsai{$-\sqrt{9\cdot{{a*a}}}=3\cdot{{a}}$}{Giữ dấu trừ ở ngoài căn.}
+\loigiai{$-\sqrt{9\cdot{{a*a}}}=-{{3*a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai với $x>0$.
+\dong{$\sqrt{{{a*a}}x}=\sqrt{{{a*a}}}\cdot\sqrt x$}
+\dongsai{$\sqrt{{{a*a}}x}={{a*a}}\sqrt x$}{Hệ số đưa ra ngoài là căn bậc hai của thừa số chính phương.}
+\loigiai{Với $x>0$, $\sqrt{{{a*a}}x}={{a}}\sqrt x$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai.
+\dong{$\sqrt2\cdot\sqrt{{{2*a*a}}}=\sqrt{{{4*a*a}}}$}
+\dongsai{$\sqrt2\cdot\sqrt{{{2*a*a}}}=\sqrt{{{a*a}}}$}{Gộp tích bằng cách nhân các số dưới căn.}
+\loigiai{Tích bằng $\sqrt{2\cdot{{2*a*a}}}={{2*a}}$.}
+\end{exloi}
+
+\mannho{Gộp rồi khai}
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(1, 3)
+Tính $\sqrt3\cdot\sqrt{{{3*a*a}}}+\sqrt5\cdot\sqrt{20}$.
+\shortans{{{3*a+10}}}
+\saithuong{{{3*a-10}}}{Cộng hai tích sau khi khai căn.}
+\loigiai{Hai tích lần lượt bằng ${{3*a}}$ và $10$, tổng là ${{3*a+10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt2\cdot\sqrt{{{2*a*a}}}-\sqrt{4\cdot9}$.
+\dien{${{2*a-6}}$}
+\thenhieu{${{2*a+6}}$}
+\loigiai{Hai hạng tử bằng ${{2*a}}$ và $6$ nên hiệu bằng ${{2*a-6}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt{16\cdot{{a*a}}}-\sqrt3\cdot\sqrt{12}$.
+\shortans{{{4*a-6}}}
+\saithuong{{{4*a+6}}}{Phép tính giữa hai hạng tử là phép trừ.}
+\loigiai{Hai hạng tử bằng ${{4*a}}$ và $6$ nên hiệu bằng ${{4*a-6}}$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Khai căn một thương, chia các căn}
+\muctieu{Tách căn của một thương và gộp thương hai căn khi mẫu dương.}
+\yccd{Tính được căn bậc hai của một thương và chia được các căn bậc hai khi số dưới căn ở tử không âm và số dưới căn ở mẫu dương.}
+\kinang{k9-b8:2}
+
+\mannho{Tách thương}
+\begin{exdien}
+\muc{1}
+Từ $\sqrt{\frac{25}{9}}=\frac{k}{3}$ với $k\ge0$, điền $k$.
+\dien{$5$}
+\thenhieu{$25$}
+\loigiai{Tử số sau khi tách là $\sqrt{25}=5$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Điền tử số $k$ trong $\sqrt{\frac{{{a*a}}}{4}}=\frac{k}{2}$ với $k\ge0$.
+\dien{${{a}}$}
+\thenhieu{${{a*a}}$}
+\loigiai{Tách thương được $\frac{\sqrt{{{a*a}}}}{\sqrt4}=\frac{{{a}}}{2}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Điền mẫu số $k$ trong $\sqrt{\frac{49}{{{a*a}}}}=\frac7k$ với $k>0$.
+\dien{${{a}}$}
+\thenhieu{${{a*a}}$}
+\loigiai{Mẫu số sau khi tách là $\sqrt{{{a*a}}}={{a}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Với $x\ge0$, tách $\sqrt{\frac{x}{{{a*a}}}}$ thành $\sqrt x$ chia cho \dien{$\sqrt{{{a*a}}}$}.
+\thenhieu{${{a*a}}$}
+\loigiai{Lấy căn của cả tử và mẫu vì mẫu số dương.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Với $x>1$, tách $\sqrt{\frac{16}{x}}$ thành $4$ chia cho \dien{$\sqrt x$}.
+\thenhieu{$x$}
+\loigiai{$\sqrt{16}=4$ và mẫu sau khi tách là $\sqrt x$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Với $x>0$, chọn cách tách $\sqrt{\frac{{{a*a}}}{x}}$.
+\dien{$\frac{\sqrt{{{a*a}}}}{\sqrt x}$}
+\thenhieu{$\frac{{{a*a}}}{\sqrt x}$}
+\loigiai{Lấy căn của tử và mẫu, giữ nguyên thứ tự.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Tách $\sqrt{\frac{0}{{{a*a}}}}$ thành \dien{$\sqrt0$} chia cho $\sqrt{{{a*a}}}$.
+\thenhieu{$\sqrt1$}
+\loigiai{Tử số bằng $0$ vẫn lấy căn được vì mẫu dương.}
+\end{exdien}
+
+\mannho{Chia hai căn}
+\begin{exfb}
+\muc{1}
+Tính $\frac{\sqrt{50}}{\sqrt2}$.
+\shortans{5}
+\saithuong{25}{Sau khi chia hai số dưới căn, còn phải khai căn.}
+\loigiai{$\frac{\sqrt{50}}{\sqrt2}=\sqrt{25}=5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Tính $\frac{\sqrt{{{3*a*a}}}}{\sqrt3}$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Thương hai số dưới căn vẫn nằm dưới dấu căn.}
+\loigiai{Chia ${{3*a*a}}$ cho $3$ rồi lấy căn bậc hai được ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Từ tỉ số diện tích $\frac{36}{4}$, điền tỉ số cạnh $\frac{AB}{EF}$ của hai hình vuông.
+\begin{tikzpicture}[scale=.8]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(2.4,2.4){C}
+\tkzDefPoint(0,2.4){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(4,.8){G}
+\tkzDefPoint(3.2,.8){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoints[below](A,B,E,F)
+\node at (1.2,1.2) {$36$};
+\node at (3.6,.4) {$4$};
+\end{tikzpicture}
+\dien{$3$}
+\thenhieu{$9$}
+\loigiai{$\frac{AB}{EF}=\frac{\sqrt{36}}{\sqrt4}=\sqrt{\frac{36}{4}}=3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\frac{\sqrt{{{5*a*a}}}}{\sqrt5}$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Cần lấy căn bậc hai sau khi chia.}
+\loigiai{$\frac{\sqrt{{{5*a*a}}}}{\sqrt5}=\sqrt{{{a*a}}}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\frac{\sqrt{{{4*a*a}}}}{\sqrt{{{a*a}}}}$.
+\shortans{2}
+\saithuong{4}{Cần khai căn của thương.}
+\loigiai{Thương hai số dưới căn bằng $4$ nên kết quả là $\sqrt4=2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $-\frac{\sqrt{{{6*a*a}}}}{\sqrt6}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Giữ dấu trừ trước phân số.}
+\loigiai{Gộp thương thành $-\sqrt{{{a*a}}}=-{{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Tính $\frac{\sqrt7}{\sqrt{{{7*a*a}}}}$.
+\shortans{1/{{a}}}
+\saithuong{{{a}}}{Giữ thứ tự tử và mẫu khi gộp hai căn.}
+\loigiai{$\frac{\sqrt7}{\sqrt{{{7*a*a}}}}=\sqrt{\frac{1}{{{a*a}}}}=\frac{1}{{{a}}}$.}
+\end{exfb}
+
+\mannho{Điều kiện mẫu dương}
+\begin{extf}
+\muc{2}
+Đánh dấu đúng hoặc sai khi $a\ge0$, $b=0$.
+\choiceTF{\True $\sqrt{\frac ab}$ không xác định.}{$\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}$ vẫn áp dụng được. \sai{Mẫu bằng không nên không thực hiện được phép chia.}}
+\loigiai{Điều kiện để tách căn của thương là $a\ge0$ và $b>0$.}
+\end{extf}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Đánh dấu đúng hoặc sai với $x={{a}}$.
+\choiceTF{\True Có thể tách $\sqrt{\frac9x}$ thành thương hai căn.}{Căn ở mẫu bằng $0$. \sai{Căn bậc hai của số dương cũng dương.}}
+\loigiai{Mẫu $x={{a}}>0$ nên tách được.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Với $x={{a}}$ và $y\ge0$, chọn điều kiện để $\sqrt{\frac xy}=\frac{\sqrt x}{\sqrt y}$ áp dụng được.
+\dien{$y>0$}
+\thenhieu{$y\ge0$}
+\loigiai{Cần căn ở mẫu dương, nên $y$ phải dương.}
+\end{exdien}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Đánh dấu đúng hoặc sai với $x={{a}}$.
+\choiceTF{\True $\sqrt{\frac{1}{x-{{a}}}}$ không xác định.}{$x>0$ đủ để tách $\sqrt{\frac{1}{x-{{a}}}}$ thành thương hai căn. \sai{Kiểm tra dấu của cả mẫu $x-{{a}}$.}}
+\loigiai{Mẫu $x-{{a}}$ bằng $0$ tại giá trị đã cho.}
+\end{extf}
+
+\begin{exmatch}
+\muc{2}
+Với $b\ge0$, nối mỗi điều kiện với dấu của $\sqrt b$.
+\pair{$b>0$}{Dương}
+\pair{$b=0$}{Bằng không}
+\loigiai{Mẫu $\sqrt b$ dùng được khi $b>0$.}
+\end{exmatch}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Đánh dấu đúng hoặc sai với $x=-{{a}}$.
+\choiceTF{\True $\sqrt{\frac{-4}{x}}$ xác định.}{Có thể tách $\sqrt{\frac{-4}{x}}$ thành thương hai căn. \sai{Tử và mẫu đều âm, nên không lấy căn riêng từng số được.}}
+\loigiai{Thương của hai số âm dương, nhưng căn bậc hai riêng của từng số không xác định.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Với $x\ge{{a}}$, chọn điều kiện để $\frac{\sqrt9}{\sqrt{x-{{a}}}}$ xác định.
+\dien{$x>{{a}}$}
+\thenhieu{$x\ge{{a}}$}
+\loigiai{Cần $x-{{a}}>0$ nên $x>{{a}}$.}
+\end{exdien}
+
+\mannho{Số thập phân}
+\begin{exfb}
+\muc{2}
+Tính $\sqrt{0{,}09}$.
+\shortans{0,3}
+\saithuong{0,03}{Viết số dưới căn thành phân số có mẫu một trăm.}
+\loigiai{$\sqrt{0{,}09}=\sqrt{\frac9{100}}=\frac3{10}=0{,}3$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Tính $\sqrt{0{,}{{a*a}}}$.
+\shortans{0,{{a}}}
+\saithuong{0,0{{a}}}{Căn bậc hai của mẫu một trăm là mười.}
+\loigiai{$\sqrt{\frac{{{a*a}}}{100}}=\frac{{{a}}}{10}=0{,}{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Từ $\sqrt{0{,}04}=\frac{k}{10}$ với $k\ge0$, điền $k$.
+\dien{$2$}
+\thenhieu{$4$}
+\loigiai{$0{,}04=\frac4{100}$ nên $k=\sqrt4=2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Tính $\sqrt{0{,}00{{a*a}}}$.
+\shortans{0,0{{a}}}
+\saithuong{0,{{a}}}{Số dưới căn có bốn chữ số sau dấu phẩy.}
+\loigiai{$\sqrt{0{,}00{{a*a}}}=\sqrt{\frac{{{a*a}}}{10\,000}}=\frac{{{a}}}{100}=0{,}0{{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+Tính $-\sqrt{0{,}{{a*a}}}$.
+\shortans{-0,{{a}}}
+\saithuong{0,{{a}}}{Giữ dấu trừ đứng trước căn.}
+\loigiai{$-\sqrt{\frac{{{a*a}}}{100}}=-\frac{{{a}}}{10}=-0{,}{{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi căn với giá trị của nó.
+\pair{$\sqrt{0{,}01}$}{$0{,}1$}
+\pair{$\sqrt{0{,}0001}$}{$0{,}01$}
+\loigiai{$(0{,}1)^2=0{,}01$ và $(0{,}01)^2=0{,}0001$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 8)
+Tính $\frac{\sqrt{0{,}{{a*a}}}}{\sqrt{0{,}01}}$.
+\shortans{{{a}}}
+\saithuong{{{a*a}}}{Sau khi chia các số dưới căn, cần lấy căn bậc hai.}
+\loigiai{Chia các số dưới căn được ${{a*a}}$, rồi khai căn được ${{a}}$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b8:1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt{25\cdot{{a*a}}}$.
+\shortans{{{5*a}}}
+\saithuong{{{25*a}}}{Khai căn cả hai thừa số trước khi nhân.}
+\loigiai{$\sqrt{25}\cdot\sqrt{{{a*a}}}=5\cdot{{a}}={{5*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b8:2}
+%@ a = ngaunhien(2, 5)
+Điền mẫu số $k$ trong $\sqrt{\frac{36}{{{a*a}}}}=\frac6k$ với $k>0$.
+\dien{${{a}}$}
+\thenhieu{${{a*a}}$}
+\loigiai{$k=\sqrt{{{a*a}}}={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b8:1}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt{10}\cdot\sqrt{{{10*a*a}}}$.
+\shortans{{{10*a}}}
+\saithuong{{{100*a*a}}}{Nhân hai số dưới căn rồi khai căn.}
+\loigiai{$\sqrt{10\cdot{{10*a*a}}}=\sqrt{({{10*a}})^2}={{10*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b8:2}
+%@ a = ngaunhien(2, 5)
+Với $x\le{{a}}$, chọn điều kiện để $\frac{\sqrt4}{\sqrt{{{a}}-x}}$ xác định.
+\choice{\True $x<{{a}}$}{$x\le{{a}}$ \sai{Loại giá trị làm mẫu bằng không.}}
+\loigiai{Căn ở mẫu phải dương, nên cần ${{a}}-x>0$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b8:1}
+Chạm vào dòng sai.
+\dong{$\sqrt{25\cdot9}=\sqrt{25}\cdot\sqrt9$}
+\dongsai{$\sqrt{25-9}=\sqrt{25}-\sqrt9$}{Quy tắc tách căn của tích không áp dụng cho hiệu.}
+\loigiai{$\sqrt{25-9}=\sqrt{16}=4$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b8:2}
+%@ a = ngaunhien(2, 4)
+Tính $\sqrt{\frac{{{4*a*a}}}{4}}+\frac{\sqrt{18}}{\sqrt2}$.
+\shortans{{{a+3}}}
+\saithuong{{{a-3}}}{Cộng hai kết quả khai căn.}
+\loigiai{Hai hạng tử bằng ${{a}}$ và $3$, tổng là ${{a+3}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b8:1}
+%@ a = ngaunhien(2, 5)
+Tính $\sqrt2\cdot\sqrt{{{2*a*a}}}+\sqrt{4\cdot16}$.
+\shortans{{{2*a+8}}}
+\saithuong{{{2*a-8}}}{Phép tính giữa hai hạng tử là phép cộng.}
+\loigiai{Hai hạng tử bằng ${{2*a}}$ và $8$, tổng là ${{2*a+8}}$.}
+\end{exfb}
+
+\end{tram}
