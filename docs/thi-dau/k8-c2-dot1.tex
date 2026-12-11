@@ -48,11 +48,12 @@ Với mọi $x$, $y$, mỗi khẳng định sau đúng hay sai?
 \end{extf}
 
 \begin{exfb}
-%@ d = ngaunhien(2, 5)
+%@ d = ngaunhien(-9, 9)
+%@ dieukien: d*d > 1
 Biết $y-x={{d}}$. Tính $(x-y)^3$.
 \shortans{{{-d*d*d}}}
-\saithuong{{{d*d*d}}}{$x-y$ là số đối của $y-x$, tức $x-y=-{{d}}$. Lập phương của số âm là số âm.}
-\loigiai{$x-y=-(y-x)=-{{d}}$, nên $(x-y)^3=(-{{d}})^3={{-d*d*d}}$.}
+\saithuong{{{d*d*d}}}{$x-y$ là số đối của $y-x$, tức $x-y={{-d}}$. Lập phương giữ nguyên dấu của số đó.}
+\loigiai{$x-y=-(y-x)={{-d}}$, nên $(x-y)^3={{~(-d)}}^3={{-d*d*d}}$.}
 \end{exfb}
 
 \begin{ex}
@@ -68,13 +69,16 @@ Bạn An viết $({{a}}x-{{b}})^2={{a*a}}x^2-{{a*b}}x+{{b*b}}$. Nhận xét nào
 \end{ex}
 
 \begin{ex}
-%@ a = ngaunhien(2, 6)
-Đa thức nào có nhân tử $x-{{a}}$?
-\choice{\True $x^2-{{a*a}}$}
-{$x^2+{{a*a}}$ \sai{Nếu đa thức có nhân tử $x-{{a}}$ thì nó bằng $0$ tại $x={{a}}$. Tại $x={{a}}$, $x^2+{{a*a}}={{2*a*a}}\ne 0$.}}
-{$x^2+{{2*a}}x+{{a*a}}$ \sai{Đa thức này bằng $(x+{{a}})^2$, nhân tử là $x+{{a}}$.}}
-{$x^3+{{a*a*a}}$ \sai{Đa thức này bằng $(x+{{a}})(x^2-{{a}}x+{{a*a}})$, không có nhân tử $x-{{a}}$.}}
-\loigiai{$x^2-{{a*a}}=(x-{{a}})(x+{{a}})$ có nhân tử $x-{{a}}$.}
+%@ a = ngaunhien(2, 9)
+%@ s = chon(0, 1)
+%@ r = s*a - (1 - s)*a
+Đa thức nào có nhân tử $x{{+(-r)}}$?
+\goiy{Đa thức có nhân tử $x{{+(-r)}}$ thì bằng $0$ tại $x={{r}}$.}
+\choice{\Neu{s == 1} $x^2-{{2*a}}x+{{a*a}}$ \sai{Tại $x={{r}}$, đa thức này bằng ${{(r-a)*(r-a)}}\ne 0$.}}
+{\Neu{s == 0} $x^2+{{2*a}}x+{{a*a}}$ \sai{Tại $x={{r}}$, đa thức này bằng ${{(r+a)*(r+a)}}\ne 0$.}}
+{$x^2+{{a*a}}$ \sai{Tại $x={{r}}$, đa thức này bằng ${{2*a*a}}\ne 0$.}}
+{$x^2-{{a}}x-{{a*a}}$ \sai{Tại $x={{r}}$, đa thức này bằng ${{r*r-a*r-a*a}}\ne 0$.}}
+\loigiai{Nếu đa thức có nhân tử $x{{+(-r)}}$ thì nó bằng $0$ tại $x={{r}}$. Kiểm tra: $x^2-{{2*a}}x+{{a*a}}=(x-{{a}})^2$ có nhân tử $x-{{a}}$, còn $x^2+{{2*a}}x+{{a*a}}=(x+{{a}})^2$ có nhân tử $x+{{a}}$.}
 \end{ex}
 
 \man{2}{Thông hiểu}
@@ -110,24 +114,30 @@ Tính nhanh ${{n}}^2-{{n-k}}\cdot{{n+k}}$.
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(1, 3)
-Biểu thức $(x+{{a}})^3-(x-{{a}})^3$ bằng
-\choice{\True ${{6*a}}x^2+{{2*a*a*a}}$}
-{${{2*a*a*a}}$ \sai{$(x-{{a}})^3$ không bằng $x^3-{{a*a*a}}$, còn các hạng tử chứa $x^2$ và $x$.}}
-{${{6*a}}x^2$ \sai{$-(-{{a*a*a}})=+{{a*a*a}}$, nên còn ${{2*a*a*a}}$.}}
-{${{6*a*a}}x+{{2*a*a*a}}$ \sai{Các hạng tử chứa $x$ triệt tiêu nhau. Các hạng tử chứa $x^2$ thì cộng lại.}}
-\loigiai{$(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a*a*a}}$ và $(x-{{a}})^3=x^3-{{3*a}}x^2+{{3*a*a}}x-{{a*a*a}}$. Hiệu là ${{6*a}}x^2+{{2*a*a*a}}$.}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(1, 4)
+%@ dieukien: a != b
+Biểu thức $(x+{{a}})^3-(x-{{b}})^3$ bằng
+\choice{\True ${{3*(a+b)}}x^2{{+3*(a*a-b*b)}}x+{{a^3+b^3}}$}
+{${{a^3+b^3}}$ \sai{$(x-{{b}})^3$ không bằng $x^3-{{b^3}}$, còn các hạng tử chứa $x^2$ và $x$.}}
+{${{3*(a+b)}}x^2{{+3*(a*a-b*b)}}x{{+(a^3-b^3)}}$ \sai{$-(-{{b^3}})=+{{b^3}}$, nên hạng tử tự do là ${{a^3}}+{{b^3}}={{a^3+b^3}}$.}}
+{${{3*(a-b)}}x^2{{+3*(a*a+b*b)}}x+{{a^3+b^3}}$ \sai{Trừ $(x-{{b}})^3$ thì đổi dấu từng hạng tử: hệ số của $x^2$ là ${{3*a}}+{{3*b}}$, hệ số của $x$ là ${{3*a*a}}-{{3*b*b}}$.}}
+\loigiai{$(x+{{a}})^3=x^3+{{3*a}}x^2+{{3*a*a}}x+{{a^3}}$ và $(x-{{b}})^3=x^3-{{3*b}}x^2+{{3*b*b}}x-{{b^3}}$. Trừ từng hạng tử: ${{3*(a+b)}}x^2{{+3*(a*a-b*b)}}x+{{a^3+b^3}}$.}
 \end{ex}
 
 \begin{extf}
-%@ a = ngaunhien(2, 6)
+%@ a = ngaunhien(2, 9)
 %@ b = ngaunhien(2, 9)
+%@ t = ngaunhien(1, 3)
+%@ s1 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ z = s4*b - (1 - s4)*b
 Cho $P=-{{a}}x^2+{{a*b}}x$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $P=-{{a}}x(x-{{b}})$ \sai{Đặt $-{{a}}x$ ra ngoài thì các hạng tử trong ngoặc đổi dấu.}}
+\choiceTF{\Neu{s1 == 1} $P=-{{a}}x(x-{{b + (1-s1)*t}})$ \sai{Đặt $-{{a}}x$ ra ngoài: $P=-{{a}}x(x-{{b}})$.}}
 {\True $P={{a}}x({{b}}-x)$ \sai{${{a}}x\cdot{{b}}-{{a}}x\cdot x={{a*b}}x-{{a}}x^2=P$.}}
 {$P=-{{a}}x(x+{{b}})$ \sai{$-{{a}}x\cdot{{b}}=-{{a*b}}x$, sai dấu.}}
-{$P={{a}}x(x-{{b}})$ \sai{Khai triển được ${{a}}x^2-{{a*b}}x$, là đối của $P$.}}
-\loigiai{$P=-{{a}}x\cdot x+(-{{a}}x)\cdot(-{{b}})=-{{a}}x(x-{{b}})$. Đổi dấu cả nhân tử và ngoặc thì $P={{a}}x({{b}}-x)$.}
+{\Neu{s4 == 1} $P=0$ khi $x={{z}}$ \sai{$P={{a}}x({{b}}-x)$ bằng $0$ khi $x=0$ hoặc $x={{b}}$.}}
+\loigiai{$P=-{{a}}x\cdot x+(-{{a}}x)\cdot(-{{b}})=-{{a}}x(x-{{b}})$. Đổi dấu cả nhân tử và ngoặc thì $P={{a}}x({{b}}-x)$, nên $P=0$ khi $x=0$ hoặc $x={{b}}$.}
 \end{extf}
 
 \begin{ex}
@@ -168,13 +178,15 @@ Biết $x+y={{s}}$ và $xy={{p}}$. Tính $x^2+y^2$.
 \end{exfb}
 
 \begin{ex}
-%@ a = ngaunhien(1, 3)
-Đa thức $x^4-{{a^4}}$ bằng tích nào sau đây?
-\choice{\True $(x-{{a}})(x+{{a}})(x^2+{{a*a}})$}
-{$(x-{{a}})^2(x+{{a}})^2$ \sai{Tích này bằng $(x^2-{{a*a}})^2=x^4-{{2*a*a}}x^2+{{a^4}}$.}}
-{$(x-{{a}})^2(x^2+{{a*a}})$ \sai{$(x-{{a}})^2$ không bằng $x^2-{{a*a}}$. Phải là $(x-{{a}})(x+{{a}})$.}}
-{$(x^2+{{a*a}})^2$ \sai{$(x^2+{{a*a}})^2=x^4+{{2*a*a}}x^2+{{a^4}}$. Đa thức đã cho là hiệu hai bình phương $(x^2)^2-({{a*a}})^2$.}}
-\loigiai{$x^4-{{a^4}}=(x^2)^2-({{a*a}})^2=(x^2-{{a*a}})(x^2+{{a*a}})=(x-{{a}})(x+{{a}})(x^2+{{a*a}})$.}
+%@ k = chon(2, 3)
+%@ a = ngaunhien(1, 7)
+%@ dieukien: ucln(k, a) == 1
+Đa thức ${{k^4}}x^4-{{a^4}}$ bằng tích nào sau đây?
+\choice{\True $({{k}}x-{{a}})({{k}}x+{{a}})({{k*k}}x^2+{{a*a}})$}
+{$({{k}}x-{{a}})^2({{k}}x+{{a}})^2$ \sai{Tích này bằng $({{k*k}}x^2-{{a*a}})^2={{k^4}}x^4-{{2*k*k*a*a}}x^2+{{a^4}}$.}}
+{$({{k}}x-{{a}})^2({{k*k}}x^2+{{a*a}})$ \sai{$({{k}}x-{{a}})^2$ không bằng ${{k*k}}x^2-{{a*a}}$. Phải là $({{k}}x-{{a}})({{k}}x+{{a}})$.}}
+{$({{k*k}}x^2+{{a*a}})^2$ \sai{$({{k*k}}x^2+{{a*a}})^2={{k^4}}x^4+{{2*k*k*a*a}}x^2+{{a^4}}$. Đa thức đã cho là hiệu hai bình phương $({{k*k}}x^2)^2-({{a*a}})^2$.}}
+\loigiai{${{k^4}}x^4-{{a^4}}=({{k*k}}x^2)^2-({{a*a}})^2=({{k*k}}x^2-{{a*a}})({{k*k}}x^2+{{a*a}})=({{k}}x-{{a}})({{k}}x+{{a}})({{k*k}}x^2+{{a*a}})$.}
 \end{ex}
 
 \begin{extf}
@@ -187,11 +199,14 @@ Với mọi số nguyên $n$, mỗi khẳng định sau đúng hay sai?
 \end{extf}
 
 \begin{exfb}
-%@ k = ngaunhien(2, 5)
-Tìm $x$, biết $x^3-3x^2+3x-1={{k^3}}$.
-\shortans{{{k+1}}}
-\saithuong{{{k-1}}}{$x^3-3x^2+3x-1=(x-1)^3$, nên $x-1={{k}}$, tức $x={{k+1}}$.}
-\loigiai{Vế trái bằng $(x-1)^3$. Từ $(x-1)^3={{k}}^3$ suy ra $x-1={{k}}$, nên $x={{k+1}}$.}
+%@ m = ngaunhien(1, 4)
+%@ k = ngaunhien(-5, 5)
+%@ dieukien: k != 0
+Tìm $x$, biết $x^3-{{3*m}}x^2+{{3*m*m}}x-{{m^3}}={{k^3}}$.
+\goiy{Vế trái là lập phương của một hiệu.}
+\shortans{{{k+m}}}
+\saithuong{{{k-m}}}{Vế trái bằng $(x-{{m}})^3$, nên $x-{{m}}={{k}}$, tức $x={{k+m}}$.}
+\loigiai{Vế trái bằng $(x-{{m}})^3$. Từ $(x-{{m}})^3=({{k}})^3$ suy ra $x-{{m}}={{k}}$, nên $x={{k+m}}$.}
 \end{exfb}
 
 \man{4}{Vận dụng cao}
@@ -219,10 +234,11 @@ Có bao nhiêu cặp số $(x;y)$ thỏa mãn $x^2+y^2-2x+4y+5=0$?
 \end{ex}
 
 \begin{exfb}
-%@ p = chon(7, 11, 13, 17, 19, 23)
-Cặp số nguyên dương $(x;y)$ thỏa mãn $x^2-y^2={{p}}$. Tính $x+y$.
+%@ p = chon(5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61)
+Cặp số nguyên dương $(x;y)$ thỏa mãn $x^2-y^2={{p}}$. Tính $x$.
 \goiy{Phân tích vế trái thành tích, chú ý ${{p}}$ là số nguyên tố.}
-\shortans{{{p}}}
-\saithuong{1}{Đó là $x-y$. Vì $x+y>x-y>0$ nên $x+y$ là thừa số lớn hơn.}
-\loigiai{$(x-y)(x+y)={{p}}$ với $0<x-y<x+y$. Vì ${{p}}$ là số nguyên tố nên $x-y=1$ và $x+y={{p}}$ (khi đó $x={{(p+1)/2}}$, $y={{(p-1)/2}}$).}
+\shortans{{{(p+1)/2}}}
+\saithuong{{{p}}}{Đó là $x+y$. Còn phải tìm $x$ từ $x+y$ và $x-y$.}
+\saithuong{{{(p-1)/2}}}{Đó là $y$. Vì $x+y={{p}}$, $x-y=1$ nên $x$ lớn hơn $y$.}
+\loigiai{$(x-y)(x+y)={{p}}$ với $0<x-y<x+y$. Vì ${{p}}$ là số nguyên tố nên $x-y=1$ và $x+y={{p}}$. Suy ra $x=({{p}}+1):2={{(p+1)/2}}$ và $y={{(p-1)/2}}$.}
 \end{exfb}
