@@ -21,7 +21,7 @@ for (const f of files) {
     if (!q) { loi++; console.log(`${f}:${dong}  LỖI ${JSON.stringify(P.errors)}`); continue; }
     tong++;
     const de = new Set(), da = new Set(); let hong = '';
-    for (let i = 1; i <= 300; i++) { try { const r = instantiate(q, seeded(Math.imul(i, 40503) >>> 0)); de.add(r.stem); da.add(dapAn(r)); } catch (e) { hong = e.message; } }
+    for (let i = 1; i <= 300; i++) { try { const r = instantiate(q, seeded(Math.imul(i, 40503) >>> 0)); de.add([r.stem, ...(r.opts || []).map(o => o.t), ...(r.items || []).map(o => o.t), ...(r.pairs || []).flat()].join('|')); da.add(dapAn(r)); } catch (e) { hong = e.message; } }
     const y = thamSoYeu(q);
     if (hong) { loi++; console.log(`${f}:${dong}  LỖI sinh đề: ${hong}`); }
     if (y) yeu++;
