@@ -16,11 +16,16 @@ Qua điểm $A$ nằm trên đường tròn $(O)$ kẻ được bao nhiêu tiế
 \end{ex}
 
 \begin{exfb}
-%@ k = ngaunhien(1, 3)
-Hình chữ nhật $ABCD$ có $AB={{10*k}}$ cm, $BC={{24*k}}$ cm. Đường tròn đi qua bốn đỉnh của hình chữ nhật có bán kính bằng bao nhiêu xăng-ti-mét?
-\shortans{{{13*k}}}
-\saithuong{{{26*k}}}{Đó là đường chéo, cũng là đường kính. Bán kính bằng một nửa.}
-\loigiai{Giao điểm $O$ của hai đường chéo cách đều bốn đỉnh, nên đường tròn có tâm $O$, bán kính bằng nửa đường chéo. $AC=\sqrt{ {{100*k*k}}+{{576*k*k}} }={{26*k}}$ cm, bán kính ${{13*k}}$ cm.}
+%@ t = chon(1, 2, 3, 4)
+%@ k = ngaunhien(1, 5)
+%@ a = ((t == 1)*6 + (t == 2)*10 + (t == 3)*16 + (t == 4)*14)*k
+%@ b = ((t == 1)*8 + (t == 2)*24 + (t == 3)*30 + (t == 4)*48)*k
+%@ c = ((t == 1)*10 + (t == 2)*26 + (t == 3)*34 + (t == 4)*50)*k
+%@ dieukien: c <= 52
+Hình chữ nhật $ABCD$ có $AB={{a}}$ cm, $BC={{b}}$ cm. Đường tròn đi qua bốn đỉnh của hình chữ nhật có bán kính bằng bao nhiêu xăng-ti-mét?
+\shortans{{{c/2}}}
+\saithuong{{{c}}}{Đó là đường chéo, cũng là đường kính. Bán kính bằng một nửa.}
+\loigiai{Giao điểm $O$ của hai đường chéo cách đều bốn đỉnh, nên đường tròn có tâm $O$, bán kính bằng nửa đường chéo. $AC=\sqrt{ {{a*a}}+{{b*b}} }={{c}}$ cm, bán kính ${{c/2}}$ cm.}
 \end{exfb}
 
 \begin{ex}
@@ -78,13 +83,16 @@ Dây $AB$ của đường tròn $(O;\,{{R}}\text{ cm})$ có $\widehat{AOB}=120^\
 \end{ex}
 
 \begin{ex}
-%@ R = ngaunhien(2, 12)
-$MA$ là tiếp tuyến của đường tròn $(O;\,{{R}}\text{ cm})$ tại $A$, $MA={{R}}\sqrt{3}$ cm. Số đo góc $AMO$ là
-\choice{\True $30^\circ$}
-{$60^\circ$ \sai{Đó là góc $AOM$. Góc $AMO$ có $\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{1}{\sqrt3}$.}}
+%@ r = ngaunhien(2, 9)
+%@ s = chon(0, 1)
+%@ R = s*r + (1 - s)*3*r
+%@ g = s*30 + (1 - s)*60
+$MA$ là tiếp tuyến của đường tròn $(O;\,{{R}}\text{ cm})$ tại $A$, $MA={{r}}\sqrt{3}$ cm. Số đo góc $AMO$ là
+\choice{\Neu{s == 1} $30^\circ$ \sai{$\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{ {{R}} }{ {{r}}\sqrt3}=\sqrt3$.}}
+{\Neu{s == 0} $60^\circ$ \sai{$\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{ {{R}} }{ {{r}}\sqrt3}=\dfrac{1}{\sqrt3}$. $60^\circ$ là góc $AOM$.}}
 {$45^\circ$ \sai{Góc $45^\circ$ khi $MA=OA$.}}
 {$90^\circ$ \sai{Góc vuông là góc $OAM$ ở tiếp điểm.}}
-\loigiai{Tam giác $OAM$ vuông tại $A$. $\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{ {{R}} }{ {{R}}\sqrt3}=\dfrac{1}{\sqrt3}$, nên $\widehat{AMO}=30^\circ$.}
+\loigiai{Tam giác $OAM$ vuông tại $A$ (tiếp tuyến vuông góc với bán kính). $\tan\widehat{AMO}=\dfrac{OA}{MA}=\dfrac{ {{R}} }{ {{r}}\sqrt3}$, nên $\widehat{AMO}={{g}}^\circ$ (vì $\tan 30^\circ=\dfrac{1}{\sqrt3}$, $\tan 60^\circ=\sqrt3$).}
 \end{ex}
 
 \begin{exfb}
@@ -155,22 +163,36 @@ Từ điểm $M$ nằm ngoài đường tròn $(O)$ kẻ tiếp tuyến $MA$ ($A
 \end{exsd}
 
 \begin{exfb}
+%@ t = chon(1, 2, 3, 4)
 %@ k = ngaunhien(1, 3)
-Từ điểm $M$ kẻ tiếp tuyến $MA$ tới đường tròn $(O;\,{{5*k}}\text{ cm})$ ($A$ là tiếp điểm), $MA={{12*k}}$ cm. Tính khoảng cách ngắn nhất từ $M$ đến một điểm của đường tròn (đơn vị cm).
-\shortans{{{8*k}}}
-\saithuong{{{18*k}}}{Đó là khoảng cách xa nhất, $MO$ cộng bán kính.}
-\saithuong{{{13*k}}}{Đó là $MO$. Điểm gần $M$ nhất nằm trên đoạn $MO$.}
-\loigiai{$MO=\sqrt{ {{144*k*k}}+{{25*k*k}} }={{13*k}}$ cm. Gọi $N$ là giao điểm của đoạn $MO$ với đường tròn. Với mọi điểm $P$ trên đường tròn, $MP\ge MO-OP=MO-ON=MN$. Vậy khoảng cách ngắn nhất là $MN={{13*k}}-{{5*k}}={{8*k}}$ cm.}
+%@ w = chon(0, 1)
+%@ a = (t == 1)*3 + (t == 2)*5 + (t == 3)*8 + (t == 4)*7
+%@ b = (t == 1)*4 + (t == 2)*12 + (t == 3)*15 + (t == 4)*24
+%@ R = (w*a + (1 - w)*b)*k
+%@ T = (w*b + (1 - w)*a)*k
+%@ D = ((t == 1)*5 + (t == 2)*13 + (t == 3)*17 + (t == 4)*25)*k
+%@ dieukien: D <= 34
+Từ điểm $M$ kẻ tiếp tuyến $MA$ tới đường tròn $(O;\,{{R}}\text{ cm})$ ($A$ là tiếp điểm), $MA={{T}}$ cm. Tính khoảng cách ngắn nhất từ $M$ đến một điểm của đường tròn (đơn vị cm).
+\shortans{{{D-R}}}
+\saithuong{{{D+R}}}{Đó là khoảng cách xa nhất, $MO$ cộng bán kính.}
+\saithuong{{{D}}}{Đó là $MO$. Điểm gần $M$ nhất nằm trên đoạn $MO$.}
+\loigiai{$MO=\sqrt{ {{T*T}}+{{R*R}} }={{D}}$ cm. Gọi $N$ là giao điểm của đoạn $MO$ với đường tròn. Với mọi điểm $P$ trên đường tròn, $MP\ge MO-OP=MO-ON=MN$. Vậy khoảng cách ngắn nhất là $MN={{D}}-{{R}}={{D-R}}$ cm.}
 \end{exfb}
 
 \begin{ex}
-%@ k = ngaunhien(1, 5)
-Tam giác $ABC$ vuông tại $A$ có $AB={{3*k}}$ cm, $AC={{4*k}}$ cm. Hai đường tròn $(B;\,{{2*k}}\text{ cm})$ và $(C;\,{{3*k}}\text{ cm})$
-\choice{\True tiếp xúc ngoài}
-{cắt nhau tại hai điểm \sai{$BC={{5*k}}$ cm bằng tổng hai bán kính, không nhỏ hơn.}}
-{ở ngoài nhau \sai{$BC={{5*k}}$ cm bằng tổng hai bán kính, không lớn hơn.}}
-{tiếp xúc trong \sai{Tiếp xúc trong khi khoảng cách hai tâm bằng hiệu hai bán kính, ${{k}}$ cm.}}
-\loigiai{$BC=\sqrt{ {{9*k*k}}+{{16*k*k}} }={{5*k}}$ cm $={{2*k}}+{{3*k}}$, bằng tổng hai bán kính. Hai đường tròn tiếp xúc ngoài.}
+%@ k = ngaunhien(1, 4)
+%@ C = 5*k
+%@ m = chon(1, 2, 3, 4)
+%@ x = ngaunhien(1, C - 1)
+%@ y = ngaunhien(1, 4)
+%@ r = (m == 1)*(C - x) + (m == 2)*(C - x + y) + (m == 3)*(C - x - y) + (m == 4)*(C + x)
+%@ dieukien: r > 0 && r != x && (m != 2 || y < 2*x)
+Tam giác $ABC$ vuông tại $A$ có $AB={{3*k}}$ cm, $AC={{4*k}}$ cm. Hai đường tròn $(B;\,{{x}}\text{ cm})$ và $(C;\,{{r}}\text{ cm})$
+\choice{\Neu{m == 1} tiếp xúc ngoài \sai{Tiếp xúc ngoài khi $BC$ bằng tổng hai bán kính, ${{x+r}}$ cm.}}
+{\Neu{m == 2} cắt nhau tại hai điểm \sai{Cắt nhau khi $BC$ nằm giữa hiệu và tổng hai bán kính, tức ${{abs(r-x)}}<BC<{{x+r}}$.}}
+{\Neu{m == 3} ở ngoài nhau \sai{Ở ngoài nhau khi $BC$ lớn hơn tổng hai bán kính, ${{x+r}}$ cm.}}
+{\Neu{m == 4} tiếp xúc trong \sai{Tiếp xúc trong khi $BC$ bằng hiệu hai bán kính, ${{abs(r-x)}}$ cm.}}
+\loigiai{$BC=\sqrt{ {{9*k*k}}+{{16*k*k}} }={{C}}$ cm. Tổng hai bán kính là ${{x+r}}$ cm, hiệu là ${{abs(r-x)}}$ cm. So sánh $BC$ với hai số này: bằng tổng thì tiếp xúc ngoài, lớn hơn tổng thì ở ngoài nhau, bằng hiệu thì tiếp xúc trong, nằm giữa hiệu và tổng thì cắt nhau tại hai điểm.}
 \end{ex}
 
 \begin{exfb}
@@ -207,21 +229,29 @@ Ba đường tròn $(A)$, $(B)$, $(C)$ đôi một tiếp xúc ngoài, $AB={{a+b
 \end{exfb}
 
 \begin{exfb}
-%@ k = ngaunhien(1, 3)
-Hai đường tròn $(O;\,{{13*k}}\text{ cm})$ và $(O';\,{{15*k}}\text{ cm})$ cắt nhau tại $A$ và $B$, $OO'={{14*k}}$ cm. Tính độ dài dây chung $AB$ (đơn vị cm).
+%@ i = chon(1, 2, 3)
+%@ j = chon(1, 2, 3)
+%@ k = chon(1, 2)
+%@ p = ((i == 1)*5 + (i == 2)*9 + (i == 3)*16)*k
+%@ q = ((j == 1)*5 + (j == 2)*9 + (j == 3)*16)*k
+%@ R = ((i == 1)*13 + (i == 2)*15 + (i == 3)*20)*k
+%@ S = ((j == 1)*13 + (j == 2)*15 + (j == 3)*20)*k
+%@ d = p + q
+%@ dieukien: i != j
+Hai đường tròn $(O;\,{{R}}\text{ cm})$ và $(O';\,{{S}}\text{ cm})$ cắt nhau tại $A$ và $B$, $OO'={{d}}$ cm. Tính độ dài dây chung $AB$ (đơn vị cm).
 \goiy{$OO'$ vuông góc với $AB$ tại trung điểm $H$ của $AB$. Đặt $OH=x$ rồi viết $AH^2$ theo hai cách.}
 \shortans{{{24*k}}}
 \saithuong{{{12*k}}}{Đó là $AH$; $AB=2AH$.}
-\loigiai{$OA=OB$, $O'A=O'B$ nên $OO'$ là trung trực của $AB$, cắt $AB$ tại trung điểm $H$. Đặt $OH=x$ thì $O'H={{14*k}}-x$. $AH^2={{169*k*k}}-x^2={{225*k*k}}-({{14*k}}-x)^2$, suy ra ${{28*k}}x={{140*k*k}}$, $x={{5*k}}$. Vậy $AH=\sqrt{ {{169*k*k}}-{{25*k*k}} }={{12*k}}$ cm, $AB={{24*k}}$ cm.}
+\loigiai{$OA=OB$, $O'A=O'B$ nên $OO'$ là trung trực của $AB$, cắt $AB$ tại trung điểm $H$. Đặt $OH=x$ thì $O'H={{d}}-x$. $AH^2={{R*R}}-x^2={{S*S}}-({{d}}-x)^2$, suy ra ${{2*d}}x={{R*R-S*S+d*d}}$, $x={{p}}$. Vậy $AH=\sqrt{ {{R*R}}-{{p*p}} }={{12*k}}$ cm, $AB={{24*k}}$ cm.}
 \end{exfb}
 
 \begin{ex}
-%@ R = chon(3, 6, 9)
+%@ R = ngaunhien(2, 12)
 Từ điểm $M$ kẻ hai tiếp tuyến $MA$, $MB$ tới đường tròn $(O;\,{{R}}\text{ cm})$ ($A$, $B$ là tiếp điểm) sao cho $\widehat{AOB}=120^\circ$. Diện tích phần hình giới hạn bởi hai đoạn $MA$, $MB$ và cung nhỏ $AB$ là
 \goiy{Lấy diện tích tứ giác $OAMB$ trừ diện tích hình quạt $OAB$.}
-\choice{\True $({{R*R}}\sqrt{3}-{{R*R/3}}\pi)$ cm$^2$}
-{$({{R*R}}\sqrt{3}-{{2*R*R/3}}\pi)$ cm$^2$ \sai{Hình quạt cần trừ ứng với cung nhỏ $120^\circ$, không phải cung lớn $240^\circ$.}}
-{$({{R*R/2}}\sqrt{3}-{{R*R/3}}\pi)$ cm$^2$ \sai{Tứ giác $OAMB$ gồm hai tam giác vuông bằng nhau, mỗi tam giác có diện tích $\dfrac{R\cdot R\sqrt3}{2}$.}}
-{$({{R*R}}\sqrt{3}-{{R*R/6}}\pi)$ cm$^2$ \sai{Hình quạt ứng với góc ở tâm $120^\circ$, không phải $60^\circ$.}}
-\loigiai{$OM$ là tia phân giác của góc $AOB$ nên $\widehat{AOM}=60^\circ$, $MA=OA\cdot\tan 60^\circ={{R}}\sqrt3$ cm. Diện tích tứ giác $OAMB$ bằng hai lần diện tích tam giác $OAM$, là ${{R}}\cdot{{R}}\sqrt3={{R*R}}\sqrt3$ cm$^2$. Hình quạt $OAB$ có diện tích $\dfrac{\pi\cdot{{R*R}}\cdot 120}{360}={{R*R/3}}\pi$ cm$^2$. Phần cần tìm có diện tích $({{R*R}}\sqrt{3}-{{R*R/3}}\pi)$ cm$^2$.}
+\choice{\True $\left({{R*R}}\sqrt{3}-{{ps(R*R, 3)}}\pi\right)$ cm$^2$}
+{$\left({{R*R}}\sqrt{3}-{{ps(2*R*R, 3)}}\pi\right)$ cm$^2$ \sai{Hình quạt cần trừ ứng với cung nhỏ $120^\circ$, không phải cung lớn $240^\circ$.}}
+{$\left({{ps(R*R, 2)}}\sqrt{3}-{{ps(R*R, 3)}}\pi\right)$ cm$^2$ \sai{Tứ giác $OAMB$ gồm hai tam giác vuông bằng nhau, mỗi tam giác có diện tích $\dfrac{R\cdot R\sqrt3}{2}$.}}
+{$\left({{R*R}}\sqrt{3}-{{ps(R*R, 6)}}\pi\right)$ cm$^2$ \sai{Hình quạt ứng với góc ở tâm $120^\circ$, không phải $60^\circ$.}}
+\loigiai{$OM$ là tia phân giác của góc $AOB$ nên $\widehat{AOM}=60^\circ$, $MA=OA\cdot\tan 60^\circ={{R}}\sqrt3$ cm. Diện tích tứ giác $OAMB$ bằng hai lần diện tích tam giác $OAM$, là ${{R}}\cdot{{R}}\sqrt3={{R*R}}\sqrt3$ cm$^2$. Hình quạt $OAB$ có diện tích $\dfrac{\pi\cdot{{R*R}}\cdot 120}{360}={{ps(R*R, 3)}}\pi$ cm$^2$. Phần cần tìm có diện tích $\left({{R*R}}\sqrt{3}-{{ps(R*R, 3)}}\pi\right)$ cm$^2$.}
 \end{ex}
