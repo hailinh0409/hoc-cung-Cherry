@@ -12,7 +12,7 @@
    (lần đầu chơi chỉ ghi kỷ lục). Quả tính chung trần ngày CV_NGAY với trận Thi đấu (addCV(n,1)).
    Dữ liệu: P.tt = {w: tuần, nn/nc/pq: điểm cao nhất tuần, b: {kỷ lục mọi lúc}, dm: {ngày đã nhận quả mốc}, dk: {ngày đã nhận quả kỷ lục}}.
    Bảng xếp hạng: máy chủ chép P.tt vào thẻ gọn (lib/xep-hang.js theOf) và gửi top 10 tuần của khối em. */
-const TT_GIAY=60,TT_PHAT=3;
+const TT_GIAY=60,TT_PHAT=3,TT_XP=3; // TT_XP: điểm chăm chỉ (XP) mỗi điểm Thử thách: câu 2–3 giây, 1 phút ≈ 1 phút học trạm (11/12/2026)
 const TT_TRO={
   nn:{n:'Nối nhanh',c:'#3aa8e0',d:'#2584b8',moc:8,ico:'⇄',m:'Chạm hai thẻ bằng nhau'},
   nc:{n:'Nhẩm chớp',c:'#ff7a59',d:'#e85a3a',moc:10,ico:'7×8',m:'Tính nhẩm, chọn đáp án đúng'},
@@ -371,10 +371,10 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_
   let q=0;const moc=st.diem>=X.moc&&T.dm[g]!==d,ky=cu>0&&st.diem>cu&&T.dk[g]!==d;
   if(moc){q+=1;T.dm[g]=d}if(ky){q+=2;T.dk[g]=d}
   if(st.diem>cu)T.b[g]=st.diem;if(st.diem>(T[g]||0))T[g]=st.diem;
-  ttGapLuu();const nhan=q?addCV(q,1):0;try{qev('tt')}catch(e){}save();syncMine();
+  ttGapLuu();const nhan=q?addCV(q,1):0,xp=ACC.teacher?0:TT_XP*st.diem;if(xp)addXP(xp);try{qev('tt')}catch(e){}save();syncMine();
   if(st.diem>cu&&cu>0){sfx.thuong();confetti(120,.35)}else sfx.luot();
   $('#thuthach .ttgio').style.visibility='hidden';$('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>${X.n}</small><b class="ttso">${st.diem}</b>
-    <p>${st.diem>cu&&cu>0?'🎉 Kỷ lục mới!':st.diem===0?'Chưa có câu đúng, thử lại nhé!':cu===0?'Kỷ lục đầu tiên của em!':`Kỷ lục: ${cu}`}</p>
+    ${xp?`<p class="ttcc">+${xp} điểm chăm chỉ</p>`:''}<p>${st.diem>cu&&cu>0?'🎉 Kỷ lục mới!':st.diem===0?'Chưa có câu đúng, thử lại nhé!':cu===0?'Kỷ lục đầu tiên của em!':`Kỷ lục: ${cu}`}</p>
     ${q?`<p class="ttq">+${nhan||q} ${cvIco(22)}${ACC.teacher?' <small>(học sinh nhận; tài khoản thầy không nhận quả)</small>':''}</p>`:st.diem<X.moc?`<p class="ttgoi">Đạt ${X.moc} điểm để nhận quả hôm nay</p>`:''}
     <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;
   $('#ttLai').onclick=()=>{sfx.tap();ttVao(g)};$('#ttVe').onclick=()=>{sfx.tap();ttVe()};$('#ttBXH').onclick=()=>{sfx.tap();ttBang(g)}}

@@ -91,3 +91,11 @@ test('thưởng cuối mùa: máy chủ cộng khi sang mùa, cần đủ 10 tr�
   const e = sanitize({ ...d, matches: 15 }, { ...d }, acc, Date.parse('2027-02-04T03:00:00Z')); // mùa 2 chỉ 3 trận
   assert.equal(e.gcm, CV_MUA[0]);
 });
+test('điểm chăm chỉ tuần (wk.xp) không tăng nhanh hơn XP', () => {
+  const a = sanitize(null, { xp: 100, wk: { w: '2026-12-07', xp: 100, c: 5 } }, acc, 0);
+  assert.equal(a.wk.xp, 100);
+  const b = sanitize(a, { ...a, xp: 150, wk: { w: '2026-12-07', xp: 99999, c: 6 } }, acc, 60000);
+  assert.equal(b.wk.xp, 150); assert.equal(b.wk.c, 6);
+  const c = sanitize(b, { ...b, xp: 170, wk: { w: '2026-12-14', xp: 5000 } }, acc, 120000);
+  assert.equal(c.wk.xp, 20, 'tuần mới chỉ được phần XP mới');
+});

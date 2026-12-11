@@ -8,10 +8,11 @@
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
  */
-const GN_HIEN=['bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
-const GN_THE={bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt'};
+const GN_HIEN=['xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
+const GN_THE={bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt',xhang:'xh'};
 const GN_ICO={
-  home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>'};
+  home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>',
+  xh:'<svg viewBox="0 0 24 24" width="28" height="28"><rect x="9" y="8" width="6" height="13" rx="1.2" fill="#fff"/><rect x="2.5" y="12" width="6" height="9" rx="1.2" fill="#ffe1ea"/><rect x="15.5" y="14.5" width="6" height="6.5" rx="1.2" fill="#ffe1ea"/><path d="M12 1.6l1.3 2.6 2.8.4-2 2 .5 2.8L12 8.1 9.4 9.4l.5-2.8-2-2 2.8-.4z" fill="#ffd23f"/></svg>'};
 let GN_LT=false;
 function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.add('gvn');
   if(!GN_HIEN.includes(id)){if(el)el.remove();return}
@@ -22,7 +23,7 @@ function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.add('gvn
 function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).id;const cur=GN_THE[id]||'',T=TIERS[tierMe()];
   const mine=!ACC.teacher&&curK===ACC.khoi,q=mine?dq():null,qleft=q?q.ids.filter(k=>!q.c[k]).length:0,LT=window.__ltOK?ltInfo(mine):{badge:0};
   const it=[{k:'home',n:'Trang chủ',ico:GN_ICO.home,c:'#2c91a5',d:'#1a697b'},{k:'nv',n:'Nhiệm vụ',ico:chestSVG(q&&q.chest,32),c:'#ffb703',d:'#d98e00',badge:qleft},
-    {k:'rk',n:'Thi đấu',ico:emblem(tierMe(),36),c:'#20374a',d:'#120f24',bd:T.c},{k:'lt',n:'Luyện tập',ico:JICO.luyen,c:'#8d7bff',d:'#6a57e0',badge:LT.badge}];
+    {k:'rk',n:'Thi đấu',ico:emblem(tierMe(),36),c:'#20374a',d:'#120f24',bd:T.c},{k:'lt',n:'Luyện tập',ico:JICO.luyen,c:'#8d7bff',d:'#6a57e0',badge:LT.badge},{k:'xh',n:'Xếp hạng',ico:GN_ICO.xh,c:'#f0577d',d:'#c4345a'}];
   el.innerHTML=(GN_LT?`<div class="jshade" data-gx></div><div class="jpanel gnlt"><button class="jx" data-gx aria-label="Đóng bảng Luyện tập">×</button>${window.__ltOK?ltPanel(LT):'<div class="tbox">Đang tải…</div>'}</div>`:'')+
     it.map(x=>`<button type="button" class="jbtn${(GN_LT?x.k==='lt':x.k===cur)?' on':''}" data-gn="${x.k}" style="--c:${x.c};--d:${x.d}${x.bd?';--b:'+x.bd:''}" aria-label="${x.n}"><i class="jico">${x.ico}</i><small>${x.n}</small>${x.badge?`<em>${x.badge>99?'99+':x.badge}</em>`:''}</button>`).join('');
   el.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{sfx.tap();gnavDi(b.dataset.gn,id)});
@@ -31,7 +32,7 @@ function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).
     else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, em thử lại nhé.'))}}
 function gnavDi(k,id){if(k==='lt'){GN_LT=!GN_LT;return gnavVe(id)}GN_LT=false;
   if(k==='home'){if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
-  if(k==='nv')return nhiemVu();if(k==='rk')return ranked()}
+  if(k==='nv')return nhiemVu();if(k==='rk')return ranked();if(k==='xh')return xepHang()}
 
 /* ---------- Trang Nhiệm vụ (một trang riêng thay cho bảng bật lên) ---------- */
 function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.className='scr';s.id='nvu';
@@ -43,6 +44,33 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
   show('nvu');
   $$('#nvBody [data-nv]').forEach(b=>b.onclick=()=>{sfx.tap();b.dataset.nv==='asg'?asgForm():track()});
   $$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
+
+/* ---------- Bảng xếp hạng Chăm chỉ tuần (thầy chốt 11/12/2026) ----------
+   Nút "Xếp hạng" ở thanh dưới. MỘT bảng xếp theo Điểm chăm chỉ = XP kiếm trong tuần (P.wk.xp, làm mới thứ Hai) từ MỌI hoạt động:
+   trạm, luyện tập, thi đấu, thử thách. Thầy cho hiện số điểm để các em biết cần bao nhiêu điểm vào top (XP ẩn ở mọi chỗ khác).
+   Top 10 + hàng của chính em. Hai phạm vi: Khối em (mặc định, ít bạn hơn nên dễ có chỗ trong top) và Toàn CLB.
+   Dữ liệu: thẻ gọn trong PLAYERS (lib/xep-hang.js danhSachHs gửi top 50 tuần theo wk_xp của khối em và toàn CLB).
+   Cân điểm (client/app.js recordQ, thu-thach.js ttHet): câu đúng 10, câu Thi đấu 2× điểm câu (20–60), Thử thách 3 mỗi điểm;
+   một câu chỉ tính lần đúng đầu trong ngày; máy chủ chặn điểm tuần tăng nhanh hơn XP (lib/validate.js). Bảng Thi đấu riêng vẫn ở trang Thi đấu. */
+const XH_TOP=10;let XH_K='khoi';
+function xepHang(){if(!$('#xhang')){const s=document.createElement('section');s.className='scr';s.id='xhang';
+    s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="xhBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
+  const me=ACC.id,w=weekId(),k=ACC.khoi||curK,diem=p=>p.wk&&p.wk.w===w?Math.floor(p.wk.xp||0):0;
+  const meDoc={...(PLAYERS.find(p=>p.id===me)||{}),id:me,name:ACC.name,khoi:ACC.khoi,nick:P.nick,avatar:P.avatar,eq:P.eq,wk:wkE()};
+  const all=[...PLAYERS.filter(p=>p.id!==me),...(ACC.teacher?[]:[meDoc])];
+  const rows=all.filter(p=>diem(p)>0&&(XH_K==='clb'||p.khoi===k)).sort((a,b)=>diem(b)-diem(a)||(a.nick||a.name||'').localeCompare(b.nick||b.name||'','vi'));
+  const hang=rows.findIndex(p=>p.id===me),toi=diem(meDoc),moc=rows.length>=XH_TOP?diem(rows[XH_TOP-1]):0;
+  if(!ACC.teacher&&XH_K==='khoi'&&hang===0&&toi>=300&&!P.stats.weekTop){P.stats.weekTop=1;save();syncMine()}
+  const con=Math.max(1,Math.round((Date.parse(addDays(w,7))-Date.parse(vnDay()))/864e5));
+  const row=(p,i)=>`<button type="button" class="brow xhr${p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(p,36)}<span class="bn"><b>${esc(p.id===me?'Em':p.nick||p.name||'?')}</b>${XH_K==='clb'?`<small>Khối ${esc(p.khoi||'?')}</small>`:''}</span><b class="blp">${diem(p)}</b></button>`;
+  const the=ACC.teacher?'':`<div class="xh-em"><div><small>Em</small><b>${hang>=0?'Hạng '+(hang+1):'Chưa xếp hạng'}</b></div><div class="xh-so"><b>${toi}</b><small>điểm</small></div>
+    <p>${!toi?'Làm đúng một câu bất kỳ để vào bảng!':hang===0?'Em đang dẫn đầu, giữ vững nhé!':hang>0&&hang<XH_TOP?`Em trong top ${XH_TOP}! Còn <b>${diem(rows[hang-1])-toi+1}</b> điểm để vượt lên.`:`Còn <b>${Math.max(1,moc-toi+1)}</b> điểm nữa để vào top ${XH_TOP}.`}</p></div>`;
+  $('#xhBody').innerHTML=`<h2 class="tc-h">Chăm chỉ tuần</h2><p class="xh-sub">Làm gì cũng được điểm: trạm, luyện tập, thi đấu, thử thách. Làm mới sau ${con} ngày.</p>
+    <div class="seg xh-seg"><button type="button" data-xk="khoi" class="${XH_K==='khoi'?'on':''}">Khối ${esc(k||'')}</button><button type="button" data-xk="clb" class="${XH_K==='clb'?'on':''}">Toàn CLB</button></div>${the}
+    <div class="xh-ds">${rows.length?rows.slice(0,XH_TOP).map(row).join('')+(hang>=XH_TOP?'<div class="xh-cach">⋯</div>'+row(rows[hang],hang):''):'<div class="tempty">Tuần này chưa ai có điểm. Em mở màn đầu tiên nhé!</div>'}</div>`;
+  show('xhang');
+  $$('#xhBody [data-xk]').forEach(b=>b.onclick=()=>{sfx.tap();XH_K=b.dataset.xk;xepHang()});
+  $$('#xhBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='xh';profile(b.dataset.p)})}
 
 /* ---------- Trang chủ dạng lưới ---------- */
 const TC_MACH={ds:{n:'Đại số',c:'#3aa8e0',d:'#2584b8',ico:'<svg viewBox="0 0 32 32" width="30" height="30"><text x="16" y="23" text-anchor="middle" font-size="19" font-weight="900" font-family="\'Baloo 2\',Nunito,sans-serif" fill="#fff">x²</text></svg>'},
