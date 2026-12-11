@@ -1,0 +1,988 @@
+% =====================================================================
+% Toán 9 · Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b20 · phan: dai-so
+% =====================================================================
+\chude{Định lí Viète và ứng dụng}
+
+\begin{tram}{Tính tổng và tích hai nghiệm}
+\muctieu{Tính tổng, tích hai nghiệm và kiểm tra điều kiện áp dụng định lí Viète.}
+\yccd{Giải thích và vận dụng được hệ thức giữa các nghiệm và hệ số của phương trình bậc hai.}
+\kinang{k9-b20:1}
+
+\mannho{Tổng}
+
+\begin{exfb}
+\muc{1}
+Tính tổng hai nghiệm của phương trình $x^2-7x+10=0$.
+\shortans{7}
+\saithuong{-7}{Lấy số đối của hệ số của $x$ khi tính tổng.}
+\loigiai{Theo định lí Viète, tổng hai nghiệm là $-(-7)=7$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Biết $ax^2+bx+c=0$ có hai nghiệm $x_1,x_2$. Điền biểu thức tính $x_1+x_2$. \dien{$-\frac ba$}
+\thenhieu{$\frac ba$}{$\frac ca$}
+\loigiai{Tổng hai nghiệm bằng số đối của $b$ chia cho $a$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3)
+Tính tổng hai nghiệm của phương trình $x^2+{{n}}x-4=0$.
+\shortans{{{-n}}}
+\saithuong{{{n}}}{Hệ thức tính tổng có dấu trừ trước hệ số của $x$.}
+\loigiai{Tổng hai nghiệm là $-{{n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(4,5,6)
+Phương trình $2x^2-{{2*n}}x-6=0$ có tổng hai nghiệm bằng bao nhiêu?
+\choice{\True ${{n}}$}{${{-n}}$ \sai{Lấy số đối của hệ số của $x$ trước khi chia.}}{${{2*n}}$ \sai{Cần chia cho hệ số của $x^2$.}}
+\loigiai{Tổng hai nghiệm là $-\frac{-{{2*n}}}{2}={{n}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phương trình với tổng hai nghiệm của nó.
+\pair{$x^2+6x-1=0$}{$-6$}
+\pair{$3x^2+12x-1=0$}{$-4$}
+\loigiai{Tổng hai nghiệm lần lượt là $-6$ và $-\frac{12}{3}=-4$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(5,7)
+Bạn An tính tổng hai nghiệm của phương trình $3x^2+{{3*n}}x-2=0$. Chạm vào dòng sai.
+\dong{Hệ số của $x^2$ là $3$.}
+\dong{Hệ số của $x$ là ${{3*n}}$.}
+\dongsai{Tổng hai nghiệm là ${{n}}$.}{Phải lấy số đối của hệ số của $x$ khi tính tổng.}
+\loigiai{Tổng hai nghiệm là $-\frac{{{3*n}}}{3}=-{{n}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Tính tổng hai nghiệm của phương trình ${{a}}x^2-x-1=0$. Điền dưới dạng phân số.
+\shortans{1/{{a}}}
+\saithuong{-1/{{a}}}{Hệ số của $x$ âm nên số đối của hệ số đó dương.}
+\loigiai{Tổng hai nghiệm là $\frac{1}{{{a}}}$.}
+\end{exfb}
+
+\mannho{Tích}
+
+\begin{exfb}
+\muc{1}
+Tính tích hai nghiệm của phương trình $2x^2+x-6=0$.
+\shortans{-3}
+\saithuong{3}{Giữ nguyên dấu của số hạng tự do rồi chia cho hệ số của $x^2$.}
+\loigiai{Tích hai nghiệm là $\frac{-6}{2}=-3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Biết $ax^2+bx+c=0$ có hai nghiệm $x_1,x_2$. Điền biểu thức tính $x_1x_2$. \dien{$\frac ca$}
+\thenhieu{$-\frac ca$}{$-\frac ba$}
+\loigiai{Tích hai nghiệm bằng số hạng tự do chia cho hệ số của $x^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,4)
+Tính tích hai nghiệm của phương trình $x^2+x-{{n}}=0$.
+\shortans{{{-n}}}
+\saithuong{{{n}}}{Khi tính tích, giữ dấu của số hạng tự do.}
+\loigiai{Tích hai nghiệm là $-{{n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(5,6)
+Phương trình $2x^2-{{2*n+2}}x+{{2*n}}=0$ có tích hai nghiệm bằng bao nhiêu?
+\choice{\True ${{n}}$}{${{n+1}}$ \sai{Em vừa tính tổng hai nghiệm.}}{${{2*n}}$ \sai{Cần chia số hạng tự do cho hệ số của $x^2$.}}
+\loigiai{Tích hai nghiệm là $\frac{{{2*n}}}{2}={{n}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phương trình với tích hai nghiệm của nó.
+\pair{$x^2-5x+4=0$}{$4$}
+\pair{$3x^2+x-3=0$}{$-1$}
+\loigiai{Tích hai nghiệm lần lượt là $4$ và $\frac{-3}{3}=-1$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(7,8)
+Bạn An tính tích hai nghiệm của phương trình $2x^2+3x-{{2*n}}=0$. Chạm vào dòng sai.
+\dong{Hệ số của $x^2$ là $2$.}
+\dong{Số hạng tự do là $-{{2*n}}$.}
+\dongsai{Tích hai nghiệm là ${{n}}$.}{Dấu trừ trong công thức tính tổng không dùng cho công thức tính tích.}
+\loigiai{Tích hai nghiệm là $\frac{-{{2*n}}}{2}=-{{n}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Tính tích hai nghiệm của phương trình ${{a}}x^2-5x+1=0$. Điền dưới dạng phân số.
+\shortans{1/{{a}}}
+\saithuong{5/{{a}}}{Em vừa tính tổng hai nghiệm. Tích dùng số hạng tự do.}
+\loigiai{Tích hai nghiệm là $\frac{1}{{{a}}}$.}
+\end{exfb}
+
+\mannho{Có nghiệm mới dùng}
+
+\begin{ex}
+\muc{2}
+Phương trình $x^2+x+5=0$ có tổng hai nghiệm bằng $-1$. Khẳng định này đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Cần kiểm tra dấu của biệt thức trước khi dùng định lí Viète.}}
+\loigiai{Biệt thức $\Delta=1-20=-19<0$ nên phương trình không có nghiệm thực.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(1,2,3)
+Phương trình $x^2+x+{{n}}=0$ có biệt thức $\Delta={{1-4*n}}$. Kéo thẻ kết luận. \dien{Không có nghiệm thực}
+\thenhieu{Có nghiệm kép}{Có hai nghiệm phân biệt}
+\loigiai{Biệt thức âm nên không có nghiệm thực để áp dụng định lí Viète.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3,4)
+Phương trình $x^2-{{2*n}}x+{{n*n}}=0$ có biệt thức bằng $0$. Có thể dùng định lí Viète nếu tính nghiệm kép hai lần. Khẳng định này đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Định lí Viète vẫn áp dụng khi hai nghiệm trùng nhau.}}
+\loigiai{Hai nghiệm cùng bằng ${{n}}$, tổng bằng ${{2*n}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(4,5)
+Bạn An xét phương trình $x^2+{{n}}=0$. Chạm vào dòng sai.
+\dong{Hệ số của $x$ bằng $0$.}
+\dongsai{Hai nghiệm có tổng bằng $0$.}{Vế trái luôn dương nên phương trình không có nghiệm thực.}
+\loigiai{Với mọi số thực $x$, ta có $x^2+{{n}}>0$. Vì thế không có hai nghiệm để tính tổng.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Đồ thị của hàm số $y=x^2-2x+3$ như hình. Điền số nghiệm thực của phương trình $x^2-2x+3=0$. \dien{$0$}
+\begin{tikzpicture}[x=.82cm,y=.52cm]
+\draw[->] (-1.4,0) -- (3.5,0) node[right] {$x$};
+\draw[->] (0,-.55) -- (0,6.55) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1}:{3},samples=45] plot (\x,{(\x-1)^2+2});
+\end{tikzpicture}
+\thenhieu{$1$}{$2$}
+\loigiai{Đồ thị không cắt trục hoành nên phương trình không có nghiệm thực.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biệt thức của một phương trình bậc hai với số nghiệm thực phân biệt của phương trình đó.
+\pair{$\Delta>0$}{$2$}
+\pair{$\Delta=0$}{$1$}
+\pair{$\Delta<0$}{$0$}
+\loigiai{Biệt thức dương cho hai nghiệm phân biệt, bằng không cho nghiệm kép, còn âm thì phương trình vô nghiệm.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3,5)
+Phương trình $x^2+2x-{{n}}=0$ có hai nghiệm thực. Khẳng định này đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Số hạng tự do âm làm cho số hạng $-4ac$ trong biệt thức dương.}}
+\loigiai{Biệt thức $\Delta=4+{{4*n}}>0$ nên phương trình có hai nghiệm phân biệt.}
+\end{ex}
+
+\mannho{Điều kiện có hai nghiệm}
+
+\begin{exdien}
+\muc{2}
+Biết $\Delta$ là biệt thức. Phương trình $ax^2+bx+c=0$ với $a\ne0$ có hai nghiệm thực (có thể trùng nhau) khi \dien{$\Delta\ge0$}.
+\thenhieu{$\Delta<0$}{$\Delta>0$}
+\loigiai{Biệt thức dương cho hai nghiệm phân biệt. Biệt thức bằng không cho hai nghiệm trùng nhau.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ n = chon(2,3,4)
+Xếp các phương trình theo khả năng áp dụng định lí Viète. Biệt thức được ghi cạnh từng phương trình.
+\nhom{Áp dụng được}{$x^2-{{2*n}}x+{{n*n}}=0$ có $\Delta=0$}{$x^2-{{n*n}}=0$ có $\Delta={{4*n*n}}$}
+\nhom{Không áp dụng được}{$x^2+{{n}}=0$ có $\Delta=-{{4*n}}$}
+\loigiai{Áp dụng được khi biệt thức không âm, kể cả khi phương trình có nghiệm kép.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3,4)
+Hai hệ số $a,c$ của phương trình $ax^2+bx+c=0$ thỏa mãn $ac=-{{n}}$. Hai nghiệm của phương trình có dấu thế nào?
+\choice{\True Trái dấu}{Cùng dấu \sai{Hai hệ số trái dấu thì thương của chúng âm.}}
+\loigiai{Vì $ac<0$ nên $\Delta=b^2-4ac>0$ và $x_1x_2=\frac ca<0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5,6,7)
+Biệt thức của phương trình $x^2+2x-{{n}}=0$ dương. Phương trình có bao nhiêu nghiệm thực phân biệt?
+\shortans{2}
+\saithuong{1}{Nghiệm kép chỉ xuất hiện khi biệt thức bằng không.}
+\loigiai{Biệt thức dương nên có hai nghiệm thực phân biệt.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi điều kiện về hai nghiệm khác $0$ với kết luận về dấu của chúng.
+\pair{$x_1x_2<0$}{Hai nghiệm trái dấu}
+\pair{$x_1x_2>0$, $x_1+x_2>0$}{Hai nghiệm dương}
+\pair{$x_1x_2>0$, $x_1+x_2<0$}{Hai nghiệm âm}
+\loigiai{Tích cho biết hai nghiệm cùng dấu hay trái dấu. Nếu cùng dấu thì dấu của tổng là dấu của cả hai nghiệm.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(2,3,4)
+Bạn An xét phương trình $x^2-{{2*n}}x+{{n*n}}=0$. Chạm vào dòng sai.
+\dong{Biệt thức $\Delta=0$.}
+\dongsai{Phương trình có hai nghiệm phân biệt.}{Biệt thức bằng không thì hai nghiệm trùng nhau.}
+\dong{Tổng hai nghiệm là ${{2*n}}$ nếu tính nghiệm kép hai lần.}
+\loigiai{Phương trình có nghiệm kép ${{n}}$. Định lí Viète vẫn áp dụng.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3,4)
+Phương trình $x^2+2x+m=0$ có biệt thức $\Delta=-{{4*n}}$. Kéo thẻ so sánh $b^2$ với $4ac$. \dien{$b^2<4ac$}
+\thenhieu{$b^2=4ac$}{$b^2>4ac$}
+\loigiai{Vì $\Delta=b^2-4ac<0$ nên $b^2<4ac$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Nhẩm nghiệm}
+\muctieu{Nhẩm một nghiệm bằng tổng các hệ số rồi tìm nghiệm còn lại hoặc nhẩm từ tổng và tích.}
+\yccd{Tính nhẩm được nghiệm của phương trình bậc hai trong các trường hợp đơn giản.}
+\kinang{k9-b20:2}
+
+\mannho{Xét tổng các hệ số}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi phương trình theo hệ thức giữa các hệ số của nó.
+\nhom{$a+b+c=0$}{$x^2-4x+3=0$}{$2x^2+x-3=0$}
+\nhom{$a-b+c=0$}{$x^2+4x+3=0$}
+\loigiai{Với nhóm thứ nhất, cộng $a,b,c$ được $0$. Với nhóm thứ hai, lấy $a-b+c$ được $0$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Phương trình $ax^2+bx+c=0$ với $a\ne0$ thỏa mãn $a-b+c=0$. Điền một nghiệm. \dien{$-1$}
+\thenhieu{$1$}{$0$}
+\loigiai{Khi thay $x=-1$, vế trái bằng $a-b+c=0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(3,4,5)
+Tổng $a+b+c$ của phương trình $2x^2+{{n}}x-{{n+2}}=0$ bằng bao nhiêu?
+\choice{\True $0$}{$-{{2*n}}$ \sai{Hãy cộng hệ số của $x$ với dấu đang có.}}{$-2$ \sai{Cần cộng cả hệ số của $x^2$.}}
+\loigiai{Ta có $2+{{n}}-{{n+2}}=0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2,3,4)
+Nối mỗi phương trình với hệ thức đúng của các hệ số.
+\pair{$x^2-{{n+1}}x+{{n}}=0$}{$a+b+c=0$}
+\pair{$x^2+{{n+1}}x+{{n}}=0$}{$a-b+c=0$}
+\loigiai{Hệ số của $x$ âm ở phương trình thứ nhất và dương ở phương trình thứ hai.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ n = chon(3,4,5)
+Xếp mỗi phương trình vào nhóm có nghiệm được ghi ở tên nhóm.
+\nhom{Có nghiệm $1$}{$x^2+{{n-1}}x-{{n}}=0$}
+\nhom{Có nghiệm $-1$}{$x^2-{{n-1}}x-{{n}}=0$}{$2x^2+{{n}}x+{{n-2}}=0$}
+\loigiai{Nhóm có nghiệm $1$ thỏa mãn $a+b+c=0$. Nhóm có nghiệm $-1$ thỏa mãn $a-b+c=0$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(2,3,4)
+Bạn An nhẩm nghiệm của phương trình $x^2+{{n+1}}x+{{n}}=0$. Chạm vào dòng sai.
+\dong{Ta có $a-b+c=0$.}
+\dongsai{Vì vậy $1$ là một nghiệm.}{Thay $x=1$ cho $a+b+c$. Dấu trừ trước $b$ ứng với $x=-1$.}
+\loigiai{Do $a-b+c=0$ nên $-1$ là một nghiệm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3,4)
+Tính $a-b+c$ của phương trình $x^2-{{n+1}}x+{{n}}=0$.
+\shortans{{{2*n+2}}}
+\saithuong{0}{Hãy trừ hệ số âm của $x$.}
+\loigiai{Ta có $1-(-{{n+1}})+{{n}}={{2*n+2}}$.}
+\end{exfb}
+
+\mannho{Nghiệm còn lại}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3)
+Phương trình $x^2-{{n+1}}x+{{n}}=0$ có một nghiệm bằng $1$. Tìm nghiệm còn lại.
+\shortans{{{n}}}
+\saithuong{{{n+1}}}{Đó là tổng hai nghiệm. Dùng tích để tìm nghiệm còn lại.}
+\loigiai{Tích hai nghiệm bằng ${{n}}$, nên nghiệm còn lại là ${{n}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Phương trình $ax^2+bx+c=0$ có một nghiệm bằng $-1$. Điền biểu thức tính nghiệm còn lại. \dien{$-\frac ca$}
+\thenhieu{$\frac ca$}{$\frac ba$}
+\loigiai{Tích hai nghiệm bằng $\frac ca$. Chia tích đó cho $-1$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Đồ thị $y=2x^2+x-3$ như hình. Phương trình $2x^2+x-3=0$ có một nghiệm bằng $1$. Tìm nghiệm còn lại dưới dạng phân số.
+\begin{tikzpicture}[x=1.05cm,y=.6cm]
+\draw[->] (-2.4,0) -- (2.18,0) node[right] {$x$};
+\draw[->] (0,-3.6) -- (0,5.15) node[above] {$y$};
+\node[above left] at (0,0) {$O$};
+\draw (1,.08) -- (1,-.08) node[below] {$1$};
+\draw[teal,thick,domain={-2.25}:{1.75},samples=45] plot (\x,{2*(\x)^2+\x-3});
+\end{tikzpicture}
+\shortans{-3/2}
+\saithuong{-3}{Cần chia số hạng tự do cho hệ số của $x^2$.}
+\loigiai{Tích hai nghiệm là $\frac{-3}{2}$. Nghiệm đã biết bằng $1$ nên nghiệm còn lại là $-\frac32$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(4,5)
+Phương trình $2x^2+{{2*n+2}}x+{{2*n}}=0$ có một nghiệm bằng $-1$. Nghiệm còn lại bằng bao nhiêu?
+\choice{\True $-{{n}}$}{${{n}}$ \sai{Cần chia tích hai nghiệm cho nghiệm đã biết.}}{$-{{n+1}}$ \sai{Đó là tổng hai nghiệm.}}
+\loigiai{Tích bằng ${{n}}$. Chia tích cho $-1$ được $-{{n}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phương trình có nghiệm $1$ với nghiệm còn lại.
+\pair{$x^2+x-2=0$}{$-2$}
+\pair{$2x^2-10x+8=0$}{$4$}
+\loigiai{Nghiệm còn lại bằng tích hai nghiệm, lần lượt là $-2$ và $\frac82=4$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(6,7)
+Bạn An tìm nghiệm còn lại của phương trình $x^2+{{n+1}}x+{{n}}=0$, biết một nghiệm là $-1$. Chạm vào dòng sai.
+\dong{Tích hai nghiệm bằng ${{n}}$.}
+\dongsai{Nghiệm còn lại bằng ${{n}}$.}{Phải chia tích cho nghiệm đã biết là $-1$.}
+\loigiai{Nghiệm còn lại là $-{{n}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Phương trình ${{a}}x^2-{{a+1}}x+1=0$ có một nghiệm bằng $1$. Tìm nghiệm còn lại dưới dạng phân số.
+\shortans{1/{{a}}}
+\saithuong{1}{Tính tích bằng số hạng tự do chia cho hệ số của $x^2$.}
+\loigiai{Nghiệm còn lại bằng tích hai nghiệm $\frac{1}{{{a}}}$.}
+\end{exfb}
+
+\mannho{Nhẩm theo tổng, tích}
+
+\begin{exfbs}
+\muc{2}
+Biết hai nghiệm $x_1<x_2$ có tổng $5$ và tích $6$. Điền hai nghiệm.
+\oso{$x_1=$}{2}
+\oso{$x_2=$}{3}
+\loigiai{Hai nghiệm là $2,3$ vì $2+3=5$ và $2\cdot3=6$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(5,6)
+Hai nghiệm có tổng ${{n-2}}$, tích $-{{2*n}}$. Điền cặp nghiệm. \dien{$(-2;\,{{n}})$}
+\thenhieu{$(-{{n}};\,2)$}{$(2;\,{{n}})$}
+\loigiai{Cặp đã chọn có tổng ${{n-2}}$ và tích $-{{2*n}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ n = chon(3,4)
+Biết hai nghiệm $x_1<x_2$ có tổng ${{2*n+1}}$ và tích ${{n*(n+1)}}$. Điền hai nghiệm.
+\oso{$x_1=$}{{{n}}}
+\oso{$x_2=$}{{{n+1}}}
+\loigiai{Hai số tự nhiên liên tiếp ${{n}}$, ${{n+1}}$ có đúng tổng và tích đã cho.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+Hai nghiệm có tổng $0$ và tích $-16$. Chọn cặp nghiệm.
+\choice{\True $(-4;\,4)$}{$(-2;\,2)$ \sai{Cặp này có tổng bằng không nhưng tích chưa đúng.}}{$(4;\,4)$ \sai{Tích âm nên hai nghiệm trái dấu.}}
+\loigiai{Hai nghiệm đối nhau và có bình phương bằng $16$, nên là $-4$ và $4$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp tổng $S$ và tích $P$ với cặp nghiệm tương ứng.
+\pair{$S=-7$, $P=10$}{$(-5;\,-2)$}
+\pair{$S=7$, $P=10$}{$(2;\,5)$}
+\loigiai{Tích dương nên hai nghiệm cùng dấu. Tổng cho biết cả hai nghiệm âm hay dương.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(7,8)
+Bạn An nhẩm hai nghiệm có tổng ${{n-1}}$ và tích $-{{n}}$. Chạm vào dòng sai.
+\dong{Hai nghiệm trái dấu.}
+\dongsai{Cặp nghiệm là $(-{{n}};\,1)$.}{Cặp này có tổng đối với tổng đã cho.}
+\loigiai{Hai nghiệm là $-1$ và ${{n}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+%@ n = chon(4,5)
+Biết hai nghiệm $x_1<x_2$ có tổng $-{{2*n+1}}$ và tích ${{n*(n+1)}}$. Điền hai nghiệm.
+\oso{$x_1=$}{{{-n-1}}}
+\oso{$x_2=$}{{{-n}}}
+\loigiai{Hai nghiệm cùng âm vì tích dương và tổng âm. Hai số $-{{n+1}}$ và $-{{n}}$ có đúng tổng và tích đã cho.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Tìm hai số biết tổng và tích}
+\muctieu{Lập phương trình, nhẩm hai số và xét xem cặp số thực có tồn tại hay không.}
+\yccd{Tìm được hai số khi biết tổng và tích bằng cách vận dụng định lí Viète.}
+\kinang{k9-b20:3}
+
+\mannho{Lập phương trình}
+
+\begin{exdien}
+\muc{1}
+Hai số có tổng $7$ và tích $12$. Điền $b$ để phương trình $x^2+bx+12=0$ nhận hai số đó làm nghiệm. \dien{$-7$}
+\thenhieu{$7$}{$-12$}
+\loigiai{Hệ số của $x$ là số đối của tổng hai số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3)
+Hai số có tổng $-{{n+1}}$ và tích ${{n}}$. Điền $b$ để phương trình $x^2+bx+{{n}}=0$ nhận hai số đó làm nghiệm.
+\shortans{{{n+1}}}
+\saithuong{{{-n-1}}}{Hệ số của $x$ là số đối của tổng hai số.}
+\loigiai{Hệ số của $x$ là $-(-{{n+1}})={{n+1}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(4,5)
+Hai số có tổng ${{n-2}}$ và tích $-{{2*n}}$. Phương trình nào nhận hai số đó làm nghiệm?
+\choice{\True $x^2-{{n-2}}x-{{2*n}}=0$}{$x^2+{{n-2}}x-{{2*n}}=0$ \sai{Hệ số của $x$ phải là số đối của tổng.}}{$x^2-{{n-2}}x+{{2*n}}=0$ \sai{Số hạng tự do giữ nguyên dấu của tích.}}
+\loigiai{Dùng phương trình $x^2-Sx+P=0$, với $S$ là tổng và $P$ là tích.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình chữ nhật có nửa chu vi $9\,\text{cm}$ và diện tích $20\,\text{cm}^2$. Điền phương trình nhận hai độ dài cạnh $x_1,x_2$ trong hình (tính theo xăng-ti-mét) làm nghiệm. \dien{$x^2-9x+20=0$}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[teal,thick] (0,0) rectangle (3.2,2.56);
+\node[below] at (1.6,0) {$x_1$};
+\node[left] at (0,1.28) {$x_2$};
+\end{tikzpicture}
+\thenhieu{$x^2-20x+9=0$}{$x^2-9x-20=0$}
+\loigiai{Hai kích thước có tổng bằng nửa chu vi và tích bằng diện tích.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp tổng $S$ và tích $P$ với phương trình nhận hai số tương ứng làm nghiệm.
+\pair{$S=5$, $P=4$}{$x^2-5x+4=0$}
+\pair{$S=-5$, $P=4$}{$x^2+5x+4=0$}
+\loigiai{Đổi dấu của tổng để được hệ số của $x$. Số hạng tự do bằng tích.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(5,6)
+Bạn An lập phương trình nhận hai số có tổng ${{n+1}}$, tích ${{n}}$ làm nghiệm. Chạm vào dòng sai.
+\dong{Hệ số của $x^2$ được chọn bằng $1$.}
+\dong{Hệ số của $x$ bằng $-{{n+1}}$.}
+\dongsai{Số hạng tự do bằng $-{{n}}$.}{Số hạng tự do bằng tích hai số, giữ nguyên dấu.}
+\loigiai{Phương trình cần lập là $x^2-{{n+1}}x+{{n}}=0$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(6,7)
+Hai số có tổng ${{n-3}}$ và tích $-{{3*n}}$. Điền $c$ để phương trình $x^2-{{n-3}}x+c=0$ nhận hai số đó làm nghiệm.
+\shortans{{{-3*n}}}
+\saithuong{{{3*n}}}{Giữ dấu âm của tích hai số.}
+\loigiai{Số hạng tự do bằng tích $-{{3*n}}$.}
+\end{exfb}
+
+\mannho{Nhẩm hai số}
+
+\begin{exfbs}
+\muc{1}
+Hai số $x_1<x_2$ có tổng $9$, tích $20$. Điền hai số.
+\oso{$x_1=$}{4}
+\oso{$x_2=$}{5}
+\loigiai{Ta có $4+5=9$ và $4\cdot5=20$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(3,4)
+Hai số có tổng $-{{n+2}}$ và tích ${{2*n}}$. Điền cặp số đó. \dien{$(-{{n}};\,-2)$}
+\thenhieu{$(2;\,{{n}})$}{$(-{{n}};\,2)$}
+\loigiai{Tích dương và tổng âm nên hai số đều âm. Hai số $-{{n}}$ và $-2$ có đúng tổng và tích đã cho.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ n = chon(5,6)
+Hai số $x_1<x_2$ có tổng ${{n-1}}$ và tích $-{{n}}$. Điền hai số.
+\oso{$x_1=$}{-1}
+\oso{$x_2=$}{{{n}}}
+\loigiai{Ta có $-1+{{n}}={{n-1}}$ và $(-1)\cdot{{n}}=-{{n}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+Hai số có tổng $-9$ và tích $18$. Chọn cặp số.
+\choice{\True $(-6;\,-3)$}{$(-9;\,-2)$ \sai{Tích đúng nhưng cần kiểm tra lại tổng.}}{$(3;\,6)$ \sai{Tích dương và tổng âm nên cả hai số đều âm.}}
+\loigiai{Ta có $-6+(-3)=-9$ và $(-6)\cdot(-3)=18$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp tổng $S$ và tích $P$ với cặp số tương ứng.
+\pair{$S=0$, $P=-9$}{$(-3;\,3)$}
+\pair{$S=0$, $P=-25$}{$(-5;\,5)$}
+\loigiai{Tổng bằng không nên hai số đối nhau. Bình phương mỗi số bằng số đối của tích.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(4,5)
+Bạn An tìm hai số có tổng ${{2*n}}$, tích ${{n*n}}$. Chạm vào dòng sai.
+\dong{Hai số cùng dấu vì tích dương.}
+\dongsai{Hai số đều âm vì tổng dương.}{Hai số cùng dấu có tổng dương thì cả hai đều dương.}
+\loigiai{Hai số cùng bằng ${{n}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ n = chon(2,3)
+Hai số $x_1<x_2$ có tổng $-{{n}}$ và tích $0$. Điền hai số.
+\oso{$x_1=$}{{{-n}}}
+\oso{$x_2=$}{0}
+\loigiai{Tích bằng $0$ nên một số bằng $0$. Số còn lại bằng tổng $-{{n}}$.}
+\end{exfbs}
+
+\mannho{Có tồn tại không}
+
+\begin{ex}
+\muc{2}
+Có hai số thực có tổng $2$ và tích $5$. Khẳng định này đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Hãy kiểm tra biệt thức của phương trình nhận hai số đó làm nghiệm.}}
+\loigiai{Phương trình $x^2-2x+5=0$ có biệt thức $4-20=-16<0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(3,4)
+Hai số thực có tổng ${{2*n}}$, tích ${{n*n}}$. Kéo thẻ điền quan hệ giữa hai số. \dien{Bằng nhau}
+\thenhieu{Trái dấu}{Phân biệt}
+\loigiai{Phương trình $x^2-{{2*n}}x+{{n*n}}=0$ có biệt thức bằng không, nên hai số đều bằng ${{n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3)
+Biết $S={{2*n}}$, $P={{n*n-1}}$ và $S^2-4P=4$. Có hai số thực phân biệt có tổng $S$ và tích $P$. Khẳng định này đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Biệt thức dương cho hai nghiệm phân biệt.}}
+\loigiai{Phương trình $x^2-Sx+P=0$ có biệt thức bằng $4$ nên có hai nghiệm phân biệt.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ n = chon(2,3,4)
+Xếp mỗi cặp $(S;\,P)$ theo việc có tồn tại hai số thực có tổng $S$ và tích $P$ hay không.
+\nhom{Có}{$(0;\,-{{n*n}})$}{$(0;\,0)$}
+\nhom{Không}{$(0;\,{{n*n}})$}
+\loigiai{Tổng bằng không thì hai số đối nhau. Tích hai số đối nhau không dương.}
+\end{expl}
+
+\begin{exmatch}
+\muc{2}
+Gọi $S,P$ lần lượt là tổng và tích của hai số cần tìm. Nối mỗi điều kiện với kết luận.
+\pair{$S^2-4P>0$}{Có hai số phân biệt}
+\pair{$S^2-4P=0$}{Hai số bằng nhau}
+\pair{$S^2-4P<0$}{Không có cặp số thực}
+\loigiai{Dấu của $S^2-4P$ cho biết số nghiệm thực của phương trình $x^2-Sx+P=0$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(2,3)
+Bạn An xét hai số có tổng ${{2*n}}$, tích ${{n*n+1}}$. Chạm vào dòng sai.
+\dong{Phương trình cần xét là $x^2-{{2*n}}x+{{n*n+1}}=0$.}
+\dong{Biệt thức bằng $-4$.}
+\dongsai{Có hai số thực thỏa mãn.}{Biệt thức âm thì phương trình không có nghiệm thực.}
+\loigiai{Không có hai số thực có tổng và tích đã cho.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(5,6)
+Biết $S=0$ và $P=-{{n*n}}$. Có hai số thực có tổng $S$ và tích $P$. Khẳng định này đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Hai số đối nhau có tích âm nếu chúng khác không.}}
+\loigiai{Cặp số $-{{n}}$ và ${{n}}$ có tổng $0$ và tích $-{{n*n}}$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tính biểu thức của hai nghiệm}
+\muctieu{Dùng tổng và tích để tính biểu thức của hai nghiệm hoặc tìm tham số.}
+\yccd{Vận dụng được định lí Viète để tính biểu thức đối xứng của hai nghiệm và xác định tham số trong trường hợp đơn giản.}
+\kinang{k9-b20:4}
+
+\mannho{Hằng đẳng thức}
+
+\begin{exdien}
+\muc{1}
+Gọi $x_1,x_2$ là hai nghiệm của một phương trình bậc hai. Điền phần còn thiếu trong $x_1^2+x_2^2=(x_1+x_2)^2-\square$. \dien{$2x_1x_2$}
+\thenhieu{$x_1x_2$}{$2(x_1+x_2)$}
+\loigiai{Bình phương của tổng còn có hạng tử $2x_1x_2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3,4)
+Biết $x_1x_2={{p}}$. Tính số hạng $2x_1x_2$ trong khai triển $(x_1+x_2)^2$.
+\shortans{{{2*p}}}
+\saithuong{{{p}}}{Số hạng chứa tích có hệ số $2$.}
+\loigiai{Ta có $2x_1x_2=2\cdot{{p}}={{2*p}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ s = chon(2,3)
+Biết $x_1+x_2=-{{s}}$. Khi tính $x_1^2+x_2^2$, bình phương của tổng bằng bao nhiêu?
+\choice{\True ${{s*s}}$}{$-{{s*s}}$ \sai{Bình phương một số âm cho kết quả dương.}}{${{s}}$ \sai{Cần nhân tổng với chính nó.}}
+\loigiai{Ta có $(x_1+x_2)^2=(-{{s}})^2={{s*s}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Đặt $S=x_1+x_2$, $P=x_1x_2$. Nối mỗi biểu thức với cách viết theo $S,P$.
+\pair{$(x_1+x_2)^2$}{$S^2$}
+\pair{$2x_1x_2$}{$2P$}
+\pair{$x_1^2x_2^2$}{$P^2$}
+\loigiai{Thay tổng bằng $S$, tích bằng $P$ rồi giữ nguyên phép bình phương hoặc phép nhân với $2$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ p = chon(1,2)
+Biết $S=x_1+x_2$ và $x_1x_2=-{{p}}$. Kéo thẻ điền dạng rút gọn của $S^2-2x_1x_2$. \dien{$S^2+{{2*p}}$}
+\thenhieu{$S^2-{{2*p}}$}{$S^2+{{p}}$}
+\loigiai{Trừ $2$ lần tích âm là cộng với ${{2*p}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ s = chon(5,6)
+Bạn An biến đổi $x_1^2+x_2^2$ khi $x_1+x_2={{s}}$ và $x_1x_2=4$. Chạm vào dòng sai.
+\dong{Ta có $(x_1+x_2)^2={{s*s}}$.}
+\dong{Ta có $2x_1x_2=8$.}
+\dongsai{Vậy $x_1^2+x_2^2={{s*s}}+8$.}{Cần trừ hạng tử $2x_1x_2$ khỏi bình phương của tổng.}
+\loigiai{Ta có $x_1^2+x_2^2={{s*s}}-8$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(4,5)
+Biết $x_1x_2=-{{p}}$. Tính $x_1^2x_2^2$.
+\shortans{{{p*p}}}
+\saithuong{{{-p*p}}}{Bình phương của tích âm là số dương.}
+\loigiai{Ta có $x_1^2x_2^2=(x_1x_2)^2={{p*p}}$.}
+\end{exfb}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{1}
+Biết $x_1+x_2=5$ và $x_1x_2=6$. Tính $x_1^2+x_2^2$.
+\shortans{13}
+\saithuong{19}{Cần trừ hai lần tích khỏi bình phương của tổng.}
+\loigiai{Ta có $x_1^2+x_2^2=5^2-2\cdot6=13$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Bảng cho tổng $S$ và tích $P$ của hai nghiệm $x_1,x_2$. Điền $x_1^2+x_2^2$. \dien{$17$}
+\begin{tikzpicture}[x=1.3cm,y=.67cm]
+\draw (0,0) grid (2,2);
+\node at (.5,1.5) {$S$};
+\node at (1.5,1.5) {$5$};
+\node at (.5,.5) {$P$};
+\node at (1.5,.5) {$4$};
+\end{tikzpicture}
+\thenhieu{$21$}{$25$}
+\loigiai{Ta có $x_1^2+x_2^2=S^2-2P=25-8=17$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(2,3)
+Biết $x_1+x_2=1$ và $x_1x_2=-{{p}}$. Tính $x_1^2+x_2^2$.
+\shortans{{{1+2*p}}}
+\saithuong{{{1-2*p}}}{Khi trừ hai lần tích âm, kết quả tăng.}
+\loigiai{Ta có $x_1^2+x_2^2=1^2-2(-{{p}})={{1+2*p}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ s = chon(2,3)
+Biết $x_1+x_2=-{{s}}$ và $x_1x_2=0$. Tính $x_1^2+x_2^2$.
+\choice{\True ${{s*s}}$}{$-{{s*s}}$ \sai{Bình phương cả tổng âm trong ngoặc.}}{${{s}}$ \sai{Khi tích bằng không, vẫn cần bình phương tổng.}}
+\loigiai{Ta có $x_1^2+x_2^2=(-{{s}})^2-2\cdot 0={{s*s}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp tổng $S$ và tích $P$ của hai nghiệm với giá trị của $x_1^2+x_2^2$.
+\pair{$S=0$, $P=-4$}{$8$}
+\pair{$S=0$, $P=-9$}{$18$}
+\loigiai{Khi tổng bằng không, tổng các bình phương bằng $-2P$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ s = chon(6,7)
+Bạn An tính $x_1^2+x_2^2$ khi $x_1+x_2={{s}}$ và $x_1x_2={{s-1}}$. Chạm vào dòng sai.
+\dong{Bình phương của tổng bằng ${{s*s}}$.}
+\dong{Hai lần tích bằng ${{2*(s-1)}}$.}
+\dongsai{Tổng các bình phương bằng ${{s*s+2*(s-1)}}$.}{Hãy trừ hai lần tích khỏi bình phương của tổng.}
+\loigiai{Ta có $x_1^2+x_2^2={{s*s}}-{{2*(s-1)}}={{s*s-2*(s-1)}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(5,6)
+Biết $x_1+x_2=0$ và $x_1x_2=-{{p}}$. Tính $x_1^2+x_2^2$.
+\shortans{{{2*p}}}
+\saithuong{{{p}}}{Cần trừ hai lần tích khỏi bình phương của tổng.}
+\loigiai{Ta có $x_1^2+x_2^2=0-2(-{{p}})={{2*p}}$.}
+\end{exfb}
+
+\mannho{Tổng nghịch đảo}
+
+\begin{exdien}
+\muc{2}
+Cho hai nghiệm $x_1,x_2$ đều khác $0$. Biết $S=x_1+x_2$ và $P=x_1x_2$, điền $\frac1{x_1}+\frac1{x_2}$. \dien{$\frac SP$}
+\thenhieu{$\frac PS$}{$\frac1S$}
+\loigiai{Quy đồng theo mẫu chung $x_1x_2$, tử số là $x_1+x_2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Hai nghiệm khác $0$ có tổng $-{{2*n}}$, tích ${{n}}$. Tính tổng các nghịch đảo của chúng.
+\shortans{-2}
+\saithuong{-{{2*n}}}{Cần chia tổng hai nghiệm cho tích hai nghiệm.}
+\loigiai{Tổng các nghịch đảo là $\frac{-{{2*n}}}{{{n}}}=-2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(3,4)
+Hai nghiệm khác $0$ có tổng ${{n+1}}$ và tích ${{n}}$. Chọn tổng các nghịch đảo của chúng.
+\choice{\True $\frac{{{n+1}}}{{{n}}}$}{$\frac{{{n}}}{{{n+1}}}$ \sai{Sau khi quy đồng, tích hai nghiệm nằm ở mẫu.}}{$\frac{1}{{{n+1}}}$ \sai{Tổng các nghịch đảo khác nghịch đảo của tổng.}}
+\loigiai{Lấy tổng hai nghiệm chia cho tích hai nghiệm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp tổng $S$ và tích $P$ của hai nghiệm khác $0$ với tổng các nghịch đảo.
+\pair{$S=0$, $P=-4$}{$0$}
+\pair{$S=3$, $P=2$}{$\frac32$}
+\loigiai{Khi $P\ne0$, tổng các nghịch đảo là $\frac SP$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(3,4)
+Hai nghiệm có tổng ${{n}}$ và tích $0$. Kéo thẻ cho biết có tính được tổng các nghịch đảo của hai nghiệm hay không. \dien{Không tính được}
+\thenhieu{Tổng bằng $0$}{Tổng bằng ${{n}}$}
+\loigiai{Ít nhất một nghiệm bằng $0$ nên nghịch đảo của nghiệm đó không xác định.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ p = chon(2,3)
+Hai nghiệm có tổng $4$ và tích $-{{p}}$. Chạm vào dòng sai trong cách tính tổng các nghịch đảo.
+\dong{Cả hai nghiệm đều khác $0$.}
+\dong{Mẫu chung là tích hai nghiệm.}
+\dongsai{Tổng các nghịch đảo là $\frac{4}{{{p}}}$.}{Cần giữ dấu âm của tích ở mẫu.}
+\loigiai{Tổng các nghịch đảo là $\frac4{-{{p}}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,4)
+Hai nghiệm khác $0$ có tổng $-{{n}}$, tích $-1$. Tính tổng các nghịch đảo của chúng.
+\shortans{{{n}}}
+\saithuong{{{-n}}}{Chia hai số âm cho nhau được số dương.}
+\loigiai{Tổng các nghịch đảo là $\frac{-{{n}}}{-1}={{n}}$.}
+\end{exfb}
+
+\mannho{Từ phương trình, tìm m}
+
+\begin{exfb}
+\muc{3}
+Phương trình $x^2-2mx+3=0$ có hai nghiệm có tổng bằng $6$. Tìm $m$.
+\shortans{3}
+\saithuong{6}{Tổng hai nghiệm bằng hai lần $m$.}
+\loigiai{Theo định lí Viète, $2m=6$ nên $m=3$. Với $m=3$, biệt thức dương.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ n = chon(2,3)
+Phương trình $x^2-mx-{{n}}=0$ có tổng hai nghiệm là $-{{n+2}}$. Điền giá trị của $m$. \dien{$-{{n+2}}$}
+\thenhieu{${{n+2}}$}{$-{{n}}$}
+\loigiai{Theo định lí Viète, tổng hai nghiệm bằng $-(-m)=m$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+Gọi $x_1,x_2$ là hai nghiệm của $x^2-3x+1=0$. Tính $x_1^2+x_2^2$.
+\shortans{7}
+\saithuong{8}{Từ bình phương của tổng, trừ hai lần tích hai nghiệm.}
+\loigiai{Ta có $x_1+x_2=3$, $x_1x_2=1$, nên $x_1^2+x_2^2=3^2-2=7$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ n = chon(4,5)
+Phương trình $2x^2+x+m=0$ có tích hai nghiệm bằng $-{{n}}$. Tìm $m$.
+\choice{\True $-{{2*n}}$}{$-{{n}}$ \sai{Tích hai nghiệm là số hạng tự do chia cho hệ số của $x^2$.}}{${{2*n}}$ \sai{Khi nhân tích với hệ số dương của $x^2$, giữ dấu của tích.}}
+\loigiai{Ta có $\frac m2=-{{n}}$ nên $m=-{{2*n}}$. Giá trị này cho biệt thức dương.}
+\end{ex}
+
+\begin{exmatch}
+\muc{3}
+%@ n = chon(2,3)
+Cùng xét phương trình $x^2+mx-{{n}}=0$. Nối mỗi tổng hai nghiệm với giá trị $m$ tương ứng.
+\pair{$x_1+x_2=0$}{$m=0$}
+\pair{$x_1+x_2={{n+4}}$}{$m=-{{n+4}}$}
+\loigiai{Vì tổng hai nghiệm bằng $-m$, nên $m$ là số đối của tổng đã cho.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{3}
+%@ n = chon(2,3)
+Phương trình $x^2-{{n}}x+m=0$ có tích hai nghiệm bằng $-1$. Chạm vào dòng sai.
+\dong{Hệ số của $x^2$ bằng $1$.}
+\dong{Theo định lí Viète, $x_1x_2=m$.}
+\dongsai{Suy ra $m=1$.}{Giữ dấu của tích khi hệ số của $x^2$ bằng một.}
+\loigiai{Suy ra $m=-1$. Với giá trị này, phương trình có hai nghiệm trái dấu.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(5,6)
+Gọi $x_1,x_2$ là hai nghiệm của $x^2+{{n}}x-1=0$. Tính $x_1^2+x_2^2$.
+\shortans{{{n*n+2}}}
+\saithuong{{{n*n-2}}}{Hãy giữ dấu âm của tích khi thay vào công thức.}
+\loigiai{Theo định lí Viète, tổng bằng $-{{n}}$ và tích bằng $-1$. Vậy $x_1^2+x_2^2=(-{{n}})^2-2(-1)={{n*n+2}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b20:1}
+%@ n = chon(3,4)
+Phương trình $2x^2-{{2*n}}x-4=0$ có hai nghiệm $x_1,x_2$. Điền tổng $x_1+x_2$. \dien{${{n}}$}
+\thenhieu{$-{{n}}$}{$-2$}
+\loigiai{Tổng hai nghiệm là $-\frac{-{{2*n}}}{2}={{n}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+\kn{k9-b20:3}
+%@ n = chon(4,5)
+Nửa chu vi hình chữ nhật là ${{n+3}}\,\text{m}$ và diện tích là ${{3*n}}\,\text{m}^2$. Gọi $x_1<x_2$ là chiều rộng và chiều dài tính theo mét. Điền $x_1,x_2$.
+\oso{$x_1=$}{3}
+\oso{$x_2=$}{{{n}}}
+\loigiai{Hai số $3$ và ${{n}}$ có tổng ${{n+3}}$ và tích ${{3*n}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+\kn{k9-b20:2}
+%@ n = chon(2,3)
+Phương trình $x^2+{{n+1}}x+{{n}}=0$ thỏa mãn $a-b+c=0$. Nghiệm nào nhẩm được từ hệ thức này?
+\choice{\True $-1$}{$1$ \sai{Thay $x=1$ cho tổng $a+b+c$.}}{$0$ \sai{Thay $x=0$ cho số hạng tự do, khác không.}}
+\loigiai{Thay $x=-1$ thì vế trái đúng bằng $a-b+c=0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b20:4}
+%@ n = chon(3,4)
+Hai nghiệm khác $0$ có tổng ${{2*n}}$, tích $-{{n}}$. Tính tổng các nghịch đảo của chúng.
+\shortans{-2}
+\saithuong{2}{Khi lấy tổng dương chia cho tích âm, kết quả âm.}
+\loigiai{Tổng các nghịch đảo là $\frac{2\cdot{{n}}}{-{{n}}}=-2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k9-b20:2}
+Nối mỗi phương trình có nghiệm $-1$ với nghiệm còn lại.
+\pair{$x^2-2x-3=0$}{$3$}
+\pair{$2x^2+5x+3=0$}{$-\frac32$}
+\loigiai{Lấy tích hai nghiệm chia cho $-1$ để được nghiệm còn lại, lần lượt là $3$ và $-\frac32$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b20:1}
+%@ n = chon(2,3)
+Phương trình $x^2+2x+m-{{n}}=0$ có hai nghiệm trái dấu khi nào? \dien{$m<{{n}}$}
+\thenhieu{$m\le{{n}}$}{$m>{{n}}$}
+\loigiai{Hai nghiệm trái dấu khi $ac<0$. Ở đây $a=1$ nên cần $m-{{n}}<0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+\kn{k9-b20:3}
+Có hai số thực có tổng $4$ và tích $5$ hay không?
+\choice{\True Không}{Có \sai{Cần xét biệt thức của phương trình nhận hai số đó làm nghiệm.}}
+\loigiai{Phương trình $x^2-4x+5=0$ có biệt thức $16-20=-4<0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b20:4}
+%@ n = chon(5,6)
+Phương trình $x^2-{{n}}x+m=0$ có hai nghiệm $x_1,x_2$ thỏa mãn $x_1^2+x_2^2={{n*n-2*(n-1)}}$. Tìm $m$.
+\shortans{{{n-1}}}
+\saithuong{{{2*(n-1)}}}{Hiệu giữa bình phương của tổng và tổng các bình phương bằng hai lần tích.}
+\loigiai{Ta có $x_1+x_2={{n}}$ và $x_1x_2=m$. Suy ra $2m={{n*n}}-{{n*n-2*(n-1)}}={{2*(n-1)}}$ nên $m={{n-1}}$.}
+\end{exfb}
+
+\end{tram}
