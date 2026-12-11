@@ -1632,6 +1632,12 @@ function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');i
 // trạm luyện bóng chat: đưa hình trong đề ra ngoài bóng (.cbfig), bỏ dòng trống còn lại ở đầu/cuối câu lệnh
 function cbTach(){const fg=$('#qc .cbfig'),sm=$('#qc .stem');sm.querySelectorAll('.hb,img.fig,.figmiss').forEach(e=>{if(!e.parentNode.closest('.hb'))fg.appendChild(e)});
   sm.querySelectorAll('br').forEach(b=>{if(!b.nextSibling||!b.previousSibling||b.nextSibling.nodeName==='BR')b.replaceWith()});if(!fg.children.length)fg.replaceWith()}
+// Hình trong lời giải (phiếu sau khi trả lời), Xem lại, Làm lại câu sai, câu đã lưu (thầy chốt 11/12/2026): giãn tới hết cột chữ, không quá 3 lần cỡ gốc, cao không quá 45% màn (phiếu lời giải 32%, để còn thấy đề).
+function figFit(i,again){const w=i.naturalWidth,h=i.naturalHeight,hb=i.closest('.hb-pic');if(!w||!h)return;const cw=(hb||i.parentElement).clientWidth-(hb?16:0);
+  if(cw<=0){again||setTimeout(()=>figFit(i,1),300);return}i.style.width=Math.max(40,Math.floor(Math.min(cw,w*3,innerHeight*(i.closest('#sheet')?.32:.45)*w/h)))+'px'}
+function figFitIn(el){el.querySelectorAll('img.fig').forEach(i=>i.complete?figFit(i):i.addEventListener('load',()=>figFit(i),{once:true}))}
+if(window.MutationObserver)['#sheet','#redoBody','#panel'].forEach(s=>{const e=$(s);e&&new MutationObserver(()=>figFitIn(e)).observe(e,{childList:true,subtree:true})});
+addEventListener('resize',()=>{clearTimeout(figFit.t);figFit.t=setTimeout(()=>['#sheet','#redoBody','#panel'].forEach(s=>{const e=$(s);e&&figFitIn(e)}),150)});
 function qFitAll(){qFit();$$('#qc img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
 addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
 function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
