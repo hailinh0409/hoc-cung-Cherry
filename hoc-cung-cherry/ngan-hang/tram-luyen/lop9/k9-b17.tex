@@ -1,0 +1,1229 @@
+% Toán 9 · Chương V. Đường tròn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b17 · phan: hinh-hoc
+\chude{Vị trí tương đối của hai đường tròn}
+
+\begin{tram}{Xét vị trí hai đường tròn}
+\muctieu{Dùng tổng và hiệu hai bán kính để xét vị trí tương đối của hai đường tròn.}
+\yccd{Nhận biết vị trí tương đối của hai đường tròn qua hình vẽ và khoảng cách giữa hai tâm.}
+\kinang{k9-b17:1}
+
+\mannho{Tổng, hiệu bán kính}
+
+\begin{exfbs}
+\muc{1}
+Hai đường tròn có bán kính lần lượt là $R=5$ và $r=3$. Điền tổng và hiệu hai bán kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\oso{$R+r=$}{8}
+\oso{$R-r=$}{2}
+\loigiai{$R+r=5+3=8$ và $R-r=5-3=2$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn có bán kính lần lượt là $R={{a}}$ và $r={{b}}$. Điền tổng hai bán kính. \dien{${{a+b}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\thenhieu{${{a-b}}$}{${{2*(a+b)}}$}
+\loigiai{$R+r={{a}}+{{b}}={{a+b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn có bán kính lần lượt là $R={{a}}$ và $r={{b}}$. Tính $R-r$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Đề hỏi hiệu hai bán kính. Em hãy dùng phép trừ.}
+\loigiai{$R-r={{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn có bán kính lần lượt là $R={{a}}$ và $r={{b}}$. Nối mỗi biểu thức với kết quả.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\pair{$R+r$}{${{a+b}}$}
+\pair{$R-r$}{${{a-b}}$}
+\loigiai{Cộng hai bán kính được ${{a+b}}$. Lấy bán kính lớn trừ bán kính nhỏ được ${{a-b}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn có bán kính lần lượt là $R={{a}}$ và $r={{b}}$. Tổng hai bán kính bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\choice{\True ${{a+b}}$}{${{a-b}}$ \sai{Em hãy cộng hai bán kính.}}{${{2*(a+b)}}$ \sai{Nhân đôi tổng hai bán kính sẽ cho tổng hai đường kính.}}
+\loigiai{$R+r={{a+b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn có bán kính lần lượt là $R={{a}}$ và $r={{b}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\dong{$R>r$.}
+\dongsai{Hiệu hai bán kính là $r-R$.}{Hãy đặt bán kính lớn trước dấu trừ.}
+\dong{Tổng hai bán kính là $R+r$.}
+\loigiai{Hiệu hai bán kính là $R-r={{a}}-{{b}}={{a-b}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(6, 7, 8)
+%@ b = chon(3, 4, 5)
+Hai đường tròn có bán kính lần lượt là $R={{a}}$ và $r={{b}}$. Điền tổng và hiệu hai bán kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.1){U}
+\tkzDefPoint(3.12,0){V}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,V)
+\tkzDrawSegments(O,U B,V)
+\tkzLabelSegment[left](O,U){$R$}
+\tkzLabelSegment[above](B,V){$r$}
+\tkzDrawPoints(O,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\end{tikzpicture}
+\oso{$R+r=$}{{{a+b}}}
+\oso{$R-r=$}{{{a-b}}}
+\loigiai{$R+r={{a+b}}$ và $R-r={{a-b}}$.}
+\end{exfbs}
+
+\mannho{So sánh khoảng cách giữa hai tâm}
+
+\begin{exmatch}
+\muc{2}
+Hai đường tròn có bán kính lần lượt là $R=5$ và $r=3$. Nối mỗi giá trị của $OO'$ với vị trí tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.488,0){BA}
+\tkzDefPoint(0.915,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.4676,0){BB}
+\tkzDefPoint(3.9735,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.6441,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(7.6664,0){BC}
+\tkzDefPoint(6.3,0.7015){UC}
+\tkzDefPoint(8.1239,0){VC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,VC)
+\node at (6.8612,-1.2) {Hình C};
+\end{tikzpicture}
+\pair{$2$}{Tiếp xúc trong}
+\pair{$8$}{Tiếp xúc ngoài}
+\pair{$10$}{Ở ngoài nhau}
+\loigiai{Hiệu hai bán kính bằng $2$, tổng bằng $8$. Với $OO'=10>8$, hai đường tròn ở ngoài nhau.}
+\end{exmatch}
+
+\begin{expl}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Kéo mỗi giá trị của $OO'$ vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(1.3176,0){BA}
+\tkzDefPoint(0.8235,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0.4941,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.0528,0){BB}
+\tkzDefPoint(3.15,0.8235){UB}
+\tkzDefPoint(4.6018,0){VB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,VB)
+\node at (3.46415,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(7.6664,0){BC}
+\tkzDefPoint(6.3,0.7015){UC}
+\tkzDefPoint(8.1239,0){VC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,VC)
+\node at (6.8612,-1.2) {Hình C};
+\end{tikzpicture}
+\nhom{Tiếp xúc ngoài}{${{s}}$ \sai{Tiếp xúc ngoài khi khoảng cách giữa hai tâm bằng tổng hai bán kính.}}
+\nhom{Không tiếp xúc ngoài}{${{s-1}}$ \sai{Khoảng cách giữa hai tâm nhỏ hơn tổng hai bán kính.}}{${{s+2}}$ \sai{Khoảng cách giữa hai tâm lớn hơn tổng hai bán kính.}}
+\loigiai{Chỉ $OO'={{s}}$ bằng tổng hai bán kính nên ứng với tiếp xúc ngoài.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Kéo mỗi giá trị của $OO'$ vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.9028,0){BA}
+\tkzDefPoint(0,0.8235){UA}
+\tkzDefPoint(1.4518,0){VA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,VA)
+\node at (0.31415,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.5164,0){BB}
+\tkzDefPoint(3.15,0.7015){UB}
+\tkzDefPoint(4.9739,0){VB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,VB)
+\node at (3.7112,-1.2) {Hình B};
+\end{tikzpicture}
+\nhom{Cắt nhau}{${{s-1}}$ \sai{Cắt nhau khi khoảng cách giữa hai tâm nằm giữa hiệu và tổng hai bán kính.}}
+\nhom{Ở ngoài nhau}{${{s+1}}$ \sai{Hai đường tròn ở ngoài nhau khi khoảng cách giữa hai tâm lớn hơn tổng hai bán kính.}}{${{s+2}}$ \sai{Hai đường tròn ở ngoài nhau khi khoảng cách giữa hai tâm lớn hơn tổng hai bán kính.}}
+\loigiai{${{h}}<{{s-1}}<{{s}}$ cho hai điểm chung. Hai giá trị còn lại lớn hơn tổng hai bán kính.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{h-1}}$, vị trí của hai đường tròn là \dien{Nằm trong nhau}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.3172,0){BA}
+\tkzDefPoint(0,0.915){UA}
+\tkzDefPoint(0.3172,0.366){VA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,VA)
+\node at (0,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(3.638,0){BB}
+\tkzDefPoint(4.065,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.15,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(7.2028,0){BC}
+\tkzDefPoint(6.3,0.8235){UC}
+\tkzDefPoint(7.7518,0){VC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,VC)
+\node at (6.61415,-1.2) {Hình C};
+\end{tikzpicture}
+\thenhieu{Tiếp xúc trong}{Cắt nhau}
+\loigiai{$OO'={{h-1}}$ nhỏ hơn hiệu hai bán kính. Một đường tròn nằm trong đường tròn kia và chúng không có điểm chung.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{s}}$, hai đường tròn ở vị trí nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.488,0){BA}
+\tkzDefPoint(0.915,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.4676,0){BB}
+\tkzDefPoint(3.9735,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.6441,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(7.2028,0){BC}
+\tkzDefPoint(6.3,0.8235){UC}
+\tkzDefPoint(7.7518,0){VC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,VC)
+\node at (6.61415,-1.2) {Hình C};
+\end{tikzpicture}
+\choice{\True Tiếp xúc ngoài}{Tiếp xúc trong \sai{Tiếp xúc trong khi khoảng cách giữa hai tâm bằng hiệu hai bán kính.}}{Cắt nhau \sai{Cắt nhau khi khoảng cách giữa hai tâm nằm giữa hiệu và tổng hai bán kính.}}
+\loigiai{$OO'={{s}}$ bằng tổng hai bán kính.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Biết $OO'={{h}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(1.3176,0){BA}
+\tkzDefPoint(0.8235,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0.4941,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(3.638,0){BB}
+\tkzDefPoint(4.065,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.15,-1.2) {Hình B};
+\end{tikzpicture}
+\dong{$OO'$ bằng hiệu hai bán kính.}
+\dongsai{Hai đường tròn tiếp xúc ngoài.}{Tiếp xúc ngoài khi khoảng cách giữa hai tâm bằng tổng hai bán kính.}
+\dong{Hai đường tròn có một điểm chung.}
+\loigiai{$OO'={{h}}$ bằng hiệu hai bán kính nên hai đường tròn tiếp xúc trong.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{s+2}}$, hai đường tròn có bao nhiêu điểm chung?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.9028,0){BA}
+\tkzDefPoint(0,0.8235){UA}
+\tkzDefPoint(1.4518,0){VA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,VA)
+\node at (0.31415,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.5164,0){BB}
+\tkzDefPoint(3.15,0.7015){UB}
+\tkzDefPoint(4.9739,0){VB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,VB)
+\node at (3.7112,-1.2) {Hình B};
+\end{tikzpicture}
+\shortans{0}
+\saithuong{1}{Hãy so sánh khoảng cách giữa hai tâm với tổng hai bán kính.}
+\saithuong{2}{Cắt nhau khi khoảng cách giữa hai tâm nằm giữa hiệu và tổng hai bán kính.}
+\loigiai{$OO'={{s+2}}>{{s}}$. Hai đường tròn ở ngoài nhau nên không có điểm chung.}
+\end{exfb}
+
+\mannho{Đọc hình}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hình với vị trí của hai đường tròn.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.9028,0){BA}
+\tkzDefPoint(0,0.8235){UA}
+\tkzDefPoint(1.4518,0){VA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,VA)
+\node at (0.31415,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.4676,0){BB}
+\tkzDefPoint(3.9735,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.6441,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(6.788,0){BC}
+\tkzDefPoint(7.215,0){UC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,UC)
+\node at (6.3,-1.2) {Hình C};
+\end{tikzpicture}
+\pair{Hình A}{Cắt nhau}
+\pair{Hình B}{Tiếp xúc ngoài}
+\pair{Hình C}{Tiếp xúc trong}
+\loigiai{Hình A có hai điểm chung. Hình B và Hình C có một điểm chung. Ở Hình C, đường tròn nhỏ nằm trong đường tròn lớn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Hai đường tròn trong hình có bao nhiêu điểm chung?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(1.35,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{1}
+\saithuong{2}{Hãy đếm các điểm cùng nằm trên cả hai đường tròn.}
+\loigiai{Hai đường tròn chỉ có điểm chung $T$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{s}}$, chọn hình phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.488,0){BA}
+\tkzDefPoint(0.915,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.0528,0){BB}
+\tkzDefPoint(3.15,0.8235){UB}
+\tkzDefPoint(4.6018,0){VB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,VB)
+\node at (3.46415,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(7.6176,0){BC}
+\tkzDefPoint(7.1235,0){UC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,UC)
+\node at (6.7941,-1.2) {Hình C};
+\end{tikzpicture}
+\choice{\True Hình C}{Hình A \sai{Tiếp xúc trong khi khoảng cách giữa hai tâm bằng hiệu hai bán kính.}}{Hình B \sai{Cắt nhau khi khoảng cách giữa hai tâm nằm giữa hiệu và tổng hai bán kính.}}
+\loigiai{$OO'$ bằng tổng hai bán kính. Hai đường tròn tiếp xúc ngoài như ở Hình C.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Quan sát hình rồi chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\dong{$T$ thuộc cả hai đường tròn.}
+\dongsai{Hai đường tròn tiếp xúc ngoài.}{Quan sát xem đường tròn nhỏ có nằm bên trong đường tròn lớn hay không.}
+\dong{$O$, $O'$ và $T$ thẳng hàng.}
+\loigiai{Hai đường tròn tiếp xúc trong tại $T$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{s+1}}$, chọn hình phù hợp. \dien{Hình B}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.9028,0){BA}
+\tkzDefPoint(0,0.8235){UA}
+\tkzDefPoint(1.4518,0){VA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,VA)
+\node at (0.31415,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.5164,0){BB}
+\tkzDefPoint(3.15,0.7015){UB}
+\tkzDefPoint(4.9739,0){VB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,VB)
+\node at (3.7112,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(6.788,0){BC}
+\tkzDefPoint(7.215,0){UC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,UC)
+\node at (6.3,-1.2) {Hình C};
+\end{tikzpicture}
+\thenhieu{Hình A}{Hình C}
+\loigiai{$OO'$ lớn hơn tổng hai bán kính. Hai đường tròn ở ngoài nhau như ở Hình B.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{h}}$, chọn hình phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.488,0){BA}
+\tkzDefPoint(0.915,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.4676,0){BB}
+\tkzDefPoint(3.9735,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.6441,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(6.6172,0){BC}
+\tkzDefPoint(6.3,0.915){UC}
+\tkzDefPoint(6.6172,0.366){VC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,VC)
+\node at (6.3,-1.2) {Hình C};
+\end{tikzpicture}
+\choice{\True Hình A}{Hình B \sai{Tiếp xúc ngoài khi khoảng cách giữa hai tâm bằng tổng hai bán kính.}}{Hình C \sai{Một đường tròn nằm trong đường tròn kia khi khoảng cách giữa hai tâm nhỏ hơn hiệu hai bán kính.}}
+\loigiai{$OO'$ bằng hiệu hai bán kính. Hai đường tròn tiếp xúc trong như ở Hình A.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ s = chon(8, 10, 12)
+%@ h = chon(2, 4)
+Hai đường tròn có tổng hai bán kính bằng ${{s}}$ và hiệu hai bán kính bằng ${{h}}$. Với $OO'={{s-1}}$, chọn hình phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(1.3664,0){BA}
+\tkzDefPoint(0,0.7015){UA}
+\tkzDefPoint(1.8239,0){VA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,VA)
+\node at (0.5612,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.4676,0){BB}
+\tkzDefPoint(3.9735,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.6441,-1.2) {Hình B};
+\tkzDefPoint(6.3,0){OC}
+\tkzDefPoint(7.2028,0){BC}
+\tkzDefPoint(6.3,0.8235){UC}
+\tkzDefPoint(7.7518,0){VC}
+\tkzDrawCircle(OC,UC)
+\tkzDrawCircle(BC,VC)
+\node at (6.61415,-1.2) {Hình C};
+\end{tikzpicture}
+\choice{\True Hình C}{Hình A \sai{Hai đường tròn ở ngoài nhau khi khoảng cách giữa hai tâm lớn hơn tổng hai bán kính.}}{Hình B \sai{Tiếp xúc ngoài khi khoảng cách giữa hai tâm bằng tổng hai bán kính.}}
+\loigiai{Hiệu hai bán kính nhỏ hơn $OO'$ và $OO'$ nhỏ hơn tổng hai bán kính. Hai đường tròn cắt nhau như ở Hình C.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Tìm đoạn nối tâm}
+\muctieu{Tính khoảng cách giữa hai tâm khi hai đường tròn tiếp xúc.}
+\yccd{Vận dụng hệ thức giữa đoạn nối tâm và hai bán kính. Vận dụng tính chất đường nối tâm để tính độ dài dây chung.}
+\kinang{k9-b17:2}
+
+\mannho{Tiếp xúc ngoài}
+
+\begin{exfb}
+\muc{1}
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là $5$ và $3$, tiếp xúc ngoài tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(1.35,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{8}
+\saithuong{2}{Khi tiếp xúc ngoài, điểm tiếp xúc nằm giữa hai tâm. Hãy cộng hai bán kính.}
+\loigiai{$T$ nằm giữa hai tâm nên $OO'=OT+O'T=5+3=8$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc ngoài tại $T$. Điền độ dài $OO'$. \dien{${{a+b}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(1.35,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\thenhieu{${{a-b}}$}{${{2*(a+b)}}$}
+\loigiai{$T$ nằm giữa hai tâm nên $OO'=OT+O'T={{a}}+{{b}}={{a+b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc ngoài tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(1.35,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{a-b}}}{Khi tiếp xúc ngoài, điểm tiếp xúc nằm giữa hai tâm. Hãy cộng hai bán kính.}
+\saithuong{{{2*(a+b)}}}{Hãy dùng hai bán kính đã cho.}
+\loigiai{$T$ nằm giữa hai tâm nên $OO'=OT+O'T={{a}}+{{b}}={{a+b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hai đường tròn tiếp xúc ngoài tại $T$. Tính $OO'$ theo $OT$ và $O'T$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(1.35,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\choice{\True $OT+O'T$}{$OT-O'T$ \sai{Quan sát vị trí của điểm tiếp xúc so với hai tâm.}}
+\loigiai{$T$ nằm giữa $O$ và $O'$ nên $OO'=OT+O'T$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 5, 6)
+Hai đường tròn tâm $O$, $O'$ có cùng bán kính ${{a}}$, tiếp xúc ngoài tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(1,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đoạn nối tâm gồm cả hai bán kính.}
+\saithuong{0}{Hai tâm nằm ở hai phía của điểm tiếp xúc.}
+\loigiai{$T$ nằm giữa hai tâm nên $OO'=OT+O'T={{a}}+{{a}}={{2*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc ngoài tại $T$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(1.35,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\dong{$OT={{a}}$ và $O'T={{b}}$.}
+\dongsai{$OO'=OT-O'T$.}{Khi tiếp xúc ngoài, điểm tiếp xúc nằm giữa hai tâm. Hãy cộng hai bán kính.}
+\dong{$O$, $T$ và $O'$ thẳng hàng.}
+\loigiai{$T$ nằm giữa hai tâm nên $OO'=OT+O'T={{a}}+{{b}}={{a+b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+%@ b = chon(5, 6, 7)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc ngoài tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.16,0){B}
+\tkzDefPoint(0.81,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{b-a}}}{Khi tiếp xúc ngoài, điểm tiếp xúc nằm giữa hai tâm. Hãy cộng hai bán kính.}
+\loigiai{$T$ nằm giữa hai tâm nên $OO'=OT+O'T={{a}}+{{b}}={{a+b}}$.}
+\end{exfb}
+
+\mannho{Tiếp xúc trong}
+
+\begin{exfb}
+\muc{2}
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là $7$ và $3$, tiếp xúc trong tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{10}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T=7-3=4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Điền độ dài $OO'$. \dien{${{a-b}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\thenhieu{${{a+b}}$}{${{2*a}}$}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\saithuong{{{2*a}}}{Nhân đôi bán kính lớn sẽ cho đường kính của đường tròn lớn.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Hai đường tròn tiếp xúc trong tại $T$ như hình. Tính $OO'$ theo $OT$ và $O'T$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\choice{\True $OT-O'T$}{$OT+O'T$ \sai{Quan sát vị trí của $O'$ trên đoạn $OT$.}}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 5, 6)
+%@ b = chon(2, 3)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\saithuong{{{b-a}}}{Độ dài đoạn thẳng dương. Hãy đặt bán kính lớn trước dấu trừ.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\dong{$OT={{a}}$ và $O'T={{b}}$.}
+\dongsai{$OO'=OT+O'T$.}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\dong{$O$, $O'$ và $T$ thẳng hàng.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7, 8, 9)
+%@ b = chon(4, 5, 6)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Tính $OO'$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\saithuong{{{b-a}}}{Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là $6$ và $2$, tiếp xúc trong tại $T$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\dong{$OT=6$ và $O'T=2$.}
+\dongsai{$OO'=6+2$.}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\dong{$O'$ nằm giữa $O$ và $T$.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T=6-2=4$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\dong{$O'$ nằm trên đoạn $OT$.}
+\dongsai{$OO'={{a+b}}$.}{Khi tiếp xúc trong, hai tâm ở cùng phía so với điểm tiếp xúc. Hãy lấy bán kính lớn trừ bán kính nhỏ.}
+\dong{$O'T={{b}}$.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Bạn An viết $OO'={{a}}+{{b}}$. Thay phép tính sai bằng phép tính đúng. \dien{${{a}}-{{b}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\thenhieu{${{b}}-{{a}}$}{$2\cdot({{a}}-{{b}})$}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ tiếp xúc trong tại $T$. Biết $OT={{a}}$ và $OO'={{a-b}}$. Tính bán kính $O'T$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{2*a-b}}}{Khi tiếp xúc trong, $O'$ nằm giữa $O$ và $T$, nên $O'T=OT-OO'$.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $O'T=OT-OO'={{a}}-{{a-b}}={{b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cách tính sai $OO'$ với lỗi tương ứng. Hai đường tròn có bán kính $5$ và $3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){OA}
+\tkzDefPoint(0.488,0){BA}
+\tkzDefPoint(0.915,0){UA}
+\tkzDrawCircle(OA,UA)
+\tkzDrawCircle(BA,UA)
+\node at (0,-1.2) {Hình A};
+\tkzDefPoint(3.15,0){OB}
+\tkzDefPoint(4.4676,0){BB}
+\tkzDefPoint(3.9735,0){UB}
+\tkzDrawCircle(OB,UB)
+\tkzDrawCircle(BB,UB)
+\node at (3.6441,-1.2) {Hình B};
+\end{tikzpicture}
+\pair{Tiếp xúc trong, tính $5+3$}{Cộng thay vì trừ}
+\pair{Tiếp xúc ngoài, tính $5-3$}{Trừ thay vì cộng}
+\loigiai{Tiếp xúc trong dùng hiệu $5-3$. Tiếp xúc ngoài dùng tổng $5+3$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 7, 8)
+%@ b = chon(2, 3)
+Hai đường tròn tâm $O$, $O'$ có bán kính lần lượt là ${{a}}$ và ${{b}}$, tiếp xúc trong tại $T$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\dong{$OT>O'T$.}
+\dongsai{$OO'=2\cdot({{a}}-{{b}})$.}{Các số đã cho là bán kính. Lấy hiệu hai bán kính một lần.}
+\dong{$OO'<OT$.}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OO'=OT-O'T={{a}}-{{b}}={{a-b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 6, 7, 8)
+%@ b = chon(2, 3, 4)
+Hai đường tròn tâm $O$, $O'$ tiếp xúc trong tại $T$. Biết $O'T={{b}}$ và $OO'={{a-b}}$. Chọn bán kính $OT$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.8,0){B}
+\tkzDefPoint(1.5,0){U}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(B,U)
+\tkzDrawSegments(O,U B,U)
+\tkzDrawPoints(O,B,U)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](B){$O'$}
+\tkzLabelPoint[above](U){$T$}
+\end{tikzpicture}
+\choice{\True ${{a}}$}{${{a+b}}$ \sai{Khi tiếp xúc trong, $O'$ nằm giữa $O$ và $T$, nên $OT=OO'+O'T$.}}{${{a-b}}$ \sai{Đó là độ dài $OO'$.}}
+\loigiai{$O'$ nằm giữa $O$ và $T$ nên $OT=OO'+O'T={{a-b}}+{{b}}={{a}}$.}
+\end{ex}
+
+\mannho{Dây chung}
+
+\begin{exfb}
+\muc{3}
+Hai đường tròn cùng bán kính $5$, có $OO'=8$ và dây chung $AB$. Biết $OH=4$ như hình. Tính $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(1,0.75){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(1,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\tkzLabelSegment[above left](O,A){$5$}
+\tkzLabelSegment[below](O,H){$4$}
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Em đã tìm được nửa dây. Hãy tính cả độ dài dây chung.}
+\saithuong{8}{Độ dài đoạn nối tâm và độ dài dây chung là hai đại lượng khác nhau.}
+\loigiai{$AH=\sqrt{5^2-4^2}=3$. Vì $H$ là trung điểm của $AB$ nên $AB=6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(1, 2, 3)
+Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $AB$ tại $H$. Biết $AH={{2*k}}$. Điền độ dài dây chung $AB$. \dien{${{4*k}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(1,0.75){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(1,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\thenhieu{${{2*k}}$}{${{k}}$}
+\loigiai{Đoạn nối tâm đi qua trung điểm $H$ của dây chung, nên $AB=2AH=2\cdot{{2*k}}={{4*k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(1, 2, 3)
+Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $AB$ tại $H$. Biết $AH={{3*k}}$. Tính $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(1,0.75){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(1,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\shortans{{{6*k}}}
+\saithuong{{{3*k}}}{Đoạn từ giao điểm của hai đường tròn đến trung điểm dây chỉ là nửa dây.}
+\loigiai{Đoạn nối tâm đi qua trung điểm $H$ của dây chung, nên $AB=2AH=2\cdot{{3*k}}={{6*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+%@ k = chon(1, 2)
+Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $AB$ tại $H$. Biết $AH={{4*k}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){Q}
+\tkzDefPoint(0.75,1){A}
+\tkzDefPoint(0.75,-1){B}
+\tkzDefPoint(0.75,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\dong{$H$ là trung điểm của $AB$.}
+\dongsai{$AB={{4*k}}$.}{Hãy cộng độ dài hai nửa dây.}
+\dong{$AH=HB$.}
+\loigiai{Đoạn nối tâm đi qua trung điểm $H$ của dây chung, nên $AB=2AH=2\cdot{{4*k}}={{8*k}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(1, 2, 3)
+Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $AB$ tại $H$. Biết $HB={{3*k}}$. Tính $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(1,0.75){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(1,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\shortans{{{6*k}}}
+\saithuong{{{3*k}}}{Đó là độ dài nửa dây. Em cần tính độ dài cả dây.}
+\loigiai{Đoạn nối tâm đi qua trung điểm $H$ của dây chung, nên $AB=2HB={{6*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Hai đường tròn cắt nhau theo dây chung $AB$. Đoạn nối tâm cắt $AB$ tại $H$. Hệ thức nào đúng?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(1,0.75){A}
+\tkzDefPoint(1,-0.75){B}
+\tkzDefPoint(1,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\choice{\True $AB=2AH$}{$AB=AH$ \sai{Hãy xác định vị trí của điểm H trên dây chung.}}{$AB=OO'$ \sai{Quan sát hai nửa dây chung khi đường nối tâm đi qua trung điểm của dây.}}
+\loigiai{$H$ là trung điểm của $AB$, do đó $AB=2AH$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(1, 2)
+Hai đường tròn cùng bán kính ${{5*k}}$ có dây chung $AB$. Biết $OH={{3*k}}$ như hình. Tính $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.5,0){Q}
+\tkzDefPoint(0.75,1){A}
+\tkzDefPoint(0.75,-1){B}
+\tkzDefPoint(0.75,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(Q,A)
+\tkzDrawSegments(O,Q A,B O,A)
+\tkzMarkRightAngle[size=.16](A,H,O)
+\tkzDrawPoints(O,Q,A,B,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](Q){$O'$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\shortans{{{8*k}}}
+\saithuong{{{4*k}}}{Đề hỏi cả dây chung. Hãy cộng độ dài hai nửa dây.}
+\saithuong{{{6*k}}}{Đoạn $OH$ nằm trên đoạn nối tâm. Em cần tính nửa dây $AH$.}
+\loigiai{Tam giác $OAH$ vuông tại $H$, nên $AH=\sqrt{{{5*k}}^2-{{3*k}}^2}={{4*k}}$. Vậy $AB=2AH={{8*k}}$.}
+\end{exfb}
+
+\end{tram}

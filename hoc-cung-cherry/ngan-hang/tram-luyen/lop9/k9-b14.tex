@@ -1,0 +1,1465 @@
+% =====================================================================
+% Toán 9 · Chương V. Đường tròn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b14 · phan: hinh-hoc
+% =====================================================================
+\chude{Cung và dây của một đường tròn}
+
+\begin{tram}{So sánh đường kính và dây}
+\muctieu{Nhận biết dây cung, đường kính và so sánh độ dài của chúng.}
+\yccd{Nhận biết dây cung, đường kính và vận dụng tính chất đường kính là dây cung dài nhất.}
+\kinang{k9-b14:1}
+
+\mannho{Dây cung và đường kính trên hình}
+\begin{expl}
+\muc{1}
+Kéo mỗi đoạn thẳng vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\nhom{Đường kính}{$AB$ \sai{Đoạn thẳng này có hai đầu mút trên đường tròn và đi qua tâm.}}
+\nhom{Dây cung không qua tâm}{$CD$ \sai{Đoạn thẳng này không đi qua tâm.}}{$BD$ \sai{Đoạn thẳng này không đi qua tâm.}}
+\loigiai{$AB$ đi qua tâm. $CD$ và $BD$ có hai đầu mút trên đường tròn và không đi qua tâm.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Trong hình, đoạn thẳng nào là dây cung không đi qua tâm?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(O,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $CD$}{$OD$ \sai{Một dây cung phải có cả hai đầu mút trên đường tròn.}}
+\loigiai{$CD$ có hai đầu mút trên đường tròn và không đi qua tâm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(4, 5, 6, 7)
+Biết $AB={{2*r}}\,\text{cm}$ và $CD={{r+1}}\,\text{cm}$. Nối mỗi loại đoạn thẳng với độ dài tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{${{2*r}}\,\text{cm}$}{Đường kính}
+\pair{${{r+1}}\,\text{cm}$}{Dây cung không qua tâm}
+\loigiai{$AB$ đi qua tâm, còn $CD$ không đi qua tâm.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(3, 4, 5, 6)
+Biết $AB={{2*r}}\,\text{cm}$ và $BD={{r}}\,\text{cm}$. Điền độ dài đường kính. \dien{${{2*r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}
+\loigiai{$AB$ đi qua tâm và có hai đầu mút trên đường tròn nên là đường kính.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ r = chon(4, 5, 6, 8)
+Biết $AB={{2*r}}\,\text{cm}$, $CD={{r+2}}\,\text{cm}$ và $BD={{r}}\,\text{cm}$. Kéo mỗi độ dài vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\nhom{Đường kính}{${{2*r}}\,\text{cm}$}
+\nhom{Dây cung không qua tâm}{${{r+2}}\,\text{cm}$}{${{r}}\,\text{cm}$}
+\loigiai{$AB$ đi qua tâm. $CD$ và $BD$ là các dây cung không đi qua tâm.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(5, 6, 7, 8)
+Biết $AB={{2*r}}\,\text{cm}$ và $CD={{r+2}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Dây cung $CD$ dài ${{r+2}}\,\text{cm}$.}
+\dongsai{Đường kính dài ${{r+2}}\,\text{cm}$.}{Đường kính phải đi qua tâm.}
+\loigiai{$AB$ là đường kính nên đường kính dài ${{2*r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(4, 5, 7, 8)
+Biết $AB={{2*r}}\,\text{cm}$ và $CD={{r-1}}\,\text{cm}$. Dây cung không qua tâm dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{r-1}}}
+\saithuong{{{2*r}}}{Đoạn thẳng đi qua tâm là đường kính. Em nhìn đoạn còn lại.}
+\loigiai{$CD$ không đi qua tâm nên là dây cung cần tìm.}
+\end{exfb}
+
+\mannho{Dây cung dài nhất}
+\begin{ex}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Có thể vẽ dây cung dài ${{2*r+1}}\,\text{cm}$ không?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True Không thể}{Có thể \sai{Hãy so độ dài này với hai lần bán kính.}}
+\loigiai{Đường kính dài ${{2*r}}\,\text{cm}$, ngắn hơn độ dài đã cho.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Trong đường tròn tâm $O$, dây cung nào dài nhất?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $AB$}{$CD$ \sai{Dây cung dài nhất đi qua tâm.}}
+\loigiai{Đường kính là dây cung dài nhất. $AB$ đi qua tâm nên dài nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(3, 5, 6, 8)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Điền độ dài dây cung dài nhất. \dien{${{2*r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}
+\loigiai{Dây cung dài nhất là đường kính, bằng hai lần bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(4, 6, 7, 8)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Dây cung dài nhất có độ dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Nhân đôi bán kính để tính đường kính.}
+\loigiai{Đường kính dài ${{2*r}}\,\text{cm}$ và là dây cung dài nhất.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(4, 5, 6, 7)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Nối mỗi độ dài với nhận xét tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{${{2*r-1}}\,\text{cm}$}{Có thể là độ dài dây cung}
+\pair{${{2*r+1}}\,\text{cm}$}{Không thể là độ dài dây cung}
+\loigiai{Đường kính dài ${{2*r}}\,\text{cm}$. Một dây cung không thể dài hơn đường kính.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(4, 5, 6, 8)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Đường kính dài ${{2*r}}\,\text{cm}$.}
+\dongsai{Có dây cung dài ${{2*r+2}}\,\text{cm}$.}{Mọi dây cung đều có độ dài không vượt quá đường kính.}
+\loigiai{Đường kính dài ${{2*r}}\,\text{cm}$ nên không có dây cung dài ${{2*r+2}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(3, 4, 6, 7)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Nếu một dây cung dài ${{2*r}}\,\text{cm}$ thì dây cung đó có đi qua tâm không?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Một dây cung dài bằng hai lần bán kính phải là đường kính.}}
+\loigiai{Dây cung đã cho dài bằng đường kính nên đi qua tâm.}
+\end{ex}
+
+\mannho{So sánh độ dài dây cung với đường kính}
+\begin{exdien}
+\muc{2}
+Xem hình và điền dấu thích hợp. $CD$ \dien{$<$} $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{$=$}{$>$}
+\loigiai{$AB$ là đường kính, còn $CD$ không đi qua tâm nên $CD<AB$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Dây cung $AB$ đi qua tâm. So sánh $AB$ với ${{2*r}}\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $AB={{2*r}}\,\text{cm}$}{$AB<{{2*r}}\,\text{cm}$ \sai{Dây cung đi qua tâm có độ dài đúng bằng hai lần bán kính.}}
+\loigiai{$AB$ là đường kính nên dài ${{2*r}}\,\text{cm}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(4, 5, 6, 8)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Dây cung $CD$ không qua tâm. Điền dấu thích hợp. $CD$ \dien{$<$} ${{2*r}}\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(C,D,O)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{$=$}{$>$}
+\loigiai{Hai lần bán kính là độ dài đường kính. Dây cung $CD$ không đi qua tâm nên ngắn hơn đường kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(4, 5, 6, 7)
+Đường kính $AB$ dài ${{2*r}}\,\text{cm}$ và dây cung $CD$ dài ${{r-1}}\,\text{cm}$. Dây cung $CD$ ngắn hơn đường kính bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{r+1}}}
+\saithuong{{{r-1}}}{Lấy độ dài đường kính trừ độ dài dây cung.}
+\loigiai{Dây cung $CD$ ngắn hơn đường kính ${{2*r}}-{{r-1}}={{r+1}}$ xăng-ti-mét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(5, 6, 7, 8)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Nối mỗi đoạn thẳng với cách so sánh độ dài tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{$AB$}{Bằng ${{2*r}}\,\text{cm}$}
+\pair{$CD$}{Nhỏ hơn ${{2*r}}\,\text{cm}$}
+\loigiai{$AB$ là đường kính. $CD$ là dây cung không qua tâm nên ngắn hơn đường kính.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Chạm vào dòng sai về hình vẽ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-0.81,1.08){C}
+\tkzDefPoint(0.81,1.08){D}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D,O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above left](C)
+\tkzLabelPoints[above right](D)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Dây cung $CD$ ngắn hơn đường kính $AB$.}
+\dongsai{$CD$ dài ${{2*r}}\,\text{cm}$.}{Hai lần bán kính là độ dài đường kính. Dây cung không qua tâm có độ dài nhỏ hơn.}
+\loigiai{$CD$ ngắn hơn đường kính ${{2*r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(3, 4, 5, 7)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Trong hình, điền dấu thích hợp. $AB$ \dien{$>$} ${{r}}\,\text{cm}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{$=$}{$<$}
+\loigiai{$AB$ là đường kính nên dài gấp đôi bán kính.}
+\end{exdien}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính số đo cung nhờ góc ở tâm}
+\muctieu{Nhận biết góc ở tâm và dùng góc đó để tính số đo cung nhỏ, cung lớn.}
+\yccd{Nhận biết góc ở tâm, cung bị chắn và tính số đo cung.}
+\kinang{k9-b14:2}
+
+\mannho{Nhận biết góc ở tâm trên hình}
+\begin{ex}
+\muc{1}
+Góc nào trong hình có đỉnh tại tâm đường tròn?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $\widehat{AOB}$}{$\widehat{OAB}$ \sai{Đọc chữ đứng giữa để xác định đỉnh của góc.}}
+\loigiai{Góc $AOB$ có đỉnh $O$ là tâm đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền tên đỉnh của góc ở tâm được đánh dấu. \dien{$O$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{$A$}{$B$}
+\loigiai{Đỉnh của góc được đánh dấu là tâm $O$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(40, 50, 80, 100)
+Biết $\widehat{AOB}={{a}}^\circ$ và $\widehat{OAB}={{(180-a)/2}}^\circ$. Góc ở tâm có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{(180-a)/2}}^\circ$ \sai{Góc ở tâm có đỉnh tại $O$. Em đọc số đo của góc có chữ $O$ đứng giữa.}}
+\loigiai{Góc ở tâm $AOB$ có số đo ${{a}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(40, 50, 80, 100)
+Biết $\widehat{AOB}={{a}}^\circ$ và $\widehat{OAB}={{(180-a)/2}}^\circ$. Nối mỗi loại góc với góc tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{Góc ở tâm}{$\widehat{AOB}={{a}}^\circ$}
+\pair{Góc có đỉnh trên đường tròn}{$\widehat{OAB}={{(180-a)/2}}^\circ$}
+\loigiai{Góc $AOB$ có đỉnh $O$, góc $OAB$ có đỉnh $A$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(40, 50, 80, 100)
+Biết $\widehat{AOB}={{a}}^\circ$ và $\widehat{ABO}={{(180-a)/2}}^\circ$. Điền số đo góc ở tâm. \dien{${{a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{(180-a)/2}}^\circ$}
+\loigiai{Góc ở tâm có đỉnh $O$ nên là góc $AOB$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(40, 50, 80, 100)
+Biết $\widehat{AOB}={{a}}^\circ$. Chạm vào dòng sai về góc $AOB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Góc $AOB$ có số đo ${{a}}^\circ$.}
+\dongsai{Góc $AOB$ có đỉnh $A$.}{Chữ ở giữa tên góc cho biết đỉnh của góc.}
+\loigiai{Góc $AOB$ có đỉnh $O$ nên là góc ở tâm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(50, 60, 70, 80)
+Biết $\widehat{AOB}={{a}}^\circ$ và $\widehat{OAB}={{(180-a)/2}}^\circ$. Góc ở tâm trong hình có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{(180-a)/2}}}{Chọn số đo của góc có đỉnh ở tâm.}
+\loigiai{Góc có đỉnh tại tâm là góc $AOB$ nên có số đo ${{a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính số đo cung nhỏ}
+\begin{ex}
+\muc{1}
+Cung được tô đậm trong hình là cung bị chắn bởi góc nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $\widehat{AOB}$}{$\widehat{OAB}$ \sai{Hãy nhìn hai bán kính đi qua hai mút của cung.}}
+\loigiai{Cung nhỏ $AB$ nằm trong góc $AOB$, giữa hai bán kính $OA$ và $OB$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(40, 50, 60, 70)
+Biết $\widehat{AOB}={{a}}^\circ$. Cung nhỏ $AB$ có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó.}
+\loigiai{Góc ở tâm $AOB$ chắn cung nhỏ $AB$ nên cung này có số đo ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(60, 80, 100, 120)
+Biết $\widehat{AOB}={{a}}^\circ$. Điền số đo cung nhỏ $AB$. \dien{${{a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{a/2}}^\circ$}{${{360-a}}^\circ$}
+\loigiai{Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(30, 50, 70, 90)
+Cung nhỏ $AB$ có số đo ${{a}}^\circ$. Số đo góc $AOB$ là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{a/2}}^\circ$ \sai{Số đo góc ở tâm bằng số đo cung nhỏ bị chắn.}}
+\loigiai{Góc $AOB$ chắn cung nhỏ $AB$ nên có số đo ${{a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Hai bán kính $OA$ và $OB$ vuông góc với nhau. Cung nhỏ $AB$ có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,1.35){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkRightAngle[size=.2](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{90}
+\saithuong{45}{Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó.}
+\loigiai{Góc ở tâm $AOB$ là góc vuông nên cung nhỏ $AB$ có số đo $90^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(40, 60, 80, 100)
+Biết $\widehat{AOB}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Góc $AOB$ chắn cung nhỏ $AB$.}
+\dongsai{Số đo cung nhỏ $AB$ là ${{a/2}}^\circ$.}{Khi tính số đo cung nhỏ từ góc ở tâm, em giữ nguyên số đo góc.}
+\loigiai{Số đo cung nhỏ $AB$ bằng ${{a}}^\circ$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(40, 50, 70, 80)
+Biết $\widehat{AOB}={{a}}^\circ$ và $\widehat{AOC}={{180-a}}^\circ$. Nối mỗi cung nhỏ với số đo tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(B,C)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzDrawArc[very thick](O,C)(A)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[above left](O)
+\end{tikzpicture}
+\pair{Cung nhỏ $AB$}{${{a}}^\circ$}
+\pair{Cung nhỏ $AC$}{${{180-a}}^\circ$}
+\loigiai{Góc $AOB$ chắn cung nhỏ $AB$. Góc $AOC$ chắn cung nhỏ $AC$.}
+\end{exmatch}
+
+\mannho{Tính số đo cung lớn}
+\begin{ex}
+\muc{2}
+Cung lớn $AB$ trong hình đi qua điểm nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $C$}{$O$ \sai{Mọi điểm trên cung đều nằm trên đường tròn.}}
+\loigiai{Đi từ $A$ đến $B$ theo cung lớn sẽ qua $C$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(50, 60, 70, 80)
+Biết $\widehat{AOB}={{a}}^\circ$. Cung lớn $AB$ có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{360-a}}}
+\saithuong{{{a}}}{Lấy số đo cả đường tròn trừ số đo cung nhỏ có cùng hai mút.}
+\loigiai{Cung nhỏ $AB$ có số đo ${{a}}^\circ$ nên số đo cung lớn là $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(60, 80, 100, 120)
+Cung nhỏ $AB$ có số đo ${{a}}^\circ$. Điền số đo cung lớn $AB$. \dien{${{360-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{180-a}}^\circ$}
+\loigiai{Số đo cung lớn là $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(40, 50, 60, 70)
+Cung nhỏ $AB$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Hai cung $AB$ ghép lại thành cả đường tròn.}
+\dongsai{Số đo cung lớn $AB$ được tính bằng $180^\circ-{{a}}^\circ$.}{Cả đường tròn ứng với một vòng đầy đủ.}
+\loigiai{Số đo cung lớn $AB$ là $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(70, 80, 100, 110)
+Biết $\widehat{AOB}={{a}}^\circ$. Nối mỗi cung với số đo tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{Cung nhỏ $AB$}{${{a}}^\circ$}
+\pair{Cung lớn $AB$}{${{360-a}}^\circ$}
+\loigiai{Cung nhỏ $AB$ có số đo ${{a}}^\circ$. Cung lớn $AB$ có số đo $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Biết $OA$ vuông góc với $OB$. Cung lớn $AB$ có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,1.35){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkRightAngle[size=.2](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{270}
+\saithuong{90}{Lấy số đo cả đường tròn trừ số đo cung nhỏ có cùng hai mút.}
+\loigiai{Cung nhỏ $AB$ có số đo $90^\circ$ nên cung lớn có số đo $360^\circ-90^\circ=270^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(100, 110, 120, 130)
+Biết $\widehat{AOB}={{a}}^\circ$. Tính số đo cung lớn $ACB$ theo đơn vị độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-0.57053465,1.22351551){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{360-a}}}
+\saithuong{{{180-a}}}{Lấy số đo cả đường tròn trừ số đo cung nhỏ có cùng hai mút.}
+\loigiai{Cung lớn $ACB$ có số đo $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tìm dòng sai về số đo cung}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai về hai cung có hai mút $A$ và $B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Cung nhỏ $AB$ là cung bị chắn bởi góc $AOB$.}
+\dongsai{Cung lớn $AB$ có cùng số đo với góc $AOB$.}{Góc ở tâm trong hình chỉ cho số đo của cung nhỏ.}
+\loigiai{Lấy số đo cả đường tròn trừ số đo góc $AOB$ để tính số đo cung lớn.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(50, 60, 70, 80)
+Biết $\widehat{AOB}={{a}}^\circ$. Phát biểu nào tính đúng số đo cung lớn $AB$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True Cung lớn có số đo ${{360-a}}^\circ$.}{Cung lớn có số đo ${{a}}^\circ$. \sai{Số đo góc ở tâm là số đo của cung nhỏ.}}
+\loigiai{Số đo cung lớn là $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(60, 80, 100, 120)
+Biết $\widehat{AOB}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Cung nhỏ $AB$ có số đo ${{a}}^\circ$.}
+\dongsai{Cung lớn $AB$ cũng có số đo ${{a}}^\circ$.}{Hai cung có cùng hai mút ghép lại thành cả đường tròn.}
+\loigiai{Số đo cung lớn là $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(40, 50, 60, 70)
+Cung nhỏ $AB$ có số đo ${{a}}^\circ$. Bạn An tính số đo cung lớn bằng $180^\circ-{{a}}^\circ$. Thay số bị trừ bằng thẻ đúng. \dien{$360^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{$180^\circ$}{${{a}}^\circ$}
+\loigiai{Cung lớn và cung nhỏ có cùng hai mút ghép thành cả đường tròn, có số đo $360^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(40, 50, 70, 80)
+Biết $\widehat{AOB}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Cung nhỏ $AB$ nằm bên trong góc $AOB$.}
+\dongsai{Phải chia ${{a}}^\circ$ cho $2$ để tính số đo cung nhỏ $AB$.}{Với góc ở tâm, số đo cung nhỏ bằng số đo góc chắn cung đó.}
+\loigiai{Cung nhỏ $AB$ có số đo ${{a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(80, 100, 110, 130)
+Biết $\widehat{AOB}={{a}}^\circ$. Bạn Hà ghi số đo cung lớn $AB$ bằng ${{a}}^\circ$. Điền số đo đúng theo đơn vị độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-0.34940571,1.30399987){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{360-a}}}
+\saithuong{{{a}}}{Lấy số đo cả đường tròn trừ số đo cung nhỏ có cùng hai mút.}
+\loigiai{Số đo cung lớn là $360^\circ-{{a}}^\circ={{360-a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(70, 80, 100, 110)
+Cung nhỏ $AB$ có số đo ${{a}}^\circ$. Nối mỗi phép tính sai với cách sửa đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{$180^\circ-{{a}}^\circ$ để tính số đo cung lớn}{$360^\circ-{{a}}^\circ$}
+\pair{$\dfrac{{{a}}^\circ}{2}$ để tính số đo góc $AOB$}{${{a}}^\circ$}
+\loigiai{Số đo cung lớn bằng $360^\circ$ trừ số đo cung nhỏ. Góc ở tâm có cùng số đo với cung nhỏ bị chắn.}
+\end{exmatch}
+
+\mannho{Tính góc giữa hai kim đồng hồ}
+\begin{exfb}
+\muc{2}
+Lúc 3 giờ, góc nhỏ giữa hai kim đồng hồ bằng bao nhiêu độ? Hai vạch giờ liền nhau cách nhau một góc $30^\circ$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\tkzDefPoint(0.83,0){H}
+\draw[very thick,->] (O) -- (H);
+\tkzMarkRightAngle[size=.19](H,O,M)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\shortans{90}
+\saithuong{30}{Đếm số khoảng giữa hai kim, rồi nhân với số đo của mỗi khoảng.}
+\loigiai{Có $3$ khoảng giờ giữa hai kim nên góc cần tìm bằng $3\cdot30^\circ=90^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Lúc 2 giờ, góc nhỏ giữa hai kim đồng hồ có hai khoảng giờ. Mỗi khoảng bằng $30^\circ$. Điền số đo góc. \dien{$60^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\draw[very thick,->] (O) -- (0.71880109,0.415);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\thenhieu{$30^\circ$}{$120^\circ$}
+\loigiai{Góc cần tìm bằng $2\cdot30^\circ=60^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(2, 3, 4, 5)
+Lúc {{h}} giờ đúng, góc nhỏ giữa hai kim đồng hồ bằng bao nhiêu độ? Mỗi khoảng giờ bằng $30^\circ$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\shortans{{{30*h}}}
+\saithuong{{{360-30*h}}}{Đi theo phía có ít khoảng giờ hơn.}
+\loigiai{Góc nhỏ hơn gồm ${{h}}$ khoảng giờ nên có số đo ${{30*h}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ h = chon(2, 3, 4, 5)
+Lúc {{12-h}} giờ đúng, góc nhỏ giữa hai kim đồng hồ gồm {{h}} khoảng giờ. Mỗi khoảng bằng $30^\circ$. Góc đó có số đo bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\choice{\True ${{30*h}}^\circ$}{${{360-30*h}}^\circ$ \sai{Chỉ đếm các khoảng giờ phía tạo thành góc nhỏ.}}
+\loigiai{Nhân ${{h}}$ với $30^\circ$, được ${{30*h}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ h = chon(1, 2, 3, 4)
+Mỗi khoảng giờ bằng $30^\circ$. Nối số khoảng giờ giữa hai kim với số đo góc tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\pair{${{h}}$ khoảng giờ}{${{30*h}}^\circ$}
+\pair{${{h+1}}$ khoảng giờ}{${{30*(h+1)}}^\circ$}
+\loigiai{Nhân số khoảng giờ giữa hai kim với $30^\circ$ để tính số đo góc.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(3, 4, 5)
+Lúc {{h}} giờ đúng, mỗi khoảng giờ bằng $30^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\dong{Phía tạo thành góc nhỏ có {{h}} khoảng giờ.}
+\dongsai{Số đo góc nhỏ là ${{360-30*h}}^\circ$.}{Số đo góc nhỏ được tính bằng số khoảng giờ phía ngắn hơn nhân với số đo một khoảng.}
+\loigiai{Góc nhỏ hơn có số đo ${{30*h}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(1, 2, 3, 4, 5)
+Lúc {{12-h}} giờ đúng, góc nhỏ giữa hai kim đồng hồ bằng bao nhiêu độ? Mỗi khoảng giờ bằng $30^\circ$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\shortans{{{30*h}}}
+\saithuong{{{360-30*h}}}{Từ kim giờ đến kim phút, hãy đếm các khoảng theo phía ngắn hơn.}
+\loigiai{Từ kim giờ đến vạch $12$ theo phía ngắn hơn có ${{h}}$ khoảng giờ. Góc có số đo ${{30*h}}^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k9-b14:1}
+%@ r = chon(4, 5, 6, 7)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Độ dài nào có thể là độ dài một dây cung?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True ${{2*r-1}}\,\text{cm}$}{${{2*r+1}}\,\text{cm}$ \sai{Đường kính là dây cung dài nhất.}}
+\loigiai{Đường kính dài ${{2*r}}\,\text{cm}$. Dây cung có thể dài ${{2*r-1}}\,\text{cm}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b14:2}
+%@ a = chon(50, 70, 100, 120)
+Biết $\widehat{AOB}={{a}}^\circ$. Tính số đo cung nhỏ $AB$ theo đơn vị độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,A)(B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó.}
+\loigiai{Số đo cung nhỏ $AB$ là ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b14:1}
+%@ r = chon(4, 5, 7, 8)
+Đường tròn có bán kính ${{r}}\,\text{cm}$. Trong hình, điền độ dài dây cung $AB$. \dien{${{2*r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}
+\loigiai{Dây cung $AB$ đi qua tâm nên là đường kính, có độ dài gấp đôi bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b14:2}
+Một vòng quay có tâm $O$ và hai nan $OA$, $OB$ vuông góc. Cung lớn $AB$ trên vành có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,1.35){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawArc[very thick](O,B)(A)
+\tkzMarkRightAngle[size=.2](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{270}
+\saithuong{90}{Lấy số đo cả đường tròn trừ số đo cung nhỏ có cùng hai mút.}
+\loigiai{Cung nhỏ $AB$ có số đo $90^\circ$ nên cung lớn có số đo $360^\circ-90^\circ=270^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b14:1}
+%@ r = chon(3, 4, 5, 6)
+Một tấm lót cốc hình tròn có đường kính $AB$ dài ${{2*r}}\,\text{cm}$. Tính độ dài bán kính theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Chia độ dài đường kính cho hai.}
+\loigiai{Bán kính bằng nửa đường kính nên dài ${{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b14:2}
+%@ a = chon(50, 70, 100, 120)
+Cung lớn $AB$ có số đo ${{360-a}}^\circ$. Điền số đo góc ở tâm $AOB$. \dien{${{a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0.77432819,1.10585526){B}
+\tkzDefPoint(-0.77432819,-1.10585526){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.42](A,O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{360-a}}^\circ$}
+\loigiai{Góc $AOB$ chắn cung nhỏ $AB$. Số đo của góc là $360^\circ-{{360-a}}^\circ={{a}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{3}
+\kn{k9-b14:1}
+%@ r = chon(4, 5, 6, 7)
+Một chiếc đĩa tròn có bán kính ${{r}}\,\text{cm}$. Chạm vào dòng sai khi chọn độ dài đoạn thẳng nối hai điểm trên vành đĩa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Đoạn thẳng dài nhất nối hai điểm trên vành đĩa dài ${{2*r}}\,\text{cm}$.}
+\dongsai{Có thể nối hai điểm trên vành đĩa bằng một đoạn thẳng dài ${{2*r+2}}\,\text{cm}$.}{Mọi dây cung đều có độ dài không vượt quá hai lần bán kính.}
+\loigiai{Đường kính dài ${{2*r}}\,\text{cm}$, nên dây cung không thể dài ${{2*r+2}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{3}
+\kn{k9-b14:2}
+Lúc 6 giờ đúng, hai kim đồng hồ tạo thành góc bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){M}
+\tkzDrawCircle(O,M)
+\foreach \a in {0,30,...,330} {\draw[rotate=\a] (1.23,0) -- (1.35,0);}
+\draw[very thick,->] (O) -- (0,1.13);
+\draw[very thick,->] (O) -- (0,-0.83);
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node[above] at (M) {$12$};
+\end{tikzpicture}
+\choice{\True $180^\circ$}{$90^\circ$ \sai{Hai kim chỉ theo hai tia đối nhau.}}
+\loigiai{Hai kim tạo thành một góc bẹt, có số đo $180^\circ$.}
+\end{ex}
+
+\end{tram}

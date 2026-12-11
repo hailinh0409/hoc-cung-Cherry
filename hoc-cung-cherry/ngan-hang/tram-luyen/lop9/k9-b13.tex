@@ -1,0 +1,922 @@
+% =====================================================================
+% Toán 9 · Chương V. Đường tròn · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b13 · phan: hinh-hoc
+% =====================================================================
+\chude{Mở đầu về đường tròn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Xét vị trí điểm và đường tròn}
+\muctieu{Đọc kí hiệu đường tròn, xác định vị trí của điểm và tính bán kính hoặc đường kính.}
+\yccd{Nhận biết tâm, bán kính, đường kính và vị trí của một điểm đối với đường tròn.}
+\kinang{k9-b13:1}
+
+\mannho{Đọc kí hiệu (O; R)}
+\begin{ex}
+\muc{1}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn $(O;{{r}}\,\text{cm})$ có bán kính bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\choice{\True ${{r}}\,\text{cm}$}{${{2*r}}\,\text{cm}$ \sai{Số ghi sau dấu chấm phẩy chỉ bán kính. Em chưa cần nhân đôi số đó.}}
+\loigiai{Trong kí hiệu $(O;{{r}}\,\text{cm})$, $O$ là tâm và ${{r}}\,\text{cm}$ là bán kính.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Trong kí hiệu $(O;4\,\text{cm})$, chữ $O$ chỉ gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\choice{\True Tâm của đường tròn}{Một điểm nằm trên đường tròn \sai{Chữ đứng trước dấu chấm phẩy cho biết tên tâm.}}
+\loigiai{Đường tròn $(O;4\,\text{cm})$ có tâm $O$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(4, 5, 7, 8)
+Điền độ dài bán kính $OA$ của đường tròn $(O;{{r}}\,\text{cm})$. \dien{${{r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\thenhieu{${{2*r}}\,\text{cm}$}
+\loigiai{Số ghi sau dấu chấm phẩy là bán kính, nên $OA={{r}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(2, 3, 5, 6)
+Đường tròn $(O;{{r}}\,\text{cm})$ đi qua $A$. Đoạn thẳng $OA$ dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Khoảng cách từ tâm đến một điểm trên đường tròn bằng bán kính.}
+\loigiai{$OA$ là bán kính nên $OA={{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(3, 4, 6, 7)
+Nối từng phần của kí hiệu $(O;{{r}}\,\text{cm})$ với ý nghĩa tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\pair{$O$}{Tâm}
+\pair{${{r}}\,\text{cm}$}{Bán kính}
+\loigiai{Kí hiệu đường tròn ghi tên tâm trước, độ dài bán kính sau dấu chấm phẩy.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(2, 3, 4, 5)
+Nam đọc kí hiệu $(O;{{r}}\,\text{cm})$. Chạm vào dòng bạn đọc sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\dong{Tâm của đường tròn là $O$.}
+\dongsai{Đường kính dài ${{r}}\,\text{cm}$.}{Số ghi sau dấu chấm phẩy chỉ bán kính.}
+\loigiai{Bán kính là ${{r}}\,\text{cm}$, nên đường kính dài ${{2*r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn tâm $O$ có bán kính ${{r}}\,\text{cm}$. Chọn kí hiệu đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\choice{\True $(O;{{r}}\,\text{cm})$}{$(O;{{2*r}}\,\text{cm})$ \sai{Sau dấu chấm phẩy phải ghi bán kính.}}
+\loigiai{Viết tâm trước và bán kính sau, ta được $(O;{{r}}\,\text{cm})$.}
+\end{ex}
+
+\mannho{So sánh OM với bán kính}
+\begin{ex}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn tâm $O$ có bán kính ${{r}}\,\text{cm}$. Biết $OM={{r-1}}\,\text{cm}$. Điểm $M$ ở đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(.72,.24){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True Nằm trong đường tròn}{Nằm trên đường tròn \sai{Điểm nằm trên đường tròn cách tâm đúng một bán kính.}}{Nằm ngoài đường tròn \sai{Khoảng cách đến tâm nhỏ hơn bán kính.}}
+\loigiai{Vì $OM<R$ nên $M$ nằm trong đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(3, 4, 6, 7)
+Biết $OM={{r}}\,\text{cm}$. Điền vị trí của điểm $M$. Điểm $M$ nằm \dien{trên} đường tròn $(O;{{r}}\,\text{cm})$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(1.35,0){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{trong}{ngoài}
+\loigiai{Khoảng cách từ $M$ đến tâm $O$ bằng bán kính, nên $M$ nằm trên đường tròn.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(3, 4, 5, 7)
+Đường tròn tâm $O$ có bán kính ${{r}}\,\text{cm}$. Biết $OM={{r+2}}\,\text{cm}$. Điểm $M$ ở đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(1.78,.24){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True Nằm ngoài đường tròn}{Nằm trong đường tròn \sai{Điểm nằm trong đường tròn cách tâm một khoảng nhỏ hơn bán kính.}}{Nằm trên đường tròn \sai{Khoảng cách đến tâm lớn hơn bán kính.}}
+\loigiai{Vì $OM>R$ nên $M$ nằm ngoài đường tròn.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Đường tròn tâm $O$ có bán kính ${{r}}\,\text{cm}$. Kéo mỗi điểm vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-.63,.38){A}
+\tkzDefPoint(0,1.35){B}
+\tkzDefPoint(1.73,.33){C}
+\tkzDrawCircle(O,B)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above](B,C)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\nhom{Nằm trong}{$A$, $OA={{r-1}}\,\text{cm}$ \sai{Khoảng cách từ điểm này đến tâm nhỏ hơn bán kính.}}
+\nhom{Nằm trên}{$B$, $OB={{r}}\,\text{cm}$ \sai{Khoảng cách từ điểm này đến tâm bằng bán kính.}}
+\nhom{Nằm ngoài}{$C$, $OC={{r+1}}\,\text{cm}$ \sai{Khoảng cách từ điểm này đến tâm lớn hơn bán kính.}}
+\loigiai{$OA<R$, $OB=R$ và $OC>R$, nên $A$ nằm trong, $B$ nằm trên, $C$ nằm ngoài đường tròn.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(4, 5, 6, 7)
+Điểm $M$ nằm trên đường tròn $(O;{{r}}\,\text{cm})$. Tính $OM$ theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(1.35,0){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Đoạn thẳng $OM$ nối tâm với một điểm trên đường tròn.}
+\loigiai{$OM$ bằng bán kính, nên $OM={{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Cho đường tròn $(O;{{r}}\,\text{cm})$ và $OM={{r-2}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(.72,.24){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\dong{$OM<R$.}
+\dongsai{Điểm $M$ nằm ngoài đường tròn.}{So sánh khoảng cách $OM$ với bán kính để xác định vị trí của $M$.}
+\loigiai{$OM<R$ nên $M$ nằm trong đường tròn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Điểm $M$ nằm ngoài đường tròn tâm $O$, bán kính $R$. Điền dấu thích hợp vào $OM$ \dien{$>$} $R$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(1.78,.24){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{Điểm nằm ngoài đường tròn cách tâm một khoảng lớn hơn bán kính.}
+\end{exdien}
+
+\mannho{Đường kính, bán kính}
+\begin{ex}
+\muc{2}
+Đoạn thẳng nào trên hình là một đường kính của đường tròn tâm $O$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\choice{\True $AB$}{$OA$ \sai{Đoạn thẳng nối tâm với một điểm trên đường tròn là bán kính.}}
+\loigiai{$AB$ đi qua tâm và có hai đầu mút trên đường tròn.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(3, 4, 5, 7)
+Đường kính $AB$ dài ${{2*r}}\,\text{cm}$. Tính bán kính $OA$ theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Em đã giữ nguyên độ dài đường kính. Hãy chia độ dài đó cho hai.}
+\loigiai{$OA={{2*r}}:2={{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(3, 4, 6, 8)
+Biết bán kính $OA={{r}}\,\text{cm}$. Đường kính $AB$ dài \dien{${{2*r}}\,\text{cm}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}
+\loigiai{$AB=2\cdot OA={{2*r}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(2, 3, 4, 5)
+Biết đường kính $AB={{2*r}}\,\text{cm}$. Nối mỗi đoạn thẳng với độ dài của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\pair{$AB$}{${{2*r}}\,\text{cm}$}
+\pair{$OB$}{${{r}}\,\text{cm}$}
+\loigiai{$AB$ là đường kính và $OB$ bằng một nửa $AB$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3, 4, 5, 6)
+Biết $OB={{r}}\,\text{cm}$. Mai nhận xét về hình vẽ. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\dong{$OB$ là một bán kính.}
+\dongsai{$AB$ dài bằng $OB$.}{Đường kính dài gấp đôi bán kính.}
+\loigiai{Đường kính $AB$ dài ${{2*r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Điền từ thích hợp. Độ dài bán kính bằng \dien{một nửa} độ dài đường kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\thenhieu{gấp đôi}
+\loigiai{Đường kính dài gấp đôi bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(5, 6, 7, 8)
+Mặt một bánh xe đồ chơi hình tròn có đường kính ${{2*r}}\,\text{cm}$. Tính bán kính theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Đề bài cho độ dài đường kính. Hãy lấy một nửa độ dài đó.}
+\loigiai{Bán kính là ${{2*r}}:2={{r}}\,\text{cm}$.}
+\end{exfb}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Chỉ ra tâm, trục đối xứng}
+\muctieu{Xác định tâm đối xứng và nhận biết các trục đối xứng của đường tròn.}
+\yccd{Nhận biết đường tròn có một tâm đối xứng và vô số trục đối xứng.}
+\kinang{k9-b13:2}
+
+\mannho{Tâm đối xứng}
+\begin{ex}
+\muc{1}
+Trên hình, điểm nào đối xứng với $A$ qua tâm $O$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(0,1.35){C}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $B$}{$O$ \sai{Tâm là trung điểm của đoạn thẳng nối hai điểm đối xứng.}}{$C$ \sai{Điểm đối xứng với $A$ phải nằm trên đường thẳng $AO$.}}
+\loigiai{$O$ là trung điểm của $AB$ nên $B$ đối xứng với $A$ qua $O$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3, 4, 5, 6)
+Biết $B$ đối xứng với $A$ qua tâm $O$ và $OA={{r}}\,\text{cm}$. Tính $OB$ theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Hai điểm đối xứng qua tâm cách tâm những khoảng bằng nhau.}
+\loigiai{$OB=OA={{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(2, 3, 4, 5)
+Hai điểm $A$ và $B$ đối xứng qua tâm $O$. Biết $OA={{r}}\,\text{cm}$. Điền độ dài $AB$. \dien{${{2*r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}
+\loigiai{$O$ là trung điểm của $AB$, nên $AB=2\cdot OA={{2*r}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Trên hình, nối mỗi điểm với điểm đối xứng của nó qua tâm $O$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(0,1.35){C}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{$A$}{$B$}
+\pair{$O$}{$O$}
+\loigiai{$A$ đối xứng với $B$ qua $O$. Tâm $O$ đối xứng với chính nó.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(3, 4, 5, 7)
+Biết $A$ và $B$ đối xứng qua tâm $O$, $OA={{r}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\dong{$O$ là trung điểm của $AB$.}
+\dongsai{$OB={{2*r}}\,\text{cm}$.}{Độ dài $OB$ bằng độ dài $OA$ vì $O$ là trung điểm của $AB$.}
+\loigiai{$OB=OA={{r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Điểm $A$ nằm trên đường tròn tâm $O$. Điểm đối xứng với $A$ qua $O$ nằm \dien{trên} đường tròn.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(0,1.35){C}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{trong}{ngoài}
+\loigiai{Điểm đối xứng với $A$ qua $O$ cách $O$ một khoảng đúng bằng bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3, 4, 6, 7)
+Hai điểm $A$ và $B$ đối xứng qua tâm $O$. Biết $AB={{2*r}}\,\text{cm}$. Tính $AO$ theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{$O$ là trung điểm của $AB$. Hãy lấy một nửa độ dài $AB$.}
+\loigiai{$AO={{2*r}}:2={{r}}\,\text{cm}$.}
+\end{exfb}
+
+\mannho{Trục đối xứng}
+\begin{ex}
+\muc{2}
+Trên hình, đường thẳng nào là trục đối xứng của đường tròn tâm $O$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};
+\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};
+\end{tikzpicture}
+\choice{\True Đường thẳng $d$}{Đường thẳng $m$ \sai{Đường thẳng cắt đường tròn chưa chắc đi qua tâm.}}
+\loigiai{Đường thẳng $d$ đi qua tâm $O$ nên là trục đối xứng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1, 2, 3, 4)
+Đường thẳng $m$ cách tâm $O$ một khoảng ${{a}}\,\text{cm}$. Điền nhận xét đúng. Đường thẳng $m$ \dien{không là trục đối xứng} của đường tròn tâm $O$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};
+\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};
+\end{tikzpicture}
+\thenhieu{là trục đối xứng}
+\loigiai{Khoảng cách từ tâm $O$ đến $m$ khác không, nên $m$ không đi qua tâm.}
+\end{exdien}
+
+\begin{exld}
+\muc{2}
+Phân loại các phát biểu về một đường tròn bất kì.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};
+\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};
+\end{tikzpicture}
+\luon{Đường thẳng qua tâm là trục đối xứng.}
+\cokhi{Đường thẳng cắt đường tròn tại hai điểm là trục đối xứng. \sai{Chỉ đường thẳng cắt đường tròn và đi qua tâm mới là trục đối xứng.}}
+\khong{Đường thẳng không qua tâm là trục đối xứng.}
+\loigiai{Các trục đối xứng chính là những đường thẳng đi qua tâm.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2, 3, 4)
+Hai điểm $A$ và $B$ đối xứng qua trục $d$ của đường tròn. Điểm $A$ cách $d$ một khoảng ${{a}}\,\text{cm}$. Điểm $B$ cách $d$ bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){X}
+\tkzDefPoint(-1.08,.81){A}
+\tkzDefPoint(1.08,.81){B}
+\tkzDefPoint(0,.81){H}
+\tkzDrawCircle(O,X)
+\draw[<->] (0,-1.56) -- (0,1.56) node[above] {$d$};
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.16](B,H,O)
+\tkzMarkSegments[mark=|](A,H H,B)
+\tkzDrawPoints(A,B,H,O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](H,B)
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Em đã tính khoảng cách giữa hai điểm đối xứng. Mỗi điểm cách trục một khoảng bằng nhau.}
+\loigiai{Hai điểm đối xứng qua một đường thẳng có cùng khoảng cách đến đường thẳng đó.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(1, 2, 3, 4)
+Đường thẳng $d$ đi qua $O$, còn $m$ cách $O$ một khoảng ${{a}}\,\text{cm}$. Nối mỗi đường thẳng với nhận xét đúng về đường tròn tâm $O$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};
+\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};
+\end{tikzpicture}
+\pair{$d$}{Là trục đối xứng}
+\pair{$m$}{Không là trục đối xứng}
+\loigiai{Trong hai đường thẳng, chỉ $d$ đi qua tâm $O$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2, 3, 4)
+Biết đường thẳng $d$ đi qua $O$ và $m$ cách $O$ một khoảng ${{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};
+\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};
+\end{tikzpicture}
+\dong{$d$ là trục đối xứng của đường tròn tâm $O$.}
+\dongsai{$m$ cũng là trục đối xứng của đường tròn tâm $O$.}{Muốn là trục đối xứng, đường thẳng phải đi qua tâm.}
+\loigiai{$m$ cách $O$ một khoảng khác không, nên không là trục đối xứng.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Điền điểm đối xứng với $B$ qua trục $d$ trên hình. \dien{$A$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){X}
+\tkzDefPoint(-1.08,.81){A}
+\tkzDefPoint(1.08,.81){B}
+\tkzDefPoint(0,.81){H}
+\tkzDrawCircle(O,X)
+\draw[<->] (0,-1.56) -- (0,1.56) node[above] {$d$};
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.16](B,H,O)
+\tkzMarkSegments[mark=|](A,H H,B)
+\tkzDrawPoints(A,B,H,O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](H,B)
+\tkzLabelPoints[below right](O)
+\end{tikzpicture}
+\thenhieu{$H$}{$O$}
+\loigiai{Đường thẳng $d$ vuông góc với $AB$ tại trung điểm $H$ của $AB$.}
+\end{exdien}
+
+\mannho{Số trục đối xứng}
+\begin{ex}
+\muc{2}
+Đường tròn có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\draw[<->] (-1.55,0) -- (1.55,0);
+\draw[<->] (0,-1.55) -- (0,1.55);
+\draw[<->] (-1.10,-1.10) -- (1.10,1.10);
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\end{tikzpicture}
+\choice{\True Vô số}{Chỉ một \sai{Qua tâm có thể vẽ nhiều đường thẳng theo các hướng khác nhau.}}{Chỉ hai \sai{Ngoài hai đường vuông góc qua tâm, còn có thể vẽ thêm các đường nghiêng qua tâm.}}
+\loigiai{Có vô số đường thẳng đi qua tâm và mỗi đường đều là một trục đối xứng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3, 4, 5, 6)
+Vẽ ${{n}}$ đường thẳng khác nhau qua tâm $O$. Trong các đường vừa vẽ, có bao nhiêu trục đối xứng của đường tròn tâm $O$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\shortans{{{n}}}
+\saithuong{2}{Mỗi đường thẳng qua tâm đều là một trục đối xứng, kể cả đường nghiêng.}
+\loigiai{Cả ${{n}}$ đường vừa vẽ đều đi qua tâm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(3, 4, 5, 6)
+Đã vẽ ${{n}}$ trục đối xứng của một đường tròn. Điền nhận xét đúng. Ta \dien{có thể} vẽ thêm một trục khác.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\thenhieu{không thể}
+\loigiai{Luôn có thể chọn một đường thẳng khác đi qua tâm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(3, 4, 5, 6)
+Trong ${{n+1}}$ đường thẳng đã vẽ, chỉ ${{n}}$ đường đi qua tâm. Có bao nhiêu đường đã vẽ là trục đối xứng của đường tròn?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\choice{\True ${{n}}$}{${{n+1}}$ \sai{Chỉ đếm những đường thẳng đi qua tâm.}}{$1$ \sai{Mỗi đường thẳng đi qua tâm đều được tính.}}
+\loigiai{Có ${{n}}$ đường thẳng đi qua tâm, nên có ${{n}}$ trục đối xứng trong các đường đã vẽ.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đối tượng với số lượng của nó trong một đường tròn.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\draw[<->] (-1.55,0) -- (1.55,0);
+\draw[<->] (0,-1.55) -- (0,1.55);
+\draw[<->] (-1.10,-1.10) -- (1.10,1.10);
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\end{tikzpicture}
+\pair{Tâm đối xứng}{Một}
+\pair{Trục đối xứng}{Vô số}
+\loigiai{Đường tròn có một tâm đối xứng và có vô số đường thẳng đi qua tâm.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3, 4, 5, 6)
+Lan đã vẽ ${{n}}$ đường thẳng khác nhau qua tâm đường tròn. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\dong{Mỗi đường thẳng đã vẽ là một trục đối xứng.}
+\dongsai{Đường tròn chỉ có ${{n}}$ trục đối xứng.}{Em vẫn có thể vẽ thêm những đường thẳng khác qua tâm.}
+\loigiai{Qua tâm có vô số đường thẳng, nên đường tròn có vô số trục đối xứng.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Có thể vẽ bao nhiêu đường thẳng khác nhau đi qua tâm của một đường tròn? \dien{Vô số}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\draw[<->] (-1.55,0) -- (1.55,0);
+\draw[<->] (0,-1.55) -- (0,1.55);
+\draw[<->] (-1.10,-1.10) -- (1.10,1.10);
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\end{tikzpicture}
+\thenhieu{Chỉ hai}{Chỉ một}
+\loigiai{Mỗi đường thẳng đi qua tâm cho một trục đối xứng.}
+\end{exdien}
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b13:1}
+%@ r = chon(4, 5, 6, 7)
+Miếng lót cốc hình tròn có đường kính ${{2*r}}\,\text{cm}$. Tính bán kính theo đơn vị xăng-ti-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Hãy lấy một nửa độ dài đường kính.}
+\loigiai{Bán kính bằng ${{2*r}}:2={{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b13:2}
+Kim phút của đồng hồ đang chỉ số $12$ tại $A$. Sau nửa vòng quay, đầu kim đến điểm \dien{$B$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.35){A}
+\tkzDefPoint(0,-1.35){B}
+\tkzDefPoint(1.35,0){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment[->](O,A)
+\tkzDrawPoints(A,O,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](O)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](C)
+\end{tikzpicture}
+\thenhieu{$C$}{$O$}
+\loigiai{Sau nửa vòng quay, đầu kim đến điểm đối xứng với $A$ qua tâm $O$, tức là $B$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b13:1}
+%@ r = chon(4, 5, 6, 7)
+Một bia tập ném có đường viền là đường tròn $(O;{{r}}\,\text{cm})$. Vết ném $M$ cách $O$ đúng ${{r}}\,\text{cm}$. Vết ném nằm ở đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){M}
+\tkzDrawCircle(O,M)
+\draw[gray] (O) circle[radius=.45];
+\draw[gray] (O) circle[radius=.9];
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True Trên đường viền}{Trong đường viền \sai{Những điểm bên trong có khoảng cách đến tâm nhỏ hơn bán kính.}}{Ngoài đường viền \sai{Những điểm bên ngoài có khoảng cách đến tâm lớn hơn bán kính.}}
+\loigiai{Khoảng cách từ $M$ đến tâm bằng bán kính nên vết ném nằm trên đường viền.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b13:1}
+%@ r = chon(3, 4, 5, 6)
+Hai chấm $A$ và $B$ đối xứng qua tâm $O$ của mặt đĩa tròn. Biết $OA={{r}}\,\text{cm}$. Hai chấm cách nhau bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,O,B)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Khoảng cách giữa hai chấm bằng hai lần khoảng cách từ một chấm đến tâm.}
+\loigiai{$O$ là trung điểm của $AB$, nên $AB=2\cdot OA={{2*r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b13:1}
+%@ r = chon(4, 5, 6, 7)
+Trên mặt một chiếc đĩa có đường viền $(O;{{r}}\,\text{cm})$, điểm $M$ cách tâm ${{r-1}}\,\text{cm}$. Điểm $M$ nằm \dien{trong} đường viền.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDefPoint(.72,.24){M}
+\tkzDrawCircle(O,X)
+\tkzDrawSegment[dashed](O,M)
+\tkzDrawPoints(O,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{trên}{ngoài}
+\loigiai{Khoảng cách từ $M$ đến tâm nhỏ hơn bán kính, nên $M$ nằm trong đường viền.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b13:2}
+%@ a = chon(1, 2, 3, 4)
+Đường gấp $d$ đi qua tâm $O$ của tờ giấy hình tròn. Đường gấp $m$ cách tâm ${{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){X}
+\tkzDrawCircle(O,X)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\draw[<->] (-1.65,0) -- (1.65,0) node[right] {$d$};
+\draw[<->] (-1.65,-.72) -- (1.65,-.72) node[right] {$m$};
+\end{tikzpicture}
+\dong{Gấp theo $d$ thì hai nửa tờ giấy chồng khít.}
+\dongsai{Gấp theo $m$ thì hai phần tờ giấy cũng chồng khít.}{Đường gấp phải đi qua tâm để hai phần chồng khít.}
+\loigiai{Đường gấp $m$ không đi qua tâm nên không là trục đối xứng.}
+\end{exloi}
+\end{tram}

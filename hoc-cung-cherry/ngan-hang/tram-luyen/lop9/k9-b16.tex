@@ -1,0 +1,3080 @@
+% =====================================================================
+% Toán 9 · Chương V. Đường tròn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b16 · phan: hinh-hoc
+% =====================================================================
+\chude{Vị trí tương đối của đường thẳng và đường tròn}
+
+\begin{tram}{Xét vị trí đường thẳng và đường tròn}
+\muctieu{So sánh khoảng cách từ tâm đến đường thẳng với bán kính.}
+\yccd{Xác định vị trí tương đối của đường thẳng và đường tròn, số giao điểm trong từng trường hợp.}
+\kinang{k9-b16:1}
+
+\mannho{So sánh khoảng cách với bán kính}
+\begin{expl}
+\muc{1}
+Đường tròn có bán kính $5$. Kéo mỗi khoảng cách từ tâm đến đường thẳng vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$a$};
+\node at (1.86,1.35) {$b$};
+\node at (1.86,-1.7) {$c$};
+\end{tikzpicture}
+\nhom{Nhỏ hơn bán kính}{$3$}
+\nhom{Bằng bán kính}{$5$}
+\nhom{Lớn hơn bán kính}{$7$}
+\loigiai{$3<5$, $5=5$ và $7>5$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Biết $OA=4$, $OH=6$ và $OH\perp d$. Đường thẳng $d$ và đường tròn $(O)$ có vị trí nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.78){H}
+\tkzDefPoint(-1.65,-1.78){U}
+\tkzDefPoint(1.8,-1.78){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.78) {$d$};
+\end{tikzpicture}
+\choice{\True Không giao nhau}{Cắt nhau \sai{Khoảng cách từ tâm đến đường thẳng đang lớn hơn bán kính.}}{Tiếp xúc \sai{Tiếp xúc đòi hỏi khoảng cách bằng bán kính.}}
+\loigiai{$OH=6>4=OA$, nên $d$ không giao với $(O)$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ r = chon(4, 5, 6, 7)
+Đường tròn có bán kính ${{r}}$. Kéo mỗi khoảng cách từ tâm đến đường thẳng vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$b$};
+\node at (1.86,1.35) {$c$};
+\node at (1.86,-1.7) {$a$};
+\end{tikzpicture}
+\nhom{Cắt nhau}{${{r-2}}$}
+\nhom{Tiếp xúc}{${{r}}$}
+\nhom{Không giao nhau}{${{r+2}}$}
+\loigiai{So sánh mỗi khoảng cách với bán kính ${{r}}$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(3, 4, 5)
+Biết $OA={{r}}$, $OH={{r-1}}$ và $OH\perp d$. Điền vị trí của $d$ đối với $(O)$. \dien{Cắt nhau}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-0.68){H}
+\tkzDefPoint(-1.65,-0.68){U}
+\tkzDefPoint(1.8,-0.68){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-0.68) {$d$};
+\end{tikzpicture}
+\thenhieu{Tiếp xúc}{Không giao nhau}
+\loigiai{$OH={{r-1}}<{{r}}=OA$. Hai giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng nhỏ hơn bán kính.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ s = chon(3, 5, 7)
+Biết $OA={{s}}$, $OH={{s}}$ và $OH\perp d$. Quan hệ nào đúng?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.35){H}
+\tkzDefPoint(-1.65,-1.35){U}
+\tkzDefPoint(1.8,-1.35){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.35) {$d$};
+\end{tikzpicture}
+\choice{\True $OH=OA$}{$OH<OA$ \sai{Hai độ dài đã cho bằng nhau.}}{$OH=2OA$ \sai{Hãy so sánh với bán kính, đừng dùng đường kính.}}
+\loigiai{$OH={{s}}={{s}}=OA$. Một giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng bằng bán kính.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ b = chon(3, 5, 6)
+Biết $OA={{b}}$, $OH={{b+1}}$ và $OH\perp d$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.78){H}
+\tkzDefPoint(-1.65,-1.78){U}
+\tkzDefPoint(1.8,-1.78){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.78) {$d$};
+\end{tikzpicture}
+\dong{$OH$ là khoảng cách từ $O$ đến $d$.}
+\dong{$OH>OA$.}
+\dongsai{$d$ cắt đường tròn $(O)$.}{Khoảng cách lớn hơn bán kính thì đường thẳng ở ngoài đường tròn.}
+\loigiai{$OH={{b+1}}>{{b}}=OA$. Đường thẳng không gặp đường tròn khi khoảng cách từ tâm đến đường thẳng lớn hơn bán kính.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Biết $OH=7$ và $OH\perp d$. Đường thẳng $d$ tiếp xúc với $(O)$. Tìm bán kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.35){H}
+\tkzDefPoint(-1.65,-1.35){U}
+\tkzDefPoint(1.8,-1.35){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.35) {$d$};
+\end{tikzpicture}
+\shortans{7}
+\saithuong{14}{Đoạn vuông góc từ tâm đến tiếp tuyến bằng bán kính.}
+\loigiai{Vì tiếp xúc nên bán kính bằng $OH=7$.}
+\end{exfb}
+
+\mannho{Số giao điểm}
+\begin{exmatch}
+\muc{1}
+Nối mỗi vị trí của đường thẳng với số giao điểm của nó với đường tròn.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$a$};
+\node at (1.86,1.35) {$b$};
+\node at (1.86,-1.7) {$c$};
+\end{tikzpicture}
+\pair{Cắt nhau}{$2$}
+\pair{Tiếp xúc}{$1$}
+\pair{Không giao nhau}{$0$}
+\loigiai{Cắt nhau có $2$ giao điểm, tiếp xúc có $1$ giao điểm, không giao nhau có $0$ giao điểm.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Đường thẳng $d$ chỉ có một điểm chung với đường tròn $(O)$. Vị trí của chúng là gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.35){H}
+\tkzDefPoint(-1.65,-1.35){U}
+\tkzDefPoint(1.8,-1.35){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.35) {$d$};
+\end{tikzpicture}
+\choice{\True Tiếp xúc}{Cắt nhau \sai{Đường thẳng cắt đường tròn tại hai điểm phân biệt.}}{Không giao nhau \sai{Hình có một điểm chung.}}
+\loigiai{Một điểm chung là dấu hiệu của tiếp xúc.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(4, 5, 6, 7)
+Biết $OA={{r}}$, $OH={{r-1}}$ và $OH\perp d$. Đường thẳng $d$ và đường tròn $(O)$ có bao nhiêu giao điểm?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-0.68){H}
+\tkzDefPoint(-1.65,-0.68){U}
+\tkzDefPoint(1.8,-0.68){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-0.68) {$d$};
+\end{tikzpicture}
+\shortans{2}
+\saithuong{1}{So sánh khoảng cách từ tâm đến đường thẳng với bán kính.}
+\loigiai{$OH={{r-1}}<{{r}}=OA$. Hai giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng nhỏ hơn bán kính.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3, 4, 5)
+Biết $OA={{r}}$, $OH={{r+1}}$ và $OH\perp d$. Đường thẳng $d$ và đường tròn $(O)$ có bao nhiêu giao điểm?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.78){H}
+\tkzDefPoint(-1.65,-1.78){U}
+\tkzDefPoint(1.8,-1.78){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.78) {$d$};
+\end{tikzpicture}
+\shortans{0}
+\saithuong{2}{So sánh khoảng cách từ tâm đến đường thẳng với bán kính.}
+\loigiai{$OH={{r+1}}>{{r}}=OA$. Đường thẳng không gặp đường tròn khi khoảng cách từ tâm đến đường thẳng lớn hơn bán kính.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(5, 6, 7)
+Biết $OA={{r}}$, $OH={{r}}$ và $OH\perp d$. Điền số giao điểm của $d$ và $(O)$. \dien{$1$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.35){H}
+\tkzDefPoint(-1.65,-1.35){U}
+\tkzDefPoint(1.8,-1.35){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.35) {$d$};
+\end{tikzpicture}
+\thenhieu{$0$}{$2$}
+\loigiai{$OH={{r}}={{r}}=OA$. Một giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng bằng bán kính.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(4, 6, 8)
+Đường tròn có bán kính ${{r}}$. Nối mỗi khoảng cách từ tâm đến đường thẳng với số giao điểm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$c$};
+\node at (1.86,1.35) {$a$};
+\node at (1.86,-1.7) {$b$};
+\end{tikzpicture}
+\pair{${{r+2}}$}{$0$}
+\pair{${{r-2}}$}{$2$}
+\pair{${{r}}$}{$1$}
+\loigiai{Khoảng cách lớn hơn, nhỏ hơn, bằng bán kính lần lượt cho $0$, $2$, $1$ giao điểm.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Đọc hình và chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$a$};
+\node at (1.86,1.35) {$b$};
+\node at (1.86,-1.7) {$c$};
+\end{tikzpicture}
+\dong{$a$ có hai giao điểm với $(O)$.}
+\dongsai{$b$ có hai giao điểm với $(O)$.}{Đường thẳng này chỉ chạm đường tròn tại một điểm.}
+\dong{$c$ không giao với $(O)$.}
+\loigiai{$b$ tiếp xúc với $(O)$ nên chỉ có một giao điểm.}
+\end{exloi}
+
+\mannho{Đọc hình}
+\begin{ex}
+\muc{2}
+Trong hình, đường thẳng nào tiếp xúc với $(O)$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$a$};
+\node at (1.86,1.35) {$b$};
+\node at (1.86,-1.7) {$c$};
+\end{tikzpicture}
+\choice{\True $b$}{$a$ \sai{Đếm hai điểm đường thẳng này đi qua trên đường tròn.}}{$c$ \sai{Đường thẳng này ở ngoài đường tròn.}}
+\loigiai{$b$ chỉ chạm đường tròn ở một điểm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đường thẳng trong hình với vị trí của nó đối với $(O)$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$b$};
+\node at (1.86,1.35) {$c$};
+\node at (1.86,-1.7) {$a$};
+\end{tikzpicture}
+\pair{$b$}{Cắt nhau}
+\pair{$c$}{Tiếp xúc}
+\pair{$a$}{Không giao nhau}
+\loigiai{$b$ cắt, $c$ tiếp xúc và $a$ không giao với $(O)$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(4, 5, 6, 7)
+%@ h = chon(-1, 0, 1)
+Trong hình, đường tròn $(O)$ có bán kính ${{r}}$. Đường thẳng nào cách $O$ một khoảng bằng ${{r+h}}$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$c$};
+\node at (1.86,1.35) {$a$};
+\node at (1.86,-1.7) {$b$};
+\end{tikzpicture}
+\choice{\Neu{h == -1} $c$ \sai{Hai giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng nhỏ hơn bán kính.}}{\Neu{h == 0} $a$ \sai{Một giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng bằng bán kính.}}{\Neu{h == 1} $b$ \sai{Đường thẳng không gặp đường tròn khi khoảng cách từ tâm đến đường thẳng lớn hơn bán kính.}}
+\loigiai{So sánh ${{r+h}}$ với bán kính ${{r}}$. $c$ cắt đường tròn tại hai điểm. $a$ tiếp xúc với đường tròn. $b$ không giao với đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(3, 4, 5)
+Trong hình, đường tròn $(O)$ có bán kính ${{r}}$. Đường thẳng cách $O$ một khoảng bằng ${{r-2}}$ là \dien{$a$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$a$};
+\node at (1.86,1.35) {$b$};
+\node at (1.86,-1.7) {$c$};
+\end{tikzpicture}
+\thenhieu{$b$}{$c$}
+\loigiai{Khoảng cách ${{r-2}}$ nhỏ hơn bán kính, nên chọn $a$, đường thẳng cắt đường tròn tại hai điểm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(5, 6, 7)
+%@ h = chon(-1, 0, 1)
+Trong hình, đường tròn $(O)$ có bán kính ${{r}}$. Đường thẳng nào cách $O$ một khoảng bằng ${{r+h}}$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$b$};
+\node at (1.86,1.35) {$c$};
+\node at (1.86,-1.7) {$a$};
+\end{tikzpicture}
+\choice{\Neu{h == -1} $b$ \sai{Hai giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng nhỏ hơn bán kính.}}{\Neu{h == 0} $c$ \sai{Một giao điểm xuất hiện khi khoảng cách từ tâm đến đường thẳng bằng bán kính.}}{\Neu{h == 1} $a$ \sai{Đường thẳng không gặp đường tròn khi khoảng cách từ tâm đến đường thẳng lớn hơn bán kính.}}
+\loigiai{So sánh ${{r+h}}$ với bán kính ${{r}}$. $b$ cắt đường tròn tại hai điểm. $c$ tiếp xúc với đường tròn. $a$ không giao với đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(4, 6, 8)
+Trong hình, đường tròn $(O)$ có bán kính ${{r}}$. Đường thẳng cách $O$ một khoảng bằng ${{r+2}}$ là \dien{$b$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$c$};
+\node at (1.86,1.35) {$a$};
+\node at (1.86,-1.7) {$b$};
+\end{tikzpicture}
+\thenhieu{$c$}{$a$}
+\loigiai{Khoảng cách ${{r+2}}$ lớn hơn bán kính, nên chọn $b$, đường thẳng không giao với đường tròn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Trong hình, có bao nhiêu đường thẳng tiếp xúc với $(O)$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$c$};
+\node at (1.86,1.35) {$a$};
+\node at (1.86,-1.7) {$b$};
+\end{tikzpicture}
+\shortans{1}
+\saithuong{2}{Đường thẳng cắt đường tròn ở hai điểm không phải là tiếp tuyến.}
+\loigiai{Chỉ $a$ chạm $(O)$ tại đúng một điểm.}
+\end{exfb}
+
+\end{tram}
+
+
+\begin{tram}{Nhận biết tiếp tuyến}
+\muctieu{Nhận biết tiếp tuyến qua điều kiện vuông góc với bán kính tại tiếp điểm.}
+\yccd{Vận dụng dấu hiệu nhận biết và tính chất của tiếp tuyến của đường tròn.}
+\kinang{k9-b16:2}
+
+\mannho{Vuông góc tại đầu mút}
+\begin{ex}
+\muc{1}
+Trong hình, đường thẳng nào là tiếp tuyến của $(O)$ tại $A$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\choice{\True $d$}{$m$ \sai{Đường thẳng này đi qua $A$ nhưng không vuông góc với bán kính $OA$.}}{$n$ \sai{Đường thẳng này không đi qua $A$.}}
+\loigiai{$d$ đi qua $A$ và vuông góc với bán kính $OA$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền điều kiện để đường thẳng $d$ là tiếp tuyến của $(O)$ tại $A$. \dien{Đi qua $A$ và vuông góc với $OA$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\thenhieu{Chỉ cần đi qua $A$}{Chỉ cần vuông góc với $OA$}
+\loigiai{Tiếp tuyến tại một điểm vuông góc với bán kính đi qua điểm đó. Đường thẳng phải đi qua đầu mút của bán kính trên đường tròn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(3, 5, 7)
+Cho đường tròn $(O)$ bán kính ${{r}}$ và $OA={{r}}$. Trong hình, đường thẳng nào là tiếp tuyến tại $A$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\choice{\True $d$}{$m$ \sai{Đường thẳng này đi qua $A$ nhưng không vuông góc với bán kính $OA$.}}{$n$ \sai{Đường thẳng này không đi qua $A$.}}
+\loigiai{$d$ đi qua $A$ và vuông góc với bán kính $OA$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(45, 55, 60)
+Biết $A$ thuộc đường tròn $(O)$ và góc giữa $OA$ và $m$ bằng ${{g}}^\circ$. Đường thẳng $m$ có là tiếp tuyến tại $A$ không?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Góc giữa tiếp tuyến và bán kính qua tiếp điểm phải là góc vuông.}}
+\loigiai{Góc đã cho nhỏ hơn $90^\circ$, nên $m$ không là tiếp tuyến tại $A$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(4, 6, 8)
+Biết $OA={{r}}$ là bán kính của $(O)$ và $d\perp OA$ tại $A$. Đối với $(O)$, đường thẳng $d$ \dien{là tiếp tuyến tại $A$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\thenhieu{cắt đường tròn tại hai điểm}
+\loigiai{Tiếp tuyến tại một điểm vuông góc với bán kính đi qua điểm đó.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(2, 3, 4)
+Biết $OA={{r}}$ và $OK={{r+1}}$. Nối mỗi đường thẳng với quan hệ của nó với $OA$ theo hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\pair{$d$}{Vuông góc với $OA$ tại $A$}
+\pair{$m$}{Không vuông góc với $OA$}
+\pair{$n$}{Vuông góc với $OA$ tại $K$}
+\loigiai{Chỉ $d$ vuông góc với bán kính $OA$ tại $A$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Trong hình, có bao nhiêu đường thẳng vừa qua $A$ vừa vuông góc với $OA$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\shortans{1}
+\saithuong{2}{Đường qua $A$ và đường vuông góc với $OA$ chưa chắc là cùng một đường.}
+\loigiai{Chỉ $d$ thỏa mãn cả hai điều kiện.}
+\end{exfb}
+
+\mannho{Đủ điều kiện chưa}
+\begin{ex}
+\muc{1}
+Đường thẳng $d$ trong hình là tiếp tuyến của $(O)$ tại $A$. Đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.6,2.07){E}
+\tkzDefPoint(1.6,2.07){F}
+\tkzDefPoint(0,2.07){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.81,2.07) {$d$};
+\tkzDrawPoints(K)
+\tkzLabelPoints[above](K)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Đường thẳng phải đi qua đầu mút của bán kính trên đường tròn.}}
+\loigiai{$d$ vuông góc với $OA$ tại $K$, không đi qua $A$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Đường thẳng $m$ đi qua $A$ như hình. Bạn An nói $m$ là tiếp tuyến tại $A$. Đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Tiếp tuyến tại một điểm vuông góc với bán kính đi qua điểm đó.}}
+\loigiai{$m$ qua $A$ nhưng không vuông góc với bán kính $OA$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(3, 4, 5)
+Cho $OA$ là bán kính của $(O)$ và $d\perp OA$ tại $K$, với $OA={{r}}$, $OK={{r+1}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.6,2.07){E}
+\tkzDefPoint(1.6,2.07){F}
+\tkzDefPoint(0,2.07){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.81,2.07) {$d$};
+\tkzDrawPoints(K)
+\tkzLabelPoints[above](K)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\dong{$OK>OA$.}
+\dong{$d$ không đi qua $A$.}
+\dongsai{$d$ là tiếp tuyến tại $A$.}{Đường thẳng phải đi qua đầu mút của bán kính trên đường tròn.}
+\loigiai{$OK>OA$ nên $K$ ở ngoài đường tròn. Đường thẳng $d$ không đi qua $A$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(5, 6, 7)
+Cho $OA$ là bán kính của $(O)$ và $d\perp OA$ tại $K$, với $OA={{r}}$, $OK={{r+1}}$. Điền điều kiện còn thiếu để $d$ là tiếp tuyến tại $A$. \dien{Đi qua $A$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.6,2.07){E}
+\tkzDefPoint(1.6,2.07){F}
+\tkzDefPoint(0,2.07){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.81,2.07) {$d$};
+\tkzDrawPoints(K)
+\tkzLabelPoints[above](K)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\thenhieu{Vuông góc với $OA$}
+\loigiai{$OK>OA$ nên $K$ ở ngoài đường tròn. Đường thẳng $d$ không đi qua $A$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(2, 4, 6)
+Cho đường tròn $(O)$ bán kính ${{r}}$ và $OA={{r}}$. Đường thẳng $d$ vuông góc với $OA$ tại $A$ nên $d$ tiếp xúc với $(O)$. Đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Kiểm tra xem chân đường vuông góc có nằm trên đường tròn không.}}
+\loigiai{$A$ thuộc $(O)$ và $d\perp OA$ tại $A$, nên $d$ tiếp xúc với $(O)$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(45, 50, 60, 65)
+Biết $A$ thuộc $(O)$ và góc giữa đường thẳng $m$ và $OA$ bằng ${{g}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.22,0.62){V}
+\tkzDefPoint(1.16,1.99){W}
+\tkzDefPoint(-1.65,2.19){E}
+\tkzDefPoint(1.62,2.19){F}
+\tkzDefPoint(0,2.19){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(V,W)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.83,1.32) {$d$};
+\node at (1.34,1.94) {$m$};
+\node at (1.83,2.19) {$n$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\dong{$m$ đi qua $A$.}
+\dongsai{$m\perp OA$.}{Hai đường thẳng vuông góc tạo thành góc vuông.}
+\dong{$m$ không là tiếp tuyến tại $A$.}
+\loigiai{Góc giữa $m$ và $OA$ khác $90^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Để chứng minh đường thẳng $d$ là tiếp tuyến của $(O)$ tại $A$, biết $d$ đi qua $A$ thuộc $(O)$, còn phải chứng minh \dien{$d\perp OA$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\thenhieu{$d\parallel OA$}
+\loigiai{Tiếp tuyến tại một điểm vuông góc với bán kính đi qua điểm đó.}
+\end{exdien}
+
+\mannho{Góc giữa tiếp tuyến và bán kính}
+\begin{exfb}
+\muc{2}
+Đường thẳng $AM$ là tiếp tuyến tại $A$ của đường tròn $(O)$. Tính số đo góc $\widehat{OAM}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.6){X}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,M)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Ba điểm $O,A,M$ không thẳng hàng.}
+\saithuong{45}{Tiếp tuyến vuông góc với bán kính đi qua tiếp điểm.}
+\loigiai{Tiếp tuyến tại $A$ vuông góc với bán kính $OA$, nên $\widehat{OAM}=90^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(30, 40, 50, 55)
+Đường thẳng $AM$ là tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $\widehat{AOM}={{g}}^\circ$. Tính số đo góc $\widehat{AMO}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.6){X}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,M)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkAngle[size=.35](A,O,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{180-g}}}{Tam giác $OAM$ đã có một góc vuông tại $A$.}
+\saithuong{{{g}}}{Hai góc nhọn của tam giác vuông có tổng $90^\circ$, không bằng nhau.}
+\loigiai{Tam giác $OAM$ vuông tại $A$, nên $\widehat{AMO}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(25, 35, 40, 50)
+Đường thẳng $AM$ là tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $\widehat{AMO}={{g}}^\circ$. Khi đó $\widehat{AOM}=$ \dien{${{90-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.6){X}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,M)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkAngle[size=.35](O,M,A)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{${{180-g}}^\circ$}{${{g}}^\circ$}
+\loigiai{Tam giác $OAM$ vuông tại $A$, nên $\widehat{AOM}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Đường thẳng $AM$ là tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $\widehat{AOM}=60^\circ$. Chọn số đo góc $\widehat{AMO}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.6){X}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,M)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkAngle[size=.35](A,O,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True $30^\circ$}{$60^\circ$ \sai{Hai góc nhọn của tam giác vuông có tổng $90^\circ$.}}{$120^\circ$ \sai{Tam giác $OAM$ đã có một góc vuông tại $A$.}}
+\loigiai{Tam giác $OAM$ vuông tại $A$, nên $\widehat{AMO}=90^\circ-60^\circ=30^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(35, 40, 50, 55)
+Đường thẳng $AM$ là tiếp tuyến tại $A$ của đường tròn $(O)$, $\widehat{AOM}={{g}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.6){X}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,M)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkAngle[size=.35](A,O,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\dong{$AM\perp OA$ nên $\widehat{OAM}=90^\circ$.}
+\dong{Tam giác $OAM$ vuông tại $A$.}
+\dongsai{$\widehat{AMO}=180^\circ-{{g}}^\circ={{180-g}}^\circ$.}{Hai góc nhọn của tam giác vuông có tổng $90^\circ$.}
+\loigiai{$\widehat{AMO}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(30, 35, 50, 65)
+Tia $Ax$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $\widehat{OAy}={{g}}^\circ$. Tính số đo góc $\widehat{xAy}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDefPoint(1.28,0.67){V}
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(A,V)
+\tkzMarkAngle[size=.33](O,A,V)
+\node at (1.8,1.32) {$x$};
+\node at (1.45,0.67) {$y$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{180-g}}}{Tiếp tuyến tạo với bán kính góc $90^\circ$, không phải góc bẹt.}
+\saithuong{{{g}}}{Góc cần tìm nằm giữa tia $Ay$ và tiếp tuyến.}
+\loigiai{$\widehat{OAx}=90^\circ$, nên $\widehat{xAy}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Tia $Ax$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $\widehat{xAy}=25^\circ$. Chọn số đo góc $\widehat{OAy}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDefPoint(1.28,0.67){V}
+\tkzDrawSegment(U,X)
+\tkzDrawSegment(A,V)
+\tkzMarkAngle[size=.45](V,A,X)
+\node at (1.8,1.32) {$x$};
+\node at (1.45,0.67) {$y$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\choice{$25^\circ$ \sai{Đó là góc giữa tia $Ay$ và tiếp tuyến.}}{\True $65^\circ$}{$155^\circ$ \sai{Góc giữa tiếp tuyến và bán kính là $90^\circ$, không phải $180^\circ$.}}
+\loigiai{$\widehat{OAx}=90^\circ$, nên $\widehat{OAy}=90^\circ-25^\circ=65^\circ$.}
+\end{ex}
+
+\mannho{Xếp lời chứng minh tiếp tuyến}
+\begin{exsx}
+\muc{2}
+Biết $A$ thuộc $(O)$ và $d\perp OA$ tại $A$. Xếp hai thẻ thành lời chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\buoc{$A$ thuộc $(O)$ và $d\perp OA$ tại $A$.}
+\buoc{$d$ là tiếp tuyến của $(O)$ tại $A$.}
+\loigiai{Vì $d$ vuông góc với bán kính $OA$ tại đầu mút $A$, nên $d$ là tiếp tuyến tại $A$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+Biết $A$ thuộc $(O)$. Điền giả thiết để suy ra $d$ là tiếp tuyến tại $A$. \dien{$d\perp OA$ tại $A$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\thenhieu{$d$ chỉ đi qua $A$}
+\loigiai{Vì $d$ vuông góc với bán kính $OA$ tại đầu mút $A$, nên $d$ là tiếp tuyến tại $A$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ r = chon(3, 4, 6)
+Cho $(O)$ bán kính ${{r}}$ và $d\perp OA$ tại $A$. Biết $OA={{r}}$. Xếp lời chứng minh $d$ là tiếp tuyến.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\buoc{$OA={{r}}$ bằng bán kính của $(O)$.}
+\buoc{$A$ thuộc $(O)$ và $d\perp OA$ tại $A$.}
+\buoc{$d$ là tiếp tuyến của $(O)$ tại $A$.}
+\loigiai{Vì $d$ vuông góc với bán kính $OA$ tại đầu mút $A$, nên $d$ là tiếp tuyến tại $A$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(2, 5, 7)
+Cho $(O)$ bán kính ${{r}}$ và $d\perp OA$ tại $A$. Biết $OA={{r}}$. Điền kết luận về $d$. \dien{là tiếp tuyến tại $A$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\thenhieu{cắt đường tròn tại hai điểm}
+\loigiai{Vì $d$ vuông góc với bán kính $OA$ tại đầu mút $A$, nên $d$ là tiếp tuyến tại $A$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ r = chon(4, 6, 8)
+Cho $(O)$ bán kính ${{r}}$. Đường thẳng $d$ qua $A$, $OA={{r}}$, góc giữa $d$ và $OA$ là $90^\circ$. Xếp lời chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\buoc{$OA={{r}}$ bằng bán kính của $(O)$.}
+\buoc{$A$ thuộc $(O)$ và $d\perp OA$ tại $A$.}
+\buoc{$d$ là tiếp tuyến của $(O)$ tại $A$.}
+\loigiai{Vì $d$ vuông góc với bán kính $OA$ tại đầu mút $A$, nên $d$ là tiếp tuyến tại $A$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3, 5, 8)
+Cho $(O)$ bán kính ${{r}}$ và $d\perp OA$ tại $A$. Biết $OA={{r}}$. Chạm vào dòng sai trong lời chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\dong{$OA={{r}}$ bằng bán kính của $(O)$.}
+\dong{$A$ thuộc $(O)$ và $d\perp OA$ tại $A$.}
+\dongsai{$d$ cắt $(O)$ tại hai điểm.}{Tiếp tuyến tại một điểm vuông góc với bán kính đi qua điểm đó.}
+\loigiai{Vì $d$ vuông góc với bán kính $OA$ tại đầu mút $A$, nên $d$ là tiếp tuyến tại $A$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Biết $d\perp OA$ tại $A$. Để chứng minh $d$ là tiếp tuyến của $(O)$, cần bổ sung điều gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.81,1.32) {$d$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\choice{\True $A$ thuộc $(O)$}{$A$ ở trong $(O)$ \sai{Nếu $A$ ở trong đường tròn, đường thẳng qua đó cắt đường tròn tại hai điểm.}}
+\loigiai{Cần $A$ thuộc $(O)$ để $OA$ là bán kính và $A$ là tiếp điểm.}
+\end{ex}
+
+\end{tram}
+
+
+\begin{tram}{Dùng tính chất hai tiếp tuyến cắt nhau}
+\muctieu{Dùng tính chất của hai tiếp tuyến cắt nhau để tìm độ dài, góc và quan hệ giữa các điểm.}
+\yccd{Áp dụng tính chất hai tiếp tuyến cắt nhau và nhận biết các điểm cùng thuộc một đường tròn.}
+\kinang{k9-b16:3}
+
+\mannho{Hai đoạn bằng nhau}
+\begin{exdien}
+\muc{1}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Điền tên đoạn thẳng bằng $MA$. \dien{$MB$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{$OA$}{$OM$}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Hai đoạn tiếp tuyến có quan hệ nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True $MA=MB$}{$MA=OA$ \sai{Bán kính và đoạn tiếp tuyến không nhất thiết dài bằng nhau.}}{$MA=OM$ \sai{Đoạn nối tâm với điểm ngoài là cạnh huyền của tam giác vuông.}}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 6, 8)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MB={{a}}$. Tính $MA$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai đoạn tiếp tuyến từ cùng một điểm bằng nhau. Không nhân đôi đoạn đã cho.}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau. Vậy $MA={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(4, 5, 7)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MA={{b}}$. Tính $MB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{2*b}}}{Hai đoạn tiếp tuyến từ cùng một điểm bằng nhau. Không nhân đôi đoạn đã cho.}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau. Vậy $MB={{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MB={{a}}\,\text{cm}$. Điền độ dài $MA$. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{${{2*a}}\,\text{cm}$}{${{a/2}}\,\text{cm}$}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Hai tiếp tuyến của đường tròn $(O)$ kẻ từ $M$ có tiếp điểm $A,B$. Biết $MB={{a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\dong{$MA=MB$.}
+\dongsai{$MA={{a/2}}$.}{Hai đoạn tiếp tuyến từ $M$ bằng nhau, nên không chia độ dài đã cho cho hai.}
+\dong{$OA=OB$.}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau. Vậy $MA={{a}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Nối mỗi đoạn thẳng với vai trò của nó trên hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\pair{$MA$}{Đoạn tiếp tuyến}
+\pair{$OB$}{Bán kính}
+\pair{$OM$}{Đoạn nối tâm với $M$}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.}
+\end{exmatch}
+
+\mannho{Tia phân giác}
+\begin{ex}
+\muc{1}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Tia nào là tia phân giác của góc $\widehat{AMB}$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True $MO$}{$OM$ \sai{Tia phân giác của góc này phải có gốc tại $M$.}}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Điền góc bằng $\widehat{AMO}$. \dien{$\widehat{OMB}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.37](A,M,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{$\widehat{AMB}$}{$\widehat{AOM}$}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(40, 60, 70)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Tính số đo góc $\widehat{AMO}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True ${{g/2}}^\circ$}{${{g}}^\circ$ \sai{Tia phân giác chia góc ban đầu thành hai góc bằng nhau.}}{${{180-g}}^\circ$ \sai{Góc cần tìm có đỉnh $M$, không phải đỉnh $O$.}}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$. $\widehat{AMO}={{g}} : 2={{g/2}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(40, 50, 60)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Tính số đo góc $\widehat{OMB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{g/2}}}
+\saithuong{{{g}}}{Chia số đo góc giữa hai tiếp tuyến cho hai.}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$. $\widehat{OMB}={{g}} : 2={{g/2}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(20, 25, 30)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMO}={{a}}^\circ$. Điền số đo góc $\widehat{AMB}$. \dien{${{2*a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.37](A,M,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{180-a}}^\circ$}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$. $\widehat{AMB}={{a}}\cdot2={{2*a}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(50, 60, 70)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\dong{$MO$ là tia phân giác của $\widehat{AMB}$.}
+\dongsai{$\widehat{AMO}={{g}}^\circ$.}{Góc với tia phân giác chỉ chiếm một nửa góc ban đầu.}
+\dong{$\widehat{AMO}=\widehat{OMB}$.}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$. $\widehat{AMO}={{g}} : 2={{g/2}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Góc $\widehat{OMB}$ bằng $30^\circ$. Số đo góc $\widehat{AMB}$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.37](O,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True $60^\circ$}{$30^\circ$ \sai{Góc giữa hai tiếp tuyến gồm hai góc bằng nhau.}}{$15^\circ$ \sai{Đã biết một nửa góc, nên cần nhân đôi.}}
+\loigiai{$MO$ là tia phân giác của $\widehat{AMB}$. $\widehat{AMB}=2\cdot30^\circ=60^\circ$.}
+\end{ex}
+
+\mannho{Góc ở tâm}
+\begin{exdien}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Điền tổng số đo hai góc $\widehat{AMB}$ và $\widehat{AOB}$. \dien{$180^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{$360^\circ$}{$90^\circ$}
+\loigiai{Tứ giác $MAOB$ có hai góc vuông tại $A$ và $B$, nên hai góc còn lại có tổng số đo $180^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Góc $\widehat{AMB}$ bằng $60^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{120}
+\saithuong{60}{Góc ở tâm và góc giữa hai tiếp tuyến là hai góc bù nhau.}
+\saithuong{300}{Tổng số đo bốn góc còn gồm hai góc vuông.}
+\loigiai{$\widehat{AOB}=180^\circ-60^\circ=120^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(40, 50, 70)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc cần cộng thành một góc bẹt.}
+\saithuong{{{360-g}}}{Tổng bốn góc còn gồm hai góc vuông tại các tiếp điểm.}
+\loigiai{Hai góc tại $A$ và $B$ đều vuông, nên $\widehat{AOB}=(180-{{g}})^\circ={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(40, 60, 75)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True ${{180-g}}^\circ$}{${{g/2}}^\circ$ \sai{Chia đôi cho góc tạo bởi một tiếp tuyến và tia phân giác tại $M$.}}{${{360-g}}^\circ$ \sai{Khi trừ khỏi tổng bốn góc, cần trừ cả hai góc vuông.}}
+\loigiai{Hai góc tại $A$ và $B$ đều vuông, nên $\widehat{AOB}=(180-{{g}})^\circ={{180-g}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(30, 50, 70)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Điền số đo góc $\widehat{AOB}$. \dien{${{180-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{${{90-g}}^\circ$}{${{g}}^\circ$}
+\loigiai{Hai góc tại $A$ và $B$ đều vuông, nên $\widehat{AOB}=(180-{{g}})^\circ={{180-g}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(40, 55, 65)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\dong{$\widehat{MAO}=90^\circ$.}
+\dong{$\widehat{MBO}=90^\circ$.}
+\dongsai{$\widehat{AOB}={{360-g}}^\circ$.}{Khi tính góc ở tâm, phải tính cả hai góc vuông trong tổng bốn góc.}
+\loigiai{Hai góc tại $A$ và $B$ đều vuông, nên $\widehat{AOB}=(180-{{g}})^\circ={{180-g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(110, 120, 130, 140)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AOB}={{g}}^\circ$. Tính số đo góc $\widehat{AMB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.33](B,O,A)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc cần cộng thành một góc bẹt.}
+\saithuong{{{360-g}}}{Tổng bốn góc còn gồm hai góc vuông tại các tiếp điểm.}
+\loigiai{Hai góc tại $A$ và $B$ đều vuông, nên $\widehat{AMB}=(180-{{g}})^\circ={{180-g}}^\circ$.}
+\end{exfb}
+
+\mannho{Bốn điểm cùng thuộc đường tròn}
+\begin{ex}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường kính của đường tròn đi qua $M,A,O,B$ là đoạn nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True $MO$}{$OA$ \sai{Đường kính cần chắn góc vuông tại $A$ và $B$.}}{$AB$ \sai{Hãy tìm cạnh huyền chung của hai tam giác vuông.}}
+\loigiai{Hai góc $\widehat{MAO}$ và $\widehat{MBO}$ đều vuông, nên $M,A,O,B$ cùng thuộc đường tròn đường kính $MO$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Điền số đo chung của hai góc $\widehat{MAO}$ và $\widehat{MBO}$. \dien{$90^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{$45^\circ$}{$180^\circ$}
+\loigiai{Tiếp tuyến tại một điểm vuông góc với bán kính đi qua điểm đó.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ d = chon(5, 10, 15)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MO={{d}}$ và $OA={{3*d/5}}$. Điền độ dài đường kính của đường tròn đi qua $M,A,O,B$. \dien{${{d}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{${{3*d/5}}$}{${{2*d}}$}
+\loigiai{Hai góc $\widehat{MAO}$ và $\widehat{MBO}$ đều vuông, nên $M,A,O,B$ cùng thuộc đường tròn đường kính $MO$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ d = chon(6, 8, 10)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MO={{d}}$. Bán kính của đường tròn đi qua $M,A,O,B$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\choice{\True ${{d/2}}$}{${{d}}$ \sai{Đoạn $MO$ nối hai đầu của đường kính.}}{${{2*d}}$ \sai{Cần lấy một nửa đường kính.}}
+\loigiai{Hai góc $\widehat{MAO}$ và $\widehat{MBO}$ đều vuông, nên $M,A,O,B$ cùng thuộc đường tròn đường kính $MO$. Bán kính bằng ${{d/2}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ d = chon(4, 6, 8, 10)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MO={{d}}$. Tính đường kính của đường tròn qua $M,A,O,B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{d}}}
+\saithuong{{{d/2}}}{Chia đôi sẽ được bán kính của đường tròn cần tìm.}
+\loigiai{Hai góc $\widehat{MAO}$ và $\widehat{MBO}$ đều vuông, nên $M,A,O,B$ cùng thuộc đường tròn đường kính $MO$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ d = chon(6, 8, 10)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MO={{d}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\dong{$\widehat{MAO}=\widehat{MBO}=90^\circ$.}
+\dong{Bốn điểm $M,A,O,B$ cùng thuộc một đường tròn.}
+\dongsai{Đường kính của đường tròn qua bốn điểm bằng ${{d/2}}$.}{Chia đôi độ dài $MO$ sẽ cho bán kính.}
+\loigiai{Hai góc $\widehat{MAO}$ và $\widehat{MBO}$ đều vuông, nên $M,A,O,B$ cùng thuộc đường tròn đường kính $MO$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Điền tên đoạn thẳng là đường kính của đường tròn qua $M,A,O,B$. \dien{$MO$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{$AB$}{$MB$}
+\loigiai{Hai góc $\widehat{MAO}$ và $\widehat{MBO}$ đều vuông, nên $M,A,O,B$ cùng thuộc đường tròn đường kính $MO$.}
+\end{exdien}
+
+\mannho{Đường thẳng OM vuông góc với AB}
+\begin{ex}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Bạn An nói $OM$ vuông góc với $AB$. Đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\choice{\True Đúng}{Sai \sai{Hai điểm $O,M$ đều cách đều $A$ và $B$.}}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Điền điểm là trung điểm của $AB$. \dien{$H$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\thenhieu{$O$}{$M$}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 6, 8, 10)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Biết $AB={{a}}$. Tính $AH$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{$AH$ chỉ là một nửa dây cung $AB$.}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$. Do đó $AH={{a/2}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ h = chon(2, 3, 4, 5)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Biết $AH={{h}}$. Khi đó $AB={{h}}$. Đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Dây cung $AB$ gồm cả hai đoạn $AH$ và $HB$.}}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$. Vậy $AB={{2*h}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(2, 4, 6)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Biết $AH={{h}}$. Điền độ dài $HB$. \dien{${{h}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\thenhieu{${{2*h}}$}{${{h/2}}$}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 6, 8, 10)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Biết $AB={{a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\dong{$OM\perp AB$.}
+\dong{$H$ là trung điểm của $AB$.}
+\dongsai{$HB={{a}}$.}{Lấy một nửa độ dài dây cung.}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$. Do đó $HB={{a/2}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Đường thẳng $OM$ cắt $AB$ tại $H$. Tính số đo góc $\widehat{MHA}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(A,B)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M,H)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below right](H)
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Hai tia $HM$ và $HA$ không nằm trên cùng một đường thẳng.}
+\loigiai{$OM$ là đường trung trực của $AB$, nên $OM\perp AB$ và $HA=HB$.}
+\end{exfb}
+
+\end{tram}
+
+
+\begin{tram}{Tính độ dài đoạn tiếp tuyến}
+\muctieu{Nhận ra tam giác vuông tại tiếp điểm và tính độ dài bằng định lí Pythagore.}
+\yccd{Dùng định lí Pythagore để tính đoạn tiếp tuyến hoặc đoạn nối tâm với điểm nằm ngoài đường tròn.}
+\kinang{k9-b16:4}
+
+\mannho{Tam giác vuông tại tiếp điểm}
+\begin{ex}
+\muc{1}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Tam giác $OAM$ vuông tại đỉnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True $A$}{$O$ \sai{Góc vuông ở nơi bán kính gặp tiếp tuyến.}}{$M$ \sai{Điểm này nằm ngoài đường tròn. Hãy tìm tiếp điểm.}}
+\loigiai{Tam giác $OAM$ vuông tại $A$ vì tiếp tuyến vuông góc với bán kính qua tiếp điểm.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Điền tên cạnh huyền của tam giác $OAM$. \dien{$OM$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{$OA$}{$MA$}
+\loigiai{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{3*k}}$, $MA={{4*k}}$. Cặp đoạn thẳng nào tạo thành góc vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True $OA$ và $MA$}{$OA$ và $OM$ \sai{Đoạn nối tâm với điểm ngoài là cạnh huyền.}}{$MA$ và $OM$ \sai{Hai đoạn này gặp nhau ở ngoài đường tròn.}}
+\loigiai{Tam giác $OAM$ vuông tại $A$ vì tiếp tuyến vuông góc với bán kính qua tiếp điểm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{3*k}}$, $OM={{5*k}}$. Nối mỗi độ dài với vai trò của cạnh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\pair{${{3*k}}$}{Cạnh góc vuông}
+\pair{${{5*k}}$}{Cạnh huyền}
+\loigiai{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $MA={{3*k}}$, $OM={{5*k}}$. Điền độ dài cạnh huyền của tam giác $OAM$. \dien{${{5*k}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{${{3*k}}$}
+\loigiai{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{4*k}}$, $OM={{5*k}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\dong{$OA\perp MA$.}
+\dong{Cạnh $OM$ dài ${{5*k}}$.}
+\dongsai{Cạnh huyền dài ${{4*k}}$.}{Hãy nhìn cạnh đối diện góc vuông tại tiếp điểm.}
+\loigiai{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Điểm $P$ nằm trên tiếp tuyến tại $B$ của đường tròn tâm $I$. Góc nào là góc vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(1.2,0){B}
+\tkzDefPoint(1.2,1.6){P}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(I,B)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,P)
+\tkzDrawPoints(I,B,P)
+\tkzLabelPoints[below left](I)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above right](P)
+\end{tikzpicture}
+\choice{\True $\widehat{IBP}$}{$\widehat{BIP}$ \sai{Góc tại tâm $I$ nằm giữa bán kính và đoạn nối tâm với điểm ngoài.}}
+\loigiai{Tam giác $IBP$ vuông tại $B$ vì tiếp tuyến vuông góc với bán kính qua tiếp điểm.}
+\end{ex}
+
+\mannho{Tính đoạn tiếp tuyến bằng Pythagore}
+\begin{exfb}
+\muc{2}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OM=5$, $OA=3$. Tính $MA$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Cần lấy hiệu hai bình phương, rồi khai căn bậc hai.}
+\saithuong{16}{Cần khai căn bậc hai để tìm độ dài.}
+\loigiai{$MA=\sqrt{5^2-3^2}=4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Điền hệ thức tính bình phương độ dài đoạn tiếp tuyến $MA$. \dien{$MA^2=OM^2-OA^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{$MA^2=OM^2+OA^2$}{$MA^2=OA^2-OM^2$}
+\loigiai{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền. $MA^2=OM^2-OA^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OM={{5*k}}$, $OA={{3*k}}$. Tính $MA$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{4*k}}}
+\saithuong{{{5*k-3*k}}}{Trừ bình phương hai độ dài rồi khai căn bậc hai.}
+\saithuong{{{4*k*4*k}}}{Giá trị đó là bình phương độ dài đoạn tiếp tuyến.}
+\loigiai{$MA=\sqrt{{{5*k}}^2-{{3*k}}^2}={{4*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OM={{5*k}}$, $OA={{4*k}}$. Biểu thức nào tính đúng $MA$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True $\sqrt{{{5*k}}^2-{{4*k}}^2}$}{${{k}}$ \sai{Không lấy hiệu hai độ dài.}}{$\sqrt{{{5*k}}^2+{{4*k}}^2}$ \sai{Đoạn tiếp tuyến là cạnh góc vuông.}}
+\loigiai{$MA^2=OM^2-OA^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OM={{13*k}}$, $OA={{12*k}}$. Điền độ dài $MA$. \dien{${{5*k}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{${{k}}$}{${{25*k*k}}$}
+\loigiai{$MA=\sqrt{{{13*k}}^2-{{12*k}}^2}={{5*k}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OM={{5*k}}$, $OA={{4*k}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\dong{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền.}
+\dong{$MA^2=OM^2-OA^2$.}
+\dongsai{$MA={{k}}$.}{Độ dài đoạn tiếp tuyến là căn bậc hai của hiệu hai bình phương.}
+\loigiai{$MA=\sqrt{{{5*k}}^2-{{4*k}}^2}={{3*k}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OM={{13*k}}$, $OA={{5*k}}$. Tính $MA$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{12*k}}}
+\saithuong{{{8*k}}}{Trừ bình phương hai độ dài rồi khai căn bậc hai.}
+\saithuong{{{144*k*k}}}{Giá trị đó là bình phương độ dài đoạn tiếp tuyến.}
+\loigiai{$MA=\sqrt{{{13*k}}^2-{{5*k}}^2}={{12*k}}$.}
+\end{exfb}
+
+\mannho{Tính OM}
+\begin{exfb}
+\muc{3}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $MA=8$, $OA=6$. Tính $OM$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{10}
+\saithuong{14}{Cộng bình phương hai cạnh góc vuông rồi khai căn bậc hai.}
+\saithuong{100}{Giá trị đó là bình phương của độ dài cần tìm.}
+\loigiai{$OM=\sqrt{6^2+8^2}=10$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Điền biểu thức tính $OM$. \dien{$\sqrt{OA^2+MA^2}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{$OA+MA$}{$\sqrt{MA^2-OA^2}$}
+\loigiai{Cạnh $OM$ đối diện với góc vuông tại $A$, nên là cạnh huyền. $OM^2=OA^2+MA^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{3*k}}$, $MA={{4*k}}$. Tính $OM$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{5*k}}}
+\saithuong{{{3*k+4*k}}}{Cộng hai bình phương rồi khai căn bậc hai.}
+\saithuong{{{5*k*5*k}}}{Kết quả đó là bình phương của cạnh huyền.}
+\loigiai{$OM=\sqrt{{{3*k}}^2+{{4*k}}^2}={{5*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ k = chon(1, 2, 3)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{4*k}}$, $MA={{3*k}}$. Tính $OM$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\choice{\True ${{5*k}}$}{${{7*k}}$ \sai{Cạnh huyền không bằng tổng độ dài hai cạnh góc vuông.}}{${{25*k*k}}$ \sai{Cần khai căn bậc hai để tìm độ dài cạnh huyền.}}
+\loigiai{$OM=\sqrt{{{4*k}}^2+{{3*k}}^2}={{5*k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{3*k}}$, $MA={{4*k}}$. Điền độ dài $OM$. \dien{${{5*k}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\thenhieu{${{7*k}}$}{${{k}}$}
+\loigiai{$OM=\sqrt{{{3*k}}^2+{{4*k}}^2}={{5*k}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{3}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{4*k}}$, $MA={{3*k}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\dong{$OM^2=OA^2+MA^2$.}
+\dong{$OM^2={{25*k*k}}$.}
+\dongsai{$OM={{25*k*k}}$.}{Cần khai căn bậc hai của kết quả ở dòng tính bình phương.}
+\loigiai{$OM=\sqrt{{{4*k}}^2+{{3*k}}^2}={{5*k}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(1, 2)
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA={{5*k}}$, $MA={{12*k}}$. Tính $OM$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{13*k}}}
+\saithuong{{{17*k}}}{Cộng hai bình phương rồi khai căn bậc hai.}
+\saithuong{{{169*k*k}}}{Kết quả đó là bình phương của cạnh huyền.}
+\loigiai{$OM=\sqrt{{{5*k}}^2+{{12*k}}^2}={{13*k}}$.}
+\end{exfb}
+
+\end{tram}
+
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k9-b16:1}
+%@ r = chon(2, 3, 4)
+Một lối đi thẳng $d$ cách tâm $O$ của đài phun nước ${{r+2}}\,\text{m}$. Đài có dạng hình tròn bán kính ${{r}}\,\text{m}$. Lối đi có giao với đường tròn viền đài không?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(0,-1.78){H}
+\tkzDefPoint(-1.65,-1.78){U}
+\tkzDefPoint(1.8,-1.78){V}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,H)
+\tkzDrawSegment(U,V)
+\tkzMarkRightAngle[size=.15](O,H,V)
+\tkzDrawPoints(O,A,H)
+\tkzLabelPoints[above left](O)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](H)
+\node at (1.96,-1.78) {$d$};
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Hãy so sánh khoảng cách từ tâm đến lối đi với bán kính đài.}}
+\loigiai{Khoảng cách từ tâm đến lối đi lớn hơn bán kính đài.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b16:3}
+%@ a = chon(4, 6, 8)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $MA={{a}}\,\text{cm}$. Điền độ dài $MB$. \dien{${{a}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\thenhieu{${{a/2}}\,\text{cm}$}{${{2*a}}\,\text{cm}$}
+\loigiai{$MA=MB$ vì hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+\kn{k9-b16:2}
+Đường thẳng $d$ vuông góc với $OA$ tại $K$ như hình, $A$ thuộc $(O)$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDefPoint(-1.6,2.07){E}
+\tkzDefPoint(1.6,2.07){F}
+\tkzDefPoint(0,2.07){K}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment[dashed](A,K)
+\tkzMarkRightAngle[size=.15](A,K,F)
+\node at (1.81,2.07) {$d$};
+\tkzDrawPoints(K)
+\tkzLabelPoints[above](K)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](A)
+\end{tikzpicture}
+\dong{$K$ nằm ngoài $(O)$.}
+\dong{$d$ không đi qua $A$.}
+\dongsai{$d$ là tiếp tuyến tại $A$.}{Đường thẳng phải đi qua đầu mút của bán kính trên đường tròn.}
+\loigiai{$d$ không đi qua $A$, nên không là tiếp tuyến tại $A$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b16:4}
+%@ k = chon(1, 2)
+Một sợi dây thẳng từ $M$ tiếp xúc với mép bánh xe tròn tâm $O$ tại $A$. Biết $OM={{5*k}}\,\text{dm}$, bán kính $OA={{3*k}}\,\text{dm}$. Tính độ dài $MA$ theo đề-xi-mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.2,0){A}
+\tkzDefPoint(1.2,1.6){M}
+\tkzDefPoint(1.2,-0.48){X}
+\tkzDefPoint(1.2,1.9500000000000002){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{{{4*k}}}
+\saithuong{{{2*k}}}{Không trừ trực tiếp hai độ dài.}
+\saithuong{{{16*k*k}}}{Cần khai căn bậc hai để tìm độ dài.}
+\loigiai{$MA=\sqrt{{{5*k}}^2-{{3*k}}^2}={{4*k}}$. Đơn vị là đề-xi-mét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k9-b16:1}
+Nối mỗi đường thẳng trong hình với số giao điểm của nó với đường tròn $(O)$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.65,0.73){U}
+\tkzDefPoint(1.65,0.73){V}
+\tkzDefPoint(-1.65,1.35){X}
+\tkzDefPoint(1.65,1.35){Y}
+\tkzDefPoint(-1.65,-1.7){E}
+\tkzDefPoint(1.65,-1.7){F}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(U,V)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(E,F)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\node at (1.86,0.73) {$c$};
+\node at (1.86,1.35) {$a$};
+\node at (1.86,-1.7) {$b$};
+\end{tikzpicture}
+\pair{$a$}{$1$}
+\pair{$b$}{$0$}
+\pair{$c$}{$2$}
+\loigiai{$a$ tiếp xúc, $b$ không giao, còn $c$ cắt $(O)$ tại hai điểm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b16:3}
+%@ g = chon(40, 60, 70)
+Từ $M$ kẻ hai tiếp tuyến $MA,MB$ đến đường tròn $(O)$. Biết $\widehat{AMB}={{g}}^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.9,1.2){A}
+\tkzDefPoint(0.9,-1.2){B}
+\tkzDefPoint(2.5,0){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzMarkRightAngle[size=.15](M,B,O)
+\tkzMarkAngle[size=.24](A,M,B)
+\tkzDrawPoints(O,A,B,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc cần cộng thành một góc bẹt.}
+\saithuong{{{360-g}}}{Tổng bốn góc còn gồm hai góc vuông tại các tiếp điểm.}
+\loigiai{Hai góc tại $A$ và $B$ đều vuông, nên $\widehat{AOB}=(180-{{g}})^\circ={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b16:2}
+Một thanh thẳng theo tia $Ax$ chạm bánh xe tròn tâm $O$ tại $A$. Điền số đo góc giữa hai tia $AO$ và $Ax$. \dien{$90^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(1.62,1.32){X}
+\tkzDefPoint(-1.65,1.32){U}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(U,X)
+\tkzMarkRightAngle[size=.15](O,A,X)
+\node at (1.78,1.32) {$x$};
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above](A)
+\end{tikzpicture}
+\thenhieu{$45^\circ$}{$180^\circ$}
+\loigiai{$Ax\perp OA$ nên $\widehat{OAx}=90^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b16:4}
+Điểm $M$ nằm trên tiếp tuyến tại $A$ của đường tròn $(O)$. Biết $OA=8$, $MA=15$. Tính $OM$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.6,0){A}
+\tkzDefPoint(1.6,1.2){M}
+\tkzDefPoint(1.6,-0.48){X}
+\tkzDefPoint(1.6,1.5499999999999998){Y}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(X,Y)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,M)
+\tkzMarkRightAngle[size=.15](O,A,M)
+\tkzDrawPoints(O,A,M)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](M)
+\end{tikzpicture}
+\shortans{17}
+\saithuong{23}{Cộng hai bình phương rồi khai căn bậc hai.}
+\saithuong{289}{Kết quả đó là bình phương của cạnh huyền.}
+\loigiai{$OM=\sqrt{8^2+15^2}=17$.}
+\end{exfb}
+
+\end{tram}
