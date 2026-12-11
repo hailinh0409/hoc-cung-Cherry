@@ -161,11 +161,14 @@ Cho hình vẽ, $Ax\parallel By$, điểm $O$ nằm giữa hai đường thẳng
 
 \begin{extf}
 %@ k = ngaunhien(15, 75)
+%@ s1 = chon(0, 1)
+%@ s2 = chon(0, 1)
+%@ s4 = chon(0, 1)
 Hai đường thẳng $xx'$ và $yy'$ cắt nhau tại $O$, $\widehat{xOy}={{2*k}}^\circ$. Tia $Ot$ là tia phân giác của $\widehat{xOy}$, tia $Ot'$ là tia phân giác của $\widehat{x'Oy'}$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $\widehat{x'Ot'}={{k}}^\circ$}
-{\True $\widehat{yOt'}={{180-k}}^\circ$}
+\choiceTF{\Neu{s1 == 1} $\widehat{x'Ot'}={{s1*k + (1-s1)*2*k}}^\circ$ \sai{$\widehat{x'Oy'}=\widehat{xOy}={{2*k}}^\circ$ (đối đỉnh), $Ot'$ là phân giác nên $\widehat{x'Ot'}={{k}}^\circ$.}}
+{\Neu{s2 == 1} $\widehat{yOt'}={{s2*(180-k) + (1-s2)*(180-2*k)}}^\circ$ \sai{$\widehat{yOt'}=\widehat{yOx'}+\widehat{x'Ot'}={{180-2*k}}^\circ+{{k}}^\circ={{180-k}}^\circ$.}}
 {\True Hai tia $Ot$ và $Ot'$ là hai tia đối nhau.}
-{$\widehat{tOx'}={{180-2*k}}^\circ$ \sai{$\widehat{tOx'}$ kề bù với $\widehat{xOt}={{k}}^\circ$ nên bằng ${{180-k}}^\circ$. Còn ${{180-2*k}}^\circ$ là $\widehat{yOx'}$.}}
+{\Neu{s4 == 1} $\widehat{tOx'}={{s4*(180-k) + (1-s4)*(180-2*k)}}^\circ$ \sai{$\widehat{tOx'}$ kề bù với $\widehat{xOt}={{k}}^\circ$ nên bằng ${{180-k}}^\circ$. Còn ${{180-2*k}}^\circ$ là $\widehat{yOx'}$.}}
 \loigiai{$\widehat{x'Oy'}=\widehat{xOy}={{2*k}}^\circ$ (đối đỉnh) nên $\widehat{x'Ot'}={{k}}^\circ$. $\widehat{yOx'}=180^\circ-{{2*k}}^\circ={{180-2*k}}^\circ$, nên $\widehat{yOt'}={{180-2*k}}^\circ+{{k}}^\circ={{180-k}}^\circ$. $\widehat{tOt'}=\widehat{tOy}+\widehat{yOt'}={{k}}^\circ+{{180-k}}^\circ=180^\circ$ nên $Ot$, $Ot'$ đối nhau. $\widehat{tOx'}=180^\circ-{{k}}^\circ={{180-k}}^\circ$.}
 \end{extf}
 
@@ -181,14 +184,16 @@ Cho $\widehat{xOy}={{a}}^\circ$. Vẽ tia $Oz$ vuông góc với $Ox$ sao cho $O
 
 \begin{ex}
 %@ p = ngaunhien(50, 80)
-%@ q = ngaunhien(50, 80)
-%@ dieukien: p != q
+%@ r = ngaunhien(50, 80)
+%@ s = chon(0, 1)
+%@ dieukien: s == 1 || r != p
+%@ q = s*p + (1 - s)*r
 Đường thẳng $c$ cắt hai đường thẳng $a$, $b$ lần lượt tại $A$, $B$. Lấy $M\in a$, $N\in b$ nằm khác phía đối với $c$, $\widehat{MAB}={{p}}^\circ$, $\widehat{ABN}={{q}}^\circ$. Kết luận nào đúng?
-\choice{\True $a$ và $b$ cắt nhau}
-{$a\parallel b$ \sai{Hai góc so le trong ${{p}}^\circ$ và ${{q}}^\circ$ không bằng nhau.}}
-{Chưa đủ dữ kiện để kết luận \sai{Nếu $a\parallel b$ thì hai góc so le trong phải bằng nhau. Chúng không bằng nhau nên $a$, $b$ không song song.}}
+\choice{\Neu{s == 0} $a$ và $b$ cắt nhau \sai{Hai góc so le trong bằng nhau thì $a\parallel b$.}}
+{\Neu{s == 1} $a\parallel b$ \sai{Hai góc so le trong ${{p}}^\circ$ và ${{q}}^\circ$ không bằng nhau.}}
+{Chưa đủ dữ kiện để kết luận \sai{So sánh cặp góc so le trong là kết luận được $a$, $b$ song song hay cắt nhau.}}
 {$a\perp b$ \sai{Không có dữ kiện nào cho góc giữa $a$ và $b$ là góc vuông.}}
-\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ là cặp góc so le trong. Nếu $a\parallel b$ thì chúng bằng nhau, nhưng ${{p}}^\circ\ne{{q}}^\circ$. Vậy $a$ và $b$ không song song, tức là cắt nhau.}
+\loigiai{$\widehat{MAB}$, $\widehat{ABN}$ là cặp góc so le trong. Nếu chúng bằng nhau thì $a\parallel b$. Nếu chúng không bằng nhau thì $a$, $b$ không song song, tức là cắt nhau (vì nếu $a\parallel b$ thì hai góc so le trong phải bằng nhau).}
 \end{ex}
 
 \begin{exsd}
@@ -221,7 +226,7 @@ Cho hình vẽ, $Ax\parallel By$ ($Ax$, $By$ nằm khác phía đối với đư
 \man{4}{Vận dụng cao}
 
 \begin{exfb}
-%@ n = ngaunhien(3, 6)
+%@ n = ngaunhien(3, 15)
 Có ${{n}}$ đường thẳng phân biệt cùng đi qua điểm $O$. Có bao nhiêu cặp góc đối đỉnh (không kể góc bẹt) tạo bởi các đường thẳng đó?
 \goiy{Xét từng cặp hai đường thẳng: hai đường thẳng cắt nhau tạo ra mấy cặp góc đối đỉnh?}
 \shortans{{{n*(n-1)}}}
