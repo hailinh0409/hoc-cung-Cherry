@@ -1,5 +1,5 @@
-/* ---------- Thử thách 60 giây (thầy yêu cầu 10/12/2026; bản thử CHỈ TÀI KHOẢN GIÁO VIÊN) ----------
-   File này ghép vào public/gv.js (scripts/gv-nguon.mjs), nên máy học sinh không tải và không thấy gì khác.
+/* ---------- Thử thách 60 giây (thầy yêu cầu 10/12/2026; mở cho học sinh 11/12/2026) ----------
+   File này ghép vào public/moi.js (scripts/gv-nguon.mjs moiNguon), mọi tài khoản tải lúc đăng nhập.
    Thầy chốt: đặt trong trang Thi đấu, dưới nút Thi đấu đơn (phương án A) + nhiệm vụ ngày "Chơi 1 lượt Thử thách" (D)
    + bảng xếp hạng Thử thách chỉ top 10. Lấy ý từ Góc đố của Cherry (Lật thẻ tìm cặp, Ước lượng nhanh, Phán quyết).
    3 trò, mỗi lượt 60 giây, sai trừ 3 giây, số tự sinh theo khối (thầy không phải soạn):
@@ -11,8 +11,7 @@
    Điểm = số câu đúng trong 60 giây. Thưởng (mỗi trò, mỗi ngày): +1 quả lượt đầu đạt mốc, +2 quả khi phá kỷ lục của chính em
    (lần đầu chơi chỉ ghi kỷ lục). Quả tính chung trần ngày CV_NGAY với trận Thi đấu (addCV(n,1)).
    Dữ liệu: P.tt = {w: tuần, nn/nc/pq: điểm cao nhất tuần, b: {kỷ lục mọi lúc}, dm: {ngày đã nhận quả mốc}, dk: {ngày đã nhận quả kỷ lục}}.
-   Bảng xếp hạng: máy chủ chép P.tt vào thẻ gọn (lib/xep-hang.js theOf) và gửi top 10 tuần của khối em.
-   Khi thầy chốt cho học sinh: chuyển file này sang app (hoặc tải riêng như luyen-tap.js), bỏ điều kiện GV() ở ttMo. */
+   Bảng xếp hạng: máy chủ chép P.tt vào thẻ gọn (lib/xep-hang.js theOf) và gửi top 10 tuần của khối em. */
 const TT_GIAY=60,TT_PHAT=3;
 const TT_TRO={
   nn:{n:'Nối nhanh',c:'#3aa8e0',d:'#2584b8',moc:8,ico:'⇄',m:'Chạm hai thẻ bằng nhau'},
@@ -21,8 +20,8 @@ const TT_TRO={
 const TT_BOLT=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z" fill="#ff7a59" stroke="#b8285c" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 let TT=null; // lượt đang chơi
 
-// Có Thử thách không (bản thử: chỉ giáo viên). Khi mở cho học sinh: return true
-function ttMo(){return GV()}
+// Có Thử thách không (mở cho mọi tài khoản 11/12/2026)
+function ttMo(){return true}
 const ttRnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const ttPick=a=>a[Math.floor(Math.random()*a.length)];
 const ttKhoi=()=>{const k=parseInt(curK||ACC&&ACC.khoi,10);return k>=6&&k<=9?k:k>9?9:6};

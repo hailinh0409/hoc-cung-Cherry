@@ -1,5 +1,5 @@
-/* ---------- Thanh dưới 4 mục + Trang chủ dạng lưới (thầy yêu cầu 10/12/2026; bản thử CHỈ TÀI KHOẢN GIÁO VIÊN) ----------
-   File này ghép vào public/gv.js (scripts/gv-nguon.mjs), nên máy học sinh không tải và không thấy gì khác.
+/* ---------- Thanh dưới 4 mục + Trang chủ dạng lưới (thầy yêu cầu 10/12/2026; mở cho học sinh 11/12/2026) ----------
+   File này ghép vào public/moi.js (scripts/gv-nguon.mjs moiNguon), mọi tài khoản tải lúc đăng nhập.
    1. Thanh dưới cố định: Trang chủ · Nhiệm vụ · Thi đấu · Luyện tập. Có ở mọi màn, chỉ ẩn khi vào bài làm (play, trạm, lý thuyết, đấu…).
       Một phần tử #gnav, mỗi lần show() thì chuyển vào cuối màn đang mở (client/app.js show gọi gnavOn).
    2. Bấm là vào thẳng trang; riêng Luyện tập mở bảng chọn (ltPanel của public/luyen-tap.js).
@@ -7,14 +7,14 @@
       chọn bằng nút gạt ở đầu trang). Mỗi chủ đề: thanh màu dính trên + mỗi bài một hàng + hàng Ôn chủ đề.
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
-   Khi thầy chốt cho học sinh: bỏ điều kiện GV() ở gnavOn và trangChu, đưa CSS vào app (xem docs/tien-do/claude-project-thread-056pzl.md). */
+ */
 const GN_HIEN=['subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
 const GN_THE={subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'rk',ontap:'lt',redo:'lt'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>'};
 let GN_LT=false;
-function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.toggle('gvn',GV());
-  if(!GV()||!GN_HIEN.includes(id)){if(el)el.remove();return}
+function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.add('gvn');
+  if(!GN_HIEN.includes(id)){if(el)el.remove();return}
   if(!el){el=document.createElement('nav');el.id='gnav';el.className='bnav gnav'}
   $('#'+id).appendChild(el);GN_LT=false;gnavVe(id);
   // Thanh Học | Cá nhân cũ ẩn khi có thanh mới: chạm ảnh đại diện ở thanh trên để vào Trang cá nhân (có Đăng xuất)
@@ -28,7 +28,7 @@ function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).
   el.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{sfx.tap();gnavDi(b.dataset.gn,id)});
   el.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{sfx.tap();GN_LT=false;gnavVe(id)});
   if(GN_LT){if(window.__ltOK){bindLuyen(LT);el.querySelectorAll('[data-lt]').forEach(b=>b.addEventListener('click',()=>{GN_LT=false;const p=el.querySelector('.gnlt');if(p)gnavVe()}))}
-    else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, thầy thử lại nhé.'))}}
+    else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, em thử lại nhé.'))}}
 function gnavDi(k,id){if(k==='lt'){GN_LT=!GN_LT;return gnavVe(id)}GN_LT=false;
   if(k==='home'){if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
   if(k==='nv')return nhiemVu();if(k==='rk')return ranked()}
@@ -58,8 +58,9 @@ function tcGom(k){const M={ds:[],hh:[]},hk={ds:false,hh:false};let ch=null;
   return M}
 const tcKey=()=>'ltt-tc:'+(ACC&&ACC.id||'')+':'+curK;
 function tcO(t,i,ts){const j=ts.indexOf(t),b=bestOf(t,i);return b>0?'done':quaOf(t,i)?'weak':(hasTram(t)?tramOpen(ts,j,i):topicOpen(ts,j))?'open':'lock'}
-function trangChu(){const J=$('#journey');if(!GV()){J.classList.remove('tc');return false}
+function trangChu(){const J=$('#journey');
   J.classList.add('tc');show('journey');const oh=$('#tcHop');if(oh)oh.remove();
+  setTimeout(()=>{if(!window.__ltOK)loadLT().then(()=>gnavVe()).catch(()=>{});loadCN().catch(()=>{})},1500); // như journey(): tải sẵn Luyện tập, Trang cá nhân
   let B=$('#tchu');if(!B){B=document.createElement('div');B.id='tchu';B.className='tchu';J.insertBefore(B,$('#tmap'))}
   const M=tcGom(curK),m=(()=>{try{const v=localStorage.getItem(tcKey());if(v==='ds'||v==='hh')return v}catch(e){}return M.ds.length||!M.hh.length?'ds':'hh'})();
   TC_DS={};for(const k of ['ds','hh'])TC_DS[k]=M[k].flatMap(c=>c.bai.filter(x=>x.t&&hasQ(x.t)).map(x=>x.t));

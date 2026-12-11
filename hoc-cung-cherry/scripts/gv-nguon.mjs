@@ -32,12 +32,18 @@ export function topNames(src) {
 
 export function gvSource() {
   const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  // Thanh dưới 4 mục + Trang chủ dạng lưới (client/trang-chu.js, .css): bản thử chỉ giáo viên thấy (10/12/2026)
-  // Thử thách 60 giây trong trang Thi đấu (client/thu-thach.js, .css): bản thử chỉ giáo viên thấy (10/12/2026)
-  const src = R('gv.js') + '\n' + R('trang-chu.js') + '\n' + R('thu-thach.js');
+  const src = R('gv.js');
+  return src + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
+}
+
+// Bản mới cho học sinh (thầy mở 11/12/2026): thanh dưới 4 mục + Trang chủ danh sách (client/trang-chu.js, .css)
+// và Thử thách 60 giây (client/thu-thach.js, .css). Gói thành public/moi.js, mọi tài khoản tải lúc đăng nhập (client/app.js loadMoi).
+export function moiNguon() {
+  const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const src = R('trang-chu.js') + '\n' + R('thu-thach.js');
   const css = transformSync(R('trang-chu.css') + '\n' + R('thu-thach.css'), { loader: 'css', target: ['chrome64', 'safari12'], minify: true }).code;
   return src + `\n(function(){var s=document.createElement('style');s.textContent=${JSON.stringify(css)};document.head.appendChild(s)})();`
-    + `\nObject.assign(window,{${topNames(src).join(',')}});window.__gvOK=1;\n`;
+    + `\nObject.assign(window,{${topNames(src).join(',')}});window.__moiOK=1;\n`;
 }
 
 // Dạng câu kéo/chạm thẻ (client/q2.js) kèm CSS của nó (client/q2.css, nén) thay vào chỗ '@@Q2CSS@@' (09/12/2026)
