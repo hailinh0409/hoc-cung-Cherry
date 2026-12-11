@@ -68,57 +68,57 @@ function ttMoi(f,tranh){const G=ttGap();let c=null;for(let i=0;i<60;i++){c=f();i
 
 /* ---------- Nối nhanh: mỗi mẫu chọn một giá trị {dap: đáp số cuối, cach: [các cách viết giá trị đó]} ---------- */
 const TT_CAP={
-  6:[[1,()=>{const v=ttRnd(12,99);return {k:'v'+v,dap:ttS(v),cach:[
+  6:[[1,()=>{const v=ttRnd(6,40);return {k:'v'+v,dap:ttS(v),cach:[
        ()=>{const u=ttUoc(v).filter(d=>d<=12);if(!u.length)return null;const d=ttPick(u);return `${d} \\times ${v/d}`},
        ()=>{const a=ttRnd(3,v-3);return `${a} + ${v-a}`},
-       ()=>{const b=ttRnd(4,60);return `${v+b} - ${b}`},
-       ()=>{const m=ttRnd(2,9);return `${v*m} : ${m}`},
+       ()=>{const b=ttRnd(2,20);return `${v+b} - ${b}`},
+       ()=>{const m=ttRnd(2,5);return v*m<=100?`${v*m} : ${m}`:null},
        ()=>{const a=ttRnd(2,6),b=ttRnd(2,9),c=v-a*b;return c>0?`${a} \\cdot ${b} + ${c}`:null},
        ()=>{for(const [b,e] of [[2,4],[2,5],[2,6],[3,3],[3,4],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2]])if(b**e===v)return `${b}^{${e}}`;return null}]}}],
-     [6,()=>{const q=ttPick([2,3,4,5,6,8,9,10,12]),p=ttPick([...Array(2*q).keys()].filter(x=>x>0&&ttGcd(x,q)===1&&x!==q));
+     [6,()=>{const q=ttPick([2,3,4,5,6,8,10]),p=ttPick([...Array(2*q).keys()].filter(x=>x>0&&ttGcd(x,q)===1&&x!==q));
        const tp={2:[5,1],4:[25,2],5:[2,1],8:[125,3],10:[1,1]}[q];
        return {k:'f'+ttKF(p,q),dap:ttFr(p,q),cach:[
-       ()=>ttF(p,q),()=>{const m=ttRnd(2,7);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,5);return ttF(p*m,q*m)},
+       ()=>ttF(p,q),()=>{const m=ttRnd(2,4);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,3);return ttF(p*m,q*m)},
        ()=>tp&&ttCo(7)?ttS(+(p/q).toFixed(tp[1])):null,
        ()=>p>=2?(a=>`${ttF(a,q)} + ${ttF(p-a,q)}`)(ttRnd(1,p-1)):null,
        ()=>`${p} : ${q}`]}}]],
-  7:[[1,()=>{let v=ttRnd(-60,60);if(Math.abs(v)<4)v=-17;return {k:'v'+v,dap:ttS(v),cach:[
+  7:[[1,()=>{let v=ttRnd(-20,20);if(Math.abs(v)<2)v=-7;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>{const u=ttUoc(Math.abs(v)).filter(d=>d<=12);if(!u.length)return null;const d=ttPick(u),s=ttPick([1,-1]);return `${ttP(s*d)} \\cdot ${ttP(v/d/s)}`},
-       ()=>{const a=ttRnd(-40,40)||9;return `${ttS(a)} + ${ttP(v-a)}`},
-       ()=>{const b=ttRnd(-30,30)||-7;return `${ttS(v+b)} - ${ttP(b)}`},
-       ()=>{const m=ttRnd(2,9);return `${ttP(-v*m)} : ${ttP(-m)}`},
+       ()=>{const a=ttRnd(-15,15)||9;return `${ttS(a)} + ${ttP(v-a)}`},
+       ()=>{const b=ttRnd(-10,10)||-7;return `${ttS(v+b)} - ${ttP(b)}`},
+       ()=>{const m=ttRnd(2,4);return `${ttP(-v*m)} : ${ttP(-m)}`},
        ()=>!ttCo(2)?null:v>0?`\\left|${-v}\\right|`:`-\\left|${v}\\right|`,
-       ()=>v>0&&v<=25&&ttCo(2)?`\\sqrt{${v*v}}`:null,
+       ()=>v>0&&v<=12&&ttCo(2)?`\\sqrt{${v*v}}`:null,
        ()=>{for(const [b,e] of [[-2,3],[-2,4],[-2,5],[-3,2],[-3,3],[-4,2],[-5,2],[-6,2],[-7,2]])if(b**e===v)return `(${b})^{${e}}`;return null}]}}],
      [1,()=>{const q=ttPick([2,3,4,5,6,8,10]),s=ttPick([1,-1]),p=s*ttPick([...Array(2*q).keys()].filter(x=>x>0&&ttGcd(x,q)===1&&x!==q));
        const tp={2:1,4:2,5:1,8:3,10:1}[q];return {k:'f'+ttKF(p,q),dap:ttFr(p,q),cach:[
-       ()=>ttF(p,q),()=>{const m=ttRnd(2,6);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,6);return `\\dfrac{${-p*m}}{${-q*m}}`},
+       ()=>ttF(p,q),()=>{const m=ttRnd(2,4);return ttF(p*m,q*m)},()=>{const m=ttRnd(2,3);return `\\dfrac{${-p*m}}{${-q*m}}`},
        ()=>tp?ttS(+(p/q).toFixed(tp)):null,
-       ()=>{const a=ttRnd(-9,9)||1;return `${ttF(a,q)} + ${ttF(p-a,q).replace(/^-/,'(-')+(p-a<0?')':'')}`},
+       ()=>{const a=ttRnd(-5,5)||1;return `${ttF(a,q)} + ${ttF(p-a,q).replace(/^-/,'(-')+(p-a<0?')':'')}`},
        ()=>{const m=ttRnd(2,4);return `${ttF(p*m,q)} \\cdot ${ttF(1,m)}`},
        ()=>`${ttF(2*p,q)} : 2`]}}]],
-  8:[[1,()=>{const v=ttLe(),a=ttRnd(1,9),k=ttPick([1,1,1,2,3]),t=ttCo(2)?ttRnd(0,4):ttRnd(3,4),b=ttRnd(1,9);
+  8:[[1,()=>{const v=ttLe(),a=ttRnd(1,5),k=ttPick([1,1,1,2]),t=ttCo(2)?ttRnd(0,4):ttRnd(3,4),b=ttRnd(1,6);
        const K=k===1?'':String(k);
        if(t===0)return {k:`p0${v}${k}_${a}`,cach:[()=>`(${K}${v} + ${a})^{2}`,()=>ttDa([[k*k,2],[2*k*a,1],[a*a,0]],v)]};
        if(t===1)return {k:`p1${v}${k}_${a}`,cach:[()=>`(${K}${v} - ${a})^{2}`,()=>ttDa([[k*k,2],[-2*k*a,1],[a*a,0]],v)]};
        if(t===2)return {k:`p2${v}${k}_${a}`,cach:[()=>`(${K}${v} - ${a})(${K}${v} + ${a})`,()=>ttDa([[k*k,2],[-a*a,0]],v)]};
        if(t===3)return {k:`p3${v}${a}_${b}`,cach:[()=>`(${v} + ${a})(${v} + ${b})`,()=>ttDa([[1,2],[a+b,1],[a*b,0]],v)]};
        return {k:`p4${v}${a}_${b}`,cach:[()=>`${a===1?'':a}${v}(${v} + ${b})`,()=>ttDa([[a,2],[a*b,1]],v)]}}],
-     [2,()=>{const a=ttPick([20,30,40,50,60,70,80,90,100]),d=ttRnd(1,9),v=a*a-d*d;return {k:'v'+v,dap:ttS(v),cach:[
+     [2,()=>{const a=10,d=ttRnd(1,4),v=a*a-d*d;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`${a+d} \\cdot ${a-d}`,()=>`${a}^{2} - ${d}^{2}`,()=>ttS(v)]}}],
-     [2,()=>{const a=ttRnd(11,99),b=ttRnd(1,9);const v=(a+b)*(a-b);return {k:'v'+v,dap:ttS(v),cach:[()=>`${a}^{2} - ${b}^{2}`,()=>`${a+b} \\cdot ${a-b}`,()=>ttS(v)]}}]],
-  9:[[3,()=>{const a=ttRnd(2,9),b=ttPick([2,3,5,6,7,10,11]),s=ttPick(ttUoc(a).concat([1]));return {k:`r${a}_${b}`,dap:`${a}\\sqrt{${b}}`,cach:[
+     [2,()=>{const a=ttRnd(4,10),b=ttRnd(1,a-1);const v=(a+b)*(a-b);return {k:'v'+v,dap:ttS(v),cach:[()=>`${a}^{2} - ${b}^{2}`,()=>`${a+b} \\cdot ${a-b}`,()=>ttS(v)]}}]],
+  9:[[3,()=>{const a=ttRnd(2,5),b=ttPick(a>3?[2,3,5]:[2,3,5,6,7]),s=ttPick(ttUoc(a).concat([1]));return {k:`r${a}_${b}`,dap:`${a}\\sqrt{${b}}`,cach:[
        ()=>`\\sqrt{${a*a*b}}`,()=>`${a}\\sqrt{${b}}`,
        ()=>{const m=ttRnd(1,a-1);return `${m===1?'':m}\\sqrt{${b}} + ${a-m===1?'':a-m}\\sqrt{${b}}`},
-       ()=>{const c=ttPick([2,3,5]);return c===b?null:`\\dfrac{\\sqrt{${a*a*b*c}}}{\\sqrt{${c}}}`},
+       ()=>{const c=ttPick([2,3]);return c===b||a*a*b*c>150?null:`\\dfrac{\\sqrt{${a*a*b*c}}}{\\sqrt{${c}}}`},
        ()=>s>1?`${a/s===1?'':a/s}\\sqrt{${b*s*s}}`:`\\sqrt{${a*a}} \\cdot \\sqrt{${b}}`, // viết tự nhiên 3√20, không viết √20 · 3 (thầy 10/12)
-       ()=>{const m=ttRnd(1,4);return `${a+m}\\sqrt{${b}} - ${m===1?'':m}\\sqrt{${b}}`}]}}],
-     [3,()=>{const v=ttRnd(2,15);return {k:'v'+v,dap:ttS(v),cach:[
-       ()=>`\\sqrt{${v*v}}`,()=>v<=6?`\\sqrt[3]{${v**3}}`:null,
-       ()=>{const p=ttPick([2,3,5,6,7]);return `\\dfrac{\\sqrt{${p*v*v}}}{\\sqrt{${p}}}`},
-       ()=>{const p=ttPick([2,3,5]);return `\\sqrt{${p*v*v}} : \\sqrt{${p}}`},
-       ()=>`\\sqrt{${v*v*4}} : 2`,()=>`\\left|${-v}\\right|`]}}],
-     [3,()=>{const [x,y]=ttPick([[3,2],[5,2],[5,3],[6,5],[7,2],[7,3],[7,5],[10,3],[11,2],[11,7],[13,5]]);const v=x-y;return {k:'v'+v,dap:ttS(v),cach:[
+       ()=>{const m=ttRnd(1,3);return `${a+m}\\sqrt{${b}} - ${m===1?'':m}\\sqrt{${b}}`}]}}],
+     [3,()=>{const v=ttRnd(2,10);return {k:'v'+v,dap:ttS(v),cach:[
+       ()=>`\\sqrt{${v*v}}`,()=>v<=5?`\\sqrt[3]{${v**3}}`:null,
+       ()=>{const p=ttPick([2,3]);return v<=6?`\\dfrac{\\sqrt{${p*v*v}}}{\\sqrt{${p}}}`:null},
+       ()=>{const p=ttPick([2,3]);return v<=6?`\\sqrt{${p*v*v}} : \\sqrt{${p}}`:null},
+       ()=>v<=6?`\\sqrt{${v*v*4}} : 2`:null,()=>`\\left|${-v}\\right|`]}}],
+     [3,()=>{const [x,y]=ttPick([[3,2],[5,2],[5,3],[6,5],[7,2],[7,3],[7,5],[10,3]]);const v=x-y;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`(\\sqrt{${x}} - \\sqrt{${y}})(\\sqrt{${x}} + \\sqrt{${y}})`,()=>`${x} - ${y}`,()=>`\\sqrt{${v*v}}`]}}]]};
 // Thầy chốt 10/12: thẻ bên phải chỉ là ĐÁP SỐ CUỐI (số, phân số tối giản, căn đã rút gọn, đa thức đã khai triển);
 // thẻ bên trái là một cách viết khác (có tham số nên không lặp). Khoá k = đáp số (bỏ tên biến: y²+7y+6 và a²+7a+6 coi là trùng), nên trên màn không có hai đáp số trùng nhau.
@@ -142,37 +142,36 @@ function ttNhieu(v,loi,gan){const o=[],co=new Set([String(v)]);
 const ttPhanSo=(q,a,loi)=>{const nh=[...new Set(loi)].filter(x=>x!==a).slice(0,3);return nh.length===3?{q,a,nh,id:'c'+q}:null};
 const ttSo=(q,v,loi,gan)=>({q,a:ttS(v),nh:ttNhieu(v,loi,gan).map(ttS),id:'c'+q});
 const TT_NHAM={
-  6:[()=>{const a=ttRnd(12,89),b=ttRnd(11,89);return ttPick([ttSo(`${a} + ${b}`,a+b,[a+b+10,a+b-10]),ttSo(`${a+b} - ${b}`,a,[a+10,a-10])])},
-     ()=>{const a=ttRnd(3,12),b=ttRnd(3,12);return ttPick([ttSo(`${a} \\times ${b}`,a*b,[a*b+a,a*b-b,a*(b+1)]),ttSo(`${a*b} : ${a}`,b,[b+1,b-1,a])])},
-     ()=>{const a=ttRnd(12,49),b=ttRnd(3,9),c=ttRnd(2,4),e=ttRnd(2,c===2?7:4);const x=ttRnd(2,40),y=ttRnd(2,40);return ttPick([ttSo(`${a} \\times ${b}`,a*b,[a*b+10,a*b-10,a*b+b]),ttSo(`${c}^{${e}}`,c**e,[c*e,c**(e+1),c**(e-1)]),ttCo(3)&&ttSo(`(-${x}) + ${y}`,y-x,[x-y,-x-y])].filter(Boolean))},
-     ()=>{const x=ttRnd(5,60),a=ttRnd(5,40),g=ttRnd(2,9),m=ttRnd(2,9),n=ttRnd(2,9);
+  6:[()=>{const a=ttRnd(6,40),b=ttRnd(5,40);return ttPick([ttSo(`${a} + ${b}`,a+b,[a+b+10,a+b-10]),ttSo(`${a+b} - ${b}`,a,[a+10,a-10])])},
+     ()=>{const a=ttRnd(3,9),b=ttRnd(3,9);return ttPick([ttSo(`${a} \\times ${b}`,a*b,[a*b+a,a*b-b,a*(b+1)]),ttSo(`${a*b} : ${a}`,b,[b+1,b-1,a])])},
+     ()=>{const a=ttRnd(11,15),b=ttRnd(2,5),c=ttRnd(2,4),e=ttRnd(2,c===2?6:c===3?3:2);const x=ttRnd(2,20),y=ttRnd(2,20);return ttPick([ttSo(`${a} \\times ${b}`,a*b,[a*b+10,a*b-10,a*b+b]),ttSo(`${c}^{${e}}`,c**e,[c*e,c**(e+1),c**(e-1)]),ttCo(3)&&ttSo(`(-${x}) + ${y}`,y-x,[x-y,-x-y])].filter(Boolean))},
+     ()=>{const x=ttRnd(3,30),a=ttRnd(2,20),g=ttRnd(2,6),m=ttRnd(2,5),n=ttRnd(2,5);
        return ttPick([ttSo(`x + ${a} = ${x+a} \\Rightarrow x = ?`,x,[x+2*a,x+a]),ttSo(`x - ${a} = ${x} \\Rightarrow x = ?`,x+a,[x-a,x]),
          ttGcd(m,n)===1&&m!==n&&ttCo(2)?ttSo(`ƯCLN$(${g*m}, ${g*n})$`,g,[g*m*n,1,g*Math.min(m,n)]):ttSo(`${g} \\cdot ${m} + ${g} \\cdot ${n}`,g*(m+n),[g*m+n,g*(m+n)+g]),
          ttCo(6)&&(q=>{const p=ttRnd(1,q-1),r=ttRnd(1,q-1);return ttPhanSo(`${ttF(p,q)} + ${ttF(r,q)}`,ttFr(p+r,q),[ttF(p+r,2*q),ttFr(p*r,q),ttFr(p+r+1,q),ttFr(p+r-1,q),ttFr(p+r,q+1)])})(ttPick([3,4,5,6,7,8,9,10]))].filter(Boolean))}],
-  7:[()=>{const a=ttRnd(2,40),b=ttRnd(2,40);return ttPick([ttSo(`(-${a}) + ${b}`,b-a,[a-b,-a-b]),ttSo(`${a} - ${b}`,a-b,[b-a,a+b]),ttSo(`${a} - (-${b})`,a+b,[a-b,-a-b])])},
-     ()=>{const a=ttRnd(2,12),b=ttRnd(2,12);return ttPick([ttSo(`(-${a}) \\cdot ${b}`,-a*b,[a*b,-a-b]),ttSo(`(-${a}) \\cdot (-${b})`,a*b,[-a*b,a+b]),ttSo(`(-${a*b}) : ${b}`,-a,[a,-b])])},
-     ()=>{const [b,e]=ttPick([[2,ttRnd(2,6)],[3,ttRnd(2,4)],[1,ttRnd(5,9)],[4,ttRnd(2,3)],[5,ttRnd(2,3)],[ttRnd(6,9),2]]),n=ttRnd(2,25);
-       const u=ttRnd(2,9),w=ttRnd(2,9),z=ttRnd(2,5);return ttPick([ttSo(`(-${u}) \\cdot ${w} \\cdot (-${z})`,u*w*z,[-u*w*z,u*w+z,u*w*z+u]),ttSo(`(-${b})^{${e}}`,(-b)**e,[-((-b)**e),-b*e,b*e]),ttCo(2)&&ttSo(`\\sqrt{${n*n}}`,n,[-n,2*n,n*n])].filter(Boolean))},
-     ()=>{const x=ttRnd(-20,20)||7,a=ttRnd(2,15),q=ttPick([3,4,5,6,8,10]),p=ttRnd(1,q-1),r=ttRnd(1,q-1);
+  7:[()=>{const a=ttRnd(2,20),b=ttRnd(2,20);return ttPick([ttSo(`(-${a}) + ${b}`,b-a,[a-b,-a-b]),ttSo(`${a} - ${b}`,a-b,[b-a,a+b]),ttSo(`${a} - (-${b})`,a+b,[a-b,-a-b])])},
+     ()=>{const a=ttRnd(2,9),b=ttRnd(2,9);return ttPick([ttSo(`(-${a}) \\cdot ${b}`,-a*b,[a*b,-a-b]),ttSo(`(-${a}) \\cdot (-${b})`,a*b,[-a*b,a+b]),ttSo(`(-${a*b}) : ${b}`,-a,[a,-b])])},
+     ()=>{const [b,e]=ttPick([[2,ttRnd(2,6)],[3,ttRnd(2,3)],[1,ttRnd(5,9)],[4,2],[5,2],[ttRnd(6,9),2]]),n=ttRnd(2,12);
+       const u=ttRnd(2,5),w=ttRnd(2,5),z=ttRnd(2,3);return ttPick([ttSo(`(-${u}) \\cdot ${w} \\cdot (-${z})`,u*w*z,[-u*w*z,u*w+z,u*w*z+u]),ttSo(`(-${b})^{${e}}`,(-b)**e,[-((-b)**e),-b*e,b*e]),ttCo(2)&&ttSo(`\\sqrt{${n*n}}`,n,[-n,2*n,n*n])].filter(Boolean))},
+     ()=>{const x=ttRnd(-12,12)||7,a=ttRnd(2,10),q=ttPick([3,4,5,6,8,10]),p=ttRnd(1,q-1),r=ttRnd(1,q-1);
        return ttPick([ttSo(`x - (-${a}) = ${ttS(x+a)} \\Rightarrow x = ?`,x,[x+2*a,-x]),ttSo(`2x = ${ttS(2*x)} \\Rightarrow x = ?`,x,[-x,4*x,2*x]),
          ttPhanSo(`${ttF(p,q)} + ${ttF(r,q)}`,ttFr(p+r,q),[ttF(p+r,2*q),ttFr(p*r,q),ttFr(p+r+1,q),ttFr(p+r-1,q),ttFr(p+r,q+1)])])}],
-  8:[()=>{const x=ttRnd(11,30),a=ttRnd(12,99),t=ttRnd(1,9);return ttPick([ttSo(`${x}^{2}`,x*x,[x*2,x*x+10,x*x-10,(x-1)*(x+1)]),ttSo(`${a} \\cdot 11`,a*11,[a*10,a*11+10,a*11-10]),
-       ttSo(`${t}5^{2}`,(10*t+5)**2,[(10*t+5)**2+100,t*t*100+25,(10*t+5)*2])])},
-     ()=>{const a=ttPick([20,30,40,50,60,70,80,90,100]),d=ttRnd(1,9),m=ttRnd(12,99),b=ttRnd(11,89);return ttPick([ttCo(2)&&ttSo(`${a+d} \\cdot ${a-d}`,a*a-d*d,[a*a+d*d,a*a-2*d,a*a-d]),
-       ttSo(`${m} \\cdot ${b} + ${m} \\cdot ${100-b}`,m*100,[m*10,m*100+100-b,m*b+100-b])].filter(Boolean))},
-     ()=>{const a=ttRnd(20,80),d=ttRnd(1,9),v=ttLe(),p=ttRnd(2,9),q=ttRnd(2,9),m=ttRnd(1,4),n=ttRnd(1,4);return ttPick([ttCo(2)&&ttSo(`${a+d}^{2} - ${a-d}^{2}`,4*a*d,[2*a*d,4*d*d,2*d*d]),
+  8:[()=>{const x=ttRnd(11,13),a=ttRnd(11,15);return ttPick([ttSo(`${x}^{2}`,x*x,[x*2,x*x+10,x*x-10,(x-1)*(x+1)]),ttSo(`${a} \\cdot 11`,a*11,[a*10,a*11+10,a*11-10])])},
+     ()=>{const a=10,d=ttRnd(1,4),m=ttRnd(2,9),b=ttRnd(1,9);return ttPick([ttCo(2)&&ttSo(`${a+d} \\cdot ${a-d}`,a*a-d*d,[a*a+d*d,a*a-2*d,a*a-d]),
+       ttSo(`${m} \\cdot ${b} + ${m} \\cdot ${10-b}`,m*10,[m+10,m*b+10-b,m*10+m])].filter(Boolean))},
+     ()=>{const a=10,d=ttRnd(1,3),v=ttLe(),p=ttRnd(2,6),q=ttRnd(2,6),m=ttRnd(1,4),n=ttRnd(1,4);return ttPick([ttCo(2)&&ttSo(`${a+d}^{2} - ${a-d}^{2}`,4*a*d,[2*a*d,4*d*d,2*d*d]),
        ttSo(`Hệ số của $${v}^{${m+n}}$ trong $${p}${v}^{${m}} \\cdot ${q}${v}^{${n}}$`,p*q,[p+q,p*q+1,p*q-1])].filter(Boolean))},
-     ()=>{const k=ttRnd(9,40),a=ttRnd(1,5),v=ttLe();return ttPick([ttCo(2)&&ttSo(`$${v}^{2} + ${2*a}${v} + ${a*a}$ tại $${v} = ${k}$`,(k+a)**2,[k*k+a*a,(k+a)*2,(k+a)**2+a]),
-       ttCo(2)&&ttSo(`$${v}^{2} - ${2*a}${v} + ${a*a}$ tại $${v} = ${k+a}$`,k*k,[(k+a)**2,k*k+a,k*k-a*a]),
-       ttSo(`Hệ số của $${v}$ trong $(${v} + ${a})(${v} + ${k})$`,a+k,[a*k,a+k+1,2*(a+k)])].filter(Boolean))}],
-  9:[()=>{const n=ttRnd(4,25),m=ttRnd(1,9);if(!ttCo(3))return null;return ttPick([ttSo(`\\sqrt{${n*n}}`,n,[-n,n*n/2|0,n+1]),ttSo(`\\sqrt{${n*n}} - \\sqrt{${m*m}}`,n-m,[n+m,Math.round(Math.sqrt(n*n-m*m)),n-m+1])])},
-     ()=>{const [a,b,c]=ttPick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25],[15,20,25],[9,40,41],[20,21,29],[12,35,37]]);const p=ttPick([2,3,5,6,7]),q=ttRnd(2,12);if(!ttCo(3))return null;
+     ()=>{const a=ttRnd(1,5),k=10-a,v=ttLe(),c=ttRnd(1,4);return ttPick([ttCo(2)&&ttSo(`$${v}^{2} + ${2*a}${v} + ${a*a}$ tại $${v} = ${k}$`,(k+a)**2,[k*k+a*a,(k+a)*2,(k+a)**2+a]),
+       ttCo(2)&&ttSo(`$${v}^{2} - ${2*c}${v} + ${c*c}$ tại $${v} = ${10+c}$`,100,[(10+c)**2,100+c,100-c*c]),
+       ttSo(`Hệ số của $${v}$ trong $(${v} + ${a})(${v} + ${c+1})$`,a+c+1,[a*(c+1),a+c+2,2*(a+c+1)])].filter(Boolean))}],
+  9:[()=>{const n=ttRnd(4,12),m=ttRnd(1,3);if(!ttCo(3))return null;return ttPick([ttSo(`\\sqrt{${n*n}}`,n,[-n,n*n/2|0,n+1]),ttSo(`\\sqrt{${n*n}} - \\sqrt{${m*m}}`,n-m,[n+m,Math.round(Math.sqrt(n*n-m*m)),n-m+1])])},
+     ()=>{const [a,b,c]=ttPick([[3,4,5],[6,8,10],[5,12,13],[4,3,5],[8,6,10]]);const p=ttPick([2,3,5]),q=ttRnd(2,4);if(!ttCo(3))return null;
        return ttPick([ttSo(`\\sqrt{${a}^{2} + ${b}^{2}}`,c,[a+b,c+1,c-1]),ttSo(`\\sqrt{${p}} \\cdot \\sqrt{${p*q*q}}`,p*q,[q,p*q*q,p+q])])},
-     ()=>{const n=ttRnd(2,7),s=ttPick([1,-1]),a=ttRnd(2,9),m=ttRnd(1,a-1),b=ttPick([2,3,5,6,7]);if(!ttCo(3))return null;
-       return ttPick([ttSo(`\\sqrt[3]{${s*n**3}}`,s*n,[-s*n,s*n*n,s*3*n]),ttSo(`\\sqrt{x} = ${n+4} \\Rightarrow x = ?`,(n+4)**2,[2*(n+4),n+4,(n+4)**2+1]),
+     ()=>{const n=ttRnd(2,5),s=ttPick([1,-1]),a=ttRnd(2,6),m=ttRnd(1,a-1),b=ttPick([2,3,5,6,7]);if(!ttCo(3))return null;
+       return ttPick([ttSo(`\\sqrt[3]{${s*n**3}}`,s*n,[-s*n,s*n*n,s*3*n]),ttSo(`\\sqrt{x} = ${n+3} \\Rightarrow x = ?`,(n+3)**2,[2*(n+3),n+3,(n+3)**2+1]),
          {q:`${m===1?'':m}\\sqrt{${b}} + ${a-m===1?'':a-m}\\sqrt{${b}}`,a:`${a}\\sqrt{${b}}`,nh:[`${a}\\sqrt{${2*b}}`,`\\sqrt{${a*b}}`,`${a+1}\\sqrt{${b}}`],id:`cr${m}+${a}/${b}`}])},
-     ()=>{const x=ttRnd(-12,12)||5,a=ttRnd(2,6),b=ttRnd(1,20),u=ttRnd(-9,9),w=ttRnd(-9,9)||4;
-       const X=ttRnd(-9,12),Y=ttRnd(-9,12);
+     ()=>{const x=ttRnd(-6,6)||5,a=ttRnd(2,5),b=ttRnd(1,10),u=ttRnd(-6,6),w=ttRnd(-6,6)||4;
+       const X=ttRnd(-5,9),Y=ttRnd(-5,9);
        return ttPick([ttCo(2)&&ttSo(`${a}x - ${b} = ${ttS(a*x-b)} \\Rightarrow x = ?`,x,[-x,x+1,x-1]),ttCo(6)&&ttSo(`${ttDa([[1,2],[-(u+w),1],[u*w,0]],'x')} = 0 \\Rightarrow x_1 + x_2 = ?`,u+w,[-(u+w),u*w,-(u*w)]),
          ttSo(`\\begin{cases} x + y = ${X+Y} \\\\ x - y = ${X-Y} \\end{cases} \\Rightarrow x = ?`,X,[Y,X+Y,X-Y,-X])].filter(Boolean))}]};
 function ttNham(k,L){const ok=c=>c&&c.nh&&c.nh.length===3?c:null;return ttMoi(()=>{for(let l=Math.min(3,L);l>=0;l--){const c=ok(TT_NHAM[k][l]());if(c)return c}
@@ -182,58 +181,58 @@ function ttNham(k,L){const ok=c=>c&&c.nh&&c.nh.length===3?c:null;return ttMoi(()
 const ttMd=(s,t)=>({s,t,id:'p'+s});
 const ttDS=(dung,sai)=>Math.random()<.5||dung===sai?ttMd(dung,true):ttMd(sai,false); // một nửa đúng, một nửa sai
 const TT_PHAN={
-  6:[[2,()=>{const k=ttPick([3,9]);let n=ttRnd(100,9999);if(Math.random()<.5)n-=n%k;return ttMd(`$${n}$ chia hết cho $${k}$`,n%k===0)}],
-     [2,()=>{const n=ttPick([ttRnd(11,199)|1,ttPick([11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199])]);return ttMd(`$${n}$ là số nguyên tố`,ttNT(n))}],
-     [6,()=>{let a,b,c,d;do{a=ttRnd(1,11);b=ttRnd(a+1,15);c=ttRnd(1,11);d=ttRnd(c+1,15)}while(a*d===b*c);return ttMd(ttM(`${ttF(a,b)} \\gt ${ttF(c,d)}`),a*d>b*c)}],
-     [2,()=>{const g=ttRnd(2,12);let m,n;do{m=ttRnd(2,9);n=ttRnd(2,9)}while(m===n||ttGcd(m,n)!==1);const c=ttPick(ttUoc(g).concat([1]));return ttDS(`ƯCLN$(${g*m}, ${g*n}) = ${g}$`,`ƯCLN$(${g*m}, ${g*n}) = ${c===1?g*m*n:c}$`)}],
-     [2,()=>{const g=ttRnd(2,6);let m,n;do{m=ttRnd(2,7);n=ttRnd(2,7)}while(m===n||ttGcd(m,n)!==1);return ttDS(`BCNN$(${g*m}, ${g*n}) = ${g*m*n}$`,`BCNN$(${g*m}, ${g*n}) = ${g*g*m*n}$`)}],
-     [1,()=>{const b=ttRnd(2,9),e=ttRnd(2,b<4?6:3);return ttDS(ttM(`${b}^{${e}} = ${b**e}`),ttM(`${b}^{${e}} = ${ttPick([b*e,b**(e+1),b**e+b].filter(x=>x!==b**e))}`))}],
+  6:[[2,()=>{const k=ttPick([3,9]);let n=ttRnd(100,999);if(Math.random()<.5)n-=n%k;return ttMd(`$${n}$ chia hết cho $${k}$`,n%k===0)}],
+     [2,()=>{const n=ttPick([ttRnd(11,99)|1,ttPick([11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97])]);return ttMd(`$${n}$ là số nguyên tố`,ttNT(n))}],
+     [6,()=>{let a,b,c,d;do{a=ttRnd(1,7);b=ttRnd(a+1,9);c=ttRnd(1,7);d=ttRnd(c+1,9)}while(a*d===b*c);return ttMd(ttM(`${ttF(a,b)} \\gt ${ttF(c,d)}`),a*d>b*c)}],
+     [2,()=>{const g=ttRnd(2,8);let m,n;do{m=ttRnd(2,5);n=ttRnd(2,5)}while(m===n||ttGcd(m,n)!==1);const c=ttPick(ttUoc(g).concat([1]));return ttDS(`ƯCLN$(${g*m}, ${g*n}) = ${g}$`,`ƯCLN$(${g*m}, ${g*n}) = ${c===1?g*Math.min(m,n):c}$`)}],
+     [2,()=>{const g=ttRnd(2,3);let m,n;do{m=ttRnd(2,5);n=ttRnd(2,5)}while(m===n||ttGcd(m,n)!==1||g*g*m*n>150);return ttDS(`BCNN$(${g*m}, ${g*n}) = ${g*m*n}$`,`BCNN$(${g*m}, ${g*n}) = ${g*g*m*n}$`)}],
+     [1,()=>{const b=ttRnd(2,9),e=ttRnd(2,b===2?6:b<6?3:2);return ttDS(ttM(`${b}^{${e}} = ${b**e}`),ttM(`${b}^{${e}} = ${ttPick([b*e,b**(e+1),b**e+b].filter(x=>x!==b**e&&x<=150))}`))}],
      [1,()=>{const a=ttRnd(2,9),m=ttRnd(2,9),n=ttRnd(2,9);return ttDS(ttM(`${a}^{${m}} \\cdot ${a}^{${n}} = ${a}^{${m+n}}`),ttM(`${a}^{${m}} \\cdot ${a}^{${n}} = ${a}^{${m*n===m+n?m+n+1:m*n}}`))}],
-     [7,()=>{const [p,q,d]=ttPick([[1,2,'0{,}5'],[1,4,'0{,}25'],[3,4,'0{,}75'],[1,5,'0{,}2'],[2,5,'0{,}4'],[3,5,'0{,}6'],[4,5,'0{,}8'],[1,8,'0{,}125'],[3,8,'0{,}375'],[5,8,'0{,}625'],[7,20,'0{,}35'],[9,20,'0{,}45'],[3,25,'0{,}12'],[7,25,'0{,}28']]),m=ttRnd(1,5);
+     [7,()=>{const [p,q,d]=ttPick([[1,2,'0{,}5'],[1,4,'0{,}25'],[3,4,'0{,}75'],[1,5,'0{,}2'],[2,5,'0{,}4'],[3,5,'0{,}6'],[4,5,'0{,}8'],[1,10,'0{,}1'],[3,10,'0{,}3'],[7,10,'0{,}7']]),m=ttRnd(1,3);
        return ttDS(ttM(`${ttF(p*m,q*m)} = ${d}`),ttM(`${ttF(p*m,q*m)} = 0{,}${p}${q}`))}],
-     [3,()=>{const a=ttRnd(2,60),b=ttRnd(2,60);return ttDS(ttM(`(-${a}) + ${b} = ${ttS(b-a)}`),ttM(`(-${a}) + ${b} = ${ttS(a-b===b-a?a+b:a-b)}`))}],
-     [1,()=>{const a=ttRnd(11,49),b=ttRnd(2,9),c=10-b;return ttDS(ttM(`${a} \\cdot ${b} + ${a} \\cdot ${c} = ${a*10}`),ttM(`${a} \\cdot ${b} + ${a} \\cdot ${c} = ${a*b+c}`))}],
-     [1,()=>{const a=ttRnd(2,30),b=ttRnd(2,9),c=ttRnd(2,9);return ttDS(ttM(`${a} + ${b} \\cdot ${c} = ${a+b*c}`),ttM(`${a} + ${b} \\cdot ${c} = ${(a+b)*c}`))}],
-     [4,()=>{const a=ttRnd(3,15),b=ttRnd(2,a-1);return ttDS(`Hình chữ nhật dài $${a}$ cm, rộng $${b}$ cm có diện tích $${a*b}$ cm²`,`Hình chữ nhật dài $${a}$ cm, rộng $${b}$ cm có diện tích $${2*(a+b)===a*b?a*b+1:2*(a+b)}$ cm²`)}]],
-  7:[[1,()=>{let a,b,c,d;do{a=ttRnd(1,11);b=ttRnd(2,13);c=ttRnd(1,11);d=ttRnd(2,13)}while(a*d===b*c);return ttMd(ttM(`${ttF(-a,b)} \\lt ${ttF(-c,d)}`),-a*d<-c*b)}],
-     [1,()=>{const a=ttRnd(2,9),e=ttRnd(2,5);const v=(-a)**e;return ttDS(ttM(`(-${a})^{${e}} = ${ttS(v)}`),ttM(`(-${a})^{${e}} = ${ttS(-v)}`))}],
-     [2,()=>{const n=ttRnd(2,30);return ttDS(ttM(`\\sqrt{${n*n}} = ${n}`),ttM(`\\sqrt{${n*n}} = ${ttPick([n*n/2,2*n,-n].filter(x=>Number.isInteger(x)&&x!==n)[0]||n+1)}`))}],
+     [3,()=>{const a=ttRnd(2,20),b=ttRnd(2,20);return ttDS(ttM(`(-${a}) + ${b} = ${ttS(b-a)}`),ttM(`(-${a}) + ${b} = ${ttS(a-b===b-a?a+b:a-b)}`))}],
+     [1,()=>{const a=ttRnd(2,15),b=ttRnd(2,8),c=10-b;return ttDS(ttM(`${a} \\cdot ${b} + ${a} \\cdot ${c} = ${a*10}`),ttM(`${a} \\cdot ${b} + ${a} \\cdot ${c} = ${a*b+c}`))}],
+     [1,()=>{const a=ttRnd(2,10),b=ttRnd(2,5),c=ttRnd(2,5);return ttDS(ttM(`${a} + ${b} \\cdot ${c} = ${a+b*c}`),ttM(`${a} + ${b} \\cdot ${c} = ${(a+b)*c}`))}],
+     [4,()=>{const a=ttRnd(3,10),b=ttRnd(2,a-1);return ttDS(`Hình chữ nhật dài $${a}$ cm, rộng $${b}$ cm có diện tích $${a*b}$ cm²`,`Hình chữ nhật dài $${a}$ cm, rộng $${b}$ cm có diện tích $${2*(a+b)===a*b?a*b+1:2*(a+b)}$ cm²`)}]],
+  7:[[1,()=>{let a,b,c,d;do{a=ttRnd(1,7);b=ttRnd(2,9);c=ttRnd(1,7);d=ttRnd(2,9)}while(a*d===b*c);return ttMd(ttM(`${ttF(-a,b)} \\lt ${ttF(-c,d)}`),-a*d<-c*b)}],
+     [1,()=>{const a=ttRnd(2,5),e=a===2?ttRnd(2,5):ttRnd(2,3);const v=(-a)**e;return ttDS(ttM(`(-${a})^{${e}} = ${ttS(v)}`),ttM(`(-${a})^{${e}} = ${ttS(-v)}`))}],
+     [2,()=>{const n=ttRnd(2,12);return ttDS(ttM(`\\sqrt{${n*n}} = ${n}`),ttM(`\\sqrt{${n*n}} = ${ttPick([n*n/2,2*n,-n].filter(x=>Number.isInteger(x)&&x!==n))}`))}],
      [4,()=>{const a=ttRnd(25,85),b=ttRnd(25,95-Math.max(0,a-60)),c=180-a-b;return c<5?ttMd(ttM(`${a}^\\circ + ${b}^\\circ \\lt 180^\\circ`),a+b<180):ttDS(`Tam giác có hai góc $${a}^\\circ$ và $${b}^\\circ$ thì góc còn lại bằng $${c}^\\circ$`,`Tam giác có hai góc $${a}^\\circ$ và $${b}^\\circ$ thì góc còn lại bằng $${c+ttPick([10,20])}^\\circ$`)}],
-     [1,()=>{const x=ttRnd(-15,15)||4,a=ttRnd(2,15);return ttDS(ttM(`x + ${a} = ${ttS(x+a)} \\Rightarrow x = ${ttS(x)}`),ttM(`x + ${a} = ${ttS(x+a)} \\Rightarrow x = ${ttS(x+2*a)}`))}],
-     [2,()=>{const a=ttRnd(2,99)*ttPick([1,-1]);return ttDS(ttM(`\\left|${ttS(a)}\\right| = ${Math.abs(a)}`),ttM(`\\left|${ttS(a)}\\right| = ${ttS(-Math.abs(a))}`))}],
+     [1,()=>{const x=ttRnd(-10,10)||4,a=ttRnd(2,10);return ttDS(ttM(`x + ${a} = ${ttS(x+a)} \\Rightarrow x = ${ttS(x)}`),ttM(`x + ${a} = ${ttS(x+a)} \\Rightarrow x = ${ttS(x+2*a)}`))}],
+     [2,()=>{const a=ttRnd(2,30)*ttPick([1,-1]);return ttDS(ttM(`\\left|${ttS(a)}\\right| = ${Math.abs(a)}`),ttM(`\\left|${ttS(a)}\\right| = ${ttS(-Math.abs(a))}`))}],
      [7,()=>{const v=ttLe(),m=ttRnd(2,7),n=ttRnd(2,7);return ttPick([ttDS(ttM(`${v}^{${m}} \\cdot ${v}^{${n}} = ${v}^{${m+n}}`),ttM(`${v}^{${m}} \\cdot ${v}^{${n}} = ${v}^{${m*n===m+n?m+n+1:m*n}}`)),
        ttDS(ttM(`(${v}^{${m}})^{${n}} = ${v}^{${m*n}}`),ttM(`(${v}^{${m}})^{${n}} = ${v}^{${m*n===m+n?m*n+1:m+n}}`))])}],
-     [1,()=>{const b=ttRnd(3,15),a=ttRnd(1,b-1),c=ttRnd(1,b-1);return ttDS(ttM(`${ttF(a,b)} + ${ttF(c,b)} = ${ttF(a+c,b)}`),ttM(`${ttF(a,b)} + ${ttF(c,b)} = ${ttF(a+c,2*b)}`))}],
+     [1,()=>{const b=ttRnd(3,9),a=ttRnd(1,b-1),c=ttRnd(1,b-1);return ttDS(ttM(`${ttF(a,b)} + ${ttF(c,b)} = ${ttF(a+c,b)}`),ttM(`${ttF(a,b)} + ${ttF(c,b)} = ${ttF(a+c,2*b)}`))}],
      [3,()=>{const x=ttRnd(20,160);return ttDS(`Hai góc $${x}^\\circ$ và $${180-x}^\\circ$ có thể là hai góc kề bù`,`Hai góc $${x}^\\circ$ và $${180-x+ttPick([10,-10,20])}^\\circ$ có thể là hai góc kề bù`)}],
-     [6,()=>{const b=ttRnd(2,9),a=ttRnd(1,b-1),k=ttRnd(2,6);return ttDS(ttM(`${ttF(a,b)} = ${ttF(a*k,b*k)}`),ttM(`${ttF(a,b)} = ${ttF(a+k,b+k)}`))}],
+     [6,()=>{const b=ttRnd(2,9),a=ttRnd(1,b-1),k=ttRnd(2,4);return ttDS(ttM(`${ttF(a,b)} = ${ttF(a*k,b*k)}`),ttM(`${ttF(a,b)} = ${ttF(a+k,b+k)}`))}],
      [4,()=>{const a=2*ttRnd(10,80);return ttDS(`Tam giác cân có góc ở đỉnh $${a}^\\circ$ thì góc ở đáy bằng $${(180-a)/2}^\\circ$`,`Tam giác cân có góc ở đỉnh $${a}^\\circ$ thì góc ở đáy bằng $${180-a}^\\circ$`)}],
      [7,()=>{const m=ttRnd(1,5),n=ttRnd(2,5),c=ttRnd(2,9);return ttDS(`Đơn thức ${ttM(`${c}x^{${m}}y^{${n}}`)} có bậc $${m+n}$`,`Đơn thức ${ttM(`${c}x^{${m}}y^{${n}}`)} có bậc $${m*n===m+n?m+n+1:m*n}$`)}]],
   8:[[2,()=>{const v=ttLe(),a=ttRnd(2,9);return ttDS(ttM(`(${v} + ${a})^{2} = ${ttDa([[1,2],[2*a,1],[a*a,0]],v)}`),ttM(ttPick([`(${v} + ${a})^{2} = ${ttDa([[1,2],[a*a,0]],v)}`,`(${v} + ${a})^{2} = ${ttDa([[1,2],[a,1],[a*a,0]],v)}`,`(${v} + ${a})^{2} = ${ttDa([[1,2],[2*a,1],[a===2?2:2*a,0]],v)}`])))}],
      [2,()=>{const v=ttLe(),a=ttRnd(2,9);return ttDS(ttM(`${v}^{2} - ${a*a} = (${v} - ${a})(${v} + ${a})`),ttM(ttPick([`${v}^{2} - ${a*a} = (${v} - ${a})^{2}`,`${v}^{2} - ${a*a} = (${v} - ${a*a})(${v} + ${a*a})`])))}],
-     [2,()=>{const a=ttRnd(20,90),d=ttRnd(1,9);return ttDS(ttM(`${a+d}^{2} - ${a-d}^{2} = ${4*a*d}`),ttM(`${a+d}^{2} - ${a-d}^{2} = ${ttPick([2*a*d,4*d*d,(2*d)**2])}`))}],
+     [2,()=>{const a=10,d=ttRnd(1,3);return ttDS(ttM(`${a+d}^{2} - ${a-d}^{2} = ${4*a*d}`),ttM(`${a+d}^{2} - ${a-d}^{2} = ${ttPick([2*a*d,4*d*d,(2*d)**2])}`))}],
      [3,()=>{const a=ttRnd(60,120),b=ttRnd(60,110),c=ttRnd(50,100),d=360-a-b-c;return d>20&&d<170?ttDS(`Tứ giác có ba góc $${a}^\\circ$, $${b}^\\circ$, $${c}^\\circ$ thì góc còn lại bằng $${d}^\\circ$`,`Tứ giác có ba góc $${a}^\\circ$, $${b}^\\circ$, $${c}^\\circ$ thì góc còn lại bằng $${d+ttPick([20,-20,10])}^\\circ$`):null}],
-     [1,()=>{const v=ttLe(),a=ttRnd(2,6),b=ttRnd(2,6),m=ttRnd(1,4),n=ttRnd(1,4);return ttDS(ttM(`${a}${v}^{${m}} \\cdot ${b}${v}^{${n}} = ${a*b}${v}^{${m+n}}`),ttM(`${a}${v}^{${m}} \\cdot ${b}${v}^{${n}} = ${ttPick([`${a+b===a*b?a*b+1:a+b}${v}^{${m+n}}`,`${a*b}${v}^{${m*n===m+n?m+n+1:m*n}}`])}`))}],
-     [2,()=>{const v=ttLe(),a=ttRnd(1,5);return ttDS(ttM(`(${v} + ${a})^{3} = ${ttDa([[1,3],[3*a,2],[3*a*a,1],[a**3,0]],v)}`),ttM(`(${v} + ${a})^{3} = ${ttPick([ttDa([[1,3],[a**3,0]],v),ttDa([[1,3],[a,2],[a*a,1],[a**3,0]],v)])}`))}],
-     [2,()=>{const v=ttLe(),a=ttRnd(1,6);return ttDS(ttM(`${v}^{3} - ${a**3} = (${v} - ${a})(${ttDa([[1,2],[a,1],[a*a,0]],v)})`),ttM(`${v}^{3} - ${a**3} = (${v} - ${a})(${ttDa([[1,2],[2*a,1],[a*a,0]],v)})`))}],
-     [9,()=>{const [a,b,c]=ttPick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]),k=ttRnd(1,4);const sai=Math.random()<.5;const C=k*c+(sai?ttPick([1,-1,2]):0);
+     [1,()=>{const v=ttLe(),a=ttRnd(2,5),b=ttRnd(2,5),m=ttRnd(1,4),n=ttRnd(1,4);return ttDS(ttM(`${a}${v}^{${m}} \\cdot ${b}${v}^{${n}} = ${a*b}${v}^{${m+n}}`),ttM(`${a}${v}^{${m}} \\cdot ${b}${v}^{${n}} = ${ttPick([`${a+b===a*b?a*b+1:a+b}${v}^{${m+n}}`,`${a*b}${v}^{${m*n===m+n?m+n+1:m*n}}`])}`))}],
+     [2,()=>{const v=ttLe(),a=ttRnd(1,3);return ttDS(ttM(`(${v} + ${a})^{3} = ${ttDa([[1,3],[3*a,2],[3*a*a,1],[a**3,0]],v)}`),ttM(`(${v} + ${a})^{3} = ${ttPick([ttDa([[1,3],[a**3,0]],v),ttDa([[1,3],[a,2],[a*a,1],[a**3,0]],v)])}`))}],
+     [2,()=>{const v=ttLe(),a=ttRnd(1,4);return ttDS(ttM(`${v}^{3} - ${a**3} = (${v} - ${a})(${ttDa([[1,2],[a,1],[a*a,0]],v)})`),ttM(`${v}^{3} - ${a**3} = (${v} - ${a})(${ttDa([[1,2],[2*a,1],[a*a,0]],v)})`))}],
+     [9,()=>{const [a,b,c]=ttPick([[3,4,5],[5,12,13],[6,8,10]]),k=ttRnd(1,2);const sai=Math.random()<.5;const C=k*c+(sai?ttPick([1,-1,2]):0);
        return ttMd(`Tam giác có ba cạnh $${k*a}$ cm, $${k*b}$ cm, $${C}$ cm là tam giác vuông`,!sai)}],
      [1,()=>{const v=ttLe(),a=ttRnd(1,9);return ttDS(ttM(`\\frac{${v}^{2} - ${a*a}}{${v} - ${a}} = ${v} + ${a}`),ttM(`\\frac{${v}^{2} - ${a*a}}{${v} - ${a}} = ${v} - ${a}`))}],
-     [6,()=>{const v=ttLe(),a=ttRnd(1,9),b=ttRnd(1,9);return ttDS(ttM(`(${v} + ${a})(${v} + ${b}) = ${ttDa([[1,2],[a+b,1],[a*b,0]],v)}`),ttM(`(${v} + ${a})(${v} + ${b}) = ${ttDa([[1,2],[a*b===a+b?a+b+1:a*b,1],[a+b,0]],v)}`))}],
+     [6,()=>{const v=ttLe(),a=ttRnd(1,6),b=ttRnd(1,6);return ttDS(ttM(`(${v} + ${a})(${v} + ${b}) = ${ttDa([[1,2],[a+b,1],[a*b,0]],v)}`),ttM(`(${v} + ${a})(${v} + ${b}) = ${ttDa([[1,2],[a*b===a+b?a+b+1:a*b,1],[a+b,0]],v)}`))}],
      [7,()=>{const a=ttRnd(-5,5)||2,b=ttRnd(-9,9),m=ttRnd(-5,5),n=a*m+b;return ttDS(`Điểm $(${m}; ${n})$ thuộc đồ thị hàm số $y = ${ttDa([[a,1],[b,0]],'x')}$`,`Điểm $(${m}; ${n+ttPick([1,-1,2*a||3])})$ thuộc đồ thị hàm số $y = ${ttDa([[a,1],[b,0]],'x')}$`)}]],
-  9:[[3,()=>{const [p,q]=ttPick([[9,16],[16,9],[36,64],[25,144],[4,9],[9,4],[16,36],[64,36],[1,4],[4,25],[49,4],[81,4]]);
+  9:[[3,()=>{const [p,q]=ttPick([[9,16],[16,9],[4,9],[9,4],[1,4],[4,25],[4,16],[1,9]]);
        return ttPick([ttMd(ttM(`\\sqrt{${p} + ${q}} = \\sqrt{${p}} + \\sqrt{${q}}`),false),ttMd(ttM(`\\sqrt{${p} \\cdot ${q}} = \\sqrt{${p}} \\cdot \\sqrt{${q}}`),true),ttMd(ttM(`\\sqrt{${p*q}} = ${Math.sqrt(p*q)}`),true),ttMd(ttM(`\\sqrt{${p+q}} = ${Math.sqrt(p)+Math.sqrt(q)}`),false)])}],
-     [3,()=>{const a=ttRnd(2,9),b=ttPick([2,3,5,6,7,10,11]);return ttDS(ttM(`\\sqrt{${a*a*b}} = ${a}\\sqrt{${b}}`),ttM(`\\sqrt{${a*a*b}} = ${ttPick([`${a*a}\\sqrt{${b}}`,a===b?`${a}\\sqrt{${a+1}}`:`${b}\\sqrt{${a}}`,`${a+1}\\sqrt{${b}}`])}`))}],
-     [3,()=>{const a=ttRnd(2,15);return ttDS(ttM(`\\sqrt{(-${a})^{2}} = ${a}`),ttM(`\\sqrt{(-${a})^{2}} = -${a}`))}],
+     [3,()=>{const a=ttRnd(2,5),b=ttPick([2,3,5]);return ttDS(ttM(`\\sqrt{${a*a*b}} = ${a}\\sqrt{${b}}`),ttM(`\\sqrt{${a*a*b}} = ${ttPick([`${a*a}\\sqrt{${b}}`,a===b?`${a}\\sqrt{${a+1}}`:`${b}\\sqrt{${a}}`,`${a+1}\\sqrt{${b}}`])}`))}],
+     [3,()=>{const a=ttRnd(2,12);return ttDS(ttM(`\\sqrt{(-${a})^{2}} = ${a}`),ttM(`\\sqrt{(-${a})^{2}} = -${a}`))}],
      // lớp 9 chỉ có tỉ số lượng giác GÓC NHỌN (thầy 10/12: không ra góc tù, sin 120°… của lớp 10): mọi góc trong mẫu đều từ 5° đến 85°
      [4,()=>{const a=ttRnd(5,85);if(a===45)return null;const [f,g]=ttPick([['sin','cos'],['cos','sin'],['tan','cot'],['cot','tan']]);
        return ttDS(ttM(`\\${f} ${a}^\\circ = \\${g} ${90-a}^\\circ`),ttM(`\\${f} ${a}^\\circ = \\${g} ${a}^\\circ`))}],
-     [2,()=>{const x=ttRnd(-9,9)||2,a=ttRnd(2,6),b=ttRnd(1,15);return ttDS(`$x = ${ttS(x)}$ là nghiệm của $${a}x - ${b} = ${ttS(a*x-b)}$`,`$x = ${ttS(-x)}$ là nghiệm của $${a}x - ${b} = ${ttS(a*x-b)}$`)}],
+     [2,()=>{const x=ttRnd(-6,6)||2,a=ttRnd(2,5),b=ttRnd(1,10);return ttDS(`$x = ${ttS(x)}$ là nghiệm của $${a}x - ${b} = ${ttS(a*x-b)}$`,`$x = ${ttS(-x)}$ là nghiệm của $${a}x - ${b} = ${ttS(a*x-b)}$`)}],
      [1,()=>{const x=ttRnd(-6,9),y=ttRnd(-6,9);return ttDS(`$(${x}; ${y})$ là nghiệm của hệ $\\begin{cases} x + y = ${x+y} \\\\ x - y = ${x-y} \\end{cases}$`,`$(${y}; ${x})$ là nghiệm của hệ $\\begin{cases} x + y = ${x+y} \\\\ x - y = ${x-y===0?1:x-y} \\end{cases}$`)}],
-     [6,()=>{let u=ttRnd(-9,9)||3,w=ttRnd(-9,9)||-2;if(u+w===0)w++;const pt=ttDa([[1,2],[-(u+w),1],[u*w,0]],'x');return ttDS(`Phương trình $${pt} = 0$ có hai nghiệm $${ttS(u)}$ và $${ttS(w)}$`,`Phương trình $${pt} = 0$ có hai nghiệm $${ttS(-u)}$ và $${ttS(-w)}$`)}],
+     [6,()=>{let u=ttRnd(-6,6)||3,w=ttRnd(-6,6)||-2;if(u+w===0)w++;const pt=ttDa([[1,2],[-(u+w),1],[u*w,0]],'x');return ttDS(`Phương trình $${pt} = 0$ có hai nghiệm $${ttS(u)}$ và $${ttS(w)}$`,`Phương trình $${pt} = 0$ có hai nghiệm $${ttS(-u)}$ và $${ttS(-w)}$`)}],
      [9,()=>{const a=2*ttRnd(15,85);return ttDS(`Góc nội tiếp chắn cung $${a}^\\circ$ có số đo $${a/2}^\\circ$`,`Góc nội tiếp chắn cung $${a}^\\circ$ có số đo $${a}^\\circ$`)}],
      [9,()=>{const A=ttRnd(50,130);return ttDS(`Tứ giác $ABCD$ nội tiếp, $\\widehat{A} = ${A}^\\circ$ thì $\\widehat{C} = ${180-A}^\\circ$`,`Tứ giác $ABCD$ nội tiếp, $\\widehat{A} = ${A}^\\circ$ thì $\\widehat{C} = ${A===90?100:A}^\\circ$`)}],
-     [3,()=>{const a=ttRnd(2,9);return ttDS(ttM(`\\sqrt[3]{-${a**3}} = -${a}`),ttM(`\\sqrt[3]{-${a**3}} = ${a}`))}],
-     [3,()=>{const a=ttPick([2,3,5,6,7,10]),k=ttRnd(2,6);return ttDS(ttM(`\\frac{${k*a}}{\\sqrt{${a}}} = ${k}\\sqrt{${a}}`),ttM(`\\frac{${k*a}}{\\sqrt{${a}}} = ${k}`))}],
+     [3,()=>{const a=ttRnd(2,5);return ttDS(ttM(`\\sqrt[3]{-${a**3}} = -${a}`),ttM(`\\sqrt[3]{-${a**3}} = ${a}`))}],
+     [3,()=>{const a=ttPick([2,3,5]),k=ttRnd(2,4);return ttDS(ttM(`\\frac{${k*a}}{\\sqrt{${a}}} = ${k}\\sqrt{${a}}`),ttM(`\\frac{${k*a}}{\\sqrt{${a}}} = ${k}`))}],
      [2,()=>{const a=ttRnd(2,5),b=ttRnd(-9,9),c=ttRnd(-9,20),x=ttRnd(-5,8);return ttMd(`$x = ${ttS(x)}$ thỏa mãn $${ttDa([[a,1],[b,0]],'x')} \\gt ${ttS(c)}$`,a*x+b>c)}]]};
 function ttPhan(k){return ttMoi(()=>ttMau(TT_PHAN,k))}
 

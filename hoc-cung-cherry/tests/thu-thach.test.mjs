@@ -148,3 +148,22 @@ test('chỉ số căn nằm trong khung dấu căn, không bị thẻ cắt', ()
   assert.match(m[1], /line-height:1\b/, 'chỉ số căn cần line-height:1 (đừng kế thừa line-height:0 của .txm sup)');
   assert.match(m[1], /bottom:/, 'chỉ số căn neo theo đáy');
 });
+
+// Thầy chốt 11/12: Thử thách rèn phản xạ, không đánh đố tính toán: số nhỏ, đẹp. Không số nào (kể cả đáp án nhiễu) quá 200
+// (góc theo độ, số đo cm và câu "chia hết cho 3/9" với số ba chữ số không tính); khối 6–7 không quá 150.
+test('Số nhỏ, đẹp: không câu nào có số lớn', () => {
+  const so = t => [...t.replace(/\d+\^\\circ|\d+°|\d+ cm/g, '').replace(/\{,\}\d+/g, '').matchAll(/\d+/g)].map(m => +m[0]);
+  for (const k of ['6', '7', '8', '9']) {
+    const tran = k < '8' ? 150 : 200;
+    for (let i = 0; i < 1500; i++) {
+      T.quen();
+      const c = T.ttCap(k, new Set()), n = T.ttNham(k, i % 4), p = T.ttPhan(k);
+      for (const t of [c && c.a + ' ' + c.b, n && [n.q, n.a, ...n.nh].join(' '), p && !/chia hết/.test(p.s) && p.s]) {
+        if (!t) continue;
+        assert.doesNotMatch(t, /undefined|NaN/, t);
+        const m = Math.max(0, ...so(t));
+        assert.ok(m <= tran, `khối ${k}: số ${m} quá lớn trong ${t}`);
+      }
+    }
+  }
+});
