@@ -1,132 +1,230 @@
 % =====================================================================
-% Toán 9 · k9-b1 · BẢN TRẠM LUYỆN, CHIA LẠI 10/12/2026 (thầy chốt: gộp trạm + rương trộn).
-% Cú pháp: docs/ban-do-tram/tram-luyen.md. Luật chia trạm: docs/ban-do-tram/khung-tram/README.md mục "Luật chia trạm".
-% Mỗi trạm là MỘT việc học sinh làm được; câu nhận biết là câu \muc{1} của trạm dùng nó, không tách trạm riêng.
-% Câu \muc{3} chỉ dùng kĩ năng của trạm này và các trạm trước. Trạm cuối \ruong: 6–8 câu trộn các trạm của bài
-% + câu vận dụng (mỗi câu mang nhãn \kn của trạm gốc).
-% Giữ 4 trạm như cũ; câu lập phương trình, lập hệ từ bài toán thực tế và các câu "tìm tham số" khó nhất chuyển sang rương.
-% Ưu tiên câu có tham số (thầy chốt 10/12/2026). Hình: mặt phẳng tọa độ vẽ bằng TikZ.
+% Toán 9 · k9-b1 · TRẠM LUYỆN MÀN NHỎ: 4 trạm kĩ năng + rương trộn.
+% Mỗi màn kĩ năng có 7 câu. Màn Tìm hệ số có 3 câu \muc{3}; app tự thêm Trộn nhanh.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md. Cú pháp: docs/ban-do-tram/tram-luyen.md.
 % Mã bài: k9-b1 · phan: dai-so
 % =====================================================================
 \chude{Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Nhận ra phương trình bậc nhất hai ẩn}
-\muctieu{Nhận ra phương trình dạng $ax+by=c$; chỉ ra $a$, $b$, $c$.}
+\muctieu{Nhận ra phương trình dạng $ax+by=c$ và đọc các hệ số.}
 \yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
 \kinang{k9-b1:1}
 
-\begin{ex}
+\mannho{Có phải không}
+\begin{expl}
 \muc{1}
-%@ a = ngaunhien(2, 7)
-%@ b = chon(-5, -4, -3, -2)
-%@ c = ngaunhien(1, 9)
-%@ dieukien: a != -b && c != -b && a != c
-Phương trình ${{a}}x{{+b}}y={{c}}$ có hệ số $b$ bằng
-\choice{\True ${{b}}$}{${{-b}}$ \sai{Hệ số lấy cả dấu đứng trước nó.}}{${{a}}$ \sai{${{a}}$ đi với $x$, đó là hệ số $a$.}}{${{c}}$ \sai{Số ở vế phải là $c$.}}
-\loigiai{So với dạng $ax+by=c$ ta có $a={{a}}$, $b={{b}}$, $c={{c}}$.}
-\end{ex}
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{$2x-y=3$ \sai{Có dạng $ax+by=c$.}}
+\nhom{Không phải}{$x^2+y=1$ \sai{Có $x^2$.}}{$xy=2$ \sai{Có tích $xy$.}}
+\loigiai{Dạng $ax+by=c$ không có $x^2$ hay $xy$.}
+\end{expl}
 
 \begin{expl}
 \muc{1}
-Xếp mỗi phương trình vào đúng nhóm.
-\nhom{Phương trình bậc nhất hai ẩn}{$2x-y=5$}{$0x+3y=-1$}{$4x+0y=7$}{$x+y=0$}
-\nhom{Không phải}{$x^2+y=3$ \sai{Có $x^2$, số mũ của $x$ là $2$.}}{$xy=6$ \sai{Hạng tử $xy$ không có dạng $ax$ hay $by$.}}{$0x+0y=4$ \sai{$a$ và $b$ không được cùng bằng $0$.}}
-\loigiai{Dạng $ax+by=c$, trong đó $a$, $b$ không cùng bằng $0$. Hệ số $0$ ở một ẩn vẫn được.}
+%@ a = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{${{a}}x={{c}}$ \sai{Hệ số của $y$ bằng $0$.}}{$x+y={{c}}$ \sai{Cả hai hệ số đều bằng $1$.}}
+\nhom{Không phải}{$0x+0y={{c}}$ \sai{Hai hệ số cùng bằng $0$.}}
+\loigiai{Một hệ số bằng $0$ vẫn được.}
 \end{expl}
+
+\begin{expl}
+\muc{1}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{$x+{{b}}y={{c}}$ \sai{Cả hai ẩn đều bậc nhất.}}
+\nhom{Không phải}{$x+{{b}}y^2={{c}}$ \sai{Có $y^2$.}}{${{b}}xy={{c}}$ \sai{Có tích $xy$.}}
+\loigiai{Chỉ nhận dạng $ax+by=c$ với $a$, $b$ không cùng bằng $0$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{$3x=5$ \sai{Hệ số của $y$ bằng $0$.}}{$y=4$ \sai{Hệ số của $x$ bằng $0$.}}
+\nhom{Không phải}{$y^2=4$ \sai{Số mũ của $y$ là $2$.}}
+\loigiai{Chỉ cần một trong hai hệ số của $x$, $y$ khác $0$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{$0x-{{a}}y={{c}}$ \sai{Hệ số của $y$ âm và khác $0$.}}
+\nhom{Không phải}{$x^2-{{a}}y={{c}}$ \sai{Có $x^2$.}}{$x-{{a}}xy={{c}}$ \sai{Có tích $xy$.}}
+\loigiai{Hệ số âm vẫn được trong dạng $ax+by=c$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{$x-y=0$ \sai{Hai hệ số là $1$ và $-1$.}}
+\nhom{Không phải}{$0x+0y=0$ \sai{Cả hai hệ số đều bằng $0$.}}{$x^2-y=0$ \sai{Có $x^2$.}}
+\loigiai{Vế phải bằng $0$ vẫn được, miễn $a$ và $b$ không cùng bằng $0$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Bậc nhất hai ẩn}{${{a}}x-{{b}}y=0$ \sai{Hai hệ số đều khác $0$.}}{$-{{a}}x={{c}}$ \sai{Hệ số của $x$ khác $0$.}}
+\nhom{Không phải}{${{a}}x^2-{{b}}y=0$ \sai{Có $x^2$.}}
+\loigiai{Kiểm tra dạng của từng hạng tử và điều kiện của hai hệ số.}
+\end{expl}
+
+\mannho{Đọc a, b, c}
+\begin{exfbs}
+\muc{1}
+Đọc phương trình ghi cạnh đường xanh rồi điền $a$, $b$, $c$.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-1,-2) grid (4,2);
+\draw[->] (-1.2,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.2)--(0,2.4) node[left]{$y$};
+\node[above left] at (0,0) {$O$};
+\tkzDefPoint(-1,-2){A}
+\tkzDefPoint(4,.5){B}
+\tkzDrawSegment[thick,blue](A,B)
+\node[above left,blue] at (4,.5) {$x-2y=3$};
+\end{tikzpicture}
+\oso{$a=$}{1}
+\oso{$b=$}{-2}
+\oso{$c=$}{3}
+\loigiai{Hệ số của $y$ lấy cả dấu trừ.}
+\end{exfbs}
 
 \begin{exfbs}
 \muc{1}
-%@ a = chon(-6, -5, -4, -3, -2, 2, 3, 4, 5, 6)
-%@ b = chon(-6, -5, -4, -3, -2, 2, 3, 4, 5, 6)
-%@ c = ngaunhien(-9, 9)
-%@ dieukien: a != b && c != 0 && abs(c) != abs(a) && abs(c) != abs(b)
-Phương trình ${{a}}x{{+b}}y={{c}}$. Điền các hệ số.
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Điền $a$, $b$, $c$ của phương trình ${{a}}x+{{b}}y={{c}}$.
 \oso{$a=$}{{{a}}}
 \oso{$b=$}{{{b}}}
 \oso{$c=$}{{{c}}}
-\loigiai{So với dạng $ax+by=c$ ta có $a={{a}}$, $b={{b}}$, $c={{c}}$. Hệ số lấy cả dấu.}
+\loigiai{Đọc hệ số cạnh mỗi ẩn, rồi đọc vế phải.}
 \end{exfbs}
 
-\begin{extf}
-\muc{2}
-Mỗi phương trình sau có phải phương trình bậc nhất hai ẩn không?
-\choiceTF{\True $0x+5y=2$ là phương trình bậc nhất hai ẩn}{\True $3x+0y=0$ là phương trình bậc nhất hai ẩn}{$0x+0y=1$ là phương trình bậc nhất hai ẩn}{$x+y^2=1$ là phương trình bậc nhất hai ẩn}
-\loigiai{Chỉ cần $a$, $b$ không cùng bằng $0$. $0x+0y=1$ có $a=b=0$; $x+y^2=1$ có $y^2$.}
-\end{extf}
+\begin{exfbs}
+\muc{1}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Điền $a$, $b$, $c$ của phương trình $x-{{b}}y={{c}}$.
+\oso{$a=$}{1}
+\oso{$b=$}{{{-b}}}
+\oso{$c=$}{{{c}}}
+\loigiai{$x$ có hệ số $1$, còn $y$ có hệ số $-{{b}}$.}
+\end{exfbs}
 
 \begin{exmatch}
-\muc{2}
-Nối mỗi phương trình với bộ hệ số của nó.
-\pair{$3x-y=2$}{$a=3;\ b=-1;\ c=2$}
-\pair{$3y=2$}{$a=0;\ b=3;\ c=2$}
-\pair{$3x=2$}{$a=3;\ b=0;\ c=2$}
-\pair{$2x+3y=0$}{$a=2;\ b=3;\ c=0$}
-\loigiai{$3y=2$ là $0x+3y=2$; $3x=2$ là $3x+0y=2$. Ẩn không có mặt thì hệ số bằng $0$.}
+\muc{1}
+Nối mỗi hạng tử với hệ số.
+\pair{$-x$}{$-1$}
+\pair{$2x$}{$2$}
+\pair{$-3x$}{$-3$}
+\loigiai{Đọc cả dấu trước $x$.}
 \end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Điền $a$, $b$, $c$ của phương trình $-{{a}}x+y={{c}}$.
+\oso{$a=$}{{{-a}}}
+\oso{$b=$}{1}
+\oso{$c=$}{{{c}}}
+\loigiai{Hệ số của $x$ là $-{{a}}$, của $y$ là $1$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{2}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Điền $a$, $b$, $c$ của phương trình ${{b}}y={{c}}$.
+\oso{$a=$}{0}
+\oso{$b=$}{{{b}}}
+\oso{$c=$}{{{c}}}
+\loigiai{Vắng $x$ nên $a=0$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Điền $a$, $b$, $c$ của phương trình $-{{a}}x=-{{c}}$.
+\oso{$a=$}{{{-a}}}
+\oso{$b=$}{0}
+\oso{$c=$}{{{-c}}}
+\loigiai{Vắng $y$ nên $b=0$. Vế phải lấy cả dấu trừ.}
+\end{exfbs}
+
+\mannho{Đưa về ax + by = c}
+\begin{ex}
+\muc{2}
+Viết $2x=3-y$ thành $2x+by=3$. Chọn $b$.
+\choice{\True $1$}{$-1$ \sai{Chuyển $-y$ sang vế trái phải đổi dấu.}}
+\loigiai{Chuyển $-y$ sang trái được $+y$.}
+\end{ex}
 
 \begin{ex}
 \muc{2}
-%@ k = chon(-5, -4, -3, -2, 2, 3, 4, 5)
-%@ m = chon(-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7)
-%@ dieukien: abs(m) != abs(k)
-Viết $y={{k}}x{{+m}}$ về dạng $ax+by=c$ với hệ số của $y$ bằng $1$, ta được
-\choice{\True ${{-k}}x+y={{m}}$}{${{k}}x+y={{m}}$ \sai{Chuyển ${{k}}x$ sang vế trái phải đổi dấu.}}{${{-k}}x+y={{-m}}$ \sai{Chỉ chuyển hạng tử chứa $x$; ${{m}}$ vẫn ở vế phải.}}{${{k}}x+y={{-m}}$ \sai{Chuyển ${{k}}x$ sang vế trái phải đổi dấu, còn ${{m}}$ vẫn ở vế phải.}}
-\loigiai{Chuyển ${{k}}x$ sang vế trái và đổi dấu, được ${{-k}}x+y={{m}}$.}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Từ ${{a}}x={{c}}+{{b}}y$, chọn dạng $ax+by=c$.
+\choice{\True ${{a}}x-{{b}}y={{c}}$}{${{a}}x+{{b}}y={{c}}$ \sai{Chuyển hạng tử chứa $y$ phải đổi dấu.}}
+\loigiai{Đưa ${{b}}y$ sang trái thành $-{{b}}y$.}
 \end{ex}
 
 \begin{exdien}
 \muc{2}
-Phương trình $ax+by=c$ là phương trình bậc nhất hai ẩn khi hai hệ số $a$ và $b$ \dien{không cùng bằng $0$}.
-\thenhieu{đều khác $0$}{đều bằng $0$}
-\loigiai{Chỉ cần một trong hai hệ số $a$, $b$ khác $0$. Ví dụ $0x+3y=5$ vẫn là phương trình bậc nhất hai ẩn.}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Từ $x={{c}}-{{b}}y$, điền vế trái \dien{$x+{{b}}y$} $={{c}}$.
+\thenhieu{$x-{{b}}y$}
+\loigiai{Chuyển $-{{b}}y$ sang trái thành $+{{b}}y$.}
 \end{exdien}
 
-\begin{exfb}
+\begin{ex}
 \muc{2}
-%@ a = ngaunhien(2, 9)
-%@ b = ngaunhien(2, 9)
-%@ c = ngaunhien(1, 9)
-%@ dieukien: a != b && b != c && a != c
-Viết ${{a}}x={{c}}-{{b}}y$ về dạng $ax+by=c$ với hệ số của $x$ bằng ${{a}}$. Hệ số $b$ bằng bao nhiêu?
-\shortans{{{b}}}
-\saithuong{{{-b}}}{Chuyển $-{{b}}y$ sang vế trái phải đổi dấu.}
-\loigiai{Chuyển $-{{b}}y$ sang vế trái, được ${{a}}x+{{b}}y={{c}}$. Vậy $b={{b}}$.}
-\end{exfb}
+%@ a = ngaunhien(2, 4)
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Từ $y={{a}}x{{+c}}$, chọn dạng có hệ số của $y$ bằng $1$.
+\choice{\True ${{-a}}x+y={{c}}$}{${{a}}x+y={{c}}$ \sai{Chuyển hạng tử chứa $x$ phải đổi dấu.}}
+\loigiai{Đưa ${{a}}x$ sang trái thành $-{{a}}x$.}
+\end{ex}
 
-\begin{exloi}
-\muc{3}
-%@ a = ngaunhien(2, 9)
-%@ b = ngaunhien(2, 9)
-%@ c = ngaunhien(1, 9)
-%@ dieukien: a != b && b != c && a != c
-Bạn An tìm hệ số của phương trình ${{a}}x={{c}}+{{b}}y$. Chạm vào dòng sai.
-\dong{Chuyển ${{b}}y$ sang vế trái, được ${{a}}x-{{b}}y={{c}}$.}
-\dong{Hệ số $a={{a}}$.}
-\dongsai{Hệ số $b={{b}}$.}{Trong ${{a}}x-{{b}}y$, hệ số của $y$ là $-{{b}}$, lấy cả dấu trừ.}
-\dong{Hệ số $c={{c}}$.}
-\loigiai{${{a}}x-{{b}}y={{c}}$ nên $a={{a}}$, $b=-{{b}}$, $c={{c}}$.}
-\end{exloi}
+\begin{exdien}
+\muc{2}
+Từ $x+y+2=5$, điền vế phải $x+y=$ \dien{$3$}.
+\thenhieu{$7$}
+\loigiai{Chuyển $+2$ sang phải được $5-2=3$.}
+\end{exdien}
 
-\begin{exfb}
-\muc{3}
-%@ k = ngaunhien(1, 7)
-%@ c = ngaunhien(2, 9)
-Với giá trị nào của $m$ thì $(m-{{k}})x+(2m-{{2*k}})y={{c}}$ không phải là phương trình bậc nhất hai ẩn?
-\shortans{{{k}}}
-\saithuong{0}{Thay $m=0$ thì hệ số của $x$ là $-{{k}}\ne 0$. Cần cả hai hệ số bằng $0$.}
-\loigiai{Không phải phương trình bậc nhất hai ẩn khi $m-{{k}}=0$ và $2m-{{2*k}}=0$, tức là $m={{k}}$. Khi đó phương trình là $0x+0y={{c}}$.}
-\end{exfb}
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Từ ${{a}}x-y-1={{c}}$, chọn vế phải sau khi đưa về dạng $ax+by=c$.
+\choice{\True ${{c+1}}$}{${{c-1}}$ \sai{Chuyển $-1$ sang phải thành $+1$.}}
+\loigiai{Cộng $1$ vào hai vế.}
+\end{ex}
 
-\begin{exld}
-\muc{3}
-Với các số $a$, $b$, $c$ bất kì, phương trình $ax+by=c$:
-\luon{là phương trình bậc nhất hai ẩn khi $a=2$}
-\cokhi{là phương trình bậc nhất hai ẩn khi $c=0$ \sai{Còn tùy $a$, $b$. Phương trình $0x+0y=0$ thì không phải.}}
-\cokhi{là phương trình bậc nhất hai ẩn khi $a=b$ \sai{$a=b=1$ thì phải, $a=b=0$ thì không.}}
-\khong{là phương trình bậc nhất hai ẩn khi $a=b=0$}
-\loigiai{Chỉ cần $a$, $b$ không cùng bằng $0$; số $c$ không ảnh hưởng.}
-\end{exld}
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Từ ${{b}}y={{c}}-{{a}}x$, điền vế trái \dien{${{a}}x+{{b}}y$} $={{c}}$.
+\thenhieu{$-{{a}}x+{{b}}y$}
+\loigiai{Chuyển $-{{a}}x$ sang trái thành $+{{a}}x$.}
+\end{exdien}
+
 \end{tram}
 
 % ---------------------------------------------------------------------
@@ -135,266 +233,712 @@ Với các số $a$, $b$, $c$ bất kì, phương trình $ax+by=c$:
 \yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
 \kinang{k9-b1:2}
 
+\mannho{Thay số, tính vế trái}
+\begin{exfb}
+\muc{1}
+Tính $2x+y$ tại $(1;3)$.
+\shortans{5}
+\saithuong{7}{Số đứng trước trong cặp là $x$.}
+\loigiai{$2\cdot1+3=5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+%@ dieukien: u != v
+Tính $2x+y$ tại $({{u}};{{v}})$.
+\shortans{{{2*u+v}}}
+\saithuong{{{2*v+u}}}{Thay số đứng trước vào $x$.}
+\loigiai{$2\cdot{{u}}+{{v}}={{2*u+v}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Thay $y={{v}}$ vào $x+{{a}}y$, được \dien{$x+{{a}}\cdot{{v}}$}.
+\thenhieu{$x+{{v}}$}
+\loigiai{Giữ hệ số của $y$ khi thay số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Tính $x+y$ tại $({{u}};-{{v}})$.
+\shortans{{{u-v}}}
+\saithuong{{{u+v}}}{Tung độ mang dấu âm.}
+\loigiai{$x+y={{u}}-{{v}}={{u-v}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Tính $x-{{b}}y$ tại $({{u}};{{v}})$.
+\shortans{{{u-b*v}}}
+\saithuong{{{u+b*v}}}{Giữ dấu trừ đứng trước hạng tử chứa $y$.}
+\loigiai{$\displaystyle {{u}}-{{b}}\cdot{{v}}={{u-b*v}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cặp số với giá trị $2x+y$.
+\pair{$(0;2)$}{$2$}
+\pair{$(1;1)$}{$3$}
+\pair{$(2;0)$}{$4$}
+\loigiai{Nhân đôi số đứng trước rồi cộng số đứng sau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Tính ${{a}}x-y$ tại $(-1;{{v}})$.
+\shortans{{{-a-v}}}
+\saithuong{{{a-v}}}{Tích của số dương với $-1$ là số âm.}
+\loigiai{$-{{a}}-{{v}}={{-a-v}}$.}
+\end{exfb}
+
+\mannho{Cặp nào là nghiệm}
 \begin{ex}
 \muc{1}
-%@ a = ngaunhien(2, 5)
-%@ b = chon(-4, -3, -2, 2, 3, 4)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3, 4)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3, 4)
-%@ c = a*x0 + b*y0
-%@ dieukien: a != b && x0 != y0
-Cặp số nào là một nghiệm của phương trình ${{a}}x{{+b}}y={{c}}$?
-\choice{\True $({{x0}};{{y0}})$}{$({{y0}};{{x0}})$ \sai{Số đứng trước là $x$. Thay $x={{y0}}$, $y={{x0}}$ vế trái được ${{a*y0+b*x0}}$.}}{$({{x0}};{{y0+1}})$ \sai{Thay vào vế trái được ${{c+b}}$, khác ${{c}}$.}}{$({{-x0}};{{y0}})$ \sai{Thay vào vế trái được ${{c-2*a*x0}}$, khác ${{c}}$.}}
-\loigiai{${{a}}\cdot{{~x0}}{{+b}}\cdot{{~y0}}={{c}}$, đúng bằng vế phải.}
+Cặp nào là nghiệm của $2x+y=5$?
+\choice{\True $(1;3)$}{$(3;1)$ \sai{Số đứng trước là $x$, số đứng sau là $y$.}}
+\loigiai{$2\cdot1+3=5$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+%@ dieukien: u != v
+Cặp nào là nghiệm của ${{a}}x+y={{a*u+v}}$?
+\choice{\True $({{u}};{{v}})$}{$({{v}};{{u}})$ \sai{Số đứng trước là $x$, số đứng sau là $y$.}}
+\loigiai{Số đứng trước là $x$, số đứng sau là $y$. ${{a}}\cdot{{u}}+{{v}}={{a*u+v}}$.}
 \end{ex}
 
 \begin{expl}
 \muc{1}
-Xếp mỗi cặp số vào đúng nhóm theo phương trình $2x+y=5$.
-\nhom{Là nghiệm}{$(1;3)$}{$(0;5)$}{$(3;-1)$}
-\nhom{Không là nghiệm}{$(3;1)$ \sai{$2\cdot 3+1=7\ne 5$.}}{$(2;2)$ \sai{$2\cdot 2+2=6\ne 5$.}}{$(5;0)$ \sai{$2\cdot 5+0=10\ne 5$.}}
-\loigiai{Thay $x$, $y$ vào vế trái $2x+y$; bằng $5$ thì là nghiệm.}
+Kéo các cặp số theo phương trình $x-y=1$.
+\nhom{Là nghiệm}{$(2;1)$ \sai{$2-1=1$.}}
+\nhom{Không là nghiệm}{$(1;2)$ \sai{$1-2=-1\ne1$.}}{$(2;2)$ \sai{$2-2=0\ne1$.}}
+\loigiai{Thay đúng thứ tự rồi so sánh với vế phải.}
 \end{expl}
-
-\begin{exdien}
-\muc{1}
-Cặp số $(x_0;y_0)$ là một nghiệm của phương trình $ax+by=c$ nếu \dien{$ax_0+by_0=c$}.
-\thenhieu{$ax_0+by_0\ne c$}{$x_0+y_0=c$}
-\loigiai{Thay $x=x_0$, $y=y_0$ vào vế trái; được đúng $c$ thì $(x_0;y_0)$ là nghiệm.}
-\end{exdien}
-
-\begin{exmatch}
-\muc{1}
-Nối mỗi phương trình với một nghiệm của nó.
-\pair{$x+y=5$}{$(2;3)$}
-\pair{$x-y=5$}{$(6;1)$}
-\pair{$2x+y=5$}{$(1;3)$}
-\pair{$x+2y=5$}{$(3;1)$}
-\loigiai{$2+3=5$; $6-1=5$; $2\cdot 1+3=5$; $3+2\cdot 1=5$.}
-\end{exmatch}
 
 \begin{ex}
 \muc{2}
-Tọa độ của điểm $M$ trong hình là một nghiệm của phương trình nào?
-\begin{tikzpicture}[scale=.7]
-\draw[gray!30] (-1,-1) grid (4,4);
-\draw[->] (-1,0)--(4.5,0) node[below]{$x$};
-\draw[->] (0,-1)--(0,4.5) node[left]{$y$};
-\node[below left] at (0,0) {$O$};
-\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
-\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$};
-\draw[dashed] (2,0)--(2,1)--(0,1);
-\fill[red] (2,1) circle (3pt) node[above right]{$M$};
-\end{tikzpicture}
-\choice{\True $x+y=3$}{$2x+y=4$ \sai{$M$ có hoành độ $2$, tung độ $1$, tức $M(2;1)$. Thay vào thì $2\cdot 2+1=5\ne 4$.}}{$x-y=3$ \sai{Với $M(2;1)$ thì $2-1=1\ne 3$.}}
-\loigiai{Đọc $M(2;1)$. Thay vào $x+y$ được $2+1=3$. Vậy $(2;1)$ là nghiệm của $x+y=3$.}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Cặp nào là nghiệm của $x-y={{u+v}}$?
+\choice{\True $({{u}};-{{v}})$}{$({{u}};{{v}})$ \sai{Kiểm tra dấu của tung độ khi thay vào.}}
+\loigiai{$ {{u}}-(-{{v}})={{u+v}}$.}
 \end{ex}
+
+\begin{ex}
+\muc{2}
+%@ b = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+Cặp nào là nghiệm của $x+{{b}}y={{u}}$?
+\choice{\True $({{u}};0)$}{$(0;{{u}})$ \sai{Nếu $x=0$, còn phải nhân $y$ với hệ số.}}
+\loigiai{Với $y=0$, vế trái bằng $x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ c = ngaunhien(2, 7)
+Kéo một nghiệm của $x+y={{c}}$ vào ô \dien{$(1;{{c-1}})$}.
+\thenhieu{$(1;{{c}})$}
+\loigiai{Hai số trong cặp phải có tổng bằng ${{c}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+Cặp nào là nghiệm của ${{a}}x+y={{a*u-1}}$?
+\choice{\True $({{u}};-1)$}{$({{u}};1)$ \sai{Thử giữ nguyên dấu của số đứng sau.}}
+\loigiai{$ {{a}}\cdot{{u}}-1={{a*u-1}}$.}
+\end{ex}
+
+\mannho{Tìm y khi biết x}
+\begin{exfb}
+\muc{2}
+Cặp $(2;y)$ là nghiệm của $x+y=5$. Tìm $y$.
+\begin{tikzpicture}[scale=.58]
+\draw[gray!25,very thin] (0,0) grid (5,5);
+\draw[->] (-.4,0)--(5.6,0) node[below]{$x$};
+\draw[->] (0,-.4)--(0,5.6) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\tkzDefPoint(0,5){A}
+\tkzDefPoint(5,0){B}
+\tkzDefPoint(2,3){M}
+\tkzDrawSegment[thick,blue](A,B)
+\tkzDrawPoint[size=4](M)
+\tkzLabelPoint[above right](M){$M$}
+\draw[dashed] (2,0) node[below]{$2$}--(M)--(0,3);
+\node[left] at (0,3) {$?$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{5}{Cần trừ phần của $x$ khỏi vế phải.}
+\loigiai{$y=5-2=3$.}
+\end{exfb}
 
 \begin{exfb}
 \muc{2}
-%@ a = ngaunhien(2, 6)
-%@ b = chon(-3, -2, 2, 3, 4, 5)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3)
-%@ y0 = chon(-4, -3, -2, -1, 1, 2, 3, 4)
-%@ c = a*x0 + b*y0
-Cặp số $({{x0}};y)$ là nghiệm của phương trình ${{a}}x{{+b}}y={{c}}$. Tìm $y$.
-\shortans{{{y0}}}
-\saithuong{{{b*y0}}}{Được ${{b}}y={{b*y0}}$, còn phải chia cho ${{b}}$.}
-\loigiai{Thay $x={{x0}}$ được ${{a*x0}}{{+b}}y={{c}}$, nên ${{b}}y={{b*y0}}$, $y={{y0}}$.}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Cặp $({{u}};y)$ là nghiệm của $x+y={{u+v}}$. Tìm $y$.
+\shortans{{{v}}}
+\saithuong{{{u+v}}}{Cần trừ hoành độ khỏi vế phải.}
+\loigiai{$y={{u+v}}-{{u}}={{v}}$.}
 \end{exfb}
 
-\begin{extf}
+\begin{exdien}
 \muc{2}
-%@ a = ngaunhien(2, 5)
-%@ b = chon(-4, -3, -2, 2, 3, 4)
-%@ x0 = chon(-2, -1, 1, 2, 3)
-%@ y0 = chon(-2, -1, 1, 2, 3)
-%@ c = a*x0 + b*y0
-%@ dieukien: a != b && x0 != y0 && a + b != 0
-Mỗi cặp số sau có là nghiệm của phương trình ${{a}}x{{+b}}y={{c}}$ không?
-\choiceTF{\True $({{x0}};{{y0}})$ là nghiệm}{$({{y0}};{{x0}})$ là nghiệm}{\True $({{x0+b}};{{y0-a}})$ là nghiệm}{$({{x0+1}};{{y0+1}})$ là nghiệm}
-\loigiai{Thay vào vế trái ${{a}}x{{+b}}y$. Cặp $({{x0}};{{y0}})$ được ${{c}}$; $({{y0}};{{x0}})$ được ${{a*y0+b*x0}}$; $({{x0+b}};{{y0-a}})$ được ${{c}}$; $({{x0+1}};{{y0+1}})$ được ${{c+a+b}}$.}
-\end{extf}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Từ ${{a}}x+y={{a+v}}$ và $x=1$, kéo $y=$ \dien{${{v}}$}.
+\thenhieu{${{a+v}}$}
+\loigiai{Thay $x=1$ rồi trừ ${{a}}$ khỏi vế phải.}
+\end{exdien}
 
-\begin{exsx}
+\begin{exfb}
 \muc{2}
-%@ a = ngaunhien(2, 5)
-%@ b = chon(-4, -3, -2, 2, 3, 4)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ c = a*x0 + b*y0
-%@ dieukien: x0 != y0
-Kiểm tra cặp số $({{x0}};{{y0}})$ có là nghiệm của ${{a}}x{{+b}}y={{c}}$ không. Sắp xếp các bước.
-\buoc{Thay $x={{x0}}$, $y={{y0}}$ vào vế trái, được ${{a}}\cdot{{~x0}}{{+b}}\cdot{{~y0}}$.}
-\buoc{Tính được vế trái bằng ${{c}}$.}
-\buoc{Vế trái bằng vế phải ${{c}}$.}
-\buoc{Vậy $({{x0}};{{y0}})$ là nghiệm của phương trình.}
-\nhieu{Thay $x={{y0}}$, $y={{x0}}$ vào vế trái.}{Số đứng trước trong cặp là giá trị của $x$.}
-\loigiai{${{a}}\cdot{{~x0}}{{+b}}\cdot{{~y0}}={{c}}$ nên $({{x0}};{{y0}})$ là nghiệm.}
-\end{exsx}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Cặp $(-{{u}};y)$ là nghiệm của $x+y={{v}}$. Tìm $y$.
+\shortans{{{v+u}}}
+\saithuong{{{v-u}}}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$y={{v}}+{{u}}={{v+u}}$.}
+\end{exfb}
 
-\begin{exloi}
+\begin{exfb}
 \muc{2}
-%@ a = ngaunhien(2, 5)
-%@ b = ngaunhien(2, 5)
-%@ x0 = ngaunhien(1, 5)
-%@ y0 = ngaunhien(1, 5)
-%@ c = a*x0 - b*y0
-Bạn Minh kiểm tra cặp số $({{x0}};-{{y0}})$ có là nghiệm của ${{a}}x-{{b}}y={{c}}$ không. Chạm vào dòng sai đầu tiên.
-\dong{Thay $x={{x0}}$, $y=-{{y0}}$ vào vế trái.}
-\dongsai{Vế trái bằng ${{a}}\cdot {{x0}}-{{b}}\cdot {{y0}}={{c}}$.}{Thay $y=-{{y0}}$ phải viết $-{{b}}\cdot(-{{y0}})={{b*y0}}$. Vế trái bằng ${{a*x0+b*y0}}$.}
-\dong{Vế trái bằng vế phải nên $({{x0}};-{{y0}})$ là nghiệm.}
-\loigiai{Vế trái bằng ${{a}}\cdot {{x0}}-{{b}}\cdot(-{{y0}})={{a*x0+b*y0}}\ne {{c}}$, nên $({{x0}};-{{y0}})$ không là nghiệm.}
-\end{exloi}
+%@ b = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Cặp $(0;y)$ là nghiệm của $x+{{b}}y={{b*v}}$. Tìm $y$.
+\shortans{{{v}}}
+\saithuong{{{b*v}}}{Chia vế phải cho hệ số của $y$.}
+\loigiai{$y={{b*v}}\div{{b}}={{v}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Với $x+y=4$, nối mỗi $x$ với $y$.
+\pair{$x=0$}{$y=4$}
+\pair{$x=1$}{$y=3$}
+\pair{$x=2$}{$y=2$}
+\loigiai{Lấy $4$ trừ $x$ để được $y$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Cặp $(-1;y)$ là nghiệm của ${{a}}x+y={{v}}$. Tìm $y$.
+\shortans{{{v+a}}}
+\saithuong{{{v-a}}}{Thay $x=-1$ thì hạng tử chứa $x$ mang dấu âm.}
+\loigiai{$y={{v}}+{{a}}={{v+a}}$.}
+\end{exfb}
+
+\mannho{Tìm hệ số}
+\begin{exfb}
+\muc{3}
+%@ k = ngaunhien(2, 6)
+Tìm $m$ để $(1;2)$ là nghiệm của $mx+y={{k+2}}$.
+\shortans{{{k}}}
+\saithuong{{{k+2}}}{Thay cả số đứng sau vào $y$.}
+\loigiai{$m+2={{k+2}}$ nên $m={{k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Để $(2;{{v}})$ là nghiệm của $mx+y={{2*u+v}}$, kéo $m=$ \dien{${{u}}$}.
+\thenhieu{${{2*u}}$}
+\loigiai{Từ $2m={{2*u}}$, chia hai vế cho $2$.}
+\end{exdien}
 
 \begin{exfbs}
-\muc{2}
-%@ a = chon(-5, -4, -3, -2, 2, 3, 4, 5)
-%@ c = ngaunhien(-6, 6)
-Điền $y$ để mỗi cặp số là nghiệm của phương trình ${{a}}x+y={{c}}$.
-\oso{Cặp $(0;y)$ có $y=$}{{{c}}}
-\oso{Cặp $(1;y)$ có $y=$}{{{c-a}}}
-\oso{Cặp $(-1;y)$ có $y=$}{{{c+a}}}
-\loigiai{$y={{c}}-{{~a}}x$. Với $x=0$ thì $y={{c}}$, $x=1$ thì $y={{c-a}}$, $x=-1$ thì $y={{c+a}}$.}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+Tìm $a$, $b$ để $(-1;2)$ là nghiệm của hệ $\begin{cases}ax+y={{2-a}}\\x+by={{2*b-1}}\end{cases}$.
+\oso{$a=$}{{{a}}}
+\oso{$b=$}{{{b}}}
+\loigiai{Thay $x=-1$, $y=2$ được $-a+2={{2-a}}$ và $-1+2b={{2*b-1}}$.}
 \end{exfbs}
 
-\begin{exld}
-\muc{3}
-Với phương trình bậc nhất hai ẩn $ax+by=c$ bất kì:
-\luon{Phương trình có nghiệm}
-\khong{Phương trình có đúng một nghiệm}
-\cokhi{Cặp số $(0;0)$ là nghiệm \sai{Chỉ khi $c=0$, ví dụ $x+y=0$; còn $x+y=1$ thì không.}}
-\cokhi{Nếu $(x_0;y_0)$ là nghiệm thì $(y_0;x_0)$ cũng là nghiệm \sai{Đúng với $x+y=3$, sai với $2x+y=4$ vì $(1;2)$ là nghiệm $(2;1)$ thì không.}}
-\loigiai{Phương trình bậc nhất hai ẩn luôn có vô số nghiệm.}
-\end{exld}
 \end{tram}
 
 % ---------------------------------------------------------------------
 \begin{tram}{Biểu diễn nghiệm trên mặt phẳng tọa độ}
-\muctieu{Biết tập nghiệm là một đường thẳng; đọc được đường thẳng đó.}
+\muctieu{Đọc đường thẳng biểu diễn tập nghiệm trên mặt phẳng tọa độ.}
 \yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
 \kinang{k9-b1:3}
 
+\mannho{Điểm nằm trên đường thẳng}
 \begin{ex}
 \muc{1}
-Trên mặt phẳng tọa độ, tập nghiệm của một phương trình bậc nhất hai ẩn được biểu diễn bởi
-\choice{\True một đường thẳng}{một điểm \sai{Phương trình bậc nhất hai ẩn có vô số nghiệm, mỗi nghiệm là một điểm.}}{một đoạn thẳng \sai{Các nghiệm kéo dài mãi về hai phía, không dừng ở hai đầu.}}
-\loigiai{Mỗi nghiệm $(x_0;y_0)$ là một điểm; tất cả các điểm đó tạo thành một đường thẳng.}
-\end{ex}
-
-\begin{ex}
-\muc{1}
-Đường thẳng trong hình biểu diễn tập nghiệm của phương trình nào?
-\begin{tikzpicture}[scale=.7]
-\draw[gray!30] (-1,-1) grid (4,4);
-\draw[->] (-1,0)--(4.5,0) node[below]{$x$};
-\draw[->] (0,-1)--(0,4.5) node[left]{$y$};
-\node[below left] at (0,0) {$O$};
-\node[below] at (1,0) {$1$}; \node[below] at (3,0) {$3$};
-\node[left] at (0,1) {$1$}; \node[left] at (0,3) {$3$};
-\draw[thick,blue] (-1,3)--(3,-1);
-\fill (0,2) circle (2.5pt) node[above right]{$2$};
-\fill (2,0) circle (2.5pt) node[above right]{$2$};
+Tọa độ điểm $A$ có là nghiệm của $x+y=3$ không?
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-1,4){D1}
+\tkzDefPoint(4,-1){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(1,2){A}
+\tkzDrawPoint[size=4](A)
+\tkzLabelPoint[above right](A){$A$}
 \end{tikzpicture}
-\choice{\True $x+y=2$}{$x-y=2$ \sai{Đường thẳng đi qua $(0;2)$. Thử thì $0-2=-2\ne 2$.}}{$2x+y=2$ \sai{Đường thẳng đi qua $(2;0)$. Thử thì $2\cdot 2+0=4\ne 2$.}}{$x+y=4$ \sai{Đường thẳng đi qua $(2;0)$. Thử thì $2+0=2\ne 4$.}}
-\loigiai{Đường thẳng đi qua $(0;2)$ và $(2;0)$. Cả hai điểm thỏa $x+y=2$.}
+\choice{\True Có}{Không \sai{Hãy nhìn xem điểm $A$ nằm ở đâu so với đường xanh.}}
+\loigiai{Điểm $A$ nằm trên đường thẳng $x+y=3$.}
 \end{ex}
 
-\begin{exfb}
+\begin{ex}
 \muc{1}
-%@ a = chon(-5, -4, -3, -2, 2, 3, 4, 5)
-%@ b = chon(-5, -4, -3, -2, 2, 3, 4, 5)
-%@ k = chon(-4, -3, -2, -1, 1, 2, 3, 4)
-%@ dieukien: abs(a) != abs(b)
-Đường thẳng ${{a}}x{{+b}}y={{b*k}}$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
-\shortans{{{k}}}
-\saithuong{{{b*k}}}{Cho $x=0$ rồi tìm $y$, nhớ chia cho hệ số của $y$.}
-\loigiai{Điểm trên trục tung có $x=0$ nên ${{b}}y={{b*k}}$, $y={{k}}$.}
-\end{exfb}
+Tọa độ điểm $B$ có là nghiệm của $x+y=2$ không?
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-2,4){D1}
+\tkzDefPoint(4,-2){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(2,2){B}
+\tkzDrawPoint[size=4](B)
+\tkzLabelPoint[above right](B){$B$}
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Điểm chỉ cho một nghiệm khi nằm trên đường thẳng.}}
+\loigiai{Điểm $B$ nằm ngoài đường thẳng $x+y=2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ c = ngaunhien(2, 7)
+Biết $M({{c}};0)$ nằm trên đường $x+y={{c}}$. Kéo kết luận \dien{Tọa độ $M$ là nghiệm}.
+\thenhieu{Tọa độ $M$ không là nghiệm}
+\loigiai{Điểm nằm trên đường thẳng biểu diễn tập nghiệm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Điểm $({{u}};{{v}})$ thuộc đường $x+y={{u+v}}$ không?
+\choice{\True Có}{Không \sai{Hãy cộng hoành độ với tung độ.}}
+\loigiai{Tổng hai tọa độ bằng ${{u+v}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Điểm $({{u}};{{v}})$ thuộc đường $x+y={{u+v+1}}$ không?
+\choice{\True Không}{Có \sai{Tổng hai tọa độ nhỏ hơn vế phải một đơn vị.}}
+\loigiai{Tổng hai tọa độ là ${{u+v}}$, khác ${{u+v+1}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Kéo điểm thuộc đường thẳng $x-y=1$ vào ô \dien{$A$}.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-1,-2){D1}
+\tkzDefPoint(4,3){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(2,1){A}
+\tkzDrawPoint[size=4](A)
+\tkzLabelPoint[above right](A){$A$}
+\tkzDefPoint(1,2){B}
+\tkzDrawPoint[size=4](B)
+\tkzLabelPoint[above left](B){$B$}
+\end{tikzpicture}
+\thenhieu{$B$}
+\loigiai{Điểm $A$ nằm trên đường xanh.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+Điểm $({{u}};1)$ thuộc đường $x-{{b}}y={{u-b}}$ không?
+\choice{\True Có}{Không \sai{Hãy thay đúng dấu trừ trước hạng tử chứa $y$.}}
+\loigiai{Vế trái bằng ${{u}}-{{b}}={{u-b}}$.}
+\end{ex}
+
+\mannho{Giao với hai trục}
+\begin{exfbs}
+\muc{1}
+Điền hoành độ giao điểm với $Ox$ và tung độ giao điểm với $Oy$ của $2x+y=4$.
+\oso{$x$ tại $Ox$ bằng}{2}
+\oso{$y$ tại $Oy$ bằng}{4}
+\loigiai{Cho $y=0$ được $2x=4$. Cho $x=0$ được $y=4$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ c = ngaunhien(2, 7)
+Điền hoành độ giao điểm với $Ox$ và tung độ giao điểm với $Oy$ của $x+y={{c}}$.
+\oso{$x$ tại $Ox$ bằng}{{{c}}}
+\oso{$y$ tại $Oy$ bằng}{{{c}}}
+\loigiai{Lần lượt cho $y=0$ và $x=0$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi trục với điều kiện tọa độ.
+\pair{$Ox$}{$y=0$}
+\pair{$Oy$}{$x=0$}
+\loigiai{Trên mỗi trục, tọa độ ứng với trục kia bằng $0$.}
+\end{exmatch}
 
 \begin{exfbs}
 \muc{2}
 %@ a = ngaunhien(2, 4)
-%@ b = chon(-3, -2, 2, 3)
-%@ t = chon(-2, -1, 1, 2)
-Đường thẳng ${{a}}x{{+b}}y={{a*b*t}}$ cắt trục hoành tại $(x;0)$ và cắt trục tung tại $(0;y)$. Điền $x$, $y$.
-\oso{$x=$}{{{b*t}}}
-\oso{$y=$}{{{a*t}}}
-\loigiai{Cho $y=0$ thì ${{a}}x={{a*b*t}}$, $x={{b*t}}$. Cho $x=0$ thì ${{b}}y={{a*b*t}}$, $y={{a*t}}$.}
+%@ v = ngaunhien(1, 3)
+Điền hoành độ giao điểm với $Ox$ và tung độ giao điểm với $Oy$ của ${{a}}x+y={{a*v}}$.
+\oso{$x$ tại $Ox$ bằng}{{{v}}}
+\oso{$y$ tại $Oy$ bằng}{{{a*v}}}
+\loigiai{Tại $Ox$ chia vế phải cho ${{a}}$. Tại $Oy$ đọc vế phải.}
 \end{exfbs}
 
-\begin{expl}
+\begin{exfbs}
 \muc{2}
-Xếp mỗi phương trình theo đường thẳng biểu diễn tập nghiệm của nó.
-\nhom{Song song với trục hoành}{$0x+2y=4$}{$0x+y=-3$}
-\nhom{Song song với trục tung}{$3x+0y=6$ \sai{$x$ luôn bằng $2$, $y$ tùy ý: đường thẳng đứng.}}{$x+0y=5$}
-\nhom{Cắt cả hai trục}{$x+y=1$}{$2x-y=3$ \sai{Có cả $x$ và $y$ nên đường thẳng xiên.}}
-\loigiai{Với $0x+by=c$ thì $y$ không đổi, đường thẳng song song với trục hoành. Với $ax+0y=c$ thì $x$ không đổi, song song với trục tung.}
-\end{expl}
+%@ b = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+Điền hoành độ giao điểm với $Ox$ và tung độ giao điểm với $Oy$ của $x+{{b}}y={{b*u}}$.
+\oso{$x$ tại $Ox$ bằng}{{{b*u}}}
+\oso{$y$ tại $Oy$ bằng}{{{u}}}
+\loigiai{Tại $Ox$ đọc vế phải. Tại $Oy$ chia vế phải cho ${{b}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{2}
+Điền hoành độ giao điểm với $Ox$ và tung độ giao điểm với $Oy$ của $x-y=2$.
+\oso{$x$ tại $Ox$ bằng}{2}
+\oso{$y$ tại $Oy$ bằng}{-2}
+\loigiai{Cho $y=0$ được $x=2$. Cho $x=0$ được $-y=2$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Điền hoành độ giao điểm với $Ox$ và tung độ giao điểm với $Oy$ của ${{a}}x-y={{a*v}}$.
+\oso{$x$ tại $Ox$ bằng}{{{v}}}
+\oso{$y$ tại $Oy$ bằng}{{{-a*v}}}
+\loigiai{Tại $Ox$ có ${{a}}x={{a*v}}$. Tại $Oy$ có $-y={{a*v}}$.}
+\end{exfbs}
+
+\mannho{Đường thẳng đứng, nằm ngang}
+\begin{exmatch}
+\muc{2}
+Nối phương trình với đường thẳng màu tương ứng.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(2,-2){D1}
+\tkzDefPoint(2,4){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(-2,1){D2}
+\tkzDefPoint(4,1){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\end{tikzpicture}
+\pair{$x=2$}{Đường màu xanh}
+\pair{$y=1$}{Đường màu đỏ}
+\loigiai{Đường đứng giữ $x$, đường ngang giữ $y$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Nối mỗi phương trình với dạng đường thẳng.
+\pair{$x={{c}}$}{Đường thẳng đứng}
+\pair{$y={{c}}$}{Đường thẳng nằm ngang}
+\loigiai{Hoành độ cố định cho đường đứng, tung độ cố định cho đường ngang.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ b = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+Nối phương trình với mô tả.
+\pair{${{b}}x={{b*u}}$}{Đường đứng qua $({{u}};0)$}
+\pair{${{b}}y={{b*u}}$}{Đường ngang qua $(0;{{u}})$}
+\loigiai{Chia cho ${{b}}$ để đọc tọa độ cố định.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đường với phương trình.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-1,-2){D1}
+\tkzDefPoint(-1,4){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(-2,-1){D2}
+\tkzDefPoint(4,-1){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\end{tikzpicture}
+\pair{Đường màu xanh}{$x=-1$}
+\pair{Đường màu đỏ}{$y=-1$}
+\loigiai{Đường xanh có $x=-1$, đường đỏ có $y=-1$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Nối mỗi phương trình với điểm nằm trên đường thẳng.
+\pair{$x={{u}}$}{$({{u}};0)$}
+\pair{$y={{v}}$}{$(0;{{v}})$}
+\loigiai{Hai điểm lần lượt có hoành độ ${{u}}$ và tung độ ${{v}}$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đường với phương trình.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(1,-2){D1}
+\tkzDefPoint(1,4){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(-2,-2){D2}
+\tkzDefPoint(4,-2){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\end{tikzpicture}
+\pair{Đường màu xanh}{$x=1$}
+\pair{Đường màu đỏ}{$y=-2$}
+\loigiai{Đọc hoành độ của đường đứng và tung độ của đường ngang.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Nối mỗi phương trình với dạng đường thẳng.
+\pair{${{a}}x={{a*c}}$}{Đường thẳng đứng}
+\pair{${{a}}y={{a*c}}$}{Đường thẳng nằm ngang}
+\pair{$x+y={{c}}$}{Đường thẳng xiên}
+\loigiai{Hai phương trình một hạng tử cố định một tọa độ. Phương trình có cả $x$ và $y$ cho đường xiên.}
+\end{exmatch}
+
+\mannho{Chọn đường thẳng}
+\begin{ex}
+\muc{2}
+Đường nào biểu diễn tập nghiệm của $x+y=3$?
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-1,4){D1}
+\tkzDefPoint(4,-1){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(0,-2){D2}
+\tkzDefPoint(3,4){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\end{tikzpicture}
+\choice{\True Đường màu xanh}{Đường màu đỏ \sai{Kiểm tra xem đường đỏ có qua $(0;3)$ không.}}
+\loigiai{Đường xanh đi qua $(0;3)$ và $(3;0)$.}
+\end{ex}
 
 \begin{ex}
 \muc{2}
-%@ k = chon(-2, -1, 1, 2, 3)
-Đường thẳng màu xanh trong hình biểu diễn tập nghiệm của phương trình nào?
-\begin{tikzpicture}[scale=.7]
-\draw[gray!30] (-1,-3) grid (4,4);
-\draw[->] (-1,0)--(4.5,0) node[below]{$x$};
-\draw[->] (0,-3)--(0,4.5) node[left]{$y$};
-\node[below left] at (0,0) {$O$};
-\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
-\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$};
-\node[left] at (0,-1) {$-1$}; \node[left] at (0,-2) {$-2$};
-\draw[thick,blue] (-1,{{k}})--(4.5,{{k}});
-\end{tikzpicture}
-\choice{\True $0x+y={{k}}$}{$x+0y={{k}}$ \sai{$x+0y={{k}}$ là đường thẳng đứng. Đường trong hình nằm ngang.}}{$x+y={{k}}$ \sai{Có cả $x$ và $y$ thì đường thẳng xiên.}}{$0x+y={{-k}}$ \sai{Đường thẳng cắt trục tung tại tung độ ${{k}}$.}}
-\loigiai{Mọi điểm trên đường thẳng có tung độ ${{k}}$, hoành độ tùy ý, nên phương trình là $0x+y={{k}}$.}
+%@ c = ngaunhien(2, 7)
+Đường biểu diễn $x+y={{c}}$ đi qua điểm nào trên $Oy$?
+\choice{\True $(0;{{c}})$}{$({{c}};0)$ \sai{Điểm trên $Oy$ phải có hoành độ bằng $0$.}}
+\loigiai{Đặt $x=0$, được $y={{c}}$.}
 \end{ex}
 
-\begin{extf}
-\muc{2}
-%@ b = ngaunhien(2, 5)
-%@ k = chon(-4, -3, -2, -1, 1, 2, 3, 4)
-%@ p = chon(-5, 5, 6, 7)
-%@ dieukien: p != k
-Xét đường thẳng $0x+{{b}}y={{b*k}}$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True Đi qua điểm $(0;{{k}})$}{\True Đi qua điểm $({{p}};{{k}})$}{Song song với trục tung}{Đi qua điểm $({{k}};0)$}
-\loigiai{$0x+{{b}}y={{b*k}}$ nghĩa là $y={{k}}$ với mọi $x$, nên đường thẳng song song với trục hoành, đi qua $(0;{{k}})$ và $({{p}};{{k}})$, không đi qua $({{k}};0)$.}
-\end{extf}
-
-\begin{exsx}
+\begin{exdien}
 \muc{2}
 %@ a = ngaunhien(2, 4)
-%@ b = chon(-3, -2, 2, 3)
-%@ t = chon(-2, -1, 1, 2)
-Vẽ đường thẳng biểu diễn tập nghiệm của ${{a}}x{{+b}}y={{a*b*t}}$. Sắp xếp các bước.
-\buoc{Tìm hai nghiệm $(0;{{a*t}})$ và $({{b*t}};0)$.}
-\buoc{Biểu diễn hai điểm $A(0;{{a*t}})$, $B({{b*t}};0)$ trên mặt phẳng tọa độ.}
-\buoc{Kẻ đường thẳng $AB$.}
-\nhieu{Kẻ đoạn thẳng $AB$.}{Tập nghiệm là cả đường thẳng, kéo dài về hai phía.}
-\nhieu{Kẻ đường thẳng đi qua $O$ và $A$.}{$O(0;0)$ không là nghiệm vì vế trái bằng $0\ne {{a*b*t}}$.}
-\loigiai{Hai nghiệm cho hai điểm; đường thẳng qua hai điểm đó là tập nghiệm.}
-\end{exsx}
+%@ v = ngaunhien(1, 3)
+Đường biểu diễn ${{a}}x+y={{a*v}}$ cắt $Ox$ ở điểm \dien{$({{v}};0)$}.
+\thenhieu{$(0;{{v}})$}
+\loigiai{Đặt $y=0$ rồi chia hai vế cho ${{a}}$.}
+\end{exdien}
 
-\begin{exloi}
-\muc{3}
+\begin{ex}
+\muc{2}
+Đường nào biểu diễn tập nghiệm của $y=2$?
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-2,2){D1}
+\tkzDefPoint(4,2){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(2,-2){D2}
+\tkzDefPoint(2,4){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\end{tikzpicture}
+\choice{\True Đường màu xanh}{Đường màu đỏ \sai{Đường đỏ giữ hoành độ, còn phương trình đã cho giữ tung độ.}}
+\loigiai{Đường xanh nằm ngang ở tung độ $2$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ b = ngaunhien(2, 4)
+%@ u = ngaunhien(1, 3)
+Đường biểu diễn ${{b}}y={{b*u}}$ có hướng nào?
+\choice{\True Đường thẳng nằm ngang}{Đường thẳng đứng \sai{Phương trình giữ $y$ cố định.}}
+\loigiai{Chia cho ${{b}}$ được $y={{u}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Kéo phương trình của đường đứng qua $({{c}};0)$ vào ô \dien{$x={{c}}$}.
+\thenhieu{$y={{c}}$}
+\loigiai{Đường đứng giữ nguyên hoành độ.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Đường nào biểu diễn tập nghiệm của $x-y=1$?
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-1,-2){D1}
+\tkzDefPoint(4,3){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(-1,2){D2}
+\tkzDefPoint(3,-2){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\end{tikzpicture}
+\choice{\True Đường màu xanh}{Đường màu đỏ \sai{Thử kiểm tra điểm đường đỏ cắt trục tung.}}
+\loigiai{Đường xanh qua $(0;-1)$ và $(1;0)$.}
+\end{ex}
+
+\mannho{Nghiệm tổng quát}
+\begin{exdien}
+\muc{2}
+Với $-2x+y=4$, nghiệm tổng quát là $(x;\,2x+k)$. Kéo $k=$ \dien{$4$}.
+\thenhieu{$-4$}
+\loigiai{Chuyển $-2x$ sang phải, được $y=2x+4$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Chọn nghiệm tổng quát của ${{b}}x+y={{c}}$.
+\choice{\True $(x;\,{{c}}-{{b}}x)$}{$(x;\,{{c}}+{{b}}x)$ \sai{Chuyển hạng tử chứa $x$ phải đổi dấu.}}
+\loigiai{Rút $y$, còn $x$ tùy ý.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
 %@ a = ngaunhien(2, 4)
-%@ h = ngaunhien(1, 4)
-Bạn Hà tìm hai điểm để vẽ đường thẳng ${{a}}x-y={{a*h}}$. Chạm vào dòng sai.
-\dong{Cho $x=0$ thì $y={{-a*h}}$, được điểm $(0;{{-a*h}})$.}
-\dongsai{Cho $y=0$ thì $x={{-h}}$, được điểm $({{-h}};0)$.}{${{a}}x={{a*h}}$ nên $x={{h}}$, không đổi dấu.}
-\dong{Kẻ đường thẳng qua hai điểm vừa tìm.}
-\loigiai{Cho $y=0$ thì ${{a}}x={{a*h}}$, $x={{h}}$. Hai điểm đúng là $(0;{{-a*h}})$ và $({{h}};0)$.}
-\end{exloi}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Chọn nghiệm tổng quát của $-{{a}}x+y={{c}}$.
+\choice{\True $(x;\,{{a}}x{{+c}})$}{$(x;\,-{{a}}x{{+c}})$ \sai{Chuyển hạng tử chứa $x$ phải đổi dấu.}}
+\loigiai{Cộng ${{a}}x$ vào hai vế.}
+\end{ex}
 
-\begin{exld}
-\muc{3}
-Với phương trình bậc nhất hai ẩn $ax+by=c$ bất kì, đường thẳng biểu diễn tập nghiệm:
-\luon{Đi qua gốc tọa độ khi $c=0$}
-\cokhi{Song song với trục hoành \sai{Chỉ khi $a=0$, ví dụ $0x+y=2$.}}
-\cokhi{Cắt cả hai trục tọa độ \sai{$x+y=1$ cắt cả hai trục; $0x+y=2$ chỉ cắt trục tung.}}
-\khong{Là một đường cong}
-\loigiai{Tập nghiệm luôn là một đường thẳng. Khi $c=0$, cặp số $(0;0)$ là nghiệm nên đường thẳng đi qua $O$.}
-\end{exld}
+\begin{exdien}
+\muc{2}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Với $x+y={{c}}$, nghiệm tổng quát có hoành độ $x$ và tung độ \dien{${{c}}-x$}.
+\thenhieu{${{c}}+x$}
+\loigiai{Trừ $x$ ở hai vế.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Chọn nghiệm tổng quát của $x={{c}}$.
+\choice{\True $({{c}};y)$}{$(x;{{c}})$ \sai{Số đứng trước mới là hoành độ.}}
+\loigiai{Giữ hoành độ bằng ${{c}}$, tung độ tùy ý.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Chọn nghiệm tổng quát của $y={{c}}$.
+\choice{\True $(x;{{c}})$}{$({{c}};y)$ \sai{Tung độ đứng sau trong cặp nghiệm.}}
+\loigiai{Giữ tung độ bằng ${{c}}$, hoành độ tùy ý.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Với $x-{{b}}y={{c}}$, nghiệm tổng quát có tung độ $y$ và hoành độ \dien{${{c}}+{{b}}y$}.
+\thenhieu{${{c}}-{{b}}y$}
+\loigiai{Cộng ${{b}}y$ vào hai vế.}
+\end{exdien}
+
 \end{tram}
 
 % ---------------------------------------------------------------------
@@ -403,138 +947,313 @@ Với phương trình bậc nhất hai ẩn $ax+by=c$ bất kì, đường thẳ
 \yccd{Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn. Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.}
 \kinang{k9-b1:4}
 
-\begin{ex}
-\muc{1}
-Hệ nào sau đây là hệ hai phương trình bậc nhất hai ẩn?
-\choice{\True $\begin{cases}x+y=3\\2x-y=0\end{cases}$}{$\begin{cases}x^2+y=1\\x-y=2\end{cases}$ \sai{Phương trình thứ nhất có $x^2$.}}{$\begin{cases}xy=2\\x+y=3\end{cases}$ \sai{Phương trình $xy=2$ không có dạng $ax+by=c$.}}{$\begin{cases}x+y=1\\0x+0y=2\end{cases}$ \sai{$0x+0y=2$ có $a$, $b$ cùng bằng $0$.}}
-\loigiai{Cả hai phương trình phải là phương trình bậc nhất hai ẩn.}
-\end{ex}
-
-\begin{ex}
-\muc{1}
-%@ x0 = ngaunhien(-3, 6)
-%@ y0 = ngaunhien(-3, 6)
-%@ dieukien: abs(x0 - y0) >= 2
-Cặp số nào là nghiệm của hệ $\begin{cases}x+y={{x0+y0}}\\x-y={{x0-y0}}\end{cases}$?
-\choice{\True $({{x0}};{{y0}})$}{$({{y0}};{{x0}})$ \sai{Thỏa phương trình thứ nhất, nhưng $x-y={{y0-x0}}\ne{{x0-y0}}$.}}{$({{x0+1}};{{y0-1}})$ \sai{Thỏa phương trình thứ nhất, nhưng $x-y={{x0-y0+2}}$.}}{$({{x0+1}};{{y0+1}})$ \sai{Thỏa phương trình thứ hai, nhưng $x+y={{x0+y0+2}}$.}}
-\loigiai{${{x0}}+{{~y0}}={{x0+y0}}$ và ${{x0}}-{{~y0}}={{x0-y0}}$, thỏa cả hai phương trình.}
-\end{ex}
-
+\mannho{Có phải hệ không}
 \begin{expl}
-\muc{2}
-Xét hệ $\begin{cases}2x+y=5\\x-y=1\end{cases}$. Xếp mỗi cặp số vào đúng nhóm.
-\nhom{Nghiệm của hệ}{$(2;1)$}
-\nhom{Chỉ thỏa phương trình thứ nhất}{$(1;3)$ \sai{$1-3=-2\ne 1$ nên không thỏa phương trình thứ hai.}}{$(0;5)$}
-\nhom{Chỉ thỏa phương trình thứ hai}{$(3;2)$ \sai{$2\cdot 3+2=8\ne 5$ nên không thỏa phương trình thứ nhất.}}{$(0;-1)$}
-\nhom{Không thỏa phương trình nào}{$(1;1)$}
-\loigiai{Thay vào từng phương trình. Chỉ $(2;1)$ thỏa cả hai, vì $2\cdot 2+1=5$, $2-1=1$.}
+\muc{1}
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}x+y=3\\x-y=1\end{cases}$ \sai{Cả hai phương trình đều bậc nhất hai ẩn.}}
+\nhom{Không phải}{$\begin{cases}x+y=3\\xy=1\end{cases}$ \sai{Phương trình thứ hai có tích $xy$.}}{$\begin{cases}x^2+y=3\\x-y=1\end{cases}$ \sai{Phương trình thứ nhất có $x^2$.}}
+\loigiai{Cần hai phương trình đều có dạng $ax+by=c$.}
 \end{expl}
 
-\begin{extf}
-\muc{2}
+\begin{expl}
+\muc{1}
+%@ c = ngaunhien(2, 7)
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}x+y={{c}}\\x-y=2\end{cases}$ \sai{Cả hai phương trình đều đúng dạng.}}{$\begin{cases}x={{c}}\\y=2\end{cases}$ \sai{Mỗi phương trình có một hệ số khác $0$.}}
+\nhom{Không phải}{$\begin{cases}x+y={{c}}\\0x+0y=2\end{cases}$ \sai{Phương trình thứ hai có cả hai hệ số bằng $0$.}}
+\loigiai{Kiểm tra hai hệ số trong từng phương trình.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
 %@ a = ngaunhien(2, 4)
-%@ b = chon(-3, -2, 2, 3)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ c1 = a*x0 + y0
-%@ c2 = x0 + b*y0
-%@ dieukien: x0 != y0 && c1 != 0
-Xét hệ $\begin{cases}{{a}}x+y={{c1}}\\x{{+b}}y={{c2}}\end{cases}$. Mỗi ý sau đúng hay sai?
-\choiceTF{\True $({{x0}};{{y0}})$ là nghiệm của phương trình thứ nhất}{\True $({{x0}};{{y0}})$ là nghiệm của hệ}{$({{y0}};{{x0}})$ là nghiệm của hệ}{$(0;0)$ là nghiệm của hệ}
-\loigiai{Cặp $({{x0}};{{y0}})$ có ${{a}}\cdot{{~x0}}+{{~y0}}={{c1}}$ và ${{x0}}{{+b}}\cdot{{~y0}}={{c2}}$, thỏa cả hai. Cặp $({{y0}};{{x0}})$ có vế trái thứ nhất bằng ${{a*y0+x0}}\ne{{c1}}$. Cặp $(0;0)$ có vế trái bằng $0\ne{{c1}}$.}
-\end{extf}
+%@ c = ngaunhien(2, 7)
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}{{a}}x+y={{c}}\\y=1\end{cases}$ \sai{Hệ số của $x$ ở phương trình thứ hai có thể bằng $0$.}}
+\nhom{Không phải}{$\begin{cases}{{a}}x+y={{c}}\\y^2=1\end{cases}$ \sai{Phương trình thứ hai có $y^2$.}}{$\begin{cases}{{a}}xy={{c}}\\y=1\end{cases}$ \sai{Phương trình thứ nhất có tích $xy$.}}
+\loigiai{Chỉ cần một phương trình có $xy$ hoặc $y^2$ thì hệ không thuộc dạng này.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}x=2\\y=-1\end{cases}$ \sai{Mỗi phương trình có một hệ số khác $0$.}}{$\begin{cases}x+y=0\\x-y=2\end{cases}$ \sai{Vế phải bằng $0$ vẫn được.}}
+\nhom{Không phải}{$\begin{cases}x=2\\0x+0y=0\end{cases}$ \sai{Phương trình thứ hai có hai hệ số cùng bằng $0$.}}
+\loigiai{Hệ số của $x$, $y$ trong mỗi phương trình không được cùng bằng $0$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}x-{{b}}y={{c}}\\y=1\end{cases}$ \sai{Hệ số âm vẫn đúng dạng.}}
+\nhom{Không phải}{$\begin{cases}x-{{b}}y^2={{c}}\\y=1\end{cases}$ \sai{Phương trình thứ nhất có $y^2$.}}{$\begin{cases}x-{{b}}y={{c}}\\xy=1\end{cases}$ \sai{Phương trình thứ hai có tích $xy$.}}
+\loigiai{Xem cả hai phương trình, kể cả phương trình ngắn hơn.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}2x=4\\x+y=3\end{cases}$ \sai{Ở phương trình đầu, hệ số của $y$ bằng $0$.}}{$\begin{cases}x+y=3\\2x+2y=6\end{cases}$ \sai{Hai phương trình tương đương vẫn lập thành một hệ.}}
+\nhom{Không phải}{$\begin{cases}2x=4\\x^2+y=3\end{cases}$ \sai{Phương trình thứ hai có $x^2$.}}
+\loigiai{Phân loại theo dạng của từng phương trình.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+Kéo mỗi hệ vào đúng nhóm.
+\nhom{Là hệ bậc nhất hai ẩn}{$\begin{cases}-{{a}}x+y={{c}}\\x=0\end{cases}$ \sai{Ở phương trình thứ hai, hệ số của $x$ bằng $1$.}}
+\nhom{Không phải}{$\begin{cases}-{{a}}x+y={{c}}\\x^2=0\end{cases}$ \sai{Phương trình thứ hai có $x^2$.}}{$\begin{cases}0x+0y={{c}}\\x=0\end{cases}$ \sai{Phương trình đầu có cả hai hệ số bằng $0$.}}
+\loigiai{Dạng bậc nhất được kiểm tra riêng ở từng phương trình.}
+\end{expl}
+
+\mannho{Thỏa cả hai}
+\begin{ex}
+\muc{1}
+Cặp nào là nghiệm của hệ $\begin{cases}x=2\\x+y=3\end{cases}$?
+\choice{\True $(2;1)$}{$(2;0)$ \sai{Cặp $(2;0)$ chỉ thỏa phương trình đầu.}}
+\loigiai{$2+1=3$ và $x=2$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Cặp nào là nghiệm của hệ $\begin{cases}x={{u}}\\y={{v}}\end{cases}$?
+\choice{\True $({{u}};{{v}})$}{$({{u}};{{v+1}})$ \sai{Tung độ cũng phải thỏa phương trình thứ hai.}}
+\loigiai{Một nghiệm phải thỏa cả hai phương trình.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Kéo nghiệm của hệ $\begin{cases}y={{v}}\\x+y={{u+v}}\end{cases}$ vào ô \dien{$({{u}};{{v}})$}.
+\thenhieu{$({{u+1}};{{v}})$}
+\loigiai{Giữ $y={{v}}$ rồi kiểm tra tổng.}
+\end{exdien}
 
 \begin{ex}
 \muc{2}
-Hình vẽ hai đường thẳng $d_1$ là $x+y=3$ và $d_2$ là $x-y=1$. Nghiệm của hệ $\begin{cases}x+y=3\\x-y=1\end{cases}$ là
-\begin{tikzpicture}[scale=.7]
-\draw[gray!30] (-1,-2) grid (4,4);
-\draw[->] (-1,0)--(4.5,0) node[below]{$x$};
-\draw[->] (0,-2)--(0,4.5) node[left]{$y$};
-\node[below left] at (0,0) {$O$};
-\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
-\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$};
-\draw[thick,blue] (-0.5,3.5)--(4,-1) node[below]{$d_1$};
-\draw[thick,red] (-0.5,-1.5)--(4,3) node[above]{$d_2$};
-\draw[dashed] (2,0)--(2,1)--(0,1);
-\fill (2,1) circle (3pt);
-\end{tikzpicture}
-\choice{\True $(2;1)$}{$(1;2)$ \sai{Giao điểm có hoành độ $2$, tung độ $1$. Số đứng trước là hoành độ.}}{$(3;0)$ \sai{$(3;0)$ chỉ nằm trên $d_1$, vì $3-0=3\ne 1$.}}
-\loigiai{Giao điểm của $d_1$, $d_2$ là $(2;1)$; thử lại $2+1=3$, $2-1=1$.}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+%@ dieukien: u != v
+Cặp nào là nghiệm của hệ $\begin{cases}x+y={{u+v}}\\x-y={{u-v}}\end{cases}$?
+\choice{\True $({{u}};{{v}})$}{$({{v}};{{u}})$ \sai{Đổi chỗ hai số giữ nguyên tổng nhưng làm hiệu đổi dấu.}}
+\loigiai{$x-y={{u-v}}$ khi dùng đúng thứ tự.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Cặp nào là nghiệm của hệ $\begin{cases}x=1\\{{a}}x+y={{a+v}}\end{cases}$?
+\choice{\True $(1;{{v}})$}{$(1;{{v+1}})$ \sai{Cả hai cặp thỏa phương trình đầu, hãy kiểm tra phương trình thứ hai.}}
+\loigiai{Với $x=1$, vế trái thứ hai là ${{a}}+y$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hệ với nghiệm.
+\pair{$\begin{cases}x=1\\x+y=3\end{cases}$}{$(1;2)$}
+\pair{$\begin{cases}x=2\\x+y=3\end{cases}$}{$(2;1)$}
+\loigiai{Cả hai cặp đều có tổng bằng $3$. Phương trình còn lại cho hoành độ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Cặp nào là nghiệm của hệ $\begin{cases}x+y={{u+v}}\\y={{v}}\end{cases}$?
+\choice{\True $({{u}};{{v}})$}{$({{u-1}};{{v+1}})$ \sai{Hai cặp có cùng tổng, hãy kiểm tra tung độ.}}
+\loigiai{Một nghiệm phải thỏa cả hai phương trình.}
+\end{ex}
+
+\mannho{Thỏa một, không thỏa kia}
+\begin{extf}
+\muc{2}
+Với hệ $\begin{cases}x=1\\x+y=4\end{cases}$, xét cặp $(1;2)$.
+\choiceTF{\True Cặp số thỏa phương trình $x=1$.}{Cặp số là nghiệm của hệ. \sai{$1+2=3$, khác $4$.}}
+\loigiai{Cặp số chỉ thỏa phương trình đầu.}
+\end{extf}
+
+\begin{exloi}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Bạn An xét cặp $({{u}};{{v}})$ với hệ $\begin{cases}x={{u}}\\y={{v+1}}\end{cases}$. Chạm dòng sai.
+\dong{Cặp số thỏa phương trình thứ nhất.}
+\dongsai{Cặp số là nghiệm của hệ.}{Tung độ không thỏa phương trình thứ hai.}
+\loigiai{Một nghiệm phải thỏa cả hai phương trình.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Cặp $({{u}};{{v}})$ thỏa $x+y={{u+v}}$ nhưng không thỏa $x-y={{u-v+1}}$. Cặp đó là nghiệm của hệ không?
+\choice{\True Không}{Có \sai{Cần kiểm tra cả phương trình chứa hiệu.}}
+\loigiai{Một nghiệm phải thỏa cả hai phương trình.}
 \end{ex}
 
 \begin{exloi}
 \muc{2}
 %@ a = ngaunhien(2, 4)
-%@ b = ngaunhien(2, 4)
-%@ x0 = chon(-2, -1, 1, 2, 3)
-%@ y0 = chon(-2, -1, 1, 2, 3)
-%@ e = chon(-2, -1, 1, 2)
-%@ c1 = a*x0 + y0
-%@ c2 = x0 + b*y0 + e
-Bạn Nam kiểm tra $({{x0}};{{y0}})$ có là nghiệm của hệ $\begin{cases}{{a}}x+y={{c1}}\ (1)\\x+{{b}}y={{c2}}\ (2)\end{cases}$ không. Chạm vào dòng sai.
-\dong{Thay vào (1) được ${{a}}\cdot{{~x0}}+{{~y0}}={{c1}}$, đúng.}
-\dongsai{Vậy $({{x0}};{{y0}})$ là nghiệm của hệ.}{Mới thử phương trình (1). Thay vào (2) được ${{x0}}+{{b}}\cdot{{~y0}}={{x0+b*y0}}\ne{{c2}}$.}
-\loigiai{Nghiệm của hệ phải thỏa cả hai phương trình. $({{x0}};{{y0}})$ không thỏa (2) nên không là nghiệm của hệ.}
+%@ v = ngaunhien(1, 3)
+Xét $(1;{{v}})$ với hệ $\begin{cases}{{a}}x+y={{a+v}}\\x=0\end{cases}$. Chạm dòng sai.
+\dong{Cặp số thỏa phương trình thứ nhất.}
+\dongsai{Cặp số thỏa phương trình thứ hai.}{$x=1$ khác $0$.}
+\loigiai{Cặp số chỉ thỏa phương trình đầu.}
 \end{exloi}
 
 \begin{exdien}
 \muc{2}
-Cặp số $(x_0;y_0)$ là nghiệm của hệ nếu nó là nghiệm của \dien{cả hai} phương trình của hệ. Trên mặt phẳng tọa độ, nghiệm của hệ là \dien{giao điểm} của hai đường thẳng.
-\thenhieu{ít nhất một}{trung điểm}
-\loigiai{Nghiệm của hệ thỏa cả hai phương trình, nên điểm đó nằm trên cả hai đường thẳng, tức là giao điểm.}
+Cặp $(0;2)$ thỏa $y=2$ nhưng không thỏa $x+y=3$. Kéo kết luận \dien{Không là nghiệm của hệ}.
+\thenhieu{Là nghiệm của hệ}
+\loigiai{Thỏa một phương trình chưa đủ.}
 \end{exdien}
 
-\begin{exfb}
+\begin{extf}
 \muc{2}
-%@ x0 = chon(-3, -2, -1, 1, 2, 3, 4, 5)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3, 4, 5)
-%@ dieukien: x0 != y0 && x0 + y0 != 0
-Cặp số $({{x0}};y)$ là nghiệm của hệ $\begin{cases}x+y={{x0+y0}}\\x-y={{x0-y0}}\end{cases}$. Tìm $y$.
-\shortans{{{y0}}}
-\saithuong{{{x0+y0+x0}}}{Chuyển ${{x0}}$ sang vế phải phải đổi dấu.}
-\loigiai{Từ phương trình thứ nhất, $y={{x0+y0}}-{{~x0}}={{y0}}$. Thử lại phương trình thứ hai, ${{x0}}-{{~y0}}={{x0-y0}}$, đúng.}
-\end{exfb}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Với hệ $\begin{cases}x+y={{u+v+1}}\\y={{v}}\end{cases}$, xét cặp $({{u}};{{v}})$.
+\choiceTF{Cặp số thỏa phương trình thứ nhất. \sai{Tổng hai tọa độ nhỏ hơn vế phải một đơn vị.}}{\True Cặp số thỏa phương trình thứ hai.}
+\loigiai{Cặp số chỉ thỏa phương trình $y={{v}}$.}
+\end{extf}
 
-\begin{exsx}
-\muc{3}
-%@ a = ngaunhien(2, 4)
-%@ b = chon(-3, -2, 2, 3)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ c1 = a*x0 + y0
-%@ c2 = x0 + b*y0
-Kiểm tra $({{x0}};{{y0}})$ có là nghiệm của hệ $\begin{cases}{{a}}x+y={{c1}}\ (1)\\x{{+b}}y={{c2}}\ (2)\end{cases}$ không. Sắp xếp các bước.
-\buoc{Thay vào (1) được ${{a}}\cdot{{~x0}}+{{~y0}}={{c1}}$, đúng.}
-\buoc{Thay vào (2) được ${{x0}}{{+b}}\cdot{{~y0}}={{c2}}$, đúng.}
-\buoc{Vậy $({{x0}};{{y0}})$ là nghiệm của hệ.}
-\nhieu{Vậy $({{x0}};{{y0}})$ là nghiệm của hệ vì thỏa (1).}{Phải thỏa cả hai phương trình mới là nghiệm của hệ.}
-\loigiai{Thỏa cả (1) và (2) nên $({{x0}};{{y0}})$ là nghiệm của hệ.}
-\end{exsx}
+\begin{exloi}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Xét $({{u}};{{v}})$ với hệ $\begin{cases}x={{u+1}}\\x+y={{u+v}}\end{cases}$. Chạm dòng sai.
+\dong{Cặp số thỏa phương trình thứ hai.}
+\dongsai{Cặp số là nghiệm của hệ.}{Hoành độ không thỏa phương trình thứ nhất.}
+\loigiai{Cặp số chỉ thỏa phương trình thứ hai.}
+\end{exloi}
 
-\begin{exfbs}
-\muc{3}
-%@ a = ngaunhien(2, 4)
-%@ x0 = chon(-2, -1, 1, 2)
-%@ y0 = ngaunhien(-5, 5)
-%@ m0 = chon(-3, -2, -1, 1, 2, 3, 4)
-%@ c1 = a*x0 + y0
-%@ c2 = m0*x0 - y0
-Cặp số $({{x0}};y)$ là nghiệm của hệ $\begin{cases}{{a}}x+y={{c1}}\\mx-y={{c2}}\end{cases}$. Tìm $y$ và $m$.
-\oso{$y=$}{{{y0}}}
-\oso{$m=$}{{{m0}}}
-\loigiai{Thay $x={{x0}}$ vào phương trình thứ nhất được ${{a*x0}}+y={{c1}}$, $y={{y0}}$. Thay vào phương trình thứ hai được $m\cdot{{~x0}}-{{~y0}}={{c2}}$, $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
-\end{exfbs}
+\mannho{Giao điểm hai đường}
+\begin{ex}
+\muc{2}
+Đọc nghiệm của hệ từ giao điểm hai đường.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(1,-2){D1}
+\tkzDefPoint(1,4){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(-2,2){D2}
+\tkzDefPoint(4,2){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\tkzDefPoint(1,2){M}
+\tkzDrawPoint[size=4](M)
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\choice{\True $(1;2)$}{$(2;1)$ \sai{Đọc hoành độ trước, tung độ sau.}}
+\loigiai{Hai đường cắt nhau tại $M(1;2)$.}
+\end{ex}
 
-\begin{exld}
-\muc{3}
-Với một hệ hai phương trình bậc nhất hai ẩn bất kì:
-\luon{Nghiệm của hệ là nghiệm của phương trình thứ nhất}
-\cokhi{Nghiệm của phương trình thứ nhất là nghiệm của hệ \sai{Chỉ khi nó cũng thỏa phương trình thứ hai.}}
-\khong{Cặp số không thỏa phương trình thứ hai là nghiệm của hệ}
-\cokhi{$(0;0)$ là nghiệm của hệ \sai{Chỉ khi vế phải của cả hai phương trình bằng $0$.}}
-\loigiai{Nghiệm của hệ thỏa cả hai phương trình; nghiệm của một phương trình chưa chắc thỏa phương trình kia.}
-\end{exld}
+\begin{ex}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+%@ dieukien: u != v
+Hai đường của hệ cắt nhau tại $M({{u}};{{v}})$. Chọn nghiệm.
+\choice{\True $({{u}};{{v}})$}{$({{v}};{{u}})$ \sai{Đọc hoành độ trước, tung độ sau.}}
+\loigiai{Tọa độ giao điểm là nghiệm của hệ.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Kéo nghiệm của hệ từ hình vào ô \dien{$(1;0)$}.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-2,0){D1}
+\tkzDefPoint(4,0){E1}
+\tkzDrawSegment[thick,red](D1,E1)
+\tkzDefPoint(-1,-2){D2}
+\tkzDefPoint(3,2){E2}
+\tkzDrawSegment[thick,blue](D2,E2)
+\tkzDefPoint(1,0){M}
+\tkzDrawPoint[size=4](M)
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\thenhieu{$(0;1)$}
+\loigiai{Giao điểm nằm trên $Ox$, có hoành độ $1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ c = chon(-4, -3, -2, 2, 3, 4)
+Đường $x={{c}}$ cắt $Ox$. Chọn nghiệm của hệ ứng với hai đường.
+\choice{\True $({{c}};0)$}{$(0;{{c}})$ \sai{Điểm trên $Ox$ có tung độ bằng $0$.}}
+\loigiai{Tại giao điểm có $x={{c}}$ và $y=0$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Đường $x=-{{u}}$ cắt đường $y={{v}}$ tại đâu?
+\choice{\True $(-{{u}};{{v}})$}{$({{u}};{{v}})$ \sai{Hoành độ giao điểm mang dấu âm.}}
+\loigiai{Đọc hoành độ từ đường đứng, tung độ từ đường ngang.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ u = ngaunhien(1, 3)
+%@ v = ngaunhien(1, 3)
+Đường $y=-{{v}}$ cắt đường $x={{u}}$. Kéo tọa độ giao điểm \dien{$({{u}};-{{v}})$}.
+\thenhieu{$(-{{v}};{{u}})$}
+\loigiai{Hoành độ ${{u}}$ đứng trước, tung độ $-{{v}}$ đứng sau.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Đọc nghiệm của hệ từ giao điểm hai đường.
+\begin{tikzpicture}[scale=.65]
+\draw[gray!25,very thin] (-2,-2) grid (4,4);
+\draw[->] (-2.35,0)--(4.6,0) node[below]{$x$};
+\draw[->] (0,-2.35)--(0,4.6) node[left]{$y$};
+\node[below right] at (0,0) {$O$};
+\node[below] at (-2,0) {$-2$}; \node[left] at (0,-2) {$-2$};
+\node[below] at (-1,0) {$-1$}; \node[left] at (0,-1) {$-1$};
+\node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\node[below] at (2,0) {$2$}; \node[left] at (0,2) {$2$};
+\node[below] at (3,0) {$3$}; \node[left] at (0,3) {$3$};
+\tkzDefPoint(-2,-1){D1}
+\tkzDefPoint(3,4){E1}
+\tkzDrawSegment[thick,blue](D1,E1)
+\tkzDefPoint(-2,3){D2}
+\tkzDefPoint(3,-2){E2}
+\tkzDrawSegment[thick,red](D2,E2)
+\tkzDefPoint(0,1){M}
+\tkzDrawPoint[size=4](M)
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\choice{\True $(0;1)$}{$(1;0)$ \sai{Đọc hoành độ trước, tung độ sau.}}
+\loigiai{Giao điểm nằm trên $Oy$ và có tung độ $1$.}
+\end{ex}
+
 \end{tram}
 
 % ---------------------------------------------------------------------
@@ -544,108 +1263,79 @@ Với một hệ hai phương trình bậc nhất hai ẩn bất kì:
 \begin{ex}
 \muc{2}
 \kn{k9-b1:1}
-%@ p = chon(5, 6, 7, 8)
-%@ q = chon(2, 3, 4, 9)
-%@ T = ngaunhien(50, 99)
-Mua $x$ quyển vở giá ${{p}}$ nghìn đồng một quyển và $y$ cái bút giá ${{q}}$ nghìn đồng một cái, hết ${{T}}$ nghìn đồng. Phương trình nào mô tả điều đó?
-\choice{\True ${{p}}x+{{q}}y={{T}}$}{${{q}}x+{{p}}y={{T}}$ \sai{$x$ là số vở, mỗi quyển ${{p}}$ nghìn đồng.}}{$x+y={{T}}$ \sai{${{T}}$ là số tiền, không phải số đồ vật.}}{$({{p}}+{{q}})(x+y)={{T}}$ \sai{Tiền vở là ${{p}}x$, tiền bút là ${{q}}y$.}}
-\loigiai{Tiền vở ${{p}}x$, tiền bút ${{q}}y$, tổng ${{T}}$ nên ${{p}}x+{{q}}y={{T}}$.}
+%@ a = chon(5, 6, 7)
+%@ b = chon(2, 3, 4)
+%@ c = chon(15, 18, 20)
+Mua $x$ quyển vở giá ${{a}}$ nghìn một quyển và $y$ bút giá ${{b}}$ nghìn một chiếc, hết ${{c}}$ nghìn. Chọn phương trình.
+\choice{\True ${{a}}x+{{b}}y={{c}}$}{${{b}}x+{{a}}y={{c}}$ \sai{Giá vở phải nhân với số quyển vở $x$.}}
+\loigiai{Cộng tiền vở và tiền bút.}
 \end{ex}
 
 \begin{exmatch}
 \muc{2}
 \kn{k9-b1:4}
-Nối mỗi hệ với nghiệm của nó.
+Nối mỗi hệ với nghiệm.
 \pair{$\begin{cases}x+y=4\\x-y=2\end{cases}$}{$(3;1)$}
 \pair{$\begin{cases}x+y=4\\x-y=0\end{cases}$}{$(2;2)$}
 \pair{$\begin{cases}x+y=4\\x-y=-2\end{cases}$}{$(1;3)$}
-\pair{$\begin{cases}x+y=4\\x-y=4\end{cases}$}{$(4;0)$}
-\loigiai{Cả bốn cặp đều thỏa $x+y=4$. Phương trình thứ hai quyết định, vì $3-1=2$, $2-2=0$, $1-3=-2$, $4-0=4$.}
+\loigiai{Cả ba cặp có tổng $4$. So sánh hiệu của hai số.}
 \end{exmatch}
 
-\begin{ex}
+\begin{exfb}
 \muc{2}
+\kn{k9-b1:3}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Đường ${{a}}x+y={{a*v}}$ cắt $Ox$ tại điểm có hoành độ bằng bao nhiêu?
+\shortans{{{v}}}
+\saithuong{{{a*v}}}{Với $y=0$, cần chia vế phải cho hệ số của $x$.}
+\loigiai{$y=0$ nên ${{a}}x={{a*v}}$, suy ra $x={{v}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b1:2}
+%@ a = ngaunhien(2, 4)
+%@ v = ngaunhien(1, 3)
+Cặp $(-1;y)$ là nghiệm của ${{a}}x-y=-{{a+v}}$. Tìm $y$.
+\shortans{{{v}}}
+\saithuong{{{-v}}}{Sau khi thay $x=-1$, chú ý dấu trước $y$.}
+\loigiai{$-{{a}}-y=-{{a+v}}$ nên $y={{v}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
 \kn{k9-b1:4}
-%@ T = chon(36, 38, 40, 42, 44)
-%@ d = chon(2, 4, 6)
-Lớp 9A có ${{T}}$ học sinh, số bạn nam nhiều hơn số bạn nữ ${{d}}$ bạn. Gọi $x$ là số bạn nam, $y$ là số bạn nữ. Hệ phương trình nào mô tả điều đó?
-\choice{\True $\begin{cases}x+y={{T}}\\x-y={{d}}\end{cases}$}{$\begin{cases}x+y={{T}}\\y-x={{d}}\end{cases}$ \sai{Nam nhiều hơn nữ, nên lấy số nam trừ số nữ, tức là $x-y$.}}{$\begin{cases}x-y={{T}}\\x+y={{d}}\end{cases}$ \sai{${{T}}$ là tổng số học sinh, nên $x+y={{T}}$.}}
-\loigiai{Tổng số học sinh là $x+y={{T}}$. Nam hơn nữ ${{d}}$ bạn nên $x-y={{d}}$.}
+%@ v = ngaunhien(2, 3)
+%@ u = ngaunhien(1, 3)
+%@ c = 2*v + u
+Có ${{c}}$ quả cam và táo, cam nhiều hơn táo ${{u}}$ quả. Gọi $x$, $y$ là số cam, táo. Chọn hệ.
+\choice{\True $\begin{cases}x+y={{c}}\\x-y={{u}}\end{cases}$}{$\begin{cases}x+y={{c}}\\y-x={{u}}\end{cases}$ \sai{Cam nhiều hơn nên lấy số cam trừ số táo.}}
+\loigiai{Tổng là ${{c}}$, còn số cam trừ số táo bằng ${{u}}$.}
 \end{ex}
 
 \begin{exfbs}
 \muc{3}
 \kn{k9-b1:1}
-%@ p = ngaunhien(2, 6)
-%@ q = ngaunhien(2, 9)
-%@ r = chon(-9, -7, -5, -3, -1, 1, 3, 5, 7, 9)
-%@ dieukien: p != q
-Viết ${{p}}(x+y)={{q}}x{{+r}}$ về dạng $ax+by=c$ với hệ số của $y$ bằng ${{p}}$. Điền các hệ số.
-\oso{$a=$}{{{p-q}}}
-\oso{$b=$}{{{p}}}
-\oso{$c=$}{{{r}}}
-\loigiai{${{p}}x+{{p}}y={{q}}x{{+r}}$, chuyển ${{q}}x$ sang vế trái, được ${{p-q}}x+{{p}}y={{r}}$.}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+%@ c = ngaunhien(2, 7)
+%@ dieukien: a != b
+Viết ${{a}}(x+y)={{b}}x+{{c}}$ về dạng $Ax+By=C$. Điền $A$, $B$.
+\oso{$A=$}{{{a-b}}}
+\oso{$B=$}{{{a}}}
+\loigiai{Khai triển rồi chuyển ${{b}}x$ sang trái. Hệ số của $y$ giữ nguyên.}
 \end{exfbs}
 
 \begin{exfb}
 \muc{3}
 \kn{k9-b1:2}
-%@ m0 = chon(-4, -3, -2, -1, 1, 2, 3, 4, 5)
-%@ b = ngaunhien(2, 5)
-%@ x0 = chon(-3, -2, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ c = m0*x0 + b*y0
-Tìm $m$ để cặp số $({{x0}};{{y0}})$ là nghiệm của phương trình $mx+{{b}}y={{c}}$.
-\shortans{{{m0}}}
-\saithuong{{{m0*x0}}}{Đó là giá trị của $m\cdot{{~x0}}$, còn phải chia cho ${{~x0}}$.}
-\loigiai{Thay $x={{x0}}$, $y={{y0}}$ được $m\cdot{{~x0}}{{+b*y0}}={{c}}$, nên $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
+%@ k = chon(-3, -2, 2, 3)
+%@ v = ngaunhien(1, 3)
+Tìm $m$ để $(2;{{v}})$ là nghiệm của $mx+y={{2*k+v}}$.
+\shortans{{{k}}}
+\saithuong{{{2*k}}}{Đó là giá trị của $2m$, cần chia tiếp cho $2$.}
+\loigiai{$2m+{{v}}={{2*k+v}}$, suy ra $m={{k}}$.}
 \end{exfb}
 
-\begin{exfb}
-\muc{3}
-\kn{k9-b1:3}
-%@ a = chon(-4, -3, -2, 2, 3, 4, 5)
-%@ b = chon(-4, -3, -2, 2, 3, 4, 5)
-%@ x0 = chon(-3, -2, -1, 1, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ dieukien: a != b && a*x0 + b*y0 != 0
-Tìm $c$ để đường thẳng ${{a}}x{{+b}}y=c$ đi qua điểm $({{x0}};{{y0}})$.
-\shortans{{{a*x0+b*y0}}}
-\saithuong{{{a*x0-b*y0}}}{Xem lại dấu của tích ${{b}}\cdot{{~y0}}$.}
-\loigiai{Đường thẳng đi qua $({{x0}};{{y0}})$ khi cặp số đó là nghiệm, tức là $c={{a}}\cdot{{~x0}}{{+b}}\cdot{{~y0}}={{a*x0+b*y0}}$.}
-\end{exfb}
-
-\begin{exfbs}
-\muc{3}
-\kn{k9-b1:3}
-Đường thẳng trong hình biểu diễn tập nghiệm của phương trình $ax+y=c$. Tìm $a$ và $c$.
-\begin{tikzpicture}[scale=.7]
-\draw[gray!30] (-1,-2) grid (3,4);
-\draw[->] (-1,0)--(3.5,0) node[below]{$x$};
-\draw[->] (0,-2)--(0,4.5) node[left]{$y$};
-\node[below left] at (0,0) {$O$};
-\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
-\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$};
-\draw[thick,blue] (-0.5,4)--(2.5,-2);
-\fill (0,3) circle (2.5pt) node[right]{$3$};
-\fill (1,1) circle (2.5pt);
-\end{tikzpicture}
-\oso{$a=$}{2}
-\oso{$c=$}{3}
-\loigiai{Đường thẳng qua $(0;3)$ nên $a\cdot 0+3=c$, nên $c=3$. Qua $(1;1)$ nên $a+1=3$, nên $a=2$. Phương trình $2x+y=3$.}
-\end{exfbs}
-
-\begin{exfb}
-\muc{3}
-\kn{k9-b1:4}
-%@ x0 = chon(-3, -2, 2, 3)
-%@ y0 = chon(-3, -2, -1, 1, 2, 3)
-%@ m0 = chon(-3, -2, -1, 1, 2, 3, 4)
-%@ b = ngaunhien(2, 5)
-%@ c = m0*x0 + b*y0
-Tìm $m$ để cặp số $({{x0}};{{y0}})$ là nghiệm của hệ $\begin{cases}x+y={{x0+y0}}\\mx+{{b}}y={{c}}\end{cases}$.
-\shortans{{{m0}}}
-\saithuong{{{m0*x0}}}{Đó là giá trị của $m\cdot{{~x0}}$, còn phải chia cho ${{~x0}}$.}
-\loigiai{Cặp số thỏa phương trình thứ nhất. Thay vào phương trình thứ hai, $m\cdot{{~x0}}{{+b*y0}}={{c}}$, nên $m\cdot{{~x0}}={{m0*x0}}$, $m={{m0}}$.}
-\end{exfb}
 \end{tram}
