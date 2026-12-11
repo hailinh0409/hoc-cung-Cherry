@@ -1,0 +1,1673 @@
+% =====================================================================
+% Toán 9 · Trạm luyện màn nhỏ · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b11 · phan: hinh-hoc
+% =====================================================================
+\chude{Tỉ số lượng giác của góc nhọn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Lập các tỉ số lượng giác}
+\muctieu{Xác định cạnh theo góc nhọn và lập tỉ số lượng giác trong tam giác vuông.}
+\yccd{Nhận biết và tính được các tỉ số lượng giác của góc nhọn.}
+\kinang{k9-b11:1}
+
+\mannho{Xác định cạnh đối, cạnh kề, cạnh huyền}
+\begin{exmatch}
+\muc{1}
+Nối mỗi cạnh với vai trò của cạnh đó đối với góc $B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{$AC$}{cạnh đối}
+\pair{$AB$}{cạnh kề}
+\pair{$BC$}{cạnh huyền}
+\loigiai{Đối với góc $B$, $AC$ là cạnh đối, $AB$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cạnh với vai trò của cạnh đó đối với góc $C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{$AB$}{cạnh đối}
+\pair{$AC$}{cạnh kề}
+\pair{$BC$}{cạnh huyền}
+\loigiai{Đối với góc $C$, $AB$ là cạnh đối, $AC$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 3 + 9*k
+%@ b = 4 + k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Nối mỗi độ dài với tên gọi của cạnh theo góc $B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{${{b}}$}{cạnh đối}
+\pair{${{a}}$}{cạnh kề}
+\pair{${{c}}$}{cạnh huyền}
+\loigiai{Đối với góc $B$, $AC$ là cạnh đối, $AB$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 4 + k
+%@ b = 3 + 9*k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Nối mỗi độ dài với tên gọi của cạnh theo góc $C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{${{a}}$}{cạnh đối}
+\pair{${{b}}$}{cạnh kề}
+\pair{${{c}}$}{cạnh huyền}
+\loigiai{Đối với góc $C$, $AB$ là cạnh đối, $AC$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 4 + 2*k
+%@ b = 3 + 5*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Nối mỗi độ dài với tên gọi của cạnh theo góc $B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{${{b}}$}{cạnh đối}
+\pair{${{a}}$}{cạnh kề}
+\pair{${{c}}$}{cạnh huyền}
+\loigiai{Đối với góc $B$, $AC$ là cạnh đối, $AB$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 3 + 5*k
+%@ b = 4 + 2*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Nối mỗi độ dài với tên gọi của cạnh theo góc $C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\pair{${{a}}$}{cạnh đối}
+\pair{${{b}}$}{cạnh kề}
+\pair{${{c}}$}{cạnh huyền}
+\loigiai{Đối với góc $C$, $AB$ là cạnh đối, $AC$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$. Nối mỗi cạnh với vai trò của cạnh đối với góc $C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[left](A,C){$3$}
+\tkzLabelSegment[above right](B,C){$5$}
+\end{tikzpicture}
+\pair{$AB$}{cạnh đối}
+\pair{$AC$}{cạnh kề}
+\pair{$BC$}{cạnh huyền}
+\loigiai{Đối với góc $C$, $AB$ là cạnh đối, $AC$ là cạnh kề. $BC$ là cạnh huyền.}
+\end{exmatch}
+
+\mannho{Viết tỉ số lượng giác}
+\begin{exdien}
+\muc{1}
+Điền tử số để $\sin B=\dfrac{\square}{BC}$. \dien{$AC$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{$AB$}
+\loigiai{Sin của góc nhọn bằng tỉ số giữa cạnh đối và cạnh huyền.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tỉ số nào bằng $\tan C$ trong hình?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $\dfrac{AB}{AC}$}{$\dfrac{AB}{BC}$ \sai{Hãy xác định cạnh kề của góc đã cho.}}
+\loigiai{Tang của góc nhọn bằng tỉ số giữa cạnh đối và cạnh kề.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền tử số để $\cot B=\dfrac{\square}{AC}$. \dien{$AB$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{$AC$}
+\loigiai{Côtang của góc nhọn bằng tỉ số giữa cạnh kề và cạnh đối.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 3 + 9*k
+%@ b = 4 + k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Điền tử số để $\sin C=\dfrac{\square}{{{c}}}$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{b}}$}
+\loigiai{Sin của góc nhọn bằng tỉ số giữa cạnh đối và cạnh huyền.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 4 + k
+%@ b = 3 + 9*k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Tỉ số nào bằng $\cos B$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $\dfrac{{{a}}}{{{c}}}$}{$\dfrac{{{a}}}{{{a}}}$ \sai{Hãy xác định đúng cạnh ở mẫu số.}}
+\loigiai{Côsin của góc nhọn bằng tỉ số giữa cạnh kề và cạnh huyền.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 4 + 2*k
+%@ b = 3 + 5*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Điền tử số để $\cot C=\dfrac{\square}{{{a}}}$. \dien{${{b}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{a}}$}
+\loigiai{Côtang của góc nhọn bằng tỉ số giữa cạnh kề và cạnh đối.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 3 + 5*k
+%@ b = 4 + 2*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Tỉ số nào bằng $\tan B$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $\dfrac{{{b}}}{{{a}}}$}{$\dfrac{{{b}}}{{{c}}}$ \sai{Hãy xác định đúng cạnh ở mẫu số.}}
+\loigiai{Tang của góc nhọn bằng tỉ số giữa cạnh đối và cạnh kề.}
+\end{ex}
+
+\mannho{Tính tỉ số từ độ dài các cạnh}
+\begin{exfb}
+\muc{2}
+Dựa vào hình, tính $\tan C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,1.05){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[left](A,C){$3$}
+\tkzLabelSegment[above right](B,C){$5$}
+\end{tikzpicture}
+\shortans{4/3}
+\saithuong{3/4}{Kiểm tra thứ tự hai cạnh trong tỉ số lượng giác.}
+\loigiai{$\tan C=\dfrac{AB}{AC}=\dfrac{4}{3}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Dựa vào hình, tính $\sin B$. \dien{$\dfrac{4}{5}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.05,0){B}
+\tkzDefPoint(0,1.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$3$}
+\tkzLabelSegment[left](A,C){$4$}
+\tkzLabelSegment[above right](B,C){$5$}
+\end{tikzpicture}
+\thenhieu{$\dfrac{5}{4}$}
+\loigiai{$\sin B=\dfrac{AC}{BC}=\dfrac{4}{5}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 3 + 2*k
+%@ b = 4 + 8*k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Tính $\cos C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{b}}/{{c}}}
+\saithuong{{{c}}/{{b}}}{Kiểm tra thứ tự hai cạnh trong tỉ số lượng giác.}
+\loigiai{$\cos C=\dfrac{AC}{BC}=\dfrac{{{b}}}{{{c}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 4 + 8*k
+%@ b = 3 + 2*k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Tính $\tan B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{b}}/{{a}}}
+\saithuong{{{a}}/{{b}}}{Kiểm tra thứ tự hai cạnh trong tỉ số lượng giác.}
+\loigiai{$\tan B=\dfrac{AC}{AB}=\dfrac{{{b}}}{{{a}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 3 + 5*k
+%@ b = 4 + 2*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Tính $\cot C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{b}}/{{a}}}
+\saithuong{{{a}}/{{b}}}{Kiểm tra thứ tự hai cạnh trong tỉ số lượng giác.}
+\loigiai{$\cot C=\dfrac{AC}{AB}=\dfrac{{{b}}}{{{a}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 4 + k
+%@ b = 3 + 9*k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Tính $\cos B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a}}/{{c}}}
+\saithuong{{{c}}/{{a}}}{Kiểm tra thứ tự hai cạnh trong tỉ số lượng giác.}
+\loigiai{$\cos B=\dfrac{AB}{BC}=\dfrac{{{a}}}{{{c}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Dựa vào hình, tính $\cot B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.4,0){B}
+\tkzDefPoint(0,1.05){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[left](A,C){$3$}
+\tkzLabelSegment[above right](B,C){$5$}
+\end{tikzpicture}
+\shortans{4/3}
+\saithuong{3/4}{Kiểm tra thứ tự hai cạnh trong tỉ số lượng giác.}
+\loigiai{$\cot B=\dfrac{AB}{AC}=\dfrac{4}{3}$.}
+\end{exfb}
+
+\mannho{Tìm dòng sai khi lập tỉ số}
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$AC$ là cạnh đối của góc $B$.}
+\dongsai{$\sin B=\dfrac{AB}{BC}$}{Sin của góc nhọn bằng tỉ số giữa cạnh đối và cạnh huyền.}
+\dong{$\cos B=\dfrac{AB}{BC}$}
+\loigiai{$\sin B=\dfrac{AC}{BC}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$. Sửa dòng $\cos C=\dfrac{AB}{BC}$ bằng cách thay tử số. \dien{$AC$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{$AB$}
+\loigiai{Côsin của góc nhọn bằng tỉ số giữa cạnh kề và cạnh huyền.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 3 + 9*k
+%@ b = 4 + k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$AC$ là cạnh đối của góc $B$.}
+\dongsai{$\tan B=\dfrac{{{a}}}{{{a}}}$}{Tang của góc nhọn bằng tỉ số giữa cạnh đối và cạnh kề.}
+\dong{$\sin B=\dfrac{{{b}}}{{{c}}}$}
+\loigiai{$\tan B=\dfrac{{{b}}}{{{a}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 4 + k
+%@ b = 3 + 9*k
+%@ c = 5 + 8*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$AB$ là cạnh đối của góc $C$.}
+\dongsai{$\sin C=\dfrac{{{b}}}{{{c}}}$}{Sin của góc nhọn bằng tỉ số giữa cạnh đối và cạnh huyền.}
+\dong{$\cos C=\dfrac{{{b}}}{{{c}}}$}
+\loigiai{$\sin C=\dfrac{{{a}}}{{{c}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 4 + 2*k
+%@ b = 3 + 5*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$AB$ là cạnh đối của góc $C$.}
+\dongsai{$\tan C=\dfrac{{{b}}}{{{b}}}$}{Tang của góc nhọn bằng tỉ số giữa cạnh đối và cạnh kề.}
+\dong{$\sin C=\dfrac{{{a}}}{{{c}}}$}
+\loigiai{$\tan C=\dfrac{{{a}}}{{{b}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 3 + 5*k
+%@ b = 4 + 2*k
+%@ c = 5 + 5*k
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$AC$ là cạnh đối của góc $B$.}
+\dongsai{$\cot B=\dfrac{{{b}}}{{{b}}}$}{Côtang của góc nhọn bằng tỉ số giữa cạnh kề và cạnh đối.}
+\dong{$\sin B=\dfrac{{{b}}}{{{c}}}$}
+\loigiai{$\cot B=\dfrac{{{a}}}{{{b}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$AB$ là cạnh đối của góc $C$.}
+\dongsai{$\cot C=\dfrac{AB}{AB}$}{Côtang của góc nhọn bằng tỉ số giữa cạnh kề và cạnh đối.}
+\dong{$\sin C=\dfrac{AB}{BC}$}
+\loigiai{$\cot C=\dfrac{AC}{AB}$.}
+\end{exloi}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng giá trị của 30°, 45°, 60°}
+\muctieu{Dùng bảng giá trị để tính biểu thức, tìm góc nhọn và tính cạnh trong trường hợp đơn giản.}
+\yccd{Giải thích và sử dụng được tỉ số lượng giác của các góc nhọn đặc biệt.}
+\kinang{k9-b11:2}
+
+\mannho{Nối tỉ số lượng giác với giá trị}
+\begin{exmatch}
+\muc{1}
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\sin 30^\circ$}{$\dfrac{1}{2}$}
+\pair{$\sin 45^\circ$}{$\dfrac{\sqrt{2}}{2}$}
+\pair{$\sin 60^\circ$}{$\dfrac{\sqrt{3}}{2}$}
+\loigiai{$\sin 30^\circ=\dfrac{1}{2}$, $\sin 45^\circ=\dfrac{\sqrt{2}}{2}$, $\sin 60^\circ=\dfrac{\sqrt{3}}{2}$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\cos 30^\circ$}{$\dfrac{\sqrt{3}}{2}$}
+\pair{$\cos 45^\circ$}{$\dfrac{\sqrt{2}}{2}$}
+\pair{$\cos 60^\circ$}{$\dfrac{1}{2}$}
+\loigiai{$\cos 30^\circ=\dfrac{\sqrt{3}}{2}$, $\cos 45^\circ=\dfrac{\sqrt{2}}{2}$, $\cos 60^\circ=\dfrac{1}{2}$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\tan 30^\circ$}{$\dfrac{\sqrt{3}}{3}$}
+\pair{$\tan 45^\circ$}{$1$}
+\pair{$\tan 60^\circ$}{$\sqrt{3}$}
+\loigiai{$\tan 30^\circ=\dfrac{\sqrt{3}}{3}$, $\tan 45^\circ=1$, $\tan 60^\circ=\sqrt{3}$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 45 + 15*k
+%@ r = 2 + k
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\sin {{a}}^\circ$}{$\dfrac{\sqrt{{{r}}}}{2}$}
+\pair{$\tan 45^\circ$}{$1$}
+\loigiai{$\sin {{a}}^\circ=\dfrac{\sqrt{{{r}}}}{2}$ và $\tan 45^\circ=1$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 30 + 15*k
+%@ r = 3 - k
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\cos {{a}}^\circ$}{$\dfrac{\sqrt{{{r}}}}{2}$}
+\pair{$\cot 45^\circ$}{$1$}
+\loigiai{$\cos {{a}}^\circ=\dfrac{\sqrt{{{r}}}}{2}$ và $\cot 45^\circ=1$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 45 + 15*k
+%@ r = 2 + k
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\sin {{a}}^\circ$}{$\dfrac{\sqrt{{{r}}}}{2}$}
+\pair{$\cot 45^\circ$}{$1$}
+\loigiai{$\sin {{a}}^\circ=\dfrac{\sqrt{{{r}}}}{2}$ và $\cot 45^\circ=1$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 30 + 15*k
+%@ r = 3 - k
+Nối mỗi tỉ số lượng giác với giá trị của nó.
+\pair{$\cos {{a}}^\circ$}{$\dfrac{\sqrt{{{r}}}}{2}$}
+\pair{$\tan 45^\circ$}{$1$}
+\loigiai{$\cos {{a}}^\circ=\dfrac{\sqrt{{{r}}}}{2}$ và $\tan 45^\circ=1$.}
+\end{exmatch}
+
+\mannho{Tính biểu thức với góc đặc biệt}
+\begin{exfb}
+\muc{1}
+Tính $\sin 30^\circ+\cos 60^\circ$.
+\shortans{1}
+\saithuong{0}{Tra giá trị của tỉ số lượng giác trước khi thực hiện phép tính.}
+\loigiai{$\sin 30^\circ+\cos 60^\circ=\dfrac{1}{2}+\dfrac{1}{2}=1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Tính $\tan 45^\circ+\cot 45^\circ$. \dien{$2$}
+\thenhieu{$1$}
+\loigiai{$\tan 45^\circ+\cot 45^\circ=1+1=2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Tính $\sin 30^\circ-\cos 60^\circ$.
+\shortans{0}
+\saithuong{1}{Tra giá trị của tỉ số lượng giác trước khi thực hiện phép tính.}
+\loigiai{$\sin 30^\circ-\cos 60^\circ=\dfrac{1}{2}-\dfrac{1}{2}=0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 8, 10)
+Tính ${{a}}\cdot \sin 30^\circ$.
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Tra giá trị của tỉ số lượng giác trước khi thực hiện phép tính.}
+\loigiai{${{a}}\cdot \sin 30^\circ= {{a}}\cdot \dfrac{1}{2}={{a/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 6, 10, 12)
+Tính ${{a}}\cdot \cos 60^\circ$. \dien{${{a/2}}$}
+\thenhieu{${{a*2}}$}
+\loigiai{${{a}}\cdot \cos 60^\circ={{a}}\cdot \dfrac{1}{2}={{a/2}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Tính ${{a}}-\tan 45^\circ$.
+\choice{\True ${{a-1}}$}{${{a+1}}$ \sai{Giữ dấu trừ trong biểu thức khi thay giá trị.}}
+\loigiai{${{a}}-\tan 45^\circ={{a}}-1={{a-1}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+Tính ${{a}}+\cot 45^\circ$.
+\shortans{{{a+1}}}
+\saithuong{{{a-1}}}{Tra giá trị của tỉ số lượng giác trước khi thực hiện phép tính.}
+\loigiai{${{a}}+\cot 45^\circ={{a}}+1={{a+1}}$.}
+\end{exfb}
+
+\mannho{Tìm góc nhọn từ giá trị đặc biệt}
+\begin{ex}
+\muc{2}
+Góc nhọn $\alpha$ thỏa mãn $\tan \alpha=1$. Tìm $\alpha$.
+\choice{\True $45^\circ$}{$30^\circ$ \sai{Đối chiếu với giá trị của tỉ số lượng giác đã cho.}}
+\loigiai{Vì $\tan 45^\circ=1$ nên $\alpha=45^\circ$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Góc nhọn $\alpha$ thỏa mãn $\cos \alpha=\dfrac{1}{2}$. Tìm $\alpha$.
+\choice{\True $60^\circ$}{$30^\circ$ \sai{Đối chiếu với giá trị của tỉ số lượng giác đã cho.}}
+\loigiai{Vì $\cos 60^\circ=\dfrac{1}{2}$ nên $\alpha=60^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Góc nhọn $\alpha$ thỏa mãn $\sin \alpha=\dfrac{\sqrt{2}}{2}$. Tìm $\alpha$. \dien{$45^\circ$}
+\thenhieu{$60^\circ$}
+\loigiai{Vì $\sin 45^\circ=\dfrac{\sqrt{2}}{2}$ nên $\alpha=45^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(0, 1)
+%@ r = 2 + k
+Góc nhọn $\alpha$ thỏa mãn $\sin \alpha=\dfrac{\sqrt{{{r}}}}{2}$. Tìm $\alpha$.
+\choice{\True ${{45+15*k}}^\circ$}{${{60-15*k}}^\circ$ \sai{Đối chiếu với giá trị của tỉ số lượng giác đã cho.}}
+\loigiai{Vì $\sin {{45+15*k}}^\circ=\dfrac{\sqrt{{{r}}}}{2}$ nên $\alpha={{45+15*k}}^\circ$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(0, 1)
+%@ r = 3 - k
+Góc nhọn $\alpha$ thỏa mãn $\cos \alpha=\dfrac{\sqrt{{{r}}}}{2}$. Tìm $\alpha$.
+\choice{\True ${{30+15*k}}^\circ$}{${{45-15*k}}^\circ$ \sai{Đối chiếu với giá trị của tỉ số lượng giác đã cho.}}
+\loigiai{Vì $\cos {{30+15*k}}^\circ=\dfrac{\sqrt{{{r}}}}{2}$ nên $\alpha={{30+15*k}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(0, 1)
+%@ b = 3 - 2*k
+Góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{\sqrt{3}}{{{b}}}$. Tìm $\alpha$. \dien{${{30+30*k}}^\circ$}
+\thenhieu{${{60-30*k}}^\circ$}
+\loigiai{Vì $\tan {{30+30*k}}^\circ=\dfrac{\sqrt{3}}{{{b}}}$ nên $\alpha={{30+30*k}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(0, 1)
+%@ b = 3 - 2*k
+Góc nhọn $\alpha$ thỏa mãn $\cot \alpha=\dfrac{\sqrt{3}}{{{b}}}$. Tìm $\alpha$.
+\choice{\True ${{60-30*k}}^\circ$}{${{30+30*k}}^\circ$ \sai{Đối chiếu với giá trị của tỉ số lượng giác đã cho.}}
+\loigiai{Vì $\cot {{60-30*k}}^\circ=\dfrac{\sqrt{3}}{{{b}}}$ nên $\alpha={{60-30*k}}^\circ$.}
+\end{ex}
+
+\mannho{Tính cạnh nhờ góc đặc biệt}
+\begin{exfb}
+\muc{3}
+Dựa vào hình vẽ, tính độ dài cạnh $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(0,2.08){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](C,B,A)
+\tkzLabelAngle[pos=.87](C,B,A){$30^\circ$}
+\tkzLabelSegment[above right](B,C){$10$}
+\end{tikzpicture}
+\shortans{5}
+\saithuong{20}{Cạnh đối của góc $30^\circ$ bằng một nửa cạnh huyền.}
+\loigiai{$AC=BC\cdot \sin 30^\circ=10\cdot \dfrac{1}{2}=5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Dựa vào hình vẽ, tính độ dài cạnh $AC$. \dien{$4$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(0,2.6){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](C,B,A)
+\tkzLabelAngle[pos=.87](C,B,A){$45^\circ$}
+\tkzLabelSegment[below](A,B){$4$}
+\end{tikzpicture}
+\thenhieu{$8$}
+\loigiai{$AC=AB=4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+Dựa vào hình vẽ, tính độ dài cạnh $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.1,0){B}
+\tkzDefPoint(0,3.64){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](A,C,B)
+\tkzLabelAngle[pos=.73](A,C,B){$30^\circ$}
+\tkzLabelSegment[above right](B,C){$8$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{16}{Cạnh đối của góc $30^\circ$ bằng một nửa cạnh huyền.}
+\loigiai{$AB=BC\cdot \sin 30^\circ=8\cdot \dfrac{1}{2}=4$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 4, 5, 6)
+Tam giác $ABC$ vuông tại $A$, có $\widehat{B}=30^\circ$ và $BC={{2*a}}$. tính độ dài cạnh $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(0,2.08){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](C,B,A)
+\tkzLabelAngle[pos=.87](C,B,A){$30^\circ$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Cạnh đối của góc $30^\circ$ bằng một nửa cạnh huyền.}
+\loigiai{$AC=BC\cdot \sin 30^\circ={{2*a}}\cdot \dfrac{1}{2}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 5, 6, 8)
+Tam giác $ABC$ vuông tại $A$, có $\widehat{B}=45^\circ$ và $AB={{a}}$. tính độ dài cạnh $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(0,2.6){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](C,B,A)
+\tkzLabelAngle[pos=.87](C,B,A){$45^\circ$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai cạnh góc vuông của tam giác vuông có góc $45^\circ$ bằng nhau.}
+\loigiai{$AC=AB={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 6, 7, 8)
+Tam giác $ABC$ vuông tại $A$, có $\widehat{C}=30^\circ$ và $BC={{2*a}}$. tính độ dài cạnh $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.1,0){B}
+\tkzDefPoint(0,3.64){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](A,C,B)
+\tkzLabelAngle[pos=.73](A,C,B){$30^\circ$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Cạnh đối của góc $30^\circ$ bằng một nửa cạnh huyền.}
+\loigiai{$AB=BC\cdot \sin 30^\circ={{2*a}}\cdot \dfrac{1}{2}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(4, 5, 7, 9)
+Tam giác $ABC$ vuông tại $A$, có $\widehat{B}=45^\circ$ và $AC={{a}}$. tính độ dài cạnh $AB$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(0,2.6){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](C,B,A)
+\tkzLabelAngle[pos=.87](C,B,A){$45^\circ$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{$AB=AC={{a}}$.}
+\end{exdien}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Dùng tỉ số của hai góc phụ nhau}
+\muctieu{Tìm góc phụ và đổi giữa các tỉ số lượng giác của hai góc phụ nhau.}
+\yccd{Sử dụng được hệ thức giữa các tỉ số lượng giác của hai góc phụ nhau.}
+\kinang{k9-b11:3}
+
+\mannho{Tìm góc phụ}
+\begin{exfb}
+\muc{1}
+Góc phụ với góc $35^\circ$ có số đo bao nhiêu độ?
+\shortans{55}
+\saithuong{145}{Hai góc phụ nhau có tổng bằng một góc vuông.}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-35^\circ=55^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có góc $C$ bằng $40^\circ$. Tính số đo góc $B$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{50}
+\saithuong{140}{Hai góc phụ nhau có tổng bằng một góc vuông.}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-40^\circ=50^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Góc phụ với góc $30^\circ$ có số đo bao nhiêu độ? \dien{$60^\circ$}
+\thenhieu{$150^\circ$}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-30^\circ=60^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 25, 35)
+Góc phụ với góc ${{a}}^\circ$ có số đo bao nhiêu độ?
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Hai góc phụ nhau có tổng bằng một góc vuông.}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(50, 55, 65)
+Tam giác $ABC$ vuông tại $A$, có góc $B$ bằng ${{a}}^\circ$. Tính số đo góc $C$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Hai góc phụ nhau có tổng bằng một góc vuông.}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10, 15, 25)
+Góc phụ với góc ${{a}}^\circ$ có số đo bao nhiêu độ? \dien{${{90-a}}^\circ$}
+\thenhieu{${{180-a}}^\circ$}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(32, 38, 42)
+Góc phụ với góc ${{a}}^\circ$ có số đo bao nhiêu độ?
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Hai góc phụ nhau có tổng bằng một góc vuông.}
+\loigiai{Hai góc phụ nhau có tổng bằng $90^\circ$ nên $90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Sin và côsin của hai góc phụ nhau}
+\begin{exdien}
+\muc{1}
+Điền số đo góc để $\sin 40^\circ=\cos \square$. \dien{$50^\circ$}
+\thenhieu{$40^\circ$}
+\loigiai{$\sin 40^\circ=\cos 50^\circ$ vì $40^\circ+50^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Điền số đo góc để $\cos 20^\circ=\sin \square$.
+\choice{\True $70^\circ$}{$20^\circ$ \sai{Hai góc trong đẳng thức phải có tổng bằng một góc vuông.}}
+\loigiai{$\cos 20^\circ=\sin 70^\circ$ vì $20^\circ+70^\circ=90^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(25, 30, 35)
+Điền số đo góc để $\sin {{a}}^\circ=\cos \square$. \dien{${{90-a}}^\circ$}
+\thenhieu{${{a}}^\circ$}
+\loigiai{$\sin {{a}}^\circ=\cos {{90-a}}^\circ$ vì ${{a}}^\circ+{{90-a}}^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(35, 50, 55)
+Điền số đo góc để $\cos {{a}}^\circ=\sin \square$. \dien{${{90-a}}^\circ$}
+\thenhieu{${{a}}^\circ$}
+\loigiai{$\cos {{a}}^\circ=\sin {{90-a}}^\circ$ vì ${{a}}^\circ+{{90-a}}^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Điền số đo góc để $\sin 60^\circ=\cos \square$.
+\choice{\True $30^\circ$}{$60^\circ$ \sai{Hai góc trong đẳng thức phải có tổng bằng một góc vuông.}}
+\loigiai{$\sin 60^\circ=\cos 30^\circ$ vì $60^\circ+30^\circ=90^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(15, 25, 40)
+Điền số đo góc để $\cos {{a}}^\circ=\sin \square$. \dien{${{90-a}}^\circ$}
+\thenhieu{${{a}}^\circ$}
+\loigiai{$\cos {{a}}^\circ=\sin {{90-a}}^\circ$ vì ${{a}}^\circ+{{90-a}}^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(52, 58, 65)
+Điền số đo góc để $\sin {{a}}^\circ=\cos \square$.
+\choice{\True ${{90-a}}^\circ$}{${{a}}^\circ$ \sai{Hai góc trong đẳng thức phải có tổng bằng một góc vuông.}}
+\loigiai{$\sin {{a}}^\circ=\cos {{90-a}}^\circ$ vì ${{a}}^\circ+{{90-a}}^\circ=90^\circ$.}
+\end{ex}
+
+\mannho{Tang và côtang của hai góc phụ nhau}
+\begin{exmatch}
+\muc{2}
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\tan 25^\circ$}{$\cot 65^\circ$}
+\pair{$\tan 40^\circ$}{$\cot 50^\circ$}
+\pair{$\tan 60^\circ$}{$\cot 30^\circ$}
+\loigiai{$\tan 25^\circ=\cot 65^\circ$, $\tan 40^\circ=\cot 50^\circ$, $\tan 60^\circ=\cot 30^\circ$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\cot 20^\circ$}{$\tan 70^\circ$}
+\pair{$\cot 35^\circ$}{$\tan 55^\circ$}
+\pair{$\cot 45^\circ$}{$\tan 45^\circ$}
+\loigiai{$\cot 20^\circ=\tan 70^\circ$, $\cot 35^\circ=\tan 55^\circ$, $\cot 45^\circ=\tan 45^\circ$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\tan 15^\circ$}{$\cot 75^\circ$}
+\pair{$\tan 50^\circ$}{$\cot 40^\circ$}
+\pair{$\tan 70^\circ$}{$\cot 20^\circ$}
+\loigiai{$\tan 15^\circ=\cot 75^\circ$, $\tan 50^\circ=\cot 40^\circ$, $\tan 70^\circ=\cot 20^\circ$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(15, 20, 25)
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\tan {{a}}^\circ$}{$\cot {{90-a}}^\circ$}
+\pair{$\tan 40^\circ$}{$\cot 50^\circ$}
+\pair{$\tan 65^\circ$}{$\cot 25^\circ$}
+\loigiai{$\tan {{a}}^\circ=\cot {{90-a}}^\circ$, $\tan 40^\circ=\cot 50^\circ$, $\tan 65^\circ=\cot 25^\circ$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(10, 20, 30)
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\cot {{a}}^\circ$}{$\tan {{90-a}}^\circ$}
+\pair{$\cot 45^\circ$}{$\tan 45^\circ$}
+\pair{$\cot 65^\circ$}{$\tan 25^\circ$}
+\loigiai{$\cot {{a}}^\circ=\tan {{90-a}}^\circ$, $\cot 45^\circ=\tan 45^\circ$, $\cot 65^\circ=\tan 25^\circ$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(50, 55, 60)
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\tan {{a}}^\circ$}{$\cot {{90-a}}^\circ$}
+\pair{$\tan 30^\circ$}{$\cot 60^\circ$}
+\pair{$\tan 45^\circ$}{$\cot 45^\circ$}
+\loigiai{$\tan {{a}}^\circ=\cot {{90-a}}^\circ$, $\tan 30^\circ=\cot 60^\circ$, $\tan 45^\circ=\cot 45^\circ$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(35, 40, 45)
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\cot {{a}}^\circ$}{$\tan {{90-a}}^\circ$}
+\pair{$\cot 30^\circ$}{$\tan 60^\circ$}
+\pair{$\cot 55^\circ$}{$\tan 35^\circ$}
+\loigiai{$\cot {{a}}^\circ=\tan {{90-a}}^\circ$, $\cot 30^\circ=\tan 60^\circ$, $\cot 55^\circ=\tan 35^\circ$.}
+\end{exmatch}
+
+\mannho{Rút gọn với hai góc phụ nhau}
+\begin{exfb}
+\muc{2}
+Tính $\sin 20^\circ-\cos 70^\circ$.
+\shortans{0}
+\saithuong{1}{Hai tỉ số lượng giác trong biểu thức bằng nhau.}
+\loigiai{$\sin 20^\circ=\cos 70^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Tính $\cot 35^\circ-\tan 55^\circ$. \dien{$0$}
+\thenhieu{$1$}
+\loigiai{$\cot 35^\circ=\tan 55^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tính $\cos 55^\circ-\sin 35^\circ$.
+\shortans{0}
+\saithuong{1}{Hai tỉ số lượng giác trong biểu thức bằng nhau.}
+\loigiai{$\cos 55^\circ=\sin 35^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(15, 25, 35)
+Tính $\sin {{a}}^\circ-\cos {{90-a}}^\circ$.
+\shortans{0}
+\saithuong{1}{Hai tỉ số lượng giác trong biểu thức bằng nhau.}
+\loigiai{$\sin {{a}}^\circ=\cos {{90-a}}^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(20, 35, 50)
+Tính $\tan {{a}}^\circ-\cot {{90-a}}^\circ$. \dien{$0$}
+\thenhieu{$1$}
+\loigiai{$\tan {{a}}^\circ=\cot {{90-a}}^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(25, 40, 55)
+Tính $2\cdot \bigl(\cos {{a}}^\circ-\sin {{90-a}}^\circ\bigr)$.
+\shortans{0}
+\saithuong{2}{Hai tỉ số lượng giác trong biểu thức bằng nhau.}
+\loigiai{$\cos {{a}}^\circ=\sin {{90-a}}^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10, 25, 60)
+Tính $3\cdot \bigl(\cot {{a}}^\circ-\tan {{90-a}}^\circ\bigr)$.
+\shortans{0}
+\saithuong{3}{Hai tỉ số lượng giác trong biểu thức bằng nhau.}
+\loigiai{$\cot {{a}}^\circ=\tan {{90-a}}^\circ$ vì hai góc phụ nhau, nên giá trị biểu thức bằng $0$.}
+\end{exfb}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Tính tỉ số lượng giác bằng máy tính}
+\muctieu{Đặt chế độ độ, tính tỉ số lượng giác và tìm số đo góc nhọn bằng máy tính cầm tay.}
+\yccd{Tính được giá trị đúng hoặc gần đúng của tỉ số lượng giác và tìm được góc nhọn khi biết tỉ số lượng giác bằng máy tính cầm tay.}
+\kinang{k9-b11:4}
+
+\mannho{Chọn chế độ độ}
+\begin{ex}
+\muc{1}
+Để tính $\sin 30^\circ$ bằng máy tính cầm tay, em chọn chế độ góc nào?
+\choice{\True Độ}{Radian \sai{Số đo góc trong đề được cho theo độ.}}{Grad \sai{Đọc đơn vị góc đã cho trước khi chọn chế độ.}}
+\loigiai{Chọn chế độ độ khi số đo góc được cho theo độ.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Kí hiệu nào báo máy tính cầm tay đang ở chế độ độ?
+\choice{\True $\mathrm{D}$}{$\mathrm{R}$ \sai{Đây là kí hiệu cho một đơn vị đo góc khác.}}{$\mathrm{G}$ \sai{Đây là kí hiệu cho một đơn vị đo góc khác.}}
+\loigiai{Kí hiệu $\mathrm{D}$ là chế độ độ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Máy tính cầm tay đang ở chế độ radian. Chọn chế độ để tính $\cos 60^\circ$. \dien{Độ}
+\thenhieu{Grad}
+\loigiai{Chọn chế độ độ khi số đo góc được cho theo độ.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(20, 35, 50)
+Để nhập trực tiếp góc ${{a}}^\circ$ khi tính $\sin {{a}}^\circ$, em chọn chế độ nào?
+\choice{\True Độ}{Radian \sai{Số đo góc trong đề được cho theo độ.}}{Grad \sai{Đọc đơn vị góc đã cho trước khi chọn chế độ.}}
+\loigiai{Chọn chế độ độ khi số đo góc được cho theo độ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(25, 40, 55)
+Điền kí hiệu chế độ để tính $\cos {{a}}^\circ$ trên máy tính cầm tay. \dien{$\mathrm{D}$}
+\thenhieu{$\mathrm{R}$}{$\mathrm{G}$}
+\loigiai{Góc cho theo độ nên chọn chế độ độ, kí hiệu $\mathrm{D}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(15, 25, 45)
+Để nhập trực tiếp góc ${{a}}^\circ$ khi tính $\tan {{a}}^\circ$, em chọn chế độ nào?
+\choice{\True Độ}{Radian \sai{Số đo góc trong đề được cho theo độ.}}{Grad \sai{Đọc đơn vị góc đã cho trước khi chọn chế độ.}}
+\loigiai{Chọn chế độ độ khi số đo góc được cho theo độ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(20, 30, 60)
+Điền kí hiệu chế độ để tính $\cos {{a}}^\circ$ trên máy tính cầm tay. \dien{$\mathrm{D}$}
+\thenhieu{$\mathrm{R}$}{$\mathrm{G}$}
+\loigiai{Góc cho theo độ nên chọn chế độ độ, kí hiệu $\mathrm{D}$.}
+\end{exdien}
+
+\mannho{Tính gần đúng tỉ số lượng giác}
+\begin{exfb}
+\muc{1}
+Dùng máy tính cầm tay tính $\sin 37^\circ$ rồi làm tròn đến hàng phần trăm.
+\shortans{0,6}
+\saithuong{0,61}{Xét chữ số hàng phần nghìn khi làm tròn.}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\sin 37^\circ\approx 0{,}6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Dùng máy tính cầm tay tính $\cos 52^\circ$ rồi làm tròn đến hàng phần trăm. \dien{$0{,}62$}
+\thenhieu{$0{,}63$}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\cos 52^\circ\approx 0{,}62$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Dùng máy tính cầm tay tính $\tan 41^\circ$ rồi làm tròn đến hàng phần trăm.
+\shortans{0,87}
+\saithuong{0,88}{Xét chữ số hàng phần nghìn khi làm tròn.}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\tan 41^\circ\approx 0{,}87$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 28 + 10*k
+%@ b = 47 + 15*k
+Dùng máy tính cầm tay tính $\sin {{a}}^\circ$ rồi làm tròn đến hàng phần trăm.
+\shortans{{{b/100}}}
+\saithuong{{{(b+1)/100}}}{Xét chữ số hàng phần nghìn khi làm tròn.}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\sin {{a}}^\circ\approx {{b/100}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 41 + 12*k
+%@ b = 75 - 15*k
+Dùng máy tính cầm tay tính $\cos {{a}}^\circ$ rồi làm tròn đến hàng phần trăm.
+\shortans{{{b/100}}}
+\saithuong{{{(b+1)/100}}}{Xét chữ số hàng phần nghìn khi làm tròn.}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\cos {{a}}^\circ\approx {{b/100}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 27 + 10*k
+%@ b = 51 + 24*k
+Dùng máy tính cầm tay tính $\tan {{a}}^\circ$ rồi làm tròn đến hàng phần trăm. \dien{${{b/100}}$}
+\thenhieu{${{(b+1)/100}}$}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\tan {{a}}^\circ\approx {{b/100}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(0, 1)
+%@ a = 34 + 8*k
+%@ b = 56 + 11*k
+Dùng máy tính cầm tay tính $\sin {{a}}^\circ$ rồi làm tròn đến hàng phần trăm.
+\shortans{{{b/100}}}
+\saithuong{{{(b+1)/100}}}{Xét chữ số hàng phần nghìn khi làm tròn.}
+\loigiai{Ở chế độ độ, kết quả làm tròn đến hàng phần trăm là $\sin {{a}}^\circ\approx {{b/100}}$.}
+\end{exfb}
+
+\mannho{Tìm số đo góc nhọn}
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, có $\cos B=0{,}5$. Dùng máy tính cầm tay tìm số đo góc $B$ rồi làm tròn đến độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{60}
+\saithuong{30}{Nhập tỉ số đã cho vào chức năng tìm góc tương ứng và kiểm tra chế độ độ.}
+\loigiai{Dùng chức năng $\cos^{-1}$ ở chế độ độ, được $\widehat{B}=60^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Góc nhọn $\alpha$ thỏa mãn $\sin \alpha=0{,}5$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến độ.
+\shortans{30}
+\saithuong{60}{Nhập tỉ số đã cho vào chức năng tìm góc tương ứng và kiểm tra chế độ độ.}
+\loigiai{Dùng chức năng $\sin^{-1}$ ở chế độ độ, được $\alpha=30^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Góc nhọn $\alpha$ thỏa mãn $\tan \alpha=0{,}8$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến độ. \dien{$39^\circ$}
+\thenhieu{$51^\circ$}
+\loigiai{Dùng chức năng $\tan^{-1}$ ở chế độ độ, được $\alpha\approx 39^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 0.6 + 0.2*k
+%@ b = 37 + 16*k
+Tam giác $ABC$ vuông tại $A$, có $\sin B={{a}}$. Dùng máy tính cầm tay tìm số đo góc $B$ rồi làm tròn đến độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{90-b}}}{Nhập tỉ số đã cho vào chức năng tìm góc tương ứng và kiểm tra chế độ độ.}
+\loigiai{Dùng chức năng $\sin^{-1}$ ở chế độ độ, được $\widehat{B}\approx {{b}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 0.4 + 0.2*k
+%@ b = 66 - 13*k
+Góc nhọn $\alpha$ thỏa mãn $\cos \alpha={{a}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến độ.
+\shortans{{{b}}}
+\saithuong{{{90-b}}}{Nhập tỉ số đã cho vào chức năng tìm góc tương ứng và kiểm tra chế độ độ.}
+\loigiai{Dùng chức năng $\cos^{-1}$ ở chế độ độ, được $\alpha\approx {{b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 0.4 + 0.3*k
+%@ b = 22 + 13*k
+Góc nhọn $\alpha$ thỏa mãn $\tan \alpha={{a}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến độ. \dien{${{b}}^\circ$}
+\thenhieu{${{90-b}}^\circ$}
+\loigiai{Dùng chức năng $\tan^{-1}$ ở chế độ độ, được $\alpha\approx {{b}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 0.7 + 0.2*k
+%@ b = 46 - 20*k
+Góc nhọn $\alpha$ thỏa mãn $\cos \alpha={{a}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến độ.
+\shortans{{{b}}}
+\saithuong{{{90-b}}}{Nhập tỉ số đã cho vào chức năng tìm góc tương ứng và kiểm tra chế độ độ.}
+\loigiai{Dùng chức năng $\cos^{-1}$ ở chế độ độ, được $\alpha\approx {{b}}^\circ$.}
+\end{exfb}
+
+\mannho{Làm tròn số đo góc đến phút}
+\begin{ex}
+\muc{2}
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{2{,}4}{20}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút.
+\choice{\True $6^\circ51'$}{$6^\circ52'$ \sai{Xét số giây trước khi làm tròn đến phút.}}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ $6^\circ51'$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{3}{20}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút.
+\choice{\True $8^\circ32'$}{$8^\circ33'$ \sai{Xét số giây trước khi làm tròn đến phút.}}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ $8^\circ32'$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{4}{25}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút. \dien{$9^\circ5'$}
+\thenhieu{$9^\circ6'$}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ $9^\circ5'$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 2 + 1*k
+%@ b = 25
+%@ d = 4 + 2*k
+%@ m = 34 + 17*k
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{{{a}}}{{{b}}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút.
+\choice{\True ${{d}}^\circ{{m}}'$}{${{d}}^\circ{{m+1}}'$ \sai{Xét số giây trước khi làm tròn đến phút.}}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ ${{d}}^\circ{{m}}'$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 4 + k
+%@ b = 20
+%@ d = 11 + 3*k
+%@ m = 19 - 17*k
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{{{a}}}{{{b}}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút.
+\choice{\True ${{d}}^\circ{{m}}'$}{${{d}}^\circ{{m+1}}'$ \sai{Xét số giây trước khi làm tròn đến phút.}}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ ${{d}}^\circ{{m}}'$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 3 + k
+%@ b = 10
+%@ d = 16 + 5*k
+%@ m = 42 + 6*k
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{{{a}}}{{{b}}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút. \dien{${{d}}^\circ{{m}}'$}
+\thenhieu{${{d}}^\circ{{m+1}}'$}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ ${{d}}^\circ{{m}}'$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(0, 1)
+%@ a = 2 + 2*k
+%@ b = 15
+%@ d = 7 + 7*k
+%@ m = 36 + 20*k
+Biết góc nhọn $\alpha$ thỏa mãn $\tan \alpha=\dfrac{{{a}}}{{{b}}}$. Dùng máy tính cầm tay tìm số đo góc $\alpha$ rồi làm tròn đến phút.
+\choice{\True ${{d}}^\circ{{m}}'$}{${{d}}^\circ{{m+1}}'$ \sai{Xét số giây trước khi làm tròn đến phút.}}
+\loigiai{Dùng chức năng $\tan^{-1}$, đổi kết quả sang độ, phút, giây rồi làm tròn theo số giây. Kết quả xấp xỉ ${{d}}^\circ{{m}}'$.}
+\end{ex}
+
+\mannho{Tính côtang của góc nhọn}
+\begin{ex}
+\muc{2}
+Máy tính cầm tay có phím tính $\tan \alpha$. Để tính $\cot \alpha$, em dùng biểu thức nào?
+\choice{\True $\dfrac{1}{\tan \alpha}$}{$\tan \alpha$ \sai{Hai tỉ số lượng giác này là nghịch đảo của nhau.}}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Biết $\tan \alpha=0{,}5$ với góc nhọn $\alpha$. Chạm vào dòng sai.
+\dong{$\cot \alpha\cdot \tan \alpha=1$}
+\dongsai{$\cot \alpha=0{,}5$}{Côtang của góc $\alpha$ bằng nghịch đảo của tang của góc $\alpha$.}
+\dong{$\cot \alpha=\dfrac{1}{\tan \alpha}$}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}=2$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Máy tính cầm tay cho $\tan \alpha=2$ với góc nhọn $\alpha$. Tính $\cot \alpha$.
+\choice{\True $0{,}5$}{$2$ \sai{Côtang của góc $\alpha$ bằng nghịch đảo của tang của góc $\alpha$.}}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}=0{,}5$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 4, 5)
+%@ a = k
+%@ b = ps(1, k)
+Máy tính cầm tay cho $\tan \alpha={{a}}$ với góc nhọn $\alpha$. Tính $\cot \alpha$.
+\choice{\True ${{b}}$}{${{a}}$ \sai{Côtang của góc $\alpha$ bằng nghịch đảo của tang của góc $\alpha$.}}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}={{b}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 5, 10)
+%@ a = ps(1, k)
+%@ b = k
+Máy tính cầm tay cho $\tan \alpha={{a}}$ với góc nhọn $\alpha$. Tính $\cot \alpha$. \dien{${{b}}$}
+\thenhieu{${{a}}$}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}={{b}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 6)
+%@ a = k
+%@ b = ps(1, k)
+Biết $\tan \alpha={{a}}$ với góc nhọn $\alpha$. Chạm vào dòng sai.
+\dong{$\cot \alpha\cdot \tan \alpha=1$}
+\dongsai{$\cot \alpha={{a}}$}{Côtang của góc $\alpha$ bằng nghịch đảo của tang của góc $\alpha$.}
+\dong{$\cot \alpha=\dfrac{1}{\tan \alpha}$}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}={{b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 5, 8)
+%@ a = ps(1, k)
+%@ b = k
+Máy tính cầm tay cho $\tan \alpha={{a}}$ với góc nhọn $\alpha$. Tính $\cot \alpha$.
+\choice{\True ${{b}}$}{${{a}}$ \sai{Côtang của góc $\alpha$ bằng nghịch đảo của tang của góc $\alpha$.}}
+\loigiai{$\cot \alpha=\dfrac{1}{\tan \alpha}={{b}}$.}
+\end{ex}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b11:3}
+%@ a = chon(25, 35, 40, 55)
+Biết hai góc $\alpha$ và $\beta$ phụ nhau và $\alpha={{a}}^\circ$. Tính số đo góc $\beta$ theo độ.
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Hai góc phụ nhau có tổng bằng $90^\circ$.}
+\loigiai{$\beta=90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b11:1}
+%@ k = chon(0, 1)
+%@ a = 3 + k
+%@ b = 4 - k
+%@ c = 5
+Tam giác $ABC$ vuông tại $A$, có $AB={{a}}, AC={{b}}, BC={{c}}$. Điền tỉ số bằng $\tan B$. \dien{$\dfrac{{{b}}}{{{a}}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{$\dfrac{{{a}}}{{{b}}}$}
+\loigiai{$\tan B=\dfrac{AC}{AB}=\dfrac{{{b}}}{{{a}}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b11:4}
+Để tìm góc nhọn $\alpha$ khi biết $\cos \alpha=0{,}7$, em dùng chức năng nào trên máy tính cầm tay?
+\choice{\True $\cos^{-1}$}{$\sin^{-1}$ \sai{Chọn chức năng tìm góc tương ứng với tỉ số lượng giác đã cho.}}
+\loigiai{Ở chế độ độ, nhập $0{,}7$ vào chức năng $\cos^{-1}$ để tìm số đo góc.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b11:2}
+%@ a = ngaunhien(2, 6)
+Điền kết quả của $\cos 60^\circ+{{a}}$. \dien{${{a+0.5}}$}
+\thenhieu{${{a-0.5}}$}
+\loigiai{$\cos 60^\circ+{{a}}=\dfrac{1}{2}+{{a}}={{a+0.5}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b11:1}
+Thang $BC$ tựa vào tường, tường $AC$ vuông góc với mặt đất $AB$. Dựa vào hình, tính $\sin B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$4\,\mathrm{m}$}
+\tkzLabelSegment[left](A,C){$3\,\mathrm{m}$}
+\tkzLabelSegment[above right](B,C){$5\,\mathrm{m}$}
+\end{tikzpicture}
+\shortans{3/5}
+\saithuong{4/5}{Xác định cạnh đối với góc $B$ để chọn tử số.}
+\loigiai{$\sin B=\dfrac{AC}{BC}=\dfrac{3}{5}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{3}
+\kn{k9-b11:3}
+%@ a = chon(22, 28, 34, 38)
+Nối các tỉ số lượng giác bằng nhau.
+\pair{$\sin {{a}}^\circ$}{$\cos {{90-a}}^\circ$}
+\pair{$\tan {{a}}^\circ$}{$\cot {{90-a}}^\circ$}
+\loigiai{${{a}}^\circ+{{90-a}}^\circ=90^\circ$ nên áp dụng hệ thức của hai góc phụ nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b11:2}
+%@ a = chon(3, 4, 5, 6)
+Thanh chống $BC$ dài ${{2*a}}\,\mathrm{m}$ tạo với mặt đất góc $30^\circ$. Tính chiều cao $AC$ theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(0,2.08){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.43](C,B,A)
+\tkzLabelAngle[pos=.87](C,B,A){$30^\circ$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Chiều cao là cạnh đối của góc $30^\circ$.}
+\loigiai{$AC=BC\cdot \sin 30^\circ={{2*a}}\cdot \dfrac{1}{2}={{a}}$ (mét).}
+\end{exfb}
+
+\end{tram}
