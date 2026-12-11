@@ -119,16 +119,18 @@ Tam giác $ABC$ vuông tại $A$ có $BC={{2*a}}$ cm. Gọi $M$, $N$, $P$ lần 
 \end{exfb}
 
 \begin{extf}
-%@ a = ngaunhien(2, 6)
-%@ b = ngaunhien(2, 6)
-%@ c = ngaunhien(2, 6)
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(2, 8)
+%@ c = ngaunhien(2, 8)
+%@ u = chon(1, 2)
+%@ v = chon(1, 2)
 %@ dieukien: a < b + c && b < a + c && c < a + b
-Tam giác $ABC$ có $AB={{3*a}}$ cm, $AC={{3*b}}$ cm, $BC={{3*c}}$ cm. Lấy $M$ trên cạnh $AB$, $N$ trên cạnh $AC$, $P$ trên cạnh $BC$ sao cho $AM={{a}}$ cm, $AN={{b}}$ cm, $BP={{2*c}}$ cm. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $MN\parallel BC$.}
-{\True $MP\parallel AC$.}
-{$NP\parallel AB$.}
-{\True $\dfrac{AM}{MB}=\dfrac{AN}{NC}$.}
-\loigiai{$\dfrac{AM}{MB}=\dfrac{ {{a}} }{ {{2*a}} }=\dfrac{1}{2}=\dfrac{AN}{NC}$ nên $MN\parallel BC$. $\dfrac{BM}{MA}=2=\dfrac{BP}{PC}$ nên $MP\parallel AC$. $\dfrac{CN}{NA}=2$ nhưng $\dfrac{CP}{PB}=\dfrac{1}{2}$ nên $NP$ không song song với $AB$ (nếu song song thì theo định lí Thalès hai tỉ số này phải bằng nhau).}
+Tam giác $ABC$ có $AB={{3*a}}$ cm, $AC={{3*b}}$ cm, $BC={{3*c}}$ cm. Lấy $M$ trên cạnh $AB$, $N$ trên cạnh $AC$, $P$ trên cạnh $BC$ sao cho $AM={{a}}$ cm, $AN={{u*b}}$ cm, $BP={{v*c}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\Neu{u == 1} $MN\parallel BC$. \sai{$\dfrac{AM}{MB}=\dfrac{1}{2}$ còn $\dfrac{AN}{NC}={{ps(u, 3-u)}}$, hai tỉ số khác nhau.}}
+{\Neu{v == 2} $MP\parallel AC$. \sai{$\dfrac{BM}{MA}=2$ còn $\dfrac{BP}{PC}={{ps(v, 3-v)}}$, hai tỉ số khác nhau.}}
+{\Neu{u == v} $NP\parallel AB$. \sai{$\dfrac{CN}{NA}={{ps(3-u, u)}}$ còn $\dfrac{CP}{PB}={{ps(3-v, v)}}$, hai tỉ số khác nhau.}}
+{\Neu{v == 1} $\dfrac{AM}{MB}=\dfrac{BP}{PC}$. \sai{$\dfrac{AM}{MB}=\dfrac{1}{2}$ còn $\dfrac{BP}{PC}={{ps(v, 3-v)}}$.}}
+\loigiai{$MB={{2*a}}$ cm, $NC={{(3-u)*b}}$ cm, $PC={{(3-v)*c}}$ cm, nên $\dfrac{AM}{MB}=\dfrac{1}{2}$, $\dfrac{AN}{NC}={{ps(u, 3-u)}}$, $\dfrac{BP}{PC}={{ps(v, 3-v)}}$. Theo định lí Thalès đảo, một đoạn thẳng nối hai điểm trên hai cạnh song song với cạnh thứ ba khi nó chia hai cạnh kia theo cùng một tỉ số (tính từ cùng một đỉnh); nếu hai tỉ số khác nhau thì không song song.}
 \end{extf}
 
 \begin{ex}
@@ -143,13 +145,13 @@ Tam giác $ABC$ có $MN\parallel BC$ ($M$ thuộc cạnh $AB$, $N$ thuộc cạn
 \man{3}{Vận dụng}
 
 \begin{ex}
-%@ m = ngaunhien(1, 5)
-Tam giác $ABC$ có $AB={{6*m}}$ cm và $G$ là trọng tâm. Đường thẳng qua $G$ song song với $BC$ cắt $AB$ tại $E$. Độ dài $AE$ bằng
-\choice{\True ${{4*m}}$ cm}
-{${{2*m}}$ cm \sai{Đó là độ dài $EB$.}}
-{${{3*m}}$ cm \sai{$G$ không phải trung điểm của đường trung tuyến; $AG=\dfrac{2}{3}AM$.}}
+%@ t = ngaunhien(2, 20)
+Tam giác $ABC$ có $AB={{3*t}}$ cm và $G$ là trọng tâm. Đường thẳng qua $G$ song song với $BC$ cắt $AB$ tại $E$. Độ dài $AE$ bằng
+\choice{\True ${{2*t}}$ cm}
+{${{t}}$ cm \sai{Đó là độ dài $EB$.}}
+{${{3*t/2}}$ cm \sai{$G$ không phải trung điểm của đường trung tuyến; $AG=\dfrac{2}{3}AM$.}}
 {Chưa tính được vì chưa biết $BC$. \sai{Chỉ cần tỉ số $\dfrac{AG}{AM}$ của trọng tâm.}}
-\loigiai{Gọi $M$ là trung điểm của $BC$, $G$ thuộc $AM$ và $AG=\dfrac{2}{3}AM$. Trong tam giác $ABM$ có $GE\parallel BM$ nên $\dfrac{AE}{AB}=\dfrac{AG}{AM}=\dfrac{2}{3}$. Vậy $AE=\dfrac{2}{3}\cdot{{6*m}}={{4*m}}$ (cm).}
+\loigiai{Gọi $M$ là trung điểm của $BC$, $G$ thuộc $AM$ và $AG=\dfrac{2}{3}AM$. Trong tam giác $ABM$ có $GE\parallel BM$ nên $\dfrac{AE}{AB}=\dfrac{AG}{AM}=\dfrac{2}{3}$. Vậy $AE=\dfrac{2}{3}\cdot{{3*t}}={{2*t}}$ (cm).}
 \end{ex}
 
 \begin{exsd}
@@ -179,15 +181,18 @@ Cho tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D$ thu�
 \end{exsd}
 
 \begin{extf}
-%@ p = ngaunhien(3, 9)
-%@ q = ngaunhien(3, 9)
-%@ dieukien: p != q
+%@ p = ngaunhien(3, 12)
+%@ e = chon(0, 1)
+%@ q = e*p + (1 - e)*ngaunhien(3, 12)
+%@ s1 = chon(0, 1)
+%@ s2 = chon(0, 1)
+%@ dieukien: e == 1 || p != q
 Tứ giác $ABCD$ có $AC={{2*p}}$ cm, $BD={{2*q}}$ cm. Gọi $E$, $F$, $G$, $H$ lần lượt là trung điểm của $AB$, $BC$, $CD$, $DA$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True $EF={{p}}$ cm.}
-{$FG={{p}}$ cm.}
+\choiceTF{\Neu{s1 == 1} $EF={{p + (1-s1)*p}}$ cm. \sai{$EF$ là đường trung bình của tam giác $ABC$ nên $EF=\dfrac{1}{2}AC={{p}}$ cm.}}
+{\Neu{s2 == 1} $FG={{q + (1-s2)*q}}$ cm. \sai{$FG$ là đường trung bình của tam giác $BCD$ nên $FG=\dfrac{1}{2}BD={{q}}$ cm.}}
 {\True Chu vi tứ giác $EFGH$ bằng ${{2*(p+q)}}$ cm.}
-{$EFGH$ là hình thoi.}
-\loigiai{$EF$, $HG$ là đường trung bình của các tam giác $ABC$, $ADC$ nên bằng $\dfrac{1}{2}AC={{p}}$ cm. $FG$, $EH$ là đường trung bình của các tam giác $BCD$, $BAD$ nên bằng $\dfrac{1}{2}BD={{q}}$ cm. Chu vi $EFGH$ bằng $2\cdot({{p}}+{{q}})={{2*(p+q)}}$ (cm). Hai cạnh kề $EF\ne FG$ nên $EFGH$ không là hình thoi.}
+{\Neu{e == 1} $EFGH$ là hình thoi. \sai{Hai cạnh kề $EF={{p}}$ cm và $FG={{q}}$ cm khác nhau nên $EFGH$ không là hình thoi.}}
+\loigiai{$EF$, $HG$ là đường trung bình của các tam giác $ABC$, $ADC$ nên bằng $\dfrac{1}{2}AC={{p}}$ cm. $FG$, $EH$ là đường trung bình của các tam giác $BCD$, $BAD$ nên bằng $\dfrac{1}{2}BD={{q}}$ cm. Chu vi $EFGH$ bằng $2\cdot({{p}}+{{q}})={{2*(p+q)}}$ (cm). $EFGH$ là hình bình hành; nó là hình thoi khi hai cạnh kề bằng nhau, tức là khi $AC=BD$.}
 \end{extf}
 
 \begin{exfb}

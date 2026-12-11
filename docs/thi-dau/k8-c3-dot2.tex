@@ -107,12 +107,16 @@ Tứ giác $ABCD$ có $AB=CD$, $AD=BC$ và $\widehat{A}={{a}}^\circ$. Tính số
 \end{ex}
 
 \begin{extf}
-%@ a = chon(4, 6, 8, 10, 12)
+%@ a = ngaunhien(3, 15)
+%@ s1 = chon(0, 1)
+%@ s2 = chon(0, 1)
+%@ s4 = chon(0, 1)
+%@ dieukien: a != 4
 Hình vuông $ABCD$ có cạnh ${{a}}$ cm, hai đường chéo cắt nhau tại $O$. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Chu vi hình vuông bằng ${{4*a}}$ cm.}
-{\True Diện tích tam giác $ABD$ bằng ${{a*a/2}}$ cm$^2$.}
-{$AC={{2*a}}$ cm.}
-{\True $\widehat{OAB}=45^\circ$.}
+\choiceTF{\Neu{s1 == 1} Chu vi hình vuông bằng ${{s1*4*a + (1-s1)*a*a}}$ cm. \sai{Chu vi bằng $4\cdot{{a}}={{4*a}}$ (cm).}}
+{\Neu{s2 == 1} Diện tích tam giác $ABD$ bằng ${{s2*a*a/2 + (1-s2)*a*a}}$ cm$^2$. \sai{Tam giác $ABD$ chỉ là một nửa hình vuông: $S_{ABD}={{a*a}}:2={{a*a/2}}$ (cm$^2$).}}
+{$AC={{2*a}}$ cm. \sai{Trong tam giác $ABC$ có $AC<AB+BC={{2*a}}$ cm.}}
+{\Neu{s4 == 1} $\widehat{OAB}={{45 + (1-s4)*45}}^\circ$. \sai{Đường chéo $AC$ là phân giác của góc vuông $A$ nên $\widehat{OAB}=45^\circ$.}}
 \loigiai{Chu vi bằng $4\cdot{{a}}={{4*a}}$ (cm). Đường chéo $BD$ chia hình vuông thành hai tam giác bằng nhau nên $S_{ABD}={{a*a}}:2={{a*a/2}}$ (cm$^2$). Trong tam giác $ABC$ có $AC<AB+BC={{2*a}}$ cm. Đường chéo $AC$ là phân giác của góc vuông $A$ nên $\widehat{OAB}=45^\circ$.}
 \end{extf}
 
@@ -137,7 +141,7 @@ Bạn Mai viết: "Hình bình hành $ABCD$ có $AC\perp BD$ nên $ABCD$ là hì
 \end{ex}
 
 \begin{exfb}
-%@ k = ngaunhien(1, 6)
+%@ k = ngaunhien(1, 15)
 Hình thoi $ABCD$ có $AC={{8*k}}$ cm, $BD={{6*k}}$ cm và cạnh $AB={{5*k}}$ cm. Tính khoảng cách từ $D$ đến đường thẳng $AB$ (đơn vị cm).
 \shortans{{{24*k/5}}}
 \saithuong{{{48*k/5}}}{Diện tích hình thoi bằng nửa tích hai đường chéo, quên chia $2$.}
