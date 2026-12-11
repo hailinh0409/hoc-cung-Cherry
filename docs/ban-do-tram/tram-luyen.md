@@ -17,7 +17,7 @@ Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chươ
 ```
 
 - Trạm luyện = khối `tram` **chỉ chứa môi trường câu hỏi** (không có lượt chat, màn Khám phá, thẻ). Bộ đọc tự nhận ra.
-- 10–13 câu là vừa (thầy chốt 10/12/2026: 10–15; bộ đọc nhắc nếu ngoài khoảng này, báo lỗi nếu dưới 3 hoặc trên 20). Không dùng `extl`.
+- Trạm một lượt: 10–15 câu (thầy chốt 10/12/2026). Trạm 3 phần: 24–36 câu (thầy chốt 11/12/2026, xem mục dưới). Bộ đọc báo lỗi nếu dưới 3 hoặc trên 40 câu. Không dùng `extl`.
 - Bài hình học: nhiều câu nên có hình vẽ (`tikzpicture` ngay sau đề, vẽ bằng `tkz-euclide`, đánh dấu cạnh/góc bằng nhau bằng `\tkzMarkSegments`, `\tkzMarkAngles`). Hình không dùng tham số. Hình tự dịch khoảng 15 phút sau khi lưu.
 - `\muc{1|2|3}` ở mỗi câu: dễ, vừa, khó. Xếp tăng dần (bộ đọc cảnh báo nếu giảm). Thi đấu lấy câu trạm theo mức này.
 - `\kn{a,b}`: nhãn kĩ năng thêm cho riêng câu đó (vd `chuyen-ve`), để dùng chung kho với Thi đấu.
@@ -39,6 +39,14 @@ Mẫu đầy đủ: `ngan-hang/tram-luyen/lop7/k7-b13.tex`, `k7-b14.tex` (chươ
 - **Bài cuối của chủ đề không cần `\ruong`** (thầy chốt 10/12/2026): rương to Ôn chủ đề ở cuối chủ đề đã trộn cả bài này. Nếu bài cuối lỡ có `\ruong`, Trang chủ vẽ nó thành chính rương to cuối chủ đề, không vẽ thêm rương nhỏ.
 - Trên app ô trạm này vẽ hình rương (bản đồ và Trang chủ lưới); rương thưởng cuối bài mở khi qua hết các trạm kể cả rương trộn.
 - Cách chia trạm của bài: [khung-tram/README.md](khung-tram/README.md) mục "Luật chia trạm".
+
+### Màn siêu ngắn: 3 phần trong một trạm (thầy chốt 11/12/2026)
+
+- **Không câu nào quá 10 giây.** Mỗi câu một bước (rút, thế, cộng, chia, thay lại…); số nhỏ và đẹp, tính nhẩm được; lệnh một dòng; 2–3 phương án; sắp xếp tối đa 3 thẻ, nối tối đa 3 cặp.
+- Câu giải trọn nhiều bước chỉ dùng khi nhẩm được (mức 3, rương); câu nặng tính toán không đưa vào trạm.
+- **Mỗi trạm chia 3 phần ngắn, khoảng 2 phút một phần**, app tự chia theo `\muc`: Phần 1 Dễ = câu `\muc{1}`, Phần 2 Vừa = câu `\muc{2}`, Phần 3 Trộn nhanh = câu `\muc{3}` + câu có tham số của phần 1–2 lấy lại (đổi số) cho đủ 10 câu.
+- Soạn mỗi trạm khoảng 10 câu `\muc{1}`, 10 câu `\muc{2}`, 3 câu `\muc{3}` (24–36 câu). App chỉ chia khi mức 1 và mức 2 đều có ít nhất 6 câu (`chiaPhan` trong `lib/latex.js`); trạm cũ 10–15 câu chạy một lượt như trước.
+- Rương không chia phần. Mẫu: `ngan-hang/tram-luyen/lop9/k9-b2.tex`.
 
 ## 2. Dạng câu
 

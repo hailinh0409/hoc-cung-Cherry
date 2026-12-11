@@ -499,12 +499,13 @@ function parseTram(body, n, line, errors, warnings) {
   if (kinang) for (const q of qs) q.kn = [...new Set([kinang, ...(q.kn || [])])];
   if (luyen) {
     if (qs.some(q => q.type === 'extl')) err('trạm không dùng câu tự luận extl');
-    if (qs.length < 3 || qs.length > 20) err(`trạm chỉ câu hỏi cần 3–20 câu (đang có ${qs.length})`);
+    if (qs.length < 3 || qs.length > 40) err(`trạm chỉ câu hỏi cần 3–40 câu (đang có ${qs.length})`);
     // Luyện dễ → khó theo thứ tự soạn; nhắc khi trái quy tắc soạn (không chặn)
     const warn = msg => warnings.push({ line, msg: `Trạm ${n}: ${msg}` });
     for (let k = 2; k < qs.length; k++) if (['ex', 'extf'].includes(qs[k].type) && qs[k - 1].type === qs[k].type && qs[k - 2].type === qs[k].type) { warn(`câu ${k - 1}–${k + 1} là 3 câu ${TRAM_TEN[qs[k].type]} liền nhau, nên xen dạng khác`); break; }
     if (ruong) { if (qs.length >= 3 && (qs.length < 6 || qs.length > 8)) warn(`rương trộn nên có 6–8 câu (đang có ${qs.length})`); }
-    else if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026
+    else if (chiaPhan(qs)) { if (qs.length > 36) warn(`trạm 3 phần nên có 24–36 câu (đang có ${qs.length})`); } // thầy chốt 11/12/2026
+    else if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026; trạm dài hơn thì chia 3 phần (≥ PHAN_MIN câu mức 1 và mức 2)
     if (!qs.some(q => KEO_THA_Q.has(q.type))) warn('chưa có câu kéo thả (phân loại, nối ý, sắp xếp, điền thẻ, sơ đồ, tìm dòng sai)');
     for (let k = 1; k < qs.length; k++) if ((qs[k].muc || 1) < (qs[k - 1].muc || 1)) { warn(`câu ${k + 1} dễ hơn câu trước (\\muc), nên xếp dễ → khó`); break; }
     const chat = { parts: [{ title: name, goal: goal || '', screens: [] }], tram: true };
@@ -2207,4 +2208,17 @@ function parseLesson(body, errors, warnings, chatLine = 0) {
 
 export function errorText(e) {
   return (e.line ? 'Dòng ' + e.line + ': ' : '') + (e.level ? `Màn ${e.level}` : '') + (e.q ? `, câu ${e.q}` : '') + (e.level ? ': ' : '') + e.msg;
+}
+
+// Trạm luyện chia 3 phần ngắn (thầy chốt 11/12/2026: mỗi câu dưới 10 giây, mỗi phần khoảng 2 phút, 3 phần trong cùng một trạm).
+// Phần 1 Dễ = câu \muc{1}; Phần 2 Vừa = câu \muc{2}; Phần 3 Trộn nhanh = câu \muc{3} + câu có tham số của phần 1–2 lấy lại
+// (đổi số) cho đủ PHAN_3 câu, trộn thứ tự. Chỉ chia khi mức 1 và mức 2 đều có ≥ PHAN_MIN câu; trạm cũ chạy một lượt như trước.
+export const PHAN_MIN = 6, PHAN_3 = 10;
+export function chiaPhan(qs, rnd = Math.random) {
+  const m = n => (qs || []).filter(q => (q.muc || 1) === n), a = m(1), b = m(2), c = m(3);
+  if (a.length < PHAN_MIN || b.length < PHAN_MIN) return null;
+  const tron = x => x.map(q => [rnd(), q]).sort((u, v) => u[0] - v[0]).map(u => u[1]);
+  const p3 = [...c];
+  for (const q of tron([...a, ...b].filter(q => q.params))) { if (p3.length >= PHAN_3) break; p3.push(q); }
+  return [a, b, tron(p3)];
 }

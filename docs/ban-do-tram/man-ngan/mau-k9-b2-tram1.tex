@@ -1,0 +1,167 @@
+% =====================================================================
+% MẪU "MÀN SIÊU NGẮN" (đề xuất 11/12/2026, chờ thầy chọn)
+% Làm lại trạm 1 của k9-b2 "Giải hệ bằng phương pháp thế".
+% Luật: mỗi câu MỘT bước, tính nhẩm được, KHÔNG câu nào quá 10 giây (thầy chốt 11/12); cả trạm khoảng 2 phút.
+% Câu giải trọn hệ (nhiều bước) không nằm trong trạm: chuyển sang rương cuối bài và Kho Thi đấu.
+% Bản gốc 12 câu (ước lượng khoảng 8 phút): hoc-cung-cherry/ngan-hang/tram-luyen/lop9/k9-b2.tex
+% =====================================================================
+\chude{Giải hệ hai phương trình bậc nhất hai ẩn}
+
+\begin{tram}{Giải hệ bằng phương pháp thế}
+\muctieu{Rút một ẩn rồi thế vào phương trình còn lại để giải hệ.}
+\yccd{Giải được hệ hai phương trình bậc nhất hai ẩn.}
+\kinang{k9-b2:1}
+
+% ~6 giây: rút x, nhớ đổi dấu
+\begin{ex}
+\muc{1}
+%@ b = chon(-5, -4, -3, -2, 2, 3, 4, 5)
+%@ c = chon(-9, -7, -5, 3, 4, 6, 8)
+%@ dieukien: abs(b) != abs(c)
+Từ $x{{+b}}y={{c}}$, rút $x$:
+\choice{\True $x={{c}}{{+-b}}y$}{$x={{c}}{{+b}}y$ \sai{Chuyển ${{b}}y$ sang vế phải phải đổi dấu.}}
+\loigiai{Chuyển ${{b}}y$ sang vế phải và đổi dấu.}
+\end{ex}
+
+% ~5 giây: rút y
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+%@ c = chon(-8, -5, -3, 4, 7, 9)
+Từ ${{a}}x+y={{c}}$, rút $y$:
+\choice{\True $y={{c}}-{{a}}x$}{$y={{c}}+{{a}}x$ \sai{Chuyển ${{a}}x$ sang vế phải phải đổi dấu.}}
+\loigiai{$y={{c}}-{{a}}x$.}
+\end{ex}
+
+% ~8 giây: tìm dòng sai, 3 dòng ngắn
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(2, 5)
+%@ c = chon(-6, -2, 3, 5, 7)
+Rút $x$ từ $x-{{b}}y={{c}}$. Chạm dòng sai.
+\dong{$x-{{b}}y={{c}}$}
+\dongsai{$x={{c}}-{{b}}y$}{Phải là $x={{c}}+{{b}}y$.}
+\loigiai{$-{{b}}y$ sang vế phải thành $+{{b}}y$.}
+\end{exloi}
+
+% ~6 giây: nhìn hệ số 1
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ c = ngaunhien(3, 9)
+Rút $y$ từ phương trình nào thì không phải chia?
+\choice{\True ${{a}}x+y={{c}}$}{${{a}}x+{{b}}y={{c}}$ \sai{Hệ số của $y$ là ${{b}}$, rút $y$ phải chia cho ${{b}}$.}}
+\loigiai{Hệ số của $y$ bằng $1$ thì rút $y$ không phải chia.}
+\end{ex}
+
+% ~4 giây: thế vào đâu
+\begin{ex}
+\muc{1}
+Rút $y$ từ phương trình (1). Thế vào đâu?
+\choice{\True Phương trình (2)}{Phương trình (1) \sai{Thế lại vào (1) chỉ được đẳng thức luôn đúng.}}
+\loigiai{Thế vào phương trình còn lại.}
+\end{ex}
+
+% ~8 giây: thứ tự 3 bước, không số
+\begin{exsx}
+\muc{1}
+Xếp các bước giải hệ bằng phương pháp thế.
+\buoc{Rút một ẩn từ một phương trình.}
+\buoc{Thế vào phương trình còn lại, tìm ẩn đó.}
+\buoc{Thay lại, tìm ẩn kia.}
+\loigiai{Rút, thế, rồi tìm ẩn kia.}
+\end{exsx}
+
+% ~8 giây: thế, giữ ngoặc
+\begin{ex}
+\muc{2}
+%@ k = chon(-3, -2, 2, 3)
+%@ m = chon(-5, -4, -3, -1, 1, 2, 4, 5)
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ c = ngaunhien(3, 12)
+%@ dieukien: a != b
+Thế $y={{k}}x{{+m}}$ vào ${{a}}x+{{b}}y={{c}}$:
+\choice{\True ${{a}}x+{{b}}({{k}}x{{+m}})={{c}}$}{${{a}}x{{+b*k}}x{{+m}}={{c}}$ \sai{${{b}}$ nhân với cả hai hạng tử trong ngoặc.}}{${{a}}x{{+k}}x{{+m}}={{c}}$ \sai{Còn hệ số ${{b}}$ đứng trước $y$.}}
+\loigiai{Thay $y$ bằng $({{k}}x{{+m}})$, giữ ${{b}}$.}
+\end{ex}
+
+% ~7 giây: thế rồi gom
+\begin{ex}
+\muc{2}
+%@ k = ngaunhien(2, 4)
+%@ y0 = chon(1, 2, 3)
+%@ c = (k+1)*y0
+Thế $x={{k}}y$ vào $x+y={{c}}$ được:
+\choice{\True ${{k+1}}y={{c}}$}{${{k}}y={{c}}$ \sai{Còn $y$ ở vế trái, ${{k}}y+y={{k+1}}y$.}}{${{k}}+y={{c}}$ \sai{$x={{k}}y$ là ${{k}}$ nhân $y$.}}
+\loigiai{${{k}}y+y={{k+1}}y$.}
+\end{ex}
+
+% ~5 giây: giải phương trình một ẩn
+\begin{exfb}
+\muc{2}
+%@ p = chon(2, 3, 4, 5, -2, -3)
+%@ y0 = chon(-3, -2, -1, 1, 2, 3, 4)
+%@ q = p*y0
+Giải ${{p}}y={{q}}$, được $y=$
+\shortans{{{y0}}}
+\saithuong{{{-y0}}}{Sai dấu. Chia ${{q}}$ cho ${{p}}$.}
+\loigiai{Chia hai vế cho ${{p}}$ được $y={{y0}}$.}
+\end{exfb}
+
+% ~6 giây: tìm ẩn còn lại
+\begin{exfb}
+\muc{2}
+%@ k = chon(-3, -2, 2, 3)
+%@ m = chon(-4, -1, 1, 2, 5)
+%@ y0 = chon(-2, -1, 1, 2, 3)
+Biết $y={{y0}}$ và $x={{k}}y{{+m}}$. Tìm $x$.
+\shortans{{{k*y0+m}}}
+\saithuong{{{k*y0-m}}}{Xem lại dấu của ${{m}}$.}
+\loigiai{$x={{k}}\cdot({{y0}}){{+m}}={{k*y0+m}}$.}
+\end{exfb}
+
+% ~8 giây: đọc nghiệm trên hình
+\begin{ex}
+\muc{2}
+Nghiệm của hệ $\begin{cases}y=x+1\\y=-x+3\end{cases}$ là giao điểm trong hình:
+\begin{tikzpicture}[scale=.7]
+\draw[gray!30] (-1,-1) grid (4,4);
+\draw[->] (-1,0)--(4.5,0) node[below]{$x$};
+\draw[->] (0,-1)--(0,4.5) node[left]{$y$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$}; \node[below] at (3,0) {$3$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$};
+\draw[thick,blue] (-1,0)--(3,4);
+\draw[thick,red] (-0.5,3.5)--(4,-1);
+\fill (1,2) circle (3pt);
+\end{tikzpicture}
+\choice{\True $(1;2)$}{$(2;1)$ \sai{Số đứng trước là $x$.}}
+\loigiai{Giao điểm có $x=1$, $y=2$.}
+\end{ex}
+
+% ~10 giây: giải trọn nhưng nhẩm được
+\begin{ex}
+\muc{3}
+%@ k = ngaunhien(2, 3)
+%@ x0 = ngaunhien(1, 3)
+%@ c = (k+1)*x0
+Nghiệm của hệ $\begin{cases}y={{k}}x\\x+y={{c}}\end{cases}$ là
+\choice{\True $({{x0}};{{k*x0}})$}{$({{k*x0}};{{x0}})$ \sai{Vì $y={{k}}x$ thì $y$ là số lớn hơn.}}{$({{c}};0)$ \sai{$(c;0)$ không thỏa $y={{k}}x$.}}
+\loigiai{Thế được $x+{{k}}x={{c}}$, ${{k+1}}x={{c}}$, $x={{x0}}$, $y={{k*x0}}$.}
+\end{ex}
+
+% ~10 giây: giải trọn nhưng nhẩm được
+\begin{exfb}
+\muc{3}
+%@ m = ngaunhien(1, 4)
+%@ y0 = ngaunhien(1, 4)
+%@ c = 2*y0 + m
+Hệ $\begin{cases}x=y+{{m}}\\x+y={{c}}\end{cases}$. Tìm $y$.
+\shortans{{{y0}}}
+\saithuong{{{y0+m}}}{Đó là $x$. Đề hỏi $y$.}
+\loigiai{Thế được $2y+{{m}}={{c}}$, $y={{y0}}$.}
+\end{exfb}
+
+\end{tram}

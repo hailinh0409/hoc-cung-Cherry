@@ -41,8 +41,8 @@ test('trạm: báo lỗi thiếu tên, thiếu mục tiêu, thiếu câu chấm 
   assert.match(msgs('\\begin{tram}{}\n\\muctieu{x}\n' + chatTurn + exQ(1) + '\\end{tram}'), /cần tên kỹ năng/);
   assert.match(msgs('\\begin{tram}{A}\n' + chatTurn + exQ(1) + '\\end{tram}'), /thiếu \\muctieu/);
   assert.match(msgs(tram(chatTurn)), /cần 1–8 câu chấm sao/);
-  // không có lượt chat nào: trạm luyện (chỉ câu hỏi, 09/12/2026), cần 3–20 câu
-  assert.match(msgs(tram(exQ(1))), /trạm chỉ câu hỏi cần 3–20 câu/);
+  // không có lượt chat nào: trạm luyện (chỉ câu hỏi, 09/12/2026), cần 3–40 câu
+  assert.match(msgs(tram(exQ(1))), /trạm chỉ câu hỏi cần 3–40 câu/);
   assert.match(msgs(tram(chatTurn + '\\begin{exmatch}\nNối\n\\pair{a}{b}\\pair{c}{d}\n\\end{exmatch}')), /chỉ dùng ex, exfb hoặc extf/);
 });
 

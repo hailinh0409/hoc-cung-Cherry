@@ -1547,9 +1547,14 @@ function buildMan(t){const out=[],used=new Set();
   shuffle(extra).slice(0,Math.max(0,want-out.length)).forEach(x=>out.push(x));
   return out.sort((a,b)=>a.m-b.m)}
 const lessonOf=t=>{const it=mapItems(t.khoi).find(x=>x.t===t||x.t&&x.t.id===t.id);return it&&it.L&&it.L.id?it.L:null};
-function startLevel(i=0){const t=curT,tr=hasTram(t)?t.trams[i]:null,items=tr?tr.qs.map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
+// Trạm luyện chia 3 phần ngắn (thầy chốt 11/12/2026): Dễ, Vừa, Trộn nhanh; mỗi phần khoảng 2 phút (lib/latex.js chiaPhan).
+// P.phan[key] = {d: số phần đã xong của lượt này, s: sao từng phần}. Phần cuối xong mới tính qua trạm (passLevel).
+const phanCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.luyen&&!tr.ruong?chiaPhan(tr.qs):null};
+const phanTiep=(t,i)=>{const r=P&&P.phan&&P.phan[key(t,i)];return r&&r.d>0&&r.d<3?r.d:0};
+function startLevel(i=0,ph){const t=curT,tr=hasTram(t)?t.trams[i]:null,PH=tr?phanCua(t,i):null;if(PH&&ph==null)ph=phanTiep(t,i);
+  const items=tr?(PH?PH[ph]:tr.qs).map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
   if(!items.length)return msgBox('Bài trống','Bài này chưa có câu hỏi.');
-  try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0});
+  try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0,...(PH?{ph}:{})});
     // Trạm luyện (thầy chốt 10/12/2026): tim chỉ cho học sinh ngoài CLB; không đếm câu, không điểm, thưởng theo chuỗi đúng dài nhất
     if(tr&&tr.luyen){G.luyen=1;G.maxC=0;if(GV()||ACC&&ACC.clb)G.hearts=99}hud()}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';
@@ -1573,11 +1578,11 @@ function startReview(){const ix=qIndex(new Set(Object.keys(P.rev||{}))),used=new
   newG('so',items,{});hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';renderQ()}
 function hud(){$('#progB').style.width=((G.mode==='rank'?G.qs.filter(rkDone).length:G.k)/G.qs.length*100)+'%';
   $('#hearts').innerHTML=G.hearts>50?'':[0,1,2].map(i=>heart.replace('<svg',`<svg class="${i<G.hearts?'':'lost'}"`)).join('');
-  if(G.mode==='rank')qNav();else $('#qnum').textContent=G.luyen?'':`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
+  if(G.mode==='rank')qNav();else $('#qnum').textContent=G.luyen?(G.ph!=null?`Phần ${G.ph+1}/3`:''):`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
   // Thi đấu: trong trận không lộ đúng/sai (điểm, chuỗi đúng chỉ hiện sau khi nộp bài)
   const RK=G.mode==='rank';$('#score').textContent=RK||G.luyen?'':G.score+' điểm';
   // trạm luyện: không có dòng chuỗi đúng thường trực, chỉ báo một lần trên phiếu khi đạt chuỗi 3/5/10 (thầy chốt 10/12/2026)
-  $('#combo').textContent=G.luyen?'':!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:'';$('#play .meta').style.display=G.luyen?'none':''}
+  $('#combo').textContent=G.luyen?'':!RK&&G.combo>=2?`Chuỗi đúng ×${G.combo}`:'';$('#play .meta').style.display=G.luyen&&G.ph==null?'none':''}
 /* Thi đấu (thầy dặn 03/12/2026): thanh số câu thay cho nút bỏ qua cũ. Ô vàng: đang làm; ô ✓: đã làm; ô trống: chưa làm, bấm để làm trước.
    Không lộ đúng/sai. G.qs[0..G.k-1] là các câu đã làm, G.qs[G.k] đang làm; chuyển câu = đưa câu được chọn lên vị trí G.k. */
 function qNav(){G.qs.forEach((q,i)=>{if(!q._no)q._no=i+1});const left=G.qs.filter(q=>!rkDone(q)).length;
@@ -1849,14 +1854,18 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
   if(G.mode!=='man'){const s=G.mode==='so'&&G.qs.length>=3?bumpStreak():null;if(s)sfx.win();
     overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p><div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
      <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
-  const {t,i}=G,pass=G.hearts>0,nQ=G.qs.length,LY=G.luyen;
+  const {t,i}=G,pass=G.hearts>0,nQ=G.qs.length,LY=G.luyen,PHn=G.ph;
   // Trạm luyện: sao theo chuỗi đúng dài nhất (đúng liền ≥ 80% số câu: 3 sao, ≥ 50%: 2 sao)
-  const st=!pass?0:LY?(G.maxC>=Math.ceil(nQ*.8)?3:G.maxC>=Math.ceil(nQ/2)?2:1):(G.revived?1:G.miss===0?3:G.miss===1?2:1);
+  let st=!pass?0:LY?(G.maxC>=Math.ceil(nQ*.8)?3:G.maxC>=Math.ceil(nQ/2)?2:1):(G.revived?1:G.miss===0?3:G.miss===1?2:1);
+  if(PHn!=null&&pass){const k=key(t,i),r=P.phan||(P.phan={}),o=r[k]&&r[k].d===PHn?r[k]:{d:0,s:[]};o.s=[...o.s.slice(0,PHn),st];o.d=PHn+1;r[k]=o;
+    if(PHn<2){save();syncMine();return phanXong(t,i,PHn,st,tm)}
+    // phần cuối: sao trạm = trung bình sao 3 phần (làm tròn); lượt sau bắt đầu lại từ phần 1
+    st=Math.round(o.s.reduce((a,b)=>a+b,0)/o.s.length)||st;o.d=0}
   const s=passLevel(t,i,pass,st,G.score,sec,!G.htot);
   // Hết bài thì về bản đồ để em tự chọn bài tiếp theo, không có nút nối thẳng sang bài kế (thầy chốt 02/12/2026)
   const L0=lessonOf(t);
   const TR=hasTram(t),ntr=TR&&pass&&i+1<nMan(t)?i+1:-1,chest=TR&&pass?tramChest(t):0;
-  overlay(`${LY?`<div style="width:96px;margin:0 auto">${cherrySVG(st===3?'an-mung':pass?'khen':'co-len')}</div>`:''}<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
+  overlay(`${LY?`<div style="width:96px;margin:0 auto">${cherrySVG(st===3?'an-mung':pass?'khen':'co-len')}</div>`:''}<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)}${PHn!=null?' · Phần 3/3':''} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
    <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
    ${LY?`<div class="stat"><div><b>🔥 ${G.maxC}</b>chuỗi đúng dài nhất</div>${tm}</div>${st<3&&pass?`<p class="tnote">Đúng liền ${Math.ceil(nQ*(st<2?.5:.8))} câu để được ${st+1} sao.</p>`:''}`:`<div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>`}${streakLine(s)}
    ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(L0)||'bài'}!</b> Em qua hết ${nMan(t)} trạm: <b>+${chest} XP</b></p></div>`:''}
@@ -1865,7 +1874,14 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
   if(chest){sfx.win();confetti(160,.3)}
   $('#r4')&&($('#r4').onclick=()=>openTheoryReview(t,'Về kết quả'));
   $('#r5')&&($('#r5').onclick=()=>{closeOvl();startTram(t,ntr)});
-  $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i)});$('#r3').onclick=()=>{closeOvl();journey()}}
+  $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i,PHn!=null&&!pass?PHn:undefined)});$('#r3').onclick=()=>{closeOvl();journey()}}
+// Xong phần 1 hoặc 2 của trạm luyện: thưởng nhỏ, đi tiếp phần sau hoặc nghỉ (lần sau vào trạm là vào phần sau)
+function phanXong(t,i,p,st,tm){sfx.ket(st);confetti(70,.35);
+  overlay(`<div style="width:90px;margin:0 auto">${cherrySVG(st===3?'an-mung':'khen')}</div><h2>Xong phần ${p+1}/3!</h2><p>Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}</p>
+   <div class="phan-cham">${[0,1,2].map(x=>`<i class="${x<=p?'on':''}"></i>`).join('')}</div>
+   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div><div class="stat"><div><b>🔥 ${G.maxC}</b>chuỗi đúng dài nhất</div>${tm}</div>
+   <button class="btn" id="p1">Phần ${p+2} ›</button><button class="btn alt" id="p2">Nghỉ, lát học tiếp</button>`);
+  $('#p1').onclick=()=>{closeOvl();curT=t;startLevel(i,p+1)};$('#p2').onclick=()=>{closeOvl();journey()}}
 $('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Kết quả lượt này sẽ không được lưu.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
   $('#q1').onclick=()=>{closeOvl();$('#sheet').classList.remove('on');clearInterval(TM);
     if(m==='rank'&&G.started){if(G.promo)G.quit=1;rkSubmit();return}
