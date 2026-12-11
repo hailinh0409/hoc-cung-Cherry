@@ -55,7 +55,10 @@ function tcGom(k){const M={ds:[],hh:[]},hk={ds:false,hh:false};let ch=null;
     if(x.hk){hk.ds=hk.hh=true;continue} // dải "Học kì II": ở chủ đề đầu tiên sau mốc của từng mạch
     if(x.ch&&!x.L){const m=tcMach(x.ch);ch={ch:x.ch,hkMoc:hk[m],bai:[]};hk[m]=false;M[m].push(ch);continue}
     if(!ch)continue;if(x.tl)ch.tl=x.tl;else if(x.cc)ch.cc=x.cc;else if(x.L)ch.bai.push(x)}
+  // Hàng "Ôn tập" (Luyện tập chung của khung cũ) xếp cuối chủ đề, sau bài cuối, trước Ôn chủ đề (thầy thấy 11/12 nó chen giữa Bài 2 và Bài 3)
+  for(const k of ['ds','hh'])for(const c of M[k])c.bai=[...c.bai.filter(x=>!tcLT(x)),...c.bai.filter(tcLT)];
   return M}
+const tcLT=x=>!!(x.L&&x.L.lt);
 const tcKey=()=>'ltt-tc:'+(ACC&&ACC.id||'')+':'+curK;
 function tcO(t,i,ts){const j=ts.indexOf(t),b=bestOf(t,i);return b>0?'done':quaOf(t,i)?'weak':(hasTram(t)?tramOpen(ts,j,i):topicOpen(ts,j))?'open':'lock'}
 function trangChu(){const J=$('#journey');
@@ -79,7 +82,7 @@ let TC_CUR=null;
 function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body tc-ds';TC_CUR=null;
   if(!chs.length){el.innerHTML=`<div class="empty dark"><div style="width:110px;margin:0 auto">${owlSVG}</div><p>Khối ${curK} chưa có bài ${X.n}.</p></div>`;return}
   let html='';
-  for(const C of chs){const c=C.ch,has=C.bai.filter(x=>x.t&&hasQ(x.t)),cuoi=C.bai[C.bai.length-1];
+  for(const C of chs){const c=C.ch,has=C.bai.filter(x=>x.t&&hasQ(x.t)),cuoi=C.bai.filter(x=>!tcLT(x)).pop();
     const st=has.reduce((s,x)=>s+topicStars(x.t),0),mx=has.reduce((s,x)=>s+nMan(x.t)*3,0),soTay=C.bai.some(x=>x.t&&hasTheory(x.t));
     html+=`<section class="tc-cd" id="tcc-${c.n}" style="--c:${X.c};--d:${X.d}"><div class="tc-cdh" style="--c:${X.c};--d:${X.d}"><div class="tc-cdt"><small>${C.hkMoc?'<i class="tc-hkm">HK II</i>':''}${X.n} · Chủ đề ${c.n}</small><b>${esc(c.title)}</b></div>`+
       `${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}${soTay?`<button type="button" class="tc-ib" data-sotay="${c.n}" aria-label="Sổ tay ${esc(c.title)}">${bookSVG}</button>`:''}`+
