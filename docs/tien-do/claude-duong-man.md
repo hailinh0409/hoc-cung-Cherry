@@ -8,3 +8,4 @@
 - [ ] Thầy dán k9-b2 mới, chơi thử. Mở cho học sinh: bỏ GV() ở bmtCo (duong-man.js) và manCua (app.js).
 - [x] 11/12 thầy chọn màn kĩ năng 7–8 câu: k9-b2 thêm 31 câu (mỗi màn kĩ năng 7 câu), máy kiểm nhắc 6–8 câu/màn (màn 🏆 3–8).
 - [ ] Còn để sau: quả thưởng cho mỗi màn (hiện chỉ thưởng khi qua trạm).
+- [x] 11/12 thầy chốt sao theo tỉ lệ câu đúng (100% 3, >80% 2, 50–80% 1, <50% qua 0 sao), áp cho mọi trạm luyện, phần, màn nhỏ; phiếu màn có nút Làm lại khi chưa đủ 3 sao (nhánh claude/sao-ti-le).
