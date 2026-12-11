@@ -1,0 +1,55 @@
+# Màn nhỏ và dạng câu cho từng trạm (đề xuất, chờ thầy duyệt)
+
+Thầy giao 11/12/2026: trước khi soạn hàng loạt, đề xuất cho mỗi trạm trong khung (`../khung-tram/kN.md`) các **màn nhỏ** (mỗi màn = một dạng toán, một bước kĩ năng) và **dạng câu** dùng trong màn. Khung trạm giữ nguyên; file này chỉ thêm tầng màn nhỏ.
+
+Đợt 1 (chương mẫu để thầy duyệt cách làm): Toán 6 Chương I, Toán 7 Chương I, Toán 8 Chương I, Toán 9 Chương I (Bài 1, 3; Bài 2 đã làm ở `ngan-hang/tram-luyen/lop9/k9-b2.tex`).
+
+## Luật soạn (gom từ các luật thầy đã chốt, không thêm tiêu chí mới)
+
+- Trạm chỉ gồm câu hỏi, không lý thuyết (09/12). Chuẩn gốc: `../chuan-su-pham.md`; cú pháp: `../tram-luyen.md`.
+- Mỗi câu một bước, **không quá 10 giây**; số nhỏ, đẹp, nhẩm được; lệnh một dòng; 2–3 phương án; xếp tối đa 3 thẻ, nối tối đa 3 cặp (11/12).
+- Mỗi trạm: **2–4 màn kĩ năng × 7–8 câu** (`\mannho`), dễ → khó; app tự thêm ⚡ Trộn nhanh; màn 🏆 (3–8 câu `\muc{3}`) chỉ khi có "giải trọn" nhẩm được (11/12).
+- Câu nhiều bước, lập phương trình từ bài toán thực tế, tìm tham số khó: chuyển sang 🏆 / rương / Thi đấu (10/12).
+- Câu `\muc{3}` chỉ dùng kĩ năng trạm này và trạm trước (10/12).
+- Ưu tiên câu có tham số (đáp án đổi theo số); trạm cần có câu có hình (10/12).
+- Tương tác đa dạng: không quá 2 câu chọn phương án liền nhau; mỗi màn có ít nhất 1 câu kéo thả (01/12, 10/12).
+- Không nhắc SGK; học sinh yếu cũng làm được.
+
+## Khuôn một màn 7 câu (đề xuất)
+
+| Câu | Việc | Dạng hay dùng |
+|---|---|---|
+| 1–2 | Nhận ra / làm mẫu dễ nhất | TN 2 phương án, Đ/S |
+| 3–5 | Làm đúng bước kĩ năng, số đổi | Điền số, Thẻ, Nối |
+| 6 | Bẫy hay gặp | Dòng sai, Nhóm |
+| 7 | Cùng bước, số khó hơn một chút | Điền số, Nhiều ô |
+
+Ít nhất 4/7 câu có tham số (🔢).
+
+## Kí hiệu dạng câu
+
+| Kí hiệu | Môi trường | Dùng cho |
+|---|---|---|
+| TN | `ex` | chọn 2–3 phương án |
+| Đ/S | `extf` | đúng/sai, tối đa 2 ý (câu 4 ý che phương án trên điện thoại) |
+| Số | `exfb` | điền một đáp số |
+| Ô | `exfbs` | điền 2–4 ô số |
+| Nối | `exmatch` | nối 3 cặp |
+| Xếp | `exsx` | xếp 3 bước/3 số |
+| Nhóm | `expl` | kéo thẻ vào 2 nhóm |
+| Thẻ | `exdien` | kéo thẻ vào chỗ trống |
+| Lỗi | `exloi` | chạm dòng sai |
+| LCK | `exld` | luôn / có khi / không bao giờ đúng |
+| Ước | `exuoc` | thanh trượt ước lượng |
+
+🔢 = màn có nhiều câu tham số; 🖼 = màn có câu có hình.
+
+## Cách đọc file khối
+
+```
+#### T1. Tên trạm (giữ nguyên khung)
+- Tên màn | dạng câu | cờ | câu mẫu
+- 🏆 Tên màn giải trọn | dạng | cờ | câu mẫu
+```
+
+Trang xem trên điện thoại: sinh từ các file này bằng `python3 docs/ban-do-tram/man-nho/tao-trang.py > /tmp/man-nho.html`.
