@@ -14,6 +14,7 @@ Thầy giao 11/12/2026: trước khi soạn hàng loạt, đề xuất cho mỗi
 - Ưu tiên câu có tham số (đáp án đổi theo số); trạm cần có câu có hình (10/12).
 - Tương tác đa dạng: không quá 2 câu chọn phương án liền nhau; mỗi màn có ít nhất 1 câu kéo thả (01/12, 10/12).
 - Không nhắc SGK; học sinh yếu cũng làm được.
+- Câu cần hình minh họa (màn 🖼 và mọi câu hình học, đồ thị, biểu đồ, hình khối) vẽ bằng TikZ + tkz-euclide (thầy nhắc 11/12); hình không dùng tham số.
 
 ## Khuôn một màn 7 câu (đề xuất)
 
