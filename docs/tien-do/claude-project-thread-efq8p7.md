@@ -1,6 +1,6 @@
 # Tiến độ: Làm dày kho Thi đấu: sửa câu tham số yếu
 
-- Nhánh: `claude/project-thread-efq8p7` · PR: (điền sau khi mở)
+- Nhánh: `claude/project-thread-efq8p7` · PR: #200
 - Người đang làm: Claude · Cập nhật lần cuối: 11/12/2026
 - Trạng thái: xong, chờ thầy duyệt (chưa gộp)
 
