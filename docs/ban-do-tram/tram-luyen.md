@@ -130,3 +130,13 @@ Máy chạy thử cục bộ: `scripts/d1-seed.mjs` tự nạp `ngan-hang/tram-l
 - **Cherry bạn đồng hành**: không giảng bài. Cherry nói một câu ngắn trên phiếu đúng/sai (khi sai thì kèm lời `\sai`), cổ vũ ở chuỗi 3, 5, 10 và trao thưởng ở màn cuối trạm.
 - **Màn câu hỏi gọn** (thầy chốt 10/12/2026): nền sáng, câu hỏi nằm thẳng trên nền (không có ô bao), chỉ phương án có ô; không có nhãn loại câu ("Trắc nghiệm"…); nút lưu câu chỉ có trên phiếu sau khi chọn đáp án. Làm xong câu là chấm luôn (trừ điền đáp số, nhiều ô số, thanh trượt).
 - **Phông** (thầy chốt lại 10/12/2026): giao diện cả app dùng Nunito cho thân thiện; LM Sans chỉ cho nội dung câu hỏi (đề, phương án, thẻ kéo, lời giải).
+
+## Màn nhỏ (micro learning, thầy chốt 11/12/2026)
+
+Trong trạm luyện, đặt `\mannho{Tên màn}` trước nhóm câu của mỗi màn (3–8 câu, khoảng 1 phút, một bước kĩ năng).
+Màn chỉ gồm câu `\muc{3}` là màn 🏆 (giải trọn). App tự chèn màn ⚡ Trộn nhanh (6 câu lấy lại, ưu tiên câu có tham số)
+trước màn 🏆 đầu tiên. Câu đầu tiên phải nằm sau một `\mannho`. Rương (`\ruong`) không chia màn.
+
+Vào bài là thấy hết trạm (dải tên) và màn nhỏ bên dưới trên một trang (client/duong-man.js). Học sinh không thấy số câu.
+Xong màn: phiếu tổng kết rồi quay ra trang bài. Xong màn cuối: phiếu tổng kết trạm, dải trạm kế thành thẻ vàng.
+Đang thử: chỉ tài khoản giáo viên. Mẫu: ngan-hang/tram-luyen/lop9/k9-b2.tex.
