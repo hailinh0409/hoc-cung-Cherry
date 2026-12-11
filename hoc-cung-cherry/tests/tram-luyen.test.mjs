@@ -93,3 +93,17 @@ test('rương trộn \\ruong: trạm cuối, 6–8 câu, báo lỗi khi đặt s
   assert.match(parseBank('\\chude{x}\n' + tram('Rương', true) + tram('A', false, 5)).errors.map(e => e.msg).join(), /đứng cuối bài/);
   assert.match(parseBank('\\chude{x}\n' + tram('A', false, 5) + tram('R1', true) + tram('R2', true)).errors.map(e => e.msg).join(), /chỉ một/);
 });
+
+// Trạm luyện chia 3 phần ngắn (thầy chốt 11/12/2026)
+import { chiaPhan, PHAN_MIN, PHAN_3 } from '../lib/latex.js';
+test('chia trạm 3 phần: Dễ = mức 1, Vừa = mức 2, Trộn nhanh = mức 3 + câu tham số lấy lại', () => {
+  const q = (muc, params) => ({ muc, ...(params ? { params: ['a = ngaunhien(1, 5)'] } : {}) });
+  const a = Array.from({ length: 8 }, (_, k) => q(1, k % 2)), b = Array.from({ length: 7 }, () => q(2, 1)), c = [q(3, 1), q(3)];
+  const P = chiaPhan([...a, ...b, ...c]);
+  assert.equal(P[0].length, 8); assert.equal(P[1].length, 7);
+  assert.equal(P[2].length, PHAN_3);
+  assert.ok(c.every(x => P[2].includes(x)));
+  assert.ok(P[2].filter(x => !c.includes(x)).every(x => x.params && (a.includes(x) || b.includes(x))));
+  assert.equal(chiaPhan([...a.slice(0, PHAN_MIN - 1), ...b, ...c]), null); // trạm cũ: một lượt như trước
+  assert.equal(chiaPhan([...a, ...b.slice(0, PHAN_MIN - 1)]), null);
+});
