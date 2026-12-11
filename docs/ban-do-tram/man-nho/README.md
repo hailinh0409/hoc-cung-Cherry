@@ -50,6 +50,7 @@ Thầy giao 11/12/2026: trước khi soạn hàng loạt, đề xuất cho mỗi
 - Thêm trạm k9-b9 T4 "Rút gọn biểu thức chứa căn có biến" (dạng cho A, B có trong hầu hết đề).
 - Dạng tìm x nguyên để P nguyên, bất phương trình chứa căn, bài tối ưu: để Thi đấu / rương.
 - 11/12 đọc thêm 6 đề HK1 Toán 9 2025–2026 trong kho Drive của thầy (`H:\My Drive\5. Tài liệu\THCS\Lớp 9\de-hk1-toan-9`, ~100 đề): Ngô Sĩ Liên, Trưng Vương (HN), Sở Bắc Ninh, Sở Hưng Yên, NTMK (Đà Nẵng), Chu Văn An (HCM). Đề mới có Đ/S 4 ý và trả lời ngắn (Hưng Yên): hợp với rương / Ôn chủ đề.
+- 11/12 đọc thêm 4 đề thi thử vào 10 thầy soạn (Drive: ĐỀ THI THỬ VÀO 10-1, 10-2, 10-3.4; dạng Hà Nội: 8 TN + tự luận) để bổ sung phần HK2 (hàm $y=ax^2$, Viète, thống kê, xác suất, hình khối thực tế). thcs.toanmath.com đề vào 10 năm 2026 phần lớn là ảnh/PDF, chưa đọc được văn bản.
 
 ## Cách đọc file khối
 
