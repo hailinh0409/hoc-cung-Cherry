@@ -1,0 +1,717 @@
+% =====================================================================
+% Toán 9 · k9-b4 · TRẠM LUYỆN MÀN NHỎ: 2 trạm kĩ năng + rương trộn.
+% Mỗi màn kĩ năng có 7 câu. Hai màn giải trọn có 3 câu \muc{3}; app tự thêm Trộn nhanh.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md. Cú pháp: docs/ban-do-tram/tram-luyen.md.
+% Mã bài: k9-b4 · phan: dai-so
+% =====================================================================
+\chude{Phương trình quy về phương trình bậc nhất một ẩn}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải phương trình tích}
+\muctieu{Đưa phương trình về dạng tích bằng $0$ rồi tìm nghiệm từ từng thừa số.}
+\yccd{Giải được phương trình tích có dạng $(a_1x+b_1)\cdot(a_2x+b_2)=0$.}
+\kinang{k9-b4:1}
+
+\mannho{Tích bằng 0}
+\begin{exdien}
+\muc{1}
+Từ $(x-2)(x+3)=0$ suy ra $x-2=0$ hoặc \dien{$x+3=0$}.
+\thenhieu{$x-3=0$}
+\loigiai{Giữ nguyên thừa số $x+3$ khi cho nó bằng $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Từ $x(x-{{a}})=0$ suy ra $x=0$ hoặc phương trình nào?
+\choice{\True $x-{{a}}=0$}{$x+{{a}}=0$ \sai{Giữ nguyên dấu trừ trong thừa số thứ hai.}}
+\loigiai{Một trong hai thừa số $x$, $x-{{a}}$ phải bằng $0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Từ $(x+{{a}})(x-1)=0$ suy ra \dien{$x+{{a}}=0$} hoặc $x-1=0$.
+\thenhieu{$x-{{a}}=0$}
+\loigiai{Thừa số thứ nhất là $x+{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chọn cách tách $(2x-1)(x+4)=0$.
+\choice{\True $2x-1=0$ hoặc $x+4=0$}{$2x-1=0$ và $x+4=0$ \sai{Chỉ cần một thừa số bằng $0$.}}
+\loigiai{Dùng từ “hoặc” vì một thừa số bằng $0$ đã đủ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(2, 5)
+Từ $(2x+1)(x-{{b}})=0$ suy ra $2x+1=0$ hoặc \dien{$x-{{b}}=0$}.
+\thenhieu{$x=-{{b}}$}
+\loigiai{Cho thừa số thứ hai bằng $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Chọn cách tách $({{a}}-x)(2x+1)=0$.
+\choice{\True ${{a}}-x=0$ hoặc $2x+1=0$}{$x+{{a}}=0$ hoặc $2x+1=0$ \sai{Thừa số đầu chứa $-x$, hãy giữ nguyên.}}
+\loigiai{Giữ nguyên từng thừa số rồi cho mỗi thừa số bằng $0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Tách $(1-{{a}}x)(x+{{b}})=0$ thành \dien{$1-{{a}}x=0$} hoặc \dien{$x+{{b}}=0$}.
+\thenhieu{$1+{{a}}x=0$}
+\loigiai{Thừa số đầu có dấu trừ, thừa số sau có dấu cộng.}
+\end{exdien}
+
+\mannho{Nghiệm của từng thừa số}
+\begin{exmatch}
+\muc{1}
+Nối mỗi thừa số của $(x+1)(x-3)=0$ với điểm biểu diễn nghiệm khi cho thừa số đó bằng $0$.
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-1.55,0)--(3.65,0);
+\foreach \x in {-1,0,1,2,3}{\draw (\x,.08)--(\x,-.08);}
+\foreach \x in {-1,1,2,3}{\node[below] at (\x,-.08) {$\x$};}
+\node[below right] at (0,-.08) {$O$};
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDrawPoints[blue,size=5](A,B)
+\tkzLabelPoints[above](A,B)
+\end{tikzpicture}
+\pair{$x+1$}{$A$}
+\pair{$x-3$}{$B$}
+\loigiai{$x=-1$ làm $x+1$ bằng $0$, còn $x=3$ làm $x-3$ bằng $0$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Điền hai nghiệm của $x(x-{{a}})=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{0}
+\oso{$x_2=$}{{{a}}}
+\loigiai{$x=0$ hoặc $x-{{a}}=0$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(2, 5)
+Điền hai nghiệm của $(x-{{a}})(x+{{b}})=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{{{a}}}
+\oso{$x_2=$}{{{-b}}}
+\loigiai{$x={{a}}$ làm thừa số đầu bằng $0$, $x=-{{b}}$ làm thừa số sau bằng $0$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+Điền hai nghiệm của $(x+2)(2x-6)=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{-2}
+\oso{$x_2=$}{3}
+\loigiai{$x+2=0$ cho $x=-2$, còn $2x=6$ cho $x=3$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(1, 4)
+Điền hai nghiệm của $(x-{{a}})(2x+{{2*b}})=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{{{a}}}
+\oso{$x_2=$}{{{-b}}}
+\loigiai{Thừa số thứ hai bằng $0$ khi $2x=-{{2*b}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(1, 3)
+%@ b = ngaunhien(4, 6)
+Điền hai nghiệm của $({{a}}-x)({{b}}-x)=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{{{a}}}
+\oso{$x_2=$}{{{b}}}
+\loigiai{Mỗi hiệu bằng $0$ khi hai số trong hiệu bằng nhau.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(1, 3)
+%@ b = ngaunhien(1, 3)
+Điền hai nghiệm của $(3x-{{3*a}})({{2*b}}+2x)=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{{{a}}}
+\oso{$x_2=$}{{{-b}}}
+\loigiai{Chia $3x={{3*a}}$ cho $3$ và chia $2x=-{{2*b}}$ cho $2$.}
+\end{exfbs}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi giải $x(x-5)=0$.
+\dong{$x=0$ hoặc $x-5=0$.}
+\dongsai{Tập nghiệm chỉ có $5$.}{Còn nghiệm từ thừa số $x$.}
+\loigiai{Cả $0$ và $5$ đều làm tích bằng $0$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai khi giải $x(x+{{a}})=0$.
+\dong{$x=0$ làm tích bằng $0$.}
+\dongsai{Vậy phương trình chỉ có nghiệm $0$.}{Còn phải xét thừa số thứ hai.}
+\loigiai{$x=-{{a}}$ cũng làm tích bằng $0$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai khi giải $(x-{{a}})(x+1)=0$.
+\dong{$x-{{a}}=0$ hoặc $x+1=0$.}
+\dongsai{$x+1=0$ cho $x=1$.}{Chuyển $1$ sang vế phải phải đổi dấu.}
+\dong{$x-{{a}}=0$ cho $x={{a}}$.}
+\loigiai{Nghiệm từ thừa số $x+1$ là $-1$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi giải $(2x-4)(x+1)=0$.
+\dong{$2x-4=0$ hoặc $x+1=0$.}
+\dongsai{$2x-4=0$ cho $x=4$.}{Cần chia hai vế của $2x=4$ cho $2$.}
+\dong{$x+1=0$ cho $x=-1$.}
+\loigiai{$2x=4$ cho $x=2$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai khi giải $(x-1)({{a}}-x)=0$.
+\dongsai{$x-1$ và ${{a}}-x$ phải cùng bằng $0$.}{Một thừa số bằng $0$ đã đủ.}
+\dong{$x=1$ làm thừa số thứ nhất bằng $0$.}
+\dong{$x={{a}}$ làm thừa số thứ hai bằng $0$.}
+\loigiai{Hai nghiệm là $1$ và ${{a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chạm vào dòng sai khi giải $(2x+{{2*a}})(x-1)=0$.
+\dong{$2x+{{2*a}}=0$ hoặc $x-1=0$.}
+\dongsai{$2x+{{2*a}}=0$ cho $x=-{{2*a}}$.}{Sau khi chuyển vế, cần chia cho hệ số của $x$.}
+\dong{$x-1=0$ cho $x=1$.}
+\loigiai{$2x=-{{2*a}}$ cho $x=-{{a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai khi giải $(x-{{a}})(x-{{a}})=0$.
+\dong{Hai thừa số đều là $x-{{a}}$.}
+\dong{$x-{{a}}=0$ cho $x={{a}}$.}
+\dongsai{Phương trình có hai nghiệm phân biệt.}{Cả hai thừa số cho cùng một giá trị của $x$.}
+\loigiai{Phương trình chỉ có một nghiệm là ${{a}}$.}
+\end{exloi}
+
+\mannho{Đặt nhân tử chung}
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Đặt $x$ làm nhân tử chung của $x^2-{{a}}x$.
+\choice{\True $x(x-{{a}})$}{$x(x+{{a}})$ \sai{Dấu trừ giữa hai hạng tử phải được giữ khi đặt $x$ ra ngoài.}}
+\loigiai{Trong ngoặc còn $x-{{a}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Chọn dạng tích của $x^2+4x=0$.
+\choice{\True $x(x+4)=0$}{$x(x-4)=0$ \sai{Hạng tử $4x$ mang dấu cộng.}}
+\loigiai{Đưa $x$ ra ngoài, trong ngoặc còn $x+4$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Đặt $x$ ra ngoài trong $x^2+{{a}}x$ để được $x$ nhân với \dien{$x+{{a}}$}.
+\thenhieu{$x-{{a}}$}
+\loigiai{Đặt $x$ ra ngoài thì ${{a}}x$ còn ${{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chọn dạng tích của ${{a}}x^2-x=0$.
+\choice{\True $x({{a}}x-1)=0$}{$x({{a}}x-x)=0$ \sai{Đưa $x$ ra ngoài thì $-x$ còn $-1$.}}
+\loigiai{$x$ nhân với $-1$ cho $-x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 5)
+Đặt $x$ ra ngoài trong ${{a}}x^2-{{b}}x$ để được $x$ nhân với \dien{${{a}}x-{{b}}$}.
+\thenhieu{${{a}}x-{{b}}x$}
+\loigiai{$x$ đã ở ngoài nên hạng tử thứ hai trong ngoặc chỉ còn $-{{b}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn dạng tích khi đặt $2x$ ra ngoài trong $2x^2+6x=0$.
+\choice{\True $2x(x+3)=0$}{$2x(x+6)=0$ \sai{Cần đưa cả hệ số $2$ ra ngoài.}}
+\loigiai{$2x$ nhân với $3$ cho $6x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 3)
+%@ b = ngaunhien(2, 4)
+Đặt ${{a}}x$ ra ngoài trong ${{a}}x^2-{{a*b}}x$ để được ${{a}}x$ nhân với \dien{$x-{{b}}$}.
+\thenhieu{$x-{{a*b}}$}
+\loigiai{$-{{b}}$ nhân với ${{a}}x$ cho $-{{a*b}}x$.}
+\end{exdien}
+
+\mannho{Nhân tử chung là một ngoặc}
+\begin{ex}
+\muc{2}
+Chọn dạng tích của $(x-2)^2=3(x-2)$.
+\choice{\True $(x-2)(x-5)=0$}{$(x-2)(x+1)=0$ \sai{Chuyển vế phải sang trái thì đổi dấu hạng tử.}}
+\loigiai{Đặt $x-2$ ra ngoài, trong ngoặc còn $x-2-3=x-5$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng làm mất nghiệm khi giải $(x-{{a}})^2=2(x-{{a}})$.
+\dong{Hai vế cùng có nhân tử $x-{{a}}$.}
+\dongsai{Chia ngay hai vế cho $x-{{a}}$.}{Nhân tử này có thể bằng $0$.}
+\loigiai{Chuyển hết sang trái rồi đặt $x-{{a}}$ làm nhân tử chung.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chọn dạng tích của $(x+{{a}})^2=x(x+{{a}})$.
+\choice{\True ${{a}}(x+{{a}})=0$}{$2x(x+{{a}})=0$ \sai{Trong ngoặc phải lấy hiệu $(x+{{a}})-x$.}}
+\loigiai{Đặt $x+{{a}}$ ra ngoài thì phần còn lại là ${{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi giải $(2x-3)^2=3(2x-3)$.
+\dong{$(2x-3)^2-3(2x-3)=0$.}
+\dongsai{$(2x-3)(2x)=0$.}{Đặt $2x-3$ ra ngoài thì phần còn lại là $2x-3-3$.}
+\loigiai{Dạng tích đúng là $(2x-3)(2x-6)=0$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(2, 4)
+Chọn dạng tích của $(x-{{a}})^2={{b}}(x-{{a}})$.
+\choice{\True $(x-{{a}})(x-{{a+b}})=0$}{$(x-{{a}})(x-{{b}})=0$ \sai{Trong thừa số thứ hai vẫn còn số hạng $-{{a}}$.}}
+\loigiai{Thừa số thứ hai là $(x-{{a}})-{{b}}=x-{{a+b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Chạm vào dòng sai khi giải $(x+{{a}})(x-1)=2(x+{{a}})$.
+\dong{$(x+{{a}})(x-1)-2(x+{{a}})=0$.}
+\dongsai{$(x+{{a}})(x+1)=0$.}{Phần trong ngoặc thứ hai là $(x-1)-2$.}
+\loigiai{Dạng tích đúng là $(x+{{a}})(x-3)=0$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Chọn nghiệm dễ bị mất khi chia ngay hai vế của $(2x-{{2*a}})^2=2(2x-{{2*a}})$ cho $2x-{{2*a}}$.
+\choice{\True $x={{a}}$}{$x={{a+1}}$ \sai{Giá trị này làm thừa số chung khác $0$.}}
+\loigiai{Với $x={{a}}$, thừa số chung bằng $0$ và hai vế đều bằng $0$.}
+\end{ex}
+
+\mannho{Phân tích rồi giải}
+\begin{exfbs}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+Giải $x^2-{{a}}x=0$, điền nghiệm bé rồi đến nghiệm lớn.
+\oso{$x_1=$}{0}
+\oso{$x_2=$}{{{a}}}
+\loigiai{$x(x-{{a}})=0$ nên $x=0$ hoặc $x={{a}}$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Giải $2x^2+{{2*a}}x=0$, điền nghiệm bé rồi đến nghiệm lớn.
+\oso{$x_1=$}{{{-a}}}
+\oso{$x_2=$}{0}
+\loigiai{$2x(x+{{a}})=0$ nên $x=-{{a}}$ hoặc $x=0$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 5)
+Giải $(x-{{a}})^2=x-{{a}}$. Nghiệm bé là \dien{${{a}}$}, nghiệm lớn là \dien{${{a+1}}$}.
+\thenhieu{${{a-1}}$}
+\loigiai{Chuyển vế và đặt nhân tử chung được $(x-{{a}})(x-{{a+1}})=0$.}
+\end{exdien}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Giải phương trình chứa ẩn ở mẫu}
+\muctieu{Tìm điều kiện xác định, khử mẫu và đối chiếu nghiệm với điều kiện.}
+\yccd{Giải được phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.}
+\kinang{k9-b4:2}
+
+\mannho{Điều kiện xác định}
+\begin{ex}
+\muc{1}
+Chọn điều kiện xác định của $\frac{1}{x}+\frac{1}{x-2}=3$.
+\choice{\True $x\ne 0$ và $x\ne 2$}{$x\ne 0$ hoặc $x\ne 2$ \sai{Hai mẫu phải cùng khác $0$.}}
+\loigiai{$x$ phải khác cả $0$ lẫn $2$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Chọn điều kiện xác định của $\frac{1}{x+{{a}}}=2$.
+\choice{\True $x\ne -{{a}}$}{$x\ne {{a}}$ \sai{Tìm giá trị làm mẫu $x+{{a}}$ bằng $0$.}}
+\loigiai{Mẫu bằng $0$ tại $x=-{{a}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các giá trị theo điều kiện xác định của $\frac{1}{x-{{a}}}=\frac{1}{x}$.
+\nhom{Thỏa điều kiện}{$-1$ \sai{Thay số này thì cả hai mẫu đều khác $0$.}}
+\nhom{Vi phạm điều kiện}{$0$ \sai{Mẫu ở vế phải bằng $0$.}}{${{a}}$ \sai{Mẫu ở vế trái bằng $0$.}}
+\loigiai{Loại cả $0$ và ${{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Chọn điều kiện xác định của $\frac{x-1}{x+2}=0$.
+\choice{\True $x\ne -2$}{$x\ne 1$ \sai{Tử số được phép bằng $0$.}}
+\loigiai{Chỉ loại giá trị làm mẫu $x+2$ bằng $0$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Xếp các giá trị theo điều kiện xác định của $\frac{1}{2x-{{2*a}}}=1$.
+\nhom{Thỏa điều kiện}{$0$ \sai{Thay vào mẫu được một số âm.}}{${{2*a}}$ \sai{Thay vào mẫu được một số dương.}}
+\nhom{Vi phạm điều kiện}{${{a}}$ \sai{Giá trị này làm mẫu bằng $0$.}}
+\loigiai{$2x-{{2*a}}=0$ khi $x={{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 3)
+%@ b = ngaunhien(2, 5)
+Chọn điều kiện xác định của $\frac{1}{x+{{a}}}=\frac{1}{x-{{b}}}$.
+\choice{\True $x\ne -{{a}}$ và $x\ne {{b}}$}{$x\ne {{a}}$ và $x\ne -{{b}}$ \sai{Thử cho từng mẫu bằng $0$ rồi kiểm tra dấu.}}
+\loigiai{Mẫu trái bằng $0$ tại $-{{a}}$, mẫu phải bằng $0$ tại ${{b}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Xếp các giá trị theo điều kiện xác định của $\frac{1}{x(x+{{a}})}=2$.
+\nhom{Thỏa điều kiện}{${{a}}$ \sai{Cả hai thừa số ở mẫu đều dương.}}
+\nhom{Vi phạm điều kiện}{$0$ \sai{Thừa số $x$ bằng $0$.}}{$-{{a}}$ \sai{Thừa số $x+{{a}}$ bằng $0$.}}
+\loigiai{Mẫu là một tích nên phải loại giá trị làm mỗi thừa số bằng $0$.}
+\end{expl}
+
+\mannho{Mẫu chung, khử mẫu}
+\begin{exdien}
+\muc{1}
+Với $x\ne 1$, khử mẫu của $\frac{x}{x-1}=2$ để được $x=2$ nhân với \dien{$x-1$}.
+\thenhieu{$x+1$}
+\loigiai{Nhân cả hai vế với $x-1$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Với $x\ne 0$, khử mẫu của $\frac{1}{x}={{a}}$ để được $1=$ \dien{${{a}}x$}.
+\thenhieu{${{a}}+x$}
+\loigiai{Nhân vế phải với $x$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Với $x\ne -{{a}}$, khử mẫu của $\frac{3}{x+{{a}}}=1$ để được $3=$ \dien{$x+{{a}}$}.
+\thenhieu{$x-{{a}}$}
+\loigiai{Nhân hai vế với $x+{{a}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Với $x\ne 0$, khử mẫu của $\frac{x+1}{x}=\frac{4}{x}$ để được \dien{$x+1=4$}.
+\thenhieu{$x+1=4x$}
+\loigiai{Hai vế cùng có mẫu $x$, nên sau khi nhân với $x$ chỉ còn hai tử số.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Điền mẫu chung đơn giản nhất của $\frac{1}{x}+\frac{1}{x-{{a}}}=1$. Mẫu chung là \dien{$x(x-{{a}})$}.
+\thenhieu{$x-{{a}}$}
+\loigiai{Mẫu chung phải chứa cả $x$ và $x-{{a}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 4)
+Với $x\ne 0$, khử mẫu của $\frac{x+1}{x}=\frac{{{a}}}{2x}$ để được \dien{$2(x+1)={{a}}$}.
+\thenhieu{$x+1={{a}}$}
+\loigiai{Mẫu chung là $2x$ nên tử số bên trái được nhân thêm $2$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Với $x\ne 0$ và $x\ne {{a}}$, khử mẫu của $\frac{1}{x}=\frac{2}{x-{{a}}}$ để được \dien{$x-{{a}}=2x$}.
+\thenhieu{$x=2(x-{{a}})$}
+\loigiai{Nhân với $x(x-{{a}})$ thì bên trái còn $x-{{a}}$, bên phải còn $2x$.}
+\end{exdien}
+
+\mannho{Nhận hay loại nghiệm}
+\begin{ex}
+\muc{2}
+Biết $x\ne 2$. Chọn điểm biểu diễn giá trị tìm được phải loại.
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-1.55,0)--(3.65,0);
+\foreach \x in {-1,0,1,2,3}{\draw (\x,.08)--(\x,-.08);}
+\foreach \x in {-1,1,2,3}{\node[below] at (\x,-.08) {$\x$};}
+\node[below right] at (0,-.08) {$O$};
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDrawPoints[blue,size=5](A,B)
+\tkzLabelPoints[above](A,B)
+\end{tikzpicture}
+\choice{\True $B$}{$A$ \sai{Đọc hoành độ rồi so với giá trị bị loại trong điều kiện.}}
+\loigiai{Điểm $B$ biểu diễn $2$, vi phạm điều kiện.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Với điều kiện $x\ne {{a}}$, xếp các giá trị tìm được sau khi khử mẫu.
+\nhom{Nhận}{$x=0$ \sai{Giá trị này khác số bị loại.}}{$x=-{{a}}$ \sai{Số âm này khác số dương bị loại.}}
+\nhom{Loại}{$x={{a}}$ \sai{Giá trị này vi phạm điều kiện.}}
+\loigiai{Chỉ loại giá trị ${{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Điều kiện là $x\ne -{{a}}$, sau khi khử mẫu được $x={{a}}$. Có nhận nghiệm này không?
+\choice{\True Có}{Không \sai{Chú ý hai số trái dấu.}}
+\loigiai{Số dương ${{a}}$ khác số âm $-{{a}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Với điều kiện $x\ne 0$ và $x\ne 1$, xếp các giá trị tìm được sau khi khử mẫu.
+\nhom{Nhận}{$x=-1$ \sai{Giá trị này khác cả hai số bị loại.}}
+\nhom{Loại}{$x=0$ \sai{Giá trị này vi phạm điều kiện thứ nhất.}}{$x=1$ \sai{Giá trị này vi phạm điều kiện thứ hai.}}
+\loigiai{Một giá trị phải thỏa đồng thời cả hai điều kiện mới được nhận.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(1, 4)
+Với điều kiện $x\ne 0$ và $x\ne -{{a}}$, xếp các giá trị tìm được sau khi khử mẫu.
+\nhom{Nhận}{$x={{a}}$ \sai{Số dương này thỏa cả hai điều kiện.}}
+\nhom{Loại}{$x=0$ \sai{Giá trị này vi phạm điều kiện thứ nhất.}}{$x=-{{a}}$ \sai{Giá trị này vi phạm điều kiện thứ hai.}}
+\loigiai{Loại $0$ và $-{{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Với điều kiện $x\ne {{a}}$, sau khi khử mẫu chỉ tìm được $x={{a}}$. Chọn kết luận.
+\choice{\True Phương trình vô nghiệm.}{Phương trình có một nghiệm. \sai{Giá trị duy nhất tìm được vi phạm điều kiện xác định.}}
+\loigiai{Loại $x={{a}}$ thì không còn nghiệm.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Với điều kiện $x(x-{{a}})\ne 0$, xếp các giá trị tìm được sau khi khử mẫu.
+\nhom{Nhận}{$x={{a+1}}$ \sai{Cả hai thừa số đều khác $0$.}}
+\nhom{Loại}{$x={{a}}$ \sai{Thừa số thứ hai bằng $0$.}}{$x=0$ \sai{Thừa số thứ nhất bằng $0$.}}
+\loigiai{Loại $0$ và ${{a}}$ vì chúng làm tích bằng $0$.}
+\end{expl}
+
+\mannho{Xếp các bước}
+\begin{exsx}
+\muc{2}
+Xếp ba bước đầu khi giải phương trình chứa ẩn ở mẫu.
+\buoc{Tìm điều kiện xác định}
+\buoc{Quy đồng và khử mẫu}
+\buoc{Giải phương trình vừa thu được}
+\loigiai{Đặt điều kiện trước khi khử mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Xếp ba việc cuối khi giải phương trình chứa ẩn ở mẫu.
+\buoc{Tìm các giá trị của ẩn sau khi khử mẫu}
+\buoc{Đối chiếu với điều kiện xác định}
+\buoc{Kết luận nghiệm của phương trình}
+\loigiai{Chỉ dùng giá trị đã qua đối chiếu để kết luận nghiệm.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Xếp ba bước đầu để giải $\frac{1}{x-{{a}}}=1$.
+\buoc{Đặt điều kiện $x\ne {{a}}$}
+\buoc{Khử mẫu được $1=x-{{a}}$}
+\buoc{Tìm được $x={{a+1}}$}
+\loigiai{Điều kiện trước, phương trình đã khử mẫu sau, rồi tìm giá trị của $x$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+Xếp ba việc cuối khi giải $\frac{{{a}}}{x}=1$.
+\buoc{Tìm được $x={{a}}$}
+\buoc{Kiểm tra giá trị này khác $0$}
+\buoc{Kết luận phương trình có nghiệm ${{a}}$}
+\loigiai{Giá trị tìm được thỏa điều kiện $x\ne 0$ nên được nhận.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Xếp ba bước đầu để giải $\frac{x+1}{x}=\frac{3}{2x}$.
+\buoc{Đặt điều kiện $x\ne 0$}
+\buoc{Chọn mẫu chung $2x$}
+\buoc{Khử mẫu được $2(x+1)=3$}
+\loigiai{Có mẫu chung rồi mới nhân cả hai vế để khử mẫu.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Xếp ba việc cuối khi giải $\frac{x-{{a}}}{x-{{a}}}=0$.
+\buoc{Sau khi khử mẫu, tìm được $x={{a}}$}
+\buoc{Đối chiếu và loại vì mẫu bằng $0$}
+\buoc{Kết luận phương trình vô nghiệm}
+\loigiai{Giá trị duy nhất tìm được làm mẫu bằng $0$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Xếp ba bước đầu để giải $\frac{1}{x-{{a}}}=\frac{2}{x}$.
+\buoc{Đặt điều kiện $x\ne {{a}}$ và $x\ne 0$}
+\buoc{Chọn mẫu chung $x(x-{{a}})$}
+\buoc{Khử mẫu được $x=2(x-{{a}})$}
+\loigiai{Điều kiện giúp bảo đảm tích dùng để khử mẫu khác $0$.}
+\end{exsx}
+
+\mannho{Giải trọn}
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(1, 3)
+Giải $\frac{2}{x+{{a}}}=1$.
+\shortans{{{2-a}}}
+\saithuong{{{2+a}}}{Khi chuyển số hạng từ vế này sang vế kia, hãy đổi dấu.}
+\loigiai{$x+{{a}}=2$ cho $x={{2-a}}$, làm mẫu bằng $2$ nên nhận.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Giải $\frac{{{2*a}}}{x}=2$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Sau khi khử mẫu, còn phải chia cho hệ số của $x$.}
+\loigiai{$2x={{2*a}}$ cho $x={{a}}$, thỏa $x\ne 0$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(2, 4)
+Giải $\frac{x}{x-{{a}}}=2$. Nghiệm là \dien{${{2*a}}$}.
+\thenhieu{${{a}}$}{${{-2*a}}$}
+\loigiai{$x=2(x-{{a}})$ cho $x={{2*a}}$, thỏa $x\ne {{a}}$.}
+\end{exdien}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfbs}
+\muc{2}
+\kn{k9-b4:1}
+%@ a = ngaunhien(2, 4)
+Điền hai nghiệm của $(2x-{{2*a}})(x+1)=0$ theo thứ tự các thừa số.
+\oso{$x_1=$}{{{a}}}
+\oso{$x_2=$}{-1}
+\loigiai{$2x-{{2*a}}=0$ cho $x={{a}}$, còn $x+1=0$ cho $x=-1$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b4:2}
+%@ a = ngaunhien(2, 5)
+Chọn điều kiện của $\frac{x}{x-{{a}}}=\frac{1}{x+1}$.
+\choice{\True $x\ne {{a}}$ và $x\ne -1$}{$x\ne {{a}}$ hoặc $x\ne -1$ \sai{Cả hai mẫu phải cùng khác $0$.}}
+\loigiai{Loại giá trị làm từng mẫu bằng $0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b4:1}
+%@ a = ngaunhien(2, 5)
+Một số nhân với số bé hơn nó ${{a}}$ đơn vị được $0$. Với số đó là $x$, điền phương trình.
+\dien{$x(x-{{a}})=0$}
+\thenhieu{$x(x+{{a}})=0$}
+\loigiai{Số bé hơn $x$ là $x-{{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b4:2}
+%@ a = ngaunhien(2, 5)
+Có $x$ hộp, bỏ trống một hộp, chia đều ${{2*a}}$ bánh vào số hộp còn lại. Tìm $x$ từ $\frac{{{2*a}}}{x-1}=2$.
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Đó là số hộp đựng bánh. Tính cả hộp bỏ trống.}
+\loigiai{$x-1={{a}}$ nên có tất cả ${{a+1}}$ hộp, thỏa $x>1$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b4:1}
+%@ a = ngaunhien(2, 5)
+Tìm $m$ để $x={{a}}$ là nghiệm của $(x-m)(x+1)=0$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Thừa số thứ nhất có dấu trừ trước $m$.}
+\loigiai{Khi $x={{a}}$, thừa số thứ hai khác $0$, nên ${{a}}-m=0$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+\kn{k9-b4:2}
+%@ a = ngaunhien(2, 5)
+Giải $\frac{x-{{a}}}{x-{{a}}}=0$.
+\choice{\True Vô nghiệm.}{$x={{a}}$ \sai{Giá trị này làm mẫu bằng $0$.}}
+\loigiai{Tử số bằng $0$ chỉ khi mẫu cũng bằng $0$, nên không có nghiệm.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+\kn{k9-b4:1}
+%@ a = ngaunhien(2, 4)
+Giải $x^2={{a}}x$, điền nghiệm bé rồi đến nghiệm lớn.
+\oso{$x_1=$}{0}
+\oso{$x_2=$}{{{a}}}
+\loigiai{Chuyển vế được $x(x-{{a}})=0$ nên $x=0$ hoặc $x={{a}}$.}
+\end{exfbs}
+
+\end{tram}

@@ -1,0 +1,694 @@
+% =====================================================================
+% Toán 9 · k9-b5 · TRẠM LUYỆN MÀN NHỎ: 3 trạm kĩ năng + rương trộn.
+% Mỗi màn kĩ năng có 7 câu. Màn Hai bước có 3 câu \muc{3}; app tự thêm Trộn nhanh.
+% Khung màn: docs/ban-do-tram/man-nho/k9.md. Cú pháp: docs/ban-do-tram/tram-luyen.md.
+% Mã bài: k9-b5 · phan: dai-so
+% =====================================================================
+\chude{Bất đẳng thức và tính chất}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Đọc, viết bất đẳng thức, dùng tính chất bắc cầu}
+\muctieu{Đọc và viết dấu bất đẳng thức, so sánh hai số qua một số ở giữa.}
+\yccd{Nhận biết được thứ tự trên tập hợp các số thực. Nhận biết được bất đẳng thức và mô tả được một số tính chất cơ bản của bất đẳng thức (tính chất bắc cầu; liên hệ giữa thứ tự và phép cộng, phép nhân).}
+\kinang{k9-b5:1}
+
+\mannho{Lời ↔ kí hiệu}
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách đọc với bất đẳng thức.
+\pair{$x$ nhỏ hơn $3$}{$x<3$}
+\pair{$x$ lớn hơn $3$}{$x>3$}
+\pair{$x$ nhỏ hơn hoặc bằng $3$}{$x\le 3$}
+\loigiai{Dấu $\le$ nhận cả trường hợp bằng nhau.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Nối mỗi cách đọc với bất đẳng thức.
+\pair{$x$ lớn hơn ${{n}}$}{$x>{{n}}$}
+\pair{$x$ lớn hơn hoặc bằng ${{n}}$}{$x\ge {{n}}$}
+\pair{$x$ nhỏ hơn ${{n}}$}{$x<{{n}}$}
+\loigiai{Lớn hơn hoặc bằng dùng dấu $\ge$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Nối mỗi cách đọc với bất đẳng thức.
+\pair{$x$ không lớn hơn ${{n}}$}{$x\le {{n}}$}
+\pair{$x$ không nhỏ hơn ${{n}}$}{$x\ge {{n}}$}
+\pair{$x$ nhỏ hơn ${{n}}$}{$x<{{n}}$}
+\loigiai{Không lớn hơn nghĩa là nhỏ hơn hoặc bằng. Không nhỏ hơn nghĩa là lớn hơn hoặc bằng.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Nối mỗi điều kiện về số bạn $x$ với bất đẳng thức.
+\pair{Có ít nhất ${{n}}$}{$x\ge {{n}}$}
+\pair{Có nhiều nhất ${{n}}$}{$x\le {{n}}$}
+\pair{Có hơn ${{n}}$}{$x>{{n}}$}
+\loigiai{Ít nhất đặt mốc dưới, nhiều nhất đặt mốc trên. Cả hai đều nhận giá trị ở mốc.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ n = ngaunhien(1, 5)
+Nối mỗi điều kiện về nhiệt độ $t$ với bất đẳng thức.
+\pair{Dưới $-{{n}}^\circ\mathrm{C}$}{$t<-{{n}}$}
+\pair{Trên $-{{n}}^\circ\mathrm{C}$}{$t>-{{n}}$}
+\pair{Không quá $-{{n}}^\circ\mathrm{C}$}{$t\le -{{n}}$}
+\loigiai{Không quá vẫn nhận mức $-{{n}}^\circ\mathrm{C}$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách nói với bất đẳng thức khi viết $x$ ở vế trái.
+\pair{$2$ lớn hơn $x$}{$x<2$}
+\pair{$2$ nhỏ hơn $x$}{$x>2$}
+\pair{$2$ không lớn hơn $x$}{$x\ge 2$}
+\loigiai{Đọc theo thứ tự mới. Chẳng hạn $2>x$ viết thành $x<2$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Nối mỗi cách nói với bất đẳng thức khi viết $x$ ở vế trái.
+\pair{$-{{n}}$ không nhỏ hơn $x$}{$x\le -{{n}}$}
+\pair{$-{{n}}$ không lớn hơn $x$}{$x\ge -{{n}}$}
+\pair{$-{{n}}$ lớn hơn $x$}{$x<-{{n}}$}
+\loigiai{Khi đổi chỗ hai vế, dấu quay sang phía kia và vẫn giữ nét bằng nếu có.}
+\end{exmatch}
+
+\mannho{Đúng hay sai}
+\begin{extf}
+\muc{1}
+Đánh dấu đúng hoặc sai.
+\choiceTF{\True $-3\ge -3$}{$-3>-3$ \sai{Hai vế cùng bằng $-3$.}}
+\loigiai{Hai vế bằng nhau thì dấu $\ge$ đúng, dấu $>$ sai.}
+\end{extf}
+
+\begin{extf}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Đánh dấu đúng hoặc sai.
+\choiceTF{$0>{{n}}$ \sai{$0$ nhỏ hơn mọi số dương.}}{\True $0\le {{n}}$}
+\loigiai{$0$ nhỏ hơn ${{n}}$ nên cũng nhỏ hơn hoặc bằng ${{n}}$.}
+\end{extf}
+
+\begin{exdien}
+\muc{1}
+Nhìn trục số rồi kéo thẻ đánh giá $-2<-1$. \dien{Đúng}
+\begin{tikzpicture}[x=.9cm]
+\draw[->] (-2.65,0)--(2.65,0);
+\foreach \x in {-2,-1,1,2} \draw (\x,.08)--(\x,-.08) node[below]{$\x$};
+\draw (0,.08)--(0,-.08);
+\node[below right] at (0,-.08) {$O$};
+\tkzDefPoint(-2,0){A}
+\tkzDefPoint(-1,0){B}
+\tkzDrawPoints[blue,size=4](A,B)
+\end{tikzpicture}
+\thenhieu{Sai}
+\loigiai{$-2$ nằm bên trái $-1$ nên $-2<-1$.}
+\end{exdien}
+
+\begin{extf}
+\muc{2}
+%@ n = ngaunhien(2, 5)
+Đánh dấu đúng hoặc sai.
+\choiceTF{\True $-{{n+1}}<-{{n}}$}{$-{{n+1}}\ge -{{n}}$ \sai{Hai số đều âm. Số có giá trị tuyệt đối lớn hơn thì nhỏ hơn.}}
+\loigiai{$-{{n+1}}$ nhỏ hơn $-{{n}}$ một đơn vị.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Kéo thẻ để đánh giá $-{{n}}\le -{{n+1}}$. \dien{Sai}
+\thenhieu{Đúng}
+\loigiai{$-{{n}}$ lớn hơn $-{{n+1}}$ một đơn vị.}
+\end{exdien}
+
+\begin{extf}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Đánh dấu đúng hoặc sai.
+\choiceTF{$-{{n}}>1$ \sai{Mọi số âm đều nhỏ hơn số dương.}}{\True $-{{n}}\le 1$}
+\loigiai{$-{{n}}$ âm và $1$ dương nên $-{{n}}<1$.}
+\end{extf}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Kéo thẻ để đánh giá $-\frac12\ge -{{n}}$. \dien{Đúng}
+\thenhieu{Sai}
+\loigiai{$-\frac12$ lớn hơn $-1$, còn $-{{n}}$ nhỏ hơn $-1$.}
+\end{exdien}
+
+\mannho{Bắc cầu}
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $a<b$ và $b<{{n}}$. Điền dấu vào $a$ \dien{$<$} ${{n}}$.
+\thenhieu{$>$}{$=$}
+\loigiai{$a<b<{{n}}$ nên $a<{{n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $a>b$ và $b>-{{n}}$. Chọn kết luận.
+\choice{$a<-{{n}}$ \sai{$a$ lớn hơn $b$, còn $b$ đã lớn hơn mốc.}}{\True $a>-{{n}}$}
+\loigiai{$a>b>-{{n}}$ nên $a>-{{n}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $a\le b$ và $b\le {{n}}$. Điền dấu vào $a$ \dien{$\le$} ${{n}}$.
+\thenhieu{$>$}
+\loigiai{$a\le b\le {{n}}$ nên $a\le {{n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Biết $c\ge b$ và $b\ge a$. Chọn kết luận chắc chắn đúng.
+\choice{\True $c\ge a$}{$c>a$ \sai{Cả ba số có thể bằng nhau.}}{$c<a$ \sai{Đọc chuỗi từ số đứng đầu đến số đứng cuối.}}
+\loigiai{$c\ge b\ge a$ nên $c\ge a$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $a<b$ và $b\le -{{n}}$. Điền dấu vào $a$ \dien{$<$} $-{{n}}$.
+\thenhieu{$>$}{$=$}
+\loigiai{$a<b\le -{{n}}$ nên $a<-{{n}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $-{{n}}\ge b$ và $b\ge x$. Điền dấu vào $x$ \dien{$\le$} $-{{n}}$.
+\thenhieu{$>$}
+\loigiai{Viết $x\le b\le -{{n}}$ rồi đọc hai đầu.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $b<{{n}}$ và $a\ge {{n}}$. Chọn kết luận chắc chắn đúng.
+\choice{$a=b$ \sai{$b$ nhỏ hơn mốc, còn $a$ có thể bằng mốc hoặc lớn hơn.}}{$a<b$ \sai{Hãy so sánh hai số với mốc đã cho.}}{\True $a>b$}
+\loigiai{$b<{{n}}\le a$ nên $a>b$.}
+\end{ex}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Cộng cùng một số vào hai vế}
+\muctieu{Giữ chiều bất đẳng thức khi cộng hoặc trừ cùng một số ở hai vế.}
+\yccd{Nhận biết được thứ tự trên tập hợp các số thực. Nhận biết được bất đẳng thức và mô tả được một số tính chất cơ bản của bất đẳng thức (tính chất bắc cầu; liên hệ giữa thứ tự và phép cộng, phép nhân).}
+\kinang{k9-b5:2}
+
+\mannho{Giữ chiều}
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a<b$. Điền dấu vào $a+{{n}}$ \dien{$<$} $b+{{n}}$.
+\thenhieu{$>$}
+\loigiai{Cộng ${{n}}$ vào cả hai vế thì dấu $<$ giữ nguyên.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Biết $x>y$. Điền dấu vào $x+1$ \dien{$>$} $y+1$.
+\thenhieu{$<$}
+\loigiai{Cộng $1$ vào cả hai vế thì dấu $>$ giữ nguyên.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a>b$. Điền dấu vào $a-{{n}}$ \dien{$>$} $b-{{n}}$.
+\thenhieu{$<$}{$=$}
+\loigiai{Trừ ${{n}}$ ở hai vế thì dấu $>$ giữ nguyên.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(1, 5)
+Biết $a\le b$. Điền dấu vào $a+{{n}}$ \dien{$\le$} $b+{{n}}$.
+\thenhieu{$>$}
+\loigiai{Cộng cùng một số vào hai vế giữ nguyên cả chiều lẫn nét bằng.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(1, 5)
+Biết $x\ge y$. Điền dấu vào $x-{{n}}$ \dien{$\ge$} $y-{{n}}$.
+\thenhieu{$<$}
+\loigiai{Trừ cùng một số ở hai vế thì vẫn dùng dấu $\ge$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 5)
+Biết $x<{{n}}$. Chọn vế phải sau khi cộng $2$ vào hai vế. $x+2<$ \dien{${{n+2}}$}.
+\thenhieu{${{n}}$}{${{n-2}}$}
+\loigiai{Vế phải cũng tăng $2$ nên bằng ${{n+2}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 5)
+Biết $y>-{{n}}$. Chọn vế phải sau khi trừ $1$ ở hai vế. $y-1>$ \dien{$-{{n+1}}$}.
+\thenhieu{$-{{n}}$}{$-{{n-1}}$}
+\loigiai{Vế phải là $-{{n}}-1=-{{n+1}}$.}
+\end{exdien}
+
+\mannho{So sánh nhờ cộng}
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a>b$. So sánh $a-{{n}}$ và $b-{{n}}$.
+\choice{\True $a-{{n}}>b-{{n}}$}{$a-{{n}}<b-{{n}}$ \sai{Trừ cùng một số ở hai vế thì thứ tự giữ nguyên.}}
+\loigiai{Trừ ${{n}}$ ở cả hai vế của $a>b$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $x<y$. Chọn bất đẳng thức sau khi cộng ${{n}}$ vào hai vế.
+\choice{$x+{{n}}>y+{{n}}$ \sai{Cộng cùng một số vào hai vế thì giữ nguyên chiều.}}{\True $x+{{n}}<y+{{n}}$}
+\loigiai{Cả hai vế tăng cùng một lượng nên $x+{{n}}$ vẫn nhỏ hơn $y+{{n}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Sau khi dịch sang phải $2$ đơn vị, số tại $A'$ \dien{$<$} số tại $B'$. Điền dấu.
+\begin{tikzpicture}[x=.9cm]
+\draw[->] (-1.65,0)--(3.65,0);
+\foreach \x in {-1,1,2,3} \draw (\x,.08)--(\x,-.08) node[below]{$\x$};
+\draw (0,.08)--(0,-.08);
+\node[below right] at (0,-.08) {$O$};
+\tkzDefPoint(-1,0){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1,0){C}
+\tkzDefPoint(2,0){D}
+\tkzDrawPoints[size=4](A,B,C,D)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[above](C){$A'$}
+\tkzLabelPoint[above](D){$B'$}
+\end{tikzpicture}
+\thenhieu{$>$}
+\loigiai{Số tại $A'$ là $1$, số tại $B'$ là $2$. Thứ tự giữ nguyên.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $x\le -{{n}}$. Chọn kết luận sau khi cộng ${{n}}$ vào hai vế.
+\choice{$x+{{n}}<0$ \sai{$x$ có thể bằng $-{{n}}$.}}{\True $x+{{n}}\le 0$}{$x+{{n}}>0$ \sai{Cộng cùng một số vào hai vế giữ nguyên chiều.}}
+\loigiai{$-{{n}}+{{n}}=0$ và dấu $\le$ giữ nguyên.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $x+{{n}}>y+{{n}}$. So sánh $x$ và $y$.
+\choice{$x<y$ \sai{Bớt cùng một số ở cả hai vế giữ nguyên chiều.}}{\True $x>y$}
+\loigiai{Trừ ${{n}}$ ở cả hai vế thì được $x>y$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $a-{{n}}\le b-{{n}}$. Điền dấu vào $a$ \dien{$\le$} $b$.
+\thenhieu{$>$}
+\loigiai{Cộng lại ${{n}}$ ở cả hai vế rồi giữ dấu $\le$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Biết $x\ge y$. Chọn kết luận chắc chắn đúng khi cộng $z$ vào hai vế.
+\choice{$x+z>y+z$ \sai{Nếu $x=y$ thì hai tổng vẫn bằng nhau.}}{\True $x+z\ge y+z$}{$x+z<y+z$ \sai{Cùng cộng $z$ thì chiều bất đẳng thức giữ nguyên.}}
+\loigiai{Cộng cùng $z$ giữ dấu $\ge$ với mọi số $z$.}
+\end{ex}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Chạm vào dòng sai.
+\dong{Giả thiết $a<b$.}
+\dongsai{Trừ ${{n}}$ ở hai vế được $a-{{n}}>b-{{n}}$.}{Trừ cùng một số thì giữ nguyên chiều.}
+\loigiai{Kết quả đúng là $a-{{n}}<b-{{n}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Chạm vào dòng sai khi cộng ${{n}}$ vào hai vế của $x>y$.
+\dong{Vế trái thành $x+{{n}}$.}
+\dong{Vế phải thành $y+{{n}}$.}
+\dongsai{Dấu $>$ đổi thành dấu $<$.}{Cộng cùng một số vào hai vế thì giữ dấu.}
+\loigiai{Kết quả là $x+{{n}}>y+{{n}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào kết luận sai từ $x\le y$.
+\dong{$x+2\le y+2$.}
+\dongsai{$x-1>y-1$.}{Trừ $1$ ở hai vế vẫn giữ dấu $\le$.}
+\dong{$x-3\le y-3$.}
+\loigiai{$x\le y$ cho $x-1\le y-1$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Chạm vào dòng sai khi trừ ${{n}}$ ở hai vế của $a>b$.
+\dongsai{Vế trái thành $a+{{n}}$.}{Đang trừ nên vế trái cũng phải bớt ${{n}}$.}
+\dong{Vế phải thành $b-{{n}}$.}
+\dong{Dấu $>$ giữ nguyên.}
+\loigiai{Kết quả là $a-{{n}}>b-{{n}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Chạm vào kết luận sai từ $a\ge b$.
+\dong{$a-{{n}}\ge b-{{n}}$.}
+\dongsai{$a+{{n}}>b+{{n}}$.}{Nếu $a=b$ thì hai tổng bằng nhau.}
+\dong{$a+1\ge b+1$.}
+\loigiai{Cộng ${{n}}$ vào hai vế thì dấu $\ge$ giữ nguyên.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Chạm vào dòng sai khi cộng $-{{n}}$ vào hai vế của $x<y$.
+\dong{Vế trái thành $x-{{n}}$.}
+\dongsai{Dấu $<$ đổi thành dấu $>$.}{Cộng số âm vẫn là cộng cùng một số vào hai vế.}
+\dong{Vế phải thành $y-{{n}}$.}
+\loigiai{Cộng $-{{n}}$ được $x-{{n}}<y-{{n}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Chạm vào dòng sai khi trừ $-{{n}}$ ở hai vế của $a\le b$.
+\dong{Vế trái thành $a+{{n}}$.}
+\dongsai{Vế phải thành $b-{{n}}$.}{Trừ số âm bằng cộng số đối của nó.}
+\dong{Dấu $\le$ giữ nguyên.}
+\loigiai{Trừ $-{{n}}$ ở hai vế được $a+{{n}}\le b+{{n}}$.}
+\end{exloi}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Nhân hai vế với cùng một số}
+\muctieu{Giữ chiều khi nhân với số dương, đổi chiều khi nhân với số âm.}
+\yccd{Nhận biết được thứ tự trên tập hợp các số thực. Nhận biết được bất đẳng thức và mô tả được một số tính chất cơ bản của bất đẳng thức (tính chất bắc cầu; liên hệ giữa thứ tự và phép cộng, phép nhân).}
+\kinang{k9-b5:3}
+
+\mannho{Số dương giữ chiều}
+\begin{exdien}
+\muc{1}
+Biết $a<b$. Điền dấu vào $2a$ \dien{$<$} $2b$.
+\thenhieu{$>$}
+\loigiai{Nhân với $2>0$ thì giữ dấu $<$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $x>y$. Điền dấu vào ${{n}}x$ \dien{$>$} ${{n}}y$.
+\thenhieu{$<$}{$=$}
+\loigiai{Nhân với số dương ${{n}}$ thì giữ dấu $>$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a\le b$. Điền dấu vào ${{n}}a$ \dien{$\le$} ${{n}}b$.
+\thenhieu{$>$}
+\loigiai{Nhân với số dương giữ nguyên dấu $\le$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a\ge b$. Điền dấu vào ${{n}}a$ \dien{$\ge$} ${{n}}b$.
+\thenhieu{$<$}
+\loigiai{Nhân với số dương giữ nguyên dấu $\ge$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Biết $x<y$. Điền dấu vào $\frac{x}{2}$ \dien{$<$} $\frac{y}{2}$.
+\thenhieu{$>$}{$=$}
+\loigiai{Chia cho $2$ là nhân với $\frac12>0$, nên giữ chiều.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 4)
+Biết $x<{{n}}$. Chọn vế phải khi nhân hai vế với $2$. $2x<$ \dien{${{2*n}}$}.
+\thenhieu{${{n}}$}{${{2*n+1}}$}
+\loigiai{Nhân cả vế phải với $2$ được ${{2*n}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 4)
+Biết $-1<a$. Điền dấu vào $-{{n}}$ \dien{$<$} ${{n}}a$.
+\thenhieu{$>$}
+\loigiai{Nhân hai vế với ${{n}}$ dương, được $-{{n}}<{{n}}a$.}
+\end{exdien}
+
+\mannho{Số âm đổi chiều}
+\begin{exdien}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a<b$. Điền dấu vào $-{{n}}a$ \dien{$>$} $-{{n}}b$.
+\thenhieu{$<$}{$=$}
+\loigiai{Nhân với $-{{n}}<0$ thì dấu $<$ đổi thành $>$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Nhìn trục số rồi điền dấu sau khi nhân $2<3$ với $-1$. $-2$ \dien{$>$} $-3$.
+\begin{tikzpicture}[x=.9cm]
+\draw[->] (-3.65,0)--(3.65,0);
+\foreach \x in {-3,-2,-1,1,2,3} \draw (\x,.08)--(\x,-.08) node[below]{$\x$};
+\draw (0,.08)--(0,-.08);
+\node[below right] at (0,-.08) {$O$};
+\tkzDefPoint(-2,0){A}
+\tkzDefPoint(-3,0){B}
+\tkzDrawPoints[blue,size=4](A,B)
+\end{tikzpicture}
+\thenhieu{$<$}
+\loigiai{$-2$ nằm bên phải $-3$. Nhân với $-1$ làm đổi chiều.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(2, 6)
+Biết $a>b$. So sánh $-{{n}}a$ và $-{{n}}b$.
+\choice{$-{{n}}a>-{{n}}b$ \sai{Nhân với số âm thì đổi chiều.}}{\True $-{{n}}a<-{{n}}b$}
+\loigiai{Dấu $>$ đổi thành $<$ vì nhân với $-{{n}}<0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $x\le y$. Điền dấu vào $-{{n}}x$ \dien{$\ge$} $-{{n}}y$.
+\thenhieu{$<$}
+\loigiai{Đổi chiều và giữ nét bằng, nên $\le$ thành $\ge$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $x\ge 1$. Chọn kết luận chắc chắn đúng sau khi nhân hai vế với $-{{n}}$.
+\choice{$-{{n}}x<-{{n}}$ \sai{$x$ có thể bằng $1$ nên hai vế có thể bằng nhau.}}{\True $-{{n}}x\le -{{n}}$}{$-{{n}}x>-{{n}}$ \sai{Nhân với số âm thì đổi chiều.}}
+\loigiai{Nhân với $-{{n}}<0$ thì $\ge$ đổi thành $\le$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 4)
+Biết $a<-{{n}}$. Chọn vế phải khi nhân hai vế với $-2$. $-2a>$ \dien{${{2*n}}$}.
+\thenhieu{$-{{2*n}}$}{${{n}}$}
+\loigiai{Vế phải là $(-2)\cdot(-{{n}})={{2*n}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Biết $-{{n}}x<-{{n}}y$. Điền dấu vào $x$ \dien{$>$} $y$.
+\thenhieu{$<$}{$=$}
+\loigiai{Chia cả hai vế cho $-{{n}}<0$ thì đổi chiều, được $x>y$.}
+\end{exdien}
+
+\mannho{Giữ hay đổi}
+\begin{expl}
+\muc{2}
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Nhân với $2$ \sai{$2$ dương.}}{Cộng $1$ \sai{Cộng cùng một số vào hai vế thì giữ chiều.}}
+\nhom{Đổi chiều}{Nhân với $-2$ \sai{$-2$ âm.}}
+\loigiai{Nhân số dương và cộng cùng một số giữ chiều. Nhân số âm đổi chiều.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Nhân với ${{n}}$ \sai{${{n}}$ dương.}}
+\nhom{Đổi chiều}{Nhân với $-{{n}}$ \sai{$-{{n}}$ âm.}}{Nhân với $-1$ \sai{$-1$ âm.}}
+\loigiai{Khi nhân hai vế, nhìn dấu của số nhân.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ n = ngaunhien(2, 6)
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Trừ $-{{n}}$ \sai{Trừ cùng một số ở hai vế giữ chiều.}}{Cộng $-{{n}}$ \sai{Cộng cùng một số vào hai vế giữ chiều.}}
+\nhom{Đổi chiều}{Nhân với $-{{n}}$ \sai{$-{{n}}$ là số âm.}}
+\loigiai{Chỉ phép nhân với số âm trong ba thẻ làm đổi chiều.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ n = ngaunhien(2, 5)
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Chia cho ${{n}}$ \sai{Chia cho số dương giữ chiều.}}
+\nhom{Đổi chiều}{Chia cho $-{{n}}$ \sai{Chia cho số âm đổi chiều.}}{Nhân với $-{{n}}$ \sai{Nhân với số âm đổi chiều.}}
+\loigiai{Chia cho một số khác $0$ là nhân với nghịch đảo cùng dấu.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Nhân với $\frac12$ \sai{$\frac12$ dương.}}{Cộng $-2$ \sai{Cộng cùng một số vào hai vế giữ chiều.}}
+\nhom{Đổi chiều}{Nhân với $-\frac12$ \sai{$-\frac12$ âm.}}
+\loigiai{Số âm làm đổi chiều khi dùng để nhân hai vế.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ n = ngaunhien(2, 5)
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Nhân với $\frac{1}{{{n}}}$ \sai{Phân số này dương.}}
+\nhom{Đổi chiều}{Nhân với $1-{{n}}$ \sai{Số bị trừ là $1$, nhỏ hơn số trừ.}}{Chia cho $-{{n}}$ \sai{Số chia âm.}}
+\loigiai{Xét dấu của số nhân hoặc số chia. Số âm làm đổi chiều.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ n = ngaunhien(2, 5)
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Nhân với ${{n}}-1$ \sai{Hiệu này dương.}}{Trừ ${{n}}-1$ \sai{Trừ cùng một số ở hai vế giữ chiều.}}
+\nhom{Đổi chiều}{Nhân với $-1-{{n}}$ \sai{Hiệu này âm.}}
+\loigiai{Nhân với hiệu dương giữ chiều, nhân với hiệu âm đổi chiều.}
+\end{expl}
+
+\mannho{Hai bước}
+\begin{ex}
+\muc{3}
+%@ n = ngaunhien(2, 4)
+Biết $a<b$. So sánh $-{{n}}a+1$ và $-{{n}}b+1$.
+\choice{$-{{n}}a+1<-{{n}}b+1$ \sai{Dấu đổi khi nhân với số âm, rồi giữ khi cộng.}}{\True $-{{n}}a+1>-{{n}}b+1$}
+\loigiai{Nhân với $-{{n}}$ thì đổi chiều. Cộng $1$ giữ chiều mới.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ n = ngaunhien(2, 4)
+Biết $x>y$. Điền dấu vào $-{{n}}x-1$ \dien{$<$} $-{{n}}y-1$.
+\thenhieu{$>$}{$=$}
+\loigiai{Nhân với $-{{n}}$ làm đổi chiều. Trừ $1$ giữ chiều mới.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ n = ngaunhien(2, 4)
+Biết $x\ge y$. Chọn kết luận chắc chắn đúng khi nhân hai vế với ${{n}}$ rồi trừ $2$.
+\choice{\True ${{n}}x-2\ge {{n}}y-2$}{${{n}}x-2<{{n}}y-2$ \sai{Nhân với số dương và trừ cùng một số đều giữ chiều.}}{${{n}}x-2>{{n}}y-2$ \sai{Nếu $x=y$ thì hai biểu thức bằng nhau.}}
+\loigiai{Nhân với ${{n}}$ dương rồi trừ $2$ đều giữ dấu $\ge$.}
+\end{ex}
+
+\end{tram}
+
+% ---------------------------------------------------------------------
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k9-b5:1}
+%@ n = ngaunhien(2, 5)
+Nối mỗi điều kiện về số hộp $h$ với bất đẳng thức.
+\pair{Tối đa ${{n}}$ hộp}{$h\le {{n}}$}
+\pair{Tối thiểu ${{n}}$ hộp}{$h\ge {{n}}$}
+\pair{Ít hơn ${{n}}$ hộp}{$h<{{n}}$}
+\loigiai{Tối đa nhận mốc trên, tối thiểu nhận mốc dưới.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b5:3}
+%@ n = ngaunhien(2, 4)
+Biết $u>v$. Điền dấu vào $-{{n}}u$ \dien{$<$} $-{{n}}v$.
+\thenhieu{$>$}
+\loigiai{Nhân với số âm làm dấu $>$ đổi thành $<$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b5:2}
+%@ n = ngaunhien(2, 5)
+An có $x$ viên bi, Bình có $y$ viên và $x<y$. Mỗi bạn nhận thêm ${{n}}$ viên. Ai có nhiều bi hơn?
+\choice{An \sai{Mỗi bạn nhận thêm cùng số bi nên thứ tự giữ nguyên.}}{\True Bình}
+\loigiai{Cả hai cùng thêm ${{n}}$ viên nên Bình vẫn nhiều bi hơn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b5:1}
+%@ n = ngaunhien(2, 5)
+Biết $a\le -{{n}}$ và $-{{n}}<b$. Điền dấu vào $a$ \dien{$<$} $b$.
+\thenhieu{$>$}{$=$}
+\loigiai{$a\le -{{n}}<b$ nên $a<b$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+\kn{k9-b5:3}
+%@ n = ngaunhien(2, 5)
+Kéo mỗi phép biến đổi vào đúng nhóm.
+\nhom{Giữ chiều}{Nhân với ${{n}}$ \sai{Số nhân dương.}}{Trừ $-{{n}}$ \sai{Trừ cùng một số ở hai vế giữ chiều.}}
+\nhom{Đổi chiều}{Chia cho $-{{n}}$ \sai{Số chia âm.}}
+\loigiai{Chia cho số âm làm đổi chiều. Hai phép còn lại giữ chiều.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b5:2}
+%@ n = ngaunhien(2, 5)
+Biết $x+{{n}}\ge {{n+1}}$. Chọn bất đẳng thức sau khi trừ ${{n}}$ ở hai vế.
+\choice{$x>1$ \sai{Trừ cùng một số vẫn giữ nét bằng.}}{\True $x\ge 1$}{$x<1$ \sai{Trừ cùng một số giữ nguyên chiều.}}
+\loigiai{Trừ ${{n}}$ ở hai vế cho $x\ge 1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+\kn{k9-b5:3}
+%@ n = ngaunhien(2, 4)
+Biết $a<b$ và $(m-{{n}})a>(m-{{n}})b$. Điền dấu vào $m$ \dien{$<$} ${{n}}$.
+\thenhieu{$>$}{$=$}
+\loigiai{Bất đẳng thức đổi chiều nên $m-{{n}}<0$, suy ra $m<{{n}}$.}
+\end{exdien}
+
+\end{tram}
