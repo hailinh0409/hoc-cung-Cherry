@@ -1819,7 +1819,9 @@ function revive(){overlay(`<div style="width:96px;margin:0 auto">${cherrySVG('do
 
 // Ghi kết quả một chặng/trạm (dùng chung cho màn câu hỏi và câu lấy sao trong chat của trạm). Trả về chuỗi ngày học (hoặc null).
 // quiet: không phát âm/pháo giấy ở đây (màn tổng kết trạm của màn theo bước tự phát, client/chat.js showKet)
+const saoTiLe=(ok,n)=>{if(!n)return 0;const r=Math.max(0,ok)/n;return r>=1?3:r>.8?2:r>=.5?1:0};
 function passLevel(t,i,pass,st,score,sec,noHint,quiet){const k=key(t,i);let s=null;
+  if(pass&&!(st>0)&&!(P.best[k]>0)){P.tq=P.tq||{};P.tq[k]=1} // qua với 0 sao (trạm luyện dưới 50%): vẫn mở trạm sau
   const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
   if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
   if(pass){const first=!(P.best[k]>0),ob=P.best[k]||0;if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
@@ -1861,20 +1863,21 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
     overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p><div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
      <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
   const {t,i}=G,pass=G.hearts>0,nQ=G.qs.length,LY=G.luyen,PHn=G.ph;
-  // Trạm luyện: sao theo chuỗi đúng dài nhất (đúng liền ≥ 80% số câu: 3 sao, ≥ 50%: 2 sao)
-  let st=!pass?0:LY?(G.maxC>=Math.ceil(nQ*.8)?3:G.maxC>=Math.ceil(nQ/2)?2:1):(G.revived?1:G.miss===0?3:G.miss===1?2:1);
+  // Trạm luyện, màn nhỏ: sao theo tỉ lệ câu đúng lần đầu (thầy chốt 11/12/2026, màn ngắn nên chặt để em làm lại):
+  // đúng hết 3 sao, trên 80% 2 sao, 50–80% 1 sao, dưới 50% vẫn qua nhưng 0 sao (P.tq). Trước đó: theo chuỗi đúng dài nhất.
+  let st=!pass?0:LY?saoTiLe(nOk,nQ):(G.revived?1:G.miss===0?3:G.miss===1?2:1);
   if(G.man!=null&&window.manKet)return manKet(t,i,pass,st,sec,nOk,nQ); // màn nhỏ: client/duong-man.js
   if(PHn!=null&&pass){const k=key(t,i),r=P.phan||(P.phan={}),o=r[k]&&r[k].d===PHn?r[k]:{d:0,s:[]};o.s=[...o.s.slice(0,PHn),st];o.d=PHn+1;r[k]=o;
     if(PHn<2){save();syncMine();return phanXong(t,i,PHn,st,tm)}
     // phần cuối: sao trạm = trung bình sao 3 phần (làm tròn); lượt sau bắt đầu lại từ phần 1
-    st=Math.round(o.s.reduce((a,b)=>a+b,0)/o.s.length)||st;o.d=0}
+    st=Math.round(o.s.reduce((a,b)=>a+b,0)/o.s.length);o.d=0}
   const s=passLevel(t,i,pass,st,G.score,sec,!G.htot);
   // Hết bài thì về bản đồ để em tự chọn bài tiếp theo, không có nút nối thẳng sang bài kế (thầy chốt 02/12/2026)
   const L0=lessonOf(t);
   const TR=hasTram(t),ntr=TR&&pass&&i+1<nMan(t)?i+1:-1,chest=TR&&pass?tramChest(t):0;
   overlay(`${LY?`<div style="width:96px;margin:0 auto">${cherrySVG(st===3?'an-mung':pass?'khen':'co-len')}</div>`:''}<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)}${PHn!=null?' · Phần 3/3':''} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
    <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
-   ${LY?`<div class="stat"><div><b>🔥 ${G.maxC}</b>chuỗi đúng dài nhất</div>${tm}</div>${st<3&&pass?`<p class="tnote">Đúng liền ${Math.ceil(nQ*(st<2?.5:.8))} câu để được ${st+1} sao.</p>`:''}`:`<div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>`}${streakLine(s)}
+   ${LY?`<div class="stat"><div><b>${nOk}/${nQ}</b>câu đúng</div>${tm}</div>${st<3&&pass?`<p class="tnote">${saoNhac(st,nQ)}</p>`:''}`:`<div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>`}${streakLine(s)}
    ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(L0)||'bài'}!</b> Em qua hết ${nMan(t)} trạm!</p></div>`:''}
    ${ntr>=0?`<button class="btn" id="r5">Trạm ${ntr+1} ›</button>`:''}
    ${!pass||st<3?`<button class="btn ${pass?'alt':''}" id="r2">${TR?'Làm lại trạm này':'Làm lại bài này'}</button>`:''}${!TR&&hasTheory(t)?`<button class="btn alt thbtn" id="r4">${bookSVG} Xem lại lý thuyết</button>`:''}<button class="btn alt" id="r3">Về bản đồ</button>`);
@@ -1883,10 +1886,12 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
   $('#r5')&&($('#r5').onclick=()=>{closeOvl();startTram(t,ntr)});
   $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i,PHn!=null&&!pass?PHn:undefined)});$('#r3').onclick=()=>{closeOvl();journey()}}
 // Xong phần 1 hoặc 2 của trạm luyện: thưởng nhỏ, đi tiếp phần sau hoặc nghỉ (lần sau vào trạm là vào phần sau)
+// Lời nhắc dưới phiếu khi chưa đủ 3 sao (luật tỉ lệ câu đúng)
+const saoNhac=(st,n)=>st>=2?`Đúng hết ${n} câu để được 3 sao.`:st===1?`Đúng hơn 80% số câu để được 2 sao.`:`Đúng từ một nửa số câu để được 1 sao.`;
 function phanXong(t,i,p,st,tm){sfx.ket(st);confetti(70,.35);
   overlay(`<div style="width:90px;margin:0 auto">${cherrySVG(st===3?'an-mung':'khen')}</div><h2>Xong phần ${p+1}/3!</h2><p>Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}</p>
    <div class="phan-cham">${[0,1,2].map(x=>`<i class="${x<=p?'on':''}"></i>`).join('')}</div>
-   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div><div class="stat"><div><b>🔥 ${G.maxC}</b>chuỗi đúng dài nhất</div>${tm}</div>
+   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div><div class="stat"><div><b>${G.qs.length-G.miss}/${G.qs.length}</b>câu đúng</div>${tm}</div>
    <button class="btn" id="p1">Phần ${p+2} ›</button><button class="btn alt" id="p2">Nghỉ, lát học tiếp</button>`);
   $('#p1').onclick=()=>{closeOvl();curT=t;startLevel(i,p+1)};$('#p2').onclick=()=>{closeOvl();journey()}}
 $('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Kết quả lượt này sẽ không được lưu.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
