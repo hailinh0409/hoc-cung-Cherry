@@ -35,12 +35,12 @@ Việc nào sau đây cần tính diện tích?
 \end{ex}
 
 \begin{exfb}
-%@ k = ngaunhien(3, 9)
-Một mảnh bìa hình vuông có diện tích ${{4*k*k}}\ \mathrm{cm}^2$. Cạnh của mảnh bìa dài bao nhiêu xăng-ti-mét?
-\shortans{{{2*k}}}
-\saithuong{{{k*k}}}{Đó là lấy diện tích chia cho $4$, như khi tính cạnh từ chu vi. Cạnh hình vuông là số nhân với chính nó bằng diện tích.}
-\saithuong{{{2*k*k}}}{Diện tích hình vuông là cạnh nhân cạnh, không phải cạnh nhân $2$.}
-\loigiai{Diện tích hình vuông bằng cạnh nhân cạnh. ${{2*k}}\cdot{{2*k}}={{4*k*k}}$ nên cạnh dài ${{2*k}}$ cm.}
+%@ s = ngaunhien(4, 25)
+Một mảnh bìa hình vuông có diện tích ${{s*s}}\ \mathrm{cm}^2$. Cạnh của mảnh bìa dài bao nhiêu xăng-ti-mét?
+\shortans{{{s}}}
+\saithuong{{{s*s/4}}}{Đó là lấy diện tích chia cho $4$, như khi tính cạnh từ chu vi. Cạnh hình vuông là số nhân với chính nó bằng diện tích.}
+\saithuong{{{s*s/2}}}{Diện tích hình vuông là cạnh nhân cạnh, không phải cạnh nhân $2$.}
+\loigiai{Diện tích hình vuông bằng cạnh nhân cạnh. ${{s}}\cdot{{s}}={{s*s}}$ nên cạnh dài ${{s}}$ cm.}
 \end{exfb}
 
 \begin{ex}
@@ -83,7 +83,7 @@ Hình bên gồm một hình vuông cạnh ${{a}}$ cm và một tam giác đều
 \end{exfb}
 
 \begin{ex}
-%@ k = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 15)
 %@ dieukien: k != 4
 Nếu cạnh của một hình vuông tăng lên gấp ${{k}}$ lần thì diện tích của nó tăng lên gấp
 \choice{\True ${{k*k}}$ lần}
@@ -195,13 +195,14 @@ Tam giác đều $ABC$ được chia bởi ba đoạn thẳng nối trung điể
 \begin{extf}
 %@ a = ngaunhien(6, 15)
 %@ d = ngaunhien(1, 4)
-%@ dieukien: a - d >= 3
-Một hình chữ nhật dài ${{a+d}}$ cm, rộng ${{a-d}}$ cm và một hình vuông cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
-\choiceTF{\True Hai hình có chu vi bằng nhau.}
-{Hai hình có diện tích bằng nhau. \sai{Diện tích hình chữ nhật là ${{(a+d)*(a-d)}}\ \mathrm{cm}^2$, hình vuông là ${{a*a}}\ \mathrm{cm}^2$.}}
-{\True Diện tích hình vuông lớn hơn diện tích hình chữ nhật ${{d*d}}\ \mathrm{cm}^2$.}
-{Hình chữ nhật có diện tích lớn hơn vì nó dài hơn. \sai{Hình chữ nhật dài hơn nhưng hẹp hơn; tính ra diện tích của nó nhỏ hơn.}}
-\loigiai{Chu vi hình chữ nhật $2\cdot({{a+d}}+{{a-d}})={{4*a}}$ (cm), bằng chu vi hình vuông $4\cdot{{a}}={{4*a}}$ (cm). Diện tích hình chữ nhật ${{a+d}}\cdot{{a-d}}={{(a+d)*(a-d)}}$, hình vuông ${{a}}\cdot{{a}}={{a*a}}$, hơn kém nhau ${{d*d}}\ \mathrm{cm}^2$.}
+%@ e = ngaunhien(1, 4)
+%@ dieukien: a - e >= 3
+Một hình chữ nhật dài ${{a+d}}$ cm, rộng ${{a-e}}$ cm và một hình vuông cạnh ${{a}}$ cm. Mỗi khẳng định sau đúng hay sai?
+\choiceTF{\Neu{d == e} Hai hình có chu vi bằng nhau. \sai{Chu vi hình chữ nhật là ${{2*(2*a+d-e)}}$ cm, hình vuông là ${{4*a}}$ cm.}}
+{\Neu{(a + d)*(a - e) == a*a} Hai hình có diện tích bằng nhau. \sai{Diện tích hình chữ nhật là ${{(a+d)*(a-e)}}\ \mathrm{cm}^2$, hình vuông là ${{a*a}}\ \mathrm{cm}^2$.}}
+{\Neu{a*a > (a + d)*(a - e)} Diện tích hình vuông lớn hơn diện tích hình chữ nhật. \sai{Diện tích hình chữ nhật là ${{(a+d)*(a-e)}}\ \mathrm{cm}^2$, hình vuông là ${{a*a}}\ \mathrm{cm}^2$.}}
+{\Neu{d > e} Chu vi hình chữ nhật lớn hơn chu vi hình vuông. \sai{Chu vi hình chữ nhật là ${{2*(2*a+d-e)}}$ cm, hình vuông là ${{4*a}}$ cm.}}
+\loigiai{Chu vi hình chữ nhật $2\cdot({{a+d}}+{{a-e}})={{2*(2*a+d-e)}}$ (cm), chu vi hình vuông $4\cdot{{a}}={{4*a}}$ (cm). Diện tích hình chữ nhật ${{a+d}}\cdot{{a-e}}={{(a+d)*(a-e)}}\ (\mathrm{cm}^2)$, hình vuông ${{a}}\cdot{{a}}={{a*a}}\ (\mathrm{cm}^2)$. So sánh từng cặp số để xét các khẳng định.}
 \end{extf}
 
 \man{4}{Vận dụng cao}
