@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-uspf8m`
 - Người đang làm: Claude
-- Trạng thái: đợt 1 (4 chương mẫu) xong, chờ thầy duyệt.
+- Trạng thái: Chương I Toán 6–8 + đủ 10 chương Toán 9 xong, chờ thầy duyệt.
 
 ## Mục tiêu
 Trước khi Claude soạn hàng loạt trạm luyện, đề xuất cho mỗi trạm trong khung (`docs/ban-do-tram/khung-tram/kN.md`) các màn nhỏ (`\mannho`, mỗi màn một dạng toán) và dạng câu dùng trong màn, để thầy duyệt. Chưa soạn câu.
@@ -13,11 +13,12 @@ Trước khi Claude soạn hàng loạt trạm luyện, đề xuất cho mỗi t
 - `tao-trang.py` + `trang.tpl.html`: sinh trang xem trên điện thoại (đã đăng làm artifact cho thầy).
 
 ## Quyết định đã chốt
+- Thầy chọn 11/12: mở rộng Toán 9 trước (đã làm đủ Chương II–X), rồi mới tới khối khác.
 - Dùng khung trạm PR #184 làm gốc, không lập khung mới (coordinator nhắn 11/12).
 
 ## Việc tiếp theo
 1. Sửa theo góp ý của thầy.
-2. Mở rộng cho các chương còn lại theo thứ tự khối thầy chọn (cùng định dạng dòng `- Tên màn | dạng | cờ | câu mẫu`).
+2. Mở rộng các chương còn lại của Toán 6–8 (thầy chưa chọn thứ tự giữa 6, 7, 8) (cùng định dạng dòng `- Tên màn | dạng | cờ | câu mẫu`).
 3. Soạn câu `.tex` theo đề xuất đã duyệt (quy trình: memory quy-trinh-soan-tu-dong).
 
 ## Bắt đầu từ đâu

@@ -47,10 +47,14 @@ def man_html(m, i):
 
 
 def main():
-    khoi, tong = [], {'tram': 0, 'man': 0, 'bai': 0}
+    navs = []
+    khoi, tong = [], {'tram': 0, 'man': 0, 'bai': 0, 'chuong': 0}
     for k in (6, 7, 8, 9):
         for ten_c, bais in doc(k):
-            sec = [f'<section id="k{k}" class="kh"><h2><span class="lop">Toán {k}</span>{e(ten_c)}</h2>']
+            tong['chuong'] += 1
+            so_c = ten_c.split('.')[0].replace('Chương ', '')
+            navs.append((f'k{k}-{tong["chuong"]}', f'Toán {k}' + (f' · {so_c}' if k == 9 else '')))
+            sec = [f'<section id="k{k}-{tong["chuong"]}" class="kh"><h2><span class="lop">Toán {k}</span>{e(ten_c)}</h2>']
             for ten_b, ghi, trams in bais:
                 tong['bai'] += 1
                 note = f'<p class="ghi">{e(ghi.replace("`", ""))}</p>' if ghi else ''
@@ -68,7 +72,8 @@ def main():
             sec.append('</section>')
             khoi.append(''.join(sec))
     tpl = (D / 'trang.tpl.html').read_text()
-    out = tpl.replace('{{NOIDUNG}}', '\n'.join(khoi))
+    nav = ''.join(f'<a href="#{i}">{t}</a>' for i, t in navs)
+    out = tpl.replace('{{NOIDUNG}}', '\n'.join(khoi)).replace('{{NAV}}', nav)
     for key, v in tong.items():
         out = out.replace('{{' + key + '}}', str(v))
     sys.stdout.write(out)
