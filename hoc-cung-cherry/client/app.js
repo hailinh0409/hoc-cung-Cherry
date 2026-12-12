@@ -1544,7 +1544,7 @@ const lessonOf=t=>{const it=mapItems(t.khoi).find(x=>x.t===t||x.t&&x.t.id===t.id
 // Trạm luyện chia 3 phần ngắn (thầy chốt 11/12/2026): Dễ, Vừa, Trộn nhanh; mỗi phần khoảng 2 phút (lib/latex.js chiaPhan).
 // P.phan[key] = {d: số phần đã xong của lượt này, s: sao từng phần}. Phần cuối xong mới tính qua trạm (passLevel).
 // Trạm có \mannho (micro learning, thầy chốt 11/12/2026): chia màn nhỏ (lib/latex.js chiaMan), trang bài ở client/duong-man.js. Đang thử: chỉ giáo viên.
-const manCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.mans&&GV()?chiaMan(tr):null};
+const manCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.mans?chiaMan(tr):null};
 const phanCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.luyen&&!tr.ruong&&!manCua(t,i)?chiaPhan(tr.qs):null};
 const phanTiep=(t,i)=>{const r=P&&P.phan&&P.phan[key(t,i)];return r&&r.d>0&&r.d<3?r.d:0};
 function startLevel(i=0,ph,mn){const t=curT,tr=hasTram(t)?t.trams[i]:null,MN=tr&&mn!=null?manCua(t,i):null,PH=tr&&!MN?phanCua(t,i):null;if(PH&&ph==null)ph=phanTiep(t,i);

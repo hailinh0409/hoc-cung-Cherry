@@ -7,12 +7,13 @@
      phiếu tổng kết màn/trạm có nút "Màn tiếp ›" đi liền sang màn sau, hết bài thì sang bài sau; "Về bài" là nút phụ.
    - Thầy chốt 12/12: GIỮ tên trạm (dải trạm); BỎ tên màn nhỏ: mỗi màn chỉ là ô tròn (số/biểu tượng + sao), bấm ô mới hiện bảng
      giữa màn (tên màn, sao, nút Vào học), bấm ra ngoài thì tắt.
-   Đang thử: chỉ tài khoản giáo viên (bmtCo có GV()); mở cho học sinh thì bỏ GV() ở bmtCo và manCua (client/app.js).
+   Thầy mở cho học sinh 12/12/2026 (trước chỉ giáo viên). Số câu chỉ giáo viên thấy.
    Tiến độ: P.man[key(t,i)] = [{s: sao, c: câu đúng, n: số câu, t: giây, m: chuỗi dài nhất}] theo thứ tự màn.
    Sao màn theo tỉ lệ câu đúng (saoTiLe, client/app.js): 100% 3 sao, trên 80% 2, 50–80% 1, dưới 50% qua với 0 sao; giữ mức cao nhất. */
-const bmtCo=t=>!!(GV()&&t&&hasTram(t)&&t.trams.some(tr=>tr.mans&&tr.mans.length));
+const bmtCo=t=>!!(t&&hasTram(t)&&t.trams.some(tr=>tr.mans&&tr.mans.length));
 const bmtGio=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-const bmtRec=(t,i)=>(P.man&&P.man[key(t,i)])||[];
+// trạm em đã qua theo kiểu cũ (trước khi chia màn, chưa có P.man): coi mọi màn đã xong, giữ số sao cũ
+const bmtRec=(t,i)=>{const a=P.man&&P.man[key(t,i)];if(a)return a;const b=bestOf(t,i),M=b>0&&chiaMan(t.trams[i]);return M?M.map(()=>({s:b})):[]};
 const bmtXong=(a,n)=>n>0&&Array.from({length:n},(_,x)=>!!a[x]).every(Boolean); // màn đã qua (kể cả 0 sao: đúng dưới một nửa)
 const BMT_ICO={tron:'<svg viewBox="0 0 24 24" width="24" height="24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff"/></svg>',
   cup:'<svg viewBox="0 0 64 64" width="28" height="28"><path d="M18 8h28v14a14 14 0 01-28 0z" fill="#ffd23f"/><path d="M18 12H8a10 10 0 0010 12M46 12h10a10 10 0 01-10 12" stroke="#ffd23f" stroke-width="4" fill="none"/><rect x="28" y="36" width="8" height="10" fill="#e0b020"/><rect x="18" y="46" width="28" height="8" rx="3" fill="#c99a08"/></svg>',
