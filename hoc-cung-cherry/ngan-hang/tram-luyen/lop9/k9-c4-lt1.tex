@@ -1,0 +1,836 @@
+% =====================================================================
+% Toán 9 · Chương IV. Hệ thức lượng trong tam giác vuông · Luyện tập chung · Bản nháp
+% Mã bài: k9-c4-lt1 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Tính cạnh và đường cao}
+\muctieu{Dùng tỉ số lượng giác và góc phụ nhau để tính cạnh, kể cả khi cần kẻ đường cao.}
+\yccd{Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30°, 45°, 60°) và của hai góc phụ nhau. Giải thích được một số hệ thức về cạnh và góc trong tam giác vuông (cạnh góc vuông bằng cạnh huyền nhân với sin góc đối hoặc nhân với côsin góc kề; cạnh góc vuông bằng cạnh góc vuông kia nhân với tang góc đối hoặc nhân với côtang góc kề).}
+\kinang{k9-c4-lt1:1}
+
+\mannho{Tìm cạnh từ một tỉ số lượng giác}
+\begin{ex}
+\muc{1}
+Tam giác $FGH$ vuông tại $F$ có $\cos G=q$. Chọn biểu thức tính $GH$ theo $FG$ và $q$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(2.5,0){G}
+\tkzDefPoint(0,1.6){H}
+\tkzDrawPolygon(F,G,H)
+\tkzMarkRightAngle[size=.16](G,F,H)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[above](H)
+\end{tikzpicture}
+\choice{\True $\dfrac{FG}{q}$}{$FG\cdot q$ \sai{Muốn tìm cạnh huyền, lấy cạnh kề chia cho côsin của góc.}}
+\loigiai{$\cos G=\dfrac{FG}{GH}$ nên $GH=\dfrac{FG}{q}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6)
+Tam giác $DEF$ vuông tại $D$ có $DF={{a}}$ và $\sin E=\dfrac{1}{2}$. Tính $EF$. \dien{${{2*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.6,0){E}
+\tkzDefPoint(0,1.5){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.16](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{${{a/2}}$}
+\loigiai{$EF=DF:\sin E=2\cdot DF={{2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 8)
+Tam giác $MNP$ vuông tại $M$ có $MP={{a}}$ và $\tan N=\dfrac{1}{3}$. Tính $MN$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.3,0){N}
+\tkzDefPoint(0,1.1){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.16](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Cạnh cần tìm là cạnh kề, nên chia cạnh đối cho tang.}
+\loigiai{$MN=MP:\tan N=3\cdot MP={{3*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Tam giác $RST$ vuông tại $R$. Nối mỗi cạnh với biểu thức tính cạnh đó theo $RS$ và góc $T$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(2.2,0){S}
+\tkzDefPoint(0,1.7){T}
+\tkzDrawPolygon(R,S,T)
+\tkzMarkRightAngle[size=.16](S,R,T)
+\tkzLabelPoints[below left](R)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\pair{$RT$}{$RS\cdot \cot T$}
+\pair{$ST$}{$RS:\sin T$}
+\loigiai{Đối với góc $T$, $RS$ là cạnh đối, $RT$ là cạnh kề và $ST$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(9, 15)
+Hình chữ nhật $ABCD$ có $AB={{a}}$ và $\cos\widehat{BAC}=\dfrac{3}{5}$. Tính độ dài đường chéo $AC$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(1.8,2.4){C}
+\tkzDefPoint(0,2.4){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\shortans{{{5*a/3}}}
+\saithuong{{{3*a/5}}}{Trong tam giác vuông, đường chéo dài hơn cạnh kề của góc đã cho.}
+\loigiai{$AC=AB:\cos\widehat{BAC}={{a}}:\dfrac{3}{5}={{5*a/3}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10, 14)
+Tam giác $PQR$ vuông tại $P$ có $PQ={{a}}$ và $\cot R=2$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.4,0){Q}
+\tkzDefPoint(0,2.8){R}
+\tkzDrawPolygon(P,Q,R)
+\tkzMarkRightAngle[size=.16](Q,P,R)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoints[below right](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\dong{$\cot R=\dfrac{PR}{PQ}$}
+\dongsai{$PR=PQ:\cot R$}{Tìm tử số bằng mẫu số nhân với giá trị của phân số.}
+\loigiai{$PR=PQ\cdot \cot R=2\cdot {{a}}={{2*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(21, 33)
+Tam giác $UVW$ vuông tại $U$ có $VW={{a}}$ và $\cos V=\dfrac{2}{3}$. Tính $UV$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(2,0){V}
+\tkzDefPoint(0,2.24){W}
+\tkzDrawPolygon(U,V,W)
+\tkzMarkRightAngle[size=.16](V,U,W)
+\tkzLabelPoints[below left](U)
+\tkzLabelPoints[below right](V)
+\tkzLabelPoints[above](W)
+\end{tikzpicture}
+\shortans{{{2*a/3}}}
+\saithuong{{{3*a/2}}}{Cạnh kề bằng cạnh huyền nhân với côsin của góc.}
+\loigiai{$UV=VW\cdot\cos V={{a}}\cdot\dfrac{2}{3}={{2*a/3}}$.}
+\end{exfb}
+
+\mannho{Dùng tỉ số của góc còn lại}
+\begin{ex}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$. Chọn hệ thức tính $BC$ từ $AB$ bằng sin của góc $C$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(0,1.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $BC=AB:\sin C$}{$BC=AB\cdot\sin C$ \sai{Khi tìm cạnh huyền, cần chia cạnh đối cho sin.}}
+\loigiai{$\cos B=\sin C=\dfrac{AB}{BC}$, do đó $BC=AB:\sin C$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(27, 39)
+Tam giác $DEF$ vuông tại $D$ có $DE=8$ và góc $E$ bằng ${{g}}^\circ$. Điền biểu thức tính $DF$ dùng côtang. \dien{$8\cdot\cot {{90-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(2.7,0){E}
+\tkzDefPoint(0,1.8){F}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkRightAngle[size=.16](E,D,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{$8\cdot\cot {{g}}^\circ$}
+\loigiai{$DF=DE\cdot\tan E=DE\cdot\cot F$ với góc $F$ bằng ${{90-g}}^\circ$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Tam giác $MNP$ vuông tại $M$. Nối các biểu thức tính cùng một cạnh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.9,0){N}
+\tkzDefPoint(0,1.4){P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=.16](N,M,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\end{tikzpicture}
+\pair{$NP\cdot\sin P$}{$NP\cdot\cos N$}
+\pair{$MN\cdot\tan N$}{$MN\cdot\cot P$}
+\loigiai{Hai góc $N$ và $P$ phụ nhau. Hai cặp biểu thức lần lượt tính $MN$ và $MP$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8, 10)
+Tam giác $RST$ vuông tại $R$ có $\cos S=\dfrac{4}{5}$ và $RS={{a}}$. Tính $ST$ từ giá trị $\sin T=\cos S$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){R}
+\tkzDefPoint(2.4,0){S}
+\tkzDefPoint(0,1.8){T}
+\tkzDrawPolygon(R,S,T)
+\tkzMarkRightAngle[size=.16](S,R,T)
+\tkzLabelPoints[below left](R)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\shortans{{{5*a/4}}}
+\saithuong{{{4*a/5}}}{Cạnh cần tìm là cạnh huyền, nên chia cạnh đối cho sin.}
+\loigiai{$ST=RS:\sin T={{a}}:\dfrac{4}{5}={{5*a/4}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 21)
+Tam giác $XYZ$ vuông tại $X$ có $XZ={{a}}$ và $\tan Y=\dfrac{3}{2}$. Tính $XY$ từ giá trị $\cot Z=\tan Y$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(1.7,0){Y}
+\tkzDefPoint(0,2.55){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzMarkRightAngle[size=.16](Y,X,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\end{tikzpicture}
+\shortans{{{2*a/3}}}
+\saithuong{{{3*a/2}}}{Đối với góc $Z$, $XY$ là cạnh đối. Lấy cạnh kề chia cho côtang.}
+\loigiai{$XY=XZ:\cot Z={{a}}:\dfrac{3}{2}={{2*a/3}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(33, 41)
+Tam giác $UVW$ vuông tại $U$ có góc $V$ bằng ${{g}}^\circ$. Khi đổi hệ thức tính $UV$ từ côsin sang sin, dòng nào sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(2.6,0){V}
+\tkzDefPoint(0,1.9){W}
+\tkzDrawPolygon(U,V,W)
+\tkzMarkRightAngle[size=.16](V,U,W)
+\tkzLabelPoints[below left](U)
+\tkzLabelPoints[below right](V)
+\tkzLabelPoints[above](W)
+\end{tikzpicture}
+\dong{$UV=VW\cdot\cos {{g}}^\circ$}
+\dongsai{$UV=VW\cdot\sin {{g}}^\circ$}{Khi đổi côsin sang sin, phải lấy góc phụ với góc đã cho.}
+\loigiai{$UV=VW\cdot\sin W=VW\cdot\sin {{90-g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(25, 35)
+Tam giác $FGH$ vuông tại $F$ có $GH={{a}}$ và $\sin G=\dfrac{3}{5}$. Tính $FH$ từ giá trị $\cos H=\sin G$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(2.4,0){G}
+\tkzDefPoint(0,1.8){H}
+\tkzDrawPolygon(F,G,H)
+\tkzMarkRightAngle[size=.16](G,F,H)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[above](H)
+\end{tikzpicture}
+\shortans{{{3*a/5}}}
+\saithuong{{{5*a/3}}}{Cạnh kề bằng cạnh huyền nhân với côsin của góc.}
+\loigiai{$FH=GH\cdot\cos H={{a}}\cdot\dfrac{3}{5}={{3*a/5}}$.}
+\end{exfb}
+
+\mannho{Tính đường cao trong hình phẳng}
+\begin{ex}
+\muc{2}
+Tam giác $ABC$ cân tại $C$, đường cao $CH$. Biết $AB=12$ và góc $A$ bằng $30^\circ$. Chọn biểu thức tính $CH$.
+\begin{tikzpicture}
+\tkzDefPoint(-2.1,0){A}
+\tkzDefPoint(2.1,0){B}
+\tkzDefPoint(0,1.21){C}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment[dashed](C,H)
+\tkzMarkRightAngle[size=.15](A,H,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\choice{\True $6\cdot\tan 30^\circ$}{$12\cdot\tan 30^\circ$ \sai{Đường cao trong tam giác cân chia đôi cạnh đáy.}}
+\loigiai{$AH=AB:2=6$ nên $CH=6\cdot\tan 30^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 7)
+Tam giác $MNP$ cân tại $P$, có đường cao $PH$ và đáy $MN={{2*a}}$. Góc $M$ bằng $45^\circ$. Tính $PH$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.7,0){M}
+\tkzDefPoint(1.7,0){N}
+\tkzDefPoint(0,1.7){P}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawSegment[dashed](P,H)
+\tkzMarkRightAngle[size=.15](M,H,P)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{$MH=MN:2={{a}}$ và $\tan 45^\circ=1$, nên $PH=MH={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 6)
+Hình thang $ABCD$ vuông tại $A$ và $D$, có $AB={{a+5}}, DC=5$ và góc $B$ bằng $45^\circ$. Tính chiều cao $AD$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.9,0){A}
+\tkzDefPoint(1.9,0){B}
+\tkzDefPoint(0.8,1.1){C}
+\tkzDefPoint(0.8,0){H}
+\tkzDefPoint(-1.9,1.1){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment[dashed](C,H)
+\tkzMarkRightAngle[size=.15](A,H,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+5}}}{Cạnh kề của góc ở đáy dưới là phần chênh lệch giữa hai đáy.}
+\loigiai{Hạ $CH$ vuông góc với $AB$. Ta có $BH=AB-DC={{a}}$ nên $AD=CH=BH\cdot\tan 45^\circ={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Tam giác $RST$ cân tại $T$, có đường cao $TH$. Nối mỗi cạnh với biểu thức tính cạnh đó theo $RS$ và góc $S$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.9,0){R}
+\tkzDefPoint(1.9,0){S}
+\tkzDefPoint(0,1.3){T}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(R,S,T)
+\tkzDrawSegment[dashed](T,H)
+\tkzMarkRightAngle[size=.15](R,H,T)
+\tkzLabelPoints[below left](R)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\pair{$TH$}{$\dfrac{RS}{2}\cdot\tan S$}
+\pair{$ST$}{$\dfrac{RS}{2\cdot\cos S}$}
+\loigiai{$SH=\dfrac{RS}{2}$. Trong tam giác vuông $SHT$, $TH=SH\cdot\tan S$ và $ST=SH:\cos S$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(9, 12)
+Tam giác $DEF$ cân tại $F$, có đường cao $FH$. Biết $EF={{5*a/3}}$ và $\sin E=\dfrac{3}{5}$. Tính $FH$.
+\begin{tikzpicture}
+\tkzDefPoint(-2,0){D}
+\tkzDefPoint(2,0){E}
+\tkzDefPoint(0,1.5){F}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment[dashed](F,H)
+\tkzMarkRightAngle[size=.15](D,H,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a/3}}}{$FH$ là cạnh đối của góc $E$ trong tam giác vuông $EHF$.}
+\loigiai{$FH=EF\cdot\sin E={{5*a/3}}\cdot\dfrac{3}{5}={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 10)
+Tam giác đều $XYZ$ cạnh ${{a}}$ có đường cao $ZH$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.35,0){X}
+\tkzDefPoint(1.35,0){Y}
+\tkzDefPoint(0,2.34){Z}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment[dashed](Z,H)
+\tkzMarkRightAngle[size=.15](X,H,Z)
+\tkzLabelPoints[below left](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[above](Z)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\dong{$XH=\dfrac{XY}{2}$}
+\dongsai{$ZH=XH\cdot\cos 60^\circ$}{Đã biết cạnh kề và cần tìm cạnh đối, nên dùng tang.}
+\loigiai{$ZH=XH\cdot\tan 60^\circ={{a/2}}\cdot\sqrt3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7)
+Tam giác $UVW$ vuông tại $W$, có đường cao $WH$ và $UW={{4*a}}$. Biết $\cos V=\dfrac{1}{2}$. Tính $WH$.
+\begin{tikzpicture}
+\tkzDefPoint(-3,0){U}
+\tkzDefPoint(1,0){V}
+\tkzDefPoint(0,1.732){W}
+\tkzDefPoint(0,0){H}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegment[dashed](W,H)
+\tkzMarkRightAngle[size=.16](V,W,U)
+\tkzMarkRightAngle[size=.15](U,H,W)
+\tkzLabelPoints[below left](U)
+\tkzLabelPoints[below right](V)
+\tkzLabelPoints[above](W)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{4*a}}}{Hai góc nhọn phụ nhau. Dùng côsin góc này để tìm sin góc kia.}
+\loigiai{$\sin U=\cos V=\dfrac{1}{2}$ nên $WH=UW\cdot\sin U={{2*a}}$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Đo góc và khoảng cách}
+\muctieu{Dựng tam giác vuông từ góc quan sát, dùng tỉ số lượng giác để tìm góc hoặc độ dài.}
+\yccd{Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay. Giải quyết được một số vấn đề thực tiễn gắn với tỉ số lượng giác của góc nhọn (ví dụ: Tính độ dài đoạn thẳng, độ lớn góc và áp dụng giải tam giác vuông,...).}
+\kinang{k9-c4-lt1:2}
+
+\mannho{Đưa góc quan sát vào tam giác vuông}
+\begin{ex}
+\muc{1}
+Từ ban công $O$ nhìn xuống phao $P$, góc hạ là $32^\circ$. Điểm $H$ cùng độ cao với $O$ và ở ngay trên $P$. Chọn số đo góc $OPH$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.9,0){O}
+\tkzDefPoint(0,-1.81){P}
+\tkzDrawPolygon(H,O,P)
+\tkzMarkRightAngle[size=.16](O,H,P)
+\tkzLabelPoints[above left](H)
+\tkzLabelPoints[above right](O)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\choice{\True $58^\circ$}{$32^\circ$ \sai{Góc ở phao trong hình được đo từ phương thẳng đứng.}}
+\loigiai{Góc hạ là góc $HOP$. Tam giác $HOP$ vuông tại $H$ nên góc $OPH$ bằng $90^\circ-32^\circ=58^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(18, 24)
+Từ đỉnh cột $T$ nhìn xuống dấu sơn $P$ trên sân ngang với góc hạ ${{g}}^\circ$. Gọi $A$ là chân cột. Điền tỉ số lượng giác bằng $AT:AP$. \dien{$\tan {{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){P}
+\tkzDefPoint(0,1.18){T}
+\tkzDrawPolygon(A,P,T)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\thenhieu{$\cot {{g}}^\circ$}
+\loigiai{Góc $APT$ bằng góc hạ vì hai đường ngang song song. Từ góc $APT$, $AT$ là cạnh đối và $AP$ là cạnh kề.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Từ điểm $S$, người quan sát nhìn lên đỉnh cầu $T$ với góc nâng $28^\circ$. Điểm $H$ nằm ngang với $S$ và ngay dưới $T$. Nối mỗi tỉ số lượng giác với tỉ số độ dài.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.8,0){S}
+\tkzDefPoint(0,1.49){T}
+\tkzDrawPolygon(H,S,T)
+\tkzMarkRightAngle[size=.16](S,H,T)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\pair{$\sin 28^\circ$}{$\dfrac{HT}{ST}$}
+\pair{$\cos 28^\circ$}{$\dfrac{HS}{ST}$}
+\loigiai{Đối với góc $HST$, $HT$ là cạnh đối, $HS$ là cạnh kề và $ST$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(26, 34)
+Camera ở $C$ nhìn xuống tay nắm $P$. Đường ngắm $CP$ tạo với phương thẳng đứng $PH$ góc ${{g}}^\circ$, trong đó $H$ cùng độ cao với $C$. Tính góc hạ của camera theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.32,0){C}
+\tkzDefPoint(0,-2.28){P}
+\tkzDrawPolygon(H,C,P)
+\tkzMarkRightAngle[size=.16](C,H,P)
+\tkzLabelPoints[above left](H)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{g}}}{Góc hạ đo từ phương ngang tại camera.}
+\loigiai{Góc hạ là góc $HCP$, phụ với góc $CPH$, nên bằng ${{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 8)
+Từ bậc cửa $O$, góc hạ đến mép sân $S$ là $20^\circ$. Biết đường ngắm $OS$ dài ${{a}}$ mét. Điểm $H$ ở ngay trên $S$ và ngang với $O$. Chọn biểu thức tính $OH$ theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3.1,0){O}
+\tkzDefPoint(0,-1.13){S}
+\tkzDrawPolygon(H,O,S)
+\tkzMarkRightAngle[size=.16](O,H,S)
+\tkzLabelPoints[above left](H)
+\tkzLabelPoints[above right](O)
+\tkzLabelPoints[below](S)
+\end{tikzpicture}
+\choice{\True ${{a}}\cdot\cos 20^\circ$}{${{a}}\cdot\sin 20^\circ$ \sai{Đối với góc hạ, $OH$ là cạnh kề.}}
+\loigiai{$OH=OS\cdot\cos\widehat{HOS}={{a}}\cdot\cos 20^\circ$ (mét).}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(37, 43)
+Từ cửa sổ $O$ nhìn xuống bồn hoa $P$ với góc hạ ${{g}}^\circ$. Chân tường $A$ và $P$ nằm trên sân ngang. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.7,0){P}
+\tkzDefPoint(0,2.3){O}
+\tkzDrawPolygon(A,P,O)
+\tkzMarkRightAngle[size=.16](P,A,O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](O)
+\end{tikzpicture}
+\dong{Góc $APO$ bằng ${{g}}^\circ$.}
+\dongsai{$AP=OP\cdot\sin {{g}}^\circ$.}{$AP$ là cạnh kề của góc $APO$.}
+\loigiai{Góc $APO$ bằng góc hạ do hai đường ngang song song. Vì $AP$ là cạnh kề nên $AP=OP\cdot\cos {{g}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7, 9)
+Từ xuồng $S$ nhìn lên đèn $T$ với góc nâng $35^\circ$. Điểm $H$ ngay dưới $T$, cùng độ cao với $S$. Biết $HT={{a}}$ mét. Điền biểu thức tính $HS$ theo mét. \dien{${{a}}:\tan 35^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.7,0){S}
+\tkzDefPoint(0,1.89){T}
+\tkzDrawPolygon(H,S,T)
+\tkzMarkRightAngle[size=.16](S,H,T)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\thenhieu{${{a}}\cdot\tan 35^\circ$}
+\loigiai{$HT$ là cạnh đối của góc $HST$, nên $HS=HT:\tan 35^\circ$.}
+\end{exdien}
+
+\mannho{Tìm góc từ số đo thực tế}
+\begin{ex}
+\muc{2}
+Dây cáp $BC$ dài $13$ mét, nối chân neo $B$ với điểm $C$ cao $5$ mét so với nền ngang. Chọn tỉ số để tìm góc $B$ bằng chức năng tìm góc khi biết sin.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,1.25){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $\dfrac{5}{13}$}{$\dfrac{13}{5}$ \sai{Tử số của tỉ số sin là độ dài cạnh đối, tức độ chênh cao.}}
+\loigiai{$\sin B=\dfrac{AC}{BC}=\dfrac{5}{13}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ t = chon(0, 1)
+%@ a = 10 + (2)*t
+%@ g = 14 + (3)*t
+%@ h = 90 - g
+Cầu dẫn $BC$ lên bến có độ chênh cao ${{a/10}}$ mét và hình chiếu ngang $AB$ dài $4$ mét. Dùng máy tính, làm tròn góc $B$ đến độ. \dien{${{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,0.83){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{h}}^\circ$}
+\loigiai{$\tan B=\dfrac{AC}{AB}=\dfrac{{{a/10}}}{4}$. Dùng chức năng tìm góc khi biết tang, được góc $B$ xấp xỉ ${{g}}^\circ$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Hai tấm dốc $BC$ và $BE$ có chung mép cao $B$. Chân $C$ cách hình chiếu $H$ của mép cao $5$ mét, chân $E$ cách $H$ $10$ mét, độ chênh cao là $2$ mét. Nối mỗi tấm dốc với góc nghiêng đã làm tròn đến độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.6,0){C}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,.64){B}
+\tkzDrawPolygon(C,E,B)
+\tkzDrawSegment[dashed](B,H)
+\tkzMarkRightAngle[size=.13](E,H,B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\pair{$BC$}{$22^\circ$}
+\pair{$BE$}{$11^\circ$}
+\loigiai{Hai góc có tang lần lượt là $\dfrac{2}{5}$ và $\dfrac{2}{10}$. Dùng máy tính rồi làm tròn đến độ, được $22^\circ$ và $11^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ t = chon(0, 1)
+%@ a = 62 + (5)*t
+%@ g = 38 + (4)*t
+%@ h = 90 - g
+Dây kéo $MN$ dài $10$ mét. Đầu $M$ ở sàn ngang, đầu $N$ cao ${{a/10}}$ mét so với sàn. Dùng máy tính tìm góc nghiêng của dây so với sàn, làm tròn đến độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.6,0){M}
+\tkzDefPoint(0,2.2){N}
+\tkzDrawPolygon(H,M,N)
+\tkzMarkRightAngle[size=.16](M,H,N)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{h}}}{Đã biết độ chênh cao và chiều dài dây, nên dùng sin của góc ở đầu dưới.}
+\loigiai{$\sin M=\dfrac{HN}{MN}=\dfrac{{{a/10}}}{10}$, suy ra góc nghiêng xấp xỉ ${{g}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ t = chon(0, 1)
+%@ a = 39 + (-8)*t
+%@ g = 67 + (5)*t
+%@ h = 90 - g
+Thanh giằng $PQ$ dài $10$ xentimét, hình chiếu $HP$ trên mặt đế dài ${{a/10}}$ xentimét. Dùng máy tính tìm góc giữa thanh và mặt đế, làm tròn đến độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.15,0){P}
+\tkzDefPoint(0,2.8){Q}
+\tkzDrawPolygon(H,P,Q)
+\tkzMarkRightAngle[size=.16](P,H,Q)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{h}}}{Hình chiếu trên mặt đế là cạnh kề. Dùng côsin để tìm góc ở đế.}
+\loigiai{$\cos P=\dfrac{HP}{PQ}=\dfrac{{{a/10}}}{10}$, nên góc ở đế xấp xỉ ${{g}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 7)
+Mái kính $XY$ có hình chiếu ngang $HX$ dài $10$ mét và chênh cao $HY={{a}}$ mét. Chạm vào dòng sai khi tìm góc $X$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3,0){X}
+\tkzDefPoint(0,1.95){Y}
+\tkzDrawPolygon(H,X,Y)
+\tkzMarkRightAngle[size=.16](X,H,Y)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](X)
+\tkzLabelPoints[above](Y)
+\end{tikzpicture}
+\dong{$\cot X=\dfrac{10}{{{a}}}$.}
+\dongsai{Dùng chức năng tìm góc khi biết tang với giá trị $\dfrac{10}{{{a}}}$.}{Giá trị vừa lập là côtang. Phải lấy nghịch đảo trước khi dùng chức năng tìm góc khi biết tang.}
+\loigiai{$\tan X=\dfrac{{{a}}}{10}$. Nhập giá trị này vào chức năng tìm góc khi biết tang.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ t = chon(0, 1)
+%@ a = 8 + (1)*t
+%@ g = 49 + (3)*t
+%@ h = 90 - g
+Thanh chống $ST$ tựa vào mặt đứng $HT$. Chân thanh cách mặt đứng ${{a}}$ xentimét, đầu trên cao $7$ xentimét. Dùng máy tính tìm góc giữa thanh và mặt đứng, làm tròn đến độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.55,0){S}
+\tkzDefPoint(0,2.1){T}
+\tkzDrawPolygon(H,S,T)
+\tkzMarkRightAngle[size=.16](S,H,T)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{h}}}{Góc cần tìm ở đầu trên của thanh. Khoảng cách từ chân thanh đến mặt đứng là cạnh đối.}
+\loigiai{$\tan T=\dfrac{HS}{HT}=\dfrac{{{a}}}{7}$, nên góc ở đầu trên xấp xỉ ${{g}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính chiều cao và khoảng cách}
+\begin{ex}
+\muc{2}
+Bóng của cột cờ $AT$ trên sân ngang là $AP$, dài $7$ mét. Tia nắng $PT$ tạo với mặt sân góc $38^\circ$. Chọn biểu thức tính chiều cao cột theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.9,0){P}
+\tkzDefPoint(0,2.27){T}
+\tkzDrawPolygon(A,P,T)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\choice{\True $7\cdot\tan 38^\circ$}{$7\cdot\sin 38^\circ$ \sai{Bóng cột là cạnh kề trong tam giác vuông.}}
+\loigiai{$AT=AP\cdot\tan\widehat{APT}=7\cdot\tan 38^\circ$ (mét).}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 7)
+Từ bờ $B$ đến bia $C$ bên kia kênh, đường ngắm dài ${{5*a}}$ mét. Đường ngắm tạo với bờ một góc có sin bằng $\dfrac{3}{5}$. Tính bề rộng $AC$ vuông góc với bờ theo mét. \dien{${{3*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}
+\loigiai{Bề rộng $AC$ là cạnh đối, nên $AC=BC\cdot\sin B={{5*a}}\cdot\dfrac{3}{5}={{3*a}}$ (mét).}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Dây cáp $ST$ dài $20$ mét, tạo góc $28^\circ$ với phương ngang $SH$. Nối mỗi khoảng cách với biểu thức tính theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.8,0){S}
+\tkzDefPoint(0,1.49){T}
+\tkzDrawPolygon(H,S,T)
+\tkzMarkRightAngle[size=.16](S,H,T)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](S)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\pair{Khoảng cách ngang $SH$}{$20\cdot\cos 28^\circ$}
+\pair{Chênh lệch độ cao $HT$}{$20\cdot\sin 28^\circ$}
+\loigiai{$SH$ là cạnh kề, $HT$ là cạnh đối của góc $HST$. Cạnh huyền $ST$ là chiều dài dây.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Thanh dốc $BC$ có chân $B$ trên nền, đầu $C$ cao ${{a}}$ mét so với nền. Góc nghiêng của thanh có sin bằng $\dfrac{1}{4}$. Tính chiều dài thanh theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0){B}
+\tkzDefPoint(0,0.8){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.16](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{a/4}}}{Tìm cạnh huyền bằng cách chia độ chênh cao cho sin của góc nghiêng.}
+\loigiai{$BC=AC:\sin B={{a}}:\dfrac{1}{4}={{4*a}}$ (mét).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7)
+Hình chiếu ngang $HP$ của mái hiên $PQ$ dài ${{3*a}}$ đềximét. Góc giữa mái hiên và phương ngang có tang bằng $\dfrac{2}{3}$. Tính độ chênh cao $HQ$ theo đềximét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.7,0){P}
+\tkzDefPoint(0,1.8){Q}
+\tkzDrawPolygon(H,P,Q)
+\tkzMarkRightAngle[size=.16](P,H,Q)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{9*a/2}}}{Độ chênh cao là cạnh đối. Lấy cạnh kề nhân với tang.}
+\loigiai{$HQ=HP\cdot\tan P={{3*a}}\cdot\dfrac{2}{3}={{2*a}}$ (đềximét).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12, 16)
+Từ chòi $T$ cao ${{a}}$ mét so với sân ngang, góc hạ đến mốc $P$ là $25^\circ$. Gọi $A$ là hình chiếu của $T$ trên sân. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0){P}
+\tkzDefPoint(0,1.45){T}
+\tkzDrawPolygon(A,P,T)
+\tkzMarkRightAngle[size=.16](P,A,T)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\dong{Góc $APT$ bằng $25^\circ$.}
+\dongsai{$AP=AT:\cot 25^\circ$.}{Cạnh kề bằng cạnh đối nhân với côtang.}
+\loigiai{$AP=AT\cdot\cot 25^\circ={{a}}\cdot\cot 25^\circ$ (mét).}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6, 7)
+Từ điểm $M$ trên bờ, nhìn tới cọc $N$ cách $M$ ${{5*a}}$ mét. Góc giữa $MN$ và bờ thẳng có côsin bằng $\dfrac{4}{5}$. Tính khoảng cách dọc bờ từ $M$ tới hình chiếu $H$ của cọc theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.8,0){M}
+\tkzDefPoint(0,2.1){N}
+\tkzDrawPolygon(H,M,N)
+\tkzMarkRightAngle[size=.16](M,H,N)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{3*a}}}{Khoảng cách dọc bờ là cạnh kề, nên dùng côsin của góc giữa đường ngắm và bờ.}
+\loigiai{$MH=MN\cdot\cos M={{5*a}}\cdot\dfrac{4}{5}={{4*a}}$ (mét).}
+\end{exfb}
+\end{tram}
