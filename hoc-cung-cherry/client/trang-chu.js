@@ -96,7 +96,8 @@ function tcGom(k){const M={ds:[],hh:[]},hk={ds:false,hh:false};let ch=null;
 const tcLT=x=>!!(x.L&&x.L.lt);
 const tcKey=()=>'ltt-tc:'+(ACC&&ACC.id||'')+':'+curK;
 function tcO(t,i,ts){const j=ts.indexOf(t),b=bestOf(t,i);return b>0?'done':quaOf(t,i)?'weak':(hasTram(t)?tramOpen(ts,j,i):topicOpen(ts,j))?'open':'lock'}
-function trangChu(){const J=$('#journey');
+function trangChu(){const J=$('#journey');if(ACC.teacher)store.set('ltt:k',curK); // mở app lần sau vào thẳng khối này (vaoHoc, client/app.js)
+  
   J.classList.add('tc');show('journey');const oh=$('#tcHop');if(oh)oh.remove();
   setTimeout(()=>{if(!window.__ltOK)loadLT().then(()=>gnavVe()).catch(()=>{});loadCN().catch(()=>{})},1500); // như journey(): tải sẵn Luyện tập, Trang cá nhân
   let B=$('#tchu');if(!B){B=document.createElement('div');B.id='tchu';B.className='tchu';J.insertBefore(B,$('#tmap'))}
