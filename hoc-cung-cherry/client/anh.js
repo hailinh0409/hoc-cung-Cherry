@@ -36,11 +36,10 @@ function anhKhoi(){window.MON_ANH=1;show('anh');
 // 2. Trang chủ Tiếng Anh của khối: danh sách Unit (mở tự do), Unit đang học có "Học tiếp"
 function anhTrang(){const k=window.ANH_K;if(!k||!ANH_U[k])return anhKhoi();window.MON_ANH=1;let s=$('#anhu');
   if(!s){s=document.createElement('section');s.className='scr';s.id='anhu';
-    s.innerHTML='<div class="bmt-top"><button type="button" class="bmt-ve" aria-label="Quay lại">‹</button><div class="bmt-tt"></div></div><div class="scrollv anhu-body" id="anhuBody"></div>';
-    $('#app').insertBefore(s,$('#ovl'));s.querySelector('.bmt-ve').onclick=()=>{sfx.tap();anhKhoi()}}
+    s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv anhu-body" id="anhuBody"></div>';
+    $('#app').insertBefore(s,$('#ovl'))}
   s.style.setProperty('--c',ANH_C.c);s.style.setProperty('--d',ANH_C.d);
   const D=anhDem(k);
-  s.querySelector('.bmt-tt').innerHTML=`<small>Tiếng Anh</small><b>Khối ${k}</b>${GV()?'<em class="bmt-gv">Đang thử · chỉ thầy thấy</em>':''}`;
   // Unit "Học tiếp": Unit đang dở (đã làm ít nhất một bài, chưa xong) đầu tiên; không có thì Unit chưa xong đầu tiên
   const U=ANH_U[k].map((ten,i)=>({n:i+1,ten,t:anhCo(k,i+1),T:anhT(k,i+1)}));
   const dang=t=>t&&!topicDone(t)&&(topicQua(t)>0||!!(P.man&&Object.keys(P.man).some(x=>x.startsWith(t.id+'|'))));
@@ -48,7 +47,7 @@ function anhTrang(){const k=window.ANH_K;if(!k||!ANH_U[k])return anhKhoi();windo
   let html='';
   for(const u of U){
     if(u.n===1||u.n===ANH_HK2){const hk=u.n===1?U.slice(0,ANH_HK2-1):U.slice(ANH_HK2-1),st=hk.reduce((a,x)=>a+(x.t?topicStars(x.t):0),0),mx=hk.reduce((a,x)=>a+(x.t?nMan(x.t)*3:0),0);
-      html+=`<div class="tc-cdh anh-hk"><div class="tc-cdt"><small>Tiếng Anh ${k}</small><b>Học kì ${u.n===1?'I':'II'}</b></div>${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}</div>`}
+      html+=`<div class="tc-cdh anh-hk"><div class="tc-cdt"><small>Tiếng Anh ${k}</small><b>Học kì ${u.n===1?'I':'II'}</b>${GV()&&u.n===1?'<em class="bmt-gv">Đang thử · chỉ thầy thấy</em>':''}</div>${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}</div>`}
     const dau=`<span class="tc-so">${u.n}</span><div class="tc-bt"><small>Unit ${u.n}</small><b>${esc(u.ten)}</b></div>`,t=u.t;
     if(t){const sv=topicStars(t),sao=`<span class="tc-sao${sv?'':' k'}">${star(sv>0)}${sv}/${nMan(t)*3}</span>`,nhap=GV()&&t.status!=='giao'?'<i class="anh-nhap">Nháp</i>':'';
       if(u.n===cur)html+=`<div class="tc-bai cur" data-u="${u.n}" role="button" tabindex="0">${dau}${nhap}${sao}<button type="button" class="btn tc-tiep" data-u="${u.n}">Học tiếp</button></div>`;
