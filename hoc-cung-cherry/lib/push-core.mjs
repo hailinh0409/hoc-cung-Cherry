@@ -1,6 +1,7 @@
 // Thông báo bài tập về máy học sinh (Web Push). Dùng chung cho máy chủ (app/api) và script nhắc bài (scripts/nhac-bai.mjs).
 // Không import 'server-only' ở đây để script chạy được bằng node; chỉ máy chủ và GitHub Actions dùng file này.
 import webpush from 'web-push';
+import { tomTat } from './tom-tat.js';
 
 const MAIL = 'mailto:hailinh0409@users.noreply.github.com';
 export const NHAC_CACH_GIO = 20;      // một máy nhận tối đa 1 lời nhắc trong 20 giờ (lịch chạy mỗi tối)
@@ -49,10 +50,23 @@ export const ngayVN = iso => { const d = vn(iso); return `${p2(d.getUTCDate())}/
 export const gioVN = iso => { const d = vn(iso); return `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`; };
 const hanText = due => due ? `hạn ${gioVN(due)} ngày ${ngayVN(due)}` : 'không có hạn';
 
-// Học sinh đã làm xong bài giao chưa: giống asgStatus trong client/app.js (mỗi bài một chặng, khóa '<slug>|0').
-export function daXong(player, slug) {
-  const k = slug + '|0';
-  return Boolean(player?.pt?.[k]) || Number(player?.best?.[k]) > 0;
+// Học sinh đã làm xong bài giao chưa: giống asgStatus + myPt trong client/app.js.
+// Máy học sinh lưu tiến độ lên máy chủ dạng best['<slug>|<màn>'] = { st: số sao, s: điểm, t: lúc qua } (client/app.js myDoc),
+// không có trường pt riêng. Một màn tính là đã qua khi có t (lúc qua) hoặc st > 0. Vẫn đọc dạng cũ (pt, best là số).
+// need: số màn phải qua = min(số màn thầy chọn khi giao, số màn của bài), như asgStatus.
+export function quaMan(player, k) {
+  if (player?.pt?.[k]) return true;
+  const b = player?.best?.[k];
+  if (b && typeof b === 'object') return Boolean(b.t) || Number(b.st) > 0;
+  return Number(b) > 0;
+}
+export function daXong(player, slug, need = 1) {
+  for (let l = 0; l < Math.max(1, need); l++) if (!quaMan(player, slug + '|' + l)) return false;
+  return true;
+}
+// Số màn của bài (như nMan ở client/app.js): bài có trạm kĩ năng thì mỗi trạm một màn, còn lại 1 màn.
+export function soMan(source) {
+  try { return Math.max(1, tomTat(String(source || '')).tram || 0); } catch { return 1; }
 }
 
 // Bài giao còn trong thời gian nhắc
@@ -88,12 +102,13 @@ export async function baoBaiMoi(db, { khoi, title, due }) {
 // Nhắc học sinh chưa làm xong (chạy mỗi tối bằng GitHub Actions: scripts/nhac-bai.mjs).
 export async function nhacBai(db, now = Date.now()) {
   const [{ data: asg }, { data: subs, error: e1 }] = await Promise.all([
-    db.from('ltt_assignments').select('id,class,due_at,created_at,topic:ltt_topics(slug,title,status)'),
+    db.from('ltt_assignments').select('id,class,levels,due_at,created_at,topic:ltt_topics(slug,title,status,source)'),
     db.from('ltt_push_subs').select('endpoint,account_id,sub,last_nhac'),
   ]);
   if (e1) throw e1;
   const live = (asg || []).filter(a => a.topic && a.topic.status === 'published' && conNhac(a, now))
-    .map(a => ({ khoi: String(a.class), slug: a.topic.slug, title: a.topic.title, due_at: a.due_at }));
+    .map(a => ({ khoi: String(a.class), slug: a.topic.slug, title: a.topic.title, due_at: a.due_at,
+      need: Math.min(Math.max(1, Number(a.levels) || 1), soMan(a.topic.source)) }));
   if (!live.length || !subs?.length) return { hocSinh: 0, sent: 0 };
   const byAcc = new Map();
   for (const s of subs) (byAcc.get(s.account_id) || byAcc.set(s.account_id, []).get(s.account_id)).push(s);
@@ -109,7 +124,7 @@ export async function nhacBai(db, now = Date.now()) {
     const mine = byAcc.get(acc.id) || [];
     const last = Math.max(0, ...mine.map(s => Date.parse(s.last_nhac || 0) || 0));
     if (now - last < NHAC_CACH_GIO * 36e5) continue;
-    const con = live.filter(a => a.khoi === String(acc.khoi) && !daXong(plOf.get(acc.id), a.slug))
+    const con = live.filter(a => a.khoi === String(acc.khoi) && !daXong(plOf.get(acc.id), a.slug, a.need))
       .sort((a, b) => String(a.due_at || '9').localeCompare(String(b.due_at || '9')));
     if (!con.length) continue;
     const r = await sendTo(db, mine, tinNhac(con, now));
