@@ -5,7 +5,7 @@
 // Nhận LaTeX do Gemini/Claude soạn; bỏ dấu ``` và các dòng %%% của file ngân hàng; thiếu \chude thì lấy tên bài SGK.
 const cleanPaste=v=>String(v||'').replace(/\r/g,'').split('\n').filter(l=>!/^\s*```/.test(l)&&!/^\s*%%%/.test(l)).join('\n').trim();
 function pasteNew(L){const k=curK,name=L.lt?lessonName(L):L.title;
-  overlay(`<h2 style="font-size:24px">Dán bài mới</h2><p class="tnote">${esc(lessonName(L))} · Khối ${k}<br>Dán toàn bộ LaTeX của bài (lý thuyết và câu hỏi). Bài mới ở trạng thái <b>Nháp</b>; hình TikZ tự hiện sau khoảng 15 phút.</p>
+  overlay(`<h2 style="font-size:24px">Dán bài mới</h2><p class="tnote">${esc(lessonName(L))} · Khối ${k}<br>Dán toàn bộ LaTeX của bài (lý thuyết và câu hỏi). Bài mới ở trạng thái <b>Nháp</b>; hình TikZ tự hiện sau khoảng 15 phút (muốn nhanh: bấm <b>Dịch hình ngay</b> trong Ngân hàng câu hỏi).</p>
     <textarea class="code" id="pn" spellcheck="false" placeholder="\\chude{${esc(name)}}"></textarea><div id="pnErr"></div>
     <button class="btn" id="pnS">Kiểm tra và tạo bài nháp</button><button class="btn alt" id="pnC">Hủy</button>`);
   $('#pnC').onclick=closeOvl;
@@ -239,7 +239,7 @@ function qedit(t){QE=t.id;t=TOPICS.find(x=>x.id===QE)||t;show('track');$('#trTit
   const E=isDe(t)?{}:eloTab(t.khoi,()=>{if(QE===t.id&&$$('.scr.on')[0]?.id==='track'&&$('#trTitle').textContent==='Sửa câu hỏi')qedit(t)});
   $('#trk').innerHTML=`<div class="tbox"><b>${esc(t.title)}</b><p class="tnote">Bấm <b>Sửa</b> để chỉnh LaTeX của từng câu, có xem trước trước khi lưu. Mức 4 chỉ dùng cho Thi đấu.</p>
      ${t.errors.length?`<div class="err">Chủ đề đang có lỗi:<br>${t.errors.map(esc).join('<br>')}</div>`:''}
-     <div class="tbtns2" style="margin:8px 0 0"><button class="btn sm alt" id="qTh">${t.theory?'Sửa lý thuyết':'+ Thêm lý thuyết'}</button><button class="btn sm alt" id="qAll">Sửa toàn bộ LaTeX</button>${t.prev?'<button class="btn sm alt" id="qUndo">Hoàn tác lần lưu trước</button>':''}</div></div>`+
+     <div class="tbtns2" style="margin:8px 0 0"><button class="btn sm alt" id="qTh">${t.theory?'Sửa lý thuyết':'+ Thêm lý thuyết'}</button><button class="btn sm alt" id="qAll">Sửa toàn bộ LaTeX</button>${t.prev?'<button class="btn sm alt" id="qUndo">Hoàn tác lần lưu trước</button>':''}</div></div>`+(/\\begin\{tikzpicture\}/.test(t.raw||'')?dhBox():'')+
    bs.map((b,i)=>{if(b.man){mn=Number(b.n)||b.lv+1;return `<h2 class="sect">Mức ${esc(b.n)} · ${esc(b.name)}<button class="btn sm" data-add="${b.lv}">+ Thêm câu</button></h2>`}
      const {q,errors}=parseOne(b.raw);let q2=q;try{if(q)q2=instantiate(q)}catch(e){}no++;
      return `<div class="tbox qrow${errors.length?' bad':''}"><div class="hqh"><span class="chip">Câu ${no}</span><span class="chip nhap">${TYPE[b.type]}</span>${q&&q.params?'<span class="chip">có tham số</span>':''}${q&&q.hints?`<span class="chip">${q.hints.length} gợi ý</span>`:''}${q&&!isDe(t)?eloChip(E[q.key],mn||(E[q.key]||[])[3]):''}</div>
@@ -252,6 +252,7 @@ function qedit(t){QE=t.id;t=TOPICS.find(x=>x.id===QE)||t;show('track');$('#trTit
   $$('#trk [data-d]').forEach(b=>b.onclick=()=>{const blk=bs[+b.dataset.d];overlay(`<h2>Xóa câu này?</h2><p>Câu sẽ bị xóa khỏi chủ đề. Thầy có thể bấm "Hoàn tác lần lưu trước" nếu xóa nhầm.</p><button class="btn co" id="dy">Xóa</button><button class="btn alt" id="dn">Thôi</button>`);
     $('#dn').onclick=closeOvl;$('#dy').onclick=()=>saveText(t,t.raw.slice(0,blk.start).replace(/[ \t]*\n?$/,'')+t.raw.slice(blk.end),'Đã xóa câu.')});
   $('#qTh').onclick=()=>{sfx.tap();editTheory(t)};
+  dhGan();
   $('#qAll').onclick=()=>{overlay(`<h2>LaTeX của chủ đề</h2><textarea class="code" id="qa" spellcheck="false">${esc(t.raw)}</textarea><div id="qaErr"></div><button class="btn" id="qaS">Lưu</button><button class="btn alt" id="qaC">Hủy</button>`);
     $('#qaC').onclick=closeOvl;$('#qaS').onclick=()=>{const v=$('#qa').value,P=parseTopic(v);if(P.errors.length){$('#qaErr').innerHTML=`<div class="err">${P.errors.map(esc).join('<br>')}</div>`;return}saveText(t,v,'Đã lưu chủ đề.')}};
   $('#qUndo')&&($('#qUndo').onclick=()=>saveText(t,t.prev,'Đã hoàn tác.'))}
@@ -313,6 +314,47 @@ const eloLech=(r,muc)=>r&&r[1]>=ELO_DU&&muc?mucElo(r[0])-muc:0;
 function eloChip(r,muc){if(!r)return ''; // câu chưa ai làm: không gắn nhãn cho đỡ rối
   if(r[1]<ELO_DU)return '<span class="chip">Elo '+r[0]+' · '+r[1]+' lượt (chưa đủ dữ liệu)</span>';
   const l=eloLech(r,muc);return '<span class="chip">Elo '+r[0]+' · '+r[1]+' lượt · '+r[2]+'% đúng</span>'+(l?'<span class="chip nhap">⚠ Gắn mức '+muc+' nhưng '+(l>0?'khó':'dễ')+' như mức '+mucElo(r[0])+'</span>':'')}
+/* ---------- Nút "Dịch hình ngay" (12/12/2026): chạy ngay workflow GitHub dịch TikZ, khỏi đợi lịch 15 phút ----------
+   Máy chủ: app/api/admin/dich-hinh (khoá GitHub giữ ở máy chủ). Hộp hiện ở Ngân hàng câu hỏi và trang Sửa câu hỏi. */
+const DH={st:null,batDau:0,tm:null,at:0};
+const dhBox=()=>`<div class="tbox" id="dhBox"><b>Hình TikZ</b><p class="tnote" id="dhTxt">Đang xem tình trạng hình…</p><div class="tbtns2" id="dhBtn" style="margin-top:8px"></div></div>`;
+const dhGio=s=>{const d=new Date(s),p=n=>String(n).padStart(2,'0');return isNaN(d)?'':`${p(d.getHours())}:${p(d.getMinutes())} ngày ${d.getDate()}/${d.getMonth()+1}`};
+// Lần chạy là của lần bấm này khi tạo sau lúc bấm (lệch giờ máy cho phép 1 phút)
+const dhCuaMinh=r=>r&&DH.batDau&&Date.parse(r.tao)>=DH.batDau-60000;
+function dhVe(){const T=$('#dhTxt'),B=$('#dhBtn');if(!T||!B)return;const s=DH.st;
+  if(!s){T.textContent='Đang xem tình trạng hình…';B.innerHTML='';return}
+  if(s.loiTai){T.textContent='Chưa xem được tình trạng hình: '+s.loiTai;B.innerHTML='<button class="btn sm alt" id="dhLai">Thử lại</button>';$('#dhLai').onclick=()=>{sfx.tap();dhTai(true)};return}
+  const h=s.hinh,r=s.run,dem=h?(h.chua?`<b>${h.chua} hình chưa dịch</b>`:'Mọi hình đã dịch')+(h.loi?` · ${h.loi} hình dịch lỗi (sửa mã TikZ rồi bấm "Dịch lại hình lỗi")`:''):'';
+  const dang=r&&r.status!=='completed',cho=DH.batDau&&!dhCuaMinh(r);
+  let tt='';
+  if(!s.coKhoa)tt='Máy chủ chưa có khoá GitHub nên chưa bấm dịch ngay được; hình vẫn tự dịch sau khoảng 15 phút.';
+  else if(s.loi)tt='Chưa hỏi được GitHub: '+esc(s.loi);
+  else if(cho)tt='Đã gửi lệnh, đang chờ GitHub nhận việc…';
+  else if(dang)tt=`Đang dịch (bắt đầu ${dhGio(r.tao)}), thường mất 2–5 phút.`;
+  else if(r)tt=`Lần dịch gần nhất: ${dhGio(r.xong||r.tao)}, ${r.conclusion==='success'?'xong':r.conclusion==='failure'?'<b>có hình lỗi</b>':esc(r.conclusion||'')}.`;
+  T.innerHTML=[dem,tt].filter(Boolean).join('<br>')+(r&&r.url&&s.coKhoa&&!cho?` <a href="${esc(r.url)}" target="_blank" rel="noopener">Xem trên GitHub</a>`:'');
+  const khoa=!s.coKhoa||dang||cho;
+  B.innerHTML=`<button class="btn sm" id="dhGo" ${khoa?'disabled':''}>${dang||cho?'Đang dịch…':'Dịch hình ngay'}</button>`+(h&&h.loi&&s.coKhoa?`<button class="btn sm alt" id="dhLoi" ${khoa?'disabled':''}>Dịch lại hình lỗi</button>`:'');
+  $('#dhGo')&&($('#dhGo').onclick=()=>dhChay(false));$('#dhLoi')&&($('#dhLoi').onclick=()=>dhChay(true))}
+async function dhTai(ve){clearTimeout(DH.tm);if(ve){DH.st=null;dhVe()}
+  const truoc=DH.st&&DH.st.run;
+  try{DH.st=await api('/api/admin/dich-hinh');DH.at=Date.now()}catch(e){DH.st={loiTai:e.message}}
+  const r=DH.st.run,xong=r&&r.status==='completed'&&dhCuaMinh(r);
+  if(xong){DH.batDau=0;// vừa dịch xong lần thầy bấm: tải lại bài để hình mới hiện ngay
+    if(r.conclusion==='success'){sfx.ok();toast('Đã dịch xong hình TikZ.')}else toast('Dịch hình xong nhưng có hình lỗi.');
+    if(typeof loadAll==='function')loadAll(true).then(()=>typeof softRefresh==='function'&&softRefresh()).catch(()=>{})}
+  else if(truoc&&truoc.status!=='completed'&&r&&r.id===truoc.id&&r.status==='completed'&&typeof loadAll==='function')loadAll(true).then(()=>typeof softRefresh==='function'&&softRefresh()).catch(()=>{});
+  dhVe();
+  // Đang chờ hoặc đang dịch: hỏi lại 10 giây một lần, chỉ khi hộp còn trên màn hình
+  if($('#dhBox')&&(DH.batDau||(r&&r.status!=='completed')))DH.tm=setTimeout(()=>{if($('#dhBox'))dhTai()},10000)}
+async function dhChay(lai){sfx.tap();const b=$('#dhGo');if(b)b.disabled=true;
+  try{const j=await api('/api/admin/dich-hinh',{dichLaiLoi:!!lai});
+    if(j.dangChay){DH.st={...DH.st,run:j.run};toast('Đang có một lần dịch chạy dở, Cherry đợi lần đó xong.')}
+    else{DH.batDau=Date.parse(j.batDau)||Date.now();toast('Đã gửi lệnh dịch hình.')}
+    dhVe();setTimeout(()=>dhTai(),4000)}
+  catch(e){if(b)b.disabled=false;msgBox('Chưa dịch được',esc(e.message))}}
+// Gắn hộp sau khi vẽ trang: dùng kết quả đã có (dưới 20 giây) cho đỡ hỏi GitHub mỗi lần vẽ lại
+function dhGan(){if(!$('#dhBox'))return;dhVe();if(!DH.st||DH.st.loiTai||Date.now()-DH.at>20000||DH.batDau)dhTai()}
 /* ---------- Ngân hàng câu hỏi (chỉ giáo viên) ---------- */
 const BK={tab:'all',k:'',bai:'',man:'',type:'',st:'',q:'',lim:25,tdOpen:false,cur:[]};
 const BK_ST={nhap:'Nháp',giao:'Đã duyệt',an:'Đã ẩn'},BK_MAN=['','Nhận biết','Thông hiểu','Vận dụng','Vận dụng cao'];
@@ -325,11 +367,12 @@ function bank(keep){const y=keep?window.scrollY:0,sy=keep?$('#trk').scrollTop:0;
   show('track');$('#trTitle').textContent='Ngân hàng câu hỏi';
   const ks=[...new Set([...KHOI,...TOPICS.map(t=>t.khoi)])].filter(k=>/^\d+$/.test(k)).sort((a,b)=>a-b);
   $('#trk').innerHTML=`<div class="seg">${[['all','Tất cả câu'],['td','Thi đấu'],['de','Ôn tập'],['chat','Lý thuyết kiểu chat']].map(([v,l])=>`<button data-tab="${v}" class="${BK.tab===v?'on':''}">${l}</button>`).join('')}</div>
-    <div class="seg sm">${ks.map(k=>`<button data-k="${k}" class="${BK.k===k?'on':''}">Khối ${k}</button>`).join('')}</div>`+
+    <div class="seg sm">${ks.map(k=>`<button data-k="${k}" class="${BK.k===k?'on':''}">Khối ${k}</button>`).join('')}</div>${dhBox()}`+
     (BK.tab==='chat'?chatSettingsHTML():BK.tab==='de'?bankDeHTML():(BK.tab==='td'?tdTopHTML(BK.k):'')+bankFilterHTML()+'<div id="bkSum"></div><div id="bkList"></div>');
   $('#trBack').onclick=()=>{sfx.tap();BANKON=false;subjects()};
   $$('#trk [data-tab]').forEach(b=>b.onclick=()=>{sfx.tap();BK.tab=b.dataset.tab;BK.lim=25;BK.bai='';bank()});
   $$('#trk [data-k]').forEach(b=>b.onclick=()=>{sfx.tap();BK.k=b.dataset.k;BK.bai='';BK.lim=25;bank()});
+  dhGan();
   if(BK.tab==='chat')bindChatSettings();else if(BK.tab==='de')bindDe();else{if(BK.tab==='td')bindTdTop(BK.k);bindBankFilters();bankList()}
   if(keep){window.scrollTo(0,y);$('#trk').scrollTop=sy}}
 function chatSettingsHTML(){
