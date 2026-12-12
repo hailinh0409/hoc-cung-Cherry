@@ -1,5 +1,5 @@
 % =====================================================================
-% Toán 9 · Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản · Bản nháp
+% Toán 9 · Chương VIII · Bản nháp
 % Khung màn: docs/ban-do-tram/man-nho/k9.md
 % Mã bài: k9-b25 · phan: thong-ke
 % =====================================================================
@@ -173,12 +173,11 @@ Rút một trong các thẻ ở hình. Nối mỗi cách ghi kết quả với k
 \mannho{Thiếu, thừa}
 \begin{exloi}
 \muc{2}
-Rút một bóng và ghi màu. Hộp có bóng đỏ, bóng xanh và bóng vàng. Chạm vào dòng ghi lại một màu đã có ở dòng trước.
+Rút một bóng và ghi màu. Hộp có bóng đỏ và bóng xanh. Chạm vào lần ghi thứ hai của màu bị lặp.
 \dong{Đỏ}
 \dong{Xanh}
 \dongsai{Đỏ}{Một màu chỉ được liệt kê một lần.}
-\dong{Vàng}
-\loigiai{Đỏ, xanh và vàng đều là kết quả có thể. Chỉ cần ghi màu đỏ một lần.}
+\loigiai{Không gian mẫu có hai kết quả là đỏ và xanh, mỗi màu chỉ ghi một lần.}
 \end{exloi}
 
 \begin{exloi}
@@ -268,42 +267,38 @@ Tung hai đồng xu và ghi số mặt ngửa. Không gian mẫu có bao nhiêu 
 
 \begin{exdien}
 \muc{1}
-%@ a = chon(1, 2)
-Tung hai đồng xu và ghi mặt của từng đồng xu theo thứ tự. Bảng cho số kết quả đã ghi. Điền phép tính số kết quả còn thiếu. \dien{$4-{{a}}$}
-$\begin{array}{c|c}\text{Kết quả đã ghi}&{{a}}\end{array}$
-\thenhieu{$3-{{a}}$}{$4+{{a}}$}
-\loigiai{Có bốn kết quả theo thứ tự, nên còn thiếu $4-{{a}}={{4-a}}$ kết quả.}
+%@ a = chon(5, 6)
+Tung một đồng xu và quay kim vào một trong ${{a}}$ ô có chữ khác nhau. Ghi mặt đồng xu và chữ kim chỉ. Có \dien{${{2*a}}$} kết quả.
+\thenhieu{${{a+2}}$}{${{a}}$}
+\loigiai{Mỗi mặt đồng xu ghép được với từng chữ, nên có $2\cdot{{a}}={{2*a}}$ kết quả.}
 \end{exdien}
 
 \begin{exfb}
 \muc{1}
-%@ a = chon(3, 4)
-Tung hai đồng xu và ghi mặt theo thứ tự. Bạn Mai đã ghi đủ các kết quả nhưng có kết quả lặp. Mai phải bỏ bao nhiêu dòng?
-$\begin{array}{c|cc}\text{Mặt xu thứ nhất}&\text{Sấp}&\text{Ngửa}\\\text{Số dòng đã ghi}&{{a}}&2\end{array}$
-\shortans{{{a-2}}}
-\saithuong{{{a}}}{Chỉ bỏ các dòng lặp. Hãy giữ cả hai kết quả khác nhau bắt đầu bằng mặt sấp.}
-\loigiai{Mỗi mặt của đồng xu thứ nhất ghép được với hai mặt của đồng xu thứ hai. Cần bỏ ${{a}}-2={{a-2}}$ dòng ở nhóm bắt đầu bằng mặt sấp.}
+%@ a = chon(2, 4)
+Tung hai đồng xu rồi rút một trong ${{a}}$ thẻ mang các số khác nhau. Ghi hai mặt theo thứ tự và số trên thẻ. Có bao nhiêu kết quả?
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Cần ghép số trên thẻ với cả cặp mặt của hai đồng xu.}
+\loigiai{Mỗi cặp mặt trong bốn cặp mặt ghép được với từng số trên thẻ, nên có $4\cdot{{a}}={{4*a}}$ kết quả.}
 \end{exfb}
 
 \begin{exmatch}
 \muc{1}
-%@ a = chon(1, 2)
-Tung hai đồng xu, ghi mặt theo thứ tự. Bảng cho số kết quả đã ghi, không có kết quả nào lặp. Nối mỗi bạn với số kết quả bạn đó còn thiếu.
-$\begin{array}{c|cc}\text{Bạn}&\text{An}&\text{Linh}\\\text{Đã ghi}&{{a}}&{{a+2}}\end{array}$
-\pair{An}{${{4-a}}$}
-\pair{Linh}{${{2-a}}$}
-\loigiai{Lấy bốn kết quả có thể trừ đi số kết quả mỗi bạn đã ghi.}
+%@ a = chon(5, 6)
+Tung một đồng xu rồi gieo một xúc xắc sáu mặt. Ghi mặt đồng xu và số chấm. Nối mỗi yêu cầu với số kết quả thỏa mãn.
+\pair{Mặt sấp và số chấm từ $1$ đến ${{a}}$}{${{a}}$}
+\pair{Mặt bất kì và số chấm bằng ${{a}}$}{$2$}
+\loigiai{Khi đã cố định mặt đồng xu, đếm các số chấm được phép. Khi đã cố định số chấm, đếm hai mặt đồng xu.}
 \end{exmatch}
 
 \begin{exloi}
 \muc{1}
-%@ a = chon(1, 2)
-Tung hai đồng xu, ghi mặt theo thứ tự. Bảng cho số kết quả khác nhau Lan ghi được. Chạm vào nhận xét sai.
-$\begin{array}{c|cc}\text{Mặt xu thứ nhất}&\text{Sấp}&\text{Ngửa}\\\text{Đã ghi}&2&{{a}}\end{array}$
-\dong{Có hai kết quả bắt đầu bằng mặt sấp.}
-\dongsai{Có ba kết quả có thể bắt đầu bằng mặt ngửa.}{Cố định mặt ngửa ở đồng xu thứ nhất, rồi xét các mặt của đồng xu thứ hai.}
-\dong{Lan đã ghi ${{2+a}}$ kết quả.}
-\loigiai{Mỗi mặt của đồng xu thứ nhất chỉ ghép được với hai mặt của đồng xu thứ hai.}
+%@ a = chon(2, 3, 4)
+Tung một đồng xu rồi gieo một xúc xắc sáu mặt. Ghi (mặt đồng xu; số chấm), với $S$ là sấp và $N$ là ngửa. Chạm vào cặp ghi sai thứ tự.
+\dong{$(S;{{a}})$}
+\dongsai{$({{a}};N)$}{Trong mỗi cặp, mặt đồng xu phải đứng trước số chấm.}
+\dong{$(N;{{a+1}})$}
+\loigiai{Cặp ghi sai thứ tự phải được viết là $(N;{{a}})$.}
 \end{exloi}
 
 \begin{expl}
@@ -341,51 +336,61 @@ Gieo một xúc xắc sáu mặt hai lần và ghi cặp số chấm theo thứ 
 \begin{exdien}
 \muc{1}
 %@ a = chon(2, 3, 4)
-Gieo hai xúc xắc sáu mặt và ghi số chấm theo thứ tự. Bảng cho số kết quả đã ghi ở hàng có số chấm xúc xắc thứ nhất là $1$. Hàng đó còn thiếu \dien{${{6-a}}$} kết quả.
-$\begin{array}{c|c}\text{Có thể}&6\\\text{Đã ghi}&{{a}}\end{array}$
-\thenhieu{${{5-a}}$}{$6$}
-\loigiai{Lấy số kết quả có thể trong hàng trừ số đã ghi, được $6-{{a}}={{6-a}}$.}
+Gieo một xúc xắc sáu mặt hai lần, ghi số chấm theo thứ tự. Theo bảng, có \dien{${{a}}$} kết quả lần đầu được $3$ chấm, lần sau được không quá ${{a}}$ chấm.
+\begin{tikzpicture}[x=.91cm,y=.47cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\node at (4,7.55) {Lần 2};
+\node[rotate=90] at (-.42,3) {Lần 1};
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node at ({\j+.5},{6.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\thenhieu{${{a-1}}$}{$6$}
+\loigiai{Trong hàng lần đầu được $3$ chấm, đếm các ô từ cột $1$ tới cột ${{a}}$.}
 \end{exdien}
 
 \begin{exfb}
 \muc{1}
 %@ a = chon(2, 3, 4)
-Gieo hai xúc xắc sáu mặt và ghi số chấm theo thứ tự. Bảng liệt kê các hàng đã điền đủ. Có bao nhiêu kết quả đã ghi?
-$\begin{array}{c|c}\text{Số hàng đã điền}&{{a}}\\\text{Số cặp mỗi hàng}&6\end{array}$
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Có bao nhiêu kết quả lần đầu được không quá ${{a}}$ chấm?
 \shortans{{{6*a}}}
-\saithuong{{{a+6}}}{Mỗi hàng đều có sáu kết quả. Hãy nhân thay vì cộng.}
-\loigiai{Có ${{a}}\cdot6={{6*a}}$ kết quả đã ghi.}
+\saithuong{{{a+6}}}{Mỗi số chấm ở lần đầu ghép được với từng số chấm ở lần sau.}
+\loigiai{Có ${{a}}$ số chấm thỏa mãn ở lần đầu, mỗi số ghép được với sáu số chấm ở lần sau, nên có ${{a}}\cdot6={{6*a}}$ kết quả.}
 \end{exfb}
 
 \begin{exloi}
 \muc{1}
 %@ a = chon(2, 3, 4)
-Gieo hai xúc xắc sáu mặt và ghi số chấm theo thứ tự. Bảng trích hai ô. Chạm vào cách đếm sai.
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Bảng trích hai ô. Chạm vào nhận xét sai.
 $\begin{array}{c|cc}\text{Ô}&A&B\\\text{Kết quả}&(1;{{a}})&({{a}};1)\end{array}$
 \dong{Ô A là một kết quả có thể.}
 \dong{Ô B là một kết quả có thể.}
 \dongsai{Chỉ đếm một trong hai ô vì chúng có cùng hai số.}{Hai số giống nhau nhưng thứ tự của chúng trong hai ô khác nhau.}
-\loigiai{Hai ô khác nhau cho hai kết quả khác nhau khi ghi số chấm theo thứ tự.}
+\loigiai{Vì ${{a}}\ne1$, cặp $(1;{{a}})$ và cặp $({{a}};1)$ là hai kết quả khác nhau.}
 \end{exloi}
 
 \begin{exfb}
 \muc{1}
-%@ a = chon(1, 2, 3)
-Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Biết số ô chưa điền như trong bảng. Đã điền bao nhiêu kết quả?
-$\begin{array}{c|c}\text{Tổng số ô kết quả}&36\\\text{Số ô chưa điền}&{{a}}\end{array}$
-\shortans{{{36-a}}}
-\saithuong{36}{Cần trừ các ô chưa điền khỏi tổng số ô kết quả.}
-\loigiai{Đã điền $36-{{a}}={{36-a}}$ ô.}
+%@ a = chon(3, 4)
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Có bao nhiêu kết quả mà mỗi lần đều được không quá ${{a}}$ chấm?
+\shortans{{{a*a}}}
+\saithuong{{{6*a}}}{Giới hạn số chấm áp dụng cho cả hai lần gieo.}
+\loigiai{Mỗi lần có ${{a}}$ số chấm thỏa mãn, nên có ${{a}}\cdot{{a}}={{a*a}}$ kết quả.}
 \end{exfb}
 
 \begin{exmatch}
 \muc{1}
-%@ a = chon(1, 2)
-Gieo hai xúc xắc sáu mặt và ghi số chấm theo thứ tự. Mỗi hàng kết quả có sáu ô. Nối phần bảng đã điền với số ô đã điền.
-$\begin{array}{c|cc}\text{Phần bảng}&A&B\\\text{Số hàng đã điền}&{{a}}&5\end{array}$
-\pair{Phần A}{${{6*a}}$}
-\pair{Phần B}{$30$}
-\loigiai{Nhân số hàng đã điền với sáu ô trong mỗi hàng.}
+%@ a = chon(2, 3, 4)
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Lần đầu được ${{a}}$ chấm. Nối điều kiện ở lần sau với số kết quả.
+\pair{Được $5$ chấm}{$1$}
+\pair{Không được $5$ chấm}{$5$}
+\loigiai{Trong hàng lần đầu được ${{a}}$ chấm, chỉ cột $5$ cho kết quả lần sau được $5$ chấm. Năm cột kia cho các kết quả lần sau không được $5$ chấm.}
 \end{exmatch}
 
 \begin{ex}
@@ -406,7 +411,7 @@ Chọn ngẫu nhiên hai trong bốn bạn An, Bình, Chi và Duy, không phân 
 
 \begin{exdien}
 \muc{2}
-%@ n = chon(3, 4)
+%@ n = chon(4, 5)
 Chọn hai bạn khác nhau, gồm đúng một bạn mỗi nhóm trong bảng. Điền số cặp có thể chọn. \dien{${{2*n}}$}
 $\begin{array}{c|cc}\text{Nhóm}&A&B\\\text{Số bạn}&2&{{n}}\end{array}$
 \thenhieu{${{n+2}}$}{${{4*n}}$}
@@ -446,7 +451,7 @@ $\begin{array}{c|l}\text{Số bạn}&{{n}}\\\text{Người đọc đề}&\text{C
 
 \begin{exmatch}
 \muc{2}
-%@ n = chon(4, 5)
+%@ n = chon(7, 9)
 Chọn hai bạn trong nhóm có tên An và Bình. Nối yêu cầu với số cặp có thể chọn.
 $\begin{array}{c|c}\text{Số bạn trong nhóm}&{{n}}\end{array}$
 \pair{Chọn cả An và Bình}{$1$}
@@ -456,10 +461,11 @@ $\begin{array}{c|c}\text{Số bạn trong nhóm}&{{n}}\end{array}$
 
 \begin{exfb}
 \muc{2}
-Chọn hai bạn không phân vai. Đã liệt kê được ba cặp khác nhau trong tổng số mười cặp có thể. Còn thiếu bao nhiêu cặp?
-\shortans{7}
-\saithuong{3}{Ba là số cặp đã ghi. Hãy lấy tổng số cặp trừ đi số đã ghi.}
-\loigiai{Còn thiếu $10-3=7$ cặp.}
+%@ a = chon(3, 5)
+Đội có $3$ bạn lớp 9A và ${{a}}$ bạn lớp 9B. Chọn một bạn ở mỗi lớp để phỏng vấn nhau. Có bao nhiêu cặp có thể chọn?
+\shortans{{{3*a}}}
+\saithuong{{{3+a}}}{Mỗi bạn lớp 9A có thể ghép với từng bạn lớp 9B.}
+\loigiai{Có $3\cdot{{a}}={{3*a}}$ cặp gồm một bạn ở mỗi lớp.}
 \end{exfb}
 
 \mannho{Ba đồng xu}
@@ -474,54 +480,50 @@ Tung ba đồng xu, ghi mặt của ba đồng xu theo thứ tự từ đồng x
 
 \begin{ex}
 \muc{2}
-Tung ba đồng xu cân đối, độc lập. Tám kết quả ghi theo thứ tự đồng khả năng. Xác suất cả ba đồng xu đều ngửa là bao nhiêu?
-\choice{\True $\dfrac{1}{8}$}{$\dfrac{3}{8}$ \sai{Đếm kết quả thỏa mãn yêu cầu, không đếm số đồng xu ngửa trong kết quả đó.}}{$8$ \sai{Lấy số kết quả thuận lợi chia cho số phần tử của không gian mẫu.}}
+Tung ba đồng xu và ghi mặt theo thứ tự. Có bao nhiêu kết quả mà cả ba đồng xu đều ngửa?
+\choice{\True $1$}{$3$ \sai{Số đồng xu ngửa trong một kết quả khác với số kết quả cần đếm.}}{$8$ \sai{Chỉ đếm kết quả thỏa mãn yêu cầu cả ba mặt đều ngửa.}}
 \loigiai{Chỉ một trong tám kết quả là cả ba đồng xu đều ngửa.}
 \end{ex}
 
 \begin{exdien}
 \muc{2}
-%@ a = chon(1, 2, 3)
-Tung ba đồng xu và ghi mặt của từng đồng xu theo thứ tự. Điền số kết quả chưa ghi. \dien{${{8-a}}$}
-$\begin{array}{c|cc}&\text{Có thể}&\text{Đã ghi khác nhau}\\\text{Số kết quả}&8&{{a}}\end{array}$
-\thenhieu{${{a}}$}{${{7-a}}$}
-\loigiai{Còn $8-{{a}}={{8-a}}$ kết quả chưa ghi.}
+%@ a = chon(1, 2)
+Tung ba đồng xu và ghi mặt theo thứ tự. Nếu ${{a}}$ đồng xu đầu tiên đều sấp thì số kết quả có thể được tính bằng \dien{$2^{{{3-a}}}$}.
+\thenhieu{$2^{{{a}}}$}{$2^3$}
+\loigiai{Mặt của ${{a}}$ đồng xu đầu tiên đã được cố định. Mỗi đồng xu trong số ${{3-a}}$ đồng xu còn lại có hai mặt có thể xuất hiện.}
 \end{exdien}
 
 \begin{exfb}
 \muc{2}
-%@ a = chon(1, 2, 3)
-Tung ba đồng xu, ghi mặt theo thứ tự. Bảng cho số kết quả đã ghi trong nhóm bắt đầu bằng mặt sấp. Còn thiếu bao nhiêu kết quả trong nhóm đó?
-$\begin{array}{c|cc}&\text{Có thể}&\text{Đã ghi khác nhau}\\\text{Bắt đầu bằng sấp}&4&{{a}}\end{array}$
-\shortans{{{4-a}}}
-\saithuong{{{8-a}}}{Chỉ xét các kết quả bắt đầu bằng mặt sấp.}
-\loigiai{Trong nhóm bắt đầu bằng mặt sấp còn thiếu $4-{{a}}={{4-a}}$ kết quả.}
+%@ a = chon(1, 2)
+Tung ba đồng xu và ghi mặt theo thứ tự. Có bao nhiêu kết quả có đúng ${{a}}$ mặt ngửa?
+\shortans{3}
+\saithuong{{{a}}}{Hãy đếm các cách sắp mặt sấp và mặt ngửa theo thứ tự.}
+\loigiai{Với một mặt ngửa, chọn vị trí của mặt ngửa. Với hai mặt ngửa, chọn vị trí của mặt sấp. Trong cả hai trường hợp đều có ba vị trí để chọn.}
 \end{exfb}
 
 \begin{exdien}
 \muc{2}
-%@ a = chon(2, 4)
-Tung ba đồng xu cân đối, độc lập. Dựa vào bảng, điền xác suất của biến cố $A$. \dien{${{ps(a,8)}}$}
-$\begin{array}{c|c}\text{Số kết quả đồng khả năng}&8\\\text{Số kết quả thuận lợi cho }A&{{a}}\end{array}$
-\thenhieu{${{ps(8,a)}}$}{${{ps(a,8-a)}}$}
-\loigiai{Lấy ${{a}}$ kết quả thuận lợi chia cho $8$ kết quả đồng khả năng.}
+%@ a = chon(1, 3)
+Tung ba đồng xu và ghi mặt theo thứ tự. Với biến cố số mặt ngửa khác ${{a}}$, có \dien{${{8-(4-a)}}$} kết quả thuận lợi.
+\thenhieu{${{4-a}}$}{$8$}
+\loigiai{Có ba kết quả với đúng một mặt ngửa và một kết quả với đúng ba mặt ngửa. Loại nhóm có đúng ${{a}}$ mặt ngửa, còn ${{8-(4-a)}}$ kết quả.}
 \end{exdien}
 
 \begin{exloi}
 \muc{2}
-%@ a = chon(1, 3)
-Tung ba đồng xu. Bảng cho số kết quả thuận lợi của biến cố $B$. Chạm vào dòng sai khi tính xác suất.
-$\begin{array}{c|c}\text{Số kết quả đồng khả năng}&8\\\text{Số kết quả thuận lợi cho }B&{{a}}\end{array}$
-\dong{Tử số là số kết quả thuận lợi.}
-\dongsai{Mẫu số là ${{8-a}}$.}{Mẫu số phải tính toàn bộ kết quả đồng khả năng của phép thử.}
-\dong{Xác suất không lớn hơn $1$.}
-\loigiai{Mẫu số là $8$, nên xác suất của $B$ bằng ${{ps(a,8)}}$.}
+%@ a = chon(2, 3)
+Tung ba đồng xu, ghi mặt theo thứ tự. Xét biến cố ${{a}}$ đồng xu đầu tiên đều cùng mặt. Chạm vào nhận xét sai.
+\dong{Cả ba mặt sấp là một kết quả thuận lợi.}
+\dongsai{Chỉ có đúng một kết quả thuận lợi.}{Các mặt giống nhau có thể đều sấp hoặc đều ngửa.}
+\dong{Cả ba mặt ngửa là một kết quả thuận lợi.}
+\loigiai{Đã có ít nhất hai kết quả thuận lợi là cả ba mặt sấp và cả ba mặt ngửa.}
 \end{exloi}
 
 \begin{ex}
 \muc{2}
-Tung ba đồng xu và chỉ ghi số mặt ngửa. Không gian mẫu của cách ghi này có bao nhiêu phần tử?
-\choice{\True $4$}{$3$ \sai{Cần tính cả kết quả không có mặt ngửa.}}{$8$ \sai{Chỉ ghi số mặt ngửa nên các lượt có cùng số mặt ngửa cho cùng một kết quả.}}
+Tung ba đồng xu và chỉ ghi số mặt ngửa. Chọn không gian mẫu.
+\choice{\True $\{0;1;2;3\}$}{$\{1;2;3\}$ \sai{Có thể cả ba đồng xu đều sấp.}}{$\{0;3\}$ \sai{Ba đồng xu có thể cho các mặt khác nhau.}}
 \loigiai{Số mặt ngửa có thể là $0$, $1$, $2$ hoặc $3$.}
 \end{ex}
 \end{tram}
@@ -548,7 +550,7 @@ Rút một thẻ trong hình. Nối mỗi cách ghi kết quả với không gia
 \muc{1}
 \kn{k9-b25:2}
 %@ a = chon(2, 3, 4)
-Quay hai vòng quay và ghi cặp chữ ở hai ô kim chỉ, theo thứ tự hai vòng. Nếu kim dừng trên vạch chia thì quay lại. Có bao nhiêu kết quả có thể?
+Các ô trên mỗi vòng quay mang các chữ khác nhau. Quay cả hai vòng, ghi cặp chữ theo thứ tự hai vòng. Nếu kim dừng trên vạch chia thì quay lại. Có bao nhiêu kết quả?
 $\begin{array}{c|cc}\text{Vòng quay}&\text{Thứ nhất}&\text{Thứ hai}\\\text{Số ô}&{{a}}&3\end{array}$
 \shortans{{{3*a}}}
 \saithuong{{{a+3}}}{Mỗi chữ trên vòng quay thứ nhất ghép với từng chữ trên vòng quay thứ hai.}
@@ -568,12 +570,11 @@ $\begin{array}{c|cc}\text{Số trên thẻ}&{{a}}&{{a+1}}\end{array}$
 \begin{exfb}
 \muc{2}
 \kn{k9-b25:2}
-%@ a = chon(6, 8, 10)
-Chọn một bạn trực nhật và một bạn khác tưới cây. Bảng đếm cả trường hợp giao hai việc cho một bạn. Có bao nhiêu cách chọn hợp lệ?
-$\begin{array}{c|c}\text{Tổng số cách đã đếm}&{{a}}\\\text{Số cách giao hai việc cho một bạn}&1\end{array}$
-\shortans{{{a-1}}}
-\saithuong{{{a}}}{Hãy bỏ cách giao cả hai việc cho cùng một bạn.}
-\loigiai{Bỏ một cách chọn có cùng một bạn làm cả hai việc. Còn ${{a}}-1={{a-1}}$ cách hợp lệ.}
+%@ a = chon(3, 4)
+Mai có ${{a}}$ chiếc áo khác nhau và $5$ chiếc quần khác nhau. Có bao nhiêu cách chọn một áo và một quần?
+\shortans{{{5*a}}}
+\saithuong{{{a+5}}}{Mỗi chiếc áo có thể ghép với từng chiếc quần.}
+\loigiai{Có ${{a}}\cdot5={{5*a}}$ cách chọn.}
 \end{exfb}
 
 \begin{exloi}
@@ -591,9 +592,9 @@ $\begin{array}{c|ccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+2}}\end{array}$
 \begin{ex}
 \muc{2}
 \kn{k9-b25:2}
-Tung ba đồng xu cân đối, độc lập. Có tám kết quả đồng khả năng khi ghi các mặt theo thứ tự. Xác suất để cả ba đồng xu đều cùng mặt là bao nhiêu?
-\choice{\True $\dfrac{1}{4}$}{$\dfrac{1}{8}$ \sai{Cùng mặt có thể là cùng sấp hoặc cùng ngửa.}}{$\dfrac{3}{8}$ \sai{Số đồng xu đem tung không phải số kết quả thuận lợi.}}
-\loigiai{Có hai kết quả thuận lợi, gồm cả ba sấp hoặc cả ba ngửa. Xác suất là $\dfrac{2}{8}=\dfrac{1}{4}$.}
+Tung ba đồng xu và ghi mặt theo thứ tự. Có bao nhiêu kết quả thuận lợi cho biến cố cả ba đồng xu đều cùng mặt?
+\choice{\True $2$}{$1$ \sai{Cùng mặt có thể là cùng sấp hoặc cùng ngửa.}}{$3$ \sai{Số đồng xu đem tung khác với số kết quả thuận lợi.}}
+\loigiai{Hai kết quả thuận lợi là cả ba mặt sấp và cả ba mặt ngửa.}
 \end{ex}
 
 \begin{ex}
