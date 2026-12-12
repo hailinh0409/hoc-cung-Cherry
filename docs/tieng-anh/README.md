@@ -12,7 +12,7 @@ Thiết kế đồng bộ với Toán. Đang thử: **chỉ giáo viên vào đ�
 
 ## Thầy chốt 12/12/2026
 - Theo bộ Global Success: 12 Unit mỗi khối, chưa có bài Review. Trong app không ghi tên sách.
-- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Đề xuất khoảng 20 bài/Unit (chờ thầy chốt cách chia):
+- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Thầy chốt khoảng 20 bài/Unit:
   Từ vựng 6 bài (mỗi bài khoảng 5 từ mới, 2 bài cuối ôn trộn) · Ngữ pháp 1: 4 bài · Ngữ pháp 2: 4 bài · Giao tiếp (cụm câu hằng ngày): 2 bài · Đọc hiểu ngắn: 2 bài · Ôn tập Unit: 2 bài.
 - Nghe và phát âm: để sau. Chỉ giáo viên thấy trước. Sao, quả, XP, xếp hạng: chung luật với Toán.
 
