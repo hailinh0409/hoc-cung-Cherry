@@ -314,7 +314,8 @@ const routeTopics=k=>mapItems(k).filter(x=>x.t&&hasQ(x.t)).map(x=>x.t);
 const deTopics=k=>gradeTopics(k).filter(isDe);
 const deDone=t=>!!(P.pt&&P.pt[key(t,0)]);
 // Bài kế mở khi qua bài trước; bài trước có trạm thì phải qua trạm cuối (mọi trạm)
-function topicOpen(ts,j){const t=ts[j];return j===0||GV()||!!asgFor(t)||topicQua(t)>0||topicQua(ts[j-1])>=nMan(ts[j-1])}
+// Mọi bài Toán đều mở (thầy chốt 12/12/2026: không khoá tuyến tính giữa các bài); trong bài vẫn làm lần lượt (tramOpen)
+function topicOpen(ts,j){return true}
 // Trạm thứ i mở khi bài đã mở và đã đi qua trạm trước (kể cả 0 sao)
 const tramOpen=(ts,j,i)=>topicOpen(ts,j)&&(i===0||GV()||quaOf(ts[j],i-1));
 const G0=k=>k===CHUYEN_TOAN?SPECIAL_GRADE:GRADES.find(g=>g.k===k)||GRADES[0];
