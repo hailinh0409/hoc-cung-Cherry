@@ -2,6 +2,7 @@ import { admin } from '@/lib/db/admin';
 import { needTeacher, json, fail } from '@/lib/session';
 import { figBlocks, figRows } from '@/lib/figcode';
 import crypto from 'node:crypto';
+import { lamSachKhoa, loiGitHub } from '@/lib/khoa-github';
 
 // Nút "Dịch hình ngay" của giáo viên (12/12/2026): bấm là chạy ngay workflow "Tự dịch hình TikZ" trên GitHub Actions
 // (.github/workflows/tu-dich-hinh.yml), khỏi đợi lịch 15 phút. Khoá GitHub chỉ nằm ở máy chủ (secret của Cloudflare),
@@ -10,8 +11,8 @@ import crypto from 'node:crypto';
 //   GITHUB_REPO (không bắt buộc): chủ/tên repo, mặc định hailinh0409/hoc-cung-Cherry.
 // GET: lần chạy gần nhất + số hình chưa dịch. POST: chạy workflow (đang có lần chạy dở thì không chạy thêm).
 const WORKFLOW = 'tu-dich-hinh.yml';
-const repo = () => process.env.GITHUB_REPO || 'hailinh0409/hoc-cung-Cherry';
-const token = () => process.env.GITHUB_DICH_HINH_TOKEN || '';
+const repo = () => (process.env.GITHUB_REPO || '').trim() || 'hailinh0409/hoc-cung-Cherry';
+const token = () => lamSachKhoa(process.env.GITHUB_DICH_HINH_TOKEN); // bỏ BOM, xuống dòng, dấu cách, "Bearer " lẫn khi dán khoá
 const sha1 = c => crypto.createHash('sha1').update(c, 'utf8').digest('hex');
 
 async function gh(path, init = {}) {
@@ -20,12 +21,7 @@ async function gh(path, init = {}) {
     headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token()}`, 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'hoc-cung-cherry', ...(init.body ? { 'Content-Type': 'application/json' } : {}) },
   });
 }
-const ghLoi = async r => {
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 401 || r.status === 403) return 'Khoá GitHub không đúng hoặc thiếu quyền Actions (Read and write).';
-  if (r.status === 404) return 'Không thấy workflow dịch hình trên GitHub (sai tên repo hoặc khoá không có quyền vào repo).';
-  return `GitHub báo lỗi ${r.status}${j.message ? ': ' + j.message : ''}`;
-};
+const ghLoi = async r => loiGitHub(r.status, await r.text().catch(() => ''));
 const gonRun = r => r && { id: r.id, status: r.status, conclusion: r.conclusion, event: r.event, tao: r.created_at, xong: r.status === 'completed' ? r.updated_at : '', url: r.html_url };
 
 async function lanGanNhat() {
