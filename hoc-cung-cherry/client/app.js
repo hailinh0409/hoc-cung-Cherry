@@ -118,6 +118,7 @@ function mathFit(el){
     if(r<0.75&&wOf()>room+1){x.setAttribute('data-mscroll','1');x.insertAdjacentHTML('afterend','<span class="mhint">↔ vuốt ngang để xem hết</span>')}
   });
 }
+const ctCho=(el,ts)=>{const k=el._ck=(el._ck||0)+1,bo=()=>{el._ck===k&&el.classList.remove('ctcho')};if(!ts)return bo();el.classList.add('ctcho');ts.then(bo,bo);setTimeout(bo,2500)};
 const tex=s=>brOut(esc(s)).replace(/\\textbf\{([^}]*)\}/g,'<b>$1</b>').replace(/&quot;/g,'"');
 // Trả về lời hứa để khung chat biết lúc công thức đã vẽ xong (hiện phần mới sau khi vẽ, không nhảy chữ).
 const typeset=el=>{let done;if(window.__mjReady)done=MathJax.typesetPromise([el]).catch(()=>{}).then(()=>{window.__q2OK&&sdLay(el);mathFit(el)});requestAnimationFrame(()=>window.__q2OK&&sdLay(el));if(el&&el.querySelector&&el.querySelector('.sd-tw'))setTimeout(()=>window.__q2OK&&sdLay(el),500);return done};
@@ -1660,7 +1661,8 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
      <div class="hint">Chạm một ô bên trái, rồi chạm ô bên phải để nối; cặp đã nối cùng màu. Chạm lại để bỏ nối.</div>`}
   if(isQ2(q))h+=`<div id="q2a"></div>`;
   st.innerHTML=h+'</div>';if(BC)cbTach();
-  st._ts=typeset(st);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
+  // Câu chỉ hiện khi công thức đã vẽ (12/12/2026): đã vẽ trước thì gần như tức thì; chưa có thì chờ, quá 2,5 giây mới hiện chữ thô
+  st._ts=typeset(st);ctCho(st,st._ts);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
   $('#editB')&&($('#editB').onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const bs=qBlocks(t.raw),b=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong chủ đề (có thể đã được sửa).');editQ(t,b)});
   $('#saveB')&&($('#saveB').onclick=e=>{sfx.tap();toggleSave(q,e.currentTarget)});
   if(nh)$('#hintB').onclick=()=>{if(G.done)return;sfx.tap();G.hu=Math.min(G.hu+1,nh);G.htot=(G.htot||0)+1;const box=$('#hintsBox');box.style.display='';
