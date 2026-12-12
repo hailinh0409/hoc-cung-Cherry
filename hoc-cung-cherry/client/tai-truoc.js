@@ -17,9 +17,11 @@ const ttKhuon = s => s.replace(/\{\{[^{}]*\}\}/g, '2');
 const ttBoChuThich = c => c.replace(/(^|[^\\])%.*$/gm, '$1');
 
 /* Gom nguồn của phần sắp học. nguon: bất kì (mảng trạm, đoạn chat, câu hỏi…); figs: bảng mã TikZ → hash (FIGS).
-   Trả về { hinh: [hash], anh: [đường dẫn ảnh], ct: [công thức] }, không trùng. */
+   Trả về { hinh: [hash], anh: [đường dẫn ảnh], ct: [công thức], chu: [đoạn chữ có công thức] }, không trùng.
+   chu: cả đoạn chữ, vì lúc hiện app cắt/đổi công thức theo ngữ cảnh (brOut, mathBreak, noiCT ở client/app.js): công thức
+   dài bị cắt thành nhiều mảnh, công thức sau "biểu thức:" thành công thức riêng dòng. Vẽ trước phải vẽ đúng các mảnh đó. */
 export function gomNguon(nguon, figs = {}) {
-  const hinh = new Set(), anh = new Set(), ct = new Set(), seen = new Set();
+  const hinh = new Set(), anh = new Set(), ct = new Set(), chu = new Set(), seen = new Set();
   const fig = code => { const h = figs[code] || figs[ttBoChuThich(code)]; if (h) hinh.add(h); };
   const str = s => {
     if (!s || typeof s !== 'string') return;
@@ -28,7 +30,9 @@ export function gomNguon(nguon, figs = {}) {
     }
     for (const m of s.matchAll(TT_TIKZ)) fig(m[0]);
     const bo = s.replace(TT_TIKZ, ' ');
-    for (const m of bo.matchAll(TT_MATH)) ct.add(ttKhuon(m[0]));
+    let co = false;
+    for (const m of bo.matchAll(TT_MATH)) { ct.add(ttKhuon(m[0])); co = true; }
+    if (co) chu.add(ttKhuon(bo));
   };
   const walk = (x, inMau) => {
     if (typeof x === 'string') return inMau && /[\\^_]/.test(x) && !x.includes('$') ? ct.add('$' + ttKhuon(x) + '$') : str(x);
@@ -43,7 +47,7 @@ export function gomNguon(nguon, figs = {}) {
     }
   };
   walk(nguon, false);
-  return { hinh: [...hinh], anh: [...anh], ct: [...ct] };
+  return { hinh: [...hinh], anh: [...anh], ct: [...ct], chu: [...chu] };
 }
 
 /* Phần sắp học của một trạm: mọi màn của trạm, mọi câu lấy sao (và các câu sẽ ra, đã sinh số nếu có);
@@ -67,7 +71,9 @@ export function taiTruoc(nguon, o = {}) {
     .filter(u => u && !u.startsWith('data:') && !TT_DA.has(u));
   // o.chiHinh: chỉ tải hình, ảnh (trạm kế tải ngầm; thầy chốt 01/12/2026: bỏ làm ấm MathJax cho máy yếu đỡ nặng)
   const ct = o.chiHinh ? [] : g.ct.filter(c => !TT_DA.has('ct:' + c));
-  const viec = [...urls.map(u => () => tai(u).then(() => TT_DA.add(u))), ...(ct.length ? [() => lamAm(ct).then(() => ct.forEach(c => TT_DA.add('ct:' + c)))] : []),
+  const chu = o.chiHinh ? [] : g.chu.filter(c => !TT_DA.has('chu:' + c));
+  const viec = [...urls.map(u => () => tai(u).then(() => TT_DA.add(u))),
+    ...(ct.length || chu.length ? [() => lamAm(ct, chu).then(() => { ct.forEach(c => TT_DA.add('ct:' + c)); chu.forEach(c => TT_DA.add('chu:' + c)); })] : []),
     ...(o.chiHinh || TT_DA.has('phong') ? [] : [() => phong().then(() => TT_DA.add('phong'))])];
   const tong = viec.length;
   let xong = 0, loi = 0;
@@ -105,7 +111,16 @@ function ttChoMathJax() {
     thu();
   });
 }
-function ttLamAm(ct) {
+/* Đoạn chữ qua đúng các bước app làm lúc hiện (tex: cắt công thức dài, \\ thành xuống dòng; noiCT: đưa công thức
+   lớn trong đề xuống dòng riêng), để mỗi mảnh công thức đã có sẵn khi câu hiện ra (12/12/2026: trước đây vẽ trước
+   nguyên công thức, lúc hiện lại là các mảnh khác nên phải xin máy chủ, học sinh thấy mã LaTeX thô khoảng 0,5 giây). */
+export function ttBanHien(s, f = typeof tex === 'function' ? tex : null, n = typeof noiCT === 'function' ? noiCT : null) {
+  if (!f) return [];
+  const o = [f(s)];
+  if (n) { const d = n(s); if (d !== s) o.push(f(d)); }
+  return o;
+}
+function ttLamAm(ct, chu = []) {
   if (typeof document === 'undefined') return Promise.resolve();
   return ttChoMathJax().then(san => {
     if (!san) throw new Error('MathJax chưa nạp');
@@ -113,6 +128,7 @@ function ttLamAm(ct) {
     box.setAttribute('aria-hidden', 'true');
     box.style.cssText = 'visibility:hidden;position:absolute;left:-9999px;top:0;width:360px;pointer-events:none';
     for (const c of ct) { const p = document.createElement('p'); p.textContent = c; box.appendChild(p); }
+    for (const s of chu) for (const h of ttBanHien(s)) { const p = document.createElement('p'); p.innerHTML = h; box.appendChild(p); }
     document.body.appendChild(box);
     const bo = () => { try { MathJax.typesetClear && MathJax.typesetClear([box]); } catch (e) { /* bỏ qua */ } box.remove(); };
     return MathJax.typesetPromise([box]).then(bo, e => { bo(); throw e; });

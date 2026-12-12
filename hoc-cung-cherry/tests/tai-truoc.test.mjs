@@ -85,3 +85,16 @@ test('bản artifact: hình đã nhúng (data:) thì không tải', async () => 
   assert.ok(r.du);
   assert.equal(goi.length, 0);
 });
+
+test('vẽ trước cả đoạn chữ qua đúng bước app hiện (mảnh công thức, công thức xuống dòng riêng)', async () => {
+  const { ttBanHien } = await import('../client/tai-truoc.js');
+  const g = gomNguon([{ stem: 'Cho biểu thức: $A=\\sqrt{x}+1=2$', opts: [{ t: '$x=1$' }] }]);
+  assert.ok(g.chu.includes('Cho biểu thức: $A=\\sqrt{x}+1=2$'));
+  assert.deepEqual(ttBanHien('a', null), []); // ngoài app (không có tex) thì bỏ qua
+  const f = s => '[' + s + ']', n = s => s.replace(/^Cho biểu thức: \$(.*)\$$/, 'Cho biểu thức: $$$$$1$$$$');
+  assert.deepEqual(ttBanHien('Cho biểu thức: $A$', f, n), ['[Cho biểu thức: $A$]', '[Cho biểu thức: $$A$$]']);
+  assert.deepEqual(ttBanHien('$x$', f, n), ['[$x$]']);
+  const goi = [];
+  await taiTruoc([{ stem: 'Tính $7x^5y=2$ nhé' }], { tai: async () => {}, lamAm: async (ct, chu) => { goi.push(ct, chu); }, phong: async () => {} });
+  assert.deepEqual(goi[1], ['Tính $7x^5y=2$ nhé']);
+});
