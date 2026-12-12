@@ -19,7 +19,7 @@ const canOpenSpecial = () => GV() || specialAccess;
 const gradeTiles = () => canOpenSpecial() ? [...GRADES, SPECIAL_GRADE] : GRADES;
 // Học sinh chỉ vào được khối của mình (và Chuyên Toán nếu được mở); các khối khác hiện màu xám, có khoá. Giáo viên vào mọi khối.
 const gradeLocked = k => !GV() && !!ACC && !!ACC.khoi && k !== CHUYEN_TOAN && k !== ACC.khoi;
-const PHAN={'dai-so':{name:'Đại số',c:'#3aa8e0',d:'#2584b8'},'hinh-hoc':{name:'Hình học',c:'#2fb787',d:'#1f8a63'},'thong-ke':{name:'Thống kê & Xác suất',c:'#ff9f1c',d:'#d97f00'},'on-tap':{name:'Ôn tập',c:'#8d7bff',d:'#6a57e0'},'thi-dau':{name:'Kho Thi đấu',c:'#ef3b55',d:'#c22a40'},'bai-mau':{name:'Tự luận',c:'#ff7a59',d:'#d9573a'}};
+const PHAN={'dai-so':{name:'Đại số',c:'#3aa8e0',d:'#2584b8'},'hinh-hoc':{name:'Hình học',c:'#2fb787',d:'#1f8a63'},'thong-ke':{name:'Thống kê & Xác suất',c:'#ff9f1c',d:'#d97f00'},'on-tap':{name:'Ôn tập',c:'#8d7bff',d:'#6a57e0'},'thi-dau':{name:'Kho Thi đấu',c:'#ef3b55',d:'#c22a40'},'bai-mau':{name:'Tự luận',c:'#ff7a59',d:'#d9573a'},anh:{name:'Tiếng Anh',c:'#3aa8e0',d:'#2584b8'}};
 const TIERS=[{n:'Đồng',lp:0,c:'#c08457',d:'#8a5a33'},{n:'Bạc',lp:100,c:'#c3ced6',d:'#8a9aa6'},{n:'Vàng',lp:200,c:'#ffd23f',d:'#c99a08'},{n:'Bạch Kim',lp:350,c:'#4fd1c5',d:'#2a9d93'},
   {n:'Kim Cương',lp:500,c:'#6aa8ff',d:'#3f78d6'},{n:'Cao Thủ',lp:700,c:'#b36bff',d:'#8442d6'},{n:'Đại Cao Thủ',lp:900,c:'#ff5d6c',d:'#c8323f'},{n:'Thách Đấu',lp:1200,c:'#ffb800',d:'#b97f00'}];
 const tierOf=lp=>{let t=0;TIERS.forEach((x,i)=>{if((lp||0)>=x.lp)t=i});return t}; // chỉ dùng cho dữ liệu cũ (chưa có bậc riêng)
@@ -269,7 +269,7 @@ const lessonName=L=>L.lt?`${L.title} · ${L.ch.moi?L.ch.title:'Chương '+L.ch.n
 /* "Bài n" chỉ còn ở khối chưa đổi tên (10–12); khối 6–9 học sinh chỉ thấy tên bài (thầy chốt 04/12/2026) */
 const soBai=L=>L&&L.num&&!(L.ch&&L.ch.moi)?'Bài '+L.num:'';
 const baiTruoc=L=>!L||!L.num?'':L.ch&&L.ch.moi?esc(L.title)+' · ':'Bài '+L.num+' · ';
-function mapItems(k){const all=gradeTopics(k).filter(t=>!isDe(t)&&!isTL(t)&&!isKho(t)&&!isBM(t)),used=new Set(),items=[];
+function mapItems(k){const all=gradeTopics(k).filter(t=>t.phan!=='anh'&&!isDe(t)&&!isTL(t)&&!isKho(t)&&!isBM(t)),used=new Set(),items=[];
   for(const c of currOf(k)){if(!c.id){items.push(c);continue}
     const ts=all.filter(t=>!used.has(t)&&((t.chuong||ALIAS[t.id])===c.id));ts.forEach(t=>used.add(t));
     if(ts.length)ts.forEach((t,i)=>items.push({L:c,t,sub:ts.length>1?i+1:0}));else items.push({L:c,t:null})}
@@ -452,10 +452,10 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
 // Mở app vào thẳng Trang chủ (thầy 12/12/2026, như Duolingo): học sinh khối của em, giáo viên khối xem lần trước (trang-chu.js lưu ltt:k)
 const vaoHoc=()=>{if(!window.trangChu||!hasMon('toan'))return subjects(); // em học cả Toán và Tiếng Anh cũng vào thẳng Toán (Tiếng Anh chưa mở, thầy 12/12)
 curK=ACC.teacher?store.get('ltt:k',ACC.khoi):ACC.khoi;journey()};
-function subjects(){show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
+function subjects(){window.MON_ANH=0;show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
-     ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}</div>
+     ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'&&!GV()?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}</div>
    ${GV()||typeof pushCard!=='function'?'':pushCard()}
    ${GV()?'<div id="gvLive"></div>':''}
    ${GV()?`<div class="foot"><button class="btn alt" id="sBank">Ngân hàng câu hỏi</button><button class="btn alt" id="sRep">Câu báo lỗi${repGroups(false).length?` (${repGroups(false).length}) ●`:''}</button><button class="btn alt" id="sHoi">Câu học sinh hỏi${repGroups(false,true).length?` (${repGroups(false,true).length}) ●`:''}</button><button class="btn alt" id="sAcc">Tài khoản học sinh${ACCS.some(a=>a.reset)?' ●':''}</button></div>`:''}`;
@@ -469,7 +469,7 @@ function subjects(){show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   if(td&&td.t.trams&&td.t.trams[td.i])taiHinhMau(hmCan(td.t.trams[td.i].chat)).catch(()=>{});
   if(GV()&&typeof gvLive==='function')gvLive(); // số em đang thi đấu, số cặp đối kháng (client/gv.js)
   $('#sAcc')&&($('#sAcc').onclick=()=>{sfx.tap();accounts()});$('#sRep')&&($('#sRep').onclick=()=>{sfx.tap();reportsPage()});$('#sHoi')&&($('#sHoi').onclick=()=>{sfx.tap();reportsPage(true)});$('#sBank')&&($('#sBank').onclick=()=>{sfx.tap();bank()})}
-function anh(){show('anh');$('#anhBody').innerHTML=`<div class="empty"><div style="width:130px;margin:0 auto">${owlSVG}</div><h2 style="margin-top:8px">Tiếng Anh</h2><p>Bản đồ môn Tiếng Anh đang được chuẩn bị. Cherry sẽ báo em khi mở nhé!</p></div>`}
+function anh(){if(GV()&&window.anhKhoi)return anhKhoi();show('anh');$('#anhBody').innerHTML=`<div class="empty"><div style="width:130px;margin:0 auto">${owlSVG}</div><h2 style="margin-top:8px">Tiếng Anh</h2><p>Bản đồ môn Tiếng Anh đang được chuẩn bị. Cherry sẽ báo em khi mở nhé!</p></div>`}
 
 function gradeCounts(g) {
   if (g.k === CHUYEN_TOAN) {

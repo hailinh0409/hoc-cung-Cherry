@@ -24,9 +24,9 @@ function bmtMo(t,opt={}){let s=$('#bmt');
   if(!s){s=document.createElement('section');s.className='scr';s.id='bmt';
     s.innerHTML='<div class="bmt-top"><button type="button" class="bmt-ve" aria-label="Quay lại">‹</button><div class="bmt-tt"></div></div><div class="scrollv bmt-body" id="bmtBody"></div>';
     $('#app').insertBefore(s,$('#ovl'));s.querySelector('.bmt-ve').onclick=()=>{sfx.tap();journey()}}
-  const L=lessonOf(t),B=tcBaiTen(L,t,0),X=TC_MACH[tcMach(L&&L.ch)],ts=bmtTs(t),n=nMan(t),gv=GV();
+  const L=lessonOf(t),B=tcBaiTen(L,t,0),X=isAnh(t)?ANH_C:TC_MACH[tcMach(L&&L.ch)],ts=bmtTs(t),n=nMan(t),gv=GV(); // Unit Tiếng Anh (client/anh.js) dùng chung trang này
   s.style.setProperty('--c',X.c);s.style.setProperty('--d',X.d);
-  s.querySelector('.bmt-tt').innerHTML=`<small>${B.so?'Bài '+B.so+(L&&L.ch?' · '+esc(L.ch.title):''):''}</small><b>${esc(B.ten||t.title)}</b>${gv?'<em class="bmt-gv">Chỉ thầy thấy số câu</em>':''}`;
+  s.querySelector('.bmt-tt').innerHTML=`<small>${isAnh(t)?'Unit '+anhSo(t)+' · Tiếng Anh '+esc(t.khoi):B.so?'Bài '+B.so+(L&&L.ch?' · '+esc(L.ch.title):''):''}</small><b>${esc(B.ten||t.title)}</b>${gv?'<em class="bmt-gv">Chỉ thầy thấy số câu</em>':''}`;
   let html='',cur=null;
   for(let i=0;i<n;i++){const tr=t.trams[i],st=tcO(t,i,ts),lock=st==='lock',MN=chiaMan(tr),moi=opt.moi===i;
     const ten=isRuong(t,i)?'Tổng hợp':tr.name;

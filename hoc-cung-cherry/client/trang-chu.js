@@ -8,8 +8,8 @@
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
  */
-const GN_HIEN=['xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
-const GN_THE={bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
+const GN_HIEN=['anh','anhu','xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
+const GN_THE={anh:'home',anhu:'home',bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>',
   xh:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M7 3.5h10v5.2a5 5 0 01-10 0z" fill="#fff"/><path d="M7 5H3.8v1.6A3.6 3.6 0 007.6 10.2M17 5h3.2v1.6a3.6 3.6 0 01-3.8 3.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10.6 13.4h2.8l.5 3.6h-3.8z" fill="#fff"/><rect x="7.5" y="17" width="9" height="3.6" rx="1.2" fill="#ffd23f"/><path d="M12 5.2l.8 1.6 1.7.25-1.25 1.2.3 1.7L12 9.1l-1.55.85.3-1.7L9.5 7.05l1.7-.25z" fill="#f0577d"/></svg>'};
@@ -100,7 +100,8 @@ function tcGom(k){const M={ds:[],hh:[]},hk={ds:false,hh:false};let ch=null;
 const tcLT=x=>!!(x.L&&x.L.lt);
 const tcKey=()=>'ltt-tc:'+(ACC&&ACC.id||'')+':'+curK;
 function tcO(t,i,ts){const j=ts.indexOf(t),b=bestOf(t,i);return b>0?'done':quaOf(t,i)?'weak':(hasTram(t)?tramOpen(ts,j,i):topicOpen(ts,j))?'open':'lock'}
-function trangChu(){const J=$('#journey');if(ACC.teacher)store.set('ltt:k',curK); // mở app lần sau vào thẳng khối này (vaoHoc, client/app.js)
+function trangChu(){if(window.MON_ANH&&window.anhTrang){anhTrang();return true} // đang ở môn Tiếng Anh (client/anh.js): Trang chủ là danh sách Unit
+  const J=$('#journey');if(ACC.teacher)store.set('ltt:k',curK); // mở app lần sau vào thẳng khối này (vaoHoc, client/app.js)
   
   J.classList.add('tc');show('journey');const oh=$('#tcHop');if(oh)oh.remove();
   setTimeout(()=>{if(!window.__ltOK)loadLT().then(()=>gnavVe()).catch(()=>{});loadCN().catch(()=>{})},1500); // như journey(): tải sẵn Luyện tập, Trang cá nhân

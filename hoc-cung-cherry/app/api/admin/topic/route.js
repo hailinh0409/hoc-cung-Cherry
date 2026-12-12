@@ -5,7 +5,7 @@ import { errorText, parseBank, congThucLoi } from '@/lib/latex';
 import { inspectChatSource, replaceChatBlock } from '@/lib/chat-source';
 import { plainName } from '@/lib/names';
 
-const PHAN = ['dai-so', 'hinh-hoc', 'thong-ke', 'on-tap', 'thi-dau', 'bai-mau', 'chuyen-de']; // chuyen-de: Chuyên đề của khu Chuyên Toán (12/12/2026, câu trích từ đề thi thật); thi-dau: Kho Thi đấu theo chương, bai-mau: Bài mẫu theo chương; cả hai có chuong = k<khối>-c<số chương>
+const PHAN = ['dai-so', 'hinh-hoc', 'thong-ke', 'on-tap', 'thi-dau', 'bai-mau', 'chuyen-de', 'anh']; // anh: Unit môn Tiếng Anh (12/12/2026, chuong = a<khối>-u<số Unit>, client/anh.js); // chuyen-de: Chuyên đề của khu Chuyên Toán (12/12/2026, câu trích từ đề thi thật); thi-dau: Kho Thi đấu theo chương, bai-mau: Bài mẫu theo chương; cả hai có chuong = k<khối>-c<số chương>
 const slugify = s => plainName(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'chu-de';
 function specialExamError(text, publishing = false) {
   const { levels, errors } = parseBank(text);
@@ -42,7 +42,8 @@ export async function POST(req) {
     const chuong = special ? SPECIAL_TOPIC : phan === 'on-tap' ? null : (String(b.chuong || '').trim() || null);
     if (phan === 'thi-dau' && !new RegExp(`^k${grade}-c\\d+$`).test(chuong || '')) return fail('Kho Thi đấu cần chọn chương');
     if (phan === 'bai-mau' && !new RegExp(`^k${grade}-c\\d+$`).test(chuong || '')) return fail('Bài mẫu cần chọn chương');
-    const code = chuong && /^k\d+-[a-z0-9-]+$/.test(chuong) ? chuong.replace(/^k\d+-/, '') + '-' + (phan === 'bai-mau' ? 'mau-' : '') : '';
+    if (phan === 'anh' && !new RegExp(`^a${grade}-u\\d+$`).test(chuong || '')) return fail('Unit Tiếng Anh cần mã dạng a<khối>-u<số>');
+    const code = phan === 'anh' ? 'anh-' + chuong.replace(/^a\d+-/, '') + '-' : chuong && /^k\d+-[a-z0-9-]+$/.test(chuong) ? chuong.replace(/^k\d+-/, '') + '-' + (phan === 'bai-mau' ? 'mau-' : '') : '';
     const sl = slugify(title), base = `lop${grade}-${code}${phan === 'on-tap' && !/^de-/.test(sl) ? 'de-' : ''}${sl}`.slice(0, 80);
     // Không dùng LIKE: D1 trên Cloudflare giới hạn mẫu LIKE 50 byte, tên dài thì truy vấn lỗi và slug bị trùng (10/12/2026).
     let slug = base;
