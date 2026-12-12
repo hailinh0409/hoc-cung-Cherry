@@ -12,9 +12,29 @@ Thiết kế đồng bộ với Toán. Đang thử: **chỉ giáo viên vào đ�
 
 ## Thầy chốt 12/12/2026
 - Theo bộ Global Success: 12 Unit mỗi khối, chưa có bài Review. Trong app không ghi tên sách.
-- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Thầy chốt khoảng 20 bài/Unit:
-  Từ vựng 6 bài (mỗi bài khoảng 5 từ mới, 2 bài cuối ôn trộn) · Ngữ pháp 1: 4 bài · Ngữ pháp 2: 4 bài · Giao tiếp (cụm câu hằng ngày): 2 bài · Đọc hiểu ngắn: 2 bài · Ôn tập Unit: 2 bài.
+- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Thầy chốt thêm (12/12 tối): mỗi trạm 4–5 bài như Toán, **cuối mỗi trạm có bài tổng hợp**.
+  Khung một Unit (khoảng 26 bài, ~390 câu):
+
+  | Trạm | Bài |
+  |---|---|
+  | Từ vựng 1 (nửa đầu từ mới) | 4 bài + Tổng hợp |
+  | Từ vựng 2 (nửa sau từ mới, cụm từ) | 4 bài + Tổng hợp |
+  | Ngữ pháp 1 | 4 bài + Tổng hợp |
+  | Ngữ pháp 2 | 4 bài + Tổng hợp |
+  | Đọc và Viết | 4 bài + Tổng hợp |
+  | Ôn tập Unit (rương cuối Unit) | 1 bài 12–15 câu trộn cả Unit |
+
+  Bài Tổng hợp: `\mannho{Tổng hợp}` cuối trạm, chỉ gồm câu `\muc{3}` (câu mới trộn các bài của trạm), app vẽ ô cúp như màn 🏆 của Toán.
+  Ôn tập Unit: trạm `\ruong` cuối Unit (như rương cuối bài Toán), 12–15 câu.
 - Nghe và phát âm: để sau. Chỉ giáo viên thấy trước. Sao, quả, XP, xếp hạng: chung luật với Toán.
+
+## Nguồn soạn (thầy chốt 12/12/2026)
+Nguồn chính: tài liệu của cô Ngọc trên Google Drive thầy, `H:\My Drive\10. Bích Ngọc\Anh 6`, `Anh 7`, `Anh 9`
+(Drive: thư mục "10. Bích Ngọc", id 18vOs5AGQmPdFswt0mlZhPEcoC-g76Bub; Anh 6 id 1GKc-VId-jA1yfZizLHywBifa-qmyB1XS, Anh 7 id 12tmU3zkNAs188OoUI4tSwgkkmKy6hmtx, Anh 9 id 1cGcAEA7s76APuoMOrOEyoZT6ChePDxWK). Chưa có Anh 8.
+- Mỗi Unit một phiếu `UNIT n.pdf`: I. Vocabulary and Grammar (bảng 30–50 từ có phiên âm, nghĩa; trắc nghiệm từ; điền từ trong khung; 2 điểm ngữ pháp; tìm lỗi sai), II. Reading (điền từ vào đoạn, đọc hiểu, lớp 9 thêm biển báo/thông báo), III. Writing (sắp xếp từ thành câu, viết lại câu). Kèm `UNIT n_test từ vựng.pdf`, `30 MINUTE TEST_Unit n.pdf` (lớp 7), `TEST FOR UNIT n.pdf` (lớp 9), chuyên đề ngữ pháp riêng.
+- Đang có: Anh 6 chỉ Unit 4–5 và Tổng hợp ngữ pháp HKI; Anh 7 Unit 1–11; Anh 9 Unit 1–12 và đề ôn vào 10.
+- Ánh xạ vào khung: bảng từ → 2 trạm Từ vựng (chia đôi danh sách từ, mỗi bài khoảng 5–6 từ); 2 điểm ngữ pháp của phiếu → Ngữ pháp 1, 2; Reading + Writing + câu giao tiếp → Đọc và Viết (điền từ vào đoạn ngắn, đọc hiểu, sắp xếp từ thành câu, chọn câu viết lại cùng nghĩa); đề test của Unit → bài Tổng hợp và rương Ôn tập Unit.
+- Dùng nguồn để chọn từ, điểm ngữ pháp, dạng câu; câu hỏi viết lại bằng lời của mình, câu ngắn hợp màn điện thoại (2–3 phút một bài 15 câu), không chép nguyên đoạn đọc dài.
 
 ## Soạn một Unit
 Mỗi Unit là một chủ đề trong `ltt_topics`: `phan='anh'`, `grade=<khối>`, `chuong='a<khối>-u<số Unit>'` (vd `a6-u1`).
@@ -29,10 +49,18 @@ Tạo bằng nút **+ Dán bài** ở hàng Unit trên Trang chủ Tiếng Anh (
 ...
 \mannho{Từ vựng 2}
 ...
+\mannho{Tổng hợp}          % bài tổng hợp cuối trạm: chỉ câu \muc{3}
+...
 \end{tram}
 \begin{tram}{Ngữ pháp}
 \tienganh
 \mannho{Ngữ pháp 1}
+...
+\end{tram}
+...
+\begin{tram}{Ôn tập Unit}
+\tienganh
+\ruong                       % rương cuối Unit, 12–15 câu, không chia bài
 ...
 \end{tram}
 ```
