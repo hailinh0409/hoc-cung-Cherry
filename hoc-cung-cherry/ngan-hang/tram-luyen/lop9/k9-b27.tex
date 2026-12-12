@@ -619,10 +619,7 @@ Nối mỗi số đo góc ở tâm với số đo góc nội tiếp cùng chắn
 \tkzDefPoint(0.932042,1.1107644){B}
 \tkzDefPoint(-0.2517899,-1.4279712){C}
 \tkzDrawCircle(O,A)
-\tkzDrawSegment(A,C)
-\tkzDrawSegment(B,C)
-\tkzDrawSegment(O,A)
-\tkzDrawSegment(O,B)
+\tkzDrawSegments(A,C B,C O,A O,B)
 \tkzDrawPoints(O,A,B,C)
 \tkzLabelPoints[below](O)
 \tkzLabelPoints[above](A)
@@ -1007,7 +1004,7 @@ Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
 \end{tikzpicture}
 \dong{Góc $\widehat{AOB}$ là góc tù.}
 \dong{Góc $\widehat{ACB}$ có số đo ${{a/2}}^\circ$.}
-\dongsai{Góc $\widehat{ACB}$ là góc tù.}{Số đo góc nội tiếp nhỏ hơn một góc vuông.}
+\dongsai{Góc $\widehat{ACB}$ là góc tù.}{Góc $\widehat{ACB}$ bằng ${{a/2}}^\circ$, nhỏ hơn $90^\circ$.}
 \loigiai{Góc $\widehat{ACB}$ có số đo ${{a/2}}^\circ$ nên là góc nhọn.}
 \end{exloi}
 
@@ -1395,12 +1392,12 @@ Cho đường kính $AB$. Biết $\widehat{ABC}$ có số đo ${{a}}^\circ$. Tí
 \begin{exfb}
 \muc{3}
 %@ a = chon(52, 54, 58)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{ACD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BAD}$ theo độ.
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{ACD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BAD}$ theo độ.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.45,0){A}
 \tkzDefPoint(1.45,0){B}
-\tkzDefPoint(-1.1877705,-0.8316858){C}
+\tkzDefPoint(1.280274,-0.6807338){C}
 \tkzDefPoint(0.4480746,-1.3790319){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
@@ -1413,7 +1410,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[above](O)
 \tkzLabelPoints[left](A)
 \tkzLabelPoints[right](B)
-\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](C)
 \tkzLabelPoints[below](D)
 \end{tikzpicture}
 \shortans{{{90-a}}}
@@ -1425,12 +1422,12 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \begin{exdien}
 \muc{3}
 %@ a = chon(34, 38, 42)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{BCD}$ bằng ${{a}}^\circ$. Kéo số đo của góc $\widehat{ABD}$. \dien{${{90-a}}^\circ$}
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{BCD}$ bằng ${{a}}^\circ$. Kéo số đo của góc $\widehat{ABD}$. \dien{${{90-a}}^\circ$}
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.4233594,-0.276673){A}
 \tkzDefPoint(1.4233594,0.276673){B}
-\tkzDefPoint(1.2681986,-0.7029739){C}
+\tkzDefPoint(-0.7468052,-1.2428926){C}
 \tkzDefPoint(0.6582862,-1.2919595){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
@@ -1443,7 +1440,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[above](O)
 \tkzLabelPoints[left](A)
 \tkzLabelPoints[right](B)
-\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](C)
 \tkzLabelPoints[below right](D)
 \end{tikzpicture}
 \thenhieu{${{a}}^\circ$}{${{180-a}}^\circ$}
@@ -1453,13 +1450,43 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \begin{exfb}
 \muc{3}
 %@ a = chon(24, 28, 32)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{ACD}$ theo độ.
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{ACD}$ theo độ.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.4005924,0.3752876){A}
 \tkzDefPoint(1.4005924,-0.3752876){B}
-\tkzDefPoint(-1.3866419,-0.423939){C}
-\tkzDefPoint(0.4720738,-1.3710019){D}
+\tkzDefPoint(1.2160723,-0.7897266){C}
+\tkzDefPoint(0.276673,-1.4233594){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
+\loigiai{$\widehat{ABD}$ bằng $\widehat{ACD}$ vì cùng chắn cung $AD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}$ phụ với $\widehat{ABD}$. $\widehat{ACD}$ bằng ${{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(66, 70, 74)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{BCD}$ bằng ${{a}}^\circ$. Chọn số đo của góc $\widehat{ABD}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3536916,0.5196335){A}
+\tkzDefPoint(1.3536916,-0.5196335){B}
+\tkzDefPoint(-1.4391919,0.1767105){C}
+\tkzDefPoint(-1.1877705,-0.8316858){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
 \tkzDrawSegment(A,C)
@@ -1472,37 +1499,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[left](A)
 \tkzLabelPoints[right](B)
 \tkzLabelPoints[left](C)
-\tkzLabelPoints[below](D)
-\end{tikzpicture}
-\shortans{{{90-a}}}
-\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
-\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
-\loigiai{$\widehat{ABD}$ bằng $\widehat{ACD}$ vì cùng chắn cung $AD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}$ phụ với $\widehat{ABD}$. $\widehat{ACD}$ bằng ${{90-a}}^\circ$.}
-\end{exfb}
-
-\begin{ex}
-\muc{3}
-%@ a = chon(66, 70, 74)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{BCD}$ bằng ${{a}}^\circ$. Chọn số đo của góc $\widehat{ABD}$.
-\begin{tikzpicture}
-\tkzDefPoint(0,0){O}
-\tkzDefPoint(-1.3536916,0.5196335){A}
-\tkzDefPoint(1.3536916,-0.5196335){B}
-\tkzDefPoint(0,-1.45){C}
-\tkzDefPoint(-1.3710019,-0.4720738){D}
-\tkzDrawCircle(O,A)
-\tkzDrawSegment(A,B)
-\tkzDrawSegment(A,C)
-\tkzDrawSegment(B,C)
-\tkzDrawSegment(A,D)
-\tkzDrawSegment(B,D)
-\tkzDrawSegment(C,D)
-\tkzDrawPoints(O,A,B,C,D)
-\tkzLabelPoints[above](O)
-\tkzLabelPoints[left](A)
-\tkzLabelPoints[right](B)
-\tkzLabelPoints[below](C)
-\tkzLabelPoints[left](D)
+\tkzLabelPoints[below left](D)
 \end{tikzpicture}
 \choice{\True ${{90-a}}^\circ$}{${{a}}^\circ$ \sai{Cần dùng thêm tổng hai góc nhọn trong tam giác vuông.}}{${{180-a}}^\circ$ \sai{Góc thứ ba của tam giác là góc vuông.}}
 \loigiai{$\widehat{BAD}$ bằng $\widehat{BCD}$ vì cùng chắn cung $BD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{ABD}$ phụ với $\widehat{BAD}$. $\widehat{ABD}$ bằng ${{90-a}}^\circ$.}
@@ -1511,12 +1508,12 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \begin{exloi}
 \muc{3}
 %@ a = chon(56, 60, 64)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.3246409,-0.5897681){A}
 \tkzDefPoint(1.3246409,0.5897681){B}
-\tkzDefPoint(-0.9512856,-1.0943289){C}
+\tkzDefPoint(1.0604629,-0.9888976){C}
 \tkzDefPoint(-0.201801,-1.4358887){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
@@ -1529,7 +1526,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[above](O)
 \tkzLabelPoints[below left](A)
 \tkzLabelPoints[above right](B)
-\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](C)
 \tkzLabelPoints[below](D)
 \end{tikzpicture}
 \dong{Góc $\widehat{ADB}$ là góc vuông.}
@@ -1541,12 +1538,12 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \begin{exfb}
 \muc{3}
 %@ a = chon(74, 76, 78)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{ABD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BCD}$ theo độ.
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{ABD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BCD}$ theo độ.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.2428926,-0.7468052){A}
 \tkzDefPoint(1.2428926,0.7468052){B}
-\tkzDefPoint(1.4069288,0.3507867){C}
+\tkzDefPoint(0.326179,-1.4128366){C}
 \tkzDefPoint(1.4444823,-0.1263758){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
@@ -1559,7 +1556,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[above](O)
 \tkzLabelPoints[below left](A)
 \tkzLabelPoints[above right](B)
-\tkzLabelPoints[right](C)
+\tkzLabelPoints[below](C)
 \tkzLabelPoints[right](D)
 \end{tikzpicture}
 \shortans{{{90-a}}}
@@ -1571,12 +1568,12 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \begin{exfb}
 \muc{3}
 %@ a = chon(40, 44, 46)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{ACD}$ theo độ.
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{ACD}$ theo độ.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.2428926,0.7468052){A}
 \tkzDefPoint(1.2428926,-0.7468052){B}
-\tkzDefPoint(-1.4480128,0.0758871){C}
+\tkzDefPoint(0.5431796,-1.3444166){C}
 \tkzDefPoint(-0.7468052,-1.2428926){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
@@ -1589,7 +1586,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[above](O)
 \tkzLabelPoints[above left](A)
 \tkzLabelPoints[below right](B)
-\tkzLabelPoints[left](C)
+\tkzLabelPoints[below right](C)
 \tkzLabelPoints[below left](D)
 \end{tikzpicture}
 \shortans{{{90-a}}}
@@ -1759,12 +1756,12 @@ Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
 \muc{3}
 \kn{k9-b27:3}
 %@ a = chon(50, 54, 56)
-Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình. Biết $\widehat{ABD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BCD}$ theo độ.
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{ABD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BCD}$ theo độ.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){O}
 \tkzDefPoint(-1.3625543,-0.4959292){A}
 \tkzDefPoint(1.3625543,0.4959292){B}
-\tkzDefPoint(1.334732,-0.5665601){C}
+\tkzDefPoint(-0.8927091,-1.1426156){C}
 \tkzDefPoint(0.2517899,-1.4279712){D}
 \tkzDrawCircle(O,A)
 \tkzDrawSegment(A,B)
@@ -1777,7 +1774,7 @@ Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đư�
 \tkzLabelPoints[above](O)
 \tkzLabelPoints[left](A)
 \tkzLabelPoints[right](B)
-\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](C)
 \tkzLabelPoints[below](D)
 \end{tikzpicture}
 \shortans{{{90-a}}}
