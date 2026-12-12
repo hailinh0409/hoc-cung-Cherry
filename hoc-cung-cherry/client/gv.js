@@ -525,8 +525,8 @@ function bankCopy(x){const des=bankDes(x.t.khoi).filter(d=>d!==x.t);
 function bankPaste(x,d){const blk=x.b.raw.trim();if(d.raw.includes(blk)){closeOvl();return toast('Câu này đã có trong đề.')}
   const text=d.raw.replace(/\s*$/,'')+'\n\n'+blk+'\n';if(parseTopic(text).errors.length>d.errors.length)return msgBox('Chưa chép được','Chép câu này làm đề phát sinh lỗi.');
   saveText(d,text,'Đã chép vào '+esc(d.title)+'.')}
-function bankNewDe(k,then){const special=k===CHUYEN_TOAN;overlay(`<h2>${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</h2><div class="form"><label>Tên đề<input class="name" id="nT" placeholder="Ví dụ: Đề ôn giữa học kì I số 1"></label>
-    ${special?'<p>Đề tự luận</p>':`<label>Khối<select class="name" id="nK">${KHOI.map(x=>`<option ${x===k?'selected':''}>${x}</option>`).join('')}</select></label>
+function bankNewDe(k,then){const special=k===CHUYEN_TOAN;overlay(`<h2>${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</h2><div class="form"><label>Tên đề<input class="name" id="nT" placeholder="Ví dụ: ${special?'Đề thi vào 10 chuyên Toán Hà Nội 2025–2026':'Đề ôn giữa học kì I số 1'}"></label>
+    ${special?'<p>Đề tự luận. Tên có "HSG" hoặc "học sinh giỏi" thì vào nhóm Học sinh giỏi.</p>':`<label>Khối<select class="name" id="nK">${KHOI.map(x=>`<option ${x===k?'selected':''}>${x}</option>`).join('')}</select></label>
     <label>Loại đề<select class="name" id="nL"><option value="tn">Phần 1 · Trắc nghiệm (TN)</option><option value="tl">Phần 2 · Tự luận (TL)</option></select></label>`}<div id="nE"></div>
     <button class="btn" id="nS">Tạo đề (nháp)</button><button class="btn alt" id="nC">Hủy</button></div>`);
   $('#nC').onclick=closeOvl;$('#nS').onclick=async()=>{const title=$('#nT').value.trim(),khoi=special?CHUYEN_TOAN:$('#nK').value;if(!title){$('#nE').innerHTML='<div class="err">Thầy nhập tên đề.</div>';return}

@@ -17,8 +17,8 @@ const TT_TRO={
   nn:{n:'Nối nhanh',c:'#3aa8e0',d:'#2584b8',moc:8,ico:'⇄',m:'Chạm hai thẻ bằng nhau'},
   nc:{n:'Nhẩm chớp',c:'#ff7a59',d:'#e85a3a',moc:10,ico:'7×8',m:'Tính nhẩm, chọn đáp án đúng',an:1},
   pq:{n:'Phán quyết',c:'#8d7bff',d:'#6a57e0',moc:12,ico:'Đ/S',m:'Đúng hay sai?',an:1},
-  // Đố IQ (thầy yêu cầu 12/12/2026, client/do-iq.js): 10 câu, điểm theo số câu đúng và thời gian, thang 100 ± 15; gv:1 = bản đầu chỉ giáo viên thấy
-  iq:{n:'Đố IQ',c:'#2fd18b',d:'#1fa56b',moc:100,ico:'IQ',m:'Tìm quy luật',gv:1}};
+  // Đố IQ (thầy yêu cầu 12/12/2026, client/do-iq.js): 10 câu, điểm theo số câu đúng và thời gian, thang 100 ± 15; mở cho học sinh 12/12
+  iq:{n:'Đố IQ',c:'#2fd18b',d:'#1fa56b',moc:100,ico:'IQ',m:'Tìm quy luật'}};
 // Thầy chốt 12/12/2026: TẠM ẩn Nhẩm chớp và Phán quyết (an:1), chỉ giữ Nối nhanh. Mã còn nguyên: bỏ an:1 là trò hiện lại.
 const ttHien=()=>Object.entries(TT_TRO).filter(([,X])=>!X.an&&(!X.gv||ACC&&ACC.teacher));
 const TT_BOLT=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z" fill="#ff7a59" stroke="#b8285c" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
