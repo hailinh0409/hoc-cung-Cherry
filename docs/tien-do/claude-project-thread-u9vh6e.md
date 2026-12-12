@@ -17,7 +17,7 @@ Thầy (12/12): "Tạo vỏ cho môn Tiếng Anh. 1. Khối 6 đến 9 dạng da
 
 ## Đã xong (đã commit)
 - [x] Chọn khối, Trang chủ Unit, trang Unit dùng chung trang bài Toán — `client/anh.js`, `anh.css`, `duong-man.js`, `trang-chu.js`
-- [x] Lệnh `\tienganh` (không Trộn nhanh, bài 12–15 câu) — `lib/latex.js`
+- [x] Lệnh `\tienganh` (không Trộn nhanh, bài 12–15 câu, trạm tối đa 120 câu) — `lib/latex.js`
 - [x] Máy chủ nhận `phan='anh'`, Thi đấu bỏ Unit Anh — `app/api/admin/topic/route.js`, `lib/rut-de.js`
 - [x] Test `tests/tieng-anh.test.mjs`, Unit mẫu `docs/tieng-anh/mau-unit.tex`
 

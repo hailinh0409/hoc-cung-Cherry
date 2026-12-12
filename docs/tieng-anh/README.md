@@ -10,6 +10,12 @@ Thiết kế đồng bộ với Toán. Đang thử: **chỉ giáo viên vào đ�
    và mỗi **bài micro** là một ô tròn. Bài micro làm **lần lượt**; xong bài có phiếu tổng kết (đúng, thời gian, sao) và nút "Màn tiếp ›".
 4. Sao, XP, chuỗi ngày, xếp hạng chăm chỉ: chung luật với Toán. Unit Tiếng Anh **không** vào Thi đấu Toán, không hiện trên bản đồ Toán.
 
+## Thầy chốt 12/12/2026
+- Theo bộ Global Success: 12 Unit mỗi khối, chưa có bài Review. Trong app không ghi tên sách.
+- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Đề xuất khoảng 20 bài/Unit (chờ thầy chốt cách chia):
+  Từ vựng 6 bài (mỗi bài khoảng 5 từ mới, 2 bài cuối ôn trộn) · Ngữ pháp 1: 4 bài · Ngữ pháp 2: 4 bài · Giao tiếp (cụm câu hằng ngày): 2 bài · Đọc hiểu ngắn: 2 bài · Ôn tập Unit: 2 bài.
+- Nghe và phát âm: để sau. Chỉ giáo viên thấy trước. Sao, quả, XP, xếp hạng: chung luật với Toán.
+
 ## Soạn một Unit
 Mỗi Unit là một chủ đề trong `ltt_topics`: `phan='anh'`, `grade=<khối>`, `chuong='a<khối>-u<số Unit>'` (vd `a6-u1`).
 Tạo bằng nút **+ Dán bài** ở hàng Unit trên Trang chủ Tiếng Anh (tài khoản giáo viên); bài mới là Nháp.
@@ -17,7 +23,7 @@ Tạo bằng nút **+ Dán bài** ở hàng Unit trên Trang chủ Tiếng Anh (
 ```latex
 \chude{My New School}
 \begin{tram}{Từ vựng}        % một phần của Unit, hiện thành dải tên
-\tienganh                    % trạm Tiếng Anh: không chèn màn Trộn nhanh, bài micro 12–15 câu, trạm tối đa 60 câu
+\tienganh                    % trạm Tiếng Anh: không chèn màn Trộn nhanh, bài micro 12–15 câu, trạm tối đa 120 câu (8 bài)
 \mannho{Từ vựng 1}           % một bài micro (2–3 phút)
 \begin{ex} ... \end{ex}
 ...
