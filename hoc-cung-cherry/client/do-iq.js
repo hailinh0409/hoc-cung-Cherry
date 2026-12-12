@@ -139,11 +139,12 @@ const IQ_SO_KHAC=[
 function iqDayMcq(day,ok,nh,loi){const ds=iqTron([ok,...iqTron([...new Set(nh)].filter(x=>x!==ok&&!day.includes(x))).slice(0,3)]);
   return ds.length===4?{lenh:'Số nào điền vào dấu ?',day,chon:ds,dung:ds.indexOf(ok),loi}:null}
 const IQ_DAY=[ // [khối, chương, mức tối thiểu, sinh 5 số, lời quy luật]
-  [6,1,1,()=>{const a=iqR(1,12),d=iqR(2,6);return[[0,1,2,3,4].map(i=>a+d*i),`Mỗi số hơn số trước ${d}`]}],
-  [6,3,5,()=>{const a=iqR(4,12),d=-iqR(2,5);return[[0,1,2,3,4].map(i=>a+d*i),`Mỗi số kém số trước ${-d}`]}],
-  [6,1,1,()=>{const a=iqR(1,3),r=iqPick([2,3]);return[[0,1,2,3,4].map(i=>a*r**i),`Mỗi số gấp ${r} lần số trước`]}],
-  [6,1,2,()=>{const a=iqR(1,5);return[[0,1,2,3,4].map(i=>(a+i)**2),'Các số chính phương liên tiếp']}],
-  [6,1,3,()=>{const a=iqR(1,9);let x=a;return[[0,1,2,3,4].map(i=>{const y=x;x+=i+1;return y}),'Lần lượt cộng 1, 2, 3, 4']}],
+  [6,1,1,()=>{const a=iqR(1,20),d=iqR(2,9);return[[0,1,2,3,4].map(i=>a+d*i),`Mỗi số hơn số trước ${d}`]}],
+  [6,3,5,()=>{const a=iqR(4,20),d=-iqR(2,7);return[[0,1,2,3,4].map(i=>a+d*i),`Mỗi số kém số trước ${-d}`]}],
+  [6,1,1,()=>{const a=iqR(1,5),r=iqPick([2,3]);return[[0,1,2,3,4].map(i=>a*r**i),`Mỗi số gấp ${r} lần số trước`]}],
+  [6,1,2,()=>{const a=iqR(1,8);return[[0,1,2,3,4].map(i=>(a+i)**2),'Các số chính phương liên tiếp']}],
+  [6,1,3,()=>{const a=iqR(1,6),c=iqPick([1,-1]);return[[0,1,2,3,4].map(i=>(a+i)**2+c),`Số chính phương liên tiếp ${c>0?'cộng':'trừ'} 1`]}],
+  [6,1,3,()=>{const a=iqR(1,15),b=iqPick([1,2]);let x=a;return[[0,1,2,3,4].map(i=>{const y=x;x+=b*(i+1);return y}),b===1?'Lần lượt cộng 1, 2, 3, 4':'Lần lượt cộng 2, 4, 6, 8']}],
   [6,1,6,()=>{const a=iqR(1,3),b=iqR(1,4),o=[a,b];while(o.length<5)o.push(o[o.length-1]+o[o.length-2]);return[o,'Mỗi số bằng tổng hai số đứng trước']}],
   [6,1,6,()=>{const a=iqR(5,12),u=iqR(3,6),d=iqR(1,u-1);let x=a;return[[0,1,2,3,4].map(i=>{const y=x;x+=i%2?-d:u;return y}),`Xen kẽ cộng ${u}, trừ ${d}`]}],
   [6,3,5,()=>{const a=iqPick([1,-1]);return[[0,1,2,3,4].map(i=>a*(-2)**i),'Mỗi số bằng số trước nhân −2']}],
@@ -212,15 +213,22 @@ function iqCau(dang,L){for(let i=0;i<20;i++){const q=IQ_DANG[dang](L);if(q&&q.ch
 // thứ tự dạng của một lượt: trộn đủ 6 dạng, không hai câu liền cùng dạng
 function iqThuTu(){const ks=['hk','ht','sk','st','hs','hq'];let o=[];while(o.length<IQ_CAU){const a=iqTron(ks);if(o.length&&a[0]===o[o.length-1])a.push(a.shift());o=o.concat(a)}return o.slice(0,IQ_CAU)}
 
+/* ===== chống lặp (thầy hỏi 12/12): máy nhớ 1000 câu gần nhất em đã gặp, câu mới trùng thì sinh câu khác ===== */
+const IQ_NHO=1000,iqGapKhoa=()=>'iq-gap-'+(typeof ACC!=='undefined'&&ACC&&ACC.id||'');
+const iqBam=q=>{const t=JSON.stringify([q.day,q.dong,q.hoi,[...q.chon].sort()]).replace(/iqg\d+/g,'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return(h>>>0).toString(36)};
+function iqGap(){let a=[];try{a=JSON.parse(localStorage.getItem(iqGapKhoa())||'[]')}catch(e){}return Array.isArray(a)?a:[]}
+function iqCauMoi(dang,L,gap){let q=null;for(let i=0;i<40;i++){q=iqCau(dang,L);if(!gap.has(iqBam(q)))break}gap.add(iqBam(q));q.id=iqBam(q);return q}
+function iqGapLuu(ids){try{localStorage.setItem(iqGapKhoa(),JSON.stringify([...iqGap(),...ids].slice(-IQ_NHO)))}catch(e){}}
+
 /* ===== màn chơi (client/thu-thach.js ttChoi gọi khi g = 'iq') ===== */
 function iqChoi(st){
   IQ_K=st.k;IQ_MOC=TT_MOC;
-  const s=$('#thuthach .ttsan'),thu=iqThuTu();
+  const s=$('#thuthach .ttsan'),thu=iqThuTu(),gap=new Set(iqGap()),da=[];
   st.cau=0;st.dungSo=0;st.tho=0;st.nhanh=0;const nh=$('#thuthach .ttdiem small');if(nh)nh.textContent='Đúng';
   const g=$('#thuthach .ttgio');g.classList.add('iq');
   const cau=()=>{
-    if(st.xong)return;if(st.cau>=IQ_CAU)return iqKet(st);
-    const q=iqCau(thu[st.cau],iqMucCau(st.cau));st.q=q;
+    if(st.xong)return;if(st.cau>=IQ_CAU){iqGapLuu(da);return iqKet(st)}
+    const q=iqCauMoi(thu[st.cau],iqMucCau(st.cau),gap);st.q=q;da.push(q.id);
     $('#ttGio').style.width=(st.cau*100/IQ_CAU)+'%';$('#ttGs').textContent=`Câu ${st.cau+1}/${IQ_CAU}`;
     const day=q.day?`<div class="iqday">${q.day.map(x=>`<span class="${q.dayHinh?'iqo':'iqso'}"><span>${x}</span></span>`).join('')}<span class="${q.dayHinh?'iqo':'iqso'} hoi">?</span></div>`:'';
     const dong=q.dong?`<div class="iqdong">${q.dong.map(x=>`<p>${x}</p>`).join('')}<p class="hoi">${q.hoi}</p></div>`:'';

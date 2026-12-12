@@ -7,9 +7,10 @@ import vm from 'node:vm';
 
 const src = readFileSync(new URL('../client/do-iq.js', import.meta.url), 'utf8');
 const code = src.slice(0, src.indexOf('/* ===== màn chơi'));
-const ctx = { Math, JSON, Set, Array, Number, String, Object };
+const store = {};
+const ctx = { Math, JSON, Set, Array, Number, String, Object, localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } } };
 vm.createContext(ctx);
-vm.runInContext(code + ';globalThis.__I={iqCau,iqDiem,iqThang,iqMucCau,iqThuTu,dat:(k,m)=>{IQ_K=k;IQ_MOC=m},co:iqCo};', ctx);
+vm.runInContext(code + ';globalThis.__I={iqCauMoi,iqGap,iqGapLuu,iqCau,iqDiem,iqThang,iqMucCau,iqThuTu,dat:(k,m)=>{IQ_K=k;IQ_MOC=m},co:iqCo};', ctx);
 const I = ctx.__I;
 const DANG = ['hk', 'ht', 'sk', 'st', 'hs', 'hq'];
 
@@ -60,4 +61,16 @@ test('điểm theo cả số câu đúng và thời gian', () => {
   assert.equal(I.iqThang(1500, 9), 145);
   assert.equal(I.iqThang(9999, 9), 145);
   for (let i = 1; i < 10; i++) assert.ok(I.iqMucCau(i) >= I.iqMucCau(i - 1));
+});
+
+test('chống lặp: 50 lượt liền (500 câu) không gặp lại câu nào', () => {
+  for (const k of [6, 9]) {
+    I.dat(k, 0);
+    const da = new Set();
+    for (let l = 0; l < 50; l++) {
+      const gap = new Set(I.iqGap()), ids = [], thu = I.iqThuTu();
+      for (let c = 0; c < 10; c++) { const q = I.iqCauMoi(thu[c], I.iqMucCau(c), gap); assert.ok(!da.has(q.id), `lớp ${k} lượt ${l}: lặp câu`); da.add(q.id); ids.push(q.id); }
+      I.iqGapLuu(ids);
+    }
+  }
 });

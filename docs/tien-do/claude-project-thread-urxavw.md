@@ -10,5 +10,6 @@ Thầy chốt thêm 12/12: điểm hiện theo thang tham chiếu IQ (100 ± 15,
 - [x] client/thu-thach.js: thêm trò `iq` (gv:1, chỉ giáo viên thấy), điểm thô = đúng 100, ≤ 5 giây +50, ≤ 10 giây +25 (thầy dặn rõ ràng, công bằng), đổi sang thang 100 ± 15 (IQ_CHUAN)
 - [x] lib/xep-hang.js: thêm `iq` vào TT_TRO cho top 10 mọi thời gian
 - [x] tests/do-iq.test.mjs; dựng lại public/moi.js; chụp ảnh điện thoại (project files tro-logic/anh/)
+- [x] Chống lặp: máy nhớ 1000 câu gần nhất (localStorage iq-gap-<id>); đo 300 lượt: không lặp trong 40 lượt gần nhất, lặp ~3% về sau
 - [ ] Thầy chơi thử trên app, chốt mở cho học sinh (bỏ gv:1)
 - [ ] Đủ dữ liệu thì tính lại μ, σ theo khối từ P.tt.iqr
