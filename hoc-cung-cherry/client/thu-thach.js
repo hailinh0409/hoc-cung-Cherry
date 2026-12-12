@@ -282,7 +282,7 @@ const TT_KH={cdot:'·',times:'×',gt:'>',lt:'<',Rightarrow:'⇒',circ:'°',left:
 const TT_OPS=new Set(['+','−','=','>','<','⇒','·','×',':']);
 const ttEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TT_CANSVG='<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 60 L2.6 54 L5.4 97 L10 1.5"/></svg>';
-function ttTex(s){let i=0,out='',truoc='';// truoc: loại mảnh vừa viết ('' đầu, 'op' dấu, 'mo' ngoặc mở, 'x' còn lại)
+function ttTex(s){let i=0,out='',truoc='',lmo=0;// truoc: loại mảnh vừa viết ('' đầu, 'op' dấu, 'mo' ngoặc mở, 'x' còn lại)
   const nhom=()=>{let d=1,j=i;while(j<s.length&&d){if(s[j]==='\\'){j+=2;continue}if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}const t=s.slice(i,j-1);i=j;return t};
   const doi=()=>{while(s[i]===' ')i++;if(s[i]==='{'){i++;return nhom()}if(s[i]==='\\'){const m=/^\\([a-zA-Z]+|.)/.exec(s.slice(i));i+=m[0].length;return m[0]}return s[i++]||''};
   const viet=(h,loai)=>{out+=h;truoc=loai};
@@ -297,14 +297,14 @@ function ttTex(s){let i=0,out='',truoc='';// truoc: loại mảnh vừa viết (
       else if(n==='begin'){const env=doi(),end='\\end{'+env+'}',j=s.indexOf(end,i),body=s.slice(i,j);i=j+end.length;
         viet(`<span class="txcs"><b>{</b><span>${body.split('\\\\').map(r=>`<span>${ttTex(r.trim())}</span>`).join('')}</span></span>`,'x')}
       else if(n===','||n===' '||n===';'){out+=' '}
-      else if(n in TT_KH){const t=TT_KH[n];if(!t)continue;if(TT_OPS.has(t))dau(t);else viet(t,'x')}
+      else if(n in TT_KH){const t=TT_KH[n];if(n==='left')lmo=1;if(!t)continue;if(TT_OPS.has(t))dau(t);else viet(t,'x')}
       else viet(ttEsc(n),'x');continue}
     if(c==='^'){i++;const a=doi();viet(`<sup>${ttTex(a)}</sup>`,'x');continue}
     if(c==='{'){i++;const g=nhom();if(g===',')viet(',','x');else viet(ttTex(g),'x');continue}
     if(c==='}'||c===' '){i++;continue}
     if(c==='-'||c==='−'){i++;dau('−');continue}
     if('+=:<>'.includes(c)){i++;dau(c);continue}
-    if(c==='|'){i++;viet('<span class="txab">|</span>',truoc===''||truoc==='op'||truoc==='mo'?'mo':'x');continue}
+    if(c==='|'){i++;viet('<span class="txab">|</span>',lmo||truoc===''||truoc==='op'||truoc==='mo'?'mo':'x');lmo=0;continue}// \left| luôn là | mở (−|−5| không thành − | − 5 |, thầy 12/12)
     if(c==='('||c==='['){i++;viet(c,'mo');continue}
     if(/[A-Za-z]/.test(c)){i++;viet(`<i>${c}</i>`,'x');continue}
     if(c===','){i++;viet(', ','x');continue}

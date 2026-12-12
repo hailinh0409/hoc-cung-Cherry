@@ -23,8 +23,9 @@ const iqPick=a=>a[Math.floor(Math.random()*a.length)];
 const iqTron=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=iqR(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const iqAm=n=>n<0?'−'+(-n):''+n;
 const iqSup=n=>`<sup>${n}</sup>`;
-const iqFr=(a,b)=>`<span class="iqfr"><i>${a}</i><i>${b}</i></span>`;
-const iqCan=n=>`√<span class="iqcn">${n}</span>`;
+// phân số, căn vẽ giống Nối nhanh (lớp .txf, .txr và móc SVG TT_CANSVG ở client/thu-thach.js; thầy báo 12/12 công thức hiện chưa đẹp)
+const iqFr=(a,b)=>`<span class="txf"><span>${a}</span><span>${b}</span></span>`;
+const iqCan=n=>typeof TT_CANSVG==='string'?`<span class="txr">${TT_CANSVG}<span>${n}</span></span>`:`√<span>${n}</span>`;
 // học tới đâu đố tới đó: K = khối của em, IQ_MOC = mốc chương của khối K (0 = chưa đặt)
 let IQ_K=9,IQ_MOC=0;
 const iqCo=(k,c)=>k<IQ_K||k===IQ_K&&(!IQ_MOC||c<=IQ_MOC);
@@ -190,8 +191,8 @@ function iqHeTheo(L){
 }
 const IQ_HE_SAI=[ // hệ thức theo quy tắc trong bài, một dòng sai: [khối, chương, sinh]
   [6,1,()=>{const odd=iqR(0,3),op=iqPick(['·',':']),bs=iqTron([2,3,5,7,10]).slice(0,4);
-    const a=bs.map((b,i)=>{let m=iqR(2,5),n=iqR(1,4);if(op===':')m=n+iqR(1,4);const ok=op==='·'?m+n:m-n;
-      let sai=op==='·'?m*n:Math.round(m/n);if(sai===ok||sai<1)sai=ok+1;return `${b}${iqSup(m)} ${op} ${b}${iqSup(n)} = ${b}${iqSup(i===odd?sai:ok)}`});
+    const a=bs.map((b,i)=>{let m=iqR(2,5),n=iqR(2,4);if(op===':')m=n+iqR(2,4);const ok=op==='·'?m+n:m-n;// không có số mũ 1
+      let sai=op==='·'?m*n:Math.round(m/n);if(sai===ok||sai<2)sai=ok+1;return `${b}${iqSup(m)} ${op} ${b}${iqSup(n)} = ${b}${iqSup(i===odd?sai:ok)}`});
     return{chon:a,dung:odd,loi:op==='·'?'Nhân hai lũy thừa cùng cơ số: giữ cơ số, cộng số mũ':'Chia hai lũy thừa cùng cơ số: giữ cơ số, trừ số mũ'}}],
   [8,2,()=>{const odd=iqR(0,3),dau=iqPick(['+','−']),ns=iqTron([1,2,3,4,5,6]).slice(0,4);
     const a=ns.map((n,i)=>{const s=i===odd?iqPick([n,2*n+2]):2*n;return `(x ${dau} ${n})${iqSup(2)} = x${iqSup(2)} ${dau} ${s===1?'':s}x + ${n*n}`});
