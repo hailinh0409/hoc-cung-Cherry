@@ -79,7 +79,7 @@ Tam giác $RST$ vuông tại $R$. Nối mỗi cạnh với biểu thức tính c
 \end{tikzpicture}
 \pair{$RT$}{$RS\cdot \cot T$}
 \pair{$ST$}{$RS:\sin T$}
-\loigiai{Đối với góc $T$, $RS$ là cạnh đối, $RT$ là cạnh kề và $ST$ là cạnh huyền.}
+\loigiai{Đối với góc $T$, $RS$ là cạnh đối. Do đó $RT=RS\cdot\cot T$ và $ST=RS:\sin T$.}
 \end{exmatch}
 
 \begin{exfb}
@@ -197,8 +197,8 @@ Tam giác $MNP$ vuông tại $M$. Nối các biểu thức tính cùng một c�
 
 \begin{exfb}
 \muc{2}
-%@ a = chon(8, 10)
-Tam giác $RST$ vuông tại $R$ có $\cos S=\dfrac{4}{5}$ và $RS={{a}}$. Tính $ST$ từ giá trị $\sin T=\cos S$.
+%@ a = chon(8, 12)
+Tam giác $RST$ vuông tại $R$ có $\cos S=\dfrac{4}{5}$ và $RS={{a}}$. Dùng $\sin T$ để tính $ST$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){R}
 \tkzDefPoint(2.4,0){S}
@@ -211,13 +211,13 @@ Tam giác $RST$ vuông tại $R$ có $\cos S=\dfrac{4}{5}$ và $RS={{a}}$. Tính
 \end{tikzpicture}
 \shortans{{{5*a/4}}}
 \saithuong{{{4*a/5}}}{Cạnh cần tìm là cạnh huyền, nên chia cạnh đối cho sin.}
-\loigiai{$ST=RS:\sin T={{a}}:\dfrac{4}{5}={{5*a/4}}$.}
+\loigiai{$\sin T=\cos S$ nên $ST=RS:\sin T={{a}}:\dfrac{4}{5}={{5*a/4}}$.}
 \end{exfb}
 
 \begin{exfb}
 \muc{2}
 %@ a = chon(12, 21)
-Tam giác $XYZ$ vuông tại $X$ có $XZ={{a}}$ và $\tan Y=\dfrac{3}{2}$. Tính $XY$ từ giá trị $\cot Z=\tan Y$.
+Tam giác $XYZ$ vuông tại $X$ có $XZ={{a}}$ và $\tan Y=\dfrac{3}{2}$. Dùng $\cot Z$ để tính $XY$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){X}
 \tkzDefPoint(1.7,0){Y}
@@ -230,7 +230,7 @@ Tam giác $XYZ$ vuông tại $X$ có $XZ={{a}}$ và $\tan Y=\dfrac{3}{2}$. Tính
 \end{tikzpicture}
 \shortans{{{2*a/3}}}
 \saithuong{{{3*a/2}}}{Đối với góc $Z$, $XY$ là cạnh đối. Lấy cạnh kề chia cho côtang.}
-\loigiai{$XY=XZ:\cot Z={{a}}:\dfrac{3}{2}={{2*a/3}}$.}
+\loigiai{$\cot Z=\tan Y$ nên $XY=XZ:\cot Z={{a}}:\dfrac{3}{2}={{2*a/3}}$.}
 \end{exfb}
 
 \begin{exloi}
@@ -255,7 +255,7 @@ Tam giác $UVW$ vuông tại $U$ có góc $V$ bằng ${{g}}^\circ$. Khi đổi h
 \begin{exfb}
 \muc{2}
 %@ a = chon(25, 35)
-Tam giác $FGH$ vuông tại $F$ có $GH={{a}}$ và $\sin G=\dfrac{3}{5}$. Tính $FH$ từ giá trị $\cos H=\sin G$.
+Tam giác $FGH$ vuông tại $F$ có $GH={{a}}$ và $\sin G=\dfrac{3}{5}$. Dùng $\cos H$ để tính $FH$.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){F}
 \tkzDefPoint(2.4,0){G}
@@ -268,7 +268,7 @@ Tam giác $FGH$ vuông tại $F$ có $GH={{a}}$ và $\sin G=\dfrac{3}{5}$. Tính
 \end{tikzpicture}
 \shortans{{{3*a/5}}}
 \saithuong{{{5*a/3}}}{Cạnh kề bằng cạnh huyền nhân với côsin của góc.}
-\loigiai{$FH=GH\cdot\cos H={{a}}\cdot\dfrac{3}{5}={{3*a/5}}$.}
+\loigiai{$\cos H=\sin G$ nên $FH=GH\cdot\cos H={{a}}\cdot\dfrac{3}{5}={{3*a/5}}$.}
 \end{exfb}
 
 \mannho{Tính đường cao trong hình phẳng}
@@ -488,7 +488,7 @@ Từ điểm $S$, người quan sát nhìn lên đỉnh cầu $T$ với góc nâ
 \begin{exfb}
 \muc{1}
 %@ g = chon(26, 34)
-Camera ở $C$ nhìn xuống tay nắm $P$. Đường ngắm $CP$ tạo với phương thẳng đứng $PH$ góc ${{g}}^\circ$, trong đó $H$ cùng độ cao với $C$. Tính góc hạ của camera theo độ.
+Camera $C$ nhìn xuống tay nắm $P$. Điểm $H$ ngay trên $P$ và ngang với $C$. Biết góc $CPH$ bằng ${{g}}^\circ$. Tính góc hạ theo độ.
 \begin{tikzpicture}
 \tkzDefPoint(0,0){H}
 \tkzDefPoint(1.32,0){C}
@@ -580,8 +580,8 @@ Dây cáp $BC$ dài $13$ mét, nối chân neo $B$ với điểm $C$ cao $5$ mé
 \begin{exdien}
 \muc{2}
 %@ t = chon(0, 1)
-%@ a = 10 + (2)*t
-%@ g = 14 + (3)*t
+%@ a = 10 + 2*t
+%@ g = 14 + 3*t
 %@ h = 90 - g
 Cầu dẫn $BC$ lên bến có độ chênh cao ${{a/10}}$ mét và hình chiếu ngang $AB$ dài $4$ mét. Dùng máy tính, làm tròn góc $B$ đến độ. \dien{${{g}}^\circ$}
 \begin{tikzpicture}
@@ -622,8 +622,8 @@ Hai tấm dốc $BC$ và $BE$ có chung mép cao $B$. Chân $C$ cách hình chi�
 \begin{exfb}
 \muc{2}
 %@ t = chon(0, 1)
-%@ a = 62 + (5)*t
-%@ g = 38 + (4)*t
+%@ a = 62 + 5*t
+%@ g = 38 + 4*t
 %@ h = 90 - g
 Dây kéo $MN$ dài $10$ mét. Đầu $M$ ở sàn ngang, đầu $N$ cao ${{a/10}}$ mét so với sàn. Dùng máy tính tìm góc nghiêng của dây so với sàn, làm tròn đến độ.
 \begin{tikzpicture}
@@ -644,8 +644,8 @@ Dây kéo $MN$ dài $10$ mét. Đầu $M$ ở sàn ngang, đầu $N$ cao ${{a/10
 \begin{exfb}
 \muc{2}
 %@ t = chon(0, 1)
-%@ a = 39 + (-8)*t
-%@ g = 67 + (5)*t
+%@ a = 39 - 8*t
+%@ g = 67 + 5*t
 %@ h = 90 - g
 Thanh giằng $PQ$ dài $10$ xentimét, hình chiếu $HP$ trên mặt đế dài ${{a/10}}$ xentimét. Dùng máy tính tìm góc giữa thanh và mặt đế, làm tròn đến độ.
 \begin{tikzpicture}
@@ -685,8 +685,8 @@ Mái kính $XY$ có hình chiếu ngang $HX$ dài $10$ mét và chênh cao $HY={
 \begin{exfb}
 \muc{2}
 %@ t = chon(0, 1)
-%@ a = 8 + (1)*t
-%@ g = 49 + (3)*t
+%@ a = 8 + t
+%@ g = 49 + 3*t
 %@ h = 90 - g
 Thanh chống $ST$ tựa vào mặt đứng $HT$. Chân thanh cách mặt đứng ${{a}}$ xentimét, đầu trên cao $7$ xentimét. Dùng máy tính tìm góc giữa thanh và mặt đứng, làm tròn đến độ.
 \begin{tikzpicture}
