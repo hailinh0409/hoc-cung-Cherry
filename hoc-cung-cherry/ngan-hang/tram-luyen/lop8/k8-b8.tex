@@ -1,0 +1,546 @@
+% =====================================================================
+% Toán 8 · Chương II. Hằng đẳng thức đáng nhớ và ứng dụng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b8 · phan: dai-so
+% =====================================================================
+\chude{Tổng và hiệu hai lập phương}
+
+\begin{tram}{Khai triển tổng, hiệu hai lập phương}
+\muctieu{Viết tổng và hiệu hai lập phương thành tích và nhận ra tổng hoặc hiệu hai lập phương từ tích tương ứng.}
+\yccd{8.A3 · Mô tả và vận dụng được hằng đẳng thức tổng hai lập phương và hiệu hai lập phương.}
+\kinang{k8-b8:1}
+
+\mannho{Viết thành tích}
+\begin{ex}
+\muc{1}
+Hai khối lập phương có cạnh $x$ và $2$. Chọn cách viết tổng thể tích $x^3+8$ thành tích.
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (0,2)--(.55,2.45)--(2.55,2.45)--(2,2);
+\draw (2.55,2.45)--(2.55,.45)--(2,0);
+\node[below=3pt] at (1,0) {$x$};
+\tkzDefPoint(3.35,0){E}
+\tkzDefPoint(4.55,0){F}
+\tkzDefPoint(4.55,1.2){G}
+\tkzDefPoint(3.35,1.2){H}
+\tkzDrawPolygon(E,F,G,H)
+\draw (3.35,1.2)--(3.7,1.5)--(4.9,1.5)--(4.55,1.2);
+\draw (4.9,1.5)--(4.9,.3)--(4.55,0);
+\node[below=3pt] at (3.95,0) {$2$};
+\end{tikzpicture}
+\choice{\True $(x+2)\cdot(x^2-2x+4)$}{$(x+2)\cdot(x^2+2x+4)$ \sai{Trong tổng hai lập phương, hạng tử giữa của thừa số thứ hai mang dấu trừ.}}{$(x+2)^3$ \sai{Lập phương của một tổng còn có hai hạng tử chứa tích của hai cạnh.}}
+\loigiai{$8=2^3$ nên $x^3+8=(x+2)\cdot(x^2-2x+4)$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Viết $y^3+{{a^3}}$ thành tích. \dien{$y+{{a}}$} $\cdot(y^2-{{a}}y+{{a^2}})$.
+\thenhieu{$y-{{a}}$}{$y+{{a^3}}$}
+\loigiai{Thừa số thứ nhất là tổng của $y$ và $ {{a}}$ vì $ {{a^3}}={{a}}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4)
+Điền số còn thiếu trong $z^3-{{a^3}}=(z-{{a}})\cdot(z^2+\square z+{{a^2}})$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Trong hiệu hai lập phương, hạng tử chứa $z$ trong ngoặc mang dấu cộng.}
+\loigiai{Hạng tử chứa $z$ trong ngoặc là $z\cdot{{a}}={{a}}z$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với tích bằng nó.
+\pair{$v^3+1$}{$(v+1)\cdot(v^2-v+1)$}
+\pair{$v^3-1$}{$(v-1)\cdot(v^2+v+1)$}
+\loigiai{Ở thừa số thứ hai, hạng tử chứa $v$ có dấu ngược với dấu giữa hai lập phương.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi viết $u^3-{{a^3}}$ thành tích.
+\dong{Viết $ {{a^3}}={{a}}^3$.}
+\dong{Thừa số thứ nhất là $u-{{a}}$.}
+\dongsai{Thừa số thứ hai là $u^2-{{a}}u+{{a^2}}$.}{Hiệu hai lập phương có hạng tử giữa mang dấu cộng trong thừa số thứ hai.}
+\loigiai{Thừa số thứ hai là $u^2+{{a}}u+{{a^2}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn cách viết $ {{a^3}}p^3+1$ thành tích.
+\choice{\True $({{a}}p+1)\cdot({{a^2}}p^2-{{a}}p+1)$}{$({{a}}p+1)\cdot({{a^2}}p^2+{{a}}p+1)$ \sai{Hạng tử tích của hai biểu thức đem lập phương cần mang dấu trừ.}}{$({{a}}p+1)\cdot({{a}}p^2-{{a}}p+1)$ \sai{Khi bình phương một đơn thức, bình phương cả hệ số.}}
+\loigiai{Hai biểu thức đem lập phương là $ {{a}}p$ và $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Viết $8s^3-t^3$ thành tích. \dien{$(2s-t)\cdot(4s^2+2st+t^2)$}.
+\thenhieu{$(2s-t)\cdot(4s^2-2st+t^2)$}{$(2s-t)^3$}
+\loigiai{$8s^3=(2s)^3$. Dùng hằng đẳng thức hiệu hai lập phương với $2s$ và $t$.}
+\end{exdien}
+
+\mannho{Thừa số thứ hai}
+\begin{exdien}
+\muc{1}
+Viết $x^3+1$ thành tích. $(x+1)\cdot$ \dien{$x^2-x+1$}.
+\thenhieu{$x^2+x+1$}{$x^2-2x+1$}
+\loigiai{Lấy bình phương của $x$, trừ tích $x\cdot1$, rồi cộng bình phương của $1$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2,3)
+Điền hai số còn thiếu trong $t^3+{{a^3}}=(t+{{a}})\cdot(t^2-\square t+\square)$.
+\oso{Số đứng sau dấu trừ}{{{a}}}
+\oso{Hạng tử tự do}{{{a^2}}}
+\loigiai{Thừa số thứ hai là $t^2-{{a}}t+{{a^2}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Chạm vào dòng sai về thừa số thứ hai trong $y^3-{{a^3}}=(y-{{a}})\cdot\square$.
+\dong{Hạng tử bậc hai là $y^2$.}
+\dongsai{Hạng tử bậc nhất là $-{{2*a}}y$.}{Dòng này dùng hạng tử giữa của bình phương một hiệu. Hiệu hai lập phương dùng tích $y\cdot{{a}}$ với dấu cộng.}
+\dong{Hạng tử tự do là $ {{a^2}}$.}
+\loigiai{Thừa số thứ hai là $y^2+{{a}}y+{{a^2}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4)
+Điền hệ số còn thiếu trong $8z^3-{{a^3}}=(2z-{{a}})\cdot(4z^2+\square z+{{a^2}})$.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Tích tạo hạng tử bậc nhất phải có cả hai thừa số $2z$ và $ {{a}}$.}
+\loigiai{$2z\cdot{{a}}={{2*a}}z$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Viết $u^3+{{a^3}}v^3$ thành tích. $(u+{{a}}v)\cdot$ \dien{$u^2-{{a}}uv+{{a^2}}v^2$}.
+\thenhieu{$u^2+{{a}}uv+{{a^2}}v^2$}{$u^2-{{a}}uv+{{a}}v^2$}
+\loigiai{Trừ tích $u\cdot{{a}}v$ và cộng bình phương của $ {{a}}v$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chọn thừa số thứ hai trong $27p^3-q^3=(3p-q)\cdot\square$.
+\choice{\True $9p^2+3pq+q^2$}{$9p^2-3pq+q^2$ \sai{Trong hiệu hai lập phương, tích của hai biểu thức đem lập phương được cộng vào.}}{$9p^2-6pq+q^2$ \sai{Biểu thức này là bình phương của thừa số thứ nhất.}}
+\loigiai{Cộng bình phương của $3p$, tích $3p\cdot q$ và bình phương của $q$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(3,5)
+Điền hai số còn thiếu trong $64w^3+{{a^3}}=(4w+{{a}})\cdot(\square w^2-\square w+{{a^2}})$.
+\oso{Hệ số của $w^2$}{16}
+\oso{Số đứng sau dấu trừ}{{{4*a}}}
+\loigiai{$(4w)^2=16w^2$ và $4w\cdot{{a}}={{4*a}}w$.}
+\end{exfbs}
+
+\mannho{Nhân ngược lại}
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Tìm hạng tử tự do sau khi nhân $(x-{{a}})\cdot(x^2+{{a}}x+{{a^2}})$.
+\shortans{{{-(a^3)}}}
+\saithuong{{{a^3}}}{Hạng tử tự do là lập phương của số đối của $ {{a}}$.}
+\loigiai{Tích bằng $x^3-{{a^3}}$ nên hạng tử tự do là $ {{-(a^3)}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Điền tích đã thu gọn của $(y+1)\cdot(y^2-y+1)$. \dien{$y^3+1$}.
+\thenhieu{$y^3-1$}{$(y+1)^3$}
+\loigiai{Dùng hằng đẳng thức tổng hai lập phương với $y$ và $1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Chọn tích đã thu gọn của $(u+{{a}})\cdot(u^2-{{a}}u+{{a^2}})$.
+\choice{\True $u^3+{{a^3}}$}{$u^3-{{a^3}}$ \sai{Thừa số thứ nhất mang dấu cộng, tương ứng với tổng hai lập phương.}}{$u^3+{{a^2}}$ \sai{Hạng tử tự do cần nhân số đứng cuối ở cả hai thừa số.}}
+\loigiai{Tích bằng tổng lập phương của $u$ và lập phương của $ {{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Tìm hệ số của $z^3$ sau khi nhân $({{a}}z-1)\cdot({{a^2}}z^2+{{a}}z+1)$.
+\shortans{{{a^3}}}
+\saithuong{{{a^2}}}{Khi lập phương đơn thức, lập phương cả hệ số.}
+\loigiai{Hạng tử chứa $z^3$ là $({{a}}z)^3={{a^3}}z^3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi nhân $(v+{{a}})\cdot(v^2-{{a}}v+{{a^2}})$.
+\dong{Hạng tử bậc ba là $v^3$.}
+\dongsai{Hạng tử bậc hai còn lại là $-{{a}}v^2$.}{Hai hạng tử bậc hai sinh ra khi nhân có hệ số đối nhau.}
+\dong{Hạng tử tự do là $ {{a^3}}$.}
+\loigiai{Các hạng tử bậc hai và bậc nhất triệt tiêu, tích còn $v^3+{{a^3}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tích với kết quả sau khi thu gọn.
+\pair{$(p-1)\cdot(p^2+p+1)$}{$p^3-1$}
+\pair{$(p+2)\cdot(p^2-2p+4)$}{$p^3+8$}
+\loigiai{Dựa vào dấu trong thừa số thứ nhất để chọn hiệu hoặc tổng hai lập phương.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Điền số còn thiếu trong $(w+{{a}})\cdot(w^2-{{a}}w+{{a^2}})=w^3+\square$.
+\shortans{{{a^3}}}
+\saithuong{{{a^2}}}{Nhân hai hạng tử tự do của hai thừa số.}
+\loigiai{Tích bằng $w^3+{{a}}^3=w^3+{{a^3}}$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Phân biệt bảy hằng đẳng thức}
+\muctieu{Chọn đúng hằng đẳng thức cho từng biểu thức và ghép hai vế tương ứng.}
+\yccd{8.A3 · Nhận biết và vận dụng được bảy hằng đẳng thức đáng nhớ trong biến đổi biểu thức.}
+\kinang{k8-b8:2}
+
+\mannho{Gọi tên}
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với tên hằng đẳng thức tương ứng.
+\pair{$(a+b)^3$}{Lập phương của một tổng}
+\pair{$a^3+b^3$}{Tổng hai lập phương}
+\loigiai{Lập phương của một tổng có số mũ ngoài ngoặc. Tổng hai lập phương có số mũ ở từng hạng tử.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Điền tên hằng đẳng thức ứng với $x^3-{{a^3}}$. \dien{Hiệu hai lập phương}.
+\thenhieu{Lập phương của một hiệu}{Hiệu hai bình phương}
+\loigiai{$x^3-{{a^3}}=x^3-{{a}}^3$ là hiệu của hai lập phương.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn biểu thức có dạng bình phương của một tổng.
+\choice{\True $(y+{{a}})^2$}{$y^2+{{a^2}}$ \sai{Ở đây hai hạng tử được bình phương riêng trước khi cộng.}}{$(y+{{a}})^3$ \sai{Số mũ ngoài ngoặc là số mũ của lập phương.}}
+\loigiai{Cộng $y$ với $ {{a}}$ rồi bình phương cả tổng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Điền tên hằng đẳng thức ứng với $(u-{{a}}v)^2$. \dien{Bình phương của một hiệu}.
+\thenhieu{Hiệu hai bình phương}{Lập phương của một hiệu}
+\loigiai{Dấu trừ nằm trong ngoặc và số mũ của cả ngoặc là $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn biểu thức có dạng lập phương của một hiệu.
+\choice{\True $(p-{{a}}q)^3$}{$p^3-{{a^3}}q^3$ \sai{Ở đây hai đơn thức được lập phương riêng trước khi trừ.}}{$(p-{{a}}q)^2$ \sai{Lập phương của một hiệu có số mũ ngoài ngoặc là ba.}}
+\loigiai{Hiệu $p-{{a}}q$ được lập phương nguyên vẹn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền tên hằng đẳng thức ứng với $(r-s)\cdot(r+s)=r^2-s^2$. \dien{Hiệu hai bình phương}.
+\thenhieu{Bình phương của một hiệu}{Hiệu hai lập phương}
+\loigiai{Vế phải là hiệu của bình phương $r$ và bình phương $s$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3)
+Chạm vào dòng gọi sai tên hằng đẳng thức.
+\dong{$(t+{{a}})^2$ ứng với bình phương của một tổng.}
+\dong{$(t-{{a}})^3$ ứng với lập phương của một hiệu.}
+\dongsai{$t^2-{{a^2}}$ ứng với bình phương của một hiệu.}{Cả $t$ và $ {{a}}$ đều được bình phương trước khi lấy hiệu.}
+\loigiai{$t^2-{{a^2}}$ ứng với hằng đẳng thức hiệu hai bình phương.}
+\end{exloi}
+
+\mannho{Chọn hằng đẳng thức}
+\begin{ex}
+\muc{1}
+Hai tấm bìa vuông có cạnh $x$ và $3$ xentimét. Chọn hằng đẳng thức để viết hiệu diện tích $x^2-9$ thành tích.
+\begin{tikzpicture}[scale=.75]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=3pt] at (1,0) {$x$};
+\tkzDefPoint(2.85,0){E}
+\tkzDefPoint(4.05,0){F}
+\tkzDefPoint(4.05,1.2){G}
+\tkzDefPoint(2.85,1.2){H}
+\tkzDrawPolygon(E,F,G,H)
+\node[below=3pt] at (3.45,0) {$3$};
+\end{tikzpicture}
+\choice{\True Hiệu hai bình phương}{Bình phương của một hiệu \sai{Cạnh của từng tấm bìa được bình phương riêng trước khi trừ.}}{Hiệu hai lập phương \sai{Diện tích hình vuông ứng với số mũ hai.}}
+\loigiai{$x^2-9=x^2-3^2=(x-3)\cdot(x+3)$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3)
+Xếp các biểu thức theo hằng đẳng thức dùng để khai triển.
+\nhom{Lập phương của một tổng}{$(y+{{a}})^3$ \sai{Dấu cộng nằm trong ngoặc và số mũ ngoài ngoặc là ba.}}
+\nhom{Bình phương của một tổng}{$(y+{{a}})^2$ \sai{Số mũ ngoài ngoặc là hai.}}{$({{a}}y+1)^2$ \sai{Cả tổng trong ngoặc được bình phương.}}
+\loigiai{Cả ba biểu thức có tổng trong ngoặc. Số mũ ngoài ngoặc quyết định hằng đẳng thức.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn biểu thức dùng hằng đẳng thức hiệu hai lập phương để viết thành tích.
+\choice{\True $u^3-{{a^3}}$}{$(u-{{a}})^3$ \sai{Số mũ ba áp dụng cho cả hiệu trong ngoặc.}}{$u^2-{{a^2}}$ \sai{Hai hạng tử này là hai bình phương.}}
+\loigiai{$u^3-{{a^3}}=u^3-{{a}}^3$ có dạng hiệu hai lập phương.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Điền biểu thức có thể viết thành tích bằng hằng đẳng thức tổng hai lập phương. \dien{$v^3+{{a^3}}$}.
+\thenhieu{$(v+{{a}})^3$}{$v^2+{{a^2}}$}
+\loigiai{$v^3+{{a^3}}=v^3+{{a}}^3$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Chọn hằng đẳng thức dùng để khai triển $(p-{{a}})^2$.
+\choice{\True Bình phương của một hiệu}{Hiệu hai bình phương \sai{Số mũ hai áp dụng cho cả hiệu.}}{Lập phương của một hiệu \sai{Số mũ ngoài ngoặc là hai.}}
+\loigiai{Biểu thức là bình phương của hiệu $p-{{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng chọn sai hằng đẳng thức.
+\dong{$(q-2)^3$ khai triển theo lập phương của một hiệu.}
+\dongsai{$(q+2)^3$ khai triển theo tổng hai lập phương.}{Dấu cộng nằm trong ngoặc nên số mũ ba áp dụng cho cả tổng.}
+\dong{$q^3-8$ viết thành tích theo hiệu hai lập phương.}
+\loigiai{$(q+2)^3$ khai triển theo lập phương của một tổng.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Chọn biểu thức thu gọn được bằng hằng đẳng thức hiệu hai bình phương.
+\choice{\True $(s-4)\cdot(s+4)$}{$(s-4)\cdot(s-4)$ \sai{Hai thừa số giống nhau tạo thành bình phương của một hiệu.}}{$(s-4)\cdot(s^2+4s+16)$ \sai{Thừa số thứ hai có ba hạng tử. Tích này ứng với hiệu hai lập phương.}}
+\loigiai{Tích của hiệu $s-4$ và tổng $s+4$ bằng $s^2-16$.}
+\end{ex}
+
+\mannho{Ghép vế}
+\begin{exmatch}
+\muc{2}
+Nối mỗi biểu thức với tích bằng nó.
+\pair{$x^3-1$}{$(x-1)\cdot(x^2+x+1)$}
+\pair{$x^3+1$}{$(x+1)\cdot(x^2-x+1)$}
+\loigiai{Đổi dấu hạng tử giữa của thừa số thứ hai khi chuyển từ hiệu sang tổng hai lập phương.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Viết $y^2-{{a^2}}$ thành tích. \dien{$(y-{{a}})\cdot(y+{{a}})$}.
+\thenhieu{$(y-{{a}})^2$}{$(y+{{a}})^2$}
+\loigiai{Hiệu hai bình phương bằng tích của hiệu và tổng hai biểu thức đem bình phương.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Nối mỗi bình phương với khai triển tương ứng.
+\pair{$(u+{{a}})^2$}{$u^2+{{2*a}}u+{{a^2}}$}
+\pair{$(u-{{a}})^2$}{$u^2-{{2*a}}u+{{a^2}}$}
+\loigiai{Hạng tử giữa trong khai triển có dấu như dấu trong ngoặc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Viết $(v+{{a}})\cdot(v^2-{{a}}v+{{a^2}})$ dưới dạng tổng hai lập phương. \dien{$v^3+{{a^3}}$}.
+\thenhieu{$v^3-{{a^3}}$}{$(v+{{a}})^3$}
+\loigiai{Tích có dạng hằng đẳng thức tổng hai lập phương.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng ghép hai vế sai.
+\dong{$(p-{{a}})\cdot(p+{{a}})=p^2-{{a^2}}$.}
+\dongsai{$(p-{{a}})^2=p^2+{{a^2}}$.}{Khai triển bình phương của một hiệu còn có hạng tử bằng âm hai lần tích.}
+\dong{$(p-{{a}})\cdot(p^2+{{a}}p+{{a^2}})=p^3-{{a^3}}$.}
+\loigiai{$(p-{{a}})^2=p^2-{{2*a}}p+{{a^2}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi lập phương với khai triển tương ứng.
+\pair{$(q+1)^3$}{$q^3+3q^2+3q+1$}
+\pair{$(q-1)^3$}{$q^3-3q^2+3q-1$}
+\loigiai{Trong khai triển $(q-1)^3$, các dấu lần lượt là cộng, trừ, cộng, trừ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Chọn vế phải trong $8s^3-{{a^3}}t^3=\square$.
+\choice{\True $(2s-{{a}}t)\cdot(4s^2+{{2*a}}st+{{a^2}}t^2)$}{$(2s-{{a}}t)\cdot(4s^2-{{2*a}}st+{{a^2}}t^2)$ \sai{Hạng tử giữa trong thừa số thứ hai mang dấu cộng khi dùng hiệu hai lập phương.}}{$(2s-{{a}}t)\cdot(4s^2+{{a}}st+{{a^2}}t^2)$ \sai{Tích của hai đơn thức đem lập phương phải gồm hệ số của cả hai đơn thức.}}
+\loigiai{Dùng hiệu hai lập phương với $2s$ và $ {{a}}t$.}
+\end{ex}
+
+\mannho{Rút gọn biểu thức}
+\begin{ex}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn $(x+{{a}})^2-(x-{{a}})^2$.
+\choice{\True $ {{4*a}}x$}{$0$ \sai{Khi trừ hai khai triển, hai hạng tử bậc nhất trái dấu cho hiệu khác không.}}{$4x^2$ \sai{Hiệu hai bình phương bằng tích của hiệu và tổng hai biểu thức trong ngoặc.}}
+\loigiai{Hai biểu thức trong ngoặc có hiệu $ {{2*a}}$ và tổng $2x$, nên tích bằng $ {{4*a}}x$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn $(u+{{a}})\cdot(u^2-{{a}}u+{{a^2}})-u^3$.
+\shortans{{{a^3}}}
+\saithuong{{{a^2}}}{Dùng tổng hai lập phương để thu gọn tích trước.}
+\loigiai{Tích bằng $u^3+{{a^3}}$, trừ $u^3$ còn $ {{a^3}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn $(p+{{a}})\cdot(p-{{a}})+{{a^2}}$. \dien{$p^2$}.
+\thenhieu{$p^2+{{2*a^2}}$}{$2p$}
+\loigiai{Tích bằng $p^2-{{a^2}}$, cộng $ {{a^2}}$ còn $p^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn $(v-{{a}})\cdot(v^2+{{a}}v+{{a^2}})-v^3$.
+\shortans{{{-(a^3)}}}
+\saithuong{{{a^3}}}{Tích có dạng hiệu hai lập phương nên giữ dấu trừ trước lập phương của số.}
+\loigiai{Tích bằng $v^3-{{a^3}}$, trừ $v^3$ còn $ {{-(a^3)}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Rút gọn $(2y+1)^2-4y^2$.
+\choice{\True $4y+1$}{$1$ \sai{Khai triển bình phương của một tổng còn có hạng tử bằng hai lần tích.}}{$2y+1$ \sai{Trong khai triển, hạng tử bậc nhất bằng hai lần tích của hai hạng tử trong ngoặc.}}
+\loigiai{Khai triển được $4y^2+4y+1$, trừ $4y^2$ còn $4y+1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Rút gọn $(z+{{a}})^2-z^2-{{2*a}}z$.
+\shortans{{{a^2}}}
+\saithuong{{{a}}}{Hạng tử tự do trong khai triển là bình phương của số trong ngoặc.}
+\loigiai{Khai triển bình phương rồi bỏ hai cặp hạng tử đối nhau, còn $ {{a^2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Rút gọn $(r-1)^2-(r+1)^2$. \dien{$-4r$}.
+\thenhieu{$4r$}{$-4r^2$}
+\loigiai{Hai biểu thức trong ngoặc có hiệu $-2$ và tổng $2r$, nên tích bằng $-4r$.}
+\end{exdien}
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b8:1}
+%@ a = chon(2,3)
+Viết $x^3-{{a^3}}$ thành tích. \dien{$x-{{a}}$} $\cdot(x^2+{{a}}x+{{a^2}})$.
+\thenhieu{$x+{{a}}$}{$x-{{a^3}}$}
+\loigiai{Hiệu hai lập phương có thừa số thứ nhất là hiệu của hai biểu thức đem lập phương.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b8:2}
+%@ a = chon(2,3)
+Chọn biểu thức có dạng tổng hai lập phương.
+\choice{\True $y^3+{{a^3}}z^3$}{$(y+{{a}}z)^3$ \sai{Số mũ ba áp dụng cho cả tổng trong ngoặc.}}{$y^2+{{a^2}}z^2$ \sai{Mỗi hạng tử là một bình phương.}}
+\loigiai{Hai lập phương được cộng là $y^3$ và $({{a}}z)^3$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b8:1}
+%@ a = chon(2,3)
+Điền số còn thiếu trong $(u-{{a}})\cdot(u^2+{{a}}u+{{a^2}})=u^3-\square$.
+\shortans{{{a^3}}}
+\saithuong{{{a^2}}}{Số sau dấu trừ là lập phương của số trong thừa số thứ nhất.}
+\loigiai{Dùng hằng đẳng thức hiệu hai lập phương, số cần điền là $ {{a}}^3={{a^3}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k8-b8:2}
+Nối mỗi biểu thức với kết quả tương ứng.
+\pair{$(v-2)^2$}{$v^2-4v+4$}
+\pair{$(v-2)\cdot(v+2)$}{$v^2-4$}
+\loigiai{Bình phương của một hiệu có hạng tử giữa. Tích của một hiệu và một tổng cho hiệu hai bình phương.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b8:1}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi viết $ {{a^3}}p^3+1$ thành tích.
+\dong{Hai biểu thức đem lập phương là $ {{a}}p$ và $1$.}
+\dongsai{Thừa số thứ nhất là $ {{a}}p-1$.}{Hai lập phương được cộng nên thừa số thứ nhất là tổng.}
+\dong{Thừa số thứ hai là $ {{a^2}}p^2-{{a}}p+1$.}
+\loigiai{Thừa số thứ nhất là $ {{a}}p+1$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b8:2}
+Hai tấm bìa vuông có cạnh $t+1$ và $t-1$ xentimét, với $t>1$. Điền hiệu diện tích theo xentimét vuông.
+\begin{tikzpicture}[scale=.74]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=3pt] at (1,0) {$t+1$};
+\tkzDefPoint(2.9,0){E}
+\tkzDefPoint(4.1,0){F}
+\tkzDefPoint(4.1,1.2){G}
+\tkzDefPoint(2.9,1.2){H}
+\tkzDrawPolygon(E,F,G,H)
+\node[below=3pt] at (3.5,0) {$t-1$};
+\end{tikzpicture}
+\dien{$4t$}
+\thenhieu{$4$}{$2t$}
+\loigiai{Hai cạnh có hiệu $2$ và tổng $2t$. Hiệu diện tích bằng $2\cdot 2t=4t$ xentimét vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+\kn{k8-b8:1,k8-b8:2}
+%@ a = chon(2,3)
+Rút gọn $(w-{{a}})\cdot(w^2+{{a}}w+{{a^2}})+{{a^3}}$.
+\choice{\True $w^3$}{$w^3+{{2*a^3}}$ \sai{Thừa số thứ nhất chứa dấu trừ nên tích cho hiệu hai lập phương.}}{$w^2$ \sai{Nhân hai hạng tử đầu của hai thừa số rồi giữ hạng tử bậc ba.}}
+\loigiai{Tích bằng $w^3-{{a^3}}$, cộng $ {{a^3}}$ còn $w^3$.}
+\end{ex}
+\end{tram}
