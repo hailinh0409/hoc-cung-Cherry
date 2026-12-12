@@ -144,7 +144,7 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body
   const on=(sel,f)=>el.querySelectorAll(sel).forEach(b=>{b.onclick=e=>f(b,e);if(b.getAttribute('role')==='button')b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(b,e)}}});
   const T=id=>TOPICS.find(x=>x.id===id);
   on('[data-tiep]',(b,e)=>{e.stopPropagation();sfx.tap();const [id,i]=b.dataset.tiep.split(':'),t=T(id);if(t)tcVao(t,+i)});
-  on('[data-bai]',b=>{const t=T(b.dataset.bai);if(!t)return;if(b.classList.contains('khoa')){sfx.truot();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260});return toast('Học xong bài trước để mở bài này nhé.')}sfx.cham();tcBai(t,ts)});
+  on('[data-bai]',b=>{const t=T(b.dataset.bai);if(!t)return;if(b.classList.contains('khoa')){sfx.truot();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260});return toast('Học xong bài trước để mở bài này nhé.')}sfx.cham();const tp=b.querySelector('[data-tiep]');if(tp)return tp.click();tcBai(t,ts)}); // bài đang học: chạm cả hàng cũng vào thẳng trạm kế như nút Học tiếp (thầy 12/12)
   on('[data-ly]',b=>{sfx.tap();const t=T(b.dataset.ly);if(t)theory(t)});
   on('[data-cho]',()=>{sfx.cham();toast('Bài này đang soạn, sắp có nhé!')});
   on('[data-dan]',b=>{sfx.tap();const L=currOf(curK).find(c=>c.id===b.dataset.dan);if(L)pasteNew(L)});
