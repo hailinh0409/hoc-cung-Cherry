@@ -1,0 +1,209 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem thử avatar a1 · Học cùng Cherry</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #f6f5f2;
+    color: #24263a;
+  }
+  body { margin: 0; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: clamp(1.75rem, 5vw, 2.7rem); letter-spacing: -.035em; margin: 0 0 24px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+  button {
+    min-height: 44px; padding: 8px 17px; border: 1px solid #b8c6db;
+    border-radius: 10px; background: #fff; color: inherit;
+    font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: #eaf2ff; }
+  button:active, button[data-playing] { background: #cfe3ff; border-color: #597ba8; }
+  button:focus-visible { outline: 3px solid #315d99; outline-offset: 3px; }
+  .samples { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .comparison {
+    width: max-content; max-width: 100%; box-sizing: border-box;
+    padding: 16px; border: 1px solid #e2dfd8; border-radius: 16px; background: #fff;
+  }
+  h2 { margin: 0 0 12px; font-size: 1rem; }
+  .pair { display: flex; flex-wrap: wrap; gap: 14px; }
+  figure { margin: 0; text-align: center; }
+  figcaption { margin-top: 8px; font-size: .875rem; color: #51566a; }
+  .avatar {
+    width: var(--size); height: var(--size); position: relative; isolation: isolate;
+    overflow: hidden; border-radius: 50%; background: #cfe3ff;
+  }
+  .avatar img, .motion, .piece, .idle { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .avatar img { user-select: none; pointer-events: none; }
+  .piece.head, .piece.hair, .head .idle, .hair .idle { transform-origin: 50% 71.2890625%; }
+  .piece.torso, .torso .idle { transform-origin: 50% 100%; }
+  .head .idle { animation: sway 4.8s ease-in-out infinite; }
+  .hair .idle { animation: sway 4.8s ease-in-out .12s infinite; }
+  .torso .idle { animation: breathe 3.8s ease-in-out infinite; }
+  .avatar .closed-eyes, .avatar .open-mouth { visibility: hidden; }
+  .avatar.blink .open-eyes, .avatar.speaking .closed-mouth { visibility: hidden; }
+  .avatar.blink .closed-eyes, .avatar.speaking .open-mouth { visibility: visible; }
+  @keyframes sway {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.016); }
+  }
+  @media (prefers-reduced-motion: reduce) { .piece .idle { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Xem thử avatar a1</h1>
+  <div class="controls" aria-label="Biểu cảm">
+    <button type="button" data-action="vui">Vui</button>
+    <button type="button" data-action="buon">Buồn/sai</button>
+    <button type="button" data-action="noi">Nói</button>
+  </div>
+  <div class="samples"></div>
+</main>
+
+<template id="rig">
+  <div class="avatar" role="img" aria-label="Avatar a1 có hoạt ảnh">
+    <div class="motion">
+      <div class="piece hair">
+        <div class="idle"><img src="web/toc-sau.webp" alt="" draggable="false"></div>
+      </div>
+      <div class="piece torso">
+        <div class="idle"><img src="web/than.webp" alt="" draggable="false"></div>
+      </div>
+      <div class="piece head">
+        <div class="idle">
+          <img src="web/dau.webp" alt="" draggable="false">
+          <img src="web/long-may.webp" alt="" draggable="false">
+          <img class="open-eyes" src="web/mat-mo.webp" alt="" draggable="false">
+          <img class="closed-eyes" src="web/mat-nham.webp" alt="" draggable="false">
+          <img class="closed-mouth" src="web/mieng-cuoi.webp" alt="" draggable="false">
+          <img class="open-mouth" src="web/mieng-mo.webp" alt="" draggable="false">
+          <img src="web/toc-truoc.webp" alt="" draggable="false">
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  const sizes = [200, 88, 44];
+  const samples = document.querySelector(".samples");
+  const template = document.querySelector("#rig");
+  const avatars = sizes.map(size => {
+    const comparison = document.createElement("section");
+    comparison.className = "comparison";
+    comparison.style.setProperty("--size", size + "px");
+    comparison.innerHTML = `
+      <h2>${size} px</h2>
+      <div class="pair">
+        <figure class="live"><figcaption>Hoạt ảnh</figcaption></figure>
+        <figure>
+          <div class="avatar"><img src="a1-goc.png" alt="Ảnh gốc a1" draggable="false"></div>
+          <figcaption>Ảnh gốc</figcaption>
+        </figure>
+      </div>`;
+    const rig = template.content.firstElementChild.cloneNode(true);
+    comparison.querySelector(".live").prepend(rig);
+    samples.append(comparison);
+    return rig;
+  });
+
+  const buttons = [...document.querySelectorAll("[data-action]")];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let action = "";
+  let randomBlink = false;
+  let forcedBlink = false;
+  let gestureTimers = [];
+  let animations = [];
+
+  function syncBlink() {
+    for (const avatar of avatars) avatar.classList.toggle("blink", randomBlink || forcedBlink);
+  }
+
+  function blinkLater() {
+    setTimeout(() => {
+      if (!reducedMotion.matches && action !== "buon") {
+        randomBlink = true;
+        syncBlink();
+        setTimeout(() => { randomBlink = false; syncBlink(); }, 120);
+      }
+      blinkLater();
+    }, 2000 + Math.random() * 3000);
+  }
+
+  function setMouth(open) {
+    for (const avatar of avatars) avatar.classList.toggle("speaking", open);
+  }
+
+  function at(ms, callback) {
+    gestureTimers.push(setTimeout(callback, ms));
+  }
+
+  function run(selector, transforms, duration, delay = 0) {
+    if (reducedMotion.matches) return;
+    for (const avatar of avatars) {
+      const animation = avatar.querySelector(selector).animate(
+        transforms.map(transform => ({transform, easing: "ease-in-out"})),
+        {duration, delay}
+      );
+      animations.push(animation);
+    }
+  }
+
+  function resetGesture() {
+    gestureTimers.forEach(timer => clearTimeout(timer));
+    animations.forEach(animation => animation.cancel());
+    gestureTimers = [];
+    animations = [];
+    action = "";
+    forcedBlink = false;
+    syncBlink();
+    setMouth(false);
+    for (const button of buttons) button.removeAttribute("data-playing");
+  }
+
+  function play(button) {
+    resetGesture();
+    action = button.dataset.action;
+    button.setAttribute("data-playing", "");
+
+    if (action === "vui") {
+      const bob = ["none", "translateY(1%)", "translateY(-2.1%)", "translateY(1%)",
+        "translateY(-1.8%)", "translateY(.5%)", "none"];
+      const nod = ["none", "rotate(-2deg) scaleY(.977)", "rotate(3deg) scaleY(1.015)",
+        "rotate(-2deg) scaleY(.976)", "rotate(3deg) scaleY(1.015)", "rotate(-1deg)", "none"];
+      run(".motion", bob, 900);
+      run(".head", nod, 900);
+      run(".hair", nod, 900, 45);
+      setMouth(true);
+      at(950, resetGesture);
+    } else if (action === "buon") {
+      const bow = ["none", "translateY(.6%) rotate(-4deg) scaleY(.975)",
+        "translateY(.8%) rotate(-5deg) scaleY(.968)", "none"];
+      run(".head", bow, 950);
+      run(".hair", bow, 950, 45);
+      at(140, () => { forcedBlink = true; syncBlink(); });
+      at(515, () => { forcedBlink = false; syncBlink(); });
+      at(1000, resetGesture);
+    } else if (action === "noi") {
+      setMouth(true);
+      const syllables = [160, 285, 430, 565, 730, 865, 1030, 1180, 1335, 1500, 1625, 1780, 1930];
+      syllables.forEach((ms, index) => at(ms, () => setMouth(index % 2 === 1)));
+      at(2000, resetGesture);
+    }
+  }
+
+  for (const button of buttons) button.addEventListener("click", () => play(button));
+  blinkLater();
+</script>
+</body>
+</html>
+

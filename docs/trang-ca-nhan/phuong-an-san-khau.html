@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phương án sân khấu trang cá nhân</title>
+<style>
+body{margin:0;background:#0f2a36;color:#fff;font:15px/1.4 system-ui,sans-serif;padding:14px}
+h1{font-size:19px;margin:0 0 10px}.hai{display:flex;gap:14px;flex-wrap:wrap}
+.cot{width:340px}.cot h2{font-size:15px;margin:0 0 6px;color:#ffd23f}
+.sk{position:relative;aspect-ratio:10/9;border-radius:22px;overflow:hidden;background:#17394a center/cover;isolation:isolate}
+.sk .mep{position:absolute;left:0;bottom:0;width:100%;z-index:3;display:block}
+.dc{position:absolute;width:23%;z-index:4;animation:bay 3.6s ease-in-out infinite}
+.dc.d0{left:3%;top:36%}.dc.d1{right:3%;top:17%;animation-delay:-1.8s}
+@keyframes bay{50%{transform:translateY(-8px) rotate(4deg)}}
+/* hiện tại: ảnh cả người co dãn/xoay nguyên khối */
+.cu{position:absolute;left:27.5%;width:45%;bottom:5%;z-index:2;transform-origin:50% 100%;animation:tho 3.4s ease-in-out infinite}
+.cu img{width:100%;display:block}
+@keyframes tho{50%{transform:scale(1.015,.985)}}
+.cu.go{animation:xoay .9s ease-in-out}@keyframes xoay{to{transform:rotateY(360deg)}}
+/* phương án: nửa người to, tách lớp, đáy thân khuất sau mép sân khấu */
+.moi{position:absolute;left:17%;width:66%;bottom:7%;aspect-ratio:1;z-index:2}
+.moi img{position:absolute;inset:0;width:100%;height:100%}
+.moi .than{transform-origin:50% 100%;animation:tho2 3.4s ease-in-out infinite}
+@keyframes tho2{50%{transform:scaleY(1.012)}}
+.moi .dau{position:absolute;inset:0;transform-origin:50% 71.3%;animation:lu 5s ease-in-out infinite}
+.moi .tocsau{transform-origin:50% 71.3%;animation:lu 5s ease-in-out -.25s infinite}
+@keyframes lu{25%{transform:rotate(1.8deg)}75%{transform:rotate(-1.8deg)}}
+.moi .nham,.moi .mo{opacity:0}.moi.chop .nham{opacity:1}.moi.chop .matmo{opacity:0}
+.moi.vui .mo{opacity:1}.moi.vui .cuoi{opacity:0}
+.moi.vui .dau{animation:gat .5s ease-in-out 2}@keyframes gat{40%{transform:rotate(-4deg) translateY(-1.5%)}}
+.moi.vui .than{animation:nhun .5s ease-in-out 2}@keyframes nhun{40%{transform:translateY(-2%)}}
+.ghi{font-size:13px;color:#cfe3ff;margin:8px 0 0}
+button{margin-top:8px;border:0;border-radius:99px;padding:6px 14px;font-weight:700;background:#ffd23f}
+</style></head><body>
+<h1>Sân khấu trang cá nhân: hiện tại và phương án</h1>
+<div class="hai">
+ <div class="cot"><h2>Hiện tại: cả người, chuyển động nguyên khối</h2>
+  <div class="sk" style="background-image:url(../../hoc-cung-cherry/public/san-khau/c-bien.webp)">
+   <div class="cu" id="cu"><img src="../../hoc-cung-cherry/public/avatar/than/a1.webp" alt=""></div>
+   <img class="mep" src="../../hoc-cung-cherry/public/san-khau/mep.webp" alt="">
+   <img class="dc d0" src="../../hoc-cung-cherry/public/san-khau/p-meo.webp" alt=""><img class="dc d1" src="../../hoc-cung-cherry/public/san-khau/p-eke.webp" alt="">
+  </div><button onclick="cu.classList.remove('go');void cu.offsetWidth;cu.classList.add('go')">Chào (Xoay vòng)</button>
+  <p class="ghi">Mặt nhỏ, cả tấm ảnh bị bóp dẹt khi thở, xoay vòng thì thành tấm bìa phẳng.</p></div>
+ <div class="cot"><h2>Phương án: nửa người to, tách lớp</h2>
+  <div class="sk" style="background-image:url(../../hoc-cung-cherry/public/san-khau/c-bien.webp)">
+   <div class="moi" id="moi">
+    <img class="tocsau" src="../../hoc-cung-cherry/assets/avatar/tach/web/toc-sau.webp" alt="">
+    <img class="than" src="../../hoc-cung-cherry/assets/avatar/tach/web/than.webp" alt="">
+    <span class="dau"><img src="../../hoc-cung-cherry/assets/avatar/tach/web/dau.webp" alt=""><img src="../../hoc-cung-cherry/assets/avatar/tach/web/long-may.webp" alt="">
+     <img class="matmo" src="../../hoc-cung-cherry/assets/avatar/tach/web/mat-mo.webp" alt=""><img class="nham" src="../../hoc-cung-cherry/assets/avatar/tach/web/mat-nham.webp" alt="">
+     <img class="cuoi" src="../../hoc-cung-cherry/assets/avatar/tach/web/mieng-cuoi.webp" alt=""><img class="mo" src="../../hoc-cung-cherry/assets/avatar/tach/web/mieng-mo.webp" alt="">
+     <img src="../../hoc-cung-cherry/assets/avatar/tach/web/toc-truoc.webp" alt=""></span>
+   </div>
+   <img class="mep" src="../../hoc-cung-cherry/public/san-khau/mep.webp" alt="">
+   <img class="dc d0" src="../../hoc-cung-cherry/public/san-khau/p-meo.webp" alt=""><img class="dc d1" src="../../hoc-cung-cherry/public/san-khau/p-eke.webp" alt="">
+  </div><button onclick="vui()">Chào (Vui)</button>
+  <p class="ghi">Mặt to gần gấp đôi, chỉ đầu, mắt, miệng cử động; thân giữ nguyên hình.</p></div>
+</div>
+<script>
+const m=document.getElementById('moi');
+(function chop(){setTimeout(()=>{m.classList.add('chop');setTimeout(()=>m.classList.remove('chop'),130);chop()},2000+Math.random()*3000)})();
+function vui(){m.classList.remove('vui');void m.offsetWidth;m.classList.add('vui');setTimeout(()=>m.classList.remove('vui'),1100)}
+</script></body></html>
