@@ -12,6 +12,15 @@ function dauDung(){if(DAU){clearTimeout(DAU.tm);clearInterval(DAU.dem)}}
 const dauAva=(t,sz,cls)=>`<span class="dava ${cls||''}" style="width:${sz}px;height:${sz}px">${avatarOf(t||{},sz)}</span>`;
 const dauTen=t=>esc((t&&(t.nick||t.name))||'Bạn');
 const dauLoi=e=>msgBox('Chưa được',esc((e&&e.message)||'Lỗi kết nối'));
+// Bản ghi trận (thầy chốt 12/12/2026, lib/phong.js ghepBanGhi): chờ lâu không ai vào thì đấu với bản ghi trận thật của một bạn
+const dauGhiNhan=t=>t&&t.ghi?'<span class="dghi">📼 Bản ghi</span>':'';
+function dauGhiDem(s){const el=$('#dGhi');if(!el||!s.ghi_luc||s.khach)return;
+  const con=Math.ceil((s.ghi_luc-(Date.now()+DAU.lech))/1000);
+  if(DAU.ghiLoi&&Date.now()<DAU.ghiLoi){el.textContent='Chưa có bản ghi trận hợp với em. Em rủ bạn vào phòng nhé.';return}
+  if(con>0){el.innerHTML=`Chưa có bạn vào? Sau <b>${con}</b> giây em sẽ đấu với 📼 bản ghi trận của một bạn cùng khối.`;return}
+  if(DAU.ghiDang)return;DAU.ghiDang=1;el.textContent='Đang tìm bản ghi trận của bạn…';
+  api('/api/phong',{act:'ghi',id:s.id}).then(()=>{if(DAU){DAU.ghiDang=0;clearTimeout(DAU.tm);dauHoi()}})
+    .catch(e=>{if(!DAU)return;DAU.ghiDang=0;DAU.ghiLoi=Date.now()+60000;el.textContent=(e&&e.message)||'Chưa ghép được bản ghi.'})}
 
 /* Sảnh */
 function dauSanh(cho){if(!ACC||ACC.teacher)return;dauDung();DAU={cho:cho||null};show('dau');sfx.tap();
@@ -45,7 +54,7 @@ async function dauHoi(){if(!DAU||!DAU.id)return;const id=DAU.id;let s;
   if(s){DAU.lech=s.now-Date.now();DAU.st=s;
     if(s.tt==='mat'||s.tt==='huy'){const la=DAU.st;dauDung();DAU=null;if(dauOn()){msgBox(s.tt==='huy'?'Phòng đã đóng':'Em đã ra khỏi phòng',s.tt==='huy'?'Chủ phòng đã đóng phòng này.':'Chủ phòng đã mời em ra. Em vào phòng khác nhé.');dauSanh()}return}
     if(G&&G.phong===id&&!G.over){dauDoiVe(s)}
-    else if(s.tt==='cho'&&dauOn())dauVeCho(s);
+    else if(s.tt==='cho'&&dauOn()){dauVeCho(s);dauGhiDem(s)}
     else if(s.tt==='dang'&&s.qs&&dauOn()){if(!DAU.dem)dauDemNguoc(s)}
     else if(s.tt==='dang'&&dauOn()&&G&&G.phong===id&&G.over)dauVeChoNop(s);
     else if(s.tt==='dang'&&dauOn()&&!s.qs){ // vào lại app giữa trận: bài trên máy đã mất, nộp như thoát giữa trận rồi chờ bạn
@@ -61,7 +70,7 @@ function dauVeCho(s){const ta=s.la,ban=ta==='chu'?'khach':'chu',T=s[ta]&&s[ta].t
   $('#dauBody').innerHTML=`<div class="dphongw"><div class="dtop"><button class="ico" id="dX" aria-label="Rời phòng">✕</button><b>Phòng của ${dauTen(s.chu.the)}</b><span></span></div>
    <div class="darena"><div class="dtia"></div>${ben(chu?T:B,'cam',chu?'Em · chủ phòng':'Chủ phòng')}<div class="dvs nhip">VS</div>${ben(chu?B:T,'tim',B||!chu?(chu?'✓ Sẵn sàng':'Em · ✓ Sẵn sàng'):'',true)}</div>
    <div class="dtt"><div><b>${n||10}</b>câu</div><div><b>Khối ${esc(ACC.khoi)}</b>cùng đề</div><div><b>${TIERS[Math.round((((s.chu.the||{}).tier||0)+(((s.khach||{}).the||{}).tier||0))/2)].n}</b>độ khó</div></div>
-   <div class="dday">${chu?(B?`<button class="btn big nhip" id="dGo">Bắt đầu</button><button class="btn dphu" id="dMoi">Mời ${dauTen(B)} ra khỏi phòng</button>`:`<button class="btn big" id="dMoiBan">💌 Mời bạn vào trận</button><p class="dnote">${daMoi.length?`Đã mời ${daMoi.join(', ')}. Chờ bạn vào phòng…`:'Chờ bạn vào phòng… Bạn cùng khối mở Đấu 1–1 là thấy phòng của em.'}</p>`)
+   <div class="dday">${chu?(B?`<button class="btn big nhip" id="dGo">Bắt đầu</button><button class="btn dphu" id="dMoi">Mời ${dauTen(B)} ra khỏi phòng</button>`:`<button class="btn big" id="dMoiBan">💌 Mời bạn vào trận</button><p class="dnote">${daMoi.length?`Đã mời ${daMoi.join(', ')}. Chờ bạn vào phòng…`:'Chờ bạn vào phòng… Bạn cùng khối mở Đấu 1–1 là thấy phòng của em.'}</p><p class="dnote dghinote" id="dGhi"></p>`)
      :`<p class="dnote">Chờ ${dauTen(B)} bấm Bắt đầu…</p><button class="btn dphu" id="dRa">Thoát phòng</button>`}</div></div>`;
   $('#dX').onclick=()=>dauRoi();$('#dRa')&&($('#dRa').onclick=()=>dauRoi());
   $('#dMoiBan')&&($('#dMoiBan').onclick=()=>{sfx.tap();dauMoiBan(s.id)});
@@ -87,7 +96,7 @@ async function dauRoi(){sfx.tap();const id=DAU&&DAU.id;dauDung();DAU=null;if(id)
 // Đếm ngược: lấy đề ngay từ đầu rồi tải sẵn hình, vẽ sẵn công thức (thầy 04/12/2026: vào trận không còn mã LaTeX).
 // Đồng hồ trận trên máy chủ tính từ hết đếm ngược; máy chậm tải quá thì vào trễ, đồng hồ đã chạy phần trễ đó.
 function dauDemNguoc(s){const t0=Date.parse(s.bat_dau),A=s.chu.the,B=(s.khach||{}).the;
-  $('#dauBody').innerHTML=`<div class="dphongw"><div class="ddoimat">${dauAva(A,60,'cam')}${dauAva(B,60,'tim')}</div><div class="dvong"><b id="dSo"></b></div><p class="dchuan" id="dTai">Đang tải đề…</p></div>`;
+  $('#dauBody').innerHTML=`<div class="dphongw"><div class="ddoimat">${dauAva(A,60,'cam')}${dauAva(B,60,'tim')}</div>${B&&B.ghi?`<p class="dnote">Em đấu với ${dauGhiNhan(B)} trận của <b>${dauTen(B)}</b></p>`:''}<div class="dvong"><b id="dSo"></b></div><p class="dchuan" id="dTai">Đang tải đề…</p></div>`;
   const tai=p=>{const e=$('#dTai');if(e)e.textContent=p>=1?'Đề đã sẵn sàng ✓':'Đang tải đề… '+Math.round(p*100)+'%'};
   const san=dauChuanBi(s,tai);
   let cu=null;const tick=()=>{const con=t0-(Date.now()+DAU.lech),so=Math.max(1,Math.ceil(con/1000));
@@ -112,7 +121,7 @@ function dauVaoTran(s){if(!G||G.phong!==s.id)return;
 function dauDoiVe(s){const ban=s.la==='chu'?'khach':'chu',b=s[ban]||{},t=b.the;let el=$('#dauDoi');
   if(!el){$('#play .meta').insertAdjacentHTML('beforebegin','<div id="dauDoi" class="ddoi"></div>');el=$('#dauDoi')}
   el.classList.toggle('xong',!!b.nop);
-  el.innerHTML=`${dauAva(t,30,'tim')}<span class="dtx"><b>${dauTen(t)}</b><small>${b.nop?'Đang chờ em':'Đang làm bài'}</small></span>${b.nop?'<i class="dnop">✓ Đã nộp</i>':'<i class="dcham"><i></i><i></i><i></i></i>'}`}
+  el.innerHTML=`${dauAva(t,30,'tim')}<span class="dtx"><b>${dauTen(t)} ${dauGhiNhan(t)}</b><small>${b.nop?(b.ghi?'Bạn đã làm xong':'Đang chờ em'):b.ghi&&b.n?`Đang làm câu ${Math.min(b.n,b.cau+1)}/${b.n}`:'Đang làm bài'}</small></span>${b.nop?'<i class="dnop">✓ Đã nộp</i>':'<i class="dcham"><i></i><i></i><i></i></i>'}`}
 function dauBoDoi(){const el=$('#dauDoi');if(el)el.remove()}
 
 /* Sau khi em nộp: client/app.js finish() (trận có G.phong) gọi; điểm bậc, quả đã cộng như trận thường */
@@ -134,7 +143,7 @@ function dauVeKetQua(s){dauDung();rankMo(s.id);const ta=s.la,ban=ta==='chu'?'kha
   const kq=s.thang===null?'khong':s.thang==='hoa'?'hoa':s.thang===ta?'thang':'thua';
   if(kq!=='khong'){P.dk={w:0,d:0,l:0,...(P.dk||{})};if(!P.dkDa||P.dkDa!==s.id){P.dk[kq==='thang'?'w':kq==='hoa'?'d':'l']++;P.dkDa=s.id;save()}}
   if(kq==='thang'){sfx.win();confetti(140,.3)}
-  const the=(x,cls,em)=>`<div class="dkq ${cls}${em?' em':''}">${dauAva(x.the,54,cls)}<b>${dauTen(x.the)}</b>${x.kq?`<div class="dd">${x.kq.score}</div><small>${x.kq.nOk}/${x.kq.n} câu đúng${x.kq.giay!=null?' · '+fmtT(x.kq.giay*1000):''}</small>`:'<div class="dd">–</div><small>Chưa nộp bài</small>'}</div>`;
+  const the=(x,cls,em)=>`<div class="dkq ${cls}${em?' em':''}">${dauAva(x.the,54,cls)}<b>${dauTen(x.the)}</b>${dauGhiNhan(x.the)}${x.kq?`<div class="dd">${x.kq.score}</div><small>${x.kq.nOk}/${x.kq.n} câu đúng${x.kq.giay!=null?' · '+fmtT(x.kq.giay*1000):''}</small>`:'<div class="dd">–</div><small>Chưa nộp bài</small>'}</div>`;
   $('#dauBody').innerHTML=`<div class="dphongw"><h1 class="dtieu ${kq}">${{thang:'CHIẾN THẮNG!',hoa:'HÒA!',thua:'THUA RỒI',khong:'TRẬN KHÔNG TÍNH'}[kq]}</h1>
    <div class="dbang">${the(me,'cam',1)}${the(bn,'tim')}</div>${dauLyDo(s)}
    ${o?`<div class="dthuong"><span>${o.d>=0?'+':''}${o.d} thanh bậc</span>${o.cv?`<span class="cvp">+${o.cv}${cvIco(16)}</span>`:''}</div>`:''}
