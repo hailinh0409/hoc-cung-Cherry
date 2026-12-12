@@ -418,9 +418,9 @@ function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.tea
   P=Object.assign(newP(),store.get('ltt:p:'+ACC.id,{}));const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);if(!Number.isInteger(P.tier))P.tier=tierOf(P.lp);
   if(!avaDuoc(P.avatar))P.avatar=AVA_MD[0];/* học sinh ngoài CLB (tự đăng ký, a.ngoaiClb) chỉ dùng 2 avatar mặc định */
   if(!P.nick)P.nick='';curK=ACC.khoi;chaoDa=0;ACH_Q=[];if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
-  if(!ACC.teacher&&isDefault){subjects();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
+  if(!ACC.teacher&&isDefault){vaoHoc();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
     $('#dc').onclick=()=>{closeOvl();logout('chg')};$('#dl').onclick=()=>{closeOvl();if(!P.cvh)setTimeout(cvHello,300)}}
-  else{subjects();if(!ACC.teacher&&!P.cvh)setTimeout(cvHello,400)}
+  else{vaoHoc();if(!ACC.teacher&&!P.cvh)setTimeout(cvHello,400)}
   if(!ACC.teacher){cvInit();hwReward()}}
 function logout(view){ACC=null;P=null;store.del('ltt:acc');login(view||'in')}
 
@@ -447,6 +447,8 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
   const r=chonLoiChao(c),L=td&&lessonOf(td.t);
   return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
     ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${baiTruoc(L)}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
+// Mở app vào thẳng Trang chủ khối của em (thầy 12/12/2026, như Duolingo); em học hai môn, giáo viên thì ra màn chọn môn
+const vaoHoc=()=>!ACC.teacher&&ACC.mon.length<2&&window.trangChu?(curK=ACC.khoi,journey()):subjects();
 function subjects(){show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>

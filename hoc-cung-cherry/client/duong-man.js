@@ -3,8 +3,9 @@
    Trạm luyện có \mannho{tên} (lib/latex.js chiaMan) chia thành các màn nhỏ khoảng 1 phút: màn kĩ năng, màn ⚡ Trộn nhanh,
    màn 🏆 giải trọn. Vào bài là thấy HẾT trạm (dải tên trạm) và các màn nhỏ bên dưới trên MỘT trang (thầy chê cây thư mục sâu).
    - Học sinh không thấy số câu; giáo viên thấy số câu từng trạm, từng màn.
-   - Xong màn: phiếu tổng kết (đúng, thời gian, sao) rồi LUÔN quay ra trang bài để em tự chọn học tiếp hay nghỉ.
-   - Xong màn cuối: phiếu tổng kết trạm (đúng, thời gian, chuỗi, quả, sao từng màn), quay ra trang bài, dải trạm kế thành thẻ vàng.
+   - ĐI THẲNG (thầy chốt 12/12/2026, thay cho "luôn quay ra trang bài"): Học tiếp ở Trang chủ vào thẳng màn kế (bmtDi);
+     phiếu tổng kết màn/trạm có nút "Màn tiếp ›" đi liền sang màn sau, hết bài thì sang bài sau; "Về bài" là nút phụ.
+   - Không hiện tên trạm (thầy 12/12: học sinh đi theo dòng chảy, không đọc tên trạm): dải trạm chỉ là đường kẻ; thầy thấy "Trạm k · số câu".
    Đang thử: chỉ tài khoản giáo viên (bmtCo có GV()); mở cho học sinh thì bỏ GV() ở bmtCo và manCua (client/app.js).
    Tiến độ: P.man[key(t,i)] = [{s: sao, c: câu đúng, n: số câu, t: giây, m: chuỗi dài nhất}] theo thứ tự màn.
    Sao màn theo tỉ lệ câu đúng (saoTiLe, client/app.js): 100% 3 sao, trên 80% 2, 50–80% 1, dưới 50% qua với 0 sao; giữ mức cao nhất. */
@@ -26,8 +27,8 @@ function bmtMo(t,opt={}){let s=$('#bmt');
   s.querySelector('.bmt-tt').innerHTML=`<small>${B.so?'Bài '+B.so+(L&&L.ch?' · '+esc(L.ch.title):''):''}</small><b>${esc(B.ten||t.title)}</b>${gv?'<em class="bmt-gv">Chỉ thầy thấy số câu</em>':''}`;
   let html='',cur=null;
   for(let i=0;i<n;i++){const tr=t.trams[i],st=tcO(t,i,ts),lock=st==='lock',MN=chiaMan(tr),moi=opt.moi===i;
-    const ten=isRuong(t,i)?'Tổng hợp':tr.name;
-    html+=`<div class="bmt-tr${lock?' khoa':''}${moi?' moi':''}" id="bmt-${i}"><div class="bmt-band">${moi?`<small>Trạm tiếp theo · ${i+1}/${n}</small>`:''}<b>${esc(ten)}${gv?` <em>${tr.qs.length} câu</em>`:''}</b></div><div class="bmt-ms">`;
+    const ten=isRuong(t,i)?'Tổng hợp':'Trạm '+(i+1);
+    html+=`<div class="bmt-tr${lock?' khoa':''}" id="bmt-${i}"><div class="bmt-band">${gv?`<em>Trạm ${i+1} · ${tr.qs.length} câu</em>`:''}</div><div class="bmt-ms">`;
     if(MN){const a=bmtRec(t,i);let mo=!lock;
       MN.forEach((m,j)=>{const xs=!!a[j],dang=mo&&!xs&&cur==null;if(dang)cur=`${i}:${j}`;
         const k=lock||!mo?'khoa':xs?'xong':dang?'dang':'mo';
@@ -64,16 +65,25 @@ function manKet(t,i,pass,st,sec,nOk,nQ){const j=G.man,N=G.manN,ten=G.manTen,k=ke
     save();syncMine();sfx.ket(st);confetti(70,.35);
     overlay(`<div style="width:90px;margin:0 auto">${cherrySVG(st===3?'an-mung':'khen')}</div><h2>${st?'Xong màn!':'Qua màn'}</h2><p>${esc(ten)}</p>
       <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div><div class="stat"><div><b>${Math.max(0,nOk)}/${nQ}</b>đúng</div>${tm}</div>
-      ${st<3?`<p class="tnote">${saoNhac(st,nQ)}</p>`:''}<button class="btn" id="m1">Tiếp tục</button>${st<3?'<button class="btn alt" id="m2">Làm lại màn này</button>':''}`);
-    $('#m1').onclick=()=>{closeOvl();bmtMo(t,{vua:true})};$('#m2')&&($('#m2').onclick=()=>{closeOvl();curT=t;startLevel(i,undefined,j)});return}
+      ${st<3?`<p class="tnote">${saoNhac(st,nQ)}</p>`:''}<button class="btn" id="m1">Màn tiếp ›</button>${st<3?'<button class="btn alt" id="m2">Làm lại màn này</button>':''}<button class="btn alt" id="m3">Về bài</button>`);
+    $('#m1').onclick=()=>{closeOvl();bmtDi(t)};$('#m3').onclick=()=>{closeOvl();bmtMo(t,{vua:true})};$('#m2')&&($('#m2').onclick=()=>{closeOvl();curT=t;startLevel(i,undefined,j)});return}
   // Xong cả trạm: tổng kết trạm (đúng, thời gian, chuỗi, quả, sao từng màn), sao trạm = trung bình sao các màn
   const gc0=P.gc||0,avg=Math.round(a.reduce((x,y)=>x+y.s,0)/N),s=passLevel(t,i,true,avg,0,a.reduce((x,y)=>x+y.t,0),true,true);
   const qua=(P.gc||0)-gc0,chest=tramChest(t),MN=chiaMan(t.trams[i])||[],sum=f=>a.reduce((x,y)=>x+(y[f]||0),0),ke=i+1<nMan(t)?i+1:null;
   avg>=3?sfx.ket3():sfx.ket(avg);confetti(140,.3);if(chest){sfx.win();confetti(160,.3)}
-  overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('an-mung')}</div><h2>${avg===3?'Hoàn hảo!':'Qua trạm!'}</h2><p>${esc(t.trams[i].name)}</p>
+  overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('an-mung')}</div><h2>${avg===3?'Hoàn hảo!':'Qua trạm!'}</h2>
     <div class="bigstars">${[1,2,3].map(x=>star(x<=avg)).join('')}</div>
     <div class="stat bmt-st"><div><b>${sum('c')}/${sum('n')}</b>đúng</div><div><b>${bmtGio(sum('t'))}</b>thời gian</div><div><b>🔥 ${Math.max(...a.map(x=>x.m||0))}</b>chuỗi</div>${qua>0?`<div><b>+${qua}</b>quả</div>`:''}</div>
     <div class="bmt-kq">${a.map((x,m)=>`<div><span>${esc(MN[m]?MN[m].ten:'Màn '+(m+1))}</span>${stars(x.s)}</div>`).join('')}</div>${streakLine(s)}
     ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(lessonOf(t))||'bài'}!</b> Em qua hết ${nMan(t)} trạm!</p></div>`:''}
-    <button class="btn" id="m1">Tiếp tục</button>`);
-  $('#m1').onclick=()=>{closeOvl();bmtMo(t,ke!=null?{moi:ke}:{})}}
+    <button class="btn" id="m1">Màn tiếp ›</button><button class="btn alt" id="m3">Về bài</button>`);
+  $('#m1').onclick=()=>{closeOvl();bmtDi(t)};$('#m3').onclick=()=>{closeOvl();bmtMo(t,ke!=null?{moi:ke}:{})}}
+
+// Đi thẳng (thầy chốt 12/12/2026): chỗ cần học tiếp của bài = màn chưa xong đầu tiên ở trạm đang mở đầu tiên; trạm không chia màn (rương) thì cả trạm.
+function bmtCho(t){const ts=bmtTs(t);for(let i=0;i<nMan(t);i++){if(tcO(t,i,ts)==='lock')return null;const MN=chiaMan(t.trams[i]);
+    if(MN){const a=bmtRec(t,i),j=MN.findIndex((_,x)=>!a[x]);if(j>=0)return {i,j}}else if(!(bestOf(t,i)>0))return {i}}return null}
+// Vào thẳng chỗ cần học; bài xong thì sang bài kế trong mạch; không còn gì mở thì về Trang chủ
+function bmtDi(t){for(const ts=bmtTs(t),k=ts.indexOf(t);;){const c=bmtCho(t);
+    if(c){curT=t;return c.j!=null?startLevel(c.i,undefined,c.j):startTram(t,c.i)}
+    const t2=ts[ts.indexOf(t)+1];if(!t2||k<0)return journey();
+    if(!bmtCo(t2)){const i=Array.from({length:nMan(t2)},(_,x)=>x).find(x=>tcO(t2,x,ts)==='open');return i!=null?tcVao(t2,i):journey()}t=t2}}

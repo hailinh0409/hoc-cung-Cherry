@@ -149,7 +149,8 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body
   on('[data-ds]',(b,e)=>{e.stopPropagation();sfx.tap();tcDsCd(chs,ts,X)});
   const c=el.querySelector('.tc-bai.cur');if(c)setTimeout(()=>{const B=$('#tchu');B.scrollTop=Math.max(0,c.getBoundingClientRect().top-B.getBoundingClientRect().top+B.scrollTop-B.clientHeight*.35)},0);
   typeset(el)}
-function tcVao(t,i){if(window.bmtCo&&bmtCo(t)&&t.trams[i]&&t.trams[i].mans)return bmtMo(t);if(hasTram(t))return startTram(t,i);if(hasTheory(t)&&!GV())return lessonPick(t);curT=t;startLevel(i)}
+function tcVao(t,i){if(window.bmtCo&&bmtCo(t)&&t.trams[i]&&t.trams[i].mans)return bmtDi(t); // đi thẳng vào màn kế (client/duong-man.js)
+  if(hasTram(t))return startTram(t,i);if(hasTheory(t)&&!GV())return lessonPick(t);curT=t;startLevel(i)}
 // Bảng giữa màn (bấm ra ngoài thì tắt)
 function tcBang(html,c){const J=$('#journey');let h=$('#tcHop');if(h)h.remove();h=document.createElement('div');h.id='tcHop';h.className='tc-hop';
   h.innerHTML=`<div class="tc-hc" style="--c:${c.c};--d:${c.d}"><button type="button" class="jx" data-hx aria-label="Đóng">×</button>${html}</div>`;
