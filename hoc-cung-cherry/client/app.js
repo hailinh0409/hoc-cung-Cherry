@@ -447,8 +447,9 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
   const r=chonLoiChao(c),L=td&&lessonOf(td.t);
   return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
     ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${baiTruoc(L)}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
-// Mở app vào thẳng Trang chủ (thầy 12/12/2026, như Duolingo): học sinh khối của em, giáo viên khối xem lần trước (trang-chu.js lưu ltt:k); em học hai môn thì ra màn chọn môn
-const vaoHoc=()=>{if(!window.trangChu||!ACC.teacher&&ACC.mon.length>1)return subjects();curK=ACC.teacher?store.get('ltt:k',ACC.khoi):ACC.khoi;journey()};
+// Mở app vào thẳng Trang chủ (thầy 12/12/2026, như Duolingo): học sinh khối của em, giáo viên khối xem lần trước (trang-chu.js lưu ltt:k)
+const vaoHoc=()=>{if(!window.trangChu||!hasMon('toan'))return subjects(); // em học cả Toán và Tiếng Anh cũng vào thẳng Toán (Tiếng Anh chưa mở, thầy 12/12)
+curK=ACC.teacher?store.get('ltt:k',ACC.khoi):ACC.khoi;journey()};
 function subjects(){show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
