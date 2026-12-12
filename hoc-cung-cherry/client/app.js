@@ -41,7 +41,7 @@ const newP=()=>({xp:0,lp:0,matches:0,hist:[],st:{},best:{},score:{},pt:{},deh:{}
    (thường là lúc mở bài). Bản đồ dùng tóm tắt máy chủ gửi kèm (v.tom, lib/topics.js tomTat) qua tomOf. */
 let DOC_N=0;
 function fromDoc(d){const v=d.data()||{};let P=null;const doc=()=>{if(!P){P=parseTopic(v.text);DOC_N++;window.__soDocBai=DOC_N}return P};
-  const o={id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]?v.phan:'dai-so',title:v.title||doc().title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',tao:v.tao||'',tom:v.tom||null,daDoc:()=>!!P};
+  const o={id:d.id,khoi:String(v.khoi||'?'),phan:PHAN[v.phan]||v.phan==='chuyen-de'?v.phan:'dai-so',title:v.title||doc().title||d.id,status:v.trangthai||'nhap',order:Number(v.thutu)||0,nguon:v.nguon||'',chuong:v.chuong||'',raw:v.text||'',prev:v.banTruoc||'',upd:v.capnhat||'',tao:v.tao||'',tom:v.tom||null,daDoc:()=>!!P};
   for(const k of ['levels','errors','theory','lesson','chat','chatValid','trams'])Object.defineProperty(o,k,{enumerable:true,configurable:true,get(){const x=doc()[k];return k==='theory'?x||null:x},set(x){doc()[k]=x}});
   return o}
 // \\ ngoài công thức = xuống dòng; trong $...$, $$...$$, \(...\), \[...\] giữ nguyên (cases, aligned, ma trận cần \\)
@@ -279,7 +279,7 @@ const save=()=>{if(ACC)store.set('ltt:p:'+ACC.id,P)};
 const key=(t,i)=>t.id+'|'+i;
 const GV=()=>TEACHER&&!!ACC&&!!ACC.teacher;
 const bestOf=(t,i)=>(P&&P.best[key(t,i)])||0;
-const isDe=t=>t.phan==='on-tap';
+const isDe=t=>t.phan==='on-tap'||t.phan==='chuyen-de'; // chuyen-de: Chuyên đề khu Chuyên Toán (12/12/2026)
 const isKho=t=>t.phan==='thi-dau'; // Kho Thi đấu theo chương: không hiện trên bản đồ, chỉ dùng cho Thi đấu
 const isBM=t=>t.phan==='bai-mau'; // Bài tự luận theo chương (lời giải từng bước, chat cùng Cherry): nằm trong chặng Tự luận cuối chương
 /* chương của một chủ đề (số chương SGK) và mốc Thi đấu "đã học hết chương N" của khối; null = chưa gắn chương */
@@ -884,26 +884,24 @@ function deTile(t,lab,i){const a=asgFor(t),as=a&&asgStatus(a,myPt),tl=isTL(t),do
   return `<button class="dcir${tl?' dtl':''}${(tl?done:sc!=null)?' xong':''}${so?'':' nhap'}" data-de="${t.id}" style="animation-delay:${i*.03}s" aria-label="${lab}">
     <b>${lab}</b>${dau?`<small>${dau}</small>`:''}${a&&!as.complete?`<i class="ddot${as.overdue?' late':''}"></i>`:''}${GV()&&t.errors.length?'<i class="derr">!</i>':''}</button>`}
 function onTap(){
-  const special=curK===CHUYEN_TOAN;
-  if(special&&!canOpenSpecial())return grades();
-  show('ontap');const tl=deXep(deTopics(curK).filter(isTL)),tn=special?[]:deXep(deTopics(curK).filter(t=>!isTL(t))),de=[...tl,...tn];
+  // Khu Chuyên Toán: trang riêng hai mục Đề thi, Chuyên đề (client/chuyen-toan.js, trong public/moi.js; thầy chốt 12/12/2026)
+  if(curK===CHUYEN_TOAN){if(!canOpenSpecial())return grades();show('ontap');return window.ctTrang?ctTrang():loadMoi().then(()=>ctTrang())}
+  show('ontap');const tl=deXep(deTopics(curK).filter(isTL)),tn=deXep(deTopics(curK).filter(t=>!isTL(t))),de=[...tl,...tn];
   const lab=t=>isTL(t)?deNhan(t,tl,'TL'):deNhan(t,tn,'TN');
   const sect=(h,sub,list,c)=>`<div class="dsect" style="--c:${c}"><b>${h}</b><span>${sub}</span></div>`+
     (list.length?`<div class="dluoi">${list.map((t,i)=>deTile(t,lab(t),i)).join('')}</div>`:`<div class="tbox dnone">${DBSTATE==='ok'?'Chưa có đề nào ở phần này.':'Đang tải…'}</div>`);
-  $('#ontapBody').innerHTML=(special?
-    `<div class="phead" style="--c:#4679c1;--d:#325d9b"><b>Chuyên Toán</b><span>Đề thi học sinh giỏi và đề thi chuyên. Làm vào vở.</span></div>`+
-    sect('Đề tự luận','',tl,'#4679c1'):
+  $('#ontapBody').innerHTML=
     `<div class="phead" style="--c:#8d7bff;--d:#6a57e0"><b>Ôn tập</b><span>Đề tổng hợp để ôn thi. Phần 1 làm ngay trên app, Phần 2 làm vào vở.</span></div>`+
     sect('Phần 1 · Trắc nghiệm','Làm xong biết điểm ngay.',tn,'#8d7bff')+
-    sect('Phần 2 · Tự luận','Giải cùng Cherry. Bí thì Cherry dắt.',tl,'#f08a24'))+
-    (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ ${special?'Tạo đề Chuyên Toán':'Tạo đề ôn tập mới'}</button>`:'');
+    sect('Phần 2 · Tự luận','Giải cùng Cherry. Bí thì Cherry dắt.',tl,'#f08a24')+
+    (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ Tạo đề ôn tập mới</button>`:'');
   const byId=id=>de.find(t=>t.id===id);
   $$('#ontapBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=byId(b.dataset.de),L=lab(t),a=asgFor(t),as=a&&asgStatus(a,myPt);
     const giao=a&&!as.complete?`<p class="dgiao${as.overdue?' late':''}">Thầy giao${a.due?' · hạn '+new Date(a.due).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'}):''}${as.overdue?' · quá hạn':''}</p>`:'';
     const gv=GV()?`<button class="btn alt" id="dSet">Cài đặt đề</button>`:'';
     if(isTL(t)){
-      const otl=(P.otl||{})[t.id],yc=!special||tlQs(t).some(q=>q.guide),yd=yc&&otl&&otl.y?Object.keys(otl.y).length:0,dang=!deDone(t)&&yd>0&&!special;
-      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${yc?`Đề xé lẻ từng ý: em chọn ý nào làm trước cũng được, mỗi ý là một đoạn chat ngắn với Cherry.${yd&&!deDone(t)?` Em đã xong ${yd} ý.`:''}`:'Đề tự luận, làm vào vở.'}${deDone(t)?' Em đã làm đề này ✓':''}</p><button class="btn" id="dGo">${special?'Mở đề':dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      const otl=(P.otl||{})[t.id],yd=otl&&otl.y?Object.keys(otl.y).length:0,dang=!deDone(t)&&yd>0;
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>Đề xé lẻ từng ý: em chọn ý nào làm trước cũng được, mỗi ý là một đoạn chat ngắn với Cherry.${yd&&!deDone(t)?` Em đã xong ${yd} ý.`:''}${deDone(t)?' Em đã làm đề này ✓':''}</p><button class="btn" id="dGo">${dang?'Làm tiếp':'Bắt đầu'}</button>${GV()?'<button class="btn alt" id="dEd">Sửa đề</button>':''}${gv}<button class="btn alt" id="dNo">Để sau</button>`);
       $('#dGo').onclick=()=>{closeOvl();tlDe(t,L)};
       $('#dEd')&&($('#dEd').onclick=()=>{closeOvl();qedit(t)});
     }else{
@@ -914,7 +912,7 @@ function onTap(){
       $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};if(qs)choNut($('#dGo'),qs.map(({raw,...q})=>q));
     }
     $('#dNo').onclick=closeOvl;$('#dSet')&&($('#dSet').onclick=()=>{closeOvl();tOpts(t)})});
-  $('#deNew')&&($('#deNew').onclick=()=>{sfx.tap();bankNewDe(curK,d=>{closeOvl();sfx.ok();if(special){BANKON=false;curT=d}qedit(d)})})}
+  $('#deNew')&&($('#deNew').onclick=()=>{sfx.tap();bankNewDe(curK,d=>{closeOvl();sfx.ok();qedit(d)})})}
 
 /* ---------- đề tự luận: đề bài + gợi ý (mua bằng XP), học sinh làm vào vở ---------- */
 let tlT=null,tlLab='';const TLQ={};

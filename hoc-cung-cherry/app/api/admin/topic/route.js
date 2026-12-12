@@ -5,7 +5,7 @@ import { errorText, parseBank, congThucLoi } from '@/lib/latex';
 import { inspectChatSource, replaceChatBlock } from '@/lib/chat-source';
 import { plainName } from '@/lib/names';
 
-const PHAN = ['dai-so', 'hinh-hoc', 'thong-ke', 'on-tap', 'thi-dau', 'bai-mau']; // thi-dau: Kho Thi đấu theo chương, bai-mau: Bài mẫu theo chương; cả hai có chuong = k<khối>-c<số chương>
+const PHAN = ['dai-so', 'hinh-hoc', 'thong-ke', 'on-tap', 'thi-dau', 'bai-mau', 'chuyen-de']; // chuyen-de: Chuyên đề của khu Chuyên Toán (12/12/2026, câu trích từ đề thi thật); thi-dau: Kho Thi đấu theo chương, bai-mau: Bài mẫu theo chương; cả hai có chuong = k<khối>-c<số chương>
 const slugify = s => plainName(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'chu-de';
 function specialExamError(text, publishing = false) {
   const { levels, errors } = parseBank(text);
@@ -36,7 +36,7 @@ export async function POST(req) {
   if (b.action === 'create') {
     const title = String(b.title || '').replace(/\s+/g, ' ').trim().slice(0, 120), grade = String(b.khoi || '');
     const special = grade === SPECIAL_TOPIC;
-    const phan = special ? 'on-tap' : (PHAN.includes(b.phan) ? b.phan : 'on-tap');
+    const phan = special ? (b.phan === 'chuyen-de' ? 'chuyen-de' : 'on-tap') : (PHAN.includes(b.phan) && b.phan !== 'chuyen-de' ? b.phan : 'on-tap');
     if (!title || (!special && !/^(6|7|8|9|1[0-2])$/.test(grade))) return fail('Thiếu tên hoặc khối');
     const chuong = special ? SPECIAL_TOPIC : phan === 'on-tap' ? null : (String(b.chuong || '').trim() || null);
     if (phan === 'thi-dau' && !new RegExp(`^k${grade}-c\\d+$`).test(chuong || '')) return fail('Kho Thi đấu cần chọn chương');
@@ -88,7 +88,7 @@ export async function POST(req) {
   }
   // Xóa hẳn đề ôn tập (04/12/2026): chỉ đề nháp/đã ẩn, đề đang giao phải ẩn trước để tránh bấm nhầm. Bài giao của đề cũng xóa theo.
   if (b.action === 'delete') {
-    if (t.phan !== 'on-tap') return fail('Chỉ xóa được đề ôn tập');
+    if (t.phan !== 'on-tap' && t.phan !== 'chuyen-de') return fail('Chỉ xóa được đề ôn tập');
     if (t.status === 'published') return fail('Đề đang giao cho học sinh. Thầy ẩn đề trước rồi mới xóa.');
     await db.from('ltt_assignments').delete().eq('topic_id', t.id);
     const { error } = await db.from('ltt_topics').delete().eq('id', t.id);
@@ -113,14 +113,14 @@ export async function POST(req) {
   if (b.phan) { if (!PHAN.includes(b.phan)) return fail('Phần không hợp lệ'); up.phan = b.phan; }
   if (b.chuong !== undefined) up.chuong = String(b.chuong || '') || null;
   if (t.chuong === SPECIAL_TOPIC) {
-    if ((up.chuong !== undefined && up.chuong !== SPECIAL_TOPIC) || (up.phan && up.phan !== 'on-tap'))
+    if ((up.chuong !== undefined && up.chuong !== SPECIAL_TOPIC) || (up.phan && up.phan !== 'on-tap' && up.phan !== 'chuyen-de'))
       return fail('Đề Chuyên Toán thuộc khu Chuyên Toán.');
     const publishing = (up.status || t.status) === 'published';
     if (up.source !== undefined || up.status === 'published') {
       const message = specialExamError(up.source ?? t.source, publishing);
       if (message) return fail(message);
     }
-  } else if (up.chuong === SPECIAL_TOPIC) return fail('Hãy tạo đề từ khu Chuyên Toán.');
+  } else if (up.chuong === SPECIAL_TOPIC || up.phan === 'chuyen-de') return fail('Hãy tạo đề từ khu Chuyên Toán.');
   if (b.thutu !== undefined) up.sort = Math.floor(Number(b.thutu) || 0);
   let update = db.from('ltt_topics').update(up).eq('id', t.id);
   if (editingChat && t.updated_at) update = update.eq('updated_at', t.updated_at).select('id');
