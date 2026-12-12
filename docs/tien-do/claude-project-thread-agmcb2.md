@@ -7,4 +7,5 @@ Thầy chọn 12/12/2026 (việc 1 trong 5 việc giữ chân học sinh).
 - [x] lib/validate.js: fzm (số đã mua, chỉ tăng) trừ vào ví; số đóng băng giữ không vượt số cũ + đã trả + được tặng.
 - [x] Giao diện: ô lửa thanh trên bấm được (chuoiMo, client/trang-chu.js), khối băng thay khiên, nút Đóng băng trong Cửa hàng.
 - [x] tests/dong-bang-chuoi.test.mjs
-- [ ] Ảnh trước/sau, PR, gộp khi kiem-tra qua.
+- [x] Ảnh trước/sau (project files dong-bang-chuoi/), PR #237.
+- [ ] Gộp khi kiem-tra qua.
