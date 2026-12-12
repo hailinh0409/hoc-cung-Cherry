@@ -1,0 +1,405 @@
+% =====================================================================
+% Toán 9 · Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn · Luyện tập chung · Bản nháp
+% Mã bài: k9-c6-lt2 · phan: dai-so
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Tìm kích thước từ tổng và tích}
+\muctieu{Dùng chu vi và diện tích để lập phương trình có hai nghiệm là hai kích thước, rồi chọn kích thước cần tìm.}
+\yccd{Giải thích được định lí Viète và ứng dụng (ví dụ: tính nhẩm nghiệm của phương trình bậc hai, tìm hai số biết tổng và tích của chúng,...). Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn.}
+\kinang{k9-c6-lt2:1}
+
+\mannho{Đọc tổng và tích hai kích thước}
+
+\begin{exfb}
+\muc{1}
+Một luống rau hình chữ nhật được rào kín bằng $24$ mét lưới. Tính $x+y$ theo mét, với $x,y$ là hai kích thước trên hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[below](A,B){$x$}
+\tkzLabelSegment[left](A,D){$y$}
+\end{tikzpicture}
+\shortans{12}
+\saithuong{24}{Chiều dài và chiều rộng đều xuất hiện hai lần trong chu vi.}
+\loigiai{Tổng chiều dài và chiều rộng là $24:2=12$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(18,20)
+Một mái hiên hình chữ nhật có hai kích thước $x,y$ tính theo mét và diện tích ${{a}}$ mét vuông. Điền $xy$. \dien{${{a}}$}
+\thenhieu{${{2*a}}$}{${{a/2}}$}
+\loigiai{Tích hai kích thước bằng diện tích mái hiên.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(7,8)
+Một nhãn giấy hình chữ nhật có chu vi ${{2*(a+3)}}$ xentimét và diện tích ${{3*a}}$ xentimét vuông. Nối mỗi đại lượng với giá trị của nó theo đơn vị đã cho.
+\pair{Tổng hai kích thước}{${{a+3}}$}
+\pair{Tích hai kích thước}{${{3*a}}$}
+\loigiai{Tổng hai kích thước bằng nửa chu vi. Tích hai kích thước bằng diện tích.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(14,16)
+Dùng ${{2*a}}$ mét nẹp để viền kín một bồn hoa hình chữ nhật. Hai kích thước tính theo mét là hai nghiệm của một phương trình bậc hai. Chọn tổng hai nghiệm.
+\choice{\True ${{a}}$}{${{2*a}}$ \sai{Mỗi kích thước được tính hai lần khi tính chu vi.}}{${{a/2}}$ \sai{Chỉ chia chu vi cho hai một lần.}}
+\loigiai{Tổng hai nghiệm là tổng hai kích thước, bằng ${{2*a}}:2={{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(14,16)
+Một sân hình chữ nhật có chu vi ${{2*(a+3)}}$ mét và diện tích ${{3*a}}$ mét vuông. Gọi $u,v$ là hai kích thước tính theo mét. Chạm vào dòng sai.
+\dong{Chiều dài và chiều rộng đều dương.}
+\dong{$u+v={{a+3}}$.}
+\dongsai{$uv={{a+3}}$.}{Tích hai kích thước bằng diện tích.}
+\loigiai{Tổng là ${{a+3}}$ và tích là ${{3*a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,8)
+Một tấm thảm hình chữ nhật rộng $x$ đềximét, dài $y$ đềximét và có diện tích ${{5*a}}$ đềximét vuông. Điền hệ thức chỉ diện tích. \dien{$xy={{5*a}}$}
+\thenhieu{$x+y={{5*a}}$}{$2(x+y)={{5*a}}$}
+\loigiai{Nhân chiều rộng với chiều dài để tính diện tích.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(25,27)
+Chu vi của một vườn ươm hình chữ nhật là ${{2*a}}$ mét. Hai nghiệm của phương trình lập được là chiều dài và chiều rộng tính theo mét. Tính tổng hai nghiệm.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Tổng hai kích thước bằng nửa chu vi.}
+\loigiai{Tổng hai nghiệm là ${{2*a}}:2={{a}}$.}
+\end{exfb}
+
+\mannho{Viết hệ số từ tổng và tích}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(9,10)
+Tổng chiều dài và chiều rộng của một tấm gỗ hình chữ nhật là ${{a}}$ xentimét. Hai kích thước tính theo xentimét là nghiệm của $x^2+bx+c=0$. Tìm $b$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Hệ số của $x$ là số đối của tổng hai nghiệm.}
+\loigiai{Theo định lí Viète, $-b={{a}}$ nên $b=-{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(14,16)
+Một khay hình chữ nhật có diện tích ${{a}}$ đềximét vuông. Hai kích thước tính theo đềximét là nghiệm của $x^2+bx+c=0$. Điền $c$. \dien{${{a}}$}
+\thenhieu{$-{{a}}$}{${{2*a}}$}
+\loigiai{Hệ số của $x^2$ bằng $1$ nên $c$ bằng tích hai nghiệm, tức diện tích của khay.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8,9)
+Một miếng bìa hình chữ nhật có nửa chu vi ${{a+3}}$ xentimét và diện tích ${{3*a}}$ xentimét vuông. Chọn phương trình có hai nghiệm là hai kích thước tính theo xentimét.
+\choice{\True $x^2-{{a+3}}x+{{3*a}}=0$}{$x^2+{{a+3}}x+{{3*a}}=0$ \sai{Hệ số của $x$ phải là số đối của tổng hai kích thước.}}{$x^2-{{a+3}}x-{{3*a}}=0$ \sai{Hai kích thước đều dương nên tích của chúng dương.}}
+\loigiai{Hai kích thước có tổng ${{a+3}}$ và tích ${{3*a}}$. Thay vào phương trình có hệ số của $x^2$ bằng $1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(9,10)
+Một bể ươm cá hình chữ nhật có tổng hai kích thước là ${{a+4}}$ mét và diện tích mặt nước ${{4*a}}$ mét vuông. Hai kích thước mặt nước tính theo mét là nghiệm của $x^2+bx+c=0$. Nối mỗi hệ số với giá trị của nó.
+\pair{$b$}{$-{{a+4}}$}
+\pair{$c$}{${{4*a}}$}
+\loigiai{Hệ số $b$ là số đối của tổng hai kích thước. Số hạng tự do $c$ bằng diện tích.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(11,12)
+Một khu trồng hoa hình chữ nhật có nửa chu vi ${{a+4}}$ mét và diện tích ${{4*a}}$ mét vuông. Bạn Mai lập phương trình $x^2+bx+c=0$ có hai nghiệm là hai kích thước tính theo mét. Chạm vào dòng sai.
+\dong{Tổng hai nghiệm là ${{a+4}}$.}
+\dong{$b=-{{a+4}}$.}
+\dongsai{$c=-{{4*a}}$.}{Số hạng tự do bằng tích hai kích thước nên phải dương.}
+\loigiai{Theo định lí Viète, $c={{4*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Một sân hình chữ nhật có diện tích $15$ mét vuông. Hai kích thước tính theo mét là nghiệm của $3x^2+bx+c=0$. Tìm $c$.
+\shortans{45}
+\saithuong{15}{Tích hai nghiệm bằng số hạng tự do chia cho hệ số của $x^2$.}
+\loigiai{Ta có $\frac{c}{3}=15$ nên $c=45$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(11,12)
+Một bàn hình chữ nhật có tổng hai kích thước là ${{a}}$ đềximét. Hai kích thước tính theo đềximét là nghiệm của $2x^2+bx+c=0$. Điền $b$. \dien{$-{{2*a}}$}
+\thenhieu{$-{{a}}$}{${{2*a}}$}
+\loigiai{Theo định lí Viète, $-\frac b2={{a}}$ nên $b=-{{2*a}}$.}
+\end{exdien}
+
+\mannho{Chọn kích thước cần tìm}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3)
+Hai kích thước của một bồn cát hình chữ nhật, tính theo mét, là hai nghiệm $9$ và ${{a}}$ của phương trình đã lập. Chọn chiều rộng theo mét.
+\choice{\True ${{a}}$}{$9$ \sai{Nghiệm lớn hơn biểu thị chiều dài.}}
+\loigiai{Chiều rộng là kích thước nhỏ hơn nên bằng ${{a}}$ mét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Hai kích thước của một khu vui chơi hình chữ nhật là nghiệm của một phương trình bậc hai. Tổng hai nghiệm là ${{a+13}}$ và chiều dài là $13$ mét. Tính chiều rộng theo mét.
+\shortans{{{a}}}
+\saithuong{13}{Lấy tổng hai kích thước trừ đi chiều dài.}
+\loigiai{Chiều rộng là ${{a+13}}-13={{a}}$ mét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(6,7)
+Hai nghiệm ${{a+3}}$ và ${{a}}$ là hai kích thước của một sàn diễn hình chữ nhật tính theo mét. Nối mỗi kích thước với số đo.
+\pair{Chiều rộng}{${{a}}$}
+\pair{Chiều dài}{${{a+3}}$}
+\loigiai{Chiều rộng nhận nghiệm nhỏ hơn. Chiều dài nhận nghiệm lớn hơn.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(11,12)
+Hai kích thước tính theo mét của một dải đất hình chữ nhật là hai nghiệm có tích ${{2*a}}$. Chiều rộng là $2$ mét. Điền chiều dài. \dien{${{a}}$} mét.
+\thenhieu{${{2*a}}$}{${{2*a-2}}$}
+\loigiai{Lấy tích hai nghiệm chia cho chiều rộng, được ${{2*a}}:2={{a}}$ mét.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Một sân tập hình chữ nhật có hai kích thước tính theo mét là hai nghiệm của $x^2-23x+120=0$. Một nghiệm là $15$. Bạn Nam tìm chiều rộng. Chạm vào dòng sai.
+\dong{Tổng hai nghiệm là $23$.}
+\dong{Nghiệm còn lại là $23-15=8$.}
+\dongsai{Chiều rộng là $15$ mét.}{Chiều rộng ứng với nghiệm nhỏ hơn.}
+\loigiai{Hai kích thước là $8$ mét và $15$ mét. Chiều rộng là $8$ mét.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Một tấm kính hình chữ nhật có hai kích thước tính theo mét là hai nghiệm $1{,}5$ và $3{,}5$. Chọn chiều dài theo mét.
+\choice{\True $3{,}5$}{$1{,}5$ \sai{Đây là số đo chiều rộng.}}{$5$ \sai{Đây là tổng hai kích thước.}}
+\loigiai{Nghiệm lớn hơn là $3{,}5$ nên đó là số đo chiều dài.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(15,16)
+Hai kích thước tính theo mét của một nhà kho hình chữ nhật là hai nghiệm có tổng ${{a}}$. Tính chu vi nhà kho theo mét.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Chu vi gấp đôi tổng hai kích thước.}
+\loigiai{Chu vi là $2\cdot {{a}}={{2*a}}$ mét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm nghiệm dương trong bài toán thực tế}
+\muctieu{Dùng tích hai nghiệm để tìm thời gian, vận tốc hoặc số lượng phù hợp, rồi trả lời theo đại lượng được hỏi.}
+\yccd{Giải thích được định lí Viète và ứng dụng (ví dụ: tính nhẩm nghiệm của phương trình bậc hai, tìm hai số biết tổng và tích của chúng,...). Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn.}
+\kinang{k9-c6-lt2:2}
+
+\mannho{Đọc tích hai nghiệm từ phương trình}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Thời gian chèo thuyền là nghiệm dương của phương trình $t^2+{{a}}t-{{2*a+4}}=0$. Tính tích hai nghiệm của phương trình.
+\shortans{{{-2*a-4}}}
+\saithuong{{{2*a+4}}}{Giữ nguyên dấu của số hạng tự do khi tính tích.}
+\loigiai{Hệ số của $t^2$ bằng $1$ nên tích hai nghiệm là $-{{2*a+4}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6)
+Phương trình $2v^2+4v-{{2*a*(a+2)}}=0$ dùng để tìm vận tốc dương của một thuyền qua kênh. Điền tích hai nghiệm. \dien{$-{{a*(a+2)}}$}
+\thenhieu{$-{{2*a*(a+2)}}$}{${{a*(a+2)}}$}
+\loigiai{Chia số hạng tự do cho hệ số của $v^2$, được $-{{a*(a+2)}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(7,8)
+Hai đội lập phương trình tìm thời gian $t$ hoàn thành đơn hàng. Nối phương trình của mỗi đội với tích hai nghiệm.
+\pair{$t^2+5t-{{2*a}}=0$}{$-{{2*a}}$}
+\pair{$2t^2+3t-{{4*a+8}}=0$}{$-{{2*a+4}}$}
+\loigiai{Chia số hạng tự do cho hệ số của $t^2$ trong từng phương trình.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(7,8)
+Một nhóm làm gốm lập phương trình $3x^2-4x-{{9*a}}=0$ để tìm khối lượng đất sét cho mỗi mẻ. Chọn tích hai nghiệm.
+\choice{\True $-{{3*a}}$}{$-{{9*a}}$ \sai{Cần chia số hạng tự do cho hệ số của $x^2$.}}{${{3*a}}$ \sai{Giữ dấu âm của số hạng tự do khi tính tích.}}
+\loigiai{Theo định lí Viète, tích hai nghiệm là $\frac{-{{9*a}}}{3}=-{{3*a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(14,15)
+Để tìm thời gian $t$ làm xong một đơn hàng, bạn Vân lập được $2t^2+5t-{{4*a}}=0$. Chạm vào dòng sai.
+\dong{Hệ số của $t^2$ là $2$.}
+\dong{Số hạng tự do là $-{{4*a}}$.}
+\dongsai{Tích hai nghiệm là ${{2*a}}$.}{Khi chia số hạng tự do cho hệ số của $t^2$, giữ dấu âm.}
+\loigiai{Tích hai nghiệm là $\frac{-{{4*a}}}{2}=-{{2*a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Một phương trình tìm thời gian bơm nước có hai nghiệm. Tích hai nghiệm âm. Điền số nghiệm có thể nhận làm thời gian. \dien{$1$}
+\thenhieu{$0$}{$2$}
+\loigiai{Tích âm nên hai nghiệm trái dấu. Chỉ nghiệm dương phù hợp với thời gian bơm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(11,13)
+Phương trình $2v^2+3v-{{a}}=0$ dùng để tìm vận tốc của một người đi bộ. Tính tích hai nghiệm dưới dạng phân số.
+\shortans{-{{a}}/2}
+\saithuong{{{a}}/2}{Tích hai nghiệm giữ dấu âm của số hạng tự do vì hệ số của $v^2$ dương.}
+\loigiai{Tích hai nghiệm là $\frac{-{{a}}}{2}$.}
+\end{exfb}
+
+\mannho{Tìm nghiệm dương từ tích}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Phương trình tìm số giờ chèo thuyền có tích hai nghiệm là $-{{3*a}}$ và một nghiệm là $-3$. Tìm nghiệm phù hợp.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Chia hai số âm được một số dương, phù hợp với thời gian.}
+\loigiai{Nghiệm dương là $(-{{3*a}}):(-3)={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Phương trình tìm vận tốc của một người đi bộ có tích hai nghiệm là $-{{2*a}}$ và một nghiệm là $-2$. Điền vận tốc. \dien{${{a}}$} kilômét trên giờ.
+\thenhieu{$-{{a}}$}{${{2*a}}$}
+\loigiai{Chia tích cho nghiệm đã biết, được $(-{{2*a}}):(-2)={{a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(6,7)
+Hai đội lập phương trình tìm số cây mỗi người cần trồng. Nối dữ kiện về nghiệm với số cây mỗi người phải trồng.
+\pair{Tích hai nghiệm $-{{a}}$, nghiệm âm $-1$.}{${{a}}$}
+\pair{Tích hai nghiệm $-{{2*(a+2)}}$, nghiệm âm $-2$.}{${{a+2}}$}
+\loigiai{Ở mỗi đội, chia tích hai nghiệm cho nghiệm âm để tìm nghiệm dương.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Phương trình tìm số luống rau một tổ trồng có tích hai nghiệm bằng $-30$ và nghiệm âm bằng $-3$. Chạm vào dòng sai.
+\dong{Số luống rau phải là số nguyên dương.}
+\dong{Chia tích hai nghiệm cho nghiệm âm để tìm nghiệm còn lại.}
+\dongsai{Nghiệm còn lại bằng $-10$.}{Chia một số âm cho một số âm thì kết quả dương.}
+\loigiai{Số luống rau là $(-30):(-3)=10$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(11,12)
+Phương trình tìm vận tốc của một người đi xe đạp có tích hai nghiệm là $-{{a}}$ và một nghiệm là $-1$. Chọn vận tốc tính theo kilômét trên giờ.
+\choice{\True ${{a}}$}{$-{{a}}$ \sai{Vận tốc dùng trong bài toán phải dương.}}{${{a+1}}$ \sai{Đề cho tích, hãy chia cho nghiệm đã biết.}}
+\loigiai{Vận tốc là $(-{{a}}):(-1)={{a}}$ kilômét trên giờ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5)
+Phương trình tìm số giờ nung gốm có tích hai nghiệm là $-{{a}}$ và một nghiệm là $-2$. Tìm thời gian nung theo giờ.
+\shortans{{{a}}/2}
+\saithuong{-{{a}}/2}{Tích và nghiệm đã biết đều âm nên khi chia sẽ được nghiệm dương.}
+\loigiai{Thời gian nung là $(-{{a}}):(-2)=\frac{ {{a}} }{2}$ giờ.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Phương trình tìm thời gian tưới cây có tích hai nghiệm là $-2$ và một nghiệm là $-4$. Điền thời gian tưới. \dien{$0{,}5$} giờ.
+\thenhieu{$-0{,}5$}{$2$}
+\loigiai{Lấy $(-2):(-4)=0{,}5$ giờ.}
+\end{exdien}
+
+\mannho{Trả lời đúng đại lượng được hỏi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,8)
+Nghiệm dương $t={{a}}$ là số ngày dự định để một tổ hoàn thành đơn hàng. Tổ hoàn thành sớm $2$ ngày. Tính số ngày làm việc thực tế.
+\shortans{{{a-2}}}
+\saithuong{{{a+2}}}{Hoàn thành sớm thì số ngày làm thực tế giảm.}
+\loigiai{Tổ làm việc trong ${{a}}-2={{a-2}}$ ngày.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Một người đạp xe từ nhà $A$ đến thư viện $B$ theo đường trên hình. Phương trình tìm thời gian đi cho nghiệm phù hợp là $2$ giờ. Chọn vận tốc trung bình theo kilômét trên giờ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.2,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints(A,B)
+\tkzLabelPoints[below](A,B)
+\tkzLabelSegment[above](A,B){$18\,\mathrm{km}$}
+\end{tikzpicture}
+\choice{\True $9$}{$36$ \sai{Tính vận tốc bằng cách chia quãng đường cho thời gian.}}{$18$ \sai{Đây là quãng đường, cần tính quãng đường đi được trong một giờ.}}
+\loigiai{Vận tốc trung bình là $18:2=9$ kilômét trên giờ.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(8,9)
+Phương trình tìm số người ban đầu trong một nhóm tình nguyện có nghiệm phù hợp là ${{a}}$. Sau đó có thêm $3$ người tham gia. Điền số người sau khi bổ sung. \dien{${{a+3}}$}
+\thenhieu{${{a-3}}$}{${{a}}$}
+\loigiai{Số người sau khi bổ sung là ${{a}}+3={{a+3}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(7,8)
+Giải phương trình tìm được vận tốc của một thuyền máy là ${{a}}$ kilômét trên giờ trên cả hai chặng. Nối thời gian đi mỗi chặng với quãng đường tính theo kilômét.
+\pair{Chặng đi trong $2$ giờ}{${{2*a}}$}
+\pair{Chặng đi trong $4$ giờ}{${{4*a}}$}
+\loigiai{Quãng đường mỗi chặng bằng vận tốc nhân với thời gian đi chặng đó.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Nghiệm phù hợp cho biết xe dự định đi trong $3{,}5$ giờ. Xe xuất phát đúng giờ và đến sớm $1{,}5$ giờ. Chạm vào dòng sai.
+\dong{Thời gian dự định là $3{,}5$ giờ.}
+\dong{Thời gian thực tế ngắn hơn dự định.}
+\dongsai{Thời gian đi thực tế là $3{,}5+1{,}5=5$ giờ.}{Xe đến sớm nên phải trừ phần thời gian tiết kiệm được.}
+\loigiai{Thời gian đi thực tế là $3{,}5-1{,}5=2$ giờ.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+Phương trình cho kết quả mỗi kệ đặt được ${{a}}$ khay cây giống. Có $3$ kệ như nhau. Tính tổng số khay đặt được.
+\shortans{{{3*a}}}
+\saithuong{{{a+3}}}{Mỗi kệ đều có cùng số khay, nên nhân số khay trên một kệ với số kệ.}
+\loigiai{Cả ba kệ đặt được $3\cdot {{a}}={{3*a}}$ khay.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(12,13)
+Phương trình cho thời gian chạy một vòng quanh hồ là ${{a}}$ phút. Một người chạy hai vòng với cùng thời gian mỗi vòng. Điền số phút chạy cả hai vòng. \dien{${{2*a}}$}
+\thenhieu{${{a+2}}$}{${{a/2}}$}
+\loigiai{Thời gian chạy cả hai vòng là $2\cdot {{a}}={{2*a}}$ phút.}
+\end{exdien}
+
+\end{tram}
