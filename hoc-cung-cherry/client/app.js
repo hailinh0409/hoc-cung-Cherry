@@ -336,7 +336,7 @@ function msgBox(t,m){overlay(`<h2>${t}</h2><p>${m}</p><button class="btn" id="eo
 /* ---------- thanh trên cùng: avatar, tên, chuỗi, XP ---------- */
 function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   const today=vnDay(),S=P.st||{},sk=liveStreak(S,today),learned=S.last_day===today,lv=level(P.xp),[a,b]=lvBounds(lv),id=$$('.scr.on')[0]?.id;
-  const back=['grades','anh','area','journey','ontap','redo','ranked','theory','tlde','thidx'].includes(id);
+  const back=['grades','anh','anhu','area','journey','ontap','redo','ranked','theory','tlde','thidx'].includes(id);
   const markup=`${back?`<button class="ico" data-back aria-label="Quay lại">${backIco}</button>`:''}
    <div class="me">${avatarOf(P,40)}</div>
    ${ACC.teacher?'':`<button class="cvc" data-cv aria-label="Quả Cherry vàng">${cvIco(20)}<b>${fmtXP(bal())}</b></button>`}
@@ -345,7 +345,7 @@ function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   el.dataset.lastMarkup = markup;
   el.innerHTML = markup;
   const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shop()};const skb=el.querySelector('[data-stk]');if(skb)skb.onclick=()=>{sfx.tap();window.chuoiMo&&chuoiMo()};
-  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?($('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
+  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='anhu'?anhKhoi():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?($('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
 
 /* ---------- Trang cá nhân: một mục, các thẻ Hồ sơ · Cửa hàng · Bạn bè · Thành tích (thầy dặn 01/12/2026).
    Lối vào: thanh Học | Cá nhân chỉ ở trang chủ và các thẻ cá nhân (thầy chốt 01/12/2026); chip Quả Cherry vàng mở thẻ Cửa hàng. Đăng xuất chỉ trong Hồ sơ.
