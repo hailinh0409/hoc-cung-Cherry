@@ -10,8 +10,11 @@ test('Unit mẫu Tiếng Anh: đọc được, mỗi \\mannho là một bài mic
   const r = parseBank(mau);
   assert.deepEqual(r.errors, []);
   const ds = r.trams.map(t => (chiaMan(t) || []).map(m => [m.ten, m.loai, m.qs.length]));
-  assert.deepEqual(ds, [[['Từ vựng 1', 'kn', 12], ['Từ vựng 2', 'kn', 12]], [['Ngữ pháp 1', 'kn', 12]]]);
+  assert.deepEqual(ds, [[['Từ vựng 1', 'kn', 12], ['Từ vựng 2', 'kn', 12]], [['Ngữ pháp 1', 'kn', 12], ['Tổng hợp', 'cup', 12]], []]);
   assert.ok(r.trams.every(t => t.anh));
+  // cuối Unit: rương Ôn tập Unit 12–15 câu, không cảnh báo cỡ rương Toán (6–8)
+  assert.ok(r.trams[2].ruong && r.trams[2].qs.length === 12);
+  assert.ok(!r.warnings.some(w => /rương/.test(w.msg)));
 });
 
 test('trạm Toán có \\mannho vẫn được chèn Trộn nhanh như cũ', () => {

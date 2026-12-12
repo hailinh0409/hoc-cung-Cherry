@@ -524,7 +524,7 @@ function parseTram(body, n, line, errors, warnings) {
     // Luyện dễ → khó theo thứ tự soạn; nhắc khi trái quy tắc soạn (không chặn)
     const warn = msg => warnings.push({ line, msg: `Trạm ${n}: ${msg}` });
     for (let k = 2; k < qs.length; k++) if (['ex', 'extf'].includes(qs[k].type) && qs[k - 1].type === qs[k].type && qs[k - 2].type === qs[k].type) { warn(`câu ${k - 1}–${k + 1} là 3 câu ${TRAM_TEN[qs[k].type]} liền nhau, nên xen dạng khác`); break; }
-    if (ruong) { if (qs.length >= 3 && (qs.length < 6 || qs.length > 8)) warn(`rương trộn nên có 6–8 câu (đang có ${qs.length})`); }
+    if (ruong) { const [lo, hi] = anh ? [12, 15] : [6, 8]; if (qs.length >= 3 && (qs.length < lo || qs.length > hi)) warn(`rương trộn nên có ${lo}–${hi} câu (đang có ${qs.length})`); } // Tiếng Anh: rương Ôn tập Unit là một bài 12–15 câu
     else if (mans.length) { if (qs.length > (anh ? 120 : 40)) warn(`trạm có màn nhỏ nên dưới 40 câu (đang có ${qs.length})`); }
     else if (chiaPhan(qs)) { if (qs.length > 36) warn(`trạm 3 phần nên có 24–36 câu (đang có ${qs.length})`); } // thầy chốt 11/12/2026
     else if (qs.length >= 3 && (qs.length < 10 || qs.length > 15)) warn(`nên có 10–15 câu (đang có ${qs.length})`); // thầy chốt 10/12/2026; trạm dài hơn thì chia 3 phần (≥ PHAN_MIN câu mức 1 và mức 2)

@@ -12,8 +12,20 @@ Thiết kế đồng bộ với Toán. Đang thử: **chỉ giáo viên vào đ�
 
 ## Thầy chốt 12/12/2026
 - Theo bộ Global Success: 12 Unit mỗi khối, chưa có bài Review. Trong app không ghi tên sách.
-- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Thầy chốt khoảng 20 bài/Unit:
-  Từ vựng 6 bài (mỗi bài khoảng 5 từ mới, 2 bài cuối ôn trộn) · Ngữ pháp 1: 4 bài · Ngữ pháp 2: 4 bài · Giao tiếp (cụm câu hằng ngày): 2 bài · Đọc hiểu ngắn: 2 bài · Ôn tập Unit: 2 bài.
+- **Nhiều bài micro mỗi Unit, nhiều như Duolingo** (thầy chốt). Thầy chốt thêm (12/12 tối): mỗi trạm 4–5 bài như Toán, **cuối mỗi trạm có bài tổng hợp**.
+  Khung một Unit (khoảng 26 bài, ~390 câu):
+
+  | Trạm | Bài |
+  |---|---|
+  | Từ vựng 1 (nửa đầu từ mới) | 4 bài + Tổng hợp |
+  | Từ vựng 2 (nửa sau từ mới, cụm từ) | 4 bài + Tổng hợp |
+  | Ngữ pháp 1 | 4 bài + Tổng hợp |
+  | Ngữ pháp 2 | 4 bài + Tổng hợp |
+  | Giao tiếp và Đọc hiểu | 4 bài + Tổng hợp |
+  | Ôn tập Unit (rương cuối Unit) | 1 bài 12–15 câu trộn cả Unit |
+
+  Bài Tổng hợp: `\mannho{Tổng hợp}` cuối trạm, chỉ gồm câu `\muc{3}` (câu mới trộn các bài của trạm), app vẽ ô cúp như màn 🏆 của Toán.
+  Ôn tập Unit: trạm `\ruong` cuối Unit (như rương cuối bài Toán), 12–15 câu.
 - Nghe và phát âm: để sau. Chỉ giáo viên thấy trước. Sao, quả, XP, xếp hạng: chung luật với Toán.
 
 ## Soạn một Unit
@@ -29,10 +41,18 @@ Tạo bằng nút **+ Dán bài** ở hàng Unit trên Trang chủ Tiếng Anh (
 ...
 \mannho{Từ vựng 2}
 ...
+\mannho{Tổng hợp}          % bài tổng hợp cuối trạm: chỉ câu \muc{3}
+...
 \end{tram}
 \begin{tram}{Ngữ pháp}
 \tienganh
 \mannho{Ngữ pháp 1}
+...
+\end{tram}
+...
+\begin{tram}{Ôn tập Unit}
+\tienganh
+\ruong                       % rương cuối Unit, 12–15 câu, không chia bài
 ...
 \end{tram}
 ```
