@@ -3,8 +3,10 @@
    Trạm luyện có \mannho{tên} (lib/latex.js chiaMan) chia thành các màn nhỏ khoảng 1 phút: màn kĩ năng, màn ⚡ Trộn nhanh,
    màn 🏆 giải trọn. Vào bài là thấy HẾT trạm (dải tên trạm) và các màn nhỏ bên dưới trên MỘT trang (thầy chê cây thư mục sâu).
    - Học sinh không thấy số câu; giáo viên thấy số câu từng trạm, từng màn.
-   - Xong màn: phiếu tổng kết (đúng, thời gian, sao) rồi LUÔN quay ra trang bài để em tự chọn học tiếp hay nghỉ.
-   - Xong màn cuối: phiếu tổng kết trạm (đúng, thời gian, chuỗi, quả, sao từng màn), quay ra trang bài, dải trạm kế thành thẻ vàng.
+   - ĐI THẲNG (thầy chốt 12/12/2026, thay cho "luôn quay ra trang bài"): Học tiếp ở Trang chủ vào thẳng màn kế (bmtDi);
+     phiếu tổng kết màn/trạm có nút "Màn tiếp ›" đi liền sang màn sau, hết bài thì sang bài sau; "Về bài" là nút phụ.
+   - Thầy chốt 12/12: GIỮ tên trạm (dải trạm); BỎ tên màn nhỏ: mỗi màn chỉ là ô tròn (số/biểu tượng + sao), bấm ô mới hiện bảng
+     giữa màn (tên màn, sao, nút Vào học), bấm ra ngoài thì tắt.
    Đang thử: chỉ tài khoản giáo viên (bmtCo có GV()); mở cho học sinh thì bỏ GV() ở bmtCo và manCua (client/app.js).
    Tiến độ: P.man[key(t,i)] = [{s: sao, c: câu đúng, n: số câu, t: giây, m: chuỗi dài nhất}] theo thứ tự màn.
    Sao màn theo tỉ lệ câu đúng (saoTiLe, client/app.js): 100% 3 sao, trên 80% 2, 50–80% 1, dưới 50% qua với 0 sao; giữ mức cao nhất. */
@@ -27,12 +29,12 @@ function bmtMo(t,opt={}){let s=$('#bmt');
   let html='',cur=null;
   for(let i=0;i<n;i++){const tr=t.trams[i],st=tcO(t,i,ts),lock=st==='lock',MN=chiaMan(tr),moi=opt.moi===i;
     const ten=isRuong(t,i)?'Tổng hợp':tr.name;
-    html+=`<div class="bmt-tr${lock?' khoa':''}${moi?' moi':''}" id="bmt-${i}"><div class="bmt-band">${moi?`<small>Trạm tiếp theo · ${i+1}/${n}</small>`:''}<b>${esc(ten)}${gv?` <em>${tr.qs.length} câu</em>`:''}</b></div><div class="bmt-ms">`;
+    html+=`<div class="bmt-tr${lock?' khoa':''}" id="bmt-${i}"><div class="bmt-band"><b>${esc(ten)}${gv?` <em>${tr.qs.length} câu</em>`:''}</b></div><div class="bmt-ms">`;
     if(MN){const a=bmtRec(t,i);let mo=!lock;
       MN.forEach((m,j)=>{const xs=!!a[j],dang=mo&&!xs&&cur==null;if(dang)cur=`${i}:${j}`;
         const k=lock||!mo?'khoa':xs?'xong':dang?'dang':'mo';
         const o=xs&&m.loai==='kn'?BMT_ICO.ok:m.loai==='tron'?BMT_ICO.tron:m.loai==='cup'?BMT_ICO.cup:String(MN.slice(0,j+1).filter(x=>x.loai==='kn').length);
-        html+=`<button type="button" class="bmt-m ${k} l-${m.loai}" data-m="${i}:${j}"><i class="bmt-o">${o}</i><span class="bmt-mt"><b>${esc(m.ten)}</b>${xs?stars(a[j].s):''}</span>${gv?`<small class="bmt-sc">${m.loai==='tron'?'~':''}${m.qs.length} câu</small>`:''}${dang?'<em class="bmt-hoc">Học</em>':''}</button>`;
+        html+=`<button type="button" class="bmt-m ${k} l-${m.loai}" data-m="${i}:${j}" aria-label="${esc(m.ten)}"><i class="bmt-o">${o}</i><span class="bmt-mt">${xs?stars(a[j].s):''}</span></button>`;
         if(!xs)mo=false})}
     else{const b=bestOf(t,i),dang=st==='open'&&cur==null;if(dang)cur=`${i}`;
       html+=`<button type="button" class="bmt-m ${lock?'khoa':b>0?'xong':dang?'dang':'mo'} l-${isRuong(t,i)?'ruong':'kn'}" data-tr="${i}"><i class="bmt-o">${isRuong(t,i)?chestSVG(b>0,30):b>0?BMT_ICO.ok:i+1}</i><span class="bmt-mt"><b>${esc(ten)}</b>${b>0?stars(b):''}</span>${dang?'<em class="bmt-hoc">Học</em>':''}</button>`}
@@ -42,7 +44,7 @@ function bmtMo(t,opt={}){let s=$('#bmt');
   body.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.m.split(':').map(Number);
     if(b.classList.contains('khoa')){sfx.truot();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260});
       return toast(tcO(t,i,ts)==='lock'?'Qua trạm trước để mở trạm này nhé.':'Xong màn trước để mở màn này nhé.')}
-    sfx.tap();curT=t;startLevel(i,undefined,j)});
+    sfx.tap();bmtPop(t,i,j)});
   body.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tr;
     if(b.classList.contains('khoa')){sfx.truot();return toast('Qua trạm trước để mở trạm này nhé.')}sfx.tap();tcVao(t,i)});
   const su=$('#bmtSua');if(su)su.onclick=()=>{sfx.tap();tOpts(t)};
@@ -64,16 +66,34 @@ function manKet(t,i,pass,st,sec,nOk,nQ){const j=G.man,N=G.manN,ten=G.manTen,k=ke
     save();syncMine();sfx.ket(st);confetti(70,.35);
     overlay(`<div style="width:90px;margin:0 auto">${cherrySVG(st===3?'an-mung':'khen')}</div><h2>${st?'Xong màn!':'Qua màn'}</h2><p>${esc(ten)}</p>
       <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div><div class="stat"><div><b>${Math.max(0,nOk)}/${nQ}</b>đúng</div>${tm}</div>
-      ${st<3?`<p class="tnote">${saoNhac(st,nQ)}</p>`:''}<button class="btn" id="m1">Tiếp tục</button>${st<3?'<button class="btn alt" id="m2">Làm lại màn này</button>':''}`);
-    $('#m1').onclick=()=>{closeOvl();bmtMo(t,{vua:true})};$('#m2')&&($('#m2').onclick=()=>{closeOvl();curT=t;startLevel(i,undefined,j)});return}
+      ${st<3?`<p class="tnote">${saoNhac(st,nQ)}</p>`:''}<button class="btn" id="m1">Màn tiếp ›</button>${st<3?'<button class="btn alt" id="m2">Làm lại màn này</button>':''}<button class="btn alt" id="m3">Về bài</button>`);
+    $('#m1').onclick=()=>{closeOvl();bmtDi(t)};$('#m3').onclick=()=>{closeOvl();bmtMo(t,{vua:true})};$('#m2')&&($('#m2').onclick=()=>{closeOvl();curT=t;startLevel(i,undefined,j)});return}
   // Xong cả trạm: tổng kết trạm (đúng, thời gian, chuỗi, quả, sao từng màn), sao trạm = trung bình sao các màn
   const gc0=P.gc||0,avg=Math.round(a.reduce((x,y)=>x+y.s,0)/N),s=passLevel(t,i,true,avg,0,a.reduce((x,y)=>x+y.t,0),true,true);
   const qua=(P.gc||0)-gc0,chest=tramChest(t),MN=chiaMan(t.trams[i])||[],sum=f=>a.reduce((x,y)=>x+(y[f]||0),0),ke=i+1<nMan(t)?i+1:null;
   avg>=3?sfx.ket3():sfx.ket(avg);confetti(140,.3);if(chest){sfx.win();confetti(160,.3)}
-  overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('an-mung')}</div><h2>${avg===3?'Hoàn hảo!':'Qua trạm!'}</h2><p>${esc(t.trams[i].name)}</p>
+  overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('an-mung')}</div><h2>${avg===3?'Hoàn hảo!':'Qua trạm!'}</h2>
     <div class="bigstars">${[1,2,3].map(x=>star(x<=avg)).join('')}</div>
     <div class="stat bmt-st"><div><b>${sum('c')}/${sum('n')}</b>đúng</div><div><b>${bmtGio(sum('t'))}</b>thời gian</div><div><b>🔥 ${Math.max(...a.map(x=>x.m||0))}</b>chuỗi</div>${qua>0?`<div><b>+${qua}</b>quả</div>`:''}</div>
     <div class="bmt-kq">${a.map((x,m)=>`<div><span>${esc(MN[m]?MN[m].ten:'Màn '+(m+1))}</span>${stars(x.s)}</div>`).join('')}</div>${streakLine(s)}
     ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(lessonOf(t))||'bài'}!</b> Em qua hết ${nMan(t)} trạm!</p></div>`:''}
-    <button class="btn" id="m1">Tiếp tục</button>`);
-  $('#m1').onclick=()=>{closeOvl();bmtMo(t,ke!=null?{moi:ke}:{})}}
+    <button class="btn" id="m1">Màn tiếp ›</button><button class="btn alt" id="m3">Về bài</button>`);
+  $('#m1').onclick=()=>{closeOvl();bmtDi(t)};$('#m3').onclick=()=>{closeOvl();bmtMo(t,ke!=null?{moi:ke}:{})}}
+
+// Đi thẳng (thầy chốt 12/12/2026): chỗ cần học tiếp của bài = màn chưa xong đầu tiên ở trạm đang mở đầu tiên; trạm không chia màn (rương) thì cả trạm.
+function bmtCho(t){const ts=bmtTs(t);for(let i=0;i<nMan(t);i++){if(tcO(t,i,ts)==='lock')return null;const MN=chiaMan(t.trams[i]);
+    if(MN){const a=bmtRec(t,i),j=MN.findIndex((_,x)=>!a[x]);if(j>=0)return {i,j}}else if(!(bestOf(t,i)>0))return {i}}return null}
+// Vào thẳng chỗ cần học; bài xong thì sang bài kế trong mạch; không còn gì mở thì về Trang chủ
+function bmtDi(t){for(const ts=bmtTs(t),k=ts.indexOf(t);;){const c=bmtCho(t);
+    if(c){curT=t;return c.j!=null?startLevel(c.i,undefined,c.j):startTram(t,c.i)}
+    const t2=ts[ts.indexOf(t)+1];if(!t2||k<0)return journey();
+    if(!bmtCo(t2)){const i=Array.from({length:nMan(t2)},(_,x)=>x).find(x=>tcO(t2,x,ts)==='open');return i!=null?tcVao(t2,i):journey()}t=t2}}
+// Bảng giữa màn khi bấm một màn nhỏ: tên màn, sao, Vào học; bấm ra ngoài thì tắt (thầy chốt 12/12/2026)
+function bmtPop(t,i,j){const m=chiaMan(t.trams[i])[j],r=bmtRec(t,i)[j],s=$('#bmt'),o=$('#bmtPop');if(o)o.remove();
+  const h=document.createElement('div');h.id='bmtPop';h.className='tc-hop';
+  h.innerHTML=`<div class="tc-hc bmt-pc" style="--c:${s.style.getPropertyValue('--c')};--d:${s.style.getPropertyValue('--d')}"><button type="button" class="jx" aria-label="Đóng">×</button>
+    <p class="tc-hk2">${esc(isRuong(t,i)?'Tổng hợp':t.trams[i].name)}</p><h2>${esc(m.ten)}</h2>${r?`<div class="bmt-ps">${stars(r.s)}</div>`:''}${GV()?`<p class="tnote">${m.loai==='tron'?'~':''}${m.qs.length} câu</p>`:''}
+    <button type="button" class="btn" id="bmtVao">${r?'Học lại':'Vào học'}</button></div>`;
+  s.appendChild(h);bkChan();const dong=()=>h.remove();
+  h.onclick=e=>{if(e.target===h){sfx.tap();dong()}};h.querySelector('.jx').onclick=()=>{sfx.tap();dong()};
+  $('#bmtVao').onclick=()=>{sfx.tap();dong();curT=t;startLevel(i,undefined,j)};typeset(h)}
