@@ -1,6 +1,6 @@
 import { admin, adminExec } from '@/lib/db/admin';
 import { getAccount, json, fail } from '@/lib/session';
-import { loadTopics, SPECIAL_TOPIC } from '@/lib/topics';
+import { loadTopics } from '@/lib/topics';
 import { danhSachHs, danhSachGv } from '@/lib/xep-hang';
 import { CHAT_SETTING_KEY, chatGrades } from '@/lib/chat-source';
 import { touchSeen, seenFor } from '@/lib/online-db';
@@ -12,7 +12,8 @@ export async function GET(request) {
   const a = await getAccount();
   if (!a) return fail('Chưa đăng nhập', 401);
   const T = a.role === 'teacher', db = admin();
-  const specialAccess = T || (a.mon || []).includes(SPECIAL_TOPIC);
+  // Khu Chuyên Toán mở cho mọi học sinh (thầy chốt 12/12/2026); trước đó chỉ tài khoản có môn chuyen-toan.
+  const specialAccess = true;
   const params = new URL(request.url).searchParams;
   // ?players=0: máy đã có danh sách người chơi mới tải gần đây, không gửi lại (giảm lưu lượng máy chủ).
   const withPlayers = params.get('players') !== '0';
