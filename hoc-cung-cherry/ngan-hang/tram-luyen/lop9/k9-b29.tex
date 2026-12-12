@@ -1,0 +1,1734 @@
+% =====================================================================
+% Toán 9 · Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b29 · phan: hinh-hoc
+% =====================================================================
+\chude{Tứ giác nội tiếp}
+
+\begin{tram}{Dùng tổng hai góc đối bằng 180°}
+\muctieu{Nhận ra hai góc đối và tính góc trong tứ giác nội tiếp.}
+\yccd{Vận dụng tính chất tổng số đo hai góc đối của tứ giác nội tiếp bằng $180^\circ$.}
+\kinang{k9-b29:1}
+
+\mannho{Góc đối}
+\begin{ex}
+\muc{1}
+Trong tứ giác nội tiếp $ABCD$, góc nào đối với góc $\widehat{A}$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True $\widehat{C}$}{$\widehat{B}$ \sai{Hai góc kề có chung một cạnh.}}{$\widehat{D}$ \sai{Hai góc kề có chung một cạnh.}}
+\loigiai{Hai đỉnh $A$ và $C$ không kề nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối hai góc của tứ giác $MNPQ$ với góc đối tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.1820161,0.9234922);
+\coordinate (N) at (0.9641814,1.1490667);
+\coordinate (P) at (1.2435564,-0.8387894);
+\coordinate (Q) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\pair{$\widehat{M}$}{$\widehat{P}$}
+\pair{$\widehat{N}$}{$\widehat{Q}$}
+\loigiai{Hai cặp góc đối là góc tại $M$ và $P$, góc tại $N$ và $Q$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(64, 66, 68)
+Tứ giác $ABCD$ có $\widehat{D}={{g}}^\circ$ và $\widehat{A}=82^\circ$. Điền số đo của góc đối với góc $\widehat{B}$. \dien{${{g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\thenhieu{$82^\circ$}
+\loigiai{Hai đỉnh $D$ và $B$ đối diện nhau, nên góc đối với góc $\widehat{B}$ có số đo ${{g}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(72, 74, 76)
+Tứ giác $MNPQ$ có $\widehat{M}={{g}}^\circ$ và $\widehat{N}=98^\circ$. Góc đối với góc $\widehat{P}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.1820161,0.9234922);
+\coordinate (N) at (0.9641814,1.1490667);
+\coordinate (P) at (1.2435564,-0.8387894);
+\coordinate (Q) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\choice{\True ${{g}}^\circ$}{$98^\circ$ \sai{Đỉnh $N$ kề với đỉnh $P$.}}
+\loigiai{Hai đỉnh $M$ và $P$ đối diện nhau, nên góc đối với góc $\widehat{P}$ có số đo ${{g}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(84, 86, 88)
+Tứ giác $EFGH$ có $\widehat{F}={{g}}^\circ$ và $\widehat{G}=104^\circ$. Chạm vào dòng sai về góc đối.
+\begin{tikzpicture}
+\coordinate (E) at (-1.15,1.05);
+\coordinate (F) at (.85,1.22);
+\coordinate (G) at (1.3,-.7);
+\coordinate (H) at (-1.05,-1.05);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\dong{Góc $\widehat{F}$ có số đo ${{g}}^\circ$.}
+\dongsai{Góc $\widehat{G}$ đối với góc $\widehat{H}$.}{Hai đỉnh $G$ và $H$ kề nhau.}
+\dong{Góc đối với góc $\widehat{H}$ có số đo ${{g}}^\circ$.}
+\loigiai{Hai đỉnh $F$ và $H$ đối diện nhau, nên góc đối với góc $\widehat{H}$ có số đo ${{g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(92, 94, 96)
+Tứ giác $KLMN$ có $\widehat{M}={{g}}^\circ$ và $\widehat{N}=78^\circ$. Góc đối với góc $\widehat{K}$ có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\coordinate (K) at (-1.15,1.05);
+\coordinate (L) at (.85,1.22);
+\coordinate (M) at (1.3,-.7);
+\coordinate (N) at (-1.05,-1.05);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{78}{Đỉnh $N$ kề với đỉnh $K$.}
+\loigiai{Hai đỉnh $M$ và $K$ đối diện nhau, nên góc đối với góc $\widehat{K}$ có số đo ${{g}}^\circ$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi cặp góc của tứ giác $ABCD$ vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\nhom{Hai góc đối}{$\widehat{A}, \widehat{C}$}{$\widehat{B}, \widehat{D}$}
+\nhom{Hai góc kề}{$\widehat{A}, \widehat{B}$}
+\loigiai{Hai cặp góc đối nằm ở hai đầu của mỗi đường chéo.}
+\end{expl}
+
+\mannho{Tính góc}
+\begin{ex}
+\muc{2}
+%@ g = chon(54, 56, 58)
+Tứ giác $ABCD$ nội tiếp và có $\widehat{A}={{g}}^\circ$. Góc $\widehat{C}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True ${{180-g}}^\circ$}{${{g}}^\circ$ \sai{Hai góc đối bù nhau và ở đây có số đo khác nhau.}}{${{90-g}}^\circ$ \sai{Hai góc đối bù nhau, không phải phụ nhau.}}
+\loigiai{$\widehat{A}+\widehat{C}=180^\circ$ nên $\widehat{C}={{180-g}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(62, 64, 66)
+Tứ giác $ABCD$ nội tiếp và có $\widehat{B}={{g}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Tổng bằng một góc bẹt là tính chất của hai góc đối.}
+\loigiai{$\widehat{B}+\widehat{D}=180^\circ$ nên $\widehat{D}={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(70, 72, 74)
+Tứ giác $MNPQ$ nội tiếp và có $\widehat{P}={{g}}^\circ$. Kéo số đo đúng của góc $\widehat{M}$. \dien{${{180-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.1820161,0.9234922);
+\coordinate (N) at (0.9641814,1.1490667);
+\coordinate (P) at (1.2435564,-0.8387894);
+\coordinate (Q) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\thenhieu{${{g}}^\circ$}{${{90-g}}^\circ$}
+\loigiai{$\widehat{P}+\widehat{M}=180^\circ$ nên $\widehat{M}={{180-g}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(78, 80, 82)
+Tứ giác $EFGH$ nội tiếp và có $\widehat{H}={{g}}^\circ$. Tính số đo góc $\widehat{F}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (E) at (-1.1820161,0.9234922);
+\coordinate (F) at (0.9641814,1.1490667);
+\coordinate (G) at (1.2435564,-0.8387894);
+\coordinate (H) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,E)
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Tổng bằng một góc bẹt là tính chất của hai góc đối.}
+\loigiai{$\widehat{H}+\widehat{F}=180^\circ$ nên $\widehat{F}={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(84, 86, 88)
+Tứ giác $KLMN$ nội tiếp và có $\widehat{K}={{g}}^\circ$ và $\widehat{L}={{g+6}}^\circ$. Nối hai góc còn lại với số đo.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (K) at (-1.1820161,0.9234922);
+\coordinate (L) at (0.9641814,1.1490667);
+\coordinate (M) at (1.2435564,-0.8387894);
+\coordinate (N) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,K)
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\pair{$\widehat{M}$}{${{180-g}}^\circ$}
+\pair{$\widehat{N}$}{${{174-g}}^\circ$}
+\loigiai{$\widehat{K}+\widehat{M}=180^\circ$ nên $\widehat{M}={{180-g}}^\circ$. Tương tự, $\widehat{N}={{174-g}}^\circ$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(96, 98, 100)
+Tứ giác $MNPQ$ nội tiếp và có $\widehat{N}={{g}}^\circ$. Chạm vào dòng sai trong lời giải tính góc $\widehat{Q}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.1820161,0.9234922);
+\coordinate (N) at (0.9641814,1.1490667);
+\coordinate (P) at (1.2435564,-0.8387894);
+\coordinate (Q) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\dong{$\widehat{N}+\widehat{Q}=180^\circ$.}
+\dongsai{$\widehat{Q}={{g}}^\circ$.}{Với hai góc đối, phải lấy số đo góc bẹt trừ đi số đo góc đã biết.}
+\dong{Số đo góc $\widehat{Q}$ được tính bằng $180^\circ-{{g}}^\circ$.}
+\loigiai{$\widehat{N}+\widehat{Q}=180^\circ$ nên $\widehat{Q}={{180-g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(106, 108, 110)
+Tứ giác $EFGH$ nội tiếp và có $\widehat{E}={{g}}^\circ$. Tính số đo góc $\widehat{G}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (E) at (-1.1820161,0.9234922);
+\coordinate (F) at (0.9641814,1.1490667);
+\coordinate (G) at (1.2435564,-0.8387894);
+\coordinate (H) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,E)
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Tổng bằng một góc bẹt là tính chất của hai góc đối.}
+\loigiai{$\widehat{E}+\widehat{G}=180^\circ$ nên $\widehat{G}={{180-g}}^\circ$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ g = chon(50, 52, 54)
+Tứ giác $ABCD$ nội tiếp, $\widehat{A}={{g}}^\circ$ và $\widehat{B}={{g+8}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\dong{Góc $\widehat{C}$ đối với góc $\widehat{A}$.}
+\dongsai{$\widehat{A}+\widehat{B}=180^\circ$.}{Góc $\widehat{B}$ kề với góc $\widehat{A}$, nên không được dùng tính chất hai góc đối cho cặp góc này.}
+\dong{Góc $\widehat{D}$ đối với góc $\widehat{B}$.}
+\loigiai{Góc $\widehat{C}$ đối với góc $\widehat{A}$, nên $\widehat{C}={{180-g}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(56, 58, 60)
+Tứ giác $MNPQ$ nội tiếp, $\widehat{N}={{g}}^\circ$ và $\widehat{P}={{g+8}}^\circ$. Phép tính nào dùng nhầm hai góc kề?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.1820161,0.9234922);
+\coordinate (N) at (0.9641814,1.1490667);
+\coordinate (P) at (1.2435564,-0.8387894);
+\coordinate (Q) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\choice{\True $\widehat{N}+\widehat{P}=180^\circ$}{$\widehat{N}+\widehat{Q}=180^\circ$ \sai{Hai đỉnh $N$ và $Q$ đối diện nhau.}}{$\widehat{P}+\widehat{M}=180^\circ$ \sai{Hai đỉnh $P$ và $M$ đối diện nhau.}}
+\loigiai{Góc $\widehat{P}$ kề với góc $\widehat{N}$, nên không được dùng tính chất hai góc đối cho cặp góc này.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(62, 64, 66)
+Tứ giác $EFGH$ nội tiếp, $\widehat{G}={{g}}^\circ$ và $\widehat{H}={{g+8}}^\circ$. Một bạn dùng góc $\widehat{H}$ để tính góc $\widehat{E}$. Điền số đo đúng của góc $\widehat{E}$. \dien{${{180-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (E) at (-1.1820161,0.9234922);
+\coordinate (F) at (0.9641814,1.1490667);
+\coordinate (G) at (1.2435564,-0.8387894);
+\coordinate (H) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,E)
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{${{172-g}}^\circ$}
+\loigiai{Góc $\widehat{E}$ đối với góc $\widehat{G}$, nên $\widehat{E}={{180-g}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(68, 70, 72)
+Tứ giác $KLMN$ nội tiếp, $\widehat{N}={{g}}^\circ$ và $\widehat{K}={{g+8}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (K) at (-1.1820161,0.9234922);
+\coordinate (L) at (0.9641814,1.1490667);
+\coordinate (M) at (1.2435564,-0.8387894);
+\coordinate (N) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,K)
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\dong{$\widehat{L}={{180-g}}^\circ$.}
+\dongsai{$\widehat{N}+\widehat{K}=180^\circ$.}{Góc $\widehat{K}$ kề với góc $\widehat{N}$, nên không được dùng tính chất hai góc đối cho cặp góc này.}
+\dong{$\widehat{M}={{172-g}}^\circ$.}
+\loigiai{Góc $\widehat{L}$ đối với góc $\widehat{N}$, nên $\widehat{L}={{180-g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(74, 76, 78)
+Tứ giác $ABCD$ nội tiếp, $\widehat{C}={{g}}^\circ$ và $\widehat{D}={{g+8}}^\circ$. Một bạn lấy $180^\circ-{{g+8}}^\circ$ để tính góc $\widehat{A}$. Tính lại số đo góc $\widehat{A}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{172-g}}}{Góc $\widehat{D}$ kề với góc $\widehat{C}$, nên không được dùng tính chất hai góc đối cho cặp góc này.}
+\loigiai{Góc $\widehat{A}$ đối với góc $\widehat{C}$, nên $\widehat{A}={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(80, 82, 84)
+Tứ giác $MNPQ$ nội tiếp, $\widehat{Q}={{g}}^\circ$ và $\widehat{M}={{g+8}}^\circ$. Để tránh dùng góc kề, hãy nối mỗi góc cần tìm với số đo của góc đối đã biết.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.1820161,0.9234922);
+\coordinate (N) at (0.9641814,1.1490667);
+\coordinate (P) at (1.2435564,-0.8387894);
+\coordinate (Q) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\pair{$\widehat{N}$}{${{g}}^\circ$}
+\pair{$\widehat{P}$}{${{g+8}}^\circ$}
+\loigiai{Góc $\widehat{N}$ đối với góc $\widehat{Q}$ và góc $\widehat{P}$ đối với góc $\widehat{M}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(104, 106, 108)
+Tứ giác $EFGH$ nội tiếp, $\widehat{F}={{g}}^\circ$ và $\widehat{G}={{g+8}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (E) at (-1.1820161,0.9234922);
+\coordinate (F) at (0.9641814,1.1490667);
+\coordinate (G) at (1.2435564,-0.8387894);
+\coordinate (H) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,E)
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\dong{Góc $\widehat{H}$ đối với góc $\widehat{F}$.}
+\dongsai{$\widehat{H}={{172-g}}^\circ$.}{Góc đã biết được dùng phải đối với góc cần tìm.}
+\dong{Góc $\widehat{H}$ được tính bằng $180^\circ-{{g}}^\circ$.}
+\loigiai{Góc $\widehat{H}$ đối với góc $\widehat{F}$, nên $\widehat{H}={{180-g}}^\circ$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Chứng minh tứ giác nội tiếp}
+\muctieu{Dùng hai góc đối bù nhau hoặc hai góc vuông cùng nhìn một đoạn thẳng để nhận ra tứ giác nội tiếp.}
+\yccd{Giải thích được vì sao bốn điểm cùng thuộc một đường tròn trong các trường hợp đơn giản.}
+\kinang{k9-b29:2}
+
+\mannho{Nội tiếp hay không}
+\begin{expl}
+\muc{1}
+%@ g = chon(64, 66, 68)
+Mỗi thẻ ghi bốn góc của một tứ giác theo thứ tự quanh hình. Kéo thẻ vào đúng nhóm.
+\begin{tikzpicture}
+\coordinate (A) at (-1.15,1.05);
+\coordinate (B) at (.85,1.22);
+\coordinate (C) at (1.3,-.7);
+\coordinate (D) at (-1.05,-1.05);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\nhom{Tứ giác nội tiếp}{${{g}}^\circ,\ 82^\circ,\ {{180-g}}^\circ,\ {{180-82}}^\circ$}
+\nhom{Tứ giác không nội tiếp}{${{g}}^\circ,\ 82^\circ,\ {{178-g}}^\circ,\ {{182-82}}^\circ$}{${{g}}^\circ,\ 82^\circ,\ {{184-g}}^\circ,\ {{176-82}}^\circ$}
+\loigiai{${{g}}^\circ,\ 82^\circ,\ {{180-g}}^\circ,\ {{180-82}}^\circ$ là bộ số đo của một tứ giác nội tiếp vì tổng số đo góc thứ nhất và góc thứ ba bằng $180^\circ$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(70, 72, 74)
+Bộ số đo bốn góc theo thứ tự quanh hình nào cho một tứ giác nội tiếp?
+\begin{tikzpicture}
+\coordinate (M) at (-1.15,1.05);
+\coordinate (N) at (.85,1.22);
+\coordinate (P) at (1.3,-.7);
+\coordinate (Q) at (-1.05,-1.05);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\choice{\True ${{g}}^\circ,\ 86^\circ,\ {{180-g}}^\circ,\ {{180-86}}^\circ$}{${{g}}^\circ,\ 86^\circ,\ {{184-g}}^\circ,\ {{176-86}}^\circ$ \sai{Góc thứ nhất và góc thứ ba có tổng lớn hơn một góc bẹt.}}
+\loigiai{${{g}}^\circ,\ 86^\circ,\ {{180-g}}^\circ,\ {{180-86}}^\circ$ là bộ số đo của một tứ giác nội tiếp vì tổng số đo góc thứ nhất và góc thứ ba bằng $180^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(76, 78, 80)
+Trong các thẻ ghi số đo bốn góc theo thứ tự quanh hình, chọn thẻ cho một tứ giác nội tiếp. \dien{${{g}}^\circ,\ 94^\circ,\ {{180-g}}^\circ,\ {{180-94}}^\circ$}
+\begin{tikzpicture}
+\coordinate (E) at (-1.15,1.05);
+\coordinate (F) at (.85,1.22);
+\coordinate (G) at (1.3,-.7);
+\coordinate (H) at (-1.05,-1.05);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{${{g}}^\circ,\ 94^\circ,\ {{178-g}}^\circ,\ {{182-94}}^\circ$}
+\loigiai{${{g}}^\circ,\ 94^\circ,\ {{180-g}}^\circ,\ {{180-94}}^\circ$ là bộ số đo của một tứ giác nội tiếp vì tổng số đo góc thứ nhất và góc thứ ba bằng $180^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(84, 86, 88)
+Mỗi dòng ghi bốn góc của một tứ giác theo thứ tự quanh hình. Chạm vào dòng kết luận sai.
+\begin{tikzpicture}
+\coordinate (K) at (-1.15,1.05);
+\coordinate (L) at (.85,1.22);
+\coordinate (M) at (1.3,-.7);
+\coordinate (N) at (-1.05,-1.05);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\dong{${{g}}^\circ,\ 100^\circ,\ {{180-g}}^\circ,\ {{180-100}}^\circ$ cho tứ giác nội tiếp.}
+\dongsai{${{g}}^\circ,\ 100^\circ,\ {{184-g}}^\circ,\ {{176-100}}^\circ$ cho tứ giác nội tiếp.}{Ở bộ số đo này, góc thứ nhất và góc thứ ba có tổng lớn hơn một góc bẹt.}
+\dong{${{g}}^\circ,\ 100^\circ,\ {{178-g}}^\circ,\ {{182-100}}^\circ$ cho tứ giác không nội tiếp.}
+\loigiai{${{g}}^\circ,\ 100^\circ,\ {{180-g}}^\circ,\ {{180-100}}^\circ$ là bộ số đo của một tứ giác nội tiếp vì tổng số đo góc thứ nhất và góc thứ ba bằng $180^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Tứ giác $ABCD$ có $\widehat{A}=80^\circ$ và $\widehat{C}=102^\circ$. Tứ giác này có nội tiếp được không?
+\begin{tikzpicture}
+\coordinate (A) at (-1.5233068,0.8000000);
+\coordinate (B) at (1.5794627,0.8000000);
+\coordinate (C) at (1.2500000,-0.7500000);
+\coordinate (D) at (-1.2500000,-0.7500000);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True Không nội tiếp}{Nội tiếp \sai{Hai góc đối cần bù nhau.}}
+\loigiai{Hai góc đã cho là hai góc đối, có tổng số đo $182^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tứ giác $MNPQ$ có $\widehat{N}=92^\circ$ và $\widehat{Q}=88^\circ$. Để kiểm tra tứ giác có nội tiếp hay không, tính tổng số đo hai góc đã cho theo độ.
+\begin{tikzpicture}
+\coordinate (M) at (-1.1958728,0.8000000);
+\coordinate (N) at (1.1958728,0.8000000);
+\coordinate (P) at (1.2500000,-0.7500000);
+\coordinate (Q) at (-1.2500000,-0.7500000);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\shortans{180}
+\saithuong{4}{Cần cộng hai số đo góc.}
+\loigiai{Hai góc đã cho là hai góc đối, có tổng số đo $180^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điều kiện tương ứng với kết luận về tứ giác $EFGH$.
+\begin{tikzpicture}
+\coordinate (E) at (-1.15,1.05);
+\coordinate (F) at (.85,1.22);
+\coordinate (G) at (1.3,-.7);
+\coordinate (H) at (-1.05,-1.05);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\pair{$\widehat{G}=106^\circ$, $\widehat{E}=74^\circ$}{Nội tiếp}
+\pair{$\widehat{G}=94^\circ$, $\widehat{E}=84^\circ$}{Không nội tiếp}
+\loigiai{Hai góc đã cho là hai góc đối, có tổng số đo $180^\circ$. Với cặp còn lại, tổng số đo là $178^\circ$.}
+\end{exmatch}
+
+\mannho{Điền lập luận}
+\begin{exdien}
+\muc{2}
+Tứ giác $ABCD$ có $\widehat{B}=78^\circ$ và $\widehat{D}=102^\circ$. Điền tổng số đo hai góc đối để chứng minh tứ giác nội tiếp. $\widehat{B}+\widehat{D}=$ \dien{$180^\circ$}.
+\begin{tikzpicture}
+\coordinate (A) at (-1.5794627,0.8000000);
+\coordinate (B) at (1.5794627,0.8000000);
+\coordinate (C) at (1.2500000,-0.7500000);
+\coordinate (D) at (-1.2500000,-0.7500000);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\thenhieu{$90^\circ$}{$360^\circ$}
+\loigiai{$\widehat{B}+\widehat{D}=180^\circ$. Vì hai góc này đối nhau nên $ABCD$ nội tiếp.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(52, 54, 56)
+Tứ giác $MNPQ$ có $\widehat{M}={{g}}^\circ$ và $\widehat{P}={{180-g}}^\circ$. Đẳng thức nào đủ để kết luận tứ giác nội tiếp?
+\begin{tikzpicture}
+\coordinate (M) at (-1.15,1.05);
+\coordinate (N) at (.85,1.22);
+\coordinate (P) at (1.3,-.7);
+\coordinate (Q) at (-1.05,-1.05);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\choice{\True $\widehat{M}+\widehat{P}=180^\circ$}{$\widehat{M}+\widehat{N}=180^\circ$ \sai{Không dùng tổng của hai góc kề.}}
+\loigiai{$\widehat{M}+\widehat{P}=180^\circ$. Vì hai góc này đối nhau nên $MNPQ$ nội tiếp.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(62, 64, 66)
+Tứ giác $EFGH$ có $\widehat{F}={{g}}^\circ$ và $\widehat{H}={{180-g}}^\circ$. Điền căn cứ để kết luận $EFGH$ nội tiếp. \dien{Hai góc $\widehat{F}$ và $\widehat{H}$ đối nhau và bù nhau}
+\begin{tikzpicture}
+\coordinate (E) at (-1.15,1.05);
+\coordinate (F) at (.85,1.22);
+\coordinate (G) at (1.3,-.7);
+\coordinate (H) at (-1.05,-1.05);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{Hai góc $\widehat{F}$ và $\widehat{H}$ đối nhau và bằng nhau}
+\loigiai{$\widehat{F}+\widehat{H}=180^\circ$. Vì hai góc này đối nhau nên $EFGH$ nội tiếp.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(70, 72, 74)
+Muốn chứng minh tứ giác $KLMN$ nội tiếp bằng cặp góc $\widehat{M}$ và $\widehat{K}$, biết $\widehat{M}={{g}}^\circ$ thì cần góc $\widehat{K}$ có số đo bao nhiêu độ?
+\begin{tikzpicture}
+\coordinate (K) at (-1.15,1.05);
+\coordinate (L) at (.85,1.22);
+\coordinate (M) at (1.3,-.7);
+\coordinate (N) at (-1.05,-1.05);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Tổng bằng một góc bẹt là tính chất của hai góc đối.}
+\loigiai{$\widehat{M}+\widehat{K}=180^\circ$. Vì hai góc này đối nhau nên $KLMN$ nội tiếp.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(78, 80, 82)
+Biết $\widehat{D}={{g}}^\circ$. Nối mỗi số đo của góc $\widehat{B}$ với kết luận về tứ giác $ABCD$.
+\begin{tikzpicture}
+\coordinate (A) at (-1.15,1.05);
+\coordinate (B) at (.85,1.22);
+\coordinate (C) at (1.3,-.7);
+\coordinate (D) at (-1.05,-1.05);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\pair{${{180-g}}^\circ$}{Nội tiếp}
+\pair{${{182-g}}^\circ$}{Không nội tiếp}
+\loigiai{$\widehat{D}+\widehat{B}=180^\circ$. Vì hai góc này đối nhau nên $ABCD$ nội tiếp. Nếu góc $\widehat{B}$ có số đo ${{182-g}}^\circ$, hai góc đối không bù nhau.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(92, 94, 96)
+Tứ giác $MNPQ$ có $\widehat{P}={{g}}^\circ$ và $\widehat{M}={{180-g}}^\circ$. Chạm vào dòng dùng nhầm tính chất.
+\begin{tikzpicture}
+\coordinate (M) at (-1.15,1.05);
+\coordinate (N) at (.85,1.22);
+\coordinate (P) at (1.3,-.7);
+\coordinate (Q) at (-1.05,-1.05);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\dong{$\widehat{P}+\widehat{M}=180^\circ$.}
+\dongsai{Hai góc có tổng $180^\circ$ nên chúng bằng nhau.}{Hai góc bù nhau chỉ có tổng bằng một góc bẹt.}
+\dong{Hai góc đối bù nhau nên $MNPQ$ nội tiếp.}
+\loigiai{$\widehat{P}+\widehat{M}=180^\circ$. Vì hai góc này đối nhau nên $MNPQ$ nội tiếp.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(102, 104, 106)
+Để tứ giác $EFGH$ nội tiếp, góc đối với góc $\widehat{E}$ có số đo ${{g}}^\circ$ phải có số đo nào? \dien{${{180-g}}^\circ$}
+\begin{tikzpicture}
+\coordinate (E) at (-1.15,1.05);
+\coordinate (F) at (.85,1.22);
+\coordinate (G) at (1.3,-.7);
+\coordinate (H) at (-1.05,-1.05);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{${{g}}^\circ$}{${{360-g}}^\circ$}
+\loigiai{$\widehat{E}+\widehat{G}=180^\circ$. Vì hai góc này đối nhau nên $EFGH$ nội tiếp.}
+\end{exdien}
+
+\mannho{Hai góc vuông cùng nhìn một cạnh}
+\begin{ex}
+\muc{2}
+Hai góc $\widehat{ABC}$ và $\widehat{ADC}$ đều vuông. Đường tròn đi qua bốn điểm có đường kính nào?
+\begin{tikzpicture}
+\coordinate (A) at (-1.5,0);
+\coordinate (B) at (-0.8603647,1.2287281);
+\coordinate (C) at (1.5,0);
+\coordinate (D) at (0.7948789,-1.2720721);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkRightAngle[size=.15](A,B,C)
+\tkzMarkRightAngle[size=.15](C,D,A)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $AC$}{$AB$ \sai{Đoạn này là một cạnh góc vuông.}}{$BD$ \sai{Hai góc vuông không cùng nhìn đoạn nối hai đỉnh của chúng.}}
+\loigiai{Hai góc vuông cùng nhìn đoạn $AC$, nên bốn điểm $A,B,C,D$ cùng thuộc đường tròn đường kính $AC$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hai góc $\widehat{MNQ}$ và $\widehat{MPQ}$ đều vuông. Điền đoạn thẳng làm đường kính của đường tròn qua bốn điểm. \dien{$MQ$}
+\begin{tikzpicture}
+\coordinate (M) at (-1.5,0);
+\coordinate (N) at (-1.1320644,0.9840885);
+\coordinate (P) at (0.0000000,1.5000000);
+\coordinate (Q) at (1.5,0);
+\tkzDrawSegments(M,N N,Q M,P P,Q M,Q)
+\tkzMarkRightAngle[size=.14](M,N,Q)
+\tkzMarkRightAngle[size=.14](M,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[above left](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\thenhieu{$MN$}{$NP$}
+\loigiai{Hai góc vuông cùng nhìn đoạn $MQ$, nên bốn điểm $M,N,P,Q$ cùng thuộc đường tròn đường kính $MQ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(14, 16, 18)
+Hai góc $\widehat{EFG}$ và $\widehat{EHG}$ đều vuông. Biết $EG={{g}}$, $EF={{g-2}}$. Đường kính của đường tròn qua bốn điểm dài bao nhiêu?
+\begin{tikzpicture}
+\coordinate (E) at (-1.5,0);
+\coordinate (F) at (-0.8603647,1.2287281);
+\coordinate (G) at (1.5,0);
+\coordinate (H) at (0.7948789,-1.2720721);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G)
+\tkzMarkRightAngle[size=.15](E,F,G)
+\tkzMarkRightAngle[size=.15](G,H,E)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[left](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[right](G)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\choice{\True ${{g}}$}{${{g-2}}$ \sai{Hãy dùng cạnh huyền chung của hai tam giác vuông.}}
+\loigiai{Hai góc vuông cùng nhìn đoạn $EG$, nên bốn điểm $E,F,G,H$ cùng thuộc đường tròn đường kính $EG$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(11, 12, 13)
+Hai góc $\widehat{ABD}$ và $\widehat{ACD}$ đều vuông. Biết $AD={{2*g}}$. Tính bán kính đường tròn qua bốn điểm.
+\begin{tikzpicture}
+\coordinate (A) at (-1.5,0);
+\coordinate (B) at (-1.1320644,0.9840885);
+\coordinate (C) at (0.0000000,1.5000000);
+\coordinate (D) at (1.5,0);
+\tkzDrawSegments(A,B B,D A,C C,D A,D)
+\tkzMarkRightAngle[size=.14](A,B,D)
+\tkzMarkRightAngle[size=.14](A,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above left](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{2*g}}}{Bán kính bằng một nửa đường kính.}
+\loigiai{Hai góc vuông cùng nhìn đoạn $AD$, nên bốn điểm $A,B,C,D$ cùng thuộc đường tròn đường kính $AD$. Bán kính bằng ${{g}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(3, 4, 5)
+Hai góc $\widehat{KLM}$ và $\widehat{KNM}$ đều vuông. Biết $KM={{2*g}}$. Nối đường kính và bán kính của đường tròn qua bốn điểm với độ dài tương ứng.
+\begin{tikzpicture}
+\coordinate (K) at (-1.5,0);
+\coordinate (L) at (-0.8603647,1.2287281);
+\coordinate (M) at (1.5,0);
+\coordinate (N) at (0.7948789,-1.2720721);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawSegments(K,M)
+\tkzMarkRightAngle[size=.15](K,L,M)
+\tkzMarkRightAngle[size=.15](M,N,K)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[left](K)
+\tkzLabelPoints[above](L)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below](N)
+\end{tikzpicture}
+\pair{Đường kính}{${{2*g}}$}
+\pair{Bán kính}{${{g}}$}
+\loigiai{Hai góc vuông cùng nhìn đoạn $KM$, nên bốn điểm $K,L,M,N$ cùng thuộc đường tròn đường kính $KM$. Bán kính bằng ${{g}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(24, 26, 28)
+Hai góc $\widehat{MNP}$ và $\widehat{MQP}$ đều vuông. Biết $MP={{g}}$, $MN={{g-4}}$. Chạm vào dòng sai về đường tròn đi qua bốn điểm.
+\begin{tikzpicture}
+\coordinate (M) at (-1.5,0);
+\coordinate (N) at (-0.8603647,1.2287281);
+\coordinate (P) at (1.5,0);
+\coordinate (Q) at (0.7948789,-1.2720721);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P)
+\tkzMarkRightAngle[size=.15](M,N,P)
+\tkzMarkRightAngle[size=.15](P,Q,M)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\dong{Hai góc vuông cùng nhìn đoạn $MP$.}
+\dongsai{Đường kính dài ${{g-4}}$.}{Đường kính là cạnh huyền chung, không phải một cạnh góc vuông.}
+\dong{Bán kính bằng một nửa cạnh huyền chung.}
+\loigiai{Hai góc vuông cùng nhìn đoạn $MP$, nên bốn điểm $M,N,P,Q$ cùng thuộc đường tròn đường kính $MP$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(32, 34, 36)
+Hai góc $\widehat{EFH}$ và $\widehat{EGH}$ đều vuông. Biết $EH={{g}}$, $FG={{g-8}}$. Điền độ dài đường kính của đường tròn qua bốn điểm. \dien{${{g}}$}
+\begin{tikzpicture}
+\coordinate (E) at (-1.5,0);
+\coordinate (F) at (-1.1320644,0.9840885);
+\coordinate (G) at (0.0000000,1.5000000);
+\coordinate (H) at (1.5,0);
+\tkzDrawSegments(E,F F,H E,G G,H E,H)
+\tkzMarkRightAngle[size=.14](E,F,H)
+\tkzMarkRightAngle[size=.14](E,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[left](E)
+\tkzLabelPoints[above left](F)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\thenhieu{${{g-8}}$}
+\loigiai{Hai góc vuông cùng nhìn đoạn $EH$, nên bốn điểm $E,F,G,H$ cùng thuộc đường tròn đường kính $EH$.}
+\end{exdien}
+
+\mannho{Xếp lời chứng minh}
+\begin{exsx}
+\muc{3}
+%@ g = chon(60, 62, 64)
+Tứ giác $ABCD$ có $\widehat{A}={{g}}^\circ$ và $\widehat{C}={{180-g}}^\circ$. Xếp ba thẻ thành lời chứng minh $ABCD$ nội tiếp.
+\begin{tikzpicture}
+\coordinate (A) at (-1.15,1.05);
+\coordinate (B) at (.85,1.22);
+\coordinate (C) at (1.3,-.7);
+\coordinate (D) at (-1.05,-1.05);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\buoc{Tính tổng $\widehat{A}+\widehat{C}$.}
+\buoc{Tổng bằng $180^\circ$, nên hai góc đối bù nhau.}
+\buoc{Vậy $ABCD$ là tứ giác nội tiếp.}
+\loigiai{$\widehat{A}+\widehat{C}=180^\circ$. Hai góc đối bù nhau, nên $ABCD$ nội tiếp.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+%@ g = chon(68, 70, 72)
+Tứ giác $MNPQ$ có $\widehat{N}={{g}}^\circ$ và $\widehat{Q}={{180-g}}^\circ$. Điền bước nối phép tính với kết luận. $\widehat{N}+\widehat{Q}=180^\circ$. \dien{Hai góc đối bù nhau}. Vậy $MNPQ$ nội tiếp.
+\begin{tikzpicture}
+\coordinate (M) at (-1.15,1.05);
+\coordinate (N) at (.85,1.22);
+\coordinate (P) at (1.3,-.7);
+\coordinate (Q) at (-1.05,-1.05);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\thenhieu{Hai góc kề bù nhau}{Hai góc đối bằng nhau}
+\loigiai{$\widehat{N}+\widehat{Q}=180^\circ$. Hai góc đối bù nhau, nên $MNPQ$ nội tiếp.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+%@ g = chon(76, 78, 80)
+Tứ giác $EFGH$ có $\widehat{G}={{g}}^\circ$ và $\widehat{E}={{180-g}}^\circ$. Xếp ba thẻ thành lời chứng minh $EFGH$ nội tiếp.
+\begin{tikzpicture}
+\coordinate (E) at (-1.15,1.05);
+\coordinate (F) at (.85,1.22);
+\coordinate (G) at (1.3,-.7);
+\coordinate (H) at (-1.05,-1.05);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\buoc{Tính tổng $\widehat{G}+\widehat{E}$.}
+\buoc{Tổng bằng $180^\circ$, nên hai góc đối bù nhau.}
+\buoc{Vậy $EFGH$ là tứ giác nội tiếp.}
+\loigiai{$\widehat{G}+\widehat{E}=180^\circ$. Hai góc đối bù nhau, nên $EFGH$ nội tiếp.}
+\end{exsx}
+
+\begin{exloi}
+\muc{3}
+%@ g = chon(82, 84, 86)
+Tứ giác $KLMN$ có $\widehat{N}={{g}}^\circ$ và $\widehat{L}={{180-g}}^\circ$. Chạm vào dòng ghi sai cặp góc trong lời chứng minh.
+\begin{tikzpicture}
+\coordinate (K) at (-1.15,1.05);
+\coordinate (L) at (.85,1.22);
+\coordinate (M) at (1.3,-.7);
+\coordinate (N) at (-1.05,-1.05);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\dong{$\widehat{N}+\widehat{L}=180^\circ$.}
+\dongsai{Hai góc $\widehat{N}$ và $\widehat{K}$ là hai góc đối bù nhau.}{Hai đỉnh $N$ và $K$ kề nhau.}
+\dong{Vậy $KLMN$ là tứ giác nội tiếp.}
+\loigiai{$\widehat{N}+\widehat{L}=180^\circ$. Hai góc đối bù nhau, nên $KLMN$ nội tiếp.}
+\end{exloi}
+
+\begin{exsx}
+\muc{3}
+Hai góc $\widehat{ABC}$ và $\widehat{ADC}$ đều vuông. Xếp ba thẻ để chứng minh bốn điểm cùng thuộc một đường tròn.
+\begin{tikzpicture}
+\coordinate (A) at (-1.5,0);
+\coordinate (B) at (-0.8603647,1.2287281);
+\coordinate (C) at (1.5,0);
+\coordinate (D) at (0.7948789,-1.2720721);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C)
+\tkzMarkRightAngle[size=.15](A,B,C)
+\tkzMarkRightAngle[size=.15](C,D,A)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\buoc{Xét hai góc vuông $\widehat{ABC}$ và $\widehat{ADC}$.}
+\buoc{Hai góc cùng nhìn đoạn $AC$.}
+\buoc{Bốn điểm thuộc đường tròn đường kính $AC$.}
+\loigiai{Mỗi đỉnh góc vuông nằm trên đường tròn đường kính $AC$.}
+\end{exsx}
+
+\begin{ex}
+\muc{3}
+%@ g = chon(98, 100, 102)
+Tứ giác $MNPQ$ có $\widehat{P}={{g}}^\circ$ và $\widehat{M}={{180-g}}^\circ$. Chọn bước dùng trực tiếp hai số đo đã cho để chứng minh $MNPQ$ nội tiếp.
+\begin{tikzpicture}
+\coordinate (M) at (-1.15,1.05);
+\coordinate (N) at (.85,1.22);
+\coordinate (P) at (1.3,-.7);
+\coordinate (Q) at (-1.05,-1.05);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\choice{\True $\widehat{P}+\widehat{M}=180^\circ$}{$\widehat{P}+\widehat{Q}=180^\circ$ \sai{Hai góc này kề nhau và đề chưa cho số đo của cả hai.}}
+\loigiai{$\widehat{P}+\widehat{M}=180^\circ$. Hai góc đối bù nhau, nên $MNPQ$ nội tiếp.}
+\end{ex}
+
+\begin{exsx}
+\muc{3}
+Hai góc $\widehat{EFH}$ và $\widehat{EGH}$ đều vuông. Xếp ba thẻ để chứng minh bốn điểm cùng thuộc một đường tròn.
+\begin{tikzpicture}
+\coordinate (E) at (-1.5,0);
+\coordinate (F) at (-1.1320644,0.9840885);
+\coordinate (G) at (0.0000000,1.5000000);
+\coordinate (H) at (1.5,0);
+\tkzDrawSegments(E,F F,H E,G G,H E,H)
+\tkzMarkRightAngle[size=.14](E,F,H)
+\tkzMarkRightAngle[size=.14](E,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[left](E)
+\tkzLabelPoints[above left](F)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\buoc{Xét hai góc vuông $\widehat{EFH}$ và $\widehat{EGH}$.}
+\buoc{Hai góc cùng nhìn đoạn $EH$.}
+\buoc{Bốn điểm thuộc đường tròn đường kính $EH$.}
+\loigiai{Mỗi đỉnh góc vuông nằm trên đường tròn đường kính $EH$.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Nhận ra hình chữ nhật, hình vuông nội tiếp}
+\muctieu{Nhận ra các hình nội tiếp và tìm tâm, bán kính đường tròn ngoại tiếp hình chữ nhật, hình vuông.}
+\yccd{Xác định được tâm và bán kính đường tròn ngoại tiếp hình chữ nhật và hình vuông.}
+\kinang{k9-b29:3}
+
+\mannho{Hình nào nội tiếp được}
+\begin{expl}
+\muc{1}
+Kéo mỗi hình vào đúng nhóm.
+\begin{tikzpicture}
+\coordinate (A) at (-1.28,.96);
+\coordinate (B) at (1.28,.96);
+\coordinate (C) at (1.28,-.96);
+\coordinate (D) at (-1.28,-.96);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\nhom{Luôn nội tiếp}{Hình chữ nhật}{Hình vuông}{Hình thang cân}
+\nhom{Không phải lúc nào cũng nội tiếp}{Hình bình hành}
+\loigiai{Hình chữ nhật và hình vuông có các góc vuông. Hình thang cân có các góc đối bù nhau. Hình bình hành chỉ nội tiếp khi là hình chữ nhật.}
+\end{expl}
+
+\begin{exld}
+\muc{1}
+Xếp mỗi phát biểu về các tứ giác vào nhóm Luôn đúng, Có khi đúng hoặc Không bao giờ đúng.
+\begin{tikzpicture}
+\coordinate (M) at (-.8,.8);
+\coordinate (N) at (1.4,.8);
+\coordinate (P) at (.8,-.8);
+\coordinate (Q) at (-1.4,-.8);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\luon{Hình thang cân nội tiếp được.}
+\cokhi{Hình bình hành nội tiếp được.}
+\khong{Hình vuông không nội tiếp được.}
+\loigiai{Hình thang cân và hình vuông luôn nội tiếp. Hình bình hành nội tiếp khi và chỉ khi là hình chữ nhật.}
+\end{exld}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(62, 66, 70)
+Hình bình hành $ABCD$ có $\widehat{B}={{g}}^\circ$. Vì sao hình này không nội tiếp được?
+\begin{tikzpicture}
+\coordinate (A) at (-.8,.8);
+\coordinate (B) at (1.4,.8);
+\coordinate (C) at (.8,-.8);
+\coordinate (D) at (-1.4,-.8);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True Góc $\widehat{B}$ và góc $\widehat{D}$ không bù nhau.}{Hai đường chéo cắt nhau tại trung điểm mỗi đường. \sai{Hình chữ nhật cũng có tính chất này và vẫn nội tiếp.}}
+\loigiai{Hai góc đối bằng nhau và đều có số đo ${{g}}^\circ$, nên chúng không bù nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(68, 72, 76)
+Hình thang cân $MNPQ$ có hai đáy $MN$ và $PQ$, $\widehat{P}={{g}}^\circ$. Điền nhận xét để giải thích vì sao hình này nội tiếp. \dien{$\widehat{M}+\widehat{P}=180^\circ$}
+\begin{tikzpicture}
+\coordinate (M) at (-.75,.9);
+\coordinate (N) at (.75,.9);
+\coordinate (P) at (1.35,-.65);
+\coordinate (Q) at (-1.35,-.65);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\thenhieu{$\widehat{M}=\widehat{P}$}{$\widehat{M}+\widehat{P}={{2*g}}^\circ$}
+\loigiai{Hai góc kề một cạnh bên bù nhau, nên $\widehat{M}={{180-g}}^\circ$. Vì vậy $\widehat{M}+\widehat{P}=180^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(100, 104, 108)
+Hình bình hành $EFGH$ có $\widehat{E}={{g}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\coordinate (E) at (-.8,.8);
+\coordinate (F) at (1.4,.8);
+\coordinate (G) at (.8,-.8);
+\coordinate (H) at (-1.4,-.8);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\dong{$\widehat{G}={{g}}^\circ$.}
+\dong{$\widehat{E}+\widehat{G}={{2*g}}^\circ$.}
+\dongsai{Hình bình hành $EFGH$ nội tiếp vì hai góc đối bằng nhau.}{Muốn nội tiếp, hai góc đối phải bù nhau.}
+\loigiai{Hai góc đối cùng có số đo ${{g}}^\circ$ nên tổng lớn hơn $180^\circ$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ g = chon(52, 54, 56)
+Nối số đo một góc của hình bình hành $KLMN$ với kết luận tương ứng.
+\begin{tikzpicture}
+\coordinate (K) at (-.8,.8);
+\coordinate (L) at (1.4,.8);
+\coordinate (M) at (.8,-.8);
+\coordinate (N) at (-1.4,-.8);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\pair{${{g}}^\circ$}{Không nội tiếp}
+\pair{$90^\circ$}{Nội tiếp}
+\loigiai{Hình bình hành có góc $90^\circ$ là hình chữ nhật. Nếu góc có số đo ${{g}}^\circ$, góc đối với nó cũng bằng ${{g}}^\circ$ và hai góc không bù nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Vì sao hình vuông $ABCD$ nội tiếp được?
+\begin{tikzpicture}
+\coordinate (A) at (-1.08,1.08);
+\coordinate (B) at (1.08,1.08);
+\coordinate (C) at (1.08,-1.08);
+\coordinate (D) at (-1.08,-1.08);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True Hai góc đối đều là góc vuông.}{Có bốn cạnh bằng nhau. \sai{Hình thoi cũng có bốn cạnh bằng nhau và có thể không nội tiếp.}}
+\loigiai{Hai góc vuông đối nhau có tổng số đo $180^\circ$.}
+\end{ex}
+
+\mannho{Tâm}
+\begin{ex}
+\muc{2}
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $I$. Tâm đường tròn ngoại tiếp nằm ở đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (A) at (-1.28,.96);
+\coordinate (B) at (1.28,.96);
+\coordinate (C) at (1.28,-.96);
+\coordinate (D) at (-1.28,-.96);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzDrawPoints(A,B,C,D,I)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\choice{\True Tại $I$}{Tại trung điểm của $AB$ \sai{Trung điểm cạnh này gần $A$ và $B$ hơn hai đỉnh còn lại.}}{Tại $A$ \sai{Một đỉnh của hình nằm trên đường tròn ngoại tiếp.}}
+\loigiai{Giao điểm hai đường chéo cách đều cả bốn đỉnh.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Hình vuông $MNPQ$ có tâm đường tròn ngoại tiếp là $O$. Nối mỗi đường chéo với một cặp đoạn thẳng bằng nhau tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.08,1.08);
+\coordinate (N) at (1.08,1.08);
+\coordinate (P) at (1.08,-1.08);
+\coordinate (Q) at (-1.08,-1.08);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzDrawPoints(M,N,P,Q,O)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below=4pt](O)
+\end{tikzpicture}
+\pair{$MP$}{$MO=OP$}
+\pair{$NQ$}{$NO=OQ$}
+\loigiai{Tâm đường tròn ngoại tiếp là trung điểm của cả hai đường chéo.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(3, 4, 5)
+Hai đường chéo của hình chữ nhật $EFGH$ cắt nhau tại $I$. Biết $EG={{2*g}}$. Điền khoảng cách từ tâm đường tròn ngoại tiếp đến $E$. \dien{${{g}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (E) at (-1.28,.96);
+\coordinate (F) at (1.28,.96);
+\coordinate (G) at (1.28,-.96);
+\coordinate (H) at (-1.28,-.96);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzDrawPoints(E,F,G,H,I)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\thenhieu{${{2*g}}$}
+\loigiai{Tâm $I$ là trung điểm của $EG$ nên $IE={{g}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(6, 7, 8)
+Hai đường chéo của hình vuông $ABCD$ cắt nhau tại $I$. Biết $IA={{g}}$. Tính khoảng cách từ tâm đường tròn ngoại tiếp đến $B$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (A) at (-1.08,1.08);
+\coordinate (B) at (1.08,1.08);
+\coordinate (C) at (1.08,-1.08);
+\coordinate (D) at (-1.08,-1.08);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzDrawPoints(A,B,C,D,I)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{2*g}}}{Tâm đường tròn ngoại tiếp cách đều cả bốn đỉnh.}
+\loigiai{Tâm là $I$ và $IB=IA={{g}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(18, 20, 22)
+Hai đường chéo của hình chữ nhật $MNPQ$ cắt nhau tại $I$. Biết $MP={{g}}$. Chạm vào dòng sai khi kiểm tra khoảng cách từ tâm đến các đỉnh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (M) at (-1.28,.96);
+\coordinate (N) at (1.28,.96);
+\coordinate (P) at (1.28,-.96);
+\coordinate (Q) at (-1.28,-.96);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzDrawPoints(M,N,P,Q,I)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\dong{$I$ là tâm đường tròn ngoại tiếp.}
+\dongsai{$IM={{g}}$.}{Tâm là trung điểm của đường chéo, không phải một đầu mút.}
+\dong{$IN={{g/2}}$.}
+\loigiai{Tâm $I$ cách đều các đỉnh một khoảng ${{g/2}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(12, 14, 16)
+Hai đường chéo của hình vuông $KLMN$ cắt nhau tại $I$. Biết $IK={{g}}$. Khoảng cách từ tâm đường tròn ngoại tiếp đến $N$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (K) at (-1.08,1.08);
+\coordinate (L) at (1.08,1.08);
+\coordinate (M) at (1.08,-1.08);
+\coordinate (N) at (-1.08,-1.08);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawSegments(K,M L,N)
+\tkzDrawPoints(K,L,M,N,I)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\choice{\True ${{g}}$}{${{g/2}}$ \sai{Độ dài đã cho được đo từ giao điểm đến một đỉnh.}}{${{2*g}}$ \sai{Nhân đôi sẽ cho độ dài cả đường chéo.}}
+\loigiai{Tâm $I$ cách đều bốn đỉnh nên $IN=IK={{g}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(18, 20, 22)
+Hai đường chéo của hình chữ nhật $EFGH$ cắt nhau tại $I$. Biết khoảng cách từ tâm đường tròn ngoại tiếp đến $F$ là ${{g}}$. Tính độ dài $FH$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (E) at (-1.28,.96);
+\coordinate (F) at (1.28,.96);
+\coordinate (G) at (1.28,-.96);
+\coordinate (H) at (-1.28,-.96);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzDrawPoints(E,F,G,H,I)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\shortans{{{2*g}}}
+\saithuong{{{g}}}{Đường chéo gồm hai đoạn bằng nhau gặp nhau tại tâm.}
+\loigiai{Tâm $I$ là trung điểm của $FH$, nên $FH={{2*g}}$.}
+\end{exfb}
+
+\mannho{Bán kính}
+\begin{ex}
+\muc{2}
+%@ g = chon(4, 6, 8)
+Hình chữ nhật $ABCD$ có đường chéo dài ${{g}}$. Bán kính đường tròn ngoại tiếp bằng bao nhiêu?
+\begin{tikzpicture}
+\coordinate (A) at (-1.28,.96);
+\coordinate (B) at (1.28,.96);
+\coordinate (C) at (1.28,-.96);
+\coordinate (D) at (-1.28,-.96);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\choice{\True ${{g/2}}$}{${{g}}$ \sai{Bán kính bằng một nửa đường kính.}}
+\loigiai{Đường chéo là đường kính nên bán kính bằng ${{g/2}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(6, 7, 8)
+Hình chữ nhật $MNPQ$ có đường chéo $MP={{2*g}}$. Tính bán kính đường tròn ngoại tiếp.
+\begin{tikzpicture}
+\coordinate (M) at (-1.28,.96);
+\coordinate (N) at (1.28,.96);
+\coordinate (P) at (1.28,-.96);
+\coordinate (Q) at (-1.28,-.96);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{2*g}}}{Bán kính bằng một nửa đường kính.}
+\loigiai{Đường chéo là đường kính. Bán kính bằng ${{g}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ g = chon(3, 4, 5)
+Hình vuông $EFGH$ có cạnh dài ${{2*g}}$. Điền bán kính đường tròn ngoại tiếp. \dien{${{g}}\sqrt{2}$}
+\begin{tikzpicture}
+\coordinate (E) at (-1.08,1.08);
+\coordinate (F) at (1.08,1.08);
+\coordinate (G) at (1.08,-1.08);
+\coordinate (H) at (-1.08,-1.08);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\thenhieu{${{2*g}}\sqrt{2}$}{${{g}}$}
+\loigiai{Đường chéo dài ${{2*g}}\sqrt{2}$, nên bán kính bằng ${{g}}\sqrt{2}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ g = chon(1, 2, 3)
+Hình chữ nhật $KLMN$ có hai cạnh ${{6*g}}$ và ${{8*g}}$. Nối đường kính và bán kính của đường tròn ngoại tiếp với độ dài.
+\begin{tikzpicture}
+\coordinate (K) at (-1.28,.96);
+\coordinate (L) at (1.28,.96);
+\coordinate (M) at (1.28,-.96);
+\coordinate (N) at (-1.28,-.96);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[above left](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below left](N)
+\end{tikzpicture}
+\pair{Đường kính}{${{10*g}}$}
+\pair{Bán kính}{${{5*g}}$}
+\loigiai{Đường chéo của hình chữ nhật dài ${{10*g}}$, nên bán kính bằng ${{5*g}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ g = chon(12, 14, 16)
+Hình chữ nhật $ABCD$ có đường chéo dài ${{g}}$. Chạm vào dòng sai về đường tròn ngoại tiếp.
+\begin{tikzpicture}
+\coordinate (A) at (-1.28,.96);
+\coordinate (B) at (1.28,.96);
+\coordinate (C) at (1.28,-.96);
+\coordinate (D) at (-1.28,-.96);
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\dong{Đường chéo là đường kính.}
+\dongsai{Bán kính bằng ${{g}}$.}{Bán kính bằng một nửa đường kính.}
+\dong{Bán kính bằng nửa đường chéo.}
+\loigiai{Bán kính bằng ${{g/2}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(22, 24, 26)
+Hình vuông $MNPQ$ có đường chéo dài ${{g}}$. Tính bán kính đường tròn ngoại tiếp.
+\begin{tikzpicture}
+\coordinate (M) at (-1.08,1.08);
+\coordinate (N) at (1.08,1.08);
+\coordinate (P) at (1.08,-1.08);
+\coordinate (Q) at (-1.08,-1.08);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\shortans{{{g/2}}}
+\saithuong{{{g}}}{Bán kính bằng một nửa đường kính.}
+\loigiai{Bán kính bằng nửa đường chéo, tức ${{g/2}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(7, 8, 9)
+Hình chữ nhật $EFGH$ có đường chéo ${{4*g}}$. Tính bán kính đường tròn đi qua bốn đỉnh.
+\begin{tikzpicture}
+\coordinate (E) at (-1.28,.96);
+\coordinate (F) at (1.28,.96);
+\coordinate (G) at (1.28,-.96);
+\coordinate (H) at (-1.28,-.96);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\shortans{{{2*g}}}
+\saithuong{{{4*g}}}{Bán kính bằng một nửa đường kính.}
+\loigiai{Bán kính bằng nửa đường chéo, tức ${{2*g}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b29:1}
+%@ g = chon(64, 68, 72)
+Một khung tứ giác $ABCD$ có bốn đỉnh nằm trên vành tròn. Biết $\widehat{A}={{g}}^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (A) at (-1.1820161,0.9234922);
+\coordinate (B) at (0.9641814,1.1490667);
+\coordinate (C) at (1.2435564,-0.8387894);
+\coordinate (D) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Tổng bằng một góc bẹt là tính chất của hai góc đối.}
+\loigiai{$\widehat{A}+\widehat{C}=180^\circ$, nên $\widehat{C}={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k9-b29:2}
+%@ g = chon(76, 78, 80)
+Bốn góc của tứ giác $MNPQ$ theo thứ tự có số đo ${{g}}^\circ$, $84^\circ$, ${{180-g}}^\circ$, $96^\circ$. Vì sao tứ giác này nội tiếp được?
+\begin{tikzpicture}
+\coordinate (M) at (-1.15,1.05);
+\coordinate (N) at (.85,1.22);
+\coordinate (P) at (1.3,-.7);
+\coordinate (Q) at (-1.05,-1.05);
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\end{tikzpicture}
+\choice{\True Hai góc đối có tổng số đo bằng $180^\circ$.}{Bốn góc có tổng số đo bằng $360^\circ$. \sai{Tổng này có ở mọi tứ giác.}}
+\loigiai{$\widehat{M}+\widehat{P}=180^\circ$ nên $MNPQ$ nội tiếp.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b29:3}
+Một tấm kính hình chữ nhật $ABCD$ vừa khít trong khung tròn, cả bốn góc chạm khung. Hai đường chéo cắt nhau tại $I$. Điền tên tâm của khung. \dien{$I$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\coordinate (A) at (-1.28,.96);
+\coordinate (B) at (1.28,.96);
+\coordinate (C) at (1.28,-.96);
+\coordinate (D) at (-1.28,-.96);
+\tkzDrawCircle(I,A)
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzDrawPoints(A,B,C,D,I)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[below=4pt](I)
+\end{tikzpicture}
+\thenhieu{$A$}{Trung điểm của $AB$}
+\loigiai{Giao điểm hai đường chéo cách đều bốn đỉnh nên là tâm của khung.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b29:1}
+%@ g = chon(58, 60, 62)
+Tứ giác $EFGH$ nội tiếp, $\widehat{E}={{g}}^\circ$ và $\widehat{F}={{g+16}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (E) at (-1.1820161,0.9234922);
+\coordinate (F) at (0.9641814,1.1490667);
+\coordinate (G) at (1.2435564,-0.8387894);
+\coordinate (H) at (-1.0970306,-1.0229975);
+\tkzDrawCircle(O,E)
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\dong{Góc $\widehat{E}$ và góc $\widehat{G}$ đối nhau.}
+\dongsai{$\widehat{E}+\widehat{F}=180^\circ$.}{Hai góc kề có chung một cạnh.}
+\dong{$\widehat{G}={{180-g}}^\circ$.}
+\loigiai{$\widehat{E}+\widehat{G}=180^\circ$. Hai góc tại $E$ và $F$ kề nhau.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+\kn{k9-b29:2}
+%@ g = chon(8, 9, 10)
+Hai góc $\widehat{KLM}$ và $\widehat{KNM}$ đều vuông. Biết $KM={{2*g}}$. Nối mỗi đại lượng của đường tròn qua bốn điểm với kết quả đúng.
+\begin{tikzpicture}
+\coordinate (K) at (-1.5,0);
+\coordinate (L) at (-0.8603647,1.2287281);
+\coordinate (M) at (1.5,0);
+\coordinate (N) at (0.7948789,-1.2720721);
+\tkzDrawPolygon(K,L,M,N)
+\tkzDrawSegments(K,M)
+\tkzMarkRightAngle[size=.15](K,L,M)
+\tkzMarkRightAngle[size=.15](M,N,K)
+\tkzDrawPoints(K,L,M,N)
+\tkzLabelPoints[left](K)
+\tkzLabelPoints[above](L)
+\tkzLabelPoints[right](M)
+\tkzLabelPoints[below](N)
+\end{tikzpicture}
+\pair{Tâm đường tròn}{Trung điểm của $KM$}
+\pair{Bán kính}{${{g}}$}
+\loigiai{Hai góc vuông cùng nhìn $KM$, nên $KM$ là đường kính. Tâm là trung điểm của đường kính và bán kính bằng ${{g}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b29:3}
+%@ g = chon(1, 2, 3)
+Bốn đỉnh của tấm biển hình chữ nhật $MNPQ$ nằm trên mép một tấm gỗ tròn. Hai cạnh của tấm biển dài ${{6*g}}\,\text{cm}$ và ${{8*g}}\,\text{cm}$. Tính bán kính tấm gỗ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\coordinate (M) at (-1.28,.96);
+\coordinate (N) at (1.28,.96);
+\coordinate (P) at (1.28,-.96);
+\coordinate (Q) at (-1.28,-.96);
+\tkzDrawCircle(O,M)
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzDrawPoints(M,N,P,Q,O)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[below=4pt](O)
+\end{tikzpicture}
+\shortans{{{5*g}}}
+\saithuong{{{10*g}}}{Bán kính bằng một nửa đường kính.}
+\loigiai{Đường chéo của tấm biển là đường kính của tấm gỗ, dài ${{10*g}}$ xentimét. Bán kính bằng ${{5*g}}$ xentimét.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+\kn{k9-b29:2}
+Tứ giác $EFGH$ có $\widehat{F}=84^\circ$ và $\widehat{H}=96^\circ$. Xếp ba thẻ để chứng minh tứ giác nội tiếp.
+\begin{tikzpicture}
+\coordinate (E) at (-1.4129116,0.8000000);
+\coordinate (F) at (1.4129116,0.8000000);
+\coordinate (G) at (1.2500000,-0.7500000);
+\coordinate (H) at (-1.2500000,-0.7500000);
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawPoints(E,F,G,H)
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\buoc{Xét hai góc đối $\widehat{F}$ và $\widehat{H}$.}
+\buoc{$\widehat{F}+\widehat{H}=180^\circ$.}
+\buoc{Vậy $EFGH$ là tứ giác nội tiếp.}
+\loigiai{$\widehat{F}+\widehat{H}=180^\circ$ nên $EFGH$ nội tiếp.}
+\end{exsx}
+
+\end{tram}

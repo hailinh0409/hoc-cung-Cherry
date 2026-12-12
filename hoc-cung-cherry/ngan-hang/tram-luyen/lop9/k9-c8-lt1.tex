@@ -1,0 +1,407 @@
+% =====================================================================
+% Toán 9 · Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản · Luyện tập chung · Bản nháp
+% Mã bài: k9-c8-lt1 · phan: thong-ke
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Chọn một đối tượng}
+\muctieu{Xác định không gian mẫu, lọc kết quả thuận lợi và tính xác suất khi chọn một đối tượng.}
+\yccd{Nhận biết được phép thử ngẫu nhiên và không gian mẫu. Tính được xác suất của biến cố bằng cách kiểm đếm số trường hợp có thể và số trường hợp thuận lợi trong một số mô hình xác suất đơn giản.}
+\kinang{k9-c8-lt1:1}
+
+\mannho{Lọc kết quả theo điều kiện}
+\begin{ex}
+\muc{1}
+Chọn ngẫu nhiên một ngăn tủ trong hình. Chọn tập hợp các số hiệu thuận lợi cho biến cố “Số hiệu ngăn tủ chia hết cho $3$”.
+\begin{tikzpicture}[x=1.02cm]
+\draw[rounded corners=2pt] (0,0) rectangle (4,1.18);
+\draw (1,0)--(1,1.18) (2,0)--(2,1.18) (3,0)--(3,1.18);
+\foreach \pos/\nhan in {0/21,1/23,2/24,3/27} {
+  \node at ({\pos+.5},.72) {$\nhan$};
+  \draw[thick] ({\pos+.4},.29)--({\pos+.6},.29);
+}
+\end{tikzpicture}
+\choice{\True $\{21;24;27\}$}{$\{21;23;24;27\}$ \sai{Mỗi ngăn là một kết quả có thể. Chỉ giữ số hiệu chia hết cho $3$.}}{$\{23\}$ \sai{Số có chữ số tận cùng là $3$ chưa chắc chia hết cho $3$.}}
+\loigiai{Tổng các chữ số của $21$, $24$ và $27$ lần lượt là $3$, $6$ và $9$, đều chia hết cho $3$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9)
+Chọn ngẫu nhiên một xe đạp đánh số từ $1$ đến ${{a}}$ ở trạm cho thuê. Ghi số xe. Không gian mẫu có bao nhiêu phần tử?
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Tính cả xe mang số đầu và xe mang số cuối.}
+\loigiai{Có ${{a}}$ số khác nhau, mỗi số là một kết quả có thể.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12,15)
+Chọn ngẫu nhiên một áo thi đấu mang số ${{a}}$, ${{a+1}}$ hoặc ${{a+2}}$. Nối mỗi biến cố với tập hợp kết quả thuận lợi.
+\pair{Số áo là bội của $3$.}{$\{{{a}}\}$}
+\pair{Số áo lớn hơn ${{a}}$.}{$\{{{a+1}};{{a+2}}\}$}
+\loigiai{Trong ba số, chỉ số đầu chia hết cho $3$. Hai số sau đều lớn hơn số đầu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Chọn ngẫu nhiên một ghế đánh số từ $1$ đến ${{4*a}}$ trong khu chờ. Có bao nhiêu kết quả để số ghế là bội của $4$?
+\shortans{{{a}}}
+\saithuong{{{a-1}}}{Ghế mang số lớn nhất cũng có số chia hết cho $4$.}
+\loigiai{Các số thuận lợi là $4,8,\ldots,{{4*a}}$, gồm ${{a}}$ bội dương đầu tiên của $4$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(35,40)
+Chọn ngẫu nhiên một trong ba vé giữ xe dưới đây. Với biến cố “Số vé ít nhất là ${{a}}$”, kéo mỗi kết quả vào đúng nhóm.
+\nhom{Thuận lợi}{$\text{Vé }{{a}}$}{$\text{Vé }{{a+1}}$}
+\nhom{Không thuận lợi}{$\text{Vé }{{a-1}}$}
+\loigiai{“Ít nhất” nghĩa là lớn hơn hoặc bằng mốc đã nêu.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6,7)
+Chọn ngẫu nhiên một tầng từ tầng $1$ đến tầng ${{a}}$. Chạm vào dòng ghi sai về biến cố “Chọn được tầng thấp hơn tầng $4$”.
+\dong{Các tầng có thể chọn được đánh số từ $1$ đến ${{a}}$.}
+\dongsai{Tầng $4$ là một kết quả thuận lợi.}{Tầng được chọn phải thấp hơn tầng $4$.}
+\dong{Tầng $2$ là một kết quả thuận lợi.}
+\loigiai{Các kết quả thuận lợi là tầng $1$, tầng $2$ và tầng $3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,6)
+Thang máy có các tầng đánh số từ $-{{a}}$ đến ${{a}}$, trong đó $0$ là tầng trệt. Chọn ngẫu nhiên một tầng. Có bao nhiêu kết quả để số tầng là số không âm?
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{Số không âm gồm cả số $0$.}
+\loigiai{Các tầng thuận lợi mang số $0,1,\ldots,{{a}}$, có ${{a+1}}$ tầng.}
+\end{exfb}
+
+\mannho{Đếm từng đối tượng cùng nhãn}
+\begin{ex}
+\muc{1}
+Một túi có một phiếu mang chữ $A$ và hai phiếu mang chữ $B$. Rút ngẫu nhiên một phiếu. Cách ghi nào cho các kết quả đồng khả năng?
+\choice{\True Ghi phiếu cụ thể được rút.}{Chỉ ghi chữ trên phiếu. \sai{Có hai phiếu mang chữ B nên hai chữ xuất hiện không đồng khả năng.}}
+\loigiai{Mỗi phiếu có cùng khả năng được rút nên cần coi từng phiếu là một kết quả.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,10)
+Chọn ngẫu nhiên một cuốn truyện từ kệ có ${{a}}$ cuốn bìa mềm và $2$ cuốn bìa cứng. Nếu ghi mã của cuốn được chọn, không gian mẫu có bao nhiêu phần tử?
+\shortans{{{a+2}}}
+\saithuong{2}{Hai kiểu bìa có thể ứng với nhiều mã sách khác nhau.}
+\loigiai{Mỗi cuốn có một mã riêng, nên số phần tử là ${{a}}+2={{a+2}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4)
+Chọn ngẫu nhiên một hộp bút trong lô có $1$ hộp nhựa và ${{a}}$ hộp giấy. Nối biến cố với số kết quả thuận lợi.
+\pair{Chọn được hộp nhựa.}{$1$}
+\pair{Chọn được hộp giấy.}{${{a}}$}
+\loigiai{Mỗi hộp là một kết quả. Đếm số hộp làm bằng chất liệu được hỏi.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6)
+Một tập gồm ${{a}}$ ảnh chụp buổi sáng và $2$ ảnh chụp buổi chiều. Khi chọn ngẫu nhiên một ảnh, số kết quả thuận lợi để ảnh chụp buổi sáng là \dien{${{a}}$}.
+\thenhieu{$1$}{${{a+2}}$}
+\loigiai{Mỗi ảnh chụp buổi sáng là một kết quả thuận lợi riêng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7,8)
+Chọn ngẫu nhiên một gói hạt giống trong khay có $3$ gói hạt cải và ${{a}}$ gói hạt rau muống. Có bao nhiêu kết quả thuận lợi cho biến cố “Gói được chọn không phải hạt cải”?
+\shortans{{{a}}}
+\saithuong{3}{Ba gói hạt cải bị loại theo yêu cầu của biến cố.}
+\loigiai{Chỉ các gói hạt rau muống thỏa mãn điều kiện, nên có ${{a}}$ kết quả thuận lợi.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Chọn ngẫu nhiên một chiếc chìa trong chùm có $9$ chiếc, trong đó $2$ chiếc mở được tủ thiết bị. Chạm vào dòng sai khi tính xác suất chọn được chìa mở tủ.
+\dong{Có chín kết quả đồng khả năng.}
+\dongsai{Chỉ có một kết quả thuận lợi vì chỉ có một tủ.}{Mỗi chiếc chìa mở được tủ là một kết quả thuận lợi.}
+\dong{Cần chia số chìa mở được tủ cho tổng số chìa.}
+\loigiai{Có hai chìa mở được tủ trong chín chìa, nên xác suất bằng $\frac{2}{9}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(13,14)
+Chọn ngẫu nhiên một tấm bưu thiếp trong tập có ${{a}}$ tấm in phong cảnh và $4$ tấm in tranh. Điền hai số đếm cho biến cố “Chọn được tấm in phong cảnh”.
+\oso{Số kết quả thuận lợi}{{{a}}}
+\oso{Số kết quả có thể}{{{a+4}}}
+\loigiai{Đếm riêng các tấm in phong cảnh, rồi đếm tất cả bưu thiếp để có mẫu số khi tính xác suất.}
+\end{exfbs}
+
+\mannho{Tính xác suất từ số đếm}
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,4)
+Chọn ngẫu nhiên một phiếu dự thi đánh số từ $1$ đến $10$. Xác suất để số phiếu không vượt quá ${{a}}$ là \dien{$\frac{{{a}}}{10}$}.
+\thenhieu{$\frac{{{a-1}}}{10}$}{$\frac{{{10-a}}}{10}$}
+\loigiai{Từ $1$ đến ${{a}}$ có ${{a}}$ số, kể cả số ở mốc. Tổng số phiếu là $10$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,10)
+Chọn ngẫu nhiên một xe trong dãy $10$ xe mang số từ $1$ đến $10$. Tính xác suất để số xe lớn hơn ${{a-1}}$.
+\shortans{{{(11-a)/10}}}
+\saithuong{{{(12-a)/10}}}{Điều kiện lớn hơn loại xe có số đúng bằng mốc.}
+\loigiai{Các số thuận lợi chạy từ ${{a}}$ đến $10$, gồm ${{11-a}}$ trong $10$ kết quả đồng khả năng.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Chọn ngẫu nhiên một cuốn lịch trong tám cuốn, mỗi cuốn in một chủ đề khác nhau. Tính xác suất chọn được cuốn duy nhất in chủ đề biển.
+\choice{\True $\frac{1}{8}$}{$\frac{1}{7}$ \sai{Tổng số cuốn phải tính cả cuốn chủ đề biển.}}{$\frac{7}{8}$ \sai{Bảy cuốn còn lại in chủ đề khác.}}
+\loigiai{Có một cuốn thuận lợi trong tám cuốn đồng khả năng được chọn.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+Một khay có ${{a}}$ nhãn ngày sản xuất còn đọc được và ${{10-a}}$ nhãn bị nhòe. Chọn ngẫu nhiên một nhãn. Tính xác suất chọn được nhãn còn đọc được.
+\shortans{{{a/10}}}
+\saithuong{{{(10-a)/10}}}{Số nhãn bị nhòe không phải số kết quả thuận lợi của biến cố này.}
+\loigiai{Có ${{a}}$ nhãn còn đọc được trong $10$ nhãn đồng khả năng được chọn.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Một khay có tám gói trà, trong đó có hai gói trà gừng và sáu gói trà sen. Chọn ngẫu nhiên một gói. Nối mỗi biến cố với xác suất.
+\pair{Chọn được trà gừng.}{$\frac{1}{4}$}
+\pair{Chọn được trà sen.}{$\frac{3}{4}$}
+\loigiai{Chia số gói của từng loại cho tám rồi rút gọn phân số.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5,6)
+Chọn ngẫu nhiên một trong ${{a}}$ vị trí gửi xe có mái che và $2$ vị trí ngoài trời. Chạm vào dòng sai khi tính xác suất chọn được vị trí ngoài trời.
+\dongsai{Xác suất bằng $\frac{2}{{{a}}}$.}{Mẫu số phải tính cả hai loại vị trí gửi xe.}
+\dong{Có ${{a+2}}$ kết quả đồng khả năng.}
+\dong{Có hai kết quả thuận lợi.}
+\loigiai{Xác suất là $\frac{2}{{{a+2}}}$ vì có hai vị trí ngoài trời trong tổng số ${{a+2}}$ vị trí.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+%@ b = 9-a
+Chọn ngẫu nhiên một thùng hàng có số hiệu từ $1$ đến $20$. Tính xác suất để số hiệu không chia hết cho ${{a}}$.
+\shortans{{{(20-b)/20}}}
+\saithuong{{{b/20}}}{Các bội của số đã cho là những kết quả cần loại.}
+\loigiai{Có ${{b}}$ bội của ${{a}}$ trong các số hiệu từ $1$ đến $20$. Loại chúng, còn ${{20-b}}$ kết quả thuận lợi.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Chọn một cặp}
+\muctieu{Biểu diễn kết quả bằng cặp, đếm số cặp có thể và số cặp thuận lợi để tính xác suất.}
+\yccd{Nhận biết được phép thử ngẫu nhiên và không gian mẫu. Tính được xác suất của biến cố bằng cách kiểm đếm số trường hợp có thể và số trường hợp thuận lợi trong một số mô hình xác suất đơn giản.}
+\kinang{k9-c8-lt1:2}
+
+\mannho{Ghi và đếm cặp}
+\begin{exfb}
+\muc{1}
+Chọn ngẫu nhiên một ngăn ở hàng trên và một ngăn ở hàng dưới. Ghi cặp mã theo thứ tự hàng trên rồi hàng dưới. Có bao nhiêu kết quả?
+\begin{tikzpicture}
+\draw[rounded corners=2pt] (0,1.1) rectangle (2.4,1.85);
+\draw (1.2,1.1)--(1.2,1.85);
+\draw[rounded corners=2pt] (0,0) rectangle (3.6,.75);
+\draw (1.2,0)--(1.2,.75) (2.4,0)--(2.4,.75);
+\node at (.6,1.475) {$A$};
+\node at (1.8,1.475) {$B$};
+\node at (.6,.375) {$1$};
+\node at (1.8,.375) {$2$};
+\node at (3,.375) {$3$};
+\end{tikzpicture}
+\shortans{6}
+\saithuong{5}{Cần ghép mỗi ngăn trên với từng ngăn dưới, không cộng số ngăn của hai hàng.}
+\loigiai{Có $2$ cách chọn ngăn trên. Với mỗi cách có $3$ cách chọn ngăn dưới, nên có $2\cdot3=6$ cặp.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(11,12)
+Rút ngẫu nhiên một vé hàng ghế mang số ${{a}}$ hoặc ${{a+1}}$ và một vé vị trí mang chữ $A$ hoặc $B$. Cặp (hàng; vị trí) ứng với vị trí $B$ ở hàng ${{a+1}}$ là \dien{$({{a+1}};B)$}.
+\thenhieu{$(B;{{a+1}})$}{$({{a}};B)$}
+\loigiai{Trong cặp, ghi số hàng trước và chữ chỉ vị trí sau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Chọn ngẫu nhiên một trong hai điểm xuất phát và một trong ${{a}}$ điểm đến khác nhau. Ghi cặp (điểm xuất phát; điểm đến). Không gian mẫu có bao nhiêu phần tử?
+\shortans{{{2*a}}}
+\saithuong{{{a+2}}}{Mỗi điểm xuất phát ghép được với tất cả các điểm đến.}
+\loigiai{Có $2$ nhóm cặp, mỗi nhóm có ${{a}}$ cặp. Tổng cộng có ${{2*a}}$ kết quả.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Một bạn chọn ngẫu nhiên một thẻ tên cây (cam hoặc xoài) và một thẻ nơi trồng (vườn hoặc chậu). Nối mỗi mô tả với cặp (cây; nơi trồng).
+\pair{Chọn cây cam trồng trong chậu.}{(cam; chậu)}
+\pair{Chọn cây xoài trồng trong vườn.}{(xoài; vườn)}
+\loigiai{Thành phần thứ nhất ghi cây, thành phần thứ hai ghi nơi trồng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Chọn ngẫu nhiên một trong ba mẫu bìa và một trong ${{a}}$ màu dây buộc cho sổ tay. Số cặp (mẫu bìa; màu dây) có thể chọn là \dien{${{3*a}}$}.
+\thenhieu{${{a+3}}$}{${{a}}$}
+\loigiai{Với mỗi mẫu bìa có ${{a}}$ cách chọn màu dây, nên có $3\cdot {{a}}={{3*a}}$ cặp.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7,8)
+Chọn ngẫu nhiên một phòng ở mỗi tầng trong hai tầng, mỗi tầng có các phòng đánh số từ $1$ đến ${{a}}$. Ghi số phòng ở tầng thứ nhất rồi đến tầng thứ hai. Chạm vào dòng sai.
+\dong{Kết quả $(1;2)$ nghĩa là chọn phòng $1$ ở tầng thứ nhất và phòng $2$ ở tầng thứ hai.}
+\dong{Có thể ghi kết quả $({{a}};{{a}})$.}
+\dongsai{Hai kết quả $(1;2)$ và $(2;1)$ chỉ tính là một.}{Đổi vị trí hai số là đổi phòng được chọn trên mỗi tầng.}
+\loigiai{Hai vị trí trong cặp ứng với hai tầng khác nhau, nên $(1;2)$ và $(2;1)$ là hai kết quả khác nhau.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Một quầy cho khách bốc ngẫu nhiên một trong bốn phiếu giờ nhận hàng và một trong ${{a}}$ phiếu địa điểm nhận hàng. Có bao nhiêu cặp (giờ; địa điểm) có thể nhận?
+\shortans{{{4*a}}}
+\saithuong{{{a+4}}}{Với mỗi giờ nhận hàng, có thể ghép với bất cứ địa điểm nào.}
+\loigiai{Có $4\cdot {{a}}={{4*a}}$ kết quả.}
+\end{exfb}
+
+\mannho{Đếm cặp thỏa điều kiện}
+\begin{ex}
+\muc{1}
+Rút ngẫu nhiên một thẻ số ở mỗi hộp. Hộp thứ nhất có thẻ $2,3$ và hộp thứ hai có thẻ $4,5$. Ghi cặp theo thứ tự hai hộp. Kết quả nào cho tích hai số bằng $12$?
+\choice{\True $(3;4)$}{$(2;5)$ \sai{Đề hỏi tích, nên hãy nhân hai số trong cặp.}}{$(4;3)$ \sai{Thẻ số $4$ thuộc hộp thứ hai.}}
+\loigiai{Cặp $(3;4)$ đúng thứ tự hộp và có tích $3\cdot4=12$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Bốc ngẫu nhiên một phiếu ngày trong ${{a}}$ ngày và một phiếu giờ trong bốn giờ để đặt lịch khám. Có bao nhiêu cặp ngày và giờ thuận lợi cho biến cố “Nhận được phiếu giờ sớm nhất”?
+\shortans{{{a}}}
+\saithuong{1}{Phiếu giờ sớm nhất có thể đi cùng bất cứ phiếu ngày nào.}
+\loigiai{Giữ một giờ sớm nhất và ghép với từng ngày, được ${{a}}$ cặp thuận lợi.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Bốc ngẫu nhiên một thẻ số ở mỗi hộp, trong đó mỗi hộp có các thẻ $1,2,3,4$. Nối mỗi biến cố với số cặp thuận lợi.
+\pair{Tổng hai số bằng $8$.}{$1$}
+\pair{Hai số bằng nhau.}{$4$}
+\loigiai{Chỉ $(4;4)$ cho tổng bằng $8$. Mỗi số ghép với chính nó cho một cặp hai số bằng nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6)
+Chọn ngẫu nhiên một cỡ trong ${{a}}$ cỡ và một màu trong ba màu của áo đồng phục. Số cặp (cỡ; màu) cho áo màu trắng là \dien{${{a}}$}.
+\thenhieu{$1$}{${{3*a}}$}
+\loigiai{Giữ màu trắng và ghép với từng cỡ, nên có ${{a}}$ cặp thuận lợi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4)
+Bốc ngẫu nhiên một trong ba ca học và một trong ${{a}}$ phòng. Có một ca sáng và hai phòng ở tầng trệt. Có bao nhiêu cặp được ca sáng hoặc phòng tầng trệt?
+\shortans{{{a+4}}}
+\saithuong{{{a+6}}}{Hai cặp vừa được ca sáng vừa được phòng tầng trệt chỉ được đếm một lần.}
+\loigiai{Ca sáng ghép được với ${{a}}$ phòng. Hai ca còn lại ghép với hai phòng tầng trệt, cho thêm bốn cặp.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(9,10)
+Rút ngẫu nhiên một thẻ số ở mỗi hộp, mỗi hộp có thẻ $1,2,\ldots,{{a}}$. Ghi cặp theo thứ tự hai hộp. Chạm vào dòng sai khi đếm cặp có tổng bằng ${{a+1}}$.
+\dong{Nếu số thứ nhất là $1$ thì số thứ hai phải là ${{a}}$.}
+\dongsai{Chỉ tính một trong hai cặp $(1;{{a}})$ và $({{a}};1)$.}{Đổi số lấy từ mỗi hộp cho một kết quả khác.}
+\dong{Mỗi số ở hộp thứ nhất ghép được với đúng một số ở hộp thứ hai để có tổng cần tìm.}
+\loigiai{Với mỗi số ở hộp thứ nhất, số ở hộp thứ hai bằng tổng cần tìm trừ đi số đó, nên có ${{a}}$ cặp.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5)
+Chọn ngẫu nhiên một món ăn trong ${{a+1}}$ món và một đồ uống trong bốn loại. Có đúng một món ăn cay và đúng một loại đồ uống có ga. Có bao nhiêu cặp gồm món không cay và đồ uống không ga?
+\shortans{{{3*a}}}
+\saithuong{{{4*a}}}{Phải loại cả đồ uống có ga trong mỗi nhóm cặp.}
+\loigiai{Mỗi món trong ${{a}}$ món không cay ghép được với ba loại đồ uống không ga. Vậy có ${{3*a}}$ cặp.}
+\end{exfb}
+
+\mannho{Tính xác suất từ các cặp}
+\begin{ex}
+\muc{2}
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Tính xác suất để số chấm của xúc xắc đỏ nhiều hơn số chấm của xúc xắc xanh đúng ba chấm.
+\choice{\True $\frac{1}{12}$}{$\frac{1}{6}$ \sai{Chỉ tính các cặp mà xúc xắc đỏ có nhiều chấm hơn.}}{$\frac{1}{36}$ \sai{Hãy thử các số chấm của xúc xắc xanh từ một đến ba.}}
+\loigiai{Các cặp (đỏ; xanh) thuận lợi là $(4;1)$, $(5;2)$ và $(6;3)$ trong $36$ cặp đồng khả năng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Chọn ngẫu nhiên một trong hai túi giấy và một trong năm nhãn quà, mọi cặp đồng khả năng. Có một túi trắng và ${{a}}$ nhãn trắng. Tính xác suất cả túi và nhãn đều trắng.
+\shortans{{{a/10}}}
+\saithuong{{{a/5}}}{Mẫu số phải tính số cặp túi và nhãn, kể cả các cặp dùng túi màu khác.}
+\loigiai{Túi trắng ghép được với ${{a}}$ nhãn trắng, cho ${{a}}$ cặp thuận lợi trong $10$ cặp.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Chọn ngẫu nhiên một trong hai cốc và một trong bốn nắp, mọi cặp đồng khả năng. Có một cốc đỏ, một cốc xanh, một nắp đỏ và ba nắp xanh. Nối biến cố với xác suất.
+\pair{Cốc và nắp đều đỏ.}{$\frac{1}{8}$}
+\pair{Cốc và nắp đều xanh.}{$\frac{3}{8}$}
+\loigiai{Có một cặp cùng đỏ và ba cặp cùng xanh trong tám cặp đồng khả năng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Chọn ngẫu nhiên một trong hai máy in và một trong năm khung giờ, mọi cặp đồng khả năng. Có ${{a}}$ khung giờ buổi sáng. Xác suất chọn được cặp có giờ buổi sáng là \dien{$\frac{{{a}}}{5}$}.
+\thenhieu{$\frac{{{a}}}{10}$}{$\frac{{{5-a}}}{5}$}
+\loigiai{Mỗi khung giờ sáng ghép được với cả hai máy, nên xác suất bằng $\frac{{{2*a}}}{10}=\frac{{{a}}}{5}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,4)
+Chọn ngẫu nhiên một phong bì và một tấm thiệp từ bốn phong bì và năm tấm thiệp, mọi cặp đồng khả năng. Có một phong bì vàng và ${{a}}$ tấm thiệp vàng. Tính xác suất cặp chọn được không gồm hai món cùng màu vàng.
+\shortans{{{(20-a)/20}}}
+\saithuong{{{a/20}}}{Phân số này tính các cặp gồm hai món cùng màu vàng, là các cặp cần loại.}
+\loigiai{Có $20$ cặp. Bỏ ${{a}}$ cặp cùng màu vàng còn ${{20-a}}$ cặp thuận lợi.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4)
+Chọn ngẫu nhiên một trong ba loại tem và một trong ${{a}}$ loại bưu thiếp, mọi cặp đồng khả năng. Chỉ một loại tem in hoa. Chạm vào dòng sai khi tính xác suất chọn được tem in hoa.
+\dong{Có ${{3*a}}$ cặp tem và bưu thiếp có thể chọn.}
+\dongsai{Chỉ có một cặp thuận lợi vì chỉ có một loại tem in hoa.}{Loại tem in hoa ghép được với mỗi loại bưu thiếp.}
+\dong{Mẫu số khi tính xác suất là số cặp tem và bưu thiếp.}
+\loigiai{Có ${{a}}$ cặp thuận lợi trong ${{3*a}}$ cặp, nên xác suất bằng $\frac{1}{3}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,3)
+Chọn ngẫu nhiên một trong bốn ô tô mô hình và một trong năm toa tàu mô hình, mọi cặp đồng khả năng. Có ${{a}}$ ô tô đỏ và đúng một toa tàu xanh. Tính xác suất chọn được ô tô đỏ đi cùng toa tàu xanh.
+\shortans{{{a/20}}}
+\saithuong{{{a/4}}}{Cần tính cả điều kiện chọn đúng toa tàu xanh.}
+\loigiai{Có ${{a}}$ cặp thuận lợi vì mỗi ô tô đỏ ghép với một toa xanh. Mẫu số là $4\cdot5=20$.}
+\end{exfb}
+
+\end{tram}

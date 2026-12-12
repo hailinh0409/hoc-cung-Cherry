@@ -1,0 +1,1814 @@
+% =====================================================================
+% Toán 9 · Chương X. Một số hình khối trong thực tiễn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b32 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình cầu}
+
+\begin{tram}{Mô tả hình cầu và mặt cắt}
+\muctieu{Nhận ra tâm, bán kính, hình dạng mặt cắt và các đồ vật có dạng hình cầu.}
+\yccd{Mô tả được các yếu tố của hình cầu và nhận biết được mặt cắt khi một mặt phẳng cắt qua phần trong hình cầu.}
+\kinang{k9-b32:1}
+
+\mannho{Tâm, bán kính}
+
+\begin{ex}
+\muc{1}
+Trong hình, điểm nào là tâm của hình cầu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\choice{\True $O$}{$A$ \sai{Điểm này nằm trên mặt cầu.}}
+\loigiai{$O$ nằm ở chính giữa hình cầu.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối điểm và đoạn thẳng trong hình với tên tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(1.35,0){B}
+\tkzDrawCircle(I,B)
+\draw (B) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (B) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](I,B)
+\tkzDrawPoints(I,B)
+\tkzLabelPoints[below left](I)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\pair{$I$}{Tâm}
+\pair{$IB$}{Bán kính}
+\loigiai{Đoạn $IB$ nối tâm $I$ với một điểm trên mặt cầu.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(2, 3)
+Hình cầu tâm $K$ có đường kính $MN$ dài ${{2*r}}\,\text{cm}$. Điền độ dài $KN$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){K}
+\tkzDefPoint(1.35,0){N}
+\tkzDefPoint(-1.35,0){M}
+\tkzDrawCircle(K,N)
+\draw (N) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (N) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](M,N)
+\tkzDrawPoints(K,N,M)
+\tkzLabelPoints[below left](K)
+\tkzLabelPoints[right](N)
+\tkzLabelPoints[left](M)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\loigiai{$KN$ là bán kính, bằng ${{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(4, 5)
+Hình cầu tâm $I$ có bán kính ${{r}}\,\text{cm}$. Điền độ dài đoạn $CD$ đi qua tâm như hình. \dien{${{2*r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(1.35,0){D}
+\tkzDefPoint(-1.35,0){C}
+\tkzDrawCircle(I,D)
+\draw (D) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (D) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](C,D)
+\tkzDrawPoints(I,D,C)
+\tkzLabelPoints[below left](I)
+\tkzLabelPoints[right](D)
+\tkzLabelPoints[left](C)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}{${{r/2}}\,\text{cm}$}
+\loigiai{$CD$ là đường kính nên dài gấp đôi bán kính.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(3, 4)
+Hình cầu tâm $O$ có $AB={{2*r}}$ và $OB={{r}}$. Đoạn nào là đường kính?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\choice{\True $AB$}{$OB$ \sai{Đoạn này chỉ nối tâm với một điểm trên mặt cầu.}}
+\loigiai{$AB$ đi qua tâm và có hai đầu trên mặt cầu.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(6, 7)
+Hình cầu tâm $H$ có đường kính $PQ$ dài ${{2*r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(1.35,0){Q}
+\tkzDefPoint(-1.35,0){P}
+\tkzDrawCircle(H,Q)
+\draw (Q) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (Q) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](P,Q)
+\tkzDrawPoints(H,Q,P)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[right](Q)
+\tkzLabelPoints[left](P)
+\end{tikzpicture}
+\dong{$PQ={{2*r}}$ là độ dài đường kính.}
+\dongsai{$HP={{2*r}}$ là độ dài bán kính.}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\dong{$HP=HQ$ vì hai đoạn cùng là bán kính.}
+\loigiai{$HP=HQ={{r}}$ vì mỗi bán kính dài bằng nửa đường kính.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Hình cầu tâm $O$ có $OB$ dài $8\,\text{cm}$ như hình. Điền độ dài $AB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){B}
+\tkzDefPoint(-1.35,0){A}
+\tkzDrawCircle(O,B)
+\draw (B) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (B) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](A,B)
+\tkzDrawPoints(O,B,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[left](A)
+\end{tikzpicture}
+\shortans{16}
+\saithuong{8}{Đường kính đi qua tâm và dài gấp đôi bán kính.}
+\loigiai{$AB=2OB=16$ (xentimét).}
+\end{exfb}
+
+\mannho{Mặt cắt là hình gì}
+
+\begin{ex}
+\muc{2}
+Phần tô màu là mặt cắt của hình cầu. Mặt cắt có dạng gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(0,0.87){I}
+\tkzDefPoint(1.16,0.87){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (I) ellipse [x radius=1.16,y radius=.24];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.16,y radius=.24];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.16,y radius=.24];
+\tkzDrawSegment[dashed](O,I)
+\tkzDrawSegment[dashed](I,B)
+\tkzDrawPoints(O,I,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\choice{\True Hình tròn}{Đường tròn \sai{Mặt cắt gồm cả phần ở trong đường biên.}}{Hình elip \sai{Nét vẽ dẹt biểu diễn góc nhìn nghiêng của mặt cắt.}}
+\loigiai{Mặt phẳng cắt qua phần trong hình cầu cho một hình tròn.}
+\end{ex}
+
+\begin{exld}
+\muc{2}
+Xét các mặt phẳng cắt qua phần trong hình cầu.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (O) ellipse [x radius=1.45,y radius=.30];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.45,y radius=.30];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.45,y radius=.30];
+\tkzDrawSegment[dashed](O,B)
+\tkzDrawPoints(O,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\luon{Mặt cắt có dạng hình tròn.}
+\cokhi{Tâm hình cầu thuộc mặt cắt.}
+\khong{Mặt cắt có dạng hình vuông.}
+\loigiai{Mặt cắt là hình tròn. Bán kính mặt cắt bằng bán kính hình cầu khi và chỉ khi mặt phẳng đi qua tâm.}
+\end{exld}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(3, 4)
+Một mặt phẳng cắt qua phần trong hình cầu bán kính ${{r}}\,\text{cm}$. Nối từng phần của mặt cắt với tên gọi.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(0,0.87){I}
+\tkzDefPoint(1.16,0.87){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (I) ellipse [x radius=1.16,y radius=.24];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.16,y radius=.24];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.16,y radius=.24];
+\tkzDrawSegment[dashed](O,I)
+\tkzDrawSegment[dashed](I,B)
+\tkzDrawPoints(O,I,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\pair{Cả miền tô màu}{Hình tròn}
+\pair{Đường biên của miền tô màu}{Đường tròn}
+\loigiai{Đường tròn là đường biên của hình tròn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(4, 5)
+Một mặt phẳng đi qua tâm hình cầu bán kính ${{r}}\,\text{cm}$. Điền đường kính mặt cắt theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (O) ellipse [x radius=1.45,y radius=.30];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.45,y radius=.30];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.45,y radius=.30];
+\tkzDrawSegment[dashed](O,B)
+\tkzDrawPoints(O,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Mặt cắt qua tâm có đường kính gấp đôi bán kính hình cầu.}
+\loigiai{Mặt cắt qua tâm có đường kính ${{2*r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(5, 6)
+Mặt phẳng cắt hình cầu bán kính ${{r}}\,\text{cm}$ và không đi qua tâm. So với bán kính hình cầu, bán kính mặt cắt thế nào? \dien{Nhỏ hơn}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(0,0.87){I}
+\tkzDefPoint(1.16,0.87){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (I) ellipse [x radius=1.16,y radius=.24];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.16,y radius=.24];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.16,y radius=.24];
+\tkzDrawSegment[dashed](O,I)
+\tkzDrawSegment[dashed](I,B)
+\tkzDrawPoints(O,I,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\thenhieu{Bằng nhau}{Lớn hơn}
+\loigiai{Mặt cắt lớn nhất là mặt cắt qua tâm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(6, 7)
+Hình cầu có bán kính ${{r}}\,\text{cm}$. Khi cắt qua tâm, bán kính mặt cắt là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (O) ellipse [x radius=1.45,y radius=.30];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.45,y radius=.30];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.45,y radius=.30];
+\tkzDrawSegment[dashed](O,B)
+\tkzDrawPoints(O,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\choice{\True ${{r}}\,\text{cm}$}{${{2*r}}\,\text{cm}$ \sai{Đây là đường kính của mặt cắt.}}
+\loigiai{Mặt cắt qua tâm có bán kính bằng bán kính hình cầu.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Một mặt phẳng cắt qua phần trong hình cầu và không đi qua tâm. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(0,0.87){I}
+\tkzDefPoint(1.16,0.87){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (I) ellipse [x radius=1.16,y radius=.24];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.16,y radius=.24];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.16,y radius=.24];
+\tkzDrawSegment[dashed](O,I)
+\tkzDrawSegment[dashed](I,B)
+\tkzDrawPoints(O,I,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[above left](I)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\dong{Mặt cắt có dạng hình tròn.}
+\dongsai{Tâm hình cầu nằm trên mặt cắt.}{Tâm hình cầu ở ngoài mặt phẳng cắt.}
+\dong{Đường biên của mặt cắt là đường tròn.}
+\loigiai{Tâm mặt cắt là hình chiếu của tâm hình cầu lên mặt phẳng cắt.}
+\end{exloi}
+
+\mannho{Đồ vật}
+
+\begin{expl}
+\muc{2}
+Xếp các đồ vật theo dạng hình khối.
+\nhom{Dạng hình cầu}{Quả bóng bàn}
+\nhom{Dạng khác}{Thân lon nước}{Nón lá}
+\loigiai{Quả bóng bàn có dạng hình cầu, thân lon có dạng hình trụ, nón lá có dạng hình nón.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Bỏ qua nắp và đáy lõm, thân lon nước có dạng hình khối nào?
+\choice{\True Hình trụ}{Hình cầu \sai{Thân lon có hai đáy tròn song song.}}{Hình nón \sai{Thân lon không thu nhỏ về một đỉnh.}}
+\loigiai{Thân lon nước có dạng hình trụ.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(2, 3)
+Quả bóng nhựa tròn có đường kính ${{2*r}}\,\text{cm}$. Nối mỗi đồ vật với dạng hình khối của nó.
+\pair{Quả bóng nhựa tròn}{Hình cầu}
+\pair{Nón giấy sinh nhật}{Hình nón}
+\pair{Thân ống đựng bóng}{Hình trụ}
+\loigiai{Quả bóng tròn đều, nón giấy thu về một đỉnh, còn thân ống có hai đáy tròn bằng nhau.}
+\end{exmatch}
+
+\begin{expl}
+\muc{2}
+%@ r = chon(1, 2)
+Xếp các đồ vật theo dạng hình khối.
+\nhom{Dạng hình cầu}{Viên bi thủy tinh tròn, đường kính ${{2*r}}\,\text{cm}$}
+\nhom{Dạng khác}{Khúc gỗ trụ, đường kính ${{2*r}}\,\text{cm}$}{Viên xúc xắc hình lập phương}
+\loigiai{Dù cùng đường kính, viên bi tròn đều còn khúc gỗ có hai đáy phẳng.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(2, 3)
+Một viên bi tròn đường kính ${{2*r}}\,\text{cm}$ và một ống tròn dài đường kính ${{2*r}}\,\text{cm}$. Điền vật có dạng hình cầu. \dien{Viên bi}
+\thenhieu{Ống tròn}{Cả hai vật}
+\loigiai{Viên bi tròn đều theo mọi hướng.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(4, 5)
+Một quả bóng cao su tròn bán kính ${{r}}\,\text{cm}$ bị cắt làm hai phần bằng nhau qua tâm. Mỗi phần có dạng gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.45,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDrawCircle(O,A)
+\path[fill=teal!12] (O) ellipse [x radius=1.45,y radius=.30];
+\draw[teal!65!black] (B) arc[start angle=0,end angle=-180,x radius=1.45,y radius=.30];
+\draw[dashed,teal!65!black] (B) arc[start angle=0,end angle=180,x radius=1.45,y radius=.30];
+\tkzDrawSegment[dashed](O,B)
+\tkzDrawPoints(O,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\choice{\True Nửa hình cầu}{Hình tròn \sai{Hình tròn chỉ mô tả mặt cắt phẳng.}}{Hình nón \sai{Mỗi phần có mặt cong của quả bóng và một mặt phẳng.}}
+\loigiai{Hai phần là hai nửa hình cầu.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(4, 5)
+Thân một chiếc phễu có miệng tròn đường kính ${{2*r}}\,\text{cm}$ và thu dần về đỉnh. Bỏ qua cuống phễu. Điền dạng hình khối của thân phễu. \dien{Hình nón}
+\thenhieu{Hình cầu}{Hình trụ}
+\loigiai{Thân phễu có một đáy tròn và thu dần về đỉnh.}
+\end{exdien}
+\end{tram}
+
+\begin{tram}{Tính diện tích mặt cầu}
+\muctieu{Chọn công thức và tính diện tích mặt cầu theo bán kính.}
+\yccd{Tính được diện tích mặt cầu và phân biệt bán kính với đường kính khi thay số.}
+\kinang{k9-b32:2}
+
+\mannho{Công thức}
+
+\begin{exdien}
+\muc{1}
+Gọi $R$ là bán kính hình cầu. Điền biểu thức tính diện tích mặt cầu. \dien{$S=4\pi R^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\thenhieu{$S=\pi R^2$}{$S=4\pi R^3$}
+\loigiai{Diện tích mặt cầu bằng bốn lần diện tích hình tròn bán kính $R$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đại lượng của hình cầu bán kính $R$ với đơn vị khi $R$ đo theo xentimét.
+\pair{Bán kính}{$\text{cm}$}
+\pair{Diện tích mặt cầu}{$\text{cm}^2$}
+\pair{Thể tích hình cầu}{$\text{cm}^3$}
+\loigiai{Đơn vị tương ứng là xentimét, xentimét vuông và xentimét khối.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(2, 3)
+Mặt cầu bán kính ${{r}}\,\text{cm}$. Chọn phép tính diện tích mặt cầu.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\choice{\True $S=4\pi {{r}}^2$}{$S=2\pi {{r}}^2$ \sai{Công thức tính diện tích mặt cầu có thừa số $4$.}}{$S=4\pi {{r}}^3$ \sai{Công thức diện tích dùng bình phương bán kính.}}
+\loigiai{Thay bán kính vào $S=4\pi R^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(6, 7)
+Mặt cầu đường kính ${{2*r}}\,\text{cm}$. Điền số cần thay vào $R$ trong $S=4\pi R^2$. \dien{{{r}}}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\thenhieu{{{2*r}}}{{{4*r}}}
+\loigiai{Hãy lấy một nửa đường kính để tìm bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3, 4)
+Mặt cầu bán kính ${{r}}\,\text{cm}$. Điền giá trị của $R^2$ để dùng trong $S=4\pi R^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{{{r*r}}}
+\saithuong{{{2*r}}}{Bình phương bán kính là lấy bán kính nhân với chính nó.}
+\loigiai{Diện tích mặt cầu là $4\pi\cdot {{r}}^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(25, 36)
+Một mặt cầu có $R^2={{k}}$ với $R$ đo theo xentimét. Chọn diện tích mặt cầu.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\choice{\True ${{4*k}}\pi\,\text{cm}^2$}{${{k}}\pi\,\text{cm}^2$ \sai{Công thức tính diện tích mặt cầu có thừa số $4$.}}{${{4*k}}\pi\,\text{cm}^3$ \sai{Diện tích dùng đơn vị xentimét vuông.}}
+\loigiai{Hệ số của $\pi$ là ${{4*k}}$ vì $4R^2=4\cdot {{k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Diện tích mặt cầu gấp mấy lần diện tích hình tròn có cùng bán kính? \dien{$4$}
+\thenhieu{$2$}{$8$}
+\loigiai{Chia $4\pi R^2$ cho $\pi R^2$ được $4$.}
+\end{exdien}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{2}
+Mặt cầu bán kính $3\,\text{cm}$. Diện tích là $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{36}
+\saithuong{9}{Công thức tính diện tích mặt cầu có thừa số $4$.}
+\loigiai{$S=4\pi\cdot 3^2=36\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(1, 2)
+Mặt cầu bán kính ${{r}}\,\text{cm}$. Điền diện tích. \dien{${{4*r*r}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\thenhieu{${{r*r}}\pi\,\text{cm}^2$}{${{4*r*r}}\pi\,\text{cm}^3$}
+\loigiai{$S=4\pi\cdot {{r}}^2={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(4, 5)
+Mặt cầu bán kính ${{r}}\,\text{cm}$. Diện tích là $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{{{4*r*r}}}
+\saithuong{{{r*r}}}{Công thức tính diện tích mặt cầu có thừa số $4$.}
+\loigiai{$S=4\pi\cdot {{r}}^2={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(6, 7)
+Mặt cầu bán kính ${{r}}\,\text{cm}$. Chọn diện tích.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\choice{\True ${{4*r*r}}\pi\,\text{cm}^2$}{${{r*r}}\pi\,\text{cm}^2$ \sai{Công thức tính diện tích mặt cầu có thừa số $4$.}}{${{4*r*r}}\pi\,\text{cm}^3$ \sai{Diện tích đo theo xentimét vuông.}}
+\loigiai{$S=4\pi\cdot {{r}}^2={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(2, 3)
+Nối bán kính mỗi mặt cầu với diện tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\pair{${{r}}\,\text{cm}$}{${{4*r*r}}\pi\,\text{cm}^2$}
+\pair{${{r+1}}\,\text{cm}$}{${{4*(r+1)^2}}\pi\,\text{cm}^2$}
+\loigiai{Với mỗi bán kính, lấy bình phương rồi nhân với $4\pi$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(24, 32)
+Diện tích mặt cầu được ghi là ${{k}}\pi\,\text{cm}^2$. Chọn cách đọc đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\choice{\True ${{k}}\pi$ xentimét vuông}{${{k}}\pi$ xentimét khối \sai{Xentimét khối là đơn vị thể tích.}}
+\loigiai{Số mũ $2$ trên kí hiệu đơn vị được đọc là vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Mặt cầu bán kính $10\,\text{cm}$. Diện tích là $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{400}
+\saithuong{100}{Công thức tính diện tích mặt cầu có thừa số $4$.}
+\loigiai{$S=4\pi\cdot 10^2=400\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Một mặt cầu có đường kính $4\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\dong{$d=4$.}
+\dongsai{$R=4$.}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\dong{$S=4\pi R^2$.}
+\loigiai{Tính theo bán kính $2\,\text{cm}$ thì $S=16\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3, 4)
+Một mặt cầu có đường kính ${{2*r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\dong{$d={{2*r}}$.}
+\dongsai{$R={{2*r}}$.}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\dong{$S=4\pi R^2$.}
+\loigiai{Tính theo bán kính ${{r}}\,\text{cm}$ thì $S={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(5, 6)
+Mặt cầu có đường kính ${{2*r}}\,\text{cm}$. Bạn An định thay đường kính vào $S=4\pi R^2$. Kéo biểu thức đúng. \dien{$S=4\pi {{r}}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\thenhieu{$S=4\pi {{2*r}}^2$}{$S=4\pi {{r/2}}^2$}
+\loigiai{Hãy lấy một nửa đường kính để tìm bán kính.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(2, 3)
+Một mặt cầu có bán kính ${{r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\dong{$R={{r}}$.}
+\dongsai{$S=4\pi R^3$.}{Diện tích mặt cầu dùng bình phương bán kính.}
+\dong{$S$ được đo theo xentimét vuông.}
+\loigiai{Tính theo bán kính ${{r}}\,\text{cm}$ thì $S={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(4, 5)
+Một mặt cầu có bán kính ${{r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\dong{$R={{r}}$.}
+\dongsai{$S=2\pi R^2$.}{Công thức tính diện tích mặt cầu có thừa số $4$.}
+\dong{$S$ được đo theo xentimét vuông.}
+\loigiai{Tính theo bán kính ${{r}}\,\text{cm}$ thì $S={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(6, 7)
+Một mặt cầu có bán kính ${{r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\dong{$R={{r}}$.}
+\dongsai{$S={{4*r*r}}\pi\,\text{cm}^3$.}{Xentimét khối là đơn vị thể tích.}
+\dong{$S=4\pi R^2$.}
+\loigiai{Tính theo bán kính ${{r}}\,\text{cm}$ thì $S={{4*r*r}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Bạn An tính theo đường kính và được $256\pi\,\text{cm}^2$. Mặt cầu có đường kính $8\,\text{cm}$. Diện tích đúng là $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{64}
+\saithuong{256}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\loigiai{$R=4,\quad S=4\pi\cdot 4^2=64\pi\,\text{cm}^2$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Tính thể tích hình cầu}
+\muctieu{Chọn công thức và tính thể tích hình cầu theo bán kính hoặc đường kính.}
+\yccd{Tính được thể tích hình cầu và dùng đúng đơn vị thể tích.}
+\kinang{k9-b32:3}
+
+\mannho{Công thức}
+
+\begin{exdien}
+\muc{1}
+Gọi $R$ là bán kính hình cầu. Điền biểu thức tính thể tích. \dien{$V=\frac{4}{3}\pi R^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\thenhieu{$V=4\pi R^3$}{$V=\frac{4}{3}\pi R^2$}
+\loigiai{Thể tích hình cầu dùng lập phương bán kính và có hệ số $\frac{4}{3}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Gọi $R$ là bán kính hình cầu. Trong công thức thể tích, số mũ của $R$ là bao nhiêu?
+\choice{\True $3$}{$2$ \sai{Số mũ này dùng trong công thức diện tích mặt cầu.}}
+\loigiai{Thể tích hình cầu dùng lập phương bán kính.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(2, 3)
+Hình cầu bán kính ${{r}}\,\text{cm}$. Điền công thức đã thay bán kính. \dien{$V=\frac{4}{3}\pi {{r}}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\thenhieu{$V=\frac{4}{3}\pi {{r}}^2$}{$V=4\pi {{r}}^3$}
+\loigiai{Thay $R={{r}}$ vào $V=\frac{4}{3}\pi R^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3, 4)
+Bán kính hình cầu là ${{r}}\,\text{cm}$. Điền giá trị của $R^3$ trong $V=\frac{4}{3}\pi R^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{{{r^3}}}
+\saithuong{{{r^2}}}{Hãy nhân thêm một thừa số bán kính.}
+\loigiai{Lập phương bán kính cho $R^3={{r^3}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(4, 5)
+Thể tích hình cầu bán kính ${{r}}\,\text{cm}$ được ghi với đơn vị nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\choice{\True $\text{cm}^3$}{$\text{cm}^2$ \sai{Đơn vị này dùng để đo diện tích.}}
+\loigiai{Thể tích được đo bằng xentimét khối.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(5, 6)
+Hình cầu có bán kính ${{r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\dong{$R={{r}}$.}
+\dongsai{$V=4\pi R^3$.}{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}
+\dong{$V$ được đo theo xentimét khối.}
+\loigiai{$V=\frac{4}{3}\pi R^3$ là công thức tính thể tích hình cầu.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hai hình cầu có bán kính lần lượt là $R$ và $2R$. Thể tích hình cầu lớn gấp mấy lần thể tích hình cầu nhỏ?
+\choice{\True $8$}{$2$ \sai{Thể tích phụ thuộc vào lập phương bán kính.}}{$4$ \sai{Bình phương tỉ số bán kính cho tỉ số diện tích mặt cầu.}}
+\loigiai{$(2R)^3=8R^3$.}
+\end{ex}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{2}
+Hình cầu có bán kính $3\,\text{cm}$. Thể tích là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{36}
+\saithuong{108}{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}
+\loigiai{$V=\frac{4}{3}\pi\cdot 3^3=36\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(1, 2)
+Hình cầu có bán kính ${{r}}\,\text{cm}$. Điền thể tích. \dien{${{ps(4*r^3,3)}}\pi\,\text{cm}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\thenhieu{${{4*r^3}}\pi\,\text{cm}^3$}{${{ps(4*r*r,3)}}\pi\,\text{cm}^3$}
+\loigiai{$V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(3, 6)
+Hình cầu có bán kính ${{r}}\,\text{cm}$. Thể tích là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{{{ps(4*r^3,3)}}}
+\saithuong{{{4*r^3}}}{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}
+\loigiai{$V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(15, 30)
+Thể tích hình cầu có dạng $V=\frac{4}{3}\pi R^3$. Biết $R^3={{k}}$. Chọn hệ số của $\pi$.
+\choice{\True ${{4*k/3}}$}{${{4*k}}$ \sai{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}}{${{k/3}}$ \sai{Hãy nhân với 4 sau khi chia cho 3.}}
+\loigiai{$\frac{4}{3}\cdot {{k}}={{4*k/3}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ r = chon(3, 4)
+Nối bán kính mỗi hình cầu với phép tính thể tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\pair{${{r}}\,\text{cm}$}{$V=\frac{4}{3}\pi {{r}}^3$}
+\pair{${{r+1}}\,\text{cm}$}{$V=\frac{4}{3}\pi {{r+1}}^3$}
+\loigiai{Thay từng bán kính vào $V=\frac{4}{3}\pi R^3$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Xét hình cầu bán kính $2\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\dong{$2^3=8$.}
+\dongsai{$V=4\pi\cdot 8$.}{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}
+\dong{$V$ đo theo xentimét khối.}
+\loigiai{$V=\frac{4}{3}\pi\cdot 2^3=\frac{32}{3}\pi\,\text{cm}^3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(6, 12)
+Hình cầu có $R^3={{k}}$, trong đó $R$ đo theo xentimét. Thể tích là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O,A)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\end{tikzpicture}
+\shortans{{{ps(4*k,3)}}}
+\saithuong{{{4*k}}}{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}
+\loigiai{$V=\frac{4}{3}\cdot {{k}}\pi={{ps(4*k,3)}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\mannho{Từ đường kính}
+
+\begin{exfb}
+\muc{2}
+Hình cầu có đường kính $6\,\text{cm}$. Thể tích là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{36}
+\saithuong{288}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\loigiai{Bán kính là $3\,\text{cm}$. $V=\frac{4}{3}\pi\cdot 3^3=36\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(2, 3)
+Hình cầu có đường kính ${{2*r}}\,\text{cm}$. Điền bán kính trước khi tính thể tích. \dien{${{r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\thenhieu{${{2*r}}\,\text{cm}$}{${{4*r}}\,\text{cm}$}
+\loigiai{Hãy lấy một nửa đường kính để tìm bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(1, 2)
+Hình cầu có đường kính ${{2*r}}\,\text{cm}$. Thể tích là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{{{ps(4*r^3,3)}}}
+\saithuong{{{ps(32*r^3,3)}}}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\loigiai{Bán kính là ${{r}}\,\text{cm}$. $V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(4, 5)
+Hình cầu có đường kính ${{2*r}}\,\text{cm}$. Chọn phép tính thể tích.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\choice{\True $V=\frac{4}{3}\pi {{r}}^3$}{$V=\frac{4}{3}\pi {{2*r}}^3$ \sai{Hãy lấy một nửa đường kính để tìm bán kính.}}{$V=\frac{4}{3}\pi {{r}}^2$ \sai{Công thức thể tích dùng lập phương bán kính.}}
+\loigiai{Bán kính là ${{r}}\,\text{cm}$. Thay vào $V=\frac{4}{3}\pi R^3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(2, 3)
+Hình cầu có đường kính ${{2*r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\dong{$R={{r}}$.}
+\dongsai{$V=4\pi {{r}}^3$.}{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}
+\dong{$V$ đo theo xentimét khối.}
+\loigiai{$V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối đường kính với biểu thức tính thể tích của từng hình cầu.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\pair{$8\,\text{cm}$}{$V=\frac{4}{3}\pi 4^3$}
+\pair{$10\,\text{cm}$}{$V=\frac{4}{3}\pi 5^3$}
+\loigiai{Lấy một nửa đường kính rồi thay vào công thức thể tích.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(3, 6)
+Hình cầu có đường kính ${{2*r}}\,\text{cm}$. Thể tích là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.35,0){A}
+\tkzDefPoint(-1.35,0){B}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.35,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.35,y radius=.30];
+\tkzDrawSegment[dashed](B,A)
+\tkzDrawPoints(O,A,B)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\shortans{{{ps(4*r^3,3)}}}
+\saithuong{{{ps(32*r^3,3)}}}{Hãy lấy một nửa đường kính để tìm bán kính.}
+\loigiai{Bán kính là ${{r}}\,\text{cm}$. $V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với hình cầu}
+\muctieu{Tính diện tích, thể tích và dung tích trong các tình huống có dạng hình cầu.}
+\yccd{Vận dụng công thức diện tích mặt cầu và thể tích hình cầu để giải bài toán thực tiễn.}
+\kinang{k9-b32:4}
+
+\mannho{Quả bóng}
+
+\begin{exfb}
+\muc{1}
+Một quả bóng da dạng hình cầu có bán kính $10\,\text{cm}$. Diện tích lớp bọc sát mặt bóng là $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\shortans{400}
+\saithuong{100}{Lớp bọc phủ cả mặt cầu. Công thức tính diện tích mặt cầu có thừa số $4$.}
+\loigiai{$S=4\pi\cdot 10^2=400\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(2, 3)
+Một quả bóng nhựa dạng hình cầu có bán kính ${{r}}\,\text{cm}$. Điền diện tích lớp sơn phủ kín mặt bóng. \dien{${{4*r^2}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\thenhieu{${{r^2}}\pi\,\text{cm}^2$}{${{4*r^2}}\pi\,\text{cm}^3$}
+\loigiai{$S=4\pi\cdot {{r}}^2={{4*r^2}}\pi\,\text{cm}^2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ r = chon(4, 5)
+Một quả bóng cao su dạng hình cầu có bán kính ${{r}}\,\text{cm}$. Chọn diện tích mặt ngoài của quả bóng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\choice{\True ${{4*r^2}}\pi\,\text{cm}^2$}{${{r^2}}\pi\,\text{cm}^2$ \sai{Công thức tính diện tích mặt cầu có thừa số $4$.}}{${{4*r^2}}\pi\,\text{cm}^3$ \sai{Diện tích dùng đơn vị xentimét vuông.}}
+\loigiai{$S=4\pi\cdot {{r}}^2={{4*r^2}}\pi\,\text{cm}^2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(6, 7)
+Một quả bóng xốp dạng hình cầu bán kính ${{r}}\,\text{cm}$. Diện tích cần sơn kín quả bóng là $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\shortans{{{4*r^2}}}
+\saithuong{{{2*r^2}}}{Công thức tính diện tích mặt cầu có thừa số $4$.}
+\loigiai{$S={{4*r^2}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ r = chon(2, 3)
+Nối bán kính mỗi quả bóng tròn với diện tích bề mặt của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\pair{${{r}}\,\text{cm}$}{${{4*r^2}}\pi\,\text{cm}^2$}
+\pair{${{r+1}}\,\text{cm}$}{${{4*(r+1)^2}}\pi\,\text{cm}^2$}
+\loigiai{Diện tích bề mặt của mỗi quả bóng bằng $4\pi R^2$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Phủ vải sát mặt quả bóng dạng hình cầu bán kính $12\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\dong{$R=12$.}
+\dongsai{$S=\pi\cdot 12^2$.}{Công thức tính diện tích mặt cầu có thừa số $4$.}
+\dong{$S$ đo theo xentimét vuông.}
+\loigiai{$S=4\pi\cdot 12^2=576\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(50, 98)
+Một quả bóng tập có diện tích mặt ngoài ${{k}}\pi\,\text{cm}^2$. Phủ kín đúng nửa mặt ngoài quả bóng. Phần phủ có diện tích $\square\pi\,\text{cm}^2$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.25,0){A}
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=1.25,y radius=.30];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[below left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\shortans{{{k/2}}}
+\saithuong{{{k}}}{Chỉ phủ một nửa mặt ngoài.}
+\loigiai{Lấy diện tích mặt ngoài chia cho $2$.}
+\end{exfb}
+
+\mannho{Viên bi trong cốc}
+
+\begin{ex}
+\muc{2}
+Viên bi chìm hoàn toàn trong cốc nước và nước không tràn. Thể tích viên bi là $4\pi\,\text{cm}^3$. Thể tích phần nước dâng thêm là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\choice{\True $4\pi\,\text{cm}^3$}{$2\pi\,\text{cm}^3$ \sai{Cả viên bi chìm trong nước.}}{$4\pi\,\text{cm}^2$ \sai{Thể tích đo bằng xentimét khối.}}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Viên bi chìm hoàn toàn trong cốc nước và nước không tràn. Thể tích phần nước dâng thêm bằng đại lượng nào? \dien{Thể tích cả viên bi}
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\thenhieu{Thể tích nửa viên bi}{Diện tích mặt ngoài viên bi}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(1, 2)
+Thả một viên bi dạng hình cầu bán kính ${{r}}\,\text{cm}$ vào cốc nước. Viên bi chìm hoàn toàn, nước không tràn. Chọn thể tích phần nước dâng thêm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\choice{\True ${{ps(4*r^3,3)}}\pi\,\text{cm}^3$}{${{ps(2*r^3,3)}}\pi\,\text{cm}^3$ \sai{Toàn bộ viên bi ở dưới mặt nước.}}{${{4*r^3}}\pi\,\text{cm}^3$ \sai{Hãy chia cho $3$ trong công thức tính thể tích hình cầu.}}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi. $V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ v = chon(5, 6)
+Thả lần lượt hai viên bi vào hai cốc nước. Các viên bi đều chìm hoàn toàn và nước không tràn. Nối thể tích mỗi viên bi với thể tích phần nước dâng tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\pair{${{v}}\pi\,\text{cm}^3$}{${{v}}\pi$ xentimét khối}
+\pair{${{2*v}}\pi\,\text{cm}^3$}{${{2*v}}\pi$ xentimét khối}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(3, 4)
+Thả một viên bi dạng hình cầu bán kính ${{r}}\,\text{cm}$ vào cốc nước. Viên bi chìm hoàn toàn, nước không tràn. Thể tích phần nước dâng thêm là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\shortans{{{ps(4*r^3,3)}}}
+\saithuong{{{ps(2*r^3,3)}}}{Cả viên bi chìm trong nước.}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi. $V=\frac{4}{3}\pi\cdot {{r}}^3={{ps(4*r^3,3)}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ v = chon(14, 16)
+Viên bi chìm hoàn toàn trong cốc nước và nước không tràn. Thể tích viên bi là ${{v}}\pi\,\text{cm}^3$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\dong{Viên bi chìm hoàn toàn.}
+\dongsai{Thể tích phần nước dâng thêm là ${{v/2}}\pi\,\text{cm}^3$.}{Phần nước dâng thêm ứng với cả viên bi.}
+\dong{Thể tích cần tìm đo theo xentimét khối.}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ v = chon(18, 20)
+Viên bi chìm hoàn toàn trong cốc nước và nước không tràn. Phần nước dâng thêm có thể tích ${{v}}\pi\,\text{cm}^3$. Chọn thể tích viên bi.
+\begin{tikzpicture}
+\tkzDefPoint(0,0.65){O}
+\tkzDefPoint(0.38,0.65){A}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(1,0){R}
+\draw[fill=cyan!13,draw=none] (-1,1.53)--(-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,1.53)--cycle;
+\draw[teal!70!black] (0,1.53) ellipse [x radius=1,y radius=.21];
+\draw (0,2.02) ellipse [x radius=1,y radius=.21];
+\draw (-1,2.02)--(L) arc[start angle=180,end angle=360,x radius=1,y radius=.21]--(1,2.02);
+\draw[dashed] (R) arc[start angle=0,end angle=180,x radius=1,y radius=.21];
+\tkzDrawCircle(O,A)
+\draw (A) arc[start angle=0,end angle=-180,x radius=.38,y radius=.09];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=.38,y radius=.09];
+\end{tikzpicture}
+\choice{\True ${{v}}\pi\,\text{cm}^3$}{${{v/2}}\pi\,\text{cm}^3$ \sai{Toàn bộ viên bi chiếm chỗ trong cốc nước.}}{${{v}}\pi\,\text{cm}^2$ \sai{Thể tích dùng đơn vị xentimét khối.}}
+\loigiai{Thể tích phần nước dâng thêm bằng thể tích viên bi.}
+\end{ex}
+
+\mannho{Hộp bóng tennis}
+
+\begin{exdien}
+\muc{2}
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Gọi $r$ là bán kính mỗi quả bóng. Điền chiều cao lòng hộp. \dien{$6r$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\thenhieu{$3r$}{$2r$}
+\loigiai{Bán kính đáy bằng bán kính bóng. Chiều cao bằng ba đường kính bóng.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ r = chon(3.2, 3.3)
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Mỗi quả bóng bán kính ${{r}}\,\text{cm}$. Điền bán kính đáy và chiều cao lòng hộp theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\oso{Bán kính đáy}{{{r}}}
+\oso{Chiều cao}{{{6*r}}}
+\loigiai{Bán kính đáy bằng bán kính bóng. Chiều cao bằng ba đường kính bóng.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+%@ d = chon(6.7, 6.9)
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Mỗi quả bóng đường kính ${{d}}\,\text{cm}$. Nối mỗi kích thước lòng hộp với biểu thức tính tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\pair{Bán kính đáy}{$\frac{{{d}}}{2}\,\text{cm}$}
+\pair{Chiều cao}{$3\cdot {{d}}\,\text{cm}$}
+\loigiai{Bán kính đáy bằng bán kính bóng. Chiều cao bằng ba đường kính bóng.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Gọi $r$ là bán kính mỗi quả bóng. Hộp chứa được một quả bóng nữa nếu chiều cao lòng hộp bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\choice{\True $8r$}{$4r$ \sai{Mỗi quả chiếm chiều cao bằng một đường kính.}}{$7r$ \sai{Một quả thêm vào cần hai lần bán kính.}}
+\loigiai{Bốn quả bóng xếp chồng cần chiều cao bằng bốn đường kính.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3.4, 3.5)
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Mỗi quả bóng bán kính ${{r}}\,\text{cm}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\dong{Bán kính đáy lòng hộp là ${{r}}\,\text{cm}$.}
+\dongsai{Chiều cao lòng hộp là ${{3*r}}\,\text{cm}$.}{Hãy cộng ba đường kính bóng.}
+\dong{Chiều cao lớn hơn đường kính một quả bóng.}
+\loigiai{Bán kính đáy bằng bán kính bóng. Chiều cao bằng ba đường kính bóng. Chiều cao là ${{6*r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+%@ d = chon(6.5, 6.6)
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Mỗi quả bóng có đường kính ${{d}}\,\text{cm}$. Điền đường kính đáy và chiều cao lòng hộp theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\oso{Đường kính đáy}{{{d}}}
+\oso{Chiều cao}{{{3*d}}}
+\loigiai{Đường kính đáy bằng đường kính bóng. Chiều cao gấp ba lần đường kính bóng.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+Một hộp hình trụ vừa khít $3$ quả bóng tennis giống nhau xếp chồng. Bỏ qua độ dày hộp. Lòng hộp có thể tích $216\pi\,\text{cm}^3$, ba quả bóng chiếm $144\pi\,\text{cm}^3$. Thể tích phần trống là $\square\pi\,\text{cm}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,3.6){I}
+\tkzDefPoint(0.6,3.6){A}
+\draw (I) ellipse [x radius=.60,y radius=.17];
+\tkzDrawSegment[dashed](I,A)
+\tkzLabelSegment[above](I,A){$r$}
+\draw[<->] (.92,0)--node[right] {$h$} (.92,3.6);
+\draw (-.6,3.6)--(-.6,0) arc[start angle=180,end angle=360,x radius=.60,y radius=.17]--(.6,3.6);
+\draw[dashed] (.6,0) arc[start angle=0,end angle=180,x radius=.60,y radius=.17];
+\foreach \y in {.6,1.8,3} {
+  \draw[teal!65!black] (0,\y) circle[radius=.60];
+  \draw[teal!65!black] (.6,\y) arc[start angle=0,end angle=-180,x radius=.60,y radius=.14];
+  \draw[dashed,teal!65!black] (.6,\y) arc[start angle=0,end angle=180,x radius=.60,y radius=.14];
+}
+\end{tikzpicture}
+\shortans{72}
+\saithuong{144}{Hãy trừ thể tích ba quả bóng khỏi thể tích lòng hộp.}
+\loigiai{$216\pi-144\pi=72\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\mannho{Bồn chứa}
+
+\begin{exfb}
+\muc{3}
+Bồn có lòng dạng nửa hình cầu. Hình cầu cùng bán kính có thể tích $54\pi\,\text{m}^3$. Dung tích bồn là $\square\pi\,\text{m}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\shortans{27}
+\saithuong{54}{Chỉ lấy thể tích nửa hình cầu.}
+\loigiai{Dung tích bồn bằng một nửa thể tích hình cầu cùng bán kính. Dung tích là $27\pi\,\text{m}^3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ v = chon(8, 16)
+Bồn có lòng dạng nửa hình cầu. Hình cầu cùng bán kính có thể tích ${{v}}\pi\,\text{m}^3$. Điền dung tích bồn. \dien{${{v/2}}\pi\,\text{m}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\thenhieu{${{v}}\pi\,\text{m}^3$}{${{v/4}}\pi\,\text{m}^3$}
+\loigiai{Dung tích bồn bằng một nửa thể tích hình cầu cùng bán kính. Dung tích là ${{v/2}}\pi\,\text{m}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+Bồn có lòng dạng nửa hình cầu. Bán kính lòng bồn là $3\,\text{m}$. Dung tích bồn là $\square\pi\,\text{m}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\shortans{18}
+\saithuong{36}{Lấy một nửa thể tích hình cầu bán kính $3\,\text{m}$.}
+\loigiai{$\frac12\cdot \frac43\pi\cdot 3^3=18\pi\,\text{m}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ v = chon(20, 24)
+Bồn có lòng dạng nửa hình cầu. Hình cầu cùng bán kính có thể tích ${{v}}\pi\,\text{m}^3$. Chọn dung tích bồn.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\choice{\True ${{v/2}}\pi\,\text{m}^3$}{${{v}}\pi\,\text{m}^3$ \sai{Bồn chỉ có lòng dạng nửa hình cầu.}}{${{v/2}}\pi\,\text{m}^2$ \sai{Dung tích dùng đơn vị mét khối.}}
+\loigiai{Dung tích bồn bằng một nửa thể tích hình cầu cùng bán kính. Dung tích là ${{v/2}}\pi\,\text{m}^3$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{3}
+%@ v = chon(28, 32)
+Nối thể tích mỗi hình cầu với dung tích bồn nửa hình cầu có cùng bán kính.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\pair{${{v}}\pi\,\text{m}^3$}{${{v/2}}\pi\,\text{m}^3$}
+\pair{${{v+4}}\pi\,\text{m}^3$}{${{(v+4)/2}}\pi\,\text{m}^3$}
+\loigiai{Dung tích bồn bằng một nửa thể tích hình cầu cùng bán kính.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{3}
+%@ r = chon(1, 2)
+Bồn có lòng dạng nửa hình cầu. Bán kính lòng bồn là ${{r}}\,\text{m}$. Chạm dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\dong{$R={{r}}$.}
+\dongsai{$V_{\text{bồn}}=\frac43\pi R^3$.}{Bồn nửa hình cầu chỉ chứa một nửa thể tích hình cầu.}
+\dong{$V_{\text{bồn}}$ đo theo mét khối.}
+\loigiai{$V_{\text{bồn}}=\frac23\pi R^3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ v = chon(40, 48)
+Bồn có lòng dạng nửa hình cầu. Hình cầu cùng bán kính có thể tích ${{v}}\pi\,\text{m}^3$. Dung tích bồn là $\square\pi\,\text{m}^3$. Điền hệ số của $\pi$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){A}
+\draw[fill=cyan!9] (-1.4,0) arc[start angle=180,end angle=360,radius=1.4] arc[start angle=0,end angle=-180,x radius=1.4,y radius=.30] --cycle;
+\draw (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.30];
+\tkzDrawSegment[dashed](O,A)
+\tkzDrawPoints(O)
+\tkzLabelPoints[above left](O)
+\tkzLabelSegment[above](O,A){$R$}
+\end{tikzpicture}
+\shortans{{{v/2}}}
+\saithuong{{{v}}}{Chỉ lấy thể tích nửa hình cầu.}
+\loigiai{Dung tích bồn bằng một nửa thể tích hình cầu cùng bán kính. Dung tích là ${{v/2}}\pi\,\text{m}^3$.}
+\end{exfb}
+\end{tram}

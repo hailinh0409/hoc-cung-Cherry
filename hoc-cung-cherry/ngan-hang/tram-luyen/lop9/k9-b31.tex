@@ -1,0 +1,1846 @@
+% =====================================================================
+% Toán 9 · Chương X. Một số hình khối trong thực tiễn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b31 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình trụ và hình nón}
+
+\begin{tram}{Dùng hình trụ: diện tích xung quanh, thể tích}
+\muctieu{Nhận biết các yếu tố và tính diện tích xung quanh, thể tích hình trụ.}
+\yccd{Chỉ ra được bán kính đáy, chiều cao, đường sinh và vận dụng được công thức tính diện tích xung quanh, thể tích hình trụ.}
+\kinang{k9-b31:1}
+
+\mannho{Các yếu tố}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đoạn thẳng trong hình trụ với tên tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\pair{$OA$}{Bán kính đáy}
+\pair{$OI$}{Chiều cao}
+\pair{$AB$}{Đường sinh}
+\loigiai{Đoạn $OA$ nối tâm đáy với một điểm trên đường tròn đáy. Đoạn $OI$ nối hai tâm đáy, còn $AB$ là đường sinh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Đoạn thẳng nào nối hai tâm đáy của hình trụ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\choice{\True $OI$}{$OA$ \sai{Đoạn này nằm trong một đáy.}}{$AB$ \sai{Hai đầu của đoạn này nằm trên hai đường tròn đáy.}}
+\loigiai{Hai tâm đáy là $O$ và $I$, nên đoạn nối hai tâm là $OI$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(3,4)
+Hình trụ có $OA={{r}}\,\text{cm}$. Điền độ dài bán kính đáy theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\shortans{{{r}}}
+\saithuong{{{2*r}}}{Gấp đôi đoạn từ tâm đến đường tròn đáy sẽ được đường kính.}
+\loigiai{Bán kính đáy là độ dài $OA$, bằng ${{r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ h = chon(6,7)
+Hình trụ có $OI={{h}}\,\text{cm}$. Điền độ dài đường sinh. \dien{${{h}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\thenhieu{${{h/2}}\,\text{cm}$}{${{2*h}}\,\text{cm}$}
+\loigiai{Đường sinh $AB$ có độ dài bằng chiều cao $OI$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(8,9)
+Hình trụ có $IB={{r}}\,\text{cm}$. Điền độ dài đường kính đáy theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Đoạn từ tâm đến đường tròn đáy là bán kính.}
+\loigiai{Đường kính bằng $2IB$, tức ${{2*r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(5,6)
+%@ h = chon(8,9)
+Hình trụ có $OA={{r}}\,\text{cm}$ và $AB={{h}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\dong{Bán kính đáy bằng ${{r}}\,\text{cm}$.}
+\dongsai{Chiều cao bằng ${{r}}\,\text{cm}$.}{Chiều cao bằng độ dài đường sinh.}
+\loigiai{Chiều cao bằng độ dài đường sinh $AB$, tức ${{h}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ h = chon(10,12)
+Hình trụ có $AB={{h}}\,\text{cm}$. Điền khoảng cách giữa hai đáy. \dien{${{h}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawPoints(O,I,A,B)
+\tkzLabelPoints[above=8pt](I)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\thenhieu{${{h/2}}\,\text{cm}$}{${{2*h}}\,\text{cm}$}
+\loigiai{Khoảng cách giữa hai đáy là chiều cao, bằng độ dài đường sinh $AB$.}
+\end{exdien}
+
+\mannho{Diện tích xung quanh}
+
+\begin{exfb}
+\muc{1}
+Một hình trụ có bán kính đáy $2\,\text{cm}$ và chiều cao $5\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$2\,\text{cm}$};
+\node[right] at (1.25,1) {$5\,\text{cm}$};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{10}{Hãy nhân thêm với 2 để tính theo chu vi đáy.}
+\loigiai{Diện tích xung quanh hình trụ bằng $2\pi\cdot 2\cdot 5$ hay $20\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Chọn công thức tính diện tích xung quanh của hình trụ có bán kính đáy $r$ và chiều cao $h$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\choice{\True $2\pi rh$}{$\pi r^2h$ \sai{Đây là công thức tính thể tích.}}{$2\pi rh+2\pi r^2$ \sai{Diện tích xung quanh chỉ tính phần mặt bên.}}
+\loigiai{Diện tích xung quanh bằng chu vi đáy nhân với chiều cao.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(2,3)
+Một hình trụ có bán kính đáy ${{r}}\,\text{cm}$ và chiều cao $2\,\text{cm}$. Kéo diện tích xung quanh vào ô trống. \dien{${{4*r}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\thenhieu{${{2*r}}\pi\,\text{cm}^2$}{${{4*r+2*r*r}}\pi\,\text{cm}^2$}
+\loigiai{Diện tích xung quanh hình trụ bằng $2\pi\cdot {{r}}\cdot 2$ hay ${{4*r}}\pi\,\text{cm}^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ h = chon(3,4)
+Một lon có dạng hình trụ, bán kính đáy $3\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\shortans{{{6*h}}}
+\saithuong{{{3*h}}}{Hãy nhân thêm với 2 để tính theo chu vi đáy.}
+\loigiai{Diện tích xung quanh lon bằng $2\pi\cdot 3\cdot {{h}}$ hay ${{6*h}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ h = chon(4,5)
+Một con lăn sơn có dạng hình trụ, bán kính đáy $4\,\text{cm}$ và chiều dài ${{h}}\,\text{cm}$. Diện tích mặt lăn là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\choice{\True ${{8*h}}\pi\,\text{cm}^2$}{${{4*h}}\pi\,\text{cm}^2$ \sai{Hãy nhân thêm với 2 để tính theo chu vi đáy.}}{${{8*h+32}}\pi\,\text{cm}^2$ \sai{Diện tích xung quanh chỉ tính phần mặt bên.}}
+\loigiai{Diện tích xung quanh mặt lăn bằng $2\pi\cdot 4\cdot {{h}}$ hay ${{8*h}}\pi\,\text{cm}^2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(4,5)
+Một hình trụ có bán kính đáy ${{r}}\,\text{cm}$ và chiều cao $3\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\dong{Chu vi đáy bằng ${{2*r}}\pi\,\text{cm}$.}
+\dongsai{Diện tích xung quanh bằng ${{3*r}}\pi\,\text{cm}^2$.}{Lấy chu vi đáy nhân với chiều cao.}
+\loigiai{Diện tích xung quanh hình trụ bằng $2\pi\cdot {{r}}\cdot 3$ hay ${{6*r}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ h = chon(6,7)
+Thành trong của một ống có dạng mặt xung quanh của hình trụ, bán kính đáy $5\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\shortans{{{10*h}}}
+\saithuong{{{5*h}}}{Hãy nhân thêm với 2 để tính theo chu vi đáy.}
+\loigiai{Diện tích xung quanh thành trong bằng $2\pi\cdot 5\cdot {{h}}$ hay ${{10*h}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\mannho{Thể tích}
+
+\begin{exfb}
+\muc{1}
+Một hình trụ có bán kính đáy $3\,\text{cm}$ và chiều cao $4\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$3\,\text{cm}$};
+\node[right] at (1.25,1) {$4\,\text{cm}$};
+\end{tikzpicture}
+\shortans{36}
+\saithuong{12}{Hãy bình phương bán kính khi tính diện tích đáy.}
+\loigiai{Thể tích hình trụ bằng $\pi\cdot 3^2\cdot 4$ hay $36\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Chọn công thức tính thể tích hình trụ có bán kính đáy $r$ và chiều cao $h$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\choice{\True $\pi r^2h$}{$2\pi rh$ \sai{Đây là công thức tính diện tích xung quanh.}}{$\frac{\pi r^2h}{3}$ \sai{Chỉ chia cho 3 khi tính thể tích hình nón có cùng đáy và chiều cao.}}
+\loigiai{Thể tích hình trụ bằng diện tích đáy nhân với chiều cao.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ h = chon(3,4)
+Một hình trụ có bán kính đáy $2\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Kéo thể tích hình trụ vào ô trống. \dien{${{4*h}}\pi\,\text{cm}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\thenhieu{${{2*h}}\pi\,\text{cm}^3$}{${{4*h}}\pi\,\text{cm}^2$}
+\loigiai{Thể tích hình trụ bằng $\pi\cdot 2^2\cdot {{h}}$ hay ${{4*h}}\pi\,\text{cm}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ h = chon(2,3)
+Một viên phấn có dạng hình trụ, bán kính đáy $1\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\shortans{{{h}}}
+\saithuong{{{2*h}}}{Khi tính thể tích, hãy dùng diện tích đáy thay cho chu vi đáy.}
+\loigiai{Thể tích viên phấn bằng $\pi\cdot 1^2\cdot {{h}}$ hay ${{h}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ h = chon(4,5)
+Một hộp có lòng hình trụ với diện tích đáy $5\pi\,\text{cm}^2$ và chiều cao ${{h}}\,\text{cm}$. Hộp chứa được bao nhiêu khi đầy?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\choice{\True ${{5*h}}\pi\,\text{cm}^3$}{${{5*h}}\pi\,\text{cm}^2$ \sai{Thể tích đo bằng đơn vị khối.}}{${{5*h/3}}\pi\,\text{cm}^3$ \sai{Không chia cho 3 khi tính thể tích hình trụ.}}
+\loigiai{Lấy diện tích đáy nhân với chiều cao, được ${{5*h}}\pi\,\text{cm}^3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ h = chon(2,3)
+Một hình trụ có bán kính đáy $4\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\dong{Diện tích đáy bằng $16\pi\,\text{cm}^2$.}
+\dongsai{Thể tích bằng ${{32*h}}\pi\,\text{cm}^3$.}{Thể tích bằng diện tích một đáy nhân với chiều cao.}
+\loigiai{Thể tích hình trụ bằng $\pi\cdot 4^2\cdot {{h}}$ hay ${{16*h}}\pi\,\text{cm}^3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ h = chon(4,5)
+Một khối sáp hình trụ có bán kính đáy $4\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\shortans{{{16*h}}}
+\saithuong{{{4*h}}}{Hãy bình phương bán kính khi tính diện tích đáy.}
+\loigiai{Thể tích khối sáp bằng $\pi\cdot 4^2\cdot {{h}}$ hay ${{16*h}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Hình trụ có đường kính đáy $6\,\text{cm}$ và chiều cao $2\,\text{cm}$. Chạm vào dòng sai trong bài tính thể tích.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegment[dashed](O,I)
+\node[right] at (1.25,1) {$2\,\text{cm}$};
+\tkzDrawSegment[dashed](C,A)
+\node[fill=white,inner sep=1pt,font=\small] at (.62,0) {$6\,\text{cm}$};
+\end{tikzpicture}
+\dong{Thể tích bằng diện tích đáy nhân với chiều cao.}
+\dongsai{$V=\pi\cdot 6^2\cdot 2$.}{Dòng này dùng đường kính đáy thay cho bán kính.}
+\loigiai{Thể tích hình trụ bằng $\pi\cdot 3^2\cdot 2$ hay $18\pi\,\text{cm}^3$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ r = chon(2,3)
+Hình trụ có đường kính đáy ${{2*r}}\,\text{cm}$ và chiều cao $5\,\text{cm}$. Bạn Mai lấy $2\pi\cdot {{2*r}}\cdot 5$ để tính diện tích xung quanh. Bạn cần sửa gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\choice{\True Đổi đường kính thành bán kính}{Bình phương đường kính \sai{Diện tích xung quanh dựa vào chu vi đáy.}}{Thay chiều cao bằng bán kính \sai{Chiều cao vẫn là thừa số trong công thức.}}
+\loigiai{Trong công thức $2\pi rh$, cần thay $r$ bằng ${{r}}\,\text{cm}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ r = chon(4,5)
+Hình trụ có đường kính đáy ${{2*r}}\,\text{cm}$ và chiều cao $2\,\text{cm}$. Bạn Bình dùng đường kính thay bán kính khi tính diện tích đáy. Kéo diện tích đáy đúng vào ô trống. \dien{${{r*r}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\thenhieu{${{4*r*r}}\pi\,\text{cm}^2$}{${{2*r}}\pi\,\text{cm}^2$}
+\loigiai{Bình phương bán kính ${{r}}\,\text{cm}$ rồi nhân với $\pi$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(2,3)
+Hình trụ có đường kính đáy ${{2*r}}\,\text{cm}$ và chiều cao $6\,\text{cm}$. Bạn Hà tính thể tích bằng cách bình phương đường kính. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\shortans{{{6*r*r}}}
+\saithuong{{{24*r*r}}}{Hãy dùng bán kính đáy bằng một nửa đường kính.}
+\loigiai{Thể tích hình trụ bằng $\pi\cdot {{r}}^2\cdot 6$ hay ${{6*r*r}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ r = chon(3,4)
+Hình trụ có đường kính đáy ${{2*r}}\,\text{cm}$ và chiều cao $5\,\text{cm}$. Chạm vào dòng sai trong bài tính chu vi đáy.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\dongsai{Bán kính đáy bằng ${{2*r}}\,\text{cm}$.}{Dòng này dùng đường kính đáy thay cho bán kính.}
+\dong{Chu vi đáy bằng đường kính nhân với $\pi$.}
+\dong{Chu vi đáy bằng ${{2*r}}\pi\,\text{cm}$.}
+\loigiai{Bán kính đáy bằng ${{r}}\,\text{cm}$, nên chu vi đáy bằng ${{2*r}}\pi\,\text{cm}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biểu thức tính thể tích hình trụ với nhận xét đúng. Gọi $r$ là bán kính đáy và $h$ là chiều cao.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\pair{$\pi r^2h$}{Dùng đúng bán kính}
+\pair{$\pi(2r)^2h$}{Nhầm bán kính với đường kính}
+\pair{$\frac{\pi r^2h}{3}$}{Nhầm công thức hình nón}
+\loigiai{Thể tích hình trụ bằng $\pi r^2h$. Hai biểu thức còn lại dùng sai bán kính hoặc thừa phép chia cho 3.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(2,3)
+Hình trụ có đường kính đáy ${{2*r}}\,\text{cm}$ và chiều cao $7\,\text{cm}$. Bạn An thay đường kính vào $2\pi rh$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\shortans{{{14*r}}}
+\saithuong{{{28*r}}}{Hãy dùng bán kính đáy bằng một nửa đường kính.}
+\loigiai{Diện tích xung quanh hình trụ bằng $2\pi\cdot {{r}}\cdot 7$ hay ${{14*r}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\mannho{Khoan lỗ}
+
+\begin{exfb}
+\muc{2}
+Một khối trụ được khoan một lỗ hình trụ xuyên suốt theo trục. Thể tích khối trước khi khoan là $36\pi\,\text{cm}^3$, thể tích phần bị khoan là $4\pi\,\text{cm}^3$. Điền số $k$ để thể tích phần còn lại bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\shortans{32}
+\saithuong{40}{Hãy lấy thể tích khối ban đầu trừ thể tích phần bị khoan.}
+\loigiai{Thể tích phần còn lại bằng $36\pi\,\text{cm}^3$ trừ $4\pi\,\text{cm}^3$, được $32\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Một khối trụ bán kính đáy $R$, chiều cao $h$ có lỗ khoan hình trụ bán kính $r$ xuyên suốt theo trục. Biết $R>r$. Chọn biểu thức tính thể tích phần còn lại.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\choice{\True $\pi(R^2-r^2)h$}{$\pi(R-r)^2h$ \sai{Lấy hiệu diện tích hai hình tròn, không bình phương hiệu hai bán kính.}}{$\pi r^2h$ \sai{Biểu thức này chỉ tính thể tích phần bị khoan.}}
+\loigiai{Thể tích phần còn lại là $\pi R^2h-\pi r^2h$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(2,3)
+Một khối trụ được khoan một lỗ hình trụ xuyên suốt theo trục. Mặt đáy còn lại có diện tích $8\pi\,\text{cm}^2$, khối cao ${{h}}\,\text{cm}$. Điền thể tích phần còn lại. \dien{${{8*h}}\pi\,\text{cm}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\thenhieu{${{8/h}}\pi\,\text{cm}^3$}{${{8*h}}\pi\,\text{cm}^2$}
+\loigiai{Thể tích bằng diện tích đáy nhân với chiều cao, được ${{8*h}}\pi\,\text{cm}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(50,55)
+Một khối trụ được khoan một lỗ hình trụ xuyên suốt theo trục. Thể tích khối trước khi khoan là ${{v}}\pi\,\text{cm}^3$, thể tích phần bị khoan là $5\pi\,\text{cm}^3$. Điền số $k$ để thể tích phần còn lại bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\shortans{{{v-5}}}
+\saithuong{{{v+5}}}{Hãy lấy thể tích khối ban đầu trừ thể tích phần bị khoan.}
+\loigiai{Thể tích phần còn lại bằng ${{v}}\pi\,\text{cm}^3$ trừ $5\pi\,\text{cm}^3$, được ${{v-5}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phần của khối trụ đã khoan xuyên theo trục với biểu thức tính thể tích. Gọi $R$ là bán kính ngoài, $r$ là bán kính lỗ khoan và $h$ là chiều cao.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\pair{Phần bị khoan}{$\pi r^2h$}
+\pair{Phần còn lại}{$\pi(R^2-r^2)h$}
+\loigiai{Phần bị khoan là hình trụ nhỏ. Phần còn lại có thể tích bằng hiệu thể tích hai hình trụ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ v = chon(70,75)
+Một khối trụ được khoan một lỗ hình trụ xuyên suốt theo trục. Thể tích khối trước khi khoan là ${{v}}\pi\,\text{cm}^3$, thể tích phần bị khoan là $10\pi\,\text{cm}^3$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\dongsai{Thể tích phần còn lại bằng ${{v+10}}\pi\,\text{cm}^3$.}{Hãy lấy thể tích khối ban đầu trừ thể tích phần bị khoan.}
+\dong{Phần bị khoan có dạng hình trụ.}
+\loigiai{Thể tích phần còn lại bằng ${{v}}\pi\,\text{cm}^3$ trừ $10\pi\,\text{cm}^3$, được ${{v-10}}\pi\,\text{cm}^3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(90,95)
+Một khối trụ được khoan một lỗ hình trụ xuyên suốt theo trục. Thể tích khối trước khi khoan là ${{v}}\pi\,\text{cm}^3$, thể tích phần bị khoan là $12\pi\,\text{cm}^3$. Điền số $k$ để thể tích phần còn lại bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\shortans{{{v-12}}}
+\saithuong{{{v+12}}}{Hãy lấy thể tích khối ban đầu trừ thể tích phần bị khoan.}
+\loigiai{Thể tích phần còn lại bằng ${{v}}\pi\,\text{cm}^3$ trừ $12\pi\,\text{cm}^3$, được ${{v-12}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\mannho{Bài thực tế hình trụ}
+
+\begin{exfb}
+\muc{3}
+Một hố chứa nước hình trụ có bán kính đáy $5\,\text{m}$, sâu $22\,\text{m}$. Mực nước bằng nửa độ sâu của hố. Lấy $\pi\approx3{,}14$. Điền thể tích nước theo mét khối.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.3){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\tkzDefPoint(1.25,2.3){C}
+\tkzDefPoint(-1.25,2.3){D}
+\fill[cyan!20] (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28]
+  -- (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28] -- cycle;
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\draw[cyan!60!black] (-1.25,1.15) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed,cyan!60!black] (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(B,D A,C)
+\draw (I) -- node[above] {$5\,\text{m}$} (C);
+\draw[<->] (1.48,0) -- node[right] {$22\,\text{m}$} (1.48,2.3);
+\end{tikzpicture}
+\shortans{863,5}
+\saithuong{1727}{Mực nước bằng nửa độ sâu nên hãy lấy một nửa thể tích cả hố.}
+\loigiai{Thể tích nước xấp xỉ $3{,}14\cdot 5^2\cdot 22/2$, tức $863{,}5\,\text{m}^3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ h = chon(4,6)
+Một hố chứa nước hình trụ có bán kính đáy $1\,\text{m}$, sâu ${{h}}\,\text{m}$. Mực nước bằng nửa độ sâu của hố. Lấy $\pi\approx3{,}14$. Điền thể tích nước. \dien{${{157*h/100}}\,\text{m}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.3){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\tkzDefPoint(1.25,2.3){C}
+\tkzDefPoint(-1.25,2.3){D}
+\fill[cyan!20] (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28]
+  -- (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28] -- cycle;
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\draw[cyan!60!black] (-1.25,1.15) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed,cyan!60!black] (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(B,D A,C)
+\draw (I) -- node[above] {$r$} (C);
+\draw[<->] (1.48,0) -- node[right] {$h$} (1.48,2.3);
+\end{tikzpicture}
+\thenhieu{${{314*h/100}}\,\text{m}^3$}{${{157*h/200}}\,\text{m}^3$}
+\loigiai{Thể tích nước xấp xỉ $3{,}14\cdot 1^2\cdot {{h}}/2$, tức ${{157*h/100}}\,\text{m}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ h = chon(4,6)
+Một hố chứa nước hình trụ có bán kính đáy $2\,\text{m}$, sâu ${{h}}\,\text{m}$. Mực nước bằng nửa độ sâu của hố. Điền hệ số $k$ để thể tích nước bằng $k\pi\,\text{m}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.3){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\tkzDefPoint(1.25,2.3){C}
+\tkzDefPoint(-1.25,2.3){D}
+\fill[cyan!20] (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28]
+  -- (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28] -- cycle;
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\draw[cyan!60!black] (-1.25,1.15) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed,cyan!60!black] (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(B,D A,C)
+\draw (I) -- node[above] {$r$} (C);
+\draw[<->] (1.48,0) -- node[right] {$h$} (1.48,2.3);
+\end{tikzpicture}
+\shortans{{{2*h}}}
+\saithuong{{{4*h}}}{Mực nước bằng nửa độ sâu nên hãy lấy một nửa thể tích cả hố.}
+\loigiai{Thể tích nước bằng $\pi\cdot 2^2\cdot {{h}}/2$, hay ${{2*h}}\pi\,\text{m}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ h = chon(4,6)
+Một hố chứa nước hình trụ có bán kính đáy $3\,\text{m}$, sâu ${{h}}\,\text{m}$. Mực nước bằng nửa độ sâu của hố. Thể tích nước là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.3){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\tkzDefPoint(1.25,2.3){C}
+\tkzDefPoint(-1.25,2.3){D}
+\fill[cyan!20] (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28]
+  -- (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28] -- cycle;
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\draw[cyan!60!black] (-1.25,1.15) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed,cyan!60!black] (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(B,D A,C)
+\draw (I) -- node[above] {$r$} (C);
+\draw[<->] (1.48,0) -- node[right] {$h$} (1.48,2.3);
+\end{tikzpicture}
+\choice{\True ${{9*h/2}}\pi\,\text{m}^3$}{${{9*h}}\pi\,\text{m}^3$ \sai{Mực nước bằng nửa độ sâu nên hãy lấy một nửa thể tích cả hố.}}{${{3*h/2}}\pi\,\text{m}^3$ \sai{Hãy bình phương bán kính khi tính diện tích đáy.}}
+\loigiai{Thể tích nước bằng diện tích đáy $9\pi\,\text{m}^2$ nhân với nửa độ sâu của hố.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ h = chon(8,10)
+Một hố chứa nước hình trụ có bán kính đáy $2\,\text{m}$, sâu ${{h}}\,\text{m}$. Mực nước bằng nửa độ sâu của hố. Lấy $\pi\approx3{,}14$. Điền thể tích phần còn trống theo mét khối.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.3){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\tkzDefPoint(1.25,2.3){C}
+\tkzDefPoint(-1.25,2.3){D}
+\fill[cyan!20] (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28]
+  -- (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28] -- cycle;
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\draw[cyan!60!black] (-1.25,1.15) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed,cyan!60!black] (1.25,1.15) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(B,D A,C)
+\draw (I) -- node[above] {$r$} (C);
+\draw[<->] (1.48,0) -- node[right] {$h$} (1.48,2.3);
+\end{tikzpicture}
+\shortans{{{628*h/100}}}
+\saithuong{{{1256*h/100}}}{Phần còn trống chiếm một nửa thể tích của hố.}
+\loigiai{Phần còn trống và phần chứa nước có thể tích bằng nhau. Thể tích nước xấp xỉ $3{,}14\cdot 2^2\cdot {{h}}/2$, tức ${{628*h/100}}\,\text{m}^3$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng hình nón: diện tích xung quanh, thể tích}
+\muctieu{Nhận biết các yếu tố và tính diện tích xung quanh, thể tích hình nón.}
+\yccd{Chỉ ra được đỉnh, bán kính đáy, chiều cao, đường sinh và vận dụng được công thức tính diện tích xung quanh, thể tích hình nón.}
+\kinang{k9-b31:2}
+
+\mannho{Các yếu tố}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đoạn thẳng trong hình nón với tên tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\pair{$SA$}{Đường sinh}
+\pair{$SO$}{Chiều cao}
+\pair{$OA$}{Bán kính đáy}
+\loigiai{Đoạn $SA$ nối đỉnh với một điểm trên đường tròn đáy. Đoạn $SO$ nối đỉnh với tâm đáy, còn $OA$ là bán kính đáy.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Điểm nào là đỉnh của hình nón?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\choice{\True $S$}{$O$ \sai{Điểm này là tâm đáy.}}{$A$ \sai{Điểm này thuộc đường tròn đáy.}}
+\loigiai{Điểm $S$ là đỉnh của hình nón.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ l = chon(10,13)
+Hình nón có $SA={{l}}\,\text{cm}$. Điền độ dài đường sinh $SB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\shortans{{{l}}}
+\saithuong{{{2*l}}}{Hai đường sinh của cùng một hình nón có độ dài bằng nhau.}
+\loigiai{Hai đường sinh $SA$ và $SB$ có độ dài bằng nhau.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(3,4)
+%@ h = chon(5,9)
+Hình nón có $OA={{r}}\,\text{cm}$ và $SO={{h}}\,\text{cm}$. Điền chiều cao. \dien{${{h}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\thenhieu{${{r}}\,\text{cm}$}{${{2*r}}\,\text{cm}$}
+\loigiai{Chiều cao là độ dài đoạn $SO$ nối đỉnh với tâm đáy.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ r = chon(2,3)
+Hình nón có $OB={{r}}\,\text{cm}$. Điền độ dài đường kính đáy $AB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\shortans{{{2*r}}}
+\saithuong{{{r}}}{Đoạn $OB$ chỉ là một bán kính.}
+\loigiai{Đường kính $AB=2OB$, bằng ${{2*r}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ r = chon(3,5)
+%@ h = chon(6,7)
+Hình nón có $OB={{r}}\,\text{cm}$ và $SO={{h}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\dong{Chiều cao bằng ${{h}}\,\text{cm}$.}
+\dongsai{Bán kính đáy bằng ${{h}}\,\text{cm}$.}{Bán kính đáy là độ dài đoạn $OB$.}
+\dong{Điểm $O$ là tâm đáy.}
+\loigiai{Bán kính đáy là độ dài $OB$, bằng ${{r}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ r = chon(7,8)
+Hình nón có $AB={{2*r}}\,\text{cm}$. Điền độ dài bán kính đáy. \dien{${{r}}\,\text{cm}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\thenhieu{${{2*r}}\,\text{cm}$}{${{4*r}}\,\text{cm}$}
+\loigiai{Đường kính $AB$ gấp đôi bán kính đáy.}
+\end{exdien}
+
+\mannho{Đường sinh}
+
+\begin{exfb}
+\muc{1}
+Một hình nón có bán kính đáy $3\,\text{cm}$ và chiều cao $4\,\text{cm}$. Điền độ dài đường sinh theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$3\,\text{cm}$};
+\node[left] at (0,1.22) {$4\,\text{cm}$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{7}{Dùng định lí Pythagore thay cho phép cộng hai độ dài.}
+\loigiai{Đường sinh dài $\sqrt{3^2+4^2}$, tức $5\,\text{cm}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hình nón có bán kính đáy $r$ và chiều cao $h$. Chọn công thức tính độ dài đường sinh $l$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\choice{\True $l=\sqrt{r^2+h^2}$}{$l=r+h$ \sai{Bán kính đáy và chiều cao là hai cạnh góc vuông.}}{$l=\sqrt{h^2-r^2}$ \sai{Đường sinh là cạnh huyền.}}
+\loigiai{Bán kính, chiều cao và đường sinh tạo thành một tam giác vuông với cạnh huyền là đường sinh.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ t = chon(0,1)
+Một hình nón có bán kính đáy ${{3+2*t}}\,\text{cm}$ và chiều cao ${{4+8*t}}\,\text{cm}$. Điền biểu thức tính độ dài đường sinh. \dien{$\sqrt{{{3+2*t}}^2+{{4+8*t}}^2}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\thenhieu{$\sqrt{{{4+8*t}}^2-{{3+2*t}}^2}$}{${{3+2*t}}+{{4+8*t}}$}
+\loigiai{Đường sinh dài $\sqrt{{{3+2*t}}^2+{{4+8*t}}^2}$, tức ${{5+8*t}}\,\text{cm}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ t = chon(2,3)
+Một hình nón có bán kính đáy ${{3*t}}\,\text{cm}$ và chiều cao ${{4*t}}\,\text{cm}$. Điền độ dài đường sinh theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\shortans{{{5*t}}}
+\saithuong{{{7*t}}}{Dùng định lí Pythagore thay cho phép cộng hai độ dài.}
+\loigiai{Đường sinh dài $\sqrt{{{3*t}}^2+{{4*t}}^2}$, tức ${{5*t}}\,\text{cm}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đoạn thẳng với vai trò của nó trong tam giác $SOA$ dùng để tính đường sinh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](B,O)
+\tkzDrawPoints(S,O,A,B)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below left](O)
+\tkzLabelPoints[below right](A)
+\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\pair{$SA$}{Cạnh huyền}
+\pair{$SO$}{Cạnh góc vuông là chiều cao}
+\pair{$OA$}{Cạnh góc vuông là bán kính đáy}
+\loigiai{Tam giác $SOA$ vuông tại $O$, nên đường sinh $SA$ là cạnh huyền.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ t = chon(1,2)
+Một hình nón có bán kính đáy ${{4*t}}\,\text{cm}$ và chiều cao ${{3*t}}\,\text{cm}$. Chạm vào dòng sai trong bài tính độ dài đường sinh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\dongsai{$l^2={{4*t}}^2-{{3*t}}^2$.}{Bình phương đường sinh bằng tổng bình phương hai cạnh góc vuông.}
+\dong{Chiều cao và bán kính đáy vuông góc với nhau.}
+\loigiai{Đường sinh dài $\sqrt{{{4*t}}^2+{{3*t}}^2}$, tức ${{5*t}}\,\text{cm}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ s = chon(169,400)
+Trong hình nón, tổng bình phương bán kính đáy và chiều cao bằng ${{s}}\,\text{cm}^2$. Điền độ dài đường sinh theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\shortans{{{sqrt(s)}}}
+\saithuong{{{s}}}{Tổng đã cho là bình phương độ dài đường sinh.}
+\loigiai{Đường sinh dài $\sqrt{{{s}}}$, tức ${{sqrt(s)}}\,\text{cm}$.}
+\end{exfb}
+
+\mannho{Diện tích xung quanh}
+
+\begin{ex}
+\muc{2}
+Hình nón có bán kính đáy $r$, chiều cao $h$ và đường sinh $l$. Chọn công thức tính diện tích xung quanh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\choice{\True $\pi rl$}{$\pi rh$ \sai{Công thức diện tích xung quanh dùng đường sinh.}}{$\pi rl+\pi r^2$ \sai{Diện tích xung quanh chỉ tính phần mặt bên.}}
+\loigiai{Diện tích xung quanh bằng $\pi$ nhân với bán kính đáy và độ dài đường sinh.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Một chiếc nón lá có dạng hình nón, đường kính đáy $40\,\text{cm}$ và chiều cao $15\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegment[dashed](S,O)
+\node[left] at (0,1.22) {$15\,\text{cm}$};
+\tkzDrawSegment[dashed](B,A)
+\node[fill=white,inner sep=1pt,font=\small] at (.62,0) {$40\,\text{cm}$};
+\end{tikzpicture}
+\shortans{500}
+\saithuong{300}{Công thức diện tích xung quanh dùng đường sinh.}
+\loigiai{Bán kính đáy là $20\,\text{cm}$, đường sinh là $\sqrt{20^2+15^2}=25\,\text{cm}$. Diện tích xung quanh bằng $\pi\cdot 20\cdot 25$, tức $500\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ t = chon(1,2)
+Một hình nón có bán kính đáy ${{3*t}}\,\text{cm}$ và đường sinh dài ${{5*t}}\,\text{cm}$. Kéo diện tích xung quanh vào ô trống. \dien{${{15*t*t}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\thenhieu{${{24*t*t}}\pi\,\text{cm}^2$}{${{30*t*t}}\pi\,\text{cm}^2$}
+\loigiai{Diện tích xung quanh bằng $\pi\cdot {{3*t}}\cdot {{5*t}}$, tức ${{15*t*t}}\pi\,\text{cm}^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ t = chon(2,3)
+Một chiếc nón lá có dạng hình nón, đường kính đáy ${{12*t}}\,\text{cm}$ và đường sinh dài ${{10*t}}\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\shortans{{{60*t*t}}}
+\saithuong{{{120*t*t}}}{Hãy dùng bán kính đáy bằng một nửa đường kính.}
+\loigiai{Diện tích xung quanh bằng $\pi\cdot {{6*t}}\cdot {{10*t}}$, tức ${{60*t*t}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ t = chon(1,2)
+Một chiếc chụp giấy hình nón không có đáy có chu vi đáy ${{8*t}}\pi\,\text{cm}$ và đường sinh dài ${{5*t}}\,\text{cm}$. Diện tích giấy là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\choice{\True ${{20*t*t}}\pi\,\text{cm}^2$}{${{40*t*t}}\pi\,\text{cm}^2$ \sai{Lấy nửa chu vi đáy rồi nhân với đường sinh.}}{${{36*t*t}}\pi\,\text{cm}^2$ \sai{Diện tích xung quanh chỉ tính phần mặt bên.}}
+\loigiai{Nửa chu vi đáy nhân với đường sinh cho diện tích xung quanh, bằng ${{20*t*t}}\pi\,\text{cm}^2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ t = chon(2,3)
+Một hình nón có bán kính đáy ${{4*t}}\,\text{cm}$ và chiều cao ${{3*t}}\,\text{cm}$. Đường sinh dài ${{5*t}}\,\text{cm}$. Chạm vào dòng sai trong bài tính diện tích xung quanh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\dong{Cần dùng đường sinh dài ${{5*t}}\,\text{cm}$.}
+\dongsai{Diện tích xung quanh là ${{12*t*t}}\pi\,\text{cm}^2$.}{Công thức diện tích xung quanh dùng đường sinh.}
+\loigiai{Diện tích xung quanh bằng $\pi\cdot {{4*t}}\cdot {{5*t}}$, tức ${{20*t*t}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ t = chon(5,7)
+Một chiếc nón lá có dạng hình nón, bán kính đáy ${{3*t}}\,\text{cm}$ và đường sinh dài ${{5*t}}\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\shortans{{{15*t*t}}}
+\saithuong{{{30*t*t}}}{Công thức hình nón dùng nửa chu vi đáy nhân với đường sinh.}
+\loigiai{Diện tích xung quanh bằng $\pi\cdot {{3*t}}\cdot {{5*t}}$, tức ${{15*t*t}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\mannho{Thể tích}
+
+\begin{ex}
+\muc{2}
+Chọn công thức tính thể tích hình nón có bán kính đáy $r$ và chiều cao $h$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\choice{\True $\frac{\pi r^2h}{3}$}{$\pi r^2h$ \sai{Hãy chia cho 3 khi tính thể tích hình nón.}}{$\frac{2\pi rh}{3}$ \sai{Hãy dùng diện tích đáy thay cho chu vi đáy.}}
+\loigiai{Thể tích hình nón bằng một phần ba tích của diện tích đáy và chiều cao.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Một hình nón có bán kính đáy $3\,\text{cm}$ và chiều cao $4\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$3\,\text{cm}$};
+\node[left] at (0,1.22) {$4\,\text{cm}$};
+\end{tikzpicture}
+\shortans{12}
+\saithuong{36}{Hãy chia cho 3 khi tính thể tích hình nón.}
+\loigiai{Thể tích bằng $\frac{\pi\cdot 3^2\cdot 4}{3}$, tức $12\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(3,6)
+Một hình nón có bán kính đáy $2\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Kéo thể tích vào ô trống. \dien{${{4*h/3}}\pi\,\text{cm}^3$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\thenhieu{${{4*h}}\pi\,\text{cm}^3$}{${{2*h/3}}\pi\,\text{cm}^3$}
+\loigiai{Thể tích bằng $\frac{\pi\cdot 2^2\cdot {{h}}}{3}$, tức ${{4*h/3}}\pi\,\text{cm}^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(5,6)
+Một khối sáp hình nón có diện tích đáy ${{s}}\pi\,\text{cm}^2$ và chiều cao $3\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\shortans{{{s}}}
+\saithuong{{{3*s}}}{Hãy chia cho 3 khi tính thể tích hình nón.}
+\loigiai{Chiều cao là $3\,\text{cm}$ nên nhân diện tích đáy với 3 rồi chia cho 3, được ${{s}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ h = chon(3,6)
+Một hình nón có bán kính đáy $4\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Thể tích hình nón là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\choice{\True ${{16*h/3}}\pi\,\text{cm}^3$}{${{4*h/3}}\pi\,\text{cm}^3$ \sai{Hãy bình phương bán kính khi tính diện tích đáy.}}{${{16*h}}\pi\,\text{cm}^3$ \sai{Hãy chia cho 3 khi tính thể tích hình nón.}}
+\loigiai{Thể tích bằng $\frac{\pi\cdot 4^2\cdot {{h}}}{3}$, tức ${{16*h/3}}\pi\,\text{cm}^3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ t = chon(1,2)
+Một hình nón có bán kính đáy ${{3*t}}\,\text{cm}$ và chiều cao ${{4*t}}\,\text{cm}$. Đường sinh dài ${{5*t}}\,\text{cm}$. Chạm vào dòng sai trong bài tính thể tích.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\dongsai{Thay đường sinh ${{5*t}}\,\text{cm}$ vào công thức tính thể tích.}{Thể tích hình nón phụ thuộc vào chiều cao vuông góc với đáy.}
+\dong{Diện tích đáy bằng ${{9*t*t}}\pi\,\text{cm}^2$.}
+\loigiai{Thể tích bằng $\frac{\pi\cdot {{3*t}}^2\cdot {{4*t}}}{3}$, tức ${{12*t*t}}\pi\,\text{cm}^3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ r = chon(5,6)
+Một hình nón có bán kính đáy ${{r}}\,\text{cm}$ và chiều cao $3\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\shortans{{{r*r}}}
+\saithuong{{{3*r*r}}}{Hãy chia cho 3 khi tính thể tích hình nón.}
+\loigiai{Thể tích bằng $\frac{\pi\cdot {{r}}^2\cdot 3}{3}$, tức ${{r*r}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b31:1}
+%@ r = chon(2,4)
+Một nhãn giấy quấn vừa khít quanh thân lon hình trụ, bán kính đáy ${{r}}\,\text{cm}$ và chiều cao $3\,\text{cm}$. Điền diện tích nhãn. \dien{${{6*r}}\pi\,\text{cm}^2$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\thenhieu{${{3*r}}\pi\,\text{cm}^2$}{${{6*r+2*r*r}}\pi\,\text{cm}^2$}
+\loigiai{Diện tích xung quanh nhãn bằng $2\pi\cdot {{r}}\cdot 3$ hay ${{6*r}}\pi\,\text{cm}^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b31:2}
+%@ h = chon(3,6)
+Một hình nón có bán kính đáy $3\,\text{cm}$ và chiều cao ${{h}}\,\text{cm}$. Điền số $k$ để thể tích bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\shortans{{{3*h}}}
+\saithuong{{{9*h}}}{Hãy chia cho 3 khi tính thể tích hình nón.}
+\loigiai{Thể tích bằng $\frac{\pi\cdot 3^2\cdot {{h}}}{3}$, tức ${{3*h}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b31:1}
+%@ t = chon(1,2)
+Một hộp có lòng hình trụ với đường kính đáy ${{4*t}}\,\text{cm}$ và chiều cao $5\,\text{cm}$. Hộp chứa được bao nhiêu khi đầy?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{tikzpicture}
+\choice{\True ${{20*t*t}}\pi\,\text{cm}^3$}{${{80*t*t}}\pi\,\text{cm}^3$ \sai{Hãy dùng bán kính đáy bằng một nửa đường kính.}}{${{20*t*t}}\pi\,\text{cm}^2$ \sai{Dung tích của hộp đo bằng đơn vị khối.}}
+\loigiai{Thể tích lòng hộp bằng $\pi\cdot {{2*t}}^2\cdot 5$ hay ${{20*t*t}}\pi\,\text{cm}^3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b31:2}
+%@ t = chon(1,2)
+Một hình nón có bán kính đáy ${{3*t}}\,\text{cm}$ và chiều cao ${{4*t}}\,\text{cm}$. Đường sinh dài ${{5*t}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\node[above right] at (.69,1.12) {$l$};
+\end{tikzpicture}
+\dongsai{Diện tích xung quanh bằng ${{12*t*t}}\pi\,\text{cm}^2$.}{Công thức diện tích xung quanh dùng đường sinh.}
+\dong{Diện tích đáy bằng ${{9*t*t}}\pi\,\text{cm}^2$.}
+\loigiai{Diện tích xung quanh bằng $\pi\cdot {{3*t}}\cdot {{5*t}}$, tức ${{15*t*t}}\pi\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b31:1}
+%@ v = chon(48,56)
+Một khối trụ được khoan một lỗ hình trụ xuyên suốt theo trục. Thể tích khối trước khi khoan là ${{v}}\pi\,\text{cm}^3$, thể tích phần bị khoan là $8\pi\,\text{cm}^3$. Điền số $k$ để thể tích phần còn lại bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,1.65){I}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(-1.4,0){B}
+\tkzDefPoint(1.4,1.65){C}
+\tkzDefPoint(-1.4,1.65){D}
+\fill[teal!12,even odd rule] (I) ellipse [x radius=1.4,y radius=.31]
+  (I) ellipse [x radius=.45,y radius=.12];
+\draw (I) ellipse [x radius=1.4,y radius=.31];
+\draw (I) ellipse [x radius=.45,y radius=.12];
+\draw (B) arc[start angle=180,end angle=360,x radius=1.4,y radius=.31];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.4,y radius=.31];
+\draw[dashed] (O) ellipse [x radius=.45,y radius=.12];
+\draw[dashed] (-.45,0) -- (-.45,1.65) (.45,0) -- (.45,1.65);
+\tkzDrawSegments(B,D A,C)
+\draw[teal!70!black] (0,1.65) -- node[above right] {$r$} (.45,1.65);
+\draw[teal!70!black] (0,1.65) -- node[above left] {$R$} (-1.4,1.65);
+\node[right] at (1.4,.82) {$h$};
+\end{tikzpicture}
+\shortans{{{v-8}}}
+\saithuong{{{v+8}}}{Hãy lấy thể tích khối ban đầu trừ thể tích phần bị khoan.}
+\loigiai{Thể tích phần còn lại bằng ${{v}}\pi\,\text{cm}^3$ trừ $8\pi\,\text{cm}^3$, được ${{v-8}}\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b31:2}
+%@ t = chon(1,2)
+Một chụp đèn không có đáy có dạng hình nón, bán kính đáy ${{5*t}}\,\text{cm}$ và chiều cao ${{12*t}}\,\text{cm}$. Điền số $k$ để diện tích xung quanh bằng $k\pi\,\text{cm}^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{tikzpicture}
+\shortans{{{65*t*t}}}
+\saithuong{{{60*t*t}}}{Công thức diện tích xung quanh dùng đường sinh.}
+\loigiai{Đường sinh dài $\sqrt{{{5*t}}^2+{{12*t}}^2}$, tức ${{13*t}}\,\text{cm}$. Diện tích xung quanh bằng $\pi\cdot {{5*t}}\cdot {{13*t}}$, tức ${{65*t*t}}\pi\,\text{cm}^2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b31:1}
+Một hộp hình trụ và một phễu hình nón có cùng diện tích đáy và chiều cao. Hộp chứa được $30\pi\,\text{cm}^3$. Điền số $k$ để dung tích phễu bằng $k\pi\,\text{cm}^3$.
+\begin{tikzpicture}
+\begin{scope}[xshift=-1.6cm,yscale=1.225]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2){I}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(1.25,2){B}
+\tkzDefPoint(-1.25,0){C}
+\tkzDefPoint(-1.25,2){D}
+\draw (I) ellipse [x radius=1.25,y radius=.28];
+\draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
+\tkzDrawSegments(C,D A,B)
+\tkzDrawSegments[dashed](O,I O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[right] at (1.25,1) {$h$};
+\end{scope}
+\begin{scope}[xshift=1.6cm]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,2.45){S}
+\tkzDefPoint(1.25,0){A}
+\tkzDefPoint(-1.25,0){B}
+\draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
+\draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
+\tkzDrawSegments(S,A S,B)
+\tkzDrawSegments[dashed](S,O O,A)
+\node[below=1pt] at (.62,-.28) {$r$};
+\node[left] at (0,1.22) {$h$};
+\end{scope}
+\end{tikzpicture}
+\shortans{10}
+\saithuong{30}{Hãy chia cho 3 khi tính thể tích hình nón.}
+\loigiai{Phễu có dung tích bằng một phần ba dung tích của hộp, tức $10\pi\,\text{cm}^3$.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,607 @@
+% =====================================================================
+% Toán 9 · Chương VIII · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b25 · phan: thong-ke
+% =====================================================================
+\chude{Phép thử ngẫu nhiên và không gian mẫu}
+
+\begin{tram}{Liệt kê không gian mẫu}
+\muctieu{Liệt kê đủ các kết quả có thể của phép thử ngẫu nhiên.}
+\yccd{Mô tả được không gian mẫu của phép thử ngẫu nhiên trong các mô hình đơn giản.}
+\kinang{k9-b25:1}
+
+\mannho{Phép thử và kết quả}
+\begin{exmatch}
+\muc{1}
+Nối mỗi phép thử với không gian mẫu. Với đồng xu, $S$ là mặt sấp và $N$ là mặt ngửa.
+\pair{Tung một đồng xu, ghi mặt xuất hiện}{$\{S;N\}$}
+\pair{Gieo một xúc xắc sáu mặt, ghi số chấm}{$\{1;2;3;4;5;6\}$}
+\loigiai{Đồng xu có hai mặt. Xúc xắc có sáu mặt mang số chấm từ $1$ đến $6$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Quay kim và ghi chữ ở ô kim chỉ khi dừng. Nếu kim dừng trên vạch chia thì quay lại. Chọn không gian mẫu.
+\begin{tikzpicture}
+\fill[teal!18] (0,0)--(0,1.2) arc[start angle=90,end angle=210,radius=1.2]--cycle;
+\fill[orange!20] (0,0)--(-1.03923,-.6) arc[start angle=210,end angle=330,radius=1.2]--cycle;
+\fill[blue!15] (0,0)--(1.03923,-.6) arc[start angle=330,end angle=450,radius=1.2]--cycle;
+\draw (0,0) circle[radius=1.2];
+\draw (0,1.2)--(0,0)--(-1.03923,-.6) (0,0)--(1.03923,-.6);
+\node at (-.67,.39) {$A$};
+\node at (0,-.77) {$B$};
+\node at (.67,.39) {$C$};
+\draw[->,thick] (0,0)--(.40,.25);
+\fill (0,0) circle[radius=.045];
+\end{tikzpicture}
+\choice{\True $\{A;B;C\}$}{$\{C\}$ \sai{Vị trí vẽ của kim chỉ là một ví dụ. Hãy xét mọi ô kim có thể chỉ.}}{$\{A;B\}$ \sai{Mỗi ô có chữ đều có thể được kim chỉ.}}
+\loigiai{Kim có thể chỉ vào một trong ba ô mang chữ $A$, $B$ và $C$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Mỗi hộp có các thẻ mang số trong bảng. Nối phép thử rút một thẻ với không gian mẫu khi ghi số trên thẻ.
+$\begin{array}{c|cc}\text{Hộp A}&{{a}}&{{a+1}}\\\text{Hộp B}&{{a+2}}&{{a+3}}\end{array}$
+\pair{Rút một thẻ từ hộp A}{$\{{{a}};{{a+1}}\}$}
+\pair{Rút một thẻ từ hộp B}{$\{{{a+2}};{{a+3}}\}$}
+\loigiai{Mỗi số trên hàng của một hộp là một kết quả có thể khi rút thẻ từ hộp đó.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Rút một thẻ trong bảng và ghi số trên thẻ. Điền không gian mẫu. \dien{$\{{{a}};{{a+2}};{{a+4}}\}$}
+$\begin{array}{c|ccc}\text{Số trên thẻ}&{{a}}&{{a+2}}&{{a+4}}\end{array}$
+\thenhieu{$\{{{a}};{{a+2}}\}$}{$\{{{a}};{{a+1}};{{a+2}}\}$}
+\loigiai{Không gian mẫu gồm đúng ba số ghi trên các thẻ.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(1, 3, 5)
+Rút một bóng trong hộp có hai bóng như trong bảng. Nối cách ghi kết quả với không gian mẫu.
+$\begin{array}{c|cc}\text{Màu bóng}&\text{Đỏ}&\text{Xanh}\\\text{Số trên bóng}&{{a}}&{{a}}\end{array}$
+\pair{Ghi màu bóng}{$\{\text{Đỏ};\text{Xanh}\}$}
+\pair{Ghi số trên bóng}{$\{{{a}}\}$}
+\loigiai{Có hai màu khác nhau nhưng cả hai bóng cùng mang một số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Rút một thẻ trong bảng và ghi thẻ mang số chẵn hay số lẻ. Chọn không gian mẫu.
+$\begin{array}{c|ccc}\text{Số trên thẻ}&{{2*a}}&{{2*a+1}}&{{2*a+2}}\end{array}$
+\choice{\True $\{\text{Chẵn};\text{Lẻ}\}$}{$\{{{2*a}};{{2*a+1}};{{2*a+2}}\}$ \sai{Phép thử chỉ ghi tính chẵn, lẻ của số trên thẻ.}}{$\{\text{Chẵn}\}$ \sai{Trong bảng có cả thẻ mang số lẻ.}}
+\loigiai{Có thẻ mang số chẵn và có thẻ mang số lẻ, nên cả hai đều là kết quả có thể.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Có ba thẻ ghi số như trong bảng. Nối cách ghi kết quả khi rút một thẻ với không gian mẫu.
+$\begin{array}{c|ccc}\text{Số trên thẻ}&{{a}}&{{a}}&{{a+1}}\end{array}$
+\pair{Ghi số trên thẻ}{$\{{{a}};{{a+1}}\}$}
+\pair{Ghi số trên thẻ lớn hơn ${{a+1}}$ hay không}{$\{\text{Không}\}$}
+\loigiai{Chỉ có hai số khác nhau trên các thẻ và mọi số đều không vượt quá ${{a+1}}$.}
+\end{exmatch}
+
+\mannho{Liệt kê đủ}
+\begin{ex}
+\muc{1}
+Tung một đồng xu hai lần. Ghi hai mặt theo thứ tự tung, với $S$ là sấp và $N$ là ngửa. Dùng sơ đồ cây để chọn không gian mẫu.
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+\node (goc) at (0,0) {Bắt đầu};
+\node (s) at (2,.65) {$S$};
+\node (n) at (2,-.65) {$N$};
+\node (ss) at (3.45,1) {$S$};
+\node (sn) at (3.45,.32) {$N$};
+\node (ns) at (3.45,-.32) {$S$};
+\node (nn) at (3.45,-1) {$N$};
+\node at (2,1.45) {Lần 1};
+\node at (3.45,1.45) {Lần 2};
+\draw (goc)--(s) (goc)--(n) (s)--(ss) (s)--(sn) (n)--(ns) (n)--(nn);
+\end{tikzpicture}
+\choice{\True $\{SS;SN;NS;NN\}$}{$\{SS;SN;NN\}$ \sai{Hai lượt tung có thứ tự. Sấp rồi ngửa khác với ngửa rồi sấp.}}{$\{SN;NS\}$ \sai{Hai lần tung có thể cho cùng một mặt.}}
+\loigiai{Đọc mỗi đường đi từ trái sang phải, ta được $SS$, $SN$, $NS$ và $NN$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Rút một bóng từ hộp trong hình và ghi số trên bóng. Chọn không gian mẫu.
+\begin{tikzpicture}
+\draw[thick] (0,1.25)--(0,0)--(3.25,0)--(3.25,1.25);
+\foreach \x/\nhan/\mau in {.55/1/teal,1.63/3/orange,2.71/5/blue} {
+  \draw[fill=\mau!18] (\x,.52) circle[radius=.36];
+  \node at (\x,.52) {$\nhan$};
+}
+\end{tikzpicture}
+\choice{\True $\{1;3;5\}$}{$\{1;2;3;4;5\}$ \sai{Chỉ lấy các số thực sự có trên bóng trong hộp.}}{$\{1;5\}$ \sai{Hãy đọc cả số ghi trên quả bóng ở giữa hộp.}}
+\loigiai{Ba quả bóng mang các số $1$, $3$ và $5$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Rút một thẻ ở mỗi hàng rồi ghi cặp số (hàng trên; hàng dưới). Điền kết quả còn thiếu trong danh sách $(1;{{a}})$, $(1;{{a+1}})$, $(2;{{a}})$ và \dien{$(2;{{a+1}})$}.
+$\begin{array}{c|cc}\text{Hàng trên}&1&2\\\text{Hàng dưới}&{{a}}&{{a+1}}\end{array}$
+\thenhieu{$({{a+1}};2)$}{$(2;{{a+2}})$}
+\loigiai{Số $2$ ở hàng trên ghép được với cả hai số ở hàng dưới.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1, 2)
+Rút một thẻ trong bảng và ghi phần dư khi chia số trên thẻ cho $3$. Chọn không gian mẫu.
+$\begin{array}{c|ccc}\text{Số trên thẻ}&9&{{9+a}}&12\end{array}$
+\choice{\True $\{0;{{a}}\}$}{$\{0;1;2\}$ \sai{Các phần dư phải xuất hiện từ những số trên thẻ đã cho.}}{$\{{{a}}\}$ \sai{Chia hết cũng cho một phần dư.}}
+\loigiai{Các phần dư lần lượt là $0$, ${{a}}$, $0$. Liệt kê mỗi phần dư đúng một lần.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 5, 8)
+Rút lần lượt hai thẻ trong bảng, không hoàn lại. Ghi theo thứ tự rút. Nếu danh sách đã có $({{a}};{{a+1}})$ thì còn thiếu \dien{$({{a+1}};{{a}})$}.
+$\begin{array}{c|cc}\text{Số trên thẻ}&{{a}}&{{a+1}}\end{array}$
+\thenhieu{$({{a}};{{a}})$}{$({{a+1}};{{a+1}})$}
+\loigiai{Đổi thứ tự hai thẻ cho kết quả còn lại. Mỗi thẻ chỉ được rút một lần.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1, 4, 7)
+Rút một thẻ trong bảng và ghi số trên thẻ. Chọn danh sách liệt kê mỗi kết quả đúng một lần.
+$\begin{array}{c|cccc}\text{Số trên thẻ}&{{a}}&{{a+2}}&{{a+2}}&{{a+3}}\end{array}$
+\choice{\True ${{a}}$, ${{a+2}}$, ${{a+3}}$}{${{a}}$, ${{a+2}}$, ${{a+2}}$, ${{a+3}}$ \sai{Hai thẻ cùng số cho cùng kết quả khi chỉ ghi số.}}{${{a}}$, ${{a+3}}$ \sai{Số trên hai thẻ ở giữa vẫn là một kết quả có thể.}}
+\loigiai{Mỗi số khác nhau trong bảng xuất hiện đúng một lần trong danh sách kết quả.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Rút một trong các thẻ ở hình. Nối mỗi cách ghi kết quả với không gian mẫu.
+\begin{tikzpicture}
+\foreach \x/\nhan in {0/4,1/6,2/8} {
+  \draw[rounded corners=2pt,fill=teal!12] (\x,0) rectangle ++(.7,.92);
+  \node at ({\x+.35},.46) {$\nhan$};
+}
+\end{tikzpicture}
+\pair{Ghi số trên thẻ}{$\{4;6;8\}$}
+\pair{Ghi phần dư khi chia số trên thẻ cho $2$}{$\{0\}$}
+\loigiai{Ba thẻ mang ba số khác nhau, nhưng cả ba số đều chia hết cho $2$.}
+\end{exmatch}
+
+\mannho{Thiếu, thừa}
+\begin{exloi}
+\muc{2}
+Rút một bóng và ghi màu. Hộp có bóng đỏ và bóng xanh. Chạm vào lần ghi thứ hai của màu bị lặp.
+\dong{Đỏ}
+\dong{Xanh}
+\dongsai{Đỏ}{Một màu chỉ được liệt kê một lần.}
+\loigiai{Không gian mẫu có hai kết quả là đỏ và xanh, mỗi màu chỉ ghi một lần.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 4, 6)
+Rút một thẻ trong bảng và ghi số. Chạm vào dòng nêu kết quả không thể xảy ra.
+$\begin{array}{c|ccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+3}}\end{array}$
+\dong{Rút được thẻ ghi ${{a+3}}$.}
+\dongsai{Rút được thẻ ghi ${{a+2}}$.}{Hãy kiểm tra số này có xuất hiện trong bảng không.}
+\dong{Rút được thẻ ghi ${{a}}$.}
+\loigiai{Không có thẻ nào ghi ${{a+2}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1, 3, 5)
+Rút một thẻ ở mỗi hàng và ghi cặp số (hàng trên; hàng dưới). Bổ sung kết quả vào danh sách $({{a}};2)$, $({{a}};4)$, $({{a+1}};4)$ và \dien{$({{a+1}};2)$}.
+$\begin{array}{c|cc}\text{Hàng trên}&{{a}}&{{a+1}}\\\text{Hàng dưới}&2&4\end{array}$
+\thenhieu{$({{a}};4)$}{$({{a+1}};3)$}
+\loigiai{Còn thiếu cặp ghép số ${{a+1}}$ ở hàng trên với số $2$ ở hàng dưới.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 3, 5)
+Rút một thẻ ở mỗi hàng và ghi cặp số (hàng trên; hàng dưới). Chạm vào dòng đã đảo thứ tự hai hàng.
+$\begin{array}{c|cc}\text{Hàng trên}&{{a}}&{{a+1}}\\\text{Hàng dưới}&{{a+3}}&{{a+4}}\end{array}$
+\dong{$({{a}};{{a+3}})$}
+\dong{$({{a+1}};{{a+4}})$}
+\dongsai{$({{a+4}};{{a}})$}{Số đứng trước phải lấy ở hàng trên.}
+\loigiai{Cặp ghép hai số đó phải viết là $({{a}};{{a+4}})$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2, 4, 6)
+Rút hai thẻ liên tiếp, không hoàn lại, rồi ghi số theo thứ tự rút. Xếp các cặp vào đúng nhóm.
+$\begin{array}{c|ccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+2}}\end{array}$
+\nhom{Có thể}{$({{a}};{{a+1}})$}{$({{a+2}};{{a}})$}
+\nhom{Không thể}{$({{a+1}};{{a+1}})$ \sai{Chỉ có một thẻ mang số đó và thẻ đã rút không được trả lại.}}
+\loigiai{Có thể rút hai thẻ mang hai số khác nhau theo bất kì thứ tự nào.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 4, 7)
+Rút hai thẻ liên tiếp, có hoàn lại, rồi ghi số theo thứ tự rút. Chạm vào nhận xét sai.
+$\begin{array}{c|cc}\text{Số trên thẻ}&{{a}}&{{a+2}}\end{array}$
+\dong{Có thể được $({{a+2}};{{a+2}})$.}
+\dongsai{Phải bỏ $({{a+2}};{{a}})$ vì trùng với $({{a}};{{a+2}})$.}{Kết quả ghi theo thứ tự rút nên đổi chỗ hai số cho kết quả khác.}
+\dong{Có thể được $({{a}};{{a}})$.}
+\loigiai{Bốn cặp đều có thể xảy ra vì thẻ rút lần đầu được trả lại và thứ tự rút được ghi lại.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4, 6)
+Rút một thẻ và ghi số trên thẻ. Bạn An đã ghi ${{a}}$ và ${{a+1}}$. An còn thiếu số nào?
+$\begin{array}{c|cccc}\text{Số trên thẻ}&{{a}}&{{a+3}}&{{a+1}}&{{a+3}}\end{array}$
+\shortans{{{a+3}}}
+\saithuong{{{a+2}}}{Không phải mọi số nằm giữa số nhỏ nhất và số lớn nhất đều có trên thẻ.}
+\loigiai{Hai thẻ mang số ${{a+3}}$ cho cùng một kết quả đang thiếu trong danh sách.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Đếm số phần tử không gian mẫu}
+\muctieu{Đếm kết quả có thể bằng cách dùng bảng, sơ đồ hoặc ghép cặp.}
+\yccd{Tính được số phần tử của không gian mẫu trong các phép thử đơn giản.}
+\kinang{k9-b25:2}
+
+\mannho{Hai đồng xu}
+\begin{exfb}
+\muc{1}
+Tung hai đồng xu, ghi mặt của đồng xu thứ nhất rồi đến đồng xu thứ hai. Không gian mẫu có bao nhiêu phần tử?
+\shortans{4}
+\saithuong{3}{Mặt sấp rồi mặt ngửa khác với mặt ngửa rồi mặt sấp khi ghi theo thứ tự.}
+\saithuong{2}{Mỗi kết quả phải ghi mặt của cả hai đồng xu.}
+\loigiai{Với $S$ là sấp và $N$ là ngửa, các kết quả có thể là $SS$, $SN$, $NS$ và $NN$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Tung hai đồng xu và ghi số mặt ngửa. Không gian mẫu có bao nhiêu phần tử?
+\choice{\True $3$}{$4$ \sai{Một sấp một ngửa cho cùng một số mặt ngửa dù đổi vị trí hai đồng xu.}}{$2$ \sai{Cần tính cả trường hợp cả hai đồng xu đều sấp.}}
+\loigiai{Số mặt ngửa có thể là $0$, $1$ hoặc $2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5, 6)
+Tung một đồng xu và quay kim vào một trong ${{a}}$ ô có chữ khác nhau. Ghi mặt đồng xu và chữ kim chỉ. Có \dien{${{2*a}}$} kết quả.
+\thenhieu{${{a+2}}$}{${{a}}$}
+\loigiai{Mỗi mặt đồng xu ghép được với từng chữ, nên có $2\cdot{{a}}={{2*a}}$ kết quả.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4)
+Tung hai đồng xu rồi rút một trong ${{a}}$ thẻ mang các số khác nhau. Ghi hai mặt theo thứ tự và số trên thẻ. Có bao nhiêu kết quả?
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Cần ghép số trên thẻ với cả cặp mặt của hai đồng xu.}
+\loigiai{Mỗi cặp mặt trong bốn cặp mặt ghép được với từng số trên thẻ, nên có $4\cdot{{a}}={{4*a}}$ kết quả.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5, 6)
+Tung một đồng xu rồi gieo một xúc xắc sáu mặt. Ghi mặt đồng xu và số chấm. Nối mỗi yêu cầu với số kết quả thỏa mãn.
+\pair{Mặt sấp và số chấm từ $1$ đến ${{a}}$}{${{a}}$}
+\pair{Mặt bất kì và số chấm bằng ${{a}}$}{$2$}
+\loigiai{Khi đã cố định mặt đồng xu, đếm các số chấm được phép. Khi đã cố định số chấm, đếm hai mặt đồng xu.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Tung một đồng xu rồi gieo một xúc xắc sáu mặt. Ghi (mặt đồng xu; số chấm), với $S$ là sấp và $N$ là ngửa. Chạm vào cặp ghi sai thứ tự.
+\dong{$(S;{{a}})$}
+\dongsai{$({{a}};N)$}{Trong mỗi cặp, mặt đồng xu phải đứng trước số chấm.}
+\dong{$(N;{{a+1}})$}
+\loigiai{Cặp ghi sai thứ tự phải được viết là $(N;{{a}})$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Tung hai đồng xu và ghi mặt theo thứ tự. Với $S$ là sấp và $N$ là ngửa, xếp mỗi danh sách theo việc đã đủ bốn kết quả khác nhau hay chưa.
+\nhom{Đã đủ}{$SS;SN;NS;NN$}
+\nhom{Chưa đủ}{$SS;SN;NN$ \sai{Hãy xét cả ngửa rồi sấp.}}{$SS;SN;SN;NN$ \sai{Danh sách có một kết quả bị lặp.}}
+\loigiai{Mỗi mặt của đồng xu thứ nhất ghép với hai mặt của đồng xu thứ hai, nên cần đủ bốn cặp khác nhau.}
+\end{expl}
+
+\mannho{Hai xúc xắc}
+\begin{exfb}
+\muc{1}
+Gieo một xúc xắc sáu mặt hai lần và ghi cặp số chấm theo thứ tự. Không gian mẫu trong bảng có bao nhiêu phần tử?
+\begin{tikzpicture}[x=.91cm,y=.47cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\node at (4,7.55) {Lần 2};
+\node[rotate=90] at (-.42,3) {Lần 1};
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node at ({\j+.5},{6.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\shortans{36}
+\saithuong{12}{Mỗi kết quả ở lần đầu ghép được với mọi kết quả ở lần sau.}
+\saithuong{21}{Hai cặp đổi chỗ cho nhau là hai kết quả khác nhau.}
+\loigiai{Sáu hàng kết quả, mỗi hàng có sáu ô, nên có $6\cdot 6=36$ phần tử.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Gieo một xúc xắc sáu mặt hai lần, ghi số chấm theo thứ tự. Theo bảng, có \dien{${{7-a}}$} kết quả lần đầu được $3$ chấm, lần sau được ít nhất ${{a}}$ chấm.
+\begin{tikzpicture}[x=.91cm,y=.47cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\node at (4,7.55) {Lần 2};
+\node[rotate=90] at (-.42,3) {Lần 1};
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node at ({\j+.5},{6.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\thenhieu{${{6-a}}$}{${{a}}$}
+\loigiai{Trong hàng lần đầu được $3$ chấm, đếm các ô từ cột ${{a}}$ tới cột $6$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Có bao nhiêu kết quả lần đầu được không quá ${{a}}$ chấm?
+\shortans{{{6*a}}}
+\saithuong{{{a+6}}}{Mỗi số chấm ở lần đầu ghép được với từng số chấm ở lần sau.}
+\loigiai{Có ${{a}}$ số chấm thỏa mãn ở lần đầu, mỗi số ghép được với sáu số chấm ở lần sau, nên có ${{a}}\cdot6={{6*a}}$ kết quả.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Bảng trích hai ô. Chạm vào nhận xét sai.
+$\begin{array}{c|cc}\text{Ô}&A&B\\\text{Kết quả}&(1;{{a}})&({{a}};1)\end{array}$
+\dong{Ô A là một kết quả có thể.}
+\dong{Ô B là một kết quả có thể.}
+\dongsai{Chỉ đếm một trong hai ô vì chúng có cùng hai số.}{Hai số giống nhau nhưng thứ tự của chúng trong hai ô khác nhau.}
+\loigiai{Vì ${{a}}\ne1$, cặp $(1;{{a}})$ và cặp $({{a}};1)$ là hai kết quả khác nhau.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4)
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Có bao nhiêu kết quả mà mỗi lần đều được không quá ${{a}}$ chấm?
+\shortans{{{a*a}}}
+\saithuong{{{6*a}}}{Giới hạn số chấm áp dụng cho cả hai lần gieo.}
+\loigiai{Mỗi lần có ${{a}}$ số chấm thỏa mãn, nên có ${{a}}\cdot{{a}}={{a*a}}$ kết quả.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Gieo một xúc xắc sáu mặt hai lần và ghi số chấm theo thứ tự. Lần đầu được ${{a}}$ chấm. Nối điều kiện ở lần sau với số kết quả.
+\pair{Được $5$ chấm}{$1$}
+\pair{Không được $5$ chấm}{$5$}
+\loigiai{Trong hàng lần đầu được ${{a}}$ chấm, chỉ cột $5$ cho kết quả lần sau được $5$ chấm. Năm cột kia cho các kết quả lần sau không được $5$ chấm.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Gieo hai xúc xắc sáu mặt và ghi số chấm theo thứ tự. Có bao nhiêu cặp mà hai số chấm bằng nhau?
+\choice{\True $6$}{$12$ \sai{Mỗi số chấm chỉ ghép với chính nó một lần.}}{$1$ \sai{Hai số chấm có thể cùng bằng bất kì số nào trên xúc xắc.}}
+\loigiai{Mỗi số từ $1$ đến $6$ cho đúng một cặp gồm hai số bằng nhau.}
+\end{ex}
+
+\mannho{Chọn hai bạn}
+\begin{exfb}
+\muc{2}
+Chọn ngẫu nhiên hai trong bốn bạn An, Bình, Chi và Duy, không phân vai. Có bao nhiêu cặp có thể chọn?
+\shortans{6}
+\saithuong{12}{Chọn An và Bình cũng là chọn Bình và An khi không phân vai.}
+\loigiai{Ghép An với ba bạn còn lại, ghép Bình với Chi hoặc Duy, rồi ghép Chi với Duy. Có $3+2+1=6$ cặp.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(4, 5)
+Chọn hai bạn khác nhau, gồm đúng một bạn mỗi nhóm trong bảng. Điền số cặp có thể chọn. \dien{${{2*n}}$}
+$\begin{array}{c|cc}\text{Nhóm}&A&B\\\text{Số bạn}&2&{{n}}\end{array}$
+\thenhieu{${{n+2}}$}{${{4*n}}$}
+\loigiai{Mỗi bạn nhóm A có thể ghép với từng bạn nhóm B, nên có $2\cdot{{n}}={{2*n}}$ cặp.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(4, 5)
+Chọn hai bạn như trong bảng. Có bao nhiêu cặp có thể chọn?
+$\begin{array}{c|l}\text{Số bạn trong nhóm}&{{n}}\\\text{Cách chọn}&\text{Có An và một bạn khác}\end{array}$
+\shortans{{{n-1}}}
+\saithuong{{{n}}}{An đã được chọn. Bạn còn lại phải khác An.}
+\loigiai{Ghép An với một trong ${{n-1}}$ bạn còn lại.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(4, 5)
+Chọn ngẫu nhiên hai bạn khác nhau trong nhóm và không phân vai. Chạm vào cách đếm sai.
+$\begin{array}{c|cc}\text{Số bạn}&{{n}}&\text{Có An và Bình}\end{array}$
+\dong{An và Bình tạo được một cặp.}
+\dongsai{Chọn An rồi Bình và chọn Bình rồi An là hai cặp khác nhau.}{Đổi thứ tự gọi tên vẫn là cùng một cặp vì hai bạn không được phân vai.}
+\dong{Một bạn không ghép cặp với chính mình.}
+\loigiai{Cặp chỉ phụ thuộc vào hai người được chọn khi hai người không được phân vai.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5, 6)
+Chọn hai bạn theo hai vai khác nhau. Dựa vào bảng, có bao nhiêu cách chọn?
+$\begin{array}{c|l}\text{Số bạn}&{{n}}\\\text{Người đọc đề}&\text{Chọn một bạn}\\\text{Người ghi kết quả}&\text{Chọn một bạn khác}\end{array}$
+\shortans{{{n*(n-1)}}}
+\saithuong{{{n*(n-1)/2}}}{Đổi vai của hai bạn cho một cách chọn khác.}
+\loigiai{Có ${{n}}$ cách chọn người đọc đề, mỗi cách có ${{n-1}}$ cách chọn người ghi kết quả.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(7, 9)
+Chọn hai bạn trong nhóm có tên An và Bình. Nối yêu cầu với số cặp có thể chọn.
+$\begin{array}{c|c}\text{Số bạn trong nhóm}&{{n}}\end{array}$
+\pair{Chọn cả An và Bình}{$1$}
+\pair{Chọn An và một bạn khác Bình}{${{n-2}}$}
+\loigiai{Chọn cả hai bạn đã nêu chỉ có một cặp. Nếu chọn An nhưng không chọn Bình thì có ${{n-2}}$ bạn có thể ghép với An.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5)
+Đội có $3$ bạn lớp 9A và ${{a}}$ bạn lớp 9B. Chọn một bạn ở mỗi lớp để phỏng vấn nhau. Có bao nhiêu cặp có thể chọn?
+\shortans{{{3*a}}}
+\saithuong{{{3+a}}}{Mỗi bạn lớp 9A có thể ghép với từng bạn lớp 9B.}
+\loigiai{Có $3\cdot{{a}}={{3*a}}$ cặp gồm một bạn ở mỗi lớp.}
+\end{exfb}
+
+\mannho{Ba đồng xu}
+\begin{exfb}
+\muc{2}
+Tung ba đồng xu, ghi mặt của ba đồng xu theo thứ tự từ đồng xu thứ nhất đến đồng xu thứ ba. Không gian mẫu có bao nhiêu phần tử?
+\shortans{8}
+\saithuong{6}{Mỗi cặp mặt của hai đồng xu đầu ghép được với cả hai mặt của đồng xu thứ ba.}
+\saithuong{4}{Bốn kết quả mới chỉ xét hai đồng xu đầu.}
+\loigiai{Mỗi đồng xu có hai mặt, nên có $2\cdot2\cdot2=8$ kết quả.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Tung ba đồng xu và ghi mặt theo thứ tự. Có bao nhiêu kết quả mà cả ba đồng xu đều ngửa?
+\choice{\True $1$}{$3$ \sai{Số đồng xu ngửa trong một kết quả khác với số kết quả cần đếm.}}{$8$ \sai{Chỉ đếm kết quả thỏa mãn yêu cầu cả ba mặt đều ngửa.}}
+\loigiai{Chỉ một trong tám kết quả là cả ba đồng xu đều ngửa.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1, 2)
+Tung ba đồng xu và ghi mặt theo thứ tự. Nếu ${{a}}$ đồng xu đầu tiên đều sấp thì số kết quả có thể được tính bằng \dien{$2^{{{3-a}}}$}.
+\thenhieu{$2^{{{a}}}$}{$2^3$}
+\loigiai{Mặt của ${{a}}$ đồng xu đầu tiên đã được cố định. Mỗi đồng xu trong số ${{3-a}}$ đồng xu còn lại có hai mặt có thể xuất hiện.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Tung ba đồng xu và ghi mặt theo thứ tự. Có bao nhiêu kết quả có đúng ${{a}}$ mặt ngửa?
+\shortans{3}
+\saithuong{{{a}}}{Hãy đếm các cách sắp mặt sấp và mặt ngửa theo thứ tự.}
+\loigiai{Với một mặt ngửa, chọn vị trí của mặt ngửa. Với hai mặt ngửa, chọn vị trí của mặt sấp. Trong cả hai trường hợp đều có ba vị trí để chọn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1, 3)
+Tung ba đồng xu và ghi mặt theo thứ tự. Có \dien{${{8-(4-a)}}$} kết quả mà số mặt ngửa khác ${{a}}$.
+\thenhieu{${{4-a}}$}{$8$}
+\loigiai{Có ba kết quả với đúng một mặt ngửa và một kết quả với đúng ba mặt ngửa. Loại nhóm có đúng ${{a}}$ mặt ngửa, còn ${{8-(4-a)}}$ kết quả.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3)
+Tung ba đồng xu, ghi mặt theo thứ tự. Xét các kết quả mà ${{a}}$ đồng xu đầu tiên cùng mặt. Chạm vào nhận xét sai.
+\dong{Cả ba mặt sấp là một kết quả như vậy.}
+\dongsai{Chỉ có đúng một kết quả như vậy.}{Các mặt giống nhau có thể đều sấp hoặc đều ngửa.}
+\dong{Cả ba mặt ngửa là một kết quả như vậy.}
+\loigiai{Đã có ít nhất hai kết quả như vậy là cả ba mặt sấp và cả ba mặt ngửa.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Tung ba đồng xu và chỉ ghi số mặt ngửa. Chọn không gian mẫu.
+\choice{\True $\{0;1;2;3\}$}{$\{1;2;3\}$ \sai{Có thể cả ba đồng xu đều sấp.}}{$\{0;3\}$ \sai{Ba đồng xu có thể cho các mặt khác nhau.}}
+\loigiai{Số mặt ngửa có thể là $0$, $1$, $2$ hoặc $3$.}
+\end{ex}
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k9-b25:1}
+Rút một thẻ trong hình. Nối mỗi cách ghi kết quả với không gian mẫu.
+\begin{tikzpicture}
+\foreach \x/\nhan/\mau in {0/2/teal,1/2/orange,2/5/teal,3/7/orange} {
+  \draw[rounded corners=2pt,fill=\mau!18] (\x,0) rectangle ++(.69,.92);
+  \node at ({\x+.345},.46) {$\nhan$};
+}
+\end{tikzpicture}
+\pair{Ghi số trên thẻ}{$\{2;5;7\}$}
+\pair{Ghi số trên thẻ có nhỏ hơn $8$ hay không}{$\{\text{Có}\}$}
+\loigiai{Có ba số khác nhau trên các thẻ. Mọi số trên thẻ đều nhỏ hơn $8$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b25:2}
+%@ a = chon(2, 3, 4)
+Các ô trên mỗi vòng quay mang các chữ khác nhau. Quay cả hai vòng, ghi cặp chữ theo thứ tự hai vòng. Nếu kim dừng trên vạch chia thì quay lại. Có bao nhiêu kết quả?
+$\begin{array}{c|cc}\text{Vòng quay}&\text{Thứ nhất}&\text{Thứ hai}\\\text{Số ô}&{{a}}&3\end{array}$
+\shortans{{{3*a}}}
+\saithuong{{{a+3}}}{Mỗi chữ trên vòng quay thứ nhất ghép với từng chữ trên vòng quay thứ hai.}
+\loigiai{Có ${{a}}\cdot3={{3*a}}$ cặp chữ theo thứ tự.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b25:1}
+%@ a = chon(2, 4, 6)
+Rút hai thẻ có hoàn lại, ghi số theo thứ tự rút. Bổ sung cặp còn thiếu vào danh sách $({{a}};{{a}})$, $({{a}};{{a+1}})$, $({{a+1}};{{a}})$ và \dien{$({{a+1}};{{a+1}})$}.
+$\begin{array}{c|cc}\text{Số trên thẻ}&{{a}}&{{a+1}}\end{array}$
+\thenhieu{$({{a+1}};{{a}})$}{$({{a+1}};{{a+2}})$}
+\loigiai{Còn thiếu cặp rút được cùng thẻ ghi ${{a+1}}$ ở cả hai lần.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b25:2}
+%@ a = chon(3, 4)
+Mai có ${{a}}$ chiếc áo khác nhau và $5$ chiếc quần khác nhau. Có bao nhiêu cách chọn một áo và một quần?
+\shortans{{{5*a}}}
+\saithuong{{{a+5}}}{Mỗi chiếc áo có thể ghép với từng chiếc quần.}
+\loigiai{Có ${{a}}\cdot5={{5*a}}$ cách chọn.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b25:1}
+%@ a = chon(1, 3, 5)
+Rút hai thẻ không hoàn lại và ghi tổng hai số trên thẻ. Chạm vào dòng sai.
+$\begin{array}{c|ccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+2}}\end{array}$
+\dong{Tổng ${{2*a+1}}$ có thể xảy ra.}
+\dongsai{Tổng ${{2*a+4}}$ có thể xảy ra.}{Muốn có tổng này phải rút hai lần thẻ mang số lớn nhất.}
+\dong{Tổng ${{2*a+3}}$ có thể xảy ra.}
+\loigiai{Hai số lớn nhất chỉ cho tổng ${{2*a+3}}$ vì không được rút lại cùng một thẻ.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b25:2}
+Tung ba đồng xu và ghi mặt theo thứ tự. Có bao nhiêu kết quả mà cả ba đồng xu cùng mặt?
+\choice{\True $2$}{$1$ \sai{Cùng mặt có thể là cùng sấp hoặc cùng ngửa.}}{$3$ \sai{Số đồng xu đem tung khác với số kết quả cùng mặt.}}
+\loigiai{Hai kết quả cùng mặt là cả ba mặt sấp và cả ba mặt ngửa.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b25:1}
+Trong một hộp có bóng đỏ và bóng xanh. Rút liên tiếp hai bóng có hoàn lại và ghi số bóng đỏ rút được. Chọn không gian mẫu.
+\choice{\True $\{0;1;2\}$}{$\{1;2\}$ \sai{Có thể rút được bóng xanh trong cả hai lần.}}{$\{\text{Đỏ};\text{Xanh}\}$ \sai{Kết quả cần ghi là số bóng đỏ sau hai lần rút.}}
+\loigiai{Hai lần rút có thể cho không có bóng đỏ, một bóng đỏ hoặc hai bóng đỏ.}
+\end{ex}
+\end{tram}

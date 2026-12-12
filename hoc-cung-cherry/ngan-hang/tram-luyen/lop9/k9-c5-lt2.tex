@@ -1,0 +1,1082 @@
+% =====================================================================
+% Toán 9 · Chương V. Đường tròn · Luyện tập chung · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-c5-lt2 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Xét giao điểm qua khoảng cách}
+\muctieu{Dùng đường nối tâm để tìm khoảng cách đến đường thẳng và xét vị trí tương đối.}
+\yccd{Mô tả được ba vị trí tương đối của đường thẳng và đường tròn. Mô tả được ba vị trí tương đối của hai đường tròn.}
+\kinang{k9-c5-lt2:1}
+
+\mannho{Tìm khoảng cách đến đường thẳng}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2)
+Đường thẳng $d$ vuông góc với $OP$ tại $H$ nằm giữa hai tâm $O,P$. Biết $OP={{7*a}}$, $OH={{3*a}}$. Tính khoảng cách từ $P$ đến $d$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.5,0){O}
+\tkzDefPoint(2,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.5,1.45){U}
+\tkzDefPoint(2,1){V}
+\tkzDefPoint(0,-1.8){D}
+\tkzDefPoint(0,1.8){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{7*a}}}{Đoạn vuông góc từ $P$ đến $d$ kéo dài đến $H$.}
+\loigiai{Khoảng cách từ $P$ đến $d$ bằng $PH=OP-OH={{4*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hai tâm $O,P$ cùng phía đối với $d$. Biết $OP$ vuông góc với $d$ tại $H$ và $P$ nằm giữa $O,H$. Biểu thức nào tính khoảng cách từ $O$ đến $d$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2.5,0){O}
+\tkzDefPoint(-1,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-2.5,1.7){U}
+\tkzDefPoint(-1,0.45){V}
+\tkzDefPoint(0,-2.05){D}
+\tkzDefPoint(0,2.05){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,P P,H)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\choice{\True $OP+PH$}{$OP-PH$ \sai{Khi đi từ $O$ qua $P$ đến $H$, hai đoạn đi liền nhau.}}
+\loigiai{Ta có $OH=OP+PH$ vì $P$ nằm giữa $O,H$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 2)
+Đường thẳng $d$ vuông góc với $OP$ tại $H$. Hai tâm $O,P$ khác phía đối với $d$ và cách $d$ lần lượt ${{5*a}}$ và ${{6*a}}$. Điền độ dài $OP$. \dien{${{11*a}}$}
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.8,0){O}
+\tkzDefPoint(2.16,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.8,1.25){U}
+\tkzDefPoint(2.16,1.4){V}
+\tkzDefPoint(0,-1.75){D}
+\tkzDefPoint(0,1.75){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\thenhieu{${{a}}$}{${{6*a}}$}
+\loigiai{Vì $H$ nằm giữa $O,P$ nên $OP=OH+PH={{11*a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc với $d$ tại $H$ và nằm khác phía đối với $d$. Biết $OH={{3*a}}$, $PH={{5*a}}$. Nối mỗi đường tròn với đường kính.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.05,0){O}
+\tkzDefPoint(1.75,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.05,1.05){U}
+\tkzDefPoint(1.75,1.75){V}
+\tkzDefPoint(0,-2.1){D}
+\tkzDefPoint(0,2.1){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\pair{$(O)$}{${{6*a}}$}
+\pair{$(P)$}{${{10*a}}$}
+\loigiai{Mỗi đường kính bằng hai lần khoảng cách từ tâm đến tiếp tuyến.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 2)
+Đường thẳng $d$ vuông góc với $OP$ tại $H$, theo thứ tự $O,P,H$. Biết $OP={{2*a}}$, $PH={{3*a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2,0){O}
+\tkzDefPoint(-1.2,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-2,1.3){U}
+\tkzDefPoint(-1.2,0.6){V}
+\tkzDefPoint(0,-1.65){D}
+\tkzDefPoint(0,1.65){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,P P,H)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\dong{Khoảng cách từ $P$ đến $d$ bằng $PH$.}
+\dongsai{Khoảng cách từ $O$ đến $d$ bằng ${{3*a}}-{{2*a}}$.}{Hãy cộng hai đoạn $OP$ và $PH$ vì $P$ nằm giữa $O,H$.}
+\loigiai{Khoảng cách từ $O$ đến $d$ bằng $OH=OP+PH={{5*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2)
+Hai viền bồn hoa tròn tâm $O,P$ tiếp xúc ngoài. Bán kính lần lượt là ${{6*a}}$ và ${{3*a}}$ mét. Đường thẳng $d$ vuông góc với $OP$ tại trung điểm của $OP$. Tính khoảng cách từ $P$ đến $d$ theo mét.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.8,0){O}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.8,2.4){U}
+\tkzDefPoint(1.8,1.2){V}
+\tkzDefPoint(0,-2.75){D}
+\tkzDefPoint(0,2.75){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\shortans{{{9*a/2}}}
+\saithuong{{{9*a}}}{Chân đường vuông góc là trung điểm của đoạn nối tâm.}
+\loigiai{Đoạn nối tâm bằng tổng hai bán kính. Khoảng cách cần tìm bằng một nửa đoạn đó, tức $\dfrac{ {{9*a}} }{2}$ mét.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Hai đường tròn tâm $O,P$ tiếp xúc trong tại $H$. Đường thẳng $d$ đi qua $H$ và vuông góc với $OP$. Hiệu khoảng cách từ $O$ và $P$ đến $d$ bằng đoạn nào?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2.4,0){O}
+\tkzDefPoint(-0.95,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-2.4,2.4){U}
+\tkzDefPoint(-0.95,0.95){V}
+\tkzDefPoint(0,-2.75){D}
+\tkzDefPoint(0,2.75){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,P P,H)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\choice{\True $OP$}{$OH$ \sai{Đoạn $OH$ là toàn bộ khoảng cách từ $O$ đến $d$. Em hãy bớt phần $PH$.}}{$PH$ \sai{Hãy lấy khoảng cách lớn hơn trừ đi khoảng cách từ $P$ đến $d$.}}
+\loigiai{Vì $P$ nằm giữa $O,H$, hiệu $OH-PH$ bằng $OP$.}
+\end{ex}
+
+\mannho{Xét vị trí qua tiếp tuyến}
+
+\begin{ex}
+\muc{1}
+Hai đường tròn tâm $O,P$ nằm ở hai phía của $d$ và đều tiếp xúc với $d$ tại $H$. Hai đường tròn ở vị trí nào?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.35,0){O}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.35,1.35){U}
+\tkzDefPoint(1.8,1.8){V}
+\tkzDefPoint(0,-2.15){D}
+\tkzDefPoint(0,2.15){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\choice{\True Tiếp xúc ngoài}{Tiếp xúc trong \sai{Hãy xét hai tâm nằm cùng phía hay khác phía đối với đường thẳng $d$.}}
+\loigiai{Hai đường tròn có điểm chung $H$ và nằm khác phía đối với $d$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6, 8)
+Hai bánh xe tiếp xúc ngoài tại $H$. Thanh thẳng $d$ đi qua $H$ và vuông góc với đường nối tâm. Bánh lớn có đường kính ${{a}}$ xentimét. Khoảng cách từ tâm bánh lớn đến $d$ là \dien{${{a/2}}$} xentimét.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.4,0){O}
+\tkzDefPoint(0.85,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.4,1.4){U}
+\tkzDefPoint(0.85,0.85){V}
+\tkzDefPoint(0,-1.75){D}
+\tkzDefPoint(0,1.75){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\thenhieu{${{a}}$}{${{a*2}}$}
+\loigiai{Khoảng cách cần tìm là bán kính bánh lớn, bằng một nửa đường kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Đường thẳng $d$ tiếp xúc với $(O)$ tại $H$. Tâm $P$ nằm trên tia $OH$, khác phía với $O$ đối với $d$. Biết $PH={{5*a}}$. Hai đường tròn tiếp xúc ngoài. Tính đường kính của $(P)$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.12,0){O}
+\tkzDefPoint(1.4,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.12,1.12){U}
+\tkzDefPoint(1.4,1.4){V}
+\tkzDefPoint(0,-1.75){D}
+\tkzDefPoint(0,1.75){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\shortans{{{10*a}}}
+\saithuong{{{5*a}}}{Đoạn $PH$ đi từ tâm đến tiếp điểm. Em hãy đổi bán kính sang đường kính.}
+\loigiai{Điểm tiếp xúc thuộc đoạn $OP$ và cách $O$ một đoạn $OH$ nên là $H$. Đường kính của $(P)$ bằng $2\cdot PH={{10*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(1, 2)
+Đường thẳng $d$ tiếp xúc với $(O)$ tại $H$. Tâm $P$ nằm trên tia $OH$, khác phía với $O$ đối với $d$. Biết $PH={{4*a}}$. Nối mỗi bán kính của $(P)$ với vị trí của $d$ đối với $(P)$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-0.9,0){O}
+\tkzDefPoint(1.2,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-0.9,0.9){U}
+\tkzDefPoint(0,-1.4){D}
+\tkzDefPoint(0,1.4){E}
+\tkzDrawCircle(O,U)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\pair{${{3*a}}$}{Không giao nhau}
+\pair{${{5*a}}$}{Cắt nhau}
+\loigiai{Khoảng cách từ $P$ đến $d$ bằng $PH={{4*a}}$. So sánh từng bán kính với khoảng cách này.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Hai vành tròn tâm $O,P$ có bán kính lần lượt là ${{7*a}}$ và ${{2*a}}$, tiếp xúc trong tại $H$. Thanh thẳng $d$ vuông góc với $OP$ tại $H$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2.45,0){O}
+\tkzDefPoint(-0.7,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-2.45,2.45){U}
+\tkzDefPoint(-0.7,0.7){V}
+\tkzDefPoint(0,-2.8){D}
+\tkzDefPoint(0,2.8){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,P P,H)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\dong{Cả hai tâm cùng phía đối với $d$.}
+\dongsai{Đoạn $OH$ bằng ${{5*a}}$.}{Hãy phân biệt đoạn nối tâm với đoạn từ tâm $O$ đến tiếp điểm.}
+\dong{Thanh thẳng $d$ tiếp xúc cả hai vành.}
+\loigiai{Đoạn $OH$ là bán kính của vành tâm $O$, còn $OP$ bằng hiệu hai bán kính.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1, 2)
+Đường thẳng $d$ tiếp xúc với $(O;{{6*a}})$ tại $H$. Tâm $P$ nằm giữa $O,H$ và $PH={{2*a}}$. Điều kiện nào để $(P;r)$ nằm trong $(O)$ và không có điểm chung với $(O)$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2.4,0){O}
+\tkzDefPoint(-0.8,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-2.4,2.4){U}
+\tkzDefPoint(0,-2.75){D}
+\tkzDefPoint(0,2.75){E}
+\tkzDrawCircle(O,U)
+\tkzDrawSegments(O,P P,H)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\choice{\True $0<r<{{2*a}}$}{$r={{2*a}}$ \sai{Nếu bán kính bằng $PH$, hai đường tròn có chung điểm $H$.}}{${{2*a}}<r<{{4*a}}$ \sai{Nếu bán kính vượt $PH$, đường tròn tâm $P$ vươn ra qua tiếp tuyến $d$.}}
+\loigiai{Để nằm trong mà không có điểm chung, cần $OP+r<OH$, tương đương $r<PH$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hai đường tròn nằm khác phía và cùng tiếp xúc với $d$ tại $H$. Ban đầu hai tâm cách nhau $9$ xentimét. Tâm $P$ dịch ra xa $d$ thêm $3$ xentimét theo phương vuông góc với $d$. Tính khoảng cách mới giữa hai tâm theo xentimét.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.2,0){O}
+\tkzDefPoint(1.5,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(-1.2,1.2){U}
+\tkzDefPoint(1.5,1.5){V}
+\tkzDefPoint(0,-1.85){D}
+\tkzDefPoint(0,1.85){E}
+\tkzDrawCircle(O,U)
+\tkzDrawCircle(P,V)
+\tkzDrawSegments(O,H H,P)
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[right](E){$d$}
+\tkzDrawPoints(O,P,H)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\end{tikzpicture}
+\shortans{12}
+\saithuong{6}{Tâm $P$ di chuyển ra xa $d$ và cũng ra xa tâm $O$.}
+\loigiai{Khoảng cách mới bằng $9+3=12$ xentimét.}
+\end{exfb}
+
+\mannho{Tìm độ dài nhờ dây chung}
+
+\begin{ex}
+\muc{2}
+Hai đường tròn tâm $O,P$ cắt nhau tại $A,B$. Đường thẳng $OP$ cắt $AB$ tại $H$. Đoạn nào biểu thị khoảng cách từ $P$ đến đường thẳng $AB$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.65,0){O}
+\tkzDefPoint(1.1,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,1.35){A}
+\tkzDefPoint(0,-1.35){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,H H,P A,H H,B P,A)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\choice{\True $PH$}{$PA$ \sai{Hãy tìm chân đường vuông góc từ $P$ xuống $AB$.}}{$OP$ \sai{Hãy chọn đoạn có đầu mút thuộc $AB$.}}
+\loigiai{Đường nối tâm vuông góc với dây chung nên $PH$ là khoảng cách cần tìm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ cắt nhau tại $A,B$. Dây $AB$ cắt đoạn $OP$ tại $H$. Biết $OH={{3*a}}$ và $OP={{8*a}}$. Tính khoảng cách từ $P$ đến $AB$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-0.9,0){O}
+\tkzDefPoint(1.5,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,1.15){A}
+\tkzDefPoint(0,-1.15){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,H H,P A,H H,B)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{8*a}}}{Hãy dùng phần đoạn nối tâm nằm giữa $P$ và chân đường vuông góc.}
+\loigiai{Đường nối tâm vuông góc với dây chung nên khoảng cách cần tìm bằng $PH=OP-OH={{5*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ cắt nhau tại $A,B$. Đường thẳng $OP$ cắt $AB$ tại $H$. Biết $AH={{2*a}}$. Nối từng đoạn với độ dài.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2,0){O}
+\tkzDefPoint(0.95,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,0.8){A}
+\tkzDefPoint(0,-0.8){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,H H,P A,H H,B)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\pair{$BH$}{${{2*a}}$}
+\pair{$AB$}{${{4*a}}$}
+\loigiai{Đường nối tâm đi qua trung điểm $H$ của dây chung. Do đó $BH=AH$ và $AB=2\cdot AH$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ có dây chung $AB$ cắt đoạn $OP$ tại $H$. Biết $AH={{4*a}}$, $OA={{5*a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-0.99,0){O}
+\tkzDefPoint(1.38,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,1.32){A}
+\tkzDefPoint(0,-1.32){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,H H,P A,H H,B O,A)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\dong{Tam giác $OHA$ vuông tại $H$.}
+\dongsai{Khoảng cách từ $O$ đến $AB$ bằng $OA-AH$.}{Hãy lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông rồi khai căn.}
+\loigiai{Khoảng cách từ $O$ đến $AB$ là $OH=\sqrt{OA^2-AH^2}={{3*a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ cắt nhau tại $A,B$. Dây $AB$ cắt đường thẳng $OP$ tại $H$. Biết $PA={{13*a}}$, $PH={{5*a}}$. Điền độ dài $AH$. \dien{${{12*a}}$}
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.15,0){O}
+\tkzDefPoint(0.65,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,1.56){A}
+\tkzDefPoint(0,-1.56){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,H H,P A,H H,B P,A)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\thenhieu{${{8*a}}$}{${{13*a}}$}
+\loigiai{Tam giác $PHA$ vuông tại $H$ nên $AH=\sqrt{PA^2-PH^2}={{12*a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Hai đường tròn tâm $O,P$ cắt nhau tại $A,B$ và $P$ nằm giữa $O,H$, với $H$ là giao điểm của $OP$ và $AB$. Biết $OH=9$, $PH=2$. Chọn độ dài đoạn nối tâm.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-2.25,0){O}
+\tkzDefPoint(-0.5,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,1.15){A}
+\tkzDefPoint(0,-1.15){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,P P,H A,H H,B)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\choice{\True $7$}{$11$ \sai{Cộng hai khoảng cách chỉ phù hợp khi hai tâm nằm khác phía đối với dây.}}{$9$ \sai{Tâm $P$ nằm giữa $O,H$, nên $OP$ ngắn hơn $OH$.}}
+\loigiai{Vì $P$ nằm giữa $O,H$, ta có $OP=OH-PH=9-2=7$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ cắt nhau theo dây chung $AB$. Đường thẳng $AB$ cách $O$ một khoảng ${{8*a}}$. Bán kính của $(O)$ là ${{17*a}}$. Tính nửa độ dài dây chung.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-0.8,0){O}
+\tkzDefPoint(1.1,0){P}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(0,1.5){A}
+\tkzDefPoint(0,-1.5){B}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(P,A)
+\tkzDrawSegments(O,H H,P A,H H,B O,A)
+\tkzDrawPoints(O,P,H,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](H){$H$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\end{tikzpicture}
+\shortans{{{15*a}}}
+\saithuong{{{9*a}}}{Hãy áp dụng định lí Pythagore cho tam giác có cạnh huyền là bán kính.}
+\loigiai{Gọi $H$ là giao điểm của $OP$ và $AB$. Nửa dây bằng $AH=\sqrt{OA^2-OH^2}={{15*a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng tiếp tuyến tại điểm chung}
+\muctieu{Nhận biết tiếp tuyến tại tiếp điểm chung, rồi dùng tam giác vuông và hai đoạn tiếp tuyến bằng nhau để tính độ dài hoặc góc.}
+\yccd{Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau. Mô tả được ba vị trí tương đối của hai đường tròn.}
+\kinang{k9-c5-lt2:2}
+
+\mannho{Chuyển quan hệ vuông góc}
+
+\begin{ex}
+\muc{1}
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Đường thẳng $MT$ tiếp xúc với $(O)$ tại $T$. Cặp đường thẳng nào vuông góc để suy ra $MT$ cũng tiếp xúc với $(P)$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.3,0){O}
+\tkzDefPoint(0.95,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.2){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\choice{\True $MT$ và $PT$}{$OT$ và $PT$ \sai{Hai bán kính qua tiếp điểm cùng nằm trên đường nối tâm.}}
+\loigiai{Vì $O,T,P$ thẳng hàng và $MT\perp OT$, ta có $MT\perp PT$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc trong tại $T$, với $OT={{5*a}}$, $PT={{2*a}}$. Điểm $M$ nằm trên tiếp tuyến tại $T$ của $(P)$ và khác $T$. Tam giác có cạnh huyền $OM$ và góc vuông tại $T$ là \dien{$OTM$}.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.65,0){O}
+\tkzDefPoint(-0.66,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.4){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,P P,T D,T T,M O,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\thenhieu{$PTM$}{$OPM$}
+\loigiai{Ba điểm $O,P,T$ thẳng hàng nên $MT\perp OT$. Tam giác $OTM$ vuông tại $T$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$ và $MT$ là tiếp tuyến tại $T$ của $(O)$. Biết $OT={{4*a}}$, $PT={{3*a}}$. Nối mỗi tam giác với bán kính là cạnh góc vuông của nó.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.4,0){O}
+\tkzDefPoint(1.05,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.35){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M O,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\pair{$OTM$}{${{4*a}}$}
+\pair{$PTM$}{${{3*a}}$}
+\loigiai{Đường thẳng $MT$ vuông góc với đường nối tâm tại $T$ nên $OT$ và $PT$ là các cạnh góc vuông.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(20, 25, 35)
+Hai đường tròn tâm $O,P$ tiếp xúc trong tại $T$. Trên tiếp tuyến tại $T$ của $(P)$ lấy điểm $M$ khác $T$. Biết $\widehat{TOM}={{g}}^\circ$. Tính số đo góc $\widehat{OMT}$ theo độ.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.5,0){O}
+\tkzDefPoint(-0.65,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,0.7){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,P P,T D,T T,M O,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\shortans{{{90-g}}}
+\saithuong{{{180-g}}}{Hai góc nhọn của tam giác vuông phụ nhau.}
+\loigiai{Vì $MT\perp PT$ và $O,P,T$ thẳng hàng nên tam giác $OTM$ vuông tại $T$. Do đó $\widehat{OMT}=90^\circ-{{g}}^\circ={{90-g}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 2)
+Hai đường tròn bán kính ${{6*a}}$ và ${{4*a}}$ tiếp xúc ngoài tại $T$. Điểm $M$ nằm trên tiếp tuyến chung tại $T$ và khác $T$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.5,0){O}
+\tkzDefPoint(1,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.25){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M O,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\dong{Đoạn nối tâm vuông góc với $MT$.}
+\dongsai{Khoảng cách giữa hai tâm bằng ${{2*a}}$.}{Khi tiếp xúc ngoài, tiếp điểm nằm giữa hai tâm nên cần cộng hai bán kính.}
+\dong{Hai tâm nằm khác phía đối với $MT$.}
+\loigiai{Khoảng cách giữa hai tâm bằng ${{6*a}}+{{4*a}}={{10*a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(40, 45, 55)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ nằm trên tiếp tuyến tại $T$ của $(O)$, khác $T$. Biết $\widehat{TMP}={{g}}^\circ$. Góc $\widehat{MPT}$ bằng bao nhiêu?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.35,0){O}
+\tkzDefPoint(0.85,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.05){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\choice{\True ${{90-g}}^\circ$}{${{180-g}}^\circ$ \sai{Tam giác có một góc vuông tại tiếp điểm.}}
+\loigiai{Vì $PT$ cùng đường thẳng với $OT$ nên tam giác $PTM$ vuông tại $T$. Hai góc nhọn phụ nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ khác $T$ nằm trên tiếp tuyến tại $T$ của $(P)$. Biết $\widehat{OMT}=60^\circ$ và $\widehat{TMP}=45^\circ$. Tính số đo góc $\widehat{OMP}$ theo độ.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.5,0){O}
+\tkzDefPoint(0.87,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,0.87){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M O,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\shortans{105}
+\saithuong{15}{Tia $MT$ nằm giữa hai tia $MO,MP$. Hãy cộng số đo hai góc kề nhau.}
+\loigiai{Hai tâm nằm khác phía đối với $MT$ nên $\widehat{OMP}=\widehat{OMT}+\widehat{TMP}=105^\circ$.}
+\end{exfb}
+
+\mannho{Chuyển độ dài qua tiếp điểm}
+
+\begin{ex}
+\muc{1}
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Từ $M$ trên tiếp tuyến chung tại $T$, kẻ các tiếp tuyến $MA$ với $(O)$ và $MB$ với $(P)$, với $A,B$ khác $T$. Đoạn nào bằng cả $MA$ và $MB$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.25,0){O}
+\tkzDefPoint(0.95,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.2){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDefPoint(-1.199,1.24896){A}
+\tkzDefPoint(1.16798,0.92465){B}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M M,A M,B)
+\tkzDrawPoints(O,P,T,M,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\end{tikzpicture}
+\choice{\True $MT$}{$OT$ \sai{Hãy dùng hai đoạn tiếp tuyến kẻ từ điểm $M$.}}
+\loigiai{Với $(O)$ có $MA=MT$. Với $(P)$ có $MB=MT$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Từ $M$ trên tiếp tuyến chung tại $T$, kẻ các tiếp tuyến $MA$ với $(O)$ và $MB$ với $(P)$, với $A,B$ khác $T$. Biết $MA={{3*a}}$. Tính $MB$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.4,0){O}
+\tkzDefPoint(0.95,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.2){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDefPoint(-1.18588,1.38353){A}
+\tkzDefPoint(1.16798,0.92465){B}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M M,A M,B)
+\tkzDrawPoints(O,P,T,M,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{6*a}}}{So sánh từng đoạn tiếp tuyến với $MT$.}
+\loigiai{Vì $MA=MT=MB$ nên $MB={{3*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Từ $M$ trên tiếp tuyến chung tại $T$, kẻ các tiếp tuyến $MA$ với $(O)$ và $MB$ với $(P)$, với $A,B$ khác $T$. Biết $MT={{4*a}}$. Tổng $MA+MT+MB$ bằng \dien{${{12*a}}$}.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.2,0){O}
+\tkzDefPoint(0.85,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.05){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDefPoint(-1.04071,1.18938){A}
+\tkzDefPoint(1.02699,0.83137){B}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M M,A M,B)
+\tkzDrawPoints(O,P,T,M,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\end{tikzpicture}
+\thenhieu{${{8*a}}$}{${{4*a}}$}
+\loigiai{Ba đoạn có cùng độ dài và tổng bằng $3\cdot MT$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tiếp xúc ngoài tại $T$. Trên tiếp tuyến chung tại $T$ lấy $M,N$ sao cho $T$ nằm giữa $M,N$. Biết $MT={{5*a}}$, $NT={{7*a}}$. Nối mỗi điểm với độ dài đoạn tiếp tuyến kẻ từ điểm đó đến mỗi đường tròn.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.4,0){O}
+\tkzDefPoint(0.95,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.4){M}
+\tkzDefPoint(0,-2.61){D}
+\tkzDefPoint(0,-1.96){N}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,N N,T T,M)
+\tkzDrawPoints(O,P,T,M,N)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\end{tikzpicture}
+\pair{$M$}{${{5*a}}$}
+\pair{$N$}{${{7*a}}$}
+\loigiai{Với mỗi đường tròn, hai đoạn tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ nằm trên tiếp tuyến chung tại $T$. Các tiếp tuyến khác từ $M$ có tiếp điểm $A$ trên $(O)$ và $B$ trên $(P)$. Biết $MA={{4*a}}$ và $OT={{3*a}}$, $PT={{2*a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.2,0){O}
+\tkzDefPoint(0.8,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.6){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDefPoint(-1.536,1.152){A}
+\tkzDefPoint(1.28,0.64){B}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M M,A M,B)
+\tkzDrawPoints(O,P,T,M,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\end{tikzpicture}
+\dong{$MA=MT$ vì hai đoạn tiếp tuyến cùng kẻ từ $M$ đến $(O)$.}
+\dongsai{$MB$ ngắn hơn $MA$ vì bán kính $PT$ nhỏ hơn $OT$.}{Hãy so sánh cả hai đoạn tiếp tuyến với đoạn chung trên đường thẳng $MT$.}
+\loigiai{Ta có $MA=MT=MB$ dù hai bán kính khác nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai đường tròn tâm $O,P$ tiếp xúc trong tại $T$. Từ $M$ trên tiếp tuyến chung tại $T$, kẻ các tiếp tuyến $MA$ với $(O)$ và $MB$ với $(P)$, với $A,B$ khác $T$. Hai góc $\widehat{AMO}$ và $\widehat{OMT}$ có quan hệ nào?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.55,0){O}
+\tkzDefPoint(-0.72,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.48){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDefPoint(-1.47842,1.54835){A}
+\tkzDefPoint(-1.16442,0.56647){B}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,P P,T D,T T,M M,A M,B O,M)
+\tkzDrawPoints(O,P,T,M,A,B)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above left](B){$B$}
+\end{tikzpicture}
+\choice{\True Bằng nhau}{Bù nhau \sai{Xét tia phân giác của góc tạo bởi hai tiếp tuyến kẻ từ $M$ đến đường tròn lớn.}}
+\loigiai{Tia $MO$ là tia phân giác của góc $\widehat{AMT}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hai đường tròn tiếp xúc ngoài tại $T$. Đoạn $MN$ nằm trên tiếp tuyến chung và có trung điểm $T$. Từ $M,N$ kẻ một tiếp tuyến khác đến mỗi đường tròn. Biết $MN=18$. Tính độ dài mỗi đoạn tiếp tuyến đó.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.15,0){O}
+\tkzDefPoint(0.85,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.38){M}
+\tkzDefPoint(0,-2.03){D}
+\tkzDefPoint(0,-1.38){N}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,N N,T T,M)
+\tkzDrawPoints(O,P,T,M,N)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\end{tikzpicture}
+\shortans{9}
+\saithuong{18}{Dùng trung điểm để tìm đoạn từ mỗi điểm đến $T$.}
+\loigiai{Vì $T$ là trung điểm nên $MT=NT=9$. Mỗi đoạn tiếp tuyến được hỏi bằng đoạn từ điểm kẻ đến $T$.}
+\end{exfb}
+
+\mannho{Tính độ dài trong tam giác vuông}
+
+\begin{ex}
+\muc{2}
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ khác $T$ nằm trên tiếp tuyến tại $T$ của $(O)$. Biểu thức nào tính $MP^2$?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.3,0){O}
+\tkzDefPoint(0.95,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.25){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\choice{\True $MT^2+PT^2$}{$MT^2+OP^2$ \sai{Hãy lấy đúng hai cạnh góc vuông trong tam giác $PTM$.}}
+\loigiai{Từ $MT\perp OT$ và $O,T,P$ thẳng hàng, suy ra tam giác $PTM$ vuông tại $T$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ khác $T$ nằm trên tiếp tuyến tại $T$ của $(O)$. Biết $PT={{4*a}}$, $MT={{3*a}}$. Tính $MP$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.25,0){O}
+\tkzDefPoint(1.28,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,0.96){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{7*a}}}{Tính cạnh huyền bằng định lí Pythagore.}
+\loigiai{Tam giác $PTM$ vuông tại $T$ nên $MP=\sqrt{PT^2+MT^2}={{5*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc trong tại $T$. Điểm $M$ khác $T$ nằm trên tiếp tuyến tại $T$ của $(P)$. Biết $OM={{13*a}}$, $OT={{5*a}}$. Điền độ dài $MT$. \dien{${{12*a}}$}
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1,0){O}
+\tkzDefPoint(-0.47,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,2.4){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,P P,T D,T T,M O,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\thenhieu{${{8*a}}$}{${{13*a}}$}
+\loigiai{Tam giác $OTM$ vuông tại $T$ nên $MT=\sqrt{OM^2-OT^2}={{12*a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4, 6)
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ nằm trên tiếp tuyến chung tại $T$. Biết $MT={{a}}$, $OT={{a/2+1}}$. Nối mỗi đoạn với bình phương độ dài của nó.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.05,0){O}
+\tkzDefPoint(0.82,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.4){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M O,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\pair{$OM$}{${{a*a+(a/2+1)*(a/2+1)}}$}
+\pair{$MT$}{${{a*a}}$}
+\loigiai{Áp dụng định lí Pythagore cho tam giác $OTM$ để tính $OM^2$. Bình phương $MT$ được ${{a*a}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Hai đường tròn tâm $O,P$ tiếp xúc trong tại $T$. Điểm $M$ nằm trên tiếp tuyến chung tại $T$. Biết $MT={{4*a}}$, $PT={{3*a}}$, $OT={{6*a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.8,0){O}
+\tkzDefPoint(-0.9,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.2){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,P P,T D,T T,M O,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[above left](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\dong{$OM^2=OT^2+MT^2$.}
+\dongsai{$PM=OM-OP$.}{Ba điểm $O,P,M$ không thẳng hàng. Hãy xét tam giác vuông $PTM$.}
+\dong{$PM^2=PT^2+MT^2$.}
+\loigiai{Tính $PM$ bằng định lí Pythagore trong tam giác vuông $PTM$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$, với $OT>PT$. Điểm $M$ khác $T$ nằm trên tiếp tuyến chung tại $T$. So sánh $OM$ và $PM$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1.65,0){O}
+\tkzDefPoint(0.85,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.25){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M O,M P,M)
+\tkzDrawPoints(O,P,T,M)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\choice{\True $OM>PM$}{$OM=PM$ \sai{Hai tam giác vuông có cạnh chung, nhưng hai bán kính khác nhau.}}{$OM<PM$ \sai{Trong tổng bình phương, hãy so sánh hai bán kính.}}
+\loigiai{Do $OT>PT$ nên $OM^2=MT^2+OT^2>MT^2+PT^2=PM^2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hai đường tròn tâm $O,P$ tiếp xúc ngoài tại $T$. Điểm $M$ nằm trên tiếp tuyến chung tại $T$. Biết $PM=15$, $PT=12$. Từ $M$ kẻ tiếp tuyến $MA$ khác $MT$ với $(O)$. Tính $MA$.
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(-1,0){O}
+\tkzDefPoint(1.8,0){P}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(0,1.35){M}
+\tkzDefPoint(0,-0.7){D}
+\tkzDefPoint(-1.29141,0.9566){A}
+\tkzDrawCircle(O,T)
+\tkzDrawCircle(P,T)
+\tkzDrawSegments(O,T T,P D,T T,M M,A P,M)
+\tkzDrawPoints(O,P,T,M,A)
+\tkzLabelPoint[below left](O){$O$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[below right](T){$T$}
+\tkzLabelPoint[above right](M){$M$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{9}
+\saithuong{3}{Hãy lấy hiệu hai bình phương rồi khai căn để tìm đoạn trên tiếp tuyến chung.}
+\loigiai{Ta có $MA=MT$. Trong tam giác vuông $PTM$, $MT=\sqrt{15^2-12^2}=9$.}
+\end{exfb}
+
+\end{tram}

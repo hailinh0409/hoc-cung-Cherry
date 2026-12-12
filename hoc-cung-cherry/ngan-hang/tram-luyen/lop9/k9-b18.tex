@@ -1,0 +1,1375 @@
+% =====================================================================
+% Toán 9 · Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b18 · phan: dai-so
+% =====================================================================
+\chude{Hàm số y = ax² (a ≠ 0)}
+
+\begin{tram}{Tính giá trị hàm số y = ax²}
+\muctieu{Thay giá trị của $x$ vào công thức, lập bảng giá trị và tìm hệ số $a$ từ một điểm.}
+\yccd{Tính được giá trị của hàm số $y=ax^2$ với $a\ne 0$ và lập được bảng giá trị.}
+\kinang{k9-b18:1}
+
+\mannho{Thay x}
+\begin{exfb}
+\muc{1}
+Tính $y$ của hàm số $y=2x^2$ tại $x=-3$.
+\shortans{18}
+\saithuong{-18}{Bình phương cả số âm trong ngoặc.}
+\loigiai{$y=2\cdot(-3)^2=18$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Với $y={{a}}x^2$ tại $x=-1$, điền giá trị của $y$. \dien{${{a}}$}.
+\thenhieu{${{-a}}$}
+\loigiai{Vì $(-1)^2=1$ nên $y={{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Chọn biểu thức tính $y$ của hàm số $y={{a}}x^2$ tại $x=2$.
+\choice{\True ${{a}}\cdot 2^2$}{$({{a}}\cdot 2)^2$ \sai{Số mũ chỉ áp dụng cho $x$.}}{$2\cdot {{a}}^2$ \sai{Thay $x$ bằng $2$ và giữ nguyên hệ số.}}
+\loigiai{Thay $x=2$ được $y={{a}}\cdot 2^2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tính $y$ của hàm số $y=-3x^2$ tại $x=2$.
+\shortans{-12}
+\saithuong{12}{Giữ dấu âm của hệ số sau khi bình phương $x$.}
+\loigiai{$y=-3\cdot 2^2=-12$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,5,6)
+Chạm vào dòng sai khi tính $y={{a}}x^2$ tại $x=2$.
+\dong{Thay $x=2$ được $y={{a}}\cdot 2^2$.}
+\dong{Tính $2^2=4$.}
+\dongsai{Kết quả là $y={{a+4}}$.}{Giữa hệ số và bình phương có dấu nhân.}
+\loigiai{$y={{a}}\cdot4={{4*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,3)
+Tính $y$ của hàm số $y=\dfrac{{{a}}}{2}x^2$ tại $x=4$.
+\shortans{{{8*a}}}
+\saithuong{{{2*a}}}{Hãy bình phương $4$ trước khi nhân với hệ số.}
+\loigiai{$y=\dfrac{{{a}}}{2}\cdot16={{8*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Với $y=-2x^2$, nối mỗi giá trị của $x$ với giá trị tương ứng của $y$.
+\pair{$x=0$}{$y=0$}
+\pair{$x=1$}{$y=-2$}
+\pair{$x=3$}{$y=-18$}
+\loigiai{Nhân lần lượt $0$, $1$, $9$ với $-2$.}
+\end{exmatch}
+
+\mannho{Bảng giá trị}
+\begin{exdien}
+\muc{1}
+Với $y=\dfrac12 x^2$, bảng có $y=2$ tại $x=-2$ và $x=2$. Điền $y$ tại $x=0$. \dien{$0$}.
+\thenhieu{$2$}{$\dfrac12$}
+\loigiai{Thay $x=0$ được $y=\dfrac12\cdot 0^2=0$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền hai giá trị của $y$ trong bảng của hàm số $y={{a}}x^2$.
+\oso{$y$ tại $x=-1$}{{{a}}}
+\oso{$y$ tại $x=2$}{{{4*a}}}
+\loigiai{Nhân hệ số với $(-1)^2=1$ và $2^2=4$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối hoành độ với tung độ trong bảng giá trị của $y=-{{a}}x^2$.
+\pair{$x=1$}{$y={{-a}}$}
+\pair{$x=-2$}{$y={{-4*a}}$}
+\pair{$x=3$}{$y={{-9*a}}$}
+\loigiai{Nhân lần lượt $1$, $4$, $9$ với hệ số $-{{a}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Điền tung độ còn thiếu trong bảng của hàm số $y=4x^2$.
+\begin{tikzpicture}[y=.65cm]
+\draw (0,0) grid (4,2);
+\node at (.5,1.5) {$x$};
+\node at (1.5,1.5) {$-2$};
+\node at (2.5,1.5) {$0$};
+\node at (3.5,1.5) {$2$};
+\node at (.5,.5) {$y$};
+\node at (1.5,.5) {$16$};
+\node at (2.5,.5) {$0$};
+\node at (3.5,.5) {$?$};
+\end{tikzpicture}
+\shortans{16}
+\saithuong{-16}{Hai hoành độ đối nhau có cùng bình phương.}
+\loigiai{$2^2=(-2)^2$ nên hai tung độ bằng nhau.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1,2,3)
+Trong bảng của $y={{a}}x^2$, hàng $x$ ghi lần lượt $-3$, $1$. Chọn hàng $y$ đúng thứ tự.
+\choice{\True ${{9*a}},\,{{a}}$}{${{a}},\,{{9*a}}$ \sai{Giữ thứ tự các cột khi thay từng hoành độ.}}{${{-9*a}},\,{{a}}$ \sai{Bình phương của số âm là số dương.}}
+\loigiai{Nhân lần lượt $9$ và $1$ với ${{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,5,7)
+Chạm vào ô sai trong bảng giá trị của $y={{a}}x^2$.
+\dong{$x=0$ ứng với $y=0$.}
+\dong{$x=1$ ứng với $y={{a}}$.}
+\dongsai{$x=-1$ ứng với $y={{-a}}$.}{Bình phương cả số $-1$ trước khi nhân.}
+\loigiai{Tại $x=-1$, ta có $y={{a}}\cdot(-1)^2={{a}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+Điền hai giá trị của $y$ trong bảng của hàm số $y=-\dfrac12x^2$.
+\oso{$y$ tại $x=-2$}{-2}
+\oso{$y$ tại $x=4$}{-8}
+\loigiai{Nhân $4$ và $16$ với $-\dfrac12$, được $-2$ và $-8$.}
+\end{exfbs}
+
+\mannho{Bẫy dấu}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi tính $y=-x^2$ tại $x=-2$.
+\dong{Thay $x=-2$ được $y=-(-2)^2$.}
+\dong{Bình phương $(-2)^2=4$.}
+\dongsai{Vậy $y=4$.}{Giữ dấu trừ trước bình phương.}
+\loigiai{$y=-(-2)^2=-4$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,5)
+Tính $y$ của hàm số $y=-{{a}}x^2$ tại $x=-1$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Giữ dấu âm của hệ số sau khi bình phương $x$.}
+\loigiai{$y=-{{a}}\cdot(-1)^2={{-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Chọn cách thay đúng $x=-2$ vào $y=-{{a}}x^2$.
+\choice{\True $y=-{{a}}\cdot(-2)^2$}{$y=(-{{a}}\cdot(-2))^2$ \sai{Số mũ chỉ áp dụng cho $x$.}}{$y=-{{a}}\cdot(-2^2)$ \sai{Cần đặt cả số âm trong ngoặc trước khi bình phương.}}
+\loigiai{Thay $x$ bằng $(-2)$ rồi giữ hệ số ngoài bình phương.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Với $y=\dfrac12 x^2$ và $x=-4$, điền giá trị của $y$. \dien{$8$}.
+\thenhieu{$-8$}{$-2$}
+\loigiai{$y=\dfrac12\cdot(-4)^2=8$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Chạm vào dòng sai khi tính $y={{a}}x^2$ tại $x=-3$.
+\dong{Thay $x=-3$ được $y={{a}}\cdot(-3)^2$.}
+\dongsai{Ta có $(-3)^2=-9$.}{Tích của hai thừa số âm là số dương.}
+\loigiai{$(-3)^2=9$ nên $y={{9*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Tính $y$ của hàm số $y=-\dfrac12x^2$ tại $x=-6$.
+\shortans{-18}
+\saithuong{18}{Bình phương $x$ cho số dương, sau đó nhân với hệ số âm.}
+\loigiai{$y=-\dfrac12\cdot 36=-18$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2,3,5)
+Với $x=-2$, kéo mỗi công thức vào nhóm theo dấu của $y$.
+\nhom{$y>0$}{$y={{a}}x^2$ \sai{Bình phương của $x$ dương và hệ số dương.}}
+\nhom{$y<0$}{$y=-{{a}}x^2$ \sai{Hệ số âm quyết định dấu của tích.}}{$y=-\dfrac12x^2$ \sai{Hệ số âm quyết định dấu của tích.}}
+\loigiai{Vì $x^2>0$ nên $y$ cùng dấu với hệ số.}
+\end{expl}
+
+\mannho{Tìm a}
+\begin{exfb}
+\muc{2}
+Đồ thị $y=ax^2$ đi qua $(2;8)$. Tìm $a$.
+\shortans{2}
+\saithuong{4}{Chia tung độ cho bình phương của hoành độ.}
+\loigiai{$8=4a$ nên $a=2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4,5)
+Đồ thị $y=ax^2$ đi qua $(-1;{{-a}})$. Điền hệ số $a$. \dien{${{-a}}$}.
+\thenhieu{${{a}}$}
+\loigiai{Vì $(-1)^2=1$ nên $a={{-a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Đồ thị $y=ax^2$ đi qua $(-2;{{4*a}})$. Chọn phương trình để tìm $a$.
+\choice{\True ${{4*a}}=4a$}{${{4*a}}=-4a$ \sai{Bình phương của hoành độ âm là số dương.}}{${{4*a}}=-2a$ \sai{Hoành độ cần được bình phương.}}
+\loigiai{Thay tọa độ được ${{4*a}}=a\cdot(-2)^2=4a$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4,5)
+Khi $x=3$, hàm số $y=ax^2$ nhận giá trị ${{9*a}}$. Tìm $a$.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Chia cho $3^2$ thay vì chia cho $3$.}
+\loigiai{$a={{9*a}}:9={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Đồ thị $y=ax^2$ đi qua $(2;-1)$. Chạm vào dòng sai.
+\dong{Thay tọa độ được $-1=a\cdot 2^2$.}
+\dongsai{Suy ra $a=-4$.}{Để tách $a$ ra, hãy chia tung độ cho bình phương hoành độ.}
+\loigiai{$-1=4a$ nên $a=-\dfrac14$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1,3,5)
+Đồ thị $y=ax^2$ đi qua $(2;{{-2*a}})$. Chọn hệ số $a$.
+\choice{\True ${{ps(-a,2)}}$}{${{ps(a,2)}}$ \sai{Hệ số cùng dấu với tung độ tại điểm có hoành độ khác $0$.}}{${{-a}}$ \sai{Phải chia tung độ cho bình phương của hoành độ.}}
+\loigiai{$a={{-2*a}}:4={{ps(-a,2)}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi điểm thuộc đồ thị $y=ax^2$ với hệ số $a$ tương ứng.
+\pair{$(1;1)$}{$a=1$}
+\pair{$(2;2)$}{$a=\dfrac12$}
+\pair{$(-3;-9)$}{$a=-1$}
+\loigiai{Ở mỗi cặp, chia tung độ cho bình phương hoành độ.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Vẽ đồ thị y = ax²}
+\muctieu{Kiểm tra điểm thuộc đồ thị, lấy điểm đối xứng và nhận ra parabol cần vẽ.}
+\yccd{Vẽ được đồ thị hàm số $y=ax^2$ với $a\ne 0$.}
+\kinang{k9-b18:2}
+
+\mannho{Điểm thuộc đồ thị}
+\begin{expl}
+\muc{1}
+Kéo mỗi điểm vào nhóm thích hợp đối với đồ thị $y=x^2$.
+\nhom{Thuộc đồ thị}{$(1;1)$ \sai{Tại $x=1$, tung độ bằng $1^2$.}}{$(-2;4)$ \sai{Bình phương của $-2$ bằng $4$.}}
+\nhom{Không thuộc đồ thị}{$(2;3)$ \sai{Tại $x=2$, hãy so sánh $3$ với $2^2$.}}
+\loigiai{Điểm $(x;y)$ thuộc đồ thị khi $y=x^2$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Điểm nào thuộc đồ thị $y={{a}}x^2$?
+\choice{\True $(2;{{4*a}})$}{$(2;{{2*a}})$ \sai{Bình phương hoành độ rồi mới nhân hệ số.}}{$(2;{{-4*a}})$ \sai{Tung độ dương vì hệ số dương và hoành độ khác $0$.}}
+\loigiai{Tại $x=2$ ta có $y={{a}}\cdot 4={{4*a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,5)
+Điền tọa độ điểm có hoành độ $-1$ trên đồ thị $y=-{{a}}x^2$. \dien{$(-1;{{-a}})$}.
+\thenhieu{$(-1;{{a}})$}{$({{-a}};-1)$}
+\loigiai{Tung độ tại $x=-1$ bằng $-{{a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Nối mỗi hàm số với một điểm thuộc đồ thị của nó.
+\pair{$y={{a}}x^2$}{$(1;{{a}})$}
+\pair{$y=-{{a}}x^2$}{$(-1;{{-a}})$}
+\pair{$y=\dfrac12x^2$}{$(2;2)$}
+\loigiai{Thay hoành độ của từng điểm để kiểm tra tung độ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Điểm $(4;y)$ thuộc đồ thị của $y=\dfrac12 x^2$. Điền tung độ.
+\shortans{8}
+\saithuong{2}{Tính bình phương của hoành độ trước.}
+\loigiai{$y=\dfrac12\cdot 4^2=8$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,4)
+Chạm vào nhận xét sai về đồ thị $y={{a}}x^2$.
+\dong{Điểm $(0;0)$ thuộc đồ thị.}
+\dong{Điểm $(-1;{{a}})$ thuộc đồ thị.}
+\dongsai{Điểm $(1;{{-a}})$ thuộc đồ thị.}{Tại hoành độ $1$, tung độ cùng dấu với hệ số.}
+\loigiai{Khi $x=1$ ta có $y={{a}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi điểm vào nhóm thích hợp đối với đồ thị $y=-x^2$.
+\nhom{Thuộc đồ thị}{$(3;-9)$ \sai{Tính bình phương trước, rồi lấy số đối.}}
+\nhom{Không thuộc đồ thị}{$(2;4)$ \sai{Hệ số âm nên tung độ tại $x=2$ âm.}}{$(-2;-2)$ \sai{Bình phương $-2$ rồi mới lấy số đối.}}
+\loigiai{Tại $x=3$ ta có $y=-9$. Tại $x=2$ và $x=-2$ ta đều có $y=-4$.}
+\end{expl}
+
+\mannho{Điểm đối xứng}
+\begin{exdien}
+\muc{1}
+Điền tọa độ điểm đối xứng với $(3;9)$ qua trục $Oy$ trên đồ thị $y=x^2$. \dien{$(-3;9)$}.
+\thenhieu{$(3;-9)$}{$(-3;-9)$}
+\loigiai{Qua trục $Oy$, đổi dấu hoành độ và giữ nguyên tung độ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(-4,-3,-2)
+Tìm hoành độ của điểm đối xứng với $({{b}};{{b^2}})$ qua $Oy$ trên đồ thị $y=x^2$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Qua trục tung, hoành độ đổi dấu.}
+\loigiai{Hoành độ cần tìm là số đối của ${{b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3)
+Trên đồ thị $y=-{{a}}x^2$, nối mỗi điểm với điểm đối xứng qua $Oy$.
+\pair{$(1;{{-a}})$}{$(-1;{{-a}})$}
+\pair{$(2;{{-4*a}})$}{$(-2;{{-4*a}})$}
+\pair{$(3;{{-9*a}})$}{$(-3;{{-9*a}})$}
+\loigiai{Mỗi cặp có hai hoành độ đối nhau và cùng tung độ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Trên đồ thị $y={{a}}x^2$, hai điểm có hoành độ $-2$ và $2$. Tung độ của chúng thế nào?
+\choice{\True Bằng nhau}{Đối nhau \sai{Bình phương hai hoành độ đối nhau cho cùng kết quả.}}
+\loigiai{Cả hai tung độ đều bằng ${{a}}\cdot 4$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Trên đồ thị $y=-2x^2$, gọi $N$ là điểm đối xứng với $M(1;-2)$ qua $Oy$. Chạm vào dòng sai.
+\dong{Hoành độ của $N$ là $-1$.}
+\dongsai{Tung độ của $N$ là $2$.}{Đối xứng qua trục tung giữ nguyên tung độ.}
+\loigiai{$N(-1;-2)$ vì chỉ đổi dấu hoành độ.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,5,7)
+Trên đồ thị $y={{a}}x^2$, điểm đối xứng với $(-1;{{a}})$ qua $Oy$ có tung độ bằng bao nhiêu?
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Tung độ giữ nguyên khi lấy đối xứng qua trục tung.}
+\loigiai{Điểm đối xứng là $(1;{{a}})$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Trên đồ thị $y=\dfrac12 x^2$, cho $A(-4;8)$ và $B(4;8)$. Điền tọa độ giao điểm của $AB$ với $Oy$. \dien{$(0;8)$}.
+\thenhieu{$(0;0)$}{$(8;0)$}
+\loigiai{Trên $AB$, tung độ bằng $8$. Trên $Oy$, hoành độ bằng $0$.}
+\end{exdien}
+
+\mannho{Chọn hình}
+\begin{ex}
+\muc{2}
+%@ a = chon(1,2,3)
+Parabol nào là đồ thị của $y={{a}}x^2$?
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+\draw[densely dotted,gray] (1,0) -- (1,3);
+\foreach \k in {1,2,3} {\draw[densely dotted,gray] (0,{1*\k}) -- (1,{1*\k});}
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-0.5) -- (0,4.95) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw[teal,thick,domain={-2}:{2},samples=45] plot (\x,{1*(\x)^2});
+\node[right] at (2,4) {$(1)$};
+\draw[teal,thick,domain={-1.47}:{1.47},samples=45] plot (\x,{2*(\x)^2});
+\node[right] at (1.47,4.3218) {$(2)$};
+\draw[teal,thick,domain={-1.22}:{1.22},samples=45] plot (\x,{3*(\x)^2});
+\node[left] at (-1.22,4.4652) {$(3)$};
+\fill[teal] (1,1) circle[radius=1.4pt];
+\fill[teal] (1,2) circle[radius=1.4pt];
+\fill[teal] (1,3) circle[radius=1.4pt];
+\end{tikzpicture}
+\choice{\True Hình $({{a}})$}{Hình $({{a+1-3*max(0,a-2)}})$ \sai{Đối chiếu tung độ của từng đường tại $x=1$ với hệ số.}}{Hình $({{a-1+3*max(0,2-a)}})$ \sai{Đọc tung độ trên trục đứng tại hoành độ $1$.}}
+\loigiai{Tại $x=1$, đồ thị cần tìm có tung độ ${{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1,2,3)
+Trong hình, điền số ghi cạnh đồ thị $y=-{{a}}x^2$. \dien{$({{a}})$}.
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+\draw[densely dotted,gray] (1,0) -- (1,-3);
+\foreach \k in {1,2,3} {\draw[densely dotted,gray] (0,{-1*\k}) -- (1,{-1*\k});}
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.95) -- (0,0.6) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (-.06,-1) -- (.06,-1) node[left=3pt] {$-1$};
+\draw (-.06,-2) -- (.06,-2) node[left=3pt] {$-2$};
+\draw (-.06,-3) -- (.06,-3) node[left=3pt] {$-3$};
+\draw[teal,thick,domain={-2}:{2},samples=45] plot (\x,{-1*(\x)^2});
+\node[right] at (2,-4) {$(1)$};
+\draw[teal,thick,domain={-1.47}:{1.47},samples=45] plot (\x,{-2*(\x)^2});
+\node[right] at (1.47,-4.3218) {$(2)$};
+\draw[teal,thick,domain={-1.22}:{1.22},samples=45] plot (\x,{-3*(\x)^2});
+\node[left] at (-1.22,-4.4652) {$(3)$};
+\fill[teal] (1,-1) circle[radius=1.4pt];
+\fill[teal] (1,-2) circle[radius=1.4pt];
+\fill[teal] (1,-3) circle[radius=1.4pt];
+\end{tikzpicture}
+\thenhieu{$({{a+1-3*max(0,a-2)}})$}{$({{a-1+3*max(0,2-a)}})$}
+\loigiai{Tại $x=1$, đồ thị cần tìm có tung độ $-{{a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Trong hình, nối hai hàm số sau với đồ thị của chúng.
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+\draw[densely dotted,gray] (1,0) -- (1,3);
+\foreach \k in {1,2,3} {\draw[densely dotted,gray] (0,{1*\k}) -- (1,{1*\k});}
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-0.5) -- (0,4.95) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw[teal,thick,domain={-2}:{2},samples=45] plot (\x,{1*(\x)^2});
+\node[right] at (2,4) {$(1)$};
+\draw[teal,thick,domain={-1.47}:{1.47},samples=45] plot (\x,{2*(\x)^2});
+\node[right] at (1.47,4.3218) {$(2)$};
+\draw[teal,thick,domain={-1.22}:{1.22},samples=45] plot (\x,{3*(\x)^2});
+\node[left] at (-1.22,4.4652) {$(3)$};
+\fill[teal] (1,1) circle[radius=1.4pt];
+\fill[teal] (1,2) circle[radius=1.4pt];
+\fill[teal] (1,3) circle[radius=1.4pt];
+\end{tikzpicture}
+\pair{$y={{a}}x^2$}{Hình $({{a}})$}
+\pair{$y=x^2$}{Hình $(1)$}
+\loigiai{So sánh tung độ tại $x=1$ với hệ số của mỗi hàm số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Hàm số nào có đồ thị như hình?
+\begin{tikzpicture}[x=1cm,y=0.85cm]
+\draw[densely dotted,gray] (0,2) -| (2,0);
+\draw[->] (-2.65,0) -- (2.65,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,3.15) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw[teal,thick,domain={-2.35}:{2.35},samples=45] plot (\x,{0.5*(\x)^2});
+\fill[teal] (2,2) circle[radius=1.4pt];
+\end{tikzpicture}
+\choice{\True $y=\dfrac12x^2$}{$y=2x^2$ \sai{Chia tung độ cho bình phương hoành độ để tìm hệ số.}}{$y=-\dfrac12x^2$ \sai{Đồ thị quay bề lõm lên trên nên hệ số dương.}}
+\loigiai{Đồ thị đi qua $(2;2)$ nên hệ số là $2:4=\dfrac12$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1,2,3)
+Xét hình $({{a}})$. Chạm vào dòng sai khi chọn công thức của đồ thị.
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+\draw[densely dotted,gray] (1,0) -- (1,-3);
+\foreach \k in {1,2,3} {\draw[densely dotted,gray] (0,{-1*\k}) -- (1,{-1*\k});}
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.95) -- (0,0.6) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (-.06,-1) -- (.06,-1) node[left=3pt] {$-1$};
+\draw (-.06,-2) -- (.06,-2) node[left=3pt] {$-2$};
+\draw (-.06,-3) -- (.06,-3) node[left=3pt] {$-3$};
+\draw[teal,thick,domain={-2}:{2},samples=45] plot (\x,{-1*(\x)^2});
+\node[right] at (2,-4) {$(1)$};
+\draw[teal,thick,domain={-1.47}:{1.47},samples=45] plot (\x,{-2*(\x)^2});
+\node[right] at (1.47,-4.3218) {$(2)$};
+\draw[teal,thick,domain={-1.22}:{1.22},samples=45] plot (\x,{-3*(\x)^2});
+\node[left] at (-1.22,-4.4652) {$(3)$};
+\fill[teal] (1,-1) circle[radius=1.4pt];
+\fill[teal] (1,-2) circle[radius=1.4pt];
+\fill[teal] (1,-3) circle[radius=1.4pt];
+\end{tikzpicture}
+\dong{Tại $x=1$, đồ thị có tung độ âm.}
+\dong{Đồ thị nhận $Oy$ làm trục đối xứng.}
+\dongsai{Công thức là $y={{a}}x^2$.}{Đồ thị quay bề lõm xuống dưới nên hệ số phải âm.}
+\loigiai{Công thức là $y=-{{a}}x^2$ vì tại $x=1$, tung độ là $-{{a}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+Kéo từng công thức vào nhóm theo việc hình có vẽ đồ thị tương ứng hay không.
+\begin{tikzpicture}[x=1cm,y=0.45cm]
+\draw[densely dotted,gray] (0,2) -| (1,-2) -- (0,-2);
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.05) -- (0,4.05) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (-.06,-2) -- (.06,-2) node[left=3pt] {$-2$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw[teal,thick,domain={-1.35}:{1.35},samples=45] plot (\x,{2*(\x)^2});
+\node[left] at (-1.35,3.645) {$(1)$};
+\draw[teal,thick,domain={-1.35}:{1.35},samples=45] plot (\x,{-2*(\x)^2});
+\node[right] at (1.35,-3.645) {$(2)$};
+\fill[teal] (1,2) circle[radius=1.4pt];
+\fill[teal] (1,-2) circle[radius=1.4pt];
+\end{tikzpicture}
+\nhom{Có trong hình}{$y=-2x^2$ \sai{Xét đường nằm dưới trục hoành, tại hoành độ bằng một.}}{$y=2x^2$ \sai{Xét đường nằm trên trục hoành, tại hoành độ bằng một.}}
+\nhom{Không có trong hình}{$y=x^2$ \sai{Đọc tung độ của đường nằm trên trục hoành tại hoành độ bằng một.}}
+\loigiai{Tại $x=1$, hai đường lần lượt có tung độ $2$ và $-2$.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Điền hướng mở cần vẽ cho đồ thị $y=-3x^2$ khi đã đặt các điểm từ bảng giá trị. \dien{Quay bề lõm xuống dưới}.
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.05) -- (0,0.65) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.9}:{1.9},samples=45] plot (\x,{-1*(\x)^2});
+\end{tikzpicture}
+\thenhieu{Quay bề lõm lên trên}
+\loigiai{Vì $-3<0$ nên parabol quay bề lõm xuống dưới.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Đọc đồ thị y = ax²}
+\muctieu{Đọc dấu của hệ số, đỉnh, trục đối xứng, tung độ và giao điểm với đường thẳng.}
+\yccd{Nhận biết được các đặc điểm của đồ thị hàm số $y=ax^2$ và đọc được tọa độ từ đồ thị.}
+\kinang{k9-b18:3}
+
+\mannho{Dấu của a}
+\begin{exmatch}
+\muc{1}
+Nối mỗi parabol trong hình với dấu của hệ số $a$ trong $y=ax^2$.
+\begin{tikzpicture}[x=1cm,y=0.5cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-3.35) -- (0,3.35) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.7}:{1.7},samples=45] plot (\x,{1*(\x)^2});
+\node[right] at (1.7,2.89) {$(1)$};
+\draw[teal,thick,domain={-1.7}:{1.7},samples=45] plot (\x,{-1*(\x)^2});
+\node[right] at (1.7,-2.89) {$(2)$};
+\end{tikzpicture}
+\pair{Parabol $(1)$}{$a>0$}
+\pair{Parabol $(2)$}{$a<0$}
+\loigiai{Parabol quay bề lõm lên trên khi $a>0$, quay bề lõm xuống dưới khi $a<0$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ i = chon(1,2)
+Parabol $({{i}})$ là đồ thị của $y=ax^2$. Số nào cùng dấu với hệ số $a$?
+\begin{tikzpicture}[x=1cm,y=0.5cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-3.35) -- (0,3.35) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.7}:{1.7},samples=45] plot (\x,{1*(\x)^2});
+\node[right] at (1.7,2.89) {$(1)$};
+\draw[teal,thick,domain={-1.7}:{1.7},samples=45] plot (\x,{-1*(\x)^2});
+\node[right] at (1.7,-2.89) {$(2)$};
+\end{tikzpicture}
+\choice{\True ${{3-2*i}}$}{${{2*i-3}}$ \sai{Quan sát bề lõm của đúng parabol được hỏi.}}
+\loigiai{Parabol $(1)$ quay bề lõm lên trên và parabol $(2)$ quay bề lõm xuống dưới.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4,5)
+Chọn một hệ số có dấu phù hợp với hướng mở của parabol trong hình. \dien{$-{{a}}$}.
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.05) -- (0,0.65) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.9}:{1.9},samples=45] plot (\x,{-1*(\x)^2});
+\end{tikzpicture}
+\thenhieu{${{a}}$}{$0$}
+\loigiai{Đồ thị quay bề lõm xuống dưới nên hệ số phải âm.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi hàm số vào nhóm có parabol cùng hướng mở.
+\begin{tikzpicture}[x=1cm,y=0.5cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-3.35) -- (0,3.35) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.7}:{1.7},samples=45] plot (\x,{1*(\x)^2});
+\node[right] at (1.7,2.89) {$(1)$};
+\draw[teal,thick,domain={-1.7}:{1.7},samples=45] plot (\x,{-1*(\x)^2});
+\node[right] at (1.7,-2.89) {$(2)$};
+\end{tikzpicture}
+\nhom{Cùng hướng với hình $(1)$}{$y={{a}}x^2$ \sai{Hệ số dương cho bề lõm quay lên trên.}}
+\nhom{Cùng hướng với hình $(2)$}{$y=-{{a}}x^2$ \sai{Hệ số âm cho bề lõm quay xuống dưới.}}{$y=-\dfrac12x^2$ \sai{Xét dấu của hệ số trước bình phương.}}
+\loigiai{Hình $(1)$ quay bề lõm lên trên, hình $(2)$ quay bề lõm xuống dưới.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,5)
+Chạm vào dòng sai về đồ thị $y={{a}}x^2$.
+\dong{Hệ số ${{a}}$ là số dương.}
+\dong{Đồ thị đi qua gốc tọa độ.}
+\dongsai{Parabol quay bề lõm xuống dưới.}{Hệ số dương cho parabol quay bề lõm lên trên.}
+\loigiai{Vì $a={{a}}>0$ nên bề lõm quay lên trên.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Parabol trong hình là đồ thị $y=ax^2$. Giá trị nào không thể là $a$?
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.05) -- (0,0.65) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.9}:{1.9},samples=45] plot (\x,{-1*(\x)^2});
+\end{tikzpicture}
+\choice{\True $0$}{$-1$ \sai{Hệ số âm phù hợp với hướng mở và khác không.}}
+\loigiai{Với $a=0$, ta được $y=0$, không phải parabol.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi vị trí của parabol $y=ax^2$ so với trục hoành với loại hệ số $a$.
+\pair{Nằm phía trên, trừ gốc tọa độ}{Số dương}
+\pair{Nằm phía dưới, trừ gốc tọa độ}{Số âm}
+\loigiai{Khi $x\ne 0$, dấu của $y$ là dấu của $a$.}
+\end{exmatch}
+
+\mannho{Đỉnh, trục đối xứng}
+\begin{ex}
+\muc{1}
+Đỉnh của parabol trong hình nằm tại đâu?
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,3.85) node[above] {$y$};
+\draw[teal,thick,domain={-1.85}:{1.85},samples=45] plot (\x,{1*(\x)^2});
+\end{tikzpicture}
+\choice{\True Gốc tọa độ}{Giao điểm của đồ thị với đường $x=1$ \sai{Đỉnh nằm trên trục đối xứng của parabol.}}
+\loigiai{Đỉnh là điểm tại gốc tọa độ, nơi hai nhánh gặp nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền phương trình trục đối xứng của đồ thị $y={{a}}x^2$. \dien{$x=0$}.
+\thenhieu{$y=0$}{$x={{a}}$}
+\loigiai{Trục đối xứng là trục tung, gồm các điểm có hoành độ bằng $0$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3,4)
+Nối mỗi yếu tố của đồ thị $y=-{{a}}x^2$ với mô tả đúng.
+\pair{Đỉnh}{Giao điểm của hai trục tọa độ}
+\pair{Trục đối xứng}{Đường thẳng đứng đi qua đỉnh}
+\loigiai{Đỉnh là gốc tọa độ và trục đối xứng là $Oy$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,5)
+Chạm vào dòng sai về đồ thị $y=-{{a}}x^2$.
+\dong{Đồ thị đi qua $O$.}
+\dong{Đỉnh là $O$.}
+\dongsai{Trục đối xứng đi qua $(-1;0)$.}{Trục đối xứng là trục tung. Hãy kiểm tra hoành độ của điểm đã nêu.}
+\loigiai{Điểm $(-1;0)$ nằm trên trục hoành và nằm ngoài trục tung.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Đồ thị $y={{a}}x^2$ đối xứng qua trục nào?
+\choice{\True Trục tung}{Trục hoành \sai{So sánh hai điểm có hoành độ đối nhau và cùng tung độ.}}
+\loigiai{Vì $x^2=(-x)^2$ nên hai nhánh đối xứng qua trục tung.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi thẻ theo vai trò của đường hoặc điểm được nêu đối với parabol trong hình.
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,3.85) node[above] {$y$};
+\draw[teal,thick,domain={-1.85}:{1.85},samples=45] plot (\x,{1*(\x)^2});
+\end{tikzpicture}
+\nhom{Là đỉnh hoặc trục đối xứng}{Giao điểm hai trục tọa độ}{Đường thẳng $Oy$}
+\nhom{Không là đỉnh hay trục đối xứng}{Đường thẳng $Ox$ \sai{Trục hoành chạm parabol tại đỉnh, còn hai nhánh đối xứng qua đường thẳng đứng.}}
+\loigiai{Đồ thị có đỉnh ở gốc tọa độ và trục đối xứng là $Oy$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Điền vị trí của đỉnh parabol trong hình so với các điểm khác trên parabol. \dien{Cao nhất}.
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+\draw[->] (-2.35,0) -- (2.35,0) node[right] {$x$};
+\draw[->] (0,-4.05) -- (0,0.65) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-1.9}:{1.9},samples=45] plot (\x,{-1*(\x)^2});
+\end{tikzpicture}
+\thenhieu{Thấp nhất}
+\loigiai{Vì bề lõm quay xuống dưới nên đỉnh cao hơn các điểm còn lại.}
+\end{exdien}
+
+\mannho{Đọc tung độ}
+\begin{exfb}
+\muc{2}
+Đọc tung độ của điểm trên parabol có hoành độ $2$.
+\begin{tikzpicture}[x=1cm,y=0.58cm]
+\draw[step=1,gray!40,very thin] (-2,0) grid (2,4);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,4.9) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw[teal,thick,domain={-2.15}:{2.15},samples=45] plot (\x,{1*(\x)^2});
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Hoành độ đọc trên trục ngang. Hãy đọc tung độ trên trục đứng.}
+\loigiai{Đường thẳng đứng qua $x=2$ gặp parabol ở độ cao $y=4$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ b = chon(-2,-1)
+Trên parabol trong hình, điền tung độ ứng với $x={{b}}$. \dien{${{-(b^2)}}$}.
+\begin{tikzpicture}[x=1cm,y=0.58cm]
+\draw[step=1,gray!40,very thin] (-2,-4) grid (2,0);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-4.9) -- (0,0.7) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,-4) -- (.06,-4) node[left=3pt] {$-4$};
+\draw (-.06,-3) -- (.06,-3) node[left=3pt] {$-3$};
+\draw (-.06,-2) -- (.06,-2) node[left=3pt] {$-2$};
+\draw (-.06,-1) -- (.06,-1) node[left=3pt] {$-1$};
+\draw[teal,thick,domain={-2.15}:{2.15},samples=45] plot (\x,{-1*(\x)^2});
+\end{tikzpicture}
+\thenhieu{${{b^2}}$}{$0$}
+\loigiai{Từ $x={{b}}$, dóng đến parabol rồi đọc trên trục đứng được ${{-(b^2)}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ b = chon(-2,2)
+Dựa vào đồ thị, nối mỗi hoành độ sau với tung độ tương ứng.
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+\draw[step=1,gray!40,very thin] (-2,0) grid (2,3);
+\draw[->] (-2.9,0) -- (2.9,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,4.05) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw[teal,thick,domain={-2.65}:{2.65},samples=45] plot (\x,{0.5*(\x)^2});
+\end{tikzpicture}
+\pair{$x={{b}}$}{$y=2$}
+\pair{$x=0$}{$y=0$}
+\loigiai{Dóng từ $x={{b}}$ đến parabol được tung độ $2$. Gốc tọa độ nằm trên parabol.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(-2,2)
+Trên parabol trong hình, điểm có hoành độ ${{b}}$ có tung độ nào?
+\begin{tikzpicture}[x=1cm,y=0.36cm]
+\draw[xstep=1,ystep=2,gray!40,very thin] (-2,0) grid (2,8);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,9.55) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw (-.06,6) -- (.06,6) node[left=3pt] {$6$};
+\draw (-.06,8) -- (.06,8) node[left=3pt] {$8$};
+\draw[teal,thick,domain={-2.12}:{2.12},samples=45] plot (\x,{2*(\x)^2});
+\end{tikzpicture}
+\choice{\True $8$}{$4$ \sai{Kiểm tra khoảng cách giữa hai vạch liên tiếp trên trục đứng.}}{$-8$ \sai{Điểm cần đọc nằm phía trên trục hoành.}}
+\loigiai{Từ $x={{b}}$, dóng đến parabol được tung độ $8$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ b = chon(-1,1)
+Chạm vào dòng sai khi đọc tung độ trên parabol tại $x={{b}}$.
+\begin{tikzpicture}[x=1cm,y=0.31cm]
+\draw[xstep=1,ystep=4,gray!40,very thin] (-1,0) grid (1,8);
+\draw[->] (-2,0) -- (2,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,11.3) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw (-.06,8) -- (.06,8) node[left=3pt] {$8$};
+\draw[teal,thick,domain={-1.64}:{1.64},samples=45] plot (\x,{4*(\x)^2});
+\end{tikzpicture}
+\dong{Từ vạch ${{b}}$ trên trục hoành, dóng theo phương thẳng đứng đến parabol.}
+\dongsai{Từ điểm vừa xác định, dóng ngang đến vạch $8$ trên trục tung.}{Đọc vạch ở cùng độ cao với điểm trên đường cong.}
+\loigiai{Điểm có tung độ $4$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Trên parabol trong hình, đọc tung độ của điểm có hoành độ $-2$.
+\begin{tikzpicture}[x=1cm,y=0.36cm]
+\draw[xstep=1,ystep=2,gray!40,very thin] (-2,-8) grid (2,0);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-9.55) -- (0,0.85) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,-8) -- (.06,-8) node[left=3pt] {$-8$};
+\draw (-.06,-6) -- (.06,-6) node[left=3pt] {$-6$};
+\draw (-.06,-4) -- (.06,-4) node[left=3pt] {$-4$};
+\draw (-.06,-2) -- (.06,-2) node[left=3pt] {$-2$};
+\draw[teal,thick,domain={-2.12}:{2.12},samples=45] plot (\x,{-2*(\x)^2});
+\end{tikzpicture}
+\shortans{-8}
+\saithuong{8}{Điểm nằm phía dưới trục hoành nên tung độ âm.}
+\loigiai{Đường thẳng đứng qua $x=-2$ gặp parabol ở mức $y=-8$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+Đọc hai tung độ trên parabol trong hình.
+\begin{tikzpicture}[x=1cm,y=0.24cm]
+\draw[xstep=1,ystep=3,gray!40,very thin] (-2,0) grid (2,12);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-0.45) -- (0,14.45) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw (-.06,6) -- (.06,6) node[left=3pt] {$6$};
+\draw (-.06,9) -- (.06,9) node[left=3pt] {$9$};
+\draw (-.06,12) -- (.06,12) node[left=3pt] {$12$};
+\draw[teal,thick,domain={-2.12}:{2.12},samples=45] plot (\x,{3*(\x)^2});
+\end{tikzpicture}
+\oso{$y$ tại $x=-1$}{3}
+\oso{$y$ tại $x=2$}{12}
+\loigiai{Từ hai hoành độ, dóng đến parabol rồi dóng ngang đến các vạch $3$ và $12$.}
+\end{exfbs}
+
+\mannho{Giao điểm với đường thẳng}
+\begin{exdien}
+\muc{2}
+Điền phương trình tìm hoành độ giao điểm của $y=x^2$ và $y=x+2$. \dien{$x^2=x+2$}.
+\begin{tikzpicture}[x=1cm,y=0.54cm]
+\draw[step=1,gray!40,very thin] (-2,0) grid (2,5);
+\draw[->] (-2.65,0) -- (2.65,0) node[right] {$x$};
+\draw[->] (0,-0.65) -- (0,5.55) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw (-.06,5) -- (.06,5) node[left=3pt] {$5$};
+\draw[teal,thick,domain={-2.29}:{2.29},samples=45] plot (\x,{1*(\x)^2});
+\draw[orange!85!black,thick,domain={-2.35}:{2.35}] plot (\x,{\x+2});
+\end{tikzpicture}
+\thenhieu{$x^2=2$}{$x^2+x+2=0$}
+\loigiai{Tại giao điểm, hai công thức cho cùng một tung độ.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+Dựa vào hình vẽ của $y=x^2$ và $y=x+2$, điền hai hoành độ giao điểm.
+\begin{tikzpicture}[x=1cm,y=0.54cm]
+\draw[step=1,gray!40,very thin] (-2,0) grid (2,5);
+\draw[->] (-2.65,0) -- (2.65,0) node[right] {$x$};
+\draw[->] (0,-0.65) -- (0,5.55) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw (-.06,5) -- (.06,5) node[left=3pt] {$5$};
+\draw[teal,thick,domain={-2.29}:{2.29},samples=45] plot (\x,{1*(\x)^2});
+\draw[orange!85!black,thick,domain={-2.35}:{2.35}] plot (\x,{\x+2});
+\end{tikzpicture}
+\oso{Hoành độ bên trái}{-1}
+\oso{Hoành độ bên phải}{2}
+\loigiai{Dóng hai giao điểm xuống trục hoành, đọc được $-1$ và $2$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(2,3,4)
+Chọn phương trình tìm hoành độ giao điểm của $y=x^2$ và $y=x+{{b}}$.
+\choice{\True $x^2=x+{{b}}$}{$x^2={{b}}$ \sai{Giữ cả hạng tử chứa $x$ của đường thẳng.}}{$x^2=-x+{{b}}$ \sai{Giữ dấu của $x$ nếu đang cho hai biểu thức tung độ bằng nhau.}}
+\loigiai{Tại giao điểm, đặt hai biểu thức tung độ bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(2,3,4)
+Đồ thị $y=x^2$ cắt $y={{b-1}}x+{{b}}$ tại hoành độ dương ${{b}}$. Tung độ giao điểm đó là bao nhiêu?
+\shortans{{{b^2}}}
+\saithuong{{{b}}}{Tung độ trên parabol là bình phương hoành độ.}
+\loigiai{Thay vào $y=x^2$ được $y={{b^2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ b = chon(2,3,4)
+Chạm vào dòng sai khi tìm hoành độ giao điểm của $y=x^2$ và $y={{b}}x$.
+\dong{Tại giao điểm, hai tung độ bằng nhau.}
+\dong{Hai tung độ bằng nhau khi $x^2={{b}}x$.}
+\dongsai{Chia cho $x$ ngay, nên chỉ có giao điểm với $x={{b}}$.}{Hãy kiểm tra $x=0$ trước khi chia cho $x$.}
+\loigiai{Hai đồ thị còn gặp nhau tại gốc tọa độ.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ b = chon(2,3,4)
+Biết $x=-{{b}}$ là hoành độ một giao điểm của $y=x^2$ và $y=(1-{{b}})x+{{b}}$. Điền tọa độ giao điểm đó. \dien{$(-{{b}};{{b^2}})$}.
+\thenhieu{$(-{{b}};{{-b^2}})$}{$({{b^2}};-{{b}})$}
+\loigiai{Thay hoành độ vào $y=x^2$ được tung độ ${{b^2}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+Dựa vào hình vẽ của $y=x^2$ và $y=2-x$, điền hai tung độ giao điểm.
+\begin{tikzpicture}[x=1cm,y=0.54cm]
+\draw[step=1,gray!40,very thin] (-2,0) grid (2,5);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-0.55) -- (0,5.5) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw (-.06,5) -- (.06,5) node[left=3pt] {$5$};
+\draw[teal,thick,domain={-2.25}:{2.25},samples=45] plot (\x,{1*(\x)^2});
+\draw[orange!85!black,thick,domain={-2.35}:{2.35}] plot (\x,{2-\x});
+\end{tikzpicture}
+\oso{Tung độ của giao điểm bên trái}{4}
+\oso{Tung độ của giao điểm bên phải}{1}
+\loigiai{Dóng ngang từ giao điểm bên trái được $4$, từ giao điểm bên phải được $1$.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với y = ax²}
+\muctieu{Dùng công thức bậc hai để tính quãng đường rơi, diện tích, khoảng cách và thời gian.}
+\yccd{Giải được một số bài toán thực tiễn gắn với hàm số $y=ax^2$.}
+\kinang{k9-b18:4}
+
+\mannho{Quãng đường rơi}
+\begin{exfb}
+\muc{1}
+Một vật rơi từ trạng thái nghỉ theo $s=5t^2$, với $s$ tính bằng mét và $t$ tính bằng giây. Sau $2$ giây vật rơi bao nhiêu mét?
+\shortans{20}
+\saithuong{10}{Bình phương thời gian rồi nhân với hệ số.}
+\loigiai{Thay $t=2$ được $s=5\cdot2^2=20$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ t = chon(1,3)
+Một vật rơi theo $s=5t^2$, với $s$ tính bằng mét và $t$ tính bằng giây. Điền quãng đường sau ${{t}}$ giây. \dien{${{5*t^2}}\,\text{m}$}.
+\thenhieu{${{t^2}}\,\text{m}$}
+\loigiai{Thay $t={{t}}$ vào công thức quãng đường $s=5t^2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ t = chon(2,3,4)
+Vật rơi theo $s=5t^2$. Chọn phép tính quãng đường sau ${{t}}$ giây.
+\choice{\True $5\cdot {{t}}^2$}{$5\cdot {{t}}$ \sai{Công thức dùng bình phương thời gian.}}{$(5\cdot {{t}})^2$ \sai{Hệ số đứng ngoài bình phương.}}
+\loigiai{Thay $t={{t}}$ vào $s=5t^2$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Dựa vào đồ thị quãng đường rơi $s=3t^2$, nối mỗi thời điểm với quãng đường.
+\begin{tikzpicture}[x=1.25cm,y=.78cm]
+\draw[->] (-.2,0) -- (2.65,0) node[right] {$t$ (giây)};
+\draw[->] (0,-.23) -- (0,2.63) node[above] {$s$ (mét)};
+\node[below left] at (0,0) {$O$};
+\draw[xstep=1,ystep=.5,gray!45,thin] (0,0) grid (2,2);
+\draw[teal,thick,domain={0}:{2.17},samples=35] plot (\x,{.5*(\x)^2});
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[left] at (0,.5) {$3$};
+\node[left] at (0,1) {$6$};
+\node[left] at (0,2) {$12$};
+\end{tikzpicture}
+\pair{$2$ giây}{$12$ m}
+\pair{$1$ giây}{$3$ m}
+\loigiai{Dóng theo phương thẳng đứng đến đường cong rồi đọc quãng đường trên trục đứng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ t = chon(3,4)
+Vật rơi theo $s=5t^2$, với $s$ tính bằng mét và $t$ tính bằng giây. Chạm vào dòng sai khi $t={{t}}$.
+\dong{Thay thời gian được $s=5\cdot {{t}}^2$.}
+\dongsai{Quãng đường là ${{5*t}}$ m.}{Bình phương thời gian trước khi nhân với hệ số.}
+\loigiai{Quãng đường là ${{5*t^2}}$ m.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,4)
+Quãng đường một quả bóng lăn xuống dốc là $s={{a}}t^2$ mét sau $t$ giây. Sau $2$ giây bóng đi được bao nhiêu mét?
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Phải thay bình phương của thời gian vào công thức.}
+\loigiai{Thay $t=2$ được $s={{a}}\cdot 4={{4*a}}$ mét.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Một vật rơi theo $s=5t^2$, với $s$ tính bằng mét, $t$ tính bằng giây. Gấp đôi thời gian thì quãng đường gấp mấy lần?
+\choice{\True $4$ lần}{$2$ lần \sai{Xét tác động của việc gấp đôi thời gian lên bình phương của nó.}}
+\loigiai{Vì $(2t)^2=4t^2$ nên quãng đường gấp $4$ lần.}
+\end{ex}
+
+\mannho{Diện tích hình vuông}
+\begin{exfb}
+\muc{1}
+Hình vuông có diện tích $36\,\text{cm}^2$. Cạnh dài bao nhiêu xăng-ti-mét?
+\shortans{6}
+\saithuong{9}{Chia cho bốn là cách tìm cạnh từ chu vi. Ở đây đề cho diện tích.}
+\loigiai{Cạnh dương và bình phương của nó bằng $36$, nên cạnh dài $6$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,6,8)
+Hình vuông có cạnh dài ${{a}}$ cm. Điền diện tích. \dien{${{a^2}}\,\text{cm}^2$}.
+\thenhieu{${{2*a}}\,\text{cm}^2$}
+\loigiai{Diện tích bằng bình phương độ dài cạnh.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Chọn cách tính cạnh của hình vuông có diện tích ${{a^2}}\,\text{cm}^2$.
+\choice{\True $\sqrt{{{a^2}}}$}{${{a^2}}:4$ \sai{Đề cho diện tích nên dùng bình phương độ dài cạnh.}}{$2\cdot {{a^2}}$ \sai{Tìm độ dài dương có bình phương bằng diện tích.}}
+\loigiai{Cạnh dài $\sqrt{{{a^2}}}={{a}}$ cm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình vuông theo độ dài cạnh với diện tích của nó.
+\pair{Cạnh $1$ cm}{$1\,\text{cm}^2$}
+\pair{Cạnh $5$ cm}{$25\,\text{cm}^2$}
+\pair{Cạnh $7$ cm}{$49\,\text{cm}^2$}
+\loigiai{Bình phương độ dài cạnh để tính diện tích.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,5,7)
+Cạnh hình vuông trong hình dài ${{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.1,0){B}
+\tkzDefPoint(2.1,2.1){C}
+\tkzDefPoint(0,2.1){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.18](B,A,D)
+\tkzLabelSegment[below](A,B){$a$}
+\end{tikzpicture}
+\dong{Diện tích được đo bằng xăng-ti-mét vuông.}
+\dong{Diện tích được tính bằng cạnh nhân với cạnh.}
+\dongsai{Diện tích bằng ${{a}}\,\text{cm}^2$.}{Phải bình phương độ dài cạnh.}
+\loigiai{Diện tích bằng ${{a}}\cdot {{a}}={{a^2}}\,\text{cm}^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9,10)
+Một viên gạch hình vuông có diện tích ${{a^2}}\,\text{cm}^2$. Tính độ dài cạnh theo xăng-ti-mét.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Độ dài cạnh là số dương.}
+\loigiai{Cạnh dài $\sqrt{{{a^2}}}={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Cạnh hình vuông tăng gấp $3$ lần. Diện tích tăng gấp mấy lần?
+\choice{\True $9$ lần}{$3$ lần \sai{Diện tích thay đổi theo bình phương độ dài cạnh.}}{$6$ lần \sai{Bình phương hệ số tăng, tức nhân hệ số với chính nó.}}
+\loigiai{Diện tích tăng gấp $3^2=9$ lần.}
+\end{ex}
+
+\mannho{Còn cách mặt đất}
+\begin{exfb}
+\muc{2}
+Một vật được thả từ độ cao $100$ m và rơi theo $s=5t^2$, với $s$ tính bằng mét, $t$ tính bằng giây. Sau $2$ giây vật còn cách đất bao nhiêu mét?
+\begin{tikzpicture}
+\draw (-.6,0)--(3.1,0);
+\node[below] at (1.4,0) {Mặt đất};
+\fill (1.35,2.75) circle[radius=1.5pt] node[right] {Vị trí thả};
+\fill (1.35,1.95) circle[radius=1.5pt] node[right] {Vị trí sau $2$ giây};
+\draw[<->] (.2,0) -- (.2,2.75) node[midway,left] {$100\,\mathrm{m}$};
+\draw[->,teal,thick] (1.35,2.62)--(1.35,2.08);
+\end{tikzpicture}
+\shortans{80}
+\saithuong{20}{Đó là quãng đường đã rơi. Hãy trừ quãng đường ấy khỏi độ cao ban đầu.}
+\loigiai{Vật đã rơi $20$ m nên còn cách đất $100-20=80$ m.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ h = chon(30,40,50)
+Vật rơi từ độ cao ${{h}}$ m và đã rơi $5$ m. Điền độ cao còn lại. \dien{${{h-5}}\,\text{m}$}.
+\thenhieu{${{h+5}}\,\text{m}$}{$5\,\text{m}$}
+\loigiai{Lấy độ cao ban đầu trừ quãng đường đã rơi.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ h = chon(55,60,70)
+Vật được thả từ độ cao ${{h}}$ m, rơi theo $s=5t^2$ mét sau $t$ giây. Chọn phép tính độ cao sau $2$ giây.
+\choice{\True ${{h}}-5\cdot2^2$}{$5\cdot2^2$ \sai{Đây là quãng đường đã rơi, cần dùng độ cao ban đầu để tính phần còn lại.}}{${{h}}+5\cdot2^2$ \sai{Độ cao giảm khi vật rơi.}}
+\loigiai{Lấy ${{h}}$ trừ quãng đường rơi $5\cdot2^2$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Vật được thả từ độ cao $50$ m và đã rơi $20$ m. Nối mỗi đại lượng với số đo.
+\pair{Độ cao lúc thả}{$50$ m}
+\pair{Quãng đường đã rơi}{$20$ m}
+\pair{Độ cao còn lại}{$30$ m}
+\loigiai{Độ cao còn lại bằng $50-20=30$ m.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ h = chon(80,90,100)
+Vật được thả từ ${{h}}$ m, rơi theo $s=5t^2$ mét sau $t$ giây. Chạm vào dòng sai khi $t=1$.
+\dong{Quãng đường đã rơi là $5$ m.}
+\dongsai{Vật còn cách đất ${{h+5}}$ m.}{Quãng đường rơi làm độ cao giảm.}
+\loigiai{Độ cao là ${{h}}-5={{h-5}}$ m.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ h = chon(35,45,55)
+Một vật được thả từ độ cao ${{h}}$ m, rơi theo $s=5t^2$ mét sau $t$ giây. Sau $1$ giây vật còn cách đất bao nhiêu mét?
+\shortans{{{h-5}}}
+\saithuong{{{h+5}}}{Quãng đường rơi phải được trừ khỏi độ cao ban đầu.}
+\loigiai{Sau $1$ giây vật rơi $5$ m. Độ cao còn lại là ${{h-5}}$ m.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Vật thả từ độ cao $40$ m, đã rơi $28$ m. Điền khoảng cách còn lại đến mặt đất. \dien{$12\,\text{m}$}.
+\thenhieu{$28\,\text{m}$}{$68\,\text{m}$}
+\loigiai{Khoảng cách còn lại là $40-28=12$ m.}
+\end{exdien}
+
+\mannho{Tính ngược}
+\begin{exfb}
+\muc{3}
+Vật rơi theo $s=5t^2$, với $s$ tính bằng mét, $t$ tính bằng giây. Vật rơi $80$ m sau bao nhiêu giây?
+\shortans{4}
+\saithuong{16}{Sau khi chia quãng đường cho hệ số, hãy tìm căn bậc hai số học.}
+\loigiai{Từ $5t^2=80$ được $t^2=16$. Thời gian là $4$ giây.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ t = chon(3,5)
+Vật rơi theo $s=5t^2$ mét sau $t$ giây. Điền thời gian để rơi ${{5*t^2}}$ m. \dien{${{t}}$ giây}.
+\thenhieu{${{t^2}}$ giây}{${{-t}}$ giây}
+\loigiai{Chia cho $5$ rồi lấy căn bậc hai số học.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ t = chon(8,9)
+Vật rơi theo $s=5t^2$ với $s$ tính bằng mét, $t$ tính bằng giây. Biết $t^2={{t^2}}$. Chọn thời gian rơi.
+\choice{\True ${{t}}$ giây}{${{-t}}$ giây \sai{Thời gian đã trôi qua không âm.}}{${{t^2}}$ giây \sai{Đề đã cho bình phương thời gian, cần lấy căn bậc hai số học.}}
+\loigiai{Thời gian là $\sqrt{{{t^2}}}={{t}}$ giây.}
+\end{ex}
+
+\begin{exmatch}
+\muc{3}
+Dựa vào đồ thị $s=5t^2$, nối quãng đường với thời điểm tương ứng.
+\begin{tikzpicture}[x=1.25cm,y=.78cm]
+\draw[->] (-.2,0) -- (2.65,0) node[right] {$t$ (giây)};
+\draw[->] (0,-.23) -- (0,2.63) node[above] {$s$ (mét)};
+\node[below left] at (0,0) {$O$};
+\draw[xstep=1,ystep=.5,gray!45,thin] (0,0) grid (2,2);
+\draw[teal,thick,domain={0}:{2.17},samples=35] plot (\x,{.5*(\x)^2});
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[left] at (0,.5) {$5$};
+\node[left] at (0,1) {$10$};
+\node[left] at (0,2) {$20$};
+\end{tikzpicture}
+\pair{$0$ m}{$0$ giây}
+\pair{$20$ m}{$2$ giây}
+\loigiai{Dóng ngang từ quãng đường đến đồ thị rồi dóng xuống trục thời gian.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{3}
+%@ t = chon(2,3)
+Vật đã rơi ${{5*t^2}}$ m theo $s=5t^2$, với thời gian tính bằng giây. Chạm vào dòng sai.
+\dong{Chia hai vế cho $5$ được $t^2={{t^2}}$.}
+\dong{Thời gian $t$ là số dương.}
+\dongsai{Thời gian là ${{t^2}}$ giây.}{Hãy lấy căn bậc hai số học của kết quả sau khi chia.}
+\loigiai{Từ $t^2={{t^2}}$ và $t>0$ được $t={{t}}$ giây.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1,2)
+%@ n = chon(6,7)
+Một quả bóng lăn được $s={{a}}t^2$ mét sau $t$ giây. Bóng đi ${{n^2*a}}$ m sau bao nhiêu giây?
+\shortans{{{n}}}
+\saithuong{{{n^2}}}{Sau khi chia cho hệ số, còn phải tìm thời gian từ bình phương của nó.}
+\loigiai{Ta có $t^2={{n^2}}$. Lấy căn bậc hai số học được $t={{n}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Vật rơi theo $s=5t^2$ mét sau $t$ giây. Điền thời gian để vật rơi được $5$ m. \dien{$1$ giây}.
+\thenhieu{$5$ giây}{$-1$ giây}
+\loigiai{Từ $5t^2=5$ được $t^2=1$. Thời gian là $1$ giây.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b18:2}
+%@ a = chon(2,3,4)
+Trên đồ thị $y=-{{a}}x^2$, điền tọa độ điểm đối xứng với $(2;{{-4*a}})$ qua $Oy$. \dien{$(-2;{{-4*a}})$}.
+\thenhieu{$(2;{{4*a}})$}{$(-2;{{4*a}})$}
+\loigiai{Đổi dấu hoành độ và giữ nguyên tung độ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b18:4}
+%@ h = chon(45,50,60)
+Một vật được thả từ độ cao ${{h}}$ m, rơi theo $s=5t^2$ mét sau $t$ giây. Sau $2$ giây vật còn cách mặt đất bao nhiêu mét?
+\shortans{{{h-20}}}
+\saithuong{20}{Hãy lấy độ cao ban đầu trừ quãng đường vật đã rơi.}
+\saithuong{{{h+20}}}{Độ cao giảm đi khi vật rơi.}
+\loigiai{Vật rơi $5\cdot 2^2=20$ m, nên còn cách đất ${{h}}-20={{h-20}}$ m.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b18:1}
+%@ a = chon(1,3,5)
+Đồ thị $y=ax^2$ đi qua $(-2;{{-2*a}})$. Tìm $a$.
+\choice{\True ${{ps(-a,2)}}$}{${{ps(a,2)}}$ \sai{Chia tung độ âm cho bình phương hoành độ, là một số dương.}}{${{-a}}$ \sai{Chia cho bình phương hoành độ thay vì lấy tung độ chia cho hai.}}
+\loigiai{Thay tọa độ và chia cho $(-2)^2=4$ được $a={{ps(-a,2)}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+\kn{k9-b18:3}
+Dựa vào hình, điền hoành độ của hai giao điểm của $y=x^2$ và $y=2-x$.
+\begin{tikzpicture}[x=1cm,y=0.54cm]
+\draw[step=1,gray!40,very thin] (-2,0) grid (2,5);
+\draw[->] (-2.55,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-0.55) -- (0,5.5) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw (-2,-.08) -- (-2,.08) node[below=3pt] {$-2$};
+\draw (-1,-.08) -- (-1,.08) node[below=3pt] {$-1$};
+\draw (1,-.08) -- (1,.08) node[below=3pt] {$1$};
+\draw (2,-.08) -- (2,.08) node[below=3pt] {$2$};
+\draw (-.06,1) -- (.06,1) node[left=3pt] {$1$};
+\draw (-.06,2) -- (.06,2) node[left=3pt] {$2$};
+\draw (-.06,3) -- (.06,3) node[left=3pt] {$3$};
+\draw (-.06,4) -- (.06,4) node[left=3pt] {$4$};
+\draw (-.06,5) -- (.06,5) node[left=3pt] {$5$};
+\draw[teal,thick,domain={-2.25}:{2.25},samples=45] plot (\x,{1*(\x)^2});
+\draw[orange!85!black,thick,domain={-2.35}:{2.35}] plot (\x,{2-\x});
+\end{tikzpicture}
+\oso{Giao điểm bên trái}{-2}
+\oso{Giao điểm bên phải}{1}
+\loigiai{Dóng xuống trục hoành từ hai giao điểm được $-2$ và $1$.}
+\end{exfbs}
+
+\begin{expl}
+\muc{2}
+\kn{k9-b18:2}
+%@ a = chon(2,3,4)
+Kéo mỗi điểm vào nhóm phù hợp đối với đồ thị $y={{a}}x^2$.
+\nhom{Thuộc đồ thị}{$(-2;{{4*a}})$ \sai{Bình phương hoành độ rồi nhân hệ số.}}
+\nhom{Không thuộc đồ thị}{$(2;{{2*a}})$ \sai{Tung độ phải bằng hệ số nhân với bình phương hoành độ.}}{$(1;{{-a}})$ \sai{Tung độ tại hoành độ khác không có cùng dấu với hệ số.}}
+\loigiai{Hai hoành độ $2$ và $-2$ cho tung độ ${{4*a}}$. Tại $x=1$, tung độ là ${{a}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b18:4}
+%@ t = chon(3,4,5)
+Quãng đường vật đã rơi là ${{5*t^2}}$ m theo $s=5t^2$, trong đó $t$ tính bằng giây. Vật rơi trong bao nhiêu giây?
+\shortans{{{t}}}
+\saithuong{{{t^2}}}{Sau khi chia cho hệ số, lấy căn bậc hai số học để tìm thời gian.}
+\loigiai{Ta có $t^2={{t^2}}$ nên $t={{t}}$ giây.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+\kn{k9-b18:3}
+Parabol $y=x^2$ và đường thẳng $y=3x$ gặp nhau tại $(0;0)$. Tọa độ giao điểm còn lại là \dien{$(3;9)$}.
+\thenhieu{$(3;3)$}{$(-3;9)$}
+\loigiai{Từ $x^2=3x$ được $x(x-3)=0$. Tại $x=3$, tung độ bằng $9$.}
+\end{exdien}
+
+\end{tram}
