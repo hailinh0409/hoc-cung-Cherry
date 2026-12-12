@@ -11,13 +11,13 @@
 
 ## Quyết định đã chốt với thầy
 - Đi thẳng, thay cho quyết định 11/12 "xong màn LUÔN quay ra trang bài".
-- Không hiện tên trạm (học sinh: dải trạm chỉ là đường kẻ; giáo viên: "Trạm k · số câu"). Tên màn nhỏ vẫn giữ.
+- Thầy chốt lại (12/12 14:12): GIỮ tên trạm; BỎ tên màn nhỏ: màn chỉ là ô tròn (số/biểu tượng + sao), bấm ô hiện bảng giữa màn (tên màn, sao, Vào học/Học lại), bấm ra ngoài thì tắt (bmtPop).
 
 ## Đã xong
 - [x] Mở app (học sinh chỉ học Toán): vào thẳng Trang chủ khối của em, bỏ màn chọn môn và chọn khối (nút ‹ vẫn về đó).
 - [x] Học tiếp ở Trang chủ vào thẳng màn chưa xong đầu tiên (bmtDi), không qua trang bài.
 - [x] Phiếu xong màn / xong trạm: "Màn tiếp ›" (đi liền; hết bài sang bài kế trong mạch; hết thì về Trang chủ), nút phụ "Về bài".
-- [x] Bỏ tên trạm ở trang bài và phiếu xong trạm.
+- [x] Trang bài: tên trạm giữ; màn nhỏ là hàng ô tròn không tên; bấm ô hiện bảng Vào học (bmtPop). Phiếu xong trạm không ghi tên trạm.
 
 ## Việc tiếp theo
 - Màn nhỏ (trang bài một trang) vẫn chỉ giáo viên thấy (`GV()` trong `bmtCo`, `manCua`); học sinh đang đi luồng trạm cũ (Học tiếp → `startTram`).

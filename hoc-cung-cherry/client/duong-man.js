@@ -5,7 +5,8 @@
    - Học sinh không thấy số câu; giáo viên thấy số câu từng trạm, từng màn.
    - ĐI THẲNG (thầy chốt 12/12/2026, thay cho "luôn quay ra trang bài"): Học tiếp ở Trang chủ vào thẳng màn kế (bmtDi);
      phiếu tổng kết màn/trạm có nút "Màn tiếp ›" đi liền sang màn sau, hết bài thì sang bài sau; "Về bài" là nút phụ.
-   - Không hiện tên trạm (thầy 12/12: học sinh đi theo dòng chảy, không đọc tên trạm): dải trạm chỉ là đường kẻ; thầy thấy "Trạm k · số câu".
+   - Thầy chốt 12/12: GIỮ tên trạm (dải trạm); BỎ tên màn nhỏ: mỗi màn chỉ là ô tròn (số/biểu tượng + sao), bấm ô mới hiện bảng
+     giữa màn (tên màn, sao, nút Vào học), bấm ra ngoài thì tắt.
    Đang thử: chỉ tài khoản giáo viên (bmtCo có GV()); mở cho học sinh thì bỏ GV() ở bmtCo và manCua (client/app.js).
    Tiến độ: P.man[key(t,i)] = [{s: sao, c: câu đúng, n: số câu, t: giây, m: chuỗi dài nhất}] theo thứ tự màn.
    Sao màn theo tỉ lệ câu đúng (saoTiLe, client/app.js): 100% 3 sao, trên 80% 2, 50–80% 1, dưới 50% qua với 0 sao; giữ mức cao nhất. */
@@ -27,13 +28,13 @@ function bmtMo(t,opt={}){let s=$('#bmt');
   s.querySelector('.bmt-tt').innerHTML=`<small>${B.so?'Bài '+B.so+(L&&L.ch?' · '+esc(L.ch.title):''):''}</small><b>${esc(B.ten||t.title)}</b>${gv?'<em class="bmt-gv">Chỉ thầy thấy số câu</em>':''}`;
   let html='',cur=null;
   for(let i=0;i<n;i++){const tr=t.trams[i],st=tcO(t,i,ts),lock=st==='lock',MN=chiaMan(tr),moi=opt.moi===i;
-    const ten=isRuong(t,i)?'Tổng hợp':'Trạm '+(i+1);
-    html+=`<div class="bmt-tr${lock?' khoa':''}" id="bmt-${i}"><div class="bmt-band">${gv?`<em>Trạm ${i+1} · ${tr.qs.length} câu</em>`:''}</div><div class="bmt-ms">`;
+    const ten=isRuong(t,i)?'Tổng hợp':tr.name;
+    html+=`<div class="bmt-tr${lock?' khoa':''}" id="bmt-${i}"><div class="bmt-band"><b>${esc(ten)}${gv?` <em>${tr.qs.length} câu</em>`:''}</b></div><div class="bmt-ms">`;
     if(MN){const a=bmtRec(t,i);let mo=!lock;
       MN.forEach((m,j)=>{const xs=!!a[j],dang=mo&&!xs&&cur==null;if(dang)cur=`${i}:${j}`;
         const k=lock||!mo?'khoa':xs?'xong':dang?'dang':'mo';
         const o=xs&&m.loai==='kn'?BMT_ICO.ok:m.loai==='tron'?BMT_ICO.tron:m.loai==='cup'?BMT_ICO.cup:String(MN.slice(0,j+1).filter(x=>x.loai==='kn').length);
-        html+=`<button type="button" class="bmt-m ${k} l-${m.loai}" data-m="${i}:${j}"><i class="bmt-o">${o}</i><span class="bmt-mt"><b>${esc(m.ten)}</b>${xs?stars(a[j].s):''}</span>${gv?`<small class="bmt-sc">${m.loai==='tron'?'~':''}${m.qs.length} câu</small>`:''}${dang?'<em class="bmt-hoc">Học</em>':''}</button>`;
+        html+=`<button type="button" class="bmt-m ${k} l-${m.loai}" data-m="${i}:${j}" aria-label="${esc(m.ten)}"><i class="bmt-o">${o}</i><span class="bmt-mt">${xs?stars(a[j].s):''}</span></button>`;
         if(!xs)mo=false})}
     else{const b=bestOf(t,i),dang=st==='open'&&cur==null;if(dang)cur=`${i}`;
       html+=`<button type="button" class="bmt-m ${lock?'khoa':b>0?'xong':dang?'dang':'mo'} l-${isRuong(t,i)?'ruong':'kn'}" data-tr="${i}"><i class="bmt-o">${isRuong(t,i)?chestSVG(b>0,30):b>0?BMT_ICO.ok:i+1}</i><span class="bmt-mt"><b>${esc(ten)}</b>${b>0?stars(b):''}</span>${dang?'<em class="bmt-hoc">Học</em>':''}</button>`}
@@ -43,7 +44,7 @@ function bmtMo(t,opt={}){let s=$('#bmt');
   body.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.m.split(':').map(Number);
     if(b.classList.contains('khoa')){sfx.truot();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260});
       return toast(tcO(t,i,ts)==='lock'?'Qua trạm trước để mở trạm này nhé.':'Xong màn trước để mở màn này nhé.')}
-    sfx.tap();curT=t;startLevel(i,undefined,j)});
+    sfx.tap();bmtPop(t,i,j)});
   body.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tr;
     if(b.classList.contains('khoa')){sfx.truot();return toast('Qua trạm trước để mở trạm này nhé.')}sfx.tap();tcVao(t,i)});
   const su=$('#bmtSua');if(su)su.onclick=()=>{sfx.tap();tOpts(t)};
@@ -87,3 +88,12 @@ function bmtDi(t){for(const ts=bmtTs(t),k=ts.indexOf(t);;){const c=bmtCho(t);
     if(c){curT=t;return c.j!=null?startLevel(c.i,undefined,c.j):startTram(t,c.i)}
     const t2=ts[ts.indexOf(t)+1];if(!t2||k<0)return journey();
     if(!bmtCo(t2)){const i=Array.from({length:nMan(t2)},(_,x)=>x).find(x=>tcO(t2,x,ts)==='open');return i!=null?tcVao(t2,i):journey()}t=t2}}
+// Bảng giữa màn khi bấm một màn nhỏ: tên màn, sao, Vào học; bấm ra ngoài thì tắt (thầy chốt 12/12/2026)
+function bmtPop(t,i,j){const m=chiaMan(t.trams[i])[j],r=bmtRec(t,i)[j],s=$('#bmt'),o=$('#bmtPop');if(o)o.remove();
+  const h=document.createElement('div');h.id='bmtPop';h.className='tc-hop';
+  h.innerHTML=`<div class="tc-hc bmt-pc" style="--c:${s.style.getPropertyValue('--c')};--d:${s.style.getPropertyValue('--d')}"><button type="button" class="jx" aria-label="Đóng">×</button>
+    <p class="tc-hk2">${esc(isRuong(t,i)?'Tổng hợp':t.trams[i].name)}</p><h2>${esc(m.ten)}</h2>${r?`<div class="bmt-ps">${stars(r.s)}</div>`:''}${GV()?`<p class="tnote">${m.loai==='tron'?'~':''}${m.qs.length} câu</p>`:''}
+    <button type="button" class="btn" id="bmtVao">${r?'Học lại':'Vào học'}</button></div>`;
+  s.appendChild(h);bkChan();const dong=()=>h.remove();
+  h.onclick=e=>{if(e.target===h){sfx.tap();dong()}};h.querySelector('.jx').onclick=()=>{sfx.tap();dong()};
+  $('#bmtVao').onclick=()=>{sfx.tap();dong();curT=t;startLevel(i,undefined,j)};typeset(h)}
