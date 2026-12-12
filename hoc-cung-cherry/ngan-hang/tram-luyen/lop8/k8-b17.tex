@@ -1,0 +1,1237 @@
+% =====================================================================
+% Toán 8 · Chương IV. Định lí Thalès · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b17 · phan: hinh-hoc
+% =====================================================================
+\chude{Tính chất đường phân giác của tam giác}
+
+\begin{tram}{Lập tỉ số từ đường phân giác}
+\muctieu{Lập tỉ lệ thức giữa hai đoạn trên cạnh đối diện và hai cạnh kề góc được chia đôi.}
+\yccd{8.H6 · Giải thích được tính chất đường phân giác trong của tam giác.}
+\kinang{k8-b17:1}
+
+\mannho{Tỉ số nào đúng}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Tỉ số $\dfrac{DB}{DC}$ bằng tỉ số có tử số $AB$ và mẫu số là \dien{$AC$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{$BC$}{$AD$}
+\loigiai{$\dfrac{DB}{DC}=\dfrac{AB}{AC}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Chọn tỉ số bằng $\dfrac{QP}{QN}$.
+\begin{tikzpicture}
+\tkzDefPoint(2.90443,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.64,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\choice{\True $\dfrac{MP}{MN}$}{$\dfrac{MN}{MP}$ \sai{Tử số ở hai vế phải cùng ứng với đỉnh $P$.}}{$\dfrac{MP}{NP}$ \sai{Cạnh qua hai đầu mút của đáy không phải cạnh kề góc được chia đôi.}}
+\loigiai{Đoạn $QP$ ứng với cạnh $MP$, còn $QN$ ứng với cạnh $MN$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB={{a}}$ và $AC={{a+2}}$. Chọn phân số biểu thị $\dfrac{DB}{DC}$.
+\begin{tikzpicture}
+\tkzDefPoint(1.45038,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.73333,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $\dfrac{{{a}}}{{{a+2}}}$}{$\dfrac{{{a+2}}}{{{a}}}$ \sai{Tử số ứng với cạnh qua đỉnh $B$.}}
+\loigiai{Thay độ dài hai cạnh kề vào $\dfrac{DB}{DC}=\dfrac{AB}{AC}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7,8,9)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN={{a}}$ và $MP={{a-3}}$. $\dfrac{QN}{QP}$ bằng phân số có mẫu số ${{a-3}}$ và tử số là \dien{${{a}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(3.02015,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.70769,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\thenhieu{${{a-3}}$}
+\loigiai{Tử số $QN$ ứng với cạnh $MN$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,6,7)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $IF={{a}}$ và $IG={{a+4}}$. Chọn phân số biểu thị $\dfrac{EG}{EF}$.
+\begin{tikzpicture}
+\tkzDefPoint(1.30562,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.65,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\choice{\True $\dfrac{{{a+4}}}{{{a}}}$}{$\dfrac{{{a}}}{{{a+4}}}$ \sai{Tử số ứng với đoạn có đầu mút $G$.}}{$\dfrac{{{a+4}}}{{{2*a+4}}}$ \sai{Mẫu số chỉ ứng với phần cạnh đối diện sát đỉnh $F$.}}
+\loigiai{$\dfrac{EG}{EF}=\dfrac{IG}{IF}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10,11,12)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $DB={{a}}$ và $DC={{a-2}}$. $\dfrac{AC}{AB}$ bằng phân số có tử số ${{a-2}}$ và mẫu số là \dien{${{a}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.58467,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(2.44444,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{${{a-2}}$}{${{2*a-2}}$}
+\loigiai{Mẫu số $AB$ ứng với đoạn $DB$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Nối mỗi tỉ số với tỉ số tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\pair{$\dfrac{AB}{AC}$}{$\dfrac{DB}{DC}$}
+\pair{$\dfrac{AB}{DB}$}{$\dfrac{AC}{DC}$}
+\loigiai{Đổi chỗ hai mẫu số trong $\dfrac{AB}{AC}=\dfrac{DB}{DC}$ để được tỉ lệ thức thứ hai.}
+\end{exmatch}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{1}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Chạm vào tỉ lệ thức sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{$\dfrac{AB}{AC}=\dfrac{DB}{DC}$}
+\dongsai{$\dfrac{DB}{DC}=\dfrac{AC}{AB}$}{Hai tỉ số phải cùng bắt đầu từ phía đỉnh $B$.}
+\dong{$\dfrac{AC}{AB}=\dfrac{DC}{DB}$}
+\loigiai{Đoạn $DB$ ứng với cạnh $AB$, còn $DC$ ứng với cạnh $AC$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Chạm vào tỉ lệ thức sai.
+\begin{tikzpicture}
+\tkzDefPoint(2.90443,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.64,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\dong{$\dfrac{MN}{MP}=\dfrac{QN}{QP}$}
+\dongsai{$\dfrac{QN}{NP}=\dfrac{MN}{MP}$}{Đã lấy cả cạnh đối diện thay cho phần sát đỉnh $P$.}
+\dong{$\dfrac{MP}{MN}=\dfrac{QP}{QN}$}
+\loigiai{Mẫu số $MP$ ứng với đoạn $QP$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Kéo tỉ lệ thức sai vào ô \dien{$\dfrac{EF}{FG}=\dfrac{IF}{IG}$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.45038,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.73333,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\thenhieu{$\dfrac{EF}{EG}=\dfrac{IF}{IG}$}{$\dfrac{EG}{EF}=\dfrac{IG}{IF}$}
+\loigiai{Đoạn $IG$ ứng với cạnh $EG$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,4,5)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $DB={{a}}$ và $DC={{a+3}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.30562,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.65,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{$\dfrac{AB}{AC}=\dfrac{DB}{DC}$}
+\dongsai{$\dfrac{AB}{AC}=\dfrac{{{a}}}{{{2*a+3}}}$}{Mẫu số chỉ dùng độ dài phần cạnh sát đỉnh $C$.}
+\dong{$BC={{a}}+{{a+3}}$}
+\loigiai{Thế đúng được $\dfrac{AB}{AC}=\dfrac{{{a}}}{{{a+3}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5,6,7)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN={{a}}$ và $MP={{a+2}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.70303,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(1.88571,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\dong{$\dfrac{QP}{QN}=\dfrac{MP}{MN}$}
+\dongsai{$\dfrac{QP}{QN}=\dfrac{{{a}}}{{{a+2}}}$}{Đã đảo thứ tự hai độ dài khi thay số.}
+\dong{$MN<MP$}
+\loigiai{Thế đúng được $\dfrac{QP}{QN}=\dfrac{{{a+2}}}{{{a}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(8,9,10)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF={{a}}$ và $EG={{a-3}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(2.963,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.67451,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\dong{$\dfrac{IF}{IG}=\dfrac{EF}{EG}$}
+\dongsai{$\dfrac{IG}{IF}=\dfrac{{{a}}}{{{a-3}}}$}{Khi đảo tỉ số hai đoạn, phải đảo cả tỉ số hai cạnh kề.}
+\dong{$EF>EG$}
+\loigiai{Thế đúng được $\dfrac{IG}{IF}=\dfrac{{{a-3}}}{{{a}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $DB={{a}}$ và $DC={{2*a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.95861,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.46667,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{$\dfrac{AC}{AB}=\dfrac{DC}{DB}$}
+\dongsai{$\dfrac{AC}{AB}=\dfrac{{{3*a}}}{{{a}}}$}{Tử số ứng với đoạn sát đỉnh $C$.}
+\dong{$DC=2\cdot DB$}
+\loigiai{Thế đúng được $\dfrac{AC}{AB}=\dfrac{{{2*a}}}{{{a}}}$.}
+\end{exloi}
+
+\mannho{Tỉ số bằng số}
+
+\begin{exfb}
+\muc{2}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=3$ và $AC=6$. Tính $\dfrac{DB}{DC}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.98776,1.60632){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.46667,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\path (A)--(B) node[midway,above left] {$3$};
+\path (A)--(C) node[midway,above right] {$6$};
+\end{tikzpicture}
+\shortans{0,5}
+\saithuong{2}{Hãy lấy độ dài cạnh kề qua đỉnh $B$ chia cho độ dài cạnh kề qua đỉnh $C$.}
+\loigiai{$3:6=0{,}5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN=5$ và $MP=4$. Điền giá trị của $\dfrac{QP}{QN}$ vào ô \dien{$0{,}8$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.75,2.42527){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.44444,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\thenhieu{$1{,}25$}
+\loigiai{$4:5=0{,}8$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF={{a}}$ và $EG=10$. Tính $\dfrac{IF}{IG}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.98625,0.72){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.14074,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{a/10}}}
+\saithuong{{{a}}}{Hãy lấy độ dài cạnh kề qua đỉnh $F$ chia cho độ dài cạnh kề qua đỉnh $G$.}
+\loigiai{${{a}}:10={{a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=10$ và $AC={{a}}$. Chọn giá trị của $\dfrac{DC}{DB}$.
+\begin{tikzpicture}
+\tkzDefPoint(2.963,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(2.67451,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True ${{a/10}}$}{${{a}}$ \sai{Hãy lấy độ dài cạnh kề qua đỉnh $C$ chia cho độ dài cạnh kề qua đỉnh $B$.}}
+\loigiai{${{a}}:10={{a/10}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN={{a}}$ và $MP=4$. Tính $\dfrac{QN}{QP}$.
+\begin{tikzpicture}
+\tkzDefPoint(2.78244,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.56667,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\shortans{{{a/4}}}
+\saithuong{{{a}}}{Hãy lấy độ dài cạnh kề qua đỉnh $N$ chia cho độ dài cạnh kề qua đỉnh $P$.}
+\loigiai{${{a}}:4={{a/4}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(8,9)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF=5$ và $EG={{a}}$. Điền giá trị của $\dfrac{IG}{IF}$ vào ô \dien{${{a/5}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.07305,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.52418,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\thenhieu{${{a}}$}
+\loigiai{${{a}}:5={{a/5}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB={{a}}$ và $AC=10$. Tính $\dfrac{DB}{DC}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.38401,0.72){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(0.73333,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{a/10}}}
+\saithuong{{{a}}}{Hãy lấy độ dài cạnh kề qua đỉnh $B$ chia cho độ dài cạnh kề qua đỉnh $C$.}
+\loigiai{${{a}}:10={{a/10}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính độ dài đoạn thẳng}
+\muctieu{Dùng tỉ lệ thức để tìm đoạn chưa biết hoặc chia cạnh đối diện theo tỉ số hai cạnh kề.}
+\yccd{8.H6 · Giải thích được tính chất đường phân giác trong của tam giác.}
+\kinang{k8-b17:2}
+
+\mannho{Tìm một đoạn}
+
+\begin{exfb}
+\muc{1}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=4$, $AC=6$ và $DB=2$ xentimét. Tính $DC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.36537,2.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.65366,0){C}
+\tkzDefPoint(1.46146,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\path (A)--(B) node[midway,above left] {$4$};
+\path (A)--(C) node[midway,above right] {$6$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Hãy lấy đoạn đã biết nhân với tỉ số cạnh kề phía đoạn cần tìm so với cạnh kề phía đoạn đã biết.}
+\loigiai{$DC=2\cdot\dfrac{6}{4}=3$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN=8$, $MP=6$ và $QP=3$ xentimét. Điền giá trị của $QN$ theo xentimét vào ô \dien{$4$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.74551,2.9){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.49429,0){P}
+\tkzDefPoint(1.99674,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\thenhieu{$3$}
+\loigiai{$QN=3\cdot\dfrac{8}{6}=4$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1,2)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF=8$, $EG=10$ và $IF={{2*a}}$ xentimét. Tính $IG$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.81533,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.95556,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{5*a/2}}}
+\saithuong{{{2*a}}}{Hãy lấy đoạn đã biết nhân với tỉ số cạnh kề phía đoạn cần tìm so với cạnh kề phía đoạn đã biết.}
+\loigiai{$IG={{2*a}}\cdot\dfrac{10}{8}={{5*a/2}}$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=12$, $AC=18$ và $DB={{2*a}}$ xentimét. Tính $DC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True ${{3*a}}$}{${{2*a}}$ \sai{Hãy lấy đoạn đã biết nhân với tỉ số cạnh kề phía đoạn cần tìm so với cạnh kề phía đoạn đã biết.}}
+\loigiai{$DC={{2*a}}\cdot\dfrac{18}{12}={{3*a}}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7,8)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN=18$, $MP=9$ và $QP={{a}}$ xentimét. Tính $QN$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(3.44139,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.93333,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Hãy lấy đoạn đã biết nhân với tỉ số cạnh kề phía đoạn cần tìm so với cạnh kề phía đoạn đã biết.}
+\loigiai{$QN={{a}}\cdot\dfrac{18}{9}={{2*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,7)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF=8$, $EG=12$ và $IF={{a}}$ xentimét. Điền giá trị của $IG$ theo xentimét vào ô \dien{${{3*a/2}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.76,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\thenhieu{${{a}}$}
+\loigiai{$IG={{a}}\cdot\dfrac{12}{8}={{3*a/2}}$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(9,11)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=18$, $AC=12$ và $DC={{a}}$ xentimét. Tính $DB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(2.90443,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(2.64,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{3*a/2}}}
+\saithuong{{{a}}}{Hãy lấy đoạn đã biết nhân với tỉ số cạnh kề phía đoạn cần tìm so với cạnh kề phía đoạn đã biết.}
+\loigiai{$DB={{a}}\cdot\dfrac{18}{12}={{3*a/2}}$ xentimét.}
+\end{exfb}
+
+\mannho{Chia cạnh theo tỉ số}
+
+\begin{exfbs}
+\muc{2}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $BC=10$ xentimét và $AB:AC=2:3$. Tìm $DB$ và $DC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\oso{$DB=$}{4}
+\oso{$DC=$}{6}
+\loigiai{Mỗi phần dài $10:5$ xentimét. Vậy $DB=4$ và $DC=6$ xentimét.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $NP=10$ xentimét và $MN:MP=4:1$. Nối mỗi đoạn với độ dài theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(3.76688,0.72){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(3.52,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\pair{$QN$}{$8$}
+\pair{$QP$}{$2$}
+\loigiai{Mỗi phần dài $10:5$ xentimét. Vậy $QN=8$ và $QP=2$ xentimét.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3,5)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $FG={{4*a}}$ xentimét và $EF:EG=1:3$. Tìm $IF$ và $IG$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.93462,0.72){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.1,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\oso{$IF=$}{{{a}}}
+\oso{$IG=$}{{{3*a}}}
+\loigiai{Mỗi phần dài ${{4*a}}:4$ xentimét. Vậy $IF={{a}}$ và $IG={{3*a}}$ xentimét.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7,11)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $BC={{3*a}}$ xentimét và $AB:AC=1:2$. Tìm $DB$ và $DC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.95861,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.46667,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $DB={{a}}$ và $DC={{2*a}}$}{$DB={{2*a}}$ và $DC={{a}}$ \sai{Đã đổi chỗ độ dài hai đoạn trên cạnh đối diện.}}
+\loigiai{Mỗi phần dài ${{3*a}}:3$ xentimét. Vậy $DB={{a}}$ và $DC={{2*a}}$ xentimét.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3,5)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $NP={{2*a}}$ xentimét và $MN:MP=1:3$. Tìm $QN$ và $QP$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.93462,0.72){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(1.1,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\oso{$QN=$}{{{a/2}}}
+\oso{$QP=$}{{{3*a/2}}}
+\loigiai{Mỗi phần dài ${{2*a}}:4$ xentimét. Vậy $QN={{a/2}}$ và $QP={{3*a/2}}$ xentimét.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(12,13)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $FG={{3*a}}$ xentimét và $EF:EG=2:1$. Nối mỗi đoạn với độ dài theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(3.44139,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.93333,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\pair{$IF$}{${{2*a}}$}
+\pair{$IG$}{${{a}}$}
+\loigiai{Mỗi phần dài ${{3*a}}:3$ xentimét. Vậy $IF={{2*a}}$ và $IG={{a}}$ xentimét.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(7,11)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $BC={{2*a}}$ xentimét và $AB:AC=1:3$. Tìm $DB$ và $DC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.93462,0.72){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.1,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\oso{$DB=$}{{{a/2}}}
+\oso{$DC=$}{{{3*a/2}}}
+\loigiai{Mỗi phần dài ${{2*a}}:4$ xentimét. Vậy $DB={{a/2}}$ và $DC={{3*a/2}}$ xentimét.}
+\end{exfbs}
+
+\mannho{Tìm cạnh còn lại}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB={{2*a}}$, $DB=2$ và $DC=3$ xentimét. Tính $AC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Hai phần cạnh đối diện khác nhau nên hai cạnh kề không bằng nhau.}
+\loigiai{$AC={{2*a}}\cdot\dfrac{3}{2}={{3*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN=8$, $QN=4$ và $NP=9$ xentimét. Điền giá trị của $MP$ theo xentimét vào ô \dien{$10$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(1.76,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\thenhieu{$8$}{$5$}
+\loigiai{$QP=9-4=5$ xentimét. $MP=8\cdot\dfrac{5}{4}=10$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF={{3*a}}$, $IF=3$ và $FG=7$ xentimét. Tính $EG$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(1.76,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{3*a}}}{Hai phần cạnh đối diện khác nhau nên hai cạnh kề không bằng nhau.}
+\loigiai{$IG=7-3=4$ xentimét. $EG={{3*a}}\cdot\dfrac{4}{3}={{4*a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính tỉ số diện tích, chu vi}
+\muctieu{Vận dụng tính chất đường phân giác và chiều cao chung để tính tỉ số diện tích và diện tích tam giác.}
+\yccd{8.H6 · Giải thích được tính chất đường phân giác trong của tam giác.}
+\kinang{k8-b17:3}
+
+\mannho{Chung chiều cao}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Hai tam giác $ABD$ và $ACD$ có chung chiều cao kẻ từ đỉnh \dien{$A$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.375,2.38157){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.83333,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{$D$}{$B$}
+\loigiai{Hai đáy $BD$ và $DC$ cùng nằm trên đường thẳng $BC$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Coi $QN$ và $QP$ là hai đáy. Hai tam giác $MQN$ và $MQP$ có hai chiều cao tương ứng như thế nào?
+\begin{tikzpicture}
+\tkzDefPoint(1.30562,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(1.65,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\choice{\True Bằng nhau}{Tỉ lệ với hai đáy \sai{Hai đáy nằm trên cùng một đường thẳng và chiều cao cùng kẻ từ đỉnh $M$.}}
+\loigiai{Hai chiều cao đều là khoảng cách từ $M$ đến đường thẳng $NP$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Điền tỉ số bằng $\dfrac{S_{EIF}}{S_{EIG}}$ vào ô \dien{$\dfrac{IF}{IG}$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.90443,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.64,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\thenhieu{$\dfrac{IG}{IF}$}{$\dfrac{IF}{FG}$}
+\loigiai{Hai tam giác có chung chiều cao kẻ từ $E$, nên lấy tỉ số hai đáy theo đúng thứ tự.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $DB={{a}}$ và $DC=10$. Điền giá trị của $\dfrac{S_{ADB}}{S_{ADC}}$ vào ô \dien{${{a/10}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.98625,0.72){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.14074,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{$\dfrac{10}{{{a}}}$}
+\loigiai{Hai tam giác có chung chiều cao nên $\dfrac{S_{ADB}}{S_{ADC}}={{a}}:10={{a/10}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $QN=5$ và $QP={{a}}$. Chọn giá trị của $\dfrac{S_{MQP}}{S_{MQN}}$.
+\begin{tikzpicture}
+\tkzDefPoint(2.78244,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.56667,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\choice{\True ${{a/5}}$}{$\dfrac{5}{{{a}}}$ \sai{Tử số và mẫu số phải dùng hai đáy theo cùng thứ tự với hai diện tích.}}
+\loigiai{Hai tam giác có chung chiều cao nên $\dfrac{S_{MQP}}{S_{MQN}}={{a}}:5={{a/5}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6,7)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $IF={{a}}$ và $IG=5$. Tính $\dfrac{S_{EIF}}{S_{EIG}}$.
+\begin{tikzpicture}
+\tkzDefPoint(2.65282,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.48696,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{a/5}}}
+\saithuong{{{a}}}{Tử số và mẫu số phải dùng hai đáy theo cùng thứ tự với hai diện tích.}
+\loigiai{Hai tam giác có chung chiều cao nên $\dfrac{S_{EIF}}{S_{EIG}}={{a}}:5={{a/5}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(8,9)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $DB=10$ và $DC={{2*a}}$. Chạm vào dòng sai khi tính tỉ số diện tích.
+\begin{tikzpicture}
+\tkzDefPoint(1.30562,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.65,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{Hai tam giác $ABD$ và $ACD$ có chung chiều cao kẻ từ $A$.}
+\dongsai{$\dfrac{S_{ACD}}{S_{ABD}}=\dfrac{10}{{{2*a}}}$}{Đã đặt hai đáy ngược thứ tự với hai diện tích.}
+\dong{Cạnh $BC$ dài $10+{{2*a}}$.}
+\loigiai{Tỉ số đúng là $\dfrac{S_{ACD}}{S_{ABD}}={{2*a}}:10={{a/5}}$.}
+\end{exloi}
+
+\mannho{Tỉ số diện tích}
+
+\begin{exfb}
+\muc{2}
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=3$ và $AC=5$. Tính $\dfrac{S_{ADB}}{S_{ADC}}$.
+\begin{tikzpicture}
+\tkzDefPoint(1.22222,1.82925){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.65,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\path (A)--(B) node[midway,above left] {$3$};
+\path (A)--(C) node[midway,above right] {$5$};
+\end{tikzpicture}
+\shortans{0,6}
+\saithuong{3}{Hãy lấy cạnh kề phía tam giác ở tử số chia cho cạnh kề phía tam giác ở mẫu số.}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{ADB}}{S_{ADC}}=3:5=0{,}6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN=4$ và $MP=6$. Điền giá trị của $\dfrac{S_{MQP}}{S_{MQN}}$ vào ô \dien{$1{,}5$}.
+\begin{tikzpicture}
+\tkzDefPoint(1.30204,2.15089){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(1.76,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\thenhieu{$0{,}5$}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{MQP}}{S_{MQN}}=6:4=1{,}5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF={{a}}$ và $EG=10$. Tính $\dfrac{S_{EIF}}{S_{EIG}}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.63312,0.72){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(0.88,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{a/10}}}
+\saithuong{{{a}}}{Hãy lấy cạnh kề phía tam giác ở tử số chia cho cạnh kề phía tam giác ở mẫu số.}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{EIF}}{S_{EIG}}={{a}}:10={{a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7,8)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB=10$ và $AC={{a}}$. Chọn giá trị của $\dfrac{S_{ADC}}{S_{ADB}}$.
+\begin{tikzpicture}
+\tkzDefPoint(2.6926,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(2.51159,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True ${{a/10}}$}{$\dfrac{10}{{{a}}}$ \sai{Hãy lấy cạnh kề phía tam giác ở tử số chia cho cạnh kề phía tam giác ở mẫu số.}}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{ADC}}{S_{ADB}}={{a}}:10={{a/10}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(9,10)
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN={{a}}$ và $MP=5$. Tính $\dfrac{S_{MQN}}{S_{MQP}}$.
+\begin{tikzpicture}
+\tkzDefPoint(3.34044,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(2.88276,0){Q}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\shortans{{{a/5}}}
+\saithuong{{{a}}}{Hãy lấy cạnh kề phía tam giác ở tử số chia cho cạnh kề phía tam giác ở mẫu số.}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{MQN}}{S_{MQP}}={{a}}:5={{a/5}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,9)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF=10$ và $EG={{a}}$. Điền giá trị của $\dfrac{S_{EIG}}{S_{EIF}}$ vào ô \dien{${{a/10}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(2.963,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.67451,0){I}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\thenhieu{$\dfrac{10}{{{a}}}$}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{EIG}}{S_{EIF}}={{a}}:10={{a/10}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,2)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB={{a}}$ và $AC=4$. Tính $\dfrac{S_{ADB}}{S_{ADC}}$.
+\begin{tikzpicture}
+\tkzDefPoint(1.07412,0.72){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.21159,0){D}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{a/4}}}
+\saithuong{{{a}}}{Hãy lấy cạnh kề phía tam giác ở tử số chia cho cạnh kề phía tam giác ở mẫu số.}
+\loigiai{Tỉ số diện tích bằng tỉ số hai đáy, cũng bằng tỉ số hai cạnh kề tương ứng. Vậy $\dfrac{S_{ADB}}{S_{ADC}}={{a}}:4={{a/4}}$.}
+\end{exfb}
+
+\mannho{Bài tổng hợp}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4,5)
+Trong tam giác $ABC$, $AD$ là đường phân giác của góc $A$. Biết $AB:AC=2:3$, $BC=10$ xentimét và chiều cao $AH={{a}}$ xentimét. Tính diện tích tam giác $ABD$ theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(1.49557,1.65){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.76,0){D}
+\tkzDefPoint(1.49557,0){H}
+\tkzDrawSegments(A,B A,C B,D D,C A,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.13](C,H,A)
+\tkzMarkAngles[size=.41,mark=|](B,A,D D,A,C)
+\tkzDrawPoints(A,B,C,D,H)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{4*a}}}{Hãy dùng đoạn sát đỉnh $B$ làm đáy và chia tích của đáy với chiều cao cho $2$.}
+\loigiai{$DB=10:5\cdot2=4$ xentimét, nên $S_{ABD}=4\cdot{{a}}:2={{2*a}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Trong tam giác $MNP$, $MQ$ là đường phân giác của góc $M$. Biết $MN:MP=1:2$, $NP=9$ xentimét và chiều cao $MK=4$ xentimét. Điền giá trị của diện tích tam giác $MNQ$ theo xentimét vuông vào ô \dien{$6$}.
+\begin{tikzpicture}
+\tkzDefPoint(0.95861,1.65){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.4,0){P}
+\tkzDefPoint(1.46667,0){Q}
+\tkzDefPoint(0.95861,0){K}
+\tkzDrawSegments(M,N M,P N,Q Q,P M,Q)
+\tkzDrawSegments[dashed](M,K)
+\tkzMarkRightAngle[size=.13](P,K,M)
+\tkzMarkAngles[size=.41,mark=|](N,M,Q Q,M,P)
+\tkzDrawPoints(M,N,P,Q,K)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below](Q)
+\tkzLabelPoints[below left](K)
+\end{tikzpicture}
+\thenhieu{$12$}
+\loigiai{$QN=9:3\cdot1=3$ xentimét, nên $S_{MNQ}=3\cdot4:2=6$ xentimét vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Trong tam giác $EFG$, $EI$ là đường phân giác của góc $E$. Biết $EF:EG=3:2$, $FG=10$ xentimét và chiều cao $EL={{a}}$ xentimét. Tính diện tích tam giác $EFI$ theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(2.90443,1.65){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.64,0){I}
+\tkzDefPoint(2.90443,0){L}
+\tkzDrawSegments(E,F E,G F,I I,G E,I)
+\tkzDrawSegments[dashed](E,L)
+\tkzMarkRightAngle[size=.13](G,L,E)
+\tkzMarkAngles[size=.41,mark=|](F,E,I I,E,G)
+\tkzDrawPoints(E,F,G,I,L)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[below](I)
+\tkzLabelPoints[below right](L)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{6*a}}}{Hãy dùng đoạn sát đỉnh $F$ làm đáy và chia tích của đáy với chiều cao cho $2$.}
+\loigiai{$IF=10:5\cdot3=6$ xentimét, nên $S_{EFI}=6\cdot{{a}}:2={{3*a}}$ xentimét vuông.}
+\end{exfb}
+
+\end{tram}
