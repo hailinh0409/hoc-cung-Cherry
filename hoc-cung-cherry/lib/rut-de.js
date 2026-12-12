@@ -77,7 +77,7 @@ export async function khoKhoi(db, khoi) {
   }
   const m = Number(st?.value?.[k]) || 0, P4 = () => [[], [], [], []], all = P4(), rec = P4(), old = P4();
   for (const t of data || []) {
-    if (t.phan === 'on-tap') continue;
+    if (t.phan === 'on-tap' || t.phan === 'chuyen-de') continue; // chuyen-de: Chuyên đề khu Chuyên Toán (12/12/2026), không vào Thi đấu
     const c = chuongCua(k, t);
     if (m && c != null && c > m) continue;
     const kho = t.phan === 'thi-dau';
