@@ -13,7 +13,10 @@
      Điểm = 100 + 15·(thô − μ)/σ theo khối; μ, σ (IQ_CHUAN) là ước lượng ban đầu, đủ dữ liệu thì tính lại từ P.tt.iqr
      (20 điểm thô gần nhất của mỗi em).
    - Mọi em cùng một đường độ khó (câu 1 dễ nhất, câu 10 khó nhất, như bài trắc nghiệm) để điểm so được với nhau.
-   - Kỷ lục của em và top 10 mọi thời gian như Nối nhanh (T.b.iq, lib/xep-hang.js). */
+   - Thầy chốt 12/12: em tư duy tốt mới điểm cao, KHÔNG phải em cày nhiều lượt. Nên điểm xếp hạng của Đố IQ là
+     TRUNG BÌNH 5 LƯỢT GẦN NHẤT (cần ít nhất 3 lượt), không phải lượt cao nhất: chơi thêm không tự lên điểm, một lượt may
+     cũng bị kéo về trung bình. Điểm này ghi vào T.b.iq nên top 10 (lib/xep-hang.js) dùng chung đường với Nối nhanh.
+   - Sai thì chỉ tô đáp án đúng, KHÔNG hiện quy luật (thầy chốt 12/12). Trường loi của câu chỉ để kiểm thử, đọc mã. */
 const IQ_CAU=10,IQ_DIEM=100,IQ_NHANH=50;
 const iqR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const iqPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -241,12 +244,31 @@ function iqChoi(st){
     if(st.xong||st.khoa)return;st.khoa=true;const q=st.q,giay=(Date.now()-st.t0)/1000;
     if(i===q.dung){const d=iqDiem(giay);st.dungSo++;st.tho+=d;st.nhanh+=d-IQ_DIEM;st.chuoi++;sfx.dung();$('#ttDiem').textContent=st.dungSo;ttBay(d>IQ_DIEM?`Nhanh +${d-IQ_DIEM}`:'Đúng!');b.classList.add('iqok');st.cau++;setTimeout(cau,500)}
     else{st.nsai++;st.chuoi=0;sfx.sai();b.classList.add('ttno','iqsai');s.querySelector(`[data-q="${q.dung}"]`).classList.add('iqok');
-      const l=s.querySelector('.iqlenh');if(l&&q.loi){l.innerHTML=q.loi;l.classList.add('loi')}st.cau++;setTimeout(cau,1900)}
+      st.cau++;setTimeout(cau,1300)} // thầy chốt 12/12: chỉ hiện đáp án đúng, không hiện quy luật
   };
   st.phim=e=>{if(/^[1-4]$/.test(e.key)){const b=s.querySelector(`[data-q="${+e.key-1}"]`);if(b)b.click()}};document.addEventListener('keydown',st.phim);
   cau();
 }
+const IQ_TB=5,IQ_TB_IT=3; // điểm xếp hạng = trung bình IQ_TB lượt gần nhất, cần ít nhất IQ_TB_IT lượt
+const iqTB=a=>a.length>=IQ_TB_IT?Math.round(a.slice(-IQ_TB).reduce((x,y)=>x+y,0)/Math.min(IQ_TB,a.length)):0;
 function iqKet(st){
   st.diem=iqThang(st.tho,st.k);const T=ttData();T.iqr=[...(Array.isArray(T.iqr)?T.iqr:[]),st.tho].slice(-20);
   $('#thuthach .ttgio').classList.remove('iq');ttHet();
+}
+// phiếu kết quả (client/thu-thach.js ttHet gọi khi g = 'iq'): quả +1 lượt đầu trong ngày đạt 100, +2 khi điểm trung bình lên mức cao nhất mới
+function iqHet(st){
+  const X=TT_TRO.iq,T=ttData(),d=vnDay(),ds=[...(Array.isArray(T.iqd)?T.iqd:[]),st.diem].slice(-IQ_TB);T.iqd=ds;
+  const tb=iqTB(ds),cao=T.iqm||0,moi=tb>0&&tb>cao;T.b.iq=tb;T.iq=tb;if(moi)T.iqm=tb;
+  let q=0;if(st.diem>=X.moc&&T.dm.iq!==d){q+=1;T.dm.iq=d}if(moi&&cao>0&&T.dk.iq!==d){q+=2;T.dk.iq=d}
+  const nhan=q?addCV(q,1):0,xp=ACC.teacher?0:6*st.dungSo;if(xp)addXP(xp);try{qev('tt')}catch(e){}save();syncMine();
+  if(moi&&cao>0){sfx.thuong();confetti(120,.35)}else sfx.luot();
+  $('#thuthach .ttgio').style.visibility='hidden';
+  $('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>Điểm lượt này</small><b class="ttso">${st.diem}</b>
+    <p class="iqdung">Đúng ${st.dungSo} câu × ${IQ_DIEM} + nhanh ${st.nhanh} = ${st.tho}<br><small>100 là mức trung bình, cao nhất 145</small></p>
+    <p class="iqtb">${tb?`Điểm của em: <b>${tb}</b><small>Trung bình ${Math.min(IQ_TB,ds.length)} lượt gần nhất${moi&&cao>0?' · cao nhất từ trước tới nay!':''}</small>`
+      :`Chơi thêm ${IQ_TB_IT-ds.length} lượt để có điểm xếp hạng<small>Điểm xếp hạng là trung bình ${IQ_TB} lượt gần nhất</small>`}</p>
+    ${xp?`<p class="ttcc">+${xp} XP</p>`:''}
+    ${q?`<p class="ttq">+${nhan||q} ${cvIco(22)}${ACC.teacher?' <small>(học sinh nhận; tài khoản thầy không nhận quả)</small>':''}</p>`:st.diem<X.moc?`<p class="ttgoi">Lượt đạt ${X.moc} điểm để nhận quả hôm nay</p>`:''}
+    <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;
+  $('#ttLai').onclick=()=>{sfx.tap();ttVao('iq')};$('#ttVe').onclick=()=>{sfx.tap();ttVe()};$('#ttBXH').onclick=()=>{sfx.tap();ttBang('iq')};
 }

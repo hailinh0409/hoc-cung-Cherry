@@ -246,7 +246,7 @@ function ttDai(){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T
   const d=document.createElement('div');d.className='ttdai';
   d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách</b><small>Phá kỷ lục của chính em</small></span>
     <button type="button" class="tttop" id="ttTop" aria-label="Bảng xếp hạng Thử thách">🏆<small>Top 10</small></button></div>
-    <div class="ttgs${ttHien().length<2?' mot':''}">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?'Kỷ lục '+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
+    <div class="ttgs${ttHien().length<2?' mot':''}">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?(g==='iq'?'Điểm ':'Kỷ lục ')+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
   neo.after(d);
   d.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
   $('#ttTop').onclick=()=>{sfx.tap();ttBang(ttHien()[0][0])}}
@@ -260,7 +260,7 @@ function ttDau(g){const X=TT_TRO[g];return `<div class="ttbar"><button type="but
   <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${g==='iq'?'':TT_GIAY}</span></div>`}
 function ttVao(g){const X=TT_TRO[g],T=ttData(),el=ttMan();show('thuthach');
   el.innerHTML=ttDau(g)+`<div class="ttsan"><div class="ttbatdau" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><b>${X.n}</b><p>${X.m}</p>
-    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng +${IQ_DIEM}, trong 5 giây thêm +${IQ_NHANH}, trong 10 giây thêm +${IQ_NHANH/2}`:`60 giây · sai trừ ${TT_PHAT} giây`} · Kỷ lục: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
+    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng +${IQ_DIEM}, trong 5 giây thêm +${IQ_NHANH}, trong 10 giây thêm +${IQ_NHANH/2}`:`60 giây · sai trừ ${TT_PHAT} giây`} · ${g==='iq'?'Điểm của em':'Kỷ lục'}: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
   $('#ttLui').onclick=()=>{sfx.tap();ttVe()};$('#ttGo').onclick=()=>{sfx.tap();ttDem(g)}}
 function ttDem(g){const s=$('#thuthach .ttsan');let n=3;const b=()=>{if(!$('#thuthach.on'))return;if(n===0)return ttChoi(g);s.innerHTML=`<div class="ttdem">${n}</div>`;sfx.tiep();n--;setTimeout(b,650)};b()}
 function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(k);
@@ -372,7 +372,7 @@ function ttPhanQuyet(st){const s=$('#thuthach .ttsan');let c=null,khoa=false;
   st.phim=e=>{if(e.key==='ArrowLeft')chon(false);else if(e.key==='ArrowRight')chon(true)};document.addEventListener('keydown',st.phim);cau()}
 
 /* ---------- hết giờ: kỷ lục, quả, nhiệm vụ ngày ---------- */
-function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_TRO[g],T=ttData(),d=vnDay(),cu=T.b[g]||0;
+function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();if(st.g==='iq')return iqHet(st);const g=st.g,X=TT_TRO[g],T=ttData(),d=vnDay(),cu=T.b[g]||0;
   let q=0;const moc=st.diem>=X.moc&&T.dm[g]!==d,ky=cu>0&&st.diem>cu&&T.dk[g]!==d;
   if(moc){q+=1;T.dm[g]=d}if(ky){q+=2;T.dk[g]=d}
   if(st.diem>cu)T.b[g]=st.diem;if(st.diem>(T[g]||0))T[g]=st.diem;
@@ -396,10 +396,10 @@ function ttXh(){const H=ttHien();if(!H.some(([x])=>x===ttXhG))ttXhG=H[0][0];cons
   if(!ACC.teacher&&(T.b[g]||0)>0)ds.push({p:{id:me,name:ACC.name,nick:P.nick,avatar:P.avatar,eq:P.eq,khoi:ACC.khoi},v:T.b[g]});
   ds.sort((a,b)=>b.v-a.v);const top=ds.slice(0,10),toi=ds.findIndex(x=>x.p.id===me);
   $('#xhBody').innerHTML=`${H.length>1?`<div class="seg tttab">${H.map(([x,X])=>`<button type="button" data-tb="${x}" class="${x===g?'on':''}">${X.n}</button>`).join('')}</div>`:''}
-    <p class="xh-sub">Kỷ lục mọi thời gian, mọi khối. Ai phá được kỷ lục?</p>
+    <p class="xh-sub">${g==='iq'?'Điểm là trung bình 5 lượt gần nhất của mỗi bạn, mọi khối.':'Kỷ lục mọi thời gian, mọi khối. Ai phá được kỷ lục?'}</p>
     <div class="xh-ds">${top.length?top.map((x,i)=>`<button type="button" class="brow xhr${x.p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${x.p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(x.p,36)}<span class="bn"><b>${esc(x.p.id===me?'Em':x.p.nick||x.p.name||'?')}</b>${x.p.khoi?`<small>Lớp ${esc(String(x.p.khoi))}</small>`:''}</span><b class="blp">${x.v}</b></button>`).join('')
       :'<div class="tempty">Chưa ai lập kỷ lục. Em mở hàng nhé!</div>'}</div>
-    ${toi>=10?`<p class="xh-muc">Kỷ lục của em: ${ds[toi].v} điểm.</p>`:''}
+    ${toi>=10?`<p class="xh-muc">${g==='iq'?'Điểm':'Kỷ lục'} của em: ${ds[toi].v} điểm.</p>`:''}
     <button type="button" class="btn big" id="ttChoiXh" style="margin-top:14px">Chơi ${esc(TT_TRO[g].n)}</button>`;
   xhTab('tt');show('xhang');
   $$('#xhBody [data-tb]').forEach(b=>b.onclick=()=>{sfx.tap();ttXhG=b.dataset.tb;ttXh()});

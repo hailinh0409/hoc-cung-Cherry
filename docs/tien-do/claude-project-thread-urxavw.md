@@ -11,5 +11,6 @@ Thầy chốt thêm 12/12: điểm hiện theo thang tham chiếu IQ (100 ± 15,
 - [x] lib/xep-hang.js: thêm `iq` vào TT_TRO cho top 10 mọi thời gian
 - [x] tests/do-iq.test.mjs; dựng lại public/moi.js; chụp ảnh điện thoại (project files tro-logic/anh/)
 - [x] Chống lặp: máy nhớ 1000 câu gần nhất (localStorage iq-gap-<id>); đo 300 lượt: không lặp trong 40 lượt gần nhất, lặp ~3% về sau
+- [x] Thầy chốt 12/12 (chống cày): Điểm xếp hạng = trung bình 5 lượt gần nhất (cần ít nhất 3 lượt), không phải lượt cao nhất; sai chỉ tô đáp án đúng, không hiện quy luật
 - [ ] Thầy chơi thử trên app, chốt mở cho học sinh (bỏ gv:1)
 - [ ] Đủ dữ liệu thì tính lại μ, σ theo khối từ P.tt.iqr

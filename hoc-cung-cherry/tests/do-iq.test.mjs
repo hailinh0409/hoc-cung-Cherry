@@ -6,11 +6,11 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../client/do-iq.js', import.meta.url), 'utf8');
-const code = src.slice(0, src.indexOf('/* ===== màn chơi'));
+const code = src.slice(0, src.indexOf('/* ===== màn chơi')) + src.slice(src.indexOf('const IQ_TB='), src.indexOf('function iqKet'));
 const store = {};
 const ctx = { Math, JSON, Set, Array, Number, String, Object, localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } } };
 vm.createContext(ctx);
-vm.runInContext(code + ';globalThis.__I={iqCauMoi,iqGap,iqGapLuu,iqCau,iqDiem,iqThang,iqMucCau,iqThuTu,dat:(k,m)=>{IQ_K=k;IQ_MOC=m},co:iqCo};', ctx);
+vm.runInContext(code + ';globalThis.__I={iqTB,iqCauMoi,iqGap,iqGapLuu,iqCau,iqDiem,iqThang,iqMucCau,iqThuTu,dat:(k,m)=>{IQ_K=k;IQ_MOC=m},co:iqCo};', ctx);
 const I = ctx.__I;
 const DANG = ['hk', 'ht', 'sk', 'st', 'hs', 'hq'];
 
@@ -73,4 +73,10 @@ test('chống lặp: 50 lượt liền (500 câu) không gặp lại câu nào',
       I.iqGapLuu(ids);
     }
   }
+});
+
+test('điểm xếp hạng là trung bình 5 lượt gần nhất (cày nhiều không tự lên điểm)', () => {
+  assert.equal(I.iqTB([120, 130]), 0);
+  assert.equal(I.iqTB([90, 100, 110]), 100);
+  assert.equal(I.iqTB([145, 80, 90, 100, 110, 120]), 100);
 });
