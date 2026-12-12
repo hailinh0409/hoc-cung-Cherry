@@ -237,12 +237,12 @@ const TT_PHAN={
 function ttPhan(k){return ttMoi(()=>ttMau(TT_PHAN,k))}
 
 /* ---------- Dải Thử thách trong trang Thi đấu (client/app.js ranked gọi) ---------- */
-function ttDai(khoa){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T=ttData();
-  const neo=B.querySelector('#rPlay,#rPromo,#rHw')||B.querySelector('.rlock');if(!neo)return;
-  const d=document.createElement('div');d.className='ttdai'+(khoa?' khoa':'');
-  d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách 60 giây</b><small>${khoa?'Làm xong bài thầy giao để mở':'Phá kỷ lục của chính em'}</small></span>
+function ttDai(){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T=ttData();
+  const neo=B.querySelector('#rPlay,#rPromo')||B.querySelector('.rlock');if(!neo)return;
+  const d=document.createElement('div');d.className='ttdai';
+  d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách 60 giây</b><small>Phá kỷ lục của chính em</small></span>
     <button type="button" class="tttop" id="ttTop" aria-label="Bảng xếp hạng Thử thách">🏆<small>Top 10</small></button></div>
-    <div class="ttgs">${Object.entries(TT_TRO).map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"${khoa?' disabled':''}><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?'Kỷ lục '+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
+    <div class="ttgs">${Object.entries(TT_TRO).map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?'Kỷ lục '+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
   neo.after(d);
   d.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
   $('#ttTop').onclick=()=>{sfx.tap();ttBang('nn')}}

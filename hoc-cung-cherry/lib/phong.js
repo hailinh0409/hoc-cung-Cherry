@@ -6,7 +6,6 @@
 // - Không có Realtime: máy mỗi em hỏi trạng thái phòng khoảng 2 giây một lần (GET /api/phong?id=…).
 import { randomUUID } from 'node:crypto';
 import { RANK_BY_TIER, RANK_PICK, TOP } from './rank.js';
-import { chanThiDau } from './khoa-thi-dau.js';
 import { eloCau0 } from './elo.js';
 import { khoKhoi, rutDe } from './rut-de.js';
 import { tenTam } from './xep-hang.js';
@@ -127,7 +126,6 @@ export async function tao(db, acc, now = Date.now()) {
   if (acc.role !== 'student') throw loi('Đấu 1–1 chỉ dành cho học sinh.');
   const dang = (await phongMo(db, acc)).find(R => R.tt === 'dang');
   if (dang) return { id: dang.id };
-  await chanThiDau(db, acc, now); // còn bài thầy giao chưa làm (lib/khoa-thi-dau.js)
   await roiPhongCho(db, acc);
   const id = randomUUID(), the = await theCua(db, acc.id);
   const { error } = await db.from('ltt_phong').insert({ id, khoi: String(acc.khoi || ''), chu: acc.id, chu_the: the, chu_elo: await eloCua(db, acc.id, the.tier), tt: 'cho', ping_chu: iso(now), tao: iso(now) });
@@ -142,7 +140,6 @@ export async function vao(db, acc, id, now = Date.now()) {
   if (R.chu === acc.id || R.khach === acc.id) return { id: R.id };
   if (String(R.khoi) !== String(acc.khoi)) throw loi('Chỉ vào được phòng của bạn cùng khối.');
   if (R.khach) throw loi('Phòng đã đủ hai bạn.');
-  await chanThiDau(db, acc, now);
   const the = await theCua(db, acc.id), elo = await eloCua(db, acc.id, the.tier);
   if (!duocMoi(R, acc.id) && !hop(R.chu_elo, elo)) throw loi('Bạn này đang luyện ở mức khác em. Em chọn phòng khác nhé.');
   await roiPhongCho(db, acc, R.id);
