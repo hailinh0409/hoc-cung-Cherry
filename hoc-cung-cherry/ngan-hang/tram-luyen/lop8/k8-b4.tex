@@ -1,0 +1,975 @@
+% =====================================================================
+% Toán 8 · Chương I. Đa thức · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b4 · phan: dai-so
+% =====================================================================
+\chude{Phép nhân đa thức}
+
+\begin{tram}{Nhân đơn thức với đa thức}
+\muctieu{Nhân đơn thức với từng hạng tử của đa thức rồi cộng các tích.}
+\yccd{8.A2 · Thực hiện được phép nhân đơn thức với đa thức trong những trường hợp đơn giản.}
+\kinang{k8-b4:1}
+
+\mannho{Nhân từng hạng tử}
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn kết quả của ${{a}}x(x+2)$.
+\choice{\True ${{a}}x^2+{{2*a}}x$}{${{a}}x^2+2$ \sai{Cần nhân cả hạng tử hằng với đơn thức ở ngoài ngoặc.}}
+\loigiai{Nhân ${{a}}x$ lần lượt với $x$ và $2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Điền tích còn thiếu trong $y(y-{{a}})=y^2$ \dien{$-{{a}}y$}.
+\thenhieu{$+{{a}}y$}{$-{{a}}$}
+\loigiai{Tích của $y$ với $-{{a}}$ là $-{{a}}y$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn kết quả của $2z({{a}}z-1)$.
+\choice{\True ${{2*a}}z^2-2z$}{${{2*a}}z^2+2z$ \sai{Tích của đơn thức có hệ số dương với số âm có hệ số âm.}}{${{2*a}}z-2z$ \sai{Khi nhân $z$ với $z$, cần cộng hai số mũ.}}
+\loigiai{$2z$ nhân với hai hạng tử trong ngoặc lần lượt cho ${{2*a}}z^2$ và $-2z$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phần của tấm bìa hình chữ nhật với biểu thức diện tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.65){C}
+\tkzDefPoint(0,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.55,0) -- (2.55,1.65);
+\node[left=3pt] at (0,0.825) {$3u$};
+\node[below=3pt] at (1.275,0) {$u$};
+\node[below=3pt] at (3.275,0) {$4$};
+\end{tikzpicture}
+\pair{Phần bên trái}{$3u^2$}
+\pair{Phần bên phải}{$12u$}
+\loigiai{Hai diện tích là $3u\cdot u$ và $3u\cdot4$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn kết quả của $-{{a}}v(v+1)$.
+\choice{\True $-{{a}}v^2-{{a}}v$}{$-{{a}}v^2+{{a}}v$ \sai{Tích của đơn thức với $1$ giữ nguyên dấu của đơn thức.}}
+\loigiai{Nhân $-{{a}}v$ với cả $v$ và $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền tích còn thiếu trong $2xy(x+y)=2x^2y$ \dien{$+2xy^2$}.
+\thenhieu{$+2xy$}{$+2y^2$}
+\loigiai{Khi nhân $2xy$ với $y$, số mũ của $y$ tăng thêm một.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chọn kết quả của $3b(2a-b)$.
+\choice{\True $6ab-3b^2$}{$6ab-b$ \sai{Cần nhân cả hạng tử $-b$ với $3b$.}}{$6ab+3b^2$ \sai{Tích thứ hai có hệ số âm.}}
+\loigiai{$3b$ nhân với $2a$ được $6ab$ và nhân với $-b$ được $-3b^2$.}
+\end{ex}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Bạn An khai triển ${{a}}x(x+1)$. Chạm vào dòng sai.
+\dong{${{a}}x\cdot x+{{a}}x\cdot 1$}
+\dongsai{$x^2+1$}{Bạn chưa tính các tích với đơn thức đứng ngoài ngoặc.}
+\loigiai{Khai triển đúng được ${{a}}x^2+{{a}}x$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi khai triển $2y(y+{{a}})$.
+\dong{$2y\cdot y+2y\cdot {{a}}$}
+\dongsai{$2y^2+{{a}}$}{Bạn mới tính tích thứ nhất, còn tích thứ hai chưa tính.}
+\loigiai{Hạng tử cuối là ${{2*a}}y$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Bạn Mai viết $z(z-{{a}})=z^2-{{a}}$. Điền hạng tử đúng thay cho $-{{a}}$. \dien{$-{{a}}z$}.
+\thenhieu{$+{{a}}z$}{$-{{a}}z^2$}
+\loigiai{Hạng tử cuối là tích $z\cdot(-{{a}})$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi khai triển $-{{a}}v(v-2)$.
+\dong{$(-{{a}}v)\cdot v+(-{{a}}v)\cdot(-2)$}
+\dongsai{$-{{a}}v^2-{{2*a}}v$}{Hai hệ số âm nhân với nhau được hệ số dương.}
+\loigiai{Hạng tử cuối phải là ${{2*a}}v$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Bạn Bình viết $2u(u^2+u)=2u^3+u$. Bạn mắc lỗi ở đâu?
+\choice{\True Quên nhân hạng tử cuối với $2u$.}{Tính sai số mũ ở hạng tử đầu. \sai{Ở tích đầu, số mũ $3$ được tính đúng bằng cách cộng hai số mũ.}}
+\loigiai{Cần nhân cả $u$ ở cuối ngoặc với $2u$ để được $2u^2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi khai triển $3x(2y+z-1)$.
+\dong{$3x\cdot2y+3x\cdot z+3x\cdot(-1)$}
+\dongsai{$6xy+3xz-1$}{Hạng tử cuối cũng phải nhân với $3x$.}
+\loigiai{Kết quả đúng là $6xy+3xz-3x$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi khai triển ${{a}}x^2(x^3+y)$.
+\dong{$({{a}}x^2)\cdot x^3+({{a}}x^2)\cdot y$}
+\dongsai{${{a}}x^6+{{a}}x^2y$}{Khi nhân hai lũy thừa cùng cơ số, cần cộng hai số mũ.}
+\loigiai{Hạng tử đầu phải là ${{a}}x^5$.}
+\end{exloi}
+
+\mannho{Điền kết quả}
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hệ số còn thiếu trong $-2x(x-{{a}})=-2x^2+\square x$.
+\shortans{{{2*a}}}
+\saithuong{{{-2*a}}}{Tích của hai số âm là số dương.}
+\loigiai{Hệ số cần điền là $(-2)\cdot(-{{a}})={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hạng tử còn thiếu trong $3y(y-{{a}})=3y^2$ \dien{$-{{3*a}}y$}.
+\thenhieu{$-{{a}}y$}{$+{{3*a}}y$}
+\loigiai{Nhân $3y$ với $-{{a}}$ được $-{{3*a}}y$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hệ số còn thiếu trong ${{a}}z(2z-5)={{2*a}}z^2+(\square)z$.
+\shortans{{{-5*a}}}
+\saithuong{{{5*a}}}{Giữ dấu âm của hạng tử $-5$ khi nhân.}
+\loigiai{Hệ số cần điền là ${{a}}\cdot(-5)={{-5*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tích với đa thức thu gọn tương ứng.
+\pair{$x(x+7)$}{$x^2+7x$}
+\pair{$x(x-7)$}{$x^2-7x$}
+\pair{$-x(x+7)$}{$-x^2-7x$}
+\loigiai{Nhân đơn thức bên ngoài với cả hai hạng tử trong ngoặc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hạng tử còn thiếu trong tích $-2uv({{a}}u-v)$, biết hạng tử đầu là $-{{2*a}}u^2v$. \dien{$2uv^2$}.
+\thenhieu{$-2uv^2$}{$2u^2v$}
+\loigiai{Tích còn lại là $(-2uv)\cdot(-v)=2uv^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Điền hệ số của $xy$ trong tích $3x(5x+3y)$.
+\shortans{9}
+\saithuong{3}{Hệ số của tích bằng tích hai hệ số.}
+\loigiai{Hạng tử chứa $xy$ là $3x\cdot 3y=9xy$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hạng tử còn thiếu trong $5b({{a}}c+b)=5b^2$ \dien{$+{{5*a}}bc$}.
+\thenhieu{$+{{5+a}}bc$}{$+{{5*a}}c$}
+\loigiai{Tích còn lại là $5b\cdot {{a}}c={{5*a}}bc$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Nhân đa thức với đa thức}
+\muctieu{Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi thu gọn.}
+\yccd{8.A2 · Nhân được hai đa thức trong những trường hợp đơn giản.}
+\kinang{k8-b4:2}
+
+\mannho{Nối từng tích}
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Khi khai triển $(x+{{a}})(x+1)$, nối mỗi tích với kết quả tương ứng.
+\pair{$x\cdot x$}{$x^2$}
+\pair{${{a}}\cdot x$}{${{a}}x$}
+\pair{${{a}}\cdot 1$}{${{a}}$}
+\loigiai{Nhân lần lượt hai thừa số của từng tích.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Khi khai triển $(y+{{a}})(y+2)$, điền tổng hai tích do $y$ ở ngoặc thứ nhất tạo ra. \dien{$y^2+2y$}.
+\thenhieu{$y^2+{{a}}y$}{$y^2+2$}
+\loigiai{Nhân $y$ với $y$ và $2$ ở ngoặc thứ hai.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phần của tấm bìa trong hình với diện tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.6,0) -- (2.6,1.7);
+\node[left=3pt] at (0,0.85) {$z+1$};
+\node[below=3pt] at (1.3,0) {$z$};
+\node[below=3pt] at (3.3,0) {$3$};
+\end{tikzpicture}
+\pair{Phần bên trái}{$z(z+1)$}
+\pair{Phần bên phải}{$3(z+1)$}
+\loigiai{Hai phần có cùng chiều rộng $z+1$, chiều dài lần lượt là $z$ và $3$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Khi khai triển $(u-{{a}})(u+2)$, nối mỗi tích với kết quả.
+\pair{$u\cdot 2$}{$2u$}
+\pair{$(-{{a}})\cdot u$}{$-{{a}}u$}
+\pair{$(-{{a}})\cdot 2$}{$-{{2*a}}$}
+\loigiai{Giữ dấu âm của $-{{a}}$ khi nhân.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Khi khai triển $(v-1)(v+{{a}})$, tích của hai hạng tử hằng là gì?
+\choice{\True $-{{a}}$}{${{a}}$ \sai{Nhân với $-1$ làm đổi dấu của số dương kia.}}{${{a-1}}$ \sai{Hai hạng tử đang được nhân với nhau.}}
+\loigiai{Hai hạng tử hằng là $-1$ và ${{a}}$, nên tích là $-{{a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Khi khai triển $(a-{{a}}b)(a+b)$, nối mỗi tích với kết quả.
+\pair{$a\cdot b$}{$ab$}
+\pair{$(-{{a}}b)\cdot a$}{$-{{a}}ab$}
+\pair{$(-{{a}}b)\cdot b$}{$-{{a}}b^2$}
+\loigiai{Giữ dấu của hệ số và cộng số mũ của các lũy thừa cùng cơ số.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Khi khai triển $(2x-y)(x+y)$, điền tổng hai tích do $-y$ tạo ra. \dien{$-xy-y^2$}.
+\thenhieu{$-xy+y^2$}{$-xy-y$}
+\loigiai{Nhân $-y$ với cả $x$ và $y$.}
+\end{exdien}
+
+\mannho{Hệ số}
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3)
+Điền hệ số của $x$ và hạng tử hằng trong tích $(x+1)(x+{{a}})$.
+\oso{Hệ số của $x$}{{{a+1}}}
+\oso{Hạng tử hằng}{{{a}}}
+\loigiai{Cộng $x$ và ${{a}}x$, rồi nhân hai hạng tử hằng.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(5, 6)
+Điền hệ số của $y$ và hạng tử hằng trong tích $(y+3)(y+{{a}})$.
+\oso{Hệ số của $y$}{{{3+a}}}
+\oso{Hạng tử hằng}{{{3*a}}}
+\loigiai{Hệ số của $y$ là $3+{{a}}$, còn hạng tử hằng là $3\cdot {{a}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4)
+Điền hạng tử hằng trong tích $(z-2)(z+{{a}})$ sau khi thu gọn. \dien{$-{{2*a}}$}.
+\thenhieu{${{2*a}}$}{${{a-2}}$}
+\loigiai{Nhân $-2$ với ${{a}}$ để được hạng tử hằng.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(3, 7)
+Điền hệ số của $u$ và hạng tử hằng trong tích $(u-2)(u-{{a}})$.
+\oso{Hệ số của $u$}{{{-2-a}}}
+\oso{Hạng tử hằng}{{{2*a}}}
+\loigiai{Cộng hai hệ số âm để tìm hệ số của $u$. Nhân hai số âm để tìm hạng tử hằng.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+Hệ số của $v$ trong tích $(v+5)(v-4)$ sau khi thu gọn là bao nhiêu?
+\shortans{1}
+\saithuong{9}{Cần cộng $5$ với hệ số âm của hạng tử đồng dạng còn lại.}
+\loigiai{Hai hạng tử chứa $v$ là $5v$ và $-4v$, có tổng là $v$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3)
+Điền hệ số của $x$ và hạng tử hằng trong tích $(x+{{a}})(x-5)$.
+\oso{Hệ số của $x$}{{{a-5}}}
+\oso{Hạng tử hằng}{{{-5*a}}}
+\loigiai{Hệ số của $x$ là ${{a}}-5$, còn hạng tử hằng là ${{a}}\cdot(-5)$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+Điền hệ số của $z$ và hạng tử hằng trong tích $(z-3)(z-4)$.
+\oso{Hệ số của $z$}{-7}
+\oso{Hạng tử hằng}{12}
+\loigiai{Hệ số của $z$ là $-3-4=-7$, còn hạng tử hằng là $(-3)\cdot(-4)=12$.}
+\end{exfbs}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi khai triển $(x-1)(x+{{a}})$.
+\dong{$x^2+{{a}}x-x-{{a}}$}
+\dongsai{$x^2+{{a+1}}x-{{a}}$}{Khi gộp hai hạng tử chứa $x$, cần giữ hệ số âm của $-x$.}
+\loigiai{Đa thức thu gọn là $x^2+{{a-1}}x-{{a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi khai triển $(y-2)(y-{{a}})$.
+\dong{$y^2-{{a}}y-2y+{{2*a}}$}
+\dongsai{$y^2-{{a+2}}y-{{2*a}}$}{Tích của hai hạng tử hằng âm là số dương.}
+\loigiai{Kết quả đúng là $y^2-{{a+2}}y+{{2*a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Bạn An viết $(z+1)(z+{{a}})=z^2+{{a}}z+{{a}}$. Điền hạng tử còn thiếu. \dien{$z$}.
+\thenhieu{${{a}}z$}{$1$}
+\loigiai{Còn thiếu tích của $1$ ở ngoặc thứ nhất với $z$ ở ngoặc thứ hai.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi khai triển $(2u+1)(u-2)$.
+\dong{$2u^2-4u+u-2$}
+\dongsai{$2u^2-3u+2$}{Giữ dấu của hạng tử hằng khi thu gọn các hạng tử chứa $u$.}
+\loigiai{Kết quả đúng là $2u^2-3u-2$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Bạn Bình viết $(v+{{a}})(v+2)=v^2+{{2*a}}$. Bạn mắc lỗi gì?
+\choice{\True Bỏ sót hai tích chứa $v$.}{Tính sai tích hai hạng tử hằng. \sai{Hạng tử hằng đã được tính đúng bằng cách nhân hai số.}}
+\loigiai{Còn thiếu $v\cdot2$ và ${{a}}\cdot v$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi khai triển $(2x-1)(x+3)$.
+\dong{$2x^2+6x-x-3$}
+\dongsai{$2x^2+5x^2-3$}{Cộng hai hạng tử đồng dạng chỉ làm thay đổi hệ số.}
+\loigiai{Đa thức thu gọn là $2x^2+5x-3$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi khai triển $(3z+1)(z-{{a}})$.
+\dong{$3z\cdot z+3z\cdot(-{{a}})+1\cdot z+1\cdot(-{{a}})$}
+\dongsai{$3z^2-{{a}}z+z-{{a}}$}{Tích thứ hai còn thiếu thừa số $3$ trong hệ số.}
+\loigiai{Tích thứ hai là $-{{3*a}}z$.}
+\end{exloi}
+
+\mannho{Nhân rồi thu gọn}
+\begin{ex}
+\muc{3}
+%@ a = chon(3, 4, 5)
+Chọn đa thức thu gọn của $(x+{{a}})(x-{{a}})$.
+\choice{\True $x^2-{{a*a}}$}{$x^2+{{a*a}}$ \sai{Hai hạng tử hằng trái dấu nên tích của chúng âm.}}{$x^2-{{2*a}}x-{{a*a}}$ \sai{Hai tích chứa $x$ có hệ số đối nhau.}}
+\loigiai{Hai tích chứa $x$ triệt tiêu, còn $x^2$ và tích hai hạng tử hằng.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Điền đa thức thu gọn của $(y+1)(y+{{a}})$. \dien{$y^2+{{a+1}}y+{{a}}$}.
+\thenhieu{$y^2+{{a}}y+{{a}}$}{$y^2+{{a+1}}y^2+{{a}}$}
+\loigiai{Hai tích chứa $y$ có tổng là ${{a+1}}y$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Chọn đa thức thu gọn của $(z-1)(z-{{a}})$.
+\choice{\True $z^2-{{a+1}}z+{{a}}$}{$z^2-{{a+1}}z-{{a}}$ \sai{Hai hạng tử hằng đều âm.}}{$z^2+{{a-1}}z+{{a}}$ \sai{Cả hai tích chứa $z$ đều có hệ số âm.}}
+\loigiai{Cộng hai tích chứa $z$ và nhân hai hạng tử hằng.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Tìm hệ số của $u$ trong đa thức thu gọn của $(2u+1)(u-{{a}})$.
+\shortans{{{1-2*a}}}
+\saithuong{{{1+2*a}}}{Giữ dấu trừ khi nhân $2u$ với hạng tử hằng âm.}
+\loigiai{Hai tích chứa $u$ là $-{{2*a}}u$ và $u$, nên hệ số cần tìm là ${{1-2*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Chọn đa thức thu gọn của $(v+1)(2v-1)$.
+\choice{\True $2v^2+v-1$}{$2v^2-v-1$ \sai{Khi gộp hai hạng tử chứa $v$, cần tính $-v+2v$.}}{$2v^2+v+1$ \sai{Tích của $1$ và $-1$ là số âm.}}
+\loigiai{Hai tích chứa $v$ có tổng là $v$, còn tích hai hạng tử hằng bằng $-1$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rút gọn biểu thức có phép nhân}
+\muctieu{Nhân, thu gọn rồi tính giá trị của biểu thức.}
+\yccd{8.A2, 8.A1 · Thực hiện được phép nhân đa thức, thu gọn và tính được giá trị của đa thức.}
+\kinang{k8-b4:3}
+
+\mannho{Rút gọn}
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Rút gọn $x(x+{{a}})-x^2$.
+\choice{\True ${{a}}x$}{${{a}}$ \sai{Hạng tử còn lại là tích của số trong ngoặc với $x$.}}{$-{{a}}x$ \sai{Dấu trừ đứng trước hạng tử bình phương ở cuối biểu thức.}}
+\loigiai{Hai hạng tử chứa $x^2$ triệt tiêu.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Điền kết quả rút gọn của $y(y-{{a}})-y^2$. \dien{$-{{a}}y$}.
+\thenhieu{${{a}}y$}{$-{{a}}$}
+\loigiai{Hai hạng tử chứa $y^2$ triệt tiêu, còn tích của $y$ với $-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Bỏ tấm bìa hình vuông cạnh $z$ khỏi tấm bìa trong hình. Diện tích còn lại là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (1.8,0) -- (1.8,1.8);
+\node[left=3pt] at (0,0.9) {$z$};
+\node[below=3pt] at (0.9,0) {$z$};
+\node[below=3pt] at (2.9,0) {$5$};
+\end{tikzpicture}
+\choice{\True $5z$}{$5$ \sai{Phần còn lại có hai kích thước, một kích thước vẫn là $z$.}}{$z^2+5z$ \sai{Cần trừ đi diện tích tấm bìa hình vuông đã bỏ.}}
+\loigiai{Diện tích còn lại là $z(z+5)-z^2=5z$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Sau khi rút gọn $2u(u+{{a}})-2u^2$, hệ số của $u$ là bao nhiêu?
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Cần nhân $2u$ với cả hạng tử hằng trong ngoặc.}
+\loigiai{Hai hạng tử chứa $u^2$ triệt tiêu, còn ${{2*a}}u$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Điền kết quả rút gọn của ${{a}}v(v-1)+{{a}}v$. \dien{${{a}}v^2$}.
+\thenhieu{${{a}}v^2+{{a}}v$}{${{a}}v^2-{{2*a}}v$}
+\loigiai{Hai hạng tử chứa $v$ có hệ số đối nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Rút gọn $x(x-{{a}})-x(x+1)$.
+\choice{\True $-{{a+1}}x$}{$-{{a-1}}x$ \sai{Dấu trừ trước tích thứ hai đổi dấu của cả hai hạng tử khi bỏ ngoặc.}}{$2x^2-{{a+1}}x$ \sai{Hai tích đều có hạng tử đầu là $x^2$ và được lấy hiệu.}}
+\loigiai{Hai hạng tử bình phương triệt tiêu, còn $-{{a}}x-x$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với kết quả rút gọn.
+\pair{$2a(a+1)-2a$}{$2a^2$}
+\pair{$2b(b-1)-2b^2$}{$-2b$}
+\loigiai{Khai triển tích rồi gộp các hạng tử có cùng phần biến.}
+\end{exmatch}
+
+\mannho{Không phụ thuộc biến}
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Đúng hay sai? $x(x+{{a}})-x^2-{{a}}x=0$ với mọi $x$.
+\choice{\True Đúng}{Sai \sai{Khai triển rồi ghép các hạng tử có cùng phần biến.}}
+\loigiai{Hai cặp hạng tử đối nhau đều triệt tiêu.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền giá trị không đổi của $y(y+1)-y^2-y+{{a}}$. \dien{${{a}}$}.
+\thenhieu{$0$}{$-{{a}}$}
+\loigiai{Các hạng tử chứa $y$ triệt tiêu, hạng tử hằng giữ nguyên.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Đúng hay sai? $z(z+{{a}})-z^2$ có giá trị không đổi với mọi $z$.
+\choice{\True Sai}{Đúng \sai{Sau khi trừ hạng tử bình phương, biểu thức vẫn còn hạng tử chứa biến.}}
+\loigiai{Biểu thức rút gọn là ${{a}}z$, thay đổi theo $z$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Tìm giá trị không đổi của $(u+1)(u-{{a}})-u^2+{{a-1}}u$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Hạng tử hằng là tích của hai số trái dấu.}
+\loigiai{Các hạng tử chứa $u$ triệt tiêu, chỉ còn $-{{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi rút gọn $(v+2)(v-3)-v^2+v$.
+\dong{$v^2-v-6-v^2+v$}
+\dongsai{$6$}{Khi các hạng tử chứa biến triệt tiêu, hạng tử hằng giữ nguyên dấu.}
+\loigiai{Kết quả rút gọn là $-6$, nên biểu thức có giá trị không đổi.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nối mỗi biểu thức với kết luận sau khi rút gọn.
+\pair{$x(x-{{a}})-x^2+{{a}}x+1$}{Có giá trị bằng $1$ với mọi $x$}
+\pair{$x(x-{{a}})-x^2+x$}{Có giá trị thay đổi theo $x$}
+\loigiai{Biểu thức đầu còn hạng tử hằng. Biểu thức sau còn hạng tử chứa $x$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Chọn kết luận về giá trị của $2y(y-3)-2y^2+6y+7$.
+\choice{\True Luôn bằng $7$.}{Thay đổi theo $y$. \sai{Cả hạng tử bình phương và hạng tử bậc nhất đều triệt tiêu.}}
+\loigiai{Phần chứa $y$ triệt tiêu, chỉ còn $7$.}
+\end{ex}
+
+\mannho{Rút gọn rồi tính}
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Tính $x(x+{{a}})-x^2$ tại $x=3$.
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Sau khi rút gọn, vẫn phải nhân hệ số với giá trị của biến.}
+\loigiai{Rút gọn được ${{a}}x$. Tại $x=3$, giá trị là ${{3*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2, 3)
+Điền giá trị của $y(y-{{a}})-y^2$ tại $y=2$. \dien{${{-2*a}}$}.
+\thenhieu{${{2*a}}$}{${{-a}}$}
+\loigiai{Rút gọn được $-{{a}}y$. Tại $y=2$, giá trị là ${{-2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Tính $(z+{{a}})(z-1)-z^2$ tại $z=2$.
+\shortans{{{a-2}}}
+\saithuong{{{2*a-2}}}{Sau khi thu gọn, còn hạng tử hằng lấy từ tích hai số cuối ngoặc.}
+\loigiai{Biểu thức rút gọn là ${{a-1}}z-{{a}}$, nên tại $z=2$ có giá trị ${{a-2}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 4)
+Tính $(u+{{a}})(u-{{a}})-u^2$ tại $u=3$.
+\shortans{{{-a*a}}}
+\saithuong{{{a*a}}}{Hai hạng tử hằng trái dấu nên tích của chúng âm.}
+\loigiai{Hai tích chứa $u$ triệt tiêu. Sau khi trừ $u^2$, chỉ còn ${{-a*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Điền giá trị của $2v(v+3)-2v^2$ tại $v=2$. \dien{$12$}.
+\thenhieu{$6$}{$15$}
+\loigiai{Rút gọn được $6v$. Thay $v=2$ được $12$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Viết biểu thức diện tích, thể tích}
+\muctieu{Lập và rút gọn biểu thức diện tích, thể tích từ kích thước trên hình.}
+\yccd{8.A2 · Vận dụng phép nhân đa thức để viết và rút gọn biểu thức diện tích, thể tích.}
+\kinang{k8-b4:4}
+
+\mannho{Hình ↔ biểu thức}
+\begin{exmatch}
+\muc{1}
+Nối mỗi phần của tấm bìa trong hình với biểu thức diện tích tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.55,0) -- (2.55,1.8);
+\node[left=3pt] at (0,0.9) {$x+2$};
+\node[below=3pt] at (1.275,0) {$x$};
+\node[below=3pt] at (3.275,0) {$2$};
+\end{tikzpicture}
+\pair{Phần bên trái}{$x(x+2)$}
+\pair{Phần bên phải}{$2(x+2)$}
+\loigiai{Hai phần có cùng chiều rộng $x+2$, còn chiều dài lần lượt là $x$ và $2$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Tấm kính hình chữ nhật rộng $y$ xentimét và dài hơn chiều rộng ${{a}}$ xentimét. Điền biểu thức diện tích theo xentimét vuông. \dien{$y(y+{{a}})$}.
+\thenhieu{$y(y-{{a}})$}{$y+(y+{{a}})$}
+\loigiai{Chiều dài là $y+{{a}}$. Diện tích bằng chiều rộng nhân chiều dài.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đại lượng của chiếc hộp trong hình với biểu thức tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.65,0){B}
+\tkzDefPoint(2.65,1.45){C}
+\tkzDefPoint(0,1.45){D}
+\tkzDefPoint(.8,2.12){E}
+\tkzDefPoint(3.45,2.12){F}
+\tkzDefPoint(3.45,.67){G}
+\tkzDrawPolygon(A,B,C,D)
+\draw (D) -- (E) -- (F) -- (G) -- (B);
+\draw (C) -- (F);
+\node[below=3pt] at (1.325,0) {$z+1$};
+\node[below right=2pt] at (3.05,.335) {$z$};
+\node[left=3pt] at (0,.725) {$3$};
+\end{tikzpicture}
+\pair{Diện tích đáy}{$z(z+1)$}
+\pair{Thể tích}{$3z(z+1)$}
+\loigiai{Đáy có hai kích thước $z$ và $z+1$. Thể tích bằng diện tích đáy nhân chiều cao $3$.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Một khay hình hộp chữ nhật dài $v+{{a}}$, rộng $v$ và cao $2$. Nối mỗi đại lượng với biểu thức tương ứng.
+\pair{Diện tích mặt đáy}{$v(v+{{a}})$}
+\pair{Diện tích mặt bên dài}{$2(v+{{a}})$}
+\loigiai{Nhân chiều dài với chiều rộng để tính diện tích đáy, với chiều cao để tính diện tích mặt bên dài.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Chọn biểu thức diện tích của cả tấm bìa trong hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.65){C}
+\tkzDefPoint(0,1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.4,0) -- (2.4,1.65);
+\node[left=3pt] at (0,0.825) {$u+1$};
+\node[below=3pt] at (1.2,0) {$u$};
+\node[below=3pt] at (3.2,0) {$4$};
+\end{tikzpicture}
+\choice{\True $(u+1)(u+4)$}{$u(u+1)$ \sai{Khi tính chiều dài, cần tính cả đoạn ở bên phải.}}{$(u+4)+(u+1)$ \sai{Diện tích bằng tích của hai kích thước.}}
+\loigiai{Chiều dài cả tấm bìa là $u+4$, chiều rộng là $u+1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Hộp hình hộp chữ nhật có đáy hình vuông cạnh $a$ và cao $a+{{a}}$. Điền biểu thức thể tích. \dien{$a^2(a+{{a}})$}.
+\thenhieu{$a(a+{{a}})$}{$a^2+(a+{{a}})$}
+\loigiai{Đáy có diện tích $a^2$. Nhân diện tích đáy với chiều cao để tìm thể tích.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Người thợ cắt hai tấm kính hình vuông có cạnh $b$ và $b+{{a}}$. Nối mỗi tấm với diện tích tương ứng.
+\pair{Tấm thứ nhất}{$b^2$}
+\pair{Tấm thứ hai}{$(b+{{a}})(b+{{a}})$}
+\loigiai{Diện tích hình vuông bằng tích của hai cạnh bằng nhau.}
+\end{exmatch}
+
+\mannho{Chọn biểu thức}
+\begin{ex}
+\muc{2}
+Chọn biểu thức diện tích phần tô màu của tấm bìa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\fill[teal!22] (2.45,0) rectangle (C);
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.45,0) -- (2.45,1.8);
+\node[left=3pt] at (0,0.9) {$x$};
+\node[below=3pt] at (1.225,0) {$x$};
+\node[below=3pt] at (3.225,0) {$4$};
+\end{tikzpicture}
+\choice{\True $4x$}{$x(x+4)$ \sai{Biểu thức này tính cả phần để trắng.}}{$x^2$ \sai{Hãy dùng chiều dài của phần tô màu.}}
+\loigiai{Phần tô màu có hai kích thước là $4$ và $x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Thân hộp có đáy hình vuông cạnh $y$ và chiều cao ${{a}}$. Điền biểu thức diện tích của một mặt bên hình chữ nhật. \dien{${{a}}y$}.
+\thenhieu{$y^2$}{${{a}}y^2$}
+\loigiai{Mặt bên có hai kích thước là $y$ và ${{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn biểu thức diện tích phần tô màu của tấm bìa.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.25,0){B}
+\tkzDefPoint(4.25,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\fill[teal!22] (A) rectangle (2.7,1.8);
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.7,0) -- (2.7,1.8);
+\node[left=3pt] at (0,0.9) {$z+3$};
+\node[below=3pt] at (1.35,0) {$z$};
+\node[below=3pt] at (3.475,0) {$2$};
+\end{tikzpicture}
+\choice{\True $z^2+3z$}{$z^2+2z$ \sai{Độ dài $2$ thuộc phần để trắng.}}{$z^2+5z+6$ \sai{Biểu thức này tính diện tích của cả tấm bìa.}}
+\loigiai{Phần tô màu có diện tích $z(z+3)=z^2+3z$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Một tấm kính dài $u+{{a}}$, rộng $2u$. Chọn biểu thức diện tích đã khai triển.
+\choice{\True $2u^2+{{2*a}}u$}{$2u^2+{{a}}u$ \sai{Cần nhân hạng tử hằng với cả hệ số và phần biến của đơn thức.}}
+\loigiai{Nhân $2u$ với cả $u$ và ${{a}}$ trong ngoặc.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Điền biểu thức diện tích phần tô màu của tấm bìa. \dien{$(v+2)(v+1)$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.4,0){B}
+\tkzDefPoint(4.4,1.9){C}
+\tkzDefPoint(0,1.9){D}
+\fill[teal!22] (1.65,0) rectangle (C);
+\tkzDrawPolygon(A,B,C,D)
+\draw (1.65,0) -- (1.65,1.9);
+\node[left=3pt] at (0,0.95) {$v+2$};
+\node[below=3pt] at (0.825,0) {$3$};
+\node[below=3pt] at (3.0250000000000004,0) {$v+1$};
+\end{tikzpicture}
+\thenhieu{$(v+2)(v+4)$}{$3(v+2)$}
+\loigiai{Phần tô màu có hai kích thước là $v+1$ và $v+2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Sân hình chữ nhật rộng $a$ và dài $a+{{a}}$. Chọn biểu thức diện tích đã khai triển.
+\choice{\True $a^2+{{a}}a$}{$a^2+{{a}}$ \sai{Hạng tử hằng cũng phải nhân với chiều rộng.}}{$a^2-{{a}}a$ \sai{Cả hai hạng tử của chiều dài đều được cộng.}}
+\loigiai{Nhân $a$ với từng hạng tử trong $a+{{a}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Một chiếc hộp có đáy diện tích $b(b+1)$ và cao ${{a}}$. Chọn biểu thức thể tích đã khai triển.
+\choice{\True ${{a}}b^2+{{a}}b$}{${{a}}b^2+b$ \sai{Cần nhân chiều cao với cả hai hạng tử của diện tích đáy.}}{$b^2+b+{{a}}$ \sai{Thể tích bằng diện tích đáy nhân chiều cao.}}
+\loigiai{Khai triển ${{a}}b(b+1)$ bằng cách nhân từng hạng tử.}
+\end{ex}
+
+\mannho{Tính tại giá trị}
+\begin{exfb}
+\muc{2}
+Khi $x=3$, tấm bìa trong hình có diện tích bao nhiêu xentimét vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(3.5,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[left=3pt] at (0,0.875) {$x$};
+\node[below=3pt] at (1.75,0) {$x+2$};
+\end{tikzpicture}
+\shortans{15}
+\saithuong{8}{Diện tích bằng tích của hai kích thước.}
+\loigiai{Khi $x=3$, diện tích là $3\cdot(3+2)=15$ xentimét vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3)
+Một tấm kính dài $2y$ và rộng $y$ xentimét. Điền diện tích khi $y={{a}}$. \dien{${{2*a*a}}$ xentimét vuông}.
+\thenhieu{${{3*a}}$ xentimét vuông}{${{2*a}}$ xentimét vuông}
+\loigiai{Nhân chiều dài ${{2*a}}$ với chiều rộng ${{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Khi $z=4$, phần tô màu có diện tích bao nhiêu xentimét vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.2,0){B}
+\tkzDefPoint(4.2,1.9){C}
+\tkzDefPoint(0,1.9){D}
+\fill[teal!22] (A) rectangle (2.4,1.9);
+\tkzDrawPolygon(A,B,C,D)
+\draw (2.4,0) -- (2.4,1.9);
+\node[left=3pt] at (0,0.95) {$z+2$};
+\node[below=3pt] at (1.2,0) {$z$};
+\node[below=3pt] at (3.3,0) {$4$};
+\end{tikzpicture}
+\shortans{24}
+\saithuong{48}{Chỉ tính phần tô màu, dùng chiều dài đoạn ở bên trái.}
+\loigiai{Diện tích phần tô màu là $4\cdot(4+2)=24$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4)
+Mảnh gỗ hình chữ nhật dài $u+1$ và rộng $u$ xentimét. Tính diện tích khi $u={{a}}$.
+\shortans{{{a*(a+1)}}}
+\saithuong{{{a*a}}}{Chiều dài lớn hơn chiều rộng một xentimét.}
+\loigiai{Diện tích là ${{a}}\cdot {{a+1}}={{a*(a+1)}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Khi $v=3$, chiếc hộp trong hình có thể tích bao nhiêu xentimét khối?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.65,0){B}
+\tkzDefPoint(2.65,1.45){C}
+\tkzDefPoint(0,1.45){D}
+\tkzDefPoint(.8,2.12){E}
+\tkzDefPoint(3.45,2.12){F}
+\tkzDefPoint(3.45,.67){G}
+\tkzDrawPolygon(A,B,C,D)
+\draw (D) -- (E) -- (F) -- (G) -- (B);
+\draw (C) -- (F);
+\node[below=3pt] at (1.325,0) {$v+2$};
+\node[below right=2pt] at (3.05,.335) {$v$};
+\node[left=3pt] at (0,.725) {$2$};
+\end{tikzpicture}
+\shortans{30}
+\saithuong{15}{Cần nhân diện tích đáy với chiều cao.}
+\loigiai{Thể tích là $5\cdot3\cdot2=30$ xentimét khối.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1, 6)
+Hộp hình hộp chữ nhật có diện tích đáy $6$ xentimét vuông và cao $a$ xentimét. Thể tích khi $a={{a}}$ là bao nhiêu?
+\choice{\True ${{6*a}}$ xentimét khối}{${{6+a}}$ xentimét khối \sai{Thể tích bằng diện tích đáy nhân chiều cao.}}
+\loigiai{Nhân $6$ với ${{a}}$ được ${{6*a}}$ xentimét khối.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 5)
+Một khung ảnh hình chữ nhật có chiều dài $b+3$ và chiều rộng $b$ xentimét. Tính diện tích khi $b={{a}}$.
+\shortans{{{a*(a+3)}}}
+\saithuong{{{a*a+3}}}{Khi khai triển diện tích, cần nhân cả số hạng hằng với chiều rộng.}
+\loigiai{Diện tích là ${{a}}\cdot {{a+3}}={{a*(a+3)}}$ xentimét vuông.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b4:1}
+%@ a = chon(2, 3, 4)
+Điền hạng tử còn thiếu trong $-2x(x+{{a}})=-2x^2$ \dien{$-{{2*a}}x$}.
+\thenhieu{$+{{2*a}}x$}{$-{{a}}x$}
+\loigiai{Tích của $-2x$ với ${{a}}$ là $-{{2*a}}x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b4:4}
+%@ a = chon(3, 4)
+Một tấm kính dài $x+4$ và rộng $x$ xentimét. Khi $x={{a}}$, diện tích bằng bao nhiêu xentimét vuông?
+\shortans{{{a*(a+4)}}}
+\saithuong{{{2*a+4}}}{Hãy nhân hai kích thước để tính diện tích.}
+\loigiai{Diện tích là ${{a}}\cdot {{a+4}}={{a*(a+4)}}$ xentimét vuông.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k8-b4:2}
+%@ a = chon(2, 3, 4)
+Khi khai triển $(2y-1)(y+{{a}})$, nối mỗi tích với kết quả của nó.
+\pair{$2y\cdot y$}{$2y^2$}
+\pair{$(-1)\cdot y$}{$-y$}
+\pair{$(-1)\cdot {{a}}$}{$-{{a}}$}
+\loigiai{Nhân các hệ số và cộng số mũ của các lũy thừa cùng cơ số.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b4:3}
+%@ a = chon(2, 3)
+Tính $z(z-{{a}})-z^2$ tại $z=5$.
+\shortans{{{-5*a}}}
+\saithuong{{{5*a}}}{Hạng tử còn lại sau khi thu gọn có hệ số âm.}
+\loigiai{Biểu thức thu gọn là $-{{a}}z$. Thay $z=5$ được ${{-5*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b4:1}
+Chọn kết quả của $3u(2u-v)$.
+\choice{\True $6u^2-3uv$}{$6u^2-v$ \sai{Cần nhân đơn thức với cả hạng tử cuối.}}{$6u^2+3uv$ \sai{Tích chứa $uv$ có hệ số âm.}}
+\loigiai{Nhân $3u$ với từng hạng tử $2u$ và $-v$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b4:4}
+%@ a = chon(2, 3)
+Một hộp có đáy hình chữ nhật dài $v+1$, rộng $v$ và cao ${{a}}$. Điền biểu thức thể tích đã khai triển. \dien{${{a}}v^2+{{a}}v$}.
+\thenhieu{$v^2+{{a}}v$}{${{a}}v^2+v$}
+\loigiai{Nhân chiều cao với cả hai hạng tử của diện tích đáy $v^2+v$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+\kn{k8-b4:2}
+Điền hệ số của $x$ và hạng tử hằng trong tích $(x+4)(x-2)$ sau khi thu gọn.
+\oso{Hệ số của $x$}{2}
+\oso{Hạng tử hằng}{-8}
+\loigiai{Hai tích chứa $x$ có tổng là $2x$, còn tích hai hạng tử hằng là $-8$.}
+\end{exfbs}
+
+\end{tram}
