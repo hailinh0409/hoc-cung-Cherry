@@ -168,7 +168,7 @@ function shop_(){show('shop');meHead('shop');if(!tryEq)tryEq={...(P.eq||{})};con
   const list=ITEMS.filter(x=>shopTab==='special'?x.special:x.slot===shopTab&&!x.special).filter(x=>shopF==='all'||(shopF==='own')===!!own[x.id]);
   const sel=shopSel&&ITEM[shopSel];
   $('#shopBody').innerHTML=`<div class="shhead">${shopTab==='canh'||shopTab==='dc'||shopTab==='tp'?`<div class="shsk">${skStage({...P,eq:{...tryEq,canh:tryEq.canh||skCanh(P)},sk:{...skOf(P),dc:sel&&sel.slot==='dc'?[sel.id,...skOf(P).dc.filter(i=>i!==sel.id)].slice(0,2):skOf(P).dc}},{t:tierMe(),nho:1})}</div>`:`<div class="shprev">${avatar(P.avatar,112,tryEq)}</div>`}<div class="shinfo"><b>${esc(P.nick||ACC.name)}</b>${tryEq.title&&ITEM[tryEq.title]?`<em class="ttl">${esc(ITEM[tryEq.title].name)}</em>`:''}
-      <div class="wallet"><span>Ví</span><b>${cvIco(22)} ${fmtXP(bal())}</b></div><small>Đã sưu tầm ${nOwn}/${ITEMS.length}</small><i class="hbar"><i style="width:${nOwn/ITEMS.length*100}%"></i></i></div></div>
+      <div class="wallet"><span>Ví</span><b>${cvIco(22)} ${fmtXP(bal())}</b></div><button class="shfz" data-fz aria-label="Đóng băng chuỗi">${bangSVG(20)} Đóng băng ${Math.min(FZ_MAX,(P.st||{}).shields??1)}/${FZ_MAX}</button><small>Đã sưu tầm ${nOwn}/${ITEMS.length}</small><i class="hbar"><i style="width:${nOwn/ITEMS.length*100}%"></i></i></div></div>
    <div class="shtabs">${SLOTS.map(([k,n])=>`<button data-st="${k}" class="${k===shopTab?'on':''}">${n}</button>`).join('')}</div>
    <div class="seg sm">${[['all','Tất cả'],['no','Chưa có'],['own','Đã có']].map(([k,n])=>`<button data-sf="${k}" class="${k===shopF?'on':''}">${n}</button>`).join('')}</div>
    <div class="shgrid">${list.map(x=>{const o=!!own[x.id],on=shOn(x),R=RAR[x.rar||0],ok=x.special&&x.cond&&x.cond(P);
@@ -184,6 +184,7 @@ function shop_(){show('shop');meHead('shop');if(!tryEq)tryEq={...(P.eq||{})};con
       else if(sel.special){P.own[sel.id]=new Date().toISOString();shDung(sel,1);tryEq={...P.eq};sfx.win();confetti(100,.3)}
       else{if(bal()<sel.price)return;P.own[sel.id]=new Date().toISOString();shDung(sel,1);tryEq={...P.eq};sfx.win();confetti(80,.3);toast(`Đã ${sel.price?'mua':'lấy'} <b>${esc(sel.name)}</b>!`)}
       save();syncMine();checkAch();shop()})}else bar.classList.remove('on');
+  const fzb=$('#shopBody [data-fz]');if(fzb)fzb.onclick=()=>{sfx.tap();window.chuoiMo&&chuoiMo()};
   $$('#shopBody [data-st]').forEach(b=>b.onclick=()=>{sfx.tap();shopTab=b.dataset.st;shopSel=null;tryEq={...P.eq};shop()});
   $$('#shopBody [data-sf]').forEach(b=>b.onclick=()=>{sfx.tap();shopF=b.dataset.sf;shop()});
   $$('#shopBody [data-it]').forEach(b=>b.onclick=()=>{sfx.tap();const x=ITEM[b.dataset.it];shopSel=x.id;tryEq={...P.eq,[x.slot]:x.id};const y=$('#shopBody').scrollTop;shop();$('#shopBody').scrollTop=y});}

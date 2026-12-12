@@ -179,3 +179,19 @@ let nenT;function nenTren(){clearTimeout(nenT);nenT=setTimeout(()=>{const D=docu
   let m=D.querySelector('meta[name=theme-color]'),d=D.getElementById('dauMan');if(!m){m=D.createElement('meta');m.name='theme-color';D.head.append(m)}m.content=c;
   if(!d){d=D.createElement('div');d.id='dauMan';d.style.cssText='position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none';D.body.append(d)}d.style.background=c;d.style.backgroundImage=g;d.style.backgroundSize='100% 100dvh'},120)}
 new MutationObserver(nenTren).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});nenTren();
+
+// Chuỗi ngày học + Đóng băng chuỗi (thầy chọn 12/12/2026, ý "sợ mất chuỗi" kiểu Duolingo). Bấm ô lửa ở thanh trên mở bảng này.
+// Lỡ k ngày mà còn ≥ k đóng băng thì máy tự dùng (lib/srs.js nextStreak). Mua bằng Quả Cherry vàng (FZ_GIA), giữ tối đa FZ_MAX.
+// Máy chủ thu quả và chặn số đóng băng vượt số đã trả (lib/validate.js). Đặt ở đây vì app.html đã chạm trần dung lượng.
+function chuoiMo(){if(!P)return;const S=P.st||{},hom=vnDay(),sk=liveStreak(S,hom),co=Math.min(FZ_MAX,S.shields??1),vi=bal(),hoc=S.last_day===hom;
+  const dong=sk&&!hoc&&S.last_day<addDays(hom,-1),thieu=FZ_GIA-vi,day=co>=FZ_MAX;
+  overlay(`<div class="ch-bang"><div class="ch-so${hoc?'':dong?' bang':' off'}">${flame(!hoc,64)}<b>${sk}</b></div>
+    <p class="ch-ng">${sk?'ngày liên tiếp':'Học 1 màn để bắt đầu chuỗi!'}</p>
+    ${dong?`<p class="ch-tb">${bangSVG(22)} Chuỗi đang được đóng băng. Học hôm nay để giữ nhé!</p>`:''}
+    <div class="ch-o">${Array.from({length:FZ_MAX},(_,i)=>`<i class="${i<co?'co':''}">${bangSVG(46,i>=co)}</i>`).join('')}</div>
+    <p class="ch-gt">Lỡ một ngày, đóng băng tự giữ chuỗi.</p>
+    ${ACC.teacher?'':day?'<button class="btn" disabled>Đã đủ đóng băng</button>':thieu>0?`<button class="btn" disabled>Thiếu ${thieu} ${cvIco(18)}</button>`:`<button class="btn" id="chMua">Mua đóng băng · ${FZ_GIA} ${cvIco(18)}</button>`}
+    <button class="btn alt" id="chX">Đóng</button></div>`);
+  $('#chX').onclick=()=>{sfx.tap();closeOvl()};
+  const m=$('#chMua');if(m)m.onclick=()=>{if(bal()<FZ_GIA||(P.st&&Math.min(FZ_MAX,P.st.shields??1)>=FZ_MAX))return;P.fzm=(P.fzm||0)+1;P.st={...(P.st||{}),shields:co+1};
+    save();syncMine();sfx.win();confetti(60,.3);$$('[data-ubar]').forEach(u=>{if(u.closest('.scr.on'))ubar(u)});if($('#shop.on'))shop();chuoiMo()}}

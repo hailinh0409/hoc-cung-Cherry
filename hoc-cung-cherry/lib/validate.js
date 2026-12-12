@@ -1,9 +1,9 @@
 // Kiểm tra dữ liệu tiến độ học sinh gửi lên: không cho tự cộng XP vô lý,
 // tự thêm đồ không trả tiền, hay tự nâng điểm thi đấu.
 import { ITEMS, ITEM } from './items.js';
-import { vnDay } from './srs.js';
+import { vnDay, fzToiDa, FZ_MAX } from './srs.js';
 import { seasonName, RANK_UP, RANK_DOWN, TOP, TIER_LP, capOf, tierOfP, seasonStart, PD_N, SEASON_THU } from './rank.js';
-import { CV_HINT, CV_TOK, CV_TOK_GIO, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
+import { CV_HINT, FZ_GIA, CV_TOK, CV_TOK_GIO, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
 
 const MAX_BYTES = 450000;
 export const RCU_GIU = 3000; // số mã câu Thi đấu các mùa trước được nhớ (data.rcu)
@@ -22,8 +22,8 @@ export function mergeTlh(oldT, newT) {
 export const hintSpent = tlh => Object.values(tlh || {}).reduce((s, c) => s + c, 0) * HINT_XP;
 const num = x => (Number.isFinite(+x) ? +x : 0);
 
-// Quả đã tiêu: giá các món đang có (trừ đồ đã có lúc đổi tiền) + gợi ý tự luận mở sau lúc đổi tiền
-export const cvSpent = (own, d) => priceOfOwn(own) - num(d.gcL) + Math.max(0, cvSoGoiY(d.tlh) - num(d.gcH)) * CV_HINT;
+// Quả đã tiêu: giá các món đang có (trừ đồ đã có lúc đổi tiền) + gợi ý tự luận mở sau lúc đổi tiền + Đóng băng chuỗi đã mua (fzm)
+export const cvSpent = (own, d) => priceOfOwn(own) - num(d.gcL) + Math.max(0, cvSoGoiY(d.tlh) - num(d.gcH)) * CV_HINT + num(d.fzm) * FZ_GIA;
 
 export function priceOfOwn(own) {
   let s = 0;
@@ -105,6 +105,9 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   for (const id of fresh.filter(id => ITEM[id].special)) { const it = ITEM[id]; try { if (it.cond({ ...n, st: n.st || {}, stats: n.stats || {} })) own[id] = n.own[id]; } catch {} }
   const buy = fresh.filter(id => !ITEM[id].special).sort((a, b) => ITEM[a].price - ITEM[b].price);
   n.tlh = mergeTlh(o.tlh, n.tlh);
+  // Đóng băng chuỗi (12/12/2026): fzm = số cái đã mua từ trước tới nay, chỉ tăng; máy chủ thu quả sau khi tính đồ mua
+  const ofz = Math.max(0, Math.floor(num(o.fzm))), muaFz = Math.max(0, Math.min(FZ_MAX, Math.floor(num(n.fzm)) - ofz));
+  n.fzm = ofz;
   if (!o._cv) {
     // Lần đồng bộ đầu sau khi đổi tiền: đồ mua bằng XP mà máy chưa kịp gửi vẫn trả bằng XP như trước (giá cũ = quả × 10).
     // Không đổi XP còn lại ra quả; thưởng 1 lần theo chuỗi dài nhất (dữ liệu cũ của máy chủ).
@@ -119,6 +122,13 @@ export function sanitize(old, doc, acc, now = Date.now()) {
     n.gc0 = num(o.gc0); n.gcL = num(o.gcL); n.gcH = num(o.gcH); n.spent = num(o.spent); n._cv = 1;
     let vi = n.gc0 + n.gcm + n.gc - cvSpent(own, n);
     for (const id of buy) { const p = ITEM[id].price; if (p <= vi) { own[id] = new Date(now).toISOString(); vi -= p; } }
+    n.fzm = ofz + Math.max(0, Math.min(muaFz, Math.floor(vi / FZ_GIA)));
+  }
+  // Số đóng băng đang giữ: không quá số cũ + số vừa trả quả + số được tặng ở mốc 7 ngày
+  const ost = ob(o.st) ? o.st : {};
+  if (ob(n.st)) {
+    const tran = fzToiDa(ost, n.st, n.fzm - ofz);
+    n.st = { ...n.st, shields: Math.max(0, Math.min(tran, Math.floor(num(n.st.shields ?? 1)))) };
   }
   for (const id of Object.keys(own)) if (!ITEM[id]) delete own[id];
   n.own = own; n.gs = cvSpent(own, n);

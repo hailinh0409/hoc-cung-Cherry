@@ -20,5 +20,5 @@ export async function POST(req) {
   // Bảng ai theo dõi ai (lib/xep-hang.js): chỉ ghi khi danh sách theo dõi đổi
   if (JSON.stringify(cu?.follow || {}) !== JSON.stringify(clean.follow || {})) await ghiTheoDoi(adminExec(), a.id, clean.follow).catch(() => {});
   if (lam) await ghiLam(adminExec(), a.id, lam).catch(e => console.error('elo', e));
-  return json({ ok: true, xp: clean.xp, lp: clean.lp, spent: clean.spent, own: clean.own, eq: clean.eq, gc: clean.gc, gc0: clean.gc0, gcm: clean.gcm, gcL: clean.gcL, gcH: clean.gcH, gs: clean.gs });
+  return json({ ok: true, xp: clean.xp, lp: clean.lp, spent: clean.spent, own: clean.own, eq: clean.eq, gc: clean.gc, gc0: clean.gc0, gcm: clean.gcm, gcL: clean.gcL, gcH: clean.gcH, gs: clean.gs, fzm: clean.fzm, fz: clean.st && clean.st.shields });
 }

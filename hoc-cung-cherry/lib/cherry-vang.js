@@ -28,6 +28,7 @@ export const cvAch = id => CV_ACH[id] || 0;
 export const CV_LT = { sua: 3, tl: 5, sao: 3, de: 2, ruong: 5 };
 export const CV_LT_MUC = { sua: 5, tl: 1, sao: 2, de: 1 }; // sửa 5 câu · làm trọn 1 bài tự luận · nâng 2 bài lên 3★ · làm 1 đề ôn
 export const CV_NGAY = 20;         // trần mỗi ngày cho nguồn lặp lại: trận, câu sai, rương nhiệm vụ (12 → 20 ngày 10/12/2026)
+export const FZ_GIA = 20;          // một Đóng băng chuỗi (lib/srs.js FZ_MAX), thầy giao 12/12/2026: ~1,5 ngày quả của em học đều
 export const CV_HINT = 0;           // gợi ý miễn phí (thầy chốt 01/12/2026: gợi ý không mất Quả Cherry vàng)
 export const CV_GIAO_NGAY = 7;      // bài giao không có hạn: xong trong 7 ngày kể từ lúc giao là đúng hạn
 export const CV_KHOI_CAU = 40, CV_KHOI_MIN = 200, CV_KHOI_GOP = 15; // thử thách cả khối
