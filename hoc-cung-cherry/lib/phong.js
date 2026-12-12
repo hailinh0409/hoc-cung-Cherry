@@ -5,12 +5,12 @@
 //   thắng/thua/hòa chỉ để vui, cộng vào thống kê "Đối kháng" (data.dk = {w, d, l}) trên trang cá nhân.
 // - Không có Realtime: máy mỗi em hỏi trạng thái phòng khoảng 2 giây một lần (GET /api/phong?id=…).
 import { randomUUID } from 'node:crypto';
-import { RANK_BY_TIER, RANK_PICK, TOP } from './rank.js';
+import { RANK_BY_TIER, RANK_PICK, TOP, tinhTran } from './rank.js';
 import { eloCau0 } from './elo.js';
 import { khoKhoi, rutDe } from './rut-de.js';
 import { tenTam } from './xep-hang.js';
 import { ghiHoSo } from './ho-so.js';
-import { TRE } from './thi-dau.js';
+import { TRE, daThay } from './thi-dau.js';
 import { sendTo } from './push-core.mjs';
 
 export const DEM = 5000;          // đếm ngược trước khi phát câu (ms)
@@ -25,6 +25,9 @@ export const ELO_LECH = 100;      // đề nhắm khoảng 65% đúng: Elo trung
 export const MOI_PHONG = 5;       // một phòng mời tối đa 5 bạn
 export const MOI_10P = 10;        // một em gửi tối đa 10 lời mời trong 10 phút (tạo phòng mới cũng không lách được)
 export const MOI_NHAC = 600000;   // cùng một bạn: báo về điện thoại tối đa 1 lần mỗi 10 phút (vẫn hiện trong sảnh)
+export const GHI_CHO = 20000;     // chờ 20 giây không ai vào phòng: đấu với bản ghi trận của một bạn (thầy chốt 12/12/2026)
+export const GHI_MOI = 60000;     // vừa mời bạn: chờ bạn đó thêm 60 giây rồi mới ghép bản ghi
+export const GHI_TUOI = 60;       // chỉ lấy bản ghi trong 60 ngày gần đây
 const loi = m => Object.assign(new Error(m), { tran: true });
 const ms = s => Date.parse(s || '') || 0;
 const iso = t => new Date(t).toISOString();
@@ -267,14 +270,17 @@ async function chot(db, R, now = Date.now(), ep = false) {
   if (R.tt !== 'dang') return R;
   // bạn không vào trận sau VAO_TRE giây kể từ giờ phát câu: coi như bỏ trận, em đã nộp không phải chờ hết hạn
   const vang = w => !R['tran_' + w] && now > ms(R.bat_dau) + VAO_TRE;
+  // đấu với bản ghi: kết quả bản ghi đã có sẵn, em nộp xong là công bố ngay
+  if (R.ghi) R = { ...R, kq_khach: R.ghi.kq };
   const du = (R.kq_chu || vang('chu')) && (R.kq_khach || vang('khach'));
   // trận ngắn nhất cũng ≥ 30 giây mỗi câu: trước mốc đó chắc chắn chưa hết hạn, khỏi hỏi ltt_tran mỗi lần
   const som = ms(R.bat_dau) + Math.max(VAO_TRE, ((R.qs || []).length * 30 + TRE) * 1000);
   if (!du && !(ep && now > som && now > await hanCuoi(db, R))) return R;
   const thang = aiThang(R.kq_chu, R.kq_khach);
-  const { data: ok } = await db.from('ltt_phong').update({ tt: 'xong', thang }).eq('id', R.id).eq('tt', 'dang').select('id');
+  const { data: ok } = await db.from('ltt_phong').update({ tt: 'xong', thang, ...(R.ghi ? { kq_khach: R.kq_khach } : {}) }).eq('id', R.id).eq('tt', 'dang').select('id');
   if (!ok || !ok.length) return { ...R, tt: 'xong', thang };
   if (thang) for (const v of ['chu', 'khach']) {
+    if (!R[v]) continue; // bản ghi: bạn kia không chơi trận này, không cộng thắng/thua cho bạn ấy
     const k = thang === 'hoa' ? 'd' : thang === v ? 'w' : 'l';
     // cộng không đè lượt lưu tiến độ của máy em chen vào cùng lúc (lib/ho-so.js)
     await ghiHoSo(db, R[v], d => { d = d || {}; const dk = { w: 0, d: 0, l: 0, ...(d.dk || {}) }; dk[k] = (dk[k] || 0) + 1; return { ...d, dk }; }, now)
@@ -301,10 +307,93 @@ export async function trangThai(db, acc, id, now = Date.now()) {
   const xong = R.tt === 'xong';
   const ben = w => ({ the: R[w + '_the'], vao: !!R['tran_' + w], nop: !!R['kq_' + w], kq: xong ? R['kq_' + w] || null : null });
   return {
-    id: R.id, tt: R.tt, la: v, now, chu: ben('chu'), khach: R.khach ? ben('khach') : null,
+    id: R.id, tt: R.tt, la: v, now, chu: ben('chu'), khach: R.ghi ? benGhi(R, now) : R.khach ? ben('khach') : null,
+    ...(v === 'chu' && R.tt === 'cho' && !R.khach ? { ghi_luc: lucGhi(R) } : {}), // giờ máy chủ sẽ ghép bản ghi nếu vẫn chưa ai vào
     ...(v === 'chu' && R.tt === 'cho' ? { moi: (Array.isArray(R.moi) ? R.moi : []).map(x => x.id) } : {}), // chủ phòng: các bạn đã mời
     mix: R.tt === 'cho' ? mixPhong(R.chu_elo, R.khach_elo) : R.mix,
     qs: R.tt === 'dang' && (!R['tran_' + v] || (!R['kq_' + v] && now < ms(R.bat_dau) + LAI)) ? R.qs : null, bat_dau: R.bat_dau, thang: xong ? R.thang : null,
     tran: R.tt === 'dang' && !R['kq_' + v] ? R['tran_' + v] || null : null, // trận của em chưa nộp (vào lại app giữa trận thì nộp phần đã làm)
   };
+}
+
+// ---------- Đấu với bản ghi trận (thầy chốt 12/12/2026) ----------
+// 90% phòng Đấu 1–1 bị huỷ vì không ai vào. Chủ phòng chờ GHI_CHO giây không ai vào (vừa mời bạn thì chờ thêm GHI_MOI) thì máy
+// ghép em với bản ghi một trận Thi đấu thật đã chấm của bạn cùng khối, gần sức em: em làm đúng bộ câu của trận đó (số được đổi
+// như mọi trận), "bạn" tiến dần theo thời gian thật của bản ghi, nộp xong là so điểm. Phòng ghi rõ đây là bản ghi.
+// Chống học thuộc đáp án vẫn như trận thường (lib/thi-dau.js: câu đã gặp không tính điểm); thêm: chọn bản ghi có ít câu em đã
+// gặp nhất, và chỉ gửi xuống máy em kết quả gộp (điểm, số câu đúng, thời gian), không gửi đáp án từng câu của bạn.
+// Bạn có bản ghi không bị cộng thắng/thua (bạn ấy không chơi trận này).
+export const lucGhi = R => {
+  const moi = (Array.isArray(R.moi) ? R.moi : []).reduce((m, x) => Math.max(m, ms(x && x.at)), 0);
+  return Math.max(ms(R.tao) + GHI_CHO, moi ? moi + GHI_MOI : 0);
+};
+function benGhi(R, now) {
+  const k = R.ghi.kq || {}, n = (R.qs || []).length || k.n || 0, xong = R.tt === 'xong';
+  const t = R.bat_dau ? now - ms(R.bat_dau) : 0, het = (k.giay || 0) * 1000;
+  const nop = xong || (R.tt === 'dang' && t >= het);
+  return { the: R.khach_the, ghi: 1, vao: true, nop, cau: nop ? n : Math.max(0, Math.min(n, Math.floor((n * t) / Math.max(1, het)))), n, kq: xong ? k : null };
+}
+// Điểm của bản ghi trên cả bộ câu (như điểm Đấu 1–1, lib/thi-dau.js cham): trận đơn trước đây chỉ ghi điểm trên câu mới, nên tính lại
+export function kqBanGhi(T) {
+  const r = T.result || {};
+  if (r.dau) return { score: r.dau.score || 0, nOk: r.dau.nOk || 0, n: r.dau.n || 0, giay: r.giay ?? null };
+  const ok = Array.isArray(r.ok) ? r.ok : [];
+  const tot = T.tot || 1, giay = r.giay ?? tot, ds = T.qs.map((q, i) => [q, ok[i]]).filter(([, g]) => g !== null && g !== undefined);
+  const t = tinhTran({ qs: ds.map(([q]) => q), kq: ds.map(([, g]) => g), leftFrac: r.timeUp || giay >= tot ? 0 : Math.max(0, 1 - giay / tot), P: { tier: T.tier } });
+  return { score: t.score, nOk: t.nOk, n: t.n, giay };
+}
+// Bản ghi dùng được: trận Thi đấu thường đã chấm của học sinh, không bỏ dở, không phải trận toàn câu đã gặp
+const dungDuoc = (T, han) => {
+  const r = T.result;
+  return r && !r.gv && !r.tre && !r.khongTinh && r.kind === 'rank' && Array.isArray(r.ok) && Array.isArray(T.qs)
+    && T.qs.length >= 5 && r.ok.length === T.qs.length && r.giay > 0 && String(T.started_at || '') >= han;
+};
+export async function chonBanGhi(db, acc, now = Date.now(), rand = Math.random) {
+  const khoi = String(acc.khoi || '');
+  const { data: ban } = await db.from('ltt_accounts').select('id').eq('khoi', khoi).eq('role', 'student');
+  const ids = (ban || []).map(b => b.id).filter(x => x !== acc.id);
+  if (!ids.length) return null;
+  const { data: ds } = await db.from('ltt_tran').select('id,account_id,kind,tier,qs,tot,started_at,result').in('account_id', ids)
+    .eq('done', 1).eq('kind', 'rank').order('started_at', { ascending: false }).limit(150);
+  const han = iso(now - GHI_TUOI * 86400000);
+  const ung = (ds || []).filter(T => dungDuoc(T, han));
+  if (!ung.length) return null;
+  // còn trong kho Thi đấu của khối (thầy chưa xoá / ẩn câu)
+  const R = await khoKhoi(db, khoi), co = new Set(R.all.flat().map(x => x.tid + '|' + x.q.key));
+  const { data: pl } = await db.from('ltt_players').select('data').eq('account_id', acc.id).maybeSingle();
+  const P = pl?.data || {}, rs = P.rseen && typeof P.rseen === 'object' ? P.rseen : {}, lv = daThay(P);
+  const me = await eloCua(db, acc.id);
+  const chon = [];
+  for (const T of ung) {
+    if (!T.qs.every(q => co.has(q.tid + '|' + q.key))) continue;
+    const lech = Math.abs(eloBac(Number.isInteger(T.tier) ? T.tier : 0) + ELO_LECH - me);
+    if (lech > 2 * ELO_CHENH) continue; // không ghép với bản ghi của bạn lệch sức quá nhiều
+    const gap = T.qs.filter(q => rs[q.key] != null || lv[q.key]).length;
+    if (gap * 2 > T.qs.length) continue; // quá nửa bộ câu em đã gặp: trận gần như không tính điểm
+    chon.push({ T, diem: gap * 1000 + lech + rand() * 60 });
+  }
+  if (!chon.length) return null;
+  chon.sort((a, b) => a.diem - b.diem);
+  // mỗi bạn chỉ giữ bản ghi tốt nhất, rồi bốc ngẫu nhiên trong 3 bản ghi tốt nhất để mỗi lần đấu một bạn khác
+  const mot = [], da = new Set();
+  for (const c of chon) if (!da.has(c.T.account_id)) { da.add(c.T.account_id); mot.push(c); }
+  return mot[Math.floor(rand() * Math.min(3, mot.length))].T;
+}
+// Chủ phòng (máy tự gọi khi tới giờ ghi_luc): ghép bản ghi rồi bắt đầu trận ngay (đếm ngược 5 giây như trận thường)
+export async function ghepBanGhi(db, acc, id, now = Date.now(), rand = Math.random) {
+  const { data: R } = await db.from('ltt_phong').select('*').eq('id', String(id || '')).maybeSingle();
+  if (!R || R.chu !== acc.id) throw loi('Chỉ chủ phòng mới đấu với bản ghi được.');
+  if (R.tt !== 'cho') throw loi('Trận đã bắt đầu rồi.');
+  if (R.khach) throw loi('Đã có bạn vào phòng.');
+  if (now < lucGhi(R) - 1500) throw loi('Em chờ bạn thêm một chút nhé.');
+  const T = await chonBanGhi(db, acc, now, rand);
+  if (!T) throw loi('Chưa có bản ghi trận nào hợp với em. Em rủ bạn vào phòng nhé.');
+  const mix = [0, 0, 0, 0];
+  for (const q of T.qs) mix[Math.min(3, Math.max(0, q.level || 0))]++;
+  const ban = await theCua(db, T.account_id);
+  const ghi = { tran: T.id, ai: T.account_id, kq: kqBanGhi(T) };
+  const { data: ok } = await db.from('ltt_phong').update({ khach_the: { ...ban, ghi: 1 }, khach_elo: eloBac(T.tier || 0) + ELO_LECH, ghi, tt: 'dang', mix, qs: T.qs.map(q => ({ tid: q.tid, key: q.key })), bat_dau: iso(now + DEM) })
+    .eq('id', R.id).eq('tt', 'cho').eq('khach', null).select('id');
+  if (!ok || !ok.length) throw loi('Đã có bạn vào phòng.');
+  return { ok: true };
 }
