@@ -143,7 +143,7 @@ function tcVe(chs,ts,m){const el=$('#tcBody'),X=TC_MACH[m];el.className='tc-body
   el.innerHTML=html;
   const on=(sel,f)=>el.querySelectorAll(sel).forEach(b=>{b.onclick=e=>f(b,e);if(b.getAttribute('role')==='button')b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(b,e)}}});
   const T=id=>TOPICS.find(x=>x.id===id);
-  on('[data-tiep]',(b,e)=>{e.stopPropagation();sfx.tap();const [id,i]=b.dataset.tiep.split(':'),t=T(id);if(t)tcVao(t,+i)});
+  on('[data-tiep]',(b,e)=>{e.stopPropagation();sfx.tap();const [id,i]=b.dataset.tiep.split(':'),t=T(id);if(!t)return;if(window.bmtCo&&bmtCo(t))return bmtMo(t);tcVao(t,+i)}); // bài có màn nhỏ: mở trang màn, cuộn tới màn kế (thầy 12/12, em tự bấm màn để vào)
   on('[data-bai]',b=>{const t=T(b.dataset.bai);if(!t)return;if(b.classList.contains('khoa')){sfx.truot();b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:260});return toast('Học xong bài trước để mở bài này nhé.')}sfx.cham();const tp=b.querySelector('[data-tiep]');if(tp)return tp.click();tcBai(t,ts)}); // bài đang học: chạm cả hàng cũng vào thẳng trạm kế như nút Học tiếp (thầy 12/12)
   on('[data-ly]',b=>{sfx.tap();const t=T(b.dataset.ly);if(t)theory(t)});
   on('[data-cho]',()=>{sfx.cham();toast('Bài này đang soạn, sắp có nhé!')});
