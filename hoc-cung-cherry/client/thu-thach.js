@@ -15,8 +15,10 @@
 const TT_GIAY=60,TT_PHAT=3,TT_XP=3; // TT_XP: XP (bảng Chăm chỉ tuần) mỗi điểm Thử thách: câu 2–3 giây, 1 phút ≈ 1 phút học trạm (11/12/2026)
 const TT_TRO={
   nn:{n:'Nối nhanh',c:'#3aa8e0',d:'#2584b8',moc:8,ico:'⇄',m:'Chạm hai thẻ bằng nhau'},
-  nc:{n:'Nhẩm chớp',c:'#ff7a59',d:'#e85a3a',moc:10,ico:'7×8',m:'Tính nhẩm, chọn đáp án đúng'},
-  pq:{n:'Phán quyết',c:'#8d7bff',d:'#6a57e0',moc:12,ico:'Đ/S',m:'Đúng hay sai?'}};
+  nc:{n:'Nhẩm chớp',c:'#ff7a59',d:'#e85a3a',moc:10,ico:'7×8',m:'Tính nhẩm, chọn đáp án đúng',an:1},
+  pq:{n:'Phán quyết',c:'#8d7bff',d:'#6a57e0',moc:12,ico:'Đ/S',m:'Đúng hay sai?',an:1}};
+// Thầy chốt 12/12/2026: TẠM ẩn Nhẩm chớp và Phán quyết (an:1), chỉ giữ Nối nhanh. Mã còn nguyên: bỏ an:1 là trò hiện lại.
+const ttHien=()=>Object.entries(TT_TRO).filter(([,X])=>!X.an);
 const TT_BOLT=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z" fill="#ff7a59" stroke="#b8285c" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 let TT=null; // lượt đang chơi
 
@@ -242,10 +244,10 @@ function ttDai(){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T
   const d=document.createElement('div');d.className='ttdai';
   d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách 60 giây</b><small>Phá kỷ lục của chính em</small></span>
     <button type="button" class="tttop" id="ttTop" aria-label="Bảng xếp hạng Thử thách">🏆<small>Top 10</small></button></div>
-    <div class="ttgs">${Object.entries(TT_TRO).map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?'Kỷ lục '+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
+    <div class="ttgs${ttHien().length<2?' mot':''}">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?'Kỷ lục '+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
   neo.after(d);
   d.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{sfx.tap();ttVao(b.dataset.tt)});
-  $('#ttTop').onclick=()=>{sfx.tap();ttBang('nn')}}
+  $('#ttTop').onclick=()=>{sfx.tap();ttBang(ttHien()[0][0])}}
 
 /* ---------- màn chơi ---------- */
 function ttMan(){let s=$('#thuthach');if(!s){s=document.createElement('section');s.className='scr';s.id='thuthach';
@@ -379,15 +381,24 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_
     <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;
   $('#ttLai').onclick=()=>{sfx.tap();ttVao(g)};$('#ttVe').onclick=()=>{sfx.tap();ttVe()};$('#ttBXH').onclick=()=>{sfx.tap();ttBang(g)}}
 
-/* ---------- Bảng xếp hạng Thử thách: top 10 tuần, khối của em, mỗi trò một bảng ---------- */
-// Top 10 tuần CHUNG mọi khối (thầy chốt 11/12/2026), mỗi trò một bảng; tên kèm khối
-function ttBang(g){const w=ttTuan(),me=ACC.id,T=ttData();
-  const ds=PLAYERS.filter(p=>p.id!==me&&p.tt&&p.tt.w===w&&(+p.tt[g]||0)>0).map(p=>({p,v:+p.tt[g]}));
-  if(!ACC.teacher&&(T[g]||0)>0)ds.push({p:{id:me,name:ACC.name,nick:P.nick,avatar:P.avatar,eq:P.eq,khoi:ACC.khoi},v:T[g]});
+/* ---------- Bảng xếp hạng Thử thách: top 10 tuần, mỗi trò một bảng ---------- */
+// Top 10 tuần CHUNG mọi khối (thầy chốt 11/12/2026), mỗi trò một bảng; tên kèm khối.
+// Thầy chốt 12/12/2026: bảng là tab thứ ba trong mục Xếp hạng (client/trang-chu.js xhTab), thay cho bảng nổi trong trang Thi đấu;
+// nút 🏆 Top 10 và nút Bảng xếp hạng sau lượt chơi mở thẳng tab này. Còn một trò thì tab mang tên trò, nhiều trò thì có nút chọn trò.
+let ttXhG='nn';
+function ttBang(g){ttXhG=g;xepHang('tt')}
+// Thầy chốt 12/12/2026: xếp theo KỶ LỤC MỌI THỜI GIAN (T.b, máy chủ gửi p.tt.b), không làm mới theo tuần, để các em nhìn kỷ lục mà phá.
+function ttXh(){const H=ttHien();if(!H.some(([x])=>x===ttXhG))ttXhG=H[0][0];const g=ttXhG,me=ACC.id,T=ttData(),kl=p=>p.tt&&p.tt.b&&+p.tt.b[g]||0;
+  const ds=PLAYERS.filter(p=>p.id!==me&&kl(p)>0).map(p=>({p,v:kl(p)}));
+  if(!ACC.teacher&&(T.b[g]||0)>0)ds.push({p:{id:me,name:ACC.name,nick:P.nick,avatar:P.avatar,eq:P.eq,khoi:ACC.khoi},v:T.b[g]});
   ds.sort((a,b)=>b.v-a.v);const top=ds.slice(0,10),toi=ds.findIndex(x=>x.p.id===me);
-  overlay(`<h2 class="tth2">🏆 Top 10 tuần này</h2><div class="seg tttab">${Object.entries(TT_TRO).map(([x,X])=>`<button type="button" data-tb="${x}" class="${x===g?'on':''}">${X.n}</button>`).join('')}</div>
-    <p class="tnote2">Mọi khối · điểm cao nhất từ thứ Hai, làm mới mỗi tuần</p>
-    <div class="ttbxh">${top.length?top.map((x,i)=>`<div class="brow${x.p.id===me?' me':''}${i<3?' top'+i:''}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(x.p,34)}<span class="bn"><b>${esc(x.p.nick||x.p.name||'?')}</b>${x.p.khoi?`<small>Lớp ${esc(String(x.p.khoi))}</small>`:''}</span><b class="blp">${x.v}</b></div>`).join('')
-      :'<div class="tempty">Tuần này chưa ai chơi. Em mở hàng nhé!</div>'}</div>
-    ${toi>=10?`<p class="tnote2">Em đang hạng ${toi+1} với ${ds[toi].v} điểm.</p>`:''}<button class="btn alt" id="ttDong">Đóng</button>`);
-  $$('#panel [data-tb]').forEach(b=>b.onclick=()=>{sfx.tap();ttBang(b.dataset.tb)});$('#ttDong').onclick=closeOvl}
+  $('#xhBody').innerHTML=`${H.length>1?`<div class="seg tttab">${H.map(([x,X])=>`<button type="button" data-tb="${x}" class="${x===g?'on':''}">${X.n}</button>`).join('')}</div>`:''}
+    <p class="xh-sub">Kỷ lục mọi thời gian, mọi khối. Ai phá được kỷ lục?</p>
+    <div class="xh-ds">${top.length?top.map((x,i)=>`<button type="button" class="brow xhr${x.p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${x.p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(x.p,36)}<span class="bn"><b>${esc(x.p.id===me?'Em':x.p.nick||x.p.name||'?')}</b>${x.p.khoi?`<small>Lớp ${esc(String(x.p.khoi))}</small>`:''}</span><b class="blp">${x.v}</b></button>`).join('')
+      :'<div class="tempty">Chưa ai lập kỷ lục. Em mở hàng nhé!</div>'}</div>
+    ${toi>=10?`<p class="xh-muc">Kỷ lục của em: ${ds[toi].v} điểm.</p>`:''}
+    <button type="button" class="btn big" id="ttChoiXh" style="margin-top:14px">Chơi ${esc(TT_TRO[g].n)}</button>`;
+  xhTab('tt');show('xhang');
+  $$('#xhBody [data-tb]').forEach(b=>b.onclick=()=>{sfx.tap();ttXhG=b.dataset.tb;ttXh()});
+  $('#ttChoiXh').onclick=()=>{sfx.tap();ttVao(g)};
+  $$('#xhBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='xh';profile(b.dataset.p)})}

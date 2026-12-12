@@ -90,12 +90,15 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
     exec(C + 'SELECT count(*) AS n, sum(CASE WHEN wk_w = ? THEN wk_c ELSE 0 END) AS c FROM c WHERE khoi = ? AND mau = 0 AND id <> ?', [s, w, k, me]),
     exec(C + `SELECT c.id, c.the, c.mau, f.luc FROM ltt_follows f JOIN c ON c.id = f.nguoi WHERE f.theo = ? LIMIT ${THEO_TOI_DA}`, [s, me]),
     exec("SELECT data -> '$.follow' AS follow FROM ltt_players WHERE account_id = ?", [me]),
-     // Thử thách: top 10 tuần CHUNG mọi khối (thầy chốt 11/12/2026), mỗi trò
-    ...TT_TRO.map(g => exec(C + `SELECT id, the, mau FROM c WHERE json_extract(the, '$.tt.w') = ? AND json_extract(the, '$.tt.${g}') > 0
-      ORDER BY json_extract(the, '$.tt.${g}') DESC LIMIT ${TT_TOP}`, [s, w])),
+     // Thử thách: top 10 CHUNG mọi khối (thầy chốt 11/12/2026), mỗi trò. Thầy chốt 12/12/2026: xếp theo KỶ LỤC MỌI THỜI GIAN
+     // (data.tt.b, không làm mới theo tuần) để các em nhìn kỷ lục mà phá. Đọc từ data nên kỷ lục cũ có ngay, không chờ em lưu lại.
+    ...TT_TRO.map(g => exec(C + `SELECT c.id, c.the, c.mau, json_extract(p.data, '$.tt.b.${g}') AS kl FROM c JOIN ltt_players p ON p.account_id = c.id
+      WHERE json_extract(p.data, '$.tt.b.${g}') > 0 ORDER BY kl DESC LIMIT ${TT_TOP}`, [s])),
   ]);
   const out = new Map();
   for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY, ...ttTop.flat()]) if (!out.has(r.id)) out.set(r.id, the(r));
+  // Kỷ lục Thử thách gắn vào thẻ: p.tt.b = { nn, nc, pq } (client/thu-thach.js ttXh)
+  ttTop.forEach((rows, i) => { for (const r of rows) { const p = out.get(r.id), t = p.tt || {}; p.tt = { ...t, b: { ...(t.b || {}), [TT_TRO[i]]: Math.min(200, Math.floor(+r.kl || 0)) } }; } });
   // Người theo dõi em: thẻ gọn + đúng một khoá follow (em) để biết "Theo dõi lại", "mới"
   for (const r of fw) { const p = out.get(r.id) || the(r); p.follow = { ...(p.follow || {}), [me]: r.luc || '' }; out.set(r.id, p); }
   // Người em theo dõi: hồ sơ công khai đầy đủ (Bảng tin cần thành tích, bài đã qua, đồ mới…)
