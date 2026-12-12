@@ -28,7 +28,7 @@ Nối mỗi đoạn thẳng trong hình trụ với tên tương ứng.
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -55,7 +55,7 @@ Nối mỗi đoạn thẳng trong hình trụ với tên tương ứng.
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -81,7 +81,7 @@ Hình trụ có $OA={{r}}\,\text{cm}$. Điền độ dài bán kính đáy theo 
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -108,7 +108,7 @@ Hình trụ có $OI={{h}}\,\text{cm}$. Điền độ dài đường sinh. \dien{
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -134,7 +134,7 @@ Hình trụ có $IB={{r}}\,\text{cm}$. Điền độ dài đường kính đáy 
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -162,7 +162,7 @@ Hình trụ có $OA={{r}}\,\text{cm}$ và $AB={{h}}\,\text{cm}$. Chạm vào dò
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -189,7 +189,7 @@ Hình trụ có $AB={{h}}\,\text{cm}$. Điền khoảng cách giữa hai đáy. 
 \tkzDrawSegments(C,D A,B)
 \tkzDrawSegments[dashed](O,I O,A)
 \tkzDrawPoints(O,I,A,B)
-\tkzLabelPoints[above left](I)
+\tkzLabelPoints[above=8pt](I)
 \tkzLabelPoints[below left](O)
 \tkzLabelPoints[below right](A)
 \tkzLabelPoints[above right](B)
@@ -544,10 +544,10 @@ Hình trụ có đường kính đáy $6\,\text{cm}$ và chiều cao $2\,\text{c
 \draw (C) arc[start angle=180,end angle=360,x radius=1.25,y radius=.28];
 \draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.28];
 \tkzDrawSegments(C,D A,B)
-\tkzDrawSegments[dashed](O,I O,A)
+\tkzDrawSegment[dashed](O,I)
 \node[right] at (1.25,1) {$2\,\text{cm}$};
-\tkzDrawSegment[dashed](C,O)
-\node[below] at (0,-.28) {$6\,\text{cm}$};
+\tkzDrawSegment[dashed](C,A)
+\node[fill=white,inner sep=1pt,font=\small] at (.62,0) {$6\,\text{cm}$};
 \end{tikzpicture}
 \dong{Thể tích bằng diện tích đáy nhân với chiều cao.}
 \dongsai{$V=\pi\cdot 6^2\cdot 2$.}{Dòng này dùng đường kính đáy thay cho bán kính.}
@@ -1396,10 +1396,10 @@ Một chiếc nón lá có dạng hình nón, đường kính đáy $40\,\text{c
 \draw (B) arc[start angle=180,end angle=360,x radius=1.25,y radius=.26];
 \draw[dashed] (A) arc[start angle=0,end angle=180,x radius=1.25,y radius=.26];
 \tkzDrawSegments(S,A S,B)
-\tkzDrawSegments[dashed](S,O O,A)
+\tkzDrawSegment[dashed](S,O)
 \node[left] at (0,1.22) {$15\,\text{cm}$};
-\tkzDrawSegment[dashed](B,O)
-\node[below] at (0,-.26) {$40\,\text{cm}$};
+\tkzDrawSegment[dashed](B,A)
+\node[fill=white,inner sep=1pt,font=\small] at (.62,0) {$40\,\text{cm}$};
 \end{tikzpicture}
 \shortans{500}
 \saithuong{300}{Công thức diện tích xung quanh dùng đường sinh.}
@@ -1808,7 +1808,7 @@ Một chụp đèn không có đáy có dạng hình nón, bán kính đáy ${{5
 \begin{exfb}
 \muc{3}
 \kn{k9-b31:1}
-Một hộp hình trụ và một phễu hình nón có cùng diện tích đáy và chiều cao. Hộp chứa được $30pi,	ext{cm}^3$. Điền số $k$ để dung tích phễu bằng $k\pi\,\text{cm}^3$.
+Một hộp hình trụ và một phễu hình nón có cùng diện tích đáy và chiều cao. Hộp chứa được $30\pi\,\text{cm}^3$. Điền số $k$ để dung tích phễu bằng $k\pi\,\text{cm}^3$.
 \begin{tikzpicture}
 \begin{scope}[xshift=-1.6cm,yscale=1.225]
 \tkzDefPoint(0,0){O}
