@@ -110,10 +110,11 @@ test('Thử thách: máy học sinh nhận top 10 tuần của mọi khối, kh�
   const ds = [['a6', '6', 55], ['a7', '7', 40], ['a8', '8', 10], ['a9', '9', 70], ['me', '8', 0]];
   for (const [id, khoi, nn] of ds) {
     await db.from('ltt_accounts').insert({ id, role: 'student', name: id, secret_hash: 'x', khoi });
-    const data = { name: id, khoi, xp: 0, lp: 0, tier: 0, season: S, matches: 0, wk: {}, st: {}, tt: nn ? { w: W, nn, nc: 0, pq: 0 } : undefined };
+    const data = { name: id, khoi, xp: 0, lp: 0, tier: 0, season: S, matches: 0, wk: {}, st: {}, tt: nn ? { w: id === 'a9' ? '2026-01-05' : W, nn: id === 'a9' ? 0 : nn, nc: 0, pq: 0, b: { nn } } : undefined };
     await db.from('ltt_players').upsert({ account_id: id, data, ...cotXepHang(data) });
   }
   const r = await danhSachHs(exec, { id: 'me', khoi: '8' }, { day: DAY });
-  const co = r.players.filter(p => p.tt && p.tt.nn > 0).map(p => p.id).sort();
-  assert.deepEqual(co, ['a6', 'a7', 'a8', 'a9']);
+  // Thầy chốt 12/12/2026: kỷ lục mọi thời gian (tt.b), kể cả em chơi từ tuần trước (a9)
+  const co = r.players.filter(p => p.tt && p.tt.b && p.tt.b.nn > 0).map(p => p.id + ':' + p.tt.b.nn).sort();
+  assert.deepEqual(co, ['a6:55', 'a7:40', 'a8:10', 'a9:70']);
 });

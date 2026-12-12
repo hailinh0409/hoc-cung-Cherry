@@ -387,16 +387,16 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_
 // nút 🏆 Top 10 và nút Bảng xếp hạng sau lượt chơi mở thẳng tab này. Còn một trò thì tab mang tên trò, nhiều trò thì có nút chọn trò.
 let ttXhG='nn';
 function ttBang(g){ttXhG=g;xepHang('tt')}
-function ttXh(){const H=ttHien();if(!H.some(([x])=>x===ttXhG))ttXhG=H[0][0];const g=ttXhG,w=ttTuan(),me=ACC.id,T=ttData();
-  const ds=PLAYERS.filter(p=>p.id!==me&&p.tt&&p.tt.w===w&&(+p.tt[g]||0)>0).map(p=>({p,v:+p.tt[g]}));
-  if(!ACC.teacher&&(T[g]||0)>0)ds.push({p:{id:me,name:ACC.name,nick:P.nick,avatar:P.avatar,eq:P.eq,khoi:ACC.khoi},v:T[g]});
+// Thầy chốt 12/12/2026: xếp theo KỶ LỤC MỌI THỜI GIAN (T.b, máy chủ gửi p.tt.b), không làm mới theo tuần, để các em nhìn kỷ lục mà phá.
+function ttXh(){const H=ttHien();if(!H.some(([x])=>x===ttXhG))ttXhG=H[0][0];const g=ttXhG,me=ACC.id,T=ttData(),kl=p=>p.tt&&p.tt.b&&+p.tt.b[g]||0;
+  const ds=PLAYERS.filter(p=>p.id!==me&&kl(p)>0).map(p=>({p,v:kl(p)}));
+  if(!ACC.teacher&&(T.b[g]||0)>0)ds.push({p:{id:me,name:ACC.name,nick:P.nick,avatar:P.avatar,eq:P.eq,khoi:ACC.khoi},v:T.b[g]});
   ds.sort((a,b)=>b.v-a.v);const top=ds.slice(0,10),toi=ds.findIndex(x=>x.p.id===me);
-  const con=Math.max(1,Math.round((Date.parse(addDays(w,7))-Date.parse(vnDay()))/864e5));
   $('#xhBody').innerHTML=`${H.length>1?`<div class="seg tttab">${H.map(([x,X])=>`<button type="button" data-tb="${x}" class="${x===g?'on':''}">${X.n}</button>`).join('')}</div>`:''}
-    <p class="xh-sub">Top 10 mọi khối, điểm cao nhất tuần. Làm mới sau ${con} ngày.</p>
+    <p class="xh-sub">Kỷ lục mọi thời gian, mọi khối. Ai phá được kỷ lục?</p>
     <div class="xh-ds">${top.length?top.map((x,i)=>`<button type="button" class="brow xhr${x.p.id===me?' me':''}${i<3?' top'+i:''}" data-p="${x.p.id}"><span class="bno">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatarOf(x.p,36)}<span class="bn"><b>${esc(x.p.id===me?'Em':x.p.nick||x.p.name||'?')}</b>${x.p.khoi?`<small>Lớp ${esc(String(x.p.khoi))}</small>`:''}</span><b class="blp">${x.v}</b></button>`).join('')
-      :'<div class="tempty">Tuần này chưa ai chơi. Em mở hàng nhé!</div>'}</div>
-    ${toi>=10?`<p class="xh-muc">Em đang hạng ${toi+1} với ${ds[toi].v} điểm.</p>`:''}
+      :'<div class="tempty">Chưa ai lập kỷ lục. Em mở hàng nhé!</div>'}</div>
+    ${toi>=10?`<p class="xh-muc">Kỷ lục của em: ${ds[toi].v} điểm.</p>`:''}
     <button type="button" class="btn big" id="ttChoiXh" style="margin-top:14px">Chơi ${esc(TT_TRO[g].n)}</button>`;
   xhTab('tt');show('xhang');
   $$('#xhBody [data-tb]').forEach(b=>b.onclick=()=>{sfx.tap();ttXhG=b.dataset.tb;ttXh()});
