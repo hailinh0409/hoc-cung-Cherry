@@ -1,3 +1,4 @@
+// KHÔNG CÒN DÙNG từ 12/12/2026: thầy bỏ khoá Thi đấu khi còn bài giao. Không file nào nhập; giữ lại để tham khảo, xoá được.
 // Khoá Thi đấu khi còn bài thầy giao chưa làm (thầy chốt 09/12/2026). Máy chủ tự xét, không tin máy học sinh:
 // dùng ở lib/thi-dau.js (vào trận đơn, Đấu 1–1, bài kiểm tra thăng hạng) và lib/phong.js (tạo/vào phòng Đấu 1–1).
 // Phòng thi đấu cả lớp (thầy mở) không khoá: thầy chủ động cho cả lớp cùng thi.

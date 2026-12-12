@@ -1,8 +1,8 @@
 # Tiến độ: Đấu 1–1 với bản ghi trận của bạn
 
-- Nhánh: `claude/project-thread-rnyrqn` · PR: (điền sau)
+- Nhánh: `claude/project-thread-rnyrqn` · PR: #238
 - Người đang làm: Claude · Cập nhật lần cuối: 12/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, gộp khi CI qua
 
 ## Bắt đầu từ đâu
 Máy chủ xong (lib/phong.js cuối file: `ghepBanGhi`, `chonBanGhi`, `kqBanGhi`, `lucGhi`; migration 0011), giao diện ở client/dau.js (`dauGhiDem`, `dauGhiNhan`). Thử: `node --test tests/ban-ghi.test.mjs`.
@@ -28,7 +28,9 @@ Số liệu 11/12: 90% phòng Đấu 1–1 bị huỷ vì không ai vào. Thầy
 - [x] tests/ban-ghi.test.mjs
 
 ## Việc tiếp theo
-- Chạy thử trên máy, ảnh trước/sau; gộp khi CI qua.
+- Đã chạy thử trên máy (wrangler dev, 390×844): phòng chờ đếm 20 giây, ghép bản ghi, trong trận "Đang làm câu x/n", kết quả có nhãn 📼 Bản ghi. Ảnh ở project files dau-ban-ghi/.
+- Đã gộp main (PR #236 bỏ khoá Thi đấu): ghepBanGhi không còn gọi chanThiDau.
+- Nên xem số liệu sau 1 tuần: tỉ lệ phòng huỷ, số trận bản ghi.
 
 ## File liên quan
 - `hoc-cung-cherry/lib/phong.js`
