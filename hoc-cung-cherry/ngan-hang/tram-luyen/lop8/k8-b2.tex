@@ -1,0 +1,768 @@
+% =====================================================================
+% Toán 8 · Chương I. Đa thức · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b2 · phan: dai-so
+% =====================================================================
+\chude{Đa thức}
+
+\begin{tram}{Thu gọn đa thức}
+\muctieu{Chỉ ra các hạng tử của đa thức nhiều biến và gộp các hạng tử đồng dạng.}
+\yccd{8.A1 · Nhận biết được đa thức nhiều biến và thu gọn được đa thức.}
+\kinang{k8-b2:1}
+
+\mannho{Số hạng tử}
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Đa thức $x^2-{{a}}y$ có bao nhiêu hạng tử?
+\shortans{2}
+\saithuong{1}{Dấu trừ đứng trước hạng tử thứ hai.}
+\loigiai{Hai hạng tử là $x^2$ và $-{{a}}y$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Kéo danh sách hạng tử của $xy-{{a}}x+5$ vào ô trống. \dien{$xy$, $-{{a}}x$, $5$}.
+\thenhieu{$xy$, ${{a}}x$, $5$}
+\loigiai{Khi liệt kê hạng tử, giữ dấu trừ ở trước ${{a}}x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Đa thức $x^2-{{a}}xy+y-1$ có bao nhiêu hạng tử?
+\shortans{4}
+\saithuong{3}{Số đứng riêng cũng là một hạng tử.}
+\loigiai{Bốn hạng tử là $x^2$, $-{{a}}xy$, $y$ và $-1$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Đa thức ${{a}}x^2+2xy-y^2+x-7$ có bao nhiêu hạng tử?
+\choice{\True $5$}{$4$ \sai{Tính cả hạng tử hằng.}}{$6$ \sai{Tích $2xy$ là một hạng tử, dù chứa hai biến.}}
+\loigiai{Năm hạng tử là ${{a}}x^2$, $2xy$, $-y^2$, $x$ và $-7$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Đa thức $x^2+xy-{{a}}y^2+3x-y+1$ có bao nhiêu hạng tử?
+\shortans{6}
+\saithuong{5}{Đếm cả hạng tử hằng và các hạng tử mang dấu trừ.}
+\loigiai{Sáu hạng tử là $x^2$, $xy$, $-{{a}}y^2$, $3x$, $-y$ và $1$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đa thức với số hạng tử của nó.
+\pair{$-3xy^2$}{$1$}
+\pair{$p^2-pq+q^2$}{$3$}
+\loigiai{Tích $-3xy^2$ chỉ có một hạng tử. Đa thức còn lại có ba hạng tử tách bởi dấu cộng hoặc dấu trừ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Đa thức $x^3+x^2y+xy^2-y^3+x-y+2$ có bao nhiêu hạng tử?
+\shortans{7}
+\saithuong{6}{Đếm cả hạng tử cuối không chứa biến.}
+\loigiai{Đa thức có bốn hạng tử bậc ba, hai hạng tử bậc một và một hạng tử hằng.}
+
+\end{exfb}
+
+\mannho{Gom nhóm đồng dạng}
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Kéo mỗi hạng tử vào nhóm có phần biến phù hợp.
+\nhom{Phần biến $x^2$}{${{a}}x^2$}{$-x^2$}
+\nhom{Phần biến $x$}{$5x$ \sai{Xét số mũ của biến $x$.}}
+\loigiai{Các hạng tử đồng dạng có cùng phần biến, dù hệ số khác nhau.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Hạng tử nào đồng dạng với $-{{a}}xy$?
+\choice{\True $3xy$}{$3x^2y$ \sai{So sánh số mũ của $x$ trong hai hạng tử.}}{$3x+y$ \sai{Biểu thức này gồm hai hạng tử riêng.}}
+\loigiai{Hạng tử $3xy$ có cùng phần biến $xy$ với hạng tử đã cho.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Kéo mỗi hạng tử vào nhóm có phần biến phù hợp.
+\nhom{Phần biến $x^2y$}{${{a}}x^2y$}{$-2yx^2$ \sai{Đổi thứ tự các thừa số không làm đổi phần biến.}}
+\nhom{Phần biến $xy^2$}{$xy^2$ \sai{Số mũ hai thuộc về biến $y$.}}
+\loigiai{Hai hạng tử đầu cùng có $x$ mũ hai và $y$ mũ một. Hạng tử còn lại có $y$ mũ hai.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Nối mỗi hạng tử với hạng tử đồng dạng.
+\pair{$-{{a}}mn^2$}{$n^2m$}
+\pair{$2m^2n$}{$-m^2n$}
+\pair{$-7$}{$5$}
+\loigiai{So sánh số mũ của từng biến. Hai hạng tử hằng khác $0$ cũng đồng dạng với nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Trong đa thức $p^3+{{a}}p^2q-5qp^2$, hạng tử đồng dạng với $-5qp^2$ là \dien{${{a}}p^2q$}.
+\thenhieu{$p^3$}
+\loigiai{Hai hạng tử có cùng phần biến $p^2q$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi hạng tử vào nhóm phù hợp.
+\nhom{Hạng tử hằng}{$-4$}{$8$}
+\nhom{Hạng tử chứa biến}{$-4u$ \sai{Hạng tử này có phần biến $u$.}}
+\loigiai{Hai hạng tử hằng không chứa biến nên đồng dạng với nhau.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn cặp hạng tử đồng dạng.
+\choice{\True ${{a}}st^2$ và $-t^2s$}{$s^2t$ và $st^2$ \sai{Cùng bậc vẫn có thể khác số mũ của từng biến.}}{$s^2$ và $t^2$ \sai{So sánh cả tên biến.}}
+\loigiai{Hai hạng tử đã chọn có cùng phần biến $st^2$.}
+
+\end{ex}
+
+\mannho{Thu gọn}
+\begin{exdien}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Thu gọn ${{a}}x+2y-x+y$. Kết quả là \dien{${{a-1}}x+3y$}.
+\thenhieu{${{a+1}}x+3y$}{${{a-1}}x+3y^2$}
+\loigiai{Gộp các hạng tử chứa $x$ và các hạng tử chứa $y$ riêng, giữ nguyên phần biến.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Thu gọn ${{a}}p^2q-p^2q+q$.
+\choice{\True ${{a-1}}p^2q+q$}{${{a+1}}p^2q+q$ \sai{Hệ số của hạng tử ở giữa là âm.}}{${{a-1}}p^4q^2+q$ \sai{Khi gộp, chỉ cộng các hệ số.}}
+\loigiai{Hai hạng tử đồng dạng có tổng hệ số ${{a}}-1={{a-1}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Thu gọn $2m-{{a}}n+4m+n$ rồi điền hệ số của $m$ và $n$.
+\oso{Hệ số của $m$}{6}
+\oso{Hệ số của $n$}{{{1-a}}}
+\loigiai{Cộng $2+4$ cho nhóm chứa $m$ và $-{{a}}+1$ cho nhóm chứa $n$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+Chọn đa thức thu gọn biểu thị diện tích cả tấm bìa trong hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(5,0){B}
+\tkzDefPoint(5,1.4){C}
+\tkzDefPoint(0,1.4){D}
+\tkzDefPoint(2,0){E}
+\tkzDefPoint(2,1.4){F}
+\tkzDefPoint(3,0){G}
+\tkzDefPoint(3,1.4){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(E,F G,H)
+\node at (1,.7) {$2xy$};
+\node at (2.5,.7) {$xy$};
+\node at (4,.7) {$y^2$};
+\end{tikzpicture}
+\choice{\True $3xy+y^2$}{$3x^2y^2+y^2$ \sai{Khi cộng các diện tích cùng phần biến, giữ nguyên phần biến.}}{$4xy$ \sai{So sánh phần biến của hạng tử chứa cả hai biến với hạng tử chỉ chứa $y$.}}
+\loigiai{Cộng diện tích ba phần và gộp $2xy+xy$ thành $3xy$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Thu gọn $u^2-{{a}}u+2u-u^2$. Kết quả là \dien{${{2-a}}u$}.
+\thenhieu{${{a-2}}u$}{${{-a-2}}u$}
+\loigiai{Hai hạng tử chứa $u^2$ triệt tiêu. Hệ số của $u$ là $-{{a}}+2={{2-a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Sau khi thu gọn $st-{{a}}+2st-5$, hạng tử hằng bằng bao nhiêu?
+\shortans{{{-a-5}}}
+\saithuong{{{5-a}}}{Giữ dấu âm của cả hai hạng tử hằng.}
+\loigiai{Hạng tử hằng sau khi thu gọn là $-{{a}}-5={{-a-5}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi đa thức với dạng thu gọn.
+\pair{$v^2-2v^2+3$}{$-v^2+3$}
+\pair{$3v^2+v-3v^2$}{$v$}
+\loigiai{Ở mỗi đa thức, gộp hai hạng tử chứa $v^2$ và giữ nguyên hạng tử còn lại.}
+
+\end{exmatch}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Chạm vào dòng sai khi thu gọn ${{a}}x-2x+y$.
+\dong{$({{a}}-2)x+y$}
+\dongsai{${{a+2}}x+y$}{Hạng tử $-2x$ có hệ số âm.}
+\loigiai{Hệ số của $x$ sau khi gộp là ${{a}}-2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+An viết $-{{a}}p-p=-{{a-1}}p$. Kéo hệ số đúng của $p$ vào ô trống. \dien{${{-a-1}}$}.
+\thenhieu{${{a+1}}$}{${{1-a}}$}
+\loigiai{Cộng hai hệ số $-{{a}}$ và $-1$ được ${{-a-1}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi thu gọn ${{a}}mn-mn+2m$.
+\dongsai{$({{a}}-1)m^2n^2+2m$}{Khi gộp các hạng tử đồng dạng, giữ nguyên phần biến.}
+\dong{${{a-1}}mn+2m$}
+\loigiai{Cộng hệ số của các hạng tử chứa $mn$ rồi giữ nguyên $mn$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Mai viết $-3u^2+u^2=-4u^2$. Chọn dạng thu gọn đúng của $-3u^2+u^2$.
+\choice{\True $-2u^2$}{$2u^2$ \sai{Hệ số âm có giá trị tuyệt đối lớn hơn hệ số dương.}}{$-2u^4$ \sai{Chỉ gộp các hệ số, giữ nguyên phần biến.}}
+\loigiai{Hệ số sau khi gộp là $-3+1=-2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 4, 5)
+Chạm vào dòng sai khi thu gọn ${{a}}v+1-{{a}}v$.
+\dong{$1+{{a}}v-{{a}}v$}
+\dongsai{$1+2\cdot{{a}}v$}{Hai hạng tử chứa $v$ có hệ số đối nhau.}
+\loigiai{Hai hạng tử chứa $v$ triệt tiêu, chỉ còn hạng tử hằng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nam viết $-{{a}}-5+q={{5-a}}+q$. Hạng tử hằng đúng bằng bao nhiêu?
+\shortans{{{-a-5}}}
+\saithuong{{{5-a}}}{Số $5$ trong biểu thức đứng sau dấu trừ.}
+\loigiai{Cộng hai hạng tử hằng được $-{{a}}-5={{-a-5}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi dòng sai với lỗi tương ứng.
+\pair{$3x^2-x^2=2x^4$}{Cộng số mũ}
+\pair{$4y-y=5y$}{Đổi dấu của hạng tử bị trừ}
+\loigiai{Giữ nguyên phần biến và cộng các hệ số đã lấy đúng dấu.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Tìm bậc của đa thức}
+\muctieu{Thu gọn đa thức và tìm bậc cao nhất trong các hạng tử còn lại.}
+\yccd{8.A1 · Xác định được bậc của đa thức nhiều biến.}
+\kinang{k8-b2:2}
+
+\mannho{Bậc từng hạng tử}
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3)
+Điền bậc của từng hạng tử trong đa thức $x^{ {{a}} }y+x$.
+\oso{$x^{ {{a}} }y$}{{{a+1}}}
+\oso{$x$}{1}
+\loigiai{Cộng các số mũ ở hạng tử đầu. Hạng tử sau có số mũ một.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Hạng tử hằng $-{{a}}$ có bậc \dien{$0$}.
+\thenhieu{${{a}}$}{$1$}
+\loigiai{Hạng tử hằng khác $0$ có bậc $0$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3)
+Nối mỗi hạng tử với bậc của nó.
+\pair{${{a}}p^2q^3$}{$5$}
+\pair{$-{{a}}pq^5$}{$6$}
+\loigiai{Bậc lần lượt là $2+3=5$ và $1+5=6$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+Điền bậc của đơn thức biểu thị cạnh đáy và của đơn thức biểu thị diện tích mảnh bìa trong hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(3.5,1.6){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=3pt] at (1.75,0) {$u^2$};
+\node[left=3pt] at (0,.8) {$v$};
+\end{tikzpicture}
+\oso{Cạnh đáy}{2}
+\oso{Diện tích}{3}
+\loigiai{Cạnh đáy $u^2$ có bậc $2$. Diện tích $u^2v$ có bậc $2+1=3$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 6)
+Hạng tử $m^{ {{a}} }n^2$ có bậc bao nhiêu?
+\shortans{{{a+2}}}
+\saithuong{{{a}}}{Cần cộng cả số mũ của $n$.}
+\loigiai{Bậc của hạng tử là ${{a}}+2={{a+2}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2, 3)
+Điền bậc của từng hạng tử trong đa thức $-{{a}}st^3+2s^2t^8$.
+\oso{$-{{a}}st^3$}{4}
+\oso{$2s^2t^8$}{10}
+\loigiai{Cộng số mũ của $s$ và $t$ ở từng hạng tử. Bậc lần lượt là $1+3=4$ và $2+8=10$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+Chọn bậc của hạng tử $-2w^5z^4$.
+\choice{\True $9$}{$5$ \sai{Cộng số mũ của cả hai biến.}}{$20$ \sai{Dùng phép cộng giữa các số mũ.}}
+\loigiai{Bậc của hạng tử là $5+4=9$.}
+
+\end{ex}
+
+\mannho{Thu gọn trước}
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Tìm bậc của đa thức $x^{ {{a}} }+2x-x^{ {{a}} }$.
+\choice{\True $1$}{${{a}}$ \sai{Hai hạng tử có số mũ lớn nhất triệt tiêu.}}{$2$ \sai{Hãy đọc số mũ của biến thay vì đọc hệ số.}}
+\loigiai{Thu gọn còn $2x$, có bậc $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Sau khi thu gọn, đa thức $p^{ {{a}} }+pq-p^{ {{a}} }$ có bậc \dien{$2$}.
+\thenhieu{${{a}}$}{$1$}
+\loigiai{Hai hạng tử chứa lũy thừa của $p$ triệt tiêu. Bậc của $pq$ là $1+1=2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Tìm bậc của đa thức $m^{ {{a}} }-m^{ {{a}} }+m^2n$.
+\choice{\True $3$}{${{a}}$ \sai{Gộp hai hạng tử đầu trước khi xét bậc.}}{$2$ \sai{Cộng cả số mũ của $n$.}}
+\loigiai{Thu gọn còn $m^2n$, có bậc $2+1=3$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Tìm bậc của đa thức $s^{ {{a}} }+s^2t^2-s^{ {{a}} }$.
+\shortans{4}
+\saithuong{{{a}}}{Hai hạng tử cùng chứa lũy thừa bậc cao nhất của $s$ triệt tiêu.}
+\loigiai{Thu gọn còn $s^2t^2$, có bậc $2+2=4$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Tìm bậc của đa thức $u^6+u^3v^2-u^6+v$.
+\choice{\True $5$}{$6$ \sai{Gộp hai hạng tử chứa $u^6$ trước.}}{$4$ \sai{Tính tổng số mũ trong cùng một hạng tử.}}
+\loigiai{Thu gọn còn $u^3v^2+v$. Bậc cao nhất trong hai hạng tử là $3+2=5$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Sau khi thu gọn, đa thức ${{a}}w^7+w^4z^2-{{a}}w^7$ có bậc \dien{$6$}.
+\thenhieu{$7$}{$4$}
+\loigiai{Thu gọn còn $w^4z^2$, có bậc $4+2=6$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 5)
+Tìm bậc của đa thức $r^{ {{a}} }s^3+rs-rs+2$.
+\shortans{{{a+3}}}
+\saithuong{{{a}}}{Cộng cả số mũ của $s$ trong hạng tử còn lại chứa biến.}
+\loigiai{Còn $r^{ {{a}} }s^3+2$. Hạng tử bậc cao nhất có bậc ${{a}}+3={{a+3}}$.}
+
+\end{exfb}
+
+\mannho{Đúng hay sai}
+\begin{exdien}
+\muc{2}
+Phát biểu “Đa thức $5$ có bậc $0$” là \dien{đúng}.
+\thenhieu{sai}
+\loigiai{Đa thức là một số khác $0$ thì có bậc $0$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nối mỗi phát biểu về ${{a}}u^2v+u$ với nhận xét đúng hoặc sai.
+\pair{Bậc của đa thức là $3$.}{Đúng}
+\pair{Bậc của đa thức là $4$.}{Sai}
+\loigiai{Hạng tử $u^2v$ có bậc ba. Bậc của đa thức là bậc lớn nhất, không phải tổng bậc các hạng tử.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Chọn phát biểu đúng về đa thức $x^3-{{a}}x^3$.
+\choice{\True Đa thức có bậc $3$.}{Đa thức có bậc $0$. \sai{Hai hệ số cộng lại khác không.}}{Đa thức có bậc $6$. \sai{Khi gộp hạng tử đồng dạng, số mũ của biến giữ nguyên.}}
+\loigiai{Thu gọn được ${{1-a}}x^3$. Hạng tử này có hệ số khác không.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Phát biểu “Đa thức ${{a}}y^2-{{a}}y^2+1$ có bậc $2$” là \dien{sai}.
+\thenhieu{đúng}
+\loigiai{Hai hạng tử chứa $y^2$ triệt tiêu. Còn đa thức hằng $1$, có bậc $0$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai trong lời giải tìm bậc của $p^4q+q^2$.
+\dong{Bậc của hai hạng tử lần lượt là $5$ và $2$.}
+\dongsai{Bậc của đa thức là $7$.}{Lấy bậc lớn nhất của một hạng tử.}
+\loigiai{Bậc của đa thức là $5$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chọn phát biểu sai về đa thức $s^4+{{a}}st^3$.
+\choice{\True Bậc của đa thức là $8$.}{Hai hạng tử có cùng bậc. \sai{Mỗi hạng tử đều có tổng số mũ bằng bốn.}}{Đa thức đã thu gọn. \sai{Hai hạng tử có phần biến khác nhau.}}
+\loigiai{Hai hạng tử đều có bậc $4$, nên đa thức có bậc $4$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Sửa phát biểu “Đa thức ${{a}}m^3n^3+m^2$ có bậc $3$”. Điền bậc đúng. \dien{$6$}.
+\thenhieu{$3$}{$8$}
+\loigiai{Hạng tử đầu có bậc $3+3=6$, lớn hơn bậc của hạng tử còn lại.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tính giá trị của đa thức}
+\muctieu{Thay giá trị của từng biến vào đa thức rồi tính.}
+\yccd{8.A1 · Tính được giá trị của đa thức khi biết giá trị của các biến.}
+\kinang{k8-b2:3}
+
+\mannho{Thay x bằng 1, −1 hoặc 0}
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3)
+Tính giá trị của $x^2-{{a}}x+1$ tại $x=-1$.
+\shortans{{{a+2}}}
+\saithuong{{{2-a}}}{Tích của hai số âm là số dương.}
+\loigiai{Thay $x=-1$ được $(-1)^2-{{a}}\cdot(-1)+1={{a+2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Tại $x=0$, giá trị của $3x^2-x+{{a}}$ là \dien{${{a}}$}.
+\thenhieu{$0$}{${{a+3}}$}
+\loigiai{Các hạng tử chứa $x$ bằng $0$. Hạng tử hằng giữ nguyên.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Tính giá trị của ${{a}}x^2+4$ tại $x=1$.
+\shortans{{{a+4}}}
+\saithuong{{{a+2}}}{Bình phương của một bằng một. Nhớ cộng hạng tử hằng.}
+\loigiai{Thay $x=1$ được ${{a}}\cdot 1^2+4={{a+4}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi giá trị của $x$ với giá trị tương ứng của đa thức $x^2+6x+2$.
+\pair{$x=1$}{$9$}
+\pair{$x=-1$}{$-3$}
+\loigiai{Khi $x=1$, tính $1+6+2$. Khi $x=-1$, tính $1-6+2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Chọn giá trị của $-{{a}}x^2+x$ tại $x=-1$.
+\choice{\True ${{-a-1}}$}{${{a-1}}$ \sai{Dấu âm của hệ số đứng ngoài bình phương.}}{${{1-a}}$ \sai{Hạng tử $x$ nhận giá trị âm.}}
+\loigiai{$(-1)^2=1$ nên giá trị bằng $-{{a}}-1={{-a-1}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tấm bìa trong hình có diện tích $x^2+x$ cm². Khi $x=3$, diện tích bằng bao nhiêu centimét vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(3.4,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below=3pt] at (1.7,0) {$x+1$ cm};
+\node[left=3pt] at (0,.85) {$x$ cm};
+\end{tikzpicture}
+\shortans{12}
+\saithuong{9}{Nhớ cộng cả hạng tử bậc nhất.}
+\loigiai{Thay $x=3$ vào biểu thức diện tích, ta được $3^2+3=12$ cm².}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7, 8)
+Tính giá trị của ${{a}}x^3-1$ tại $x=-1$.
+\shortans{{{-a-1}}}
+\saithuong{{{a-1}}}{Lũy thừa bậc lẻ của một số âm vẫn là số âm.}
+\loigiai{$(-1)^3=-1$ nên giá trị bằng $-{{a}}-1={{-a-1}}$.}
+
+\end{exfb}
+
+\mannho{Thay hai biến}
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Tính giá trị của $xy+y$ tại $x={{a}}$, $y=-1$.
+\shortans{{{-a-1}}}
+\saithuong{{{a-1}}}{Trong tích $xy$, hai thừa số trái dấu.}
+\loigiai{Thay hai giá trị được ${{a}}\cdot(-1)+(-1)={{-a-1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3)
+Tại $x=2$, $y=0$, đa thức $xy+y^2+{{a}}$ có giá trị \dien{${{a}}$}.
+\thenhieu{$0$}{${{a+2}}$}
+\loigiai{Vì $y=0$, hai hạng tử chứa $y$ đều bằng $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Tính giá trị của $2xy+{{a}}y^2+4$ tại $x=0$, $y=-1$.
+\shortans{{{a+4}}}
+\saithuong{{{4-a}}}{Bình phương của số âm là số dương.}
+\loigiai{Tích $2xy$ bằng $0$, còn $y^2=1$. Kết quả là ${{a}}+4={{a+4}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp giá trị của $x$ và $y$ với giá trị tương ứng của $xy+x$.
+\pair{$x=1$, $y=-1$}{$0$}
+\pair{$x=1$, $y=0$}{$1$}
+\loigiai{Hai phép tính lần lượt là $1\cdot(-1)+1=0$ và $1\cdot0+1=1$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4)
+Tại $x=-2$, $y={{a}}$, đa thức $xy+x+2$ có giá trị \dien{${{-2*a}}$}.
+\thenhieu{${{2*a}}$}{${{-2*a+4}}$}
+\loigiai{$x+2=0$ nên giá trị còn lại là $(-2)\cdot{{a}}={{-2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Tính giá trị của $xy+7$ tại $x={{a}}$, $y=1$.
+\shortans{{{a+7}}}
+\saithuong{7}{Khi $y=1$, tích $xy$ bằng $x$.}
+\loigiai{Giá trị của đa thức là ${{a}}\cdot1+7={{a+7}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Tính giá trị của ${{a}}x^2-y$ tại $x=-1$, $y=4$.
+\shortans{{{a-4}}}
+\saithuong{{{-a-4}}}{Bình phương $-1$ trước khi nhân với hệ số.}
+\loigiai{Thay hai giá trị được ${{a}}\cdot(-1)^2-4={{a-4}}$.}
+
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3)
+Chạm vào dòng sai khi tính giá trị của $-x^2$ tại $x=-{{a}}$.
+\dong{$-(-{{a}})^2$}
+\dongsai{$(-1)\cdot(-{{a*a}})={{a*a}}$}{Bình phương của số âm là số dương.}
+\loigiai{Tính bình phương trước rồi lấy số đối, được ${{-a*a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 4)
+Mai viết $x^2-y=-{{a*a}}-1$ tại $x=-{{a}}$, $y=1$. Điền giá trị đúng. \dien{${{a*a-1}}$}.
+\thenhieu{${{-a*a-1}}$}{${{a*a+1}}$}
+\loigiai{Thay $x$ trong ngoặc rồi tính $(-{{a}})^2-1={{a*a-1}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi tính giá trị của $xy-y$ tại $x=-{{a}}$, $y=2$.
+\dong{$(-{{a}})\cdot2-2$}
+\dongsai{${{2*a}}-2={{2*a-2}}$}{Tích của hai số trái dấu là số âm.}
+\loigiai{Giá trị của đa thức là $-{{2*a}}-2={{-2*a-2}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phép thay sai với lỗi tương ứng.
+\pair{Thay $x=-1$ vào $x^2$ được $-1$.}{Quên bình phương cả số âm}
+\pair{Thay $y=-2$ vào $5-y$ được $5-2$.}{Bỏ mất dấu âm của giá trị thay vào}
+\loigiai{Viết $(-1)^2$ ở phép thay thứ nhất và $5-(-2)$ ở phép thay thứ hai.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi tính giá trị của $u^2+v$ tại $u=1$, $v={{a}}$.
+\dongsai{$1^2+1$}{Giữ đúng giá trị đã cho của từng biến.}
+\dong{$1+{{a}}={{a+1}}$}
+\loigiai{Thay $u=1$ vào $u^2$ và $v={{a}}$ vào $v$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Nam tính $x-2y$ tại $x=0$, $y=-{{a}}$ ra $-{{2*a}}$. Tìm giá trị đúng.
+\shortans{{{2*a}}}
+\saithuong{{{-2*a}}}{Nhân hai số âm trong hạng tử chứa $y$.}
+\loigiai{Thay hai giá trị được $0-2\cdot(-{{a}})={{2*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Lan tính $-p^3$ tại $p=-2$ ra $-8$. Chọn giá trị đúng.
+\choice{\True $8$}{$-8$ \sai{Sau khi tính lập phương, còn dấu trừ ở ngoài.}}{$4$ \sai{Dùng số mũ ba khi tính lũy thừa.}}
+\loigiai{Ta có $(-2)^3=-8$, nên số đối của kết quả là $8$.}
+
+\end{ex}
+
+\mannho{Thu gọn rồi tính}
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Tính giá trị của $xy-xy+{{a}}x$ tại $x=2$, $y=1$.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Sau khi gộp, hạng tử còn lại vẫn chứa biến $x$.}
+\loigiai{Hai hạng tử chứa $xy$ triệt tiêu, còn ${{a}}x$. Tại $x=2$, giá trị là ${{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2, 3)
+Thu gọn $x^2-{{a}}x-x^2$ rồi điền giá trị tại $x=2$. \dien{${{-2*a}}$}.
+\thenhieu{${{2*a}}$}{${{-a}}$}
+\loigiai{Hai hạng tử chứa $x^2$ triệt tiêu, còn $-{{a}}x$. Thay $x=2$ được ${{-2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Tính giá trị của ${{a}}y^2-{{a}}y^2-y+{{a+1}}$ tại $y=2$.
+\shortans{{{a-1}}}
+\saithuong{{{a+3}}}{Hạng tử chứa $y$ mang dấu trừ.}
+\loigiai{Thu gọn còn $-y+{{a+1}}$. Thay $y=2$ được $-2+{{a+1}}={{a-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Tính giá trị của ${{a}}m^2+m-{{a}}m^2-{{a+1}}$ tại $m=2$.
+\shortans{{{1-a}}}
+\saithuong{2}{Sau khi hai hạng tử bậc hai triệt tiêu, nhớ tính cả hạng tử hằng.}
+\loigiai{Thu gọn còn $m-{{a+1}}$. Thay $m=2$ được $2-{{a+1}}={{1-a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+\kn{k8-b2:1}
+Trong $rs+{{a}}r^2s-5sr^2$, hạng tử đồng dạng với $-5sr^2$ là \dien{${{a}}r^2s$}.
+\thenhieu{$rs$}
+\loigiai{Hai hạng tử này cùng có phần biến $r^2s$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2, 3)
+\kn{k8-b2:3}
+Mỗi chậu có $x$ cây con. Vườn ươm có $3$ chậu như vậy và ${{a}}$ cây con trồng riêng. Tính giá trị của $3x+{{a}}$ khi mỗi chậu có $2$ cây con.
+\shortans{{{6+a}}}
+\saithuong{6}{Tính cả số cây con trồng riêng.}
+\loigiai{Thay $x=2$ được $3\cdot2+{{a}}={{6+a}}$ cây con.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3)
+\kn{k8-b2:2}
+Nối mỗi hạng tử với bậc của nó.
+\pair{$-{{a}}p^3q$}{$4$}
+\pair{$p^2q$}{$3$}
+\loigiai{Tổng số mũ của hai biến lần lượt là $3+1=4$ và $2+1=3$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 4, 5)
+\kn{k8-b2:1}
+Thu gọn ${{a}}uv-2uv+v^2$ rồi tìm hệ số của $uv$.
+\shortans{{{a-2}}}
+\saithuong{{{a+2}}}{Giữ dấu âm của hệ số ở hạng tử $-2uv$.}
+\loigiai{Hệ số của $uv$ là ${{a}}-2={{a-2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b2:3}
+Chạm vào dòng sai khi tính giá trị của $a^2-b$ tại $a=-2$, $b=-1$.
+\dong{$(-2)^2-(-1)$}
+\dongsai{$4-1=3$}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{Giá trị của đa thức là $4+1=5$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5, 6, 7)
+\kn{k8-b2:2}
+Tìm bậc của đa thức $s^{ {{a}} }+s^2t^2-s^{ {{a}} }+t$.
+\choice{\True $4$}{${{a}}$ \sai{Các hạng tử bậc cao nhất ban đầu triệt tiêu.}}{$2$ \sai{Tính cả số mũ của hai biến trong cùng một hạng tử.}}
+\loigiai{Thu gọn còn $s^2t^2+t$. Hạng tử bậc cao nhất có bậc $2+2=4$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b2:1}
+Hai luống rau có diện tích $2xy+x^2$ m² và $3xy$ m². Điền đa thức thu gọn biểu thị tổng diện tích. \dien{$5xy+x^2$}.
+\thenhieu{$5x^2y^2+x^2$}{$6xy$}
+\loigiai{Gộp hai hạng tử chứa $xy$ và giữ nguyên hạng tử $x^2$.}
+\end{exdien}
+
+\end{tram}
