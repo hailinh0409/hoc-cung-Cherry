@@ -30,11 +30,13 @@ export function theOf(d) {
   };
 }
 // Thử thách 60 giây (client/thu-thach.js, 10/12/2026): điểm cao nhất tuần của 3 trò, cho bảng xếp hạng top 10 tuần
-export const TT_TRO = ['nn', 'nc', 'pq'], TT_TOP = 10;
+export const TT_TRO = ['nn', 'nc', 'pq', 'iq'], TT_TOP = 10;
+// Trần điểm mỗi trò: 200 (Đố IQ theo thang 100 ± 15, tối đa 145)
+export const ttTran = () => 200;
 export function ttOf(t) {
   if (!t || typeof t !== 'object' || typeof t.w !== 'string') return null;
   const o = { w: t.w.slice(0, 10) };
-  for (const g of TT_TRO) o[g] = Math.max(0, Math.min(200, Math.floor(Number(t[g]) || 0)));
+  for (const g of TT_TRO) o[g] = Math.max(0, Math.min(ttTran(g), Math.floor(Number(t[g]) || 0)));
   return o;
 }
 // Các cột chép từ data (ghi cùng lúc lưu tiến độ)
@@ -98,7 +100,7 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
   const out = new Map();
   for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY, ...ttTop.flat()]) if (!out.has(r.id)) out.set(r.id, the(r));
   // Kỷ lục Thử thách gắn vào thẻ: p.tt.b = { nn, nc, pq } (client/thu-thach.js ttXh)
-  ttTop.forEach((rows, i) => { for (const r of rows) { const p = out.get(r.id), t = p.tt || {}; p.tt = { ...t, b: { ...(t.b || {}), [TT_TRO[i]]: Math.min(200, Math.floor(+r.kl || 0)) } }; } });
+  ttTop.forEach((rows, i) => { for (const r of rows) { const p = out.get(r.id), t = p.tt || {}; p.tt = { ...t, b: { ...(t.b || {}), [TT_TRO[i]]: Math.min(ttTran(TT_TRO[i]), Math.floor(+r.kl || 0)) } }; } });
   // Người theo dõi em: thẻ gọn + đúng một khoá follow (em) để biết "Theo dõi lại", "mới"
   for (const r of fw) { const p = out.get(r.id) || the(r); p.follow = { ...(p.follow || {}), [me]: r.luc || '' }; out.set(r.id, p); }
   // Người em theo dõi: hồ sơ công khai đầy đủ (Bảng tin cần thành tích, bài đã qua, đồ mới…)

@@ -16,9 +16,11 @@ const TT_GIAY=60,TT_PHAT=3,TT_XP=3; // TT_XP: XP (bảng Chăm chỉ tuần) m�
 const TT_TRO={
   nn:{n:'Nối nhanh',c:'#3aa8e0',d:'#2584b8',moc:8,ico:'⇄',m:'Chạm hai thẻ bằng nhau'},
   nc:{n:'Nhẩm chớp',c:'#ff7a59',d:'#e85a3a',moc:10,ico:'7×8',m:'Tính nhẩm, chọn đáp án đúng',an:1},
-  pq:{n:'Phán quyết',c:'#8d7bff',d:'#6a57e0',moc:12,ico:'Đ/S',m:'Đúng hay sai?',an:1}};
+  pq:{n:'Phán quyết',c:'#8d7bff',d:'#6a57e0',moc:12,ico:'Đ/S',m:'Đúng hay sai?',an:1},
+  // Đố IQ (thầy yêu cầu 12/12/2026, client/do-iq.js): 10 câu, điểm theo số câu đúng và thời gian, thang 100 ± 15; gv:1 = bản đầu chỉ giáo viên thấy
+  iq:{n:'Đố IQ',c:'#2fd18b',d:'#1fa56b',moc:100,ico:'IQ',m:'Tìm quy luật',gv:1}};
 // Thầy chốt 12/12/2026: TẠM ẩn Nhẩm chớp và Phán quyết (an:1), chỉ giữ Nối nhanh. Mã còn nguyên: bỏ an:1 là trò hiện lại.
-const ttHien=()=>Object.entries(TT_TRO).filter(([,X])=>!X.an);
+const ttHien=()=>Object.entries(TT_TRO).filter(([,X])=>!X.an&&(!X.gv||ACC&&ACC.teacher));
 const TT_BOLT=s=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z" fill="#ff7a59" stroke="#b8285c" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 let TT=null; // lượt đang chơi
 
@@ -242,7 +244,7 @@ function ttPhan(k){return ttMoi(()=>ttMau(TT_PHAN,k))}
 function ttDai(){if(!ttMo())return;const B=$('#rankedBody');if(!B)return;const T=ttData();
   const neo=B.querySelector('#rPlay,#rPromo')||B.querySelector('.rlock');if(!neo)return;
   const d=document.createElement('div');d.className='ttdai';
-  d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách 60 giây</b><small>Phá kỷ lục của chính em</small></span>
+  d.innerHTML=`<div class="tthd"><span class="ttbo">${TT_BOLT(34)}</span><span><b>Thử thách</b><small>Phá kỷ lục của chính em</small></span>
     <button type="button" class="tttop" id="ttTop" aria-label="Bảng xếp hạng Thử thách">🏆<small>Top 10</small></button></div>
     <div class="ttgs${ttHien().length<2?' mot':''}">${ttHien().map(([g,X])=>`<button type="button" class="ttg" data-tt="${g}" style="--c:${X.c}"><i>${X.ico}</i><b>${X.n}</b><em>${T.b[g]?'Kỷ lục '+T.b[g]:'Chưa chơi'}</em></button>`).join('')}</div>`;
   neo.after(d);
@@ -255,10 +257,10 @@ function ttMan(){let s=$('#thuthach');if(!s){s=document.createElement('section')
 function ttVe(){if(TT&&TT.dong)TT.dong();TT=null;ranked()}
 function ttDau(g){const X=TT_TRO[g];return `<div class="ttbar"><button type="button" class="ttlui" id="ttLui" aria-label="Quay lại">‹</button><b>${X.n}</b>
   <span class="ttdiem"><small>Điểm</small><b id="ttDiem">0</b></span></div>
-  <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${TT_GIAY}</span></div>`}
+  <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${g==='iq'?'':TT_GIAY}</span></div>`}
 function ttVao(g){const X=TT_TRO[g],T=ttData(),el=ttMan();show('thuthach');
   el.innerHTML=ttDau(g)+`<div class="ttsan"><div class="ttbatdau" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><b>${X.n}</b><p>${X.m}</p>
-    <p class="ttluat">60 giây · sai trừ ${TT_PHAT} giây · Kỷ lục: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
+    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng và nhanh thì điểm cao`:`60 giây · sai trừ ${TT_PHAT} giây`} · Kỷ lục: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
   $('#ttLui').onclick=()=>{sfx.tap();ttVe()};$('#ttGo').onclick=()=>{sfx.tap();ttDem(g)}}
 function ttDem(g){const s=$('#thuthach .ttsan');let n=3;const b=()=>{if(!$('#thuthach.on'))return;if(n===0)return ttChoi(g);s.innerHTML=`<div class="ttdem">${n}</div>`;sfx.tiep();n--;setTimeout(b,650)};b()}
 function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(k);
@@ -269,6 +271,7 @@ function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(
   st.dung=el=>{st.diem++;st.chuoi++;sfx.dung();$('#ttDiem').textContent=st.diem;if(el){el.classList.remove('ttno');void el.offsetWidth;el.classList.add('ttok')}
     if(st.chuoi>0&&st.chuoi%5===0)ttBay(`Chuỗi ${st.chuoi}!`)};
   st.loi=el=>{st.nsai++;st.chuoi=0;st.het-=TT_PHAT*1000;sfx.sai();ttBay(`−${TT_PHAT} giây`,1);if(el){el.classList.remove('ttno');void el.offsetWidth;el.classList.add('ttno')}};
+  if(g==='iq')return iqChoi(st); // Đố IQ: 10 câu, không đếm ngược 60 giây (client/do-iq.js)
   ({nn:ttNoi,nc:ttNhamChop,pq:ttPhanQuyet})[g](st);tick()}
 function ttBay(t,xau){const s=$('#thuthach .ttsan');if(!s)return;const d=document.createElement('div');d.className='ttbay'+(xau?' xau':'');d.textContent=t;s.appendChild(d);setTimeout(()=>d.remove(),900)}
 
@@ -373,9 +376,9 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_
   let q=0;const moc=st.diem>=X.moc&&T.dm[g]!==d,ky=cu>0&&st.diem>cu&&T.dk[g]!==d;
   if(moc){q+=1;T.dm[g]=d}if(ky){q+=2;T.dk[g]=d}
   if(st.diem>cu)T.b[g]=st.diem;if(st.diem>(T[g]||0))T[g]=st.diem;
-  ttGapLuu();const nhan=q?addCV(q,1):0,xp=ACC.teacher?0:TT_XP*st.diem;if(xp)addXP(xp);try{qev('tt')}catch(e){}save();syncMine();
+  ttGapLuu();const nhan=q?addCV(q,1):0,xp=ACC.teacher?0:g==='iq'?6*st.dungSo:TT_XP*st.diem;if(xp)addXP(xp);try{qev('tt')}catch(e){}save();syncMine();
   if(st.diem>cu&&cu>0){sfx.thuong();confetti(120,.35)}else sfx.luot();
-  $('#thuthach .ttgio').style.visibility='hidden';$('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>${X.n}</small><b class="ttso">${st.diem}</b>
+  $('#thuthach .ttgio').style.visibility='hidden';$('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>${X.n}</small><b class="ttso">${st.diem}</b>${g==='iq'?`<p class="iqdung">Đúng ${st.dungSo}/${IQ_CAU} câu</p>`:''}
     ${xp?`<p class="ttcc">+${xp} XP</p>`:''}<p>${st.diem>cu&&cu>0?'🎉 Kỷ lục mới!':st.diem===0?'Chưa có câu đúng, thử lại nhé!':cu===0?'Kỷ lục đầu tiên của em!':`Kỷ lục: ${cu}`}</p>
     ${q?`<p class="ttq">+${nhan||q} ${cvIco(22)}${ACC.teacher?' <small>(học sinh nhận; tài khoản thầy không nhận quả)</small>':''}</p>`:st.diem<X.moc?`<p class="ttgoi">Đạt ${X.moc} điểm để nhận quả hôm nay</p>`:''}
     <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;

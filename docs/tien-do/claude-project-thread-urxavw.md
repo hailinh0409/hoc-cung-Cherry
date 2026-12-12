@@ -4,7 +4,11 @@ Thầy yêu cầu 12/12/2026: trò đố kiểu IQ (hình khác loại, hình ti
 Nguyên tắc thầy chốt 12/12: kiến thức không vượt chương trình (lớp 9 dùng kiến thức lớp 6–9, lớp 7 dùng 6–7); chấm điểm theo cả số câu đúng và thời gian; kỷ lục của em + top 10 mọi thời gian như Nối nhanh.
 Bản chơi thử (ngoài app): https://claude.ai/artifact/N9yjw2STgVphiAtSt62Ls8
 
-- [ ] client/do-iq.js: bộ sinh câu 6 dạng, mỗi mẫu gắn [khối, chương], lượt 10 câu
-- [ ] client/thu-thach.js: thêm trò `iq` (chỉ giáo viên thấy trong bản đầu), luật điểm: đúng +100, nhanh thêm đến +50
-- [ ] lib/xep-hang.js: nhận kỷ lục `iq` (trần 1500) cho top 10
-- [ ] tests/do-iq.test.mjs; dựng lại public/moi.js; chụp ảnh điện thoại
+Thầy chốt thêm 12/12: điểm hiện theo thang tham chiếu IQ (100 ± 15, chặn 55–145) nhưng chỉ gọi là "Điểm", không nói là điểm IQ.
+
+- [x] client/do-iq.js (+ do-iq.css): bộ sinh câu 6 dạng, mỗi mẫu gắn [khối, chương], lượt 10 câu, độ khó cùng một đường cho mọi em
+- [x] client/thu-thach.js: thêm trò `iq` (gv:1, chỉ giáo viên thấy), điểm thô = đúng 100 + nhanh đến 50, đổi sang thang 100 ± 15 (IQ_CHUAN)
+- [x] lib/xep-hang.js: thêm `iq` vào TT_TRO cho top 10 mọi thời gian
+- [x] tests/do-iq.test.mjs; dựng lại public/moi.js; chụp ảnh điện thoại (project files tro-logic/anh/)
+- [ ] Thầy chơi thử trên app, chốt mở cho học sinh (bỏ gv:1)
+- [ ] Đủ dữ liệu thì tính lại μ, σ theo khối từ P.tt.iqr
