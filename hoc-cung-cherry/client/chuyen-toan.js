@@ -2,6 +2,7 @@
    Đề thi: danh sách đề Chuyên Toán (phan='on-tap'), chia nhóm Thi vào 10 chuyên / Học sinh giỏi theo tên đề (có "HSG" hoặc "học sinh giỏi").
    Chuyên đề (thầy chốt 12/12): danh sách chuyên đề có mã (CT_CD); bấm một chuyên đề ra các đề nhỏ NN1, NN2… (4–5 câu trích từ đề thi thật,
    đã lọc trùng), đánh số theo thứ tự thời gian, đề xong có dấu ✓. Đề nhỏ là chủ đề phan='chuyen-de', tên đúng bằng mã + số (vd "NN3").
+   Số 0 (vd "NN0") là thẻ Phương pháp của chuyên đề: khối \begin{lythuyet} (\quytac, \congthuc, \luuy, \vidu…), đóng sẵn, bấm mới mở.
    Bấm một hàng là mở đề: mục lục ý, chat từng ý với Cherry (tlDe, client/app.js). Kho làm đầy dần.
    Gói trong public/moi.js (scripts/gv-nguon.mjs moiNguon); onTap() (client/app.js) gọi ctTrang khi curK là Chuyên Toán. */
 let CT_TAB='de',CT_MO=''; // CT_MO: mã chuyên đề đang mở ('' = danh sách chuyên đề)
@@ -14,7 +15,7 @@ const ctSoY=t=>t.levels.flatMap(l=>l.qs).reduce((s,q)=>s+Math.max(1,(String(q.gu
 const ctXong=t=>{const o=(P.otl||{})[t.id];return o&&o.y?Object.keys(o.y).length:0};
 function ctTrang(){
   try{const v=localStorage.getItem('ltt-ct');if(v==='de'||v==='cd')CT_TAB=v}catch(e){}
-  const B=$('#ontapBody'),gv=GV(),ds=deXep(gradeTopics(CHUYEN_TOAN)),de=ds.filter(t=>t.phan!=='chuyen-de'),cd=ds.filter(t=>t.phan==='chuyen-de');
+  const B=$('#ontapBody'),gv=GV(),ds=deXep(gradeTopics(CHUYEN_TOAN)),de=ds.filter(t=>t.phan!=='chuyen-de'),cd0=ds.filter(t=>t.phan==='chuyen-de'),cd=cd0.filter(t=>(ctMa(t)||[0,1])[1]>0);
   const tab=(de,cd)=>`<div class="phead" style="--c:#4679c1;--d:#325d9b"><b>Chuyên Toán</b></div><div class="tc-tabs ct-tabs">${tab1('de','Đề thi',de)}${tab1('cd','Chuyên đề',cd)}</div>`;
   const dem=L=>L.length?`${L.filter(deDone).length}/${L.length}`:'';
   const tab1=(k,n,L)=>`<button type="button" class="tc-tab${k===CT_TAB?' on':''}" data-ct="${k}" aria-pressed="${k===CT_TAB}"><span><b>${n}</b><small>${dem(L)}</small></span></button>`;
@@ -26,7 +27,7 @@ function ctTrang(){
   const rong=s=>`<div class="tc-bai cho"><div class="tc-bt"><b>${s}</b></div></div>`;
   let body;
   if(CT_TAB==='cd'){const nhoCua=m=>cd.filter(t=>(ctMa(t)||[])[0]===m).sort((a,b)=>ctMa(a)[1]-ctMa(b)[1]),M=CT_CD.find(x=>x[0]===CT_MO);
-    if(M)return ctChuyenDe(B,M,nhoCua(M[0]),tab(de,cd));CT_MO='';
+    if(M)return ctChuyenDe(B,M,nhoCua(M[0]),tab(de,cd),cd0.find(t=>t.title.trim()===M[0]+'0'));CT_MO='';
     const L=CT_CD.map(([m,n])=>[m,n,nhoCua(m)]).filter(x=>gv||x[2].length);
     body=L.length?L.map(([m,n,ds],i)=>`<div class="tc-bai${ds.length&&ds.every(deDone)?' xong':ds.some(t=>deDone(t)||ctXong(t))?'':' chua'}" data-cm="${m}" role="button" tabindex="0"><span class="tc-so ct-ma">${m}</span>`+
       `<div class="tc-bt"><b>${n}</b></div><span class="ct-y">${ds.filter(deDone).length}/${ds.length}<small>đề</small></span></div>`).join(''):rong('Chuyên đề đang được bổ sung dần.')}
@@ -35,23 +36,29 @@ function ctTrang(){
   if(gv&&CT_TAB==='de')body+=`<button type="button" class="tc-bai dan" id="ctNew"><div class="tc-bt"><b>+ Thêm đề</b></div></button>`;
   B.innerHTML=`<div class="ct">${tab(de,cd)}${body}</div>`;
   ctTabs(B);
-  ctBam(B,'[data-ctd]',b=>{const t=ds.find(x=>x.id===b.dataset.ctd);if(t){sfx.tap();ctMo(t)}});
+  ctBam(B,'[data-ctd]',b=>{const t=ds.find(x=>x.id===b.dataset.ctd);if(t){sfx.tap();ctMoDe(t)}});
   ctBam(B,'[data-cm]',b=>{sfx.tap();CT_MO=b.dataset.cm;ctTrang();B.scrollTop=0});
   const n=$('#ctNew');if(n)n.onclick=()=>{sfx.tap();bankNewDe(CHUYEN_TOAN,d=>{closeOvl();sfx.ok();BANKON=false;curT=d;qedit(d)})}}
 const ctBam=(B,sel,f)=>B.querySelectorAll(sel).forEach(b=>{b.onclick=()=>f(b);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(b)}}});
 function ctTabs(B){B.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{if(b.dataset.ct===CT_TAB&&!CT_MO)return;sfx.tap();CT_TAB=b.dataset.ct;CT_MO='';try{localStorage.setItem('ltt-ct',CT_TAB)}catch(e){}ctTrang()})}
 // Một chuyên đề: các đề nhỏ dạng ô tròn (deTile như Ôn tập), xong có ✓. Thầy: nút thêm đề nhỏ kế tiếp (mã + số tiếp theo).
-function ctChuyenDe(B,[m,n],L,dau){const gv=GV(),so=L.reduce((x,t)=>Math.max(x,ctMa(t)[1]),0)+1;
+function ctChuyenDe(B,[m,n],L,dau,t0){const gv=GV(),so=L.reduce((x,t)=>Math.max(x,ctMa(t)[1]),0)+1,ly=t0&&t0.theory||[];
   B.innerHTML=`<div class="ct">${dau}<div class="ct-cd"><button type="button" class="ct-lui" data-lui aria-label="Quay lại">‹</button><span class="tc-so ct-ma">${m}</span><b>${n}</b></div>`+
+    (ly.length?`<details class="ct-pp"><summary><span>📘 Phương pháp</span><small>${ly.filter(x=>x.k!=='vidu'&&x.k!=='hinhbuoc').length} kĩ thuật</small></summary><div class="ct-ppb">${theoryHTML(ly)}${gv?`<button type="button" class="btn sm alt" id="ctPpSua">✎ Sửa phương pháp ${m}0${t0.status!=='giao'?' (nháp)':''}</button>`:''}</div></details>`:
+      gv?`<button type="button" class="tc-bai dan ct-ppm" id="ctPpMoi"><div class="tc-bt"><b>+ ${t0?`Soạn phương pháp ${m}0`:`Thêm phương pháp ${m}0`}</b></div></button>`:'')+
     (L.length?`<div class="dluoi">${L.map((t,i)=>deTile(t,t.title.trim(),i)).join('')}</div>`:`<div class="tc-bai cho"><div class="tc-bt"><b>Chưa có đề nào.</b></div></div>`)+
     (gv?`<button type="button" class="tc-bai dan" id="ctNew"><div class="tc-bt"><b>+ Thêm đề ${m}${so}</b></div></button>`:'')+`</div>`;
-  ctTabs(B);B.querySelector('[data-lui]').onclick=()=>{sfx.tap();CT_MO='';ctTrang()};
-  B.querySelectorAll('[data-de]').forEach(b=>b.onclick=()=>{const t=L.find(x=>x.id===b.dataset.de);if(t){sfx.tap();ctMo(t)}});
+  ctTabs(B);B.querySelector('[data-lui]').onclick=()=>{sfx.tap();CT_MO='';ctTrang()};typeset(B);
+  const ps=$('#ctPpSua');if(ps)ps.onclick=()=>{sfx.tap();editTheory(t0)};
+  const pm=$('#ctPpMoi');if(pm)pm.onclick=async()=>{sfx.tap();if(t0)return editTheory(t0);pm.disabled=true;const title=m+'0';
+    try{const r=await DB.collection('topics').doc().set({title,khoi:CHUYEN_TOAN,phan:'chuyen-de',text:`\\chude{${title}}\n\n\\begin{lythuyet}\n\\quytac{Tên kĩ thuật}{Cách làm, một hai dòng.}\n\\end{lythuyet}\n`});const d=r&&TOPICS.find(t=>t.id===r.id);sfx.ok();
+      if(d)editTheory(d);else ctTrang()}catch(e){pm.disabled=false;msgBox('Chưa tạo được',esc(e&&e.message||'Lỗi kết nối'))}};
+  B.querySelectorAll('[data-de]').forEach(b=>b.onclick=()=>{const t=L.find(x=>x.id===b.dataset.de);if(t){sfx.tap();ctMoDe(t)}});
   const nw=$('#ctNew');if(nw)nw.onclick=async()=>{sfx.tap();nw.disabled=true;const title=m+so;
     try{const r=await DB.collection('topics').doc().set({title,khoi:CHUYEN_TOAN,phan:'chuyen-de',text:`\\chude{${title}}\n\n\\man{1}{Đề}\n${QT.extl}\n`});const d=r&&TOPICS.find(t=>t.id===r.id);sfx.ok();
       if(d){BANKON=false;curT=d;qedit(d)}else ctTrang()}catch(e){nw.disabled=false;msgBox('Chưa tạo được',esc(e&&e.message||'Lỗi kết nối'))}}}
 // Học sinh: bấm là vào thẳng mục lục ý (học sinh chuyên tự giác, bớt một bước). Thầy: bảng Mở / Sửa / Cài đặt.
-function ctMo(t){const c=ctMa(t),M=c&&CT_CD.find(x=>x[0]===c[0]),lab=t.phan==='chuyen-de'?(M?M[1]:'Chuyên đề'):'Đề';
+function ctMoDe(t){const c=ctMa(t),M=c&&CT_CD.find(x=>x[0]===c[0]),lab=t.phan==='chuyen-de'?(M?M[1]:'Chuyên đề'):'Đề';
   if(!GV())return tlDe(t,lab);
   overlay(`<h2>${esc(t.title)}</h2><p>${ctSoY(t)} ý · ${({giao:'Đang giao cho học sinh',an:'Đang ẩn'})[t.status]||'Nháp, học sinh chưa thấy'}</p>`+
     `<button class="btn" id="dGo">Mở</button><button class="btn alt" id="dEd">Sửa đề</button><button class="btn alt" id="dSet">Cài đặt đề</button><button class="btn alt" id="dNo">Để sau</button>`);

@@ -12,7 +12,8 @@ function specialExamError(text, publishing = false) {
   const questions = levels.flatMap(level => level.qs);
   if (questions.some(question => question.type !== 'extl')) return 'Khu Chuyên Toán chỉ nhận câu tự luận.';
   if (errors.length) return 'Đề Chuyên Toán có lỗi LaTeX. Thầy kiểm tra lại nội dung.';
-  if (publishing && !questions.length) return 'Cần ít nhất một câu tự luận trước khi duyệt.';
+  // Thẻ Phương pháp của chuyên đề (đề mã 0, vd NN0; client/chuyen-toan.js) chỉ có khối lythuyet, không có câu
+  if (publishing && !questions.length && !/\\begin\{lythuyet\}/.test(text)) return 'Cần ít nhất một câu tự luận trước khi duyệt.';
   return '';
 }
 // Công thức lệch ($ thiếu/thừa, ngoặc {} không cân) làm học sinh thấy nguyên mã LaTeX (10/12/2026).

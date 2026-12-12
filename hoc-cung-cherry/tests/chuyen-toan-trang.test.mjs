@@ -35,3 +35,18 @@ test('đề nhỏ chuyên đề: tên là mã + số (NN3, BĐT1), tên khác kh
   assert.deepEqual(m({ title: ' BĐT12 ' }), ['BĐT', 12]);
   assert.equal(m({ title: 'Phương trình nghiệm nguyên' }), null);
 });
+
+test('tên cấp ngoài cùng của chuyen-toan.js không trùng tên trong app (moi.js eval chung phạm vi: trùng là đè hàm của app)', async () => {
+  const { topNames } = await import('../scripts/gv-nguon.mjs');
+  const mine = topNames(src);
+  const dir = new URL('../client/', import.meta.url);
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js') && f !== 'chuyen-toan.js')) {
+    const other = new Set(topNames(fs.readFileSync(new URL(f, dir), 'utf8')));
+    assert.deepEqual(mine.filter(n => other.has(n)), [], f);
+  }
+});
+
+test('thẻ Phương pháp (NN0, chỉ khối lythuyet) duyệt được cho học sinh', () => {
+  const r = fs.readFileSync(new URL('../app/api/admin/topic/route.js', import.meta.url), 'utf8');
+  assert.match(r, /publishing && !questions\.length && !\/\\\\begin\\\{lythuyet\\\}\/\.test\(text\)/);
+});
