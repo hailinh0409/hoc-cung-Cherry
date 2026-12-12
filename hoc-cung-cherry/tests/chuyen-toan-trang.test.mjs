@@ -28,3 +28,10 @@ test('máy chủ: khu Chuyên Toán nhận Chuyên đề, khu khác không; Chuy
   assert.match(app, /const isDe=t=>t\.phan==='on-tap'\|\|t\.phan==='chuyen-de'/);
   assert.match(app, /if\(curK===CHUYEN_TOAN\)\{if\(!canOpenSpecial\(\)\)return grades\(\);show\('ontap'\);return window\.ctTrang/);
 });
+
+test('đề nhỏ chuyên đề: tên là mã + số (NN3, BĐT1), tên khác không tính', () => {
+  const m = new Function(src + '\nreturn ctMa;')();
+  assert.deepEqual(m({ title: 'NN3' }), ['NN', 3]);
+  assert.deepEqual(m({ title: ' BĐT12 ' }), ['BĐT', 12]);
+  assert.equal(m({ title: 'Phương trình nghiệm nguyên' }), null);
+});
