@@ -1,0 +1,1029 @@
+% =====================================================================
+% Toán 8 · Chương III. Tứ giác · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b13 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình chữ nhật}
+
+\begin{tram}{Dùng tính chất hình chữ nhật}
+\muctieu{Dùng tính chất hai đường chéo bằng nhau và cắt nhau tại trung điểm để tính độ dài, số đo góc.}
+\yccd{8.H3 · Giải thích và vận dụng được tính chất của hình chữ nhật.}
+\kinang{k8-b13:1}
+
+\mannho{Đường chéo bằng nhau}
+\begin{exfb}
+\muc{1}
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$ và $AC=8$ xentimét. Tính $OB$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDefPoint(2,1){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{8}{$OB$ chỉ là một nửa của $BD$.}
+\loigiai{$BD=AC=8$ xentimét và $O$ là trung điểm của $BD$, nên $OB=4$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,7)
+Hình chữ nhật $MNPQ$ có $NQ={{a}}$ xentimét. Điền độ dài $MP$ theo xentimét. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.7,0){N}
+\tkzDefPoint(3.7,1.8){P}
+\tkzDefPoint(0,1.8){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{a/2}}$}
+\loigiai{$MP$ và $NQ$ là hai đường chéo nên bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(9,10)
+Hai đường chéo của hình chữ nhật $ABCD$ cắt nhau tại $O$. Biết $OC={{a}}$ xentimét, chọn độ dài $OD$.
+\choice{\True ${{a}}$ xentimét}{${{2*a}}$ xentimét \sai{Nhân đôi sẽ cho độ dài cả đường chéo.}}
+\loigiai{$OC$ và $OD$ lần lượt là một nửa của hai đường chéo bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Hai đường chéo của hình chữ nhật $ABCD$ cắt nhau tại $O$. Nối mỗi giả thiết với độ dài $OA$ tương ứng.
+\pair{$AC=4$ xentimét}{$OA=2$ xentimét}
+\pair{$BD=6$ xentimét}{$OA=3$ xentimét}
+\loigiai{$OA$ bằng một nửa mỗi đường chéo.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(11,12)
+Hai đường chéo của hình chữ nhật $EFGH$ cắt nhau tại $I$. Biết $IE={{a}}$ xentimét, tính $IH$ theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$IH$ chỉ là một nửa của đường chéo $FH$.}
+\loigiai{$IE=\dfrac{EG}{2}=\dfrac{FH}{2}=IH$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(13,14)
+Hai đường chéo của hình chữ nhật $ABCD$ cắt nhau tại $O$ và $BD={{2*a}}$ xentimét. Chạm vào dòng sai.
+\dong{$AC=BD$.}
+\dong{$O$ là trung điểm của $AC$.}
+\dongsai{$AO={{2*a}}$ xentimét.}{$AO$ chỉ bằng một nửa đường chéo $AC$.}
+\loigiai{$AO=\dfrac{AC}{2}={{a}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9)
+Hai đường chéo của hình chữ nhật $MNPQ$ cắt nhau tại $O$. Biết $ON={{a}}$ xentimét, tính $MP$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(4,0){N}
+\tkzDefPoint(4,1.7){P}
+\tkzDefPoint(0,1.7){Q}
+\tkzDefPoint(2,0.85){O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Từ nửa đường chéo, hãy nhân đôi để tìm đường chéo.}
+\loigiai{$MP=NQ=2\cdot ON={{2*a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Tính đường chéo bằng định lí Pythagore}
+\begin{exfb}
+\muc{2}
+Hình chữ nhật $ABCD$ có $AB=8$ xentimét và $BC=6$ xentimét. Tính $AC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(3.6,2.7){C}
+\tkzDefPoint(0,2.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\node[below=3pt] at (1.8,0) {$8$};
+\node[right=3pt] at (3.6,1.35) {$6$};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{14}{Cần cộng bình phương hai cạnh góc vuông rồi tìm độ dài đường chéo.}
+\loigiai{$AC^2=8^2+6^2=100$, nên $AC=10$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1,3)
+Hình chữ nhật $MNPQ$ có $MN={{4*a}}$ và $NP={{3*a}}$ xentimét. Điền độ dài $MP$ theo xentimét. \dien{${{5*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(3.6,2.7){P}
+\tkzDefPoint(0,2.7){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegment(M,P)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{7*a}}$}
+\loigiai{$MP^2={{4*a}}^2+{{3*a}}^2={{25*a*a}}$, nên $MP={{5*a}}$ xentimét.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,7)
+Hình chữ nhật $ABCD$ có $AB=8$ và $BC={{a}}$ xentimét. Chọn biểu thức tính $AC^2$.
+\choice{\True $8^2+{{a}}^2$}{$(8+{{a}})^2$ \sai{Cần bình phương từng cạnh trước khi cộng.}}{$8^2-{{a}}^2$ \sai{Khi tính bình phương cạnh huyền, hãy cộng bình phương hai cạnh góc vuông.}}
+\loigiai{$AC$ là cạnh huyền của tam giác $ABC$ vuông tại $B$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Một khung ảnh hình chữ nhật rộng $5$ xentimét, dài $12$ xentimét. Tính độ dài đường chéo theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.2,0){B}
+\tkzDefPoint(4.2,1.75){C}
+\tkzDefPoint(0,1.75){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\node[below=3pt] at (2.1,0) {$12$};
+\node[right=3pt] at (4.2,0.875) {$5$};
+\end{tikzpicture}
+\shortans{13}
+\saithuong{17}{Độ dài đường chéo được tính theo định lí Pythagore.}
+\loigiai{$12^2+5^2=169=13^2$, nên đường chéo dài $13$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1,2)
+Hình chữ nhật $ABCD$ có $AB={{15*a}}$, $BC={{8*a}}$ xentimét. Chạm vào dòng sai khi tính $AC$.
+\dong{Tam giác $ABC$ vuông tại $B$.}
+\dong{$AC$ là cạnh huyền.}
+\dongsai{$AC^2={{15*a}}^2-{{8*a}}^2$.}{Tính bình phương cạnh huyền bằng phép cộng.}
+\loigiai{$AC^2={{15*a}}^2+{{8*a}}^2={{289*a*a}}$, nên $AC={{17*a}}$ xentimét.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,4)
+Nối mỗi cặp độ dài hai cạnh kề của một hình chữ nhật với bình phương độ dài đường chéo.
+\pair{${{a}}$ và $5$}{${{a*a+25}}$}
+\pair{$6$ và ${{a}}$}{${{36+a*a}}$}
+\loigiai{Cộng bình phương hai cạnh kề để tìm bình phương độ dài đường chéo.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Mặt một tấm bảng hình chữ nhật dài $16$ xentimét, rộng $12$ xentimét. Tính độ dài đường chéo theo xentimét.
+\shortans{20}
+\saithuong{28}{Tổng độ dài hai cạnh kề là độ dài đường gấp khúc qua một góc.}
+\loigiai{$16^2+12^2=400=20^2$, nên đường chéo dài $20$ xentimét.}
+\end{exfb}
+
+\mannho{Góc tạo bởi đường chéo}
+\begin{exfb}
+\muc{2}
+Hai đường chéo hình chữ nhật $ABCD$ cắt nhau tại $O$. Biết $\widehat{OAB}=30^\circ$, tính $\widehat{OBA}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,2.19){C}
+\tkzDefPoint(0,2.19){D}
+\tkzDefPoint(1.9,1.095){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{30}
+\saithuong{60}{Hai góc cần xét ở đáy của tam giác cân $AOB$.}
+\loigiai{$OA=OB$ nên $\widehat{OBA}=\widehat{OAB}=30^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(24,25)
+Hình chữ nhật $ABCD$ có $\widehat{CAB}={{a}}^\circ$. Điền số đo góc $\widehat{DAC}$. \dien{${{90-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.85){C}
+\tkzDefPoint(0,1.85){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}
+\loigiai{Đường chéo $AC$ chia góc vuông $DAB$ thành hai góc có tổng bằng $90^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(32,34)
+Hai đường chéo hình chữ nhật $MNPQ$ cắt nhau tại $O$. Biết $\widehat{ONM}={{a}}^\circ$, chọn số đo góc $\widehat{OMN}$.
+\choice{\True ${{a}}^\circ$}{${{90-a}}^\circ$ \sai{$OM=ON$, nên hãy xét hai góc ở đáy $MN$.}}
+\loigiai{$\widehat{OMN}=\widehat{ONM}={{a}}^\circ$ vì tam giác $OMN$ cân tại $O$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Trong hình chữ nhật $ABCD$, nối mỗi số đo góc $\widehat{BAC}$ với số đo góc $\widehat{CAD}$ tương ứng.
+\pair{$20^\circ$}{$70^\circ$}
+\pair{$40^\circ$}{$50^\circ$}
+\loigiai{Hai góc $\widehat{BAC}$ và $\widehat{CAD}$ có tổng bằng $90^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(35,36)
+Hình chữ nhật $ABCD$ có $\widehat{ACB}={{a}}^\circ$. Tính $\widehat{DCA}$ theo độ.
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc được chia bởi $CA$ có tổng bằng một góc vuông.}
+\loigiai{$\widehat{DCA}=90^\circ-\widehat{ACB}={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(26,27)
+Hình chữ nhật $ABCD$ có hai đường chéo cắt nhau tại $O$ và $\widehat{OAB}={{a}}^\circ$. Chạm vào dòng sai.
+\dong{$OA$ và $OB$ bằng nhau.}
+\dong{$\widehat{OAB}$ và $\widehat{OBA}$ là hai góc ở đáy của tam giác cân $AOB$.}
+\dongsai{$\widehat{OBA}={{90-a}}^\circ$.}{Hai góc ở đáy của tam giác cân bằng nhau.}
+\loigiai{$\widehat{OBA}=\widehat{OAB}={{a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Hai đường chéo của hình chữ nhật $ABCD$ cắt nhau tại $O$. Biết $\widehat{OAB}=\widehat{OBA}=31^\circ$, tính $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,2.28){C}
+\tkzDefPoint(0,2.28){D}
+\tkzDefPoint(1.9,1.14){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{118}
+\saithuong{62}{$62^\circ$ là tổng hai góc ở đáy.}
+\loigiai{$\widehat{AOB}=180^\circ-2\cdot31^\circ=118^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhận biết hình chữ nhật}
+\muctieu{Nhận biết hình chữ nhật từ hình bình hành có một góc vuông hoặc hai đường chéo bằng nhau.}
+\yccd{8.H3 · Giải thích và vận dụng được các dấu hiệu nhận biết hình chữ nhật.}
+\kinang{k8-b13:2}
+
+\mannho{Có là hình chữ nhật không}
+\begin{expl}
+\muc{1}
+Kéo mỗi hình vào nhóm phù hợp.
+\nhom{Là hình chữ nhật}{Hình bình hành có một góc vuông \sai{Một góc vuông của hình bình hành đủ để suy ra ba góc còn lại đều vuông.}}
+\nhom{Không là hình chữ nhật}{Hình bình hành có một góc tù \sai{Hình chữ nhật có bốn góc vuông.}}{Hình bình hành có hai đường chéo dài $6$ và $8$ xentimét \sai{Hai đường chéo của hình chữ nhật bằng nhau.}}
+\loigiai{Hình bình hành có một góc vuông là hình chữ nhật. Góc tù hoặc hai đường chéo không bằng nhau loại trừ hình chữ nhật.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,7)
+Hình bình hành $ABCD$ có $AC=BD={{a}}$ xentimét. Có thể kết luận gì?
+\choice{\True $ABCD$ là hình chữ nhật.}{Chưa đủ dữ kiện để kết luận. \sai{Hãy xét dấu hiệu về hai đường chéo của hình bình hành.}}
+\loigiai{Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.}
+\end{ex}
+
+\begin{exld}
+\muc{1}
+%@ a = chon(8,10)
+Xếp các phát biểu sau về hình bình hành vào nhóm phù hợp.
+\luon{Hình bình hành có hai đường chéo cùng dài ${{a}}$ xentimét là hình chữ nhật.}
+\cokhi{Hình bình hành có đường chéo dài ${{a}}$ xentimét là hình chữ nhật.}
+\khong{Hình bình hành có hai đường chéo dài ${{a}}$ và ${{a+2}}$ xentimét là hình chữ nhật.}
+\loigiai{Hai đường chéo bằng nhau đủ để nhận biết hình chữ nhật trong các hình bình hành. Biết độ dài một đường chéo thì chưa xác định được hình chữ nhật. Hai đường chéo khác nhau thì loại được hình chữ nhật.}
+\end{exld}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(80,85)
+Hình bình hành $MNPQ$ có $\widehat{M}={{a}}^\circ$. Điền kết luận. \dien{$MNPQ$ không là hình chữ nhật.}
+\thenhieu{$MNPQ$ là hình chữ nhật.}
+\loigiai{Góc ở đỉnh $M$ có số đo khác $90^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tứ giác $ABCD$ có $\widehat A=\widehat B=\widehat C=90^\circ$. Kết luận nào đúng?
+\choice{\True $ABCD$ có bốn góc vuông.}{$ABCD$ có đúng ba góc vuông. \sai{Hãy dùng tổng số đo bốn góc của một tứ giác.}}
+\loigiai{Góc $D$ bằng $360^\circ-3\cdot90^\circ=90^\circ$, nên $ABCD$ là hình chữ nhật.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(6,9)
+Kéo mỗi tứ giác vào nhóm phù hợp.
+\nhom{Đủ dữ kiện để kết luận là hình chữ nhật}{Hai đường chéo cùng có trung điểm $O$ và cùng dài ${{a}}$ xentimét \sai{Trung điểm chung cho biết đây là hình bình hành.}}{Có ba góc vuông \sai{Góc còn lại cũng bằng một góc vuông.}}
+\nhom{Chưa đủ dữ kiện}{Hai đường chéo cùng dài ${{a+2}}$ xentimét \sai{Cần xét thêm hai đường chéo có cùng trung điểm hay không.}}
+\loigiai{Đường chéo bằng nhau và có cùng trung điểm là dữ kiện đủ. Ba góc vuông cũng là dữ kiện đủ.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Hình bình hành $ABCD$ có $AB=BC$. Điền nhận xét về khả năng $ABCD$ là hình chữ nhật. \dien{Có thể là hình chữ nhật.}
+\thenhieu{Chắc chắn là hình chữ nhật.}{Không thể là hình chữ nhật.}
+\loigiai{Hình vuông thỏa mãn dữ kiện, nhưng một hình thoi có góc nhọn cũng thỏa mãn.}
+\end{exdien}
+
+\mannho{Dữ kiện ↔ dấu hiệu}
+\begin{exmatch}
+\muc{2}
+Nối mỗi dữ kiện của hình bình hành $ABCD$ với dấu hiệu nhận biết hình chữ nhật.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\pair{$AC=BD$}{Hai đường chéo bằng nhau}
+\pair{$AB\perp BC$}{Có một góc vuông}
+\loigiai{Hai đường chéo là $AC$, $BD$. Hai cạnh $AB$, $BC$ vuông góc tạo góc vuông tại $B$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6,7)
+Hình bình hành $DEFG$ có $DF={{a}}$ xentimét. Điền độ dài $EG$ để hình bình hành này là hình chữ nhật. \dien{${{a}}$ xentimét}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{$DF$ và $EG$ phải bằng nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(8,10)
+Tứ giác $MNPQ$ có hai đường chéo cắt nhau tại $O$. Nối mỗi dữ kiện với kết luận tương ứng.
+\pair{$MP=NQ={{a}}$ xentimét}{Hai đường chéo bằng nhau}
+\pair{$OM=OP={{a-3}}$, $ON=OQ={{a-2}}$ xentimét}{Hai đường chéo có chung trung điểm $O$}
+\loigiai{Với $O$ là giao điểm hai đường chéo, mỗi cặp đoạn bằng nhau ở hai phía của $O$ cho một quan hệ trung điểm.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Tứ giác $ABCD$ là hình bình hành. Điều kiện nào bảo đảm đó là hình chữ nhật?
+\choice{\True $AC=BD$.}{$AB=CD$. \sai{Hai cạnh đối bằng nhau là tính chất của mọi hình bình hành.}}{$AB=BC$. \sai{Hai cạnh kề bằng nhau vẫn có thể tạo thành góc nhọn.}}
+\loigiai{Trong hình bình hành, hai đường chéo bằng nhau là dấu hiệu nhận biết hình chữ nhật.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(11,12)
+Hình bình hành $MNPQ$ có $NQ={{a}}$ xentimét. Tính độ dài $MP$ theo xentimét để $MNPQ$ là hình chữ nhật.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{So sánh cả hai đường chéo, không dùng quan hệ gấp đôi.}
+\loigiai{$MP=NQ={{a}}$ xentimét thì hình bình hành $MNPQ$ là hình chữ nhật.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(13,14)
+Hình bình hành $ABCD$ có $AC=BD={{a}}$ xentimét. Dấu hiệu dùng để kết luận $ABCD$ là hình chữ nhật là \dien{Hai đường chéo của hình bình hành bằng nhau}.
+\thenhieu{Hai đường chéo của hình bình hành cắt nhau tại trung điểm mỗi đường}{Hai cạnh đối của hình bình hành bằng nhau}
+\loigiai{$AC$ và $BD$ là hai đường chéo bằng nhau của hình bình hành $ABCD$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi quan hệ vuông góc trong hình bình hành $ABCD$ với góc vuông suy ra trực tiếp.
+\pair{$AB\perp AD$}{$\widehat{BAD}$}
+\pair{$BC\perp CD$}{$\widehat{BCD}$}
+\loigiai{Hai cạnh vuông góc tạo góc vuông tại đỉnh chung. Mỗi góc vuông đều đủ để nhận biết hình chữ nhật.}
+\end{exmatch}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Hình thang cân $ABCD$ có hai đáy $AB$ và $CD$ khác nhau. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(3.35,1.7){C}
+\tkzDefPoint(0.65,1.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\dong{$AC$ và $BD$ là hai đường chéo của hình thang cân.}
+\dong{$AC=BD$.}
+\dongsai{$ABCD$ là hình chữ nhật vì có hai đường chéo bằng nhau.}{Dấu hiệu này cần giả thiết tứ giác là hình bình hành.}
+\loigiai{Hình thang cân này có hai đường chéo bằng nhau nhưng không là hình chữ nhật.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(7,8)
+Hình bình hành $ABCD$ có $AB=CD={{a}}$ xentimét. Chạm vào dòng sai.
+\dong{$AB$ và $CD$ là hai cạnh đối.}
+\dongsai{$AB=CD$ đủ để kết luận $ABCD$ là hình chữ nhật.}{Hai cạnh đối bằng nhau trong mọi hình bình hành.}
+\loigiai{Có thể kiểm tra thêm góc vuông hoặc sự bằng nhau của hai đường chéo.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(9,11)
+Bạn An thấy tứ giác $MNPQ$ có $MP=NQ={{a}}$ xentimét và kết luận đó là hình chữ nhật. Điền điều kiện còn thiếu theo dấu hiệu đường chéo. \dien{$MNPQ$ là hình bình hành.}
+\thenhieu{$MNPQ$ là hình thang cân.}
+\loigiai{Dấu hiệu hai đường chéo bằng nhau được áp dụng cho hình bình hành.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4.35,1.7){C}
+\tkzDefPoint(0.75,1.7){D}
+\tkzDefPoint(2.175,0.85){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=5pt](O){$O$}
+\end{tikzpicture}
+\dong{$OA=OC$.}
+\dong{$OB=OD$.}
+\dongsai{$OA=OB$ vì $O$ là trung điểm của hai đường chéo.}{Trung điểm cho hai nửa bằng nhau trên cùng một đường chéo.}
+\loigiai{Hai đường chéo bằng nhau mới kéo theo $OA=OB$. Hình bình hành bất kì chưa chắc có tính chất đó.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(12,14)
+Hình bình hành $ABCD$ có $AC={{a}}$ và $BD={{a+1}}$ xentimét. Chọn lỗi trong kết luận “Hai đường chéo gần bằng nhau nên đây là hình chữ nhật”.
+\choice{\True Dấu hiệu đòi hỏi hai đường chéo bằng nhau.}{Dấu hiệu chỉ dùng độ dài hai cạnh kề. \sai{Dấu hiệu đang xét liên quan đến hai đường nối các đỉnh đối diện.}}
+\loigiai{$AC$ và $BD$ khác nhau nên hình bình hành này không là hình chữ nhật.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(68,72)
+Hình bình hành $MNPQ$ có $\widehat M={{a}}^\circ$. Chạm vào dòng sai.
+\dong{Hai góc tại $M$ và $N$ kề cạnh $MN$.}
+\dong{$\widehat M+\widehat N=180^\circ$.}
+\dongsai{$MNPQ$ là hình chữ nhật vì hai góc kề có tổng bằng $180^\circ$.}{Mọi hình bình hành đều có hai góc kề một cạnh bù nhau.}
+\loigiai{$\widehat M$ khác $90^\circ$, nên $MNPQ$ không là hình chữ nhật.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi lỗi suy luận với điều cần kiểm tra để dùng đúng dấu hiệu về đường chéo.
+\pair{Tứ giác có hai đường chéo bằng nhau nên là hình chữ nhật.}{Kiểm tra hai đường chéo có cùng trung điểm.}
+\pair{Hình bình hành có hai đường chéo cắt nhau nên là hình chữ nhật.}{Kiểm tra hai đường chéo có bằng nhau.}
+\loigiai{Cần đồng thời có hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Dùng trung tuyến của tam giác vuông}
+\muctieu{Dùng quan hệ giữa trung tuyến và cạnh huyền để tính độ dài hoặc nhận biết tam giác vuông.}
+\yccd{8.H3 · Vận dụng được tính chất trung tuyến ứng với cạnh huyền của tam giác vuông và nhận biết được tam giác vuông từ quan hệ độ dài.}
+\kinang{k8-b13:3}
+
+\mannho{Trung tuyến bằng nửa cạnh huyền}
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có $BC=10$ xentimét và $M$ là trung điểm của $BC$. Tính $AM$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDefPoint(1.6,1.1){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,M)
+\tkzMarkRightAngle[size=.23](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](M){$M$}
+\node[above right=3pt] at (2.336,0.594) {$10$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Trung tuyến ứng với cạnh huyền chỉ bằng một nửa cạnh huyền.}
+\loigiai{$AM=\dfrac{BC}{2}=5$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4)
+Tam giác $DEF$ vuông tại $D$, có $EF={{2*a}}$ xentimét và trung tuyến $DN$. Điền độ dài $DN$ theo xentimét. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(3.5,0){E}
+\tkzDefPoint(0,1.9){F}
+\tkzDefPoint(1.75,0.95){N}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(D,N)
+\tkzMarkRightAngle[size=.23](E,D,F)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[above left](F){$F$}
+\tkzLabelPoint[above right](N){$N$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{$DN$ bằng một nửa cạnh huyền $EF$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7)
+Tam giác $PQR$ vuông tại $P$, có $QR={{2*a}}$ xentimét và $I$ là trung điểm của $QR$. Chọn độ dài $PI$.
+\choice{\True ${{a}}$ xentimét}{${{2*a}}$ xentimét \sai{So sánh trung tuyến với nửa cạnh huyền.}}
+\loigiai{$PI=\dfrac{QR}{2}={{a}}$ xentimét.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có trung tuyến $AM$. Nối mỗi độ dài cạnh huyền với độ dài $AM$ tương ứng.
+\pair{$BC=4$ xentimét}{$AM=2$ xentimét}
+\pair{$BC=9$ xentimét}{$AM=4{,}5$ xentimét}
+\loigiai{Chia độ dài cạnh huyền cho $2$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9)
+Tam giác $ABC$ vuông tại $A$, có $BC={{2*a}}$ xentimét và $M$ là trung điểm của $BC$. Tính $AM$ theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Số đã cho là độ dài cả cạnh huyền.}
+\loigiai{$AM=\dfrac{BC}{2}={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10,11)
+Tam giác $ABC$ vuông tại $A$, có cạnh huyền $BC={{2*a}}$ xentimét và trung tuyến $AM$. Chạm vào dòng sai.
+\dong{$M$ là trung điểm của $BC$.}
+\dong{$MB={{a}}$ xentimét.}
+\dongsai{$AM$ gấp đôi $MB$.}{$AM$ và $MB$ đều bằng nửa cạnh huyền.}
+\loigiai{$AM=MB={{a}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có $BC=24$ xentimét. Tính độ dài trung tuyến ứng với cạnh huyền theo xentimét.
+\shortans{12}
+\saithuong{24}{Hãy chia độ dài cạnh huyền cho hai.}
+\loigiai{Trung tuyến ứng với cạnh huyền dài $24:2=12$ xentimét.}
+\end{exfb}
+
+\mannho{Tính cạnh huyền}
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có trung tuyến $AM=4$ xentimét. Tính $BC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.25,0){B}
+\tkzDefPoint(0,2.1){C}
+\tkzDefPoint(1.625,1.05){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,M)
+\tkzMarkRightAngle[size=.23](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\shortans{8}
+\saithuong{2}{Cạnh huyền dài gấp đôi trung tuyến ứng với nó.}
+\loigiai{$BC=2\cdot AM=8$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,5)
+Tam giác $DEF$ vuông tại $D$, có trung tuyến $DN={{a}}$ xentimét. Điền độ dài $EF$ theo xentimét. \dien{${{2*a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(3.4,0){E}
+\tkzDefPoint(0,1.8){F}
+\tkzDefPoint(1.7,0.9){N}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(D,N)
+\tkzMarkRightAngle[size=.23](E,D,F)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[above left](F){$F$}
+\tkzLabelPoint[above right](N){$N$}
+\end{tikzpicture}
+\thenhieu{${{a}}$}
+\loigiai{$EF=2\cdot DN={{2*a}}$ xentimét.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6,7)
+Tam giác $PQR$ vuông tại $P$, có trung tuyến $PI={{a}}$ xentimét. Chọn độ dài $QR$.
+\choice{\True ${{2*a}}$ xentimét}{${{a/2}}$ xentimét \sai{Từ trung tuyến ứng với cạnh huyền, cần nhân đôi để tính cạnh huyền.}}
+\loigiai{$QR=2\cdot PI={{2*a}}$ xentimét.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có trung tuyến $AM$. Nối mỗi độ dài $AM$ với độ dài $BC$ tương ứng.
+\pair{$AM=2$ xentimét}{$BC=4$ xentimét}
+\pair{$AM=8$ xentimét}{$BC=16$ xentimét}
+\loigiai{Nhân độ dài trung tuyến với $2$ để được độ dài cạnh huyền.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(9,10)
+Tam giác $ABC$ vuông tại $A$, có $M$ là trung điểm của $BC$ và $AM={{a}}$ xentimét. Tính $BC$ theo xentimét.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$AM$ bằng độ dài một nửa của $BC$.}
+\loigiai{$BC=2\cdot AM={{2*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(11,12)
+Tam giác $ABC$ vuông tại $A$, có trung tuyến $AM={{a}}$ xentimét. Chạm vào dòng sai khi tính $BC$.
+\dong{$AM=BM$ vì cả hai bằng nửa cạnh huyền.}
+\dong{$BM=MC$ vì $M$ là trung điểm của $BC$.}
+\dongsai{$BC={{a}}$ xentimét.}{$BC$ gồm cả hai đoạn $BM$ và $MC$.}
+\loigiai{$BC=2\cdot AM={{2*a}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tam giác $ABC$ vuông tại $A$, có trung tuyến $AM=7{,}5$ xentimét. Tính $BC$ theo xentimét.
+\shortans{15}
+\saithuong{7,5}{Đó là độ dài trung tuyến. Hãy lấy gấp đôi.}
+\loigiai{$BC=2\cdot7{,}5=15$ xentimét.}
+\end{exfb}
+
+\mannho{Đảo lại}
+\begin{ex}
+\muc{2}
+Tam giác $ABC$ có trung tuyến $AM=5$ xentimét và $BC=10$ xentimét. Tam giác vuông tại đỉnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0){B}
+\tkzDefPoint(0,2.35){C}
+\tkzDefPoint(1.55,1.175){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,M)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](M){$M$}
+\node[above right=3pt] at (2.263,0.635) {$10$};
+\end{tikzpicture}
+\choice{\True Đỉnh $A$.}{Đỉnh $B$. \sai{Hãy xác định đỉnh đối diện với cạnh dài gấp đôi trung tuyến ứng với nó.}}
+\loigiai{$AM=\dfrac{BC}{2}$ nên $BC$ là cạnh huyền và tam giác vuông tại $A$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6,8)
+Tam giác $DEF$ có trung tuyến $EN={{a}}$ xentimét và $DF={{2*a}}$ xentimét. Điền tên cạnh huyền. \dien{$DF$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.35,0){D}
+\tkzDefPoint(0,2.08){F}
+\tkzDefPoint(1.675,1.04){N}
+\tkzDrawPolygon(E,D,F)
+\tkzDrawSegment(E,N)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\tkzLabelPoint[above left](F){$F$}
+\tkzLabelPoint[above right](N){$N$}
+\end{tikzpicture}
+\thenhieu{$DE$}{$EF$}
+\loigiai{$EN$ bằng nửa $DF$, nên tam giác vuông tại $E$ và có cạnh huyền $DF$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Tam giác $PQR$ có $I$ là trung điểm của $QR$, $PI={{a}}$ và $QR={{2*a+2}}$ xentimét. Kết luận nào đúng về góc $P$?
+\choice{\True Góc $P$ không vuông.}{Góc $P$ vuông. \sai{Hãy so sánh $PI$ với nửa độ dài $QR$.}}
+\loigiai{$PI={{a}}$ xentimét, còn nửa $QR$ dài ${{a+1}}$ xentimét. Nếu góc $P$ vuông thì hai độ dài đó phải bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ có $BC=18$ xentimét và $M$ là trung điểm của $BC$. Trung tuyến $AM$ phải dài bao nhiêu xentimét để tam giác vuông tại $A$?
+\shortans{9}
+\saithuong{18}{Hãy dùng điều kiện trung tuyến bằng nửa cạnh đối diện với góc vuông.}
+\loigiai{$AM=\dfrac{BC}{2}=9$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(10,11)
+Tam giác $ABC$ có trung tuyến $AM={{a}}$ xentimét và $BC={{2*a}}$ xentimét. Chạm vào dòng sai.
+\dong{$AM$ bằng nửa $BC$.}
+\dong{Tam giác $ABC$ là tam giác vuông.}
+\dongsai{Tam giác vuông tại $M$.}{$M$ là trung điểm của $BC$. Hãy xét đỉnh đối diện với cạnh huyền.}
+\loigiai{$BC$ là cạnh huyền nên tam giác vuông tại $A$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4,5)
+Nối mỗi dữ kiện về tam giác $ABC$ với kết luận tương ứng.
+\pair{Trung tuyến $BN={{a}}$ và $AC={{2*a}}$ xentimét}{Vuông tại $B$}
+\pair{Trung tuyến $CP={{a+1}}$ và $AB={{2*a+2}}$ xentimét}{Vuông tại $C$}
+\loigiai{Trung tuyến bằng nửa cạnh đối diện thì tam giác vuông tại đỉnh xuất phát của trung tuyến.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Tam giác $ABC$ có trung tuyến $AM$ và $AM=MC$. Điền quan hệ độ dài để dùng dấu hiệu tam giác vuông. \dien{$BC=2\cdot AM$}
+\thenhieu{$BC=AM$}{$AC=2\cdot AM$}
+\loigiai{$BC=2\cdot MC$ vì $M$ là trung điểm của $BC$. Thay $MC=AM$ được điều cần tìm.}
+\end{exdien}
+
+\mannho{Kết hợp định lí Pythagore}
+\begin{exfb}
+\muc{3}
+Tam giác $ABC$ vuông tại $A$, có $AB=6$, $AC=8$ xentimét và trung tuyến $AM$. Tính $AM$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.7,0){B}
+\tkzDefPoint(0,3.6){C}
+\tkzDefPoint(1.35,1.8){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,M)
+\tkzMarkRightAngle[size=.23](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](M){$M$}
+\node[below=3pt] at (1.35,0) {$6$};
+\node[left=3pt] at (0,1.8) {$8$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{$10$ xentimét là độ dài cạnh huyền.}
+\loigiai{$BC^2=6^2+8^2=100$ nên $BC=10$ xentimét. Suy ra $AM=10:2=5$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(1,5)
+Tam giác $DEF$ vuông tại $D$, có $DE={{4*a}}$, $DF={{3*a}}$ xentimét và trung tuyến $DN$. Điền độ dài $DN$ theo xentimét. \dien{${{5*a/2}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(3.6,0){E}
+\tkzDefPoint(0,2.7){F}
+\tkzDefPoint(1.8,1.35){N}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(D,N)
+\tkzMarkRightAngle[size=.23](E,D,F)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelPoint[above left](F){$F$}
+\tkzLabelPoint[above right](N){$N$}
+\end{tikzpicture}
+\thenhieu{${{5*a}}$}{${{7*a/2}}$}
+\loigiai{$EF={{5*a}}$ xentimét theo định lí Pythagore. Vì vậy $DN={{5*a/2}}$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1,2)
+Tam giác $PQR$ vuông tại $P$, có $PQ={{12*a}}$, $PR={{5*a}}$ xentimét và trung tuyến $PI$. Tính $PI$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(4.2,0){Q}
+\tkzDefPoint(0,1.75){R}
+\tkzDefPoint(2.1,0.875){I}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(P,I)
+\tkzMarkRightAngle[size=.23](Q,P,R)
+\tkzLabelPoint[below left](P){$P$}
+\tkzLabelPoint[below right](Q){$Q$}
+\tkzLabelPoint[above left](R){$R$}
+\tkzLabelPoint[above right](I){$I$}
+\end{tikzpicture}
+\shortans{{{13*a/2}}}
+\saithuong{{{13*a}}}{Cần lấy một nửa cạnh huyền.}
+\loigiai{$QR^2={{12*a}}^2+{{5*a}}^2={{169*a*a}}$ nên $QR={{13*a}}$ xentimét. Suy ra $PI={{13*a/2}}$ xentimét.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+%@ a = chon(1,2)
+Tam giác $ABC$ vuông tại $A$, có $AB={{15*a}}$, $AC={{8*a}}$ xentimét và trung tuyến $AM$. Chạm vào dòng sai.
+\dong{$BC^2={{15*a}}^2+{{8*a}}^2$.}
+\dong{$BC={{17*a}}$ xentimét.}
+\dongsai{$AM={{17*a}}$ xentimét.}{Trung tuyến ứng với cạnh huyền chỉ bằng nửa cạnh huyền.}
+\loigiai{$AM=BC:2={{17*a/2}}$ xentimét.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4)
+Tam giác $ABC$ vuông tại $A$, có $AB={{4*a}}$, $AC={{3*a}}$ xentimét và trung tuyến $AM$. Tính $AM$ theo xentimét.
+\shortans{{{5*a/2}}}
+\saithuong{{{5*a}}}{Cần chia độ dài cạnh huyền cho hai.}
+\loigiai{$BC^2={{4*a}}^2+{{3*a}}^2={{25*a*a}}$, nên $BC={{5*a}}$ xentimét. Do đó $AM={{5*a/2}}$ xentimét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b13:3}
+%@ a = chon(3,5)
+Một giá đỡ có dạng tam giác $ABC$ vuông tại $A$, với thanh $AM$ nối $A$ đến trung điểm của cạnh huyền $BC$ dài ${{2*a}}$ xentimét. Tính độ dài thanh $AM$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.3,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDefPoint(1.65,1.1){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,M)
+\tkzMarkRightAngle[size=.23](B,A,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](M){$M$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Thanh nối đến trung điểm cạnh huyền chỉ dài bằng nửa cạnh huyền.}
+\loigiai{$AM=\dfrac{BC}{2}={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b13:2}
+%@ a = chon(12,14)
+Một khung hình bình hành có một đường chéo dài ${{a}}$ xentimét. Để khung có dạng hình chữ nhật, điền độ dài đường chéo kia. \dien{${{a}}$ xentimét}
+\thenhieu{${{a/2}}$ xentimét}
+\loigiai{Hai đường chéo của hình chữ nhật phải bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b13:1}
+Hai thanh giằng nằm theo hai đường chéo của một khung cửa hình chữ nhật. Biết một thanh dài $18$ xentimét, tính độ dài thanh kia theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.9,0){B}
+\tkzDefPoint(3.9,2.2){C}
+\tkzDefPoint(0,2.2){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\end{tikzpicture}
+\shortans{18}
+\saithuong{9}{Câu hỏi yêu cầu độ dài cả thanh.}
+\loigiai{Hai thanh có độ dài bằng nhau vì chúng là hai đường chéo của hình chữ nhật.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k8-b13:2}
+%@ a = chon(65,70)
+Nối mỗi dữ kiện về một khung hình bình hành với kết luận tương ứng.
+\pair{Khung có một góc ${{a}}^\circ$}{Khung không là hình chữ nhật.}
+\pair{Khung có một góc vuông}{Khung là hình chữ nhật.}
+\loigiai{Trong hình bình hành chỉ cần một góc vuông, còn một góc khác $90^\circ$ thì loại được hình chữ nhật.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b13:1}
+%@ a = chon(22,23)
+Hai đường chéo của tấm biển hình chữ nhật $ABCD$ cắt nhau tại $O$. Biết $\widehat{OAB}={{a}}^\circ$, tính $\widehat{OBA}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.66){C}
+\tkzDefPoint(0,1.66){D}
+\tkzDefPoint(2,0.83){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{90-a}}}{Hai góc được xét là hai góc ở đáy của tam giác cân $AOB$.}
+\loigiai{$OA=OB$ nên $\widehat{OBA}=\widehat{OAB}={{a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b13:3}
+Tấm gỗ hình tam giác $ABC$ có cạnh $BC=16$ xentimét và trung tuyến $AM=8$ xentimét. Góc nào vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(0,2.2){C}
+\tkzDefPoint(1.8,1.1){M}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,M)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[above right](M){$M$}
+\node[above right=3pt] at (2.628,0.594) {$16$};
+\end{tikzpicture}
+\choice{\True Góc $A$.}{Góc $C$. \sai{Hãy xét đỉnh đối diện với cạnh được chia đôi.}}
+\loigiai{$AM=\dfrac{BC}{2}$ nên $BC$ là cạnh huyền và góc $A$ vuông.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+\kn{k8-b13:1}
+\kn{k8-b13:3}
+Một khung ảnh hình chữ nhật dài $12$, rộng $9$ xentimét. Điền khoảng cách từ giao điểm hai đường chéo đến một đỉnh của khung theo xentimét. \dien{$7{,}5$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(3.6,2.7){C}
+\tkzDefPoint(0,2.7){D}
+\tkzDefPoint(1.8,1.35){O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzDrawPoint[size=3](O)
+\node[below=3pt] at (1.8,0) {$12$};
+\node[right=3pt] at (3.6,1.35) {$9$};
+\end{tikzpicture}
+\thenhieu{$15$}{$10{,}5$}
+\loigiai{Đường chéo có bình phương độ dài $12^2+9^2=225$, nên dài $15$ xentimét. Giao điểm cách mỗi góc $15:2=7{,}5$ xentimét.}
+\end{exdien}
+
+\end{tram}
