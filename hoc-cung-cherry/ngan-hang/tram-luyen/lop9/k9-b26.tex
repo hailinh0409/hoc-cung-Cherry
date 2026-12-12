@@ -1,0 +1,946 @@
+% =====================================================================
+% Toán 9 · Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b26 · phan: thong-ke
+% =====================================================================
+\chude{Xác suất của biến cố liên quan tới phép thử}
+
+\begin{tram}{Liệt kê kết quả thuận lợi}
+\muctieu{Nhận ra và đếm các kết quả làm biến cố xảy ra.}
+\yccd{Xác định được kết quả thuận lợi của một biến cố trong phép thử ngẫu nhiên đơn giản.}
+\kinang{k9-b26:1}
+
+\mannho{Thuận lợi hay không}
+\begin{expl}
+\muc{1}
+Gieo một xúc xắc cân đối sáu mặt. Xét biến cố “Số chấm là số chẵn”. Kéo mỗi kết quả vào đúng nhóm.
+\nhom{Thuận lợi}{$2$}{$4$}{$6$}
+\nhom{Không thuận lợi}{$1$}{$3$}{$5$}
+\loigiai{Các số chẵn trong sáu kết quả có thể là $2$, $4$ và $6$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số lẻ”. Chọn một kết quả thuận lợi.
+\begin{tikzpicture}
+\foreach \x/\nhan in {0/2,1/5,2/8} {
+  \draw[rounded corners=2pt,fill=teal!12] (\x,0) rectangle ++(.7,.92);
+  \node at ({\x+.35},.46) {$\nhan$};
+}
+\end{tikzpicture}
+\choice{\True $5$}{$2$ \sai{Số chẵn chia hết cho $2$.}}{$8$ \sai{Kiểm tra xem số ghi trên thẻ chia hết cho $2$ hay không.}}
+\loigiai{Trong ba thẻ chỉ có thẻ $5$ mang số lẻ.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(1, 3, 5)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chẵn”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{2*a}}&{{2*a+1}}&{{2*a+2}}&{{2*a+3}}\end{array}$
+\nhom{Thuận lợi}{${{2*a}}$}{${{2*a+2}}$}
+\nhom{Không thuận lợi}{${{2*a+1}}$}{${{2*a+3}}$}
+\loigiai{Hai thẻ mang số chẵn là ${{2*a}}$, ${{2*a+2}}$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số lẻ”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|ccccc}\text{Số trên thẻ}&{{2*a-1}}&{{2*a}}&{{2*a+1}}&{{2*a+2}}&{{2*a+3}}\end{array}$
+\nhom{Thuận lợi}{${{2*a-1}}$}{${{2*a+1}}$}{${{2*a+3}}$}
+\nhom{Không thuận lợi}{${{2*a}}$}{${{2*a+2}}$}
+\loigiai{Ba thẻ mang số lẻ là ${{2*a-1}}$, ${{2*a+1}}$, ${{2*a+3}}$.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2, 4, 6)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số lớn hơn ${{a+2}}$”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{a}}&{{a+2}}&{{a+3}}&{{a+4}}\end{array}$
+\nhom{Thuận lợi}{${{a+3}}$}{${{a+4}}$}
+\nhom{Không thuận lợi}{${{a}}$}{${{a+2}}$}
+\loigiai{Hai số lớn hơn mốc đã cho là ${{a+3}}$, ${{a+4}}$. Số bằng mốc bị loại.}
+\end{expl}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 5, 7)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số không quá ${{a+2}}$”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+2}}&{{a+4}}\end{array}$
+\nhom{Thuận lợi}{${{a}}$}{${{a+1}}$}{${{a+2}}$}
+\nhom{Không thuận lợi}{${{a+4}}$}
+\loigiai{Các thẻ thỏa mãn là ${{a}}$, ${{a+1}}$, ${{a+2}}$. Số bằng mốc được tính.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Gieo một xúc xắc cân đối sáu mặt. Xét biến cố “Số chấm lớn hơn $3$”. Chạm vào dòng ghi nhầm kết quả thuận lợi.
+\dong{$4$ chấm.}
+\dongsai{$3$ chấm.}{Số chấm bằng $3$ chưa thỏa mãn điều kiện lớn hơn $3$.}
+\dong{$6$ chấm.}
+\loigiai{Các kết quả thuận lợi là $4$, $5$ và $6$ chấm.}
+\end{exloi}
+
+\mannho{Đếm}
+\begin{exfb}
+\muc{1}
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Có bao nhiêu kết quả cho tổng số chấm bằng $7$?
+\shortans{6}
+\saithuong{3}{Đổi số chấm giữa xúc xắc đỏ và xúc xắc xanh cho một kết quả khác.}
+\loigiai{Mỗi số chấm của xúc xắc đỏ có đúng một số chấm của xúc xắc xanh để tổng bằng $7$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5)
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Có bao nhiêu kết quả cho tổng số chấm bằng ${{a}}$?
+$\begin{array}{l|c}\text{Tổng cần có}&{{a}}\end{array}$
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Mỗi xúc xắc có ít nhất một chấm.}
+\loigiai{Số chấm của xúc xắc đỏ có thể từ $1$ đến ${{a-1}}$, mỗi số ghép được đúng một số chấm của xúc xắc xanh.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Điền số kết quả cho tổng số chấm bằng ${{a}}$. \dien{${{a-1}}$}
+$\begin{array}{l|c}\text{Tổng cần có}&{{a}}\end{array}$
+\thenhieu{${{a}}$}{${{a+1}}$}
+\loigiai{Số chấm lần đầu chạy từ $1$ đến ${{a-1}}$. Mỗi giá trị cho đúng một cặp.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(9, 10)
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Chọn số kết quả cho tổng số chấm bằng ${{a}}$.
+$\begin{array}{l|c}\text{Tổng cần có}&{{a}}\end{array}$
+\choice{\True ${{13-a}}$}{${{a-1}}$ \sai{Một xúc xắc chỉ có từ một đến sáu chấm.}}{$2$ \sai{Đổi hai số chấm khác nhau giữa hai xúc xắc cho một kết quả khác.}}
+\loigiai{Số chấm của xúc xắc đỏ chạy từ ${{a-6}}$ đến $6$, cho ${{13-a}}$ cặp.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Gieo hai lần một xúc xắc cân đối sáu mặt. Nối mỗi biến cố với số kết quả thuận lợi.
+\pair{Tổng số chấm nhỏ hơn $2$.}{$0$}
+\pair{Tổng số chấm bằng $2$ hoặc $3$.}{$3$}
+\loigiai{Tổng nhỏ nhất là $2$. Các cặp cho tổng $2$ hoặc $3$ là $(1;1)$, $(1;2)$ và $(2;1)$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng liệt kê các cặp được xét theo thứ tự gieo. Chạm vào dòng đếm sai.
+$\begin{array}{l|cc}\text{Cặp số chấm}&({{a}};{{a+1}})&({{a+1}};{{a}})\end{array}$
+\dong{Cặp thứ nhất cho tổng ${{2*a+1}}$.}
+\dongsai{Hai cặp trong bảng chỉ tính là một kết quả.}{Thứ tự gieo khác nhau cho hai kết quả khác nhau.}
+\dong{Cặp thứ hai cũng cho tổng ${{2*a+1}}$.}
+\loigiai{Hai cặp $(a;b)$ và $(b;a)$ với $a$ khác $b$ phải đếm riêng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Có bao nhiêu kết quả cho tổng số chấm không quá $5$?
+\shortans{10}
+\saithuong{4}{Cùng một tổng có thể do nhiều cặp số chấm tạo thành.}
+\loigiai{Các tổng $2$, $3$, $4$ và $5$ lần lượt có $1$, $2$, $3$ và $4$ cặp.}
+\end{exfb}
+
+\mannho{Đọc bảng}
+\begin{ex}
+\muc{2}
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng ghi cặp số chấm theo thứ tự gieo. Ô nào có tổng bằng $5$?
+\begin{tikzpicture}[x=.95cm,y=.5cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6+.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node[font=\small] at ({\j+.5},{6+.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\choice{\True $(2;3)$}{$(2;2)$ \sai{Cộng cả hai số trong ô.}}{$(5;1)$ \sai{Số ở hàng hoặc cột chưa phải tổng của cả hai lần.}}
+\loigiai{Cặp $(2;3)$ có tổng bằng $5$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng ghi cặp số chấm theo thứ tự gieo. Nối mỗi ô với tổng số chấm.
+\begin{tikzpicture}[x=.95cm,y=.5cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6+.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node[font=\small] at ({\j+.5},{6+.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\pair{$(3;3)$}{$6$}
+\pair{$(4;5)$}{$9$}
+\pair{$(6;5)$}{$11$}
+\loigiai{Cộng hai số chấm trong mỗi ô.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng cho ba kết quả theo thứ tự gieo. Chọn ô có số chấm lần hai nhiều hơn lần đầu đúng hai chấm.
+$\begin{array}{l|ccc}\text{Cặp số chấm}&({{a}};{{a-2}})&({{a-2}};{{a}})&({{a-1}};{{a}})\end{array}$
+\choice{\True $({{a-2}};{{a}})$}{$({{a}};{{a-2}})$ \sai{Số chấm lần hai nằm ở vị trí thứ hai.}}{$({{a-1}};{{a}})$ \sai{Hai số chấm trong ô này hơn kém nhau một chấm.}}
+\loigiai{Cặp cần chọn có số thứ hai lớn hơn số thứ nhất đúng $2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 4)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng là một phần không gian mẫu. Trong bảng có bao nhiêu ô có số chấm hai lần đều bằng ${{a}}$?
+$\begin{array}{l|ccc}\text{Cặp số chấm}&({{a}};{{a}})&({{a}};{{a+1}})&({{a+1}};{{a}})\end{array}$
+\shortans{1}
+\saithuong{3}{Cả hai vị trí trong cùng một ô phải mang số chấm được hỏi.}
+\loigiai{Chỉ ô $({{a}};{{a}})$ thỏa mãn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Cột ${{a}}$ ghi số chấm lần hai. Điền cặp ở hàng $1$, cột ${{a}}$. \dien{$(1;{{a}})$}
+$\begin{array}{c|cc}\text{Lần đầu / lần hai}&{{a}}&{{a+1}}\\\hline 1&\square&(1;{{a+1}})\\2&(2;{{a}})&(2;{{a+1}})\end{array}$
+\thenhieu{$({{a}};1)$}{$(2;{{a}})$}
+\loigiai{Cặp đọc được có lần đầu $1$ chấm và lần hai ${{a}}$ chấm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng ghi kết quả theo thứ tự gieo. Chạm vào dòng đọc ngược thứ tự.
+$\begin{array}{l|ccc}\text{Cặp số chấm}&({{a}};1)&(2;{{a}})&({{a}};6)\end{array}$
+\dong{Ô đầu có lần hai $1$ chấm.}
+\dongsai{Ô giữa có lần đầu ${{a}}$ chấm.}{Số đứng đầu là số chấm của lần gieo đầu.}
+\dong{Ô cuối có lần hai $6$ chấm.}
+\loigiai{Ô giữa là $(2;{{a}})$, nên lần đầu được $2$ chấm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Gieo hai lần một xúc xắc cân đối sáu mặt. Trong bảng, có bao nhiêu ô mà số chấm lần đầu và lần hai bằng nhau?
+\begin{tikzpicture}[x=.95cm,y=.5cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6+.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node[font=\small] at ({\j+.5},{6+.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\shortans{6}
+\saithuong{36}{Chỉ đếm các ô có hai số chấm giống nhau.}
+\loigiai{Có một ô trên mỗi hàng mà hai số chấm bằng nhau.}
+\end{exfb}
+
+\mannho{Chia hết cho cả hai số}
+\begin{expl}
+\muc{2}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $2$ và $3$”. Kéo mỗi kết quả vào đúng nhóm.
+\begin{tikzpicture}
+\foreach \x/\nhan in {0/6,1/8,2/9,3/12} {
+  \draw[rounded corners=2pt,fill=teal!12] (\x,0) rectangle ++(.7,.92);
+  \node at ({\x+.35},.46) {$\nhan$};
+}
+\end{tikzpicture}
+\nhom{Thuận lợi}{$6$}{$12$}
+\nhom{Không thuận lợi}{$8$}{$9$}
+\loigiai{Trong hình, $6$ và $12$ đều chia hết cho $2$ và $3$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2, 3)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $2$ và $5$”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{10*a-5}}&{{10*a}}&{{10*a+2}}&{{10*a+10}}\end{array}$
+\nhom{Thuận lợi}{${{10*a}}$}{${{10*a+10}}$}
+\nhom{Không thuận lợi}{${{10*a-5}}$}{${{10*a+2}}$}
+\loigiai{Các thẻ ${{10*a}}$, ${{10*a+10}}$ chia hết cho cả $2$ và $5$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(1, 2)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $3$ và $4$”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{12*a-3}}&{{12*a}}&{{12*a+4}}&{{12*a+12}}\end{array}$
+\nhom{Thuận lợi}{${{12*a}}$}{${{12*a+12}}$}
+\nhom{Không thuận lợi}{${{12*a-3}}$}{${{12*a+4}}$}
+\loigiai{Các thẻ ${{12*a}}$, ${{12*a+12}}$ chia hết cho cả $3$ và $4$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(1, 2)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $2$ và $3$”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|ccccc}\text{Số trên thẻ}&{{6*a+2}}&{{6*a+3}}&{{6*a+6}}&{{6*a+9}}&{{6*a+10}}\end{array}$
+\nhom{Thuận lợi}{${{6*a+6}}$}
+\nhom{Không thuận lợi}{${{6*a+2}}$}{${{6*a+3}}$}{${{6*a+9}}$}{${{6*a+10}}$}
+\loigiai{Thẻ ${{6*a+6}}$ chia hết cho cả $2$ và $3$.}
+\end{expl}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(1, 2)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $2$ và $4$”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{8*a-2}}&{{8*a}}&{{8*a+2}}&{{8*a+4}}\end{array}$
+\nhom{Thuận lợi}{${{8*a}}$}{${{8*a+4}}$}
+\nhom{Không thuận lợi}{${{8*a-2}}$}{${{8*a+2}}$}
+\loigiai{Các thẻ ${{8*a}}$, ${{8*a+4}}$ chia hết cho cả $2$ và $4$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $2$ và $3$”. Các thẻ đánh số từ $1$ đến $20$. Đếm số kết quả thuận lợi.
+\shortans{3}
+\saithuong{6}{Chỉ tính số vừa chia hết cho $2$, vừa chia hết cho $3$.}
+\loigiai{Có ba thẻ mang số là bội của $6$, gồm $6$, $12$ và $18$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Xét biến cố “Rút được thẻ mang số chia hết cho cả $2$ và $3$”. Chạm vào dòng sai.
+$\begin{array}{l|ccc}\text{Số trên thẻ}&{{6*a}}&{{6*a+3}}&{{6*a+6}}\end{array}$
+\dong{Thẻ ${{6*a}}$ cho kết quả thuận lợi.}
+\dongsai{Thẻ ${{6*a+3}}$ cho kết quả thuận lợi.}{Chia hết cho $3$ vẫn chưa đủ.}
+\dong{Thẻ ${{6*a+6}}$ cho kết quả thuận lợi.}
+\loigiai{Thẻ ${{6*a+3}}$ mang số lẻ nên không chia hết cho $2$.}
+\end{exloi}
+\end{tram}
+
+\begin{tram}{Tính xác suất bằng kiểm đếm}
+\muctieu{Chia số kết quả thuận lợi cho số kết quả có thể.}
+\yccd{Tính được xác suất của biến cố bằng kiểm đếm trong không gian mẫu có các kết quả đồng khả năng.}
+\kinang{k9-b26:2}
+
+\mannho{Thuận lợi chia tổng}
+\begin{exdien}
+\muc{1}
+Gieo một xúc xắc cân đối sáu mặt. Biết chỉ có một kết quả cho đúng $6$ chấm. Điền xác suất của biến cố đó. \dien{$\frac{1}{6}$}
+\thenhieu{$\frac{1}{5}$}{$6$}
+\loigiai{Có $1$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{1}{6}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Các kết quả đồng khả năng. Điền xác suất của biến cố “Lấy được bóng xanh”. \dien{$\frac{{{a}}}{7}$}
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&7\end{array}$
+\thenhieu{$\frac{7}{{{a}}}$}{$\frac{{{a}}}{{{7-a}}}$}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $7$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,7)}}}{{{(7)/ucln(a,7)}}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Các kết quả đồng khả năng. Điền xác suất của biến cố “Rút được thẻ mang số lẻ”. \dien{$\frac{{{a}}}{8}$}
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&8\end{array}$
+\thenhieu{$\frac{8}{{{a}}}$}{$\frac{{{a}}}{{{8-a}}}$}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $8$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,8)}}}{{{(8)/ucln(a,8)}}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 5)
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Các kết quả đồng khả năng. Điền xác suất của biến cố “Lấy được bóng đỏ”. \dien{$\frac{{{a}}}{9}$}
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&9\end{array}$
+\thenhieu{$\frac{9}{{{a}}}$}{$\frac{{{a}}}{{{9-a}}}$}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $9$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,9)}}}{{{(9)/ucln(a,9)}}}$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Các kết quả đồng khả năng. Điền xác suất của biến cố “Rút được thẻ mang số chẵn”. \dien{$\frac{{{a}}}{5}$}
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&5\end{array}$
+\thenhieu{$\frac{5}{{{a}}}$}{$\frac{{{a}}}{{{5-a}}}$}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $5$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,5)}}}{{{(5)/ucln(a,5)}}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Vòng quay có $4$ ô bằng nhau. Nếu kim dừng trên vạch chia thì quay lại. Nối biến cố với xác suất.
+\begin{tikzpicture}
+\foreach \g/\nhan/\mau in {0/A/teal,90/B/orange,180/C/blue,270/D/violet} {
+  \coordinate (o) at ({1.25*cos(\g)},{1.25*sin(\g)});
+  \fill[\mau!18] (0,0)--(o) arc[start angle=\g,delta angle=90,radius=1.25]--cycle;
+  \draw (0,0)--(o);
+  \node at ({.84*cos(\g+45)},{.84*sin(\g+45)}) {$\nhan$};
+}
+\draw (0,0) circle[radius=1.25];
+\draw[->,thick] (0,0)--(.55,.20);
+\end{tikzpicture}
+\pair{Kim chỉ ô $D$.}{$\frac{1}{4}$}
+\pair{Kim chỉ ô $A$ hoặc ô $C$.}{$\frac{1}{2}$}
+\loigiai{Hai biến cố lần lượt có một và hai ô thuận lợi trong bốn ô bằng nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Gieo một xúc xắc cân đối sáu mặt. Có bốn kết quả cho số chấm lớn hơn $2$. Tính xác suất của biến cố đó.
+\shortans{2/3}
+\saithuong{2}{Mẫu số là số kết quả có thể, gồm cả kết quả không thuận lợi.}
+\loigiai{Có $4$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{2}{3}$.}
+\end{exfb}
+
+\mannho{Tính}
+\begin{exfb}
+\muc{1}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Tính xác suất rút được thẻ mang số chia hết cho $3$. Các thẻ đánh số từ $1$ đến $10$.
+\shortans{3/10}
+\saithuong{3/7}{Mẫu số cần tính đủ tất cả các thẻ.}
+\loigiai{Chỉ có thẻ $3$, $6$ và $9$ thuận lợi. Xác suất là $\frac{3}{10}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Tính xác suất rút được thẻ mang số lẻ.
+$\begin{array}{l|ccccc}\text{Số trên thẻ}&{{2*a+1}}&{{2*a+3}}&{{2*a+5}}&{{2*a+2}}&{{2*a+4}}\end{array}$
+\shortans{3/5}
+\saithuong{3/2}{Mẫu số là số thẻ trong bảng.}
+\loigiai{Có $3$ kết quả thuận lợi trong $5$ kết quả đồng khả năng. Xác suất là $\frac{3}{5}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 3)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Tính xác suất rút được thẻ mang số chia hết cho $3$.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{3*a}}&{{3*a+1}}&{{3*a+2}}&{{3*a+4}}\end{array}$
+\shortans{1/4}
+\saithuong{1/3}{Mẫu số là số thẻ trong bảng.}
+\loigiai{Có $1$ kết quả thuận lợi trong $4$ kết quả đồng khả năng. Xác suất là $\frac{1}{4}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 4)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Tính xác suất rút được thẻ mang số lớn hơn ${{a+2}}$.
+$\begin{array}{l|ccccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+2}}&{{a+3}}&{{a+4}}\end{array}$
+\shortans{2/5}
+\saithuong{2/3}{Mẫu số là số thẻ trong bảng.}
+\loigiai{Có $2$ kết quả thuận lợi trong $5$ kết quả đồng khả năng. Xác suất là $\frac{2}{5}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1, 2)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Tính xác suất rút được thẻ mang số không nhỏ hơn ${{a+1}}$.
+$\begin{array}{l|cccc}\text{Số trên thẻ}&{{a}}&{{a+1}}&{{a+2}}&{{a+3}}\end{array}$
+\choice{\True $\frac{3}{4}$}{$\frac{1}{2}$ \sai{Điều kiện không nhỏ hơn vẫn tính trường hợp bằng.}}{$\frac{4}{3}$ \sai{Chia số kết quả thuận lợi cho số kết quả có thể.}}
+\loigiai{Có $3$ kết quả thuận lợi trong $4$ kết quả đồng khả năng. Xác suất là $\frac{3}{4}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Nối mỗi biến cố với xác suất.
+\begin{tikzpicture}
+\foreach \x/\nhan in {0/1,1/2,2/3,3/4,4/5,5/6} {
+  \draw[rounded corners=2pt,fill=teal!12] (\x,0) rectangle ++(.7,.92);
+  \node at ({\x+.35},.46) {$\nhan$};
+}
+\end{tikzpicture}
+\pair{Số trên thẻ nhỏ hơn $5$.}{$\frac{2}{3}$}
+\pair{Số trên thẻ chia hết cho $3$.}{$\frac{1}{3}$}
+\loigiai{Hai biến cố lần lượt có bốn và hai kết quả thuận lợi trong sáu kết quả đồng khả năng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3)
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Tính xác suất rút được thẻ mang số chia hết cho $4$.
+$\begin{array}{l|ccccc}\text{Số trên thẻ}&{{4*a}}&{{4*a+1}}&{{4*a+2}}&{{4*a+3}}&{{4*a+5}}\end{array}$
+\shortans{1/5}
+\saithuong{1/4}{Mẫu số tính cả thẻ mang số chia hết cho $4$.}
+\loigiai{Có $1$ kết quả thuận lợi trong $5$ kết quả đồng khả năng. Xác suất là $\frac{1}{5}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3)
+Các kết quả của phép thử ngẫu nhiên đồng khả năng. Chạm vào dòng sai khi bạn An tính xác suất của biến cố.
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&7\end{array}$
+\dong{Có ${{a}}$ kết quả thuận lợi.}
+\dongsai{Xác suất bằng $\frac{{{(a)/ucln(a,7-a)}}}{{{(7-a)/ucln(a,7-a)}}}$.}{Dùng số kết quả không thuận lợi làm mẫu số.}
+\dong{Có $7$ kết quả có thể.}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $7$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,7)}}}{{{(7)/ucln(a,7)}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 5)
+Các kết quả của phép thử ngẫu nhiên đồng khả năng. Chạm vào dòng sai khi bạn An tính xác suất của biến cố.
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&8\end{array}$
+\dong{Có ${{a}}$ kết quả thuận lợi.}
+\dongsai{Xác suất bằng $\frac{{{(8)/ucln(8,a)}}}{{{(a)/ucln(8,a)}}}$.}{Đảo tử số và mẫu số.}
+\dong{Có $8$ kết quả có thể.}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $8$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,8)}}}{{{(8)/ucln(a,8)}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4)
+Các kết quả của phép thử ngẫu nhiên đồng khả năng. Chạm vào dòng sai khi bạn An tính xác suất của biến cố.
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&9\end{array}$
+\dong{Có ${{a}}$ kết quả thuận lợi.}
+\dongsai{Xác suất bằng $\frac{{{(9-a)/ucln(9-a,9)}}}{{{(9)/ucln(9-a,9)}}}$.}{Dùng số kết quả không thuận lợi làm tử số.}
+\dong{Có $9$ kết quả có thể.}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $9$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,9)}}}{{{(9)/ucln(a,9)}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Các kết quả của phép thử ngẫu nhiên đồng khả năng. Chạm vào dòng sai khi bạn An tính xác suất của biến cố.
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&6\end{array}$
+\dong{Có ${{a}}$ kết quả thuận lợi.}
+\dongsai{Xác suất bằng $\frac{{{(a+1)/ucln(a+1,6)}}}{{{(6)/ucln(a+1,6)}}}$.}{Đếm thừa một kết quả thuận lợi.}
+\dong{Có $6$ kết quả có thể.}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,6)}}}{{{(6)/ucln(a,6)}}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Xét biến cố “Lấy được bóng xanh”. Chạm vào dòng sai khi bạn Mai tính xác suất.
+\begin{tikzpicture}
+\draw[thick] (0,1.2)--(0,0)--(4.4799999999999995,0)--(4.4799999999999995,1.2);
+\foreach \x/\nhan/\mau in {0.50/1/blue,1.37/2/red,2.24/3/red,3.11/4/red,3.98/5/red} {
+  \draw[fill=\mau!22] (\x,.53) circle[radius=.33];
+  \node at (\x,.53) {$\nhan$};
+}
+\end{tikzpicture}
+\dong{Có một kết quả thuận lợi.}
+\dongsai{Xác suất bằng $\frac{1}{4}$.}{Bóng xanh cũng thuộc không gian mẫu.}
+\dong{Có năm kết quả có thể.}
+\loigiai{Có $1$ kết quả thuận lợi trong $5$ kết quả đồng khả năng. Xác suất là $\frac{1}{5}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cách viết sai với lỗi tương ứng khi tính xác suất của biến cố có $2$ kết quả thuận lợi trong $7$ kết quả đồng khả năng.
+\pair{$\frac{7}{2}$}{Đảo tử số và mẫu số.}
+\pair{$\frac{2}{5}$}{Chia cho số kết quả không thuận lợi.}
+\loigiai{Phân số đúng là $\frac{2}{7}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5)
+Các kết quả đồng khả năng. Bạn An ghi xác suất $\frac{7}{{{a}}}$. Chọn cách sửa đúng theo bảng.
+$\begin{array}{l|c}\text{Kết quả thuận lợi}&{{a}}\\\hline \text{Kết quả có thể}&7\end{array}$
+\choice{\True $\frac{{{a}}}{7}$}{$\frac{{{7-a}}}{7}$ \sai{Tử số phải đếm kết quả thuận lợi.}}{$\frac{{{a}}}{{{7-a}}}$ \sai{Mẫu số phải đếm mọi kết quả có thể.}}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $7$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,7)}}}{{{(7)/ucln(a,7)}}}$.}
+\end{ex}
+
+\mannho{Biến cố “hoặc”}
+\begin{expl}
+\muc{2}
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Kéo mỗi kết quả vào đúng nhóm với biến cố “Lấy được bóng xanh hoặc mang số lẻ”.
+\begin{tikzpicture}
+\draw[thick] (0,1.2)--(0,0)--(3.61,0)--(3.61,1.2);
+\foreach \x/\nhan/\mau in {0.50/1/blue,1.37/2/blue,2.24/3/red,3.11/4/red} {
+  \draw[fill=\mau!22] (\x,.53) circle[radius=.33];
+  \node at (\x,.53) {$\nhan$};
+}
+\end{tikzpicture}
+\nhom{Thuận lợi}{Bóng xanh số $1$}{Bóng xanh số $2$}{Bóng đỏ số $3$}
+\nhom{Không thuận lợi}{Bóng đỏ số $4$}
+\loigiai{Bóng xanh số $1$ thỏa cả hai điều kiện nhưng chỉ đếm một lần.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Xét biến cố “Lấy được bóng xanh hoặc mang số lẻ”. Đếm số kết quả thuận lợi.
+$\begin{array}{l|cccc}\text{Màu bóng}&\text{Xanh}&\text{Đỏ}&\text{Đỏ}&\text{Đỏ}\\\hline \text{Số trên bóng}&{{2*a+1}}&{{2*a+1+1}}&{{2*a+1+2}}&{{2*a+1+3}}\end{array}$
+\shortans{2}
+\saithuong{3}{Quả bóng thỏa cả hai điều kiện chỉ đếm một lần.}
+\loigiai{Các bóng thuận lợi mang số ${{2*a+1}}$, ${{2*a+1+2}}$. Mỗi bóng được đếm một lần.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Xét biến cố “Lấy được bóng đỏ hoặc mang số chẵn”. Đếm số kết quả thuận lợi.
+$\begin{array}{l|ccccc}\text{Màu bóng}&\text{Đỏ}&\text{Xanh}&\text{Xanh}&\text{Xanh}&\text{Đỏ}\\\hline \text{Số trên bóng}&{{2*a}}&{{2*a+1}}&{{2*a+2}}&{{2*a+3}}&{{2*a+4}}\end{array}$
+\shortans{3}
+\saithuong{5}{Quả bóng thỏa cả hai điều kiện chỉ đếm một lần.}
+\loigiai{Các bóng thuận lợi mang số ${{2*a}}$, ${{2*a+2}}$, ${{2*a+4}}$. Mỗi bóng được đếm một lần.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 3)
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Xét biến cố “Lấy được bóng xanh hoặc mang số lớn hơn ${{2*a+2}}$”. Đếm số kết quả thuận lợi.
+$\begin{array}{l|ccccc}\text{Màu bóng}&\text{Xanh}&\text{Xanh}&\text{Đỏ}&\text{Xanh}&\text{Xanh}\\\hline \text{Số trên bóng}&{{2*a}}&{{2*a+1}}&{{2*a+2}}&{{2*a+3}}&{{2*a+4}}\end{array}$
+\shortans{4}
+\saithuong{5}{Quả bóng thỏa cả hai điều kiện chỉ đếm một lần.}
+\loigiai{Các bóng thuận lợi mang số ${{2*a}}$, ${{2*a+1}}$, ${{2*a+3}}$, ${{2*a+4}}$. Mỗi bóng được đếm một lần.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Lấy một quả bóng từ hộp có các quả bóng giống nhau về kích thước và khối lượng. Xét biến cố “Lấy được bóng xanh hoặc mang số không quá ${{2*a+2}}$”. Tính xác suất của biến cố.
+$\begin{array}{l|cccccc}\text{Màu bóng}&\text{Xanh}&\text{Đỏ}&\text{Đỏ}&\text{Đỏ}&\text{Xanh}&\text{Đỏ}\\\hline \text{Số trên bóng}&{{2*a}}&{{2*a+1}}&{{2*a+2}}&{{2*a+3}}&{{2*a+4}}&{{2*a+5}}\end{array}$
+\shortans{2/3}
+\saithuong{5/6}{Mỗi quả bóng chỉ đếm một lần, kể cả khi thỏa cả hai điều kiện.}
+\loigiai{Các bóng thuận lợi mang số ${{2*a}}$, ${{2*a+1}}$, ${{2*a+2}}$, ${{2*a+4}}$. Có $4$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{2}{3}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Có các thẻ số $1$, $2$, $3$, $4$. Xét biến cố “Rút được thẻ mang số chẵn hoặc lớn hơn $2$”. Chạm vào dòng sai.
+\dong{Thẻ số $2$ và $4$ mang số chẵn.}
+\dongsai{Có bốn kết quả thuận lợi.}{Thẻ số $4$ thỏa cả hai điều kiện nhưng chỉ tính một lần.}
+\dong{Thẻ số $3$ và $4$ mang số lớn hơn $2$.}
+\loigiai{Các thẻ thuận lợi mang số $2$, $3$ và $4$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Rút một thẻ từ các thẻ giống nhau về kích thước và khối lượng. Có các thẻ đánh số từ $1$ đến $8$. Có mấy thẻ mang số chẵn hoặc chia hết cho $3$?
+\shortans{5}
+\saithuong{6}{Thẻ số $6$ thỏa cả hai điều kiện nhưng chỉ đếm một lần.}
+\loigiai{Các thẻ mang số $2$, $3$, $4$, $6$ và $8$ thỏa mãn.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Tính xác suất với hai đối tượng}
+\muctieu{Dùng cặp kết quả, sơ đồ hoặc bảng để kiểm đếm.}
+\yccd{Tính được xác suất trong phép thử có hai đối tượng và trong bài toán chọn ngẫu nhiên từ dữ liệu.}
+\kinang{k9-b26:3}
+
+\mannho{Hai xúc xắc}
+\begin{exfb}
+\muc{1}
+Gieo hai lần một xúc xắc cân đối sáu mặt. Bảng ghi cặp số chấm theo thứ tự gieo. Tính xác suất để tổng số chấm bằng $10$.
+\begin{tikzpicture}[x=.95cm,y=.5cm]
+\fill[teal!12] (0,6) rectangle (7,7);
+\fill[teal!12] (0,0) rectangle (1,6);
+\draw[gray,step=1] (0,0) grid (7,7);
+\foreach \i in {1,...,6} {
+  \node at ({\i+.5},6.5) {$\i$};
+  \node at (.5,{6+.5-\i}) {$\i$};
+  \foreach \j in {1,...,6} {
+    \node[font=\small] at ({\j+.5},{6+.5-\i}) {$(\i;\j)$};
+  }
+}
+\end{tikzpicture}
+\shortans{1/12}
+\saithuong{1/18}{Hai cặp đổi chỗ cho nhau phải đếm riêng.}
+\loigiai{Ba cặp thuận lợi là $(4;6)$, $(5;5)$ và $(6;4)$. Xác suất là $\frac{1}{12}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2, 3)
+%@ b = chon(4, 5, 6)
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Tính xác suất để hai xúc xắc lần lượt có số chấm như bảng.
+$\begin{array}{l|cc}\text{Xúc xắc}&\text{Đỏ}&\text{Xanh}\\\hline \text{Số chấm}&{{a}}&{{b}}\end{array}$
+\shortans{1/36}
+\saithuong{1/18}{Xúc xắc đỏ và xúc xắc xanh đã được chỉ rõ nên không đổi chỗ hai số chấm.}
+\loigiai{Có $1$ kết quả thuận lợi trong $36$ kết quả đồng khả năng. Xác suất là $\frac{1}{36}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3)
+%@ b = chon(4, 5)
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Tính xác suất để cả hai số chấm thỏa mãn điều kiện trong bảng.
+$\begin{array}{l|cc}\text{Xúc xắc}&\text{Đỏ}&\text{Xanh}\\\hline \text{Điều kiện}&={{a}}&\le {{b}}\end{array}$
+\shortans{{{(b)/ucln(b,36)}}/{{(36)/ucln(b,36)}}}
+\saithuong{{{(b)/ucln(b,6)}}/{{(6)/ucln(b,6)}}}{Không gian mẫu gồm các cặp số chấm của hai xúc xắc.}
+\loigiai{Mỗi số chấm xanh từ $1$ đến ${{b}}$ ghép được với số chấm đỏ đã cho. Có ${{b}}$ kết quả thuận lợi trong $36$ kết quả đồng khả năng. Xác suất là $\frac{{{(b)/ucln(b,36)}}}{{{(36)/ucln(b,36)}}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 11)
+Gieo hai lần một xúc xắc cân đối sáu mặt. Điền xác suất để tổng số chấm bằng ${{a}}$. \dien{$\frac{1}{18}$}
+$\begin{array}{l|c}\text{Tổng cần có}&{{a}}\end{array}$
+\thenhieu{$\frac{1}{36}$}{$\frac{1}{3}$}
+\loigiai{Có hai cặp khác thứ tự cho tổng ${{a}}$. Có $2$ kết quả thuận lợi trong $36$ kết quả đồng khả năng. Xác suất là $\frac{1}{18}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Nối mỗi biến cố với xác suất.
+\pair{Cả hai số chấm đều chẵn.}{$\frac{1}{4}$}
+\pair{Hai số chấm bằng nhau.}{$\frac{1}{6}$}
+\loigiai{Có chín cặp cùng chẵn và sáu cặp bằng nhau trong $36$ cặp đồng khả năng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3)
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Tính xác suất để số chấm của xúc xắc đỏ không quá ${{a}}$.
+$\begin{array}{l|c}\text{Số chấm đỏ tối đa}&{{a}}\end{array}$
+\shortans{{{(a)/ucln(a,6)}}/{{(6)/ucln(a,6)}}}
+\saithuong{{{(a)/ucln(a,36)}}/{{(36)/ucln(a,36)}}}{Mỗi số chấm đỏ thuận lợi ghép được với cả sáu số chấm xanh.}
+\loigiai{Xúc xắc xanh có thể ra bất cứ mặt nào. Xác suất bằng $\frac{{{(a)/ucln(a,6)}}}{{{(6)/ucln(a,6)}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Gieo hai xúc xắc cân đối sáu mặt, một đỏ và một xanh. Tính xác suất để cả hai xúc xắc đều có ít nhất $5$ chấm.
+\shortans{1/9}
+\saithuong{1/12}{Hai cặp $(5;6)$ và $(6;5)$ khác nhau vì hai xúc xắc có màu khác nhau.}
+\loigiai{Mỗi xúc xắc có hai mặt thuận lợi. Có bốn cặp thuận lợi trong $36$ cặp đồng khả năng. Xác suất là $\frac{1}{9}$.}
+\end{exfb}
+
+\mannho{Hai đồng xu}
+\begin{ex}
+\muc{2}
+Tung hai lần một đồng xu cân đối. Viết $S$ cho sấp và $N$ cho ngửa. Tính xác suất xuất hiện một mặt sấp và một mặt ngửa.
+\begin{tikzpicture}[every node/.style={inner sep=2pt}]
+\node (goc) at (0,0) {Bắt đầu};
+\node (s) at (2,.66) {$S$};
+\node (n) at (2,-.66) {$N$};
+\node (ss) at (3.55,1.05) {$S$};
+\node (sn) at (3.55,.35) {$N$};
+\node (ns) at (3.55,-.35) {$S$};
+\node (nn) at (3.55,-1.05) {$N$};
+\node at (2,1.5) {Lần 1};
+\node at (3.55,1.5) {Lần 2};
+\draw (goc)--(s) (goc)--(n) (s)--(ss) (s)--(sn) (n)--(ns) (n)--(nn);
+\end{tikzpicture}
+\choice{\True $\frac{1}{2}$}{$\frac{1}{4}$ \sai{Đổi thứ tự sấp và ngửa cho một kết quả khác.}}{$\frac{2}{3}$ \sai{Không gian mẫu có cả hai kết quả cùng mặt.}}
+\loigiai{Hai đường đi thuận lợi là $(S;N)$ và $(N;S)$ trong bốn đường đi đồng khả năng.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(1, 2)
+Tung hai lần một đồng xu cân đối. Ghi $0$ nếu sấp, $1$ nếu ngửa, theo thứ tự tung. Xét biến cố “Tung lần ${{a}}$ được mặt sấp”. Kéo mỗi kết quả vào đúng nhóm.
+$\begin{array}{l|c}\text{Lần cần xét}&{{a}}\end{array}$
+\nhom{Thuận lợi}{$(0;0)$}{$({{a-1}};{{2-a}})$}
+\nhom{Không thuận lợi}{$(1;1)$}{$({{2-a}};{{a-1}})$}
+\loigiai{Chỉ xét mặt xuất hiện ở vị trí ứng với lần tung được hỏi.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1, 2)
+Tung hai lần một đồng xu cân đối. Viết $S$ cho sấp và $N$ cho ngửa. Các cặp ghi theo thứ tự tung. Chọn xác suất xuất hiện ít nhất ${{a}}$ mặt ngửa.
+$\begin{array}{l|c}\text{Số mặt ngửa tối thiểu}&{{a}}\end{array}$
+\choice{\True $\frac{{{5-2*a}}}{4}$}{$\frac{{{2*a-1}}}{4}$ \sai{Kiểm tra xem cặp nào đủ số mặt ngửa được hỏi.}}{$\frac{1}{3}$ \sai{Hai cặp khác thứ tự phải đếm riêng.}}
+\loigiai{Nếu cần ít nhất một mặt ngửa thì chỉ loại $(S;S)$. Nếu cần hai mặt ngửa thì chỉ giữ $(N;N)$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Tung hai lần một đồng xu cân đối. Viết $S$ cho sấp và $N$ cho ngửa. Nối số mặt sấp với các kết quả tương ứng.
+\pair{Không có mặt sấp.}{$(N;N)$}
+\pair{Đúng một mặt sấp.}{$(S;N),\ (N;S)$}
+\pair{Hai mặt sấp.}{$(S;S)$}
+\loigiai{Đếm số chữ $S$ trong mỗi cặp.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2)
+Tung hai lần một đồng xu cân đối. Viết $S$ cho sấp và $N$ cho ngửa. Có bao nhiêu kết quả để lần ${{a}}$ được mặt ngửa?
+$\begin{array}{l|c}\text{Lần cần xét}&{{a}}\end{array}$
+\shortans{2}
+\saithuong{1}{Lần còn lại có thể xuất hiện cả mặt sấp lẫn mặt ngửa.}
+\loigiai{Giữ mặt ngửa ở lần được hỏi rồi ghép với hai mặt có thể ở lần còn lại.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2)
+Tung hai lần một đồng xu cân đối. Viết $S$ cho sấp và $N$ cho ngửa. Chạm vào dòng sai khi tính xác suất có đúng ${{a}}$ mặt sấp.
+$\begin{array}{l|c}\text{Số mặt sấp cần có}&{{a}}\end{array}$
+\dong{Có bốn kết quả đồng khả năng.}
+\dongsai{Xác suất bằng $\frac{{{3-a}}}{3}$.}{Mẫu số phải tính cả bốn cặp có thể.}
+\dong{Có ${{3-a}}$ kết quả thuận lợi.}
+\loigiai{Nếu cần một mặt sấp thì có hai cặp thuận lợi. Nếu cần hai mặt sấp thì chỉ có một cặp thuận lợi.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Tung hai lần một đồng xu cân đối. Viết $S$ cho sấp và $N$ cho ngửa. Điền xác suất xuất hiện ba mặt ngửa. \dien{$0$}
+\thenhieu{$\frac{1}{4}$}{$\frac{3}{4}$}
+\loigiai{Tung hai lần chỉ có thể xuất hiện tối đa hai mặt ngửa.}
+\end{exdien}
+
+\mannho{Đọc biểu đồ rồi tính xác suất}
+\begin{exfb}
+\muc{2}
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Tính xác suất chọn được tháng bán không quá $40$ máy.
+\begin{tikzpicture}[x=.74cm,y=.46cm]
+\draw[->] (0,0)--(6.85,0) node[right] {Tháng};
+\draw[->] (0,0)--(0,5.45) node[above] {Số máy};
+\foreach \y in {1,...,5} {
+  \draw[gray!45] (0,\y)--(6.5,\y);
+  \pgfmathtruncatemacro{\nhan}{10*\y}
+  \node[left] at (0,\y) {$\nhan$};
+}
+\foreach \x/\y in {1/2,2/3,3/5,4/4,5/5,6/3} {
+  \draw[fill=teal!27] ({\x-.24},0) rectangle ({\x+.24},\y);
+  \node[below] at (\x,0) {$\x$};
+}
+\end{tikzpicture}
+\shortans{2/3}
+\saithuong{1/2}{Điều kiện không quá $40$ vẫn tính tháng bán đúng $40$ máy.}
+\loigiai{Có $4$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{2}{3}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Chọn xác suất tháng đó bán đúng $50$ máy.
+\begin{tikzpicture}[x=.74cm,y=.46cm]
+\draw[->] (0,0)--(6.85,0) node[right] {Tháng};
+\draw[->] (0,0)--(0,5.45) node[above] {Số máy};
+\foreach \y in {1,...,5} {
+  \draw[gray!45] (0,\y)--(6.5,\y);
+  \pgfmathtruncatemacro{\nhan}{10*\y}
+  \node[left] at (0,\y) {$\nhan$};
+}
+\foreach \x/\y in {1/3,2/2,3/5,4/3,5/4,6/1} {
+  \draw[fill=teal!27] ({\x-.24},0) rectangle ({\x+.24},\y);
+  \node[below] at (\x,0) {$\x$};
+}
+\end{tikzpicture}
+\choice{\True $\frac{1}{6}$}{$\frac{1}{5}$ \sai{Mẫu số là số tháng trên biểu đồ.}}{$\frac{1}{3}$ \sai{Chỉ tính cột có chiều cao đúng $50$ máy.}}
+\loigiai{Có $1$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{1}{6}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30, 40)
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Tính xác suất chọn được tháng bán ít hơn ${{a}}$ máy.
+$\begin{array}{l|cccccc}\text{Tháng}&1&2&3&4&5&6\\\hline \text{Số máy bán}&10&20&30&40&50&50\end{array}$
+\shortans{{{(a/10-1)/ucln(a/10-1,6)}}/{{(6)/ucln(a/10-1,6)}}}
+\saithuong{{{(a/10)/ucln(a/10,6)}}/{{(6)/ucln(a/10,6)}}}{Không tính tháng bán đúng bằng số máy được hỏi.}
+\loigiai{Có ${{a/10-1}}$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{{{(a/10-1)/ucln(a/10-1,6)}}}{{{(6)/ucln(a/10-1,6)}}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(20, 30)
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Nối mỗi biến cố với xác suất.
+$\begin{array}{l|cccccc}\text{Tháng}&1&2&3&4&5&6\\\hline \text{Số máy bán}&10&10&{{a}}&{{a}}&{{a}}&{{a+10}}\end{array}$
+\pair{Bán đúng ${{a}}$ máy.}{$\frac{1}{2}$}
+\pair{Bán hơn ${{a}}$ máy.}{$\frac{1}{6}$}
+\loigiai{Lần lượt có ba tháng và một tháng thỏa mãn trong sáu tháng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 30)
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Tính xác suất chọn được tháng bán ít nhất ${{a}}$ máy.
+$\begin{array}{l|cccccc}\text{Tháng}&1&2&3&4&5&6\\\hline \text{Số máy bán}&10&{{a}}&{{a+10}}&{{a+10}}&{{a+20}}&{{a+20}}\end{array}$
+\shortans{5/6}
+\saithuong{2/3}{Cần tính cả tháng bán đúng mốc đã nêu.}
+\loigiai{Có $5$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $\frac{5}{6}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(20, 30)
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Điền xác suất chọn được tháng bán ít hơn $10$ máy. \dien{$0$}
+$\begin{array}{l|cccccc}\text{Tháng}&1&2&3&4&5&6\\\hline \text{Số máy bán}&{{a}}&{{a+10}}&10&{{a}}&{{a+10}}&{{a+20}}\end{array}$
+\thenhieu{$\frac{1}{6}$}{$\frac{5}{6}$}
+\loigiai{Không có tháng nào bán ít hơn $10$ máy.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Chọn ngẫu nhiên một tháng trong sáu tháng được ghi. Tính xác suất chọn được tháng bán trên $10$ máy.
+\begin{tikzpicture}[x=.74cm,y=.46cm]
+\draw[->] (0,0)--(6.85,0) node[right] {Tháng};
+\draw[->] (0,0)--(0,5.45) node[above] {Số máy};
+\foreach \y in {1,...,5} {
+  \draw[gray!45] (0,\y)--(6.5,\y);
+  \pgfmathtruncatemacro{\nhan}{10*\y}
+  \node[left] at (0,\y) {$\nhan$};
+}
+\foreach \x/\y in {1/2,2/4,3/3,4/2,5/5,6/4} {
+  \draw[fill=teal!27] ({\x-.24},0) rectangle ({\x+.24},\y);
+  \node[below] at (\x,0) {$\x$};
+}
+\end{tikzpicture}
+\shortans{1}
+\saithuong{5/6}{Hãy kiểm tra từng cột, kể cả các cột thấp nhất.}
+\loigiai{Có $6$ kết quả thuận lợi trong $6$ kết quả đồng khả năng. Xác suất là $1$.}
+\end{exfb}
+
+\mannho{Chọn hai bạn}
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 2)
+Chọn ngẫu nhiên một trong sáu cặp bạn của nhóm trong bảng. Tính xác suất chọn được một nam, một nữ.
+$\begin{array}{l|cc}\text{Thành viên}&\text{Nam}&\text{Nữ}\\\hline \text{Số bạn}&{{a}}&{{4-a}}\end{array}$
+\shortans{{{(a*(4-a))/ucln(a*(4-a),6)}}/{{6/ucln(a*(4-a),6)}}}
+\saithuong{{{(a*(4-a))/ucln(a*(4-a),4)}}/{{4/ucln(a*(4-a),4)}}}{Không gian mẫu gồm các cặp bạn.}
+\loigiai{Mỗi bạn nam ghép được với ${{4-a}}$ bạn nữ, nên có ${{a*(4-a)}}$ cặp thuận lợi. Xác suất là $\frac{{{(a*(4-a))/ucln(a*(4-a),6)}}}{{{6/ucln(a*(4-a),6)}}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Chọn ngẫu nhiên một cặp bạn trong nhóm, mọi cặp đều đồng khả năng. Nhóm gồm hai nam và hai nữ. Tính xác suất chọn được hai bạn nữ.
+\shortans{1/6}
+\saithuong{1/4}{Mỗi kết quả là một cặp bạn. Hãy đếm tất cả các cặp.}
+\loigiai{Chỉ có một cặp gồm cả hai bạn nữ trong sáu cặp. Xác suất là $\frac{1}{6}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{3}
+%@ a = chon(1, 2)
+Chọn ngẫu nhiên một cặp bạn trong các cặp được đếm ở bảng. Nối biến cố với xác suất.
+$\begin{array}{l|c}\text{Cặp cùng giới}&{{a}}\\\hline \text{Cặp khác giới}&{{5-a}}\end{array}$
+\pair{Hai bạn cùng giới.}{$\frac{{{a}}}{5}$}
+\pair{Một nam, một nữ.}{$\frac{{{5-a}}}{5}$}
+\loigiai{Có năm cặp được xét. Mỗi xác suất bằng số cặp thuận lợi chia cho năm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Chọn ngẫu nhiên một cặp bạn trong các cặp được đếm ở bảng. Tính xác suất chọn được cặp có ít nhất một bạn nữ.
+$\begin{array}{l|c}\text{Cặp có ít nhất một nữ}&{{a+3}}\\\hline \text{Tổng số cặp}&7\end{array}$
+\shortans{{{(a+3)/ucln(a+3,7)}}/{{(7)/ucln(a+3,7)}}}
+\saithuong{{{(4-a)/ucln(4-a,7)}}/{{(7)/ucln(4-a,7)}}}{Tử số đếm các cặp có ít nhất một bạn nữ.}
+\loigiai{Có ${{a+3}}$ kết quả thuận lợi trong $7$ kết quả đồng khả năng. Xác suất là $\frac{{{(a+3)/ucln(a+3,7)}}}{{{(7)/ucln(a+3,7)}}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Chọn ngẫu nhiên một cặp bạn trong nhóm, mọi cặp đều đồng khả năng. Nhóm có một bạn nam và ba bạn nữ. Tính xác suất chọn được hai bạn nam.
+\choice{\True $0$}{$\frac{1}{4}$ \sai{Một bạn nam chưa tạo thành cặp gồm hai nam.}}{$\frac{1}{6}$ \sai{Không có cặp gồm hai bạn nam trong nhóm.}}
+\loigiai{Nhóm chỉ có một bạn nam nên không chọn được cặp gồm hai nam.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 2)
+Chọn ngẫu nhiên một cặp bạn trong các cặp được đếm ở bảng. Tính xác suất chọn được hai bạn nữ.
+$\begin{array}{l|c}\text{Hai bạn nữ}&{{a}}\\\hline \text{Hai bạn nam}&{{3-a}}\\\hline \text{Một nam, một nữ}&5\end{array}$
+\shortans{{{(a)/ucln(a,8)}}/{{(8)/ucln(a,8)}}}
+\saithuong{{{(a)/ucln(a,3)}}/{{(3)/ucln(a,3)}}}{Các cặp khác giới cũng phải được tính vào số kết quả có thể.}
+\loigiai{Có ${{a}}$ kết quả thuận lợi trong $8$ kết quả đồng khả năng. Xác suất là $\frac{{{(a)/ucln(a,8)}}}{{{(8)/ucln(a,8)}}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Chọn ngẫu nhiên một cặp bạn trong nhóm, mọi cặp đều đồng khả năng. Nhóm có ba bạn nữ. Điền xác suất chọn được hai bạn nữ. \dien{$1$}
+\thenhieu{$\frac{1}{3}$}{$\frac{2}{3}$}
+\loigiai{Mọi cặp đều gồm hai bạn nữ nên xác suất bằng $1$.}
+\end{exdien}
+
+\end{tram}
