@@ -1,0 +1,1086 @@
+% =====================================================================
+% Toán 9 · Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp · Luyện tập chung · Bản nháp
+% Mã bài: k9-c9-lt1 · phan: hinh-hoc
+% =====================================================================
+\chude{Luyện tập chung}
+
+\begin{tram}{Dùng đường kính trong tam giác vuông}
+\muctieu{Tìm đường kính, tính góc nội tiếp và xác định kích thước của tam giác vuông từ đường tròn ngoại tiếp.}
+\yccd{Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp. Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.}
+\kinang{k9-c9-lt1:1}
+
+\mannho{Tìm đường kính và bán kính}
+
+\begin{ex}
+\muc{1}
+Đường tròn $(O)$ ngoại tiếp tam giác $ABC$. Biết $\widehat{BAC}=90^\circ$. Cạnh nào là đường kính?
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\end{tikzpicture}
+\choice{\True $BC$}{$AB$ \sai{Góc vuông chắn cạnh đối diện.}}{$AC$ \sai{Cạnh này chứa một tia của góc vuông.}}
+\loigiai{Góc nội tiếp $\widehat{BAC}$ bằng $90^\circ$ nên chắn nửa đường tròn có hai đầu mút $B$ và $C$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,5,6)
+Tam giác $ABC$ vuông tại $A$. Trung tuyến từ $A$ dài ${{a}}$ xentimét. Tính bán kính đường tròn ngoại tiếp theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Trung tuyến từ đỉnh góc vuông đi tới trung điểm cạnh huyền.}
+\loigiai{Trung điểm $O$ của cạnh huyền $BC$ là tâm đường tròn ngoại tiếp, nên $OA={{a}}$ xentimét là bán kính.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hai cạnh góc vuông của tam giác $ABC$ gặp nhau tại $A$. Trên hình, điền đoạn nối tâm đường tròn ngoại tiếp với đỉnh góc vuông. \dien{$OA$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{$BC$}{$AB$}
+\loigiai{Đỉnh góc vuông là $A$. Trung điểm $O$ của cạnh huyền là tâm đường tròn ngoại tiếp, nên đoạn cần tìm là $OA$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6)
+Trong mỗi khung tam giác vuông, một thanh nối đỉnh góc vuông với trung điểm cạnh huyền. Nối độ dài thanh với đường kính vành tròn đi qua ba đỉnh.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{${{a}}$ xentimét}{${{2*a}}$ xentimét}
+\pair{${{a+2}}$ xentimét}{${{2*(a+2)}}$ xentimét}
+\loigiai{Thanh nối tâm với một đỉnh nên dài bằng bán kính. Nhân đôi độ dài thanh để được đường kính.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(20,22,24)
+Tam giác $ABC$ có đường tròn ngoại tiếp đường kính $BC={{a}}$ xentimét. Điểm nào cách cả ba đỉnh một khoảng bằng nửa độ dài $BC$?
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\end{tikzpicture}
+\choice{\True Trung điểm của $BC$}{Trung điểm của $AB$ \sai{Hãy tìm tâm trên đoạn nối hai đầu đường kính.}}{Đỉnh $A$ \sai{Đỉnh này nằm trên đường tròn.}}
+\loigiai{Tâm là trung điểm của đường kính $BC$. Khoảng cách từ tâm đến mỗi đỉnh bằng bán kính.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(7,8,9)
+Đường tròn $(O)$ ngoại tiếp tam giác $ABC$, với $B,O,C$ thẳng hàng và $OB={{a}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{$BC$ là đường kính.}
+\dongsai{Cạnh huyền của tam giác $ABC$ là $AC$.}{Góc tại $A$ chắn nửa đường tròn.}
+\dong{$OC={{a}}$ xentimét.}
+\loigiai{Vì $\widehat{BAC}$ chắn nửa đường tròn nên tam giác vuông tại $A$. Cạnh huyền là $BC$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(21,23,25)
+Tam giác $ABC$ vuông tại $A$. Tổng khoảng cách từ tâm đường tròn ngoại tiếp đến ba đỉnh là ${{3*a}}$ xentimét. Tính bán kính theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Ba khoảng cách từ tâm đến các đỉnh đều là bán kính.}
+\loigiai{Chia tổng ba khoảng cách bằng nhau cho $3$, ta được bán kính ${{a}}$ xentimét.}
+\end{exfb}
+
+\mannho{Tính góc và cung trong nửa đường tròn}
+
+\begin{ex}
+\muc{2}
+Cho tam giác $ABC$ vuông tại $A$ và đường tròn ngoại tiếp $(O)$. Cung $BC$ chứa $A$ có số đo bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $180^\circ$}{$90^\circ$ \sai{Số đo góc vuông và số đo nửa đường tròn khác nhau.}}{$360^\circ$ \sai{Cung cần xét chỉ là một phần của đường tròn.}}
+\loigiai{Cạnh huyền $BC$ là đường kính nên cung $BC$ chứa $A$ là một nửa đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(55,60,65)
+Trên đường tròn ngoại tiếp tam giác $ABC$ vuông tại $A$, biết $\widehat{ACB}={{a}}^\circ$. Điền số đo cung $AB$ thuộc nửa đường tròn chứa $A$. \dien{${{2*a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{360-2*a}}^\circ$}
+\loigiai{Góc $\widehat{ACB}$ chắn cung $AB$ thuộc nửa đường tròn chứa $A$, nên số đo cung gấp đôi số đo góc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(48,52,56)
+Tam giác $ABC$ vuông tại $A$, có tâm đường tròn ngoại tiếp là $O$. Biết $\widehat{AOC}={{a}}^\circ$. Tính số đo góc $\widehat{ABC}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{So sánh góc nội tiếp với góc ở tâm cùng chắn cung nhỏ.}
+\loigiai{Hai góc cùng chắn cung nhỏ $AC$, nên $\widehat{ABC}=\dfrac{{{a}}^\circ}{2}={{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(32,34,36)
+Cho hai tam giác $ABC$ cùng vuông tại $A$. Với mỗi tam giác, nối số đo cung nhỏ $AC$ của đường tròn ngoại tiếp với số đo $\widehat{ABC}$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{${{2*a}}^\circ$}{${{a}}^\circ$}
+\pair{${{2*(a+8)}}^\circ$}{${{a+8}}^\circ$}
+\loigiai{Góc $\widehat{ABC}$ chắn cung nhỏ $AC$ nên có số đo bằng một nửa số đo cung đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(75,77,79)
+Tam giác $ABC$ vuông tại $A$, có $\widehat{ABC}={{a}}^\circ$. Chọn số đo cung $AC$ không chứa $B$ của đường tròn ngoại tiếp.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True ${{2*a}}^\circ$}{${{a}}^\circ$ \sai{Đây là số đo góc nội tiếp.}}{${{180-2*a}}^\circ$ \sai{Đây là số đo phần cung còn lại trên cùng nửa đường tròn.}}
+\loigiai{Góc $\widehat{ABC}$ chắn cung $AC$ không chứa $B$, nên số đo cung là $2\cdot {{a}}^\circ={{2*a}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(57,58,59)
+Đường tròn $(O)$ ngoại tiếp tam giác $ABC$ vuông tại $A$. Biết $\widehat{AOC}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{$BC$ là đường kính.}
+\dong{Hai góc $\widehat{AOB}$ và $\widehat{AOC}$ kề bù.}
+\dongsai{Cung nhỏ $AB$ có số đo ${{a}}^\circ$.}{Số đo cung nhỏ lấy theo góc ở tâm có hai cạnh qua hai đầu mút cung.}
+\loigiai{Số đo cung nhỏ $AB$ là $\widehat{AOB}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(52,55,57)
+Tam giác $ABC$ vuông tại $A$, có tâm đường tròn ngoại tiếp là $O$ và $\widehat{AOC}={{a}}^\circ$. Tính số đo cung lớn $AB$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{180+a}}}
+\saithuong{{{180-a}}}{Đi theo cung lớn qua đầu kia của đường kính rồi mới đến đỉnh góc vuông.}
+\loigiai{Cung lớn $AB$ gồm cung nhỏ $AC$ và nửa đường tròn $CB$ không chứa $A$. Số đo bằng ${{a}}^\circ+180^\circ={{180+a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính và chọn độ dài phù hợp}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4,5)
+Tam giác $ABC$ vuông tại $A$ có bán kính đường tròn ngoại tiếp là ${{a}}$ xentimét. Độ dài $AB$ tính theo xentimét phải thỏa mãn điều kiện nào?
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $0<AB<{{2*a}}$}{$0<AB<{{a}}$ \sai{Cận trên cần lấy theo cạnh huyền.}}{$AB>{{2*a}}$ \sai{Cạnh góc vuông ngắn hơn cạnh huyền.}}
+\loigiai{Cạnh huyền là đường kính nên dài ${{2*a}}$ xentimét. Độ dài cạnh góc vuông dương và nhỏ hơn độ dài đó.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6,7)
+Một tấm mica tam giác $ABC$ vuông tại $A$ có bán kính đường tròn ngoại tiếp là ${{5*a}}$ xentimét. Điền độ dài cạnh $BC$ dùng trong định lí Pythagore. \dien{${{10*a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{${{5*a}}$ xentimét}{${{15*a}}$ xentimét}
+\loigiai{Cạnh huyền $BC$ là đường kính nên dài gấp đôi bán kính.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Ba lỗ khoan $A$, $B$, $C$ trên vành một tấm tròn có đường kính ${{5*a}}$ xentimét. Biết $\widehat{BAC}=90^\circ$ và $AB={{3*a}}$ xentimét. Tính $AC$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Tính hiệu hai bình phương rồi lấy căn bậc hai số học.}
+\loigiai{Góc $\widehat{BAC}$ chắn nửa đường tròn nên $BC={{5*a}}$ xentimét. Bộ ba $3,4,5$ cùng nhân với ${{a}}$ cho $AC={{4*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,4)
+Vành tròn qua ba đỉnh của một khung tam giác vuông có bán kính ${{13*a/2}}$ xentimét. Nối mỗi độ dài có thể chọn cho một cạnh góc vuông với độ dài cạnh góc vuông còn lại.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{${{5*a}}$ xentimét}{${{12*a}}$ xentimét}
+\pair{${{12*a}}$ xentimét}{${{5*a}}$ xentimét}
+\loigiai{Cạnh huyền dài ${{13*a}}$ xentimét. Hai cạnh góc vuông ứng với bộ ba $5,12,13$ cùng nhân với ${{a}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(13,14,16)
+Một nẹp nối hai đỉnh $B$, $C$ của tấm gỗ tam giác $ABC$ vuông tại $A$. Vành tròn qua ba đỉnh có bán kính ${{a}}$ xentimét. Phương trình tính chiều dài nẹp là $x^2={{4*a*a}}$, với hai nghiệm $x={{2*a}}$ và $x={{-2*a}}$. Chọn nghiệm phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\True $x={{2*a}}$}{$x={{-2*a}}$ \sai{Độ dài phải dương.}}{Cả hai nghiệm \sai{Đối chiếu từng nghiệm với điều kiện của độ dài.}}
+\loigiai{Nẹp là đường kính $BC$ và có độ dài dương, nên nhận $x={{2*a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Một vành tròn bán kính $5$ xentimét phải đi qua ba đỉnh của khung $ABC$ vuông tại $A$. Người thợ định dùng thanh dài $11$ xentimét làm cạnh $AB$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Cạnh huyền $BC$ dài $10$ xentimét.}
+\dongsai{Thanh dài $11$ xentimét dùng được vì độ dài dương.}{Cần so sánh độ dài thanh với cạnh huyền.}
+\loigiai{Thanh dài hơn cạnh huyền nên không thể dùng làm cạnh góc vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,15,17)
+Vành tròn qua ba đỉnh của một giá đỡ tam giác vuông $ABC$. Dây cung $BC$ bị góc vuông tại $A$ chắn và dài ${{2*a}}$ xentimét. Một thanh chống nối tâm vành với đỉnh $A$. Tính độ dài thanh chống theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.65,0){B}
+\tkzDefPoint(1.65,0){C}
+\tkzDefPoint(0.462,1.584){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(B,C,A,O)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Thanh chống nối tâm với một điểm trên vành.}
+\loigiai{Góc vuông tại $A$ chắn nửa đường tròn, nên $BC$ là đường kính. Thanh chống là bán kính, bằng nửa $BC$, tức ${{a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nối góc ở đỉnh với góc tại hai tâm}
+\muctieu{Dùng góc nội tiếp và các đường phân giác trong để tính góc tại hai tâm và độ dài cung trên đường tròn ngoại tiếp tam giác đều.}
+\yccd{Giải thích được mối liên hệ giữa số đo góc nội tiếp và số đo góc ở tâm cùng chắn một cung. Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.}
+\kinang{k9-c9-lt1:2}
+
+\mannho{Đọc góc ở đỉnh qua hai tâm}
+
+\begin{ex}
+\muc{1}
+Tam giác nhọn $ABC$ có tâm đường tròn ngoại tiếp $O$ và tâm đường tròn nội tiếp $I$. Góc nào cùng chắn cung nhỏ $BC$ với $\widehat{BAC}$?
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\choice{\True $\widehat{BOC}$}{$\widehat{BAI}$ \sai{Đỉnh của góc này nằm trên đường tròn ngoại tiếp.}}{$\widehat{AOB}$ \sai{Hai cạnh của góc này đi qua hai đầu mút của một cung khác.}}
+\loigiai{Góc $\widehat{BOC}$ có đỉnh tại tâm đường tròn ngoại tiếp và hai cạnh qua $B$, $C$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(56,60,64)
+Tam giác nhọn $ABC$ có tâm đường tròn ngoại tiếp $O$ và tâm đường tròn nội tiếp $I$. Biết $\widehat{BOC}={{a}}^\circ$. Tính số đo $\widehat{BAI}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\shortans{{{a/4}}}
+\saithuong{{{a/2}}}{Góc nội tiếp tại đỉnh được chia tiếp thành hai góc bằng nhau.}
+\loigiai{Góc $\widehat{BAC}$ bằng nửa góc $\widehat{BOC}$. Tia $AI$ là phân giác của $\widehat{BAC}$, nên $\widehat{BAI}={{a/4}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(32,34,36)
+Điểm $I$ là tâm đường tròn nội tiếp tam giác nhọn $ABC$. Biết $\widehat{IAC}={{a}}^\circ$. Điền số đo góc nội tiếp chắn cung nhỏ $BC$ của đường tròn ngoại tiếp. \dien{${{2*a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{90-a}}^\circ$}
+\loigiai{Góc cần tìm là $\widehat{BAC}$. Tia $AI$ là tia phân giác nên số đo góc cần tìm gấp đôi số đo $\widehat{IAC}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(25,26,27)
+Trong mỗi tam giác nhọn $ABC$, $I$ là tâm đường tròn nội tiếp và $O$ là tâm đường tròn ngoại tiếp. Nối số đo $\widehat{BAI}$ với số đo $\widehat{BOC}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\pair{${{a}}^\circ$}{${{4*a}}^\circ$}
+\pair{${{a+3}}^\circ$}{${{4*(a+3)}}^\circ$}
+\loigiai{Nhân đôi số đo $\widehat{BAI}$ để được $\widehat{BAC}$. Nhân đôi tiếp để được số đo $\widehat{BOC}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(88,92,96)
+Tam giác nhọn $ABC$ có tâm đường tròn ngoại tiếp $O$ và tâm đường tròn nội tiếp $I$. Biết $\widehat{BOC}={{a}}^\circ$. Chọn tổng $\widehat{BAI}+\widehat{IAC}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\choice{\True ${{a/2}}^\circ$}{${{a/4}}^\circ$ \sai{Kết quả này chỉ là số đo của một góc nhỏ do tia phân giác tạo ra.}}{${{a}}^\circ$ \sai{Em đang dùng nguyên số đo góc ở tâm của đường tròn ngoại tiếp.}}
+\loigiai{Tổng hai góc do tia $AI$ chia ra là $\widehat{BAC}$. Góc này bằng nửa góc ở tâm cùng chắn cung nhỏ $BC$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Tam giác nhọn $ABC$ có tâm đường tròn ngoại tiếp $O$ và tâm đường tròn nội tiếp $I$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\dong{Tia $AI$ là tia phân giác của $\widehat{BAC}$.}
+\dongsai{Góc $\widehat{IAC}$ là góc nội tiếp chắn cung nhỏ $BC$.}{Hai tia của góc nội tiếp cần gặp đường tròn ở $B$ và $C$.}
+\dong{Góc $\widehat{BOC}$ là góc ở tâm của đường tròn ngoại tiếp.}
+\loigiai{Góc nội tiếp chắn cung nhỏ $BC$ là $\widehat{BAC}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(38,39,40)
+Cho tam giác nhọn $ABC$ có tâm đường tròn nội tiếp $I$, với $\widehat{BAI}={{a}}^\circ$. Tính số đo cung nhỏ $BC$ của đường tròn ngoại tiếp theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(A,I)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](I)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Sau khi tính góc ở đỉnh, hãy đổi từ số đo góc nội tiếp sang số đo cung.}
+\loigiai{Tia $AI$ chia đôi góc $\widehat{BAC}$ nên góc này bằng ${{2*a}}^\circ$. Cung nhỏ $BC$ bị góc đó chắn, nên số đo cung là ${{4*a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính góc giữa hai đường phân giác}
+
+\begin{exdien}
+\muc{2}
+Điểm $I$ là tâm đường tròn nội tiếp tam giác $ABC$. Muốn dùng hai góc kề cạnh $BC$ để tính $\widehat{BIC}$, điền góc còn thiếu trong tổng $\widehat{IBC}+$ \dien{$\widehat{ICB}$} $+\widehat{BIC}=180^\circ$.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\thenhieu{$\widehat{IAC}$}{$\widehat{ABC}$}
+\loigiai{Ba góc ở các đỉnh $B$, $C$, $I$ của tam giác $BIC$ có tổng bằng $180^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(21,22,23)
+Điểm $I$ là tâm đường tròn nội tiếp tam giác $ABC$. Biết $\widehat{IBC}={{a}}^\circ$ và $\widehat{ICB}=40^\circ$. Tính $\widehat{BIC}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\shortans{{{140-a}}}
+\saithuong{{{a+40}}}{Lấy tổng ba góc của tam giác trừ tổng hai góc đã biết.}
+\loigiai{Trong tam giác $BIC$, ta có $\widehat{BIC}=180^\circ-{{a}}^\circ-40^\circ={{140-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(64,68,72)
+Tam giác nhọn $ABC$ có tâm đường tròn nội tiếp $I$ và $\widehat{BAC}={{a}}^\circ$. Tổng $\widehat{IBC}+\widehat{ICB}$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\choice{\True ${{90-a/2}}^\circ$}{${{180-a}}^\circ$ \sai{Tổng này dùng cả góc tại mỗi đỉnh, chưa chia đôi theo tia phân giác.}}{${{a/2}}^\circ$ \sai{Góc đã cho ở đỉnh còn lại, hãy trừ nó khỏi tổng ba góc trước.}}
+\loigiai{Hai tia $BI$ và $CI$ chia đôi các góc tại $B$ và $C$. Vì vậy tổng cần tìm bằng $\dfrac{180^\circ-{{a}}^\circ}{2}={{90-a/2}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(20,22)
+Trong mỗi tam giác nhọn $ABC$, $I$ là tâm đường tròn nội tiếp. Nối nửa số đo $\widehat{BAC}$ với số đo $\widehat{BIC}$.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\pair{${{a}}^\circ$}{${{90+a}}^\circ$}
+\pair{${{a+10}}^\circ$}{${{100+a}}^\circ$}
+\loigiai{Hai góc của tam giác $BIC$ tại $B$ và $C$ có tổng bằng nửa tổng hai góc tương ứng của tam giác $ABC$. Vì vậy $\widehat{BIC}$ bằng $90^\circ$ cộng nửa số đo $\widehat{BAC}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(35,36,37)
+Tam giác nhọn $ABC$ có tâm đường tròn nội tiếp $I$. Biết $\widehat{ABC}+\widehat{ACB}={{2*(a+15)}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\dong{$\widehat{IBC}+\widehat{ICB}={{a+15}}^\circ$.}
+\dongsai{$\widehat{BIC}=90^\circ-{{a+15}}^\circ$.}{Tổng các góc của tam giác đầy đủ phải được dùng ở bước này.}
+\loigiai{Phải lấy $180^\circ$ trừ tổng hai góc ở $B$ và $C$ của tam giác $BIC$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(72,76,100)
+Tam giác nhọn $ABC$ có tâm đường tròn ngoại tiếp $O$ và tâm đường tròn nội tiếp $I$. Biết $\widehat{BOC}={{a}}^\circ$ và $\widehat{BIC}=90^\circ+\dfrac{\widehat{BOC}}{4}$. Điền số đo $\widehat{BIC}$. \dien{${{90+a/4}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\thenhieu{${{90+a/2}}^\circ$}{${{180-a/2}}^\circ$}
+\loigiai{Góc $\widehat{BAC}$ bằng $\dfrac{\widehat{BOC}}{2}$. Vì $\widehat{BIC}=90^\circ+\dfrac{\widehat{BAC}}{2}$ nên cộng $90^\circ$ với một phần tư số đo $\widehat{BOC}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(74,76,78)
+Tam giác nhọn $ABC$ có tâm đường tròn nội tiếp $I$. Biết $\widehat{BIC}={{90+a/2}}^\circ$ và $\widehat{BIC}=90^\circ+\dfrac{\widehat{BAC}}{2}$. Tính số đo góc nội tiếp chắn cung nhỏ $BC$ của đường tròn ngoại tiếp theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.455,1.56){A}
+\tkzDefPoint(-1.5,-0.625){B}
+\tkzDefPoint(1.5,-0.625){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0.2549510,0.1596568){I}
+\tkzDrawCircle(O,B)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawSegment(I,B)
+\tkzDrawSegment(I,C)
+\tkzDrawPoints(A,B,C,O,I)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Hiệu giữa góc tại $I$ và góc vuông mới là nửa góc ở đỉnh $A$.}
+\loigiai{Lấy $\widehat{BIC}$ trừ $90^\circ$ rồi nhân đôi, ta được $\widehat{BAC}={{a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính độ dài cung của vành ngoại tiếp}
+
+\begin{ex}
+\muc{2}
+Cho tam giác đều $ABC$ và đường tròn ngoại tiếp $(O)$. Độ dài cung nhỏ $BC$ bằng phần nào của chu vi đường tròn?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\end{tikzpicture}
+\choice{\True $\dfrac{1}{3}$}{$\dfrac{1}{6}$ \sai{Số đo góc ở đỉnh chỉ bằng nửa số đo góc ở tâm cùng chắn cung nhỏ.}}{$\dfrac{2}{3}$ \sai{Phần này ứng với cung qua đỉnh còn lại của tam giác.}}
+\loigiai{Góc ở đỉnh $A$ bằng $60^\circ$, nên cung nhỏ $BC$ có số đo $120^\circ$, bằng một phần ba số đo cả đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Vành tròn qua ba đỉnh của tấm biển tam giác đều $ABC$ có chu vi ${{3*a}}\pi$ xentimét. Điền độ dài cung nhỏ $BC$. \dien{${{a}}\pi$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\end{tikzpicture}
+\thenhieu{${{2*a}}\pi$ xentimét}{${{3*a}}\pi$ xentimét}
+\loigiai{Cung nhỏ $BC$ là một trong ba cung bằng nhau, nên độ dài của nó bằng một phần ba chu vi vành.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,7,9)
+Một vành tròn ngoại tiếp khung tam giác đều $ABC$. Cung nhỏ $BC$ dài ${{a}}\pi$ xentimét. Tính đường kính vành theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Tính chu vi từ một trong ba cung bằng nhau rồi chia cho số pi.}
+\loigiai{Chu vi bằng ba lần độ dài cung nhỏ $BC$, tức ${{3*a}}\pi$ xentimét. Vì chu vi bằng đường kính nhân với $\pi$, đường kính là ${{3*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(10,11,12)
+Trên mỗi vành tròn ngoại tiếp khung tam giác đều $ABC$, nối độ dài cung nhỏ $BC$ với chu vi vành.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\end{tikzpicture}
+\pair{${{a}}\pi$ xentimét}{${{3*a}}\pi$ xentimét}
+\pair{${{a+4}}\pi$ xentimét}{${{3*(a+4)}}\pi$ xentimét}
+\loigiai{Ba đỉnh của tam giác đều chia vành thành ba cung bằng nhau. Nhân độ dài một cung với $3$ để được chu vi.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5,6)
+Đĩa tròn bán kính ${{a}}$ xentimét tiếp xúc với ba cạnh của một khung tam giác đều $ABC$. Một vành tròn khác đi qua cả ba đỉnh của khung. Chọn chu vi của vành.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,-0.8){D}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(O,D)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,D)
+\tkzDrawPoints(A,B,C,O,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True ${{4*a}}\pi$ xentimét}{${{2*a}}\pi$ xentimét \sai{Đây là chu vi đĩa tròn tiếp xúc với ba cạnh.}}{${{8*a}}\pi$ xentimét \sai{Khi đã có đường kính, chỉ cần nhân với số pi để được chu vi.}}
+\loigiai{Bán kính ngoại tiếp tam giác đều gấp đôi bán kính nội tiếp. Chu vi vành bằng $2\cdot {{2*a}}\pi={{4*a}}\pi$ xentimét.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Hai vành trong và ngoài của một họa tiết lần lượt nội tiếp và ngoại tiếp tam giác đều $ABC$, cùng tâm $O$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,-0.8){D}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(O,D)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(O,C)
+\tkzDrawPoints(A,B,C,O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\end{tikzpicture}
+\dong{Bán kính vành ngoài gấp đôi bán kính vành trong.}
+\dong{Hai tia $OB$ và $OC$ xác định một góc ở tâm chung.}
+\dongsai{Hai cung nhỏ ứng với góc ở tâm đó có cùng độ dài.}{Với cùng số đo góc ở tâm, cung trên vành lớn dài hơn.}
+\loigiai{Với cùng góc ở tâm, độ dài cung tỉ lệ với bán kính, nên cung nhỏ trên vành ngoài dài gấp đôi cung tương ứng trên vành trong.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6,9,21)
+Một đĩa tròn tiếp xúc ba cạnh của khung tam giác đều $ABC$ và có bán kính ${{a}}$ xentimét. Điền độ dài cung nhỏ $BC$ của vành tròn đi qua ba đỉnh. \dien{${{4*a/3}}\pi$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,1.6){A}
+\tkzDefPoint(-1.3856406,-0.8){B}
+\tkzDefPoint(1.3856406,-0.8){C}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(0,-0.8){D}
+\tkzDrawCircle(O,A)
+\tkzDrawCircle(O,D)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,D)
+\tkzDrawPoints(A,B,C,O,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[right](O)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{${{2*a/3}}\pi$ xentimét}{${{4*a}}\pi$ xentimét}
+\loigiai{Vành có bán kính ${{2*a}}$ xentimét, nên chu vi là ${{4*a}}\pi$ xentimét. Cung nhỏ $BC$ dài bằng một phần ba chu vi vành.}
+\end{exdien}
+
+\end{tram}
