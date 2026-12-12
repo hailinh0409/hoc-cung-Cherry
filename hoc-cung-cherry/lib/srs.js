@@ -27,21 +27,30 @@ export function redoResult(row, ok, today = vnDay()) {
 }
 
 // Chuỗi ngày học: mỗi ngày đạt mục tiêu (qua 1 màn hoặc làm xong 1 lượt ôn) thì +1.
-// Lỡ đúng 1 ngày mà còn lá chắn thì tự dùng lá chắn để giữ chuỗi. Cứ 7 ngày liên tiếp được thêm 1 lá chắn (tối đa 2).
+// Đóng băng chuỗi (p.shields, trước gọi là lá chắn): lỡ k ngày mà còn ít nhất k đóng băng thì tự dùng k cái để giữ chuỗi.
+// Có 1 cái lúc đầu, cứ 7 ngày liên tiếp được tặng 1, mua thêm bằng Quả Cherry vàng (FZ_GIA); giữ tối đa FZ_MAX (12/12/2026).
+export const FZ_MAX = 2;
 export function nextStreak(p, today = vnDay()) {
   const last = p.last_day ? String(p.last_day).slice(0, 10) : null;
   if (last === today) return null;
-  let streak = p.streak || 0, shields = p.shields ?? 1, shieldUsed = false;
+  let streak = p.streak || 0, shields = Math.min(FZ_MAX, p.shields ?? 1), shieldUsed = 0;
   const gap = last ? dayDiff(last, today) : null;
   if (gap === 1) streak += 1;
-  else if (gap === 2 && shields > 0) { shields -= 1; streak += 1; shieldUsed = true; }
+  else if (gap >= 2 && shields >= gap - 1) { shields -= gap - 1; streak += 1; shieldUsed = gap - 1; }
   else streak = 1;
-  if (streak % 7 === 0) shields = Math.min(2, shields + 1);
+  if (streak % 7 === 0) shields = Math.min(FZ_MAX, shields + 1);
   return { streak, best_streak: Math.max(p.best_streak || 0, streak), last_day: today, shields, shieldUsed };
 }
-// Chuỗi đang hiển thị (đã đứt nếu quá 1 ngày mà không có lá chắn)
+// Chuỗi đang hiển thị (đã đứt nếu số ngày lỡ nhiều hơn số đóng băng đang có)
 export function liveStreak(p, today = vnDay()) {
   if (!p.last_day) return 0;
   const gap = dayDiff(String(p.last_day).slice(0, 10), today);
-  return gap <= 1 || (gap === 2 && (p.shields || 0) > 0) ? p.streak || 0 : 0;
+  return gap <= 1 || gap - 1 <= (p.shields ?? 1) ? p.streak || 0 : 0;
+}
+// Máy chủ (lib/validate.js): số đóng băng em giữ không được vượt số cũ + số vừa mua + số được tặng (mốc 7 ngày mới đạt)
+export function fzToiDa(o, n, mua) {
+  const os = Math.min(FZ_MAX, o.shields ?? 1), a = Math.floor(Number(o.streak) || 0), b = Math.floor(Number(n.streak) || 0);
+  const doiNgay = n.last_day && n.last_day !== o.last_day;
+  const tang = !doiNgay ? 0 : b > a ? Math.floor(b / 7) - Math.floor(a / 7) : Math.floor(b / 7);
+  return Math.min(FZ_MAX, os + mua + Math.max(0, tang));
 }

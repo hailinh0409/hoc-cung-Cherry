@@ -82,7 +82,7 @@ function reconcile(sent,r){if(!r||!P)return;if(r.xp<sent.xp)P.xp-=sent.xp-r.xp;i
   // gói tin chỉ gồm phần đã đổi (client/app.js pushMine): không gửi spent thì không chỉnh
   if('spent' in sent)P.spent=r.spent+Math.max(0,(P.spent||0)-(sent.spent||0));
   // Quả Cherry vàng: phần máy chủ chưa nhận (xô quả) thì trừ lại; số thưởng do máy chủ tính thì lấy của máy chủ
-  if('gc' in sent&&r.gc!=null&&r.gc<sent.gc)P.gc=Math.max(0,(P.gc||0)-(sent.gc-r.gc));for(const f of ['gc0','gcm','gcL','gcH'])if(r[f]!=null)P[f]=r[f];save()}
+  if('gc' in sent&&r.gc!=null&&r.gc<sent.gc)P.gc=Math.max(0,(P.gc||0)-(sent.gc-r.gc));for(const f of ['gc0','gcm','gcL','gcH','fzm'])if(r[f]!=null)P[f]=r[f];if(r.fz!=null&&P.st&&r.fz<(P.st.shields??1))P.st.shields=r.fz;save()}
 /* hình TikZ đã dịch */
 const TIKZ_RE=/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g;
 // Hình từng bước (\begin{hinhbuoc}): mỗi bước là một khung đã dịch, khóa trong FIGS là hbFrame(tikz,k) (lib/latex.js).
