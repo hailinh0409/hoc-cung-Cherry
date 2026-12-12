@@ -1,0 +1,562 @@
+% =====================================================================
+% Toán 8 · Chương I. Đa thức · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b5 · phan: dai-so
+% =====================================================================
+\chude{Phép chia đa thức cho đơn thức}
+
+\begin{tram}{Chia đơn thức cho đơn thức}
+\muctieu{Kiểm tra chia hết, chia hệ số và trừ số mũ của từng biến.}
+\yccd{8.A2 · Thực hiện được phép chia hết một đơn thức cho một đơn thức.}
+\kinang{k8-b5:1}
+
+\mannho{Chia hết không}
+\begin{expl}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Xếp các đơn thức theo khả năng chia hết cho $x^{{{n}}}$.
+\nhom{Chia hết}{$x^{{{n}}}$}{$x^{{{n+1}}}y$}
+\nhom{Không chia hết}{$x^{{{n-1}}}$ \sai{Số mũ của $x$ ở đơn thức bị chia nhỏ hơn.}}
+\loigiai{Xét số mũ của $x$ trong từng đơn thức bị chia.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Điền đơn thức mà $y^{{{n}}}$ chia hết. \dien{$2y^{{{n-1}}}$}
+\thenhieu{$y^{{{n+1}}}$}
+\loigiai{Ở thẻ đúng, số mũ của $y$ nhỏ hơn số mũ của $y$ trong đơn thức bị chia.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Xếp các đơn thức theo khả năng chia hết cho $z^{{{n}}}$.
+\nhom{Chia hết}{$2z^{{{n+1}}}$}
+\nhom{Không chia hết}{$z^{{{n-1}}}u$ \sai{Số mũ của $z$ chưa đủ.}}{$3u^{{{n+1}}}$ \sai{Đơn thức bị chia thiếu biến $z$.}}
+\loigiai{Chỉ một đơn thức có số mũ của $z$ từ ${{n}}$ trở lên.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+$x^2y$ có chia hết cho $xy^2$ không?
+\choice{Có, vì số mũ của $x$ ở đơn thức bị chia lớn hơn. \sai{Cần so sánh số mũ của từng biến, kể cả $y$.}}{\True Không, vì số mũ của $y$ ở đơn thức bị chia nhỏ hơn.}
+\loigiai{Số mũ của $y$ trong đơn thức bị chia là $1$, nhỏ hơn $2$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Xếp các đơn thức theo khả năng chia hết cho $uv^{{{n}}}$.
+\nhom{Chia hết}{$u^2v^{{{n}}}$}{$3uv^{{{n+1}}}$}
+\nhom{Không chia hết}{$4v^{{{n+1}}}$ \sai{Đơn thức bị chia thiếu biến $u$.}}
+\loigiai{Kiểm tra cả hai biến $u$ và $v$ trong mỗi đơn thức bị chia.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phép chia với nhận xét đúng.
+\pair{$a^2b:ab^2$}{Số mũ của $b$ chưa đủ.}
+\pair{$ab^2:a^2b$}{Số mũ của $a$ chưa đủ.}
+\pair{$a^2b^2:ab$}{Chia hết.}
+\loigiai{So sánh số mũ của từng biến trong hai đơn thức.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ n = chon(2, 3)
+Xếp các đơn thức theo khả năng chia hết cho $6p^{{{n}}}q^2$.
+\nhom{Chia hết}{$-3p^{{{n}}}q^3$}
+\nhom{Không chia hết}{$6p^{{{n+1}}}q$ \sai{Số mũ của $q$ chưa đủ.}}{$12p^{{{n-1}}}q^2$ \sai{Số mũ của $p$ chưa đủ.}}
+\loigiai{Hệ số của thương có thể là phân số. Điều kiện chia hết xét số mũ của $p$ và $q$.}
+\end{expl}
+
+\mannho{Trừ số mũ}
+\begin{ex}
+\muc{1}
+%@ n = chon(3, 4, 5)
+Chọn thương của $6x^{{{n}}}:2x$.
+\choice{\True $3x^{{{n-1}}}$}{$3x^{{{n+1}}}$ \sai{Cộng số mũ là quy tắc của phép nhân.}}{$3x^{{{n}}}$ \sai{Cần chia cả phần biến cho $x$.}}
+\loigiai{Chia hệ số được $3$ và trừ hai số mũ của $x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(3, 4, 5)
+Điền thương của $y^{{{n}}}:y^2$. \dien{$y^{{{n-2}}}$}
+\thenhieu{$y^{{{n+2}}}$}
+\loigiai{Số mũ của $y$ trong thương là ${{n}}-2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(4, 5, 6)
+Tìm số mũ của $z$ trong thương $10z^{{{n}}}:5z$.
+\shortans{{{n-1}}}
+\saithuong{{{n+1}}}{Khi chia hai lũy thừa cùng cơ số, lấy số mũ của lũy thừa bị chia trừ số mũ của lũy thừa chia.}
+\loigiai{Thương là $2z^{{{n-1}}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Một tấm bìa hình chữ nhật có diện tích $8u^3$ xentimét vuông và chiều rộng $2u$ xentimét, với $u>0$. Tìm chiều dài theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.1,0){B}
+\tkzDefPoint(4.1,1.45){C}
+\tkzDefPoint(0,1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[left=3pt] at (0,.725) {$2u$};
+\node at (2.05,.725) {$8u^3$};
+\end{tikzpicture}
+\choice{\True $4u^2$}{$4u^3$ \sai{Chia cả phần biến của diện tích cho phần biến của chiều rộng.}}
+\loigiai{Chiều dài là $8u^3:2u=4u^2$ xentimét.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Nối mỗi phép chia với thương tương ứng.
+\pair{$v^{{{2*n}}}:v^{{{n}}}$}{$v^{{{n}}}$}
+\pair{$2v^{{{n}}}:v^{{{n}}}$}{$2$}
+\loigiai{Hiệu hai số mũ lần lượt là $2\cdot {{n}}-{{n}}$ và $0$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Điền thương của $a^4b^2:a^2b^2$. \dien{$a^2$}
+\thenhieu{$a^2b^2$}{$a^2b$}
+\loigiai{Hai số mũ của $b$ bằng nhau nên thương không còn chứa $b$. Số mũ của $a$ giảm đi $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Chọn thương của $p^{{{n+1}}}q^{{{n+1}}}:p^{{{n}}}q$.
+\choice{\True $pq^{{{n}}}$}{$pq^{{{n+1}}}$ \sai{Cần trừ cả số mũ của $q$.}}{$p^{{{n}}}q$ \sai{Hãy tính riêng hiệu số mũ ứng với từng biến.}}
+\loigiai{Hiệu số mũ là $1$ đối với $p$ và ${{n}}$ đối với $q$.}
+\end{ex}
+
+\mannho{Hệ số thương}
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Tìm hệ số của thương $-{{4*a}}x^4y:4x^2$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Hai hệ số trái dấu cho thương âm.}
+\loigiai{Hệ số của thương là $(-{{4*a}}):4={{-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hệ số của thương ${{3*a}}y^3:3y$. \dien{${{a}}$}
+\thenhieu{${{3*a}}$}{${{-a}}$}
+\loigiai{Chia hệ số ${{3*a}}$ cho $3$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Chạm vào dòng sai khi tìm hệ số của thương ${{2*a}}z^3:(-2z)$.
+\dong{Chia hai hệ số, tính ${{2*a}}:(-2)$.}
+\dongsai{Hệ số của thương là ${{a}}$.}{Hai hệ số trái dấu cho thương âm.}
+\loigiai{Hệ số của thương là ${{-a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Tìm hệ số của thương ${{a}}u^2v:2u$.
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Chia cả hệ số cho $2$.}
+\loigiai{Hệ số của thương là ${{a}}:2={{a/2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai khi tìm hệ số của thương $-24a^2b:(-3a)$.
+\dongsai{Phép chia hai hệ số cần tính là $(-24):3$.}{Hệ số của đơn thức chia là $-3$.}
+\dong{Vì hai hệ số cùng âm nên hệ số của thương dương.}
+\loigiai{Lấy $(-24)$ chia cho $(-3)$ được $8$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 7)
+Tìm hệ số của thương $-{{2*a}}v^4:(-2v^3)$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Hai hệ số cùng âm cho thương dương.}
+\loigiai{Chia $-{{2*a}}$ cho $-2$ được ${{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phép chia với hệ số của thương.
+\pair{$-3xy:6x$}{$-0,5$}
+\pair{$-2xy:5y$}{$-0,4$}
+\loigiai{Chia $-3$ cho $6$ và chia $-2$ cho $5$.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Chia đa thức cho đơn thức}
+\muctieu{Chia từng hạng tử của đa thức cho đơn thức rồi cộng các thương.}
+\yccd{8.A2 · Thực hiện được phép chia hết một đa thức cho một đơn thức trong những trường hợp đơn giản.}
+\kinang{k8-b5:2}
+
+\mannho{Chia từng hạng tử}
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn kết quả của $({{3*a}}x^2+3x):3x$.
+\choice{\True ${{a}}x+1$}{${{a}}x+3x$ \sai{Hạng tử thứ hai cũng phải chia cho $3x$.}}
+\loigiai{Hai thương lần lượt là ${{a}}x$ và $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Điền thương của $(2y^2-{{2*a}}y):2y$. \dien{$y-{{a}}$}
+\thenhieu{$y+{{a}}$}{$y-{{2*a}}y$}
+\loigiai{Chia $2y^2$ và $-{{2*a}}y$ cho $2y$ được $y$ và $-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Một mảnh vườn hình chữ nhật có diện tích $2u^2+6u$ mét vuông và chiều rộng $2u$ mét, với $u>0$. Tìm chiều dài theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4.6,0){B}
+\tkzDefPoint(4.6,1.55){C}
+\tkzDefPoint(0,1.55){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[left=3pt] at (0,.775) {$2u$};
+\node at (2.3,.775) {$2u^2+6u$};
+\end{tikzpicture}
+\choice{\True $u+3$}{$u+6u$ \sai{Chia cả hai hạng tử của diện tích cho chiều rộng.}}
+\loigiai{Chia từng hạng tử của diện tích cho $2u$ rồi cộng, được $u+3$ mét.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Nối mỗi hạng tử của ${{3*a}}z^3-6z^2$ với thương khi chia cho $3z$.
+\pair{${{3*a}}z^3$}{${{a}}z^2$}
+\pair{$-6z^2$}{$-2z$}
+\loigiai{Mỗi hạng tử đều được chia cho cùng một đơn thức $3z$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn kết quả của $(v^3+{{a}}v^2):v$.
+\choice{\True $v^2+{{a}}v$}{$v^2+{{a}}v^2$ \sai{Chia cả hạng tử thứ hai cho $v$.}}{$v^3+{{a}}v$ \sai{Chia cả hạng tử thứ nhất cho $v$.}}
+\loigiai{Số mũ của $v$ trong mỗi hạng tử giảm đi $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền thương của $(6ab+3b^2):3b$. \dien{$2a+b$}
+\thenhieu{$2a+3b^2$}{$2ab+b$}
+\loigiai{Hai hạng tử chia cho $3b$ lần lượt được $2a$ và $b$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chọn kết quả của $(-{{2*a}}p^2q+2pq^2):(-2pq)$.
+\choice{\True ${{a}}p-q$}{${{a}}p+q$ \sai{Hạng tử thứ hai và đơn thức chia có hệ số trái dấu.}}{$-{{a}}p-q$ \sai{Hạng tử thứ nhất và đơn thức chia đều có hệ số âm.}}
+\loigiai{Hai thương lần lượt là ${{a}}p$ và $-q$.}
+\end{ex}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi tính $({{2*a}}x^2+2x):2x$.
+\dong{Hạng tử đầu chia cho $2x$ được ${{a}}x$.}
+\dongsai{Thương là ${{a}}x+2x$.}{Còn phải chia hạng tử thứ hai cho $2x$.}
+\loigiai{Thương đúng là ${{a}}x+1$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Bạn Mai viết $(y^2-{{a}}y):y=y-{{a}}y$. Sửa hạng tử thứ hai của thương. \dien{$-{{a}}$}
+\thenhieu{$-{{a}}y$}{$+{{a}}$}
+\loigiai{$(-{{a}}y):y=-{{a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi tính $(3z^3+{{3*a}}z^2):3z^2$.
+\dongsai{Chỉ cần chia hạng tử $3z^3$ cho $3z^2$.}{Cả hai hạng tử đều phải chia cho $3z^2$.}
+\dong{Hạng tử ${{3*a}}z^2$ chia cho $3z^2$ được ${{a}}$.}
+\loigiai{Thương đúng là $z+{{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Bạn An viết $(4u^2-2u):2u=2u$. Bạn đã bỏ qua bước nào?
+\choice{\True Chia hạng tử $-2u$ cho $2u$ rồi cộng thương đó.}{Chia hệ số $4$ của hạng tử đầu cho $2$. \sai{Hệ số của hạng tử đầu trong kết quả đã được chia đúng.}}
+\loigiai{Hạng tử $-2u$ cho thương $-1$, nên kết quả đúng là $2u-1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi tính $(2v^3-{{2*a}}v^2):(-2v)$.
+\dong{Hạng tử thứ nhất cho thương $-v^2$.}
+\dongsai{Hạng tử thứ hai cho thương $-{{a}}v$.}{Hạng tử thứ hai và đơn thức chia đều có hệ số âm.}
+\loigiai{Thương đúng là $-v^2+{{a}}v$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi tính $(8x^3-4x^2+4x):4x$.
+\dong{Chia từng hạng tử cho $4x$.}
+\dongsai{Kết quả là $2x^2-x+4x$.}{Cần tính cả phép chia $4x:4x$.}
+\loigiai{Kết quả đúng là $2x^2-x+1$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Bạn Bình viết $(2ab+{{2*a}}b^2):2b=a+{{2*a}}b^2$. Tìm hệ số đúng của $b$ trong thương.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Chia cả hệ số của hạng tử thứ hai cho $2$.}
+\loigiai{Hạng tử thứ hai của thương là $({{2*a}}b^2):2b={{a}}b$.}
+\end{exfb}
+
+\mannho{Hệ số kết quả}
+\begin{exfbs}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hai hệ số trong $(\square)x^2+(\square)x=({{2*a}}x^3-2x^2):2x$.
+\oso{Hệ số của $x^2$}{{{a}}}
+\oso{Hệ số của $x$}{-1}
+\loigiai{Chia ${{2*a}}$ và $-2$ cho $2$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Điền hạng tử chứa $y$ trong thương $(6y^3+{{3*a}}y^2):3y$. \dien{${{a}}y$}
+\thenhieu{${{3*a}}y$}{${{a}}y^2$}
+\loigiai{Hạng tử đó là ${{3*a}}y^2:3y$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Điền hai hệ số trong $(\square)z+(\square)=(-{{3*a}}z^2-6z):3z$.
+\oso{Hệ số của $z$}{{{-a}}}
+\oso{Hạng tử tự do}{-2}
+\loigiai{Chia $-{{3*a}}$ và $-6$ cho $3$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+Tìm hạng tử tự do của thương $(8u^2+10u):2u$.
+\shortans{5}
+\saithuong{10}{Hệ số của hạng tử thứ hai cũng cần chia cho $2$.}
+\loigiai{Hạng tử tự do là $10u:2u=5$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(6, 7, 8)
+Điền hai hệ số trong $(\square)v^2+(\square)=({{2*a}}v^3-12v):(-2v)$.
+\oso{Hệ số của $v^2$}{{{-a}}}
+\oso{Hạng tử tự do}{6}
+\loigiai{Chia ${{2*a}}$ và $-12$ cho $-2$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hạng tử của thương $(14a^2b-18ab^2):2ab$ với hệ số của nó.
+\pair{Hạng tử chứa $a$}{$7$}
+\pair{Hạng tử chứa $b$}{$-9$}
+\loigiai{Hai hạng tử của thương là $7a$ và $-9b$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Điền hai hệ số trong $(\square)p+(\square)q=({{a}}p^2q+pq^2):2pq$.
+\oso{Hệ số của $p$}{{{a/2}}}
+\oso{Hệ số của $q$}{0,5}
+\loigiai{Chia ${{a}}$ và $1$ cho $2$.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Rút gọn biểu thức có phép chia}
+\muctieu{Thực hiện phép chia rồi thu gọn biểu thức.}
+\yccd{8.A2 · Thực hiện được phép chia hết một đa thức cho một đơn thức và thu gọn kết quả trong những trường hợp đơn giản.}
+\kinang{k8-b5:3}
+
+\mannho{Chia rồi thu gọn}
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Rút gọn $(x^2+{{a}}x):x-1$.
+\choice{\True $x+{{a-1}}$}{$x+{{a+1}}$ \sai{Cần trừ $1$ ở cuối biểu thức.}}{${{a}}x$ \sai{Hạng tử chứa $x$ và hạng tử tự do không đồng dạng.}}
+\loigiai{Phép chia cho $x+{{a}}$, sau đó trừ $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Điền kết quả rút gọn của $(y^2-{{a}}y):y-y$. \dien{$-{{a}}$}
+\thenhieu{$+{{a}}$}{$y-{{a}}$}
+\loigiai{Thương là $y-{{a}}$. Trừ thêm $y$ thì hai hạng tử chứa $y$ triệt tiêu.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Rút gọn $(2z^2+{{a}}z):z+z$.
+\choice{\True $3z+{{a}}$}{$3z^2+{{a}}$ \sai{Khi cộng các hạng tử đồng dạng, phần biến giữ nguyên.}}{$2z+{{a+1}}$ \sai{Hạng tử $z$ cần cộng với hạng tử chứa $z$.}}
+\loigiai{Thương là $2z+{{a}}$, cộng thêm $z$ được $3z+{{a}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Một tấm bìa hình chữ nhật có diện tích $2u^2+8u$ xentimét vuông và chiều rộng $2u$ xentimét, với $u>0$. Cắt bỏ phần bên trái dài $u$ xentimét như hình. Tìm chiều dài phần còn lại theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(5.1,0){B}
+\tkzDefPoint(5.1,1.6){C}
+\tkzDefPoint(0,1.6){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw[dashed] (1.65,0) -- (1.65,1.6);
+\node[left=3pt] at (0,.8) {$2u$};
+\node[below=3pt] at (.825,0) {$u$};
+\node[above=3pt] at (2.55,1.6) {Diện tích cả tấm bìa là $2u^2+8u$};
+\end{tikzpicture}
+\choice{\True $4$}{$u+4$ \sai{Cần trừ chiều dài của phần đã cắt.}}
+\loigiai{Tấm bìa ban đầu dài $(2u^2+8u):2u=u+4$ xentimét. Trừ $u$ còn $4$ xentimét.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Nối mỗi biểu thức với kết quả rút gọn.
+\pair{$(v^2+{{a}}v):v+v$}{$2v+{{a}}$}
+\pair{$(3v^2-{{a}}v):v-v$}{$2v-{{a}}$}
+\loigiai{Chia từng hạng tử trong ngoặc cho $v$ rồi cộng hoặc trừ hạng tử đứng ngoài phép chia.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Tìm hệ số của $p$ sau khi rút gọn $(2p^2-p):p+3p$.
+\shortans{5}
+\saithuong{6}{Cộng hai hệ số của các hạng tử đồng dạng.}
+\loigiai{Phép chia cho $2p-1$. Cộng $3p$ được $5p-1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Điền kết quả rút gọn của $(2ab+{{a}}b^2):b-2a$. \dien{${{a}}b$}
+\thenhieu{${{a}}b^2$}{$2a+{{a}}b$}
+\loigiai{Thương là $2a+{{a}}b$, trừ $2a$ còn hạng tử chứa $b$.}
+\end{exdien}
+
+\mannho{Đúng hay sai}
+\begin{ex}
+\muc{2}
+Nhận định $(2x^2):x+x=3x$ đúng hay sai với $x\ne 0$?
+\choice{\True Đúng, vì chỉ cần cộng các hệ số của hai hạng tử đồng dạng.}{Sai, vì phải cộng cả hai số mũ của $x$. \sai{Cộng các hạng tử đồng dạng thì giữ nguyên phần biến.}}
+\loigiai{Thương $2x^2:x$ bằng $2x$, cộng thêm $x$ được $3x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Với $y\ne 0$, điền Đúng hoặc Sai cho nhận định $(y^2+{{a}}y):y-y={{a}}y$. \dien{Sai}
+\thenhieu{Đúng}
+\loigiai{Khi chia cho $y$, hạng tử thứ hai cho thương ${{a}}$. Hai hạng tử chứa $y$ triệt tiêu.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nhận định $(z^2-{{a}}z):z+z=2z+{{a}}$ đúng hay sai với $z\ne 0$?
+\choice{Đúng, vì phép chia đổi dấu hạng tử tự do. \sai{Chia hạng tử $-{{a}}z$ cho $z$ thì hệ số vẫn âm.}}{\True Sai, vì hạng tử tự do phải âm.}
+\loigiai{Hạng tử $-{{a}}z$ cho thương $-{{a}}$, nên kết quả là $2z-{{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Chạm vào dòng sai khi kiểm tra đẳng thức $(u^2+{{a}}u):u-{{a}}=u$, với $u\ne 0$.
+\dong{Phép chia trong đẳng thức cho thương $u+{{a}}$.}
+\dongsai{Đẳng thức sai vì sau phép trừ vẫn còn hạng tử tự do ${{a}}$.}{Hai hạng tử tự do đối nhau nên triệt tiêu.}
+\loigiai{Thương là $u+{{a}}$. Trừ ${{a}}$ được $u$, vậy đẳng thức đúng.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nhận định $(2v^2-{{a}}v):v-2v=-{{a}}$ đúng hay sai với $v\ne 0$?
+\choice{\True Đúng, vì hai hạng tử chứa $v$ triệt tiêu.}{Sai, vì hạng tử tự do phải triệt tiêu. \sai{Hạng tử bị trừ là $2v$, không phải hạng tử tự do.}}
+\loigiai{Phép chia cho thương $2v-{{a}}$, trừ $2v$ được $-{{a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Với $b\ne 0$, nối mỗi nhận định với nhận xét đúng.
+\pair{$(ab-2b^2):b+b=a-b$}{Đúng vì $-2b+b=-b$.}
+\pair{$(ab-2b^2):b+2b=a-2b$}{Sai vì $-2b+2b=0$.}
+\loigiai{Hai vế của nhận định thứ nhất cùng bằng $a-b$. Vế trái của nhận định thứ hai bằng $a$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Nhận định $(-2p^2+{{2*a}}p):(-2p)-p={{a}}$ đúng hay sai với $p\ne 0$?
+\choice{\True Sai, vì hạng tử tự do là thương của hai hệ số trái dấu.}{Đúng, vì hai dấu trừ triệt tiêu khi chia hạng tử cuối. \sai{Hệ số của hạng tử cuối dương còn hệ số của đơn thức chia âm.}}
+\loigiai{Phép chia cho $p-{{a}}$. Trừ $p$ được $-{{a}}$.}
+\end{ex}
+
+\mannho{Rút gọn rồi tính}
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Tính $({{a}}x^2+2x):x-x$ tại $x=-2$.
+\shortans{{{4-2*a}}}
+\saithuong{{{2-2*a}}}{Sau phép chia vẫn cần trừ $x$.}
+\loigiai{Chia rồi thu gọn được $({{a}}-1)x+2$. Thay $x=-2$ được ${{4-2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3)
+Tính $(y^2-{{a}}y):y+y$ tại $y=2$.
+\shortans{{{4-a}}}
+\saithuong{{{4+a}}}{Giữ dấu âm của hạng tử tự do sau phép chia.}
+\loigiai{Biểu thức thu gọn là $2y-{{a}}$. Thay $y=2$ được ${{4-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Tính $(2z^2-{{a}}z):z+z$ tại $z=-1$. \dien{${{-3-a}}$}
+\thenhieu{${{-2-a}}$}{${{3-a}}$}
+\loigiai{Biểu thức thu gọn là $3z-{{a}}$. Thay $z=-1$ được ${{-3-a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 4)
+Tính $(3u^2+{{a}}u):u-u$ tại $u=2$.
+\shortans{{{4+a}}}
+\saithuong{{{6+a}}}{Trừ $u$ sau khi chia từng hạng tử.}
+\loigiai{Biểu thức thu gọn là $2u+{{a}}$. Thay $u=2$ được ${{4+a}}$.}
+\end{exfb}
+
+\end{tram}
