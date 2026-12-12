@@ -48,10 +48,11 @@ test('kiến thức không vượt chương trình', () => {
 
 test('điểm theo cả số câu đúng và thời gian', () => {
   assert.equal(I.iqDiem(2), 150);
-  assert.equal(I.iqDiem(4), 150);
-  assert.equal(I.iqDiem(19), 100);
+  assert.equal(I.iqDiem(5), 150);
+  assert.equal(I.iqDiem(8), 125);
+  assert.equal(I.iqDiem(10), 125);
+  assert.equal(I.iqDiem(11), 100);
   assert.equal(I.iqDiem(60), 100);
-  assert.ok(I.iqDiem(8) < 150 && I.iqDiem(8) > 100);
   assert.equal(I.iqThuTu().length, 10);
   // thang tham chiếu 100 ± 15 (thầy chốt 12/12), chặn 55–145
   assert.equal(I.iqThang(850, 7), 100);

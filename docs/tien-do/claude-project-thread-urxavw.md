@@ -7,7 +7,7 @@ Bản chơi thử (ngoài app): https://claude.ai/artifact/N9yjw2STgVphiAtSt62Ls
 Thầy chốt thêm 12/12: điểm hiện theo thang tham chiếu IQ (100 ± 15, chặn 55–145) nhưng chỉ gọi là "Điểm", không nói là điểm IQ.
 
 - [x] client/do-iq.js (+ do-iq.css): bộ sinh câu 6 dạng, mỗi mẫu gắn [khối, chương], lượt 10 câu, độ khó cùng một đường cho mọi em
-- [x] client/thu-thach.js: thêm trò `iq` (gv:1, chỉ giáo viên thấy), điểm thô = đúng 100 + nhanh đến 50, đổi sang thang 100 ± 15 (IQ_CHUAN)
+- [x] client/thu-thach.js: thêm trò `iq` (gv:1, chỉ giáo viên thấy), điểm thô = đúng 100, ≤ 5 giây +50, ≤ 10 giây +25 (thầy dặn rõ ràng, công bằng), đổi sang thang 100 ± 15 (IQ_CHUAN)
 - [x] lib/xep-hang.js: thêm `iq` vào TT_TRO cho top 10 mọi thời gian
 - [x] tests/do-iq.test.mjs; dựng lại public/moi.js; chụp ảnh điện thoại (project files tro-logic/anh/)
 - [ ] Thầy chơi thử trên app, chốt mở cho học sinh (bỏ gv:1)

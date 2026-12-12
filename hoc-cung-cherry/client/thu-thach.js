@@ -260,7 +260,7 @@ function ttDau(g){const X=TT_TRO[g];return `<div class="ttbar"><button type="but
   <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${g==='iq'?'':TT_GIAY}</span></div>`}
 function ttVao(g){const X=TT_TRO[g],T=ttData(),el=ttMan();show('thuthach');
   el.innerHTML=ttDau(g)+`<div class="ttsan"><div class="ttbatdau" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><b>${X.n}</b><p>${X.m}</p>
-    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng và nhanh thì điểm cao`:`60 giây · sai trừ ${TT_PHAT} giây`} · Kỷ lục: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
+    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng +${IQ_DIEM}, trong 5 giây thêm +${IQ_NHANH}, trong 10 giây thêm +${IQ_NHANH/2}`:`60 giây · sai trừ ${TT_PHAT} giây`} · Kỷ lục: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
   $('#ttLui').onclick=()=>{sfx.tap();ttVe()};$('#ttGo').onclick=()=>{sfx.tap();ttDem(g)}}
 function ttDem(g){const s=$('#thuthach .ttsan');let n=3;const b=()=>{if(!$('#thuthach.on'))return;if(n===0)return ttChoi(g);s.innerHTML=`<div class="ttdem">${n}</div>`;sfx.tiep();n--;setTimeout(b,650)};b()}
 function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(k);
@@ -378,7 +378,7 @@ function ttHet(){const st=TT;if(!st||st.xong)return;st.dong();const g=st.g,X=TT_
   if(st.diem>cu)T.b[g]=st.diem;if(st.diem>(T[g]||0))T[g]=st.diem;
   ttGapLuu();const nhan=q?addCV(q,1):0,xp=ACC.teacher?0:g==='iq'?6*st.dungSo:TT_XP*st.diem;if(xp)addXP(xp);try{qev('tt')}catch(e){}save();syncMine();
   if(st.diem>cu&&cu>0){sfx.thuong();confetti(120,.35)}else sfx.luot();
-  $('#thuthach .ttgio').style.visibility='hidden';$('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>${X.n}</small><b class="ttso">${st.diem}</b>${g==='iq'?`<p class="iqdung">Đúng ${st.dungSo}/${IQ_CAU} câu</p>`:''}
+  $('#thuthach .ttgio').style.visibility='hidden';$('#thuthach .ttsan').innerHTML=`<div class="ttket" style="--c:${X.c};--d:${X.d}"><small>${X.n}</small><b class="ttso">${st.diem}</b>${g==='iq'?`<p class="iqdung">Đúng ${st.dungSo} câu × ${IQ_DIEM} + nhanh ${st.nhanh} = ${st.tho}<br><small>100 là mức trung bình, cao nhất 145</small></p>`:''}
     ${xp?`<p class="ttcc">+${xp} XP</p>`:''}<p>${st.diem>cu&&cu>0?'🎉 Kỷ lục mới!':st.diem===0?'Chưa có câu đúng, thử lại nhé!':cu===0?'Kỷ lục đầu tiên của em!':`Kỷ lục: ${cu}`}</p>
     ${q?`<p class="ttq">+${nhan||q} ${cvIco(22)}${ACC.teacher?' <small>(học sinh nhận; tài khoản thầy không nhận quả)</small>':''}</p>`:st.diem<X.moc?`<p class="ttgoi">Đạt ${X.moc} điểm để nhận quả hôm nay</p>`:''}
     <div class="ttnut"><button type="button" class="btn big" id="ttLai">Chơi lại</button><button type="button" class="btn alt" id="ttBXH">Bảng xếp hạng</button><button type="button" class="btn alt" id="ttVe">Về Thi đấu</button></div></div>`;

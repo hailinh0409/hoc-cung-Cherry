@@ -5,8 +5,9 @@
    Nguyên tắc thầy chốt 12/12:
    - Kiến thức không vượt chương trình: mỗi mẫu gắn [khối, chương]; em lớp K chỉ gặp mẫu của khối < K, hoặc của khối K
      đến hết chương mốc thầy đặt (mocOf, như Thi đấu). Lớp 10–12 dùng toàn bộ lớp 6–9.
-   - Điểm theo cả số câu đúng và thời gian (điểm thô): câu đúng 100, trả lời nhanh thưởng thêm đến 50
-     (≤ 4 giây đủ 50, giảm dần, từ 19 giây hết thưởng); sai 0 điểm và hiện quy luật đúng. Điểm thô tối đa 1500.
+   - Điểm theo cả số câu đúng và thời gian (điểm thô): câu đúng 100, trả lời nhanh thưởng thêm
+     (≤ 5 giây +50, ≤ 10 giây +25); sai 0 điểm và hiện quy luật đúng. Thưởng nhanh chỉ có khi đúng nên bấm bừa không lợi.
+     Điểm thô tối đa 1500. Thời gian tính từ lúc câu hiện đến lúc chạm, không tính lúc chờ chuyển câu.
    - Thầy chốt 12/12: điểm hiện cho em theo THANG THAM CHIẾU CỦA IQ (trung bình 100, độ lệch chuẩn 15, từ 55 đến 145)
      nhưng chỉ gọi là "Điểm", KHÔNG nói là điểm IQ (bộ câu không chuẩn hoá như bài trắc nghiệm IQ thật).
      Điểm = 100 + 15·(thô − μ)/σ theo khối; μ, σ (IQ_CHUAN) là ước lượng ban đầu, đủ dữ liệu thì tính lại từ P.tt.iqr
@@ -25,7 +26,9 @@ const iqCan=n=>`√<span class="iqcn">${n}</span>`;
 let IQ_K=9,IQ_MOC=0;
 const iqCo=(k,c)=>k<IQ_K||k===IQ_K&&(!IQ_MOC||c<=IQ_MOC);
 // điểm thô một câu đúng theo số giây đã nghĩ
-const iqDiem=giay=>IQ_DIEM+Math.round(IQ_NHANH*Math.max(0,Math.min(1,(19-giay)/15)));
+// Thầy dặn 12/12: cách tính phải rõ ràng, công bằng. Thưởng nhanh theo 3 bậc dễ nhớ: ≤ 5 giây +50, ≤ 10 giây +25, chậm hơn +0.
+const iqNhanh=giay=>giay<=5?IQ_NHANH:giay<=10?IQ_NHANH/2:0;
+const iqDiem=giay=>IQ_DIEM+iqNhanh(giay);
 // đổi điểm thô của lượt sang thang 100 ± 15 (ước lượng ban đầu: em trung bình đúng 7/10, nghĩ khoảng 8 giây một câu)
 const IQ_CHUAN={6:[850,215],7:[850,215],8:[850,215],9:[850,215]};
 const iqThang=(tho,k)=>{const [mu,sd]=IQ_CHUAN[k]||IQ_CHUAN[9];return Math.max(55,Math.min(145,Math.round(100+15*(tho-mu)/sd)))};
@@ -213,7 +216,7 @@ function iqThuTu(){const ks=['hk','ht','sk','st','hs','hq'];let o=[];while(o.len
 function iqChoi(st){
   IQ_K=st.k;IQ_MOC=TT_MOC;
   const s=$('#thuthach .ttsan'),thu=iqThuTu();
-  st.cau=0;st.dungSo=0;st.tho=0;const nh=$('#thuthach .ttdiem small');if(nh)nh.textContent='Đúng';
+  st.cau=0;st.dungSo=0;st.tho=0;st.nhanh=0;const nh=$('#thuthach .ttdiem small');if(nh)nh.textContent='Đúng';
   const g=$('#thuthach .ttgio');g.classList.add('iq');
   const cau=()=>{
     if(st.xong)return;if(st.cau>=IQ_CAU)return iqKet(st);
@@ -228,7 +231,7 @@ function iqChoi(st){
   };
   const chon=(i,b)=>{
     if(st.xong||st.khoa)return;st.khoa=true;const q=st.q,giay=(Date.now()-st.t0)/1000;
-    if(i===q.dung){const d=iqDiem(giay);st.dungSo++;st.tho+=d;st.chuoi++;sfx.dung();$('#ttDiem').textContent=st.dungSo;ttBay(d>=140?'Nhanh!':'Đúng!');b.classList.add('iqok');st.cau++;setTimeout(cau,500)}
+    if(i===q.dung){const d=iqDiem(giay);st.dungSo++;st.tho+=d;st.nhanh+=d-IQ_DIEM;st.chuoi++;sfx.dung();$('#ttDiem').textContent=st.dungSo;ttBay(d>IQ_DIEM?`Nhanh +${d-IQ_DIEM}`:'Đúng!');b.classList.add('iqok');st.cau++;setTimeout(cau,500)}
     else{st.nsai++;st.chuoi=0;sfx.sai();b.classList.add('ttno','iqsai');s.querySelector(`[data-q="${q.dung}"]`).classList.add('iqok');
       const l=s.querySelector('.iqlenh');if(l&&q.loi){l.innerHTML=q.loi;l.classList.add('loi')}st.cau++;setTimeout(cau,1900)}
   };
