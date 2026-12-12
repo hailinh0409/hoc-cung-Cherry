@@ -1,0 +1,873 @@
+% =====================================================================
+% Toán 8 · Chương V. Dữ liệu và biểu đồ · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b20 · phan: thong-ke
+% =====================================================================
+\chude{Phân tích số liệu thống kê dựa vào biểu đồ}
+
+\begin{tram}{Đọc và so sánh số liệu trên biểu đồ}
+\muctieu{Tìm giá trị lớn nhất, nhỏ nhất, mức chênh lệch và tỉ lệ phần trăm tăng.}
+\yccd{8.S3 · Đọc và so sánh số liệu trên biểu đồ.}
+\kinang{k8-b20:1}
+
+\mannho{Lớn nhất, nhỏ nhất}
+\begin{ex}
+\muc{1}
+Tháng nào cửa hàng có doanh thu cao nhất?
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,3);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,5);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,4);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$4$};
+\draw (0,2) -- (-.08,2) node[left] {$8$};
+\draw (0,3) -- (-.08,3) node[left] {$12$};
+\draw (0,4) -- (-.08,4) node[left] {$16$};
+\draw (0,5) -- (-.08,5) node[left] {$20$};
+\node[above right,inner sep=1pt] at (0,5.43) {Triệu đồng};
+\node[below] at (0.80,0) {Tháng 1};
+\node[below] at (2.08,0) {Tháng 2};
+\node[below] at (3.36,0) {Tháng 3};
+\end{tikzpicture}
+\choice{\True Tháng 2}{Tháng 3 \sai{So sánh độ cao của cả ba cột.}}
+\loigiai{Cột tháng 2 cao nhất.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi lớp dưới đây với nhận xét về số cây lớp đó trồng được.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw[gray!25] (0,6) -- (3.98,6);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,3);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,4);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,6);
+\draw (0,6.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$2$};
+\draw (0,2) -- (-.08,2) node[left] {$4$};
+\draw (0,3) -- (-.08,3) node[left] {$6$};
+\draw (0,4) -- (-.08,4) node[left] {$8$};
+\draw (0,5) -- (-.08,5) node[left] {$10$};
+\draw (0,6) -- (-.08,6) node[left] {$12$};
+\node[above right,inner sep=1pt] at (0,6.43) {Số cây};
+\node[below] at (0.80,0) {Lớp 8A};
+\node[below] at (2.08,0) {Lớp 8B};
+\node[below] at (3.36,0) {Lớp 8C};
+\end{tikzpicture}
+\pair{Lớp 8A}{Trồng ít cây nhất}
+\pair{Lớp 8C}{Trồng nhiều cây nhất}
+\loigiai{Cột lớp 8A thấp nhất và cột lớp 8C cao nhất.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 8, 10)
+Bãi A có ${{a}}$ xe đạp, bãi B có $12$ xe và bãi C có $18$ xe. Bãi nào có ít xe đạp nhất?
+\choice{\True Bãi A}{Bãi B \sai{So sánh số xe ở bãi B với số xe ở bãi A.}}
+\loigiai{Số ${{a}}$ nhỏ hơn cả $12$ và $18$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(17, 19, 21)
+Quầy bán được $13$ li nước cam, ${{a}}$ li nước chanh và $16$ li trà đào. Loại bán chạy nhất là \dien{nước chanh}.
+\thenhieu{trà đào}
+\loigiai{Số ${{a}}$ lớn hơn cả $13$ và $16$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(36, 38, 40)
+Ba tổ quyên góp được $28$, ${{a}}$ và $35$ quyển vở. Tổ góp nhiều nhất góp bao nhiêu quyển?
+\shortans{{{a}}}
+\saithuong{35}{So sánh cả ba số, kể cả số ở giữa.}
+\loigiai{Số ${{a}}$ lớn hơn cả $28$ và $35$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(10, 11, 13)
+Xếp các cỡ áo theo số áo bán được từ ít đến nhiều, biết cỡ nhỏ bán $15$ áo, cỡ vừa bán ${{a}}$ áo và cỡ lớn bán $9$ áo.
+\buoc{Cỡ lớn}
+\buoc{Cỡ vừa}
+\buoc{Cỡ nhỏ}
+\loigiai{Ta có $9<{{a}}<15$.}
+\end{exsx}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai về số lượt mượn sách theo ngày.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$4$};
+\draw (0,2) -- (-.08,2) node[left] {$8$};
+\draw (0,3) -- (-.08,3) node[left] {$12$};
+\draw (0,4) -- (-.08,4) node[left] {$16$};
+\draw (0,5) -- (-.08,5) node[left] {$20$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số lượt};
+\node[below] at (0.80,0) {Thứ Hai};
+\node[below] at (2.08,0) {Thứ Ba};
+\node[below] at (3.36,0) {Thứ Tư};
+\draw[very thick,blue!75!black] (0.80,4) -- (2.08,5) -- (3.36,3);
+\fill[blue!75!black] (0.80,4) circle[radius=2pt];
+\fill[blue!75!black] (2.08,5) circle[radius=2pt];
+\fill[blue!75!black] (3.36,3) circle[radius=2pt];
+\end{tikzpicture}
+\dong{Thứ Ba có nhiều lượt mượn nhất.}
+\dongsai{Thứ Hai có ít lượt mượn nhất.}{Tìm điểm thấp nhất trên biểu đồ.}
+\dong{Thứ Tư có ít lượt mượn hơn thứ Hai.}
+\loigiai{Điểm thứ Tư thấp hơn cả hai điểm còn lại.}
+\end{exloi}
+
+\mannho{Chênh lệch}
+\begin{exfb}
+\muc{1}
+Tuần 3 thư viện cho mượn nhiều hơn tuần 1 bao nhiêu quyển sách?
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,2);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,4);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$2$};
+\draw (0,2) -- (-.08,2) node[left] {$4$};
+\draw (0,3) -- (-.08,3) node[left] {$6$};
+\draw (0,4) -- (-.08,4) node[left] {$8$};
+\draw (0,5) -- (-.08,5) node[left] {$10$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số quyển};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\end{tikzpicture}
+\shortans{6}
+\saithuong{14}{Lấy số lớn trừ số bé.}
+\loigiai{Tuần 3 hơn tuần 1 $10-4=6$ quyển.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Bãi B có nhiều hơn bãi A \dien{$3$} xe đạp.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,2);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,3);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,4);
+\draw (0,4.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$3$};
+\draw (0,2) -- (-.08,2) node[left] {$6$};
+\draw (0,3) -- (-.08,3) node[left] {$9$};
+\draw (0,4) -- (-.08,4) node[left] {$12$};
+\node[above right,inner sep=1pt] at (0,4.43) {Số xe};
+\node[below] at (0.80,0) {Bãi A};
+\node[below] at (2.08,0) {Bãi B};
+\node[below] at (3.36,0) {Bãi C};
+\end{tikzpicture}
+\thenhieu{$2$}{$9$}
+\loigiai{Ta lấy $9-6=3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(15, 16, 18)
+Tổ Một trồng $20$ cây, tổ Hai trồng ${{a}}$ cây. Tổ Hai trồng ít hơn tổ Một bao nhiêu cây?
+\shortans{{{20-a}}}
+\saithuong{{{a}}}{Lấy số cây tổ Một trồng trừ số cây tổ Hai trồng.}
+\loigiai{Mức chênh lệch là $20-{{a}}={{20-a}}$ cây.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(17, 18, 19)
+Đội xanh ghi ${{a}}$ điểm, đội đỏ ghi $10$ điểm. Đội xanh hơn đội đỏ bao nhiêu điểm?
+\choice{\True ${{a-10}}$ điểm}{${{a}}$ điểm \sai{Hiệu điểm phải xét cả điểm của đội đỏ.}}{${{a+10}}$ điểm \sai{Cộng hai số cho tổng điểm của cả hai đội.}}
+\loigiai{Đội xanh hơn ${{a}}-10={{a-10}}$ điểm.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai về số quyển vở ba lớp góp được.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw[gray!25] (0,6) -- (3.98,6);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,3);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,5);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,6);
+\draw (0,6.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$5$};
+\draw (0,2) -- (-.08,2) node[left] {$10$};
+\draw (0,3) -- (-.08,3) node[left] {$15$};
+\draw (0,4) -- (-.08,4) node[left] {$20$};
+\draw (0,5) -- (-.08,5) node[left] {$25$};
+\draw (0,6) -- (-.08,6) node[left] {$30$};
+\node[above right,inner sep=1pt] at (0,6.43) {Số quyển};
+\node[below] at (0.80,0) {Lớp 8A};
+\node[below] at (2.08,0) {Lớp 8B};
+\node[below] at (3.36,0) {Lớp 8C};
+\end{tikzpicture}
+\dong{Lớp 8A góp $15$ quyển.}
+\dongsai{Lớp 8B góp nhiều hơn lớp 8A $5$ quyển.}{Đọc giá trị ở đỉnh hai cột rồi lấy hiệu.}
+\dong{Lớp 8C góp nhiều hơn lớp 8A $15$ quyển.}
+\loigiai{Lớp 8B góp nhiều hơn lớp 8A $25-15=10$ quyển.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(26, 27, 28)
+Thứ Sáu quầy bán ${{a}}$ ổ bánh mì, thứ Bảy bán $40$ ổ. Thứ Bảy bán hơn thứ Sáu bao nhiêu ổ?
+\shortans{{{40-a}}}
+\saithuong{{{a}}}{Lấy số ổ bán vào thứ Bảy trừ số ổ bán vào thứ Sáu.}
+\loigiai{Thứ Bảy bán hơn $40-{{a}}={{40-a}}$ ổ.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(48, 50, 52)
+Xưởng dùng ${{a}}$ mét vải tháng trước và $30$ mét tháng này. Tháng này dùng ít hơn bao nhiêu mét?
+\shortans{{{a-30}}}
+\saithuong{30}{Lấy số mét tháng trước trừ số mét tháng này.}
+\loigiai{Hiệu là ${{a}}-30={{a-30}}$ mét.}
+\end{exfb}
+
+\mannho{Tỉ lệ phần trăm tăng}
+\begin{exfb}
+\muc{2}
+Số cây giống bán được từ tuần 1 đến tuần 2 tăng bao nhiêu phần trăm?
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw[gray!25] (0,6) -- (3.98,6);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,4);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,5);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,6);
+\draw (0,6.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$5$};
+\draw (0,2) -- (-.08,2) node[left] {$10$};
+\draw (0,3) -- (-.08,3) node[left] {$15$};
+\draw (0,4) -- (-.08,4) node[left] {$20$};
+\draw (0,5) -- (-.08,5) node[left] {$25$};
+\draw (0,6) -- (-.08,6) node[left] {$30$};
+\node[above right,inner sep=1pt] at (0,6.43) {Số cây};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\end{tikzpicture}
+\shortans{25}
+\saithuong{20}{Chia số cây tăng thêm cho số cây bán ở tuần 1.}
+\loigiai{Số cây bán tăng từ $20$ lên $25$, tức tăng $5:20=25\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Từ tháng 1 đến tháng 2, số lượt thuê xe đạp tăng \dien{$50\%$}.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,2);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,3);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,4);
+\draw (0,4.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\draw (0,4) -- (-.08,4) node[left] {$40$};
+\node[above right,inner sep=1pt] at (0,4.43) {Số lượt};
+\node[below] at (0.80,0) {Tháng 1};
+\node[below] at (2.08,0) {Tháng 2};
+\node[below] at (3.36,0) {Tháng 3};
+\end{tikzpicture}
+\thenhieu{$33{,}3\%$}{$150\%$}
+\loigiai{Số lượt thuê tăng từ $20$ lên $30$. Tính phần tăng so với tháng 1, được $10:20=50\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(105, 110, 115)
+Vườn ươm bán $100$ cây vào thứ Bảy và ${{a}}$ cây vào Chủ nhật. Số cây bán vào Chủ nhật tăng bao nhiêu phần trăm so với thứ Bảy?
+\shortans{{{a-100}}}
+\saithuong{{{a}}}{So số cây tăng thêm với mốc $100$ cây.}
+\loigiai{Có thêm ${{a-100}}$ cây trên $100$ cây, tức tăng ${{a-100}}\%$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Tuần trước thư viện cho mượn $20$ quyển sách, tuần này cho mượn thêm ${{a}}$ quyển so với tuần trước. Số sách cho mượn tăng bao nhiêu phần trăm?
+\choice{\True ${{5*a}}\%$}{${{a}}\%$ \sai{Số quyển tăng thêm phải được so với số quyển tuần trước.}}{${{100+5*a}}\%$ \sai{Tỉ lệ này gồm cả số sách của tuần trước. Chỉ tính phần tăng thêm.}}
+\loigiai{Cứ tăng $1$ quyển trên $20$ quyển là tăng $5\%$, nên tăng ${{5*a}}\%$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào phép tính sai khi tìm tỉ lệ phần trăm tăng của số bánh bán từ thứ Hai đến thứ Ba.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,3);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,4);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\draw (0,4) -- (-.08,4) node[left] {$40$};
+\draw (0,5) -- (-.08,5) node[left] {$50$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số bánh};
+\node[below] at (0.80,0) {Thứ Hai};
+\node[below] at (2.08,0) {Thứ Ba};
+\node[below] at (3.36,0) {Thứ Tư};
+\end{tikzpicture}
+\dong{Thứ Hai bán $30$ chiếc bánh.}
+\dongsai{Tỉ lệ tăng là $10:40$.}{Lấy mức tăng chia cho số ở ngày đầu.}
+\dong{Thứ Ba bán nhiều hơn thứ Hai $10$ chiếc bánh.}
+\loigiai{Tỉ lệ tăng tính theo số bánh thứ Hai, bằng $10:30$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(16, 17, 18)
+Quầy cho thuê $10$ xe vào buổi sáng và ${{a}}$ xe vào buổi chiều. Số xe cho thuê tăng bao nhiêu phần trăm?
+\shortans{{{10*(a-10)}}}
+\saithuong{{{10*a}}}{So phần tăng thêm với $10$ xe buổi sáng.}
+\loigiai{Mức tăng ${{a-10}}$ xe trên $10$ xe tương ứng với ${{10*(a-10)}}\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(12, 15, 18)
+Đợt trước lớp góp ${{a}}$ quyển truyện. Đợt này góp ${{3*a}}$ quyển, tức tăng \dien{$200\%$}.
+\thenhieu{$300\%$}{$100\%$}
+\loigiai{Số quyển tăng thêm bằng hai lần số quyển đợt trước.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Nhận ra xu hướng}
+\muctieu{Mô tả sự tăng, giảm, ổn định và dự đoán nếu xu hướng tiếp tục.}
+\yccd{8.S3 · Phân tích xu hướng từ số liệu trên biểu đồ.}
+\kinang{k8-b20:2}
+
+\mannho{Tăng, giảm, ổn định}
+\begin{ex}
+\muc{1}
+Từ tuần 1 đến tuần 2, số lượt vào thư viện thay đổi thế nào?
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$4$};
+\draw (0,2) -- (-.08,2) node[left] {$8$};
+\draw (0,3) -- (-.08,3) node[left] {$12$};
+\draw (0,4) -- (-.08,4) node[left] {$16$};
+\draw (0,5) -- (-.08,5) node[left] {$20$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số lượt};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\draw[very thick,blue!75!black] (0.80,3) -- (2.08,5) -- (3.36,4);
+\fill[blue!75!black] (0.80,3) circle[radius=2pt];
+\fill[blue!75!black] (2.08,5) circle[radius=2pt];
+\fill[blue!75!black] (3.36,4) circle[radius=2pt];
+\end{tikzpicture}
+\choice{\True Tăng}{Giảm \sai{Đọc biểu đồ theo thứ tự từ trái sang phải.}}
+\loigiai{Điểm tuần 2 cao hơn điểm tuần 1.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp các khoảng thời gian theo diễn biến của số khách đến bể bơi.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\foreach \h in {1,2,3,4,5,6}
+  \draw[gray!25] (0,\h) -- (5.26,\h);
+\draw (0,6.38) -- (0,0) -- (5.26,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\draw (0,4) -- (-.08,4) node[left] {$40$};
+\draw (0,5) -- (-.08,5) node[left] {$50$};
+\draw (0,6) -- (-.08,6) node[left] {$60$};
+\node[above right,inner sep=1pt] at (0,6.43) {Số khách};
+\node[below] at (0.80,0) {Tháng 1};
+\node[below] at (2.08,0) {Tháng 2};
+\node[below] at (3.36,0) {Tháng 3};
+\node[below] at (4.64,0) {Tháng 4};
+\draw[very thick,blue!75!black] (0.80,6) -- (2.08,4) -- (3.36,4) -- (4.64,3);
+\fill[blue!75!black] (0.80,6) circle[radius=2pt];
+\fill[blue!75!black] (2.08,4) circle[radius=2pt];
+\fill[blue!75!black] (3.36,4) circle[radius=2pt];
+\fill[blue!75!black] (4.64,3) circle[radius=2pt];
+\end{tikzpicture}
+\nhom{Giảm}{Tháng 1 đến tháng 2}{Tháng 3 đến tháng 4}
+\nhom{Ổn định}{Tháng 2 đến tháng 3}
+\loigiai{Đoạn đầu và đoạn cuối đi xuống. Đoạn giữa nằm ngang.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(18, 20, 22)
+Biểu đồ ghi số xe tại bãi vào $7$ giờ, $8$ giờ và $9$ giờ lần lượt là $14$, ${{a}}$ và $26$. Mô tả diễn biến qua hai khoảng liên tiếp.
+\choice{\True Tăng ở cả hai khoảng}{Tăng rồi giảm \sai{So sánh mốc $9$ giờ với mốc $8$ giờ.}}{Ổn định rồi tăng \sai{Để ổn định, hai số ở hai đầu khoảng phải bằng nhau.}}
+\loigiai{Ta có $14<{{a}}<26$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Số bàn thắng của đội qua ba trận lần lượt là ${{a+2}}$, ${{a}}$ và ${{a+1}}$. Số bàn thắng \dien{giảm rồi tăng}.
+\thenhieu{tăng rồi giảm}{giảm ở cả hai khoảng}
+\loigiai{Số ở trận thứ hai nhỏ hơn số ở cả trận thứ nhất và trận thứ ba.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 15, 18)
+Số xe đạp cho thuê qua ba ngày lần lượt là ${{a+4}}$, ${{a}}$ và ${{a}}$. Nối mỗi khoảng với diễn biến tương ứng.
+\pair{Từ ngày 1 đến ngày 2}{Giảm 4 xe}
+\pair{Từ ngày 2 đến ngày 3}{Giữ nguyên số xe thuê}
+\loigiai{Ngày 2 ít hơn ngày 1 $4$ xe. Hai ngày cuối có cùng số xe thuê.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai về số quyển truyện bán trong ba ngày.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$3$};
+\draw (0,2) -- (-.08,2) node[left] {$6$};
+\draw (0,3) -- (-.08,3) node[left] {$9$};
+\draw (0,4) -- (-.08,4) node[left] {$12$};
+\draw (0,5) -- (-.08,5) node[left] {$15$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số quyển};
+\node[below] at (0.80,0) {Thứ Hai};
+\node[below] at (2.08,0) {Thứ Ba};
+\node[below] at (3.36,0) {Thứ Tư};
+\draw[very thick,blue!75!black] (0.80,3) -- (2.08,3) -- (3.36,5);
+\fill[blue!75!black] (0.80,3) circle[radius=2pt];
+\fill[blue!75!black] (2.08,3) circle[radius=2pt];
+\fill[blue!75!black] (3.36,5) circle[radius=2pt];
+\end{tikzpicture}
+\dong{Thứ Hai và thứ Ba bán bằng nhau.}
+\dongsai{Số truyện bán tăng liên tục.}{So sánh hai mốc đầu để xem số truyện có tăng ngay hay không.}
+\dong{Thứ Tư bán nhiều hơn thứ Ba.}
+\loigiai{Số truyện bán giữ nguyên ở hai ngày đầu rồi tăng ở ngày cuối.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(23, 25, 27)
+Bốn buổi sáng, trạm đo ghi nhiệt độ lần lượt là ${{a}}$, ${{a+2}}$, ${{a+2}}$ và ${{a-1}}$ độ C. Nhiệt độ ổn định giữa hai buổi nào?
+\choice{\True Buổi 2 và buổi 3}{Buổi 1 và buổi 2 \sai{So sánh hai số đo để xem chúng có bằng nhau hay không.}}{Buổi 3 và buổi 4 \sai{Nhiệt độ ổn định khi số đo giữ nguyên.}}
+\loigiai{Buổi 2 và buổi 3 đều đo được ${{a+2}}$ độ C.}
+\end{ex}
+
+\mannho{Dự đoán}
+\begin{ex}
+\muc{2}
+Nếu xu hướng trên biểu đồ tiếp tục, số thành viên câu lạc bộ năm 2026 có khả năng thế nào so với năm 2025?
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$4$};
+\draw (0,2) -- (-.08,2) node[left] {$8$};
+\draw (0,3) -- (-.08,3) node[left] {$12$};
+\draw (0,4) -- (-.08,4) node[left] {$16$};
+\draw (0,5) -- (-.08,5) node[left] {$20$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số thành viên};
+\node[below] at (0.80,0) {2023};
+\node[below] at (2.08,0) {2024};
+\node[below] at (3.36,0) {2025};
+\draw[very thick,blue!75!black] (0.80,3) -- (2.08,4) -- (3.36,5);
+\fill[blue!75!black] (0.80,3) circle[radius=2pt];
+\fill[blue!75!black] (2.08,4) circle[radius=2pt];
+\fill[blue!75!black] (3.36,5) circle[radius=2pt];
+\end{tikzpicture}
+\choice{\True Nhiều hơn năm 2025}{Ít hơn năm 2025 \sai{Hãy theo dõi các điểm từ năm đầu đến năm cuối.}}
+\loigiai{Số thành viên tăng qua các năm nên có thể tăng tiếp.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Nếu xu hướng trên biểu đồ tiếp tục, số chai nhựa thu gom tuần 4 có thể \dien{xấp xỉ số chai thu gom tuần 3}.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw (0,3.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\node[above right,inner sep=1pt] at (0,3.43) {Số chai};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\draw[very thick,blue!75!black] (0.80,3) -- (2.08,3) -- (3.36,3);
+\fill[blue!75!black] (0.80,3) circle[radius=2pt];
+\fill[blue!75!black] (2.08,3) circle[radius=2pt];
+\fill[blue!75!black] (3.36,3) circle[radius=2pt];
+\end{tikzpicture}
+\thenhieu{tăng mạnh so với tuần 3}{giảm mạnh so với tuần 3}
+\loigiai{Đường biểu diễn nằm ngang nên dự đoán số chai giữ gần mức cũ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30, 35, 40)
+Số khách đi xe buýt trong ba ngày liên tiếp là ${{a}}$, ${{a+5}}$ và ${{a+10}}$. Nếu tiếp tục tăng thêm đúng $5$ khách, ngày thứ tư sẽ có bao nhiêu khách?
+\shortans{{{a+15}}}
+\saithuong{{{a+10}}}{Cộng mức tăng thêm vào số khách của ngày thứ ba.}
+\loigiai{Dự đoán ngày thứ tư có ${{a+10}}+5={{a+15}}$ khách.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(60, 70, 80)
+Lượng nước còn trong bể ở ba lần đo liên tiếp là ${{a+20}}$, ${{a+10}}$ và ${{a}}$ lít. Nếu xu hướng giữ nguyên, lần đo sau có thể thu được kết quả nào?
+\choice{\True Dưới ${{a}}$ lít}{Đúng ${{a}}$ lít \sai{Ba lần đo cho thấy lượng nước đang thay đổi.}}{Trên ${{a}}$ lít \sai{Xem số lít đi theo chiều nào qua ba lần đo.}}
+\loigiai{Lượng nước đang giảm nên lần sau có thể thấp hơn mức đo gần nhất.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào nhận xét sai về số khách đến bể bơi.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw (0,4.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\draw (0,4) -- (-.08,4) node[left] {$40$};
+\node[above right,inner sep=1pt] at (0,4.43) {Số khách};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\draw[very thick,blue!75!black] (0.80,2) -- (2.08,3) -- (3.36,4);
+\fill[blue!75!black] (0.80,2) circle[radius=2pt];
+\fill[blue!75!black] (2.08,3) circle[radius=2pt];
+\fill[blue!75!black] (3.36,4) circle[radius=2pt];
+\end{tikzpicture}
+\dong{Tuần 2 đông khách hơn tuần 1.}
+\dongsai{Tuần 4 chắc chắn có đúng $50$ khách.}{Xu hướng giúp dự đoán. Số khách thực tế còn có thể thay đổi.}
+\dong{Tuần 3 đông khách hơn tuần 2.}
+\loigiai{Số khách đang tăng qua ba tuần. Chưa có số liệu tuần 4.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(24, 26, 28)
+Hai năm gần đây, đội tình nguyện quyên góp được ${{a+8}}$ và ${{a}}$ quyển truyện. Nếu tiếp tục giảm đúng $8$ quyển, năm sau đội sẽ góp được bao nhiêu quyển?
+\shortans{{{a-8}}}
+\saithuong{{{a+8}}}{Lấy số của năm gần nhất rồi trừ mức giảm.}
+\loigiai{Dự đoán năm sau góp được ${{a}}-8={{a-8}}$ quyển.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(32, 37, 42)
+Lượt mượn sách giảm qua ba tháng từ ${{a+10}}$ xuống ${{a+5}}$ rồi còn ${{a}}$. Dự đoán lượt mượn tháng tới tiếp tục giảm \dien{có cơ sở từ số liệu đã ghi}.
+\thenhieu{chắc chắn đúng}{trái với xu hướng đã ghi}
+\loigiai{Ba số liệu giảm dần. Kết quả tháng tới vẫn cần được ghi lại để kiểm tra dự đoán.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Phát hiện biểu đồ gây hiểu lầm}
+\muctieu{Nhận ra trục bị cắt, vạch chia sai tỉ lệ và kết luận không phù hợp với số liệu.}
+\yccd{8.S3 · Phát hiện cách biểu diễn và kết luận có thể gây hiểu lầm.}
+\kinang{k8-b20:3}
+
+\mannho{Trục bị cắt}
+\begin{ex}
+\muc{1}
+Cột tháng 2 cao gấp đôi cột tháng 1. Doanh thu tháng 2 thực sự tăng bao nhiêu phần trăm?
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (2.70,1);
+\draw[gray!25] (0,2) -- (2.70,2);
+\draw[gray!25] (0,3) -- (2.70,3);
+\draw[gray!25] (0,4) -- (2.70,4);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,2);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,4);
+\draw (0,4.38) -- (0,0) -- (2.70,0);
+\draw (0,0) -- (-.08,0) node[left] {$90$};
+\draw (0,1) -- (-.08,1) node[left] {$95$};
+\draw (0,2) -- (-.08,2) node[left] {$100$};
+\draw (0,3) -- (-.08,3) node[left] {$105$};
+\draw (0,4) -- (-.08,4) node[left] {$110$};
+\node[above right,inner sep=1pt] at (0,4.43) {Triệu đồng};
+\node[below] at (0.80,0) {Tháng 1};
+\node[below] at (2.08,0) {Tháng 2};
+\end{tikzpicture}
+\choice{\True $10\%$}{$100\%$ \sai{Trục dọc bắt đầu trên mức $0$. Hãy so sánh số liệu ở hai đỉnh cột.}}
+\loigiai{Doanh thu tăng từ $100$ lên $110$ triệu đồng, tức tăng $10\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Biểu đồ cột số lượt khách chỉ hiển thị trục dọc từ mốc \dien{$80$} trở lên.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,2);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,4);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,3);
+\draw (0,4.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$80$};
+\draw (0,1) -- (-.08,1) node[left] {$85$};
+\draw (0,2) -- (-.08,2) node[left] {$90$};
+\draw (0,3) -- (-.08,3) node[left] {$95$};
+\draw (0,4) -- (-.08,4) node[left] {$100$};
+\node[above right,inner sep=1pt] at (0,4.43) {Số khách};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\end{tikzpicture}
+\thenhieu{$0$}{$90$}
+\loigiai{Mốc ghi ở chân cột là $80$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 30, 40)
+Biểu đồ số sách mượn có trục dọc bắt đầu ở ${{a}}$. Cột tuần 1 và tuần 2 có đỉnh ở mức ${{a+9}}$ và ${{a+12}}$. Tuần 2 có nhiều hơn tuần 1 bao nhiêu lượt mượn?
+\shortans{3}
+\saithuong{12}{Lấy số ở đỉnh cột tuần 2 trừ số ở đỉnh cột tuần 1.}
+\loigiai{Chênh lệch là ${{a+12}}-{{a+9}}=3$ lượt.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(40, 45, 50)
+Biểu đồ số xe bắt đầu trục dọc ở ${{a}}$. Chọn cách vẽ lại để hai cột thể hiện đúng tỉ lệ số xe.
+\choice{\True Cho trục dọc bắt đầu từ $0$}{Cho trục dọc bắt đầu ở số xe nhỏ nhất \sai{Cột ứng với số xe nhỏ nhất sẽ mất hết chiều cao dù vẫn có xe.}}
+\loigiai{Khi cột bắt đầu từ $0$ và vạch chia đều, chiều cao cột tỉ lệ với số xe.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai về biểu đồ khối lượng rau bán được.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,1);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,2);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,3);
+\draw (0,3.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$30$};
+\draw (0,1) -- (-.08,1) node[left] {$35$};
+\draw (0,2) -- (-.08,2) node[left] {$40$};
+\draw (0,3) -- (-.08,3) node[left] {$45$};
+\node[above right,inner sep=1pt] at (0,3.43) {Kilôgam};
+\node[below] at (0.80,0) {Thứ Hai};
+\node[below] at (2.08,0) {Thứ Ba};
+\node[below] at (3.36,0) {Thứ Tư};
+\end{tikzpicture}
+\dongsai{Thứ Tư bán số rau gấp ba lần thứ Hai.}{Trục dọc bị cắt. Hãy đọc số kilôgam ở đỉnh cột thay cho việc so chiều cao cột.}
+\dong{Thứ Hai bán $35$ kilôgam.}
+\dong{Thứ Tư bán hơn thứ Hai $10$ kilôgam.}
+\loigiai{Thứ Tư bán $45$ kilôgam và thứ Hai bán $35$ kilôgam. Số $45$ chưa bằng ba lần $35$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(10, 15, 20)
+Trục dọc biểu đồ số cây bắt đầu ở ${{a}}$. Nối mỗi số cây với độ cao cột tính từ đáy, theo đơn vị trên trục.
+\pair{${{a+4}}$ cây}{$4$ đơn vị}
+\pair{${{a+6}}$ cây}{$6$ đơn vị}
+\loigiai{Độ cao mỗi cột bằng số ở đỉnh cột trừ đi mốc ${{a}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(60, 70, 80)
+Cột biểu diễn số lượt khách có chân ở mốc ${{a}}$ và cao $5$ đơn vị. Cột biểu diễn bao nhiêu lượt khách?
+\shortans{{{a+5}}}
+\saithuong{5}{Chiều cao cột được tính từ mốc ở chân cột. Hãy cộng thêm mốc đó.}
+\loigiai{Đỉnh cột ở mức ${{a}}+5={{a+5}}$, ứng với ${{a+5}}$ lượt khách.}
+\end{exfb}
+
+\mannho{Kết luận sai}
+\begin{exloi}
+\muc{2}
+Chạm vào nhận xét sai về số lượt vào thư viện.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\draw[gray!25] (0,5) -- (3.98,5);
+\draw (0,5.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\draw (0,4) -- (-.08,4) node[left] {$40$};
+\draw (0,5) -- (-.08,5) node[left] {$50$};
+\node[above right,inner sep=1pt] at (0,5.43) {Số lượt};
+\node[below] at (0.80,0) {Tuần 1};
+\node[below] at (2.08,0) {Tuần 2};
+\node[below] at (3.36,0) {Tuần 3};
+\draw[very thick,blue!75!black] (0.80,2) -- (2.08,5) -- (3.36,3);
+\fill[blue!75!black] (0.80,2) circle[radius=2pt];
+\fill[blue!75!black] (2.08,5) circle[radius=2pt];
+\fill[blue!75!black] (3.36,3) circle[radius=2pt];
+\end{tikzpicture}
+\dong{Tuần 1 có $20$ lượt.}
+\dongsai{Lượt vào thư viện tăng đều qua ba tuần.}{Điểm cuối thấp hơn điểm ở giữa.}
+\dong{Tuần 2 có nhiều lượt nhất.}
+\loigiai{Số lượt tăng từ tuần 1 đến tuần 2 rồi giảm.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(16, 18, 20)
+Biểu đồ số sách bán ghi ${{a}}$ quyển ở cả hai ngày thứ Hai và thứ Ba. Chọn nhận xét sai.
+\choice{\True Thứ Ba bán ít hơn thứ Hai}{Hai ngày bán bằng nhau \sai{Hai ngày có cùng số sách bán được.}}{Chênh lệch giữa hai ngày bằng $0$ \sai{Lấy hai số bằng nhau trừ nhau được $0$.}}
+\loigiai{Hai số bằng nhau nên không có ngày nào bán ít hơn.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi nhận xét về số áo bán được với đánh giá phù hợp.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\draw[gray!25] (0,4) -- (3.98,4);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,2);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,3);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,4);
+\draw (0,4.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$30$};
+\draw (0,4) -- (-.08,4) node[left] {$40$};
+\node[above right,inner sep=1pt] at (0,4.43) {Số áo};
+\node[below] at (0.80,0) {Tháng 1};
+\node[below] at (2.08,0) {Tháng 2};
+\node[below] at (3.36,0) {Tháng 3};
+\end{tikzpicture}
+\pair{Tháng 3 bán nhiều gấp đôi tháng 1.}{Đúng theo số liệu}
+\pair{Tháng 2 bán ít áo nhất.}{Sai khi so với tháng 1}
+\loigiai{Tháng 3 bán $40$ áo, gấp đôi $20$ áo tháng 1. Tháng 2 bán $30$ áo.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12, 14, 16)
+Biểu đồ doanh thu có đơn vị triệu đồng trên trục dọc. Đỉnh cột tháng 1 ở mức ${{a}}$. Chạm vào nhận xét sai.
+\dong{Doanh thu tháng 1 là ${{a}}$ triệu đồng.}
+\dong{Số ${{a}}$ trên trục dọc cho biết mức doanh thu.}
+\dongsai{Doanh thu tháng 1 là ${{a}}$ nghìn đồng.}{Khi đọc giá trị, dùng đơn vị ghi trên trục dọc.}
+\loigiai{Tháng 1 đạt mức ${{a}}$ theo đơn vị triệu đồng.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(30, 40, 50)
+Lớp 8A góp ${{a}}$ quyển truyện, lớp 8B góp ${{a+10}}$ quyển. Sửa nhận xét “Lớp 8B góp hơn lớp 8A $10\%$” thành \dien{Lớp 8B góp hơn lớp 8A $10$ quyển}.
+\thenhieu{Lớp 8B góp hơn lớp 8A ${{a+10}}$ quyển}
+\loigiai{Hiệu số quyển truyện là ${{a+10}}-{{a}}=10$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào nhận xét sai khi đọc biểu đồ số lượt thuê xe đạp.
+\begin{tikzpicture}[x=1cm,y=.50cm,font=\small]
+\draw[gray!25] (0,1) -- (3.98,1);
+\draw[gray!25] (0,2) -- (3.98,2);
+\draw[gray!25] (0,3) -- (3.98,3);
+\fill[cyan!55!blue] (0.53,0) rectangle (1.07,1);
+\fill[cyan!55!blue] (1.81,0) rectangle (2.35,2);
+\fill[cyan!55!blue] (3.09,0) rectangle (3.63,3);
+\draw (0,3.38) -- (0,0) -- (3.98,0);
+\draw (0,0) -- (-.08,0) node[left] {$0$};
+\draw (0,1) -- (-.08,1) node[left] {$10$};
+\draw (0,2) -- (-.08,2) node[left] {$20$};
+\draw (0,3) -- (-.08,3) node[left] {$40$};
+\node[above right,inner sep=1pt] at (0,3.43) {Số lượt};
+\node[below] at (0.80,0) {Thứ Hai};
+\node[below] at (2.08,0) {Thứ Ba};
+\node[below] at (3.36,0) {Thứ Tư};
+\end{tikzpicture}
+\dongsai{Từ thứ Ba đến thứ Tư tăng đúng $10$ lượt vì đỉnh cột cách nhau một vạch.}{Đọc số ở hai vạch. Các khoảng cách bằng nhau trên trục đang biểu thị các mức tăng khác nhau.}
+\dong{Thứ Hai có $10$ lượt thuê.}
+\dong{Thứ Ba có $20$ lượt thuê.}
+\loigiai{Thứ Tư có $40$ lượt thuê, hơn thứ Ba $20$ lượt. Trục dọc dùng khoảng cách bằng nhau cho các chênh lệch khác nhau.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(7, 9, 11)
+Biểu đồ chỉ ghi số học sinh đi xe buýt của lớp 8A là ${{a}}$ và lớp 8B là ${{a+3}}$. Chạm vào kết luận sai.
+\dong{Lớp 8A có ít học sinh đi xe buýt hơn lớp 8B.}
+\dongsai{Lớp 8B có nhiều học sinh đi xe buýt nhất khối 8.}{Biểu đồ chỉ có số liệu của hai lớp.}
+\dong{Lớp 8B có nhiều hơn lớp 8A $3$ học sinh đi xe buýt.}
+\loigiai{Cần biết số học sinh đi xe buýt của các lớp 8 còn lại mới so sánh được trong cả khối.}
+\end{exloi}
+
+\end{tram}
