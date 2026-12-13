@@ -1,0 +1,753 @@
+% =====================================================================
+% Toán 8 · Chương VII. Phương trình bậc nhất và hàm số bậc nhất · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b25 · phan: dai-so
+% =====================================================================
+\chude{Phương trình bậc nhất một ẩn}
+
+\begin{tram}{Kiểm tra nghiệm}
+\muctieu{Chỉ ra $a$, $b$ trong $ax+b=0$ với $a\ne0$ và thay số vào hai vế để kiểm tra nghiệm.}
+\yccd{8.A7 · Nhận biết được phương trình bậc nhất một ẩn và kiểm tra được một số có là nghiệm của phương trình hay không.}
+\kinang{k8-b25:1}
+
+\mannho{Có là phương trình bậc nhất một ẩn}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi thẻ vào nhóm phù hợp.
+\nhom{Là phương trình bậc nhất một ẩn}{$2x-3=0$ \sai{Phương trình có một ẩn bậc nhất với hệ số khác không.}}
+\nhom{Không là phương trình bậc nhất một ẩn}{$x^2=1$ \sai{Số mũ của ẩn là $2$.}}{$0x+2=0$ \sai{Hệ số của ẩn phải khác $0$.}}
+\loigiai{Chỉ thẻ $2x-3=0$ có đúng một ẩn với dạng $ax+b=0$, $a\ne 0$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Chọn phương trình bậc nhất một ẩn.
+\choice{\True $x+{{a}}=0$}{$x^2+{{a}}=0$ \sai{Kiểm tra số mũ của ẩn.}}
+\loigiai{Ở phương trình đúng, ẩn $x$ có bậc nhất.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi thẻ vào nhóm phù hợp.
+\nhom{Là phương trình bậc nhất một ẩn}{$-{{a}}y=0$ \sai{Phương trình có một ẩn bậc nhất với hệ số khác không.}}
+\nhom{Không là phương trình bậc nhất một ẩn}{$y^2-{{a}}=0$ \sai{Ẩn $y$ có bậc hai.}}{$x+{{a}}y=0$ \sai{Phương trình này có hai ẩn.}}
+\loigiai{Chỉ thẻ $-{{a}}y=0$ có đúng một ẩn với dạng $ax+b=0$, $a\ne 0$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Với ${{a}}-x=0$, kéo thẻ chỉ ra hạng tử chứa ẩn. \dien{$-x$}
+\thenhieu{$x$}
+\loigiai{Hạng tử chứa ẩn mang dấu trừ.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,4,5)
+Kéo mỗi thẻ vào nhóm phù hợp.
+\nhom{Là phương trình bậc nhất một ẩn}{${{a}}x+1=0$ \sai{Phương trình có một ẩn bậc nhất với hệ số khác không.}}
+\nhom{Không là phương trình bậc nhất một ẩn}{$x^3=0$ \sai{Ẩn có bậc ba.}}{${{a}}=0$ \sai{Đẳng thức này không chứa ẩn.}}
+\loigiai{Chỉ thẻ ${{a}}x+1=0$ có đúng một ẩn với dạng $ax+b=0$, $a\ne 0$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Phương trình $7-3y=0$ có là phương trình bậc nhất một ẩn không?
+\choice{\True Có, vì hệ số của $y$ khác $0$.}{Không, vì số $7$ đứng đầu. \sai{Thứ tự các hạng tử không làm thay đổi bậc của phương trình.}}
+\loigiai{Đổi thứ tự hạng tử được $-3y+7=0$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi thẻ vào nhóm phù hợp.
+\nhom{Là phương trình bậc nhất một ẩn}{${{a}}z-1=0$ \sai{Phương trình có một ẩn bậc nhất với hệ số khác không.}}
+\nhom{Không là phương trình bậc nhất một ẩn}{$0z-{{a}}=0$ \sai{Hệ số của $z$ bằng $0$.}}{$z^2+z=0$ \sai{Có hạng tử chứa bình phương của $z$.}}
+\loigiai{Chỉ thẻ ${{a}}z-1=0$ có đúng một ẩn với dạng $ax+b=0$, $a\ne 0$.}
+\end{expl}
+
+\mannho{Chỉ ra a, b}
+
+\begin{exfbs}
+\muc{1}
+Điền $a$, $b$ của phương trình $2x+3=0$.
+\oso{$a=$}{2}
+\oso{$b=$}{3}
+\loigiai{Hệ số của $x$ là $2$, hạng tử tự do là $3$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5,6)
+Trong ${{a}}y-1=0$, hệ số của $y$ là \dien{${{a}}$}.
+\thenhieu{$-1$}
+\loigiai{Đọc số nhân với $y$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(4,5,6)
+Điền $a$, $b$ của phương trình $-2x-{{a}}=0$.
+\oso{$a=$}{-2}
+\oso{$b=$}{{{-a}}}
+\loigiai{Giữ dấu của hệ số và của hạng tử tự do.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(7,8,9)
+Điền $a$, $b$ của phương trình ${{a}}-x=0$.
+\oso{$a=$}{-1}
+\oso{$b=$}{{{a}}}
+\loigiai{Viết hạng tử $-x$ trước hạng tử tự do.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi kí hiệu với giá trị tương ứng trong dạng $ax+b=0$ của phương trình $-3+10x=0$.
+\pair{$a$}{$10$}
+\pair{$b$}{$-3$}
+\loigiai{Hệ số của $x$ là $10$, hạng tử tự do là $-3$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(11,12,13)
+Điền $a$, $b$ của phương trình ${{a}}z=0$.
+\oso{$a=$}{{{a}}}
+\oso{$b=$}{0}
+\loigiai{Vế trái chỉ có hạng tử chứa $z$, nên hạng tử tự do bằng $0$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(7,8,9)
+Điền $a$, $b$ của phương trình $-{{a}}+x=0$.
+\oso{$a=$}{1}
+\oso{$b=$}{{{-a}}}
+\loigiai{Hạng tử $x$ có hệ số bằng $1$ và hạng tử tự do mang dấu âm.}
+\end{exfbs}
+
+\mannho{Thay số kiểm tra}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Xét phương trình $2x-{{2*a}}=0$ tại $x={{a}}$. Chọn nhận xét đúng.
+\choice{\True Hai vế bằng nhau.}{Hai vế khác nhau. \sai{Nhân hệ số với giá trị của ẩn rồi trừ hạng tử đã cho.}}
+\loigiai{Thay vào vế trái được $2\cdot {{a}}-{{2*a}}=0$, bằng vế phải.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Thay $x=-1$ vào vế trái của ${{a}}x+1=0$ được \dien{${{1-a}}$}.
+\thenhieu{${{a+1}}$}
+\loigiai{Tích ${{a}}\cdot(-1)$ mang dấu âm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Vì sao $x=1$ không là nghiệm của ${{a}}x=1$?
+\choice{\True Vế trái lớn hơn vế phải.}{Vế trái nhỏ hơn vế phải. \sai{So sánh giá trị vế trái sau khi thay với $1$.}}
+\loigiai{Vế trái bằng ${{a}}$ và vế phải bằng $1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi giá trị của $x$ với giá trị vế trái của $3x-1=5$ để kiểm tra nghiệm.
+\pair{$x=2$}{$5$}
+\pair{$x=3$}{$8$}
+\loigiai{Chỉ $x=2$ làm hai vế cùng bằng $5$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Với $x=-2$, chọn phép thay đúng vào vế trái của $-{{a}}x-1=0$.
+\choice{\True $(-{{a}})\cdot(-2)-1$}{$(-{{a}})\cdot 2-1$ \sai{Thay cả giá trị âm của $x$.}}
+\loigiai{Đặt $-2$ trong ngoặc khi thay vào tích.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(7,8,10)
+Chạm vào dòng sai khi kiểm tra $x=-1$ trong phương trình $-{{a}}x+2=0$.
+\dong{Vế phải bằng $0$.}
+\dongsai{Vế trái bằng ${{2-a}}$.}{Tích của hai số âm là số dương.}
+\loigiai{Vế trái bằng $(-{{a}})\cdot(-1)+2={{a+2}}$, nên $x=-1$ không là nghiệm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Hình chiếc cân biểu diễn $2x+3=9$. Thay $x=4$, tính giá trị vế trái.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (-2,0)--(2,0);
+\draw (0,0)--(-.28,-.48)--(.28,-.48)--cycle;
+\foreach \p/\n in {-1.85/x,-1.2/x,-.55/3,1/9}{\draw (\p,0) rectangle ++(.5,.55) node[midway] {$\n$};}
+\end{tikzpicture}
+\shortans{11}
+\saithuong{8}{Cộng cả khối $3$ bên cạnh hai khối $x$.}
+\loigiai{Vế trái bằng $2\cdot4+3=11$, khác $9$, nên $x=4$ không là nghiệm.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Giải ax + b = 0}
+\muctieu{Chuyển hạng tử tự do sang vế kia và chia hai vế cho hệ số của ẩn.}
+\yccd{8.A7 · Giải được phương trình bậc nhất một ẩn dạng $ax+b=0$ với $a\ne0$.}
+\kinang{k8-b25:2}
+
+\mannho{Chuyển vế đổi dấu}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Chuyển hạng tử tự do sang vế phải trong $2x+{{a}}=0$ để được $2x=$ \dien{$-{{a}}$}.
+\thenhieu{${{a}}$}
+\loigiai{Hạng tử dương chuyển vế thành hạng tử âm.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5,6,7)
+Chạm vào dòng sai khi chuyển vế.
+\dong{$3y-{{a}}=0$}
+\dongsai{$3y=-{{a}}$}{Chuyển hạng tử âm sang vế kia phải đổi dấu.}
+\loigiai{Sau khi chuyển vế, ta được $3y={{a}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phương trình với kết quả sau khi chuyển hạng tử tự do sang vế phải.
+\pair{$4x+8=0$}{$4x=-8$}
+\pair{$5x-9=0$}{$5x=9$}
+\loigiai{Sau khi chuyển vế, $8$ thành $-8$ và $-9$ thành $9$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10,11,12)
+Chuyển hạng tử tự do sang vế phải trong $-4z+{{a}}=0$ để được \dien{$-4z=-{{a}}$}.
+\thenhieu{$4z=-{{a}}$}
+\loigiai{Giữ nguyên hạng tử chứa $z$ ở vế trái.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(13,14,15)
+Chuyển hạng tử tự do sang vế phải trong $5y-{{a}}=0$. Điền vế phải.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Hãy đổi dấu của hạng tử được chuyển vế.}
+\loigiai{Ta được $5y={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Chuyển hạng tử tự do sang vế phải trong $-6+u=0$.
+\choice{\True $u=6$}{$u=-6$ \sai{Hạng tử đứng đầu vẫn phải đổi dấu khi chuyển vế.}}
+\loigiai{Chuyển $-6$ sang vế phải được $u=6$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(16,18,20)
+Chạm vào dòng sai khi chuyển hạng tử tự do sang vế phải.
+\dong{$-2v+{{a}}=0$}
+\dongsai{$-2v={{a}}$}{Chuyển hạng tử dương sang vế kia phải đổi dấu.}
+\loigiai{Kết quả là $-2v=-{{a}}$.}
+\end{exloi}
+
+\mannho{Chia hai vế cho a}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3,4)
+Tìm nghiệm của phương trình $3x={{3*a}}$.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Chia vế phải cho hệ số của $x$.}
+\loigiai{$x={{3*a}}:3={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo thẻ điền số dùng để chia cả hai vế của $-{{a}}y=12$ nhằm tìm $y$. \dien{$-{{a}}$}
+\thenhieu{${{a}}$}
+\loigiai{Chia cho hệ số của $y$, kể cả dấu âm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Cân thăng bằng biểu diễn $3x=21$. Tính khối lượng $x$ của mỗi túi theo gam.
+\begin{tikzpicture}
+\draw[thick] (-2,0)--(2,0);
+\draw (0,0)--(-.28,-.48)--(.28,-.48)--cycle;
+\foreach \p in {-1.85,-1.2,-.55}{\draw[rounded corners=2pt] (\p,0) rectangle ++(.5,.55) node[midway] {$x$};}
+\draw (.75,0) rectangle (1.8,.55) node[midway] {$21$ g};
+\end{tikzpicture}
+\shortans{7}
+\saithuong{21}{Khối lượng ở vế phải bằng tổng khối lượng của cả ba túi.}
+\loigiai{$x=21:3=7$ gam.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,6,7)
+Tìm nghiệm của phương trình $-2y={{2*a}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Chia số dương cho hệ số âm.}
+\loigiai{$y={{2*a}}:(-2)={{-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8,9,10)
+Tìm nghiệm của phương trình $-2z=-{{2*a}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Chia hai số âm được một số dương.}
+\loigiai{$z=(-{{2*a}}):(-2)={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi chia hai vế cho hệ số của $u$.
+\dong{$-4u=4$}
+\dongsai{$u=1$}{Giữ dấu âm của hệ số khi chia.}
+\loigiai{$u=4:(-4)=-1$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(11,12,13)
+Tìm nghiệm của phương trình $3v=-{{3*a}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Giữ dấu âm của vế phải khi chia cho số dương.}
+\loigiai{$v=(-{{3*a}}):3={{-a}}$.}
+\end{exfb}
+
+\mannho{Giải trọn}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Tìm nghiệm của phương trình $2x-{{2*a}}=0$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Đổi dấu khi chuyển hạng tử tự do.}
+\loigiai{$2x={{2*a}}$, suy ra $x={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điền nghiệm của phương trình $3y+{{3*a}}=0$. \dien{$-{{a}}$}
+\thenhieu{${{a}}$}
+\loigiai{Chuyển vế được $3y=-{{3*a}}$, rồi chia cho $3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6,7)
+Tìm nghiệm của phương trình $-2z+{{2*a}}=0$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Sau khi chuyển vế, chia cho hệ số âm.}
+\loigiai{$-2z=-{{2*a}}$, suy ra $z={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phương trình với nghiệm tương ứng.
+\pair{$2u+2=0$}{$u=-1$}
+\pair{$-3u=0$}{$u=0$}
+\loigiai{Chuyển vế khi cần rồi chia cho hệ số của ẩn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6,7)
+Tìm nghiệm của phương trình $-3x-{{3*a}}=0$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Số dương chia cho hệ số âm cho kết quả âm.}
+\loigiai{$-3x={{3*a}}$, suy ra $x={{-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tìm nghiệm của phương trình $9-v=0$.
+\shortans{9}
+\saithuong{-9}{Hạng tử $-v$ có hệ số âm.}
+\loigiai{$-v=-9$, suy ra $v=9$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9,10)
+Tìm nghiệm của phương trình $4z+{{4*a}}=0$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Đổi dấu khi chuyển hạng tử tự do rồi mới chia.}
+\loigiai{$4z=-{{4*a}}$, suy ra $z={{-a}}$.}
+\end{exfb}
+
+\mannho{Nghiệm phân số}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1,3)
+Tìm nghiệm của phương trình $2x-{{a}}=0$.
+\shortans{{{a/2}}}
+\saithuong{{{-a/2}}}{Chuyển hạng tử tự do sang vế phải phải đổi dấu.}
+\loigiai{$2x={{a}}$, suy ra $x={{a/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1,3)
+Điền nghiệm của phương trình $4y+{{a}}=0$. \dien{${{ps(-a,4)}}$}
+\thenhieu{${{ps(a,4)}}$}
+\loigiai{Chuyển vế được $4y=-{{a}}$, rồi chia cho $4$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Chọn nghiệm của phương trình $5z-2=0$.
+\choice{\True $z=\dfrac25$}{$z=\dfrac52$ \sai{Chia kết quả chuyển vế cho hệ số của ẩn.}}
+\loigiai{$5z=2$, suy ra $z=\dfrac25$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,8)
+Tìm nghiệm của phương trình $-5u+{{a}}=0$.
+\shortans{{{a/5}}}
+\saithuong{{{-a/5}}}{Sau khi chuyển vế, cả hệ số và vế phải đều âm.}
+\loigiai{$-5u=-{{a}}$, suy ra $u={{a/5}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,7)
+Tìm nghiệm của phương trình $-10v-{{a}}=0$.
+\shortans{{{-a/10}}}
+\saithuong{{{a/10}}}{Vế phải sau khi chuyển vế dương, còn hệ số của ẩn âm.}
+\loigiai{$-10v={{a}}$, suy ra $v={{-a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Điền nghiệm của phương trình $8x-1=0$. \dien{$\dfrac18$}
+\thenhieu{$8$}
+\loigiai{Chuyển vế được $8x=1$, rồi chia hai vế cho $8$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(9,11)
+Tìm nghiệm của phương trình $4y+{{a}}=0$.
+\shortans{{{-a/4}}}
+\saithuong{{{a/4}}}{Chuyển hạng tử dương sang vế phải được hạng tử âm.}
+\loigiai{$4y=-{{a}}$, suy ra $y={{-a/4}}$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Đưa phương trình về dạng ax + b = 0}
+\muctieu{Bỏ ngoặc, quy đồng và chuyển vế để đưa phương trình về dạng $ax+b=0$ rồi giải.}
+\yccd{8.A7 · Đưa được phương trình về dạng phương trình bậc nhất một ẩn và giải được phương trình.}
+\kinang{k8-b25:3}
+
+\mannho{Bỏ ngoặc}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Bỏ ngoặc ở vế trái của $2(x+{{a}})=x+9$.
+\choice{\True $2x+{{2*a}}$}{$2x+{{a}}$ \sai{Nhân $2$ với cả hai hạng tử trong ngoặc.}}
+\loigiai{Hạng tử tự do sau khi bỏ ngoặc là $2\cdot {{a}}={{2*a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình chữ nhật có hai cạnh dài $x+4$ và $3$ xentimét, diện tích $30$ xentimét vuông. Điền vế trái sau khi bỏ ngoặc trong $3(x+4)=30$. \dien{$3x+12$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(3.6,1.3){C}
+\tkzDefPoint(0,1.3){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.18](B,A,D)
+\node[below] at (1.8,0) {$x+4$};
+\node[left] at (0,.65) {$3$};
+\end{tikzpicture}
+\thenhieu{$3x+4$}
+\loigiai{Nhân $3$ với từng hạng tử trong $x+4$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi bỏ ngoặc.
+\dong{$-(y-{{a}})=5$}
+\dongsai{$-y-{{a}}=5$}{Dấu trừ trước ngoặc làm đổi dấu cả hai hạng tử.}
+\loigiai{Sau khi bỏ ngoặc, vế trái là $-y+{{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Bỏ ngoặc ở vế trái của $-3(z+{{a}})=6$.
+\choice{\True $-3z-{{3*a}}$}{$-3z+{{3*a}}$ \sai{Nhân hạng tử dương trong ngoặc với hệ số âm.}}
+\loigiai{Tích $(-3)\cdot {{a}}$ bằng $-{{3*a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4,5)
+Bỏ ngoặc ở vế phải của $u+8=4(u-{{a}})$ để được \dien{$4u-{{4*a}}$}.
+\thenhieu{$4u-{{a}}$}
+\loigiai{Nhân $4$ với từng hạng tử trong ngoặc.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi bỏ ngoặc.
+\dong{$v-(2v+5)=3$}
+\dongsai{$v-2v+5=3$}{Dấu trừ trước ngoặc đổi dấu cả hạng tử tự do.}
+\loigiai{Vế trái sau khi bỏ ngoặc là $v-2v-5$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Bỏ ngoặc ở vế trái của $-2(x-{{a}})=3x$.
+\choice{\True $-2x+{{2*a}}$}{$-2x-{{2*a}}$ \sai{Tích của hai số âm là số dương.}}
+\loigiai{Nhân $-2$ với $x$ và với $-{{a}}$.}
+\end{ex}
+
+\mannho{Chuyển hạng tử chứa ẩn sang một vế}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Chuyển $y$ sang vế trái trong ${{a}}y-3=y+5$ để được \dien{${{a}}y-3-y=5$}.
+\thenhieu{${{a}}y-3+y=5$}
+\loigiai{Hạng tử $y$ chuyển sang vế trái thành $-y$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi chuyển $-{{a}}z$ sang vế trái.
+\dong{$5z+1=-{{a}}z+7$}
+\dongsai{$5z+1-{{a}}z=7$}{Chuyển hạng tử âm sang vế kia phải đổi dấu.}
+\loigiai{Sau khi chuyển vế, ta được $5z+1+{{a}}z=7$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Chuyển $3u$ sang vế trái trong $2u+1=3u-4$ để được \dien{$2u+1-3u=-4$}.
+\thenhieu{$2u+1+3u=-4$}
+\loigiai{Đổi dấu $3u$ khi chuyển sang vế trái.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Chuyển $-2v$ sang vế phải trong $-2v+{{a}}=3v-1$ thì được phương trình nào?
+\choice{\True ${{a}}=3v-1+2v$}{${{a}}=3v-1-2v$ \sai{Chuyển hạng tử âm sang vế phải thì hạng tử đó thành dương.}}
+\loigiai{Hạng tử $-2v$ được chuyển vế thành $2v$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3,4,5)
+Chuyển ${{a}}x$ sang vế trái trong $2x+5={{a}}x+1$ để được \dien{$2x+5-{{a}}x=1$}.
+\thenhieu{$2x-{{a}}x=1$}
+\loigiai{Hạng tử tự do $5$ vẫn ở vế trái.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phương trình với kết quả sau khi chuyển hạng tử chứa $y$ sang vế trái.
+\pair{$7=y+2$}{$7-y=2$}
+\pair{$6=-y+3$}{$6+y=3$}
+\loigiai{Chuyển $y$ thành $-y$, còn $-y$ thành $y$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5,6)
+Chuyển $-{{a}}z$ sang vế trái rồi thu gọn vế trái của $2z=-{{a}}z+8$. \dien{${{a+2}}z=8$}
+\thenhieu{${{a-2}}z=8$}
+\loigiai{Chuyển vế thành $2z+{{a}}z=8$, rồi cộng hai hệ số.}
+\end{exdien}
+
+\mannho{Quy đồng mẫu}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Viết $\dfrac{x-{{a}}}{2}$ với mẫu $6$.
+\choice{\True $\dfrac{3(x-{{a}})}{6}$}{$\dfrac{x-{{a}}}{6}$ \sai{Nhân cả tử và mẫu với cùng một số.}}
+\loigiai{Vì $6=2\cdot3$, nhân cả tử và mẫu với $3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Quy đồng vế phải của $\dfrac{y}{3}+1=\dfrac{y+{{a}}}{2}$ về mẫu $6$. \dien{$\dfrac{3(y+{{a}})}{6}$}
+\thenhieu{$\dfrac{3y+{{a}}}{6}$}
+\loigiai{Nhân cả tử thức $y+{{a}}$ với $3$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+Điền tử thức sau khi quy đồng vế trái của $\dfrac{z}{2}+1=\dfrac{z}{3}$ về mẫu $6$. \dien{$3z+6$}
+\thenhieu{$3z+1$}
+\loigiai{Viết $1$ thành $\dfrac66$ rồi cộng các tử thức.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Nhân hai vế của $\dfrac{u}{4}-{{a}}=\dfrac{u}{2}$ với $4$.
+\choice{\True $u-{{4*a}}=2u$}{$u-{{a}}=2u$ \sai{Nhân cả hạng tử tự do ở vế trái với $4$.}}
+\loigiai{$4$ nhân lần lượt với cả hai hạng tử ở vế trái.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi nhân cả hai vế với $10$ để khử mẫu.
+\dong{$\dfrac{v+{{a}}}{5}=\dfrac{v}{2}$}
+\dongsai{$2v+{{a}}=5v$}{Nhân toàn bộ tử thức $v+{{a}}$ với $2$.}
+\loigiai{Dòng đúng là $2(v+{{a}})=5v$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phân thức với dạng viết tương ứng có mẫu $12$.
+\pair{$\dfrac{x}{3}$}{$\dfrac{4x}{12}$}
+\pair{$\dfrac{x+1}{4}$}{$\dfrac{3(x+1)}{12}$}
+\loigiai{Nhân cả tử và mẫu lần lượt với $4$ và $3$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4,5)
+Nhân hai vế của $\dfrac{2y-{{a}}}{3}=y$ với $3$ để được \dien{$2y-{{a}}=3y$}.
+\thenhieu{$2y-{{a}}=y$}
+\loigiai{Cả vế phải cũng phải nhân với $3$.}
+\end{exdien}
+
+\mannho{Giải phương trình}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3,4)
+Tìm nghiệm của $2(x-{{a}})=x$.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Nhân cả hạng tử tự do với $2$ khi bỏ ngoặc.}
+\loigiai{$2x-{{2*a}}=x$, suy ra $x={{2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1,2,3)
+Tìm nghiệm của $\dfrac{y+{{a}}}{2}=\dfrac{y}{3}$.
+\shortans{{{-3*a}}}
+\saithuong{{{3*a}}}{Sau khi khử mẫu, chuyển hạng tử tự do sang vế phải phải đổi dấu.}
+\loigiai{$3y+{{3*a}}=2y$, suy ra $y=-{{3*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3,5,7)
+Điền nghiệm của $z+{{a}}=5z$. \dien{${{ps(a,4)}}$}
+\thenhieu{${{ps(-a,4)}}$}
+\loigiai{Chuyển $z$ sang vế phải được ${{a}}=4z$, rồi chia cho $4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1,2,3)
+Tìm nghiệm của $\dfrac{u-{{a}}}{2}=\dfrac{u+{{a}}}{3}$.
+\shortans{{{5*a}}}
+\saithuong{{{a}}}{Sau khi khử mẫu, đổi dấu hạng tử tự do ở vế trái khi chuyển vế.}
+\loigiai{$3(u-{{a}})=2(u+{{a}})$, suy ra $u={{2*a}}+{{3*a}}={{5*a}}$.}
+\end{exfb}
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfbs}
+\muc{1}
+\kn{k8-b25:1}
+%@ a = chon(5,6,7)
+Điền $a$, $b$ của phương trình $-{{a}}+4x=0$.
+\oso{$a=$}{4}
+\oso{$b=$}{{{-a}}}
+\loigiai{Hệ số của $x$ là $4$, hạng tử tự do là $-{{a}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b25:3}
+%@ a = chon(2,3,4)
+Bỏ ngoặc ở vế trái của $-2(y+{{a}})=y-7$ để được \dien{$-2y-{{2*a}}=y-7$}.
+\thenhieu{$-2y+{{2*a}}=y-7$}
+\loigiai{Dấu âm của hệ số tác động lên cả hai hạng tử trong ngoặc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b25:2}
+%@ a = chon(2,3,4)
+Tìm nghiệm của phương trình $-5z={{5*a}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Chia vế phải cho hệ số âm.}
+\loigiai{$z={{5*a}}:(-5)={{-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b25:1}
+%@ a = chon(3,4,5)
+Chọn nhận xét đúng về $x=-1$ đối với phương trình ${{a}}x=-{{a}}$.
+\choice{\True $x=-1$ là nghiệm vì hai vế bằng nhau.}{$x=-1$ không là nghiệm vì hai vế trái dấu. \sai{Giữ nguyên dấu âm của giá trị thay vào.}}
+\loigiai{Vế trái bằng ${{a}}\cdot(-1)=-{{a}}$, bằng vế phải.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b25:2}
+%@ a = chon(3,5,7)
+Ba chai giống nhau chứa tổng cộng ${{3*a/2}}$ lít nước. Giải $3x={{3*a/2}}$ để tìm số lít nước trong mỗi chai.
+\shortans{{{a/2}}}
+\saithuong{{{3*a/2}}}{Chia lượng nước của cả ba chai cho số chai.}
+\loigiai{$x={{3*a/2}}:3={{a/2}}$ lít.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b25:3}
+Chạm vào dòng sai khi khử mẫu bằng cách nhân hai vế với $6$.
+\dong{$\dfrac{2x+1}{3}=\dfrac{x}{2}$}
+\dongsai{$4x+1=3x$}{Phải nhân cả tử thức $2x+1$ với $2$.}
+\loigiai{Khử mẫu được $2(2x+1)=3x$, tức là $4x+2=3x$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b25:3}
+%@ a = chon(8,10,12)
+Tìm nghiệm của $\dfrac{y+{{a}}}{2}=y$.
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Nhân cả hai vế với $2$ rồi chuyển $y$ sang vế phải.}
+\loigiai{Khử mẫu được $y+{{a}}=2y$, suy ra $y={{a}}$.}
+\end{exfb}
+
+\end{tram}
