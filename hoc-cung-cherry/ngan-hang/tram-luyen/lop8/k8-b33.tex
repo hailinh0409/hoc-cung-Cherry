@@ -1,0 +1,1527 @@
+% =====================================================================
+% Toán 8 · Chương IX. Tam giác đồng dạng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b33 · phan: hinh-hoc
+% =====================================================================
+\chude{Hai tam giác đồng dạng}
+
+\begin{tram}{Viết kí hiệu đồng dạng đúng thứ tự}
+\muctieu{Ghép các đỉnh tương ứng, viết đúng thứ tự đỉnh và tính tỉ số đồng dạng.}
+\yccd{8.H7 · Mô tả được định nghĩa của hai tam giác đồng dạng.}
+\kinang{k8-b33:1}
+
+\mannho{Đỉnh tương ứng}
+
+\begin{exmatch}
+\muc{1}
+Biết $\triangle ABC \backsim\triangle DEF $. Nối mỗi đỉnh của tam giác $ABC$ với đỉnh tương ứng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\pair{$A$}{$D$}
+\pair{$B$}{$E$}
+\pair{$C$}{$F$}
+\loigiai{Các đỉnh ở cùng vị trí trong kí hiệu đồng dạng tương ứng với nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(36,38)
+Biết $\triangle NPM \backsim\triangle RSQ $, $\widehat{M}={{g}}^\circ$ và $\widehat{N}={{g+25}}^\circ$. Trong tam giác $QRS$, góc có số đo ${{g}}^\circ$ nằm ở đỉnh nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(4.55,1.1315){Q}
+\tkzDefPoint(5.0172,0){R}
+\tkzDefPoint(3.309,0){S}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](M,Q)
+\tkzLabelPoints[below](N,P,R,S)
+\end{tikzpicture}
+\choice{\True $Q$}{$R$ \sai{Em đã ghép với đỉnh đứng ở vị trí khác.}}
+\loigiai{Đỉnh $M$ tương ứng với đỉnh $Q$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ g = chon(43,45)
+Biết $\triangle IGH \backsim\triangle TKL $, $\widehat{H}={{g}}^\circ$ và $\widehat{I}={{g+25}}^\circ$. Nối mỗi số đo với đỉnh tương ứng trong tam giác $KLT$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(3.6352,1.054){K}
+\tkzDefPoint(3.2,0){L}
+\tkzDefPoint(4.7912,0){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](G,K)
+\tkzLabelPoints[below](H,I,L,T)
+\end{tikzpicture}
+\pair{${{g}}^\circ$}{$L$}
+\pair{${{g+25}}^\circ$}{$T$}
+\loigiai{Ghép các đỉnh theo đúng vị trí trong kí hiệu đồng dạng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(49,52)
+Biết $\triangle XZY \backsim\triangle UWV $, $\widehat{Z}={{g}}^\circ$ và $\widehat{X}={{g+25}}^\circ$. Trong tam giác $UVW$, góc có số đo ${{g}}^\circ$ nằm ở đỉnh \dien{$W$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.34,0){Z}
+\tkzDefPoint(3.6352,1.054){U}
+\tkzDefPoint(3.2,0){V}
+\tkzDefPoint(4.7912,0){W}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](X,U)
+\tkzLabelPoints[below](Y,Z,V,W)
+\end{tikzpicture}
+\thenhieu{$U$}
+\loigiai{Tìm vị trí của $Z$ rồi lấy đỉnh cùng vị trí trong tam giác còn lại.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(54,57)
+Biết $\triangle QPR \backsim\triangle BAC $, $\widehat{P}={{g}}^\circ$ và $\widehat{Q}={{g+25}}^\circ$. Trong tam giác $ABC$, góc có số đo ${{g}}^\circ$ nằm ở đỉnh nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.34,0){R}
+\tkzDefPoint(4.55,1.1315){A}
+\tkzDefPoint(5.0172,0){B}
+\tkzDefPoint(3.309,0){C}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](P,A)
+\tkzLabelPoints[below](Q,R,B,C)
+\end{tikzpicture}
+\choice{\True $A$}{$B$ \sai{Em đã ghép với đỉnh đứng ở vị trí khác.}}
+\loigiai{Đỉnh $P$ tương ứng với đỉnh $A$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Biết $\triangle YXV \backsim\triangle KIH $. Đỉnh tương ứng với $I$ là \dien{$X$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){V}
+\tkzDefPoint(0,0){X}
+\tkzDefPoint(2.34,0){Y}
+\tkzDefPoint(3.6352,1.054){H}
+\tkzDefPoint(3.2,0){I}
+\tkzDefPoint(4.7912,0){K}
+\tkzDrawPolygon(V,X,Y)
+\tkzDrawPolygon(H,I,K)
+\tkzLabelPoints[above](V,H)
+\tkzLabelPoints[below](X,Y,I,K)
+\end{tikzpicture}
+\thenhieu{$Y$}
+\loigiai{Trong hai tên tam giác, hai đỉnh $X$ và $I$ đứng ở cùng vị trí.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Biết $\triangle STU \backsim\triangle MNP $. Nối mỗi đỉnh của tam giác $STU$ với đỉnh tương ứng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.34,0){U}
+\tkzDefPoint(3.6352,1.054){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(4.7912,0){P}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](S,M)
+\tkzLabelPoints[below](T,U,N,P)
+\end{tikzpicture}
+\pair{$U$}{$P$}
+\pair{$S$}{$M$}
+\pair{$T$}{$N$}
+\loigiai{Các đỉnh ở cùng vị trí trong kí hiệu đồng dạng tương ứng với nhau.}
+\end{exmatch}
+
+\mannho{Chọn kí hiệu đúng}
+
+\begin{ex}
+\muc{1}
+Hai tam giác $ABC$ và $HIK$ đồng dạng. Biết $A$ tương ứng với $H$ và $B$ tương ứng với $I$. Chọn cách viết đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){H}
+\tkzDefPoint(3.2,0){I}
+\tkzDefPoint(4.7912,0){K}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(H,I,K)
+\tkzLabelPoints[above](A,H)
+\tkzLabelPoints[below](B,C,I,K)
+\end{tikzpicture}
+\choice{\True $\triangle BCA \backsim\triangle IKH $}{$\triangle BCA \backsim\triangle IHK $ \sai{Có đỉnh bị ghép với đỉnh ở vị trí khác.}}
+\loigiai{Viết các cặp đỉnh $A$, $H$; $B$, $I$; $C$, $K$ ở cùng vị trí.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(41,43)
+Hai tam giác $MNP$ và $DEF$ đồng dạng. Biết $\widehat{M}=\widehat{D}={{g}}^\circ$ và $\widehat{N}=\widehat{E}={{g+12}}^\circ$. Chọn cách viết đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(4.55,1.1315){D}
+\tkzDefPoint(5.0172,0){E}
+\tkzDefPoint(3.309,0){F}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](M,D)
+\tkzLabelPoints[below](N,P,E,F)
+\end{tikzpicture}
+\choice{\True $\triangle PMN \backsim\triangle FDE $}{$\triangle PMN \backsim\triangle DFE $ \sai{Có đỉnh bị ghép với đỉnh ở vị trí khác.}}
+\loigiai{Viết các cặp đỉnh $M$, $D$; $N$, $E$; $P$, $F$ ở cùng vị trí.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(45,47)
+Hai tam giác $PQR$ và $XYZ$ đồng dạng. Biết $\widehat{P}=\widehat{X}={{g}}^\circ$ và $\widehat{Q}=\widehat{Y}={{g+12}}^\circ$. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.34,0){R}
+\tkzDefPoint(3.6352,1.054){X}
+\tkzDefPoint(3.2,0){Y}
+\tkzDefPoint(4.7912,0){Z}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](P,X)
+\tkzLabelPoints[below](Q,R,Y,Z)
+\end{tikzpicture}
+\dong{$\widehat{P}=\widehat{X}$.}
+\dongsai{$\triangle QPR \backsim\triangle YZX $.}{Hai đỉnh ứng với nhau phải đứng cùng vị trí.}
+\dong{$R$ tương ứng với $Z$.}
+\loigiai{Viết các cặp đỉnh $P$, $X$; $Q$, $Y$; $R$, $Z$ ở cùng vị trí.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(49,51)
+Hai tam giác $DEF$ và $STU$ đồng dạng. Biết $\widehat{D}=\widehat{S}={{g}}^\circ$ và $\widehat{E}=\widehat{T}={{g+12}}^\circ$. Chọn cách viết đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.34,0){F}
+\tkzDefPoint(3.6352,1.054){S}
+\tkzDefPoint(3.2,0){T}
+\tkzDefPoint(4.7912,0){U}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPolygon(S,T,U)
+\tkzLabelPoints[above](D,S)
+\tkzLabelPoints[below](E,F,T,U)
+\end{tikzpicture}
+\choice{\True $\triangle DFE \backsim\triangle SUT $}{$\triangle DFE \backsim\triangle TUS $ \sai{Có đỉnh bị ghép với đỉnh ở vị trí khác.}}
+\loigiai{Viết các cặp đỉnh $D$, $S$; $E$, $T$; $F$, $U$ ở cùng vị trí.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(53,55)
+Hai tam giác $GHI$ và $MNP$ đồng dạng. Biết $\widehat{G}=\widehat{M}={{g}}^\circ$ và $\widehat{H}=\widehat{N}={{g+12}}^\circ$. Chọn cách viết đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(4.55,1.1315){M}
+\tkzDefPoint(5.0172,0){N}
+\tkzDefPoint(3.309,0){P}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](G,M)
+\tkzLabelPoints[below](H,I,N,P)
+\end{tikzpicture}
+\choice{\True $\triangle IHG \backsim\triangle PNM $}{$\triangle IHG \backsim\triangle PMN $ \sai{Có đỉnh bị ghép với đỉnh ở vị trí khác.}}
+\loigiai{Viết các cặp đỉnh $G$, $M$; $H$, $N$; $I$, $P$ ở cùng vị trí.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Hai tam giác $UVW$ và $KLT$ đồng dạng. Biết $U$ tương ứng với $K$ và $V$ tương ứng với $L$. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(2.34,0){W}
+\tkzDefPoint(3.6352,1.054){K}
+\tkzDefPoint(3.2,0){L}
+\tkzDefPoint(4.7912,0){T}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](U,K)
+\tkzLabelPoints[below](V,W,L,T)
+\end{tikzpicture}
+\dong{$\widehat{U}=\widehat{K}$.}
+\dongsai{$\triangle VWU \backsim\triangle TLK $.}{Hai đỉnh ứng với nhau phải đứng cùng vị trí.}
+\dong{$W$ tương ứng với $T$.}
+\loigiai{Viết các cặp đỉnh $U$, $K$; $V$, $L$; $W$, $T$ ở cùng vị trí.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Hai tam giác $ABC$ và $QRS$ đồng dạng. Biết $A$ tương ứng với $Q$ và $B$ tương ứng với $R$. Điền tên tam giác để hoàn thành kí hiệu $\triangle BAC \backsim$ \dien{$\triangle RQS$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){Q}
+\tkzDefPoint(3.2,0){R}
+\tkzDefPoint(4.7912,0){S}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](A,Q)
+\tkzLabelPoints[below](B,C,R,S)
+\end{tikzpicture}
+\thenhieu{$\triangle SQR$}
+\loigiai{Viết các cặp đỉnh $A$, $Q$; $B$, $R$; $C$, $S$ ở cùng vị trí.}
+\end{exdien}
+
+\mannho{Tỉ số đồng dạng}
+
+\begin{exfb}
+\muc{2}
+Biết $\triangle ABC \backsim\triangle DEF $, $AB=6$ và $DE=3$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{0,5}{Hãy lấy độ dài cạnh của tam giác đứng trước chia cho độ dài cạnh tương ứng của tam giác đứng sau.}
+\loigiai{Tỉ số đồng dạng là $\dfrac{AB}{DE}=\dfrac{6}{3}=2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1,2)
+Biết $\triangle DEF \backsim\triangle XYZ $, $EF={{2*a}}$ và $YZ=10$. Điền tỉ số đồng dạng. \dien{${{a/5}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.34,0){F}
+\tkzDefPoint(4.55,1.1315){X}
+\tkzDefPoint(5.0172,0){Y}
+\tkzDefPoint(3.309,0){Z}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](D,X)
+\tkzLabelPoints[below](E,F,Y,Z)
+\end{tikzpicture}
+\thenhieu{${{5/a}}$}
+\loigiai{Tỉ số đồng dạng là $\dfrac{EF}{YZ}=\dfrac{{{2*a}}}{10}={{a/5}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Biết $\triangle MNP \backsim\triangle KLT $, $MP={{2*a}}$ và $KT=2$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(3.6352,1.054){K}
+\tkzDefPoint(3.2,0){L}
+\tkzDefPoint(4.7912,0){T}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](M,K)
+\tkzLabelPoints[below](N,P,L,T)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a-2}}}{Hãy chia hai độ dài tương ứng thay vì lấy hiệu.}
+\loigiai{Tỉ số đồng dạng là $\dfrac{MP}{KT}=\dfrac{{{2*a}}}{2}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,4)
+Biết $\triangle GHI \backsim\triangle QRS $, $GH=1$ và $QR={{a}}$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(3.6352,1.054){Q}
+\tkzDefPoint(3.2,0){R}
+\tkzDefPoint(4.7912,0){S}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(Q,R,S)
+\tkzLabelPoints[above](G,Q)
+\tkzLabelPoints[below](H,I,R,S)
+\end{tikzpicture}
+\choice{\True ${{1/a}}$}{${{a}}$ \sai{Hãy lấy độ dài cạnh của tam giác đứng trước chia cho độ dài cạnh tương ứng của tam giác đứng sau.}}
+\loigiai{Tỉ số đồng dạng là $\dfrac{GH}{QR}=\dfrac{1}{{{a}}}={{1/a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+Biết $\triangle PQR \backsim\triangle UVW $, $QR={{3*a}}$ và $VW=3$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.34,0){R}
+\tkzDefPoint(4.55,1.1315){U}
+\tkzDefPoint(5.0172,0){V}
+\tkzDefPoint(3.309,0){W}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](P,U)
+\tkzLabelPoints[below](Q,R,V,W)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{3*a-3}}}{Hãy chia hai độ dài tương ứng thay vì lấy hiệu.}
+\loigiai{Tỉ số đồng dạng là $\dfrac{QR}{VW}=\dfrac{{{3*a}}}{3}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\triangle XYZ \backsim\triangle ABC $, $XZ={{a}}$ và $AC=5$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.34,0){Z}
+\tkzDefPoint(3.6352,1.054){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(4.7912,0){C}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](X,A)
+\tkzLabelPoints[below](Y,Z,B,C)
+\end{tikzpicture}
+\shortans{{{a/5}}}
+\saithuong{{{a}}}{Hãy chia độ dài cạnh của tam giác đứng trước cho độ dài cạnh tương ứng của tam giác đứng sau.}
+\loigiai{Tỉ số đồng dạng là $\dfrac{XZ}{AC}=\dfrac{{{a}}}{5}={{a/5}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Biết $\triangle STU \backsim\triangle MNP $, $ST=15$ và $MN=6$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.34,0){U}
+\tkzDefPoint(3.6352,1.054){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(4.7912,0){P}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](S,M)
+\tkzLabelPoints[below](T,U,N,P)
+\end{tikzpicture}
+\shortans{2,5}
+\saithuong{0,4}{Hãy lấy độ dài cạnh của tam giác đứng trước chia cho độ dài cạnh tương ứng của tam giác đứng sau.}
+\loigiai{Tỉ số đồng dạng là $\dfrac{ST}{MN}=\dfrac{15}{6}=2{,}5$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Suy ra cạnh tỉ lệ, góc bằng nhau}
+\muctieu{Dùng kí hiệu đồng dạng để tìm góc, cạnh tương ứng và tỉ số chu vi.}
+\yccd{8.H7 · Mô tả được định nghĩa của hai tam giác đồng dạng và suy ra quan hệ giữa các góc, các cạnh tương ứng.}
+\kinang{k8-b33:2}
+
+\mannho{Góc bằng nhau}
+
+\begin{exfb}
+\muc{1}
+Biết $\triangle ABC \backsim\triangle DEF $, $\widehat{B}=50^\circ$ và $\widehat{C}=63^\circ$. Tính số đo $\widehat{E}$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{50}
+\saithuong{63}{Em đã lấy số đo của góc ở vị trí khác trong kí hiệu đồng dạng.}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{E}=\widehat{B}=50^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(27,29)
+Biết $\triangle MNP \backsim\triangle KLT $, $\widehat{P}={{g}}^\circ$ và $\widehat{M}={{g+13}}^\circ$. Điền số đo $\widehat{T}$. \dien{${{g}}^\circ$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(4.55,1.1315){K}
+\tkzDefPoint(5.0172,0){L}
+\tkzDefPoint(3.309,0){T}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](M,K)
+\tkzLabelPoints[below](N,P,L,T)
+\end{tikzpicture}
+\thenhieu{${{g+13}}^\circ$}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{T}=\widehat{P}={{g}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(34,37)
+Biết $\triangle GHI \backsim\triangle PQR $, $\widehat{G}={{g}}^\circ$ và $\widehat{H}={{g+13}}^\circ$. Tính số đo $\widehat{P}$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(3.6352,1.054){P}
+\tkzDefPoint(3.2,0){Q}
+\tkzDefPoint(4.7912,0){R}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoints[above](G,P)
+\tkzLabelPoints[below](H,I,Q,R)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{g+13}}}{Em đã lấy số đo của góc ở vị trí khác trong kí hiệu đồng dạng.}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{P}=\widehat{G}={{g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(40,42)
+Biết $\triangle XYZ \backsim\triangle UVW $, $\widehat{Z}={{g}}^\circ$ và $\widehat{X}={{g+13}}^\circ$. Tính số đo $\widehat{W}$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.34,0){Z}
+\tkzDefPoint(3.6352,1.054){U}
+\tkzDefPoint(3.2,0){V}
+\tkzDefPoint(4.7912,0){W}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](X,U)
+\tkzLabelPoints[below](Y,Z,V,W)
+\end{tikzpicture}
+\choice{\True ${{g}}^\circ$}{${{g+13}}^\circ$ \sai{Em đã lấy số đo của góc ở vị trí khác trong kí hiệu đồng dạng.}}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{W}=\widehat{Z}={{g}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(46,48)
+Biết $\triangle STU \backsim\triangle ABC $, $\widehat{S}={{g}}^\circ$ và $\widehat{T}={{g+13}}^\circ$. Tính số đo $\widehat{A}$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.34,0){U}
+\tkzDefPoint(4.55,1.1315){A}
+\tkzDefPoint(5.0172,0){B}
+\tkzDefPoint(3.309,0){C}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](S,A)
+\tkzLabelPoints[below](T,U,B,C)
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{g+13}}}{Em đã lấy số đo của góc ở vị trí khác trong kí hiệu đồng dạng.}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{A}=\widehat{S}={{g}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(55,58)
+Biết $\triangle DEF \backsim\triangle MNP $, $\widehat{E}={{g}}^\circ$ và $\widehat{F}={{g+13}}^\circ$. Chạm vào dòng ghi sai số đo.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.34,0){F}
+\tkzDefPoint(3.6352,1.054){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(4.7912,0){P}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](D,M)
+\tkzLabelPoints[below](E,F,N,P)
+\end{tikzpicture}
+\dong{$\widehat{N}=\widehat{E}$.}
+\dongsai{$\widehat{N}={{g+13}}^\circ$.}{Em đã lấy số đo của góc ở vị trí khác trong kí hiệu đồng dạng.}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{N}=\widehat{E}={{g}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Biết $\triangle PQR \backsim\triangle HIK $, $\widehat{R}=68^\circ$ và $\widehat{P}=81^\circ$. Tính số đo $\widehat{K}$ theo độ.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.34,0){R}
+\tkzDefPoint(3.6352,1.054){H}
+\tkzDefPoint(3.2,0){I}
+\tkzDefPoint(4.7912,0){K}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(H,I,K)
+\tkzLabelPoints[above](P,H)
+\tkzLabelPoints[below](Q,R,I,K)
+\end{tikzpicture}
+\shortans{68}
+\saithuong{81}{Em đã lấy số đo của góc ở vị trí khác trong kí hiệu đồng dạng.}
+\loigiai{Hai góc tương ứng bằng nhau nên $\widehat{K}=\widehat{R}=68^\circ$.}
+\end{exfb}
+
+\mannho{Cạnh tương ứng}
+
+\begin{exfb}
+\muc{2}
+Biết $\triangle ABC \backsim\triangle DEF $ theo tỉ số $2$ và $EF=4$. Tính $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{8}
+\saithuong{2}{Cạnh của tam giác đứng trước được tính bằng cách nhân với tỉ số đồng dạng.}
+\loigiai{Hai cạnh $BC$ và $EF$ tương ứng, nên $BC=4 \cdot 2=8$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6)
+Biết $\triangle MNP \backsim\triangle KLT $ theo tỉ số $2$ và $KL={{a}}$. Điền độ dài $MN$. \dien{${{2*a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(4.55,1.1315){K}
+\tkzDefPoint(5.0172,0){L}
+\tkzDefPoint(3.309,0){T}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](M,K)
+\tkzLabelPoints[below](N,P,L,T)
+\end{tikzpicture}
+\thenhieu{${{a+2}}$}
+\loigiai{Hai cạnh $MN$ và $KL$ tương ứng, nên $MN={{a}} \cdot 2={{2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Biết $\triangle GHI \backsim\triangle PQR $ theo tỉ số $3$ và $PR={{a}}$. Tính $GI$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(3.6352,1.054){P}
+\tkzDefPoint(3.2,0){Q}
+\tkzDefPoint(4.7912,0){R}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoints[above](G,P)
+\tkzLabelPoints[below](H,I,Q,R)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{a+3}}}{Tỉ số đồng dạng là hệ số nhân giữa các cạnh tương ứng.}
+\loigiai{Hai cạnh $GI$ và $PR$ tương ứng, nên $GI={{a}} \cdot 3={{3*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\triangle XYZ \backsim\triangle UVW $ theo tỉ số $4$ và $YZ={{4*a}}$. Tính $VW$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.34,0){Z}
+\tkzDefPoint(3.6352,1.054){U}
+\tkzDefPoint(3.2,0){V}
+\tkzDefPoint(4.7912,0){W}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](X,U)
+\tkzLabelPoints[below](Y,Z,V,W)
+\end{tikzpicture}
+\choice{\True ${{a}}$}{${{16*a}}$ \sai{Cạnh của tam giác đứng sau được tính bằng cách chia độ dài cạnh tương ứng cho tỉ số đồng dạng.}}
+\loigiai{Hai cạnh $YZ$ và $VW$ tương ứng, nên $VW=\dfrac{{{4*a}}}{4}={{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Biết $\triangle STU \backsim\triangle ABC $ theo tỉ số $5$ và $ST={{5*a}}$. Tính $AB$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.34,0){U}
+\tkzDefPoint(4.55,1.1315){A}
+\tkzDefPoint(5.0172,0){B}
+\tkzDefPoint(3.309,0){C}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](S,A)
+\tkzLabelPoints[below](T,U,B,C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{25*a}}}{Cạnh của tam giác đứng sau được tính bằng cách chia độ dài cạnh tương ứng cho tỉ số đồng dạng.}
+\loigiai{Hai cạnh $ST$ và $AB$ tương ứng, nên $AB=\dfrac{{{5*a}}}{5}={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(11,12)
+Biết $\triangle DEF \backsim\triangle MNP $ theo tỉ số $2$ và $MP={{a}}$. Tính $DF$. Chạm vào dòng tính sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.34,0){F}
+\tkzDefPoint(3.6352,1.054){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(4.7912,0){P}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](D,M)
+\tkzLabelPoints[below](E,F,N,P)
+\end{tikzpicture}
+\dong{Hai cạnh $DF$ và $MP$ tương ứng,.}
+\dongsai{Kết quả là ${{a+2}}$.}{Tỉ số đồng dạng là hệ số nhân giữa các cạnh tương ứng.}
+\loigiai{Hai cạnh $DF$ và $MP$ tương ứng, nên $DF={{a}} \cdot 2={{2*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Biết $\triangle PQR \backsim\triangle HIK $ theo tỉ số $2$ và $QR=14$. Tính $IK$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.34,0){R}
+\tkzDefPoint(3.6352,1.054){H}
+\tkzDefPoint(3.2,0){I}
+\tkzDefPoint(4.7912,0){K}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(H,I,K)
+\tkzLabelPoints[above](P,H)
+\tkzLabelPoints[below](Q,R,I,K)
+\end{tikzpicture}
+\shortans{7}
+\saithuong{28}{Cạnh của tam giác đứng sau được tính bằng cách chia độ dài cạnh tương ứng cho tỉ số đồng dạng.}
+\loigiai{Hai cạnh $QR$ và $IK$ tương ứng, nên $IK=\dfrac{14}{2}=7$.}
+\end{exfb}
+
+\mannho{Tỉ số chu vi}
+
+\begin{exfb}
+\muc{2}
+Biết $\triangle ABC \backsim\triangle DEF $. $AB=6$ và $DE=3$. Tính tỉ số chu vi của tam giác $ABC$ và tam giác $DEF$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{0,5}{Hãy lấy độ dài cạnh của tam giác đứng trước chia cho độ dài cạnh tương ứng của tam giác đứng sau.}
+\loigiai{Tỉ số chu vi bằng tỉ số đồng dạng $\dfrac{AB}{DE}=\dfrac{6}{3}=2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\triangle MNP \backsim\triangle KLT $ theo tỉ số ${{a}}$ và tam giác $KLT$ có chu vi $4$. Điền chu vi tam giác $MNP$. \dien{${{4*a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(4.55,1.1315){K}
+\tkzDefPoint(5.0172,0){L}
+\tkzDefPoint(3.309,0){T}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](M,K)
+\tkzLabelPoints[below](N,P,L,T)
+\end{tikzpicture}
+\thenhieu{${{4+a}}$}
+\loigiai{Tỉ số hai chu vi bằng tỉ số đồng dạng, nên chu vi cần tìm bằng $4 \cdot {{a}}={{4*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,4)
+Biết $\triangle GHI \backsim\triangle PQR $. $GH={{a}}$ và $PQ=10$. Tính tỉ số chu vi của tam giác $GHI$ và tam giác $PQR$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(3.6352,1.054){P}
+\tkzDefPoint(3.2,0){Q}
+\tkzDefPoint(4.7912,0){R}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(P,Q,R)
+\tkzLabelPoints[above](G,P)
+\tkzLabelPoints[below](H,I,Q,R)
+\end{tikzpicture}
+\shortans{{{a/10}}}
+\saithuong{{{10/a}}}{Hãy lấy độ dài cạnh của tam giác đứng trước chia cho độ dài cạnh tương ứng của tam giác đứng sau.}
+\loigiai{Tỉ số chu vi bằng tỉ số đồng dạng $\dfrac{GH}{PQ}=\dfrac{{{a}}}{10}={{a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3,4)
+Biết $\triangle XYZ \backsim\triangle UVW $. Chu vi hai tam giác $XYZ$ và $UVW$ lần lượt là ${{8*a}}$ và $8$. Tỉ số đồng dạng bằng ${{1/a}}$. Đúng hay sai?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(2.34,0){Z}
+\tkzDefPoint(3.6352,1.054){U}
+\tkzDefPoint(3.2,0){V}
+\tkzDefPoint(4.7912,0){W}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPolygon(U,V,W)
+\tkzLabelPoints[above](X,U)
+\tkzLabelPoints[below](Y,Z,V,W)
+\end{tikzpicture}
+\choice{\True Sai}{Đúng \sai{Tỉ số chu vi lấy theo đúng thứ tự hai tam giác trong kí hiệu đồng dạng.}}
+\loigiai{Tỉ số đồng dạng bằng tỉ số hai chu vi, nên bằng $\dfrac{{{8*a}}}{8}={{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10,11)
+Biết $\triangle STU \backsim\triangle ABC $ theo tỉ số $0{,}5$ và tam giác $STU$ có chu vi ${{a}}$. Tính chu vi tam giác $ABC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(2.34,0){U}
+\tkzDefPoint(4.55,1.1315){A}
+\tkzDefPoint(5.0172,0){B}
+\tkzDefPoint(3.309,0){C}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoints[above](S,A)
+\tkzLabelPoints[below](T,U,B,C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Để tìm chu vi tam giác đứng sau, hãy chia chu vi tam giác đứng trước cho tỉ số đồng dạng.}
+\loigiai{Tỉ số hai chu vi bằng tỉ số đồng dạng, nên chu vi cần tìm bằng $\dfrac{{{a}}}{0{,}5}={{2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Biết $\triangle DEF \backsim\triangle MNP $ theo tỉ số ${{a}}$ và tam giác $MNP$ có chu vi $5$. Tính chu vi tam giác $DEF$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(2.34,0){F}
+\tkzDefPoint(3.6352,1.054){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(4.7912,0){P}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPolygon(M,N,P)
+\tkzLabelPoints[above](D,M)
+\tkzLabelPoints[below](E,F,N,P)
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{5+a}}}{Hãy nhân chu vi tam giác đứng sau với tỉ số đồng dạng.}
+\loigiai{Tỉ số hai chu vi bằng tỉ số đồng dạng, nên chu vi cần tìm bằng $5 \cdot {{a}}={{5*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Biết $\triangle PQR \backsim\triangle HIK $. $PQ=3$ và $HI=6$. Tính tỉ số chu vi của tam giác $PQR$ và tam giác $HIK$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(2.34,0){R}
+\tkzDefPoint(3.6352,1.054){H}
+\tkzDefPoint(3.2,0){I}
+\tkzDefPoint(4.7912,0){K}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawPolygon(H,I,K)
+\tkzLabelPoints[above](P,H)
+\tkzLabelPoints[below](Q,R,I,K)
+\end{tikzpicture}
+\shortans{0,5}
+\saithuong{2}{Hãy lấy độ dài cạnh của tam giác đứng trước chia cho độ dài cạnh tương ứng của tam giác đứng sau.}
+\loigiai{Tỉ số chu vi bằng tỉ số đồng dạng $\dfrac{PQ}{HI}=\dfrac{3}{6}=0{,}5$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng định lí đường song song cắt tam giác}
+\muctieu{Nhận ra tam giác đồng dạng khi một đường thẳng song song cắt hai cạnh của tam giác và dùng tỉ số để tính độ dài.}
+\yccd{8.H7 · Vận dụng được định lí về hai tam giác đồng dạng tạo bởi đường thẳng song song với một cạnh của tam giác.}
+\kinang{k8-b33:3}
+
+\mannho{Tạo tam giác đồng dạng}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $ABC$, lấy $M$ trên $AB$ và $N$ trên $AC$ sao cho $MN\parallel BC$. Chọn tam giác đồng dạng với $\triangle AMN$ theo đúng thứ tự.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.5,0){C}
+\tkzDefPoint(0.36,1.08){M}
+\tkzDefPoint(2.285,1.08){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\choice{\True $\triangle ABC$}{$\triangle ACB$ \sai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $ABC$.}}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $ABC$. Ta được $\triangle AMN \backsim\triangle ABC $.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1,2)
+Trong tam giác $DEF$, lấy $P_{{{n}}}$ trên $DE$ và $Q_{{{n}}}$ trên $DF$ sao cho $P_{{{n}}}Q_{{{n}}}\parallel EF$. Chọn tam giác đồng dạng với $\triangle EFD$ theo đúng thứ tự.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(0.504,1.512){P1}
+\tkzDefPoint(1.799,1.512){Q1}
+\tkzDefPoint(0.24,0.72){P2}
+\tkzDefPoint(2.69,0.72){Q2}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(P1,Q1)
+\tkzDrawSegment(P2,Q2)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\tkzLabelPoint[left](P1){$P_{1}$}
+\tkzLabelPoint[left](P2){$P_{2}$}
+\tkzLabelPoint[right](Q1){$Q_{1}$}
+\tkzLabelPoint[right](Q2){$Q_{2}$}
+\end{tikzpicture}
+\choice{\True $\triangle P_{{{n}}}Q_{{{n}}}D$}{$\triangle Q_{{{n}}}P_{{{n}}}D$ \sai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $DEF$.}}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $DEF$. Ta được $\triangle EFD \backsim\triangle P_{{{n}}}Q_{{{n}}}D $.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(1,2)
+Trong tam giác $GHI$, lấy $S_{{{n}}}$ trên $GH$ và $T_{{{n}}}$ trên $GI$ sao cho $S_{{{n}}}T_{{{n}}}\parallel HI$. Hoàn thành kí hiệu $\triangle T_{{{n}}}GS_{{{n}}} \backsim$ \dien{$\triangle IGH$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3.5,0){I}
+\tkzDefPoint(0.504,1.512){S1}
+\tkzDefPoint(1.799,1.512){T1}
+\tkzDefPoint(0.24,0.72){S2}
+\tkzDefPoint(2.69,0.72){T2}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegment(S1,T1)
+\tkzDrawSegment(S2,T2)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below](H,I)
+\tkzLabelPoint[left](S1){$S_{1}$}
+\tkzLabelPoint[left](S2){$S_{2}$}
+\tkzLabelPoint[right](T1){$T_{1}$}
+\tkzLabelPoint[right](T2){$T_{2}$}
+\end{tikzpicture}
+\thenhieu{$\triangle HGI$}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $GHI$. Ta được $\triangle T_{{{n}}}GS_{{{n}}} \backsim\triangle IGH $.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1,2)
+Trong tam giác $KLT$, lấy $U_{{{n}}}$ trên $KL$ và $V_{{{n}}}$ trên $KT$ sao cho $U_{{{n}}}V_{{{n}}}\parallel LT$. Chọn tam giác đồng dạng với $\triangle LKT$ theo đúng thứ tự.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){K}
+\tkzDefPoint(0,0){L}
+\tkzDefPoint(3.5,0){T}
+\tkzDefPoint(0.504,1.512){U1}
+\tkzDefPoint(1.799,1.512){V1}
+\tkzDefPoint(0.24,0.72){U2}
+\tkzDefPoint(2.69,0.72){V2}
+\tkzDrawPolygon(K,L,T)
+\tkzDrawSegment(U1,V1)
+\tkzDrawSegment(U2,V2)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[below](L,T)
+\tkzLabelPoint[left](U1){$U_{1}$}
+\tkzLabelPoint[left](U2){$U_{2}$}
+\tkzLabelPoint[right](V1){$V_{1}$}
+\tkzLabelPoint[right](V2){$V_{2}$}
+\end{tikzpicture}
+\choice{\True $\triangle U_{{{n}}}KV_{{{n}}}$}{$\triangle U_{{{n}}}V_{{{n}}}K$ \sai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $KLT$.}}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $KLT$. Ta được $\triangle LKT \backsim\triangle U_{{{n}}}KV_{{{n}}} $.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(1,2)
+Trong tam giác $PQR$, lấy $X_{{{n}}}$ trên $PQ$ và $Y_{{{n}}}$ trên $PR$ sao cho $X_{{{n}}}Y_{{{n}}}\parallel QR$. Chạm vào dòng viết sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(3.5,0){R}
+\tkzDefPoint(0.504,1.512){X1}
+\tkzDefPoint(1.799,1.512){Y1}
+\tkzDefPoint(0.24,0.72){X2}
+\tkzDefPoint(2.69,0.72){Y2}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(X1,Y1)
+\tkzDrawSegment(X2,Y2)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below](Q,R)
+\tkzLabelPoint[left](X1){$X_{1}$}
+\tkzLabelPoint[left](X2){$X_{2}$}
+\tkzLabelPoint[right](Y1){$Y_{1}$}
+\tkzLabelPoint[right](Y2){$Y_{2}$}
+\end{tikzpicture}
+\dong{$P$ là đỉnh chung.}
+\dongsai{$\triangle Y_{{{n}}}X_{{{n}}}P \backsim\triangle QRP $.}{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $PQR$.}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $PQR$. Ta được $\triangle Y_{{{n}}}X_{{{n}}}P \backsim\triangle RQP $.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Trong tam giác $UVW$, lấy $G$ trên $UV$ và $H$ trên $UW$ sao cho $GH\parallel VW$. Nối mỗi đỉnh của tam giác $UGH$ với đỉnh tương ứng của tam giác $UVW$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(3.5,0){W}
+\tkzDefPoint(0.36,1.08){G}
+\tkzDefPoint(2.285,1.08){H}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegment(G,H)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below](V,W)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\pair{$G$}{$V$}
+\pair{$H$}{$W$}
+\pair{$U$}{$U$}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $UVW$. Ta được $\triangle UWV \backsim\triangle UHG $.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác $XYZ$, lấy $D$ trên $XY$ và $E$ trên $XZ$ sao cho $DE\parallel YZ$. Hoàn thành kí hiệu $\triangle XDE \backsim$ \dien{$\triangle XYZ$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(3.5,0){Z}
+\tkzDefPoint(0.36,1.08){D}
+\tkzDefPoint(2.285,1.08){E}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below](Y,Z)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\thenhieu{$\triangle XZY$}
+\loigiai{Giữ đỉnh chung và ghép các đỉnh nằm trên cùng cạnh của tam giác $XYZ$. Ta được $\triangle XDE \backsim\triangle XYZ $.}
+\end{exdien}
+
+\mannho{Tìm độ dài}
+
+\begin{exfb}
+\muc{2}
+Trong tam giác $ABC$, lấy $M$ trên $AB$ và $N$ trên $AC$ sao cho $MN\parallel BC$, $AM=2$, $AB=6$ và $BC=9$. Tính $MN$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.5,0){C}
+\tkzDefPoint(0.5333,1.6){M}
+\tkzDefPoint(1.7,1.6){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{27}{Lấy độ dài $BC$ nhân với $\dfrac{AM}{AB}$.}
+\loigiai{Từ $\triangle AMN \backsim\triangle ABC $ có $\dfrac{MN}{BC}=\dfrac{AM}{AB}$, nên $MN=9 \cdot \dfrac{2}{6}=3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Trong tam giác $DEF$, lấy $P$ trên $DE$ và $Q$ trên $DF$ sao cho $PQ\parallel EF$, $DP=2$, $DE=4$ và $EF={{2*a}}$. Điền độ dài $PQ$. \dien{${{a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(0.4,1.2){P}
+\tkzDefPoint(2.15,1.2){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\tkzLabelPoints[left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}
+\loigiai{Từ $\triangle DPQ \backsim\triangle DEF $ có $\dfrac{PQ}{EF}=\dfrac{DP}{DE}$, nên $PQ={{2*a}} \cdot \dfrac{2}{4}={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+Trong tam giác $GHI$, lấy $S$ trên $GH$ và $T$ trên $GI$ sao cho $ST\parallel HI$, $GS=3$, $GH=6$ và $HI={{2*a}}$. Tính $ST$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3.5,0){I}
+\tkzDefPoint(0.4,1.2){S}
+\tkzDefPoint(2.15,1.2){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegment(S,T)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below](H,I)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Lấy độ dài $HI$ nhân với $\dfrac{GS}{GH}$.}
+\loigiai{Từ $\triangle GST \backsim\triangle GHI $ có $\dfrac{ST}{HI}=\dfrac{GS}{GH}$, nên $ST={{2*a}} \cdot \dfrac{3}{6}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8,9)
+Trong tam giác $KLT$, lấy $U$ trên $KL$ và $V$ trên $KT$ sao cho $UV\parallel LT$, $KU=2$, $KL=6$ và $LT={{3*a}}$. Tính $UV$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){K}
+\tkzDefPoint(0,0){L}
+\tkzDefPoint(3.5,0){T}
+\tkzDefPoint(0.5333,1.6){U}
+\tkzDefPoint(1.7,1.6){V}
+\tkzDrawPolygon(K,L,T)
+\tkzDrawSegment(U,V)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[below](L,T)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\choice{\True ${{a}}$}{${{9*a}}$ \sai{Lấy độ dài $LT$ nhân với $\dfrac{KU}{KL}$.}}
+\loigiai{Từ $\triangle KUV \backsim\triangle KLT $ có $\dfrac{UV}{LT}=\dfrac{KU}{KL}$, nên $UV={{3*a}} \cdot \dfrac{2}{6}={{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Trong tam giác $PQR$, lấy $X$ trên $PQ$ và $Y$ trên $PR$ sao cho $XY\parallel QR$, $PX=2$, $PQ=4$ và $XY={{a}}$. Tính $QR$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(3.5,0){R}
+\tkzDefPoint(0.4,1.2){X}
+\tkzDefPoint(2.15,1.2){Y}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(X,Y)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below](Q,R)
+\tkzLabelPoints[left](X)
+\tkzLabelPoints[right](Y)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Lấy độ dài $XY$ nhân với $\dfrac{PQ}{PX}$.}
+\loigiai{Từ $\triangle PXY \backsim\triangle PQR $ có $\dfrac{QR}{XY}=\dfrac{PQ}{PX}$, nên $QR={{a}} \cdot \dfrac{4}{2}={{2*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(8,10)
+Trong tam giác $UVW$, lấy $G$ trên $UV$ và $H$ trên $UW$ sao cho $GH\parallel VW$, $UG=1$, $UV=4$ và $VW={{a}}$. Tính $GH$. Chạm vào dòng tính sai.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(3.5,0){W}
+\tkzDefPoint(0.6,1.8){G}
+\tkzDefPoint(1.475,1.8){H}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegment(G,H)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below](V,W)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\dong{Từ $\triangle UGH \backsim\triangle UVW $ có $\dfrac{GH}{VW}=\dfrac{UG}{UV}$,.}
+\dongsai{Kết quả là ${{4*a}}$.}{Lấy độ dài $VW$ nhân với $\dfrac{UG}{UV}$.}
+\loigiai{Từ $\triangle UGH \backsim\triangle UVW $ có $\dfrac{GH}{VW}=\dfrac{UG}{UV}$, nên $GH={{a}} \cdot \dfrac{1}{4}={{a/4}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Trong tam giác $XYZ$, lấy $D$ trên $XY$ và $E$ trên $XZ$ sao cho $DE\parallel YZ$, $XD=3$, $XY=6$ và $YZ=3$. Tính $DE$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(3.5,0){Z}
+\tkzDefPoint(0.4,1.2){D}
+\tkzDefPoint(2.15,1.2){E}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below](Y,Z)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\shortans{1,5}
+\saithuong{6}{Lấy độ dài $YZ$ nhân với $\dfrac{XD}{XY}$.}
+\loigiai{Từ $\triangle XDE \backsim\triangle XYZ $ có $\dfrac{DE}{YZ}=\dfrac{XD}{XY}$, nên $DE=3 \cdot \dfrac{3}{6}=1{,}5$.}
+\end{exfb}
+
+\mannho{Tìm cạnh}
+
+\begin{exfb}
+\muc{3}
+Trong tam giác $ABC$, lấy $M$ trên $AB$ và $N$ trên $AC$ sao cho $MN\parallel BC$, $AM=2$, $MB=4$ và $BC=6$. Tính $MN$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.5,0){C}
+\tkzDefPoint(0.5333,1.6){M}
+\tkzDefPoint(1.7,1.6){N}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(M,N)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B,C)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[right](N)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{3}{Hãy cộng $AM$ và $MB$ để tìm $AB$ trước khi lập tỉ số.}
+\loigiai{Ta có $AB=2+4=6$ và $\dfrac{MN}{BC}=\dfrac{AM}{AB}$, nên $MN=6 \cdot \dfrac{2}{6}=2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(3,4)
+Trong tam giác $DEF$, lấy $P$ trên $DE$ và $Q$ trên $DF$ sao cho $PQ\parallel EF$, $DP=3$, $PE=3$ và $EF={{2*a}}$. Điền độ dài $PQ$. \dien{${{a}}$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(0.4,1.2){P}
+\tkzDefPoint(2.15,1.2){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\tkzLabelPoints[left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}
+\loigiai{Ta có $DE=3+3=6$ và $\dfrac{PQ}{EF}=\dfrac{DP}{DE}$, nên $PQ={{2*a}} \cdot \dfrac{3}{6}={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6)
+Trong tam giác $GHI$, lấy $S$ trên $GH$ và $T$ trên $GI$ sao cho $ST\parallel HI$, $GS=2$, $SH=2$ và $HI={{2*a}}$. Tính $ST$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3.5,0){I}
+\tkzDefPoint(0.4,1.2){S}
+\tkzDefPoint(2.15,1.2){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawSegment(S,T)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[below](H,I)
+\tkzLabelPoints[left](S)
+\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hãy cộng $GS$ và $SH$ để tìm $GH$ trước khi lập tỉ số.}
+\loigiai{Ta có $GH=2+2=4$ và $\dfrac{ST}{HI}=\dfrac{GS}{GH}$, nên $ST={{2*a}} \cdot \dfrac{2}{4}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(7,8)
+Trong tam giác $KLT$, lấy $U$ trên $KL$ và $V$ trên $KT$ sao cho $UV\parallel LT$, $KU=3$, $UL=6$ và $LT={{3*a}}$. Tính $UV$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){K}
+\tkzDefPoint(0,0){L}
+\tkzDefPoint(3.5,0){T}
+\tkzDefPoint(0.5333,1.6){U}
+\tkzDefPoint(1.7,1.6){V}
+\tkzDrawPolygon(K,L,T)
+\tkzDrawSegment(U,V)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[below](L,T)
+\tkzLabelPoints[left](U)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{3*a/2}}}{Hãy cộng $KU$ và $UL$ để tìm $KL$ trước khi lập tỉ số.}
+\loigiai{Ta có $KL=3+6=9$ và $\dfrac{UV}{LT}=\dfrac{KU}{KL}$, nên $UV={{3*a}} \cdot \dfrac{3}{9}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,4)
+Trong tam giác $PQR$, lấy $X$ trên $PQ$ và $Y$ trên $PR$ sao cho $XY\parallel QR$, $PX=3$, $XQ=2$ và $QR={{5*a}}$. Tính $XY$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(3.5,0){R}
+\tkzDefPoint(0.32,0.96){X}
+\tkzDefPoint(2.42,0.96){Y}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(X,Y)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below](Q,R)
+\tkzLabelPoints[left](X)
+\tkzLabelPoints[right](Y)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{5*a}}}{Hãy cộng $PX$ và $XQ$ để tìm $PQ$ trước khi lập tỉ số.}
+\loigiai{Ta có $PQ=3+2=5$ và $\dfrac{XY}{QR}=\dfrac{PX}{PQ}$, nên $XY={{5*a}} \cdot \dfrac{3}{5}={{3*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(10,14)
+Trong tam giác $UVW$, lấy $G$ trên $UV$ và $H$ trên $UW$ sao cho $GH\parallel VW$, $UG=2$, $GV=6$ và $VW={{a}}$. Tính $GH$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){U}
+\tkzDefPoint(0,0){V}
+\tkzDefPoint(3.5,0){W}
+\tkzDefPoint(0.6,1.8){G}
+\tkzDefPoint(1.475,1.8){H}
+\tkzDrawPolygon(U,V,W)
+\tkzDrawSegment(G,H)
+\tkzLabelPoints[above](U)
+\tkzLabelPoints[below](V,W)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\shortans{{{a/4}}}
+\saithuong{{{a/2}}}{Hãy cộng $UG$ và $GV$ để tìm $UV$ trước khi lập tỉ số.}
+\loigiai{Ta có $UV=2+6=8$ và $\dfrac{GH}{VW}=\dfrac{UG}{UV}$, nên $GH={{a}} \cdot \dfrac{2}{8}={{a/4}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Trong tam giác $XYZ$, lấy $D$ trên $XY$ và $E$ trên $XZ$ sao cho $DE\parallel YZ$, $XD=1$, $DY=3$ và $YZ=6$. Tính $DE$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){X}
+\tkzDefPoint(0,0){Y}
+\tkzDefPoint(3.5,0){Z}
+\tkzDefPoint(0.6,1.8){D}
+\tkzDefPoint(1.475,1.8){E}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawSegment(D,E)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below](Y,Z)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[right](E)
+\end{tikzpicture}
+\shortans{1,5}
+\saithuong{2}{Hãy cộng $XD$ và $DY$ để tìm $XY$ trước khi lập tỉ số.}
+\loigiai{Ta có $XY=1+3=4$ và $\dfrac{DE}{YZ}=\dfrac{XD}{XY}$, nên $DE=6 \cdot \dfrac{1}{4}=1{,}5$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b33:1}
+Biết $\triangle BCA \backsim\triangle EFG $. Nối các đỉnh tương ứng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){G}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(G,E,F)
+\tkzLabelPoints[above](A,G)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\pair{$B$}{$E$}
+\pair{$C$}{$F$}
+\pair{$A$}{$G$}
+\loigiai{Các đỉnh cùng vị trí trong kí hiệu đồng dạng tương ứng với nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b33:2}
+%@ g = chon(32,36)
+Biết $\triangle MNP \backsim\triangle XYZ $ và $\widehat{P}={{g}}^\circ$. Điền số đo $\widehat{Z}$. \dien{${{g}}^\circ$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(2.34,0){P}
+\tkzDefPoint(3.6352,1.054){X}
+\tkzDefPoint(3.2,0){Y}
+\tkzDefPoint(4.7912,0){Z}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPolygon(X,Y,Z)
+\tkzLabelPoints[above](M,X)
+\tkzLabelPoints[below](N,P,Y,Z)
+\end{tikzpicture}
+\thenhieu{${{2*g}}^\circ$}
+\loigiai{Hai góc tương ứng $\widehat{P}$ và $\widehat{Z}$ bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b33:3}
+Trong tam giác $DEF$, lấy $P$ trên $DE$ và $Q$ trên $DF$ sao cho $PQ\parallel EF$. Chọn cách viết đúng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(0.4,1.2){P}
+\tkzDefPoint(2.15,1.2){Q}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawSegment(P,Q)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E,F)
+\tkzLabelPoints[left](P)
+\tkzLabelPoints[right](Q)
+\end{tikzpicture}
+\choice{\True $\triangle PDQ \backsim\triangle EDF $}{$\triangle PDQ \backsim\triangle FDE $ \sai{Đỉnh trên cạnh đi qua $E$ phải tương ứng với đỉnh $E$.}}
+\loigiai{Đỉnh chung là $D$, $P$ tương ứng với $E$ và $Q$ tương ứng với $F$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b33:1}
+%@ a = chon(2,3)
+Biết $\triangle GHI \backsim\triangle KLT $, $HI={{3*a}}$ và $LT=3$. Tính tỉ số đồng dạng.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){G}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.34,0){I}
+\tkzDefPoint(3.6352,1.054){K}
+\tkzDefPoint(3.2,0){L}
+\tkzDefPoint(4.7912,0){T}
+\tkzDrawPolygon(G,H,I)
+\tkzDrawPolygon(K,L,T)
+\tkzLabelPoints[above](G,K)
+\tkzLabelPoints[below](H,I,L,T)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{3*a-3}}}{Tỉ số đồng dạng là thương hai độ dài tương ứng.}
+\loigiai{Tỉ số đồng dạng là $\dfrac{HI}{LT}=\dfrac{{{3*a}}}{3}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b33:3}
+%@ a = chon(6,7)
+Một khung trang trí hình tam giác $PQR$ có thanh ngang $XY$ nối hai cạnh $PQ$ và $PR$. Biết $XY\parallel QR$, $PX=2$, $PQ=6$ và $QR={{3*a}}$. Tính $XY$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){P}
+\tkzDefPoint(0,0){Q}
+\tkzDefPoint(3.5,0){R}
+\tkzDefPoint(0.5333,1.6){X}
+\tkzDefPoint(1.7,1.6){Y}
+\tkzDrawPolygon(P,Q,R)
+\tkzDrawSegment(X,Y)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[below](Q,R)
+\tkzLabelPoints[left](X)
+\tkzLabelPoints[right](Y)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{9*a}}}{Lấy độ dài $QR$ nhân với $\dfrac{PX}{PQ}$.}
+\loigiai{Từ $\triangle PXY \backsim\triangle PQR $ có $\dfrac{XY}{QR}=\dfrac{PX}{PQ}$, nên $XY={{3*a}} \cdot \dfrac{2}{6}={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b33:2}
+%@ a = chon(15,17)
+Hai lá cờ hình tam giác $ABC$ và $DEF$ có $\triangle ABC \backsim\triangle DEF $ theo tỉ số $2$. Lá cờ $DEF$ có chu vi ${{a}}$ xentimét. Tính chu vi lá cờ $ABC$ theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.64,1.55){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.34,0){C}
+\tkzDefPoint(3.6352,1.054){D}
+\tkzDefPoint(3.2,0){E}
+\tkzDefPoint(4.7912,0){F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoints[above](A,D)
+\tkzLabelPoints[below](B,C,E,F)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Tỉ số chu vi bằng tỉ số đồng dạng theo thứ tự hai tam giác.}
+\loigiai{Chu vi lá cờ $ABC$ bằng $2 \cdot {{a}}={{2*a}}$ xentimét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b33:3}
+%@ a = chon(8,9)
+Trong tam giác $STU$, lấy $G$ trên $ST$ và $H$ trên $SU$ sao cho $GH\parallel TU$, $SG=3$, $GT=3$ và $TU={{2*a}}$. Tính $GH$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0.8,2.4){S}
+\tkzDefPoint(0,0){T}
+\tkzDefPoint(3.5,0){U}
+\tkzDefPoint(0.4,1.2){G}
+\tkzDefPoint(2.15,1.2){H}
+\tkzDrawPolygon(S,T,U)
+\tkzDrawSegment(G,H)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[below](T,U)
+\tkzLabelPoints[left](G)
+\tkzLabelPoints[right](H)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hãy cộng $SG$ và $GT$ để tìm $ST$ trước khi lập tỉ số.}
+\loigiai{Ta có $ST=3+3=6$ và $\dfrac{GH}{TU}=\dfrac{SG}{ST}$, nên $GH={{2*a}} \cdot \dfrac{3}{6}={{a}}$.}
+\end{exfb}
+
+\end{tram}
