@@ -126,7 +126,17 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
 // Giáo viên: thẻ gọn của mọi học sinh (cả dữ liệu mẫu); hồ sơ đầy đủ theo khối ở /api/admin/players
 export async function danhSachGv(exec, { day = vnDay() } = {}) {
   await buThe(exec);
-  return (await exec(C + 'SELECT id, the, mau FROM c', [seasonName(day)])).map(the);
+  // Kỷ lục Thử thách (data.tt.b) cho bảng top 10 trên máy thầy: thẻ gọn không có, trước 13/12/2026 máy thầy thấy bảng trống
+  return (await exec(C + `SELECT c.id, c.the, c.mau, json_extract(p.data, '$.tt.b') AS ttb FROM c JOIN ltt_players p ON p.account_id = c.id`, [seasonName(day)])).map(r => {
+    const p = the(r);
+    let b = null;
+    try { b = typeof r.ttb === 'string' ? JSON.parse(r.ttb) : r.ttb; } catch {}
+    if (b && typeof b === 'object') {
+      const o = Object.fromEntries(TT_TRO.filter(g => +b[g] > 0).map(g => [g, Math.min(ttTran(g), Math.floor(+b[g]))]));
+      if (Object.keys(o).length) p.tt = { ...(p.tt || {}), b: o };
+    }
+    return p;
+  });
 }
 
 // Hồ sơ công khai đầy đủ của một bạn + thẻ gọn những người bạn ấy theo dõi / theo dõi bạn ấy

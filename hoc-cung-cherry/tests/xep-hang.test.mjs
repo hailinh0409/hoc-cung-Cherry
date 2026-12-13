@@ -118,3 +118,24 @@ test('Thử thách: máy học sinh nhận top 10 tuần của mọi khối, kh�
   const co = r.players.filter(p => p.tt && p.tt.b && p.tt.b.nn > 0).map(p => p.id + ':' + p.tt.b.nn).sort();
   assert.deepEqual(co, ['a6:55', 'a7:40', 'a8:10', 'a9:70']);
 });
+
+// Lỗi 13/12/2026: thầy báo bảng xếp hạng trò chơi không hiện tên ai.
+// (1) máy chủ lọc mất điểm Đố IQ (tt.b.iq) khi lưu; (2) danh sách cho máy thầy không kèm kỷ lục tt.b nên bảng trống.
+test('Thử thách: điểm Đố IQ được lưu, máy thầy và máy học sinh đều thấy kỷ lục của các bạn', async () => {
+  const { sanitize } = await import('../lib/validate.js');
+  const sq = moSqlite(), exec = sqliteExec(sq), db = dbSqlite(sq);
+  for (const [id, nn, iq] of [['b1', 30, 112], ['b2', 0, 95], ['me', 0, 0]]) {
+    const acc = { id, role: 'student', name: 'Tên ' + id, khoi: '7' };
+    await db.from('ltt_accounts').insert({ id, role: 'student', name: acc.name, secret_hash: 'x', khoi: '7' });
+    const data = sanitize(null, { name: acc.name, khoi: '7', tt: { w: W, nn, iq, b: { nn, iq }, iqd: [iq, iq, iq], iqr: [700, 800], iqm: iq } }, acc, 0);
+    if (iq) { assert.equal(data.tt.b.iq, iq); assert.deepEqual(data.tt.iqd, [iq, iq, iq]); assert.equal(data.tt.iqm, iq); }
+    await db.from('ltt_players').upsert({ account_id: id, data, ...cotXepHang(data) });
+  }
+  const gv = await danhSachGv(exec, { day: DAY });
+  const kl = ds => ds.filter(p => p.tt && p.tt.b).map(p => `${p.id}:${p.tt.b.nn || 0}:${p.tt.b.iq || 0}`).sort();
+  assert.deepEqual(kl(gv), ['b1:30:112', 'b2:0:95']);
+  assert.ok(gv.find(p => p.id === 'b1').name, 'máy thầy có tên');
+  const hs = await danhSachHs(exec, { id: 'me', khoi: '7' }, { day: DAY });
+  assert.deepEqual(kl(hs.players), ['b1:30:112', 'b2:0:95']);
+  assert.ok(hs.players.filter(p => p.id !== 'me').every(p => p.name), 'máy học sinh có tên (biệt danh hoặc tên tạm)');
+});
