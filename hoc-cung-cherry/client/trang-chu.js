@@ -21,7 +21,7 @@ function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.add('gvn
   // Thanh Học | Cá nhân cũ ẩn khi có thanh mới: chạm ảnh đại diện ở thanh trên để vào Trang cá nhân (có Đăng xuất)
   const me=$('#'+id+' [data-ubar] .me');if(me&&!me.dataset.gn){me.dataset.gn=1;me.setAttribute('role','button');me.setAttribute('aria-label','Trang cá nhân');me.onclick=()=>{sfx.tap();meGo('profile')}}}
 function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).id;const cur=GN_THE[id]||'',T=TIERS[tierMe()];
-  const mine=!ACC.teacher&&curK===ACC.khoi,q=mine?dq():null,qleft=q?q.ids.filter(k=>!q.c[k]).length:0,LT=window.__ltOK?ltInfo(mine):{badge:0};
+  const mine=!ACC.teacher&&curK===ACC.khoi,q=mine?qNow():null,qleft=q?q.ids.filter(k=>!q.c[k]).length:0,LT=window.__ltOK?ltInfo(mine):{badge:0};
   const it=[{k:'home',n:'Trang chủ',ico:GN_ICO.home,c:'#2c91a5',d:'#1a697b'},{k:'nv',n:'Nhiệm vụ',ico:chestSVG(q&&q.chest,32),c:'#ffb703',d:'#d98e00',badge:qleft},
     {k:'rk',n:'Thi đấu',ico:emblem(tierMe(),36),c:'#20374a',d:'#120f24',bd:T.c},{k:'lt',n:'Luyện tập',ico:JICO.luyen,c:'#8d7bff',d:'#6a57e0',badge:LT.badge},{k:'xh',n:'Xếp hạng',ico:GN_ICO.xh,c:'#f0577d',d:'#c4345a'}];
   el.innerHTML=(GN_LT?`<div class="jshade" data-gx></div><div class="jpanel gnlt"><button class="jx" data-gx aria-label="Đóng bảng Luyện tập">×</button>${window.__ltOK?ltPanel(LT):'<div class="tbox">Đang tải…</div>'}</div>`:'')+
@@ -43,7 +43,7 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
     <p class="tc-note">Học sinh thấy:</p>`:''}<div class="tc-nv">${questCard()}${mine?classCard():''}</div>`;
   show('nvu');
   $$('#nvBody [data-nv]').forEach(b=>b.onclick=()=>{sfx.tap();b.dataset.nv==='asg'?asgForm():track()});
-  $$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
+  bindQuest();$$('#nvBody [data-claim]').forEach(b=>b.onclick=()=>{const q=qNow(),id=b.dataset.claim;if(q.c[id]||ACC.teacher)return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(nhiemVu,500)})}
 
 /* ---------- Bảng xếp hạng Chăm chỉ tuần (thầy chốt 11/12/2026) ----------
    Nút "Xếp hạng" ở thanh dưới. MỘT bảng xếp theo XP kiếm trong tuần (P.wk.xp, làm mới thứ Hai) từ MỌI hoạt động:

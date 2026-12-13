@@ -9,11 +9,19 @@ function ltTL(k){const out=[];for(const c of chapsOf(k)){const n=c.ch&&c.ch.n;if
 // Trạm/màn đã qua mà chưa 3★, và trạm đã trượt mà chưa qua
 function ltWeak(k){const out=[];for(const t of routeTopics(k)){if(!hasQ(t))continue;const tr=hasTram(t);for(let i=0;i<nMan(t);i++){const kk=key(t,i),b=P.best[kk]||0,f=(P.fails||{})[kk]||0;
   if((b>0&&b<3)||(tr&&!b&&f>0))out.push({t,i,b})}}return out}
-function ltInfo(mine){const k=curK,W=ltw(),asg=mine?ltAsg(k):[],nb=counts().nb,tl=mine?ltTL(k):[],weak=mine?ltWeak(k):[];
+// Luyện tập môn Tiếng Anh (thầy chốt 13/12/2026): Sửa câu sai Tiếng Anh + Luyện lại bài micro chưa đủ 3★
+Object.assign(LT_TEN,{asua:'Sửa câu sai',asao:'Luyện lại bài'});
+function ltAnhWeak(){const k=String(window.ANH_K||curK),out=[];for(const t of TOPICS.filter(x=>x.phan==='anh'&&String(x.khoi)===k&&hasTram(x)))for(let i=0;i<nMan(t);i++){const MN=chiaMan(t.trams[i]);if(!MN)continue;const a=(P.man||{})[key(t,i)]||[];
+  MN.forEach((m,j)=>{const r=a[j];if(r&&(r.s||0)<3)out.push({t,i,j,s:r.s||0,ten:t.trams[i].name+' · '+(m.ten||'Bài '+(j+1))})})}return out}
+function ltAnhList(){const W=ltAnhWeak();if(!W.length)return toast('Em chưa có bài nào cần luyện lại. Giỏi quá!');
+  overlay(`<h2>Luyện lại bài</h2><div class="ltlist">${W.slice(0,40).map((x,j)=>`<button type="button" class="ltli" data-j="${j}"><span><b>${esc(x.ten)}</b><small>${x.s?stars(x.s):'0 sao'}</small></span><span class="ltgo">Lượt mới ›</span></button>`).join('')}</div><button class="btn alt" id="ltC">Đóng</button>`);
+  $('#ltC').onclick=closeOvl;$$('#panel .ltli').forEach(b=>b.onclick=()=>{sfx.tap();closeOvl();const x=W[+b.dataset.j];curT=x.t;startLevel(x.i,undefined,x.j)})}
+function ltInfo(mine){if(window.MON_ANH){const nb=nbList().filter(([k])=>{const x=qNhe()[k];return x&&x.t.phan==='anh'}).length,weak=mine?ltAnhWeak():[];return {anh:1,mine,nb,weak,badge:nb+weak.length}}
+  const k=curK,W=ltw(),asg=mine?ltAsg(k):[],nb=counts().nb,tl=mine?ltTL(k):[],weak=mine?ltWeak(k):[];
   const p=id=>Math.min(CV_LT_MUC[id],W.p[id]||0),xong=id=>id==='giao'?!asg.length:p(id)>=CV_LT_MUC[id];
   const ids=['giao','sua','tl','sao','de'],nDone=ids.filter(xong).length;
   return {mine,W,asg,nb,tl,weak,p,xong,nDone,ids,badge:asg.length+nb+tl.length+weak.length}}
-function ltPanel(L){const muc=CV_LT_MUC,rw=n=>`<span class="ltq">+${n}${cvIco(16)}</span>`,da='<span class="ltq ok">Đã nhận</span>';
+function ltPanel(L){if(L.anh)return ltPanelA(L);const muc=CV_LT_MUC,rw=n=>`<span class="ltq">+${n}${cvIco(16)}</span>`,da='<span class="ltq ok">Đã nhận</span>';
   const row=(id,ico,c,badge,sub,pc,tail)=>`<button type="button" class="ltrow" data-lt="${id}" style="--c:${c}"><span class="ltic">${ico}${badge?`<em>${badge>99?'99+':badge}</em>`:''}</span>
     <span class="ltmid"><b>${LT_TEN[id]}</b>${L.mine?`<small>${sub}</small><i class="ltbar"><i style="width:${Math.round(pc*100)}%"></i></i>`:''}</span>${L.mine?tail:'<span class="ltgo">›</span>'}</button>`;
   const nv=(id,txt)=>[`${txt} · ${L.p(id)}/${muc[id]}`,L.p(id)/muc[id],L.W.c[id]?da:rw(CV_LT[id])];
@@ -25,8 +33,10 @@ function ltPanel(L){const muc=CV_LT_MUC,rw=n=>`<span class="ltq">+${n}${cvIco(16
     ${row('tl',JICO.luyen,'#1f8a63',L.tl.length,...nv('tl','Làm trọn 1 bài'))}
     ${row('sao',JICO.star,'#e09b00',L.weak.length,...nv('sao','Nâng 2 bài lên 3★'))}
     ${row('de',JICO.ontap,'#7a67ef',0,...nv('de','Làm 1 đề'))}</div>`}
+function ltPanelA(L){const go='<span class="ltgo">›</span>',row=(id,ico,c,n,sub)=>`<button type="button" class="ltrow" data-lt="${id}" style="--c:${c}"><span class="ltic">${ico}${n?`<em>${n>99?'99+':n}</em>`:''}</span><span class="ltmid"><b>${LT_TEN[id]}</b>${L.mine?`<small>${sub}</small>`:''}</span>${go}</button>`;
+  return `<div class="ltp"><h3>Luyện tập Tiếng Anh</h3>${row('asua',JICO.redo,'#ff7a59',L.nb,L.nb?L.nb+' câu sai cần sửa':'Chưa có câu sai')}${row('asao',JICO.star,'#e09b00',L.weak.length,L.weak.length?L.weak.length+' bài chưa đủ 3★':'Bài đã làm đều 3★')}</div>`}
 function bindLuyen(L){
-  $$('#jdock [data-lt],#gnav [data-lt]').forEach(b=>b.onclick=()=>{sfx.tap();JOPEN='';const id=b.dataset.lt;
+  $$('#jdock [data-lt],#gnav [data-lt]').forEach(b=>b.onclick=()=>{sfx.tap();JOPEN='';const id=b.dataset.lt;if(id==='asua')return redo();if(id==='asao')return ltAnhList();
     if(id==='giao')return GV()?asgForm():ltGiao();if(id==='sua')return redo();if(id==='de')return onTap();if(id==='sao')return ltWeakList();
     const x=ltTL(curK)[0];if(x)return bmList(x.n);const ch=chapsOf(curK).filter(c=>c.ch&&c.ch.n&&tlLive(curK,c.ch.n).length).pop();
     if(ch)return bmList(ch.ch.n);jdock();toast('Khối này chưa có bài Rèn trình bày.')});
