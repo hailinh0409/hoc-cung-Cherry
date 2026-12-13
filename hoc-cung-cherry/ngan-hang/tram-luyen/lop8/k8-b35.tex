@@ -1,0 +1,946 @@
+% =====================================================================
+% Toán 8 · Chương IX. Tam giác đồng dạng · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b35 · phan: hinh-hoc
+% =====================================================================
+\chude{Định lí Pythagore và ứng dụng}
+
+\begin{tram}{Tính cạnh huyền}
+\muctieu{Nhận ra cạnh huyền và tính độ dài cạnh huyền.}
+\yccd{8.H8 · Vận dụng được định lí Pythagore để tính độ dài cạnh.}
+\kinang{k8-b35:1}
+
+\mannho{Cạnh huyền là cạnh nào}
+
+\begin{ex}
+\muc{1}
+Trong tam giác $ABC$ ở hình dưới, cạnh huyền là cạnh nào?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(0,2.25){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True $BC$}{$AB$ \sai{Cạnh này kề với góc vuông.}}
+\loigiai{Cạnh $BC$ đối diện với góc vuông tại $A$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tam giác $DEF$ vuông tại $E$ có cạnh huyền là \dien{$DF$}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3,0){D}
+\tkzDefPoint(0,1.8){F}
+\tkzDrawPolygon(E,D,F)
+\tkzMarkRightAngle[size=.22](D,E,F)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\thenhieu{$DE$}
+\loigiai{Trong tam giác vuông, cạnh huyền đối diện với góc vuông.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi góc với cạnh đối diện trong tam giác $GHI$ ở hình dưới.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(3.2,0){G}
+\tkzDefPoint(0,2.4){H}
+\tkzDrawPolygon(I,G,H)
+\tkzMarkRightAngle[size=.22](G,I,H)
+\tkzLabelPoints[below left](I)
+\tkzLabelPoints[below right](G)
+\tkzLabelPoints[above](H)
+\end{tikzpicture}
+\pair{Góc vuông $I$}{$GH$}
+\pair{Góc nhọn $G$}{$HI$}
+\loigiai{Cạnh đối diện với góc tại một đỉnh là cạnh không chứa đỉnh đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(30,40)
+Tam giác $PQS$ vuông tại $P$, có $\widehat{Q}={{g}}^\circ$. Cạnh huyền là cạnh nào?
+\choice{\True $QS$}{$PS$ \sai{Cạnh này đối diện góc nhọn tại $Q$.}}
+\loigiai{Cạnh $QS$ đối diện với góc vuông tại $P$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ g = chon(50,60)
+Tam giác $UVW$ vuông tại $W$, có $\widehat{U}={{g}}^\circ$. Chạm vào dòng viết sai.
+\dong{$UW$ là cạnh góc vuông.}
+\dongsai{$VW$ là cạnh huyền.}{Cạnh $VW$ đi qua đỉnh góc vuông $W$.}
+\loigiai{Cạnh huyền là $UV$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Tam giác $XYZ$ có $XZ={{3*a}}$ và $YZ={{4*a}}$ vuông góc với nhau. Cạnh huyền là \dien{$XY$}.
+\thenhieu{$YZ$}
+\loigiai{Góc vuông ở đỉnh $Z$ nên cạnh huyền là $XY$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(35,55)
+Tam giác $MNP$ vuông tại $P$, có $\widehat{M}={{g}}^\circ$. Cạnh nào đối diện góc vuông?
+\choice{\True $MN$}{$NP$ \sai{Cạnh $NP$ đối diện góc nhọn tại $M$.}}
+\loigiai{Hai cạnh $MP$ và $NP$ tạo góc vuông nên cạnh huyền là $MN$.}
+\end{ex}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, có $AB=8$ và $AC=6$. Tính $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(0,2.55){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$8$}
+\tkzLabelSegment[left](A,C){$6$}
+\end{tikzpicture}
+\shortans{10}
+\saithuong{14}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Ta có $BC=\sqrt{6^2+8^2}=10$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, có $AB=12$ và $AC=5$. Tính $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(0,1.4166666666666667){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$12$}
+\tkzLabelSegment[left](A,C){$5$}
+\end{tikzpicture}
+\shortans{13}
+\saithuong{17}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Ta có $BC=\sqrt{5^2+12^2}=13$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, có $AB=15$ và $AC=8$. Tính $BC$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(0,1.8133333333333332){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[below](A,B){$15$}
+\tkzLabelSegment[left](A,C){$8$}
+\end{tikzpicture}
+\shortans{17}
+\saithuong{23}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Ta có $BC=\sqrt{8^2+15^2}=17$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(1,2)
+Tam giác vuông có hai cạnh góc vuông dài ${{1.5*a}}$ và ${{2*a}}$. Cạnh huyền dài \dien{${{2.5*a}}$}.
+\thenhieu{${{3.5*a}}$}
+\loigiai{Cạnh huyền dài $\sqrt{({{1.5*a}})^2+({{2*a}})^2}={{2.5*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,5)
+Tam giác vuông có hai cạnh góc vuông dài ${{3*n}}$ và ${{4*n}}$. Tính độ dài cạnh huyền.
+\shortans{{{5*n}}}
+\saithuong{{{7*n}}}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Cạnh huyền dài $\sqrt{{{3*n}}^2+{{4*n}}^2}={{5*n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3)
+Tam giác vuông có hai cạnh góc vuông dài ${{5*n}}$ và ${{12*n}}$. Tính độ dài cạnh huyền.
+\choice{\True ${{13*n}}$}{${{17*n}}$ \sai{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}}
+\loigiai{Cạnh huyền dài $\sqrt{{{5*n}}^2+{{12*n}}^2}={{13*n}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(4,6)
+Tam giác vuông có hai cạnh góc vuông dài ${{4*n}}$ và ${{3*n}}$. Tính độ dài cạnh huyền.
+\shortans{{{5*n}}}
+\saithuong{{{7*n}}}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Cạnh huyền dài $\sqrt{{{4*n}}^2+{{3*n}}^2}={{5*n}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Tam giác vuông có hai cạnh góc vuông dài $3$ và $4$, cạnh huyền dài $x$. Chạm vào dòng tính sai.
+\dong{$x^2=3^2+4^2$.}
+\dongsai{$x=3+4$.}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Từ $x^2=25$ suy ra $x=5$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3)
+Hai cạnh góc vuông dài ${{5*n}}$ và ${{12*n}}$. Sửa kết quả sai ${{17*n}}$ của cạnh huyền. \dien{${{13*n}}$}.
+\thenhieu{${{169*n*n}}$}
+\loigiai{Cạnh huyền dài $\sqrt{ {{5*n}}^2+{{12*n}}^2 }={{13*n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(1,2)
+Hai cạnh góc vuông dài ${{8*n}}$ và ${{15*n}}$, cạnh huyền dài $y$. Chọn dòng tính sai.
+\choice{\True $y^2={{8*n}}+{{15*n}}$}{$y^2={{8*n}}^2+{{15*n}}^2$ \sai{Đây là hệ thức đúng theo định lí Pythagore.}}
+\loigiai{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3,4)
+Tam giác $ABC$ vuông tại $B$, có $AB={{3*n}}$ và $BC={{4*n}}$. Chạm vào dòng tính sai.
+\dong{$AC^2={{3*n}}^2+{{4*n}}^2$.}
+\dongsai{$AC=\sqrt{ {{3*n}}+{{4*n}} }$.}{Hai độ dài trong căn phải được bình phương.}
+\loigiai{Độ dài $AC$ là $\sqrt{ {{3*n}}^2+{{4*n}}^2 }={{5*n}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Hai cạnh góc vuông dài $6$ và $8$, cạnh huyền dài $z$. Nối mỗi dòng với cách nhận xét.
+\pair{$z^2=6+8$}{Thiếu bình phương hai cạnh}
+\pair{$z=6^2+8^2$}{Thiếu dấu căn bậc hai}
+\loigiai{Công thức tính đúng là $z=\sqrt{6^2+8^2}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Một bạn cộng hai cạnh góc vuông ${{7*n}}$ và ${{24*n}}$ để tính cạnh huyền. Sửa kết quả của bạn.
+\shortans{{{25*n}}}
+\saithuong{{{31*n}}}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Cạnh huyền dài $\sqrt{ {{7*n}}^2+{{24*n}}^2 }={{25*n}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hai cạnh góc vuông dài $9$ và $12$, cạnh huyền dài $a$. Chạm vào dòng tính sai.
+\dong{$a^2=9^2+12^2$.}
+\dongsai{$a=\sqrt{(9+12)^2}$.}{Hãy cộng hai bình phương trong căn.}
+\loigiai{Ta có $a=\sqrt{9^2+12^2}=15$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính cạnh góc vuông}
+\muctieu{Dùng hiệu hai bình phương để tìm độ dài một cạnh góc vuông.}
+\yccd{8.H8 · Vận dụng được định lí Pythagore để tính độ dài cạnh.}
+\kinang{k8-b35:2}
+
+\mannho{Hiệu hai bình phương}
+
+\begin{exdien}
+\muc{1}
+Tam giác có cạnh huyền $a$ và hai cạnh góc vuông $b$, $c$. Điền biểu thức còn thiếu trong $b^2=a^2-$ \dien{$c^2$}.
+\thenhieu{$c$}
+\loigiai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ x = chon(3,4)
+Tam giác vuông có cạnh huyền $9$ và một cạnh góc vuông dài ${{x}}$. Ta có $b^2=9^2-$ \dien{${{x}}^2$}, với $b$ là độ dài cạnh góc vuông còn lại.
+\thenhieu{${{x}}$}
+\loigiai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ y = chon(5,6)
+Tam giác vuông có cạnh huyền $14$ và một cạnh góc vuông dài ${{y}}$. Nối mỗi cạnh với bình phương độ dài của cạnh đó.
+\pair{Cạnh huyền}{$196$}
+\pair{Cạnh góc vuông đã biết}{${{y*y}}$}
+\loigiai{Ta có $14^2=196$ và ${{y}}^2={{y*y}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ z = chon(7,8)
+Tam giác vuông có cạnh huyền $11$ và một cạnh góc vuông dài ${{z}}$. Gọi $x$ là độ dài cạnh góc vuông còn lại. Chạm vào dòng viết sai.
+\dong{$x^2+{{z}}^2=11^2$.}
+\dongsai{$x^2={{z}}^2-11^2$.}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Ta có $x^2=11^2-{{z}}^2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ u = chon(10,12)
+Tam giác vuông có cạnh huyền $17$ và một cạnh góc vuông dài ${{u}}$. Ta có $u^2=17^2-$ \dien{${{u}}^2$}, với $u$ là độ dài cạnh góc vuông còn lại.
+\thenhieu{${{u}}$}
+\loigiai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác $DEF$ vuông tại $D$. Chọn biểu thức bằng $DE^2$.
+\choice{\True $EF^2-DF^2$}{$DF^2-EF^2$ \sai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}}{$EF^2+DF^2$ \sai{Chuyển $DF^2$ sang vế còn lại thì đổi dấu.}}
+\loigiai{Từ $EF^2=DE^2+DF^2$ suy ra $DE^2=EF^2-DF^2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tam giác vuông có cạnh huyền $13$ và một cạnh góc vuông $12$. Bình phương cạnh góc vuông còn lại bằng bao nhiêu?
+\shortans{25}
+\saithuong{1}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Bình phương cần tìm là $13^2-12^2=25$.}
+\end{exfb}
+
+\mannho{Tính}
+
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, có $BC=13$ và $AC=5$. Tính $AB$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(0,1.5833333333333333){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[left](A,C){$5$}
+\tkzLabelSegment[above right](B,C){$13$}
+\end{tikzpicture}
+\shortans{12}
+\saithuong{8}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Ta có $AB=\sqrt{13^2-5^2}=12$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tam giác $ABC$ vuông tại $A$, có $BC=10$ và $AC=6$. Tính $AB$.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(0,2.8499999999999996){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.22](B,A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[left](A,C){$6$}
+\tkzLabelSegment[above right](B,C){$10$}
+\end{tikzpicture}
+\shortans{8}
+\saithuong{4}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Ta có $AB=\sqrt{10^2-6^2}=8$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(1,1.5)
+Tam giác vuông có cạnh huyền ${{5*n}}$ và một cạnh góc vuông dài ${{4*n}}$. Tính độ dài cạnh góc vuông còn lại.
+\shortans{{{3*n}}}
+\saithuong{{{1*n}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Cạnh góc vuông còn lại dài $\sqrt{({{5*n}})^2-({{4*n}})^2}={{3*n}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(1,1.5)
+Tam giác vuông có cạnh huyền ${{5*n}}$ và một cạnh góc vuông dài ${{3*n}}$. Cạnh góc vuông còn lại dài \dien{${{4*n}}$}.
+\thenhieu{${{2*n}}$}
+\loigiai{Cạnh góc vuông còn lại dài $\sqrt{({{5*n}})^2-({{3*n}})^2}={{4*n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(5,7)
+Tam giác vuông có cạnh huyền ${{5*n}}$ và một cạnh góc vuông dài ${{4*n}}$. Tính độ dài cạnh góc vuông còn lại.
+\choice{\True ${{3*n}}$}{${{1*n}}$ \sai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}}
+\loigiai{Cạnh góc vuông còn lại dài $\sqrt{({{5*n}})^2-({{4*n}})^2}={{3*n}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Tam giác vuông có cạnh huyền ${{13*n}}$ và một cạnh góc vuông dài ${{12*n}}$. Tính độ dài cạnh góc vuông còn lại.
+\shortans{{{5*n}}}
+\saithuong{{{1*n}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Cạnh góc vuông còn lại dài $\sqrt{({{13*n}})^2-({{12*n}})^2}={{5*n}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Tam giác vuông có cạnh huyền ${{17*n}}$ và một cạnh góc vuông dài ${{15*n}}$. Tính độ dài cạnh góc vuông còn lại.
+\shortans{{{8*n}}}
+\saithuong{{{2*n}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Cạnh góc vuông còn lại dài $\sqrt{({{17*n}})^2-({{15*n}})^2}={{8*n}}$.}
+\end{exfb}
+
+\mannho{Kết quả là căn bậc hai}
+
+\begin{ex}
+\muc{2}
+Tam giác vuông có cạnh huyền $3$ và một cạnh góc vuông $1$. Cạnh góc vuông còn lại dài bao nhiêu?
+\choice{\True $\sqrt{8}$}{$8$ \sai{Lấy căn bậc hai số học vì độ dài cạnh là số dương.}}{$2$ \sai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}}
+\loigiai{Độ dài cần tìm là $\sqrt{3^2-1^2}=\sqrt{8}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Tam giác vuông có cạnh huyền ${{a}}$ và một cạnh góc vuông $1$. Cạnh góc vuông còn lại dài \dien{$\sqrt{ {{a*a-1}} }$}.
+\thenhieu{${{a*a-1}}$}
+\loigiai{Độ dài cần tìm là $\sqrt{ {{a}}^2-1}=\sqrt{ {{a*a-1}} }$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5,6)
+Tam giác vuông có cạnh huyền ${{a}}$ và một cạnh góc vuông $2$. Cạnh còn lại dài $\sqrt{x}$. Tính $x$.
+\shortans{{{a*a-4}}}
+\saithuong{{{a-2}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Ta có $x={{a}}^2-2^2={{a*a-4}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,6)
+Tam giác vuông có cạnh huyền ${{a}}$ và một cạnh góc vuông ${{a-1}}$. Chọn độ dài cạnh góc vuông còn lại.
+\choice{\True $\sqrt{ {{2*a-1}} }$}{$1$ \sai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}}{${{2*a-1}}$ \sai{Lấy căn bậc hai số học vì độ dài cạnh là số dương.}}
+\loigiai{Ta có $\sqrt{ {{a}}^2-{{a-1}}^2 }=\sqrt{ {{2*a-1}} }$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7,9)
+Tam giác vuông có cạnh huyền ${{a}}$ và một cạnh góc vuông ${{a-4}}$. Cạnh còn lại dài $\sqrt{x}$. Tính $x$.
+\shortans{{{8*a-16}}}
+\saithuong{16}{Bình phương hiệu hai cạnh khác với hiệu hai bình phương.}
+\loigiai{Ta có $x={{a}}^2-{{a-4}}^2={{8*a-16}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tam giác vuông có cạnh huyền $3$ và một cạnh góc vuông $2$. Gọi $z$ là độ dài cạnh còn lại. Chạm vào dòng sai.
+\dong{$z^2=5$.}
+\dongsai{$z=5$.}{Lấy căn bậc hai số học vì độ dài cạnh là số dương.}
+\loigiai{Ta có $z=\sqrt{5}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Tam giác vuông có cạnh huyền $8$ và một cạnh góc vuông $7$. Cạnh góc vuông còn lại dài \dien{$\sqrt{15}$}.
+\thenhieu{$\sqrt{113}$}
+\loigiai{Ta có $\sqrt{8^2-7^2}=\sqrt{15}$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Nhận biết tam giác vuông bằng định lí đảo}
+\muctieu{So sánh các bình phương và xác định đỉnh của góc vuông.}
+\yccd{8.H8 · Vận dụng được định lí Pythagore đảo để nhận biết tam giác vuông.}
+\kinang{k8-b35:3}
+
+\mannho{So sánh bình phương}
+
+\begin{exdien}
+\muc{1}
+Tam giác có ba cạnh $5$, $12$, $13$. Nhận xét “Tam giác này vuông” là \dien{Đúng}.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(0,1.5){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelSegment[below](A,B){$12$}
+\tkzLabelSegment[left](A,C){$5$}
+\tkzLabelSegment[above right](B,C){$13$}
+\end{tikzpicture}
+\thenhieu{Sai}
+\loigiai{Vì $5^2+12^2=13^2$ nên tam giác vuông.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi bộ ba cạnh với nhóm tam giác tương ứng.
+\pair{$4$, $5$, $6$}{Tam giác không vuông}
+\pair{$6$, $8$, $10$}{Tam giác vuông}
+\loigiai{Ta có $4^2+5^2=41\ne 6^2$, còn $6^2+8^2=10^2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1,2)
+Một tam giác có ba cạnh ${{3*n}}$, ${{4*n}}$, ${{5*n}}$. Chọn phép so sánh đúng để xét tam giác vuông.
+\choice{\True ${{3*n}}^2+{{4*n}}^2={{5*n}}^2$}{${{3*n}}+{{4*n}}={{5*n}}$ \sai{Định lí đảo so sánh các bình phương.}}
+\loigiai{Nếu bình phương cạnh lớn nhất bằng tổng bình phương hai cạnh còn lại thì tam giác vuông.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4,5)
+Tam giác có ba cạnh $3$, ${{a}}$, ${{a+2}}$. Điền dấu $<$, $=$ hoặc $>$. $3^2+{{a}}^2$ \dien{$<$} ${{a+2}}^2$.
+\thenhieu{$=$}
+\thenhieu{$>$}
+\loigiai{Ta có $3^2+{{a}}^2={{9+a*a}}$ và ${{a+2}}^2={{(a+2)*(a+2)}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(1,2)
+Tam giác có ba cạnh ${{8*n}}$, ${{15*n}}$, ${{17*n}}$. Tổng bình phương hai cạnh ngắn hơn bằng bao nhiêu?
+\shortans{{{289*n*n}}}
+\saithuong{{{23*n}}}{Hãy bình phương từng độ dài trước khi cộng.}
+\loigiai{Tổng cần tìm là ${{8*n}}^2+{{15*n}}^2={{289*n*n}}={{17*n}}^2$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6,7)
+Một tam giác có ba cạnh $3$, ${{a}}$, ${{a+1}}$. Chạm vào dòng nhận xét sai.
+\dong{${{a+1}}$ là độ dài cạnh lớn nhất.}
+\dongsai{$3^2+{{a}}^2={{a+1}}^2$.}{Tính hai vế rồi đối chiếu kết quả.}
+\loigiai{Hai vế lần lượt bằng ${{9+a*a}}$ và ${{(a+1)*(a+1)}}$, nên tam giác không vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tam giác có ba cạnh $5$, $6$, $7$. Khi xét định lí đảo, bình phương cạnh lớn nhất bằng bao nhiêu?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(1.357,2.1){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelSegment[below](A,B){$7$}
+\tkzLabelSegment[above left](A,C){$5$}
+\tkzLabelSegment[above right](B,C){$6$}
+\end{tikzpicture}
+\shortans{49}
+\saithuong{36}{Hãy bình phương số đo của cạnh dài nhất là $7$.}
+\loigiai{Ta có $7^2=49$.}
+\end{exfb}
+
+\mannho{Góc vuông ở đỉnh nào}
+
+\begin{ex}
+\muc{2}
+Tam giác $ABC$ có $AB=3$, $AC=4$ và $BC=5$. Tam giác vuông tại đỉnh nào?
+\choice{\True $A$}{$C$ \sai{Góc vuông đối diện cạnh $BC$.}}
+\loigiai{Vì $3^2+4^2=5^2$ nên tam giác vuông tại $A$, đỉnh đối diện cạnh $BC$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(1,2)
+Tam giác $DEF$ có $DF={{13*n}}$, $DE={{5*n}}$ và $EF={{12*n}}$. Tam giác vuông tại \dien{$E$}.
+\thenhieu{$D$}
+\loigiai{Vì ${{5*n}}^2+{{12*n}}^2={{13*n}}^2$ nên tam giác vuông tại $E$, đỉnh đối diện cạnh $DF$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(1,2)
+Tam giác $MNP$ có $MN={{6*n}}$, $NP={{8*n}}$ và $MP={{10*n}}$. Tam giác vuông tại đỉnh nào?
+\choice{\True $N$}{$P$ \sai{Góc vuông đối diện cạnh $MP$.}}
+\loigiai{Vì ${{6*n}}^2+{{8*n}}^2={{10*n}}^2$ nên tam giác vuông tại $N$, đỉnh đối diện cạnh $MP$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(1,2)
+Tam giác $PQS$ có $PS={{17*n}}$, $PQ={{8*n}}$ và $QS={{15*n}}$. Chạm vào dòng kết luận sai.
+\dong{$PS$ là cạnh huyền.}
+\dongsai{Tam giác vuông tại $S$.}{Góc vuông đối diện cạnh $PS$.}
+\loigiai{Vì ${{8*n}}^2+{{15*n}}^2={{17*n}}^2$ nên tam giác vuông tại $Q$, đỉnh đối diện cạnh $PS$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3)
+Tam giác $UVW$ có $VW={{5*n}}$, $UV={{4*n}}$ và $UW={{3*n}}$. Tam giác vuông tại đỉnh nào?
+\choice{\True $U$}{$V$ \sai{Góc vuông đối diện cạnh $VW$.}}
+\loigiai{Vì ${{4*n}}^2+{{3*n}}^2={{5*n}}^2$ nên tam giác vuông tại $U$, đỉnh đối diện cạnh $VW$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Tam giác $XYZ$ có $YZ=25$, $XY=7$ và $XZ=24$. Nối cạnh huyền và đỉnh góc vuông với kí hiệu tương ứng.
+\pair{Cạnh huyền}{$YZ$}
+\pair{Đỉnh góc vuông}{$X$}
+\loigiai{Vì $7^2+24^2=25^2$ nên tam giác vuông tại $X$, đỉnh đối diện cạnh $YZ$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Tam giác $GHI$ có $GH=12$, $HI=9$ và $GI=15$. Tam giác vuông tại đỉnh nào?
+\choice{\True $H$}{$G$ \sai{Góc vuông đối diện cạnh $GI$.}}
+\loigiai{Vì $12^2+9^2=15^2$ nên tam giác vuông tại $H$, đỉnh đối diện cạnh $GI$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với Pythagore}
+\muctieu{Dùng định lí Pythagore để tính độ cao, đường chéo và quãng đường đi tắt.}
+\yccd{8.H8 · Giải quyết được một số vấn đề thực tiễn gắn với định lí Pythagore.}
+\kinang{k8-b35:4}
+
+\mannho{Thang dựa tường}
+
+\begin{ex}
+\muc{1}
+Thang dài $3$ mét tựa vào tường thẳng đứng, chân thang cách tường $1{,}8$ mét. Đoạn nào là cạnh huyền của tam giác vuông trong hình?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.1,0){P}
+\tkzDefPoint(0,2.8){Q}
+\tkzDrawPolygon(O,P,Q)
+\tkzMarkRightAngle[size=.22](P,O,Q)
+\tkzLabelSegment[below](O,P){$1{,}8$}
+\tkzLabelSegment[above right](P,Q){$3$}
+\end{tikzpicture}
+\choice{\True Đoạn từ chân thang đến đầu thang.}{Đoạn từ chân thang đến chân tường. \sai{Đoạn trên mặt đất kề với góc vuông.}}
+\loigiai{Đoạn từ chân thang đến đầu thang đối diện với góc vuông ở chân tường.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Thang dài $5$ mét tựa vào tường thẳng đứng, chân thang cách tường $3$ mét. Đầu thang cao bao nhiêu mét so với mặt đất nằm ngang?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.1,0){P}
+\tkzDefPoint(0,2.8){Q}
+\tkzDrawPolygon(O,P,Q)
+\tkzMarkRightAngle[size=.22](P,O,Q)
+\tkzLabelSegment[below](O,P){$3$}
+\tkzLabelSegment[above right](P,Q){$5$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Đầu thang cao $\sqrt{(5)^2-(3)^2}=4$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Thang dài $7{,}8$ mét tựa vào tường thẳng đứng, chân thang cách tường $3$ mét. Đầu thang cao bao nhiêu mét so với mặt đất nằm ngang?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.4,0){P}
+\tkzDefPoint(0,3.36){Q}
+\tkzDrawPolygon(O,P,Q)
+\tkzMarkRightAngle[size=.22](P,O,Q)
+\tkzLabelSegment[below](O,P){$3$}
+\tkzLabelSegment[above right](P,Q){$7{,}8$}
+\end{tikzpicture}
+\shortans{7,2}
+\saithuong{4,8}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Đầu thang cao $\sqrt{(7{,}8)^2-(3)^2}=7{,}2$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(0.5,0.75)
+Thang dài ${{5*n}}$ mét tựa vào tường thẳng đứng, chân thang cách tường ${{3*n}}$ mét. Đầu thang cao \dien{${{4*n}}$} mét so với mặt đất nằm ngang.
+\thenhieu{${{2*n}}$}
+\loigiai{Đầu thang cao $\sqrt{ ({{5*n}})^2-({{3*n}})^2 }={{4*n}}$ mét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(0.8,1.4)
+Thang dài ${{5*n}}$ mét tựa vào tường thẳng đứng, chân thang cách tường ${{3*n}}$ mét. Đầu thang cao bao nhiêu mét so với mặt đất nằm ngang?
+\shortans{{{4*n}}}
+\saithuong{{{2*n}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Đầu thang cao $\sqrt{ ({{5*n}})^2-({{3*n}})^2 }={{4*n}}$ mét.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(0.9,1.2)
+Thang dài ${{5*n}}$ mét tựa vào tường thẳng đứng, chân thang cách tường ${{3*n}}$ mét. Đầu thang cao bao nhiêu mét so với mặt đất nằm ngang?
+\choice{\True ${{4*n}}$}{${{2*n}}$ \sai{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}}
+\loigiai{Đầu thang cao $\sqrt{ ({{5*n}})^2-({{3*n}})^2 }={{4*n}}$ mét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(1.5,2)
+Thang dài ${{5*n}}$ mét tựa vào tường thẳng đứng, chân thang cách tường ${{3*n}}$ mét. Đầu thang cao bao nhiêu mét so với mặt đất nằm ngang?
+\shortans{{{4*n}}}
+\saithuong{{{2*n}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Đầu thang cao $\sqrt{ ({{5*n}})^2-({{3*n}})^2 }={{4*n}}$ mét.}
+\end{exfb}
+
+\mannho{Đường chéo màn hình}
+
+\begin{exfb}
+\muc{2}
+Màn hình hình chữ nhật dài $16$ xentimét, rộng $12$ xentimét. Tính độ dài đường chéo theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,2.8499999999999996){C}
+\tkzDefPoint(0,2.8499999999999996){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment[dashed](A,C)
+\tkzLabelSegment[below](A,B){$16$}
+\tkzLabelSegment[left](A,D){$12$}
+\end{tikzpicture}
+\shortans{20}
+\saithuong{28}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Đường chéo dài $\sqrt{16^2+12^2}=20$ xentimét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Màn hình hình chữ nhật dài $20$ xentimét, rộng $15$ xentimét. Tính độ dài đường chéo theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,2.85){C}
+\tkzDefPoint(0,2.85){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment[dashed](A,C)
+\tkzLabelSegment[below](A,B){$20$}
+\tkzLabelSegment[left](A,D){$15$}
+\end{tikzpicture}
+\shortans{25}
+\saithuong{35}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Đường chéo dài $\sqrt{20^2+15^2}=25$ xentimét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Màn hình hình chữ nhật dài $15$ xentimét, rộng $8$ xentimét. Tính độ dài đường chéo theo xentimét.
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(3.8,2.0266666666666664){C}
+\tkzDefPoint(0,2.0266666666666664){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment[dashed](A,C)
+\tkzLabelSegment[below](A,B){$15$}
+\tkzLabelSegment[left](A,D){$8$}
+\end{tikzpicture}
+\shortans{17}
+\saithuong{23}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Đường chéo dài $\sqrt{15^2+8^2}=17$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(6,7)
+Màn hình hình chữ nhật dài ${{4*n}}$ xentimét, rộng ${{3*n}}$ xentimét. Đường chéo dài \dien{${{5*n}}$} xentimét.
+\thenhieu{${{7*n}}$}
+\loigiai{Đường chéo dài $\sqrt{{{4*n}}^2+{{3*n}}^2}={{5*n}}$ xentimét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,4)
+Màn hình hình chữ nhật dài ${{12*n}}$ xentimét, rộng ${{5*n}}$ xentimét. Tính độ dài đường chéo theo xentimét.
+\shortans{{{13*n}}}
+\saithuong{{{17*n}}}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Đường chéo dài $\sqrt{{{12*n}}^2+{{5*n}}^2}={{13*n}}$ xentimét.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(2,3)
+Màn hình hình chữ nhật dài ${{4*n}}$ xentimét, rộng ${{3*n}}$ xentimét. Đường chéo dài bao nhiêu xentimét?
+\choice{\True ${{5*n}}$}{${{7*n}}$ \sai{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}}
+\loigiai{Đường chéo dài $\sqrt{{{4*n}}^2+{{3*n}}^2}={{5*n}}$ xentimét.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Màn hình hình chữ nhật dài ${{15*n}}$ xentimét, rộng ${{8*n}}$ xentimét. Tính độ dài đường chéo theo xentimét.
+\shortans{{{17*n}}}
+\saithuong{{{23*n}}}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Đường chéo dài $\sqrt{{{15*n}}^2+{{8*n}}^2}={{17*n}}$ xentimét.}
+\end{exfb}
+
+\mannho{Đi tắt}
+
+\begin{exfb}
+\muc{3}
+Hai cạnh kề của sân chơi hình chữ nhật dài $4$ mét và $3$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(3.8,0){P}
+\tkzDefPoint(0,2.8499999999999996){Q}
+\tkzDrawPolygon(O,P,Q)
+\tkzMarkRightAngle[size=.22](P,O,Q)
+\tkzLabelSegment[below](O,P){$4$}
+\tkzLabelSegment[left](O,Q){$3$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{5}{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}
+\loigiai{Đi tắt bớt $4+3-\sqrt{4^2+3^2}=7-5=2$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Hai cạnh kề của sân trường hình chữ nhật dài $15$ mét và $8$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(3.8,0){P}
+\tkzDefPoint(0,2.0266666666666664){Q}
+\tkzDrawPolygon(O,P,Q)
+\tkzMarkRightAngle[size=.22](P,O,Q)
+\tkzLabelSegment[below](O,P){$15$}
+\tkzLabelSegment[left](O,Q){$8$}
+\end{tikzpicture}
+\shortans{6}
+\saithuong{17}{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}
+\loigiai{Đi tắt bớt $15+8-\sqrt{15^2+8^2}=23-17=6$ mét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Hai cạnh kề của sân tập hình chữ nhật dài $24$ mét và $10$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\begin{tikzpicture}[scale=.92]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(3.8,0){P}
+\tkzDefPoint(0,1.5833333333333333){Q}
+\tkzDrawPolygon(O,P,Q)
+\tkzMarkRightAngle[size=.22](P,O,Q)
+\tkzLabelSegment[below](O,P){$24$}
+\tkzLabelSegment[left](O,Q){$10$}
+\end{tikzpicture}
+\shortans{8}
+\saithuong{26}{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}
+\loigiai{Đi tắt bớt $24+10-\sqrt{24^2+10^2}=34-26=8$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ n = chon(2,5)
+Hai cạnh kề của sân chơi hình chữ nhật dài ${{4*n}}$ mét và ${{3*n}}$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó \dien{${{2*n}}$} mét.
+\thenhieu{${{5*n}}$}
+\loigiai{Đi tắt bớt ${{4*n}}+{{3*n}}-\sqrt{{{4*n}}^2+{{3*n}}^2}={{7*n}}-{{5*n}}={{2*n}}$ mét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(3,4)
+Hai cạnh kề của sân trường hình chữ nhật dài ${{12*n}}$ mét và ${{5*n}}$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\shortans{{{4*n}}}
+\saithuong{{{13*n}}}{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}
+\loigiai{Đi tắt bớt ${{12*n}}+{{5*n}}-\sqrt{{{12*n}}^2+{{5*n}}^2}={{17*n}}-{{13*n}}={{4*n}}$ mét.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ n = chon(3,4)
+Hai cạnh kề của sân tập hình chữ nhật dài ${{15*n}}$ mét và ${{8*n}}$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\choice{\True ${{6*n}}$}{${{17*n}}$ \sai{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}}
+\loigiai{Đi tắt bớt ${{15*n}}+{{8*n}}-\sqrt{{{15*n}}^2+{{8*n}}^2}={{23*n}}-{{17*n}}={{6*n}}$ mét.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ n = chon(10,14)
+Hai cạnh kề của quảng trường hình chữ nhật dài ${{4*n}}$ mét và ${{3*n}}$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\shortans{{{2*n}}}
+\saithuong{{{5*n}}}{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}
+\loigiai{Đi tắt bớt ${{4*n}}+{{3*n}}-\sqrt{{{4*n}}^2+{{3*n}}^2}={{7*n}}-{{5*n}}={{2*n}}$ mét.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k8-b35:1}
+Nối mỗi loại cạnh của tam giác $ABC$ vuông tại $C$ với kí hiệu tương ứng.
+\pair{Cạnh huyền}{$AB$}
+\pair{Cạnh góc vuông đi qua $A$}{$AC$}
+\loigiai{Cạnh $AB$ đối diện với góc vuông tại $C$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b35:3}
+%@ n = chon(1,2)
+Tam giác có ba cạnh ${{9*n}}$, ${{12*n}}$ và ${{15*n}}$. Cạnh huyền dài \dien{${{15*n}}$}.
+\thenhieu{${{12*n}}$}
+\loigiai{Ta có ${{9*n}}^2+{{12*n}}^2={{15*n}}^2$ nên tam giác vuông và cạnh huyền là cạnh lớn nhất.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b35:2}
+%@ n = chon(1,2)
+Tam giác vuông có cạnh huyền ${{13*n}}$ và một cạnh góc vuông ${{12*n}}$. Tính độ dài cạnh góc vuông còn lại.
+\shortans{{{5*n}}}
+\saithuong{{{n}}}{Lấy bình phương cạnh huyền trừ bình phương cạnh góc vuông đã biết.}
+\loigiai{Cạnh góc vuông còn lại dài $\sqrt{ {{13*n}}^2-{{12*n}}^2 }={{5*n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b35:1}
+Tam giác vuông có hai cạnh góc vuông dài $7$ và $24$. Chọn độ dài cạnh huyền.
+\choice{\True $25$}{$31$ \sai{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}}{$625$ \sai{Lấy căn bậc hai số học vì độ dài cạnh là số dương.}}
+\loigiai{Cạnh huyền dài $\sqrt{7^2+24^2}=25$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b35:3}
+%@ n = chon(1,2)
+Tam giác $DEF$ có $DE={{5*n}}$, $DF={{13*n}}$ và $EF={{12*n}}$. Chạm vào dòng viết sai.
+\dong{$DE^2+EF^2=DF^2$.}
+\dongsai{Tam giác vuông tại $D$.}{Góc vuông đối diện cạnh lớn nhất $DF$.}
+\loigiai{Theo định lí Pythagore đảo, tam giác vuông tại $E$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b35:4}
+%@ n = chon(3,4)
+Màn hình hình chữ nhật dài ${{4*n}}$ xentimét, rộng ${{3*n}}$ xentimét. Tính độ dài đường chéo theo xentimét.
+\shortans{{{5*n}}}
+\saithuong{{{7*n}}}{Bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.}
+\loigiai{Đường chéo dài $\sqrt{ {{4*n}}^2+{{3*n}}^2 }={{5*n}}$ xentimét.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b35:4}
+Hai cạnh kề của sân tập hình chữ nhật dài $30$ mét và $16$ mét. Đi theo đường chéo ngắn hơn đi dọc hai cạnh đó bao nhiêu mét?
+\shortans{12}
+\saithuong{34}{Lấy tổng độ dài hai đoạn ven sân trừ độ dài đường chéo.}
+\loigiai{Đi tắt bớt $30+16-\sqrt{30^2+16^2}=46-34=12$ mét.}
+\end{exfb}
+
+\end{tram}
