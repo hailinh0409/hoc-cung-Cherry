@@ -152,8 +152,11 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // Thử thách 60 giây (client/thu-thach.js): chỉ giữ số trong khoảng hợp lí, 60 giây không thể quá 200 câu
   if (n.tt !== undefined) {
     const t = n.tt && typeof n.tt === 'object' ? n.tt : {}, so = x => Math.max(0, Math.min(200, Math.floor(num(x))));
-    const g3 = o2 => Object.fromEntries(['nn', 'nc', 'pq'].filter(g => o2 && o2[g] != null).map(g => [g, typeof o2[g] === 'string' ? o2[g].slice(0, 10) : so(o2[g])]));
-    n.tt = { w: typeof t.w === 'string' ? t.w.slice(0, 10) : '', ...g3({ nn: t.nn, nc: t.nc, pq: t.pq }), b: g3(t.b), dm: g3(t.dm), dk: g3(t.dk) };
+    // Đố IQ ('iq', client/do-iq.js): trước 13/12/2026 bị lọc mất ở đây nên bảng Đố IQ không có ai ngoài chính em
+    const g3 = o2 => Object.fromEntries(['nn', 'nc', 'pq', 'iq'].filter(g => o2 && o2[g] != null).map(g => [g, typeof o2[g] === 'string' ? o2[g].slice(0, 10) : so(o2[g])]));
+    const ds = (a, k, tran) => (Array.isArray(a) ? a.slice(-k).map(x => Math.max(0, Math.min(tran, Math.floor(num(x))))) : []);
+    n.tt = { w: typeof t.w === 'string' ? t.w.slice(0, 10) : '', ...g3({ nn: t.nn, nc: t.nc, pq: t.pq, iq: t.iq }), b: g3(t.b), dm: g3(t.dm), dk: g3(t.dk),
+      iqd: ds(t.iqd, 5, 200), iqr: ds(t.iqr, 20, 5000), iqm: so(t.iqm) };
   }
   n._saved = new Date(now).toISOString();
   return n;
