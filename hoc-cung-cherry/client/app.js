@@ -345,7 +345,7 @@ function ubar(el){if(!ACC||!P){el.innerHTML='';return}
   el.dataset.lastMarkup = markup;
   el.innerHTML = markup;
   const cvb=el.querySelector('[data-cv]');if(cvb)cvb.onclick=()=>{sfx.tap();shop()};const skb=el.querySelector('[data-stk]');if(skb)skb.onclick=()=>{sfx.tap();window.chuoiMo&&chuoiMo()};
-  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='anhu'?anhKhoi():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?($('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
+  const bk=el.querySelector('[data-back]');if(bk)bk.onclick=()=>{sfx.tap();id==='grades'||id==='anh'?subjects():id==='anhu'?anhKhoi():id==='journey'&&!ACC.teacher&&hasMon('anh')?subjects():id==='area'||id==='journey'||(id==='ontap'&&curK===CHUYEN_TOAN)?grades():id==='tlde'?($('#tlBody').classList.contains('chat-host')?tlY(tlT):onTap()):journey()}}
 
 /* ---------- Trang cá nhân: một mục, các thẻ Hồ sơ · Cửa hàng · Bạn bè · Thành tích (thầy dặn 01/12/2026).
    Lối vào: thanh Học | Cá nhân chỉ ở trang chủ và các thẻ cá nhân (thầy chốt 01/12/2026); chip Quả Cherry vàng mở thẻ Cửa hàng. Đăng xuất chỉ trong Hồ sơ.
@@ -450,18 +450,19 @@ function chaoHTML(td){const ten=String(P.nick||ACC.name||'').trim().split(' ').s
   return `<div class="chao${chaoDa?' da':''}"><div class="chao-hang"><img class="chao-mat" alt="Cherry" width="84" height="84" src="${CHERRY_IMG[r.mat]||CHERRY_IMG.chao}"><div class="chao-bub">${esc(r.cau)}</div></div>
     ${td?`<button class="chao-go" id="sGo">Học tiếp ›<small>${baiTruoc(L)}Trạm ${td.i+1}/${nMan(td.t)}</small></button>`:''}</div>`}
 // Mở app vào thẳng Trang chủ (thầy 12/12/2026, như Duolingo): học sinh khối của em, giáo viên khối xem lần trước (trang-chu.js lưu ltt:k)
-const vaoHoc=()=>{if(!window.trangChu||!hasMon('toan'))return subjects(); // em học cả Toán và Tiếng Anh cũng vào thẳng Toán (Tiếng Anh chưa mở, thầy 12/12)
-curK=ACC.teacher?store.get('ltt:k',ACC.khoi):ACC.khoi;journey()};
+// 13/12/2026: em học cả Toán và Tiếng Anh (và thầy) vào màn chọn môn trước; em chỉ học Toán vẫn vào thẳng Toán
+const vaoHoc=()=>!window.trangChu||!hasMon('toan')||hasMon('anh')?subjects():vaoToan();
+const vaoToan=()=>{curK=ACC.teacher?store.get('ltt:k',ACC.khoi):ACC.khoi;journey()};
 function subjects(){window.MON_ANH=0;show('subj');setTimeout(dauMoiMo,0);const td=tramDo();
   $('#subjBody').innerHTML=`${chaoHTML(td)}
    <div class="mons">${Object.entries(MON).map(([k,m],i)=>{const on=hasMon(k);return `<button class="mon${on?'':' off'}" data-m="${k}" style="--c:${m.c};--d:${m.d};animation-delay:${i*.1}s" ${on?'':'aria-disabled="true"'}>
-     ${m.ico}<b>${m.n}</b><span>${on?(k==='anh'&&!GV()?'Sắp ra mắt':'Vào học ›'):'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}</div>
+     ${m.ico}<b>${m.n}</b><span>${on?'Vào học ›':'Chưa đăng kí'}</span>${on?'':'<i class="mlock">'+lockSVG+'</i>'}</button>`}).join('')}</div>
    ${GV()||typeof pushCard!=='function'?'':pushCard()}
    ${GV()?'<div id="gvLive"></div>':''}
    ${GV()?`<div class="foot"><button class="btn alt" id="sBank">Ngân hàng câu hỏi</button><button class="btn alt" id="sRep">Câu báo lỗi${repGroups(false).length?` (${repGroups(false).length}) ●`:''}</button><button class="btn alt" id="sHoi">Câu học sinh hỏi${repGroups(false,true).length?` (${repGroups(false,true).length}) ●`:''}</button><button class="btn alt" id="sAcc">Tài khoản học sinh${ACCS.some(a=>a.reset)?' ●':''}</button></div>`:''}`;
   $$('#subjBody .mon').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
     if(!hasMon(m)){sfx.no();b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return toast(`Em chưa đăng kí môn ${MON[m]?MON[m].n:m}. Em hỏi thầy để đăng kí nhé.`)}
-    sfx.tap();m==='toan'?grades():anh()});
+    sfx.tap();m==='toan'?vaoToan():anh()});
   if(typeof bindPushCard==='function')bindPushCard();
   if(!chaoDa){chaoDa=1;setTimeout(()=>sfx.hien&&sfx.hien(),250)}
   $('#sGo')&&($('#sGo').onclick=()=>{sfx.tap();curK=ACC.khoi;startTram(td.t,td.i)});
@@ -469,7 +470,8 @@ function subjects(){window.MON_ANH=0;show('subj');setTimeout(dauMoiMo,0);const t
   if(td&&td.t.trams&&td.t.trams[td.i])taiHinhMau(hmCan(td.t.trams[td.i].chat)).catch(()=>{});
   if(GV()&&typeof gvLive==='function')gvLive(); // số em đang thi đấu, số cặp đối kháng (client/gv.js)
   $('#sAcc')&&($('#sAcc').onclick=()=>{sfx.tap();accounts()});$('#sRep')&&($('#sRep').onclick=()=>{sfx.tap();reportsPage()});$('#sHoi')&&($('#sHoi').onclick=()=>{sfx.tap();reportsPage(true)});$('#sBank')&&($('#sBank').onclick=()=>{sfx.tap();bank()})}
-function anh(){if(GV()&&window.anhKhoi)return anhKhoi();show('anh');$('#anhBody').innerHTML=`<div class="empty"><div style="width:130px;margin:0 auto">${owlSVG}</div><h2 style="margin-top:8px">Tiếng Anh</h2><p>Bản đồ môn Tiếng Anh đang được chuẩn bị. Cherry sẽ báo em khi mở nhé!</p></div>`}
+// Môn Tiếng Anh (client/anh.js, public/moi.js): thầy chọn khối; học sinh vào thẳng danh sách Unit khối của em (chỉ Unit đã duyệt)
+function anh(){window.anhVao?anhVao():loadMoi().then(anhVao,()=>toast('Chưa tải được, em thử lại nhé.'))}
 
 function gradeCounts(g) {
   if (g.k === CHUYEN_TOAN) {

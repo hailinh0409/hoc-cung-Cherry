@@ -8,7 +8,8 @@
       không vào Thi đấu). Trạm có \tienganh; mỗi \mannho{tên} là một bài micro 12–15 câu (2–3 phút), không chèn màn Trộn nhanh.
       Dạng câu dùng chung với Toán: ex (trắc nghiệm 4 phương án), exmatch (ghép từ và nghĩa), exdien (sắp xếp thành câu, điền từ),
       extf (đúng/sai), expl (phân loại). Mẫu: docs/tieng-anh/mau-unit.tex.
-   Đang thử: chỉ giáo viên vào được (client/app.js anh()); học sinh vẫn thấy "Sắp ra mắt". Trong app không nhắc tên sách. */
+   13/12/2026: mở cho học sinh đăng kí môn Anh. Em đăng nhập vào màn chọn môn (client/app.js vaoHoc), chọn Tiếng Anh thì vào thẳng
+   danh sách Unit khối của em (anhVao); chỉ thấy Unit thầy đã duyệt (visible), Unit nháp hiện "Đang soạn". Trong app không nhắc tên sách. */
 const ANH_C={c:'#3aa8e0',d:'#2584b8'};
 const ANH_HK2=7; // Unit 7–12 là học kì II
 const ANH_U={
@@ -24,10 +25,11 @@ const anhT=(k,n)=>TOPICS.filter(t=>isAnh(t)&&t.khoi===k&&t.chuong===anhMa(k,n)&&
 const anhCo=(k,n)=>{const t=anhT(k,n);return t&&hasQ(t)&&hasTram(t)?t:null};
 const anhDem=k=>{let st=0,mx=0,co=0;(ANH_U[k]||[]).forEach((_,i)=>{const t=anhCo(k,i+1);if(t){co++;st+=topicStars(t);mx+=nMan(t)*3}});return {st,mx,co}};
 
-// 1. Chọn khối (dạng danh sách như Toán)
-function anhKhoi(){window.MON_ANH=1;show('anh');
+function anhVao(){if(GV())return anhKhoi();if(!ANH_U[ACC.khoi]){sfx.cham();return toast('Tiếng Anh khối '+ACC.khoi+' đang soạn, sắp có nhé!')}window.ANH_K=ACC.khoi;anhTrang()}
+// 1. Chọn khối (dạng danh sách như Toán). Chỉ thầy; học sinh quay lại thì về màn chọn môn
+function anhKhoi(){if(!GV())return subjects();window.MON_ANH=1;show('anh');
   const G=gradeTiles().filter(g=>ANH_U[g.k]);
-  $('#anhBody').innerHTML=`<h2 class="tc-h anh-h">Tiếng Anh</h2>${GV()?'<p class="anh-gv">Đang thử · chỉ thầy thấy</p>':''}<div class="ggrid anh-g">${G.map(g=>{const lock=gradeLocked(g.k),so=`<span class="gn">${g.k}</span>`;
+  $('#anhBody').innerHTML=`<h2 class="tc-h anh-h">Tiếng Anh</h2>${GV()?'<p class="anh-gv">Học sinh chỉ thấy Unit đã duyệt</p>':''}<div class="ggrid anh-g">${G.map(g=>{const lock=gradeLocked(g.k),so=`<span class="gn">${g.k}</span>`;
     if(lock)return `<button class="gtile off" data-k="${g.k}" aria-disabled="true" style="--c:${g.c};--d:${g.d};--t:#fff">${so}<span class="gt"><b>Khối ${g.k}</b><span class="gm">Đã khoá</span></span><i class="mlock">${lockSVG}</i></button>`;
     const D=anhDem(g.k),me=ACC.khoi===g.k;
     return `<button class="gtile${me?' mine':''}" data-k="${g.k}" style="--c:${g.c};--d:${g.d};--t:${g.dark?'#4a3300':'#fff'}">${so}<span class="gt"><b>Khối ${g.k}${me?'<span class="gme">Khối của em</span>':''}</b><span class="gm">12 Unit</span></span><span class="gs">${star(1)} <span class="grade-stars">${D.st}/${D.mx}</span></span></button>`}).join('')}</div>`;
@@ -47,7 +49,7 @@ function anhTrang(){const k=window.ANH_K;if(!k||!ANH_U[k])return anhKhoi();windo
   let html='';
   for(const u of U){
     if(u.n===1||u.n===ANH_HK2){const hk=u.n===1?U.slice(0,ANH_HK2-1):U.slice(ANH_HK2-1),st=hk.reduce((a,x)=>a+(x.t?topicStars(x.t):0),0),mx=hk.reduce((a,x)=>a+(x.t?nMan(x.t)*3:0),0);
-      html+=`<div class="tc-cdh anh-hk"><div class="tc-cdt"><small>Tiếng Anh ${k}</small><b>Học kì ${u.n===1?'I':'II'}</b>${GV()&&u.n===1?'<em class="bmt-gv">Đang thử · chỉ thầy thấy</em>':''}</div>${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}</div>`}
+      html+=`<div class="tc-cdh anh-hk"><div class="tc-cdt"><small>Tiếng Anh ${k}</small><b>Học kì ${u.n===1?'I':'II'}</b></div>${mx?`<span class="tc-st">${star(1)}${st}/${mx}</span>`:''}</div>`}
     const dau=`<span class="tc-so">${u.n}</span><div class="tc-bt"><small>Unit ${u.n}</small><b>${esc(u.ten)}</b></div>`,t=u.t;
     if(t){const sv=topicStars(t),sao=`<span class="tc-sao${sv?'':' k'}">${star(sv>0)}${sv}/${nMan(t)*3}</span>`,nhap=GV()&&t.status!=='giao'?'<i class="anh-nhap">Nháp</i>':'';
       if(u.n===cur)html+=`<div class="tc-bai cur" data-u="${u.n}" role="button" tabindex="0">${dau}${nhap}${sao}<button type="button" class="btn tc-tiep" data-u="${u.n}">Học tiếp</button></div>`;
