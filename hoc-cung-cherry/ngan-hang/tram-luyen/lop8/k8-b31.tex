@@ -1,0 +1,651 @@
+% =====================================================================
+% Toán 8 · Chương VIII. Mở đầu về tính xác suất của biến cố · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b31 · phan: thong-ke
+% =====================================================================
+\chude{Cách tính xác suất của biến cố bằng tỉ số}
+
+\begin{tram}{Tính xác suất bằng tỉ số}
+\muctieu{Lấy số kết quả thuận lợi chia cho số kết quả có thể khi các kết quả có khả năng xảy ra như nhau.}
+\yccd{8.S4 · Sử dụng được tỉ số để mô tả xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k8-b31:1}
+
+\mannho{Tử và mẫu}
+\begin{exmatch}
+\muc{1}
+Khi các kết quả có thể có khả năng xảy ra như nhau, nối mỗi vị trí trong phân số chỉ xác suất với cách đếm tương ứng.
+\pair{Tử số}{Đếm các kết quả thuận lợi}
+\pair{Mẫu số}{Đếm tất cả các kết quả có thể}
+\loigiai{Xác suất bằng số kết quả thuận lợi chia cho số kết quả có thể.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Vòng quay có $10$ ô bằng nhau, ${{a}}$ ô có ngôi sao. Khi tính xác suất kim chỉ vào ô có ngôi sao, tử số của tỉ số đếm được là \dien{${{a}}$}.
+\thenhieu{$10$}{${{10-a}}$}
+\loigiai{Tử số đếm các ô có ngôi sao vì đó là những kết quả thuận lợi.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(8,9)
+Có ${{n}}$ vé bốc thăm, trong đó $2$ vé có thưởng. Khi tính xác suất rút ngẫu nhiên được vé có thưởng, mẫu số của tỉ số đếm được là \dien{${{n}}$}.
+\thenhieu{$2$}{${{n-2}}$}
+\loigiai{Mẫu số đếm tất cả các vé có thể rút được.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5)
+Rút ngẫu nhiên một vé trong ${{a+8}}$ vé bốc thăm, trong đó ${{a}}$ vé có thưởng. Nối tử số và mẫu số của tỉ số xác suất rút trúng thưởng với số tương ứng.
+\pair{Tử số}{${{a}}$}
+\pair{Mẫu số}{${{a+8}}$}
+\loigiai{Có ${{a}}$ vé thuận lợi trong tất cả ${{a+8}}$ vé.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Gieo xúc xắc cân đối sáu mặt. Khi tính xác suất được mặt có ít hơn $5$ chấm, phải đếm gì để lập mẫu số?
+\choice{\True Tất cả các mặt của xúc xắc}{Các mặt có ít hơn $5$ chấm \sai{Số mặt thỏa mãn điều kiện dùng để lập tử số.}}{Các mặt có từ $5$ chấm trở lên \sai{Mẫu số còn gồm các mặt thuận lợi.}}
+\loigiai{Cả sáu mặt đều có thể xuất hiện nên mẫu số là $6$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6,7)
+Vòng quay có ${{a+8}}$ ô bằng nhau, ${{a}}$ ô màu vàng. Nối tử số và mẫu số của tỉ số xác suất kim chỉ vào ô màu vàng với số tương ứng.
+\pair{Tử số}{${{a}}$}
+\pair{Mẫu số}{${{a+8}}$}
+\loigiai{Tử số đếm các ô màu vàng. Mẫu số đếm toàn bộ các ô.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Túi chỉ có bi xanh và bi vàng cùng kích thước. Khi lấy ngẫu nhiên một viên, xác suất lấy được bi vàng bằng số bi vàng chia cho \dien{tổng số bi trong túi}.
+\thenhieu{số bi xanh}{số màu của bi}
+\loigiai{Mỗi viên bi trong túi đều có thể được lấy ra, nên mẫu số đếm tất cả các viên bi.}
+
+\end{exdien}
+
+\mannho{Tính xác suất}
+\begin{ex}
+\muc{1}
+Gieo xúc xắc cân đối sáu mặt. Tính xác suất xuất hiện mặt $6$ chấm.
+\choice{\True $\dfrac{1}{6}$}{$\dfrac{5}{6}$ \sai{Em đã đếm các mặt khác mặt sáu chấm.}}{$1$ \sai{Một mặt thuận lợi vẫn phải được tính trên tất cả các mặt.}}
+\loigiai{Chỉ có một mặt thuận lợi trong sáu mặt.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2,3)
+Vòng quay có $10$ ô bằng nhau, ${{a}}$ ô màu đỏ. Tính xác suất kim chỉ vào ô màu đỏ.
+\shortans{{{a/10}}}
+\saithuong{{{(10-a)/10}}}{Em đã đếm các ô không có màu đỏ.}
+\loigiai{Xác suất là $\dfrac{{{a}}}{10}={{a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Quay vòng quay có bốn ô bằng nhau như hình. Xác suất kim chỉ vào ô ghi số $3$ là \dien{$\dfrac{1}{4}$}.
+\begin{tikzpicture}
+\draw (0,0) circle (1.15);
+\draw (-1.15,0) -- (1.15,0);
+\draw (0,-1.15) -- (0,1.15);
+\node at (.48,.48) {$1$};
+\node at (-.48,.48) {$2$};
+\node at (-.48,-.48) {$3$};
+\node at (.48,-.48) {$4$};
+\end{tikzpicture}
+\thenhieu{$\dfrac{3}{4}$}{$\dfrac{1}{3}$}
+\loigiai{Chỉ một trong bốn ô ghi số $3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6,7)
+Trong $10$ phiếu bốc thăm có ${{a}}$ phiếu ghi “Đội A”. Tính xác suất rút ngẫu nhiên được một phiếu ghi “Đội A”.
+\shortans{{{a/10}}}
+\saithuong{{{(10-a)/10}}}{Em đã tính theo số phiếu không ghi “Đội A”.}
+\loigiai{Xác suất là $\dfrac{{{a}}}{10}={{a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(7,9)
+Trong $20$ vé bốc thăm có ${{a}}$ vé trúng thưởng. Tính xác suất rút ngẫu nhiên được một vé trúng thưởng.
+\choice{\True $\dfrac{{{a}}}{20}$}{$\dfrac{{{20-a}}}{20}$ \sai{Tử số phải đếm vé trúng thưởng.}}{$\dfrac{{{a}}}{{{20-a}}}$ \sai{Em đã bỏ các vé trúng thưởng khi đếm mẫu số.}}
+\loigiai{Có ${{a}}$ vé thuận lợi trong $20$ vé có thể rút được.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Tung một đồng xu cân đối. Tính xác suất xuất hiện mặt ngửa.
+\shortans{0,5}
+\saithuong{1}{Một mặt thuận lợi vẫn phải tính trên cả hai mặt có thể xuất hiện.}
+\loigiai{Một trong hai mặt là mặt ngửa, nên xác suất bằng $\dfrac{1}{2}=0{,}5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(15,17)
+Vòng quay có $20$ ô bằng nhau, ${{a}}$ ô ghi chữ A. Xác suất kim chỉ vào ô ghi chữ A là \dien{$\dfrac{{{a}}}{20}$}.
+\thenhieu{$\dfrac{{{20-a}}}{20}$}{$\dfrac{{{a}}}{{{20-a}}}$}
+\loigiai{Có ${{a}}$ ô thuận lợi trong $20$ ô có thể được chỉ vào.}
+
+\end{exdien}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3)
+Vòng quay có $11$ ô bằng nhau, ${{a}}$ ô màu cam. Chạm vào dòng sai khi tính xác suất kim chỉ vào ô màu cam.
+\dong{Có $11$ kết quả có thể.}
+\dongsai{Xác suất bằng $\dfrac{11}{{{a}}}$.}{Em hãy kiểm tra số nào phải nằm ở tử số.}
+\dong{Có ${{a}}$ kết quả thuận lợi.}
+\loigiai{Số ô màu cam là tử số, nên xác suất bằng $\dfrac{{{a}}}{11}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Hộp có ${{a}}$ bi đỏ và $7$ bi vàng cùng kích thước. Khi lấy ngẫu nhiên một viên, Lan viết xác suất lấy được bi đỏ là $\dfrac{{{a}}}{7}$. Sửa mẫu số thành \dien{${{a+7}}$}.
+\thenhieu{${{a}}$}{${{7-a}}$}
+\loigiai{Đếm bi cả hai màu, được ${{a}}+7={{a+7}}$ viên.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Gieo xúc xắc cân đối sáu mặt. Chạm vào dòng sai khi tính xác suất được mặt có ít nhất $5$ chấm.
+\dong{Có $6$ kết quả có thể.}
+\dongsai{Chỉ mặt $6$ chấm là kết quả thuận lợi.}{“Ít nhất” cho phép lấy cả số chấm bằng mốc đã cho.}
+\dong{Xác suất là $\dfrac{2}{6}$.}
+\loigiai{Cả hai mặt $5$ chấm và $6$ chấm đều thuận lợi.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(7,9)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$, mỗi số có một thẻ. Mai tính xác suất rút thẻ số $1$ là $\dfrac{1}{{{n-1}}}$. Mai đã sai ở đâu?
+\choice{\True Bỏ sót một thẻ khi đếm mẫu số}{Đếm thừa một thẻ khi lập tử số \sai{Chỉ một thẻ mang số cần rút nên cách đếm tử số đã đúng.}}
+\loigiai{Phải đếm cả thẻ số $1$ vào mẫu số, nên xác suất là $\dfrac{1}{{{n}}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4)
+Vòng quay có $10$ ô bằng nhau, ${{a}}$ ô ghi chữ B. Minh lấy $10-{{a}}$ làm tử số khi tính xác suất kim chỉ vào ô ghi chữ B. Hãy tính lại xác suất.
+\shortans{{{a/10}}}
+\saithuong{{{(10-a)/10}}}{Tử số cần đếm các ô ghi chữ B.}
+\loigiai{Có ${{a}}$ ô ghi chữ B nên xác suất là $\dfrac{{{a}}}{10}={{a/10}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Túi có $5$ bi xanh và $7$ bi đỏ cùng kích thước. Chạm vào dòng sai khi tính xác suất lấy ngẫu nhiên được bi xanh.
+\dong{Có $5$ kết quả thuận lợi.}
+\dongsai{Hai màu có khả năng được lấy như nhau.}{Số viên của hai màu khác nhau.}
+\dong{Xác suất bằng $\dfrac{5}{12}$.}
+\loigiai{Mỗi viên bi có cùng khả năng được lấy. Có $5$ bi xanh trong $12$ viên bi.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Gieo xúc xắc cân đối sáu mặt. Nam tính xác suất được mặt có số chấm lẻ là $\dfrac{6}{3}$. Tỉ số đúng là \dien{$\dfrac{3}{6}$}.
+\thenhieu{$\dfrac{3}{3}$}{$\dfrac{1}{6}$}
+\loigiai{Nam đảo tử số và mẫu số. Có ba mặt lẻ trong sáu mặt.}
+\end{exdien}
+
+\end{tram}
+
+
+\begin{tram}{Tính xác suất khi rút thẻ, chọn bi}
+\muctieu{Đếm đúng số kết quả thuận lợi và số kết quả có thể khi rút thẻ, chọn bi.}
+\yccd{8.S4 · Sử dụng được tỉ số để mô tả xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k8-b31:2}
+
+\mannho{Chọn bi}
+\begin{ex}
+\muc{1}
+Một túi có $3$ bi đỏ và $5$ bi xanh cùng kích thước. Tính xác suất lấy ngẫu nhiên được một viên bi đỏ.
+\choice{\True $\dfrac{3}{8}$}{$\dfrac{3}{5}$ \sai{Mẫu số đếm cả hai màu bi.}}{$\dfrac{5}{8}$ \sai{Tử số cần đếm các viên bi đỏ.}}
+\loigiai{Có $3$ bi đỏ trong $3+5=8$ viên.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3)
+Hộp có $7$ bi vàng và ${{a}}$ bi tím cùng kích thước. Tính xác suất lấy ngẫu nhiên được một viên bi tím.
+\choice{\True $\dfrac{{{a}}}{{{a+7}}}$}{$\dfrac{{{a}}}{7}$ \sai{Hãy tính cả bi tím khi lập mẫu số.}}{$\dfrac{7}{{{a+7}}}$ \sai{Tử số này đếm bi vàng.}}
+\loigiai{Có ${{a}}$ bi tím trong ${{a+7}}$ viên.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2)
+Khay có ${{a}}$ bi trắng và ${{10-a}}$ bi đen cùng kích thước. Xác suất lấy ngẫu nhiên được một viên bi trắng là \dien{$\dfrac{{{a}}}{10}$}.
+\thenhieu{$\dfrac{{{10-a}}}{10}$}{$\dfrac{{{a}}}{{{10-a}}}$}
+\loigiai{Có ${{a}}$ bi trắng trong ${{a}}+{{10-a}}=10$ viên.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4,6)
+Túi có ${{a}}$ bi cam và ${{10-a}}$ bi xanh cùng kích thước. Tính xác suất lấy ngẫu nhiên được một viên bi cam.
+\shortans{{{a/10}}}
+\saithuong{{{(10-a)/10}}}{Em đã lấy số bi xanh làm tử số.}
+\loigiai{Có ${{a}}$ bi cam trong $10$ viên, nên xác suất là ${{a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(4,5)
+Hộp có $2$ bi xanh và ${{n}}$ bi đỏ cùng kích thước. Tính xác suất lấy ngẫu nhiên được một viên bi đỏ.
+\choice{\True $\dfrac{{{n}}}{{{n+2}}}$}{$\dfrac{2}{{{n+2}}}$ \sai{Tử số này tính cho bi xanh.}}{$\dfrac{{{n}}}{2}$ \sai{Mẫu số phải đếm cả bi đỏ lẫn bi xanh.}}
+\loigiai{Có ${{n}}$ bi đỏ trong ${{n+2}}$ viên.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Lọ có $1$ bi đỏ, $2$ bi trắng và $3$ bi xanh, tất cả cùng kích thước. Xác suất lấy ngẫu nhiên được một viên bi đỏ là \dien{$\dfrac{1}{6}$}.
+\thenhieu{$\dfrac{1}{5}$}{$\dfrac{1}{3}$}
+\loigiai{Có một viên đỏ trong $1+2+3=6$ viên.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(7,8)
+Túi có ${{a}}$ bi vàng, $1$ bi xanh và $1$ bi đỏ, tất cả cùng kích thước. Xác suất lấy ngẫu nhiên được một viên bi vàng là \dien{$\dfrac{{{a}}}{{{a+2}}}$}.
+\thenhieu{$\dfrac{{{a}}}{{{a+1}}}$}{$\dfrac{1}{3}$}
+\loigiai{Có ${{a}}$ viên vàng trong ${{a}}+1+1={{a+2}}$ viên.}
+\end{exdien}
+
+\mannho{Rút thẻ}
+\begin{ex}
+\muc{2}
+Rút ngẫu nhiên một trong các thẻ ở hình. Tính xác suất rút được thẻ ghi số nguyên tố.
+\begin{tikzpicture}[x=.78cm]
+\foreach \x/\so in {0/1,1/4,2/6,3/7,4/9}{
+  \draw[rounded corners=2pt] (\x,0) rectangle ++(.76,.78);
+  \node at (\x+.38,.39) {$\so$};
+}
+\end{tikzpicture}
+\choice{\True $\dfrac{1}{5}$}{$\dfrac{2}{5}$ \sai{Số một không phải là số nguyên tố.}}{$\dfrac{1}{4}$ \sai{Hãy đếm cả thẻ số một trong số thẻ có thể rút.}}
+\loigiai{Chỉ có $7$ là số nguyên tố trong năm số trên thẻ.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(5,7)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$, mỗi số có một thẻ. Tính xác suất rút được thẻ ghi số nguyên tố.
+\choice{\True $\dfrac{{{(n+1)/2}}}{{{n}}}$}{$\dfrac{{{(n+3)/2}}}{{{n}}}$ \sai{Em đã đếm thêm số một, số này không phải là số nguyên tố.}}{$\dfrac{{{(n-1)/2}}}{{{n}}}$ \sai{Nếu chỉ đếm các số nguyên tố lẻ, em sẽ bỏ sót số hai.}}
+\loigiai{Trong các thẻ đó có ${{(n+1)/2}}$ thẻ ghi số nguyên tố. Tổng cộng có ${{n}}$ thẻ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,8)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi đủ mười số từ $1$ đến $10$. Tính xác suất rút được số nhỏ hơn ${{a}}$.
+\shortans{{{(a-1)/10}}}
+\saithuong{{{a/10}}}{Số bằng mốc không thỏa mãn “nhỏ hơn”.}
+\loigiai{Có ${{a-1}}$ thẻ mang số nhỏ hơn ${{a}}$ trong $10$ thẻ.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(8,10)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$, mỗi số có một thẻ. Xác suất rút được một số nguyên tố là \dien{$\dfrac{4}{{{n}}}$}.
+\thenhieu{$\dfrac{5}{{{n}}}$}{$\dfrac{3}{{{n}}}$}
+\loigiai{Có bốn số nguyên tố là $2$, $3$, $5$ và $7$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(6,9)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$, mỗi số có một thẻ. Tính xác suất rút được một bội của $4$.
+\choice{\True $\dfrac{{{(n-3)/3}}}{{{n}}}$}{$\dfrac{4}{{{n}}}$ \sai{Tử số đếm số bội của bốn, không phải lấy số bốn.}}{$\dfrac{{{(n-3)/3}}}{{{n-1}}}$ \sai{Phải đếm cả thẻ số một khi lập mẫu số.}}
+\loigiai{Có ${{(n-3)/3}}$ thẻ ghi bội của $4$ trong ${{n}}$ thẻ.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hộp có sáu thẻ ghi các số $2$, $3$, $5$, $7$, $9$, $11$. Xác suất rút ngẫu nhiên được một thẻ ghi số nguyên tố là \dien{$\dfrac{5}{6}$}.
+\thenhieu{$1$}{$\dfrac{4}{6}$}
+\loigiai{Chỉ $9$ không phải số nguyên tố. Số $2$ là số nguyên tố chẵn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Rút ngẫu nhiên một trong các thẻ mang số từ $1$ đến $8$, mỗi số có một thẻ. Tính xác suất rút được thẻ mang số chia hết cho $3$.
+\shortans{0,25}
+\saithuong{0,375}{Kiểm tra bội tiếp theo của ba có nằm trong các số trên thẻ không.}
+\loigiai{Có hai thẻ số $3$ và $6$ thuận lợi, nên xác suất là $\dfrac{2}{8}=0{,}25$.}
+
+\end{exfb}
+
+\mannho{Biến cố “không”}
+\begin{ex}
+\muc{3}
+%@ a = chon(3,4)
+Hộp có ${{a}}$ bi đỏ và $5$ bi xanh cùng kích thước. Tính xác suất lấy ngẫu nhiên một viên mà không lấy được bi đỏ.
+\choice{\True $\dfrac{5}{{{a+5}}}$}{$\dfrac{{{a}}}{{{a+5}}}$ \sai{Em đang tính xác suất lấy được bi đỏ.}}{$\dfrac{5}{{{a}}}$ \sai{Mẫu số phải đếm cả hai màu bi.}}
+\loigiai{Không lấy được bi đỏ nghĩa là lấy được một trong $5$ bi xanh.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(1,2)
+Hộp có ${{a}}$ bi đỏ và ${{10-a}}$ bi vàng cùng kích thước. Xác suất lấy ngẫu nhiên một viên mà không lấy được bi vàng là \dien{$\dfrac{{{a}}}{10}$}.
+\thenhieu{$\dfrac{{{10-a}}}{10}$}{$\dfrac{{{a}}}{{{10-a}}}$}
+\loigiai{Mỗi viên bi đỏ đều thuận lợi. Có ${{a}}$ viên đỏ trong $10$ viên.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(3,5)
+Túi có ${{a}}$ bi đỏ, $1$ bi vàng và $1$ bi xanh, tất cả cùng kích thước. Tính xác suất lấy ngẫu nhiên một viên mà không lấy được bi đỏ.
+\choice{\True $\dfrac{2}{{{a+2}}}$}{$\dfrac{1}{{{a+2}}}$ \sai{Cả viên vàng và viên xanh đều thuận lợi.}}{$\dfrac{{{a}}}{{{a+2}}}$ \sai{Em đang đếm các viên màu đỏ.}}
+\loigiai{Có hai viên không màu đỏ trong ${{a}}+1+1={{a+2}}$ viên.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3,5)
+Rút ngẫu nhiên một thẻ trong mười thẻ ghi đủ các số từ $1$ đến $10$. Tính xác suất rút được thẻ ghi số không chia hết cho ${{a}}$.
+\shortans{{{(a+11)/20}}}
+\saithuong{{{(9-a)/20}}}{Em đang tính xác suất rút được một bội.}
+\loigiai{Có ${{(9-a)/2}}$ thẻ mang bội của ${{a}}$, nên xác suất cần tìm là $\dfrac{{{(a+11)/2}}}{10}={{(a+11)/20}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Túi có $2$ bi đỏ, $4$ bi vàng và $6$ bi xanh cùng kích thước. Tính xác suất lấy ngẫu nhiên một viên mà không lấy được bi xanh.
+\choice{\True $\dfrac{1}{2}$}{$\dfrac{1}{3}$ \sai{Em chỉ tính bi vàng, còn bi đỏ cũng thuận lợi.}}{$\dfrac{1}{6}$ \sai{Em chỉ tính bi đỏ, còn bi vàng cũng thuận lợi.}}
+\loigiai{Có $2+4=6$ bi không màu xanh trong $12$ viên.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(6,8)
+Rút ngẫu nhiên một thẻ trong các thẻ mang số từ $1$ đến ${{a}}$, mỗi số có một thẻ. Xác suất rút được số không lớn hơn $2$ là \dien{$\dfrac{2}{{{a}}}$}.
+\thenhieu{$\dfrac{1}{{{a}}}$}{$\dfrac{{{a-2}}}{{{a}}}$}
+\loigiai{Hai thẻ số $1$ và $2$ đều thuận lợi vì hai số đó không lớn hơn $2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{3}
+Túi có $2$ bi đỏ, $3$ bi trắng và $4$ bi đen cùng kích thước. Chạm vào dòng sai khi tính xác suất lấy ngẫu nhiên một viên mà không lấy được bi đỏ.
+\dong{Có $9$ viên bi có thể được lấy ra.}
+\dongsai{Chỉ các viên bi trắng là thuận lợi.}{Các viên bi đen cũng không có màu đỏ.}
+\dong{Xác suất là $\dfrac{7}{9}$.}
+\loigiai{Có $3+4=7$ viên bi không đỏ trong $9$ viên.}
+\end{exloi}
+
+\end{tram}
+
+
+\begin{tram}{So sánh xác suất}
+\muctieu{Chọn biến cố có xác suất lớn hơn và nhận biết xác suất của biến cố chắc chắn, không thể.}
+\yccd{8.S4 · Sử dụng được tỉ số để mô tả xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k8-b31:3}
+
+\mannho{Biến cố nào dễ xảy ra hơn}
+\begin{ex}
+\muc{1}
+Gieo xúc xắc cân đối sáu mặt. Biến cố nào dễ xảy ra hơn?
+\choice{\True Được mặt có số chấm chẵn}{Được mặt có hơn $4$ chấm \sai{Hãy so sánh số mặt thuận lợi của hai biến cố.}}
+\loigiai{Có ba mặt chẵn và chỉ hai mặt có hơn $4$ chấm.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,4)
+Túi có ${{a}}$ bi đỏ và $3$ bi xanh cùng kích thước. Lấy ngẫu nhiên một viên. Chọn nhận xét đúng.
+\choice{\True Màu có ${{max(a,3)}}$ viên dễ lấy được hơn.}{Màu có ${{min(a,3)}}$ viên dễ lấy được hơn. \sai{Màu có nhiều viên hơn có nhiều kết quả thuận lợi hơn.}}{Hai màu dễ lấy được như nhau. \sai{Hai màu chỉ có xác suất bằng nhau khi số viên bằng nhau.}}
+\loigiai{So với cùng tổng số viên, tỉ số của màu có ${{max(a,3)}}$ viên lớn hơn.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3)
+Vòng quay có $10$ ô bằng nhau, gồm ${{a}}$ ô đỏ, $1$ ô vàng và ${{9-a}}$ ô xanh. Kéo mỗi biến cố vào nhóm phù hợp.
+\nhom{Xác suất lớn hơn $\dfrac{1}{2}$}{Kim chỉ vào ô xanh}
+\nhom{Xác suất nhỏ hơn $\dfrac{1}{2}$}{Kim chỉ vào ô đỏ}{Kim chỉ vào ô vàng}
+\loigiai{Màu xanh có hơn năm ô. Hai màu còn lại mỗi màu có ít hơn năm ô.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Rút ngẫu nhiên một trong các thẻ ở hình. Biến cố dễ xảy ra hơn là rút được thẻ \dien{ghi số nhỏ hơn $5$}.
+\begin{tikzpicture}[x=.78cm]
+\foreach \x/\so in {0/1,1/2,2/4,3/5,4/7}{
+  \draw[rounded corners=2pt] (\x,0) rectangle ++(.76,.78);
+  \node at (\x+.38,.39) {$\so$};
+}
+\end{tikzpicture}
+\thenhieu{ghi số từ $5$ trở lên}
+\loigiai{Có ba thẻ ghi số nhỏ hơn $5$ và hai thẻ ghi số từ $5$ trở lên.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,7)
+Hộp có ${{a}}$ bi vàng và $2$ bi tím cùng kích thước. Lấy ngẫu nhiên một viên. Xác suất lấy bi vàng lớn hơn xác suất lấy bi tím vì sao?
+\choice{\True Có nhiều hơn ${{a-2}}$ kết quả thuận lợi cho bi vàng.}{Có nhiều kết quả có thể hơn khi tính cho bi vàng. \sai{Cùng một phép thử nên số kết quả có thể là như nhau.}}
+\loigiai{Có ${{a}}$ kết quả thuận lợi cho bi vàng và $2$ cho bi tím.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,5)
+Vòng quay có ${{2*a+2}}$ ô bằng nhau, ${{a}}$ ô đỏ và ${{a+2}}$ ô xanh. Nối mỗi biến cố với tỉ số xác suất tương ứng để so sánh.
+\pair{Kim chỉ vào ô đỏ}{$\dfrac{{{a}}}{{{2*a+2}}}$}
+\pair{Kim chỉ vào ô xanh}{$\dfrac{{{a+2}}}{{{2*a+2}}}$}
+\loigiai{Hai tỉ số có cùng mẫu số. Biến cố kim chỉ vào ô xanh có tử số lớn hơn nên dễ xảy ra hơn.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Gieo xúc xắc cân đối sáu mặt. So với biến cố được mặt $6$ chấm, biến cố được mặt có số chấm chia hết cho $3$ \dien{dễ xảy ra hơn}.
+\thenhieu{khó xảy ra hơn}{có cùng xác suất}
+\loigiai{Biến cố số chấm chia hết cho $3$ có hai kết quả thuận lợi là $3$ và $6$.}
+
+\end{exdien}
+
+\mannho{Xếp theo xác suất}
+\begin{exsx}
+\muc{2}
+%@ a = chon(2,4)
+Túi có $1$ bi đỏ, $3$ bi vàng và ${{a}}$ bi xanh cùng kích thước. Lấy ngẫu nhiên một viên. Xếp các biến cố từ xác suất nhỏ đến lớn.
+\buoc{Lấy được bi đỏ}
+\buoc{Lấy được màu có ${{min(a,3)}}$ viên}
+\buoc{Lấy được màu có ${{max(a,3)}}$ viên}
+\loigiai{Các xác suất có cùng mẫu số. Xếp theo số bi, từ $1$ đến ${{min(a,3)}}$ rồi đến ${{max(a,3)}}$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(4,5)
+Gieo xúc xắc cân đối sáu mặt. Xếp các biến cố từ xác suất nhỏ đến lớn.
+\buoc{Được mặt đúng ${{a}}$ chấm}
+\buoc{Được mặt có ít hơn $3$ chấm}
+\buoc{Được mặt có số chấm lẻ}
+\loigiai{Ba biến cố lần lượt có một, hai và ba kết quả thuận lợi.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3)
+Vòng quay có ${{a+10}}$ ô bằng nhau, gồm ${{a}}$ ô đỏ, $4$ ô vàng và $6$ ô xanh. Khi xếp theo xác suất từ nhỏ đến lớn, thứ tự các màu là \dien{đỏ, vàng, xanh}.
+\thenhieu{xanh, vàng, đỏ}{vàng, đỏ, xanh}
+\loigiai{Vì ${{a}}<4<6$, xác suất lần lượt tăng từ đỏ đến vàng rồi xanh.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,7)
+Lớp bốc thăm đề mục. Có ${{a}}$ phiếu Môi trường, $4$ phiếu Giao thông và $2$ phiếu Thể thao. Rút ngẫu nhiên một phiếu. Chọn thứ tự các đề mục theo xác suất từ lớn đến nhỏ.
+\choice{\True Môi trường, Giao thông, Thể thao}{Thể thao, Giao thông, Môi trường \sai{Em đã xếp số phiếu từ nhỏ đến lớn.}}{Giao thông, Môi trường, Thể thao \sai{Hãy so sánh lại số phiếu của hai đề mục đầu.}}
+\loigiai{Ba đề mục có số phiếu lần lượt là ${{a}}>4>2$ theo thứ tự cần tìm.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+Rút ngẫu nhiên một thẻ trong sáu thẻ ghi đủ các số từ $1$ đến $6$. Xếp các biến cố từ xác suất nhỏ đến lớn.
+\buoc{Rút được số lớn hơn $5$}
+\buoc{Rút được bội của $3$}
+\buoc{Rút được số nhỏ hơn $5$}
+\loigiai{Số thẻ thuận lợi lần lượt là $1$, $2$ và $4$.}
+\end{exsx}
+
+\begin{exmatch}
+\muc{2}
+Túi có $2$ bi đen, $5$ bi trắng và $3$ bi tím cùng kích thước. Lấy ngẫu nhiên một viên. Nối mỗi vị trí theo thứ tự xác suất tăng dần với màu bi.
+\pair{Thứ nhất}{Màu đen}
+\pair{Thứ hai}{Màu tím}
+\pair{Thứ ba}{Màu trắng}
+\loigiai{Có $2$ bi đen, $3$ bi tím và $5$ bi trắng nên xác suất tăng theo thứ tự đen, tím, trắng.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(6,8)
+Rút ngẫu nhiên một thẻ trong các thẻ mang số từ $1$ đến ${{a}}$, mỗi số có một thẻ. Xếp các biến cố từ xác suất nhỏ đến lớn.
+\buoc{Rút được số $1$}
+\buoc{Rút được số chẵn}
+\buoc{Rút được số lớn hơn $2$}
+\loigiai{Số thẻ thuận lợi lần lượt là $1$, ${{a/2}}$ và ${{a-2}}$.}
+
+\end{exsx}
+
+\mannho{Chắc chắn, không thể}
+\begin{exmatch}
+\muc{2}
+Tung một đồng xu cân đối. Nối mỗi biến cố với xác suất tương ứng.
+\pair{Xuất hiện mặt sấp hoặc mặt ngửa}{$1$}
+\pair{Cả mặt sấp lẫn mặt ngửa cùng ở phía trên}{$0$}
+\loigiai{Đồng xu cho đúng một trong hai mặt. Biến cố chắc chắn có xác suất $1$ và biến cố không thể có xác suất $0$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(7,8)
+Gieo xúc xắc cân đối sáu mặt. Biến cố không thể xảy ra là xuất hiện mặt \dien{có ${{a}}$ chấm}.
+\thenhieu{có đúng $6$ chấm}{có ít hơn ${{a}}$ chấm}
+\loigiai{Số chấm chỉ từ $1$ đến $6$, nên xác suất được mặt ${{a}}$ chấm bằng $0$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6)
+Rút ngẫu nhiên một thẻ trong các thẻ mang số từ $1$ đến ${{a}}$, mỗi số có một thẻ. Chọn biến cố có xác suất $1$.
+\choice{\True Rút được số nhỏ hơn ${{a+1}}$}{Rút được số lớn hơn $1$ \sai{Thẻ số một không thỏa mãn.}}{Rút được số đúng bằng ${{a+1}}$ \sai{Số này không có trên thẻ nào.}}
+\loigiai{Cả ${{a}}$ thẻ đều ghi số nhỏ hơn ${{a+1}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(3,5)
+Vòng quay có ${{a+2}}$ ô bằng nhau, gồm ${{a}}$ ô xanh và $2$ ô đỏ. Nối mỗi biến cố với loại tương ứng.
+\pair{Kim chỉ vào ô đen}{Biến cố không thể}
+\pair{Kim chỉ vào ô xanh hoặc ô đỏ}{Biến cố chắc chắn}
+\loigiai{Không có ô đen nên xác suất chỉ vào ô đen là $0$. Tất cả ô đều xanh hoặc đỏ nên xác suất của biến cố còn lại là $1$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Gieo xúc xắc cân đối sáu mặt. Chạm vào dòng sai.
+\dong{Xác suất được mặt có ít nhất một chấm là $1$.}
+\dongsai{Xác suất được mặt có nhiều hơn sáu chấm là $1$.}{Không có mặt nào của xúc xắc thỏa mãn điều kiện này.}
+\dong{Xác suất được mặt không có chấm nào là $0$.}
+\loigiai{Không thể xuất hiện mặt có nhiều hơn sáu chấm, nên xác suất phải là $0$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,6)
+Túi chỉ có ${{a}}$ bi tím cùng kích thước. Biến cố lấy ngẫu nhiên một viên bi có xác suất $1$ là \dien{lấy được bi tím trong số ${{a}}$ viên}.
+\thenhieu{lấy được bi đỏ}{lấy được bi xanh}
+\loigiai{Cả ${{a}}$ viên đều màu tím nên biến cố có ${{a}}$ kết quả thuận lợi trên ${{a}}$ kết quả có thể.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Hộp chỉ có các thẻ mang số $2$, $4$, $6$ và $8$. Tính xác suất rút ngẫu nhiên được một thẻ mang số lẻ.
+\shortans{0}
+\saithuong{1}{Kiểm tra xem có thẻ nào mang số lẻ hay không.}
+\loigiai{Cả bốn thẻ đều mang số chẵn, nên xác suất bằng $\dfrac{0}{4}=0$.}
+\end{exfb}
+
+\end{tram}
+
+
+\begin{tram}{Rương bài}
+\ruong
+\begin{exdien}
+\muc{1}
+\kn{k8-b31:1}
+%@ n = chon(6,8)
+Vòng quay có các ô bằng nhau, gồm ${{n}}$ ô có ngôi sao và $3$ ô có trái tim. Mẫu số của tỉ số xác suất kim chỉ vào ô có trái tim là \dien{${{n+3}}$}.
+\thenhieu{$3$}{${{n}}$}
+\loigiai{Kim có thể chỉ vào ô chứa một trong hai hình, nên mẫu số là ${{n}}+3={{n+3}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b31:3}
+Gieo xúc xắc cân đối sáu mặt. Chọn biến cố dễ xảy ra hơn.
+\choice{\True Được mặt có dưới $5$ chấm}{Được mặt có hơn $3$ chấm \sai{Hãy so sánh số mặt thuận lợi, mỗi mặt có cùng khả năng xuất hiện.}}
+\loigiai{Có bốn mặt dưới $5$ chấm và ba mặt hơn $3$ chấm.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b31:2}
+%@ a = chon(4,6)
+Hộp có ${{a}}$ bi xanh và ${{20-a}}$ bi hồng cùng kích thước. Tính xác suất lấy ngẫu nhiên được một viên bi xanh.
+\shortans{{{a/20}}}
+\saithuong{{{(20-a)/20}}}{Em đã dùng số bi hồng làm tử số.}
+\loigiai{Có ${{a}}$ bi xanh trong $20$ viên nên xác suất là ${{a/20}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b31:1}
+%@ a = chon(3,5)
+Rút ngẫu nhiên một vé trong $12$ vé, trong đó ${{a}}$ vé trúng thưởng. Chạm vào dòng sai khi tính xác suất rút được vé trúng thưởng.
+\dong{Có ${{a}}$ kết quả thuận lợi.}
+\dongsai{Mẫu số của tỉ số là số vé không trúng thưởng.}{Mẫu số phải tính cả vé trúng thưởng.}
+\dong{Xác suất là $\dfrac{{{a}}}{12}$.}
+\loigiai{Tất cả $12$ vé đều có thể được rút, nên mẫu số là $12$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+\kn{k8-b31:3}
+%@ a = chon(5,6)
+Một vòng quay có các ô bằng nhau, gồm $2$ ô ghi chữ A, $3$ ô ghi chữ B và ${{a}}$ ô ghi chữ C. Xếp các biến cố theo xác suất từ lớn đến nhỏ.
+\buoc{Kim chỉ vào ô ghi chữ C}
+\buoc{Kim chỉ vào ô ghi chữ B}
+\buoc{Kim chỉ vào ô ghi chữ A}
+\loigiai{Có ${{a}}>3>2$ ô của ba loại lần lượt là C, B và A.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b31:2}
+Rút ngẫu nhiên một thẻ trong các thẻ ghi đủ các số từ $1$ đến $9$. Xác suất rút được thẻ ghi số nguyên tố là \dien{$\dfrac{4}{9}$}.
+\thenhieu{$\dfrac{5}{9}$}{$\dfrac{3}{9}$}
+\loigiai{Các thẻ thuận lợi mang số $2$, $3$, $5$ và $7$.}
+\end{exdien}
+
+\begin{ex}
+\muc{3}
+\kn{k8-b31:2}
+%@ a = chon(3,6)
+Trong $10$ phiếu bốc thăm làm việc nhóm có ${{a}}$ phiếu ghi chữ A, $2$ phiếu ghi chữ B, các phiếu còn lại ghi chữ C. Tính xác suất rút ngẫu nhiên một phiếu không ghi chữ A.
+\choice{\True $\dfrac{{{10-a}}}{10}$}{$\dfrac{2}{10}$ \sai{Cả phiếu B và phiếu C đều thuận lợi.}}{$\dfrac{{{a}}}{10}$ \sai{Tử số này chỉ đếm phiếu A.}}
+\loigiai{Có $10-{{a}}={{10-a}}$ phiếu không ghi chữ A trong $10$ phiếu.}
+\end{ex}
+
+\end{tram}
