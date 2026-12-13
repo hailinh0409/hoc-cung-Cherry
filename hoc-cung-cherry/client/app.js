@@ -1931,7 +1931,7 @@ function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=D
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
   return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,achcv:P.achcv||{},
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},sk:P.sk||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,fzm:P.fzm||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,cvt:P.cvt||'',capnhat:new Date().toISOString()}}
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},sk:P.sk||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,fzm:P.fzm||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,xtd:P.xtd||'',cvt:P.cvt||'',capnhat:new Date().toISOString()}}
 // Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
 // lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
 function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)return;const id=ACC.id;
@@ -1968,6 +1968,8 @@ function bkLam(){let b;
 window.addEventListener('popstate',e=>{if((e.state||{}).cherry)return; // đi tới (Forward): không làm gì
   try{bkLam()}catch(e){}if($('#ovl').classList.contains('on')||!BK_NHA.includes(($('.scr.on')||{}).id))bkChan()});
 function mergeP(d){const m0=P.matches||0;
+  // Thầy xoá tiến trình học (lib/xoa-tien-do.js): hồ sơ máy chủ mang dấu đợt xoá mới thì bỏ tiến độ bài học trong máy, lấy hẳn bản máy chủ
+  if(d.xtd&&d.xtd!==P.xtd){for(const f of ['best','score','pt','tq','thd','tch','fails','nh','vuot','cc','deh','otl'])P[f]={};P.xtd=d.xtd}
   if(d.thd)P.thd={...d.thd,...(P.thd||{})}; // bài đã học lý thuyết cùng Cherry (gộp hai máy)
   if(d.tq)P.tq={...d.tq,...(P.tq||{})}; // trạm đã đi qua với 0 sao
   if(d.mo)P.mo=d.mo; // trạm thầy mở hộ: máy chủ là nguồn đúng

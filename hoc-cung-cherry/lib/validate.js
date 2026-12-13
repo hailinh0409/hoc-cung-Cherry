@@ -3,6 +3,7 @@
 import { ITEMS, ITEM } from './items.js';
 import { vnDay, fzToiDa, FZ_MAX } from './srs.js';
 import { seasonName, RANK_UP, RANK_DOWN, TOP, TIER_LP, capOf, tierOfP, seasonStart, PD_N, SEASON_THU } from './rank.js';
+import { TRUONG_BAI } from './xoa-tien-do.js';
 import { CV_HINT, FZ_GIA, CV_TOK, CV_TOK_GIO, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
 
 const MAX_BYTES = 450000;
@@ -37,6 +38,10 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   if (JSON.stringify(doc).length > MAX_BYTES) throw new Error('Dữ liệu quá lớn');
   const n = { ...o, ...doc }; // gộp: gói tin thiếu trường không làm mất dữ liệu cũ
   n.name = acc.name; n.khoi = acc.khoi;
+  // Thầy đã xoá tiến trình học (lib/xoa-tien-do.js, dấu đợt xoá o.xtd chỉ script ghi): máy chưa biết đợt xoá này
+  // (gửi thiếu hoặc khác xtd, kể cả bản app cũ) thì không nhận tiến độ bài học máy gửi, giữ bản máy chủ.
+  if (o.xtd && doc.xtd !== o.xtd) for (const f of TRUONG_BAI) { if (o[f] !== undefined) n[f] = o[f]; else delete n[f]; }
+  if (o.xtd) n.xtd = o.xtd; else delete n.xtd;
   // Trạm thầy mở hộ (P.mo): chỉ giáo viên ghi qua app/api/admin/accounts (action 'motram'), học sinh gửi lên thì bỏ
   if (o.mo) n.mo = o.mo; else delete n.mo;
   // Câu đã làm ở phần luyện tập (P.rev): máy chủ dùng để biết câu cố định nào em đã thấy đáp án (Thi đấu không tính điểm câu đó,

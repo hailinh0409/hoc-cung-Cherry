@@ -1,0 +1,63 @@
+name: Xoá tiến trình học
+# Xoá tiến trình học Toán của một khối để học sinh học lại từ đầu (scripts/xoa-tien-do.mjs, lib/xoa-tien-do.js).
+# Chỉ chạy tay. che_do: dem (chỉ đếm), xoa (sao lưu rồi xoá), hoan-tac (trả lại tiến độ từ bản sao lưu).
+# Bản sao lưu: bảng ltt_sao_luu trong D1 + file đính kèm của lượt chạy (giữ 90 ngày).
+on:
+  workflow_dispatch:
+    inputs:
+      khoi:
+        description: Khối
+        default: '9'
+      dot:
+        description: Mã đợt xoá
+        default: k9-20261213
+      che_do:
+        description: dem / xoa / hoan-tac
+        default: dem
+      on_tap:
+        description: Xoá cả Ôn tập (co / khong)
+        default: khong
+concurrency:
+  group: xoa-tien-do
+  cancel-in-progress: false
+jobs:
+  xoa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hoc-cung-cherry
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_D1_ID: ${{ secrets.CF_D1_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      KHOI: ${{ inputs.khoi }}
+      DOT: ${{ inputs.dot }}
+      CHE_DO: ${{ inputs.che_do }}
+      ON_TAP: ${{ inputs.on_tap }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: hoc-cung-cherry/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Chạy
+        run: |
+          set -e
+          A=(--khoi "$KHOI" --dot "$DOT")
+          [ "$ON_TAP" = "co" ] && A+=(--on-tap)
+          case "$CHE_DO" in
+            dem) node scripts/xoa-tien-do.mjs "${A[@]}" ;;
+            xoa) node scripts/xoa-tien-do.mjs "${A[@]}" --that ;;
+            hoan-tac) node scripts/xoa-tien-do.mjs --dot "$DOT" --hoan-tac ;;
+            *) echo "che_do phải là dem, xoa hoặc hoan-tac"; exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sao-luu-${{ inputs.dot }}
+          path: hoc-cung-cherry/sao-luu/
+          if-no-files-found: ignore
+          retention-days: 90
