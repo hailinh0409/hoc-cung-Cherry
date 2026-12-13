@@ -39,3 +39,4 @@ Thầy (12/12): "Tạo vỏ cho môn Tiếng Anh. 1. Khối 6 đến 9 dạng da
 ## Lưu ý cho người tiếp quản
 - `app.html` sát trần dung lượng: mã Tiếng Anh đặt trong `client/anh.js` (gói vào `public/moi.js`), không vào `app.js`.
 - Chưa ghi gì lên D1 thật.
+- 12/12: Unit 5 Anh 9 (Our Experiences) soạn xong: hoc-cung-cherry/ngan-hang/tram-luyen/lop9/a9-u5.tex, 26 bài, 390 câu, 2 biển báo TikZ; parseBank không lỗi, không cảnh báo. Chờ thầy duyệt rồi làm Unit 4 → 1.
