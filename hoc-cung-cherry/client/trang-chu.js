@@ -8,8 +8,8 @@
       Bấm hàng bài: bảng các trạm; bấm ra ngoài thì tắt. Trạm mở theo thứ tự TRONG từng mạch.
       Thống kê & Xác suất nằm trong mạch Đại số.
  */
-const GN_HIEN=['anh','anhu','xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
-const GN_THE={anh:'home',anhu:'home',bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
+const GN_HIEN=['anh','anhu','anhde','anhtd','xhang','bmt','subj','grades','area','journey','nvu','ranked','board','ontap','redo','thidx','friends','shop','profile','achv','track'];
+const GN_THE={anh:'home',anhu:'home',anhde:'lt',anhtd:'rk',bmt:'home',subj:'home',grades:'home',area:'home',journey:'home',nvu:'nv',track:'nv',ranked:'rk',board:'xh',ontap:'lt',redo:'lt',xhang:'xh'};
 const GN_ICO={
   home:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 11.5L12 4l9 7.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h13v-9.5" fill="#fff"/><rect x="10" y="14" width="4" height="6" rx="1" fill="#2c91a5"/></svg>',
   xh:'<svg viewBox="0 0 24 24" width="28" height="28"><path d="M7 3.5h10v5.2a5 5 0 01-10 0z" fill="#fff"/><path d="M7 5H3.8v1.6A3.6 3.6 0 007.6 10.2M17 5h3.2v1.6a3.6 3.6 0 01-3.8 3.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M10.6 13.4h2.8l.5 3.6h-3.8z" fill="#fff"/><rect x="7.5" y="17" width="9" height="3.6" rx="1.2" fill="#ffd23f"/><path d="M12 5.2l.8 1.6 1.7.25-1.25 1.2.3 1.7L12 9.1l-1.55.85.3-1.7L9.5 7.05l1.7-.25z" fill="#f0577d"/></svg>'};
@@ -23,7 +23,7 @@ function gnavOn(id){const app=$('#app');let el=$('#gnav');app.classList.add('gvn
 function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).id;const cur=GN_THE[id]||'',T=TIERS[tierMe()];
   const mine=!ACC.teacher&&curK===ACC.khoi,q=mine?qNow():null,qleft=q?q.ids.filter(k=>!q.c[k]).length:0,LT=window.__ltOK?ltInfo(mine):{badge:0};
   const it=[{k:'home',n:'Trang chủ',ico:GN_ICO.home,c:'#2c91a5',d:'#1a697b'},{k:'nv',n:'Nhiệm vụ',ico:chestSVG(q&&q.chest,32),c:'#ffb703',d:'#d98e00',badge:qleft},
-    {k:'rk',n:'Thi đấu',ico:emblem(tierMe(),36),c:'#20374a',d:'#120f24',bd:T.c},{k:'lt',n:'Luyện tập',ico:JICO.luyen,c:'#8d7bff',d:'#6a57e0',badge:LT.badge},{k:'xh',n:'Xếp hạng',ico:GN_ICO.xh,c:'#f0577d',d:'#c4345a'}];
+    {k:'rk',n:'Thi đấu',ico:window.MON_ANH?ANH_TD_ICO:emblem(tierMe(),36),c:'#20374a',d:'#120f24',bd:window.MON_ANH?0:T.c},{k:'lt',n:'Luyện tập',ico:JICO.luyen,c:'#8d7bff',d:'#6a57e0',badge:LT.badge},{k:'xh',n:'Xếp hạng',ico:GN_ICO.xh,c:'#f0577d',d:'#c4345a'}];
   el.innerHTML=(GN_LT?`<div class="jshade" data-gx></div><div class="jpanel gnlt"><button class="jx" data-gx aria-label="Đóng bảng Luyện tập">×</button>${window.__ltOK?ltPanel(LT):'<div class="tbox">Đang tải…</div>'}</div>`:'')+
     it.map(x=>`<button type="button" class="jbtn${(GN_LT?x.k==='lt':x.k===cur)?' on':''}" data-gn="${x.k}" style="--c:${x.c};--d:${x.d}${x.bd?';--b:'+x.bd:''}" aria-label="${x.n}"><i class="jico">${x.ico}</i><small>${x.n}</small>${x.badge?`<em>${x.badge>99?'99+':x.badge}</em>`:''}</button>`).join('');
   el.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{sfx.tap();gnavDi(b.dataset.gn,id)});
@@ -32,7 +32,8 @@ function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).
     else loadLT().then(()=>{if(GN_LT)gnavVe(id)}).catch(()=>toast('Chưa tải được, em thử lại nhé.'))}}
 function gnavDi(k,id){if(k==='lt'){GN_LT=!GN_LT;return gnavVe(id)}GN_LT=false;
   if(k==='home'){if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
-  if(k==='nv')return nhiemVu();if(k==='rk')return ranked();if(k==='xh')return xepHang('cc')}
+  if(k==='nv')return nhiemVu();if(k==='rk')return window.MON_ANH?anhThiDau():ranked(); // Thi đấu Tiếng Anh tách khỏi Toán (client/anh.js, 13/12/2026)
+  if(k==='xh')return xepHang('cc')}
 
 /* ---------- Trang Nhiệm vụ (một trang riêng thay cho bảng bật lên) ---------- */
 function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.className='scr';s.id='nvu';
@@ -55,6 +56,10 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
 // Hai tab trong mục Xếp hạng (thầy chốt 11/12/2026): Chăm chỉ (mặc định khi bấm Xếp hạng) | Thi đấu (bảng bậc Thi đấu, client/app.js board,
 // chuyển từ trang Thi đấu sang đây). board() gọi xhTab('board') để chèn đầu trang và tab.
 function xhTab(id){const B=id==='board'?$('#boardBody'):$('#xhBody');if(!B)return;
+  // Môn Tiếng Anh (thầy chốt 13/12/2026): Chăm chỉ chung với Toán; Thi đấu, Thử thách là bảng riêng của Tiếng Anh (client/anh.js anhXh)
+  if(window.MON_ANH&&id!=='board'){const on=x=>(id==='atd'?'td':id==='att'?'tt':'cc')===x?'on':'';
+    B.insertAdjacentHTML('afterbegin',`<h2 class="tc-h">Xếp hạng</h2><div class="seg xh-tab"><button type="button" data-xt="cc" class="${on('cc')}">Chăm chỉ</button><button type="button" data-xt="atd" class="${on('td')}">Thi đấu</button><button type="button" data-xt="att" class="${on('tt')}">Thử thách</button></div>`);
+    B.querySelectorAll('[data-xt]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;sfx.tap();xepHang(b.dataset.xt)});return}
   if(id==='board'&&!$('#board [data-ubar]')){const u=document.createElement('div');u.className='ubar';u.dataset.ubar='';$('#board').insertBefore(u,B);ubar(u)}
   // Tab thứ ba (thầy chốt 12/12/2026): top 10 Thử thách (client/thu-thach.js ttXh); còn một trò thì tab mang tên trò (Nối nhanh)
   const H=ttMo()?ttHien():[],on=x=>(id==='board'?'td':id==='tt'?'tt':'cc')===x?'on':'';
@@ -64,6 +69,8 @@ const XH_TOP=10,XH_QUANH=2,XH_MAX=50; // XH_MAX: máy chủ chỉ gửi top 50 t
 let xhT='cc'; // tab đang mở trong mục Xếp hạng: cc Chăm chỉ | tt Thử thách; bảng làm mới (app.js onSnapshot) thì giữ tab
 function xepHang(t){if(t)xhT=t;if(!$('#xhang')){const s=document.createElement('section');s.className='scr';s.id='xhang';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="xhBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
+  if(xhT[0]==='a'){if(window.MON_ANH)return anhXh(xhT);xhT='cc'} // atd/att: bảng Thi đấu, Thử thách riêng của Tiếng Anh
+  if(window.MON_ANH&&xhT==='tt')xhT='cc';
   if(xhT==='tt'&&ttMo()&&ttHien().length)return ttXh();
   const me=ACC.id,w=weekId(),diem=p=>p.wk&&p.wk.w===w?Math.floor(p.wk.xp||0):0;
   const meDoc={...(PLAYERS.find(p=>p.id===me)||{}),id:me,name:ACC.name,khoi:ACC.khoi,nick:P.nick,avatar:P.avatar,eq:P.eq,wk:wkE()};
