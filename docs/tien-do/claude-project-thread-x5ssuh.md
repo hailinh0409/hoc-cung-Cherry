@@ -1,6 +1,6 @@
 # Tiến độ: Tiếng Anh tách Thi đấu, Xếp hạng; thêm Đề ôn tập
 
-- Nhánh: `claude/project-thread-x5ssuh` · PR: (xem PR nháp của nhánh)
+- Nhánh: `claude/project-thread-x5ssuh` · PR: #270
 - Người đang làm: Claude · Cập nhật lần cuối: 13/12/2026
 - Trạng thái: xong mã, chờ thầy duyệt
 
