@@ -80,3 +80,9 @@ function anhDan(k,n){const ten=ANH_U[k][n-1];
     try{await DB.collection('topics').doc().set({title:R.title||ten,khoi:k,phan:'anh',chuong:anhMa(k,n),text,thutu:n*10,nguon:'Dán Unit Tiếng Anh (giáo viên)'});
       closeOvl();sfx.ok();toast(`Đã tạo Unit ${n} (nháp): ${nq} câu.`);anhTrang()}
     catch(e){$('#pnS').disabled=false;er(esc(e&&e.message||'Lỗi kết nối'))}}}
+
+// Nhiệm vụ ngày môn Tiếng Anh (thầy chốt 13/12/2026): bộ riêng trong P.dq.a; client/app.js qev chuyển sự kiện của bài Tiếng Anh sang đây
+window.QUESTS_A=[{id:'abai',n:'Qua 1 bài Tiếng Anh',t:1},{id:'abai2',n:'Qua 2 bài Tiếng Anh',t:2},{id:'asao',n:'Đạt 3 sao ở một bài Tiếng Anh',t:1},{id:'adung',n:'Trả lời đúng 15 câu Tiếng Anh',t:15},{id:'achuoi',n:'Đúng liên tiếp 5 câu Tiếng Anh',t:5}];
+window.QA_MAP={man:['abai','abai2'],sao3:['asao'],dung10:['adung'],chuoi5:['achuoi']};
+function dqA(){const q=dq();if(!q.a){const pool=QUESTS_A.map(x=>x.id),ids=[];let h=13;for(const ch of q.d+ACC.id)h=(h*31+ch.charCodeAt(0))>>>0;while(ids.length<3){ids.push(pool.splice(h%pool.length,1)[0]);h=(Math.floor(h/7)+101)>>>0}q.a={ids,p:{},c:{},chest:false};save()}return q.a}
+window.dqA=dqA;

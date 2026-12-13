@@ -1082,7 +1082,7 @@ function pickTwin(k,ix,used,today=vnDay()){const {q,t,li}=ix[k],r=P.rev[k]||{},n
   if(q.params||!r.due||r.due<=today)return {q,t,li,twin:false};
   return null}
 let redoRv=false; // màn 'redo' đang là Xem lại bài làm Thi đấu (rankReview) hay Làm lại câu sai (redo)
-function redo(){redoRv=false;show('redo');const ix=qIndex(new Set([...Object.keys(P.rev||{}),...Object.keys(P.saved||{})])),wr=nbList(ix),sv=Object.entries(P.saved||{}).sort((a,b)=>b[1].at.localeCompare(a[1].at));
+function redo(){redoRv=false;show('redo');const ix=qIndex(new Set([...Object.keys(P.rev||{}),...Object.keys(P.saved||{})])),wr=nbList(ix).filter(([k])=>(ix[k].t.phan==='anh')===!!window.MON_ANH),sv=Object.entries(P.saved||{}).sort((a,b)=>b[1].at.localeCompare(a[1].at));
   const byT={};wr.forEach(([k])=>{const t=ix[k].t.title;byT[t]=(byT[t]||0)+1});const used=new Set(),wait=wr.filter(([k])=>{const x=pickTwin(k,ix,used);if(x)used.add(x.q.key);return !x}).length,ready=wr.length-wait;
   $('#redoBody').innerHTML=`<div class="phead" style="--c:#ff7a59;--d:#e85a3a"><b>Làm lại câu sai</b><span>Mỗi câu sai được thay bằng một câu khác cùng bài để em luyện cách làm, không phải nhớ đáp án. Làm đúng 1 lần là câu được gạch khỏi danh sách.</span></div>
    <div class="seg"><button data-tab="sai" class="${redoTab==='sai'?'on':''}">Câu sai (${wr.length})</button><button data-tab="luu" class="${redoTab==='luu'?'on':''}">Đã lưu (${sv.length})</button></div>
@@ -1424,17 +1424,20 @@ function dq(){const d=vnDay();if(!P.dq||P.dq.d!==d){let pool=QUESTS.map(q=>q.id)
     P.dq={d,ids,p:{},c:{},chest:false};save()}
   // Thử thách (thầy chốt 10/12/2026): khi có Thử thách thì "Chơi 1 lượt Thử thách" luôn là một trong 3 nhiệm vụ ngày
   const q=P.dq,tt=!!(window.ttMo&&ttMo());if(tt&&!q.ids.includes('tt')){const j=q.ids.findIndex(x=>!q.c[x]&&!q.p[x]);if(j>=0){q.ids[j]='tt';save()}}return q}
-function qev(id,n=1,max=false){if(!P||!ACC||ACC.teacher)return;const q=dq();if(!q.ids.includes(id))return;const Q=QUESTS.find(x=>x.id===id),old=q.p[id]||0;
+// Nhiệm vụ ngày môn Tiếng Anh: bộ riêng (QUESTS_A, dqA ở client/anh.js), câu/bài Tiếng Anh chỉ tính vào bộ đó
+const qA=()=>window.MON_ANH&&window.dqA,qNow=()=>qA()?dqA():dq(),qList=()=>qA()?QUESTS_A:QUESTS;
+function qev(id,n=1,max=false){if(!P||!ACC||ACC.teacher)return;const m=window.QA_MAP&&G&&G.t&&G.t.phan==='anh'&&G.mode!=='rank'&&QA_MAP[id];if(m)return m.forEach(x=>qevX(dqA(),QUESTS_A,x,n,max));qevX(dq(),QUESTS,id,n,max)}
+function qevX(q,L,id,n,max){if(!q.ids.includes(id))return;const Q=L.find(x=>x.id===id),old=q.p[id]||0;
   q.p[id]=Math.min(Q.t,max?Math.max(old,n):old+n);if(old<Q.t&&q.p[id]>=Q.t)setTimeout(()=>toastSau(`${chestSVG(false,30)}<span><b>Xong nhiệm vụ!</b><br>${Q.n}. Về khu vực để nhận thưởng.</span>`),1300)}
-function questCard(){const q=dq(),all=q.ids.every(id=>q.c[id]);
+function questCard(){const q=qNow(),QL=qList(),all=q.ids.every(id=>q.c[id]);
   return `<div class="qcard"><div class="qhd"><b>Nhiệm vụ hôm nay</b><small>Làm mới lúc 0 giờ</small></div>
-   ${q.ids.map(id=>{const Q=QUESTS.find(x=>x.id===id),p=q.p[id]||0,done=p>=Q.t;return `<div class="qrow2${q.c[id]?' got':''}"><div class="qtx"><span>${Q.n}</span><i class="qbar"><i style="width:${p/Q.t*100}%"></i></i></div>${q.c[id]?'<span class="qok">✓</span>':done?`<button class="btn sm" data-claim="${id}">Nhận</button>`:`<small>${p}/${Q.t}</small>`}</div>`}).join('')}
+   ${q.ids.map(id=>{const Q=QL.find(x=>x.id===id),p=q.p[id]||0,done=p>=Q.t;return `<div class="qrow2${q.c[id]?' got':''}"><div class="qtx"><span>${Q.n}</span><i class="qbar"><i style="width:${p/Q.t*100}%"></i></i></div>${q.c[id]?'<span class="qok">✓</span>':done?`<button class="btn sm" data-claim="${id}">Nhận</button>`:`<small>${p}/${Q.t}</small>`}</div>`}).join('')}
    <button class="qchest${all&&!q.chest?' ready':''}" id="qChest" ${all&&!q.chest?'':'disabled'}>${chestSVG(q.chest,46)}<span>${q.chest?'Đã mở rương hôm nay. Mai quay lại nhé!':all?'Mở rương thưởng!':'Nhận đủ 3 nhiệm vụ để mở rương'}</span></button></div>`}
 function bindQuest(){$$('#jdock [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id])return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(area,500)});
-  $('#qChest')&&($('#qChest').onclick=()=>{const q=dq();if(q.chest||!q.ids.every(id=>q.c[id]))return;q.chest=true;P.stats.chests=(P.stats.chests||0)+1;addXP(80);const cv=addCV(CV.nv,1); // thầy chốt 01/12/2026: rương không tặng đồ ngẫu nhiên nữa
+  $('#qChest')&&($('#qChest').onclick=()=>{const q=qNow();if(q.chest||!q.ids.every(id=>q.c[id]))return;q.chest=true;P.stats.chests=(P.stats.chests||0)+1;addXP(80);const cv=addCV(CV.nv,1); // thầy chốt 01/12/2026: rương không tặng đồ ngẫu nhiên nữa
     save();syncMine();checkAch();sfx.win();confetti(140,.35);
     overlay(`${chestSVG(true,110)}<h2>Rương nhiệm vụ!</h2><p>${cv?`Em nhận được <b>+${cv}</b> ${cvIco(20)}`:'Em đã xong nhiệm vụ hôm nay!'}</p><button class="btn" id="cC">Tuyệt!</button>`);
-    $('#cC').onclick=()=>{closeOvl();area()}})}
+    $('#cC').onclick=()=>{closeOvl();$('#nvu.on')?nhiemVu():area()}})}
 
 /* ---------- thử thách cả lớp (theo tuần) ---------- */
 function classCard(){const w=weekId(),k=ACC.khoi,mates=PLAYERS.filter(p=>p.khoi===k&&!p.mau&&p.id!==ACC.id);
