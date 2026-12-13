@@ -71,6 +71,7 @@ Dạng câu (dùng chung với Toán, cú pháp ở `docs/soan-bai.md` và `docs
 - Sắp xếp thành câu hoàn chỉnh: `exdien`, mỗi từ một `\dien{…}` theo đúng thứ tự, có thể thêm `\thenhieu{từ nhiễu}`. App xáo thẻ, em chạm thẻ để xếp.
 - Điền từ còn thiếu: `exdien` với một `\dien{…}` trong câu + `\thenhieu{…}`.
 - Đúng/sai: `extf`; phân loại (vd danh từ đếm được/không đếm được): `expl`.
+  App KHÔNG xáo ý câu Đ/S: soạn tự đảo thứ tự ý và đổi số ý đúng (1–3/4), không theo một mẫu cố định (Unit 1–5 Anh 9 từng bị ĐSĐS ở mọi câu, sửa 13/12). `tests/anh-dung-sai.test.mjs` báo lỗi nếu một mẫu chiếm quá 35% số câu Đ/S của Unit.
 - Ngoài `$…$` không dùng lệnh LaTeX (không `\textbf`); chỗ trống viết `___`.
 
 Mẫu chạy thử (chưa phải nội dung đã duyệt): [mau-unit.tex](mau-unit.tex). Trong app không nhắc tên sách.
