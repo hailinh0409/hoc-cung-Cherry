@@ -31,7 +31,7 @@ const moi = [], trung = [], them = [];
 for (const t of ten) {
   const m = cu.filter(a => a.name_norm === normName(t) || a.name_plain === plainName(t));
   const dung = cu.filter(a => a.name_norm === normName(t) && a.khoi === khoi);
-  if (themMon && dung.length === 1) { const mc = JSON.parse(dung[0].mon || '[]'); if (mon.some(x => !mc.includes(x))) them.push({ t, mc }); else trung.push(`${t}  ←  đã có đủ môn`); continue; }
+  if (themMon && dung.length === 1) { const mc = Array.isArray(dung[0].mon) ? dung[0].mon : JSON.parse(dung[0].mon || '["toan"]'); if (mon.some(x => !mc.includes(x))) them.push({ t, mc }); else trung.push(`${t}  ←  đã có đủ môn`); continue; }
   if (m.length) trung.push(`${t}  ←  đã có: ${m.map(a => `${a.name} (khối ${a.khoi}, môn ${a.mon})`).join('; ')}`);
   else moi.push(t);
 }
