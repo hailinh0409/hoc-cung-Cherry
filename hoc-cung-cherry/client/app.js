@@ -888,6 +888,7 @@ function deTile(t,lab,i){const a=asgFor(t),as=a&&asgStatus(a,myPt),tl=isTL(t),do
   return `<button class="dcir${tl?' dtl':''}${(tl?done:sc!=null)?' xong':''}${so?'':' nhap'}" data-de="${t.id}" style="animation-delay:${i*.03}s" aria-label="${lab}">
     <b>${lab}</b>${dau?`<small>${dau}</small>`:''}${a&&!as.complete?`<i class="ddot${as.overdue?' late':''}"></i>`:''}${GV()&&t.errors.length?'<i class="derr">!</i>':''}</button>`}
 function onTap(){
+  if(window.MON_ANH&&window.anhDe)return anhDe(); // môn Tiếng Anh: về danh sách đề ôn tập Tiếng Anh (client/anh.js)
   // Khu Chuyên Toán: trang riêng hai mục Đề thi, Chuyên đề (client/chuyen-toan.js, trong public/moi.js; thầy chốt 12/12/2026)
   if(curK===CHUYEN_TOAN){if(!canOpenSpecial())return grades();show('ontap');return window.ctTrang?ctTrang():loadMoi().then(()=>ctTrang())}
   show('ontap');const tl=deXep(deTopics(curK).filter(isTL)),tn=deXep(deTopics(curK).filter(t=>!isTL(t))),de=[...tl,...tn];

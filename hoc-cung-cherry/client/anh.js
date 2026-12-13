@@ -67,20 +67,20 @@ function anhTrang(){const k=window.ANH_K;if(!k||!ANH_U[k])return anhKhoi();windo
 
 // Giáo viên: dán nội dung một Unit (tạo bản nháp, học sinh chưa thấy cho tới khi thầy duyệt)
 const ANH_MAU_DAN=n=>`\\chude{...}\n\\begin{tram}{Từ vựng}\n\\tienganh\n\\mannho{Từ vựng 1}\n\\begin{ex} ... \\end{ex}\n...\n\\end{tram}`;
-function anhDan(k,n){const ten=ANH_U[k][n-1];
-  overlay(`<h2 style="font-size:24px">Dán Unit ${n}</h2><p class="tnote">${esc(ten)} · Tiếng Anh ${k}<br>Dán toàn bộ LaTeX của Unit. Mỗi <b>\\mannho</b> là một bài micro 12–15 câu; trạm có <b>\\tienganh</b>. Bài mới ở trạng thái <b>Nháp</b>.</p>
-    <textarea class="code" id="pn" spellcheck="false" placeholder="${esc(ANH_MAU_DAN(n))}"></textarea><div id="pnErr"></div>
+function anhDan(k,n,de){const ten=de?'Đề ôn tập '+n:ANH_U[k][n-1],ma=de?`a${k}-de${n}`:anhMa(k,n),ve=de?anhDe:anhTrang;
+  overlay(`<h2 style="font-size:24px">Dán ${de?'đề':'Unit'} ${n}</h2><p class="tnote">${esc(ten)} · Tiếng Anh ${k}<br>${de?'Dán LaTeX của đề: <b>\\man{1}{Đề}</b> rồi các câu, như đề ôn tập Toán.':'Dán toàn bộ LaTeX của Unit. Mỗi <b>\\mannho</b> là một bài micro 12–15 câu; trạm có <b>\\tienganh</b>.'} Bài mới ở trạng thái <b>Nháp</b>.</p>
+    <textarea class="code" id="pn" spellcheck="false" placeholder="${esc(de?'\\man{1}{Đề}\n\\begin{ex} ... \\end{ex}':ANH_MAU_DAN(n))}"></textarea><div id="pnErr"></div>
     <button class="btn" id="pnS">Kiểm tra và tạo bài nháp</button><button class="btn alt" id="pnC">Hủy</button>`);
   $('#pnC').onclick=closeOvl;
   $('#pnS').onclick=async()=>{let text=cleanPaste($('#pn').value);const er=m=>{$('#pnErr').innerHTML=`<div class="err">${m}</div>`};
-    if(!text)return er('Thầy dán nội dung Unit vào ô trên.');
+    if(!text)return er('Thầy dán nội dung vào ô trên.');
     if(!/\\chude\s*\{/.test(text))text=`\\chude{${ten.replace(/[{}\\]/g,'')}}\n\n`+text;
     const R=parseTopic(text);if(R.errors.length)return er(R.errors.map(esc).join('<br>'));
     const nq=R.levels.reduce((s,l)=>s+l.qs.length,0);if(!nq)return er('Chưa thấy câu hỏi nào trong nội dung đã dán.');
-    if(TOPICS.some(t=>isAnh(t)&&t.khoi===k&&t.chuong===anhMa(k,n)))return er('Unit này vừa có bài (có thể do máy khác tạo). Thầy đóng hộp này để tải lại.');
+    if(TOPICS.some(t=>isAnh(t)&&t.khoi===k&&t.chuong===ma))return er('Mục này vừa có bài (có thể do máy khác tạo). Thầy đóng hộp này để tải lại.');
     $('#pnS').disabled=true;
-    try{await DB.collection('topics').doc().set({title:R.title||ten,khoi:k,phan:'anh',chuong:anhMa(k,n),text,thutu:n*10,nguon:'Dán Unit Tiếng Anh (giáo viên)'});
-      closeOvl();sfx.ok();toast(`Đã tạo Unit ${n} (nháp): ${nq} câu.`);anhTrang()}
+    try{await DB.collection('topics').doc().set({title:R.title||ten,khoi:k,phan:'anh',chuong:ma,text,thutu:(de?1000:0)+n*10,nguon:'Dán '+(de?'đề':'Unit')+' Tiếng Anh (giáo viên)'});
+      closeOvl();sfx.ok();toast(`Đã tạo ${de?'đề':'Unit'} ${n} (nháp): ${nq} câu.`);ve()}
     catch(e){$('#pnS').disabled=false;er(esc(e&&e.message||'Lỗi kết nối'))}}}
 
 // Nhiệm vụ ngày môn Tiếng Anh (thầy chốt 13/12/2026): bộ riêng trong P.dq.a; client/app.js qev chuyển sự kiện của bài Tiếng Anh sang đây
@@ -88,3 +88,38 @@ window.QUESTS_A=[{id:'abai',n:'Qua 1 bài Tiếng Anh',t:1},{id:'abai2',n:'Qua 2
 window.QA_MAP={man:['abai','abai2'],sao3:['asao'],dung10:['adung'],chuoi5:['achuoi']};
 function dqA(){const q=dq();if(!q.a){const pool=QUESTS_A.map(x=>x.id),ids=[];let h=13;for(const ch of q.d+ACC.id)h=(h*31+ch.charCodeAt(0))>>>0;while(ids.length<3){ids.push(pool.splice(h%pool.length,1)[0]);h=(Math.floor(h/7)+101)>>>0}q.a={ids,p:{},c:{},chest:false};save()}return q.a}
 window.dqA=dqA;
+// Đề ôn tập Tiếng Anh tính vào nhiệm vụ ngày Tiếng Anh (bộ riêng), không tính vào nhiệm vụ "Làm xong 1 đề ôn tập" của Toán
+window.QA_MAP.de=[];
+
+/* ---------- Đề ôn tập Tiếng Anh (thầy giao 13/12/2026): mục trong Luyện tập Tiếng Anh, nạp đề dần ----------
+   Mỗi đề là một chủ đề phan='anh', chuong='a<khối>-de<số>' (vd a9-de1), grade=khối, câu trong \man{1}{Đề} như đề ôn tập Toán.
+   File .tex nạp bằng script phải có đủ dòng %%% phan: anh và %%% chuong: a9-de1 (thiếu thì thành đề Toán). Thầy cũng dán được trong app (+ Dán đề).
+   Làm đề dùng chung luồng đề Toán (startDe, chấm %, sao, câu sai vào Sửa câu sai Tiếng Anh). Học sinh chỉ thấy đề đã duyệt. */
+const anhDeSo=t=>{const m=/^a\d+-de(\d+)$/.exec(t&&t.chuong||'');return m?+m[1]:0};
+const anhDeDs=k=>TOPICS.filter(t=>isAnh(t)&&t.khoi===String(k)&&anhDeSo(t)&&visible(t)&&(GV()||hasQ(t))).sort((a,b)=>anhDeSo(a)-anhDeSo(b));
+function anhDe(){const k=String(window.ANH_K||ACC.khoi);window.MON_ANH=1;let s=$('#anhde');
+  if(!s){s=document.createElement('section');s.className='scr';s.id='anhde';
+    s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv anhu-body" id="anhdeBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
+  const D=anhDeDs(k),lab=t=>deNhan(t,D,'Đề ');
+  $('#anhdeBody').innerHTML=`<div class="phead" style="--c:${ANH_C.c};--d:${ANH_C.d}"><b>Đề ôn tập</b><span>Tiếng Anh ${k} · làm xong biết điểm ngay.</span></div>`+
+    (D.length?`<div class="dluoi">${D.map((t,i)=>deTile(t,lab(t),i)).join('')}</div>`:`<div class="tbox dnone">${DBSTATE==='ok'?'Thầy đang soạn đề, sắp có nhé!':'Đang tải…'}</div>`)+
+    (GV()?`<button class="btn alt" id="aDeNew" style="margin-top:14px">+ Dán đề mới</button>`:'');
+  show('anhde');
+  $$('#anhdeBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=D.find(x=>x.id===b.dataset.de);if(!t)return;
+    const n=t.levels.reduce((a,l)=>a+l.qs.length,0),sc=P.score[key(t,0)];let qs=null;try{qs=deQs(t)}catch(e){}
+    overlay(`<h2>${lab(t)} · ${esc(t.title)}</h2><p>${n} câu · không có gợi ý, không giới hạn tim. Làm xong mới xem điểm.${sc!=null?` Lần trước: <b>${sc}%</b>.`:''}</p><button class="btn" id="dGo" ${n?'':'disabled'}>Bắt đầu làm đề</button>${GV()?'<button class="btn alt" id="dSet">Cài đặt đề</button>':''}<button class="btn alt" id="dNo">Để sau</button>`);
+    $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};if(qs&&n)choNut($('#dGo'),qs.map(({raw,...q})=>q));
+    $('#dNo').onclick=closeOvl;$('#dSet')&&($('#dSet').onclick=()=>{closeOvl();tOpts(t)})});
+  $('#aDeNew')&&($('#aDeNew').onclick=()=>{sfx.tap();const so=TOPICS.filter(t=>isAnh(t)&&t.khoi===k).reduce((m,t)=>Math.max(m,anhDeSo(t)),0)+1;anhDan(k,so,1)})}
+
+/* ---------- Thi đấu Tiếng Anh (thầy giao 13/12/2026): tách khỏi Thi đấu Toán, chưa có nội dung nên hiện "Sắp có" ----------
+   Thanh dưới ở môn Tiếng Anh: nút Thi đấu mở trang này (client/trang-chu.js gnavDi), không vào Thi đấu, Thử thách của Toán. */
+const ANH_TD_ICO='<svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 4l9.5 9.5M20 4l-9.5 9.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 14.5l3 3M17.5 14.5l-3 3M5 19l2.5-2.5M19 19l-2.5-2.5" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const anhSapCo=(h,p)=>`<div class="anh-sap"><span class="anh-sapi">${ANH_TD_ICO}</span><b>${h}</b><p>${p}</p></div>`;
+function anhThiDau(){window.MON_ANH=1;let s=$('#anhtd');
+  if(!s){s=document.createElement('section');s.className='scr';s.id='anhtd';
+    s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv anhu-body" id="anhtdBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
+  $('#anhtdBody').innerHTML=`<h2 class="tc-h">Thi đấu</h2>${anhSapCo('Thi đấu Tiếng Anh sắp có','Thầy đang chuẩn bị câu hỏi. Em học các Unit trước để sẵn sàng nhé!')}<button class="btn" id="anhTdHoc">Học tiếp</button>`;
+  show('anhtd');$('#anhTdHoc').onclick=()=>{sfx.tap();anhTrang()}}
+// Xếp hạng ở môn Tiếng Anh: Chăm chỉ tính chung với Toán (client/trang-chu.js xepHang), bảng Thi đấu và Thử thách riêng của Tiếng Anh (chưa có)
+function anhXh(t){$('#xhBody').innerHTML=anhSapCo(t==='atd'?'Bảng Thi đấu Tiếng Anh sắp có':'Bảng Thử thách Tiếng Anh sắp có','Bảng này riêng cho Tiếng Anh, không chung với Toán. Khi có Thi đấu Tiếng Anh, tên các em sẽ hiện ở đây.');xhTab(t);show('xhang')}

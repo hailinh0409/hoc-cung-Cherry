@@ -42,7 +42,7 @@ export async function POST(req) {
     const chuong = special ? SPECIAL_TOPIC : phan === 'on-tap' ? null : (String(b.chuong || '').trim() || null);
     if (phan === 'thi-dau' && !new RegExp(`^k${grade}-c\\d+$`).test(chuong || '')) return fail('Kho Thi đấu cần chọn chương');
     if (phan === 'bai-mau' && !new RegExp(`^k${grade}-c\\d+$`).test(chuong || '')) return fail('Bài mẫu cần chọn chương');
-    if (phan === 'anh' && !new RegExp(`^a${grade}-u\\d+$`).test(chuong || '')) return fail('Unit Tiếng Anh cần mã dạng a<khối>-u<số>');
+    if (phan === 'anh' && !new RegExp(`^a${grade}-(u|de)\\d+$`).test(chuong || '')) return fail('Tiếng Anh cần mã dạng a<khối>-u<số> (Unit) hoặc a<khối>-de<số> (đề ôn tập)');
     const code = phan === 'anh' ? 'anh-' + chuong.replace(/^a\d+-/, '') + '-' : chuong && /^k\d+-[a-z0-9-]+$/.test(chuong) ? chuong.replace(/^k\d+-/, '') + '-' + (phan === 'bai-mau' ? 'mau-' : '') : '';
     const sl = slugify(title), base = `lop${grade}-${code}${phan === 'on-tap' && !/^de-/.test(sl) ? 'de-' : ''}${sl}`.slice(0, 80);
     // Không dùng LIKE: D1 trên Cloudflare giới hạn mẫu LIKE 50 byte, tên dài thì truy vấn lỗi và slug bị trùng (10/12/2026).

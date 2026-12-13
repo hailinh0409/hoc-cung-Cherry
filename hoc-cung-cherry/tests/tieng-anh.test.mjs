@@ -27,5 +27,17 @@ test('máy chủ: Unit Tiếng Anh không vào Thi đấu, API nhận phần "an
   assert.match(readFileSync(new URL('../lib/rut-de.js', import.meta.url), 'utf8'), /t\.phan === 'anh'\) continue/);
   const api = readFileSync(new URL('../app/api/admin/topic/route.js', import.meta.url), 'utf8');
   assert.match(api, /'chuyen-de', 'anh'\]/);
-  assert.match(api, /\^a\$\{grade\}-u/);
+  assert.match(api, /\^a\$\{grade\}-\(u\|de\)/); // Unit a9-u1 hoặc đề ôn tập a9-de1 (13/12/2026)
+});
+
+// 13/12/2026: môn Tiếng Anh có Đề ôn tập riêng trong Luyện tập; Thi đấu và bảng Thi đấu/Thử thách tách khỏi Toán, Chăm chỉ chung
+test('Tiếng Anh: đề ôn tập, Thi đấu riêng, Xếp hạng tách bảng Thi đấu/Thử thách', () => {
+  const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8');
+  const anh = R('anh.js'), tc = R('trang-chu.js'), lt = R('luyen-tap.js'), app = R('app.js');
+  assert.match(anh, /\^a\\d\+-de\(\\d\+\)\$/); // mã đề a<khối>-de<số>
+  assert.match(anh, /window\.QA_MAP\.de=\[\]/); // làm đề Anh không tính nhiệm vụ đề Toán
+  assert.match(tc, /if\(k==='rk'\)return window\.MON_ANH\?anhThiDau\(\):ranked\(\)/);
+  assert.match(tc, /data-xt="atd"/);
+  assert.match(lt, /if\(id==='ade'\)return anhDe\(\)/);
+  assert.match(app, /function onTap\(\)\{\n  if\(window\.MON_ANH&&window\.anhDe\)return anhDe\(\)/);
 });

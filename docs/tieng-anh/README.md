@@ -75,6 +75,22 @@ Dạng câu (dùng chung với Toán, cú pháp ở `docs/soan-bai.md` và `docs
 
 Mẫu chạy thử (chưa phải nội dung đã duyệt): [mau-unit.tex](mau-unit.tex). Trong app không nhắc tên sách.
 
+## Đề ôn tập Tiếng Anh (13/12/2026)
+Mục **Đề ôn tập** trong Luyện tập Tiếng Anh. Mỗi đề một chủ đề `phan='anh'`, `grade=<khối>`, `chuong='a<khối>-de<số>'` (vd `a9-de1`), viết như đề ôn tập Toán:
+```latex
+%%% slug: a9-de1
+%%% grade: 9
+%%% phan: anh
+%%% chuong: a9-de1
+\chude{Đề ôn tập 1}
+\man{1}{Đề}
+\begin{ex} ... \end{ex}
+```
+Thiếu dòng `phan`/`chuong` thì script nạp lưu thành đề Toán. Giáo viên cũng dán được trong app (Luyện tập › Đề ôn tập › + Dán đề mới). Đề mới là Nháp; học sinh chỉ thấy đề đã duyệt.
+
+## Thi đấu, Xếp hạng ở môn Tiếng Anh (13/12/2026)
+Thi đấu Tiếng Anh tách khỏi Toán, đang hiện "sắp có". Xếp hạng: Chăm chỉ chung với Toán; Thi đấu, Thử thách là bảng riêng của Tiếng Anh (đang trống).
+
 ## Mã
 - `hoc-cung-cherry/client/anh.js`, `anh.css` (gói vào `public/moi.js`): danh sách 12 Unit mỗi khối (`ANH_U`), chọn khối, Trang chủ Unit, dán Unit.
 - `client/app.js`: `anh()` mở vỏ cho giáo viên; `subjects()` đặt lại `MON_ANH`; `mapItems` bỏ chủ đề `anh` khỏi bản đồ Toán; `PHAN.anh`.
