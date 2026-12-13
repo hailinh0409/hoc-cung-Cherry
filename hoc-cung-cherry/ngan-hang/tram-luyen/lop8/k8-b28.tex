@@ -1,0 +1,926 @@
+% =====================================================================
+% Toán 8 · Chương VII. Phương trình bậc nhất và hàm số bậc nhất · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b28 · phan: dai-so
+% =====================================================================
+\chude{Hàm số bậc nhất và đồ thị của hàm số bậc nhất}
+
+\begin{tram}{Lập bảng giá trị hàm số bậc nhất}
+\muctieu{Nhận biết hàm số bậc nhất, chỉ ra $a$, $b$ trong công thức và tính $y$ ứng với các giá trị của $x$.}
+\yccd{8.A10 · Nhận biết được hàm số bậc nhất và lập được bảng giá trị của hàm số bậc nhất.}
+\kinang{k8-b28:1}
+
+\mannho{Có là hàm số bậc nhất}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi công thức vào nhóm phù hợp.
+\nhom{Hàm số bậc nhất}{$y=2x-1$}
+\nhom{Không phải hàm số bậc nhất}{$y=3$ \sai{Hệ số của $x$ bằng $0$.}}{$y=\frac{1}{x}$ \sai{Biến $x$ nằm ở mẫu.}}
+\loigiai{Hàm số bậc nhất có dạng $y=ax+b$ với $a\ne 0$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Chọn hàm số bậc nhất.
+\choice{\True $y={{a}}x$}{$y={{a}}$ \sai{Đây là hàm số hằng.}}{$y={{a}}x^2$ \sai{Biến có số mũ bằng hai.}}
+\loigiai{Hệ số của $x$ trong $y={{a}}x$ khác $0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,4,6)
+Trong hai công thức $y=x-{{a}}$ và $y={{a}}-x^2$, hàm số bậc nhất là \dien{$y=x-{{a}}$}.
+\thenhieu{$y={{a}}-x^2$}
+\loigiai{Hệ số của $x$ là $1$ và số hạng tự do là $-{{a}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3,5,7)
+Kéo mỗi công thức vào nhóm phù hợp.
+\nhom{Hàm số bậc nhất}{$y=1-{{a}}x$}{$y=-x-{{a}}$}
+\nhom{Không phải hàm số bậc nhất}{$y=\frac{{{a}}}{x}$ \sai{Biến $x$ nằm ở mẫu.}}
+\loigiai{Hai hàm số bậc nhất đều có hệ số của $x$ khác $0$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng nhận xét sai.
+\dong{$y=5x$ là hàm số bậc nhất.}
+\dong{$y=2-x$ là hàm số bậc nhất.}
+\dongsai{$y=x^2+1$ là hàm số bậc nhất.}{Hạng tử chứa biến là $x^2$.}
+\loigiai{Trong $y=x^2+1$, biến có số mũ bằng hai.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Chọn công thức không cho hàm số bậc nhất.
+\choice{\True $y={{a}}x-{{a}}x+1$}{$y=1+{{a}}x$ \sai{Đổi thứ tự hai hạng tử để nhận ra dạng hàm số.}}{$y=-{{a}}x$ \sai{Hệ số của biến khác không, dù số hạng tự do bằng không.}}
+\loigiai{Hai hạng tử chứa $x$ triệt tiêu, chỉ còn $y=1$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Thu gọn rồi kéo mỗi công thức vào nhóm phù hợp.
+\nhom{Hàm số bậc nhất}{$y=4x-2x+3$}
+\nhom{Không phải hàm số bậc nhất}{$y=3(x+1)-3x$ \sai{Khai triển rồi cộng các hạng tử chứa $x$.}}{$y=x(x+2)-2x$ \sai{Sau khi thu gọn vẫn còn hạng tử bình phương.}}
+\loigiai{Ba công thức lần lượt thu gọn thành $y=2x+3$, $y=3$ và $y=x^2$.}
+\end{expl}
+
+\mannho{Chỉ ra a, b}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền $a$, $b$ của hàm số $y={{a}}x+5$.
+\oso{$a$}{{{a}}}
+\oso{$b$}{5}
+\loigiai{Hệ số của $x$ là ${{a}}$, số hạng tự do là $5$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,7,8)
+Với $y={{a}}-3x$, hệ số của $x$ là \dien{$-3$}.
+\thenhieu{$3$}{${{a}}$}
+\loigiai{Hệ số gồm cả dấu trừ đứng trước $3x$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+Điền $a$, $b$ của hàm số $y=-2x-1$.
+\oso{$a$}{-2}
+\oso{$b$}{-1}
+\loigiai{Cả hệ số của $x$ và số hạng tự do đều mang dấu âm.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(8,9)
+Nối mỗi hệ số trong $y={{a}}+6x$ với giá trị tương ứng.
+\pair{$a$}{$6$}
+\pair{$b$}{${{a}}$}
+\loigiai{Viết lại thành $y=6x+{{a}}$.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(7,8)
+Điền $a$, $b$ của hàm số $y=-{{a}}x$.
+\oso{$a$}{{{-a}}}
+\oso{$b$}{0}
+\loigiai{Hệ số của $x$ là $-{{a}}$ và số hạng tự do bằng $0$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng xác định sai hệ số của $y=-x+11$.
+\dong{$b=11$.}
+\dongsai{$a=1$.}{Hạng tử $-x$ có hệ số âm.}
+\loigiai{Viết $-x=(-1)\cdot x$ để thấy hệ số là $-1$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(9,10)
+Điền $a$, $b$ của hàm số $y=-4-{{a}}x$.
+\oso{$a$}{{{-a}}}
+\oso{$b$}{-4}
+\loigiai{Hạng tử chứa $x$ có hệ số $-{{a}}$, còn $-4$ là số hạng tự do.}
+\end{exfbs}
+
+\mannho{Điền bảng giá trị}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(5,6)
+Điền hai ô trong bảng giá trị của $y={{a}}x+2$.
+$\begin{array}{c|ccc}x&-1&0&1\\\hline y&\square&2&\square\end{array}$
+\oso{Tại $x=-1$}{{{2-a}}}
+\oso{Tại $x=1$}{{{a+2}}}
+\loigiai{Tại $x=-1$ được $y={{2-a}}$, tại $x=1$ được $y={{a+2}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(8,9)
+Kéo thẻ vào ô trống của bảng giá trị của $y=x+{{a}}$.
+$\begin{array}{c|ccc}x&0&1&2\\\hline y&{{a}}&{{a+1}}&\square\end{array}$ \dien{${{a+2}}$}
+\thenhieu{${{2*a}}$}
+\loigiai{Tại $x=2$ được $y=2+{{a}}={{a+2}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+Điền hai ô trong bảng giá trị của $y=3x-5$.
+\begin{tikzpicture}
+\node[inner sep=0pt] {$\begin{array}{c|ccc}x&0&1&2\\\hline y&\square&-2&\square\end{array}$};
+\end{tikzpicture}
+\oso{Tại $x=0$}{-5}
+\oso{Tại $x=2$}{1}
+\loigiai{Thay $x=0$ và $x=2$ được $-5$ và $3\cdot 2-5=1$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,6)
+Chọn hàng giá trị của $y=-{{a}}x+3$ theo thứ tự $x=-1;0;1$.
+\choice{\True ${{a+3}};3;{{3-a}}$}{${{3-a}};3;{{a+3}}$ \sai{Kiểm tra dấu của tích khi thay số âm vào $x$.}}{${{a}};0;{{-a}}$ \sai{Mỗi giá trị còn phải cộng với số hạng tự do.}}
+\loigiai{Tại $x=-1$ tích đổi thành số dương, còn tại $x=1$ tích vẫn âm.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(5,6)
+Nối mỗi ô còn thiếu trong bảng của $y=-3x-{{a}}$ với giá trị tương ứng.
+$\begin{array}{c|ccc}x&0&1&2\\\hline y&-{{a}}&\square&\square\end{array}$
+\pair{Tại $x=1$}{${{-3-a}}$}
+\pair{Tại $x=2$}{${{-6-a}}$}
+\loigiai{Thay $x=1$ và $x=2$ cho $y={{-3-a}}$ và $y={{-6-a}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng tính sai một giá trị của $y=2-4x$.
+\dong{Tại $x=-1$, $y=6$.}
+\dong{Tại $x=0$, $y=2$.}
+\dongsai{Tại $x=2$, $y=10$.}{Tích đứng sau dấu trừ.}
+\loigiai{Tại $x=2$ phải tính $2-4\cdot 2=-6$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(3,4)
+Điền hai ô trong bảng giá trị của $y=-{{a}}x-8$.
+$\begin{array}{c|ccc}x&-2&0&2\\\hline y&\square&-8&\square\end{array}$
+\oso{Tại $x=-2$}{{{2*a-8}}}
+\oso{Tại $x=2$}{{{-2*a-8}}}
+\loigiai{Hai tích lần lượt là ${{2*a}}$ và ${{-2*a}}$, rồi đều trừ thêm $8$.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Vẽ đồ thị hàm số bậc nhất}
+\muctieu{Chọn hai điểm để vẽ đồ thị, nhận ra đồ thị đúng và phát hiện cách đặt điểm sai.}
+\yccd{8.A10 · Vẽ được đồ thị của hàm số bậc nhất.}
+\kinang{k8-b28:2}
+
+\mannho{Hai điểm cần lấy}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2,3)
+Điền hai tọa độ còn thiếu của $A(0;y)$ và $B(x;0)$ trên đồ thị $y=x+{{a}}$.
+\oso{Tung độ của $A$}{{{a}}}
+\oso{Hoành độ của $B$}{{{-a}}}
+\loigiai{Cho $x=0$ được $y={{a}}$, cho $y=0$ được $x=-{{a}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4,5)
+Chọn hai điểm để vẽ đồ thị $y=x-{{a}}$.
+\choice{\True $(0;-{{a}})$ và $({{a}};0)$}{$(0;{{a}})$ và $(-{{a}};0)$ \sai{Khi cho hoành độ bằng không, tung độ bằng số hạng tự do mang dấu âm.}}{$(0;-{{a}})$ và $(-{{a}};0)$ \sai{Hoành độ của điểm trên trục hoành phải làm cho tung độ bằng không.}}
+\loigiai{Cho $x=0$ và $y=0$ lần lượt được hai điểm như trên.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Để vẽ đồ thị $y={{a}}x+1$, lấy điểm $(0;1)$ và điểm \dien{$(2;{{2*a+1}})$}.
+\thenhieu{$(2;{{a+1}})$}{$(2;{{2*a}})$}
+\loigiai{Thay $x=2$ được $y={{a}}\cdot 2+1={{2*a+1}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+Điền tung độ của hai điểm có hoành độ $-1$ và $1$ trên đồ thị $y=4x+3$.
+\oso{Tại $x=-1$}{-1}
+\oso{Tại $x=1$}{7}
+\loigiai{Thay lần lượt $x=-1$ và $x=1$ được $y=-1$ và $y=7$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(8,9)
+Nối để lấy hai điểm trên đồ thị $y=x+{{a}}$.
+\pair{Hoành độ $0$}{Tung độ ${{a}}$}
+\pair{Hoành độ $1$}{Tung độ ${{a+1}}$}
+\loigiai{Thay $0$ và $1$ vào $x$ rồi cộng ${{a}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Chọn hai điểm để vẽ đồ thị $y=-2x$.
+\choice{\True $(0;0)$ và $(3;-6)$}{$(0;0)$ và $(3;6)$ \sai{Tích của hệ số âm với hoành độ dương mang dấu âm.}}{$(0;0)$ và $(-6;3)$ \sai{Thay hoành độ vào công thức để kiểm tra thứ tự hai tọa độ.}}
+\loigiai{Khi $x=0$ thì $y=0$, khi $x=3$ thì $y=-2\cdot 3=-6$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(5,6)
+Điền hai tọa độ còn thiếu của $M(-2;y)$ và $N(x;0)$ trên đồ thị $y={{a}}x+{{4*a}}$.
+\oso{Tung độ của $M$}{{{2*a}}}
+\oso{Hoành độ của $N$}{-4}
+\loigiai{Tại $x=-2$ được $y={{2*a}}$. Đặt ${{a}}\cdot (x+4)=0$ được $x=-4$.}
+\end{exfbs}
+
+\mannho{Chọn đồ thị đúng}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(-2,2)
+Đường thẳng nào là đồ thị của $y={{b}}+2x$?
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-0.500,-3.000) -- (3.000,4.000) node[above] {$d_{1}$};
+\draw[orange!70!black,thick] (-2.500,-3.000) -- (1.000,4.000) node[above] {$d_{2}$};
+\end{tikzpicture}
+\choice{\True $d_{{{(b+6)/4}}}$}{$d_{{{(6-b)/4}}}$ \sai{So sánh điểm cắt trục tung với số hạng tự do.}}
+\loigiai{Tại $x=0$, tung độ bằng ${{b}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ b = chon(1,-2)
+Đồ thị của $y={{b}}-x$ là đường thẳng \dien{$d_{{{((4-b)/3)+2}}}$}.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-3.000,4.000) node[above] {$d_{3}$} -- (3.120,-2.120);
+\draw[orange!70!black,thick] (-3.120,1.120) node[above right,xshift=2pt,yshift=2pt] {$d_{4}$} -- (1.000,-3.000);
+\end{tikzpicture}
+\thenhieu{$d_{{{((5+b)/3)+2}}}$}
+\loigiai{Đường thẳng cần chọn cắt trục tung tại $(0;{{b}})$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(1,2)
+Đồ thị của hàm số bậc nhất đi qua $(0;2)$ và $(1;{{2*a-1}})$ là đường thẳng nào?
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-2.000,4.000) node[above] {$d_{5}$} -- (3.120,-1.120);
+\draw[orange!70!black,thick] (-3.120,-1.120) -- (2.000,4.000) node[above] {$d_{6}$};
+\end{tikzpicture}
+\choice{\True $d_{{{(a)+4}}}$}{$d_{{{(3-a)+4}}}$ \sai{Hai đường cùng qua $(0;2)$. Hãy xem tung độ tại hoành độ bằng một.}}
+\loigiai{Tại $x=1$, đường thẳng cần chọn đi qua điểm có tung độ bằng ${{2*a-1}}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(0,2)
+Đường thẳng nào là đồ thị của hàm số có hệ số $a=-2$ và số hạng tự do $b={{b}}$?
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-2.000,4.000) node[above] {$d_{7}$} -- (1.500,-3.000);
+\draw[orange!70!black,thick] (-1.000,4.000) node[above] {$d_{8}$} -- (2.500,-3.000);
+\end{tikzpicture}
+\choice{\True $d_{{{(1+b/2)+6}}}$}{$d_{{{(2-b/2)+6}}}$ \sai{Kiểm tra xem khi hoành độ bằng không, tung độ có khớp với số hạng tự do không.}}
+\loigiai{Tại $x=0$, đồ thị đi qua $(0;{{b}})$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Đồ thị của $y=x-3$ là đường thẳng \dien{$d_{9}$}.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (0.000,-3.000) -- (3.120,0.120) node[above right,xshift=2pt,yshift=3pt] {$d_{9}$};
+\draw[orange!70!black,thick] (-3.120,-0.120) -- (1.000,4.000) node[above] {$d_{10}$};
+\end{tikzpicture}
+\thenhieu{$d_{10}$}
+\loigiai{Đường thẳng qua $(0;-3)$ là $d_{9}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Đường thẳng nào là đồ thị của $y=2x-1$?
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-2.500,4.000) node[above] {$d_{11}$} -- (1.000,-3.000);
+\draw[orange!70!black,thick] (-1.000,-3.000) -- (2.500,4.000) node[above] {$d_{12}$};
+\end{tikzpicture}
+\choice{\True $d_{12}$}{$d_{11}$ \sai{Tại hoành độ dương, hãy tính lại tích của hệ số với hoành độ.}}
+\loigiai{Khi $x=1$, $y=1$. Đường thẳng qua $(1;1)$ là $d_{12}$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Đường thẳng nào là đồ thị của $y=-x$?
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-3) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-3.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-3.49) {$\t$};}
+\foreach \t in {-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-3.120,3.120) node[above right,xshift=2pt,yshift=2pt] {$d_{13}$} -- (3.000,-3.000);
+\draw[orange!70!black,thick] (-3.000,-3.000) -- (3.120,3.120) node[above right,xshift=2pt,yshift=3pt] {$d_{14}$};
+\end{tikzpicture}
+\choice{\True $d_{13}$}{$d_{14}$ \sai{Hai đường đều đi qua gốc tọa độ. Kiểm tra tung độ tại $x=1$.}}
+\loigiai{Khi $x=1$, $y=-1$. Đường thẳng qua $(1;-1)$ là $d_{13}$.}
+\end{ex}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ u = chon(1,-1)
+Chạm vào dòng đặt sai điểm khi vẽ đồ thị $y=x+2$ trên hình.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-3.120,-1.120) -- (2.000,4.000);
+\end{tikzpicture}
+\dong{Đặt một điểm của đồ thị tại $({{u}};{{1*u+2}})$.}
+\dongsai{Đặt điểm cắt trục hoành tại $(2;0)$.}{Hoành độ phải làm cho tung độ bằng không.}
+\loigiai{Điểm trên trục hoành là $(-2;0)$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ u = chon(1,2)
+Chạm vào dòng đặt sai điểm khi vẽ đồ thị $y=-x+3$ trên hình.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-1.000,4.000) -- (3.120,-0.120);
+\end{tikzpicture}
+\dong{Đặt một điểm của đồ thị tại $({{u}};{{-1*u+3}})$.}
+\dongsai{Đặt điểm cắt trục tung tại $(3;0)$.}{Điểm trên trục tung có hoành độ bằng không.}
+\loigiai{Điểm trên trục tung là $(0;3)$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ u = chon(-1,2)
+Chạm vào dòng đặt sai điểm khi vẽ đồ thị $y=2x-2$ trên hình.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-1.000,-4.000) -- (3.000,4.000);
+\end{tikzpicture}
+\dong{Đặt một điểm của đồ thị tại $({{u}};{{2*u-2}})$.}
+\dongsai{Đặt điểm cắt trục hoành tại $(-1;0)$.}{Thử thay hoành độ này vào công thức.}
+\loigiai{Điểm trên trục hoành là $(1;0)$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ u = chon(-2,1)
+Chạm vào dòng đặt sai điểm khi vẽ đồ thị $y=-2x-2$ trên hình.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-3.000,4.000) -- (1.000,-4.000);
+\end{tikzpicture}
+\dong{Đặt một điểm của đồ thị tại $({{u}};{{-2*u-2}})$.}
+\dongsai{Đặt điểm cắt trục tung tại $(0;2)$.}{Tung độ phải giữ dấu của số hạng tự do.}
+\loigiai{Điểm trên trục tung là $(0;-2)$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Chọn dòng đặt sai điểm khi vẽ đồ thị $y=x-3$ trên hình.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-1.000,-4.000) -- (3.120,0.120);
+\end{tikzpicture}
+\choice{\True Đặt điểm cắt trục hoành tại $(-3;0)$.}{Đặt điểm cắt trục tung tại $(0;-3)$. \sai{Điểm này nằm trên trục tung và có tung độ khớp với số hạng tự do.}}
+\loigiai{Điểm trên trục hoành là $(3;0)$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+An đặt điểm $(2;2)$ để vẽ đồ thị $y=-x$. Sửa dòng sai bằng cách kéo thẻ điền tọa độ đúng tại $x=2$. \dien{$(2;-2)$}.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-3.120,3.120) -- (3.120,-3.120);
+\end{tikzpicture}
+\thenhieu{$(-2;2)$}{$(2;0)$}
+\loigiai{Tại $x=2$, tung độ là $-2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng đặt sai điểm khi vẽ đồ thị $y=2x+2$ trên hình.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-3,-4) grid (3,4);
+\draw[->] (-3.4,0) -- (3.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-3,-2,-1,0,1,2,3} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-3.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-3.000,-4.000) -- (1.000,4.000);
+\end{tikzpicture}
+\dong{Đặt điểm cắt trục hoành tại $(-1;0)$.}
+\dongsai{Đặt một điểm của đồ thị tại $(1;0)$.}{Tung độ của điểm có hoành độ bằng một phải dương.}
+\loigiai{Tại $x=1$, đồ thị có tung độ $4$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tìm giao điểm với các trục}
+\muctieu{Cho $x=0$ để tìm giao điểm với trục tung, cho $y=0$ để tìm giao điểm với trục hoành.}
+\yccd{8.A10 · Xác định được các giao điểm của đồ thị hàm số bậc nhất với các trục tọa độ.}
+\kinang{k8-b28:3}
+
+\mannho{Cho x bằng 0}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(2,3)
+Tìm tung độ giao điểm của đồ thị $y=4x+{{b}}$ với trục tung.
+\shortans{{{b}}}
+\saithuong{0}{Hoành độ bằng không. Hãy thay vào công thức để tìm tung độ.}
+\loigiai{Thay $x=0$ được $y={{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(4,5)
+Đồ thị $y=2x-{{b}}$ cắt trục tung tại điểm \dien{$(0;-{{b}})$}.
+\thenhieu{$(-{{b}};0)$}{$(0;{{b}})$}
+\loigiai{Tại $x=0$ thì $y=-{{b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Tìm tung độ giao điểm của đồ thị $y=6-x$ với trục tung.
+\shortans{6}
+\saithuong{-1}{Hãy tính giá trị của hàm số tại hoành độ bằng không.}
+\loigiai{Thay $x=0$ được $y=6$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(7,8)
+Chọn giao điểm của đồ thị $y={{b}}-3x$ với trục tung.
+\choice{\True $(0;{{b}})$}{$({{b}};0)$ \sai{Điểm trên trục tung có hoành độ bằng không.}}{$(0;-3)$ \sai{Thay hoành độ bằng không rồi tính tung độ.}}
+\loigiai{Cho $x=0$ thì $y={{b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(2,3)
+Tìm tung độ giao điểm của đồ thị $y=-{{b}}-2x$ với trục tung.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Giữ dấu của số hạng tự do.}
+\loigiai{Thay $x=0$ được $y=-{{b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai khi tìm giao điểm của $y=5x-7$ với trục tung.
+\dong{Cho $x=0$.}
+\dong{$y=-7$ khi $x=0$.}
+\dongsai{Giao điểm là $(-7;0)$.}{Khi viết tọa độ, ghi hoành độ trước tung độ.}
+\loigiai{Giao điểm có tọa độ $(0;-7)$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tìm tung độ giao điểm của đồ thị $y=-8x$ với trục tung.
+\shortans{0}
+\saithuong{-8}{Hệ số của $x$ phải nhân với hoành độ của giao điểm.}
+\loigiai{Đồ thị đi qua gốc tọa độ vì khi $x=0$ thì $y=0$.}
+\end{exfb}
+
+\mannho{Cho y bằng 0}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Tìm hoành độ giao điểm của đồ thị $y=x-{{a}}$ với trục hoành.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Cho tung độ bằng không rồi chuyển vế và đổi dấu.}
+\loigiai{Từ $x-{{a}}=0$ được $x={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4,5)
+Đồ thị $y=x+{{a}}$ cắt trục hoành tại điểm \dien{$(-{{a}};0)$}.
+\thenhieu{$({{a}};0)$}{$(0;-{{a}})$}
+\loigiai{Cho $y=0$ rồi giải $x+{{a}}=0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tìm hoành độ giao điểm của đồ thị $y=4x-2$ với trục hoành.
+\shortans{0,5}
+\saithuong{2}{Sau khi chuyển vế, chia cho hệ số của biến.}
+\loigiai{Từ $4x=2$ được $x=0{,}5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7)
+Tìm hoành độ giao điểm của đồ thị $y=2x-{{2*a}}$ với trục hoành.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Sau khi chuyển vế, chia cho hệ số của biến.}
+\loigiai{Cho $y=0$ được $2x={{2*a}}$, suy ra $x={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Chọn giao điểm của đồ thị $y=12-3x$ với trục hoành.
+\choice{\True $(4;0)$}{$(-4;0)$ \sai{Chuyển hạng tử chứa biến sang vế kia thì đổi dấu.}}{$(0;12)$ \sai{Điểm trên trục hoành có tung độ bằng không.}}
+\loigiai{Cho $y=0$ được $3x=12$, suy ra $x=4$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6,7)
+Chạm vào dòng sai khi tìm giao điểm của $y=3x+{{3*a}}$ với trục hoành.
+\dong{Cho $y=0$.}
+\dong{Từ $3x+{{3*a}}=0$ được $3x=-{{3*a}}$.}
+\dongsai{Giao điểm là $(0;-{{a}})$.}{Tung độ của giao điểm với trục hoành phải bằng không.}
+\loigiai{Giải được $x=-{{a}}$ nên giao điểm là $(-{{a}};0)$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,5)
+Tìm hoành độ giao điểm của đồ thị $y=6x+{{3*a}}$ với trục hoành.
+\shortans{{{-a/2}}}
+\saithuong{{{a/2}}}{Chuyển số hạng tự do sang vế kia thì đổi dấu.}
+\loigiai{Từ $6x=-{{3*a}}$ được $x={{-a/2}}$.}
+\end{exfb}
+
+\mannho{Diện tích tam giác tạo với hai trục}
+
+\begin{exfb}
+\muc{3}
+Tính diện tích tam giác tạo bởi đồ thị $y=-x+4$ và hai trục tọa độ.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-1,-1) grid (5,5);
+\draw[->] (-1.4,0) -- (5.45,0) node[right] {$x$};
+\draw[->] (0,-1.4) -- (0,5.42) node[above] {$y$};
+\foreach \t in {-1,0,1,2,3,4,5} {\node[below,inner sep=1pt] at (\t,-1.49) {$\t$};}
+\foreach \t in {-1,0,1,2,3,4,5} {\node[left,inner sep=1pt] at (-1.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-1.000,5.000) -- (5.000,-1.000);
+\end{tikzpicture}
+\shortans{8}
+\saithuong{16}{Diện tích tam giác vuông bằng nửa tích hai cạnh góc vuông.}
+\loigiai{Hai cạnh góc vuông đều dài $4$, nên diện tích là $\frac{4\cdot4}{2}=8$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+Điền diện tích tam giác tạo bởi đồ thị $y=-2x+6$ và hai trục tọa độ. \dien{$9$}.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-1,-1) grid (4,7);
+\draw[->] (-1.4,0) -- (4.45,0) node[right] {$x$};
+\draw[->] (0,-1.4) -- (0,7.42) node[above] {$y$};
+\foreach \t in {-1,0,1,2,3,4} {\node[below,inner sep=1pt] at (\t,-1.49) {$\t$};}
+\foreach \t in {-1,0,1,2,3,4,5,6,7} {\node[left,inner sep=1pt] at (-1.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-0.500,7.000) -- (3.500,-1.000);
+\end{tikzpicture}
+\thenhieu{$18$}{$27$}
+\loigiai{Hai cạnh góc vuông dài $3$ và $6$, nên diện tích là $\frac{3\cdot6}{2}=9$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+Tính diện tích tam giác tạo bởi đồ thị $y=x-3$ và hai trục tọa độ.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-1,-4) grid (4,1);
+\draw[->] (-1.4,0) -- (4.45,0) node[right] {$x$};
+\draw[->] (0,-4.4) -- (0,1.42) node[above] {$y$};
+\foreach \t in {-1,0,1,2,3,4} {\node[below,inner sep=1pt] at (\t,-4.49) {$\t$};}
+\foreach \t in {-4,-3,-2,-1,0,1} {\node[left,inner sep=1pt] at (-1.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-1.000,-4.000) -- (4.000,1.000);
+\end{tikzpicture}
+\shortans{4,5}
+\saithuong{-4,5}{Độ dài cạnh là số dương, dù tung độ giao điểm âm.}
+\loigiai{Hai cạnh góc vuông đều dài $3$, nên diện tích là $\frac{3\cdot3}{2}=4{,}5$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn bằng hàm số bậc nhất}
+\muctieu{Lập công thức tiền taxi, cước điện thoại và dùng công thức để tính số tiền hoặc tìm đại lượng chưa biết.}
+\yccd{8.A11 · Giải quyết được một số vấn đề thực tiễn gắn với hàm số bậc nhất.}
+\kinang{k8-b28:4}
+
+\mannho{Lập công thức}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(10,11,12)
+Taxi tính phí mở cửa ${{a}}$ nghìn đồng và $13$ nghìn đồng mỗi kilômét. Chọn công thức tính tiền $y$ (nghìn đồng) theo quãng đường $x$ (kilômét).
+\choice{\True $y=13x+{{a}}$}{$y={{a}}x+13$ \sai{Phí mở cửa là khoản cố định.}}{$y=13x$ \sai{Cần cộng cả khoản phí mở cửa.}}
+\loigiai{Tiền theo quãng đường là $13x$ nghìn đồng, cộng thêm phí mở cửa.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(20,25,30)
+Gói điện thoại có phí tháng ${{a}}$ nghìn đồng và cước gọi $2$ nghìn đồng mỗi phút. Nối từng khoản với biểu thức tính tiền (nghìn đồng) khi gọi $x$ phút.
+\pair{Phí tháng}{${{a}}$}
+\pair{Tiền gọi}{$2x$}
+\pair{Tổng tiền}{$2x+{{a}}$}
+\loigiai{Khoản theo số phút là $2x$, sau đó cộng phí tháng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8,9)
+Một cửa hàng thu ${{a}}$ nghìn đồng phí giao hàng và $5$ nghìn đồng cho mỗi quyển vở. Mua $x$ quyển, tổng tiền tính bằng nghìn đồng là \dien{$5x+{{a}}$}.
+\thenhieu{$(5+{{a}})x$}{$5+{{a}}x$}
+\loigiai{Chỉ tiền vở thay đổi theo số quyển.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Dựa vào bảng giá, chọn công thức tính tiền thuê xe $y$ (nghìn đồng) trong $x$ giờ.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{l|r}
+Khoản thu & Nghìn đồng\\ \hline
+Phí thuê cố định & 15\\
+Phí mỗi giờ & 10
+\end{tabular}};
+\end{tikzpicture}
+\choice{\True $y=10x+15$}{$y=15x+10$ \sai{Phí tính theo giờ là khoản phải nhân với số giờ.}}{$y=25x$ \sai{Phí cố định chỉ tính một lần.}}
+\loigiai{Phí theo giờ là $10x$ nghìn đồng rồi cộng $15$ nghìn đồng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5,6)
+Xe chở hàng thu ${{a}}$ nghìn đồng mỗi kilômét và $18$ nghìn đồng phí lấy hàng. Nối mỗi khoản với biểu thức tính tiền (nghìn đồng) cho $x$ kilômét.
+\pair{Tiền theo quãng đường}{${{a}}x$}
+\pair{Tổng tiền}{${{a}}x+18$}
+\loigiai{Nhân đơn giá với số kilômét rồi cộng phí lấy hàng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng viết sai công thức khi in $x$ tờ, biết mỗi tờ giá $500$ đồng và phí xử lí tệp là $4\,000$ đồng.
+\dong{Tiền in các tờ là $500x$ đồng.}
+\dong{Phí xử lí tệp là $4\,000$ đồng.}
+\dongsai{Tổng tiền là $(500+4\,000)x$ đồng.}{Phí xử lí tệp chỉ tính một lần.}
+\loigiai{Tổng tiền là $500x+4\,000$ đồng.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Bể có $40$ lít nước và chảy ra $3$ lít mỗi phút. Chọn công thức tính số lít nước còn lại sau $x$ phút khi bể chưa cạn.
+\choice{\True $y=40-3x$}{$y=40+3x$ \sai{Nước chảy ra nên lượng trong bể giảm.}}{$y=3x$ \sai{Biểu thức này chỉ tính lượng nước đã chảy ra.}}
+\loigiai{Lấy lượng nước ban đầu trừ lượng nước đã chảy ra.}
+\end{ex}
+
+\mannho{Tính giá trị}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3)
+Tiền taxi đi $x$ kilômét là $10+12x$ nghìn đồng. Đi ${{a}}$ kilômét hết bao nhiêu nghìn đồng?
+\shortans{{{10+12*a}}}
+\saithuong{{{12*a}}}{Cộng cả phí mở cửa.}
+\loigiai{Thay $x={{a}}$ được $10+12\cdot {{a}}={{10+12*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4)
+Tổng cước điện thoại khi gọi $x$ phút là $20+2x$ nghìn đồng. Gọi ${{a}}$ phút hết \dien{${{20+2*a}}$} nghìn đồng.
+\thenhieu{${{2*a}}$}{${{20+a}}$}
+\loigiai{Cộng $20$ nghìn đồng vào tiền gọi $2\cdot {{a}}$ nghìn đồng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tổng tiền thuê xe trong $x$ giờ là $15+10x$ nghìn đồng. Thuê $4$ giờ hết bao nhiêu nghìn đồng?
+\shortans{55}
+\saithuong{40}{Còn có khoản phí thuê cố định.}
+\loigiai{Thay $x=4$ được $15+10\cdot 4=55$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5)
+Bể có $52$ lít nước và chảy ra $4$ lít mỗi phút. Sau ${{a}}$ phút bể còn bao nhiêu lít nước?
+\choice{\True ${{52-4*a}}$}{${{4*a}}$ \sai{Đây là số lít nước đã chảy ra.}}{${{52+4*a}}$ \sai{Lượng nước trong bể giảm theo thời gian.}}
+\loigiai{Lấy $52$ trừ $4\cdot {{a}}$ được ${{52-4*a}}$ lít.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2,3)
+Tiền mua $x$ quyển vở có giao hàng là $8+7x$ nghìn đồng. Nối mỗi số quyển với tổng tiền.
+\pair{Mua ${{a}}$ quyển}{${{8+7*a}}$ nghìn đồng}
+\pair{Mua ${{a+3}}$ quyển}{${{8+7*(a+3)}}$ nghìn đồng}
+\loigiai{Nhân số quyển với $7$ rồi cộng $8$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Bình có $24$ lít nước, mỗi phút chảy ra $2$ lít. Chạm vào dòng tính sai khi tìm lượng nước còn lại sau $3$ phút.
+\dong{Nước đã chảy ra là $6$ lít.}
+\dongsai{Nước còn lại là $30$ lít.}{Cần lấy lượng nước ban đầu trừ lượng nước đã chảy ra.}
+\loigiai{Lượng nước còn lại là $24-6=18$ lít.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4,5)
+Giá thuê sân trong $x$ giờ là $20+15x$ nghìn đồng. Thuê ${{a}}$ giờ hết bao nhiêu nghìn đồng?
+\shortans{{{20+15*a}}}
+\saithuong{{{15*a}}}{Cộng khoản cố định sau khi tính tiền theo giờ.}
+\loigiai{Thay $x={{a}}$ được $20+15\cdot {{a}}={{20+15*a}}$.}
+\end{exfb}
+
+\mannho{Tìm x}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Tiền taxi đi $x$ kilômét là $10+12x$ nghìn đồng. Trả ${{10+12*a}}$ nghìn đồng thì đã đi bao nhiêu kilômét?
+\shortans{{{a}}}
+\saithuong{{{12*a}}}{Tiền theo quãng đường cần chia cho giá mỗi kilômét.}
+\loigiai{Trừ $10$ nghìn đồng rồi chia cho $12$ được ${{a}}$ kilômét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(4,5)
+Cước điện thoại khi gọi $x$ phút là $20+2x$ nghìn đồng. Tổng cước ${{20+2*a}}$ nghìn đồng ứng với \dien{${{a}}$} phút gọi.
+\thenhieu{${{2*a}}$}{${{10+a}}$}
+\loigiai{Trừ phí tháng $20$ nghìn đồng rồi chia cho cước mỗi phút.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,7)
+Bể còn ${{30-3*a}}$ lít nước sau $x$ phút, tính theo $y=30-3x$ (lít). Tìm số phút nước đã chảy.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Lượng nước đã chảy cần chia cho số lít chảy mỗi phút.}
+\loigiai{Bể đã mất ${{3*a}}$ lít, chia cho $3$ được ${{a}}$ phút.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b28:1}
+%@ a = chon(2,3)
+Trong công thức $y={{a}}-5x$, số hạng tự do là \dien{${{a}}$}.
+\thenhieu{$-5$}{$5$}
+\loigiai{Số hạng tự do là hạng tử không chứa $x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b28:4}
+%@ a = chon(2,3)
+Giao một đơn hàng đi $x$ kilômét hết $9+5x$ nghìn đồng. Đi ${{a}}$ kilômét hết bao nhiêu nghìn đồng?
+\shortans{{{9+5*a}}}
+\saithuong{{{5*a}}}{Cộng cả phí giao cố định.}
+\loigiai{Thay $x={{a}}$ được $9+5\cdot {{a}}={{9+5*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b28:2}
+%@ a = chon(3,4)
+Chọn điểm thứ hai để vẽ đồ thị $y=x-{{a}}$ cùng với điểm $(0;-{{a}})$.
+\choice{\True $(1;{{1-a}})$}{$(1;{{a-1}})$ \sai{Thay hoành độ vào công thức và giữ thứ tự phép trừ.}}{$({{1-a}};1)$ \sai{Kiểm tra thứ tự hoành độ và tung độ của điểm.}}
+\loigiai{Tại $x=1$, tung độ bằng ${{1-a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b28:3}
+%@ a = chon(7,8)
+Tìm hoành độ giao điểm của đồ thị $y=-4x+{{4*a}}$ với trục hoành.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Đưa hạng tử chứa biến sang vế còn lại rồi chia.}
+\loigiai{Cho $y=0$ được $4x={{4*a}}$, suy ra $x={{a}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+\kn{k8-b28:1}
+%@ a = chon(9,10)
+Điền $a$, $b$ của hàm số $y=-4+{{a}}x$.
+\oso{$a$}{{{a}}}
+\oso{$b$}{-4}
+\loigiai{Hệ số của $x$ là ${{a}}$, số hạng tự do là $-4$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+\kn{k8-b28:3}
+Điền diện tích tam giác tạo bởi đồ thị $y=2x+2$ và hai trục tọa độ. \dien{$1$}.
+\begin{tikzpicture}[x=.65cm,y=.65cm]
+\draw[step=1,gray!30,very thin] (-2,-2) grid (2,4);
+\draw[->] (-2.4,0) -- (2.45,0) node[right] {$x$};
+\draw[->] (0,-2.4) -- (0,4.42) node[above] {$y$};
+\foreach \t in {-2,-1,0,1,2} {\node[below,inner sep=1pt] at (\t,-2.49) {$\t$};}
+\foreach \t in {-2,-1,0,1,2,3,4} {\node[left,inner sep=1pt] at (-2.56,\t) {$\t$};}
+\draw[blue!70!black,thick] (-2.000,-2.000) -- (1.000,4.000);
+\end{tikzpicture}
+\thenhieu{$2$}{$4$}
+\loigiai{Các cạnh góc vuông dài $1$ và $2$, nên diện tích là $\frac{1\cdot 2}{2}=1$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b28:4}
+%@ a = chon(4,5)
+Tiền thuê xe đạp trong $x$ giờ là $12+8x$ nghìn đồng. Trả ${{12+8*a}}$ nghìn đồng thì đã thuê mấy giờ?
+\shortans{{{a}}}
+\saithuong{{{8*a}}}{Chia khoản tiền theo giờ cho đơn giá mỗi giờ.}
+\loigiai{Trừ phí cố định $12$ nghìn đồng rồi chia cho $8$ được ${{a}}$ giờ.}
+\end{exfb}
+
+\end{tram}
