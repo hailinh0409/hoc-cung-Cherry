@@ -8,5 +8,5 @@
 - [x] Bài `\mannho{Nghe hiểu}` trong trạm Đọc và Viết (trước Tổng hợp): hội thoại Lucy–Ben (~125 từ) + lời kể Anna (~110 từ), mỗi đoạn 3 phần × 2 câu + 1 câu ý chính (14 câu).
 
 ## Việc tiếp
-- [ ] Sinh 79 file âm trên máy thầy (`node scripts/sinh-nghe.mjs ngan-hang/tram-luyen/lop7/a7-u3.tex` → `python scripts/sinh_nghe.py nghe-can-sinh.json public/nghe`), commit `public/nghe/*.mp3`.
+- [x] Sinh 79 file âm + 4 file lời kể kéo dài (máy thầy, PYTHONIOENCODING=utf-8).
 - [ ] Gộp PR, nạp lại Unit 3 bằng `cherry-nap/nap.mjs` (giữ slug `lop7-anh-u3-community-service`).
