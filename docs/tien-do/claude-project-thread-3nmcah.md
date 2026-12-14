@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-3nmcah` · PR: #286
 - Người đang làm: Claude · Cập nhật lần cuối: 14/12/2026
-- Trạng thái: đủ 67 file âm; chờ gộp và nạp Unit 5
+- Trạng thái: PR #286 đã gộp, Unit 5 đã nạp (14/12). Đợt 2 (PR mới): rút bài về 15 câu + bài Nghe hiểu
 
 ## Bắt đầu từ đâu
 Mã phát âm đã xong (lệnh `\nghe{…}`, nút loa, tải trước, lưu đệm). Việc còn: chèn câu nghe vào `ngan-hang/tram-luyen/lop9/a9-u5.tex`, sinh file âm trên máy thầy (`scripts/sinh-nghe.mjs` + `scripts/sinh_nghe.py`), commit `public/nghe/*.mp3`, nạp Unit 5.
@@ -39,3 +39,8 @@ Thầy (14/12): đưa bài nghe vào môn Tiếng Anh; "Thử với Unit 5 Anh 9
 ## Lưu ý cho người tiếp quản
 - app.html chỉ còn ~70 byte dưới trần 1006 KB: mã bài nghe để ở `client/anh.js` (public/moi.js), đừng thêm vào app.js.
 - Đổi bộ giọng: sửa `NGHE_GIONG` ở cả `lib/nghe-ma.js` và chuỗi trong `ngheMa` của `client/anh.js` → mọi file âm phải sinh lại.
+
+## Đợt 2 (14/12, thầy chốt)
+- Thầy: mỗi bài 18 câu là dài → rút về 15, cắt câu gần trùng (đã bỏ 67 câu đọc trùng ý với câu nghe hoặc với nhau; script /home/user/sc/cat.py không lưu).
+- Thêm bài \mannho{Nghe hiểu} trong trạm Đọc và Viết (trước Tổng hợp): 2 đoạn (hội thoại 160 từ, lời kể 136 từ), mỗi đoạn 6 câu (trắc nghiệm, True/False, điền một từ), theo thứ tự trong đoạn như đề thi.
+- Đoạn ≥40 từ: không chép cả đoạn vào lời giải (lib/latex.js), \loigiai trích câu chứa đáp án; app chỉ tự đọc ở câu đầu của đoạn, có thanh tiến trình (client/anh.js ngTr, .ngtt).

@@ -564,7 +564,8 @@ function readQuestions(body, where, errors) {
       // \nghe{câu tiếng Anh} (bài nghe Tiếng Anh, thầy chốt 14/12/2026): app phát file âm public/nghe/<ngheMa>.mp3 (lib/nghe-ma.js; sinh sẵn bằng Kokoro,
       // scripts/sinh-nghe.mjs). Hội thoại: \nghe{A nói | B nói}, các lượt đổi giọng nữ/nam. Lời nghe hiện trong lời giải sau khi trả lời.
       [b, ng] = takeCmd(b, 'nghe');
-      if (ng) sol = 'Lời nghe: ' + ng.replace(/\s*\|\s*/g, ' — ') + (sol ? '\\\\' + sol : '');
+      // đoạn nghe dài (bài Nghe hiểu, nhiều câu chung một đoạn): không chép cả đoạn vào lời giải, \loigiai trích câu chứa đáp án
+      if (ng && ng.split(' ').length < 40) sol = 'Lời nghe: ' + ng.replace(/\s*\|\s*/g, ' — ') + (sol ? '\\\\' + sol : '');
       if (e[1] === 'extl') { const g = /\\begin\{huongdan\}([\s\S]*?)\\end\{huongdan\}/.exec(b); if (g) { guide = g[1]; b = b.replace(g[0], ''); } }
       [b, params] = takeAll(b, 'lttp');
       [b, hints] = takeAll(b, 'goiy');

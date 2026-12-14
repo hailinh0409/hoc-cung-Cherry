@@ -130,7 +130,7 @@ let ngA=null,ngB=null;
 const NG_LOA='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const NG_RUA='<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><ellipse cx="15" cy="13" rx="10" ry="7" fill="currentColor"/><circle cx="27" cy="12" r="3.2" fill="currentColor"/><path d="M8 19l-1 3M21 19l1 3M5 13H2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function ngheQ(q,qs){
-  if(ngB!==qs){ngB=qs;(qs||[]).forEach(x=>{if(x&&x.nghe)ngTai(ngheMa(x.nghe)).catch(()=>{})})}
+  if(ngB!==qs){ngB=qs;ngTr=null;(qs||[]).forEach(x=>{if(x&&x.nghe)ngTai(ngheMa(x.nghe)).catch(()=>{})})}
   if(ngA){ngA.pause();ngA=null}
   if(!q||!q.nghe)return;const m=ngheMa(q.nghe);
   const ch=document.querySelector('#qc .cbfig')||document.querySelector('#qc .stem');if(!ch)return;
@@ -142,7 +142,11 @@ function ngheQ(q,qs){
   a.onended=a.onpause=()=>L.classList.remove('dang');
   a.onerror=()=>{L.classList.remove('dang');if(!w.querySelector('.ngloi'))w.insertAdjacentHTML('beforeend','<p class="ngloi">Chưa tải được bài nghe</p>')};
   L.onclick=()=>phat(1);w.querySelector('.ngc').onclick=()=>phat(.75);
-  ngTai(m).then(u=>{if(a!==ngA)return;a.src=u;setTimeout(()=>phat(1),300)},()=>a.onerror())}
+  // Đoạn nghe dài dùng chung nhiều câu (bài Nghe hiểu): chỉ tự đọc ở câu đầu của đoạn; có thanh tiến trình
+  const tu=ngTr!==q.nghe;ngTr=q.nghe;
+  if(q.nghe.split(' ').length>=40){w.insertAdjacentHTML('beforeend','<i class="ngtt"><b></b></i>');const b=w.querySelector('.ngtt b');a.ontimeupdate=()=>{b.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'}}
+  ngTai(m).then(u=>{if(a!==ngA)return;a.src=u;if(tu)setTimeout(()=>phat(1),300)},()=>a.onerror())}
+let ngTr=null;
 // Bản sao y hệt lib/nghe-ma.js (tests/nghe.test.mjs kiểm khớp): tên file âm theo câu đọc + bộ giọng
 function ngheMa(s){const str='k1:af_heart,am_michael|'+String(s).trim().replace(/\s+/g,' ');let h1=0x811c9dc5,h2=0x01000193;
   for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
