@@ -15,3 +15,13 @@
 .anh-sap b{font:800 21px/1.2 var(--gd)}
 .anh-sap p{margin:0;font-size:15px;opacity:.9}
 #anhtd .btn{display:block;margin:0 auto;max-width:320px}
+/* Bài nghe (14/12/2026): nút loa to + nút rùa đọc chậm, client/anh.js ngheQ */
+.nghe{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.nghe button{border:0;border-radius:20px;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.nghe .ngl{width:96px;height:72px;background:#d6224a;color:#fff;box-shadow:0 4px 0 #8e0f2e}
+.nghe .ngc{width:60px;height:52px;background:#ffe1e8;color:#8e0f2e;box-shadow:0 3px 0 #f0b8c6}
+.nghe button:active{transform:translateY(3px);box-shadow:none}
+.nghe .ngl.dang{animation:ngNhip .8s ease-in-out infinite}
+@keyframes ngNhip{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.nghe .ngl.dang{animation:none}}
+.nghe .ngloi{flex-basis:100%;text-align:center;margin:0;font-size:14px;color:#b4233c}

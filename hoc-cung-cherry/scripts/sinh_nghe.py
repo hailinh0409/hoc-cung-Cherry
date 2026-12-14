@@ -1,0 +1,39 @@
+# Sinh file âm bài nghe Tiếng Anh (14/12/2026) bằng Kokoro v1.0 qua sherpa-onnx, chạy trên máy thầy.
+#   python scripts/sinh_nghe.py nghe-can-sinh.json public/nghe [thư mục mô hình]
+# Danh sách việc do scripts/sinh-nghe.mjs tạo. Mỗi việc ra một file <mã>.mp3 (mono 24 kHz, 40 kbps);
+# hội thoại ghép các lượt, nghỉ 0,45 giây giữa hai lượt. Cần: sherpa-onnx 2.x, numpy, soundfile, ffmpeg.
+import sys, os, json, subprocess, tempfile, time
+import numpy as np, soundfile as sf, sherpa_onnx
+
+VIEC, OUT = sys.argv[1], sys.argv[2]
+M = sys.argv[3] if len(sys.argv) > 3 else r"D:\kokoro\kokoro-multi-lang-v1_0"
+NAMES = ("af_alloy,af_aoede,af_bella,af_heart,af_jessica,af_kore,af_nicole,af_nova,af_river,af_sarah,af_sky,"
+         "am_adam,am_echo,am_eric,am_fenrir,am_liam,am_michael,am_onyx,am_puck,am_santa,bf_alice,bf_emma,"
+         "bf_isabella,bf_lily,bm_daniel,bm_fable,bm_george,bm_lewis").split(",")
+SID = {v: i for i, v in enumerate(NAMES)}
+P = lambda f: os.path.join(M, f)
+tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
+    kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
+        model=P("model.onnx"), voices=P("voices.bin"), tokens=P("tokens.txt"),
+        lexicon=P("lexicon-us-en.txt"), data_dir=P("espeak-ng-data"), lang="en-us"),
+    num_threads=4, provider="cpu")))
+os.makedirs(OUT, exist_ok=True)
+viec = json.load(open(VIEC, encoding="utf-8"))
+t0 = time.time()
+for n, v in enumerate(viec, 1):
+    am, sr = [], 24000
+    for k, l in enumerate(v["luot"]):
+        a = tts.generate(l["t"], sid=SID[l["giong"]], speed=1.0)
+        if not len(a.samples):
+            raise SystemExit("Không đọc được: " + l["t"])
+        sr = a.sample_rate
+        if k: am.append(np.zeros(int(sr * 0.45), dtype=np.float32))
+        am.append(np.array(a.samples, dtype=np.float32))
+    am.insert(0, np.zeros(int(sr * 0.12), dtype=np.float32))
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f: tmp = f.name
+    sf.write(tmp, np.concatenate(am), sr)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-ac", "1", "-ar", "24000", "-b:a", "40k",
+                    os.path.join(OUT, v["ma"] + ".mp3")], check=True)
+    os.remove(tmp)
+    print(f"{n}/{len(viec)} {v['ma']} {v['cau'][:60]}")
+print(f"Xong {len(viec)} file trong {time.time() - t0:.0f} giây")
