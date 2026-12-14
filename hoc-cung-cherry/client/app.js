@@ -432,10 +432,6 @@ const MON={toan:{n:'Toán',c:'#ff7a59',d:'#e85a3a',ico:`<svg viewBox="0 0 64 64"
   anh:{n:'Tiếng Anh',c:'#3aa8e0',d:'#2584b8',ico:`<svg viewBox="0 0 64 64" width="64" height="64"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff" opacity=".25"/><path d="M16 46l9-28h4l9 28M19.5 36h15" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 30c3-3 9-3 9 3v13M51 38c-7-1-11 1-11 4.5 0 4 6 5 11 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}};
 const monOf=a=>Array.isArray(a&&a.mon)&&a.mon.length?a.mon:['toan'];
 const hasMon=m=>!!ACC&&(ACC.teacher||(ACC.mon||['toan']).includes(m));
-// Bài giao theo môn (thầy chốt 14/12/2026): bài chủ đề phần 'anh' chỉ cho em học Anh, còn lại chỉ cho em học Toán.
-const asgMon=a=>a.mon||(((TOPICS.find(t=>t.id===a.topicId)||{}).phan)==='anh'?'anh':'toan');
-const asgCua=a=>!!ACC&&a.khoi===ACC.khoi&&hasMon(asgMon(a));
-const asgCho=(a,v)=>{const x=ACCS.find(y=>y.id===v.id);return monOf(x||v).includes(asgMon(a))};
 /* ---------- Lời chào của Cherry ở trang chủ (kiểu màn theo bước, thầy yêu cầu 01/12/2026) ----------
    Cherry nhỏ bên trái, bong bóng bên phải (gọn như màn theo bước); câu và nét mặt do lib/loi-chao.js chọn theo giờ, chuỗi ngày,
    bài thầy giao gần hạn, trạm đang dở, NGÀY HỌC GẦN NHẤT (P.st.last_day, không theo lần mở app; dữ liệu trên máy).
@@ -517,7 +513,7 @@ function dueLabel(a,s){if(s.complete)return s.late?'Xong (muộn)':'Đã xong';i
 // Quả Cherry vàng cho bài thầy giao xong đúng hạn (thầy chốt 01/12/2026). Xong trước lúc giao cũng là đúng hạn;
 // bài không hạn: xong trong CV_GIAO_NGAY ngày kể từ lúc giao. Xong sau hạn: chỉ XP như thường. Bài hết hạn trước ngày đổi tiền: không tính.
 function hwReward(){if(!P||!ACC||ACC.teacher||!P.cvt)return;P.hwg=P.hwg||{};let got=0;
-  for(const a of ASG){if(!asgCua(a)||!a.id||a.id in P.hwg||!TOPICS.some(t=>t.id===a.topicId))continue;const s=asgStatus(a,myPt);if(!s.complete)continue;
+  for(const a of ASG){if(a.khoi!==ACC.khoi||!a.id||a.id in P.hwg||!TOPICS.some(t=>t.id===a.topicId))continue;const s=asgStatus(a,myPt);if(!s.complete)continue;
     const due=a.due?Date.parse(a.due):Date.parse(a.created||0)+CV_GIAO_NGAY*864e5;if(due<Date.parse(P.cvt)){P.hwg[a.id]=0;continue}
     const ok=a.due?!s.late:!s.last||Date.parse(s.last)<=due;P.hwg[a.id]=ok?1:0;
     if(ok)got+=CV.giao+(Array.from({length:s.need},(_,l)=>P.best[a.topicId+'|'+l]>=3).every(Boolean)?CV.giao3:0)}
@@ -1123,7 +1119,7 @@ function viewSaved(id){const s=P.saved[id];if(!s)return;if(isQ2(s.q)&&!window.__
 /* ---------- thi đấu ---------- */
 /* Thi đấu: dưới Thách Đấu chỉ có thanh tiến trình; đầy thanh thì bắt buộc làm bài kiểm tra thăng hạng. Thách Đấu xếp hạng bằng điểm phong độ.
    Còn bài thầy giao chưa làm vẫn được thi: thầy bỏ khoá Thi đấu và Thử thách ngày 12/12/2026 (khoá chặn 31/57 em). */
-const hwLeft=()=>ACC&&!ACC.teacher?ASG.filter(a=>asgCua(a)&&giaoKhoa(a,Date.now())&&TOPICS.some(t=>t.id===a.topicId)&&!asgStatus(a,myPt).complete):[];
+const hwLeft=()=>ACC&&!ACC.teacher?ASG.filter(a=>a.khoi===ACC.khoi&&giaoKhoa(a,Date.now())&&TOPICS.some(t=>t.id===a.topicId)&&!asgStatus(a,myPt).complete):[];
 const promoNghiMe=()=>ACC&&!ACC.teacher?promoNghi(P.prh,tierMe()+1,vnDay()):null; // trượt liên tiếp/trượt nặng: nghỉ đến mai (lib/rank.js)
 const nghiTxt=x=>x.ly==='lien'?`Em đã trượt ${x.n} lần liên tiếp khi thi lên bậc này.`:`Bài vừa rồi em được ${x.pc}%, còn thiếu nhiều so với mức đạt.`;
 const dkTxt=dk=>{dk=dk||{};return `${dk.w||0} thắng · ${dk.d||0} hòa · ${dk.l||0} thua`}; // thống kê Đấu 1–1 (client/dau.js)

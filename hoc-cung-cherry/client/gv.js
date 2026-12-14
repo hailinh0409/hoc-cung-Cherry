@@ -157,6 +157,10 @@ function reportsPage(hoi=false){show('track');$('#trTitle').textContent=hoi?'Câ
   $$('#trk [data-rq]').forEach(b=>b.onclick=()=>{sfx.tap();const r0=open[+b.dataset.rq][0],t=TOPICS.find(x=>x.id===r0.tid);if(!t)return toast('Không tìm thấy bài này (có thể đã bị xoá).');
     const bs=qBlocks(t.raw),i=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===r0.qkey);
     if(i<0){toast('Câu này đã được sửa hoặc đổi nội dung. Mở danh sách câu của bài để tìm.');return qedit(t)}editQ(t,i)})}
+// Bài giao theo môn (thầy chốt 14/12/2026): bài chủ đề phần 'anh' chỉ tính em học Anh, còn lại chỉ tính em học Toán.
+// Máy học sinh đã chỉ nhận bài đúng môn (app/api/sync/route.js); trên máy thầy, Theo dõi khối và báo cáo phụ huynh lọc ở đây.
+const asgMon=a=>a.mon||(((TOPICS.find(t=>t.id===a.topicId)||{}).phan)==='anh'?'anh':'toan');
+const asgCho=(a,v)=>monOf(ACCS.find(y=>y.id===v.id)||v).includes(asgMon(a));
 function asgForm(){const ts=gradeTopics(curK).filter(t=>t.status==='giao'&&!t.errors.length&&!isKho(t)&&!isBM(t));const mine=ASG.filter(a=>a.khoi===curK).sort((a,b)=>(b.created||'').localeCompare(a.created||'')).slice(0,10);
   const d=new Date(Date.now()+3*864e5),p=x=>String(x).padStart(2,'0'),dv=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T21:00`;
   overlay(`<h2>Giao bài khối ${curK}</h2>${ts.length?`<div class="form">
