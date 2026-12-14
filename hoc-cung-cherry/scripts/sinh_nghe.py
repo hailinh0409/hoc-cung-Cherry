@@ -12,13 +12,36 @@ NAMES = ("af_alloy,af_aoede,af_bella,af_heart,af_jessica,af_kore,af_nicole,af_no
          "bf_isabella,bf_lily,bm_daniel,bm_fable,bm_george,bm_lewis").split(",")
 SID = {v: i for i, v in enumerate(NAMES)}
 P = lambda f: os.path.join(M, f)
+viec = json.load(open(VIEC, encoding="utf-8"))
+
+# Từ điển phát âm của sherpa-onnx thiếu nhiều dạng chia (explored, lived, animals…) và tên riêng (Nga, Sa Pa, Tre);
+# từ thiếu bị BỎ QUA không đọc. Nên tìm trước các từ thiếu, phiên âm bằng misaki (bộ phiên âm gốc của Kokoro,
+# tên riêng lạ thì nhờ espeak; số như 2018 cũng bị bỏ nên phiên âm luôn) rồi nạp thêm một từ điển phụ. Cần: pip install "misaki[en]".
+import re
+LEX = P("lexicon-us-en.txt")
+co = set(l.split(" ", 1)[0] for l in open(LEX, encoding="utf-8") if l.strip())
+kitu = set(l.rsplit(" ", 1)[0] for l in open(P("tokens.txt"), encoding="utf-8") if l.strip())
+thieu = sorted({w.lower() for v in viec for l in v["luot"] for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9']*", l["t"])} - co)
+lex = LEX
+if thieu:
+    from misaki import en, espeak
+    g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
+    phu = os.path.join(tempfile.gettempdir(), "kokoro-lexicon-phu.txt")
+    with open(phu, "w", encoding="utf-8") as f:
+        for w in thieu:
+            pa = [c for c in g2p(w)[0] if c in kitu]
+            if not pa:
+                raise SystemExit("Không phiên âm được: " + w)
+            f.write(w + " " + " ".join(pa) + "\n")
+            print(f"từ thiếu: {w} -> {''.join(pa)}")
+    lex = LEX + "," + phu
+
 tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
     kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
         model=P("model.onnx"), voices=P("voices.bin"), tokens=P("tokens.txt"),
-        lexicon=P("lexicon-us-en.txt"), data_dir=P("espeak-ng-data"), lang="en-us"),
+        lexicon=lex, data_dir=P("espeak-ng-data"), lang="en-us"),
     num_threads=4, provider="cpu")))
 os.makedirs(OUT, exist_ok=True)
-viec = json.load(open(VIEC, encoding="utf-8"))
 t0 = time.time()
 for n, v in enumerate(viec, 1):
     am, sr = [], 24000
