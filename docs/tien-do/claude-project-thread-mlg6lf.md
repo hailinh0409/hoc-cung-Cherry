@@ -50,3 +50,8 @@ Thầy (14/12/2026): "OK, để mặc định nền sáng toàn app và thêm ch
 - Màu đặt trong mã JS (style="…") không qua script: sửa tay ở client/sang.css nếu lộ.
 - Chữ màu `var(--c|sun|ok|coral)` trên nền sáng tự đổi sang bản đậm (`var(--d)`…).
 - app.html chỉ còn ~6 byte dưới trần 1006 KB.
+
+## Sửa sau khi gộp (14/12/2026, PR sửa lỗi)
+- Thầy báo hộp "Lời giải" trong phiếu nhận xét (nền #fff9 trên phiếu màu) bị đổi thành xanh than, chữ không đọc được.
+  Nguyên nhân: script đổi MỌI lớp trắng trong suốt thành lớp xanh. Sửa: chỉ đổi trắng mỏng (< 40%); trắng đục (≥ 40%) là ô sáng đặt trên thẻ màu, giữ nguyên.
+  Kéo theo: nhãn trạm trên bản đồ (.tlab, .tdots), chấm "open" ở hàng bài, viền nút thanh dưới cũng giữ như gốc.
