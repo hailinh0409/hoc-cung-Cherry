@@ -53,7 +53,9 @@ const tao = (L, ab, a) => viet(toRgb([L, ab[0], ab[1]]), a);
 // nền / viền / bóng: trả màu mới hoặc null (giữ)
 function doiNen(t, kieu) {
   const c = loai(t);
-  if (c.a < 1 && c.L > 0.9 && c.C < 0.04) return viet(toRgb(TEAL), Math.min(1, c.a * (kieu === 'vien' ? 1.4 : 1.1))); // lớp phủ trắng
+  // lớp phủ trắng mỏng (nền ô trên nền tối) → lớp phủ xanh mỏng. Trắng đục (≥ 40%) là ô sáng đặt trên thẻ màu
+  // (vd hộp Lời giải #fff9 trong phiếu nhận xét, 14/12/2026 thầy báo bị đổi thành xanh than): giữ nguyên.
+  if (c.a < 1 && c.L > 0.9 && c.C < 0.04) return c.a >= 0.4 ? null : viet(toRgb(TEAL), Math.min(1, c.a * (kieu === 'vien' ? 1.4 : 1.1)));
   if (c.a < 1 && c.L < 0.35) { // đen trong suốt: bóng nhạt bớt; lớp tối mỏng làm nền ô → xanh nhạt trong suốt; màn che (đậm) giữ
     if (kieu === 'bong') return tao(c.L, [c.A, c.B], c.a * 0.45);
     return c.a <= 0.35 ? viet(toRgb(TEAL), c.a * 0.4) : null;
