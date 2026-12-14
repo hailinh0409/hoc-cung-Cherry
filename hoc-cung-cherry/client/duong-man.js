@@ -36,7 +36,7 @@ function bmtMo(t,opt={}){let s=$('#bmt');
         const k=lock||!mo?'khoa':xs?'xong':dang?'dang':'mo';
         const o=xs&&m.loai==='kn'?BMT_ICO.ok:m.loai==='tron'?BMT_ICO.tron:m.loai==='cup'?BMT_ICO.cup:String(MN.slice(0,j+1).filter(x=>x.loai==='kn').length);
         html+=`<button type="button" class="bmt-m ${k} l-${m.loai}" data-m="${i}:${j}" aria-label="${esc(m.ten)}"><i class="bmt-o">${o}</i><span class="bmt-mt">${xs?stars(a[j].s):''}</span></button>`;
-        if(!xs)mo=false})}
+        if(!xs&&!gv)mo=false})} // giáo viên mở mọi màn để duyệt (thầy 14/12)
     else{const b=bestOf(t,i),dang=st==='open'&&cur==null;if(dang)cur=`${i}`;
       html+=`<button type="button" class="bmt-m ${lock?'khoa':b>0?'xong':dang?'dang':'mo'} l-${isRuong(t,i)?'ruong':'kn'}" data-tr="${i}"><i class="bmt-o">${isRuong(t,i)?chestSVG(b>0,30):b>0?BMT_ICO.ok:i+1}</i><span class="bmt-mt"><b>${esc(ten)}</b>${b>0?stars(b):''}</span>${dang?'<em class="bmt-hoc">Học</em>':''}</button>`}
     html+='</div></div>'}
