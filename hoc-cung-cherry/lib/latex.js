@@ -560,11 +560,16 @@ function readQuestions(body, where, errors) {
     let e; ENV.lastIndex = 0;
     while ((e = ENV.exec(body))) {
       let [b, sol] = takeCmd(e[2], 'loigiai');
-      let params, hints, guide = null;
+      let params, hints, guide = null, ng;
+      // \nghe{câu tiếng Anh} (bài nghe Tiếng Anh, thầy chốt 14/12/2026): app phát file âm public/nghe/<ngheMa>.mp3 (lib/nghe-ma.js; sinh sẵn bằng Kokoro,
+      // scripts/sinh-nghe.mjs). Hội thoại: \nghe{A nói | B nói}, các lượt đổi giọng nữ/nam. Lời nghe hiện trong lời giải sau khi trả lời.
+      [b, ng] = takeCmd(b, 'nghe');
+      if (ng) sol = 'Lời nghe: ' + ng.replace(/\s*\|\s*/g, ' — ') + (sol ? '\\\\' + sol : '');
       if (e[1] === 'extl') { const g = /\\begin\{huongdan\}([\s\S]*?)\\end\{huongdan\}/.exec(b); if (g) { guide = g[1]; b = b.replace(g[0], ''); } }
       [b, params] = takeAll(b, 'lttp');
       [b, hints] = takeAll(b, 'goiy');
       const q = { type: e[1], sol: sol || null };
+      if (ng) q.nghe = ng;
       // \vuasuc: câu chấm sao vừa sức (cùng dạng "Thử ngay"); trạm luôn lấy một câu như vậy làm câu 1 (client/tram.js saoPick)
       if (/\\vuasuc(?![a-zA-Z])/.test(b)) { q.vuasuc = true; b = b.replace(/\\vuasuc(?![a-zA-Z])\s*/g, ''); }
       if (params.length) q.params = params.map(x => x.replace(/\u0001/g, '%'));

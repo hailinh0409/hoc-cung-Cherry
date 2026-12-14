@@ -1553,8 +1553,9 @@ const lessonOf=t=>{const it=mapItems(t.khoi).find(x=>x.t===t||x.t&&x.t.id===t.id
 const manCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.mans?chiaMan(tr):null};
 const phanCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.luyen&&!tr.ruong&&!manCua(t,i)?chiaPhan(tr.qs):null};
 const phanTiep=(t,i)=>{const r=P&&P.phan&&P.phan[key(t,i)];return r&&r.d>0&&r.d<3?r.d:0};
+// Câu nghe Tiếng Anh (\nghe, 14/12/2026) đang thử: chỉ giáo viên thấy, học sinh bỏ qua (lọc q.nghe)
 function startLevel(i=0,ph,mn){const t=curT,tr=hasTram(t)?t.trams[i]:null,MN=tr&&mn!=null?manCua(t,i):null,PH=tr&&!MN?phanCua(t,i):null;if(PH&&ph==null)ph=phanTiep(t,i);
-  const items=tr?(MN?MN[mn].qs:PH?PH[ph]:tr.qs).map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
+  const items=tr?(MN?MN[mn].qs:PH?PH[ph]:tr.qs).filter(q=>!q.nghe||GV()).map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
   if(!items.length)return msgBox('Bài trống','Bài này chưa có câu hỏi.');
   try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0,...(PH?{ph}:{}),...(MN?{man:mn,manN:MN.length,manTen:MN[mn].ten}:{})});
     // Trạm luyện (thầy chốt 10/12/2026): tim chỉ cho học sinh ngoài CLB; không đếm câu, không điểm, thưởng theo chuỗi đúng dài nhất
@@ -1667,7 +1668,7 @@ function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(rend
      <div class="mcol">${G.R.map((x,j)=>`<button class="mi" data-s="R" data-j="${j}" style="animation-delay:${.07*j+.1}s"><span class="tx">${tex(x.t)}</span></button>`).join('')}</div></div>
      <div class="hint">Chạm một ô bên trái, rồi chạm ô bên phải để nối; cặp đã nối cùng màu. Chạm lại để bỏ nối.</div>`}
   if(isQ2(q))h+=`<div id="q2a"></div>`;
-  st.innerHTML=h+'</div>';if(BC)cbTach();
+  st.innerHTML=h+'</div>';if(BC)cbTach();if(window.ngheQ)ngheQ(q,G.qs);
   // Câu chỉ hiện khi công thức đã vẽ (12/12/2026): đã vẽ trước thì gần như tức thì; chưa có thì chờ, quá 2,5 giây mới hiện chữ thô
   st._ts=typeset(st);ctCho(st,st._ts);if(isQ2(q)){if(SV&&SV.q2)G.q2=SV.q2;else q2Init(q);q2Draw()}
   $('#editB')&&($('#editB').onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const bs=qBlocks(t.raw),b=bs.findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong chủ đề (có thể đã được sửa).');editQ(t,b)});
