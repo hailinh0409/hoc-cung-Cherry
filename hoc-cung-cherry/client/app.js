@@ -1553,9 +1553,8 @@ const lessonOf=t=>{const it=mapItems(t.khoi).find(x=>x.t===t||x.t&&x.t.id===t.id
 const manCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.mans?chiaMan(tr):null};
 const phanCua=(t,i)=>{const tr=hasTram(t)?t.trams[i]:null;return tr&&tr.luyen&&!tr.ruong&&!manCua(t,i)?chiaPhan(tr.qs):null};
 const phanTiep=(t,i)=>{const r=P&&P.phan&&P.phan[key(t,i)];return r&&r.d>0&&r.d<3?r.d:0};
-// Câu nghe Tiếng Anh (\nghe, 14/12/2026) đang thử: chỉ giáo viên thấy, học sinh bỏ qua (lọc q.nghe)
 function startLevel(i=0,ph,mn){const t=curT,tr=hasTram(t)?t.trams[i]:null,MN=tr&&mn!=null?manCua(t,i):null,PH=tr&&!MN?phanCua(t,i):null;if(PH&&ph==null)ph=phanTiep(t,i);
-  const items=tr?(MN?MN[mn].qs:PH?PH[ph]:tr.qs).filter(q=>!q.nghe||GV()).map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
+  const items=tr?(MN?MN[mn].qs:PH?PH[ph]:tr.qs).map(q=>({q,m:0})):buildMan(t),L=lessonOf(t);
   if(!items.length)return msgBox('Bài trống','Bài này chưa có câu hỏi.');
   try{newG('man',items.map(x=>inst(x.q,{tid:t.id,level:x.m,title:t.title})),{t,i:tr?i:0,...(PH?{ph}:{}),...(MN?{man:mn,manN:MN.length,manTen:MN[mn].ten}:{})});
     // Trạm luyện (thầy chốt 10/12/2026): tim chỉ cho học sinh ngoài CLB; không đếm câu, không điểm, thưởng theo chuỗi đúng dài nhất

@@ -125,15 +125,19 @@ function anhThiDau(){window.MON_ANH=1;let s=$('#anhtd');
 function anhXh(t){$('#xhBody').innerHTML=anhSapCo(t==='atd'?'Bảng Thi đấu Tiếng Anh sắp có':'Bảng Thử thách Tiếng Anh sắp có',`Bảng này riêng cho Tiếng Anh, không chung với Toán. Khi có ${t==='atd'?'Thi đấu':'Thử thách'} Tiếng Anh, tên các em sẽ hiện ở đây.`);xhTab(t);show('xhang')}
 // Bài nghe (thầy chốt 14/12/2026): câu có \nghe{…} (lib/latex.js) phát file âm sinh sẵn /nghe/<ngheMa>.mp3 (scripts/sinh-nghe.mjs, giọng Kokoro).
 // Nút loa to (tự đọc khi câu hiện) + nút rùa đọc chậm 0,75×; nghe lại không giới hạn. Vào bài là tải ngầm mọi file âm của bài (vài chục KB),
-// public/sw.js lưu đệm /nghe/ nên làm lại không tải lại. Đang thử: chỉ giáo viên thấy câu nghe (client/app.js startLevel lọc q.nghe).
+// public/sw.js lưu đệm /nghe/ nên làm lại không tải lại. Mở cho học sinh 14/12; nút "Không nghe được lúc này" (ngTat) bỏ câu nghe 15 phút.
 let ngA=null,ngB=null;
 const NG_LOA='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const NG_RUA='<svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><ellipse cx="15" cy="13" rx="10" ry="7" fill="currentColor"/><circle cx="27" cy="12" r="3.2" fill="currentColor"/><path d="M8 19l-1 3M21 19l1 3M5 13H2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function ngheQ(q,qs){
   if(ngB!==qs){ngB=qs;ngTr=null;(qs||[]).forEach(x=>{if(x&&x.nghe)ngTai(ngheMa(x.nghe)).catch(()=>{})})}
   if(ngA){ngA.pause();ngA=null}
-  if(!q||!q.nghe)return;const m=ngheMa(q.nghe);
+  if(!q||!q.nghe)return;
+  // Đang tắt nghe: bỏ các câu nghe còn lại của bài; bài toàn câu nghe (Nghe hiểu) thì hiện chữ thay tiếng
+  if(ngTat()&&ngBot())return renderQ();
+  const m=ngheMa(q.nghe);
   const ch=document.querySelector('#qc .cbfig')||document.querySelector('#qc .stem');if(!ch)return;
+  if(ngTat()){const p=document.createElement('p');p.className='ngchu';p.innerHTML=esc(q.nghe).replace(/\s*\|\s*/g,'<br>');return ch.classList.contains('cbfig')?ch.prepend(p):ch.after(p)}
   const a=ngA=new Audio();a.preload='auto';
   const w=document.createElement('div');w.className='nghe';
   w.innerHTML=`<button class="ngl" aria-label="Nghe">${NG_LOA}</button><button class="ngc" aria-label="Nghe chậm">${NG_RUA}</button>`;
@@ -142,6 +146,8 @@ function ngheQ(q,qs){
   a.onended=a.onpause=()=>L.classList.remove('dang');
   a.onerror=()=>{L.classList.remove('dang');if(!w.querySelector('.ngloi'))w.insertAdjacentHTML('beforeend','<p class="ngloi">Chưa tải được bài nghe</p>')};
   L.onclick=()=>phat(1);w.querySelector('.ngc').onclick=()=>phat(.75);
+  w.insertAdjacentHTML('beforeend','<button class="ngbo">Không nghe được lúc này</button>');
+  w.querySelector('.ngbo').onclick=()=>{a.pause();localStorage.setItem('ltt:ngtat',Date.now()+9e5);renderQ()};
   // Đoạn nghe dài dùng chung nhiều câu (bài Nghe hiểu): chỉ tự đọc ở câu đầu của đoạn; có thanh tiến trình
   const tu=ngTr!==q.nghe;ngTr=q.nghe;
   // Rời màn làm bài (thoát, quay lại, sang trang khác) thì tắt tiếng (thầy báo 14/12: thoát app âm vẫn chạy)
@@ -149,6 +155,9 @@ function ngheQ(q,qs){
   a.ontimeupdate=()=>{if(!w.isConnected||!w.closest('.scr.on')||document.hidden)return a.pause();if(b)b.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'}
   ngTai(m).then(u=>{if(a!==ngA)return;a.src=u;if(tu)setTimeout(()=>phat(1),300)},()=>a.onerror())}
 let ngTr=null;
+// "Không nghe được lúc này" (ở lớp, không tai nghe): tắt câu nghe 15 phút trên máy này
+const ngTat=()=>+localStorage.getItem('ltt:ngtat')>Date.now();
+function ngBot(){const r=G.qs.slice(G.k),c=r.filter(x=>!x.nghe);if(!c.length)return 0;G.qs.splice(G.k,r.length,...c);return 1}
 // Ẩn app (về màn hình chính, khoá máy, chuyển ứng dụng) thì dừng bài nghe
 for(const e of['visibilitychange','pagehide'])addEventListener(e,()=>{if((document.hidden||e==='pagehide')&&ngA)ngA.pause()});
 // Bản sao y hệt lib/nghe-ma.js (tests/nghe.test.mjs kiểm khớp): tên file âm theo câu đọc + bộ giọng
