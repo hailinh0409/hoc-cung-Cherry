@@ -5,5 +5,5 @@
 
 - [x] 26 bài: thay 2–3 câu gần trùng bằng câu `\nghe`, mỗi bài vẫn 15 câu (74 câu nghe)
 - [x] `\mannho{Nghe hiểu}` trước Tổng hợp trạm Đọc và Viết: hội thoại Anna–Tom + lời kể Emma, 3 phần × 2 câu + ý chính (14 câu)
-- [ ] Sinh 81 file mp3 trên máy thầy (RC, worktree D:\wt-a6u1)
+- [x] Sinh 81 file mp3 (1,7 MB) trên máy thầy
 - [ ] Gộp PR, nạp lại Unit (giữ trạng thái)
