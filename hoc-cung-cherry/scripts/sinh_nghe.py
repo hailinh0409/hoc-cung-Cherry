@@ -21,20 +21,43 @@ import re
 LEX = P("lexicon-us-en.txt")
 co = set(l.split(" ", 1)[0] for l in open(LEX, encoding="utf-8") if l.strip())
 kitu = set(l.rsplit(" ", 1)[0] for l in open(P("tokens.txt"), encoding="utf-8") if l.strip())
-thieu = sorted({w.lower() for v in viec for l in v["luot"] for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9']*", l["t"])} - co)
-lex = LEX
-if thieu:
-    from misaki import en, espeak
-    g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
-    phu = os.path.join(tempfile.gettempdir(), "kokoro-lexicon-phu.txt")
-    with open(phu, "w", encoding="utf-8") as f:
-        for w in thieu:
-            pa = [c for c in g2p(w)[0] if c in kitu]
-            if not pa:
-                raise SystemExit("Không phiên âm được: " + w)
-            f.write(w + " " + " ".join(pa) + "\n")
-            print(f"từ thiếu: {w} -> {''.join(pa)}")
-    lex = LEX + "," + phu
+from misaki import en, espeak
+g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
+# Từ đồng tự khác âm (thầy báo 14/12: "We live on…" bị đọc /laɪv/): từ điển sherpa-onnx chỉ có MỘT cách đọc cho mỗi từ,
+# không xét ngữ cảnh. misaki phiên âm cả câu (có từ loại) nên đọc đúng live/lɪv/ (động từ) và live/laɪv/ (tính từ),
+# read hiện tại/quá khứ, close /z/ hay /s/, use danh từ/động từ… Thay các từ này bằng một từ giả (zq…) mang đúng phiên âm.
+DONG_TU = set("""live lives read close closes closed use used uses wind winds tear tears lead leads wound minute minutes
+record records present presents object objects content desert deserts row rows bow bows does bass refuse permit
+increase increases decrease excuse excuses separate conduct project projects produce house houses polish""".split())
+phu_tu = {}
+def doi(c):
+    ra = []
+    for t in g2p(c)[1]:
+        w = t.text
+        if w.lower() in DONG_TU and t.phonemes:
+            pa = [x for x in t.phonemes if x in kitu]
+            gia = "zq" + w.lower() + "".join(chr(97 + ord(x) % 26) for x in "".join(pa))
+            phu_tu[gia] = pa
+            w = gia
+        ra.append(w + (t.whitespace or ""))
+    return "".join(ra).strip()
+for v in viec:
+    for l in v["luot"]:
+        # Lượt dài (lời kể ~140 từ) đọc một lần dễ bị cắt hoặc đọc vội: chia theo câu (. ! ?), nghỉ 0,3 giây giữa câu.
+        l["cs"] = [doi(x) for x in re.split(r"(?<=[.!?])\s+", l["t"].strip()) if x]
+thieu = sorted({w.lower() for v in viec for l in v["luot"] for c in l["cs"] for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9']*", c)} - co - set(phu_tu))
+phu = os.path.join(tempfile.gettempdir(), "kokoro-lexicon-phu.txt")
+with open(phu, "w", encoding="utf-8") as f:
+    for w in thieu:
+        pa = [c for c in g2p(w)[0] if c in kitu]
+        if not pa:
+            raise SystemExit("Không phiên âm được: " + w)
+        f.write(w + " " + " ".join(pa) + "\n")
+        print(f"từ thiếu: {w} -> {''.join(pa)}")
+    for w, pa in phu_tu.items():
+        f.write(w + " " + " ".join(pa) + "\n")
+        print(f"đồng tự khác âm: {w} -> {''.join(pa)}")
+lex = LEX + "," + phu
 
 tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
     kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
@@ -47,8 +70,7 @@ for n, v in enumerate(viec, 1):
     am, sr = [], 24000
     for k, l in enumerate(v["luot"]):
         if k: am.append(np.zeros(int(sr * 0.45), dtype=np.float32))
-        # Lượt dài (lời kể ~140 từ) đọc một lần dễ bị cắt hoặc đọc vội: chia theo câu (. ! ?), nghỉ 0,3 giây giữa câu.
-        for j, c in enumerate(x for x in re.split(r"(?<=[.!?])\s+", l["t"].strip()) if x):
+        for j, c in enumerate(l["cs"]):
             a = tts.generate(c, sid=SID[l["giong"]], speed=1.0)
             if not len(a.samples):
                 raise SystemExit("Không đọc được: " + c)
