@@ -34,7 +34,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   // /hm/<tên>.js?v=<mã băm>, /nghe/<mã băm>.mp3 (bài nghe Tiếng Anh): mỗi bản một địa chỉ nên lưu mãi được
-  if (u.pathname.startsWith('/hm/') || u.pathname.startsWith('/nghe/') || u.pathname.startsWith('/hinh/') || u.pathname.startsWith('/cherry/') || u.pathname.startsWith('/avatar/') ||u.pathname.startsWith('/tinh-huong/') || u.pathname.startsWith('/phong/') || u.pathname.startsWith('/_next/static/')) {
+  // /sang.css?v=<mã băm>: giao diện nền sáng (14/12/2026), mỗi bản một địa chỉ
+  if (u.pathname === '/sang.css' || u.pathname.startsWith('/hm/') || u.pathname.startsWith('/nghe/') || u.pathname.startsWith('/hinh/') || u.pathname.startsWith('/cherry/') || u.pathname.startsWith('/avatar/') ||u.pathname.startsWith('/tinh-huong/') || u.pathname.startsWith('/phong/') || u.pathname.startsWith('/_next/static/')) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;

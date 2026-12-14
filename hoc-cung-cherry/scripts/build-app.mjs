@@ -5,6 +5,7 @@ import { transformSync } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { gvSource, moiNguon, topNames, q2Nguon } from './gv-nguon.mjs';
 import { hinhMauTach } from './hinh-mau-tach.mjs';
+import { nenSang } from './nen-sang.mjs';
 import { mkdirSync, rmSync } from 'node:fs';
 const R = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const strip = s => s.replace(/^import .*$\n?/gm, '').replace(/^export (default )?/gm, '');
@@ -28,7 +29,7 @@ const head0 = R('client/head.html');
 let head = head0.slice(0, head0.indexOf('</style>'));
 const mj = head0.slice(head0.indexOf('</style>'), head0.indexOf('<!-- =====')).replace('/*@@CT-GIA@@*/', () => strip(R('client/ct-gia.js'))); // công thức dựng sẵn trên máy chủ (client/ct-gia.js)
 head = head.replace(/<title>[^<]*<\/title>/, '<title>Học cùng Cherry</title>')
-  .replace('<head>', '<head>\n<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b4654"><link rel="apple-touch-icon" href="/apple-icon.png"><link rel="icon" href="/favicon.png" type="image/png">');
+  .replace('<head>', '<head>\n<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-icon.png"><link rel="icon" href="/favicon.png" type="image/png">');
 head += R('client/mathjax-svg.css') + R('client/hinh-so.css') + R('client/hinh-hoc.css') + R('client/luoi.css') + R('client/bieu-do.css'); // CSS hình mẫu nhóm B (head kết thúc ngay trước </style>, css nối tiếp)
 const css = R('client/app1.css') + R('client/app2.css') + R('client/responsive.css') + R('client/lesson.css') + R('client/chat.css') + R('client/tuluan.css') + R('client/tram.css') + R('client/jbar.css') + `
 .gvlink{margin-top:4px;font-size:13px;color:#7a9399;text-decoration:underline;align-self:center}
@@ -134,7 +135,12 @@ writeFileSync(new URL('../public/bac-thang.js', import.meta.url), btOut);
 const hmDir = new URL('../public/hm/', import.meta.url);
 rmSync(hmDir, { recursive: true, force: true }); mkdirSync(hmDir, { recursive: true });
 for (const [f, code] of Object.entries(HM.tep)) writeFileSync(new URL(f + '.js', hmDir), code);
-writeFileSync(new URL('../public/app.html', import.meta.url), oldPhones(head + css + mj + R('client/body.html') + js));
+// Nền sáng (14/12/2026, scripts/nen-sang.mjs): máy để chế độ sáng mới nạp public/sang.css; chế độ tối giữ giao diện xanh đậm gốc
+const sang = transformSync(nenSang(), { loader: 'css', target: TARGET, minify: true }).code;
+writeFileSync(new URL('../public/sang.css', import.meta.url), sang);
+// (bỏ thẻ theme-color cố định màu xanh đậm: nenTren() trong client/trang-chu.js tự đặt theo màu đầu màn, kể cả nền sáng)
+const sangLink = `<link rel=stylesheet href=/sang.css?v=${createHash('sha1').update(sang).digest('hex').slice(0, 6)} media=(prefers-color-scheme:light)>`;
+writeFileSync(new URL('../public/app.html', import.meta.url), oldPhones(must(head + css + mj + R('client/body.html') + js, '</head>', sangLink + '</head>')));
 writeFileSync(new URL('../lib/items.js', import.meta.url), '// SINH TỰ ĐỘNG từ client/items.js bởi scripts/build-app.mjs. Không sửa trực tiếp.\n' + R('client/items.js') + '\nexport { ITEMS, ITEM, SPECIAL, SLOTS, RAR };\n');
 { // bảng chương trình SGK cho máy chủ (lib/rut-de.js: bài nào thuộc chương nào, để lọc theo mốc chương Thi đấu)
   const A = R('client/app.js'), a = A.indexOf('const CURR={'), b = A.indexOf('\n', A.indexOf('const ALIAS={'));
