@@ -1,6 +1,6 @@
 # Tiến độ: Bài nghe Tiếng Anh (làm thử với Anh 9 Unit 5)
 
-- Nhánh: `claude/project-thread-3nmcah` · PR: (điền sau khi mở)
+- Nhánh: `claude/project-thread-3nmcah` · PR: #286
 - Người đang làm: Claude · Cập nhật lần cuối: 14/12/2026
 - Trạng thái: đang làm
 
