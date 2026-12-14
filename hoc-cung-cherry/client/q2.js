@@ -1,5 +1,5 @@
 /* ---------- dạng mới: Sắp xếp lời giải (exsx) và Sơ đồ phân tích đi lên (exsd) ----------
-   Chạm ô trống (dòng lời giải / ô sơ đồ) rồi chạm khối ở kho bên dưới để điền; chạm lại ô đang sáng để gỡ khối.
+   Chạm ô trống (dòng lời giải / ô sơ đồ) rồi chạm khối ở kho bên dưới để điền; chạm MỘT lần vào ô đã có khối để gỡ khối (thầy chốt 14/12/2026, không bắt chạm hai lần).
    Bản đồ: phải đúng hết mới tính đúng. Thi đấu: được điểm theo tỉ lệ dòng/ô đúng (G.frac). */
 /* Từ 09/12/2026 file này KHÔNG gói vào app.html: build biến thành public/q2.js, app tải khi sắp gặp câu dạng này (client/app.js loadQ2).
    isQ2, q2Slots, SD_SLOT_S, SX_EXTRA_S nằm trong app.js (cần trước khi tải). CSS các dạng này: client/q2.css (build nhúng vào file).
@@ -95,10 +95,10 @@ function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q)
     if(!K&&d.startsWith('<div class="pad">'))return `<div class="q2kho">${d.slice(0,-6)}<button class="go" id="q2chk" ${on}>Kiểm tra</button></div></div>`;
     return `<div class="q2kho">${d}${K?'':`<button class="btn" id="q2chk" ${on}>Kiểm tra</button>`}</div>`}
   if(q.type==='exsx'){const used=new Set(S.place.filter(x=>x!=null));
-    return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm lại dòng đang sáng để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${K?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
+    return `<div class="q2kho"><p class="tip">Chạm khối để điền vào dòng trống (hoặc dòng đang sáng). Chạm dòng đã điền để gỡ khối.</p><h3>Kho khối · có khối sai lẫn vào</h3><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>${K?'':`<button class="btn" id="q2chk" ${S.place.every(x=>x!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
   const used=new Set(Object.values(S.fill)),sk=S.sel&&S.sel[0],kind=sk||((S.slots.find(x=>S.fill[x.key]==null)||S.slots[0]||{}).kind);
   const grp=(arr,k,title)=>arr.length?`<h3>${title}${kind===k?'<span class="need">ô đang sáng cần</span>':''}</h3><div class="blks${kind!==k?' off':''}">${arr.map(b=>`<button class="blk${k==='c'?' cc':''}${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>`:'';
-  return `<div class="q2kho"><p class="tip">Chạm một ô để chọn, chạm lại ô đang sáng để gỡ khối ra.</p>${kind==='c'?grp(S.cblk,'c','Căn cứ')+grp(S.nblk,'n','Mệnh đề'):grp(S.nblk,'n','Mệnh đề')+grp(S.cblk,'c','Căn cứ')}${K?'':`<button class="btn" id="q2chk" ${S.slots.every(s=>S.fill[s.key]!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
+  return `<div class="q2kho"><p class="tip">Chạm một ô để chọn, chạm ô đã điền để gỡ khối ra.</p>${kind==='c'?grp(S.cblk,'c','Căn cứ')+grp(S.nblk,'n','Mệnh đề'):grp(S.nblk,'n','Mệnh đề')+grp(S.cblk,'c','Căn cứ')}${K?'':`<button class="btn" id="q2chk" ${S.slots.every(s=>S.fill[s.key]!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
 function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$('#stage'),y=st.scrollTop,sx=G.q2.sx;
   if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([a,d])}catch(e){}
   const dn=q.type==='exdien'&&$('#qc .stem');if(dn){if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([dn])}catch(e){}dnStem(q)}
@@ -108,8 +108,8 @@ function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$
   Promise.all([tsP(a),tsP(d),dn?tsP(dn):0]).then(fix)}
 function q2Bind(q){const S=G.q2;
   if(Q2X[q.type]){Q2X[q.type].bind(q,S);const c=$('#q2chk');if(c)c.onclick=()=>q2Check(q);return}
-  $$('#q2a [data-ln]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const i=+b.dataset.ln;if(S.place[i]!=null&&S.sel===i){S.place[i]=null;S.sel=null}else S.sel=S.sel===i?null:i;q2Draw()});
-  $$('#q2a button[data-s]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const k=b.dataset.s;if(S.fill[k]!=null&&S.sel===k)delete S.fill[k];else S.sel=k;q2Draw()});
+  $$('#q2a [data-ln]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const i=+b.dataset.ln;if(S.place[i]!=null){S.place[i]=null;S.sel=i}else S.sel=S.sel===i?null:i;q2Draw()});
+  $$('#q2a button[data-s]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const k=b.dataset.s;if(S.fill[k]!=null)delete S.fill[k];S.sel=k;q2Draw()});
   $$('#dock [data-b]').forEach(b=>b.onclick=()=>{if(G.done)return;sfx.tap();const B=q2Blk(+b.dataset.b);
     if(q.type==='exsx'){const i=S.sel!=null?S.sel:S.place.indexOf(null);if(i>=0){S.place[i]=B.id;S.sel=null}}
     else{const s=S.slots.find(s=>s.key===S.sel&&s.kind===B.k)||S.slots.find(s=>s.kind===B.k&&S.fill[s.key]==null);if(!s)return;S.fill[s.key]=B.id;
@@ -208,9 +208,9 @@ const DN={don:'ô',dung:'Điền đúng:',
     return {blocks:shuffle(bl).map(b=>({...b,id:id++})),place:q.steps.map(()=>null),sel:0,dn:1}},
   full:(q,S)=>S.place.every(x=>x!=null),
   area:()=>'',
-  dock:(q,S)=>{const used=new Set(S.place.filter(x=>x!=null));return `<p class="tip">Kéo thẻ vào chỗ trống (hoặc chạm chỗ trống rồi chạm thẻ). Chạm lại chỗ đang sáng để gỡ thẻ.</p><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>`},
+  dock:(q,S)=>{const used=new Set(S.place.filter(x=>x!=null));return `<p class="tip">Kéo thẻ vào chỗ trống (hoặc chạm chỗ trống rồi chạm thẻ). Chạm thẻ đã đặt để gỡ ra.</p><div class="blks">${S.blocks.map(b=>`<button class="blk${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>`},
   bind:(q,S)=>{const dat=(id,k)=>{const j=S.place.indexOf(id);if(j>=0)S.place[j]=null;S.place[k]=id;const nx=S.place.indexOf(null);S.sel=nx>=0?nx:null;q2Draw()};
-    $$('#qc [data-drop]').forEach(b=>b.onclick=q2Cham(b=>{const k=+b.dataset.drop;if(S.place[k]!=null&&S.sel===k){S.place[k]=null}else S.sel=k;q2Draw()}));
+    $$('#qc [data-drop]').forEach(b=>b.onclick=q2Cham(b=>{const k=+b.dataset.drop;S.place[k]=null;S.sel=k;q2Draw()}));
     $$('#dock [data-b]').forEach(b=>b.onclick=q2Cham(b=>{const k=S.sel!=null?S.sel:S.place.indexOf(null);if(k>=0)dat(+b.dataset.b,k)}));
     q2Keo((id,k)=>dat(+id,+k))},
   score:(q,S)=>{S.mark={};const wrong=[];let ok=0;S.place.forEach((id,k)=>{const B=S.blocks.find(b=>b.id===id),good=B&&B.t===q.steps[k].t;S.mark[k]=good?'ok':'no';if(good)ok++;
