@@ -4,6 +4,7 @@ import { loadTopics, SPECIAL_TOPIC } from '@/lib/topics';
 import { danhSachHs, danhSachGv } from '@/lib/xep-hang';
 import { CHAT_SETTING_KEY, chatGrades } from '@/lib/chat-source';
 import { touchSeen, seenFor } from '@/lib/online-db';
+import { monBai, hocMon } from '@/lib/mon-bai.mjs';
 
 // ?co=dấu1.dấu2…: các bài máy học sinh đã lưu (client/kho-bai.js), máy chủ không gửi lại chữ của các bài đó.
 const daCo = s => s ? new Set(s.split('.').filter(x => /^[0-9a-z]{1,8}$/.test(x)).slice(0, 2000)) : null;
@@ -20,7 +21,7 @@ export async function GET(request) {
   const none = Promise.resolve({ data: null });
   const [catalog, asg, pl, accs, rep, st, seen] = await Promise.all([
     loadTopics(T, params.get('topics'), specialAccess, T ? '' : a.khoi, daCo(params.get('co'))),
-    db.from('ltt_assignments').select('id,class,levels,due_at,note,created_at,topic:ltt_topics(slug)'),
+    db.from('ltt_assignments').select('id,class,levels,due_at,note,created_at,topic:ltt_topics(slug,phan)'),
     // Người chơi: học sinh nhận top 50, bạn bè (lib/xep-hang.js), không còn cả danh sách; giáo viên nhận thẻ gọn của mọi em
     withPlayers ? (T ? danhSachGv(adminExec()).then(players => ({ players })) : danhSachHs(adminExec(), a)) : none,
     T && withPlayers ? db.from('ltt_accounts').select('id,name,khoi,mon,reset_req,is_default,active').eq('role', 'student') : none,
@@ -30,8 +31,8 @@ export async function GET(request) {
     // Đồng bộ cũng là một lần báo "còn đây" (lib/online-db.js); máy chỉ đồng bộ khi tab đang hiện.
     touchSeen(db, a)
   ]);
-  // Học sinh chỉ nhận bài giao của khối mình
-  const assignments = (asg.data || []).filter(x => x.topic && (T || !a.khoi || String(x.class) === String(a.khoi))).map(x => ({ id: x.id, khoi: x.class, topicId: x.topic.slug, levels: x.levels, due: x.due_at, note: x.note || '', created: x.created_at }));
+  // Học sinh chỉ nhận bài giao của khối mình và môn mình học (Toán/Anh, lib/bai-giao.js)
+  const assignments = (asg.data || []).filter(x => x.topic && (T || ((!a.khoi || String(x.class) === String(a.khoi)) && hocMon(a, monBai(x.topic.phan))))).map(x => ({ id: x.id, khoi: x.class, topicId: x.topic.slug, mon: monBai(x.topic.phan), levels: x.levels, due: x.due_at, note: x.note || '', created: x.created_at }));
   const players = withPlayers ? pl.players || [] : undefined;
   const tierDem = withPlayers && !T ? pl.tierDem : undefined, khoiTuan = withPlayers && !T ? pl.khoiTuan : undefined;
   const pub = x => ({ id: x.id, name: x.name, khoi: x.khoi, mon: x.mon, reset: x.reset_req, isDefault: x.is_default });

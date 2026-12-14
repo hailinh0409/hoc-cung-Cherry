@@ -2,6 +2,7 @@
 // Không import 'server-only' ở đây để script chạy được bằng node; chỉ máy chủ và GitHub Actions dùng file này.
 import webpush from 'web-push';
 import { tomTat } from './tom-tat.js';
+import { monBai, hocMon } from './mon-bai.mjs';
 
 const MAIL = 'mailto:hailinh0409@users.noreply.github.com';
 export const NHAC_CACH_GIO = 20;      // một máy nhận tối đa 1 lời nhắc trong 20 giờ (lịch chạy mỗi tối)
@@ -90,9 +91,9 @@ export function tinNhac(list, now = Date.now()) {
 }
 
 // Thông báo ngay khi thầy giao bài: gửi tới mọi máy của học sinh khối đó (đang hoạt động, có học Toán).
-export async function baoBaiMoi(db, { khoi, title, due }) {
+export async function baoBaiMoi(db, { khoi, mon = 'toan', title, due }) {
   const { data: accs } = await db.from('ltt_accounts').select('id,khoi,mon,active,role').eq('role', 'student').eq('khoi', String(khoi));
-  const ids = (accs || []).filter(a => a.active && (!a.mon || a.mon.includes('toan'))).map(a => a.id);
+  const ids = (accs || []).filter(a => a.active && hocMon(a, mon)).map(a => a.id);
   if (!ids.length) return { sent: 0 };
   const { data: subs, error } = await db.from('ltt_push_subs').select('endpoint,account_id,sub').in('account_id', ids);
   if (error) return { sent: 0 };
@@ -102,12 +103,12 @@ export async function baoBaiMoi(db, { khoi, title, due }) {
 // Nhắc học sinh chưa làm xong (chạy mỗi tối bằng GitHub Actions: scripts/nhac-bai.mjs).
 export async function nhacBai(db, now = Date.now()) {
   const [{ data: asg }, { data: subs, error: e1 }] = await Promise.all([
-    db.from('ltt_assignments').select('id,class,levels,due_at,created_at,topic:ltt_topics(slug,title,status,source)'),
+    db.from('ltt_assignments').select('id,class,levels,due_at,created_at,topic:ltt_topics(slug,title,status,source,phan)'),
     db.from('ltt_push_subs').select('endpoint,account_id,sub,last_nhac'),
   ]);
   if (e1) throw e1;
   const live = (asg || []).filter(a => a.topic && a.topic.status === 'published' && conNhac(a, now))
-    .map(a => ({ khoi: String(a.class), slug: a.topic.slug, title: a.topic.title, due_at: a.due_at,
+    .map(a => ({ khoi: String(a.class), mon: monBai(a.topic.phan), slug: a.topic.slug, title: a.topic.title, due_at: a.due_at,
       need: Math.min(Math.max(1, Number(a.levels) || 1), soMan(a.topic.source)) }));
   if (!live.length || !subs?.length) return { hocSinh: 0, sent: 0 };
   const byAcc = new Map();
@@ -120,11 +121,11 @@ export async function nhacBai(db, now = Date.now()) {
   const plOf = new Map((pls || []).map(p => [p.account_id, p]));
   let hocSinh = 0, sent = 0;
   for (const acc of accs || []) {
-    if (!acc.active || acc.role !== 'student' || (acc.mon && !acc.mon.includes('toan'))) continue;
+    if (!acc.active || acc.role !== 'student') continue;
     const mine = byAcc.get(acc.id) || [];
     const last = Math.max(0, ...mine.map(s => Date.parse(s.last_nhac || 0) || 0));
     if (now - last < NHAC_CACH_GIO * 36e5) continue;
-    const con = live.filter(a => a.khoi === String(acc.khoi) && !daXong(plOf.get(acc.id), a.slug, a.need))
+    const con = live.filter(a => a.khoi === String(acc.khoi) && hocMon(acc, a.mon) && !daXong(plOf.get(acc.id), a.slug, a.need))
       .sort((a, b) => String(a.due_at || '9').localeCompare(String(b.due_at || '9')));
     if (!con.length) continue;
     const r = await sendTo(db, mine, tinNhac(con, now));

@@ -41,6 +41,40 @@ test('nhacBai: chỉ nhắc em chưa làm', async () => {
     assert.equal(r.hocSinh, 1); // chỉ u2 (chưa làm)
   } finally { wp.sendNotification = goc; }
 });
+test('nhacBai: bài Toán chỉ nhắc em học Toán, bài Anh chỉ nhắc em học Anh (14/12/2026)', async () => {
+  const sent = [], tg = new Date(now - 24 * H).toISOString(), rows = {
+    ltt_assignments: [
+      { id: 1, class: '7', levels: 1, due_at: null, created_at: tg, topic: { slug: 't', title: 'Bài Toán', status: 'published', source: '', phan: 'dai-so' } },
+      { id: 2, class: '7', levels: 1, due_at: null, created_at: tg, topic: { slug: 'e', title: 'Unit 1', status: 'published', source: '', phan: 'anh' } }],
+    ltt_push_subs: ['toan', 'anh', 'ca', 'cu'].map(id => ({ endpoint: 'https://x/' + id, account_id: id, sub: { endpoint: 'https://x/' + id } })),
+    ltt_accounts: [
+      { id: 'toan', khoi: '7', active: true, role: 'student', mon: ['toan'] },
+      { id: 'anh', khoi: '7', active: true, role: 'student', mon: '["anh"]' },
+      { id: 'ca', khoi: '7', active: true, role: 'student', mon: ['toan', 'anh'] },
+      { id: 'cu', khoi: '7', active: true, role: 'student', mon: null }],
+    ltt_players: [{ account_id: 'ca', best: { 't|0': { st: 2, s: 80, t: 'x' } } }],
+  };
+  const q = t => { const o = { select: () => o, in: () => o, eq: () => o, update: () => o,
+    then: (r, j) => Promise.resolve({ data: rows[t] || [] }).then(r, j) }; return o; };
+  const wp = (await import('web-push')).default, goc = wp.sendNotification;
+  wp.sendNotification = async (s, body) => { sent.push([s, JSON.parse(body)]); };
+  process.env.VAPID_PUBLIC_KEY ||= 'k'; process.env.VAPID_PRIVATE_KEY ||= 'k';
+  try {
+    const r = await nhacBai({ from: q }, now);
+    assert.equal(r.hocSinh, 4);
+    const tin = Object.fromEntries(sent.map(([s, b]) => [s.endpoint.split('/').pop(), JSON.stringify(b)]));
+    assert.match(tin.toan, /Bài Toán/); assert.doesNotMatch(tin.toan, /Unit 1/);
+    assert.match(tin.anh, /Unit 1/); assert.doesNotMatch(tin.anh, /Bài Toán/);
+    assert.match(tin.ca, /Unit 1/); assert.doesNotMatch(tin.ca, /Bài Toán/); // đã xong bài Toán
+    assert.match(tin.cu, /Bài Toán/); assert.doesNotMatch(tin.cu, /Unit 1/); // chưa ghi môn = Toán
+  } finally { wp.sendNotification = goc; }
+});
+test('monBai, hocMon', async () => {
+  const { monBai, hocMon } = await import('../lib/mon-bai.mjs');
+  assert.equal(monBai('anh'), 'anh'); assert.equal(monBai('hinh-hoc'), 'toan'); assert.equal(monBai(undefined), 'toan');
+  assert.equal(hocMon({ mon: null }, 'toan'), true); assert.equal(hocMon({ mon: ['anh'] }, 'toan'), false);
+  assert.equal(hocMon({ mon: ['chuyen-toan', 'anh'] }, 'anh'), true);
+});
 test('conNhac: chờ vài giờ sau khi giao, nhắc tới 2 ngày sau hạn, bài không hạn nhắc 7 ngày', () => {
   assert.equal(conNhac({ created_at: new Date(now - (NHAC_CHO_GIO - 1) * H).toISOString() }, now), false);
   assert.equal(conNhac({ created_at: new Date(now - 24 * H).toISOString() }, now), true);
