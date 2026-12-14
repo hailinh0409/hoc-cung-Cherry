@@ -44,3 +44,6 @@ Thầy (14/12): đưa bài nghe vào môn Tiếng Anh; "Thử với Unit 5 Anh 9
 - Thầy: mỗi bài 18 câu là dài → rút về 15, cắt câu gần trùng (đã bỏ 67 câu đọc trùng ý với câu nghe hoặc với nhau; script /home/user/sc/cat.py không lưu).
 - Thêm bài \mannho{Nghe hiểu} trong trạm Đọc và Viết (trước Tổng hợp): 2 đoạn (hội thoại 160 từ, lời kể 136 từ), mỗi đoạn 6 câu (trắc nghiệm, True/False, điền một từ), theo thứ tự trong đoạn như đề thi.
 - Đoạn ≥40 từ: không chép cả đoạn vào lời giải (lib/latex.js), \loigiai trích câu chứa đáp án; app chỉ tự đọc ở câu đầu của đoạn, có thanh tiến trình (client/anh.js ngTr, .ngtt).
+
+## Đợt 3 (14/12, thầy chọn "Cắt đoạn ngắn")
+- Thầy thấy một đoạn nghe dài qua nhiều câu khó chịu → mỗi đoạn cắt 3 phần (~40–55 từ, 15–20 giây), mỗi phần 2 câu ngay sau; câu cuối nghe cả đoạn hỏi ý chính. Bài Nghe hiểu 14 câu. Không sửa app.
