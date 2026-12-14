@@ -1,6 +1,6 @@
 # Tiến độ: Nền sáng toàn app, chế độ tối tự động
 
-- Nhánh: `claude/project-thread-mlg6lf` · PR: (điền khi mở)
+- Nhánh: `claude/project-thread-mlg6lf` · PR: #316
 - Người đang làm: Claude · Cập nhật lần cuối: 14/12/2026
 - Trạng thái: đang làm
 
