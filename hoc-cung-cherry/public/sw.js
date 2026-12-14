@@ -8,7 +8,10 @@ let banMoi = false;
 const baoBanMoi = () => self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(c => c.postMessage('ban-moi')));
 self.addEventListener('message', e => { if (e.data === 'hoi-ban-moi' && banMoi && e.source) e.source.postMessage('ban-moi'); });
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// File âm sinh lại cùng tên (14/12/2026: sửa cách đọc live, project, row) → xoá bản cũ đã lưu mãi để tải bản mới
+const NGHE_DOI = ['0c290ce60d73e3a0', 'f7bf9794bcf9eee2', 'ebcc85eafcdf8200', '46698cd62ca30d48'];
+self.addEventListener('activate', e => e.waitUntil(Promise.all([self.clients.claim(),
+  caches.open(CACHE).then(c => Promise.all(NGHE_DOI.map(m => c.delete('/nghe/' + m + '.mp3'))))])));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
