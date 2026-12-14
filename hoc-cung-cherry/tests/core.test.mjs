@@ -91,3 +91,15 @@ test('tham số {{~e}}: số âm có ngoặc, số dương để trần', async 
   assert.equal(fill('3\\cdot{{~x}}^2', { x: 2 }), '3\\cdot2^2');
   assert.equal(fill('{{+x}} và {{x}}', { x: 4 }), '+4 và 4');
 });
+
+test('tham số: thập phân vô hạn in thành phân số, thập phân hữu hạn giữ nguyên', async () => {
+  const { fill } = await import('../lib/params.js');
+  assert.equal(fill('{{p/q}}', { p: 7, q: 3 }, 'ans'), '7/3');
+  assert.equal(fill('{{q/p}}', { p: 7, q: 3 }, 'ans'), '3/7');
+  assert.equal(fill('{{-p/q}}', { p: 4, q: 6 }, 'ans'), '-2/3');
+  assert.equal(fill('{{p/q}}', { p: 7, q: 3 }), '\\dfrac{7}{3}');
+  assert.equal(fill('{{p/q}}', { p: 5, q: 2 }, 'ans'), '2,5');
+  assert.equal(fill('{{p/q}}', { p: 6, q: 3 }, 'ans'), '2');
+  assert.equal(fill('{{sqrt(2)}}', {}, 'ans'), '1,414214');
+  assert.equal(fill('{{p/q}}', { p: 7, q: 3 }, 'tikz'), '2.3333');
+});

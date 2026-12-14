@@ -5,6 +5,7 @@
 //   %@ dieukien: a != b           điều kiện phải thỏa (thử lại tối đa 300 lần)
 //   \Neu{a \% 2 == 0} đặt trong một phương án / một ý Đúng-Sai: đúng khi biểu thức đúng (đáp án đổi theo số); nguyento(n) = 1 nếu n nguyên tố
 // Trong đề viết {{a}}, {{2*a+b}}, {{+b}} (luôn có dấu), {{~b}} (thay số: âm thì có ngoặc, dương để trần), {{ps(p, q)}} (phân số tối giản).
+// Kết quả là số thập phân vô hạn (vd {{p/q}} = 7/3) tự in thành phân số tối giản: đáp số "7/3", trong đề \dfrac{7}{3}.
 // Hình TikZ cũng dùng được {{...}} (toạ độ, góc, bán kính) để hình đổi theo số liệu: trong hình, số in dạng thập phân dấu chấm.
 // Mỗi bộ tham số cho một bản hình riêng, dịch sẵn từ trước (lib/figcode.js figBlocks liệt kê mọi bản bằng tikzVariants),
 // nên tham số có mặt trong hình phải lấy từ ngaunhien/chon với ít giá trị: tối đa HINH_TOI_DA bản hình mỗi câu.
@@ -144,9 +145,17 @@ export function sampleEnv(spec, rng = Math.random) {
 }
 
 // ---- in giá trị ----
+// Số thập phân vô hạn (7/3 = 2,333…) học sinh không gõ đúng được: nếu số là phân số mẫu ≤ 1000 thì đổi về phân số tối giản.
+// Số thập phân hữu hạn (5/2 = 2,5) vẫn in thập phân như cũ.
+function vohan(v) {
+  if (Number.isInteger(v) || !Number.isFinite(v) || Math.abs(Math.round(v * 1e6) / 1e6 - v) < 1e-12) return null;
+  for (let q = 2; q <= 1000; q++) { const p = Math.round(v * q); if (Math.abs(p / q - v) < 1e-9) return new Frac(p, q); }
+  return null;
+}
 function fmt(v, mode) {
   if (typeof v === 'boolean') return v ? 'đúng' : 'sai';
   if (mode === 'tikz') return String(Math.round(num(v) * 1e4) / 1e4);
+  if (!isF(v) && typeof v === 'number') v = vohan(v) || v;
   if (isF(v)) {
     if (v.q === 1) return String(v.p);
     if (mode === 'ans') return `${v.p}/${v.q}`;
