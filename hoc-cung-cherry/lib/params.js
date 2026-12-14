@@ -5,11 +5,13 @@
 //   %@ dieukien: a != b           điều kiện phải thỏa (thử lại tối đa 300 lần)
 //   \Neu{a \% 2 == 0} đặt trong một phương án / một ý Đúng-Sai: đúng khi biểu thức đúng (đáp án đổi theo số); nguyento(n) = 1 nếu n nguyên tố
 // Trong đề viết {{a}}, {{2*a+b}}, {{+b}} (luôn có dấu), {{~b}} (thay số: âm thì có ngoặc, dương để trần), {{ps(p, q)}} (phân số tối giản).
+// Nguyên chia nguyên ra thập phân vô hạn tự thành phân số: {{p/q}} với p=7, q=3 in đáp số 7/3, trong đề \dfrac{7}{3}; 5/2 vẫn in 2,5.
 // Hình TikZ cũng dùng được {{...}} (toạ độ, góc, bán kính) để hình đổi theo số liệu: trong hình, số in dạng thập phân dấu chấm.
 // Mỗi bộ tham số cho một bản hình riêng, dịch sẵn từ trước (lib/figcode.js figBlocks liệt kê mọi bản bằng tikzVariants),
 // nên tham số có mặt trong hình phải lấy từ ngaunhien/chon với ít giá trị: tối đa HINH_TOI_DA bản hình mỗi câu.
 
 const FUNCS = new Set(['ngaunhien', 'chon', 'ps', 'abs', 'min', 'max', 'ucln', 'bcnn', 'sqrt', 'tron', 'nguyento']);
+const E_NN = 'ngaunhien(a, b) cần a ≤ b nguyên', E_CHON = 'chon() cần ít nhất 1 giá trị';
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 
 // ---- số hữu tỉ ----
@@ -36,7 +38,8 @@ function arith(op, a, b) {
   }
   switch (op) {
     case '+': return a + b; case '-': return a - b; case '*': return a * b;
-    case '/': if (b === 0) throw new Error('chia cho 0'); return a / b;
+    // Nguyên chia nguyên ra thập phân vô hạn (7/3) thì giữ phân số: in 7/3, \dfrac{7}{3} (học sinh không gõ được 2,333…)
+    case '/': if (b === 0) throw new Error('chia cho 0'); return a * 1e6 % b && !(a % 1 || b % 1) ? new Frac(a, b) : a / b;
     case '%': return a % b; case '^': return a ** b;
   }
 }
@@ -104,10 +107,10 @@ function call(f, a, rng) {
   switch (f) {
     case 'ngaunhien': {
       const [lo, hi] = n;
-      if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo > hi) throw new Error('ngaunhien(a, b) cần a ≤ b nguyên');
+      if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo > hi) throw new Error(E_NN);
       return lo + Math.floor(rng() * (hi - lo + 1));
     }
-    case 'chon': if (!a.length) throw new Error('chon() cần ít nhất 1 giá trị'); return a[Math.floor(rng() * a.length)];
+    case 'chon': if (!a.length) throw new Error(E_CHON); return a[Math.floor(rng() * a.length)];
     case 'ps': return new Frac(n[0], n[1]);
     case 'abs': return isF(a[0]) ? new Frac(Math.abs(a[0].p), a[0].q) : Math.abs(n[0]);
     case 'min': return Math.min(...n); case 'max': return Math.max(...n);
@@ -214,9 +217,9 @@ function cacGiaTri(expr, env) {
   const m = expr.trim().match(/^(ngaunhien|chon)\s*\(([\s\S]*)\)$/);
   if (!m) return [evaluate(expr, env, khongNgauNhien)];
   const a = tachDoiSo(m[2]).map(x => evaluate(x, env, khongNgauNhien));
-  if (m[1] === 'chon') { if (!a.length) throw new Error('chon() cần ít nhất 1 giá trị'); return a; }
+  if (m[1] === 'chon') { if (!a.length) throw new Error(E_CHON); return a; }
   const [lo, hi] = a.map(num);
-  if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo > hi) throw new Error('ngaunhien(a, b) cần a ≤ b nguyên');
+  if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo > hi) throw new Error(E_NN);
   return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
 }
 // Giới hạn số bộ tham số khi dựng hình: máy chủ liệt kê lại mỗi lần dựng kho bài, nên giữ nhỏ (5000 bộ ≈ 40 ms).
