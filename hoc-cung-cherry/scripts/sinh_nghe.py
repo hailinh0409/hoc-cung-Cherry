@@ -46,12 +46,15 @@ t0 = time.time()
 for n, v in enumerate(viec, 1):
     am, sr = [], 24000
     for k, l in enumerate(v["luot"]):
-        a = tts.generate(l["t"], sid=SID[l["giong"]], speed=1.0)
-        if not len(a.samples):
-            raise SystemExit("Không đọc được: " + l["t"])
-        sr = a.sample_rate
         if k: am.append(np.zeros(int(sr * 0.45), dtype=np.float32))
-        am.append(np.array(a.samples, dtype=np.float32))
+        # Lượt dài (lời kể ~140 từ) đọc một lần dễ bị cắt hoặc đọc vội: chia theo câu (. ! ?), nghỉ 0,3 giây giữa câu.
+        for j, c in enumerate(x for x in re.split(r"(?<=[.!?])\s+", l["t"].strip()) if x):
+            a = tts.generate(c, sid=SID[l["giong"]], speed=1.0)
+            if not len(a.samples):
+                raise SystemExit("Không đọc được: " + c)
+            sr = a.sample_rate
+            if j: am.append(np.zeros(int(sr * 0.3), dtype=np.float32))
+            am.append(np.array(a.samples, dtype=np.float32))
     am.insert(0, np.zeros(int(sr * 0.12), dtype=np.float32))
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f: tmp = f.name
     sf.write(tmp, np.concatenate(am), sr)
