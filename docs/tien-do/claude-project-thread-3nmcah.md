@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-3nmcah` · PR: #286
 - Người đang làm: Claude · Cập nhật lần cuối: 14/12/2026
-- Trạng thái: đang làm
+- Trạng thái: đủ 67 file âm; chờ gộp và nạp Unit 5
 
 ## Bắt đầu từ đâu
 Mã phát âm đã xong (lệnh `\nghe{…}`, nút loa, tải trước, lưu đệm). Việc còn: chèn câu nghe vào `ngan-hang/tram-luyen/lop9/a9-u5.tex`, sinh file âm trên máy thầy (`scripts/sinh-nghe.mjs` + `scripts/sinh_nghe.py`), commit `public/nghe/*.mp3`, nạp Unit 5.
