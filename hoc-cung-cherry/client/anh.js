@@ -144,9 +144,13 @@ function ngheQ(q,qs){
   L.onclick=()=>phat(1);w.querySelector('.ngc').onclick=()=>phat(.75);
   // Đoạn nghe dài dùng chung nhiều câu (bài Nghe hiểu): chỉ tự đọc ở câu đầu của đoạn; có thanh tiến trình
   const tu=ngTr!==q.nghe;ngTr=q.nghe;
-  if(q.nghe.split(' ').length>=40){w.insertAdjacentHTML('beforeend','<i class="ngtt"><b></b></i>');const b=w.querySelector('.ngtt b');a.ontimeupdate=()=>{b.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'}}
+  // Rời màn làm bài (thoát, quay lại, sang trang khác) thì tắt tiếng (thầy báo 14/12: thoát app âm vẫn chạy)
+  const b=q.nghe.split(' ').length>=40&&(w.insertAdjacentHTML('beforeend','<i class="ngtt"><b></b></i>'),w.querySelector('.ngtt b'));
+  a.ontimeupdate=()=>{if(!w.isConnected||!w.closest('.scr.on')||document.hidden)return a.pause();if(b)b.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'}
   ngTai(m).then(u=>{if(a!==ngA)return;a.src=u;if(tu)setTimeout(()=>phat(1),300)},()=>a.onerror())}
 let ngTr=null;
+// Ẩn app (về màn hình chính, khoá máy, chuyển ứng dụng) thì dừng bài nghe
+for(const e of['visibilitychange','pagehide'])addEventListener(e,()=>{if((document.hidden||e==='pagehide')&&ngA)ngA.pause()});
 // Bản sao y hệt lib/nghe-ma.js (tests/nghe.test.mjs kiểm khớp): tên file âm theo câu đọc + bộ giọng
 function ngheMa(s){const str='k1:af_heart,am_michael|'+String(s).trim().replace(/\s+/g,' ');let h1=0x811c9dc5,h2=0x01000193;
   for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
