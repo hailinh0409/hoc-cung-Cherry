@@ -91,7 +91,9 @@ export function promoNghi(prh, to, day = vnDay()) {
   return null;
 }
 
-// Thách Đấu: điểm phong độ = trung bình tỉ lệ điểm trận của PD_N trận gần nhất × 1000 (đánh nhiều không tăng điểm)
+// Thách Đấu: điểm phong độ = trung bình tỉ lệ CÂU ĐÚNG của PD_N trận gần nhất × 1000 (đánh nhiều không tăng điểm).
+// Thầy chốt 15/12/2026: tính theo số câu đúng (trước đây theo điểm trận: mức câu, trừ câu sai, thưởng thời gian).
+export const tdhTran = (nOk, n) => (n > 0 ? Math.round(1000 * Math.max(0, Math.min(1, nOk / n))) / 1000 : 0);
 export const PD_N = 10, PD_MIN = 3;
 export const pdOf = h => { const a = (Array.isArray(h) ? h : []).slice(-PD_N).map(Number).filter(Number.isFinite); return a.length ? Math.round(1000 * a.reduce((s, x) => s + Math.max(0, Math.min(1, x)), 0) / a.length) : 0; };
 
@@ -160,7 +162,7 @@ export function tinhTran({ qs, kq, leftFrac, P, he = 1 }) {
   const t0 = tierOfP(P), mx = qs.reduce((s, q) => s + RANK_PTS[Math.min(3, q.level || 0)] * (1 + RANK_SPEED), 0);
   const RD = rankDelta({ score, max: mx, correct: nOk, n: qs.length, tier: t0 });
   const before = P.lp || 0, A = applyMatch({ tier: t0, lp: before, shield: P.shield || 0 }, Math.round(RD.d * Math.max(0, Math.min(1, he))));
-  const tdh = t0 >= TOP && !A.down ? [...(P.tdh || []), Math.round(1000 * Math.min(1, score / mx)) / 1000].slice(-PD_N) : (P.tdh || []);
+  const tdh = t0 >= TOP && !A.down ? [...(P.tdh || []), tdhTran(nOk, qs.length)].slice(-PD_N) : (P.tdh || []);
   return { score, sb, bonus: RD.bonus, nOk, n: qs.length, d: A.lp - before, t0, tier: A.tier, lp: A.lp, shield: A.shield, tdh };
 }
 // Bài kiểm tra thăng hạng: không thưởng thời gian; thoát giữa chừng (quit) là chưa đạt.

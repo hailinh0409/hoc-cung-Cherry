@@ -263,3 +263,12 @@ test('bài kiểm tra thăng hạng cần đủ câu mới', async () => {
   const st = await batDau(db2, a2, { kind: 'promo' }, T0);
   assert.equal(st.qs.length, PROMO_N);
 });
+
+// Thách Đấu (thầy chốt 15/12/2026): điểm phong độ theo tỉ lệ CÂU ĐÚNG, không theo điểm trận (mức câu, trừ câu sai, thưởng thời gian)
+test('Thách Đấu: phong độ ghi tỉ lệ câu đúng của trận', () => {
+  const qs = [0, 0, 1, 3].map(l => ({ type: 'ex', level: l }));
+  const r = tinhTran({ qs, kq: [true, false, true, null], leftFrac: 1, P: { tier: TIER_LP.length - 1, lp: 1250, tdh: [0.9] } });
+  assert.deepEqual(r.tdh, [0.9, 0.5], '2/4 câu đúng → 0,5 dù có thưởng thời gian');
+  const thap = tinhTran({ qs, kq: [true, true, true, true], leftFrac: 0, P: { tier: 3, lp: 400, tdh: [] } });
+  assert.deepEqual(thap.tdh, [], 'dưới Thách Đấu không ghi phong độ');
+});

@@ -2,6 +2,8 @@
 
 Thầy chốt bộ luật ngày 30/11/2026 và giao phiên chính làm mã. Các mục không nhắc tới thì giữ như cũ: mùa 30 ngày, tụt 2 bậc, thanh tiến trình, bài kiểm tra thăng hạng, phong độ Thách Đấu, trừ 1/3 điểm câu sai, giờ cả trận, không hiện đáp án.
 
+**Thách Đấu tính theo số câu đúng (chốt 15/12/2026):** điểm phong độ = tỉ lệ câu đúng (câu tính điểm) trung bình 10 trận gần nhất × 1000; không còn theo điểm trận (mức câu, trừ câu sai, thưởng thời gian). Các bậc dưới và thanh độ vững bậc giữ như cũ. Mã: `tdhTran` trong `lib/rank.js`.
+
 Thứ tự làm mã nên theo: 2 → 3 → 1 → 6 (cập nhật 05/12/2026: mục 1 và 3 viết lại) (mục 4 là việc soạn câu, mục 5 không có mã). Để sau (chưa bàn): độ khó câu tự điều chỉnh theo số liệu (kiểu Elo), phần thưởng cuối mùa. Luật cũ vẫn chạy trong mã (`lib/rank.js`, `lib/validate.js`, `client/app.js`: `ranked`, `startRank`, `rankPick`, `rankPools`, `startPromo`, `promoPicks`, `finish`) trừ những điều ghi dưới đây.
 
 ## 1. Câu trong Thi đấu: sai thì làm lại với số mới, đúng thì nghỉ (chốt 05/12/2026, thay bản 30/11/2026)
