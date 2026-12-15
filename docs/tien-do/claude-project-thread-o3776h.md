@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-o3776h` · PR: (xem PR nháp của nhánh)
 - Người đang làm: Claude · Cập nhật lần cuối: 15/12/2026
-- Trạng thái: đang làm (mã xong, đang chạy thử trên trình duyệt)
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Mã chính: `hoc-cung-cherry/client/qua.js` + `qua.css` (gói vào public/moi.js qua `scripts/gv-nguon.mjs`), `lib/cherry-vang.js` (CV_X, QUA_CAU, QUA_CB), `lib/validate.js` (cvNhan, bỏ xô quả). Chạy thử: `npm run db:local`, `npm run build:cf`, `npx wrangler dev` (xem memory chay-thu-app).
@@ -24,7 +24,7 @@ Thầy (15/12/2026): sửa giao diện giống game hơn. Dải trên màn làm 
 - [x] App: `client/qua.js`, `client/qua.css`, `client/app.js` (result, newG, hud, cvX, mergeP, myDoc, finish), `client/duong-man.js` (manKet), `client/tram.js`, `client/body.html`, `client/lesson.js`
 
 ## Đang làm dở
-- Chạy thử trên trình duyệt, chụp ảnh cho thầy.
+- Không có. Đã chạy thử cục bộ (Playwright): quả bay, combo 5, tổng kết, ôn lại không có quả. Ảnh ở project files qua-bay/
 
 ## Việc tiếp theo
 - Thầy thử trên điện thoại: hiệu ứng quả bay, âm, số quả; xem có cần chỉnh mức combo/giá.

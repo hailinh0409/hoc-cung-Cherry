@@ -9,6 +9,7 @@ const QUA_MODE={man:1,de:1,so:1};
 let quaCb=0,quaNoi=0,quaBan=0,khoGV=0;
 function quaVao(){if(!quaNoi)quaCb=0;quaNoi=0;if(G){G.qua=0;G.quaCb=0}khoVe()}
 function quaSai(){quaCb=0}
+function quaTiep(){quaNoi=1} // bấm Màn tiếp / Trạm tiếp: chuỗi combo nối sang màn sau
 const khoSo=()=>!P?0:ACC&&ACC.teacher?khoGV:bal();
 function khoVe(){const i=$('#khoI'),b=$('#khoN');if(!b)return;if(!i.firstChild)i.innerHTML=cvIco(26);if(!quaBan)b.textContent=khoSo()}
 function quaDung(q){if(!G||!QUA_MODE[G.mode]||!q||!q.key||!P)return;const gv=ACC&&ACC.teacher;P.qq=P.qq||{};
@@ -27,7 +28,7 @@ function quaBay(n,cb){const a=$('#app'),kho=$('#kho');if(!a)return;const A=a.get
   quaBan++;
   const nhan=(cls,html,x,y)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';a.appendChild(e);return e};
   // số "+5" nổi lên dưới quả; combo: dải chữ to giữa màn
-  const so=nhan('qso',`+${n}`,x0,y0+46);so.animate([{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-14px) scale(1.15)',opacity:1,offset:.25},{transform:'translate(-50%,-40px)',opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=()=>so.remove();
+  const so=nhan('qso',`+${n}`,x0+58,y0-18);so.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:'translate(0,-14px) scale(1.15)',opacity:1,offset:.25},{transform:'translate(0,-44px)',opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=()=>so.remove();
   if(cb){quaKen(cb);const c=nhan('qcombo',`<b>Combo ${quaCb}!</b><span>+${cb} quả thưởng</span>`,x0,y0-70);
     c.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(3deg)',opacity:1,offset:.18},{transform:'translate(-50%,-50%) scale(1)',offset:.3},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.8},{transform:'translate(-50%,-70%) scale(.9)',opacity:0}],{duration:1500}).onfinish=()=>c.remove()}
   let ve=0;

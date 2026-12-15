@@ -1883,7 +1883,7 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
    ${!pass||st<3?`<button class="btn ${pass?'alt':''}" id="r2">${TR?'Làm lại trạm này':'Làm lại bài này'}</button>`:''}${!TR&&hasTheory(t)?`<button class="btn alt thbtn" id="r4">${bookSVG} Xem lại lý thuyết</button>`:''}<button class="btn alt" id="r3">Về bản đồ</button>`);
   if(chest){sfx.win();confetti(160,.3)}
   $('#r4')&&($('#r4').onclick=()=>openTheoryReview(t,'Về kết quả'));
-  $('#r5')&&($('#r5').onclick=()=>{closeOvl();startTram(t,ntr)});
+  $('#r5')&&($('#r5').onclick=()=>{closeOvl();window.quaTiep&&quaTiep();startTram(t,ntr)});
   $('#r2')&&($('#r2').onclick=()=>{closeOvl();startLevel(i,PHn!=null&&!pass?PHn:undefined)});$('#r3').onclick=()=>{closeOvl();journey()}}
 // Xong phần 1 hoặc 2 của trạm luyện: thưởng nhỏ, đi tiếp phần sau hoặc nghỉ (lần sau vào trạm là vào phần sau)
 // Lời nhắc dưới phiếu khi chưa đủ 3 sao (luật tỉ lệ câu đúng)
