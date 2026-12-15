@@ -110,3 +110,14 @@ test('điểm chăm chỉ tuần (wk.xp) không tăng nhanh hơn XP', () => {
   const c = sanitize(b, { ...b, xp: 170, wk: { w: '2026-12-14', xp: 5000 } }, acc, 120000);
   assert.equal(c.wk.xp, 20, 'tuần mới chỉ được phần XP mới');
 });
+
+test('phần XP tuần ở Tiếng Anh (wk.xa) không vượt XP tuần, không tăng nhanh hơn XP; máy gửi thiếu thì giữ', () => {
+  const a = sanitize(null, { xp: 100, wk: { w: '2026-12-14', xp: 100, c: 5, xa: 999 } }, acc, 0);
+  assert.equal(a.wk.xa, 100);
+  const b = sanitize(a, { ...a, xp: 120, wk: { w: '2026-12-14', xp: 120, c: 6, xa: 5000 } }, acc, 60000);
+  assert.equal(b.wk.xa, 120);
+  const c = sanitize(b, { ...b, xp: 130, wk: { w: '2026-12-14', xp: 130, c: 7 } }, acc, 120000);
+  assert.equal(c.wk.xa, 120);
+  const d = sanitize(null, { xp: 10, wk: { w: '2026-12-14', xp: 10, c: 1 } }, acc, 0);
+  assert.equal(d.wk.xa, undefined);
+});

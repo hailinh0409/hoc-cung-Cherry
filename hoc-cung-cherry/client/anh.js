@@ -121,7 +121,7 @@ function anhThiDau(){window.MON_ANH=1;let s=$('#anhtd');
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv anhu-body" id="anhtdBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
   $('#anhtdBody').innerHTML=`<h2 class="tc-h">Thi đấu</h2>${anhSapCo('Thi đấu Tiếng Anh sắp có','Thầy đang chuẩn bị câu hỏi. Em học các Unit trước để sẵn sàng nhé!')}<button class="btn" id="anhTdHoc">Học tiếp</button>`;
   show('anhtd');$('#anhTdHoc').onclick=()=>{sfx.tap();anhTrang()}}
-// Xếp hạng ở môn Tiếng Anh: Chăm chỉ tính chung với Toán (client/trang-chu.js xepHang), bảng Thi đấu và Thử thách riêng của Tiếng Anh (chưa có)
+// Xếp hạng ở môn Tiếng Anh: mọi bảng riêng với Toán (15/12/2026: cả Chăm chỉ, theo wk.xa, client/trang-chu.js xepHang); Thi đấu và Thử thách chưa có
 function anhXh(t){$('#xhBody').innerHTML=anhSapCo(t==='atd'?'Bảng Thi đấu Tiếng Anh sắp có':'Bảng Thử thách Tiếng Anh sắp có',`Bảng này riêng cho Tiếng Anh, không chung với Toán. Khi có ${t==='atd'?'Thi đấu':'Thử thách'} Tiếng Anh, tên các em sẽ hiện ở đây.`);xhTab(t);show('xhang')}
 // Bài nghe (thầy chốt 14/12/2026): câu có \nghe{…} (lib/latex.js) phát file âm sinh sẵn /nghe/<ngheMa>.mp3 (scripts/sinh-nghe.mjs, giọng Kokoro).
 // Nút loa to (tự đọc khi câu hiện) + nút rùa đọc chậm 0,75×; nghe lại không giới hạn. Vào bài là tải ngầm mọi file âm của bài (vài chục KB),

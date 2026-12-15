@@ -65,7 +65,10 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // Điểm chăm chỉ tuần (wk.xp, bảng Xếp hạng 11/12/2026): không tăng nhanh hơn XP được nhận ở lần lưu này
   if (ob(n.wk)) {
     const ow = ob(o.wk) ? o.wk : {};
-    n.wk = { ...n.wk, xp: Math.max(0, Math.min(Math.floor(num(n.wk.xp)), (n.wk.w === ow.w ? num(ow.xp) : 0) + gain)) };
+    const cung = n.wk.w === ow.w;
+    n.wk = { ...n.wk, xp: Math.max(0, Math.min(Math.floor(num(n.wk.xp)), (cung ? num(ow.xp) : 0) + gain)) };
+    // Phần XP tuần ở môn Tiếng Anh (wk.xa, bảng Chăm chỉ tách Toán/Anh 15/12/2026): không vượt XP tuần, không tăng nhanh hơn XP nhận
+    if (n.wk.xa !== undefined || (cung && ow.xa !== undefined)) n.wk.xa = Math.max(0, Math.min(Math.floor(num(n.wk.xa !== undefined ? n.wk.xa : ow.xa)), n.wk.xp, (cung ? num(ow.xa) : 0) + gain));
   }
   // Thi đấu do máy chủ chấm (lib/thi-dau.js, 04/12/2026): bậc, điểm, khiên, phong độ, số trận, lịch sử trận, bài kiểm tra
   // thăng hạng chỉ máy chủ ghi; máy học sinh gửi lên thì bỏ. Ở đây chỉ còn xử lý sang mùa mới (mùa 30 ngày):

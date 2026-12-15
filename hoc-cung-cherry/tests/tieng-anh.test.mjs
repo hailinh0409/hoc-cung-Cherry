@@ -37,7 +37,9 @@ test('Tiếng Anh: đề ôn tập, Thi đấu riêng, Xếp hạng tách bảng
   assert.match(anh, /\^a\\d\+-de\(\\d\+\)\$/); // mã đề a<khối>-de<số>
   assert.match(anh, /window\.QA_MAP\.de=\[\]/); // làm đề Anh không tính nhiệm vụ đề Toán
   assert.match(tc, /if\(k==='rk'\)return window\.MON_ANH\?anhThiDau\(\):ranked\(\)/);
-  assert.match(tc, /data-xt="atd"/);
+  assert.match(tc, /data-xm="anh"/); // 15/12/2026: hàng Toán | Tiếng Anh, mọi bảng tách theo môn
+  assert.match(tc, /return xepHang\(x==='cc'\?'cc':'a'\+x\)/);
+  assert.match(app, /if\(window\.MON_ANH\)w\.xa=\(w\.xa\|\|0\)\+n/); // XP tuần phần Tiếng Anh
   assert.match(lt, /if\(id==='ade'\)return anhDe\(\)/);
   assert.match(app, /function onTap\(\)\{\n  if\(window\.MON_ANH&&window\.anhDe\)return anhDe\(\)/);
 });
