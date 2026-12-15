@@ -59,5 +59,5 @@ test('đề ôn tự luận dạng chat: \\dapso của từng ý, đáp số sai
   assert.match(parseGiaiMau('\\cau{a)}{x}\\dapso{abc}\\buocgiai{a}{b}{c}', true).errors.join(' | '), /phải là số nguyên/);
   assert.match(parseGiaiMau('\\cau{a)}{x}\\dapso{3}\\cau{b)}{y}\\buocgiai{a}{b}{c}', true).errors.join(' | '), /a\): có \\dapso nhưng chưa có \\buocgiai/);
   assert.deepEqual(parseGiaiMau('\\cau{a)}{x}\\dapso{3/4}{1}{vì}\\buocgiai{a}{b}{c}', true).errors, []);
-  assert.deepEqual([95, 90, 89, 70, 69, 0].map(cvTL), [3, 3, 2, 2, 1, 1]);
+  assert.deepEqual([95, 90, 89, 70, 69, 0].map(cvTL), [30, 30, 20, 20, 10, 10]);
 });

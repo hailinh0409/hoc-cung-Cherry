@@ -181,7 +181,7 @@ function startTram(t,i,mode=false){const tr=t.trams[i],L=lessonOf(t),body=$('#th
     onClose:()=>{sfx.tap();journey()},
     // bấm Kiểm tra quá nhanh (client/chat.js SAO_NHANH_MS): đếm theo trạm để thầy thấy ở Theo dõi
     onNhanh:()=>{if(GV())return;P.nh=P.nh||{};const k=key(t,i);P.nh[k]=(P.nh[k]||0)+1;save()},
-    onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.dung(),confetti(40,.45)):(sfx.sai(),navigator.vibrate&&navigator.vibrate(120))},
+    onSaoAnswer:(q,ok)=>{G={mode:'man',qs,t,i,k:0,miss:0,score:0,combo:0,hu:0,htot:0};recordQ(q,ok);ok?(sfx.dung(),window.quaDung&&quaDung(q)):(sfx.sai(),window.quaSai&&quaSai(),navigator.vibrate&&navigator.vibrate(120))},
     // câu tương tự cho lần làm thứ hai (câu không có tham số thì chat cho làm lại chính câu đó, gạch đáp án đã chọn sai)
     variant:q=>{try{return q.raw?inst(q.raw,{tid:t.id,level:0,title:t.title}):q}catch(e){return q}},
     /* Thang sao (thầy chốt 02/12/2026, chống bấm bừa; thay thang 30/11): chỉ tính câu đúng ngay lần đầu (saoThang).

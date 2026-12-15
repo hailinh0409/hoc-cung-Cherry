@@ -20,7 +20,7 @@ test('lỡ 1 ngày: dùng 1 đóng băng; lỡ 2 ngày cần 2', () => {
 
 test('mua đóng băng trừ quả, không quá trần, thiếu quả thì không được', () => {
   let d = sanitize(null, { st: { streak: 3, last_day: '2026-12-10', shields: 0 } }, acc, 0);
-  d = sanitize(d, { ...d, gc: 30 }, acc, 3600e3 * 10);
+  d = sanitize(d, { ...d, gc: 3 * FZ_GIA / 2 }, acc, 3600e3 * 10);
   const vi0 = d.gc0 + d.gcm + d.gc - d.gs;
   // mua 1: được
   let e = sanitize(d, { ...d, fzm: 1, st: { ...d.st, shields: 1 } }, acc, 3600e3 * 10 + 1000);
@@ -29,7 +29,7 @@ test('mua đóng băng trừ quả, không quá trần, thiếu quả thì khôn
   // tự sửa số đóng băng mà không trả quả: bị chặn
   const f = sanitize(e, { ...e, st: { ...e.st, shields: 2 } }, acc, 3600e3 * 10 + 2000);
   assert.equal(f.st.shields, 1); assert.equal(f.fzm, 1);
-  // ví còn 10 < giá: mua không được
+  // ví còn nửa giá: mua không được
   const g = sanitize(f, { ...f, fzm: 2, st: { ...f.st, shields: 2 } }, acc, 3600e3 * 10 + 3000);
   assert.equal(g.fzm, 1); assert.equal(g.st.shields, 1);
   assert.ok(FZ_MAX >= 2);

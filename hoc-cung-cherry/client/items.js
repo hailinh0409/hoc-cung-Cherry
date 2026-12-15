@@ -64,7 +64,8 @@ const BG_PAT=[['cham','Chấm bi',260,(c)=>Array.from({length:25},(_,i)=>`<circl
 const BG_PAT_COL=[['#ffe1e8','#ff9fb5'],['#dff2ff','#8fcdf3'],['#e3f8ea','#8edcae'],['#fff4d1','#f5c542']];
 const TITLES=[['Học trò chăm chỉ',100],['Mầm non toán học',100],['Bạn của Cherry',150],['Người leo núi',200],['Thợ săn kho báu',300],['Chiến binh phân số',300],['Kẻ diệt câu sai',350],['Thánh nhẩm',400],['Vua tính nhanh',450],['Phù thủy phương trình',500],['Nhà thám hiểm hình học',500],['Bậc thầy hằng đẳng thức',600],['Chuyên gia căn thức',600],['Kiến trúc sư tam giác',700],['Thuyền trưởng đồ thị',700],['Người giải mã',800],['Hiệp sĩ chứng minh',900],['Nhà vô địch lớp',1000],['Cú đêm chăm học',1000],['Tia chớp',1200],['Bộ óc thiên tài',1500],['Huyền thoại Ngọc Linh',3000],['Đại sư toán học',4000],['Siêu sao Cherry',5000]];
 const ITEMS=[],ITEM={};
-const addI=x=>{x.price=x.price>0?Math.max(1,Math.round(x.price/10)):0;x.rar=x.rar??rarOf(x.price);ITEMS.push(x);ITEM[x.id]=x};
+// 15/12/2026: giá nhân 10 theo mức thưởng mới (lib/cherry-vang.js CV_X); độ hiếm vẫn tính theo giá trước khi nhân
+const addI=x=>{const p=x.price>0?Math.max(1,Math.round(x.price/10)):0;x.rar=x.rar??rarOf(p);x.price=p*10;ITEMS.push(x);ITEM[x.id]=x};
 const COLS_BY={hat:[0,1,2,3,4,5,6,7,9],glass:[0,4,5,6,7,9],acc:[0,2,3,4,5,6,9],frame:[0,2,3,4,5,6,9]};
 const mul=k=>k===9?2:k===7?1.25:1; // Kim ×2 (trước 01/12/2026 là ×3)
 const r10=x=>Math.round(x/10)*10;
