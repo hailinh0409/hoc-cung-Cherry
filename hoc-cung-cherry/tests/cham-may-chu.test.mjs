@@ -263,3 +263,27 @@ test('bài kiểm tra thăng hạng cần đủ câu mới', async () => {
   const st = await batDau(db2, a2, { kind: 'promo' }, T0);
   assert.equal(st.qs.length, PROMO_N);
 });
+
+// Thách Đấu (thầy chốt 15/12/2026): điểm phong độ theo tỉ lệ CÂU ĐÚNG, không theo điểm trận (mức câu, trừ câu sai, thưởng thời gian)
+test('Thách Đấu: phong độ ghi tỉ lệ câu đúng của trận', () => {
+  const qs = [0, 0, 1, 3].map(l => ({ type: 'ex', level: l }));
+  const r = tinhTran({ qs, kq: [true, false, true, null], leftFrac: 1, P: { tier: TIER_LP.length - 1, lp: 1250, tdh: [0.9] } });
+  assert.deepEqual(r.tdh, [0.9, 0.5], '2/4 câu đúng → 0,5 dù có thưởng thời gian');
+  const thap = tinhTran({ qs, kq: [true, true, true, true], leftFrac: 0, P: { tier: 3, lp: 400, tdh: [] } });
+  assert.deepEqual(thap.tdh, [], 'dưới Thách Đấu không ghi phong độ');
+});
+
+// Thách Đấu (thầy chốt 15/12/2026): trận thoát giữa chừng không tính; tụt khi phong độ dưới 700 từ 5 trận
+test('Thách Đấu: trận thoát không tính, phong độ thấp mới tụt', async () => {
+  const { pdOf, sauTran, TOP, PD_TUT } = await import('../lib/rank.js');
+  const qs = Array.from({ length: 10 }, () => ({ type: 'ex', level: 2 }));
+  const P = { tier: TOP, lp: 1200, shield: 0, tdh: [0.8, 0.8, 0.8, 0.8] };
+  const th = tinhTran({ qs, kq: Array(10).fill(null), leftFrac: 0, P, thoat: true });
+  assert.deepEqual([th.tier, th.lp, th.tdh], [TOP, 1200, [0.8, 0.8, 0.8, 0.8]], 'thoát: không vào phong độ, không đổi bậc');
+  const du = tinhTran({ qs, kq: Array(10).fill(null), leftFrac: 0, P: { ...P, tdh: [1, 1, 1, 1] } });
+  assert.deepEqual([du.tier, du.tdh], [TOP, [1, 1, 1, 1, 0]], 'nộp đủ mà 0 câu đúng thì vẫn tính');
+  const kem = sauTran({ tier: TOP, lp: 1250, shield: 0, tdh: [0.6, 0.6, 0.6, 0.6] }, 5, 6, 10);
+  assert.ok(pdOf([0.6, 0.6, 0.6, 0.6, 0.6]) < PD_TUT);
+  assert.deepEqual([kem.tier, kem.down, kem.tdh], [TOP - 1, true, []], 'phong độ dưới 700 từ 5 trận thì tụt');
+  assert.equal(sauTran({ tier: TOP, lp: 1200, shield: 0, tdh: [0.5] }, -20, 5, 10).tier, TOP, 'mới 2 trận chưa xét tụt');
+});

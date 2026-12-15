@@ -91,9 +91,20 @@ export function promoNghi(prh, to, day = vnDay()) {
   return null;
 }
 
-// Thách Đấu: điểm phong độ = trung bình tỉ lệ điểm trận của PD_N trận gần nhất × 1000 (đánh nhiều không tăng điểm)
+// Thách Đấu: điểm phong độ = trung bình tỉ lệ CÂU ĐÚNG của PD_N trận gần nhất × 1000 (đánh nhiều không tăng điểm).
+// Thầy chốt 15/12/2026: tính theo số câu đúng (trước đây theo điểm trận: mức câu, trừ câu sai, thưởng thời gian).
+export const tdhTran = (nOk, n) => (n > 0 ? Math.round(1000 * Math.max(0, Math.min(1, nOk / n))) / 1000 : 0);
 export const PD_N = 10, PD_MIN = 3;
 export const pdOf = h => { const a = (Array.isArray(h) ? h : []).slice(-PD_N).map(Number).filter(Number.isFinite); return a.length ? Math.round(1000 * a.reduce((s, x) => s + Math.max(0, Math.min(1, x)), 0) / a.length) : 0; };
+// Tụt khỏi Thách Đấu (thầy chốt 15/12/2026): không dùng thanh độ vững bậc nữa; đủ PD_TUT_N trận mà phong độ dưới PD_TUT thì xuống Đại Cao Thủ.
+export const PD_TUT = 700, PD_TUT_N = 5;
+// Sau một trận được d điểm thi đấu, nOk/n câu đúng: bậc, thanh, bảo vệ, lịch sử phong độ mới.
+export function sauTran(P, d, nOk, n) {
+  if (P.tier < TOP) return { ...applyMatch(P, d), tdh: P.tdh };
+  const h = [...P.tdh, tdhTran(nOk, n)].slice(-PD_N);
+  return h.length >= PD_TUT_N && pdOf(h) < PD_TUT ? { tier: TOP - 1, lp: TIER_LP[TOP] - RANK_DOWN, shield: 0, down: true, tdh: [] }
+    : { tier: TOP, lp: Math.max(TIER_LP[TOP], Math.min(TOP_CAP, P.lp + d)), shield: Math.max(0, P.shield - 1), tdh: h };
+}
 
 export function seasonOf(day = vnDay()) {
   const k = Math.max(0, Math.floor(dayDiff(SEASON0, day) / SEASON_DAYS));
@@ -152,16 +163,16 @@ export function chamCau(q, a) {
 // Điểm một trận (thi đấu thường) như client trước đây: đúng +RANK_PTS, sai −1/3, chưa làm 0; điểm trận không âm;
 // thưởng thời gian theo thời gian còn dư; rồi điểm thi đấu cộng/trừ (rankDelta) và bậc mới (applyMatch).
 // he: phần câu tính điểm trong trận (câu mới / cả trận, thầy chốt 05/12/2026): trận ít câu mới thì cộng/trừ ít đi theo tỉ lệ
-export function tinhTran({ qs, kq, leftFrac, P, he = 1 }) {
+// thoat: thoát giữa chừng / tắt app (thầy chốt 15/12/2026): ở Thách Đấu trận này không tính (không vào phong độ, không đổi bậc)
+export function tinhTran({ qs, kq, leftFrac, P, he = 1, thoat = false }) {
   let score = 0, nOk = 0;
   qs.forEach((q, i) => { const lv = Math.min(3, q.level || 0), g = kq[i]; if (g === true) { nOk++; score += RANK_PTS[lv]; } else if (g === false) score -= wrongPenalty(RANK_PTS[lv]); });
   score = Math.max(0, score);
   const sb = speedBonus(score, leftFrac); score += sb;
   const t0 = tierOfP(P), mx = qs.reduce((s, q) => s + RANK_PTS[Math.min(3, q.level || 0)] * (1 + RANK_SPEED), 0);
   const RD = rankDelta({ score, max: mx, correct: nOk, n: qs.length, tier: t0 });
-  const before = P.lp || 0, A = applyMatch({ tier: t0, lp: before, shield: P.shield || 0 }, Math.round(RD.d * Math.max(0, Math.min(1, he))));
-  const tdh = t0 >= TOP && !A.down ? [...(P.tdh || []), Math.round(1000 * Math.min(1, score / mx)) / 1000].slice(-PD_N) : (P.tdh || []);
-  return { score, sb, bonus: RD.bonus, nOk, n: qs.length, d: A.lp - before, t0, tier: A.tier, lp: A.lp, shield: A.shield, tdh };
+  const before = P.lp || 0, A = thoat && t0 >= TOP ? { tier: t0, lp: before, shield: P.shield || 0, tdh: P.tdh || [] } : sauTran({ tier: t0, lp: before, shield: P.shield || 0, tdh: P.tdh || [] }, Math.round(RD.d * Math.max(0, Math.min(1, he))), nOk, qs.length);
+  return { score, sb, bonus: RD.bonus, nOk, n: qs.length, d: A.lp - before, t0, tier: A.tier, lp: A.lp, shield: A.shield, tdh: A.tdh };
 }
 // Bài kiểm tra thăng hạng: không thưởng thời gian; thoát giữa chừng (quit) là chưa đạt.
 export function tinhPromo({ qs, kq, P, to, quit }) {
