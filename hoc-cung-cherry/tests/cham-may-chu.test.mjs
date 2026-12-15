@@ -272,3 +272,16 @@ test('Thách Đấu: phong độ ghi tỉ lệ câu đúng của trận', () => 
   const thap = tinhTran({ qs, kq: [true, true, true, true], leftFrac: 0, P: { tier: 3, lp: 400, tdh: [] } });
   assert.deepEqual(thap.tdh, [], 'dưới Thách Đấu không ghi phong độ');
 });
+
+// Thách Đấu (thầy chốt 15/12/2026): một lần thoát trận không tụt; phong độ bỏ trận kém nhất; tụt khi phong độ dưới 700 từ 5 trận
+test('Thách Đấu: thoát một trận không tụt, phong độ thấp mới tụt', async () => {
+  const { pdOf, sauTran, TOP, PD_TUT } = await import('../lib/rank.js');
+  assert.equal(pdOf([0.8, 0.8, 0.8]), 800, 'dưới 5 trận: không bỏ trận nào');
+  assert.equal(pdOf([0.8, 0.8, 0.8, 0.8, 0]), 800, 'từ 5 trận: bỏ trận kém nhất');
+  const vua = sauTran({ tier: TOP, lp: 1200, shield: 0, tdh: [0.8, 0.8, 0.8, 0.8] }, -20, 0, 10);
+  assert.equal(vua.tier, TOP, 'một trận 0 câu đúng (thoát) không tụt');
+  const kem = sauTran({ tier: TOP, lp: 1250, shield: 0, tdh: [0.6, 0.6, 0.6, 0.6] }, 5, 6, 10);
+  assert.ok(pdOf([0.6, 0.6, 0.6, 0.6, 0.6]) < PD_TUT);
+  assert.deepEqual([kem.tier, kem.down, kem.tdh], [TOP - 1, true, []], 'phong độ dưới 700 từ 5 trận thì tụt');
+  assert.equal(sauTran({ tier: TOP, lp: 1200, tdh: [0.5] }, -20, 5, 10).tier, TOP, 'mới 2 trận chưa xét tụt');
+});

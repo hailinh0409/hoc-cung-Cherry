@@ -19,8 +19,11 @@ Thầy (15/12/2026): "Luật thách đấu tính điểm theo số câu đúng",
 - [x] Kiểm thử — `tests/cham-may-chu.test.mjs`
 - [x] Ghi luật — `docs/thi-dau/luat.md`
 
+- [x] Thầy báo một em thoát trận một lần là tụt khỏi Thách Đấu (thoát/tắt app: máy chủ chấm 0 câu đúng, thanh độ vững trừ 20). Sửa theo phương án đề xuất (thẻ chờ thầy chọn): `pdOf` từ 5 trận bỏ trận kém nhất; `sauTran` bỏ thanh độ vững ở Thách Đấu, đủ 5 trận mà phong độ dưới 700 (`PD_TUT`) thì xuống Đại Cao Thủ.
+
 ## Việc tiếp theo
-- Hỏi thầy: thanh "độ vững bậc" (lp) ở Thách Đấu vẫn cộng/trừ theo điểm trận cũ; có đổi sang số câu đúng không.
+- Thầy có thể chọn phương án khác trên thẻ: (2) giữ thanh độ vững, Thách Đấu trừ tối đa 5/trận; (3) chỉ bỏ trận kém nhất.
+- `public/app.html` còn dư ~31 byte so với trần 1006 KB.
 - Các trận cũ trong `tdh` (tối đa 10) vẫn là tỉ lệ điểm trận kiểu cũ; tự thay dần sau 10 trận. Nếu thầy muốn có thể xoá `tdh` khi gộp.
 
 ## Còn lại
