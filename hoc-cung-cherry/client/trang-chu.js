@@ -33,7 +33,7 @@ function gnavVe(id){const el=$('#gnav');if(!el)return;id=id||($('.scr.on')||{}).
 function gnavDi(k,id){if(k==='lt'){GN_LT=!GN_LT;return gnavVe(id)}GN_LT=false;
   if(k==='home'){if(!curK||curK===CHUYEN_TOAN||gradeLocked(curK))return grades();return journey()}
   if(k==='nv')return nhiemVu();if(k==='rk')return window.MON_ANH?anhThiDau():ranked(); // Thi đấu Tiếng Anh tách khỏi Toán (client/anh.js, 13/12/2026)
-  if(k==='xh')return xepHang('cc')}
+  if(k==='xh'){xhMon=window.MON_ANH?'anh':'toan';return xepHang('cc')}}
 
 /* ---------- Trang Nhiệm vụ (một trang riêng thay cho bảng bật lên) ---------- */
 function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.className='scr';s.id='nvu';
@@ -55,24 +55,30 @@ function nhiemVu(){if(!$('#nvu')){const s=document.createElement('section');s.cl
    một câu chỉ tính lần đúng đầu trong ngày; máy chủ chặn điểm tuần tăng nhanh hơn XP (lib/validate.js). Bảng Thi đấu riêng vẫn ở trang Thi đấu. */
 // Hai tab trong mục Xếp hạng (thầy chốt 11/12/2026): Chăm chỉ (mặc định khi bấm Xếp hạng) | Thi đấu (bảng bậc Thi đấu, client/app.js board,
 // chuyển từ trang Thi đấu sang đây). board() gọi xhTab('board') để chèn đầu trang và tab.
+// Toán và Tiếng Anh là hai bảng riêng (thầy chốt 15/12/2026): xhMon chọn môn, mặc định môn đang học (bấm Xếp hạng ở môn nào thì mở bảng môn đó).
+// Em học cả hai môn (và thầy) có thêm hàng "Toán | Tiếng Anh" để chuyển; em học một môn chỉ thấy bảng môn đó.
+let xhMon='toan';
+const xhMonOf=()=>!hasMon('anh')?'toan':!hasMon('toan')?'anh':xhMon;
 function xhTab(id){const B=id==='board'?$('#boardBody'):$('#xhBody');if(!B)return;
-  // Môn Tiếng Anh (thầy chốt 13/12/2026): Chăm chỉ chung với Toán; Thi đấu, Thử thách là bảng riêng của Tiếng Anh (client/anh.js anhXh)
-  if(window.MON_ANH&&id!=='board'){const on=x=>(id==='atd'?'td':id==='att'?'tt':'cc')===x?'on':'';
-    B.insertAdjacentHTML('afterbegin',`<h2 class="tc-h">Xếp hạng</h2><div class="seg xh-tab"><button type="button" data-xt="cc" class="${on('cc')}">Chăm chỉ</button><button type="button" data-xt="atd" class="${on('td')}">Thi đấu</button><button type="button" data-xt="att" class="${on('tt')}">Thử thách</button></div>`);
-    B.querySelectorAll('[data-xt]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;sfx.tap();xepHang(b.dataset.xt)});return}
+  if(id==='board'||id==='tt')xhMon='toan';else if(id==='atd'||id==='att')xhMon='anh';
+  const anh=xhMonOf()==='anh',hai=hasMon('anh')&&hasMon('toan');
   if(id==='board'&&!$('#board [data-ubar]')){const u=document.createElement('div');u.className='ubar';u.dataset.ubar='';$('#board').insertBefore(u,B);ubar(u)}
   // Tab thứ ba (thầy chốt 12/12/2026): top 10 Thử thách (client/thu-thach.js ttXh); còn một trò thì tab mang tên trò (Nối nhanh)
-  const H=ttMo()?ttHien():[],on=x=>(id==='board'?'td':id==='tt'?'tt':'cc')===x?'on':'';
-  B.insertAdjacentHTML('afterbegin',`<h2 class="tc-h">Xếp hạng</h2><div class="seg xh-tab"><button type="button" data-xt="cc" class="${on('cc')}">Chăm chỉ</button><button type="button" data-xt="td" class="${on('td')}">Thi đấu</button>${H.length?`<button type="button" data-xt="tt" class="${on('tt')}">${H.length>1?'Thử thách':H[0][1].n}</button>`:''}</div>`);
-  B.querySelectorAll('[data-xt]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;sfx.tap();if(b.dataset.xt==='td'){boardT=null;board()}else xepHang(b.dataset.xt)})}
+  // Tiếng Anh (13/12/2026): Thi đấu, Thử thách là bảng riêng (client/anh.js anhXh, chưa có nội dung)
+  const H=anh?[[0,{n:'Thử thách'}]]:ttMo()?ttHien():[],cur=id==='board'||id==='atd'?'td':id==='tt'||id==='att'?'tt':'cc',on=x=>cur===x?'on':'';
+  B.insertAdjacentHTML('afterbegin',`<h2 class="tc-h">Xếp hạng</h2>${hai?`<div class="seg xh-mon"><button type="button" data-xm="toan" class="${anh?'':'on'}">Toán</button><button type="button" data-xm="anh" class="${anh?'on':''}">Tiếng Anh</button></div>`:''}<div class="seg xh-tab"><button type="button" data-xt="cc" class="${on('cc')}">Chăm chỉ</button><button type="button" data-xt="td" class="${on('td')}">Thi đấu</button>${H.length?`<button type="button" data-xt="tt" class="${on('tt')}">${H.length>1?'Thử thách':H[0][1].n}</button>`:''}</div>`);
+  const di=x=>{sfx.tap();if(xhMon==='anh')return xepHang(x==='cc'?'cc':'a'+x);if(x==='td'){boardT=null;return board()}xepHang(x)};
+  B.querySelectorAll('[data-xt]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;di(b.dataset.xt)});
+  B.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;xhMon=b.dataset.xm;di(cur==='tt'&&xhMon==='toan'&&!H.length?'cc':cur)})}
 const XH_TOP=10,XH_QUANH=2,XH_MAX=50; // XH_MAX: máy chủ chỉ gửi top 50 tuần (lib/xep-hang.js TOP_N), dưới đó không đánh số
 let xhT='cc'; // tab đang mở trong mục Xếp hạng: cc Chăm chỉ | tt Thử thách; bảng làm mới (app.js onSnapshot) thì giữ tab
 function xepHang(t){if(t)xhT=t;if(!$('#xhang')){const s=document.createElement('section');s.className='scr';s.id='xhang';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv" id="xhBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
-  if(xhT[0]==='a'){if(window.MON_ANH)return anhXh(xhT);xhT='cc'} // atd/att: bảng Thi đấu, Thử thách riêng của Tiếng Anh
-  if(window.MON_ANH&&xhT==='tt')xhT='cc';
+  const anh=xhMonOf()==='anh';
+  if(xhT[0]==='a'){if(anh)return anhXh(xhT);xhT='cc'} // atd/att: bảng Thi đấu, Thử thách riêng của Tiếng Anh
+  if(anh&&xhT==='tt')xhT='cc';
   if(xhT==='tt'&&ttMo()&&ttHien().length)return ttXh();
-  const me=ACC.id,w=weekId(),diem=p=>p.wk&&p.wk.w===w?Math.floor(p.wk.xp||0):0;
+  const me=ACC.id,w=weekId(),diem=p=>p.wk&&p.wk.w===w?Math.max(0,Math.floor(anh?p.wk.xa||0:(p.wk.xp||0)-(p.wk.xa||0))):0; // XP tuần theo môn: wk.xa phần Tiếng Anh (client/app.js addXP)
   const meDoc={...(PLAYERS.find(p=>p.id===me)||{}),id:me,name:ACC.name,khoi:ACC.khoi,nick:P.nick,avatar:P.avatar,eq:P.eq,wk:wkE()};
   const all=[...PLAYERS.filter(p=>p.id!==me),...(ACC.teacher?[]:[meDoc])];
   const rows=all.filter(p=>diem(p)>0).sort((a,b)=>diem(b)-diem(a)||(a.nick||a.name||'').localeCompare(b.nick||b.name||'','vi'));
@@ -85,7 +91,7 @@ function xepHang(t){if(t)xhT=t;if(!$('#xhang')){const s=document.createElement('
   // Học sinh: top 10, rồi ⋯ và 2 bạn trên, 2 bạn dưới mình; thầy: toàn bộ
   const hien=ACC.teacher?rows.map((_,i)=>i):[...new Set([...rows.slice(0,XH_TOP).map((_,i)=>i),...(hang>=0?rows.map((_,i)=>i).slice(Math.max(0,hang-XH_QUANH),hang+XH_QUANH+1):[])])],ds=[];
   hien.forEach((i,n)=>{if(n&&i>hien[n-1]+1)ds.push('<div class="xh-cach">⋯</div>');ds.push(row(rows[i],i))});
-  $('#xhBody').innerHTML=`<p class="xh-sub">Làm gì cũng có XP. Làm mới sau ${con} ngày.</p>${the}
+  $('#xhBody').innerHTML=`<p class="xh-sub">${anh?'Học Tiếng Anh':'Học Toán'} để có XP. Làm mới sau ${con} ngày.</p>${the}
     <div class="xh-ds">${rows.length?ds.join(''):'<div class="tempty">Tuần này chưa ai có điểm. Em mở màn đầu tiên nhé!</div>'}</div>`;
   xhTab('xhang');show('xhang');
   $$('#xhBody [data-p]').forEach(b=>b.onclick=()=>{sfx.tap();profFrom='xh';profile(b.dataset.p)})}

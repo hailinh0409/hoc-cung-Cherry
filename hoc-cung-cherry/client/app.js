@@ -1387,7 +1387,7 @@ let profId=null;
 /* ---------- XP, tuần, mùa giải ---------- */
 function weekId(){const t=vnDay(),d=new Date(t+'T00:00:00Z');return addDays(t,-((d.getUTCDay()+6)%7))}
 function wkE(){const w=weekId();if(!P.wk||P.wk.w!==w)P.wk={w,xp:0,c:0,lv:0};return P.wk}
-function addXP(n){P.xp=(P.xp||0)+n;wkE().xp+=n}
+function addXP(n){P.xp=(P.xp||0)+n;const w=wkE();w.xp+=n;if(window.MON_ANH)w.xa=(w.xa||0)+n} // wk.xa: phần XP tuần kiếm ở môn Tiếng Anh, bảng Chăm chỉ tách Toán/Anh (15/12/2026)
 /* ---------- Quả Cherry vàng (lib/cherry-vang.js, thầy chốt 01/12/2026): tiền mua đồ; XP chỉ để lên cấp ---------- */
 const cvIco=(s=18)=>`<svg class="cvi" viewBox="0 0 20 20" width="${s}" height="${s}" aria-hidden="true"><path d="M5.6 11C6.6 6.6 9 3.4 12.6 1.6M14.4 12C14.2 7.6 13.6 4.4 12.6 1.6" stroke="#7a4b0c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="5.4" cy="14" r="4.6" fill="#ffc928" stroke="#9a5d00" stroke-width="1.1"/><circle cx="14.4" cy="14.6" r="4.6" fill="#ffc928" stroke="#9a5d00" stroke-width="1.1"/><ellipse cx="4" cy="12.4" rx="1.2" ry=".8" fill="#fff" opacity=".85"/><ellipse cx="13" cy="13" rx="1.2" ry=".8" fill="#fff" opacity=".85"/></svg>`;
 const cvGia=own=>Object.keys(own||{}).reduce((s,id)=>{const it=ITEM[id];return s+(it&&!it.special?it.price:0)},0);

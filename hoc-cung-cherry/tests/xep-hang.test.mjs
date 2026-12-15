@@ -139,3 +139,16 @@ test('Thử thách: điểm Đố IQ được lưu, máy thầy và máy học s
   assert.deepEqual(kl(hs.players), ['b1:30:112', 'b2:0:95']);
   assert.ok(hs.players.filter(p => p.id !== 'me').every(p => p.name), 'máy học sinh có tên (biệt danh hoặc tên tạm)');
 });
+
+test('Chăm chỉ tách Toán / Tiếng Anh (15/12/2026): em XP Anh cao có trong top Anh dù XP tổng thấp; em chỉ học Anh không chiếm top Toán', async () => {
+  const { exec, db } = await lop(120);
+  // em h7: XP tuần 7, toàn bộ ở Tiếng Anh; em h100: XP tuần 100, 90 ở Tiếng Anh (Toán còn 10)
+  for (const [id, xp, xa] of [['h7', 7, 7], ['h100', 100, 90]]) {
+    const data = { name: id, khoi: '8', xp: 500, wk: { w: W, xp, c: 1, xa }, st: {} };
+    await db.from('ltt_players').upsert({ account_id: id, data, ...cotXepHang(data) });
+  }
+  const r = await danhSachHs(exec, { id: 'h0', khoi: '9' }, { day: DAY });
+  assert.ok(r.players.some(p => p.id === 'h7' && p.wk.xa === 7), 'top Anh có em h7');
+  const sq = await exec(`SELECT account_id FROM ltt_players WHERE wk_w = ? ORDER BY wk_xp - coalesce(json_extract(the, '$.wk.xa'), 0) DESC LIMIT 1`, [W]);
+  assert.equal(sq[0].account_id, 'h119', 'Toán xếp theo XP trừ phần Anh');
+});
