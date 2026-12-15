@@ -82,12 +82,14 @@ const the = r => { let t = {}; try { t = typeof r.the === 'string' ? JSON.parse(
 export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
   await buThe(exec);
   const s = seasonName(day), w = weekId(day), k = a.khoi || '', me = a.id;
-  const [rank, dem, tuanK, tuanAll, goiY, kt, fw, mine, ...ttTop] = await Promise.all([
+  const [rank, dem, tuanK, tuanAll, tuanAnh, goiY, kt, fw, mine, ...ttTop] = await Promise.all([
     exec(C + `SELECT id, the, mau FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY et ORDER BY pd_ok DESC, pd DESC, lp DESC, xp DESC) AS rn
       FROM c WHERE lp > 0 OR tran > 0) WHERE rn <= ${TOP_N}`, [s]),
     exec(C + 'SELECT et, count(*) AS n FROM c WHERE lp > 0 OR tran > 0 GROUP BY et', [s]),
     exec(C + `SELECT id, the, mau FROM c WHERE khoi = ? AND wk_w = ? AND wk_xp > 0 ORDER BY wk_xp DESC LIMIT ${TOP_N}`, [s, k, w]),
-    exec(C + `SELECT id, the, mau FROM c WHERE wk_w = ? AND wk_xp > 0 ORDER BY wk_xp DESC LIMIT ${TOP_N}`, [s, w]),
+    // Bảng Chăm chỉ tách Toán / Tiếng Anh (15/12/2026): wk.xa là phần XP tuần ở môn Tiếng Anh (trong thẻ gọn), Toán = wk_xp − xa
+    exec(C + `SELECT id, the, mau FROM c WHERE wk_w = ? AND wk_xp > coalesce(json_extract(the, '$.wk.xa'), 0) ORDER BY wk_xp - coalesce(json_extract(the, '$.wk.xa'), 0) DESC LIMIT ${TOP_N}`, [s, w]),
+    exec(C + `SELECT id, the, mau FROM c WHERE wk_w = ? AND json_extract(the, '$.wk.xa') > 0 ORDER BY json_extract(the, '$.wk.xa') DESC LIMIT ${TOP_N}`, [s, w]),
     exec(C + `SELECT id, the, mau FROM c WHERE khoi = ? AND mau = 0 AND id <> ? ORDER BY xp DESC LIMIT ${GOI_Y_N}`, [s, k, me]),
     exec(C + 'SELECT count(*) AS n, sum(CASE WHEN wk_w = ? THEN wk_c ELSE 0 END) AS c FROM c WHERE khoi = ? AND mau = 0 AND id <> ?', [s, w, k, me]),
     exec(C + `SELECT c.id, c.the, c.mau, f.luc FROM ltt_follows f JOIN c ON c.id = f.nguoi WHERE f.theo = ? LIMIT ${THEO_TOI_DA}`, [s, me]),
@@ -98,7 +100,7 @@ export async function danhSachHs(exec, a, { day = vnDay() } = {}) {
       WHERE json_extract(p.data, '$.tt.b.${g}') > 0 ORDER BY kl DESC LIMIT ${TT_TOP}`, [s])),
   ]);
   const out = new Map();
-  for (const r of [...rank, ...tuanK, ...tuanAll, ...goiY, ...ttTop.flat()]) if (!out.has(r.id)) out.set(r.id, the(r));
+  for (const r of [...rank, ...tuanK, ...tuanAll, ...tuanAnh, ...goiY, ...ttTop.flat()]) if (!out.has(r.id)) out.set(r.id, the(r));
   // Kỷ lục Thử thách gắn vào thẻ: p.tt.b = { nn, nc, pq } (client/thu-thach.js ttXh)
   ttTop.forEach((rows, i) => { for (const r of rows) { const p = out.get(r.id), t = p.tt || {}; p.tt = { ...t, b: { ...(t.b || {}), [TT_TRO[i]]: Math.min(ttTran(TT_TRO[i]), Math.floor(+r.kl || 0)) } }; } });
   // Người theo dõi em: thẻ gọn + đúng một khoá follow (em) để biết "Theo dõi lại", "mới"
