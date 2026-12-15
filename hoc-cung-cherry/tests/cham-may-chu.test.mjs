@@ -273,15 +273,17 @@ test('Thách Đấu: phong độ ghi tỉ lệ câu đúng của trận', () => 
   assert.deepEqual(thap.tdh, [], 'dưới Thách Đấu không ghi phong độ');
 });
 
-// Thách Đấu (thầy chốt 15/12/2026): một lần thoát trận không tụt; phong độ bỏ trận kém nhất; tụt khi phong độ dưới 700 từ 5 trận
-test('Thách Đấu: thoát một trận không tụt, phong độ thấp mới tụt', async () => {
+// Thách Đấu (thầy chốt 15/12/2026): trận thoát giữa chừng không tính; tụt khi phong độ dưới 700 từ 5 trận
+test('Thách Đấu: trận thoát không tính, phong độ thấp mới tụt', async () => {
   const { pdOf, sauTran, TOP, PD_TUT } = await import('../lib/rank.js');
-  assert.equal(pdOf([0.8, 0.8, 0.8]), 800, 'dưới 5 trận: không bỏ trận nào');
-  assert.equal(pdOf([0.8, 0.8, 0.8, 0.8, 0]), 800, 'từ 5 trận: bỏ trận kém nhất');
-  const vua = sauTran({ tier: TOP, lp: 1200, shield: 0, tdh: [0.8, 0.8, 0.8, 0.8] }, -20, 0, 10);
-  assert.equal(vua.tier, TOP, 'một trận 0 câu đúng (thoát) không tụt');
+  const qs = Array.from({ length: 10 }, () => ({ type: 'ex', level: 2 }));
+  const P = { tier: TOP, lp: 1200, shield: 0, tdh: [0.8, 0.8, 0.8, 0.8] };
+  const th = tinhTran({ qs, kq: Array(10).fill(null), leftFrac: 0, P, thoat: true });
+  assert.deepEqual([th.tier, th.lp, th.tdh], [TOP, 1200, [0.8, 0.8, 0.8, 0.8]], 'thoát: không vào phong độ, không đổi bậc');
+  const du = tinhTran({ qs, kq: Array(10).fill(null), leftFrac: 0, P: { ...P, tdh: [1, 1, 1, 1] } });
+  assert.deepEqual([du.tier, du.tdh], [TOP, [1, 1, 1, 1, 0]], 'nộp đủ mà 0 câu đúng thì vẫn tính');
   const kem = sauTran({ tier: TOP, lp: 1250, shield: 0, tdh: [0.6, 0.6, 0.6, 0.6] }, 5, 6, 10);
   assert.ok(pdOf([0.6, 0.6, 0.6, 0.6, 0.6]) < PD_TUT);
   assert.deepEqual([kem.tier, kem.down, kem.tdh], [TOP - 1, true, []], 'phong độ dưới 700 từ 5 trận thì tụt');
-  assert.equal(sauTran({ tier: TOP, lp: 1200, tdh: [0.5] }, -20, 5, 10).tier, TOP, 'mới 2 trận chưa xét tụt');
+  assert.equal(sauTran({ tier: TOP, lp: 1200, shield: 0, tdh: [0.5] }, -20, 5, 10).tier, TOP, 'mới 2 trận chưa xét tụt');
 });

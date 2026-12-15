@@ -28,7 +28,7 @@ test('giữ đáp án, không có nút Kiểm tra trong trận; Câu tiếp theo
   assert.match(app, /b\.textContent=sub\?'Nộp bài':'Câu tiếp theo'/);
   assert.match(app, /<h2>Nộp bài\?<\/h2>/);
   assert.match(app, /if\(G\.mode==='rank'\)\{G\.timeUp=true;return rkSubmit\(\)\}/, 'hết giờ: tự nộp');
-  assert.match(app, /if\(m==='rank'&&G\.started\)\{if\(G\.promo\)G\.quit=1;rkSubmit\(\);return\}/, 'thoát: chấm câu đã trả lời');
+  assert.match(app, /if\(m==='rank'&&G\.started\)\{G\.quit=1;rkSubmit\(\);return\}/, 'thoát: chấm câu đã trả lời');
   assert.match(app, /if\(G\.quit\)r\.pass=false/, 'thoát bài kiểm tra thăng hạng: chưa đạt');
   assert.match(app, /if\(!g\)\{G\.miss\+\+;G\.combo=0;G\.log\.push\(rankLogOf\(q,false,null\)\);return\}/, 'câu chưa làm: sai, không trừ điểm, không tính Elo');
   assert.match(app, /x\.ans==null\?'<b class="n">❌ Chưa làm<\/b>'/);

@@ -237,7 +237,7 @@ async function cham(db, acc, body, T, gv, hs, now) {
         ...(r.pass ? { prw: [] } : {}) };
     } else {
       const leftFrac = tre || body.timeUp ? 0 : Math.max(0, 1 - giay / T.tot);
-      r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier }, he: giu.length / conLai.length });
+      r = tinhTran({ qs: dsQ, kq: dsKq, leftFrac, P: { ...P0, tier: T.tier }, he: giu.length / conLai.length, thoat: !!(body.quit || tre) });
       if (giu.length < conLai.length) r.he = [giu.length, conLai.length];
       doi = { tier: r.tier, lp: r.lp, shield: r.shield, tdh: r.tdh, matches: (P0.matches || 0) + 1, tl: tlOf(P0) + 1,
         hist: [...(P0.hist || []), { at, s: r.score, c: r.nOk, n: r.n, d: r.d }].slice(-20) };
