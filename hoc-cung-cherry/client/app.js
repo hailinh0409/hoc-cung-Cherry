@@ -417,7 +417,7 @@ function login(view='in',msg=''){show('login');const w=$('#lwrap');
     enter(a,old==='0000')}}
 
 function enter(a,isDefault){ACC={id:a.id,name:a.name,khoi:a.khoi,teacher:!!a.teacher,mon:a.teacher?['toan','anh']:monOf(a),clb:!a.ngoaiClb};store.set('ltt:acc',ACC);
-  P=Object.assign(newP(),store.get('ltt:p:'+ACC.id,{}));const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);if(!Number.isInteger(P.tier))P.tier=tierOf(P.lp);
+  P=cvX(Object.assign(newP(),store.get('ltt:p:'+ACC.id,{})));const doc=PLAYERS.find(x=>x.id===ACC.id);if(doc)mergeP(doc);if(!Number.isInteger(P.tier))P.tier=tierOf(P.lp);
   if(!avaDuoc(P.avatar))P.avatar=AVA_MD[0];/* học sinh ngoài CLB (tự đăng ký, a.ngoaiClb) chỉ dùng 2 avatar mặc định */
   if(!P.nick)P.nick='';curK=ACC.khoi;chaoDa=0;ACH_Q=[];if(!ACC.teacher)checkSeason();save();sfx.win();if(typeof pushRefresh==='function')pushRefresh();
   if(!ACC.teacher&&isDefault){vaoHoc();overlay(`<h2>Đổi mật khẩu nhé!</h2><p>Mật khẩu của em đang là <b>0000</b>. Em nên đổi sang 4 chữ số khác để bạn khác không vào nhầm.</p><button class="btn" id="dc">Đổi ngay</button><button class="btn alt" id="dl">Để sau</button>`);
@@ -1394,6 +1394,10 @@ const cvGia=own=>Object.keys(own||{}).reduce((s,id)=>{const it=ITEM[id];return s
 // Ví = thưởng ra mắt + thưởng cuối mùa + quả kiếm được − (giá đồ mua sau ngày đổi tiền + gợi ý mở sau ngày đổi tiền). Máy chủ tính y hệt (lib/validate.js cvSpent).
 const bal=()=>Math.max(0,(P.gc0||0)+(P.gcm||0)+(P.gc||0)-(cvGia(P.own)-(P.gcL||0)+Math.max(0,cvSoGoiY(P.tlh)-(P.gcH||0))*CV_HINT+(P.fzm||0)*FZ_GIA));
 // Lần đầu mở app sau khi đổi tiền: ghi mốc giống máy chủ (máy chủ trả số chính thức khi đồng bộ)
+// 15/12/2026 (thầy chốt): giá và mọi mức thưởng nhân CV_X, số quả đang có nhân theo một lần (máy chủ làm y hệt: lib/validate.js cvNhan).
+// Câu đã từng đúng coi như đã nhận quả (P.qq, client/qua.js): ôn lại chỉ nhận quả câu chưa từng đúng.
+function cvX(o){if(o&&!o._x10){for(const f of ['gc','gc0','gcm','gcL'])if(o[f]!=null)o[f]*=CV_X;if(o.gcd)o.gcd={...o.gcd,n:o.gcd.n*CV_X};
+  o.qq=o.qq||{};for(const [k,w] of Object.entries(o.wst||{}))if(w&&w.n>w.w)o.qq[k]=1;o._x10=1}return o}
 function cvInit(){if(!P||ACC.teacher)return;if(!P.cvt)P.cvt=new Date().toISOString();if(P.gcL==null){P.gcL=cvGia(P.own);P.gcH=cvSoGoiY(P.tlh);P.gc0=cvRaMat((P.st||{}).best_streak);P.gc=P.gc||0}save()}
 function cvHello(){if(!P||$('#ovl').classList.contains('on'))return;P.cvh=1;save();syncMine();const b=(P.st||{}).best_streak||0;
   overlay(`<div style="width:90px;margin:0 auto">${cherrySVG('y-tuong')}</div><h2>${cvIco(34)} Quả Cherry vàng</h2><p>Quả Cherry vàng để mua đồ.</p>${P.gc0?`<div class="cvbig">+${P.gc0} ${cvIco(30)}</div><p>Thưởng chuỗi ${b} ngày học.</p>`:''}<button class="btn" id="cvOk">Tuyệt!</button>`);
@@ -1413,9 +1417,7 @@ function checkSeason(){const s=seasonName();if(!P.season){P.season=s;return}if(P
 // Khóa Thi đấu theo số câu sai đã bỏ (thầy chốt 05/12/2026, docs/thi-dau/luat.md mục 3).
 
 /* ---------- âm thanh ---------- */
-const sndIco=()=>muted?`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`:`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
-function setMute(v){muted=v;store.set('ltt:mute',v);$('#snd').innerHTML=sndIco();if(!v)sfx.hien()} // bật lại âm: hai nốt nhẹ để em biết đã có tiếng
-$('#snd').innerHTML=sndIco();
+function setMute(v){muted=v;store.set('ltt:mute',v);if(!v)sfx.hien()} // bật lại âm: hai nốt nhẹ để em biết đã có tiếng
 
 /* ---------- nhiệm vụ hằng ngày ---------- */
 const QUESTS=[{id:'man',n:'Qua 1 bài trên bản đồ',t:1},{id:'sao3',n:'Đạt 3 sao ở một bài',t:1},{id:'dung10',n:'Trả lời đúng 10 câu',t:10},{id:'chuoi5',n:'Đúng liên tiếp 5 câu',t:5},
@@ -1538,8 +1540,7 @@ const cur=()=>G.twin||G.qs[G.k];
 function inst(q,meta,rng){const x=instantiate(q,rng);return {...x,key:q.key,raw:q.params?q:null,...meta}}
 function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.remove('bd-choi');$('#play').classList.toggle('sang',mode==='man'); // trạm kĩ năng: nền sáng, câu hỏi nằm thẳng trên nền, chỉ phương án có ô (thầy chốt 10/12/2026) // câu hỏi trạm kĩ năng dùng LM Sans như Ôn tập, Thi đấu (thầy chốt 10/12/2026; client/head.html)
   if(qs.some(isQ2))loadQ2().catch(()=>{});
-  G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};
-  $('#playTheory').hidden=true;
+  G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};window.quaVao&&quaVao();
   $('#hearts').style.display=mode==='man'?'':'none';$('#modeLbl').style.display=mode==='man'?'none':'';$('#modeLbl').textContent=MODE[mode]||'';$('#timer').style.display=mode==='rank'?'':'none'}
 function buildMan(t){const out=[],used=new Set();
   LESSON_PLAN.forEach((n,m)=>shuffle((t.levels[m]||{qs:[]}).qs).slice(0,n).forEach(q=>{out.push({q,m});used.add(q)}));
@@ -1578,7 +1579,7 @@ function startReview(){const ix=qIndex(new Set(Object.keys(P.rev||{}))),used=new
   if(!picks.length)return msgBox('Làm lại câu sai','Chưa có câu sai nào làm lại được hôm nay.');
   let items;try{items=shuffle(picks.map(([k,{q,t,li}])=>inst(q,{tid:t.id,level:li,title:t.title,_of:k})))}catch(err){return msgBox('Câu hỏi lỗi',esc(err.message))}
   newG('so',items,{});hud();show('play');$('#stage').innerHTML='';$('#dock').innerHTML='';renderQ()}
-function hud(){$('#progB').style.width=((G.mode==='rank'?G.qs.filter(rkDone).length:G.k)/G.qs.length*100)+'%';
+function hud(){window.khoVe&&khoVe();$('#progB').style.width=((G.mode==='rank'?G.qs.filter(rkDone).length:G.k)/G.qs.length*100)+'%';
   $('#hearts').innerHTML=G.hearts>50?'':[0,1,2].map(i=>heart.replace('<svg',`<svg class="${i<G.hearts?'':'lost'}"`)).join('');
   if(G.mode==='rank')qNav();else $('#qnum').textContent=G.luyen?(G.man!=null?G.manTen:G.ph!=null?`Phần ${G.ph+1}/3`:''):`Câu ${Math.min(G.k+1,G.qs.length)}/${G.qs.length}`;
   // Thi đấu: trong trận không lộ đúng/sai (điểm, chuỗi đúng chỉ hiện sau khi nộp bài)
@@ -1647,9 +1648,6 @@ addEventListener('resize',()=>{clearTimeout(figFit.t);figFit.t=setTimeout(()=>['
 function qFitAll(){qFit();$$('#qc img.fig').forEach(i=>i.complete||i.addEventListener('load',qFit,{once:true}))}
 addEventListener('resize',()=>{clearTimeout(qFit.t);qFit.t=setTimeout(qFit,120)});
 function renderQ(){if(isQ2(cur())&&!window.__q2OK)return void loadQ2().then(renderQ,e=>msgBox('Chưa tải được câu hỏi',esc(e.message)+'. Em kiểm tra mạng rồi thử lại nhé.'));hud();const q=cur();const st=$('#stage');$('#dock').innerHTML='';st.style.paddingBottom='';$('#play').classList.remove('phieu');st.scrollTop=0;G.done=false;G.hu=0;G.ansTxt=null;G.frac=0;
-  const reviewTopic=G.mode==='man'?G.t:['so','one'].includes(G.mode)?TOPICS.find(t=>t.id===q.tid):null;
-  const reviewButton=$('#playTheory');reviewButton.hidden=!hasTheory(reviewTopic);
-  reviewButton.onclick=reviewButton.hidden?null:()=>{sfx.tap();openTheoryReview(reviewTopic)};
   const nh=['man','so','one'].includes(G.mode)&&q.hints?q.hints.length:0;
   const RK=G.mode==='rank',SV=RK&&q._s,MN=G.mode==='man',saveBtn=RK||MN?'':`<button class="savebtn" id="saveB" aria-label="Lưu câu hỏi">${bookmark(isSaved(q))}</button>`;
   // trạm kĩ năng (MN): bỏ ô câu hỏi và nhãn loại câu; lưu câu chỉ có trên phiếu sau khi chọn đáp án ("Lưu câu này") (thầy chốt 10/12/2026)
@@ -1785,18 +1783,18 @@ function reportQ(q,btn,extra){sfx.tap();let kind='';
 function result(ok,el,why,timeout){if(G.mode==='rank')pauseTimer();else clearInterval(TM);const q=cur();recordQ(q,ok);
   if(G.promo){if(ok&&(q.level||0)>=2)G.ok3++;if(!ok&&q.key)G.wk.push(q.key)}
   if(G.mode==='rank')return rankAnswered(q,ok,timeout);
-  if(G.twin){const healed=ok&&G.mode==='man'&&G.hearts<3;if(healed)G.hearts++;hud();const bd=G.mode==='man';ok?(bd?sfx.dung():sfx.ok(),confetti(40,.45)):bd?sfx.sai():sfx.no();$('#dock').innerHTML='';
+  if(G.twin){const healed=ok&&G.mode==='man'&&G.hearts<3;if(healed)G.hearts++;hud();const bd=G.mode==='man';ok?bd?sfx.dung():sfx.ok():bd?sfx.sai():sfx.no();$('#dock').innerHTML='';
     const sh=sheetOpen(ok,ok?(healed?'Đúng rồi! Hồi 1 tim':'Đúng rồi!'):'Chưa đúng rồi',why,q,`<button class="btn ${ok?'':'co'}" id="nx">${G.over?'Xem kết quả':'Câu tiếp theo'}</button>`);
     $('#nx').onclick=()=>{sfx.tap();sh.classList.remove('on');G.twin=null;G.over?finish():renderQ()};return}
   let pts=0;
   if(ok){G.combo++;P.stats.maxCombo=Math.max(P.stats.maxCombo,G.combo);qev('chuoi5',G.combo,true);
     if(G.mode==='rank')pts=RANK_PTS[Math.min(3,q.level||0)];
     else pts=G.mode==='man'?Math.max(40,100+20*Math.min(G.combo-1,5)-30*G.hu):100;
-    G.score+=pts;if(G.luyen)G.maxC=Math.max(G.maxC,G.combo);G.mode==='man'?sfx.dung():sfx.ok();confetti(50,.45);if(el&&!G.luyen)floatText('+'+pts,el)}
+    G.score+=pts;if(G.luyen)G.maxC=Math.max(G.maxC,G.combo);G.mode==='man'?sfx.dung():sfx.ok();window.quaDung&&quaDung(q);if(el&&!G.luyen)floatText('+'+pts,el)}
   else{// Thi đấu, câu sắp xếp / sơ đồ đúng một phần: được điểm theo tỉ lệ dòng/ô đúng
     if(G.mode==='rank'&&G.frac>0){pts=Math.round(RANK_PTS[Math.min(3,q.level||0)]*G.frac);G.score+=pts;if(pts&&el)floatText('+'+pts,el)}
     else if(G.mode==='rank'&&!timeout){pts=-wrongPenalty(RANK_PTS[Math.min(3,q.level||0)]);G.score+=pts;if(el)floatText(String(pts).replace('-','−'),el)}
-    G.combo=0;G.miss++;if(G.mode==='man'&&G.hearts<50)G.hearts--;G.mode==='man'?sfx.sai():sfx.no();navigator.vibrate&&navigator.vibrate(120)}
+    G.combo=0;window.quaSai&&quaSai();G.miss++;if(G.mode==='man'&&G.hearts<50)G.hearts--;G.mode==='man'?sfx.sai():sfx.no();navigator.vibrate&&navigator.vibrate(120)}
   q._ok=ok; // đúng/sai từng câu (Bài tập cuối chương chấm theo từng bài, client/cuoi-chuong.js)
   $('#dock').innerHTML='';const wi=G.k;G.k++;if(G.timeUp){G.miss+=G.qs.length-G.k;G.k=G.qs.length}hud();checkAch();
   const out=!ok&&G.hearts<=0;G.needRevive=out;G.over=G.k>=G.qs.length;if(out){const fk=key(G.t,G.i);P.fails[fk]=(P.fails[fk]||0)+1;save()}
@@ -1827,7 +1825,7 @@ function passLevel(t,i,pass,st,score,sec,noHint,quiet){const k=key(t,i);let s=nu
   const lt=P.lvt[k]||{n:0,s:0};P.lvt[k]={n:lt.n+1,s:lt.s+sec};
   if(pass){qev('man');if(st===3)qev('sao3');if(noHint)qev('kogoiy');wkE().lv++;const rt=routeTopics(t.khoi);if(!P.stats.treasure&&rt.length&&rt.every(x=>x===t?topicPassed(t)+(bestOf(t,i)>0?0:1)>=nMan(t):topicDone(x))&&!mapItems(t.khoi).some(x=>x.L&&x.L.id&&!x.t))P.stats.treasure=1}
   if(pass){const first=!(P.best[k]>0),ob=P.best[k]||0;if(st>(P.best[k]||0))P.best[k]=st;if(score>(P.score[k]||0))P.score[k]=score;P.pt[k]=P.pt[k]||new Date().toISOString();
-    if(first){P.stats.levels++;addXP(20*st)}addCV(cvSao(ob,st));if(st>=3&&ob>0&&ob<3)ltEv('sao');hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
+    if(first){P.stats.levels++;addXP(20*st)}if(st>=3&&ob>0&&ob<3)ltEv('sao');hwReward();if(st===3)P.stats.perfect++;if(i===nMan(t)-1)P.stats.top++;
     save();if(!quiet){st>=3?sfx.ket3():sfx.ket(st);confetti(140,.3)}/* màn bản đồ: bộ âm mới (client/fx.js) */s=bumpStreak();syncMine();checkAch()}else save();
   return s}
 function streakLine(s){return s?`<div class="streakup">${flame(false,22)} <b>Chuỗi ${s.streak} ngày!</b>${s.cv?` <b class="cvp">+${s.cv}${cvIco(18)}</b>`:''}${s.shieldUsed?` ${bangSVG(18)} Đóng băng đã giữ chuỗi cho em.`:' Mai nhớ quay lại nhé.'}</div>`:''}
@@ -1856,13 +1854,13 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
     if(st>(P.best[k]||0)||P.best[k]==null)P.best[k]=Math.max(st,P.best[k]||0);if(pc>(P.score[k]??-1))P.score[k]=pc;P.pt[k]=P.pt[k]||new Date().toISOString();
     P.deh=P.deh||{};if(!(P.deh[k]||[]).length)addCV(cvDe(pc));P.deh[k]=[...(P.deh[k]||[]),{at:new Date().toISOString(),pc,c:nOk,n:G.qs.length,sec}].slice(-10); // lịch sử làm đề: giáo viên xem ở Theo dõi khối
     const s=bumpStreak();save();syncMine();checkAch();if(st>=2){sfx.win();confetti(120,.3)}
-    overlay(`<h2>${pc>=90?'Xuất sắc!':pc>=70?'Làm tốt lắm!':pc>=50?'Đạt rồi!':'Cố gắng thêm nhé!'}</h2><p>${esc(t.title)}</p><div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
+    overlay(`<h2>${pc>=90?'Xuất sắc!':pc>=70?'Làm tốt lắm!':pc>=50?'Đạt rồi!':'Cố gắng thêm nhé!'}</h2><p>${esc(t.title)}</p><div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>${window.quaKet?quaKet(nOk):''}
      <div class="stat"><div><b>${pc}%</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
      <p style="font-size:14px">Câu sai đã được đưa vào <b>Làm lại câu sai</b>.</p><button class="btn" id="r2">Làm lại đề</button><button class="btn alt" id="r3">Về danh sách đề</button>`);
     $('#r2').onclick=()=>{closeOvl();startDe(t)};$('#r3').onclick=()=>{closeOvl();onTap()};return}
   if(G.mode==='cc')return ccKet(tm); // Bài tập cuối chương: chấm, mở trạm khi học vượt đạt (client/cuoi-chuong.js)
   if(G.mode!=='man'){const s=G.mode==='so'&&G.qs.length>=3?bumpStreak():null;if(s)sfx.win();
-    overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p><div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
+    overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p>${window.quaKet?quaKet(nOk):''}<div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
      <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
   const {t,i}=G,pass=G.hearts>0,nQ=G.qs.length,LY=G.luyen,PHn=G.ph;
   // Trạm luyện, màn nhỏ: sao theo tỉ lệ câu đúng lần đầu (thầy chốt 11/12/2026, màn ngắn nên chặt để em làm lại):
@@ -1878,7 +1876,7 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
   const L0=lessonOf(t);
   const TR=hasTram(t),ntr=TR&&pass&&i+1<nMan(t)?i+1:-1,chest=TR&&pass?tramChest(t):0;
   overlay(`${LY?`<div style="width:96px;margin:0 auto">${cherrySVG(st===3?'an-mung':pass?'khen':'co-len')}</div>`:''}<h2>${pass?(st===3?'Hoàn hảo!':TR?'Qua trạm!':'Qua bài!'):'Thử lại nhé!'}</h2><p>${TR?`Trạm ${i+1}/${nMan(t)}${PHn!=null?' · Phần 3/3':''} · ${esc(t.trams[i].name)}`:esc(L0?lessonName(L0):t.title)}</p>
-   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>
+   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>${window.quaKet?quaKet(nOk):''}
    ${LY?`<div class="stat"><div><b>${nOk}/${nQ}</b>câu đúng</div>${tm}</div>${st<3&&pass?`<p class="tnote">${saoNhac(st,nQ)}</p>`:''}`:`<div class="stat"><div><b>${G.score}</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>`}${streakLine(s)}
    ${chest?`<div class="tramchest">${chestSVG(true,64)}<p><b>Mở rương ${soBai(L0)||'bài'}!</b> Em qua hết ${nMan(t)} trạm!</p></div>`:''}
    ${ntr>=0?`<button class="btn" id="r5">Trạm ${ntr+1} ›</button>`:''}
@@ -1893,14 +1891,14 @@ const saoNhac=(st,n)=>st>=2?`Đúng hết ${n} câu để được 3 sao.`:st===
 function phanXong(t,i,p,st,tm){sfx.ket(st);confetti(70,.35);
   overlay(`<div style="width:90px;margin:0 auto">${cherrySVG(st===3?'an-mung':'khen')}</div><h2>Xong phần ${p+1}/3!</h2><p>Trạm ${i+1}/${nMan(t)} · ${esc(t.trams[i].name)}</p>
    <div class="phan-cham">${[0,1,2].map(x=>`<i class="${x<=p?'on':''}"></i>`).join('')}</div>
-   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div><div class="stat"><div><b>${G.qs.length-G.miss}/${G.qs.length}</b>câu đúng</div>${tm}</div>
+   <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>${window.quaKet?quaKet(1):''}<div class="stat"><div><b>${G.qs.length-G.miss}/${G.qs.length}</b>câu đúng</div>${tm}</div>
    <button class="btn" id="p1">Phần ${p+2} ›</button><button class="btn alt" id="p2">Nghỉ, lát học tiếp</button>`);
   $('#p1').onclick=()=>{closeOvl();curT=t;startLevel(i,p+1)};$('#p2').onclick=()=>{closeOvl();journey()}}
-$('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Kết quả lượt này sẽ không được lưu.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
+$('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Sao của lượt này sẽ không được lưu. Quả đã nhận vẫn giữ.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
   $('#q1').onclick=()=>{closeOvl();$('#sheet').classList.remove('on');clearInterval(TM);
     if(m==='rank'&&G.started){if(G.promo)G.quit=1;rkSubmit();return}
     m==='man'?(G.man!=null&&window.bmtMo?bmtMo(G.t):journey()):m==='rank'?ranked():m==='de'?onTap():redo()};$('#q2').onclick=closeOvl};
-$('#snd').onclick=()=>setMute(!muted);
+
 
 /* ---------- Công cụ giáo viên (client/gv.js, thầy chốt 02/12/2026) ----------
    Bản thật: máy học sinh không tải; thầy đăng nhập thì loadGV() tải /gv.js rồi chạy ngay trong khối mã này (eval trực tiếp: thấy mọi biến của app).
@@ -1937,7 +1935,7 @@ function syncMine(){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok')return;const now=D
   syncT=setTimeout(()=>{syncT=null;pushMine()},Math.max(0,Math.min(SYNC_QUIET,syncFirst+SYNC_MAX-now)))}
 function myDoc(){const lim=addDays(vnDay(),-30),w={};for(const [k,v] of Object.entries(P.wst||{}))if(v.d>=lim)w[k]=v;
   return {name:ACC.name,khoi:ACC.khoi,nick:P.nick||'',avatar:P.avatar||0,xp:P.xp||0,lp:P.lp||0,matches:P.matches||0,hist:P.hist||[],st:P.st||{},stats:P.stats,ach:P.ach,achcv:P.achcv||{},
-    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},sk:P.sk||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,fzm:P.fzm||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,xtd:P.xtd||'',cvt:P.cvt||'',capnhat:new Date().toISOString()}}
+    best:Object.fromEntries(Object.keys({...P.best,...P.score}).map(k=>[k,{st:P.best[k]||0,s:P.score[k]||0,t:P.pt[k]||null}])),deh:P.deh||{},rev:P.rev,saved:P.saved,wst:w,eq:P.eq||{},sk:P.sk||{},own:P.own||{},spent:P.spent||0,dq:P.dq,wk:P.wk||{},season:P.season||'',seasons:P.seasons||[],fails:P.fails||{},lvt:P.lvt||{},ccl:P.ccl||{},tut:P.tut||0,follow:P.follow||{},fseen:P.fseen||'',tlh:P.tlh||{},thd:P.thd||{},tq:P.tq||{},nh:P.nh||{},vuot:P.vuot||{},cc:P.cc||{},tch:P.tch||{},bm:P.bm||{},tlr:P.tlr||{},tier:tierMe(),shield:P.shield||0,tdh:P.tdh||[],pr:P.pr||null,prw:P.prw||[],prh:P.prh||[],gc:P.gc||0,qq:P.qq||{},fzm:P.fzm||0,gcd:P.gcd||null,hwg:P.hwg||{},gct:P.gct||{},ltw:P.ltw||null,cvh:P.cvh||0,xtd:P.xtd||'',cvt:P.cvt||'',capnhat:new Date().toISOString()}}
 // Dựng gói tin ngay lúc gọi (đăng xuất xong vẫn gửi đúng tài khoản cũ); không có gì đổi thì không gửi.
 // lastSent ghi phần đã đưa vào hàng gửi (kể cả đang gửi dở) để hai lần gọi liền nhau không gửi trùng; gửi hỏng thì xoá để lần sau gửi lại.
 function pushMine(keepalive){if(!DB||!ACC||ACC.teacher||DBSTATE!=='ok'||!P)return;const id=ACC.id;
@@ -1973,7 +1971,7 @@ function bkLam(){let b;
   if(ACC)subjects()}
 window.addEventListener('popstate',e=>{if((e.state||{}).cherry)return; // đi tới (Forward): không làm gì
   try{bkLam()}catch(e){}if($('#ovl').classList.contains('on')||!BK_NHA.includes(($('.scr.on')||{}).id))bkChan()});
-function mergeP(d){const m0=P.matches||0;
+function mergeP(d){d=cvX({...d});const m0=P.matches||0;if(d.qq)P.qq={...d.qq,...(P.qq||{})};
   // Thầy xoá tiến trình học (lib/xoa-tien-do.js): hồ sơ máy chủ mang dấu đợt xoá mới thì bỏ tiến độ bài học trong máy, lấy hẳn bản máy chủ
   if(d.xtd&&d.xtd!==P.xtd){for(const f of ['best','score','pt','tq','thd','tch','fails','nh','vuot','cc','deh','otl'])P[f]={};P.xtd=d.xtd}
   if(d.thd)P.thd={...d.thd,...(P.thd||{})}; // bài đã học lý thuyết cùng Cherry (gộp hai máy)

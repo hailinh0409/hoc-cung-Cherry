@@ -4,7 +4,7 @@ import { ITEMS, ITEM } from './items.js';
 import { vnDay, fzToiDa, FZ_MAX } from './srs.js';
 import { seasonName, RANK_UP, RANK_DOWN, TOP, TIER_LP, capOf, tierOfP, seasonStart, PD_N, SEASON_THU } from './rank.js';
 import { TRUONG_BAI } from './xoa-tien-do.js';
-import { CV_HINT, FZ_GIA, CV_TOK, CV_TOK_GIO, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
+import { CV_HINT, FZ_GIA, CV_X, cvMua, cvRaMat, cvSoGoiY } from './cherry-vang.js';
 
 const MAX_BYTES = 450000;
 export const RCU_GIU = 3000; // số mã câu Thi đấu các mùa trước được nhớ (data.rcu)
@@ -32,11 +32,15 @@ export function priceOfOwn(own) {
   return s;
 }
 
+// 15/12/2026 (thầy chốt): giá đồ và mọi mức thưởng nhân CV_X, số quả đang có cũng nhân CV_X một lần (dấu _x10, chỉ máy chủ ghi)
+export const cvNhan = o => (o._x10 ? o : { ...o, gc: CV_X * num(o.gc), gc0: CV_X * num(o.gc0), gcm: CV_X * num(o.gcm), gcL: CV_X * num(o.gcL), _x10: 1 });
+
 export function sanitize(old, doc, acc, now = Date.now()) {
-  const o = old && typeof old === 'object' ? old : {};
+  const o = cvNhan(old && typeof old === 'object' ? old : {});
   if (!doc || typeof doc !== 'object') throw new Error('Dữ liệu không hợp lệ');
   if (JSON.stringify(doc).length > MAX_BYTES) throw new Error('Dữ liệu quá lớn');
   const n = { ...o, ...doc }; // gộp: gói tin thiếu trường không làm mất dữ liệu cũ
+  n._x10 = 1;
   n.name = acc.name; n.khoi = acc.khoi;
   // Thầy đã xoá tiến trình học (lib/xoa-tien-do.js, dấu đợt xoá o.xtd chỉ script ghi): máy chưa biết đợt xoá này
   // (gửi thiếu hoặc khác xtd, kể cả bản app cũ) thì không nhận tiến độ bài học máy gửi, giữ bản máy chủ.
@@ -48,6 +52,8 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   // lib/thi-dau.js). Máy không bao giờ xoá dòng của P.rev, nên giữ mọi dòng cũ: gửi thiếu không làm câu đã luyện thành câu mới.
   const ob = x => x && typeof x === 'object' && !Array.isArray(x);
   if (ob(o.rev)) n.rev = { ...o.rev, ...(ob(n.rev) ? n.rev : {}) };
+  // Câu đã nhận quả (P.qq, client/qua.js): chỉ thêm, không bớt (máy gửi thiếu không làm em nhận lại quả câu cũ)
+  if (ob(o.qq) || ob(n.qq)) n.qq = Object.fromEntries(Object.keys({ ...(ob(o.qq) ? o.qq : {}), ...(ob(n.qq) ? n.qq : {}) }).filter(k => k.length <= 40).map(k => [k, 1]));
   delete n.mau;
 
   // XP và số trận: "xô token" nạp lại theo thời gian, gửi nhiều lần cũng không vượt được
@@ -99,10 +105,8 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   n.shield = Math.max(0, Math.min(5, Math.floor(num(n.shield))));
   n.tdh = (Array.isArray(n.tdh) ? n.tdh : []).slice(-PD_N).map(x => Math.max(0, Math.min(1, num(x))));
 
-  // Quả Cherry vàng kiếm được (gc): "xô quả" như xô XP, gửi số lớn cũng chỉ nhận dần (phần dư lần sau nhận tiếp)
-  const tokC = Math.min(CV_TOK, (last ? num(o._cvt ?? CV_TOK) : CV_TOK) + CV_TOK_GIO * mins / 60);
-  const ogc = num(o.gc), gcGain = Math.max(0, Math.min(Math.floor(num(n.gc)) - ogc, Math.floor(tokC)));
-  n.gc = ogc + gcGain; n._cvt = tokC - gcGain;
+  // Quả Cherry vàng kiếm được (gc): chỉ tăng. Thầy bỏ "xô quả" giới hạn theo giờ (15/12/2026): em chăm thì kiếm thêm quả.
+  n.gc = Math.max(num(o.gc), Math.floor(num(n.gc))); delete n._cvt;
 
   // Vật phẩm: giữ đồ cũ; đồ mới phải trả đủ quả, đồ đặc biệt phải đạt điều kiện
   const own = { ...(o.own || {}) };
@@ -114,10 +118,10 @@ export function sanitize(old, doc, acc, now = Date.now()) {
   const ofz = Math.max(0, Math.floor(num(o.fzm))), muaFz = Math.max(0, Math.min(FZ_MAX, Math.floor(num(n.fzm)) - ofz));
   n.fzm = ofz;
   if (!o._cv) {
-    // Lần đồng bộ đầu sau khi đổi tiền: đồ mua bằng XP mà máy chưa kịp gửi vẫn trả bằng XP như trước (giá cũ = quả × 10).
+    // Lần đồng bộ đầu sau khi đổi tiền: đồ mua bằng XP mà máy chưa kịp gửi vẫn trả bằng XP như trước (giá XP cũ = giá quả từ 15/12/2026).
     // Không đổi XP còn lại ra quả; thưởng 1 lần theo chuỗi dài nhất (dữ liệu cũ của máy chủ).
-    let spentXP = 10 * priceOfOwn(own) + hintSpent(n.tlh);
-    for (const id of buy) { const p = 10 * ITEM[id].price; if (spentXP + p <= n.xp) { own[id] = new Date(now).toISOString(); spentXP += p; } }
+    let spentXP = priceOfOwn(own) + hintSpent(n.tlh);
+    for (const id of buy) { const p = ITEM[id].price; if (spentXP + p <= n.xp) { own[id] = new Date(now).toISOString(); spentXP += p; } }
     n.spent = spentXP;
     n.gc0 = cvRaMat(o.st && o.st.best_streak);
     n.gcL = priceOfOwn(own);        // đồ đã có lúc đổi tiền: không trừ quả

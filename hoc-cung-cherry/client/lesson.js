@@ -1218,4 +1218,3 @@ function openTheoryReview(t,returnLabel='Tiếp tục làm bài'){
   dialog.scrollTop=0;
 }
 
-$('#playTheory').innerHTML=bookSVG;

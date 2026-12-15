@@ -4,11 +4,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { sanitize, publicOf } from '../lib/validate.js';
+import { CV_X } from '../lib/cherry-vang.js';
 import { ITEMS, ITEM, SLOTS } from '../lib/items.js';
 
 const acc = { id: 'hs', role: 'student', name: 'An', khoi: '8' };
 const T0 = Date.parse('2026-12-05T08:00:00Z'), t = new Date(T0).toISOString();
-const coQua = gc => ({ ...sanitize(null, {}, acc, T0), gc });
+const coQua = gc => ({ ...sanitize(null, {}, acc, T0), gc: gc * CV_X }); // số quả theo thang trước 15/12/2026 (giá đồ ×10)
 
 test('cảnh nền và đạo cụ có trong kho, có ảnh, có mục trong cửa hàng', () => {
   const canh = ITEMS.filter(x => x.slot === 'canh'), dc = ITEMS.filter(x => x.slot === 'dc');

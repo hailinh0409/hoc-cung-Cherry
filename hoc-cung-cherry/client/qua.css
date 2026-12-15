@@ -1,0 +1,19 @@
+/* Ô quả ở dải trên màn làm bài và quả bay về kho (client/qua.js, thầy chốt 15/12/2026) */
+.kho{display:flex;align-items:center;gap:4px;height:38px;padding:0 12px 0 6px;border-radius:99px;background:#fff3c4;border:2px solid #f5c542;color:#7a4b0c;font:800 18px/1 var(--gd);font-variant-numeric:tabular-nums;box-shadow:0 2px 0 #d9a514}
+.kho i{display:grid;place-items:center}
+.kho b{min-width:2ch;text-align:right}
+.kho.nay{animation:khonay .32s ease-out}
+@keyframes khonay{0%{transform:scale(1)}35%{transform:scale(1.22)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+.kho.nay i{animation:khoxoay .32s ease-out}
+@keyframes khoxoay{35%{transform:rotate(-18deg) scale(1.15)}}
+.qbay,.qso,.qcombo{position:absolute;z-index:60;pointer-events:none}
+.qbay{filter:drop-shadow(0 0 10px #ffd23fcc) drop-shadow(0 3px 2px #9a5d0055);will-change:transform}
+.qso{font:800 34px/1 var(--gd);color:#ffc928;-webkit-text-stroke:1.5px #9a5d00;text-shadow:0 3px 0 #9a5d00}
+.qcombo{display:flex;flex-direction:column;align-items:center;padding:10px 22px;border-radius:20px;background:linear-gradient(#ffe37a,#ffb800);border:3px solid #fff;box-shadow:0 6px 0 #c98a00,0 10px 30px #ffb80088;color:#6a3d00;white-space:nowrap}
+.qcombo b{font:800 30px/1.1 var(--gd)}
+.qcombo span{font:700 16px/1.2 var(--gd)}
+/* tổng kết cuối màn */
+.qket{display:flex;flex-direction:column;align-items:center;margin:6px auto 4px}
+.qket-so{display:flex;align-items:center;gap:6px;font:800 34px/1 var(--gd);color:#b07800;animation:qketno .5s cubic-bezier(.3,1.6,.6,1) .25s both}
+.qket small{font:700 14px var(--gd);opacity:.8}
+@keyframes qketno{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}

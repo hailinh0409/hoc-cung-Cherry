@@ -5,14 +5,14 @@ import { readFileSync, existsSync } from 'node:fs';
 import { CV, CV_LT, CV_LT_MUC } from '../lib/cherry-vang.js';
 
 test('thưởng nhiệm vụ tuần đúng số thầy chốt', () => {
-  assert.deepEqual(CV_LT, { sua: 3, tl: 5, sao: 3, de: 2, ruong: 5 });
+  assert.deepEqual(CV_LT, { sua: 30, tl: 50, sao: 30, de: 20, ruong: 50 }); // ×10 từ 15/12/2026
   assert.deepEqual(CV_LT_MUC, { sua: 5, tl: 1, sao: 2, de: 1 });
 });
 
 test('bù quả: rương nhiệm vụ ngày và rương tự luận chương không còn quả', () => {
   assert.equal(CV.nv, 0);
   assert.equal(CV.ruongTL, 0);
-  assert.equal(CV.ruong, 2); // rương bài trạm giữ nguyên
+  assert.equal(CV.ruong, 20); // rương bài trạm giữ nguyên
 });
 
 test('bảng Luyện tập tách ra public/luyen-tap.js, app.html trỏ đúng phiên bản', () => {
