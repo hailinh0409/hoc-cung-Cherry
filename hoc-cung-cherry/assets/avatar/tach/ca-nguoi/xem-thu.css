@@ -1,0 +1,53 @@
+﻿:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #26344d;
+  background: #edf2f8;
+  font-synthesis: none;
+}
+*, *::before { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 1360px; margin: auto; padding: clamp(16px, 4vw, 48px) }
+h1 { font-size: clamp(26px, 4vw, 42px); letter-spacing: -.04em; margin: 0 }
+header p { margin: 8px 0 20px; color: #475770 }
+.controls, .comparison { background: #fff; border: 1px solid #d6deec; border-radius: 20px; padding: 16px }
+.control-group { display: flex; flex-wrap: wrap; gap: 8px }
+.control-group + .control-group { margin-top: 12px }
+button { padding: 8px 13px; border: 1px solid #c7d3e6; border-radius: 99px; background: #fff; color: inherit; cursor: pointer; font: 650 .875rem system-ui }
+button[aria-pressed="true"] { background: #303f6b; border-color: #303f6b; color: #fff }
+.greetings button { background: #edf2fa }
+.greetings button:active { background: #dce7f8 }
+button:focus-visible { outline: 3px solid #477acc; outline-offset: 2px }
+button:disabled { cursor: default; opacity: .55 }
+.comparisons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px }
+.comparison h2 { margin: 0 0 12px; font-size: 1.05rem }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+figure { margin: 0; min-width: 0 }
+figcaption { text-align: center; margin-top: 8px; font-size: .85rem; font-weight: 650 }
+.sk { position: relative; aspect-ratio: 10/9; border-radius: 18px; overflow: hidden; background: #17394a center/cover no-repeat; isolation: isolate }
+.sk::before { content: ""; position: absolute; left: 10%; right: 10%; top: 18%; bottom: -10%; background: radial-gradient(closest-side, #fff7, #fff0) }
+.sk-nv { position: absolute; left: 27.5%; width: 45%; bottom: 5%; aspect-ratio: 1024/1640; z-index: 2 }
+.sk-nv > img { width: 100%; display: block }
+.sk-mep { position: absolute; left: 0; bottom: 0; width: 100%; z-index: 3; pointer-events: none }
+.rig { position: absolute; width: 100%; aspect-ratio: 1024/1800; bottom: 0 }
+.rig :is(.part, .pixels) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.rig .pixels.head { height: 56.888889% }
+.rig .pixels.eye-left { clip-path: inset(0 50% 0 0) }
+.rig .pixels.eye-right { clip-path: inset(0 0 0 50%) }
+.rig .pixels.closed, .rig .pixels.open-mouth { opacity: 0 }
+.reduced-note { display: none; font-size: .875rem; margin: 12px 0 0 }
+@media (max-width: 900px) { .comparisons { grid-template-columns: 1fr } }
+@media (max-width: 460px) { .comparison, .controls { padding: 12px } .pair { gap: 8px } .sk { border-radius: 12px } }
+@media (prefers-reduced-motion: reduce) { .reduced-note { display: block } }
+
+/* The inspection URL freezes the live rig at a chosen keyframe on a solid background. */
+body.inspect { background: #fff }
+.inspect main { padding: 12px }
+.inspect header p, .inspect .controls, .inspect .comparison:nth-child(2),
+.inspect figure:nth-child(2), .inspect .sk::before, .inspect .sk-mep { display: none }
+.inspect h1 { font-size: 20px }
+.inspect .comparison { padding: 0; border: 0 }
+.inspect .comparison h2, .inspect figcaption { display: none }
+.inspect .pair, .inspect .comparisons { display: block }
+.inspect .sk { background: #cfe3ff !important; aspect-ratio: 13/10 }
+.inspect .sk-nv { left: 28.5%; width: 43%; bottom: 3% }

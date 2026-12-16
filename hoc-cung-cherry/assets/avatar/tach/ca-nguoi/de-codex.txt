@@ -1,0 +1,33 @@
+NHIỆM VỤ: làm thử hoạt ảnh CẢ NGƯỜI cho avatar a1 trên sân khấu trang cá nhân, với 2 bộ đồ: đồng phục (thân gốc của a1) và áo dài.
+
+Thư mục làm việc: hoc-cung-cherry/assets/avatar/tach/ca-nguoi (thư mục hiện tại). Chỉ ghi file trong thư mục này. Được ĐỌC mọi file trong hoc-cung-cherry. Không git commit.
+
+ĐÃ CÓ (đọc kỹ trước):
+- ../lop/*.png và ../lop/khop.json, ../tach-lop.py, ../ket-qua.md: ĐẦU a1 đã tách lớp (toc-sau, dau, long-may, mat-mo, mat-nham, mieng-cuoi, mieng-mo, toc-truoc), khung 1024x1024, đầu xoay quanh (512,730). Lớp "than" ở đó là nửa người, KHÔNG dùng.
+- ../../than/a1.webp: a1 cả người đồng phục, 1024x1800 nền trắng. 770 dòng trên trùng ảnh gốc a1 (cùng tọa độ x,y với khung đầu 1024x1024), phần dưới Codex vẽ lại (cao ~3 đầu).
+- ../../tp/aodai.webp: bộ áo dài 1024x1800 nền trắng, vẽ trên đầu a9. ../../xuat-trang-phuc.py: script ghép đầu + đổi màu da sang nhân vật khác. Chạy logic của script (đừng sửa file gốc; chép hàm sang script của bạn) để có a1 mặc áo dài ở khung 1024x1800 KHÔNG thu nhỏ.
+- ../../../../client/ca-nhan.js (skNguoi, skStage, CSS .sk...) và ../../../../public/san-khau/: sân khấu hiện tại.
+
+1. TÁCH THÂN cho mỗi bộ (dong-phuc, ao-dai), PNG 1800 cao x 1024 rộng, nền trong suốt, cùng khung với than/a1.webp, đặt trong lop/<bo>/:
+   - minh.png     : cổ + mình + váy/quần/tà áo (một khối). Phần bị tay che (hông, mép áo sau cánh tay) phải tô bù liền mạch. Cổ kéo dài lên dưới cằm để đầu xoay ±8° không hở.
+   - chan.png     : hai chân + giày (đứng yên). Nếu váy/tà áo che chân thì chân nằm SAU minh.
+   - tay-trai.png, tay-phai.png : cả cánh tay (kể cả tay áo) xoay quanh vai. Chỗ vai nối với mình phải có phần thừa nằm khuất dưới mình/tay áo để khi xoay ±25° không lộ khe.
+   - cang-tay-phai.png (tách khỏi tay-phai ở khuỷu, để vẫy tay; tay-phai khi đó chỉ còn bắp tay). Khuỷu có phần chồng mép tròn.
+   - ta-truoc.png (chỉ áo dài, nếu cần): tà trước phủ lên chân, lắc nhẹ.
+   Đầu: dùng lại các lớp đầu ở ../lop (cùng tọa độ), không vẽ lại. Tóc sau đặt sau mình.
+   Cách làm: cắt bằng Python theo nét viền/vùng màu là chính, giữ nét gốc; chỗ khuất tô bù bằng code hoặc công cụ vẽ ảnh của bạn, giữ đúng phong cách (chibi, viền nâu đậm dày #3a1a10, màu phẳng, một lớp bóng). Ghép lại (thứ tự: toc-sau, chan, tay-trai sau mình? — tự quyết theo hình gốc) phải gần trùng ảnh gốc; in % điểm ảnh lệch thấy được, lưu ghep-<bo>.png.
+2. lop/khop.json: điểm xoay (px khung 1024x1800) cho đầu (cằm), vai trái, vai phải, khuỷu phải, hông (gốc nhún), và thứ tự lớp cho từng bộ.
+3. web/<bo>/*.webp: bản 640 rộng (như public/avatar/than, chất lượng ~85). In tổng dung lượng mỗi bộ.
+4. xem-thu.html (mở qua máy chủ tĩnh ở gốc kho, đường dẫn tương đối): dựng 2 sân khấu giống app (ảnh nền public/san-khau/c-bien.webp và c-dem.webp, mep.webp, khung tỉ lệ 10/9, nhân vật đặt như .sk-nv trong ca-nhan.js) cạnh ảnh cả người tĩnh hiện tại để so. Nút chọn bộ đồ (Đồng phục / Áo dài).
+   Đứng yên: thở (mình co dãn dọc ≤1%, đầu và tay đi theo), đầu lắc ±2°, tay đung đưa ±2° lệch pha, chớp mắt ngẫu nhiên 2–5 s. Không bao giờ co dãn/bóp cả tấm hình, không rotateY.
+   Nút kiểu chào (mỗi kiểu ~1–1.5 s rồi về đứng yên):
+   - Vẫy tay: tay phải giơ lên ~130°, cẳng tay vẫy qua lại 3 lần, miệng mở, đầu nghiêng nhẹ.
+   - Gật đầu cười: đầu gật nảy 2 lần, mắt híp (mat-nham), miệng mở.
+   - Giơ tay reo: hai tay giơ chéo lên, cả người nhún (nâng hạ theo hông, chân không gập), miệng mở.
+   - Nghiêng đầu nháy mắt: đầu nghiêng ~8°, nhắm một mắt (cắt mat-nham/mat-mo theo nửa trái/phải), cười.
+   - Nhún người: hạ 2% rồi bật lên 3%, tay hơi dang ra.
+   Hoạt ảnh mượt (easing), 60fps, chỉ dùng transform/opacity. Có prefers-reduced-motion: tắt chuyển động.
+5. ket-qua.md ngắn (tiếng Việt): file, cách làm, chỗ còn lỗi (khe hở khi xoay, tô bù chưa đẹp…), và cách mở rộng: tách thân một lần trên a9 rồi đổi da/ghép đầu cho 12 bạn như xuat-trang-phuc.py.
+
+Kiểm tra bằng trình duyệt (chụp màn hình tại cực điểm mỗi kiểu chào: tay giơ cao nhất, đầu nghiêng nhất) rằng không lộ khe hở ở vai, khuỷu, cổ. Sửa đến khi không lộ.
+Xong khi: đủ file, ghép gần trùng gốc, 5 kiểu chào chạy với cả 2 bộ đồ.
