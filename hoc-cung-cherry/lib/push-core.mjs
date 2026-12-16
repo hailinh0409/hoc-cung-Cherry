@@ -8,7 +8,11 @@ const MAIL = 'mailto:hailinh0409@users.noreply.github.com';
 export const NHAC_CACH_GIO = 20;      // một máy nhận tối đa 1 lời nhắc trong 20 giờ (lịch chạy mỗi tối)
 export const NHAC_SAU_HAN_NGAY = 2;   // vẫn nhắc thêm 2 ngày sau hạn nộp
 export const NHAC_KHONG_HAN_NGAY = 7; // bài không có hạn: nhắc trong 7 ngày kể từ lúc giao
-export const NHAC_CHO_GIO = 3;        // bài vừa giao chưa tới 3 giờ thì chưa nhắc (đã có thông báo "bài mới")
+export const NHAC_CHO_GIO = 3;
+// Bài giao cho nhóm Chuyên Toán (16/12/2026): lớp 'chuyen-toan' = mọi em được đánh dấu môn Chuyên Toán, không theo khối.
+export const CHUYEN = 'chuyen-toan';
+const monGiao = (lop, phan) => (lop === CHUYEN ? CHUYEN : monBai(phan));
+const choEm = (acc, lop, mon) => (lop === CHUYEN || String(acc.khoi) === lop) && hocMon(acc, mon);        // bài vừa giao chưa tới 3 giờ thì chưa nhắc (đã có thông báo "bài mới")
 
 // Khóa VAPID: ưu tiên biến môi trường; nếu không có thì tự tạo một lần và lưu trong ltt_settings (key 'vapid').
 let cached = null;
@@ -80,7 +84,7 @@ export function conNhac(a, now = Date.now()) {
 
 // Nội dung thông báo
 export function tinBaiMoi(khoi, title, due) {
-  return { title: 'Thầy giao bài mới', body: `Khối ${khoi}: ${title} (${hanText(due)}). Em mở app để làm nhé!`, tag: 'bai-moi', url: '/' };
+  return { title: 'Thầy giao bài mới', body: `${khoi === CHUYEN ? 'Chuyên Toán' : 'Khối ' + khoi}: ${title} (${hanText(due)}). Em mở app để làm nhé!`, tag: 'bai-moi', url: '/' };
 }
 export function tinNhac(list, now = Date.now()) {
   const quaHan = list.filter(a => a.due_at && Date.parse(a.due_at) < now).length;
@@ -92,8 +96,10 @@ export function tinNhac(list, now = Date.now()) {
 
 // Thông báo ngay khi thầy giao bài: gửi tới mọi máy của học sinh khối đó (đang hoạt động, có học Toán).
 export async function baoBaiMoi(db, { khoi, mon = 'toan', title, due }) {
-  const { data: accs } = await db.from('ltt_accounts').select('id,khoi,mon,active,role').eq('role', 'student').eq('khoi', String(khoi));
-  const ids = (accs || []).filter(a => a.active && hocMon(a, mon)).map(a => a.id);
+  let q = db.from('ltt_accounts').select('id,khoi,mon,active,role').eq('role', 'student');
+  if (String(khoi) !== CHUYEN) q = q.eq('khoi', String(khoi));
+  const { data: accs } = await q;
+  const ids = (accs || []).filter(a => a.active && choEm(a, String(khoi), mon)).map(a => a.id);
   if (!ids.length) return { sent: 0 };
   const { data: subs, error } = await db.from('ltt_push_subs').select('endpoint,account_id,sub').in('account_id', ids);
   if (error) return { sent: 0 };
@@ -108,7 +114,7 @@ export async function nhacBai(db, now = Date.now()) {
   ]);
   if (e1) throw e1;
   const live = (asg || []).filter(a => a.topic && a.topic.status === 'published' && conNhac(a, now))
-    .map(a => ({ khoi: String(a.class), mon: monBai(a.topic.phan), slug: a.topic.slug, title: a.topic.title, due_at: a.due_at,
+    .map(a => ({ khoi: String(a.class), mon: monGiao(String(a.class), a.topic.phan), slug: a.topic.slug, title: a.topic.title, due_at: a.due_at,
       need: Math.min(Math.max(1, Number(a.levels) || 1), soMan(a.topic.source)) }));
   if (!live.length || !subs?.length) return { hocSinh: 0, sent: 0 };
   const byAcc = new Map();
@@ -125,7 +131,7 @@ export async function nhacBai(db, now = Date.now()) {
     const mine = byAcc.get(acc.id) || [];
     const last = Math.max(0, ...mine.map(s => Date.parse(s.last_nhac || 0) || 0));
     if (now - last < NHAC_CACH_GIO * 36e5) continue;
-    const con = live.filter(a => a.khoi === String(acc.khoi) && hocMon(acc, a.mon) && !daXong(plOf.get(acc.id), a.slug, a.need))
+    const con = live.filter(a => choEm(acc, a.khoi, a.mon) && !daXong(plOf.get(acc.id), a.slug, a.need))
       .sort((a, b) => String(a.due_at || '9').localeCompare(String(b.due_at || '9')));
     if (!con.length) continue;
     const r = await sendTo(db, mine, tinNhac(con, now));

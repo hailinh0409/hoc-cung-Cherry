@@ -94,8 +94,8 @@ function deScores(kh,st){const D=deList(kh,st);
 function deHistBox(v,t){if(!v||!t)return;const h=(v.deh&&v.deh[key(t,0)])||[],b=(v.best||{})[key(t,0)]||{};
   const mm=s=>`${Math.floor((s||0)/60)}:${String((s||0)%60).padStart(2,'0')}`,dt=a=>{const d=new Date(a);return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
   msgBox(esc(v.name),`<b>${esc(t.title)}</b><br>`+(h.length?h.map((x,i)=>`Lần ${i+1} · ${dt(x.at)}: <b>${x.pc}%</b> (${x.c}/${x.n} câu, ${mm(x.sec)})`).join('<br>'):`Điểm cao nhất <b>${b.s||0}%</b>. Em làm đề này trước khi app ghi lịch sử từng lần.`))}
-function parentReport(v){const w=weekId(),wk=v.wk&&v.wk.w===w?v.wk:{xp:0,c:0,lv:0},today=vnDay(),A=ASG.filter(a=>a.khoi===v.khoi&&asgCho(a,v));
-  const ptOf=k=>{const b=v.best&&v.best[k];return b&&b.st>0?(b.t||'1970'):null};
+function parentReport(v){const w=weekId(),wk=v.wk&&v.wk.w===w?v.wk:{xp:0,c:0,lv:0},today=vnDay(),A=ASG.filter(a=>(a.khoi===v.khoi||a.khoi===CHUYEN_TOAN)&&asgCho(a,v));
+  const ptOf=k=>{const b=v.best&&v.best[k];return b&&(b.st>0||b.t)?(b.t||'1970'):null};
   const lines=[`BÁO CÁO TUẦN · Học cùng Cherry`,`Học sinh: ${v.name} (khối ${v.khoi})`,`Tuần từ ${w.split('-').reverse().join('/')}`,``,
     `• Điểm kinh nghiệm tuần này: ${wk.xp||0} XP (${wk.c||0} câu đúng, qua ${wk.lv||0} màn)`,
     `• Chuỗi ngày học: ${liveStreak(v.st||{},today)} ngày (kỷ lục ${(v.st||{}).best_streak||0})`,
@@ -159,17 +159,18 @@ function reportsPage(hoi=false){show('track');$('#trTitle').textContent=hoi?'Câ
     if(i<0){toast('Câu này đã được sửa hoặc đổi nội dung. Mở danh sách câu của bài để tìm.');return qedit(t)}editQ(t,i)})}
 // Bài giao theo môn (thầy chốt 14/12/2026): bài chủ đề phần 'anh' chỉ tính em học Anh, còn lại chỉ tính em học Toán.
 // Máy học sinh đã chỉ nhận bài đúng môn (app/api/sync/route.js); trên máy thầy, Theo dõi khối và báo cáo phụ huynh lọc ở đây.
-const asgMon=a=>a.mon||(((TOPICS.find(t=>t.id===a.topicId)||{}).phan)==='anh'?'anh':'toan');
+const asgMon=a=>a.khoi===CHUYEN_TOAN?CHUYEN_TOAN:a.mon||(((TOPICS.find(t=>t.id===a.topicId)||{}).phan)==='anh'?'anh':'toan');
 const asgCho=(a,v)=>monOf(ACCS.find(y=>y.id===v.id)||v).includes(asgMon(a));
-function asgForm(){const ts=gradeTopics(curK).filter(t=>t.status==='giao'&&!t.errors.length&&!isKho(t)&&!isBM(t));const mine=ASG.filter(a=>a.khoi===curK).sort((a,b)=>(b.created||'').localeCompare(a.created||'')).slice(0,10);
+// Khu Chuyên Toán (16/12/2026): giao cho nhóm Chuyên Toán (mọi em được đánh dấu môn này), chỉ đề có câu (bỏ thẻ Phương pháp NN0). pre: đề chọn sẵn.
+function asgForm(pre){const ct=curK===CHUYEN_TOAN,ts=gradeTopics(curK).filter(t=>t.status==='giao'&&!t.errors.length&&!isKho(t)&&!isBM(t)&&(!ct||hasQ(t)));const mine=ASG.filter(a=>a.khoi===curK).sort((a,b)=>(b.created||'').localeCompare(a.created||'')).slice(0,10);
   const d=new Date(Date.now()+3*864e5),p=x=>String(x).padStart(2,'0'),dv=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T21:00`;
-  overlay(`<h2>Giao bài khối ${curK}</h2>${ts.length?`<div class="form">
-    <label>Chủ đề<select class="name" id="fT">${ts.map(t=>`<option value="${t.id}">${esc(PHAN[t.phan].name)} · ${esc(t.title)}</option>`).join('')}</select></label>
+  overlay(`<h2>Giao bài ${ct?'Chuyên Toán':'khối '+curK}</h2>${ts.length?`<div class="form">
+    <label>Chủ đề<select class="name" id="fT">${ts.map(t=>`<option value="${t.id}"${t.id===pre?' selected':''}>${ct?'':esc(PHAN[t.phan].name)+' · '}${esc(t.title)}</option>`).join('')}</select></label>
     <label>Phải qua<select class="name" id="fL"></select></label>
     <label class="chkl"><input type="checkbox" id="fH" checked> Có hạn nộp</label>
     <label id="fDw">Hạn nộp<input class="name" type="datetime-local" id="fD" value="${dv}"></label>
     <label>Ghi chú<input class="name" id="fN" placeholder="Không bắt buộc"></label>
-    <button class="btn" id="fS">Giao bài</button></div>`:'<p>Khối này chưa có chủ đề nào đã duyệt.</p>'}
+    <button class="btn" id="fS">Giao bài</button></div>`:`<p>${ct?'Chưa có đề nào đang giao cho học sinh (đề nháp phải duyệt trước).':'Khối này chưa có chủ đề nào đã duyệt.'}</p>`}
     ${mine.length?`<div class="cert" style="margin-top:12px">${mine.map(a=>`<div class="row"><span>${esc((TOPICS.find(t=>t.id===a.topicId)||{}).title||'?')}<br><small>${a.due?'Hạn '+fmtDue(a.due):'Không hạn'}</small></span><button class="btn sm alt" data-del="${a.id}">Xóa</button></div>`).join('')}</div>`:''}
     <button class="btn alt" id="fC">Đóng</button>`);
   const setL=()=>{const t=ts.find(x=>x.id===$('#fT').value),n=nMan(t);$('#fL').innerHTML=isDe(t)?'<option value="1">Làm đề 1 lần</option>':n===1?'<option value="1">Hoàn thành bài</option>':Array.from({length:n},(_,i)=>`<option value="${i+1}" ${i===n-1?'selected':''}>${i===n-1&&n>1?`Cả ${n} màn`:i?`Màn 1 → ${i+1}`:'Màn 1'}</option>`).join('')};
@@ -199,8 +200,8 @@ function track(){show('track');$('#trTitle').textContent='Theo dõi khối '+cur
   if(typeof gvDu==='function'&&!gvDu(kh,()=>{if($$('.scr.on')[0]?.id==='track'&&$('#trTitle').textContent==='Theo dõi khối '+kh)track()})){$('#trk').innerHTML='<div class="tbox"><p>Đang tải tiến độ học sinh khối '+esc(kh)+'…</p></div>';$('#trBack').onclick=()=>{sfx.tap();area()};return}
   for(const t of TOPICS){if(t.khoi!==kh)continue;t.levels.forEach((l,li)=>l.qs.forEach(q=>{ix[q.key]={q,t,li}}))}
   const st=PLAYERS.filter(v=>v.khoi===kh).sort((a,b)=>(a.name||'').localeCompare(b.name||'','vi'));
-  const A=ASG.filter(a=>a.khoi===kh).sort((a,b)=>(a.created||'').localeCompare(b.created||'')).slice(-6);
-  const ptOf=v=>k=>{const b=v.best&&v.best[k];return b&&b.st>0?(b.t||'1970'):null};
+  const A=ASG.filter(a=>a.khoi===kh||a.khoi===CHUYEN_TOAN&&st.some(v=>asgCho(a,v))).sort((a,b)=>(a.created||'').localeCompare(b.created||'')).slice(-6);
+  const ptOf=v=>k=>{const b=v.best&&v.best[k];return b&&(b.st>0||b.t)?(b.t||'1970'):null};
   const agg={};for(const v of st)for(const [k,w] of Object.entries(v.wst||{})){if(!w.d||w.d<addDays(today,-14))continue;const g=agg[k]||(agg[k]={n:0,w:0,who:0});g.n+=w.n;g.w+=w.w;if(w.w)g.who++}
   const tlAll=TOPICS.filter(t=>t.khoi===kh&&isBM(t)&&t.status==='giao'&&!t.errors.length),tlOf=v=>tlAll.filter(t=>tlDone((v.bm||{})[t.id])).length; // Tự luận: chỉ đánh dấu đã làm, không điểm
   const hard=Object.entries(agg).filter(([k,g])=>g.n>=3&&g.w>0&&ix[k]).sort((a,b)=>b[1].w/b[1].n-a[1].w/a[1].n||b[1].w-a[1].w).slice(0,8);

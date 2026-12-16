@@ -61,6 +61,6 @@ function ctChuyenDe(B,[m,n],L,dau,t0){const gv=GV(),so=L.reduce((x,t)=>Math.max(
 function ctMoDe(t){const c=ctMa(t),M=c&&CT_CD.find(x=>x[0]===c[0]),lab=t.phan==='chuyen-de'?(M?M[1]:'Chuyên đề'):'Đề';
   if(!GV())return tlDe(t,lab);
   overlay(`<h2>${esc(t.title)}</h2><p>${ctSoY(t)} ý · ${({giao:'Đang giao cho học sinh',an:'Đang ẩn'})[t.status]||'Nháp, học sinh chưa thấy'}</p>`+
-    `<button class="btn" id="dGo">Mở</button><button class="btn alt" id="dEd">Sửa đề</button><button class="btn alt" id="dSet">Cài đặt đề</button><button class="btn alt" id="dNo">Để sau</button>`);
+    `<button class="btn" id="dGo">Mở</button>${t.status==='giao'&&hasQ(t)?'<button class="btn alt" id="dGb">Giao bài</button>':''}<button class="btn alt" id="dEd">Sửa đề</button><button class="btn alt" id="dSet">Cài đặt đề</button><button class="btn alt" id="dNo">Để sau</button>`);
   $('#dGo').onclick=()=>{closeOvl();tlDe(t,lab)};$('#dEd').onclick=()=>{closeOvl();BANKON=false;curT=t;qedit(t)};
-  $('#dSet').onclick=()=>{closeOvl();tOpts(t)};$('#dNo').onclick=closeOvl}
+  $('#dSet').onclick=()=>{closeOvl();tOpts(t)};const gb=$('#dGb');if(gb)gb.onclick=()=>{closeOvl();curK=CHUYEN_TOAN;asgForm(t.id)};$('#dNo').onclick=closeOvl}

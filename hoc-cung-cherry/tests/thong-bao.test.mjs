@@ -89,3 +89,42 @@ test('nội dung thông báo không chứa tên học sinh', () => {
   assert.match(m.body, /22:00 ngày 27\/11/);
   assert.match(tinBaiMoi('7', 'Số hữu tỉ', null).body, /Khối 7: Số hữu tỉ \(không có hạn\)/);
 });
+test('Bài giao Chuyên Toán (16/12/2026): nhắc mọi em được đánh dấu môn Chuyên Toán, khối nào cũng vậy; em khác không nhận', async () => {
+  const sent = [], tg = new Date(now - 24 * H).toISOString(), rows = {
+    ltt_assignments: [{ id: 1, class: 'chuyen-toan', levels: 1, due_at: null, created_at: tg, topic: { slug: 'nn1', title: 'NN1', status: 'published', source: '', phan: 'chuyen-de' } }],
+    ltt_push_subs: ['c9', 'c8', 't9', 'xong'].map(id => ({ endpoint: 'https://x/' + id, account_id: id, sub: { endpoint: 'https://x/' + id } })),
+    ltt_accounts: [
+      { id: 'c9', khoi: '9', active: true, role: 'student', mon: ['toan', 'chuyen-toan'] },
+      { id: 'c8', khoi: '8', active: true, role: 'student', mon: '["anh","chuyen-toan"]' },
+      { id: 't9', khoi: '9', active: true, role: 'student', mon: ['toan'] },
+      { id: 'xong', khoi: '9', active: true, role: 'student', mon: ['chuyen-toan'] }],
+    ltt_players: [{ account_id: 'xong', best: { 'nn1|0': { st: 0, s: 0, t: '2026-11-26T10:00:00Z' } } }],
+  };
+  const q = t => { const o = { select: () => o, in: () => o, eq: () => o, update: () => o,
+    then: (r, j) => Promise.resolve({ data: rows[t] || [] }).then(r, j) }; return o; };
+  const wp = (await import('web-push')).default, goc = wp.sendNotification;
+  wp.sendNotification = async (s) => { sent.push(s.endpoint.split('/').pop()); };
+  process.env.VAPID_PUBLIC_KEY ||= 'k'; process.env.VAPID_PRIVATE_KEY ||= 'k';
+  try {
+    const r = await nhacBai({ from: q }, now);
+    assert.equal(r.hocSinh, 2);
+    assert.deepEqual(sent.sort(), ['c8', 'c9']);
+  } finally { wp.sendNotification = goc; }
+  assert.match(tinBaiMoi('chuyen-toan', 'NN1', null).body, /^Chuyên Toán: NN1/);
+});
+test('baoBaiMoi Chuyên Toán: không lọc theo khối, chỉ em có môn Chuyên Toán', async () => {
+  const { baoBaiMoi } = await import('../lib/push-core.mjs');
+  const eqs = [], rows = {
+    ltt_accounts: [{ id: 'c9', khoi: '9', active: true, mon: ['chuyen-toan'] }, { id: 't9', khoi: '9', active: true, mon: ['toan'] }],
+    ltt_push_subs: [{ endpoint: 'https://x/c9', account_id: 'c9', sub: { endpoint: 'https://x/c9' } }],
+  };
+  let ids;
+  const q = t => { const o = { select: () => o, eq: (k, v) => { eqs.push(k); return o; }, in: (k, v) => { ids = v; return o; }, update: () => o,
+    then: (r, j) => Promise.resolve({ data: rows[t] || [] }).then(r, j) }; return o; };
+  const wp = (await import('web-push')).default, goc = wp.sendNotification;
+  wp.sendNotification = async () => {};
+  process.env.VAPID_PUBLIC_KEY ||= 'k'; process.env.VAPID_PRIVATE_KEY ||= 'k';
+  try { await baoBaiMoi({ from: q }, { khoi: 'chuyen-toan', mon: 'chuyen-toan', title: 'NN1', due: null }); } finally { wp.sendNotification = goc; }
+  assert.ok(!eqs.includes('khoi'));
+  assert.deepEqual(ids, ['c9']);
+});

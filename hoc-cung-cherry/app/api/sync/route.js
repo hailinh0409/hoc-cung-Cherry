@@ -32,7 +32,10 @@ export async function GET(request) {
     touchSeen(db, a)
   ]);
   // Học sinh chỉ nhận bài giao của khối mình và môn mình học (Toán/Anh, lib/bai-giao.js)
-  const assignments = (asg.data || []).filter(x => x.topic && (T || ((!a.khoi || String(x.class) === String(a.khoi)) && hocMon(a, monBai(x.topic.phan))))).map(x => ({ id: x.id, khoi: x.class, topicId: x.topic.slug, mon: monBai(x.topic.phan), levels: x.levels, due: x.due_at, note: x.note || '', created: x.created_at }));
+  // Bài giao nhóm Chuyên Toán (lớp 'chuyen-toan', 16/12/2026): mọi em được mở khu Chuyên Toán, khối nào cũng nhận; máy em ghi khối của em
+  // để các chỗ nhắc bài (hwLeft, Bài thầy giao) tính như bài khối mình.
+  const CT = x => String(x.class) === SPECIAL_TOPIC;
+  const assignments = (asg.data || []).filter(x => x.topic && (T || (CT(x) ? specialAccess : (!a.khoi || String(x.class) === String(a.khoi)) && hocMon(a, monBai(x.topic.phan))))).map(x => ({ id: x.id, khoi: CT(x) && !T && a.khoi ? a.khoi : x.class, topicId: x.topic.slug, mon: CT(x) ? SPECIAL_TOPIC : monBai(x.topic.phan), levels: x.levels, due: x.due_at, note: x.note || '', created: x.created_at }));
   const players = withPlayers ? pl.players || [] : undefined;
   const tierDem = withPlayers && !T ? pl.tierDem : undefined, khoiTuan = withPlayers && !T ? pl.khoiTuan : undefined;
   const pub = x => ({ id: x.id, name: x.name, khoi: x.khoi, mon: x.mon, reset: x.reset_req, isDefault: x.is_default });

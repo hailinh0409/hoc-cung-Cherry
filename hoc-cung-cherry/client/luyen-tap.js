@@ -44,7 +44,7 @@ function bindLuyen(L){
     overlay(`${chestSVG(true,110)}<h2>Rương Luyện tập!</h2><p>Em xong cả 5 nhiệm vụ tuần này.${g?` Em nhận được <b>+${g}</b> ${cvIco(20)}`:''}</p><button class="btn" id="ltOk">Tuyệt!</button>`);
     $('#ltOk').onclick=()=>{closeOvl();jdock()}}}
 // Mở một bài thầy giao: đề ôn tập vào mục Ôn tập; bài trên bản đồ vào thẳng trạm/màn chưa qua đầu tiên
-function ltOpenTopic(t){if(isDe(t))return onTap();curK=t.khoi;curT=t;journey();const n=nMan(t);let i=0;while(i<n-1&&P.best[key(t,i)]>0)i++;
+function ltOpenTopic(t){if(t.khoi===CHUYEN_TOAN)curK=t.khoi;if(isDe(t))return onTap();curK=t.khoi;curT=t;journey();const n=nMan(t);let i=0;while(i<n-1&&P.best[key(t,i)]>0)i++;
   if(hasTram(t))return startTram(t,i);if(hasTheory(t)&&!thDone(t))return lessonPick(t);startLevel(i)}
 function ltGiao(){const A=ltAsg(curK);if(!A.length){jdock();return toast('Em đã làm xong mọi bài thầy giao!')}
   overlay(`<h2>Bài thầy giao</h2><div class="ltlist">${A.map((a,j)=>{const t=TOPICS.find(x=>x.id===a.topicId),s=asgStatus(a,myPt);
