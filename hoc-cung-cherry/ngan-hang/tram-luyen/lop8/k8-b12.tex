@@ -1,0 +1,1370 @@
+% =====================================================================
+% Toán 8 · Chương III. Tứ giác · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b12 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình bình hành}
+
+\begin{tram}{Dùng tính chất hình bình hành}
+\muctieu{Dùng tính chất về cạnh đối, góc đối, hai góc kề một cạnh và giao điểm hai đường chéo.}
+\yccd{8.H3 · Giải thích và vận dụng được các tính chất của hình bình hành.}
+\kinang{k8-b12:1}
+
+\mannho{Cạnh đối, góc đối}
+\begin{exfb}
+\muc{1}
+Hình bình hành $ABCD$ có $AB=5$ xentimét. Tính $CD$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\node[below=3pt] at (1.75,0) {$5$};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Hai cạnh đối bằng nhau, không cần nhân đôi.}
+\loigiai{$CD=AB=5$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,7,8)
+Hình bình hành $MNPQ$ có $MQ={{a}}$ xentimét. Điền độ dài $NP$. \dien{${{a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(2.932,1.56){P}
+\tkzDefPoint(-0.568,1.56){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{$NP$ và $MQ$ là hai cạnh đối nên bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(112,116,118)
+Hình bình hành $EFGH$ có $\widehat{E}={{g}}^\circ$. Tính số đo góc $G$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(2.932,1.56){G}
+\tkzDefPoint(-0.568,1.56){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{180-g}}}{Góc tại $G$ đối diện góc tại $E$. Hai góc kề một cạnh mới luôn bù nhau.}
+\loigiai{$\widehat{G}=\widehat{E}={{g}}^\circ$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(9,10,11)
+Hình bình hành $UVXY$ có $VX={{a}}$ xentimét và $\widehat{X}=65^\circ$. Điền $UY$ theo xentimét và góc $U$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.5,0){V}
+\tkzDefPoint(4.13,1.55){X}
+\tkzDefPoint(0.63,1.55){Y}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\end{tikzpicture}
+\oso{$UY$ (xentimét)}{{{a}}}
+\oso{Góc $U$ (độ)}{65}
+\loigiai{$UY=VX={{a}}$ xentimét và $\widehat{U}=\widehat{X}=65^\circ$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Hình bình hành $ABCD$ có $AB=13$ xentimét và $BC=4$ xentimét. Nối mỗi cạnh với độ dài tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\pair{$CD$}{$13$ xentimét}
+\pair{$AD$}{$4$ xentimét}
+\loigiai{$CD$ đối diện $AB$, còn $AD$ đối diện $BC$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(52,54,56)
+Hình bình hành $EFGH$ có $\widehat{H}={{g}}^\circ$. Chọn số đo góc $F$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(2.932,1.56){G}
+\tkzDefPoint(-0.568,1.56){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\choice{\True ${{g}}^\circ$}{${{180-g}}^\circ$ \sai{Góc tại $F$ và góc tại $H$ là hai góc đối.}}
+\loigiai{$\widehat{F}=\widehat{H}={{g}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Hình bình hành $MNPQ$ có $MN=15$ xentimét và $NP=12$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(4.13,1.55){P}
+\tkzDefPoint(0.63,1.55){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\dong{$MN$ và $PQ$ là hai cạnh đối.}
+\dong{$PQ=15$ xentimét.}
+\dongsai{$MQ=15$ xentimét.}{$MQ$ đối diện $NP$, không đối diện $MN$.}
+\loigiai{$MQ=NP=12$ xentimét.}
+\end{exloi}
+
+\mannho{Hai góc kề một cạnh}
+\begin{exfb}
+\muc{1}
+Hình bình hành $ABCD$ có $\widehat{A}=110^\circ$. Tính số đo góc $B$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.932,1.56){C}
+\tkzDefPoint(-0.568,1.56){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzMarkAngle[size=.34](B,A,D)
+\node at (.52,.42) {$110^\circ$};
+\end{tikzpicture}
+\shortans{70}
+\saithuong{110}{Góc tại $B$ kề góc tại $A$ theo cạnh $AB$.}
+\loigiai{$\widehat{B}=180^\circ-110^\circ=70^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ g = chon(42,44,46)
+Hình bình hành $MNPQ$ có $\widehat{N}={{g}}^\circ$. Điền số đo góc $P$. \dien{${{180-g}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(2.932,1.56){P}
+\tkzDefPoint(-0.568,1.56){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{${{g}}^\circ$}{${{90-g}}^\circ$}
+\loigiai{Hai góc tại $N$ và $P$ kề cạnh $NP$ nên bù nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(61,63,65)
+Hình bình hành $EFGH$ có $\widehat{E}={{g}}^\circ$. Tính số đo góc $H$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(4.13,1.55){G}
+\tkzDefPoint(0.63,1.55){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc tại $E$ và $H$ kề cạnh $EH$ nên bù nhau.}
+\loigiai{$\widehat{H}=180^\circ-{{g}}^\circ={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(109,111,113)
+Hình bình hành $UVXY$ có $\widehat{Y}={{g}}^\circ$. Chọn số đo góc $X$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.5,0){V}
+\tkzDefPoint(4.13,1.55){X}
+\tkzDefPoint(0.63,1.55){Y}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\end{tikzpicture}
+\choice{\True ${{180-g}}^\circ$}{${{g}}^\circ$ \sai{Hai góc kề cạnh $XY$ bù nhau.}}
+\loigiai{$\widehat{X}=180^\circ-{{g}}^\circ={{180-g}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Hình bình hành $MNPQ$ có $\widehat{M}=120^\circ$. Chạm vào dòng sai khi tính góc $Q$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(2.932,1.56){P}
+\tkzDefPoint(-0.568,1.56){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\dong{Hai góc tại $M$ và $Q$ kề cạnh $MQ$.}
+\dongsai{$\widehat{M}+\widehat{Q}=90^\circ$.}{Hai góc kề một cạnh của hình bình hành bù nhau.}
+\loigiai{$\widehat{Q}=180^\circ-120^\circ=60^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ g = chon(130,132,135)
+Hình bình hành $ABCD$ có góc $C$ bằng ${{g}}^\circ$. Tính số đo góc $D$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.932,1.56){C}
+\tkzDefPoint(-0.568,1.56){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Góc tại $D$ kề góc tại $C$ theo cạnh $CD$.}
+\loigiai{$\widehat{D}=180^\circ-{{g}}^\circ={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+Hình bình hành $EFGH$ có $\widehat{E}=78^\circ$. Điền tổng $\widehat{E}+\widehat{F}$ và số đo góc $F$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(4.13,1.55){G}
+\tkzDefPoint(0.63,1.55){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\oso{Tổng (độ)}{180}
+\oso{Góc $F$ (độ)}{102}
+\loigiai{Hai góc kề cạnh $EF$ bù nhau nên tổng là $180^\circ$ và $\widehat{F}=180^\circ-78^\circ=102^\circ$.}
+\end{exfbs}
+
+\mannho{Đường chéo cắt nhau tại trung điểm}
+\begin{exfb}
+\muc{2}
+Hai đường chéo của hình bình hành $ABCD$ cắt nhau tại $O$. Biết $AC=10$ xentimét, tính $OA$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Giao điểm chia mỗi đường chéo thành hai đoạn bằng nhau.}
+\loigiai{$OA=AC:2=5$ xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(6,7,8)
+Hai đường chéo của hình bình hành $MNPQ$ cắt nhau tại $T$. Biết $NT={{a}}$ xentimét, điền độ dài $TQ$. \dien{${{a}}$ xentimét}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(2.932,1.56){P}
+\tkzDefPoint(-0.568,1.56){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{T}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$ xentimét}
+\loigiai{$T$ là trung điểm của $NQ$ nên $TQ=NT$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(9,10,11)
+Hai đường chéo của hình bình hành $EFGH$ cắt nhau tại $O$. Biết $FH={{2*a}}$ xentimét, tính $OH$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(4.13,1.55){G}
+\tkzDefPoint(0.63,1.55){H}
+\tkzInterLL(E,G)(F,H)\tkzGetPoint{O}
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đề hỏi nửa đường chéo $FH$.}
+\loigiai{$OH=FH:2={{a}}$ xentimét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Hai đường chéo của hình bình hành $UVXY$ cắt nhau tại $O$. Biết $OU=1{,}5$ xentimét và $OY=2$ xentimét. Nối mỗi đường chéo với độ dài.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.5,0){V}
+\tkzDefPoint(2.932,1.56){X}
+\tkzDefPoint(-0.568,1.56){Y}
+\tkzInterLL(U,X)(V,Y)\tkzGetPoint{O}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzDrawSegments(U,X V,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\pair{$UX$}{$3$ xentimét}
+\pair{$VY$}{$4$ xentimét}
+\loigiai{$UX=2\cdot OU=3$ xentimét và $VY=2\cdot OY=4$ xentimét.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,7)
+Hai đường chéo của hình bình hành $ABCD$ cắt nhau tại $T$. Biết $TB={{a}}$ xentimét. Chọn độ dài $BD$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{T}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\choice{\True ${{2*a}}$ xentimét}{${{a}}$ xentimét \sai{$TB$ chỉ là một nửa đường chéo $BD$.}}
+\loigiai{$BD=2\cdot TB={{2*a}}$ xentimét.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = chon(15,16)
+Hai đường chéo của hình bình hành $EFGH$ cắt nhau tại $T$. Biết $EG={{2*a}}$ xentimét và $FH=34$ xentimét. Điền $TG$ và $TF$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(2.932,1.56){G}
+\tkzDefPoint(-0.568,1.56){H}
+\tkzInterLL(E,G)(F,H)\tkzGetPoint{T}
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\oso{$TG$ (xentimét)}{{{a}}}
+\oso{$TF$ (xentimét)}{17}
+\loigiai{$TG=EG:2={{a}}$ xentimét và $TF=FH:2=17$ xentimét.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+Hai đường chéo của hình bình hành $MNPQ$ cắt nhau tại $O$. Biết $OP=2{,}75$ xentimét, tính $MP$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(4.13,1.55){P}
+\tkzDefPoint(0.63,1.55){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\shortans{5,5}
+\saithuong{2,75}{$OP$ là một nửa, còn đề hỏi độ dài cả đường chéo.}
+\loigiai{$MP=2\cdot OP=5{,}5$ xentimét.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai về hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\dong{$OA=OC$.}
+\dongsai{$AC=BD$.}{Hai đường chéo của hình bình hành có thể khác độ dài.}
+\dong{$OB=OD$.}
+\loigiai{$O$ chia đôi từng đường chéo. Điều đó không buộc hai đường chéo bằng nhau.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(5,6,7)
+Hình bình hành $MNPQ$ có $MN={{a}}$ xentimét. Chạm vào dòng suy luận sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(4.13,1.55){P}
+\tkzDefPoint(0.63,1.55){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\dong{$PQ$ là cạnh đối của $MN$.}
+\dongsai{$NP$ dài ${{a}}$ xentimét vì $NP$ và $MN$ là hai cạnh đối.}{Hai cạnh đó chung đỉnh $N$ nên là hai cạnh kề.}
+\dong{$PQ$ dài ${{a}}$ xentimét.}
+\loigiai{Từ độ dài $MN$ suy ra được độ dài cạnh $PQ$ bằng nó.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(102,104,106)
+Hình bình hành $EFGH$ có $\widehat{E}={{g}}^\circ$. Chọn kết luận sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(2.932,1.56){G}
+\tkzDefPoint(-0.568,1.56){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\choice{\True $\widehat{F}={{g}}^\circ$.}{$\widehat{G}={{g}}^\circ$. \sai{Góc tại $G$ đối diện góc tại $E$ nên kết luận này đúng.}}{$\widehat{H}={{180-g}}^\circ$. \sai{Hai góc kề cạnh $EH$ bù nhau nên kết luận này đúng.}}
+\loigiai{$\widehat{F}=180^\circ-\widehat{E}={{180-g}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12,13,14)
+Hai đường chéo của hình bình hành $UVXY$ cắt nhau tại $T$, $VY={{2*a}}$ xentimét. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.5,0){V}
+\tkzDefPoint(4.13,1.55){X}
+\tkzDefPoint(0.63,1.55){Y}
+\tkzInterLL(U,X)(V,Y)\tkzGetPoint{T}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzDrawSegments(U,X V,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\dong{$T$ là trung điểm của $VY$.}
+\dong{$VT$ dài ${{a}}$ xentimét.}
+\dongsai{$TY$ dài ${{2*a}}$ xentimét.}{$TY$ là nửa đường chéo.}
+\loigiai{$TY=VT={{a}}$ xentimét.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Bạn An nói rằng hai góc đối của hình bình hành $MNPQ$ bù nhau. Điền cụm từ cần thay cho “bù nhau”. \dien{Bằng nhau}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(2.932,1.56){P}
+\tkzDefPoint(-0.568,1.56){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{Phụ nhau}
+\loigiai{Hai góc đối bằng nhau. Hai góc kề một cạnh mới luôn bù nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(9,10,11)
+Hai đường chéo của hình bình hành $ABCD$ cắt nhau tại $O$, $OB={{a}}$ xentimét. Chạm vào dòng suy luận sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.932,1.56){C}
+\tkzDefPoint(-0.568,1.56){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\dong{$OB$ và $OD$ cùng nằm trên đường chéo $BD$.}
+\dongsai{$OC$ dài ${{a}}$ xentimét vì $OB=OC$.}{Tính chất trung điểm chỉ cho hai nửa bằng nhau của cùng một đường chéo.}
+\dong{$BD$ dài ${{2*a}}$ xentimét.}
+\loigiai{$OB=OD$ và $BD=2\cdot OB$. Chưa có dữ kiện để tính $OC$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai về hình bình hành $EFGH$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(4.13,1.55){G}
+\tkzDefPoint(0.63,1.55){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\dong{$EF\parallel GH$.}
+\dongsai{$EF=FG$.}{Hai cạnh $EF$ và $FG$ kề nhau nên không nhất thiết bằng nhau.}
+\dong{$EH=FG$.}
+\loigiai{Hai cặp cạnh đối bằng nhau là $EF=GH$ và $EH=FG$.}
+\end{exloi}
+\end{tram}
+
+\begin{tram}{Chứng minh tứ giác là hình bình hành}
+\muctieu{Chọn dấu hiệu phù hợp với dữ kiện và trình bày lời chứng minh ngắn.}
+\yccd{8.H3 · Nhận biết và vận dụng được các dấu hiệu chứng minh tứ giác là hình bình hành.}
+\kinang{k8-b12:2}
+
+\mannho{Có là hình bình hành không}
+\begin{expl}
+\muc{1}
+Xếp từng bộ dữ kiện theo việc có đủ để kết luận tứ giác $ABCD$ là hình bình hành hay không.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4,1.38){C}
+\tkzDefPoint(0.68,1.58){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$AB\parallel CD$ và $AB=CD$}
+\nhom{Chưa đủ dữ kiện}{Chỉ biết $AB\parallel CD$ \sai{Một cặp cạnh đối song song có thể chỉ cho hình thang.}}{Chỉ biết $AB=CD$ \sai{Còn cần biết hai cạnh ấy song song hoặc dùng một dấu hiệu khác.}}
+\loigiai{Một cặp cạnh đối vừa song song vừa bằng nhau là đủ.}
+\end{expl}
+
+\begin{exld}
+\muc{1}
+%@ a = chon(5,6,7)
+Hai đường chéo của tứ giác $MNPQ$ cắt nhau tại $O$. Xếp các phát biểu về hình bình hành.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\luon{Nếu $MO=OP={{a}}$ và $NO=OQ$ thì $MNPQ$ là hình bình hành.}
+\cokhi{Nếu $MO=OP={{a}}$ thì $MNPQ$ là hình bình hành.}
+\khong{Nếu $MO={{a}}$ và $OP={{a+2}}$ thì $MNPQ$ là hình bình hành.}
+\loigiai{Hai đường chéo phải cùng đi qua trung điểm của nhau. Chỉ biết một đường được chia đôi thì chưa đủ.}
+\end{exld}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(8,9,10)
+Xếp từng bộ dữ kiện theo việc có đủ để kết luận tứ giác $EFGH$ là hình bình hành hay không. Các độ dài tính bằng xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.6,0){F}
+\tkzDefPoint(4,1.38){G}
+\tkzDefPoint(0.68,1.58){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$EF=GH={{a}}$ và $FG=EH=4$}
+\nhom{Chưa đủ dữ kiện}{$EF=FG={{a}}$ \sai{Hai cạnh bằng nhau này là hai cạnh kề.}}{$EF=GH={{a}}$ và $FG=5$ \sai{Chưa biết hai cạnh còn lại có bằng nhau hay không.}}
+\loigiai{Tứ giác có hai cặp cạnh đối bằng nhau là hình bình hành.}
+\end{expl}
+
+\begin{exld}
+\muc{1}
+Xếp các phát biểu về tứ giác $UVXY$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.6,0){V}
+\tkzDefPoint(4,1.38){X}
+\tkzDefPoint(0.68,1.58){Y}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\end{tikzpicture}
+\luon{Nếu $UV\parallel XY$ và $UY\parallel VX$ thì $UVXY$ là hình bình hành.}
+\cokhi{Nếu $UY\parallel VX$ thì $UVXY$ là hình bình hành.}
+\khong{Nếu $UV\parallel XY$ và $UV\ne XY$ thì $UVXY$ là hình bình hành.}
+\loigiai{Hình bình hành có cả hai cặp cạnh đối song song và mỗi cặp cạnh đối bằng nhau.}
+\end{exld}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(6,7,8)
+Xếp từng bộ dữ kiện theo việc có đủ để kết luận tứ giác $ABCD$ là hình bình hành hay không. Hai đường chéo cắt nhau tại $O$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4,1.38){C}
+\tkzDefPoint(0.68,1.58){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\nhom{Đủ dữ kiện}{$OA=OC=3$ và $OB=OD={{a}}$}
+\nhom{Chưa đủ dữ kiện}{$OA=OB={{a}}$ \sai{Hai đoạn này nằm trên hai đường chéo khác nhau.}}{$OB=OD={{a}}$ \sai{Dữ kiện này chỉ cho biết một đường chéo được chia đôi.}}
+\loigiai{Cần cả hai đẳng thức $OA=OC$ và $OB=OD$ để dùng dấu hiệu đường chéo.}
+\end{expl}
+
+\begin{exld}
+\muc{1}
+%@ a = chon(9,10,11)
+Xếp các phát biểu về tứ giác $MNPQ$. Các độ dài tính bằng xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\luon{Nếu $NP\parallel MQ$ và $NP=MQ={{a}}$ thì $MNPQ$ là hình bình hành.}
+\cokhi{Nếu $MN=PQ={{a}}$ thì $MNPQ$ là hình bình hành.}
+\khong{Nếu $NP={{a}}$ và $MQ={{a-2}}$ thì $MNPQ$ là hình bình hành.}
+\loigiai{Cạnh đối của hình bình hành bằng nhau. Một cặp cạnh đối song song và bằng nhau đã đủ để nhận biết.}
+\end{exld}
+
+\begin{ex}
+\muc{1}
+Tứ giác $EFGH$ có $\widehat{E}=\widehat{G}$ và $\widehat{F}=\widehat{H}$. Chọn kết luận.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.6,0){F}
+\tkzDefPoint(4,1.38){G}
+\tkzDefPoint(0.68,1.58){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\choice{\True $EFGH$ là hình bình hành.}{Chưa đủ dữ kiện để kết luận. \sai{Có thể dùng dấu hiệu về hai cặp góc đối bằng nhau.}}
+\loigiai{Hai cặp góc đối bằng nhau nên $EFGH$ là hình bình hành.}
+\end{ex}
+
+\mannho{Dữ kiện ↔ dấu hiệu}
+\begin{exmatch}
+\muc{1}
+Nối từng cặp đoạn bằng nhau với điều suy ra. Hai đường chéo của tứ giác $ABCD$ cắt nhau tại $O$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4,1.38){C}
+\tkzDefPoint(0.68,1.58){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\pair{$OA=OC$}{$O$ là trung điểm của $AC$.}
+\pair{$OB=OD$}{$O$ là trung điểm của $BD$.}
+\loigiai{$O$ nằm trên cả hai đường chéo. Hai đoạn bằng nhau trên mỗi đường cho biết trung điểm của đường đó.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6,7)
+Nối mỗi bộ dữ kiện của tứ giác $MNPQ$ với dấu hiệu phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\pair{$MN=PQ={{a}}$ và $MN\parallel PQ$}{Một cặp cạnh đối song song và bằng nhau.}
+\pair{$MN=PQ={{a}}$ và $NP=MQ=4$}{Hai cặp cạnh đối bằng nhau.}
+\loigiai{Bộ dữ kiện đầu nói về một cặp cạnh. Bộ thứ hai cho hai cặp cạnh đối bằng nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8,9,10)
+Hai đường chéo của tứ giác $EFGH$ cắt nhau tại $O$. Biết $OE=OG={{a}}$ và $OF=OH=5$. Điền dấu hiệu nhận biết. \dien{Hai đường chéo cắt nhau tại trung điểm của mỗi đường.}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.6,0){F}
+\tkzDefPoint(4,1.38){G}
+\tkzDefPoint(0.68,1.58){H}
+\tkzInterLL(E,G)(F,H)\tkzGetPoint{O}
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\thenhieu{Hai đường chéo bằng nhau.}
+\loigiai{$O$ là trung điểm của cả $EG$ và $FH$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ g = chon(64,68,72)
+Nối mỗi bộ dữ kiện của tứ giác $UVXY$ với dấu hiệu phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.6,0){V}
+\tkzDefPoint(4,1.38){X}
+\tkzDefPoint(0.68,1.58){Y}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\end{tikzpicture}
+\pair{$\widehat U=\widehat X={{g}}^\circ$ và $\widehat V=\widehat Y={{180-g}}^\circ$}{Hai cặp góc đối bằng nhau.}
+\pair{$UV\parallel XY$ và $UY\parallel VX$}{Hai cặp cạnh đối song song.}
+\loigiai{Các đỉnh $U$, $X$ đối nhau và các đỉnh $V$, $Y$ đối nhau. Bộ dữ kiện còn lại cho hai cặp cạnh đối song song.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(11,12,13)
+Hai đường chéo của tứ giác $ABCD$ cắt nhau tại $T$. Nối mỗi thông tin về trung điểm với cặp độ dài phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4,1.38){C}
+\tkzDefPoint(0.68,1.58){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{T}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\pair{$TA={{a}}$, $T$ là trung điểm của $AC$.}{$TA=TC={{a}}$}
+\pair{$TD=7$, $T$ là trung điểm của $BD$.}{$TB=TD=7$}
+\loigiai{Trung điểm chia đoạn thẳng thành hai đoạn bằng nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Tứ giác $EFGH$ có $EH=FG$ và $EH\parallel FG$. Cặp cạnh nào cung cấp đủ dữ kiện để dùng dấu hiệu nhận biết?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.6,0){F}
+\tkzDefPoint(4,1.38){G}
+\tkzDefPoint(0.68,1.58){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\choice{\True $EH$ và $FG$}{$EF$ và $GH$ \sai{Đề chỉ cho quan hệ song song và bằng nhau của cặp cạnh còn lại.}}
+\loigiai{$EH$ và $FG$ là hai cạnh đối vừa song song vừa bằng nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Hai đường chéo của tứ giác $MNPQ$ cắt nhau tại $T$, $TM=TP$ và $TN=TQ$. Chạm vào dòng nêu sai dấu hiệu.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{T}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\dong{$T$ là trung điểm của $MP$.}
+\dong{$T$ là trung điểm của $NQ$.}
+\dongsai{$MNPQ$ là hình bình hành vì có hai đường chéo song song.}{Hai đường chéo đang cắt nhau. Dấu hiệu nói về trung điểm của mỗi đường.}
+\loigiai{$MNPQ$ là hình bình hành vì hai đường chéo cắt nhau tại trung điểm của mỗi đường.}
+\end{exloi}
+
+\mannho{Còn thiếu điều kiện gì}
+\begin{exdien}
+\muc{2}
+Tứ giác $ABCD$ có $AB\parallel CD$. Điền tên cạnh có độ dài bằng $AB$ để dùng dấu hiệu một cặp cạnh đối song song và bằng nhau. \dien{$CD$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4,1.38){C}
+\tkzDefPoint(0.68,1.58){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$BC$}{$AD$}
+\loigiai{$CD$ đối diện $AB$ và đã biết hai cạnh này song song.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6,7)
+Tứ giác $MNPQ$ có $MN=PQ$ và $NP={{a}}$ xentimét. Chọn độ dài $MQ$ để hai cặp cạnh đối bằng nhau.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\choice{\True ${{a}}$ xentimét}{${{2*a}}$ xentimét \sai{Hai cạnh đối cần bằng nhau, không cần nhân đôi.}}
+\loigiai{Cặp cạnh đối còn lại là $NP$ và $MQ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(8,9,10)
+Hai đường chéo của tứ giác $EFGH$ cắt nhau tại $O$. Biết $OE=OG=5$ và $OF={{a}}$. Điền $OH$ để $O$ cũng là trung điểm của $FH$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.6,0){F}
+\tkzDefPoint(4,1.38){G}
+\tkzDefPoint(0.68,1.58){H}
+\tkzInterLL(E,G)(F,H)\tkzGetPoint{O}
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\thenhieu{$5$}{${{2*a}}$}
+\loigiai{Cần $OH=OF$ để $O$ chia đôi đường chéo $FH$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ g = chon(108,110,112)
+Tứ giác $UVXY$ có $\widehat U=\widehat X={{180-g}}^\circ$ và $\widehat V={{g}}^\circ$. Tính góc $Y$ theo độ để hai cặp góc đối bằng nhau.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.6,0){V}
+\tkzDefPoint(4,1.38){X}
+\tkzDefPoint(0.68,1.58){Y}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\end{tikzpicture}
+\shortans{{{g}}}
+\saithuong{{{180-g}}}{Góc tại $Y$ đối diện góc tại $V$, không cùng kề một cạnh.}
+\loigiai{Cần $\widehat Y=\widehat V={{g}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Tứ giác $ABCD$ có $AD\parallel BC$. Điền điều kiện còn thiếu để dùng dấu hiệu hai cặp cạnh đối song song. \dien{$AB\parallel CD$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(4,1.38){C}
+\tkzDefPoint(0.68,1.58){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$AB=CD$}{$AC\parallel BD$}
+\loigiai{Cặp cạnh đối còn lại là $AB$ và $CD$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(12,14,16)
+Hai đường chéo của tứ giác $MNPQ$ cắt nhau tại $O$. Biết $ON=OQ$ và $MP={{2*a}}$. Chọn độ dài $OM$ để $O$ là trung điểm của cả hai đường.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\choice{\True ${{a}}$}{${{2*a}}$ \sai{Trung điểm chia đường chéo thành hai đoạn bằng nhau.}}
+\loigiai{Cần $OM=MP:2={{a}}$ để $O$ là trung điểm của $MP$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Biết $EF\parallel GH$. Chạm vào dòng nêu sai điều kiện bổ sung để tứ giác $EFGH$ là hình bình hành.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.6,0){F}
+\tkzDefPoint(4,1.38){G}
+\tkzDefPoint(0.68,1.58){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\dong{Thêm $EF=GH$ là đủ.}
+\dongsai{Thêm $EH=FG$ là đủ.}{Cặp cạnh bằng nhau phải là chính cặp đã biết song song nếu dùng dấu hiệu này.}
+\dong{Thêm $EH\parallel FG$ là đủ.}
+\loigiai{Hai cạnh đối còn lại có thể bằng nhau trong hình thang cân, khi đó vẫn chưa đủ để có hình bình hành.}
+\end{exloi}
+
+\mannho{Xếp lời chứng minh}
+\begin{exsx}
+\muc{3}
+%@ a = chon(3,4,5)
+Hai đường chéo của tứ giác $ABCD$ cắt nhau tại $O$, $OA=OC={{a}}$ và $OB=OD=6$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\buoc{$OA=OC$ và $OB=OD$.}
+\buoc{Vậy $O$ là trung điểm của cả $AC$ và $BD$.}
+\buoc{Theo dấu hiệu về đường chéo, $ABCD$ là hình bình hành.}
+\loigiai{Hai đẳng thức cho biết mỗi đường chéo đi qua trung điểm của đường kia.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(7,8,9)
+Tứ giác $MNPQ$ có $MN\parallel PQ$ và $MN=PQ={{a}}$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(4.13,1.55){P}
+\tkzDefPoint(0.63,1.55){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\buoc{Xét cặp cạnh đối $MN$ và $PQ$.}
+\buoc{Hai cạnh này song song và cùng dài ${{a}}$.}
+\buoc{Vì có một cặp cạnh đối song song và bằng nhau nên $MNPQ$ là hình bình hành.}
+\loigiai{Cặp cạnh $MN$ và $PQ$ thỏa mãn đồng thời hai điều kiện của dấu hiệu.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(10,11,12)
+Tứ giác $EFGH$ có $EF=GH={{a}}$ và $EH=FG=4$. Điền dòng cần đặt trước kết luận “$EFGH$ là hình bình hành”. \dien{$EFGH$ có hai cặp cạnh đối bằng nhau.}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(4.13,1.55){G}
+\tkzDefPoint(0.63,1.55){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\thenhieu{$EFGH$ có hai cặp cạnh kề bằng nhau.}
+\loigiai{$EF$ đối diện $GH$, còn $EH$ đối diện $FG$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+Tứ giác $UVXY$ có $UV\parallel XY$ và $UY\parallel VX$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.5,0){V}
+\tkzDefPoint(2.932,1.56){X}
+\tkzDefPoint(-0.568,1.56){Y}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\end{tikzpicture}
+\buoc{Các cặp cạnh đối là $UV$ với $XY$ và $UY$ với $VX$.}
+\buoc{Cả hai cặp cạnh đối ấy đều song song.}
+\buoc{Theo định nghĩa, $UVXY$ là hình bình hành.}
+\loigiai{Tứ giác có các cạnh đối song song là hình bình hành.}
+\end{exsx}
+
+\begin{exsx}
+\muc{3}
+%@ g = chon(100,104,108)
+Tứ giác $ABCD$ có $\widehat A=\widehat C={{g}}^\circ$ và $\widehat B=\widehat D={{180-g}}^\circ$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.932,1.56){C}
+\tkzDefPoint(-0.568,1.56){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\buoc{Hai cặp góc đối là $\widehat A$ với $\widehat C$ và $\widehat B$ với $\widehat D$.}
+\buoc{Số đo của hai góc trong từng cặp là như nhau.}
+\buoc{Theo dấu hiệu về góc đối, $ABCD$ là hình bình hành.}
+\loigiai{Tứ giác có hai cặp góc đối bằng nhau là hình bình hành.}
+\end{exsx}
+
+\begin{exloi}
+\muc{3}
+Hai đường chéo của tứ giác $EFGH$ cắt nhau tại $T$, $TE=TG$ và $TF=TH$. Chạm vào dòng sai trong lời chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(2.932,1.56){G}
+\tkzDefPoint(-0.568,1.56){H}
+\tkzInterLL(E,G)(F,H)\tkzGetPoint{T}
+\tkzDrawPolygon(E,F,G,H)
+\tkzDrawSegments(E,G F,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\dong{Từ $TE=TG$ suy ra $T$ là trung điểm của $EG$.}
+\dongsai{Từ $TF=TH$ suy ra $T$ là trung điểm của $FG$.}{Hai điểm $F$ và $H$ là hai đầu đường chéo $FH$.}
+\dong{Vì $T$ là trung điểm của cả $EG$ và $FH$ nên $EFGH$ là hình bình hành.}
+\loigiai{Dòng thứ hai phải chỉ ra $T$ là trung điểm của $FH$.}
+\end{exloi}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(12,14,16)
+Hai đường chéo của tứ giác $MNPQ$ cắt nhau tại $T$. Biết $TN=TQ$, $TM={{a}}$ và $MP={{2*a}}$. Xếp ba dòng chứng minh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(4.13,1.55){P}
+\tkzDefPoint(0.63,1.55){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{T}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\buoc{$TM$ bằng một nửa $MP$ nên $T$ là trung điểm của $MP$.}
+\buoc{Kết hợp với $TN=TQ$, suy ra $T$ là trung điểm của cả hai đường chéo.}
+\buoc{Vậy $MNPQ$ là hình bình hành theo dấu hiệu về đường chéo.}
+\loigiai{$T$ nằm trên $MP$ và $TM=MP:2$ nên $TM=TP$. Kết hợp với $TN=TQ$ để dùng dấu hiệu về đường chéo.}
+\end{exsx}
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+\begin{exfb}
+\muc{1}
+\kn{k8-b12:1}
+%@ a = chon(8,9,10)
+Mép sân lát gạch tạo thành hình bình hành $ABCD$. Cạnh $AB$ dài ${{a}}$ mét. Tính độ dài cạnh $CD$ theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai cạnh đối bằng nhau, không cần nhân đôi.}
+\loigiai{$CD=AB={{a}}$ mét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b12:2}
+Hai thanh đối diện $MN$ và $PQ$ của khung tranh hình tứ giác đã song song. Điền điều kiện về độ dài để dùng dấu hiệu nhận biết hình bình hành với chính cặp thanh này. \dien{$MN=PQ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.6,0){N}
+\tkzDefPoint(4,1.38){P}
+\tkzDefPoint(0.68,1.58){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\thenhieu{$MN=NP$}{$NP=MQ$}
+\loigiai{Cùng một cặp cạnh đối phải vừa song song vừa bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b12:1}
+%@ g = chon(126,128,130)
+Miếng biển hình bình hành $EFGH$ có $\widehat E={{g}}^\circ$. Tính góc $F$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(2.932,1.56){G}
+\tkzDefPoint(-0.568,1.56){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\shortans{{{180-g}}}
+\saithuong{{{g}}}{Hai góc tại $E$ và $F$ kề nhau theo cạnh $EF$.}
+\loigiai{$\widehat F=180^\circ-{{g}}^\circ={{180-g}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b12:2}
+%@ a = chon(5,6,7)
+Hai thanh chéo $UX$ và $VY$ của khung gỗ $UVXY$ gặp nhau tại $O$. Biết $OU=OX={{a}}$ xentimét và $OV=OY=4$ xentimét. Chọn dấu hiệu chứng minh $UVXY$ là hình bình hành.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){U}
+\tkzDefPoint(3.6,0){V}
+\tkzDefPoint(4,1.38){X}
+\tkzDefPoint(0.68,1.58){Y}
+\tkzInterLL(U,X)(V,Y)\tkzGetPoint{O}
+\tkzDrawPolygon(U,V,X,Y)
+\tkzDrawSegments(U,X V,Y)
+\tkzLabelPoint[below left](U){$U$}
+\tkzLabelPoint[below right](V){$V$}
+\tkzLabelPoint[above right](X){$X$}
+\tkzLabelPoint[above left](Y){$Y$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\choice{\True Hai đường chéo cắt nhau tại trung điểm của mỗi đường.}{Hai đường chéo bằng nhau. \sai{Hãy so sánh các đoạn trên từng đường chéo để xác định trung điểm.}}
+\loigiai{$O$ là trung điểm của $UX$ và của $VY$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+\kn{k8-b12:1}
+%@ a = chon(13,15,17)
+Hai nẹp chéo của khung hình bình hành $ABCD$ gặp nhau tại $T$. Biết nẹp $AC$ dài ${{2*a}}$ xentimét và nẹp $BD$ dài $24$ xentimét. Nối mỗi đoạn với độ dài.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(4.13,1.55){C}
+\tkzDefPoint(0.63,1.55){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{T}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\tkzDrawPoint[size=3](T)
+\tkzLabelPoint[above=7pt](T){$T$}
+\end{tikzpicture}
+\pair{$AT$}{${{a}}$ xentimét}
+\pair{$BT$}{$12$ xentimét}
+\loigiai{$AT=AC:2$ và $BT=BD:2$.}
+\end{exmatch}
+
+\begin{exsx}
+\muc{2}
+\kn{k8-b12:2}
+Tấm ốp tứ giác $EFGH$ được cắt sao cho $EF\parallel GH$ và $EF=GH$. Xếp ba dòng chứng minh tấm ốp có dạng hình bình hành.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3.5,0){F}
+\tkzDefPoint(4.13,1.55){G}
+\tkzDefPoint(0.63,1.55){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above right](G){$G$}
+\tkzLabelPoint[above left](H){$H$}
+\end{tikzpicture}
+\buoc{Xét cặp cạnh đối $EF$ và $GH$.}
+\buoc{Hai cạnh ấy song song và bằng nhau.}
+\buoc{Theo dấu hiệu về một cặp cạnh đối, $EFGH$ là hình bình hành.}
+\loigiai{Hai điều kiện đều áp dụng cho cặp cạnh đối $EF$ và $GH$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b12:1}
+%@ a = chon(18,20,22)
+Hai dây chéo của khung hình bình hành $MNPQ$ gặp nhau tại $O$. Dây $NQ$ dài ${{2*a}}$ xentimét. Tính $OQ$ theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(3.5,0){N}
+\tkzDefPoint(2.932,1.56){P}
+\tkzDefPoint(-0.568,1.56){Q}
+\tkzInterLL(M,P)(N,Q)\tkzGetPoint{O}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\tkzDrawPoint[size=3](O)
+\tkzLabelPoint[above=7pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$OQ$ chỉ là một nửa dây $NQ$.}
+\loigiai{$OQ=NQ:2={{a}}$ xentimét.}
+\end{exfb}
+
+\end{tram}

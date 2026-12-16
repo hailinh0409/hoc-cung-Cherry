@@ -1,0 +1,786 @@
+% =====================================================================
+% Toán 9 · Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b21 · phan: dai-so
+% =====================================================================
+\chude{Giải bài toán bằng cách lập phương trình}
+
+\begin{tram}{Chọn ẩn, lập phương trình bậc hai}
+\muctieu{Chọn ẩn và điều kiện, biểu diễn các đại lượng rồi lập phương trình bậc hai.}
+\yccd{Biểu diễn được các đại lượng qua ẩn và lập được phương trình bậc hai từ quan hệ đã cho.}
+\kinang{k9-b21:1}
+
+\mannho{Ẩn và điều kiện}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách chọn ẩn với điều kiện tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\pair{Chiều rộng $x$ của hình chữ nhật}{$x>0$}
+\pair{Số bạn $n$ trong nhóm có ít nhất một bạn}{$n$ là số nguyên dương}
+\loigiai{Độ dài là số dương. Số bạn trong nhóm là số nguyên dương.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Một can chứa tối đa $5$ lít nước. Gọi $x$ là số lít nước trong can, kể cả khi can rỗng. Điều kiện của $x$ là gì?
+\choice{\True $0\le x\le 5$}{$0<x\le 5$ \sai{Can rỗng cũng là một trường hợp được tính đến.}}{$0\le x<5$ \sai{Can có thể chứa đủ dung tích tối đa.}}
+\loigiai{Can có thể rỗng hoặc đầy nên nhận cả hai đầu mút.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Một đội có $x$ bạn. Sau khi ${{a}}$ bạn vắng, đội vẫn có người làm. Điền điều kiện của $x$. \dien{$x>{{a}}$ và $x$ là số nguyên}
+\thenhieu{$x\ge {{a}}$ và $x$ là số nguyên}{$x>0$ và $x$ là số nguyên}
+\loigiai{Số bạn còn lại $x-{{a}}$ phải dương.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5)
+Nhóm có $x$ bạn, nhiều hơn ${{a}}$ bạn. Giá trị nguyên nhỏ nhất có thể của $x$ là bao nhiêu?
+\shortans{{{a+1}}}
+\saithuong{{{a}}}{“Nhiều hơn” không nhận giá trị tại mốc.}
+\loigiai{Số nguyên ngay sau ${{a}}$ là ${{a+1}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6, 7)
+Nối mỗi mô tả về số quyển vở $n$ với điều kiện tương ứng. Biết $n$ là số nguyên không âm.
+\pair{Nhiều nhất ${{a}}$ quyển}{$n\le {{a}}$}
+\pair{Ít hơn ${{a}}$ quyển}{$n<{{a}}$}
+\loigiai{“Nhiều nhất” nhận cả giá trị tại mốc, còn “ít hơn” dùng dấu nhỏ hơn.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(8, 9)
+Một đoạn dây dài ${{a}}$ m được cắt thành hai đoạn có độ dài dương. Chạm vào dòng sai.
+\dong{Gọi $x$ m là độ dài đoạn thứ nhất.}
+\dong{Đoạn thứ nhất có độ dài dương nên $x>0$.}
+\dongsai{Đoạn thứ hai có độ dài dương nên $x\le {{a}}$.}{Nếu nhận đầu mút trên thì đoạn thứ hai dài $0$ m.}
+\loigiai{Vì ${{a}}-x>0$ nên điều kiện đầy đủ là $0<x<{{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8, 9, 10)
+Một nhóm có $x$ bạn, ít hơn ${{a}}$ bạn. Giá trị nguyên lớn nhất có thể của $x$ là bao nhiêu?
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{“Ít hơn” không nhận giá trị tại mốc.}
+\loigiai{Số nguyên ngay trước ${{a}}$ là ${{a-1}}$.}
+\end{exfb}
+
+\mannho{Dịch câu}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Hình chữ nhật rộng $x$ m, chiều dài hơn chiều rộng ${{a}}$ m. Chọn biểu thức chỉ chiều dài theo mét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\choice{\True $x+{{a}}$}{$x-{{a}}$ \sai{Chiều dài phải lớn hơn chiều rộng.}}{${{a}}x$ \sai{Đề cho chênh lệch theo mét.}}
+\loigiai{Lấy chiều rộng cộng thêm phần chênh lệch.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Đi theo kế hoạch mất $t$ giờ. Nếu đến sớm ${{a}}$ giờ và xuất phát đúng giờ thì thời gian đi là \dien{$t-{{a}}$} giờ.
+\thenhieu{$t+{{a}}$}{$\frac{t}{{{a}}}$}
+\loigiai{Đến sớm thì thời gian đi giảm đúng số giờ đã cho.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5, 6)
+Nối mỗi mô tả với biểu thức chỉ số cây của lớp 9B. Lớp 9A trồng $x$ cây.
+\pair{Lớp 9B trồng nhiều hơn lớp 9A ${{a}}$ cây}{$x+{{a}}$}
+\pair{Lớp 9B trồng ít hơn lớp 9A ${{a}}$ cây}{$x-{{a}}$}
+\loigiai{Chênh lệch theo số cây thì cộng hoặc trừ số cây chênh lệch.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Lan có $x$ quyển sách. Mai có số sách gấp ba lần Lan. Mai có bao nhiêu quyển sách?
+\choice{\True $3x$}{$x+3$ \sai{“Gấp ba lần” nói về tỉ số.}}{$\frac{x}{3}$ \sai{Mai có số sách bằng ba lần số sách của Lan.}}
+\loigiai{Nhân số sách của Lan với $3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10, 12)
+An và Bình có tất cả ${{a}}$ viên bi. Chạm vào dòng sai.
+\dong{Gọi $x$ là số viên bi của An.}
+\dongsai{Bình có ${{a}}+x$ viên bi.}{Số bi của Bình là phần còn lại sau khi lấy tổng trừ số bi của An.}
+\dong{Số bi của mỗi bạn không vượt quá tổng số bi.}
+\loigiai{Bình có ${{a}}-x$ viên bi.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Một cuộn dây dài gấp ${{a}}$ lần một đoạn dây. Nếu cuộn dây dài $x$ m thì đoạn dây dài \dien{$\frac{x}{{{a}}}$} m.
+\thenhieu{${{a}}x$}{$x-{{a}}$}
+\loigiai{Chia độ dài cuộn dây cho số lần gấp.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Tú chạy với vận tốc ${{2*a}}$ km/h, nhanh hơn Nam ${{a}}$ km/h. Nam chạy với vận tốc bao nhiêu km/h?
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Nam chạy chậm hơn Tú nên phải trừ phần chênh lệch.}
+\loigiai{Vận tốc của Nam là ${{2*a}}-{{a}}={{a}}$ km/h.}
+\end{exfb}
+
+\mannho{Bớt người, mỗi người làm thêm}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3)
+Có $x$ bạn chia đều việc trồng $60$ cây. Nếu ${{a}}$ bạn vắng mà tổng số cây vẫn giữ nguyên thì mỗi bạn còn lại trồng bao nhiêu cây?
+\choice{\True $\frac{60}{x-{{a}}}$}{$\frac{60}{x+{{a}}}$ \sai{Có bạn vắng nên số bạn giảm.}}{$\frac{60-{{a}}}{x}$ \sai{Tổng số cây giữ nguyên, chỉ số bạn thay đổi.}}
+\loigiai{Chia $60$ cây cho $x-{{a}}$ bạn còn lại.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2, 3)
+Tổ có $x$ bạn. Khi ${{a}}$ bạn vắng, mỗi bạn còn lại xếp $4$ ghế. Số ghế cả tổ xếp được là \dien{$4(x-{{a}})$}.
+\thenhieu{$4x-{{a}}$}{$4(x+{{a}})$}
+\loigiai{Nhân số ghế mỗi bạn xếp với số bạn có mặt.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3)
+Nhóm dự định chia đều việc gói $24$ túi quà cho $y$ bạn. Sau đó có ${{a}}$ bạn vắng. Nối mỗi thời điểm với số túi mỗi bạn có mặt phải gói.
+\pair{Theo dự định}{$\frac{24}{y}$}
+\pair{Khi có bạn vắng}{$\frac{24}{y-{{a}}}$}
+\loigiai{Tổng số túi vẫn là $24$. Chỉ thay đổi số bạn nhận việc.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Sau khi bớt người, mỗi bạn phải dán ${{a+2}}$ nhãn thay vì ${{a}}$ nhãn. Mỗi bạn còn lại phải dán thêm bao nhiêu nhãn?
+\shortans{2}
+\saithuong{{{a+2}}}{Lấy số nhãn mới trừ số nhãn ban đầu.}
+\loigiai{Mỗi bạn dán thêm ${{a+2}}-{{a}}=2$ nhãn.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3)
+Một tổ dự định mỗi bạn xếp $5$ ghế. Khi có bạn vắng, mỗi bạn còn lại xếp thêm ${{a}}$ ghế. Mỗi bạn còn lại xếp bao nhiêu ghế?
+\choice{\True ${{5+a}}$}{$5$ \sai{Đây là số ghế theo dự định. Cần tính cả phần làm thêm.}}{${{5-a}}$ \sai{Làm thêm thì số ghế mỗi bạn xếp tăng.}}
+\loigiai{Mỗi bạn còn lại xếp $5+{{a}}={{5+a}}$ ghế.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(1, 2)
+Nhóm có $x$ bạn chia đều việc dán $30$ nhãn. Chạm vào dòng sai khi ${{a}}$ bạn vắng và tổng số nhãn giữ nguyên.
+\dong{Số bạn còn lại là $x-{{a}}$.}
+\dongsai{Mỗi bạn có mặt dán $\frac{30}{x}$ nhãn.}{Mẫu số phải là số bạn có mặt.}
+\dong{Tổng số nhãn cần dán vẫn là $30$.}
+\loigiai{Mỗi bạn có mặt dán $\frac{30}{x-{{a}}}$ nhãn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4)
+Theo dự định mỗi bạn gấp $m$ hộp. Khi có bạn vắng, mỗi bạn còn lại phải gấp thêm ${{a}}$ hộp. Nếu còn $6$ bạn thì cả nhóm gấp được \dien{$6(m+{{a}})$} hộp.
+\thenhieu{$6m+{{a}}$}{$6(m-{{a}})$}
+\loigiai{Cả $6$ bạn đều gấp thêm nên nhân $6$ với số hộp mới của mỗi bạn.}
+\end{exdien}
+
+\mannho{Lập phương trình}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3)
+Mảnh vườn rộng $x$ m, dài $x+3$ m và có diện tích ${{a*(a+3)}}$ m$^2$. Điền vế phải của phương trình $x(x+3)=$ \dien{${{a*(a+3)}}$}.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\tkzLabelSegment[below](A,B){$x+3$}
+\end{tikzpicture}
+\thenhieu{${{a*(a+3)+3}}$}{${{a*(a+3)*2}}$}
+\loigiai{Tích hai kích thước bằng diện tích đã cho.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Hai số tự nhiên liên tiếp là $x$ và $x+1$. Tích của chúng bằng ${{a*(a+1)}}$. Chọn phương trình đúng.
+\choice{\True $x(x+1)={{a*(a+1)}}$}{$x+(x+1)={{a*(a+1)}}$ \sai{Đề cho tích của hai số.}}{$x(x-1)={{a*(a+1)}}$ \sai{Số thứ hai lớn hơn số thứ nhất.}}
+\loigiai{Nhân hai số rồi cho tích bằng giá trị đã cho.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Một hình chữ nhật có hai kích thước $x$ cm và ${{2*a+2}}-x$ cm. Diện tích là ${{a*(a+2)}}$ cm$^2$. Điền vế trái của phương trình \dien{$x({{2*a+2}}-x)$} $={{a*(a+2)}}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\thenhieu{$x({{2*a+2}}+x)$}{$x+({{2*a+2}}-x)$}
+\loigiai{Diện tích là tích hai kích thước. Giữ nguyên dấu trừ trong kích thước thứ hai.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(7, 8)
+Hai số có tích bằng ${{a*a}}$ và cùng bằng $x$. Điền số ở vế phải của phương trình $x^2=\square$.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Vế phải biểu thị tích đã cho.}
+\loigiai{Tích của hai số cùng bằng $x$ là $x^2$, nên $x^2={{a*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 3)
+Hai số dương $x$ và $x+4$ có tích bằng ${{a*(a+4)}}$. Chạm vào dòng sai.
+\dong{Điều kiện của số nhỏ là $x>0$.}
+\dong{Số lớn hơn số nhỏ $4$ đơn vị.}
+\dongsai{Phương trình là $x^2+4={{a*(a+4)}}$.}{Khi nhân $x$ với $x+4$, cả hai số hạng trong ngoặc đều được nhân với $x$.}
+\loigiai{Phương trình đúng là $x(x+4)={{a*(a+4)}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4, 5)
+Hai số dương có hiệu bằng $2$. Số lớn là $x$, tích hai số là ${{a*(a-2)}}$. Điền thừa số còn thiếu trong phương trình $x\cdot$ \dien{$(x-2)$} $={{a*(a-2)}}$.
+\thenhieu{$(x+2)$}{$2$}
+\loigiai{Thừa số còn thiếu là số nhỏ, bằng số lớn trừ đi hiệu.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Với $x$ là số dương, nối mỗi mô tả với phương trình tương ứng.
+\pair{Tích của $x$ và $5-x$ bằng $6$}{$x(5-x)=6$}
+\pair{Tích của $x$ và $x+5$ bằng $6$}{$x(x+5)=6$}
+\loigiai{Mỗi vế trái là tích của đúng hai biểu thức được nêu.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Chọn nghiệm phù hợp}
+\muctieu{Đối chiếu nghiệm với điều kiện của ẩn và trả lời đúng đại lượng đề hỏi.}
+\yccd{Chọn được nghiệm phù hợp với tình huống thực tiễn và diễn giải được kết quả.}
+\kinang{k9-b21:2}
+
+\mannho{Nhận, loại}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(1, 2)
+Ẩn $x$ là chiều rộng của hình chữ nhật. Xếp các giá trị theo điều kiện của $x$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\nhom{Thỏa mãn điều kiện}{${{a}}$}
+\nhom{Không thỏa mãn điều kiện}{$-{{a+1}}$}{$0$}
+\loigiai{Chiều rộng phải là số dương.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Ẩn $x$ là số bạn. Phương trình có hai nghiệm $\frac{5}{2}$ và $4$. Chọn nghiệm phù hợp.
+\choice{\True $4$}{$\frac{5}{2}$ \sai{Số bạn phải là số nguyên.}}
+\loigiai{Chỉ $4$ là số nguyên dương.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6, 7)
+Ẩn $x$ là thời gian đi tính theo giờ. Hai nghiệm là $-{{a}}$ và $\frac{1}{2}$. Điền nghiệm phù hợp. \dien{$\frac{1}{2}$}
+\thenhieu{$-{{a}}$}
+\loigiai{Thời gian đi phải dương.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8, 9)
+Gọi $x$ m là độ dài đoạn thứ nhất khi cắt một sợi dây dài ${{a}}$ m thành hai đoạn dương. Phương trình có nghiệm ${{a-2}}$ và ${{a+2}}$. Điền nghiệm phù hợp.
+\shortans{{{a-2}}}
+\saithuong{{{a+2}}}{Mỗi đoạn phải ngắn hơn sợi dây ban đầu.}
+\loigiai{Chỉ ${{a-2}}$ nằm giữa $0$ và ${{a}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(5, 6)
+Một tổ có $x$ bạn. Nếu ${{a}}$ bạn vắng thì vẫn còn người làm. Xếp các giá trị theo điều kiện của $x$.
+\nhom{Thỏa mãn điều kiện}{${{a+3}}$}
+\nhom{Không thỏa mãn điều kiện}{${{a}}$}{${{a-1}}$}
+\loigiai{Số bạn còn lại phải dương nên $x>{{a}}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10, 12)
+Một chuyến đi có vận tốc $x$ km/h. Phương trình có hai nghiệm $-{{a}}$ và ${{a}}$. Chạm vào dòng sai.
+\dong{Điều kiện của ẩn là $x>0$.}
+\dongsai{Nghiệm $-{{a}}$ thỏa mãn điều kiện.}{Nghiệm âm không thể biểu thị vận tốc trong bài toán này.}
+\dong{Nghiệm ${{a}}$ thỏa mãn điều kiện.}
+\loigiai{Giữ nghiệm dương $x={{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(13, 14)
+Một thùng chứa tối đa ${{a}}$ lít. Phương trình tìm lượng nước có nghiệm ${{a}}$ và ${{a+2}}$. Thùng có bao nhiêu lít nước?
+\shortans{{{a}}}
+\saithuong{{{a+2}}}{Lượng nước không thể vượt quá dung tích tối đa.}
+\loigiai{Thùng được phép đầy nên nhận ${{a}}$ lít.}
+\end{exfb}
+
+\mannho{Trả lời}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4, 5)
+Hình chữ nhật rộng $x$ m và dài hơn rộng $3$ m. Nghiệm phù hợp là $x={{a}}$. Đề hỏi chiều dài. Chọn câu trả lời.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\tkzLabelSegment[below](A,B){$x+3$}
+\end{tikzpicture}
+\choice{\True Chiều dài là ${{a+3}}$ m.}{Chiều dài là ${{a}}$ m. \sai{Nghiệm tìm được chỉ chiều rộng.}}{Chiều dài là ${{a-3}}$ m. \sai{Chiều dài phải lớn hơn chiều rộng.}}
+\loigiai{Chiều dài là ${{a}}+3={{a+3}}$ m.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4)
+Hai số dương hơn kém nhau ${{a}}$ đơn vị. Gọi số lớn là $x$ và đã tìm được $x=9$. Điền số nhỏ. \dien{${{9-a}}$}
+\thenhieu{$9$}{${{9+a}}$}
+\loigiai{Lấy số lớn trừ phần chênh lệch.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Vận tốc dự định của xe là $x$ km/h. Xe thực tế đi nhanh hơn ${{a}}$ km/h. Biết $x=20$, tính vận tốc thực tế theo km/h.
+\shortans{{{20+a}}}
+\saithuong{{{20-a}}}{Xe thực tế đi nhanh hơn nên cộng phần chênh lệch.}
+\loigiai{Vận tốc thực tế là $20+{{a}}={{20+a}}$ km/h.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3)
+Theo kế hoạch cần $x$ ngày để xong việc. Thực tế xong sớm ${{a}}$ ngày. Biết $x=6$, hãy nối mỗi đại lượng với kết quả.
+\pair{Thời gian theo kế hoạch}{$6$ ngày}
+\pair{Thời gian thực tế}{${{6-a}}$ ngày}
+\loigiai{Lấy $6$ ngày trừ số ngày làm sớm.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Một tổ ban đầu có $x$ bạn, sau khi vắng $2$ bạn thì còn $x-2$ bạn. Biết $x=12$, chạm vào dòng sai.
+\dong{Ban đầu tổ có $12$ bạn.}
+\dongsai{Sau khi có bạn vắng, tổ còn $14$ bạn.}{Khi có bạn vắng phải trừ số bạn vắng.}
+\dong{Đề hỏi số bạn có mặt nên cần tính $x-2$.}
+\loigiai{Tổ còn $12-2=10$ bạn.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Xe đã đi $36$ km trong $x$ giờ. Nghiệm phù hợp là $x=3$. Đề hỏi vận tốc của xe. Chọn câu trả lời.
+\choice{\True $12$ km/h.}{$3$ km/h. \sai{Số giờ đi là thời gian.}}{$108$ km/h. \sai{Tính vận tốc bằng phép chia quãng đường cho thời gian.}}
+\loigiai{Vận tốc là $\frac{36}{3}=12$ km/h.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6)
+Số sản phẩm mỗi ngày theo kế hoạch là $x$. Thực tế mỗi ngày làm gấp ba lần số đó. Biết $x={{a}}$, điền số sản phẩm làm được mỗi ngày trên thực tế.
+\shortans{{{3*a}}}
+\saithuong{{{a+3}}}{“Gấp ba lần” yêu cầu nhân.}
+\loigiai{Mỗi ngày thực tế làm $3\cdot {{a}}={{3*a}}$ sản phẩm.}
+\end{exfb}
+
+\mannho{Giải và chọn}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 4)
+Chiều rộng $x$ m thỏa mãn $x>0$ và $x(x+2)={{a*(a+2)}}$. Tìm $x$.
+\shortans{{{a}}}
+\saithuong{{{a+2}}}{Thừa số lớn hơn biểu thị chiều dài.}
+\loigiai{Hai thừa số dương chênh nhau $2$ là ${{a}}$ và ${{a+2}}$. Chiều rộng là thừa số nhỏ.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(5, 6)
+Gọi $x$ m là cạnh của một hình vuông. Biết $x^2={{a*a}}$, điền $x$. \dien{${{a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(1.8,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\thenhieu{$-{{a}}$}{${{a*a}}$}
+\loigiai{Độ dài cạnh là căn bậc hai số học của diện tích.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(8, 9)
+Số lớn $x$ thỏa mãn $x>2$ và $x(x-2)={{a*(a-2)}}$. Tìm $x$.
+\shortans{{{a}}}
+\saithuong{{{a-2}}}{Chọn thừa số lớn hơn theo cách đặt ẩn.}
+\loigiai{Nhẩm hai thừa số dương ${{a}}$ và ${{a-2}}$. Chọn thừa số lớn.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(2, 3)
+Số bạn $n$ thỏa mãn $(n+2)(n-{{a+8}})=0$. Chọn số bạn.
+\choice{\True ${{a+8}}$}{$-2$ \sai{Số bạn phải dương.}}{${{a+9}}$ \sai{Cho từng thừa số bằng không, sau đó xét điều kiện.}}
+\loigiai{Nghiệm $-2$ bị loại. Nhận $n={{a+8}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 2)
+Gọi $x$ m là độ dài đoạn dây ngắn hơn. Khi cắt một sợi dây dài ${{2*a+2}}$ m, $x$ thỏa mãn $(x-{{a}})(x-{{a+2}})=0$ và $x<{{a+1}}$. Tìm $x$.
+\shortans{{{a}}}
+\saithuong{{{a+2}}}{Đoạn ngắn hơn phải ngắn hơn nửa sợi dây.}
+\loigiai{Trong hai nghiệm, chỉ ${{a}}$ nhỏ hơn ${{a+1}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+Chiều rộng $x$ m thỏa mãn $(x-7)(x+9)=0$. Chạm vào dòng sai.
+\dong{Điều kiện của $x$ là $x>0$.}
+\dongsai{Từ thừa số $x+9$ có nghiệm $x=9$.}{Khi cho thừa số bằng không, chuyển số hạng tự do sang vế kia phải đổi dấu.}
+\dong{Nghiệm $x=7$ thỏa mãn điều kiện.}
+\loigiai{Hai nghiệm là $7$ và $-9$. Chỉ nhận $7$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{3}
+Một xe có vận tốc $v$ km/h, thỏa mãn $v>0$ và $v(v-15)=0$. Điền vận tốc của xe. \dien{$15$} km/h.
+\thenhieu{$0$}{$-15$}
+\loigiai{Nghiệm $0$ không thỏa mãn điều kiện. Nhận $v=15$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán diện tích, chuyển động}
+\muctieu{Lập phương trình từ diện tích, thời gian đi hoặc thời gian làm việc.}
+\yccd{Vận dụng được cách lập phương trình bậc hai để mô hình hóa bài toán diện tích, chuyển động và năng suất.}
+\kinang{k9-b21:3}
+
+\mannho{Diện tích}
+
+\begin{ex}
+\muc{1}
+Một mảnh vườn hình chữ nhật có diện tích $24$ m$^2$. Dựa vào kích thước trên hình, chọn phương trình đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\tkzLabelSegment[below](A,B){$x+2$}
+\end{tikzpicture}
+\choice{\True $x(x+2)=24$}{$2(2x+2)=24$ \sai{Đề cho diện tích, cần nhân chiều dài với chiều rộng.}}{$x(x-2)=24$ \sai{Cạnh dài hơn có số đo lớn hơn cạnh ngắn.}}
+\loigiai{Diện tích bằng tích hai kích thước ghi trên hình.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4)
+Cạnh của một tấm bìa hình vuông dài $x$ cm. Biết diện tích tấm bìa là ${{a*a}}$ cm$^2$, điền vế trái của phương trình \dien{$x^2$} $={{a*a}}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(1.8,1.8){C}
+\tkzDefPoint(0,1.8){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\thenhieu{$4x$}{$2x$}
+\loigiai{Nhân độ dài cạnh với chính nó để tính diện tích.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Một tấm biển hình tam giác có diện tích $14$ dm$^2$. Dựa vào kích thước trên hình, chọn phương trình đúng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(1,2.6){C}
+\tkzDefPoint(1,0){H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment[dashed](C,H)
+\tkzMarkRightAngle[size=.16](B,H,C)
+\tkzLabelSegment[below](A,B){$x$}
+\tkzLabelSegment[right](H,C){$x+3$}
+\end{tikzpicture}
+\choice{\True $\frac{x(x+3)}{2}=14$}{$x(x+3)=14$ \sai{Tích của đáy và chiều cao cần chia cho hai.}}{$\frac{x(x-3)}{2}=14$ \sai{Dùng đúng chiều cao ghi trên hình.}}
+\loigiai{Diện tích tam giác bằng nửa tích của đáy và chiều cao tương ứng.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 5)
+Một sân vuông được mở rộng để mỗi cạnh dài thêm $2$ m. Gọi $x$ m là cạnh sân cũ. Diện tích sân mới là ${{(a+2)*(a+2)}}$ m$^2$. Trong phương trình $(x+2)^2+c=0$, điền $c$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.3,0){B}
+\tkzDefPoint(2.3,2.3){C}
+\tkzDefPoint(0,2.3){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x+2$}
+\end{tikzpicture}
+\shortans{{{-(a+2)*(a+2)}}}
+\saithuong{{{(a+2)*(a+2)}}}{Đổi dấu diện tích khi chuyển từ vế phải sang vế trái.}
+\loigiai{Từ $(x+2)^2={{(a+2)*(a+2)}}$, chuyển vế được $c={{-(a+2)*(a+2)}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6, 7)
+Hình chữ nhật có cạnh $x$ cm và nửa chu vi ${{a}}$ cm. Nối mỗi đại lượng với biểu thức tương ứng theo đơn vị đã cho.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\pair{Cạnh còn lại (cm)}{${{a}}-x$}
+\pair{Diện tích (cm$^2$)}{$x({{a}}-x)$}
+\loigiai{Nửa chu vi là tổng hai cạnh kề. Diện tích là tích hai cạnh ấy.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Hình chữ nhật rộng $x$ m, dài gấp đôi chiều rộng và có diện tích $32$ m$^2$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\tkzLabelSegment[below](A,B){$2x$}
+\end{tikzpicture}
+\dong{Chiều dài là $2x$ m.}
+\dong{Diện tích là tích chiều dài và chiều rộng.}
+\dongsai{Phương trình là $3x=32$.}{Biểu thức này cộng hai kích thước. Để tính diện tích phải nhân chúng.}
+\loigiai{Phương trình đúng là $2x^2=32$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4)
+Hình chữ nhật có chiều dài $x$ cm, chiều rộng ngắn hơn $1$ cm và diện tích ${{a*(a-1)}}$ cm$^2$. Điền phương trình diện tích. \dien{$x(x-1)={{a*(a-1)}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,2.1){C}
+\tkzDefPoint(0,2.1){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x-1$}
+\tkzLabelSegment[below](A,B){$x$}
+\end{tikzpicture}
+\thenhieu{$x(x+1)={{a*(a-1)}}$}{$x+(x-1)={{a*(a-1)}}$}
+\loigiai{Chiều rộng là $x-1$ cm. Nhân hai kích thước rồi cho tích bằng diện tích đã cho.}
+\end{exdien}
+
+\mannho{Chuyển động, năng suất}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(10, 12)
+Xe đi quãng đường ${{6*a}}$ km. Vận tốc dự định là $v$ km/h, vận tốc thực tế cao hơn ${{a}}$ km/h. Chọn thời gian đi thực tế tính theo giờ.
+\choice{\True $\frac{ {{6*a}} }{v+{{a}}}$}{$\frac{ {{6*a}} }{v-{{a}}}$ \sai{Xe đi nhanh hơn nên vận tốc tăng.}}{$\frac{v+{{a}}}{ {{6*a}} }$ \sai{Lấy quãng đường chia cho vận tốc.}}
+\loigiai{Chia quãng đường cho vận tốc thực tế.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3)
+Một đội làm ${{12*a}}$ sản phẩm. Theo kế hoạch mỗi ngày đội làm $x$ sản phẩm, thực tế mỗi ngày làm thêm ${{a}}$ sản phẩm. Điền thời gian dự định tính theo ngày. \dien{$\frac{ {{12*a}} }{x}$}
+\thenhieu{$\frac{ {{12*a}} }{x+{{a}}}$}{$\frac{x}{ {{12*a}} }$}
+\loigiai{Chia tổng số sản phẩm cho số sản phẩm làm mỗi ngày theo kế hoạch.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(3, 4)
+Quãng đường mỗi lượt đi và về dài ${{10*a}}$ km. Vận tốc lúc đi là $v$ km/h. Lúc về xe đi chậm hơn ${{a}}$ km/h. Nối mỗi lượt với thời gian tính theo giờ.
+\pair{Lúc đi}{$\frac{ {{10*a}} }{v}$}
+\pair{Lúc về}{$\frac{ {{10*a}} }{v-{{a}}}$}
+\loigiai{Quãng đường giữ nguyên. Vận tốc lúc về giảm nên thời gian đi lâu hơn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Một tổ dự định làm trong $t$ ngày nhưng xong sớm $1$ ngày. Chọn phương trình thể hiện quan hệ giữa thời gian thực tế $T$ và thời gian dự định $t$.
+\choice{\True $t-T=1$}{$T-t=1$ \sai{Thời gian thực tế ngắn hơn thời gian dự định.}}{$t+T=1$ \sai{“Sớm một ngày” nói về chênh lệch thời gian.}}
+\loigiai{Lấy thời gian dự định trừ thời gian thực tế.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6)
+Một chuyến xe kéo dài ${{a}}$ giờ, ít hơn dự định $1$ giờ. Hỏi thời gian dự định là bao nhiêu giờ?
+\shortans{{{a+1}}}
+\saithuong{{{a-1}}}{Thời gian dự định dài hơn thời gian thực tế.}
+\loigiai{Thời gian dự định là ${{a}}+1={{a+1}}$ giờ.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4)
+Một tổ phải hoàn thành ${{20*a}}$ sản phẩm. Theo kế hoạch làm $x$ sản phẩm mỗi ngày, thực tế làm thêm ${{a}}$ sản phẩm mỗi ngày. Chạm vào dòng sai.
+\dong{Năng suất thực tế là $x+{{a}}$ sản phẩm mỗi ngày.}
+\dong{Thời gian dự định là $\frac{ {{20*a}} }{x}$ ngày.}
+\dongsai{Thời gian thực tế là $\frac{ {{20*a}} }{x-{{a}}}$ ngày.}{Năng suất thực tế cao hơn nên số sản phẩm mỗi ngày phải tăng.}
+\loigiai{Thời gian thực tế là $\frac{ {{20*a}} }{x+{{a}}}$ ngày.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3)
+Xe đi nhanh hơn kế hoạch và đến sớm. Giờ xuất phát giữ nguyên. Gọi $t$ giờ là thời gian dự định. Điền biểu thức chỉ số giờ đi thực tế nếu xe đến sớm ${{a}}$ giờ. \dien{$t-{{a}}$}
+\thenhieu{$t+{{a}}$}{$\frac{t}{{{a}}}$}
+\loigiai{Xe đến sớm bao nhiêu giờ thì thời gian đi giảm bấy nhiêu giờ.}
+\end{exdien}
+
+\mannho{Lập trọn}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(2, 3)
+Một mảnh đất hình chữ nhật rộng $x$ m, dài hơn chiều rộng $4$ m và có diện tích ${{a*(a+4)}}$ m$^2$. Chọn phương trình tìm chiều rộng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\tkzLabelSegment[below](A,B){$x+4$}
+\end{tikzpicture}
+\choice{\True $x(x+4)={{a*(a+4)}}$}{$x(x-4)={{a*(a+4)}}$ \sai{Chiều dài phải lớn hơn chiều rộng.}}{$2(2x+4)={{a*(a+4)}}$ \sai{Biểu thức này tính chu vi. Đề cho diện tích.}}
+\loigiai{Chiều dài là $x+4$ m. Tích hai kích thước bằng diện tích.}
+\end{ex}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(10, 12)
+Xe đi ${{6*a}}$ km với vận tốc dự định $x$ km/h. Tăng vận tốc thêm ${{a}}$ km/h thì đến sớm $1$ giờ. Chọn phương trình tìm $x$.
+\choice{\True $\frac{ {{6*a}} }{x}-\frac{ {{6*a}} }{x+{{a}}}=1$}{$\frac{ {{6*a}} }{x+{{a}}}-\frac{ {{6*a}} }{x}=1$ \sai{Lấy thời gian dài hơn trừ thời gian ngắn hơn.}}{$\frac{ {{6*a}} }{x}-\frac{ {{6*a}} }{x-{{a}}}=1$ \sai{Vận tốc thực tế cao hơn vận tốc dự định.}}
+\loigiai{Thời gian dự định trừ thời gian thực tế bằng $1$ giờ.}
+\end{ex}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(2, 3)
+Một đội phải làm ${{12*a}}$ sản phẩm. Nếu mỗi ngày làm thêm ${{a}}$ sản phẩm so với kế hoạch thì xong sớm $1$ ngày. Gọi $x$ là số sản phẩm dự định làm mỗi ngày. Điền phương trình. \dien{$\frac{ {{12*a}} }{x}-\frac{ {{12*a}} }{x+{{a}}}=1$}
+\thenhieu{$\frac{ {{12*a}} }{x+{{a}}}-\frac{ {{12*a}} }{x}=1$}{$\frac{ {{12*a}} }{x}-\frac{ {{12*a}} }{x-{{a}}}=1$}
+\loigiai{Tính thời gian bằng tổng số sản phẩm chia cho năng suất. Thời gian theo kế hoạch dài hơn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 5)
+Hai số tự nhiên liên tiếp $x$ và $x+1$ có tích là ${{a*(a+1)}}$. Trong phương trình $x^2+x+c=0$, điền $c$.
+\shortans{{{-a*(a+1)}}}
+\saithuong{{{a*(a+1)}}}{Khi đưa tích đã cho sang vế trái, phải đổi dấu.}
+\loigiai{Từ $x(x+1)={{a*(a+1)}}$, chuyển vế được $c={{-a*(a+1)}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+Một hình chữ nhật có chu vi $20$ m và diện tích $21$ m$^2$. Gọi $x$ m là chiều rộng. Chọn phương trình tìm $x$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,0){B}
+\tkzDefPoint(3,1.5){C}
+\tkzDefPoint(0,1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelSegment[left](A,D){$x$}
+\end{tikzpicture}
+\choice{\True $x(10-x)=21$}{$x(20-x)=21$ \sai{Tổng hai kích thước bằng nửa chu vi.}}{$x(10+x)=21$ \sai{Lấy nửa chu vi trừ đi chiều rộng để tính chiều dài.}}
+\loigiai{Nửa chu vi là $10$ m, nên chiều dài là $10-x$ m.}
+\end{ex}
+
+\begin{exloi}
+\muc{3}
+%@ a = chon(2, 3)
+Có $x$ bạn dự định chia đều việc trồng ${{6*a}}$ cây. Khi $1$ bạn vắng, mỗi bạn còn lại trồng thêm ${{a}}$ cây. Chạm vào dòng sai.
+\dong{Theo dự định, mỗi bạn trồng $\frac{ {{6*a}} }{x}$ cây.}
+\dong{Thực tế, mỗi bạn còn lại trồng $\frac{ {{6*a}} }{x-1}$ cây.}
+\dongsai{Phương trình là $\frac{ {{6*a}} }{x}-\frac{ {{6*a}} }{x-1}={{a}}$.}{Số cây mỗi bạn trồng thực tế nhiều hơn dự định.}
+\loigiai{Lấy số cây mỗi bạn trồng thực tế trừ số cây dự định thì được ${{a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{3}
+Một tấm bìa vuông cạnh $x$ cm được cắt bớt một dải rộng $2$ cm dọc theo một cạnh. Phần còn lại có diện tích $15$ cm$^2$. Điền phương trình. \dien{$x(x-2)=15$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.7,0){B}
+\tkzDefPoint(2.7,2.7){C}
+\tkzDefPoint(0,2.7){D}
+\tkzDefPoint(1.62,0){E}
+\tkzDefPoint(1.62,2.7){F}
+\fill[gray!18] (E) -- (B) -- (C) -- (F) -- cycle;
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment[dashed](E,F)
+\tkzLabelSegment[left](A,D){$x$}
+\tkzLabelSegment[below](E,B){$2$}
+\end{tikzpicture}
+\thenhieu{$(x-2)^2=15$}{$2x=15$}
+\loigiai{Sau khi cắt, phần còn lại có hai kích thước $x$ và $x-2$.}
+\end{exdien}
+\end{tram}

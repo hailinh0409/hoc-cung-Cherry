@@ -1,0 +1,404 @@
+% Toán 9 · Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn · Luyện tập chung · Bản nháp
+% Mã bài: k9-c6-lt1 · phan: dai-so
+
+\chude{Luyện tập chung}
+
+\begin{tram}{Tìm giao điểm với đường thẳng}
+\muctieu{Lập phương trình hoành độ giao điểm, xét số giao điểm bằng biệt thức và tìm tọa độ.}
+\yccd{Nhận biết được tính đối xứng (trục) và trục đối xứng của đồ thị hàm số $y=ax^2$ ($a\ne 0$). Giải được phương trình bậc hai một ẩn.}
+\kinang{k9-c6-lt1:1}
+
+\mannho{Phương trình hoành độ giao điểm}
+\begin{ex}
+\muc{1}
+Chọn phương trình tìm hoành độ giao điểm của $y=-x^2$ và $y=2x-3$.
+\begin{tikzpicture}[x=.82cm,y=.34cm]
+\draw[->] (-3.55,0) -- (2.05,0) node[right] {$x$};
+\draw[->] (0,-10.4) -- (0,1.5) node[above] {$y$};
+\node[above left] at (0,0) {$O$};
+\draw[teal,thick,domain={-3.17}:{1.86},samples=61] plot (\x,{-1*(\x)^2});
+\draw[orange!85!black,thick] (-3.4,-9.8) -- (1.89,.78);
+\end{tikzpicture}
+\choice{\True $-x^2=2x-3$}{$x^2=2x-3$ \sai{Giữ dấu âm của hệ số trong công thức parabol.}}{$-x^2=2x$ \sai{Giữ cả số hạng tự do trong công thức đường thẳng.}}
+\loigiai{Tại giao điểm, hai biểu thức của tung độ bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(3,5)
+Kéo phương trình tìm hoành độ giao điểm của $y=2x^2$ và $y=-{{n}}x+4$. \dien{$2x^2=-{{n}}x+4$}
+\thenhieu{$2x^2={{n}}x+4$}{$2x^2=4$}
+\loigiai{Cho $2x^2$ bằng toàn bộ biểu thức $-{{n}}x+4$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(5,6)
+Phương trình hoành độ giao điểm của $y=2x^2$ và $y=3x+{{n}}$ có dạng $2x^2-3x+c=0$. Tìm $c$.
+\shortans{{{{-n}}}}
+\saithuong{{{{n}}}}{Chuyển số hạng tự do từ vế phải sang vế trái thì đổi dấu.}
+\loigiai{Từ $2x^2=3x+{{n}}$, chuyển vế được $2x^2-3x-{{n}}=0$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(4,6)
+Nối mỗi đường thẳng với phương trình hoành độ giao điểm của nó với $y=-x^2$.
+\pair{$y={{n}}x$}{$x^2+{{n}}x=0$}
+\pair{$y=-{{n}}x$}{$x^2-{{n}}x=0$}
+\loigiai{Cho hai tung độ bằng nhau rồi chuyển số hạng $-x^2$ sang vế phải.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(2,3)
+Bạn An tìm giao điểm của $y=-3x^2$ và $y=4x+{{n}}$. Chạm vào dòng sai.
+\dong{$-3x^2=4x+{{n}}$.}
+\dong{$-3x^2-4x-{{n}}=0$.}
+\dongsai{Nhân hai vế với $-1$ được $3x^2+4x-{{n}}=0$.}{Cần đổi dấu cả số hạng tự do.}
+\loigiai{Khi nhân với $-1$, cả ba số hạng đều đổi dấu.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,4)
+Phương trình hoành độ giao điểm của $y=-{{n}}x^2$ và $y=5x-2$ có dạng $ax^2-5x+2=0$. Nhập số nào vào ô $a$ trên máy tính cầm tay?
+\shortans{{{{-n}}}}
+\saithuong{{{{n}}}}{Số hạng bậc hai đã ở vế trái nên giữ nguyên dấu.}
+\loigiai{Từ $-{{n}}x^2=5x-2$, chuyển vế được $-{{n}}x^2-5x+2=0$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Chọn phương trình hoành độ giao điểm của $y=3x^2$ và $y=-2x-7$ khi chuyển hết sang vế trái.
+\choice{\True $3x^2+2x+7=0$}{$3x^2-2x+7=0$ \sai{Số hạng chứa $x$ cũng phải đổi dấu khi chuyển vế.}}{$3x^2+2x-7=0$ \sai{Số hạng tự do cũng phải đổi dấu khi chuyển vế.}}
+\loigiai{Cộng $2x+7$ vào cả hai vế của $3x^2=-2x-7$.}
+\end{ex}
+
+
+\mannho{Xét giao điểm bằng biệt thức}
+\begin{ex}
+\muc{2}
+Phương trình hoành độ giao điểm của một parabol và một đường thẳng có $\Delta=0$. Hai đồ thị có bao nhiêu giao điểm?
+\choice{\True Một giao điểm.}{Không có giao điểm. \sai{Vô nghiệm là trường hợp biệt thức âm.}}{Hai giao điểm. \sai{Nghiệm kép chỉ cho một hoành độ.}}
+\loigiai{Biệt thức bằng không cho một nghiệm kép, ứng với một giao điểm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Hai đồ thị $y=2x^2$ và $y=3x+{{n}}$ cho phương trình hoành độ $2x^2-3x-{{n}}=0$. Tính biệt thức $\Delta$.
+\shortans{{{{9+8*n}}}}
+\saithuong{{{{9-8*n}}}}{Lấy bình phương của hệ số bậc nhất trừ một tích có dấu âm.}
+\loigiai{$\Delta=(-3)^2-4\cdot2\cdot(-{{n}})={{9+8*n}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3)
+Phương trình hoành độ giao điểm của $y=3x^2$ và $y=2x-{{n}}$ có $\Delta=4-{{12*n}}$. Kéo kết luận về biệt thức. \dien{Âm}
+\thenhieu{Dương}{Bằng không}
+\loigiai{Số bị trừ nhỏ hơn số trừ nên biệt thức âm.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(2,3)
+Nối mỗi đường thẳng với biệt thức $\Delta$ của phương trình hoành độ giao điểm với $y=x^2$.
+\pair{$y=2x+{{n}}$}{${{4+4*n}}$}
+\pair{$y=2x-{{n}}$}{${{4-4*n}}$}
+\loigiai{Hai phương trình có $a=1$, $b=-2$ và hai số hạng tự do trái dấu.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Bạn Bình xét giao điểm của $y=-x^2$ và $y=6x+4$. Chạm vào dòng sai.
+\dong{Phương trình hoành độ là $x^2+6x+4=0$.}
+\dong{$b'=3$ và $ac=4$.}
+\dongsai{$\Delta'=3-4=-1$.}{Phải bình phương $b'$ trước khi trừ tích $ac$.}
+\loigiai{$\Delta'=3^2-4=5$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5,6)
+Hai đồ thị $y=x^2$ và $y=6x+{{n}}$ cho phương trình hoành độ $x^2-6x-{{n}}=0$. Tính biệt thức thu gọn $\Delta'$.
+\shortans{{{{9+n}}}}
+\saithuong{{{{36+n}}}}{Dùng nửa hệ số của $x$ khi tính biệt thức thu gọn.}
+\loigiai{$\Delta'=(-3)^2-(-{{n}})={{9+n}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Hai đồ thị $y=2x^2$ và $y=6x-9$ cho phương trình hoành độ $2x^2-6x+9=0$. Tính biệt thức $\Delta$.
+\shortans{-36}
+\saithuong{36}{Sau khi bình phương hệ số bậc nhất, vẫn phải trừ tích $4ac$.}
+\loigiai{$\Delta=(-6)^2-4\cdot2\cdot9=-36$.}
+\end{exfb}
+
+
+\mannho{Tọa độ giao điểm}
+\begin{ex}
+\muc{2}
+Một điểm nằm trên cả parabol $y=-2x^2$ và đường thẳng $y=-6$. Tung độ của điểm bằng bao nhiêu?
+\choice{\True $-6$}{$6$ \sai{Đọc cả dấu của tung độ trên đường thẳng nằm ngang.}}{$0$ \sai{Đường thẳng này nằm dưới trục hoành.}}
+\loigiai{Mọi điểm trên đường thẳng $y=-6$ đều có tung độ $-6$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,4)
+Đồ thị $y=2x^2$ và $y={{2*(n-1)}}x+{{2*n}}$ có một giao điểm với hoành độ ${{n}}$. Tính tung độ điểm đó.
+\shortans{{{{2*n*n}}}}
+\saithuong{{{{n*n}}}}{Sau khi bình phương hoành độ, cần nhân với hệ số của parabol.}
+\loigiai{Thay $x={{n}}$ vào $y=2x^2$ được $y={{2*n*n}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3)
+Phương trình hoành độ giao điểm của $y=-x^2$ và $y={{2*n}}x+{{n*n}}$ có nghiệm kép $x={{-n}}$. Kéo tọa độ giao điểm. \dien{$({{-n}};{{-n*n}})$}
+\thenhieu{$({{-n}};{{n*n}})$}{$({{-n*n}};{{-n}})$}
+\loigiai{Thay hoành độ vào $y=-x^2$ và viết hoành độ trước tung độ.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(4,5)
+Hai đồ thị $y=-x^2$ và $y={{-n*n}}$ cắt nhau tại hai điểm. Điểm bên phải có hoành độ ${{n}}$. Nối mỗi vị trí với tọa độ tương ứng.
+\pair{Bên trái trục tung}{$({{-n}};{{-n*n}})$}
+\pair{Bên phải trục tung}{$({{n}};{{-n*n}})$}
+\loigiai{Hai giao điểm đối xứng qua trục tung nên có hai hoành độ đối nhau và cùng tung độ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Bạn An tìm tọa độ giao điểm của $y=-2x^2$ và $y=-8x+8$. Chạm vào dòng sai.
+\dong{Phương trình hoành độ cho nghiệm kép $x=2$.}
+\dong{Thay vào parabol được $y=-2\cdot2^2=-8$.}
+\dongsai{Tọa độ giao điểm là $(-8;2)$.}{Trong cặp tọa độ, viết hoành độ trước.}
+\loigiai{Giao điểm có tọa độ $(2;-8)$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Hai đồ thị $y=4x^2$ và $y=6x-2$ có một giao điểm với hoành độ $\dfrac12$. Tìm tung độ.
+\shortans{1}
+\saithuong{2}{Bình phương cả tử và mẫu của hoành độ trước khi nhân với hệ số.}
+\loigiai{$y=4\cdot\left(\dfrac12\right)^2=1$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,4)
+Phương trình hoành độ giao điểm của $y=-3x^2$ và $y={{-3*n*n}}$ rút gọn thành $x^2={{n*n}}$. Tìm hoành độ dương.
+\shortans{{{{n}}}}
+\saithuong{{{{n*n}}}}{Sau khi tìm được bình phương hoành độ, lấy căn bậc hai số học.}
+\loigiai{Lấy căn bậc hai số học để được hoành độ dương $x={{n}}$.}
+\end{exfb}
+
+
+\end{tram}
+
+
+\begin{tram}{Tính ngược từ công thức bậc hai}
+\muctieu{Thay giá trị đã biết vào công thức bậc hai, tìm bình phương của đại lượng và chọn nghiệm phù hợp.}
+\yccd{Giải quyết được một số vấn đề thực tiễn gắn với hàm số $y=ax^2$ ($a\ne 0$) và đồ thị. Giải được phương trình bậc hai một ẩn.}
+\kinang{k9-c6-lt1:2}
+
+\mannho{Thay giá trị vào công thức}
+\begin{ex}
+\muc{1}
+%@ n = chon(8,12)
+Động năng $E$ (jun) của một xe đồ chơi theo tốc độ $v$ (mét trên giây) là $E=2v^2$. Chọn phương trình khi động năng bằng ${{n}}$ jun.
+\choice{\True $2v^2={{n}}$}{$2v={{n}}$ \sai{Công thức dùng bình phương của tốc độ.}}{$2v^2={{2*n}}$ \sai{Thay giá trị đã biết trực tiếp vào vị trí của $E$.}}
+\loigiai{Thay $E={{n}}$ vào $E=2v^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(12,27)
+Ba luống rau hình vuông cùng cạnh $x$ mét có tổng diện tích $S=3x^2$ mét vuông. Kéo phương trình khi $S={{n}}$ mét vuông. \dien{$3x^2={{n}}$}
+\thenhieu{$x^2={{n}}$}{$(3x)^2={{n}}$}
+\loigiai{Giữ hệ số $3$ ở ngoài bình phương vì diện tích là tổng của ba luống.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(18,24)
+Một điện trở tỏa công suất $P=6I^2$ oát khi dòng điện là $I$ ampe. Biết $P={{n}}$ oát. Điền vế phải của phương trình $6I^2=\square$.
+\shortans{{{{n}}}}
+\saithuong{{{{n/6}}}}{Ở bước thay giá trị, vế trái vẫn giữ nguyên hệ số.}
+\loigiai{Vế phải nhận đúng giá trị công suất đã cho.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(4,9)
+Diện tích mặt đĩa tròn bán kính $r$ xentimét là $S=\pi r^2$ xentimét vuông. Nối mỗi diện tích với phương trình tương ứng.
+\pair{${{n}}\pi$ xentimét vuông}{$\pi r^2={{n}}\pi$}
+\pair{${{n+1}}\pi$ xentimét vuông}{$\pi r^2={{n+1}}\pi$}
+\loigiai{Thay giá trị diện tích, gồm cả thừa số $\pi$, vào vế phải.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(16,25)
+Theo mô hình thử phanh, quãng đường phanh là $d=\dfrac{v^2}{16}$ mét với tốc độ ban đầu $v$ mét trên giây. Chạm vào dòng thay sai khi quãng đường phanh là ${{n}}$ mét.
+\dong{Giữ $v$ là tốc độ ban đầu.}
+\dong{Thay $d$ bằng ${{n}}$.}
+\dongsai{Phương trình thu được là $\dfrac{v^2}{16}=16\cdot{{n}}$.}{Vế trái chưa thay đổi nên chỉ thay giá trị của $d$ ở vế phải.}
+\loigiai{Bước thay số cho $\dfrac{v^2}{16}={{n}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(36,81)
+Khi phóng một ảnh có diện tích $9$ xentimét vuông theo tỉ lệ $r$ ở cả hai chiều, diện tích mới là $9r^2$ xentimét vuông. Ảnh mới có diện tích ${{n}}$ xentimét vuông. Điền $c$ trong $9r^2-c=0$.
+\shortans{{{{n}}}}
+\saithuong{{{{-n}}}}{Dạng đã cho có sẵn dấu trừ trước $c$.}
+\loigiai{Từ $9r^2={{n}}$ suy ra $9r^2-{{n}}=0$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Xe chạy trên máng thử đi được $s=\dfrac{t^2}{2}$ mét sau $t$ giây. Chọn phương trình khi xe đã đi được $5$ mét.
+\choice{\True $\dfrac{t^2}{2}=5$}{$t^2=5$ \sai{Cần giữ mẫu số trong công thức quãng đường.}}{$\dfrac{t}{2}=5$ \sai{Tử số là bình phương của thời gian.}}
+\loigiai{Thay $s=5$ vào công thức đã cho.}
+\end{ex}
+
+
+\mannho{Tìm bình phương của đại lượng}
+\begin{exfb}
+\muc{2}
+Trong một bài thử, quãng đường xe phanh là $d=\dfrac{v^2}{9}$ mét ứng với tốc độ $v$ mét trên giây. Biết $\dfrac{v^2}{9}=4$, tìm $v^2$.
+\shortans{36}
+\saithuong{4/9}{Khử mẫu bằng cách nhân cả hai vế với mẫu số.}
+\loigiai{$v^2=9\cdot4=36$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3)
+Hai tấm bạt hình vuông cùng cạnh $x$ mét có tổng diện tích ${{2*n*n}}$ mét vuông, nên $2x^2={{2*n*n}}$. Điền $x^2=$ \dien{${{n*n}}$}.
+\thenhieu{${{2*n*n}}$}{${{n}}$}
+\loigiai{Chia hai vế cho $2$ để tìm bình phương độ dài cạnh.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(4,5)
+Từ công thức động năng của xe đồ chơi, ta có $3v^2={{3*n*n}}$ với tốc độ $v$ mét trên giây. Chọn giá trị của $v^2$.
+\choice{\True ${{n*n}}$}{${{n}}$ \sai{Đề hỏi bình phương của tốc độ, chưa cần lấy căn bậc hai số học.}}{${{3*n*n}}$ \sai{Cần chia hai vế cho hệ số của số hạng bậc hai.}}
+\loigiai{Chia hai vế cho $3$ được $v^2={{n*n}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(2,3)
+Công suất của điện trở là $P={{n}}I^2$ oát khi dòng điện là $I$ ampe. Nối mỗi phương trình với kết quả khi chia hai vế cho ${{n}}$.
+\pair{${{n}}I^2={{n}}$}{$I^2=1$}
+\pair{${{n}}I^2=\dfrac{{{n}}}{4}$}{$I^2=\dfrac14$}
+\loigiai{Chia giá trị công suất cho hệ số của $I^2$ trong từng phương trình.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Xe trên đường thử đi được $98$ mét sau $t$ giây theo công thức $s=2t^2$, với $s$ tính bằng mét. Chạm vào dòng sai.
+\dong{Thay $s=98$ được $2t^2=98$.}
+\dong{Chia cả hai vế cho $2$.}
+\dongsai{$t^2=96$.}{Cần chia vế phải cho hệ số, thay vì trừ hệ số.}
+\loigiai{Chia hai vế cho $2$ được $t^2=49$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Một hình in có diện tích $A=36r^2$ xentimét vuông sau khi thu theo tỉ lệ $r$ ở hai chiều. Khi $A={{n}}$ xentimét vuông, tìm $r^2$.
+\shortans{{{{ps(n,36)}}}}
+\saithuong{{{{ps(36,n)}}}}{Lấy diện tích mới chia cho hệ số đứng trước $r^2$.}
+\loigiai{$r^2$ bằng thương của ${{n}}$ và $36$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(8,9)
+Ba ô lát hình vuông cùng cạnh $x$ xentimét có tổng diện tích ${{3*n*n}}$ xentimét vuông. Biết $3x^2={{3*n*n}}$, tìm $x^2$.
+\shortans{{{{n*n}}}}
+\saithuong{{{{n}}}}{Câu hỏi dừng ở bình phương độ dài cạnh.}
+\loigiai{Chia tổng diện tích cho số ô lát được $x^2={{n*n}}$.}
+\end{exfb}
+
+
+\mannho{Tìm nghiệm phù hợp thực tế}
+\begin{ex}
+\muc{2}
+Động năng của một xe đồ chơi là $E=4v^2$ jun khi tốc độ là $v$ mét trên giây. Chọn tốc độ khi $E=1$ jun.
+\begin{tikzpicture}[x=2.25cm,y=.65cm]
+\draw[->] (-.16,0) -- (1.44,0) node[right] {$v$};
+\draw[->] (0,-.28) -- (0,5.4) node[above] {$E$};
+\node[below left] at (0,0) {$O$};
+\draw (1,-.10) -- (1,.10) node[below=4pt] {$1$};
+\draw (-.035,1) -- (.035,1) node[left=4pt] {$1$};
+\draw (-.035,4) -- (.035,4) node[left=4pt] {$4$};
+\draw[orange!85!black,thick] (0,1) -- (1.21,1);
+\draw[teal,thick,domain={0}:{1.12},samples=41] plot (\x,{4*(\x)^2});
+\end{tikzpicture}
+\choice{\True $\dfrac12$ mét trên giây.}{$-\dfrac12$ mét trên giây. \sai{Tốc độ không thể âm.}}{$\dfrac14$ mét trên giây. \sai{Cần lấy căn bậc hai số học sau khi tìm bình phương của tốc độ.}}
+\loigiai{$v^2=\dfrac14$ và $v>0$ nên $v=\dfrac12$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Khi làm hai khay hình vuông cùng cạnh $x$ xentimét, người thợ tính được $x^2={{n*n}}$. Tìm độ dài cạnh theo xentimét.
+\shortans{{{{n}}}}
+\saithuong{{{{-n}}}}{Độ dài cạnh phải dương.}
+\loigiai{Lấy căn bậc hai số học của ${{n*n}}$ rồi ghi đơn vị xentimét.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(4,5)
+Từ diện tích một nắp hộp tròn, bạn Mai tính được bình phương bán kính là ${{n*n}}$ xentimét vuông. Điền bán kính. \dien{${{n}}$ xentimét}
+\thenhieu{${{-n}}$ xentimét}{${{n*n}}$ xentimét}
+\loigiai{Bán kính dương nên lấy căn bậc hai số học của ${{n*n}}$ rồi ghi đơn vị xentimét.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(6,7)
+Xe thí nghiệm đi được $s=t^2$ mét sau $t$ giây. Nối mỗi quãng đường với thời gian tương ứng.
+\pair{$1$ mét}{$1$ giây}
+\pair{${{n*n}}$ mét}{${{n}}$ giây}
+\loigiai{Lấy căn bậc hai số học của số đo quãng đường để tìm thời gian.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Từ công suất của một điện trở, bạn An tính được $I^2=64$ với $I$ là số đo cường độ dòng điện theo ampe. Chạm vào dòng sai.
+\dong{Phương trình có hai nghiệm $-8$ và $8$.}
+\dong{Số đo cường độ dòng điện cần tìm là số dương.}
+\dongsai{Số đo cường độ dòng điện là $-8$ ampe.}{Loại nghiệm âm khi đọc số đo cường độ dòng điện.}
+\loigiai{Chọn nghiệm $I=8$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Một ảnh được thu theo cùng tỉ lệ $r$ ở hai chiều. Từ hai diện tích, người in tính được $r^2=\dfrac{{{n*n}}}{100}$. Tìm tỉ lệ $r$.
+\shortans{{{{ps(n,10)}}}}
+\saithuong{{{{ps(n*n,100)}}}}{Tỉ lệ thu ảnh là căn bậc hai số học của giá trị đã cho.}
+\loigiai{Lấy căn bậc hai số học của tử và mẫu được $r=\dfrac{{{n}}}{10}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Từ quãng đường xe đi đến cảm biến trên máng thử, người ta tính ra thời gian $t$ giây thỏa mãn $t^2=\dfrac94$. Tìm $t$ theo giây.
+\shortans{1,5}
+\saithuong{2,25}{Cần lấy căn bậc hai số học để chuyển từ bình phương của thời gian sang thời gian.}
+\loigiai{$t^2=\dfrac94$, nên thời gian là $\dfrac32=1{,}5$ giây.}
+\end{exfb}
+
+
+\end{tram}

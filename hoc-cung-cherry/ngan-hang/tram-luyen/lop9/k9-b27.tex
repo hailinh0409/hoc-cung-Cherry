@@ -1,0 +1,1786 @@
+% =====================================================================
+% Toán 9 · Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b27 · phan: hinh-hoc
+% =====================================================================
+\chude{Góc nội tiếp}
+
+\begin{tram}{Tính góc nội tiếp từ cung bị chắn}
+\muctieu{Nhận biết góc nội tiếp, xác định cung bị chắn và tính số đo góc.}
+\yccd{Nhận biết góc nội tiếp và tính được số đo góc nội tiếp từ số đo cung bị chắn.}
+\kinang{k9-b27:1}
+
+\mannho{Có phải góc nội tiếp}
+\begin{expl}
+\muc{1}
+Kéo mỗi góc trong hình vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1730746,0.8522886){A}
+\tkzDefPoint(1.1730746,0.8522886){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\nhom{Góc nội tiếp}{$\widehat{ACB}$ \sai{Đỉnh nằm trên đường tròn và hai cạnh chứa hai dây.}}{$\widehat{ABC}$ \sai{Đỉnh nằm trên đường tròn và hai cạnh chứa hai dây.}}
+\nhom{Không là góc nội tiếp}{$\widehat{AOB}$ \sai{Đỉnh nằm tại tâm đường tròn.}}
+\loigiai{Hai góc có đỉnh trên đường tròn là $\widehat{ACB}$ và $\widehat{ABC}$. Góc $\widehat{AOB}$ có đỉnh tại tâm.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Góc nào là góc nội tiếp của đường tròn $(O)$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1426156,-0.8927091){A}
+\tkzDefPoint(1.1426156,-0.8927091){B}
+\tkzDefPoint(0,1.45){C}
+\tkzDefPoint(0,-2.9){P}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(C,B)
+\tkzDrawSegment(P,A)
+\tkzDrawSegment(P,B)
+\tkzDrawPoints(O,A,B,C,P)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\choice{\True $\widehat{ACB}$}{$\widehat{APB}$ \sai{Đỉnh nằm ngoài đường tròn.}}
+\loigiai{Góc $\widehat{ACB}$ có đỉnh trên đường tròn và hai cạnh chứa hai dây $CA$ và $CB$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Đường tròn $(O)$ có bán kính ${{a}}$. Điểm $C$ cách $O$ đúng ${{a}}$ và $CA, CB$ là hai dây. Kéo thẻ phân loại góc $\widehat{ACB}$. \dien{Góc nội tiếp}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1426156,0.8927091){A}
+\tkzDefPoint(1.1426156,0.8927091){B}
+\tkzDefPoint(-0.0506043,-1.4491167){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\thenhieu{Góc ở tâm}
+\loigiai{Điểm $C$ nằm trên đường tròn vì khoảng cách $OC$ bằng bán kính. Hai cạnh chứa hai dây $CA$ và $CB$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Đường tròn $(O)$ có bán kính ${{a}}$. Biết $OP={{2*a}}$. Điểm $P$ ở vị trí nào khiến góc $\widehat{APB}$ không là góc nội tiếp?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1426156,-0.8927091){A}
+\tkzDefPoint(1.1426156,-0.8927091){B}
+\tkzDefPoint(0,1.45){C}
+\tkzDefPoint(0,-2.9){P}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(C,B)
+\tkzDrawSegment(P,A)
+\tkzDrawSegment(P,B)
+\tkzDrawPoints(O,A,B,C,P)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\choice{\True Ngoài đường tròn}{Trên đường tròn \sai{Khoảng cách từ $P$ đến tâm lớn hơn bán kính.}}{Trong đường tròn \sai{Điểm nằm trong đường tròn có khoảng cách đến tâm nhỏ hơn bán kính.}}
+\loigiai{$OP$ lớn hơn bán kính nên đỉnh $P$ nằm ngoài đường tròn.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6, 7, 8)
+Đường tròn $(O)$ có bán kính ${{a}}$. Biết $OC={{a}}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3444166,0.5431796){A}
+\tkzDefPoint(1.3444166,0.5431796){B}
+\tkzDefPoint(-0.0506043,-1.4491167){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,O)
+\tkzDrawSegment(O,A)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\dong{Điểm $C$ nằm trên đường tròn.}
+\dong{Góc $\widehat{ACB}$ có đỉnh $C$.}
+\dongsai{Cạnh $CA$ là tia tiếp tuyến tại $C$.}{Tia $CA$ đi qua hai điểm phân biệt của đường tròn.}
+\loigiai{Hai cạnh của góc $\widehat{ACB}$ chứa hai dây $CA$ và $CB$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Đường tròn $(O)$ có bán kính ${{2*a}}$ và $OM={{a}}$. Nối mỗi góc với vị trí đỉnh.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1730746,0.8522886){A}
+\tkzDefPoint(1.1730746,0.8522886){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDefPoint(0,-0.725){M}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(C,B)
+\tkzDrawSegment(M,A)
+\tkzDrawSegment(M,B)
+\tkzDrawSegment(O,M)
+\tkzDrawPoints(O,A,B,C,M)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](M)
+\end{tikzpicture}
+\pair{$\widehat{AMB}$}{Trong đường tròn}
+\pair{$\widehat{ACB}$}{Trên đường tròn}
+\loigiai{Đỉnh $M$ nằm trong đường tròn vì $OM$ nhỏ hơn bán kính. Đỉnh $C$ nằm trên đường tròn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Góc $\widehat{AOB}$ thuộc loại nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3444166,0.5431796){A}
+\tkzDefPoint(1.3444166,0.5431796){B}
+\tkzDefPoint(-0.301472,1.418314){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(C,A)
+\tkzDrawSegment(C,B)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawSegment(C,O)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\choice{\True Góc ở tâm}{Góc nội tiếp \sai{Đỉnh của góc nội tiếp phải nằm trên đường tròn.}}
+\loigiai{Đỉnh $O$ trùng với tâm đường tròn nên $\widehat{AOB}$ là góc ở tâm.}
+\end{ex}
+
+\mannho{Cung bị chắn}
+\begin{ex}
+\muc{1}
+Góc $\widehat{ACB}$ chắn cung nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1877705,0.8316858){A}
+\tkzDefPoint(1.1877705,0.8316858){B}
+\tkzDefPoint(-0.025306,-1.4497792){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\choice{\True Cung $AB$ không chứa $C$}{Cung $AB$ chứa $C$ \sai{Cung bị chắn nằm về phía đối diện với đỉnh của góc.}}{Cung $AC$ không chứa $B$ \sai{Hai đầu mút phải nằm trên hai cạnh xuất phát từ đỉnh $C$.}}
+\loigiai{Hai cạnh của góc đi qua $A$ và $B$. Cung bị chắn có hai đầu mút $A$, $B$ và không chứa $C$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi góc với cung bị chắn.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4069288,0.3507867){A}
+\tkzDefPoint(0.4959292,1.3625543){B}
+\tkzDefPoint(0.5665601,-1.334732){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\pair{$\widehat{BAC}$}{Cung $BC$ không chứa $A$}
+\pair{$\widehat{ABC}$}{Cung $AC$ không chứa $B$}
+\pair{$\widehat{ACB}$}{Cung $AB$ không chứa $C$}
+\loigiai{Hai chữ đứng ngoài trong tên góc là hai đầu mút của cung. Đỉnh góc không nằm trên cung bị chắn.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(82, 86, 92)
+Cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$, cung $BC$ không chứa $A$ có số đo ${{a+20}}^\circ$. Tìm số đo cung bị chắn của góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.7897266,1.2160723){A}
+\tkzDefPoint(1.2160723,0.7897266){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a+20}}}{Xem hai cạnh của góc đi qua hai đầu mút nào.}
+\loigiai{Góc $\widehat{ACB}$ chắn cung $AB$ không chứa $C$, có số đo ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(106, 110, 114)
+Cung lớn $AB$ có số đo ${{360-a}}^\circ$ và cung nhỏ $AB$ có số đo ${{a}}^\circ$. Kéo số đo cung bị chắn của góc $\widehat{ACB}$. \dien{${{360-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1580215,0.8726318){A}
+\tkzDefPoint(1.1580215,0.8726318){B}
+\tkzDefPoint(-0.1011469,1.4464679){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}
+\loigiai{Đỉnh $C$ nằm trên cung nhỏ $AB$, nên góc $\widehat{ACB}$ chắn cung lớn $AB$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(144, 148, 152)
+Trên hình, cung $AC$ không chứa $B$ có số đo ${{a}}^\circ$ và cung $BC$ không chứa $A$ có số đo ${{a-24}}^\circ$. Số đo cung bị chắn của góc $\widehat{ABC}$ bằng bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.2160723,0.7897266){A}
+\tkzDefPoint(0.9512856,1.0943289){B}
+\tkzDefPoint(0.8927091,-1.1426156){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{a-24}}^\circ$ \sai{Cạnh $BA$ đi qua $A$, nên $A$ phải là một đầu mút của cung bị chắn.}}
+\loigiai{Hai cạnh $BA$ và $BC$ đi qua $A$ và $C$, nên cung bị chắn của góc có số đo ${{a}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(76, 80, 84)
+Cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$ và cung $AC$ không chứa $B$ có số đo ${{a+40}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.5196335,1.3536916){A}
+\tkzDefPoint(1.2681986,0.7029739){B}
+\tkzDefPoint(-0.8726318,-1.1580215){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{ABC}$ có đỉnh $B$.}
+\dong{Hai đầu mút của cung bị chắn là $A$ và $C$.}
+\dongsai{Cung bị chắn có số đo ${{a}}^\circ$.}{Số đo đó thuộc cung $AB$. Cần đọc số đo cung nối $A$ và $C$.}
+\loigiai{Góc $\widehat{ABC}$ chắn cung $AC$ không chứa $B$, có số đo ${{a+40}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Kéo cung bị chắn của góc $\widehat{BAC}$. \dien{Cung $BC$ không chứa $A$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.4959292,1.3625543){A}
+\tkzDefPoint(1.4069288,0.3507867){B}
+\tkzDefPoint(-0.8726318,-1.1580215){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\thenhieu{Cung $BC$ chứa $A$}{Cung $AB$ không chứa $C$}
+\loigiai{Đỉnh góc là $A$, hai cạnh đi qua $B$ và $C$. Cung bị chắn không đi qua $A$.}
+\end{exdien}
+
+\mannho{Nửa số đo cung}
+\begin{exfb}
+\muc{2}
+Cung tô đậm trong hình có số đo $100^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1107644,0.932042){A}
+\tkzDefPoint(1.1107644,0.932042){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawArc[teal,very thick](O,B)(A)
+\node at (0,1.72) {$100^\circ$};
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{50}
+\saithuong{100}{Lấy số đo cung bị chắn chia cho hai.}
+\loigiai{Góc $\widehat{ACB}$ chắn cung tô đậm nên có số đo $100^\circ$ chia hai, bằng $50^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(48, 56, 64)
+Trên đường tròn $(O)$, cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$. Kéo số đo của góc $\widehat{ACB}$. \dien{${{a/2}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.201801,1.4358887){A}
+\tkzDefPoint(1.1107644,0.932042){B}
+\tkzDefPoint(-0.8316858,-1.1877705){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{a/4}}^\circ$}
+\loigiai{Góc $\widehat{ACB}$ bằng nửa số đo cung bị chắn, tức ${{a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(70, 76, 84)
+Trên đường tròn $(O)$, cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1268616,0.9125146){A}
+\tkzDefPoint(0.6582862,1.2919595){B}
+\tkzDefPoint(0.326179,-1.4128366){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Lấy số đo cung bị chắn chia cho hai.}
+\loigiai{Góc $\widehat{ACB}$ bằng nửa số đo cung bị chắn, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(112, 120, 128)
+Trên đường tròn $(O)$, cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$. Chọn số đo của góc $\widehat{ACB}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4480128,0.0758871){A}
+\tkzDefPoint(0.7897266,1.2160723){B}
+\tkzDefPoint(0.8726318,-1.1580215){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True ${{a/2}}^\circ$}{${{a}}^\circ$ \sai{Lấy số đo cung bị chắn chia cho hai.}}{${{a/4}}^\circ$ \sai{Chỉ chia số đo cung bị chắn cho hai một lần.}}
+\loigiai{Góc $\widehat{ACB}$ bằng nửa số đo cung bị chắn, tức ${{a/2}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(136, 142, 148)
+Trên đường tròn $(O)$, cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.0604629,0.9888976){A}
+\tkzDefPoint(1.4480128,-0.0758871){B}
+\tkzDefPoint(-0.4720738,-1.3710019){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\dong{Đỉnh của góc $\widehat{ACB}$ là $C$.}
+\dong{Cung bị chắn là cung $AB$ không chứa $C$.}
+\dongsai{Số đo góc $\widehat{ACB}$ là ${{a}}^\circ$.}{Lấy số đo cung bị chắn chia cho hai.}
+\loigiai{Góc $\widehat{ACB}$ bằng nửa số đo cung bị chắn, tức ${{a/2}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(152, 156, 162)
+Trên đường tròn $(O)$, cung $AC$ không chứa $B$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ABC}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.2021045,0.8108297){A}
+\tkzDefPoint(0.5431796,1.3444166){B}
+\tkzDefPoint(0.7897266,-1.2160723){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,A)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Lấy số đo cung bị chắn chia cho hai.}
+\loigiai{Góc $\widehat{ABC}$ bằng nửa số đo cung bị chắn, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(216, 224, 232)
+Trên đường tròn $(O)$, cung $AB$ không chứa $C$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3444166,0.5431796){A}
+\tkzDefPoint(1.3444166,0.5431796){B}
+\tkzDefPoint(-0.1011469,1.4464679){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Lấy số đo cung bị chắn chia cho hai.}
+\loigiai{Góc $\widehat{ACB}$ bằng nửa số đo cung bị chắn, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{So sánh góc nội tiếp với góc ở tâm}
+\muctieu{Tính một trong hai góc cùng chắn một cung.}
+\yccd{Vận dụng mối quan hệ giữa góc nội tiếp và góc ở tâm cùng chắn một cung.}
+\kinang{k9-b27:2}
+
+\mannho{Nửa góc ở tâm}
+\begin{ex}
+\muc{1}
+Biết $\widehat{AOB}$ có số đo $80^\circ$. Chọn số đo của góc $\widehat{ACB}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.932042,1.1107644){A}
+\tkzDefPoint(0.932042,1.1107644){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzMarkAngle[size=.46](B,O,A)
+\tkzLabelAngle[pos=.79](B,O,A){$80^\circ$}
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\choice{\True $40^\circ$}{$80^\circ$ \sai{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}}
+\loigiai{Hai góc $\widehat{AOB}$ và $\widehat{ACB}$ cùng chắn cung nhỏ $AB$. Vì vậy góc $\widehat{ACB}$ bằng $40^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(56, 64, 72)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.0072546,1.0430427){A}
+\tkzDefPoint(0.4959292,1.3625543){B}
+\tkzDefPoint(0.0506043,-1.4491167){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(96, 104, 112)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Kéo số đo của góc $\widehat{ACB}$. \dien{${{a/2}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.6807338,1.280274){A}
+\tkzDefPoint(1.4069288,0.3507867){B}
+\tkzDefPoint(-0.22683,-1.4321481){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{a/4}}^\circ$}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(120, 130, 140)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4279712,-0.2517899){A}
+\tkzDefPoint(0.725,1.2557368){B}
+\tkzDefPoint(0.6807338,-1.280274){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(16, 20, 24)
+Nối mỗi số đo góc ở tâm với số đo góc nội tiếp cùng chắn cung nhỏ $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.2517899,1.4279712){A}
+\tkzDefPoint(0.932042,1.1107644){B}
+\tkzDefPoint(-0.2517899,-1.4279712){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegments(A,C B,C O,A O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{${{a}}^\circ$}{${{a/2}}^\circ$}
+\pair{${{a+16}}^\circ$}{${{a/2+8}}^\circ$}
+\loigiai{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(84, 88, 92)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1877705,0.8316858){A}
+\tkzDefPoint(0.5665601,1.334732){B}
+\tkzDefPoint(0.8522886,-1.1730746){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{AOB}$ là góc ở tâm.}
+\dong{Hai góc cùng chắn cung nhỏ $AB$.}
+\dongsai{Góc $\widehat{ACB}$ bằng ${{a}}^\circ$.}{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(150, 160, 170)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.07756,0.9702394){A}
+\tkzDefPoint(1.3444166,-0.5431796){B}
+\tkzDefPoint(-0.8108297,-1.2021045){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\mannho{Ngược lại}
+\begin{ex}
+\muc{2}
+Biết $\widehat{ACB}$ có số đo $35^\circ$. Chọn số đo của góc $\widehat{AOB}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.8316858,1.1877705){A}
+\tkzDefPoint(0.8316858,1.1877705){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\choice{\True $70^\circ$}{$35^\circ$ \sai{Góc ở tâm cùng chắn cung có số đo gấp đôi.}}{$140^\circ$ \sai{Chỉ nhân với hai một lần.}}
+\loigiai{Hai góc $\widehat{AOB}$ và $\widehat{ACB}$ cùng chắn cung nhỏ $AB$. Số đo góc ở tâm bằng hai lần số đo góc nội tiếp, tức $70^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 24, 26)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.301472,1.418314){A}
+\tkzDefPoint(0.8522886,1.1730746){B}
+\tkzDefPoint(-0.725,-1.2557368){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Lấy số đo góc nội tiếp nhân với hai.}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(40, 44, 48)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Kéo số đo của góc $\widehat{AOB}$. \dien{${{2*a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4069288,0.3507867){A}
+\tkzDefPoint(0.301472,1.418314){B}
+\tkzDefPoint(1.0430427,-1.0072546){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{a/2}}^\circ$}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(54, 56, 58)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.7029739,1.2681986){A}
+\tkzDefPoint(1.4444823,0.1263758){B}
+\tkzDefPoint(-0.201801,-1.4358887){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Lấy số đo góc nội tiếp nhân với hai.}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(60, 62, 64)
+Nối mỗi số đo góc nội tiếp với số đo góc ở tâm cùng chắn cung nhỏ $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4491167,0.0506043){A}
+\tkzDefPoint(1.07756,0.9702394){B}
+\tkzDefPoint(0.4480746,-1.3790319){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{${{a}}^\circ$}{${{2*a}}^\circ$}
+\pair{${{a+10}}^\circ$}{${{2*a+20}}^\circ$}
+\loigiai{Lấy số đo góc nội tiếp nhân với hai.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(28, 30, 32)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3246409,0.5897681){A}
+\tkzDefPoint(-0.1011469,1.4464679){B}
+\tkzDefPoint(0.5897681,-1.3246409){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{ACB}$ là góc nội tiếp.}
+\dong{Hai góc cùng chắn cung nhỏ $AB$.}
+\dongsai{Góc $\widehat{AOB}$ bằng ${{a/2}}^\circ$.}{Lấy số đo góc nội tiếp nhân với hai.}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(78, 82, 86)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{AOB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.0072546,1.0430427){A}
+\tkzDefPoint(1.2557368,-0.725){B}
+\tkzDefPoint(-0.8726318,-1.1580215){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Lấy số đo góc nội tiếp nhân với hai.}
+\saithuong{{{a/2}}}{Lấy số đo góc nội tiếp nhân với hai.}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+Biết $\widehat{AOB}$ có số đo $60^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.725,1.2557368){A}
+\tkzDefPoint(0.725,1.2557368){B}
+\tkzDefPoint(-0.025306,-1.4497792){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{AOB}$ là góc ở tâm.}
+\dong{Hai góc cùng chắn cung nhỏ $AB$.}
+\dongsai{Số đo hai góc bằng nhau.}{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\loigiai{Góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức $30^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(22, 24, 26)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Chọn kết luận sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.8108297,1.2021045){A}
+\tkzDefPoint(0.3507867,1.4069288){B}
+\tkzDefPoint(0.6582862,-1.2919595){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True $\widehat{AOB}$ bằng ${{a}}^\circ$.}{$\widehat{AOB}$ bằng ${{2*a}}^\circ$. \sai{Đây là kết luận đúng vì góc ở tâm cùng chắn cung có số đo gấp đôi.}}
+\loigiai{Hai góc cùng chắn cung nhỏ $AB$, nên số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(88, 96, 104)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Kéo số đo đúng thay cho kết quả ${{a/4}}^\circ$ của góc $\widehat{ACB}$. \dien{${{a/2}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.6127965,1.3141463){A}
+\tkzDefPoint(1.3866419,0.423939){B}
+\tkzDefPoint(-0.6356382,-1.3032514){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\thenhieu{${{a/4}}^\circ$}{${{a}}^\circ$}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(34, 38, 42)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3866419,0.423939){A}
+\tkzDefPoint(0.025306,1.4497792){B}
+\tkzDefPoint(0.8726318,-1.1580215){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{ACB}$ chắn cung nhỏ $AB$.}
+\dong{Góc $\widehat{AOB}$ có số đo ${{2*a}}^\circ$.}
+\dongsai{Góc $\widehat{AOB}$ là góc nội tiếp.}{Đỉnh của góc trùng với tâm đường tròn.}
+\loigiai{Góc $\widehat{AOB}$ có đỉnh tại tâm $O$ và có số đo ${{2*a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(128, 136, 144)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Mai ghi góc $\widehat{ACB}$ bằng ${{a}}^\circ$. Điền số đo đúng theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4491167,-0.0506043){A}
+\tkzDefPoint(1.0430427,1.0072546){B}
+\tkzDefPoint(0.6127965,-1.3141463){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Cần chia số đo góc ở tâm cùng chắn cung đó cho hai.}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(112, 116, 120)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.7029739,1.2681986){A}
+\tkzDefPoint(1.4497792,0.025306){B}
+\tkzDefPoint(-0.1515663,-1.4420567){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{AOB}$ là góc tù.}
+\dong{Góc $\widehat{ACB}$ có số đo ${{a/2}}^\circ$.}
+\dongsai{Góc $\widehat{ACB}$ là góc tù.}{Góc $\widehat{ACB}$ bằng ${{a/2}}^\circ$, nhỏ hơn $90^\circ$.}
+\loigiai{Góc $\widehat{ACB}$ có số đo ${{a/2}}^\circ$ nên là góc nhọn.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(66, 70, 74)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Hà chia đôi số đo góc $\widehat{ACB}$ để tính góc $\widehat{AOB}$. Điền số đo đúng theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4444823,-0.1263758){A}
+\tkzDefPoint(1.0604629,0.9888976){B}
+\tkzDefPoint(0.4480746,-1.3790319){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Lấy số đo góc nội tiếp nhân với hai.}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Dùng hệ quả của góc nội tiếp}
+\muctieu{Dùng hai góc cùng chắn một cung và góc nội tiếp chắn nửa đường tròn.}
+\yccd{Vận dụng hệ quả về các góc nội tiếp cùng chắn một cung và góc nội tiếp chắn nửa đường tròn.}
+\kinang{k9-b27:3}
+
+\mannho{Cùng chắn một cung}
+\begin{ex}
+\muc{1}
+Góc nào trong hình cùng chắn một cung với góc $\widehat{ACB}$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.07756,0.9702394){A}
+\tkzDefPoint(1.07756,0.9702394){B}
+\tkzDefPoint(-0.8726318,-1.1580215){C}
+\tkzDefPoint(0.8522886,-1.1730746){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\choice{\True $\widehat{ADB}$}{$\widehat{CAD}$ \sai{Hai cạnh của góc này đi qua $C$ và $D$.}}{$\widehat{CBD}$ \sai{Góc này chắn cung có hai đầu mút $C$ và $D$.}}
+\loigiai{Hai góc $\widehat{ACB}$ và $\widehat{ADB}$ cùng chắn cung $AB$ không chứa $C$ và $D$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(24, 28, 32)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ADB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.326179,1.4128366){A}
+\tkzDefPoint(0.9888976,1.0604629){B}
+\tkzDefPoint(-1.2681986,-0.7029739){C}
+\tkzDefPoint(0.4959292,-1.3625543){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Hai góc trong đề đều là góc nội tiếp cùng chắn cung nhỏ $AB$.}
+\loigiai{Hai góc nội tiếp cùng chắn một cung thì bằng nhau. Vì vậy góc $\widehat{ADB}$ bằng ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(34, 38, 42)
+Biết $\widehat{ADB}$ có số đo ${{a}}^\circ$. Kéo số đo của góc $\widehat{ACB}$. \dien{${{a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1268616,0.9125146){A}
+\tkzDefPoint(0.5665601,1.334732){B}
+\tkzDefPoint(-0.4959292,-1.3625543){C}
+\tkzDefPoint(1.3032514,-0.6356382){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\thenhieu{${{a/2}}^\circ$}{${{2*a}}^\circ$}
+\loigiai{Hai góc nội tiếp cùng chắn một cung thì bằng nhau. Vì vậy góc $\widehat{ACB}$ bằng ${{a}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(44, 48, 52)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Chọn số đo của góc $\widehat{ADB}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.9702394,1.07756){A}
+\tkzDefPoint(1.1426156,0.8927091){B}
+\tkzDefPoint(-1.1107644,-0.932042){C}
+\tkzDefPoint(0.6127965,-1.3141463){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\choice{\True ${{a}}^\circ$}{${{a/2}}^\circ$ \sai{Cả hai góc có đỉnh trên đường tròn và cùng chắn cung nhỏ $AB$.}}{${{2*a}}^\circ$ \sai{Nhân đôi dùng khi tìm góc ở tâm cùng chắn cung.}}
+\loigiai{Hai góc nội tiếp cùng chắn một cung thì bằng nhau. Vì vậy góc $\widehat{ADB}$ bằng ${{a}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối từng góc ở cột trái với góc cùng chắn một cung.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1730746,0.8522886){A}
+\tkzDefPoint(0.9702394,1.07756){B}
+\tkzDefPoint(-0.8316858,-1.1877705){C}
+\tkzDefPoint(1.0430427,-1.0072546){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\pair{$\widehat{ACB}$}{$\widehat{ADB}$}
+\pair{$\widehat{CAD}$}{$\widehat{CBD}$}
+\loigiai{Các góc $\widehat{ACB}$ và $\widehat{ADB}$ chắn cung nhỏ $AB$. Các góc $\widehat{CAD}$ và $\widehat{CBD}$ chắn cung nhỏ $CD$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(54, 58, 62)
+Biết $\widehat{CAD}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.8726318,1.1580215){A}
+\tkzDefPoint(1.2681986,0.7029739){B}
+\tkzDefPoint(-1.3625543,-0.4959292){C}
+\tkzDefPoint(1.0430427,-1.0072546){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\dong{Góc $\widehat{CAD}$ chắn cung nhỏ $CD$.}
+\dong{Góc $\widehat{CBD}$ cũng chắn cung nhỏ $CD$.}
+\dongsai{Góc $\widehat{CBD}$ bằng ${{2*a}}^\circ$.}{Hai góc nội tiếp cùng chắn một cung thì bằng nhau.}
+\loigiai{Hai góc $\widehat{CAD}$ và $\widehat{CBD}$ cùng chắn cung nhỏ $CD$ nên đều bằng ${{a}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Hai góc $\widehat{ACB}$ và $\widehat{ADB}$ có cùng chắn một cung không? \dien{Chắn hai cung khác nhau}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.2681986,0.7029739){A}
+\tkzDefPoint(1.2681986,0.7029739){B}
+\tkzDefPoint(0,-1.45){C}
+\tkzDefPoint(0.0506043,1.4491167){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\thenhieu{Cùng chắn cung nhỏ $AB$}{Cùng chắn cung lớn $AB$}
+\loigiai{Góc $\widehat{ACB}$ chắn cung $AB$ chứa $D$. Góc $\widehat{ADB}$ chắn cung $AB$ chứa $C$.}
+\end{exdien}
+
+\mannho{Chắn nửa đường tròn}
+\begin{exfb}
+\muc{2}
+Cho đường kính $AB$ và điểm $C$ trên đường tròn $(O)$ như hình. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.45,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDefPoint(-0.725,-1.2557368){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Góc nội tiếp bằng nửa số đo nửa đường tròn.}
+\loigiai{Góc nội tiếp chắn nửa đường tròn là góc vuông.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+Cho $AB$ là đường kính và $C$ di chuyển trên đường tròn, khác $A$ và $B$. Xếp các nhận xét.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4005924,-0.3752876){A}
+\tkzDefPoint(1.4005924,0.3752876){B}
+\tkzDefPoint(-0.1767105,-1.4391919){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\luon{Góc $\widehat{ACB}$ là góc vuông.}
+\cokhi{Góc $\widehat{BAC}$ bằng $45^\circ$.}
+\khong{Góc $\widehat{ABC}$ là góc tù.}
+\loigiai{Góc $\widehat{ACB}$ luôn vuông. Góc $\widehat{BAC}$ bằng $45^\circ$ khi tam giác $ABC$ vuông cân tại $C$.}
+\end{exld}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(26, 28, 30)
+Cho đường kính $AB$. Biết $\widehat{ABC}$ có số đo ${{a}}^\circ$. Góc nào của tam giác $ABC$ chắn nửa đường tròn?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.418314,0.301472){A}
+\tkzDefPoint(1.418314,-0.301472){B}
+\tkzDefPoint(-1.0253048,-1.0253048){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\choice{\True $\widehat{ACB}$}{$\widehat{ABC}$ \sai{Góc này chắn cung $AC$.}}{$\widehat{BAC}$ \sai{Góc này chắn cung $BC$.}}
+\loigiai{Góc $\widehat{ACB}$ chắn cung có hai đầu mút của đường kính $AB$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(56, 60, 64)
+Cho đường kính $AB$. Biết $\widehat{BAC}$ có số đo ${{a}}^\circ$. Kéo số đo của góc $\widehat{ABC}$. \dien{${{90-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4321481,-0.22683){A}
+\tkzDefPoint(1.4321481,0.22683){B}
+\tkzDefPoint(-0.5196335,-1.3536916){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{180-a}}^\circ$}
+\loigiai{Góc nội tiếp chắn nửa đường tròn là góc vuông. Hai góc nhọn trong tam giác vuông có tổng $90^\circ$, nên góc $\widehat{ABC}$ bằng ${{90-a}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(32, 36, 40)
+Cho đường kính $AB$. Biết $\widehat{ABC}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3444166,0.5431796){A}
+\tkzDefPoint(1.3444166,-0.5431796){B}
+\tkzDefPoint(-0.9702394,-1.07756){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{ACB}$ chắn nửa đường tròn.}
+\dong{Góc $\widehat{ABC}$ là góc nhọn.}
+\dongsai{Tam giác $ABC$ vuông tại $B$.}{Góc vuông nằm ở đỉnh của góc nội tiếp chắn nửa đường tròn.}
+\loigiai{Góc nội tiếp chắn nửa đường tròn là góc vuông. Vì vậy tam giác $ABC$ vuông tại $C$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(52, 54, 58)
+Cho đường kính $AB$ và $\widehat{BAC}$ có số đo ${{a}}^\circ$. Nối mỗi góc của tam giác $ABC$ với số đo.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3246409,-0.5897681){A}
+\tkzDefPoint(1.3246409,0.5897681){B}
+\tkzDefPoint(0.1011469,-1.4464679){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{$\widehat{BAC}$}{${{a}}^\circ$}
+\pair{$\widehat{ABC}$}{${{90-a}}^\circ$}
+\pair{$\widehat{ACB}$}{$90^\circ$}
+\loigiai{Góc nội tiếp chắn nửa đường tròn là góc vuông. Suy ra hai góc nhọn có tổng $90^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(66, 68, 72)
+Cho đường kính $AB$. Biết $\widehat{ABC}$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{BAC}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3141463,0.6127965){A}
+\tkzDefPoint(1.3141463,-0.6127965){B}
+\tkzDefPoint(0.5431796,-1.3444166){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Tam giác đã có góc vuông tại $C$. Hai góc nhọn có tổng bằng một góc vuông.}
+\loigiai{Góc nội tiếp chắn nửa đường tròn là góc vuông. Góc $\widehat{BAC}$ phụ với $\widehat{ABC}$ nên có số đo ${{90-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tính góc trong hình}
+\begin{exfb}
+\muc{3}
+%@ a = chon(52, 54, 58)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{ACD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BAD}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.45,0){A}
+\tkzDefPoint(1.45,0){B}
+\tkzDefPoint(1.280274,-0.6807338){C}
+\tkzDefPoint(0.4480746,-1.3790319){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
+\loigiai{$\widehat{ABD}$ bằng $\widehat{ACD}$ vì cùng chắn cung $AD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}$ phụ với $\widehat{ABD}$. $\widehat{BAD}$ bằng ${{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(34, 38, 42)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{BCD}$ bằng ${{a}}^\circ$. Kéo số đo của góc $\widehat{ABD}$. \dien{${{90-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4233594,-0.276673){A}
+\tkzDefPoint(1.4233594,0.276673){B}
+\tkzDefPoint(-0.7468052,-1.2428926){C}
+\tkzDefPoint(0.6582862,-1.2919595){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{180-a}}^\circ$}
+\loigiai{$\widehat{BAD}$ bằng $\widehat{BCD}$ vì cùng chắn cung $BD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{ABD}$ phụ với $\widehat{BAD}$. $\widehat{ABD}$ bằng ${{90-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(24, 28, 32)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{ACD}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.4005924,0.3752876){A}
+\tkzDefPoint(1.4005924,-0.3752876){B}
+\tkzDefPoint(1.2160723,-0.7897266){C}
+\tkzDefPoint(0.276673,-1.4233594){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
+\loigiai{$\widehat{ABD}$ bằng $\widehat{ACD}$ vì cùng chắn cung $AD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}$ phụ với $\widehat{ABD}$. $\widehat{ACD}$ bằng ${{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+%@ a = chon(66, 70, 74)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{BCD}$ bằng ${{a}}^\circ$. Chọn số đo của góc $\widehat{ABD}$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3536916,0.5196335){A}
+\tkzDefPoint(1.3536916,-0.5196335){B}
+\tkzDefPoint(-1.3444,-0.5432){C}
+\tkzDefPoint(-0.6128,-1.3141){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True ${{90-a}}^\circ$}{${{a}}^\circ$ \sai{Cần dùng thêm tổng hai góc nhọn trong tam giác vuông.}}{${{180-a}}^\circ$ \sai{Góc thứ ba của tam giác là góc vuông.}}
+\loigiai{$\widehat{BAD}$ bằng $\widehat{BCD}$ vì cùng chắn cung $BD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{ABD}$ phụ với $\widehat{BAD}$. $\widehat{ABD}$ bằng ${{90-a}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{3}
+%@ a = chon(56, 60, 64)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3246409,-0.5897681){A}
+\tkzDefPoint(1.3246409,0.5897681){B}
+\tkzDefPoint(1.0604629,-0.9888976){C}
+\tkzDefPoint(-0.201801,-1.4358887){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{Góc $\widehat{ADB}$ là góc vuông.}
+\dong{Góc $\widehat{ABD}$ bằng $\widehat{ACD}$.}
+\dongsai{Góc $\widehat{ACD}$ bằng ${{a}}^\circ$.}{Trước khi kết luận, dùng hai góc nhọn phụ nhau của tam giác $ABD$.}
+\loigiai{$\widehat{ABD}$ bằng $\widehat{ACD}$ vì cùng chắn cung $AD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}$ phụ với $\widehat{ABD}$. $\widehat{ACD}$ bằng ${{90-a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(74, 76, 78)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{ABD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BCD}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.2428926,-0.7468052){A}
+\tkzDefPoint(1.2428926,0.7468052){B}
+\tkzDefPoint(0.326179,-1.4128366){C}
+\tkzDefPoint(1.4444823,-0.1263758){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[right](D)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
+\loigiai{$\widehat{BAD}$ bằng $\widehat{BCD}$ vì cùng chắn cung $BD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{ABD}$ phụ với $\widehat{BAD}$. $\widehat{BCD}$ bằng ${{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(40, 44, 46)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $BD$. Biết $\widehat{BAD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{ACD}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.2428926,0.7468052){A}
+\tkzDefPoint(1.2428926,-0.7468052){B}
+\tkzDefPoint(0.5431796,-1.3444166){C}
+\tkzDefPoint(-0.7468052,-1.2428926){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below left](D)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
+\loigiai{$\widehat{ABD}$ bằng $\widehat{ACD}$ vì cùng chắn cung $AD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{BAD}$ phụ với $\widehat{ABD}$. $\widehat{ACD}$ bằng ${{90-a}}^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k9-b27:1}
+Nối mỗi góc trong hình với tên gọi.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1426156,0.8927091){M}
+\tkzDefPoint(1.1426156,0.8927091){N}
+\tkzDefPoint(-0.1767105,-1.4391919){P}
+\tkzDrawCircle(O,M)
+\tkzDrawSegment(P,M)
+\tkzDrawSegment(P,N)
+\tkzDrawSegment(O,M)
+\tkzDrawSegment(O,N)
+\tkzDrawPoints(O,M,N,P)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\pair{$\widehat{MPN}$}{Góc nội tiếp}
+\pair{$\widehat{MON}$}{Góc ở tâm}
+\loigiai{Góc $\widehat{MPN}$ có đỉnh trên đường tròn. Góc $\widehat{MON}$ có đỉnh tại tâm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b27:3}
+Hai vạch $A$, $B$ đối diện nhau trên vành một chiếc đĩa tròn. Điểm $C$ là một vạch khác trên vành đĩa. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3246409,-0.5897681){A}
+\tkzDefPoint(1.3246409,0.5897681){B}
+\tkzDefPoint(0.423939,-1.3866419){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{90}
+\saithuong{180}{Số đo góc nội tiếp bằng một nửa số đo cung bị chắn.}
+\loigiai{$AB$ là đường kính. Góc nội tiếp chắn nửa đường tròn là góc vuông.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b27:2}
+%@ a = chon(60, 68, 76)
+Biết $\widehat{AOB}$ có số đo ${{a}}^\circ$. Kéo số đo của góc $\widehat{ACB}$. \dien{${{a/2}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.280274,0.6807338){A}
+\tkzDefPoint(0.0506043,1.4491167){B}
+\tkzDefPoint(0.9512856,-1.0943289){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{2*a}}^\circ$}
+\loigiai{Số đo góc $\widehat{ACB}$ bằng nửa góc $\widehat{AOB}$, tức ${{a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b27:1}
+%@ a = chon(228, 236, 248)
+Trên đường tròn, điểm $C$ nằm trên cung nhỏ $AB$. Biết cung lớn $AB$ có số đo ${{a}}^\circ$. Tính số đo góc $\widehat{ACB}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.1268616,0.9125146){A}
+\tkzDefPoint(1.3866419,0.423939){B}
+\tkzDefPoint(-0.0506043,1.4491167){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Lấy số đo cung bị chắn chia cho hai.}
+\saithuong{{{(360-a)/2}}}{Đỉnh $C$ nằm trên cung nhỏ nên cung bị chắn là cung lớn.}
+\loigiai{Góc $\widehat{ACB}$ chắn cung lớn $AB$, nên số đo góc là ${{a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k9-b27:3}
+%@ a = chon(42, 46, 48)
+Bốn cọc $A$, $B$, $C$, $D$ nằm trên vành một sân tròn như hình. Từ $D$ nhìn hai cọc $A$ và $B$ dưới góc ${{a}}^\circ$. Từ $C$ nhìn hai cọc ấy dưới góc bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-0.932042,1.1107644){A}
+\tkzDefPoint(1.2296697,0.7683829){B}
+\tkzDefPoint(-1.1877705,-0.8316858){C}
+\tkzDefPoint(0.8522886,-1.1730746){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](D)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Hai góc nội tiếp cùng chắn một cung nên có số đo bằng nhau.}
+\loigiai{Hai góc $\widehat{ACB}$ và $\widehat{ADB}$ cùng chắn cung nhỏ $AB$, nên góc nhìn từ $C$ có số đo ${{a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b27:2}
+%@ a = chon(60, 64, 68)
+Biết $\widehat{ACB}$ có số đo ${{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.0604629,0.9888976){A}
+\tkzDefPoint(1.4128366,0.326179){B}
+\tkzDefPoint(0.2517899,-1.4279712){C}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(O,A)
+\tkzDrawSegment(O,B)
+\tkzDrawPoints(O,A,B,C)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\dong{Góc $\widehat{AOB}$ là góc ở tâm.}
+\dong{Góc $\widehat{AOB}$ chắn cùng cung nhỏ $AB$ với góc $\widehat{ACB}$.}
+\dongsai{Góc $\widehat{AOB}$ bằng ${{a}}^\circ$.}{Lấy số đo góc nội tiếp nhân với hai.}
+\loigiai{Số đo góc $\widehat{AOB}$ gấp đôi góc $\widehat{ACB}$, tức ${{2*a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b27:3}
+%@ a = chon(50, 54, 56)
+Cho đường kính $AB$ và hai điểm $C$, $D$ trên cùng một nửa đường tròn như hình, với $C$ nằm trên cung nhỏ $AD$. Biết $\widehat{ABD}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{BCD}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.3625543,-0.4959292){A}
+\tkzDefPoint(1.3625543,0.4959292){B}
+\tkzDefPoint(-0.8927091,-1.1426156){C}
+\tkzDefPoint(0.2517899,-1.4279712){D}
+\tkzDrawCircle(O,A)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(B,D)
+\tkzDrawSegment(C,D)
+\tkzDrawPoints(O,A,B,C,D)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{a}}}{Hai góc cùng chắn cung bằng nhau, còn hai góc nhọn của tam giác vuông phụ nhau.}
+\saithuong{{{180-a}}}{Dùng tổng hai góc nhọn của tam giác vuông.}
+\loigiai{$\widehat{BAD}$ bằng $\widehat{BCD}$ vì cùng chắn cung $BD$ không chứa đỉnh. Tam giác $ABD$ vuông tại $D$ nên $\widehat{ABD}$ phụ với $\widehat{BAD}$. $\widehat{BCD}$ bằng ${{90-a}}^\circ$.}
+\end{exfb}
+
+\end{tram}

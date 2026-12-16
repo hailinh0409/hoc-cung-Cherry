@@ -1,0 +1,781 @@
+% =====================================================================
+% Toán 8 · Chương VII. Phương trình bậc nhất và hàm số bậc nhất · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b27 · phan: dai-so
+% =====================================================================
+\chude{Khái niệm hàm số và đồ thị của hàm số}
+
+\begin{tram}{Tính giá trị hàm số}
+\muctieu{Nhận biết mỗi giá trị của $x$ cho đúng một giá trị của $y$ và tính $f(a)$ từ công thức hoặc bảng.}
+\yccd{8.A9 · Nhận biết được khái niệm hàm số và tính được giá trị của hàm số theo công thức hoặc bảng.}
+\kinang{k8-b27:1}
+
+\mannho{Có là hàm số không}
+
+\begin{ex}
+\muc{1}
+Bảng ghi nhiệt độ $y$ (độ C) lúc $x$ giờ ở hai nơi. Theo bảng, $y$ có là hàm số của $x$ không?
+\begin{tikzpicture}
+\node[inner sep=0pt] {$\begin{array}{c|ccc}x&7&7&12\\\hline y&18&20&25\end{array}$};
+\end{tikzpicture}
+\choice{\True Không, vì cùng một giờ có hai nhiệt độ khác nhau.}{Có, vì mỗi cột chỉ ghi một nhiệt độ. \sai{Cần xét tất cả các cột có cùng giá trị của $x$.}}
+\loigiai{Tại $x=7$, bảng cho cả $y=18$ và $y=20$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi thẻ vào nhóm phù hợp. Mỗi cặp $(x;y)$ ghi giá trị của $x$ và giá trị $y$ tương ứng.
+\nhom{Xác định một hàm số}{$(0;{{a}})$ và $(1;{{a}})$}
+\nhom{Không xác định một hàm số}{$(2;{{a}})$ và $(2;{{a+1}})$ \sai{Hai cặp có cùng $x$ nhưng khác $y$.}}{$(3;{{a+1}})$ và $(3;{{a}})$ \sai{Hai cặp cho hai giá trị $y$ tại cùng một $x$.}}
+\loigiai{Hai giá trị $x$ khác nhau có thể cho cùng một giá trị $y$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Bảng ghi tổng tiền $y$ (chục nghìn đồng) khi mua $x$ vé cùng loại. Theo bảng, $y$ có là hàm số của $x$ không?
+$\begin{array}{c|ccc}x&1&2&3\\\hline y&{{a}}&{{2*a}}&{{3*a}}\end{array}$
+\choice{\True Có, vì mỗi số vé ứng với đúng một tổng tiền.}{Không, vì tổng tiền thay đổi theo số vé. \sai{Hãy xét mỗi giá trị của $x$ ứng với bao nhiêu giá trị của $y$.}}
+\loigiai{Mỗi số vé trong bảng có đúng một tổng tiền tương ứng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,7,8)
+Hai học sinh cùng $8$ tuổi, một bạn cao $120$ xentimét, bạn kia cao ${{120+a}}$ xentimét. Tuổi đó ứng với \dien{hai} chiều cao.
+\thenhieu{một}
+\loigiai{Hai bạn cùng tuổi nhưng có chiều cao khác nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(5,6,7)
+Chạm vào dòng sai khi xét bảng dưới đây.
+$\begin{array}{c|ccc}x&-1&0&1\\\hline y&{{a}}&{{a+1}}&{{a}}\end{array}$
+\dong{Các giá trị của $x$ là $-1$, $0$ và $1$.}
+\dong{$x=-1$ và $x=1$ cho cùng giá trị $y$.}
+\dongsai{Vì một giá trị $y$ lặp lại nên $y$ không là hàm số của $x$.}{Quy tắc duy nhất áp dụng cho giá trị $y$ ứng với từng $x$.}
+\loigiai{$y$ là hàm số của $x$ vì mỗi $x$ trong bảng cho đúng một $y$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách chọn $x$ và $y$ ở một trường với kết luận phù hợp.
+\pair{$x$ là mã học sinh, $y$ là lớp của học sinh đó.}{Mỗi giá trị $x$ xác định một giá trị $y$.}
+\pair{$x$ là tên lớp, $y$ là mã của một học sinh trong lớp.}{Một giá trị $x$ có thể ứng với nhiều giá trị $y$.}
+\loigiai{Mỗi học sinh thuộc một lớp, còn mỗi lớp có nhiều học sinh.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8,9,10)
+Một cây được đo hai lần lúc ${{a}}$ giờ, cả hai lần đều cao $12$ xentimét. Hai lần đo cho \dien{cùng một giá trị chiều cao}.
+\thenhieu{hai giá trị chiều cao khác nhau}
+\loigiai{Cả hai bản ghi đều cho cùng một chiều cao ứng với giờ đo đó.}
+\end{exdien}
+
+
+\mannho{Tính f(a)}
+
+\begin{exfb}
+\muc{1}
+Tính $f(0)$ với $f(x)=2x+1$.
+\shortans{1}
+\saithuong{0}{Thay $x$ bằng $0$ và giữ số hạng tự do.}
+\loigiai{$f(0)=2\cdot0+1=1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Cho $f(x)=x+2$. Giá trị $f({{a}})$ là \dien{${{a+2}}$}.
+\thenhieu{${{a}}$}{${{2*a+1}}$}
+\loigiai{$f({{a}})={{a}}+2={{a+2}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7,8,9)
+Tính $f(-1)$ với $f(x)={{a}}x$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Thay $x$ bằng số âm rồi nhân với hệ số.}
+\loigiai{$f(-1)={{a}}\cdot(-1)={{-a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2,3,4)
+Nối mỗi giá trị cần tính của hàm số $f(x)=x-{{a}}$ với phép tính tương ứng.
+\pair{$f(-2)$}{$-2-{{a}}$}
+\pair{$f(-8)$}{$-8-{{a}}$}
+\loigiai{Thay $x$ bằng số trong ngoặc và giữ phép trừ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3,4,5)
+Tính $f(2)$ với $f(x)={{a}}x+3$.
+\shortans{{{2*a+3}}}
+\saithuong{{{2*a}}}{Sau khi nhân hệ số với $2$, còn phải cộng số hạng tự do.}
+\loigiai{$f(2)={{a}}\cdot2+3={{2*a+3}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,5,6)
+Chạm vào dòng sai khi tính $f(-{{a}})$ với $f(x)=x^2$.
+\dong{Thay $x$ bằng $-{{a}}$.}
+\dong{$f(-{{a}})=(-{{a}})^2$.}
+\dongsai{Kết quả là ${{-a*a}}$.}{Bình phương cả số âm trong ngoặc cho kết quả dương.}
+\loigiai{$f(-{{a}})=(-{{a}})\cdot(-{{a}})={{a*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tính $f(-2)$ với $f(x)=6-x$.
+\shortans{8}
+\saithuong{4}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$f(-2)=6-(-2)=8$.}
+\end{exfb}
+
+
+\mannho{Đọc từ bảng}
+
+\begin{exfb}
+\muc{2}
+Bảng ghi nhiệt độ $f(x)$ (độ C) lúc $x$ giờ. Đọc $f(6)$.
+\begin{tikzpicture}
+\node[inner sep=0pt] {$\begin{array}{c|ccc}x&6&9&12\\\hline f(x)&16&20&24\end{array}$};
+\end{tikzpicture}
+\shortans{16}
+\saithuong{6}{Số giờ nằm ở hàng trên. Hãy đọc nhiệt độ trong cùng cột.}
+\loigiai{Cột có $x=6$ cho $f(6)=16$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6,7)
+Bảng ghi quãng đường $f(x)$ (mét) một bạn đã chạy sau $x$ giây. Giá trị $f(2)$ là \dien{${{2*a}}$}.
+$\begin{array}{c|ccc}x&1&2&3\\\hline f(x)&{{a}}&{{2*a}}&{{3*a}}\end{array}$
+\thenhieu{${{a}}$}{${{3*a}}$}
+\loigiai{Đọc hàng $f(x)$ tại cột có $x=2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Bảng ghi nhiệt độ $f(x)$ (độ C) trong tủ đông sau $x$ giờ. Đọc $f(3)$.
+$\begin{array}{c|ccc}x&1&2&3\\\hline f(x)&{{-a}}&{{-a-3}}&{{-a-6}}\end{array}$
+\shortans{{{-a-6}}}
+\saithuong{{{a+6}}}{Giữ dấu âm của nhiệt độ trong bảng.}
+\loigiai{Cột có $x=3$ cho $f(3)={{-a-6}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(7,8,9)
+Bảng ghi lượng nước $f(x)$ (lít) còn trong bình sau $x$ phút. Nối mỗi thời điểm với lượng nước còn lại.
+$\begin{array}{c|ccc}x&0&1&2\\\hline f(x)&{{a+20}}&{{a+18}}&{{a+16}}\end{array}$
+\pair{$0$ phút}{${{a+20}}$ lít}
+\pair{$2$ phút}{${{a+16}}$ lít}
+\loigiai{Đọc lượng nước ở cột đầu và cột cuối.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4,5)
+Bảng ghi số trang $f(x)$ Mai đọc trong ngày thứ $x$. Đọc $f(1)$.
+$\begin{array}{c|ccc}x&1&2&3\\\hline f(x)&{{a}}&{{a+4}}&{{a+2}}\end{array}$
+\shortans{{{a}}}
+\saithuong{{{a+4}}}{Hãy đọc cột của ngày thứ nhất.}
+\loigiai{Cột có $x=1$ cho $f(1)={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5,6)
+Bảng ghi mực nước $f(x)$ (xentimét) sau $x$ phút. Chạm vào dòng đọc sai.
+$\begin{array}{c|ccc}x&0&2&4\\\hline f(x)&{{a+26}}&{{a+30}}&{{a+35}}\end{array}$
+\dong{$f(0)={{a+26}}$.}
+\dongsai{$f(2)={{a+35}}$.}{Đã đọc nhầm sang cột của phút thứ tư.}
+\dong{$f(4)={{a+35}}$.}
+\loigiai{Cột giữa cho $f(2)={{a+30}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Bảng ghi nhiệt độ $f(x)$ (độ C) tại thời điểm cách mốc đo $x$ phút. Đọc $f(-1)$, giá trị ở một phút trước mốc.
+$\begin{array}{c|ccc}x&-1&0&1\\\hline f(x)&-3&-2&-1\end{array}$
+\shortans{-3}
+\saithuong{-1}{Tìm $-1$ ở hàng $x$ rồi đọc giá trị ngay dưới nó.}
+\loigiai{Cột đầu cho $f(-1)=-3$.}
+\end{exfb}
+
+
+\mannho{Tìm x khi biết f(x)}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Cho $f(x)=x+3$. Tìm $x$ để $f(x)={{a+3}}$.
+\shortans{{{a}}}
+\saithuong{{{a+6}}}{Lấy giá trị đã cho của hàm số trừ đi số hạng tự do.}
+\loigiai{Từ $x+3={{a+3}}$ suy ra $x={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(4,5)
+Cho $f(x)=3x$. Giá trị của $x$ để $f(x)={{3*a}}$ là \dien{${{a}}$}.
+\thenhieu{${{3*a-3}}$}{${{3*a}}$}
+\loigiai{Chia ${{3*a}}$ cho $3$ được $x={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3)
+Cho $f(x)=2x+1$. Tìm $x$ để $f(x)={{1-2*a}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Sau khi trừ $1$, vế phải vẫn âm.}
+\loigiai{Từ $2x+1={{1-2*a}}$ suy ra $2x={{-2*a}}$, vậy $x={{-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(6,7)
+Cho $f(x)=10-x$. Tìm $x$ để $f(x)={{10-a}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Số cần tìm là phần lấy bớt khỏi $10$.}
+\loigiai{$x=10-{{10-a}}={{a}}$.}
+\end{exfb}
+
+
+\end{tram}
+
+\begin{tram}{Đọc, xác định tọa độ điểm}
+\muctieu{Đọc tọa độ và xác định vị trí của điểm trên mặt phẳng tọa độ.}
+\yccd{8.A9 · Xác định được tọa độ của một điểm và vị trí của một điểm khi biết tọa độ của nó.}
+\kinang{k8-b27:2}
+
+\mannho{Đọc tọa độ}
+
+\begin{ex}
+\muc{1}
+Đọc tọa độ điểm $A$ trên hình.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-1,-1) grid (3,4);
+\draw[->] (-1.3,0) -- (3.4,0) node[right] {$x$};
+\draw[->] (0,-1.3) -- (0,4.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-1,1,2,3} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-1,1,2,3,4} \node[left] at (0,\v) {$\v$};
+\fill (2,3) circle (2pt) node[above right] {$A$};
+\end{tikzpicture}
+\choice{\True $(2;3)$}{$(3;2)$ \sai{Viết hoành độ trước, tung độ sau.}}{$(-2;3)$ \sai{Điểm $A$ nằm bên phải trục tung.}}
+\loigiai{Điểm $A$ có hoành độ $2$ và tung độ $3$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+Điền hoành độ và tung độ của điểm $B$ trên hình.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-4,-1) grid (1,3);
+\draw[->] (-4.3,0) -- (1.4,0) node[right] {$x$};
+\draw[->] (0,-1.3) -- (0,3.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-4,-3,-2,-1,1} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-1,1,2,3} \node[left] at (0,\v) {$\v$};
+\fill (-3,2) circle (2pt) node[above right] {$B$};
+\end{tikzpicture}
+\oso{Hoành độ}{-3}
+\oso{Tung độ}{2}
+\loigiai{Đọc theo trục hoành được $-3$, theo trục tung được $2$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Điểm $C$ nằm cách gốc $O$ ${{a}}$ đơn vị về bên phải và $1$ đơn vị đi xuống. Tọa độ của $C$ là \dien{$({{a}};-1)$}.
+\thenhieu{$(-1;{{a}})$}{$({{a}};1)$}
+\loigiai{Đi sang phải cho hoành độ dương, đi xuống cho tung độ âm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Điểm $D$ có hoành độ $-1$ và tung độ ${{a}}$. Chọn tọa độ của $D$.
+\choice{\True $(-1;{{a}})$}{$({{a}};-1)$ \sai{Hoành độ đứng trước tung độ.}}{$(1;{{a}})$ \sai{Giữ dấu âm của hoành độ.}}
+\loigiai{Số đứng trước là $-1$, số đứng sau là ${{a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5,6)
+Nối mỗi tọa độ với vị trí tương ứng so với gốc $O$.
+\pair{$(-{{a}};-2)$}{Sang trái ${{a}}$ đơn vị, xuống $2$ đơn vị.}
+\pair{$({{a}};4)$}{Sang phải ${{a}}$ đơn vị, lên $4$ đơn vị.}
+\loigiai{Số thứ nhất cho vị trí trái hoặc phải, số thứ hai cho vị trí lên hoặc xuống.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+Điền hoành độ và tung độ của điểm $E$ trên hình.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-1,-5) grid (2,1);
+\draw[->] (-1.3,0) -- (2.4,0) node[right] {$x$};
+\draw[->] (0,-5.3) -- (0,1.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-1,1,2} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-5,-4,-3,-2,-1,1} \node[left] at (0,\v) {$\v$};
+\fill (1,-4) circle (2pt) node[right] {$E$};
+\end{tikzpicture}
+\oso{Hoành độ}{1}
+\oso{Tung độ}{-4}
+\loigiai{Đọc theo trục hoành được $1$, theo trục tung được $-4$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(6,7,8)
+Điểm $M$ nằm cách gốc $O$ ${{a}}$ đơn vị về bên trái và $5$ đơn vị đi xuống. Điền tọa độ của $M$.
+\oso{Hoành độ}{{{-a}}}
+\oso{Tung độ}{-5}
+\loigiai{Sang trái và đi xuống đều cho tọa độ âm.}
+\end{exfbs}
+
+
+\mannho{Điểm trên trục}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo các điểm vào nhóm phù hợp.
+\nhom{Trên trục hoành}{$({{a}};0)$}{$(-{{a+8}};0)$ \sai{Tung độ bằng $0$ dù hoành độ mang dấu âm.}}
+\nhom{Trên trục tung}{$(0;{{a+1}})$ \sai{Hoành độ của điểm này bằng $0$.}}
+\loigiai{Điểm trên trục hoành có tung độ bằng $0$. Điểm trên trục tung có hoành độ bằng $0$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Điểm $A(0;-{{a}})$ nằm trên trục nào?
+\choice{\True Trục tung}{Trục hoành \sai{Điểm trên trục hoành có tung độ bằng $0$.}}
+\loigiai{Hoành độ của $A$ bằng $0$ nên $A$ nằm trên trục tung.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi điểm vào nhóm phù hợp với trục hoành.
+\nhom{Nằm trên trục hoành}{$(-{{a}};0)$}
+\nhom{Nằm ngoài trục hoành}{$(0;-{{a+2}})$ \sai{Xét tung độ để nhận ra điểm trên trục hoành.}}{$(1;{{a}})$ \sai{Tung độ ở đây khác $0$.}}
+\loigiai{Chỉ thẻ có tung độ bằng $0$ thuộc nhóm trên trục hoành.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6,7)
+Trong các điểm $(0;-{{a}})$ và $(-{{a}};0)$, điểm trên trục hoành là \dien{$(-{{a}};0)$}.
+\thenhieu{$(0;-{{a}})$}
+\loigiai{Tung độ của điểm trên trục hoành bằng $0$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(5,6,7)
+Kéo mỗi điểm vào nhóm phù hợp với trục tung.
+\nhom{Nằm trên trục tung}{$(0;{{a+2}})$}
+\nhom{Nằm ngoài trục tung}{$({{a+2}};0)$ \sai{Điểm này có tung độ bằng $0$ nhưng hoành độ khác $0$.}}{$(-2;{{a}})$ \sai{Hoành độ ở đây khác $0$.}}
+\loigiai{Chỉ thẻ có hoành độ bằng $0$ thuộc nhóm trên trục tung.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điểm với vị trí của nó.
+\pair{$(0;0)$}{Trên cả hai trục}
+\pair{$(2;-3)$}{Ngoài cả hai trục}
+\loigiai{Hai trục cắt nhau tại gốc tọa độ.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi điểm vào nhóm phù hợp.
+\nhom{Trên một trục}{$({{a+8}};0)$}{$(0;-{{a+8}})$}
+\nhom{Ngoài cả hai trục}{$(-{{a}};-1)$ \sai{Điểm này có cả hoành độ và tung độ khác $0$.}}
+\loigiai{Một tọa độ bằng $0$ thì điểm nằm trên một trục.}
+\end{expl}
+
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng đọc sai tọa độ điểm $P$ trên hình.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-3,-1) grid (1,4);
+\draw[->] (-3.3,0) -- (1.4,0) node[right] {$x$};
+\draw[->] (0,-1.3) -- (0,4.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-3,-2,-1,1} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-1,1,2,3,4} \node[left] at (0,\v) {$\v$};
+\fill (-2,3) circle (2pt) node[above right] {$P$};
+\end{tikzpicture}
+\dong{Điểm $P$ nằm bên trái trục tung.}
+\dong{Hoành độ của $P$ là $-2$.}
+\dongsai{Tọa độ của $P$ là $(3;-2)$.}{Hoành độ được viết trước tung độ.}
+\loigiai{Viết hoành độ $-2$ trước, tung độ $3$ sau, được $P(-2;3)$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Điểm $Q$ có hoành độ ${{a}}$ và tung độ $-1$. Chạm vào dòng sai.
+\dong{Điểm $Q$ nằm bên phải trục tung.}
+\dongsai{Điểm $Q$ nằm phía trên trục hoành.}{Tung độ âm chỉ vị trí phía dưới trục hoành.}
+\dong{Tọa độ của $Q$ là $({{a}};-1)$.}
+\loigiai{Vì tung độ là $-1$, điểm $Q$ nằm phía dưới trục hoành.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3,4,5)
+Bạn Minh viết $R(-{{a}};2)$ thành $R(2;-{{a}})$. Minh đã \dien{đổi chỗ hoành độ và tung độ}.
+\thenhieu{đổi dấu hoành độ}
+\loigiai{Hai số vẫn giữ nguyên dấu, nhưng thứ tự đã bị đảo.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng đọc sai tọa độ điểm $S$ trên hình.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-1,-3) grid (4,1);
+\draw[->] (-1.3,0) -- (4.4,0) node[right] {$x$};
+\draw[->] (0,-3.3) -- (0,1.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-1,1,2,3,4} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-3,-2,-1,1} \node[left] at (0,\v) {$\v$};
+\fill (3,-2) circle (2pt) node[above right] {$S$};
+\end{tikzpicture}
+\dong{Hoành độ của $S$ là $3$.}
+\dong{Tung độ của $S$ là $-2$.}
+\dongsai{Tọa độ của $S$ là $(3;2)$.}{Điểm ở dưới trục hoành có tung độ âm.}
+\loigiai{Giữ dấu âm của tung độ, ta có $S(3;-2)$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4,5,6)
+Điểm $T(0;-{{a}})$ nằm trên mặt phẳng tọa độ. Chạm vào dòng sai.
+\dong{Điểm $T$ nằm trên trục tung.}
+\dong{Hoành độ của $T$ là $0$.}
+\dongsai{Tung độ của $T$ là ${{a}}$.}{Tung độ là số thứ hai, phải giữ nguyên dấu.}
+\loigiai{Tung độ của $T$ là $-{{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(5,6,7)
+Bạn An đọc điểm $U(-{{a}};2)$ là điểm có hoành độ ${{a}}$ và tung độ $2$. An đã đọc sai ở đâu?
+\choice{\True Bỏ dấu âm của hoành độ.}{Đổi chỗ hoành độ và tung độ. \sai{Thứ tự hai số được giữ nguyên. Hãy kiểm tra dấu.}}
+\loigiai{Hoành độ là $-{{a}}$, tung độ là $2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Điểm $V$ nằm cách gốc $O$ ${{a}}$ đơn vị về bên trái và $1$ đơn vị đi xuống. Chạm vào dòng sai.
+\dong{Hoành độ của $V$ là $-{{a}}$.}
+\dong{Tung độ của $V$ là $-1$.}
+\dongsai{Tọa độ của $V$ là $(-1;-{{a}})$.}{Số chỉ vị trí trái hoặc phải phải đứng trước.}
+\loigiai{Viết đúng thứ tự được $V(-{{a}};-1)$.}
+\end{exloi}
+
+
+\end{tram}
+
+\begin{tram}{Nhận ra điểm thuộc đồ thị}
+\muctieu{Thay hoành độ vào công thức và so sánh kết quả với tung độ để kiểm tra điểm có thuộc đồ thị không.}
+\yccd{8.A9 · Nhận biết được đồ thị của hàm số và kiểm tra được một điểm có thuộc đồ thị của hàm số hay không.}
+\kinang{k8-b27:3}
+
+\mannho{Thay tọa độ}
+
+\begin{ex}
+\muc{1}
+Thay hoành độ của $A$ vào $y=x+2$ để kiểm tra $A$ có thuộc đồ thị trên hình không.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-1,-1) grid (2,4);
+\draw[->] (-1.3,0) -- (2.4,0) node[right] {$x$};
+\draw[->] (0,-1.3) -- (0,4.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-1,1,2} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-1,1,2,3,4} \node[left] at (0,\v) {$\v$};
+\draw[thick,teal] (-1,1) -- (2,4);
+\fill (1,3) circle (2pt) node[above right] {$A$};
+\end{tikzpicture}
+\choice{\True Có, vì $1+2=3$ là tung độ của $A$.}{Không, vì $3+2$ khác hoành độ của $A$. \sai{Hãy thay hoành độ vào biểu thức theo $x$.}}
+\loigiai{Hoành độ là $1$ và giá trị $1+2$ bằng tung độ $3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Để kiểm tra $B(-{{a}};{{a+3}})$ có thuộc đồ thị $y=3-x$ không, thay $x$ bằng \dien{$-{{a}}$}.
+\thenhieu{${{a+3}}$}{${{a}}$}
+\loigiai{Thay hoành độ của $B$ và giữ nguyên dấu âm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Khi kiểm tra $C({{a}};-{{3*a}})$ có thuộc đồ thị $y=3x$ không, cần so sánh $3\cdot {{a}}$ với số nào?
+\choice{\True ${{-3*a}}$}{${{a}}$ \sai{Hãy so với tung độ của điểm.}}
+\loigiai{Thay hoành độ vào công thức rồi so kết quả với tung độ ${{-3*a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4,5)
+Nối mỗi điểm với phép tính cần thực hiện để kiểm tra điểm đó có thuộc đồ thị $y=x-1$ không.
+\pair{$D(-{{a}};{{a+1}})$}{$-{{a}}-1$}
+\pair{$E({{a+1}};{{a}})$}{${{a+1}}-1$}
+\loigiai{Giá trị thay vào $x$ là số thứ nhất trong cặp tọa độ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4,5,6)
+Chạm vào dòng sai khi kiểm tra $F({{a}};{{a+2}})$ có thuộc đồ thị $y=x+2$ không.
+\dong{Hoành độ của $F$ là ${{a}}$.}
+\dong{Thay hoành độ vào công thức được ${{a}}+2={{a+2}}$.}
+\dongsai{Kết quả phải so với hoành độ của $F$.}{Hãy so kết quả tính với tung độ của điểm.}
+\loigiai{Kết quả bằng tung độ nên $F$ thuộc đồ thị.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Điểm $G({{a}};{{a-1}})$ có thuộc đồ thị $y=x+1$ không?
+\choice{\True Không, vì $x+1$ tại hoành độ đã cho khác tung độ.}{Có, vì hai tọa độ hơn kém nhau $1$. \sai{Hãy xét tung độ lớn hơn hay nhỏ hơn hoành độ.}}
+\loigiai{Tại $x={{a}}$, tính được $y={{a+1}}$, khác tung độ ${{a-1}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(1,2,3)
+Khi kiểm tra $H({{a}};{{a+4}})$ với đồ thị $y=4-x$, phép tính cần thực hiện là \dien{$4-{{a}}$}.
+\thenhieu{${{a}}-4$}{$4-{{a+4}}$}
+\loigiai{Thay hoành độ vào $x$ và giữ thứ tự trong phép trừ.}
+\end{exdien}
+
+
+\mannho{Chọn điểm thuộc đồ thị}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Chọn điểm thuộc đồ thị $y=x+1$.
+\choice{\True $({{a}};{{a+1}})$}{$({{a+1}};{{a}})$ \sai{Tung độ cần lớn hơn hoành độ $1$ đơn vị.}}
+\loigiai{Tại $x={{a}}$ thì $y={{a+1}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong hai điểm $(-{{a}};-{{2*a}})$ và $(-{{a}};{{2*a}})$, điểm thuộc đồ thị $y=2x$ là \dien{$(-{{a}};-{{2*a}})$}.
+\thenhieu{$(-{{a}};{{2*a}})$}
+\loigiai{Nhân hoành độ âm với $2$ thì tung độ cũng âm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Chọn điểm thuộc đồ thị $y=x-2$.
+\choice{\True $({{a+6}};{{a+4}})$}{$({{a+6}};{{a+8}})$ \sai{Hãy trừ $2$ khỏi hoành độ.}}
+\loigiai{Tại $x={{a+6}}$, tung độ là ${{a+6}}-2={{a+4}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi điểm vào nhóm phù hợp với đồ thị $y=-x$.
+\nhom{Thuộc đồ thị}{$(0;0)$}{$({{a+4}};-{{a+4}})$}
+\nhom{Không thuộc đồ thị}{$({{a+4}};{{a+4}})$ \sai{Tung độ phải là số đối của hoành độ.}}
+\loigiai{Các điểm thuộc đồ thị có tung độ là số đối của hoành độ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Chọn điểm thuộc đồ thị $y=4-x$.
+\choice{\True $(4;0)$}{$(0;0)$ \sai{Thay hoành độ của từng điểm vào $4-x$.}}
+\loigiai{Khi $x=4$ thì $y=4-4=0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Trong hai điểm $(-{{a+5}};{{a+6}})$ và $(-{{a+5}};-{{a+4}})$, điểm thuộc đồ thị $y=1-x$ là \dien{$(-{{a+5}};{{a+6}})$}.
+\thenhieu{$(-{{a+5}};-{{a+4}})$}
+\loigiai{Trừ một số âm là cộng số đối của nó.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Chọn điểm thuộc đồ thị $y=x^2$.
+\choice{\True $(-{{a}};{{a*a}})$}{$(-{{a}};{{-a*a}})$ \sai{Bình phương cả hoành độ âm cho kết quả dương.}}
+\loigiai{Với $x=-{{a}}$ thì $y=(-{{a}})^2={{a*a}}$.}
+\end{ex}
+
+
+\mannho{Tìm tung độ}
+
+\begin{exfb}
+\muc{2}
+Điểm $M(2;y)$ thuộc đồ thị $y=3x-1$. Tìm tung độ của $M$.
+\shortans{5}
+\saithuong{6}{Sau khi nhân, còn phải trừ $1$.}
+\loigiai{$y=3\cdot2-1=5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2,3,4)
+Điểm $N(1;y)$ thuộc đồ thị $y={{a}}x$. Tung độ của $N$ là \dien{${{a}}$}.
+\thenhieu{$1$}{${{a+1}}$}
+\loigiai{Thay $x=1$ vào công thức.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4,5)
+Điểm $P(-{{a}};y)$ thuộc đồ thị $y=3x$. Tìm tung độ của $P$.
+\shortans{{{-3*a}}}
+\saithuong{{{3*a}}}{Nhân $3$ với hoành độ âm.}
+\loigiai{$y=3\cdot(-{{a}})={{-3*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(6,7,8)
+Nối mỗi hoành độ với tung độ của điểm thuộc đồ thị $y=x+{{a}}$.
+\pair{$0$}{${{a}}$}
+\pair{$2$}{${{a+2}}$}
+\loigiai{Thay từng hoành độ vào công thức để có tung độ tương ứng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3,4,5)
+Điểm $Q(-1;y)$ thuộc đồ thị $y=x-{{a}}$. Tìm tung độ của $Q$.
+\shortans{{{-1-a}}}
+\saithuong{{{1+a}}}{Thay $x$ bằng $-1$ và giữ phép trừ.}
+\loigiai{$y=-1-{{a}}={{-1-a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6,7,8)
+Chạm vào dòng sai khi tìm tung độ của điểm $R(-{{a}};y)$ trên đồ thị $y=5-x$.
+\dong{Hoành độ của $R$ là $-{{a}}$.}
+\dong{$y=5-(-{{a}})$.}
+\dongsai{$y=5-{{a}}$.}{Trừ một số âm là cộng số đối của nó.}
+\loigiai{$y=5+{{a}}={{5+a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2,3,4)
+Điểm $S({{a}};y)$ thuộc đồ thị $y=x^2+10$. Tìm tung độ của $S$.
+\shortans{{{a*a+10}}}
+\saithuong{{{a+10}}}{Bình phương hoành độ trước khi cộng $10$.}
+\loigiai{$y={{a}}^2+10={{a*a+10}}$.}
+\end{exfb}
+
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b27:1}
+%@ a = chon(3,4,5)
+Mỗi túi đựng $3$ quả cam. Hàm số $f(x)=3x$ cho số quả cam trong $x$ túi. Tính $f({{a}})$.
+\shortans{{{3*a}}}
+\saithuong{{{3+a}}}{Nhân số quả trong một túi với số túi.}
+\loigiai{$f({{a}})=3\cdot {{a}}={{3*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b27:2}
+Chọn tọa độ của điểm $K$ trên hình.
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\draw[step=1,gray!35,very thin] (-3,-4) grid (1,1);
+\draw[->] (-3.3,0) -- (1.4,0) node[right] {$x$};
+\draw[->] (0,-4.3) -- (0,1.4) node[above] {$y$};
+\node[below right] at (0,0) {$O$};
+\foreach \v in {-3,-2,-1,1} \node[below] at (\v,0) {$\v$};
+\foreach \v in {-4,-3,-2,-1,1} \node[left] at (0,\v) {$\v$};
+\fill (-1,-3) circle (2pt) node[below left] {$K$};
+\end{tikzpicture}
+\choice{\True $(-1;-3)$}{$(-3;-1)$ \sai{Đọc hoành độ trước, tung độ sau.}}
+\loigiai{$K$ cách gốc $O$ một đơn vị về bên trái và ba đơn vị đi xuống.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+\kn{k8-b27:3}
+%@ a = chon(2,3,4)
+Kéo mỗi điểm vào nhóm phù hợp với đồ thị $y=x+3$.
+\nhom{Thuộc đồ thị}{$(0;3)$}{$({{a+4}};{{a+7}})$}
+\nhom{Không thuộc đồ thị}{$({{a+4}};{{a+1}})$ \sai{Cần cộng $3$ vào hoành độ.}}
+\loigiai{Tung độ của điểm thuộc đồ thị lớn hơn hoành độ $3$ đơn vị.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b27:1}
+%@ a = chon(3,4,5)
+Bảng ghi số cuốn sách $f(x)$ mượn trong ngày thứ $x$. Đọc $f(2)$.
+$\begin{array}{c|ccc}x&1&2&3\\\hline f(x)&{{a+3}}&{{a+20}}&{{a+12}}\end{array}$
+\shortans{{{a+20}}}
+\saithuong{{{a+12}}}{Đọc hàng dưới tại cột của ngày thứ hai.}
+\loigiai{Cột có $x=2$ cho $f(2)={{a+20}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b27:2}
+%@ a = chon(3,4,5)
+Điểm $L(-{{a}};0)$ có tung độ bằng $0$ nên nằm trên \dien{trục hoành}.
+\thenhieu{trục tung}
+\loigiai{Điểm có tung độ bằng $0$ nằm trên trục hoành.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b27:3}
+%@ a = chon(2,3,4)
+Điểm $N(-{{a}};y)$ thuộc đồ thị $y=3x-2$. Tìm tung độ của $N$.
+\shortans{{{-3*a-2}}}
+\saithuong{{{3*a-2}}}{Nhân $3$ với hoành độ âm rồi trừ $2$.}
+\loigiai{$y=3\cdot(-{{a}})-2={{-3*a-2}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b27:1}
+%@ a = chon(5,6,7)
+Bình đã có $2$ lít nước. Sau $x$ phút, lượng nước là $f(x)=x+2$ lít. Sau bao nhiêu phút bình có ${{a+2}}$ lít?
+\shortans{{{a}}}
+\saithuong{{{a+2}}}{Trừ lượng nước có sẵn trong bình.}
+\loigiai{Từ $x+2={{a+2}}$ suy ra $x={{a}}$ phút.}
+\end{exfb}
+
+
+\end{tram}
