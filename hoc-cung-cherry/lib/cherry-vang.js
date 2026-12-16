@@ -58,5 +58,8 @@ export const cvDe = pc => CV.de + (pc >= 80 ? CV.de80 : 0);
 // Đề ôn tự luận dạng chat, lần đầu làm trọn (thầy chốt 04/12/2026): theo tỉ lệ ⭐ của chính em (⭐ đạt / ⭐ tối đa),
 // không xếp hạng giữa các em. Từ 90% được 3, từ 70% được 2, làm trọn đề được 1.
 export const cvTL = pc => CV_X * (pc >= 90 ? 3 : pc >= 70 ? 2 : 1);
+// Thưởng thêm cho tự luận (thầy chốt 16/12/2026), nhận ngay, mỗi ý/câu một lần, không tính trần ngày CV_NGAY:
+// ý đề ôn tự luận xong lần đầu: 2 quả mỗi ⭐ (ý tối đa 10⭐ = 20 quả); bài tự luận cuối chương làm trọn lần đầu: 20 quả mỗi câu.
+export const cvTLY = xp => 2 * Math.min(10, xp);
 // Tổng số gợi ý tự luận đã mở (P.tlh: {mã câu: số gợi ý})
 export const cvSoGoiY = tlh => Object.values(tlh || {}).reduce((s, c) => s + (Number(c) || 0), 0);
