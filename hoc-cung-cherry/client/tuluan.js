@@ -6,7 +6,7 @@ import { parseGiaiMau, GIAIMAU } from '../lib/latex.js';
    → hiện dòng trình bày mẫu để so với vở. Hình ghim trên cùng (thu nhỏ/phóng to được), phần đang dùng tô cam.
    Sơ đồ đi lên trong giaimau được bỏ qua (thầy chọn không dùng). Công thức không cắt, không thu nhỏ.
    options: studentName, figImg(code)→html, typeset(node), start (số câu đã xong, để làm tiếp), firstTime (lần đầu làm trọn → có ⭐),
-            onProgress(soCauXong, tongSoCau), onFinish({xp, first, n}), onClose(), sfx {tap, ok, no}, teacher */
+            onProgress(soCauXong, tongSoCau), onFinish({xp, first, n})→ số quả thưởng, onClose(), sfx {tap, ok, no}, teacher */
 const TL_PRAISE = ['Chuẩn luôn!', 'Đúng rồi!', 'Giỏi quá!', 'Chính xác!'];
 const TL_CHECKS = ['Sau mỗi kết luận có ghi lý do (tính chất, định lí nào)', 'Điểm, đoạn vẽ thêm có câu “Gọi …” trước khi dùng', 'Điều kiện (nếu có) được ghi và đối chiếu', 'Cuối mỗi câu có câu kết luận “Vậy …”'];
 const tlEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -312,8 +312,8 @@ export function renderTuLuan(root, topic, options = {}) {
     bar.style.width = '100%'; divider('Hoàn thành'); if (g.full) setFig(g.full);
     const firstTime = options.firstTime !== false && !options.teacher;
     options.onProgress?.(nCau, nCau);
-    options.onFinish?.({ xp: firstTime ? xp : 0, first, n: nGuess });
-    await cherry(firstTime ? `Xong cả bài rồi, ${tlEsc(name)}! Cậu được <b>⭐ ${xp}</b>.` : `Xong cả bài rồi, ${tlEsc(name)}! Bài này cậu đã làm trọn trước đây nên lần này không cộng thêm ⭐ nhé.`);
+    const gold = options.onFinish?.({ xp: firstTime ? xp : 0, first, n: nGuess }) || 0;
+    await cherry(firstTime ? `Xong cả bài rồi, ${tlEsc(name)}! Cậu được <b>⭐ ${xp}</b>${gold ? ` · <b>+${gold} Quả Cherry vàng</b>` : ''}.` : `Xong cả bài rồi, ${tlEsc(name)}! Bài này cậu đã làm trọn trước đây nên lần này không cộng thêm ⭐ nhé.`);
     await cherry('Đây là lời giải hoàn chỉnh, cậu so từng dòng với vở nhé:');
     block(`<div class="tl-card"><span class="tl-kind">Lời giải</span>${sheetSol()}</div>`);
     await cherry('Trước khi gấp vở, cậu tự kiểm lại theo danh sách này:');

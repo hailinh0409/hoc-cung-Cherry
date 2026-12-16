@@ -189,7 +189,7 @@ async function onTuLuanY(A, qs, y) {
   }
   bar.style.width = '100%'; divider('Xong ' + lab);
   const xp = Math.min(A.xp, max), r = options.onY?.({ key: y.key, xp, max }) || {};
-  await cherry(r.again ? `Xong ${lab}! ⭐ ${xp}/${max}. Ý này cậu đã làm trước đây nên lần này không cộng thêm nhé.` : `Xong ${lab}! <b>⭐ ${xp}/${max}</b>.`);
+  await cherry(r.again ? `Xong ${lab}! ⭐ ${xp}/${max}. Ý này cậu đã làm trước đây nên lần này không cộng thêm nhé.` : `Xong ${lab}! <b>⭐ ${xp}/${max}</b>${r.gold ? ` · <b>+${r.gold} Quả Cherry vàng</b>` : ''}.`, r.gold ? 'ok' : undefined);
   if (r.all) await cherry(`🎉 Cậu đã làm trọn cả đề, ${tlEsc(name)}! <b>⭐ ${r.all.xp}/${r.all.max}</b>${r.all.gold ? ` · <b>+${r.all.gold} Quả Cherry vàng</b>` : ''}.`, 'ok');
   const next = r.next, k = await buttons(next ? [{ t: `Làm tiếp ý ${tlEsc(next.lab)}` }, { t: 'Về mục lục', alt: 1 }] : [{ t: 'Về mục lục' }]);
   if (next && k === 0) A.again({ ...options, y: next }); else A.close();

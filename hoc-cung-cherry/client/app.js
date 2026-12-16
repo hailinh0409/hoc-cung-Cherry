@@ -700,8 +700,8 @@ function tlStat(k,n,p=P){const all=bmOf(k,n),live=tlLive(k,n),bm=(p&&p.bm)||{},d
 // Chèn chặng Tự luận sau bài cuối của mỗi chương (trước cờ hết học kì hoặc chương sau); học sinh chỉ thấy khi chương có bài đã duyệt
 function withTL(k,items){const out=[];let ch=null;const flush=()=>{if(ch&&ch.n&&(GV()||tlLive(k,ch.n).length))out.push({tl:ch});if(ch&&ch.n&&ccCo(k,ch.n))out.push({cc:ch});ch=null}; // cc: Bài tập cuối chương
   for(const x of items){if(x.hk||(x.ch&&!x.L)){flush();if(x.ch&&!x.L)ch=x.ch}out.push(x)}flush();return out}
-function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);const cvR=addCV(CV.ruongTL);save();syncMine();sfx.win();
-  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của ${esc(chLab(chOf(curK,n)))}. ${cvR?`Em nhận được <b>+${cvR}</b> ${cvIco(20)}.`:'Giỏi quá!'}</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
+function tlChest(n){const S=tlStat(curK,n);if(!S.ready||GV())return;P.tlr=P.tlr||{};P.tlr[S.key]=vnDay();addXP(TL_CHEST_XP);save();syncMine();sfx.win();
+  overlay(`${chestSVG(true,110)}<h2>Rương Tự luận!</h2><p>Em đã làm trọn ${S.need} bài tự luận của ${esc(chLab(chOf(curK,n)))}. Giỏi quá!</p><button class="btn" id="tlOk">Tuyệt quá!</button>`);
   $('#tlOk').onclick=()=>{closeOvl();journey();setTimeout(()=>bmList(n),50)}}
 function bmList(n){const k=curK,ch=(chapsOf(k).find(c=>c.ch&&c.ch.n===n)||{}).ch,list=bmOf(k,n),S=tlStat(k,n);P.bm=P.bm||{};
   const row=(t,i)=>{const open=bmOpen(t),e=P.bm[t.id],ok=tlDone(e),c=tuLuanInfo(t.raw).cau,part=e&&!ok&&e.c?`Đang làm · xong ${e.c}/${c} câu`:'';
@@ -726,7 +726,7 @@ function bmShow(t,n){thT=null;curT=t;show('theory');$('#theory').classList.add('
   renderTuLuan(body,t,{studentName:GV()?'An':ACC?.name,teacher:GV(),figImg:gmImg,start:done?0:(e&&e.c)||0,firstTime:!done,
     sfx:{tap:()=>sfx.tap(),ok:()=>sfx.ok(),no:()=>sfx.no()},
     onProgress:(c,tot)=>keep(c,c>=tot),
-    onFinish:st=>{if(GV())return;const o=P.bm[t.id]||{};if(!tlDone(o))ltEv('tl');P.bm[t.id]={...o,f:st.first,n:st.n,c:tuLuanInfo(t.raw).cau,x:true};if(st.xp>0)addXP(st.xp);save();syncMine()},
+    onFinish:st=>{if(GV())return;const o=P.bm[t.id]||{},c=tuLuanInfo(t.raw).cau,g=tlDone(o)?0:(ltEv('tl'),addCV(20*c));P.bm[t.id]={...o,f:st.first,n:st.n,c,x:true};if(st.xp>0)addXP(st.xp);save();syncMine();return g}, // lần đầu làm trọn: 20 quả mỗi câu (16/12/2026)
     // Mức Xếp dòng: ⭐ chỉ cộng lần đầu xếp trọn bài; s = số câu xếp đúng ngay lần đầu (giữ kết quả tốt nhất)
     onXep:st=>{if(GV()||!st.n)return;const o=P.bm[t.id]||{};if(o.s==null&&st.xp>0)addXP(st.xp);P.bm[t.id]={...o,s:Math.max(Number(o.s)||0,st.ok)};save();syncMine()},
     onClose:back})}
@@ -995,7 +995,7 @@ function tlDe(t,lab){
   return tlY(t,lab);
 }
 /* Đề tự luận xé lẻ từng ý (thầy chốt 05/12/2026 cho Chuyên Toán, 06/12/2026 cho mọi đề): mục lục ý (onTuLuanML) → chat riêng từng ý (onTuLuanY), ở public/on-tu-luan.js.
-   Tiến độ P.otl[id].y = {"câu.ý": {xp, max}}; ⭐ của ý thành XP ngay lần đầu xong ý; xong mọi ý lần đầu: đề hoàn thành + Quả Cherry vàng (cvTL). */
+   Tiến độ P.otl[id].y = {"câu.ý": {xp, max}}; ⭐ của ý thành XP ngay lần đầu xong ý; xong mọi ý lần đầu: đề hoàn thành + Quả Cherry vàng (cvTL). Từ 16/12/2026 mỗi ý xong lần đầu còn được cvTLY(⭐) quả ngay. */
 function tlY(t,lab,y){
   const body=$('#tlBody'),qs=tlQs(t),k=key(t,0),gv=GV();tlT=t;if(lab)tlLab=lab;show('tlde');
   body._tlChat?.dispose();body._tlChat=null;body.scrollTop=0;P.otl=P.otl||{};
@@ -1011,10 +1011,10 @@ function tlY(t,lab,y){
     sfx:{tap:()=>sfx.tap(),ok:()=>sfx.ok(),no:()=>sfx.no()},
     onY:r=>{const d=dn(),again=gv||!!d[r.key]||!!(P.otl[t.id]||{}).cu,i=ys.findIndex(v=>v.key===r.key),nx=a=>[...ys.slice(i+1),...ys.slice(0,i)].find(v=>a||!d[v.key]);
       if(again)return {again:!gv,next:nx(gv)};
-      const e=P.otl[t.id]=P.otl[t.id]||{};e.y={...d,[r.key]:{xp:r.xp,max:r.max}};if(r.xp>0)addXP(r.xp);
+      const e=P.otl[t.id]=P.otl[t.id]||{};e.y={...d,[r.key]:{xp:r.xp,max:r.max}};if(r.xp>0)addXP(r.xp);const gy=addCV(cvTLY(r.xp));
       let all=null;if(ys.every(v=>e.y[v.key])&&!(P.pt&&P.pt[k])){const xp=ys.reduce((s,v)=>s+e.y[v.key].xp,0),max=ys.reduce((s,v)=>s+e.y[v.key].max,0),pc=max?Math.round(xp/max*100):100;
         P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;const g=cvTL(pc);addCV(g);ltEv('de');e.pc=pc;all={xp,max,gold:g}}
-      save();syncMine();return {all,next:nx(false)}},
+      save();syncMine();return {all,gold:gy,next:nx(false)}},
     onClose:()=>{body._tlChat?.dispose();tlY(t,lab)}});
 }
 function tlDeGiay(t,lab){
@@ -1439,9 +1439,9 @@ function questCard(){const q=qNow(),QL=qList(),all=q.ids.every(id=>q.c[id]);
    ${q.ids.map(id=>{const Q=QL.find(x=>x.id===id),p=q.p[id]||0,done=p>=Q.t;return `<div class="qrow2${q.c[id]?' got':''}"><div class="qtx"><span>${Q.n}</span><i class="qbar"><i style="width:${p/Q.t*100}%"></i></i></div>${q.c[id]?'<span class="qok">✓</span>':done?`<button class="btn sm" data-claim="${id}">Nhận</button>`:`<small>${p}/${Q.t}</small>`}</div>`}).join('')}
    <button class="qchest${all&&!q.chest?' ready':''}" id="qChest" ${all&&!q.chest?'':'disabled'}>${chestSVG(q.chest,46)}<span>${q.chest?'Đã mở rương hôm nay. Mai quay lại nhé!':all?'Mở rương thưởng!':'Nhận đủ 3 nhiệm vụ để mở rương'}</span></button></div>`}
 function bindQuest(){$$('#jdock [data-claim]').forEach(b=>b.onclick=()=>{const q=dq(),id=b.dataset.claim;if(q.c[id])return;q.c[id]=1;addXP(30);sfx.ok();floatText('✓',b);save();syncMine();setTimeout(area,500)});
-  $('#qChest')&&($('#qChest').onclick=()=>{const q=qNow();if(q.chest||!q.ids.every(id=>q.c[id]))return;q.chest=true;P.stats.chests=(P.stats.chests||0)+1;addXP(80);const cv=addCV(CV.nv,1); // thầy chốt 01/12/2026: rương không tặng đồ ngẫu nhiên nữa
+  $('#qChest')&&($('#qChest').onclick=()=>{const q=qNow();if(q.chest||!q.ids.every(id=>q.c[id]))return;q.chest=true;P.stats.chests=(P.stats.chests||0)+1;addXP(80); // rương nhiệm vụ ngày không còn quả (CV.nv = 0, 05/12/2026); thầy chốt 01/12/2026: rương không tặng đồ ngẫu nhiên nữa
     save();syncMine();checkAch();sfx.win();confetti(140,.35);
-    overlay(`${chestSVG(true,110)}<h2>Rương nhiệm vụ!</h2><p>${cv?`Em nhận được <b>+${cv}</b> ${cvIco(20)}`:'Em đã xong nhiệm vụ hôm nay!'}</p><button class="btn" id="cC">Tuyệt!</button>`);
+    overlay(`${chestSVG(true,110)}<h2>Rương nhiệm vụ!</h2><p>Em đã xong nhiệm vụ hôm nay!</p><button class="btn" id="cC">Tuyệt!</button>`);
     $('#cC').onclick=()=>{closeOvl();$('#nvu.on')?nhiemVu():area()}})}
 
 /* ---------- thử thách cả lớp (theo tuần) ---------- */
