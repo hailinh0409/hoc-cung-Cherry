@@ -519,7 +519,7 @@ function hwReward(){if(!P||!ACC||ACC.teacher||!P.cvt)return;P.hwg=P.hwg||{};let 
     if(ok)got+=CV.giao+(Array.from({length:s.need},(_,l)=>P.best[a.topicId+'|'+l]>=3).every(Boolean)?CV.giao3:0)}
   if(got){addCV(got);save();syncMine()}}
 const myPt=k=>(P.pt&&P.pt[k])||(P.best[k]>0?'1970':null);
-const asgFor=t=>ASG.filter(a=>a.topicId===t.id&&a.khoi===t.khoi).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'))[0];
+const asgFor=t=>ASG.filter(a=>a.topicId===t.id).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'))[0];
 function counts(){return {nb:nbList().length,saved:Object.keys(P.saved||{}).length}}
 // Khu vực khối = bản đồ kho báu (các mục khác thu gọn thành biểu tượng nhỏ ở góc bản đồ)
 function area(){if(gradeLocked(curK))curK=ACC.khoi;if(curK===CHUYEN_TOAN)return onTap();journey()}
