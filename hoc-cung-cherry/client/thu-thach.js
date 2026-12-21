@@ -34,6 +34,12 @@ const ttTuan=()=>weekId();
 const ttMocCua=k=>{const t=parseInt(curK||ACC&&ACC.khoi,10);return t>=6&&t<=9?ttMocKhoi(k):0}; // thứ Hai đầu tuần, như bảng Tiến bộ tuần
 function ttData(){if(!P.tt||typeof P.tt!=='object')P.tt={};const t=P.tt,w=ttTuan();
   if(t.w!==w){t.w=w;for(const g in TT_TRO)t[g]=0}t.b=t.b||{};t.dm=t.dm||{};t.dk=t.dk||{};return t}
+// Gộp P.tt của máy chủ (máy khác đã chơi) vào máy này (21/12/2026: trước đó P.tt không được gửi lên, đổi máy là mất kỷ lục).
+// Kỷ lục mọi lúc, điểm tuần cùng tuần, điểm Đố IQ cao nhất: lấy số lớn hơn; tuần mới hơn thì lấy cả tuần đó; ngày đã nhận quả: gộp.
+function ttGop(d){if(!d||typeof d!=='object')return;const t=ttData(),mx=(a,b)=>{for(const g in b)if((+b[g]||0)>(+a[g]||0))a[g]=b[g]};
+  mx(t.b,d.b||{});t.dm={...(d.dm||{}),...t.dm};t.dk={...(d.dk||{}),...t.dk};if((+d.iqm||0)>(+t.iqm||0))t.iqm=d.iqm;
+  if(d.w===t.w)for(const g in TT_TRO){const o={};o[g]=d[g];mx(t,o)}
+  for(const f of['iqd','iqr'])if(Array.isArray(d[f])&&d[f].length>(Array.isArray(t[f])?t[f].length:0))t[f]=d[f]}
 
 /* ---------- học tới đâu, câu tới đó (thầy 10/12): mỗi mẫu câu gắn chương (theo SGK) ----------
    Mốc lấy như Thi đấu: mocOf(khối) = "đã học hết chương N" thầy đặt; 0 = chưa đặt thì không giới hạn.
