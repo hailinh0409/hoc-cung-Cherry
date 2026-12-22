@@ -20,6 +20,7 @@ Rút đề trận đơn, trong từng mức câu của bậc, theo thứ tự:
 3. **Câu có tham số đã đúng và đã nghỉ đủ 20 lượt trận**: đổi số, tính điểm.
 4. Thiếu câu: câu có tham số đã đúng nhưng chưa nghỉ đủ (gặp lâu nhất trước), đổi số, **vẫn tính điểm** (số khác nên không nhớ được đáp án; kho mỏng không phải lỗi của em). Còn thiếu nữa mới tới **câu cố định đã đúng: chỉ được XP** (nhãn "Ôn, chỉ tính XP").
 
+- **Hết câu khó mới (chốt 22/12/2026):** ở mức 2 trở lên, hết câu dùng ngay thì lấy lại câu có tham số **cùng mức** đã gặp (đổi số, tính điểm, lâu chưa gặp ra trước) rồi mới mượn mức khác. Máy chủ không còn chặn trận vì "Đề quá dễ so với bậc của em": đề do chính máy chủ rút, em luôn vào được trận.
 - **Lượt trận** đếm mọi trận em đánh (kể cả trận không tính điểm), bộ đếm riêng của máy chủ, để không em nào kẹt.
 - Giữ như đang chạy (#116): trận có câu cố định lặp thì chỉ tính điểm trên câu còn lại và cộng/trừ theo tỉ lệ câu được tính; trận toàn câu lặp thì không tính, không vào số trận; Quả Cherry vàng chỉ tính trên câu được tính điểm. Bài kiểm tra thăng hạng cần ít nhất 8/12 câu được tính.
 - Câu sai trong Thi đấu **không vào mục Câu sai** (gỡ phần đưa vào của #120).

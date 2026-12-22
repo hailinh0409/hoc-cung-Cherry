@@ -96,10 +96,13 @@ const tron = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floo
 const dem = (ps, i) => ps.filter(x => x.li === i).length;
 
 // hang(x): nhỏ ra trước. Nhóm: 0 chưa ai gặp; câu đã gặp: có tham số (đổi số được) xếp trước câu cố định; gặp càng lâu càng trước.
+// Trận đơn (có lai), mức từ 2 trở lên: hết câu dùng ngay thì lấy lại câu có tham số cùng mức đã gặp (đổi số, lâu chưa gặp ra trước)
+// rồi mới mượn mức khác, để đề bậc cao không bị kéo xuống câu dễ (thầy chốt 22/12/2026).
+// du (nếu có): đếm số câu đã lấy cho từng mức của want, kể cả câu mượn mức khác.
 // moi: hạng dưới bao nhiêu thì là câu dùng ngay (lượt đầu, chỉ mượn mức liền kề); lượt sau (thiếu câu) lấy mọi câu.
 // lai (trận đơn): câu hạng âm là câu "Làm lại", lấy tối đa lai.n câu; câu thay cho cùng một câu cố định chỉ lấy 1;
 // quá số đó thì câu thay (chưa gặp) coi như câu chưa gặp thường, câu đang sai có tham số để trận sau.
-function chon(pools, want, used, hang, lai = null, nguong = 2e6) {
+function chon(pools, want, used, hang, lai = null, nguong = 2e6, du = null) {
   const picks = [];
   const take = (li, n, ok, dauLuot) => {
     const c = tron(pools[li].filter(x => !used.has(x.q.key) && ok(x))).sort((a, b) => hang(a) - hang(b));
@@ -114,10 +117,11 @@ function chon(pools, want, used, hang, lai = null, nguong = 2e6) {
     }
     return n;
   };
-  const moi = x => hang(x) < nguong, bat = () => true, gan = [0, -1, 1, -2, 2, -3, 3], top = want.reduce((m, n, i) => (n ? i : m), 0);
+  const moi = x => hang(x) < nguong, doiSo = x => hang(x) < 2e6, bat = () => true, gan = [0, -1, 1, -2, 2, -3, 3], top = want.reduce((m, n, i) => (n ? i : m), 0);
   want.forEach((n, i) => {
     let left = n;
-    for (const [ok, ds, dau] of [[moi, [0, -1, 1], true], [bat, gan, false]]) for (const d of ds) { if (left <= 0) break; const j = i + d; if (j >= 0 && j <= top) left = take(j, left, ok, dau); }
+    for (const [ok, ds, dau] of [...(lai && i ? [[moi, [0], true], [doiSo, [0], false]] : []), [moi, [0, -1, 1], true], [bat, gan, false]]) for (const d of ds) { if (left <= 0) break; const j = i + d; if (j >= 0 && j <= top) left = take(j, left, ok, dau); }
+    if (du) du[i] = n - left;
   });
   return picks;
 }
@@ -183,7 +187,8 @@ function rut(R, want, seen, hang, lai = null, nguong = 2e6) {
     const wr = want.map(n => Math.floor(n / 2));
     let more = Math.round(tot / 2) - wr.reduce((a, b) => a + b, 0);
     want.forEach((n, i) => { if (more > 0 && n % 2) { wr[i]++; more--; } });
-    const pr = chon(R.rec, wr, used, hang, lai, nguong), po = chon(R.old, want.map((n, i) => Math.max(0, n - dem(pr, i))), used, hang, lai, nguong).slice(0, tot - pr.length);
+    // phần chương cũ lấy đúng số câu còn thiếu của từng mức (câu mượn mức khác vẫn tính cho mức nó thay)
+    const du = [0, 0, 0, 0], pr = chon(R.rec, wr, used, hang, lai, nguong, du), po = chon(R.old, want.map((n, i) => n - du[i]), used, hang, lai, nguong);
     got = [...pr, ...po];
   }
   const bu = w => { const need = tot - got.length; if (need > 0) got.push(...chon(R.all, w, used, hang, lai, nguong).slice(0, need)); };

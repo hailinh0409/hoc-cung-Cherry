@@ -84,3 +84,27 @@ test('máy chủ giữ bộ đếm lượt trận (máy em không sửa được
   const moi = sanitize(o, {}, acc, Date.parse('2027-01-10T03:00:00Z'));
   assert.equal(moi.rseen, undefined); assert.equal(moi.tl, 7);
 });
+
+// Thầy chốt 22/12/2026: em bậc cao hết câu khó mới thì gặp lại câu khó đổi số, không bị kéo xuống câu dễ rồi bị chặn "Đề quá dễ".
+test('rút đề bậc cao: hết câu khó mới thì lấy lại câu có tham số cùng mức trước khi hạ mức, đủ điểm đề', () => {
+  const kho = (tid, n) => n.map((k, li) => Array.from({ length: k }, (_, i) => cau(tid, `${tid}${li}_${i}`, i % 4 !== 0, li)));
+  const rec = kho('R', [12, 12, 8, 6]), old = kho('O', [12, 12, 8, 6]), all = rec.map((a, i) => [...a, ...old[i]]);
+  const R = { m: 2, all, rec, old }, muc = new Map(all.flat().map(x => [x.q.key, x.li])), diem = [10, 15, 20, 30];
+  // đã gặp hết câu mức 3, 4; câu mức 1, 2 còn mới
+  const rs = Object.fromEntries([...all[2], ...all[3]].map(x => [x.q.key, '0|h|1']));
+  for (let n = 0; n < 20; n++) {
+    const ds = rutDon(R, [0, 0, 6, 4], rs, 1);
+    assert.deepEqual(ds.map(x => muc.get(x.key)), [2, 2, 2, 2, 2, 2, 3, 3, 3, 3]);
+    assert.ok(ds.every(x => !/_[048]$/.test(x.key)), 'chỉ câu có tham số');
+  }
+  // đánh liên tiếp nhiều trận: đề luôn đủ 10 câu, không trùng, không dưới 80% điểm chuẩn của bậc
+  for (const w of [[0, 5, 5, 0], [0, 3, 5, 2], [0, 0, 6, 4]]) {
+    const chuan = w.reduce((s, k, i) => s + k * diem[i], 0), gap = {};
+    for (let l = 0; l < 40; l++) {
+      const ds = rutDon(R, w, gap, l);
+      assert.equal(new Set(ds.map(x => x.key)).size, 10);
+      assert.ok(ds.reduce((s, x) => s + diem[muc.get(x.key)], 0) >= 0.8 * chuan, `trận ${l + 1}`);
+      ds.forEach((x, i) => { gap[x.key] = `${l}|h|${(l + i) % 5 ? 1 : 0}`; });
+    }
+  }
+});
