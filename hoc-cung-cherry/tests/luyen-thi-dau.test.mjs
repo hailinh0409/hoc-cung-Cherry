@@ -96,3 +96,13 @@ test('trận thật: câu cố định đã luyện có nhãn ôn (chỉ XP), kh
   assert.equal(r.n, 1, 'chỉ câu tham số được tính điểm');
   assert.equal(r.cu[i], false); assert.equal(r.cu.filter(Boolean).length, st.qs.length - 1);
 });
+
+test('trận thật: em Thách Đấu, kho chỉ còn câu dễ thì vẫn vào được trận (thầy chốt 22/12/2026)', async () => {
+  const sq = moSqlite(), db = dbSqlite(sq);
+  await db.from('ltt_accounts').insert({ id: 'hs', role: 'student', name: 'An', secret_hash: 'x', khoi: '8' });
+  await db.from('ltt_topics').insert({ id: 'u1', slug: 'k8-thu', title: 'Thử', grade: '8', status: 'published', source: SRC });
+  const acc = { id: 'hs', role: 'student', name: 'An', khoi: '8' };
+  await db.from('ltt_players').upsert({ account_id: 'hs', data: { ...sanitize(null, {}, acc, T0), tier: 7, lp: 1200 } });
+  const st = await batDau(db, acc, { kind: 'rank' }, T0);
+  assert.equal(st.qs.length, 10);
+});

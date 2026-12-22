@@ -1,5 +1,5 @@
 // Thi đấu chấm trên máy chủ (thầy chọn "Mức 1", 04/12/2026). Dùng ở app/api/tran/start và app/api/tran/submit.
-// - Bắt đầu: máy học sinh gửi danh sách câu đã rút (bài + mã câu); máy chủ kiểm tra (đúng khối, đủ số câu, đủ độ khó),
+// - Bắt đầu: máy chủ rút đề (lib/rut-de.js), kiểm tra câu đúng khối, đủ số câu,
 //   sinh mầm số cho từng câu, ghi giờ bắt đầu. Máy học sinh dựng đề từ mầm đó (lib/params.js seeded).
 // - Nộp bài: máy học sinh chỉ gửi đáp án; máy chủ dựng lại đúng đề từ mầm, tự chấm, tự tính điểm thi đấu/bậc rồi ghi hồ sơ.
 // Học sinh không sửa được điểm, bậc, số trận qua /api/me/save (lib/validate.js giữ các trường này theo máy chủ).
@@ -15,7 +15,7 @@ import { khoKhoi, rutDon } from './rut-de.js';
 import { thamSoYeu } from './tham-so-yeu.js';
 import { ghiHoSo } from './ho-so.js';
 import {
-  RANK_BY_TIER, RANK_PICK, RANK_PTS, RANK_TYPES, PROMO_N, promoNghi, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
+  RANK_BY_TIER, RANK_PICK, RANK_TYPES, PROMO_N, promoNghi, PROMO_MOI, TOP, tierOfP, barFull, seasonName,
   promoMix, qGiay, chamCau, tinhTran, tinhPromo, tlOf, deTranh, docGap, viGap, SAI_GIU
 } from './rank.js';
 
@@ -163,9 +163,7 @@ async function taoTran(db, acc, body, now, kind, ds, ph, id) {
   // Bài kiểm tra thăng hạng chỉ chấm câu mới: quá ít câu mới thì kết quả thành may rủi, nên chưa cho thi
   if (kind === 'promo' && qs.filter(q => !q.cu).length < PROMO_MOI)
     throw loi(`Kho câu của khối chưa còn đủ ${PROMO_MOI} câu mới để em làm bài kiểm tra. Em chờ thầy thêm câu rồi thi nhé.`);
-  // Đề không được dễ hơn cơ cấu của bậc quá nhiều (máy được mượn câu mức liền kề khi kho mỏng)
-  const pts = a => a.reduce((s, q) => s + RANK_PTS[q.level], 0), muon = want.reduce((s, k, i) => s + k * RANK_PTS[i], 0);
-  if (pts(qs) < 0.8 * muon) throw loi('Đề quá dễ so với bậc của em.');
+  // Không chặn đề dễ hơn cơ cấu của bậc: đề do chính máy chủ rút, kho cạn thì em vẫn được vào trận (thầy chốt 22/12/2026)
   let tot = qs.reduce((s, q) => s + qGiay(q), 0);
   const t0 = ph ? Math.max(now, ph.batDau) : now;
   if (ph && ph.han) tot = Math.max(30, Math.min(tot, Math.floor((ph.han - t0) / 1000))); // phòng lớp: vào muộn thì ít giờ hơn, hạn chung
