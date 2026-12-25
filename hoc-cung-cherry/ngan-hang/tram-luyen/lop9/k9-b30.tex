@@ -1,0 +1,1057 @@
+% =====================================================================
+% Toán 9 · Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b30 · phan: hinh-hoc
+% =====================================================================
+\chude{Đa giác đều}
+
+\begin{tram}{Nhận dạng đa giác đều, hình phẳng đều}
+\muctieu{Nhận ra đa giác đều qua các cạnh, các góc và qua hình dạng của đồ vật.}
+\yccd{Nhận dạng đa giác đều và nhận biết hình phẳng có dạng đa giác đều trong thực tế.}
+\kinang{k9-b30:1}
+
+\mannho{Đều hay không}
+
+\begin{expl}
+\muc{1}
+Kéo mỗi hình vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-3.2,-0.7){A}
+\tkzDefPoint(-1.8,-0.7){B}
+\tkzDefPoint(-1.8,0.7){C}
+\tkzDefPoint(-3.2,0.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below] at (-2.5,-0.95) {Hình vuông};
+\tkzDefPoint(-0.98,0){E}
+\tkzDefPoint(0,-0.63){F}
+\tkzDefPoint(0.98,0){G}
+\tkzDefPoint(0,0.63){H}
+\tkzDrawPolygon(E,F,G,H)
+\node[below] at (0,-0.88) {Hình thoi};
+\tkzDefPoint(3.36,0){Pa}
+\tkzDefPoint(2.93,0.744782){Pb}
+\tkzDefPoint(2.07,0.744782){Pc}
+\tkzDefPoint(1.64,0){Pd}
+\tkzDefPoint(2.07,-0.744782){Pe}
+\tkzDefPoint(2.93,-0.744782){Pf}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf)
+\node[below] at (2.5,-0.994782) {Lục giác đều};
+\end{tikzpicture}
+\nhom{Đa giác đều}{Hình vuông}{Lục giác đều}
+\nhom{Không là đa giác đều}{Hình thoi \sai{Bốn cạnh bằng nhau nhưng hai góc nhọn và hai góc tù không bằng nhau.}}
+\loigiai{Hình vuông và lục giác đều có các cạnh bằng nhau và các góc bằng nhau. Hình thoi ở giữa có hai góc nhọn và hai góc tù.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Tam giác $M$ có một góc vuông. Tam giác $N$ có ba cạnh bằng nhau. Tam giác nào là đa giác đều?
+\begin{tikzpicture}
+\tkzDefPoint(-2.3,1.13){A}
+\tkzDefPoint(-2.3,-0.07){B}
+\tkzDefPoint(-0.7,-0.07){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=.2](A,B,C)
+\node[below] at (-1.5,-0.32) {Tam giác $M$};
+\tkzDefPoint(1.45,1.04){Pa}
+\tkzDefPoint(0.549334,-0.52){Pb}
+\tkzDefPoint(2.350666,-0.52){Pc}
+\tkzDrawPolygon(Pa,Pb,Pc)
+\node[below] at (1.45,-0.77) {Tam giác $N$};
+\end{tikzpicture}
+\choice{Tam giác $M$ \sai{Góc vuông khác hai góc nhọn.}}{\True Tam giác $N$}
+\loigiai{Tam giác đều có ba cạnh bằng nhau và ba góc bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(2, 3, 4)
+Hình chữ nhật $ABCD$ có $AB={{2*a}}\,\text{cm}$ và $BC={{a}}\,\text{cm}$. Tam giác $MNP$ có ba cạnh cùng dài ${{a}}\,\text{cm}$. Nối mỗi hình với kết luận đúng.
+\begin{tikzpicture}
+\tkzDefPoint(-2.625,-0.5375){A}
+\tkzDefPoint(-0.475,-0.5375){B}
+\tkzDefPoint(-0.475,0.5375){C}
+\tkzDefPoint(-2.625,0.5375){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\tkzDefPoint(1.15,0.62){M}
+\tkzDefPoint(0.613064,-0.31){N}
+\tkzDefPoint(1.686936,-0.31){P}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPoints(M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\end{tikzpicture}
+\pair{Hình chữ nhật $ABCD$}{Các góc bằng nhau, các cạnh không bằng nhau}
+\pair{Tam giác $MNP$}{Các cạnh bằng nhau, các góc bằng nhau}
+\loigiai{Hình chữ nhật có hai cạnh kề dài khác nhau. Tam giác có ba cạnh bằng nhau là tam giác đều.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(1, 2, 3)
+Kéo mỗi tam giác vào đúng nhóm theo độ dài ba cạnh đã cho.
+\begin{tikzpicture}
+\tkzDefPoint(-2.2,0.8){A}
+\tkzDefPoint(-2.89282,-0.4){B}
+\tkzDefPoint(-1.50718,-0.4){C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzDefPoint(-0.64,-0.5){D}
+\tkzDefPoint(0.64,-0.5){E}
+\tkzDefPoint(-0.64,0.46){F}
+\tkzDrawPolygon(D,E,F)
+\tkzDrawPoints(D,E,F)
+\tkzLabelPoints[below left](D)
+\tkzLabelPoints[right](E)
+\tkzLabelPoints[above left](F)
+\tkzDefPoint(2.15,0.54){M}
+\tkzDefPoint(1.37,-0.5){N}
+\tkzDefPoint(2.93,-0.5){P}
+\tkzDrawPolygon(M,N,P)
+\tkzDrawPoints(M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below left](N)
+\tkzLabelPoints[below right](P)
+\end{tikzpicture}
+\nhom{Đa giác đều}{$ABC$ có ba cạnh ${{5*a}}, {{5*a}}, {{5*a}}$}
+\nhom{Không là đa giác đều}{$DEF$ có ba cạnh ${{3*a}}, {{4*a}}, {{5*a}}$ \sai{Ba cạnh có độ dài khác nhau.}}{$MNP$ có ba cạnh ${{5*a}}, {{5*a}}, {{6*a}}$ \sai{Chỉ hai cạnh bằng nhau.}}
+\loigiai{Chỉ tam giác $ABC$ có cả ba cạnh bằng nhau.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ g = chon(60, 90)
+Hai tứ giác trong hình đều có bốn cạnh bằng nhau. Góc nhỏ nhất của một hình là $60^\circ$, của hình kia là $90^\circ$. Tứ giác có góc nhỏ nhất ${{g}}^\circ$ thuộc nhóm nào?
+\begin{tikzpicture}
+\tkzDefPoint(-2.35,0){A}
+\tkzDefPoint(-1.35,-0.57735){B}
+\tkzDefPoint(-0.35,0){C}
+\tkzDefPoint(-1.35,0.57735){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(0.575,-0.775){E}
+\tkzDefPoint(2.125,-0.775){F}
+\tkzDefPoint(2.125,0.775){G}
+\tkzDefPoint(0.575,0.775){H}
+\tkzDrawPolygon(E,F,G,H)
+\end{tikzpicture}
+\choice{\Neu{g == 90} Đa giác đều \sai{Tứ giác có một góc nhọn và các cạnh bằng nhau là hình thoi chưa vuông.}}{\Neu{g == 60} Không là đa giác đều \sai{Nếu góc nhỏ nhất là góc vuông thì cả bốn góc đều vuông.}}
+\loigiai{Tứ giác có góc nhỏ nhất $60^\circ$ là hình thoi có cả góc nhọn và góc tù. Tứ giác có góc nhỏ nhất $90^\circ$ có bốn góc vuông và bốn cạnh bằng nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2, 4, 5)
+Hình chữ nhật $ABCD$ có $AB={{a}}\,\text{cm}$ và $BC={{2*a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-0.575,-1.15){A}
+\tkzDefPoint(0.575,-1.15){B}
+\tkzDefPoint(0.575,1.15){C}
+\tkzDefPoint(-0.575,1.15){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\end{tikzpicture}
+\dong{$AB=CD$ vì chúng là hai cạnh đối.}
+\dongsai{$AB=BC$ vì chúng là hai cạnh của hình chữ nhật.}{Hai cạnh kề có thể khác độ dài.}
+\dong{Hình chữ nhật $ABCD$ không là đa giác đều.}
+\loigiai{Hai cạnh kề có độ dài ${{a}}\,\text{cm}$ và ${{2*a}}\,\text{cm}$, nên bốn cạnh không bằng nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai bát giác trong hình đều có tám góc bằng nhau. Hình nào là đa giác đều?
+\begin{tikzpicture}
+\tkzDefPoint(-1.5,1){A}
+\tkzDefPoint(-2.8,1){B}
+\tkzDefPoint(-3.15,0.65){C}
+\tkzDefPoint(-3.15,-0.65){D}
+\tkzDefPoint(-2.8,-1){E}
+\tkzDefPoint(-1.5,-1){F}
+\tkzDefPoint(-1.15,-0.65){G}
+\tkzDefPoint(-1.15,0.65){H}
+\tkzDrawPolygon(A,B,C,D,E,F,G,H)
+\node[below] at (-2.15,-1.25) {Hình $M$};
+\tkzDefPoint(0.590086,1.062461){Pa}
+\tkzDefPoint(-0.290086,1.062461){Pb}
+\tkzDefPoint(-0.912461,0.440086){Pc}
+\tkzDefPoint(-0.912461,-0.440086){Pd}
+\tkzDefPoint(-0.290086,-1.062461){Pe}
+\tkzDefPoint(0.590086,-1.062461){Pf}
+\tkzDefPoint(1.212461,-0.440086){Pg}
+\tkzDefPoint(1.212461,0.440086){Ph}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf,Pg,Ph)
+\node[below] at (0.15,-1.312461) {Hình $N$};
+\end{tikzpicture}
+\choice{\True Hình $N$}{Hình $M$ \sai{Các góc bằng nhau nhưng các cạnh xiên ngắn hơn các cạnh ngang và dọc.}}
+\loigiai{Hình $N$ có tám cạnh bằng nhau. Hình $M$ có cạnh dài và cạnh ngắn.}
+\end{ex}
+
+\mannho{Đủ điều kiện}
+
+\begin{ex}
+\muc{2}
+Hình thoi $ABCD$ có bốn cạnh bằng nhau. Điều kiện nào còn thiếu để kết luận $ABCD$ là đa giác đều?
+\begin{tikzpicture}
+\tkzDefPoint(-1.27,0){A}
+\tkzDefPoint(0,-0.73){B}
+\tkzDefPoint(1.27,0){C}
+\tkzDefPoint(0,0.73){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\choice{Hai góc đối bằng nhau \sai{Hai góc đối của hình thoi vốn bằng nhau, nhưng hai góc kề có thể khác nhau.}}{\True Bốn góc bằng nhau}
+\loigiai{Đa giác đều phải có các cạnh bằng nhau và các góc bằng nhau.}
+\end{ex}
+
+\begin{exld}
+\muc{2}
+Xếp các nhận xét về một hình thoi bất kì.
+\begin{tikzpicture}
+\tkzDefPoint(-2.2,0){A}
+\tkzDefPoint(-1.2,-0.58){B}
+\tkzDefPoint(-0.2,0){C}
+\tkzDefPoint(-1.2,0.58){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(0.525,-0.675){E}
+\tkzDefPoint(1.875,-0.675){F}
+\tkzDefPoint(1.875,0.675){G}
+\tkzDefPoint(0.525,0.675){H}
+\tkzDrawPolygon(E,F,G,H)
+\end{tikzpicture}
+\luon{Bốn cạnh bằng nhau}
+\cokhi{Là đa giác đều}
+\khong{Có đúng ba góc vuông}
+\loigiai{Hình thoi luôn có bốn cạnh bằng nhau và là đa giác đều khi có bốn góc vuông. Nếu đã có ba góc vuông thì góc còn lại cũng vuông.}
+\end{exld}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4, 6)
+Hình chữ nhật có một cạnh dài ${{a}}\,\text{cm}$. Để hình chữ nhật là đa giác đều, cạnh kề phải dài \dien{${{a}}\,\text{cm}$}.
+\thenhieu{${{2*a}}\,\text{cm}$}{${{a+1}}\,\text{cm}$}
+\loigiai{Hình chữ nhật đã có bốn góc bằng nhau. Độ dài cạnh kề phải bằng ${{a}}\,\text{cm}$ để cả bốn cạnh bằng nhau.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Hình $M$ là hình thoi cạnh ${{a}}\,\text{cm}$. Hình $N$ là hình chữ nhật. Nối mỗi hình với điều kiện còn cần để chắc chắn là đa giác đều.
+\begin{tikzpicture}
+\tkzDefPoint(-2.3,0){A}
+\tkzDefPoint(-1.35,-0.58){B}
+\tkzDefPoint(-0.4,0){C}
+\tkzDefPoint(-1.35,0.58){D}
+\tkzDrawPolygon(A,B,C,D)
+\node[below] at (-1.35,-0.83) {Hình $M$};
+\tkzDefPoint(0.575,-0.525){E}
+\tkzDefPoint(2.125,-0.525){F}
+\tkzDefPoint(2.125,0.525){G}
+\tkzDefPoint(0.575,0.525){H}
+\tkzDrawPolygon(E,F,G,H)
+\node[below] at (1.35,-0.775) {Hình $N$};
+\end{tikzpicture}
+\pair{Hình $M$}{Các góc bằng nhau}
+\pair{Hình $N$}{Các cạnh bằng nhau}
+\loigiai{Hình thoi đã có các cạnh bằng nhau. Hình chữ nhật đã có các góc bằng nhau.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Tam giác $ABC$ có $AB=AC={{2*a}}\,\text{cm}$ và $BC={{a}}\,\text{cm}$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.056653){A}
+\tkzDefPoint(-0.42,-0.57){B}
+\tkzDefPoint(0.42,-0.57){C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\dong{$AB$ và $AC$ bằng nhau.}
+\dong{$BC$ ngắn hơn $AB$.}
+\dongsai{Chỉ cần $AB=AC$ là đủ để $ABC$ là đa giác đều.}{Hai cạnh bằng nhau chỉ đủ để kết luận tam giác cân.}
+\loigiai{Tam giác chỉ là đa giác đều khi cả ba cạnh bằng nhau.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(2, 3, 5)
+Kéo mỗi dữ kiện vào đúng nhóm theo khả năng kết luận tứ giác là đa giác đều.
+\begin{tikzpicture}
+\tkzDefPoint(-2.725,-0.625){A}
+\tkzDefPoint(-1.475,-0.625){B}
+\tkzDefPoint(-1.475,0.625){C}
+\tkzDefPoint(-2.725,0.625){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.95,0){E}
+\tkzDefPoint(0,-0.54){F}
+\tkzDefPoint(0.95,0){G}
+\tkzDefPoint(0,0.54){H}
+\tkzDrawPolygon(E,F,G,H)
+\tkzDefPoint(1.4,-0.445){M}
+\tkzDefPoint(2.9,-0.445){N}
+\tkzDefPoint(2.9,0.445){P}
+\tkzDefPoint(1.4,0.445){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\end{tikzpicture}
+\nhom{Đủ để kết luận}{Tứ giác có bốn cạnh ${{a}}\,\text{cm}$ và bốn góc vuông}
+\nhom{Chưa đủ để kết luận}{Tứ giác có bốn cạnh ${{a+1}}\,\text{cm}$ \sai{Một hình thoi có thể có góc nhọn và góc tù.}}{Tứ giác có bốn góc vuông \sai{Một hình chữ nhật có thể có hai cạnh kề khác độ dài.}}
+\loigiai{Một tứ giác có bốn cạnh bằng nhau và bốn góc vuông là hình vuông.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Một lục giác có sáu cạnh bằng nhau như hình. Vì sao lục giác này chưa đều?
+\begin{tikzpicture}
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(-0.5,0.5){B}
+\tkzDefPoint(-0.5,-0.207107){C}
+\tkzDefPoint(0,-0.707107){D}
+\tkzDefPoint(0.5,-0.207107){E}
+\tkzDefPoint(0.5,0.5){F}
+\tkzDrawPolygon(A,B,C,D,E,F)
+\end{tikzpicture}
+\choice{\True Có các góc khác nhau}{Có sáu cạnh nên không thể là đa giác đều \sai{Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng nhau.}}
+\loigiai{Góc ở đỉnh trên bằng $90^\circ$, còn hai góc kề nó bằng $135^\circ$.}
+\end{ex}
+
+\mannho{Trong đời sống}
+
+\begin{ex}
+\muc{2}
+Nhìn chính diện, miệng một ô tổ ong trong hình gần giống đa giác đều nào?
+\begin{tikzpicture}
+\tkzDefPoint(0.9,0){Pa}
+\tkzDefPoint(0.45,0.779423){Pb}
+\tkzDefPoint(-0.45,0.779423){Pc}
+\tkzDefPoint(-0.9,0){Pd}
+\tkzDefPoint(-0.45,-0.779423){Pe}
+\tkzDefPoint(0.45,-0.779423){Pf}
+\tkzFillPolygon[yellow!24](Pa,Pb,Pc,Pd,Pe,Pf)
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf)
+\tkzDefPoint(.9,1.558846){A}
+\tkzDefPoint(.45,2.338269){B}
+\tkzDefPoint(-.45,2.338269){C}
+\tkzDefPoint(-.9,1.558846){D}
+\tkzDrawSegments(Pb,A A,B B,C C,D D,Pc)
+\end{tikzpicture}
+\choice{Ngũ giác đều \sai{Ngũ giác đều chỉ có năm cạnh.}}{\True Lục giác đều}{Bát giác đều \sai{Bát giác đều có tám cạnh.}}
+\loigiai{Miệng một ô tổ ong có dạng gần như một lục giác đều, với sáu cạnh và sáu góc gần bằng nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Hai mẫu gạch có cạnh bằng ${{a}}\,\text{dm}$. Nối mỗi mẫu với tên hình theo đường viền.
+\begin{tikzpicture}
+\tkzDefPoint(-1.45,1.04){Pa}
+\tkzDefPoint(-2.350666,-0.52){Pb}
+\tkzDefPoint(-0.549334,-0.52){Pc}
+\tkzFillPolygon[teal!16](Pa,Pb,Pc)
+\tkzDrawPolygon(Pa,Pb,Pc)
+\node[below] at (-1.45,-0.77) {Mẫu $M$};
+\tkzDefPoint(0.35,-0.9){E}
+\tkzDefPoint(2.15,-0.9){F}
+\tkzDefPoint(2.15,0.9){G}
+\tkzDefPoint(0.35,0.9){H}
+\tkzFillPolygon[orange!14](E,F,G,H)
+\tkzDrawPolygon(E,F,G,H)
+\node[below] at (1.25,-1.15) {Mẫu $N$};
+\end{tikzpicture}
+\pair{Mẫu $M$}{Tam giác đều}
+\pair{Mẫu $N$}{Hình vuông}
+\loigiai{Mẫu $M$ có ba cạnh bằng nhau. Mẫu $N$ có bốn cạnh bằng nhau và bốn góc vuông.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Mặt chiếc đai ốc có một lỗ tròn. Phần nào trên mặt đó có dạng đa giác đều?
+\begin{tikzpicture}
+\tkzDefPoint(1.15,0){Pa}
+\tkzDefPoint(0.575,0.995929){Pb}
+\tkzDefPoint(-0.575,0.995929){Pc}
+\tkzDefPoint(-1.15,0){Pd}
+\tkzDefPoint(-0.575,-0.995929){Pe}
+\tkzDefPoint(0.575,-0.995929){Pf}
+\tkzFillPolygon[gray!22](Pa,Pb,Pc,Pd,Pe,Pf)
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf)
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(.49,0){T}
+\fill[white] (O) circle[radius=.49];
+\tkzDrawCircle(O,T)
+\end{tikzpicture}
+\choice{\True Đường viền ngoài}{Đường viền của lỗ \sai{Đường tròn không gồm các đoạn thẳng.}}
+\loigiai{Đường viền ngoài có dạng lục giác đều. Đường viền của lỗ là đường tròn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Một tấm biển trang trí hình chữ nhật rộng ${{a}}\,\text{dm}$ và dài ${{2*a}}\,\text{dm}$. Điền lý do đường viền của biển không là đa giác đều. \dien{Hai cạnh kề khác độ dài}
+\begin{tikzpicture}
+\tkzDefPoint(-1.325,-0.6625){A}
+\tkzDefPoint(1.325,-0.6625){B}
+\tkzDefPoint(1.325,0.6625){C}
+\tkzDefPoint(-1.325,0.6625){D}
+\tkzFillPolygon[blue!10](A,B,C,D)
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\thenhieu{Bốn góc khác nhau}{Có một cặp cạnh đối khác độ dài}
+\loigiai{Chiều dài và chiều rộng khác nhau nên bốn cạnh của đường viền không bằng nhau.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Bộ tranh ghép có ba miếng $M$, $N$, $P$. Hai miếng $N$, $P$ có các cạnh cùng dài ${{a}}\,\text{cm}$. Kéo mỗi miếng vào đúng nhóm theo đường viền.
+\begin{tikzpicture}
+\tkzDefPoint(-2.5,0){O}
+\tkzDefPoint(-1.8,0){S}
+\tkzDrawCircle[fill=yellow!22](O,S)
+\node[below] at (-2.5,-.98) {Miếng $M$};
+\tkzDefPoint(0,0.9){Pa}
+\tkzDefPoint(-0.855951,0.278115){Pb}
+\tkzDefPoint(-0.529007,-0.728115){Pc}
+\tkzDefPoint(0.529007,-0.728115){Pd}
+\tkzDefPoint(0.855951,0.278115){Pe}
+\tkzFillPolygon[teal!15](Pa,Pb,Pc,Pd,Pe)
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe)
+\node[below] at (0,-0.978115) {Miếng $N$};
+\tkzDefPoint(1.59,0){E}
+\tkzDefPoint(2.5,-0.525389){F}
+\tkzDefPoint(3.41,0){G}
+\tkzDefPoint(2.5,0.525389){H}
+\tkzFillPolygon[orange!15](E,F,G,H)
+\tkzDrawPolygon(E,F,G,H)
+\node[below] at (2.5,-0.775389) {Miếng $P$};
+\end{tikzpicture}
+\nhom{Có dạng đa giác đều}{Miếng $N$}
+\nhom{Không có dạng đa giác đều}{Miếng $M$ \sai{Đường viền tròn không có cạnh thẳng.}}{Miếng $P$ \sai{Miếng hình thoi này có cả góc nhọn và góc tù.}}
+\loigiai{Miếng $N$ có dạng ngũ giác đều. Miếng $M$ có đường viền tròn, còn miếng $P$ có các góc khác nhau.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(1, 2, 3)
+Một khung trang trí hình thoi có cạnh ${{a}}\,\text{dm}$ và có một góc $60^\circ$. Chạm vào nhận xét sai về đường viền của khung.
+\begin{tikzpicture}
+\tkzDefPoint(-1.35,0){A}
+\tkzDefPoint(0,-0.779423){B}
+\tkzDefPoint(1.35,0){C}
+\tkzDefPoint(0,0.779423){D}
+\tkzFillPolygon[teal!10](A,B,C,D)
+\tkzDrawPolygon(A,B,C,D)
+\end{tikzpicture}
+\dong{Đường viền gồm bốn đoạn thẳng bằng nhau.}
+\dongsai{Vì bốn cạnh bằng nhau nên đường viền là hình vuông.}{Hình vuông cần có bốn góc vuông.}
+\dong{Đường viền có cả góc nhọn và góc tù.}
+\loigiai{Đường viền có góc $60^\circ$ nên không phải hình vuông.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 4)
+%@ k = chon(1, 2)
+Hai tấm kính $M$, $N$ có đường viền là các đa giác đều như hình. Cạnh của $M$ dài ${{a}}\,\text{dm}$, cạnh của $N$ dài ${{2*a}}\,\text{dm}$. Tấm có cạnh dài ${{k*a}}\,\text{dm}$ có bao nhiêu cạnh?
+\begin{tikzpicture}
+\tkzDefPoint(-0.9,0){Pa}
+\tkzDefPoint(-1.225,0.562917){Pb}
+\tkzDefPoint(-1.875,0.562917){Pc}
+\tkzDefPoint(-2.2,0){Pd}
+\tkzDefPoint(-1.875,-0.562917){Pe}
+\tkzDefPoint(-1.225,-0.562917){Pf}
+\tkzFillPolygon[cyan!13](Pa,Pb,Pc,Pd,Pe,Pf)
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf)
+\node[below] at (-1.55,-0.812917) {Tấm $M$};
+\tkzDefPoint(1.85,1.569238){Qa}
+\tkzDefPoint(0.55,1.569238){Qb}
+\tkzDefPoint(-0.369238,0.65){Qc}
+\tkzDefPoint(-0.369238,-0.65){Qd}
+\tkzDefPoint(0.55,-1.569238){Qe}
+\tkzDefPoint(1.85,-1.569238){Qf}
+\tkzDefPoint(2.769238,-0.65){Qg}
+\tkzDefPoint(2.769238,0.65){Qh}
+\tkzFillPolygon[cyan!13](Qa,Qb,Qc,Qd,Qe,Qf,Qg,Qh)
+\tkzDrawPolygon(Qa,Qb,Qc,Qd,Qe,Qf,Qg,Qh)
+\node[below] at (1.2,-1.819238) {Tấm $N$};
+\end{tikzpicture}
+\shortans{{{4+2*k}}}
+\saithuong{{{10-2*k}}}{Em đã đếm cạnh của tấm kính còn lại. Hãy chọn tấm theo độ dài cạnh trước.}
+\loigiai{Tấm $M$ có dạng lục giác đều với sáu cạnh. Tấm $N$ có dạng bát giác đều với tám cạnh.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm phép quay giữ nguyên đa giác đều}
+\muctieu{Tìm góc quay giữ nguyên đa giác đều và xác định vị trí đỉnh sau khi quay.}
+\yccd{Mô tả phép quay giữ nguyên đa giác đều theo tâm, góc quay và chiều quay.}
+\kinang{k9-b30:2}
+
+\mannho{Góc quay $360^\circ/n$}
+
+\begin{exfb}
+\muc{1}
+Góc quay dương nhỏ nhất quanh tâm $O$ giữ nguyên ngũ giác đều trong hình bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){Pa}
+\tkzDefPoint(-1.093715,0.35537){Pb}
+\tkzDefPoint(-0.675953,-0.93037){Pc}
+\tkzDefPoint(0.675953,-0.93037){Pd}
+\tkzDefPoint(1.093715,0.35537){Pe}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{72}
+\saithuong{108}{Đó là góc trong tại một đỉnh. Hãy chia một vòng quay thành năm phần bằng nhau.}
+\saithuong{144}{Em đã quay qua hai vị trí đỉnh. Góc nhỏ nhất chỉ đưa mỗi đỉnh tới đỉnh kề.}
+\loigiai{Một vòng quay chia thành năm phần bằng nhau. Góc quay nhỏ nhất là $360^\circ:5=72^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Khi quay quanh tâm $O$ đúng $40^\circ$ theo chiều kim đồng hồ, mỗi đỉnh của đa giác đều trong hình đến đỉnh kề. Chọn phép tính tìm số cạnh.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){Pa}
+\tkzDefPoint(-0.739206,0.880951){Pb}
+\tkzDefPoint(-1.132529,0.199695){Pc}
+\tkzDefPoint(-0.995929,-0.575){Pd}
+\tkzDefPoint(-0.393323,-1.080647){Pe}
+\tkzDefPoint(0.393323,-1.080647){Pf}
+\tkzDefPoint(0.995929,-0.575){Pg}
+\tkzDefPoint(1.132529,0.199695){Ph}
+\tkzDefPoint(0.739206,0.880951){Pi}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf,Pg,Ph,Pi)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{$180:40$ \sai{Một vòng quay là $360^\circ$.}}{\True $360:40$}
+\loigiai{Mỗi bước từ một đỉnh đến đỉnh kề ứng với $40^\circ$. Chia $360$ cho $40$ để tìm số bước trong một vòng, cũng là số cạnh.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(3, 6)
+Xét đa giác đều ${{n}}$ cạnh trong hình. Góc quay dương nhỏ nhất quanh tâm của đa giác để giữ nguyên đa giác bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.35,0.95){Pa}
+\tkzDefPoint(-2.172724,-0.475){Pb}
+\tkzDefPoint(-0.527276,-0.475){Pc}
+\tkzDrawPolygon(Pa,Pb,Pc)
+\tkzDefPoint(-1.35,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\tkzDefPoint(1.35,0.95){Qa}
+\tkzDefPoint(0.527276,0.475){Qb}
+\tkzDefPoint(0.527276,-0.475){Qc}
+\tkzDefPoint(1.35,-0.95){Qd}
+\tkzDefPoint(2.172724,-0.475){Qe}
+\tkzDefPoint(2.172724,0.475){Qf}
+\tkzDrawPolygon(Qa,Qb,Qc,Qd,Qe,Qf)
+\tkzDefPoint(1.35,0){I}
+\tkzDrawPoints(I)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{360/n}}}
+\saithuong{{{180/n}}}{Một vòng quay bằng $360^\circ$. Em đã dùng số đo góc bẹt.}
+\saithuong{{{720/n}}}{Em đã tính góc đi qua hai vị trí đỉnh liên tiếp.}
+\loigiai{Chia $360^\circ$ cho ${{n}}$ cạnh, được ${{360/n}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(4, 8)
+Xét đa giác đều ${{n}}$ cạnh trong hình. Điền góc quay dương nhỏ nhất giữ nguyên hình khi quay quanh tâm. \dien{${{360/n}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(-1.35,0.95){Pa}
+\tkzDefPoint(-2.3,0){Pb}
+\tkzDefPoint(-1.35,-0.95){Pc}
+\tkzDefPoint(-0.4,0){Pd}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd)
+\tkzDefPoint(-1.35,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\tkzDefPoint(1.35,0.95){Qa}
+\tkzDefPoint(0.678249,0.671751){Qb}
+\tkzDefPoint(0.4,0){Qc}
+\tkzDefPoint(0.678249,-0.671751){Qd}
+\tkzDefPoint(1.35,-0.95){Qe}
+\tkzDefPoint(2.021751,-0.671751){Qf}
+\tkzDefPoint(2.3,0){Qg}
+\tkzDefPoint(2.021751,0.671751){Qh}
+\tkzDrawPolygon(Qa,Qb,Qc,Qd,Qe,Qf,Qg,Qh)
+\tkzDefPoint(1.35,0){I}
+\tkzDrawPoints(I)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\thenhieu{${{720/n}}^\circ$}{${{180/n}}^\circ$}
+\loigiai{Góc quay từ một đỉnh đến đỉnh kề bằng $360^\circ:{{n}}={{360/n}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(10, 12)
+Xét đa giác đều ${{n}}$ cạnh trong hình. Góc quay nhỏ nhất quanh tâm đưa mỗi đỉnh đến đỉnh kề theo chiều kim đồng hồ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.35,0.95){Pa}
+\tkzDefPoint(-1.908396,0.768566){Pb}
+\tkzDefPoint(-2.253504,0.293566){Pc}
+\tkzDefPoint(-2.253504,-0.293566){Pd}
+\tkzDefPoint(-1.908396,-0.768566){Pe}
+\tkzDefPoint(-1.35,-0.95){Pf}
+\tkzDefPoint(-0.791604,-0.768566){Pg}
+\tkzDefPoint(-0.446496,-0.293566){Ph}
+\tkzDefPoint(-0.446496,0.293566){Pi}
+\tkzDefPoint(-0.791604,0.768566){Pj}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf,Pg,Ph,Pi,Pj)
+\tkzDefPoint(-1.35,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\tkzDefPoint(1.35,0.95){Qa}
+\tkzDefPoint(0.875,0.822724){Qb}
+\tkzDefPoint(0.527276,0.475){Qc}
+\tkzDefPoint(0.4,0){Qd}
+\tkzDefPoint(0.527276,-0.475){Qe}
+\tkzDefPoint(0.875,-0.822724){Qf}
+\tkzDefPoint(1.35,-0.95){Qg}
+\tkzDefPoint(1.825,-0.822724){Qh}
+\tkzDefPoint(2.172724,-0.475){Qi}
+\tkzDefPoint(2.3,0){Qj}
+\tkzDefPoint(2.172724,0.475){Qk}
+\tkzDefPoint(1.825,0.822724){Ql}
+\tkzDrawPolygon(Qa,Qb,Qc,Qd,Qe,Qf,Qg,Qh,Qi,Qj,Qk,Ql)
+\tkzDefPoint(1.35,0){I}
+\tkzDrawPoints(I)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\shortans{{{360/n}}}
+\saithuong{{{180-360/n}}}{Em đang tính góc ở đỉnh của đa giác. Cần tìm góc ở tâm giữa hai đỉnh kề.}
+\saithuong{{{720/n}}}{Em đã cho mỗi đỉnh đi qua đỉnh kề đến đỉnh tiếp theo.}
+\loigiai{Hai đỉnh kề tạo với tâm một góc $360^\circ:{{n}}={{360/n}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(5, 6)
+Bạn An tìm góc quay dương nhỏ nhất quanh tâm để giữ nguyên đa giác đều ${{n}}$ cạnh trong hình. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.35,0.95){Pa}
+\tkzDefPoint(-2.253504,0.293566){Pb}
+\tkzDefPoint(-1.908396,-0.768566){Pc}
+\tkzDefPoint(-0.791604,-0.768566){Pd}
+\tkzDefPoint(-0.446496,0.293566){Pe}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe)
+\tkzDefPoint(-1.35,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\tkzDefPoint(1.35,0.95){Qa}
+\tkzDefPoint(0.527276,0.475){Qb}
+\tkzDefPoint(0.527276,-0.475){Qc}
+\tkzDefPoint(1.35,-0.95){Qd}
+\tkzDefPoint(2.172724,-0.475){Qe}
+\tkzDefPoint(2.172724,0.475){Qf}
+\tkzDrawPolygon(Qa,Qb,Qc,Qd,Qe,Qf)
+\tkzDefPoint(1.35,0){I}
+\tkzDrawPoints(I)
+\tkzLabelPoints[below](I)
+\end{tikzpicture}
+\dong{Một vòng quay chứa ${{n}}$ bước quay bằng nhau.}
+\dong{Mỗi bước đưa một đỉnh đến đỉnh kề.}
+\dongsai{Góc quay cần tìm là $180^\circ:{{n}}$.}{Phải chia số đo của cả vòng quay cho số cạnh.}
+\loigiai{Góc quay cần tìm là $360^\circ:{{n}}={{360/n}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Muốn quay hình vuông $ABCD$ một góc $90^\circ$ để hình trùng với chính nó, cần chọn tâm nào?
+\begin{tikzpicture}
+\tkzDefPoint(-0.813173,0.813173){A}
+\tkzDefPoint(-0.813173,-0.813173){B}
+\tkzDefPoint(0.813173,-0.813173){C}
+\tkzDefPoint(0.813173,0.813173){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[below left](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[above right](D)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\tkzDefPoint(.39,.39){P}
+\tkzDrawPoints(P)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\choice{$P$ \sai{Tâm quay phải cách đều bốn đỉnh của hình vuông.}}{\True $O$}{$A$ \sai{Quay quanh đỉnh làm góc vuông tại đỉnh đó đổi vị trí so với các cạnh cũ.}}
+\loigiai{Điểm $O$ là tâm hình vuông, cách đều bốn đỉnh. Quay $90^\circ$ quanh $O$ đưa mỗi đỉnh đến một đỉnh kề.}
+\end{ex}
+
+\mannho{Các bội}
+
+\begin{expl}
+\muc{2}
+Kéo mỗi góc quay quanh tâm $O$ vào đúng nhóm đối với lục giác đều trong hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){Pa}
+\tkzDefPoint(-0.995929,0.575){Pb}
+\tkzDefPoint(-0.995929,-0.575){Pc}
+\tkzDefPoint(0,-1.15){Pd}
+\tkzDefPoint(0.995929,-0.575){Pe}
+\tkzDefPoint(0.995929,0.575){Pf}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\nhom{Giữ nguyên hình}{$60^\circ$}{$120^\circ$}
+\nhom{Không giữ nguyên hình}{$90^\circ$ \sai{Góc quay cần là bội của góc giữa hai đỉnh kề nhìn từ tâm.}}
+\loigiai{Một bước quay từ đỉnh này đến đỉnh kề là $60^\circ$. Hai góc $60^\circ$ và $120^\circ$ đều là bội của $60^\circ$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 3)
+Quay hình vuông quanh tâm $O$. Góc nào sau đây làm hình trùng với chính nó?
+\begin{tikzpicture}
+\tkzDefPoint(0.813173,0.813173){Pa}
+\tkzDefPoint(-0.813173,0.813173){Pb}
+\tkzDefPoint(-0.813173,-0.813173){Pc}
+\tkzDefPoint(0.813173,-0.813173){Pd}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{${{90*k-45}}^\circ$ \sai{Góc này có thêm nửa bước quay so với một số nguyên bước.}}{\True ${{90*k}}^\circ$}
+\loigiai{Một bước quay ứng với $90^\circ$. Góc ${{90*k}}^\circ$ bằng ${{k}}$ bước quay.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ k = chon(1, 2)
+Kéo mỗi góc quay quanh tâm $O$ vào đúng nhóm đối với bát giác đều. Biết góc giữa hai đỉnh kề nhìn từ tâm là $45^\circ$.
+\begin{tikzpicture}
+\tkzDefPoint(0.440086,1.062461){Pa}
+\tkzDefPoint(-0.440086,1.062461){Pb}
+\tkzDefPoint(-1.062461,0.440086){Pc}
+\tkzDefPoint(-1.062461,-0.440086){Pd}
+\tkzDefPoint(-0.440086,-1.062461){Pe}
+\tkzDefPoint(0.440086,-1.062461){Pf}
+\tkzDefPoint(1.062461,-0.440086){Pg}
+\tkzDefPoint(1.062461,0.440086){Ph}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf,Pg,Ph)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\nhom{Giữ nguyên hình}{${{45*k}}^\circ$}{${{45*(k+4)}}^\circ$}
+\nhom{Không giữ nguyên hình}{${{45*k+30}}^\circ$ \sai{Sau các bước quay trọn còn dư một phần của bước tiếp theo.}}
+\loigiai{Các góc ${{45*k}}^\circ$ và ${{45*(k+4)}}^\circ$ chia hết cho $45^\circ$. Góc ${{45*k+30}}^\circ$ thì không.}
+\end{expl}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(1, 2)
+Hai đỉnh kề của đa giác đều mười cạnh tạo với tâm $O$ góc $36^\circ$. Nối số bước quay quanh $O$ với góc quay. Mỗi bước đưa một đỉnh tới đỉnh kề theo cùng một chiều.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){Pa}
+\tkzDefPoint(-0.675953,0.93037){Pb}
+\tkzDefPoint(-1.093715,0.35537){Pc}
+\tkzDefPoint(-1.093715,-0.35537){Pd}
+\tkzDefPoint(-0.675953,-0.93037){Pe}
+\tkzDefPoint(0,-1.15){Pf}
+\tkzDefPoint(0.675953,-0.93037){Pg}
+\tkzDefPoint(1.093715,-0.35537){Ph}
+\tkzDefPoint(1.093715,0.35537){Pi}
+\tkzDefPoint(0.675953,0.93037){Pj}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf,Pg,Ph,Pi,Pj)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{${{k}}$ bước}{${{36*k}}^\circ$}
+\pair{${{k+1}}$ bước}{${{36*(k+1)}}^\circ$}
+\loigiai{Nhân số bước với $36^\circ$ để được góc quay.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+Bạn Mai xét phép quay quanh tâm $O$ của ngũ giác đều. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.675953,0.93037){Pa}
+\tkzDefPoint(-0.675953,0.93037){Pb}
+\tkzDefPoint(-1.093715,-0.35537){Pc}
+\tkzDefPoint(0,-1.15){Pd}
+\tkzDefPoint(1.093715,-0.35537){Pe}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Một bước quay từ một đỉnh đến đỉnh kề là $72^\circ$.}
+\dong{Góc quay giữ nguyên hình là bội của $72^\circ$.}
+\dongsai{Góc $120^\circ$ giữ nguyên hình vì lớn hơn $72^\circ$.}{Lớn hơn một bước quay vẫn chưa đủ. Góc quay phải gồm một số nguyên bước.}
+\loigiai{Góc $120^\circ$ không là bội của $72^\circ$, nên quay góc đó không giữ nguyên ngũ giác đều.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Đa giác đều mười hai cạnh có góc quay dương nhỏ nhất giữ nguyên hình là $30^\circ$. Quay quanh tâm $O$ góc ${{30*k+15}}^\circ$ thì \dien{hình không trùng vị trí ban đầu}.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){Pa}
+\tkzDefPoint(-0.575,0.995929){Pb}
+\tkzDefPoint(-0.995929,0.575){Pc}
+\tkzDefPoint(-1.15,0){Pd}
+\tkzDefPoint(-0.995929,-0.575){Pe}
+\tkzDefPoint(-0.575,-0.995929){Pf}
+\tkzDefPoint(0,-1.15){Pg}
+\tkzDefPoint(0.575,-0.995929){Ph}
+\tkzDefPoint(0.995929,-0.575){Pi}
+\tkzDefPoint(1.15,0){Pj}
+\tkzDefPoint(0.995929,0.575){Pk}
+\tkzDefPoint(0.575,0.995929){Pl}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe,Pf,Pg,Ph,Pi,Pj,Pk,Pl)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\thenhieu{hình trùng vị trí ban đầu}
+\loigiai{Góc ${{30*k+15}}^\circ$ còn dư $15^\circ$ sau ${{k}}$ bước quay $30^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2, 3)
+Góc quay dương nhỏ nhất quanh tâm $O$ giữ nguyên ngũ giác đều là $72^\circ$. Quay liên tiếp ${{k}}$ lần góc đó theo cùng chiều. Tổng góc quay bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(1.093715,0.35537){Pa}
+\tkzDefPoint(0,1.15){Pb}
+\tkzDefPoint(-1.093715,0.35537){Pc}
+\tkzDefPoint(-0.675953,-0.93037){Pd}
+\tkzDefPoint(0.675953,-0.93037){Pe}
+\tkzDrawPolygon(Pa,Pb,Pc,Pd,Pe)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{72*k}}}
+\saithuong{72}{Đề hỏi tổng của tất cả các góc quay, em mới tính một lần quay.}
+\saithuong{{{72+k}}}{Mỗi lần quay thêm cùng một góc. Hãy nhân góc quay với số lần.}
+\loigiai{Tổng góc quay là ${{k}}\cdot72^\circ={{72*k}}^\circ$.}
+\end{exfb}
+
+\mannho{Đọc hình}
+
+\begin{ex}
+\muc{2}
+Quay lục giác đều quanh tâm $O$ theo chiều kim đồng hồ một góc $120^\circ$. Đỉnh $A$ đến đỉnh nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){A}
+\tkzDefPoint(0.995929,0.575){B}
+\tkzDefPoint(0.995929,-0.575){C}
+\tkzDefPoint(0,-1.15){D}
+\tkzDefPoint(-0.995929,-0.575){E}
+\tkzDefPoint(-0.995929,0.575){F}
+\tkzDrawPolygon(A,B,C,D,E,F)
+\tkzDrawPoints(A,B,C,D,E,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[below left](E)
+\tkzLabelPoints[above left](F)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{$B$ \sai{Em mới đi một vị trí đỉnh.}}{\True $C$}{$E$ \sai{Em đã đếm hai vị trí đỉnh theo chiều ngược lại.}}
+\loigiai{Mỗi cặp đỉnh kề cách nhau $60^\circ$ khi nhìn từ $O$. Theo chiều kim đồng hồ, $A$ đi hai vị trí đỉnh và đến $C$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Quay hình vuông quanh tâm $O$ theo chiều kim đồng hồ một góc $90^\circ$. Nối mỗi đỉnh với vị trí mới.
+\begin{tikzpicture}
+\tkzDefPoint(-0.813173,0.813173){M}
+\tkzDefPoint(0.813173,0.813173){N}
+\tkzDefPoint(0.813173,-0.813173){P}
+\tkzDefPoint(-0.813173,-0.813173){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzDrawPoints(M,N,P,Q)
+\tkzLabelPoints[above left](M)
+\tkzLabelPoints[above right](N)
+\tkzLabelPoints[below right](P)
+\tkzLabelPoints[below left](Q)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\pair{$M$}{$N$}
+\pair{$Q$}{$M$}
+\loigiai{Mỗi góc quay $90^\circ$ đưa đỉnh đến vị trí kế tiếp theo chiều kim đồng hồ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(1, 2)
+Mỗi bước $72^\circ$ quanh tâm $O$ đưa đỉnh đến đỉnh kề. Sau ${{k}}$ bước ngược chiều kim đồng hồ, đỉnh $D$ của ngũ giác đều đến đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){A}
+\tkzDefPoint(-1.093715,0.35537){B}
+\tkzDefPoint(-0.675953,-0.93037){C}
+\tkzDefPoint(0.675953,-0.93037){D}
+\tkzDefPoint(1.093715,0.35537){E}
+\tkzDrawPolygon(A,B,C,D,E)
+\tkzDrawPoints(A,B,C,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoints[below right](D)
+\tkzLabelPoints[right](E)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\Neu{k == 1} $E$ \sai{Hãy đếm đủ số bước kể từ sau đỉnh xuất phát.}}{\Neu{k == 2} $A$ \sai{Em đã đi thêm một bước.}}{$C$ \sai{Em đã đi theo chiều kim đồng hồ.}}
+\loigiai{Theo chiều ngược kim đồng hồ, sau $D$ lần lượt là $E$, $A$. Đếm ${{k}}$ bước từ $D$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 3)
+Bát giác đều quay quanh tâm $O$ theo chiều kim đồng hồ. Mỗi bước $45^\circ$ đưa đỉnh đến đỉnh kề. Sau ${{k}}$ bước, đỉnh $K$ đến đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0.440086,1.062461){K}
+\tkzDefPoint(1.062461,0.440086){L}
+\tkzDefPoint(1.062461,-0.440086){M}
+\tkzDefPoint(0.440086,-1.062461){N}
+\tkzDefPoint(-0.440086,-1.062461){P}
+\tkzDefPoint(-1.062461,-0.440086){Q}
+\tkzDefPoint(-1.062461,0.440086){R}
+\tkzDefPoint(-0.440086,1.062461){S}
+\tkzDrawPolygon(K,L,M,N,P,Q,R,S)
+\tkzDrawPoints(K,L,M,N,P,Q,R,S)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above right](L)
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below left](Q)
+\tkzLabelPoints[left](R)
+\tkzLabelPoints[above](S)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\Neu{k == 2} $M$ \sai{Em mới đếm hai bước.}}{\Neu{k == 3} $N$ \sai{Em đã đếm thừa một bước.}}{$S$ \sai{Đó là đỉnh kề theo chiều ngược kim đồng hồ.}}
+\loigiai{Theo chiều kim đồng hồ, từ $K$ lần lượt đến $L$, $M$, $N$. Đếm ${{k}}$ bước.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(1, 2)
+Quay đa giác đều trong hình quanh tâm $O$ góc ${{60*k}}^\circ$ theo chiều kim đồng hồ. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0.995929,0.575){H}
+\tkzDefPoint(0.995929,-0.575){K}
+\tkzDefPoint(0,-1.15){L}
+\tkzDefPoint(-0.995929,-0.575){M}
+\tkzDefPoint(-0.995929,0.575){N}
+\tkzDefPoint(0,1.15){P}
+\tkzDrawPolygon(H,K,L,M,N,P)
+\tkzDrawPoints(H,K,L,M,N,P)
+\tkzLabelPoints[above right](H)
+\tkzLabelPoints[below right](K)
+\tkzLabelPoints[below](L)
+\tkzLabelPoints[below left](M)
+\tkzLabelPoints[above left](N)
+\tkzLabelPoints[above](P)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\dong{Góc quay bằng ${{k}}$ bước, mỗi bước ứng với $60^\circ$.}
+\dong{Đỉnh $H$ đi theo chiều từ $H$ về phía $K$.}
+\dongsai{Sau khi quay, đỉnh $H$ vẫn ở vị trí $H$.}{Đỉnh chỉ về vị trí cũ sau một vòng quay trọn hoặc một số nguyên vòng quay.}
+\loigiai{Theo chiều kim đồng hồ, sau $H$ lần lượt là $K$ và $L$. Quay ${{k}}$ bước đưa $H$ đến một trong hai vị trí đó.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ g = chon(120, 240)
+Quay tam giác đều quanh $O$ góc ${{g}}^\circ$ để đỉnh $X$ đến $Y$. Phải quay theo chiều nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.15){X}
+\tkzDefPoint(0.995929,-0.575){Y}
+\tkzDefPoint(-0.995929,-0.575){Z}
+\tkzDrawPolygon(X,Y,Z)
+\tkzDrawPoints(X,Y,Z)
+\tkzLabelPoints[above](X)
+\tkzLabelPoints[below right](Y)
+\tkzLabelPoints[below left](Z)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\choice{\Neu{g == 120} Theo chiều kim đồng hồ \sai{Một bước theo chiều này đến đích, quay hai bước sẽ đến đỉnh còn lại.}}{\Neu{g == 240} Ngược chiều kim đồng hồ \sai{Một bước theo chiều này đưa đỉnh xuất phát đến đỉnh còn lại.}}
+\loigiai{Một bước quay là $120^\circ$. Từ $X$ đến $Y$ là một bước theo chiều kim đồng hồ hoặc hai bước ngược chiều kim đồng hồ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Đa giác đều trong hình quay quanh $O$ theo chiều kim đồng hồ. Góc quay nhỏ nhất đưa đỉnh $T$ đến vị trí $W$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.35){T}
+\tkzDefPoint(0.79351,1.092173){U}
+\tkzDefPoint(1.283926,0.417173){V}
+\tkzDefPoint(1.283926,-0.417173){W}
+\tkzDefPoint(0.79351,-1.092173){X}
+\tkzDefPoint(0,-1.35){Y}
+\tkzDefPoint(-0.79351,-1.092173){Z}
+\tkzDefPoint(-1.283926,-0.417173){H}
+\tkzDefPoint(-1.283926,0.417173){K}
+\tkzDefPoint(-0.79351,1.092173){L}
+\tkzDrawPolygon(T,U,V,W,X,Y,Z,H,K,L)
+\tkzDrawPoints(T,U,V,W,X,Y,Z,H,K,L)
+\tkzLabelPoints[above](T)
+\tkzLabelPoints[above right](U)
+\tkzLabelPoints[right](V)
+\tkzLabelPoints[right](W)
+\tkzLabelPoints[below right](X)
+\tkzLabelPoints[below](Y)
+\tkzLabelPoints[below left](Z)
+\tkzLabelPoints[left](H)
+\tkzLabelPoints[left](K)
+\tkzLabelPoints[above left](L)
+\tkzDefPoint(0,0){O}
+\tkzDrawPoints(O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{108}
+\saithuong{36}{Đó là góc ứng với một bước. Hãy đếm số bước từ đỉnh xuất phát đến đỉnh đích.}
+\saithuong{144}{Em đã đếm cả đỉnh xuất phát như một bước.}
+\saithuong{252}{Đây là góc đi từ đỉnh xuất phát đến đỉnh đích theo chiều ngược lại.}
+\loigiai{Một bước quay là $360^\circ:10=36^\circ$. Từ $T$ đến $W$ theo chiều kim đồng hồ có ba bước, bằng $108^\circ$.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,643 @@
+% =====================================================================
+% Toán 8 · Chương VII. Phương trình bậc nhất và hàm số bậc nhất · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b26 · phan: dai-so
+% =====================================================================
+\chude{Giải bài toán bằng cách lập phương trình}
+
+\begin{tram}{Chọn ẩn, biểu diễn đại lượng qua ẩn}
+\muctieu{Chọn ẩn, ghi đơn vị và điều kiện của ẩn, rồi biểu diễn các đại lượng chưa biết theo ẩn.}
+\yccd{8.A8 · Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất.}
+\kinang{k8-b26:1}
+
+\mannho{Điều kiện của ẩn}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đại lượng được chọn làm ẩn $x$ với điều kiện phù hợp.
+\pair{Số học sinh vắng trong một buổi học}{$x$ là số nguyên không âm.}
+\pair{Vận tốc của xe đang chạy, tính bằng kilômét trên giờ}{$x>0$, có thể không nguyên.}
+\loigiai{Có thể không học sinh nào vắng. Vận tốc của xe đang chạy có thể nhận giá trị dương không nguyên.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5,6,7)
+Tổ có ${{a}}$ bạn, trong đó ít nhất một bạn đi xe buýt. Chọn điều kiện của số bạn đi xe buýt $x$.
+\choice{\True $x$ là số nguyên, $1\le x\le {{a}}$.}{$x$ là số nguyên, $0\le x<{{a}}$. \sai{Có ít nhất một bạn và có thể cả tổ cùng đi.}}
+\loigiai{Số bạn đi xe buýt ít nhất là $1$ và nhiều nhất là ${{a}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(2,3,4)
+Kéo mỗi giá trị $x$ vào nhóm phù hợp nếu $x$ là số cuốn truyện đã mượn và có mượn ít nhất một cuốn.
+\nhom{Có thể nhận}{${{a}}$}
+\nhom{Không thể nhận}{$0$ \sai{Đã mượn ít nhất một cuốn.}}{${{a+0.5}}$ \sai{Số cuốn truyện phải là số nguyên.}}
+\loigiai{Số cuốn truyện đã mượn là số nguyên dương.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(8,9,10)
+Lớp có ${{a}}$ bạn đăng kí thi. Nối mỗi cách chọn ẩn $x$ với điều kiện phù hợp.
+\pair{Số bạn vắng}{$x$ là số nguyên, $0\le x\le {{a}}$.}
+\pair{Số báo danh nếu được đánh liên tiếp từ $1$}{$x$ là số nguyên, $1\le x\le {{a}}$.}
+\loigiai{Có thể không bạn nào vắng. Số báo danh bắt đầu từ $1$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Gọi $x$ là số lít nước rót thêm vào bình, biết có rót thêm. Chọn điều kiện của $x$.
+\choice{\True $x>0$}{$x$ là số nguyên dương. \sai{Có thể rót một phần của một lít.}}{$x\ge 0$ \sai{Vì có rót thêm nên không thể rót $0$ lít.}}
+\loigiai{Lượng nước rót thêm là số dương và có thể không nguyên.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4,5,6)
+Kéo mỗi số ghế $x$ vào nhóm phù hợp nếu một hàng có ghế đánh số từ $1$ đến ${{a}}$.
+\nhom{Có trong hàng}{$1$}
+\nhom{Không có trong hàng}{$-1$ \sai{Số ghế bắt đầu từ $1$.}}{${{a+1}}$ \sai{Số ghế lớn nhất là ${{a}}$.}}
+\loigiai{Ghế số $1$ là ghế đầu tiên, ghế số ${{a}}$ là ghế cuối cùng trong hàng.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(6,7,8)
+Bình có sẵn ${{a}}$ lít nước. Nối mỗi cách chọn $x$ với điều kiện phù hợp.
+\pair{Số lít lấy ra khi có lấy nước}{$0<x\le {{a}}$}
+\pair{Số lít còn trong bình sau khi đã lấy nước}{$0\le x<{{a}}$}
+\loigiai{Lượng lấy ra có thể bằng toàn bộ lượng nước ban đầu. Khi đó lượng còn lại bằng $0$.}
+\end{exmatch}
+
+\mannho{Biểu diễn qua ẩn}
+
+\begin{exmatch}
+\muc{1}
+Tổ Một trồng $x$ cây. Nối mỗi mô tả về số cây của tổ Hai với biểu thức tương ứng.
+\pair{Gấp đôi tổ Một}{$2x$}
+\pair{Nhiều hơn tổ Một $5$ cây}{$x+5$}
+\loigiai{Gấp đôi là nhân với $2$, nhiều hơn $5$ là cộng $5$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+An có $x$ nhãn vở. Bình có ít hơn An ${{a}}$ nhãn vở. Bình có \dien{$x-{{a}}$} nhãn vở.
+\thenhieu{$x+{{a}}$}
+\loigiai{Lấy số nhãn vở của An trừ đi phần chênh lệch.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Có ${{a}}$ túi, mỗi túi chứa $x$ viên bi. Chọn biểu thức chỉ tổng số viên bi.
+\choice{\True ${{a}}x$}{$x+{{a}}$ \sai{Cộng ${{a}}$ chỉ thêm từng ấy viên, không tính ${{a}}$ túi bằng nhau.}}
+\loigiai{Nhân số túi với số viên bi trong mỗi túi.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12,14,16)
+Lan và Mai góp tổng cộng ${{a}}$ quyển vở, trong đó Lan góp $x$ quyển. Nối mỗi đại lượng với biểu thức.
+\pair{Số vở Mai góp}{${{a}}-x$}
+\pair{Tổng số vở nếu Lan góp thêm $2$ quyển}{${{a+2}}$}
+\loigiai{Lấy tổng trừ phần Lan để tìm phần Mai. Thêm $2$ quyển thì tổng cũng tăng $2$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6,8,10)
+Sau khi tặng ${{a}}$ chiếc bút, Mai còn $x$ chiếc. Ban đầu Mai có \dien{$x+{{a}}$} chiếc bút.
+\thenhieu{$x-{{a}}$}
+\loigiai{Số bút ban đầu bằng số bút còn lại cộng số bút đã tặng.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+San đều $x$ lít nước vào $4$ can thì mỗi can chứa \dien{$\dfrac{x}{4}$} lít.
+\thenhieu{$4x$}{$x-4$}
+\loigiai{Chia lượng nước cho số can để tìm lượng nước mỗi can.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(7,9,11)
+Một kệ có $x$ quyển sách. Nối mỗi thay đổi với số quyển sách sau thay đổi.
+\pair{Thêm ${{a}}$ quyển}{$x+{{a}}$}
+\pair{Lấy bớt $\dfrac{1}{2}$ số sách}{$\dfrac{x}{2}$}
+\loigiai{Thêm ${{a}}$ quyển thì cộng ${{a}}$. Lấy bớt một nửa thì còn lại một nửa.}
+\end{exmatch}
+
+\mannho{Quãng đường, thời gian}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(30,40,50)
+Xe chạy đều với vận tốc ${{a}}$ kilômét trên giờ trong $x$ giờ. Chọn quãng đường xe đi, tính bằng kilômét.
+\choice{\True ${{a}}x$}{$\dfrac{{{a}}}{x}$ \sai{Tính quãng đường bằng vận tốc nhân với thời gian.}}
+\loigiai{Trong $x$ giờ, xe đi được ${{a}}\cdot x$ kilômét.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Xe đạp đi đều $12$ kilômét từ cổng trường đến nhà văn hóa trong $x$ giờ. Điền vận tốc bằng kilômét trên giờ. \dien{$\dfrac{12}{x}$}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (0,0) -- node[above=2pt] {$12$ kilômét} (4,0);
+\fill (0,0) circle (2pt) (4,0) circle (2pt);
+\node[below] at (0,0) {Cổng trường};
+\node[below] at (4,0) {Nhà văn hóa};
+\end{tikzpicture}
+\thenhieu{$12x$}{$\dfrac{x}{12}$}
+\loigiai{Chia quãng đường $12$ kilômét cho thời gian $x$ giờ.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(18,24,36)
+Xe đạp đi đều ${{a}}$ kilômét với vận tốc $x$ kilômét trên giờ. Chọn thời gian đi, tính bằng giờ.
+\choice{\True $\dfrac{{{a}}}{x}$}{${{a}}x$ \sai{Muốn tìm thời gian, chia quãng đường cho vận tốc.}}{$\dfrac{x}{{{a}}}$ \sai{Quãng đường đứng ở tử số.}}
+\loigiai{Thời gian bằng ${{a}}$ chia cho $x$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8,9,10)
+Một người chạy đều với vận tốc ${{a}}$ kilômét trên giờ. Sau $2$ giờ, người đó chạy được bao nhiêu kilômét?
+\shortans{{{2*a}}}
+\saithuong{{{a+2}}}{Nhân vận tốc với số giờ chạy.}
+\loigiai{Quãng đường là ${{a}}\cdot 2={{2*a}}$ kilômét.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(4,5,6)
+Một người đi bộ đều với vận tốc ${{a}}$ kilômét trên giờ trong $x$ giờ. Nối mỗi thời điểm với quãng đường đã đi, tính bằng kilômét.
+\pair{Khi đi được nửa thời gian}{$\dfrac{{{a}}x}{2}$}
+\pair{Khi đi hết thời gian}{${{a}}x$}
+\loigiai{Cùng vận tốc, đi nửa thời gian thì được nửa quãng đường.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(60,70,80)
+Ô tô đi đều với vận tốc ${{a}}$ kilômét trên giờ. Quãng đường đi trong nửa giờ là \dien{${{a/2}}$} kilômét.
+\thenhieu{${{a}}$}{${{2*a}}$}
+\loigiai{Trong nửa giờ, xe đi được một nửa quãng đường đi trong một giờ.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Người đi bộ đã đi $x$ kilômét trên tuyến đường dài $7$ kilômét. Chọn quãng đường còn lại, tính bằng kilômét.
+\choice{\True $7-x$}{$x-7$ \sai{Lấy độ dài cả tuyến trừ phần đã đi.}}{$7+x$ \sai{Phần còn lại cộng phần đã đi mới bằng độ dài cả tuyến.}}
+\loigiai{Từ độ dài cả tuyến là $7$ kilômét, trừ đi $x$ kilômét đã đi.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Lập phương trình}
+\muctieu{Tìm hai biểu thức chỉ cùng một đại lượng hoặc có giá trị bằng nhau để lập phương trình.}
+\yccd{8.A8 · Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất.}
+\kinang{k8-b26:2}
+
+\mannho{Câu ↔ phương trình}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(8,9,10)
+Hai hộp có $x$ và $x+4$ chiếc bút. Nối mỗi thông tin với phương trình tương ứng.
+\pair{Hộp thứ nhất có ${{a}}$ chiếc bút.}{$x={{a}}$}
+\pair{Hai hộp có tất cả ${{2*a+4}}$ chiếc bút.}{$x+(x+4)={{2*a+4}}$}
+\loigiai{Muốn biểu diễn tổng số bút, cộng số bút trong hai hộp.}
+\end{exmatch}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4,5)
+Lan có $x$ tấm bưu thiếp. Nối mỗi thông tin với phương trình tương ứng.
+\pair{Nếu thêm ${{a}}$ tấm thì Lan có ${{7+a}}$ tấm.}{$x+{{a}}={{7+a}}$}
+\pair{Nếu tặng ${{a}}$ tấm thì Lan còn ${{7-a}}$ tấm.}{$x-{{a}}={{7-a}}$}
+\loigiai{Thêm thì cộng, tặng thì trừ. Vế phải là số tấm bưu thiếp sau thay đổi.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hai ngăn có số sách như sơ đồ. Kéo phương trình biểu diễn tổng số sách. \dien{$x+(x+6)=30$}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[left] at (0,.95) {Ngăn trên};
+\node[left] at (0,.25) {Ngăn dưới};
+\draw[fill=blue!10] (0,.7) rectangle (2.4,1.2);
+\draw[fill=blue!10] (0,0) rectangle (3.6,.5);
+\draw (2.4,0) -- (2.4,.5);
+\node at (1.2,.95) {$x$};
+\node at (1.2,.25) {$x$};
+\node at (3,.25) {$6$};
+\draw (3.8,0) -- (4,0) -- (4,1.2) -- (3.8,1.2);
+\node[right] at (4,.6) {$30$ quyển};
+\end{tikzpicture}
+\thenhieu{$x+6=30$}{$x+(x-6)=30$}
+\loigiai{Ngăn dưới có $x+6$ quyển. Tổng số sách ở hai ngăn là $30$ quyển.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4,5,6)
+Túi thứ nhất có $x$ quả cam, túi thứ hai có $2x$ quả. Nối mỗi thông tin với phương trình tương ứng.
+\pair{Túi thứ hai có ${{2*a}}$ quả.}{$2x={{2*a}}$}
+\pair{Cả hai túi có ${{3*a}}$ quả.}{$x+2x={{3*a}}$}
+\loigiai{Dùng $2x$ cho túi thứ hai. Dùng $x+2x$ cho cả hai túi.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(32,34,36)
+Hai số có tổng ${{a}}$, số bé là $x$ và số lớn là $x+10$. Chọn phương trình biểu diễn tổng.
+\choice{\True $x+(x+10)={{a}}$}{$x+10={{a}}$ \sai{Vế trái mới có số lớn, còn thiếu số bé.}}{$(x+10)-x={{a}}$ \sai{Đề cho tổng nên cần cộng hai số.}}
+\loigiai{Lấy số bé cộng số lớn rồi cho bằng ${{a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(15,20,25)
+Hai xe đi đều trong $x$ giờ với vận tốc ${{a}}$ và ${{a+5}}$ kilômét trên giờ. Nối mỗi thông tin với phương trình tương ứng.
+\pair{Xe chậm đi được ${{2*a}}$ kilômét.}{${{a}}x={{2*a}}$}
+\pair{Xe nhanh đi xa hơn $10$ kilômét.}{${{a+5}}x-{{a}}x=10$}
+\loigiai{Quãng đường bằng vận tốc nhân thời gian. “Xa hơn” chỉ hiệu quãng đường.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hai giá sách có $x$ và $x-3$ quyển. Thêm $4$ quyển vào giá ít sách hơn thì giá đó có $15$ quyển. Kéo phương trình phù hợp. \dien{$(x-3)+4=15$}
+\thenhieu{$(x-3)-4=15$}{$x+4=15$}
+\loigiai{Giá ít sách hơn có $x-3$ quyển, rồi được thêm $4$ quyển.}
+\end{exdien}
+
+\mannho{Chọn phương trình}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+An $x$ tuổi. Chị hơn An ${{a}}$ tuổi. Tổng số tuổi của hai chị em là ${{24+a}}$. Chọn phương trình.
+\choice{\True $x+(x+{{a}})={{24+a}}$}{$x+(x-{{a}})={{24+a}}$ \sai{Chị nhiều tuổi hơn An nên cần cộng phần chênh lệch.}}
+\loigiai{Tuổi chị là $x+{{a}}$. Cộng với tuổi An được ${{24+a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6,7)
+Bình hiện $x$ tuổi và sau ${{a}}$ năm sẽ $18$ tuổi. Kéo phương trình phù hợp. \dien{$x+{{a}}=18$}
+\thenhieu{$x-{{a}}=18$}
+\loigiai{Tuổi sau ${{a}}$ năm lớn hơn tuổi hiện nay ${{a}}$ tuổi.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Mẹ $x$ tuổi. Tuổi mẹ gấp ${{a}}$ lần tuổi con. Con $9$ tuổi. Chọn phương trình.
+\choice{\True $x={{a}}\cdot9$}{${{a}}x=9$ \sai{Tuổi mẹ lớn hơn tuổi con nên nhân tuổi con với ${{a}}$.}}{$x=9+{{a}}$ \sai{“Gấp” chỉ phép nhân, không chỉ số tuổi hơn nhau.}}
+\loigiai{Nhân tuổi con với ${{a}}$ để được tuổi mẹ.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(11,12,13)
+Mai $x$ tuổi. Nối mỗi thông tin về tuổi Mai với phương trình tương ứng.
+\pair{Năm ngoái Mai ${{a}}$ tuổi.}{$x-1={{a}}$}
+\pair{Năm sau Mai ${{a+2}}$ tuổi.}{$x+1={{a+2}}$}
+\loigiai{Năm ngoái ít hơn tuổi hiện nay một tuổi. Năm sau nhiều hơn một tuổi.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,6,8)
+Chị $x$ tuổi, em kém chị ${{a}}$ tuổi. Sau $2$ năm em $15$ tuổi. Chọn phương trình.
+\choice{\True $(x-{{a}})+2=15$}{$(x+{{a}})+2=15$ \sai{Tuổi em hiện nay nhỏ hơn tuổi chị ${{a}}$ tuổi.}}{$(x-{{a}})-2=15$ \sai{Sau $2$ năm thì tuổi em tăng $2$.}}
+\loigiai{Lấy tuổi em hiện nay là $x-{{a}}$, rồi cộng thêm $2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Em $x$ tuổi, anh $17$ tuổi. Ba năm trước, tuổi anh gấp đôi tuổi em. Kéo phương trình phù hợp. \dien{$17-3=2(x-3)$}
+\thenhieu{$17-3=2x$}{$17+3=2(x+3)$}
+\loigiai{Ba năm trước, mỗi người đều ít hơn hiện nay $3$ tuổi.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(6,8,10)
+Anh $x$ tuổi và hơn em ${{a}}$ tuổi. Tổng số tuổi của hai anh em là ${{26+a}}$. Chọn phương trình.
+\choice{\True $x+(x-{{a}})={{26+a}}$}{$x+(x+{{a}})={{26+a}}$ \sai{Đã gọi tuổi anh là $x$, nên tuổi em phải nhỏ hơn $x$.}}{$x-{{a}}={{26+a}}$ \sai{Vế trái mới là tuổi em, còn thiếu tuổi anh.}}
+\loigiai{Tuổi em là $x-{{a}}$. Tổng số tuổi bằng tuổi anh cộng tuổi em.}
+\end{ex}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3,4,5)
+Tổ Hai nhiều hơn tổ Một ${{a}}$ bạn. Chạm vào dòng sai.
+\dong{Gọi $x$ là số bạn của tổ Một.}
+\dongsai{Số bạn của tổ Hai là $x-{{a}}$.}{Tổ Hai đông hơn nên cộng ${{a}}$.}
+\loigiai{Tổ Hai có $x+{{a}}$ bạn.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5,6,7)
+Nam có $x$ viên bi, ít hơn Hà ${{a}}$ viên. Sửa dòng “Hà có $x-{{a}}$ viên” bằng cách kéo biểu thức đúng. \dien{$x+{{a}}$}
+\thenhieu{${{a}}-x$}
+\loigiai{Số bi của Hà bằng số bi của Nam cộng ${{a}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2,3,4)
+Mai $x$ tuổi, anh hơn Mai ${{a}}$ tuổi. Tổng số tuổi hai anh em là ${{28+a}}$. Chạm vào dòng sai.
+\dong{Anh hơn Mai ${{a}}$ tuổi nên anh $x+{{a}}$ tuổi.}
+\dong{Tổng số tuổi của hai anh em là ${{28+a}}$.}
+\dongsai{Phương trình là $x+(x-{{a}})={{28+a}}$.}{Khi lập phương trình, thay tuổi anh bằng $x+{{a}}$.}
+\loigiai{Cộng hai số tuổi được $x+(x+{{a}})={{28+a}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6,7,8)
+Kho A có $x$ bao gạo. Kho B có ít hơn kho A ${{a}}$ bao. Chạm vào dòng sai.
+\dong{Kho B có $x-{{a}}$ bao.}
+\dongsai{Thêm ${{a}}$ bao vào kho A thì hai kho có số bao bằng nhau.}{Cần thêm vào kho có ít bao hơn.}
+\loigiai{Kho B ít hơn nên thêm ${{a}}$ bao vào kho B thì hai kho bằng nhau.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(8,10,12)
+Giá trên có $x$ quyển sách, nhiều hơn giá dưới ${{a}}$ quyển. Một bạn viết $x+{{a}}$ cho giá dưới. Chọn cách sửa.
+\choice{\True Đổi thành $x-{{a}}$.}{Đổi thành ${{a}}-x$. \sai{Lấy số sách giá trên trừ phần chênh lệch.}}
+\loigiai{Giá dưới ít sách hơn giá trên ${{a}}$ quyển.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Tổ A trồng $x$ cây, nhiều hơn tổ B $4$ cây. Hai tổ trồng được $20$ cây. Chạm vào dòng sai.
+\dong{Tổ B trồng $x-4$ cây.}
+\dongsai{Tổng số cây của hai tổ là $x-(x-4)$.}{Phải cộng số cây của hai tổ.}
+\dong{Số cây trồng được của cả hai tổ là $20$.}
+\loigiai{Phương trình đúng là $x+(x-4)=20$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12,14,16)
+Hai ngăn có $8$ và ${{8+a}}$ quyển vở. Chuyển $x$ quyển từ ngăn nhiều sang ngăn ít. Chạm vào dòng sai.
+\dong{Ngăn ít hơn ban đầu có $8$ quyển.}
+\dongsai{Ngăn nhiều hơn còn ${{8+a}}+x$ quyển.}{Ngăn nhiều hơn mất đi $x$ quyển.}
+\dong{Ngăn ít hơn có $8+x$ quyển sau khi chuyển.}
+\loigiai{Ngăn nhiều hơn còn ${{8+a}}-x$ quyển.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Giải và trả lời}
+\muctieu{Giải phương trình, đối chiếu nghiệm với điều kiện của ẩn và trả lời đúng đại lượng được hỏi.}
+\yccd{8.A8 · Giải quyết được một số vấn đề thực tiễn gắn với phương trình bậc nhất.}
+\kinang{k8-b26:3}
+
+\mannho{Đối chiếu điều kiện}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Gọi $x$ là số học sinh trong một nhóm. Phương trình cho $x=-{{a}}$. Có nhận giá trị này không?
+\choice{\True Loại vì số học sinh không thể âm.}{Nhận vì $-{{a}}$ là số nguyên. \sai{Số nguyên âm không dùng để đếm học sinh.}}
+\loigiai{$-{{a}}$ có thể là nghiệm của phương trình, nhưng không thỏa mãn điều kiện của bài toán.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(5,6,7)
+Có ${{a}}$ vé và ít nhất một vé được bán. Kéo giá trị có thể nhận làm số vé đã bán. \dien{${{a}}$}
+\thenhieu{${{a+1}}$}{$0$}
+\loigiai{Có thể bán hết ${{a}}$ vé. Số vé bán không thể vượt quá số vé có sẵn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(0.5,1.5,2.5)
+Gọi $x$ là thời gian xe chạy, tính bằng giờ. Phương trình cho $x={{a}}$. Chọn kết luận.
+\choice{\True Nhận vì thời gian là số dương.}{Loại vì thời gian phải là số nguyên. \sai{Thời gian tính bằng giờ có thể là số thập phân.}}
+\loigiai{$x={{a}}>0$ nên thỏa mãn điều kiện của ẩn.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(8,9,10)
+Kho có ${{a}}$ chiếc ghế. Kéo mỗi giá trị $x$ vào nhóm phù hợp nếu $x$ là số ghế lấy ra và có lấy ghế.
+\nhom{Nhận}{$2$}
+\nhom{Loại}{${{a-0.5}}$ \sai{Số ghế phải là số nguyên.}}{${{a+2}}$ \sai{Không thể lấy nhiều hơn số ghế đang có.}}
+\loigiai{Số ghế lấy ra phải là số nguyên từ $1$ đến ${{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Xô chứa tối đa $10$ lít. Phương trình cho lượng nước sau khi rót là $10$ lít. Giá trị đó có phù hợp không?
+\choice{\True Có, vì lượng nước có thể bằng sức chứa tối đa.}{Không, vì lượng nước phải nhỏ hơn sức chứa tối đa. \sai{Xô có thể được rót đầy.}}
+\loigiai{$10$ lít vừa bằng sức chứa của xô.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(12,13,14)
+Giá vé trẻ em chỉ áp dụng cho người dưới ${{a}}$ tuổi. Kéo giá trị tuổi phù hợp. \dien{${{a-1}}$}
+\thenhieu{${{a}}$}{${{a+1}}$}
+\loigiai{“Dưới ${{a}}$ tuổi” nghĩa là tuổi phải nhỏ hơn ${{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(15,16,17)
+Một bạn phải đọc hết ${{a}}$ trang và đã đọc một phần. Phương trình cho số trang còn lại là ${{a}}$. Chọn kết luận.
+\choice{\True Loại vì số trang còn lại phải ít hơn ${{a}}$.}{Nhận vì số trang còn lại có thể bằng tổng số trang. \sai{Bạn đã đọc một phần nên số trang còn lại giảm.}}
+\loigiai{Vì đã đọc một phần, số trang còn lại nhỏ hơn số trang cần đọc lúc đầu.}
+\end{ex}
+
+\mannho{Trả lời đúng đại lượng}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(4,5,6)
+Lớp A góp $x$ quyển sách, lớp B góp nhiều hơn $3$ quyển. Biết $x={{a}}$, chọn số sách lớp B góp.
+\choice{\True ${{a+3}}$ quyển}{${{a}}$ quyển \sai{Đây là số sách của lớp A.}}{${{a-3}}$ quyển \sai{Lớp B góp nhiều hơn nên cần cộng $3$.}}
+\loigiai{Lớp B góp ${{a}}+3={{a+3}}$ quyển.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hai giỏ có số cam như sơ đồ, biết $x=12$. Kéo số cam ở giỏ B. \dien{$17$}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[left] at (0,.95) {Giỏ A};
+\node[left] at (0,.25) {Giỏ B};
+\draw[fill=orange!18] (0,.7) rectangle (2.4,1.2);
+\draw[fill=orange!18] (0,0) rectangle (3.4,.5);
+\draw (2.4,0) -- (2.4,.5);
+\node at (1.2,.95) {$x$};
+\node at (1.2,.25) {$x$};
+\node at (2.9,.25) {$5$};
+\end{tikzpicture}
+\thenhieu{$12$}{$7$}
+\loigiai{Giỏ B có $x+5=12+5=17$ quả cam.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(7,8,9)
+Gọi $x$ là số bút trong mỗi hộp. Có $3$ hộp như nhau. Biết $x={{a}}$, chọn tổng số bút.
+\choice{\True ${{3*a}}$ chiếc}{${{a}}$ chiếc \sai{Đây là số bút của một hộp.}}{${{a+3}}$ chiếc \sai{Ba hộp như nhau nên nhân số bút mỗi hộp với $3$.}}
+\loigiai{Ba hộp có tất cả $3\cdot{{a}}={{3*a}}$ chiếc bút.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6,7,8)
+Lan cần đọc $19$ trang và đã đọc $x$ trang. Biết $x={{a}}$, Lan còn bao nhiêu trang chưa đọc?
+\shortans{{{19-a}}}
+\saithuong{{{a}}}{Đó là số trang đã đọc. Hãy lấy tổng số trang trừ đi số trang đã đọc.}
+\loigiai{Lan còn $19-{{a}}={{19-a}}$ trang.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(14,16,19)
+Tổ Một trồng $x$ cây. Tổ Hai trồng gấp đôi và tổ Ba trồng gấp ba tổ Một. Biết $x={{a}}$, nối mỗi tổ với số cây đã trồng.
+\pair{Tổ Hai}{${{2*a}}$}
+\pair{Tổ Ba}{${{3*a}}$}
+\loigiai{Tổ Hai trồng $2\cdot{{a}}={{2*a}}$ cây và tổ Ba trồng $3\cdot{{a}}={{3*a}}$ cây.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(15,16,17)
+Gọi $x$ là tuổi chị. Em kém chị $14$ tuổi. Biết $x={{a}}$, chọn tuổi em.
+\choice{\True ${{a-14}}$ tuổi}{${{a}}$ tuổi \sai{Đây là tuổi chị.}}{${{a+14}}$ tuổi \sai{Em ít tuổi hơn chị nên phải trừ $14$.}}
+\loigiai{Em ${{a}}-14={{a-14}}$ tuổi.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Một xe buýt có $x$ khách trước khi dừng. Có $7$ khách lên và không có khách xuống. Biết $x=23$, sau khi dừng xe có \dien{$30$} khách.
+\thenhieu{$23$}{$16$}
+\loigiai{Sau khi đón thêm khách, xe có $23+7=30$ khách.}
+\end{exdien}
+
+\mannho{Giải trọn bài toán}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2,3,4)
+Xe đi đều $12$ kilômét trên giờ và đi được ${{12*a}}$ kilômét. Xe đã đi mấy giờ?
+\shortans{{{a}}}
+\saithuong{{{12*a}}}{Đó là quãng đường. Hãy chia quãng đường cho vận tốc.}
+\loigiai{Gọi $x>0$ là số giờ đi. Từ $12x={{12*a}}$ được $x={{a}}$. Vậy xe đi ${{a}}$ giờ.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5,6,7)
+Mỗi giờ máy đóng được $6$ hộp. Máy đóng ${{6*a}}$ hộp trong mấy giờ?
+\shortans{{{a}}}
+\saithuong{{{a*6-6}}}{Trừ $6$ chỉ cho số hộp còn lại sau giờ đầu.}
+\loigiai{Gọi $x>0$ là số giờ máy làm. Từ $6x={{6*a}}$ được $x={{a}}$. Vậy máy làm ${{a}}$ giờ.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(8,9,10)
+Một xe đi đều ${{a+4}}$ kilômét mỗi giờ. Trong một giờ, xe đi hơn bạn chạy bộ $4$ kilômét. Bạn chạy bộ đi \dien{${{a}}$} kilômét trong một giờ.
+\thenhieu{${{a+4}}$}{${{a+8}}$}
+\loigiai{Gọi $x>0$ là quãng đường bạn chạy trong một giờ. Từ $x+4={{a+4}}$ được $x={{a}}$ kilômét.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(12,13,14)
+Hai bạn gấp được tất cả ${{2*a-4}}$ con hạc giấy. Lan gấp nhiều hơn Mai $4$ con. Lan gấp được bao nhiêu con?
+\shortans{{{a}}}
+\saithuong{{{a-4}}}{Đây là số hạc Mai gấp. Đề hỏi số hạc Lan gấp.}
+\saithuong{{{a-2}}}{Chia đôi tổng chỉ cho số hạc trung bình của hai bạn.}
+\loigiai{Gọi $x$ là số hạc Lan gấp, $x$ là số nguyên lớn hơn $4$. Từ $x+(x-4)={{2*a-4}}$ được $x={{a}}$, thỏa mãn điều kiện.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b26:1}
+%@ a = chon(3,4,5)
+Một can có $x$ lít nước. Rót thêm ${{a}}$ lít thì can chứa \dien{$x+{{a}}$} lít.
+\thenhieu{$x-{{a}}$}{${{a}}x$}
+\loigiai{Rót thêm thì cộng lượng nước rót thêm vào lượng nước ban đầu.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b26:2}
+%@ a = chon(5,6,7)
+Mỗi hàng có $x$ ghế. Có ${{a}}$ hàng như nhau, tất cả ${{4*a}}$ ghế. Chọn phương trình.
+\choice{\True ${{a}}x={{4*a}}$}{$x+{{a}}={{4*a}}$ \sai{Các hàng bằng nhau nên nhân số ghế mỗi hàng với số hàng.}}
+\loigiai{Tổng số ghế bằng số ghế mỗi hàng nhân với số hàng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+\kn{k8-b26:3}
+%@ a = chon(9,10,11)
+Giỏ trên có $x$ quả, giỏ dưới ít hơn $2$ quả. Biết $x={{a}}$, nối mỗi giỏ với số quả tương ứng.
+\pair{Giỏ trên}{${{a}}$}
+\pair{Giỏ dưới}{${{a-2}}$}
+\loigiai{Giỏ dưới có ${{a}}-2={{a-2}}$ quả.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+\kn{k8-b26:1}
+%@ a = chon(20,25,30)
+Xe đi đều với vận tốc $x$ kilômét trên giờ và đã đi ${{a}}$ kilômét. Chọn thời gian đi, tính bằng giờ.
+\choice{\True $\dfrac{{{a}}}{x}$}{${{a}}x$ \sai{Muốn tìm thời gian, chia quãng đường cho vận tốc.}}{$\dfrac{x}{{{a}}}$ \sai{Đặt quãng đường ở tử số.}}
+\loigiai{Chia ${{a}}$ kilômét cho $x$ kilômét trên giờ.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k8-b26:2}
+%@ a = chon(3,5,7)
+Nga $x$ tuổi, em kém Nga ${{a}}$ tuổi. Hai chị em có tổng số tuổi là ${{20+a}}$. Chạm vào dòng sai.
+\dong{Tuổi em là $x-{{a}}$.}
+\dongsai{Phương trình là $x-(x-{{a}})={{20+a}}$.}{Đề cho tổng nên cần cộng hai số tuổi.}
+\loigiai{Phương trình đúng là $x+(x-{{a}})={{20+a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b26:3}
+%@ a = chon(2,3,4)
+Hai bạn đi xe đạp xuất phát cùng lúc từ hai đầu đoạn đường dài ${{25*a}}$ kilômét và đi đều về phía nhau. Mỗi giờ hai bạn đi được lần lượt $12$ và $13$ kilômét. Sau mấy giờ hai bạn gặp nhau?
+\shortans{{{a}}}
+\saithuong{{{25*a}}}{Đó là quãng đường. Mỗi giờ hai bạn đi được tổng cộng $25$ kilômét.}
+\loigiai{Gọi $x>0$ là số giờ đến khi gặp. Từ $12x+13x={{25*a}}$ được $x={{a}}$ giờ.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k8-b26:3}
+%@ a = chon(15,16,17)
+Hai kệ có tổng cộng ${{2*a-6}}$ quyển sách. Kệ trên nhiều hơn kệ dưới $6$ quyển. Kệ trên có bao nhiêu quyển?
+\shortans{{{a}}}
+\saithuong{{{a-6}}}{Đây là số sách ở kệ dưới.}
+\saithuong{{{a-3}}}{Lấy tổng chia đôi chỉ cho số sách trung bình mỗi kệ.}
+\loigiai{Gọi $x$ là số sách kệ trên, $x$ là số nguyên lớn hơn $6$. Từ $x+(x-6)={{2*a-6}}$ được $x={{a}}$, thỏa mãn điều kiện.}
+\end{exfb}
+
+\end{tram}

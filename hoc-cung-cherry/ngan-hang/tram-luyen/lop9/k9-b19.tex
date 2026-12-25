@@ -1,0 +1,910 @@
+% =====================================================================
+% Toán 9 · Chương VI. Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k9.md
+% Mã bài: k9-b19 · phan: dai-so
+% =====================================================================
+\chude{Phương trình bậc hai một ẩn}
+
+\begin{tram}{Giải phương trình bậc hai khuyết}
+\muctieu{Đọc hệ số và giải phương trình bậc hai khuyết.}
+\yccd{Nhận biết được phương trình bậc hai một ẩn và giải được phương trình bậc hai khuyết.}
+\kinang{k9-b19:1}
+
+\mannho{Đọc a, b, c}
+\begin{exfbs}
+\muc{1}
+%@ a = chon(2,3,4)
+Điền các hệ số $a,b,c$ của phương trình ${{a}}x^2-5=0$.
+\oso{$a=$}{{{{a}}}}
+\oso{$b=$}{0}
+\oso{$c=$}{-5}
+\loigiai{Hệ số của $x^2$ là ${{a}}$, hệ số của $x$ là $0$ và số hạng tự do là $-5$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(2,3,4)
+Tìm hệ số $b$ của phương trình $x^2-{{b}}x+1=0$.
+\shortans{{{{-b}}}}
+\saithuong{{{{b}}}}{Lấy cả dấu đứng trước số khi đọc hệ số của $x$.}
+\loigiai{Số nhân với $x$ là ${{-b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ c = chon(5,6,7)
+Phương trình $-2x^2+x+{{c}}=0$ có hệ số $c=$ \dien{${{c}}$}.
+\thenhieu{${{-c}}$}{$1$}
+\loigiai{Hệ số $c$ là số hạng tự do, bằng ${{c}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(3,4,5)
+Nối các hệ số của phương trình $-{{a}}x^2+2x-1=0$ với giá trị tương ứng.
+\pair{$a$}{${{-a}}$}
+\pair{$b$}{$2$}
+\pair{$c$}{$-1$}
+\loigiai{Đọc lần lượt hệ số của $x^2$, hệ số của $x$ và số hạng tự do.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Phương trình $3x^2-7x=0$ có hệ số nào bằng $0$?
+\choice{\True Hệ số $c$}{Hệ số $b$ \sai{Số hạng $-7x$ vẫn xuất hiện.}}
+\loigiai{Không có số hạng tự do nên $c=0$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(6,7,8)
+Bạn An đọc hệ số của phương trình ${{a}}x^2-x+4=0$. Chạm vào dòng sai.
+\dong{$a={{a}}$}
+\dongsai{$b=1$}{Số hạng $-x$ có hệ số âm.}
+\dong{$c=4$}
+\loigiai{Vì $-x=(-1)x$ nên $b=-1$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+Điền các hệ số $a,b,c$ của phương trình $6-3x-2x^2=0$.
+\oso{$a=$}{-2}
+\oso{$b=$}{-3}
+\oso{$c=$}{6}
+\loigiai{Nhận hệ số theo số hạng đi cùng, dù $x^2$ đứng cuối.}
+\end{exfbs}
+
+\mannho{Khi nào là bậc hai}
+\begin{ex}
+\muc{1}
+%@ m = chon(2,3,4)
+Khi nào $(m-{{m}})x^2+x-1=0$ là phương trình bậc hai một ẩn $x$?
+\choice{\True $m\ne {{m}}$}{$m={{m}}$ \sai{Nếu hệ số của $x^2$ bằng không thì phương trình chỉ còn bậc nhất.}}
+\loigiai{Cần $m-{{m}}\ne 0$, tức là $m\ne {{m}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Để $ax^2+bx+c=0$ là phương trình bậc hai một ẩn, cần \dien{$a\ne 0$}.
+\thenhieu{$b\ne 0$}{$c\ne 0$}
+\loigiai{Số hạng bậc hai phải có hệ số khác $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ m = chon(2,3,4)
+Với giá trị nào của $m$ thì $(m+{{m}})x^2-2x+1=0$ không còn là phương trình bậc hai một ẩn $x$?
+\shortans{{{{-m}}}}
+\saithuong{{{{m}}}}{Khi chuyển số hạng tự do sang vế kia, nhớ đổi dấu.}
+\loigiai{Giải $m+{{m}}=0$ được $m={{-m}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,4,5)
+Phương trình nào là phương trình bậc hai một ẩn?
+\choice{\True $-{{a}}x^2=0$}{${{a}}x+1=0$ \sai{Số mũ cao nhất của $x$ trong phương trình này là một.}}
+\loigiai{Hệ số của $x^2$ trong phương trình $-{{a}}x^2=0$ khác $0$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(5,6,7)
+Kéo mỗi phương trình theo ẩn $x$ vào đúng nhóm.
+\nhom{Bậc hai}{${{a}}x^2+1=0$}{$-x^2=0$}
+\nhom{Bậc nhất}{${{a}}x-1=0$}
+\loigiai{Phương trình bậc hai có số hạng $x^2$ với hệ số khác $0$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(2,3,4)
+Chạm vào dòng sai khi nhận xét phương trình $x^2-{{a}}x=0$.
+\dong{Hệ số $a$ bằng $1$.}
+\dong{Hệ số $c$ bằng $0$.}
+\dongsai{Phương trình không phải bậc hai vì $c=0$.}{Bậc của phương trình được xác định bởi số mũ cao nhất còn lại.}
+\loigiai{Hệ số của $x^2$ bằng $1$, nên đây là phương trình bậc hai.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ m = chon(5,6,7)
+Điều kiện nào để $({{m}}-m)x^2+mx+2=0$ là phương trình bậc hai một ẩn $x$?
+\choice{\True $m\ne {{m}}$}{$m\ne 0$ \sai{Hãy xét hệ số của $x^2$, vì hệ số của $x$ có thể bằng không.}}
+\loigiai{Cần ${{m}}-m\ne 0$, tức là $m\ne {{m}}$.}
+\end{ex}
+
+\mannho{Khuyết c}
+\begin{exfbs}
+\muc{1}
+%@ n = chon(4,5)
+Phương trình $x^2-{{n}}x=0$ có hai nghiệm. Điền nghiệm nhỏ rồi đến nghiệm lớn.
+\oso{Nghiệm nhỏ}{0}
+\oso{Nghiệm lớn}{{{{n}}}}
+\loigiai{Từ $x(x-{{n}})=0$ suy ra $x=0$ hoặc $x={{n}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(2,3)
+Điền thừa số để $x^2+{{n}}x=x\cdot$ \dien{$(x+{{n}})$}.
+\thenhieu{$(x-{{n}})$}{${{n}}x$}
+\loigiai{Đặt $x$ làm nhân tử chung, còn lại $x+{{n}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(4,5,6)
+Tìm nghiệm khác $0$ của phương trình $x(x+{{n}})=0$.
+\shortans{{{{-n}}}}
+\saithuong{{{{n}}}}{Chuyển số hạng tự do sang vế kia và đổi dấu.}
+\loigiai{Nghiệm khác $0$ thỏa mãn $x+{{n}}=0$, nên $x={{-n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Chọn phương trình tích tương đương với $2x^2-6x=0$.
+\choice{\True $x(2x-6)=0$}{$x(2x+6)=0$ \sai{Khi đặt nhân tử chung, giữ dấu của từng số hạng.}}
+\loigiai{Đặt $x$ làm nhân tử chung, được $x(2x-6)=0$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(7,8)
+Từ $x(x-{{n}})=0$ và $x\ne 0$, suy ra \dien{$x={{n}}$}.
+\thenhieu{$x={{-n}}$}{$x=0$}
+\loigiai{Khi $x\ne 0$, thừa số $x-{{n}}$ phải bằng $0$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Bạn An giải $x^2+x=0$. Chạm vào dòng sai.
+\dong{$x(x+1)=0$}
+\dongsai{Chia hai vế cho $x$ và kết luận chỉ có nghiệm $x=-1$.}{Chia cho $x$ làm mất trường hợp $x=0$.}
+\loigiai{Hai nghiệm là $0$ và $-1$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ n = chon(2,3)
+Phương trình $x(2x+{{2*n}})=0$ có hai nghiệm. Điền nghiệm nhỏ rồi đến nghiệm lớn.
+\oso{Nghiệm nhỏ}{{{{-n}}}}
+\oso{Nghiệm lớn}{0}
+\loigiai{Từ $2x+{{2*n}}=0$ được $x={{-n}}$. Thừa số $x$ cho nghiệm $0$.}
+\end{exfbs}
+
+\mannho{Khuyết b}
+\begin{exfbs}
+\muc{2}
+%@ n = chon(4,5)
+Điền nghiệm âm và nghiệm dương của phương trình $x^2={{n*n}}$.
+\oso{Nghiệm âm}{{{{-n}}}}
+\oso{Nghiệm dương}{{{{n}}}}
+\loigiai{Cả ${{-n}}$ và ${{n}}$ đều có bình phương bằng ${{n*n}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3)
+Phương trình $x^2={{n*n}}$ có nghiệm $x={{n}}$ và \dien{$x={{-n}}$}.
+\thenhieu{$x=0$}{$x={{-n*n}}$}
+\loigiai{Nghiệm còn lại là số đối của ${{n}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(3,4)
+Chia hai vế của phương trình $2x^2={{2*n*n}}$ cho $2$. Vế phải bằng bao nhiêu?
+\shortans{{{{n*n}}}}
+\saithuong{{{{2*n*n}}}}{Cần chia cả vế phải cho hệ số của $x^2$.}
+\loigiai{Vế phải bằng ${{2*n*n}}:2={{n*n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Phương trình $x^2=1$ có những nghiệm nào?
+\choice{\True $x=-1$ và $x=1$}{Chỉ có $x=1$ \sai{Số đối của nghiệm dương có cùng bình phương.}}
+\loigiai{Cả $-1$ và $1$ đều có bình phương bằng $1$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(5,6)
+Bạn Bình giải $x^2-{{n*n}}=0$. Chạm vào dòng sai.
+\dong{$x^2={{n*n}}$}
+\dongsai{Phương trình chỉ có một nghiệm là $x={{n}}$.}{Số đối của nghiệm dương cũng thỏa mãn phương trình.}
+\loigiai{Phương trình có hai nghiệm ${{-n}}$ và ${{n}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+Điền nghiệm âm và nghiệm dương của phương trình $x^2=\dfrac14$.
+\oso{Nghiệm âm}{-1/2}
+\oso{Nghiệm dương}{1/2}
+\loigiai{Bình phương của cả $-\dfrac12$ và $\dfrac12$ đều bằng $\dfrac14$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(6,7)
+Nối mỗi phương trình với hai nghiệm của nó.
+\pair{$x^2={{n*n}}$}{$-{{n}}$ và ${{n}}$}
+\pair{$x^2={{(n+1)*(n+1)}}$}{$-{{n+1}}$ và ${{n+1}}$}
+\loigiai{Lấy căn bậc hai số học của vế phải rồi lấy thêm số đối của kết quả đó.}
+\end{exmatch}
+
+\mannho{Vô nghiệm}
+\begin{expl}
+\muc{2}
+%@ n = chon(2,3,4)
+Kéo mỗi phương trình vào đúng nhóm.
+\nhom{Có nghiệm}{$x^2-{{n*n}}=0$}
+\nhom{Vô nghiệm}{$x^2+{{n*n}}=0$}{$2x^2+1=0$}
+\loigiai{Bình phương của một số thực không thể bằng số âm.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(5,6,7)
+Vì sao phương trình $x^2=-{{n}}$ vô nghiệm?
+\choice{\True Bình phương của một số thực không âm.}{Mọi phương trình khuyết $b$ đều vô nghiệm. \sai{Khi vế phải dương, phương trình dạng này có hai nghiệm.}}
+\loigiai{Vế trái không âm còn vế phải âm.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3,4)
+Với $-x^2-{{n}}=0$, chuyển vế rồi đổi dấu hai vế được $x^2=$ \dien{${{-n}}$}.
+\thenhieu{${{n}}$}{$0$}
+\loigiai{Từ $-x^2={{n}}$ suy ra $x^2={{-n}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(2,3,4)
+Nối mỗi phương trình với số nghiệm thực.
+\pair{$x^2=-{{n}}$}{Không có nghiệm}
+\pair{$x^2=0$}{Một nghiệm}
+\pair{$x^2={{n*n}}$}{Hai nghiệm phân biệt}
+\loigiai{Xét vế phải âm, bằng $0$ hay dương.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(2,3,4)
+Bạn An giải ${{n}}x^2+{{n}}=0$. Chạm vào dòng sai.
+\dong{${{n}}x^2={{-n}}$}
+\dongsai{$x^2=1$}{Chia một số âm cho một số dương được số âm.}
+\loigiai{Ta có $x^2=-1$, nên phương trình vô nghiệm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Đồ thị màu xanh biểu diễn $y=x^2$. Dựa vào hình, phương trình $x^2=-2$ có bao nhiêu nghiệm?
+\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[->] (-2.35,0) -- (2.4,0) node[right] {$x$};
+\draw[->] (0,-2.45) -- (0,4.6) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[gray,densely dashed] (-2.2,-2) -- (2.2,-2) node[right] {$y=-2$};
+\draw[teal,thick,domain={-2}:{2},samples=45] plot (\x,{(\x)^2});
+\end{tikzpicture}
+\shortans{0}
+\saithuong{2}{Hãy đếm giao điểm với đường ngang nét đứt thay vì nhìn hai nhánh của parabol.}
+\loigiai{Đồ thị $y=x^2$ không cắt đường thẳng $y=-2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Phương trình nào vô nghiệm?
+\choice{\True $-2x^2-8=0$}{$-2x^2+8=0$ \sai{Chuyển số hạng tự do rồi chia hai vế cho hệ số âm để xét dấu của vế phải.}}
+\loigiai{Từ $-2x^2-8=0$ suy ra $x^2=-4$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Giải bằng công thức nghiệm}
+\muctieu{Tính biệt thức, xét số nghiệm và dùng công thức nghiệm.}
+\yccd{Giải được phương trình bậc hai một ẩn bằng công thức nghiệm hoặc công thức nghiệm thu gọn.}
+\kinang{k9-b19:2}
+
+\mannho{Tính biệt thức}
+\begin{exfb}
+\muc{1}
+%@ k = chon(2,3)
+Tính biệt thức $\Delta$ của phương trình $x^2-{{2*k}}x+{{k+1}}=0$.
+\shortans{{{4*k*k-4*(k+1)}}}
+\saithuong{{{4*k*k}}}{Còn phải trừ tích $4ac$.}
+\loigiai{$\Delta=({{-2*k}})^2-4\cdot{{k+1}}={{4*k*k-4*(k+1)}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ c = chon(4,5,6)
+Điền số còn thiếu trong công thức tính biệt thức của $x^2+2x-{{c}}=0$. $\Delta=2^2-4\cdot1\cdot$ \dien{$({{-c}})$}.
+\thenhieu{${{c}}$}{$2$}
+\loigiai{Số hạng tự do là ${{-c}}$, nên cần thay cả dấu âm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2,3,4)
+Biểu thức nào tính đúng biệt thức của phương trình ${{a}}x^2-3x+1=0$?
+\choice{\True $(-3)^2-4\cdot{{a}}\cdot1$}{$-3^2-4\cdot{{a}}\cdot1$ \sai{Cần đặt cả hệ số âm trong ngoặc trước khi bình phương.}}
+\loigiai{Thay $a={{a}}, b=-3, c=1$ vào $\Delta=b^2-4ac$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(2,3)
+Tính biệt thức $\Delta$ của phương trình $x^2+2x+{{n}}=0$.
+\shortans{{{{4-4*n}}}}
+\saithuong{{{{4+4*n}}}}{Công thức dùng phép trừ tích, không dùng phép cộng.}
+\loigiai{$\Delta=4-4\cdot{{n}}={{4-4*n}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2,3)
+Nối mỗi phương trình với biệt thức $\Delta$ tương ứng.
+\pair{$x^2-{{n}}=0$}{${{4*n}}$}
+\pair{$x^2+{{n+1}}=0$}{${{-4*(n+1)}}$}
+\loigiai{Cả hai phương trình đều có $a=1$, $b=0$ nên $\Delta=-4c$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Bạn An tính biệt thức của $2x^2+x-3=0$. Chạm vào dòng sai.
+\dong{$a=2$, $b=1$, $c=-3$.}
+\dongsai{$\Delta=1-4\cdot2\cdot3$.}{Số hạng tự do mang dấu âm.}
+\loigiai{$\Delta=1-4\cdot2\cdot(-3)=25$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Tính biệt thức $\Delta$ của phương trình $2x^2+4x+2=0$.
+\shortans{0}
+\saithuong{8}{Tích cần trừ phải gồm cả hệ số của $x^2$ và số hạng tự do.}
+\loigiai{$\Delta=16-4\cdot2\cdot2=0$.}
+\end{exfb}
+
+\mannho{Số nghiệm theo biệt thức}
+\begin{exmatch}
+\muc{1}
+Nối dấu của biệt thức $\Delta$ với kết luận về nghiệm.
+\pair{$\Delta<0$}{Vô nghiệm}
+\pair{$\Delta=0$}{Có nghiệm kép}
+\pair{$\Delta>0$}{Có hai nghiệm phân biệt}
+\loigiai{Số nghiệm thực được xác định bởi dấu của $\Delta$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ n = chon(2,3,4)
+Kéo mỗi giá trị của biệt thức $\Delta$ vào nhóm đúng.
+\nhom{Vô nghiệm}{${{-n}}$}
+\nhom{Một nghiệm kép}{$0$}
+\nhom{Hai nghiệm phân biệt}{${{n*n}}$}
+\loigiai{Biệt thức âm, bằng không và dương lần lượt cho các kết luận trên.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(2,3,4)
+Biết biệt thức $\Delta=4-{{4*n}}$ của một phương trình bậc hai. Phương trình có bao nhiêu nghiệm thực?
+\choice{\True Không có nghiệm thực.}{Có hai nghiệm phân biệt. \sai{Cần so sánh hai số trong hiệu trước khi kết luận.}}
+\loigiai{Vì $4<{{4*n}}$ nên $\Delta<0$ và phương trình vô nghiệm.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(2,3,4)
+Một phương trình bậc hai có biệt thức $\Delta={{n*n}}$. Số nghiệm thực phân biệt là \dien{$2$}.
+\thenhieu{$0$}{$1$}
+\loigiai{Biệt thức dương nên phương trình có hai nghiệm phân biệt.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ n = chon(2,3,4)
+Biết biệt thức của một phương trình bậc hai là $\Delta=1-{{n*n}}$. Chạm vào dòng sai.
+\dong{$1<{{n*n}}$.}
+\dong{$\Delta<0$.}
+\dongsai{Phương trình có nghiệm kép.}{Nghiệm kép chỉ xuất hiện khi biệt thức bằng không.}
+\loigiai{Biệt thức âm nên phương trình vô nghiệm.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Hình vẽ là đồ thị của $y=x^2-2$, $y=x^2$ và $y=x^2+2$. Nối mỗi đường với dấu của biệt thức của phương trình nhận được khi cho $y=0$.
+\begin{tikzpicture}[x=1cm,y=.70cm]
+\draw[->] (-2.45,0) -- (2.55,0) node[right] {$x$};
+\draw[->] (0,-2.45) -- (0,5.05) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[teal,thick,domain={-2.2}:{2.2},samples=45] plot (\x,{(\x)^2-2});
+\draw[teal,thick,domain={-2}:{2},samples=45] plot (\x,{(\x)^2});
+\draw[teal,thick,domain={-1.6}:{1.6},samples=45] plot (\x,{(\x)^2+2});
+\node[right] at (2.2,2.84) {$(1)$};
+\node[right] at (2,4) {$(2)$};
+\node[right] at (1.6,4.56) {$(3)$};
+\end{tikzpicture}
+\pair{Đường $(1)$}{$\Delta>0$}
+\pair{Đường $(2)$}{$\Delta=0$}
+\pair{Đường $(3)$}{$\Delta<0$}
+\loigiai{Ba đường có lần lượt hai, một và không có giao điểm với trục hoành.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(2,3,4)
+Biết biệt thức $\Delta={{n*n}}-{{n}}\cdot{{n}}$. Phương trình bậc hai có hai nghiệm phân biệt hay nghiệm kép?
+\choice{\True Nghiệm kép.}{Hai nghiệm phân biệt. \sai{Hai số hạng của hiệu bằng nhau.}}
+\loigiai{Biệt thức bằng $0$, nên phương trình có nghiệm kép.}
+\end{ex}
+
+\mannho{Biệt thức thu gọn khi b chẵn}
+\begin{exfb}
+\muc{2}
+%@ p = chon(3,4)
+Tính biệt thức thu gọn $\Delta'$ của phương trình $x^2-{{2*p}}x+5=0$.
+\shortans{{{{p*p-5}}}}
+\saithuong{{{{4*p*p-5}}}}{Dùng nửa hệ số của $x$ trước khi bình phương.}
+\loigiai{$b'={{-p}}$, nên $\Delta'=({{-p}})^2-5={{p*p-5}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ p = chon(2,3)
+Điền $b'$ khi tính biệt thức thu gọn của phương trình $x^2+{{2*p}}x-1=0$. \dien{${{p}}$}
+\thenhieu{${{2*p}}$}{${{-p}}$}
+\loigiai{Chia hệ số $b$ cho $2$ được $b'={{p}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ p = chon(3,4,5)
+Biết $b={{-2*p}}$. Nối mỗi kí hiệu với giá trị của nó.
+\pair{Hệ số $b$}{${{-2*p}}$}
+\pair{Nửa hệ số $b'$}{${{-p}}$}
+\loigiai{Chia hệ số $b$ cho $2$ được $b'={{-p}}$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Chọn biểu thức tính biệt thức thu gọn của ${{a}}x^2-4x-1=0$.
+\choice{\True $(-2)^2-{{a}}\cdot(-1)$}{$(-4)^2-{{a}}\cdot(-1)$ \sai{Số bình phương trong biệt thức thu gọn là nửa hệ số của $x$.}}
+\loigiai{Dùng $a={{a}}$, $b'=-2$ và $c=-1$ trong $\Delta'=(b')^2-ac$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(2,3)
+Tính biệt thức thu gọn $\Delta'$ của phương trình $x^2+{{2*p}}x+{{p*p+2}}=0$.
+\shortans{-2}
+\saithuong{2}{Lấy bình phương của $b'$ trừ tích $ac$ theo đúng thứ tự.}
+\loigiai{$\Delta'={{p*p}}-{{p*p+2}}=-2$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Bạn Bình tính biệt thức thu gọn của $2x^2-8x+3=0$. Chạm vào dòng sai.
+\dong{$b'=-4$.}
+\dong{$ac=6$.}
+\dongsai{$\Delta'=4\cdot16-6$.}{Không nhân bình phương của $b'$ với bốn khi dùng công thức thu gọn.}
+\loigiai{$\Delta'=(-4)^2-6=10$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Biết biệt thức thu gọn $\Delta'=4$. Tính biệt thức $\Delta$.
+\shortans{16}
+\saithuong{4}{Biệt thức gấp bốn lần biệt thức thu gọn.}
+\loigiai{$\Delta=4\Delta'=16$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+\begin{exloi}
+\muc{2}
+%@ b = chon(3,5,7)
+Biết $a=1$, $b={{-b}}$, $\Delta=1$. Chạm vào dòng sai khi dùng công thức nghiệm.
+\dong{$2a=2$.}
+\dong{$\sqrt{\Delta}=1$.}
+\dongsai{Hai tử số là ${{-b}}+1$ và ${{-b}}-1$.}{Tử số bắt đầu bằng số đối của hệ số $b$.}
+\loigiai{Vì $-b={{b}}$, hai tử số đúng là ${{b}}+1$ và ${{b}}-1$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ b = chon(2,4,6)
+Một phương trình có $b={{b}}$. Điền số đứng trước dấu $\pm$ trong tử số $-b\pm\sqrt{\Delta}$. \dien{${{-b}}$}
+\thenhieu{${{b}}$}{${{-b/2}}$}
+\loigiai{Tử số của công thức nghiệm dùng số đối của $b$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2,3,4)
+Với $a={{a}}$ và biệt thức $\Delta>0$, dòng nào viết sai mẫu số trong công thức nghiệm?
+\choice{\True $x_1=\dfrac{-b+\sqrt{\Delta}}{{{a}}}$}{$x_2=\dfrac{-b-\sqrt{\Delta}}{{{2*a}}}$ \sai{Mẫu số ở dòng này đã bằng hai lần hệ số $a$.}}
+\loigiai{Với $a={{a}}$, mẫu số ở cả hai nghiệm phải là ${{2*a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Bạn An dùng công thức nghiệm cho $x^2+2x+1=0$. Chạm vào dòng sai.
+\dong{$\Delta=0$.}
+\dong{Phương trình có nghiệm kép.}
+\dongsai{Nghiệm kép là $x=1$.}{Tử số của nghiệm kép là số đối của $b$.}
+\loigiai{Nghiệm kép là $x=\dfrac{-2}{2}=-1$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ p = chon(3,4,5)
+Biết $b={{2*p}}$ và $b'=b/2$. Nối mỗi công thức nghiệm với số đứng trước dấu $\pm$ trong tử số.
+\pair{Công thức dùng $\Delta$}{${{-2*p}}$}
+\pair{Công thức dùng $\Delta'$}{${{-p}}$}
+\loigiai{Công thức thường dùng $-b$, công thức thu gọn dùng $-b'$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Ở dòng $x=\dfrac{-6+\sqrt{9}}{2}$, bạn Bình thay $\sqrt{9}$ bằng $9$. Điền số đúng cần thay vào.
+\shortans{3}
+\saithuong{9}{Cần lấy căn bậc hai số học trước khi tính tử số.}
+\loigiai{$\sqrt{9}=3$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(2,3,4)
+Bạn Bình giải một phương trình bậc hai có $\Delta={{-n}}$. Chạm vào dòng sai.
+\dong{$\Delta<0$.}
+\dongsai{Dùng $\sqrt{{{n}}}$ trong công thức để tính hai nghiệm thực.}{Không lấy giá trị tuyệt đối của biệt thức để tiếp tục tính nghiệm.}
+\loigiai{Khi $\Delta<0$ thì phương trình vô nghiệm.}
+\end{exloi}
+
+\mannho{Giải trọn}
+\begin{exfbs}
+\muc{3}
+%@ n = chon(2,3)
+Phương trình $x^2-{{2*n+1}}x+{{n*(n+1)}}=0$ có $\Delta=1$. Điền hai nghiệm theo thứ tự tăng dần.
+\oso{Nghiệm nhỏ}{{{{n}}}}
+\oso{Nghiệm lớn}{{{{n+1}}}}
+\loigiai{Công thức cho hai nghiệm $\dfrac{{{2*n+1}}\pm1}{2}$, tức là ${{n}}$ và ${{n+1}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ n = chon(2,3)
+Phương trình $x^2+{{2*n}}x+{{n*n-1}}=0$ có $\Delta'=1$. Điền hai nghiệm. \dien{$x={{-n-1}}$ và $x={{-n+1}}$}
+\thenhieu{$x={{n-1}}$ và $x={{n+1}}$}{Chỉ có $x={{-n}}$}
+\loigiai{Dùng công thức thu gọn cho $x={{-n}}\pm1$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+Biết phương trình $2x^2-3x+1=0$ có $\Delta=1$. Điền hai nghiệm theo thứ tự tăng dần.
+\oso{Nghiệm nhỏ}{1/2}
+\oso{Nghiệm lớn}{1}
+\loigiai{Công thức cho $\dfrac{3-1}{4}=\dfrac12$ và $\dfrac{3+1}{4}=1$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{3}
+%@ n = chon(4,5)
+Phương trình $x^2+{{2*n}}x+{{n*n}}=0$ có $\Delta=0$. Chọn nghiệm kép.
+\choice{\True $x={{-n}}$}{$x={{n}}$ \sai{Khi biệt thức bằng không, tử số là số đối của hệ số $b$.}}
+\loigiai{Nghiệm kép là $x=\dfrac{{{-2*n}}}{2}={{-n}}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{3}
+%@ n = chon(3,4)
+Biết phương trình $x^2-2x-{{n*n-1}}=0$ có $\Delta'={{n*n}}$. Điền hai nghiệm theo thứ tự tăng dần.
+\oso{Nghiệm nhỏ}{{{{1-n}}}}
+\oso{Nghiệm lớn}{{{{1+n}}}}
+\loigiai{Công thức thu gọn cho $x=1\pm{{n}}$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{3}
+Bạn An giải $x^2+x-6=0$. Chạm vào dòng sai.
+\dong{$\Delta=25$.}
+\dong{$x_1=\dfrac{-1+5}{2}=2$.}
+\dongsai{$x_2=\dfrac{1-5}{2}=-2$.}{Cả hai nghiệm đều dùng cùng số đối của $b$.}
+\loigiai{Nghiệm còn lại là $\dfrac{-1-5}{2}=-3$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{3}
+Biết phương trình $2x^2+x-3=0$ có $\Delta=25$. Điền hai nghiệm theo thứ tự tăng dần.
+\oso{Nghiệm nhỏ}{-3/2}
+\oso{Nghiệm lớn}{1}
+\loigiai{Công thức cho $\dfrac{-1-5}{4}=-\dfrac32$ và $\dfrac{-1+5}{4}=1$.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Giải bằng máy tính cầm tay}
+\muctieu{Nhập đúng hệ số và đọc nghiệm trên màn hình máy tính cầm tay.}
+\yccd{Dùng được máy tính cầm tay để giải phương trình bậc hai một ẩn.}
+\kinang{k9-b19:3}
+
+\mannho{Nhập hệ số}
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3,4)
+Máy đã nhận $c=-1$ cho phương trình ${{a}}x^2-x-1=0$. Điền $a=$ \dien{${{a}}$} và $b=$ \dien{$-1$}.
+\thenhieu{$1$}
+\loigiai{Nhập hệ số của $x^2$, hệ số của $x$ và số hạng tự do theo thứ tự $a,b,c$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+%@ c = chon(2,3,4)
+Máy đã nhận $a=1$ cho phương trình $x^2+{{c}}=0$. Điền hai ô còn lại.
+\oso{$b=$}{0}
+\oso{$c=$}{{{{c}}}}
+\loigiai{Không có số hạng chứa $x$ nên nhập $b=0$. Nhập $c={{c}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+Chọn bộ hệ số $(a;b;c)$ để nhập cho phương trình $2x^2-3x+1=0$.
+\choice{\True $(2;-3;1)$}{$(2;3;1)$ \sai{Lấy cả dấu của hệ số đi với $x$.}}
+\loigiai{Nhập theo thứ tự $2$, $-3$, $1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5,6,7)
+Nối từng ô trên máy tính với giá trị cần nhập cho phương trình $2-4x+{{a}}x^2=0$.
+\pair{Ô $a$}{${{a}}$}
+\pair{Ô $b$}{$-4$}
+\pair{Ô $c$}{$2$}
+\loigiai{Ô $a$ dành cho hệ số của $x^2$, ô $b$ cho hệ số của $x$ và ô $c$ cho số hạng tự do.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(7,8,9)
+Để giải $x^2+2x={{n}}$ bằng máy tính, cần chuyển hết sang vế trái. Sau đó nhập số nào vào ô $c$?
+\shortans{{{{-n}}}}
+\saithuong{{{{n}}}}{Đổi dấu số hạng khi chuyển sang vế trái.}
+\loigiai{Dạng cần nhập là $x^2+2x-{{n}}=0$, nên nhập $c={{-n}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(3,4,5)
+Bạn An nhập hệ số để giải $-{{a}}x^2+2x=0$. Chạm vào dòng sai.
+\dongsai{Nhập $a={{a}}$.}{Nhập cả dấu âm của hệ số đi với $x^2$.}
+\dong{Nhập $b=2$.}
+\dong{Nhập $c=0$.}
+\loigiai{Ô $a$ cần nhập ${{-a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Máy đang chờ nhập $c$ cho phương trình $5x^2-2x=0$. Kéo số cần nhập. \dien{$0$}
+\thenhieu{$-2$}{$5$}
+\loigiai{Số hạng tự do khuyết, nên nhập $0$ vào ô $c$.}
+\end{exdien}
+
+\mannho{Đọc nghiệm}
+\begin{ex}
+\muc{1}
+Màn hình máy tính dưới đây cho kết quả khi giải $2x^2-x-1=0$. Giá trị nào là nghiệm nhỏ hơn?
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=4pt,thick,teal!65!black,fill=teal!7] (0,0) rectangle (4.5,1.65);
+\node[anchor=west] at (.35,1.20) {$x_1=1$};
+\node[anchor=west] at (.35,.49) {$x_2=-\dfrac12$};
+\end{tikzpicture}
+\choice{\True $-\dfrac12$}{$1$ \sai{So sánh một nghiệm âm với một nghiệm dương.}}
+\loigiai{Hai nghiệm là $1$ và $-\dfrac12$. Nghiệm âm nhỏ hơn nghiệm dương.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(3,4)
+Máy tính hiển thị $x_1={{n}}$ và $x_2={{-n-1}}$. Điền nghiệm âm.
+\shortans{{{{-n-1}}}}
+\saithuong{{{{n}}}}{Kiểm tra dấu của từng kết quả trên màn hình.}
+\loigiai{Nghiệm có dấu âm là ${{-n-1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(2,3)
+Máy tính hiển thị $x_1={{-n}}$ và $x_2={{n+1}}$. Điền nghiệm lớn hơn. \dien{${{n+1}}$}
+\thenhieu{${{-n}}$}{${{n}}$}
+\loigiai{Nghiệm dương ${{n+1}}$ lớn hơn nghiệm âm ${{-n}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ n = chon(2,3,4)
+Máy hiển thị $x_1=0$ và $x_2={{-n}}$. Nối mỗi vị trí với giá trị trên màn hình.
+\pair{Nghiệm $x_1$}{$0$}
+\pair{Nghiệm $x_2$}{${{-n}}$}
+\loigiai{Chỉ số dưới cho biết vị trí hiển thị của mỗi nghiệm, không cho biết thứ tự lớn nhỏ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(5,6,7)
+Ở chế độ nghiệm thực, máy báo $x_1=x_2={{n}}$. Chọn kết luận đúng.
+\choice{\True Phương trình có nghiệm kép.}{Phương trình có hai nghiệm phân biệt. \sai{Hai giá trị trùng nhau, nên chỉ cho một nghiệm thực.}}
+\loigiai{Khi $x_1=x_2$, phương trình có nghiệm kép.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Máy hiển thị $x_1=1$ và $x_2=-2$. Bạn Bình ghi lại kết quả. Chạm vào dòng sai.
+\dong{Nghiệm $x_1$ là $1$.}
+\dongsai{Nghiệm $x_2$ là $2$.}{Khi chép nghiệm $x_2$, nhớ cả dấu âm.}
+\loigiai{Máy cho hai nghiệm $1$ và $-2$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(2,3,4)
+Máy hiển thị $x_1=\dfrac1{{{n}}}$ và $x_2=2$. Chọn cặp nghiệm đúng theo thứ tự $x_1$, $x_2$.
+\choice{\True $\dfrac1{{{n}}}$ và $2$}{${{n}}$ và $2$ \sai{Đọc rõ tử số và mẫu số ở nghiệm thứ nhất.}}
+\loigiai{Nghiệm đầu tiên có tử số $1$ và mẫu số ${{n}}$.}
+\end{ex}
+
+\mannho{Bẫy nhập dấu}
+\begin{exloi}
+\muc{2}
+Bạn An nhập hệ số để giải $2x^2-x-1=0$. Chạm vào dòng sai.
+\dong{Nhập $a=2$.}
+\dongsai{Nhập $b=1$.}{Số hạng $-x$ có hệ số âm.}
+\dong{Nhập $c=-1$.}
+\loigiai{Nhập $b=-1$ vì $-x=(-1)x$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(2,3,4)
+Để giải $x^2+2x={{n}}$ bằng máy tính, cần nhập $c=$ \dien{${{-n}}$}.
+\thenhieu{${{n}}$}{$2$}
+\loigiai{Chuyển ${{n}}$ sang vế trái thành ${{-n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(5,6,7)
+Để giải $-{{n}}x^2+3x+1=0$, cần nhập số nào vào ô $a$?
+\choice{\True ${{-n}}$}{${{n}}$ \sai{Giữ cả dấu đứng trước hệ số của $x^2$.}}
+\loigiai{Hệ số của $x^2$ là ${{-n}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(3,4,5)
+Bạn Bình nhập các hệ số của $x^2+{{n}}x-2=0$. Chạm vào dòng sai.
+\dong{Nhập $a=1$.}
+\dongsai{Nhập $b={{-n}}$.}{Số hạng chứa $x$ đã có dấu dương.}
+\dong{Nhập $c=-2$.}
+\loigiai{Giữ dấu dương của hệ số $b={{n}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ n = chon(2,3,4)
+Nối mỗi phương trình với hệ số $c$ cần nhập.
+\pair{$x^2+x-{{n+4}}=0$}{${{-n-4}}$}
+\pair{$x^2+x+{{n+4}}=0$}{${{n+4}}$}
+\pair{$x^2+x=0$}{$0$}
+\loigiai{Đọc số hạng tự do cùng dấu của nó. Nếu khuyết số hạng tự do thì nhập $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(2,3)
+Để giải $x^2-{{2*n}}x-1=0$, bạn An nhập $b={{-n}}$. Điền hệ số đúng cần nhập thay thế.
+\shortans{{{{-2*n}}}}
+\saithuong{{{{-n}}}}{Máy cần hệ số đầy đủ của $x$, không dùng nửa hệ số.}
+\loigiai{Hệ số của $x$ là ${{-2*n}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Bạn Bình nhập $(1;-2;3)$ theo thứ tự $(a;b;c)$. Máy đang giải phương trình nào?
+\choice{\True $x^2-2x+3=0$}{$x^2-2x-3=0$ \sai{Số hạng tự do nhận đúng dấu của giá trị trong ô $c$.}}
+\loigiai{Máy lập phương trình với $a=1$, $b=-2$ và $c=3$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k9-b19:1}
+%@ n = chon(5,6,7)
+Từ $x(x+{{n}})=0$, điền nghiệm khác $0$. \dien{$x={{-n}}$}
+\thenhieu{$x={{n}}$}{$x=1$}
+\loigiai{Nghiệm khác $0$ thỏa mãn $x+{{n}}=0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k9-b19:3}
+%@ b = chon(3,4,5)
+Để giải $2x^2-{{b}}x+1=0$ bằng máy tính, nhập số nào vào ô $b$?
+\shortans{{{{-b}}}}
+\saithuong{{{{b}}}}{Khi nhập hệ số của $x$, giữ cả dấu đứng trước số.}
+\loigiai{Hệ số của $x$ là ${{-b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k9-b19:2}
+%@ n = chon(2,3,4)
+Phương trình bậc hai có biệt thức $\Delta={{-n*n}}$. Phương trình có bao nhiêu nghiệm thực?
+\choice{\True Không có nghiệm thực.}{Có hai nghiệm phân biệt. \sai{Hãy kiểm tra dấu của biệt thức trước khi dùng công thức nghiệm.}}
+\loigiai{Biệt thức âm nên phương trình vô nghiệm.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+\kn{k9-b19:1}
+Một viên bi được thả từ độ cao $45$ m. Sau $t$ giây, quãng đường rơi là $5t^2$ m. Biết lúc chạm đất $t^2=9$. Viên bi chạm đất sau bao lâu?
+\choice{\True $3$ giây.}{$-3$ giây. \sai{Thời gian kể từ lúc thả phải dương.}}
+\loigiai{Trong hai nghiệm của $t^2=9$, chọn nghiệm dương $t=3$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k9-b19:2}
+%@ n = chon(2,3)
+Biết phương trình $x^2-{{2*n}}x+{{n*n-1}}=0$ có $\Delta'=1$. Điền nghiệm lớn hơn. \dien{${{n+1}}$}
+\thenhieu{${{n-1}}$}{${{-n+1}}$}
+\loigiai{Hai nghiệm là ${{n}}\pm1$. Lấy nghiệm ứng với dấu cộng.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+\kn{k9-b19:3}
+Máy tính hiển thị $x_1=-\dfrac34$ và $x_2=2$. Bạn An ghi kết quả. Chạm vào dòng sai.
+\dong{$x_1=-\dfrac34$.}
+\dong{$x_2=2$.}
+\dongsai{Nghiệm lớn hơn là $-\dfrac34$.}{Mọi số âm đều nhỏ hơn số dương.}
+\loigiai{Nghiệm $2$ lớn hơn $-\dfrac34$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k9-b19:1}
+%@ n = chon(4,5,6)
+Phương trình $(m+{{n}})x^2+(m-1)x+2=0$ theo ẩn $x$ trở thành phương trình bậc nhất khi $m$ bằng bao nhiêu?
+\shortans{{{{-n}}}}
+\saithuong{1}{Cần làm cho hệ số của $x^2$ bằng không và giữ hệ số của $x$ khác không.}
+\loigiai{Với $m={{-n}}$, hệ số của $x^2$ bằng $0$ còn hệ số của $x$ bằng ${{-n-1}}\ne0$.}
+\end{exfb}
+
+\end{tram}

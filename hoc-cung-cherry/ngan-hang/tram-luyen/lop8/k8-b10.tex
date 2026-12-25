@@ -1,0 +1,1257 @@
+% =====================================================================
+% Toán 8 · Chương III. Tứ giác · Bản nháp
+% Khung màn: docs/ban-do-tram/man-nho/k8.md
+% Mã bài: k8-b10 · phan: hinh-hoc
+% =====================================================================
+\chude{Tứ giác}
+
+\begin{tram}{Dùng tổng các góc bằng 360°}
+\muctieu{Đọc tên đỉnh, cạnh, đường chéo theo thứ tự và tính góc còn lại của tứ giác.}
+\yccd{8.H1 · Mô tả được tứ giác, tứ giác lồi. Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng $360^\circ$.}
+\kinang{k8-b10:1}
+
+\mannho{Đỉnh, cạnh, đường chéo}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi kí hiệu trong tứ giác lồi $ABCD$ với tên gọi phù hợp.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{$A$}{Đỉnh}
+\pair{$AB$}{Cạnh}
+\pair{$AC$}{Đường chéo}
+\loigiai{$AC$ nối hai đỉnh không kề nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1,2)
+Đỉnh nào kề với đỉnh $M_{{n}}$ trong tứ giác ở hình?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$M_1$}
+\tkzLabelPoint[above right](B){$M_2$}
+\tkzLabelPoint[below right](C){$M_3$}
+\tkzLabelPoint[below left](D){$M_4$}
+\end{tikzpicture}
+\choice{\True $M_{{n+1}}$}{$M_{{n+2}}$ \sai{Hai đỉnh kề là hai đầu của một cạnh.}}
+\loigiai{Hai đỉnh $M_{{n}}$ và $M_{{n+1}}$ là hai đầu của một cạnh.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(1,3)
+Điền cạnh đối với cạnh $P_{{n}}P_{{n+1}}$ trong tứ giác ở hình. \dien{$P_{{4-n}}P_{{5-n}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$P_1$}
+\tkzLabelPoint[above right](B){$P_2$}
+\tkzLabelPoint[below right](C){$P_3$}
+\tkzLabelPoint[below left](D){$P_4$}
+\end{tikzpicture}
+\thenhieu{$P_{{n+1}}P_{{4-n}}$}
+\loigiai{Cạnh đối là cạnh không có đầu mút chung với $P_{{n}}P_{{n+1}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(1,2)
+Chọn đường chéo đi qua đỉnh $Q_{{n}}$ trong tứ giác ở hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$Q_1$}
+\tkzLabelPoint[above right](B){$Q_2$}
+\tkzLabelPoint[below right](C){$Q_3$}
+\tkzLabelPoint[below left](D){$Q_4$}
+\end{tikzpicture}
+\choice{\True $Q_{{n}}Q_{{n+2}}$}{$Q_{{n}}Q_{{n+1}}$ \sai{Đoạn thẳng nối hai đỉnh liên tiếp là một cạnh.}}
+\loigiai{Đường chéo nối $Q_{{n}}$ với đỉnh đối diện $Q_{{n+2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(1,2)
+Điền tên tứ giác ở hình, bắt đầu từ $S_{{n}}$ và đi qua $S_{{n+1}}$ ngay sau đó. \dien{$S_{{n}}S_{{n+1}}S_{{n+2}}S_{{n+3-4*(n==2)}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$S_1$}
+\tkzLabelPoint[above right](B){$S_2$}
+\tkzLabelPoint[below right](C){$S_3$}
+\tkzLabelPoint[below left](D){$S_4$}
+\end{tikzpicture}
+\thenhieu{$S_{{n}}S_{{n+1}}S_{{n+3-4*(n==2)}}S_{{n+2}}$}
+\loigiai{Đọc tên các đỉnh theo thứ tự liền nhau trên đường viền.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cạnh của tứ giác $EFGH$ với cạnh đối của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$E$}
+\tkzLabelPoint[above right](B){$F$}
+\tkzLabelPoint[below right](C){$G$}
+\tkzLabelPoint[below left](D){$H$}
+\end{tikzpicture}
+\pair{$EF$}{$GH$}
+\pair{$FG$}{$HE$}
+\loigiai{Hai cạnh đối không có đầu mút chung.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Chọn hai đường chéo của tứ giác $UVXY$ trong hình.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$U$}
+\tkzLabelPoint[above right](B){$V$}
+\tkzLabelPoint[below right](C){$X$}
+\tkzLabelPoint[below left](D){$Y$}
+\end{tikzpicture}
+\choice{\True $UX$ và $VY$}{$UV$ và $XY$ \sai{Đây là hai cạnh đối.}}{$UY$ và $VX$ \sai{Đây cũng là hai cạnh đối.}}
+\loigiai{Hai đường chéo nối các cặp đỉnh đối diện $U$, $X$ và $V$, $Y$.}
+\end{ex}
+
+\mannho{Góc còn lại}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(60,70)
+Tứ giác $ABCD$ có $\widehat{A}=90^\circ$, $\widehat{B}=100^\circ$, $\widehat{C}={{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.13,0){B}
+\tkzDefPoint(1.42,-1.65){C}
+\tkzDefPoint(0,-1.13){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{170-a}}}
+\saithuong{{{190+a}}}{Đó là tổng ba góc đã biết.}
+\loigiai{Lấy $360^\circ$ trừ tổng ${{190+a}}^\circ$, được $\widehat{D}={{170-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(45,50)
+Tứ giác $ABCD$ có $\widehat{A}=80^\circ$, $\widehat{B}=80^\circ$, $\widehat{C}={{a}}^\circ$. Điền số đo góc $\widehat{D}$. \dien{${{200-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.97,0){B}
+\tkzDefPoint(0.68,-1.65){C}
+\tkzDefPoint(0.16,-0.9){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{160+a}}^\circ$}{$20^\circ$}
+\loigiai{Lấy $360^\circ$ trừ tổng ${{160+a}}^\circ$, được $\widehat{D}={{200-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(290,300)
+Trong tứ giác $ABCD$, tổng số đo các góc $\widehat{A}$, $\widehat{B}$, $\widehat{C}$ là ${{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.25,0){B}
+\tkzDefPoint(1.36,-1.25){C}
+\tkzDefPoint(-0.14,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{360-a}}}
+\saithuong{{{180-a}}}{Tổng bốn góc bằng $360^\circ$.}
+\loigiai{Lấy $360^\circ$ trừ tổng ${{a}}^\circ$, được $\widehat{D}={{360-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Tứ giác $ABCD$ có $\widehat{A}=95^\circ$, $\widehat{B}=110^\circ$, $\widehat{C}=115^\circ$. Góc $\widehat{D}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.66,0){B}
+\tkzDefPoint(0.89,-0.62){C}
+\tkzDefPoint(-0.14,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True $40^\circ$}{$135^\circ$ \sai{Còn phải trừ số đo góc $\widehat{A}$.}}{$150^\circ$ \sai{Còn phải trừ số đo góc $\widehat{B}$.}}
+\loigiai{Lấy $360^\circ$ trừ tổng $320^\circ$, được $\widehat{D}=40^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(65,75)
+Tứ giác $ABCD$ có $\widehat{A}=100^\circ$, $\widehat{B}=110^\circ$, $\widehat{C}={{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.47,0){B}
+\tkzDefPoint(2.07,-1.65){C}
+\tkzDefPoint(-0.26,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{150-a}}}
+\saithuong{{{260-a}}}{Còn phải trừ số đo góc $\widehat{B}$.}
+\loigiai{Lấy $360^\circ$ trừ tổng ${{210+a}}^\circ$, được $\widehat{D}={{150-a}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Trong tứ giác $ABCD$, nối mỗi giá trị của tổng ba góc $\widehat{A}$, $\widehat{B}$, $\widehat{C}$ với số đo góc $\widehat{D}$ tương ứng.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.04,0){B}
+\tkzDefPoint(1.27,-1.65){C}
+\tkzDefPoint(0.29,-1.09){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\pair{$225^\circ$}{$135^\circ$}
+\pair{$220^\circ$}{$140^\circ$}
+\loigiai{Lấy $360^\circ$ trừ từng tổng ba góc.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Tứ giác $ABCD$ có $\widehat{A}=60^\circ$, $\widehat{B}=75^\circ$, $\widehat{C}=105^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.1,0){B}
+\tkzDefPoint(2.65,-1.65){C}
+\tkzDefPoint(0.95,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{120}
+\saithuong{240}{Đó là tổng số đo ba góc đã biết.}
+\loigiai{Lấy $360^\circ$ trừ tổng $240^\circ$, được $\widehat{D}=120^\circ$.}
+\end{exfb}
+
+\mannho{Tứ giác có góc vuông}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30,40)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{C}={{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.66,0){B}
+\tkzDefPoint(0.66,-1.65){C}
+\tkzDefPoint(0,-0.51){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{270-a}}}{Phải trừ cả hai góc vuông.}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{D}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(50,55)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{C}={{a}}^\circ$. Điền số đo góc $\widehat{D}$. \dien{${{180-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.9,0){B}
+\tkzDefPoint(0.9,-1.65){C}
+\tkzDefPoint(0,-0.9){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{270-a}}^\circ$}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{D}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{C}=60^\circ$. Góc $\widehat{D}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.05,0){B}
+\tkzDefPoint(1.05,-1.65){C}
+\tkzDefPoint(0,-1.05){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True $120^\circ$}{$90^\circ$ \sai{Hai góc vuông đã biết không bắt buộc các góc còn lại cũng vuông.}}{$210^\circ$ \sai{Cần trừ cả hai góc vuông, thay vì chỉ trừ một góc.}}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{D}=180^\circ-60^\circ=120^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(70,75)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{D}={{a}}^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.21,0){B}
+\tkzDefPoint(1.21,-1.21){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{270-a}}}{Phải trừ cả hai góc vuông.}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(95,100)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{C}={{a}}^\circ$. Điền số đo góc $\widehat{D}$. \dien{${{180-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.52,0){B}
+\tkzDefPoint(1.52,-1.52){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{270-a}}^\circ$}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{D}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{D}=105^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){B}
+\tkzDefPoint(1.3,-1.65){C}
+\tkzDefPoint(0,-1.3){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{75}
+\saithuong{165}{Phải trừ cả hai góc vuông.}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{C}=180^\circ-105^\circ=75^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(115,120)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{C}={{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.13,0){B}
+\tkzDefPoint(1.13,-1.13){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{270-a}}}{Phải trừ cả hai góc vuông.}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{D}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(95,100)
+Tứ giác $ABCD$ có $\widehat{A}=80^\circ$, $\widehat{B}=90^\circ$, $\widehat{C}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.8,0){B}
+\tkzDefPoint(1.8,-1.52){C}
+\tkzDefPoint(0.29,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dongsai{Tổng số đo bốn góc bằng $180^\circ$.}{$180^\circ$ là tổng số đo ba góc của tam giác.}
+\dong{Tổng ba góc đã biết là ${{170+a}}^\circ$.}
+\loigiai{Tổng số đo bốn góc của tứ giác bằng $360^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(55,60)
+Tứ giác $ABCD$ có $\widehat{A}=70^\circ$, $\widehat{B}=85^\circ$, $\widehat{C}={{a}}^\circ$. Chọn dòng tính sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){B}
+\tkzDefPoint(1.16,-1.65){C}
+\tkzDefPoint(0.36,-0.98){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True Tổng ba góc đã biết là ${{70+a}}^\circ$.}{Tổng ba góc đã biết là ${{155+a}}^\circ$. \sai{Dòng này đã cộng đủ cả ba số đo đã cho.}}{Tổng bốn góc bằng $360^\circ$. \sai{Đây là tính chất tổng số đo các góc của tứ giác.}}
+\loigiai{Lấy $360^\circ$ trừ tổng ${{155+a}}^\circ$, được $\widehat{D}={{205-a}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(45,50)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{C}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.83,0){B}
+\tkzDefPoint(0.83,-1.65){C}
+\tkzDefPoint(0,-0.82){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{Hai góc vuông có tổng $180^\circ$.}
+\dong{Góc $\widehat{C}$ bằng ${{a}}^\circ$.}
+\dongsai{Góc $\widehat{D}$ bằng ${{270-a}}^\circ$.}{Cần trừ số đo của cả hai góc vuông.}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{D}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Trong tứ giác $ABCD$, An cộng ba góc $\widehat{A}$, $\widehat{B}$, $\widehat{C}$ được $270^\circ$ rồi kết luận góc $\widehat{D}$ cũng bằng $270^\circ$. Điền số đo đúng. \dien{$90^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.15,0){B}
+\tkzDefPoint(1.15,-1.65){C}
+\tkzDefPoint(-0.4,-1.09){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$270^\circ$}{$180^\circ$}
+\loigiai{Lấy $360^\circ$ trừ tổng $270^\circ$, được $\widehat{D}=90^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(105,110)
+Tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông. Biết $\widehat{D}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){B}
+\tkzDefPoint(1.3,-1.65){C}
+\tkzDefPoint(0,-1.3){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dongsai{Hai góc $\widehat{C}$, $\widehat{D}$ có tổng $90^\circ$.}{Sau khi trừ hai góc vuông, tổng còn lại là $180^\circ$.}
+\dong{Góc $\widehat{D}$ bằng ${{a}}^\circ$.}
+\dong{Góc $\widehat{C}$ bằng ${{180-a}}^\circ$.}
+\loigiai{Hai góc còn lại có tổng $180^\circ$ nên $\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Tứ giác $ABCD$ có $\widehat{A}=60^\circ$, $\widehat{B}=85^\circ$, $\widehat{C}=95^\circ$. Mai tính góc $\widehat{D}$ bằng $140^\circ$. Điền số đo đúng theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.75,0){B}
+\tkzDefPoint(2.6,-1.65){C}
+\tkzDefPoint(0.95,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{120}
+\saithuong{140}{Tính lại hiệu $360-240$.}
+\loigiai{Lấy $360^\circ$ trừ tổng $240^\circ$, được $\widehat{D}=120^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(110,115)
+Tứ giác $ABCD$ có $\widehat{A}=110^\circ$, $\widehat{B}=120^\circ$, $\widehat{C}={{a}}^\circ$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0.35,0){B}
+\tkzDefPoint(0.53,-0.3){C}
+\tkzDefPoint(-0.6,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{Tổng số đo bốn góc bằng $360^\circ$.}
+\dongsai{Hai góc đối $\widehat{D}$, $\widehat{A}$ bằng nhau.}{Hai góc đối của một tứ giác có thể khác nhau.}
+\dong{Tổng ba góc đã biết là ${{230+a}}^\circ$.}
+\loigiai{Lấy $360^\circ$ trừ tổng ${{230+a}}^\circ$, được $\widehat{D}={{130-a}}^\circ$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính góc theo tỉ lệ}
+\muctieu{Tìm các góc của tứ giác khi biết quan hệ giữa chúng.}
+\yccd{8.H1 · Giải thích được định lí về tổng các góc trong một tứ giác lồi bằng $360^\circ$. Vận dụng được định lí để tính số đo góc.}
+\kinang{k8-b10:2}
+
+\mannho{Tổng phần bằng nhau}
+
+\begin{exfb}
+\muc{1}
+Bốn góc của tứ giác $ABCD$ lần lượt tỉ lệ với $1$, $2$, $3$, $4$. Tổng số phần bằng nhau là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(3.09,-1.27){C}
+\tkzDefPoint(1.74,-1.27){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{10}
+\saithuong{4}{Cộng các số trong tỉ lệ, thay vì đếm số góc.}
+\loigiai{Tổng số phần bằng nhau là $1+2+3+4=10$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(2,3)
+Bốn góc của tứ giác $ABCD$ lần lượt tỉ lệ với $1$, $1$, $2$, ${{a}}$. Điền tổng số phần bằng nhau. \dien{${{4+a}}$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.63,-1.52){C}
+\tkzDefPoint(0.88,-1.52){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{3+a}}$}{${{2+a}}$}
+\loigiai{Mỗi góc góp số phần tương ứng, nên tổng là $1+1+2+{{a}}={{4+a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5,8)
+Bốn góc của tứ giác $ABCD$ lần lượt tỉ lệ với $1$, $2$, $4$, ${{a}}$. Tổng số phần bằng nhau là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.92,-1.01){C}
+\tkzDefPoint(1.74,-1.01){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{7+a}}}
+\saithuong{{{6+a}}}{Cộng cả số phần của góc đầu tiên.}
+\loigiai{Tổng số phần bằng nhau là $1+2+4+{{a}}={{7+a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3,6)
+Bốn góc của tứ giác $ABCD$ lần lượt tỉ lệ với $1$, $2$, ${{a}}$, ${{a}}$. Một phần bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.35,0){B}
+\tkzDefPoint(3.14,-1.22){C}
+\tkzDefPoint(1.97,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{360/(3+2*a)}}^\circ$}{$90^\circ$ \sai{Chia cho tổng số phần trong tỉ lệ, thay vì chia cho số góc.}}{${{180/(3+2*a)}}^\circ$ \sai{Tổng bốn góc bằng $360^\circ$.}}
+\loigiai{Chia $360^\circ$ cho ${{3+2*a}}$ phần, mỗi phần bằng ${{360/(3+2*a)}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Bốn góc của tứ giác $ABCD$ lần lượt tỉ lệ với $2$, $3$, $5$, $8$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.63,-1.52){C}
+\tkzDefPoint(1.18,-0.99){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\dong{Góc thứ nhất ứng với $2$ phần.}
+\dongsai{Tổng số phần bằng nhau là $3+5+8$.}{Còn thiếu $2$ phần của góc thứ nhất.}
+\dong{Tổng số đo bốn góc là $360^\circ$.}
+\loigiai{Tổng số phần bằng nhau là $2+3+5+8=18$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi bộ số trong tỉ lệ của bốn góc với tổng số phần bằng nhau.
+\pair{$1$, $1$, $3$, $3$}{$8$}
+\pair{$1$, $2$, $2$, $4$}{$9$}
+\loigiai{Cộng cả bốn số của từng bộ.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(7,8)
+Bốn góc của tứ giác $ABCD$ lần lượt tỉ lệ với $3$, $4$, $5$, ${{a}}$. Tổng số phần bằng nhau là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.95,0){B}
+\tkzDefPoint(2.53,-1.65){C}
+\tkzDefPoint(0.9,-1.38){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{12+a}}}
+\saithuong{{{9+a}}}{Còn thiếu $3$ phần của góc thứ nhất.}
+\loigiai{Tổng số phần bằng nhau là $3+4+5+{{a}}={{12+a}}$.}
+\end{exfb}
+
+\mannho{Hai góc bằng nhau}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(200,210)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Tổng hai góc $\widehat{A}$, $\widehat{B}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.52,0){B}
+\tkzDefPoint(1.66,-1.65){C}
+\tkzDefPoint(-0.39,-1.47){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{(360-a)/2}}}
+\saithuong{{{360-a}}}{Đó là tổng số đo của hai góc bằng nhau.}
+\loigiai{Lấy $360^\circ$ trừ ${{a}}^\circ$ rồi chia cho $2$, được $\widehat{C}={{(360-a)/2}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(70,80)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Biết $\widehat{A}=90^\circ$, $\widehat{B}={{a}}^\circ$. Điền số đo góc $\widehat{D}$. \dien{${{(270-a)/2}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.99,0){B}
+\tkzDefPoint(1.39,-1.65){C}
+\tkzDefPoint(0,-1.41){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{270-a}}^\circ$}{${{(180-a)/2}}^\circ$}
+\loigiai{Lấy $360^\circ$ trừ ${{90+a}}^\circ$ rồi chia cho $2$, được $\widehat{D}={{(270-a)/2}}^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Biết $\widehat{A}=130^\circ$, $\widehat{B}=150^\circ$. Góc $\widehat{C}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){B}
+\tkzDefPoint(2.43,-0.65){C}
+\tkzDefPoint(-1.07,-1.27){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True $40^\circ$}{$80^\circ$ \sai{Đây là số đo của cả hai góc cộng lại.}}{$140^\circ$ \sai{Cần lấy phần còn lại sau khi trừ hai góc đã biết rồi mới chia đôi.}}
+\loigiai{Lấy $360^\circ$ trừ $280^\circ$ rồi chia cho $2$, được $\widehat{C}=40^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(120,130)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Tổng hai góc $\widehat{A}$, $\widehat{B}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.35,-1.65){C}
+\tkzDefPoint(0.7,-1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{(360-a)/2}}}
+\saithuong{{{360-a}}}{Chia tổng còn lại cho hai góc bằng nhau.}
+\loigiai{Lấy $360^\circ$ trừ ${{a}}^\circ$ rồi chia cho $2$, được $\widehat{D}={{(360-a)/2}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(125,135)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Biết $\widehat{A}=105^\circ$, $\widehat{B}={{a}}^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.43,0){B}
+\tkzDefPoint(2.26,-1.17){C}
+\tkzDefPoint(-0.44,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{(255-a)/2}}}
+\saithuong{{{255-a}}}{Đây là tổng hai góc. Mỗi góc chỉ bằng một nửa tổng đó.}
+\loigiai{Lấy $360^\circ$ trừ ${{105+a}}^\circ$ rồi chia cho $2$, được $\widehat{C}={{(255-a)/2}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Tổng hai góc $\widehat{A}$, $\widehat{B}$ bằng $220^\circ$. Điền số đo góc $\widehat{D}$. \dien{$70^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.56,0){B}
+\tkzDefPoint(2.22,-1.42){C}
+\tkzDefPoint(-0.44,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$140^\circ$}{$110^\circ$}
+\loigiai{Lấy $360^\circ$ trừ $220^\circ$ rồi chia cho $2$, được $\widehat{D}=70^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(140,150)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Biết $\widehat{A}=120^\circ$, $\widehat{B}={{a}}^\circ$. Tính số đo góc $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.47,0){B}
+\tkzDefPoint(2.6,-0.95){C}
+\tkzDefPoint(-0.9,-1.56){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{(240-a)/2}}}
+\saithuong{{{240-a}}}{Phần còn lại là tổng của hai góc bằng nhau.}
+\loigiai{Lấy $360^\circ$ trừ ${{120+a}}^\circ$ rồi chia cho $2$, được $\widehat{D}={{(240-a)/2}}^\circ$.}
+\end{exfb}
+
+\mannho{Góc ngoài}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(60,70)
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}={{a}}^\circ$. Tính số đo góc $\widehat{ADE}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0.94,1.62){A}
+\tkzDefPoint(3.2,1.15){B}
+\tkzDefPoint(3.5,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{360-a}}}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(80,85)
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}={{a}}^\circ$. Góc ngoài $\widehat{ADE}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0.29,1.65){A}
+\tkzDefPoint(2.86,1.03){B}
+\tkzDefPoint(3.13,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{180-a}}^\circ$}{${{a}}^\circ$ \sai{Hai góc kề bù chỉ bằng nhau khi cùng là góc vuông.}}{${{360-a}}^\circ$ \sai{Hai góc kề bù có tổng $180^\circ$.}}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}=75^\circ$. Điền số đo góc $\widehat{ADE}$. \dien{$105^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0.43,1.59){A}
+\tkzDefPoint(2.82,1.01){B}
+\tkzDefPoint(3.09,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$75^\circ$}{$285^\circ$}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-75^\circ=105^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(100,110)
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}={{a}}^\circ$. Tính số đo góc $\widehat{ADE}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-0.29,1.65){A}
+\tkzDefPoint(2.86,1.03){B}
+\tkzDefPoint(3.13,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{360-a}}}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(115,120)
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}={{a}}^\circ$. Góc ngoài $\widehat{ADE}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(-0.64,1.38){A}
+\tkzDefPoint(2.61,0.94){B}
+\tkzDefPoint(2.86,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{180-a}}^\circ$}{${{a}}^\circ$ \sai{Hai góc kề bù chỉ bằng nhau khi cùng là góc vuông.}}{${{360-a}}^\circ$ \sai{Hai góc kề bù có tổng $180^\circ$.}}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}=130^\circ$. Tính số đo góc $\widehat{ADE}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-0.89,1.07){A}
+\tkzDefPoint(2.38,0.85){B}
+\tkzDefPoint(2.61,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{50}
+\saithuong{230}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-130^\circ=50^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(140,150)
+Trong tứ giác $ABCD$, kéo dài cạnh $CD$ qua $D$ đến $E$. Biết $\widehat{ADC}={{a}}^\circ$. Tính số đo góc $\widehat{ADE}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(-1.02,0.85){A}
+\tkzDefPoint(2.27,0.81){B}
+\tkzDefPoint(2.48,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{360-a}}}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{Hai góc $\widehat{ADC}$ và $\widehat{ADE}$ kề bù, nên $\widehat{ADE}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Tìm góc}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(70,75)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}={{a}}^\circ$ và góc $\widehat{A}$ lớn hơn góc $\widehat{B}$ $20^\circ$. Điền số đo góc $\widehat{A}$, $\widehat{B}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.42,0){B}
+\tkzDefPoint(1.71,-1.65){C}
+\tkzDefPoint(-0.71,-1.22){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\oso{$\widehat{A}$}{{{190-a}}}
+\oso{$\widehat{B}$}{{{170-a}}}
+\loigiai{Hai góc $\widehat{A}$, $\widehat{B}$ có tổng ${{360-2*a}}^\circ$. Từ tổng và hiệu $20^\circ$, suy ra $\widehat{A}={{190-a}}^\circ$ và $\widehat{B}={{170-a}}^\circ$.}
+\end{exfbs}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(35,45)
+Tứ giác $ABCD$ có $\widehat{A}=\widehat{B}={{a}}^\circ$ và góc $\widehat{D}$ lớn hơn góc $\widehat{C}$ $10^\circ$. Điền số đo góc $\widehat{C}$, $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.31,-0.84){C}
+\tkzDefPoint(1.03,-0.72){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\oso{$\widehat{C}$}{{{175-a}}}
+\oso{$\widehat{D}$}{{{185-a}}}
+\loigiai{Hai góc $\widehat{D}$, $\widehat{C}$ có tổng ${{360-2*a}}^\circ$. Từ tổng và hiệu $10^\circ$, suy ra $\widehat{D}={{185-a}}^\circ$ và $\widehat{C}={{175-a}}^\circ$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ a = chon(130,140)
+Tứ giác $ABCD$ có $\widehat{C}=\widehat{D}={{a}}^\circ$ và góc $\widehat{A}$ lớn hơn góc $\widehat{B}$ $20^\circ$. Điền số đo góc $\widehat{A}$. \dien{${{190-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(1.91,-1.34){C}
+\tkzDefPoint(0.64,-1.11){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{170-a}}^\circ$}{${{180-a}}^\circ$}
+\loigiai{Hai góc $\widehat{A}$, $\widehat{B}$ có tổng ${{360-2*a}}^\circ$. Từ tổng và hiệu $20^\circ$, suy ra $\widehat{A}={{190-a}}^\circ$ và $\widehat{B}={{170-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{3}
+%@ a = chon(101,112)
+Tứ giác $ABCD$ có $\widehat{B}=\widehat{C}={{a}}^\circ$ và góc $\widehat{D}$ lớn hơn góc $\widehat{A}$ $10^\circ$. Điền số đo góc $\widehat{A}$, $\widehat{D}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.37,0){B}
+\tkzDefPoint(1.6,-1.19){C}
+\tkzDefPoint(0.47,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\oso{$\widehat{A}$}{{{175-a}}}
+\oso{$\widehat{D}$}{{{185-a}}}
+\loigiai{Hai góc $\widehat{D}$, $\widehat{A}$ có tổng ${{360-2*a}}^\circ$. Từ tổng và hiệu $10^\circ$, suy ra $\widehat{D}={{185-a}}^\circ$ và $\widehat{A}={{175-a}}^\circ$.}
+\end{exfbs}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k8-b10:1}
+Một sân chơi có đường viền là tứ giác $ABCD$. Điền tên đường chéo đi qua đỉnh $B$. \dien{$BD$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.49,0.2){B}
+\tkzDefPoint(2.99,-1.18){C}
+\tkzDefPoint(0.34,-1.45){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$BC$}{$BA$}
+\loigiai{Đỉnh đối diện với $B$ là $D$. Đoạn thẳng $BD$ là đường chéo.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k8-b10:2}
+%@ a = chon(80,90)
+Một mảnh vườn hình tứ giác $ABCD$ có $\widehat{C}=\widehat{D}$. Tổng hai góc $\widehat{A}$, $\widehat{B}$ bằng ${{a}}^\circ$. Tính số đo góc $\widehat{C}$ theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.5,0){B}
+\tkzDefPoint(2.52,-0.88){C}
+\tkzDefPoint(1.19,-0.93){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkAngle[size=.27](B,C,D)
+\tkzMarkAngle[size=.27](C,D,A)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[right](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{{{(360-a)/2}}}
+\saithuong{{{360-a}}}{Chia tổng hai góc bằng nhau cho $2$.}
+\loigiai{Hai góc bằng nhau có tổng ${{360-a}}^\circ$, nên mỗi góc bằng ${{(360-a)/2}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k8-b10:1}
+%@ a = chon(75,80)
+Một mảnh bìa hình tứ giác $ABCD$ có $\widehat{A}=95^\circ$, $\widehat{B}=100^\circ$, $\widehat{C}={{a}}^\circ$. Góc $\widehat{D}$ có số đo nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.49,0){B}
+\tkzDefPoint(1.78,-1.65){C}
+\tkzDefPoint(-0.13,-1.48){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\choice{\True ${{165-a}}^\circ$}{${{260-a}}^\circ$ \sai{Cần trừ số đo của cả ba góc đã biết.}}{${{195+a}}^\circ$ \sai{Đó là tổng của ba góc đã biết.}}
+\loigiai{Lấy $360^\circ$ trừ ${{195+a}}^\circ$, được ${{165-a}}^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b10:2}
+%@ a = chon(65,75)
+Đi dọc hàng rào tứ giác $ABCD$ từ $C$ đến $D$. Biết $\widehat{ADC}={{a}}^\circ$. Nếu đi thẳng tiếp từ $D$ đến $E$, góc $\widehat{ADE}$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0.77,1.65){A}
+\tkzDefPoint(3.11,1.12){B}
+\tkzDefPoint(3.41,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDefPoint(-0.72,0){E}
+\tkzDrawSegment(D,E)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{360-a}}}{Hai góc kề bù có tổng $180^\circ$.}
+\loigiai{Góc cần tìm kề bù với góc $\widehat{ADC}$ nên bằng ${{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k8-b10:1}
+%@ a = chon(105,110)
+Tấm kính hình tứ giác $ABCD$ có hai góc $\widehat{A}$, $\widehat{B}$ vuông và $\widehat{C}={{a}}^\circ$. Điền số đo góc $\widehat{D}$. \dien{${{180-a}}^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){B}
+\tkzDefPoint(1.3,-1.3){C}
+\tkzDefPoint(0,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzMarkRightAngle[size=.17](D,A,B)
+\tkzMarkRightAngle[size=.17](A,B,C)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{${{a}}^\circ$}{${{270-a}}^\circ$}
+\loigiai{Hai góc còn lại có tổng $180^\circ$. Lấy tổng đó trừ ${{a}}^\circ$, được ${{180-a}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k8-b10:2}
+Bốn góc của một mảnh vải hình tứ giác lần lượt tỉ lệ với $2$, $3$, $4$, $6$. Tính số đo góc nhỏ nhất theo độ.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(2.87,-1.65){C}
+\tkzDefPoint(1.16,-1.29){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\shortans{48}
+\saithuong{24}{Góc nhỏ nhất ứng với $2$ phần.}
+\loigiai{Có $15$ phần, mỗi phần $24^\circ$. Góc nhỏ nhất bằng $2\cdot24^\circ=48^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+\kn{k8-b10:2}
+Một khung gỗ hình tứ giác $ABCD$ có $\widehat{A}=\widehat{B}=70^\circ$ và góc $\widehat{C}$ lớn hơn góc $\widehat{D}$ $20^\circ$. Điền số đo góc $\widehat{C}$. \dien{$120^\circ$}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.57,0){B}
+\tkzDefPoint(2.06,-1.39){C}
+\tkzDefPoint(0.6,-1.65){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\end{tikzpicture}
+\thenhieu{$100^\circ$}{$110^\circ$}
+\loigiai{Hai góc $\widehat{C}$, $\widehat{D}$ có tổng $220^\circ$ và hiệu $20^\circ$. Góc $\widehat{C}$ bằng $120^\circ$.}
+\end{exdien}
+
+\end{tram}
