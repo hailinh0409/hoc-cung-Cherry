@@ -34,10 +34,12 @@ const iqCo=(k,c)=>k<IQ_K||k===IQ_K&&(!IQ_MOC||c<=IQ_MOC);
 const iqNhanh=giay=>giay<=5?IQ_NHANH:giay<=10?IQ_NHANH/2:0;
 const iqDiem=giay=>IQ_DIEM+iqNhanh(giay);
 // đổi điểm thô của lượt sang thang 100 ± 15 (ước lượng ban đầu: em trung bình đúng 7/10, nghĩ khoảng 8 giây một câu)
-const IQ_CHUAN={6:[850,215],7:[850,215],8:[850,215],9:[850,215]};
+// 25/12/2026 đề khó hơn: hạ mức trung bình 850 → 750 (ước lượng: đúng 6/10, chậm hơn) để điểm mới vẫn so được với điểm cũ.
+// Khi tính lại từ P.tt.iqr nhớ rằng các lượt trước 25/12 là đề dễ.
+const IQ_CHUAN={6:[750,215],7:[750,215],8:[750,215],9:[750,215]};
 const iqThang=(tho,k)=>{const [mu,sd]=IQ_CHUAN[k]||IQ_CHUAN[9];return Math.max(55,Math.min(145,Math.round(100+15*(tho-mu)/sd)))};
-// mức độ khó của câu thứ i (0–9): cùng một đường cho mọi em, dễ dần lên, không quá đánh đố (thầy dặn 12/12)
-const iqMucCau=i=>[1,1,2,3,4,5,5,6,7,8][i]||8;
+// mức độ khó của câu thứ i (0–9): cùng một đường cho mọi em, dễ dần lên. Thầy yêu cầu tăng độ khó 25/12/2026: nâng từ 1–8 lên 2–10
+const iqMucCau=i=>[2,3,4,5,6,7,8,8,9,10][i]||10;
 
 /* ===== vẽ hình (SVG) ===== */
 const IQ_MAU=['#e8364f','#ffd23f','#3aa8e0','#2fd18b','#b07cf0'];
@@ -86,10 +88,10 @@ function iqHinhKhac(L){
   }
 }
 
-/* ===== 2. Hình tiếp theo: dãy 4 hình, một (mức cao: hai) thuộc tính đổi đều ===== */
+/* ===== 2. Hình tiếp theo: dãy 4 hình, một (mức 5: hai, mức 9: ba) thuộc tính đổi đều ===== */
 function iqHinhTiep(L){
   for(let t=0;t<300;t++){
-    const doi=iqTron(['m','d','c','k']).slice(0,L<7?1:2);
+    const doi=iqTron(['m','d','c','k']).slice(0,L<5?1:L<9?2:3);
     const g={k:iqR(0,5),c:iqR(0,4),f:iqR(0,1),d:0,m:-1};
     const st=iqPick([1,2]),m0=iqR(0,7),d0=iqR(0,1),per=L<5?2:iqPick([2,3]);
     const cs=iqTron([0,1,2,3,4]).slice(0,per),ks=iqTron([0,1,2,4,5]).slice(0,per);
@@ -117,9 +119,10 @@ const iqLT=b=>n=>{if(n<b)return false;while(n%b===0)n/=b;return n===1};
 const IQ_TC=[['nguyên tố',iqNT,6,2],['chính phương',n=>Number.isInteger(Math.sqrt(n)),6,1],['chia hết cho 3',n=>n%3===0,6,2],
   ['chia hết cho 5',n=>n%5===0,6,2],['chia hết cho 9',n=>n%9===0,6,2],['lũy thừa của 2',iqLT(2),6,1],['lập phương',n=>Math.round(Math.cbrt(n))**3===n,6,1]];
 const IQ_TC_KIEM=[...IQ_TC.map(([,f])=>f),n=>n%2===0,n=>n>=10,n=>n%4===0,n=>n%6===0,n=>n%7===0,n=>n%10===0];
-function iqSoNguyen(){
+function iqSoNguyen(L=1){// mức 7 trở lên: bỏ dấu hiệu nhìn chữ số cuối, số tới 100
+  const tc=L<7?IQ_TC:IQ_TC.filter(([p])=>p!=='chia hết cho 5');
   for(let t=0;t<800;t++){
-    const [p,f]=iqPick(IQ_TC),tren=p==='lập phương'?70:50,so=[...Array(tren-1)].map((_,i)=>i+2);
+    const [p,f]=iqPick(tc),tren=p==='lập phương'?70:L<7?50:100,so=[...Array(tren-1)].map((_,i)=>i+2);
     const tot=iqTron(so.filter(f));if(tot.length<3)continue;
     const xau=iqTron(so.filter(n=>!f(n)&&(p==='nguyên tố'?n%2:1))),odd=iqR(0,3),a=tot.slice(0,3);a.splice(odd,0,xau[0]);
     const ok=IQ_TC_KIEM.every(g=>{if(g===f)return true;const S=a.map(g),c=S.filter(Boolean).length;
@@ -129,7 +132,7 @@ function iqSoNguyen(){
   }
 }
 const IQ_SO_KHAC=[
-  [6,1,()=>iqSoNguyen()],
+  [6,1,L=>iqSoNguyen(L)],
   [6,6,()=>{const odd=iqR(0,3),[x,y]=iqPick([[1,2],[2,3],[3,4],[1,3],[2,5],[3,5]]),m=iqTron([2,3,4,5,6]).slice(0,4);
     const a=m.slice(0,3).map(q=>iqFr(x*q,y*q)),q=m[3];a.splice(odd,0,Math.random()<.5?iqFr(x*q+1,y*q):iqFr(x*q,y*q+1));
     return{lenh:'Phân số nào khác loại?',chon:a,dung:odd,loi:`Ba phân số kia bằng ${iqFr(x,y)}`}}],
@@ -152,14 +155,16 @@ const IQ_DAY=[ // [khối, chương, mức tối thiểu, sinh 5 số, lời quy
   [6,1,6,()=>{const a=iqR(1,3),b=iqR(1,4),o=[a,b];while(o.length<5)o.push(o[o.length-1]+o[o.length-2]);return[o,'Mỗi số bằng tổng hai số đứng trước']}],
   [6,1,6,()=>{const a=iqR(5,12),u=iqR(3,6),d=iqR(1,u-1);let x=a;return[[0,1,2,3,4].map(i=>{const y=x;x+=i%2?-d:u;return y}),`Xen kẽ cộng ${u}, trừ ${d}`]}],
   [6,3,5,()=>{const a=iqPick([1,-1]);return[[0,1,2,3,4].map(i=>a*(-2)**i),'Mỗi số bằng số trước nhân −2']}],
-  [6,1,4,()=>{const a=iqR(1,2);return[[0,1,2,3,4].map(i=>(a+i)**3),'Lập phương các số tự nhiên liên tiếp']}]];
+  [6,1,4,()=>{const a=iqR(1,2);return[[0,1,2,3,4].map(i=>(a+i)**3),'Lập phương các số tự nhiên liên tiếp']}],
+  [6,1,7,()=>{const a=iqR(1,12),b=iqR(2,4);return[[0,1,2,3,4].map(i=>a+b*(2**i-1)),`Khoảng cách gấp đôi dần: ${b}, ${2*b}, ${4*b}, ${8*b}`]}],
+  [6,1,8,()=>{const a=iqR(1,2),c=iqPick([1,-1]);return[[0,1,2,3,4].map(i=>(a+i)**3+c),`Lập phương liên tiếp ${c>0?'cộng':'trừ'} 1`]}]];
 function iqSoTiep(L){
   const phan=iqCo(6,6)&&Math.random()<.2,can=iqCo(7,2)&&Math.random()<.25;
   if(phan){const d=iqPick([2,3]),s=[0,1,2,3,4].map(i=>d**i),v=s.map(x=>x===1?'1':iqFr(1,x));
     return iqDayMcq(v.slice(0,4),v[4],[iqFr(1,s[4]+1),iqFr(1,s[4]*d),iqFr(1,s[4]+2),iqFr(1,s[4]-1)],`Mỗi số bằng số trước chia ${d}`)}
   if(can){const a=iqR(1,3),d=iqR(1,3),s=[0,1,2,3,4].map(i=>a+d*i),c=n=>Number.isInteger(Math.sqrt(n))?''+Math.sqrt(n):iqCan(n);
     return iqDayMcq(s.slice(0,4).map(c),c(s[4]),[c(s[4]+1),c(s[4]+d),c(s[4]-1),c(s[4]+2),c(s[4]*2)],`Số dưới dấu căn tăng đều ${d}: ${s.slice(0,4).join(', ')}`)}
-  const ds=IQ_DAY.filter(([k,c,m])=>iqCo(k,c)&&L>=m);
+  const ds=IQ_DAY.filter(([k,c,m])=>iqCo(k,c)&&L>=m&&(L<6||m>=3)); // mức 6 trở lên bỏ các dãy quá dễ
   for(let t=0;t<200;t++){const [s,loi]=iqPick(ds)[3]();if(s.some(x=>Math.abs(x)>250))continue;
     const ok=s[4],d=s[3]-s[2],q=iqDayMcq(s.slice(0,4).map(iqAm),iqAm(ok),[ok+1,ok-1,s[3]+d,ok+2,s[3]+s[2],ok-d+1].map(iqAm),loi);if(q)return q}
 }
@@ -168,9 +173,10 @@ function iqSoTiep(L){
 const IQ_PHEP=[ // [tên, hàm, khối, chương, mức tối thiểu]
   ['a + b',(a,b)=>a+b,6,1,1],['a · b',(a,b)=>a*b,6,1,1],['2a + b',(a,b)=>2*a+b,6,1,1],['a + 2b',(a,b)=>a+2*b,6,1,1],['a · b + 1',(a,b)=>a*b+1,6,1,1],
   ['a · b − 1',(a,b)=>a*b-1,6,1,3],['2(a + b)',(a,b)=>2*(a+b),6,1,3],['a · b + a',(a,b)=>a*b+a,6,1,4],
-  ['a² + b',(a,b)=>a*a+b,6,1,7],['a² + b²',(a,b)=>a*a+b*b,6,1,7],['(a + b)²',(a,b)=>(a+b)**2,6,1,8]];
+  ['a² + b',(a,b)=>a*a+b,6,1,7],['a² + b²',(a,b)=>a*a+b*b,6,1,7],['(a + b)²',(a,b)=>(a+b)**2,6,1,8],['a · b + b',(a,b)=>a*b+b,6,1,6],['a + b²',(a,b)=>a+b*b,6,1,8],['3a + b',(a,b)=>3*a+b,6,1,5],['a + 3b',(a,b)=>a+3*b,6,1,5]];
+const iqPhepMuc=L=>IQ_PHEP.filter(p=>iqCo(p[2],p[3])&&L>=p[4]&&(L<6||p[4]>=3)); // mức 6 trở lên bỏ a + b, a · b…
 // thư viện kiểm "không có phép thứ hai cũng khớp" (rộng hơn bộ ra đề)
-const IQ_PHEP_KIEM=[...IQ_PHEP.map(p=>p[1]),(a,b)=>a-b,(a,b)=>a*b-a,(a,b)=>a*b+b,(a,b)=>a+b*b,(a,b)=>a*a-b,(a,b)=>a*a-b*b,(a,b)=>(a-b)**2,(a,b)=>a+b+1,(a,b)=>a+b-1,(a,b)=>3*a+b,(a,b)=>a+3*b];
+const IQ_PHEP_KIEM=[...IQ_PHEP.map(p=>p[1]),(a,b)=>a-b,(a,b)=>a*b-a,(a,b)=>a*a-b,(a,b)=>a*a-b*b,(a,b)=>(a-b)**2,(a,b)=>a+b+1,(a,b)=>a+b-1];
 const iqDongPhep=(a,b,c)=>`${a} <b class="iqsao">★</b> ${b} = ${c}`;
 const iqCap=n=>{const o=[];while(o.length<n){const a=iqR(1,7),b=iqR(1,5);if(a!==b&&!o.some(([x,y])=>x===a&&y===b))o.push([a,b])}return o};
 function iqHeTheo(L){
@@ -178,7 +184,7 @@ function iqHeTheo(L){
     const s=iqTron([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20]]).slice(0,4),ok=s[3][2];
     const ds=iqTron([ok,...[...new Set([ok+1,s[3][0]+s[3][1],ok-1,ok+2])].filter(x=>x!==ok).slice(0,3)]);
     return{lenh:'★ là phép gì? Tìm ?',dong:s.slice(0,3).map(([a,b,c])=>iqDongPhep(a,b,c)),hoi:iqDongPhep(s[3][0],s[3][1],'?'),chon:ds.map(String),dung:ds.indexOf(ok),loi:'a ★ b = √(a² + b²)'}}
-  const ds=IQ_PHEP.filter(p=>iqCo(p[2],p[3])&&L>=p[4]);
+  const ds=iqPhepMuc(L);
   for(let t=0;t<500;t++){
     const [ten,f]=iqPick(ds),cap=iqCap(4),vd=cap.slice(0,3),[qa,qb]=cap[3],ok=f(qa,qb);
     if([...vd.map(([a,b])=>f(a,b)),ok].some(x=>x<0||x>60))continue;
@@ -202,15 +208,15 @@ const IQ_HE_SAI=[ // hệ thức theo quy tắc trong bài, một dòng sai: [kh
 function iqHeSai(L){
   const ds=IQ_HE_SAI.filter(([k,c])=>iqCo(k,c));
   if(Math.random()<.5&&ds.length){const q=iqPick(ds)[2]();return{lenh:'Hệ thức nào sai?',dongChon:1,...q}}
-  const ps=IQ_PHEP.filter(p=>iqCo(p[2],p[3])&&L>=p[4]);
+  const ps=iqPhepMuc(L);
   for(let t=0;t<500;t++){
-    const [ten,f]=iqPick(ps),cap=iqCap(4),odd=iqR(0,3),c=cap.map(([a,b],i)=>f(a,b)+(i===odd?iqPick([2,-2,3]):0));
+    const [ten,f]=iqPick(ps),cap=iqCap(4),odd=iqR(0,3),c=cap.map(([a,b],i)=>f(a,b)+(i===odd?iqPick(L<8?[2,-2,3]:[1,-1,2,-2]):0));
     if(c.some(x=>x<0||x>60))continue;
     if(IQ_PHEP_KIEM.some(g=>g!==f&&cap.filter(([a,b],i)=>g(a,b)===c[i]).length>=3))continue;
     return{lenh:'Dòng nào sai quy luật ★?',chon:cap.map(([a,b],i)=>iqDongPhep(a,b,c[i])),dung:odd,dongChon:1,loi:`a ★ b = ${ten}`};
   }
 }
-const IQ_DANG={hk:L=>iqHinhKhac(L),ht:L=>iqHinhTiep(L),sk:()=>{const ds=IQ_SO_KHAC.filter(([k,c])=>iqCo(k,c));return(Math.random()<.5?ds[0]:iqPick(ds))[2]()},
+const IQ_DANG={hk:L=>iqHinhKhac(L),ht:L=>iqHinhTiep(L),sk:L=>{const ds=IQ_SO_KHAC.filter(([k,c])=>iqCo(k,c));return(Math.random()<.5?ds[0]:iqPick(ds))[2](L)},
   st:iqSoTiep,hs:iqHeSai,hq:iqHeTheo};
 // một câu: thử lại nếu mẫu hiếm khi không sinh được
 function iqCau(dang,L){for(let i=0;i<20;i++){const q=IQ_DANG[dang](L);if(q&&q.chon&&q.chon.length===4&&new Set(q.chon).size===4&&q.dung>=0)return q}return iqHinhKhac(1)}

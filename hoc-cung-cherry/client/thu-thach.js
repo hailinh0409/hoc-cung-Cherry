@@ -59,7 +59,9 @@ const ttF=(a,b)=>`${a*b<0?'-':''}\\dfrac{${Math.abs(a)}}{${Math.abs(b)}}`;
 const ttFr=(a,b)=>{const g=ttGcd(a,b);a/=g;b/=g;if(b<0){a=-a;b=-b}return b===1?ttS(a):ttF(a,b)};
 const ttKF=(a,b)=>{const g=ttGcd(a,b);a/=g;b/=g;if(b<0){a=-a;b=-b}return a+'/'+b};
 const ttM=s=>`$${s}$`;
-const ttLe=()=>ttPick(['x','y','t','a','b','m','n']); // chữ biến ngẫu nhiên
+// chữ biến ngẫu nhiên; riêng Nối nhanh cả lượt dùng CHUNG một chữ (TT_CHU), không thì em chỉ cần ghép hai thẻ cùng chữ (25/12/2026)
+let TT_CHU='';
+const ttLe=()=>TT_CHU||ttPick(['x','y','t','a','b','m','n']);
 // đa thức: t = [[hệ số, số mũ], ...] theo biến v
 const ttDa=(t,v='x')=>{let s='';t.forEach(([c,m])=>{if(!c)return;const a=Math.abs(c),h=m&&a===1?'':String(a),b=m?v+(m>1?`^{${m}}`:''):'';
   s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+h+b});return s||'0'};
@@ -73,7 +75,7 @@ const ttGapKhoa=()=>'tt-gap-'+(ACC&&ACC.id||'');
 function ttGap(){if(!TT_GAP){let a=[];try{a=JSON.parse(localStorage.getItem(ttGapKhoa())||'[]')}catch(e){}TT_GAP={a:Array.isArray(a)?a:[],s:new Set(a)}}return TT_GAP}
 function ttGapLuu(){try{localStorage.setItem(ttGapKhoa(),JSON.stringify(ttGap().a.slice(-TT_NHO)))}catch(e){}}
 // lấy một câu chưa gặp (thử tối đa 60 lần; tránh cả các khoá đang trên màn)
-function ttMoi(f,tranh){const G=ttGap();let c=null;for(let i=0;i<60;i++){c=f();if(!c)continue;if(tranh&&tranh.has(c.k))continue;if(!G.s.has(c.id))break}
+function ttMoi(f,tranh){const G=ttGap();let c=null;for(let i=0;i<60;i++){const x=f();if(!x)continue;if(tranh&&tranh.has(x.k))continue;c=x;if(!G.s.has(x.id))break} // hết câu mới thì dùng lại câu cũ, không bao giờ trả câu đang có trên màn
   if(c){G.a.push(c.id);G.s.add(c.id);if(G.a.length>TT_NHO*1.5){G.a=G.a.slice(-TT_NHO);G.s=new Set(G.a)}}return c}
 
 /* ---------- Nối nhanh: mỗi mẫu chọn một giá trị {dap: đáp số cuối, cach: [các cách viết giá trị đó]} ---------- */
@@ -116,7 +118,7 @@ const TT_CAP={
        return {k:`p4${v}${a}_${b}`,cach:[()=>`${a===1?'':a}${v}(${v} + ${b})`,()=>ttDa([[a,2],[a*b,1]],v)]}}],
      [2,()=>{const a=10,d=ttRnd(1,4),v=a*a-d*d;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`${a+d} \\cdot ${a-d}`,()=>`${a}^{2} - ${d}^{2}`,()=>ttS(v)]}}],
-     [2,()=>{const a=ttRnd(4,10),b=ttRnd(1,a-1);const v=(a+b)*(a-b);return {k:'v'+v,dap:ttS(v),cach:[()=>`${a}^{2} - ${b}^{2}`,()=>`${a+b} \\cdot ${a-b}`,()=>ttS(v)]}}]],
+     [2,()=>{const a=ttRnd(4,10),b=ttRnd(1,a-2);const v=(a+b)*(a-b);return {k:'v'+v,dap:ttS(v),cach:[()=>`${a}^{2} - ${b}^{2}`,()=>`${a+b} \\cdot ${a-b}`,()=>ttS(v)]}}]],
   9:[[3,()=>{const a=ttRnd(2,5),b=ttPick(a>3?[2,3,5]:[2,3,5,6,7]),s=ttPick(ttUoc(a).concat([1]));return {k:`r${a}_${b}`,dap:`${a}\\sqrt{${b}}`,cach:[
        ()=>`\\sqrt{${a*a*b}}`,()=>`${a}\\sqrt{${b}}`,
        ()=>{const m=ttRnd(1,a-1);return `${m===1?'':m}\\sqrt{${b}} + ${a-m===1?'':a-m}\\sqrt{${b}}`},
@@ -130,6 +132,115 @@ const TT_CAP={
        ()=>v<=6?`\\sqrt{${v*v*4}} : 2`:null,()=>`\\left|${-v}\\right|`]}}],
      [3,()=>{const [x,y]=ttPick([[3,2],[5,2],[5,3],[6,5],[7,2],[7,3],[7,5],[10,3]]);const v=x-y;return {k:'v'+v,dap:ttS(v),cach:[
        ()=>`(\\sqrt{${x}} - \\sqrt{${y}})(\\sqrt{${x}} + \\sqrt{${y}})`,()=>`${x} - ${y}`,()=>`\\sqrt{${v*v}}`]}}]]};
+/* ---------- Nối nhanh khó dần (thầy yêu cầu tăng độ khó 25/12/2026) ----------
+   Mức theo THỨ TỰ cặp ra trong lượt, giống nhau cho mọi em: 6 cặp đầu mức 0 (TT_CAP), 8 cặp tiếp mức 1, từ cặp 15 mức 2.
+   Mức 1: hai phép tính hoặc quy tắc dễ nhầm. Mức 2: thứ tự thực hiện phép tính, hai ba quy tắc cùng lúc; mỗi cặp 2 điểm
+   (để kỷ lục cũ, lập lúc đề còn dễ, vẫn phá được). Khó ở số BƯỚC và quy tắc, không ở số to: vẫn theo trần 150 / 200 của 11/12.
+   Từ mức 1, một nửa số cặp mới được chọn để đáp số giống đáp số đang có trên màn (hơn kém 1–2, trái dấu, cùng dạng) nên không đoán bằng mắt được. */
+const TT_MUC=[6,14],TT_DIEM=[1,1,2];
+const ttMucCap=i=>i<TT_MUC[0]?0:i<TT_MUC[1]?1:2;
+const ttTim=f=>()=>{for(let i=0;i<60;i++){const x=f();if(x)return x}return null}; // thử tham số tới khi hợp lệ
+const ttTrong=(x,a,b)=>x>=a&&x<=b;
+const ttCong=c=>c<0?`- ${-c}`:`+ ${c}`; // "+ 5" hoặc "- 5" viết sau một biểu thức
+const ttFN=(a,b)=>{const t=ttFr(a,b);return a*b<0?`(${t})`:t}; // phân số âm thì có ngoặc
+const ttHeSo=(m,b)=>`${m===1?'':m}\\sqrt{${b}}`;
+const ttCapSo=(v,cach)=>({dap:ttS(v),cach:cach.map(ttTim)});
+const ttCapDa=(t,v,...cach)=>({dap:ttDa(t,v),cach:cach.map(x=>()=>x)});
+// giá trị phân số p/q viết thành phép tính hai phân số; am: được dùng số âm
+const ttPsNgau=am=>{const q=ttPick([2,3,4,5,6,8]);let p;do p=ttRnd(1,2*q-1);while(ttGcd(p,q)!==1);return[(am&&Math.random()<.5?-1:1)*p,q]};
+const ttPsGon=(a,b)=>{const g=ttGcd(a,b)||1;a/=g;b/=g;return b<0?[-a,-b]:[a,b]};
+const ttPsNho=([a,b],am)=>a!==0&&b<=12&&Math.abs(a)<=9&&(am||a>0);
+function ttCapPs(am,phep){const [p,q]=ttPsNgau(am);return {dap:ttFr(p,q),cach:phep.map(o=>ttTim(()=>{const [r,s]=ttPsNgau(am);let x;
+  if(o==='+'){x=ttPsGon(p*s-r*q,q*s);return x[1]!==s&&ttPsNho(x,am)?`${ttFr(r,s)} + ${ttFN(...x)}`:null}
+  if(o==='-'){x=ttPsGon(p*s+r*q,q*s);return x[1]!==s&&ttPsNho(x,am)?`${ttFr(...x)} - ${ttFN(r,s)}`:null}
+  if(o==='*'){x=ttPsGon(p*s,q*r);return ttPsNho(x,am)?`${ttFr(r,s)} \\cdot ${ttFN(...x)}`:null}
+  if(o===':'){x=ttPsGon(p*r,q*s);return ttPsNho(x,am)&&x[1]>1?`${ttFr(...x)} : ${ttFN(r,s)}`:null}
+  const m=ttRnd(1,3),y=ttPsGon(m*q-p,q);return ttPsNho(y,am)&&y[1]>1?`${m} - ${ttFN(...y)}`:null}))}}
+const TT_CAP1={
+  6:[[1,()=>{const v=ttRnd(8,60);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,9),b=ttRnd(3,9),c=a*b-v;return ttTrong(c,1,20)?`${a} \\cdot ${b} - ${c}`:null},
+       ()=>{const a=ttRnd(3,8),c=v-a*a;return c&&ttTrong(c,-20,20)?`${a}^{2} ${ttCong(c)}`:null},
+       ()=>{const d=ttRnd(2,9),t=v/d;if(!Number.isInteger(t)||t<4)return null;const a=ttRnd(1,t-1);return `${d} \\cdot (${a} + ${t-a})`},
+       ()=>{const a=ttRnd(2,9),q=ttRnd(2,9),c=v-q;return ttTrong(c,2,40)?`${c} + ${a*q} : ${a}`:null}])}],
+     [3,()=>{const v=ttRnd(-20,20);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,20),b=-v-a;return b>1?`(-${a}) + (-${b})`:null},
+       ()=>{const a=ttRnd(2,20),b=v+a;return b>1?`(-${a}) - (-${b})`:null},
+       ()=>{const a=ttRnd(2,6),b=ttRnd(2,6),c=v+a*b;return c&&ttTrong(c,-20,20)?`(-${a}) \\cdot ${b} ${ttCong(c)}`:null}])}],
+     [6,()=>ttCapPs(false,['+','-','*'])]],
+  7:[[1,()=>{const v=ttRnd(-20,20);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,6),b=ttRnd(2,6),c=v+a*b;return c&&ttTrong(c,-20,20)?`(-${a}) \\cdot ${b} ${ttCong(c)}`:null},
+       ()=>{const a=ttRnd(2,6),c=v-a*a;return c&&ttTrong(c,-20,20)?`(-${a})^{2} ${ttCong(c)}`:null},
+       ()=>{const a=ttRnd(2,5),c=v+a*a;return c&&ttTrong(c,-20,20)?`-${a}^{2} ${ttCong(c)}`:null}])}],
+     [1,()=>ttCapPs(true,['+','-','*',':'])],
+     [1,()=>{const b=ttPick([2,3,5]),e=ttRnd(2,b===2?6:b===3?4:2),n=ttRnd(2,5);return ttCapSo(b**e,[()=>`${b}^{${e+n}} : ${b}^{${n}}`,()=>{const m=ttRnd(1,e-1);return m>1&&e-m>1?`${b}^{${m}} \\cdot ${b}^{${e-m}}`:null}])}],
+     [2,()=>{const v=ttRnd(-9,15);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,10),b=v-a;return ttTrong(b,2,10)?`\\sqrt{${a*a}} + \\sqrt{${b*b}}`:null},
+       ()=>{const a=ttRnd(2,10),b=a-v;return ttTrong(b,2,12)?`\\sqrt{${a*a}} - \\left|${-b}\\right|`:null},
+       ()=>{const a=ttRnd(2,10),b=v+a;return ttTrong(b,2,15)?`\\left|${-b}\\right| - \\sqrt{${a*a}}`:null}])}],
+     [7,()=>{const v=ttLe(),a=ttRnd(2,6),b=ttRnd(1,9),c=ttRnd(1,a-1),d=ttRnd(1,9);return ttPick([
+       ()=>ttCapDa([[a-c,1],[b+d,0]],v,`(${ttDa([[a,1],[b,0]],v)}) - (${ttDa([[c,1],[-d,0]],v)})`),
+       ()=>ttCapDa([[c,2],[-c*b,1]],v,`${ttDa([[c,1]],v)}(${v} - ${b})`)])()}]],
+  8:[[1,()=>{const v=ttLe(),a=ttRnd(1,6),b=ttRnd(1,6);return a===b?null:ttCapDa([[1,2],[a-b,1],[-a*b,0]],v,`(${v} + ${a})(${v} - ${b})`)}],
+     [1,()=>{const v=ttLe(),a=ttRnd(1,6),b=ttRnd(1,6);return a===b?null:ttCapDa([[1,2],[-a-b,1],[a*b,0]],v,`(${v} - ${a})(${v} - ${b})`)}],
+     [2,()=>{const v=ttLe(),k=ttRnd(2,3),a=ttRnd(1,5),d=ttPick([1,-1]);return ttCapDa([[k*k,2],[2*k*a*d,1],[a*a,0]],v,`(${k}${v} ${ttCong(a*d)})^{2}`)}],
+     [2,()=>{const v=ttLe(),k=ttRnd(2,4),a=ttRnd(1,6);return ttCapDa([[k*k,2],[-a*a,0]],v,`(${k}${v} - ${a})(${k}${v} + ${a})`)}],
+     [6,()=>{const v=ttLe(),a=ttRnd(1,9),d=ttPick([1,-1]);return ttCapDa([[1,1],[a*d,0]],v,`\\dfrac{${v}^{2} - ${a*a}}{${v} ${ttCong(-a*d)}}`)}]],
+  9:[[3,()=>{const b=ttPick([2,3,5]),v=ttRnd(1,7),n=b===2?8:b===3?7:6;return {dap:ttHeSo(v,b),cach:[
+       ()=>{const a=ttRnd(2,n),c=v-a;return ttTrong(c,2,n)?`\\sqrt{${a*a*b}} + \\sqrt{${c*c*b}}`:null},
+       ()=>{const a=ttRnd(2,n),c=a-v;return ttTrong(c,2,n)?`\\sqrt{${a*a*b}} - \\sqrt{${c*c*b}}`:null},
+       ()=>{const a=ttRnd(2,n),c=v-a;return c>0&&c<=6?`\\sqrt{${a*a*b}} + ${ttHeSo(c,b)}`:null},
+       ()=>v*b<=30?`\\dfrac{${v*b}}{\\sqrt{${b}}}`:null].map(ttTim)}}],
+     [3,()=>{const b=ttPick([2,3,5,6,7]),a=ttRnd(2,b<4?5:3),v=a*a*b;return ttCapSo(v,[()=>`(${a}\\sqrt{${b}})^{2}`,()=>v<=60?`\\sqrt{${b}} \\cdot ${a*a}\\sqrt{${b}}`:null])}],
+     [3,()=>{const b=ttPick([2,3,5,6,7,10]),a=ttRnd(1,4),v=b-a*a;return ttCapSo(v,[()=>`(\\sqrt{${b}} - ${a})(\\sqrt{${b}} + ${a})`])}],
+     [3,()=>{const v=ttRnd(-4,8);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,5),b=v-a;return ttTrong(b,2,9)?`\\sqrt[3]{${a**3}} + \\sqrt{${b*b}}`:null},
+       ()=>{const a=ttRnd(2,5),b=v+a;return ttTrong(b,2,9)?`\\sqrt{(-${b})^{2}} - \\sqrt[3]{${a**3}}`:null}])}]]};
+const TT_CAP2={
+  6:[[1,()=>{const v=ttRnd(5,60);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,9),b=ttRnd(2,9),c=ttRnd(2,9),d=(v-a*b)/c;return Number.isInteger(d)&&ttTrong(d,2,9)?`${a} \\cdot ${b} + ${c} \\cdot ${d}`:null},
+       ()=>{const a=ttRnd(5,9),b=ttRnd(2,9),c=(a*a-v)/b;return Number.isInteger(c)&&ttTrong(c,2,9)?`${a}^{2} - ${b} \\cdot ${c}`:null},
+       ()=>{const a=ttRnd(1,7),b=ttRnd(1,7),c=ttRnd(2,9),d=(a+b)*c-v;return ttTrong(d,1,20)?`(${a} + ${b}) \\cdot ${c} - ${d}`:null},
+       ()=>{const a=ttRnd(4,9),b=ttRnd(2,a-1),c=ttRnd(1,20);return (a-b)**2+c===v?`${c} + (${a} - ${b})^{2}`:null},
+       ()=>{const e=ttRnd(3,6),b=ttRnd(2,9),c=(2**e-v)/b;return Number.isInteger(c)&&ttTrong(c,2,9)?`2^{${e}} - ${b} \\cdot ${c}`:null}])}],
+     [3,()=>{const v=ttRnd(-25,25);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,7),b=ttRnd(2,7),c=a*b-v;return ttTrong(c,2,25)?`(-${a}) \\cdot (-${b}) - ${c}`:null},
+       ()=>{const a=ttRnd(2,6),t=v/a,b=ttRnd(1,9),c=b-t;return Number.isInteger(t)&&t<0&&ttTrong(c,2,15)?`${a} \\cdot (${b} - ${c})`:null},
+       ()=>{const a=ttRnd(2,7),b=ttRnd(2,7),c=v+a*b;return ttTrong(c,2,25)?`${c} - (-${a}) \\cdot (-${b})`:null}])}],
+     [6,()=>ttCapPs(false,['-',':','n'])]],
+  7:[[1,()=>{const v=ttRnd(-25,25);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,6),b=ttRnd(2,6),c=(v-a*a)/b;return Number.isInteger(c)&&ttTrong(c,-7,-2)?`(-${a})^{2} + ${b} \\cdot (${c})`:null},
+       ()=>{const a=ttRnd(2,3),c=v+a**3;return c&&ttTrong(c,-20,20)?`(-${a})^{3} ${ttCong(c)}`:null},
+       ()=>{const a=ttRnd(2,7),b=ttRnd(2,7),c=v+a*b;return ttTrong(c,-20,20)&&c?`${ttS(c)} - (-${a}) \\cdot (-${b})`:null}])}],
+     [1,()=>ttCapPs(true,['-',':','n'])],
+     [1,()=>{const q=ttRnd(2,5),p=ttRnd(1,q-1),n=1;if(ttGcd(p,q)!==1)return null;return ttPick([
+       ()=>({dap:ttFr(p*p-n*q*q,q*q),cach:[()=>`(${ttFr(-p,q)})^{2} - ${n}`]}),
+       ()=>({dap:ttFr(n*q*q-p*p,q*q),cach:[()=>`${n} - (${ttFr(-p,q)})^{2}`]})])()}],
+     [2,()=>{const v=ttRnd(-15,25);return ttCapSo(v,[
+       ()=>{const a=ttRnd(2,7),b=ttRnd(2,5),c=a*b-v;return ttTrong(c,2,20)?`${b}\\sqrt{${a*a}} - ${c}`:null},
+       ()=>{const [a,b,h]=ttPick([[9,16,5],[36,64,10]]),c=v-h;return c&&ttTrong(c,-15,15)?`\\sqrt{${a} + ${b}} ${ttCong(c)}`:null},
+       ()=>{const a=ttRnd(1,6),b=ttRnd(a+1,12),c=ttRnd(2,10);return b-a-c===v?`\\left|${a} - ${b}\\right| - \\sqrt{${c*c}}`:null}])}],
+     [7,()=>{const v=ttLe(),a=ttRnd(1,6),b=ttRnd(1,6),d=ttPick([1,-1]);return a===b?null:ttCapDa([[1,2],[(a-b)*d,1],[-a*b,0]],v,`(${v} ${ttCong(a*d)})(${v} ${ttCong(-b*d)})`)}]],
+  8:[[1,()=>{const v=ttLe(),a=ttRnd(1,4),b=ttRnd(1,4),d=ttPick([1,-1]);return b===2*a?null:ttCapDa([[2,2],[(b-2*a)*d,1],[-a*b,0]],v,`(2${v} ${ttCong(b*d)})(${v} ${ttCong(-a*d)})`)}],
+     [2,()=>{const v=ttLe(),a=ttRnd(1,6),d=ttPick([1,-1]);return ttPick([
+       ()=>ttCapDa([[2*a*d,1],[a*a,0]],v,`(${v} ${ttCong(a*d)})^{2} - ${v}^{2}`),
+       ()=>ttCapDa([[2,2],[2*a*a,0]],v,`(${v} + ${a})^{2} + (${v} - ${a})^{2}`),
+       ()=>ttCapDa([[4*a*d,1]],v,`(${v} ${ttCong(a*d)})^{2} - (${v} ${ttCong(-a*d)})^{2}`)])()}],
+     [2,()=>{const v=ttLe(),a=ttRnd(2,6),b=ttRnd(1,a-1);return ttCapDa([[1,2],[2*a,1],[a*a-b*b,0]],v,`(${v} + ${a})^{2} - ${b*b}`)}],
+     [2,()=>{const v=ttLe(),a=ttRnd(1,4),d=ttPick([1,-1]);return ttCapDa([[1,3],[a**3*d,0]],v,`(${v} ${ttCong(a*d)})(${ttDa([[1,2],[-a*d,1],[a*a,0]],v)})`)}],
+     [6,()=>{const v=ttLe(),a=ttRnd(1,8),d=ttPick([1,-1]);return ttCapDa([[1,1],[a*d,0]],v,`\\dfrac{${ttDa([[1,2],[2*a*d,1],[a*a,0]],v)}}{${v} ${ttCong(a*d)}}`)}]],
+  9:[[3,()=>{const b=ttPick([2,3]),n=b===2?7:6,v=ttRnd(1,8);return {dap:ttHeSo(v,b),cach:[
+       ()=>{const a=ttRnd(2,n),c=ttRnd(2,n),d=a+c-v;return a!==c&&ttTrong(d,2,n)&&d!==a&&d!==c?`\\sqrt{${a*a*b}} + \\sqrt{${c*c*b}} - \\sqrt{${d*d*b}}`:null},
+       ()=>{const m=ttRnd(2,3),a=ttRnd(2,4),c=m*a-v;return ttTrong(c,2,n)?`${m}\\sqrt{${a*a*b}} - \\sqrt{${c*c*b}}`:null}].map(ttTim)}}],
+     [3,()=>{const [x,y]=ttPick([[2,1],[3,1],[5,1],[6,1],[7,1],[3,2],[5,2],[7,2],[5,3],[7,3]]),d=ttPick(['+','-']);
+       return {dap:`${x+y} ${d} 2\\sqrt{${x*y}}`,cach:[()=>`(\\sqrt{${x}} ${d} ${y===1?'1':`\\sqrt{${y}}`})^{2}`]}}],
+     [3,()=>{const x=ttPick([2,3,5,6,7,8,10,11]),n=Math.floor(Math.sqrt(x)),c=x===8?'2\\sqrt{2}':`\\sqrt{${x}}`,y=n+(Math.random()<.5?0:1); // \sqrt{(a - \sqrt{x})^2} = |a - \sqrt{x}|
+       return y===0?null:{dap:y>n?`${y} - ${c}`:`${c} - ${y}`,cach:[()=>`\\sqrt{(${y} - ${c})^{2}}`,()=>`\\sqrt{(${c} - ${y})^{2}}`]}}],
+     [3,()=>{const [x,a]=ttPick([[2,1],[3,1],[5,1],[5,2],[6,2],[7,2],[10,3],[11,3]]),d=ttPick(['+','-']);
+       return {dap:`\\sqrt{${x}} ${d} ${a}`,cach:[()=>`\\dfrac{${x-a*a}}{\\sqrt{${x}} ${d==='+'?'-':'+'} ${a}}`]}}]]};
+// hai đáp số dễ lẫn: số nguyên hơn kém nhau 1–2 hoặc trái dấu; còn lại là cùng dạng (chỉ khác các con số, khác dấu)
+const ttDang=k=>k.replace(/\d+/g,'#').replace(/[-+]/g,'±').replace(/^d±/,'d');
+function ttGan(a,b){const x=/^d(-?\d+)$/.exec(a),y=/^d(-?\d+)$/.exec(b);
+  if(x&&y)return Math.abs(x[1]-y[1])<=2||+x[1]===-y[1];return !x&&!y&&ttDang(a)===ttDang(b)}
 // Thầy chốt 10/12: thẻ bên phải chỉ là ĐÁP SỐ CUỐI (số, phân số tối giản, căn đã rút gọn, đa thức đã khai triển);
 // thẻ bên trái là một cách viết khác (có tham số nên không lặp). Khoá k = đáp số (bỏ tên biến: y²+7y+6 và a²+7a+6 coi là trùng), nên trên màn không có hai đáp số trùng nhau.
 // Nối nhanh không lộ cặp (lỗi thầy báo 10/12: cặp mới rơi đúng hai chỗ vừa trống nên em chỉ cần bấm hai ô mới hiện).
@@ -139,9 +250,11 @@ const TT_CAP={
 function ttThay(L,R,li,ri,c,c2){const co=(A,x,b)=>A.some((y,j)=>j!==b&&y.k===x.k);
   const lo=L.find((x,j)=>j!==li&&!co(R,x,ri)),ro=R.find((x,j)=>j!==ri&&!co(L,x,li));
   if(ro&&(!lo||Math.random()<.5)){L[li]=ro;R[ri]=c}else if(lo){R[ri]=lo;L[li]=c}else{L[li]=c;R[ri]=(c2&&c2())||c}}
-function ttCap(k,tranh){return ttMoi(()=>{const g=ttMau(TT_CAP,k);if(!g)return null;const dap=g.dap!=null?g.dap:g.cach[g.cach.length-1]();
-  const trai=ttXao(g.cach.map(f=>f()).filter(x=>x&&x!==dap));if(!trai.length)return null;
-  return {k:'d'+dap.replace(/(^|[^\\a-z])[a-z](?![a-z])/g,'$1X'),a:ttM(trai[0]),b:ttM(dap),id:'n'+trai[0]}},tranh)}
+function ttCap(k,tranh,muc=0){const mot=()=>{const g=ttMau([TT_CAP,TT_CAP1,TT_CAP2][muc],k);if(!g)return null;const dap=g.dap!=null?g.dap:g.cach[g.cach.length-1]();
+    const trai=ttXao(g.cach.map(f=>f()).filter(x=>x&&x!==dap));if(!trai.length)return null;
+    return {k:'d'+dap.replace(/(^|[^\\a-z])[a-z](?![a-z])/g,'$1X'),a:ttM(trai[0]),b:ttM(dap),id:'n'+trai[0],muc}};
+  const giong=c=>c&&tranh&&!tranh.has(c.k)&&[...tranh].some(x=>ttGan(x,c.k));
+  return ttMoi(()=>{let c=mot();if(muc&&Math.random()<.5)for(let i=0;i<10&&!giong(c);i++)c=mot()||c;return c},tranh)}
 
 /* ---------- Nhẩm chớp: câu {q, a, nh} (đáp án đúng a và 3 đáp án nhiễu nh, đều là TeX), chọn 1 trong 4 ----------
    Đáp án nhiễu ưu tiên lỗi hay gặp (sai dấu, quên nhân 2, cộng tử với tử mẫu với mẫu…), rồi mới đến số sát đáp án. */
@@ -266,7 +379,7 @@ function ttDau(g){const X=TT_TRO[g];return `<div class="ttbar"><button type="but
   <div class="ttgio"><i id="ttGio"></i><span id="ttGs">${g==='iq'?'':TT_GIAY}</span></div>`}
 function ttVao(g){const X=TT_TRO[g],T=ttData(),el=ttMan();show('thuthach');
   el.innerHTML=ttDau(g)+`<div class="ttsan"><div class="ttbatdau" style="--c:${X.c};--d:${X.d}"><i>${X.ico}</i><b>${X.n}</b><p>${X.m}</p>
-    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng +${IQ_DIEM}, trong 5 giây thêm +${IQ_NHANH}, trong 10 giây thêm +${IQ_NHANH/2}`:`60 giây · sai trừ ${TT_PHAT} giây`} · ${g==='iq'?'Điểm của em':'Kỷ lục'}: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
+    <p class="ttluat">${g==='iq'?`${IQ_CAU} câu · đúng +${IQ_DIEM}, trong 5 giây thêm +${IQ_NHANH}, trong 10 giây thêm +${IQ_NHANH/2}`:`60 giây · sai trừ ${TT_PHAT} giây${g==='nn'?` · thẻ viền vàng ${TT_DIEM[2]} điểm`:''}`} · ${g==='iq'?'Điểm của em':'Kỷ lục'}: <b>${T.b[g]||0}</b>${(m=>m?`<br>Câu hỏi đến hết Chương ${m}`:'')(ttMocCua(ttKhoi()))}</p><button type="button" class="btn big" id="ttGo">Bắt đầu</button></div></div>`;
   $('#ttLui').onclick=()=>{sfx.tap();ttVe()};$('#ttGo').onclick=()=>{sfx.tap();ttDem(g)}}
 function ttDem(g){const s=$('#thuthach .ttsan');let n=3;const b=()=>{if(!$('#thuthach.on'))return;if(n===0)return ttChoi(g);s.innerHTML=`<div class="ttdem">${n}</div>`;sfx.tiep();n--;setTimeout(b,650)};b()}
 function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(k);
@@ -274,7 +387,7 @@ function ttChoi(g){const k=ttKhoi(),het=Date.now()+TT_GIAY*1000;TT_MOC=ttMocCua(
   const tick=()=>{if(TT!==st||st.xong)return;const con=Math.max(0,st.het-Date.now());$('#ttGio').style.width=con/(TT_GIAY*10)+'%';
     $('#ttGs').textContent=Math.ceil(con/1000);$('#thuthach .ttgio').classList.toggle('gap',con<10000);if(con<=0)return ttHet();st.t=requestAnimationFrame(tick)};
   st.dong=()=>{st.xong=true;cancelAnimationFrame(st.t);document.removeEventListener('keydown',st.phim||(()=>{}))};
-  st.dung=el=>{st.diem++;st.chuoi++;sfx.dung();$('#ttDiem').textContent=st.diem;if(el){el.classList.remove('ttno');void el.offsetWidth;el.classList.add('ttok')}
+  st.dung=(el,d=1)=>{st.diem+=d;st.chuoi++;sfx.dung();$('#ttDiem').textContent=st.diem;if(el){el.classList.remove('ttno');void el.offsetWidth;el.classList.add('ttok')}
     if(st.chuoi>0&&st.chuoi%5===0)ttBay(`Chuỗi ${st.chuoi}!`)};
   st.loi=el=>{st.nsai++;st.chuoi=0;st.het-=TT_PHAT*1000;sfx.sai();ttBay(`−${TT_PHAT} giây`,1);if(el){el.classList.remove('ttno');void el.offsetWidth;el.classList.add('ttno')}};
   if(g==='iq')return iqChoi(st); // Đố IQ: 10 câu, không đếm ngược 60 giây (client/do-iq.js)
@@ -334,12 +447,14 @@ function ttHang(tao,veTruoc,n=3){const h=[];const them=()=>{const c=tao();if(c){
 // Nối nhanh: 4 hàng, chạm một thẻ cột trái và một thẻ cột phải có cùng giá trị
 function ttNoi(st){const s=$('#thuthach .ttsan'),N=4,L=[],R=[];
   const tranh=()=>new Set([...L,...R].filter(Boolean).map(x=>x.k));
-  const moi=()=>ttCap(st.k,tranh());
+  const sau=[];let dem=0;TT_CHU='';TT_CHU=ttLe(); // cả lượt chung một chữ biến
+  const moi=()=>{const t=tranh();for(const x of sau)t.add(x.k);return ttCap(st.k,t,ttMucCap(dem++))};
   for(let i=0;i<N;i++){const c=moi();L.push(c);R.push(c)}
   const Rv=shuffle(R.map((c,i)=>i)).map(i=>R[i]);R.splice(0,N,...Rv);
-  const sau=[];const lay=()=>{let c=null;const t=tranh();while(sau.length&&!c){const x=sau.shift();if(!t.has(x.k))c=x}
-    while(sau.length<3){const x=moi();if(!x)break;sau.push(x)}return c||moi()};
-  lay();
+  const day=()=>{while(sau.length<3){const x=moi();if(!x)break;sau.push(x)}};
+  const lay=()=>{let c=null;const t=tranh();while(sau.length&&!c){const x=sau.shift();if(!t.has(x.k))c=x}c=c||moi();day();return c};
+  day();
+  const kho=(b,c)=>b.classList.toggle('tt2d',c.muc===2); // viền vàng ở thẻ trái: cặp khó, 2 điểm
   s.innerHTML=`<div class="ttnoi"><div class="ttcot" id="ttL"></div><div class="ttcot" id="ttR"></div></div>`;
   const ve=(id,A,ben)=>{$(id).innerHTML=A.map((c,i)=>`<button type="button" class="ttthe" data-b="${ben}" data-i="${i}"><span></span></button>`).join('');
     $(id).querySelectorAll('.ttthe>span').forEach((e,i)=>ttCT(e,ben==='l'?A[i].a:A[i].b))};
@@ -347,8 +462,8 @@ function ttNoi(st){const s=$('#thuthach .ttsan'),N=4,L=[],R=[];
   s.onclick=e=>{const b=e.target.closest('.ttthe');if(!b||st.xong||b.classList.contains('di'))return;const ben=b.dataset.b,i=+b.dataset.i;
     if(!chon||chon.ben===ben){if(chon)chon.el.classList.remove('on');chon={ben,i,el:b};b.classList.add('on');sfx.chon();return}
     const li=ben==='l'?i:chon.i,ri=ben==='r'?i:chon.i,lb=ben==='l'?b:chon.el,rb=ben==='r'?b:chon.el;chon.el.classList.remove('on');chon=null;
-    if(L[li].k===R[ri].k){st.dung();lb.classList.add('di');rb.classList.add('di');L[li]=R[ri]={k:'·'};
-      setTimeout(()=>{if(st.xong)return;const c=lay();if(!c)return;ttThay(L,R,li,ri,c,()=>lay());
+    if(L[li].k===R[ri].k){const d=TT_DIEM[L[li].muc||0];st.dung(null,d);if(d>1)ttBay(`+${d}`);lb.classList.add('di');rb.classList.add('di');L[li]=R[ri]={k:'·'};
+      setTimeout(()=>{if(st.xong)return;const c=lay();if(!c)return;ttThay(L,R,li,ri,c,()=>lay());kho(lb,L[li]);
         Promise.all([ttCT(lb.firstChild,L[li].a),ttCT(rb.firstChild,R[ri].b)]).then(()=>{lb.classList.remove('di');rb.classList.remove('di');lb.classList.add('vao');rb.classList.add('vao');
         setTimeout(()=>{lb.classList.remove('vao');rb.classList.remove('vao')},300)})},220)}
     else{st.loi(lb);rb.classList.remove('ttno');void rb.offsetWidth;rb.classList.add('ttno')}}}

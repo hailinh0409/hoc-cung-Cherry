@@ -18,7 +18,7 @@ const ctx = {
   localStorage: { getItem: () => null, setItem: () => {} },
 };
 vm.createContext(ctx);
-vm.runInContext(code + ';globalThis.__T={ttThay,ttCap,ttNham,ttPhan,moc:m=>{TT_MOC=m},quen:()=>{TT_GAP=null}};', ctx);
+vm.runInContext(code + ';globalThis.__T={ttMucCap,ttGan,ttMau,TT_CAP,TT_CAP1,TT_CAP2,chu:c=>{TT_CHU=c},ttThay,ttCap,ttNham,ttPhan,moc:m=>{TT_MOC=m},quen:()=>{TT_GAP=null}};', ctx);
 const T = ctx.__T;
 
 // TeX gọn của các mẫu → biểu thức JS. Chữ biến (x, y, t, a, b, m, n) thay bằng X.
@@ -46,16 +46,16 @@ const bang = (a, b) => Math.abs(a - b) < 1e-7 * Math.max(1, Math.abs(a));
 const MOC = [0, 1, 2, 3, 4, 6, 9];
 
 test('Nối nhanh: thẻ trái bằng đáp số thẻ phải; trên màn không có hai đáp số trùng giá trị', () => {
-  for (const k of [6, 7, 8, 9]) for (const m of MOC) {
+  for (const k of [6, 7, 8, 9]) for (const m of MOC) for (const muc of [0, 1, 2]) {
     T.moc(m);
     const man = [];
-    const moi = () => { T.quen(); return T.ttCap(k, new Set(man.filter(Boolean).map(c => c.k))); };
+    const moi = () => { T.quen(); return T.ttCap(k, new Set(man.filter(Boolean).map(c => c.k)), muc); };
     for (let i = 0; i < 4; i++) man.push(moi());
     for (let luot = 0; luot < 60; luot++) {
       for (const c of man) {
         assert.ok(c && c.a && c.b, `khối ${k} mốc ${m}: thiếu thẻ`);
         if (!/[a-z]/.test(c.b.replace(/\\[a-z]+/g, ''))) // không có chữ biến: đáp số phải là số, phân số tối giản hoặc a√b
-          assert.match(c.b, /^\$-?(\d+(\{,\}\d+)?|\\dfrac\{\d+\}\{\d+\}|\d*\\sqrt\{\d+\})\$$/, `khối ${k}: thẻ phải chưa phải đáp số cuối: ${c.b}`);
+          assert.match(c.b, /^\$-?(\d+(\{,\}\d+)?|\\dfrac\{\d+\}\{\d+\}|\d*\\sqrt\{\d+\}|\d+ [+-] \d*\\sqrt\{\d+\}|\d*\\sqrt\{\d+\} [+-] \d+)\$$/, `khối ${k}: thẻ phải chưa phải đáp số cuối: ${c.b}`);
         for (const X of [1.37, -2.11]) assert.ok(bang(tinh(c.a, X), tinh(c.b, X)), `khối ${k} mốc ${m}: ${c.a} ≠ ${c.b}`);
       }
       for (const X of [1.37, 2.713]) {
@@ -157,7 +157,7 @@ test('Số nhỏ, đẹp: không câu nào có số lớn', () => {
     const tran = k < '8' ? 150 : 200;
     for (let i = 0; i < 1500; i++) {
       T.quen();
-      const c = T.ttCap(k, new Set()), n = T.ttNham(k, i % 4), p = T.ttPhan(k);
+      const c = T.ttCap(k, new Set(), i % 3), n = T.ttNham(k, i % 4), p = T.ttPhan(k);
       for (const t of [c && c.a + ' ' + c.b, n && [n.q, n.a, ...n.nh].join(' '), p && !/chia hết/.test(p.s) && p.s]) {
         if (!t) continue;
         assert.doesNotMatch(t, /undefined|NaN/, t);
@@ -166,4 +166,36 @@ test('Số nhỏ, đẹp: không câu nào có số lớn', () => {
       }
     }
   }
+});
+
+// 25/12/2026 thầy yêu cầu tăng độ khó: khó dần theo thứ tự cặp, giống nhau cho mọi em.
+test('Nối nhanh khó dần: từng mẫu mức 1, 2 đều sinh được câu; đáp số mới thường giống đáp số đang trên màn', () => {
+  T.moc(0);
+  assert.deepEqual([0, 5, 6, 13, 14, 40].map(T.ttMucCap), [0, 0, 1, 1, 2, 2]);
+  for (const D of [T.TT_CAP1, T.TT_CAP2]) for (const k of [6, 7, 8, 9]) D[k].forEach(([, f], i) => {
+    let duoc = 0; for (let n = 0; n < 200; n++) { const g = f(); if (g && g.cach.some(h => h())) duoc++; }
+    assert.ok(duoc > 100, `khối ${k} mẫu ${i}: chỉ sinh được ${duoc}/200`);
+  });
+  for (const k of [6, 7, 8, 9]) for (const muc of [1, 2]) {
+    let giong = 0;
+    for (let n = 0; n < 200; n++) { T.quen(); const s = new Set(); for (let i = 0; i < 3; i++) s.add(T.ttCap(k, s, muc).k); T.quen(); const c = T.ttCap(k, s, muc); if ([...s].some(x => T.ttGan(x, c.k))) giong++; }
+    assert.ok(giong > 80, `khối ${k} mức ${muc}: chỉ ${giong}/200 đáp số dễ lẫn`);
+  }
+});
+
+test('Nối nhanh: cả lượt chung một chữ biến, không ghép được bằng cách nhìn chữ', () => {
+  T.moc(0); T.chu('t');
+  for (const k of [7, 8]) for (let i = 0; i < 300; i++) {
+    T.quen(); const c = T.ttCap(k, new Set(), i % 3);
+    for (const x of (c.a + c.b).replace(/\\[a-z]+/g, '').matchAll(/[a-z]/g)) assert.equal(x[0], 't', c.a);
+  }
+  T.chu('');
+});
+
+test('Nối nhanh: em chơi nhiều, đã gặp gần hết câu, vẫn luôn có cặp mới và không trùng đáp số trên màn', () => {
+  for (const k of [6, 7, 8, 9]) for (const m of [0, 1, 3]) for (const muc of [0, 1, 2]) {
+    T.moc(m); T.quen(); const man = [];
+    for (let i = 0; i < 500; i++) { const s = new Set(man), c = T.ttCap(k, s, muc); assert.ok(c, `khối ${k} mốc ${m} mức ${muc}: hết câu`); assert.ok(!s.has(c.k)); man.push(c.k); if (man.length > 6) man.shift(); }
+  }
+  T.moc(0); T.quen();
 });
