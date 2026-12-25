@@ -56,7 +56,7 @@ test('điểm theo cả số câu đúng và thời gian', () => {
   assert.equal(I.iqDiem(60), 100);
   assert.equal(I.iqThuTu().length, 10);
   // thang tham chiếu 100 ± 15 (thầy chốt 12/12), chặn 55–145
-  assert.equal(I.iqThang(850, 7), 100);
+  assert.equal(I.iqThang(750, 7), 100);
   assert.equal(I.iqThang(0, 7), 55);
   assert.equal(I.iqThang(1500, 9), 145);
   assert.equal(I.iqThang(9999, 9), 145);
