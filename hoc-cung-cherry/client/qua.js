@@ -12,10 +12,10 @@ function quaSai(){quaCb=0}
 function quaTiep(){quaNoi=1} // bấm Màn tiếp / Trạm tiếp: chuỗi combo nối sang màn sau
 const khoSo=()=>!P?0:ACC&&ACC.teacher?khoGV:bal();
 function khoVe(){const i=$('#khoI'),b=$('#khoN');if(!b)return;if(!i.firstChild)i.innerHTML=cvIco(26);if(!quaBan)b.textContent=khoSo()}
-function quaDung(q){if(!G||!QUA_MODE[G.mode]||!q||!q.key||!P)return;const gv=ACC&&ACC.teacher;P.qq=P.qq||{};
+function quaDung(q,im){if(!G||!QUA_MODE[G.mode]||!q||!q.key||!P)return;const gv=ACC&&ACC.teacher;P.qq=P.qq||{};
   if(P.qq[q.key]&&!gv)return;if(!gv)P.qq[q.key]=1;
   quaCb++;const cb=QUA_CB[quaCb]||0,n=QUA_CAU+cb;G.qua=(G.qua||0)+QUA_CAU;G.quaCb=(G.quaCb||0)+cb;
-  if(gv)khoGV+=n;else addCV(n,0,false);save();quaBay(n,cb)}
+  if(gv)khoGV+=n;else addCV(n,0,false);if(im)return;save();quaBay(n,cb)} // im: đề ôn tập cộng một lượt lúc nộp (client/de-cuon.js), không bay từng quả
 // Âm: tiếng "ting" khi quả vào kho (cao dần theo quả trong chùm), kèn ngắn khi đạt combo. Bộ âm sinh bằng mã (client/fx.js).
 const quaTing=i=>{const k=amSt(Math.min(i,10)*2);amNote(1319*k,0,.05,.12,'triangle');amNote(1976*k,.045,.1,.09,'sine');amNoise(.02,.08,6000,9000,.05,3)};
 const quaKen=cb=>{const k=amSt(cb>=30?4:cb>=20?2:0);[784,988,1175,1568].forEach((f,j)=>amNote(f*k,j*.075,.09,.14));amNote(2093*k,.32,.45,.1,'sine');amNoise(.3,.5,2500,8000,.06,.7)};

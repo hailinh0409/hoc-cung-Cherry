@@ -1,0 +1,28 @@
+/* Đề ôn tập dạng cuộn (client/de-cuon.js) */
+#play.cuon #stage{display:flex;flex-direction:column;gap:14px;padding-top:6px;scroll-behavior:auto}
+#play.cuon #stage>*{flex:none}
+.cuon-q,.cuon-q .opt,.cuon-q .mi,.cuon-q .tfrow{animation:none}
+.cuon-q .opts,.cuon-q .tf,.cuon-q .mgrid,.cuon-q2{margin-top:12px}
+.cuon-q2{font-family:var(--nd-phong)}
+.cuon-so{font:800 19px/1 var(--gd);color:var(--cink)}
+.cuon-q .ansbox{width:100%}
+.cuon-q.dang .ansbox{box-shadow:inset 0 0 0 3px #0b4654}
+.cuon-q.dang{outline:3px solid var(--sun);outline-offset:2px}
+.cuon-q.nhay{animation:cuonNhay .9s}
+@keyframes cuonNhay{0%,60%{outline:3px solid #ffd23f;outline-offset:2px}100%{outline:3px solid #ffd23f00;outline-offset:2px}}
+#play.cuon #qnum{flex:1}
+.cuon-tt{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;padding:4px 6px 4px 14px;border-radius:14px;background:#ffffff1f;color:#fff;font:700 15px var(--gd)}
+.cuon-tt i{font-style:normal;padding:6px 12px;border-radius:10px;background:#ffffff24}
+.cuon-tt.du i{background:#ffd23f;color:#3a2a00}
+.cuon-kq{display:block;font:700 16px var(--gd);padding:4px 0}
+.cuon-nop{width:100%;margin:4px 0 10px}
+.cuon-ket{margin-left:auto;font:800 15px var(--gd)}.cuon-ket.y{color:#0c6b3f}.cuon-ket.n{color:#a1202f}
+.cuon-da{margin-top:14px;color:var(--cink);font-family:var(--nd-phong);font-size:var(--nd-co);overflow-wrap:anywhere}
+.cuon-da .sol{background:#eef6f6;border-radius:12px;padding:10px 12px;margin-top:10px}
+.cuon-dung{margin:8px 0}
+.cuon-q .srow{display:flex;gap:8px;margin-top:14px}.cuon-q .srow .btn{flex:1;min-height:44px;font-size:15px}
+.cuon-q.lock .dn-o,.cuon-q.lock .fbs-o,.cuon-q.lock .ansbox{pointer-events:none}
+.cuon-cuoi{display:flex;flex-direction:column;gap:12px;margin:4px 0 12px}.cuon-cuoi p{margin:0;text-align:center;font-size:14px}
+@media(prefers-reduced-motion:reduce){.cuon-q.nhay{animation:none;outline:3px solid #ffd23f}}
+.cuon-da .loi div b{display:inline;color:inherit}
+.cuon-q .mi .bd{top:50%;right:8px;margin-top:-12px;animation:none}

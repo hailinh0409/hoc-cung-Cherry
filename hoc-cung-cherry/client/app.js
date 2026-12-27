@@ -884,20 +884,20 @@ const deXep=list=>{const g=list.filter(t=>t.status==='giao').sort((a,b)=>(a.tao|
   return [...g,...list.filter(t=>t.status!=='giao')]};
 const deNhan=(t,list,pre)=>t.status==='giao'?pre+(list.filter(x=>x.status==='giao').indexOf(t)+1):({nhap:'Nháp',an:'Ẩn'})[t.status]||'Nháp';
 function deTile(t,lab,i){const a=asgFor(t),as=a&&asgStatus(a,myPt),tl=isTL(t),done=deDone(t),sc=P.score[key(t,0)],so=t.status==='giao';
-  const dau=tl?(done?'✓':''):(sc!=null?sc+'%':'');
+  const dau=tl?(done?'✓':''):window.cuonDang&&cuonDang(t)||(sc!=null?sc+'%':'');
   return `<button class="dcir${tl?' dtl':''}${(tl?done:sc!=null)?' xong':''}${so?'':' nhap'}" data-de="${t.id}" style="animation-delay:${i*.03}s" aria-label="${lab}">
     <b>${lab}</b>${dau?`<small>${dau}</small>`:''}${a&&!as.complete?`<i class="ddot${as.overdue?' late':''}"></i>`:''}${GV()&&t.errors.length?'<i class="derr">!</i>':''}</button>`}
 function onTap(){
   if(window.MON_ANH&&window.anhDe)return anhDe(); // môn Tiếng Anh: về danh sách đề ôn tập Tiếng Anh (client/anh.js)
   // Khu Chuyên Toán: trang riêng hai mục Đề thi, Chuyên đề (client/chuyen-toan.js, trong public/moi.js; thầy chốt 12/12/2026)
   if(curK===CHUYEN_TOAN){if(!canOpenSpecial())return grades();show('ontap');return window.ctTrang?ctTrang():loadMoi().then(()=>ctTrang())}
-  show('ontap');const tl=deXep(deTopics(curK).filter(isTL)),tn=deXep(deTopics(curK).filter(t=>!isTL(t))),de=[...tl,...tn];
+  show('ontap');if(!window.cuonMo)return void loadMoi().then(onTap,()=>toast('Chưa tải được, em thử lại nhé.'));const tl=deXep(deTopics(curK).filter(isTL)),tn=deXep(deTopics(curK).filter(t=>!isTL(t))),de=[...tl,...tn];
   const lab=t=>isTL(t)?deNhan(t,tl,'TL'):deNhan(t,tn,'TN');
   const sect=(h,sub,list,c)=>`<div class="dsect" style="--c:${c}"><b>${h}</b><span>${sub}</span></div>`+
     (list.length?`<div class="dluoi">${list.map((t,i)=>deTile(t,lab(t),i)).join('')}</div>`:`<div class="tbox dnone">${DBSTATE==='ok'?'Chưa có đề nào ở phần này.':'Đang tải…'}</div>`);
   $('#ontapBody').innerHTML=
     `<div class="phead" style="--c:#8d7bff;--d:#6a57e0"><b>Ôn tập</b><span>Đề tổng hợp để ôn thi. Phần 1 làm ngay trên app, Phần 2 làm vào vở.</span></div>`+
-    sect('Phần 1 · Trắc nghiệm','Làm xong biết điểm ngay.',tn,'#8d7bff')+
+    sect('Phần 1 · Trắc nghiệm','Nộp bài biết điểm ngay.',tn,'#8d7bff')+
     sect('Phần 2 · Tự luận','Giải cùng Cherry. Bí thì Cherry dắt.',tl,'#f08a24')+
     (GV()?`<button class="btn alt" id="deNew" style="margin-top:14px">+ Tạo đề ôn tập mới</button>`:'');
   const byId=id=>de.find(t=>t.id===id);
@@ -913,7 +913,7 @@ function onTap(){
       const n=t.levels.reduce((s,l)=>s+l.qs.length,0),sc=P.score[key(t,0)];
       // sinh số trước (đúng bộ số sẽ hiện) để tải trước hình, công thức của cả đề; nút chờ tải xong (client/tai-truoc.js)
       let qs=null;try{qs=deQs(t)}catch(e){}
-      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${n} câu · không có gợi ý, không giới hạn tim. Làm xong mới xem điểm.${sc!=null?` Lần trước: <b>${sc}%</b>.`:''}</p><button class="btn" id="dGo">Bắt đầu làm đề</button>${gv}<button class="btn alt" id="dNo">Để sau</button>`);
+      overlay(`<h2>${L} · ${esc(t.title)}</h2>${giao}<p>${cuonLoi(t,n)}${sc!=null?` Lần trước: <b>${sc}%</b>.`:''}</p><button class="btn" id="dGo">${cuonDang(t)?'Làm tiếp':'Bắt đầu làm đề'}</button>${gv}<button class="btn alt" id="dNo">Để sau</button>`);
       $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};if(qs)choNut($('#dGo'),qs.map(({raw,...q})=>q));
     }
     $('#dNo').onclick=closeOvl;$('#dSet')&&($('#dSet').onclick=()=>{closeOvl();tOpts(t)})});
@@ -1059,10 +1059,10 @@ function tlDeGiay(t,lab){
   $$('#tlBody .rpb').forEach((b,i)=>{const q=qs.find(x=>x.key===b.dataset.k);if(q)b.onclick=e=>reportQ({...q,tid:t.id,title:t.title},e.currentTarget)});
   $('#tlEd')&&($('#tlEd').onclick=()=>{sfx.tap();qedit(t)});
   $('#tlOk')&&($('#tlOk').onclick=()=>{sfx.ok();P.pt[k]=new Date().toISOString();if(P.best[k]==null)P.best[k]=0;save();syncMine();toast('Giỏi lắm! Nhớ mang vở cho thầy xem nhé.');tlDe(t)})}
-const deQs=t=>t.levels.flatMap((l,li)=>l.qs.map(q=>inst(q,{tid:t.id,level:li,title:t.title})));
+const deQs=t=>cuonQs(t,t.levels.flatMap((l,li)=>l.qs.map(q=>inst(q,{tid:t.id,level:li,title:t.title})))); // đề ôn tập dạng cuộn: client/de-cuon.js (trong moi.js)
 function startDe(t,qs0){curT=t;let qs=qs0;if(!qs)try{qs=deQs(t)}catch(e){return msgBox('Câu hỏi lỗi',esc(e.message))}
   if(!qs.length)return msgBox('Đề trống','Đề này chưa có câu hỏi.');
-  newG('de',qs,{t});hud();show('play');renderQ()}
+  cuonMo(t,qs)}
 
 /* ---------- làm lại câu sai + câu đã lưu ---------- */
 let redoTab='sai';
@@ -1538,7 +1538,7 @@ function pinForm(){overlay(`<h2>Đổi mật khẩu</h2><form id="pf" class="for
 let G=null,TM=null;
 const cur=()=>G.twin||G.qs[G.k];
 function inst(q,meta,rng){const x=instantiate(q,rng);return {...x,key:q.key,raw:q.params?q:null,...meta}}
-function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.remove('bd-choi');$('#play').classList.toggle('sang',mode==='man'); // trạm kĩ năng: nền sáng, câu hỏi nằm thẳng trên nền, chỉ phương án có ô (thầy chốt 10/12/2026) // câu hỏi trạm kĩ năng dùng LM Sans như Ôn tập, Thi đấu (thầy chốt 10/12/2026; client/head.html)
+function newG(mode,qs,extra){clearInterval(TM);$('#play').classList.remove('bd-choi','cuon');$('#play').classList.toggle('sang',mode==='man'); // trạm kĩ năng: nền sáng, câu hỏi nằm thẳng trên nền, chỉ phương án có ô (thầy chốt 10/12/2026) // câu hỏi trạm kĩ năng dùng LM Sans như Ôn tập, Thi đấu (thầy chốt 10/12/2026; client/head.html)
   if(qs.some(isQ2))loadQ2().catch(()=>{});
   G={mode,qs,k:0,hearts:mode==='man'?3:99,score:0,combo:0,miss:0,t0:Date.now(),twin:null,twinUsed:{},hu:0,over:false,...extra};window.quaVao&&quaVao();
   $('#hearts').style.display=mode==='man'?'':'none';$('#modeLbl').style.display=mode==='man'?'none':'';$('#modeLbl').textContent=MODE[mode]||'';$('#timer').style.display=mode==='rank'?'':'none'}
@@ -1850,18 +1850,10 @@ function finish(){clearInterval(TM);if(G.mode==='rank'&&TRAN_MC()&&!G.sv){pauseT
       ${full?'<button class="btn" id="r3b">Làm bài kiểm tra</button>':'<button class="btn" id="r1">Trận nữa</button>'}<button class="btn alt" id="rRv">Xem lại bài làm và đáp án</button><button class="btn alt" id="r2">Bảng xếp hạng</button><button class="btn alt" id="r3">Về thi đấu</button>`);
     rankKeep('Trận đấu');$('#rRv').onclick=()=>{closeOvl();rankReview()};
     $('#r1')&&($('#r1').onclick=()=>{closeOvl();startRank()});$('#r3b')&&($('#r3b').onclick=()=>{closeOvl();ranked()});$('#r4')&&($('#r4').onclick=()=>{closeOvl();redoTab='sai';redo()});$('#r2').onclick=()=>{closeOvl();boardT=null;board()};$('#r3').onclick=()=>{closeOvl();ranked()};return}
-  if(G.mode==='de'){qev('de');ltEv('de');const t=G.t,k=key(t,0),pc=Math.round(nOk/G.qs.length*100),st=pc>=90?3:pc>=70?2:pc>=50?1:0;
-    if(st>(P.best[k]||0)||P.best[k]==null)P.best[k]=Math.max(st,P.best[k]||0);if(pc>(P.score[k]??-1))P.score[k]=pc;P.pt[k]=P.pt[k]||new Date().toISOString();
-    P.deh=P.deh||{};if(!(P.deh[k]||[]).length)addCV(cvDe(pc));P.deh[k]=[...(P.deh[k]||[]),{at:new Date().toISOString(),pc,c:nOk,n:G.qs.length,sec}].slice(-10); // lịch sử làm đề: giáo viên xem ở Theo dõi khối
-    const s=bumpStreak();save();pushMine();checkAch();if(st>=2){sfx.win();confetti(120,.3)}
-    overlay(`<h2>${pc>=90?'Xuất sắc!':pc>=70?'Làm tốt lắm!':pc>=50?'Đạt rồi!':'Cố gắng thêm nhé!'}</h2><p>${esc(t.title)}</p><div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>${window.quaKet?quaKet(nOk):''}
-     <div class="stat"><div><b>${pc}%</b>điểm</div><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
-     <p style="font-size:14px">Câu sai đã được đưa vào <b>Làm lại câu sai</b>.</p><button class="btn" id="r2">Làm lại đề</button><button class="btn alt" id="r3">Về danh sách đề</button>`);
-    $('#r2').onclick=()=>{closeOvl();startDe(t)};$('#r3').onclick=()=>{closeOvl();onTap()};return}
   if(G.mode==='cc')return ccKet(tm); // Bài tập cuối chương: chấm, mở trạm khi học vượt đạt (client/cuoi-chuong.js)
   if(G.mode!=='man'){const s=G.mode==='so'&&G.qs.length>=3?bumpStreak():null;if(s)sfx.win();
     overlay(`<h2>${G.mode==='one'?'Xong!':'Xong lượt làm lại!'}</h2><p>${MODE[G.mode]}</p>${window.quaKet?quaKet(nOk):''}<div class="stat"><div><b>${nOk}/${G.qs.length}</b>câu đúng</div>${tm}</div>${streakLine(s)}
-     <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();redo()};return}
+     <button class="btn" id="r3">Về danh sách</button>`);$('#r3').onclick=()=>{closeOvl();(G.ve||redo)()};return}
   const {t,i}=G,pass=G.hearts>0,nQ=G.qs.length,LY=G.luyen,PHn=G.ph;
   // Trạm luyện, màn nhỏ: sao theo tỉ lệ câu đúng lần đầu (thầy chốt 11/12/2026, màn ngắn nên chặt để em làm lại):
   // đúng hết 3 sao, trên 80% 2 sao, 50–80% 1 sao, dưới 50% vẫn qua nhưng 0 sao (P.tq). Trước đó: theo chuỗi đúng dài nhất.
@@ -1894,10 +1886,10 @@ function phanXong(t,i,p,st,tm){sfx.ket(st);confetti(70,.35);
    <div class="bigstars">${[1,2,3].map(x=>star(x<=st)).join('')}</div>${window.quaKet?quaKet(1):''}<div class="stat"><div><b>${G.qs.length-G.miss}/${G.qs.length}</b>câu đúng</div>${tm}</div>
    <button class="btn" id="p1">Phần ${p+2} ›</button><button class="btn alt" id="p2">Nghỉ, lát học tiếp</button>`);
   $('#p1').onclick=()=>{closeOvl();curT=t;startLevel(i,p+1)};$('#p2').onclick=()=>{closeOvl();journey()}}
-$('#quit').onclick=()=>{const m=G&&G.mode;overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'||m==='de'?'Sao của lượt này sẽ không được lưu. Quả đã nhận vẫn giữ.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
+$('#quit').onclick=()=>{const m=G&&G.mode;if(G&&G.cuon)return cuonThoat();overlay(`<h2>Thoát?</h2><p>${m==='rank'?(G.promo?'Thoát giữa bài kiểm tra: tính là chưa đạt.':'Thoát giữa trận: các câu chưa làm tính là sai.'):m==='man'?'Sao của lượt này sẽ không được lưu. Quả đã nhận vẫn giữ.':'Các câu đã làm vẫn được ghi nhận.'}</p><button class="btn co" id="q1">Thoát</button><button class="btn alt" id="q2">Làm tiếp</button>`);
   $('#q1').onclick=()=>{closeOvl();$('#sheet').classList.remove('on');clearInterval(TM);
     if(m==='rank'&&G.started){G.quit=1;rkSubmit();return}
-    m==='man'?(G.man!=null&&window.bmtMo?bmtMo(G.t):journey()):m==='rank'?ranked():m==='de'?onTap():redo()};$('#q2').onclick=closeOvl};
+    m==='man'?(G.man!=null&&window.bmtMo?bmtMo(G.t):journey()):m==='rank'?ranked():(G.ve||redo)()};$('#q2').onclick=closeOvl};
 
 
 /* ---------- Công cụ giáo viên (client/gv.js, thầy chốt 02/12/2026) ----------

@@ -101,13 +101,13 @@ function anhDe(){const k=String(window.ANH_K||ACC.khoi);window.MON_ANH=1;let s=$
   if(!s){s=document.createElement('section');s.className='scr';s.id='anhde';
     s.innerHTML='<div class="ubar" data-ubar></div><div class="scrollv anhu-body" id="anhdeBody"></div>';$('#app').insertBefore(s,$('#ovl'))}
   const D=anhDeDs(k),lab=t=>deNhan(t,D,'Đề ');
-  $('#anhdeBody').innerHTML=`<div class="phead" style="--c:${ANH_C.c};--d:${ANH_C.d}"><b>Đề ôn tập</b><span>Tiếng Anh ${k} · làm xong biết điểm ngay.</span></div>`+
+  $('#anhdeBody').innerHTML=`<div class="phead" style="--c:${ANH_C.c};--d:${ANH_C.d}"><b>Đề ôn tập</b><span>Tiếng Anh ${k} · nộp bài biết điểm ngay.</span></div>`+
     (D.length?`<div class="dluoi">${D.map((t,i)=>deTile(t,lab(t),i)).join('')}</div>`:`<div class="tbox dnone">${DBSTATE==='ok'?'Thầy đang soạn đề, sắp có nhé!':'Đang tải…'}</div>`)+
     (GV()?`<button class="btn alt" id="aDeNew" style="margin-top:14px">+ Dán đề mới</button>`:'');
   show('anhde');
   $$('#anhdeBody [data-de]').forEach(b=>b.onclick=()=>{sfx.tap();const t=D.find(x=>x.id===b.dataset.de);if(!t)return;
     const n=t.levels.reduce((a,l)=>a+l.qs.length,0),sc=P.score[key(t,0)];let qs=null;try{qs=deQs(t)}catch(e){}
-    overlay(`<h2>${lab(t)} · ${esc(t.title)}</h2><p>${n} câu · không có gợi ý, không giới hạn tim. Làm xong mới xem điểm.${sc!=null?` Lần trước: <b>${sc}%</b>.`:''}</p><button class="btn" id="dGo" ${n?'':'disabled'}>Bắt đầu làm đề</button>${GV()?'<button class="btn alt" id="dSet">Cài đặt đề</button>':''}<button class="btn alt" id="dNo">Để sau</button>`);
+    overlay(`<h2>${lab(t)} · ${esc(t.title)}</h2><p>${cuonLoi(t,n)}${sc!=null?` Lần trước: <b>${sc}%</b>.`:''}</p><button class="btn" id="dGo" ${n?'':'disabled'}>${cuonDang(t)?'Làm tiếp':'Bắt đầu làm đề'}</button>${GV()?'<button class="btn alt" id="dSet">Cài đặt đề</button>':''}<button class="btn alt" id="dNo">Để sau</button>`);
     $('#dGo').onclick=()=>{closeOvl();startDe(t,qs)};if(qs&&n)choNut($('#dGo'),qs.map(({raw,...q})=>q));
     $('#dNo').onclick=closeOvl;$('#dSet')&&($('#dSet').onclick=()=>{closeOvl();tOpts(t)})});
   $('#aDeNew')&&($('#aDeNew').onclick=()=>{sfx.tap();const so=TOPICS.filter(t=>isAnh(t)&&t.khoi===k).reduce((m,t)=>Math.max(m,anhDeSo(t)),0)+1;anhDan(k,so,1)})}
