@@ -89,7 +89,7 @@ function q2Area(q){const S=G.q2,mk=S.mark||{};
     txt:k=>S.fill[k]!=null?q2Blk(S.fill[k]).t:null,src:n=>{const F=S.fill['n'+n.id],B=F!=null?q2Blk(F):null;return B&&!B.trap?by[B.nid]:null}})}
 // Trạm kĩ năng (thầy chốt 10/12/2026): xếp/điền đủ là chấm luôn, không nút Kiểm tra; trừ nhiều ô số và thanh trượt (em còn đang gõ/kéo)
 const q2Ngay=q=>G.mode==='man'&&q.type!=='exfbs'&&q.type!=='exuoc';
-function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||G.cuon||q2Ngay(q); // G.cuon: đề ôn tập dạng cuộn, chấm khi nộp
+function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q)||G.cuon; // G.cuon: đề ôn tập dạng cuộn, chấm khi nộp
   if(Q2X[q.type]){const d=Q2X[q.type].dock(q,S),on=q2Full(q,S)?'':'disabled';
     // bàn phím số: nút Kiểm tra nằm vào 2 ô trống hàng cuối (cạnh 0 và ","), không thêm hàng riêng (thầy góp ý 10/12/2026)
     if(!K&&d.startsWith('<div class="pad">'))return `<div class="q2kho">${d.slice(0,-6)}<button class="go" id="q2chk" ${on}>Kiểm tra</button></div></div>`;

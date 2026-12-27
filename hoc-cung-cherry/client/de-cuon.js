@@ -62,7 +62,7 @@ function cuonThanh(){const n=G.qs.filter(rkDone).length,N=G.qs.length;$('#progB'
   b.innerHTML=`<span>Đã làm <b>${n}/${N}</b> câu</span><i>${n<N?'Tới câu trống ↓':'Nộp bài'}</i>`;b.classList.toggle('du',n===N)}
 const cuonTrong=()=>G.qs.map((q,i)=>rkDone(q)?-1:i).filter(i=>i>=0);
 // Tới câu trống kế tiếp tính từ chỗ đang xem; hết thì quay về câu trống đầu tiên
-function cuonToi(ds){const st=$('#stage'),y=st.getBoundingClientRect().top,i=ds.find(i=>cuonThe(i).getBoundingClientRect().top>y+20),k=i==null?ds[0]:i,c=cuonThe(k);
+function cuonToi(ds){const st=$('#stage'),y=st.getBoundingClientRect().top,i=ds.find(i=>cuonThe(i).getBoundingClientRect().top>y+20),k=i==null||(i===G.toi&&st.scrollTop+st.clientHeight>=st.scrollHeight-2&&ds.length>1)?ds[0]:i,c=cuonThe(k);G.toi=k;
   cuonDong();st.scrollTop+=c.getBoundingClientRect().top-y-8;c.classList.remove('nhay');void c.offsetWidth;c.classList.add('nhay')}
 function cuonGan(i){const q=G.qs[i],s=q._s,c=cuonThe(i),A=x=>[...c.querySelectorAll(x)];
   const sua=c.querySelector('.cuon-sua');if(sua)sua.onclick=()=>{const t=TOPICS.find(x=>x.id===q.tid);if(!t)return;const b=qBlocks(t.raw).findIndex(x=>!x.man&&parseOne(x.raw).q?.key===q.key);if(b<0)return toast('Không tìm thấy câu này trong đề (có thể đã được sửa).');editQ(t,b)};
@@ -74,7 +74,8 @@ function cuonGan(i){const q=G.qs[i],s=q._s,c=cuonThe(i),A=x=>[...c.querySelector
       if(b.dataset.s==='L'){if(s.link[j]!=null){delete s.link[j];chon=null}else chon=chon===j?null:j}
       else{const o=Object.keys(s.link).find(k=>s.link[k]===j);if(o!=null)delete s.link[o];else if(chon!=null){s.link[chon]=j;chon=null}}
       ve();cuonDoi()})}
-  else if(isQ2(q)){if(q.type!=='exuoc')c.addEventListener('click',e=>{if(G.sent||G.k===i||e.target.closest('.nghe,.cuon-sua'))return;
+  else if(isQ2(q)){if(q.type!=='exuoc')c.addEventListener('pointerdown',e=>{if(G.sent||G.k!==i)e.stopPropagation()},true); // câu chưa mở: không kéo thẻ
+    if(q.type!=='exuoc')c.addEventListener('click',e=>{if(G.sent||G.k===i||e.target.closest('.nghe,.cuon-sua'))return;
       // chạm vào ô nào thì mở câu và chọn luôn ô đó (ô đã có thẻ thì chỉ mở câu, không gỡ thẻ)
       const o=e.target.closest('[data-ln],[data-s],[data-drop],[data-o]'),k=o&&['ln','s','drop','o'].find(x=>o.dataset[x]!=null),v=k&&o.dataset[k],giu=o&&o.classList.contains(q.type==='exloi'?'sel':'full');
       e.stopPropagation();sfx.tap();cuonMoO(i);
@@ -90,23 +91,24 @@ function cuonMoO(i){if(G.k===i||G.sent)return;cuonDong();G.k=i;const q=G.qs[i],s
     D.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sfx.tap();if(k==='OK')return cuonDong();
       s.typed=k==='⌫'?s.typed.slice(0,-1):s.typed.length<12?s.typed+k:s.typed;c.querySelector('.cuon-o').textContent=s.typed;cuonDoi()})}
   // đáy màn vừa bị che: cuộn cho cả câu (hoặc ít nhất ô làm bài) nằm trên bàn phím
-  const st=$('#stage'),S=st.getBoundingClientRect(),o=c.offsetHeight<S.height-16?c:c.querySelector('.cuon-q2,.cuon-o'),r=o.getBoundingClientRect();
+  cuonVuaMan(c);if(isQ2(q))setTimeout(()=>{if(G&&G.k===i&&!G.sent)cuonVuaMan(c)},150)}
+function cuonVuaMan(c){const st=$('#stage'),S=st.getBoundingClientRect(),o=c.offsetHeight<S.height-16?c:c.querySelector('.cuon-q2,.cuon-o'),r=o.getBoundingClientRect();
   if(r.height>S.height-16||r.top<S.top)st.scrollTop+=r.top-S.top-8;else if(r.bottom>S.bottom-8)st.scrollTop+=r.bottom-S.bottom+8}
 function cuonDong(){if(!G||!G.cuon||G.k<0)return;const i=G.k,c=cuonThe(i),a=$('#q2a');G.k=-1;$('#dock').innerHTML='';if(!c)return;
-  c.classList.remove('dang');c.removeAttribute('id');if(a){a.removeAttribute('id');cuonTinh(i,false);typeset(c)}}
+  // không vẽ lại ô kéo thẻ: vẽ lại làm chiều cao đổi trong lúc chờ công thức, các câu dưới nhảy chỗ
+  c.classList.remove('dang');c.removeAttribute('id');if(!a)return;a.removeAttribute('id');const q=G.qs[i];G.q2=null;
+  if(q.type!=='exloi'){if('sel' in q._s.q2)q._s.q2.sel=null;c.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'))}}
 // Câu nghe Tiếng Anh: mỗi câu một nút loa, chỉ phát khi em bấm (cả đề nằm trên một trang nên không tự đọc).
+// Không có nút "Không nghe được lúc này": hiện chữ là lộ đáp án; em để trống, lúc khác mở đề làm tiếp. Nộp rồi mới hiện lời nghe.
 function cuonNghe(c,q){const sm=c.querySelector('.stem'),chu=()=>{const p=document.createElement('p');p.className='ngchu';p.innerHTML=esc(q.nghe).replace(/\s*\|\s*/g,'<br>');return p};
-  if(ngTat()&&!G.sent)return sm.after(chu());
   const w=document.createElement('div'),a=new Audio();w.className='nghe';a.preload='auto';
-  w.innerHTML=`<button class="ngl" aria-label="Nghe">${NG_LOA}</button><button class="ngc" aria-label="Nghe chậm">${NG_RUA}</button>${G.sent?'':'<button class="ngbo">Không nghe được lúc này</button>'}`;
+  w.innerHTML=`<button class="ngl" aria-label="Nghe">${NG_LOA}</button><button class="ngc" aria-label="Nghe chậm">${NG_RUA}</button>`;
   sm.after(w);if(G.sent)w.after(chu());
   const L=w.querySelector('.ngl'),loi=()=>{L.classList.remove('dang');if(!w.querySelector('.ngloi'))w.insertAdjacentHTML('beforeend','<p class="ngloi">Chưa tải được bài nghe</p>')};
   const tai=()=>ngTai(ngheMa(q.nghe)).then(u=>{if(!a.src)a.src=u});
   const phat=r=>{if(ngA&&ngA!==a)ngA.pause();ngA=a;const p=()=>{a.pause();a.currentTime=0;a.playbackRate=r;L.classList.add('dang');a.play().catch(()=>L.classList.remove('dang'))};a.src?p():tai().then(p,loi)};
   a.onended=a.onpause=()=>L.classList.remove('dang');a.ontimeupdate=()=>{if(!w.isConnected||!w.closest('.scr.on')||document.hidden)a.pause()};
-  L.onclick=()=>phat(1);w.querySelector('.ngc').onclick=()=>phat(.75);tai().catch(()=>{});
-  const bo=w.querySelector('.ngbo');if(bo)bo.onclick=()=>{if(ngA)ngA.pause();localStorage.setItem('ltt:ngtat',Date.now()+9e5);
-    G.qs.forEach((x,i)=>{const n=x.nghe&&cuonThe(i).querySelector('.nghe');if(n){n.remove();cuonNghe(cuonThe(i),x)}})}}
+  L.onclick=()=>phat(1);w.querySelector('.ngc').onclick=()=>phat(.75);tai().catch(()=>{});}
 
 /* ---- nộp bài ---- */
 function cuonHoi(){if(!G||G.sent)return;sfx.tap();cuonDong();const x=cuonTrong(),N=G.qs.length;
@@ -140,7 +142,8 @@ function cuonCham(q,i){const s=q._s,c=cuonThe(i),A=x=>[...c.querySelectorAll(x)]
     if(!K.ok){const o=s.opts[s.sel];if(o&&o.why)sai.push(tex(o.why));da=`Đáp án đúng: <b>${'ABCDEF'[okI]}</b>`}}
   else if(q.type==='extf'){const R=A('.tfrow');q.items.forEach((it,j)=>{const ok=s.tf[j]===it.ok;if(s.tf[j]!==null)R[j].classList.add(ok?'ok':'no');if(!ok&&s.tf[j]!==null&&it.why)sai.push(`<b>${'abcdef'[j]})</b> ${tex(it.why)}`)});
     if(!K.ok)da='Đáp án đúng: '+q.items.map((it,j)=>`<b>${'abcdef'[j]}) ${it.ok?'Đúng':'Sai'}</b>`).join(' &nbsp; ')}
-  else if(q.type==='exmatch'){const L=A('.mi[data-s=L]'),R=A('.mi[data-s=R]');Object.entries(s.link).forEach(([l,r])=>{const ok=s.L[l].i===s.R[r].i;[L[l],R[r]].forEach(e=>e.classList.add(ok?'ok':'no'))});
+  else if(q.type==='exmatch'){const L=A('.mi[data-s=L]'),R=A('.mi[data-s=R]');Object.entries(s.link).forEach(([l,r],n)=>{const ok=s.L[l].i===s.R[r].i;[L[l],R[r]].forEach(e=>{e.classList.add(ok?'ok':'no');e.insertAdjacentHTML('beforeend',`<span class="bd" style="background:${MPC[n%MPC.length][1]}">${n+1}</span>`)})}); // số trên ô: em đã nối ô nào với ô nào
+   
     if(!K.ok)da='Cách nối đúng:'+q.pairs.map(p=>`<div class="va">${tex(p[0])} ⟶ ${tex(p[1])}</div>`).join('')}
   else if(isQ2(q)){if(K.trong){cuonTinh(i,true);da=q2Answer(q)}
     else{const r=q2Score(q,s.q2);cuonTinh(i,true);if(!K.ok){sai.push(...r.wrong);da='Đáp án đúng:'+r.right}}}
