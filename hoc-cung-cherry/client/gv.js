@@ -93,7 +93,7 @@ function deScores(kh,st){const D=deList(kh,st);
     <p class="tnote">TN: điểm cao nhất (xanh ≥ 80%, vàng ≥ 50%, đỏ dưới 50%), dòng nhỏ là điểm lần đầu và số lần làm. Bấm điểm để xem từng lần. TL: ✓ là em đã bấm "Đã làm xong" (bài làm trong vở, thầy chấm trên lớp).</p></div>`}
 function deHistBox(v,t){if(!v||!t)return;const h=(v.deh&&v.deh[key(t,0)])||[],b=(v.best||{})[key(t,0)]||{};
   const mm=s=>`${Math.floor((s||0)/60)}:${String((s||0)%60).padStart(2,'0')}`,dt=a=>{const d=new Date(a);return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
-  msgBox(esc(v.name),`<b>${esc(t.title)}</b><br>`+(h.length?h.map((x,i)=>`Lần ${i+1} · ${dt(x.at)}: <b>${x.pc}%</b> (${x.c}/${x.n} câu, ${mm(x.sec)})`).join('<br>'):`Điểm cao nhất <b>${b.s||0}%</b>. Em làm đề này trước khi app ghi lịch sử từng lần.`))}
+  msgBox(esc(v.name),`<b>${esc(t.title)}</b><br>`+(h.length?h.map((x,i)=>`Lần ${i+1} · ${dt(x.at)}: <b>${x.pc}%</b> (${x.c}/${x.n} câu đúng${x.b?`, bỏ trống ${x.b}`:''}, ${mm(x.sec)})`).join('<br>'):`Điểm cao nhất <b>${b.s||0}%</b>. Em làm đề này trước khi app ghi lịch sử từng lần.`))}
 function parentReport(v){const w=weekId(),wk=v.wk&&v.wk.w===w?v.wk:{xp:0,c:0,lv:0},today=vnDay(),A=ASG.filter(a=>(a.khoi===v.khoi||a.khoi===CHUYEN_TOAN)&&asgCho(a,v));
   const ptOf=k=>{const b=v.best&&v.best[k];return b&&(b.st>0||b.t)?(b.t||'1970'):null};
   const lines=[`BÁO CÁO TUẦN · Học cùng Cherry`,`Học sinh: ${v.name} (khối ${v.khoi})`,`Tuần từ ${w.split('-').reverse().join('/')}`,``,

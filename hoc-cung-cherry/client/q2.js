@@ -89,7 +89,7 @@ function q2Area(q){const S=G.q2,mk=S.mark||{};
     txt:k=>S.fill[k]!=null?q2Blk(S.fill[k]).t:null,src:n=>{const F=S.fill['n'+n.id],B=F!=null?q2Blk(F):null;return B&&!B.trap?by[B.nid]:null}})}
 // Trạm kĩ năng (thầy chốt 10/12/2026): xếp/điền đủ là chấm luôn, không nút Kiểm tra; trừ nhiều ô số và thanh trượt (em còn đang gõ/kéo)
 const q2Ngay=q=>G.mode==='man'&&q.type!=='exfbs'&&q.type!=='exuoc';
-function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q);
+function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||G.cuon||q2Ngay(q); // G.cuon: đề ôn tập dạng cuộn, chấm khi nộp
   if(Q2X[q.type]){const d=Q2X[q.type].dock(q,S),on=q2Full(q,S)?'':'disabled';
     // bàn phím số: nút Kiểm tra nằm vào 2 ô trống hàng cuối (cạnh 0 và ","), không thêm hàng riêng (thầy góp ý 10/12/2026)
     if(!K&&d.startsWith('<div class="pad">'))return `<div class="q2kho">${d.slice(0,-6)}<button class="go" id="q2chk" ${on}>Kiểm tra</button></div></div>`;
@@ -102,9 +102,9 @@ function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q)
 function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$('#stage'),y=st.scrollTop,sx=G.q2.sx;
   if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([a,d])}catch(e){}
   const dn=q.type==='exdien'&&$('#qc .stem');if(dn){if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([dn])}catch(e){}dnStem(q)}
-  a.innerHTML=q2Area(q);d.innerHTML=q2Dock(q);q2Bind(q);if(G.mode==='rank'&&typeof rkBar==='function')rkBar();
+  a.innerHTML=q2Area(q);d.innerHTML=q2Dock(q);q2Bind(q);if(G.mode==='rank'&&typeof rkBar==='function')rkBar();if(G.cuon)cuonDoi();
   if(!G.done&&q2Ngay(q)&&q2Full(q,G.q2))setTimeout(()=>{if(!G.done&&cur()===q)q2Check(q)},350);
-  const fix=()=>{sdLay(a);const w=a.querySelector('.sd-tw');if(w&&sx!=null)w.scrollLeft=sx;st.scrollTop=y};fix();
+  const fix=()=>{sdLay(a);const w=a.querySelector('.sd-tw');if(w&&sx!=null)w.scrollLeft=sx;if(!G.cuon)st.scrollTop=y};fix();
   Promise.all([tsP(a),tsP(d),dn?tsP(dn):0]).then(fix)}
 function q2Bind(q){const S=G.q2;
   if(Q2X[q.type]){Q2X[q.type].bind(q,S);const c=$('#q2chk');if(c)c.onclick=()=>q2Check(q);return}
@@ -191,7 +191,7 @@ const LOI={don:'ý',dung:'Lời giải có dòng sai:',
   init:q=>({line:null,ly:null,lys:q.opts?shuffle(q.opts.map((o,i)=>({...o,i}))):null}),
   full:(q,S)=>S.line!=null&&(!S.lys||S.ly!=null),
   area:(q,S,mk)=>`<div class="sx-lbl">Chạm vào dòng sai</div>`+loiDong(q,S,mk,!G.done),
-  dock:(q,S)=>S.lys?(S.line==null?'<p class="tip">Chạm vào dòng em cho là sai.</p>':`<h3>Dòng ${S.line+1} sai vì</h3><div class="blks col">${S.lys.map(o=>`<button class="blk${S.ly===o.i?' on':''}" data-ly="${o.i}">${tex(o.t)}</button>`).join('')}</div>`):'<p class="tip">Chạm vào dòng em cho là sai rồi bấm Kiểm tra.</p>',
+  dock:(q,S)=>S.lys?(S.line==null?'<p class="tip">Chạm vào dòng em cho là sai.</p>':`<h3>Dòng ${S.line+1} sai vì</h3><div class="blks col">${S.lys.map(o=>`<button class="blk${S.ly===o.i?' on':''}" data-ly="${o.i}">${tex(o.t)}</button>`).join('')}</div>`):'<p class="tip">Chạm vào dòng em cho là sai.</p>',
   bind:(q,S)=>{$$('#q2a [data-ln]').forEach(b=>b.onclick=q2Cham(b=>{const i=+b.dataset.ln;S.line=S.line===i?null:i;q2Draw()}));
     $$('#dock [data-ly]').forEach(b=>b.onclick=q2Cham(b=>{S.ly=+b.dataset.ly;q2Draw()}))},
   score:(q,S)=>{S.mark={};const k=q.items.findIndex(l=>l.x),wrong=[];let ok=0,tot=1;

@@ -15,7 +15,7 @@ const R = f => readFileSync(new URL('../client/' + f, import.meta.url), 'utf8').
 // Thứ tự như trong trang: head.html, CSS ghép vào app.html, dau.css, CSS của moi.js, q2.css, khối <style> trong ca-nhan.js
 export const NGUON = ['head.html', 'mathjax-svg.css', 'hinh-so.css', 'hinh-hoc.css', 'luoi.css', 'bieu-do.css',
   'app1.css', 'app2.css', 'responsive.css', 'lesson.css', 'chat.css', 'tuluan.css', 'tram.css', 'jbar.css', 'dau.css',
-  'trang-chu.css', 'thu-thach.css', 'do-iq.css', 'duong-man.css', 'chuyen-toan.css', 'anh.css', 'q2.css', 'ca-nhan.js'];
+  'trang-chu.css', 'thu-thach.css', 'do-iq.css', 'duong-man.css', 'chuyen-toan.css', 'anh.css', 'de-cuon.css', 'q2.css', 'ca-nhan.js'];
 
 // ---- màu: sRGB <-> OKLab
 const lin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
