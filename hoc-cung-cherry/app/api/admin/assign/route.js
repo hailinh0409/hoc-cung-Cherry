@@ -14,7 +14,7 @@ export async function POST(req) {
   if (due && isNaN(due)) return fail('Hạn nộp không hợp lệ');
   // Đề khu Chuyên Toán giao cho nhóm Chuyên Toán (mọi em được đánh dấu môn này), không theo khối (16/12/2026)
   const lop = t.chuong === SPECIAL_TOPIC ? SPECIAL_TOPIC : String(b.khoi);
-  const { error } = await db.from('ltt_assignments').insert({ class: lop, topic_id: t.id, levels: Math.max(1, Math.min(4, Number(b.levels) || 1)), due_at: due ? due.toISOString() : null, note: String(b.note || '').slice(0, 200) });
+  const { error } = await db.from('ltt_assignments').insert({ class: lop, topic_id: t.id, levels: Math.max(1, Math.min(20, Number(b.levels) || 1)), due_at: due ? due.toISOString() : null, note: String(b.note || '').slice(0, 200) });
   if (error) return fail('Chưa lưu được', 500);
   // Báo ngay về máy học sinh khối đó, chỉ em học đúng môn của bài (chỉ khi bài đã duyệt cho học sinh). Lỗi gửi thông báo không làm hỏng việc giao bài.
   let thongBao = 0;
