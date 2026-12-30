@@ -89,4 +89,4 @@ export const wrapFigure = block => PREAMBLE + block + '\n\\end{document}\n';
 
 // Nét mặc định của tkz-euclide chỉ 0,2pt: trên điện thoại mảnh như sợi tóc (chơi thử 30/12/2026). Làm đậm lên 0,8pt lúc trả hình,
 // nên mọi hình đã dịch đều được sửa, không phải dịch lại.
-export const damNet = svg => svg.replace(/stroke-width=(["'])0?\.199\d*\1/g, 'stroke-width=$10.8$1');
+export const damNet = svg => svg.replace(/stroke-width=(["'])0?\.199\d*\1/g, (_, q) => `stroke-width=${q}0.8${q}`);

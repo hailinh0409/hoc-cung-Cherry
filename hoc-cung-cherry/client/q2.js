@@ -201,7 +201,9 @@ const LOI={don:'ý',dung:'Lời giải có dòng sai:',
   right:q=>loiRight(q)+(q.opts?`<div class="va y">Lí do: ${tex(q.opts.find(o=>o.ok).t)}</div>`:'')};
 
 // Điền thẻ: đề có chỗ trống [[k]] (lib/latex.js đổi \dien{…} thành [[k]]); thẻ cùng chữ đổi chỗ được cho nhau
-const dnHTML=(q,o)=>q.stem.split(/\[\[(\d+)\]\]/).map((x,j)=>j%2?o(+x):tex(x)).join('');
+// dấu câu ngay sau chỗ trống đi liền ô, không rớt một mình xuống dòng dưới
+const dnHTML=(q,o)=>{const a=q.stem.split(/\[\[(\d+)\]\]/);return a.map((x,j)=>{if(!(j%2))return tex(x);const d=/^[.,;:?!)]+/.exec(a[j+1]);if(!d)return o(+x);
+  a[j+1]=a[j+1].slice(d[0].length);return `<span style="white-space:nowrap">${o(+x)}${d[0]}</span>`}).join('')};
 const dnRight=q=>`<div class="dn-de">${dnHTML(q,k=>`<span class="dn-o full">${tex(q.steps[k].t)}</span>`)}</div>`;
 const DN={don:'ô',dung:'Điền đúng:',
   init:q=>{let id=0;const seen=new Set(q.steps.map(s=>s.t));const bl=[...q.steps.map(s=>({t:s.t})),...(q.bad||[]).filter(b=>!seen.has(b.t)).map(b=>({t:b.t,x:1}))];
