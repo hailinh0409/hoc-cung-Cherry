@@ -1,0 +1,868 @@
+% =====================================================================
+% Toán 6 · Chương V. Tính đối xứng của hình phẳng trong tự nhiên · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b22 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình có tâm đối xứng}
+
+\begin{tram}{Chỉ ra tâm đối xứng}
+\muctieu{Nhận ra tâm đối xứng bằng cách xoay hình nửa vòng, xác định vị trí của tâm.}
+\yccd{6.H4 · Nhận biết được tâm đối xứng của một hình phẳng; nhận biết được những hình phẳng trong thế giới tự nhiên có tâm đối xứng.}
+\kinang{k6-b22:1}
+
+\mannho{Xoay nửa vòng}
+
+\begin{exdien}
+\muc{1}
+Xoay hình nửa vòng quanh điểm $O$, hình trùng với chính nó. Khi đó $O$ là \dien{tâm đối xứng} của hình.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\foreach \g in {90,270} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\fill (0,0) circle (1.6pt) node[below left] {$O$};
+\end{tikzpicture}
+\thenhieu{trục đối xứng}{đỉnh}
+\loigiai{Tâm đối xứng là điểm mà xoay nửa vòng quanh nó thì hình trùng với chính nó.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Xoay nửa vòng tức là xoay một góc bao nhiêu độ?
+\choice{\True $180^\circ$}{$90^\circ$ \sai{$90^\circ$ mới là một phần tư vòng.}}{$360^\circ$ \sai{$360^\circ$ là cả một vòng.}}
+\loigiai{Cả vòng là $360^\circ$, nửa vòng là $180^\circ$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xoay mỗi chong chóng nửa vòng quanh điểm giữa. Xếp vào đúng nhóm.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\foreach \g in {90,270} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\foreach \g in {90,210,330} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\begin{scope}[shift={(5.8,0)}]
+\foreach \g in {90,180,270,360} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\nhom{Trùng với chính nó}{Hình $1$ \sai{Hai cánh đổi chỗ cho nhau.}}{Hình $3$ \sai{Mỗi cánh đến đúng chỗ cánh đối diện.}}
+\nhom{Không trùng với chính nó}{Hình $2$ \sai{Ba cánh, xoay nửa vòng thì cánh rơi vào khoảng trống.}}
+\loigiai{Chong chóng $2$ cánh, $4$ cánh có tâm đối xứng, $3$ cánh thì không.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Xoay chữ S nửa vòng quanh điểm chính giữa thì được gì?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {S};
+\end{tikzpicture}
+\choice{\True Vẫn là chữ S}{Chữ S bị ngược \sai{Xoay nửa vòng khác với lật ngược như soi gương.}}
+\loigiai{Chữ S trùng với chính nó khi xoay nửa vòng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Xoay các hình nửa vòng quanh điểm chính giữa. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\draw (2.9,0) circle (.9);
+\begin{scope}[shift={(5.8,0)}]
+\draw (0,-.95) .. controls (-1.6,.1) and (-.9,1.3) .. (0,.5) .. controls (.9,1.3) and (1.6,.1) .. (0,-.95);
+\end{scope}
+\end{tikzpicture}
+\dong{Hình chữ nhật trùng với chính nó.}
+\dong{Hình tròn trùng với chính nó.}
+\dongsai{Hình trái tim trùng với chính nó.}{Xoay nửa vòng thì đầu nhọn quay lên trên.}
+\loigiai{Trái tim xoay nửa vòng bị lộn ngược.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Con cá trong hình có tâm đối xứng không?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (-1,0) .. controls (-.5,.7) and (.3,.6) .. (.7,0) .. controls (.3,-.6) and (-.5,-.7) .. (-1,0);
+\draw (.7,0) -- (1.15,.45) -- (1.15,-.45) -- cycle;
+\end{scope}
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Xoay nửa vòng thì đầu cá và đuôi cá đổi chỗ.}}
+\loigiai{Đầu cá và đuôi cá khác nhau nên xoay nửa vòng không trùng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với kết quả khi xoay nửa vòng quanh điểm giữa.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) circle (.95);
+\draw[fill=gray!40] (-.6,-.17) rectangle (.6,.17);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\draw (-1,-.25) -- (.2,-.25) -- (.2,-.65) -- (1.05,0) -- (.2,.65) -- (.2,.25) -- (-1,.25) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\end{tikzpicture}
+\pair{Hình $1$}{Trùng với chính nó}
+\pair{Hình $2$}{Không trùng với chính nó}
+\loigiai{Mũi tên xoay nửa vòng thì chỉ sang hướng ngược lại.}
+\end{exmatch}
+
+\mannho{Tâm nằm ở đâu}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với tâm đối xứng của nó.
+\pair{Hình bình hành}{Giao điểm hai đường chéo}
+\pair{Hình tròn}{Tâm của hình tròn}
+\pair{Đoạn thẳng}{Trung điểm của đoạn thẳng}
+\loigiai{Xoay nửa vòng quanh mỗi điểm này, hình trùng với chính nó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Tâm đối xứng của hình bình hành $ABCD$ là điểm nào?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\choice{\True $O$}{$A$ \sai{Xoay quanh một đỉnh thì hình lệch đi chỗ khác.}}{Trung điểm của $AB$ \sai{Xoay quanh điểm này thì hình lật ra ngoài.}}
+\loigiai{Tâm đối xứng là giao điểm $O$ của hai đường chéo.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tâm đối xứng của hình thoi $MNPQ$ là giao điểm của \dien{$MP$} và \dien{$NQ$}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){M}
+\tkzDefPoint(0,-0.98){Q}
+\tkzDefPoint(1.61,0){P}
+\tkzDefPoint(0,0.98){N}
+\tkzDrawPolygon(M,Q,P,N)
+\tkzLabelPoint[left](M){$M$}
+\tkzLabelPoint[below](Q){$Q$}
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above](N){$N$}
+\end{tikzpicture}
+\thenhieu{$MN$}{$PQ$}
+\loigiai{$MP$ và $NQ$ là hai đường chéo.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Hình chữ nhật có bao nhiêu tâm đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\shortans{1}
+\saithuong{2}{Hai đường chéo chỉ cắt nhau tại một điểm.}
+\saithuong{4}{Bốn đỉnh không phải tâm đối xứng.}
+\loigiai{Tâm đối xứng duy nhất là giao điểm hai đường chéo.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Tâm đối xứng của lục giác đều $ABCDEF$ là điểm nào?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\choice{\True Giao điểm của $AD$ và $BE$}{Giao điểm của $AC$ và $BD$ \sai{Điểm này nằm lệch, không ở chính giữa.}}{Đỉnh $A$ \sai{Tâm đối xứng nằm bên trong hình.}}
+\loigiai{Các đường chéo chính cắt nhau tại tâm đối xứng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Bạn Nam viết về tâm đối xứng. Chạm vào dòng sai.
+\dong{Tâm đối xứng của hình tròn là tâm hình tròn.}
+\dongsai{Tâm đối xứng của hình vuông là một đỉnh.}{Xoay quanh một đỉnh, hình vuông lệch đi chỗ khác.}
+\dong{Tâm đối xứng của hình thoi là giao điểm hai đường chéo.}
+\loigiai{Tâm đối xứng của hình vuông là giao điểm hai đường chéo.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Đoạn thẳng $AB$ dài ${{2*a}}$ cm có tâm đối xứng $O$. Điểm $O$ cách $A$ bao nhiêu xentimét?
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw[line width=1pt] (-1,0) -- (1,0);
+\fill (-1,0) circle (1.6pt) (1,0) circle (1.6pt);
+\end{scope}
+\node[above] at (-1,0) {$A$};
+\node[above] at (1,0) {$B$};
+\fill (0,0) circle (1.6pt) node[above] {$O$};
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài cả đoạn $AB$.}
+\loigiai{$O$ là trung điểm của $AB$ nên $OA={{2*a}}:2={{a}}$ cm.}
+\end{exfb}
+
+\mannho{Hình nào có tâm đối xứng}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi hình vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-0.6){a1}
+\tkzDefPoint(0.65,-0.6){a2}
+\tkzDefPoint(1.2,0.6){a3}
+\tkzDefPoint(-0.65,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\draw (2.9,0) circle (.9);
+\tkzDefPoint(0,-2){c1}
+\tkzDefPoint(-0.866,-3.5){c2}
+\tkzDefPoint(0.866,-3.5){c3}
+\tkzDrawPolygon(c1,c2,c3)
+\tkzDefPoint(1.75,-3.6){d1}
+\tkzDefPoint(4.05,-3.6){d2}
+\tkzDefPoint(3.5,-2.4){d3}
+\tkzDefPoint(2.3,-2.4){d4}
+\tkzDrawPolygon(d1,d2,d3,d4)
+\end{tikzpicture}
+\nhom{Có tâm đối xứng}{Hình bình hành \sai{Tâm là giao điểm hai đường chéo.}}{Hình tròn \sai{Tâm hình tròn là tâm đối xứng.}}
+\nhom{Không có tâm đối xứng}{Tam giác đều \sai{Xoay nửa vòng thì tam giác bị lộn ngược.}}{Hình thang cân \sai{Xoay nửa vòng thì đáy nhỏ xuống dưới.}}
+\loigiai{Tam giác đều và hình thang cân không có tâm đối xứng.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Hình nào không có tâm đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(0.8,-0.8){a2}
+\tkzDefPoint(0.8,0.8){a3}
+\tkzDefPoint(-0.8,0.8){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(2.9,1){b1}
+\tkzDefPoint(2.034,-0.5){b2}
+\tkzDefPoint(3.766,-0.5){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(4.65,0){c1}
+\tkzDefPoint(5.8,-0.7){c2}
+\tkzDefPoint(6.95,0){c3}
+\tkzDefPoint(5.8,0.7){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $2$}{Hình $1$ \sai{Xoay nửa vòng quanh giao điểm hai đường chéo thì hình vuông trùng chính nó.}}{Hình $3$ \sai{Xoay nửa vòng quanh giao điểm hai đường chéo thì hình thoi trùng chính nó.}}
+\loigiai{Tam giác đều xoay nửa vòng thì bị lộn ngược.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Bạn Hoa viết về các hình. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,-0.6){a1}
+\tkzDefPoint(1.15,-0.6){a2}
+\tkzDefPoint(0.6,0.6){a3}
+\tkzDefPoint(-0.6,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\dong{Lục giác đều có tâm đối xứng.}
+\dong{Hình bình hành có tâm đối xứng.}
+\dongsai{Hình thang cân có tâm đối xứng.}{Hai đáy dài khác nhau nên xoay nửa vòng không trùng.}
+\loigiai{Hình thang cân trong hình không có tâm đối xứng.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Bông hoa nào có tâm đối xứng?
+\begin{tikzpicture}
+\foreach \g in {90,210,330} \draw[shift={(0,0)},rotate=\g] (0,0) .. controls (.4,.5) and (.9,.4) .. (1,0) .. controls (.9,-.4) and (.4,-.5) .. (0,0);
+\foreach \g in {90,180,270,360} \draw[shift={(2.4,0)},rotate=\g] (0,0) .. controls (.4,.5) and (.9,.4) .. (1,0) .. controls (.9,-.4) and (.4,-.5) .. (0,0);
+\foreach \g in {90,162,234,306,378} \draw[shift={(4.8,0)},rotate=\g] (0,0) .. controls (.4,.5) and (.9,.4) .. (1,0) .. controls (.9,-.4) and (.4,-.5) .. (0,0);
+\end{tikzpicture}
+\choice{\True Hoa có $4$ cánh đều nhau}{Hoa có $5$ cánh đều nhau \sai{Số cánh lẻ thì xoay nửa vòng, cánh rơi vào khoảng trống.}}{Hoa có $3$ cánh đều nhau \sai{Số cánh lẻ thì xoay nửa vòng, cánh rơi vào khoảng trống.}}
+\loigiai{Số cánh chẵn và đều nhau thì mỗi cánh có một cánh đối diện.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Ngôi sao trong hình có $5$ cánh nên \dien{không có} tâm đối xứng.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,1) -- (-0.2351,0.3236) -- (-0.9511,0.309) -- (-0.3804,-0.1236) -- (-0.5878,-0.809) -- (0,-0.4) -- (0.5878,-0.809) -- (0.3804,-0.1236) -- (0.9511,0.309) -- (0.2351,0.3236) -- cycle;
+\end{scope}
+\end{tikzpicture}
+\thenhieu{có}
+\loigiai{Xoay nửa vòng, một đỉnh cánh rơi vào khoảng trống giữa hai cánh.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi biển báo với nhận xét đúng.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,0) circle (.95);
+\draw[fill=gray!40] (-.6,-.17) rectangle (.6,.17);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\draw (0,1) -- (-.95,-.65) -- (.95,-.65) -- cycle;
+\draw[line width=2pt] (0,.4) -- (0,-.15);
+\fill (0,-.38) circle (.07);
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\end{tikzpicture}
+\pair{Hình $1$}{Có tâm đối xứng}
+\pair{Hình $2$}{Không có tâm đối xứng}
+\loigiai{Biển tròn có vạch ngang chính giữa trùng với chính nó khi xoay nửa vòng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Trong bốn hình, có bao nhiêu hình có tâm đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(2.9,1){b1}
+\tkzDefPoint(2.034,-0.5){b2}
+\tkzDefPoint(3.766,-0.5){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\tkzDefPoint(0.95,-3){c1}
+\tkzDefPoint(0.475,-2.1773){c2}
+\tkzDefPoint(-0.475,-2.1773){c3}
+\tkzDefPoint(-0.95,-3){c4}
+\tkzDefPoint(-0.475,-3.8227){c5}
+\tkzDefPoint(0.475,-3.8227){c6}
+\tkzDrawPolygon(c1,c2,c3,c4,c5,c6)
+\draw (2.9,-3) circle (.9);
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Kiểm tra lại từng hình, có hình nào bị lộn ngược khi xoay nửa vòng không?}
+\saithuong{2}{Xoay nửa vòng từng hình để đếm lại.}
+\loigiai{Hình chữ nhật, lục giác đều và hình tròn có tâm đối xứng, tam giác đều thì không.}
+\end{exfb}
+
+\mannho{Dùng tâm đối xứng}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Hình bình hành $ABCD$ có tâm đối xứng $O$ và $OA={{a}}$ cm. Độ dài $OC$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $AC$.}
+\loigiai{Xoay nửa vòng quanh $O$ thì $A$ trùng $C$ nên $OC=OA={{a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Hình bình hành $ABCD$ có tâm đối xứng $O$. Xoay nửa vòng quanh $O$, nối mỗi phần với vị trí mới.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\pair{Đỉnh $A$}{Đỉnh $C$}
+\pair{Đỉnh $B$}{Đỉnh $D$}
+\pair{Cạnh $AB$}{Cạnh $CD$}
+\loigiai{Mỗi đỉnh đến vị trí của đỉnh đối diện.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình tròn có tâm đối xứng $O$. Điểm $M$ trên đường tròn cách $O$ là ${{a}}$ cm. Xoay nửa vòng quanh $O$, $M$ đến $N$. Độ dài $MN$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\draw (0,0) circle (.9);
+\draw (-.9,0) -- (.9,0);
+\fill (0,0) circle (1.5pt) node[above] {$O$} (-.9,0) circle (1.5pt) node[left] {$M$} (.9,0) circle (1.5pt) node[right] {$N$};
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$MN$ gồm hai đoạn $OM$ và $ON$.}
+\loigiai{$ON=OM={{a}}$ cm nên $MN={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Hình có tâm đối xứng $O$. Xoay nửa vòng quanh $O$, điểm $A$ đến điểm $B$. Khi đó $O$ là \dien{trung điểm} của đoạn thẳng $AB$.
+\thenhieu{một đầu}
+\loigiai{$O$ nằm giữa $A$, $B$ và cách đều hai điểm.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Đã tô ô ở góc trên bên trái. Tô thêm ô nào để điểm $O$ là tâm đối xứng của phần được tô?
+\begin{tikzpicture}
+\fill[gray!45] (0,1.4) rectangle (0.7,2.1);
+\draw[gray] (0,0) grid[step=0.7] (2.8,2.1);
+\node at (2.45,1.75) {$1$};
+\node at (.35,.35) {$2$};
+\node at (2.45,.35) {$3$};
+\fill (1.4,1.05) circle (2pt) node[above right] {$O$};
+\end{tikzpicture}
+\choice{\True Ô $3$}{Ô $1$ \sai{Xoay nửa vòng thì ô ở trên xuống dưới.}}{Ô $2$ \sai{Xoay nửa vòng thì ô bên trái sang bên phải.}}
+\loigiai{Xoay nửa vòng, ô góc trên bên trái đến góc dưới bên phải.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình chữ nhật $ABCD$ có tâm đối xứng $O$, $AC={{2*a}}$ cm. Độ dài $OB$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[below=3pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{$OB$ chỉ là một nửa đường chéo $BD$.}
+\loigiai{$BD=AC={{2*a}}$ cm và $O$ là trung điểm của $BD$ nên $OB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+%@ b = a - 2
+Hình thoi $ABCD$ có tâm đối xứng $O$, $OA={{a}}$ cm, $OB={{b}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,D,C,B)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below right](O){$O$}
+\end{tikzpicture}
+\dong{$OC={{a}}$ cm.}
+\dongsai{$BD={{b}}$ cm.}{$BD$ gồm hai đoạn $OB$ và $OD$.}
+\dong{$AC={{2*a}}$ cm.}
+\loigiai{$BD=2\cdot {{b}}={{2*b}}$ cm.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Phân loại trục và tâm đối xứng}
+\muctieu{Phân biệt hình có trục đối xứng, hình có tâm đối xứng, hình có cả hai.}
+\yccd{6.H4 · Nhận biết được trục đối xứng, tâm đối xứng của một hình phẳng.}
+\kinang{k6-b22:2}
+
+\mannho{Chữ cái có tâm đối xứng}
+
+\begin{ex}
+\muc{1}
+Chữ cái nào có tâm đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {A};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {Z};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {E};
+\end{tikzpicture}
+\choice{\True Chữ Z}{Chữ A \sai{Xoay nửa vòng thì chữ A bị lộn ngược.}}{Chữ E \sai{Xoay nửa vòng thì các nét ngang quay sang trái.}}
+\loigiai{Xoay Z nửa vòng vẫn được Z.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi chữ cái vào đúng nhóm.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {N};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {T};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {X};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (5.1,0) {C};
+\end{tikzpicture}
+\nhom{Có tâm đối xứng}{N \sai{Xoay nửa vòng vẫn được N.}}{X \sai{Xoay nửa vòng vẫn được X.}}
+\nhom{Không có tâm đối xứng}{T \sai{Xoay nửa vòng thì nét ngang xuống dưới.}}{C \sai{Xoay nửa vòng thì chữ C hở về bên trái.}}
+\loigiai{N và X trùng với chính nó khi xoay nửa vòng.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+Trong các chữ cái ở hình, có bao nhiêu chữ có tâm đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {H};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {I};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {Y};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (5.1,0) {S};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Xoay chữ Y nửa vòng, hai nhánh quay xuống dưới.}
+\saithuong{2}{Xoay nửa vòng từng chữ để đếm lại.}
+\loigiai{H, I, S có tâm đối xứng. Y thì không.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Chữ N không có trục đối xứng nhưng có \dien{tâm đối xứng}.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {N};
+\end{tikzpicture}
+\thenhieu{hai trục đối xứng}
+\loigiai{Xoay N nửa vòng vẫn được N.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Chữ cái nào có cả trục đối xứng và tâm đối xứng?
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {M};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.9,0) {H};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.8,0) {S};
+\end{tikzpicture}
+\choice{\True Chữ H}{Chữ M \sai{Xoay nửa vòng, chữ M thành chữ W.}}{Chữ S \sai{Gấp chữ S theo chiều nào cũng không chồng khít.}}
+\loigiai{H có hai trục đối xứng và một tâm đối xứng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi chữ cái với nhận xét đúng.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {V};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {Z};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {O};
+\end{tikzpicture}
+\pair{V}{Chỉ có trục đối xứng}
+\pair{Z}{Chỉ có tâm đối xứng}
+\pair{O}{Có cả trục và tâm đối xứng}
+\loigiai{V gấp đôi được, Z xoay nửa vòng được, O được cả hai.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Bạn Vy viết về các chữ cái. Chạm vào dòng sai.
+\begin{tikzpicture}
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (0,0) {I};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (1.7,0) {B};
+\node[font=\sffamily\bfseries\fontsize{42}{42}\selectfont] at (3.4,0) {D};
+\end{tikzpicture}
+\dong{Chữ I có tâm đối xứng.}
+\dongsai{Chữ B có tâm đối xứng.}{Xoay nửa vòng thì hai phần cong quay sang trái.}
+\dong{Chữ D không có tâm đối xứng.}
+\loigiai{Chữ B chỉ có trục đối xứng nằm ngang.}
+\end{exloi}
+
+\mannho{Phân loại hình phẳng}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi hình vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){a1}
+\tkzDefPoint(-0.866,-0.5){a2}
+\tkzDefPoint(0.866,-0.5){a3}
+\tkzDrawPolygon(a1,a2,a3)
+\tkzDefPoint(1.75,-0.6){b1}
+\tkzDefPoint(4.05,-0.6){b2}
+\tkzDefPoint(3.5,0.6){b3}
+\tkzDefPoint(2.3,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\tkzDefPoint(-0.8,-3.8){c1}
+\tkzDefPoint(0.8,-3.8){c2}
+\tkzDefPoint(0.8,-2.2){c3}
+\tkzDefPoint(-0.8,-2.2){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\draw (2.9,-3) circle (.9);
+\end{tikzpicture}
+\nhom{Chỉ có trục đối xứng}{Tam giác đều \sai{Gấp đôi được nhưng xoay nửa vòng thì lộn ngược.}}{Hình thang cân \sai{Gấp đôi được nhưng xoay nửa vòng thì lộn ngược.}}
+\nhom{Có cả trục và tâm đối xứng}{Hình vuông \sai{Hình vuông gấp đôi được và xoay nửa vòng cũng trùng.}}{Hình tròn \sai{Hình tròn gấp đôi được và xoay nửa vòng cũng trùng.}}
+\loigiai{Hình vuông và hình tròn có cả hai.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hình bình hành trong hình có gì?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-0.6){a1}
+\tkzDefPoint(0.65,-0.6){a2}
+\tkzDefPoint(1.2,0.6){a3}
+\tkzDefPoint(-0.65,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\choice{\True Chỉ có tâm đối xứng}{Chỉ có trục đối xứng \sai{Không có cách gấp nào làm hai nửa chồng khít.}}{Có cả trục và tâm đối xứng \sai{Không có cách gấp nào làm hai nửa chồng khít.}}
+\loigiai{Xoay nửa vòng thì trùng, gấp đôi thì không chồng khít.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với nhận xét đúng.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,-.95) .. controls (-1.6,.1) and (-.9,1.3) .. (0,.5) .. controls (.9,1.3) and (1.6,.1) .. (0,-.95);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\foreach \g in {90,180,270,360} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\tkzDefPoint(4.65,0){c1}
+\tkzDefPoint(5.8,-0.7){c2}
+\tkzDefPoint(6.95,0){c3}
+\tkzDefPoint(5.8,0.7){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\pair{Hình $1$}{Chỉ có trục đối xứng}
+\pair{Hình $2$}{Chỉ có tâm đối xứng}
+\pair{Hình $3$}{Có cả trục và tâm đối xứng}
+\loigiai{Trái tim gấp đôi được, chong chóng xoay được, hình thoi được cả hai.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Gấp đôi hình để tìm \dien{trục đối xứng}. Xoay hình nửa vòng để tìm \dien{tâm đối xứng}.
+\thenhieu{đường chéo}
+\loigiai{Trục gắn với gấp hình, tâm gắn với xoay hình.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Bạn Bình viết về hình chữ nhật. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\dong{Có $2$ trục đối xứng.}
+\dongsai{Có $2$ tâm đối xứng.}{Hai đường chéo chỉ cắt nhau tại một điểm.}
+\dong{Tâm đối xứng là giao điểm hai đường chéo.}
+\loigiai{Hình chữ nhật chỉ có một tâm đối xứng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Trong bốn hình, có bao nhiêu hình vừa có trục vừa có tâm đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(0.8,-0.8){a2}
+\tkzDefPoint(0.8,0.8){a3}
+\tkzDefPoint(-0.8,0.8){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\tkzDefPoint(1.7,-0.6){b1}
+\tkzDefPoint(3.55,-0.6){b2}
+\tkzDefPoint(4.1,0.6){b3}
+\tkzDefPoint(2.25,0.6){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\tkzDefPoint(0.95,-3){c1}
+\tkzDefPoint(0.475,-2.1773){c2}
+\tkzDefPoint(-0.475,-2.1773){c3}
+\tkzDefPoint(-0.95,-3){c4}
+\tkzDefPoint(-0.475,-3.8227){c5}
+\tkzDefPoint(0.475,-3.8227){c6}
+\tkzDrawPolygon(c1,c2,c3,c4,c5,c6)
+\tkzDefPoint(2.9,-2){d1}
+\tkzDefPoint(2.034,-3.5){d2}
+\tkzDefPoint(3.766,-3.5){d3}
+\tkzDrawPolygon(d1,d2,d3)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{3}{Hình bình hành không có trục đối xứng.}
+\saithuong{4}{Tam giác đều không có tâm đối xứng.}
+\loigiai{Hình vuông và lục giác đều có cả hai. Tam giác đều chỉ có trục, hình bình hành chỉ có tâm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Tam giác đều có gì?
+\choice{\True Có trục, không có tâm đối xứng}{Có tâm, không có trục đối xứng \sai{Gấp tam giác đều theo đường qua một đỉnh thì sao?}}{Có cả trục và tâm đối xứng \sai{Xoay nửa vòng thì tam giác đều bị lộn ngược.}}
+\loigiai{Tam giác đều có $3$ trục đối xứng và không có tâm đối xứng.}
+\end{ex}
+
+\mannho{Hình có cả trục và tâm}
+
+\begin{extf}
+\muc{2}
+Về hình thoi trong hình, mỗi ý sau đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(-1.15,0){a1}
+\tkzDefPoint(0,-0.7){a2}
+\tkzDefPoint(1.15,0){a3}
+\tkzDefPoint(0,0.7){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\choiceTF{\True Có $2$ trục đối xứng.}{Không có tâm đối xứng. \sai{Xoay nửa vòng quanh giao điểm hai đường chéo thì sao?}}
+\loigiai{Hình thoi có $2$ trục đối xứng, tâm đối xứng là giao điểm hai đường chéo.}
+\end{extf}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Hình bình hành có tâm đối xứng.}
+\cokhi{Hình bình hành có trục đối xứng. \sai{Chỉ đúng với hình đặc biệt như hình chữ nhật, hình thoi.}}
+\khong{Tam giác đều có tâm đối xứng. \sai{Xoay nửa vòng thì tam giác đều bị lộn ngược.}}
+\loigiai{Hình chữ nhật là hình bình hành có trục đối xứng.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+Lục giác đều có bao nhiêu trục đối xứng?
+\begin{tikzpicture}
+\tkzDefPoint(0.95,0){a1}
+\tkzDefPoint(0.475,0.8227){a2}
+\tkzDefPoint(-0.475,0.8227){a3}
+\tkzDefPoint(-0.95,0){a4}
+\tkzDefPoint(-0.475,-0.8227){a5}
+\tkzDefPoint(0.475,-0.8227){a6}
+\tkzDrawPolygon(a1,a2,a3,a4,a5,a6)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Còn ba trục đi qua trung điểm các cạnh đối.}
+\saithuong{1}{$1$ là số tâm đối xứng.}
+\loigiai{Có $3$ trục qua các đỉnh đối diện và $3$ trục qua trung điểm các cạnh đối.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hình với số trục đối xứng. Các hình này đều có tâm đối xứng.
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.55) {Hình $1$};
+\tkzDefPoint(2.1,-0.8){b1}
+\tkzDefPoint(3.7,-0.8){b2}
+\tkzDefPoint(3.7,0.8){b3}
+\tkzDefPoint(2.1,0.8){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.9,-1.55) {Hình $2$};
+\draw (5.8,0) circle (.9);
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\pair{Hình $1$}{$2$ trục}
+\pair{Hình $2$}{$4$ trục}
+\pair{Hình $3$}{Vô số trục}
+\loigiai{Hình chữ nhật có $2$ trục, hình vuông có $4$ trục, hình tròn có vô số trục.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{2}
+Điền số trục đối xứng và số tâm đối xứng của hình vuông.
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(0.8,-0.8){a2}
+\tkzDefPoint(0.8,0.8){a3}
+\tkzDefPoint(-0.8,0.8){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\end{tikzpicture}
+\oso{Số trục}{4}
+\oso{Số tâm}{1}
+\loigiai{Hình vuông có $4$ trục đối xứng và $1$ tâm đối xứng.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+Hình có tâm đối xứng nhưng không có trục đối xứng là \dien{Hình $2$}.
+\begin{tikzpicture}
+\begin{scope}[shift={(0,0)}]
+\draw (0,1) .. controls (.9,.4) and (.7,-.4) .. (0,-.7) .. controls (-.7,-.4) and (-.9,.4) .. (0,1);
+\draw (0,-.7) -- (0,-1.05);
+\end{scope}
+\node at (0,-1.55) {Hình $1$};
+\begin{scope}[shift={(2.9,0)}]
+\foreach \g in {90,270} \draw[rotate=\g] (0,0) -- (1,0) -- (.75,.45) -- cycle;
+\end{scope}
+\node at (2.9,-1.55) {Hình $2$};
+\begin{scope}[shift={(5.8,0)}]
+\foreach \g in {30,90,150,210,270,330} {\draw[rotate=\g] (0,0) -- (1,0); \draw[rotate=\g] (.6,0) -- (.85,.22); \draw[rotate=\g] (.6,0) -- (.85,-.22);}
+\end{scope}
+\node at (5.8,-1.55) {Hình $3$};
+\end{tikzpicture}
+\thenhieu{Hình $1$}{Hình $3$}
+\loigiai{Chong chóng xoay nửa vòng thì trùng nhưng gấp đôi không chồng khít.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Lục giác đều $ABCDEF$ có tâm đối xứng $O$, $OA={{a}}$ cm. Đường chéo chính $AD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\tkzLabelPoint[below=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$AD$ gồm hai đoạn $OA$ và $OD$.}
+\loigiai{$OD=OA={{a}}$ cm nên $AD={{2*a}}$ cm.}
+\end{exfb}
+
+\end{tram}

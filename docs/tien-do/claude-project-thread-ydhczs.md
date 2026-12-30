@@ -2,7 +2,8 @@
 
 - Nhánh: `claude/project-thread-ydhczs`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- PR: #330
+- Trạng thái: soạn và soát xong, chờ nạp lên app
 
 ## Bắt đầu từ đâu
 Màn nhỏ của từng trạm ở `docs/ban-do-tram/man-nho/k6.md` (Chương IV, V). Mỗi bài một file `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-bNN.tex`. Soát: `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-b18.tex`.
@@ -12,14 +13,20 @@ Thầy nhắn 30/12: "Mở các thread song song để soạn lại các màn ch
 
 ## Quyết định đã chốt với thầy
 - Trạm chỉ gồm câu hỏi, chia màn nhỏ 7–8 câu, mỗi câu dưới 10 giây, thuật ngữ GDPT 2018.
-- Chưa nạp lên app: đang chờ thầy trả lời có ghi đè Toán 6 đang dùng hay không.
+- Thầy trả lời 30/12: Toán 6 "Ghi đè luôn" (bản cũ giữ ở `ban_truoc` để hoàn tác).
 
 ## Đã xong (đã commit)
 - [x] Màn nhỏ Chương IV, V trong `man-nho/k6.md`
+- [x] k6-b18 (81 câu), k6-b19 (84), k6-b20 (104), k6-b21 (56), k6-b22 (49): 374 câu
+- [x] `kiem-tram.mjs` 0 lỗi; thử 120 bộ số mỗi câu tham số, không trùng đáp án; dịch thử 184 hình bằng xelatex, không lỗi; `npm test` đạt
 
 ## Còn lại
-- [ ] Soạn k6-b18, k6-b19, k6-b20, k6-b21, k6-b22
-- [ ] Soát đáp án, dịch thử mọi hình
+- [ ] Nạp 5 bài lên app (ghi đè đúng slug đang dùng)
+
+## Lưu ý cho người tiếp quản
+- Bài 20 và Bài 22 là bài cuối chương nên không có `\ruong`.
+- Vẽ tam giác đều theo cách ê ke góc 60°, hình thoi và hình bình hành theo cách kẻ đường thẳng song song.
+- Bài 21, 22 ít câu tham số vì chủ yếu nhìn hình.
 
 ## Việc tiếp theo
-Khi thầy đồng ý ghi đè: gộp PR, rồi nạp 5 bài lên app.
+Thầy chơi thử 5 bài trên điện thoại, ghi chỗ cần sửa.
