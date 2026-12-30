@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-r7k3sk`
 - Người đang làm: Claude · PR: #331 · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đã ghi đè lên app, học sinh thấy bản mới; chờ dịch hình
+- Trạng thái: đã ghi đè lên app, học sinh thấy bản mới; 16 hình đã dịch đủ, chờ thầy chơi thử
 
 ## Bắt đầu từ đâu
 Mỗi bài một file `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-bN.tex`, khung màn ở `docs/ban-do-tram/man-nho/k6.md`. Soát bằng `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-b1.tex`.
@@ -19,7 +19,7 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - [x] Soát: `kiem-tram.mjs` 0 lỗi; máy tính lại mọi đẳng thức và đáp số theo từng bộ tham số; 16 hình dịch thử đạt; mở từng câu trên app cục bộ 390×844, không tràn màn.
 
 ## Việc tiếp theo
-- Kiểm tra workflow `tu-dich-hinh.yml` đã dịch đủ 16 hình (Bài 1: 4, Bài 3: 12), rồi thầy chơi thử trên điện thoại.
+- Thầy chơi thử trên điện thoại.
 - Trạm số La Mã (Bài 2) không có câu tham số vì tham số chỉ sinh được số thường.
 
 ## Dữ liệu đã ghi lên D1
