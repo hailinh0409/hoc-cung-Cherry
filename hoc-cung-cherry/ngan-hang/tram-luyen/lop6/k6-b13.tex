@@ -1,0 +1,652 @@
+% =====================================================================
+% Toán 6 · Chương III. Số nguyên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b13 · phan: dai-so
+% =====================================================================
+\chude{Tập hợp các số nguyên}
+
+\begin{tram}{Biểu diễn số nguyên trên trục số}
+\muctieu{Dùng số nguyên âm cho nhiệt độ, độ cao, tiền nợ; đặt đúng điểm trên trục số, tìm số đối.}
+\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên. Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
+\kinang{k6-b13:1}
+
+\mannho{Số nguyên âm trong đời sống}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+Nhiệt độ ${{a}}$ độ dưới $0^\circ$C được viết là \dien{$-{{a}}^\circ$C}
+\thenhieu{${{a}}^\circ$C}
+\loigiai{Nhiệt độ dưới $0^\circ$C được viết với dấu $-$ đằng trước.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(10, 60)
+%@ b = ngaunhien(10, 60)
+%@ dieukien: a != b
+Lấy mực nước biển là $0$ m. Nối mỗi vị trí với độ cao.
+\pair{Cao hơn mực nước biển ${{a}}$ m}{${{a}}$ m}
+\pair{Thấp hơn mực nước biển ${{b}}$ m}{$-{{b}}$ m}
+\pair{Ngang mực nước biển}{$0$ m}
+\loigiai{Cao hơn mực nước biển thì dùng số dương, thấp hơn thì dùng số âm.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Mai nợ ${{a}}$ nghìn đồng. Số tiền Mai có được viết là số nào?
+\choice{\True $-{{a}}$ nghìn đồng}{${{a}}$ nghìn đồng \sai{Số này dùng khi Mai có tiền, không nợ.}}
+\loigiai{Nợ ${{a}}$ nghìn đồng tức là có $-{{a}}$ nghìn đồng.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Xếp mỗi tình huống vào đúng nhóm.
+\nhom{Dùng số nguyên âm}{Lỗ ${{a}}$ triệu đồng}{${{a}}$ m dưới mực nước biển}
+\nhom{Dùng số nguyên dương}{Lãi ${{a}}$ triệu đồng}{${{a}}$ độ trên $0^\circ$C}
+\loigiai{Lỗ, nợ, dưới $0^\circ$C, dưới mực nước biển thì dùng số âm.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 30)
+Tàu ngầm ở độ sâu ${{10*a}}$ m dưới mực nước biển. Viết số nguyên chỉ độ cao của tàu, đơn vị mét.
+\shortans{{{-10*a}}}
+\saithuong{{{10*a}}}{Tàu ở dưới mực nước biển nên cần dấu $-$.}
+\loigiai{Dưới mực nước biển ${{10*a}}$ m được viết là $-{{10*a}}$ m.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a != b
+Xếp mỗi số vào đúng nhóm.
+\nhom{Số nguyên âm}{$-{{a}}$}{$-{{b}}$}
+\nhom{Số nguyên dương}{${{a+b}}$}
+\nhom{Không là số âm, không là số dương}{$0$}
+\loigiai{Tập hợp số nguyên $\mathbb{Z}$ gồm số nguyên âm, số $0$ và số nguyên dương.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+%@ k = ngaunhien(0, 1)
+Số nào thuộc $\mathbb{Z}$ nhưng không thuộc $\mathbb{N}$?
+\choice{\True $-{{a}}$}{${{a}}$ \sai{Đây là số tự nhiên.}}{$0$ \sai{$0$ là số tự nhiên.}}
+\loigiai{Các số nguyên âm không là số tự nhiên.}
+\end{ex}
+
+\mannho{Đọc điểm trên trục số}
+
+\begin{exfb}
+\muc{1}
+Điểm $A$ biểu diễn số nguyên nào?
+\begin{tikzpicture}[x=0.76cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (4.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-3,0) circle (2.2pt); \node[above] at (-3,0.08) {$A$};
+\end{tikzpicture}
+\shortans{-3}
+\saithuong{3}{Điểm $A$ ở bên trái số $0$.}
+\saithuong{-2}{Đếm lại số vạch từ $0$ sang trái.}
+\loigiai{Từ $0$ sang trái $3$ vạch được $-3$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điểm với số nguyên.
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$M$};
+\fill (-1,0) circle (2.2pt); \node[above] at (-1,0.08) {$N$};
+\fill (2,0) circle (2.2pt); \node[above] at (2,0.08) {$P$};
+\end{tikzpicture}
+\pair{$M$}{$-4$}
+\pair{$N$}{$-1$}
+\pair{$P$}{$2$}
+\loigiai{Điểm bên trái $0$ biểu diễn số âm, bên phải $0$ biểu diễn số dương.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Điểm nào biểu diễn số $-2$?
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-2,0) circle (2.2pt); \node[above] at (-2,0.08) {$A$};
+\fill (2,0) circle (2.2pt); \node[above] at (2,0.08) {$B$};
+\fill (-5,0) circle (2.2pt); \node[above] at (-5,0.08) {$C$};
+\end{tikzpicture}
+\choice{\True Điểm $A$}{Điểm $B$ \sai{Điểm $B$ ở bên phải số $0$.}}{Điểm $C$ \sai{Điểm $C$ cách $0$ năm đơn vị.}}
+\loigiai{Từ $0$ sang trái $2$ vạch được $-2$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+Điền số nguyên ứng với mỗi điểm.
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-6.6,0) -- (4.8,0);
+\foreach \i in {-6,-5,-4,-3,-2,-1,0,1,2,3,4} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-5,0) circle (2.2pt); \node[above] at (-5,0.08) {$A$};
+\fill (3,0) circle (2.2pt); \node[above] at (3,0.08) {$B$};
+\end{tikzpicture}
+\oso{$A$}{-5}
+\oso{$B$}{3}
+\loigiai{$A$ ở bên trái $0$, cách $5$ đơn vị. $B$ ở bên phải $0$, cách $3$ đơn vị.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Từ điểm $0$ trên trục số nằm ngang, đi sang trái ${{a}}$ đơn vị thì đến số nào?
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Đi sang trái thì đến số âm.}
+\loigiai{Bên trái số $0$ là các số âm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Điểm $-{{a}}$ cách điểm $0$ trên trục số bao nhiêu đơn vị?
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Khoảng cách không là số âm.}
+\loigiai{Từ $0$ đến $-{{a}}$ có ${{a}}$ đơn vị.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Đọc trục số. Chạm vào dòng sai.
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$C$};
+\fill (-2,0) circle (2.2pt); \node[above] at (-2,0.08) {$D$};
+\fill (4,0) circle (2.2pt); \node[above] at (4,0.08) {$E$};
+\end{tikzpicture}
+\dong{$E$ biểu diễn số $4$}
+\dong{$D$ biểu diễn số $-2$}
+\dongsai{$C$ biểu diễn số $-3$}{Đếm lại từ $0$ sang trái.}
+\loigiai{$C$ cách $0$ bốn đơn vị về bên trái nên biểu diễn số $-4$.}
+\end{exloi}
+
+\mannho{Số đối}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 40)
+Tìm số đối của ${{a}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Số đối nằm ở phía bên kia số $0$.}
+\loigiai{${{a}}$ và $-{{a}}$ cách đều số $0$, nằm về hai phía.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 40)
+Tìm số đối của $-{{a}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Đây là số đã cho.}
+\loigiai{Số đối của $-{{a}}$ là ${{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(11, 20)
+Nối mỗi số với số đối của nó.
+\pair{${{a}}$}{$-{{a}}$}
+\pair{$-{{b}}$}{${{b}}$}
+\pair{$0$}{$0$}
+\loigiai{Hai số đối nhau chỉ khác dấu. Số đối của $0$ là $0$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(11, 20)
+Chạm vào dòng sai.
+\dong{Số đối của ${{b}}$ là $-{{b}}$}
+\dong{Số đối của $0$ là $0$}
+\dongsai{Số đối của $-{{a}}$ là $-{{a}}$}{Hai số khác $0$ đối nhau thì trái dấu.}
+\loigiai{Số đối của $-{{a}}$ là ${{a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Hai điểm nào biểu diễn hai số đối nhau?
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$A$};
+\fill (-3,0) circle (2.2pt); \node[above] at (-3,0.08) {$B$};
+\fill (2,0) circle (2.2pt); \node[above] at (2,0.08) {$C$};
+\fill (3,0) circle (2.2pt); \node[above] at (3,0.08) {$D$};
+\end{tikzpicture}
+\choice{\True $B$ và $D$}{$A$ và $D$ \sai{Hai điểm này không cách đều số $0$.}}{$B$ và $C$ \sai{Hai điểm này không cách đều số $0$.}}
+\loigiai{$B$ biểu diễn $-3$, $D$ biểu diễn $3$.}
+\end{ex}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi câu về số nguyên $a$ vào đúng nhóm.
+\luon{$a$ và số đối của $a$ cách đều số $0$}
+\cokhi{Số đối của $a$ là số âm \sai{Đúng với $a=3$, sai với $a=-3$.}}
+\khong{Số đối của $5$ là $5$ \sai{Số đối của $5$ nằm bên trái số $0$.}}
+\loigiai{Số đối của số dương là số âm, của số âm là số dương.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Hai số đối nhau cách nhau ${{2*a}}$ đơn vị trên trục số. Tìm số dương trong hai số đó.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Mỗi số cách $0$ một nửa khoảng cách đó.}
+\loigiai{Mỗi số cách $0$ là ${{2*a}}:2={{a}}$ đơn vị.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{So sánh, sắp xếp số nguyên}
+\muctieu{So sánh hai số nguyên nhờ vị trí trên trục số; xếp thứ tự các số nguyên.}
+\yccd{Nhận biết được số nguyên âm, tập hợp các số nguyên. Biểu diễn được số nguyên trên trục số. Nhận biết được số đối của một số nguyên. Nhận biết được thứ tự trong tập hợp các số nguyên. So sánh được hai số nguyên cho trước. Nhận biết được ý nghĩa của số nguyên âm trong một số bài toán thực tiễn.}
+\kinang{k6-b13:2}
+
+\mannho{Vị trí trên trục số}
+
+\begin{exdien}
+\muc{1}
+Trên trục số, $A$ nằm bên trái $B$ nên $a$ \dien{$<$} $b$.
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$a$};
+\fill (-1,0) circle (2.2pt); \node[above] at (-1,0.08) {$b$};
+\end{tikzpicture}
+\thenhieu{$>$}{$=$}
+\loigiai{Số ở bên trái nhỏ hơn số ở bên phải.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Trong ba số $a$, $b$, $c$ trên trục số, số nào lớn nhất?
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$a$};
+\fill (-2,0) circle (2.2pt); \node[above] at (-2,0.08) {$b$};
+\fill (1,0) circle (2.2pt); \node[above] at (1,0.08) {$c$};
+\end{tikzpicture}
+\choice{\True $c$}{$a$ \sai{$a$ ở bên trái nhất nên nhỏ nhất.}}{$b$ \sai{$b$ còn ở bên trái $c$.}}
+\loigiai{Số ở bên phải nhất là số lớn nhất.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(1, 4)
+Trên trục số nằm ngang, điểm $-{{a}}$ nằm bên \dien{trái} điểm $-{{b}}$.
+\thenhieu{phải}
+\loigiai{$-{{a}}<-{{b}}$ vì $-{{a}}$ ở xa $0$ hơn về bên trái.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Trên trục số nằm ngang, điểm nào nằm bên trái điểm kia?
+\choice{\Neu{a > b} Điểm $-{{a}}$ \sai{Điểm $-{{a}}$ ở gần $0$ hơn.}}{\Neu{a < b} Điểm $-{{b}}$ \sai{Điểm $-{{b}}$ ở gần $0$ hơn.}}
+\loigiai{Trong hai số âm, số ở xa $0$ hơn thì nằm bên trái.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+Tìm số nguyên liền sau của $-{{a}}$.
+\shortans{{{-a+1}}}
+\saithuong{{{-a-1}}}{Đây là số liền trước.}
+\loigiai{Số liền sau ở bên phải, cách $1$ đơn vị.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+Tìm số nguyên liền trước của $-{{a}}$.
+\shortans{{{-a-1}}}
+\saithuong{{{-a+1}}}{Đây là số liền sau.}
+\loigiai{Số liền trước ở bên trái, cách $1$ đơn vị.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Nằm bên trái $-3$}{$-{{a}}$}{$-{{a+3}}$}
+\nhom{Nằm bên phải $-3$}{$-1$}{$0$}{$2$}
+\loigiai{Số nằm bên trái $-3$ thì nhỏ hơn $-3$.}
+\end{expl}
+
+\mannho{So sánh hai số nguyên}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+Kéo dấu thích hợp vào chỗ trống. $-{{a}}$ \dien{$<$} ${{b}}$
+\thenhieu{$>$}{$=$}
+\loigiai{Số nguyên âm luôn nhỏ hơn số nguyên dương.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(1, 9)
+Kéo dấu thích hợp vào chỗ trống. $-{{b}}$ \dien{$>$} $-{{a}}$
+\thenhieu{$<$}{$=$}
+\loigiai{${{b}}<{{a}}$ nên $-{{b}}>-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a != b
+So sánh $-{{a}}$ và $-{{b}}$.
+\choice{\Neu{a > b} $-{{a}}<-{{b}}$ \sai{Trong hai số âm, số ở gần $0$ hơn thì lớn hơn.}}{\Neu{a < b} $-{{a}}>-{{b}}$ \sai{Trong hai số âm, số ở gần $0$ hơn thì lớn hơn.}}
+\loigiai{Bỏ dấu $-$ rồi so sánh ${{a}}$ với ${{b}}$, sau đó đổi chiều.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(1, 9)
+Chạm vào dòng sai.
+\dong{$-{{a}}<0$}
+\dong{$-{{a}}<{{b}}$}
+\dongsai{$-{{a}}>-{{b}}$}{${{a}}>{{b}}$ nên phải đổi chiều.}
+\loigiai{$-{{a}}<-{{b}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(6, 12)
+%@ b = ngaunhien(1, 4)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Lớn hơn $-5$}{$-{{b}}$}{$0$}
+\nhom{Nhỏ hơn $-5$}{$-{{a}}$}{$-{{a+5}}$}
+\loigiai{Số ở bên phải $-5$ thì lớn hơn $-5$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+%@ b = a + ngaunhien(1, 6)
+Buổi sáng ở Sa Pa là $-{{a}}^\circ$C, buổi đêm là $-{{b}}^\circ$C. Lúc nào lạnh hơn?
+\choice{\True Buổi đêm}{Buổi sáng \sai{Nhiệt độ thấp hơn thì lạnh hơn.}}
+\loigiai{$-{{b}}<-{{a}}$ nên buổi đêm lạnh hơn.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(10, 15)
+%@ c = ngaunhien(1, 3)
+Tìm số lớn nhất trong ba số $-{{a}}$, $-{{b}}$, $-{{c}}$.
+\shortans{{{-c}}}
+\saithuong{{{-b}}}{Đây là số nhỏ nhất.}
+\loigiai{Trong các số âm, số gần $0$ nhất là số lớn nhất.}
+\end{exfb}
+
+\mannho{Sắp xếp các số nguyên}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(1, 4)
+%@ c = ngaunhien(1, 9)
+Xếp các số theo thứ tự tăng dần.
+\buoc{$-{{a}}$}
+\buoc{$-{{b}}$}
+\buoc{${{c}}$}
+\loigiai{Số âm nhỏ hơn số dương; $-{{a}}<-{{b}}$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(11, 19)
+%@ b = ngaunhien(2, 9)
+Xếp các số theo thứ tự giảm dần.
+\buoc{$0$}
+\buoc{$-{{b}}$}
+\buoc{$-{{a}}$}
+\loigiai{$0$ lớn hơn mọi số âm; $-{{b}}>-{{a}}$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(10, 15)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(1, 9)
+Xếp ba số $-{{b}}$, ${{c}}$, $-{{a}}$ theo thứ tự tăng dần. Số nào đứng đầu?
+\shortans{{{-a}}}
+\saithuong{{{c}}}{Đây là số lớn nhất.}
+\saithuong{{{-b}}}{Còn số nhỏ hơn.}
+\loigiai{Thứ tự tăng dần là $-{{a}}$, $-{{b}}$, ${{c}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+Bạn Nam viết các số theo thứ tự tăng dần. Chạm vào dòng sai.
+\dong{$-{{a}}<0$}
+\dongsai{$-{{b}}<-{{a}}$}{${{b}}<{{a}}$ nên phải đổi chiều.}
+\dong{$0<{{b}}$}
+\loigiai{Thứ tự tăng dần đúng là $-{{a}}$, $-{{b}}$, $0$, ${{b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+%@ c = ngaunhien(1, 9)
+Dãy nào xếp theo thứ tự tăng dần?
+\choice{\True $-{{a}}$; $-{{b}}$; ${{c}}$}{$-{{b}}$; $-{{a}}$; ${{c}}$ \sai{Hai số âm bị xếp ngược.}}{${{c}}$; $-{{b}}$; $-{{a}}$ \sai{Đây là thứ tự giảm dần.}}
+\loigiai{$-{{a}}<-{{b}}<{{c}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(10, 15)
+%@ b = ngaunhien(5, 9)
+%@ c = ngaunhien(1, 4)
+Xếp ba số $-{{b}}$, $-{{c}}$, $-{{a}}$ theo thứ tự tăng dần. Số nào đứng giữa?
+\shortans{{{-b}}}
+\saithuong{{{-a}}}{Đây là số nhỏ nhất.}
+\saithuong{{{-c}}}{Đây là số lớn nhất.}
+\loigiai{Thứ tự tăng dần là $-{{a}}$, $-{{b}}$, $-{{c}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(8, 12)
+%@ b = ngaunhien(1, 5)
+Xếp các thành phố từ lạnh nhất đến nóng nhất.
+\buoc{A, nhiệt độ $-{{a}}^\circ$C}
+\buoc{B, nhiệt độ $-{{b}}^\circ$C}
+\buoc{C, nhiệt độ ${{b}}^\circ$C}
+\loigiai{$-{{a}}<-{{b}}<{{b}}$.}
+\end{exsx}
+
+\mannho{Các số nguyên trong một khoảng}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(1, 6)
+Điền các số nguyên $x$ thỏa mãn $-{{a+3}}<x<-{{a}}$, từ bé đến lớn.
+\oso{Số bé}{{{-a-2}}}
+\oso{Số lớn}{{{-a-1}}}
+\loigiai{Không lấy $-{{a+3}}$ và $-{{a}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 5)
+Có bao nhiêu số nguyên $x$ thỏa mãn $-{{a}}<x<{{b}}$?
+\shortans{{{a+b-1}}}
+\saithuong{{{a+b}}}{Không lấy hai số ở hai đầu.}
+\saithuong{{{a+b-2}}}{Em nhớ đếm cả số $0$.}
+\loigiai{Các số đó là ${{-a+1}}$, …, ${{b-1}}$, có tất cả ${{a+b-1}}$ số.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Xét điều kiện $-{{a}}\le x<2$. Xếp mỗi số vào đúng nhóm.
+\nhom{Thỏa mãn}{$-{{a}}$ \sai{Dấu $\le$ cho phép lấy số này.}}{$0$}{$1$}
+\nhom{Không thỏa mãn}{$2$ \sai{Dấu $<$ không lấy số $2$.}}{$-{{a+1}}$ \sai{Số này nhỏ hơn $-{{a}}$.}}
+\loigiai{Lấy từ $-{{a}}$ đến $1$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 15)
+Tìm số nguyên lớn nhất nhỏ hơn $-{{a}}$.
+\shortans{{{-a-1}}}
+\saithuong{{{-a+1}}}{Số này lớn hơn $-{{a}}$.}
+\saithuong{{{-a}}}{Đề cần số nhỏ hơn $-{{a}}$.}
+\loigiai{Số liền trước của $-{{a}}$ là ${{-a-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Tìm số nguyên âm lớn nhất.
+\shortans{-1}
+\saithuong{0}{$0$ không là số nguyên âm.}
+\saithuong{1}{Đây là số nguyên dương.}
+\loigiai{Số âm gần $0$ nhất là $-1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(1, 4)
+Tập hợp các số nguyên $x$ thỏa mãn $-{{a+2}}<x\le -{{a}}$ là \dien{$\{-{{a+1}}; -{{a}}\}$}
+\thenhieu{$\{-{{a+2}}; -{{a+1}}\}$}{$\{-{{a+1}}\}$}
+\loigiai{Không lấy $-{{a+2}}$, có lấy $-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Số nguyên $x$ nào thỏa mãn $-{{a+1}}<x<0$?
+\choice{\True $x=-{{a}}$}{$x=-{{a+1}}$ \sai{Dấu $<$ không lấy số này.}}{$x={{a}}$ \sai{Số này lớn hơn $0$.}}
+\loigiai{$-{{a+1}}<-{{a}}<0$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b13:1}
+%@ a = ngaunhien(10, 40)
+Một cửa hàng lỗ ${{a}}$ triệu đồng. Tiền lãi của cửa hàng được viết là \dien{$-{{a}}$} triệu đồng.
+\thenhieu{${{a}}$}{$0$}
+\loigiai{Lỗ ${{a}}$ triệu đồng tức là lãi $-{{a}}$ triệu đồng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b13:2}
+%@ a = ngaunhien(10, 15)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(1, 9)
+Nhiệt độ ba ngày là $-{{b}}^\circ$C, ${{c}}^\circ$C, $-{{a}}^\circ$C. Nhiệt độ thấp nhất là bao nhiêu độ C?
+\shortans{{{-a}}}
+\saithuong{{{-b}}}{Còn nhiệt độ thấp hơn.}
+\loigiai{$-{{a}}<-{{b}}<{{c}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b13:1}
+Điểm nào biểu diễn số đối của $4$?
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$A$};
+\fill (-3,0) circle (2.2pt); \node[above] at (-3,0.08) {$B$};
+\fill (4,0) circle (2.2pt); \node[above] at (4,0.08) {$C$};
+\end{tikzpicture}
+\choice{\True Điểm $A$}{Điểm $B$ \sai{Điểm này chỉ cách $0$ ba đơn vị.}}{Điểm $C$ \sai{Đây là điểm biểu diễn số $4$.}}
+\loigiai{Số đối của $4$ là $-4$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+\kn{k6-b13:2}
+%@ a = ngaunhien(41, 60)
+%@ b = ngaunhien(15, 40)
+Ba thợ lặn ở các độ cao khác nhau so với mực nước biển. Xếp từ sâu nhất đến nông nhất.
+\buoc{$-{{a}}$ m}
+\buoc{$-{{b}}$ m}
+\buoc{$-{{b-10}}$ m}
+\loigiai{Số càng nhỏ thì vị trí càng sâu.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b13:1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 5)
+Từ điểm $-{{a}}$ trên trục số nằm ngang, đi sang trái ${{b}}$ đơn vị thì đến số nào?
+\shortans{{{-a-b}}}
+\saithuong{{{-a+b}}}{Đây là kết quả khi đi sang phải.}
+\loigiai{Đi sang trái thì số giảm đi, cách $0$ là ${{a+b}}$ đơn vị.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b13:2}
+%@ a = ngaunhien(3, 9)
+Chạm vào dòng sai.
+\dong{$-{{a}}<0$}
+\dong{$-{{a}}<{{a}}$}
+\dongsai{$-{{a}}<-{{a+1}}$}{$-{{a+1}}$ ở bên trái $-{{a}}$.}
+\loigiai{$-{{a+1}}<-{{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b13:2}
+%@ a = ngaunhien(3, 9)
+Có bao nhiêu số nguyên âm $x$ thỏa mãn $x>-{{a}}$?
+\shortans{{{a-1}}}
+\saithuong{{{a}}}{Không lấy số $-{{a}}$ và số $0$.}
+\loigiai{Các số đó là $-1$, …, ${{-a+1}}$, có ${{a-1}}$ số.}
+\end{exfb}
+
+\end{tram}

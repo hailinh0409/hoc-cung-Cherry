@@ -1,0 +1,688 @@
+% =====================================================================
+% Toán 6 · Chương III. Số nguyên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b16 · phan: dai-so
+% =====================================================================
+\chude{Phép nhân số nguyên}
+
+\begin{tram}{Nhân hai số nguyên}
+\muctieu{Nhân hai phần số tự nhiên; khác dấu thì tích là số âm, cùng dấu thì tích là số dương.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b16:1}
+
+\mannho{Dấu của tích hai số}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Không tính, xếp mỗi tích vào đúng nhóm.
+\nhom{Tích là số âm}{$(-{{a}})\cdot {{b}}$}{${{a}}\cdot (-{{b}})$}
+\nhom{Tích là số dương}{$(-{{a}})\cdot (-{{b}})$}{${{a}}\cdot {{b}}$}
+\loigiai{Hai số khác dấu thì tích là số âm, cùng dấu thì tích là số dương.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ s = chon(-1, 1)
+%@ t = chon(-1, 1)
+%@ x = s*a
+%@ y = t*b
+Tích ${{~x}}\cdot {{~y}}$ là số âm hay số dương?
+\choice{\Neu{s*t < 0} Số âm \sai{Hai số cùng dấu.}}{\Neu{s*t > 0} Số dương \sai{Hai số khác dấu.}}
+\loigiai{Hai số khác dấu thì tích là số âm, cùng dấu thì tích là số dương.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Kéo dấu thích hợp vào chỗ trống. $(-{{a}})\cdot {{b}}$ \dien{$<$} $0$
+\thenhieu{$>$}{$=$}
+\loigiai{Hai số khác dấu nên tích là số âm.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Kéo dấu thích hợp vào chỗ trống. $(-{{a}})\cdot (-{{b}})$ \dien{$>$} $0$
+\thenhieu{$<$}{$=$}
+\loigiai{Hai số cùng dấu nên tích là số dương.}
+\end{exdien}
+
+\begin{exld}
+\muc{1}
+Với hai số nguyên $a$, $b$ khác $0$, xếp mỗi câu vào đúng nhóm.
+\luon{$a$, $b$ khác dấu thì $a\cdot b<0$}
+\cokhi{$a\cdot b>0$ \sai{Đúng khi $a$, $b$ cùng dấu.}}
+\khong{$a$, $b$ cùng âm mà $a\cdot b<0$ \sai{Tích hai số âm là số dương.}}
+\loigiai{Dấu của tích phụ thuộc vào hai số cùng dấu hay khác dấu.}
+\end{exld}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 99)
+Tính $(-{{a}})\cdot 0$.
+\shortans{0}
+\saithuong{{{-a}}}{Nhân với $0$, không phải nhân với $1$.}
+\loigiai{Tích của một số với $0$ bằng $0$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{$(-{{a}})\cdot {{b}}$ là số âm}
+\dongsai{$(-{{a}})\cdot (-{{b}})$ là số âm}{Hai số cùng dấu thì tích là số dương.}
+\dong{${{a}}\cdot (-{{b}})$ là số âm}
+\loigiai{$(-{{a}})\cdot (-{{b}})={{a*b}}$ là số dương.}
+\end{exloi}
+
+\mannho{Nhân hai số nguyên khác dấu}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính $(-{{a}})\cdot {{b}}$.
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Hai số khác dấu thì tích là số âm.}
+\loigiai{$-({{a}}\cdot {{b}})=-{{a*b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính ${{a}}\cdot (-{{b}})$.
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Hai số khác dấu thì tích là số âm.}
+\saithuong{{{a-b}}}{Đây là phép nhân, không phải phép cộng.}
+\loigiai{$-({{a}}\cdot {{b}})=-{{a*b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(6, 9)
+Nối mỗi tích với kết quả.
+\pair{$(-{{a}})\cdot {{b}}$}{$-{{a*b}}$}
+\pair{${{a}}\cdot (-10)$}{$-{{10*a}}$}
+\pair{$(-1)\cdot {{b}}$}{$-{{b}}$}
+\loigiai{Nhân hai phần số tự nhiên rồi đặt dấu $-$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+$(-{{a}})+(-{{a}})+(-{{a}})$ bằng tích nào?
+\choice{\True $(-{{a}})\cdot 3$}{$(-{{a}})\cdot (-3)$ \sai{Có $3$ số hạng, $3$ là số dương.}}{$(-{{a}})+3$ \sai{Đây không phải là tích.}}
+\loigiai{Tổng của $3$ số hạng bằng nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ k = chon(10, 20, 100)
+Tính $(-{{a}})\cdot {{k}}$.
+\shortans{{{-a*k}}}
+\saithuong{{{a*k}}}{Hai số khác dấu thì tích là số âm.}
+\loigiai{$-({{a}}\cdot {{k}})=-{{a*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(6, 9)
+Chạm vào dòng sai.
+\dong{${{a}}\cdot {{b}}={{a*b}}$}
+\dong{$(-{{a}})\cdot {{b}}=-{{a*b}}$}
+\dongsai{${{a}}\cdot (-{{b}})={{a*b}}$}{Hai số khác dấu thì tích là số âm.}
+\loigiai{${{a}}\cdot (-{{b}})=-{{a*b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tìm $x$ biết ${{a}}\cdot x=-{{a*b}}$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Tích là số âm nên hai thừa số khác dấu.}
+\loigiai{${{a}}\cdot (-{{b}})=-{{a*b}}$.}
+\end{exfb}
+
+\mannho{Nhân hai số nguyên âm}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính $(-{{a}})\cdot (-{{b}})$.
+\shortans{{{a*b}}}
+\saithuong{{{-a*b}}}{Hai số cùng dấu thì tích là số dương.}
+\saithuong{{{-a-b}}}{Đây là phép nhân, không phải phép cộng.}
+\loigiai{${{a}}\cdot {{b}}={{a*b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 12)
+$(-{{a}})\cdot (-{{b}})=$ \dien{${{a*b}}$}
+\thenhieu{$-{{a*b}}$}{$-{{a+b}}$}
+\loigiai{Hai số cùng dấu nên tích là số dương.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{$(-1)\cdot (-1)=1$}
+\dongsai{$(-{{a}})\cdot (-{{b}})=-{{a*b}}$}{Hai số cùng dấu thì tích là số dương.}
+\dong{$(-{{a}})+(-{{b}})=-{{a+b}}$}
+\loigiai{$(-{{a}})\cdot (-{{b}})={{a*b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+Tính $(-1)\cdot (-{{a}})$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Hai số cùng dấu thì tích là số dương.}
+\loigiai{Nhân với $-1$ được số đối của $-{{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(6, 9)
+Nối mỗi phép tính với kết quả.
+\pair{$(-{{a}})\cdot (-{{b}})$}{${{a*b}}$}
+\pair{$(-{{a}})\cdot {{b}}$}{$-{{a*b}}$}
+\pair{$(-{{a}})+(-{{b}})$}{$-{{a+b}}$}
+\loigiai{Phân biệt phép nhân với phép cộng hai số âm.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tích nào bằng $(-{{a}})\cdot (-{{b}})$?
+\choice{\True ${{a}}\cdot {{b}}$}{$(-{{a}})\cdot {{b}}$ \sai{Tích này là số âm.}}{${{a}}\cdot (-{{b}})$ \sai{Tích này là số âm.}}
+\loigiai{Đổi dấu cả hai thừa số thì tích không đổi.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tìm $x$ biết $(-{{a}})\cdot x={{a*b}}$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Tích là số dương nên hai thừa số cùng dấu.}
+\loigiai{$(-{{a}})\cdot (-{{b}})={{a*b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Xác định dấu của một tích}
+\muctieu{Đếm số thừa số âm để biết dấu của tích và của lũy thừa.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b16:2}
+
+\mannho{Đếm số thừa số âm}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Tích $(-{{a}})\cdot {{b}}\cdot (-{{c}})\cdot (-1)$ có bao nhiêu thừa số âm?
+\shortans{3}
+\saithuong{4}{Có một thừa số dương.}
+\loigiai{Các thừa số âm là $-{{a}}$, $-{{c}}$, $-1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tích có số thừa số âm là số \dien{chẵn} thì mang dấu dương, là số \dien{lẻ} thì mang dấu âm.
+\thenhieu{nguyên tố}
+\loigiai{Cứ hai thừa số âm thì tích của chúng là số dương.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+%@ c = ngaunhien(2, 5)
+%@ s = chon(-1, 1)
+%@ t = chon(-1, 1)
+%@ y = s*b
+%@ z = t*c
+%@ dieukien: s + t != 2
+Tích $(-{{a}})\cdot {{~y}}\cdot {{~z}}$ là số âm hay số dương?
+\choice{\Neu{s*t > 0} Số âm \sai{Đếm lại số thừa số âm.}}{\Neu{s*t < 0} Số dương \sai{Đếm lại số thừa số âm.}}
+\loigiai{Tích có ${{1 + (s<0) + (t<0)}}$ thừa số âm. Số thừa số âm là số chẵn thì tích dương, là số lẻ thì tích âm.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Không tính, xếp mỗi tích vào đúng nhóm.
+\nhom{Tích là số dương}{$(-{{a}})\cdot (-{{b}})\cdot 3$}{$(-1)\cdot (-2)\cdot (-3)\cdot (-{{a}})$}
+\nhom{Tích là số âm}{$(-{{a}})\cdot {{b}}\cdot 3$}{$(-1)\cdot (-2)\cdot (-{{b}})$}
+\loigiai{Đếm số thừa số âm, chẵn thì tích dương, lẻ thì tích âm.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+Tính $(-1)\cdot (-{{a}})\cdot (-{{b}})$.
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Có ba thừa số âm.}
+\loigiai{Có $3$ thừa số âm nên tích là số âm, bằng $-{{a*b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 5)
+Tính $(-{{a}})\cdot (-{{b}})\cdot (-2)$. Chạm vào dòng sai.
+\dong{Tích có $3$ thừa số âm}
+\dongsai{Tích là số dương}{$3$ là số lẻ nên tích là số âm.}
+\dong{${{a}}\cdot {{b}}\cdot 2={{2*a*b}}$}
+\loigiai{Tích bằng $-{{2*a*b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(11, 99)
+%@ b = ngaunhien(11, 99)
+Tích $(-{{a}})\cdot (-{{b}})\cdot 0\cdot (-5)$ như thế nào?
+\choice{\True Bằng $0$}{Là số âm \sai{Tích có một thừa số bằng $0$.}}{Là số dương \sai{Tích có một thừa số bằng $0$.}}
+\loigiai{Có một thừa số bằng $0$ thì tích bằng $0$.}
+\end{ex}
+
+\mannho{Lũy thừa của số nguyên âm}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Tính $(-{{a}})^2$.
+\shortans{{{a*a}}}
+\saithuong{{{-a*a}}}{$(-{{a}})\cdot (-{{a}})$ là số dương.}
+\saithuong{{{-2*a}}}{Lũy thừa là tích của hai thừa số bằng nhau.}
+\loigiai{$(-{{a}})\cdot (-{{a}})={{a*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3, 10)
+Tính $(-{{a}})^3$.
+\shortans{{{-a*a*a}}}
+\saithuong{{{a*a*a}}}{Có ba thừa số âm.}
+\saithuong{{{-3*a}}}{Lũy thừa là tích của ba thừa số bằng nhau.}
+\loigiai{Có $3$ thừa số âm nên tích là số âm, bằng $-{{a*a*a}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Xếp mỗi lũy thừa vào đúng nhóm.
+\nhom{Là số dương}{$(-{{a}})^2$}{$(-{{b}})^4$}
+\nhom{Là số âm}{$(-{{a}})^3$}{$(-{{b}})^5$}
+\loigiai{Số mũ chẵn thì có số chẵn thừa số âm nên lũy thừa là số dương.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(10, 99)
+%@ r = n%2
+$(-1)^{{{n}}}$ bằng bao nhiêu?
+\choice{\Neu{r == 0} $1$ \sai{Có ${{n}}$ thừa số âm, ${{n}}$ là số lẻ.}}{\Neu{r != 0} $-1$ \sai{Có ${{n}}$ thừa số âm, ${{n}}$ là số chẵn.}}
+\loigiai{Số mũ chẵn thì lũy thừa của $-1$ bằng $1$, số mũ lẻ thì bằng $-1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Nối mỗi biểu thức với giá trị.
+\pair{$(-{{a}})^2$}{${{a*a}}$}
+\pair{$-{{a}}^2$}{$-{{a*a}}$}
+\pair{$(-1)^3$}{$-1$}
+\loigiai{Trong $-{{a}}^2$, chỉ có ${{a}}$ được bình phương.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Chạm vào dòng sai.
+\dong{$(-{{a}})^2=(-{{a}})\cdot (-{{a}})$}
+\dong{$(-{{a}})^2={{a*a}}$}
+\dongsai{$(-{{a}})^2=-{{a*a}}$}{Hai thừa số cùng âm thì tích là số dương.}
+\loigiai{$(-{{a}})^2={{a*a}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ k = chon(3, 5, 7)
+Kéo dấu thích hợp vào chỗ trống. $(-{{a}})^{{k}}$ \dien{$<$} $0$
+\thenhieu{$>$}{$=$}
+\loigiai{Số mũ ${{k}}$ là số lẻ nên lũy thừa là số âm.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Tính nhanh nhờ tính chất phép nhân}
+\muctieu{Nhóm thừa số, dùng tính chất phân phối để tính nhanh; giải bài toán lãi, lỗ.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí). Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính về số nguyên (ví dụ: tính lỗ lãi khi buôn bán,...).}
+\kinang{k6-b16:3}
+
+\mannho{Nhóm thừa số để tính nhanh}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(6, 19)
+%@ dieukien: a != 10
+Để tính nhanh $(-2)\cdot {{a}}\cdot 5$, nhóm $-2$ với \dien{$5$}
+\thenhieu{${{a}}$}
+\loigiai{$(-2)\cdot 5=-10$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 29)
+Tính nhanh $(-2)\cdot {{a}}\cdot 5$.
+\shortans{{{-10*a}}}
+\saithuong{{{10*a}}}{Có một thừa số âm nên tích là số âm.}
+\loigiai{$(-2)\cdot 5\cdot {{a}}=(-10)\cdot {{a}}=-{{10*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Tính nhanh $(-4)\cdot {{a}}\cdot (-25)$.
+\shortans{{{100*a}}}
+\saithuong{{{-100*a}}}{Có hai thừa số âm nên tích là số dương.}
+\loigiai{$(-4)\cdot (-25)\cdot {{a}}=100\cdot {{a}}={{100*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Nối mỗi tích với kết quả.
+\pair{$(-5)\cdot 2$}{$-10$}
+\pair{$(-25)\cdot (-4)$}{$100$}
+\pair{$(-5)\cdot 20$}{$-100$}
+\loigiai{Nhớ các tích tròn chục, tròn trăm và dấu của chúng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Tính nhanh $(-5)\cdot {{a}}\cdot (-2)$. Chạm vào dòng sai.
+\dong{Nhóm $(-5)\cdot (-2)$}
+\dongsai{$(-5)\cdot (-2)=-10$}{Hai số cùng dấu thì tích là số dương.}
+\loigiai{$10\cdot {{a}}={{10*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Tính nhanh $(-5)\cdot (-{{a}})\cdot (-20)$.
+\shortans{{{-100*a}}}
+\saithuong{{{100*a}}}{Có ba thừa số âm nên tích là số âm.}
+\loigiai{$(-5)\cdot (-20)\cdot (-{{a}})=100\cdot (-{{a}})=-{{100*a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Xếp các bước tính nhanh $4\cdot {{a}}\cdot (-25)$.
+\buoc{$4\cdot (-25)\cdot {{a}}$}
+\buoc{$(-100)\cdot {{a}}$}
+\buoc{$-{{100*a}}$}
+\loigiai{Đổi chỗ, nhóm hai thừa số có tích tròn trăm rồi nhân.}
+\end{exsx}
+
+\mannho{Đặt thừa số chung}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(11, 89)
+$(-{{a}})\cdot {{b}}+(-{{a}})\cdot {{100-b}}=(-{{a}})\cdot ({{b}}\,+$ \dien{${{100-b}}$} $)$
+\thenhieu{${{a}}$}{$-{{a}}$}
+\loigiai{Thừa số chung là $-{{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(11, 89)
+Tính nhanh $(-{{a}})\cdot {{b}}+(-{{a}})\cdot {{100-b}}$.
+\shortans{{{-100*a}}}
+\saithuong{{{100*a}}}{Thừa số chung $-{{a}}$ là số âm.}
+\loigiai{$(-{{a}})\cdot ({{b}}+{{100-b}})=(-{{a}})\cdot 100=-{{100*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(12, 40)
+%@ b = ngaunhien(1, 9)
+Tính nhanh ${{a}}\cdot (-{{b}})+{{a}}\cdot {{b}}$.
+\shortans{0}
+\saithuong{{{2*a*b}}}{Hai tích là hai số đối nhau.}
+\loigiai{${{a}}\cdot (-{{b}}+{{b}})={{a}}\cdot 0=0$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(12, 40)
+%@ b = ngaunhien(2, 8)
+Tính ${{a}}\cdot (-{{b}})-{{a}}\cdot {{10-b}}$. Chạm vào dòng sai.
+\dong{Thừa số chung là ${{a}}$}
+\dongsai{Biểu thức bằng ${{a}}\cdot (-{{b}}+{{10-b}})$}{Trước ${{a}}\cdot {{10-b}}$ là dấu $-$.}
+\loigiai{${{a}}\cdot (-{{b}}-{{10-b}})={{a}}\cdot (-10)=-{{10*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Tính nhanh $(-{{a}})\cdot 101+{{a}}$.
+\shortans{{{-100*a}}}
+\saithuong{{{100*a}}}{Thừa số $-{{a}}$ là số âm.}
+\saithuong{{{-102*a}}}{Hai số hạng khác dấu nên phải lấy $101-1$.}
+\loigiai{$(-{{a}})\cdot 101-(-{{a}})\cdot 1=(-{{a}})\cdot (101-1)=-{{100*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 9)
+$(-{{a}})\cdot (10+{{b}})$ bằng biểu thức nào?
+\choice{\True $-{{10*a}}-{{a*b}}$}{$-{{10*a}}+{{a*b}}$ \sai{$(-{{a}})\cdot {{b}}$ là số âm.}}{$-{{10*a}}+{{b}}$ \sai{Phải nhân $-{{a}}$ với cả ${{b}}$.}}
+\loigiai{$(-{{a}})\cdot 10+(-{{a}})\cdot {{b}}=-{{10*a}}-{{a*b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(12, 40)
+%@ b = ngaunhien(1, 5)
+Tính nhanh ${{a}}\cdot {{b}}-{{a}}\cdot {{b+10}}$.
+\shortans{{{-10*a}}}
+\saithuong{{{10*a}}}{${{b}}-{{b+10}}$ là số âm.}
+\loigiai{${{a}}\cdot ({{b}}-{{b+10}})={{a}}\cdot (-10)=-{{10*a}}$.}
+\end{exfb}
+
+\mannho{Bài toán lãi, lỗ và điểm thưởng}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Mỗi ngày cửa hàng lỗ ${{a}}$ triệu đồng. Tích nào cho biết tiền lãi sau ${{b}}$ ngày?
+\choice{\True $(-{{a}})\cdot {{b}}$}{${{a}}\cdot {{b}}$ \sai{Lỗ thì dùng số âm.}}{$(-{{a}})+{{b}}$ \sai{Có ${{b}}$ ngày như nhau nên phải nhân.}}
+\loigiai{Tiền lãi mỗi ngày là $-{{a}}$ triệu đồng, có ${{b}}$ ngày.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 9)
+Mỗi câu sai bị trừ ${{a}}$ điểm. Nam sai ${{b}}$ câu. Số điểm của Nam thay đổi bao nhiêu? Viết bằng số nguyên âm.
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Bị trừ điểm thì dùng số âm.}
+\loigiai{$(-{{a}})\cdot {{b}}=-{{a*b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(2, 6)
+%@ dieukien: a != b
+Tàu lặn mỗi phút xuống ${{a}}$ m, xuất phát từ mặt nước. Sau ${{b}}$ phút, tàu ở độ cao \dien{$-{{a*b}}$ m}.
+\thenhieu{${{a*b}}$ m}{$-{{a+b}}$ m}
+\loigiai{$(-{{a}})\cdot {{b}}=-{{a*b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+Mỗi câu đúng được $5$ điểm, mỗi câu sai được $-2$ điểm. Lan đúng ${{a}}$ câu, sai ${{b}}$ câu. Lan được bao nhiêu điểm?
+\shortans{{{5*a-2*b}}}
+\saithuong{{{5*a+2*b}}}{Mỗi câu sai được $-2$ điểm.}
+\saithuong{{{5*a}}}{Còn phải tính các câu sai.}
+\loigiai{$5\cdot {{a}}+(-2)\cdot {{b}}={{5*a}}-{{2*b}}={{5*a-2*b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Mỗi giờ nhiệt độ giảm $2^\circ$C. Nối cho đúng.
+\pair{Thay đổi sau $3$ giờ}{$-6^\circ$C}
+\pair{Thay đổi sau $5$ giờ}{$-10^\circ$C}
+\pair{Thay đổi sau ${{a+5}}$ giờ}{$-{{2*a+10}}^\circ$C}
+\loigiai{Nhân $-2$ với số giờ.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+Bán ${{a}}$ áo, mỗi áo lỗ ${{b}}$ nghìn đồng. Chạm vào dòng sai.
+\dong{Mỗi áo lãi $-{{b}}$ nghìn đồng}
+\dong{Tổng tiền lãi bằng ${{a}}\cdot (-{{b}})$}
+\dongsai{Cửa hàng lãi ${{a*b}}$ nghìn đồng}{${{a}}\cdot (-{{b}})$ là số âm.}
+\loigiai{Tiền lãi là $-{{a*b}}$ nghìn đồng, tức là lỗ ${{a*b}}$ nghìn đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: a != k
+Mỗi ngày nợ thêm ${{a}}$ nghìn đồng. Sau mấy ngày thì số tiền có là $-{{a*k}}$ nghìn đồng, biết lúc đầu có $0$ đồng?
+\shortans{{{k}}}
+\saithuong{{{-k}}}{Số ngày là số dương.}
+\loigiai{$(-{{a}})\cdot {{k}}=-{{a*k}}$ nên cần ${{k}}$ ngày.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b16:1}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(3, 9)
+Tính $(-{{a}})\cdot (-{{b}})$.
+\shortans{{{a*b}}}
+\saithuong{{{-a*b}}}{Hai số cùng dấu thì tích là số dương.}
+\loigiai{${{a}}\cdot {{b}}={{a*b}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+\kn{k6-b16:2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Xếp mỗi biểu thức vào đúng nhóm.
+\nhom{Nhỏ hơn $0$}{$(-{{a}})^3$}{$(-{{a}})\cdot {{b}}$}
+\nhom{Lớn hơn $0$}{$(-{{b}})^2$}{$(-{{a}})\cdot (-{{b}})$}
+\loigiai{Đếm số thừa số âm trong mỗi tích.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b16:3}
+%@ a = ngaunhien(3, 9)
+Tính nhanh $(-25)\cdot {{a}}\cdot 4$.
+\shortans{{{-100*a}}}
+\saithuong{{{100*a}}}{Có một thừa số âm nên tích là số âm.}
+\loigiai{$(-25)\cdot 4\cdot {{a}}=(-100)\cdot {{a}}=-{{100*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b16:1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Phép tính nào có kết quả lớn nhất?
+\choice{\True $(-{{a}})\cdot (-{{b}})$}{$(-{{a}})\cdot {{b}}$ \sai{Kết quả này là số âm.}}{$(-{{a}})+(-{{b}})$ \sai{Kết quả này là số âm.}}
+\loigiai{$(-{{a}})\cdot (-{{b}})={{a*b}}$ là số dương, hai kết quả kia là số âm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b16:3}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(6, 9)
+Mỗi vòng chơi An mất ${{a}}$ điểm. Sau ${{b}}$ vòng, An có bao nhiêu điểm, biết lúc đầu An có $0$ điểm?
+\shortans{{{-a*b}}}
+\saithuong{{{a*b}}}{Mất điểm thì dùng số âm.}
+\loigiai{$(-{{a}})\cdot {{b}}=-{{a*b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b16:2}
+%@ a = ngaunhien(3, 9)
+Chạm vào dòng sai.
+\dong{$(-1)^2=1$}
+\dong{$(-1)^3=-1$}
+\dongsai{$(-{{a}})^2=-{{2*a}}$}{$(-{{a}})^2$ là tích $(-{{a}})\cdot (-{{a}})$.}
+\loigiai{$(-{{a}})^2={{a*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b16:3}
+%@ a = ngaunhien(2, 9)
+Tính nhanh $(-{{a}})\cdot 99-{{a}}$.
+\shortans{{{-100*a}}}
+\saithuong{{{-98*a}}}{Cả hai số hạng đều là số âm.}
+\saithuong{{{100*a}}}{Thừa số chung $-{{a}}$ là số âm.}
+\loigiai{$(-{{a}})\cdot 99+(-{{a}})\cdot 1=(-{{a}})\cdot 100=-{{100*a}}$.}
+\end{exfb}
+
+\end{tram}

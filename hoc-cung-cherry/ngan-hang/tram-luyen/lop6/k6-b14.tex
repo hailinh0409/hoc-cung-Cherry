@@ -1,0 +1,981 @@
+% =====================================================================
+% Toán 6 · Chương III. Số nguyên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b14 · phan: dai-so
+% =====================================================================
+\chude{Phép cộng và phép trừ số nguyên}
+
+\begin{tram}{Cộng hai số nguyên cùng dấu}
+\muctieu{Cộng hai phần số tự nhiên rồi giữ dấu chung.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b14:1}
+
+\mannho{Dấu của tổng}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+Tổng $(-{{a}})+(-{{b}})$ là một số nguyên \dien{âm}.
+\thenhieu{dương}
+\loigiai{Tổng của hai số nguyên âm là số nguyên âm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính $(-{{a}})+(-{{b}})$ theo cách nào?
+\choice{\True $-({{a}}+{{b}})$}{${{a}}+{{b}}$ \sai{Tổng hai số âm phải là số âm.}}{$-({{a}}-{{b}})$ \sai{Hai số cùng dấu thì cộng hai phần số tự nhiên.}}
+\loigiai{Cộng hai phần số tự nhiên rồi đặt dấu $-$ trước kết quả.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Không tính, xếp mỗi tổng vào đúng nhóm.
+\nhom{Kết quả là số âm}{$(-{{a}})+(-{{b}})$}{$(-1)+(-{{a}})$}
+\nhom{Kết quả là số dương}{${{a}}+{{b}}$}{$1+{{a}}$}
+\loigiai{Hai số cùng dấu thì tổng mang dấu chung đó.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Từ điểm $-{{a}}$ trên trục số nằm ngang, cộng thêm $-{{b}}$ tức là đi sang \dien{trái} ${{b}}$ đơn vị.
+\thenhieu{phải}
+\loigiai{Cộng với số âm thì đi sang trái.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Từ điểm $A$ đi sang trái $3$ đơn vị. Điểm đến biểu diễn số nào?
+\begin{tikzpicture}[x=0.76cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-7.6,0) -- (2.8,0);
+\foreach \i in {-7,-6,-5,-4,-3,-2,-1,0,1,2} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-2,0) circle (2.2pt); \node[above] at (-2,0.08) {$A$};
+\end{tikzpicture}
+\shortans{-5}
+\saithuong{1}{Đây là kết quả khi đi sang phải.}
+\saithuong{5}{Điểm đến ở bên trái số $0$.}
+\loigiai{$(-2)+(-3)=-5$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính $(-{{a}})+(-{{b}})$. Chạm vào dòng sai.
+\dong{Hai số cùng là số âm}
+\dong{${{a}}+{{b}}={{a+b}}$}
+\dongsai{Kết quả là ${{a+b}}$}{Phải đặt dấu $-$ trước kết quả.}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 9)
+So sánh $(-{{a}})+(-{{b}})$ với $-{{a}}$.
+\choice{\True Tổng nhỏ hơn $-{{a}}$}{Tổng lớn hơn $-{{a}}$ \sai{Cộng với số âm thì đi sang trái trên trục số.}}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$ và $-{{a+b}}<-{{a}}$.}
+\end{ex}
+
+\mannho{Cộng hai số nguyên âm}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tính $(-{{a}})+(-{{b}})$.
+\shortans{{{-a-b}}}
+\saithuong{{{a+b}}}{Tổng hai số âm phải là số âm.}
+\loigiai{${{a}}+{{b}}={{a+b}}$ nên kết quả là $-{{a+b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 6)
+Nối mỗi tổng với kết quả.
+\pair{$(-{{a}})+(-{{b}})$}{$-{{a+b}}$}
+\pair{$(-{{a}})+(-{{b+10}})$}{$-{{a+b+10}}$}
+\pair{${{a}}+{{b}}$}{${{a+b}}$}
+\loigiai{Cộng hai phần số tự nhiên, giữ dấu chung.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+Tính $(-{{a}})+(-{{b}})$.
+\shortans{{{-a-b}}}
+\saithuong{{{-a+b}}}{Hai số cùng dấu thì cộng hai phần số tự nhiên, không trừ.}
+\loigiai{$-({{a}}+{{b}})=-{{a+b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(1, 8)
+%@ dieukien: a > b
+Tính $(-{{10*a}})+(-{{10*b}})$.
+\choice{\True $-{{10*a+10*b}}$}{${{10*a+10*b}}$ \sai{Tổng hai số âm phải là số âm.}}{$-{{10*a-10*b}}$ \sai{Em đã trừ hai phần số tự nhiên.}}
+\loigiai{$-({{10*a}}+{{10*b}})=-{{10*a+10*b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(1, 4)
+Chạm vào dòng sai.
+\dong{$(-1)+(-{{b}})=-{{b+1}}$}
+\dongsai{$(-{{a}})+(-{{b}})=-{{a-b}}$}{Hai số cùng dấu thì phải cộng ${{a}}$ với ${{b}}$.}
+\dong{${{a}}+{{b}}={{a+b}}$}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(1, 5)
+%@ c = ngaunhien(1, 5)
+Tính $(-{{a}})+(-{{b}})+(-{{c}})$.
+\shortans{{{-a-b-c}}}
+\saithuong{{{a+b+c}}}{Tổng các số âm phải là số âm.}
+\saithuong{{{-a-b}}}{Em còn thiếu một số hạng.}
+\loigiai{$-({{a}}+{{b}}+{{c}})=-{{a+b+c}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(5, 20)
+%@ b = ngaunhien(2, 4)
+$(-{{a}})+(-{{b}})=$ \dien{$-{{a+b}}$}
+\thenhieu{${{a+b}}$}{$-{{a-b}}$}
+\loigiai{Hai số cùng âm, cộng hai phần số tự nhiên rồi đặt dấu $-$.}
+\end{exdien}
+
+\mannho{Tìm số hạng còn thiếu}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tìm $x$ biết $(-{{a}})+x=-{{a+b}}$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Tổng nhỏ hơn $-{{a}}$ nên $x$ là số âm.}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(2, 9)
+\dien{$(-{{b}})$} $+\,(-{{a}})=-{{a+b}}$
+\thenhieu{$(-{{a+b}})$}{$(-{{b+1}})$}
+\loigiai{${{b}}+{{a}}={{a+b}}$ và hai số cùng âm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hai số nguyên bằng nhau có tổng là $-{{2*a}}$. Tìm mỗi số.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Tổng là số âm nên mỗi số là số âm.}
+\loigiai{$(-{{a}})+(-{{a}})=-{{2*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tổng nào bằng $-{{a+b}}$?
+\choice{\True $(-{{a}})+(-{{b}})$}{${{a}}+{{b}}$ \sai{Tổng hai số dương là số dương.}}{$(-{{a}})+(-{{b+1}})$ \sai{Tổng này bằng $-{{a+b+1}}$.}}
+\loigiai{$-({{a}}+{{b}})=-{{a+b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+An nợ ${{a}}$ nghìn đồng, nợ thêm ${{b}}$ nghìn đồng. Số tiền An có là bao nhiêu nghìn đồng? Viết bằng số nguyên âm.
+\shortans{{{-a-b}}}
+\saithuong{{{a+b}}}{Nợ thì dùng số âm.}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Nối để được tổng bằng $-10$.
+\pair{$(-{{a}})+?$}{$-{{10-a}}$}
+\pair{$(-9)+?$}{$-1$}
+\pair{$(-10)+?$}{$0$}
+\loigiai{Hai phần số tự nhiên có tổng bằng $10$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(11, 25)
+Tính giá trị của $x+(-{{b}})$ khi $x=-{{a}}$.
+\shortans{{{-a-b}}}
+\saithuong{{{a-b}}}{Em đã thay $x$ bằng ${{a}}$.}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Cộng hai số nguyên khác dấu}
+\muctieu{Lấy hiệu hai phần số tự nhiên, đặt dấu của số có phần số tự nhiên lớn hơn.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b14:2}
+
+\mannho{Dấu của tổng}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(6, 12)
+%@ b = ngaunhien(1, 5)
+Không tính, xếp mỗi tổng vào đúng nhóm.
+\nhom{Kết quả là số âm}{$(-{{a}})+{{b}}$}{${{b}}+(-{{a+1}})$}
+\nhom{Kết quả là số dương}{${{a}}+(-{{b}})$}{$(-{{b}})+{{a+3}}$}
+\loigiai{Tổng mang dấu của số có phần số tự nhiên lớn hơn.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a != b
+Tổng $(-{{a}})+{{b}}$ mang dấu gì?
+\choice{\Neu{a > b} Dấu âm \sai{So sánh hai phần số tự nhiên ${{a}}$ và ${{b}}$.}}{\Neu{a < b} Dấu dương \sai{So sánh hai phần số tự nhiên ${{a}}$ và ${{b}}$.}}
+\loigiai{Phần số tự nhiên lớn hơn là ${{max(a, b)}}$ nên tổng mang dấu của số có phần số tự nhiên này.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(1, 9)
+${{a}}>{{b}}$ nên $(-{{a}})+{{b}}$ mang dấu \dien{âm}, còn ${{a}}+(-{{b}})$ mang dấu \dien{dương}.
+\thenhieu{bằng $0$}
+\loigiai{Lấy dấu của số có phần số tự nhiên lớn hơn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(1, 9)
+Tính $(-{{a}})+{{b}}$ theo cách nào?
+\choice{\True $-({{a}}-{{b}})$}{${{a}}-{{b}}$ \sai{Phần số tự nhiên lớn hơn thuộc về số âm.}}{$-({{a}}+{{b}})$ \sai{Hai số khác dấu thì lấy hiệu hai phần số tự nhiên.}}
+\loigiai{Lấy số lớn trừ số bé rồi đặt dấu $-$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Từ điểm $A$ đi sang phải $6$ đơn vị. Điểm đến biểu diễn số nào?
+\begin{tikzpicture}[x=0.69cm,y=1cm]
+\draw[-{Stealth[length=2.5mm]},thick] (-5.6,0) -- (5.8,0);
+\foreach \i in {-5,-4,-3,-2,-1,0,1,2,3,4,5} \draw[thick] (\i,0.1) -- (\i,-0.1);
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (1,-0.1) {$1$};
+\fill (-4,0) circle (2.2pt); \node[above] at (-4,0.08) {$A$};
+\end{tikzpicture}
+\shortans{2}
+\saithuong{-10}{Đây là kết quả khi đi sang trái.}
+\saithuong{-2}{Đi qua số $0$ thì đến số dương.}
+\loigiai{$(-4)+6=2$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(1, 9)
+Tính ${{b}}+(-{{a}})$. Chạm vào dòng sai.
+\dong{Hai số khác dấu}
+\dong{${{a}}-{{b}}={{a-b}}$}
+\dongsai{Kết quả mang dấu dương}{Phần số tự nhiên lớn hơn là ${{a}}$, thuộc về số âm.}
+\loigiai{${{b}}+(-{{a}})=-{{a-b}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(1, 5)
+%@ a = ngaunhien(6, 12)
+Kéo dấu thích hợp vào chỗ trống. $(-{{a}})+{{b}}$ \dien{$<$} $0$
+\thenhieu{$>$}{$=$}
+\loigiai{$(-{{a}})+{{b}}=-{{a-b}}$ là số âm.}
+\end{exdien}
+
+\mannho{Cộng hai số nguyên khác dấu}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(2, 9)
+%@ dieukien: a != 2*b
+Tính $(-{{a}})+{{b}}$.
+\shortans{{{b-a}}}
+\saithuong{{{a-b}}}{Phần số tự nhiên lớn hơn thuộc về số âm.}
+\saithuong{{{-a-b}}}{Hai số khác dấu thì lấy hiệu, không cộng.}
+\loigiai{$-({{a}}-{{b}})=-{{a-b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(2, 9)
+Tính ${{a}}+(-{{b}})$.
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Hai số khác dấu thì lấy hiệu, không cộng.}
+\saithuong{{{b-a}}}{Phần số tự nhiên lớn hơn thuộc về số dương.}
+\loigiai{${{a}}-{{b}}={{a-b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(1, 4)
+Nối mỗi tổng với kết quả.
+\pair{$(-{{a}})+{{b}}$}{$-{{a-b}}$}
+\pair{${{a}}+(-{{b}})$}{${{a-b}}$}
+\pair{$(-{{a}})+(-{{b}})$}{$-{{a+b}}$}
+\loigiai{Khác dấu thì lấy hiệu, cùng dấu thì lấy tổng hai phần số tự nhiên.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: 10*a > b + 10
+Tính $(-{{10*a}})+{{b}}$.
+\shortans{{{b-10*a}}}
+\saithuong{{{-10*a-b}}}{Hai số khác dấu thì lấy hiệu, không cộng.}
+\loigiai{$-({{10*a}}-{{b}})=-{{10*a-b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(2, 9)
+Tính ${{b}}+(-{{a}})$.
+\choice{\True $-{{a-b}}$}{${{a-b}}$ \sai{Phần số tự nhiên lớn hơn thuộc về số âm.}}{$-{{a+b}}$ \sai{Hai số khác dấu thì lấy hiệu.}}
+\loigiai{$-({{a}}-{{b}})=-{{a-b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(2, 5)
+%@ a = ngaunhien(7, 12)
+Chạm vào dòng sai.
+\dong{$(-{{b}})+{{a}}={{a-b}}$}
+\dongsai{$(-{{a}})+{{b}}=-{{a+b}}$}{Hai số khác dấu thì lấy ${{a}}-{{b}}$.}
+\dong{${{b}}+{{a}}={{a+b}}$}
+\loigiai{$(-{{a}})+{{b}}=-{{a-b}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+%@ a = b + ngaunhien(2, 9)
+$(-{{b}})+{{a}}=$ \dien{${{a-b}}$}
+\thenhieu{$-{{a-b}}$}{$-{{a+b}}$}{${{a+b}}$}
+\loigiai{Phần số tự nhiên lớn hơn thuộc về số dương nên kết quả là ${{a}}-{{b}}={{a-b}}$.}
+\end{exdien}
+
+\mannho{Tổng của hai số đối nhau}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(11, 60)
+Tính $(-{{a}})+{{a}}$.
+\shortans{0}
+\saithuong{{{2*a}}}{Hai số khác dấu thì lấy hiệu.}
+\saithuong{{{-2*a}}}{Hai số khác dấu thì lấy hiệu.}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 40)
+Tìm $x$ biết $x+(-{{a}})=0$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{$x$ phải là số đối của $-{{a}}$.}
+\saithuong{0}{Khi đó tổng bằng $-{{a}}$.}
+\loigiai{Tổng bằng $0$ nên $x$ là số đối của $-{{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 20)
+%@ b = ngaunhien(2, 20)
+%@ dieukien: a != b
+$(-{{a}})+{{b}}+{{a}}=$ \dien{${{b}}$}
+\thenhieu{$-{{b}}$}{$0$}
+\loigiai{$(-{{a}})+{{a}}=0$ nên còn lại ${{b}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tổng nào bằng $0$?
+\choice{\True ${{a}}+(-{{a}})$}{$(-{{a}})+(-{{a}})$ \sai{Hai số này cùng dấu.}}{${{a}}+(-{{b}})$ \sai{Hai số này không đối nhau.}}
+\loigiai{${{a}}$ và $-{{a}}$ là hai số đối nhau.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tính $(-{{a}})+(-{{b}})+{{a}}$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Giữ nguyên dấu của số còn lại.}
+\saithuong{{{-2*a-b}}}{$(-{{a}})+{{a}}=0$.}
+\loigiai{$(-{{a}})+{{a}}=0$ nên còn lại $-{{b}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 15)
+Xếp mỗi tổng vào đúng nhóm.
+\nhom{Bằng $0$}{$(-{{a}})+{{a}}$}{${{b}}+(-{{b}})$}
+\nhom{Khác $0$}{$(-{{a}})+(-{{a}})$ \sai{Hai số này cùng dấu.}}{$(-{{a}})+{{b}}$ \sai{Hai số này không đối nhau.}}
+\loigiai{Chỉ hai số đối nhau mới có tổng bằng $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tìm $x$ biết $x+{{a}}=-{{b}}$.
+\shortans{{{-a-b}}}
+\saithuong{{{a-b}}}{Thử lại, ${{a-b}}+{{a}}$ không bằng $-{{b}}$.}
+\loigiai{$(-{{a+b}})+{{a}}=-{{b}}$ nên $x=-{{a+b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Trừ số nguyên bằng cộng số đối}
+\muctieu{Đổi phép trừ thành phép cộng với số đối, $a-b=a+(-b)$, rồi tính.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b14:3}
+
+\mannho{Đổi phép trừ thành phép cộng}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+${{a}}-{{b}}={{a}}\,+$ \dien{$(-{{b}})$}
+\thenhieu{${{b}}$}{$(-{{a}})$}
+\loigiai{Trừ ${{b}}$ tức là cộng với số đối của ${{b}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Nối mỗi phép trừ với phép cộng tương ứng.
+\pair{${{a}}-{{b}}$}{${{a}}+(-{{b}})$}
+\pair{${{a}}-(-{{b}})$}{${{a}}+{{b}}$}
+\pair{$-{{a}}-{{b}}$}{$(-{{a}})+(-{{b}})$}
+\loigiai{Giữ nguyên số bị trừ, cộng với số đối của số trừ.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+$(-{{a}})-{{b}}$ bằng tổng nào?
+\choice{\True $(-{{a}})+(-{{b}})$}{$(-{{a}})+{{b}}$ \sai{Phải cộng với số đối của ${{b}}$.}}{${{a}}+(-{{b}})$ \sai{Giữ nguyên số bị trừ $-{{a}}$.}}
+\loigiai{Trừ ${{b}}$ tức là cộng với $-{{b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{${{a}}-{{a+b}}={{a}}+(-{{a+b}})$}
+\dong{$0-{{b}}=0+(-{{b}})$}
+\dongsai{${{a}}-(-{{b}})={{a}}+(-{{b}})$}{Số đối của $-{{b}}$ là ${{b}}$.}
+\loigiai{${{a}}-(-{{b}})={{a}}+{{b}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+${{a}}-(-{{b}})={{a}}\,+$ \dien{${{b}}$}
+\thenhieu{$(-{{b}})$}{$0$}
+\loigiai{Số đối của $-{{b}}$ là ${{b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 20)
+${{a}}-{{b}}={{a}}+x$. Tìm số nguyên $x$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Phải cộng với số đối của ${{b}}$.}
+\loigiai{$x$ là số đối của ${{b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+$(-{{a}})-(-{{b}})$ bằng tổng nào?
+\choice{\True $(-{{a}})+{{b}}$}{$(-{{a}})+(-{{b}})$ \sai{Số đối của $-{{b}}$ là ${{b}}$.}}
+\loigiai{Trừ $-{{b}}$ tức là cộng với ${{b}}$.}
+\end{ex}
+
+\mannho{Trừ hai số nguyên}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = a + ngaunhien(2, 9)
+Tính ${{a}}-{{b}}$.
+\shortans{{{a-b}}}
+\saithuong{{{b-a}}}{${{a}}<{{b}}$ nên kết quả là số âm.}
+\loigiai{${{a}}+(-{{b}})=-({{b}}-{{a}})={{a-b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tính $-{{a}}-{{b}}$.
+\shortans{{{-a-b}}}
+\saithuong{{{a+b}}}{Tổng hai số âm phải là số âm.}
+\saithuong{{{b-a}}}{Trừ ${{b}}$ tức là cộng với $-{{b}}$.}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+$0-{{a}}=$ \dien{$-{{a}}$}
+\thenhieu{${{a}}$}{$0$}
+\loigiai{$0-{{a}}=0+(-{{a}})=-{{a}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = a + ngaunhien(2, 9)
+Tính $(-{{a}})-{{b}}$.
+\choice{\True $-{{a+b}}$}{$-{{b-a}}$ \sai{Trừ ${{b}}$ tức là cộng với $-{{b}}$.}}{${{b-a}}$ \sai{Trừ ${{b}}$ tức là cộng với $-{{b}}$.}}
+\loigiai{$(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(6, 9)
+Không tính, xếp mỗi hiệu vào đúng nhóm.
+\nhom{Kết quả là số âm}{${{a}}-{{b}}$}{$-{{a}}-{{b}}$}
+\nhom{Kết quả là số dương}{${{b}}-{{a}}$}{${{a+10}}-{{b}}$}
+\loigiai{Số bị trừ nhỏ hơn số trừ thì hiệu là số âm.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 4)
+Tính ${{10*a}}-{{10*(a+b)}}$.
+\shortans{{{-10*b}}}
+\saithuong{{{10*b}}}{Số bị trừ nhỏ hơn số trừ.}
+\loigiai{${{10*a}}+(-{{10*(a+b)}})=-{{10*b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = a + ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{${{b}}-{{a}}={{b-a}}$}
+\dong{${{a}}-{{b}}=-{{b-a}}$}
+\dongsai{$-{{a}}-{{b}}=-{{b-a}}$}{$(-{{a}})+(-{{b}})$ là tổng hai số cùng dấu.}
+\loigiai{$-{{a}}-{{b}}=-{{a+b}}$.}
+\end{exloi}
+
+\mannho{Trừ một số nguyên âm}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính ${{a}}-(-{{b}})$.
+\shortans{{{a+b}}}
+\saithuong{{{a-b}}}{Trừ $-{{b}}$ tức là cộng với ${{b}}$.}
+\loigiai{${{a}}+{{b}}={{a+b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 12)
+%@ b = ngaunhien(2, 12)
+%@ dieukien: a != b
+Tính $(-{{a}})-(-{{b}})$.
+\shortans{{{b-a}}}
+\saithuong{{{-a-b}}}{Trừ $-{{b}}$ tức là cộng với ${{b}}$.}
+\saithuong{{{a-b}}}{Xem lại dấu của kết quả.}
+\loigiai{$(-{{a}})+{{b}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+Nối mỗi hiệu với kết quả.
+\pair{${{a}}-(-{{b}})$}{${{a+b}}$}
+\pair{$(-{{a}})-(-{{b}})$}{$-{{a-b}}$}
+\pair{$(-{{a}})-{{b}}$}{$-{{a+b}}$}
+\loigiai{Đổi phép trừ thành phép cộng với số đối rồi tính.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+Tính $(-{{a}})-(-{{b}})$. Chạm vào dòng sai.
+\dong{$(-{{a}})-(-{{b}})=(-{{a}})+{{b}}$}
+\dong{Hai số $-{{a}}$ và ${{b}}$ khác dấu}
+\dongsai{Kết quả là $-{{a+b}}$}{Hai số khác dấu thì lấy ${{a}}-{{b}}$.}
+\loigiai{$(-{{a}})+{{b}}=-{{a-b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Phép tính nào có kết quả lớn nhất?
+\choice{\True ${{a}}-(-{{b}})$}{${{a}}-{{b}}$ \sai{Kết quả này chỉ bằng ${{a-b}}$.}}{$-{{a}}-{{b}}$ \sai{Kết quả này là số âm.}}
+\loigiai{${{a}}-(-{{b}})={{a}}+{{b}}={{a+b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 20)
+Tính $0-(-{{a}})$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Trừ $-{{a}}$ tức là cộng với ${{a}}$.}
+\loigiai{$0+{{a}}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(10, 15)
+Hiệu của $-{{a}}$ và $-{{b}}$ bằng \dien{${{b-a}}$}
+\thenhieu{$-{{a+b}}$}{$-{{b-a}}$}
+\loigiai{$(-{{a}})-(-{{b}})=(-{{a}})+{{b}}={{b-a}}$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán nhiệt độ, độ cao}
+\muctieu{Lập phép cộng, trừ số nguyên cho bài toán nhiệt độ, độ cao, lãi lỗ.}
+\yccd{Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính về số nguyên (ví dụ: tính lỗ lãi khi buôn bán,...).}
+\kinang{k6-b14:4}
+
+\mannho{Chọn phép tính}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Nhiệt độ đang là $-{{a}}^\circ$C rồi giảm ${{b}}^\circ$C. Phép tính nào cho nhiệt độ mới?
+\choice{\True $(-{{a}})-{{b}}$}{$(-{{a}})+{{b}}$ \sai{Giảm thì phải trừ.}}{${{a}}-{{b}}$ \sai{Nhiệt độ ban đầu là số âm.}}
+\loigiai{Giảm ${{b}}^\circ$C thì trừ đi ${{b}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Nối mỗi tình huống với phép tính cần làm.
+\pair{Nhiệt độ tăng ${{a}}^\circ$C}{cộng với ${{a}}$}
+\pair{Tàu lặn xuống thêm ${{a}}$ m}{cộng với $-{{a}}$}
+\pair{Nhiệt độ không đổi}{cộng với $0$}
+\loigiai{Tăng, đi lên thì cộng số dương; giảm, đi xuống thì cộng số âm.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Xếp mỗi tình huống vào đúng nhóm.
+\nhom{Cộng với $-{{a}}$}{Giảm ${{a}}^\circ$C}{Lỗ thêm ${{a}}$ triệu đồng}
+\nhom{Cộng với ${{a}}$}{Đi lên ${{a}}$ tầng}{Lãi thêm ${{a}}$ triệu đồng}
+\loigiai{Giảm, lỗ tương ứng với số âm; đi lên, lãi tương ứng với số dương.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Ban ngày ${{a}}^\circ$C, ban đêm $-{{b}}^\circ$C. Ban ngày cao hơn ban đêm bao nhiêu độ C?
+\choice{\True ${{a}}-(-{{b}})$}{${{a}}-{{b}}$ \sai{Nhiệt độ ban đêm là số âm.}}{$(-{{b}})-{{a}}$ \sai{Lấy nhiệt độ cao trừ nhiệt độ thấp.}}
+\loigiai{Lấy nhiệt độ cao trừ nhiệt độ thấp.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(10, 40)
+%@ b = ngaunhien(2, 9)
+Tàu ngầm đang ở độ cao $-{{a}}$ m rồi nổi lên ${{b}}$ m. Độ cao mới là $(-{{a}})\,+$ \dien{${{b}}$} (m).
+\thenhieu{$(-{{b}})$}{$(-{{a}})$}
+\loigiai{Nổi lên thì cộng với số dương.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(10, 40)
+%@ b = ngaunhien(2, 9)
+Người thợ lặn ở độ sâu ${{a}}$ m rồi lặn thêm ${{b}}$ m. Chạm vào dòng sai.
+\dong{Độ cao ban đầu là $-{{a}}$ m}
+\dongsai{Độ cao mới là $(-{{a}})+{{b}}$ (m)}{Lặn thêm thì phải cộng với $-{{b}}$.}
+\loigiai{Độ cao mới là $(-{{a}})+(-{{b}})=-{{a+b}}$ (m).}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = a + ngaunhien(1, 9)
+Đang có ${{a}}$ nghìn đồng, mua món đồ ${{b}}$ nghìn đồng và ghi nợ phần thiếu. Số tiền có là bao nhiêu nghìn đồng? Viết bằng số nguyên âm.
+\shortans{{{a-b}}}
+\saithuong{{{b-a}}}{Ghi nợ thì dùng số âm.}
+\loigiai{${{a}}-{{b}}=-{{b-a}}$.}
+\end{exfb}
+
+\mannho{Nhiệt độ và độ cao}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Nhiệt độ đang là $-{{a}}^\circ$C, giảm thêm ${{b}}^\circ$C. Nhiệt độ mới là bao nhiêu độ C?
+\shortans{{{-a-b}}}
+\saithuong{{{b-a}}}{Giảm thì phải trừ.}
+\loigiai{$(-{{a}})-{{b}}=-{{a+b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = a + ngaunhien(1, 9)
+Nhiệt độ đang là $-{{a}}^\circ$C, tăng ${{b}}^\circ$C. Nhiệt độ mới là bao nhiêu độ C?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Nhiệt độ ban đầu là số âm.}
+\saithuong{{{a-b}}}{Xem lại dấu của kết quả.}
+\loigiai{$(-{{a}})+{{b}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Ban ngày ${{a}}^\circ$C, ban đêm $-{{b}}^\circ$C. Hai nhiệt độ chênh nhau \dien{${{a+b}}^\circ$C}.
+\thenhieu{${{abs(a-b)}}^\circ$C}{$-{{a+b}}^\circ$C}
+\loigiai{${{a}}-(-{{b}})={{a}}+{{b}}={{a+b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+%@ b = ngaunhien(1, 2)
+Tàu ngầm ở độ cao $-{{10*a}}$ m, nổi lên ${{10*b}}$ m. Độ cao mới là bao nhiêu mét?
+\shortans{{{10*b-10*a}}}
+\saithuong{{{-10*a-10*b}}}{Nổi lên thì cộng với số dương.}
+\loigiai{$(-{{10*a}})+{{10*b}}=-{{10*a-10*b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(1, 3)
+%@ b = a + ngaunhien(2, 6)
+Thang máy ở tầng hầm $-{{a}}$, đi lên ${{b}}$ tầng, coi tầng trệt là $0$. Thang máy đến tầng nào?
+\choice{\True Tầng ${{b-a}}$}{Tầng ${{a+b}}$ \sai{Thang máy xuất phát từ tầng hầm.}}{Tầng $-{{a+b}}$ \sai{Thang máy đi lên.}}
+\loigiai{$(-{{a}})+{{b}}={{b-a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+Tháng này lỗ ${{a}}$ triệu đồng, tháng sau lãi ${{b}}$ triệu đồng. Sau hai tháng, tiền lãi là bao nhiêu triệu đồng? Viết bằng số nguyên âm nếu lỗ.
+\shortans{{{b-a}}}
+\saithuong{{{-a-b}}}{Tháng sau có lãi nên cộng với số dương.}
+\saithuong{{{a-b}}}{Tính chung vẫn lỗ nên kết quả là số âm.}
+\loigiai{$(-{{a}})+{{b}}=-{{a-b}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(6, 9)
+Hà Giang $-{{a}}^\circ$C, Vinh ${{b}}^\circ$C. Tính độ chênh lệch nhiệt độ. Chạm vào dòng sai.
+\dong{Lấy ${{b}}-(-{{a}})$}
+\dongsai{${{b}}-(-{{a}})={{b-a}}$}{Trừ $-{{a}}$ tức là cộng với ${{a}}$.}
+\loigiai{${{b}}-(-{{a}})={{b}}+{{a}}={{a+b}}$.}
+\end{exloi}
+
+\mannho{Hai lần thay đổi}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(7, 10)
+%@ c = ngaunhien(1, 5)
+%@ dieukien: c != 2*a
+Buổi sáng $-{{a}}^\circ$C, trưa tăng ${{b}}^\circ$C, tối giảm ${{c}}^\circ$C. Nhiệt độ buổi tối là bao nhiêu độ C?
+\shortans{{{b-a-c}}}
+\saithuong{{{b-a}}}{Đây là nhiệt độ buổi trưa.}
+\saithuong{{{a+b-c}}}{Nhiệt độ buổi sáng là số âm.}
+\loigiai{$(-{{a}})+{{b}}-{{c}}={{b-a}}-{{c}}={{b-a-c}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(20, 40)
+%@ b = ngaunhien(5, 9)
+%@ c = ngaunhien(1, 4)
+Cá heo ở độ cao $-{{a}}$ m, bơi lên ${{b}}$ m rồi lặn xuống ${{c}}$ m. Độ cao mới là bao nhiêu mét?
+\shortans{{{b-a-c}}}
+\saithuong{{{b-a}}}{Em còn thiếu lần lặn xuống.}
+\loigiai{$(-{{a}})+{{b}}-{{c}}={{b-a}}-{{c}}={{b-a-c}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(7, 10)
+Nhiệt độ $-{{a}}^\circ$C tăng ${{b}}^\circ$C rồi giảm $1^\circ$C. Xếp các bước tính.
+\buoc{$(-{{a}})+{{b}}={{b-a}}$}
+\buoc{${{b-a}}-1={{b-a-1}}$}
+\buoc{Nhiệt độ cuối là ${{b-a-1}}^\circ$C}
+\loigiai{Tính lần lượt từng thay đổi.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 9)
+%@ dieukien: a != b
+Nhiệt độ giảm ${{a}}^\circ$C thì còn $-{{b}}^\circ$C. Nhiệt độ ban đầu là bao nhiêu độ C?
+\shortans{{{a-b}}}
+\saithuong{{{-a-b}}}{Tìm nhiệt độ ban đầu thì phải cộng lại.}
+\loigiai{Nhiệt độ ban đầu là $(-{{b}})+{{a}}={{a-b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b14:1}
+%@ a = ngaunhien(11, 30)
+%@ b = ngaunhien(11, 30)
+Tính $(-{{a}})+(-{{b}})$.
+\shortans{{{-a-b}}}
+\saithuong{{{a+b}}}{Tổng hai số âm phải là số âm.}
+\loigiai{$-({{a}}+{{b}})=-{{a+b}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b14:2}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(1, 5)
+Nối mỗi phép tính với kết quả.
+\pair{$(-{{a}})+{{b}}$}{$-{{a-b}}$}
+\pair{${{a}}-(-{{b}})$}{${{a+b}}$}
+\pair{${{a}}+(-{{a}})$}{$0$}
+\loigiai{Khác dấu thì lấy hiệu; trừ số âm tức là cộng với số đối; hai số đối nhau có tổng bằng $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b14:4}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(11, 25)
+Đỉnh núi có nhiệt độ $-{{a}}^\circ$C, chân núi ${{b}}^\circ$C. Chân núi nóng hơn đỉnh núi bao nhiêu độ C?
+\shortans{{{a+b}}}
+\saithuong{{{b-a}}}{Nhiệt độ đỉnh núi là số âm.}
+\loigiai{${{b}}-(-{{a}})={{b}}+{{a}}={{a+b}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b14:3}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Phép tính nào có kết quả bằng $-{{a+b}}$?
+\choice{\True $-{{a}}-{{b}}$}{$-{{a}}-(-{{b}})$ \sai{Trừ $-{{b}}$ tức là cộng với ${{b}}$.}}{${{a}}-(-{{b}})$ \sai{Kết quả này là số dương.}}
+\loigiai{$-{{a}}-{{b}}=(-{{a}})+(-{{b}})=-{{a+b}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b14:2}
+%@ a = ngaunhien(12, 20)
+%@ b = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{$(-{{a}})+{{a}}=0$}
+\dong{$(-{{a}})+{{b}}=-{{a-b}}$}
+\dongsai{${{b}}+(-{{a}})={{a-b}}$}{Phần số tự nhiên lớn hơn thuộc về số âm.}
+\loigiai{${{b}}+(-{{a}})=-{{a-b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b14:3}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+%@ dieukien: a != b
+Tìm $x$ biết $x-(-{{a}})={{b}}$.
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{$x-(-{{a}})$ chính là $x+{{a}}$.}
+\loigiai{$x+{{a}}={{b}}$ nên $x={{b}}-{{a}}={{b-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b14:4}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(7, 12)
+Trò chơi có ba lượt. An được $-{{a}}$ điểm, ${{b}}$ điểm rồi $-{{b}}$ điểm. Tính tổng số điểm của An.
+\shortans{{{-a}}}
+\saithuong{{{-a+2*b}}}{Lượt thứ ba An bị trừ điểm.}
+\saithuong{{{a}}}{Giữ nguyên dấu của số còn lại.}
+\loigiai{${{b}}+(-{{b}})=0$ nên tổng là $-{{a}}$.}
+\end{exfb}
+
+\end{tram}
