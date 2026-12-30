@@ -1629,13 +1629,15 @@ function toggleSave(q,btn){const ex=Object.entries(P.saved||{}).find(([,s])=>s.k
   if(ex)delete P.saved[ex[0]];else{if(Object.keys(P.saved).length>=60)return toast('Đã lưu tối đa 60 câu. Em bỏ bớt câu cũ nhé.');
     const {raw,...q2}=q;P.saved[(q.key||'q')+'-'+Date.now().toString(36)]={k:q.key,title:q.title||(G.t&&G.t.title)||'',q:q2,at:new Date().toISOString()};toast(`${bookmark(true)}<span>Đã lưu câu hỏi và lời giải vào <b>Làm lại câu sai › Đã lưu</b></span>`)}
   save();syncMine();if(btn)btn.innerHTML=bookmark(isSaved(q))+(btn.dataset.lbl?' '+(isSaved(q)?'Đã lưu':'Lưu câu này'):'')}
-// Hình trong đề tự co giãn theo chỗ trống còn lại của màn (thầy chốt 10/12/2026): rộng tới hết cột đề, cao tới hết phần màn còn trống (ít nhất 30% màn), không phóng quá 3 lần cỡ gốc. Dùng chung Trạm, Ôn tập, Thi đấu.
+// Hình trong đề tự co giãn theo chỗ trống còn lại của màn (thầy chốt 10/12/2026): rộng tới hết cột đề, cao tới hết phần màn còn trống (ít nhất 30% màn, và không nhỏ hơn 1,1 lần cỡ gốc để chữ trong hình đọc được, 30/12/2026), không phóng quá 3 lần cỡ gốc. Dùng chung Trạm, Ôn tập, Thi đấu.
 function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');if(!sm||!G||G.done||!st.clientHeight)return;const fw=c.querySelector('.cbfig')||sm,ims=[...c.querySelectorAll('img.fig')].filter(i=>i.naturalWidth);if(!ims.length)return;
   // hình từng bước: các khung chồng lên nhau trong một ô (.hb-pic), tính là một hình
   const U=new Map;ims.forEach(i=>{const k=i.closest('.hb-pic')||i;U.has(k)||U.set(k,[]);U.get(k).push(i)});
   const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,qd=c.querySelector('.qday'),used=c.offsetHeight-(qd?Math.max(0,qd.offsetHeight-12):0)+n(cc.marginTop)+n(cc.marginBottom)-[...U.values()].reduce((s,a)=>s+Math.max(...a.map(i=>i.offsetHeight)),0);
   const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/U.size;
-  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(fw.clientWidth-hb,w*3,(room-(hb?26:0))*w/h)))+'px'}))}
+  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(fw.clientWidth-hb,w*3,Math.max(w*1.1,(room-(hb?26:0))*w/h))))+'px'}))
+  // bóng chat ghim trên mà hình không còn đủ chỗ thì thả cho cuộn theo
+  const tk=c.querySelector('.cbtalk'),ab=$('#ab');if(tk)tk.style.position=tk.offsetHeight+(ab?ab.offsetHeight:0)+Math.max(...ims.map(i=>i.offsetHeight))+20>st.clientHeight?'static':''}
 // trạm luyện bóng chat: đưa hình trong đề ra ngoài bóng (.cbfig), bỏ dòng trống còn lại ở đầu/cuối câu lệnh
 function cbTach(){const fg=$('#qc .cbfig'),sm=$('#qc .stem');sm.querySelectorAll('.hb,img.fig,.figmiss').forEach(e=>{if(!e.parentNode.closest('.hb'))fg.appendChild(e)});
   sm.querySelectorAll('br').forEach(b=>{if(!b.nextSibling||!b.previousSibling||b.nextSibling.nodeName==='BR')b.replaceWith()});if(!fg.children.length)fg.replaceWith()}

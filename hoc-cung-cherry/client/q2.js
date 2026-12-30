@@ -99,12 +99,12 @@ function q2Dock(q){if(G.done)return '';const S=G.q2,K=G.mode==='rank'||q2Ngay(q)
   const used=new Set(Object.values(S.fill)),sk=S.sel&&S.sel[0],kind=sk||((S.slots.find(x=>S.fill[x.key]==null)||S.slots[0]||{}).kind);
   const grp=(arr,k,title)=>arr.length?`<h3>${title}${kind===k?'<span class="need">ô đang sáng cần</span>':''}</h3><div class="blks${kind!==k?' off':''}">${arr.map(b=>`<button class="blk${k==='c'?' cc':''}${used.has(b.id)?' used':''}" data-b="${b.id}">${tex(b.t)}</button>`).join('')}</div>`:'';
   return `<div class="q2kho"><p class="tip">Chạm một ô để chọn, chạm ô đã điền để gỡ khối ra.</p>${kind==='c'?grp(S.cblk,'c','Căn cứ')+grp(S.nblk,'n','Mệnh đề'):grp(S.nblk,'n','Mệnh đề')+grp(S.cblk,'c','Căn cứ')}${K?'':`<button class="btn" id="q2chk" ${S.slots.every(s=>S.fill[s.key]!=null)?'':'disabled'}>Kiểm tra</button>`}</div>`}
-function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$('#stage'),y=st.scrollTop,sx=G.q2.sx;
+function q2Draw(){const q=cur(),a=$('#q2a'),d=$('#dock');if(!a)return;const st=$('#stage'),y=st.scrollTop,sx=G.q2.sx,lai=G.q2.ve;G.q2.ve=1;
   if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([a,d])}catch(e){}
   const dn=q.type==='exdien'&&$('#qc .stem');if(dn){if(window.__mjReady&&MathJax.typesetClear)try{MathJax.typesetClear([dn])}catch(e){}dnStem(q)}
   a.innerHTML=q2Area(q);d.innerHTML=q2Dock(q);q2Bind(q);if(G.mode==='rank'&&typeof rkBar==='function')rkBar();if(G.cuon)cuonDoi();
   if(!G.done&&q2Ngay(q)&&q2Full(q,G.q2))setTimeout(()=>{if(!G.done&&cur()===q)q2Check(q)},350);
-  const fix=()=>{sdLay(a);const w=a.querySelector('.sd-tw');if(w&&sx!=null)w.scrollLeft=sx;if(!G.cuon)st.scrollTop=y};fix();
+  const fix=()=>{sdLay(a);const w=a.querySelector('.sd-tw');if(w&&sx!=null)w.scrollLeft=sx;if(!G.cuon){st.scrollTop=y;if(lai&&!G.done)(a.querySelector('.sx-ln.sel,.fbs-o.sel')||a.querySelector('.sx-ln.empty'))?.scrollIntoView({block:'nearest'})}};fix(); // màn thấp: dòng/ô đang điền luôn thấy được
   Promise.all([tsP(a),tsP(d),dn?tsP(dn):0]).then(fix)}
 function q2Bind(q){const S=G.q2;
   if(Q2X[q.type]){Q2X[q.type].bind(q,S);const c=$('#q2chk');if(c)c.onclick=()=>q2Check(q);return}
