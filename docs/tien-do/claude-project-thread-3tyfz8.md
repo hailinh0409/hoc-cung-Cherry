@@ -2,7 +2,8 @@
 
 - Nhánh: `claude/project-thread-3tyfz8`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- PR: #344
+- Trạng thái: xong, chờ thầy duyệt
 
 ## Bắt đầu từ đâu
 Mã chính: `hoc-cung-cherry/client/vao-giao.js` (ghép vào `public/moi.js`), gọi từ `enter()` trong `client/app.js` qua `giaoDi()`.
@@ -19,7 +20,12 @@ Thầy: "Cập nhật, nếu có bài tập thầy giao thì học sinh mở app
 - Luyện tập → Bài thầy giao dùng chung `giaoMo()`: vào đúng màn nhỏ (trước đây vào cả trạm).
 
 ## Còn lại
-- [ ] Chơi thử trên màn điện thoại
+- [x] npm test 493 bài (491 + 2 bài mới), build:cf
+- [x] Chơi thử cục bộ 390×844: Toán (màn 1, màn 2, sang bài giao kế, hết bài giao), đề trắc nghiệm, đề tự luận, Tiếng Anh, em còn mật khẩu 0000, link `?bai=`, app để nền 31 phút, tin nhắn thông báo khi app đang mở, em không có bài giao, giáo viên
+
+## Việc tiếp theo
+- Thầy thử bấm thông báo thật trên điện thoại (máy ảo không nhận được thông báo đẩy).
+- Xong bài giao này, nút "Màn tiếp" đi tiếp trong bài đang học, chưa tự sang bài giao khác; mở lại app thì sang.
 
 ## File liên quan
 - `hoc-cung-cherry/client/vao-giao.js`, `client/app.js`, `client/luyen-tap.js`, `public/sw.js`, `lib/push-core.mjs`, `app/api/admin/assign/route.js`, `tests/vao-giao.test.mjs`
