@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-q0yfwq`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: đang làm
+- Trạng thái: xong, chờ gộp PR #335
 
 ## Bắt đầu từ đâu
 Khung màn ở `docs/ban-do-tram/man-nho/k6-chuong6-7.md`; mỗi bài một file `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-bNN.tex`. Kiểm: `cd hoc-cung-cherry && node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-bNN.tex`.
@@ -21,8 +21,10 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 
 ## Còn lại
 - [x] Nạp lên app 30/12: Bài 23 ghi đè bài đang giao (slug `soan-k6-b23`, hoàn tác được trong app); 8 bài còn lại app chưa có nên tạo mới, ở dạng nháp
-- [ ] Kiểm tra hình đã dịch xong (workflow Tự dịch hình TikZ)
-- [ ] Thầy duyệt Bài 24–31 cho học sinh
+- [x] Hình đã dịch đủ 21/21
+- [x] Đã giao Bài 24–31 cho học sinh (thầy 30/12: "Giao luôn cho học sinh")
+- [ ] Chơi thử trên điện thoại
+- [ ] Thầy gộp PR #335
 
 ## Slug trên app
 `soan-k6-b23`, `lop6-b24-so-sanh-phan-so-hon-so-duong`, `lop6-b25-phep-cong-va-phep-tru-phan-so`, `lop6-b26-phep-nhan-va-phep-chia-phan-so`, `lop6-b27-hai-bai-toan-ve-phan-so`, `lop6-b28-so-thap-phan`, `lop6-b29-tinh-toan-voi-so-thap-phan`, `lop6-b30-lam-tron-va-uoc-luong`, `lop6-b31-mot-so-bai-toan-ve-ti-so-va-ti-so-phan-tram`
