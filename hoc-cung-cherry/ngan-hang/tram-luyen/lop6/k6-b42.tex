@@ -1,0 +1,610 @@
+% =====================================================================
+% Toán 6 · Chương IX. Dữ liệu và xác suất thực nghiệm
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b42 · phan: thong-ke
+% =====================================================================
+\chude{Kết quả có thể và sự kiện trong trò chơi, thí nghiệm}
+
+\begin{tram}{Liệt kê kết quả có thể}
+\muctieu{Liệt kê đủ các kết quả có thể khi gieo xúc xắc, gieo đồng xu, rút thẻ, lấy bóng, quay vòng.}
+\yccd{6.S5 · Làm quen với mô hình xác suất trong một số trò chơi, thí nghiệm đơn giản.}
+\kinang{k6-b42:1}
+
+\mannho{Đồng xu và xúc xắc}
+
+\begin{exfb}
+\muc{1}
+Gieo một con xúc xắc. Có bao nhiêu kết quả có thể về số chấm xuất hiện?
+\begin{tikzpicture}[x=.26cm,y=.26cm]
+\draw[rounded corners=4pt] (-2,-2) rectangle (2,2);
+\fill (-1,1) circle (.34);
+\fill (1,1) circle (.34);
+\fill (0,0) circle (.34);
+\fill (-1,-1) circle (.34);
+\fill (1,-1) circle (.34);
+\end{tikzpicture}
+\shortans{6}
+\saithuong{1}{Mỗi lần gieo ra một mặt, nhưng có nhiều mặt có thể xuất hiện.}
+\loigiai{Số chấm có thể là $1$; $2$; $3$; $4$; $5$; $6$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Gieo một đồng xu. Hai kết quả có thể là mặt sấp và \dien{mặt ngửa}.
+\thenhieu{mặt $6$ chấm}
+\loigiai{Đồng xu có hai mặt là mặt sấp và mặt ngửa.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(7, 9)
+%@ b = ngaunhien(1, 5)
+Gieo một con xúc xắc $6$ mặt. Kết quả nào không thể xuất hiện?
+\choice{\True ${{a}}$ chấm}{${{b}}$ chấm \sai{Xúc xắc có mặt ${{b}}$ chấm.}}{$6$ chấm \sai{Xúc xắc có mặt 6 chấm.}}
+\loigiai{Số chấm chỉ từ $1$ đến $6$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(1, 3)
+%@ b = ngaunhien(7, 10)
+Gieo một con xúc xắc $6$ mặt. Xếp mỗi số chấm vào đúng nhóm.
+\nhom{Kết quả có thể}{${{a}}$}{${{a+3}}$}
+\nhom{Không phải kết quả có thể}{$0$ \sai{Không có mặt 0 chấm.}}{${{b}}$}
+\loigiai{Kết quả có thể là các số từ $1$ đến $6$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+Gieo một đồng xu. Có bao nhiêu kết quả có thể?
+\shortans{2}
+\saithuong{1}{Đồng xu có cả mặt sấp và mặt ngửa.}
+\loigiai{Các kết quả có thể là mặt sấp, mặt ngửa.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(7, 12)
+Chạm vào dòng sai.
+\dong{Chơi oẳn tù tì, mỗi người có thể ra búa, giấy, kéo.}
+\dongsai{Gieo xúc xắc có thể được ${{a}}$ chấm.}{Xúc xắc không có mặt này.}
+\dong{Gieo đồng xu có thể được mặt sấp.}
+\loigiai{Con xúc xắc $6$ mặt chỉ có từ $1$ đến $6$ chấm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Chơi oẳn tù tì, một người có mấy cách ra tay?
+\shortans{3}
+\saithuong{2}{Hãy đếm đủ búa, giấy, kéo.}
+\loigiai{Các kết quả có thể là búa, giấy, kéo.}
+\end{exfb}
+
+\mannho{Rút thẻ và lấy bóng}
+
+\begin{exfb}
+\muc{1}
+%@ n = ngaunhien(7, 15)
+Rút một thẻ từ các thẻ đánh số từ $0$ đến ${{n}}$. Có bao nhiêu kết quả có thể?
+\shortans{{{n+1}}}
+\saithuong{{{n}}}{Hãy đếm cả thẻ số 0.}
+\loigiai{Từ $1$ đến ${{n}}$ có ${{n}}$ số, thêm số $0$ là ${{n+1}}$ số.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Lấy một quả bóng từ hộp. Màu của quả bóng có thể là \dien{đỏ} hoặc \dien{vàng}.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=5pt] (0,1)--(0,0)--(3.2,0)--(3.2,1);
+\draw[fill=red!75] (0.4,.35) circle (.24);
+\draw[fill=red!75] (1,.35) circle (.24);
+\draw[fill=yellow!85!orange] (1.6,.35) circle (.24);
+\draw[fill=red!75] (2.2,.35) circle (.24);
+\draw[fill=yellow!85!orange] (2.8,.35) circle (.24);
+\end{tikzpicture}
+\thenhieu{xanh}
+\loigiai{Trong hộp chỉ có bóng đỏ và bóng vàng.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Lấy một quả bóng từ hộp rồi ghi màu. Có bao nhiêu kết quả có thể về màu?
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=5pt] (0,1)--(0,0)--(3.8,0)--(3.8,1);
+\draw[fill=blue!60] (0.4,.35) circle (.24);
+\draw[fill=blue!60] (1,.35) circle (.24);
+\draw[fill=red!75] (1.6,.35) circle (.24);
+\draw[fill=yellow!85!orange] (2.2,.35) circle (.24);
+\draw[fill=red!75] (2.8,.35) circle (.24);
+\draw[fill=blue!60] (3.4,.35) circle (.24);
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Đây là số quả bóng, câu hỏi về số màu.}
+\loigiai{Các màu có thể là xanh, đỏ, vàng.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Rút một thẻ trong các thẻ này. Kết quả nào không thể xảy ra?
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=2pt,fill=yellow!18] (0,0) rectangle ++(.72,.9);
+\node at (0.36,.45) {$2$};
+\draw[rounded corners=2pt,fill=yellow!18] (0.85,0) rectangle ++(.72,.9);
+\node at (1.21,.45) {$3$};
+\draw[rounded corners=2pt,fill=yellow!18] (1.7,0) rectangle ++(.72,.9);
+\node at (2.06,.45) {$5$};
+\draw[rounded corners=2pt,fill=yellow!18] (2.55,0) rectangle ++(.72,.9);
+\node at (2.91,.45) {$7$};
+\end{tikzpicture}
+\choice{\True Rút được thẻ số $4$}{Rút được thẻ số $2$ \sai{Trong các thẻ có thẻ số 2.}}{Rút được thẻ số $7$ \sai{Trong các thẻ có thẻ số 7.}}
+\loigiai{Không có thẻ nào ghi số $4$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(5, 20)
+Hộp có thẻ ghi các số từ ${{a}}$ đến ${{a+6}}$. Xếp mỗi số vào đúng nhóm.
+\nhom{Có thể rút được}{${{a+2}}$}{${{a+6}}$}
+\nhom{Không thể rút được}{${{a-1}}$}{${{a+8}}$}
+\loigiai{Chỉ rút được các số từ ${{a}}$ đến ${{a+6}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(11, 30)
+Rút một thẻ từ các thẻ ghi số ${{a}}$; ${{a+1}}$; ${{a+2}}$; ${{a+3}}$; ${{a+4}}$. Có mấy kết quả có thể?
+\shortans{5}
+\saithuong{4}{Hãy đếm đủ cả thẻ đầu và thẻ cuối.}
+\loigiai{Có $5$ thẻ ghi các số khác nhau.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 6)
+%@ b = ngaunhien(3, 7)
+Hộp có ${{a}}$ bóng trắng và ${{b}}$ bóng đen. Lấy một quả. Chạm vào dòng sai.
+\dong{Có thể lấy được bóng trắng.}
+\dong{Có hai kết quả có thể về màu.}
+\dongsai{Có thể lấy được bóng đỏ.}{Trong hộp không có bóng đỏ.}
+\loigiai{Trong hộp chỉ có bóng trắng và bóng đen.}
+\end{exloi}
+
+\mannho{Vòng quay và liệt kê đủ}
+
+\begin{exfb}
+\muc{2}
+Quay vòng quay rồi ghi chữ cái ở ô mũi tên chỉ vào. Có bao nhiêu kết quả có thể?
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[fill=red!35] (0,0)--(90:1.2) arc (90:30:1.2)--cycle;
+\node at (60:.92) {A};
+\draw[fill=blue!25] (0,0)--(30:1.2) arc (30:-30:1.2)--cycle;
+\node at (0:.92) {B};
+\draw[fill=yellow!45] (0,0)--(-30:1.2) arc (-30:-90:1.2)--cycle;
+\node at (-60:.92) {C};
+\draw[fill=green!30] (0,0)--(-90:1.2) arc (-90:-150:1.2)--cycle;
+\node at (-120:.92) {D};
+\draw[fill=orange!40] (0,0)--(-150:1.2) arc (-150:-210:1.2)--cycle;
+\node at (-180:.92) {E};
+\draw[fill=violet!25] (0,0)--(-210:1.2) arc (-210:-270:1.2)--cycle;
+\node at (-240:.92) {F};
+\draw[->,line width=1.4pt] (0,0)--(0:.68);
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\shortans{6}
+\saithuong{1}{Mỗi lần quay chỉ một ô, nhưng có nhiều ô có thể được chỉ vào.}
+\loigiai{Các kết quả có thể là A, B, C, D, E, F.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Quay vòng quay rồi ghi số ở ô mũi tên chỉ vào. Có bao nhiêu số có thể ghi được?
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[fill=red!35] (0,0)--(90:1.2) arc (90:45:1.2)--cycle;
+\node at (67.5:.92) {1};
+\draw[fill=blue!25] (0,0)--(45:1.2) arc (45:0:1.2)--cycle;
+\node at (22.5:.92) {2};
+\draw[fill=yellow!45] (0,0)--(0:1.2) arc (0:-45:1.2)--cycle;
+\node at (-22.5:.92) {3};
+\draw[fill=red!35] (0,0)--(-45:1.2) arc (-45:-90:1.2)--cycle;
+\node at (-67.5:.92) {1};
+\draw[fill=green!30] (0,0)--(-90:1.2) arc (-90:-135:1.2)--cycle;
+\node at (-112.5:.92) {4};
+\draw[fill=blue!25] (0,0)--(-135:1.2) arc (-135:-180:1.2)--cycle;
+\node at (-157.5:.92) {2};
+\draw[fill=red!35] (0,0)--(-180:1.2) arc (-180:-225:1.2)--cycle;
+\node at (-202.5:.92) {1};
+\draw[fill=yellow!45] (0,0)--(-225:1.2) arc (-225:-270:1.2)--cycle;
+\node at (-247.5:.92) {3};
+\draw[->,line width=1.4pt] (0,0)--(-22.5:.68);
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\shortans{4}
+\saithuong{8}{Có những ô ghi cùng một số.}
+\loigiai{Các số khác nhau là $1$; $2$; $3$; $4$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(6, 7)
+Trong các số từ $1$ đến ${{n}}$, chọn một số chẵn. Liệt kê nào đủ các kết quả có thể?
+\choice{\True $2$; $4$; $6$}{$2$; $4$ \sai{Còn thiếu số 6.}}{$2$; $4$; $6$; $8$ \sai{Số 8 lớn hơn ${{n}}$.}}
+\loigiai{Các số chẵn từ $1$ đến ${{n}}$ là $2$; $4$; $6$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(2, 12)
+Chọn một số lẻ lớn hơn ${{2*a}}$ và nhỏ hơn ${{2*a+4}}$. Điền hai kết quả có thể, số nhỏ trước.
+\oso{Số thứ nhất}{{{2*a+1}}}
+\oso{Số thứ hai}{{{2*a+3}}}
+\loigiai{Hai số lẻ đó là ${{2*a+1}}$ và ${{2*a+3}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+Lần lượt gieo hai đồng xu. Kí hiệu S là sấp, N là ngửa. Các kết quả có thể là SS, SN, \dien{NS} và NN.
+\thenhieu{SSN}{N}
+\loigiai{Đồng xu thứ nhất ngửa, đồng xu thứ hai sấp được ghi là NS.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5, 6, 7)
+Chọn một bạn nam trong $2$ bạn và một bạn nữ trong ${{n}}$ bạn. Có bao nhiêu cách chọn?
+\shortans{{{2*n}}}
+\saithuong{{{n+2}}}{Mỗi bạn nam ghép được với từng bạn nữ.}
+\loigiai{Mỗi bạn nam ghép với ${{n}}$ bạn nữ, có $2\cdot{{n}}={{2*n}}$ cách.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chọn một ngày trong tuần để đi chơi, trừ thứ Bảy và Chủ nhật. Chạm vào dòng sai.
+\dong{Có thể chọn thứ Tư.}
+\dongsai{Có $7$ kết quả có thể.}{Phải bỏ hai ngày cuối tuần.}
+\dong{Không thể chọn Chủ nhật.}
+\loigiai{Còn $7-2=5$ kết quả có thể.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Phân loại sự kiện}
+\muctieu{Xét sự kiện có xảy ra với một kết quả cụ thể; nhận ra sự kiện chắc chắn, không thể, có thể xảy ra.}
+\yccd{6.S5 · Làm quen với mô hình xác suất trong một số trò chơi, thí nghiệm đơn giản.}
+\kinang{k6-b42:2}
+
+\mannho{Sự kiện có xảy ra không}
+
+\begin{ex}
+\muc{1}
+Gieo xúc xắc được mặt như hình. Sự kiện “Số chấm là số chẵn” có xảy ra không?
+\begin{tikzpicture}[x=.26cm,y=.26cm]
+\draw[rounded corners=4pt] (-2,-2) rectangle (2,2);
+\fill (-1,1) circle (.34);
+\fill (1,1) circle (.34);
+\fill (-1,-1) circle (.34);
+\fill (1,-1) circle (.34);
+\end{tikzpicture}
+\choice{\True Có xảy ra}{Không xảy ra \sai{Hãy đếm lại số chấm trên mặt xúc xắc.}}
+\loigiai{Số chấm là $4$, là số chẵn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(4, 6)
+Gieo xúc xắc được ${{a}}$ chấm. Sự kiện “Số chấm lớn hơn $3$” \dien{có xảy ra}.
+\thenhieu{không xảy ra}
+\loigiai{Vì ${{a}}>3$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(7, 11, 13, 17, 19)
+Rút được thẻ số ${{a}}$. Sự kiện nào xảy ra?
+\choice{\True Rút được số lẻ}{Rút được số chẵn \sai{Số ${{a}}$ không chia hết cho 2.}}{Rút được số lớn hơn $20$ \sai{Số ${{a}}$ nhỏ hơn 20.}}
+\loigiai{Số ${{a}}$ là số lẻ.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Mũi tên chỉ như hình. Xếp mỗi sự kiện vào đúng nhóm.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[fill=red!35] (0,0)--(90:1.2) arc (90:30:1.2)--cycle;
+\node at (60:.92) {1};
+\draw[fill=blue!25] (0,0)--(30:1.2) arc (30:-30:1.2)--cycle;
+\node at (0:.92) {2};
+\draw[fill=yellow!45] (0,0)--(-30:1.2) arc (-30:-90:1.2)--cycle;
+\node at (-60:.92) {3};
+\draw[fill=green!30] (0,0)--(-90:1.2) arc (-90:-150:1.2)--cycle;
+\node at (-120:.92) {4};
+\draw[fill=orange!40] (0,0)--(-150:1.2) arc (-150:-210:1.2)--cycle;
+\node at (-180:.92) {5};
+\draw[fill=violet!25] (0,0)--(-210:1.2) arc (-210:-270:1.2)--cycle;
+\node at (-240:.92) {6};
+\draw[->,line width=1.4pt] (0,0)--(-60:.68);
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\nhom{Xảy ra}{Chỉ vào ô số $3$}{Chỉ vào ô số lẻ}
+\nhom{Không xảy ra}{Chỉ vào ô số $5$}{Chỉ vào ô lớn hơn $4$}
+\loigiai{Mũi tên chỉ vào ô số $3$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+Gieo xúc xắc được ${{a}}$ chấm. Chạm vào sự kiện không xảy ra.
+\dong{Số chấm lớn hơn $1$.}
+\dongsai{Số chấm lớn hơn $5$.}{Số chấm gieo được không lớn hơn 5.}
+\dong{Số chấm nhỏ hơn $6$.}
+\loigiai{Vì ${{a}}$ không lớn hơn $5$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi kết quả gieo xúc xắc với sự kiện xảy ra.
+\pair{$1$ chấm}{Số chấm nhỏ hơn $2$}
+\pair{$3$ chấm}{Số chấm lẻ và lớn hơn $2$}
+\pair{$6$ chấm}{Số chấm chẵn}
+\loigiai{Kiểm tra từng sự kiện với số chấm đã cho.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+%@ d = ngaunhien(1, 4)
+An được ${{a}}$ điểm, Bình được ${{a+d}}$ điểm, ai nhiều điểm hơn thì thắng. Sự kiện “An thắng” \dien{không xảy ra}.
+\thenhieu{có xảy ra}
+\loigiai{Vì ${{a}}<{{a+d}}$ nên Bình thắng.}
+\end{exdien}
+
+\mannho{Chắc chắn, không thể, có thể}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(7, 12)
+Gieo một con xúc xắc $6$ mặt. Xếp mỗi sự kiện vào đúng nhóm.
+\nhom{Chắc chắn xảy ra}{Số chấm nhỏ hơn $7$}
+\nhom{Không thể xảy ra}{Số chấm bằng ${{a}}$}
+\nhom{Có thể xảy ra}{Số chấm bằng $5$}
+\loigiai{Số chấm luôn từ $1$ đến $6$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(4, 12)
+Hộp có ${{n}}$ quả bóng đều màu xanh. Lấy một quả. Sự kiện “Lấy được bóng xanh” là
+\choice{\True Chắc chắn xảy ra}{Có thể xảy ra \sai{Trong hộp không có màu nào khác.}}{Không thể xảy ra \sai{Quả nào trong hộp cũng màu xanh.}}
+\loigiai{Lấy quả nào cũng được bóng xanh.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Lấy một quả bóng từ hộp. Nối mỗi sự kiện với khả năng xảy ra.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=5pt] (0,1)--(0,0)--(3.2,0)--(3.2,1);
+\draw[fill=red!75] (0.4,.35) circle (.24);
+\draw[fill=blue!60] (1,.35) circle (.24);
+\draw[fill=red!75] (1.6,.35) circle (.24);
+\draw[fill=blue!60] (2.2,.35) circle (.24);
+\draw[fill=blue!60] (2.8,.35) circle (.24);
+\end{tikzpicture}
+\pair{Lấy được bóng đỏ}{Có thể xảy ra}
+\pair{Lấy được bóng vàng}{Không thể xảy ra}
+\pair{Lấy được bóng đỏ hoặc xanh}{Chắc chắn xảy ra}
+\loigiai{Trong hộp chỉ có bóng đỏ và bóng xanh.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(2, 6, 10, 14, 18)
+Rút một thẻ từ các thẻ ghi số ${{a}}$; ${{a+2}}$; ${{a+4}}$. Sự kiện “Rút được số chẵn” là \dien{chắc chắn} xảy ra.
+\thenhieu{không thể}
+\loigiai{Cả ba số đều là số chẵn.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Rút một thẻ từ các thẻ này. Sự kiện “Rút được số lớn hơn $9$” là
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=2pt,fill=yellow!18] (0,0) rectangle ++(.72,.9);
+\node at (0.36,.45) {$1$};
+\draw[rounded corners=2pt,fill=yellow!18] (0.85,0) rectangle ++(.72,.9);
+\node at (1.21,.45) {$4$};
+\draw[rounded corners=2pt,fill=yellow!18] (1.7,0) rectangle ++(.72,.9);
+\node at (2.06,.45) {$6$};
+\draw[rounded corners=2pt,fill=yellow!18] (2.55,0) rectangle ++(.72,.9);
+\node at (2.91,.45) {$9$};
+\end{tikzpicture}
+\choice{\True Không thể xảy ra}{Có thể xảy ra \sai{Không có thẻ nào lớn hơn 9.}}{Chắc chắn xảy ra \sai{Không có thẻ nào lớn hơn 9.}}
+\loigiai{Số lớn nhất trên các thẻ là $9$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = ngaunhien(6, 10)
+Quay vòng quay có các ô từ $1$ đến ${{n}}$. Chạm vào dòng sai.
+\dong{Chỉ vào ô số $3$ là có thể xảy ra.}
+\dongsai{Chỉ vào ô số $1$ là chắc chắn xảy ra.}{Mũi tên còn có thể chỉ vào ô khác.}
+\dong{Chỉ vào ô số ${{n+2}}$ là không thể xảy ra.}
+\loigiai{Chỉ vào ô số $1$ là có thể xảy ra, không chắc chắn.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Sự kiện nào là chắc chắn xảy ra khi gieo một đồng xu?
+\choice{\True Được mặt sấp hoặc mặt ngửa}{Được mặt sấp \sai{Đồng xu còn có thể ra mặt ngửa.}}{Được mặt ngửa \sai{Đồng xu còn có thể ra mặt sấp.}}
+\loigiai{Đồng xu chỉ có hai mặt đó.}
+\end{ex}
+
+\mannho{Kết quả làm sự kiện xảy ra}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 2, 4)
+Gieo xúc xắc. Có mấy kết quả làm sự kiện “Số chấm lớn hơn ${{a}}$” xảy ra?
+\shortans{{{6-a}}}
+\saithuong{{{7-a}}}{Lớn hơn ${{a}}$ thì không tính ${{a}}$.}
+\loigiai{Các kết quả từ ${{a+1}}$ đến $6$, có ${{6-a}}$ kết quả.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Gieo xúc xắc. Xếp mỗi số chấm theo sự kiện “Số chấm chia hết cho $3$”.
+\nhom{Sự kiện xảy ra}{$3$}{$6$}
+\nhom{Sự kiện không xảy ra}{$1$}{$4$}{$5$}
+\loigiai{Trong các số từ $1$ đến $6$, chỉ $3$ và $6$ chia hết cho $3$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Rút một thẻ từ các thẻ này. Có mấy thẻ làm sự kiện “Rút được số nguyên tố” xảy ra?
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=2pt,fill=yellow!18] (0,0) rectangle ++(.72,.9);
+\node at (0.36,.45) {$2$};
+\draw[rounded corners=2pt,fill=yellow!18] (0.85,0) rectangle ++(.72,.9);
+\node at (1.21,.45) {$4$};
+\draw[rounded corners=2pt,fill=yellow!18] (1.7,0) rectangle ++(.72,.9);
+\node at (2.06,.45) {$7$};
+\draw[rounded corners=2pt,fill=yellow!18] (2.55,0) rectangle ++(.72,.9);
+\node at (2.91,.45) {$9$};
+\draw[rounded corners=2pt,fill=yellow!18] (3.4,0) rectangle ++(.72,.9);
+\node at (3.76,.45) {$11$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Số 9 không phải là số nguyên tố.}
+\saithuong{5}{Đây là số thẻ, chưa phải số thẻ ghi số nguyên tố.}
+\loigiai{Các số nguyên tố là $2$; $7$; $11$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(10, 14)
+Rút một thẻ đánh số từ $1$ đến ${{n}}$. Sự kiện “Rút được số chia hết cho $5$” xảy ra khi rút được thẻ \dien{$5$} hoặc thẻ \dien{$10$}.
+\thenhieu{$7$}{$4$}
+\loigiai{Các số chia hết cho $5$ từ $1$ đến ${{n}}$ là $5$ và $10$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(8, 15)
+Hộp có thẻ ghi các số từ $1$ đến ${{n}}$. Kết quả nào làm sự kiện “Rút được bội của $4$” xảy ra?
+\choice{\True Rút được thẻ $8$}{Rút được thẻ $6$ \sai{Số 6 không chia hết cho 4.}}{Rút được thẻ $2$ \sai{Số 2 là ước của 4, không phải bội.}}
+\loigiai{Số $8$ chia hết cho $4$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Lấy một viên bi từ hộp có $3$ bi đỏ, ${{a}}$ bi xanh, $2$ bi vàng. Có bao nhiêu viên làm sự kiện “Không lấy được bi đỏ” xảy ra?
+\shortans{{{a+2}}}
+\saithuong{3}{Đây là số bi đỏ.}
+\saithuong{{{a}}}{Bi vàng cũng không phải bi đỏ.}
+\loigiai{Có ${{a}}+2={{a+2}}$ viên không phải bi đỏ.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Gieo hai xúc xắc rồi cộng số chấm. Chạm vào dòng sai.
+\dong{Tổng bằng $2$ khi cả hai xúc xắc ra $1$ chấm.}
+\dongsai{Tổng có thể bằng $1$.}{Mỗi xúc xắc ra ít nhất 1 chấm.}
+\dong{Tổng lớn nhất là $12$.}
+\loigiai{Tổng nhỏ nhất là $1+1=2$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b42:1}
+%@ a = ngaunhien(3, 20)
+Rút một thẻ từ các thẻ ghi số từ ${{a}}$ đến ${{a+5}}$. Có bao nhiêu kết quả có thể?
+\shortans{6}
+\saithuong{5}{Hãy đếm cả thẻ ${{a}}$ và thẻ ${{a+5}}$.}
+\loigiai{Có $6$ số từ ${{a}}$ đến ${{a+5}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b42:2}
+%@ a = chon(10, 15, 20, 25, 30, 35, 45)
+Rút được thẻ số ${{a}}$. Sự kiện “Rút được số chia hết cho $5$” có xảy ra không?
+\choice{\True Có xảy ra}{Không xảy ra \sai{Hãy xem chữ số tận cùng của ${{a}}$.}}
+\loigiai{Số ${{a}}$ có chữ số tận cùng là $0$ hoặc $5$ nên chia hết cho $5$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+\kn{k6-b42:2}
+Lấy một viên bi từ hộp. Xếp mỗi sự kiện vào đúng nhóm.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=5pt] (0,1)--(0,0)--(3.2,0)--(3.2,1);
+\draw[fill=blue!60] (0.4,.35) circle (.24);
+\draw[fill=yellow!85!orange] (1,.35) circle (.24);
+\draw[fill=yellow!85!orange] (1.6,.35) circle (.24);
+\draw[fill=blue!60] (2.2,.35) circle (.24);
+\draw[fill=yellow!85!orange] (2.8,.35) circle (.24);
+\end{tikzpicture}
+\nhom{Có thể xảy ra}{Lấy được bi xanh}{Lấy được bi vàng}
+\nhom{Không thể xảy ra}{Lấy được bi trắng}
+\loigiai{Trong hộp có bi xanh và bi vàng, không có bi trắng.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b42:2}
+%@ a = ngaunhien(7, 12)
+Gieo xúc xắc. Sự kiện “Số chấm nhỏ hơn ${{a}}$” là \dien{chắc chắn} xảy ra, “Số chấm lớn hơn ${{a}}$” là \dien{không thể} xảy ra.
+\thenhieu{có thể}
+\loigiai{Số chấm lớn nhất là $6$, nhỏ hơn ${{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b42:1}
+Quay vòng quay rồi ghi màu ở ô mũi tên chỉ vào. Có bao nhiêu kết quả có thể về màu?
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[fill=red!55] (0,0)--(90:1.2) arc (90:30:1.2)--cycle;
+\node at (60:.92) {};
+\draw[fill=blue!40] (0,0)--(30:1.2) arc (30:-30:1.2)--cycle;
+\node at (0:.92) {};
+\draw[fill=yellow!70] (0,0)--(-30:1.2) arc (-30:-90:1.2)--cycle;
+\node at (-60:.92) {};
+\draw[fill=red!55] (0,0)--(-90:1.2) arc (-90:-150:1.2)--cycle;
+\node at (-120:.92) {};
+\draw[fill=blue!40] (0,0)--(-150:1.2) arc (-150:-210:1.2)--cycle;
+\node at (-180:.92) {};
+\draw[fill=red!55] (0,0)--(-210:1.2) arc (-210:-270:1.2)--cycle;
+\node at (-240:.92) {};
+\draw[->,line width=1.4pt] (0,0)--(60:.68);
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Đây là số ô, có những ô cùng màu.}
+\loigiai{Các màu có thể là đỏ, xanh, vàng.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b42:2}
+%@ n = ngaunhien(3, 8)
+Hộp có $2$ bi đỏ và ${{n}}$ bi xanh. Lấy cùng lúc $3$ viên. Chạm vào dòng sai.
+\dong{Có thể lấy được $3$ bi xanh.}
+\dongsai{Có thể lấy được $3$ bi đỏ.}{Trong hộp chỉ có 2 bi đỏ.}
+\dong{Chắc chắn có ít nhất $1$ bi xanh.}
+\loigiai{Chỉ có $2$ bi đỏ nên không thể lấy được $3$ bi đỏ.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b42:1}
+%@ n = chon(10, 14, 16, 20)
+Rút một thẻ đánh số từ $1$ đến ${{n}}$. Có bao nhiêu kết quả làm sự kiện “Rút được số chẵn” xảy ra?
+\shortans{{{n/2}}}
+\saithuong{{{n}}}{Đây là số thẻ, chỉ đếm các số chẵn.}
+\saithuong{{{n/2-1}}}{Hãy đếm cả số ${{n}}$.}
+\loigiai{Các số chẵn là $2$; $4$; $\ldots$; ${{n}}$, có ${{n}}:2={{n/2}}$ số.}
+\end{exfb}
+
+\end{tram}

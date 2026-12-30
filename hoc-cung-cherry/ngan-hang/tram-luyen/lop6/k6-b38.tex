@@ -1,0 +1,715 @@
+% =====================================================================
+% Toán 6 · Chương IX. Dữ liệu và xác suất thực nghiệm
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b38 · phan: thong-ke
+% =====================================================================
+\chude{Dữ liệu và thu thập dữ liệu}
+
+\begin{tram}{Phân loại dữ liệu}
+\muctieu{Phân biệt dữ liệu là số với dữ liệu không phải là số, xếp dữ liệu theo tiêu chí.}
+\yccd{6.S1 · Thực hiện được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước; nhận biết được tính hợp lí của dữ liệu.}
+\kinang{k6-b38:1}
+
+\mannho{Có phải là số liệu không}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(35, 45)
+Bạn An cân nặng ${{a}}$ kg. Cân nặng là loại dữ liệu nào?
+\choice{\True Số liệu}{Không phải là số liệu \sai{Cân nặng được ghi bằng một số.}}
+\loigiai{Dữ liệu là số được gọi là số liệu.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi dữ liệu vào đúng nhóm.
+\nhom{Số liệu}{Chiều cao}{Số anh chị em}
+\nhom{Không phải là số liệu}{Màu áo}{Tên môn học}
+\loigiai{Chiều cao và số anh chị em được ghi bằng số. Màu áo và tên môn học được ghi bằng chữ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Dữ liệu nào là số liệu?
+\choice{\True Số cây lớp 6A trồng được}{Tên các loài cây \sai{Tên loài cây được ghi bằng chữ, không phải bằng số.}}{Màu của các loài hoa \sai{Màu hoa được ghi bằng chữ, không phải bằng số.}}
+\loigiai{Số cây được ghi bằng số nên là số liệu.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(8, 9, 10)
+Nối mỗi câu hỏi với câu trả lời thu được.
+\pair{Em ngủ mấy giờ mỗi ngày?}{${{a}}$ giờ}
+\pair{Em thích môn thể thao nào?}{Cầu lông}
+\pair{Em thích màu nào?}{Màu xanh}
+\loigiai{Câu hỏi về số giờ cho số liệu. Hai câu hỏi còn lại cho dữ liệu không phải là số.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(12, 30)
+Bình đọc ${{a}}$ trang sách. Số trang sách là \dien{số liệu}, tên sách là \dien{dữ liệu không phải là số}.
+\thenhieu{biểu đồ}
+\loigiai{Số trang sách được ghi bằng số, tên sách được ghi bằng chữ.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(138, 150)
+Chạm vào dòng xếp loại sai.
+\dong{Chiều cao ${{a}}$ cm là số liệu.}
+\dongsai{Môn học yêu thích là số liệu.}{Tên môn học được ghi bằng chữ.}
+\dong{Quê quán không phải là số liệu.}
+\loigiai{Môn học yêu thích là dữ liệu không phải là số.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Mỗi bạn ghi tuổi, chiều cao, cân nặng và món ăn yêu thích. Có mấy loại thông tin là số liệu?
+\shortans{3}
+\saithuong{4}{Món ăn yêu thích được ghi bằng chữ.}
+\loigiai{Tuổi, chiều cao và cân nặng là số liệu.}
+\end{exfb}
+
+\mannho{Nhận ra dãy số liệu}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(12, 40)
+Dãy nào là dãy số liệu?
+\choice{\True ${{a}}$; ${{a+3}}$; ${{a+1}}$}{Toán; Lịch sử; Âm nhạc \sai{Đây là tên các môn học.}}{Đỏ; vàng; xanh \sai{Đây là tên các màu.}}
+\loigiai{Dãy số liệu gồm các số.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(5, 30)
+Xếp mỗi dãy dữ liệu vào đúng nhóm.
+\nhom{Dãy số liệu}{${{a}}$; ${{a+2}}$; ${{a+5}}$}{$150$; $142$; $147$}
+\nhom{Không phải dãy số liệu}{Mèo; chó; gà}{Huế; Hà Nội; Cần Thơ}
+\loigiai{Dãy gồm các số là dãy số liệu.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+Bảng dưới đây có mấy dòng ghi số liệu?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|}
+\hline
+Tên & An & Bình \\
+\hline
+Tuổi & $11$ & $12$ \\
+\hline
+Chiều cao (cm) & $142$ & $148$ \\
+\hline
+Môn yêu thích & Toán & Văn \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Hai dòng ghi tên và môn yêu thích không phải là số liệu.}
+\saithuong{3}{Hãy kiểm tra từng dòng xem có ghi bằng số không.}
+\loigiai{Dòng Tuổi và dòng Chiều cao ghi số liệu.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Số bút của ba bạn là ${{a}}$; ${{a+2}}$; ${{a+1}}$. Đây là dãy \dien{số liệu}.
+\thenhieu{dữ liệu không phải là số}
+\loigiai{Số bút của mỗi bạn được ghi bằng số.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(135, 145)
+%@ b = ngaunhien(33, 42)
+Dãy nào không phải là dãy số liệu?
+\choice{\True Tháng Một; tháng Ba; tháng Năm}{${{a}}$ cm; ${{a+4}}$ cm \sai{Các số đo độ dài là số liệu.}}{${{b}}$ kg; ${{b+2}}$ kg \sai{Các số đo cân nặng là số liệu.}}
+\loigiai{Tên các tháng không phải là số liệu.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(10, 40)
+Chạm vào nhận xét sai.
+\dong{Dãy ${{a}}$; ${{a+1}}$; ${{a+4}}$ là dãy số liệu.}
+\dongsai{Dãy cam; táo; nho là dãy số liệu.}{Các dữ liệu trong dãy là tên loại quả.}
+\dong{Dãy tên các bạn không phải là dãy số liệu.}
+\loigiai{Cam, táo, nho là tên loại quả, không phải là số.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(5, 30)
+Trong các dữ liệu dưới đây, có bao nhiêu dữ liệu là số?
+\\ ${{a}}$; xanh; ${{a+3}}$; ${{a+7}}$; đỏ; ${{a+1}}$; ${{a+2}}$.
+\shortans{5}
+\saithuong{7}{Xanh và đỏ không phải là số.}
+\loigiai{Trừ xanh và đỏ, còn lại năm dữ liệu là số.}
+\end{exfb}
+
+\mannho{Phân loại theo tiêu chí}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi con vật theo nơi sống.
+\nhom{Trên cạn}{Voi}{Mèo}
+\nhom{Dưới nước}{Cá chép}{Cá heo}
+\loigiai{Voi và mèo sống trên cạn. Cá chép và cá heo sống dưới nước.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 7, 9)
+Điểm của năm bạn là $6$; $8$; ${{a}}$; $5$; $10$. Có mấy bạn được từ $8$ điểm trở lên?
+\shortans{{{2+(a>=8)*1}}}
+\saithuong{{{1+(a>8)*1}}}{Từ 8 điểm trở lên gồm cả bạn được đúng 8 điểm.}
+\loigiai{Đếm các điểm bằng $8$ hoặc lớn hơn $8$, được ${{2+(a>=8)*1}}$ bạn.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(138, 142)
+%@ b = ngaunhien(146, 152)
+Xếp mỗi chiều cao (đơn vị cm) vào đúng nhóm.
+\nhom{Dưới $145$ cm}{${{a}}$}{${{a+2}}$}
+\nhom{Từ $145$ cm trở lên}{$145$ \sai{Từ 145 cm trở lên gồm cả 145 cm.}}{${{b}}$}
+\loigiai{So sánh mỗi số đo với $145$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Màu mũ của tám bạn là đỏ, xanh, đỏ, vàng, đỏ, xanh, đỏ, vàng. Có mấy bạn đội mũ đỏ?
+\shortans{4}
+\saithuong{8}{Đây là tổng số bạn. Chỉ đếm mũ đỏ.}
+\loigiai{Màu đỏ xuất hiện bốn lần.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Chia các con vật thành hai nhóm (mèo, chó) và (gà, vịt). Tiêu chí phân loại là gì?
+\choice{\True Số chân}{Nơi sống \sai{Cả bốn con vật đều được nuôi trong nhà.}}{Biết kêu hay không \sai{Cả bốn con vật đều biết kêu.}}
+\loigiai{Mèo và chó có $4$ chân, gà và vịt có $2$ chân.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(31, 38)
+Nhiệt độ ${{a}}^\circ$C thuộc nhóm \dien{trên} $30^\circ$C.
+\thenhieu{dưới}
+\loigiai{Vì ${{a}}>30$ nên nhiệt độ này thuộc nhóm trên $30^\circ$C.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Bạn Lan xếp các phương tiện vào nhóm “đi trên đường bộ”. Chạm vào phương tiện xếp sai.
+\dong{Xe đạp}
+\dongsai{Tàu thủy}{Tàu thủy đi trên sông, biển.}
+\dong{Ô tô}
+\loigiai{Tàu thủy thuộc nhóm đi trên đường thủy.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Chọn cách thu thập dữ liệu}
+\muctieu{Chọn quan sát, làm thí nghiệm, lập phiếu hỏi hoặc lấy từ nguồn có sẵn; ghi kết quả bằng gạch.}
+\yccd{6.S1 · Thực hiện được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước; nhận biết được tính hợp lí của dữ liệu.}
+\kinang{k6-b38:2}
+
+\mannho{Chọn cách thu thập}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi dữ liệu cần tìm với cách thu thập phù hợp.
+\pair{Số bạn đeo kính trong lớp}{Quan sát}
+\pair{Số lần gieo được mặt sấp}{Làm thí nghiệm}
+\pair{Món ăn các bạn yêu thích}{Lập phiếu hỏi}
+\loigiai{Nhìn thấy được thì quan sát, cần thử thì làm thí nghiệm, cần hỏi ý kiến thì lập phiếu hỏi.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(30, 45)
+Muốn biết thể loại phim yêu thích của ${{a}}$ bạn, nên chọn cách nào?
+\choice{\True Lập phiếu hỏi}{Quan sát từ xa \sai{Không thể nhìn mà biết ý thích của mỗi bạn.}}{Làm thí nghiệm \sai{Ý thích của mỗi bạn không có được từ thí nghiệm.}}
+\loigiai{Ý thích cần được hỏi từng bạn.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(5, 20)
+Muốn biết hạt đậu nảy mầm sau mấy ngày, em gieo ${{a}}$ hạt rồi theo dõi. Em đã \dien{làm thí nghiệm}.
+\thenhieu{lập phiếu hỏi}
+\loigiai{Gieo hạt và theo dõi kết quả là làm thí nghiệm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Muốn biết có bao nhiêu xe đạp trong sân trường, nên chọn cách nào?
+\choice{\True Quan sát và đếm}{Làm thí nghiệm \sai{Chỉ cần nhìn và đếm số xe.}}
+\loigiai{Xe đạp trong sân nhìn thấy và đếm được.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Muốn biết dân số các tỉnh năm nay, nên \dien{lấy từ trang web thống kê}.
+\thenhieu{quan sát trên đường}
+\loigiai{Dữ liệu này đã có sẵn trong các nguồn đáng tin cậy.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi việc vào đúng cách thu thập.
+\nhom{Quan sát}{Đếm số ô tô qua cổng}{Đếm số cây trong vườn}
+\nhom{Lập phiếu hỏi}{Hỏi môn học yêu thích}{Hỏi giờ đi ngủ}
+\loigiai{Việc nhìn và đếm được là quan sát. Thông tin riêng của mỗi người cần hỏi.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(10, 20, 30)
+Chạm vào cách làm chưa phù hợp.
+\dong{Tung đồng xu ${{a}}$ lần để đếm số lần mặt ngửa.}
+\dongsai{Nhìn các bạn để biết giờ đi ngủ của từng bạn.}{Không nhìn thấy được giờ đi ngủ ở nhà.}
+\dong{Phát phiếu hỏi để biết môn thể thao yêu thích.}
+\loigiai{Giờ đi ngủ cần thu thập bằng phiếu hỏi.}
+\end{exloi}
+
+\mannho{Câu hỏi trong phiếu hỏi}
+
+\begin{ex}
+\muc{1}
+Muốn biết phương tiện đến trường của các bạn. Chọn câu hỏi phù hợp.
+\choice{\True Bạn đến trường bằng gì?}{Nhà bạn ở đâu? \sai{Câu này hỏi về địa chỉ.}}{Bạn đến trường lúc mấy giờ? \sai{Câu này hỏi về thời gian.}}
+\loigiai{Câu hỏi phải hỏi đúng điều cần biết.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điều cần biết với câu hỏi phù hợp.
+\pair{Thời gian đọc sách}{Mỗi ngày bạn đọc mấy phút?}
+\pair{Loại sách yêu thích}{Bạn thích loại sách nào?}
+\pair{Nơi mượn sách}{Bạn mượn sách ở đâu?}
+\loigiai{Mỗi câu hỏi nhắm đúng một điều cần biết.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Câu hỏi nào cho ta số liệu?
+\choice{\True Nhà bạn có mấy người?}{Bạn thích món gì? \sai{Câu trả lời là tên món ăn.}}
+\loigiai{Câu trả lời của câu hỏi “mấy người” là một số.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Câu hỏi “Bạn cao bao nhiêu xăng-ti-mét?” thu được \dien{số liệu}.
+\thenhieu{dữ liệu không phải là số}
+\loigiai{Câu trả lời là một số đo, ví dụ $145$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(30, 40)
+%@ b = ngaunhien(2, 6)
+Phát phiếu hỏi cho ${{a}}$ bạn, thu về ${{a-b}}$ phiếu. Còn thiếu mấy phiếu?
+\shortans{{{b}}}
+\saithuong{{{a-b}}}{Đây là số phiếu đã thu về.}
+\loigiai{Còn thiếu ${{a}}-{{a-b}}={{b}}$ phiếu.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi câu hỏi theo loại dữ liệu thu được.
+\nhom{Số liệu}{Bạn bao nhiêu tuổi?}{Bạn có mấy anh chị em?}
+\nhom{Không phải là số liệu}{Bạn sinh ở tỉnh nào?}{Bạn thích con vật nào?}
+\loigiai{Câu hỏi “bao nhiêu”, “mấy” cho câu trả lời là số.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+Bạn Hà lập phiếu hỏi về bữa sáng của các bạn. Chạm vào câu hỏi không cần thiết.
+\dong{Bạn thường ăn sáng món gì?}
+\dongsai{Bạn thích xem phim gì?}{Câu này không liên quan đến bữa sáng.}
+\dong{Bạn ăn sáng lúc mấy giờ?}
+\loigiai{Phiếu hỏi chỉ gồm những câu liên quan đến điều cần biết.}
+\end{exloi}
+
+\mannho{Ghi và đếm bằng gạch}
+
+\begin{exfb}
+\muc{2}
+Mỗi gạch ứng với một lần. Mặt sấp xuất hiện mấy lần?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|}
+\hline
+Mặt sấp & $/\,/\,/\,/$ \\
+\hline
+Mặt ngửa & $/\,/\,/$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\shortans{4}
+\saithuong{3}{Đây là số lần xuất hiện mặt ngửa.}
+\saithuong{7}{Đây là số lần của cả hai mặt.}
+\loigiai{Dòng Mặt sấp có $4$ gạch.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(20, 25)
+%@ a = chon(8, 9, 11)
+Gieo đồng xu ${{n}}$ lần, có ${{a}}$ lần mặt sấp. Cần ghi mấy gạch ở dòng Mặt ngửa?
+\shortans{{{n-a}}}
+\saithuong{{{a}}}{Đây là số gạch của mặt sấp.}
+\loigiai{Số lần mặt ngửa là ${{n}}-{{a}}={{n-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Mỗi gạch ứng với một bạn. Có ${{a}}$ bạn chọn cam nên dòng Cam có \dien{${{a}}$} gạch.
+\thenhieu{${{a+1}}$}{$1$}
+\loigiai{Số gạch bằng số bạn chọn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Mỗi gạch ứng với một bạn. Có tất cả bao nhiêu bạn trả lời?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|}
+\hline
+Toán & $/\,/\,/\,/\,/$ \\
+\hline
+Văn & $/\,/$ \\
+\hline
+Anh & $/\,/\,/$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\shortans{10}
+\saithuong{5}{Đây mới là số bạn thích Toán.}
+\loigiai{Có $5+2+3=10$ bạn.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Bảng ghi số bạn chọn mỗi loại quả, mỗi gạch ứng với một bạn. Loại quả nào được chọn nhiều nhất?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|}
+\hline
+Ổi & $/\,/\,/$ \\
+\hline
+Xoài & $/\,/\,/\,/\,/\,/$ \\
+\hline
+Lê & $/\,/$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\choice{\True Xoài}{Ổi \sai{Dòng này có $3$ gạch.}}{Lê \sai{Dòng này có $2$ gạch.}}
+\loigiai{Dòng Xoài có nhiều gạch nhất.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+Kết quả sáu lần gieo đồng xu là sấp, ngửa, sấp, sấp, ngửa, sấp. Điền số lần.
+\oso{Mặt sấp}{4}
+\oso{Mặt ngửa}{2}
+\loigiai{Đếm được $4$ lần sấp và $2$ lần ngửa.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+Các bạn chọn màu xanh, đỏ, xanh, vàng, xanh, đỏ. Chạm vào dòng ghi sai.
+\dong{Xanh có $3$ gạch.}
+\dongsai{Đỏ có $3$ gạch.}{Đếm lại số lần chọn màu đỏ.}
+\dong{Vàng có $1$ gạch.}
+\loigiai{Màu đỏ được chọn $2$ lần nên chỉ có $2$ gạch.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Phát hiện dữ liệu không hợp lí}
+\muctieu{Chỉ ra dữ liệu sai giá trị, sai tiêu chí hoặc vượt quá tổng số.}
+\yccd{6.S1 · Thực hiện được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước; nhận biết được tính hợp lí của dữ liệu.}
+\kinang{k6-b38:3}
+
+\mannho{Giá trị không thể có}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(81, 91, 110)
+Tuổi của ba học sinh lớp 6 được ghi là $11$; ${{a}}$; $12$. Dữ liệu nào không hợp lí?
+\choice{\True ${{a}}$}{$11$ \sai{Đây là tuổi thường gặp của học sinh lớp 6.}}{$12$ \sai{Đây là tuổi thường gặp của học sinh lớp 6.}}
+\loigiai{Không có học sinh lớp 6 nào ${{a}}$ tuổi.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(138, 146)
+%@ b = chon(415, 514, 541)
+Đây là chiều cao của các bạn lớp 6. Chạm vào số đo không hợp lí.
+\dong{${{a}}$ cm}
+\dongsai{${{b}}$ cm}{Không người nào cao như thế.}
+\dong{${{a+6}}$ cm}
+\loigiai{Số đo ${{b}}$ cm quá lớn so với chiều cao của người.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(65, 90)
+%@ b = ngaunhien(5, 15)
+Xếp mỗi số đo nhiệt độ cơ thể người vào đúng nhóm.
+\nhom{Hợp lí}{$36{,}5^\circ$C}{$38^\circ$C}
+\nhom{Không hợp lí}{${{a}}^\circ$C}{${{b}}^\circ$C}
+\loigiai{Nhiệt độ cơ thể người vào khoảng $36^\circ$C đến $41^\circ$C.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(35, 40)
+%@ b = chon(370, 380, 410)
+Số học sinh của bốn lớp được ghi là ${{a}}$; ${{a+2}}$; ${{b}}$; ${{a+1}}$. Số nào không hợp lí?
+\shortans{{{b}}}
+\saithuong{{{a+2}}}{Một lớp có thể có số học sinh như thế.}
+\loigiai{Một lớp không thể có ${{b}}$ học sinh.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(1, 3)
+Số anh chị em của bạn Nam được ghi là ${{a}}{,}5$. Dữ liệu này \dien{không hợp lí} vì số người phải là \dien{số tự nhiên}.
+\thenhieu{hợp lí}{số thập phân}
+\loigiai{Số người phải là số tự nhiên.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(5, 8)
+%@ b = ngaunhien(11, 19)
+Điểm kiểm tra theo thang điểm $10$ của ba bạn là ${{a}}$; ${{b}}$; ${{a+1}}$. Dữ liệu nào không hợp lí?
+\choice{\True ${{b}}$}{${{a}}$ \sai{Điểm này không vượt quá 10.}}{${{a+1}}$ \sai{Điểm này không vượt quá 10.}}
+\loigiai{Điểm không thể lớn hơn $10$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(32, 35)
+Chạm vào dữ liệu không hợp lí về số ngày của các tháng.
+\dong{Tháng Một có $31$ ngày.}
+\dongsai{Tháng Tư có ${{a}}$ ngày.}{Không tháng nào có nhiều ngày như thế.}
+\dong{Tháng Sáu có $30$ ngày.}
+\loigiai{Một tháng có nhiều nhất $31$ ngày.}
+\end{exloi}
+
+\mannho{Không đúng tiêu chí}
+
+\begin{ex}
+\muc{1}
+Danh sách loài cây gồm thông, dừa, hổ, bưởi. Dữ liệu nào không hợp lí?
+\choice{\True Hổ}{Thông \sai{Thông là một loài cây.}}{Dừa \sai{Dừa là một loài cây.}}
+\loigiai{Hổ là động vật.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Danh sách các tỉnh, thành phố của Việt Nam. Chạm vào dữ liệu không đúng tiêu chí.
+\dong{Hà Nội}
+\dongsai{Bắc Kinh}{Đây là thành phố của Trung Quốc.}
+\dong{Đà Nẵng}
+\loigiai{Bắc Kinh không thuộc Việt Nam.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Danh sách môn học gồm Toán, Ngữ văn, bóng rổ, Tin học. Dữ liệu không hợp lí là \dien{bóng rổ}.
+\thenhieu{Tin học}{Toán}
+\loigiai{Bóng rổ là một môn thể thao, không có trong tên các môn học ở trường.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(15, 17, 19, 23, 27)
+Danh sách số chẵn gồm $12$; ${{a}}$; $20$; $34$. Số nào không đúng tiêu chí?
+\shortans{{{a}}}
+\saithuong{12}{Số 12 chia hết cho 2.}
+\saithuong{20}{Số 20 chia hết cho 2.}
+\loigiai{Số ${{a}}$ là số lẻ.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Kiểm tra danh sách loại quả.
+\nhom{Đúng tiêu chí}{Cam}{Ổi}
+\nhom{Không đúng tiêu chí}{Cá thu}{Bánh mì}
+\loigiai{Cam và ổi là loại quả. Cá thu và bánh mì không phải là loại quả.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(9, 15)
+Số cây mỗi tổ trồng được ghi là $8$; ${{a}}$; “nhiều”; $7$. Dữ liệu nào không hợp lí?
+\choice{\True “nhiều”}{${{a}}$ \sai{Đây là một số, đúng với yêu cầu ghi số cây.}}{$7$ \sai{Đây là một số, đúng với yêu cầu ghi số cây.}}
+\loigiai{Số cây phải được ghi bằng số.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(34, 40)
+Bảng ghi cân nặng theo đơn vị kg của ba bạn. Chạm vào dữ liệu ghi sai loại.
+\dong{An nặng ${{a}}$ kg}
+\dongsai{Bình nặng $145$ cm}{Đơn vị xăng-ti-mét dùng để đo chiều cao.}
+\dong{Chi nặng ${{a+3}}$ kg}
+\loigiai{Cân nặng không đo bằng xăng-ti-mét.}
+\end{exloi}
+
+\mannho{Vượt quá tổng số}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(35, 42)
+%@ a = ngaunhien(2, 8)
+Lớp 6A có ${{n}}$ học sinh. Số bạn thích bơi được ghi là ${{n+a}}$. Dữ liệu này có hợp lí không?
+\choice{\True Không hợp lí}{Hợp lí \sai{So sánh số bạn thích bơi với số học sinh cả lớp.}}
+\loigiai{Số bạn thích bơi không thể lớn hơn số học sinh cả lớp.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(35, 42)
+Lớp có ${{n}}$ học sinh, gồm $20$ bạn nữ. Số bạn nam phải là bao nhiêu?
+\shortans{{{n-20}}}
+\saithuong{{{n}}}{Đây là số học sinh cả lớp.}
+\loigiai{Số bạn nam là ${{n}}-20={{n-20}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ n = ngaunhien(8, 12)
+Tổ Một có ${{n}}$ bạn. Xếp mỗi số bạn đeo kính vào đúng nhóm.
+\nhom{Có thể đúng}{$3$}{${{n}}$ \sai{Cả tổ đều đeo kính là điều có thể xảy ra.}}
+\nhom{Không thể đúng}{${{n+2}}$}{${{n+5}}$}
+\loigiai{Số bạn đeo kính không vượt quá ${{n}}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(8, 12)
+%@ b = ngaunhien(21, 26)
+Gieo đồng xu $20$ lần. Chạm vào dòng không hợp lí.
+\dong{Có ${{a}}$ lần mặt sấp.}
+\dongsai{Có ${{b}}$ lần mặt ngửa.}{Số lần này lớn hơn số lần gieo.}
+\dong{Tổng số lần sấp và ngửa là $20$.}
+\loigiai{Số lần mặt ngửa không thể lớn hơn $20$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(18, 24)
+Có ${{n}}$ bạn, mỗi bạn chọn đúng một loại nước. Đã ghi $10$ bạn chọn cam, $5$ bạn chọn chanh, còn lại chọn dừa. Có mấy bạn chọn dừa?
+\shortans{{{n-15}}}
+\saithuong{{{n-10}}}{Cần trừ cả số bạn chọn chanh.}
+\loigiai{Số bạn chọn dừa là ${{n}}-10-5={{n-15}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(8, 11)
+Trong một tuần, số ngày mưa được ghi là ${{a}}$. Dữ liệu này \dien{không hợp lí} vì một tuần chỉ có \dien{$7$} ngày.
+\thenhieu{hợp lí}{$5$}
+\loigiai{Vì ${{a}}>7$ nên dữ liệu không hợp lí.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(22, 30)
+Có ${{n}}$ phiếu, mỗi phiếu chọn đúng một màu. Kết quả nào hợp lí?
+\choice{\True $10$ phiếu đỏ, ${{n-10}}$ phiếu xanh}{$10$ phiếu đỏ, ${{n}}$ phiếu xanh \sai{Tổng số phiếu của hai màu vượt quá số phiếu đã có.}}
+\loigiai{Tổng hai số phiếu phải bằng ${{n}}$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{expl}
+\muc{1}
+\kn{k6-b38:1}
+Xếp mỗi dữ liệu vào đúng nhóm.
+\nhom{Số liệu}{Số trang sách}{Nhiệt độ}
+\nhom{Không phải là số liệu}{Tên tác giả}{Màu bìa sách}
+\loigiai{Số trang sách và nhiệt độ được ghi bằng số.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b38:2}
+%@ a = ngaunhien(25, 40)
+Muốn biết món quà mà ${{a}}$ bạn mong muốn nhất, nên chọn cách nào?
+\choice{\True Lập phiếu hỏi}{Quan sát \sai{Không thể nhìn mà biết mong muốn của mỗi bạn.}}
+\loigiai{Mong muốn của mỗi bạn cần được hỏi.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b38:3}
+%@ a = ngaunhien(33, 40)
+%@ b = chon(370, 390, 420)
+Cân nặng của năm bạn được ghi là ${{a}}$; ${{a+4}}$; ${{b}}$; ${{a+2}}$; ${{a+1}}$ (đơn vị kg). Số nào không hợp lí?
+\shortans{{{b}}}
+\saithuong{{{a+4}}}{Một học sinh lớp 6 có thể nặng như thế.}
+\loigiai{Không học sinh lớp 6 nào nặng ${{b}}$ kg.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b38:2}
+%@ a = ngaunhien(3, 9)
+Thả một quả bóng ${{a}}$ lần rồi đo độ nảy là \dien{làm thí nghiệm}. Độ cao đo được là \dien{số liệu}.
+\thenhieu{lập phiếu hỏi}{dữ liệu không phải là số}
+\loigiai{Thả bóng và đo là làm thí nghiệm. Độ cao được ghi bằng số.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b38:1}
+%@ a = chon(8, 13, 20, 42)
+Tuổi của bảy người là $9$; ${{a}}$; $11$; $35$; $40$; $12$; $10$. Có mấy người từ $18$ tuổi trở lên?
+\shortans{{{2+(a>=18)*1}}}
+\saithuong{{{5-(a>=18)*1}}}{Đây là số người dưới 18 tuổi.}
+\loigiai{Đếm các số từ $18$ trở lên, được ${{2+(a>=18)*1}}$ người.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b38:3}
+%@ n = ngaunhien(36, 42)
+Lớp có ${{n}}$ bạn. Chạm vào dòng không hợp lí.
+\dong{Có $15$ bạn đi xe đạp.}
+\dongsai{Có ${{n+3}}$ bạn đi bộ.}{Số này lớn hơn số bạn cả lớp.}
+\dong{Có $4$ bạn đi xe buýt.}
+\loigiai{Số bạn đi bộ không thể lớn hơn ${{n}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b38:3}
+%@ n = ngaunhien(25, 36)
+Có ${{n}}$ phiếu hợp lệ, mỗi phiếu chọn đúng một câu lạc bộ. Có bao nhiêu phiếu chọn Cờ vua?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|c|}
+\hline
+Câu lạc bộ & Bóng đá & Vẽ & Cờ vua \\
+\hline
+Số phiếu & $12$ & $8$ & ? \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\shortans{{{n-20}}}
+\saithuong{{{n-12}}}{Cần trừ cả số phiếu chọn Vẽ.}
+\saithuong{{{n}}}{Đây là tổng số phiếu.}
+\loigiai{Số phiếu chọn Cờ vua là ${{n}}-12-8={{n-20}}$.}
+\end{exfb}
+
+\end{tram}
