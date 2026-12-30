@@ -1,0 +1,1433 @@
+% =====================================================================
+% Toán 6 · Chương IV. Một số hình phẳng trong thực tiễn · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b18 · phan: hinh-hoc
+% =====================================================================
+\chude{Hình tam giác đều. Hình vuông. Hình lục giác đều}
+
+\begin{tram}{Nhận dạng, mô tả tam giác đều, hình vuông, lục giác đều}
+\muctieu{Nhận ra tam giác đều, hình vuông, lục giác đều và nêu các cạnh, góc, đường chéo bằng nhau.}
+\yccd{6.H1 · Nhận dạng được tam giác đều, hình vuông, lục giác đều; mô tả được một số yếu tố cơ bản (cạnh, góc, đường chéo) của các hình đó.}
+\kinang{k6-b18:1}
+
+\mannho{Nhận ra hình đúng}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với tên của nó.
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(0.8,-0.8){a2}
+\tkzDefPoint(0.8,0.8){a3}
+\tkzDefPoint(-0.8,0.8){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(3.65,0){b1}
+\tkzDefPoint(3.175,0.8227){b2}
+\tkzDefPoint(2.225,0.8227){b3}
+\tkzDefPoint(1.75,0){b4}
+\tkzDefPoint(2.225,-0.8227){b5}
+\tkzDefPoint(3.175,-0.8227){b6}
+\tkzDrawPolygon(b1,b2,b3,b4,b5,b6)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(5.4,1){c1}
+\tkzDefPoint(4.534,-0.5){c2}
+\tkzDefPoint(6.266,-0.5){c3}
+\tkzDrawPolygon(c1,c2,c3)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\pair{Hình $1$}{Hình vuông}
+\pair{Hình $2$}{Lục giác đều}
+\pair{Hình $3$}{Tam giác đều}
+\loigiai{Tam giác đều có $3$ cạnh, hình vuông có $4$ cạnh, lục giác đều có $6$ cạnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hình nào là tam giác đều?
+\begin{tikzpicture}
+\tkzDefPoint(-0.8,-0.8){a1}
+\tkzDefPoint(1,-0.8){a2}
+\tkzDefPoint(-0.8,0.8){a3}
+\tkzDrawPolygon(a1,a2,a3)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(2.7,1){b1}
+\tkzDefPoint(1.834,-0.5){b2}
+\tkzDefPoint(3.566,-0.5){b3}
+\tkzDrawPolygon(b1,b2,b3)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.9,-0.9){c1}
+\tkzDefPoint(5.9,-0.9){c2}
+\tkzDefPoint(5.4,1){c3}
+\tkzDrawPolygon(c1,c2,c3)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $2$}{Hình $1$ \sai{Hình này có một góc vuông, ba cạnh không bằng nhau.}}{Hình $3$ \sai{Cạnh đáy ngắn hơn hai cạnh kia.}}
+\loigiai{Tam giác đều có ba cạnh bằng nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi vật vào nhóm theo hình dạng.
+\nhom{Có dạng hình vuông}{Ô của bàn cờ vua \sai{Ô bàn cờ vua có bốn cạnh bằng nhau và bốn góc vuông.}}{Một mặt của con xúc xắc \sai{Mặt xúc xắc có bốn cạnh bằng nhau và bốn góc vuông.}}
+\nhom{Có dạng lục giác đều}{Ô của tổ ong \sai{Mỗi ô của tổ ong có sáu cạnh bằng nhau.}}
+\loigiai{Ô bàn cờ vua và mặt xúc xắc có $4$ cạnh. Ô tổ ong có $6$ cạnh.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hình nào là lục giác đều?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,0){a1}
+\tkzDefPoint(-0.75,-0.45){a2}
+\tkzDefPoint(0.75,-0.45){a3}
+\tkzDefPoint(1.2,0){a4}
+\tkzDefPoint(0.75,0.45){a5}
+\tkzDefPoint(-0.75,0.45){a6}
+\tkzDrawPolygon(a1,a2,a3,a4,a5,a6)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(2.7,0.95){b1}
+\tkzDefPoint(1.7965,0.2936){b2}
+\tkzDefPoint(2.1416,-0.7686){b3}
+\tkzDefPoint(3.2584,-0.7686){b4}
+\tkzDefPoint(3.6035,0.2936){b5}
+\tkzDrawPolygon(b1,b2,b3,b4,b5)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(6.35,0){c1}
+\tkzDefPoint(5.875,0.8227){c2}
+\tkzDefPoint(4.925,0.8227){c3}
+\tkzDefPoint(4.45,0){c4}
+\tkzDefPoint(4.925,-0.8227){c5}
+\tkzDefPoint(5.875,-0.8227){c6}
+\tkzDrawPolygon(c1,c2,c3,c4,c5,c6)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $3$}{Hình $1$ \sai{Hình này có hai cạnh dài hơn bốn cạnh kia.}}{Hình $2$ \sai{Hình này chỉ có năm cạnh.}}
+\loigiai{Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng nhau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Biển báo trong hình có dạng \dien{tam giác đều}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.3,0){a}
+\tkzDefPoint(1.3,0){b}
+\tkzDefPoint(0,2.25){c}
+\tkzDefPoint(-0.9,0.24){d}
+\tkzDefPoint(0.9,0.24){e}
+\tkzDefPoint(0,1.8){f}
+\tkzDrawPolygon(a,b,c)
+\tkzDrawPolygon(d,e,f)
+\node at (0,0.8) {\Huge\bfseries !};
+\end{tikzpicture}
+\thenhieu{hình vuông}{lục giác đều}
+\loigiai{Biển báo có ba cạnh bằng nhau.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Bạn An gọi tên ba hình. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){a1}
+\tkzDefPoint(-0.866,-0.5){a2}
+\tkzDefPoint(0.866,-0.5){a3}
+\tkzDrawPolygon(a1,a2,a3)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.55,0){b1}
+\tkzDefPoint(2.7,-0.7){b2}
+\tkzDefPoint(3.85,0){b3}
+\tkzDefPoint(2.7,0.7){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(6.35,0){c1}
+\tkzDefPoint(5.875,0.8227){c2}
+\tkzDefPoint(4.925,0.8227){c3}
+\tkzDefPoint(4.45,0){c4}
+\tkzDefPoint(4.925,-0.8227){c5}
+\tkzDefPoint(5.875,-0.8227){c6}
+\tkzDrawPolygon(c1,c2,c3,c4,c5,c6)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\dong{Hình $1$ là tam giác đều.}
+\dongsai{Hình $2$ là hình vuông.}{Bốn góc của Hình $2$ không phải góc vuông.}
+\dong{Hình $3$ là lục giác đều.}
+\loigiai{Hình vuông phải có bốn góc vuông.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Hình nào là hình vuông?
+\begin{tikzpicture}
+\tkzDefPoint(-1.1,-0.6){a1}
+\tkzDefPoint(1.1,-0.6){a2}
+\tkzDefPoint(1.1,0.6){a3}
+\tkzDefPoint(-1.1,0.6){a4}
+\tkzDrawPolygon(a1,a2,a3,a4)
+\node at (0,-1.35) {Hình $1$};
+\tkzDefPoint(1.9,-0.8){b1}
+\tkzDefPoint(3.5,-0.8){b2}
+\tkzDefPoint(3.5,0.8){b3}
+\tkzDefPoint(1.9,0.8){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\node at (2.7,-1.35) {Hình $2$};
+\tkzDefPoint(4.25,0){c1}
+\tkzDefPoint(5.4,-0.7){c2}
+\tkzDefPoint(6.55,0){c3}
+\tkzDefPoint(5.4,0.7){c4}
+\tkzDrawPolygon(c1,c2,c3,c4)
+\node at (5.4,-1.35) {Hình $3$};
+\end{tikzpicture}
+\choice{\True Hình $2$}{Hình $1$ \sai{Hai cạnh kề nhau của hình này không bằng nhau.}}{Hình $3$ \sai{Hình này không có góc vuông.}}
+\loigiai{Hình vuông có bốn cạnh bằng nhau và bốn góc vuông.}
+\end{ex}
+
+\mannho{Cạnh bằng nhau}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Tam giác đều $ABC$ có $AB={{a}}$ cm. Độ dài cạnh $BC$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.3){A}
+\tkzDefPoint(-1.1258,-0.65){B}
+\tkzDefPoint(1.1258,-0.65){C}
+\tkzDrawPolygon(A,B,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Đó là tổng ba cạnh. Đề chỉ hỏi một cạnh.}
+\loigiai{Ba cạnh của tam giác đều bằng nhau nên $BC=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với số cạnh bằng nhau của nó.
+\pair{Tam giác đều}{$3$ cạnh}
+\pair{Hình vuông}{$4$ cạnh}
+\pair{Lục giác đều}{$6$ cạnh}
+\loigiai{Các cạnh của mỗi hình đều bằng nhau.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Hình vuông $MNPQ$ có $MN={{a}}$ cm thì $PQ=$ \dien{${{a}}$} cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){Q}
+\tkzDefPoint(1.2,-1.2){P}
+\tkzDefPoint(1.2,1.2){N}
+\tkzDefPoint(-1.2,1.2){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}{${{4*a}}$}
+\loigiai{Bốn cạnh của hình vuông bằng nhau nên $PQ=MN={{a}}$ cm.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+%@ b = a + chon(-1, 1)
+Một tam giác có ba cạnh ${{a}}$ cm, ${{a}}$ cm và ${{b}}$ cm. Đó có phải tam giác đều không?
+\choice{\True Không, vì ba cạnh không bằng nhau}{Có, vì có hai cạnh bằng nhau \sai{Tam giác đều cần cả ba cạnh bằng nhau.}}
+\loigiai{Cạnh ${{b}}$ cm khác hai cạnh còn lại nên tam giác không đều.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 8)
+Lục giác đều $ABCDEF$ có $AB={{a}}$ cm. Độ dài cạnh $DE$ là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{6*a}}}{Đó là tổng sáu cạnh. Đề chỉ hỏi một cạnh.}
+\saithuong{{{2*a}}}{$DE$ là một cạnh, không phải đường chéo chính.}
+\loigiai{Sáu cạnh của lục giác đều bằng nhau nên $DE=AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Tam giác đều $DEF$ có $DE={{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.3){D}
+\tkzDefPoint(-1.1258,-0.65){E}
+\tkzDefPoint(1.1258,-0.65){F}
+\tkzDrawPolygon(D,E,F)
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\end{tikzpicture}
+\dong{$EF={{a}}$ cm.}
+\dongsai{$DE+EF={{a}}$ cm.}{Tổng hai cạnh phải lớn gấp đôi một cạnh.}
+\dong{$DF={{a}}$ cm.}
+\loigiai{Mỗi cạnh dài ${{a}}$ cm nên $DE+EF={{2*a}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Tổng ba cạnh của một tam giác đều là ${{3*a}}$ cm. Mỗi cạnh dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{9*a}}}{Cần chia cho $3$, không nhân với $3$.}
+\loigiai{Ba cạnh bằng nhau nên mỗi cạnh dài ${{3*a}}:3={{a}}$ cm.}
+\end{exfb}
+
+\mannho{Góc bằng nhau}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi hình với số đo một góc của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,1){a1}
+\tkzDefPoint(-0.866,-0.5){a2}
+\tkzDefPoint(0.866,-0.5){a3}
+\tkzDrawPolygon(a1,a2,a3)
+\tkzDefPoint(1.9,-0.8){b1}
+\tkzDefPoint(3.5,-0.8){b2}
+\tkzDefPoint(3.5,0.8){b3}
+\tkzDefPoint(1.9,0.8){b4}
+\tkzDrawPolygon(b1,b2,b3,b4)
+\tkzDefPoint(6.35,0){c1}
+\tkzDefPoint(5.875,0.8227){c2}
+\tkzDefPoint(4.925,0.8227){c3}
+\tkzDefPoint(4.45,0){c4}
+\tkzDefPoint(4.925,-0.8227){c5}
+\tkzDefPoint(5.875,-0.8227){c6}
+\tkzDrawPolygon(c1,c2,c3,c4,c5,c6)
+\end{tikzpicture}
+\pair{Tam giác đều}{$60^\circ$}
+\pair{Hình vuông}{$90^\circ$}
+\pair{Lục giác đều}{$120^\circ$}
+\loigiai{Hình càng nhiều cạnh thì góc càng lớn, lần lượt là $60^\circ$, $90^\circ$, $120^\circ$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Tam giác đều $ABC$ có góc ở đỉnh $B$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.3){A}
+\tkzDefPoint(-1.1258,-0.65){B}
+\tkzDefPoint(1.1258,-0.65){C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=.4](C,B,A)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\end{tikzpicture}
+\choice{\True $60^\circ$}{$90^\circ$ \sai{Đó là số đo góc của hình vuông.}}{$120^\circ$ \sai{Đó là số đo góc của lục giác đều.}}
+\loigiai{Mỗi góc của tam giác đều bằng $60^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Bốn góc của hình vuông đều là góc \dien{vuông}.
+\thenhieu{nhọn}{tù}
+\loigiai{Mỗi góc của hình vuông bằng $90^\circ$, là góc vuông.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Lục giác đều $ABCDEF$ có góc ở đỉnh $D$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzMarkAngle[size=.4](C,D,E)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\shortans{120}
+\saithuong{60}{Đó là số đo góc của tam giác đều.}
+\saithuong{90}{Đó là số đo góc của hình vuông.}
+\loigiai{Mỗi góc của lục giác đều bằng $120^\circ$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Xếp mỗi hình vào nhóm theo số đo góc.
+\nhom{Các góc bằng $60^\circ$}{Tam giác đều cạnh ${{a}}$ cm \sai{Góc của tam giác đều không đổi khi cạnh thay đổi.}}{Tam giác đều cạnh ${{2*a}}$ cm \sai{Góc của tam giác đều không đổi khi cạnh thay đổi.}}
+\nhom{Các góc bằng $90^\circ$}{Hình vuông cạnh ${{a}}$ cm \sai{Góc của hình vuông luôn là góc vuông.}}
+\loigiai{Số đo góc không phụ thuộc độ dài cạnh.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+Bạn Bình viết về lục giác đều. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\dong{Sáu cạnh bằng nhau.}
+\dong{Sáu góc bằng nhau.}
+\dongsai{Mỗi góc bằng $60^\circ$.}{$60^\circ$ là số đo góc của tam giác đều.}
+\loigiai{Mỗi góc của lục giác đều bằng $120^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Hình vuông $ABCD$ có tổng hai góc ở đỉnh $A$ và đỉnh $B$ bằng bao nhiêu độ?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{180}
+\saithuong{90}{Đó mới là số đo một góc.}
+\saithuong{360}{Đó là tổng cả bốn góc.}
+\loigiai{Mỗi góc bằng $90^\circ$ nên tổng là $90^\circ+90^\circ=180^\circ$.}
+\end{exfb}
+
+\mannho{Đường chéo}
+
+\begin{ex}
+\muc{2}
+Hình vuông $ABCD$ có một đường chéo là $AC$. Đường chéo còn lại là đoạn nào?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\choice{\True $BD$}{$CD$ \sai{$CD$ là một cạnh của hình vuông.}}{$AB$ \sai{$AB$ là một cạnh của hình vuông.}}
+\loigiai{Đường chéo nối hai đỉnh đối diện, đó là $B$ và $D$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 12)
+Hình vuông $MNPQ$ có đường chéo $MP={{a}}$ cm. Đường chéo $NQ$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){Q}
+\tkzDefPoint(1.2,-1.2){P}
+\tkzDefPoint(1.2,1.2){N}
+\tkzDefPoint(-1.2,1.2){M}
+\tkzDrawPolygon(Q,P,N,M)
+\tkzDrawSegments(M,P N,Q)
+\tkzLabelPoint[below left](Q){$Q$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Hai đường chéo của hình vuông bằng nhau, không gấp đôi.}
+\loigiai{Hai đường chéo của hình vuông bằng nhau nên $NQ=MP={{a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Đường chéo chính nối hai đỉnh đối diện. Nối các đỉnh đối diện của lục giác đều $ABCDEF$.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\pair{$A$}{$D$}
+\pair{$B$}{$E$}
+\pair{$C$}{$F$}
+\loigiai{Ba đường chéo chính là $AD$, $BE$ và $CF$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{2}
+Lục giác đều $ABCDEF$ có những đoạn thẳng sau. Xếp vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D C,F A,C)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\nhom{Đường chéo chính}{$AD$ \sai{$A$ và $D$ là hai đỉnh đối diện.}}{$CF$ \sai{$C$ và $F$ là hai đỉnh đối diện.}}
+\nhom{Không là đường chéo chính}{$AC$ \sai{$A$ và $C$ không phải hai đỉnh đối diện.}}{$DE$ \sai{$DE$ là một cạnh.}}
+\loigiai{Đường chéo chính nối hai đỉnh đối diện của lục giác đều.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 8)
+Lục giác đều $ABCDEF$ có đường chéo chính $AD={{2*a}}$ cm. Đường chéo chính $BE$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$BE$ là cả đường chéo chính, không phải một nửa.}
+\saithuong{{{4*a}}}{Ba đường chéo chính bằng nhau, không gấp đôi nhau.}
+\loigiai{Ba đường chéo chính bằng nhau nên $BE=AD={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Hình vuông $ABCD$ có hai đường chéo $AC$ và $BD$. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\dong{$AB=BC$.}
+\dong{$AC=BD$.}
+\dongsai{$AC=AB$.}{Đường chéo $AC$ dài hơn cạnh $AB$.}
+\loigiai{Các cạnh bằng nhau, hai đường chéo bằng nhau, nhưng đường chéo dài hơn cạnh.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Lục giác đều $MNPQRS$ có đường chéo chính là đoạn nào?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){P}
+\tkzDefPoint(0.76,1.3164){N}
+\tkzDefPoint(-0.76,1.3164){M}
+\tkzDefPoint(-1.52,0){S}
+\tkzDefPoint(-0.76,-1.3164){R}
+\tkzDefPoint(0.76,-1.3164){Q}
+\tkzDrawPolygon(P,N,M,S,R,Q)
+\tkzLabelPoint[right](P){$P$}
+\tkzLabelPoint[above right](N){$N$}
+\tkzLabelPoint[above left](M){$M$}
+\tkzLabelPoint[left](S){$S$}
+\tkzLabelPoint[below left](R){$R$}
+\tkzLabelPoint[below right](Q){$Q$}
+\end{tikzpicture}
+\choice{\True $NR$}{$MP$ \sai{$M$ và $P$ không phải hai đỉnh đối diện.}}{$RS$ \sai{$RS$ là một cạnh.}}
+\loigiai{$N$ và $R$ là hai đỉnh đối diện.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Vẽ tam giác đều, hình vuông}
+\muctieu{Chọn đúng số đo và xếp đúng thứ tự các bước vẽ tam giác đều, hình vuông.}
+\yccd{6.H1 · Vẽ được tam giác đều, hình vuông bằng dụng cụ học tập.}
+\kinang{k6-b18:2}
+
+\mannho{Chọn số đo để vẽ}
+
+\begin{exdien}
+\muc{1}
+Khi vẽ tam giác đều, em dùng ê ke có góc \dien{$60^\circ$}.
+\thenhieu{$45^\circ$}{$30^\circ$}
+\loigiai{Mỗi góc của tam giác đều bằng $60^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm. Bước đầu vẽ đoạn thẳng $AB$ dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Đó là tổng ba cạnh.}
+\loigiai{Đoạn $AB$ là một cạnh nên $AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Để vẽ góc của hình vuông, em dùng phần nào của ê ke?
+\choice{\True Góc vuông của ê ke}{Góc $60^\circ$ của ê ke \sai{Góc $60^\circ$ dùng để vẽ tam giác đều.}}{Góc $45^\circ$ của ê ke \sai{Bốn góc của hình vuông không phải góc $45^\circ$.}}
+\loigiai{Bốn góc của hình vuông đều là góc vuông.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Vẽ hình vuông $ABCD$ có $AB={{a}}$ cm. Điền độ dài các cạnh theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\oso{$AD=$}{{{a}}}
+\oso{$BC=$}{{{a}}}
+\loigiai{Bốn cạnh của hình vuông bằng nhau nên $AD=BC={{a}}$ cm.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi việc với dụng cụ phù hợp.
+\pair{Đo độ dài đoạn thẳng}{Thước thẳng có vạch chia}
+\pair{Vẽ góc vuông}{Ê ke}
+\pair{Vẽ đường tròn}{Compa}
+\loigiai{Thước đo độ dài, ê ke vẽ góc vuông, compa vẽ đường tròn.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Đã vẽ cạnh $AB$ của tam giác đều $ABC$. Cần vẽ góc $60^\circ$ ở những đỉnh nào để tìm được $C$?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(0.9,1.56){x}
+\tkzDefPoint(1.7,1.56){y}
+\tkzDrawSegments(A,B)
+\tkzDrawSegments[dashed](A,x B,y)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\choice{\True Đỉnh $A$ và đỉnh $B$}{Chỉ đỉnh $A$ \sai{Một tia chưa đủ để biết $C$ nằm ở đâu trên tia đó.}}
+\loigiai{Hai tia vẽ từ $A$ và $B$ cắt nhau tại $C$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+Vẽ tam giác đều bằng compa, cạnh ${{a}}$ cm. Cần mở compa bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Khẩu độ compa bằng khoảng cách từ $A$ đến $C$, tức là một cạnh.}
+\loigiai{Điểm $C$ cách $A$ và $B$ một khoảng bằng cạnh, nên mở compa ${{a}}$ cm.}
+\end{exfb}
+
+\mannho{Xếp các bước vẽ}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Xếp các bước vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.3){C}
+\tkzDefPoint(-1.1258,-0.65){A}
+\tkzDefPoint(1.1258,-0.65){B}
+\tkzDrawPolygon(C,A,B)
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\buoc{Vẽ đoạn thẳng $AB={{a}}$ cm.}
+\buoc{Vẽ góc $BAx$ và góc $ABy$ cùng bằng $60^\circ$.}
+\buoc{Hai tia $Ax$ và $By$ cắt nhau tại $C$.}
+\loigiai{Có cạnh $AB$ trước, rồi vẽ hai góc, cuối cùng được đỉnh $C$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Xếp các bước vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){A}
+\tkzDefPoint(1.2,-1.2){B}
+\tkzDefPoint(1.2,1.2){C}
+\tkzDefPoint(-1.2,1.2){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\buoc{Vẽ đoạn thẳng $AB={{a}}$ cm.}
+\buoc{Vẽ $AD$, $BC$ vuông góc với $AB$ và cùng dài ${{a}}$ cm.}
+\buoc{Nối $C$ với $D$.}
+\loigiai{Vẽ một cạnh, rồi hai cạnh vuông góc với nó, cuối cùng nối cạnh thứ tư.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Vẽ hình vuông $ABCD$, đã có ba cạnh $AB$, $AD$, $BC$. Bước tiếp theo là gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2,2){C}
+\tkzDefPoint(0,2){D}
+\tkzDrawSegments(A,B A,D B,C)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True Nối $C$ với $D$}{Nối $B$ với $D$ \sai{$BD$ là đường chéo, không phải cạnh.}}{Nối $A$ với $C$ \sai{$AC$ là đường chéo, không phải cạnh.}}
+\loigiai{Còn thiếu cạnh $CD$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Xếp các bước vẽ tam giác đều $MNP$ cạnh ${{a}}$ cm bằng compa.
+\begin{tikzpicture}
+\tkzDefPoint(0,1.3){P}
+\tkzDefPoint(-1.1258,-0.65){M}
+\tkzDefPoint(1.1258,-0.65){N}
+\tkzDrawPolygon(P,M,N)
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\end{tikzpicture}
+\buoc{Vẽ đoạn thẳng $MN={{a}}$ cm.}
+\buoc{Vẽ hai đường tròn tâm $M$, tâm $N$ cùng bán kính ${{a}}$ cm.}
+\buoc{Lấy giao điểm $P$, nối $P$ với $M$ và $N$.}
+\loigiai{$P$ cách $M$ và $N$ cùng ${{a}}$ cm nên ba cạnh bằng nhau.}
+\end{exsx}
+
+\begin{exdien}
+\muc{2}
+Vẽ hình vuông $ABCD$. Sau khi vẽ $AB$, em vẽ đường thẳng qua $A$ và \dien{vuông góc} với $AB$.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(0,2){x}
+\tkzDrawSegments(A,B)
+\tkzDrawSegments[dashed](A,x)
+\tkzMarkRightAngle[size=.2](B,A,x)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\thenhieu{song song}
+\loigiai{Góc ở đỉnh $A$ của hình vuông là góc vuông.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Vẽ tam giác đều $ABC$, đã có $AB$ và hai tia trong hình. Đỉnh $C$ nằm ở đâu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.4,0){B}
+\tkzDefPoint(1.45,2.51){x}
+\tkzDefPoint(0.95,2.51){y}
+\tkzDrawSegments(A,B A,x B,y)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\choice{\True Giao điểm của hai tia}{Trung điểm của $AB$ \sai{Ba đỉnh của tam giác không cùng nằm trên một đường thẳng.}}
+\loigiai{$C$ nằm trên cả hai tia nên là giao điểm của chúng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Vẽ hình vuông $ABCD$. Nối mỗi bước với kết quả của bước đó.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){A}
+\tkzDefPoint(1.2,-1.2){B}
+\tkzDefPoint(1.2,1.2){C}
+\tkzDefPoint(-1.2,1.2){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\pair{Bước $1$}{Có cạnh $AB$}
+\pair{Bước $2$}{Có thêm hai cạnh $AD$ và $BC$}
+\pair{Bước $3$}{Có đủ bốn cạnh}
+\loigiai{Vẽ $AB$, rồi vẽ $AD$ và $BC$, cuối cùng nối $C$ với $D$.}
+\end{exmatch}
+
+\mannho{Tìm bước sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Vẽ hình vuông $ABCD$ cạnh ${{a}}$ cm. Chạm vào bước sai.
+\dong{Vẽ $AB={{a}}$ cm.}
+\dongsai{Vẽ $AD$ vuông góc với $AB$, $AD={{a+1}}$ cm.}{Bốn cạnh của hình vuông phải bằng nhau.}
+\dong{Vẽ $BC$ vuông góc với $AB$, $BC={{a}}$ cm.}
+\dong{Nối $C$ với $D$.}
+\loigiai{Cần lấy $AD=AB={{a}}$ cm.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm. Chạm vào bước sai.
+\dong{Vẽ $AB={{a}}$ cm.}
+\dong{Vẽ góc $BAx$ bằng $60^\circ$.}
+\dongsai{Vẽ góc $ABy$ bằng $90^\circ$.}{Ba góc của tam giác đều đều bằng $60^\circ$.}
+\dong{Hai tia $Ax$ và $By$ cắt nhau tại $C$.}
+\loigiai{Góc $ABy$ cũng phải bằng $60^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Bạn Hoa muốn vẽ hình vuông $ABCD$ nhưng được hình bên. Bạn đã vẽ sai điều gì?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(2.7,1.87){C}
+\tkzDefPoint(0.7,1.87){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\tkzLabelPoint[above right](C){$C$}
+\tkzLabelPoint[above left](D){$D$}
+\end{tikzpicture}
+\choice{\True $AD$ không vuông góc với $AB$}{Hai cạnh $AB$ và $CD$ không bằng nhau \sai{Trong hình, $AB$ và $CD$ vẫn dài bằng nhau.}}
+\loigiai{Góc ở đỉnh $A$ không phải góc vuông.}
+\end{ex}
+
+\begin{extf}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Bạn Nam vẽ tam giác $ABC$ có $AB={{a}}$ cm, góc $A$ và góc $B$ cùng bằng $60^\circ$. Mỗi ý sau đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(0,1.3){C}
+\tkzDefPoint(-1.1258,-0.65){A}
+\tkzDefPoint(1.1258,-0.65){B}
+\tkzDrawPolygon(C,A,B)
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelPoint[below left](A){$A$}
+\tkzLabelPoint[below right](B){$B$}
+\end{tikzpicture}
+\choiceTF{\True Tam giác $ABC$ là tam giác đều.}{$AC={{2*a}}$ cm. \sai{Ba cạnh bằng nhau nên $AC$ bằng $AB$.}}
+\loigiai{Vẽ như vậy được tam giác đều cạnh ${{a}}$ cm.}
+\end{extf}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Bạn Lan vẽ tam giác đều cạnh ${{a}}$ cm. Đo đúng thì tổng ba cạnh là bao nhiêu xentimét?
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Đó là độ dài một cạnh.}
+\saithuong{{{4*a}}}{Tam giác chỉ có ba cạnh.}
+\loigiai{Ba cạnh cùng dài ${{a}}$ cm nên tổng là $3\cdot {{a}}={{3*a}}$ cm.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Vẽ xong hình bốn cạnh $ABCD$. Dấu hiệu nào cho biết hình vẽ chưa phải hình vuông?
+\nhom{Chắc chắn vẽ sai}{$AB={{a}}$ cm, $BC={{a+1}}$ cm \sai{Hai cạnh này không bằng nhau.}}{Góc $A$ bằng $80^\circ$ \sai{Góc của hình vuông phải bằng $90^\circ$.}}
+\nhom{Phù hợp với hình vuông}{$AB=CD={{a}}$ cm \sai{Các cạnh của hình vuông bằng nhau.}}{Góc $B$ bằng $90^\circ$ \sai{Góc của hình vuông là góc vuông.}}
+\loigiai{Hình vuông có bốn cạnh bằng nhau và bốn góc $90^\circ$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Vẽ tam giác đều $ABC$ cạnh ${{a}}$ cm bằng compa. Chạm vào bước sai.
+\dong{Vẽ $AB={{a}}$ cm.}
+\dong{Vẽ đường tròn tâm $A$, bán kính ${{a}}$ cm.}
+\dongsai{Vẽ đường tròn tâm $B$, bán kính ${{a-1}}$ cm.}{$BC$ phải bằng $AB$ nên hai bán kính phải bằng nhau.}
+\dong{Lấy một giao điểm làm đỉnh $C$.}
+\loigiai{Hai đường tròn cùng có bán kính ${{a}}$ cm.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Ghép lục giác đều từ tam giác đều}
+\muctieu{Ghép sáu tam giác đều thành lục giác đều và tính cạnh, đường chéo chính, chu vi.}
+\yccd{6.H1 · Tạo lập được lục giác đều thông qua việc lắp ghép các tam giác đều.}
+\kinang{k6-b18:3}
+
+\mannho{Đếm mảnh ghép}
+
+\begin{exfb}
+\muc{1}
+Hình lục giác đều này được ghép từ bao nhiêu tam giác đều nhỏ?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E C,F)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Đếm lại các tam giác nhỏ quanh điểm ở giữa.}
+\loigiai{Quanh điểm ở giữa có $6$ tam giác đều nhỏ.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 5)
+Đã ghép ${{a}}$ tam giác đều quanh một điểm. Cần thêm mấy tam giác để được lục giác đều?
+\choice{\True ${{6-a}}$ tam giác}{${{7-a}}$ tam giác \sai{Lục giác đều chỉ cần $6$ tam giác đều.}}{${{8-a}}$ tam giác \sai{Lục giác đều chỉ cần $6$ tam giác đều.}}
+\loigiai{Lục giác đều cần $6$ tam giác đều, còn thiếu $6-{{a}}={{6-a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hình ghép đang có \dien{$4$} tam giác đều, cần thêm \dien{$2$} tam giác đều để thành lục giác đều.
+\begin{tikzpicture}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(0.75,1.299){B}
+\tkzDefPoint(-0.75,1.299){A}
+\tkzDefPoint(-1.5,0){F}
+\tkzDefPoint(-0.75,-1.299){E}
+\tkzDefPoint(0,0){O}
+\tkzDrawSegments(C,B B,A A,F F,E O,C O,B O,A O,F O,E)
+\end{tikzpicture}
+\thenhieu{$3$}{$1$}
+\loigiai{Hình có $4$ tam giác, còn thiếu $6-4=2$ tam giác.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(2, 5)
+Ghép ${{b}}$ hình lục giác đều rời nhau, mỗi hình từ $6$ tam giác đều nhỏ. Cần bao nhiêu tam giác đều nhỏ?
+\shortans{{{6*b}}}
+\saithuong{{{3*b}}}{Mỗi lục giác đều cần $6$ tam giác đều.}
+\loigiai{Cần $6\cdot {{b}}={{6*b}}$ tam giác đều.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Ghép các tam giác đều nhỏ bằng nhau, cạnh sát cạnh. Xếp mỗi hình ghép vào đúng nhóm.
+\nhom{Là lục giác đều}{$6$ tam giác quanh một điểm \sai{Sáu tam giác quanh một điểm tạo đủ sáu cạnh bằng nhau.}}
+\nhom{Không là lục giác đều}{$3$ tam giác quanh một điểm \sai{Mới được một nửa lục giác đều.}}{$2$ tam giác chung một cạnh \sai{Hình này chỉ có bốn cạnh.}}
+\loigiai{Chỉ khi ghép đủ $6$ tam giác quanh một điểm mới được lục giác đều.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Ghép $3$ tam giác đều như hình, được hình gì?
+\begin{tikzpicture}
+\tkzDefPoint(1.5,0){C}
+\tkzDefPoint(0.75,1.299){B}
+\tkzDefPoint(-0.75,1.299){A}
+\tkzDefPoint(-1.5,0){F}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F)
+\tkzDrawSegments(O,B O,A)
+\end{tikzpicture}
+\choice{\True Một nửa lục giác đều}{Một tam giác đều lớn \sai{Hình ghép có bốn cạnh, không phải ba cạnh.}}
+\loigiai{Thêm $3$ tam giác đều nữa thì được lục giác đều.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(1, 2, 4, 5)
+Một chiếc bánh lục giác đều được cắt thành $6$ miếng tam giác đều như nhau. Đã ăn ${{a}}$ miếng, còn mấy miếng?
+\shortans{{{6-a}}}
+\saithuong{{{a}}}{Đó là số miếng đã ăn.}
+\loigiai{Còn $6-{{a}}={{6-a}}$ miếng.}
+\end{exfb}
+
+\mannho{Cạnh và đường chéo chính}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Lục giác đều ghép từ $6$ tam giác đều cạnh ${{a}}$ cm. Cạnh $AB$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\tkzLabelPoint[below=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài đường chéo chính.}
+\loigiai{$AB$ là một cạnh của tam giác đều nhỏ nên $AB={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Lục giác đều $ABCDEF$ ghép từ $6$ tam giác đều cạnh ${{a}}$ cm. Đường chéo chính $AD$ dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\tkzLabelPoint[below=5pt](O){$O$}
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{$AD$ gồm hai đoạn $OA$ và $OD$.}
+\saithuong{{{3*a}}}{$AD$ chỉ gồm hai cạnh của tam giác nhỏ.}
+\loigiai{$AD=OA+OD={{a}}+{{a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Các tam giác nhỏ trong hình đều có cạnh ${{a}}$ cm. Xếp mỗi đoạn thẳng vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\tkzLabelPoint[below=5pt](O){$O$}
+\end{tikzpicture}
+\nhom{Dài ${{a}}$ cm}{$OB$ \sai{$OB$ là cạnh của tam giác nhỏ.}}{$CD$ \sai{$CD$ là cạnh của tam giác nhỏ.}}
+\nhom{Dài ${{2*a}}$ cm}{$BE$ \sai{$BE$ gồm $OB$ và $OE$.}}{$CF$ \sai{$CF$ gồm $OC$ và $OF$.}}
+\loigiai{Đường chéo chính dài gấp đôi cạnh.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+Đường chéo chính của lục giác đều dài gấp \dien{$2$} lần cạnh của nó.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\thenhieu{$3$}{$6$}
+\loigiai{Đường chéo chính gồm hai cạnh của tam giác đều nhỏ.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Lục giác đều có đường chéo chính dài ${{2*a}}$ cm. Cạnh của nó dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Cạnh ngắn hơn đường chéo chính.}
+\saithuong{{{2*a}}}{Đó là độ dài đường chéo chính.}
+\loigiai{Cạnh dài ${{2*a}}:2={{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Lục giác đều $ABCDEF$ có cạnh ${{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E C,F)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\tkzLabelPoint[below=5pt](O){$O$}
+\end{tikzpicture}
+\dong{$OA={{a}}$ cm.}
+\dongsai{$BE={{a}}$ cm.}{$BE$ là đường chéo chính, gồm $OB$ và $OE$.}
+\dong{$AD=CF$.}
+\loigiai{$BE=2\cdot {{a}}={{2*a}}$ cm.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Lục giác đều có cạnh ${{a}}$ cm. Nối mỗi đoạn thẳng với độ dài.
+\pair{Một cạnh}{${{a}}$ cm}
+\pair{Đường chéo chính}{${{2*a}}$ cm}
+\pair{Tổng ba đường chéo chính}{${{6*a}}$ cm}
+\loigiai{Đường chéo chính dài ${{2*a}}$ cm, ba đường chéo chính dài $3\cdot {{2*a}}={{6*a}}$ cm.}
+\end{exmatch}
+
+\mannho{Chu vi hình ghép}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Lục giác đều cạnh ${{a}}$ cm có chu vi bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\shortans{{{6*a}}}
+\saithuong{{{4*a}}}{Lục giác đều có sáu cạnh.}
+\saithuong{{{12*a}}}{Chỉ tính sáu cạnh bao quanh hình.}
+\loigiai{Chu vi là $6\cdot {{a}}={{6*a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Các hình sau cùng có cạnh ${{a}}$ cm. Nối mỗi hình với chu vi.
+\pair{Tam giác đều}{${{3*a}}$ cm}
+\pair{Hình vuông}{${{4*a}}$ cm}
+\pair{Lục giác đều}{${{6*a}}$ cm}
+\loigiai{Chu vi bằng số cạnh nhân với độ dài một cạnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+Hai tam giác đều cạnh $4$ cm ghép sát nhau. Chu vi hình ghép là bao nhiêu?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){a}
+\tkzDefPoint(2,0){b}
+\tkzDefPoint(1,1.732){c}
+\tkzDefPoint(3,1.732){d}
+\tkzDrawPolygon(a,b,d,c)
+\tkzDrawSegments(b,c)
+\node at (1,-0.3) {$4$ cm};
+\end{tikzpicture}
+\choice{\True $16$ cm}{$24$ cm \sai{Cạnh ghép ở bên trong không tính vào chu vi.}}{$20$ cm \sai{Hình ghép có bốn cạnh bao quanh.}}
+\loigiai{Hình ghép có $4$ cạnh bao quanh, chu vi là $4\cdot 4=16$ cm.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Lục giác đều có chu vi ${{6*a}}$ cm. Mỗi cạnh dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{36*a}}}{Cần chia chu vi cho số cạnh.}
+\loigiai{Mỗi cạnh dài ${{6*a}}:6={{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Tính chu vi lục giác đều cạnh ${{a}}$ cm. Chạm vào dòng sai.
+\dong{Lục giác đều có $6$ cạnh bằng nhau.}
+\dongsai{Chu vi là $6+{{a}}={{6+a}}$ cm.}{Cần nhân số cạnh với độ dài một cạnh.}
+\loigiai{Chu vi là $6\cdot {{a}}={{6*a}}$ cm.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Lục giác đều ghép từ $6$ tam giác đều. Chu vi lục giác gấp \dien{$2$} lần chu vi một tam giác nhỏ.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D B,E C,F)
+\end{tikzpicture}
+\thenhieu{$6$}{$3$}
+\loigiai{Lục giác có $6$ cạnh, tam giác có $3$ cạnh cùng độ dài, nên gấp $6:3=2$ lần.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10, 11, 12, 15, 20)
+Dán ruy băng quanh mép chiếc hộp có mặt hình lục giác đều cạnh ${{a}}$ cm. Cần ruy băng dài bao nhiêu xentimét?
+\shortans{{{6*a}}}
+\saithuong{{{3*a}}}{Mép hộp có sáu cạnh.}
+\loigiai{Độ dài ruy băng bằng chu vi, $6\cdot {{a}}={{6*a}}$ cm.}
+\end{exfb}
+
+\mannho{Đi ngược từ kết quả}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+Lục giác đều có đường chéo chính ${{2*a}}$ cm. Tính chu vi của nó theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[left](F){$F$}
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](D){$D$}
+\end{tikzpicture}
+\shortans{{{6*a}}}
+\saithuong{{{12*a}}}{Cần tìm cạnh trước, cạnh bằng nửa đường chéo chính.}
+\loigiai{Cạnh dài ${{2*a}}:2={{a}}$ cm. Chu vi là $6\cdot {{a}}={{6*a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(2, 3, 4, 5, 10)
+Lục giác đều có chu vi ${{6*a}}$ cm. Tính độ dài đường chéo chính theo xentimét.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là độ dài một cạnh.}
+\saithuong{{{3*a}}}{Đường chéo chính gấp đôi cạnh.}
+\loigiai{Cạnh dài ${{a}}$ cm nên đường chéo chính dài $2\cdot {{a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{3}
+%@ a = ngaunhien(2, 5)
+Nối mỗi lục giác đều với chu vi của nó.
+\pair{Cạnh ${{a}}$ cm}{${{6*a}}$ cm}
+\pair{Đường chéo chính ${{2*a+2}}$ cm}{${{6*a+6}}$ cm}
+\pair{Cạnh ${{a+2}}$ cm}{${{6*a+12}}$ cm}
+\loigiai{Tìm cạnh rồi nhân với $6$. Hình thứ hai có cạnh ${{a+1}}$ cm.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(2, 8)
+Một tam giác đều có chu vi ${{3*a}}$ cm. Ghép $6$ tam giác như thế thành lục giác đều. Tính chu vi lục giác theo xentimét.
+\shortans{{{6*a}}}
+\saithuong{{{18*a}}}{Các cạnh nằm bên trong không tính vào chu vi.}
+\loigiai{Cạnh dài ${{a}}$ cm nên chu vi lục giác là $6\cdot {{a}}={{6*a}}$ cm.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b18:1}
+Nối mỗi hình với đặc điểm của nó.
+\pair{Tam giác đều}{Ba góc bằng $60^\circ$}
+\pair{Hình vuông}{Bốn góc vuông}
+\pair{Lục giác đều}{Sáu góc bằng $120^\circ$}
+\loigiai{Số đo một góc lần lượt là $60^\circ$, $90^\circ$, $120^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b18:3}
+%@ a = chon(10, 12, 15, 20)
+Lát một viên gạch lục giác đều cạnh ${{a}}$ cm. Khoảng cách giữa hai đỉnh đối diện là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(1.52,0){C}
+\tkzDefPoint(0.76,1.3164){B}
+\tkzDefPoint(-0.76,1.3164){A}
+\tkzDefPoint(-1.52,0){F}
+\tkzDefPoint(-0.76,-1.3164){E}
+\tkzDefPoint(0.76,-1.3164){D}
+\tkzDrawPolygon(C,B,A,F,E,D)
+\tkzDrawSegments(A,D)
+\end{tikzpicture}
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đó là độ dài cạnh viên gạch.}
+\loigiai{Đường chéo chính dài gấp đôi cạnh, $2\cdot {{a}}={{2*a}}$ cm.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k6-b18:2}
+%@ a = ngaunhien(3, 8)
+Xếp các bước vẽ hình vuông $MNPQ$ cạnh ${{a}}$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){M}
+\tkzDefPoint(1.2,-1.2){N}
+\tkzDefPoint(1.2,1.2){P}
+\tkzDefPoint(-1.2,1.2){Q}
+\tkzDrawPolygon(M,N,P,Q)
+\tkzLabelPoint[below left](M){$M$}
+\tkzLabelPoint[below right](N){$N$}
+\tkzLabelPoint[above right](P){$P$}
+\tkzLabelPoint[above left](Q){$Q$}
+\end{tikzpicture}
+\buoc{Vẽ đoạn thẳng $MN={{a}}$ cm.}
+\buoc{Vẽ $MQ$, $NP$ vuông góc với $MN$ và cùng dài ${{a}}$ cm.}
+\buoc{Nối $P$ với $Q$.}
+\loigiai{Vẽ $MN$, rồi hai cạnh vuông góc với $MN$, cuối cùng nối $PQ$.}
+\end{exsx}
+
+\begin{extf}
+\muc{2}
+\kn{k6-b18:1}
+%@ a = ngaunhien(3, 9)
+Hình vuông $ABCD$ có cạnh ${{a}}$ cm. Mỗi ý sau đúng hay sai?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\choiceTF{\True $AC=BD$.}{$AC={{a}}$ cm. \sai{Đường chéo dài hơn cạnh của hình vuông.}}
+\loigiai{Hai đường chéo bằng nhau và dài hơn cạnh.}
+\end{extf}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b18:3}
+Hình ngôi sao sáu cánh ghép từ một lục giác đều và $6$ tam giác đều nhỏ như hình. Chia cả lục giác, có tất cả bao nhiêu tam giác đều nhỏ?
+\begin{tikzpicture}
+\tkzDefPoint(1,0){a0}
+\tkzDefPoint(0.5,0.866){a1}
+\tkzDefPoint(-0.5,0.866){a2}
+\tkzDefPoint(-1,0){a3}
+\tkzDefPoint(-0.5,-0.866){a4}
+\tkzDefPoint(0.5,-0.866){a5}
+\tkzDefPoint(1.5,0.866){b0}
+\tkzDefPoint(0,1.732){b1}
+\tkzDefPoint(-1.5,0.866){b2}
+\tkzDefPoint(-1.5,-0.866){b3}
+\tkzDefPoint(0,-1.732){b4}
+\tkzDefPoint(1.5,-0.866){b5}
+\tkzDrawPolygon(a0,a1,a2,a3,a4,a5)
+\tkzDrawSegments(a0,b0 a1,b1 a2,b2 a3,b3 a4,b4 a5,b5 b0,a1 b1,a2 b2,a3 b3,a4 b4,a5 b5,a0)
+\end{tikzpicture}
+\choice{\True $12$}{$6$ \sai{Lục giác ở giữa cũng chia được thành $6$ tam giác nhỏ.}}{$7$ \sai{Lục giác ở giữa gồm nhiều tam giác nhỏ, không phải một.}}
+\loigiai{Lục giác gồm $6$ tam giác, thêm $6$ cánh, được $12$ tam giác.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b18:3}
+%@ a = chon(4, 5, 7, 8, 10)
+Uốn sợi dây dài ${{6*a}}$ cm thành một lục giác đều, không thừa dây. Mỗi cạnh dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Lục giác đều có sáu cạnh, không phải ba cạnh.}
+\loigiai{Mỗi cạnh dài ${{6*a}}:6={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b18:1}
+%@ a = chon(1, 2, 3, 5)
+Một tam giác đều và một hình vuông có chu vi bằng nhau. Cạnh tam giác dài ${{4*a}}$ cm. Cạnh hình vuông dài bao nhiêu xentimét?
+\shortans{{{3*a}}}
+\saithuong{{{4*a}}}{Chu vi bằng nhau, không phải cạnh bằng nhau.}
+\loigiai{Chu vi là $3\cdot {{4*a}}={{12*a}}$ cm. Cạnh hình vuông dài ${{12*a}}:4={{3*a}}$ cm.}
+\end{exfb}
+
+\end{tram}
