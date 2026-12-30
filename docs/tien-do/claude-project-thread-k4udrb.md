@@ -20,9 +20,7 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 Soạn và soát đủ 7 bài, dịch thử hình, rồi nạp lên app một lượt trên máy thầy.
 
 ## Còn lại
-- [x] Bài 17
-- [ ] Bài 18, 19 (biểu đồ)
-- [ ] Bài 20, 21, 22, 23
+- [x] Bài 17–23 đã soạn, máy kiểm đạt
 - [ ] Soát từng câu, dịch thử hình
 - [ ] Nạp lên app
 
