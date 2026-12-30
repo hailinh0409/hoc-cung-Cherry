@@ -1,0 +1,1709 @@
+% =====================================================================
+% Toán 6 · Chương IX. Dữ liệu và xác suất thực nghiệm
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b41 · phan: thong-ke
+% =====================================================================
+\chude{Biểu đồ cột kép}
+
+\begin{tram}{Đọc biểu đồ cột kép}
+\muctieu{Dùng chú giải để đọc đúng từng cột trong mỗi nhóm.}
+\yccd{6.S2 · Đọc và mô tả được các dữ liệu ở dạng biểu đồ cột kép.}
+\kinang{k6-b41:1}
+
+\mannho{Đọc chú giải}
+
+\begin{ex}
+\muc{1}
+Cột màu cam cho biết điều gì?
+\begin{tikzpicture}[x=1.4cm,y=0.34cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {12};
+\draw[gray!26] (0,7)--(4.32,7);
+\node[left] at (0,7) {14};
+\draw[gray!26] (0,8)--(4.32,8);
+\node[left] at (0,8) {16};
+\draw[gray!26] (0,9)--(4.32,9);
+\node[left] at (0,9) {18};
+\draw[gray!26] (0,10)--(4.32,10);
+\node[left] at (0,10) {20};
+\draw[gray!26] (0,11)--(4.32,11);
+\node[left] at (0,11) {22};
+\fill[blue!52] (0.88,0) rectangle (1.24,10);
+\fill[orange!85] (1.24,0) rectangle (1.6,9);
+\node[below] at (1.24,0) {6A};
+\fill[blue!52] (2.12,0) rectangle (2.48,8);
+\fill[orange!85] (2.48,0) rectangle (2.84,10);
+\node[below] at (2.48,0) {6B};
+\fill[blue!52] (3.36,0) rectangle (3.72,9);
+\fill[orange!85] (3.72,0) rectangle (4.08,7);
+\node[below] at (3.72,0) {6C};
+\draw[->] (0,0)--(0,11.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,11.68) {Số học sinh};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Nam};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Nữ};
+\end{tikzpicture}
+\choice{\True Số học sinh nữ}{Số học sinh nam \sai{Chú giải cho biết cột màu xanh ứng với nam.}}{Số học sinh cả lớp \sai{Mỗi cột chỉ ứng với một nhóm trong chú giải.}}
+\loigiai{Chú giải ghi màu cam ứng với Nữ.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tổ Một dùng cột màu \dien{xanh} cho số sách và cột màu \dien{cam} cho số vở.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.08,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(3.08,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(3.08,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(3.08,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(3.08,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(3.08,6);
+\node[left] at (0,6) {12};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,5);
+\node[below] at (1.24,0) {Tổ Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,2);
+\node[below] at (2.48,0) {Tổ Hai};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.2,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số lượng};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Sách};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Vở};
+\end{tikzpicture}
+\thenhieu{đỏ}
+\loigiai{Xem màu của từng ô trong chú giải.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phần của biểu đồ với điều nó cho biết.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {12};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,2);
+\node[below] at (1.24,0) {6A};
+\fill[blue!52] (2.12,0) rectangle (2.48,3);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {6B};
+\fill[blue!52] (3.36,0) rectangle (3.72,5);
+\fill[orange!85] (3.72,0) rectangle (4.08,3);
+\node[below] at (3.72,0) {6C};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số cây};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Cam};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Bưởi};
+\end{tikzpicture}
+\pair{Chú giải}{Mỗi màu ứng với dãy số liệu nào}
+\pair{Trục ngang}{Tên các lớp}
+\pair{Trục dọc}{Số cây}
+\loigiai{Muốn đọc đúng thì xem chú giải trước.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ n = ngaunhien(3, 7)
+Biểu đồ cột kép có ${{n}}$ nhóm cột. Biểu đồ có tất cả bao nhiêu cột?
+\shortans{{{2*n}}}
+\saithuong{{{n}}}{Mỗi nhóm có hai cột.}
+\loigiai{Mỗi nhóm có $2$ cột nên có $2\cdot{{n}}={{2*n}}$ cột.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Muốn biết số vé trẻ em ngày thứ Ba thì xem cột nào?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.08,1);
+\node[left] at (0,1) {10};
+\draw[gray!26] (0,2)--(3.08,2);
+\node[left] at (0,2) {20};
+\draw[gray!26] (0,3)--(3.08,3);
+\node[left] at (0,3) {30};
+\draw[gray!26] (0,4)--(3.08,4);
+\node[left] at (0,4) {40};
+\draw[gray!26] (0,5)--(3.08,5);
+\node[left] at (0,5) {50};
+\draw[gray!26] (0,6)--(3.08,6);
+\node[left] at (0,6) {60};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,2);
+\node[below] at (1.24,0) {Hai};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,5);
+\node[below] at (2.48,0) {Ba};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.2,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số vé};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Người lớn};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Trẻ em};
+\end{tikzpicture}
+\choice{\True Cột màu cam ở nhóm Ba}{Cột màu xanh ở nhóm Ba \sai{Màu xanh ứng với vé người lớn.}}{Cột màu cam ở nhóm Hai \sai{Đây là vé trẻ em của ngày thứ Hai.}}
+\loigiai{Chọn đúng nhóm, rồi chọn đúng màu.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai về biểu đồ.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {12};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {An};
+\fill[blue!52] (2.12,0) rectangle (2.48,3);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {Bình};
+\fill[blue!52] (3.36,0) rectangle (3.72,5);
+\fill[orange!85] (3.72,0) rectangle (4.08,2);
+\node[below] at (3.72,0) {Chi};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số điểm tốt};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Toán};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Văn};
+\end{tikzpicture}
+\dong{Biểu đồ có $3$ nhóm cột.}
+\dongsai{Màu xanh ứng với môn Văn.}{Hãy xem lại chú giải.}
+\dong{Trục dọc ghi số điểm tốt.}
+\loigiai{Theo chú giải, màu xanh ứng với môn Toán.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(5, 7, 9)
+Biểu đồ cột kép có tất cả ${{2*n}}$ cột, mỗi nhóm hai cột. Có mấy nhóm?
+\shortans{{{n}}}
+\saithuong{{{2*n}}}{Đây là số cột, mỗi nhóm có hai cột.}
+\loigiai{Tính ${{2*n}}:2={{n}}$.}
+\end{exfb}
+
+\mannho{Đọc giá trị của từng cột}
+
+\begin{exfb}
+\muc{1}
+%@ i = ngaunhien(1, 4)
+Lớp 6A${{i}}$ có bao nhiêu bạn thích bơi?
+\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\small]
+\draw[gray!26] (0,1)--(5.56,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(5.56,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(5.56,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(5.56,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(5.56,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(5.56,6);
+\node[left] at (0,6) {30};
+\draw[gray!26] (0,7)--(5.56,7);
+\node[left] at (0,7) {35};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {6A1};
+\fill[blue!52] (2.12,0) rectangle (2.48,6);
+\fill[orange!85] (2.48,0) rectangle (2.84,5);
+\node[below] at (2.48,0) {6A2};
+\fill[blue!52] (3.36,0) rectangle (3.72,3);
+\fill[orange!85] (3.72,0) rectangle (4.08,4);
+\node[below] at (3.72,0) {6A3};
+\fill[blue!52] (4.6,0) rectangle (4.96,5);
+\fill[orange!85] (4.96,0) rectangle (5.32,2);
+\node[below] at (4.96,0) {6A4};
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(5.68,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số bạn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Bơi};
+\fill[orange!85] (2.98,-2.3) rectangle ++(.24,.6);
+\node[right] at (3.24,-2) {Chạy};
+\end{tikzpicture}
+\shortans{{{(i==1)*20+(i==2)*30+(i==3)*15+(i==4)*25}}}
+\saithuong{{{(i==1)*15+(i==2)*25+(i==3)*20+(i==4)*10}}}{Đây là số bạn thích chạy.}
+\loigiai{Đọc cột màu xanh ở nhóm 6A${{i}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ i = ngaunhien(1, 4)
+Ngày ${{i}}$ bán được bao nhiêu hộp sữa chua?
+\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\small]
+\draw[gray!26] (0,1)--(5.56,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(5.56,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(5.56,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(5.56,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(5.56,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(5.56,6);
+\node[left] at (0,6) {12};
+\draw[gray!26] (0,7)--(5.56,7);
+\node[left] at (0,7) {14};
+\draw[gray!26] (0,8)--(5.56,8);
+\node[left] at (0,8) {16};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,5);
+\node[below] at (1.24,0) {Ngày 1};
+\fill[blue!52] (2.12,0) rectangle (2.48,6);
+\fill[orange!85] (2.48,0) rectangle (2.84,3);
+\node[below] at (2.48,0) {Ngày 2};
+\fill[blue!52] (3.36,0) rectangle (3.72,3);
+\fill[orange!85] (3.72,0) rectangle (4.08,7);
+\node[below] at (3.72,0) {Ngày 3};
+\fill[blue!52] (4.6,0) rectangle (4.96,5);
+\fill[orange!85] (4.96,0) rectangle (5.32,4);
+\node[below] at (4.96,0) {Ngày 4};
+\draw[->] (0,0)--(0,8.65);
+\draw[->] (0,0)--(5.68,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,8.68) {Số hộp};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Sữa tươi};
+\fill[orange!85] (2.98,-2.3) rectangle ++(.24,.6);
+\node[right] at (3.24,-2) {Sữa chua};
+\end{tikzpicture}
+\shortans{{{(i==1)*10+(i==2)*6+(i==3)*14+(i==4)*8}}}
+\saithuong{{{(i==1)*8+(i==2)*12+(i==3)*6+(i==4)*10}}}{Đây là số hộp sữa tươi.}
+\loigiai{Đọc cột màu cam ở nhóm Ngày ${{i}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Tháng Năm, Hà Nội có \dien{$12$} ngày mưa, Đà Nẵng có \dien{$6$} ngày mưa.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {3};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {6};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {9};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {12};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {15};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {18};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,1);
+\node[below] at (1.24,0) {Tư};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,2);
+\node[below] at (2.48,0) {Năm};
+\fill[blue!52] (3.36,0) rectangle (3.72,5);
+\fill[orange!85] (3.72,0) rectangle (4.08,3);
+\node[below] at (3.72,0) {Sáu};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số ngày mưa};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Hà Nội};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Đà Nẵng};
+\end{tikzpicture}
+\thenhieu{$15$}{$9$}
+\loigiai{Màu xanh là Hà Nội, màu cam là Đà Nẵng.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Đội nào có $7$ trận thắng?
+\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {1};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {2};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {3};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {4};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {5};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {6};
+\draw[gray!26] (0,7)--(4.32,7);
+\node[left] at (0,7) {7};
+\draw[gray!26] (0,8)--(4.32,8);
+\node[left] at (0,8) {8};
+\fill[blue!52] (0.88,0) rectangle (1.24,7);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {Sao};
+\fill[blue!52] (2.12,0) rectangle (2.48,5);
+\fill[orange!85] (2.48,0) rectangle (2.84,7);
+\node[below] at (2.48,0) {Gió};
+\fill[blue!52] (3.36,0) rectangle (3.72,4);
+\fill[orange!85] (3.72,0) rectangle (4.08,6);
+\node[below] at (3.72,0) {Mây};
+\draw[->] (0,0)--(0,8.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,8.68) {Số trận};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Thắng};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Thua};
+\end{tikzpicture}
+\choice{\True Đội Sao}{Đội Gió \sai{Đội Gió có 5 trận thắng.}}{Đội Mây \sai{Đội Mây có 4 trận thắng.}}
+\loigiai{Đọc các cột màu xanh, cột của đội Sao ứng với $7$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cột với số liệu.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.4,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(3.4,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(3.4,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(3.4,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(3.4,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(3.4,6);
+\node[left] at (0,6) {30};
+\fill[blue!52] (1.04,0) rectangle (1.4,4);
+\fill[orange!85] (1.4,0) rectangle (1.76,3);
+\node[below] at (1.4,0) {Lớp 6A};
+\fill[blue!52] (2.44,0) rectangle (2.8,5);
+\fill[orange!85] (2.8,0) rectangle (3.16,2);
+\node[below] at (2.8,0) {Lớp 6B};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.52,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số học sinh};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Nam};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Nữ};
+\end{tikzpicture}
+\pair{Nam lớp 6A}{$20$}
+\pair{Nữ lớp 6A}{$15$}
+\pair{Nam lớp 6B}{$25$}
+\loigiai{Xem nhóm trước, rồi xem màu trong chú giải.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+Trong tuần Ba, bạn Hà đọc bao nhiêu trang?
+\begin{tikzpicture}[x=1.4cm,y=0.6cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {10};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {20};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {30};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {40};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {50};
+\fill[blue!52] (0.88,0) rectangle (1.24,2);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {Tuần Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,2);
+\node[below] at (2.48,0) {Tuần Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,3);
+\fill[orange!85] (3.72,0) rectangle (4.08,4.5);
+\node[below] at (3.72,0) {Tuần Ba};
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số trang};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Lan};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Hà};
+\end{tikzpicture}
+\shortans{45}
+\saithuong{40}{Đỉnh cột cao hơn vạch 40.}
+\saithuong{30}{Đây là số trang bạn Lan đọc.}
+\loigiai{Đỉnh cột màu cam ở chính giữa vạch $40$ và vạch $50$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng đọc sai.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {12};
+\fill[blue!52] (0.88,0) rectangle (1.24,2);
+\fill[orange!85] (1.24,0) rectangle (1.6,4);
+\node[below] at (1.24,0) {Tổ Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,3);
+\node[below] at (2.48,0) {Tổ Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,1);
+\fill[orange!85] (3.72,0) rectangle (4.08,5);
+\node[below] at (3.72,0) {Tổ Ba};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số bạn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Đàn};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Vẽ};
+\end{tikzpicture}
+\dong{Tổ Một có $4$ bạn học đàn.}
+\dongsai{Tổ Hai có $8$ bạn học vẽ.}{Đây là số bạn học đàn của tổ Hai.}
+\dong{Tổ Ba có $10$ bạn học vẽ.}
+\loigiai{Tổ Hai có $6$ bạn học vẽ.}
+\end{exloi}
+
+\mannho{So sánh hai cột trong một nhóm}
+
+\begin{exfb}
+\muc{2}
+Lớp 6B có số bạn nam nhiều hơn số bạn nữ bao nhiêu?
+\begin{tikzpicture}[x=1.4cm,y=0.32cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {12};
+\draw[gray!26] (0,7)--(4.32,7);
+\node[left] at (0,7) {14};
+\draw[gray!26] (0,8)--(4.32,8);
+\node[left] at (0,8) {16};
+\draw[gray!26] (0,9)--(4.32,9);
+\node[left] at (0,9) {18};
+\draw[gray!26] (0,10)--(4.32,10);
+\node[left] at (0,10) {20};
+\draw[gray!26] (0,11)--(4.32,11);
+\node[left] at (0,11) {22};
+\draw[gray!26] (0,12)--(4.32,12);
+\node[left] at (0,12) {24};
+\fill[blue!52] (0.88,0) rectangle (1.24,9);
+\fill[orange!85] (1.24,0) rectangle (1.6,10);
+\node[below] at (1.24,0) {6A};
+\fill[blue!52] (2.12,0) rectangle (2.48,11);
+\fill[orange!85] (2.48,0) rectangle (2.84,8);
+\node[below] at (2.48,0) {6B};
+\fill[blue!52] (3.36,0) rectangle (3.72,10);
+\fill[orange!85] (3.72,0) rectangle (4.08,9);
+\node[below] at (3.72,0) {6C};
+\draw[->] (0,0)--(0,12.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,12.68) {Số học sinh};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Nam};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Nữ};
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Mỗi khoảng trên trục dọc ứng với 2 bạn.}
+\saithuong{38}{Đây là tổng số bạn của lớp 6B.}
+\loigiai{Tính $22-16=6$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Ngày nào bán được nhiều kem hơn nước ép?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {30};
+\fill[blue!52] (0.88,0) rectangle (1.24,2);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {Hai};
+\fill[blue!52] (2.12,0) rectangle (2.48,5);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {Ba};
+\fill[blue!52] (3.36,0) rectangle (3.72,4);
+\fill[orange!85] (3.72,0) rectangle (4.08,4);
+\node[below] at (3.72,0) {Tư};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số lượng};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Kem};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Nước ép};
+\end{tikzpicture}
+\choice{\True Ngày thứ Ba}{Ngày thứ Hai \sai{Cột kem thấp hơn cột nước ép.}}{Ngày thứ Tư \sai{Hai cột cao bằng nhau.}}
+\loigiai{Chỉ ở nhóm Ba, cột màu xanh cao hơn cột màu cam.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(6, 10)
+%@ d = chon(2, 3, 5)
+Bảng ghi số huy chương. Đội Xanh có số huy chương Bạc nhiều hơn Vàng bao nhiêu chiếc?
+$$\begin{array}{l|cc}\text{Đội} & \text{Xanh} & \text{Đỏ}\\ \hline \text{Vàng} & {{a}} & 4\\ \text{Bạc} & {{a+d}} & 9\end{array}$$
+\shortans{{{d}}}
+\saithuong{{{2*a+d}}}{Đây là tổng số huy chương của đội Xanh.}
+\saithuong{4}{Đây là số huy chương Vàng của đội Đỏ.}
+\loigiai{Tính ${{a+d}}-{{a}}={{d}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Ở cửa hàng Hai, số xe bán ra năm nay \dien{ít hơn} năm trước \dien{$10$} chiếc.
+\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\small]
+\draw[gray!26] (0,1)--(4.5,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(4.5,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(4.5,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(4.5,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(4.5,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(4.5,6);
+\node[left] at (0,6) {30};
+\draw[gray!26] (0,7)--(4.5,7);
+\node[left] at (0,7) {35};
+\fill[blue!52] (1.59,0) rectangle (1.95,3);
+\fill[orange!85] (1.95,0) rectangle (2.31,5);
+\node[below] at (1.95,0) {Cửa hàng Một};
+\fill[blue!52] (3.54,0) rectangle (3.9,6);
+\fill[orange!85] (3.9,0) rectangle (4.26,4);
+\node[below] at (3.9,0) {Cửa hàng Hai};
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(4.62,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số xe};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Năm trước};
+\fill[orange!85] (2.45,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.71,-2) {Năm nay};
+\end{tikzpicture}
+\thenhieu{nhiều hơn}{$2$}
+\loigiai{Tính $30-20=10$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10, 15, 20)
+%@ d = chon(4, 6, 8)
+Hai cột của một nhóm ứng với ${{a}}$ và ${{a+d}}$ quyển sách. Cả nhóm có bao nhiêu quyển?
+\shortans{{{2*a+d}}}
+\saithuong{{{d}}}{Đây là hiệu, hãy tính tổng.}
+\loigiai{Tính ${{a}}+{{a+d}}={{2*a+d}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[x=1.4cm,y=0.6cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {10};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,4);
+\node[below] at (1.24,0) {An};
+\fill[blue!52] (2.12,0) rectangle (2.48,5);
+\fill[orange!85] (2.48,0) rectangle (2.84,3);
+\node[below] at (2.48,0) {Bình};
+\fill[blue!52] (3.36,0) rectangle (3.72,4.5);
+\fill[orange!85] (3.72,0) rectangle (4.08,3.5);
+\node[below] at (3.72,0) {Chi};
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Điểm};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Toán};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Văn};
+\end{tikzpicture}
+\dong{Bình được điểm Toán cao hơn điểm Văn.}
+\dongsai{Chi được điểm Văn cao hơn điểm Toán.}{So sánh lại hai cột ở nhóm Chi.}
+\dong{An được hai điểm bằng nhau.}
+\loigiai{Chi được $9$ điểm Toán và $7$ điểm Văn.}
+\end{exloi}
+
+\begin{exsx}
+\muc{2}
+Xếp các tổ theo số bạn nữ tăng dần.
+\begin{tikzpicture}[x=1.4cm,y=0.38cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {1};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {2};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {3};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {4};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {5};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {6};
+\draw[gray!26] (0,7)--(4.32,7);
+\node[left] at (0,7) {7};
+\draw[gray!26] (0,8)--(4.32,8);
+\node[left] at (0,8) {8};
+\fill[blue!52] (0.88,0) rectangle (1.24,6);
+\fill[orange!85] (1.24,0) rectangle (1.6,5);
+\node[below] at (1.24,0) {Tổ Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,8);
+\fill[orange!85] (2.48,0) rectangle (2.84,3);
+\node[below] at (2.48,0) {Tổ Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,4);
+\fill[orange!85] (3.72,0) rectangle (4.08,7);
+\node[below] at (3.72,0) {Tổ Ba};
+\draw[->] (0,0)--(0,8.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,8.68) {Số bạn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Nam};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Nữ};
+\end{tikzpicture}
+\buoc{Tổ Hai}
+\buoc{Tổ Một}
+\buoc{Tổ Ba}
+\loigiai{Các cột màu cam ứng với $3$; $5$; $7$ bạn.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Vẽ biểu đồ cột kép}
+\muctieu{Chuyển bảng hai dãy số liệu thành các nhóm cột kép có chú giải.}
+\yccd{6.S3 · Lựa chọn và biểu diễn được dữ liệu vào biểu đồ cột kép.}
+\kinang{k6-b41:2}
+
+\mannho{Khi nào vẽ cột kép}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(15, 20)
+Bảng có hai dãy số liệu của ba lớp. Nên vẽ loại biểu đồ nào?
+$$\begin{array}{l|ccc}\text{Lớp} & \text{6A} & \text{6B} & \text{6C}\\ \hline \text{Nam} & {{a}} & {{a+3}} & {{a+1}}\\ \text{Nữ} & {{a+2}} & {{a}} & {{a+4}}\end{array}$$
+\choice{\True Biểu đồ cột kép}{Biểu đồ cột \sai{Mỗi lớp cần hai cột, mỗi cột cho một dãy số liệu.}}
+\loigiai{Hai dãy số liệu cùng loại nên vẽ cột kép để dễ so sánh.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi dữ liệu cần trình bày vào loại biểu đồ phù hợp.
+\nhom{Biểu đồ cột}{Số cây của mỗi lớp}{Số vé mỗi ngày}
+\nhom{Biểu đồ cột kép}{Số bạn nam và nữ của mỗi lớp}{Số vé người lớn và trẻ em mỗi ngày}
+\loigiai{Mỗi đối tượng có hai số liệu thì dùng cột kép.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ n = ngaunhien(3, 6)
+Vẽ biểu đồ cột kép số bạn nam và nữ của ${{n}}$ lớp. Cần vẽ bao nhiêu cột?
+\shortans{{{2*n}}}
+\saithuong{{{n}}}{Mỗi lớp có hai cột, một cột nam và một cột nữ.}
+\loigiai{Tính $2\cdot{{n}}={{2*n}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+Xếp các bước vẽ biểu đồ cột kép.
+\buoc{Vẽ hai trục và ghi tên các nhóm}
+\buoc{Vẽ hai cột cạnh nhau cho mỗi nhóm}
+\buoc{Tô màu và ghi chú giải}
+\loigiai{Vẽ trục, vẽ cột, rồi hoàn thiện bằng màu và chú giải.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+Hai cột của cùng một nhóm vẽ \dien{cạnh nhau} và tô \dien{hai màu khác nhau}.
+\thenhieu{cách xa nhau}{cùng một màu}
+\loigiai{Hai cột cạnh nhau, khác màu giúp so sánh dễ hơn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(3, 6)
+So sánh số ngày nắng của Huế và Đà Lạt trong ${{n}}$ tháng. Chú giải cần ghi gì?
+\choice{\True Tên hai thành phố}{Tên các tháng \sai{Tên các tháng được ghi trên trục ngang.}}
+\loigiai{Mỗi màu ứng với một thành phố.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ n = ngaunhien(3, 5)
+Bạn Nam vẽ biểu đồ cột kép về ${{n}}$ tổ. Chạm vào việc làm sai.
+\dong{Vẽ hai cột cho mỗi tổ.}
+\dongsai{Đổi màu của hai dãy số liệu ở mỗi tổ.}{Mỗi dãy số liệu phải giữ một màu ở mọi nhóm.}
+\dong{Ghi chú giải cho hai màu.}
+\loigiai{Mỗi dãy số liệu dùng một màu trong cả biểu đồ.}
+\end{exloi}
+
+\mannho{Chiều cao của hai cột}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(14, 18)
+Khi vẽ biểu đồ cột kép, cột Nữ của lớp 6A ứng với số nào?
+$$\begin{array}{l|ccc}\text{Lớp} & \text{6A} & \text{6B} & \text{6C}\\ \hline \text{Nam} & {{a}} & {{a+2}} & {{a+5}}\\ \text{Nữ} & {{a+4}} & {{a+1}} & {{a+3}}\end{array}$$
+\shortans{{{a+4}}}
+\saithuong{{{a}}}{Đây là số bạn nam của lớp 6A.}
+\saithuong{{{a+1}}}{Đây là số bạn nữ của lớp 6B.}
+\loigiai{Dòng Nữ, cột 6A ghi ${{a+4}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Biểu đồ còn thiếu cột màu cam của lớp 6B. Cột này cao mấy khoảng?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|}
+\hline
+Lớp & 6A & 6B \\
+\hline
+Cam & $6$ & $4$ \\
+\hline
+Bưởi & $8$ & $10$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.08,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(3.08,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(3.08,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(3.08,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(3.08,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(3.08,6);
+\node[left] at (0,6) {12};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,4);
+\node[below] at (1.24,0) {6A};
+\fill[blue!52] (2.12,0) rectangle (2.48,2);
+\node[below] at (2.48,0) {6B};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.2,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số cây};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Cam};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Bưởi};
+\end{tikzpicture}
+\shortans{5}
+\saithuong{10}{Mỗi khoảng trên trục dọc ứng với 2 cây.}
+\saithuong{4}{Đây là chiều cao cột cam của lớp 6A.}
+\loigiai{Lớp 6B có $10$ cây bưởi nên cột cao $10:2=5$ khoảng.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(10, 20)
+Ở nhóm thứ Ba, cột Sáng ứng với \dien{${{a+3}}$}, cột Chiều ứng với \dien{${{a+6}}$}.
+$$\begin{array}{l|cc}\text{Ngày} & \text{Thứ Hai} & \text{Thứ Ba}\\ \hline \text{Sáng} & {{a}} & {{a+3}}\\ \text{Chiều} & {{a+8}} & {{a+6}}\end{array}$$
+\thenhieu{${{a}}$}{${{a+8}}$}
+\loigiai{Đọc hai số ở cột thứ Ba của bảng.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(5, 8)
+Trong nhóm Bình, cột nào cao hơn?
+$$\begin{array}{l|cc}\text{Bạn} & \text{An} & \text{Bình}\\ \hline \text{Toán} & 9 & {{a}}\\ \text{Văn} & 7 & {{a+2}}\end{array}$$
+\choice{\True Cột Văn}{Cột Toán \sai{Bình được ${{a}}$ điểm Toán, ít hơn điểm Văn.}}
+\loigiai{Vì ${{a+2}}>{{a}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(5, 10, 20)
+Mỗi khoảng ứng với ${{k}}$ vé. Nối mỗi loại vé với chiều cao cột.
+\pair{${{3*k}}$ vé người lớn}{$3$ khoảng}
+\pair{${{6*k}}$ vé trẻ em}{$6$ khoảng}
+\loigiai{Lấy số vé chia cho ${{k}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(2, 7)
+Mỗi khoảng ứng với $5$. Hai cột của một nhóm ứng với ${{5*n}}$ và ${{5*n+15}}$. Hai cột chênh nhau mấy khoảng?
+\shortans{3}
+\saithuong{15}{Đây là hiệu hai số liệu, chưa đổi ra số khoảng.}
+\loigiai{Tính $15:5=3$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(12, 18)
+Xếp các cột từ thấp đến cao khi vẽ biểu đồ.
+$$\begin{array}{l|cc}\text{Lớp} & \text{6A} & \text{6B}\\ \hline \text{Nam} & {{a}} & {{a+7}}\\ \text{Nữ} & {{a+5}} & {{a+3}}\end{array}$$
+\buoc{Nam lớp 6A}
+\buoc{Nữ lớp 6B}
+\buoc{Nữ lớp 6A}
+\loigiai{Ba số liệu là ${{a}}<{{a+3}}<{{a+5}}$.}
+\end{exsx}
+
+\mannho{Tìm cột vẽ sai}
+
+\begin{exloi}
+\muc{2}
+Biểu đồ vẽ từ bảng. Chạm vào cột vẽ sai.
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|}
+\hline
+Lớp & 6A & 6B \\
+\hline
+Nam & $10$ & $4$ \\
+\hline
+Nữ & $8$ & $6$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.08,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(3.08,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(3.08,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(3.08,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(3.08,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(3.08,6);
+\node[left] at (0,6) {12};
+\fill[blue!52] (0.88,0) rectangle (1.24,5);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {6A};
+\fill[blue!52] (2.12,0) rectangle (2.48,2);
+\fill[orange!85] (2.48,0) rectangle (2.84,3);
+\node[below] at (2.48,0) {6B};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.2,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số bạn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Nam};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Nữ};
+\end{tikzpicture}
+\dong{Nam lớp 6A}
+\dongsai{Nữ lớp 6A}{So sánh đỉnh cột với số trong bảng.}
+\dong{Nam lớp 6B}
+\loigiai{Lớp 6A có $8$ bạn nữ nhưng cột chỉ vẽ đến $6$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Bảng ghi thứ Hai có $20$ vé sáng, $30$ vé chiều. Biểu đồ đã vẽ sai điều gì?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.08,1);
+\node[left] at (0,1) {10};
+\draw[gray!26] (0,2)--(3.08,2);
+\node[left] at (0,2) {20};
+\draw[gray!26] (0,3)--(3.08,3);
+\node[left] at (0,3) {30};
+\draw[gray!26] (0,4)--(3.08,4);
+\node[left] at (0,4) {40};
+\draw[gray!26] (0,5)--(3.08,5);
+\node[left] at (0,5) {50};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,2);
+\node[below] at (1.24,0) {Hai};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,1);
+\node[below] at (2.48,0) {Ba};
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(3.2,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số vé};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Sáng};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Chiều};
+\end{tikzpicture}
+\choice{\True Đổi chỗ số liệu hai buổi}{Thiếu một cột \sai{Mỗi nhóm đã có đủ hai cột.}}{Thiếu chú giải \sai{Biểu đồ đã có chú giải.}}
+\loigiai{Trên biểu đồ, buổi sáng lại ứng với $30$ và buổi chiều ứng với $20$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Biểu đồ vẽ nhầm cột Vở của tổ Hai. Theo bảng, cột đó phải ứng với số nào?
+\begin{tikzpicture}
+\node[inner sep=0pt] {\begin{tabular}{|l|c|c|}
+\hline
+Tổ & Một & Hai \\
+\hline
+Sách & $20$ & $10$ \\
+\hline
+Vở & $5$ & $15$ \\
+\hline
+\end{tabular}};
+\end{tikzpicture}
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.08,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(3.08,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(3.08,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(3.08,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(3.08,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(3.08,6);
+\node[left] at (0,6) {30};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,1);
+\node[below] at (1.24,0) {Tổ Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,2);
+\fill[orange!85] (2.48,0) rectangle (2.84,5);
+\node[below] at (2.48,0) {Tổ Hai};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.2,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số quyển};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Sách};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Vở};
+\end{tikzpicture}
+\shortans{15}
+\saithuong{25}{Đây là số đang vẽ sai trên biểu đồ.}
+\saithuong{10}{Đây là số sách của tổ Hai.}
+\loigiai{Bảng ghi tổ Hai có $15$ quyển vở.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = ngaunhien(4, 9)
+Bạn An vẽ cột Nữ cao ${{n+2}}$ khoảng, mỗi khoảng ứng với $2$ bạn. Bảng ghi ${{2*n}}$ bạn nữ nên phải sửa thành \dien{${{n}}$} khoảng.
+\thenhieu{${{2*n}}$}{${{n+1}}$}
+\loigiai{Tính ${{2*n}}:2={{n}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(1, 2, 4, 5)
+Bảng có $3$ nhóm, mỗi nhóm hai số liệu. Bạn Hà mới vẽ ${{n}}$ cột. Còn thiếu mấy cột?
+\shortans{{{6-n}}}
+\saithuong{{{n}}}{Đây là số cột đã vẽ.}
+\saithuong{6}{Đây là số cột của cả biểu đồ.}
+\loigiai{Cần $3\cdot2=6$ cột, còn thiếu $6-{{n}}={{6-n}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(5, 12)
+Vẽ biểu đồ cột kép từ bảng. Chạm vào dòng sai.
+$$\begin{array}{l|cc}\text{Bạn} & \text{An} & \text{Bình}\\ \hline \text{Toán} & {{a}} & {{a+2}}\\ \text{Văn} & {{a+1}} & {{a+3}}\end{array}$$
+\dong{Vẽ hai nhóm là An và Bình.}
+\dong{Cột Toán của An ứng với ${{a}}$.}
+\dongsai{Cột Văn của An ứng với ${{a+3}}$.}{Đây là số điểm tốt môn Văn của Bình.}
+\loigiai{Cột Văn của An ứng với ${{a+1}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 6, 10, 20)
+Số liệu lớn nhất trong bảng là ${{5*k}}$. Mỗi khoảng ứng với ${{k}}$. Trục dọc cần ít nhất mấy khoảng?
+\choice{\True $5$}{${{5*k}}$ \sai{Đây là số liệu, chưa chia cho ${{k}}$.}}{$3$ \sai{Khi đó cột cao nhất vượt ra ngoài trục.}}
+\loigiai{Tính ${{5*k}}:{{k}}=5$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{So sánh hai dãy số liệu}
+\muctieu{Rút ra nhận xét khi so sánh hai đối tượng qua các nhóm cột.}
+\yccd{6.S4 · Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ cột kép.}
+\kinang{k6-b41:3}
+
+\mannho{Chênh lệch giữa hai dãy}
+
+\begin{ex}
+\muc{1}
+Tháng nào hai cửa hàng bán chênh nhau nhiều nhất?
+\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {30};
+\draw[gray!26] (0,7)--(4.32,7);
+\node[left] at (0,7) {35};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,4);
+\node[below] at (1.24,0) {Th. Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {Th. Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,6);
+\fill[orange!85] (3.72,0) rectangle (4.08,3);
+\node[below] at (3.72,0) {Th. Ba};
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số xe};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Cửa hàng A};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Cửa hàng B};
+\end{tikzpicture}
+\choice{\True Tháng Ba}{Tháng Một \sai{Tháng này chỉ chênh 5 xe.}}{Tháng Hai \sai{Hai cửa hàng bán bằng nhau.}}
+\loigiai{Tháng Ba chênh $30-15=15$ xe.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Có mấy tuần Lan đọc nhiều trang hơn Hà?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {10};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {20};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {30};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {40};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {50};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {60};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,2);
+\node[below] at (1.24,0) {Tuần Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,2);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {Tuần Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,5);
+\fill[orange!85] (3.72,0) rectangle (4.08,3);
+\node[below] at (3.72,0) {Tuần Ba};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số trang};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Lan};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Hà};
+\end{tikzpicture}
+\shortans{2}
+\saithuong{1}{Hãy so sánh hai cột ở từng tuần.}
+\saithuong{3}{Có một tuần cột của Hà cao hơn.}
+\loigiai{Lan đọc nhiều hơn ở tuần Một và tuần Ba.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(15, 19)
+Lớp có số bạn nam và số bạn nữ chênh nhau ít nhất là lớp \dien{6B}.
+$$\begin{array}{l|ccc}\text{Lớp} & \text{6A} & \text{6B} & \text{6C}\\ \hline \text{Nam} & {{a}} & {{a+1}} & {{a+6}}\\ \text{Nữ} & {{a+4}} & {{a+2}} & {{a}}\end{array}$$
+\thenhieu{6A}{6C}
+\loigiai{Mức chênh lần lượt là $4$; $1$; $6$ bạn.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ i = chon(1, 3)
+Ngày mấy hai loại vé bán chênh nhau ${{(i==1)*10+(i==2)*30+(i==3)*20}}$ vé?
+\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {10};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {20};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {30};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {40};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {50};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {60};
+\draw[gray!26] (0,7)--(4.32,7);
+\node[left] at (0,7) {70};
+\fill[blue!52] (0.88,0) rectangle (1.24,4);
+\fill[orange!85] (1.24,0) rectangle (1.6,3);
+\node[below] at (1.24,0) {Ngày 1};
+\fill[blue!52] (2.12,0) rectangle (2.48,2);
+\fill[orange!85] (2.48,0) rectangle (2.84,5);
+\node[below] at (2.48,0) {Ngày 2};
+\fill[blue!52] (3.36,0) rectangle (3.72,6);
+\fill[orange!85] (3.72,0) rectangle (4.08,4);
+\node[below] at (3.72,0) {Ngày 3};
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số vé};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Người lớn};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Trẻ em};
+\end{tikzpicture}
+\shortans{{{i}}}
+\saithuong{{{(i<3)*(i+1)+(i==3)*1}}}{Hãy tính hiệu hai cột ở ngày này.}
+\loigiai{Hiệu hai cột ở Ngày 1, Ngày 2, Ngày 3 lần lượt là $10$; $30$; $20$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {1};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {2};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {3};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {4};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {5};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {6};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,2);
+\node[below] at (1.24,0) {Trận Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,4);
+\fill[orange!85] (2.48,0) rectangle (2.84,2);
+\node[below] at (2.48,0) {Trận Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,5);
+\fill[orange!85] (3.72,0) rectangle (4.08,1);
+\node[below] at (3.72,0) {Trận Ba};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số bàn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Sao};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Gió};
+\end{tikzpicture}
+\dong{Đội Sao luôn ghi nhiều bàn hơn đội Gió.}
+\dongsai{Trận Hai chênh nhau nhiều nhất.}{Tính hiệu hai cột ở từng trận.}
+\dong{Trận Ba đội Gió ghi $1$ bàn.}
+\loigiai{Trận Ba chênh $5-1=4$ bàn, nhiều nhất trong ba trận.}
+\end{exloi}
+
+\begin{exsx}
+\muc{1}
+%@ a = ngaunhien(8, 15)
+Xếp các môn theo mức chênh lệch giữa hai lớp tăng dần.
+$$\begin{array}{l|ccc}\text{Môn} & \text{Toán} & \text{Văn} & \text{Anh}\\ \hline \text{Lớp 6A} & {{a+1}} & {{a}} & {{a+6}}\\ \text{Lớp 6B} & {{a}} & {{a+3}} & {{a}}\end{array}$$
+\buoc{Toán}
+\buoc{Văn}
+\buoc{Anh}
+\loigiai{Mức chênh lần lượt là $1$; $3$; $6$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+%@ d = ngaunhien(4, 7)
+Bảng ghi số bàn thắng. Hiệp Hai, đội Hổ ghi nhiều hơn đội Báo bao nhiêu bàn?
+$$\begin{array}{l|cc}\text{Hiệp} & \text{Một} & \text{Hai}\\ \hline \text{Hổ} & 7 & {{a+d}}\\ \text{Báo} & 5 & {{a}}\end{array}$$
+\shortans{{{d}}}
+\saithuong{2}{Đây là mức chênh của hiệp Một.}
+\loigiai{Tính ${{a+d}}-{{a}}={{d}}$.}
+\end{exfb}
+
+\mannho{Tổng của mỗi dãy}
+
+\begin{exfb}
+\muc{2}
+Cả ba lớp có tất cả bao nhiêu bạn nữ dự thi?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {25};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,1);
+\node[below] at (1.24,0) {6A};
+\fill[blue!52] (2.12,0) rectangle (2.48,1);
+\fill[orange!85] (2.48,0) rectangle (2.84,3);
+\node[below] at (2.48,0) {6B};
+\fill[blue!52] (3.36,0) rectangle (3.72,4);
+\fill[orange!85] (3.72,0) rectangle (4.08,2);
+\node[below] at (3.72,0) {6C};
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số bạn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Nam};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Nữ};
+\end{tikzpicture}
+\shortans{30}
+\saithuong{40}{Đây là tổng số bạn nam dự thi.}
+\saithuong{70}{Chỉ cộng số bạn nữ.}
+\loigiai{Cộng các cột màu cam, $5+15+10=30$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(10, 20, 30)
+Trong hai ngày, cửa hàng nào bán được nhiều hơn?
+$$\begin{array}{l|cc}\text{Ngày} & \text{Hai} & \text{Ba}\\ \hline \text{Cửa hàng A} & {{a}} & {{a+7}}\\ \text{Cửa hàng B} & {{a+3}} & {{a+1}}\end{array}$$
+\choice{\True Cửa hàng A}{Cửa hàng B \sai{Cửa hàng B bán ${{2*a+4}}$ chiếc, ít hơn.}}
+\loigiai{Cửa hàng A bán ${{a}}+{{a+7}}={{2*a+7}}$, cửa hàng B bán ${{a+3}}+{{a+1}}={{2*a+4}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(15, 20, 30, 35)
+Lớp 6A quyên góp được tất cả bao nhiêu quyển sách và vở?
+$$\begin{array}{l|cc}\text{Lớp} & \text{6A} & \text{6B}\\ \hline \text{Sách} & {{a}} & {{a+5}}\\ \text{Vở} & {{a+10}} & {{a}}\end{array}$$
+\shortans{{{2*a+10}}}
+\saithuong{{{a}}}{Đây chỉ là số sách của lớp 6A.}
+\saithuong{{{2*a+5}}}{Đây là tổng số sách của hai lớp.}
+\loigiai{Tính ${{a}}+{{a+10}}={{2*a+10}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi câu hỏi với kết quả.
+\begin{tikzpicture}[x=1.4cm,y=0.4cm,font=\small]
+\draw[gray!26] (0,1)--(3.4,1);
+\node[left] at (0,1) {2};
+\draw[gray!26] (0,2)--(3.4,2);
+\node[left] at (0,2) {4};
+\draw[gray!26] (0,3)--(3.4,3);
+\node[left] at (0,3) {6};
+\draw[gray!26] (0,4)--(3.4,4);
+\node[left] at (0,4) {8};
+\draw[gray!26] (0,5)--(3.4,5);
+\node[left] at (0,5) {10};
+\draw[gray!26] (0,6)--(3.4,6);
+\node[left] at (0,6) {12};
+\draw[gray!26] (0,7)--(3.4,7);
+\node[left] at (0,7) {14};
+\fill[blue!52] (1.04,0) rectangle (1.4,4);
+\fill[orange!85] (1.4,0) rectangle (1.76,3);
+\node[below] at (1.4,0) {An};
+\fill[blue!52] (2.44,0) rectangle (2.8,2);
+\fill[orange!85] (2.8,0) rectangle (3.16,6);
+\node[below] at (2.8,0) {Bình};
+\draw[->] (0,0)--(0,7.65);
+\draw[->] (0,0)--(3.52,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,7.68) {Số điểm tốt};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Toán};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Văn};
+\end{tikzpicture}
+\pair{Tổng số điểm tốt của An}{$14$}
+\pair{Tổng số điểm tốt của Bình}{$16$}
+\pair{Tổng số điểm tốt môn Toán}{$12$}
+\loigiai{An có $8+6$, Bình có $4+12$, môn Toán có $8+4$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{2}
+Trong hai tuần, bạn Mai chạy \dien{$9$} km, bạn Lan chạy \dien{$7$} km.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.4,1);
+\node[left] at (0,1) {1};
+\draw[gray!26] (0,2)--(3.4,2);
+\node[left] at (0,2) {2};
+\draw[gray!26] (0,3)--(3.4,3);
+\node[left] at (0,3) {3};
+\draw[gray!26] (0,4)--(3.4,4);
+\node[left] at (0,4) {4};
+\draw[gray!26] (0,5)--(3.4,5);
+\node[left] at (0,5) {5};
+\draw[gray!26] (0,6)--(3.4,6);
+\node[left] at (0,6) {6};
+\fill[blue!52] (1.04,0) rectangle (1.4,4);
+\fill[orange!85] (1.4,0) rectangle (1.76,5);
+\node[below] at (1.4,0) {Tuần Một};
+\fill[blue!52] (2.44,0) rectangle (2.8,5);
+\fill[orange!85] (2.8,0) rectangle (3.16,2);
+\node[below] at (2.8,0) {Tuần Hai};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(3.52,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Quãng đường (km)};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Mai};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Lan};
+\end{tikzpicture}
+\thenhieu{$8$}{$5$}
+\loigiai{Mai chạy $4+5=9$ km, Lan chạy $5+2=7$ km.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(15, 18)
+Chạm vào nhận xét sai.
+$$\begin{array}{l|cc}\text{Lớp} & \text{6A} & \text{6B}\\ \hline \text{Nam} & {{a}} & {{a+2}}\\ \text{Nữ} & {{a+2}} & {{a+4}}\end{array}$$
+\dong{Lớp 6A có ${{2*a+2}}$ bạn.}
+\dongsai{Hai lớp có ${{2*a+4}}$ bạn nữ.}{Cộng nhầm số bạn nam của lớp 6B.}
+\dong{Hai lớp có ${{2*a+2}}$ bạn nam.}
+\loigiai{Hai lớp có ${{a+2}}+{{a+4}}={{2*a+6}}$ bạn nữ.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(32, 35, 37, 40)
+Đội A có tổng ${{a}}$ điểm. Đội B được $12$ điểm ở vòng Một và $15$ điểm ở vòng Hai. Đội A hơn đội B bao nhiêu điểm?
+\shortans{{{a-27}}}
+\saithuong{{{a-12}}}{Cần trừ điểm cả hai vòng của đội B.}
+\loigiai{Đội B có $12+15=27$ điểm. Tính ${{a}}-27={{a-27}}$.}
+\end{exfb}
+
+\mannho{Nhận xét xu hướng}
+
+\begin{ex}
+\muc{2}
+Số xe điện và số xe xăng thay đổi thế nào qua các năm?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {10};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {20};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {30};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {40};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {50};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {60};
+\fill[blue!52] (0.88,0) rectangle (1.24,2);
+\fill[orange!85] (1.24,0) rectangle (1.6,5);
+\node[below] at (1.24,0) {2023};
+\fill[blue!52] (2.12,0) rectangle (2.48,3);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {2024};
+\fill[blue!52] (3.36,0) rectangle (3.72,5);
+\fill[orange!85] (3.72,0) rectangle (4.08,3);
+\node[below] at (3.72,0) {2025};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số xe};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Xe điện};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Xe xăng};
+\end{tikzpicture}
+\choice{\True Xe điện tăng, xe xăng giảm}{Cả hai đều tăng \sai{Các cột xe xăng thấp dần.}}{Xe điện giảm, xe xăng tăng \sai{Hãy xem lại màu trong chú giải.}}
+\loigiai{Cột màu xanh cao dần, cột màu cam thấp dần.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(20, 30)
+Từ tháng Một đến tháng Ba, số khách buổi sáng \dien{tăng}, số khách buổi tối \dien{giảm}.
+$$\begin{array}{l|ccc}\text{Tháng} & \text{Một} & \text{Hai} & \text{Ba}\\ \hline \text{Sáng} & {{a}} & {{a+4}} & {{a+9}}\\ \text{Tối} & {{a+12}} & {{a+7}} & {{a+1}}\end{array}$$
+\thenhieu{không đổi}
+\loigiai{So sánh các số trên mỗi dòng từ trái sang phải.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(10, 25)
+Số cây trồng của hai đội qua ba tuần. Đội Xanh trồng ${{a}}$; ${{a+3}}$; ${{a+5}}$. Đội Đỏ trồng ${{a+8}}$; ${{a+6}}$; ${{a+1}}$. Xếp mỗi nhận xét vào đúng nhóm.
+\nhom{Đúng}{Đội Xanh tăng dần}{Tuần Ba, đội Xanh trồng nhiều hơn}
+\nhom{Sai}{Đội Đỏ tăng dần}{Tuần Một, đội Xanh trồng nhiều hơn}
+\loigiai{Đội Xanh tăng dần, đội Đỏ giảm dần, đến tuần Ba đội Xanh vượt đội Đỏ.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Từ tuần Một đến tuần Ba, số sách của lớp 6B tăng bao nhiêu quyển?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(4.32,1);
+\node[left] at (0,1) {5};
+\draw[gray!26] (0,2)--(4.32,2);
+\node[left] at (0,2) {10};
+\draw[gray!26] (0,3)--(4.32,3);
+\node[left] at (0,3) {15};
+\draw[gray!26] (0,4)--(4.32,4);
+\node[left] at (0,4) {20};
+\draw[gray!26] (0,5)--(4.32,5);
+\node[left] at (0,5) {25};
+\draw[gray!26] (0,6)--(4.32,6);
+\node[left] at (0,6) {30};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,2);
+\node[below] at (1.24,0) {Tuần Một};
+\fill[blue!52] (2.12,0) rectangle (2.48,3);
+\fill[orange!85] (2.48,0) rectangle (2.84,4);
+\node[below] at (2.48,0) {Tuần Hai};
+\fill[blue!52] (3.36,0) rectangle (3.72,4);
+\fill[orange!85] (3.72,0) rectangle (4.08,5);
+\node[below] at (3.72,0) {Tuần Ba};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(4.44,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số sách};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Lớp 6A};
+\fill[orange!85] (2.36,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.62,-2) {Lớp 6B};
+\end{tikzpicture}
+\shortans{15}
+\saithuong{5}{Đây là số sách tăng của lớp 6A.}
+\saithuong{25}{Đây là số sách của lớp 6B ở tuần Ba.}
+\loigiai{Tính $25-10=15$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ n = ngaunhien(3, 6)
+Trong ${{n}}$ tháng, cột Trà luôn cao hơn cột Sữa ở mỗi nhóm. Nhận xét nào chắc chắn đúng?
+\choice{\True Tổng số trà nhiều hơn tổng số sữa}{Số trà tăng dần qua các tháng \sai{Cột Trà cao hơn cột Sữa không cho biết trà tăng hay giảm.}}{Số sữa giảm dần qua các tháng \sai{So sánh trong từng nhóm không cho biết sữa tăng hay giảm.}}
+\loigiai{Tháng nào trà cũng nhiều hơn thì cộng lại trà nhiều hơn.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Bảng ghi số giờ học thêm môn Bơi và môn Đàn. Chạm vào nhận xét sai.
+$$\begin{array}{l|ccc}\text{Tuần} & \text{Một} & \text{Hai} & \text{Ba}\\ \hline \text{Bơi} & {{a}} & {{a+1}} & {{a+4}}\\ \text{Đàn} & {{a+1}} & {{a+3}} & {{a+2}}\end{array}$$
+\dong{Số giờ Bơi tăng dần.}
+\dongsai{Số giờ Đàn tăng dần.}{Hãy so sánh tuần Ba với tuần Hai.}
+\dong{Tuần Hai, số giờ Đàn nhiều hơn.}
+\loigiai{Số giờ Đàn tăng rồi giảm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30, 40, 50)
+%@ d = chon(10, 12, 18)
+Năm trước, trường có ${{a}}$ máy tính. Năm nay có ${{a+d}}$ máy, trong đó phòng học mới có $8$ máy. Số máy tăng bao nhiêu?
+\shortans{{{d}}}
+\saithuong{8}{Đây là số máy của phòng học mới.}
+\saithuong{{{a+d}}}{Đây là số máy của năm nay.}
+\loigiai{Tính ${{a+d}}-{{a}}={{d}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b41:1}
+%@ i = ngaunhien(1, 4)
+Lớp 6A${{i}}$ có bao nhiêu bạn chọn Vẽ?
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(5.56,1);
+\node[left] at (0,1) {4};
+\draw[gray!26] (0,2)--(5.56,2);
+\node[left] at (0,2) {8};
+\draw[gray!26] (0,3)--(5.56,3);
+\node[left] at (0,3) {12};
+\draw[gray!26] (0,4)--(5.56,4);
+\node[left] at (0,4) {16};
+\draw[gray!26] (0,5)--(5.56,5);
+\node[left] at (0,5) {20};
+\draw[gray!26] (0,6)--(5.56,6);
+\node[left] at (0,6) {24};
+\fill[blue!52] (0.88,0) rectangle (1.24,3);
+\fill[orange!85] (1.24,0) rectangle (1.6,4);
+\node[below] at (1.24,0) {6A1};
+\fill[blue!52] (2.12,0) rectangle (2.48,2);
+\fill[orange!85] (2.48,0) rectangle (2.84,5);
+\node[below] at (2.48,0) {6A2};
+\fill[blue!52] (3.36,0) rectangle (3.72,4);
+\fill[orange!85] (3.72,0) rectangle (4.08,3);
+\node[below] at (3.72,0) {6A3};
+\fill[blue!52] (4.6,0) rectangle (4.96,5);
+\fill[orange!85] (4.96,0) rectangle (5.32,2);
+\node[below] at (4.96,0) {6A4};
+\draw[->] (0,0)--(0,6.65);
+\draw[->] (0,0)--(5.68,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,6.68) {Số bạn};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Hát};
+\fill[orange!85] (2.98,-2.3) rectangle ++(.24,.6);
+\node[right] at (3.24,-2) {Vẽ};
+\end{tikzpicture}
+\shortans{{{(i==1)*16+(i==2)*20+(i==3)*12+(i==4)*8}}}
+\saithuong{{{(i==1)*12+(i==2)*8+(i==3)*16+(i==4)*20}}}{Đây là số bạn chọn Hát.}
+\loigiai{Vẽ ứng với cột màu cam trong chú giải.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b41:2}
+%@ n = ngaunhien(3, 6)
+Vẽ biểu đồ cột kép cho ${{n}}$ tổ, mỗi tổ có số sách và số vở. Cần \dien{${{2*n}}$} cột và chú giải có \dien{$2$} màu.
+\thenhieu{${{n}}$}
+\loigiai{Mỗi tổ có hai cột, mỗi dãy số liệu một màu.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b41:3}
+%@ a = ngaunhien(4, 7)
+Tổ nào có số bạn nam ít hơn số bạn nữ?
+$$\begin{array}{l|ccc}\text{Tổ} & \text{Một} & \text{Hai} & \text{Ba}\\ \hline \text{Nam} & {{a+3}} & {{a-1}} & {{a+1}}\\ \text{Nữ} & {{a}} & {{a+2}} & {{a+1}}\end{array}$$
+\choice{\True Tổ Hai}{Tổ Một \sai{Tổ Một có ${{a+3}}$ nam và ${{a}}$ nữ.}}{Tổ Ba \sai{Tổ Ba có số nam bằng số nữ.}}
+\loigiai{Tổ Hai có ${{a-1}}$ nam và ${{a+2}}$ nữ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b41:1}
+%@ k = chon(3, 10, 20)
+Mỗi khoảng ứng với ${{k}}$ vé. Hai cột của một ngày cao $4$ khoảng và $6$ khoảng. Ngày đó bán được bao nhiêu vé?
+\shortans{{{10*k}}}
+\saithuong{10}{Đây là số khoảng, chưa nhân với số vé của mỗi khoảng.}
+\saithuong{{{2*k}}}{Đây là số vé chênh nhau giữa hai cột.}
+\loigiai{Tính $(4+6)\cdot{{k}}={{10*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b41:3}
+Chạm vào nhận xét sai.
+\begin{tikzpicture}[x=1.4cm,y=0.45cm,font=\small]
+\draw[gray!26] (0,1)--(3.4,1);
+\node[left] at (0,1) {3};
+\draw[gray!26] (0,2)--(3.4,2);
+\node[left] at (0,2) {6};
+\draw[gray!26] (0,3)--(3.4,3);
+\node[left] at (0,3) {9};
+\draw[gray!26] (0,4)--(3.4,4);
+\node[left] at (0,4) {12};
+\draw[gray!26] (0,5)--(3.4,5);
+\node[left] at (0,5) {15};
+\fill[blue!52] (1.04,0) rectangle (1.4,3);
+\fill[orange!85] (1.4,0) rectangle (1.76,2);
+\node[below] at (1.4,0) {Tư};
+\fill[blue!52] (2.44,0) rectangle (2.8,4);
+\fill[orange!85] (2.8,0) rectangle (3.16,3);
+\node[below] at (2.8,0) {Năm};
+\draw[->] (0,0)--(0,5.65);
+\draw[->] (0,0)--(3.52,0);
+\node[below left] at (0,0) {0};
+\node[anchor=south west] at (0,5.68) {Số ngày mưa};
+\fill[blue!52] (.3,-2.3) rectangle ++(.24,.6);
+\node[right] at (.56,-2) {Hà Nội};
+\fill[orange!85] (1.9,-2.3) rectangle ++(.24,.6);
+\node[right] at (2.16,-2) {Huế};
+\end{tikzpicture}
+\dong{Tháng Năm mưa nhiều hơn tháng Tư ở cả hai nơi.}
+\dongsai{Tháng Tư, Huế mưa nhiều hơn Hà Nội.}{Xem lại màu ứng với Huế.}
+\dong{Tháng Năm, Hà Nội có $12$ ngày mưa.}
+\loigiai{Tháng Tư, Huế có $6$ ngày mưa, ít hơn Hà Nội.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b41:3}
+%@ a = ngaunhien(10, 20)
+%@ d = chon(4, 6, 7, 8)
+Trong hai vòng, đội A hơn đội B bao nhiêu điểm?
+$$\begin{array}{l|cc}\text{Vòng} & \text{Một} & \text{Hai}\\ \hline \text{Đội A} & {{a+d}} & {{a+3}}\\ \text{Đội B} & {{a}} & {{a}}\end{array}$$
+\shortans{{{d+3}}}
+\saithuong{{{d}}}{Đây mới là mức chênh ở vòng Một.}
+\saithuong{{{d-3}}}{Ở cả hai vòng đội A đều nhiều điểm hơn.}
+\loigiai{Vòng Một hơn ${{d}}$ điểm, vòng Hai hơn $3$ điểm, tất cả hơn ${{d+3}}$ điểm.}
+\end{exfb}
+
+\end{tram}
