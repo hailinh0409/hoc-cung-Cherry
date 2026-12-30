@@ -1,0 +1,482 @@
+% =====================================================================
+% Toán 7 · Chương VIII. Làm quen với biến cố và xác suất của biến cố
+% Mã bài: k7-b30 · phan: thong-ke
+% Claude soạn và soát (30/12/2026), theo màn nhỏ
+% =====================================================================
+\chude{Làm quen với xác suất của biến cố}
+
+\begin{tram}{Tính xác suất khi các kết quả đồng khả năng}
+\muctieu{Tìm xác suất của biến cố chắc chắn, không thể và của các biến cố đồng khả năng.}
+\yccd{7.S5 · Nhận biết được xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k7-b30:1}
+
+\mannho{Xác suất bằng 0 và bằng 1}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi loại biến cố với xác suất của nó.
+\pair{Không thể}{$0$}
+\pair{Chắc chắn}{$1$}
+\loigiai{Không bao giờ xảy ra thì xác suất bằng $0$, luôn xảy ra thì xác suất bằng $1$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(7, 8, 9)
+Gieo một con xúc xắc. Xác suất để số chấm nhỏ hơn ${{k}}$ là
+\choice{\True $1$}{$0$ \sai{Đây là xác suất của biến cố không thể.}}{$6$ \sai{Xác suất không lớn hơn $1$.}}
+\loigiai{Biến cố này chắc chắn xảy ra.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(10, 12, 15)
+Rút một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Xác suất rút được số ${{n+2}}$ là
+\shortans{0}
+\saithuong{1}{Đây là xác suất của biến cố chắc chắn.}
+\loigiai{Không có thẻ nào ghi số ${{n+2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Xác suất của một biến cố là một số từ \dien{$0$} đến \dien{$1$}.
+\thenhieu{$10$}{$100$}
+\loigiai{Xác suất nhỏ nhất là $0$, lớn nhất là $1$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(4, 6, 7)
+Hộp chỉ có ${{k}}$ bi đỏ. Lấy một viên rồi xếp mỗi biến cố.
+\nhom{Xác suất bằng $1$}{Lấy được bi đỏ}{Không lấy được bi xanh}
+\nhom{Xác suất bằng $0$}{Lấy được bi xanh}{Không lấy được bi đỏ}
+\loigiai{Viên bi lấy ra luôn màu đỏ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Xác suất của một biến cố có thể bằng $1{,}5$.
+\choice{\True Sai}{Đúng \sai{Nhớ lại xác suất của biến cố chắc chắn.}}
+\loigiai{Xác suất lớn nhất là $1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biến cố với xác suất của nó.
+\pair{Tháng Một có $31$ ngày}{$1$}
+\pair{Tháng Sáu có $31$ ngày}{$0$}
+\pair{Tung đồng xu cân đối ra mặt sấp}{$\frac{1}{2}$}
+\loigiai{Tháng Một luôn có $31$ ngày, tháng Sáu luôn có $30$ ngày.}
+\end{exmatch}
+
+\mannho{Đồng xu, xúc xắc, vòng quay}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(2, 3, 5)
+Gieo một con xúc xắc cân đối. Xác suất ra mặt ${{k}}$ chấm là
+\choice{\True $\frac{1}{6}$}{$\frac{ {{k}} }{6}$ \sai{Chỉ có một mặt ${{k}}$ chấm.}}{$\frac{1}{2}$ \sai{Xúc xắc có sáu mặt, không phải hai mặt.}}
+\loigiai{Sáu mặt đồng khả năng nên mỗi mặt có xác suất $\frac{1}{6}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tung một đồng xu cân đối. Xác suất xuất hiện mặt ngửa là \dien{$50\%$}.
+\thenhieu{$100\%$}{$25\%$}
+\loigiai{Hai mặt đồng khả năng nên mỗi mặt có xác suất $\frac{1}{2}=50\%$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Quay mũi tên trên vòng quay chia thành các phần bằng nhau. Xác suất mũi tên dừng ở số $3$ là
+\begin{tikzpicture}
+\foreach \i/\c in {1/red!60,2/yellow!80,3/blue!45,4/green!50}{
+  \draw[fill=\c] (0,0) -- ({90*\i-90}:1.4) arc ({90*\i-90}:{90*\i}:1.4) -- cycle;
+  \node at ({90*\i-45}:0.9) {$\i$};
+}
+\end{tikzpicture}
+\shortans{1/4}
+\saithuong{3}{Đây là số ghi trên hình, không phải xác suất.}
+\saithuong{3/4}{Chỉ có một phần ghi số $3$.}
+\loigiai{Bốn phần bằng nhau nên mỗi phần có xác suất $\frac{1}{4}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biến cố với xác suất của nó.
+\pair{Tung đồng xu cân đối ra mặt sấp}{$\frac{1}{2}$}
+\pair{Gieo xúc xắc cân đối ra mặt $4$ chấm}{$\frac{1}{6}$}
+\pair{Gieo xúc xắc ra mặt $7$ chấm}{$0$}
+\loigiai{Đồng xu có hai mặt, xúc xắc có sáu mặt.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(5, 8, 10)
+Vòng quay chia thành ${{k}}$ phần bằng nhau, tô ${{k}}$ màu khác nhau, trong đó có màu đỏ. Xác suất mũi tên dừng ở màu đỏ là
+\shortans{{{ps(1, k)}}}
+\saithuong{{{k}}}{Đây là số phần, không phải xác suất.}
+\saithuong{1/2}{Có ${{k}}$ biến cố đồng khả năng, không phải hai.}
+\loigiai{Có ${{k}}$ biến cố đồng khả năng nên xác suất là $\frac{1}{ {{k}} }$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+Gieo xúc xắc cân đối. Xếp các bước tìm xác suất ra mặt $5$ chấm.
+\buoc{Xét sáu biến cố: ra mặt một, hai, …, sáu chấm.}
+\buoc{Sáu biến cố này đồng khả năng và luôn xảy ra đúng một biến cố.}
+\buoc{Xác suất của mỗi biến cố là $\frac{1}{6}$.}
+\loigiai{Có $k$ biến cố như vậy thì mỗi biến cố có xác suất $\frac{1}{k}$.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+Gieo một con xúc xắc cân đối. Xác suất ra số chẵn là
+\choice{\True $\frac{1}{2}$}{$\frac{1}{6}$ \sai{Đây là xác suất ra một mặt cụ thể.}}{$\frac{1}{3}$ \sai{So sánh số mặt chẵn với số mặt lẻ.}}
+\loigiai{“Ra số chẵn” và “ra số lẻ” đồng khả năng.}
+\end{ex}
+
+\mannho{Rút thẻ, chọn ngẫu nhiên}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5, 8, 10)
+Rút ngẫu nhiên một thẻ trong ${{n}}$ thẻ ghi số từ $1$ đến ${{n}}$. Xác suất rút được thẻ số $4$ là
+\shortans{{{ps(1, n)}}}
+\saithuong{{{ps(4, n)}}}{Chỉ có một thẻ ghi số $4$.}
+\loigiai{Có ${{n}}$ thẻ đồng khả năng nên xác suất là $\frac{1}{ {{n}} }$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(10, 12, 20)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Xác suất rút được số lẻ là \dien{$\frac{1}{2}$}.
+\thenhieu{$\frac{1}{ {{n}} }$}{$1$}
+\loigiai{Có ${{n/2}}$ số chẵn và ${{n/2}}$ số lẻ nên hai biến cố đồng khả năng.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 5, 6)
+Tổ có ${{k}}$ bạn nam và ${{k}}$ bạn nữ. Gọi ngẫu nhiên một bạn, xác suất gọi được bạn nữ là
+\choice{\True $\frac{1}{2}$}{$\frac{1}{ {{k}} }$ \sai{Đây là xác suất gọi đúng một bạn trong ${{k}}$ bạn.}}{${{k}}$ \sai{Xác suất không lớn hơn $1$.}}
+\loigiai{Hai biến cố “gọi bạn nam” và “gọi bạn nữ” đồng khả năng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Có ba ô cửa, sau một ô có quà. Chọn ngẫu nhiên một ô, xác suất chọn được ô có quà là
+\shortans{1/3}
+\saithuong{1/2}{Có ba ô cửa, không phải hai.}
+\loigiai{Ba ô cửa đồng khả năng nên xác suất là $\frac{1}{3}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Chọn ngẫu nhiên một viên bi. Nối mỗi hộp với xác suất lấy được bi đỏ.
+\pair{${{k}}$ đỏ, ${{k}}$ xanh}{$\frac{1}{2}$}
+\pair{${{k}}$ đỏ, ${{k}}$ xanh, ${{k}}$ vàng}{$\frac{1}{3}$}
+\pair{${{k}}$ đỏ, không có màu khác}{$1$}
+\loigiai{Các màu có số bi bằng nhau thì đồng khả năng.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(4, 5, 20)
+Trong ${{n}}$ lá phiếu có đúng một phiếu trúng thưởng. Rút ngẫu nhiên một phiếu, xác suất trúng thưởng là
+\choice{\True ${{100/n}}\%$}{${{n}}\%$ \sai{Có ${{n}}$ phiếu không có nghĩa là xác suất bằng số này.}}{$50\%$ \sai{“Trúng” và “không trúng” không đồng khả năng.}}
+\loigiai{Xác suất là $\frac{1}{ {{n}} }={{100/n}}\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hộp có $1$ bi đỏ, $1$ bi xanh, $1$ bi vàng, $1$ bi trắng. Xác suất lấy được bi trắng là \dien{$\frac{1}{4}$}.
+\thenhieu{$\frac{1}{3}$}{$\frac{1}{2}$}
+\loigiai{Bốn màu đồng khả năng nên mỗi màu có xác suất $\frac{1}{4}$.}
+\end{exdien}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+Tìm xác suất gieo được mặt $6$ chấm. Chạm vào dòng sai.
+\dong{Có hai khả năng là ra $6$ chấm hoặc không}
+\dongsai{Vậy xác suất ra $6$ chấm là $\frac{1}{2}$}{Hai khả năng này không đồng khả năng.}
+\loigiai{Sáu mặt đồng khả năng nên xác suất là $\frac{1}{6}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Rút một thẻ trong các thẻ ghi số từ ${{a}}$ đến $10$. Chạm vào dòng sai.
+\dong{Các thẻ đồng khả năng}
+\dongsai{Có ${{10-a}}$ thẻ nên xác suất rút được số $7$ là $\frac{1}{ {{10-a}} }$}{Đếm lại số thẻ, tính cả hai đầu.}
+\loigiai{Có $10-{{a}}+1={{11-a}}$ thẻ nên xác suất là $\frac{1}{ {{11-a}} }$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Hộp có ${{k}}$ bi đỏ và ${{k+4}}$ bi xanh. Xác suất lấy được bi đỏ là $\frac{1}{2}$.
+\choice{\True Sai}{Đúng \sai{Hai màu có số bi khác nhau.}}
+\loigiai{Bi xanh nhiều hơn nên hai biến cố không đồng khả năng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Lan nói xác suất trời mưa ngày mai là $\frac{1}{2}$ vì chỉ có mưa hoặc không mưa. Lan sai vì hai biến cố này không chắc \dien{đồng khả năng}.
+\thenhieu{xảy ra}{ngẫu nhiên}
+\loigiai{Chỉ khi hai biến cố đồng khả năng thì mỗi biến cố mới có xác suất $\frac{1}{2}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Quay mũi tên trên vòng quay ở hình. Mai nói xác suất dừng ở màu đỏ là $\frac{1}{3}$. Mai sai vì
+\begin{tikzpicture}
+\draw[fill=red!65] (0,0) -- (0:1.4) arc (0:180:1.4) -- cycle;
+\draw[fill=blue!50] (0,0) -- (180:1.4) arc (180:270:1.4) -- cycle;
+\draw[fill=yellow!80] (0,0) -- (270:1.4) arc (270:360:1.4) -- cycle;
+\node at (90:0.75) {Đỏ};
+\node at (225:0.85) {Xanh};
+\node at (315:0.85) {Vàng};
+\end{tikzpicture}
+\choice{\True ba phần không bằng nhau}{vòng quay có hai màu \sai{Hình có ba màu.}}
+\loigiai{Phần đỏ chiếm nửa hình tròn nên xác suất là $\frac{1}{2}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(6, 8, 9)
+Trong ${{n}}$ phiếu có một phiếu trúng thưởng. Chạm vào dòng sai.
+\dong{Mỗi phiếu có khả năng được rút như nhau}
+\dongsai{Xác suất trúng thưởng là ${{n}}$}{Xác suất không lớn hơn $1$.}
+\loigiai{Xác suất trúng thưởng là $\frac{1}{ {{n}} }$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Hùng nói gieo xúc xắc ra số chẵn có xác suất $\frac{1}{3}$ vì có ba mặt chẵn. Xác suất đúng là \dien{$\frac{1}{2}$}.
+\thenhieu{$\frac{1}{6}$}{$3$}
+\loigiai{Có ba mặt chẵn và ba mặt lẻ nên hai biến cố đồng khả năng.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{So sánh xác suất của các biến cố}
+\muctieu{Xác suất càng gần 1 thì biến cố càng dễ xảy ra.}
+\yccd{7.S5 · Nhận biết được xác suất của một biến cố ngẫu nhiên trong một số ví dụ đơn giản.}
+\kinang{k7-b30:2}
+
+\mannho{Xác suất lớn hơn}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(20, 30, 40)
+%@ b = chon(60, 70, 80)
+Dự báo xác suất có mưa hôm nay là ${{a}}\%$, ngày mai là ${{b}}\%$. Ngày nào dễ có mưa hơn?
+\choice{\True Ngày mai}{Hôm nay \sai{Xác suất lớn hơn thì dễ xảy ra hơn.}}
+\loigiai{${{b}}\%>{{a}}\%$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Xác suất của biến cố càng gần \dien{$1$} thì biến cố càng dễ xảy ra.
+\thenhieu{$0$}
+\loigiai{Biến cố chắc chắn có xác suất bằng $1$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Biến cố nào có xác suất lớn hơn?
+\choice{\True Tung đồng xu cân đối ra mặt ngửa}{Gieo xúc xắc cân đối ra mặt $1$ chấm \sai{Xác suất của biến cố này là $\frac{1}{6}$.}}
+\loigiai{$\frac{1}{2}>\frac{1}{6}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(10, 15, 20)
+%@ b = chon(80, 85, 90)
+Xếp mỗi xác suất vào đúng nhóm.
+\nhom{Ít khả năng xảy ra}{${{a}}\%$}{$0{,}05$}
+\nhom{Nhiều khả năng xảy ra}{${{b}}\%$}{$0{,}9$}
+\loigiai{So sánh với $\frac{1}{2}=50\%=0{,}5$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(55, 60, 65)
+Đội A đấu với đội B. Xác suất đội A thắng là ${{a}}\%$, xác suất hòa là $10\%$. Xác suất đội B thắng là bao nhiêu phần trăm?
+\shortans{{{90-a}}}
+\saithuong{{{100-a}}}{Còn phải trừ xác suất hòa.}
+\loigiai{$100-{{a}}-10={{90-a}}$, tức là ${{90-a}}\%$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(6, 7, 8)
+Hộp có ${{k}}$ bi đỏ và $3$ bi xanh. Xác suất lấy được bi đỏ \dien{lớn hơn} xác suất lấy được bi xanh.
+\thenhieu{nhỏ hơn}{bằng}
+\loigiai{Số bi đỏ nhiều hơn số bi xanh.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Dựa vào hình, biến cố nào dễ xảy ra hơn?
+\begin{tikzpicture}
+\draw (0,0) -- (5,0);
+\foreach \x/\t in {0/0,2.5/{\frac{1}{2}},5/1}{\draw (\x,0.1) -- (\x,-0.1); \node[below=3pt] at (\x,0) {$\t$};}
+\fill (1,0) circle (2pt);
+\fill (4.2,0) circle (2pt);
+\node[above=3pt] at (1,0) {$A$};
+\node[above=3pt] at (4.2,0) {$B$};
+\end{tikzpicture}
+\choice{\True Biến cố $B$}{Biến cố $A$ \sai{Điểm này gần $0$ hơn.}}
+\loigiai{Xác suất của $B$ gần $1$ hơn.}
+\end{ex}
+
+\mannho{Xếp theo xác suất}
+
+\begin{exsx}
+\muc{2}
+Xếp xác suất từ nhỏ đến lớn.
+\buoc{Gieo xúc xắc ra mặt $8$ chấm}
+\buoc{Gieo xúc xắc cân đối ra mặt $2$ chấm}
+\buoc{Tung đồng xu cân đối ra mặt sấp}
+\loigiai{$0<\frac{1}{6}<\frac{1}{2}$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(1, 2)
+%@ b = chon(4, 5)
+%@ c = chon(7, 8)
+Hộp có ${{c}}$ bi đỏ, ${{a}}$ bi xanh, ${{b}}$ bi vàng. Xếp xác suất lấy được mỗi màu từ nhỏ đến lớn.
+\buoc{Xanh}
+\buoc{Vàng}
+\buoc{Đỏ}
+\loigiai{${{a}}<{{b}}<{{c}}$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Bảng ghi xác suất có mưa. Ngày nào ít khả năng mưa nhất?
+\begin{tikzpicture}
+\draw (0,0) grid[xstep=2,ystep=0.8] (6,1.6);
+\node at (1,1.2) {Thứ Hai};
+\node at (3,1.2) {Thứ Ba};
+\node at (5,1.2) {Thứ Tư};
+\node at (1,0.4) {$40\%$};
+\node at (3,0.4) {$15\%$};
+\node at (5,0.4) {$75\%$};
+\end{tikzpicture}
+\choice{\True Thứ Ba}{Thứ Hai \sai{Còn một ngày có xác suất nhỏ hơn.}}{Thứ Tư \sai{Đây là ngày có xác suất lớn nhất.}}
+\loigiai{$15\%<40\%<75\%$.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(2, 3)
+%@ b = chon(4, 5)
+%@ c = chon(8, 10)
+Xếp các xác suất từ nhỏ đến lớn.
+\buoc{$\frac{1}{ {{c}} }$}
+\buoc{$\frac{1}{ {{b}} }$}
+\buoc{$\frac{1}{ {{a}} }$}
+\loigiai{Cùng tử số $1$, mẫu số càng lớn thì phân số càng nhỏ.}
+\end{exsx}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(5, 8, 10)
+Nối mỗi biến cố với xác suất phù hợp.
+\pair{Ít khả năng xảy ra}{${{a}}\%$}
+\pair{Nhiều khả năng xảy ra}{$95\%$}
+\pair{Chắc chắn xảy ra}{$100\%$}
+\loigiai{Xác suất càng gần $100\%$ thì càng dễ xảy ra.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ n = chon(5, 6, 9)
+Hộp A có $4$ thẻ, hộp B có ${{n}}$ thẻ, mỗi hộp có đúng một thẻ trúng thưởng. Nên rút ở hộp có bao nhiêu thẻ?
+\shortans{4}
+\saithuong{{{n}}}{Nhiều thẻ hơn thì khó rút trúng hơn.}
+\loigiai{$\frac{1}{4}>\frac{1}{ {{n}} }$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ n = chon(8, 10, 12)
+So sánh hai trò chơi. Chạm vào dòng sai.
+\dong{Trò một có xác suất thắng $\frac{1}{5}$}
+\dong{Trò hai có xác suất thắng $\frac{1}{ {{n}} }$}
+\dongsai{Trò hai dễ thắng hơn vì ${{n}}>5$}{Mẫu số lớn hơn thì phân số nhỏ hơn khi tử số bằng nhau.}
+\loigiai{$\frac{1}{5}>\frac{1}{ {{n}} }$ nên trò một dễ thắng hơn.}
+\end{exloi}
+
+\mannho{Xác suất bằng nhau}
+
+\begin{ex}
+\muc{2}
+Gieo một con xúc xắc cân đối. Xác suất ra số chẵn bằng xác suất ra số lẻ.
+\choice{\True Đúng}{Sai \sai{Đếm số mặt chẵn và số mặt lẻ.}}
+\loigiai{Mỗi loại có ba mặt.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4, 6, 8)
+Hộp có ${{k}}$ bi đỏ, còn lại là bi xanh. Xác suất lấy được mỗi màu bằng nhau thì hộp có \dien{${{2*k}}$} viên bi.
+\thenhieu{${{k}}$}{${{k+2}}$}
+\loigiai{Số bi xanh cũng là ${{k}}$, tổng cộng ${{2*k}}$ viên.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+Gieo một con xúc xắc cân đối. So sánh xác suất của hai biến cố.
+\nhom{Bằng nhau}{Ra mặt $1$ chấm, ra mặt $6$ chấm}{Ra số chẵn, ra số lẻ}
+\nhom{Khác nhau}{Ra mặt $1$ chấm, ra số chẵn}{Ra mặt $6$ chấm, ra mặt $7$ chấm}
+\loigiai{Đếm số mặt ứng với mỗi biến cố.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ n = chon(5, 7, 9)
+Rút ngẫu nhiên một thẻ trong các thẻ ghi số từ $1$ đến ${{n}}$. Xác suất rút được số chẵn bằng xác suất rút được số lẻ.
+\choice{\True Sai}{Đúng \sai{Đếm số thẻ chẵn và số thẻ lẻ.}}
+\loigiai{Có ${{(n-1)/2}}$ số chẵn và ${{(n+1)/2}}$ số lẻ.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Phải tô đỏ bao nhiêu phần của vòng quay để xác suất dừng ở phần đỏ và phần trắng bằng nhau?
+\begin{tikzpicture}
+\foreach \i in {0,...,7}{\draw (0,0) -- ({45*\i}:1.4);}
+\draw (0,0) circle (1.4);
+\end{tikzpicture}
+\shortans{4}
+\saithuong{8}{Khi đó không còn phần màu trắng.}
+\loigiai{Có $8$ phần bằng nhau nên tô đỏ một nửa là $4$ phần.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(3, 5, 7)
+Nối mỗi hộp với kết luận về xác suất lấy được bi đỏ.
+\pair{${{k}}$ đỏ, ${{k}}$ xanh}{Bằng $\frac{1}{2}$}
+\pair{${{k}}$ đỏ, ${{k+2}}$ xanh}{Nhỏ hơn $\frac{1}{2}$}
+\pair{${{k+2}}$ đỏ, ${{k}}$ xanh}{Lớn hơn $\frac{1}{2}$}
+\loigiai{So sánh số bi đỏ với số bi xanh.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Vòng quay chia thành các phần bằng nhau, mỗi phần một màu khác nhau. Xác suất dừng ở mỗi màu đều bằng $\frac{1}{ {{k}} }$. Có bao nhiêu màu?
+\shortans{{{k}}}
+\saithuong{1}{Số màu bằng số biến cố đồng khả năng.}
+\loigiai{Có ${{k}}$ biến cố đồng khả năng thì mỗi biến cố có xác suất $\frac{1}{ {{k}} }$.}
+\end{exfb}
+
+\end{tram}
