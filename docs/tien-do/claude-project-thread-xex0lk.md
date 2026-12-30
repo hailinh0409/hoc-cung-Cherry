@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-xex0lk`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: xong, đã nạp dạng nháp, chờ thầy duyệt · PR: #340
+- Trạng thái: xong, đã giao cho học sinh, chờ thầy gộp PR · PR: #340
 
 ## Bắt đầu từ đâu
 7 file `hoc-cung-cherry/ngan-hang/tram-luyen/lop7/k7-b24.tex` … `k7-b30.tex` đã đủ câu. Chạy thử: `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop7/k7-b24.tex` (đổi số bài).
@@ -29,7 +29,7 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 
 ## Còn lại
 - [x] Nạp lên D1 ngày 30/12, cả 7 bài tạo mới, trạng thái nháp.
-- [ ] Thầy duyệt cho học sinh.
+- [x] 30/12 thầy chốt "Giao luôn cho học sinh": 7 bài đã published, đủ 23 hình.
 - [ ] Thầy chơi thử. Chưa chơi thử các màn này trong app.
 
 ## Cách kiểm tra
@@ -38,7 +38,7 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 - 23 hình dịch thử bằng xelatex, đã xem từng hình.
 
 ## Lưu ý cho người tiếp quản
-Đã ghi D1 (`ltt_topics`, nháp): `lop7-b24-bieu-thuc-dai-so`, `lop7-b25-da-thuc-mot-bien`, `lop7-b26-phep-cong-va-phep-tru-da-thuc-mot-bien`, `lop7-b27-phep-nhan-da-thuc-mot-bien`, `lop7-b28-phep-chia-da-thuc-mot-bien`, `lop7-b29-lam-quen-voi-bien-co`, `lop7-b30-lam-quen-voi-xac-suat-cua-bien-co`. Sửa file .tex thì phải nạp lại.
+Đã ghi D1 (`ltt_topics`, published): `lop7-b24-bieu-thuc-dai-so`, `lop7-b25-da-thuc-mot-bien`, `lop7-b26-phep-cong-va-phep-tru-da-thuc-mot-bien`, `lop7-b27-phep-nhan-da-thuc-mot-bien`, `lop7-b28-phep-chia-da-thuc-mot-bien`, `lop7-b29-lam-quen-voi-bien-co`, `lop7-b30-lam-quen-voi-xac-suat-cua-bien-co`. Sửa file .tex thì phải nạp lại.
 
 ## File liên quan
 - `docs/ban-do-tram/tram-luyen.md`, `docs/ban-do-tram/khung-tram/k7.md`
