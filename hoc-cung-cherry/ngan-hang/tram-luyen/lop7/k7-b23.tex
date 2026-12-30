@@ -1,0 +1,834 @@
+% =====================================================================
+% Toán 7 · Chương VI. Tỉ lệ thức và đại lượng tỉ lệ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b23 · phan: dai-so
+% =====================================================================
+\chude{Đại lượng tỉ lệ nghịch}
+
+\begin{tram}{Nhận ra hai đại lượng tỉ lệ nghịch}
+\muctieu{Kiểm tra tích không đổi và tìm hệ số tỉ lệ.}
+\yccd{7.L2 · Nhận biết được hai đại lượng tỉ lệ nghịch.}
+\kinang{k7-b23:1}
+
+\mannho{Công thức xy = a}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 8, 10)
+Công thức nào cho biết $y$ tỉ lệ nghịch với $x$?
+\choice{\True $y=\dfrac{{{a}}}{x}$}{$y={{a}}x$ \sai{Đây là công thức của hai đại lượng tỉ lệ thuận.}}{$y={{a}}-x$ \sai{Ở đây tổng $x+y$ không đổi, không phải tích.}}
+\loigiai{$y$ tỉ lệ nghịch với $x$ khi $y=\dfrac{a}{x}$, tức là $xy=a$ với $a$ khác $0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(12, 15, 20)
+Cho $y=\dfrac{{{a}}}{x}$. Hệ số tỉ lệ là bao nhiêu?
+\shortans{{{a}}}
+\saithuong{1}{Hệ số tỉ lệ là số ở tử.}
+\loigiai{Trong $y=\dfrac{a}{x}$, hệ số tỉ lệ là $a$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(18, 24, 30)
+$y$ tỉ lệ nghịch với $x$ theo hệ số tỉ lệ ${{a}}$. Khi đó $x\cdot y=$ \dien{${{a}}$}.
+\thenhieu{${{2*a}}$}{$\dfrac{1}{{{a}}}$}
+\loigiai{$y=\dfrac{{{a}}}{x}$ nên $xy={{a}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4, 6, 9)
+Xếp mỗi công thức vào đúng nhóm.
+\nhom{Tỉ lệ nghịch}{$xy={{a}}$}{$y=\dfrac{{{a+1}}}{x}$}
+\nhom{Không tỉ lệ nghịch}{$y=\dfrac{x}{{{a}}}$ \sai{$x$ ở tử nên đây là tỉ lệ thuận.}}
+\loigiai{Tỉ lệ nghịch khi tích $xy$ không đổi.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+%@ s = chon(60, 80, 100)
+Nối mỗi tình huống với công thức.
+\pair{Đi hết ${{s}}$ km với vận tốc $x$ km/h trong $y$ giờ}{$xy={{s}}$}
+\pair{Hình chữ nhật cạnh $x$, $y$ có diện tích $24$}{$xy=24$}
+\loigiai{Tích của hai đại lượng không đổi nên chúng tỉ lệ nghịch.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 7, 12)
+$y$ tỉ lệ nghịch với $x$ theo hệ số tỉ lệ ${{a}}$. Khi đó $x$ tỉ lệ nghịch với $y$ theo hệ số nào?
+\choice{$\dfrac{1}{{{a}}}$ \sai{Số nghịch đảo dùng cho tỉ lệ thuận.}}{\True ${{a}}$}
+\loigiai{$xy={{a}}$ nên $x=\dfrac{{{a}}}{y}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(12, 18, 24)
+Cho $y=\dfrac{{{a}}}{x}$. Chạm vào dòng sai.
+\dong{Khi $x=1$ thì $y={{a}}$.}
+\dong{Khi $x=2$ thì $y={{a/2}}$.}
+\dongsai{Khi $x=3$ thì $y={{3*a}}$.}{$x$ ở mẫu nên phải chia ${{a}}$ cho $3$.}
+\loigiai{Khi $x=3$ thì $y={{a}}:3={{a/3}}$.}
+\end{exloi}
+
+\mannho{Tích không đổi}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(2, 3, 5)
+$x$ và $y$ trong bảng có tỉ lệ nghịch không?
+$$\begin{array}{l|ccc}x & 1 & 2 & 4\\ \hline y & {{4*b}} & {{2*b}} & {{b}}\end{array}$$
+\choice{Không \sai{Hãy tính tích $xy$ ở từng cột.}}{\True Có}
+\loigiai{Các tích đều bằng ${{4*b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(3, 5, 7)
+$x$ và $y$ tỉ lệ nghịch. Tích $xy$ luôn bằng bao nhiêu?
+$$\begin{array}{l|ccc}x & 1 & 3 & 6\\ \hline y & {{6*b}} & {{2*b}} & {{b}}\end{array}$$
+\shortans{{{6*b}}}
+\saithuong{{{b}}}{Đây là giá trị của $y$ khi $x=6$, còn phải nhân với $6$.}
+\loigiai{$1\cdot{{6*b}}=3\cdot{{2*b}}=6\cdot{{b}}={{6*b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(2, 3, 5)
+Trong bảng, cột có $x=5$ làm cho $x$ và $y$ \dien{không tỉ lệ nghịch}.
+$$\begin{array}{l|ccc}x & 2 & 4 & 5\\ \hline y & {{10*b}} & {{5*b}} & {{4*b+1}}\end{array}$$
+\thenhieu{tỉ lệ nghịch}
+\loigiai{$5\cdot{{4*b+1}}={{20*b+5}}$, khác ${{20*b}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi cặp số $(x;y)$ vào đúng nhóm.
+\nhom{$xy=12$}{$(2;6)$}{$(4;3)$}
+\nhom{$xy$ khác $12$}{$(10;2)$ \sai{Tổng bằng $12$ nhưng tích bằng $20$.}}
+\loigiai{Nhân hai số trong mỗi cặp.}
+\end{expl}
+
+\begin{extf}
+\muc{1}
+%@ k = chon(3, 4, 5)
+$x$ và $y$ tỉ lệ nghịch. Mỗi câu sau đúng hay sai?
+\choiceTF{\True $x$ gấp ${{k}}$ lần thì $y$ giảm ${{k}}$ lần}{$x$ tăng thêm ${{k}}$ thì $y$ luôn giảm đi ${{k}}$ \sai{Chỉ đúng về số lần, không đúng về số đơn vị.}}
+\loigiai{Tích $xy$ không đổi.}
+\end{extf}
+
+\begin{exloi}
+\muc{1}
+%@ b = chon(5, 7, 8)
+$x$ và $y$ tỉ lệ nghịch, $x_1=2$, $y_1={{3*b}}$, $x_2=3$, $y_2={{2*b}}$. Chạm vào dòng sai.
+\dong{$x_1y_1=x_2y_2$.}
+\dongsai{$\dfrac{x_1}{x_2}=\dfrac{y_1}{y_2}$.}{$\dfrac{2}{3}$ khác $\dfrac{{{3*b}}}{{{2*b}}}$, đây là tính chất của tỉ lệ thuận.}
+\loigiai{Đúng là $\dfrac{x_1}{x_2}=\dfrac{y_2}{y_1}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+$x$ và $y$ tỉ lệ nghịch. Nối sự thay đổi của $x$ với sự thay đổi của $y$.
+\pair{$x$ gấp đôi}{$y$ còn một nửa}
+\pair{$x$ giảm $3$ lần}{$y$ gấp $3$ lần}
+\loigiai{$x$ gấp bao nhiêu lần thì $y$ giảm bấy nhiêu lần.}
+\end{exmatch}
+
+\mannho{Tìm hệ số tỉ lệ}
+
+\begin{exfb}
+\muc{2}
+%@ x = chon(3, 4, 6)
+%@ y = chon(5, 7)
+$y$ tỉ lệ nghịch với $x$. Khi $x={{x}}$ thì $y={{y}}$. Tìm hệ số tỉ lệ.
+\shortans{{{x*y}}}
+\saithuong{{{x+y}}}{Hệ số tỉ lệ là tích, không phải tổng.}
+\loigiai{$a=xy={{x}}\cdot{{y}}={{x*y}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ x = chon(2, 3, 4)
+$y$ tỉ lệ nghịch với $x$, khi $x={{x}}$ thì $y=9$. Công thức là $y=$ \dien{$\dfrac{{{9*x}}}{x}$}.
+\thenhieu{${{9*x}}x$}{$\dfrac{9}{x}$}
+\loigiai{$a={{x}}\cdot9={{9*x}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ x = chon(5, 6, 8)
+$y$ tỉ lệ nghịch với $x$. Khi $x={{x}}$ thì $y=-2$. Hệ số tỉ lệ là bao nhiêu?
+\choice{\True $-{{2*x}}$}{${{2*x}}$ \sai{Tích của số dương và số âm là số âm.}}
+\loigiai{$a={{x}}\cdot(-2)=-{{2*x}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ v = chon(30, 40, 60)
+Ô tô đi với vận tốc ${{v}}$ km/h hết $3$ giờ. Tích của vận tốc và thời gian bằng bao nhiêu?
+\shortans{{{3*v}}}
+\saithuong{{{v/3}}}{Cần tính tích, không tính thương.}
+\loigiai{${{v}}\cdot3={{3*v}}$, đó là quãng đường (km).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ y = chon(4, 7, 9)
+$y$ tỉ lệ nghịch với $x$, khi $x=2$ thì $y={{2*y}}$. Tìm công thức. Chạm vào dòng sai.
+\dongsai{$a={{2*y}}:2={{y}}$.}{Tỉ lệ nghịch thì $a$ là tích $xy$.}
+\dong{Công thức có dạng $y=\dfrac{a}{x}$.}
+\loigiai{$a=2\cdot{{2*y}}={{4*y}}$ nên $y=\dfrac{{{4*y}}}{x}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp giá trị với công thức phù hợp.
+\pair{$x=3$, $y=3$}{$xy=9$}
+\pair{$x=5$, $y=4$}{$xy=20$}
+\pair{$x=16$, $y=\dfrac{1}{2}$}{$xy=8$}
+\loigiai{Nhân $x$ với $y$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(11, 12, 15)
+$10$ người làm xong một việc trong ${{k}}$ ngày. Một người làm một mình cần bao nhiêu ngày (năng suất như nhau)?
+\shortans{{{10*k}}}
+\saithuong{{{k}}}{Ít người hơn thì phải lâu hơn.}
+\loigiai{$10\cdot{{k}}={{10*k}}$ (ngày).}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính giá trị tương ứng}
+\muctieu{Dùng công thức xy = a hoặc tỉ số để tìm giá trị còn thiếu.}
+\yccd{7.L2 · Nhận biết được các tính chất của đại lượng tỉ lệ nghịch.}
+\kinang{k7-b23:2}
+
+\mannho{Biết x, tìm y}
+
+\begin{exfb}
+\muc{1}
+%@ x = chon(2, 3, 4)
+Cho $xy=24$. Tính $y$ khi $x={{x}}$.
+\shortans{{{24/x}}}
+\saithuong{{{24*x}}}{Đã biết tích thì phải chia để tìm $y$.}
+\loigiai{$y=24:{{x}}={{24/x}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ b = chon(4, 5, 7)
+Cho $xy={{6*b}}$. Điền $y$ vào bảng.
+$$\begin{array}{l|cc}x & 2 & 3\\ \hline y & ? & ?\end{array}$$
+\oso{Khi $x=2$}{{{3*b}}}
+\oso{Khi $x=3$}{{{2*b}}}
+\loigiai{Lần lượt chia ${{6*b}}$ cho $2$ và cho $3$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(3, 4, 6)
+Cho $y=\dfrac{-{{5*b}}}{x}$. Khi $x=5$ thì $y=$ \dien{$-{{b}}$}.
+\thenhieu{${{b}}$}{$-{{25*b}}$}
+\loigiai{$y=-{{5*b}}:5=-{{b}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(6, 8, 10)
+$x$ và $y$ tỉ lệ nghịch. Khi $x=1$ thì $y={{b}}$. Khi $x=2$ thì $y$ bằng bao nhiêu?
+\choice{${{2*b}}$ \sai{$x$ gấp đôi thì $y$ còn một nửa, không gấp đôi.}}{\True ${{b/2}}$}
+\loigiai{$y={{b}}:2={{b/2}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Cho $xy=36$. Nối mỗi giá trị của $x$ với giá trị của $y$.
+\pair{$x=4$}{$y=9$}
+\pair{$x=2$}{$y=18$}
+\pair{$x=12$}{$y=3$}
+\loigiai{$y=36:x$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ b = chon(12, 18, 24)
+Cho $y=\dfrac{{{b}}}{x}$. Tính $y$ khi $x=-6$. Chạm vào dòng sai.
+\dong{$y=\dfrac{{{b}}}{-6}$.}
+\dongsai{$y={{b/6}}$.}{Số dương chia số âm được số âm.}
+\loigiai{$y=-{{b/6}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(5, 7, 8)
+$x$ và $y$ tỉ lệ nghịch. Tìm số còn thiếu.
+$$\begin{array}{l|cc}x & 2 & 4\\ \hline y & {{2*b}} & ?\end{array}$$
+\shortans{{{b}}}
+\saithuong{{{4*b}}}{$x$ gấp đôi thì $y$ còn một nửa.}
+\loigiai{$4y=2\cdot{{2*b}}$ nên $y={{b}}$.}
+\end{exfb}
+
+\mannho{Biết y, tìm x}
+
+\begin{exfb}
+\muc{1}
+%@ y = chon(5, 6, 10)
+Cho $xy=30$. Tìm $x$ khi $y={{y}}$.
+\shortans{{{30/y}}}
+\saithuong{{{30-y}}}{$30$ là tích nên phải chia, không trừ.}
+\loigiai{$x=30:{{y}}={{30/y}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ y = chon(2, 5, 7)
+Cho $xy=40$. Phép tính nào cho $x$ khi $y={{y}}$?
+\choice{\True $40:{{y}}$}{$40\cdot{{y}}$ \sai{$40$ đã là tích của $x$ và $y$.}}
+\loigiai{$x=\dfrac{40}{y}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(7, 8, 9)
+Cho $y=\dfrac{{{4*b}}}{x}$. Khi $y=4$ thì $x=$ \dien{${{b}}$}.
+\thenhieu{${{16*b}}$}{${{4*b-4}}$}
+\loigiai{$x={{4*b}}:4={{b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(2, 3, 5)
+$x$ và $y$ tỉ lệ nghịch. Tìm số còn thiếu.
+$$\begin{array}{l|cc}x & 2 & ?\\ \hline y & {{6*b}} & {{b}}\end{array}$$
+\shortans{12}
+\saithuong{6}{Đây là số lần giảm của $y$, còn phải nhân với $2$.}
+\loigiai{$y$ giảm $6$ lần nên $x$ gấp $6$ lần, $x=2\cdot6=12$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ b = chon(15, 20, 25)
+$y$ tỉ lệ nghịch với $x$, $x=3$ thì $y={{b}}$. Tìm $x$ khi $y=5$. Chạm vào dòng sai.
+\dong{$a=3\cdot{{b}}={{3*b}}$.}
+\dongsai{$x={{3*b}}\cdot5$.}{$x=\dfrac{a}{y}$ nên phải chia cho $5$.}
+\loigiai{$x={{3*b}}:5={{3*b/5}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ b = chon(2, 3, 5)
+Cho $xy={{14*b}}$. Tìm $x$.
+$$\begin{array}{l|cc}x & ? & ?\\ \hline y & {{2*b}} & {{b}}\end{array}$$
+\oso{Khi $y={{2*b}}$}{7}
+\oso{Khi $y={{b}}$}{14}
+\loigiai{Chia ${{14*b}}$ cho từng giá trị của $y$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(3, 5, 6)
+Cho $xy=-{{8*b}}$. Khi $y=8$ thì $x=$ \dien{$-{{b}}$}.
+\thenhieu{${{b}}$}{$-{{8*b-8}}$}
+\loigiai{$x=-{{8*b}}:8=-{{b}}$.}
+\end{exdien}
+
+\mannho{Dùng tỉ số}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 7)
+$x$ và $y$ tỉ lệ nghịch. Biết $x_1=2$, $x_2={{a}}$. Tỉ lệ thức nào đúng?
+\choice{$\dfrac{y_1}{y_2}=\dfrac{2}{{{a}}}$ \sai{Đây là tính chất của tỉ lệ thuận.}}{\True $\dfrac{y_1}{y_2}=\dfrac{{{a}}}{2}$}
+\loigiai{$2y_1={{a}}y_2$ nên $\dfrac{y_1}{y_2}=\dfrac{{{a}}}{2}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 5)
+$x$ và $y$ tỉ lệ nghịch. Khi $x$ giảm ${{k}}$ lần thì $y$ \dien{gấp ${{k}}$ lần}.
+\thenhieu{giảm ${{k}}$ lần}{tăng thêm ${{k}}$ đơn vị}
+\loigiai{Tích $xy$ không đổi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 6, 7)
+$x$ và $y$ tỉ lệ nghịch. Biết $\dfrac{x_1}{x_2}=\dfrac{3}{1}$ và $y_1={{k}}$. Tính $y_2$.
+\shortans{{{3*k}}}
+\saithuong{{{k}}}{$x$ thay đổi thì $y$ cũng thay đổi.}
+\loigiai{$\dfrac{y_2}{y_1}=\dfrac{x_1}{x_2}=3$ nên $y_2=3\cdot{{k}}={{3*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 5, 6)
+$x$ và $y$ tỉ lệ nghịch, $x_1=2$, $x_2=3$, $y_1={{3*k}}$. Tìm $y_2$. Chạm vào dòng sai.
+\dong{$2\cdot{{3*k}}=3\cdot y_2$.}
+\dongsai{$y_2={{6*k}}-3$.}{$y_2$ đang nhân với $3$ nên phải chia cho $3$.}
+\loigiai{$y_2={{6*k}}:3={{2*k}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{2}
+%@ k = chon(2, 3, 5)
+$x$ và $y$ tỉ lệ nghịch. Điền hai số còn thiếu.
+$$\begin{array}{l|ccc}x & 1 & 2 & 8\\ \hline y & {{8*k}} & ? & ?\end{array}$$
+\oso{Khi $x=2$}{{{4*k}}}
+\oso{Khi $x=8$}{{{k}}}
+\loigiai{$xy={{8*k}}$ ở mọi cột.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{2}
+%@ b = chon(12, 18, 24)
+$x$ và $y$ tỉ lệ nghịch, $x=4$ thì $y={{b}}$. Nối $x$ với $y$ tương ứng.
+\pair{$x=2$}{$y={{2*b}}$}
+\pair{$x=1$}{$y={{4*b}}$}
+\pair{$x=8$}{$y={{b/2}}$}
+\loigiai{So $x$ với $4$ rồi suy ra số lần thay đổi của $y$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(8, 9, 11)
+$x$ và $y$ tỉ lệ nghịch. Khi $x=6$ thì $y={{k}}$. Tính $y$ khi $x=2$.
+\shortans{{{3*k}}}
+\saithuong{{{k+4}}}{$x$ giảm $3$ lần nên $y$ gấp $3$ lần, không cộng thêm.}
+\loigiai{$2y=6\cdot{{k}}$ nên $y={{3*k}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Phân biệt tỉ lệ thuận và tỉ lệ nghịch}
+\muctieu{Chọn đúng loại tỉ lệ từ tình huống, bảng và công thức.}
+\yccd{7.L2 · Nhận biết được đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch.}
+\kinang{k7-b23:3}
+
+\mannho{Từ tình huống}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi cặp đại lượng vào đúng nhóm.
+\nhom{Tỉ lệ thuận}{Số vở mua và số tiền}
+\nhom{Tỉ lệ nghịch}{Số công nhân và số ngày làm xong một việc}{Vận tốc và thời gian đi hết một quãng đường}
+\loigiai{Tiền tăng theo số vở. Thêm người hoặc đi nhanh hơn thì hết ít thời gian hơn.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ s = chon(80, 120, 150)
+Quãng đường dài ${{s}}$ km. Vận tốc và thời gian đi hết quãng đường là hai đại lượng thế nào?
+\choice{Tỉ lệ thuận \sai{Đi nhanh hơn thì hết ít thời gian hơn.}}{\True Tỉ lệ nghịch}
+\loigiai{Tích của vận tốc và thời gian luôn bằng ${{s}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Ô tô chạy đều. Quãng đường \dien{tỉ lệ thuận} với thời gian chạy.
+\thenhieu{tỉ lệ nghịch}
+\loigiai{Thời gian gấp đôi thì quãng đường gấp đôi.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(30, 40, 60)
+Chia hết ${{k}}$ cái kẹo cho một nhóm bạn. Số bạn và số kẹo mỗi bạn nhận được thế nào?
+\choice{\True Tỉ lệ nghịch}{Tỉ lệ thuận \sai{Nhóm càng đông thì mỗi bạn được càng ít.}}
+\loigiai{Số bạn nhân số kẹo mỗi bạn bằng ${{k}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tình huống với loại tỉ lệ.
+\pair{Chu vi và cạnh của hình vuông}{Tỉ lệ thuận}
+\pair{Hai cạnh của hình chữ nhật có diện tích không đổi}{Tỉ lệ nghịch}
+\loigiai{Chu vi bằng $4$ lần cạnh. Tích hai cạnh bằng diện tích.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(2, 3, 4)
+Các vòi nước chảy như nhau vào một bể. Chạm vào dòng sai.
+\dong{Số vòi gấp ${{k}}$ lần thì đầy bể nhanh hơn.}
+\dongsai{Số vòi và thời gian chảy đầy bể tỉ lệ thuận.}{Nhiều vòi hơn thì thời gian ít đi.}
+\loigiai{Số vòi và thời gian chảy đầy bể tỉ lệ nghịch.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Số người làm gấp ${{k}}$ lần thì thời gian làm xong \dien{giảm ${{k}}$ lần} (năng suất như nhau).
+\thenhieu{gấp ${{k}}$ lần}{không đổi}
+\loigiai{Số người và thời gian tỉ lệ nghịch.}
+\end{exdien}
+
+\mannho{Từ bảng}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(2, 3, 4)
+$x$ và $y$ tỉ lệ thuận hay tỉ lệ nghịch?
+$$\begin{array}{l|ccc}x & 1 & 2 & 3\\ \hline y & {{6*b}} & {{3*b}} & {{2*b}}\end{array}$$
+\choice{Tỉ lệ thuận \sai{Thương $y:x$ thay đổi.}}{\True Tỉ lệ nghịch}
+\loigiai{Tích $xy$ luôn bằng ${{6*b}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = chon(5, 7, 9)
+$x$ và $y$ trong bảng \dien{tỉ lệ thuận}.
+$$\begin{array}{l|ccc}x & 2 & 4 & 6\\ \hline y & {{2*b}} & {{4*b}} & {{6*b}}\end{array}$$
+\thenhieu{tỉ lệ nghịch}
+\loigiai{Thương $y:x$ luôn bằng ${{b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b = chon(4, 5, 6)
+$x$ và $y$ tỉ lệ nghịch. Tìm số còn thiếu.
+$$\begin{array}{l|cc}x & 1 & 4\\ \hline y & {{4*b}} & ?\end{array}$$
+\shortans{{{b}}}
+\saithuong{{{16*b}}}{Đây là kết quả khi $x$ và $y$ tỉ lệ thuận.}
+\loigiai{$4y=1\cdot{{4*b}}$ nên $y={{b}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ b = chon(3, 5, 7)
+Khi $x=1$ thì $y={{4*b}}$. Xếp mỗi trường hợp vào đúng nhóm.
+\nhom{Tỉ lệ thuận}{$x=2$ thì $y={{8*b}}$}
+\nhom{Tỉ lệ nghịch}{$x=2$ thì $y={{2*b}}$}{$x=4$ thì $y={{b}}$}
+\loigiai{Tỉ lệ thuận thì $y$ cùng gấp lên, tỉ lệ nghịch thì $y$ giảm đi.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(3, 4, 6)
+Hai đại lượng $x$, $y$ trong bảng thế nào?
+$$\begin{array}{l|ccc}x & 1 & 2 & 3\\ \hline y & {{b}} & {{b+1}} & {{b+2}}\end{array}$$
+\choice{Tỉ lệ thuận \sai{$\dfrac{{{b+1}}}{2}$ khác ${{b}}$.}}{Tỉ lệ nghịch \sai{$2\cdot{{b+1}}$ khác ${{b}}$.}}{\True Không tỉ lệ thuận, không tỉ lệ nghịch}
+\loigiai{Cả thương và tích đều thay đổi.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ b = chon(2, 3, 5)
+Nối mỗi bảng (viết gọn) với nhận xét. $x$ nhận giá trị $1$; $2$; $4$.
+\pair{$y$ là ${{4*b}}$; ${{2*b}}$; ${{b}}$}{$xy$ không đổi}
+\pair{$y$ là ${{b}}$; ${{2*b}}$; ${{4*b}}$}{$\dfrac{y}{x}$ không đổi}
+\loigiai{Tích không đổi là tỉ lệ nghịch, thương không đổi là tỉ lệ thuận.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ b = chon(20, 30, 40)
+Bảng có $x$ và $y$ tỉ lệ nghịch. Chạm vào dòng sai.
+$$\begin{array}{l|ccc}x & 1 & 2 & 5\\ \hline y & {{b}} & {{b/2}} & {{b/5}}\end{array}$$
+\dong{$1\cdot{{b}}=2\cdot{{b/2}}$.}
+\dong{$5\cdot{{b/5}}={{b}}$.}
+\dongsai{Thương $y:x$ không đổi.}{Thương ${{b}}:1$ khác thương ${{b/2}}:2$.}
+\loigiai{Tích $xy$ mới không đổi.}
+\end{exloi}
+
+\mannho{Từ công thức}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Xếp mỗi công thức vào đúng nhóm.
+\nhom{Tỉ lệ thuận}{$y={{a}}x$}
+\nhom{Tỉ lệ nghịch}{$y=\dfrac{{{a}}}{x}$}{$xy={{a+2}}$}
+\loigiai{$\dfrac{y}{x}$ không đổi là tỉ lệ thuận, $xy$ không đổi là tỉ lệ nghịch.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(2, 3, 4)
+Biết $\dfrac{y}{x}={{a}}$ và $x\ne0$. $x$ và $y$ là hai đại lượng thế nào?
+\choice{\True Tỉ lệ thuận}{Tỉ lệ nghịch \sai{Tỉ lệ nghịch thì tích không đổi, ở đây thương không đổi.}}
+\loigiai{$y={{a}}x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(10, 12, 14)
+Từ $x=\dfrac{{{a}}}{y}$ suy ra $xy={{a}}$ nên $x$ và $y$ \dien{tỉ lệ nghịch}.
+\thenhieu{tỉ lệ thuận}
+\loigiai{Tích $xy$ không đổi.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(6, 8, 10)
+Nối mỗi công thức với giá trị của $y$ khi $x=2$.
+\pair{$y={{a}}x$}{${{2*a}}$}
+\pair{$y=\dfrac{{{a}}}{x}$}{${{a/2}}$}
+\loigiai{Tỉ lệ thuận thì nhân, tỉ lệ nghịch thì chia.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 7)
+Công thức nào không phải tỉ lệ thuận, cũng không phải tỉ lệ nghịch?
+\choice{$y=\dfrac{x}{{{a}}}$ \sai{Viết được $y=\dfrac{1}{{{a}}}x$ nên là tỉ lệ thuận.}}{\True $y=x+{{a}}$}{$y=\dfrac{{{a}}}{x}$ \sai{$xy={{a}}$ nên là tỉ lệ nghịch.}}
+\loigiai{Với $y=x+{{a}}$, cả thương và tích đều thay đổi.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 5, 7)
+$y$ tỉ lệ nghịch với $x$, khi $x=3$ thì $y={{2*a}}$. Tính $y$ khi $x=6$.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Đây là kết quả khi tỉ lệ thuận.}
+\loigiai{$6y=3\cdot{{2*a}}$ nên $y={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Cho $y={{a}}x$ và $z=\dfrac{{{a}}}{x}$. Chạm vào dòng sai.
+\dong{$y$ tỉ lệ thuận với $x$.}
+\dong{$z$ tỉ lệ nghịch với $x$.}
+\dongsai{$x$ gấp đôi thì cả $y$ và $z$ gấp đôi.}{$z$ tỉ lệ nghịch với $x$ nên $z$ còn một nửa.}
+\loigiai{$x$ gấp đôi thì $y$ gấp đôi còn $z$ giảm một nửa.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán tỉ lệ nghịch}
+\muctieu{Giải bài toán về năng suất, vận tốc, thời gian.}
+\yccd{7.L2 · Giải được một số bài toán đơn giản về đại lượng tỉ lệ nghịch (ví dụ: bài toán về thời gian hoàn thành kế hoạch và năng suất lao động).}
+\kinang{k7-b23:4}
+
+\mannho{Số người, số ngày}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(5, 7, 8)
+$3$ người làm xong một việc trong ${{2*k}}$ giờ. $6$ người làm xong việc đó trong bao nhiêu giờ (năng suất như nhau)?
+\shortans{{{k}}}
+\saithuong{{{4*k}}}{Nhiều người hơn thì hết ít thời gian hơn.}
+\loigiai{Số người gấp đôi nên thời gian còn ${{2*k}}:2={{k}}$ giờ.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(8, 10, 12)
+$4$ thợ xây xong bức tường trong ${{k}}$ ngày. $1$ thợ xây trong bao nhiêu ngày?
+\choice{\True ${{4*k}}$ ngày}{${{k/2}}$ ngày \sai{Ít thợ hơn thì phải lâu hơn.}}
+\loigiai{$4\cdot{{k}}={{4*k}}$ (ngày).}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 3, 4)
+$5$ máy cày xong cánh đồng trong ${{3*k}}$ giờ. $x$ máy cày xong trong $5$ giờ. Đẳng thức đúng là $5x=$ \dien{$5\cdot{{3*k}}$}.
+\thenhieu{$5+{{3*k}}$}{${{3*k}}:5$}
+\loigiai{Số máy nhân số giờ không đổi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(4, 6, 9)
+Số gạo đủ cho $10$ người ăn trong ${{2*k}}$ ngày. $20$ người ăn hết số gạo đó trong bao nhiêu ngày?
+\shortans{{{k}}}
+\saithuong{{{4*k}}}{Đông người hơn thì gạo hết nhanh hơn.}
+\loigiai{$20y=10\cdot{{2*k}}$ nên $y={{k}}$ (ngày).}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(8, 10, 12)
+$2$ vòi chảy đầy bể trong ${{k}}$ giờ. Tính thời gian khi mở $4$ vòi. Chạm vào dòng sai.
+\dong{Số vòi gấp $2$ lần.}
+\dongsai{Thời gian là ${{k}}\cdot2={{2*k}}$ giờ.}{Nhiều vòi hơn thì thời gian giảm đi.}
+\loigiai{Thời gian là ${{k}}:2={{k/2}}$ giờ.}
+\end{exloi}
+
+\begin{exsx}
+\muc{1}
+%@ k = chon(4, 5, 6)
+$6$ người làm xong trong ${{2*k}}$ ngày. Sắp các bước tìm số ngày $y$ khi có $12$ người.
+\buoc{Số người và số ngày tỉ lệ nghịch}
+\buoc{$12\cdot y=6\cdot{{2*k}}$}
+\buoc{$y={{k}}$}
+\loigiai{$y=\dfrac{6\cdot{{2*k}}}{12}={{k}}$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{1}
+$8$ người làm xong một việc trong $6$ ngày. Muốn xong trong $2$ ngày cần gấp bao nhiêu lần số người đó?
+\shortans{3}
+\saithuong{4}{Lấy $6$ chia cho $2$, không lấy hiệu.}
+\loigiai{Thời gian giảm $3$ lần nên số người gấp $3$ lần.}
+\end{exfb}
+
+\mannho{Vận tốc, thời gian}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(20, 25, 30)
+Đi với vận tốc ${{2*k}}$ km/h hết $3$ giờ. Đi với vận tốc ${{3*k}}$ km/h hết bao nhiêu giờ?
+\shortans{2}
+\saithuong{4,5}{Đi nhanh hơn thì hết ít thời gian hơn.}
+\loigiai{${{3*k}}\cdot t=3\cdot{{2*k}}$ nên $t=2$ (giờ).}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ v = chon(30, 40, 50)
+Quãng đường không đổi, vận tốc ${{v}}$ km/h hết $4$ giờ. Phép tính nào cho thời gian khi vận tốc là ${{v+10}}$ km/h?
+\choice{$4\cdot{{v+10}}:{{v}}$ \sai{Đi nhanh hơn thì thời gian phải nhỏ hơn $4$ giờ.}}{\True $4\cdot{{v}}:{{v+10}}$}
+\loigiai{Quãng đường là $4\cdot{{v}}$ (km), chia cho vận tốc mới.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Xe đạp đi hết ${{4*k}}$ phút. Xe máy nhanh gấp $4$ lần xe đạp thì đi hết \dien{${{k}}$} phút.
+\thenhieu{${{16*k}}$}{${{4*k-4}}$}
+\loigiai{Vận tốc gấp $4$ lần thì thời gian giảm $4$ lần, ${{4*k}}:4={{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(10, 12, 15)
+Đi với vận tốc ${{4*k}}$ km/h hết $3$ giờ. Muốn đi hết $4$ giờ thì vận tốc là bao nhiêu (km/h)?
+\shortans{{{3*k}}}
+\saithuong{{{4*k-1}}}{Tính quãng đường trước, rồi chia cho $4$ giờ.}
+\loigiai{$v={{4*k}}\cdot3:4={{3*k}}$ (km/h).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 5, 6)
+Một xe đi từ A đến B với vận tốc $50$ km/h hết ${{k}}$ giờ. Lúc về vận tốc $25$ km/h. Chạm vào dòng sai.
+\dong{Vận tốc lúc về giảm $2$ lần.}
+\dongsai{Thời gian lúc về giảm $2$ lần.}{Đi chậm hơn thì hết nhiều thời gian hơn.}
+\loigiai{Thời gian lúc về là ${{k}}\cdot2={{2*k}}$ giờ.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+%@ s = chon(120, 180, 240)
+Quãng đường ${{s}}$ km. Nối mỗi vận tốc với thời gian.
+\pair{$60$ km/h}{${{s/60}}$ giờ}
+\pair{$30$ km/h}{${{s/30}}$ giờ}
+\pair{$20$ km/h}{${{s/20}}$ giờ}
+\loigiai{Vận tốc nhân thời gian bằng ${{s}}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(6, 7, 8)
+Bánh xe nhỏ có chu vi $1$ m, bánh xe lớn có chu vi $3$ m. Bánh lớn lăn ${{k}}$ vòng thì bánh nhỏ lăn bao nhiêu vòng để đi cùng quãng đường?
+\shortans{{{3*k}}}
+\saithuong{{{k}}}{Bánh nhỏ hơn thì phải lăn nhiều vòng hơn.}
+\loigiai{$1\cdot n=3\cdot{{k}}$ nên $n={{3*k}}$ (vòng).}
+\end{exfb}
+
+\mannho{Đúng cách hay sai cách}
+
+\begin{expl}
+\muc{2}
+%@ k = chon(6, 8, 10)
+Xếp mỗi bài toán vào cách giải phù hợp.
+\nhom{Dùng tích không đổi}{$3$ người làm ${{k}}$ giờ, $6$ người làm mấy giờ?}
+\nhom{Dùng thương không đổi}{$3$ quyển vở giá ${{3*k}}$ nghìn đồng, $6$ quyển giá bao nhiêu?}{$2$ giờ đi ${{10*k}}$ km, $5$ giờ đi được bao nhiêu?}
+\loigiai{Người và giờ tỉ lệ nghịch. Vở và tiền, giờ và quãng đường tỉ lệ thuận.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+$2$ máy bơm hút cạn ao trong ${{3*k}}$ giờ. Tính thời gian khi có $3$ máy. Chạm vào dòng sai.
+\dongsai{$\dfrac{2}{3}=\dfrac{{{3*k}}}{t}$.}{Số máy và số giờ tỉ lệ nghịch nên phải dùng tích.}
+\dong{$t$ nhỏ hơn ${{3*k}}$.}
+\loigiai{$2\cdot{{3*k}}=3t$ nên $t={{2*k}}$ (giờ).}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(4, 6, 8)
+$5$ người trồng xong vườn cây trong ${{k}}$ giờ. $10$ người trồng xong trong bao nhiêu giờ?
+\choice{\True ${{k/2}}$ giờ}{${{2*k}}$ giờ \sai{Đây là cách tính của tỉ lệ thuận.}}
+\loigiai{$10t=5\cdot{{k}}$ nên $t={{k/2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(12, 18, 24)
+Đóng ${{k}}$ kg gạo vào các túi như nhau. Mỗi túi $2$ kg thì được ${{k/2}}$ túi, mỗi túi $3$ kg thì được \dien{${{k/3}}$} túi.
+\thenhieu{${{k/2+1}}$}{${{3*k}}$}
+\loigiai{${{k}}:3={{k/3}}$ (túi).}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(15, 18, 21)
+Có số tiền vừa đủ mua ${{2*k}}$ quyển vở loại $6$ nghìn đồng. Nếu mua loại $12$ nghìn đồng thì được bao nhiêu quyển?
+\shortans{{{k}}}
+\saithuong{{{4*k}}}{Giá cao hơn thì mua được ít hơn.}
+\loigiai{Giá gấp đôi nên số vở còn ${{2*k}}:2={{k}}$ quyển.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(9, 10, 12)
+Hình chữ nhật có diện tích không đổi, dài ${{2*k}}$ cm, rộng $3$ cm. Đổi chiều rộng thành $6$ cm. Chạm vào dòng sai.
+\dong{Chiều rộng gấp đôi.}
+\dongsai{Chiều dài gấp đôi, bằng ${{4*k}}$ cm.}{Diện tích không đổi nên chiều dài còn một nửa.}
+\loigiai{Chiều dài mới là ${{2*k}}:2={{k}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 6, 7)
+Mỗi ngày đọc $10$ trang thì xong truyện sau ${{3*k}}$ ngày. Mỗi ngày đọc $30$ trang thì xong sau bao nhiêu ngày?
+\shortans{{{k}}}
+\saithuong{{{9*k}}}{Đọc nhiều hơn mỗi ngày thì xong sớm hơn.}
+\loigiai{Số trang mỗi ngày gấp $3$ lần nên số ngày còn ${{3*k}}:3={{k}}$.}
+\end{exfb}
+
+\mannho{Chia tỉ lệ nghịch}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(4, 5, 6)
+$8$ người làm xong một việc trong ${{k}}$ ngày. Có thêm $8$ người nữa cùng làm từ đầu. Số ngày làm giảm mấy lần?
+\shortans{2}
+\saithuong{8}{So tổng số người lúc sau là $16$ với $8$.}
+\loigiai{Số người gấp $16:8=2$ lần nên số ngày giảm $2$ lần.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{3}
+%@ k = chon(4, 5, 7)
+Hai số $x$, $y$ có tổng ${{5*k}}$ và tỉ lệ nghịch với $2$ và $3$, tức là $2x=3y$.
+\oso{$x=$}{{{3*k}}}
+\oso{$y=$}{{{2*k}}}
+\loigiai{$\dfrac{x}{3}=\dfrac{y}{2}=\dfrac{{{5*k}}}{5}={{k}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(4, 6, 7)
+Vận tốc xe con và xe tải tỉ lệ với $3$ và $2$, cùng đi một quãng đường. Xe con đi hết ${{2*k}}$ giờ thì xe tải đi hết \dien{${{3*k}}$} giờ.
+\thenhieu{${{2*k}}$}{${{6*k}}$}
+\loigiai{$3\cdot{{2*k}}=2t$ nên $t={{3*k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(2, 3, 5)
+$12$ người dự định làm xong trong ${{2*k}}$ ngày. Có $4$ người không đến, chỉ còn $8$ người. Làm xong trong bao nhiêu ngày?
+\shortans{{{3*k}}}
+\saithuong{{{k}}}{Ít người hơn thì phải lâu hơn.}
+\loigiai{$8t=12\cdot{{2*k}}$ nên $t={{3*k}}$ (ngày).}
+\end{exfb}
+
+\end{tram}
