@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-a7zupr` · PR: #338
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: xong, đã nạp lên app dạng nháp, chờ thầy duyệt
+- Trạng thái: xong, đã nạp và giao cho học sinh khối 6 (30/12), PR chờ gộp
 
 ## Bắt đầu từ đâu
 Sáu file `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b38.tex` … `k6-b43.tex` đã đủ câu. Kiểm tra bằng `node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-b*.tex` (trong `hoc-cung-cherry/`).
@@ -23,11 +23,11 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 - Không có.
 
 ## Việc tiếp theo
-Thầy chơi thử trên điện thoại rồi duyệt cho học sinh. Kiểm tra 107 hình đã được Actions dịch xong.
+Thầy chơi thử trên điện thoại, nhất là Bài 40, 41 (nhiều hình). 107 hình đã dịch đủ, không lỗi.
 
 ## Còn lại
 - [x] Nạp lên D1 (30/12)
-- [ ] Duyệt cho học sinh
+- [x] Giao cho học sinh (thầy: "Giao luôn cho học sinh", 30/12)
 
 ## File liên quan
 - `AGENTS.md`
@@ -38,4 +38,4 @@ Thầy chơi thử trên điện thoại rồi duyệt cho học sinh. Kiểm tr
 `node scripts/kiem-tram.mjs` cho 0 lỗi. Còn cảnh báo ở vài trạm đọc biểu đồ có ít hơn một nửa câu tham số, vì hình không dùng tham số; các cảnh báo dấu ":" là cú pháp góc và nét vẽ của TikZ.
 
 ## Lưu ý cho người tiếp quản
-Đã ghi lên D1 (30/12, `ltt_topics`, tạo mới, trạng thái nháp): `soan-k6-b38` … `soan-k6-b43`. Trước đó app chưa có bài nào mang các mã này nên không có bản cũ. Câu đọc biểu đồ đổi số bằng cách đổi tên lớp hoặc ngày được hỏi (6A{{i}}), hình giữ nguyên.
+Đã ghi lên D1 (30/12, `ltt_topics`, tạo mới, đang giao): `soan-k6-b38` … `soan-k6-b43`. Trước đó app chưa có bài nào mang các mã này nên không có bản cũ. Câu đọc biểu đồ đổi số bằng cách đổi tên lớp hoặc ngày được hỏi (6A{{i}}), hình giữ nguyên.
