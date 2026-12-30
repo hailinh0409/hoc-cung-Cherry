@@ -1,0 +1,1005 @@
+% =====================================================================
+% Toán 7 · Chương IV. Tam giác bằng nhau · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k7.md
+% Mã bài: k7-b12 · phan: hinh-hoc
+% =====================================================================
+\chude{Bài 12. Tổng các góc trong một tam giác}
+
+\begin{tram}{Tính góc thứ ba khi biết hai góc}
+\muctieu{Dùng tổng ba góc của tam giác bằng $180^\circ$ để tính góc còn lại.}
+\yccd{7.T1 · Giải thích được định lí về tổng các góc trong một tam giác bằng 180^\circ.}
+\kinang{k7-b12:1}
+
+\mannho{Góc còn lại}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(50,60)
+%@ b=chon(70,75)
+Tính số đo góc $C$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint({{a}}:1){m}
+\tkzDefShiftPoint[C]({{180-(180-a-b)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4](B,A,C)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.78](C,B,A){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](B,A,C){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.78](A,C,B){$?$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Đây là tổng hai góc đã biết.}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Tổng ba góc của một tam giác bằng \dien{$180^\circ$}.
+\thenhieu{$90^\circ$}{$360^\circ$}
+\loigiai{Tổng ba góc của một tam giác bằng $180^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(30,40)
+%@ b=chon(65,75)
+Tam giác có hai góc ${{a}}^\circ$ và ${{b}}^\circ$. Góc thứ ba bằng bao nhiêu?
+\choice{\True ${{180-a-b}}^\circ$}{${{a+b}}^\circ$ \sai{Lấy $180^\circ$ trừ đi tổng hai góc.}}
+\loigiai{$180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(35,45,55)
+%@ b=chon(50,60)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{b}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{A}+\widehat{B}+\widehat{C}=180^\circ$.}
+\dongsai{$\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}{Quên trừ góc $B$.}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(33,35)
+%@ b=chon(105,107)
+Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(3.4,0){P}
+\tkzDefPoint({{a}}:1){m}
+\tkzDefShiftPoint[P]({{180-(180-a-b)}}:1){n}
+\tkzInterLL(N,m)(P,n)\tkzGetPoint{M}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkAngle[size=0.4](P,N,M)
+\tkzMarkAngle[size=0.4](N,M,P)
+\tkzMarkAngle[size=0.4](M,P,N)
+\tkzLabelPoint[below left](N){$N$}
+\tkzLabelPoint[below right](P){$P$}
+\tkzLabelPoint[above](M){$M$}
+\tkzLabelAngle[pos=0.95](P,N,M){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](N,M,P){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.95](M,P,N){$x$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{180-b}}}{Còn một góc nữa chưa trừ.}
+\loigiai{$x=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối hai góc của một tam giác với góc thứ ba.
+\pair{$50^\circ$ và $60^\circ$}{$70^\circ$}
+\pair{$20^\circ$ và $70^\circ$}{$90^\circ$}
+\pair{$40^\circ$ và $40^\circ$}{$100^\circ$}
+\loigiai{Tổng ba góc của một tam giác bằng $180^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ s=chon(110,115,145)
+Tam giác $DEF$ có $\widehat{D}+\widehat{E}={{s}}^\circ$. Tính số đo góc $F$ (đơn vị: độ).
+\shortans{{{180-s}}}
+\saithuong{{{s}}}{Đây là tổng của hai góc kia.}
+\loigiai{$\widehat{F}=180^\circ-{{s}}^\circ={{180-s}}^\circ$.}
+\end{exfb}
+
+\mannho{Các góc bằng nhau, gấp nhau}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(40,44,50)
+Hai góc đánh dấu $x$ bằng nhau. Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.4,0){C}
+\tkzDefPoint({{90-a/2}}:1){m}
+\tkzDefShiftPoint[C]({{180-(90-a/2)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](B,A,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.95](B,A,C){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](C,B,A){$x$}
+\tkzLabelAngle[pos=0.78](A,C,B){$x$}
+\end{tikzpicture}
+\shortans{{{90-a/2}}}
+\saithuong{{{180-a}}}{Đây là tổng hai góc $x$.}
+\loigiai{$2x=180^\circ-{{a}}^\circ={{180-a}}^\circ$ nên $x={{90-a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ b=chon(35,40,45)
+Tam giác $ABC$ có $\widehat{B}=\widehat{C}={{b}}^\circ$. Tính số đo góc $A$ (đơn vị: độ).
+\shortans{{{180-2*b}}}
+\saithuong{{{180-b}}}{Phải trừ cả hai góc $B$ và $C$.}
+\loigiai{$\widehat{A}=180^\circ-2\cdot{{b}}^\circ={{180-2*b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Ba góc của một tam giác bằng nhau. Mỗi góc bằng bao nhiêu?
+\choice{\True $60^\circ$}{$90^\circ$ \sai{$3\cdot90^\circ=270^\circ$, quá $180^\circ$.}}{$45^\circ$ \sai{$3\cdot45^\circ=135^\circ$, chưa đủ $180^\circ$.}}
+\loigiai{$180^\circ:3=60^\circ$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Tam giác $ABC$ có $\widehat{A}=90^\circ$, $\widehat{B}=\widehat{C}$. Khi đó $\widehat{B}=$ \dien{$45^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(45:1){m}
+\tkzDefShiftPoint[C](135:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=0.25](B,A,C)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\end{tikzpicture}
+\thenhieu{$90^\circ$}{$30^\circ$}
+\loigiai{$\widehat{B}=(180^\circ-90^\circ):2=45^\circ$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ a=chon(60,90,120)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$ và góc $C$ gấp đôi góc $B$. Điền số đo (đơn vị: độ).
+\oso{$\widehat{B}=$}{{{(180-a)/3}}}
+\oso{$\widehat{C}=$}{{{2*(180-a)/3}}}
+\loigiai{$\widehat{B}+\widehat{C}={{180-a}}^\circ$ gồm $3$ phần, mỗi phần ${{(180-a)/3}}^\circ$.}
+\end{exfbs}
+
+\begin{exsx}
+\muc{2}
+%@ a=chon(80,100,110)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}=\widehat{C}$. Xếp các bước tính góc $B$.
+\buoc{$\widehat{B}+\widehat{C}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\buoc{Mà $\widehat{B}=\widehat{C}$ nên $2\widehat{B}={{180-a}}^\circ$.}
+\buoc{Vậy $\widehat{B}={{90-a/2}}^\circ$.}
+\loigiai{Tổng ba góc của một tam giác bằng $180^\circ$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Có tam giác mà ba góc bằng $50^\circ$, $60^\circ$, $80^\circ$. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Cộng ba số đo lại.}}
+\loigiai{$50^\circ+60^\circ+80^\circ=190^\circ$, khác $180^\circ$.}
+\end{ex}
+
+\mannho{Góc ngoài của tam giác}
+
+\begin{exdien}
+\muc{2}
+%@ c=chon(50,55,60)
+Góc $ACx$ kề bù với góc $ACB$ nên $\widehat{ACx}=$ \dien{${{180-c}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(65:1){m}
+\tkzDefShiftPoint[C]({{180-(c)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDefPoint(4.3,0){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(C,x)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](x){$x$}
+\tkzLabelAngle[pos=0.78](A,C,B){${{c}}^\circ$}
+\end{tikzpicture}
+\thenhieu{${{c}}^\circ$}{${{90-c}}^\circ$}
+\loigiai{$\widehat{ACx}=180^\circ-{{c}}^\circ={{180-c}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(65,70)
+%@ b=chon(55,60)
+Tính số đo góc ngoài $\widehat{ACx}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint({{b}}:1){m}
+\tkzDefShiftPoint[C]({{180-(180-a-b)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDefPoint(4.3,0){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(C,x)
+\tkzMarkAngle[size=0.4](B,A,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.35](x,C,A)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](x){$x$}
+\tkzLabelAngle[pos=0.78](B,A,C){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.78](C,B,A){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.73](x,C,A){$?$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{180-a-b}}}{Đây là số đo góc $ACB$.}
+\loigiai{$\widehat{ACx}=\widehat{A}+\widehat{B}={{a}}^\circ+{{b}}^\circ={{a+b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Góc ngoài tại $C$ của tam giác $ABC$ bằng tổng hai góc nào?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(55:1){m}
+\tkzDefShiftPoint[C](120:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDefPoint(4.3,0){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(C,x)
+\tkzMarkAngle[size=0.35](x,C,A)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](x){$x$}
+\tkzLabelAngle[pos=0.73](x,C,A){$$}
+\end{tikzpicture}
+\choice{\True $\widehat{A}$ và $\widehat{B}$}{$\widehat{A}$ và $\widehat{C}$ \sai{Góc ngoài tại $C$ bằng tổng hai góc trong không kề với nó.}}
+\loigiai{$\widehat{ACx}=180^\circ-\widehat{C}=\widehat{A}+\widehat{B}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ e=chon(115,120)
+%@ b=chon(45,50)
+Tính số đo góc $A$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint({{b}}:1){m}
+\tkzDefShiftPoint[C]({{180-(180-e)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDefPoint(4.3,0){x}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(C,x)
+\tkzMarkAngle[size=0.4](B,A,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.35](x,C,A)
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[below](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](x){$x$}
+\tkzLabelAngle[pos=0.78](B,A,C){$?$}
+\tkzLabelAngle[pos=0.78](C,B,A){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.73](x,C,A){${{e}}^\circ$}
+\end{tikzpicture}
+\shortans{{{e-b}}}
+\saithuong{{{e+b}}}{Góc ngoài đã là tổng của góc $A$ và góc $B$.}
+\loigiai{$\widehat{A}={{e}}^\circ-{{b}}^\circ={{e-b}}^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối hai góc trong $\widehat{A}$, $\widehat{B}$ với góc ngoài tại $C$.
+\pair{$30^\circ$ và $50^\circ$}{$80^\circ$}
+\pair{$60^\circ$ và $75^\circ$}{$135^\circ$}
+\pair{$45^\circ$ và $45^\circ$}{$90^\circ$}
+\loigiai{Góc ngoài bằng tổng hai góc trong không kề với nó.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(40,50,70)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}=60^\circ$. Chạm vào dòng sai.
+\dong{Góc $C$ bằng ${{120-a}}^\circ$.}
+\dongsai{Góc ngoài tại $C$ bằng ${{120-a}}^\circ$.}{Góc ngoài kề bù với góc $C$.}
+\loigiai{Góc ngoài tại $C$ bằng ${{a}}^\circ+60^\circ={{a+60}}^\circ$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+Tam giác $ABC$ có góc ngoài tại $C$ bằng $100^\circ$. Xếp mỗi cặp số đo của $\widehat{A}$, $\widehat{B}$.
+\nhom{Có thể xảy ra}{$40^\circ$ và $60^\circ$}{$30^\circ$ và $70^\circ$}
+\nhom{Không thể}{$50^\circ$ và $60^\circ$ \sai{Tổng bằng $110^\circ$.}}{$40^\circ$ và $40^\circ$ \sai{Tổng chỉ bằng $80^\circ$.}}
+\loigiai{$\widehat{A}+\widehat{B}$ phải bằng $100^\circ$.}
+\end{expl}
+
+\mannho{Tìm góc trong hình ghép}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(33,35,37)
+%@ b=chon(58,60)
+Điểm $D$ nằm trên cạnh $BC$. Tính số đo $\widehat{ADC}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint({{b}}:2.6){A}
+\tkzDefPoint(4,0){g}
+\tkzDefShiftPoint[A]({{b-180+a}}:1){h}
+\tkzInterLL(A,h)(B,C)\tkzGetPoint{D}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,D)
+\tkzMarkAngle[size=0.4](D,B,A)
+\tkzMarkAngle[size=0.55](B,A,D)
+\tkzMarkAngle[size=0.35](C,D,A)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelAngle[pos=0.78](D,B,A){${{b}}^\circ$}
+\tkzLabelAngle[pos=1.1](B,A,D){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.73](C,D,A){$?$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{180-a-b}}}{Đây là số đo góc $ADB$.}
+\loigiai{$\widehat{ADC}$ là góc ngoài của tam giác $ABD$ nên bằng ${{a}}^\circ+{{b}}^\circ={{a+b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(30,40,50)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}=70^\circ$, $CD$ là tia phân giác của góc $C$. Khi đó $\widehat{ACD}=$ \dien{${{55-a/2}}^\circ$}.
+\thenhieu{${{110-a}}^\circ$}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-70^\circ={{110-a}}^\circ$, một nửa là ${{55-a/2}}^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+Ba góc của tam giác là $x$, $x$ và $2x$. Tìm $x$ (đơn vị: độ).
+\shortans{45}
+\saithuong{60}{Tổng ba góc bằng $4x$.}
+\loigiai{$4x=180^\circ$ nên $x=45^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(44,45,46)
+%@ b=chon(50,52)
+Cho $AB\parallel DE$, $AE$ cắt $BD$ tại $C$. Tính số đo $\widehat{DCE}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDefPoint(0.95,1.2){B}
+\tkzDefPoint(-0.95,-1.2){D}
+\tkzDefPoint(1.2,-1.2){E}
+\tkzDrawSegments(A,B D,E A,E B,D)
+\tkzMarkAngle[size=0.35](C,A,B)
+\tkzMarkAngle[size=0.35](E,D,C)
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](E){$E$}
+\tkzLabelAngle[pos=0.9](C,A,B){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.73](E,D,C){${{b}}^\circ$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Ba góc của tam giác $CDE$ có tổng $180^\circ$.}
+\loigiai{$\widehat{E}=\widehat{A}={{a}}^\circ$ (so le trong), $\widehat{D}={{b}}^\circ$ nên $\widehat{DCE}=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính góc nhọn trong tam giác vuông}
+\muctieu{Dùng tổng hai góc nhọn của tam giác vuông bằng $90^\circ$.}
+\yccd{7.T1 · Giải thích được định lí về tổng các góc trong một tam giác bằng 180^\circ.}
+\kinang{k7-b12:2}
+
+\mannho{Hai góc nhọn phụ nhau}
+
+\begin{exdien}
+\muc{1}
+Trong tam giác vuông, tổng hai góc nhọn bằng \dien{$90^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,3){w}
+\tkzDefPoint(-2.6,0){B}
+\tkzDefShiftPoint[B](35:1){g}
+\tkzInterLL(B,g)(A,w)\tkzGetPoint{C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=0.25](C,A,B)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\end{tikzpicture}
+\thenhieu{$180^\circ$}{$45^\circ$}
+\loigiai{$180^\circ-90^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ b=chon(33,35,37)
+Tính số đo góc $C$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,3){w}
+\tkzDefPoint(-2.6,0){B}
+\tkzDefShiftPoint[B]({{b}}:1){g}
+\tkzInterLL(B,g)(A,w)\tkzGetPoint{C}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkRightAngle[size=0.25](C,A,B)
+\tkzMarkAngle[size=0.4](A,B,C)
+\tkzMarkAngle[size=0.4](B,C,A)
+\tkzLabelPoint[below](A){$A$}
+\tkzLabelPoint[below](B){$B$}
+\tkzLabelPoint[above](C){$C$}
+\tkzLabelAngle[pos=0.95](A,B,C){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.78](B,C,A){$?$}
+\end{tikzpicture}
+\shortans{{{90-b}}}
+\saithuong{{{180-b}}}{Tam giác này còn có một góc vuông.}
+\loigiai{$\widehat{C}=90^\circ-{{b}}^\circ={{90-b}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ b=chon(50,55,65)
+Tam giác $ABC$ vuông tại $A$, $\widehat{B}={{b}}^\circ$. Số đo góc $C$ bằng bao nhiêu?
+\choice{\True ${{90-b}}^\circ$}{${{180-b}}^\circ$ \sai{Trong tam giác vuông, hai góc nhọn có tổng bằng $90^\circ$.}}{${{b}}^\circ$ \sai{Trong tam giác vuông, hai góc nhọn có tổng bằng $90^\circ$.}}
+\loigiai{$90^\circ-{{b}}^\circ={{90-b}}^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối hai góc nhọn của cùng một tam giác vuông.
+\pair{$20^\circ$}{$70^\circ$}
+\pair{$35^\circ$}{$55^\circ$}
+\pair{$48^\circ$}{$42^\circ$}
+\loigiai{Trong tam giác vuông, hai góc nhọn có tổng bằng $90^\circ$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ p=chon(36,38,39)
+Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(0,3){w}
+\tkzDefPoint(1.6,0){N}
+\tkzDefShiftPoint[N]({{180-(90-p)}}:1){g}
+\tkzInterLL(N,g)(M,w)\tkzGetPoint{P}
+\tkzDrawPolygon(M,N,P)
+\tkzMarkRightAngle[size=0.25](N,M,P)
+\tkzMarkAngle[size=0.4](P,N,M)
+\tkzMarkAngle[size=0.4](M,P,N)
+\tkzLabelPoint[below](M){$M$}
+\tkzLabelPoint[below](N){$N$}
+\tkzLabelPoint[above](P){$P$}
+\tkzLabelAngle[pos=0.78](P,N,M){$x$}
+\tkzLabelAngle[pos=0.95](M,P,N){${{p}}^\circ$}
+\end{tikzpicture}
+\shortans{{{90-p}}}
+\saithuong{{{p}}}{Hai góc nhọn chỉ bằng nhau khi cùng bằng $45^\circ$.}
+\loigiai{$x=90^\circ-{{p}}^\circ={{90-p}}^\circ$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Cặp góc nào có thể là hai góc nhọn của một tam giác vuông?
+\nhom{Có thể}{$40^\circ$ và $50^\circ$}{$15^\circ$ và $75^\circ$}
+\nhom{Không thể}{$40^\circ$ và $60^\circ$ \sai{Tổng bằng $100^\circ$.}}{$30^\circ$ và $50^\circ$ \sai{Tổng chỉ bằng $80^\circ$.}}
+\loigiai{Trong tam giác vuông, hai góc nhọn có tổng bằng $90^\circ$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ b=chon(25,38,44)
+Tam giác có hai góc ${{b}}^\circ$ và ${{90-b}}^\circ$ là tam giác vuông. Đúng hay sai?
+\choice{\True Đúng}{Sai \sai{Góc thứ ba bằng bao nhiêu?}}
+\loigiai{Góc thứ ba bằng $180^\circ-90^\circ=90^\circ$.}
+\end{ex}
+
+\mannho{Tránh nhầm khi tính}
+
+\begin{exloi}
+\muc{2}
+%@ b=chon(28,36,62)
+Tam giác $ABC$ vuông tại $A$, $\widehat{B}={{b}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{B}+\widehat{C}=90^\circ$.}
+\dongsai{$\widehat{C}=180^\circ-{{b}}^\circ={{180-b}}^\circ$.}{Đã quên góc vuông.}
+\loigiai{$\widehat{C}=90^\circ-{{b}}^\circ={{90-b}}^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Một tam giác vuông có thể có thêm một góc tù. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Góc vuông và góc tù có tổng bao nhiêu?}}
+\loigiai{Riêng hai góc đó đã có tổng lớn hơn $180^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Hai góc nhọn của tam giác vuông bằng nhau. Mỗi góc bằng bao nhiêu độ?
+\shortans{45}
+\saithuong{90}{Đây là tổng của hai góc nhọn.}
+\loigiai{$90^\circ:2=45^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ m=chon(27,34,41)
+Tam giác $MNP$ vuông tại \dien{$N$} vì $\widehat{M}={{m}}^\circ$, $\widehat{P}={{90-m}}^\circ$.
+\thenhieu{$M$}{$P$}
+\loigiai{$\widehat{N}=180^\circ-{{m}}^\circ-{{90-m}}^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Tam giác vuông có góc nhọn này gấp đôi góc nhọn kia. Góc nhọn nhỏ bằng bao nhiêu?
+\choice{\True $30^\circ$}{$45^\circ$ \sai{Hai góc này không bằng nhau.}}{$60^\circ$ \sai{Đây là góc nhọn lớn.}}
+\loigiai{$90^\circ:3=30^\circ$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{2}
+%@ d=chon(10,20,40)
+Tam giác $ABC$ vuông tại $A$, $\widehat{B}$ hơn $\widehat{C}$ là ${{d}}^\circ$. Điền số đo (đơn vị: độ).
+\oso{$\widehat{B}=$}{{{45+d/2}}}
+\oso{$\widehat{C}=$}{{{45-d/2}}}
+\loigiai{$\widehat{B}=(90^\circ+{{d}}^\circ):2={{45+d/2}}^\circ$, $\widehat{C}={{45-d/2}}^\circ$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(66,68,70)
+Thang dựa vào tường tạo với mặt đất góc ${{a}}^\circ$. Tính góc giữa thang và tường (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,3){w}
+\tkzDefPoint(-1,0){B}
+\tkzDefShiftPoint[B]({{a}}:1){g}
+\tkzInterLL(B,g)(A,w)\tkzGetPoint{C}
+\tkzDefPoint(-2,0){d}
+\tkzDefPoint(0.6,0){e}
+\tkzDefPoint(0,2.9){h}
+\draw[line width=1.6pt](B)--(C);
+\tkzDrawSegments(d,e A,h)
+\tkzMarkRightAngle[size=0.25](h,A,B)
+\tkzMarkAngle[size=0.35](A,B,C)
+\tkzMarkAngle[size=0.5](B,C,A)
+\tkzLabelAngle[pos=0.73](A,B,C){${{a}}^\circ$}
+\tkzLabelAngle[pos=1.05](B,C,A){$?$}
+\end{tikzpicture}
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Tường vuông góc với mặt đất.}
+\loigiai{$90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\mannho{Đường cao trong tam giác vuông}
+
+\begin{exfb}
+\muc{3}
+%@ b=chon(54,55,56)
+Tính số đo $\widehat{BAH}$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint({{b}}:1){g}
+\tkzDefShiftPoint[C]({{90+b}}:1){k}
+\tkzInterLL(B,g)(C,k)\tkzGetPoint{A}
+\tkzDefPointBy[projection=onto B--C](A)\tkzGetPoint{H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=0.25](B,A,C)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzMarkAngle[size=0.45](C,B,A)
+\tkzMarkAngle[size=0.45](B,A,H)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelAngle[pos=0.83](C,B,A){${{b}}^\circ$}
+\tkzLabelAngle[pos=1](B,A,H){$?$}
+\end{tikzpicture}
+\shortans{{{90-b}}}
+\saithuong{{{b}}}{Xét tam giác $ABH$ vuông tại $H$.}
+\loigiai{Tam giác $ABH$ vuông tại $H$ nên $\widehat{BAH}=90^\circ-{{b}}^\circ={{90-b}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ b=chon(58,60,62)
+Biết $\widehat{B}={{b}}^\circ$. Khi đó $\widehat{C}=$ \dien{${{90-b}}^\circ$} và $\widehat{HAC}=$ \dien{${{b}}^\circ$}.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint({{b}}:1){g}
+\tkzDefShiftPoint[C]({{90+b}}:1){k}
+\tkzInterLL(B,g)(C,k)\tkzGetPoint{A}
+\tkzDefPointBy[projection=onto B--C](A)\tkzGetPoint{H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=0.25](B,A,C)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzMarkAngle[size=0.45](C,B,A)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\tkzLabelAngle[pos=0.83](C,B,A){${{b}}^\circ$}
+\end{tikzpicture}
+\thenhieu{${{180-b}}^\circ$}
+\loigiai{$\widehat{C}=90^\circ-{{b}}^\circ$; tam giác $AHC$ vuông tại $H$ nên $\widehat{HAC}=90^\circ-{{90-b}}^\circ={{b}}^\circ$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+Xếp các bước chứng minh $\widehat{BAH}=\widehat{C}$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(50:1){g}
+\tkzDefShiftPoint[C](140:1){k}
+\tkzInterLL(B,g)(C,k)\tkzGetPoint{A}
+\tkzDefPointBy[projection=onto B--C](A)\tkzGetPoint{H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=0.25](B,A,C)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\buoc{Tam giác $ABH$ vuông tại $H$ nên $\widehat{BAH}+\widehat{B}=90^\circ$.}
+\buoc{Tam giác $ABC$ vuông tại $A$ nên $\widehat{C}+\widehat{B}=90^\circ$.}
+\buoc{Vậy $\widehat{BAH}=\widehat{C}$ (cùng cộng với $\widehat{B}$ được $90^\circ$).}
+\loigiai{Trong tam giác vuông, hai góc nhọn có tổng bằng $90^\circ$.}
+\end{exsx}
+
+\begin{ex}
+\muc{3}
+Góc nào bằng góc $B$?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(58:1){g}
+\tkzDefShiftPoint[C](148:1){k}
+\tkzInterLL(B,g)(C,k)\tkzGetPoint{A}
+\tkzDefPointBy[projection=onto B--C](A)\tkzGetPoint{H}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegments(A,H)
+\tkzMarkRightAngle[size=0.25](B,A,C)
+\tkzMarkRightAngle[size=0.25](C,H,A)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\choice{\True $\widehat{HAC}$}{$\widehat{BAH}$ \sai{$\widehat{BAH}+\widehat{B}=90^\circ$.}}{$\widehat{C}$ \sai{$\widehat{C}+\widehat{B}=90^\circ$.}}
+\loigiai{$\widehat{HAC}$ và $\widehat{B}$ cùng cộng với $\widehat{C}$ được $90^\circ$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Phân loại tam giác theo góc}
+\muctieu{Nhận ra tam giác nhọn, tam giác vuông, tam giác tù từ số đo góc.}
+\yccd{7.T1 · Giải thích được định lí về tổng các góc trong một tam giác bằng 180^\circ.}
+\kinang{k7-b12:3}
+
+\mannho{Nhọn, vuông, tù}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi loại tam giác với đặc điểm về góc.
+\pair{Tam giác nhọn}{Ba góc đều nhọn}
+\pair{Tam giác vuông}{Có một góc vuông}
+\pair{Tam giác tù}{Có một góc tù}
+\loigiai{Gọi tên theo góc lớn nhất.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+Xếp bộ ba góc vào đúng loại tam giác.
+\nhom{Tam giác nhọn}{$50^\circ,60^\circ,70^\circ$}
+\nhom{Tam giác vuông}{$90^\circ,30^\circ,60^\circ$}
+\nhom{Tam giác tù}{$110^\circ,40^\circ,30^\circ$}{$25^\circ,35^\circ,120^\circ$ \sai{Tam giác này có góc $120^\circ$.}}
+\loigiai{Nhìn góc lớn nhất.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Tam giác trong hình là tam giác gì?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(2.2,0){C}
+\tkzDefPoint(115:1){m}
+\tkzDefShiftPoint[C](150:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.78](C,B,A){$115^\circ$}
+\end{tikzpicture}
+\choice{\True Tam giác tù}{Tam giác nhọn \sai{Góc $B$ lớn hơn $90^\circ$.}}{Tam giác vuông \sai{Góc $B$ lớn hơn $90^\circ$.}}
+\loigiai{Tam giác có một góc tù là tam giác tù.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(75,80,85)
+Tam giác có góc lớn nhất bằng ${{a}}^\circ$ là tam giác \dien{nhọn}.
+\thenhieu{vuông}{tù}
+\loigiai{Góc lớn nhất là góc nhọn thì cả ba góc đều nhọn.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tam giác có một góc nhọn là tam giác nhọn. Đúng hay sai?
+\choice{\True Sai}{Đúng \sai{Tam giác vuông cũng có góc nhọn.}}
+\loigiai{Tam giác nhọn phải có cả ba góc nhọn.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối góc lớn nhất của tam giác với loại tam giác.
+\pair{$88^\circ$}{Nhọn}
+\pair{$90^\circ$}{Vuông}
+\pair{$92^\circ$}{Tù}
+\loigiai{So góc lớn nhất với $90^\circ$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+Chạm vào dòng sai.
+\dong{Tam giác vuông có đúng một góc vuông.}
+\dongsai{Tam giác tù có hai góc tù.}{Hai góc tù có tổng lớn hơn $180^\circ$.}
+\dong{Tam giác tù có hai góc nhọn.}
+\loigiai{Tam giác tù chỉ có một góc tù.}
+\end{exloi}
+
+\mannho{Tính góc rồi phân loại}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(30,35)
+%@ b=chon(40,45)
+Tam giác có hai góc ${{a}}^\circ$ và ${{b}}^\circ$. Đó là tam giác gì?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint({{a}}:1){m}
+\tkzDefShiftPoint[C]({{180-(b)}}:1){n}
+\tkzInterLL(B,m)(C,n)\tkzGetPoint{A}
+\tkzDrawPolygon(A,B,C)
+\tkzMarkAngle[size=0.4](C,B,A)
+\tkzMarkAngle[size=0.4](A,C,B)
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelAngle[pos=0.95](C,B,A){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.95](A,C,B){${{b}}^\circ$}
+\end{tikzpicture}
+\choice{\True Tam giác tù}{Tam giác nhọn \sai{Tính góc thứ ba trước.}}
+\loigiai{Góc thứ ba bằng ${{180-a-b}}^\circ$, lớn hơn $90^\circ$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(20,25)
+%@ b=chon(50,55)
+Tam giác có hai góc ${{a}}^\circ$ và ${{b}}^\circ$. Góc lớn nhất bằng bao nhiêu độ?
+\shortans{{{180-a-b}}}
+\saithuong{{{b}}}{Còn góc thứ ba.}
+\loigiai{Góc thứ ba bằng ${{180-a-b}}^\circ$, là góc lớn nhất.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Tam giác có hai góc như trên thẻ là tam giác gì?
+\nhom{Tam giác nhọn}{$60^\circ$ và $70^\circ$}{$80^\circ$ và $40^\circ$}
+\nhom{Tam giác vuông}{$25^\circ$ và $65^\circ$ \sai{Góc thứ ba bằng $90^\circ$.}}
+\nhom{Tam giác tù}{$20^\circ$ và $50^\circ$ \sai{Góc thứ ba bằng $110^\circ$.}}
+\loigiai{Tính góc thứ ba rồi nhìn góc lớn nhất.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(18,29,47)
+Tam giác có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{90-a}}^\circ$ là tam giác \dien{vuông} tại \dien{$C$}.
+\thenhieu{tù}{$A$}
+\loigiai{$\widehat{C}=180^\circ-{{a}}^\circ-{{90-a}}^\circ=90^\circ$.}
+\end{exdien}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi phát biểu vào đúng nhóm.
+\luon{Tam giác có ít nhất hai góc nhọn}
+\cokhi{Tam giác có một góc tù \sai{Tam giác nhọn không có góc tù.}}
+\khong{Tam giác có hai góc vuông \sai{Khi đó góc thứ ba bằng $0^\circ$.}}
+\loigiai{Tổng ba góc của một tam giác bằng $180^\circ$.}
+\end{exld}
+
+\begin{ex}
+\muc{2}
+Tam giác có $\widehat{A}=\widehat{B}+\widehat{C}$. Đó là tam giác gì?
+\choice{\True Tam giác vuông}{Tam giác nhọn \sai{Khi đó $2\widehat{A}=180^\circ$.}}{Tam giác tù \sai{Khi đó $2\widehat{A}=180^\circ$.}}
+\loigiai{$2\widehat{A}=180^\circ$ nên $\widehat{A}=90^\circ$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(60,65,70)
+Tam giác $ABC$ có $\widehat{A}={{a}}^\circ$, $\widehat{B}={{a+10}}^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{C}=180^\circ-{{a}}^\circ-{{a+10}}^\circ={{170-2*a}}^\circ$.}
+\dong{Góc lớn nhất là ${{a+10}}^\circ$.}
+\dongsai{Vậy tam giác $ABC$ là tam giác tù.}{Góc lớn nhất nhỏ hơn $90^\circ$.}
+\loigiai{Ba góc đều nhọn nên là tam giác nhọn.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b12:1}
+%@ a=chon(72,75)
+%@ b=chon(43,45)
+Tính $x$ (đơn vị: độ).
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(3,0){F}
+\tkzDefPoint({{a}}:1){m}
+\tkzDefShiftPoint[F]({{180-(b)}}:1){n}
+\tkzInterLL(E,m)(F,n)\tkzGetPoint{D}
+\tkzDrawPolygon(D,E,F)
+\tkzMarkAngle[size=0.4](F,E,D)
+\tkzMarkAngle[size=0.4](D,F,E)
+\tkzMarkAngle[size=0.4](E,D,F)
+\tkzLabelPoint[below left](E){$E$}
+\tkzLabelPoint[below right](F){$F$}
+\tkzLabelPoint[above](D){$D$}
+\tkzLabelAngle[pos=0.78](F,E,D){${{a}}^\circ$}
+\tkzLabelAngle[pos=0.95](D,F,E){${{b}}^\circ$}
+\tkzLabelAngle[pos=0.78](E,D,F){$x$}
+\end{tikzpicture}
+\shortans{{{180-a-b}}}
+\saithuong{{{a+b}}}{Tổng ba góc của một tam giác bằng $180^\circ$.}
+\loigiai{$x=180^\circ-{{a}}^\circ-{{b}}^\circ={{180-a-b}}^\circ$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+\kn{k7-b12:2,k7-b12:3}
+Biết hai góc của mỗi tam giác. Tam giác nào là tam giác vuông?
+\nhom{Tam giác vuông}{$36^\circ$ và $54^\circ$}{$71^\circ$ và $19^\circ$}
+\nhom{Không vuông}{$45^\circ$ và $55^\circ$ \sai{Góc thứ ba bằng $80^\circ$.}}{$30^\circ$ và $40^\circ$ \sai{Góc thứ ba bằng $110^\circ$.}}
+\loigiai{Tam giác vuông khi hai góc nhọn có tổng $90^\circ$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b12:1}
+%@ a=chon(108,110,112)
+Mái nhà có hai bên dốc như nhau, góc ở đỉnh mái bằng ${{a}}^\circ$. Mỗi bên mái tạo với phương ngang góc bao nhiêu độ?
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.4,0){C}
+\tkzDefPoint({{90-a/2}}:1){g}
+\tkzDefShiftPoint[C]({{90+a/2}}:1){k}
+\tkzInterLL(B,g)(C,k)\tkzGetPoint{A}
+\tkzDefPoint(0.3,0){p}
+\tkzDefPoint(3.1,0){q}
+\tkzDefPoint(0.3,-1.3){r}
+\tkzDefPoint(3.1,-1.3){s}
+\draw[fill=orange!35](A)--(B)--(C)--cycle;\draw(p)--(r)--(s)--(q);\draw(1.4,-1.3) rectangle (2,-.4);
+\tkzMarkAngle[size=0.35](B,A,C)
+\tkzMarkAngle[size=0.45](C,B,A)
+\tkzLabelAngle[pos=0.73](B,A,C){${{a}}^\circ$}
+\tkzLabelAngle[pos=1](C,B,A){$?$}
+\end{tikzpicture}
+\shortans{{{90-a/2}}}
+\saithuong{{{180-a}}}{Đây là tổng của hai góc ở đáy.}
+\loigiai{$(180^\circ-{{a}}^\circ):2={{90-a/2}}^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b12:1,k7-b12:2}
+%@ c=chon(20,35,50)
+Tính số đo $\widehat{ABx}$, góc ngoài tại $B$ của tam giác $ABC$ vuông tại $A$, biết $\widehat{C}={{c}}^\circ$ (đơn vị: độ).
+\shortans{{{90+c}}}
+\saithuong{{{90-c}}}{Đây là số đo góc $ABC$.}
+\loigiai{$\widehat{ABx}=\widehat{A}+\widehat{C}=90^\circ+{{c}}^\circ={{90+c}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b12:2}
+Tam giác $ABC$ có $\widehat{A}=2\widehat{B}$, $\widehat{C}=90^\circ$. Chạm vào dòng sai.
+\dong{$\widehat{A}+\widehat{B}=90^\circ$.}
+\dong{$3\widehat{B}=90^\circ$.}
+\dongsai{$\widehat{B}=45^\circ$.}{$90^\circ$ chia cho $3$.}
+\loigiai{$\widehat{B}=30^\circ$, $\widehat{A}=60^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{3}
+\kn{k7-b12:3}
+Ba góc của tam giác gồm $1$ phần, $2$ phần và $3$ phần bằng nhau. Đó là tam giác gì?
+\choice{\True Tam giác vuông}{Tam giác nhọn \sai{Góc lớn nhất gồm $3$ trong $6$ phần của $180^\circ$.}}{Tam giác tù \sai{Góc lớn nhất gồm $3$ trong $6$ phần của $180^\circ$.}}
+\loigiai{Mỗi phần $180^\circ:6=30^\circ$, góc lớn nhất bằng $90^\circ$.}
+\end{ex}
+
+\begin{exsx}
+\muc{3}
+\kn{k7-b12:1}
+Qua $A$ kẻ $xy\parallel BC$. Xếp các bước chứng minh tổng ba góc của tam giác $ABC$ bằng $180^\circ$.
+
+\begin{tikzpicture}[scale=1]
+\tkzDefPoint(1.4,1.9){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(-0.6,1.9){x}
+\tkzDefPoint(3.6,1.9){y}
+\tkzDrawSegments(A,B B,C C,A x,y)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[below left](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above](x){$x$}
+\tkzLabelPoint[above](y){$y$}
+\end{tikzpicture}
+\buoc{$\widehat{xAB}=\widehat{B}$, $\widehat{yAC}=\widehat{C}$ (so le trong).}
+\buoc{$\widehat{xAB}+\widehat{BAC}+\widehat{yAC}=180^\circ$ (góc bẹt).}
+\buoc{Vậy $\widehat{B}+\widehat{BAC}+\widehat{C}=180^\circ$.}
+\loigiai{Chuyển hai góc $B$, $C$ về đỉnh $A$.}
+\end{exsx}
+
+\end{tram}
