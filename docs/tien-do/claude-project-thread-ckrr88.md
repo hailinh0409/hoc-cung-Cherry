@@ -17,6 +17,8 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 ## Đã xong (đã commit)
 - [x] Bài 1–7: file `k7-b1.tex` đến `k7-b7.tex`
 - [x] Soát tự động mọi bộ tham số (đáp số, bẫy, thẻ nhiễu, hệ thức trong lời giải), dịch thử 36 bản hình trục số
+- [x] Dựng thử 3672 công thức và mọi câu trong app cục bộ (màn 360 px): không tràn, không thiếu hình; 36 hình dịch được bằng công cụ của app
+- [x] 30/12 thầy chốt: bài mới soát xong thì giao luôn cho học sinh, khi hình đã hiện đủ
 
 ## Còn lại
 - [ ] Nạp lên app (chạy trên máy thầy)
