@@ -1,0 +1,742 @@
+% =====================================================================
+% Toán 6 · Chương I. Tập hợp các số tự nhiên
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b7 · phan: dai-so
+% =====================================================================
+\chude{Thứ tự thực hiện các phép tính}
+
+\begin{tram}{Tính biểu thức không có ngoặc}
+\muctieu{Làm lũy thừa trước, rồi đến nhân và chia, cuối cùng là cộng và trừ.}
+\yccd{6.N6 · Nhận biết được thứ tự thực hiện các phép tính.}
+\kinang{k6-b7:1}
+
+\mannho{Phép tính nào làm trước}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(2, 5, 7)
+Trong biểu thức ${{a}}+3\cdot4$, phép tính nào làm trước?
+\choice{\True $3\cdot4$}{${{a}}+3$ \sai{Có cả cộng và nhân thì nhân được làm trước.}}
+\loigiai{Nhân và chia làm trước, cộng và trừ làm sau.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(2, 3, 4)
+Trong biểu thức $20-2^{ {{n}} }$, phép tính làm trước là phép \dien{nâng lên lũy thừa}.
+\thenhieu{trừ}
+\loigiai{Tính $2^{ {{n}} }={{2^n}}$ rồi mới trừ.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5, 6, 8)
+Nối mỗi biểu thức với phép tính làm trước.
+\pair{$30-{{a}}\cdot2$}{Phép nhân}
+\pair{$30-{{a}}+2$}{Phép trừ}
+\pair{${{100*a}}:10^2$}{Nâng lên lũy thừa}
+\loigiai{Lũy thừa trước, nhân chia sau đó, cộng trừ cuối cùng. Chỉ có cộng và trừ thì làm từ trái sang phải.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(1, 2, 4)
+Trong biểu thức ${{12*a}}:3\cdot2$, phép tính nào làm trước?
+\choice{\True ${{12*a}}:3$}{$3\cdot2$ \sai{Chỉ có nhân và chia thì làm từ trái sang phải.}}
+\loigiai{Nhân và chia làm từ trái sang phải.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Biểu thức chỉ có phép cộng và phép trừ thì làm từ \dien{trái} sang \dien{phải}.
+\thenhieu{trên}{dưới}
+\loigiai{Ví dụ $10-3+2=7+2=9$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(4, 6, 9)
+Biểu thức nào làm phép cộng trước? Kéo mỗi biểu thức vào nhóm phù hợp.
+\nhom{Cộng trước}{$5+{{a}}-2$}
+\nhom{Không cộng trước}{$5+{{a}}\cdot2$ \sai{Trong biểu thức có phép nhân.}}{$5+{{a}}^2$ \sai{Trong biểu thức có lũy thừa.}}
+\loigiai{Chỉ có cộng và trừ thì làm từ trái sang phải.}
+\end{expl}
+
+\begin{extf}
+\muc{1}
+%@ a = chon(4, 6, 10)
+Xét biểu thức $18-{{a}}:2$.
+\choiceTF{\True Phép chia làm trước.}{Phép trừ làm trước vì đứng bên trái. \sai{Có phép chia thì chia được làm trước trừ.}}
+\loigiai{$18-{{a}}:2=18-{{a/2}}={{18-a/2}}$.}
+\end{extf}
+
+\mannho{Sắp xếp thứ tự các bước}
+
+\begin{exsx}
+\muc{1}
+Biểu thức không có dấu ngoặc. Sắp xếp thứ tự thực hiện các phép tính.
+\buoc{Lũy thừa}
+\buoc{Nhân và chia}
+\buoc{Cộng và trừ}
+\loigiai{Lũy thừa làm trước tiên, cộng và trừ làm sau cùng.}
+\end{exsx}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(3, 4, 5)
+Sắp xếp các bước tính $5+2\cdot{{a}}^2$.
+\buoc{$5+2\cdot{{a*a}}$}
+\buoc{$5+{{2*a*a}}$}
+\buoc{${{5+2*a*a}}$}
+\loigiai{Tính lũy thừa, rồi nhân, rồi cộng.}
+\end{exsx}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8, 10, 14)
+Điền vào chỗ trống. ${{a}}+6:2={{a}}+$ \dien{$3$}
+\thenhieu{$4$}{$6$}
+\loigiai{Tính $6:2=3$ trước.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(20, 24, 28)
+Sắp xếp các bước tính ${{a}}-12:4$.
+\buoc{$12:4=3$}
+\buoc{${{a}}-3$}
+\buoc{${{a-3}}$}
+\loigiai{Chia trước, trừ sau.}
+\end{exsx}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Nối mỗi biểu thức với dòng tính tiếp theo.
+\pair{$2+{{a}}\cdot3$}{$2+{{3*a}}$}
+\pair{$2\cdot{{a}}+3$}{${{2*a}}+3$}
+\pair{$2+{{a}}-3$}{${{a+2}}-3$}
+\loigiai{Làm phép nhân trước. Chỉ có cộng và trừ thì làm từ trái sang phải.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Điền vào chỗ trống. $3\cdot2^3=3\cdot$ \dien{$8$}
+\thenhieu{$6$}{$9$}
+\loigiai{Tính $2^3=8$ trước rồi mới nhân.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+%@ a = chon(2, 3, 5)
+Sắp xếp các bước tính ${{8*a}}:4\cdot3$.
+\buoc{${{2*a}}\cdot3$}
+\buoc{${{6*a}}$}
+\loigiai{Làm từ trái sang phải, chia trước rồi nhân.}
+\end{exsx}
+
+\mannho{Tính giá trị}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 6, 10)
+Tính $2+3\cdot{{a}}$.
+\shortans{{{2+3*a}}}
+\saithuong{{{5*a}}}{Nhân trước, cộng sau.}
+\loigiai{$2+3\cdot{{a}}=2+{{3*a}}={{2+3*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 25, 30)
+Tính ${{a}}-2^3$.
+\shortans{{{a-8}}}
+\saithuong{{{a-6}}}{Tính lại giá trị của lũy thừa.}
+\loigiai{${{a}}-2^3={{a}}-8={{a-8}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(4, 5, 6)
+Điền vào chỗ trống. $10-{{a}}+3=$ \dien{${{13-a}}$}
+\thenhieu{${{7-a}}$}{$13$}
+\loigiai{Làm từ trái sang phải, $10-{{a}}={{10-a}}$ rồi cộng $3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 9)
+Tính $24:4\cdot{{a}}$.
+\shortans{{{6*a}}}
+\saithuong{{{6+a}}}{Sau khi chia thì nhân, không cộng.}
+\loigiai{Làm từ trái sang phải, $6\cdot{{a}}={{6*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = chon(5, 7, 8)
+Nối mỗi biểu thức với giá trị.
+\pair{${{a}}\cdot2+10$}{${{2*a+10}}$}
+\pair{${{a}}+2\cdot10$}{${{a+20}}$}
+\pair{${{a}}\cdot2\cdot10$}{${{20*a}}$}
+\loigiai{Nhân trước, cộng sau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 6, 8)
+Tính ${{a}}^2-1$.
+\shortans{{{a*a-1}}}
+\saithuong{{{2*a-1}}}{Tính lại giá trị của lũy thừa.}
+\loigiai{${{a*a}}-1={{a*a-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8, 10, 14)
+Tính $4\cdot5-{{a}}:2$.
+\shortans{{{20-a/2}}}
+\saithuong{{{(20-a)/2}}}{Chia trước, trừ sau.}
+\loigiai{$20-{{a/2}}={{20-a/2}}$.}
+\end{exfb}
+
+\mannho{Tìm dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(2, 6, 7)
+Chạm vào dòng sai khi tính ${{a}}+3\cdot4$.
+\dongsai{${{a}}+3\cdot4={{a+3}}\cdot4$}{Nhân trước, cộng sau.}
+\dong{$3\cdot4=12$}
+\loigiai{${{a}}+3\cdot4={{a}}+12={{a+12}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 5)
+Chạm vào phép tính sai.
+\dong{${{a}}\cdot2+1={{2*a+1}}$}
+\dong{$1+{{a}}\cdot2={{2*a+1}}$}
+\dongsai{$2\cdot{{a}}^2={{4*a*a}}$}{Tính lũy thừa trước rồi mới nhân.}
+\loigiai{$2\cdot{{a}}^2=2\cdot{{a*a}}={{2*a*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(8, 10, 16)
+Bạn An tính $30-{{a}}+5=30-{{a+5}}={{25-a}}$. Kết quả đúng là bao nhiêu?
+\shortans{{{35-a}}}
+\saithuong{{{25-a}}}{An đã làm phép cộng trước phép trừ.}
+\loigiai{Làm từ trái sang phải, ${{30-a}}+5={{35-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Bạn Bình tính $24:2\cdot3=24:6=4$. Bạn sai ở đâu?
+\choice{\True Làm phép nhân trước}{Tính sai $2\cdot3$ \sai{Phép tính này của Bình đúng.}}
+\loigiai{Làm từ trái sang phải, $12\cdot3=36$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 7, 8)
+Bạn Chi tính ${{a}}+2\cdot5={{a+2}}\cdot5={{5*a+10}}$. Kết quả đúng là bao nhiêu?
+\shortans{{{a+10}}}
+\saithuong{{{5*a+10}}}{Chi đã làm phép cộng trước phép nhân.}
+\loigiai{${{a}}+2\cdot5={{a}}+10={{a+10}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 8, 10)
+Chạm vào dòng sai khi tính $5^2-{{a}}:2$.
+\dong{$5^2=25$}
+\dongsai{$25-{{a}}:2={{25-a}}:2$}{Chia trước, trừ sau.}
+\loigiai{$25-{{a/2}}={{25-a/2}}$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(4, 5, 7)
+Kéo mỗi phép tính vào nhóm phù hợp.
+\nhom{Tính đúng}{${{a}}+2\cdot3={{a+6}}$}{$20-{{a}}+1={{21-a}}$}
+\nhom{Tính sai}{$20-2\cdot{{a}}={{18*a}}$ \sai{Nhân trước, trừ sau.}}
+\loigiai{$20-2\cdot{{a}}=20-{{2*a}}={{20-2*a}}$.}
+\end{expl}
+
+\end{tram}
+
+\begin{tram}{Tính biểu thức có ngoặc}
+\muctieu{Tính trong ngoặc tròn, rồi ngoặc vuông, rồi ngoặc nhọn.}
+\yccd{6.N6 · Nhận biết được thứ tự thực hiện các phép tính.}
+\kinang{k6-b7:2}
+
+\mannho{Ngoặc nào trước}
+
+\begin{exsx}
+\muc{1}
+Sắp xếp thứ tự tính khi biểu thức có nhiều loại dấu ngoặc.
+\buoc{Trong ngoặc tròn $(\ )$}
+\buoc{Trong ngoặc vuông $[\ ]$}
+\buoc{Trong ngoặc nhọn $\{\ \}$}
+\loigiai{Làm từ ngoặc trong cùng ra ngoài.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 6, 9)
+Trong biểu thức ${{a}}\cdot(7-3)$, phép tính nào làm trước?
+\choice{\True $7-3$}{${{a}}\cdot7$ \sai{Phải tính trong ngoặc trước.}}
+\loigiai{Tính trong ngoặc trước rồi mới nhân.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(10, 12, 15)
+Để tính $2\cdot[{{a}}-(3+4)]$, trước hết tính \dien{$3+4$}.
+\thenhieu{${{a}}-3$}{$2\cdot{{a}}$}
+\loigiai{Tính trong ngoặc tròn trước, rồi đến ngoặc vuông.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 5, 8)
+Nối mỗi biểu thức với phép tính làm trước.
+\pair{$({{a}}+2)\cdot3$}{${{a}}+2$}
+\pair{${{a}}+2\cdot3$}{$2\cdot3$}
+\pair{${{a}}\cdot2+3$}{${{a}}\cdot2$}
+\loigiai{Có ngoặc thì tính trong ngoặc trước. Không có ngoặc thì nhân trước.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 14)
+Trong biểu thức $30:(2+{{a}}\cdot2)$, phép tính nào làm trước?
+\choice{\True ${{a}}\cdot2$}{$30:2$ \sai{Phải tính trong ngoặc trước.}}{$2+{{a}}$ \sai{Trong ngoặc cũng nhân trước, cộng sau.}}
+\loigiai{Trong ngoặc cũng làm theo thứ tự nhân trước, cộng sau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(3, 4, 6)
+Khi tính $(9-{{a}})\cdot2+1$, kéo mỗi phép tính vào nhóm phù hợp.
+\nhom{Làm đầu tiên}{Phép trừ}
+\nhom{Làm sau}{Phép nhân}{Phép cộng}
+\loigiai{Tính trong ngoặc, rồi nhân, rồi cộng.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(4, 6, 12)
+Điền vào chỗ trống. $(8+{{a}}):2=$ \dien{${{8+a}}:2$}
+\thenhieu{$8+{{a/2}}$}{$4+{{a}}$}
+\loigiai{Tính tổng trong ngoặc trước rồi mới chia.}
+\end{exdien}
+
+\mannho{Tính trong ngoặc}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8, 9, 11)
+Tính $5\cdot({{a}}-3)$.
+\shortans{{{5*a-15}}}
+\saithuong{{{5*a-3}}}{Tính trong ngoặc trước rồi mới nhân.}
+\loigiai{$5\cdot{{a-3}}={{5*a-15}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(4, 6, 14)
+Tính $({{a}}+8):2$.
+\shortans{{{(a+8)/2}}}
+\saithuong{{{a+4}}}{Phải chia cả tổng cho $2$.}
+\loigiai{${{a+8}}:2={{(a+8)/2}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 4, 6)
+Điền vào chỗ trống. $20-({{a}}+5)=$ \dien{${{15-a}}$}
+\thenhieu{${{25-a}}$}{${{a+5}}$}
+\loigiai{$20-{{a+5}}={{15-a}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(4, 5, 6)
+Nối mỗi biểu thức với giá trị.
+\pair{$2\cdot({{a}}+4)$}{${{2*a+8}}$}
+\pair{$2\cdot{{a}}+4$}{${{2*a+4}}$}
+\pair{$2+{{a}}\cdot4$}{${{2+4*a}}$}
+\loigiai{Dấu ngoặc làm thay đổi thứ tự thực hiện phép tính.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 6, 8)
+Tính $({{a}}-2)^2$.
+\shortans{{{(a-2)^2}}}
+\saithuong{{{a*a-4}}}{Tính trong ngoặc trước rồi mới nâng lên lũy thừa.}
+\saithuong{{{2*a-4}}}{Bình phương là nhân với chính nó.}
+\loigiai{${{a-2}}^2={{(a-2)^2}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 5, 7)
+Biểu thức nào có giá trị bằng ${{3*a}}$?
+\choice{\True $3\cdot({{a+2}}-2)$}{$3\cdot{{a+2}}-2$ \sai{Nhân trước, trừ sau.}}{$3+({{a+2}}-2)$ \sai{Đây là phép cộng với $3$.}}
+\loigiai{$3\cdot({{a+2}}-2)=3\cdot{{a}}={{3*a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 6, 11)
+Tính $40:({{a}}-1)$.
+\shortans{{{40/(a-1)}}}
+\saithuong{{{41-a}}}{Lấy $40$ chia cho hiệu, không phải trừ.}
+\loigiai{$40:{{a-1}}={{40/(a-1)}}$.}
+\end{exfb}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(4, 6, 8)
+Chạm vào dòng sai khi tính $3\cdot({{a}}+2)$.
+\dongsai{$3\cdot({{a}}+2)={{3*a}}+2$}{$3$ phải nhân với cả tổng trong ngoặc.}
+\dong{${{a}}+2={{a+2}}$}
+\loigiai{$3\cdot{{a+2}}={{3*a+6}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(3, 5, 8)
+Bạn An tính $30-(10+{{a}})=20+{{a}}={{20+a}}$. Kết quả đúng là bao nhiêu?
+\shortans{{{20-a}}}
+\saithuong{{{20+a}}}{An chưa tính trong ngoặc trước.}
+\loigiai{$30-{{10+a}}={{20-a}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(3, 4, 7)
+Kéo mỗi phép tính vào nhóm phù hợp.
+\nhom{Tính đúng}{$2\cdot({{a}}+1)={{2*a+2}}$}{$({{a}}-1)\cdot3={{3*a-3}}$}
+\nhom{Tính sai}{$2\cdot({{a}}+5)={{2*a+5}}$ \sai{$2$ phải nhân với cả tổng trong ngoặc.}}
+\loigiai{$2\cdot({{a}}+5)=2\cdot{{a+5}}={{2*a+10}}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(10, 12, 15)
+Chạm vào dòng sai khi tính $[{{a}}-(2+3)]\cdot4$.
+\dong{$2+3=5$}
+\dong{$[{{a}}-5]\cdot4$}
+\dongsai{${{a}}-20$}{Phải tính trong ngoặc vuông trước rồi mới nhân.}
+\loigiai{${{a-5}}\cdot4={{4*a-20}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = chon(3, 5, 9)
+Cần đặt dấu ngoặc thế nào để biểu thức $2\cdot{{a}}+1$ có giá trị bằng ${{2*a+2}}$?
+\choice{\True $2\cdot({{a}}+1)$}{$(2\cdot{{a}})+1$ \sai{Cách đặt ngoặc này không làm thay đổi giá trị.}}
+\loigiai{$2\cdot({{a}}+1)=2\cdot{{a+1}}={{2*a+2}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 4, 7)
+Đặt dấu phép tính để được đẳng thức đúng. $(10$ \dien{$-$} ${{a}})\cdot2={{20-2*a}}$
+\thenhieu{$+$}{$:$}
+\loigiai{$10-{{a}}={{10-a}}$ và ${{10-a}}\cdot2={{20-2*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(4, 8, 10)
+Bạn Bình tính $(6+{{a}}):2=6+{{a/2}}={{6+a/2}}$. Kết quả đúng là bao nhiêu?
+\shortans{{{3+a/2}}}
+\saithuong{{{6+a/2}}}{Bình mới chỉ chia một số hạng cho $2$.}
+\loigiai{${{6+a}}:2={{3+a/2}}$.}
+\end{exfb}
+
+\mannho{Tính trọn biểu thức có ngoặc}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 3, 4)
+Tính $2\cdot[12-({{a}}+4)]$.
+\shortans{{{16-2*a}}}
+\saithuong{{{8-a}}}{Đây mới là giá trị trong ngoặc vuông.}
+\loigiai{$2\cdot[12-{{a+4}}]=2\cdot{{8-a}}={{16-2*a}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(8, 10, 11)
+Sắp xếp các bước tính $30:[{{a}}-(2+3)]$.
+\buoc{$30:[{{a}}-5]$}
+\buoc{$30:{{a-5}}$}
+\buoc{${{30/(a-5)}}$}
+\loigiai{Tính ngoặc tròn, rồi ngoặc vuông, rồi chia.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 6, 10)
+Tính $[({{a}}+1)\cdot2-4]:2$.
+\shortans{{{a-1}}}
+\saithuong{{{2*a-2}}}{Đây mới là giá trị trong ngoặc vuông.}
+\loigiai{$[{{a+1}}\cdot2-4]:2={{2*a-2}}:2={{a-1}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 5, 8)
+Tính $50-[2^3+({{a}}-1)]$.
+\shortans{{{43-a}}}
+\saithuong{{{45-a}}}{Tính lại giá trị của lũy thừa.}
+\loigiai{$50-[8+{{a-1}}]=50-{{a+7}}={{43-a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Lập biểu thức từ bài toán}
+\muctieu{Viết một biểu thức biểu thị tình huống rồi tính giá trị của biểu thức đó.}
+\yccd{6.N7 · Giải quyết được những vấn đề thực tiễn gắn với thực hiện các phép tính.}
+\kinang{k6-b7:3}
+
+\mannho{Chọn biểu thức}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(6, 10, 12)
+Có $3$ hộp, mỗi hộp ${{a}}$ bút, và $5$ bút để ngoài. Biểu thức nào biểu thị số bút?
+\choice{\True $3\cdot{{a}}+5$}{$3\cdot({{a}}+5)$ \sai{$5$ bút để ngoài, không nằm trong mỗi hộp.}}{$3+{{a}}+5$ \sai{Mỗi hộp đều có số bút như nhau nên dùng phép nhân.}}
+\loigiai{Ba hộp có $3\cdot{{a}}$ bút, thêm $5$ bút.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 8)
+Có ${{a}}$ túi, mỗi túi có $4$ quả táo và $2$ quả cam. Biểu thức nào biểu thị tổng số quả?
+\choice{\True ${{a}}\cdot(4+2)$}{${{a}}\cdot4+2$ \sai{Túi nào cũng có $2$ quả cam.}}
+\loigiai{Mỗi túi có $4+2$ quả, có ${{a}}$ túi như thế.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(6, 8, 15)
+Lan có $50$ nghìn đồng, mua $2$ bút giá ${{a}}$ nghìn đồng mỗi cái. Số tiền còn lại (nghìn đồng) là $50$ \dien{$-$} $2$ \dien{$\cdot$} ${{a}}$.
+\thenhieu{$+$}{$:$}
+\loigiai{Lấy $50$ trừ số tiền mua hai cái bút.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(8, 10, 12)
+Mua $4$ bộ, mỗi bộ gồm một vở ${{a}}$ nghìn đồng và một bút $5$ nghìn đồng. Kéo mỗi biểu thức vào nhóm phù hợp.
+\nhom{Đúng số tiền phải trả}{$4\cdot({{a}}+5)$}{$4\cdot{{a}}+4\cdot5$}
+\nhom{Không đúng}{$4\cdot{{a}}+5$ \sai{Bộ nào cũng có một cái bút.}}
+\loigiai{Tính giá một bộ rồi nhân $4$, hoặc tính riêng tiền vở và tiền bút.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(4, 5, 6)
+%@ b = chon(2, 3)
+Chia đều ${{3*a}}$ kẹo đỏ và ${{3*b}}$ kẹo xanh cho $3$ bạn. Biểu thức nào biểu thị số kẹo của mỗi bạn?
+\choice{\True $({{3*a}}+{{3*b}}):3$}{${{3*a}}+{{3*b}}:3$ \sai{Phải chia cả hai loại kẹo cho ba bạn.}}
+\loigiai{Gộp hai loại kẹo rồi chia đều.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(5, 6, 9)
+Nối mỗi tình huống với biểu thức.
+\pair{$2$ hộp, mỗi hộp ${{a}}$ bánh, ăn mất $3$ bánh}{$2\cdot{{a}}-3$}
+\pair{$2$ hộp, mỗi hộp ${{a}}$ bánh, thêm $3$ bánh}{$2\cdot{{a}}+3$}
+\pair{$2$ hộp, mỗi hộp có ${{a}}$ bánh to và $3$ bánh nhỏ}{$2\cdot({{a}}+3)$}
+\loigiai{Ăn mất thì trừ, thêm thì cộng. Trong mỗi hộp có hai loại bánh thì cộng trước rồi nhân.}
+\end{exmatch}
+
+\begin{exfbs}
+\muc{1}
+%@ a = chon(3, 5, 7)
+%@ b = chon(2, 4)
+Có ${{a}}$ hộp, mỗi hộp $6$ cái bánh, và ${{b}}$ cái bánh để ngoài. Số bánh tất cả là $x\cdot6+y$. Điền $x$ và $y$.
+\oso{$x=$}{{{a}}}
+\oso{$y=$}{{{b}}}
+\loigiai{Có ${{a}}\cdot6$ cái bánh trong hộp và ${{b}}$ cái để ngoài.}
+\end{exfbs}
+
+\mannho{Ghép lời với biểu thức}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi cách nói với biểu thức.
+\pair{Gấp đôi $a$ rồi bớt $3$}{$2\cdot a-3$}
+\pair{Bớt $a$ đi $3$ rồi gấp đôi}{$2\cdot(a-3)$}
+\pair{Gấp đôi $a$ rồi thêm $3$}{$2\cdot a+3$}
+\loigiai{Việc làm trước mà là cộng hoặc trừ thì đặt trong ngoặc khi nhân.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(5, 7, 9)
+"Lấy ${{a}}$ cộng $4$ rồi nhân với $3$" được viết thế nào?
+\choice{\True $({{a}}+4)\cdot3$}{${{a}}+4\cdot3$ \sai{Viết như vậy thì phép nhân lại làm trước.}}
+\loigiai{Phép cộng làm trước nên phải đặt trong ngoặc.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 18, 24)
+Nối mỗi cách nói với biểu thức.
+\pair{Lấy ${{a}}$ chia cho tổng của $2$ và $4$}{${{a}}:(2+4)$}
+\pair{Lấy ${{a}}$ chia $2$ rồi cộng $4$}{${{a}}:2+4$}
+\pair{Lấy ${{a}}$ cộng $2$ rồi trừ $4$}{${{a}}+2-4$}
+\loigiai{"Chia cho tổng" thì tổng đặt trong ngoặc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(8, 9, 12)
+Chu vi hình chữ nhật dài ${{a}}$ m, rộng $5$ m là $2\cdot($ \dien{${{a}}+5$} $)$ (m).
+\thenhieu{${{a}}\cdot5$}{${{a}}-5$}
+\loigiai{Chu vi hình chữ nhật bằng hai lần tổng chiều dài và chiều rộng.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Bình phương của tổng $a$ và $b$ được viết thế nào?
+\choice{\True $(a+b)^2$}{$a^2+b^2$ \sai{Đây là tổng các bình phương.}}{$a+b^2$ \sai{Chỉ có $b$ được bình phương.}}
+\loigiai{Tính tổng trước nên đặt tổng trong ngoặc rồi bình phương.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(6, 8, 10)
+Kéo mỗi cách nói vào nhóm phù hợp.
+\nhom{Biểu thức cần dấu ngoặc}{Lấy ${{a}}$ trừ $2$ rồi nhân với $5$}{Lấy tổng của ${{a}}$ và $4$ chia cho $2$}
+\nhom{Biểu thức không cần dấu ngoặc}{Lấy ${{a}}$ nhân $2$ rồi cộng $5$ \sai{Phép nhân vốn làm trước phép cộng.}}
+\loigiai{Cần làm cộng, trừ trước nhân, chia thì phải có dấu ngoặc.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(8, 10, 12)
+Tính giá trị của $2\cdot a-3$ khi $a={{a}}$.
+\shortans{{{2*a-3}}}
+\saithuong{{{a-1}}}{$2\cdot a$ là nhân, không phải cộng.}
+\saithuong{{{2*a-6}}}{Nhân trước, trừ sau.}
+\loigiai{$2\cdot{{a}}-3={{2*a}}-3={{2*a-3}}$.}
+\end{exfb}
+
+\mannho{Điền vào biểu thức}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(3, 5)
+%@ b = chon(7, 8)
+Có ${{a}}$ thùng, mỗi thùng $12$ chai, và ${{b}}$ chai để ngoài. Số chai là \dien{${{a}}$} $\cdot12+$ \dien{${{b}}$}.
+\thenhieu{$12$}
+\loigiai{Số thùng nhân số chai mỗi thùng, rồi cộng số chai để ngoài.}
+\end{exdien}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(7, 9, 12)
+An đưa $100$ nghìn đồng mua $3$ vở giá ${{a}}$ nghìn đồng mỗi quyển. Số tiền trả lại (nghìn đồng) là \dien{$100$} $-$ \dien{$3$} $\cdot{{a}}$.
+\thenhieu{${{a}}$}
+\loigiai{Lấy tiền đưa trừ tiền mua vở.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ n = chon(3, 4, 5)
+%@ b = chon(6, 7)
+Một tuần Minh chạy ${{n}}$ ngày, mỗi ngày $2$ km, và Chủ nhật chạy ${{b}}$ km. Tuần đó Minh chạy $x\cdot2+y$ (km). Điền $x$ và $y$.
+\oso{$x=$}{{{n}}}
+\oso{$y=$}{{{b}}}
+\loigiai{Có ${{n}}$ ngày chạy $2$ km và một ngày chạy ${{b}}$ km.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(12, 18, 24)
+Chia đều $48$ quyển vở và ${{a}}$ cái bút cho $6$ bạn. Tổng số vở và bút của mỗi bạn là $(48$ \dien{$+$} ${{a}})$ \dien{$:$} $6$.
+\thenhieu{$-$}{$\cdot$}
+\loigiai{Gộp vở và bút rồi chia đều cho $6$ bạn.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+%@ a = chon(10, 25, 50)
+Một xe chở $4$ bao gạo, mỗi bao ${{a}}$ kg, dỡ xuống $20$ kg. Sắp xếp các bước tính khối lượng gạo còn lại.
+\buoc{$4\cdot{{a}}-20$}
+\buoc{${{4*a}}-20$}
+\buoc{${{4*a-20}}$ kg}
+\loigiai{Lập biểu thức, nhân trước rồi trừ.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(6, 8, 10)
+Có $5$ khay, mỗi khay ${{a}}$ cốc, làm vỡ $2$ cốc. Chạm vào dòng sai.
+\dong{Lúc đầu có $5\cdot{{a}}$ cốc.}
+\dongsai{Số cốc còn lại là $5\cdot({{a}}-2)$.}{Viết như vậy nghĩa là khay nào cũng vỡ hai cốc.}
+\loigiai{Số cốc còn lại là $5\cdot{{a}}-2={{5*a-2}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(5, 7, 9)
+Hình vuông cạnh ${{a}}$ m được mở rộng thêm $10$ m² diện tích. Diện tích mới là ${{a}}^n+10$ (m²). Tìm $n$.
+\shortans{2}
+\saithuong{4}{Đây là hệ số khi tính chu vi hình vuông.}
+\loigiai{Diện tích hình vuông cạnh ${{a}}$ m là ${{a}}^2$ m².}
+\end{exfb}
+
+\mannho{Lập biểu thức và tính}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(8, 15, 20)
+Mua $2$ cái bánh giá ${{a}}$ nghìn đồng mỗi cái và một chai nước giá $10$ nghìn đồng. Phải trả bao nhiêu nghìn đồng?
+\shortans{{{2*a+10}}}
+\saithuong{{{2*a+20}}}{Chỉ mua một chai nước.}
+\loigiai{$2\cdot{{a}}+10={{2*a+10}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(8, 11, 12)
+Mỗi bàn có $1$ bạn nam và $2$ bạn nữ. Lớp có ${{a}}$ bàn như thế. Lớp có bao nhiêu học sinh?
+\shortans{{{3*a}}}
+\saithuong{{{a+2}}}{Bàn nào cũng có $2$ bạn nữ.}
+\loigiai{${{a}}\cdot(1+2)={{a}}\cdot3={{3*a}}$ học sinh.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = chon(5, 7, 10)
+Có $60$ nghìn đồng, mua $3$ bút giá ${{a}}$ nghìn đồng mỗi cái. Sắp xếp các bước tính số tiền còn lại.
+\buoc{$60-3\cdot{{a}}$}
+\buoc{$60-{{3*a}}$}
+\buoc{${{60-3*a}}$ nghìn đồng}
+\loigiai{Nhân trước, trừ sau.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(10, 35, 60)
+Một nhóm góp tiền mua quà giá $90$ nghìn đồng và hoa giá ${{a}}$ nghìn đồng. Nhóm có $5$ bạn góp đều nhau. Mỗi bạn góp bao nhiêu nghìn đồng?
+\shortans{{{(90+a)/5}}}
+\saithuong{{{90+a/5}}}{Phải chia cả tổng số tiền cho $5$.}
+\loigiai{$(90+{{a}}):5={{90+a}}:5={{(90+a)/5}}$ nghìn đồng.}
+\end{exfb}
+
+\end{tram}

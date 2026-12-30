@@ -1,0 +1,556 @@
+% =====================================================================
+% Toán 6 · Chương III. Số nguyên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b15 · phan: dai-so
+% =====================================================================
+\chude{Quy tắc dấu ngoặc}
+
+\begin{tram}{Bỏ dấu ngoặc}
+\muctieu{Giữ nguyên dấu hoặc đổi dấu mọi số hạng trong ngoặc khi bỏ dấu ngoặc.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b15:1}
+
+\mannho{Trước ngoặc có dấu cộng}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Bỏ dấu ngoặc có dấu $+$ đằng trước thì \dien{giữ nguyên} dấu các số hạng trong ngoặc.
+\thenhieu{đổi}
+\loigiai{Chẳng hạn ${{a}}+({{b}}-{{c}})={{a}}+{{b}}-{{c}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Bỏ dấu ngoặc trong ${{a}}+({{b}}-{{c}})$.
+\choice{\True ${{a}}+{{b}}-{{c}}$}{${{a}}-{{b}}+{{c}}$ \sai{Trước ngoặc là dấu $+$ nên giữ nguyên dấu.}}{${{a}}+{{b}}+{{c}}$ \sai{Số hạng ${{c}}$ vẫn mang dấu $-$.}}
+\loigiai{Trước ngoặc là dấu $+$ nên giữ nguyên dấu các số hạng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(10, 19)
+${{a}}+(-{{b}}+{{c}})={{a}}$ \dien{$-\,{{b}}$} \dien{$+\,{{c}}$}
+\thenhieu{$+\,{{b}}$}{$-\,{{c}}$}
+\loigiai{Giữ nguyên dấu của $-{{b}}$ và $+{{c}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Nối mỗi biểu thức với kết quả bỏ dấu ngoặc.
+\pair{${{a}}+({{b}}-{{c}})$}{${{a}}+{{b}}-{{c}}$}
+\pair{${{a}}+(-{{b}}+{{c}})$}{${{a}}-{{b}}+{{c}}$}
+\pair{${{a}}+(-{{b}}-{{c}})$}{${{a}}-{{b}}-{{c}}$}
+\loigiai{Trước ngoặc là dấu $+$ nên giữ nguyên dấu các số hạng.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{${{a}}+({{b}}+{{c}})={{a}}+{{b}}+{{c}}$}
+\dongsai{${{a}}+(-{{b}}+{{c}})={{a}}+{{b}}+{{c}}$}{Giữ nguyên dấu $-$ của ${{b}}$.}
+\dong{${{a}}+({{b}}-{{c}})={{a}}+{{b}}-{{c}}$}
+\loigiai{${{a}}+(-{{b}}+{{c}})={{a}}-{{b}}+{{c}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+Bỏ dấu ngoặc trong $x+(y-{{b}})$.
+\choice{\True $x+y-{{b}}$}{$x-y+{{b}}$ \sai{Trước ngoặc là dấu $+$ nên giữ nguyên dấu.}}
+\loigiai{Giữ nguyên dấu của $y$ và ${{b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+Bỏ dấu ngoặc rồi tính ${{a}}+(-{{a}}+{{b}})$.
+\shortans{{{b}}}
+\saithuong{{{2*a+b}}}{Giữ nguyên dấu $-$ của ${{a}}$ trong ngoặc.}
+\loigiai{${{a}}-{{a}}+{{b}}={{b}}$.}
+\end{exfb}
+
+\mannho{Trước ngoặc có dấu trừ}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Bỏ dấu ngoặc có dấu $-$ đằng trước thì \dien{đổi dấu} \dien{mọi} số hạng trong ngoặc.
+\thenhieu{giữ nguyên dấu}{một}
+\loigiai{Chẳng hạn ${{a}}-({{b}}-{{c}})={{a}}-{{b}}+{{c}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Bỏ dấu ngoặc trong ${{a}}-({{b}}+{{c}})$.
+\choice{\True ${{a}}-{{b}}-{{c}}$}{${{a}}-{{b}}+{{c}}$ \sai{Phải đổi dấu cả số hạng ${{c}}$.}}{${{a}}+{{b}}-{{c}}$ \sai{Phải đổi dấu cả số hạng ${{b}}$.}}
+\loigiai{Đổi dấu cả hai số hạng ${{b}}$ và ${{c}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Nối mỗi biểu thức với kết quả bỏ dấu ngoặc.
+\pair{${{a}}-({{b}}-{{c}})$}{${{a}}-{{b}}+{{c}}$}
+\pair{${{a}}-(-{{b}}+{{c}})$}{${{a}}+{{b}}-{{c}}$}
+\pair{${{a}}-(-{{b}}-{{c}})$}{${{a}}+{{b}}+{{c}}$}
+\loigiai{Trước ngoặc là dấu $-$ nên đổi dấu mọi số hạng trong ngoặc.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Chạm vào dòng sai.
+\dong{${{a}}-({{b}}+{{c}})={{a}}-{{b}}-{{c}}$}
+\dongsai{${{a}}-({{b}}-{{c}})={{a}}-{{b}}-{{c}}$}{Phải đổi $-{{c}}$ thành $+{{c}}$.}
+\dong{${{a}}+({{b}}-{{c}})={{a}}+{{b}}-{{c}}$}
+\loigiai{${{a}}-({{b}}-{{c}})={{a}}-{{b}}+{{c}}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(10, 19)
+${{a}}-(-{{b}}+{{c}})={{a}}$ \dien{$+\,{{b}}$} \dien{$-\,{{c}}$}
+\thenhieu{$-\,{{b}}$}{$+\,{{c}}$}
+\loigiai{Đổi $-{{b}}$ thành $+{{b}}$, đổi $+{{c}}$ thành $-{{c}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(2, 9)
+Bỏ dấu ngoặc trong $-(x-{{b}})$.
+\choice{\True $-x+{{b}}$}{$-x-{{b}}$ \sai{Phải đổi dấu cả số hạng ${{b}}$.}}{$x-{{b}}$ \sai{Trước ngoặc là dấu $-$ nên phải đổi dấu.}}
+\loigiai{Đổi dấu cả $x$ và $-{{b}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+Khi bỏ dấu ngoặc, xếp mỗi biểu thức vào đúng nhóm.
+\nhom{Giữ nguyên dấu các số hạng trong ngoặc}{${{a}}+({{b}}-1)$}{$x+(-{{b}}+3)$}
+\nhom{Đổi dấu các số hạng trong ngoặc}{${{a}}-({{b}}-1)$}{$-({{b}}+x)$}
+\loigiai{Xem dấu đứng ngay trước dấu ngoặc.}
+\end{expl}
+
+\mannho{Bỏ ngoặc rồi tính}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+Tính ${{a}}-({{a}}-{{b}})$.
+\shortans{{{b}}}
+\saithuong{{{-b}}}{Phải đổi $-{{b}}$ thành $+{{b}}$.}
+\loigiai{${{a}}-{{a}}+{{b}}={{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+Tính ${{a}}-({{a}}+{{b}})$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Phải đổi $+{{b}}$ thành $-{{b}}$.}
+\loigiai{${{a}}-{{a}}-{{b}}=-{{b}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(21, 40)
+%@ b = ngaunhien(2, 9)
+Xếp các bước tính ${{a}}-(-{{b}}+{{a}})$ đúng thứ tự.
+\buoc{${{a}}+{{b}}-{{a}}$}
+\buoc{$({{a}}-{{a}})+{{b}}$}
+\buoc{${{b}}$}
+\loigiai{Bỏ dấu ngoặc, nhóm hai số hạng rồi tính.}
+\end{exsx}
+
+\begin{exfbs}
+\muc{2}
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+Bỏ dấu ngoặc $-(-{{b}}+{{c}})$ được tổng của hai số nguyên. Điền số đối của từng số hạng.
+\oso{Số đối của $-{{b}}$}{{{b}}}
+\oso{Số đối của ${{c}}$}{{{-c}}}
+\loigiai{$-(-{{b}}+{{c}})={{b}}-{{c}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+Tính ${{b}}-({{b}}+{{a}})+{{a}}$.
+\shortans{0}
+\saithuong{{{2*a}}}{Phải đổi dấu cả số hạng ${{a}}$ trong ngoặc.}
+\loigiai{${{b}}-{{b}}-{{a}}+{{a}}=0$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(21, 40)
+%@ b = ngaunhien(2, 9)
+Tính ${{a}}-({{b}}+{{a}})$. Chạm vào dòng sai.
+\dong{${{a}}-({{b}}+{{a}})={{a}}-{{b}}-{{a}}$}
+\dong{${{a}}-{{b}}-{{a}}=({{a}}-{{a}})-{{b}}$}
+\dongsai{Kết quả là ${{b}}$}{$0-{{b}}$ là số âm.}
+\loigiai{$0-{{b}}=-{{b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(2, 9)
+Tính $-({{a}}+{{b}})+{{a}}$.
+\shortans{{{-b}}}
+\saithuong{{{2*a+b}}}{Phải đổi dấu mọi số hạng trong ngoặc.}
+\saithuong{{{b}}}{Phải đổi dấu cả số hạng ${{b}}$.}
+\loigiai{$-{{a}}-{{b}}+{{a}}=-{{b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính hợp lí nhờ đổi chỗ, nhóm số hạng}
+\muctieu{Đổi chỗ, nhóm các số đối nhau, các số tròn chục để tính nhanh.}
+\yccd{Thực hiện được các phép tính: cộng, trừ, nhân, chia (chia hết) trong tập hợp các số nguyên. Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng, quy tắc dấu ngoặc trong tập hợp các số nguyên trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).}
+\kinang{k6-b15:2}
+
+\mannho{Tìm hai số hạng nên nhóm}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(11, 60)
+%@ b = ngaunhien(2, 9)
+Tính nhanh ${{a}}+{{b}}+(-{{a}})$. Nên nhóm hai số hạng nào?
+\choice{\True ${{a}}$ và $-{{a}}$}{${{a}}$ và ${{b}}$ \sai{Hai số này không đối nhau.}}{${{b}}$ và $-{{a}}$ \sai{Hai số này không đối nhau.}}
+\loigiai{${{a}}+(-{{a}})=0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(11, 49)
+%@ b = ngaunhien(51, 89)
+%@ c = ngaunhien(1, 9)
+Nối các số hạng có tổng bằng $0$.
+\pair{${{a}}$}{$-{{a}}$}
+\pair{$-{{b}}$}{${{b}}$}
+\pair{$-{{c}}$}{${{c}}$}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ c = ngaunhien(1, 9)
+%@ k = ngaunhien(2, 6)
+%@ b = ngaunhien(11, 40)
+Để tính nhanh ${{10*k+c}}+(-{{b}})+(-{{c}})$, nhóm ${{10*k+c}}$ với \dien{$-{{c}}$}
+\thenhieu{$-{{b}}$}
+\loigiai{${{10*k+c}}+(-{{c}})={{10*k}}$ là số tròn chục.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ c = ngaunhien(1, 9)
+%@ k = ngaunhien(1, 5)
+%@ b = ngaunhien(61, 89)
+Hai số nào có tổng là số tròn chục?
+\choice{\True $-{{10*k+c}}$ và $-{{10-c}}$}{$-{{10*k+c}}$ và $-{{11-c}}$ \sai{Tổng này có chữ số tận cùng là $1$.}}
+\loigiai{${{10*k+c}}+{{10-c}}={{10*k+10}}$ nên tổng là $-{{10*k+10}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+Xếp mỗi cặp số vào đúng nhóm.
+\nhom{Tổng bằng $0$}{${{a}}$ và $-{{a}}$}{$-{{b}}$ và ${{b}}$}
+\nhom{Tổng khác $0$}{$-{{a}}$ và $-{{a}}$ \sai{Hai số này cùng dấu.}}{${{a}}$ và $-{{b}}$ \sai{Hai số này không đối nhau.}}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(11, 40)
+%@ b = ngaunhien(2, 9)
+$-{{a}}+{{b}}+{{a}}=(-{{a}}\,+$ \dien{${{a}}$} $)\,+$ \dien{${{b}}$}
+\thenhieu{$-{{b}}$}
+\loigiai{Đổi chỗ để hai số đối nhau đứng cạnh nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(11, 60)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(12, 30)
+%@ dieukien: a != c
+Trong tổng ${{a}}+(-{{c}})+{{b}}+(-{{a}})$, số nào là số đối của ${{a}}$?
+\shortans{{{-a}}}
+\saithuong{{{-c}}}{Hai số đối nhau chỉ khác dấu.}
+\loigiai{Số đối của ${{a}}$ là $-{{a}}$.}
+\end{exfb}
+
+\mannho{Nhóm hai số đối nhau}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(11, 90)
+%@ b = ngaunhien(2, 20)
+Tính nhanh ${{a}}+{{b}}-{{a}}$.
+\shortans{{{b}}}
+\saithuong{{{2*a+b}}}{${{a}}-{{a}}=0$.}
+\loigiai{$({{a}}-{{a}})+{{b}}={{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(11, 90)
+%@ b = ngaunhien(2, 20)
+Tính nhanh $-{{a}}-{{b}}+{{a}}$.
+\shortans{{{-b}}}
+\saithuong{{{b}}}{Giữ nguyên dấu $-$ của ${{b}}$.}
+\loigiai{$(-{{a}}+{{a}})-{{b}}=-{{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(21, 90)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(10, 19)
+${{a}}-{{c}}-{{a}}+{{b}}=$ \dien{$-{{c-b}}$}
+\thenhieu{${{c-b}}$}{$-{{c+b}}$}
+\loigiai{$({{a}}-{{a}})-{{c}}+{{b}}=-{{c-b}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ c = ngaunhien(1, 9)
+%@ k = ngaunhien(2, 6)
+%@ b = ngaunhien(1, 9)
+Tính nhanh ${{10*k+c}}+{{b}}-{{c}}$.
+\shortans{{{10*k+b}}}
+\saithuong{{{10*k+2*c+b}}}{Nhóm ${{10*k+c}}-{{c}}$.}
+\loigiai{$({{10*k+c}}-{{c}})+{{b}}={{10*k}}+{{b}}={{10*k+b}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{1}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+Xếp các bước tính nhanh ${{a}}+{{b}}-{{a}}$.
+\buoc{$({{a}}-{{a}})+{{b}}$}
+\buoc{$0+{{b}}$}
+\buoc{${{b}}$}
+\loigiai{Đổi chỗ, nhóm hai số đối nhau rồi tính.}
+\end{exsx}
+
+\begin{exfb}
+\muc{1}
+%@ c = ngaunhien(1, 9)
+%@ k = ngaunhien(1, 4)
+%@ m = ngaunhien(5, 7)
+Tính nhanh $-{{10*k+c}}+{{10*m}}-{{10-c}}$.
+\shortans{{{10*m-10*k-10}}}
+\saithuong{{{10*m-10*k+10}}}{${{10*k+c}}$ và ${{10-c}}$ đều mang dấu $-$.}
+\loigiai{$-({{10*k+c}}+{{10-c}})+{{10*m}}=-{{10*k+10}}+{{10*m}}={{10*m-10*k-10}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+Tính nhanh $-{{a}}+{{b}}+{{a}}$. Chạm vào dòng sai.
+\dong{$-{{a}}$ và ${{a}}$ là hai số đối nhau}
+\dong{$-{{a}}+{{a}}=0$}
+\dongsai{Kết quả là $-{{b}}$}{${{b}}$ mang dấu $+$.}
+\loigiai{$0+{{b}}={{b}}$.}
+\end{exloi}
+
+\mannho{Bỏ ngoặc để tính nhanh}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(21, 90)
+%@ b = ngaunhien(2, 20)
+Tính nhanh $({{a}}+{{b}})-{{a}}$.
+\shortans{{{b}}}
+\saithuong{{{2*a+b}}}{Số hạng ${{a}}$ cuối cùng mang dấu $-$.}
+\loigiai{${{a}}+{{b}}-{{a}}={{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(21, 90)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(10, 19)
+Tính nhanh $({{a}}+{{b}})-({{a}}+{{c}})$.
+\shortans{{{b-c}}}
+\saithuong{{{b+c}}}{Phải đổi dấu cả số hạng ${{c}}$.}
+\saithuong{{{c-b}}}{Xem lại dấu của kết quả.}
+\loigiai{${{a}}+{{b}}-{{a}}-{{c}}={{b}}-{{c}}={{b-c}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(21, 90)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(10, 19)
+$({{a}}-{{b}})-({{a}}-{{c}})=-{{b}}$ \dien{$+\,{{c}}$}
+\thenhieu{$-\,{{c}}$}{$+\,{{a}}$}
+\loigiai{${{a}}-{{b}}-{{a}}+{{c}}=-{{b}}+{{c}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+Tính $({{a}}+{{b}})-({{a}}-{{b}})$. Chạm vào dòng sai.
+\dongsai{Bỏ dấu ngoặc được ${{a}}+{{b}}-{{a}}-{{b}}$}{Phải đổi $-{{b}}$ thành $+{{b}}$.}
+\dong{${{a}}-{{a}}=0$}
+\dong{${{b}}+{{b}}={{2*b}}$}
+\loigiai{${{a}}+{{b}}-{{a}}+{{b}}={{2*b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(21, 60)
+%@ c = ngaunhien(1, 9)
+%@ k = ngaunhien(1, 4)
+Tính nhanh ${{10*k+c}}-({{a}}+{{c}})+{{a}}$.
+\shortans{{{10*k}}}
+\saithuong{{{10*k+2*c}}}{Phải đổi dấu cả số hạng ${{c}}$.}
+\loigiai{$({{10*k+c}}-{{c}})+(-{{a}}+{{a}})={{10*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+Rút gọn $x-(x-{{b}})$.
+\choice{\True ${{b}}$}{$-{{b}}$ \sai{Phải đổi $-{{b}}$ thành $+{{b}}$.}}{$2x-{{b}}$ \sai{Phải đổi dấu số hạng $x$ trong ngoặc.}}
+\loigiai{$x-x+{{b}}={{b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+Tính nhanh $-({{a}}-{{b}})+({{a}}+1)$.
+\shortans{{{b+1}}}
+\saithuong{{{1-b}}}{Phải đổi $-{{b}}$ thành $+{{b}}$.}
+\loigiai{$-{{a}}+{{b}}+{{a}}+1={{b}}+1={{b+1}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{ex}
+\muc{1}
+\kn{k6-b15:1}
+%@ a = ngaunhien(10, 30)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Bỏ dấu ngoặc trong ${{a}}-(-{{b}}+{{c}})$.
+\choice{\True ${{a}}+{{b}}-{{c}}$}{${{a}}-{{b}}+{{c}}$ \sai{Trước ngoặc là dấu $-$ nên phải đổi dấu.}}{${{a}}+{{b}}+{{c}}$ \sai{Phải đổi dấu cả số hạng ${{c}}$.}}
+\loigiai{Đổi dấu cả hai số hạng trong ngoặc.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b15:2}
+%@ a = ngaunhien(101, 199)
+%@ b = ngaunhien(2, 20)
+Tính nhanh $-{{a}}+{{b}}+{{a}}$.
+\shortans{{{b}}}
+\saithuong{{{-b}}}{${{b}}$ mang dấu $+$.}
+\loigiai{$(-{{a}}+{{a}})+{{b}}={{b}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b15:1}
+%@ b = ngaunhien(2, 9)
+$-(x+{{b}})=-x$ \dien{$-\,{{b}}$}
+\thenhieu{$+\,{{b}}$}
+\loigiai{Đổi dấu mọi số hạng trong ngoặc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b15:2}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Tính nhanh $({{a}}-{{b}})-({{a}}+{{c}})$.
+\shortans{{{-b-c}}}
+\saithuong{{{c-b}}}{Phải đổi dấu cả số hạng ${{c}}$.}
+\loigiai{${{a}}-{{b}}-{{a}}-{{c}}=-{{b+c}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k6-b15:1}
+%@ a = ngaunhien(21, 60)
+%@ b = ngaunhien(2, 9)
+Nối mỗi biểu thức với giá trị.
+\pair{${{a}}-({{a}}-{{b}})$}{${{b}}$}
+\pair{${{a}}-({{a}}+{{b}})$}{$-{{b}}$}
+\pair{$-{{a}}+({{a}}+0)$}{$0$}
+\loigiai{Bỏ dấu ngoặc rồi nhóm hai số đối nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b15:2}
+%@ a = ngaunhien(12, 40)
+%@ b = ngaunhien(2, 9)
+Quỹ lớp có ${{a}}$ nghìn đồng, thu thêm ${{b}}$ nghìn đồng rồi chi ${{a}}$ nghìn đồng. Quỹ còn bao nhiêu nghìn đồng?
+\shortans{{{b}}}
+\saithuong{{{2*a+b}}}{Chi thì phải trừ.}
+\loigiai{${{a}}+{{b}}-{{a}}={{b}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b15:1}
+%@ b = ngaunhien(2, 9)
+%@ c = ngaunhien(10, 20)
+Tìm $x$ biết $x-({{c}}-{{b}})={{b}}$.
+\shortans{{{c}}}
+\saithuong{{{c-2*b}}}{Thử lại, giá trị này không thỏa mãn.}
+\loigiai{$x={{b}}+({{c}}-{{b}})={{c}}$.}
+\end{exfb}
+
+\end{tram}

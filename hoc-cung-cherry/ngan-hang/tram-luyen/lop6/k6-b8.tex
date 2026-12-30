@@ -1,0 +1,647 @@
+% =====================================================================
+% Toán 6 · Chương II. Tính chia hết trong tập hợp các số tự nhiên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b8 · phan: dai-so
+% =====================================================================
+\chude{Quan hệ chia hết và tính chất}
+
+\begin{tram}{Tìm ước và bội}
+\muctieu{Dùng đúng kí hiệu chia hết, liệt kê ước của một số, tìm bội nhỏ hơn một số cho trước.}
+\yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
+\kinang{k6-b8:1}
+
+\mannho{Chia hết hay không chia hết}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 8)
+%@ a = b*k
+Kéo kí hiệu đúng vào chỗ trống. ${{a}}$ \dien{$\vdots$} ${{b}}$
+\thenhieu{$\not\vdots$}
+\loigiai{${{a}}={{b}}\cdot {{k}}$ nên ${{a}}\,\vdots\,{{b}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 6)
+%@ r = ngaunhien(0, 2)
+%@ a = b*k + r
+${{a}}$ có chia hết cho ${{b}}$ không?
+\choice{\Neu{r == 0} Có \sai{Phép chia ${{a}}:{{b}}$ có dư.}}{\Neu{r != 0} Không \sai{Phép chia ${{a}}:{{b}}$ không có dư.}}
+\loigiai{${{a}}={{b}}\cdot {{k}}{{+r}}$, tức là ${{a}}$ chia ${{b}}$ dư ${{r}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(4, 9)
+%@ k = ngaunhien(3, 7)
+%@ r = ngaunhien(1, 3)
+%@ a = b*k + r
+Kéo kí hiệu đúng vào chỗ trống. ${{a}}$ \dien{$\not\vdots$} ${{b}}$
+\thenhieu{$\vdots$}
+\loigiai{${{a}}={{b}}\cdot {{k}}+{{r}}$, phép chia có dư nên ${{a}}\,\not\vdots\,{{b}}$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ b = ngaunhien(4, 7)
+%@ h = ngaunhien(2, 4)
+%@ k = ngaunhien(5, 8)
+%@ r = ngaunhien(1, 3)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho ${{b}}$}{${{b*h}}$}{${{b*k}}$}
+\nhom{Không chia hết cho ${{b}}$}{${{b*h+r}}$ \sai{Chia cho ${{b}}$ còn dư.}}{${{b*k+1}}$ \sai{Chia cho ${{b}}$ còn dư.}}
+\loigiai{${{b*h}}={{b}}\cdot {{h}}$ và ${{b*k}}={{b}}\cdot {{k}}$ chia hết cho ${{b}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ b = chon(6, 7, 8, 9)
+%@ k = ngaunhien(3, 7)
+%@ r = ngaunhien(1, 5)
+%@ s = ngaunhien(1, 5)
+%@ dieukien: r != s
+Số nào chia hết cho ${{b}}$?
+\choice{\True ${{b*k}}$}{${{b*k+r}}$ \sai{Chia cho ${{b}}$ dư ${{r}}$.}}{${{b*(k+1)+s}}$ \sai{Chia cho ${{b}}$ dư ${{s}}$.}}
+\loigiai{${{b*k}}={{b}}\cdot {{k}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(3, 8)
+%@ k = ngaunhien(4, 9)
+Chạm vào dòng sai.
+\dong{${{b*k}}={{b}}\cdot {{k}}$}
+\dong{${{b*k}}\,\vdots\,{{b}}$}
+\dongsai{${{b*k+1}}\,\vdots\,{{b}}$}{${{b*k+1}}$ chia ${{b}}$ dư $1$.}
+\loigiai{${{b*k+1}}={{b}}\cdot {{k}}+1$ nên không chia hết cho ${{b}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(4, 9)
+%@ dieukien: b != k
+Biết ${{b*k}}\,\vdots\,{{b}}$. Điền số vào ô $?$ trong ${{b*k}}={{b}}\cdot ?$
+\shortans{{{k}}}
+\saithuong{{{b*k-b}}}{Hãy làm phép chia, không làm phép trừ.}
+\loigiai{${{b*k}}:{{b}}={{k}}$.}
+\end{exfb}
+
+\mannho{Ước và bội}
+
+\begin{ex}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(2, 8)
+%@ dieukien: b != k
+%@ a = b*k
+Biết ${{a}}\,\vdots\,{{b}}$. Chọn câu đúng.
+\choice{\True ${{b}}$ là ước của ${{a}}$}{${{b}}$ là bội của ${{a}}$ \sai{Số chia là ước, số bị chia là bội.}}
+\loigiai{${{a}}\,\vdots\,{{b}}$ nên ${{b}}$ là ước của ${{a}}$, còn ${{a}}$ là bội của ${{b}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ b = ngaunhien(3, 9)
+%@ k = ngaunhien(3, 8)
+%@ a = b*k
+${{a}}\,\vdots\,{{b}}$ nên ${{a}}$ là \dien{bội} của ${{b}}$, còn ${{b}}$ là \dien{ước} của ${{a}}$.
+\thenhieu{số dư}
+\loigiai{Số bị chia là bội, số chia là ước.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = chon(12, 18, 24, 30)
+%@ b = chon(5, 7, 11)
+Nối mỗi cụm từ với một số phù hợp.
+\pair{Một ước của ${{a}}$}{$6$}
+\pair{Một bội của ${{a}}$}{${{2*a}}$}
+\pair{Một ước của ${{5*b}}$}{${{b}}$}
+\loigiai{${{a}}\,\vdots\,6$; ${{2*a}}\,\vdots\,{{a}}$; ${{5*b}}\,\vdots\,{{b}}$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = chon(12, 20, 28, 44, 52)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Ước của ${{a}}$}{$4$}{$2$}{${{a/4}}$}
+\nhom{Bội của ${{a}}$}{${{2*a}}$}{${{3*a}}$}
+\loigiai{Ước của ${{a}}$ thì ${{a}}$ chia hết cho nó. Bội của ${{a}}$ thì nó chia hết cho ${{a}}$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(16, 21, 25, 27, 35)
+%@ b = chon(3, 4, 5, 6, 7, 8, 9)
+%@ r = a - b*tron(a/b - 0.4999, 0)
+${{b}}$ có là ước của ${{a}}$ không?
+\choice{\Neu{r == 0} Có \sai{${{a}}$ không chia hết cho ${{b}}$.}}{\Neu{r != 0} Không \sai{${{a}}$ chia hết cho ${{b}}$.}}
+\loigiai{${{a}}$ chia ${{b}}$ dư ${{r}}$. Chỉ khi dư $0$ thì ${{b}}$ là ước của ${{a}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ b = ngaunhien(4, 9)
+%@ k = ngaunhien(2, 5)
+Chạm vào dòng sai.
+\dong{${{b*k}}$ là bội của ${{b}}$}
+\dongsai{${{b*k}}$ là ước của ${{b}}$}{${{b*k}}$ lớn hơn ${{b}}$ nên ${{b}}\,\not\vdots\,{{b*k}}$.}
+\dong{${{b}}$ là ước của ${{b*k}}$}
+\loigiai{${{b*k}}\,\vdots\,{{b}}$ nên ${{b*k}}$ là bội, ${{b}}$ là ước.}
+\end{exloi}
+
+\begin{exld}
+\muc{1}
+Với số tự nhiên $a$ lớn hơn $1$ bất kì, xếp mỗi câu vào đúng nhóm.
+\luon{$1$ là ước của $a$}
+\luon{$a$ là bội của $a$}
+\cokhi{$2$ là ước của $a$ \sai{Đúng với $a=4$, sai với $a=5$.}}
+\khong{$0$ là ước của $a$ \sai{Không chia được cho $0$.}}
+\loigiai{Số $1$ là ước của mọi số tự nhiên; số $0$ không là ước của số nào.}
+\end{exld}
+
+\mannho{Tìm các ước}
+
+\begin{exfbs}
+\muc{2}
+%@ p = chon(3, 5, 7)
+%@ q = chon(2, 11, 13)
+$\text{Ư}({{p*q}})$ gồm $1$, ${{min(p, q)}}$ và hai số nữa. Điền hai số đó từ bé đến lớn.
+\oso{Số bé}{{{max(p, q)}}}
+\oso{Số lớn}{{{p*q}}}
+\loigiai{${{p*q}}=1\cdot {{p*q}}={{min(p, q)}}\cdot {{max(p, q)}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 18, 20, 28)
+%@ k = chon(2, 1)
+Tìm ước lớn nhất của ${{a}}$ mà nhỏ hơn ${{a}}$.
+\shortans{{{a/2}}}
+\saithuong{{{a}}}{Đề hỏi ước nhỏ hơn ${{a}}$.}
+\saithuong{2}{Đây là ước nhỏ, chưa phải ước lớn nhất cần tìm.}
+\loigiai{${{a}}:2={{a/2}}$ nên ${{a/2}}$ là ước lớn nhất nhỏ hơn ${{a}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = chon(10, 14, 15, 21)
+%@ p = chon(4, 8)
+%@ q = min((a%5)*50 + 5, (a%7)*50 + 7)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Thuộc $\text{Ư}({{a}})$}{$1$}{${{q}}$}{${{a}}$}
+\nhom{Không thuộc $\text{Ư}({{a}})$}{$0$ \sai{Không có phép chia cho $0$.}}{${{p}}$ \sai{${{a}}$ không chia hết cho ${{p}}$.}}{${{2*a}}$ \sai{Đây là bội của ${{a}}$.}}
+\loigiai{Lần lượt chia ${{a}}$ cho từng số, phép chia hết thì số đó là ước.}
+\end{expl}
+
+\begin{exdien}
+\muc{2}
+%@ n = chon(6, 8, 10, 14)
+Điền ước còn thiếu. $\text{Ư}({{n}})$ gồm $1$, $2$, \dien{${{n/2}}$} và ${{n}}$.
+\thenhieu{${{n-1}}$}{$0$}
+\loigiai{${{n}}=2\cdot {{n/2}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(5, 7, 11, 13, 17)
+%@ m = chon(1, 2)
+%@ a = p^m
+%@ dieukien: a < 50
+Số ${{a}}$ có bao nhiêu ước?
+\shortans{{{m+1}}}
+\saithuong{{{m}}}{Em nhớ đếm cả $1$ và ${{a}}$.}
+\loigiai{Liệt kê các ước của ${{a}}$ từ $1$ đến ${{a}}$ thì có ${{m+1}}$ số.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(12, 18)
+%@ s = chon(5, 8)
+Bạn Nam viết các ước của ${{a}}$. Chạm vào dòng sai.
+\dong{$1$ và ${{a}}$}
+\dong{$2$ và ${{a/2}}$}
+\dong{$3$ và ${{a/3}}$}
+\dongsai{${{s}}$}{${{a}}$ không chia hết cho ${{s}}$.}
+\loigiai{${{a}}\,\not\vdots\,{{s}}$ nên ${{s}}$ không là ước của ${{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 28, 32, 36, 44, 48)
+%@ u = 4
+Biết $4$ là ước của ${{a}}$ vì ${{a}}=4\cdot ?$ Điền thêm một ước nữa của ${{a}}$ vào ô $?$
+\shortans{{{a/4}}}
+\saithuong{{{a-4}}}{Hãy lấy ${{a}}$ chia cho $4$.}
+\loigiai{${{a}}:4={{a/4}}$ nên ${{a/4}}$ cũng là ước của ${{a}}$.}
+\end{exfb}
+
+\mannho{Tìm các bội}
+
+\begin{exfbs}
+\muc{2}
+%@ b = ngaunhien(4, 9)
+Các bội của ${{b}}$ bắt đầu là $0$, ${{b}}$, … Điền hai bội tiếp theo.
+\oso{Số thứ ba}{{{2*b}}}
+\oso{Số thứ tư}{{{3*b}}}
+\loigiai{Nhân ${{b}}$ với $2$ và với $3$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(6, 7, 8, 9)
+%@ k = ngaunhien(3, 6)
+%@ r = ngaunhien(2, 4)
+%@ m = b*k + r
+Tìm bội lớn nhất của ${{b}}$ mà nhỏ hơn ${{m}}$.
+\shortans{{{b*k}}}
+\saithuong{{{b*(k+1)}}}{Số này lớn hơn ${{m}}$.}
+\saithuong{{{m-1}}}{Số này không chia hết cho ${{b}}$.}
+\loigiai{${{b}}\cdot {{k}}={{b*k}}$ còn ${{b}}\cdot {{k+1}}={{b*(k+1)}}$, mà ${{b*(k+1)}}>{{m}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ b = ngaunhien(4, 9)
+Xếp các bội của ${{b}}$ từ bé đến lớn.
+\buoc{$0$}
+\buoc{${{b}}$}
+\buoc{${{4*b}}$}
+\loigiai{Số $0$ là bội của mọi số khác $0$.}
+\end{exsx}
+
+\begin{expl}
+\muc{2}
+%@ b = chon(6, 7, 8, 9)
+%@ k = ngaunhien(3, 6)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Thuộc $\text{B}({{b}})$}{$0$ \sai{$0$ chia hết cho ${{b}}$.}}{${{b}}$}{${{b*k}}$}
+\nhom{Không thuộc $\text{B}({{b}})$}{$1$ \sai{$1$ không chia hết cho ${{b}}$.}}{${{b*k-2}}$ \sai{Chia cho ${{b}}$ còn dư.}}
+\loigiai{Bội của ${{b}}$ là các số có dạng ${{b}}\cdot k$ với $k$ là số tự nhiên.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ b = ngaunhien(5, 9)
+%@ k = ngaunhien(2, 4)
+%@ r = ngaunhien(1, 3)
+%@ m = b*k + r
+Có bao nhiêu bội của ${{b}}$ nhỏ hơn ${{m}}$? Nhớ tính cả số $0$.
+\shortans{{{k+1}}}
+\saithuong{{{k}}}{Em quên đếm số $0$.}
+\loigiai{Bội lớn nhất nhỏ hơn ${{m}}$ là ${{b}}\cdot {{k}}$. Đếm từ ${{b}}\cdot 0$ đến ${{b}}\cdot {{k}}$ có ${{k+1}}$ số.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ b = chon(6, 7, 8, 9)
+%@ k = ngaunhien(2, 6)
+Tìm $x\in \text{B}({{b}})$ biết ${{b*k-3}}<x<{{b*k+4}}$.
+\choice{\True $x={{b*k}}$}{$x={{b*k+1}}$ \sai{Số này không chia hết cho ${{b}}$.}}{$x={{b*k-2}}$ \sai{Số này không chia hết cho ${{b}}$.}}
+\loigiai{Trong khoảng này chỉ có ${{b*k}}={{b}}\cdot {{k}}$ là bội của ${{b}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ b = chon(5, 6, 7, 8, 9)
+%@ k = ngaunhien(1, 5)
+%@ m = b*k
+Tìm bội nhỏ nhất của ${{b}}$ mà lớn hơn ${{m}}$.
+\shortans{{{m+b}}}
+\saithuong{{{m}}}{Đề cần số lớn hơn ${{m}}$.}
+\saithuong{{{m+1}}}{Số này không chia hết cho ${{b}}$.}
+\loigiai{${{m}}={{b}}\cdot {{k}}$ nên bội tiếp theo là ${{b}}\cdot {{k+1}}={{m+b}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Xét tổng có chia hết không}
+\muctieu{Không tính tổng, xét từng số hạng để biết tổng hoặc hiệu có chia hết cho một số không.}
+\yccd{Nhận biết được quan hệ chia hết, khái niệm ước và bội.}
+\kinang{k6-b8:2}
+
+\mannho{Các số hạng đều chia hết}
+
+\begin{exdien}
+\muc{1}
+%@ m = ngaunhien(4, 9)
+%@ h = ngaunhien(2, 5)
+%@ k = ngaunhien(6, 9)
+${{m*h}}\,\vdots\,{{m}}$ và ${{m*k}}\,\vdots\,{{m}}$ nên tổng ${{m*h}}+{{m*k}}$ \dien{chia hết} cho ${{m}}$.
+\thenhieu{không chia hết}
+\loigiai{Các số hạng đều chia hết cho ${{m}}$ thì tổng chia hết cho ${{m}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ m = ngaunhien(5, 9)
+%@ h = ngaunhien(2, 5)
+%@ k = ngaunhien(6, 9)
+%@ r = ngaunhien(1, 3)
+Tổng nào chia hết cho ${{m}}$?
+\choice{\True ${{m*h}}+{{m*k}}$}{${{m*h}}+{{m*k+r}}$ \sai{${{m*k+r}}$ không chia hết cho ${{m}}$.}}
+\loigiai{${{m*h}}$ và ${{m*k}}$ đều chia hết cho ${{m}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ h = ngaunhien(2, 6)
+%@ k = ngaunhien(1, 4)
+Nối mỗi tổng với số mà tổng đó chia hết. Mỗi số dùng một lần.
+\pair{$70+{{14*h}}$}{$7$}
+\pair{$110+{{22*h}}$}{$11$}
+\pair{$130+{{13*k}}$}{$13$}
+\loigiai{$70$ và ${{14*h}}$ chia hết cho $7$; $110$ và ${{22*h}}$ chia hết cho $11$; $130$ và ${{13*k}}$ chia hết cho $13$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ m = ngaunhien(4, 9)
+%@ h = ngaunhien(6, 9)
+%@ k = ngaunhien(2, 5)
+%@ r = ngaunhien(0, 1)
+Hiệu ${{m*h}}-{{m*k+r}}$ có chia hết cho ${{m}}$ không?
+\choice{\Neu{r == 0} Có \sai{${{m*k+r}}$ không chia hết cho ${{m}}$.}}{\Neu{r == 1} Không \sai{Cả hai số đều chia hết cho ${{m}}$.}}
+\loigiai{${{m*h}}\,\vdots\,{{m}}$, còn ${{m*k+r}}$ chia ${{m}}$ dư ${{r}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ m = chon(6, 7, 8, 9)
+%@ h = ngaunhien(2, 5)
+Xếp mỗi tổng vào đúng nhóm.
+\nhom{Chia hết cho ${{m}}$}{${{m*h}}+{{10*m}}$}{${{m}}+{{m*(h+1)}}$}
+\nhom{Không chia hết cho ${{m}}$}{${{m*h}}+1$ \sai{$1$ không chia hết cho ${{m}}$.}}{${{10*m}}+4$ \sai{$4$ không chia hết cho ${{m}}$.}}
+\loigiai{Tổng chia hết cho ${{m}}$ khi từng số hạng ở nhóm đầu đều chia hết cho ${{m}}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{1}
+%@ m = chon(6, 7, 8, 9)
+%@ h = ngaunhien(2, 5)
+%@ r = ngaunhien(1, 4)
+Bạn Lan xét tổng ${{m*h}}+{{10*m+r}}$. Chạm vào dòng sai.
+\dong{${{m*h}}\,\vdots\,{{m}}$}
+\dongsai{${{10*m+r}}\,\vdots\,{{m}}$}{${{10*m+r}}={{10*m}}+{{r}}$, còn dư ${{r}}$.}
+\loigiai{${{10*m+r}}\,\not\vdots\,{{m}}$ nên tổng không chia hết cho ${{m}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ m = ngaunhien(4, 9)
+%@ h = ngaunhien(2, 5)
+%@ k = ngaunhien(2, 5)
+%@ dieukien: h != k
+Điền số vào ô $?$ biết ${{m*h}}+{{m*k}}={{m}}\cdot ?$
+\shortans{{{h+k}}}
+\saithuong{{{h*k}}}{Hãy cộng hai thừa số ${{h}}$ và ${{k}}$.}
+\loigiai{${{m*h}}+{{m*k}}={{m}}\cdot ({{h}}+{{k}})={{m}}\cdot {{h+k}}$.}
+\end{exfb}
+
+\mannho{Chỉ một số hạng không chia hết}
+
+\begin{exdien}
+\muc{1}
+%@ m = ngaunhien(5, 9)
+%@ h = ngaunhien(2, 8)
+%@ r = ngaunhien(1, 4)
+${{m*h}}\,\vdots\,{{m}}$ và ${{r}}\,\not\vdots\,{{m}}$ nên tổng ${{m*h}}+{{r}}$ \dien{không chia hết} cho ${{m}}$.
+\thenhieu{chia hết}
+\loigiai{Chỉ một số hạng không chia hết cho ${{m}}$ thì tổng không chia hết cho ${{m}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ m = chon(5, 6, 7, 9)
+%@ h = ngaunhien(2, 6)
+%@ k = ngaunhien(2, 6)
+%@ r = ngaunhien(1, 4)
+%@ dieukien: h != k
+Số hạng nào làm cho tổng ${{m*h}}+{{m*k}}+{{r}}$ không chia hết cho ${{m}}$?
+\choice{\True ${{r}}$}{${{m*h}}$ \sai{${{m*h}}\,\vdots\,{{m}}$.}}{${{m*k}}$ \sai{${{m*k}}\,\vdots\,{{m}}$.}}
+\loigiai{${{r}}\,\not\vdots\,{{m}}$, hai số hạng còn lại chia hết cho ${{m}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ h = ngaunhien(3, 9)
+Không tính tổng, xếp mỗi tổng vào đúng nhóm.
+\nhom{Chia hết cho $5$}{${{5*h}}+20$}{$100+{{5*h}}$}
+\nhom{Không chia hết cho $5$}{${{5*h}}+7$ \sai{$7$ không chia hết cho $5$.}}{$50+{{h}}{{2}}$ \sai{Số hạng sau không chia hết cho $5$.}}
+\loigiai{Mỗi tổng ở nhóm sau có đúng một số hạng không chia hết cho $5$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ m = ngaunhien(5, 9)
+%@ h = ngaunhien(3, 9)
+%@ r = ngaunhien(1, 4)
+Không tính tổng, tìm số dư khi chia ${{m*h}}+{{r}}$ cho ${{m}}$.
+\shortans{{{r}}}
+\saithuong{0}{${{r}}$ không chia hết cho ${{m}}$ nên tổng chia cho ${{m}}$ có dư.}
+\loigiai{${{m*h}}\,\vdots\,{{m}}$ nên số dư là ${{r}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ m = chon(6, 7, 8, 9)
+%@ h = ngaunhien(6, 9)
+%@ k = ngaunhien(2, 5)
+%@ r = ngaunhien(1, 5)
+Hiệu ${{m*h}}-{{r}}$ có chia hết cho ${{m}}$ không?
+\choice{\True Không}{Có \sai{${{r}}$ không chia hết cho ${{m}}$.}}
+\loigiai{${{m*h}}\,\vdots\,{{m}}$ nhưng ${{r}}\,\not\vdots\,{{m}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ m = chon(6, 7, 8, 9)
+%@ h = ngaunhien(2, 5)
+Bạn Minh xét tổng ${{m*h}}+{{10*m}}+3$. Chạm vào dòng sai.
+\dong{${{m*h}}\,\vdots\,{{m}}$}
+\dong{${{10*m}}\,\vdots\,{{m}}$}
+\dongsai{Tổng chia hết cho ${{m}}$}{Còn số hạng $3$ không chia hết cho ${{m}}$.}
+\loigiai{$3\,\not\vdots\,{{m}}$ nên tổng không chia hết cho ${{m}}$.}
+\end{exloi}
+
+\begin{exld}
+\muc{1}
+Biết $a\,\not\vdots\,5$. Xếp mỗi câu vào đúng nhóm.
+\luon{$a+10$ không chia hết cho $5$}
+\cokhi{$a+3$ chia hết cho $5$ \sai{Đúng với $a=2$, sai với $a=1$.}}
+\khong{$a+20$ chia hết cho $5$ \sai{$20\,\vdots\,5$ nhưng $a\,\not\vdots\,5$.}}
+\loigiai{Khi hai số hạng đều không chia hết cho $5$, phải tính tổng mới biết.}
+\end{exld}
+
+\mannho{Tìm số hạng còn thiếu}
+
+\begin{exfb}
+\muc{2}
+%@ m = ngaunhien(5, 9)
+%@ h = ngaunhien(2, 6)
+%@ r = ngaunhien(1, 4)
+%@ dieukien: m != 2*r
+Tìm số tự nhiên nhỏ nhất $x$ để ${{m*h+r}}+x$ chia hết cho ${{m}}$.
+\shortans{{{m-r}}}
+\saithuong{{{r}}}{${{r}}$ là số dư, chưa phải số cần thêm.}
+\saithuong{{{m}}}{Thêm ${{m}}$ thì số dư không đổi.}
+\loigiai{${{m*h+r}}$ chia ${{m}}$ dư ${{r}}$, cần thêm ${{m}}-{{r}}={{m-r}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ m = ngaunhien(4, 9)
+%@ h = ngaunhien(2, 6)
+%@ k = ngaunhien(7, 9)
+%@ r = ngaunhien(1, 3)
+Chọn $x$ để ${{m*h}}+x$ chia hết cho ${{m}}$.
+\choice{\True $x={{m*k}}$}{$x={{m*k+r}}$ \sai{Số này chia ${{m}}$ dư ${{r}}$.}}{$x={{m*k-1}}$ \sai{Số này không chia hết cho ${{m}}$.}}
+\loigiai{${{m*h}}\,\vdots\,{{m}}$ nên $x$ phải chia hết cho ${{m}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ m = ngaunhien(5, 9)
+%@ h = ngaunhien(2, 6)
+%@ r = ngaunhien(1, 4)
+%@ dieukien: m != 2*r
+Bớt ít nhất bao nhiêu đơn vị ở ${{m*h+r}}$ để được số chia hết cho ${{m}}$?
+\shortans{{{r}}}
+\saithuong{{{m-r}}}{Đây là số cần thêm, đề hỏi số cần bớt.}
+\loigiai{${{m*h+r}}={{m}}\cdot {{h}}+{{r}}$ nên bớt ${{r}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ m = chon(7, 8, 9)
+%@ h = ngaunhien(3, 6)
+%@ k = ngaunhien(2, 5)
+Chọn $x$ để ${{m*h}}+{{m*k}}+x$ chia hết cho ${{m}}$. Vậy $x=$ \dien{${{10*m}}$}
+\thenhieu{${{10*m+2}}$}{${{10*m-1}}$}
+\loigiai{Hai số hạng đầu chia hết cho ${{m}}$ nên $x\,\vdots\,{{m}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ m = ngaunhien(4, 9)
+%@ h = ngaunhien(2, 6)
+Tìm số tự nhiên $x$ nhỏ nhất khác $0$ để ${{m*h}}+x$ chia hết cho ${{m}}$.
+\shortans{{{m}}}
+\saithuong{1}{$1$ không chia hết cho ${{m}}$.}
+\saithuong{0}{Đề cần $x$ khác $0$.}
+\loigiai{$x\,\vdots\,{{m}}$ và $x$ nhỏ nhất khác $0$ nên $x={{m}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ m = chon(6, 8, 9)
+%@ h = ngaunhien(2, 5)
+Xét tổng ${{10*m}}+x$. Xếp mỗi giá trị của $x$ vào đúng nhóm.
+\nhom{Tổng chia hết cho ${{m}}$}{$x=0$}{$x={{m*h}}$}
+\nhom{Tổng không chia hết cho ${{m}}$}{$x={{m-1}}$ \sai{${{m-1}}$ không chia hết cho ${{m}}$.}}{$x={{m*h+4}}$ \sai{Chia cho ${{m}}$ dư $4$.}}
+\loigiai{${{10*m}}\,\vdots\,{{m}}$ nên tổng chia hết cho ${{m}}$ khi $x\,\vdots\,{{m}}$.}
+\end{expl}
+
+\begin{exloi}
+\muc{2}
+%@ m = ngaunhien(5, 9)
+%@ r = ngaunhien(1, 3)
+Tìm $x$ nhỏ nhất để ${{2*m+r}}+x$ chia hết cho ${{m}}$. Chạm vào dòng sai.
+\dong{${{2*m+r}}$ chia ${{m}}$ dư ${{r}}$}
+\dongsai{Cần thêm $x={{m+r}}$}{Phải lấy ${{m}}$ trừ đi số dư ${{r}}$.}
+\loigiai{$x={{m}}-{{r}}={{m-r}}$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b8:1}
+%@ b = chon(6, 7, 8)
+%@ k = ngaunhien(4, 7)
+%@ r = ngaunhien(1, 4)
+%@ m = b*k + r
+Mỗi hộp có ${{b}}$ bút. Lan có thể mua nhiều nhất bao nhiêu bút nếu mua nguyên hộp và ít hơn ${{m}}$ bút?
+\shortans{{{b*k}}}
+\saithuong{{{b*(k+1)}}}{Số này nhiều hơn ${{m}}$.}
+\saithuong{{{k}}}{Đây là số hộp.}
+\loigiai{Bội lớn nhất của ${{b}}$ nhỏ hơn ${{m}}$ là ${{b*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b8:2}
+%@ m = chon(6, 7, 8, 9)
+%@ h = ngaunhien(2, 6)
+%@ k = ngaunhien(2, 6)
+%@ r = ngaunhien(0, 2)
+%@ dieukien: h != k
+Có ${{m*h}}$ kẹo dâu và ${{m*k+r}}$ kẹo cam. Chia đều từng loại cho ${{m}}$ bạn được không?
+\choice{\Neu{r == 0} Được \sai{Số kẹo cam chia cho ${{m}}$ còn dư.}}{\Neu{r != 0} Không được \sai{Cả hai loại đều chia hết cho ${{m}}$.}}
+\loigiai{${{m*h}}\,\vdots\,{{m}}$, còn ${{m*k+r}}$ chia ${{m}}$ dư ${{r}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b8:1}
+%@ n = chon(12, 18, 20, 28)
+%@ t = chon(2, 1)
+Xếp ${{n}}$ bạn thành các hàng bằng nhau, nhiều hơn một hàng. Mỗi hàng có nhiều nhất bao nhiêu bạn?
+\shortans{{{n/2}}}
+\saithuong{{{n}}}{Khi đó chỉ có một hàng.}
+\loigiai{Số bạn mỗi hàng là ước của ${{n}}$. Có ít nhất $2$ hàng nên mỗi hàng nhiều nhất ${{n}}:2={{n/2}}$ bạn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b8:2}
+%@ m = ngaunhien(4, 9)
+%@ k = ngaunhien(2, 8)
+Tích ${{m}}\cdot {{k}}+{{m}}$ \dien{chia hết} cho ${{m}}$, còn ${{m}}\cdot {{k}}+1$ \dien{không chia hết} cho ${{m}}$.
+\thenhieu{bằng nhau}
+\loigiai{${{m}}\cdot {{k}}\,\vdots\,{{m}}$. Số hạng ${{m}}$ chia hết cho ${{m}}$, số hạng $1$ thì không.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b8:2}
+%@ m = ngaunhien(5, 8)
+%@ h = ngaunhien(3, 7)
+%@ r = ngaunhien(1, 4)
+%@ dieukien: m != 2*r
+Có ${{m*h+r}}$ quyển vở. Cần thêm ít nhất bao nhiêu quyển để chia đều cho ${{m}}$ bạn?
+\shortans{{{m-r}}}
+\saithuong{{{r}}}{Đây là số vở còn dư.}
+\loigiai{${{m*h+r}}$ chia ${{m}}$ dư ${{r}}$ nên cần thêm ${{m}}-{{r}}={{m-r}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+\kn{k6-b8:1}
+%@ a = chon(6, 8, 10, 14)
+Biết $x\,\vdots\,{{a}}$ và $0<x<{{2*a}}$. Tìm $x$.
+\choice{\True $x={{a}}$}{$x={{a/2}}$ \sai{Đây là ước của ${{a}}$, không là bội.}}{$x={{3*a/2}}$ \sai{Số này không chia hết cho ${{a}}$.}}
+\loigiai{Các bội của ${{a}}$ là $0$, ${{a}}$, ${{2*a}}$, … Chỉ có ${{a}}$ thỏa mãn.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b8:2}
+%@ p = chon(3, 5, 7, 11)
+%@ k = ngaunhien(2, 9)
+%@ dieukien: k != p
+Tìm số tự nhiên $n>1$ để ${{p}}\cdot {{k}}+{{p}}$ và ${{p}}$ cùng chia hết cho $n$.
+\shortans{{{p}}}
+\saithuong{1}{Đề cần $n>1$.}
+\saithuong{{{k}}}{${{p}}$ phải chia hết cho $n$.}
+\loigiai{${{p}}$ chỉ có hai ước là $1$ và ${{p}}$, nên $n={{p}}$.}
+\end{exfb}
+
+\end{tram}

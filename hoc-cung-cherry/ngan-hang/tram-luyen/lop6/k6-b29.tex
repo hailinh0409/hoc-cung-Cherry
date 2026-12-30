@@ -1,0 +1,879 @@
+% =====================================================================
+% Toán 6 · Chương VII. Số thập phân · Claude soạn 30/12/2026
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong6-7.md
+% Mã bài: k6-b29 · phan: dai-so
+% =====================================================================
+\chude{Tính toán với số thập phân}
+
+\begin{tram}{Cộng, trừ số thập phân}
+\muctieu{Cộng, trừ số thập phân dương và âm, đặt thẳng cột các chữ số cùng hàng.}
+\yccd{6.D2 · Thực hiện được phép cộng, phép trừ số thập phân.}
+\kinang{k6-b29:1}
+
+\mannho{Đặt thẳng dấu phẩy}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,4)
+Tính $1{,}{{a}}+0{,}5$.
+\shortans{{{1.5+a/10}}}
+\saithuong{{{1+a/10+0.05}}}{Hai chữ số cùng ở hàng phần mười.}
+\loigiai{Cộng hai chữ số hàng phần mười, ${{a}}+5={{a+5}}$, nên tổng là ${{1.5+a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4)
+Tính ${{a}}{,}3+0{,}04$.
+\choice{\True ${{a+0.34}}$}{${{a+0.7}}$ \sai{Chữ số $4$ ở hàng phần trăm.}}
+\loigiai{Viết ${{a}}{,}3$ thành ${{a}}{,}30$ rồi cộng.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,7,9)
+Tính $3{,}{{a}}-1{,}2$.
+\shortans{{{1.8+a/10}}}
+\saithuong{{{4.2+a/10}}}{Đây là phép trừ.}
+\loigiai{Ta có $3-1=2$, $0{,}{{a}}-0{,}2=0{,}{{a-2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(5,6)
+Chạm vào dòng sai.
+\dong{$1{,}{{a}}+2=3{,}{{a}}$}
+\dongsai{$0{,}{{a}}+0{,}{{a}}=0{,}{{2*a}}$}{Tổng ở hàng phần mười đủ mười thì nhớ sang hàng đơn vị.}
+\dong{$2{,}{{a}}-2=0{,}{{a}}$}
+\loigiai{Tính đúng là $0{,}{{a}}+0{,}{{a}}={{2*a/10}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a=chon(1,2)
+Nối mỗi phép tính với kết quả.
+\pair{$1{,}{{a}}+1$}{$2{,}{{a}}$}
+\pair{$1{,}{{a}}+0{,}1$}{$1{,}{{a+1}}$}
+\pair{$1{,}{{a}}-1$}{$0{,}{{a}}$}
+\loigiai{Cộng, trừ các chữ số cùng hàng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,6)
+Tính $1-0{,}{{a}}$.
+\shortans{{{1-a/10}}}
+\saithuong{{{1+a/10}}}{Đây là phép trừ.}
+\loigiai{Ta có $1{,}0-0{,}{{a}}={{1-a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(15,25)
+${{a/10}}+$ \dien{$0{,}5$} $={{a/10+0.5}}$
+\thenhieu{$5$}{$0{,}05$}
+\loigiai{Ta có ${{a/10+0.5}}-{{a/10}}=0{,}5$.}
+\end{exdien}
+
+\mannho{Cộng có số âm}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,4)
+Tính $(-1{,}{{a}})+(-1)$.
+\shortans{{{-2-a/10}}}
+\saithuong{{{2+a/10}}}{Tổng hai số âm là số âm.}
+\loigiai{Ta có $-(1{,}{{a}}+1)={{-2-a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,3)
+Tính $-0{,}{{a}}+0{,}{{a+4}}$.
+\choice{\True $0{,}4$}{$-0{,}4$ \sai{Số dương có phần số lớn hơn nên tổng là số dương.}}
+\loigiai{Ta có $0{,}{{a+4}}-0{,}{{a}}=0{,}4$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,7,8)
+Tính $0{,}2+(-0{,}{{a}})$.
+\shortans{{{0.2-a/10}}}
+\saithuong{{{0.2+a/10}}}{Hai số khác dấu thì lấy số lớn trừ số nhỏ.}
+\loigiai{Ta có $-(0{,}{{a}}-0{,}2)={{0.2-a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(12,34)
+${{-a/10}}+$ \dien{${{a/10}}$} $=0$
+\thenhieu{${{-a/10}}$}{$1$}
+\loigiai{Hai số đối nhau có tổng bằng $0$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,3)
+Chạm vào dòng sai.
+\dong{$-1{,}5+0{,}5=-1$}
+\dongsai{$-{{a}}{,}5+1={{-a-1.5}}$}{Hai số khác dấu, phải lấy số lớn trừ số nhỏ.}
+\dong{$-0{,}5+(-0{,}5)=-1$}
+\loigiai{Tính đúng là $-{{a}}{,}5+1={{-a+0.5}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tổng với kết quả.
+\pair{$-0{,}3+0{,}1$}{$-0{,}2$}
+\pair{$0{,}3+(-0{,}1)$}{$0{,}2$}
+\pair{$-0{,}3+(-0{,}1)$}{$-0{,}4$}
+\loigiai{Xác định dấu của tổng trước rồi mới tính.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5)
+Buổi sáng $-{{a}}{,}5\,^\circ$C, buổi trưa tăng $2\,^\circ$C. Buổi trưa bao nhiêu độ C?
+\shortans{{{-a+1.5}}}
+\saithuong{{{-a-2.5}}}{Nhiệt độ tăng thì phải cộng.}
+\loigiai{Ta có $-{{a}}{,}5+2={{-a+1.5}}$.}
+\end{exfb}
+
+\mannho{Trừ số thập phân}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,4)
+$1-(-0{,}{{a}})=1+$ \dien{$0{,}{{a}}$}
+\thenhieu{$(-0{,}{{a}})$}{$1$}
+\loigiai{Trừ một số là cộng với số đối của số đó.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,4,6)
+Tính $2-(-0{,}{{a}})$.
+\shortans{{{2+a/10}}}
+\saithuong{{{2-a/10}}}{Trừ một số âm là cộng với số đối của nó.}
+\loigiai{Ta có $2+0{,}{{a}}={{2+a/10}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,6,9)
+Tính $0{,}3-0{,}{{a}}$.
+\shortans{{{0.3-a/10}}}
+\saithuong{{{a/10-0.3}}}{Số bị trừ nhỏ hơn số trừ.}
+\loigiai{Ta có $0{,}3+(-0{,}{{a}})=-(0{,}{{a}}-0{,}3)={{0.3-a/10}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hiệu với kết quả.
+\pair{$1{,}5-2$}{$-0{,}5$}
+\pair{$1{,}5-(-2)$}{$3{,}5$}
+\pair{$-1{,}5-2$}{$-3{,}5$}
+\loigiai{Đổi phép trừ thành phép cộng với số đối.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4)
+Tính $-0{,}{{a}}-0{,}1$.
+\choice{\True $-0{,}{{a+1}}$}{$-0{,}{{a-1}}$ \sai{Đổi thành cộng với số đối thì được tổng hai số âm.}}
+\loigiai{Ta có $-0{,}{{a}}+(-0{,}1)=-0{,}{{a+1}}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,3)
+Chạm vào dòng sai.
+\dong{$0{,}{{a}}-0{,}5=-0{,}{{5-a}}$}
+\dongsai{$-0{,}{{a}}-(-0{,}{{a}})=-0{,}{{2*a}}$}{Trừ một số âm là cộng với số đối của nó.}
+\dong{$0{,}{{a}}-(-0{,}5)=0{,}{{a+5}}$}
+\loigiai{Tính đúng là $-0{,}{{a}}+0{,}{{a}}=0$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,8)
+Tìm $x$, biết $x+0{,}{{a}}=1$.
+\shortans{{{1-a/10}}}
+\saithuong{{{1+a/10}}}{Muốn tìm số hạng, lấy tổng trừ số hạng đã biết.}
+\loigiai{Ta có $x=1-0{,}{{a}}={{1-a/10}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhân, chia số thập phân}
+\muctieu{Nhân, chia số thập phân, đặt đúng dấu phẩy và xác định đúng dấu của kết quả.}
+\yccd{6.D2 · Thực hiện được phép nhân, phép chia số thập phân.}
+\kinang{k6-b29:2}
+
+\mannho{Đặt dấu phẩy ở tích}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,4)
+Tính $0{,}{{a}}\cdot 2$.
+\shortans{{{a/5}}}
+\saithuong{{{2*a}}}{Tích phải có một chữ số ở phần thập phân.}
+\loigiai{Ta có ${{a}}\cdot 2={{2*a}}$ nên $0{,}{{a}}\cdot 2={{a/5}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,3)
+Tính $0{,}3\cdot 0{,}{{a}}$.
+\choice{\True ${{3*a/100}}$}{${{3*a/10}}$ \sai{Hai thừa số có tất cả hai chữ số ở phần thập phân.}}
+\loigiai{Ta có $3\cdot {{a}}={{3*a}}$, tích có hai chữ số ở phần thập phân.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(15,27,34)
+Tính ${{a/10}}\cdot 10$.
+\shortans{{{a}}}
+\saithuong{{{a/100}}}{Nhân với $10$ thì dấu phẩy chuyển sang phải.}
+\loigiai{Chuyển dấu phẩy sang phải một hàng được ${{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(5,8)
+$0{,}{{a}}\cdot 0{,}1=$ \dien{$0{,}0{{a}}$}
+\thenhieu{$0{,}{{a}}$}{${{a}}$}
+\loigiai{Nhân với $0{,}1$ là chia cho $10$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Biết $12\cdot 3=36$. Nối mỗi tích với kết quả.
+\pair{$1{,}2\cdot 3$}{$3{,}6$}
+\pair{$1{,}2\cdot 0{,}3$}{$0{,}36$}
+\pair{$12\cdot 30$}{$360$}
+\loigiai{Đếm số chữ số ở phần thập phân của các thừa số.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,8,9)
+Tính ${{a}}\cdot 0{,}5$.
+\shortans{{{a/2}}}
+\saithuong{{{5*a}}}{Nhân với $0{,}5$ là lấy một nửa.}
+\loigiai{Ta có $0{,}5=\dfrac{1}{2}$ nên tích là ${{a/2}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(3,4)
+Chạm vào dòng sai.
+\dong{$0{,}{{a}}\cdot 100={{10*a}}$}
+\dongsai{$0{,}{{a}}\cdot 0{,}{{a}}={{a*a/10}}$}{Tích phải có hai chữ số ở phần thập phân.}
+\dong{$0{,}2\cdot {{a}}={{a/5}}$}
+\loigiai{Tính đúng là $0{,}{{a}}\cdot 0{,}{{a}}={{a*a/100}}$.}
+\end{exloi}
+
+\mannho{Chia cho số thập phân}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,7)
+Tính ${{3*a/10}}:3$.
+\shortans{{{a/10}}}
+\saithuong{{{a}}}{Thương phải có một chữ số ở phần thập phân.}
+\loigiai{Ta có ${{3*a}}:3={{a}}$ nên thương là ${{a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,4)
+${{3*a/10}}:0{,}3=$ \dien{${{3*a}}:3$}
+\thenhieu{${{3*a}}:0{,}3$}{$3:{{3*a}}$}
+\loigiai{Nhân cả số bị chia và số chia với $10$ thì thương không đổi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,6,8)
+Tính ${{2*a/10}}:0{,}2$.
+\shortans{{{a}}}
+\saithuong{{{a/10}}}{Nhân cả số bị chia và số chia với $10$ trước.}
+\loigiai{Ta có ${{2*a/10}}:0{,}2={{2*a}}:2={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(25,43)
+Tính ${{a/10}}:10$.
+\choice{\True ${{a/100}}$}{${{a}}$ \sai{Chia cho $10$ thì dấu phẩy chuyển sang trái.}}
+\loigiai{Chuyển dấu phẩy sang trái một hàng.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phép chia với kết quả.
+\pair{$4:0{,}5$}{$8$}
+\pair{$4:0{,}1$}{$40$}
+\pair{$4:0{,}2$}{$20$}
+\loigiai{Nhân cả số bị chia và số chia với $10$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(12,15,23)
+Tính ${{a/10}}:0{,}1$.
+\shortans{{{a}}}
+\saithuong{{{a/100}}}{Chia cho $0{,}1$ là nhân với $10$.}
+\loigiai{Ta có ${{a/10}}:0{,}1={{a/10}}\cdot 10={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Tính $1{,}5:0{,}05$. Chạm vào dòng sai.
+\dong{Nhân cả số bị chia và số chia với $100$}
+\dongsai{$1{,}5:0{,}05=15:5$}{Phải nhân cả hai số với cùng một số.}
+\loigiai{Tính đúng là $1{,}5:0{,}05=150:5=30$.}
+\end{exloi}
+
+\mannho{Dấu của tích, thương}
+
+\begin{expl}
+\muc{2}
+%@ a=chon(2,4)
+Không cần tính, xếp mỗi phép tính vào đúng nhóm.
+\nhom{Kết quả dương}{$(-0{,}{{a}})\cdot(-5)$}{$(-1{,}{{a}}):(-2)$ \sai{Hai số cùng dấu.}}
+\nhom{Kết quả âm}{$(-0{,}{{a}})\cdot 5$}{$1{,}{{a}}:(-2)$ \sai{Hai số khác dấu.}}
+\loigiai{Hai số cùng dấu thì kết quả dương, khác dấu thì kết quả âm.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,6,8)
+Tính $(-0{,}5)\cdot(-{{a}})$.
+\shortans{{{a/2}}}
+\saithuong{{{-a/2}}}{Tích hai số âm là số dương.}
+\loigiai{Ta có $0{,}5\cdot {{a}}={{a/2}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3,4)
+Tính $(-0{,}{{a}})\cdot 3$.
+\shortans{{{-3*a/10}}}
+\saithuong{{{3*a/10}}}{Hai thừa số khác dấu thì tích là số âm.}
+\loigiai{Ta có $-(0{,}{{a}}\cdot 3)={{-3*a/10}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(2,3)
+Tính $(-{{a}}{,}{{a}}):{{a}}$.
+\choice{\True $-1{,}1$}{$1{,}1$ \sai{Hai số khác dấu thì thương là số âm.}}
+\loigiai{Ta có ${{a*1.1}}:{{a}}=1{,}1$ và thương là số âm.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(3,4)
+Chạm vào dòng sai.
+\dong{$(-{{a}})\cdot 0{,}1=-0{,}{{a}}$}
+\dongsai{$(-{{a}})\cdot(-0{,}1)=-0{,}{{a}}$}{Hai thừa số cùng dấu thì tích là số dương.}
+\dong{$(-{{a}}):(-0{,}1)={{10*a}}$}
+\loigiai{Tính đúng là $(-{{a}})\cdot(-0{,}1)=0{,}{{a}}$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi phép tính với kết quả.
+\pair{$(-0{,}6):2$}{$-0{,}3$}
+\pair{$(-0{,}6):(-0{,}2)$}{$3$}
+\pair{$0{,}6:(-0{,}2)$}{$-3$}
+\loigiai{Xác định dấu trước, sau đó chia hai số dương.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(5,7,9)
+Tìm $x$, biết $x:(-0{,}1)={{10*a}}$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Số bị chia bằng thương nhân với số chia, hãy chú ý dấu.}
+\loigiai{Ta có $x={{10*a}}\cdot(-0{,}1)={{-a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính hợp lí với số thập phân}
+\muctieu{Ghép các số có tổng hoặc tích là số tròn, đặt thừa số chung để tính nhanh.}
+\yccd{6.D2 · Vận dụng được các tính chất của phép tính với số thập phân trong tính toán.}
+\kinang{k6-b29:3}
+
+\mannho{Ghép tổng tròn}
+
+\begin{exmatch}
+\muc{1}
+%@ a=chon(2,3)
+Nối hai số có tổng bằng $10$.
+\pair{${{a}}{,}7$}{${{9-a}}{,}3$}
+\pair{$4{,}{{a}}$}{$5{,}{{10-a}}$}
+\pair{$8{,}5$}{$1{,}5$}
+\loigiai{Phần thập phân ghép đủ một đơn vị, phần nguyên có tổng bằng $9$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,6)
+Tính nhanh $0{,}4+{{a}}+0{,}6$.
+\shortans{{{a+1}}}
+\saithuong{{{a+10}}}{Tính tổng hai số thập phân trước.}
+\loigiai{Ta có $0{,}4+0{,}6=1$ và $1+{{a}}={{a+1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(14,29)
+$2{,}7+{{a/10}}+7{,}3={{a/10}}+$ \dien{$10$}
+\thenhieu{$9$}{$9{,}1$}
+\loigiai{Ta có $2{,}7+7{,}3=10$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(5,7)
+Tính nhanh $1{,}8+0{,}{{a}}+(-1{,}8)$. Nên cộng hai số nào trước?
+\choice{\True $1{,}8$ và $-1{,}8$}{$1{,}8$ và $0{,}{{a}}$ \sai{Hãy tìm hai số có tổng bằng $0$.}}
+\loigiai{Hai số đối nhau có tổng bằng $0$, kết quả là $0{,}{{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(7,8,9)
+Tính nhanh $-0{,}3+{{a}}+(-0{,}7)$.
+\shortans{{{a-1}}}
+\saithuong{{{a+1}}}{Hai số thập phân đều là số âm.}
+\loigiai{Ta có $-0{,}3+(-0{,}7)=-1$ và ${{a}}-1={{a-1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(36,47)
+${{a/10}}+9{,}9={{a/10}}+10-$ \dien{$0{,}1$}
+\thenhieu{$0{,}9$}{$1$}
+\loigiai{Ta có $9{,}9=10-0{,}1$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3)
+Tính nhanh $1{,}5+{{a}}{,}2+0{,}5+{{a}}{,}8$.
+\shortans{{{2*a+3}}}
+\saithuong{{{2*a+2}}}{Tính lại tổng các phần thập phân.}
+\loigiai{Ta có $1{,}5+0{,}5=2$, ${{a}}{,}2+{{a}}{,}8={{2*a+1}}$, tổng là ${{2*a+3}}$.}
+\end{exfb}
+
+\mannho{Ghép tích tròn}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,7,9)
+Tính nhanh $0{,}25\cdot{{a}}\cdot 4$.
+\shortans{{{a}}}
+\saithuong{{{10*a}}}{Tính tích của $0{,}25$ và $4$ trước.}
+\loigiai{Ta có $0{,}25\cdot 4=1$ và $1\cdot{{a}}={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối hai thừa số có tích bằng $1$.
+\pair{$0{,}5$}{$2$}
+\pair{$0{,}2$}{$5$}
+\pair{$0{,}125$}{$8$}
+\loigiai{Ta có $0{,}5\cdot 2=1$, $0{,}2\cdot 5=1$, $0{,}125\cdot 8=1$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(13,17)
+$2{,}5\cdot{{a/10}}\cdot 4={{a/10}}\cdot$ \dien{$10$}
+\thenhieu{$1$}{$100$}
+\loigiai{Ta có $2{,}5\cdot 4=10$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,6,8)
+Tính nhanh $(-0{,}5)\cdot{{a}}\cdot 2$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Tích có đúng một thừa số âm.}
+\loigiai{Ta có $(-0{,}5)\cdot 2=-1$ và $(-1)\cdot{{a}}={{-a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,7)
+Tính nhanh $1{,}25\cdot{{a}}\cdot 8$. Nên nhân hai thừa số nào trước?
+\choice{\True $1{,}25$ và $8$}{$1{,}25$ và ${{a}}$ \sai{Hãy chọn hai số có tích là số tròn chục.}}
+\loigiai{Vì $1{,}25\cdot 8=10$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(11,12,15)
+Tính nhanh $0{,}2\cdot{{a}}\cdot 50$.
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Tích của $0{,}2$ và $50$ khác $1$.}
+\loigiai{Ta có $0{,}2\cdot 50=10$ và $10\cdot{{a}}={{10*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(21,33,42)
+Tính nhanh $4\cdot{{a/10}}\cdot 2{,}5$.
+\shortans{{{a}}}
+\saithuong{{{a/10}}}{Tích hai thừa số ngoài cùng khác $1$.}
+\loigiai{Ta có $4\cdot 2{,}5=10$ và $10\cdot{{a/10}}={{a}}$.}
+\end{exfb}
+
+\mannho{Thừa số chung}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(36,48)
+${{a/10}}\cdot 4+{{a/10}}\cdot 6={{a/10}}\cdot$ \dien{$(4+6)$}
+\thenhieu{$(4\cdot 6)$}{$(6-4)$}
+\loigiai{Đặt thừa số chung ${{a/10}}$ ra ngoài dấu ngoặc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(17,23,31)
+Tính nhanh ${{a/10}}\cdot 3+{{a/10}}\cdot 7$.
+\shortans{{{a}}}
+\saithuong{{{a/10}}}{Tổng $3+7$ khác $1$.}
+\loigiai{Ta có ${{a/10}}\cdot(3+7)={{a/10}}\cdot 10={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(6,8)
+Tìm thừa số chung của ${{a}}\cdot 1{,}2-{{a}}\cdot 0{,}2$.
+\choice{\True ${{a}}$}{$1{,}2$ \sai{Thừa số chung phải có mặt ở cả hai tích.}}
+\loigiai{Ta có ${{a}}\cdot(1{,}2-0{,}2)={{a}}\cdot 1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,9,12)
+Tính nhanh $0{,}7\cdot{{a}}+0{,}3\cdot{{a}}$.
+\shortans{{{a}}}
+\saithuong{{{10*a}}}{Tính tổng hai số thập phân trước.}
+\loigiai{Ta có $(0{,}7+0{,}3)\cdot{{a}}={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,4)
+Tính nhanh ${{a}}{,}5\cdot 9+{{a}}{,}5$. Chạm vào dòng sai.
+\dong{$={{a}}{,}5\cdot 9+{{a}}{,}5\cdot 1$}
+\dongsai{$={{a}}{,}5\cdot 9$}{Số hạng thứ hai còn thừa số $1$.}
+\loigiai{Tính đúng là ${{a}}{,}5\cdot(9+1)={{10*a+5}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(14,26,35)
+Tính nhanh ${{a/10}}\cdot 101-{{a/10}}$.
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Đặt thừa số chung, trong ngoặc còn $101-1$.}
+\loigiai{Ta có ${{a/10}}\cdot(101-1)={{a/10}}\cdot 100={{10*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$0{,}6\cdot 8+0{,}6\cdot 2$}{$6$}
+\pair{$0{,}6\cdot 8-0{,}6\cdot 8$}{$0$}
+\pair{$0{,}6\cdot 7-0{,}6\cdot 2$}{$3$}
+\loigiai{Đặt thừa số chung $0{,}6$ rồi nhân lần lượt với $10$, $0$, $5$.}
+\end{exmatch}
+
+\mannho{Tính hợp lí}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(3,4,6)
+Tính hợp lí ${{a}}\cdot 0{,}25+{{a}}\cdot 0{,}75$.
+\shortans{{{a}}}
+\saithuong{{{10*a}}}{Tính tổng hai số thập phân trong ngoặc.}
+\loigiai{Ta có ${{a}}\cdot(0{,}25+0{,}75)={{a}}\cdot 1={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+Tính hợp lí $5{,}3-(2{,}3-7)$.
+\shortans{10}
+\saithuong{-4}{Trừ một hiệu thì phải đổi dấu cả hai số trong ngoặc.}
+\loigiai{Ta có $5{,}3-2{,}3+7=3+7=10$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+Xếp các bước tính $4\cdot 1{,}7\cdot 0{,}25+0{,}3$.
+\buoc{$=(4\cdot 0{,}25)\cdot 1{,}7+0{,}3$}
+\buoc{$=1{,}7+0{,}3$}
+\buoc{$=2$}
+\loigiai{Ghép $4$ với $0{,}25$ để được tích bằng $1$.}
+\end{exsx}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(5,8)
+Tính hợp lí ${{a}}:0{,}5-{{a}}$ được \dien{${{a}}$}.
+\thenhieu{${{2*a}}$}{$0$}
+\loigiai{Ta có ${{a}}:0{,}5={{2*a}}$ và ${{2*a}}-{{a}}={{a}}$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán thực tiễn với số thập phân}
+\muctieu{Chọn phép tính và tính ra đáp số trong bài toán về tiền, cân nặng, quãng đường.}
+\yccd{6.D2 · Giải quyết được một số vấn đề thực tiễn gắn với các phép tính về số thập phân.}
+\kinang{k6-b29:4}
+
+\mannho{Chọn phép tính}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(20,30)
+Mua $1{,}5$ kg cam, mỗi kilôgam giá ${{a}}$ nghìn đồng. Phép tính nào cho số tiền phải trả?
+\choice{\True ${{a}}\cdot 1{,}5$}{${{a}}+1{,}5$ \sai{Mỗi kilôgam có cùng một giá nên phải nhân.}}
+\loigiai{Số tiền bằng giá mỗi kilôgam nhân với số kilôgam.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi bài toán với phép tính.
+\pair{$1{,}2$ kg và $0{,}8$ kg, cả hai nặng}{$1{,}2+0{,}8$}
+\pair{$1{,}2$ kg chia đều $4$ túi, mỗi túi có}{$1{,}2:4$}
+\pair{$4$ gói, mỗi gói $1{,}2$ kg, tất cả nặng}{$1{,}2\cdot 4$}
+\loigiai{Gộp thì cộng, chia đều thì chia, nhiều gói bằng nhau thì nhân.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(24,36)
+Dây dài ${{a/10}}$ m, cắt thành các đoạn $0{,}4$ m. Số đoạn là ${{a/10}}$ \dien{$:$} $0{,}4$.
+\thenhieu{$\cdot$}{$-$}
+\loigiai{Số đoạn bằng độ dài sợi dây chia cho độ dài một đoạn.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(5,8)
+Chọn phép tính cho mỗi tình huống.
+\nhom{Phép nhân}{Giá của ${{a}}$ quyển vở, mỗi quyển $7{,}5$ nghìn đồng}{Quãng đường đi trong ${{a}}$ giờ, mỗi giờ $4{,}5$ km}
+\nhom{Phép trừ}{Số tiền còn lại sau khi mua hàng}{Một bạn cao hơn bạn kia bao nhiêu mét}
+\loigiai{Tính nhiều phần bằng nhau thì nhân, tìm phần còn lại hoặc phần hơn thì trừ.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(13,14)
+An cao ${{a/10}}$ m, thấp hơn Bình $0{,}1$ m. Chiều cao của Bình tính thế nào?
+\choice{\True ${{a/10}}+0{,}1$}{${{a/10}}-0{,}1$ \sai{An thấp hơn Bình nên Bình cao hơn An.}}
+\loigiai{Bình cao hơn An $0{,}1$ m.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,8)
+Nhiệt độ $1{,}5\,^\circ$C giảm thêm ${{a}}\,^\circ$C. Nhiệt độ mới là bao nhiêu độ C?
+\shortans{{{1.5-a}}}
+\saithuong{{{1.5+a}}}{Nhiệt độ giảm thì phải trừ.}
+\loigiai{Ta có $1{,}5-{{a}}={{1.5-a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,6)
+Có ${{a/2}}$ lít nước rót vào các chai $0{,}5$ lít. Cần bao nhiêu chai?
+\shortans{{{a}}}
+\saithuong{{{a/4}}}{Lấy số lít nước chia cho dung tích một chai.}
+\loigiai{Ta có ${{a/2}}:0{,}5={{a}}$ chai.}
+\end{exfb}
+
+\mannho{Tính ra đáp số}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,5,6)
+Mua $0{,}5$ kg nho, mỗi kilôgam giá ${{20*a}}$ nghìn đồng. Phải trả bao nhiêu nghìn đồng?
+\shortans{{{10*a}}}
+\saithuong{{{20*a}}}{Đây là giá của một kilôgam.}
+\loigiai{Ta có ${{20*a}}\cdot 0{,}5={{10*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,4,6)
+Mỗi bước chân dài $0{,}5$ m. Đi ${{10*a}}$ bước được bao nhiêu mét?
+\shortans{{{5*a}}}
+\saithuong{{{20*a}}}{Lấy độ dài một bước nhân với số bước.}
+\loigiai{Ta có $0{,}5\cdot{{10*a}}={{5*a}}$ m.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(12,25)
+Một túi nặng ${{a/10}}$ kg. Mười túi như thế nặng \dien{${{a}}$ kg}.
+\thenhieu{${{a/100}}$ kg}{${{10*a}}$ kg}
+\loigiai{Ta có ${{a/10}}\cdot 10={{a}}$ kg.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(7,8,9)
+Hai gói bánh nặng $0{,}{{a}}$ kg và $0{,}5$ kg. Cả hai gói nặng bao nhiêu kilôgam?
+\shortans{{{a/10+0.5}}}
+\saithuong{{{a/10-0.5}}}{Tính cả hai gói thì phải cộng.}
+\loigiai{Ta có $0{,}{{a}}+0{,}5={{a/10+0.5}}$ kg.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(4,6)
+Mua $2$ hộp sữa, mỗi hộp ${{a}}{,}5$ nghìn đồng, trả $20$ nghìn đồng. Chạm vào dòng sai.
+\dong{Tiền mua sữa là ${{2*a+1}}$ nghìn đồng}
+\dongsai{Tiền trả lại là ${{2*a+1}}+20$ nghìn đồng}{Tiền trả lại bằng tiền đã đưa trừ tiền mua hàng.}
+\loigiai{Tiền trả lại là $20-{{2*a+1}}={{19-2*a}}$ nghìn đồng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,4)
+Đi xe đạp ${{12*a}}$ km hết ${{a}}$ giờ. Trung bình mỗi giờ đi được bao nhiêu kilômét?
+\shortans{12}
+\saithuong{{{12*a-a}}}{Lấy quãng đường chia cho số giờ.}
+\loigiai{Ta có ${{12*a}}:{{a}}=12$ km.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Một mét vải giá $60$ nghìn đồng. Nối số mét vải với số tiền.
+\pair{$0{,}5$ m}{$30$ nghìn đồng}
+\pair{$1{,}5$ m}{$90$ nghìn đồng}
+\pair{$0{,}1$ m}{$6$ nghìn đồng}
+\loigiai{Lấy $60$ nhân với số mét vải.}
+\end{exmatch}
+
+\mannho{Bài hai bước}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,4)
+Mua ${{a}}$ kg gạo, mỗi kilôgam $20{,}5$ nghìn đồng, trả $100$ nghìn đồng. Được trả lại bao nhiêu nghìn đồng?
+\shortans{{{100-20.5*a}}}
+\saithuong{{{20.5*a}}}{Đây là số tiền mua gạo.}
+\loigiai{Mua gạo hết $20{,}5\cdot{{a}}={{20.5*a}}$, trả lại $100-{{20.5*a}}={{100-20.5*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,3)
+Tàu lặn đang ở độ cao $-{{a}}{,}5$ m, lặn xuống $1$ m rồi nổi lên $0{,}5$ m. Độ cao mới là bao nhiêu mét?
+\shortans{{{-a-1}}}
+\saithuong{{{-a}}}{Lặn xuống thì trừ, nổi lên thì cộng.}
+\loigiai{Ta có $-{{a}}{,}5-1+0{,}5={{-a-1}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(5,7)
+Thùng rỗng nặng $0{,}5$ kg, chứa ${{a}}$ gói bánh, mỗi gói $0{,}2$ kg. Cả thùng nặng \dien{${{a/5+0.5}}$ kg}.
+\thenhieu{${{a/5}}$ kg}{${{a*0.7}}$ kg}
+\loigiai{Bánh nặng $0{,}2\cdot{{a}}={{a/5}}$ kg, cả thùng nặng ${{a/5}}+0{,}5={{a/5+0.5}}$ kg.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+Một xe đi $0{,}5$ giờ được $20$ km. Với tốc độ đó, xe đi $2$ giờ được bao nhiêu kilômét?
+\shortans{80}
+\saithuong{40}{Đây là quãng đường đi trong một giờ.}
+\loigiai{Mỗi giờ xe đi $20:0{,}5=40$ km, hai giờ đi $40\cdot 2=80$ km.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b29:1}
+%@ a=chon(2,3,6)
+Tính $-1{,}{{a}}+1$.
+\shortans{{{-a/10}}}
+\saithuong{{{a/10}}}{Số âm có số đối lớn hơn nên tổng là số âm.}
+\loigiai{Ta có $-(1{,}{{a}}-1)={{-a/10}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b29:2}
+%@ a=chon(12,16)
+${{a/10}}:0{,}4=$ \dien{${{a}}:4$}
+\thenhieu{${{a}}:0{,}4$}{$4:{{a}}$}
+\loigiai{Nhân cả số bị chia và số chia với $10$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+\kn{k6-b29:3}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$0{,}5\cdot 7\cdot 2$}{$7$}
+\pair{$0{,}25\cdot 7\cdot 40$}{$70$}
+\pair{$0{,}1\cdot 7\cdot 1$}{$0{,}7$}
+\loigiai{Ghép các thừa số có tích là số tròn, rồi nhân với $7$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b29:4}
+%@ a=chon(3,5,7)
+Mỗi tháng nhà An dùng $1{,}5$ lít dầu ăn. Trong ${{2*a}}$ tháng nhà An dùng bao nhiêu lít?
+\shortans{{{3*a}}}
+\saithuong{{{2*a+1.5}}}{Mỗi tháng dùng lượng như nhau nên phải nhân.}
+\loigiai{Ta có $1{,}5\cdot{{2*a}}={{3*a}}$ lít.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b29:2}
+%@ a=chon(2,3)
+Chạm vào dòng sai.
+\dong{$(-0{,}{{a}})\cdot 10=-{{a}}$}
+\dong{$(-0{,}{{a}}):0{,}1=-{{a}}$}
+\dongsai{$(-0{,}{{a}})\cdot(-0{,}1)=-0{,}0{{a}}$}{Hai thừa số cùng dấu thì tích là số dương.}
+\loigiai{Tính đúng là $(-0{,}{{a}})\cdot(-0{,}1)=0{,}0{{a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b29:3}
+%@ a=chon(13,28,45)
+Tính nhanh ${{a/10}}\cdot 9+{{a/10}}$.
+\shortans{{{a}}}
+\saithuong{{{a/10*9}}}{Số hạng thứ hai còn thừa số $1$.}
+\loigiai{Ta có ${{a/10}}\cdot(9+1)={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b29:4}
+Mua $3$ bút, mỗi bút $4{,}5$ nghìn đồng và một vở $6{,}5$ nghìn đồng. Phải trả bao nhiêu nghìn đồng?
+\shortans{20}
+\saithuong{11}{Phải tính tiền của cả ba bút.}
+\loigiai{Ta có $4{,}5\cdot 3+6{,}5=13{,}5+6{,}5=20$ nghìn đồng.}
+\end{exfb}
+
+\end{tram}

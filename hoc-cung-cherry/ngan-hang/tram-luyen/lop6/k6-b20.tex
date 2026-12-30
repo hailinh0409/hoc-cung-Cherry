@@ -1,0 +1,1485 @@
+% =====================================================================
+% Toán 6 · Chương IV. Một số hình phẳng trong thực tiễn · Trạm luyện màn nhỏ
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b20 · phan: hinh-hoc
+% =====================================================================
+\chude{Chu vi và diện tích của một số tứ giác đã học}
+
+\begin{tram}{Tính chu vi tứ giác}
+\muctieu{Chọn đúng cách tính chu vi và tính chu vi của các tứ giác đã học.}
+\yccd{6.H3 · Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt đã học.}
+\kinang{k6-b20:1}
+
+\mannho{Chọn cách tính chu vi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với cách tính chu vi.
+\pair{Hình vuông cạnh $a$}{$4\cdot a$}
+\pair{Hình chữ nhật có hai cạnh $a$, $b$}{$2\cdot (a+b)$}
+\pair{Hình thang có các cạnh $a$, $b$, $c$, $d$}{$a+b+c+d$}
+\loigiai{Chu vi là tổng độ dài các cạnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a = chon(3, 5, 6, 7, 8)
+Hình thoi có cạnh ${{a}}$ cm. Phép tính nào cho chu vi?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\choice{\True $4\cdot {{a}}$}{$2\cdot {{a}}$ \sai{Hình thoi có bốn cạnh bằng nhau.}}{${{a}}\cdot {{a}}$ \sai{Đó không phải tổng bốn cạnh.}}
+\loigiai{Hình thoi có bốn cạnh bằng nhau nên chu vi là $4\cdot {{a}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(3, 5)
+Hình bình hành có hai cạnh kề ${{a}}$ cm và ${{b}}$ cm. Chu vi bằng \dien{$2$} $\cdot ({{a}}+{{b}})$ cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\thenhieu{$4$}{$3$}
+\loigiai{Có hai cạnh ${{a}}$ cm và hai cạnh ${{b}}$ cm.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi hình vào nhóm theo cách tính chu vi.
+\nhom{$4$ nhân với độ dài một cạnh}{Hình vuông \sai{Hình vuông có bốn cạnh bằng nhau.}}{Hình thoi \sai{Hình thoi có bốn cạnh bằng nhau.}}
+\nhom{$2$ nhân với tổng hai cạnh kề}{Hình chữ nhật \sai{Hai cạnh kề của hình chữ nhật có thể khác nhau.}}{Hình bình hành \sai{Hai cạnh kề của hình bình hành có thể khác nhau.}}
+\loigiai{Hình có bốn cạnh bằng nhau thì lấy cạnh nhân với $4$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Hình thang cân $ABCD$ có $AB=4$ cm, $CD=10$ cm, $AD=5$ cm. Phép tính nào cho chu vi?
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,-0.84){D}
+\tkzDefPoint(1.61,-0.84){C}
+\tkzDefPoint(0.84,0.84){B}
+\tkzDefPoint(-0.84,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\choice{\True $4+10+5+5$}{$4+10+5$ \sai{Còn thiếu cạnh bên $BC$.}}{$2\cdot (10+5)$ \sai{Hai đáy dài khác nhau.}}
+\loigiai{Hai cạnh bên bằng nhau nên $BC=AD=5$ cm.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(2, 4)
+Tính chu vi hình chữ nhật có hai cạnh ${{a}}$ cm và ${{b}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\dong{Tổng hai cạnh kề là ${{a}}+{{b}}={{a+b}}$ cm.}
+\dongsai{Chu vi là ${{a+b}}$ cm.}{Hình chữ nhật có bốn cạnh.}
+\loigiai{Chu vi là $2\cdot {{a+b}}={{2*a+2*b}}$ cm.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Các hình có cạnh như sau. Nối mỗi hình với phép tính chu vi.
+\pair{Hình vuông cạnh $6$ cm}{$4\cdot 6$}
+\pair{Hình chữ nhật có hai cạnh $6$ cm, $4$ cm}{$2\cdot (6+4)$}
+\pair{Hình thoi cạnh $4$ cm}{$4\cdot 4$}
+\loigiai{Hình vuông và hình thoi lấy $4$ nhân với cạnh.}
+\end{exmatch}
+
+\mannho{Tính chu vi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(3, 5, 6, 7, 8, 9)
+Tính chu vi hình vuông cạnh ${{a}}$ cm, theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{2*a}}}{Hình vuông có bốn cạnh.}
+\saithuong{{{a*a}}}{Đó là số đo diện tích.}
+\loigiai{Chu vi là $4\cdot {{a}}={{4*a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ b = chon(1, 4, 5)
+%@ dieukien: 2*a+2*b != a*b
+Tính chu vi hình chữ nhật có hai cạnh ${{a}}$ cm và ${{b}}$ cm, theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{2*a+2*b}}}
+\saithuong{{{a+b}}}{Đó mới là tổng của hai cạnh kề.}
+\saithuong{{{a*b}}}{Đó là số đo diện tích.}
+\loigiai{Chu vi là $2\cdot ({{a}}+{{b}})={{2*a+2*b}}$ cm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(5, 12)
+Hình thoi có cạnh ${{a}}$ cm. Chu vi của nó là \dien{${{4*a}}$} cm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\thenhieu{${{2*a}}$}{${{a+4}}$}
+\loigiai{Chu vi là $4\cdot {{a}}={{4*a}}$ cm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(7, 10)
+%@ b = chon(3, 4, 6)
+Hình bình hành có hai cạnh kề ${{a}}$ cm và ${{b}}$ cm. Tính chu vi theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(-1.68,-0.84){D}
+\tkzDefPoint(0.91,-0.84){C}
+\tkzDefPoint(1.68,0.84){B}
+\tkzDefPoint(-0.91,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{2*a+2*b}}}
+\saithuong{{{a+b}}}{Đó mới là tổng của hai cạnh kề.}
+\loigiai{Chu vi là $2\cdot ({{a}}+{{b}})={{2*a+2*b}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(3, 7)
+Nối mỗi hình với chu vi của nó.
+\pair{Hình vuông cạnh ${{a}}$ cm}{${{4*a}}$ cm}
+\pair{Hình thoi cạnh ${{a+1}}$ cm}{${{4*a+4}}$ cm}
+\pair{Hình chữ nhật có hai cạnh ${{a}}$ cm, ${{a+1}}$ cm}{${{4*a+2}}$ cm}
+\loigiai{Tính tổng bốn cạnh của mỗi hình.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+Hình thang cân có hai đáy ${{a}}$ cm, ${{a+6}}$ cm, mỗi cạnh bên $5$ cm. Tính chu vi theo xentimét.
+\shortans{{{2*a+16}}}
+\saithuong{{{2*a+11}}}{Hình thang cân có hai cạnh bên.}
+\saithuong{{{2*a+6}}}{Cần cộng cả hai cạnh bên.}
+\loigiai{Chu vi là ${{a}}+{{a+6}}+5+5={{2*a+16}}$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Hình vuông cạnh ${{a}}$ cm và hình chữ nhật có hai cạnh ${{a+1}}$ cm, ${{a-1}}$ cm. Chu vi hai hình thế nào?
+\choice{\True Bằng nhau}{Hình chữ nhật có chu vi lớn hơn \sai{Tính tổng hai cạnh kề của mỗi hình rồi so sánh.}}{Hình vuông có chu vi lớn hơn \sai{Tính tổng hai cạnh kề của mỗi hình rồi so sánh.}}
+\loigiai{Hai chu vi cùng bằng ${{4*a}}$ cm.}
+\end{ex}
+
+\mannho{Tìm cạnh khi biết chu vi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình vuông có chu vi ${{4*a}}$ cm. Mỗi cạnh dài bao nhiêu xentimét?
+\shortans{{{a}}}
+\saithuong{{{16*a}}}{Cần chia chu vi cho $4$.}
+\saithuong{{{2*a}}}{Hình vuông có bốn cạnh, không phải hai.}
+\loigiai{Mỗi cạnh dài ${{4*a}}:4={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(7, 15)
+Hình chữ nhật có chu vi ${{2*a}}$ cm. Tổng hai cạnh kề là bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Tổng hai cạnh kề nhỏ hơn chu vi.}
+\loigiai{Chu vi gấp đôi tổng hai cạnh kề nên tổng là ${{2*a}}:2={{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình thoi có chu vi ${{4*a}}$ cm. Tìm độ dài cạnh. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\dong{Bốn cạnh của hình thoi bằng nhau.}
+\dongsai{Mỗi cạnh dài ${{4*a}}:2={{2*a}}$ cm.}{Hình thoi có bốn cạnh nên không chia cho $2$.}
+\loigiai{Mỗi cạnh dài ${{4*a}}:4={{a}}$ cm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(7, 12)
+%@ b = ngaunhien(2, 6)
+Hình chữ nhật có tổng hai cạnh kề là ${{a+b}}$ cm, chiều dài ${{a}}$ cm. Chiều rộng là bao nhiêu xentimét?
+\shortans{{{b}}}
+\saithuong{{{2*a+b}}}{Cần lấy tổng trừ đi chiều dài.}
+\loigiai{Chiều rộng là ${{a+b}}-{{a}}={{b}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+Nối mỗi hình vuông với độ dài cạnh.
+\pair{Chu vi ${{4*a}}$ cm}{Cạnh ${{a}}$ cm}
+\pair{Chu vi ${{4*a+4}}$ cm}{Cạnh ${{a+1}}$ cm}
+\pair{Chu vi ${{8*a}}$ cm}{Cạnh ${{2*a}}$ cm}
+\loigiai{Lấy chu vi chia cho $4$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+Hình bình hành có chu vi ${{2*a+6}}$ cm, một cạnh $3$ cm. Cạnh kề với nó dài bao nhiêu?
+\choice{\True ${{a}}$ cm}{${{a+3}}$ cm \sai{Đó là tổng của hai cạnh kề.}}{${{2*a+3}}$ cm \sai{Cần chia chu vi cho $2$ trước.}}
+\loigiai{Tổng hai cạnh kề là ${{a+3}}$ cm nên cạnh kia dài ${{a+3}}-3={{a}}$ cm.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(5, 6, 7, 8, 10)
+Uốn đoạn dây ${{4*a}}$ cm thành một hình thoi. Mỗi cạnh dài \dien{${{a}}$} cm.
+\thenhieu{${{2*a}}$}{${{4*a}}$}
+\loigiai{Mỗi cạnh dài ${{4*a}}:4={{a}}$ cm.}
+\end{exdien}
+
+\mannho{Chu vi và cạnh hình chữ nhật}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(6, 9)
+%@ b = ngaunhien(2, 5)
+Hình chữ nhật có chu vi ${{2*a+2*b}}$ cm, chiều dài ${{a}}$ cm. Tính chiều rộng theo xentimét.
+\shortans{{{b}}}
+\saithuong{{{a+2*b}}}{Cần chia chu vi cho $2$ trước khi trừ chiều dài.}
+\loigiai{Tổng hai cạnh kề là ${{a+b}}$ cm. Chiều rộng là ${{a+b}}-{{a}}={{b}}$ cm.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{3}
+%@ a = ngaunhien(2, 6)
+Hình chữ nhật có chiều dài gấp đôi chiều rộng, chu vi ${{6*a}}$ cm. Điền hai kích thước theo xentimét.
+\oso{Chiều rộng}{{{a}}}
+\oso{Chiều dài}{{{2*a}}}
+\loigiai{Tổng hai cạnh kề là ${{3*a}}$ cm, gồm $3$ phần bằng nhau. Chiều rộng ${{a}}$ cm, chiều dài ${{2*a}}$ cm.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(4, 9)
+Hình vuông và hình chữ nhật có chu vi bằng nhau. Hình chữ nhật có hai cạnh ${{a+2}}$ cm và ${{a-2}}$ cm. Tính cạnh hình vuông theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là tổng hai cạnh kề của hình chữ nhật.}
+\loigiai{Chu vi là $2\cdot {{2*a}}={{4*a}}$ cm. Cạnh hình vuông là ${{4*a}}:4={{a}}$ cm.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích hình chữ nhật, hình vuông}
+\muctieu{Tính diện tích hình chữ nhật, hình vuông và dùng đúng đơn vị diện tích.}
+\yccd{6.H3 · Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt đã học.}
+\kinang{k6-b20:2}
+
+\mannho{Tính diện tích}
+
+\begin{exfb}
+\muc{1}
+Mỗi ô vuông nhỏ có diện tích $1$ cm$^2$. Hình chữ nhật trong lưới có diện tích bao nhiêu xentimét vuông?
+\begin{tikzpicture}
+\draw[gray] (0,0) grid[step=.6] (3,1.8);
+\draw[line width=1.2pt] (0,0) rectangle (3,1.8);
+\end{tikzpicture}
+\shortans{15}
+\saithuong{8}{Đó là tổng hai cạnh kề, chưa phải diện tích.}
+\saithuong{16}{Đó là số đo chu vi.}
+\loigiai{Có $3$ hàng, mỗi hàng $5$ ô nên diện tích là $3\cdot 5=15$ cm$^2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = chon(3, 4)
+%@ dieukien: a*b != 2*a+2*b
+Tính diện tích hình chữ nhật có hai cạnh ${{a}}$ cm và ${{b}}$ cm, theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a*b}}}
+\saithuong{{{2*a+2*b}}}{Đó là số đo chu vi.}
+\saithuong{{{a+b}}}{Diện tích là tích của hai cạnh kề.}
+\loigiai{Diện tích là ${{a}}\cdot {{b}}={{a*b}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = chon(3, 5, 6, 7, 8, 9)
+Hình vuông cạnh ${{a}}$ cm có diện tích \dien{${{a*a}}$} cm$^2$.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\thenhieu{${{4*a}}$}{${{2*a}}$}
+\loigiai{Diện tích là ${{a}}\cdot {{a}}={{a*a}}$ cm$^2$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Nối mỗi hình với diện tích của nó.
+\pair{Hình vuông cạnh ${{a}}$ cm}{${{a*a}}$ cm$^2$}
+\pair{Hình chữ nhật có hai cạnh ${{a}}$ cm, $2$ cm}{${{2*a}}$ cm$^2$}
+\pair{Hình chữ nhật có hai cạnh ${{a}}$ cm, $10$ cm}{${{10*a}}$ cm$^2$}
+\loigiai{Lấy tích của hai cạnh kề.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Tính diện tích hình vuông cạnh ${{a}}$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\dong{Hai cạnh kề cùng dài ${{a}}$ cm.}
+\dongsai{Diện tích là $4\cdot {{a}}={{4*a}}$ cm$^2$.}{Đây là phép tính chu vi.}
+\loigiai{Diện tích là ${{a}}\cdot {{a}}={{a*a}}$ cm$^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(5, 6, 8)
+Mặt bàn hình chữ nhật có hai cạnh $12$ dm và ${{a}}$ dm. Tính diện tích theo đềximét vuông.
+\shortans{{{12*a}}}
+\saithuong{{{24+2*a}}}{Đó là số đo chu vi.}
+\loigiai{Diện tích là $12\cdot {{a}}={{12*a}}$ dm$^2$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Hình chữ nhật có hai cạnh ${{a}}$ cm và $3$ cm. Xếp mỗi phép tính vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\nhom{Tính chu vi}{$2\cdot ({{a}}+3)$ \sai{Đây là hai lần tổng hai cạnh kề.}}{${{a}}+3+{{a}}+3$ \sai{Đây là tổng bốn cạnh.}}
+\nhom{Tính diện tích}{${{a}}\cdot 3$ \sai{Đây là tích của hai cạnh kề.}}
+\loigiai{Chu vi là tổng các cạnh, diện tích là tích hai cạnh kề.}
+\end{expl}
+
+\mannho{Đơn vị diện tích}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi đơn vị với cách đọc.
+\pair{cm$^2$}{xentimét vuông}
+\pair{m$^2$}{mét vuông}
+\pair{km$^2$}{kilômét vuông}
+\loigiai{Đơn vị đo diện tích có thêm chữ vuông.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Diện tích một phòng học nên viết theo đơn vị nào?
+\choice{\True $48$ m$^2$}{$48$ m \sai{Mét là đơn vị đo độ dài.}}{$48$ cm$^2$ \sai{$48$ cm$^2$ chỉ nhỏ như một tấm thẻ.}}
+\loigiai{Phòng học rộng khoảng vài chục mét vuông.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Đổi đơn vị rồi điền số. ${{a}}$ m$^2$ bằng bao nhiêu đềximét vuông?
+\shortans{{{100*a}}}
+\saithuong{{{10*a}}}{$1$ m bằng $10$ dm nhưng $1$ m$^2$ bằng $10\cdot 10$ dm$^2$.}
+\loigiai{$1$ m$^2=100$ dm$^2$ nên ${{a}}$ m$^2={{100*a}}$ dm$^2$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+Xếp mỗi số đo vào đúng nhóm.
+\nhom{Đo độ dài}{${{a}}$ m \sai{Mét là đơn vị đo độ dài.}}{${{a+3}}$ cm \sai{Xentimét là đơn vị đo độ dài.}}
+\nhom{Đo diện tích}{${{a+1}}$ m$^2$ \sai{Mét vuông là đơn vị đo diện tích.}}{${{a+2}}$ dm$^2$ \sai{Đềximét vuông là đơn vị đo diện tích.}}
+\loigiai{Đơn vị diện tích có số $2$ nhỏ ở trên.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+${{a}}$ dm$^2$ bằng bao nhiêu xentimét vuông?
+\shortans{{{100*a}}}
+\saithuong{{{10*a}}}{$1$ dm$^2$ bằng $10\cdot 10$ cm$^2$.}
+\loigiai{$1$ dm$^2=100$ cm$^2$ nên ${{a}}$ dm$^2={{100*a}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Hình chữ nhật có hai cạnh $1$ m và $5$ dm. Trước khi tính diện tích, đổi $1$ m thành \dien{$10$} dm.
+\thenhieu{$100$}{$1\,000$}
+\loigiai{$1$ m bằng $10$ dm. Hai cạnh phải cùng đơn vị.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+Hình chữ nhật có hai cạnh $1$ m và ${{a}}$ dm. Tính diện tích theo đềximét vuông.
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Hai cạnh chưa cùng đơn vị.}
+\loigiai{$1$ m $=10$ dm. Diện tích là $10\cdot {{a}}={{10*a}}$ dm$^2$.}
+\end{exfb}
+
+\mannho{Tìm cạnh khi biết diện tích}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(3, 4)
+Hình chữ nhật có diện tích ${{a*b}}$ cm$^2$, một cạnh ${{a}}$ cm. Cạnh kề dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{b}}}
+\saithuong{{{a*b-a}}}{Cần lấy diện tích chia cho cạnh đã biết.}
+\loigiai{Cạnh kề dài ${{a*b}}:{{a}}={{b}}$ cm.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Nối mỗi hình vuông với độ dài cạnh.
+\pair{Diện tích ${{a*a}}$ cm$^2$}{Cạnh ${{a}}$ cm}
+\pair{Diện tích ${{(a+1)*(a+1)}}$ cm$^2$}{Cạnh ${{a+1}}$ cm}
+\pair{Diện tích $100$ cm$^2$}{Cạnh $10$ cm}
+\loigiai{Tìm số nhân với chính nó được diện tích.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(6, 8, 10)
+Hình vuông có diện tích ${{a*a}}$ cm$^2$. Cạnh dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[above left](A){$A$}
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{a*a/4}}}{Chia cho $4$ là cách tìm cạnh khi biết chu vi.}
+\loigiai{Vì ${{a}}\cdot {{a}}={{a*a}}$ nên cạnh dài ${{a}}$ cm.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(7, 12)
+Hình chữ nhật có diện tích ${{6*a}}$ m$^2$, chiều rộng $6$ m. Chạm vào dòng sai.
+\dong{Diện tích bằng chiều dài nhân với chiều rộng.}
+\dongsai{Chiều dài là ${{6*a}}-6={{6*a-6}}$ m.}{Phép tính ngược của nhân là chia.}
+\loigiai{Chiều dài là ${{6*a}}:6={{a}}$ m.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(6, 12)
+Hình chữ nhật có diện tích ${{5*a}}$ m$^2$, chiều dài ${{a}}$ m. Chiều rộng là bao nhiêu?
+\choice{\True $5$ m}{$5$ m$^2$ \sai{Chiều rộng là độ dài, đo bằng mét.}}{${{4*a}}$ m \sai{Cần chia, không trừ.}}
+\loigiai{Chiều rộng là ${{5*a}}:{{a}}=5$ m.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 7)
+Hình chữ nhật có diện tích ${{8*a}}$ cm$^2$ và một cạnh $8$ cm. Cạnh kề dài \dien{${{a}}$} cm.
+\thenhieu{${{2*a}}$}{${{4*a}}$}
+\loigiai{Cạnh kề dài ${{8*a}}:8={{a}}$ cm.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(2, 3)
+Tấm thảm hình chữ nhật có diện tích ${{4*a}}$ m$^2$, chiều dài $4$ m. Chiều rộng là bao nhiêu mét?
+\shortans{{{a}}}
+\saithuong{{{16*a}}}{Chiều rộng tìm bằng phép chia.}
+\loigiai{Chiều rộng là ${{4*a}}:4={{a}}$ m.}
+\end{exfb}
+
+\mannho{Kết hợp chu vi và diện tích}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 5, 6, 7, 8, 10)
+Hình vuông có chu vi ${{4*a}}$ cm. Tính diện tích theo xentimét vuông.
+\shortans{{{a*a}}}
+\saithuong{{{a}}}{Đó là độ dài cạnh.}
+\loigiai{Cạnh dài ${{4*a}}:4={{a}}$ cm. Diện tích là ${{a}}\cdot {{a}}={{a*a}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(3, 5, 6, 7, 8, 10)
+Hình vuông có diện tích ${{a*a}}$ cm$^2$. Tính chu vi theo xentimét.
+\shortans{{{4*a}}}
+\saithuong{{{a}}}{Đó là độ dài cạnh.}
+\loigiai{Cạnh dài ${{a}}$ cm. Chu vi là $4\cdot {{a}}={{4*a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ b = ngaunhien(6, 10)
+Hình chữ nhật có diện tích ${{5*b}}$ cm$^2$, chiều dài ${{b}}$ cm. Tính chu vi theo xentimét.
+\shortans{{{2*b+10}}}
+\saithuong{{{b+5}}}{Đó mới là tổng hai cạnh kề.}
+\loigiai{Chiều rộng là $5$ cm. Chu vi là $2\cdot ({{b}}+5)={{2*b+10}}$ cm.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tính diện tích hình bình hành, hình thoi, hình thang}
+\muctieu{Chọn đúng cạnh đáy, chiều cao, đường chéo và tính diện tích.}
+\yccd{6.H3 · Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt đã học.}
+\kinang{k6-b20:3}
+
+\mannho{Chọn đúng kích thước cần dùng}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với cách tính diện tích.
+\pair{Hình bình hành}{Cạnh đáy nhân với chiều cao}
+\pair{Hình thoi}{Nửa tích hai đường chéo}
+\pair{Hình thang}{Nửa tổng hai đáy nhân với chiều cao}
+\loigiai{Mỗi hình cần những kích thước khác nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hình bình hành $ABCD$ có cạnh đáy $CD$. Chiều cao tương ứng là đoạn nào?
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(3.7,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\choice{\True $AH$}{$AD$ \sai{$AD$ là cạnh, không vuông góc với $CD$.}}{$AB$ \sai{$AB$ song song với $CD$.}}
+\loigiai{Chiều cao $AH$ vuông góc với đáy $CD$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Tính diện tích hình thoi $ABCD$ cần biết độ dài hai đoạn \dien{$AC$} và \dien{$BD$}.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\thenhieu{$AB$}{$AD$}
+\loigiai{$AC$ và $BD$ là hai đường chéo.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Hình thang $ABCD$ có hai đáy $AB$, $CD$. Xếp mỗi đoạn thẳng vào đúng nhóm.
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(2.5,1.6){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\nhom{Dùng để tính diện tích}{$AB$ \sai{$AB$ là một đáy.}}{$CD$ \sai{$CD$ là một đáy.}}{$AH$ \sai{$AH$ là chiều cao.}}
+\nhom{Không dùng}{$AD$ \sai{$AD$ là cạnh bên.}}{$BC$ \sai{$BC$ là cạnh bên.}}
+\loigiai{Diện tích hình thang tính theo hai đáy và chiều cao.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(7, 9)
+%@ h = ngaunhien(3, 5)
+Hình bình hành có đáy ${{a}}$ cm, chiều cao ${{h}}$ cm, cạnh bên ${{h+1}}$ cm. Phép tính nào cho diện tích?
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(3.7,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\choice{\True ${{a}}\cdot {{h}}$}{${{a}}\cdot {{h+1}}$ \sai{Cần dùng chiều cao, không dùng cạnh bên.}}{$2\cdot ({{a}}+{{h+1}})$ \sai{Đó là phép tính chu vi.}}
+\loigiai{Diện tích bằng đáy nhân với chiều cao tương ứng.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = chon(4, 5)
+Tính diện tích hình thoi có hai đường chéo ${{2*a}}$ cm và $6$ cm. Chạm vào dòng sai.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\dong{Tích hai đường chéo là ${{2*a}}\cdot 6={{12*a}}$.}
+\dongsai{Diện tích là ${{12*a}}$ cm$^2$.}{Cần lấy một nửa của tích.}
+\loigiai{Diện tích là ${{12*a}}:2={{6*a}}$ cm$^2$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hình với phép tính diện tích.
+\pair{Hình bình hành có đáy $8$ cm, chiều cao $3$ cm}{$8\cdot 3$}
+\pair{Hình thoi có hai đường chéo $8$ cm, $3$ cm}{$8\cdot 3:2$}
+\pair{Hình thang có hai đáy $8$ cm, $3$ cm, chiều cao $2$ cm}{$(8+3)\cdot 2:2$}
+\loigiai{Dùng đúng cách tính của mỗi hình.}
+\end{exmatch}
+
+\mannho{Diện tích hình bình hành}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(6, 9)
+%@ h = chon(4, 5)
+Hình bình hành có cạnh đáy ${{a}}$ cm, chiều cao ${{h}}$ cm. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(3.7,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\shortans{{{a*h}}}
+\saithuong{{{a*h/2}}}{Diện tích hình bình hành không chia cho $2$.}
+\saithuong{{{a+h}}}{Cần nhân, không cộng.}
+\loigiai{Diện tích là ${{a}}\cdot {{h}}={{a*h}}$ cm$^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Cắt tam giác bên trái, ghép sang bên phải thì hình bình hành thành hình gì?
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(3.7,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDefPoint(3.7,0){K}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,H)
+\tkzDrawSegments[dashed](C,K B,K)
+\tkzFillPolygon[gray!30](A,H,D)
+\tkzDrawPolygon(A,H,D)
+\end{tikzpicture}
+\choice{\True Hình chữ nhật cùng diện tích}{Hình chữ nhật có diện tích lớn hơn \sai{Cắt ghép không làm thay đổi diện tích.}}
+\loigiai{Hình chữ nhật có một cạnh là đáy, một cạnh là chiều cao.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ h = ngaunhien(3, 9)
+Hình bình hành có cạnh đáy $10$ cm, chiều cao ${{h}}$ cm. Diện tích là \dien{${{10*h}}$} cm$^2$.
+\thenhieu{${{5*h}}$}{${{20+2*h}}$}
+\loigiai{Diện tích là $10\cdot {{h}}={{10*h}}$ cm$^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Hình bình hành $ABCD$ có $CD=6$ cm, $AD=5$ cm, $AH=4$ cm. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(1.5,2){A}
+\tkzDefPoint(4.5,2){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(1.5,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\shortans{24}
+\saithuong{30}{$AD$ không phải chiều cao.}
+\saithuong{20}{$CD$ mới là cạnh đáy ứng với chiều cao $AH$.}
+\loigiai{Đáy $CD$ và chiều cao $AH$, diện tích là $6\cdot 4=24$ cm$^2$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Hình bình hành có đáy ${{a}}$ cm, chiều cao $4$ cm. Chạm vào dòng sai.
+\dong{Lấy đáy nhân với chiều cao.}
+\dongsai{Diện tích là ${{a}}\cdot 4:2={{2*a}}$ cm$^2$.}{Hình bình hành không chia cho $2$.}
+\loigiai{Diện tích là ${{a}}\cdot 4={{4*a}}$ cm$^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(7, 12)
+Hình bình hành có diện tích bằng hình chữ nhật có hai cạnh ${{a}}$ cm, $3$ cm. Diện tích hình bình hành là bao nhiêu xentimét vuông?
+\shortans{{{3*a}}}
+\saithuong{{{2*a+6}}}{Đó là số đo chu vi hình chữ nhật.}
+\loigiai{Hai diện tích bằng nhau, cùng bằng ${{a}}\cdot 3={{3*a}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(4, 8)
+Các hình bình hành cùng có chiều cao $5$ cm. Nối cạnh đáy với diện tích.
+\pair{Đáy ${{a}}$ cm}{${{5*a}}$ cm$^2$}
+\pair{Đáy ${{a+1}}$ cm}{${{5*a+5}}$ cm$^2$}
+\pair{Đáy ${{2*a}}$ cm}{${{10*a}}$ cm$^2$}
+\loigiai{Lấy đáy nhân với $5$.}
+\end{exmatch}
+
+\mannho{Diện tích hình thoi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 6)
+%@ b = ngaunhien(3, 5)
+Hình thoi có hai đường chéo ${{2*a}}$ cm và ${{b}}$ cm. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(-1.61,0){A}
+\tkzDefPoint(0,-0.98){D}
+\tkzDefPoint(1.61,0){C}
+\tkzDefPoint(0,0.98){B}
+\tkzDrawPolygon(A,D,C,B)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](D){$D$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[above](B){$B$}
+\end{tikzpicture}
+\shortans{{{a*b}}}
+\saithuong{{{2*a*b}}}{Cần lấy một nửa của tích.}
+\loigiai{Diện tích là ${{2*a}}\cdot {{b}}:2={{a*b}}$ cm$^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Hình thoi nằm vừa khít trong hình chữ nhật như hình. Diện tích hình thoi bằng mấy phần diện tích hình chữ nhật?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){a}
+\tkzDefPoint(4,0){b}
+\tkzDefPoint(4,2.2){c}
+\tkzDefPoint(0,2.2){d}
+\tkzDefPoint(2,0){e}
+\tkzDefPoint(4,1.1){f}
+\tkzDefPoint(2,2.2){g}
+\tkzDefPoint(0,1.1){h}
+\tkzDrawPolygon(a,b,c,d)
+\tkzDrawPolygon(e,f,g,h)
+\tkzDrawSegments[dashed](e,g f,h)
+\end{tikzpicture}
+\choice{\True Một nửa}{Một phần tư \sai{Các mảnh ngoài hình thoi ghép vừa đủ một hình thoi nữa.}}
+\loigiai{Bốn mảnh ngoài ghép lại bằng đúng hình thoi.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+Hình thoi có hai đường chéo $10$ cm và ${{a}}$ cm. Diện tích là \dien{${{5*a}}$} cm$^2$.
+\thenhieu{${{10*a}}$}{${{20*a}}$}
+\loigiai{Diện tích là $10\cdot {{a}}:2={{5*a}}$ cm$^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Hình thoi $ABCD$ có $AC=8$ cm, $BD=6$ cm, $AB=5$ cm. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,1.5){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(2,-1.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments(A,C B,D)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\tkzLabelPoint[below](D){$D$}
+\end{tikzpicture}
+\shortans{24}
+\saithuong{48}{Cần lấy một nửa của tích hai đường chéo.}
+\saithuong{20}{Đó là số đo chu vi.}
+\loigiai{Diện tích là $8\cdot 6:2=24$ cm$^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+Nối mỗi hình thoi với diện tích.
+\pair{Hai đường chéo $4$ cm, ${{a}}$ cm}{${{2*a}}$ cm$^2$}
+\pair{Hai đường chéo $6$ cm, ${{a}}$ cm}{${{3*a}}$ cm$^2$}
+\pair{Hai đường chéo $8$ cm, ${{a}}$ cm}{${{4*a}}$ cm$^2$}
+\loigiai{Lấy tích hai đường chéo chia cho $2$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(5, 9)
+Con diều hình thoi có hai đường chéo ${{a}}$ dm và $4$ dm. Diện tích con diều là bao nhiêu?
+\choice{\True ${{2*a}}$ dm$^2$}{${{4*a}}$ dm$^2$ \sai{Cần lấy một nửa của tích.}}{${{2*a}}$ dm \sai{Diện tích phải đo bằng đềximét vuông.}}
+\loigiai{Diện tích là ${{a}}\cdot 4:2={{2*a}}$ dm$^2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 15, 18, 20, 24, 30)
+Hình thoi có tích hai đường chéo bằng ${{2*a}}$. Biết đường chéo đo bằng xentimét, diện tích là bao nhiêu xentimét vuông?
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Cần chia cho $2$, không nhân với $2$.}
+\loigiai{Diện tích là ${{2*a}}:2={{a}}$ cm$^2$.}
+\end{exfb}
+
+\mannho{Diện tích hình thang}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(3, 5)
+%@ b = ngaunhien(6, 9)
+Hình thang có hai đáy ${{a}}$ cm, ${{b}}$ cm và chiều cao $2$ cm. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(2.5,1.6){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{2*a+2*b}}}{Cần chia cho $2$.}
+\loigiai{Diện tích là $({{a}}+{{b}})\cdot 2:2={{a+b}}$ cm$^2$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ h = ngaunhien(3, 7)
+Hình thang có hai đáy $4$ cm và $6$ cm, chiều cao ${{h}}$ cm. Diện tích là \dien{${{5*h}}$} cm$^2$.
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(2.5,1.6){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\thenhieu{${{10*h}}$}{${{10+h}}$}
+\loigiai{Diện tích là $(4+6)\cdot {{h}}:2={{5*h}}$ cm$^2$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ h = ngaunhien(3, 9)
+Hình thang có hai đáy $3$ cm, $7$ cm, chiều cao ${{h}}$ cm. Chạm vào dòng sai.
+\dong{Tổng hai đáy là $3+7=10$ cm.}
+\dong{Tích của tổng hai đáy với chiều cao là $10\cdot {{h}}={{10*h}}$.}
+\dongsai{Diện tích là ${{10*h}}$ cm$^2$.}{Còn phải chia cho $2$.}
+\loigiai{Diện tích là ${{10*h}}:2={{5*h}}$ cm$^2$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Hình thang vuông có hai đáy $5$ cm, $7$ cm và chiều cao $4$ cm. Tính diện tích theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){p0}
+\tkzDefPoint(3.5,0){p1}
+\tkzDefPoint(2.5,2){p2}
+\tkzDefPoint(0,2){p3}
+\tkzDrawPolygon(p0,p1,p2,p3)
+\tkzMarkRightAngle[size=.2](p1,p0,p3)
+\tkzMarkRightAngle[size=.2](p0,p3,p2)
+\node at (1.75,-0.3) {$7$ cm};
+\node at (1.25,2.3) {$5$ cm};
+\node at (-0.55,1) {$4$ cm};
+\end{tikzpicture}
+\shortans{24}
+\saithuong{48}{Còn phải chia cho $2$.}
+\saithuong{16}{Đây chỉ là tổng của ba số đã cho.}
+\loigiai{Diện tích là $(5+7)\cdot 4:2=24$ cm$^2$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Xếp các bước tính diện tích hình thang.
+\buoc{Tính tổng hai đáy.}
+\buoc{Nhân tổng đó với chiều cao.}
+\buoc{Chia kết quả cho $2$.}
+\loigiai{Diện tích hình thang bằng tổng hai đáy nhân với chiều cao rồi chia cho $2$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+Hình thang có hai đáy ${{a}}$ m, ${{10-a}}$ m, chiều cao $6$ m. Diện tích là bao nhiêu?
+\choice{\True $30$ m$^2$}{$60$ m$^2$ \sai{Còn phải chia cho $2$.}}{$16$ m$^2$ \sai{Cần nhân tổng hai đáy với chiều cao.}}
+\loigiai{Diện tích là $10\cdot 6:2=30$ m$^2$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ s = chon(9, 11, 13, 14, 15)
+Hình thang có tổng hai đáy ${{s}}$ cm, chiều cao $4$ cm. Tính diện tích theo xentimét vuông.
+\shortans{{{2*s}}}
+\saithuong{{{4*s}}}{Còn phải chia cho $2$.}
+\loigiai{Diện tích là ${{s}}\cdot 4:2={{2*s}}$ cm$^2$.}
+\end{exfb}
+
+\mannho{Tìm một kích thước}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(6, 9)
+%@ h = ngaunhien(3, 5)
+Hình bình hành có diện tích ${{a*h}}$ cm$^2$, cạnh đáy ${{a}}$ cm. Tính chiều cao theo xentimét.
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(3.7,1.6){B}
+\tkzDefPoint(2.8,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\tkzLabelPoint[above](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[below left](D){$D$}
+\tkzLabelPoint[below](H){$H$}
+\end{tikzpicture}
+\shortans{{{h}}}
+\saithuong{{{a*h-a}}}{Cần lấy diện tích chia cho đáy.}
+\loigiai{Chiều cao là ${{a*h}}:{{a}}={{h}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(4, 5, 6, 10)
+Hình thoi có diện tích ${{4*a}}$ cm$^2$, một đường chéo $8$ cm. Tính đường chéo kia theo xentimét.
+\shortans{{{a}}}
+\saithuong{{{a/2}}}{Tích hai đường chéo gấp đôi diện tích.}
+\loigiai{Tích hai đường chéo là $2\cdot {{4*a}}={{8*a}}$. Đường chéo kia dài ${{8*a}}:8={{a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ h = chon(2, 3, 7, 8)
+Hình thang có diện tích ${{5*h}}$ cm$^2$, hai đáy $4$ cm và $6$ cm. Tính chiều cao theo xentimét.
+\shortans{{{h}}}
+\saithuong{{{h/2}}}{Lấy hai lần diện tích rồi chia cho tổng hai đáy.}
+\loigiai{Hai lần diện tích là ${{10*h}}$, tổng hai đáy là $10$ cm nên chiều cao là ${{10*h}}:10={{h}}$ cm.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán lát nền, làm hàng rào}
+\muctieu{Chọn chu vi hay diện tích, chia hình phức tạp thành hình đã học để giải bài toán thực tế.}
+\yccd{6.H3 · Giải quyết được một số vấn đề thực tiễn gắn với việc tính chu vi và diện tích của các hình đặc biệt đã học.}
+\kinang{k6-b20:4}
+
+\mannho{Chu vi hay diện tích}
+
+\begin{expl}
+\muc{1}
+Mỗi việc cần tính chu vi hay diện tích?
+\nhom{Tính chu vi}{Làm hàng rào quanh vườn \sai{Hàng rào chạy theo mép vườn.}}{Dán viền quanh khung ảnh \sai{Viền chạy theo mép khung.}}
+\nhom{Tính diện tích}{Lát gạch nền nhà \sai{Gạch phủ kín mặt nền.}}{Sơn một bức tường \sai{Sơn phủ kín mặt tường.}}
+\loigiai{Đi quanh mép là chu vi, phủ kín bề mặt là diện tích.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+Trồng cỏ kín một mảnh sân. Cần tính gì để biết số cỏ?
+\choice{\True Diện tích mảnh sân}{Chu vi mảnh sân \sai{Cỏ phủ kín mặt sân, không chỉ ở mép.}}
+\loigiai{Cỏ phủ kín bề mặt nên cần diện tích.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Đóng nẹp gỗ quanh mép bàn, cần tính \dien{chu vi} mặt bàn. Trải khăn phủ kín mặt bàn, cần tính \dien{diện tích} mặt bàn.
+\thenhieu{chiều cao}
+\loigiai{Nẹp chạy quanh mép, khăn phủ kín bề mặt.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(6, 7, 8, 9, 10)
+Khu vườn hình vuông cạnh ${{a}}$ m. Hàng rào quanh vườn dài bao nhiêu mét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.2,-1.2){D}
+\tkzDefPoint(1.2,-1.2){C}
+\tkzDefPoint(1.2,1.2){B}
+\tkzDefPoint(-1.2,1.2){A}
+\tkzDrawPolygon(D,C,B,A)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{a*a}}}{Hàng rào chạy quanh mép nên cần tính chu vi.}
+\loigiai{Hàng rào dài $4\cdot {{a}}={{4*a}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Nền phòng hình chữ nhật có hai cạnh ${{a}}$ m và $4$ m. Cần lát bao nhiêu mét vuông gạch?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{2*a+8}}}{Lát kín nền cần tính diện tích.}
+\loigiai{Diện tích nền là ${{a}}\cdot 4={{4*a}}$ m$^2$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+Vườn hình chữ nhật có hai cạnh ${{a}}$ m, $3$ m. Nối mỗi câu hỏi với phép tính.
+\pair{Hàng rào dài bao nhiêu?}{$2\cdot ({{a}}+3)$}
+\pair{Vườn rộng bao nhiêu mét vuông?}{${{a}}\cdot 3$}
+\loigiai{Hàng rào là chu vi, độ rộng của vườn là diện tích.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Tính tiền lưới rào quanh ao, biết giá mỗi mét lưới. Cần tính gì trước?
+\choice{\True Chu vi ao}{Diện tích ao \sai{Lưới chạy quanh mép ao và bán theo mét.}}
+\loigiai{Độ dài lưới bằng chu vi ao.}
+\end{ex}
+
+\mannho{Chia hình thành hình đã học}
+
+\begin{exfb}
+\muc{1}
+Hình bên được chia thành hai hình chữ nhật có diện tích $12$ m$^2$ và $8$ m$^2$. Diện tích cả hình là bao nhiêu mét vuông?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){p0}
+\tkzDefPoint(3.6,0){p1}
+\tkzDefPoint(3.6,1.2){p2}
+\tkzDefPoint(1.5,1.2){p3}
+\tkzDefPoint(1.5,2.7){p4}
+\tkzDefPoint(0,2.7){p5}
+\tkzDefPoint(1.5,0){q}
+\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)
+\tkzDrawSegments[dashed](p3,q)
+\node at (0.75,1.35) {$12$ m$^2$};
+\node at (2.55,0.6) {$8$ m$^2$};
+\end{tikzpicture}
+\shortans{20}
+\saithuong{96}{Cần cộng hai diện tích, không nhân.}
+\loigiai{Diện tích cả hình là $12+8=20$ m$^2$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+Hình bên được chia thành hai hình chữ nhật. Điền diện tích mỗi phần theo mét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){p0}
+\tkzDefPoint(3,0){p1}
+\tkzDefPoint(3,1.2){p2}
+\tkzDefPoint(1.2,1.2){p3}
+\tkzDefPoint(1.2,3){p4}
+\tkzDefPoint(0,3){p5}
+\tkzDefPoint(1.2,0){q}
+\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)
+\tkzDrawSegments[dashed](p3,q)
+\node at (0.6,1.6) {$1$};
+\node at (2.1,0.6) {$2$};
+\node at (-0.4,1.5) {$5$ m};
+\node at (0.6,3.3) {$2$ m};
+\node at (2.1,1.5) {$3$ m};
+\node at (3.45,0.6) {$2$ m};
+\end{tikzpicture}
+\oso{Phần $1$}{10}
+\oso{Phần $2$}{6}
+\loigiai{Phần $1$ có diện tích $2\cdot 5=10$ m$^2$, phần $2$ có diện tích $3\cdot 2=6$ m$^2$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 24, 30)
+%@ b = ngaunhien(5, 9)
+Mặt trước ngôi nhà gồm hình chữ nhật diện tích ${{a}}$ m$^2$ và mái hình tam giác diện tích ${{b}}$ m$^2$. Tính diện tích cả mặt trước theo mét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){p0}
+\tkzDefPoint(3,0){p1}
+\tkzDefPoint(3,1.8){p2}
+\tkzDefPoint(1.5,2.9){p3}
+\tkzDefPoint(0,1.8){p4}
+\tkzDrawPolygon(p0,p1,p2,p3,p4)
+\tkzDrawSegments(p2,p4)
+\end{tikzpicture}
+\shortans{{{a+b}}}
+\saithuong{{{a-b}}}{Mái nhà là phần thêm vào, cần cộng.}
+\loigiai{Diện tích là ${{a}}+{{b}}={{a+b}}$ m$^2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(40, 50, 60)
+%@ b = ngaunhien(6, 9)
+Mảnh vườn diện tích ${{a}}$ m$^2$ có một cái ao diện tích ${{b}}$ m$^2$ ở giữa. Phần đất còn lại rộng bao nhiêu mét vuông?
+\begin{tikzpicture}
+\draw (0,0) rectangle (3.6,2.2);
+\draw[fill=gray!30] (1.2,.7) rectangle (2.4,1.5);
+\end{tikzpicture}
+\shortans{{{a-b}}}
+\saithuong{{{a+b}}}{Ao nằm trong vườn nên cần trừ đi.}
+\loigiai{Phần đất còn lại rộng ${{a}}-{{b}}={{a-b}}$ m$^2$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Muốn tính diện tích hình bên, em chia thành hai hình nào?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){p0}
+\tkzDefPoint(3.6,0){p1}
+\tkzDefPoint(3.6,1.2){p2}
+\tkzDefPoint(1.5,1.2){p3}
+\tkzDefPoint(1.5,2.7){p4}
+\tkzDefPoint(0,2.7){p5}
+\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)
+\end{tikzpicture}
+\choice{\True Hai hình chữ nhật}{Hai hình thoi \sai{Các góc trong hình đều vuông.}}{Hai hình bình hành không có góc vuông \sai{Các góc trong hình đều vuông.}}
+\loigiai{Kẻ thêm một đoạn thẳng là được hai hình chữ nhật.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(11, 20)
+Lục giác đều được chia thành hai hình \dien{thang cân} bằng nhau. Mỗi hình rộng ${{a}}$ cm$^2$ thì lục giác rộng \dien{${{2*a}}$} cm$^2$.
+\begin{tikzpicture}
+\tkzDefPoint(1.4,0){p0}
+\tkzDefPoint(0.7,1.2124){p1}
+\tkzDefPoint(-0.7,1.2124){p2}
+\tkzDefPoint(-1.4,0){p3}
+\tkzDefPoint(-0.7,-1.2124){p4}
+\tkzDefPoint(0.7,-1.2124){p5}
+\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)
+\tkzDrawSegments(p0,p3)
+\end{tikzpicture}
+\thenhieu{thoi}{${{a}}$}
+\loigiai{Đường chéo chính chia lục giác đều thành hai hình thang cân bằng nhau.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(2, 3, 5, 10)
+Hình bên gồm $3$ hình vuông cạnh ${{a}}$ cm. Tính diện tích cả hình theo xentimét vuông.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){p0}
+\tkzDefPoint(2.4,0){p1}
+\tkzDefPoint(2.4,1.2){p2}
+\tkzDefPoint(1.2,1.2){p3}
+\tkzDefPoint(1.2,2.4){p4}
+\tkzDefPoint(0,2.4){p5}
+\tkzDefPoint(1.2,0){q}
+\tkzDefPoint(0,1.2){r}
+\tkzDrawPolygon(p0,p1,p2,p3,p4,p5)
+\tkzDrawSegments(q,p3 r,p3)
+\end{tikzpicture}
+\shortans{{{3*a*a}}}
+\saithuong{{{a*a}}}{Đó mới là diện tích một hình vuông.}
+\loigiai{Mỗi hình vuông rộng ${{a*a}}$ cm$^2$, cả hình rộng $3\cdot {{a*a}}={{3*a*a}}$ cm$^2$.}
+\end{exfb}
+
+\mannho{Đếm gạch, tính độ dài hàng rào}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(12, 15, 20, 21, 25)
+Nền nhà rộng ${{a}}$ m$^2$. Mỗi mét vuông cần $4$ viên gạch. Cần bao nhiêu viên gạch?
+\shortans{{{4*a}}}
+\saithuong{{{a+4}}}{Cần nhân số mét vuông với số viên mỗi mét vuông.}
+\loigiai{Cần ${{a}}\cdot 4={{4*a}}$ viên gạch.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(10, 11, 20, 30, 50)
+Bức tường có diện tích ${{6*a}}$ dm$^2$. Mỗi viên gạch rộng $6$ dm$^2$. Cần bao nhiêu viên để ốp kín?
+\shortans{{{a}}}
+\saithuong{{{6*a-6}}}{Cần chia diện tích tường cho diện tích một viên.}
+\loigiai{Cần ${{6*a}}:6={{a}}$ viên gạch.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(5, 12)
+Trải cỏ nhân tạo kín sân ${{4*a}}$ m$^2$ bằng các tấm hình vuông cạnh $2$ m. Chạm vào dòng sai.
+\dong{Mỗi tấm cỏ rộng $2\cdot 2=4$ m$^2$.}
+\dongsai{Số tấm cỏ là ${{4*a}}:2={{2*a}}$ tấm.}{Cần chia cho diện tích một tấm, không chia cho cạnh.}
+\loigiai{Số tấm cỏ là ${{4*a}}:4={{a}}$ tấm.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(24, 28, 30, 36, 40)
+Hàng rào quanh vườn dài ${{a}}$ m, chừa lối vào $2$ m. Phần phải rào dài bao nhiêu mét?
+\shortans{{{a-2}}}
+\saithuong{{{a+2}}}{Lối vào không cần rào nên phải trừ đi.}
+\loigiai{Phần phải rào dài ${{a}}-2={{a-2}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(18, 22, 26, 32, 45)
+Rào quanh vườn hết ${{a}}$ m lưới, mỗi mét giá $10$ nghìn đồng. Hết bao nhiêu nghìn đồng?
+\shortans{{{10*a}}}
+\saithuong{{{a+10}}}{Cần nhân số mét với giá mỗi mét.}
+\loigiai{Hết ${{a}}\cdot 10={{10*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nền rộng $24$ m$^2$. Nối mỗi loại gạch với số viên cần dùng.
+\pair{Mỗi viên rộng $1$ m$^2$}{$24$ viên}
+\pair{Mỗi viên rộng $2$ m$^2$}{$12$ viên}
+\pair{Mỗi viên rộng $4$ m$^2$}{$6$ viên}
+\loigiai{Lấy $24$ chia cho diện tích một viên.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(3, 8)
+Một người lát được $5$ m$^2$ nền mỗi giờ. Lát ${{5*a}}$ m$^2$ hết bao nhiêu giờ?
+\choice{\True ${{a}}$ giờ}{${{25*a}}$ giờ \sai{Cần chia tổng diện tích cho phần làm được mỗi giờ.}}{${{5*a-5}}$ giờ \sai{Cần chia, không trừ.}}
+\loigiai{Hết ${{5*a}}:5={{a}}$ giờ.}
+\end{ex}
+
+\mannho{Bài toán hai bước}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(7, 10)
+%@ b = chon(3, 5)
+%@ dieukien: a*b != 2*a+2*b
+Vườn hình chữ nhật có hai cạnh ${{a}}$ m và ${{b}}$ m, chừa cổng rộng $2$ m. Hàng rào dài bao nhiêu mét?
+\begin{tikzpicture}
+\tkzDefPoint(-1.54,-0.84){D}
+\tkzDefPoint(1.54,-0.84){C}
+\tkzDefPoint(1.54,0.84){B}
+\tkzDefPoint(-1.54,0.84){A}
+\tkzDrawPolygon(D,C,B,A)
+\end{tikzpicture}
+\shortans{{{2*a+2*b-2}}}
+\saithuong{{{2*a+2*b}}}{Cổng không cần rào.}
+\saithuong{{{a*b-2}}}{Hàng rào chạy quanh mép nên cần chu vi.}
+\loigiai{Chu vi là ${{2*a+2*b}}$ m. Hàng rào dài ${{2*a+2*b}}-2={{2*a+2*b-2}}$ m.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(5, 6, 10)
+Nền nhà hình chữ nhật có hai cạnh ${{a}}$ m và $4$ m. Mỗi viên gạch rộng $1$ m$^2$, giá $100$ nghìn đồng. Tiền gạch hết bao nhiêu nghìn đồng?
+\shortans{{{400*a}}}
+\saithuong{{{4*a}}}{Đó mới là số viên gạch.}
+\loigiai{Cần ${{a}}\cdot 4={{4*a}}$ viên. Tiền gạch là ${{4*a}}\cdot 100={{400*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ h = ngaunhien(5, 9)
+Sân hình thang có hai đáy $8$ m và $12$ m, chiều cao ${{h}}$ m. Trồng cỏ kín sân thì cần bao nhiêu mét vuông cỏ?
+\begin{tikzpicture}
+\tkzDefPoint(0.9,1.6){A}
+\tkzDefPoint(2.5,1.6){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDefPoint(0.9,0){H}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegments[dashed](A,H)
+\tkzMarkRightAngle[size=.2](A,H,C)
+\end{tikzpicture}
+\shortans{{{10*h}}}
+\saithuong{{{20*h}}}{Diện tích hình thang còn phải chia cho $2$.}
+\loigiai{Diện tích sân là $(8+12)\cdot {{h}}:2={{10*h}}$ m$^2$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(5, 9)
+Mảnh đất hình chữ nhật có hai cạnh $10$ m và ${{a}}$ m. Đào một cái ao hình vuông cạnh $3$ m bên trong. Đất còn lại rộng bao nhiêu mét vuông?
+\shortans{{{10*a-9}}}
+\saithuong{{{10*a}}}{Còn phải trừ diện tích ao.}
+\saithuong{{{10*a-12}}}{Diện tích ao là $3\cdot 3$, không phải chu vi ao.}
+\loigiai{Mảnh đất rộng ${{10*a}}$ m$^2$, ao rộng $9$ m$^2$. Còn lại ${{10*a}}-9={{10*a-9}}$ m$^2$.}
+\end{exfb}
+
+\end{tram}
