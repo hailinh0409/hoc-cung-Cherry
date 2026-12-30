@@ -1,0 +1,1013 @@
+% =====================================================================
+% Toán 6 · Chương VIII. Những hình hình học cơ bản
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b37 · phan: hinh-hoc
+% =====================================================================
+\chude{Số đo góc}
+
+\begin{tram}{Đo góc bằng thước đo góc}
+\muctieu{Đặt thước đo góc đúng cách, chọn đúng vòng số và đọc số đo góc.}
+\yccd{6.P4 · Nhận biết được khái niệm số đo góc; đo được góc bằng thước đo góc.}
+\kinang{k6-b37:1}
+
+\mannho{Đặt thước đúng}
+
+\begin{exsx}
+\muc{1}
+Đo góc $xOy$ bằng thước đo góc. Xếp các bước.
+\buoc{Đặt tâm thước trùng với đỉnh $O$}
+\buoc{Xoay thước để tia $Ox$ đi qua vạch $0$}
+\buoc{Đọc số ở vạch mà tia $Oy$ đi qua}
+\loigiai{Đặt đúng tâm và vạch $0$ rồi mới đọc số.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+Khi đo góc $xOy$, tâm của thước đặt ở đâu?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.6,0){tx}
+\tkzDefPoint(1.671,1.992){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\choice{\True Trùng với đỉnh $O$}{Trên cạnh $Ox$, cách xa $O$ \sai{Khi đó hai cạnh không xuất phát từ tâm thước.}}
+\loigiai{Hai cạnh của góc xuất phát từ $O$ nên tâm thước phải trùng với $O$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Khi đo góc, một cạnh của góc phải đi qua vạch \dien{$0$}.
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){tx}
+\tkzDefPoint(2.635,3.141){ty}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tx)
+\tkzDrawSegment[red,thick](O,ty)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\thenhieu{$90$}{$50$}
+\loigiai{Một cạnh đi qua vạch $0$ thì cạnh kia chỉ số đo của góc.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Bạn Hà đo góc $xAy$ như hình, tâm thước là $O$. Bạn đặt thước đúng chưa?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1.3,0){A}
+\tkzDefPoint(4.3,0){tx}
+\tkzDefPoint(2.326,3.853){ty}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](A,tx)
+\tkzDrawSegment[red,thick](A,ty)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O,A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoints[below](A)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\choice{\True Chưa đúng}{Đúng rồi \sai{Tâm $O$ của thước chưa trùng với đỉnh $A$.}}
+\loigiai{Tâm thước phải trùng với đỉnh $A$ của góc.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào câu sai về cách đo góc.
+\dong{Tâm thước trùng với đỉnh góc.}
+\dong{Một cạnh đi qua vạch $0$.}
+\dongsai{Cạnh còn lại phải đi qua vạch $180$.}{Cạnh còn lại đi qua vạch nào thì đọc số ở vạch đó.}
+\loigiai{Chỉ góc bẹt mới có cạnh còn lại đi qua vạch $180$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi dụng cụ với việc nó làm được.
+\pair{Thước đo góc}{Đo góc}
+\pair{Thước có vạch chia xăng-ti-mét}{Đo độ dài đoạn thẳng}
+\pair{Compa}{Vẽ đường tròn}
+\loigiai{Số đo góc tính theo độ, đo bằng thước đo góc.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Góc $xOy$ có số đo $50$ độ. Ta viết $\widehat{xOy}=$ \dien{$50^\circ$}.
+\thenhieu{$50$ cm}{$50$}
+\loigiai{Đơn vị đo góc là độ, kí hiệu là $^\circ$.}
+\end{exdien}
+
+\mannho{Đọc số đo}
+
+\begin{exfb}
+\muc{1}
+Góc $xOy$ có số đo bao nhiêu độ?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){tx}
+\tkzDefPoint(3.141,2.635){ty}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tx)
+\tkzDrawSegment[red,thick](O,ty)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\shortans{40}
+\saithuong{140}{Tia $Ox$ đi qua số $0$ ở vòng trong nên đọc số ở vòng trong.}
+\loigiai{$Ox$ đi qua số $0$ ở vòng trong, $Oy$ đi qua số $40$ ở vòng trong nên $\widehat{xOy}=40^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Góc $aOb$ có số đo bao nhiêu độ?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){ta}
+\tkzDefPoint(-1.402,3.853){tb}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,ta)
+\tkzDrawSegment[red,thick](O,tb)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\end{tikzpicture}
+\shortans{110}
+\saithuong{70}{Tia $Oa$ đi qua số $0$ ở vòng trong nên đọc số ở vòng trong.}
+\loigiai{$Ob$ đi qua số $110$ ở vòng trong nên $\widehat{aOb}=110^\circ$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Góc $mOn$ có số đo bao nhiêu độ?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-4.1,0){tm}
+\tkzDefPoint(-2.05,3.551){tn}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tm)
+\tkzDrawSegment[red,thick](O,tn)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\end{tikzpicture}
+\shortans{60}
+\saithuong{120}{Tia $Om$ đi qua số $0$ ở vòng ngoài nên đọc số ở vòng ngoài.}
+\loigiai{$Om$ đi qua số $0$ ở vòng ngoài, $On$ đi qua số $60$ ở vòng ngoài nên $\widehat{mOn}=60^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Góc $uOv$ có số đo bao nhiêu?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-4.1,0){tu}
+\tkzDefPoint(2.635,3.141){tv}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tu)
+\tkzDrawSegment[red,thick](O,tv)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tu){$u$}
+\tkzLabelPoint[above](tv){$v$}
+\end{tikzpicture}
+\choice{\True $130^\circ$}{$50^\circ$ \sai{Tia $Ou$ đi qua số $0$ ở vòng ngoài nên đọc số ở vòng ngoài.}}
+\loigiai{$Ou$ đi qua số $0$ ở vòng ngoài, $Ov$ đi qua số $130$ ở vòng ngoài.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Góc $xOy$ có số đo là \dien{$90^\circ$}.
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){tx}
+\tkzDefPoint(0,4.1){ty}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tx)
+\tkzDrawSegment[red,thick](O,ty)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\thenhieu{$180^\circ$}{$0^\circ$}
+\loigiai{$Oy$ đi qua số $90$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Vạch nhỏ nằm chính giữa hai vạch ghi số. Góc $zOt$ có số đo bao nhiêu độ?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){tz}
+\tkzDefPoint(1.061,3.96){tt}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tz)
+\tkzDrawSegment[red,thick](O,tt)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tz){$z$}
+\tkzLabelPoint[above](tt){$t$}
+\end{tikzpicture}
+\shortans{75}
+\saithuong{105}{Tia $Oz$ đi qua số $0$ ở vòng trong nên đọc số ở vòng trong.}
+\saithuong{85}{$Ot$ nằm chính giữa số $70$ và số $80$ ở vòng trong.}
+\loigiai{$Ot$ nằm chính giữa số $70$ và số $80$ nên $\widehat{zOt}=75^\circ$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi góc với số đo.
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){tx}
+\tkzDefPoint(3.551,2.05){ta}
+\tkzDefPoint(0.712,4.038){tb}
+\tkzDefPoint(-3.551,2.05){tc}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tx)
+\tkzDrawSegment[red,thick](O,ta)
+\tkzDrawSegment[red,thick](O,tb)
+\tkzDrawSegment[red,thick](O,tc)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\end{tikzpicture}
+\pair{$\widehat{xOa}$}{$30^\circ$}
+\pair{$\widehat{xOb}$}{$80^\circ$}
+\pair{$\widehat{xOc}$}{$150^\circ$}
+\loigiai{$Ox$ đi qua số $0$ ở vòng trong nên đọc số ở vòng trong.}
+\end{exmatch}
+
+\mannho{Chọn đúng vòng số}
+
+\begin{ex}
+\muc{2}
+Tia $Ox$ đi qua số $0$ ở vòng ngoài. Đọc số đo góc $xOy$ ở vòng nào?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-4.1,0){tx}
+\tkzDefPoint(-3.141,2.635){ty}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tx)
+\tkzDrawSegment[red,thick](O,ty)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\choice{\True Vòng ngoài}{Vòng trong \sai{Phải đọc cùng vòng có số $0$ mà $Ox$ đi qua.}}
+\loigiai{Cạnh đầu đi qua số $0$ của vòng nào thì đọc số ở vòng đó.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(30, 40, 60, 70, 110, 120)
+Một vạch trên thước ghi hai số. Vòng trong ghi ${{a}}$, vòng ngoài ghi số nào?
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Hai số ở cùng một vạch có tổng bằng $180$.}
+\loigiai{Hai số ở cùng một vạch có tổng bằng $180$, nên vòng ngoài ghi $180-{{a}}={{180-a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = chon(100, 120, 130, 150)
+Bạn Mai đọc nhầm vòng số nên được $\widehat{xOy}={{a}}^\circ$. Số đo đúng là \dien{${{180-a}}^\circ$}.
+\thenhieu{${{a}}^\circ$}{${{180-a+10}}^\circ$}
+\loigiai{Hai số ở cùng một vạch có tổng bằng $180$ nên $\widehat{xOy}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+$\widehat{xOy}$ được đo như hình. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=1.1]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(4.1,0){tx}
+\tkzDefPoint(-2.635,3.141){ty}
+\draw[fill=cyan!10] (3.5,-.55)--(3.5,0) arc (0:180:3.5)--(-3.5,-.55)--cycle;
+\draw[gray] (2.05,0) arc (0:180:2.05) (-3.5,0)--(3.5,0);
+\foreach \a in {0,10,...,180} \draw (\a:3.5)--(\a:3.33) (\a:2.05)--(\a:2.17);
+\foreach \a in {5,15,...,175} \draw (\a:3.5)--(\a:3.4);
+\tkzDrawSegment[red,thick](O,tx)
+\tkzDrawSegment[red,thick](O,ty)
+\foreach \a [evaluate=\a as \b using int(180-\a)] in {0,10,...,180} {\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:2.4){$\a$};\node[font=\scriptsize,rotate=\a-90,fill=cyan!10,inner sep=.6pt] at (\a:3.1){$\b$};}
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\dong{$Ox$ đi qua số $0$ ở vòng trong.}
+\dongsai{$Oy$ đi qua vạch $130$ và $50$, lấy số $50$.}{$Ox$ ở số $0$ vòng trong nên phải lấy số ở vòng trong.}
+\loigiai{Số ở vòng trong là $130$ nên $\widehat{xOy}=130^\circ$.}
+\end{exloi}
+
+\begin{expl}
+\muc{2}
+Góc trong hình rộng hơn góc vuông. Số đo nào có thể đúng?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.6,0){tx}
+\tkzDefPoint(-1.3,2.252){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\nhom{Có thể đúng}{$120^\circ$}
+\nhom{Chắc chắn sai}{$60^\circ$ \sai{Số đo này nhỏ hơn $90^\circ$, còn góc trong hình rộng hơn góc vuông.}}{$45^\circ$ \sai{Số đo này nhỏ hơn $90^\circ$, còn góc trong hình rộng hơn góc vuông.}}
+\loigiai{Nhìn góc rộng hay hẹp hơn góc vuông giúp phát hiện đọc nhầm vòng số.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 35, 55, 80)
+Bạn Tú đọc nhầm vòng số nên được góc $A$ bằng ${{a}}^\circ$. Góc $A$ có số đo đúng là bao nhiêu độ?
+\shortans{{{180-a}}}
+\saithuong{{{a}}}{Đây là số ở vòng bị đọc nhầm.}
+\loigiai{$\widehat{A}=180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Góc trong hình có số đo là $40^\circ$ hay $140^\circ$?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.511,0.673){tx}
+\tkzDefPoint(1.491,2.13){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\choice{\True $40^\circ$}{$140^\circ$ \sai{Góc này hẹp hơn góc vuông nên số đo nhỏ hơn $90^\circ$.}}
+\loigiai{Góc trong hình hẹp hơn góc vuông.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Phân loại góc}
+\muctieu{Nhận ra góc nhọn, góc vuông, góc tù, góc bẹt theo số đo và theo hình.}
+\yccd{6.P4 · Nhận biết được các góc đặc biệt (góc vuông, góc nhọn, góc tù, góc bẹt).}
+\kinang{k6-b37:2}
+
+\mannho{Nhận ra từ số đo}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(15, 85)
+Góc có số đo ${{a}}^\circ$ là góc gì?
+\choice{\True Góc nhọn}{Góc tù \sai{Góc tù có số đo lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$.}}{Góc vuông \sai{Góc vuông có số đo bằng $90^\circ$.}}
+\loigiai{$0^\circ<{{a}}^\circ<90^\circ$ nên đó là góc nhọn.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(95, 175)
+Nối loại góc với số đo.
+\pair{Góc vuông}{$90^\circ$}
+\pair{Góc bẹt}{$180^\circ$}
+\pair{Góc tù}{${{a}}^\circ$}
+\loigiai{Góc vuông bằng $90^\circ$, góc bẹt bằng $180^\circ$, góc tù lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$.}
+\end{exmatch}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(20, 60)
+%@ b = ngaunhien(110, 170)
+Xếp mỗi số đo vào đúng nhóm.
+\nhom{Góc nhọn}{${{a}}^\circ$}{$89^\circ$ \sai{Số đo này vẫn nhỏ hơn $90^\circ$.}}
+\nhom{Góc tù}{${{b}}^\circ$}{$91^\circ$ \sai{Số đo này đã lớn hơn $90^\circ$.}}
+\loigiai{So sánh từng số đo với $90^\circ$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(95, 175)
+Góc có số đo ${{a}}^\circ$ là góc gì?
+\choice{\True Góc tù}{Góc nhọn \sai{Góc nhọn có số đo nhỏ hơn $90^\circ$.}}{Góc bẹt \sai{Góc bẹt có số đo bằng $180^\circ$.}}
+\loigiai{$90^\circ<{{a}}^\circ<180^\circ$ nên đó là góc tù.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(10, 80)
+%@ b = ngaunhien(100, 170)
+Chạm vào câu sai.
+\dong{Góc ${{a}}^\circ$ là góc nhọn.}
+\dongsai{Góc $90^\circ$ là góc tù.}{Góc có số đo $90^\circ$ có tên riêng.}
+\dong{Góc ${{b}}^\circ$ là góc tù.}
+\loigiai{Góc $90^\circ$ là góc vuông.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Góc có số đo $180^\circ$ là góc \dien{bẹt}.
+\thenhieu{tù}{vuông}
+\loigiai{Góc bẹt có số đo bằng $180^\circ$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Trong các số đo $25^\circ$, $90^\circ$, $88^\circ$, $100^\circ$, $45^\circ$ có bao nhiêu góc nhọn?
+\shortans{3}
+\saithuong{4}{Góc $90^\circ$ là góc vuông, không phải góc nhọn.}
+\loigiai{Các góc nhọn là $25^\circ$, $88^\circ$, $45^\circ$.}
+\end{exfb}
+
+\mannho{Nhận ra từ hình vẽ}
+
+\begin{ex}
+\muc{1}
+Góc trong hình là góc gì?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.561,0.451){tx}
+\tkzDefPoint(-1.838,1.838){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\choice{\True Góc tù}{Góc nhọn \sai{Góc này rộng hơn góc vuông.}}{Góc bẹt \sai{Hai cạnh không tạo thành một đường thẳng.}}
+\loigiai{Góc rộng hơn góc vuông và chưa thành góc bẹt nên là góc tù.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối tên góc với loại góc.
+\begin{tikzpicture}[scale=0.75]
+\tkzDefPoint(0.1,0){A}
+\tkzDefPoint(1.9,0){a0}
+\tkzDefPoint(1.479,1.157){a1}
+\tkzDefPoint(2.5,0){B}
+\tkzDefPoint(4.3,0){b0}
+\tkzDefPoint(2.5,1.8){b1}
+\tkzDefPoint(6.2,0){C}
+\tkzDefPoint(8,0){c0}
+\tkzDefPoint(5.043,1.379){c1}
+\tkzDrawSegment(A,a0)
+\tkzDrawSegment(A,a1)
+\tkzMarkAngle[size=0.45](a0,A,a1)
+\tkzDrawSegment(B,b0)
+\tkzDrawSegment(B,b1)
+\tkzMarkRightAngle[size=.25](b0,B,b1)
+\tkzDrawSegment(C,c0)
+\tkzDrawSegment(C,c1)
+\tkzMarkAngle[size=0.45](c0,C,c1)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\pair{$\widehat{A}$}{Góc nhọn}
+\pair{$\widehat{B}$}{Góc vuông}
+\pair{$\widehat{C}$}{Góc tù}
+\loigiai{So sánh từng góc với góc vuông. Góc $B$ có kí hiệu góc vuông.}
+\end{exmatch}
+
+\begin{exuoc}
+\muc{1}
+Ước lượng số đo góc $xOy$.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.6,0){tx}
+\tkzDefPoint(1.3,2.252){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\thanh{0}{180}{5}{60}{10}
+\donvi{°}
+\loigiai{Góc $xOy$ có số đo $60^\circ$, hẹp hơn góc vuông.}
+\end{exuoc}
+
+\begin{ex}
+\muc{1}
+Góc trong hình là góc gì?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(2.13,1.491){tm}
+\tkzDefPoint(-1.491,2.13){tn}
+\tkzDrawSegment(I,tm)
+\tkzDrawSegment(I,tn)
+\tkzMarkRightAngle[size=.25](tm,I,tn)
+\tkzDrawPoints[fill=black,size=3](I)
+\tkzLabelPoints[below](I)
+\tkzLabelPoint[above](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\end{tikzpicture}
+\choice{\True Góc vuông}{Góc nhọn \sai{Hãy xem kí hiệu ở đỉnh góc.}}{Góc tù \sai{Hãy xem kí hiệu ở đỉnh góc.}}
+\loigiai{Kí hiệu hình vuông nhỏ ở đỉnh cho biết góc vuông.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp ba góc của tam giác $ABC$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.6,0){C}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzMarkRightAngle[size=.25](C,B,A)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\nhom{Góc nhọn}{$\widehat{A}$}{$\widehat{C}$}
+\nhom{Góc vuông}{$\widehat{B}$}
+\loigiai{Góc $B$ có kí hiệu góc vuông; góc $A$ và góc $C$ hẹp hơn góc vuông.}
+\end{expl}
+
+\begin{exuoc}
+\muc{2}
+Ước lượng số đo góc $aOb$.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.6,0){ta}
+\tkzDefPoint(-1.671,1.992){tb}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzMarkAngle[size=0.45](ta,O,tb)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\end{tikzpicture}
+\thanh{0}{180}{5}{130}{10}
+\donvi{°}
+\loigiai{Góc $aOb$ có số đo $130^\circ$, rộng hơn góc vuông.}
+\end{exuoc}
+
+\begin{exdien}
+\muc{2}
+Trong hình thang $ABCD$, góc đỉnh $B$ là góc \dien{tù}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,2){A}
+\tkzDefPoint(4.2,2){B}
+\tkzDefPoint(5.6,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\thenhieu{nhọn}{vuông}
+\loigiai{Góc đỉnh $B$ rộng hơn góc vuông.}
+\end{exdien}
+
+\mannho{Góc của hai kim đồng hồ}
+
+\begin{ex}
+\muc{2}
+Lúc $3$ giờ, hai kim tạo thành góc gì?
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (2);
+\foreach \i in {1,...,12} {\draw (90-30*\i:2)--(90-30*\i:1.85);\node[font=\small] at (90-30*\i:1.6){$\i$};}
+\draw[line width=1.6pt] (0,0)--(0:.95);\draw[line width=.9pt] (0,0)--(90:1.35);\fill (0,0) circle (.07);
+\end{tikzpicture}
+\choice{\True Góc vuông}{Góc nhọn \sai{Hai kim chỉ số $12$ và số $3$, tạo thành góc $90^\circ$.}}{Góc tù \sai{Hai kim chỉ số $12$ và số $3$, tạo thành góc $90^\circ$.}}
+\loigiai{Lúc $3$ giờ, hai kim tạo thành góc $90^\circ$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+Nối giờ đúng với loại góc tạo bởi hai kim.
+\pair{$1$ giờ}{Góc nhọn}
+\pair{$9$ giờ}{Góc vuông}
+\pair{$6$ giờ}{Góc bẹt}
+\loigiai{Kim phút chỉ số $12$; xem kim giờ chỉ số nào rồi so với góc vuông.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Lúc $6$ giờ, góc tạo bởi hai kim có số đo bao nhiêu độ?
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (2);
+\foreach \i in {1,...,12} {\draw (90-30*\i:2)--(90-30*\i:1.85);\node[font=\small] at (90-30*\i:1.6){$\i$};}
+\draw[line width=1.6pt] (0,0)--(-90:.95);\draw[line width=.9pt] (0,0)--(90:1.35);\fill (0,0) circle (.07);
+\end{tikzpicture}
+\shortans{180}
+\saithuong{90}{Hai kim đang nằm trên một đường thẳng.}
+\loigiai{Hai kim là hai tia đối nhau nên tạo thành góc bẹt $180^\circ$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Lúc $5$ giờ, hai kim tạo thành góc gì?
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (2);
+\foreach \i in {1,...,12} {\draw (90-30*\i:2)--(90-30*\i:1.85);\node[font=\small] at (90-30*\i:1.6){$\i$};}
+\draw[line width=1.6pt] (0,0)--(-60:.95);\draw[line width=.9pt] (0,0)--(90:1.35);\fill (0,0) circle (.07);
+\end{tikzpicture}
+\choice{\True Góc tù}{Góc nhọn \sai{Góc này rộng hơn góc lúc $3$ giờ.}}{Góc bẹt \sai{Lúc $6$ giờ hai kim mới tạo thành góc bẹt.}}
+\loigiai{Góc này rộng hơn góc vuông lúc $3$ giờ và hẹp hơn góc bẹt lúc $6$ giờ.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Kim phút chỉ số $12$. Xếp các giờ theo loại góc tạo bởi hai kim.
+\nhom{Góc nhọn}{$2$ giờ}{$11$ giờ}
+\nhom{Góc tù}{$4$ giờ}{$8$ giờ}
+\loigiai{So với góc vuông lúc $3$ giờ và lúc $9$ giờ.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Kim phút chỉ số $12$. Trong các giờ $1$, $2$, $3$, $4$, $5$, có bao nhiêu giờ hai kim tạo thành góc nhọn?
+\shortans{2}
+\saithuong{3}{Lúc $3$ giờ là góc vuông.}
+\loigiai{Lúc $1$ giờ và $2$ giờ, góc hẹp hơn góc vuông.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (2);
+\foreach \i in {1,...,12} {\draw (90-30*\i:2)--(90-30*\i:1.85);\node[font=\small] at (90-30*\i:1.6){$\i$};}
+\draw[line width=1.6pt] (0,0)--(-210:.95);\draw[line width=.9pt] (0,0)--(90:1.35);\fill (0,0) circle (.07);
+\end{tikzpicture}
+\dong{Lúc $10$ giờ, hai kim tạo thành góc nhọn.}
+\dong{Lúc $9$ giờ, hai kim tạo thành góc vuông.}
+\dongsai{Lúc $7$ giờ, hai kim tạo thành góc nhọn.}{Góc lúc $7$ giờ rộng hơn góc vuông lúc $9$ giờ.}
+\loigiai{Lúc $7$ giờ, hai kim tạo thành góc tù.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{So sánh hai góc}
+\muctieu{So sánh hai góc nhờ số đo của chúng.}
+\yccd{6.P4 · Nhận biết được khái niệm số đo góc; so sánh được hai góc.}
+\kinang{k6-b37:3}
+
+\mannho{So sánh nhờ số đo}
+
+\begin{exdien}
+\muc{1}
+Kéo dấu đúng vào ô trống.\\ $\widehat{A}$ \dien{$<$} $\widehat{B}$
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){a0}
+\tkzDefPoint(1.532,1.286){a1}
+\tkzDefPoint(4.6,0){B}
+\tkzDefPoint(6.6,0){b0}
+\tkzDefPoint(5.284,1.879){b1}
+\tkzDrawSegment(A,a0)
+\tkzDrawSegment(A,a1)
+\tkzMarkAngle[size=0.45](a0,A,a1)
+\node at (0.94,0.342) {$40^\circ$};
+\tkzDrawSegment(B,b0)
+\tkzDrawSegment(B,b1)
+\tkzMarkAngle[size=0.45](b0,B,b1)
+\node at (5.296,0.488) {$70^\circ$};
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[below](B)
+\end{tikzpicture}
+\thenhieu{$>$}{$=$}
+\loigiai{$40^\circ<70^\circ$ nên $\widehat{A}<\widehat{B}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(40, 150)
+Biết $\widehat{M}={{a}}^\circ$, $\widehat{N}={{a-15}}^\circ$. Góc nào lớn hơn?
+\choice{\True $\widehat{M}$}{$\widehat{N}$ \sai{Góc có số đo lớn hơn thì lớn hơn.}}
+\loigiai{${{a}}^\circ>{{a-15}}^\circ$ nên $\widehat{M}>\widehat{N}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(25, 155)
+Biết $\widehat{xOy}={{a}}^\circ$, $\widehat{zIt}={{a}}^\circ$. Kéo dấu đúng vào ô trống.\\ $\widehat{xOy}$ \dien{$=$} $\widehat{zIt}$
+\thenhieu{$>$}{$<$}
+\loigiai{Hai góc có số đo bằng nhau thì bằng nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hai góc trong hình đều có số đo $50^\circ$, nhưng cạnh của góc $B$ vẽ dài hơn. So sánh hai góc.
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.3,0){a0}
+\tkzDefPoint(0.836,0.996){a1}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(5.5,0){b0}
+\tkzDefPoint(4.464,2.222){b1}
+\tkzDrawSegment(A,a0)
+\tkzDrawSegment(A,a1)
+\tkzMarkAngle[size=0.45](a0,A,a1)
+\tkzDrawSegment(B,b0)
+\tkzDrawSegment(B,b1)
+\tkzMarkAngle[size=0.45](b0,B,b1)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[below](B)
+\end{tikzpicture}
+\choice{\True $\widehat{A}=\widehat{B}$}{$\widehat{A}<\widehat{B}$ \sai{Cạnh của góc là tia, vẽ dài hay ngắn không làm đổi số đo.}}
+\loigiai{Số đo hai góc bằng nhau nên hai góc bằng nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(20, 120)
+Biết $\widehat{A}={{a}}^\circ$, $\widehat{B}={{a+20}}^\circ$, $\widehat{C}={{a}}^\circ$. Chạm vào câu sai.
+\dong{$\widehat{A}=\widehat{C}$}
+\dongsai{$\widehat{A}>\widehat{B}$}{Hãy so sánh hai số đo ${{a}}$ và ${{a+20}}$.}
+\dong{$\widehat{B}>\widehat{C}$}
+\loigiai{${{a}}^\circ<{{a+20}}^\circ$ nên $\widehat{A}<\widehat{B}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(30, 40, 50)
+%@ b = chon(75, 85, 95)
+Góc $A$ bằng ${{a}}^\circ$, góc $B$ bằng ${{b}}^\circ$. Góc $B$ lớn hơn góc $A$ bao nhiêu độ?
+\shortans{{{b-a}}}
+\saithuong{{{a+b}}}{Hỏi lớn hơn bao nhiêu thì phải trừ.}
+\loigiai{${{b}}^\circ-{{a}}^\circ={{b-a}}^\circ$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Kéo dấu đúng vào ô trống.\\ $\widehat{ABC}$ \dien{$>$} $\widehat{ACB}$
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,2.2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.6,0){C}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzMarkAngle[size=0.35](C,B,A)
+\tkzMarkAngle[size=0.6](A,C,B)
+\node at (.72,.42) {$66^\circ$};\node at (3.35,.27) {$31^\circ$};
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\thenhieu{$<$}{$=$}
+\loigiai{$66^\circ>31^\circ$ nên $\widehat{ABC}>\widehat{ACB}$.}
+\end{exdien}
+
+\mannho{Sắp xếp các góc}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(30, 140)
+$\widehat{A}={{a}}^\circ$, $\widehat{B}={{a+30}}^\circ$, $\widehat{C}={{a-10}}^\circ$. Xếp từ bé đến lớn.
+\buoc{$\widehat{C}$}
+\buoc{$\widehat{A}$}
+\buoc{$\widehat{B}$}
+\loigiai{${{a-10}}^\circ<{{a}}^\circ<{{a+30}}^\circ$.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+Góc nào lớn nhất?
+\begin{tikzpicture}[scale=0.75]
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(3.2,0){a0}
+\tkzDefPoint(1.087,1.773){a1}
+\tkzDefPoint(3.8,0){B}
+\tkzDefPoint(5.6,0){b0}
+\tkzDefPoint(5.274,1.032){b1}
+\tkzDefPoint(6.2,0){C}
+\tkzDefPoint(8,0){c0}
+\tkzDefPoint(6.666,1.739){c1}
+\tkzDrawSegment(A,a0)
+\tkzDrawSegment(A,a1)
+\tkzMarkAngle[size=0.45](a0,A,a1)
+\tkzDrawSegment(B,b0)
+\tkzDrawSegment(B,b1)
+\tkzMarkAngle[size=0.45](b0,B,b1)
+\tkzDrawSegment(C,c0)
+\tkzDrawSegment(C,c1)
+\tkzMarkAngle[size=0.45](c0,C,c1)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\choice{\True $\widehat{A}$}{$\widehat{B}$ \sai{Góc này hẹp hơn góc vuông.}}{$\widehat{C}$ \sai{Góc này hẹp hơn góc vuông.}}
+\loigiai{Chỉ có góc $A$ rộng hơn góc vuông.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+Xếp các loại góc từ bé đến lớn.
+\buoc{Góc nhọn}
+\buoc{Góc vuông}
+\buoc{Góc tù}
+\loigiai{Góc nhọn nhỏ hơn $90^\circ$, góc vuông bằng $90^\circ$, góc tù lớn hơn $90^\circ$.}
+\end{exsx}
+
+\begin{exsx}
+\muc{2}
+Xếp ba góc trong hình từ bé đến lớn.
+\begin{tikzpicture}[scale=0.75]
+\tkzDefPoint(1.4,0){M}
+\tkzDefPoint(3.2,0){m0}
+\tkzDefPoint(0.5,1.559){m1}
+\tkzDefPoint(3.8,0){N}
+\tkzDefPoint(5.6,0){n0}
+\tkzDefPoint(4.957,1.379){n1}
+\tkzDefPoint(6.2,0){P}
+\tkzDefPoint(8,0){p0}
+\tkzDefPoint(6.2,1.8){p1}
+\tkzDrawSegment(M,m0)
+\tkzDrawSegment(M,m1)
+\tkzMarkAngle[size=0.45](m0,M,m1)
+\tkzDrawSegment(N,n0)
+\tkzDrawSegment(N,n1)
+\tkzMarkAngle[size=0.45](n0,N,n1)
+\tkzDrawSegment(P,p0)
+\tkzDrawSegment(P,p1)
+\tkzMarkRightAngle[size=.25](p0,P,p1)
+\tkzDrawPoints[fill=black,size=3](M,N,P)
+\tkzLabelPoints[below](M)
+\tkzLabelPoints[below](N)
+\tkzLabelPoints[below](P)
+\end{tikzpicture}
+\buoc{$\widehat{N}$}
+\buoc{$\widehat{P}$}
+\buoc{$\widehat{M}$}
+\loigiai{$N$ là đỉnh góc nhọn, $P$ là đỉnh góc vuông, $M$ là đỉnh góc tù.}
+\end{exsx}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(20, 80)
+%@ b = ngaunhien(100, 170)
+Bạn An xếp các góc từ bé đến lớn. Chạm vào dòng sai.
+\dong{${{a}}^\circ<90^\circ$}
+\dongsai{${{b}}^\circ<90^\circ$}{${{b}}$ lớn hơn $90$.}
+\dong{$90^\circ<180^\circ$}
+\loigiai{Thứ tự đúng là ${{a}}^\circ$, $90^\circ$, ${{b}}^\circ$, $180^\circ$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(20, 120)
+Trong ba góc ${{a}}^\circ$, ${{a+45}}^\circ$, ${{a+20}}^\circ$, góc lớn nhất là góc \dien{${{a+45}}^\circ$}.
+\thenhieu{${{a+20}}^\circ$}{${{a}}^\circ$}
+\loigiai{${{a}}<{{a+20}}<{{a+45}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(50, 70)
+Trong các góc $72^\circ$, $115^\circ$, $90^\circ$, $48^\circ$, $150^\circ$, có bao nhiêu góc lớn hơn góc ${{a}}^\circ$?
+\shortans{4}
+\saithuong{5}{Góc $48^\circ$ nhỏ hơn góc ${{a}}^\circ$.}
+\loigiai{Bốn góc $72^\circ$, $115^\circ$, $90^\circ$, $150^\circ$ đều lớn hơn góc ${{a}}^\circ$.}
+\end{exfb}
+
+\mannho{So với góc vuông, góc bẹt}
+
+\begin{ex}
+\muc{2}
+Góc nhọn và góc tù, góc nào lớn hơn?
+\choice{\True Góc tù}{Góc nhọn \sai{Góc nhọn nhỏ hơn góc vuông, góc tù lớn hơn góc vuông.}}
+\loigiai{Góc nhọn $<90^\circ<$ góc tù.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(15, 85)
+Xếp mỗi góc khi so với góc vuông.
+\nhom{Nhỏ hơn góc vuông}{Góc nhọn}{Góc ${{a}}^\circ$}
+\nhom{Lớn hơn góc vuông}{Góc tù}{Góc bẹt}
+\loigiai{Góc vuông có số đo $90^\circ$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(20, 30, 50, 60, 70)
+Góc $A$ bằng ${{a}}^\circ$. Góc $A$ nhỏ hơn góc vuông bao nhiêu độ?
+\shortans{{{90-a}}}
+\saithuong{{{180-a}}}{Đó là khi so với góc bẹt. Góc vuông có số đo $90^\circ$.}
+\loigiai{$90^\circ-{{a}}^\circ={{90-a}}^\circ$.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+So sánh hai góc.
+\luon{Góc tù lớn hơn góc vuông}
+\cokhi{Góc nhọn này lớn hơn góc nhọn kia \sai{Góc $70^\circ$ lớn hơn góc $30^\circ$, nhưng góc $20^\circ$ thì không}}
+\khong{Góc tù lớn hơn góc bẹt}
+\loigiai{Góc tù lớn hơn $90^\circ$ nhưng nhỏ hơn $180^\circ$.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(100, 110, 120, 150)
+Góc $B$ bằng ${{a}}^\circ$. Góc $B$ nhỏ hơn góc bẹt bao nhiêu độ?
+\shortans{{{180-a}}}
+\saithuong{{{a-90}}}{Đó là phần lớn hơn góc vuông. Góc bẹt có số đo $180^\circ$.}
+\loigiai{$180^\circ-{{a}}^\circ={{180-a}}^\circ$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(95, 170)
+Góc $C$ là góc tù. Chạm vào số đo không thể là của góc $C$.
+\dong{${{a}}^\circ$}
+\dongsai{$85^\circ$}{Góc tù lớn hơn góc vuông.}
+\dong{$179^\circ$}
+\loigiai{Góc tù có số đo lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Một góc lớn hơn góc vuông và nhỏ hơn góc bẹt. Đó là góc gì?
+\choice{\True Góc tù}{Góc nhọn \sai{Góc nhọn nhỏ hơn góc vuông.}}
+\loigiai{Số đo nằm giữa $90^\circ$ và $180^\circ$ nên đó là góc tù.}
+\end{ex}
+
+\end{tram}

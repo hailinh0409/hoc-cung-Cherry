@@ -1,0 +1,913 @@
+% =====================================================================
+% Toán 6 · Chương VIII. Những hình hình học cơ bản
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b34 · phan: hinh-hoc
+% =====================================================================
+\chude{Đoạn thẳng. Độ dài đoạn thẳng}
+
+\begin{tram}{Đo và so sánh độ dài đoạn thẳng}
+\muctieu{Phân biệt đoạn thẳng, tia, đường thẳng; đọc độ dài trên thước và so sánh hai đoạn thẳng.}
+\yccd{6.P3 · Nhận biết được khái niệm đoạn thẳng, độ dài đoạn thẳng.}
+\kinang{k6-b34:1}
+
+\mannho{Đoạn thẳng, tia, đường thẳng}
+
+\begin{ex}
+\muc{1}
+Hình vẽ cho ta hình nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(2.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\choice{\True Đoạn thẳng $AB$}{Tia $AB$ \sai{Hình bị giới hạn ở cả hai phía $A$ và $B$.}}{Đường thẳng $AB$ \sai{Hình bị giới hạn ở cả hai phía $A$ và $B$.}}
+\loigiai{Đoạn thẳng $AB$ gồm hai điểm $A$, $B$ và các điểm nằm giữa $A$ và $B$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối tên với hình được vẽ.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.8,0){B}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(2.8,0){z2}
+\tkzDefPoint(0,-1.1){C}
+\tkzDefPoint(2.8,-1.1){D}
+\tkzDefPoint(0,-1.1){z3}
+\tkzDefPoint(3.8,-1.1){z4}
+\tkzDefPoint(0,-2.2){E}
+\tkzDefPoint(2.8,-2.2){F}
+\tkzDefPoint(-1,-2.2){z5}
+\tkzDefPoint(3.8,-2.2){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D,E,F)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\pair{Đoạn thẳng}{$AB$}
+\pair{Tia}{$CD$}
+\pair{Đường thẳng}{$EF$}
+\loigiai{Đoạn thẳng bị giới hạn ở hai phía, tia bị giới hạn ở một phía, đường thẳng không bị giới hạn.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Hai mút của đoạn thẳng $MN$ là $M$ và \dien{$N$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.6,0){P}
+\tkzDefPoint(4,0){N}
+\tkzDrawSegment(M,N)
+\tkzDrawPoints[fill=black,size=3](M,P,N)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](N)
+\end{tikzpicture}
+\thenhieu{$P$}
+\loigiai{$P$ chỉ là điểm nằm giữa hai mút $M$ và $N$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Có bao nhiêu đoạn thẳng trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(3.8,0){C}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Đoạn thẳng $AB$ và đoạn thẳng $BA$ là một.}
+\loigiai{Ba đoạn thẳng là $AB$, $BC$ và $CA$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Điểm nào thuộc đoạn thẳng $AB$?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(1.4,0){A}
+\tkzDefPoint(3,0){D}
+\tkzDefPoint(4.4,0){B}
+\tkzDefPoint(5.6,0){E}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(6.2,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](C,A,D,B,E)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](E)
+\end{tikzpicture}
+\nhom{Thuộc đoạn thẳng $AB$}{$A$}{$D$}{$B$}
+\nhom{Không thuộc}{$C$ \sai{$C$ nằm ngoài, bên trái mút $A$.}}{$E$ \sai{$E$ nằm ngoài, bên phải mút $B$.}}
+\loigiai{Đoạn thẳng $AB$ gồm hai mút $A$, $B$ và các điểm nằm giữa chúng.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu đoạn thẳng trong hình, kể cả đoạn thẳng $PQ$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(1.8,0){M}
+\tkzDefPoint(3.2,0){N}
+\tkzDefPoint(5,0){Q}
+\tkzDrawSegment(P,Q)
+\tkzDrawPoints[fill=black,size=3](P,M,N,Q)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Còn những đoạn thẳng dài hơn như $PN$, $MQ$, $PQ$.}
+\saithuong{4}{Đó là số điểm, chưa phải số đoạn thẳng.}
+\loigiai{Từ $P$ có $3$, từ $M$ thêm $2$, từ $N$ thêm $1$ đoạn thẳng. Tất cả $3+2+1=6$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2,0){K}
+\tkzDefPoint(4.4,0){I}
+\tkzDrawSegment(H,I)
+\tkzDrawPoints[fill=black,size=3](H,K,I)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\dong{$K$ thuộc đoạn thẳng $HI$.}
+\dongsai{$I$ thuộc đoạn thẳng $HK$.}{$I$ nằm ngoài, bên phải mút $K$.}
+\dong{Đoạn thẳng $HK$ còn gọi là đoạn thẳng $KH$.}
+\loigiai{Đoạn thẳng $HK$ chỉ gồm $H$, $K$ và các điểm nằm giữa chúng.}
+\end{exloi}
+
+\mannho{Đọc độ dài trên thước}
+
+\begin{exfb}
+\muc{2}
+Đoạn thẳng $AB$ dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0.18){A}
+\tkzDefPoint(4,0.18){B}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (7.35,0);
+\foreach \i in {0,...,7} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,6} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{4}
+\saithuong{5}{Độ dài là số ở vạch trùng với $B$ khi $A$ trùng vạch $0$.}
+\loigiai{Mút $A$ ở vạch $0$, mút $B$ ở vạch $4$ nên $AB=4$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Đoạn thẳng $CD$ dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(2,0.18){C}
+\tkzDefPoint(7,0.18){D}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (8.35,0);
+\foreach \i in {0,...,8} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,7} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(C,D)
+\tkzDrawPoints[fill=black,size=3](C,D)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\shortans{5}
+\saithuong{7}{Mút $C$ không trùng vạch $0$.}
+\saithuong{6}{Hãy đếm số khoảng, không đếm số vạch.}
+\loigiai{$C$ ở vạch $2$, $D$ ở vạch $7$ nên $CD=7-2=5$ (cm).}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Đo đoạn thẳng $AB$. Xếp các bước theo thứ tự.
+\buoc{Đặt cạnh thước dọc theo $AB$}
+\buoc{Dịch thước để vạch $0$ trùng với $A$}
+\buoc{Đọc số ở vạch trùng với $B$}
+\loigiai{Đặt thước đúng vị trí rồi mới đọc số.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 4)
+%@ b = ngaunhien(10, 13)
+Thước gãy mất đầu. Mút $M$ ở vạch ${{a}}$ cm, mút $N$ ở vạch ${{b}}$ cm. Đoạn thẳng $MN$ dài bao nhiêu xăng-ti-mét?
+\shortans{{{b-a}}}
+\saithuong{{{b}}}{Mút $M$ không trùng vạch $0$.}
+\saithuong{{{a+b}}}{Hãy tính khoảng cách giữa hai vạch.}
+\loigiai{$MN={{b}}-{{a}}={{b-a}}$ (cm).}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Ba bạn đọc số đo trên thước. Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(1,0.18){E}
+\tkzDefPoint(4,0.18){F}
+\tkzDefPoint(5,0.18){G}
+\tkzDefPoint(7,0.18){H}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (8.35,0);
+\foreach \i in {0,...,8} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,7} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(E,F)
+\tkzDrawSegment(G,H)
+\tkzDrawPoints[fill=black,size=3](E,F,G,H)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[above](H)
+\end{tikzpicture}
+\dong{$EF=3$ cm.}
+\dongsai{$GH=7$ cm.}{Mút $G$ ở vạch $5$, không ở vạch $0$.}
+\dong{$GH=2$ cm.}
+\loigiai{$EF=4-1=3$ (cm), $GH=7-5=2$ (cm).}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Đoạn thẳng $PQ$ dài bao nhiêu milimét?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0.18){P}
+\tkzDefPoint(3.5,0.18){Q}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (6.35,0);
+\foreach \i in {0,...,6} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,5} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(P,Q)
+\tkzDrawPoints[fill=black,size=3](P,Q)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{35}
+\saithuong{3,5}{Đó là số đo theo xăng-ti-mét. Đề hỏi theo milimét.}
+\saithuong{30}{$Q$ ở chính giữa vạch $3$ và vạch $4$.}
+\loigiai{$PQ=3{,}5$ cm $=35$ mm.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(2, 9)
+Đoạn thẳng $RS$ dài ${{a}}$ cm. Đổi ra milimét, $RS=$ \dien{${{10*a}}$ mm}.
+\thenhieu{${{100*a}}$ mm}{${{a}}$ mm}
+\loigiai{$1$ cm $=10$ mm nên $RS={{a}}\cdot10={{10*a}}$ (mm).}
+\end{exdien}
+
+\mannho{So sánh hai đoạn thẳng}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+%@ b = ngaunhien(1, 3)
+Biết $AB={{a}}$ cm, $CD={{a+b}}$ cm. Kéo dấu đúng vào ô trống.\\ $AB$ \dien{$<$} $CD$
+\thenhieu{$>$}{$=$}
+\loigiai{${{a}}<{{a+b}}$ nên $AB<CD$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+Mỗi ô vuông có cạnh $1$ đơn vị. So sánh $MN$ và $PQ$.
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(1,2){M}
+\tkzDefPoint(6,2){N}
+\tkzDefPoint(1,1){P}
+\tkzDefPoint(5,1){Q}
+\draw[gray!50,thin] (0,0) grid (7,3);
+\tkzDrawSegment(M,N)
+\tkzDrawSegment(P,Q)
+\tkzDrawPoints[fill=black,size=3](M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\choice{\True $MN>PQ$}{$MN<PQ$ \sai{Hãy đếm số cạnh ô vuông trên mỗi đoạn thẳng.}}{$MN=PQ$ \sai{Hai đoạn thẳng không dài bằng nhau.}}
+\loigiai{$MN$ dài $5$ đơn vị, $PQ$ dài $4$ đơn vị nên $MN>PQ$.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Hai đoạn thẳng nào bằng nhau?
+\begin{tikzpicture}[scale=0.7]
+\tkzDefPoint(1,1){E}
+\tkzDefPoint(1,3){F}
+\tkzDefPoint(3,3){G}
+\tkzDefPoint(5,3){H}
+\tkzDefPoint(3,1){I}
+\tkzDefPoint(6,1){K}
+\draw[gray!50,thin] (0,0) grid (7,4);
+\tkzDrawSegment(E,F)
+\tkzDrawSegment(G,H)
+\tkzDrawSegment(I,K)
+\tkzDrawPoints[fill=black,size=3](E,F,G,H,I,K)
+\tkzLabelPoints[left](E)
+\tkzLabelPoints[left](F)
+\tkzLabelPoints[above](G)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[below](I)
+\tkzLabelPoints[below](K)
+\end{tikzpicture}
+\choice{\True $EF$ và $GH$}{$EF$ và $IK$ \sai{$IK$ dài hơn $1$ ô.}}{$GH$ và $IK$ \sai{$IK$ dài hơn $1$ ô.}}
+\loigiai{$EF$ và $GH$ đều dài $2$ ô, còn $IK$ dài $3$ ô.}
+\end{ex}
+
+\begin{exsx}
+\muc{2}
+%@ a = ngaunhien(4, 9)
+$AB={{a}}$ cm, $CD={{a+3}}$ cm, $EF={{a-2}}$ cm. Xếp các đoạn thẳng từ ngắn đến dài.
+\buoc{$EF$}
+\buoc{$AB$}
+\buoc{$CD$}
+\loigiai{${{a-2}}<{{a}}<{{a+3}}$ nên $EF<AB<CD$.}
+\end{exsx}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+So sánh mỗi đoạn thẳng với đoạn thẳng $AB={{a}}$ cm.
+\nhom{Ngắn hơn $AB$}{$CD={{a-1}}$ cm \sai{Hãy so sánh hai số đo cùng đơn vị.}}
+\nhom{Bằng $AB$}{$EF={{10*a}}$ mm \sai{Đổi $10$ mm $=1$ cm rồi so sánh.}}
+\nhom{Dài hơn $AB$}{$GH={{a+2}}$ cm \sai{Hãy so sánh hai số đo cùng đơn vị.}}
+\loigiai{${{10*a}}$ mm $={{a}}$ cm nên $EF=AB$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Trong hình, các cạnh có cùng một dấu gạch thì bằng nhau. Cạnh nào bằng cạnh $AB$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,1){A}
+\tkzDefPoint(1.7,2){B}
+\tkzDefPoint(4.4,1){C}
+\tkzDefPoint(1.7,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\tkzMarkSegment[mark=|,size=3pt](A,B)
+\tkzMarkSegment[mark=|,size=3pt](A,D)
+\tkzMarkSegment[mark=||,size=3pt](C,B)
+\tkzMarkSegment[mark=||,size=3pt](C,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $AD$}{$BC$ \sai{$BC$ có hai gạch, $AB$ chỉ có một gạch.}}{$CD$ \sai{$CD$ có hai gạch, $AB$ chỉ có một gạch.}}
+\loigiai{$AB$ và $AD$ cùng được đánh dấu một gạch nên $AB=AD$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(3, 9)
+$MN={{a}}$ cm, $PQ={{a+4}}$ cm. Chạm vào câu sai.
+\dong{$MN<PQ$.}
+\dong{$PQ$ dài hơn $MN$ là $4$ cm.}
+\dongsai{$MN$ dài hơn $PQ$.}{Đoạn thẳng có số đo lớn hơn thì dài hơn.}
+\loigiai{${{a}}<{{a+4}}$ nên $MN$ ngắn hơn $PQ$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Cộng độ dài khi có điểm nằm giữa}
+\muctieu{Dùng hệ thức cộng đoạn thẳng để tính độ dài.}
+\yccd{6.P3 · Giải được các bài toán thực tiễn liên quan đến độ dài đoạn thẳng.}
+\kinang{k6-b34:2}
+
+\mannho{Viết hệ thức cộng đoạn thẳng}
+
+\begin{exdien}
+\muc{1}
+$M$ nằm giữa $A$ và $B$. Điền vào ô trống.\\ $AM+MB=$ \dien{$AB$}
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){M}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,M,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\thenhieu{$AM$}{$MB$}
+\loigiai{$M$ nằm giữa $A$ và $B$ nên $AM+MB=AB$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Hệ thức nào đúng?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(3,0){D}
+\tkzDefPoint(5,0){E}
+\tkzDrawSegment(C,E)
+\tkzDrawPoints[fill=black,size=3](C,D,E)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](E)
+\end{tikzpicture}
+\choice{\True $CD+DE=CE$}{$CD+CE=DE$ \sai{$DE$ chỉ là một phần của $CE$.}}{$DE+CE=CD$ \sai{$CD$ chỉ là một phần của $CE$.}}
+\loigiai{$D$ nằm giữa $C$ và $E$ nên $CD+DE=CE$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi hệ thức với điểm nằm giữa hai điểm còn lại.
+\pair{$AB+BC=AC$}{$B$}
+\pair{$AC+CB=AB$}{$C$}
+\pair{$BA+AC=BC$}{$A$}
+\loigiai{Điểm có mặt trong cả hai đoạn thẳng ngắn là điểm nằm giữa.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Có thể dùng hệ thức $HI+IK=HK$ cho hình này không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,1.6){I}
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(4,0){K}
+\tkzDrawSegment(H,I)
+\tkzDrawSegment(I,K)
+\tkzDrawSegment(H,K)
+\tkzDrawPoints[fill=black,size=3](I,H,K)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[below](K)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{$I$ không nằm giữa $H$ và $K$.}}
+\loigiai{Ba điểm $H$, $I$, $K$ không thẳng hàng nên không cộng được như vậy.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điền vào ô trống.\\ $PQ=PR-$ \dien{$QR$}
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(3.2,0){Q}
+\tkzDefPoint(5,0){R}
+\tkzDrawSegment(P,R)
+\tkzDrawPoints[fill=black,size=3](P,Q,R)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\thenhieu{$PR$}{$PQ$}
+\loigiai{$PQ+QR=PR$ nên $PQ=PR-QR$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+Chạm vào hệ thức sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(3.2,0){C}
+\tkzDefPoint(5,0){D}
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\dong{$AB+BC=AC$}
+\dongsai{$AC+BD=AD$}{Đoạn thẳng $BC$ đã bị tính hai lần.}
+\dong{$BC+CD=BD$}
+\loigiai{$AC$ và $BD$ có chung đoạn thẳng $BC$ nên $AC+BD$ dài hơn $AD$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi hệ thức vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(1.8,0){M}
+\tkzDefPoint(4.6,0){F}
+\tkzDrawSegment(E,F)
+\tkzDrawPoints[fill=black,size=3](E,M,F)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](F)
+\end{tikzpicture}
+\nhom{Đúng}{$EM+MF=EF$}{$EF-EM=MF$}
+\nhom{Sai}{$EM-MF=EF$ \sai{$EF$ dài hơn cả $EM$ và $MF$.}}{$EF+MF=EM$ \sai{$EM$ chỉ là một phần của $EF$.}}
+\loigiai{$M$ nằm giữa $E$ và $F$ nên $EM+MF=EF$.}
+\end{expl}
+
+\mannho{Tính cả đoạn thẳng}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+$M$ nằm giữa $A$ và $B$. Biết $AM={{2*a}}$ cm, $MB={{3*a}}$ cm. Tính $AB$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){M}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,M,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{5*a}}}
+\saithuong{{{a}}}{$AB$ gồm cả $AM$ và $MB$ nên phải cộng.}
+\loigiai{$AB=AM+MB={{2*a}}+{{3*a}}={{5*a}}$ (cm).}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Độ dài của $CE$ là \dien{$9$ cm}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){C}
+\tkzDefPoint(3.33,0){D}
+\tkzDefPoint(5,0){E}
+\tkzDrawSegment(C,E)
+\tkzDrawPoints[fill=black,size=3](C,D,E)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](E)
+\tkzLabelSegment[below](C,D){$6$ cm}
+\tkzLabelSegment[below](D,E){$3$ cm}
+\end{tikzpicture}
+\thenhieu{$3$ cm}{$18$ cm}
+\loigiai{$D$ nằm giữa $C$ và $E$ nên $CE=6+3=9$ (cm).}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = chon(20, 30)
+%@ b = ngaunhien(4, 9)
+Đoạn thẳng dài hơn chiều dài thước. Lần đầu đo được ${{a}}$ cm, đo nối tiếp được ${{b}}$ cm nữa thì hết. Đoạn thẳng dài bao nhiêu xăng-ti-mét?
+\shortans{{{a+b}}}
+\saithuong{{{a-b}}}{Hai lần đo nối tiếp nhau nên phải cộng.}
+\loigiai{Độ dài đoạn thẳng là ${{a}}+{{b}}={{a+b}}$ (cm).}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+Điền độ dài theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(3,0){C}
+\tkzDefPoint(5.5,0){D}
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[below](B,C){$2$}
+\tkzLabelSegment[below](C,D){$5$}
+\end{tikzpicture}
+\oso{$AC=$}{6}
+\oso{$BD=$}{7}
+\loigiai{$AC=4+2=6$ (cm), $BD=2+5=7$ (cm).}
+\end{exfbs}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+$K$ nằm giữa $H$ và $I$, $HK={{a}}$ cm, $KI={{a+2}}$ cm. Chạm vào dòng sai.
+\dong{$HI=HK+KI$}
+\dongsai{$HI={{a+2}}-{{a}}$}{Hệ thức là tổng nên phải cộng hai số đo.}
+\loigiai{$HI={{a}}+{{a+2}}={{2*a+2}}$ (cm).}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(3, 9)
+$M$ nằm giữa $A$ và $B$. Nối các số đo với độ dài $AB$.
+\pair{$AM={{a}}$ cm, $MB=2$ cm}{${{a+2}}$ cm}
+\pair{$AM={{a}}$ cm, $MB=5$ cm}{${{a+5}}$ cm}
+\pair{$AM={{a}}$ cm, $MB=8$ cm}{${{a+8}}$ cm}
+\loigiai{Dùng $AB=AM+MB$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(4, 6)
+%@ b = ngaunhien(2, 3)
+Từ nhà An đến trường phải đi qua hiệu sách trên cùng một đường thẳng. Nhà cách hiệu sách ${{100*a}}$ m, hiệu sách cách trường ${{100*b}}$ m. Nhà cách trường bao nhiêu mét?
+\shortans{{{100*(a+b)}}}
+\saithuong{{{100*(a-b)}}}{Hiệu sách nằm giữa nhà và trường nên phải cộng.}
+\loigiai{${{100*a}}+{{100*b}}={{100*(a+b)}}$ (m).}
+\end{exfb}
+
+\mannho{Tính đoạn thẳng còn thiếu}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 5)
+$M$ nằm giữa $A$ và $B$. Biết $AB={{5*a}}$ cm, $AM={{2*a}}$ cm. Tính $MB$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2,0){M}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,M,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{7*a}}}{$MB$ là phần còn lại của $AB$ nên phải trừ.}
+\loigiai{$MB=AB-AM={{5*a}}-{{2*a}}={{3*a}}$ (cm).}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Độ dài của $PQ$ là \dien{$8$ cm}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(4,0){Q}
+\tkzDefPoint(5.5,0){R}
+\tkzDrawSegment(P,R)
+\draw[<->,>=stealth] (0,-0.75) -- (5.5,-0.75) node[midway,below]{$11$ cm};
+\tkzDrawPoints[fill=black,size=3](P,Q,R)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[above](R)
+\tkzLabelSegment[below](Q,R){$3$ cm}
+\end{tikzpicture}
+\thenhieu{$14$ cm}{$3$ cm}
+\loigiai{$PQ=PR-QR=11-3=8$ (cm).}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ a = chon(3, 4, 6, 7)
+$D$ nằm giữa $C$ và $E$, $CE={{a+5}}$ cm, $CD=5$ cm. Chạm vào dòng sai.
+\dong{$CD+DE=CE$}
+\dongsai{$DE=CE+CD$}{$DE$ là phần còn lại của $CE$ nên phải trừ.}
+\loigiai{$DE=CE-CD={{a+5}}-5={{a}}$ (cm).}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(6, 9)
+$K$ thuộc đoạn thẳng $HI$. Biết $HI={{4*a}}$ cm, $KI={{a}}$ cm. Tính $HK$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(3.75,0){K}
+\tkzDefPoint(5,0){I}
+\tkzDrawSegment(H,I)
+\tkzDrawPoints[fill=black,size=3](H,K,I)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above](I)
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{5*a}}}{$HK$ là phần còn lại của $HI$ nên phải trừ.}
+\loigiai{$HK=HI-KI={{4*a}}-{{a}}={{3*a}}$ (cm).}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+$B$ nằm giữa $A$ và $C$, $AC=10$ cm, $AB=4$ cm. Xếp lời giải tính $BC$.
+\buoc{$AB+BC=AC$}
+\buoc{$BC=AC-AB$}
+\buoc{$BC=10-4=6$ (cm)}
+\loigiai{Viết hệ thức, rút ra $BC$ rồi thay số.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ a = chon(1, 10)
+$A$ và $B$ cùng thuộc tia $Ox$. Biết $OA={{2*a}}$ cm, $OB={{5*a}}$ cm. Tính $AB$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2,0){A}
+\tkzDefPoint(5,0){B}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](O,A,B)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$$}
+\tkzLabelPoint[below](z2){$x$}
+\end{tikzpicture}
+\shortans{{{3*a}}}
+\saithuong{{{7*a}}}{$A$ nằm giữa $O$ và $B$ nên $AB$ là hiệu.}
+\loigiai{$A$ nằm giữa $O$ và $B$ nên $AB={{5*a}}-{{2*a}}={{3*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+$AD=12$ cm. Điền độ dài theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.67,0){B}
+\tkzDefPoint(3.33,0){C}
+\tkzDefPoint(5,0){D}
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelSegment[below](A,B){$4$}
+\tkzLabelSegment[below](B,C){$4$}
+\end{tikzpicture}
+\oso{$BD=$}{8}
+\oso{$CD=$}{4}
+\loigiai{$BD=12-4=8$ (cm), $CD=8-4=4$ (cm).}
+\end{exfbs}
+
+\mannho{Bài toán thực tế}
+
+\begin{exfb}
+\muc{3}
+Cây mọc thẳng bị gãy tại $B$. Phần còn lại dài $3$ m, phần ngọn dài $5$ m. Trước khi gãy, cây cao bao nhiêu mét?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(0,1.8){B}
+\tkzDefPoint(2.4,0){C}
+\draw[thick] (-1,0)--(4.6,0);
+\draw[line width=2pt,brown] (A)--(B);\draw[line width=1.4pt,brown] (B)--(C);
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[left](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{8}
+\saithuong{2}{Cây ban đầu gồm cả hai phần nên phải cộng.}
+\loigiai{Chiều cao ban đầu là $3+5=8$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(12, 14, 16, 18)
+Lớp học dài ${{a}}$ bước chân, mỗi bước $0{,}5$ m. Lớp học dài bao nhiêu mét?
+\shortans{{{a/2}}}
+\saithuong{{{2*a}}}{Mỗi bước chưa đến $1$ m.}
+\loigiai{${{a}}\cdot0{,}5={{a/2}}$ (m).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(12, 19)
+Sợi dây dài ${{a}}$ m. Cắt lần đầu $3$ m, lần sau $4$ m. Còn lại bao nhiêu mét?
+\shortans{{{a-7}}}
+\saithuong{{{a-3}}}{Sợi dây bị cắt hai lần.}
+\saithuong{{{a+7}}}{Cắt đi thì phải trừ.}
+\loigiai{${{a}}-3-4={{a-7}}$ (m).}
+\end{exfb}
+
+\begin{ex}
+\muc{3}
+$AB=3$ cm, $BC=4$ cm, $AC=7$ cm. Điểm nào nằm giữa hai điểm còn lại?
+\choice{\True $B$}{$A$ \sai{$A$ là mút của đoạn thẳng dài nhất.}}{$C$ \sai{$C$ là mút của đoạn thẳng dài nhất.}}
+\loigiai{$AB+BC=3+4=7=AC$ nên $B$ nằm giữa $A$ và $C$.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b34:1}
+Đoạn thẳng $AB$ dài bao nhiêu xăng-ti-mét?
+\begin{tikzpicture}[scale=0.8]
+\tkzDefPoint(3,0.18){A}
+\tkzDefPoint(8,0.18){B}
+\draw[fill=orange!18] (-0.35,-1.05) rectangle (8.35,0);
+\foreach \i in {0,...,8} \draw (\i,0)--(\i,-.32) node[below,font=\small]{$\i$};
+\foreach \i in {0,...,7} \draw (\i+.5,0)--(\i+.5,-.2);
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{5}
+\saithuong{8}{Mút $A$ không trùng vạch $0$.}
+\loigiai{$AB=8-3=5$ (cm).}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b34:2}
+$N$ nằm giữa $M$ và $P$. Điền vào ô trống.\\ $MN+NP=$ \dien{$MP$}
+\thenhieu{$MN$}{$NP$}
+\loigiai{$N$ nằm giữa $M$ và $P$ nên $MN+NP=MP$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b34:2}
+%@ a = ngaunhien(1, 3)
+$I$ nằm giữa $H$ và $K$. Biết $HK={{7*a}}$ cm, $HI={{3*a}}$ cm. Tính $IK$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){H}
+\tkzDefPoint(2.14,0){I}
+\tkzDefPoint(5,0){K}
+\tkzDrawSegment(H,K)
+\tkzDrawPoints[fill=black,size=3](H,I,K)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](K)
+\end{tikzpicture}
+\shortans{{{4*a}}}
+\saithuong{{{10*a}}}{$IK$ là phần còn lại của $HK$ nên phải trừ.}
+\loigiai{$IK={{7*a}}-{{3*a}}={{4*a}}$ (cm).}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b34:1}
+Có bao nhiêu đoạn thẳng có hai mút là hai trong bốn điểm $A$, $B$, $C$, $D$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0.6,1.9){A}
+\tkzDefPoint(3.6,2.1){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(B,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{4}{Còn hai đoạn thẳng $AC$ và $BD$.}
+\loigiai{Các đoạn thẳng là $AB$, $BC$, $CD$, $DA$, $AC$, $BD$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+\kn{k6-b34:1}
+%@ a = ngaunhien(3, 8)
+$AB={{a}}$ cm, $CD={{10*a+5}}$ mm, $EF={{a+1}}$ cm. Xếp từ ngắn đến dài.
+\buoc{$AB$}
+\buoc{$CD$}
+\buoc{$EF$}
+\loigiai{$AB={{10*a}}$ mm, $CD={{10*a+5}}$ mm, $EF={{10*a+10}}$ mm.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b34:2}
+%@ a = chon(30, 35, 45, 50)
+Trên đường từ $A$ đến $B$ dài ${{a}}$ km, xe đi được $12$ km thì nghỉ, rồi đi thêm $8$ km. Xe còn cách $B$ bao nhiêu kilômét?
+\shortans{{{a-20}}}
+\saithuong{{{a-12}}}{Xe còn đi thêm $8$ km nữa.}
+\saithuong{{{a-4}}}{Xe đi tiếp về phía $B$ nên phải trừ cả $12$ và $8$.}
+\loigiai{${{a}}-12-8={{a-20}}$ (km).}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b34:2}
+%@ a = ngaunhien(3, 7)
+$C$ nằm giữa $A$ và $B$, $AB={{3*a}}$ cm, $CB$ dài gấp đôi $AC$. Tính $AC$ theo xăng-ti-mét.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(1.67,0){C}
+\tkzDefPoint(5,0){B}
+\tkzDrawSegment(A,B)
+\tkzDrawPoints[fill=black,size=3](A,C,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đó là độ dài $CB$.}
+\loigiai{$AB$ gồm $3$ phần bằng nhau, $AC$ là một phần, nên $AC={{3*a}}:3={{a}}$ (cm).}
+\end{exfb}
+
+\end{tram}
