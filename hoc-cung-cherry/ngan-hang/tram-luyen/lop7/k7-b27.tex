@@ -1,0 +1,807 @@
+% =====================================================================
+% Toán 7 · Chương VII. Biểu thức đại số và đa thức một biến
+% Mã bài: k7-b27 · phan: dai-so
+% Claude soạn và soát (30/12/2026), theo màn nhỏ
+% =====================================================================
+\chude{Phép nhân đa thức một biến}
+
+\begin{tram}{Nhân đơn thức với đa thức}
+\muctieu{Nhân đơn thức với từng hạng tử của đa thức, cộng số mũ của biến.}
+\yccd{7.B3 · Thực hiện được các phép tính cộng, trừ, nhân, chia trong tập hợp các đa thức một biến.}
+\kinang{k7-b27:1}
+
+\mannho{Nhân hai đơn thức}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Điền số vào ô trống trong $2x\cdot {{k}}x^2=\square x^3$.
+\shortans{{{2*k}}}
+\saithuong{{{2+k}}}{Nhân hai hệ số, không cộng.}
+\loigiai{$2\cdot {{k}}={{2*k}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(3, 4, 5)
+Điền số mũ vào ô trống trong $x^2\cdot x^{ {{n}} }=x^{\square}$.
+\shortans{{{n+2}}}
+\saithuong{{{2*n}}}{Nhân hai lũy thừa cùng cơ số thì cộng số mũ.}
+\loigiai{$2+{{n}}={{n+2}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Nối mỗi tích với kết quả.
+\pair{$x\cdot x$}{$x^2$}
+\pair{${{k}}x\cdot x$}{${{k}}x^2$}
+\pair{${{k}}x\cdot {{k}}x$}{${{k*k}}x^2$}
+\loigiai{Nhân các hệ số với nhau, nhân các lũy thừa của biến với nhau.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 4, 6)
+$(-{{k}}x)\cdot 2x$ bằng
+\choice{\True $-{{2*k}}x^2$}{${{2*k}}x^2$ \sai{Hai hệ số trái dấu.}}{$-{{2*k}}x$ \sai{$x\cdot x$ có số mũ bằng $2$.}}
+\loigiai{$(-{{k}})\cdot 2=-{{2*k}}$ và $x\cdot x=x^2$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 5, 7)
+$(-x)\cdot(-{{k}}x^2)=$ \dien{${{k}}x^3$}
+\thenhieu{$-{{k}}x^3$}{${{k}}x^2$}
+\loigiai{Tích hai hệ số âm là số dương, $x\cdot x^2=x^3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Điền số vào ô trống trong $\frac{1}{2}x\cdot {{2*k}}x=\square x^2$.
+\shortans{{{k}}}
+\saithuong{{{4*k}}}{Nhân với $\frac{1}{2}$ là chia cho $2$.}
+\loigiai{$\frac{1}{2}\cdot {{2*k}}={{k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(2, 4, 5)
+Tính $3x^2\cdot {{k}}x^3$. Chạm vào dòng sai.
+\dong{$=(3\cdot {{k}})\cdot(x^2\cdot x^3)$}
+\dongsai{$={{3*k}}x^6$}{Số mũ được cộng, không nhân.}
+\loigiai{$x^2\cdot x^3=x^5$ nên kết quả là ${{3*k}}x^5$.}
+\end{exloi}
+
+\mannho{Nhân với từng hạng tử}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 5, 7)
+$x(x+{{k}})$ bằng
+\choice{\True $x^2+{{k}}x$}{$x^2+{{k}}$ \sai{Cần nhân $x$ với cả ${{k}}$.}}
+\loigiai{$x\cdot x=x^2$ và $x\cdot {{k}}={{k}}x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3, 4, 5)
+$2x(x+{{k}})=2x^2$ \dien{$+{{2*k}}x$}
+\thenhieu{$+{{k}}x$}{$+{{2*k}}$}
+\loigiai{$2x\cdot {{k}}={{2*k}}x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(2, 4, 5)
+Điền số vào ô trống trong ${{k}}x(x+3)={{k}}x^2+\square x$.
+\shortans{{{3*k}}}
+\saithuong{{{3+k}}}{Nhân ${{k}}$ với $3$, không cộng.}
+\loigiai{${{k}}x\cdot 3={{3*k}}x$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phần của hình chữ nhật với diện tích của nó.
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,1.7){C}
+\tkzDefPoint(0,1.7){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (1.7,0) -- (1.7,1.7);
+\node[left=3pt] at (0,0.85) {$x$};
+\node[below=3pt] at (0.85,0) {$x$};
+\node[below=3pt] at (2.85,0) {$4$};
+\end{tikzpicture}
+\pair{Phần bên trái}{$x^2$}
+\pair{Phần bên phải}{$4x$}
+\pair{Cả hình}{$x(x+4)$}
+\loigiai{Vì vậy $x(x+4)=x^2+4x$.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3, 4, 6)
+$x^2(x-{{k}})=$ \dien{$x^3$} \dien{$-{{k}}x^2$}
+\thenhieu{$2x^2$}{$-{{k}}x$}
+\loigiai{Nhân $x^2$ với $x$ rồi với $-{{k}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(2, 4, 5)
+$3(x^2+{{k}}x)$ bằng
+\choice{\True $3x^2+{{3*k}}x$}{$3x^2+{{k}}x$ \sai{Hạng tử thứ hai cũng phải nhân với $3$.}}
+\loigiai{$3\cdot {{k}}x={{3*k}}x$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 6)
+Hệ số tự do của tích ${{k}}(x-2)$ là
+\shortans{{{-2*k}}}
+\saithuong{{{2*k}}}{Hạng tử thứ hai trong ngoặc mang dấu trừ.}
+\saithuong{-2}{Phải nhân cả hai hạng tử với ${{k}}$.}
+\loigiai{${{k}}\cdot(-2)=-{{2*k}}$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Tính $x({{k}}x+5)$. Chạm vào dòng sai.
+\dong{$=x\cdot {{k}}x+x\cdot 5$}
+\dongsai{$={{k}}x^2+5$}{Tích thứ hai vẫn còn biến.}
+\loigiai{Kết quả đúng là ${{k}}x^2+5x$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $-2x(x-{{k}})$. Chạm vào dòng sai.
+\dong{$=-2x\cdot x-2x\cdot(-{{k}})$}
+\dongsai{$=-2x^2-{{2*k}}x$}{Tích của hai số âm là số dương.}
+\loigiai{Kết quả đúng là $-2x^2+{{2*k}}x$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Bình viết $x^2(x+{{k}})=x^3+{{k}}$. Bình sai vì
+\choice{\True quên nhân $x^2$ với ${{k}}$}{tính sai $x^2\cdot x$ \sai{$x^2\cdot x=x^3$ là đúng.}}
+\loigiai{Kết quả đúng là $x^3+{{k}}x^2$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(2, 3, 5)
+Tính ${{k}}x^2(x^2+1)$. Chạm vào dòng sai.
+\dong{$={{k}}x^2\cdot x^2+{{k}}x^2\cdot 1$}
+\dongsai{$={{k}}x^4+x^2$}{Tích thứ hai bị mất hệ số.}
+\loigiai{Kết quả đúng là ${{k}}x^4+{{k}}x^2$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 7)
+An viết $x(x-{{k}})=x^2-{{k}}$. Phải thay $-{{k}}$ bằng \dien{$-{{k}}x$}.
+\thenhieu{$+{{k}}x$}{$-{{k}}x^2$}
+\loigiai{$x\cdot(-{{k}})=-{{k}}x$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$-x(x-{{k}})=-x^2+{{k}}x$.
+\choice{\True Đúng}{Sai \sai{Nhân $-x$ với từng hạng tử và xét dấu.}}
+\loigiai{$(-x)\cdot x=-x^2$ và $(-x)\cdot(-{{k}})={{k}}x$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Thu gọn $5-2(x+{{k}})$. Chạm vào dòng sai.
+\dong{$=5-2x-{{2*k}}$}
+\dongsai{$=3x-{{2*k}}$}{$5$ và $-2x$ không cùng bậc.}
+\loigiai{Kết quả đúng là $-2x{{+(5-2*k)}}$.}
+\end{exloi}
+
+\mannho{Dấu}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 4, 5)
+$-3x(x-{{k}})=-3x^2$ \dien{$+{{3*k}}x$}
+\thenhieu{$-{{3*k}}x$}{$+{{k}}x$}
+\loigiai{$(-3x)\cdot(-{{k}})={{3*k}}x$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+%@ k = chon(2, 3, 5)
+Nhân ra rồi xét dấu hệ số của $x$.
+\nhom{Dương}{$-x(x-{{k}})$}{$x(x+{{k}})$}
+\nhom{Âm}{$x(x-{{k}})$}{$-x(x+{{k}})$}
+\loigiai{Hai số cùng dấu có tích dương, trái dấu có tích âm.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2, 4, 5)
+Hệ số của $x$ trong tích $-{{k}}x(x-3)$ là
+\shortans{{{3*k}}}
+\saithuong{{{-3*k}}}{Tích của hai số âm là số dương.}
+\loigiai{$(-{{k}})\cdot(-3)={{3*k}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Nối mỗi tích với kết quả.
+\pair{$x(x-{{k}})$}{$x^2-{{k}}x$}
+\pair{$-x(x-{{k}})$}{$-x^2+{{k}}x$}
+\pair{$-x(x+{{k}})$}{$-x^2-{{k}}x$}
+\loigiai{Nhân với $-x$ thì đổi dấu mọi tích.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 5)
+$-x({{k}}x-1)$ bằng
+\choice{\True $-{{k}}x^2+x$}{$-{{k}}x^2-x$ \sai{Tích của hai số âm là số dương.}}{$-{{k}}x^2-1$ \sai{Cần nhân $-x$ với cả $-1$.}}
+\loigiai{$(-x)\cdot(-1)=x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(2, 3, 5)
+\dien{$-x$} nhân với $x+{{k}}$ được $-x^2-{{k}}x$.
+\thenhieu{$x$}{$-{{k}}$}
+\loigiai{$(-x)\cdot x=-x^2$ và $(-x)\cdot {{k}}=-{{k}}x$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 5, 6)
+Hệ số của $x^2$ trong tích $-2x^2(x-{{k}})$ là
+\shortans{{{2*k}}}
+\saithuong{-2}{Đây là hệ số của $x^3$.}
+\saithuong{{{-2*k}}}{Tích của hai số âm là số dương.}
+\loigiai{$(-2x^2)\cdot(-{{k}})={{2*k}}x^2$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Nhân đa thức với đa thức}
+\muctieu{Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi thu gọn.}
+\yccd{7.B3 · Thực hiện được các phép tính cộng, trừ, nhân, chia trong tập hợp các đa thức một biến.}
+\kinang{k7-b27:2}
+
+\mannho{Các tích riêng}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(3, 4, 5)
+$(x+2)(x+{{k}})=x(x+{{k}})$ \dien{$+2(x+{{k}})$}
+\thenhieu{$+2$}{$+2x+{{k}}$}
+\loigiai{Nhân cả $x$ và $2$ với $x+{{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(4, 5, 7)
+Nhân $x+2$ với $x^2+x+{{k}}$, trước khi thu gọn có bao nhiêu tích riêng?
+\shortans{6}
+\saithuong{5}{Số tích bằng $2$ nhân $3$, không phải $2$ cộng $3$.}
+\loigiai{Mỗi hạng tử trong $2$ hạng tử nhân với $3$ hạng tử.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ k = chon(3, 5, 6)
+Nhân $(x+{{k}})(x+2)$. Nối mỗi tích riêng với kết quả.
+\pair{$x\cdot x$}{$x^2$}
+\pair{$x\cdot 2$}{$2x$}
+\pair{${{k}}\cdot 2$}{${{2*k}}$}
+\loigiai{Còn một tích riêng nữa là ${{k}}\cdot x={{k}}x$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hình chữ nhật có hai cạnh $x+2$ và $x+3$. Diện tích phần tô màu là
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.7,0){B}
+\tkzDefPoint(3.7,2.7){C}
+\tkzDefPoint(0,2.7){D}
+\fill[teal!22] (1.7,1) rectangle (3.7,2.7);
+\tkzDrawPolygon(A,B,C,D)
+\draw (1.7,0) -- (1.7,2.7);
+\draw (0,1) -- (3.7,1);
+\node[left=3pt] at (0,1.85) {$x$};
+\node[left=3pt] at (0,0.5) {$2$};
+\node[below=3pt] at (0.85,0) {$x$};
+\node[below=3pt] at (2.7,0) {$3$};
+\end{tikzpicture}
+\choice{\True $3x$}{$2x$ \sai{Phần này có hai cạnh là $2$ và $x$, nằm ở góc khác.}}{$6$ \sai{Đây là phần ở góc dưới bên phải.}}
+\loigiai{Phần tô màu có hai kích thước $3$ và $x$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Nhân $(x+2)(x-{{k}})$. Xếp các tích riêng theo dấu của hệ số.
+\nhom{Dương}{$x\cdot x$}{$2\cdot x$}
+\nhom{Âm}{$x\cdot(-{{k}})$}{$2\cdot(-{{k}})$}
+\loigiai{Tích có đúng một số âm thì mang dấu âm.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 5, 6)
+Hệ số tự do của tích $(x-2)(x-{{k}})$ là
+\shortans{{{2*k}}}
+\saithuong{{{-2*k}}}{Tích của hai số âm là số dương.}
+\loigiai{$(-2)\cdot(-{{k}})={{2*k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 4, 5)
+$(x+3)(x-{{k}})=x^2-{{k}}x$ \dien{$+3x$} $-{{3*k}}$
+\thenhieu{$-3x$}{$+3$}
+\loigiai{Tích riêng còn thiếu là $3\cdot x=3x$.}
+\end{exdien}
+
+\mannho{Kết quả}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$(x+1)(x+{{k}})$ bằng
+\choice{\True $x^2+{{k+1}}x+{{k}}$}{$x^2+{{k}}$ \sai{Còn thiếu hai tích chứa $x$.}}{$x^2+{{k}}x+{{k+1}}$ \sai{Hai số được nhân với nhau, không cộng.}}
+\loigiai{$x^2+{{k}}x+x+{{k}}=x^2+{{k+1}}x+{{k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$(x-1)(x+{{k}})=x^2$ \dien{$+{{k-1}}x$} \dien{$-{{k}}$}
+\thenhieu{$+{{k+1}}x$}{$+{{k}}$}
+\loigiai{${{k}}x-x={{k-1}}x$ và $(-1)\cdot {{k}}=-{{k}}$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tích với kết quả.
+\pair{$(x+1)(x+2)$}{$x^2+3x+2$}
+\pair{$(x-1)(x-2)$}{$x^2-3x+2$}
+\pair{$(x+1)(x-2)$}{$x^2-x-2$}
+\loigiai{Hệ số của $x$ là tổng hai số, hệ số tự do là tích hai số.}
+\end{exmatch}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 5)
+$(x+{{k}})(x-{{k}})$ bằng
+\choice{\True $x^2-{{k*k}}$}{$x^2+{{k*k}}$ \sai{Hai số trái dấu nên tích là số âm.}}{$x^2-{{2*k}}x-{{k*k}}$ \sai{Hai tích chứa $x$ đối nhau.}}
+\loigiai{$x^2-{{k}}x+{{k}}x-{{k*k}}=x^2-{{k*k}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 5)
+$(2x+1)(x+{{k}})=2x^2$ \dien{$+{{2*k+1}}x$} $+{{k}}$
+\thenhieu{$+{{k+1}}x$}{$+{{2*k}}x$}
+\loigiai{$2x\cdot {{k}}+1\cdot x={{2*k}}x+x={{2*k+1}}x$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{2}
+Xếp các bước nhân hai đa thức.
+\buoc{Nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia.}
+\buoc{Cộng các tích riêng.}
+\buoc{Thu gọn và sắp xếp kết quả.}
+\loigiai{Nhân, cộng, rồi thu gọn.}
+\end{exsx}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 6)
+$(x-2)(x-{{k}})$ bằng
+\choice{\True $x^2-{{k+2}}x+{{2*k}}$}{$x^2-{{k+2}}x-{{2*k}}$ \sai{Tích của hai số âm là số dương.}}{$x^2+{{k+2}}x+{{2*k}}$ \sai{Cả hai tích chứa $x$ đều mang dấu âm.}}
+\loigiai{$x^2-{{k}}x-2x+{{2*k}}$.}
+\end{ex}
+
+\mannho{Hệ số của x}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Hệ số của $x$ trong tích $(x+{{k}})(x-1)$ là
+\shortans{{{k-1}}}
+\saithuong{{{k+1}}}{Số $1$ mang dấu trừ.}
+\saithuong{{{-k}}}{Đây là hệ số tự do.}
+\loigiai{${{k}}x-x={{k-1}}x$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(3, 4, 7)
+Hệ số của $x$ trong tích $(x-2)(x-{{k}})$ là
+\shortans{{{-2-k}}}
+\saithuong{{{2+k}}}{Cả hai tích chứa $x$ đều mang dấu âm.}
+\saithuong{{{2*k}}}{Đây là hệ số tự do.}
+\loigiai{$-{{k}}x-2x=-{{k+2}}x$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Điền các hệ số của tích $(x+2)(x+{{k}})$.
+\oso{Hệ số của $x$}{{{k+2}}}
+\oso{Hệ số tự do}{{{2*k}}}
+\loigiai{${{k}}x+2x={{k+2}}x$ và $2\cdot {{k}}={{2*k}}$.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Biết $(x+{{k}})(x+a)=x^2+{{k+3}}x+{{3*k}}$. Vậy $a=$ \dien{$3$}.
+\thenhieu{${{k+3}}$}{$-3$}
+\loigiai{${{k}}+a={{k+3}}$ và ${{k}}\cdot a={{3*k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 6, 7)
+Hệ số của $x$ trong tích $(x+{{k}})(x-{{k}})$ là
+\shortans{0}
+\saithuong{{{2*k}}}{Hai tích chứa $x$ trái dấu.}
+\loigiai{$-{{k}}x+{{k}}x=0$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ k = chon(4, 5, 6)
+Nối mỗi tích với hệ số của $x$ trong kết quả.
+\pair{$(x+{{k}})(x+1)$}{${{k+1}}$}
+\pair{$(x+{{k}})(x-1)$}{${{k-1}}$}
+\pair{$(x-{{k}})(x+1)$}{${{1-k}}$}
+\loigiai{Hệ số của $x$ bằng tổng hai số trong hai ngoặc.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Hệ số của $x$ trong tích $(2x+1)(x-{{k}})$ là
+\shortans{{{1-2*k}}}
+\saithuong{{{1-k}}}{Tích riêng $2x\cdot(-{{k}})$ có hệ số $2$ nữa.}
+\loigiai{$-{{2*k}}x+x={{1-2*k}}x$.}
+\end{exfb}
+
+\mannho{Dòng sai}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $(x+2)(x+{{k}})$. Chạm vào dòng sai.
+\dong{$=x(x+{{k}})+2(x+{{k}})$}
+\dongsai{$=x^2+{{k}}x+2x+{{k}}$}{Tích riêng cuối bị quên nhân với $2$.}
+\loigiai{Tích cuối là $2\cdot {{k}}={{2*k}}$.}
+\end{exloi}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Tính $(x-1)(x-{{k}})$. Chạm vào dòng sai.
+\dong{$=x^2-{{k}}x-x+{{k}}$}
+\dongsai{$=x^2-{{k-1}}x+{{k}}$}{Hai hạng tử chứa $x$ cùng mang dấu âm.}
+\loigiai{$-{{k}}x-x=-{{k+1}}x$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Nam viết $(x+2)(x+{{k}})=x^2+{{2*k}}$. Nam sai vì
+\choice{\True bỏ sót hai tích riêng chứa $x$}{tính sai $2\cdot {{k}}$ \sai{$2\cdot {{k}}={{2*k}}$ là đúng.}}
+\loigiai{Còn thiếu ${{k}}x$ và $2x$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Tính $(x+{{k}})(x-2)$. Chạm vào dòng sai.
+\dong{$=x^2-2x+{{k}}x-{{2*k}}$}
+\dongsai{$=x^2+{{k+2}}x-{{2*k}}$}{Hai hạng tử chứa $x$ trái dấu.}
+\loigiai{$-2x+{{k}}x={{k-2}}x$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 5, 6)
+Mai viết $(x+1)(x+{{k}})=x^2+{{k}}x+{{k}}$. Tích riêng còn thiếu là \dien{$x$}.
+\thenhieu{$1$}{${{k}}x$}
+\loigiai{Còn thiếu $1\cdot x=x$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $(x^2+1)(x+{{k}})$. Chạm vào dòng sai.
+\dong{$=x^2\cdot x+x^2\cdot {{k}}+1\cdot x+1\cdot {{k}}$}
+\dongsai{$=x^2+{{k}}x^2+x+{{k}}$}{Tính lại số mũ của tích đầu tiên.}
+\loigiai{$x^2\cdot x=x^3$ nên kết quả là $x^3+{{k}}x^2+x+{{k}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 3, 5)
+$(x-{{k}})(x+1)=(x+1)(x-{{k}})$ với mọi $x$.
+\choice{\True Đúng}{Sai \sai{Hai vế chỉ khác thứ tự của hai thừa số.}}
+\loigiai{Phép nhân đa thức có tính chất giao hoán.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Rút gọn biểu thức có phép nhân}
+\muctieu{Nhân, thu gọn rồi tính giá trị của biểu thức.}
+\yccd{7.B3 · Thực hiện được các phép tính cộng, trừ, nhân, chia trong tập hợp các đa thức một biến.}
+\kinang{k7-b27:3}
+
+\mannho{Nhân rồi thu gọn}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 4, 5)
+Rút gọn $x(x+{{k}})-x^2$ được
+\choice{\True ${{k}}x$}{${{k}}$ \sai{Cần nhân $x$ với cả ${{k}}$.}}{$2x^2+{{k}}x$ \sai{Hạng tử $x^2$ sau dấu trừ bị trừ đi.}}
+\loigiai{$x^2+{{k}}x-x^2={{k}}x$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 3, 5)
+Rút gọn ${{k}}x(x-1)+{{k}}x$ được \dien{${{k}}x^2$}.
+\thenhieu{${{k}}x^2+{{2*k}}x$}{${{k}}x^2-1$}
+\loigiai{${{k}}x^2-{{k}}x+{{k}}x={{k}}x^2$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với kết quả rút gọn.
+\pair{$x(x+1)-x$}{$x^2$}
+\pair{$x(x+1)-x^2$}{$x$}
+\pair{$x(x-1)-x^2$}{$-x$}
+\loigiai{Nhân ra trước, rồi tìm các hạng tử đối nhau.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(3, 4, 6)
+Rút gọn $2x(x+{{k}})-2x^2$. Hệ số của $x$ là
+\shortans{{{2*k}}}
+\saithuong{{{k}}}{Cần nhân ${{k}}$ với $2x$.}
+\loigiai{$2x^2+{{2*k}}x-2x^2={{2*k}}x$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ k = chon(3, 5, 7)
+Rút gọn biểu thức sau. Chạm vào dòng sai.
+\dong{$x^2-x(x-{{k}})$}
+\dongsai{$=x^2-x^2-{{k}}x$}{Tích của $-x$ và $-{{k}}$ mang dấu dương.}
+\loigiai{Dòng đúng là $x^2-x^2+{{k}}x$, kết quả là ${{k}}x$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ k = chon(2, 4, 5)
+Rút gọn $3(x+{{k}})-3x$ được \dien{${{3*k}}$}.
+\thenhieu{${{k}}$}{$6x+{{3*k}}$}
+\loigiai{$3x+{{3*k}}-3x={{3*k}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ k = chon(3, 4, 6)
+Rút gọn $(x+1)(x+{{k}})-x^2$ được
+\choice{\True ${{k+1}}x+{{k}}$}{${{k}}$ \sai{Còn hai tích riêng chứa $x$.}}
+\loigiai{$x^2+{{k+1}}x+{{k}}-x^2={{k+1}}x+{{k}}$.}
+\end{ex}
+
+\mannho{Tính giá trị sau khi rút gọn}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 5, 7)
+Tính giá trị của $x(x+{{k}})-x^2$ tại $x=3$.
+\shortans{{{3*k}}}
+\saithuong{{{k+3}}}{Biểu thức rút gọn là tích, không phải tổng.}
+\loigiai{Rút gọn được ${{k}}x$. Tại $x=3$, giá trị là ${{3*k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ k = chon(3, 4, 6)
+Giá trị của $x(x-{{k}})-x^2$ tại $x=2$ là \dien{$-{{2*k}}$}.
+\thenhieu{${{2*k}}$}{${{2-k}}$}
+\loigiai{Rút gọn được $-{{k}}x$. Tại $x=2$, giá trị là $-{{2*k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 6, 7)
+Tính giá trị của $2(x+{{k}})-2x$ tại $x=100$.
+\shortans{{{2*k}}}
+\saithuong{{{k}}}{Cần nhân ${{k}}$ với $2$.}
+\loigiai{Rút gọn được ${{2*k}}$, không phụ thuộc $x$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Tại $x=10$, nối mỗi biểu thức với giá trị của nó.
+\pair{$x(x+1)-x^2$}{$10$}
+\pair{$x(x+1)-x$}{$100$}
+\pair{$x-x(x+1)$}{$-100$}
+\loigiai{Rút gọn lần lượt được $x$, $x^2$, $-x^2$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ k = chon(4, 6, 8)
+Tính giá trị của $(x+1)(x-1)-x^2+x$ tại $x={{k}}$.
+\shortans{{{k-1}}}
+\saithuong{{{k+1}}}{Hệ số tự do của tích hai đa thức là số âm.}
+\loigiai{Rút gọn được $x-1$. Tại $x={{k}}$, giá trị là ${{k-1}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ k = chon(3, 4, 5)
+Tính $x(x+2)-x^2$ tại $x={{k}}$. Chạm vào dòng sai.
+\dong{Rút gọn được $2x$}
+\dongsai{Tại $x={{k}}$, giá trị là ${{k+2}}$}{Giữa hệ số và biến là phép nhân.}
+\loigiai{$2\cdot {{k}}={{2*k}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ k = chon(2, 3, 4)
+Giá trị của ${{k}}x(x+1)-{{k}}x^2$ tại $x=5$ là
+\choice{\True ${{5*k}}$}{${{k+5}}$ \sai{Thay số vào tích, không phải tổng.}}{${{k}}$ \sai{Biểu thức rút gọn vẫn còn $x$.}}
+\loigiai{Rút gọn được ${{k}}x$. Tại $x=5$, giá trị là ${{5*k}}$.}
+\end{ex}
+
+\mannho{Không phụ thuộc biến}
+
+\begin{ex}
+\muc{3}
+%@ k = chon(2, 4, 5)
+Giá trị của $x(x+{{k}})-x^2-{{k}}x$ bằng $0$ với mọi $x$.
+\choice{\True Đúng}{Sai \sai{Nhân ra rồi tìm các hạng tử đối nhau.}}
+\loigiai{$x^2+{{k}}x-x^2-{{k}}x=0$.}
+\end{ex}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(5, 7, 9)
+Tính giá trị không đổi của $(x+2)(x-2)-x^2+{{k}}$.
+\shortans{{{k-4}}}
+\saithuong{{{k+4}}}{Hai số trái dấu có tích là số âm.}
+\loigiai{$x^2-4-x^2+{{k}}={{k-4}}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{3}
+Rút gọn rồi xếp mỗi biểu thức vào đúng nhóm.
+\nhom{Không phụ thuộc $x$}{$x(x+2)-x^2-2x$}{$3(x+1)-3x$}
+\nhom{Phụ thuộc $x$}{$x(x+1)-x^2$}{$2(x+1)-x$}
+\loigiai{Kết quả không còn $x$ thì biểu thức không phụ thuộc $x$.}
+\end{expl}
+
+\begin{exdien}
+\muc{3}
+%@ k = chon(3, 4, 5)
+Để $2x(x+{{k}})-2x^2-mx$ không phụ thuộc $x$ thì $m=$ \dien{${{2*k}}$}.
+\thenhieu{${{k}}$}{$-{{2*k}}$}
+\loigiai{Rút gọn được $({{2*k}}-m)x$, cần ${{2*k}}-m=0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ k = chon(3, 4, 6)
+Tính giá trị không đổi của $x(x-1)-(x^2-x)+{{k}}\cdot 5$.
+\shortans{{{5*k}}}
+\saithuong{{{k+5}}}{Dấu giữa hai số cuối là phép nhân.}
+\loigiai{$x^2-x-x^2+x+{{5*k}}={{5*k}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k7-b27:1}
+%@ k = chon(3, 5, 7)
+$x^2(x+{{k}})=x^3$ \dien{$+{{k}}x^2$}
+\thenhieu{$+{{k}}$}{$+{{k}}x$}
+\loigiai{$x^2\cdot {{k}}={{k}}x^2$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k7-b27:2}
+%@ k = chon(4, 5, 6)
+Hệ số tự do của tích $(x+3)(x-{{k}})$ là
+\shortans{{{-3*k}}}
+\saithuong{{{3-k}}}{Đây là hệ số của $x$.}
+\loigiai{$3\cdot(-{{k}})=-{{3*k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k7-b27:2}
+Biểu thức nào biểu thị diện tích cả hình chữ nhật?
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(4,2.5){C}
+\tkzDefPoint(0,2.5){D}
+\tkzDrawPolygon(A,B,C,D)
+\draw (1.7,0) -- (1.7,2.5);
+\draw (0,0.8) -- (4,0.8);
+\node[left=3pt] at (0,1.65) {$x$};
+\node[left=3pt] at (0,0.4) {$1$};
+\node[below=3pt] at (0.85,0) {$x$};
+\node[below=3pt] at (2.85,0) {$5$};
+\end{tikzpicture}
+\choice{\True $x^2+6x+5$}{$x^2+5$ \sai{Còn thiếu hai hình chữ nhật nhỏ.}}{$x^2+5x+6$ \sai{Tính lại diện tích hình nhỏ ở góc dưới bên phải.}}
+\loigiai{$(x+5)(x+1)=x^2+x+5x+5$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+\kn{k7-b27:1}
+%@ k = chon(3, 4, 5)
+Tính $-x(x^2-{{k}})$. Chạm vào dòng sai.
+\dong{$=-x\cdot x^2-x\cdot(-{{k}})$}
+\dongsai{$=-x^3-{{k}}x$}{Tích của hai số âm là số dương.}
+\loigiai{Kết quả đúng là $-x^3+{{k}}x$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+\kn{k7-b27:3}
+%@ k = chon(3, 4, 6)
+Tính giá trị của $x(x+{{k}})-x^2$ tại $x=10$.
+\shortans{{{10*k}}}
+\saithuong{{{10+k}}}{Biểu thức rút gọn là tích, không phải tổng.}
+\loigiai{Rút gọn được ${{k}}x$. Tại $x=10$, giá trị là ${{10*k}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+\kn{k7-b27:2}
+%@ k = chon(3, 4, 5)
+Một mảnh vườn vuông cạnh $x$, tăng một cạnh thêm ${{k}}$, tăng cạnh kia thêm $1$. Diện tích tăng thêm \dien{${{k+1}}x+{{k}}$}.
+\thenhieu{${{k}}$}{$x^2+{{k}}$}
+\loigiai{$(x+{{k}})(x+1)-x^2={{k+1}}x+{{k}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+\kn{k7-b27:2}
+%@ k = chon(3, 5, 6)
+Tích $(x+a)(x-{{k}})$ không có hạng tử chứa $x$. Tìm $a$.
+\shortans{{{k}}}
+\saithuong{{{-k}}}{Hai hạng tử chứa $x$ phải đối nhau.}
+\loigiai{Hệ số của $x$ là $a-{{k}}$, cần bằng $0$.}
+\end{exfb}
+
+\end{tram}
