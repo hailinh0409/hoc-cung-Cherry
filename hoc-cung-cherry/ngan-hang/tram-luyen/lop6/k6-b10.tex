@@ -1,0 +1,692 @@
+% =====================================================================
+% Toán 6 · Chương II. Tính chia hết trong tập hợp các số tự nhiên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b10 · phan: dai-so
+% =====================================================================
+\chude{Số nguyên tố}
+
+\begin{tram}{Phân biệt số nguyên tố và hợp số}
+\muctieu{Nhận ra số nguyên tố, hợp số; biết $0$ và $1$ không là số nguyên tố, cũng không là hợp số.}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản.}
+\kinang{k6-b10:1}
+
+\mannho{Đếm số ước}
+
+\begin{exfbs}
+\muc{1}
+%@ p = chon(3, 5, 7, 11, 13, 17, 19)
+Điền hai ước của ${{p}}$ từ bé đến lớn.
+\oso{Ước bé}{1}
+\oso{Ước lớn}{{{p}}}
+\loigiai{${{p}}$ chỉ chia hết cho $1$ và ${{p}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(4, 6, 8, 9, 10, 14, 15, 21, 22, 25)
+%@ u = 4 - (n==4) - (n==9) - (n==25)
+Số ${{n}}$ có bao nhiêu ước?
+\shortans{{{u}}}
+\saithuong{{{u-2}}}{Em nhớ đếm cả $1$ và ${{n}}$.}
+\saithuong{{{u-1}}}{Em còn thiếu một ước, thường là $1$ hoặc ${{n}}$.}
+\loigiai{Đếm mọi ước của ${{n}}$, kể cả $1$ và ${{n}}$, được ${{u}}$ ước.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+%@ n = chon(6, 8, 10, 14, 15)
+Nối mỗi số với số ước của nó.
+\pair{$1$}{$1$ ước}
+\pair{${{p}}$}{$2$ ước}
+\pair{${{n}}$}{$4$ ước}
+\loigiai{$1$ chỉ có một ước; ${{p}}$ có ước là $1$ và ${{p}}$; ${{n}}$ có thêm hai ước khác.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(5, 7, 11, 13, 17)
+%@ n = chon(6, 8, 9, 10, 15, 16)
+%@ m = chon(12, 14, 18, 20)
+Số nào chỉ có hai ước?
+\choice{\True ${{p}}$}{${{n}}$ \sai{Số này còn ước khác $1$ và ${{n}}$.}}{${{m}}$ \sai{Số này còn chia hết cho $2$.}}
+\loigiai{Các ước của ${{p}}$ là $1$ và ${{p}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(15, 21, 27, 33, 39)
+Ngoài $1$ và chính nó, ${{n}}$ còn có ước là \dien{$3$} và \dien{${{n/3}}$}
+\thenhieu{$2$}{$4$}
+\loigiai{${{n}}=3\cdot {{n/3}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ q = chon(3, 5, 7, 11)
+%@ n = 2*q
+Chạm vào dòng sai.
+\dong{$1$ và ${{n}}$ là ước của ${{n}}$}
+\dong{$2$ là ước của ${{n}}$}
+\dongsai{${{n}}$ chỉ có hai ước}{Còn các ước $2$ và ${{q}}$.}
+\loigiai{${{n}}=2\cdot {{q}}$ nên ${{n}}$ có bốn ước là $1$, $2$, ${{q}}$, ${{n}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ n = chon(6, 9, 10, 14, 15, 21, 25, 35, 49)
+%@ u = min(2 + 100*(n%2>0), 3 + 100*(n%3>0), 5 + 100*(n%5>0), 7 + 100*(n%7>0))
+Tìm ước nhỏ nhất lớn hơn $1$ của ${{n}}$.
+\shortans{{{u}}}
+\saithuong{{{n}}}{Còn ước nhỏ hơn ${{n}}$.}
+\saithuong{1}{Đề cần ước lớn hơn $1$.}
+\loigiai{Thử lần lượt $2$, $3$, $5$, $7$ thì số đầu tiên mà ${{n}}$ chia hết là ${{u}}$.}
+\end{exfb}
+
+\mannho{Số nguyên tố hay hợp số}
+
+\begin{expl}
+\muc{1}
+%@ p = chon(7, 11, 13)
+%@ q = chon(17, 19, 23, 29)
+%@ m = chon(15, 21, 25)
+%@ n = chon(12, 14, 16, 18)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Số nguyên tố}{${{p}}$}{${{q}}$}
+\nhom{Hợp số}{${{m}}$ \sai{Số này có nhiều hơn hai ước.}}{${{n}}$ \sai{Số này chia hết cho $2$.}}
+\loigiai{Số nguyên tố chỉ có hai ước là $1$ và chính nó. Hợp số có nhiều hơn hai ước.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ n = chon(11, 13, 17, 19, 23, 29, 31, 21, 27, 33, 35, 39, 25)
+${{n}}$ là số nguyên tố hay hợp số?
+\choice{\Neu{nguyento(n) == 1} Số nguyên tố \sai{Số này còn ước khác $1$ và ${{n}}$.}}{\Neu{nguyento(n) == 0} Hợp số \sai{Số này chỉ có hai ước.}}
+\loigiai{Thử chia ${{n}}$ cho $2$, $3$, $5$. Có phép chia hết thì là hợp số, không có thì là số nguyên tố.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ n = chon(15, 25, 35, 45, 55, 65)
+${{n}}$ chia hết cho $5$ và ${{n}}>5$ nên ${{n}}$ là \dien{hợp số}.
+\thenhieu{số nguyên tố}
+\loigiai{${{n}}$ có ước $5$ khác $1$ và ${{n}}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(11, 13, 17, 19, 23, 29, 31)
+%@ m = chon(9, 15, 21, 27, 33, 39)
+%@ n = chon(25, 35, 49, 55)
+Số nào là số nguyên tố?
+\choice{\True ${{p}}$}{${{m}}$ \sai{Số này chia hết cho $3$.}}{${{n}}$ \sai{Số này chia hết cho $5$ hoặc $7$.}}
+\loigiai{${{p}}$ chỉ có hai ước là $1$ và ${{p}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ m = chon(8, 14, 20, 24, 32)
+%@ p = 11*(m==8) + 17*(m==14) + 23*(m==20) + 29*(m==24) + 37*(m==32)
+Tìm số nguyên tố nhỏ nhất lớn hơn ${{m}}$.
+\shortans{{{p}}}
+\saithuong{{{m+1}}}{Số này chia hết cho $3$ hoặc $5$.}
+\loigiai{Các số từ ${{m+1}}$ đến ${{p-1}}$ đều là hợp số.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ p = chon(17, 19, 23, 29)
+%@ n = chon(21, 27, 33, 39, 51)
+Chạm vào dòng sai.
+\dong{${{p}}$ là số nguyên tố}
+\dong{${{n+1}}$ là hợp số}
+\dongsai{${{n}}$ là số nguyên tố}{${{n}}$ chia hết cho $3$.}
+\loigiai{${{n}}=3\cdot {{n/3}}$ nên là hợp số.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ k = chon(1, 2, 3, 4, 5)
+%@ m = chon(5, 8, 12, 14, 18)
+%@ u = 3*(m==5) + 4*(m==8) + 5*(m==12) + 6*(m==14) + 7*(m==18)
+Có bao nhiêu số nguyên tố không vượt quá ${{m}}$?
+\shortans{{{u}}}
+\saithuong{{{u+1}}}{Kiểm tra lại số $1$, đây không là số nguyên tố.}
+\saithuong{{{u-1}}}{Kiểm tra lại số $2$, đây là số nguyên tố.}
+\loigiai{Đếm các số trong dãy $2$, $3$, $5$, $7$, $11$, $13$, $17$ không vượt quá ${{m}}$.}
+\end{exfb}
+
+\mannho{Các số đặc biệt}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi số vào đúng nhóm.
+\nhom{Số nguyên tố}{$2$ \sai{$2$ chỉ có hai ước là $1$ và $2$.}}{$3$}
+\nhom{Hợp số}{$4$}{$9$ \sai{$9$ chia hết cho $3$.}}
+\nhom{Không thuộc hai loại trên}{$0$ \sai{$0$ có rất nhiều ước nhưng không lớn hơn $1$.}}{$1$ \sai{$1$ chỉ có một ước.}}
+\loigiai{Số nguyên tố và hợp số đều phải lớn hơn $1$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ p = chon(3, 5, 7, 11, 13)
+%@ k = chon(2, 4, 6, 8)
+Số nguyên tố nào là số chẵn?
+\choice{\True $2$}{${{p}}$ \sai{Số này là số lẻ.}}{${{2*k}}$ \sai{Số này chia hết cho $2$ và lớn hơn $2$ nên là hợp số.}}
+\loigiai{$2$ là số nguyên tố chẵn duy nhất.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Tìm số nguyên tố nhỏ nhất.
+\shortans{2}
+\saithuong{1}{$1$ chỉ có một ước nên không là số nguyên tố.}
+\saithuong{3}{Còn số nguyên tố nhỏ hơn.}
+\loigiai{$0$ và $1$ không là số nguyên tố, $2$ là số nguyên tố.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi câu vào đúng nhóm.
+\luon{Số nguyên tố lớn hơn $1$}
+\cokhi{Số nguyên tố là số lẻ \sai{$3$ là số lẻ, $2$ là số chẵn.}}
+\khong{Số nguyên tố có $3$ ước \sai{Số nguyên tố chỉ có hai ước.}}
+\loigiai{Số nguyên tố là số tự nhiên lớn hơn $1$, chỉ có hai ước là $1$ và chính nó.}
+\end{exld}
+
+\begin{exloi}
+\muc{2}
+Chạm vào dòng sai.
+\dong{$0$ không là hợp số}
+\dongsai{$1$ là số nguyên tố}{$1$ chỉ có một ước.}
+\dong{$2$ là số nguyên tố}
+\loigiai{$0$ và $1$ không là số nguyên tố, cũng không là hợp số.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(3, 5, 7, 11, 13, 17, 29)
+Tổng của hai số nguyên tố là ${{p+2}}$, trong đó có một số là số chẵn. Tìm số nguyên tố còn lại.
+\shortans{{{p}}}
+\saithuong{{{p+1}}}{Số nguyên tố chẵn là $2$, không phải $1$.}
+\loigiai{Số nguyên tố chẵn là $2$, số còn lại là ${{p+2}}-2={{p}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ p = chon(3, 5, 7, 11, 13)
+Tích ${{p}}\cdot 1$ là \dien{số nguyên tố}, tích ${{p}}\cdot 2$ là \dien{hợp số}.
+\thenhieu{số lẻ}
+\loigiai{${{p}}\cdot 1={{p}}$ là số nguyên tố; ${{p}}\cdot 2={{2*p}}$ có thêm ước $2$ và ${{p}}$.}
+\end{exdien}
+
+\end{tram}
+
+\begin{tram}{Phân tích ra thừa số nguyên tố}
+\muctieu{Chia lần lượt cho số nguyên tố nhỏ nhất, viết gọn bằng lũy thừa và kiểm tra lại bằng phép nhân.}
+\yccd{Nhận biết được khái niệm số nguyên tố, hợp số. Thực hiện được việc phân tích một số tự nhiên lớn hơn 1 thành tích của các thừa số nguyên tố trong những trường hợp đơn giản.}
+\kinang{k6-b10:2}
+
+\mannho{Đã phân tích xong chưa}
+
+\begin{expl}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Xếp mỗi tích vào đúng nhóm.
+\nhom{Mọi thừa số đều là số nguyên tố}{$2\cdot 3\cdot {{p}}$}{$2^2\cdot {{p}}$}
+\nhom{Có thừa số không là số nguyên tố}{$6\cdot {{p}}$ \sai{$6$ là hợp số.}}{$4\cdot {{p}}$ \sai{$4$ là hợp số.}}{$1\cdot {{p}}$ \sai{$1$ không là số nguyên tố.}}
+\loigiai{Phân tích ra thừa số nguyên tố thì mọi thừa số phải là số nguyên tố.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(3, 5, 7, 11)
+Đâu là cách phân tích ${{4*p}}$ ra thừa số nguyên tố?
+\choice{\True $2\cdot 2\cdot {{p}}$}{$4\cdot {{p}}$ \sai{$4$ là hợp số.}}{$2\cdot {{2*p}}$ \sai{${{2*p}}$ là hợp số.}}
+\loigiai{$2$ và ${{p}}$ đều là số nguyên tố.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+%@ q = chon(3, 5)
+%@ dieukien: p != q
+Tích ${{2*q}}\cdot {{p}}$ chưa phân tích xong vì \dien{${{2*q}}$} còn là hợp số.
+\thenhieu{${{p}}$}
+\loigiai{${{2*q}}=2\cdot {{q}}$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+Phân tích ${{18*p}}$ ra thừa số nguyên tố. Chạm vào dòng sai.
+\dong{${{18*p}}=2\cdot {{9*p}}$}
+\dong{${{9*p}}=9\cdot {{p}}$}
+\dongsai{Kết quả là $2\cdot 9\cdot {{p}}$}{$9$ là hợp số, phải viết $9=3\cdot 3$.}
+\loigiai{${{18*p}}=2\cdot 3\cdot 3\cdot {{p}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(3, 5, 7, 11, 13)
+%@ q = chon(3, 5, 7)
+%@ dieukien: p > q
+Số nào được phân tích ra thừa số nguyên tố thành $2\cdot {{q}}\cdot {{p}}$?
+\shortans{{{2*q*p}}}
+\saithuong{{{2+q+p}}}{Hãy nhân các thừa số, không cộng.}
+\loigiai{$2\cdot {{q}}\cdot {{p}}={{2*q*p}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ p = chon(11, 13, 17, 19, 23)
+Phân tích số nguyên tố ${{p}}$ ra thừa số nguyên tố được kết quả nào?
+\choice{\True ${{p}}$}{$1\cdot {{p}}$ \sai{$1$ không là số nguyên tố.}}
+\loigiai{Dạng phân tích ra thừa số nguyên tố của một số nguyên tố là chính nó.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ p = chon(5, 7, 11, 13)
+%@ q = chon(3, 5, 7)
+%@ dieukien: p > q
+${{q*p}}={{q}}\cdot ?$ Tìm thừa số nguyên tố còn lại.
+\shortans{{{p}}}
+\saithuong{{{q*p-q}}}{Hãy làm phép chia, không làm phép trừ.}
+\loigiai{${{q*p}}:{{q}}={{p}}$.}
+\end{exfb}
+
+\mannho{Sơ đồ cây}
+
+\begin{exfb}
+\muc{1}
+Điền số còn thiếu trên sơ đồ cây.
+\begin{tikzpicture}
+\draw[thick] (1.80,-1.05) -- (1.20,-2.10);
+\draw[thick] (1.80,-1.05) -- (2.40,-2.10);
+\draw[thick] (0.90,0.00) -- (0.00,-1.05);
+\draw[thick] (0.90,0.00) -- (1.80,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-1.05) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-2.10) {$3$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.40,-2.10) {$5$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.80,-1.05) {$?$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.90,0.00) {$30$};
+\end{tikzpicture}
+\shortans{15}
+\saithuong{28}{Hãy lấy $30$ chia cho $2$.}
+\saithuong{8}{Số ở trên bằng tích hai số ở dưới, không phải tổng.}
+\loigiai{$30=2\cdot 15$ và $15=3\cdot 5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+Điền số còn thiếu ở nhánh cuối của sơ đồ cây. Số đó là \dien{$7$}
+\begin{tikzpicture}
+\draw[thick] (1.80,-1.05) -- (1.20,-2.10);
+\draw[thick] (1.80,-1.05) -- (2.40,-2.10);
+\draw[thick] (0.90,0.00) -- (0.00,-1.05);
+\draw[thick] (0.90,0.00) -- (1.80,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-1.05) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-2.10) {$3$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.40,-2.10) {$?$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.80,-1.05) {$21$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.90,0.00) {$42$};
+\end{tikzpicture}
+\thenhieu{$18$}{$6$}
+\loigiai{$21=3\cdot 7$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+Số ở trên cùng của sơ đồ cây là số nào?
+\begin{tikzpicture}
+\draw[thick] (3.00,-2.10) -- (2.40,-3.15);
+\draw[thick] (3.00,-2.10) -- (3.60,-3.15);
+\draw[thick] (2.10,-1.05) -- (1.20,-2.10);
+\draw[thick] (2.10,-1.05) -- (3.00,-2.10);
+\draw[thick] (1.05,0.00) -- (0.00,-1.05);
+\draw[thick] (1.05,0.00) -- (2.10,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-1.05) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-2.10) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.40,-3.15) {$3$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (3.60,-3.15) {$3$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (3.00,-2.10) {$9$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.10,-1.05) {$?$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.05,0.00) {$?$};
+\end{tikzpicture}
+\shortans{36}
+\saithuong{10}{Hãy nhân các số ở cuối nhánh, không cộng.}
+\saithuong{18}{Đây là số ở nhánh giữa.}
+\loigiai{$2\cdot 2\cdot 3\cdot 3=36$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Từ sơ đồ cây, chọn cách viết đúng.
+\begin{tikzpicture}
+\draw[thick] (0.60,-1.05) -- (0.00,-2.10);
+\draw[thick] (0.60,-1.05) -- (1.20,-2.10);
+\draw[thick] (1.50,0.00) -- (0.60,-1.05);
+\draw[thick] (1.50,0.00) -- (2.40,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-2.10) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-2.10) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.60,-1.05) {$4$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.40,-1.05) {$5$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.50,0.00) {$20$};
+\end{tikzpicture}
+\choice{\True $20=2\cdot 2\cdot 5$}{$20=4\cdot 2\cdot 5$ \sai{$4$ đã được tách thành $2\cdot 2$.}}
+\loigiai{Lấy các số ở cuối nhánh là $2$, $2$, $5$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Sơ đồ cây này chưa xong vì số \dien{$6$} ở cuối nhánh còn là hợp số.
+\begin{tikzpicture}
+\draw[thick] (0.60,0.00) -- (0.00,-1.05);
+\draw[thick] (0.60,0.00) -- (1.20,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-1.05) {$6$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-1.05) {$11$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.60,0.00) {$66$};
+\end{tikzpicture}
+\thenhieu{$11$}
+\loigiai{$6=2\cdot 3$ nên $66=2\cdot 3\cdot 11$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{1}
+Điền hai số nguyên tố còn thiếu ở cuối nhánh, từ bé đến lớn.
+\begin{tikzpicture}
+\draw[thick] (1.80,-1.05) -- (1.20,-2.10);
+\draw[thick] (1.80,-1.05) -- (2.40,-2.10);
+\draw[thick] (0.90,0.00) -- (0.00,-1.05);
+\draw[thick] (0.90,0.00) -- (1.80,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-1.05) {$7$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-2.10) {$?$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.40,-2.10) {$?$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.80,-1.05) {$10$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.90,0.00) {$70$};
+\end{tikzpicture}
+\oso{Số bé}{2}
+\oso{Số lớn}{5}
+\loigiai{$10=2\cdot 5$.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{1}
+Đọc sơ đồ cây. Chạm vào dòng sai.
+\begin{tikzpicture}
+\draw[thick] (0.60,-1.05) -- (0.00,-2.10);
+\draw[thick] (0.60,-1.05) -- (1.20,-2.10);
+\draw[thick] (3.00,-1.05) -- (2.40,-2.10);
+\draw[thick] (3.00,-1.05) -- (3.60,-2.10);
+\draw[thick] (1.80,0.00) -- (0.60,-1.05);
+\draw[thick] (1.80,0.00) -- (3.00,-1.05);
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.00,-2.10) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.20,-2.10) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (0.60,-1.05) {$4$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (2.40,-2.10) {$2$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (3.60,-2.10) {$3$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (3.00,-1.05) {$6$};
+\node[circle,draw,thick,fill=white,minimum size=7.5mm,inner sep=0pt] at (1.80,0.00) {$24$};
+\end{tikzpicture}
+\dong{$4=2\cdot 2$}
+\dong{$6=2\cdot 3$}
+\dongsai{$24=2\cdot 2\cdot 3$}{Có ba thừa số $2$ ở cuối nhánh.}
+\loigiai{$24=2\cdot 2\cdot 2\cdot 3$.}
+\end{exloi}
+
+\mannho{Sơ đồ cột}
+
+\begin{exfb}
+\muc{2}
+Điền số còn thiếu ở cột bên trái.
+\begin{tikzpicture}[y=0.55cm]
+\draw[thick] (0,0.4) -- (0,-4.40);
+\node[left] at (-0.1,0) {$84$};
+\node[right] at (0.1,0) {$2$};
+\node[left] at (-0.1,-1) {$?$};
+\node[right] at (0.1,-1) {$2$};
+\node[left] at (-0.1,-2) {$21$};
+\node[right] at (0.1,-2) {$3$};
+\node[left] at (-0.1,-3) {$7$};
+\node[right] at (0.1,-3) {$7$};
+\node[left] at (-0.1,-4) {$1$};
+\end{tikzpicture}
+\shortans{42}
+\saithuong{82}{Hãy lấy $84$ chia cho $2$.}
+\loigiai{$84:2=42$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Điền số nguyên tố còn thiếu ở cột bên phải. Số đó là \dien{$3$}
+\begin{tikzpicture}[y=0.55cm]
+\draw[thick] (0,0.4) -- (0,-4.40);
+\node[left] at (-0.1,0) {$90$};
+\node[right] at (0.1,0) {$2$};
+\node[left] at (-0.1,-1) {$45$};
+\node[right] at (0.1,-1) {$?$};
+\node[left] at (-0.1,-2) {$15$};
+\node[right] at (0.1,-2) {$3$};
+\node[left] at (-0.1,-3) {$5$};
+\node[right] at (0.1,-3) {$5$};
+\node[left] at (-0.1,-4) {$1$};
+\end{tikzpicture}
+\thenhieu{$5$}{$15$}
+\loigiai{$45:15=3$.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+Phân tích ${{9*p}}$ theo sơ đồ cột. Nên chia cho số nào trước tiên?
+\choice{\True $3$}{$2$ \sai{${{9*p}}$ là số lẻ.}}{$9$ \sai{$9$ là hợp số.}}
+\loigiai{$3$ là số nguyên tố nhỏ nhất mà ${{9*p}}$ chia hết.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Phân tích $60$ ra thừa số nguyên tố. Chạm vào dòng sai.
+\dong{$60:2=30$}
+\dong{$30:2=15$}
+\dongsai{$15:15=1$}{$15$ là hợp số, phải chia cho $3$ rồi chia cho $5$.}
+\loigiai{$15:3=5$ và $5:5=1$ nên $60=2\cdot 2\cdot 3\cdot 5$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Từ sơ đồ cột, có mấy thừa số $2$ trong dạng phân tích của $40$?
+\begin{tikzpicture}[y=0.55cm]
+\draw[thick] (0,0.4) -- (0,-4.40);
+\node[left] at (-0.1,0) {$40$};
+\node[right] at (0.1,0) {$2$};
+\node[left] at (-0.1,-1) {$20$};
+\node[right] at (0.1,-1) {$2$};
+\node[left] at (-0.1,-2) {$10$};
+\node[right] at (0.1,-2) {$2$};
+\node[left] at (-0.1,-3) {$5$};
+\node[right] at (0.1,-3) {$5$};
+\node[left] at (-0.1,-4) {$1$};
+\end{tikzpicture}
+\shortans{3}
+\saithuong{4}{Trong cột bên phải còn có một thừa số $5$.}
+\loigiai{Cột bên phải là $2$, $2$, $2$, $5$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+Xếp các bước phân tích ${{4*p}}$ đúng thứ tự.
+\buoc{${{4*p}}:2={{2*p}}$}
+\buoc{${{2*p}}:2={{p}}$}
+\buoc{${{p}}:{{p}}=1$}
+\loigiai{Chia lần lượt cho số nguyên tố nhỏ nhất đến khi được thương là $1$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(5, 7, 11, 13, 17)
+%@ q = chon(3, 9)
+Chia ${{q*p}}$ cho số nguyên tố nhỏ nhất có thể. Thương bằng bao nhiêu?
+\shortans{{{q*p/3}}}
+\saithuong{3}{Đây là số chia, đề hỏi thương.}
+\loigiai{Số nguyên tố nhỏ nhất mà ${{q*p}}$ chia hết là $3$, và ${{q*p}}:3={{q*p/3}}$.}
+\end{exfb}
+
+\mannho{Viết gọn bằng lũy thừa}
+
+\begin{exdien}
+\muc{2}
+%@ p = chon(3, 5, 7, 11)
+%@ k = ngaunhien(2, 3)
+$2\cdot 2\cdot 2\cdot {{p}}\cdot {{p}}=$ \dien{$2^3$} $\cdot$ \dien{${{p}}^2$}
+\thenhieu{${{p}}^3$}{$2^2$}
+\loigiai{Có ba thừa số $2$ và hai thừa số ${{p}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ k = ngaunhien(3, 4)
+%@ p = chon(3, 5, 7)
+Số nào được phân tích thành $2^{{k}}\cdot {{p}}$?
+\shortans{{{2^k*p}}}
+\saithuong{{{2*k*p}}}{$2^{{k}}$ là tích của ${{k}}$ thừa số $2$.}
+\loigiai{$2^{{k}}\cdot {{p}}={{2^k}}\cdot {{p}}={{2^k*p}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+%@ p = chon(5, 7, 11)
+Nối mỗi số với dạng phân tích ra thừa số nguyên tố.
+\pair{${{4*p}}$}{$2^2\cdot {{p}}$}
+\pair{${{18*p}}$}{$2\cdot 3^2\cdot {{p}}$}
+\pair{${{9*p}}$}{$3^2\cdot {{p}}$}
+\loigiai{Nhân lại để kiểm tra, chẳng hạn $2^2\cdot {{p}}=4\cdot {{p}}={{4*p}}$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ p = chon(5, 7, 11)
+Viết gọn dạng phân tích của ${{12*p}}$. Chạm vào dòng sai.
+\dong{${{12*p}}=2\cdot {{6*p}}$}
+\dong{${{12*p}}=2\cdot 2\cdot 3\cdot {{p}}$}
+\dongsai{${{12*p}}=2^3\cdot {{p}}$}{Không gộp $2\cdot 2\cdot 3$ thành $2^3$.}
+\loigiai{${{12*p}}=2^2\cdot 3\cdot {{p}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(3, 5, 7)
+%@ k = ngaunhien(2, 4)
+Biết ${{2^k*p}}=2^x\cdot {{p}}$. Tìm $x$.
+\shortans{{{k}}}
+\saithuong{{{2^k}}}{Đây là giá trị của $2^x$.}
+\loigiai{${{2^k*p}}:{{p}}={{2^k}}=2^{{k}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ p = chon(3, 5, 7)
+Phân tích ${{4*p*p}}$ ra thừa số nguyên tố.
+\choice{\True $2^2\cdot {{p}}^2$}{$4\cdot {{p}}^2$ \sai{$4$ là hợp số.}}{$2\cdot {{p}}^2$ \sai{Nhân lại chỉ được ${{2*p*p}}$.}}
+\loigiai{$2^2\cdot {{p}}^2=4\cdot {{p*p}}={{4*p*p}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ p = chon(5, 7, 11, 13)
+Khi phân tích ${{12*p}}$ ra thừa số nguyên tố, có bao nhiêu thừa số nguyên tố khác nhau?
+\shortans{3}
+\saithuong{4}{Các thừa số giống nhau chỉ đếm một lần.}
+\loigiai{${{12*p}}=2^2\cdot 3\cdot {{p}}$ có các thừa số nguyên tố $2$, $3$ và ${{p}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{expl}
+\muc{1}
+\kn{k6-b10:1}
+%@ p = chon(11, 13, 17, 19)
+%@ n = chon(21, 27, 33, 39)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Số nguyên tố}{${{p}}$}{$2$}
+\nhom{Hợp số}{${{n}}$ \sai{Số này chia hết cho $3$.}}
+\nhom{Không thuộc hai loại trên}{$1$ \sai{$1$ chỉ có một ước.}}
+\loigiai{${{n}}=3\cdot {{n/3}}$ là hợp số.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b10:2}
+%@ p = chon(5, 7, 11)
+Số nào được phân tích thành $2\cdot 3\cdot {{p}}$?
+\shortans{{{6*p}}}
+\saithuong{{{5+p}}}{Hãy nhân các thừa số.}
+\loigiai{$2\cdot 3\cdot {{p}}={{6*p}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b10:1}
+%@ p = chon(7, 11, 13, 17, 19)
+%@ n = chon(12, 15, 18, 20)
+Số học sinh nào không thể xếp thành nhiều hàng bằng nhau, mỗi hàng nhiều hơn một bạn?
+\choice{\True ${{p}}$ học sinh}{${{n}}$ học sinh \sai{Có thể xếp thành $3$ hoặc $5$ hàng.}}
+\loigiai{${{p}}$ là số nguyên tố nên chỉ xếp được một hàng, hoặc mỗi hàng một bạn.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b10:2}
+%@ p = chon(5, 7, 11)
+${{8*p}}$ được phân tích ra thừa số nguyên tố là \dien{$2^3\cdot {{p}}$}
+\thenhieu{$8\cdot {{p}}$}{$2^4\cdot {{p}}$}
+\loigiai{$2^3\cdot {{p}}=8\cdot {{p}}={{8*p}}$, mọi thừa số đều là số nguyên tố.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b10:2}
+Từ sơ đồ cột, tìm số ban đầu.
+\begin{tikzpicture}[y=0.55cm]
+\draw[thick] (0,0.4) -- (0,-4.40);
+\node[left] at (-0.1,0) {$?$};
+\node[right] at (0.1,0) {$2$};
+\node[left] at (-0.1,-1) {$?$};
+\node[right] at (0.1,-1) {$3$};
+\node[left] at (-0.1,-2) {$?$};
+\node[right] at (0.1,-2) {$3$};
+\node[left] at (-0.1,-3) {$5$};
+\node[right] at (0.1,-3) {$5$};
+\node[left] at (-0.1,-4) {$1$};
+\end{tikzpicture}
+\shortans{90}
+\saithuong{13}{Hãy nhân các số ở cột bên phải.}
+\loigiai{$2\cdot 3\cdot 3\cdot 5=90$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b10:1}
+%@ p = chon(13, 17, 19, 23)
+Chạm vào dòng sai.
+\dong{$2$ là số nguyên tố chẵn duy nhất}
+\dongsai{Mọi số lẻ đều là số nguyên tố}{$9$ là số lẻ nhưng là hợp số.}
+\dong{${{p}}$ là số nguyên tố}
+\loigiai{$9=3\cdot 3$ là hợp số lẻ.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b10:1}
+%@ p = chon(3, 5, 7, 11, 13)
+Một hình chữ nhật có hai cạnh là các số tự nhiên và có diện tích ${{p}}$. Tính chu vi hình chữ nhật đó.
+\shortans{{{2*p+2}}}
+\saithuong{{{p+1}}}{Đây là nửa chu vi.}
+\loigiai{${{p}}$ là số nguyên tố nên hai cạnh là $1$ và ${{p}}$. Chu vi là $2\cdot ({{p}}+1)={{2*p+2}}$.}
+\end{exfb}
+
+\end{tram}

@@ -1,0 +1,1042 @@
+% =====================================================================
+% Toán 6 · Chương II. Tính chia hết trong tập hợp các số tự nhiên · trạm luyện chia màn nhỏ (Claude soạn và soát 30/12/2026)
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong2-3.md
+% Mã bài: k6-b9 · phan: dai-so
+% =====================================================================
+\chude{Dấu hiệu chia hết}
+
+\begin{tram}{Dùng dấu hiệu chia hết cho 2 và 5}
+\muctieu{Nhìn chữ số tận cùng để biết số có chia hết cho $2$, cho $5$ không.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\kinang{k6-b9:1}
+
+\mannho{Chia hết cho 2}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ b = ngaunhien(12, 98)
+%@ c = chon(0, 2, 4, 6, 8)
+%@ d = chon(1, 3, 5, 7, 9)
+%@ e = chon(0, 2, 4, 6, 8)
+%@ f = chon(1, 3, 5, 7, 9)
+%@ dieukien: a != b
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho $2$}{${{10*a+c}}$}{${{10*b+e}}$}
+\nhom{Không chia hết cho $2$}{${{10*b+d}}$ \sai{Chữ số tận cùng là số lẻ.}}{${{10*a+f}}$ \sai{Chữ số tận cùng là số lẻ.}}
+\loigiai{Số có chữ số tận cùng là $0$, $2$, $4$, $6$, $8$ thì chia hết cho $2$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(11, 98)
+%@ c = ngaunhien(0, 9)
+%@ r = c - 2*tron(c/2 - 0.25, 0)
+${{10*a+c}}$ có chia hết cho $2$ không?
+\choice{\Neu{r == 0} Có \sai{Chữ số tận cùng là ${{c}}$, một số lẻ.}}{\Neu{r != 0} Không \sai{Chữ số tận cùng là ${{c}}$, một số chẵn.}}
+\loigiai{Chữ số tận cùng là ${{c}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(1, 3, 7, 9)
+Số ${{10*a+c}}$ có chữ số tận cùng là \dien{${{c}}$} nên \dien{không chia hết} cho $2$.
+\thenhieu{chia hết}{${{c-1}}$}
+\loigiai{${{c}}$ là số lẻ nên số đã cho không chia hết cho $2$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(2, 4, 6, 8)
+%@ d = chon(1, 5, 9)
+%@ e = chon(3, 7)
+Số nào chia hết cho $2$?
+\choice{\True ${{10*a+c}}$}{${{10*a+d}}$ \sai{Chữ số tận cùng là số lẻ.}}{${{200+10*c+e}}$ \sai{Chữ số tận cùng là số lẻ.}}
+\loigiai{Chữ số tận cùng của ${{10*a+c}}$ là ${{c}}$, một số chẵn.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(4, 6, 8)
+%@ d = chon(3, 5, 7)
+Chạm vào dòng sai.
+\dong{${{10*a+c}}\,\vdots\,2$}
+\dong{${{10*a+d}}\,\not\vdots\,2$}
+\dongsai{${{10*c+d}}\,\vdots\,2$}{Chữ số tận cùng là ${{d}}$, một số lẻ.}
+\loigiai{Chỉ nhìn chữ số tận cùng, không nhìn các chữ số khác.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(1, 3, 5, 7)
+Tìm số nhỏ nhất lớn hơn ${{10*a+c}}$ và chia hết cho $2$.
+\shortans{{{10*a+c+1}}}
+\saithuong{{{10*a+c+2}}}{Số này vẫn là số lẻ.}
+\saithuong{{{10*a+c-1}}}{Đề cần số lớn hơn ${{10*a+c}}$.}
+\loigiai{${{10*a+c}}$ là số lẻ nên số liền sau là số chẵn.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(2, 4, 6, 8)
+Có bao nhiêu số chia hết cho $2$ trong ba số ${{10*a+c}}$, ${{10*c+3}}$, ${{10*a+40}}$?
+\shortans{2}
+\saithuong{1}{Xét lại số có chữ số tận cùng là $0$.}
+\saithuong{3}{Xét lại số có chữ số tận cùng là $3$.}
+\loigiai{Các chữ số tận cùng là ${{c}}$, $3$, $0$ nên chỉ số thứ hai không chia hết cho $2$.}
+\end{exfb}
+
+\mannho{Chia hết cho 5}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ b = ngaunhien(12, 98)
+%@ c = chon(1, 2, 3, 4)
+%@ d = chon(6, 7, 8, 9)
+%@ dieukien: a != b
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho $5$}{${{10*a}}$}{${{10*b+5}}$}
+\nhom{Không chia hết cho $5$}{${{10*b+c}}$ \sai{Chữ số tận cùng là ${{c}}$.}}{${{500+50+d}}$ \sai{Chữ số tận cùng là ${{d}}$.}}
+\loigiai{Số có chữ số tận cùng là $0$ hoặc $5$ thì chia hết cho $5$.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(11, 98)
+%@ c = chon(0, 5, 5, 0, 1, 2, 4, 6, 8)
+${{10*a+c}}$ có chia hết cho $5$ không?
+\choice{\Neu{c == 0 || c == 5} Có \sai{Chữ số tận cùng là ${{c}}$.}}{\Neu{c != 0 && c != 5} Không \sai{Chữ số tận cùng là ${{c}}$.}}
+\loigiai{Chữ số tận cùng là ${{c}}$. Số chia hết cho $5$ khi chữ số tận cùng là $0$ hoặc $5$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(1, 2, 3, 4)
+Chạm vào dòng sai.
+\dong{${{10*a+5}}\,\vdots\,5$}
+\dongsai{${{550+c}}\,\vdots\,5$}{Chữ số tận cùng là ${{c}}$, không phải $0$ hoặc $5$.}
+\dong{${{10*a+c}}\,\not\vdots\,5$}
+\loigiai{Chữ số $5$ phải ở hàng đơn vị.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(1, 2, 3, 4)
+%@ d = chon(6, 7, 8, 9)
+Số nào chia hết cho $5$?
+\choice{\True ${{10*a+5}}$}{${{500+10*c+d}}$ \sai{Chữ số $5$ ở hàng trăm, không ở hàng đơn vị.}}{${{10*a+c}}$ \sai{Chữ số tận cùng là ${{c}}$.}}
+\loigiai{${{10*a+5}}$ có chữ số tận cùng là $5$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = ngaunhien(1, 4)
+Tìm số nhỏ nhất lớn hơn ${{10*a+c}}$ và chia hết cho $5$.
+\shortans{{{10*a+5}}}
+\saithuong{{{10*a+10}}}{Còn số nhỏ hơn cũng chia hết cho $5$.}
+\saithuong{{{10*a}}}{Đề cần số lớn hơn ${{10*a+c}}$.}
+\loigiai{Số cần tìm có chữ số tận cùng là $5$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(6, 7, 8, 9)
+Không làm phép chia, tìm số dư khi chia ${{10*a+c}}$ cho $5$.
+\shortans{{{c-5}}}
+\saithuong{{{c}}}{Số dư phải nhỏ hơn $5$.}
+\saithuong{0}{Chữ số tận cùng không phải $0$ hoặc $5$.}
+\loigiai{${{10*a+c}}={{10*a+5}}+{{c-5}}$, mà ${{10*a+5}}\,\vdots\,5$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(2, 4, 6, 8)
+Số ${{10*a+5}}$ \dien{chia hết} cho $5$, còn số ${{550+c}}$ \dien{không chia hết} cho $5$.
+\thenhieu{bằng}
+\loigiai{Hai chữ số tận cùng là $5$ và ${{c}}$.}
+\end{exdien}
+
+\mannho{Chia hết cho cả 2 và 5}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(12, 98)
+%@ b = ngaunhien(12, 98)
+%@ c = chon(2, 4, 6, 8)
+%@ dieukien: a != b
+Số nào chia hết cho cả $2$ và $5$?
+\choice{\True ${{10*a}}$}{${{10*b+5}}$ \sai{Số này không chia hết cho $2$.}}{${{10*b+c}}$ \sai{Số này không chia hết cho $5$.}}
+\loigiai{Số chia hết cho cả $2$ và $5$ có chữ số tận cùng là $0$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(12, 98)
+%@ c = chon(2, 4, 6, 8)
+Nối mỗi số với nhận xét đúng.
+\pair{${{10*a+c}}$}{Chỉ chia hết cho $2$}
+\pair{${{10*a+5}}$}{Chỉ chia hết cho $5$}
+\pair{${{10*a}}$}{Chia hết cho cả $2$ và $5$}
+\loigiai{Xét chữ số tận cùng lần lượt là ${{c}}$, $5$, $0$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(12, 98)
+%@ c = ngaunhien(1, 9)
+Tìm số nhỏ nhất lớn hơn ${{10*a+c}}$ và chia hết cho cả $2$ và $5$.
+\shortans{{{10*a+10}}}
+\saithuong{{{10*a+5}}}{Số này không chia hết cho $2$.}
+\saithuong{{{10*a}}}{Đề cần số lớn hơn ${{10*a+c}}$.}
+\loigiai{Số cần tìm có chữ số tận cùng là $0$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(12, 98)
+%@ b = ngaunhien(12, 98)
+%@ c = chon(2, 4, 6, 8)
+%@ dieukien: a != b
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho cả $2$ và $5$}{${{10*a}}$}{${{10*b}}$}
+\nhom{Không chia hết cho cả $2$ và $5$}{${{10*a+5}}$ \sai{Số này không chia hết cho $2$.}}{${{10*b+c}}$ \sai{Số này không chia hết cho $5$.}}
+\loigiai{Nhóm đầu gồm các số có chữ số tận cùng là $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ k = ngaunhien(3, 8)
+Có bao nhiêu số khác $0$, nhỏ hơn ${{10*k+5}}$ và chia hết cho cả $2$ và $5$?
+\shortans{{{k}}}
+\saithuong{{{k+1}}}{Đề không tính số $0$.}
+\saithuong{{{2*k+1}}}{Em đã đếm cả các số có chữ số tận cùng là $5$.}
+\loigiai{Các số cần đếm là $10$, $20$, …, ${{10*k}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(12, 98)
+%@ b = ngaunhien(12, 98)
+%@ c = chon(1, 3, 7, 9)
+Chạm vào dòng sai.
+\dong{${{10*a}}$ chia hết cho cả $2$ và $5$}
+\dongsai{${{10*b+5}}$ chia hết cho cả $2$ và $5$}{Chữ số tận cùng là $5$ nên không chia hết cho $2$.}
+\dong{${{10*a+c}}$ không chia hết cho $2$, không chia hết cho $5$}
+\loigiai{Chữ số tận cùng phải là $0$ thì mới chia hết cho cả $2$ và $5$.}
+\end{exloi}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi câu về số tự nhiên $n$ khác $0$ vào đúng nhóm.
+\luon{$n$ có chữ số tận cùng là $0$ thì $n\,\vdots\,5$}
+\cokhi{$n\,\vdots\,5$ thì $n\,\vdots\,2$ \sai{Đúng với $10$, sai với $15$.}}
+\khong{$n$ có chữ số tận cùng là $5$ thì $n\,\vdots\,2$ \sai{$5$ là số lẻ.}}
+\loigiai{Dấu hiệu chia hết cho $2$ và cho $5$ đều xét chữ số tận cùng.}
+\end{exld}
+
+\end{tram}
+
+\begin{tram}{Dùng dấu hiệu chia hết cho 9 và 3}
+\muctieu{Tính tổng các chữ số để biết số có chia hết cho $9$, cho $3$ không.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\kinang{k6-b9:2}
+
+\mannho{Tổng các chữ số}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ dieukien: a != b && b != c
+Tính tổng các chữ số của ${{100*a+10*b+c}}$.
+\shortans{{{a+b+c}}}
+\saithuong{{{a+b}}}{Em còn thiếu chữ số hàng đơn vị.}
+\loigiai{${{a}}+{{b}}+{{c}}={{a+b+c}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+%@ a = ngaunhien(1, 3)
+%@ b = ngaunhien(1, 5)
+Nối mỗi số với tổng các chữ số của nó.
+\pair{${{100*a+10*b+1}}$}{${{a+b+1}}$}
+\pair{${{b}}\,10{{a+5}}$}{${{a+b+6}}$}
+\pair{${{100*a+90+b}}$}{${{a+b+9}}$}
+\loigiai{Cộng lần lượt các chữ số của mỗi số.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(2, 9)
+%@ dieukien: b != c
+Tính tổng các chữ số của ${{a}}\,0{{b}}{{c}}$.
+\shortans{{{a+b+c}}}
+\saithuong{{{b+c}}}{Em còn thiếu chữ số hàng nghìn.}
+\loigiai{${{a}}+0+{{b}}+{{c}}={{a+b+c}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 8)
+%@ b = ngaunhien(1, 8)
+%@ dieukien: a != b
+Tìm tổng các chữ số của mỗi số. Chạm vào dòng sai.
+\dong{${{100*a+b}}$ có tổng các chữ số là ${{a+b}}$}
+\dongsai{${{10*a+b}}$ có tổng các chữ số là ${{10*a+b}}$}{Phải lấy ${{a}}+{{b}}$.}
+\dong{${{100*a+10*b+1}}$ có tổng các chữ số là ${{a+b+1}}$}
+\loigiai{Tổng các chữ số của ${{10*a+b}}$ là ${{a}}+{{b}}={{a+b}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 5)
+%@ b = ngaunhien(2, 4)
+Số nào có tổng các chữ số bằng ${{a+b}}$?
+\choice{\True ${{100*a+10*b}}$}{${{100*a+10*b+1}}$ \sai{Tổng các chữ số là ${{a+b+1}}$.}}{${{100*(a+1)+10*b+1}}$ \sai{Tổng các chữ số là ${{a+b+2}}$.}}
+\loigiai{${{a}}+{{b}}+0={{a+b}}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(3, 8)
+%@ b = ngaunhien(2, 7)
+Đổi chỗ các chữ số của ${{100*a+10*b+1}}$ được ${{100+10*b+a}}$. Tổng các chữ số \dien{không đổi}.
+\thenhieu{tăng thêm}{giảm đi}
+\loigiai{Cả hai số đều có tổng các chữ số là ${{a}}+{{b}}+1={{a+b+1}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 5)
+%@ b = ngaunhien(1, 6)
+%@ dieukien: a + b != 5
+Tổng các chữ số của $\overline{{{a}}{{b}}x}$ bằng ${{a+b+5}}$. Tìm chữ số $x$.
+\shortans{5}
+\saithuong{{{a+b}}}{Đây là tổng của hai chữ số đầu.}
+\loigiai{$x={{a+b+5}}-{{a}}-{{b}}=5$.}
+\end{exfb}
+
+\mannho{Chia hết cho 9}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(0, 9)
+%@ k = chon(0, 0, 2, 3)
+%@ s = 9*tron((a+b)/9 + 0.4999, 0)
+%@ c = s - a - b
+%@ dieukien: c + k <= 9
+Tổng các chữ số của ${{100*a+10*b+c+k}}$ là ${{s+k}}$. Số này có chia hết cho $9$ không?
+\choice{\Neu{k == 0} Có \sai{${{s+k}}$ không chia hết cho $9$.}}{\Neu{k != 0} Không \sai{${{s+k}}$ chia hết cho $9$.}}
+\loigiai{${{s+k}}$ chia $9$ dư ${{k}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+%@ b = chon(1, 2, 4, 5)
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho $9$}{${{100*a+90+9-a}}$}{${{100*(9-a)+10*a}}$}
+\nhom{Không chia hết cho $9$}{${{100*a+9}}$ \sai{Tổng các chữ số là ${{a+9}}$.}}{${{10*b+9}}$ \sai{Tổng các chữ số là ${{b+9}}$.}}
+\loigiai{Tổng các chữ số chia hết cho $9$ thì số đó chia hết cho $9$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+%@ b = ngaunhien(1, 8)
+%@ r = ngaunhien(1, 6)
+%@ c = 9 + r - b
+%@ dieukien: c >= 0 && c <= 9
+Số ${{a}}\,{{b}}{{c}}{{9-a}}$ có tổng các chữ số là ${{18+r}}$ nên \dien{không chia hết} cho $9$.
+\thenhieu{chia hết}
+\loigiai{${{18+r}}\,\not\vdots\,9$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+%@ b = chon(1, 2, 4, 5, 7)
+Số nào chia hết cho $9$?
+\choice{\True ${{100*a+10*(9-a)}}$}{${{100*b+99}}$ \sai{Tổng các chữ số là ${{b+18}}$.}}{${{100*a+19}}$ \sai{Tổng các chữ số là ${{a+10}}$.}}
+\loigiai{${{a}}+{{9-a}}+0=9$ và $9\,\vdots\,9$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+%@ b = chon(1, 2, 4, 5, 7)
+Chạm vào dòng sai.
+\dong{${{100*a+10*(9-a)}}\,\vdots\,9$}
+\dongsai{${{10*b+9}}\,\vdots\,9$}{Tổng các chữ số là ${{b+9}}$, không chia hết cho $9$.}
+\dong{${{100*b+1}}\,\not\vdots\,9$}
+\loigiai{Chữ số tận cùng là $9$ chưa đủ, phải xét tổng các chữ số.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(1, 8)
+%@ r = ngaunhien(1, 8)
+%@ c = r + 9 - a - b
+%@ dieukien: c >= 0 && c <= 9
+Tổng các chữ số của ${{100*a+10*b+c}}$ là ${{9+r}}$. Tìm số dư khi chia số này cho $9$.
+\shortans{{{r}}}
+\saithuong{{{9-r}}}{Hãy chia ${{9+r}}$ cho $9$ rồi lấy số dư.}
+\loigiai{Số dư khi chia một số cho $9$ bằng số dư khi chia tổng các chữ số của nó cho $9$. Ta có ${{9+r}}=9+{{r}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+Có bao nhiêu số chia hết cho $9$ trong ba số ${{100*a+10*(9-a)}}$, ${{a}}\,00{{9-a}}$, ${{100*a+99}}$?
+\shortans{2}
+\saithuong{3}{Xét lại số có hai chữ số $9$.}
+\saithuong{1}{Tính lại tổng các chữ số của từng số.}
+\loigiai{Tổng các chữ số lần lượt là $9$, $9$, ${{a+18}}$.}
+\end{exfb}
+
+\mannho{Chia hết cho 3}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(1, 7)
+%@ r = a%3
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho $3$}{${{100*a+10*(9-a)+3}}$}{${{100*a+10*(8-a)+7}}$}
+\nhom{Không chia hết cho $3$}{${{100*a+10*(8-a)+3}}$ \sai{Tổng các chữ số là $11$.}}{${{100*a+10*(7-a)+3}}$ \sai{Tổng các chữ số là $10$.}}
+\loigiai{Tổng các chữ số lần lượt là $12$, $15$, $11$, $10$.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(0, 9)
+%@ c = ngaunhien(1, 9)
+%@ r = (a+b+c)%3
+${{100*a+10*b+c}}$ có chia hết cho $3$ không?
+\choice{\Neu{r == 0} Có \sai{Tổng các chữ số là ${{a+b+c}}$, không chia hết cho $3$.}}{\Neu{r != 0} Không \sai{Tổng các chữ số là ${{a+b+c}}$, chia hết cho $3$.}}
+\loigiai{${{a}}+{{b}}+{{c}}={{a+b+c}}$, chia $3$ dư ${{r}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(1, 6)
+%@ r = chon(1, 2)
+Tổng các chữ số của ${{100*a+10*(9-a)+3+r}}$ là ${{12+r}}$. Tìm số dư khi chia số này cho $3$.
+\shortans{{{r}}}
+\saithuong{0}{${{12+r}}$ không chia hết cho $3$.}
+\saithuong{{{3-r}}}{Hãy chia ${{12+r}}$ cho $3$ rồi lấy số dư.}
+\loigiai{${{12+r}}=12+{{r}}$ và $12\,\vdots\,3$ nên số dư là ${{r}}$.}
+\end{exfb}
+
+\begin{exld}
+\muc{2}
+Xếp mỗi câu về số tự nhiên $n$ khác $0$ vào đúng nhóm.
+\luon{$n\,\vdots\,9$ thì $n\,\vdots\,3$}
+\cokhi{$n\,\vdots\,3$ thì $n\,\vdots\,9$ \sai{Đúng với $18$, sai với $12$.}}
+\khong{$n\,\not\vdots\,3$ mà $n\,\vdots\,9$ \sai{Chia hết cho $9$ thì chia hết cho $3$.}}
+\loigiai{Số chia hết cho $9$ luôn chia hết cho $3$; ngược lại thì chưa chắc.}
+\end{exld}
+
+\begin{exmatch}
+\muc{2}
+%@ a = ngaunhien(1, 6)
+%@ b = ngaunhien(1, 5)
+Nối mỗi số với nhận xét đúng.
+\pair{${{100*a+10*(9-a)}}$}{Chia hết cho cả $3$ và $9$}
+\pair{${{100*b+10*(5-b)+7}}$}{Chia hết cho $3$, không chia hết cho $9$}
+\pair{${{100*b+10*(6-b)+1}}$}{Không chia hết cho $3$}
+\loigiai{Tổng các chữ số lần lượt là $9$, $12$, $7$.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(1, 6)
+Xét số ${{100*a+10*(9-a)+6}}$. Chạm vào dòng sai.
+\dong{Tổng các chữ số là $15$}
+\dong{Số này chia hết cho $3$}
+\dongsai{Số này chia hết cho $9$}{$15$ không chia hết cho $9$.}
+\loigiai{$15\,\vdots\,3$ nhưng $15\,\not\vdots\,9$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(2, 6)
+%@ r = chon(1, 2)
+Tìm số nhỏ nhất lớn hơn ${{100*a+10*(9-a)+r}}$ và chia hết cho $3$.
+\shortans{{{100*a+10*(9-a)+3}}}
+\saithuong{{{100*a+10*(9-a)}}}{Đề cần số lớn hơn.}
+\saithuong{{{100*a+10*(9-a)+9}}}{Còn số nhỏ hơn cũng chia hết cho $3$.}
+\loigiai{Tổng các chữ số của số cần tìm là ${{a}}+{{9-a}}+3=12$, chia hết cho $3$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Điền chữ số để chia hết}
+\muctieu{Tìm chữ số còn thiếu để số chia hết cho $2$, $3$, $5$, $9$.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không.}
+\kinang{k6-b9:3}
+
+\mannho{Chữ số tận cùng}
+
+\begin{expl}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Số $\overline{{{a}}x}$ chia hết cho $2$. Xếp mỗi giá trị của $x$ vào đúng nhóm.
+\nhom{Chọn được}{$x=0$}{$x=4$}{$x=8$}
+\nhom{Không chọn được}{$x=5$ \sai{$5$ là số lẻ.}}{$x=7$ \sai{$7$ là số lẻ.}}
+\loigiai{$x$ là một trong các chữ số $0$, $2$, $4$, $6$, $8$.}
+\end{expl}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Tìm hai chữ số $x$ để $\overline{{{a}}x}$ chia hết cho $5$. Điền từ bé đến lớn.
+\oso{$x=$}{0}
+\oso{$x=$}{5}
+\loigiai{Chữ số tận cùng phải là $0$ hoặc $5$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Tìm chữ số lớn nhất $x$ để $\overline{{{a}}x}$ chia hết cho $2$.
+\shortans{8}
+\saithuong{9}{$9$ là số lẻ.}
+\saithuong{0}{Còn chữ số chẵn lớn hơn.}
+\loigiai{Các chữ số chẵn là $0$, $2$, $4$, $6$, $8$; lớn nhất là $8$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Để $\overline{{{a}}x}$ chia hết cho cả $2$ và $5$ thì $x=$ \dien{$0$}
+\thenhieu{$5$}{$2$}{$8$}
+\loigiai{Số chia hết cho cả $2$ và $5$ có chữ số tận cùng là $0$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Số $\overline{{{a}}x}$ chia hết cho $5$ nhưng không chia hết cho $2$. Tìm chữ số $x$.
+\shortans{5}
+\saithuong{0}{Khi đó số này chia hết cho $2$.}
+\loigiai{$x$ là $0$ hoặc $5$. Số không chia hết cho $2$ nên $x$ là số lẻ.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Có bao nhiêu chữ số $x$ để $\overline{{{a}}x}$ chia hết cho $2$?
+\choice{\True $5$ chữ số}{$4$ chữ số \sai{Em nhớ đếm cả chữ số $0$.}}{$10$ chữ số \sai{Chỉ đếm các chữ số chẵn.}}
+\loigiai{Các chữ số đó là $0$, $2$, $4$, $6$, $8$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(12, 98)
+Tìm chữ số $x$ để $\overline{x{{a}}5}$ chia hết cho $5$. Chạm vào dòng sai.
+\dong{Chữ số tận cùng là $5$}
+\dong{Số này luôn chia hết cho $5$}
+\dongsai{$x$ chỉ nhận giá trị $0$ hoặc $5$}{$x$ không ở hàng đơn vị nên không ảnh hưởng.}
+\loigiai{$x$ là chữ số bất kì khác $0$.}
+\end{exloi}
+
+\mannho{Chữ số để chia hết cho 9}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(0, 8)
+%@ c = 9 - a - b
+%@ dieukien: c >= 1
+Tìm chữ số $x$ để $\overline{{{a}}{{b}}x}$ chia hết cho $9$.
+\shortans{{{c}}}
+\saithuong{{{a+b}}}{Hãy tìm số cộng với ${{a+b}}$ để được $9$.}
+\saithuong{9}{Cộng thêm $9$ thì tổng các chữ số không chia hết cho $9$.}
+\loigiai{${{a}}+{{b}}+x={{a+b}}+x$ chia hết cho $9$ nên $x={{c}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a = ngaunhien(2, 7)
+%@ c = ngaunhien(1, 8)
+%@ s = 18 - a - c
+%@ b = s - 9
+%@ dieukien: s > 9 && s != 18 && c != b
+Tổng các chữ số của $\overline{{{a}}x{{c}}}$ là ${{a+c}}+x$. Số này chia hết cho $9$ khi $x=$ \dien{${{9-a-c}}$}
+\thenhieu{${{10-a-c}}$}{${{12-a-c}}$}
+\loigiai{${{a+c}}+{{9-a-c}}=9$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(4, 9)
+%@ b = ngaunhien(4, 9)
+%@ c = 18 - a - b
+%@ dieukien: c >= 1 && c <= 8
+Tìm chữ số $x$ để $\overline{{{a}}{{b}}x}$ chia hết cho $9$.
+\shortans{{{c}}}
+\saithuong{9}{Cộng thêm $9$ thì tổng các chữ số không chia hết cho $9$.}
+\saithuong{0}{${{a+b}}$ chưa chia hết cho $9$.}
+\loigiai{${{a}}+{{b}}={{a+b}}$. Tổng các chữ số phải bằng $18$ nên $x={{c}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(5, 9)
+%@ b = ngaunhien(5, 8)
+%@ dieukien: a + b < 17
+Tìm chữ số $x$ để $\overline{{{a}}x{{b}}}$ chia hết cho $9$. Chạm vào dòng sai.
+\dong{Tổng các chữ số là ${{a+b}}+x$}
+\dong{Tổng này phải bằng $18$}
+\dongsai{$x={{19-a-b}}$}{${{a+b}}+{{19-a-b}}=19$, không bằng $18$.}
+\loigiai{$x=18-{{a+b}}={{18-a-b}}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a = ngaunhien(1, 8)
+Tìm hai chữ số $x$ để $\overline{{{a}}{{9-a}}x}$ chia hết cho $9$. Điền từ bé đến lớn.
+\oso{$x=$}{0}
+\oso{$x=$}{9}
+\loigiai{${{a}}+{{9-a}}=9$ nên $x$ phải chia hết cho $9$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(1, 4)
+Cần điền chữ số nào để $\overline{{{a}}{{b}}x}$ chia hết cho $9$?
+\choice{\True ${{9-a-b}}$}{${{10-a-b}}$ \sai{Tổng các chữ số là $10$.}}{${{8-a-b}}$ \sai{Tổng các chữ số là $8$.}}
+\loigiai{${{a}}+{{b}}+{{9-a-b}}=9$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+%@ x = (9 - (a+b+c)%9)%9
+%@ dieukien: x > 0 && a != b
+Tìm chữ số $x$ để $\overline{{{a}}{{b}}{{c}}x}$ chia hết cho $9$.
+\shortans{{{x}}}
+\saithuong{{{9-x}}}{${{9-x}}$ là số dư khi chia ${{a+b+c}}$ cho $9$. Hãy tìm số cần thêm.}
+\loigiai{${{a}}+{{b}}+{{c}}={{a+b+c}}$ và ${{a+b+c}}+{{x}}={{a+b+c+x}}$ chia hết cho $9$.}
+\end{exfb}
+
+\mannho{Chữ số để chia hết cho 3}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ r = (a+b)%3
+%@ x = (3 - r)%3
+%@ dieukien: r > 0
+Tìm chữ số nhỏ nhất $x$ để $\overline{{{a}}{{b}}x}$ chia hết cho $3$.
+\shortans{{{x}}}
+\saithuong{{{x+3}}}{Còn chữ số nhỏ hơn thỏa mãn.}
+\saithuong{{{r}}}{Đây là số dư khi chia ${{a+b}}$ cho $3$.}
+\loigiai{${{a}}+{{b}}={{a+b}}$ và ${{a+b}}+{{x}}={{a+b+x}}$ chia hết cho $3$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ r = (a+b)%3
+%@ x = (3 - r)%3
+%@ dieukien: r > 0
+Số $\overline{{{a}}{{b}}x}$ chia hết cho $3$. Xếp mỗi giá trị của $x$ vào đúng nhóm.
+\nhom{Chọn được}{$x={{x}}$}{$x={{x+3}}$}{$x={{x+6}}$}
+\nhom{Không chọn được}{$x=0$ \sai{${{a+b}}\,\not\vdots\,3$.}}{$x=9$ \sai{$9\,\vdots\,3$ nhưng ${{a+b}}\,\not\vdots\,3$.}}
+\loigiai{Tổng các chữ số là ${{a+b}}+x$. Tổng này chia hết cho $3$ khi $x={{x}}$, ${{x+3}}$, ${{x+6}}$.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ r = (a+b)%3
+%@ x = 9 - r
+%@ dieukien: r > 0
+Tìm chữ số lớn nhất $x$ để $\overline{{{a}}x{{b}}}$ chia hết cho $3$.
+\shortans{{{x}}}
+\saithuong{9}{${{a+b}}+9={{a+b+9}}$ không chia hết cho $3$.}
+\saithuong{{{x-3}}}{Còn chữ số lớn hơn thỏa mãn.}
+\loigiai{${{a+b}}+{{x}}={{a+b+x}}$ chia hết cho $3$; các chữ số lớn hơn ${{x}}$ không thỏa mãn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a = ngaunhien(1, 8)
+%@ k = ngaunhien(1, 2)
+Tổng các chữ số của $\overline{{{a}}{{9-a}}x}$ là $9+x$. Số này chia hết cho $3$ khi $x$ \dien{chia hết cho $3$}.
+\thenhieu{là số chẵn}{bằng $1$}
+\loigiai{$9\,\vdots\,3$ nên cần $x\,\vdots\,3$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a = ngaunhien(1, 9)
+%@ b = ngaunhien(1, 9)
+%@ r = (a+b)%3
+%@ dieukien: r > 0
+Có bao nhiêu chữ số $x$ để $\overline{{{a}}{{b}}x}$ chia hết cho $3$?
+\shortans{3}
+\saithuong{1}{Còn những chữ số khác, mỗi lần thêm $3$ đơn vị.}
+\saithuong{4}{Chữ số $0$ và $9$ không thỏa mãn vì ${{a+b}}\,\not\vdots\,3$.}
+\loigiai{Các chữ số đó là ${{3-r}}$, ${{6-r}}$, ${{9-r}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(1, 9)
+%@ r = (a+b)%3
+%@ dieukien: r > 0
+Chọn chữ số $x$ để $\overline{{{a}}{{b}}x}$ chia hết cho $3$.
+\choice{\True $x={{6-r}}$}{$x={{7-r}}$ \sai{Tổng các chữ số là ${{a+b+7-r}}$.}}{$x={{8-r}}$ \sai{Tổng các chữ số là ${{a+b+8-r}}$.}}
+\loigiai{${{a}}+{{b}}+{{6-r}}={{a+b+6-r}}$ chia hết cho $3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(1, 8)
+%@ r = (a+b)%3
+%@ dieukien: r > 0
+Tìm chữ số $x$ để $\overline{{{a}}{{b}}x}$ chia hết cho $3$. Chạm vào dòng sai.
+\dong{Tổng các chữ số là ${{a+b}}+x$}
+\dong{$x={{3-r}}$ thỏa mãn}
+\dongsai{$x=3$ thỏa mãn}{${{a+b}}+3={{a+b+3}}$ không chia hết cho $3$.}
+\loigiai{${{a+b}}\,\not\vdots\,3$ nên $x=3$ không thỏa mãn.}
+\end{exloi}
+
+\mannho{Hai điều kiện cùng lúc}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 3, 5, 7)
+Tìm chữ số $x$ để $\overline{{{a}}x}$ chia hết cho cả $2$ và $9$.
+\shortans{{{9-a}}}
+\saithuong{0}{Số ${{10*a}}$ không chia hết cho $9$.}
+\loigiai{Chia hết cho $9$ thì ${{a}}+x=9$, nên $x={{9-a}}$, là chữ số chẵn.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a = ngaunhien(1, 4)
+%@ b = 4 - a + 0
+%@ c = ngaunhien(4, 8)
+Số $\overline{{{a}}{{b}}x}$ chia hết cho cả $5$ và $9$ khi $x=$ \dien{$5$}
+\thenhieu{$0$}{$9$}
+\loigiai{$x$ là $0$ hoặc $5$. Tổng ${{a}}+{{b}}+5=9$ nên $x=5$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 2, 4, 5, 7, 8)
+Tìm chữ số $x$ để $\overline{{{a}}x0}$ chia hết cho cả $2$, $5$ và $9$.
+\shortans{{{9-a}}}
+\saithuong{0}{Tổng các chữ số khi đó là ${{a}}$, không chia hết cho $9$.}
+\loigiai{Chữ số tận cùng là $0$ nên đã chia hết cho $2$ và $5$. Cần ${{a}}+x=9$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 4, 7)
+Tìm chữ số $x$ để $\overline{{{a}}x}$ chia hết cho cả $3$ và $5$.
+\shortans{5}
+\saithuong{0}{Tổng các chữ số khi đó là ${{a}}$, không chia hết cho $3$.}
+\loigiai{$x$ là $0$ hoặc $5$. Tổng ${{a}}+5={{a+5}}$ chia hết cho $3$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Giải bài toán chia đều}
+\muctieu{Dùng dấu hiệu chia hết để biết có chia đều được không, cần thêm hay bớt bao nhiêu.}
+\yccd{Vận dụng được dấu hiệu chia hết cho 2, 5, 9, 3 để xác định một số đã cho có chia hết cho 2, 5, 9, 3 hay không. Vận dụng được kiến thức số học vào giải quyết những vấn đề thực tiễn (ví dụ: tính toán tiền hay lượng hàng hoá khi mua sắm, xác định số đồ vật cần thiết để sắp xếp chúng theo những quy tắc cho trước,...).}
+\kinang{k6-b9:4}
+
+\mannho{Chọn dấu hiệu cần dùng}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi việc với điều cần xét.
+\pair{Chia đều cho $9$ lớp}{Tổng các chữ số chia hết cho $9$}
+\pair{Chia đều cho $5$ tổ}{Chữ số tận cùng là $0$ hoặc $5$}
+\pair{Chia đều cho $2$ đội}{Chữ số tận cùng là số chẵn}
+\loigiai{Chia đều cho bao nhiêu phần thì xét chia hết cho số đó.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(110, 480)
+%@ m = chon(3, 9)
+Muốn biết ${{n}}$ quyển vở có chia đều được cho ${{m}}$ lớp không, em xét gì?
+\choice{\True Tổng các chữ số của ${{n}}$}{Chữ số tận cùng của ${{n}}$ \sai{Cách này dùng cho $2$ và $5$.}}
+\loigiai{Dấu hiệu chia hết cho ${{m}}$ xét tổng các chữ số.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi việc vào đúng nhóm.
+\nhom{Xét chữ số tận cùng}{Chia đều cho $2$ bạn}{Chia đều cho $5$ hộp}
+\nhom{Xét tổng các chữ số}{Chia đều cho $3$ bàn}{Chia đều cho $9$ khay}
+\loigiai{Dấu hiệu chia hết cho $2$, $5$ xét chữ số tận cùng; cho $3$, $9$ xét tổng các chữ số.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(110, 480)
+%@ m = chon(2, 5)
+Xếp ${{n}}$ quả cam vào các túi, mỗi túi ${{m}}$ quả. Muốn biết có xếp vừa hết không, em xét gì?
+\choice{\True Chữ số tận cùng của ${{n}}$}{Tổng các chữ số của ${{n}}$ \sai{Cách này dùng cho $3$ và $9$.}}
+\loigiai{Dấu hiệu chia hết cho ${{m}}$ xét chữ số tận cùng.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ k = ngaunhien(12, 40)
+%@ n = 9*k
+Tổng các chữ số của ${{n}}$ chia hết cho $9$. Vậy ${{n}}$ viên bi \dien{chia đều được} cho $9$ bạn.
+\thenhieu{không chia đều được}
+\loigiai{${{n}}\,\vdots\,9$ nên mỗi bạn nhận số bi bằng nhau và không còn dư.}
+\end{exdien}
+
+\begin{exloi}
+\muc{1}
+%@ k = ngaunhien(12, 40)
+Có ${{10*k+5}}$ cây xếp thành $2$ hàng bằng nhau. Chạm vào dòng sai.
+\dong{Chữ số tận cùng là $5$}
+\dong{$5$ là số lẻ}
+\dongsai{Xếp được $2$ hàng bằng nhau}{Số lẻ không chia hết cho $2$.}
+\loigiai{${{10*k+5}}\,\not\vdots\,2$ nên không xếp được.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 8)
+%@ b = ngaunhien(1, 9)
+%@ c = ngaunhien(1, 9)
+Xét xem ${{100*a+10*b+c}}$ cây có trồng đều trên $9$ luống được không. Tổng các chữ số cần xét bằng bao nhiêu?
+\shortans{{{a+b+c}}}
+\saithuong{{{c}}}{Đây chỉ là chữ số tận cùng.}
+\loigiai{${{a}}+{{b}}+{{c}}={{a+b+c}}$.}
+\end{exfb}
+
+\mannho{Chia đều được không}
+
+\begin{ex}
+\muc{1}
+%@ n = ngaunhien(101, 480)
+%@ m = chon(3, 9)
+%@ k = ngaunhien(0, 1)
+%@ r = ngaunhien(1, 2)
+%@ t = n - n%m + k*r
+%@ s = t%m
+Chia ${{t}}$ quyển vở đều cho ${{m}}$ lớp được không?
+\choice{\Neu{s == 0} Được \sai{${{t}}$ không chia hết cho ${{m}}$.}}{\Neu{s != 0} Không được \sai{${{t}}$ chia hết cho ${{m}}$.}}
+\loigiai{${{t}}$ chia ${{m}}$ dư ${{s}}$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+%@ k = ngaunhien(12, 40)
+%@ h = ngaunhien(12, 40)
+%@ r = ngaunhien(1, 4)
+%@ dieukien: k != h
+Xếp bút vào các hộp $5$ chiếc. Xếp mỗi số bút vào đúng nhóm.
+\nhom{Xếp vừa hết}{${{10*k+5}}$ bút}{${{10*h}}$ bút}
+\nhom{Còn thừa}{${{10*k+r}}$ bút \sai{Chữ số tận cùng là ${{r}}$.}}{${{10*h+9}}$ bút \sai{Chữ số tận cùng là $9$.}}
+\loigiai{Số bút chia hết cho $5$ thì xếp vừa hết.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a = ngaunhien(1, 6)
+%@ b = chon(1, 2, 4, 5)
+Cửa hàng xếp trứng vào vỉ $9$ quả. Số trứng nào xếp vừa hết?
+\choice{\True ${{100*a+10*(9-a)}}$ quả}{${{100*b+9}}$ quả \sai{Tổng các chữ số là ${{b+9}}$.}}{${{100*b+90}}$ quả \sai{Tổng các chữ số là ${{b+9}}$.}}
+\loigiai{Tổng các chữ số là $9$ nên số trứng chia hết cho $9$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ k = ngaunhien(12, 60)
+%@ r = ngaunhien(1, 4)
+Chia ${{10*k+5+r}}$ cái kẹo đều cho $5$ bạn thì còn thừa bao nhiêu cái?
+\shortans{{{r}}}
+\saithuong{{{5+r}}}{Số thừa phải nhỏ hơn $5$.}
+\saithuong{0}{Chữ số tận cùng không phải $0$ hoặc $5$.}
+\loigiai{${{10*k+5+r}}={{10*k+5}}+{{r}}$ và ${{10*k+5}}\,\vdots\,5$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a = ngaunhien(1, 6)
+Có ${{100*a+10*(9-a)+3}}$ ghế, xếp thành các hàng $9$ ghế. Chạm vào dòng sai.
+\dong{Tổng các chữ số là $12$}
+\dongsai{$12\,\vdots\,9$ nên xếp vừa hết}{$12$ chia $9$ dư $3$.}
+\loigiai{$12\,\not\vdots\,9$ nên không xếp vừa hết các hàng $9$ ghế.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a = ngaunhien(1, 6)
+%@ r = chon(1, 2)
+Có ${{100*a+10*(9-a)+r}}$ học sinh xếp hàng $3$. Hỏi lẻ ra bao nhiêu bạn?
+\shortans{{{r}}}
+\saithuong{{{3-r}}}{Đây là số bạn cần thêm cho đủ hàng.}
+\loigiai{Tổng các chữ số là ${{9+r}}=9+{{r}}$, chia $3$ dư ${{r}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ k = ngaunhien(12, 40)
+%@ c = chon(2, 4, 6, 8)
+Có ${{10*k+c}}$ bạn. Chia được thành $2$ đội \dien{bằng nhau}, không chia được thành $5$ đội \dien{đều nhau}.
+\thenhieu{hơn kém nhau $1$ bạn}
+\loigiai{Chữ số tận cùng là ${{c}}$ nên số bạn chia hết cho $2$, không chia hết cho $5$.}
+\end{exdien}
+
+\mannho{Thêm bao nhiêu cho đủ}
+
+\begin{exfb}
+\muc{3}
+%@ k = ngaunhien(12, 40)
+%@ r = ngaunhien(1, 4)
+Có ${{10*k+r}}$ cái bánh. Cần thêm ít nhất mấy cái để chia đều cho $5$ bàn?
+\shortans{{{5-r}}}
+\saithuong{{{r}}}{Đây là số bánh còn thừa.}
+\loigiai{Số nhỏ nhất lớn hơn ${{10*k+r}}$ và chia hết cho $5$ là ${{10*k+5}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a = ngaunhien(1, 6)
+%@ r = chon(1, 2, 3, 4)
+Có ${{100*a+10*(9-a)+r}}$ cây giống. Bớt ít nhất mấy cây để trồng đều trên $9$ luống?
+\shortans{{{r}}}
+\saithuong{{{9-r}}}{Đây là số cây cần thêm.}
+\loigiai{Tổng các chữ số là ${{9+r}}$ nên số cây chia $9$ dư ${{r}}$.}
+\end{exfb}
+
+\begin{exsx}
+\muc{3}
+%@ a = ngaunhien(1, 6)
+Có ${{100*a+10*(9-a)+6}}$ vở, cần thêm bao nhiêu để chia đều cho $9$ lớp? Xếp các bước đúng thứ tự.
+\buoc{Tổng các chữ số là $15$}
+\buoc{Số vở chia $9$ dư $6$}
+\buoc{Cần thêm $9-6=3$ quyển}
+\loigiai{Tính tổng các chữ số, tìm số dư rồi tìm số cần thêm.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a = chon(1, 2, 3, 4, 5, 6)
+Có ${{100*a+10*(9-a)+5}}$ viên gạch. Thêm ít nhất mấy viên để số gạch chia hết cho $9$?
+\shortans{4}
+\saithuong{5}{Đây là số dư khi chia cho $9$.}
+\loigiai{Tổng các chữ số là $14$, chia $9$ dư $5$ nên cần thêm $9-5=4$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{expl}
+\muc{1}
+\kn{k6-b9:1}
+%@ a = ngaunhien(12, 98)
+%@ b = ngaunhien(12, 98)
+%@ dieukien: a != b
+Xếp mỗi số vào đúng nhóm.
+\nhom{Chia hết cho cả $2$ và $5$}{${{10*a}}$}
+\nhom{Chỉ chia hết cho $2$}{${{10*b+4}}$}
+\nhom{Chỉ chia hết cho $5$}{${{10*a+5}}$}
+\loigiai{Xét chữ số tận cùng $0$, $4$, $5$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b9:2}
+%@ a = ngaunhien(2, 7)
+Có bao nhiêu số chia hết cho $3$ trong ba số ${{100*a+10*(9-a)}}$, ${{10*a+9-a}}$, ${{100*a+10*(8-a)+7}}$?
+\shortans{3}
+\saithuong{2}{Tính lại tổng các chữ số của từng số.}
+\loigiai{Tổng các chữ số lần lượt là $9$, $9$, $15$, đều chia hết cho $3$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+\kn{k6-b9:3}
+%@ a = ngaunhien(1, 4)
+%@ b = ngaunhien(1, 4)
+Để $\overline{{{a}}{{b}}x}$ chia hết cho $9$ thì $x=$ \dien{${{9-a-b}}$}
+\thenhieu{${{8-a-b}}$}{${{10-a-b}}$}
+\loigiai{${{a}}+{{b}}+{{9-a-b}}=9$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b9:4}
+%@ k = ngaunhien(12, 40)
+%@ r = ngaunhien(1, 4)
+Có ${{10*k+5+r}}$ chai nước xếp vào các thùng $5$ chai. Còn thừa bao nhiêu chai?
+\shortans{{{r}}}
+\saithuong{{{5-r}}}{Đây là số chai cần thêm.}
+\loigiai{${{10*k+5+r}}={{10*k+5}}+{{r}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+\kn{k6-b9:2}
+%@ a = ngaunhien(1, 6)
+Xét số ${{100*a+10*(9-a)+3}}$. Chạm vào dòng sai.
+\dong{Số này chia hết cho $3$}
+\dongsai{Số này chia hết cho $9$}{Tổng các chữ số là $12$, không chia hết cho $9$.}
+\dong{Số này không chia hết cho $2$}
+\loigiai{Tổng các chữ số là $12$; chữ số tận cùng là $3$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b9:3}
+%@ a = chon(1, 3, 5, 7)
+Số học sinh của một khối là $\overline{1{{a}}x}$. Số này chia hết cho cả $2$, $5$. Tìm chữ số $x$.
+\shortans{0}
+\saithuong{5}{Khi đó số học sinh không chia hết cho $2$.}
+\loigiai{Số chia hết cho cả $2$ và $5$ có chữ số tận cùng là $0$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b9:4}
+%@ a = ngaunhien(1, 6)
+%@ r = ngaunhien(1, 4)
+Có ${{100*a+10*(9-a)+9-r}}$ vé, thêm ít nhất bao nhiêu vé để chia đều cho $9$ lớp?
+\shortans{{{r}}}
+\saithuong{{{9-r}}}{Đây là số dư khi chia cho $9$.}
+\loigiai{Tổng các chữ số là ${{18-r}}$, chia $9$ dư ${{9-r}}$ nên cần thêm $9-{{9-r}}={{r}}$.}
+\end{exfb}
+
+\end{tram}
