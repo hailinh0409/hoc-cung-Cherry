@@ -20,8 +20,12 @@ Thầy (30/12): "Mở các thread song song để soạn lại các màn cho l�
 - [x] Soát: `kiem-tram.mjs` 0 lỗi, 0 cảnh báo cả 9 bài; thử mọi bộ số (đẳng thức trong lời giải, trùng đáp số, bẫy trùng đáp số); đọc lại từng câu; dịch thử đủ 21 hình bằng pdflatex
 
 ## Còn lại
-- [ ] Nạp lên app một lượt (giữ bản cũ), rồi chạy workflow Tự dịch hình TikZ
-- [ ] Thầy chơi thử trong app
+- [x] Nạp lên app 30/12: Bài 23 ghi đè bài đang giao (slug `soan-k6-b23`, hoàn tác được trong app); 8 bài còn lại app chưa có nên tạo mới, ở dạng nháp
+- [ ] Kiểm tra hình đã dịch xong (workflow Tự dịch hình TikZ)
+- [ ] Thầy duyệt Bài 24–31 cho học sinh
+
+## Slug trên app
+`soan-k6-b23`, `lop6-b24-so-sanh-phan-so-hon-so-duong`, `lop6-b25-phep-cong-va-phep-tru-phan-so`, `lop6-b26-phep-nhan-va-phep-chia-phan-so`, `lop6-b27-hai-bai-toan-ve-phan-so`, `lop6-b28-so-thap-phan`, `lop6-b29-tinh-toan-voi-so-thap-phan`, `lop6-b30-lam-tron-va-uoc-luong`, `lop6-b31-mot-so-bai-toan-ve-ti-so-va-ti-so-phan-tram`
 
 ## Lưu ý
 - Tên màn (`\\mannho`) và mục tiêu (`\\muctieu`) không được chứa dấu %, bộ đọc coi là chú thích.
