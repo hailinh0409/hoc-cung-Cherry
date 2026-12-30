@@ -1,0 +1,1150 @@
+% =====================================================================
+% Toán 6 · Chương VIII. Những hình hình học cơ bản
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b36 · phan: hinh-hoc
+% =====================================================================
+\chude{Góc}
+
+\begin{tram}{Đọc tên góc, đỉnh, cạnh, điểm trong góc}
+\muctieu{Chỉ ra đỉnh, hai cạnh của góc; viết đúng tên góc; nhận ra góc bẹt và điểm trong của góc.}
+\yccd{6.P4 · Nhận biết được khái niệm góc, điểm trong của góc (không đề cập đến góc lõm).}
+\kinang{k6-b36:1}
+
+\mannho{Đỉnh và cạnh của góc}
+
+\begin{ex}
+\muc{1}
+Đỉnh của góc trong hình là điểm nào?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(1.736,2.068){ty}
+\tkzDefPoint(0.965,1.149){A}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O,A)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoints[left](A)
+\end{tikzpicture}
+\choice{\True $O$}{$A$ \sai{$A$ chỉ là một điểm nằm trên cạnh $Oy$.}}
+\loigiai{Hai cạnh $Ox$, $Oy$ có chung gốc $O$ nên $O$ là đỉnh của góc.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Hai cạnh của góc $mIn$ là tia $Im$ và tia \dien{$In$}.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(2.608,0.699){tm}
+\tkzDefPoint(-1.35,2.338){tn}
+\tkzDrawSegment(I,tm)
+\tkzDrawSegment(I,tn)
+\tkzMarkAngle[size=0.45](tm,I,tn)
+\tkzDrawPoints[fill=black,size=3](I)
+\tkzLabelPoints[below](I)
+\tkzLabelPoint[below](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\end{tikzpicture}
+\thenhieu{$mn$}
+\loigiai{Cạnh của góc là tia có gốc là đỉnh $I$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối tên gọi với phần của góc $aMb$.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(2.659,0.469){ta}
+\tkzDefPoint(0.699,2.608){tb}
+\tkzDrawSegment(M,ta)
+\tkzDrawSegment(M,tb)
+\tkzMarkAngle[size=0.45](ta,M,tb)
+\tkzDrawPoints[fill=black,size=3](M)
+\tkzLabelPoints[below](M)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\end{tikzpicture}
+\pair{Đỉnh}{Điểm $M$}
+\pair{Hai cạnh}{Tia $Ma$ và tia $Mb$}
+\loigiai{Góc gồm hai tia chung gốc; gốc chung là đỉnh, hai tia là hai cạnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Hình nào là một góc?
+\choice{\True Hai tia chung gốc}{Hai đường thẳng song song \sai{Hai đường thẳng song song không có điểm chung.}}{Hai tia khác gốc \sai{Hai cạnh của góc phải có chung gốc.}}
+\loigiai{Góc là hình gồm hai tia chung gốc.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Xét góc $B$ của tam giác $ABC$. Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzMarkAngle[size=0.45](C,B,A)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\dong{Đỉnh là $B$.}
+\dong{Một cạnh là tia $BA$.}
+\dongsai{Một cạnh là tia $AC$.}{Tia $AC$ không có gốc $B$.}
+\loigiai{Hai cạnh của góc đỉnh $B$ là tia $BA$ và tia $BC$.}
+\end{exloi}
+
+\begin{expl}
+\muc{1}
+Góc $xOy$ có những phần nào?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.69,0.235){tx}
+\tkzDefPoint(-0.923,2.537){ty}
+\tkzDefPoint(1.549,2.212){tz}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzDrawSegment(O,tz)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoint[above](tz){$z$}
+\end{tikzpicture}
+\nhom{Là cạnh của góc $xOy$}{Tia $Ox$}{Tia $Oy$}
+\nhom{Không là cạnh}{Tia $Oz$ \sai{Tên góc $xOy$ chỉ có $Ox$ và $Oy$ là cạnh.}}{Điểm $O$ \sai{$O$ là đỉnh của góc.}}
+\loigiai{Hai cạnh của góc $xOy$ là tia $Ox$ và tia $Oy$.}
+\end{expl}
+
+\begin{exdien}
+\muc{1}
+Compa đang mở cho ta hình ảnh một góc. Hai chân compa là hai \dien{cạnh} của góc.
+\thenhieu{đỉnh}
+\loigiai{Chỗ nối hai chân compa là đỉnh, hai chân compa là hai cạnh.}
+\end{exdien}
+
+\mannho{Viết tên góc}
+
+\begin{ex}
+\muc{1}
+Kí hiệu nào đúng cho góc trong hình?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(1.141,2.447){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\end{tikzpicture}
+\choice{\True $\widehat{xOy}$}{$\widehat{Oxy}$ \sai{Tên đỉnh phải viết ở giữa.}}{$\widehat{xyO}$ \sai{Tên đỉnh phải viết ở giữa.}}
+\loigiai{Đỉnh $O$ viết ở giữa nên kí hiệu là $\widehat{xOy}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Góc đỉnh $B$, hai cạnh là tia $BA$ và tia $BC$ được viết là \dien{$\widehat{ABC}$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzMarkAngle[size=0.45](C,B,A)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\thenhieu{$\widehat{BAC}$}{$\widehat{ACB}$}
+\loigiai{Tên đỉnh $B$ viết ở giữa.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Tên nào gọi đúng góc trong hình?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.659,-0.469){tm}
+\tkzDefPoint(0.469,2.659){tn}
+\tkzDrawSegment(A,tm)
+\tkzDrawSegment(A,tn)
+\tkzMarkAngle[size=0.45](tm,A,tn)
+\tkzDrawPoints[fill=black,size=3](A)
+\tkzLabelPoints[below](A)
+\tkzLabelPoint[below](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\end{tikzpicture}
+\nhom{Đúng}{$\widehat{mAn}$}{$\widehat{nAm}$}{$\widehat{A}$}
+\nhom{Sai}{$\widehat{Amn}$ \sai{Tên đỉnh $A$ phải viết ở giữa.}}
+\loigiai{Đỉnh $A$ ở giữa; có thể đổi chỗ hai cạnh hoặc chỉ gọi theo tên đỉnh.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi góc của tam giác $DEF$ với kí hiệu.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4.2,0){F}
+\tkzDrawSegment(D,E)
+\tkzDrawSegment(E,F)
+\tkzDrawSegment(D,F)
+\tkzDrawPoints[fill=black,size=3](D,E,F)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoints[below](F)
+\end{tikzpicture}
+\pair{Góc đỉnh $D$}{$\widehat{EDF}$}
+\pair{Góc đỉnh $E$}{$\widehat{DEF}$}
+\pair{Góc đỉnh $F$}{$\widehat{DFE}$}
+\loigiai{Chữ ở giữa là tên đỉnh.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Điểm $A$ thuộc tia $Ox$, điểm $B$ thuộc tia $Oy$. Góc $xOy$ còn gọi là góc nào?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(1.549,2.212){ty}
+\tkzDefPoint(1.7,0){A}
+\tkzDefPoint(0.976,1.392){B}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O,A,B)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[left](B)
+\end{tikzpicture}
+\choice{\True $\widehat{AOB}$}{$\widehat{OAB}$ \sai{Góc này có đỉnh là $A$.}}{$\widehat{ABO}$ \sai{Góc này có đỉnh là $B$.}}
+\loigiai{Tia $OA$ trùng tia $Ox$, tia $OB$ trùng tia $Oy$ nên $\widehat{xOy}$ còn gọi là $\widehat{AOB}$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Góc có đỉnh $K$, hai cạnh $Ku$ và $Kv$. Chạm vào cách viết sai.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){K}
+\tkzDefPoint(2.537,0.923){tu}
+\tkzDefPoint(-2.068,1.736){tv}
+\tkzDrawSegment(K,tu)
+\tkzDrawSegment(K,tv)
+\tkzMarkAngle[size=0.45](tu,K,tv)
+\tkzDrawPoints[fill=black,size=3](K)
+\tkzLabelPoints[below](K)
+\tkzLabelPoint[above](tu){$u$}
+\tkzLabelPoint[above](tv){$v$}
+\end{tikzpicture}
+\dong{$\widehat{uKv}$}
+\dongsai{$\widehat{uvK}$}{Tên đỉnh $K$ phải viết ở giữa.}
+\dong{$\widehat{vKu}$}
+\loigiai{Viết đúng là $\widehat{uKv}$ hoặc $\widehat{vKu}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Góc có đỉnh \dien{$P$} được viết là $\widehat{MPN}$.
+\thenhieu{$M$}{$N$}
+\loigiai{Chữ viết ở giữa là tên đỉnh.}
+\end{exdien}
+
+\mannho{Nhận ra góc bẹt}
+
+\begin{ex}
+\muc{1}
+Góc $xOy$ trong hình là góc gì?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.4,0){tx}
+\tkzDefPoint(2.4,0){ty}
+\tkzDrawSegment(tx,ty)
+\tkzMarkAngle[size=.4](ty,O,tx)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[below](ty){$y$}
+\end{tikzpicture}
+\choice{\True Góc bẹt}{Không phải góc bẹt \sai{$Ox$ và $Oy$ là hai tia đối nhau.}}
+\loigiai{Hai cạnh $Ox$, $Oy$ là hai tia đối nhau nên góc $xOy$ là góc bẹt.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Góc bẹt có hai cạnh là hai tia \dien{đối nhau}.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(-2.4,0){tx}
+\tkzDefPoint(2.4,0){ty}
+\tkzDrawSegment(tx,ty)
+\tkzMarkAngle[size=.4](ty,A,tx)
+\tkzDrawPoints[fill=black,size=3](A)
+\tkzLabelPoints[below](A)
+\tkzLabelPoint[below](tx){$m$}
+\tkzLabelPoint[below](ty){$n$}
+\end{tikzpicture}
+\thenhieu{trùng nhau}
+\loigiai{Hai cạnh của góc bẹt tạo thành một đường thẳng.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Tia $Oz$ có gốc $O$ trên đường thẳng $xy$. Góc nào là góc bẹt?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.4,0){tx}
+\tkzDefPoint(2.4,0){ty}
+\tkzDefPoint(1.2,1.9){tz}
+\tkzDrawSegment(tx,ty)
+\tkzDrawSegment(O,tz)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[below](ty){$y$}
+\tkzLabelPoint[above](tz){$z$}
+\end{tikzpicture}
+\choice{\True $\widehat{xOy}$}{$\widehat{xOz}$ \sai{$Ox$ và $Oz$ không là hai tia đối nhau.}}{$\widehat{yOz}$ \sai{$Oy$ và $Oz$ không là hai tia đối nhau.}}
+\loigiai{Chỉ có $Ox$ và $Oy$ là hai tia đối nhau.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Hai kim đồng hồ tạo thành góc bẹt lúc mấy giờ?
+\nhom{Góc bẹt}{$6$ giờ}
+\nhom{Không là góc bẹt}{$3$ giờ \sai{Lúc này hai kim không nằm trên một đường thẳng.}}{$9$ giờ \sai{Lúc này hai kim không nằm trên một đường thẳng.}}
+\loigiai{Lúc $6$ giờ, hai kim chỉ về hai phía ngược nhau.}
+\end{expl}
+
+\begin{exld}
+\muc{1}
+Xét góc $xOy$.
+\luon{Nếu $Ox$, $Oy$ đối nhau thì $\widehat{xOy}$ là góc bẹt}
+\cokhi{Góc $xOy$ là góc bẹt \sai{Chỉ đúng khi $Ox$ và $Oy$ là hai tia đối nhau}}
+\khong{Góc bẹt có hai đỉnh}
+\loigiai{Mỗi góc chỉ có một đỉnh; góc bẹt có hai cạnh là hai tia đối nhau.}
+\end{exld}
+
+\begin{exfb}
+\muc{2}
+$A$ và $B$ nằm trên đường thẳng $xy$. Có bao nhiêu góc bẹt đỉnh $A$ hoặc $B$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(3.4,0){B}
+\tkzDefPoint(-0.2,0){z1}
+\tkzDefPoint(4.8,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{1}{Mỗi điểm $A$, $B$ là đỉnh của một góc bẹt.}
+\saithuong{4}{Mỗi điểm chỉ là đỉnh của một góc bẹt.}
+\loigiai{Đỉnh $A$ có một góc bẹt, đỉnh $B$ có một góc bẹt.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+$B$ nằm giữa $A$ và $C$. Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(2.2,0){B}
+\tkzDefPoint(4.8,0){C}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5.4,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\dong{$\widehat{ABC}$ là góc bẹt.}
+\dongsai{$\widehat{BAC}$ là góc bẹt.}{Tia $AB$ và tia $AC$ trùng nhau, không đối nhau.}
+\dong{Tia $BA$ và tia $BC$ đối nhau.}
+\loigiai{Chỉ có góc đỉnh $B$ là góc bẹt, vì $BA$ và $BC$ là hai tia đối nhau.}
+\end{exloi}
+
+\mannho{Điểm trong của góc}
+
+\begin{ex}
+\muc{2}
+Điểm nào là điểm trong của góc $xOy$?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(1.141,2.447){ty}
+\tkzDefPoint(1.7,0.9){M}
+\tkzDefPoint(-0.9,1.1){N}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O,M,N)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoints[above right](M)
+\tkzLabelPoints[above right](N)
+\end{tikzpicture}
+\choice{\True $M$}{$N$ \sai{$N$ nằm bên ngoài hai cạnh của góc.}}
+\loigiai{$M$ nằm ở bên trong góc $xOy$.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi điểm vào đúng nhóm.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(1.141,2.447){ty}
+\tkzDefPoint(1.9,1.4){A}
+\tkzDefPoint(1.6,0){B}
+\tkzDefPoint(-0.8,0.9){C}
+\tkzDefPoint(1.2,0.6){D}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O,A,B,C,D)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above right](D)
+\end{tikzpicture}
+\nhom{Điểm trong của góc $xOy$}{$A$}{$D$}
+\nhom{Không là điểm trong}{$B$ \sai{Điểm nằm trên cạnh không là điểm trong.}}{$C$ \sai{$C$ nằm bên ngoài góc.}}
+\loigiai{$A$, $D$ nằm bên trong góc; $B$ nằm trên cạnh $Ox$; $C$ nằm bên ngoài.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Điểm $K$ nằm trên cạnh $Oy$. $K$ có là điểm trong của góc $xOy$ không?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(1.141,2.447){ty}
+\tkzDefPoint(0.761,1.631){K}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O,K)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoints[left](K)
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Điểm trong phải nằm bên trong, không nằm trên cạnh.}}
+\loigiai{Các điểm nằm trên hai cạnh không là điểm trong của góc.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu điểm trong của góc $mIn$?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(2.608,-0.699){tm}
+\tkzDefPoint(0.699,2.608){tn}
+\tkzDefPoint(1.5,0.2){P}
+\tkzDefPoint(1.1,1.2){Q}
+\tkzDefPoint(2.3,0.8){R}
+\tkzDefPoint(-0.9,0.8){S}
+\tkzDefPoint(0.6,-0.9){T}
+\tkzDrawSegment(I,tm)
+\tkzDrawSegment(I,tn)
+\tkzMarkAngle[size=0.45](tm,I,tn)
+\tkzDrawPoints[fill=black,size=3](I,P,Q,R,S,T)
+\tkzLabelPoints[below](I)
+\tkzLabelPoint[below](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\tkzLabelPoints[above right](P)
+\tkzLabelPoints[above right](Q)
+\tkzLabelPoints[above right](R)
+\tkzLabelPoints[above right](S)
+\tkzLabelPoints[above right](T)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{5}{$S$ và $T$ nằm bên ngoài góc.}
+\loigiai{Ba điểm trong là $P$, $Q$, $R$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Điểm $H$ là điểm trong của góc \dien{$\widehat{xOy}$}.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.7,0){tx}
+\tkzDefPoint(2.068,1.736){ty}
+\tkzDefPoint(0.235,2.69){tz}
+\tkzDefPoint(1.9,0.5){H}
+\tkzDefPoint(1,1.9){K}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzDrawSegment(O,tz)
+\tkzDrawPoints[fill=black,size=3](O,H,K)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoint[above](tz){$z$}
+\tkzLabelPoints[above right](H)
+\tkzLabelPoints[right](K)
+\end{tikzpicture}
+\thenhieu{$\widehat{yOz}$}
+\loigiai{$H$ nằm giữa hai cạnh $Ox$ và $Oy$ của góc $xOy$, nằm bên ngoài góc $yOz$.}
+\end{exdien}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDefPoint(1.8,0.8){M}
+\tkzDefPoint(2.8,0){N}
+\tkzDefPoint(1.9,-0.8){P}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,B,C,M,N,P)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[right](P)
+\end{tikzpicture}
+\dong{$M$ là điểm trong của $\widehat{ABC}$.}
+\dongsai{$N$ là điểm trong của $\widehat{ABC}$.}{$N$ nằm trên cạnh $BC$ của góc.}
+\dong{$P$ là điểm trong của $\widehat{BAC}$.}
+\loigiai{$N$ nằm trên cạnh $BC$ nên không là điểm trong của góc $ABC$. $P$ nằm giữa hai tia $AB$ và $AC$ nên là điểm trong của góc $BAC$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+Đồng hồ chỉ $3$ giờ. Các vạch số nào nằm trong góc tạo bởi hai kim?
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (2);
+\foreach \i in {1,...,12} {\draw (90-30*\i:2)--(90-30*\i:1.85);\node[font=\small] at (90-30*\i:1.6){$\i$};}
+\draw[line width=1.6pt] (0,0)--(0:.95);\draw[line width=.9pt] (0,0)--(90:1.35);\fill (0,0) circle (.07);
+\end{tikzpicture}
+\choice{\True $1$ và $2$}{$3$ và $12$ \sai{Hai vạch này nằm trên hai cạnh của góc.}}{$4$ và $5$ \sai{Hai vạch này nằm bên ngoài góc.}}
+\loigiai{Vạch $1$ và vạch $2$ nằm bên trong góc tạo bởi hai kim.}
+\end{ex}
+
+\end{tram}
+
+\begin{tram}{Đếm số góc trong hình}
+\muctieu{Đếm đủ, không lặp các góc tạo bởi nhiều tia chung gốc.}
+\yccd{6.P4 · Nhận biết được khái niệm góc.}
+\kinang{k6-b36:2}
+
+\mannho{Góc tạo bởi ba tia}
+
+\begin{ex}
+\muc{1}
+Góc nào có hai cạnh là $Oa$ và $Oc$?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.462,0.434){ta}
+\tkzDefPoint(1.25,2.165){tb}
+\tkzDefPoint(-1.25,2.165){tc}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\end{tikzpicture}
+\choice{\True $\widehat{aOc}$}{$\widehat{aOb}$ \sai{Góc này có cạnh $Ob$.}}{$\widehat{bOc}$ \sai{Góc này có cạnh $Ob$.}}
+\loigiai{Đọc tên hai cạnh, đỉnh $O$ viết ở giữa.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+Có bao nhiêu góc đỉnh $O$ trong hình?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){tx}
+\tkzDefPoint(1.768,1.768){ty}
+\tkzDefPoint(-0.434,2.462){tz}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzDrawSegment(O,tz)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoint[above](tz){$z$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{2}{Còn góc lớn $xOz$.}
+\loigiai{Ba góc là $\widehat{xOy}$, $\widehat{yOz}$ và $\widehat{xOz}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+Bạn Nam đếm góc như sau. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.415,0.647){tm}
+\tkzDefPoint(0.434,2.462){tn}
+\tkzDefPoint(-1.768,1.768){tp}
+\tkzDrawSegment(O,tm)
+\tkzDrawSegment(O,tn)
+\tkzDrawSegment(O,tp)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tm){$m$}
+\tkzLabelPoint[above](tn){$n$}
+\tkzLabelPoint[above](tp){$p$}
+\end{tikzpicture}
+\dong{Có góc $mOn$ và góc $nOp$.}
+\dong{Có thêm góc $mOp$.}
+\dongsai{Có thêm góc $pOm$ nữa.}{Góc $pOm$ và góc $mOp$ là một.}
+\loigiai{Đổi chỗ hai cạnh vẫn là góc cũ, nên chỉ có $3$ góc.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+Các góc có cạnh $Oy$ là $\widehat{xOy}$ và \dien{$\widehat{yOz}$}.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.462,-0.434){tx}
+\tkzDefPoint(1.607,1.915){ty}
+\tkzDefPoint(-0.647,2.415){tz}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzDrawSegment(O,tz)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoint[above](tz){$z$}
+\end{tikzpicture}
+\thenhieu{$\widehat{xOz}$}
+\loigiai{Góc $xOz$ có hai cạnh là $Ox$ và $Oz$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{1}
+Đếm góc tạo bởi ba tia $Oa$, $Ob$, $Oc$. Xếp các bước.
+\buoc{Ghép $Oa$ với $Ob$ và $Oc$ được $2$ góc}
+\buoc{Ghép $Ob$ với $Oc$ thêm $1$ góc}
+\buoc{Cộng lại được $2+1=3$ góc}
+\loigiai{Ghép lần lượt từng tia với các tia đứng sau để không sót, không lặp.}
+\end{exsx}
+
+\begin{exfb}
+\muc{1}
+Có bao nhiêu góc có một cạnh là $Oa$?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.49,0.218){ta}
+\tkzDefPoint(0.855,2.349){tb}
+\tkzDefPoint(-1.607,1.915){tc}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{3}{Góc $bOc$ không có cạnh $Oa$.}
+\loigiai{Hai góc đó là $\widehat{aOb}$ và $\widehat{aOc}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{1}
+Ba tia $Ox$, $Oy$, $Oz$ như hình. Góc nào có cạnh $Oz$?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){tx}
+\tkzDefPoint(0.855,2.349){tz}
+\tkzDefPoint(-2.5,0){ty}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,tz)
+\tkzDrawSegment(O,ty)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tx){$x$}
+\tkzLabelPoint[above](tz){$z$}
+\tkzLabelPoint[below](ty){$y$}
+\end{tikzpicture}
+\nhom{Có cạnh $Oz$}{$\widehat{xOz}$}{$\widehat{zOy}$}
+\nhom{Không có cạnh $Oz$}{$\widehat{xOy}$ \sai{Hai cạnh của góc này là $Ox$ và $Oy$.}}
+\loigiai{Góc $xOy$ là góc bẹt, hai cạnh là $Ox$ và $Oy$.}
+\end{expl}
+
+\mannho{Góc theo từng đỉnh}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu góc đỉnh $A$ trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDefPoint(2,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{2}{Còn góc lớn $BAC$.}
+\loigiai{Ba góc là $\widehat{BAD}$, $\widehat{DAC}$ và $\widehat{BAC}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Kẻ đường chéo $AC$. Góc nào có đỉnh $C$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,2){A}
+\tkzDefPoint(4,2){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\choice{\True $\widehat{ACD}$}{$\widehat{CAD}$ \sai{Chữ ở giữa là $A$ nên đỉnh là $A$.}}{$\widehat{CDA}$ \sai{Chữ ở giữa là $D$ nên đỉnh là $D$.}}
+\loigiai{Chữ ở giữa là tên đỉnh.}
+\end{ex}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi góc theo đỉnh.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4.2,0){P}
+\tkzDefPoint(2,0){Q}
+\tkzDrawSegment(M,N)
+\tkzDrawSegment(N,P)
+\tkzDrawSegment(M,P)
+\tkzDrawSegment(M,Q)
+\tkzDrawPoints[fill=black,size=3](M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[below](N)
+\tkzLabelPoints[below](P)
+\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\nhom{Đỉnh $M$}{$\widehat{NMQ}$}{$\widehat{QMP}$}
+\nhom{Đỉnh $Q$}{$\widehat{NQM}$}
+\nhom{Đỉnh $P$}{$\widehat{MPN}$}
+\loigiai{Chữ ở giữa là tên đỉnh của góc.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Hình chữ nhật $ABCD$ có đường chéo $AC$. Có bao nhiêu góc đỉnh $D$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,2){A}
+\tkzDefPoint(4,2){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(0,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{1}
+\saithuong{3}{Đường chéo $AC$ không đi qua $D$.}
+\loigiai{Từ $D$ chỉ có hai tia $DA$ và $DC$ nên có một góc $\widehat{ADC}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+$D$ nằm giữa $B$ và $C$. Có bao nhiêu góc đỉnh $D$, không kể góc bẹt?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.2,0){C}
+\tkzDefPoint(2,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{3}{Đề không tính góc bẹt $BDC$.}
+\loigiai{Hai góc là $\widehat{ADB}$ và $\widehat{ADC}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.3){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.2,0){G}
+\tkzDefPoint(2,0){H}
+\tkzDrawSegment(E,F)
+\tkzDrawSegment(F,G)
+\tkzDrawSegment(E,G)
+\tkzDrawSegment(E,H)
+\tkzDrawPoints[fill=black,size=3](E,F,G,H)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below](F)
+\tkzLabelPoints[below](G)
+\tkzLabelPoints[below](H)
+\end{tikzpicture}
+\dong{$\widehat{FEH}$ có đỉnh $E$.}
+\dongsai{$\widehat{EFH}$ và $\widehat{EFG}$ là hai góc khác nhau.}{Tia $FH$ và tia $FG$ trùng nhau.}
+\dong{$\widehat{EGH}$ có đỉnh $G$.}
+\loigiai{$H$ nằm trên cạnh $FG$ nên $\widehat{EFH}$ và $\widehat{EFG}$ là một góc.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu góc đỉnh $A$ trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.5,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.5,0){H}
+\tkzDefPoint(2.6,0){M}
+\tkzDefPoint(4.6,0){C}
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,H)
+\tkzDrawSegment(A,M)
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,B,H,M,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[below](M)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Còn các góc lớn hơn như $\widehat{BAM}$, $\widehat{BAC}$.}
+\saithuong{4}{Đó là số đoạn thẳng kẻ từ $A$.}
+\loigiai{Từ $A$ có bốn tia nên có $3+2+1=6$ góc.}
+\end{exfb}
+
+\mannho{Đếm góc với nhiều tia}
+
+\begin{exfbs}
+\muc{2}
+Bốn tia chung gốc $O$. Đếm góc theo từng tia.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){ta}
+\tkzDefPoint(1.915,1.607){tb}
+\tkzDefPoint(0.218,2.49){tc}
+\tkzDefPoint(-1.915,1.607){td}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawSegment(O,td)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\tkzLabelPoint[above](td){$d$}
+\end{tikzpicture}
+\oso{Góc có cạnh $Oa$}{3}
+\oso{Thêm góc có cạnh $Ob$}{2}
+\oso{Thêm góc có cạnh $Oc$}{1}
+\loigiai{$Oa$ ghép với $3$ tia, $Ob$ ghép thêm $2$ tia, $Oc$ ghép thêm $1$ tia.}
+\end{exfbs}
+
+\begin{ex}
+\muc{2}
+Bốn tia chung gốc như hình tạo ra bao nhiêu góc?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){ta}
+\tkzDefPoint(1.915,1.607){tb}
+\tkzDefPoint(0.218,2.49){tc}
+\tkzDefPoint(-1.915,1.607){td}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawSegment(O,td)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\tkzLabelPoint[above](td){$d$}
+\end{tikzpicture}
+\choice{\True $3+2+1=6$}{$4$ \sai{Đó là số tia.}}{$4\cdot3=12$ \sai{Mỗi góc đã bị đếm hai lần.}}
+\loigiai{Mỗi góc ứng với một cặp tia, có $3+2+1=6$ cặp.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu góc tạo bởi năm tia chung gốc?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){ta}
+\tkzDefPoint(2.048,1.434){tb}
+\tkzDefPoint(0.647,2.415){tc}
+\tkzDefPoint(-0.855,2.349){td}
+\tkzDefPoint(-2.165,1.25){te}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawSegment(O,td)
+\tkzDrawSegment(O,te)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\tkzLabelPoint[above](td){$d$}
+\tkzLabelPoint[above](te){$e$}
+\end{tikzpicture}
+\shortans{10}
+\saithuong{4}{Đó chỉ là số góc nằm sát nhau.}
+\saithuong{20}{Mỗi góc đã bị đếm hai lần.}
+\loigiai{Có $4+3+2+1=10$ góc.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+Có $5$ tia chung gốc. Số góc có một cạnh là tia $Oa$ cho trước là \dien{$4$}.
+\thenhieu{$5$}{$10$}
+\loigiai{Tia $Oa$ ghép với $4$ tia còn lại.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(6, 12)
+Có ${{n}}$ tia chung gốc, không có hai tia nào trùng nhau. Có bao nhiêu góc có một cạnh là tia $Ox$ cho trước trong số đó?
+\shortans{{{n-1}}}
+\saithuong{{{n}}}{Tia $Ox$ không ghép với chính nó.}
+\loigiai{Tia $Ox$ ghép với ${{n-1}}$ tia còn lại.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Đếm góc tạo bởi bốn tia $Oa$, $Ob$, $Oc$, $Od$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.5,0){ta}
+\tkzDefPoint(1.915,1.607){tb}
+\tkzDefPoint(0.218,2.49){tc}
+\tkzDefPoint(-1.915,1.607){td}
+\tkzDrawSegment(O,ta)
+\tkzDrawSegment(O,tb)
+\tkzDrawSegment(O,tc)
+\tkzDrawSegment(O,td)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](ta){$a$}
+\tkzLabelPoint[above](tb){$b$}
+\tkzLabelPoint[above](tc){$c$}
+\tkzLabelPoint[above](td){$d$}
+\end{tikzpicture}
+\dong{Có $3$ góc có cạnh $Oa$.}
+\dongsai{$4$ tia, mỗi tia $3$ góc nên có $12$ góc.}{Góc $aOb$ được đếm cả ở $Oa$ và ở $Ob$.}
+\loigiai{Mỗi góc bị đếm hai lần nên số góc là $12:2=6$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{2}
+Nối số tia chung gốc với số góc tạo thành.
+\pair{$2$ tia}{$1$ góc}
+\pair{$3$ tia}{$3$ góc}
+\pair{$4$ tia}{$6$ góc}
+\loigiai{$2$ tia có $1$ góc, $3$ tia có $2+1=3$ góc, $4$ tia có $3+2+1=6$ góc.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b36:1}
+Góc có đỉnh $M$, hai cạnh là tia $MA$ và tia $MB$ được viết là \dien{$\widehat{AMB}$}.
+\thenhieu{$\widehat{MAB}$}{$\widehat{ABM}$}
+\loigiai{Tên đỉnh $M$ viết ở giữa.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b36:2}
+Có bao nhiêu góc đỉnh $O$ trong hình?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.349,-0.855){tu}
+\tkzDefPoint(2.165,1.25){tv}
+\tkzDefPoint(-0.218,2.49){tt}
+\tkzDrawSegment(O,tu)
+\tkzDrawSegment(O,tv)
+\tkzDrawSegment(O,tt)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[below](tu){$u$}
+\tkzLabelPoint[above](tv){$v$}
+\tkzLabelPoint[above](tt){$t$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{2}{Còn góc lớn $uOt$.}
+\loigiai{Ba góc là $\widehat{uOv}$, $\widehat{vOt}$ và $\widehat{uOt}$.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+\kn{k6-b36:1}
+Xếp mỗi điểm vào đúng nhóm.
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(2.537,0.923){tx}
+\tkzDefPoint(-1.736,2.068){ty}
+\tkzDefPoint(0.3,1.7){E}
+\tkzDefPoint(1.41,0.513){F}
+\tkzDefPoint(1.3,1.3){I}
+\tkzDefPoint(1.7,-0.3){J}
+\tkzDrawSegment(O,tx)
+\tkzDrawSegment(O,ty)
+\tkzMarkAngle[size=0.45](tx,O,ty)
+\tkzDrawPoints[fill=black,size=3](O,E,F,I,J)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](tx){$x$}
+\tkzLabelPoint[above](ty){$y$}
+\tkzLabelPoints[above right](E)
+\tkzLabelPoints[above right](F)
+\tkzLabelPoints[above right](I)
+\tkzLabelPoints[above right](J)
+\end{tikzpicture}
+\nhom{Điểm trong của góc $xOy$}{$E$}{$I$}
+\nhom{Không là điểm trong}{$F$ \sai{$F$ nằm trên cạnh $Ox$.}}{$J$ \sai{$J$ nằm bên ngoài góc.}}
+\loigiai{$E$, $I$ nằm bên trong góc; $F$ nằm trên cạnh; $J$ nằm bên ngoài.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b36:1}
+Hai đường thẳng $xy$ và $zt$ cắt nhau tại $O$. Có bao nhiêu góc bẹt đỉnh $O$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.2,-0.8){z1}
+\tkzDefPoint(2.2,0.8){z2}
+\tkzDefPoint(-2.2,0.8){z3}
+\tkzDefPoint(2.2,-0.8){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](z2){$y$}
+\tkzLabelPoint[below](z4){$t$}
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[above](z3){$z$}
+\end{tikzpicture}
+\shortans{2}
+\saithuong{4}{Góc bẹt phải có hai cạnh là hai tia đối nhau.}
+\loigiai{Hai góc bẹt là $\widehat{xOy}$ và $\widehat{zOt}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b36:1}
+Cầu thủ đứng ở $S$ sút bóng, hai cột khung thành là $A$ và $B$. Góc sút là góc nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,2){A}
+\tkzDefPoint(2.4,2){B}
+\tkzDefPoint(1.6,0){S}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(S,A)
+\tkzDrawSegment(S,B)
+\tkzMarkAngle[size=0.45](B,S,A)
+\tkzDrawPoints[fill=black,size=3](A,B,S)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[below](S)
+\end{tikzpicture}
+\choice{\True $\widehat{ASB}$}{$\widehat{SAB}$ \sai{Góc này có đỉnh ở cột $A$.}}{$\widehat{SBA}$ \sai{Góc này có đỉnh ở cột $B$.}}
+\loigiai{Đỉnh của góc sút là vị trí $S$ của quả bóng.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b36:2}
+Có bao nhiêu góc có đỉnh $A$, $B$ hoặc $C$ trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.5,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(1.5,0){H}
+\tkzDefPoint(2.6,0){M}
+\tkzDefPoint(4.6,0){C}
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(A,H)
+\tkzDrawSegment(A,M)
+\tkzDrawSegment(A,C)
+\tkzDrawPoints[fill=black,size=3](A,B,H,M,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](H)
+\tkzLabelPoints[below](M)
+\tkzLabelPoints[below](C)
+\end{tikzpicture}
+\shortans{8}
+\saithuong{6}{Đó mới là số góc đỉnh $A$.}
+\loigiai{Đỉnh $A$ có $3+2+1=6$ góc, đỉnh $B$ có $1$ góc, đỉnh $C$ có $1$ góc nên có $8$ góc.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b36:2}
+%@ n = ngaunhien(5, 8)
+Từ điểm $O$ có ${{n}}$ tia phân biệt. Có bao nhiêu góc đỉnh $O$?
+\shortans{{{n*(n-1)/2}}}
+\saithuong{{{n*(n-1)}}}{Mỗi góc đã bị đếm hai lần.}
+\saithuong{{{n-1}}}{Đó chỉ là số góc có chung một cạnh.}
+\loigiai{Mỗi tia tạo ${{n-1}}$ góc, mỗi góc bị đếm hai lần nên có ${{n}}\cdot{{n-1}}:2={{n*(n-1)/2}}$ góc.}
+\end{exfb}
+
+\end{tram}

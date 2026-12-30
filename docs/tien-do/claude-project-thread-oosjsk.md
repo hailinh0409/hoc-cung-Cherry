@@ -1,6 +1,6 @@
 # Tiến độ: Toán 6 Chương VIII (Bài 32–37), trạm luyện màn nhỏ
 
-- Nhánh: `claude/project-thread-oosjsk` · PR: (nháp)
+- Nhánh: `claude/project-thread-oosjsk` · PR: #334
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
 - Trạng thái: đang làm
 
@@ -19,13 +19,13 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - [x] Khung màn nhỏ 6 bài, 14 trạm
 
 ## Đang làm dở
-- Soạn lần lượt Bài 32 → 37
+- Soát lại toàn bộ rồi nạp lên app
 
 ## Việc tiếp theo
 - Soạn, soát, dịch thử hình, nạp lên app một lượt.
 
 ## Còn lại
-- [ ] Bài 32–37
+- [x] Bài 32–37: 344 câu, mọi hình đã dịch thử
 - [ ] Nạp lên app
 
 ## File liên quan

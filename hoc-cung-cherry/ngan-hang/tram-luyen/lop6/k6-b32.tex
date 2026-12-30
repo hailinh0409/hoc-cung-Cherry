@@ -1,0 +1,1347 @@
+% =====================================================================
+% Toán 6 · Chương VIII. Những hình hình học cơ bản
+% Khung màn: docs/ban-do-tram/man-nho/k6.md
+% Mã bài: k6-b32 · phan: hinh-hoc
+% =====================================================================
+\chude{Điểm và đường thẳng}
+
+\begin{tram}{Xét điểm thuộc đường thẳng, ba điểm thẳng hàng}
+\muctieu{Nhận ra điểm thuộc, không thuộc đường thẳng và ba điểm thẳng hàng.}
+\yccd{6.P1 · Nhận biết được những quan hệ cơ bản giữa điểm, đường thẳng: điểm thuộc đường thẳng, điểm không thuộc đường thẳng; đường thẳng đi qua hai điểm phân biệt; ba điểm thẳng hàng.}
+\kinang{k6-b32:1}
+
+\mannho{Điểm nằm trên đường thẳng}
+
+\begin{ex}
+\muc{1}
+Điểm nào thuộc đường thẳng $d$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(2,0){A}
+\tkzDefPoint(4,0.9){B}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\choice{\True $A$}{$B$ \sai{Đường thẳng $d$ không đi qua $B$.}}
+\loigiai{Đường thẳng $d$ đi qua $A$, không đi qua $B$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Điểm không thuộc đường thẳng $m$ là điểm \dien{$K$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.174,0.249){H}
+\tkzDefPoint(4.402,0.936){I}
+\tkzDefPoint(3.122,-0.257){K}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5.869,1.247){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](H,I,K)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[below](K)
+\tkzLabelPoint[below](z2){$m$}
+\end{tikzpicture}
+\thenhieu{$H$}{$I$}
+\loigiai{Đường thẳng $m$ đi qua $H$ và $I$, không đi qua $K$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Xếp mỗi điểm vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){M}
+\tkzDefPoint(4,0){P}
+\tkzDefPoint(2.4,0.9){N}
+\tkzDefPoint(5,-0.9){Q}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,P,N,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[below](Q)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\nhom{Thuộc đường thẳng $d$}{$M$}{$P$}
+\nhom{Không thuộc đường thẳng $d$}{$N$ \sai{Đường thẳng $d$ không đi qua $N$.}}{$Q$ \sai{Đường thẳng $d$ không đi qua $Q$.}}
+\loigiai{Đường thẳng $d$ đi qua $M$, $P$ và không đi qua $N$, $Q$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+Có bao nhiêu điểm thuộc đường thẳng $a$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0.8,0){A}
+\tkzDefPoint(2,0){B}
+\tkzDefPoint(4.8,0){C}
+\tkzDefPoint(3.2,0.9){D}
+\tkzDefPoint(1.3,-0.9){E}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[below](E)
+\tkzLabelPoint[below](z2){$a$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{5}{Em đã đếm cả những điểm nằm ngoài đường thẳng.}
+\saithuong{2}{Đó là số điểm nằm ngoài đường thẳng $a$.}
+\loigiai{Ba điểm $A$, $B$, $C$ nằm trên đường thẳng $a$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Đường thẳng $n$ đi qua điểm nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(3.348,-0.59){E}
+\tkzDefPoint(1.616,0.527){F}
+\tkzDefPoint(4.391,-1.587){G}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5.909,-1.042){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](E,F,G)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[above](F)
+\tkzLabelPoints[below](G)
+\tkzLabelPoint[below](z2){$n$}
+\end{tikzpicture}
+\choice{\True $E$}{$F$ \sai{$F$ nằm phía trên, không nằm trên đường thẳng $n$.}}{$G$ \sai{$G$ nằm phía dưới, không nằm trên đường thẳng $n$.}}
+\loigiai{Chỉ có điểm $E$ nằm trên đường thẳng $n$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.5,0){R}
+\tkzDefPoint(4.4,0){S}
+\tkzDefPoint(3,0.9){T}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](R,S,T)
+\tkzLabelPoints[above](R)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[above](T)
+\tkzLabelPoint[below](z2){$c$}
+\end{tikzpicture}
+\dong{Điểm $R$ thuộc đường thẳng $c$.}
+\dongsai{Đường thẳng $c$ đi qua điểm $T$.}{Điểm $T$ nằm ngoài đường thẳng $c$.}
+\dong{Điểm $S$ nằm trên đường thẳng $c$.}
+\loigiai{Đường thẳng $c$ đi qua $R$ và $S$, không đi qua $T$.}
+\end{exloi}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điểm với đường thẳng đi qua điểm đó.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.252,-1.3){z1}
+\tkzDefPoint(2.252,1.3){z2}
+\tkzDefPoint(-2.252,1.3){z3}
+\tkzDefPoint(2.252,-1.3){z4}
+\tkzDefPoint(1.386,0.8){A}
+\tkzDefPoint(1.386,-0.8){B}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O,A,B)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[below](z4){$b$}
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\pair{$A$}{Chỉ đường thẳng $a$}
+\pair{$B$}{Chỉ đường thẳng $b$}
+\pair{$O$}{Cả $a$ và $b$}
+\loigiai{$A$ nằm trên $a$, $B$ nằm trên $b$, còn $O$ nằm trên cả hai đường thẳng.}
+\end{exmatch}
+
+\mannho{Dùng kí hiệu thuộc, không thuộc}
+
+\begin{exdien}
+\muc{1}
+Kéo kí hiệu đúng vào ô trống.\\ $A$ \dien{$\in$} $d$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(2,0){A}
+\tkzDefPoint(4.4,0.9){B}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\thenhieu{$\notin$}
+\loigiai{Điểm $A$ thuộc đường thẳng $d$, viết là $A\in d$.}
+\end{exdien}
+
+\begin{exdien}
+\muc{1}
+Kéo kí hiệu đúng vào ô trống.\\ $M$ \dien{$\notin$} $a$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(4.159,0.585){N}
+\tkzDefPoint(2.106,-0.613){M}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5.942,0.835){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](N,M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[below](M)
+\tkzLabelPoint[below](z2){$a$}
+\end{tikzpicture}
+\thenhieu{$\in$}
+\loigiai{Điểm $M$ không thuộc đường thẳng $a$, viết là $M\notin a$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{1}
+Nối kí hiệu với cách đọc.
+\pair{$P\in d$}{Điểm $P$ thuộc đường thẳng $d$}
+\pair{$P\notin d$}{Điểm $P$ không thuộc đường thẳng $d$}
+\loigiai{Kí hiệu $\in$ đọc là "thuộc", kí hiệu $\notin$ đọc là "không thuộc".}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Cách viết nào đúng với hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(2,0){H}
+\tkzDefPoint(4.3,0.9){K}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](H,K)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\tkzLabelPoint[below](z2){$m$}
+\end{tikzpicture}
+\choice{\True $H\in m$}{$K\in m$ \sai{$K$ nằm ngoài đường thẳng $m$.}}{$H\notin m$ \sai{$H$ nằm trên đường thẳng $m$.}}
+\loigiai{$H$ nằm trên $m$ nên $H\in m$; $K$ nằm ngoài $m$ nên $K\notin m$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào cách viết sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(4.6,0){C}
+\tkzDefPoint(2.8,0.9){B}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,C,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](B)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\dong{$A\in d$}
+\dongsai{$B\in d$}{Điểm $B$ nằm ngoài đường thẳng $d$.}
+\dong{$C\in d$}
+\loigiai{$B$ không nằm trên $d$ nên phải viết $B\notin d$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+Đường thẳng $c$ đi qua điểm $E$. Cách viết nào đúng?
+\choice{\True $E\in c$}{$c\in E$ \sai{Tên điểm viết trước, tên đường thẳng viết sau.}}{$E\notin c$ \sai{Đường thẳng đi qua $E$ thì $E$ thuộc đường thẳng đó.}}
+\loigiai{Đường thẳng $c$ đi qua điểm $E$ nghĩa là $E$ thuộc $c$, viết $E\in c$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Hai đường thẳng $a$ và $b$ cắt nhau tại $O$. Xếp mỗi cách viết vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.252,-1.3){z1}
+\tkzDefPoint(2.252,1.3){z2}
+\tkzDefPoint(-2.252,1.3){z3}
+\tkzDefPoint(2.252,-1.3){z4}
+\tkzDefPoint(1.386,0.8){A}
+\tkzDefPoint(1.386,-0.8){B}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O,A,B)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[below](z4){$b$}
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\nhom{Đúng}{$A\in a$}{$O\in b$}{$B\notin a$}
+\nhom{Sai}{$A\in b$ \sai{$A$ chỉ nằm trên đường thẳng $a$.}}{$O\notin a$ \sai{$O$ nằm trên cả hai đường thẳng.}}
+\loigiai{$A$ nằm trên $a$, $B$ nằm trên $b$, $O$ nằm trên cả $a$ và $b$.}
+\end{expl}
+
+\mannho{Ba điểm thẳng hàng}
+
+\begin{ex}
+\muc{2}
+Ba điểm $A$, $B$, $C$ có thẳng hàng không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0.97,0.242){A}
+\tkzDefPoint(2.523,0.629){B}
+\tkzDefPoint(4.657,1.161){C}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(5.822,1.452){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\choice{\True Có}{Không \sai{Cả ba điểm cùng nằm trên một đường thẳng.}}
+\loigiai{$A$, $B$, $C$ cùng thuộc đường thẳng $d$ nên thẳng hàng.}
+\end{ex}
+
+\begin{ex}
+\muc{2}
+Ba điểm $M$, $N$, $P$ có thẳng hàng không?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){M}
+\tkzDefPoint(4.6,0){N}
+\tkzDefPoint(2.8,1){P}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N,P)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\choice{\True Không}{Có \sai{Đường thẳng đi qua $M$, $N$ không đi qua $P$.}}
+\loigiai{$P$ không thuộc đường thẳng đi qua $M$ và $N$ nên ba điểm không thẳng hàng.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Ba điểm $A$, $B$ và \dien{$C$} thẳng hàng.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(-1.553,-0.691){A}
+\tkzDefPoint(1.736,0.773){C}
+\tkzDefPoint(-1.553,0.691){D}
+\tkzDefPoint(1.736,-0.773){E}
+\tkzDefPoint(-2.375,-1.058){z1}
+\tkzDefPoint(2.467,1.098){z2}
+\tkzDefPoint(-2.375,1.058){z3}
+\tkzDefPoint(2.467,-1.098){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](B,A,C,D,E)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\tkzLabelPoints[above](E)
+\end{tikzpicture}
+\thenhieu{$D$}{$E$}
+\loigiai{Đường thẳng đi qua $A$ và $B$ còn đi qua $C$.}
+\end{exdien}
+
+\begin{expl}
+\muc{2}
+Xếp mỗi bộ ba điểm vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-1.528,-0.745){M}
+\tkzDefPoint(1.708,0.833){N}
+\tkzDefPoint(-1.528,0.745){P}
+\tkzDefPoint(1.708,-0.833){Q}
+\tkzDefPoint(-2.337,-1.14){z1}
+\tkzDefPoint(2.427,1.184){z2}
+\tkzDefPoint(-2.337,1.14){z3}
+\tkzDefPoint(2.427,-1.184){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O,M,N,P,Q)
+\tkzLabelPoints[above](O)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\nhom{Thẳng hàng}{$M, O, N$}{$P, O, Q$}
+\nhom{Không thẳng hàng}{$M, O, P$ \sai{$M$ và $P$ nằm trên hai đường thẳng khác nhau.}}{$M, N, Q$ \sai{$Q$ không nằm trên đường thẳng $MN$.}}
+\loigiai{$M$, $O$, $N$ cùng thuộc một đường thẳng; $P$, $O$, $Q$ cùng thuộc một đường thẳng.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Ba điểm nào thẳng hàng?
+\begin{tikzpicture}[scale=0.95]
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(3.2,1.3){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,-1.3){C}
+\tkzDefPoint(-0.556,-0.226){z1}
+\tkzDefPoint(3.756,1.526){z2}
+\tkzDefPoint(-0.6,0){z3}
+\tkzDefPoint(3.8,0){z4}
+\tkzDefPoint(-0.556,0.226){z5}
+\tkzDefPoint(3.756,-1.526){z6}
+\tkzDefPoint(3.2,1.9){z7}
+\tkzDefPoint(3.2,-1.9){z8}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawSegment(z7,z8)
+\tkzDrawPoints[fill=black,size=3](S,A,B,C)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True $A, B, C$}{$S, A, B$ \sai{Đường thẳng $SA$ không đi qua $B$.}}{$S, B, C$ \sai{Đường thẳng $SB$ không đi qua $C$.}}
+\loigiai{Có một đường thẳng đi qua cả ba điểm $A$, $B$, $C$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu bộ ba điểm thẳng hàng trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){I}
+\tkzDefPoint(-1.576,-0.637){H}
+\tkzDefPoint(1.762,0.712){K}
+\tkzDefPoint(-1.576,0.637){R}
+\tkzDefPoint(1.762,-0.712){T}
+\tkzDefPoint(-2.411,-0.974){z1}
+\tkzDefPoint(2.503,1.011){z2}
+\tkzDefPoint(-2.411,0.974){z3}
+\tkzDefPoint(2.503,-1.011){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](I,H,K,R,T)
+\tkzLabelPoints[above](I)
+\tkzLabelPoints[above](H)
+\tkzLabelPoints[above](K)
+\tkzLabelPoints[above](R)
+\tkzLabelPoints[above](T)
+\end{tikzpicture}
+\shortans{2}
+\saithuong{1}{Hãy xét cả hai đường thẳng.}
+\saithuong{4}{Mỗi đường thẳng chỉ chứa ba điểm, tức là một bộ ba.}
+\loigiai{Hai bộ ba là $H$, $I$, $K$ và $R$, $I$, $T$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.98,0){D}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(A,D)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\end{tikzpicture}
+\dong{$B$, $D$, $C$ thẳng hàng.}
+\dong{$A$, $B$, $C$ không thẳng hàng.}
+\dongsai{$A$, $D$, $C$ thẳng hàng.}{Đường thẳng $AD$ không đi qua $C$.}
+\loigiai{Chỉ có ba điểm $B$, $D$, $C$ cùng nằm trên một đường thẳng.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Vẽ đường thẳng qua hai điểm}
+\muctieu{Biết qua hai điểm phân biệt có đúng một đường thẳng; gọi tên và đếm đường thẳng.}
+\yccd{6.P1 · Nhận biết được những quan hệ cơ bản giữa điểm, đường thẳng: điểm thuộc đường thẳng, điểm không thuộc đường thẳng; đường thẳng đi qua hai điểm phân biệt; ba điểm thẳng hàng.}
+\kinang{k6-b32:2}
+
+\mannho{Đường thẳng qua hai điểm}
+
+\begin{exfb}
+\muc{1}
+Vẽ được bao nhiêu đường thẳng đi qua cả hai điểm $A$ và $B$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3,1){B}
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\shortans{1}
+\saithuong{2}{Hai đường thẳng cùng đi qua $A$ và $B$ thì trùng nhau.}
+\loigiai{Có một đường thẳng và chỉ một đường thẳng đi qua hai điểm phân biệt.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+Qua một điểm $M$ vẽ được bao nhiêu đường thẳng?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDrawPoints[fill=black,size=3](M)
+\tkzLabelPoints[above](M)
+\end{tikzpicture}
+\choice{\True Vô số}{Một \sai{Xoay thước quanh $M$ thì vẽ thêm được đường thẳng khác.}}{Hai \sai{Xoay thước quanh $M$ thì vẽ thêm được đường thẳng khác.}}
+\loigiai{Mỗi lần xoay thước quanh $M$ ta được một đường thẳng mới, nên có vô số đường thẳng qua $M$.}
+\end{ex}
+
+\begin{exsx}
+\muc{1}
+Vẽ đường thẳng đi qua $A$ và $B$. Xếp các bước theo thứ tự.
+\buoc{Đánh dấu hai điểm $A$ và $B$}
+\buoc{Đặt cạnh thước đi qua $A$ và $B$}
+\buoc{Vạch bút theo cạnh thước}
+\loigiai{Có hai điểm rồi mới đặt thước; đặt thước đúng rồi mới vạch.}
+\end{exsx}
+
+\begin{ex}
+\muc{1}
+Nét nào là đường thẳng đi qua $A$ và $B$?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0.6,0){A}
+\tkzDefPoint(3.6,0){B}
+\tkzDefPoint(-0.4,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\draw (0.2,-.55) .. controls (0.8,.5) and (1.2,1.1) .. (2.1,1.05) .. controls (3,1) and (3.4,.4) .. (4,-.65) node[right]{$2$};
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoint[right](z2){$1$}
+\end{tikzpicture}
+\choice{\True Nét $1$}{Nét $2$ \sai{Nét này bị cong nên không là đường thẳng.}}
+\loigiai{Đường thẳng phải thẳng và đi qua cả hai điểm. Đó là nét $1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+Căng dây qua hai cọc để kẻ vạch thẳng, vì qua hai điểm phân biệt có \dien{đúng một} đường thẳng.
+\thenhieu{vô số}{hai}
+\loigiai{Hai cọc là hai điểm phân biệt, nên chỉ có một đường thẳng đi qua.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+Cần đóng ít nhất mấy chiếc đinh để giữ một thanh gỗ thẳng không xoay trên tường?
+\choice{\True $2$}{$1$ \sai{Với một đinh, thanh gỗ vẫn xoay quanh đinh đó.}}{$3$ \sai{Số đinh này giữ được, nhưng chưa phải ít nhất.}}
+\loigiai{Qua hai điểm chỉ có một đường thẳng, nên hai đinh giữ thanh gỗ cố định.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+Chạm vào câu sai.
+\dong{Qua một điểm có vô số đường thẳng.}
+\dong{Qua hai điểm phân biệt có một đường thẳng.}
+\dongsai{Qua ba điểm bất kì luôn có một đường thẳng.}{Nếu ba điểm không thẳng hàng thì không có đường thẳng nào đi qua cả ba.}
+\loigiai{Chỉ khi ba điểm thẳng hàng mới có đường thẳng đi qua cả ba điểm.}
+\end{exloi}
+
+\mannho{Gọi tên đường thẳng}
+
+\begin{ex}
+\muc{1}
+Tên gọi khác của đường thẳng $AB$ là gì?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(0.4,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\choice{\True Đường thẳng $BA$}{Đường thẳng $A$ \sai{Tên cần hai điểm nằm trên đường thẳng.}}
+\loigiai{Đường thẳng đi qua $A$ và $B$ gọi là đường thẳng $AB$ hoặc $BA$.}
+\end{ex}
+
+\begin{expl}
+\muc{1}
+Tên nào gọi đúng đường thẳng trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){M}
+\tkzDefPoint(4.5,0){N}
+\tkzDefPoint(3,0.9){K}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N,K)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](K)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\nhom{Đúng}{$MN$}{$NM$}{$d$}
+\nhom{Sai}{$MK$ \sai{Đường thẳng trong hình không đi qua $K$.}}{$NK$ \sai{Đường thẳng trong hình không đi qua $K$.}}
+\loigiai{Đường thẳng đi qua $M$ và $N$ nên gọi là $MN$, $NM$ hoặc $d$.}
+\end{expl}
+
+\begin{exmatch}
+\muc{1}
+Nối cách đặt tên với ví dụ.
+\pair{Một chữ cái thường}{Đường thẳng $d$}
+\pair{Hai chữ cái thường}{Đường thẳng $xy$}
+\pair{Hai điểm thuộc đường thẳng}{Đường thẳng $AB$}
+\loigiai{Tên điểm viết bằng chữ in hoa, tên đường thẳng viết bằng chữ thường.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+Đường thẳng trong hình có tên là gì?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(2,0){A}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A)
+\tkzLabelPoints[above](A)
+\tkzLabelPoint[below](z1){$x$}
+\tkzLabelPoint[below](z2){$y$}
+\end{tikzpicture}
+\choice{\True $xy$}{$Ax$ \sai{Đây là hình gồm một phía của điểm $A$, chưa phải cả đường thẳng.}}{$A$ \sai{$A$ là tên của điểm.}}
+\loigiai{Hai chữ thường ở hai phía cho tên đường thẳng $xy$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+$A$, $B$, $C$ thẳng hàng. Đường thẳng $AB$ trùng với đường thẳng \dien{$BC$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1,0){A}
+\tkzDefPoint(2.6,0){B}
+\tkzDefPoint(4.8,0){C}
+\tkzDefPoint(4,0.9){M}
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](A,B,C,M)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](M)
+\tkzLabelPoint[below](z2){$d$}
+\end{tikzpicture}
+\thenhieu{$AM$}{$CM$}
+\loigiai{$A$, $B$, $C$ cùng thuộc một đường thẳng nên đường thẳng $AB$ trùng với đường thẳng $BC$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+Ba điểm $P$, $Q$, $R$ thẳng hàng. Có thể gọi tên đường thẳng này bằng hai trong ba điểm theo bao nhiêu cách?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(2,0){Q}
+\tkzDefPoint(4,0){R}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](P,Q,R)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\tkzLabelPoints[above](R)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{3}{Mỗi cặp điểm cho hai cách viết, ví dụ $PQ$ và $QP$.}
+\loigiai{Có ba cặp điểm, mỗi cặp viết được hai cách nên có $3\cdot2=6$ cách.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.4){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4.4,0){G}
+\tkzDefPoint(2.2,0){M}
+\tkzDrawSegment(E,F)
+\tkzDrawSegment(F,G)
+\tkzDrawSegment(E,G)
+\tkzDrawSegment(E,M)
+\tkzDrawPoints[fill=black,size=3](E,F,G,M)
+\tkzLabelPoints[above](E)
+\tkzLabelPoints[below](F)
+\tkzLabelPoints[below](G)
+\tkzLabelPoints[below](M)
+\end{tikzpicture}
+\dong{Đường thẳng $FM$ trùng với đường thẳng $MG$.}
+\dongsai{Đường thẳng $EF$ trùng với đường thẳng $EG$.}{Hai đường thẳng này chỉ có chung điểm $E$.}
+\dong{Đường thẳng $FG$ đi qua $M$.}
+\loigiai{$F$, $M$, $G$ thẳng hàng nên $FM$, $MG$, $FG$ là cùng một đường thẳng.}
+\end{exloi}
+
+\mannho{Đếm số đường thẳng}
+
+\begin{exfb}
+\muc{2}
+Trong hình có bao nhiêu đường thẳng?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(1.964,2.577){z1}
+\tkzDefPoint(-0.364,-0.477){z2}
+\tkzDefPoint(-0.6,0){z3}
+\tkzDefPoint(4.6,0){z4}
+\tkzDefPoint(1.148,2.495){z5}
+\tkzDefPoint(4.452,-0.395){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{6}{Đường thẳng $AB$ và đường thẳng $BA$ là một.}
+\loigiai{Ba đường thẳng là $AB$, $BC$ và $CA$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+Bốn điểm $M$, $N$, $P$, $Q$ thẳng hàng. Có bao nhiêu đường thẳng đi qua các điểm này theo từng cặp?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){M}
+\tkzDefPoint(1.4,0){N}
+\tkzDefPoint(2.8,0){P}
+\tkzDefPoint(4.4,0){Q}
+\tkzDefPoint(-0.6,0){z1}
+\tkzDefPoint(5,0){z2}
+\tkzDrawSegment(z1,z2)
+\tkzDrawPoints[fill=black,size=3](M,N,P,Q)
+\tkzLabelPoints[above](M)
+\tkzLabelPoints[above](N)
+\tkzLabelPoints[above](P)
+\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\shortans{1}
+\saithuong{6}{Các đường thẳng đó đều trùng nhau.}
+\saithuong{4}{Bốn điểm cùng nằm trên một đường thẳng.}
+\loigiai{Mọi cặp điểm đều cho cùng một đường thẳng.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Mỗi đường thẳng đi qua ít nhất hai trong ba điểm. Xếp theo số đường thẳng.
+\nhom{Một đường thẳng}{Ba điểm thẳng hàng}
+\nhom{Ba đường thẳng}{Ba điểm không thẳng hàng}{Ba đỉnh của một tam giác}
+\loigiai{Ba đỉnh của tam giác không thẳng hàng nên cho ba đường thẳng.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+Bốn điểm $B$, $D$, $E$, $C$ thẳng hàng. Kẻ các đường thẳng từ $A$ đến từng điểm đó, được bao nhiêu đường thẳng?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.4,2.4){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4.4,0){C}
+\tkzDefPoint(1.32,0){D}
+\tkzDefPoint(2.9,0){E}
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(A,C)
+\tkzDrawSegment(A,D)
+\tkzDrawSegment(A,E)
+\tkzDrawPoints[fill=black,size=3](A,B,C,D,E)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below](D)
+\tkzLabelPoints[below](E)
+\end{tikzpicture}
+\shortans{4}
+\saithuong{1}{Đó là số đường thẳng chứa cả bốn điểm $B$, $D$, $E$, $C$.}
+\saithuong{5}{Đường thẳng $BC$ không đi qua $A$.}
+\loigiai{Bốn đường thẳng đó là $AB$, $AD$, $AE$ và $AC$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Đếm đường thẳng qua hai trong ba điểm $E$, $F$, $G$. Chạm vào dòng sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,2.1){E}
+\tkzDefPoint(0,0){F}
+\tkzDefPoint(4,0){G}
+\tkzDefPoint(1.964,2.577){z1}
+\tkzDefPoint(-0.364,-0.477){z2}
+\tkzDefPoint(-0.6,0){z3}
+\tkzDefPoint(4.6,0){z4}
+\tkzDefPoint(1.148,2.495){z5}
+\tkzDefPoint(4.452,-0.395){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](E,F,G)
+\tkzLabelPoints[left](E)
+\tkzLabelPoints[below right](F)
+\tkzLabelPoints[below left](G)
+\end{tikzpicture}
+\dong{Có các đường thẳng $EF$, $FG$, $GE$.}
+\dongsai{Thêm $FE$, $GF$, $EG$ nữa.}{Đổi thứ tự hai điểm vẫn là đường thẳng cũ.}
+\loigiai{Đường thẳng $EF$ và $FE$ là một, nên chỉ có $3$ đường thẳng.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(6, 9)
+Cho ${{n}}$ điểm, trong đó không có ba điểm nào thẳng hàng. Từ một điểm kẻ được bao nhiêu đường thẳng đến các điểm còn lại?
+\shortans{{{n-1}}}
+\saithuong{{{n}}}{Một điểm không nối với chính nó.}
+\loigiai{Còn lại ${{n-1}}$ điểm, mỗi điểm cho một đường thẳng.}
+\end{exfb}
+
+\begin{exsx}
+\muc{2}
+Đếm đường thẳng qua hai trong ba điểm không thẳng hàng $A$, $B$, $C$. Xếp các bước.
+\buoc{Từ $A$ kẻ hai đường thẳng $AB$, $AC$}
+\buoc{Từ $B$ kẻ thêm đường thẳng $BC$}
+\buoc{Cộng lại được $2+1=3$ đường thẳng}
+\loigiai{Đếm lần lượt từng điểm để không sót, không lặp.}
+\end{exsx}
+
+\end{tram}
+
+\begin{tram}{Phân biệt hai đường thẳng cắt nhau, song song}
+\muctieu{Nhận ra hai đường thẳng cắt nhau, song song và tìm giao điểm.}
+\yccd{6.P1 · Nhận biết được khái niệm hai đường thẳng cắt nhau, song song.}
+\kinang{k6-b32:3}
+
+\mannho{Cắt nhau hay song song}
+
+\begin{ex}
+\muc{1}
+Hai đường thẳng $a$ và $b$ trong hình thế nào với nhau?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4.443,1.191){z2}
+\tkzDefPoint(0,1.1){z3}
+\tkzDefPoint(4.443,2.291){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzLabelPoint[below](z2){$a$}
+\tkzLabelPoint[above](z4){$b$}
+\end{tikzpicture}
+\choice{\True Song song}{Cắt nhau \sai{Hai đường thẳng này không có điểm chung.}}
+\loigiai{$a$ và $b$ không có điểm chung nên song song với nhau.}
+\end{ex}
+
+\begin{ex}
+\muc{1}
+Hai đường thẳng $m$ và $n$ trong hình thế nào với nhau?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){P}
+\tkzDefPoint(-2.13,-1.491){z1}
+\tkzDefPoint(2.13,1.491){z2}
+\tkzDefPoint(-2.443,0.889){z3}
+\tkzDefPoint(2.443,-0.889){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](P)
+\tkzLabelPoints[below](P)
+\tkzLabelPoint[above](z2){$m$}
+\tkzLabelPoint[below](z4){$n$}
+\end{tikzpicture}
+\choice{\True Cắt nhau}{Song song \sai{Hai đường thẳng này có điểm chung $P$.}}
+\loigiai{$m$ và $n$ có đúng một điểm chung $P$ nên cắt nhau.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối số điểm chung với vị trí của hai đường thẳng.
+\pair{Không có điểm chung}{Song song}
+\pair{Đúng một điểm chung}{Cắt nhau}
+\pair{Có hai điểm chung phân biệt}{Trùng nhau}
+\loigiai{Hai đường thẳng có hai điểm chung phân biệt thì trùng nhau, vì qua hai điểm chỉ có một đường thẳng.}
+\end{exmatch}
+
+\begin{exdien}
+\muc{1}
+Kí hiệu hai đường thẳng $a$ và $b$ song song là \dien{$a\parallel b$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDefPoint(0,1.1){z3}
+\tkzDefPoint(4.6,1.1){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzLabelPoint[below](z2){$a$}
+\tkzLabelPoint[above](z4){$b$}
+\end{tikzpicture}
+\thenhieu{$a\in b$}{$a=b$}
+\loigiai{Hai đường thẳng song song dùng kí hiệu $\parallel$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+Mỗi hình ảnh gợi đến hai đường thẳng nào?
+\nhom{Song song}{Hai thanh ray thẳng}{Hai mép dài của thước}
+\nhom{Cắt nhau}{Hai con đường ở ngã tư}{Dấu nhân $\times$}
+\loigiai{Hai thanh ray không gặp nhau; hai con đường ở ngã tư gặp nhau tại một chỗ.}
+\end{expl}
+
+\begin{ex}
+\muc{2}
+Kéo dài mãi về bên phải thì $c$ và $d$ thế nào với nhau?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4,0.55){z2}
+\tkzDefPoint(0,1.7){z3}
+\tkzDefPoint(4,1.1){z4}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzLabelPoint[below](z2){$c$}
+\tkzLabelPoint[above](z4){$d$}
+\end{tikzpicture}
+\choice{\True Cắt nhau}{Song song \sai{Khoảng cách giữa hai đường thẳng đang hẹp dần.}}
+\loigiai{Đường thẳng không bị giới hạn ở hai phía. Kéo dài thì $c$ và $d$ gặp nhau nên chúng cắt nhau.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\dong{Hai đường thẳng song song không có điểm chung.}
+\dongsai{Hai đường thẳng cắt nhau có hai điểm chung.}{Hai đường thẳng cắt nhau chỉ có một điểm chung.}
+\dong{Hai đường thẳng trùng nhau có vô số điểm chung.}
+\loigiai{Hai đường thẳng cắt nhau có đúng một điểm chung.}
+\end{exloi}
+
+\mannho{Tìm giao điểm}
+
+\begin{ex}
+\muc{2}
+Giao điểm của $a$ và $b$ là điểm nào?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(-0.8,0){z1}
+\tkzDefPoint(4.9,0){z2}
+\tkzDefPoint(0.998,2.627){z3}
+\tkzDefPoint(4.677,-0.593){z4}
+\tkzDefPoint(-0.485,-0.636){z5}
+\tkzDefPoint(2.085,2.736){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[below left](C)
+\tkzLabelPoint[right](z2){$a$}
+\tkzLabelPoint[below](z4){$b$}
+\tkzLabelPoint[right](z6){$c$}
+\end{tikzpicture}
+\choice{\True $C$}{$A$ \sai{$A$ không thuộc đường thẳng $a$.}}{$B$ \sai{$B$ không thuộc đường thẳng $b$.}}
+\loigiai{$C$ thuộc cả $a$ và $b$ nên là giao điểm của $a$ và $b$.}
+\end{ex}
+
+\begin{exdien}
+\muc{2}
+Hai đường thẳng $AB$ và $AC$ cắt nhau tại điểm \dien{$A$}.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,2.1){A}
+\tkzDefPoint(0,0){B}
+\tkzDefPoint(4,0){C}
+\tkzDefPoint(1.964,2.577){z1}
+\tkzDefPoint(-0.364,-0.477){z2}
+\tkzDefPoint(-0.6,0){z3}
+\tkzDefPoint(4.6,0){z4}
+\tkzDefPoint(1.148,2.495){z5}
+\tkzDefPoint(4.452,-0.395){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[below left](C)
+\end{tikzpicture}
+\thenhieu{$B$}{$C$}
+\loigiai{$A$ là điểm chung của hai đường thẳng $AB$ và $AC$.}
+\end{exdien}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi cặp đường thẳng với giao điểm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,2.1){M}
+\tkzDefPoint(0,0){N}
+\tkzDefPoint(4,0){P}
+\tkzDefPoint(-0.8,0){z1}
+\tkzDefPoint(4.9,0){z2}
+\tkzDefPoint(0.998,2.627){z3}
+\tkzDefPoint(4.677,-0.593){z4}
+\tkzDefPoint(-0.485,-0.636){z5}
+\tkzDefPoint(2.085,2.736){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](M,N,P)
+\tkzLabelPoints[left](M)
+\tkzLabelPoints[below right](N)
+\tkzLabelPoints[below left](P)
+\tkzLabelPoint[right](z2){$x$}
+\tkzLabelPoint[below](z4){$y$}
+\tkzLabelPoint[right](z6){$z$}
+\end{tikzpicture}
+\pair{$x$ và $y$}{$P$}
+\pair{$y$ và $z$}{$M$}
+\pair{$x$ và $z$}{$N$}
+\loigiai{Giao điểm là điểm thuộc cả hai đường thẳng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+Có bao nhiêu giao điểm trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(1.6,2.1){D}
+\tkzDefPoint(0,0){E}
+\tkzDefPoint(4,0){F}
+\tkzDefPoint(-0.8,0){z1}
+\tkzDefPoint(4.9,0){z2}
+\tkzDefPoint(0.998,2.627){z3}
+\tkzDefPoint(4.677,-0.593){z4}
+\tkzDefPoint(-0.485,-0.636){z5}
+\tkzDefPoint(2.085,2.736){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](D,E,F)
+\tkzLabelPoints[left](D)
+\tkzLabelPoints[below right](E)
+\tkzLabelPoints[below left](F)
+\tkzLabelPoint[right](z2){$m$}
+\tkzLabelPoint[below](z4){$n$}
+\tkzLabelPoint[right](z6){$p$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{1}{Ba đường thẳng này không cùng đi qua một điểm.}
+\saithuong{6}{Mỗi cặp đường thẳng chỉ cho một giao điểm.}
+\loigiai{Ba giao điểm là $D$, $E$, $F$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+Giao điểm của hai đường thẳng $SA$ và $SC$ là điểm nào?
+\begin{tikzpicture}[scale=0.95]
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(3.2,1.3){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,-1.3){C}
+\tkzDefPoint(-0.556,-0.226){z1}
+\tkzDefPoint(3.756,1.526){z2}
+\tkzDefPoint(-0.6,0){z3}
+\tkzDefPoint(3.8,0){z4}
+\tkzDefPoint(-0.556,0.226){z5}
+\tkzDefPoint(3.756,-1.526){z6}
+\tkzDefPoint(3.2,1.9){z7}
+\tkzDefPoint(3.2,-1.9){z8}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawSegment(z7,z8)
+\tkzDrawPoints[fill=black,size=3](S,A,B,C)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\choice{\True $S$}{$B$ \sai{$B$ không thuộc đường thẳng $SA$.}}{$A$ \sai{$A$ không thuộc đường thẳng $SC$.}}
+\loigiai{$S$ là điểm chung của $SA$ và $SC$.}
+\end{ex}
+
+\begin{exloi}
+\muc{2}
+Chạm vào câu sai.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.252,-1.3){z1}
+\tkzDefPoint(2.252,1.3){z2}
+\tkzDefPoint(-2.252,1.3){z3}
+\tkzDefPoint(2.252,-1.3){z4}
+\tkzDefPoint(1.386,0.8){A}
+\tkzDefPoint(1.386,-0.8){B}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O,A,B)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[below](z4){$b$}
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[above right](B)
+\end{tikzpicture}
+\dong{$O$ là giao điểm của $a$ và $b$.}
+\dong{$O\in a$ và $O\in b$.}
+\dongsai{$A$ là giao điểm của $a$ và $b$.}{$A$ không thuộc đường thẳng $b$.}
+\loigiai{Giao điểm phải thuộc cả hai đường thẳng, đó là điểm $O$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{2}
+Đường thẳng $d$ cắt $a$ tại \dien{$M$} và cắt $b$ tại $N$.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDefPoint(0,0.9){z3}
+\tkzDefPoint(4.6,0.9){z4}
+\tkzDefPoint(1.3,0){M}
+\tkzDefPoint(1.7,0.9){N}
+\tkzDefPoint(0.95,-0.8){z5}
+\tkzDefPoint(2.05,1.69){z6}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawPoints[fill=black,size=3](M,N)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[above](z4){$b$}
+\tkzLabelPoints[below right](M)
+\tkzLabelPoints[above left](N)
+\tkzLabelPoint[right](z6){$d$}
+\end{tikzpicture}
+\thenhieu{$N$}{$d$}
+\loigiai{$M$ thuộc cả $d$ và $a$ nên là giao điểm của hai đường thẳng này.}
+\end{exdien}
+
+\mannho{Đếm giao điểm}
+
+\begin{exfb}
+\muc{2}
+Hai đường thẳng phân biệt có nhiều nhất bao nhiêu điểm chung?
+\shortans{1}
+\saithuong{2}{Có hai điểm chung phân biệt thì hai đường thẳng trùng nhau.}
+\loigiai{Nếu có hai điểm chung phân biệt thì hai đường thẳng trùng nhau, nên hai đường thẳng phân biệt có nhiều nhất một điểm chung.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+$a$, $b$, $c$ đôi một song song. Đường thẳng $d$ cắt chúng tại bao nhiêu điểm?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4.6,0){z2}
+\tkzDefPoint(0,0.8){z3}
+\tkzDefPoint(4.6,0.8){z4}
+\tkzDefPoint(0,1.6){z5}
+\tkzDefPoint(4.6,1.6){z6}
+\tkzDefPoint(1,-0.6){z7}
+\tkzDefPoint(2.4,2.2){z8}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawSegment(z7,z8)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[above](z4){$b$}
+\tkzLabelPoint[above](z6){$c$}
+\tkzLabelPoint[right](z8){$d$}
+\end{tikzpicture}
+\shortans{3}
+\saithuong{1}{$d$ cắt mỗi đường thẳng tại một điểm riêng.}
+\saithuong{4}{$d$ không cắt chính nó.}
+\loigiai{$d$ cắt mỗi đường thẳng tại một điểm nên có $3$ giao điểm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+%@ n = ngaunhien(4, 9)
+Có ${{n}}$ đường thẳng, trong đó $d$ cắt tất cả các đường thẳng còn lại, và các đường thẳng còn lại đôi một song song. Có bao nhiêu giao điểm?
+\shortans{{{n-1}}}
+\saithuong{{{n}}}{$d$ không cắt chính nó.}
+\saithuong{1}{$d$ cắt mỗi đường thẳng tại một điểm riêng.}
+\loigiai{Còn lại ${{n-1}}$ đường thẳng, mỗi đường thẳng cắt $d$ tại một điểm nên có ${{n-1}}$ giao điểm.}
+\end{exfb}
+
+\begin{expl}
+\muc{2}
+Ba đường thẳng phân biệt. Xếp theo số giao điểm.
+\nhom{Có $1$ giao điểm}{Cả ba cùng đi qua một điểm}
+\nhom{Có $3$ giao điểm}{Đôi một cắt nhau tại ba điểm khác nhau}
+\nhom{Không có}{Đôi một song song}
+\loigiai{Cùng đi qua một điểm thì chỉ có một giao điểm; đôi một song song thì không có giao điểm.}
+\end{expl}
+
+\begin{exfb}
+\muc{2}
+$a\parallel b$ và $c\parallel d$. Có bao nhiêu giao điểm trong hình?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){z1}
+\tkzDefPoint(4.8,0){z2}
+\tkzDefPoint(0,1.1){z3}
+\tkzDefPoint(4.8,1.1){z4}
+\tkzDefPoint(1,-0.7){z5}
+\tkzDefPoint(1.8,1.8){z6}
+\tkzDefPoint(3,-0.7){z7}
+\tkzDefPoint(3.8,1.8){z8}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawSegment(z7,z8)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[above](z4){$b$}
+\tkzLabelPoint[right](z6){$c$}
+\tkzLabelPoint[right](z8){$d$}
+\end{tikzpicture}
+\shortans{4}
+\saithuong{2}{Mỗi đường thẳng $c$, $d$ cắt cả $a$ và $b$.}
+\loigiai{$c$ cắt $a$, $b$ tại $2$ điểm, $d$ cắt $a$, $b$ tại $2$ điểm, nên có $4$ giao điểm.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{2}
+%@ a = ngaunhien(3, 6)
+Phố ngang song song với nhau, phố dọc song song với nhau. Mỗi phố ngang cắt mọi phố dọc. Điền số ngã tư.
+\oso{$2$ phố ngang, ${{a}}$ phố dọc}{{{2*a}}}
+\oso{$3$ phố ngang, ${{a}}$ phố dọc}{{{3*a}}}
+\loigiai{Mỗi phố ngang có ${{a}}$ ngã tư, nên có $2\cdot{{a}}={{2*a}}$ và $3\cdot{{a}}={{3*a}}$ ngã tư.}
+\end{exfbs}
+
+\begin{exloi}
+\muc{2}
+$a\parallel b$, đường thẳng $c$ cắt $a$ tại $M$ và cắt $b$ tại $N$. Chạm vào câu sai.
+\dong{$M$ và $N$ là hai điểm khác nhau.}
+\dongsai{$a$ và $b$ có điểm chung là $M$.}{Hai đường thẳng song song không có điểm chung.}
+\dong{$M\in c$ và $N\in c$.}
+\loigiai{$a\parallel b$ nên $M$ chỉ thuộc $a$, không thuộc $b$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{expl}
+\muc{1}
+\kn{k6-b32:1}
+Hai đường thẳng $a$ và $b$ cắt nhau tại $O$. Xếp mỗi cách viết vào đúng nhóm.
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(-2.443,-0.889){z1}
+\tkzDefPoint(2.443,0.889){z2}
+\tkzDefPoint(-1.992,1.671){z3}
+\tkzDefPoint(1.992,-1.671){z4}
+\tkzDefPoint(-1.597,-0.581){E}
+\tkzDefPoint(1.149,-0.964){F}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawPoints[fill=black,size=3](O,E,F)
+\tkzLabelPoints[below](O)
+\tkzLabelPoint[above](z2){$a$}
+\tkzLabelPoint[below](z4){$b$}
+\tkzLabelPoints[above left](E)
+\tkzLabelPoints[above right](F)
+\end{tikzpicture}
+\nhom{Đúng}{$E\in a$}{$O\in b$}
+\nhom{Sai}{$F\in a$ \sai{$F$ nằm trên đường thẳng $b$.}}{$O\notin a$ \sai{$O$ là điểm chung của hai đường thẳng.}}
+\loigiai{$E$ nằm trên $a$, $F$ nằm trên $b$, $O$ nằm trên cả hai.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b32:2}
+Ba điểm $A$, $B$, $C$ không thẳng hàng. Có bao nhiêu đường thẳng đi qua hai trong ba điểm đó?
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(3.6,0.3){B}
+\tkzDefPoint(1.5,1.7){C}
+\tkzDrawPoints[fill=black,size=3](A,B,C)
+\tkzLabelPoints[above](A)
+\tkzLabelPoints[above](B)
+\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\shortans{3}
+\saithuong{1}{Chỉ khi ba điểm thẳng hàng mới có một đường thẳng.}
+\saithuong{6}{Đường thẳng $AB$ và $BA$ là một.}
+\loigiai{Ba đường thẳng là $AB$, $BC$ và $CA$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b32:3}
+$a$ và $b$ không có điểm chung thì hai đường thẳng \dien{song song}.
+\thenhieu{cắt nhau}{trùng nhau}
+\loigiai{Hai đường thẳng không có điểm chung thì song song với nhau.}
+\end{exdien}
+
+\begin{ex}
+\muc{2}
+\kn{k6-b32:2}
+Trồng bốn cây thẳng hàng. Cây thứ ba phải đứng trên đường thẳng nào?
+\choice{\True Đi qua hai cây đầu tiên}{Đi qua cây thứ nhất, hướng bất kì \sai{Hướng khác thì ba cây có thể không thẳng hàng.}}
+\loigiai{Qua vị trí hai cây đầu có đúng một đường thẳng, các cây sau phải nằm trên đường thẳng đó.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b32:1}
+Có bao nhiêu bộ ba điểm thẳng hàng trong hình?
+\begin{tikzpicture}[scale=0.95]
+\tkzDefPoint(0,0){S}
+\tkzDefPoint(3.2,1.3){A}
+\tkzDefPoint(3.2,0){B}
+\tkzDefPoint(3.2,-1.3){C}
+\tkzDefPoint(-0.556,-0.226){z1}
+\tkzDefPoint(3.756,1.526){z2}
+\tkzDefPoint(-0.6,0){z3}
+\tkzDefPoint(3.8,0){z4}
+\tkzDefPoint(-0.556,0.226){z5}
+\tkzDefPoint(3.756,-1.526){z6}
+\tkzDefPoint(3.2,1.9){z7}
+\tkzDefPoint(3.2,-1.9){z8}
+\tkzDrawSegment(z1,z2)
+\tkzDrawSegment(z3,z4)
+\tkzDrawSegment(z5,z6)
+\tkzDrawSegment(z7,z8)
+\tkzDrawPoints[fill=black,size=3](S,A,B,C)
+\tkzLabelPoints[above](S)
+\tkzLabelPoints[above right](A)
+\tkzLabelPoints[above right](B)
+\tkzLabelPoints[below right](C)
+\end{tikzpicture}
+\shortans{1}
+\saithuong{4}{Mỗi đường thẳng qua $S$ chỉ chứa hai điểm được đặt tên.}
+\saithuong{3}{Mỗi đường thẳng qua $S$ chỉ chứa hai điểm được đặt tên.}
+\loigiai{Chỉ có đường thẳng $AC$ chứa ba điểm $A$, $B$, $C$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b32:3}
+%@ n = ngaunhien(3, 8)
+Có ${{n}}$ đường thẳng cùng đi qua điểm $O$. Chúng có bao nhiêu giao điểm?
+\shortans{1}
+\saithuong{{{n}}}{Mọi đường thẳng đều gặp nhau tại một điểm.}
+\loigiai{Các đường thẳng chỉ gặp nhau tại điểm $O$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+\kn{k6-b32:2}
+Bốn điểm $A$, $B$, $C$, $D$ không có ba điểm nào thẳng hàng. Kẻ mọi đường thẳng đi qua hai điểm. Có bao nhiêu đường thẳng?
+\begin{tikzpicture}[scale=0.85]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(4,0){B}
+\tkzDefPoint(3.4,2.2){C}
+\tkzDefPoint(0.4,1.8){D}
+\tkzDrawPoints[fill=black,size=3](A,B,C,D)
+\tkzLabelPoints[below](A)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[above](D)
+\end{tikzpicture}
+\shortans{6}
+\saithuong{4}{Còn các đường thẳng $AC$ và $BD$.}
+\saithuong{12}{Mỗi đường thẳng đã bị đếm hai lần.}
+\loigiai{Từ $A$ kẻ $3$, từ $B$ kẻ thêm $2$, từ $C$ kẻ thêm $1$. Tất cả $3+2+1=6$ đường thẳng.}
+\end{exfb}
+
+\end{tram}
