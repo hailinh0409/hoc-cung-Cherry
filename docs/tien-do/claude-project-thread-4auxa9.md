@@ -21,7 +21,11 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 - [x] Soạn Bài 13–17
 - [x] Soát, chạy kiểm tra
 - Bài mới (app chưa có) thì giao luôn cho học sinh khi hình đã hiện đủ (thầy chốt 30/12/2026).
-- [ ] Nạp lên app (ghi đè, giữ bản cũ)
+- [x] Nạp lên app 30/12: cả 10 bài đã có sẵn và đang giao, đã ghi đè, bản cũ ở ban_truoc
+- [ ] Kiểm tra 27 hình đã dịch xong (workflow Tự dịch hình TikZ)
+
+## Slug trên app
+`lop6-b8-quan-he-chia-het`, `lop6-b9-dau-hieu-chia-het`, `lop6-b10-so-nguyen-to`, `lop6-b11-uoc-chung-ucln`, `lop6-b12-boi-chung-bcnn`, `lop6-b13-tap-hop-cac-so-nguyen`, `lop6-b14-cong-tru-so-nguyen`, `lop6-b15-quy-tac-dau-ngoac`, `lop6-b16-phep-nhan-so-nguyen`, `lop6-b17-phep-chia-het-uoc-boi-so-nguyen`
 
 ## Lưu ý cho người tiếp quản
 Các chương khác của Toán 6, 7 đang được soạn ở nhánh khác: chỉ sửa file bài của Bài 8–17.
