@@ -1,0 +1,39 @@
+# Tiến độ: Toán 6 Chương VIII (Bài 32–37), trạm luyện màn nhỏ
+
+- Nhánh: `claude/project-thread-oosjsk` · PR: (nháp)
+- Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
+- Trạng thái: đang làm
+
+## Bắt đầu từ đâu
+Khung màn ở `docs/ban-do-tram/man-nho/k6.md` mục Chương VIII; bài soạn ở `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b32.tex` … `k6-b37.tex`. Kiểm: `cd hoc-cung-cherry && node scripts/kiem-tram.mjs ngan-hang/tram-luyen/lop6/k6-b32.tex`.
+
+## Mục tiêu
+Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn cho lớp 6 và lớp 7". Luồng này: Chương VIII Toán 6.
+
+## Quyết định đã chốt với thầy
+- Claude soạn và soát, không chờ Codex.
+- Toán 6: "Ghi đè luôn" bài cũ trên app khi soát xong (30/12), giữ bản cũ để hoàn tác.
+- Luật soạn: `docs/ban-do-tram/man-nho/README.md`, `tram-luyen.md`. Bài cuối chương (Bài 37) không có rương.
+
+## Đã xong (đã commit)
+- [x] Khung màn nhỏ 6 bài, 14 trạm
+
+## Đang làm dở
+- Soạn lần lượt Bài 32 → 37
+
+## Việc tiếp theo
+- Soạn, soát, dịch thử hình, nạp lên app một lượt.
+
+## Còn lại
+- [ ] Bài 32–37
+- [ ] Nạp lên app
+
+## File liên quan
+- `AGENTS.md`, `docs/ban-do-tram/tram-luyen.md`, `docs/ban-do-tram/man-nho/k6.md`
+- `hoc-cung-cherry/ngan-hang/tram-luyen/lop6/k6-b32.tex` … `k6-b37.tex`
+
+## Cách kiểm tra
+`node scripts/kiem-tram.mjs <file>`; dịch thử hình bằng xelatex + tkz-euclide.
+
+## Lưu ý cho người tiếp quản
+- Hình không dùng tham số. Câu có hình và số đổi thì hình vẽ đúng tỉ lệ theo một đơn vị chung.
