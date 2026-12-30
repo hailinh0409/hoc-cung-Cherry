@@ -1,0 +1,681 @@
+% =====================================================================
+% Toán 6 · Chương VI. Phân số · Claude soạn 30/12/2026
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong6-7.md
+% Mã bài: k6-b26 · phan: dai-so
+% =====================================================================
+\chude{Phép nhân và phép chia phân số}
+
+\begin{tram}{Nhân hai phân số}
+\muctieu{Nhân tử số với tử số, mẫu số với mẫu số; xác định dấu của tích và rút gọn trước khi nhân.}
+\yccd{6.F2 · Thực hiện được phép nhân phân số.}
+\kinang{k6-b26:1}
+
+\mannho{Tử nhân tử, mẫu nhân mẫu}
+
+\begin{exfbs}
+\muc{1}
+%@ a=chon(5,7)
+Tính $\dfrac{2}{3}\cdot\dfrac{4}{{{a}}}$.
+\oso{Tử số}{8}
+\oso{Mẫu số}{{{3*a}}}
+\loigiai{Ta có $\dfrac{2}{3}\cdot\dfrac{4}{{{a}}}=\dfrac{2\cdot 4}{3\cdot {{a}}}=\dfrac{8}{{{3*a}}}$.}
+\end{exfbs}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,5,7)
+Tính $\dfrac{1}{2}\cdot\dfrac{{{a}}}{4}$.
+\choice{\True $\dfrac{{{a}}}{8}$}{$\dfrac{{{a+1}}}{6}$ \sai{Phải nhân, không cộng các tử số và mẫu số.}}
+\loigiai{Ta có $\dfrac{1\cdot {{a}}}{2\cdot 4}=\dfrac{{{a}}}{8}$.}
+\end{ex}
+
+\begin{exfbs}
+\muc{1}
+Tô màu $\dfrac{2}{3}$ chiều ngang và $\dfrac{1}{2}$ chiều dọc của hình vuông. Phần giao nhau chiếm bao nhiêu ô trong tổng số ô?
+\begin{tikzpicture}
+\fill[orange!30] (0,0) rectangle (1.6,2.4);
+\fill[teal!35] (0,1.2) rectangle (2.4,2.4);
+\fill[red!45] (0,1.2) rectangle (1.6,2.4);
+\draw[thick,xstep=.8,ystep=1.2] (0,0) grid (2.4,2.4);
+\end{tikzpicture}
+\oso{Số ô giao nhau}{2}
+\oso{Tổng số ô}{6}
+\loigiai{Phần giao nhau là $\dfrac{2}{3}\cdot\dfrac{1}{2}=\dfrac{2}{6}$ hình vuông.}
+\end{exfbs}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,4)
+$\dfrac{{{a}}}{5}\cdot\dfrac{1}{7}=$ \dien{$\dfrac{{{a}}}{35}$}
+\thenhieu{$\dfrac{{{a+1}}}{12}$}{$\dfrac{{{a}}}{12}$}
+\loigiai{Tử số là ${{a}}\cdot 1={{a}}$, mẫu số là $5\cdot 7=35$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,6)
+Điền tử số. ${{a}}\cdot\dfrac{2}{25}=\dfrac{\square}{25}$
+\shortans{{{2*a}}}
+\saithuong{{{a+2}}}{Nhân số nguyên với tử số và giữ nguyên mẫu số.}
+\loigiai{Ta có ${{a}}\cdot\dfrac{2}{25}=\dfrac{{{a}}\cdot 2}{25}=\dfrac{{{2*a}}}{25}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tích với kết quả.
+\pair{$\dfrac{1}{2}\cdot\dfrac{1}{5}$}{$\dfrac{1}{10}$}
+\pair{$\dfrac{3}{2}\cdot\dfrac{1}{5}$}{$\dfrac{3}{10}$}
+\pair{$\dfrac{3}{2}\cdot\dfrac{3}{5}$}{$\dfrac{9}{10}$}
+\loigiai{Nhân tử số với tử số, mẫu số với mẫu số.}
+\end{exmatch}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(3,5)
+Chạm vào dòng sai.
+\dong{$\dfrac{1}{4}\cdot\dfrac{{{a}}}{7}=\dfrac{{{a}}}{28}$}
+\dongsai{$2\cdot\dfrac{{{a}}}{7}=\dfrac{{{2*a}}}{14}$}{Chỉ nhân số nguyên với tử số.}
+\dong{$\dfrac{{{a}}}{2}\cdot\dfrac{1}{2}=\dfrac{{{a}}}{4}$}
+\loigiai{Viết đúng là $2\cdot\dfrac{{{a}}}{7}=\dfrac{{{2*a}}}{7}$.}
+\end{exloi}
+
+\mannho{Dấu của tích}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(2,4)
+Không cần tính, xếp mỗi tích vào đúng nhóm.
+\nhom{Là số dương}{$\dfrac{-{{a}}}{3}\cdot\dfrac{-1}{5}$ \sai{Tích hai số âm là số dương.}}{$\dfrac{{{a}}}{7}\cdot\dfrac{3}{5}$}
+\nhom{Là số âm}{$\dfrac{-{{a}}}{3}\cdot\dfrac{1}{5}$}{$\dfrac{2}{7}\cdot\dfrac{{{a}}}{-9}$ \sai{Thừa số thứ hai là số âm.}}
+\loigiai{Hai thừa số cùng dấu thì tích dương, khác dấu thì tích âm.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(3,5,7)
+Tính $\dfrac{-1}{4}\cdot\dfrac{{{a}}}{2}$.
+\choice{\True $\dfrac{-{{a}}}{8}$}{$\dfrac{{{a}}}{8}$ \sai{Hai thừa số khác dấu.}}
+\loigiai{Tử số là $(-1)\cdot {{a}}=-{{a}}$, mẫu số là $4\cdot 2=8$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,4,7)
+Điền tử số. $\dfrac{-{{a}}}{3}\cdot\dfrac{-2}{5}=\dfrac{\square}{15}$
+\shortans{{{2*a}}}
+\saithuong{{{-2*a}}}{Tích hai số âm là số dương.}
+\loigiai{Tử số là $(-{{a}})\cdot(-2)={{2*a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,9)
+Điền tử số. $(-3)\cdot\dfrac{{{a}}}{16}=\dfrac{\square}{16}$
+\shortans{{{-3*a}}}
+\saithuong{{{3*a}}}{Hai thừa số khác dấu thì tích là số âm.}
+\loigiai{Tử số là $(-3)\cdot {{a}}={{-3*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(3,5)
+Chạm vào dòng sai.
+\dong{$\dfrac{-1}{2}\cdot\dfrac{{{a}}}{4}=\dfrac{-{{a}}}{8}$}
+\dong{$\dfrac{1}{-2}\cdot\dfrac{-{{a}}}{4}=\dfrac{{{a}}}{8}$}
+\dongsai{$\dfrac{-1}{2}\cdot\dfrac{-{{a}}}{4}=\dfrac{-{{a}}}{8}$}{Hai thừa số cùng dấu.}
+\loigiai{Tích đúng ở dòng sai là $\dfrac{{{a}}}{8}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,5,8)
+Tính $\dfrac{-{{a}}}{7}\cdot 0$.
+\shortans{0}
+\saithuong{{{-a}}}{Xem lại quy tắc nhân một số với số không.}
+\loigiai{Mọi phân số nhân với $0$ đều bằng $0$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi tích với kết quả.
+\pair{$\dfrac{-1}{3}\cdot\dfrac{2}{3}$}{$\dfrac{-2}{9}$}
+\pair{$\dfrac{-1}{3}\cdot\dfrac{-1}{3}$}{$\dfrac{1}{9}$}
+\pair{$\dfrac{-2}{3}\cdot\dfrac{-2}{3}$}{$\dfrac{4}{9}$}
+\loigiai{Xác định dấu của tích trước rồi nhân các tử số, các mẫu số.}
+\end{exmatch}
+
+\mannho{Rút gọn trước khi nhân}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(3,4)
+Tính nhanh $\dfrac{{{a}}}{7}\cdot\dfrac{7}{5}=$ \dien{$\dfrac{{{a}}}{5}$}
+\thenhieu{$\dfrac{{{a}}}{7}$}{$\dfrac{{{a+7}}}{12}$}
+\loigiai{Chia cả tử số và mẫu số của tích cho $7$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,5,7)
+Tính $\dfrac{{{a}}}{3}\cdot 3$.
+\shortans{{{a}}}
+\saithuong{{{3*a}}}{Tử số nhân với $3$ rồi còn phải chia cho mẫu số.}
+\loigiai{Ta có $\dfrac{{{a}}\cdot 3}{3}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(2,5)
+Tính $\dfrac{5}{9}\cdot\dfrac{9}{5}\cdot\dfrac{1}{{{a}}}$.
+\choice{\True $\dfrac{1}{{{a}}}$}{$\dfrac{45}{{{a}}}$ \sai{Tích hai thừa số đầu bằng $1$.}}
+\loigiai{Ta có $\dfrac{5}{9}\cdot\dfrac{9}{5}=1$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3,4)
+Điền tử số. $\dfrac{2}{9}\cdot\dfrac{{{3*a}}}{5}=\dfrac{\square}{15}$
+\shortans{{{2*a}}}
+\saithuong{{{6*a}}}{Phải chia cả tử số và mẫu số cho $3$.}
+\loigiai{Rút gọn ${{3*a}}$ và $9$ cho $3$, được $\dfrac{2\cdot{{a}}}{3\cdot 5}=\dfrac{{{2*a}}}{15}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tính $\dfrac{4}{5}\cdot\dfrac{3}{8}$. Chạm vào dòng sai.
+\dong{$\dfrac{4}{5}\cdot\dfrac{3}{8}=\dfrac{4\cdot 3}{5\cdot 8}$}
+\dongsai{$\dfrac{4\cdot 3}{5\cdot 8}=\dfrac{3}{5\cdot 4}$}{Chia tử số cho $4$ thì mẫu số cũng phải chia cho $4$.}
+\loigiai{Rút gọn đúng là $\dfrac{4\cdot 3}{5\cdot 8}=\dfrac{3}{5\cdot 2}=\dfrac{3}{10}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(9,11,13)
+Tính $\dfrac{1}{2}\cdot {{2*a}}$.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Nhân với một phần hai là lấy một nửa.}
+\loigiai{Ta có $\dfrac{{{2*a}}}{2}={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi tích với kết quả đã rút gọn.
+\pair{$\dfrac{2}{3}\cdot\dfrac{3}{7}$}{$\dfrac{2}{7}$}
+\pair{$\dfrac{5}{6}\cdot\dfrac{6}{7}$}{$\dfrac{5}{7}$}
+\pair{$\dfrac{3}{4}\cdot\dfrac{4}{7}$}{$\dfrac{3}{7}$}
+\loigiai{Mỗi tích đều có một thừa số chung ở tử số và mẫu số.}
+\end{exmatch}
+
+\end{tram}
+
+\begin{tram}{Chia hai phân số}
+\muctieu{Tìm phân số nghịch đảo và đổi phép chia thành phép nhân với phân số nghịch đảo của số chia.}
+\yccd{6.F2 · Thực hiện được phép chia phân số.}
+\kinang{k6-b26:2}
+
+\mannho{Phân số nghịch đảo}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,3,5)
+Tìm phân số nghịch đảo của $\dfrac{{{a}}}{7}$.
+\choice{\True $\dfrac{7}{{{a}}}$}{$\dfrac{-{{a}}}{7}$ \sai{Đây là số đối. Hai số nghịch đảo của nhau có tích bằng $1$.}}
+\loigiai{Vì $\dfrac{{{a}}}{7}\cdot\dfrac{7}{{{a}}}=1$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi số với số nghịch đảo của nó.
+\pair{$\dfrac{4}{9}$}{$\dfrac{9}{4}$}
+\pair{$5$}{$\dfrac{1}{5}$}
+\pair{$\dfrac{-3}{8}$}{$\dfrac{-8}{3}$}
+\loigiai{Hai số nghịch đảo của nhau có tích bằng $1$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,6,8)
+Tìm số nghịch đảo của $\dfrac{1}{{{a}}}$.
+\shortans{{{a}}}
+\saithuong{{{-a}}}{Tích của hai số phải bằng $1$, không phải $-1$.}
+\loigiai{Vì $\dfrac{1}{{{a}}}\cdot {{a}}=1$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(5,7)
+Số nghịch đảo của $\dfrac{-2}{{{a}}}$ là \dien{$\dfrac{-{{a}}}{2}$}.
+\thenhieu{$\dfrac{{{a}}}{2}$}{$\dfrac{2}{{{a}}}$}
+\loigiai{Vì $\dfrac{-2}{{{a}}}\cdot\dfrac{-{{a}}}{2}=1$.}
+\end{exdien}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(3,5)
+Xếp mỗi cặp số vào đúng nhóm.
+\nhom{Nghịch đảo của nhau}{$\dfrac{2}{{{a}}}$ và $\dfrac{{{a}}}{2}$}{${{a}}$ và $\dfrac{1}{{{a}}}$}
+\nhom{Đối nhau}{$\dfrac{2}{{{a}}}$ và $\dfrac{-2}{{{a}}}$}{$\dfrac{1}{{{a}}}$ và $\dfrac{1}{-{{a}}}$ \sai{Hai số này có tổng bằng $0$.}}
+\loigiai{Hai số nghịch đảo có tích bằng $1$, hai số đối nhau có tổng bằng $0$.}
+\end{expl}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,7,9)
+Điền tử số. $\dfrac{{{a}}}{11}\cdot\dfrac{\square}{{{a}}}=1$
+\shortans{11}
+\saithuong{1}{Hai phân số có tích bằng $1$ là nghịch đảo của nhau.}
+\loigiai{Nghịch đảo của $\dfrac{{{a}}}{11}$ là $\dfrac{11}{{{a}}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(4,6)
+Số nào không có số nghịch đảo?
+\choice{\True $0$}{$1$ \sai{Số này là nghịch đảo của chính nó.}}{$\dfrac{1}{{{a}}}$ \sai{Số này có số nghịch đảo là ${{a}}$.}}
+\loigiai{Không có số nào nhân với $0$ được $1$.}
+\end{ex}
+
+\mannho{Đổi chia thành nhân}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,5)
+$\dfrac{2}{{{a}}}:\dfrac{4}{7}=\dfrac{2}{{{a}}}\cdot$ \dien{$\dfrac{7}{4}$}
+\thenhieu{$\dfrac{4}{7}$}{$\dfrac{-4}{7}$}
+\loigiai{Nhân với phân số nghịch đảo của số chia.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4)
+Đổi $\dfrac{{{a}}}{5}:\dfrac{1}{3}$ thành phép nhân.
+\choice{\True $\dfrac{{{a}}}{5}\cdot 3$}{$\dfrac{5}{{{a}}}\cdot\dfrac{1}{3}$ \sai{Giữ nguyên số bị chia, chỉ lấy nghịch đảo của số chia.}}
+\loigiai{Nghịch đảo của $\dfrac{1}{3}$ là $3$.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,4)
+Chạm vào dòng sai.
+\dong{$\dfrac{1}{{{a}}}:\dfrac{3}{5}=\dfrac{1}{{{a}}}\cdot\dfrac{5}{3}$}
+\dongsai{$\dfrac{{{a}}}{7}:2=\dfrac{{{a}}}{7}\cdot 2$}{Nghịch đảo của một số nguyên không phải là chính số đó.}
+\dong{$3:\dfrac{{{a}}}{5}=3\cdot\dfrac{5}{{{a}}}$}
+\loigiai{Viết đúng là $\dfrac{{{a}}}{7}:2=\dfrac{{{a}}}{7}\cdot\dfrac{1}{2}$.}
+\end{exloi}
+
+\begin{exfbs}
+\muc{1}
+%@ a=chon(5,7)
+Điền tử số và mẫu số của phân số cần nhân. $\dfrac{1}{2}:\dfrac{3}{{{a}}}=\dfrac{1}{2}\cdot\dfrac{\square}{\square}$
+\oso{Tử số}{{{a}}}
+\oso{Mẫu số}{3}
+\loigiai{Nghịch đảo của $\dfrac{3}{{{a}}}$ là $\dfrac{{{a}}}{3}$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi phép chia với phép nhân tương ứng.
+\pair{$\dfrac{3}{4}:\dfrac{2}{5}$}{$\dfrac{3}{4}\cdot\dfrac{5}{2}$}
+\pair{$\dfrac{4}{3}:\dfrac{2}{5}$}{$\dfrac{4}{3}\cdot\dfrac{5}{2}$}
+\pair{$\dfrac{3}{4}:\dfrac{5}{2}$}{$\dfrac{3}{4}\cdot\dfrac{2}{5}$}
+\loigiai{Giữ nguyên số bị chia, nhân với nghịch đảo của số chia.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,8,9)
+Điền mẫu số. $\dfrac{1}{5}:{{a}}=\dfrac{1}{5}\cdot\dfrac{1}{\square}$
+\shortans{{{a}}}
+\saithuong{1}{Nghịch đảo của số chia có mẫu số là chính số chia.}
+\loigiai{Nghịch đảo của ${{a}}$ là $\dfrac{1}{{{a}}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,5)
+$\dfrac{{{a}}}{4}:\dfrac{-1}{2}=\dfrac{{{a}}}{4}\cdot$ \dien{$(-2)$}
+\thenhieu{$2$}{$\dfrac{1}{2}$}
+\loigiai{Nghịch đảo của $\dfrac{-1}{2}$ là $-2$.}
+\end{exdien}
+
+\mannho{Tính thương}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(3,4,7)
+Tính ${{a}}:\dfrac{1}{2}$.
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Phải nhân với nghịch đảo của số chia.}
+\loigiai{Ta có ${{a}}\cdot 2={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{2}
+%@ a=chon(3,5)
+$\dfrac{1}{{{a}}}:2=$ \dien{$\dfrac{1}{{{2*a}}}$}
+\thenhieu{$\dfrac{2}{{{a}}}$}{${{2*a}}$}
+\loigiai{Ta có $\dfrac{1}{{{a}}}\cdot\dfrac{1}{2}=\dfrac{1}{{{2*a}}}$.}
+\end{exdien}
+
+\begin{exfbs}
+\muc{2}
+%@ a=chon(3,5)
+Tính $\dfrac{1}{{{a}}}:\dfrac{2}{7}$.
+\oso{Tử số}{7}
+\oso{Mẫu số}{{{2*a}}}
+\loigiai{Ta có $\dfrac{1}{{{a}}}\cdot\dfrac{7}{2}=\dfrac{7}{{{2*a}}}$.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(5,7,11)
+Tính $\dfrac{{{3*a}}}{8}:\dfrac{{{a}}}{8}$.
+\shortans{3}
+\saithuong{{{3*a}}}{Nhân với nghịch đảo của số chia rồi rút gọn cho ${{a}}$.}
+\loigiai{Ta có $\dfrac{{{3*a}}}{8}\cdot\dfrac{8}{{{a}}}=\dfrac{{{3*a}}}{{{a}}}=3$.}
+\end{exfb}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(2,4)
+Chia đều $\dfrac{{{a}}}{5}$ lít sữa cho $3$ bạn. Mỗi bạn được bao nhiêu lít?
+\choice{\True $\dfrac{{{a}}}{15}$ lít}{$\dfrac{{{3*a}}}{5}$ lít \sai{Mỗi bạn phải được ít hơn lượng sữa ban đầu.}}
+\loigiai{Ta có $\dfrac{{{a}}}{5}:3=\dfrac{{{a}}}{5}\cdot\dfrac{1}{3}=\dfrac{{{a}}}{15}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(1,3,4)
+Rót ${{a}}$ lít nước vào các cốc $\dfrac{1}{5}$ lít. Được bao nhiêu cốc đầy?
+\shortans{{{5*a}}}
+\saithuong{{{5+a}}}{Lấy số lít nước chia cho dung tích một cốc.}
+\loigiai{Ta có ${{a}}:\dfrac{1}{5}={{a}}\cdot 5={{5*a}}$ cốc.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+Tính $\dfrac{2}{3}:\dfrac{4}{9}$. Chạm vào dòng sai.
+\dongsai{$\dfrac{2}{3}:\dfrac{4}{9}=\dfrac{2}{3}\cdot\dfrac{4}{9}$}{Phải nhân với phân số nghịch đảo của số chia.}
+\dong{$\dfrac{2}{3}\cdot\dfrac{9}{4}=\dfrac{18}{12}$}
+\dong{$\dfrac{18}{12}=\dfrac{3}{2}$}
+\loigiai{Viết đúng là $\dfrac{2}{3}:\dfrac{4}{9}=\dfrac{2}{3}\cdot\dfrac{9}{4}=\dfrac{3}{2}$.}
+\end{exloi}
+
+\mannho{Tìm số chưa biết}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(3,4,5)
+Tìm $x$, biết $\dfrac{1}{2}\cdot x={{a}}$.
+\shortans{{{2*a}}}
+\saithuong{{{a/2}}}{Muốn tìm thừa số, lấy tích chia cho thừa số đã biết.}
+\loigiai{Ta có $x={{a}}:\dfrac{1}{2}={{a}}\cdot 2={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(3,5)
+Biết $x\cdot 2=\dfrac{{{a}}}{7}$. Phân số $x$ bằng \dien{$\dfrac{{{a}}}{14}$}.
+\thenhieu{$\dfrac{{{2*a}}}{7}$}{$\dfrac{{{2*a}}}{14}$}
+\loigiai{Ta có $x=\dfrac{{{a}}}{7}:2=\dfrac{{{a}}}{14}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,3,6)
+Tìm $x$, biết $x:\dfrac{1}{4}={{4*a}}$.
+\shortans{{{a}}}
+\saithuong{{{16*a}}}{Muốn tìm số bị chia, lấy thương nhân với số chia.}
+\loigiai{Ta có $x={{4*a}}\cdot\dfrac{1}{4}={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+Tìm $x$, biết $\dfrac{2}{3}\cdot x=4$. Chạm vào dòng sai.
+\dong{$x=4:\dfrac{2}{3}$}
+\dongsai{$x=4\cdot\dfrac{2}{3}$}{Phép chia phải đổi thành phép nhân với nghịch đảo của số chia.}
+\loigiai{Tính đúng là $x=4\cdot\dfrac{3}{2}=6$.}
+\end{exloi}
+
+\end{tram}
+
+\begin{tram}{Tính hợp lí với nhân, chia phân số}
+\muctieu{Dùng tính chất giao hoán, kết hợp và phân phối để tính nhanh.}
+\yccd{6.F2 · Vận dụng được các tính chất của phép nhân, tính chất phân phối của phép nhân đối với phép cộng phân số.}
+\kinang{k6-b26:3}
+
+\mannho{Thừa số chung}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,5)
+Tìm thừa số chung của $\dfrac{{{a}}}{7}\cdot\dfrac{4}{9}+\dfrac{{{a}}}{7}\cdot\dfrac{5}{9}$.
+\choice{\True $\dfrac{{{a}}}{7}$}{$\dfrac{4}{9}$ \sai{Thừa số chung phải có mặt ở cả hai tích.}}
+\loigiai{Cả hai tích đều có thừa số $\dfrac{{{a}}}{7}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+$\dfrac{{{a}}}{5}\cdot\dfrac{1}{8}+\dfrac{{{a}}}{5}\cdot\dfrac{7}{8}=\dfrac{{{a}}}{5}\cdot$ \dien{$\left(\dfrac{1}{8}+\dfrac{7}{8}\right)$}
+\thenhieu{$\left(\dfrac{1}{8}\cdot\dfrac{7}{8}\right)$}
+\loigiai{Đặt thừa số chung $\dfrac{{{a}}}{5}$ ra ngoài dấu ngoặc.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(6,8,9)
+Tính ${{a}}\cdot\left(\dfrac{2}{7}+\dfrac{5}{7}\right)$.
+\shortans{{{a}}}
+\saithuong{{{7*a}}}{Tổng trong ngoặc bằng $1$.}
+\loigiai{Ta có $\dfrac{2}{7}+\dfrac{5}{7}=1$ và ${{a}}\cdot 1={{a}}$.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,4)
+Tính $\dfrac{1}{3}\cdot{{a}}+\dfrac{2}{3}\cdot{{a}}$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đặt thừa số chung ${{a}}$ rồi cộng hai phân số.}
+\loigiai{Ta có $\left(\dfrac{1}{3}+\dfrac{2}{3}\right)\cdot{{a}}={{a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(4,7)
+Tính nhanh $\dfrac{3}{{{a}}}\cdot\dfrac{7}{2}-\dfrac{3}{{{a}}}\cdot\dfrac{5}{2}$. Chạm vào dòng sai.
+\dong{$=\dfrac{3}{{{a}}}\cdot\left(\dfrac{7}{2}-\dfrac{5}{2}\right)$}
+\dong{$=\dfrac{3}{{{a}}}\cdot 1$}
+\dongsai{$=\dfrac{3}{{{a}}}+1$}{Đây là phép nhân với $1$, không phải phép cộng.}
+\loigiai{Kết quả đúng là $\dfrac{3}{{{a}}}\cdot 1=\dfrac{3}{{{a}}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(5,7)
+Tính nhanh $\dfrac{2}{{{a}}}\cdot\dfrac{4}{9}+\dfrac{2}{{{a}}}\cdot\dfrac{5}{9}$.
+\choice{\True $\dfrac{2}{{{a}}}$}{$\dfrac{4}{{{a}}}$ \sai{Thừa số chung chỉ viết một lần.}}
+\loigiai{Ta có $\dfrac{2}{{{a}}}\cdot\left(\dfrac{4}{9}+\dfrac{5}{9}\right)=\dfrac{2}{{{a}}}\cdot 1=\dfrac{2}{{{a}}}$.}
+\end{ex}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi biểu thức với giá trị của nó.
+\pair{$\dfrac{1}{5}\cdot\dfrac{1}{2}+\dfrac{4}{5}\cdot\dfrac{1}{2}$}{$\dfrac{1}{2}$}
+\pair{$\dfrac{3}{5}\cdot\dfrac{1}{2}-\dfrac{3}{5}\cdot\dfrac{1}{2}$}{$0$}
+\pair{$\dfrac{3}{5}\cdot\dfrac{1}{2}+\dfrac{3}{5}\cdot\dfrac{3}{2}$}{$\dfrac{6}{5}$}
+\loigiai{Đặt thừa số chung, được lần lượt $1\cdot\dfrac{1}{2}$, $\dfrac{3}{5}\cdot 0$, $\dfrac{3}{5}\cdot 2$.}
+\end{exmatch}
+
+\mannho{Đổi chỗ để rút gọn}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,7,11)
+Tính nhanh $\dfrac{4}{9}\cdot{{a}}\cdot\dfrac{9}{4}$.
+\shortans{{{a}}}
+\saithuong{1}{Đây chỉ là tích của hai phân số.}
+\loigiai{Ta có $\dfrac{4}{9}\cdot\dfrac{9}{4}=1$ và $1\cdot{{a}}={{a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(5,7)
+Tính nhanh $\dfrac{3}{{{a}}}\cdot\dfrac{8}{11}\cdot\dfrac{{{a}}}{3}$. Nên nhân hai thừa số nào trước?
+\choice{\True $\dfrac{3}{{{a}}}$ và $\dfrac{{{a}}}{3}$}{$\dfrac{3}{{{a}}}$ và $\dfrac{8}{11}$ \sai{Hai thừa số này không rút gọn được cho nhau.}}
+\loigiai{Vì $\dfrac{3}{{{a}}}\cdot\dfrac{{{a}}}{3}=1$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(4,5)
+$\dfrac{2}{3}\cdot\dfrac{{{a}}}{7}\cdot\dfrac{3}{2}=$ \dien{$\dfrac{{{a}}}{7}$}
+\thenhieu{$\dfrac{{{6*a}}}{7}$}{$\dfrac{7}{{{a}}}$}
+\loigiai{Ta có $\dfrac{2}{3}\cdot\dfrac{3}{2}=1$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,4,5)
+Tính nhanh $\left(-\dfrac{1}{5}\right)\cdot{{a}}\cdot 5$.
+\shortans{{{-a}}}
+\saithuong{{{a}}}{Tích có đúng một thừa số âm.}
+\loigiai{Ta có $\left(-\dfrac{1}{5}\right)\cdot 5=-1$ và $(-1)\cdot{{a}}={{-a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,4)
+Tính nhanh $\dfrac{{{a}}}{9}\cdot\dfrac{1}{5}\cdot\dfrac{9}{{{a}}}$. Chạm vào dòng sai.
+\dong{$=\dfrac{{{a}}}{9}\cdot\dfrac{9}{{{a}}}\cdot\dfrac{1}{5}$}
+\dongsai{$=0\cdot\dfrac{1}{5}$}{Tích hai số nghịch đảo của nhau không bằng $0$.}
+\loigiai{Tính đúng là $1\cdot\dfrac{1}{5}=\dfrac{1}{5}$.}
+\end{exloi}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(3,7)
+Đẳng thức $\left(\dfrac{1}{2}\cdot\dfrac{{{a}}}{5}\right)\cdot\dfrac{5}{{{a}}}=\dfrac{1}{2}\cdot\left(\dfrac{{{a}}}{5}\cdot\dfrac{5}{{{a}}}\right)$ thể hiện tính chất \dien{kết hợp}.
+\thenhieu{giao hoán}{phân phối}
+\loigiai{Thay đổi cách nhóm các thừa số thì tích không đổi.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,5)
+Tính nhanh $\dfrac{1}{4}\cdot\dfrac{7}{3}\cdot{{4*a}}\cdot\dfrac{3}{7}$.
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Còn phải nhân với một phần tư.}
+\loigiai{Ta có $\dfrac{7}{3}\cdot\dfrac{3}{7}=1$ và $\dfrac{1}{4}\cdot{{4*a}}={{a}}$.}
+\end{exfb}
+
+\mannho{Tính hợp lí}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,3,5)
+Tính hợp lí $\dfrac{{{7*a}}}{9}\cdot\dfrac{4}{7}+\dfrac{{{7*a}}}{9}\cdot\dfrac{5}{7}$.
+\shortans{{{a}}}
+\saithuong{{{7*a}}}{Tổng hai phân số có mẫu số $7$ là $\dfrac{9}{7}$, hãy nhân rồi rút gọn.}
+\loigiai{Ta có $\dfrac{{{7*a}}}{9}\cdot\dfrac{9}{7}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(3,4)
+Tính hợp lí $\dfrac{{{a}}}{5}\cdot\dfrac{8}{3}-\dfrac{{{a}}}{5}\cdot\dfrac{5}{3}$ được \dien{$\dfrac{{{a}}}{5}$}.
+\thenhieu{$\dfrac{{{3*a}}}{5}$}{$\dfrac{{{13*a}}}{15}$}
+\loigiai{Ta có $\dfrac{{{a}}}{5}\cdot\left(\dfrac{8}{3}-\dfrac{5}{3}\right)=\dfrac{{{a}}}{5}\cdot 1$.}
+\end{exdien}
+
+\begin{exsx}
+\muc{3}
+Xếp các bước tính $\dfrac{1}{3}\cdot\dfrac{2}{5}+\dfrac{1}{3}\cdot\dfrac{8}{5}$.
+\buoc{$=\dfrac{1}{3}\cdot\left(\dfrac{2}{5}+\dfrac{8}{5}\right)$}
+\buoc{$=\dfrac{1}{3}\cdot 2$}
+\buoc{$=\dfrac{2}{3}$}
+\loigiai{Đặt thừa số chung $\dfrac{1}{3}$, tổng trong ngoặc bằng $\dfrac{10}{5}=2$.}
+\end{exsx}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(4,6,8)
+Tính hợp lí ${{a}}:\dfrac{2}{3}-{{a}}:2$.
+\shortans{{{a}}}
+\saithuong{{{2*a}}}{Đổi mỗi phép chia thành phép nhân với nghịch đảo rồi lấy hiệu.}
+\loigiai{Ta có ${{a}}\cdot\dfrac{3}{2}-{{a}}\cdot\dfrac{1}{2}={{a}}\cdot 1={{a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Rương bài}
+\ruong
+
+\begin{exfb}
+\muc{1}
+\kn{k6-b26:1}
+%@ a=chon(2,4,5)
+Điền tử số. $\dfrac{{{a}}}{7}\cdot\dfrac{-2}{3}=\dfrac{\square}{21}$
+\shortans{{{-2*a}}}
+\saithuong{{{2*a}}}{Hai thừa số khác dấu thì tích là số âm.}
+\loigiai{Tử số là ${{a}}\cdot(-2)={{-2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+\kn{k6-b26:2}
+%@ a=chon(5,7)
+$\dfrac{3}{4}:\dfrac{{{a}}}{2}=\dfrac{3}{4}\cdot$ \dien{$\dfrac{2}{{{a}}}$}
+\thenhieu{$\dfrac{{{a}}}{2}$}{$\dfrac{-{{a}}}{2}$}
+\loigiai{Nhân với phân số nghịch đảo của số chia.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+\kn{k6-b26:1}
+Mảnh vườn hình chữ nhật dài $\dfrac{5}{2}$ m, rộng $\dfrac{3}{4}$ m. Tính diện tích mảnh vườn.
+\choice{\True $\dfrac{15}{8}$ m²}{$\dfrac{8}{6}$ m² \sai{Diện tích hình chữ nhật bằng chiều dài nhân với chiều rộng.}}
+\loigiai{Ta có $\dfrac{5}{2}\cdot\dfrac{3}{4}=\dfrac{15}{8}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b26:3}
+%@ a=chon(7,8,9)
+Tính nhanh $\dfrac{5}{11}\cdot{{a}}+\dfrac{6}{11}\cdot{{a}}$.
+\shortans{{{a}}}
+\saithuong{{{11*a}}}{Tổng hai phân số có mẫu số $11$ bằng $1$.}
+\loigiai{Ta có $\left(\dfrac{5}{11}+\dfrac{6}{11}\right)\cdot{{a}}={{a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+\kn{k6-b26:2}
+Nối mỗi phép chia với kết quả.
+\pair{$\dfrac{1}{2}:\dfrac{1}{3}$}{$\dfrac{3}{2}$}
+\pair{$\dfrac{1}{3}:\dfrac{1}{2}$}{$\dfrac{2}{3}$}
+\pair{$\dfrac{1}{2}:3$}{$\dfrac{1}{6}$}
+\loigiai{Nhân lần lượt với $3$, $2$ và $\dfrac{1}{3}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+\kn{k6-b26:2}
+%@ a=chon(2,3,5)
+Dây dài ${{3*a}}$ m được cắt thành các đoạn dài $\dfrac{3}{4}$ m. Được bao nhiêu đoạn?
+\shortans{{{4*a}}}
+\saithuong{{{3*a}}}{Lấy chiều dài dây chia cho chiều dài một đoạn.}
+\loigiai{Ta có ${{3*a}}:\dfrac{3}{4}={{3*a}}\cdot\dfrac{4}{3}={{4*a}}$ đoạn.}
+\end{exfb}
+
+\begin{exloi}
+\muc{3}
+\kn{k6-b26:3}
+Tính $\dfrac{1}{2}+\dfrac{1}{2}\cdot\dfrac{4}{3}$. Chạm vào dòng sai.
+\dongsai{$=1\cdot\dfrac{4}{3}$}{Phải nhân trước, cộng sau.}
+\dong{$\dfrac{1}{2}\cdot\dfrac{4}{3}=\dfrac{2}{3}$}
+\dong{$\dfrac{1}{2}+\dfrac{2}{3}=\dfrac{7}{6}$}
+\loigiai{Tính đúng là $\dfrac{1}{2}+\dfrac{2}{3}=\dfrac{7}{6}$.}
+\end{exloi}
+
+\end{tram}

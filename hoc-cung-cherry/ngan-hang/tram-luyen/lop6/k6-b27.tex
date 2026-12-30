@@ -1,0 +1,585 @@
+% =====================================================================
+% Toán 6 · Chương VI. Phân số · Claude soạn 30/12/2026
+% Khung màn: docs/ban-do-tram/man-nho/k6-chuong6-7.md
+% Mã bài: k6-b27 · phan: dai-so
+% =====================================================================
+\chude{Hai bài toán về phân số}
+
+\begin{tram}{Tính giá trị phân số của một số}
+\muctieu{Tính giá trị m/n của một số a bằng cách lấy a nhân với m/n.}
+\yccd{6.F3 · Tính được giá trị phân số của một số cho trước.}
+\kinang{k6-b27:1}
+
+\mannho{Nhìn hình, chia phần}
+
+\begin{exfb}
+\muc{1}
+Hình có $12$ ô. Muốn tô màu $\dfrac{1}{3}$ số ô thì cần tô bao nhiêu ô?
+\begin{tikzpicture}
+\draw[thick,step=.5] (0,0) grid (2.0,1.5);
+\end{tikzpicture}
+\shortans{4}
+\saithuong{3}{Chia số ô thành ba phần bằng nhau rồi lấy một phần.}
+\loigiai{Ta có $12\cdot\dfrac{1}{3}=4$ ô.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a=chon(2,3,4)
+Tính $\dfrac{2}{5}$ của ${{5*a}}$ viên bi. Trước hết chia số bi thành $5$ phần bằng nhau.
+\oso{Số bi một phần}{{{a}}}
+\oso{Số bi hai phần}{{{2*a}}}
+\loigiai{Một phần là ${{5*a}}:5={{a}}$, hai phần là $2\cdot{{a}}={{2*a}}$ viên bi.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+Đã tô màu $\dfrac{2}{5}$ số ô của hình. Số ô đã tô là bao nhiêu?
+\begin{tikzpicture}
+\fill[teal!35] (0.0,1.0) rectangle +(.5,.5);
+\fill[teal!35] (0.5,1.0) rectangle +(.5,.5);
+\fill[teal!35] (1.0,1.0) rectangle +(.5,.5);
+\fill[teal!35] (1.5,1.0) rectangle +(.5,.5);
+\fill[teal!35] (2.0,1.0) rectangle +(.5,.5);
+\fill[teal!35] (0.0,0.5) rectangle +(.5,.5);
+\draw[thick,step=.5] (0,0) grid (2.5,1.5);
+\end{tikzpicture}
+\shortans{6}
+\saithuong{9}{Đây là số ô chưa tô.}
+\loigiai{Ta có $15\cdot\dfrac{2}{5}=6$ ô.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi giá trị cần tìm của $24$ với kết quả.
+\pair{$\dfrac{1}{2}$ của $24$}{$12$}
+\pair{$\dfrac{1}{3}$ của $24$}{$8$}
+\pair{$\dfrac{1}{8}$ của $24$}{$3$}
+\loigiai{Lấy $24$ chia lần lượt cho $2$, $3$ và $8$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,7,9)
+Tìm $\dfrac{1}{4}$ của ${{4*a}}$.
+\shortans{{{a}}}
+\saithuong{{{16*a}}}{Tìm một phần tư là chia cho $4$.}
+\loigiai{Ta có ${{4*a}}\cdot\dfrac{1}{4}={{a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(10,20)
+Để tìm $\dfrac{3}{5}$ của ${{a}}$, lấy ${{a}}$ \dien{nhân} với $\dfrac{3}{5}$.
+\thenhieu{chia}{cộng}
+\loigiai{Giá trị $\dfrac{m}{n}$ của số $a$ bằng $a\cdot\dfrac{m}{n}$.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(5,10,11)
+Tìm $\dfrac{3}{2}$ của ${{2*a}}$. Kết quả lớn hơn hay nhỏ hơn ${{2*a}}$?
+\choice{\True Lớn hơn ${{2*a}}$}{Nhỏ hơn ${{2*a}}$ \sai{Phân số $\dfrac{3}{2}$ lớn hơn $1$.}}
+\loigiai{Ta có ${{2*a}}\cdot\dfrac{3}{2}={{3*a}}$ và ${{3*a}}>{{2*a}}$.}
+\end{ex}
+
+\mannho{Nhân số với phân số}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,5,7)
+Tính $\dfrac{2}{3}$ của ${{3*a}}$.
+\shortans{{{2*a}}}
+\saithuong{{{a}}}{Đây mới là một phần ba của số đã cho.}
+\loigiai{Ta có ${{3*a}}\cdot\dfrac{2}{3}={{2*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+$\dfrac{3}{4}$ của ${{4*a}}$ học sinh là \dien{${{3*a}}$} học sinh.
+\thenhieu{${{a}}$}{${{4*a+3}}$}
+\loigiai{Ta có ${{4*a}}\cdot\dfrac{3}{4}={{3*a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,7)
+Lớp 6A có $40$ học sinh, trong đó $\dfrac{{{a}}}{10}$ số học sinh thích bơi. Có bao nhiêu bạn thích bơi?
+\shortans{{{4*a}}}
+\saithuong{{{40-a}}}{Lấy số học sinh cả lớp nhân với phân số đã cho.}
+\loigiai{Ta có $40\cdot\dfrac{{{a}}}{10}={{4*a}}$ bạn.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(3,4)
+Tính $\dfrac{2}{7}$ của ${{7*a}}$. Chạm vào dòng sai.
+\dong{$\dfrac{1}{7}$ của ${{7*a}}$ là ${{a}}$}
+\dongsai{$\dfrac{2}{7}$ của ${{7*a}}$ là ${{a+2}}$}{Lấy hai phần thì phải nhân với $2$.}
+\loigiai{Kết quả đúng là ${{7*a}}\cdot\dfrac{2}{7}={{2*a}}$.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,9)
+Tính $\dfrac{5}{6}$ của ${{6*a}}$ kg gạo.
+\shortans{{{5*a}}}
+\saithuong{{{a}}}{Đây mới là một phần sáu số gạo.}
+\loigiai{Ta có ${{6*a}}\cdot\dfrac{5}{6}={{5*a}}$ kg.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi giá trị cần tìm với kết quả.
+\pair{$\dfrac{2}{5}$ của $20$}{$8$}
+\pair{$\dfrac{3}{5}$ của $15$}{$9$}
+\pair{$\dfrac{4}{5}$ của $30$}{$24$}
+\loigiai{Nhân số đã cho với phân số tương ứng.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,4)
+Mẹ có ${{100*a}}$ nghìn đồng, mua hoa hết $\dfrac{1}{10}$ số tiền đó. Mẹ mua hoa hết bao nhiêu nghìn đồng?
+\shortans{{{10*a}}}
+\saithuong{{{100*a-10}}}{Tìm một phần mười là chia cho $10$.}
+\loigiai{Ta có ${{100*a}}\cdot\dfrac{1}{10}={{10*a}}$ nghìn đồng.}
+\end{exfb}
+
+\mannho{Đổi đơn vị}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi khoảng thời gian với số phút.
+\pair{$\dfrac{1}{2}$ giờ}{$30$ phút}
+\pair{$\dfrac{1}{3}$ giờ}{$20$ phút}
+\pair{$\dfrac{1}{4}$ giờ}{$15$ phút}
+\loigiai{Lấy $60$ phút nhân với mỗi phân số.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,5,7)
+$\dfrac{{{a}}}{10}$ mét là bao nhiêu xentimét?
+\shortans{{{10*a}}}
+\saithuong{{{a}}}{Một mét bằng $100$ cm.}
+\loigiai{Ta có $100\cdot\dfrac{{{a}}}{10}={{10*a}}$ cm.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+$\dfrac{3}{4}$ giờ là bao nhiêu phút?
+\shortans{45}
+\saithuong{15}{Đây mới là một phần tư giờ.}
+\loigiai{Ta có $60\cdot\dfrac{3}{4}=45$ phút.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(1,3)
+$\dfrac{{{a}}}{5}$ kilôgam là \dien{${{200*a}}$} gam.
+\thenhieu{${{20*a}}$}{${{5*a}}$}
+\loigiai{Ta có $1\,000\cdot\dfrac{{{a}}}{5}={{200*a}}$ gam.}
+\end{exdien}
+
+\begin{ex}
+\muc{1}
+$\dfrac{2}{3}$ của một ngày là bao nhiêu giờ?
+\choice{\True $16$ giờ}{$8$ giờ \sai{Đây mới là một phần ba ngày.}}
+\loigiai{Ta có $24\cdot\dfrac{2}{3}=16$ giờ.}
+\end{ex}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(2,3)
+Chạm vào dòng sai.
+\dong{$\dfrac{1}{6}$ giờ là $10$ phút}
+\dongsai{$\dfrac{{{a}}}{5}$ giờ là ${{20*a}}$ phút}{Đổi theo $60$ phút, không theo $100$ phút.}
+\dong{$\dfrac{1}{2}$ phút là $30$ giây}
+\loigiai{Ta có $60\cdot\dfrac{{{a}}}{5}={{12*a}}$ phút.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+Một năm có $12$ tháng. $\dfrac{5}{6}$ năm là bao nhiêu tháng?
+\shortans{10}
+\saithuong{2}{Đây mới là một phần sáu năm.}
+\loigiai{Ta có $12\cdot\dfrac{5}{6}=10$ tháng.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Tìm một số biết giá trị phân số của nó}
+\muctieu{Tìm một số khi biết m/n của nó bằng cách lấy giá trị đã biết chia cho m/n.}
+\yccd{6.F3 · Tính được một số khi biết giá trị phân số của số đó.}
+\kinang{k6-b27:2}
+
+\mannho{Một phần rồi cả số}
+
+\begin{exfbs}
+\muc{1}
+Phần tô màu là $\dfrac{2}{5}$ băng giấy và dài $8$ cm.
+\begin{tikzpicture}
+\fill[teal!35] (0,0) rectangle (1.8,.6);
+\foreach \i in {0,...,4} \draw[thick] (\i*0.9,0) rectangle (\i*0.9+0.9,.6);
+\end{tikzpicture}
+\oso{Một phần dài (cm)}{4}
+\oso{Cả băng giấy dài (cm)}{20}
+\loigiai{Một phần dài $8:2=4$ cm, cả băng giấy dài $4\cdot 5=20$ cm.}
+\end{exfbs}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,7,8)
+Biết $\dfrac{1}{3}$ của một số là ${{a}}$. Tìm số đó.
+\shortans{{{3*a}}}
+\saithuong{{{a/3}}}{Số cần tìm phải lớn hơn một phần ba của nó.}
+\loigiai{Số đó gồm $3$ phần, mỗi phần là ${{a}}$, nên bằng $3\cdot{{a}}={{3*a}}$.}
+\end{exfb}
+
+\begin{exfbs}
+\muc{1}
+%@ a=chon(3,5)
+Biết $\dfrac{3}{4}$ của một số là ${{3*a}}$. Tìm số đó.
+\oso{$\dfrac{1}{4}$ của số đó}{{{a}}}
+\oso{Số đó}{{{4*a}}}
+\loigiai{Một phần là ${{3*a}}:3={{a}}$, số đó là $4\cdot{{a}}={{4*a}}$.}
+\end{exfbs}
+
+\begin{exmatch}
+\muc{1}
+Biết $\dfrac{1}{2}$, $\dfrac{1}{5}$, $\dfrac{1}{10}$ của ba số đều bằng $6$. Nối mỗi điều đã biết với số cần tìm.
+\pair{$\dfrac{1}{2}$ của số đó là $6$}{$12$}
+\pair{$\dfrac{1}{5}$ của số đó là $6$}{$30$}
+\pair{$\dfrac{1}{10}$ của số đó là $6$}{$60$}
+\loigiai{Lấy $6$ nhân lần lượt với $2$, $5$ và $10$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,7,9)
+Bạn Lan có ${{a}}$ nhãn vở, bằng $\dfrac{1}{4}$ số nhãn vở của bạn Hoa. Hoa có bao nhiêu nhãn vở?
+\shortans{{{4*a}}}
+\saithuong{{{a+4}}}{Số nhãn vở của Hoa gấp $4$ lần số nhãn vở của Lan.}
+\loigiai{Số nhãn vở của Hoa là ${{a}}\cdot 4={{4*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+$\dfrac{2}{3}$ của một số là ${{2*a}}$. Vậy $\dfrac{1}{3}$ của số đó là \dien{${{a}}$}.
+\thenhieu{${{4*a}}$}{${{3*a+1}}$}
+\loigiai{Hai phần là ${{2*a}}$ nên một phần là ${{2*a}}:2={{a}}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(10,11)
+Đã tô màu $\dfrac{1}{7}$ dải băng, ứng với ${{a}}$ cm. Cả dải băng dài bao nhiêu xentimét?
+\shortans{{{7*a}}}
+\saithuong{{{a+7}}}{Cả dải băng gồm bảy phần như thế.}
+\loigiai{Ta có ${{a}}\cdot 7={{7*a}}$ cm.}
+\end{exfb}
+
+\mannho{Chia cho phân số}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(6,9)
+$\dfrac{3}{5}$ của một số là ${{a}}$. Số đó bằng ${{a}}$ \dien{chia} cho $\dfrac{3}{5}$.
+\thenhieu{nhân}{trừ}
+\loigiai{Số cần tìm bằng ${{a}}:\dfrac{3}{5}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,7)
+Biết $\dfrac{2}{3}$ của một số là ${{2*a}}$. Tìm số đó.
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Đây mới là một phần ba của số cần tìm.}
+\loigiai{Số đó là ${{2*a}}:\dfrac{2}{3}={{2*a}}\cdot\dfrac{3}{2}={{3*a}}$.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(8,12)
+$\dfrac{4}{7}$ của một số là ${{a}}$. Phép tính nào cho số đó?
+\choice{\True ${{a}}:\dfrac{4}{7}$}{${{a}}\cdot\dfrac{4}{7}$ \sai{Phép tính này tìm giá trị phân số của một số đã biết.}}
+\loigiai{Muốn tìm một số biết $\dfrac{m}{n}$ của nó bằng $b$, ta tính $b:\dfrac{m}{n}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,4,5)
+Biết $\dfrac{5}{6}$ của một số là ${{5*a}}$. Tìm số đó.
+\shortans{{{6*a}}}
+\saithuong{{{a}}}{Đây mới là một phần sáu của số cần tìm.}
+\loigiai{Số đó là ${{5*a}}:\dfrac{5}{6}={{5*a}}\cdot\dfrac{6}{5}={{6*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi điều đã biết với số cần tìm.
+\pair{$\dfrac{2}{5}$ của số đó là $6$}{$15$}
+\pair{$\dfrac{3}{4}$ của số đó là $6$}{$8$}
+\pair{$\dfrac{3}{2}$ của số đó là $6$}{$4$}
+\loigiai{Lấy $6$ chia lần lượt cho $\dfrac{2}{5}$, $\dfrac{3}{4}$, $\dfrac{3}{2}$.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(2,3,5)
+$\dfrac{7}{10}$ số trang của quyển sách là ${{70*a}}$ trang. Quyển sách có bao nhiêu trang?
+\shortans{{{100*a}}}
+\saithuong{{{49*a}}}{Phải chia cho phân số, vì cả quyển sách nhiều trang hơn.}
+\loigiai{Số trang là ${{70*a}}:\dfrac{7}{10}={{70*a}}\cdot\dfrac{10}{7}={{100*a}}$.}
+\end{exfb}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,4)
+$\dfrac{4}{5}$ của một số là ${{4*a}}$. Số đó là \dien{${{5*a}}$}.
+\thenhieu{${{a}}$}{${{4*a+5}}$}
+\loigiai{Số đó là ${{4*a}}:\dfrac{4}{5}={{4*a}}\cdot\dfrac{5}{4}={{5*a}}$.}
+\end{exdien}
+
+\mannho{Tìm chỗ sai}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(2,3)
+Biết $\dfrac{2}{5}$ của một số là ${{2*a}}$. Chạm vào dòng sai.
+\dong{$\dfrac{1}{5}$ của số đó là ${{a}}$}
+\dongsai{Số đó là ${{2*a}}\cdot\dfrac{2}{5}$}{Phải chia cho phân số khi tìm cả số.}
+\loigiai{Số đó là ${{2*a}}:\dfrac{2}{5}={{5*a}}$.}
+\end{exloi}
+
+\begin{ex}
+\muc{2}
+%@ a=chon(12,24)
+Bạn Nam tính "$\dfrac{3}{4}$ của một số là ${{a}}$, số đó là ${{3*a/4}}$". Vì sao kết quả này vô lí?
+\choice{\True Số cần tìm phải lớn hơn ${{a}}$}{Số cần tìm phải bằng ${{a}}$ \sai{Mới biết ba phần tư của số đó, chưa phải cả số.}}
+\loigiai{Số đó là ${{a}}:\dfrac{3}{4}={{4*a/3}}$, lớn hơn ${{a}}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(7,8)
+Bạn Mai tính "$\dfrac{1}{2}$ của một số là ${{2*a}}$, số đó là ${{a}}$". Hãy điền số đúng.
+\shortans{{{4*a}}}
+\saithuong{{{2*a+2}}}{Số đó gấp hai lần một nửa của nó.}
+\loigiai{Số đó là ${{2*a}}:\dfrac{1}{2}={{4*a}}$.}
+\end{exfb}
+
+\begin{exloi}
+\muc{2}
+%@ a=chon(2,4)
+$\dfrac{3}{7}$ sợi dây dài ${{3*a}}$ m. Chạm vào dòng sai.
+\dong{$\dfrac{1}{7}$ sợi dây dài ${{a}}$ m}
+\dong{Cả sợi dây gồm $7$ phần bằng nhau}
+\dongsai{Cả sợi dây dài ${{4*a}}$ m}{Đây là độ dài của bốn phần còn lại.}
+\loigiai{Cả sợi dây dài $7\cdot{{a}}={{7*a}}$ m.}
+\end{exloi}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(2,3)
+$\dfrac{3}{10}$ của một số là ${{3*a}}$. Tìm $\dfrac{1}{2}$ của số đó.
+\shortans{{{5*a}}}
+\saithuong{{{10*a}}}{Đây là số đó, đề hỏi một nửa của nó.}
+\loigiai{Số đó là ${{3*a}}:\dfrac{3}{10}={{10*a}}$, một nửa là ${{5*a}}$.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{2}
+Nối mỗi câu hỏi với phép tính đúng.
+\pair{Tìm $\dfrac{2}{3}$ của $18$}{$18\cdot\dfrac{2}{3}$}
+\pair{Tìm số biết $\dfrac{2}{3}$ của nó là $18$}{$18:\dfrac{2}{3}$}
+\pair{Tìm số biết $\dfrac{2}{5}$ của nó là $18$}{$18:\dfrac{2}{5}$}
+\loigiai{Đã biết cả số thì nhân, tìm cả số thì chia.}
+\end{exmatch}
+
+\begin{exfb}
+\muc{2}
+%@ a=chon(4,5)
+Biết $\dfrac{8}{9}$ của một số là ${{8*a}}$. Tìm số đó.
+\shortans{{{9*a}}}
+\saithuong{{{a}}}{Đây mới là một phần chín của số cần tìm.}
+\loigiai{Số đó là ${{8*a}}:\dfrac{8}{9}={{8*a}}\cdot\dfrac{9}{8}={{9*a}}$.}
+\end{exfb}
+
+\end{tram}
+
+\begin{tram}{Chọn dạng và giải bài toán thực tiễn}
+\muctieu{Nhận ra bài toán thuộc dạng nào trong hai dạng rồi tính trong tình huống thực tế.}
+\yccd{6.F3 · Giải quyết được một số vấn đề thực tiễn gắn với các phép tính về phân số.}
+\kinang{k6-b27:3}
+
+\mannho{Nhân hay chia}
+
+\begin{expl}
+\muc{1}
+%@ a=chon(20,40)
+Xếp mỗi câu hỏi vào phép tính cần dùng.
+\nhom{Nhân với phân số}{Lớp có ${{a}}$ bạn, $\dfrac{2}{5}$ là nữ. Có mấy bạn nữ? \sai{Đã biết số bạn của cả lớp.}}{$\dfrac{1}{2}$ của ${{a}}$ kg là mấy kg?}
+\nhom{Chia cho phân số}{Lớp có ${{a/2}}$ bạn nữ, bằng $\dfrac{2}{5}$ cả lớp. Lớp có mấy bạn? \sai{Chưa biết số bạn của cả lớp.}}
+\loigiai{Đã biết cả số thì nhân, tìm cả số thì chia.}
+\end{expl}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(12,18)
+Quãng đường dài ${{a}}$ km. An đã đi $\dfrac{2}{3}$ quãng đường. Tính số kilômét An đã đi bằng phép tính nào?
+\choice{\True ${{a}}\cdot\dfrac{2}{3}$}{${{a}}:\dfrac{2}{3}$ \sai{Cả quãng đường đã biết, cần tìm một phần của nó.}}
+\loigiai{Tìm $\dfrac{2}{3}$ của ${{a}}$ thì lấy ${{a}}$ nhân với $\dfrac{2}{3}$.}
+\end{ex}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(12,18)
+An đã đi ${{a}}$ km, bằng $\dfrac{2}{3}$ quãng đường. Độ dài cả quãng đường tính bằng \dien{${{a}}:\dfrac{2}{3}$}.
+\thenhieu{${{a}}\cdot\dfrac{2}{3}$}{$\dfrac{2}{3}:{{a}}$}
+\loigiai{Cần tìm cả quãng đường nên lấy ${{a}}$ chia cho $\dfrac{2}{3}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(4,6,7)
+Can đang chứa ${{a}}$ lít nước, bằng $\dfrac{1}{5}$ dung tích của can. Dung tích của can là bao nhiêu lít?
+\shortans{{{5*a}}}
+\saithuong{{{a+5}}}{Dung tích của can gấp năm lần lượng nước đang có.}
+\loigiai{Ta có ${{a}}:\dfrac{1}{5}={{a}}\cdot 5={{5*a}}$ lít.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(8,9,11)
+Bình có ${{5*a}}$ lít nước. Đã dùng $\dfrac{1}{5}$ lượng nước. Đã dùng bao nhiêu lít?
+\shortans{{{a}}}
+\saithuong{{{4*a}}}{Đây là lượng nước còn lại.}
+\loigiai{Ta có ${{5*a}}\cdot\dfrac{1}{5}={{a}}$ lít.}
+\end{exfb}
+
+\begin{exmatch}
+\muc{1}
+Nối mỗi bài toán với đáp số.
+\pair{Có $20$ quả, ăn $\dfrac{1}{4}$. Đã ăn}{$5$ quả}
+\pair{Ăn $20$ quả, bằng $\dfrac{1}{4}$. Lúc đầu có}{$80$ quả}
+\pair{Có $20$ quả, ăn $\dfrac{1}{2}$. Đã ăn}{$10$ quả}
+\loigiai{Phép tính lần lượt là $20\cdot\dfrac{1}{4}=5$, $20:\dfrac{1}{4}=80$, $20\cdot\dfrac{1}{2}=10$.}
+\end{exmatch}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(6,10)
+Tổ Một có ${{a}}$ bạn, bằng $\dfrac{2}{7}$ số bạn của lớp. Số bạn của lớp so với ${{a}}$ thế nào?
+\choice{\True Nhiều hơn ${{a}}$}{Ít hơn ${{a}}$ \sai{Tổ Một chỉ là một phần của lớp.}}
+\loigiai{Số bạn của lớp là ${{a}}:\dfrac{2}{7}={{a*7/2}}$.}
+\end{ex}
+
+\mannho{Phần còn lại}
+
+\begin{exdien}
+\muc{1}
+%@ a=chon(2,3)
+Đã sơn $\dfrac{{{a}}}{7}$ bức tường. Phần chưa sơn là \dien{$\dfrac{{{7-a}}}{7}$} bức tường.
+\thenhieu{$\dfrac{7}{{{a}}}$}{$\dfrac{{{a}}}{7}$}
+\loigiai{Ta có $1-\dfrac{{{a}}}{7}=\dfrac{{{7-a}}}{7}$.}
+\end{exdien}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(5,10,20)
+Có ${{4*a}}$ nghìn đồng, tiêu hết $\dfrac{1}{4}$ số tiền. Còn lại bao nhiêu nghìn đồng?
+\shortans{{{3*a}}}
+\saithuong{{{a}}}{Đây là số tiền đã tiêu.}
+\loigiai{Còn $\dfrac{3}{4}$ số tiền, tức là ${{4*a}}\cdot\dfrac{3}{4}={{3*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exfb}
+\muc{1}
+Băng giấy dài $16$ cm, đã tô màu $\dfrac{3}{8}$. Phần chưa tô màu dài bao nhiêu xentimét?
+\begin{tikzpicture}
+\fill[violet!30] (0,0) rectangle (1.8,.6);
+\foreach \i in {0,...,7} \draw[thick] (\i*0.6,0) rectangle (\i*0.6+0.6,.6);
+\end{tikzpicture}
+\shortans{10}
+\saithuong{6}{Đây là độ dài phần đã tô màu.}
+\loigiai{Còn $\dfrac{5}{8}$ băng giấy, dài $16\cdot\dfrac{5}{8}=10$ cm.}
+\end{exfb}
+
+\begin{ex}
+\muc{1}
+%@ a=chon(2,4)
+Đọc $\dfrac{{{a}}}{9}$ quyển sách, còn lại $50$ trang. Phân số nào ứng với $50$ trang?
+\choice{\True $\dfrac{{{9-a}}}{9}$}{$\dfrac{{{a}}}{9}$ \sai{Phân số này ứng với phần đã đọc.}}
+\loigiai{Phần còn lại là $1-\dfrac{{{a}}}{9}=\dfrac{{{9-a}}}{9}$.}
+\end{ex}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(3,4,8)
+Bán $\dfrac{2}{3}$ số cam thì còn lại ${{a}}$ kg. Lúc đầu có bao nhiêu kilôgam cam?
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Đây là số cam đã bán.}
+\loigiai{Còn lại $\dfrac{1}{3}$ số cam nên lúc đầu có ${{a}}:\dfrac{1}{3}={{3*a}}$ kg.}
+\end{exfb}
+
+\begin{exloi}
+\muc{1}
+%@ a=chon(5,6)
+Đi $\dfrac{2}{5}$ quãng đường ${{5*a}}$ km. Chạm vào dòng sai.
+\dong{Đã đi ${{2*a}}$ km}
+\dong{Còn lại $\dfrac{3}{5}$ quãng đường}
+\dongsai{Còn lại ${{4*a}}$ km}{Lấy cả quãng đường trừ phần đã đi.}
+\loigiai{Còn lại ${{5*a}}-{{2*a}}={{3*a}}$ km.}
+\end{exloi}
+
+\begin{exfb}
+\muc{1}
+%@ a=chon(7,8)
+Lớp có ${{5*a}}$ học sinh, trong đó $\dfrac{2}{5}$ là học sinh nữ. Lớp có bao nhiêu học sinh nam?
+\shortans{{{3*a}}}
+\saithuong{{{2*a}}}{Đây là số học sinh nữ.}
+\loigiai{Học sinh nam chiếm $\dfrac{3}{5}$ lớp, tức là ${{5*a}}\cdot\dfrac{3}{5}={{3*a}}$ bạn.}
+\end{exfb}
+
+\mannho{Bài toán thực tiễn}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,3,4)
+Bạn Hà để dành $\dfrac{2}{5}$ số tiền mừng tuổi, được ${{100*a}}$ nghìn đồng. Hà được mừng tuổi bao nhiêu nghìn đồng?
+\shortans{{{250*a}}}
+\saithuong{{{40*a}}}{Số tiền mừng tuổi phải nhiều hơn số tiền để dành.}
+\loigiai{Ta có ${{100*a}}:\dfrac{2}{5}={{100*a}}\cdot\dfrac{5}{2}={{250*a}}$ nghìn đồng.}
+\end{exfb}
+
+\begin{exdien}
+\muc{3}
+%@ a=chon(2,3)
+Một xe đi ${{40*a}}$ km trong $\dfrac{4}{5}$ giờ. Trong một giờ xe đi được \dien{${{50*a}}$ km}.
+\thenhieu{${{32*a}}$ km}{${{10*a}}$ km}
+\loigiai{Ta có ${{40*a}}:\dfrac{4}{5}={{40*a}}\cdot\dfrac{5}{4}={{50*a}}$ km.}
+\end{exdien}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(3,4,5)
+Một xe đi mỗi giờ $60$ km. Trong $\dfrac{{{a}}}{6}$ giờ xe đi được bao nhiêu kilômét?
+\shortans{{{10*a}}}
+\saithuong{{{360/a}}}{Lấy quãng đường đi mỗi giờ nhân với thời gian.}
+\loigiai{Ta có $60\cdot\dfrac{{{a}}}{6}={{10*a}}$ km.}
+\end{exfb}
+
+\begin{exfb}
+\muc{3}
+%@ a=chon(2,3)
+Nhà trường trồng ${{30*a}}$ cây, lớp 6A trồng $\dfrac{1}{3}$ số cây, lớp 6B trồng $\dfrac{1}{2}$ số cây của lớp 6A. Lớp 6B trồng bao nhiêu cây?
+\shortans{{{5*a}}}
+\saithuong{{{15*a}}}{Một nửa ở đây tính theo số cây của lớp 6A.}
+\loigiai{Lớp 6A trồng ${{30*a}}\cdot\dfrac{1}{3}={{10*a}}$ cây, lớp 6B trồng ${{10*a}}\cdot\dfrac{1}{2}={{5*a}}$ cây.}
+\end{exfb}
+
+\end{tram}
