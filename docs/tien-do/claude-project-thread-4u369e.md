@@ -2,7 +2,7 @@
 
 - Nhánh: `claude/project-thread-4u369e`
 - Người đang làm: Claude · Cập nhật lần cuối: 30/12/2026
-- Trạng thái: soạn và soát xong, đã nạp lên app dạng nháp
+- Trạng thái: soạn và soát xong, đã giao cho học sinh, chờ thầy gộp PR
 
 ## Bắt đầu từ đâu
 Bài soạn nằm ở `hoc-cung-cherry/ngan-hang/tram-luyen/lop7/k7-b31.tex` đến `k7-b37.tex`; màn nhỏ ở `docs/ban-do-tram/man-nho/k7.md` (Chương IX, X).
@@ -23,8 +23,8 @@ Thầy (30/12/2026): "Mở các thread song song để soạn lại các màn ch
 
 ## Việc tiếp theo
 - [x] Nạp 7 bài lên D1 ngày 30/12 (tạo mới, không ghi đè bài nào).
-- [ ] Chờ workflow "Tự dịch hình TikZ" dịch đủ 220 hình của 7 bài.
-- [ ] Giao cho học sinh (thầy đồng ý ngày 30/12, làm khi hình đã đủ).
+- [x] Workflow "Tự dịch hình TikZ" đã dịch đủ hình, 0 lỗi.
+- [x] Giao cho học sinh lúc 11:43 ngày 30/12 (thầy đồng ý ngày 30/12).
 - [ ] Thầy xem và gộp PR #333.
 
 ## File liên quan
