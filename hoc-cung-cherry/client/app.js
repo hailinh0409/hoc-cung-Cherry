@@ -1635,7 +1635,9 @@ function qFit(){const st=$('#stage'),c=$('#qc'),sm=c&&c.querySelector('.stem');i
   const U=new Map;ims.forEach(i=>{const k=i.closest('.hb-pic')||i;U.has(k)||U.set(k,[]);U.get(k).push(i)});
   const cs=getComputedStyle(st),cc=getComputedStyle(c),n=parseFloat,qd=c.querySelector('.qday'),used=c.offsetHeight-(qd?Math.max(0,qd.offsetHeight-12):0)+n(cc.marginTop)+n(cc.marginBottom)-[...U.values()].reduce((s,a)=>s+Math.max(...a.map(i=>i.offsetHeight)),0);
   const room=Math.max(st.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom)-used-6,st.clientHeight*.3)/U.size;
-  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(fw.clientWidth-hb,w*3,Math.max(w*1.1,(room-(hb?26:0))*w/h))))+'px'}))}
+  U.forEach((a,k)=>a.forEach(i=>{const w=i.naturalWidth,h=i.naturalHeight,hb=k!==i?16:0;i.style.width=Math.max(40,Math.floor(Math.min(fw.clientWidth-hb,w*3,Math.max(w*1.1,(room-(hb?26:0))*w/h))))+'px'}))
+  // bóng chat ghim trên mà hình không còn đủ chỗ thì thả cho cuộn theo
+  const tk=c.querySelector('.cbtalk'),ab=$('#ab');if(tk)tk.style.position=tk.offsetHeight+(ab?ab.offsetHeight:0)+Math.max(...ims.map(i=>i.offsetHeight))+20>st.clientHeight?'static':''}
 // trạm luyện bóng chat: đưa hình trong đề ra ngoài bóng (.cbfig), bỏ dòng trống còn lại ở đầu/cuối câu lệnh
 function cbTach(){const fg=$('#qc .cbfig'),sm=$('#qc .stem');sm.querySelectorAll('.hb,img.fig,.figmiss').forEach(e=>{if(!e.parentNode.closest('.hb'))fg.appendChild(e)});
   sm.querySelectorAll('br').forEach(b=>{if(!b.nextSibling||!b.previousSibling||b.nextSibling.nodeName==='BR')b.replaceWith()});if(!fg.children.length)fg.replaceWith()}
